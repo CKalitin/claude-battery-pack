@@ -560,7 +560,7 @@ def pack_straps():
     neg += box(XT - CU2, XT, RET_Y0, RET_Y1, Z_BB, zf + CU2)
     neg += box(SH_BOLT[1] - 12.0, XT, RET_Y0, RET_Y1, zf, zf + CU2)
     neg = bar_holes(neg, [(cell_x[0], yn), (cell_x[1], yn)])
-    neg -= cyl_z(SH_BOLT[1], SH_Y, zf - 1, zf + CU2 + 1, 4.3)     # shunt bolt (thread UNCONFIRMED, M8 placeholder)
+    neg -= cyl_z(SH_BOLT[1], SH_Y, zf - 1, zf + CU2 + 1, 4.3)     # shunt bolt (M8, owner 2026-11-28)
     tx, ty = tap_pts()[0]
     neg -= cyl_z(tx, ty, Z_BB - 1, zt + 1, 1.25)
     return pos, neg

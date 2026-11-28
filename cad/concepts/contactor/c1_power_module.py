@@ -100,7 +100,7 @@ def build(variant="gv14"):
         c.add(f"cable_{nm}", tube(route(top), rc))
     c.add("cap_2151", bs_cap("2151", 70.7, Y2151, Zp1, d=(1, 0)))
     # Shunt node B: the shunt is a PURCHASED part (Tesla 1016792-00-C) - no new holes. Its own hole 15 mm from the end
-    # (tesla-shunt.md sec 2; thread/size UNKNOWN, modelled M8) takes ONE bolt: up through the - tab (our part, square hole)
+    # (tesla-shunt.md sec 2; M8, owner 2026-11-28) takes ONE bolt: up through the - tab (our part, square hole)
     # and the shunt's node-B hole. Both converter - lugs stack on top of the bar on that bolt: converter current
     # enters the bar on the node-B side, so the shunt still measures it.
     nbx, nby = SBX, 14.0 - 15.0                                         # sh_y1 (set below) - 15

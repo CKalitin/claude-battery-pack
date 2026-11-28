@@ -110,7 +110,7 @@ Shell first: body halves, feet, rear plate. Then top-down:
 - ⚠️ NPB-360: terminal block and C14 positions, bottom mounting-hole pattern (modelled 15 / 8 mm inset).
 - ⚠️ NTS-400P: PP45, CN100, CN301, CN500 positions on the end faces.
 - ⚠️ TE relay: pin map and **bracket geometry** (modelled as a plate under the body with a screw from below deck 1). If the real bracket is different, the relay mount changes.
-- ⚠️ SB175 busbar-contact depth (89.8) and cheek screw positions; GV14 flange width; shunt dims and bolt size; lid inlet, outlet and button parts.
+- ⚠️ SB175 busbar-contact depth (89.8) and cheek screw positions; GV14 flange width; shunt dims (bolts M8 ✓, owner 2026-11-28); lid inlet, outlet and button parts.
 - ⚠️ BMS connector positions along each edge (pcb owns). J3 ends 3 mm past its claimed −y plug room.
 
 **Design:**

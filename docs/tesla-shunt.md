@@ -15,12 +15,12 @@ This is the single source of truth for the shunt in the pack. Reverse-engineerin
 | Feature | Value |
 |---|---|
 | Bar | 1/8" (3.175 mm) copper, **35 × 83.5 mm** |
-| Bolts | On the long centre line, **15 mm from each end**, so **53.5 mm** apart. **Through bolts** (owner, 2026-11-24 ✓). Thread and size **unknown**: modelled as **M8** until measured ⚠️ |
+| Bolts | On the long centre line, **15 mm from each end**, so **53.5 mm** apart. **Through bolts** (owner, 2026-11-24 ✓). **M8, both bolts** (owner, 2026-11-28 ✓) |
 | Module PCB | **2 mm** thick, **25 mm** wide, centred along the bar; overhangs the bar's long edge by **8 mm**, so the footprint is **43 × 25 mm** |
 | Component height | **5 mm** above the copper |
 | Connector | **On the side that overhangs the copper** (owner, 2026-11-24 ✓): **on top of the 8 mm overhang strip** (the part of the PCB that hangs past the bar's long edge), at one end of the module. Top is **5 mm above the PCB (7 mm above the copper)**. Wires exit **straight up**, normal to the bar. |
 | Keepout | Connector footprint × **≥ 35 mm** above the connector top, for the mated plug and the wire bend (estimate) |
-| Still unknown | Bolt thread, a mate for the pigtail receptacle (§3a), which way the connector faces, which end of the strip it sits at (v16 models the end away from node B ⚠️) |
+| Still unknown | A mate for the pigtail receptacle (§3a), which way the connector faces, which end of the strip it sits at (v16 models the end away from node B ⚠️) |
 
 ## 3. Interface
 
@@ -192,6 +192,7 @@ An earlier attempt measured against the NUCLEO GND through a jumper and read abo
 - [ ] 4-wire R_sh with a µV-resolution meter (5½ digit or better), or 20–50 A of test current. Measure at 2+ temperatures for the temperature coefficient.
 - [ ] Repeat the bonded-end test with real resolution. Confirm bolt "A".
 - [ ] Compare the module's calibrated SPI reading against a reference shunt across 0–300 A.
-- [ ] Bolt thread and size. Connector: see §3a open items (pitch, board-end part, test fit).
+- [x] Bolt size: M8, both bolts (owner, 2026-11-28). Through bolts, so the pitch is ours: M8 × 1.25 coarse.
+- [ ] Connector: see §3a open items (pitch, board-end part, test fit).
 - [ ] Decide whether to use J1 pin 7 (hardware over-current comparator) as a second trip input to the contactor driver.
 - [ ] Check that the IHM-A-1500 gain range resolves the 10 mV full-scale signal at 500 A well enough at low currents.

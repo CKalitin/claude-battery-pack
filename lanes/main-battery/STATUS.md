@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: v16 facet look: variants B and D built, checked and rendered (facet_compare.jpg); waiting on Chris to pick.
+Current task: v16 facet look (B/D built and rendered, waiting on Chris); recorded the shunt bolts as M8 (Chris 2026-11-28).
 Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); shunt harness end Micro-Fit 3.0 or Mini-Fit Jr; send the Docan quote draft? Zep (NextPCB): sponsorship + harness reply.
 Next step: make the chosen variant the v17 default, re-run all checks, BOM/flats, update spec + decisions.
-Last result: B and D: 0 interferences, clearance PASS; B 414.6 mm tall overall, D 406.6 (same as now). Docan quote email drafted.
+Last result: shunt bolts M8 recorded in tesla-shunt.md, decisions, harnesses, owner-req; shunt-repo patch in ~/outbox/shunt-m8.patch for ops to push.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
