@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: BMS: fixing re-review B1 (vias in SMD pads): r6 with via_at_smd off still 179 (Freerouting ignores it); clearing room around the 28 stuck vias on the dog-boned r4 board
+Current task: BMS: fixing re-review B1 (vias in SMD pads): cleared room around the 28 stuck vias (1 left), completing 29 cleared connections with Freerouting (rest locked) + dogbone
 Blockers: none
 Next step: finish/ripup/widen/trunk/silk, DRC 0 + via-in-pad 0, fab, quick re-check by the reviewer (ordering NOT done; needs Chris)
 Last result: r5 (fanout off) still 192 in-pad vias + 10 unrouted; dogbone.py moved 183 of 211 on r4 with DRC 0 but 28 crowded ones could not move
