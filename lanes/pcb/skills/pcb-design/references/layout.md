@@ -88,6 +88,15 @@ Check: courtyards don't overlap; occupancy is in the area budget's band; render 
 5. **Clean-up:** acute angles, detours, dangling stubs and vias, then refill and DRC.
 6. **Ground stitching** along edges and pours. A GND via beside every fast signal's layer change.
 
+**Routing workflow rules (tested on BMS rev A, 2026-11-29; numbers in `lanes/pcb/bms/design/routing-rules-experiment.md`):**
+- **Check at every import.** DRC (project rules) + the via-in-pad gate right after every Freerouting import and every scripted copper change, before anything else runs on the board. Cost ~10 s. It would have caught rev A's 172 in-pad vias at the first import, 2 h before review, and it is the only place that sees Freerouting break a class clearance against locked HV copper.
+- **Incremental for local changes.**
+  - Keep the routed board. Add the change, rip only the nets DRC says it conflicts with (`ripup.py --nets`), re-route them (`finish.py`, then `fr_complete.py`, which copies back only the target nets' wires). Rev A's buck-input fix: 17 s against an 11–56 min full pass.
+  - Not for a change that has to cross congested routing: rev A's 1.25 mm relay corridor did not converge in 4 incremental steps (~23 min). Give it room in placement or lock it as a pre-route and re-route fully.
+- **Script what the autorouter does badly, first.**
+  - `fanout.py` gives every plane-net SMD pad its own via beside the pad (1 s); in-pad plane vias went 110 → 0.
+  - It did not shorten routing (56 vs 48 min) or reduce open connections, so keep going: power branches and fine-pitch escapes (module castellations, 0.5 mm-pitch IC rows) by script, Freerouting only for plain low-speed nets.
+
 **Checks:**
 - DRC 0 errors and 0 unrouted, every warning explained;
 - via-in-pad 0 (`viapad.py` / kicad-happy `analyze_via_in_pad`), or POFV ordered and written in the fab notes;

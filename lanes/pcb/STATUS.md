@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: testing Chris's 3 routing rules (incremental re-route, check early, script power/critical first) with A/B runs on last night's real fixes; routing pass r7 (scripted plane fan-out) running
+Current task: BMS rev A layout rework (more layout time): pass r7 with scripted plane vias, clean-up running; 3 routing rules tested
 Blockers: none
-Next step: incremental Freerouting tool (route only ripped nets, copy back their wires), re-test T1-B; rule 3 from r7; write results into the pcb-design skill
-Last result: rule 2: via-in-pad gate 1 s + DRC 8 s would have caught B1 at r3 import (12:37) instead of review (14:40). Rule 1: M1 fix incremental 17 s, DRC 0 (vs full re-route 11-48 min); relay-corridor fix incremental with grid router left 7 unrouted (needs Freerouting on the ripped nets only)
+Next step: r7: close 4 open power nets + 18 in-pad vias (scripted U501/U401 escapes, placement room), DRC 0 + viapad 0, then fresh review (ordering NOT done)
+Last result: routing rules tested (bms/design/routing-rules-experiment.md): check-at-import KEEP (10 s, would have caught B1 2 h earlier); incremental KEEP for local fixes (17 s vs 11-56 min) but not for congested corridors (did not converge); script-first KEEP (plane in-pad vias 110 -> 0) but r7 still 18 in pads / 4 open after clean-up. Skill updated
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
