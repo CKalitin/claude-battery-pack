@@ -124,25 +124,25 @@ def draw(sh, s):
         xl = vin[0]
         # input rail runs above the IC; caps hang from it (HF cap nearest the pin)
         ry = vin[1] - 12.7
-        s.wire(vin, at(vin, -5.08, 0), (xl - 5.08, ry))
-        nodes = [(xl - 10.16 - 10.16 * i, ry) for i in range(3)]
+        s.wire(vin, at(vin, -2.54, 0), (xl - 2.54, ry))
+        nodes = [(xl - 20.32 - 15.24 * i, ry) for i in range(3)]
         for c, node in zip((sh.c_inhf, sh.c_in1, sh.c_in2), nodes):
             down(sh, s, c, node)
         far = (nodes[-1][0] - 7.62, ry)
-        s.wire((xl - 5.08, ry), *nodes, far)
+        s.wire((xl - 2.54, ry), *nodes, far)
         rail(s, far, "+BATT", G)
         # RT: resistor straight below a short stub
         rt = s.pin(u, 8)
-        s.wire(rt, at(rt, -5.08, 0))
-        down(sh, s, sh.r_rt, at(rt, -5.08, 0))
+        s.wire(rt, at(rt, -10.16, 0))
+        down(sh, s, sh.r_rt, at(rt, -10.16, 0))
         # MODE/SYNC: to GND (auto PFM; must not float)
         mode = s.pin(u, 7)
-        mx = at(mode, -10.16, 0)
+        mx = at(mode, -15.24, 0)
         s.wire(mode, mx, at(mx, 0, 12.7))
         gnd(s, at(mx, 0, 12.7), 0)
         # EN: 100k to GND, driven by BQ REG1
         en = s.pin(u, 9)
-        ex = at(en, -17.78, 0)
+        ex = at(en, -25.4, 0)
         s.wire(en, ex)
         down(sh, s, sh.r_en, ex)
         s.wire(ex, at(ex, -7.62, 0))
@@ -156,7 +156,7 @@ def draw(sh, s):
         s.wire(boot, (xr + 2.54, boot[1]), (xr + 2.54, s.pin(sh.c_boot, 1)[1]), s.pin(sh.c_boot, 1))
         s.wire(sw, (xb, sw[1]))
         lend = series(sh, s, sh.l1, (xb, sw[1]))
-        out_nodes = [at(lend, 7.62 + 10.16 * i, 0) for i in range(2)]
+        out_nodes = [at(lend, 7.62 + 12.7 * i, 0) for i in range(2)]
         for c, node in zip((sh.c_out1, sh.c_out2), out_nodes):
             down(sh, s, c, node)
         o5 = at(out_nodes[-1], 7.62, 0)

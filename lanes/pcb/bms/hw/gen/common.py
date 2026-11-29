@@ -182,10 +182,14 @@ def place(sh, s, ref, x, y, rot=0, mirror=None, unit=1):
         props["MPN"] = p["mpn"]
     if p["mfr"]:
         props["Manufacturer"] = p["mfr"]
+    in_bom = True
     for k, v in p["fields"].items():
+        if k == "Exclude from BOM":
+            in_bom = False
+            continue
         props[k] = v
     s.place(ref, p["lib_id"], p["value"], snap(x), snap(y), rot, mirror, unit=unit,
-            props=props, dnp=p["dnp"])
+            props=props, dnp=p["dnp"], in_bom=in_bom)
     return ref
 
 
