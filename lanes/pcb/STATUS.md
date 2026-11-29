@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS overnight pass: routing r4 (Freerouting with the 1.25 mm charger-relay X route locked in first)
+Current task: BMS overnight pass: layout re-review of routed board r4 (DRC 0/0/0, parity 0; fab package built)
 Blockers: none
-Next step: finish/widen/trunk/silk, DRC 0, fab package, mech report to main-battery, fresh layout re-review (ordering NOT done; needs Chris)
-Last result: route r4 done (48 min): 3 unconnected, 4 clearance, 1 track_width before finishing
+Next step: fix re-review findings, final STATUS for Chris (ordering NOT done; needs Chris)
+Last result: r4 routed + finished: DRC 0 errors / 0 warnings / 0 unconnected / parity 0; fab package lanes/pcb/bms/hw/fab/; J206 2x3 mech rows in spec/requests/pcb-bms-minifit.md
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

@@ -36,7 +36,9 @@ ESCAPE = {"U301": 0.12}        # footprints whose own pads may sit at this clear
 # and the 5 V buffer limits it to GV14_MID + 5 V.
 PAIR = {frozenset({"/8. CONTACTOR/GV14_MID", "Net-(D801-K)"}): 0.2,
         # Q1001 clamps CHG_RLY_X - CHG_MID to its own avalanche (<= ~75 V): IPC-2221B B2 0.6 mm
-        frozenset({"/CHG_RLY_X", "/10. CHARGER RELAY/CHG_MID"}): 0.6}
+        frozenset({"/CHG_RLY_X", "/10. CHARGER RELAY/CHG_MID"}): 0.6,
+        # DRU "CHASSIS to pack copper": chassis >= 1 mm from B+ / LOAD+ (ad-dividers.md 2)
+        frozenset({"/CHASSIS", "+BATT"}): 1.0, frozenset({"/CHASSIS", "/LOAD_P"}): 1.0}
 EPS = 0.03                     # mm added to via clearances (a via centre snaps to the 0.05 mm grid); tracks keep
                                # the exact value so a 0.2 mm track still fits between 0.5 mm-pitch pins
 VIA_COST = 30                  # cells
@@ -156,8 +158,9 @@ def route_one(board, a_it, a_pos, b_it, b_pos, width=None, via_cost=None, margin
                 g.draw_poly(via, inflated(it, it.GetLayer(), vd / 2 + 0.05))
             continue
         c = PAIR.get(frozenset({netname, it.GetNetname()}), max(cc, item_clearance(it)))
-        if it.GetClass() == "PCB_VIA":
-            c += 0.01                                   # diagonal grid steps clip round obstacles
+        if not is_pad or min(it.GetSize().x, it.GetSize().y) > MM(0.4):
+            c += 0.03                                   # diagonal grid steps clip corners and arcs (not at
+                                                        # 0.5 mm-pitch pins, where it closes the channel)
         esc = is_pad and it.GetParentFootprint() in esc_fps
         for l in LAYERS:
             if not it.IsOnLayer(l):
