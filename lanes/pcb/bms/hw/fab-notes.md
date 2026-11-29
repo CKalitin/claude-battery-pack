@@ -1,30 +1,54 @@
 # BMS board rev A: fab and assembly notes (PCBWay / NextPCB turnkey PCBA)
 
-Generated package: `lanes/pcb/bms/hw/fab/` (by `gen/fab.py`): `bms-gerbers.zip` (Gerbers + Excellon PTH/NPTH + drill map), `bms-bom.csv`, `bms-cpl.csv`, `bms-schematic.pdf`, `bms-board.step`.
+Generated package: `lanes/pcb/bms/hw/fab/` (by `gen/fab.py`):
+- `bms-gerbers.zip`: Gerbers, Excellon PTH/NPTH drills and drill map.
+- `bms-bom.csv` and `bms-cpl.csv`.
+- `bms-assembly.pdf`: every designator, pad outlines and polarity marks, DNP crossed out.
+- `bms-schematic.pdf` and `bms-board.step`.
+
+Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `widen.py` → `trunk.py` → `silk.py` → `route.py drc` → `fab.py` (decision B16).
 
 ## Board
 | Item | Value |
 |---|---|
 | Size | 140 × 65 mm, 1.6 mm, rounded corners r 1 mm |
-| Layers | 4: F.Cu signals + GND pour / In1 GND plane / In2 +BATT plane / B.Cu signals + GND pour |
-| Copper | 1 oz outer, 0.5 oz inner is acceptable (In2 carries ≤ 6.5 A for 75 ms; 140 mm wide plane) ⚠️ ask for 1 oz inner at no cost |
+| Layers | 4: F.Cu signals + GND pour / In1 GND plane / In2 +BATT plane (1 mm back from the edge) / B.Cu signals + GND pour |
+| Copper | 1 oz outer. 0.5 oz inner is acceptable: In2 carries ≤ 6.5 A for 75 ms across a 140 mm-wide plane. ⚠️ Ask for 1 oz inner at no cost |
 | Material | FR-4 TG150+ (board air up to 60 °C; AC05 precharge pulses) |
-| Min track / space | 0.15 / 0.15 mm (one TI land-pattern gap 0.12 mm inside U301, inside PCBWay's 0.1 mm capability) |
-| Min drill | 0.3 mm vias; 0.2 mm thermal vias inside the ESP32 and footprint EPADs |
-| Finish | **ENIG** (0.5 mm TQFP-48, 0.5 mm FPC connector, WSON) |
-| Solder mask / silk | any colour; Chris's choice ⚠️ (default green / white) |
-| Impedance control | none required (USB 2.0 full speed, 12 Mb/s) |
+| Min track / space | 0.15 / 0.15 mm. One TI land-pattern gap is 0.12 mm, inside U301 (the +5V sense escape); PCBWay's capability is 0.1 mm |
+| Min drill | 0.3 mm vias. 0.2 mm: 12 vias in the ESP32 module's EPAD (from its footprint). Ask PCBWay to plug them, or accept some solder wicking (the module is grounded through its pins too) |
+| Finish | **ENIG** (0.5 mm TQFP-48, 0.5 mm FPC, WSON). **Select it on the order form**: the Gerber job file says "None" (no stackup is defined in the board) |
+| Solder mask / silk | Any colour; Chris's choice ⚠️ (default green / white). Vias tented both sides |
+| Fiducials | 3 global: ⌀1 mm copper, ⌀2 mm mask (FID1–FID3, board-only, not in the BOM or CPL) |
+| Impedance control | None required (USB 2.0 full speed, 12 Mb/s) |
 | Quantity | **5 assembled** (Chris 2026-11-27) |
+| Revision | A (silk: "Claude battery pack BMS rev A 2026-11"; Gerber job file "A") |
 
 ## Assembly
-- Top side only. SMT reflow, then THT: J202–J209 (Molex Mini-Fit Jr 5569, tin) and R911 (Vishay AC05 axial, **mount the body 1–2 mm above the board** for cooling; leads 22.86 mm pitch).
-- **K1101 (KEMET EE2-5TNUH-L): reflow peak ≤ 240 °C** (KEMET R7002 p. 7). Ask the fab to use a profile that respects it, or hand-solder it after reflow.
-- ESP32-S3-WROOM-1U: MSL 3, bake if opened > 168 h.
-- DNP: C601, C602 (USB EMI caps, placeholders). Test pads (TP*), mounting holes (H*) and the spark gap (SG1301) are not parts.
-- Polarised parts to check on the CPL: D301, D902, D1201 (SMA), D401/D402/D404/D801/D1001 (BAS116 SOT-23), D802/D903/D1002 (SOD-123 zeners), D501 (LED), U401 pin 1, J201 (FPC, contacts down).
-- Turnkey sourcing: every BOM line has a manufacturer MPN; all were active and stocked at DigiKey on 2026-11-29 except the two DNP 10 pF parts. Long-lead/single-source parts per `design/parts/README.md` (buy 5 + spares).
+- **Sides and order:** top side only. SMT reflow first, then the through-hole parts:
+  - J202–J209: Molex Mini-Fit Jr 5569, tin.
+  - R911: Vishay AC05 axial, leads 22.86 mm pitch. **Mount the body 1–2 mm above the board** for cooling.
+- **K1101 (KEMET EE2-5TNUH-L):** reflow peak ≤ 240 °C (KEMET R7002 p. 7). Ask the fab to use a profile that respects it, or to hand-solder it after reflow.
+- **ESP32-S3-WROOM-1U:** MSL 3. Bake it if the bag has been open > 168 h.
+- **Not fitted, and items that aren't parts:**
+  - DNP: C601 and C602 (USB EMI caps, placeholders).
+  - Not parts: test pads (TP*), mounting holes (H*), fiducials (FID*) and the spark gap (SG1301, copper only).
+- **CPL:** origin at the board's lower-left corner. That is the outer edge of the Edge.Cuts line, 0.05 mm outside the nominal corner. Same origin as the Gerbers and drills. KiCad rotation convention.
+- **Polarised parts to check against `bms-assembly.pdf`:**
+  - SMA diodes: D301, D902, D1201.
+  - BAS116 (SOT-23): D401, D402, D404, D801, D1001.
+  - SOD-123 zeners: D802, D903, D1002.
+  - D501 (LED); U401 pin 1; J201 (FPC, contacts down).
+- **Turnkey sourcing:** every BOM line has a manufacturer MPN. All were active and stocked at DigiKey on 2026-11-29, except the two DNP 10 pF parts. Long-lead and single-source parts are listed in `design/parts/README.md` (buy 5 + spares).
+
+## Current-carrying copper (checked in the phase 4 layout review)
+- **GV14 coil:** J203 +BATT → In2 plane → J204 → GV14_X2 → Q801 → GV14_MID → Q802 → GND. COIL class 2.0 mm where it fits, with 4 GND vias at Q802's source. Q801's source faces Q802's drain, so GV14_MID is a short link on F.Cu.
+- **+5V LED rail:** a 0.8 mm trunk from the buck output caps to the eFuse U1201, ≈ 37 mΩ: 74 mV and ≈ 10 K rise at 2 A. Branches to logic loads (< 0.1 A) are 0.15–0.6 mm.
+- **VBUS:** J601 → U302 is ≈ 180 mΩ: 65 mV at 0.37 A, 90 mV at 0.5 A. The 0.15 mm segments rise 3.5–6.5 K. The LDO keeps ≥ 0.6 V of headroom from a 4.4 V VBUS.
+- **Buck (U301) PGND:** joined by solid copper to C301 and C302/C303, with GND vias at the bar end, at C301–C303 and at C305/C306 (TI SNAS875E §8.4.1.1).
 
 ## Before ordering (open items)
-- ⚠️ Chris: confirm the J2 pin map against his 8-pin shunt harness (sheet 2).
-- ⚠️ Antenna: the U.FL coax route is 187 mm (main-battery v17), so buy a flex antenna with a ≥ 250 mm pigtail.
-- Bench-only items (not blocking the order): `design/gates/phase1.md` "carried to the bench", plus the TP_REGIN fallback (B12).
+- ⚠️ **Chris:** confirm the J2 pin map against your 8-pin shunt harness (sheet 2).
+- ⚠️ **Antenna:** the U.FL coax route is 187 mm (main-battery v17), so buy a flex antenna with a ≥ 250 mm pigtail.
+- ⚠️ **Mis-plug:** J203 (B+ LD+ GND CHS), J205 (LED) and J206 (charger relay) are identical 2×2 housings. The silk labels name each one. main-battery to confirm that no harness can reach the wrong header (lengths and positions), or to key them.
+- **Bench-only items** (not blocking the order): `design/gates/phase1.md` "carried to the bench", and the TP_REGIN fallback (B12).

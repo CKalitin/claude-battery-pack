@@ -43,22 +43,26 @@ DRU = """(version 1)
 (rule "LMR60430 own pads"
   (condition "A.Parent == 'U301' && B.Parent == 'U301'")
   (constraint clearance (min 0.12mm)))
-# High-voltage net classes keep 0.5 mm to other copper, but not between the pads of one
-# part: those gaps are the maker's land pattern (SOT-23, TSDSON-8 FL).
-(rule "HV inside own footprint"
-  (condition "(A.NetClass == 'COIL' || A.NetClass == 'RLY_HV') && A.Parent == B.Parent")
+# High-voltage net classes keep their class clearance to other copper, but not between the
+# pads of one part: those gaps are the maker's land pattern (SOT-23, TSDSON-8 FL, Mini-Fit).
+(rule "HV pads inside own footprint"
+  (condition "(A.NetClass == 'COIL' || A.NetClass == 'RLY_X' || A.NetClass == 'RLY_HV' || A.NetClass == 'CHASSIS') && A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent")
   (constraint clearance (min 0.2mm)))
-# Q801's gate net and its source (GV14_MID) differ by at most 5 V: D801 (BAS116, anode on
-# GV14_MID) clamps the gate to >= GV14_MID - 0.7 V and the 5 V buffer limits it above, so the
+# Q801's gate net and its source (GV14_MID) differ by at most ~6 V: D801 (BAS116, anode on
+# GV14_MID) clamps the gate to >= GV14_MID - 0.9 V and the 5 V buffer limits it above, so the
 # COIL class's HV clearance does not apply between these two nets (Q801 pads 3-4 are 0.21 mm apart).
 (rule "Q801 gate to source, clamped by D801"
   (condition "A.NetName == '/8. CONTACTOR/GV14_MID' && B.NetName == 'Net-(D801-K)'")
   (constraint clearance (min 0.2mm)))
-# U301's VOUT sense pad sits 0.14 mm from its own PGND pad (TI RAK0009A); the track leaving it
-# inside the courtyard keeps the land pattern's own 0.12 mm.
+# U301's VOUT sense pad sits 0.14 mm from its own PGND pad (TI RAK0009A); the +5V sense track
+# leaving it inside the courtyard keeps the land pattern's own 0.12 mm.
 (rule "LMR60430 pin escape"
-  (condition "A.Parent == 'U301' && B.Type == 'Track' && B.intersectsCourtyard('U301')")
+  (condition "A.Parent == 'U301' && B.Type == 'Track' && B.NetName == '+5V' && B.intersectsCourtyard('U301')")
   (constraint clearance (min 0.12mm)))
+# Chassis lead (IMD path): >= 1 mm from B+ and LOAD+ on every layer, planes included (ad-dividers.md 2).
+(rule "CHASSIS to pack copper"
+  (condition "A.NetClass == 'CHASSIS' && (B.NetName == '+BATT' || B.NetName == '/LOAD_P')")
+  (constraint clearance (min 1.0mm)))
 """
 
 
@@ -70,6 +74,35 @@ def hide_fields(fp):
             continue
         f.SetLayer(pcbnew.F_Fab)
         f.SetVisible(False)
+
+
+def keepouts(board, P):
+    """Copper keep-outs under the M3 hardware (layout review m4): 7 mm on the outer layers (head
+    5.5 mm + washer), 5 mm on the inner planes."""
+    import math
+    for ref in P.HOLES:
+        fp = board.FindFootprintByReference(ref)
+        if fp is None:
+            continue
+        c = fp.GetPosition()
+        for layers, d in (((pcbnew.F_Cu, pcbnew.B_Cu), 7.0), ((pcbnew.In1_Cu, pcbnew.In2_Cu), 5.0)):
+            z = pcbnew.ZONE(board)
+            z.SetIsRuleArea(True)
+            ls = pcbnew.LSET()
+            for l in layers:
+                ls.AddLayer(l)
+            z.SetLayerSet(ls)
+            z.SetDoNotAllowTracks(True)
+            z.SetDoNotAllowVias(True)
+            z.SetDoNotAllowZoneFills(True)
+            z.SetDoNotAllowPads(False)
+            z.SetDoNotAllowFootprints(False)
+            ol = z.Outline()
+            ol.NewOutline()
+            for k in range(32):
+                a = 2 * math.pi * k / 32
+                ol.Append(int(c.x + MM(d / 2) * math.cos(a)), int(c.y + MM(d / 2) * math.sin(a)))
+            board.Add(z)
 
 
 def export_netlist():
@@ -129,6 +162,7 @@ def setup_board(board, P):
     ds.m_CopperEdgeClearance = MM(0.3)
     ds.m_HoleClearance = MM(0.25)
     ds.m_HoleToHoleMin = MM(0.5)
+    ds.m_MinConn = MM(0.2)               # zone necks (layout review m7)
     ds.m_SolderMaskExpansion = MM(0.05)
     ds.m_SolderMaskMinWidth = MM(0.1)
     for i, n in ((pcbnew.F_Cu, "F.Cu"), (pcbnew.In1_Cu, "In1.Cu GND"), (pcbnew.In2_Cu, "In2.Cu PWR"), (pcbnew.B_Cu, "B.Cu")):
@@ -243,8 +277,20 @@ def main():
         r_.SetTextThickness(MM(0.12))
         board.Add(fp)
         fps[ref] = fp
+    # fiducials: board-only (not in the schematic, BOM or CPL), 1 mm copper / 2 mm mask opening
+    for k in (1, 2, 3):
+        if f"FID{k}" in P.ANCHORS:
+            fid = pcbnew.FootprintLoad("/usr/share/kicad/footprints/Fiducial.pretty", "Fiducial_1mm_Mask2mm")
+            fid.SetReference(f"FID{k}")
+            fid.SetAttributes(fid.GetAttributes() | pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM
+                              | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+            fid.Reference().SetLayer(pcbnew.F_Fab)
+            fid.Value().SetVisible(False)
+            board.Add(fid)
+            fps[f"FID{k}"] = fid
     import placer
     placer.place_all(board, fps, P, pinnet)
+    keepouts(board, P)
     pcbnew.SaveBoard(args.out, board)
     with open(os.path.join(HW, "bms.kicad_dru"), "w") as f:
         f.write(DRU)

@@ -126,6 +126,29 @@ def place_all(board, fps, P, pinnet):
         occ.add(r)
         placed.add(ref)
 
+    # parts at a pad of another part (P.NEAR): exact spot, else a small spiral at the same rotation
+    for ref, (parent, pad, dx, dy, rot) in getattr(P, "NEAR", {}).items():
+        if ref not in fps or parent not in fps:
+            print(f"  near anchor {ref}: missing part")
+            continue
+        pp = next(p for p in fps[parent].Pads() if p.GetNumber() == pad).GetPosition()
+        tx, ty = pcbnew.ToMM(pp.x) + dx, pcbnew.ToMM(pp.y) + dy
+        ok = False
+        for r in [0.0] + [0.25 * k for k in range(1, 17)]:
+            n = 1 if r == 0 else max(8, int(2 * math.pi * r / 0.25))
+            for k in range(n):
+                a = 2 * math.pi * k / n
+                place_center(fps[ref], tx + r * math.cos(a), ty + r * math.sin(a), rot)
+                if occ.free(crtyd(fps[ref]), 0.0):
+                    ok = True
+                    break
+            if ok:
+                break
+        if not ok:
+            print(f"  WARNING near anchor {ref}: no free spot within 4 mm")
+        occ.add(crtyd(fps[ref]))
+        placed.add(ref)
+
     # net -> pads
     pads_by_net = {}
     for ref, fp in fps.items():

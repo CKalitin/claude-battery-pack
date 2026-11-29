@@ -23,6 +23,13 @@ sys.path.insert(0, HERE)
 import placement as P  # noqa: E402
 
 KEEP = ("J", "U", "Q", "D", "K", "TP")
+# connector function labels on silk (pin maps: sheet 2 and spec/requests/pcb-bms-minifit.md);
+# re-runs find an earlier label by its exact text and move it.
+CONN_LABELS = {
+    "J201": "CELL FLEX", "J202": "SHUNT", "J203": "B+ LD+ GND CHS", "J204": "GV14 COIL",
+    "J205": "LED 5V DATA", "J206": "CHG RELAY", "J207": "INV REMOTE", "J208": "BUTTON",
+    "J209": "BOX NTC", "J601": "USB",
+}
 
 
 def rect(bb, pad=0.0):
@@ -151,8 +158,50 @@ def main():
     for v in b.GetTracks():
         if v.GetClass() == "PCB_VIA":
             obstacles.append(rect(v.GetBoundingBox(), 0.15))
+    # other parts' bodies (F.Fab outline, else courtyard): a label inside one reads as that part's
+    bodies = {}
+    for fp in b.GetFootprints():
+        fab = [g.GetBoundingBox() for g in fp.GraphicalItems() if g.GetLayer() == pcbnew.F_Fab
+               and g.GetClass() in ("PCB_SHAPE", "FP_SHAPE")]
+        if fab:
+            bodies[fp.GetReference()] = (min(x.GetLeft() for x in fab), min(x.GetTop() for x in fab),
+                                         max(x.GetRight() for x in fab), max(x.GetBottom() for x in fab))
+        else:
+            fp.BuildCourtyardCaches()
+            bodies[fp.GetReference()] = rect(fp.GetCourtyard(pcbnew.F_CrtYd).BBox())
     placed = []
     moved = hidden = 0
+
+    def try_spots(t, ref, cands, own_body_ok=False):
+        for x, y in cands:
+            t.SetPosition(pcbnew.VECTOR2I(int(x), int(y)))
+            r = rect(t.GetBoundingBox(), 0.1)
+            if not (r[0] > inner[0] and r[1] > inner[1] and r[2] < inner[2] and r[3] < inner[3]):
+                continue
+            if any(hit(r, o) for o in (obstacles[len(silk_lines):] if own_body_ok else obstacles)):
+                continue
+            if any(hit(r, o) for o in placed):
+                continue
+            if any(hit(r, bb) for k, bb in bodies.items() if k != ref):
+                continue
+            if own_body_ok and not (r[0] >= bodies[ref][0] and r[2] <= bodies[ref][2]
+                                    and r[1] >= bodies[ref][1] and r[3] <= bodies[ref][3]):
+                continue
+            placed.append(r)
+            return True
+        return False
+
+    def around(t, cb, g):
+        cx, cy = cb.GetCenter().x, cb.GetCenter().y
+        hy = t.GetBoundingBox().GetHeight() // 2 + MM(g)
+        tw = t.GetBoundingBox().GetWidth() // 2 + MM(g)
+        return [(cx, cb.GetTop() - hy), (cx, cb.GetBottom() + hy), (cb.GetLeft() - tw, cy),
+                (cb.GetRight() + tw, cy), (cb.GetLeft() + tw, cb.GetTop() - hy),
+                (cb.GetRight() - tw, cb.GetTop() - hy), (cb.GetLeft() + tw, cb.GetBottom() + hy),
+                (cb.GetRight() - tw, cb.GetBottom() + hy), (cb.GetLeft() - tw, cb.GetTop()),
+                (cb.GetRight() + tw, cb.GetTop()), (cb.GetLeft() - tw, cb.GetBottom()),
+                (cb.GetRight() + tw, cb.GetBottom())]
+
     for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
         ref = fp.GetReference()
         t = fp.Reference()
@@ -164,54 +213,70 @@ def main():
             hidden += 1
             continue
         t.SetLayer(pcbnew.F_SilkS)
-        t.SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T))
         t.SetKeepUpright(True)
         fp.BuildCourtyardCaches()
         cb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
-        cx, cy = cb.GetCenter().x, cb.GetCenter().y
         ok = False
         for size in (1.0, 0.8):                     # PCBWay / board rule: >= 0.8 mm
             t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
             t.SetTextThickness(MM(0.15 * size))
-            for g in (0.2, 0.7, 1.4):
-                hy = MM(size / 2 + g)
-                tw = t.GetBoundingBox().GetWidth() // 2 + MM(g)
-                cands = [(cx, cb.GetTop() - hy), (cx, cb.GetBottom() + hy), (cb.GetLeft() - tw, cy),
-                         (cb.GetRight() + tw, cy), (cb.GetLeft() + tw, cb.GetTop() - hy),
-                         (cb.GetRight() - tw, cb.GetTop() - hy), (cb.GetLeft() + tw, cb.GetBottom() + hy),
-                         (cb.GetRight() - tw, cb.GetBottom() + hy), (cb.GetLeft() - tw, cb.GetTop()),
-                         (cb.GetRight() + tw, cb.GetTop()), (cb.GetLeft() - tw, cb.GetBottom()),
-                         (cb.GetRight() + tw, cb.GetBottom()), (cx, cy)]
-                for x, y in cands:
-                    t.SetPosition(pcbnew.VECTOR2I(int(x), int(y)))
-                    r = rect(t.GetBoundingBox(), 0.1)
-                    if not (r[0] > inner[0] and r[1] > inner[1] and r[2] < inner[2] and r[3] < inner[3]):
-                        continue
-                    if any(hit(r, o) for o in obstacles) or any(hit(r, o) for o in placed):
-                        continue
-                    placed.append(r)
-                    ok = True
-                    moved += 1
-                    break
+            for ang in (0, 90):
+                t.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
+                for g in (0.15, 0.5, 1.0, 1.6):
+                    if try_spots(t, ref, around(t, cb, g)):
+                        ok = True
+                        break
                 if ok:
                     break
             if ok:
                 break
-        if not ok:                       # last try: on the body, clear of pads, vias and other refs
+        if not ok:                       # last try: on its own body, clear of pads, vias and other refs
             t.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8)))
             t.SetTextThickness(MM(0.12))
             for ang in (0, 90):
                 t.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
-                t.SetPosition(pcbnew.VECTOR2I(int(cx), int(cy)))
-                r = rect(t.GetBoundingBox(), 0.1)
-                if not any(hit(r, o) for o in obstacles[len(silk_lines):]) and not any(hit(r, o) for o in placed):
-                    placed.append(r)
+                if try_spots(t, ref, [(cb.GetCenter().x, cb.GetCenter().y)], own_body_ok=True):
                     ok = True
-                    moved += 1
                     break
-        if not ok:
+        if ok:
+            moved += 1
+        else:
             t.SetLayer(pcbnew.F_Fab)     # no clean spot: assembly drawing only
             hidden += 1
+
+    # connector function labels (layout review m6): what plugs in where
+    nlab = 0
+    for ref, label in CONN_LABELS.items():
+        fp = b.FindFootprintByReference(ref)
+        if fp is None:
+            continue
+        fp.BuildCourtyardCaches()
+        cb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        old = [d for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetText() == label]
+        t = old[0] if old else pcbnew.PCB_TEXT(b)
+        t.SetText(label)
+        t.SetLayer(pcbnew.F_SilkS)
+        ok = False
+        for size in (1.0, 0.8):
+            t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+            t.SetTextThickness(MM(0.15 * size))
+            for ang in (0, 90):
+                t.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
+                for g in (0.15, 0.6, 1.2, 2.0):
+                    if try_spots(t, ref, around(t, cb, g)):
+                        ok = True
+                        break
+                if ok:
+                    break
+            if ok:
+                break
+        if not ok:
+            t.SetLayer(pcbnew.F_Fab)
+        else:
+            nlab += 1
+        if not old:
+            b.Add(t)
+    print(f"  silk: {nlab} of {len(CONN_LABELS)} connector labels placed")
     # board title (re-used on re-runs)
     title = old_titles[0] if old_titles else pcbnew.PCB_TEXT(b)
     title.SetText(TITLE)

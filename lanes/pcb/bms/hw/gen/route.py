@@ -28,8 +28,9 @@ def board_rect(board):
     return bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom()
 
 
-def add_zone(board, netname, layer, prio=0, clearance=0.3, min_w=0.25, thermal=True):
+def add_zone(board, netname, layer, prio=0, clearance=0.3, min_w=0.25, thermal=True, inset=0.0):
     x0, y0, x1, y1 = board_rect(board)
+    x0, y0, x1, y1 = x0 + MM(inset), y0 + MM(inset), x1 - MM(inset), y1 - MM(inset)
     z = pcbnew.ZONE(board)
     z.SetLayer(layer)
     z.SetNet(board.FindNet(netname))
@@ -61,28 +62,57 @@ def strip(board, keep_zones=False):
                 board.Remove(z)
 
 
-# Locked escape stubs routed before Freerouting (it cannot neck down or ignore a clearance
-# that the land pattern itself breaks): (ref, pad, end dx, end dy from the pad centre, width) mm.
-#  Q801-4: the gate pad sits 0.21 mm from source pad 3 (GV14_MID, COIL 0.5 mm class) inside
-#          Infineon's PG-TSDSON-8 FL pattern, so no track can leave it under the COIL clearance;
-#          1.6 mm straight out of the package, then Freerouting takes over 0.8 mm clear.
-#  U701-14: +5V (PWR_2A, 0.8 mm) into a 0.65 mm-pitch TSSOP pin; 0.4 mm neck 1.5 mm long.
-PREROUTE = [("U701", "14", 1.55, 0.0, 0.4)]   # Q801-4: finish.py (net-pair rule) instead
+# Locked copper placed before Freerouting (it keeps it and routes around it).
+# PRETRACKS: (ref A, pad A, (dx, dy) from pad A's centre, ref B, pad B, (dx, dy), width mm, layer)
+# PREVIAS:   (ref, pad, dx, dy): a via of the pad's net, class via size, at pad centre + (dx, dy)
+PRETRACKS = [
+    # U701-14: +5V (PWR_2A) into a 0.65 mm-pitch TSSOP pin, 0.4 mm neck out of the pin row
+    ("U701", "14", (0, 0), "U701", "14", (1.55, 0), 0.4, "F"),
+    # LMR60430 PGND (layout review M2, TI SNAS875E 8.4.1.1): solid copper from the PGND bar to the
+    # HF input cap C301 and on to the bulk input caps C302/C303
+    ("C301", "2", (0, 0), "U301", "2", (-0.8, 0), 0.45, "F"),
+    ("C302", "2", (0, 0), "C301", "2", (0, 0), 0.6, "F"),
+    ("C303", "2", (0, 0), "C302", "2", (0, 0), 0.6, "F"),
+]
+PREVIAS = [
+    # PGND: right end of the bar (beside GND pin 7), at C301-GND and under C302/C303 GND
+    ("U301", "2", 1.85, -0.2), ("C301", "2", 0.0, 0.92), ("C302", "2", 0.0, 1.22), ("C303", "2", 0.0, 1.22),
+    # output caps' GND straight into In1
+    ("C305", "2", 0.0, -1.33), ("C306", "2", 0.0, -1.33),
+    # spark gap GND side: two vias straight into In1 (layout review M3)
+    ("SG1301", "2", -0.45, -0.95), ("SG1301", "2", 0.45, -0.95),
+    # Q802 source: 5.2 A coil current to GND through 4 vias (layout review m1)
+    ("Q802", "1", 0.0, 1.1), ("Q802", "3", 0.0, 1.1), ("Q802", "2", 0.0, 1.9), ("Q802", "1", -0.6, 1.9),
+]
+
+
+def _pad(board, ref, num):
+    return next(p for p in board.FindFootprintByReference(ref).Pads() if p.GetNumber() == num)
 
 
 def preroute(board):
-    for ref, num, dx, dy, w in PREROUTE:
-        fp = board.FindFootprintByReference(ref)
-        pad = next(p for p in fp.Pads() if p.GetNumber() == num)
+    for ra, pa, (adx, ady), rb, pb, (bdx, bdy), w, lay in PRETRACKS:
+        A, B = _pad(board, ra, pa), _pad(board, rb, pb)
         t = pcbnew.PCB_TRACK(board)
-        a = pad.GetPosition()
-        t.SetStart(a)
-        t.SetEnd(pcbnew.VECTOR2I(a.x + MM(dx), a.y + MM(dy)))
+        t.SetStart(pcbnew.VECTOR2I(A.GetPosition().x + MM(adx), A.GetPosition().y + MM(ady)))
+        t.SetEnd(pcbnew.VECTOR2I(B.GetPosition().x + MM(bdx), B.GetPosition().y + MM(bdy)))
         t.SetWidth(MM(w))
-        t.SetLayer(pcbnew.F_Cu)
-        t.SetNet(pad.GetNet())
+        t.SetLayer(pcbnew.F_Cu if lay == "F" else pcbnew.B_Cu)
+        t.SetNet(A.GetNet())
         t.SetLocked(True)
         board.Add(t)
+    sys.path.insert(0, HERE)
+    import placement as P
+    for ref, num, dx, dy in PREVIAS:
+        p = _pad(board, ref, num)
+        _w, _c, vd, vh = P.NETCLASSES.get(p.GetNetClassName(), (0.2, 0.2, 0.6, 0.3))
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pcbnew.VECTOR2I(p.GetPosition().x + MM(dx), p.GetPosition().y + MM(dy)))
+        v.SetWidth(MM(vd))
+        v.SetDrill(MM(vh))
+        v.SetNet(p.GetNet())
+        v.SetLocked(True)
+        board.Add(v)
 
 
 def main():
@@ -92,7 +122,7 @@ def main():
     strip(board)
     preroute(board)
     add_zone(board, "GND", pcbnew.In1_Cu)
-    add_zone(board, "+BATT", pcbnew.In2_Cu)
+    add_zone(board, "+BATT", pcbnew.In2_Cu, inset=1.0)   # battery plane 1 mm back from the edge
     fill(board)
     dsn = os.path.join(WORK, "bms.dsn")
     ses = os.path.join(WORK, "bms.ses")

@@ -24,20 +24,28 @@ PACK_OFFSET = (-105.0, -20.0)
 NETCLASSES = {
     # HV clearance 0.5 mm: IPC-2221B B4 (solder-mask coated) 101-150 V needs 0.4 mm; exposed SOT-23
     # pins sit 0.53 mm apart by the maker's land pattern, so 0.6 (B2, uncoated) can't be met at the pads.
-    "COIL":    (1.0, 0.5, 0.8, 0.4),    # GV14 low side: 5.2 A for 75 ms -> ~9 C rise in 1.0 mm 1 oz (Onderdonk, adiabatic); X2 kicks to ~70 V
-    "RLY_HV":  (0.4, 0.5, 0.6, 0.3),    # charger-relay coil node: <= ~150 V with both clamps
+    # GV14 low side: 5.2 A for 75 ms -> ~2 C rise in 2.0 mm 1 oz (Onderdonk, adiabatic); 2.0 mm also covers
+    # a stuck GV14 economizer (5.2 A continuous, layout review m2). X2 kicks to ~70-80 V.
+    "COIL":    (2.0, 0.5, 0.8, 0.4),
+    # charger-relay coil node X: up to ~150 V with both clamps (charger-relay-driver.md 5c asks >= 1.25 mm)
+    "RLY_X":   (0.4, 1.25, 0.6, 0.3),
+    "RLY_HV":  (0.4, 0.6, 0.6, 0.3),    # charger-relay mid node M: audit asks >= 0.6 mm
+    # chassis lead to the IMD divider + spark gap: 0.5 mm from logic; 1.0 mm from B+/LOAD+ in the DRU
+    "CHASSIS": (0.3, 0.5, 0.6, 0.3),
     "PWR_2A":  (0.8, 0.2, 0.8, 0.4),    # +5V, LED rail, buck SW node: 2 A in 0.8 mm 1 oz outer ~10 C rise (IPC-2152)
     "PRE":     (0.6, 0.2, 0.6, 0.3),    # precharge path B+ -> FETs -> AC05 -> LOAD+ (1.46 A for <= 0.5 s)
-    "PWR_05A": (0.4, 0.2, 0.6, 0.3),    # +BATT taps (the In2 plane carries the current), +3V3 (<= 0.37 A), VBUS, LDO in
+    "PWR_05A": (0.4, 0.2, 0.6, 0.3),    # +BATT taps (the In2 plane carries the current), +3V3 (<= 0.37 A), VBUS, LDO in, BOOT
 }
 NETCLASS_PATTERNS = [
     ("/GV14_X2", "COIL"), ("/8. CONTACTOR/GV14_MID", "COIL"),
-    ("/CHG_RLY_X", "RLY_HV"), ("/10. CHARGER RELAY/CHG_MID", "RLY_HV"),
+    ("/CHG_RLY_X", "RLY_X"), ("/10. CHARGER RELAY/CHG_MID", "RLY_HV"),
+    ("/CHASSIS", "CHASSIS"),
     ("+5V", "PWR_2A"), ("/LED_5V_SW", "PWR_2A"), ("Net-(U301-SW)", "PWR_2A"),
     ("/LOAD_P", "PRE"), ("/9. PRECHARGE/PRE_MID", "PRE"), ("Net-(Q902-D)", "PRE"),
     ("+BATT", "PWR_05A"), ("+3V3", "PWR_05A"), ("VBUS", "PWR_05A"), ("/3. POWER/V_LDO", "PWR_05A"),
-    ("Net-(U302-MODE)", "PWR_05A"), ("Net-(C308-Pad1)", "PWR_05A"),
+    ("Net-(U302-MODE)", "PWR_05A"), ("Net-(C308-Pad1)", "PWR_05A"), ("Net-(U301-BOOT)", "PWR_05A"),
 ]
+HV_CLASSES = ("COIL", "RLY_X", "RLY_HV", "CHASSIS")
 
 HOLES = {"H201": (5.0, 5.0), "H202": (135.0, 5.0), "H203": (5.0, 60.0), "H204": (135.0, 60.0)}
 
@@ -62,9 +70,15 @@ ANCHORS = {
     "U302": (59.0, 17.0, 0),                 # 3V3 mux
     "U303": (71.0, 26.5, 0),                 # LDO, toward the ESP32
     "D301": (41.0, 4.0, 90),                 # B+ TVS at J3
-    "U701": (28.0, 27.0, 0),                 # shunt translator near J2
-    "Q801": (112.0, 48.0, 180),                # GV14 FETs next to J4
-    "Q802": (112.0, 42.0, 180),
+    "U701": (28.0, 30.0, 0),                 # shunt translator near J2 (clear of the J203 spark gap)
+    # GV14 FETs next to J4, both rot 0: Q801's source pads face Q802's drain tab, so GV14_MID is
+    # a short F.Cu link with no vias (layout review m1)
+    "Q801": (112.0, 48.0, 0),
+    "Q802": (112.0, 42.0, 0),
+    # fiducials (board-only footprints, pcb_build.py), clear of the M3 keep-outs
+    "FID1": (12.0, 2.5, 0),
+    "FID2": (128.0, 62.5, 0),
+    "FID3": (12.0, 62.5, 0),
     "U1201": (110.0, 20.0, 0),               # LED eFuse next to J5
     "K1101": (52.0, 33.0, 0),                # inverter latching relay below J207
 }
@@ -102,6 +116,21 @@ REL = {
     "C306": ("U301", 4.8, 8.0, 90),
     "R302": ("U301", 2.6, -1.6, 0),
     "R301": ("U301", -0.1, -2.9, 90),
+}
+
+# Parts placed at a given pad of another part: footprint centre = that pad's position + (dx, dy)
+# (KiCad mm, y down), at rot; a small spiral if the spot is taken (layout review M3, m1, m3).
+NEAR = {
+    # chassis spark gap and IMD divider at J203.4 (ad-dividers.md 2: gap at the connector)
+    "SG1301": ("J203", "4", 0.0, -4.4, 90),
+    "R1310": ("J203", "4", -2.6, -4.4, 90),
+    "R1309": ("J203", "4", -5.4, -4.4, 90),
+    "R1311": ("J203", "4", 2.6, -4.4, 90),
+    # BQ76952 regulator caps at their pins (SLUSE13B 7.5, 18.1)
+    "C409": ("U401", "35", 2.45, 0.0, 0),
+    "C408": ("U401", "24", 0.0, 2.6, 270),
+    # GV14 upper-gate clamp against Q801's gate pin
+    "D801": ("Q801", "1", -2.8, 0.6, 90),
 }
 
 # placer priority: parts whose refs match these prefixes go first (decoupling at pins)

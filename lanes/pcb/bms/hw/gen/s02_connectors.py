@@ -36,7 +36,7 @@ CONNS = [
       "FLEX_NTC1", "FLEX_NTC2", "FLEX_NTC3", "FLEX_NTC4", "FLEX_NTC5", "GND"],
      "Taps descend so the only neighbour of GND is CELL0 (~0 V apart); NTCs sit between\n"
      "the two GND returns. Flex fusible necks protect adjacent-pin shorts. Contacts down.\n"
-     "<= 0.5 A/contact, 20 mating cycles. MP (metal tabs) not connected."),
+     "<= 0.5 A/contact, 20 mating cycles. MP (metal tabs) to GND."),
     ("TESLA SHUNT 1016792-00-C (Chris's 8-pin harness)", "0039300080", "Connector_Generic:Conn_02x04_Top_Bottom",
      MJ.format("08A2_2x04"),
      ["+5V", "SH_NSS_5V", "SH_SCK_5V", "SH_MOSI_5V", "GND", "SH_MISO_5V", "SH_OC_5V", None],
@@ -92,7 +92,7 @@ def spec(sh):
             else:
                 sh.conn(net, (r, i))
         if sym.endswith("MountingPin"):
-            sh.nc_pins(r, "MP")
+            sh.conn("GND", (r, "MP"))          # FPC metal tabs to GND: ESD at the flex entry
         sh.conns.append((r, title, pins, note))
     sh.holes = []
     for i in range(4):
@@ -101,12 +101,12 @@ def spec(sh):
         sh.holes.append(h)
 
 
-def _pin_out(s, ref, pin, net, length=10.16):
+def _pin_out(s, ref, pin, net, length=10.16, stagger=False):
     """Wire from a (mirrored) connector pin to the right, ending in a rail port or a
-    hierarchical label."""
+    hierarchical label. stagger: a longer stub, so two adjacent rail symbols don't overlap."""
     p = s.pin(ref, pin)
     if net in ("+BATT", "+5V", "GND"):
-        s.stub(ref, pin, length=2.54, power=net)
+        s.stub(ref, pin, length=7.62 if stagger else 2.54, power=net)
         return
     dx, _dy = s.pin_dir(ref, pin)
     end = at(p, length * dx, 0)
@@ -119,15 +119,19 @@ def draw(sh, s):
         ox = 50.8 + 152.4 * k        # own spot per block until arrange() (shared spots merge wires)
         with s.block(f"{r}: {title}"):
             place(sh, s, r, ox, 50.8, mirror="y")
+            prev = None
             for i, net in enumerate(pins, 1):
                 if net is None:
                     s.nc(r, i)
+                    prev = None
                 else:
-                    _pin_out(s, r, i, net)
+                    stg = net == prev and net in ("+BATT", "+5V", "GND")
+                    _pin_out(s, r, i, net, stagger=stg)
+                    prev = None if stg else net
             if title.startswith("SENSE FLEX"):
-                s.nc(r, "MP")
+                s.stub(r, "MP", length=2.54, power="GND")
             ys = [s.pin(r, i)[1] for i in range(1, len(pins) + 1)]
-            s.note(note, ox - 17.78, max(ys) + 10.16, 1.0)
+            s.note(note, ox - 17.78, max(ys) + (17.78 if title.startswith("SENSE FLEX") else 10.16), 1.0)
     with s.block("MOUNTING: 4 x M3, 5 mm from the edges, on 3 mm standoffs (G10 bridge)"):
         for i, h in enumerate(sh.holes):
             place(sh, s, h, 1524 + 15.24 * i, 50.8)

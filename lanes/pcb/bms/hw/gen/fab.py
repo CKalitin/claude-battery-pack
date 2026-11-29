@@ -5,7 +5,7 @@ Writes lanes/pcb/bms/hw/fab/:
   gerbers/  (F.Cu In1.Cu In2.Cu B.Cu, paste, mask, silk, Edge.Cuts) + excellon drill (PTH/NPTH)
   bms-bom.csv      Designator, Qty, Manufacturer, MPN, Description, Package, Type (SMD/THT), DNP rows left out
   bms-cpl.csv      Designator, Mid X, Mid Y, Rotation, Layer (mm, board lower-left origin)
-  bms-schematic.pdf, bms-board.step, bms-fab-notes.md
+  bms-schematic.pdf, bms-assembly.pdf (F.Fab designators + polarity), bms-board.step
 """
 from __future__ import annotations
 
@@ -46,8 +46,11 @@ def main():
     e = b0.GetBoardEdgesBoundingBox()
     ll = pcbnew.VECTOR2I(e.GetLeft(), e.GetBottom())
     ds = b0.GetDesignSettings()
-    if ds.GetAuxOrigin() != ll:
+    tb = b0.GetTitleBlock()
+    if ds.GetAuxOrigin() != ll or tb.GetRevision() != "A":
         ds.SetAuxOrigin(ll)
+        tb.SetTitle("Claude battery pack BMS")
+        tb.SetRevision("A")                  # Gerber job file: rev A (ENIG goes on the order form)
         pcbnew.SaveBoard(PCB, b0)
     shutil.rmtree(OUT, ignore_errors=True)
     g = os.path.join(OUT, "gerbers")
@@ -70,7 +73,7 @@ def main():
     cpl = []
     for fp in board.GetFootprints():
         ref = fp.GetReference()
-        if fp.IsDNP() or fp.IsExcludedFromBOM() or ref.startswith(("TP", "H", "SG")):
+        if fp.IsDNP() or fp.IsExcludedFromBOM() or ref.startswith(("TP", "H", "SG", "FID")):
             continue
         mpn = fp.GetFieldText("MPN") if fp.HasField("MPN") else ""
         mfr = fp.GetFieldText("Manufacturer") if fp.HasField("Manufacturer") else ""
@@ -99,6 +102,9 @@ def main():
     print(f"  BOM: {len(groups)} lines, {sum(len(v) for v in groups.values())} placements")
 
     run("kicad-cli", "sch", "export", "pdf", "-o", os.path.join(OUT, "bms-schematic.pdf"), SCH)
+    # assembly drawing: every designator (F.Fab), pad outlines, polarity marks, DNP crossed out
+    run("kicad-cli", "pcb", "export", "pdf", "--mode-single", "--layers", "F.Fab,F.Silkscreen,Edge.Cuts",
+        "--sp", "--cdnp", "--scale", "0", "--ibt", "-o", os.path.join(OUT, "bms-assembly.pdf"), PCB)
     try:
         run("kicad-cli", "pcb", "export", "step", "--subst-models", "--force", "-o",
             os.path.join(OUT, "bms-board.step"), PCB)
