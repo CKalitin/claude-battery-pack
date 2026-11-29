@@ -41,8 +41,8 @@ CONNS = [
      MJ.format("08A2_2x04"),
      ["+5V", "SH_NSS_5V", "SH_SCK_5V", "SH_MOSI_5V", "GND", "SH_MISO_5V", "SH_OC_5V", None],
      "Chris's new shunt harness ends in an 8-pin Mini-Fit Jr (200 mm; via main-battery\n"
-     "2026-11-28). Pin map is ours, harness built to it ⚠️ confirm with Chris:\n"
-     "row 1 = 5V, NSS, SCK, MOSI; row 2 = GND, MISO, OC, spare. 5 V 30-50 mA ⚠️."),
+     "2026-11-28). Pin map is ours, harness built to it (!) confirm with Chris:\n"
+     "row 1 = 5V, NSS, SCK, MOSI; row 2 = GND, MISO, OC, spare. 5 V 30-50 mA (!)."),
     ("POWER TAPS + CHASSIS (B+, LOAD+, node A, IMD ring lug)", "39-30-1042", "Connector_Generic:Conn_02x02_Top_Bottom",
      MJ.format("04A2_2x02"),
      ["+BATT", "LOAD_P", "GND", "CHASSIS"],
@@ -67,7 +67,7 @@ CONNS = [
     ("INVERTER REMOTE (NTS-400P CN301)", "39-30-1022", "Connector_Generic:Conn_01x02",
      MJ.format("02A2_2x01"),
      ["INV_CN301_A", "INV_CN301_B"],
-     "Dry contact: short = inverter OFF. Levels unpublished ⚠️ (bench)."),
+     "Dry contact: short = inverter OFF. Levels unpublished (!) (bench)."),
     ("LID BUTTON", "39-30-1022", "Connector_Generic:Conn_01x02",
      MJ.format("02A2_2x01"),
      ["BTN_IN", "GND"],

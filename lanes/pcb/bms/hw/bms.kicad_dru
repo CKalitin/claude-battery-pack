@@ -1,0 +1,10 @@
+(version 1)
+# GCT USB4105 land pattern (maker drawing): its own shell pads sit 0.19 mm from its NPTH pegs.
+(rule "USB-C own pegs"
+  (condition "A.Parent == 'J601' && B.Parent == 'J601'")
+  (constraint hole_clearance (min 0.15mm)))
+# High-voltage net classes keep 0.6 mm to other copper, but not between the pads of one
+# part: those gaps are the maker's land pattern (SOT-23, TSDSON-8 FL).
+(rule "HV inside own footprint"
+  (condition "(A.NetClass == 'COIL' || A.NetClass == 'RLY_HV') && A.Parent == B.Parent")
+  (constraint clearance (min 0.2mm)))

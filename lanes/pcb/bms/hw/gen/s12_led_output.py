@@ -17,7 +17,7 @@ SYMBOLS = {
         right=[("5", "OUT", "pwr_out"), None, ("6", "~{FLT}", "oc"), ("7", "ILM", "pas")],
         bottom=[("8,9", "GND", "pwr")],
         ref="U",
-        footprint="Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias",
+        footprint="bms:TI_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
         datasheet="https://www.ti.com/lit/ds/symlink/tps2595.pdf",
         description="4 A eFuse, 5.7 V output clamp, adjustable current limit, latch-off"),
 }

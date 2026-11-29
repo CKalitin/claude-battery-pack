@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import math
 
-BOARD = dict(w=130.0, h=65.0, corner_r=1.0)
+BOARD = dict(w=140.0, h=65.0, corner_r=1.0)
 ORIGIN = (100.0, 100.0)          # KiCad position of the board's top-left corner
 PACK_OFFSET = (-105.0, -20.0)
 
@@ -37,7 +37,7 @@ NETCLASS_PATTERNS = [
     ("Net-(U302-MODE)", "PWR_05A"), ("Net-(C308-Pad1)", "PWR_05A"),
 ]
 
-HOLES = {"H201": (5.0, 5.0), "H202": (125.0, 5.0), "H203": (5.0, 60.0), "H204": (125.0, 60.0)}
+HOLES = {"H201": (5.0, 5.0), "H202": (135.0, 5.0), "H203": (5.0, 60.0), "H204": (135.0, 60.0)}
 
 # --- hand anchors ----------------------------------------------------------------------------
 ANCHORS = {
@@ -47,25 +47,44 @@ ANCHORS = {
     "J203": ("edge", "bottom", 32.0, 180),   # power taps: pack x -73 (< -62 rule)
     "J204": ("edge", "right", 45.0, 270),    # GV14 coil
     "J205": ("edge", "right", 22.0, 270),    # LED board
-    "J206": ("edge", "top", 31.0, 0),        # charger relay
-    "J207": ("edge", "top", 42.0, 0),        # inverter CN301
-    "J208": ("edge", "top", 51.0, 0),        # lid button
-    "J209": ("edge", "top", 60.0, 0),        # box NTC
-    "J601": ("edge", "top", 75.0, 180),      # USB-C (pack x -30)
+    "J206": ("edge", "top", 40.0, 0),        # charger relay
+    "J207": ("edge", "top", 51.0, 0),        # inverter CN301
+    "J208": ("edge", "top", 60.0, 0),        # lid button
+    "J209": ("edge", "top", 69.0, 0),        # box NTC
+    "J601": ("edge", "top", 84.0, 180),      # USB-C (pack x -30)
     # big parts
-    "U401": (17.0, 47.0, 0),                 # BQ7695204 next to the flex
-    "U501": (84.0, 40.0, 270),               # ESP32 module, U.FL toward +x (front)
-    "R911": (74.0, 6.5, 0),                  # AC05 precharge resistor along the bottom edge
+    "U401": (19.0, 46.0, 0),                 # BQ7695204 next to the flex
+    "U501": (91.0, 38.0, 270),               # ESP32 module, U.FL toward +x (front)
+    "R911": (80.0, 6.5, 0),                  # AC05 precharge resistor along the bottom edge
     "U301": (49.0, 14.0, 0),                 # buck
     "L301": (56.0, 8.0, 0),
-    "U302": (61.0, 22.0, 0),                 # 3V3 mux
-    "U303": (70.0, 22.0, 0),                 # LDO
+    "U302": (59.0, 17.0, 0),                 # 3V3 mux
+    "U303": (71.0, 26.5, 0),                 # LDO, toward the ESP32
     "D301": (41.0, 4.0, 90),                 # B+ TVS at J3
-    "U701": (29.0, 30.0, 0),                 # shunt translator near J2
-    "Q801": (103.0, 47.0, 0),                # GV14 FETs next to J4
-    "Q802": (103.0, 41.0, 0),
-    "U1201": (101.0, 22.0, 0),               # LED eFuse next to J5
-    "K1101": (46.0, 33.0, 0),                # inverter latching relay below J207
+    "U701": (28.0, 27.0, 0),                 # shunt translator near J2
+    "Q801": (112.0, 48.0, 0),                # GV14 FETs next to J4
+    "Q802": (112.0, 42.0, 0),
+    "U1201": (110.0, 20.0, 0),               # LED eFuse next to J5
+    "K1101": (52.0, 33.0, 0),                # inverter latching relay below J207
+}
+
+# Functional regions (board coords x0, y0, x1, y1): each sheet's parts are placed inside its
+# region(s) first, the whole board only as a fallback. Signal flow: cells/shunt on the left
+# (-x, the flex and shunt side), power entry and precharge along the bottom (-y, J3), MCU in
+# the middle-right, coil drivers at their connectors.
+REGIONS = {
+    2: [(0, 0, 140, 65)],
+    3: [(37, 0, 66, 22), (62, 20, 78, 32)],        # B+ TVS, buck, 3V3 mux; LDO toward the ESP32
+    4: [(0, 29.5, 36, 65)],                        # BQ7695204 beside the flex (J201)
+    5: [(70, 20, 112, 56), (70, 48, 100, 65)],     # ESP32 support
+    6: [(72, 44, 100, 65)],                        # USB-C under J601
+    7: [(22, 22, 46, 34)],                         # shunt translator beside J202
+    8: [(100, 28, 140, 65)],                       # GV14 drivers at J204
+    9: [(62, 0, 104, 22)],                         # precharge along the bottom
+    10: [(30, 22, 56, 43)],                        # charger-relay drivers under J206
+    11: [(44, 21, 62, 43)],                        # inverter latching relay under J207
+    12: [(96, 0, 140, 30)],                        # LED eFuse at J205
+    13: [(50, 21, 78, 43), (37, 18, 62, 26)],      # NTC bias, IMD
 }
 
 # placer priority: parts whose refs match these prefixes go first (decoupling at pins)

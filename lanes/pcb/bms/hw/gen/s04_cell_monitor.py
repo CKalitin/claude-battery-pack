@@ -125,7 +125,7 @@ def spec(sh):
     sh.c_col = sh.C("1u", "50V", "X7R", "0805", mpn="CC0805KKX7R9BB105", mfr="Yageo",
                     datasheet=DS_YAGEO_X7R)
     q = sh.q = sh.part("Q", "Transistor_BJT:Q_NPN_BCE", "FCX491ATA",
-                       "Package_TO_SOT_SMD:SOT-89-3", "FCX491ATA", "Diodes Incorporated",
+                       "bms:Diodes_SOT89-3", "FCX491ATA", "Diodes Incorporated",
                        Description="NPN 40 V 1 A, SOT-89: 1 = B, 2 = C (tab), 3 = E")
     sh.r_breg = r_yageo("10M")
     sh.c_regin = c_samsung("22n", "50V", "0402", "CL05B223KB5NNNC")

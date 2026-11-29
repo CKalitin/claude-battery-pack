@@ -1,0 +1,13 @@
+p1.svg	root
+p2.svg	2. CONNECTORS
+p3.svg	3. POWER
+p4.svg	6. USB-C
+p5.svg	4. CELL MONITOR
+p6.svg	7. SHUNT INTERFACE
+p7.svg	13. ANALOG SENSE
+p8.svg	5. MCU
+p9.svg	8. CONTACTOR
+p10.svg	9. PRECHARGE
+p11.svg	10. CHARGER RELAY
+p12.svg	11. INVERTER REMOTE
+p13.svg	12. LED OUTPUT

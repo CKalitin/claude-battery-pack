@@ -1,0 +1,218 @@
+(footprint "Diodes_SOT89-3"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Diodes Inc. SOT89 suggested pad layout (FCX491A datasheet DS33055 Rev. 6-2, p.6). Pad 1 = B, 2 = C (tab), 3 = E")
+	(tags "Diodes SOT89 FCX491A")
+	(property "Reference" "REF**"
+		(at 0 -3.4 0)
+		(layer "F.SilkS")
+		(uuid "3f075d59-36eb-559a-a1d7-56876af51b94")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Diodes_SOT89-3"
+		(at 0 3.4 0)
+		(layer "F.Fab")
+		(uuid "2f2fa036-d8fc-54b4-865e-7a9fe018440c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bd5575e7-6231-56ec-8f86-65724303b970")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cb8342c8-b29a-58e8-8c1e-751960a8162a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.36 -2.41)
+		(end -1.36 -2.05)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6967ce40-d750-52c8-a45b-49508e0ecc5c")
+	)
+	(fp_line
+		(start -1.36 -2.41)
+		(end 1.36 -2.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "7ec1c874-4f7f-506c-8386-3fcf4196074b")
+	)
+	(fp_line
+		(start -1.36 2.41)
+		(end -1.36 2.05)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "68f268cf-0a1d-5865-9d6d-909ad05a76cb")
+	)
+	(fp_line
+		(start -1.36 2.41)
+		(end 1.36 2.41)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "360ff82b-9b5b-5866-8d6f-911763f32419")
+	)
+	(fp_line
+		(start 1.36 -2.41)
+		(end 1.36 -1.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5e638129-5a21-51c7-8657-458ae7eef812")
+	)
+	(fp_line
+		(start 1.36 2.41)
+		(end 1.36 1.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "89b3b010-59ed-57fc-93b7-0a1e73b35820")
+	)
+	(fp_poly
+		(pts
+			(xy -2.72 -1.5) (xy -3.05 -1.74) (xy -3.05 -1.26)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "7150914b-f5bb-5880-b548-45f42bd9589f")
+	)
+	(fp_rect
+		(start -2.75 -2.55)
+		(end 2.28 2.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "07414b1c-2c91-57a8-ab30-b198329ae843")
+	)
+	(fp_poly
+		(pts
+			(xy 1.25 -0.87) (xy 1.8 -0.87) (xy 1.8 0.87) (xy 1.25 0.87)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "ca508b43-4ebe-52a4-80f7-4b4845494912")
+	)
+	(fp_poly
+		(pts
+			(xy -0.65 -2.25) (xy 1.25 -2.25) (xy 1.25 2.25) (xy -1.25 2.25) (xy -1.25 -1.65)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "c7d8ab96-78cf-5e88-874f-18a52a24b770")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "6f0f7d43-a5e5-5ef9-a36a-66a24efdfd7b")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.09)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -1.635 -1.5)
+		(size 1.73 0.58)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "c5382638-bc82-5af5-9a3f-65bf1d35ad12")
+	)
+	(pad "2" smd custom
+		(at 0.5 0)
+		(size 0.5 0.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -3 -0.38) (xy -1.5 -0.38) (xy -1.5 -0.9665) (xy 1.53 -0.9665) (xy 1.53 0.9665) (xy -1.5 0.9665)
+					(xy -1.5 0.38) (xy -3 0.38)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "deef7231-c898-55e4-ba06-d9ef2c71095a")
+	)
+	(pad "3" smd rect
+		(at -1.635 1.5)
+		(size 1.73 0.58)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b41fae5a-8a00-5f26-bfd4-29bcbe120b4b")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-89-3.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -163,7 +163,16 @@ def place_all(board, fps, P, pinnet):
                 ty = sum((b + d) / 2 for a, b, c, d in pts) / len(pts)
             else:
                 tx, ty = (bx0 + bx1) / 2, (by0 + by1) / 2
-        if not place_near(fp, tx, ty, t, occ, (bx0 + EDGE, by0 + EDGE, bx1 - EDGE, by1 - EDGE)):
+        regions = []
+        for (x0, y0, x1, y1) in getattr(P, "REGIONS", {}).get(sheet_of(ref), []):
+            kx0, ky1 = kic(x0, y0)
+            kx1, ky0 = kic(x1, y1)
+            regions.append((max(kx0, bx0 + EDGE), max(ky0, by0 + EDGE), min(kx1, bx1 - EDGE), min(ky1, by1 - EDGE)))
+        ok = regions and place_near(fp, tx, ty, t, occ, regions)
+        if not ok:
+            print(f"  {ref}: no room in its region, placed on the open board")
+            ok = place_near(fp, tx, ty, t, occ, [(bx0 + EDGE, by0 + EDGE, bx1 - EDGE, by1 - EDGE)])
+        if not ok:
             print(f"  could not place {ref}")
         else:
             occ.add(crtyd(fp))
@@ -176,10 +185,13 @@ def place_all(board, fps, P, pinnet):
     print(f"  placed {len(placed)} parts; courtyard occupancy {used / area:.0%} of {W:.0f} x {H:.0f} mm")
 
 
-def place_near(fp, tx, ty, ties, occ, bounds, rmax=40.0):
+def _inside(rect, regions):
+    return any(rect[0] >= a and rect[1] >= b and rect[2] <= c and rect[3] <= d for a, b, c, d in regions)
+
+
+def place_near(fp, tx, ty, ties, occ, regions, rmax=60.0):
     """Spiral outward from (tx, ty); at each candidate try 4 rotations; among legal poses
     in the first ring that has any, take the one with the shortest pad-to-tie distance."""
-    bx0, by0, bx1, by1 = bounds
     offsets = {}
     for rot in (0, 90, 180, 270):
         set_pose(fp, 0, 0, rot)
@@ -197,7 +209,7 @@ def place_near(fp, tx, ty, ties, occ, bounds, rmax=40.0):
             cx, cy = tx + r * math.cos(a), ty + r * math.sin(a)
             for rot, (ox, oy, w, h, pads) in offsets.items():
                 rect = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
-                if rect[0] < bx0 or rect[1] < by0 or rect[2] > bx1 or rect[3] > by1:
+                if not _inside(rect, regions):
                     continue
                 if not occ.free(rect):
                     continue

@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Fab package for PCBWay / NextPCB turnkey PCBA: python3 fab.py
+
+Writes lanes/pcb/bms/hw/fab/:
+  gerbers/  (F.Cu In1.Cu In2.Cu B.Cu, paste, mask, silk, Edge.Cuts) + excellon drill (PTH/NPTH)
+  bms-bom.csv      Designator, Qty, Manufacturer, MPN, Description, Package, Type (SMD/THT), DNP rows left out
+  bms-cpl.csv      Designator, Mid X, Mid Y, Rotation, Layer (mm, board lower-left origin)
+  bms-schematic.pdf, bms-board.step, bms-fab-notes.md
+"""
+from __future__ import annotations
+
+import csv
+import os
+import re
+import shutil
+import subprocess
+import zipfile
+from collections import defaultdict
+
+import pcbnew
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HW = os.path.abspath(os.path.join(HERE, ".."))
+PCB = os.path.join(HW, "bms.kicad_pcb")
+SCH = os.path.join(HW, "bms.kicad_sch")
+OUT = os.path.join(HW, "fab")
+
+LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
+
+
+def run(*args):
+    r = subprocess.run(list(args), capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"{args[:4]} failed:\n{r.stdout}\n{r.stderr}")
+    return r.stdout
+
+
+def natural(ref):
+    m = re.match(r"([A-Za-z#]+)(\d+)", ref)
+    return (m.group(1), int(m.group(2))) if m else (ref, 0)
+
+
+def main():
+    shutil.rmtree(OUT, ignore_errors=True)
+    g = os.path.join(OUT, "gerbers")
+    os.makedirs(g)
+    run("kicad-cli", "pcb", "export", "gerbers", "--layers", LAYERS, "--subtract-soldermask",
+        "--use-drill-file-origin", "-o", g + "/", PCB)
+    run("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th",
+        "--drill-origin", "plot", "--generate-map", "--map-format", "pdf", "-o", g + "/", PCB)
+    with zipfile.ZipFile(os.path.join(OUT, "bms-gerbers.zip"), "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(os.listdir(g)):
+            z.write(os.path.join(g, f), f)
+
+    board = pcbnew.LoadBoard(PCB)
+    bb = board.GetBoardEdgesBoundingBox()
+    x0, y1 = pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetBottom())
+
+    # BOM grouped by MPN; CPL per part
+    groups = defaultdict(list)
+    cpl = []
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        if fp.IsDNP() or fp.IsExcludedFromBOM() or ref.startswith(("TP", "H", "SG")):
+            continue
+        mpn = fp.GetFieldText("MPN") if fp.HasField("MPN") else ""
+        mfr = fp.GetFieldText("Manufacturer") if fp.HasField("Manufacturer") else ""
+        desc = fp.GetFieldText("Description") if fp.HasField("Description") else ""
+        thru = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in fp.Pads())
+        pkg = fp.GetFPID().GetLibItemName().wx_str() if hasattr(fp.GetFPID().GetLibItemName(), "wx_str") else str(fp.GetFPID().GetLibItemName())
+        key = (mpn, mfr, fp.GetValue(), pkg, "THT" if thru else "SMD")
+        groups[key].append(ref)
+        pos = fp.GetPosition()
+        cpl.append((ref, round(pcbnew.ToMM(pos.x) - x0, 3), round(y1 - pcbnew.ToMM(pos.y), 3),
+                    round(fp.GetOrientationDegrees() % 360, 1), "Top" if fp.GetLayer() == pcbnew.F_Cu else "Bottom"))
+        if not mpn:
+            print(f"  WARNING {ref} has no MPN")
+    with open(os.path.join(OUT, "bms-bom.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Item", "Designator", "Qty", "Manufacturer", "Manufacturer Part Number", "Value", "Package", "Type"])
+        for i, (k, refs) in enumerate(sorted(groups.items(), key=lambda kv: natural(sorted(kv[1], key=natural)[0])), 1):
+            mpn, mfr, val, pkg, typ = k
+            w.writerow([i, ",".join(sorted(refs, key=natural)), len(refs), mfr, mpn, val, pkg, typ])
+    with open(os.path.join(OUT, "bms-cpl.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Designator", "Mid X", "Mid Y", "Rotation", "Layer"])
+        for row in sorted(cpl, key=lambda r: natural(r[0])):
+            w.writerow(row)
+    print(f"  BOM: {len(groups)} lines, {sum(len(v) for v in groups.values())} placements")
+
+    run("kicad-cli", "sch", "export", "pdf", "-o", os.path.join(OUT, "bms-schematic.pdf"), SCH)
+    try:
+        run("kicad-cli", "pcb", "export", "step", "--subst-models", "--force", "-o",
+            os.path.join(OUT, "bms-board.step"), PCB)
+    except RuntimeError as e:
+        print("  STEP export failed:", str(e)[:200])
+    print("  wrote", OUT)
+
+
+if __name__ == "__main__":
+    main()
