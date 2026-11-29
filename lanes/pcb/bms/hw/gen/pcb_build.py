@@ -163,7 +163,7 @@ def setup_board(board, P):
     # inner layers are planes: Freerouting must not route on them (it cut the +BATT plane once)
     board.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER)
     board.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_POWER)
-    ds.m_ViasMinSize = MM(0.6)
+    ds.m_ViasMinSize = MM(0.5)          # 0.5/0.2 dog-bone vias in crowded spots (PCBWay annular ring 0.15)
     ds.m_MinThroughDrill = MM(0.2)      # footprint thermal vias (ESP32, WSON) are 0.2 mm; PCBWay min 0.2
     ds.m_CopperEdgeClearance = MM(0.3)
     ds.m_HoleClearance = MM(0.25)

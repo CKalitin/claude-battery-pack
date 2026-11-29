@@ -103,17 +103,22 @@ def _pad(board, ref, num):
     return next(p for p in board.FindFootprintByReference(ref).Pads() if p.GetNumber() == num)
 
 
+def add_pretrack(board, entry):
+    ra, pa, (adx, ady), rb, pb, (bdx, bdy), w, lay = entry
+    A, B = _pad(board, ra, pa), _pad(board, rb, pb)
+    t = pcbnew.PCB_TRACK(board)
+    t.SetStart(pcbnew.VECTOR2I(A.GetPosition().x + MM(adx), A.GetPosition().y + MM(ady)))
+    t.SetEnd(pcbnew.VECTOR2I(B.GetPosition().x + MM(bdx), B.GetPosition().y + MM(bdy)))
+    t.SetWidth(MM(w))
+    t.SetLayer(pcbnew.F_Cu if lay == "F" else pcbnew.B_Cu)
+    t.SetNet(A.GetNet())
+    t.SetLocked(True)
+    board.Add(t)
+
+
 def preroute(board):
-    for ra, pa, (adx, ady), rb, pb, (bdx, bdy), w, lay in PRETRACKS:
-        A, B = _pad(board, ra, pa), _pad(board, rb, pb)
-        t = pcbnew.PCB_TRACK(board)
-        t.SetStart(pcbnew.VECTOR2I(A.GetPosition().x + MM(adx), A.GetPosition().y + MM(ady)))
-        t.SetEnd(pcbnew.VECTOR2I(B.GetPosition().x + MM(bdx), B.GetPosition().y + MM(bdy)))
-        t.SetWidth(MM(w))
-        t.SetLayer(pcbnew.F_Cu if lay == "F" else pcbnew.B_Cu)
-        t.SetNet(A.GetNet())
-        t.SetLocked(True)
-        board.Add(t)
+    for entry in PRETRACKS:
+        add_pretrack(board, entry)
     for w, lay, pts in PREPATHS:
         xy = [(_pad(board, r, n).GetPosition().x + MM(dx), _pad(board, r, n).GetPosition().y + MM(dy))
               for r, n, dx, dy in pts]
@@ -156,12 +161,16 @@ def main():
         os.remove(ses)
     ok = pcbnew.ExportSpecctraDSN(board, dsn)
     print("  DSN export:", ok)
+    # KiCad writes no (control) scope, and Freerouting then allows vias at SMD pins: ~200 vias landed
+    # in pads (layout re-review B1). Freerouting reads (structure (control (via_at_smd off))).
+    txt = open(dsn).read()
+    assert "(structure" in txt and "via_at_smd" not in txt
+    txt = txt.replace("(structure", "(structure\n    (control\n      (via_at_smd off)\n    )", 1)
+    open(dsn, "w").write(txt)
     log = os.path.join(WORK, "freerouting.log")
     with open(log, "w") as f:
-        # fanout off: Freerouting 2.6's fanout pass drops ~300 vias into SMD pads despite (attach off)
-        # (layout re-review B1); viapad.py gates the result
+        # fanout stays on (off left 10 unrouted, pass r5); with via_at_smd off its vias sit beside the pins
         subprocess.run([FR, "-de", dsn, "-do", ses, "--router.autorouter.max_passes=" + str(passes),
-                        "--router.fanout.enabled=false",
                         "--router.optimizer.max_passes=4", "--router.max_threads=6"],
                        stdout=f, stderr=subprocess.STDOUT, timeout=7200)
     if not os.path.exists(ses):
