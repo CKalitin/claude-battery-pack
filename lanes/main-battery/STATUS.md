@@ -2,7 +2,7 @@
 
 Current task: v17 matches pcb's BMS rev A (e466004); waiting on Chris's facet pick.
 Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); confirm J2 shunt pin order (1 +5V, 2 NSS, 3 SCK, 4 MOSI, 5 GND, 6 MISO, 7 OC, 8 spare); confirm the email-style rule wording. Zep (NextPCB): sponsorship + harness reply.
-Next step: apply the facet pick as the v17 default and re-run all checks; update v17 if pcb's mech report moves anything.
+Next step: after the VM restart (ops, RAM 11 → 6 GiB): apply the facet pick as the v17 default and re-run all checks, one job at a time.
 Last result: J6 THT slot matched to pcb's mech report (x −72.2…−59.8); H5 fused, J6 keyed 2×3; 0 interferences, clearance + assembly PASS; SCS $1,832.
 
 ## Teammates
