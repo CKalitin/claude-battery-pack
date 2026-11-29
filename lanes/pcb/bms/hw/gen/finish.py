@@ -37,7 +37,8 @@ ESCAPE = {"U301": 0.12}        # footprints whose own pads may sit at this clear
 PAIR = {frozenset({"/8. CONTACTOR/GV14_MID", "Net-(D801-K)"}): 0.2,
         # Q1001 clamps CHG_RLY_X - CHG_MID to its own avalanche (<= ~75 V): IPC-2221B B2 0.6 mm
         frozenset({"/CHG_RLY_X", "/10. CHARGER RELAY/CHG_MID"}): 0.6}
-EPS = 0.03                     # mm added to every clearance: grid and polygon rounding
+EPS = 0.03                     # mm added to via clearances (a via centre snaps to the 0.05 mm grid); tracks keep
+                               # the exact value so a 0.2 mm track still fits between 0.5 mm-pitch pins
 VIA_COST = 30                  # cells
 LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
 
@@ -154,13 +155,15 @@ def route_one(board, a_it, a_pos, b_it, b_pos, width=None, via_cost=None, margin
             if is_pad and not it.HasHole():             # no via in an SMD pad of our own net
                 g.draw_poly(via, inflated(it, it.GetLayer(), vd / 2 + 0.05))
             continue
-        c = PAIR.get(frozenset({netname, it.GetNetname()}), max(cc, item_clearance(it))) + EPS
+        c = PAIR.get(frozenset({netname, it.GetNetname()}), max(cc, item_clearance(it)))
+        if it.GetClass() == "PCB_VIA":
+            c += 0.01                                   # diagonal grid steps clip round obstacles
         esc = is_pad and it.GetParentFootprint() in esc_fps
         for l in LAYERS:
             if not it.IsOnLayer(l):
                 continue
             g.draw_poly(trk[l], inflated(it, l, c + w / 2))
-            g.draw_poly(via, inflated(it, l, c + vd / 2))
+            g.draw_poly(via, inflated(it, l, c + EPS + vd / 2))
             if esc:
                 g.draw_poly(relaxed[l], inflated(it, l, ESCAPE[it.GetParentFootprint().GetReference()] + w / 2))
             else:
@@ -173,8 +176,26 @@ def route_one(board, a_it, a_pos, b_it, b_pos, width=None, via_cost=None, margin
     vblock = np.array(via, dtype=bool).T
     # A*
     L = {l: k for k, l in enumerate(LAYERS)}
-    starts = [(g.ij(ax, ay), L[l]) for l in alay]
-    goals = {(g.ij(bx, by), L[l]) for l in blay}
+    def inside(pad, lays):
+        """Free cells where a track end (radius w/2) sits wholly on the pad: a route may start anywhere
+        on its own pad, so it can leave from the side away from a close neighbour pad."""
+        if pad is None:
+            return []
+        bb = pad.GetBoundingBox()
+        i0, j0 = g.ij(pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetTop()))
+        i1, j1 = g.ij(pcbnew.ToMM(bb.GetRight()), pcbnew.ToMM(bb.GetBottom()))
+        r = w / 2
+        out = []
+        for i in range(max(0, i0), min(g.nx, i1 + 1)):
+            for j in range(max(0, j0), min(g.ny, j1 + 1)):
+                x, y = g.xy(i, j)
+                if all(pad.HitTest(pcbnew.VECTOR2I(MM(x + dx), MM(y + dy)))
+                       for dx, dy in ((0, 0), (r, 0), (-r, 0), (0, r), (0, -r))):
+                    out += [((i, j), L[l]) for l in lays if not blocked[l][i, j]]
+        return out
+
+    starts = inside(apad, alay) or [(g.ij(ax, ay), L[l]) for l in alay]
+    goals = set(inside(bpad, blay)) or {(g.ij(bx, by), L[l]) for l in blay}
     gi, gj = g.ij(bx, by)
     for (i, j), k in list(starts) + list(goals):
         blocked[LAYERS[k]][i, j] = False

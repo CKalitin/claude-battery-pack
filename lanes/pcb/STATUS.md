@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS overnight pass: fixing layout review (FIX THEN ORDER: 0 blocker, 3 major, 8 minor); rev-3 placement (J206 2x3) routed by Freerouting; finishing passes running
+Current task: BMS overnight pass: routing r4 (Freerouting with the 1.25 mm charger-relay X route locked in first)
 Blockers: none
-Next step: rip-up + finish for the boxed-in CHG_RLY_X route (1.25 mm), then widen/trunk/silk, DRC 0, fab, mech report, re-review
-Last result: CHG_RLY_X routed at 1.25 mm after rip-up (R1005 turned, X-MID 0.6 mm rule); 1 net (SH_SCK) + 1 clearance left before widen/trunk/silk
+Next step: finish/widen/trunk/silk, DRC 0, fab package, mech report to main-battery, fresh layout re-review (ordering NOT done; needs Chris)
+Last result: r3 + rip-up routed X at 1.25 mm but left 2 SPI nets unroutable at U401; X path now a locked pre-route (route.py PREPATHS), R1005 turned (placement NEAR)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

@@ -86,6 +86,17 @@ PREVIAS = [
 ]
 
 
+# PREPATHS: locked polylines, each point (ref, pad, dx, dy) from that pad's centre; (width mm, layer, points).
+# CHG_RLY_X (RLY_X, 1.25 mm): Freerouting fills the space this route needs before it reaches it, so
+# it goes in first: J206.3 (far row) round the right end of J206, into Q1001's drain from above,
+# and a branch to R1005's X pad (path found by finish.py/ripup.py on routing pass 3).
+PREPATHS = [
+    (0.4, "F", [("J206", "3", 0.602, 1.5), ("J206", "3", 2.852, 3.75), ("J206", "3", 2.852, 7.15),
+                ("Q1001", "3", 1.1, -0.104), ("Q1001", "3", 0.1, -0.104)]),
+    (0.4, "F", [("Q1001", "3", 1.15, -0.1), ("R1005", "1", -0.138, -1.383), ("R1005", "1", -0.138, -0.283)]),
+]
+
+
 def _pad(board, ref, num):
     return next(p for p in board.FindFootprintByReference(ref).Pads() if p.GetNumber() == num)
 
@@ -101,6 +112,19 @@ def preroute(board):
         t.SetNet(A.GetNet())
         t.SetLocked(True)
         board.Add(t)
+    for w, lay, pts in PREPATHS:
+        xy = [(_pad(board, r, n).GetPosition().x + MM(dx), _pad(board, r, n).GetPosition().y + MM(dy))
+              for r, n, dx, dy in pts]
+        net = _pad(board, pts[0][0], pts[0][1]).GetNet()
+        for (x0, y0), (x1, y1) in zip(xy, xy[1:]):
+            t = pcbnew.PCB_TRACK(board)
+            t.SetStart(pcbnew.VECTOR2I(int(x0), int(y0)))
+            t.SetEnd(pcbnew.VECTOR2I(int(x1), int(y1)))
+            t.SetWidth(MM(w))
+            t.SetLayer(pcbnew.F_Cu if lay == "F" else pcbnew.B_Cu)
+            t.SetNet(net)
+            t.SetLocked(True)
+            board.Add(t)
     sys.path.insert(0, HERE)
     import placement as P
     for ref, num, dx, dy in PREVIAS:

@@ -36,7 +36,21 @@ def hits(item):
     return any(x0 < c[2] and x1 > c[0] and y0 < c[3] and y1 > c[1] for c in CORRIDORS)
 
 
+def rip_nets(names):
+    """python3 ripup.py --nets NET...: remove every unlocked track/via of these nets, then finish.py."""
+    b = pcbnew.LoadBoard(R.PCB)
+    gone = [t for t in b.GetTracks() if t.GetNetname() in names and not t.IsLocked()]
+    for t in gone:
+        b.Remove(t)
+    print(f"  ripped {len(gone)} tracks/vias of {', '.join(names)}")
+    pcbnew.SaveBoard(R.PCB, b)
+    sys.stdout.flush()
+    os.execv(sys.executable, [sys.executable, os.path.join(HERE, "finish.py")])
+
+
 def main():
+    if "--nets" in sys.argv:
+        rip_nets(sys.argv[sys.argv.index("--nets") + 1:])
     b = pcbnew.LoadBoard(R.PCB)
     for ref, rot in ROTATE.items():
         fp = b.FindFootprintByReference(ref)
