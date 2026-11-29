@@ -67,7 +67,7 @@ def strip(board, keep_zones=False):
 #          Infineon's PG-TSDSON-8 FL pattern, so no track can leave it under the COIL clearance;
 #          1.6 mm straight out of the package, then Freerouting takes over 0.8 mm clear.
 #  U701-14: +5V (PWR_2A, 0.8 mm) into a 0.65 mm-pitch TSSOP pin; 0.4 mm neck 1.5 mm long.
-PREROUTE = [("Q801", "4", 0.0, -1.6, 0.25), ("U701", "14", 1.55, 0.0, 0.4)]
+PREROUTE = [("U701", "14", 1.55, 0.0, 0.4)]   # Q801-4: finish.py (net-pair rule) instead
 
 
 def preroute(board):
@@ -110,8 +110,8 @@ def main():
         sys.exit(1)
     ok = pcbnew.ImportSpecctraSES(board, ses)
     print("  SES import:", ok)
-    add_zone(board, "GND", pcbnew.F_Cu, prio=0)
-    add_zone(board, "GND", pcbnew.B_Cu, prio=0)
+    add_zone(board, "GND", pcbnew.F_Cu, prio=0, thermal=False)
+    add_zone(board, "GND", pcbnew.B_Cu, prio=0, thermal=False)
     fill(board)
     pcbnew.SaveBoard(PCB, board)
     drc()

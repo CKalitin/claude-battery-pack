@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS overnight pass: routing pass 4 (pass 3 timed out in the optimiser; adding pre-routed escapes for Q801 gate and U701 +5V)
+Current task: BMS overnight pass: routing pass 4 done (2 unconnected, 5 starved thermals); finishing the last 2 connections
 Blockers: none
 Next step: DRC to 0, silk pass, fab package, independent layout review (pcb-review-layout), fixes, final STATUS for Chris
-Last result: pass 3 autorouter left 2 unroutable connections (Q801-4 gate 0.2 mm from a coil pad; 0.8 mm +5V into a TSSOP pin); schematic reviewed + fixed; main-battery v17 has the 140 x 65 board (0 clashes)
+Last result: pass 4 routed all but Q801 gate -> D801 and U301 VOUT sense; silk warnings traced to visible MPN fields (fixed in silk.py/pcb_build.py)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

@@ -131,9 +131,8 @@ def main():
     b = pcbnew.LoadBoard(PCB)
     edge = b.GetBoardEdgesBoundingBox()
     inner = (edge.GetLeft() + MM(0.5), edge.GetTop() + MM(0.5), edge.GetRight() - MM(0.5), edge.GetBottom() - MM(0.5))
-    for d in b.GetDrawings():                           # idempotent: an earlier title leaves silk
-        if d.GetLayer() == pcbnew.F_SilkS and d.GetClass() == "PCB_TEXT":
-            d.SetLayer(pcbnew.F_Fab)
+    TITLE = "Claude battery pack BMS  rev A  2026-11"
+    old_titles = [d for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetText() == TITLE]
     for fp in b.GetFootprints():                        # schematic fields: F.Fab, hidden
         for f in fp.GetFields():
             if not (f.IsReference() or f.IsValue()):
@@ -171,7 +170,7 @@ def main():
         cb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
         cx, cy = cb.GetCenter().x, cb.GetCenter().y
         ok = False
-        for size in (1.0, 0.8, 0.6):
+        for size in (1.0, 0.8):                     # PCBWay / board rule: >= 0.8 mm
             t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
             t.SetTextThickness(MM(0.15 * size))
             for g in (0.2, 0.7, 1.4):
@@ -198,19 +197,44 @@ def main():
                     break
             if ok:
                 break
+        if not ok:                       # last try: on the body, clear of pads, vias and other refs
+            t.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8)))
+            t.SetTextThickness(MM(0.12))
+            for ang in (0, 90):
+                t.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
+                t.SetPosition(pcbnew.VECTOR2I(int(cx), int(cy)))
+                r = rect(t.GetBoundingBox(), 0.1)
+                if not any(hit(r, o) for o in obstacles[len(silk_lines):]) and not any(hit(r, o) for o in placed):
+                    placed.append(r)
+                    ok = True
+                    moved += 1
+                    break
         if not ok:
             t.SetLayer(pcbnew.F_Fab)     # no clean spot: assembly drawing only
             hidden += 1
-    # board title
-    title = pcbnew.PCB_TEXT(b)
-    title.SetText("Claude battery pack BMS  rev A  2026-11")
+    # board title (re-used on re-runs)
+    title = old_titles[0] if old_titles else pcbnew.PCB_TEXT(b)
+    title.SetText(TITLE)
     title.SetLayer(pcbnew.F_SilkS)
     title.SetTextSize(pcbnew.VECTOR2I(MM(1.2), MM(1.2)))
     title.SetTextThickness(MM(0.18))
-    title.SetPosition(pcbnew.VECTOR2I(edge.GetLeft() + MM(70), edge.GetBottom() - MM(1.6)))
-    tr = rect(title.GetBoundingBox(), 0.1)
-    if not any(hit(tr, o) for o in obstacles + placed):
+    for d in old_titles[1:]:
+        d.SetLayer(pcbnew.F_Fab)
+    placed_title = False
+    W, H = P.BOARD["w"], P.BOARD["h"]
+    spots = [(x, -y) for y in [1.6 + 0.5 * k for k in range(int(H * 2) - 6)] for x in range(18, int(W) - 17, 2)]
+    for fx, fy in spots:                             # nearest the bottom edge first
+        title.SetPosition(pcbnew.VECTOR2I(edge.GetLeft() + MM(fx), edge.GetBottom() + MM(fy)))
+        tr = rect(title.GetBoundingBox(), 0.1)
+        if tr[0] > inner[0] and tr[2] < inner[2] and tr[1] > inner[1] and tr[3] < inner[3] \
+                and not any(hit(tr, o) for o in obstacles + placed):
+            placed_title = True
+            break
+    if not placed_title:
+        title.SetLayer(pcbnew.F_Fab)
+    if not old_titles:
         b.Add(title)
+    print("  title on silk" if placed_title else "  title: no clear spot, on F.Fab")
     pcbnew.SaveBoard(PCB, b)
     print(f"  silk: {moved} references on silk, {hidden} on F.Fab only")
 

@@ -12,8 +12,14 @@
 (rule "HV inside own footprint"
   (condition "(A.NetClass == 'COIL' || A.NetClass == 'RLY_HV') && A.Parent == B.Parent")
   (constraint clearance (min 0.2mm)))
-# Q801's gate pad is 0.21 mm from its own source pad (GV14_MID) in Infineon's PG-TSDSON-8 FL
-# pattern; its locked escape track (route.py PREROUTE) inside the courtyard keeps >= 0.3 mm.
-(rule "Q801 gate escape"
-  (condition "A.NetClass == 'COIL' && A.Parent == 'Q801' && B.NetName == 'Net-(D801-K)' && B.intersectsCourtyard('Q801')")
+# Q801's gate net and its source (GV14_MID) differ by at most 5 V: D801 (BAS116, anode on
+# GV14_MID) clamps the gate to >= GV14_MID - 0.7 V and the 5 V buffer limits it above, so the
+# COIL class's HV clearance does not apply between these two nets (Q801 pads 3-4 are 0.21 mm apart).
+(rule "Q801 gate to source, clamped by D801"
+  (condition "A.NetName == '/8. CONTACTOR/GV14_MID' && B.NetName == 'Net-(D801-K)'")
   (constraint clearance (min 0.2mm)))
+# U301's VOUT sense pad sits 0.14 mm from its own PGND pad (TI RAK0009A); the track leaving it
+# inside the courtyard keeps the land pattern's own 0.12 mm.
+(rule "LMR60430 pin escape"
+  (condition "A.Parent == 'U301' && B.Type == 'Track' && B.intersectsCourtyard('U301')")
+  (constraint clearance (min 0.12mm)))
