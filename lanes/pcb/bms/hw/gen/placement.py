@@ -26,9 +26,9 @@ NETCLASSES = {
     # pins sit 0.53 mm apart by the maker's land pattern, so 0.6 (B2, uncoated) can't be met at the pads.
     "COIL":    (1.0, 0.5, 0.8, 0.4),    # GV14 low side: 5.2 A for 75 ms -> ~9 C rise in 1.0 mm 1 oz (Onderdonk, adiabatic); X2 kicks to ~70 V
     "RLY_HV":  (0.4, 0.5, 0.6, 0.3),    # charger-relay coil node: <= ~150 V with both clamps
-    "PWR_2A":  (1.0, 0.2, 0.8, 0.4),    # +5V (buck 3 A max), LED rail, buck SW node
-    "PRE":     (0.8, 0.2, 0.8, 0.4),    # precharge path B+ -> FETs -> AC05 -> LOAD+ (1.46 A, 0.5 s)
-    "PWR_05A": (0.5, 0.2, 0.6, 0.3),    # +BATT taps (the In2 plane carries the current), +3V3, VBUS, LDO in
+    "PWR_2A":  (0.8, 0.2, 0.8, 0.4),    # +5V, LED rail, buck SW node: 2 A in 0.8 mm 1 oz outer ~10 C rise (IPC-2152)
+    "PRE":     (0.6, 0.2, 0.6, 0.3),    # precharge path B+ -> FETs -> AC05 -> LOAD+ (1.46 A for <= 0.5 s)
+    "PWR_05A": (0.4, 0.2, 0.6, 0.3),    # +BATT taps (the In2 plane carries the current), +3V3 (<= 0.37 A), VBUS, LDO in
 }
 NETCLASS_PATTERNS = [
     ("/GV14_X2", "COIL"), ("/8. CONTACTOR/GV14_MID", "COIL"),

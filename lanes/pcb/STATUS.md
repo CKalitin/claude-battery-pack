@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS overnight pass: schematic reviewed and fixed (0 BLOCKER; M1/M2 fixed, commit 83f49be); board 140 x 65 placed (buck loop by hand), routing pass running; main-battery has the Mini-Fit placement in v17 (0 clashes)
+Current task: BMS overnight pass: routing pass 3 running (inner layers locked as planes, 0.2 mm default clearance); pass 2 reached 2 DRC errors / 2 unconnected
 Blockers: none
-Next step: DRC to 0 errors / 0 unconnected, fab package (fab.py), independent layout review, final STATUS for Chris
-Last result: spec/requests/pcb-bms-minifit.md (pin maps, connector + THT positions) accepted by main-battery (v17 2ee15b6)
+Next step: DRC to 0, silk pass, fab package, independent layout review (pcb-review-layout), fixes, final STATUS for Chris
+Last result: schematic reviewed + fixed; main-battery v17 has the 140 x 65 Mini-Fit board (0 clashes); fab notes in lanes/pcb/bms/hw/fab-notes.md
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

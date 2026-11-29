@@ -99,7 +99,10 @@ def setup_board(board, P):
     ds.SetBoardThickness(MM(1.6))
     # PCBWay/NextPCB 4-layer standard capability is 0.1/0.1 mm, 0.2 mm drill; we stay well inside it.
     ds.m_TrackMinWidth = MM(0.15)
-    ds.m_MinClearance = MM(0.15)
+    ds.m_MinClearance = MM(0.1)          # fab floor (PCBWay 4-layer 0.09 mm); net classes set the real rules
+    # inner layers are planes: Freerouting must not route on them (it cut the +BATT plane once)
+    board.SetLayerType(pcbnew.In1_Cu, pcbnew.LT_POWER)
+    board.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_POWER)
     ds.m_ViasMinSize = MM(0.6)
     ds.m_MinThroughDrill = MM(0.2)      # footprint thermal vias (ESP32, WSON) are 0.2 mm; PCBWay min 0.2
     ds.m_CopperEdgeClearance = MM(0.3)
@@ -121,7 +124,7 @@ def setup_board(board, P):
         return c
     d = ns.GetDefaultNetclass()
     d.SetTrackWidth(MM(0.2))
-    d.SetClearance(MM(0.15))
+    d.SetClearance(MM(0.2))              # 0.6 mm vias then sit >= 0.5 mm hole to hole
     d.SetViaDiameter(MM(0.6))
     d.SetViaDrill(MM(0.3))
     for name, (w, cl, via, drill) in P.NETCLASSES.items():
