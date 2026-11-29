@@ -21,9 +21,9 @@ import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HW = os.path.abspath(os.path.join(HERE, ".."))
-PCB = os.path.join(HW, "bms.kicad_pcb")
+PCB = os.environ.get("FAB_PCB", os.path.join(HW, "bms.kicad_pcb"))
 SCH = os.path.join(HW, "bms.kicad_sch")
-OUT = os.path.join(HW, "fab")
+OUT = os.environ.get("FAB_OUT", os.path.join(HW, "fab"))
 
 LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
 
@@ -41,6 +41,14 @@ def natural(ref):
 
 
 def main():
+    # One origin for Gerbers, drill and CPL: the board's lower-left corner (aux/drill origin).
+    b0 = pcbnew.LoadBoard(PCB)
+    e = b0.GetBoardEdgesBoundingBox()
+    ll = pcbnew.VECTOR2I(e.GetLeft(), e.GetBottom())
+    ds = b0.GetDesignSettings()
+    if ds.GetAuxOrigin() != ll:
+        ds.SetAuxOrigin(ll)
+        pcbnew.SaveBoard(PCB, b0)
     shutil.rmtree(OUT, ignore_errors=True)
     g = os.path.join(OUT, "gerbers")
     os.makedirs(g)

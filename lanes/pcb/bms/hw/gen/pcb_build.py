@@ -43,12 +43,27 @@ DRU = """(version 1)
 (rule "LMR60430 own pads"
   (condition "A.Parent == 'U301' && B.Parent == 'U301'")
   (constraint clearance (min 0.12mm)))
-# High-voltage net classes keep 0.6 mm to other copper, but not between the pads of one
+# High-voltage net classes keep 0.5 mm to other copper, but not between the pads of one
 # part: those gaps are the maker's land pattern (SOT-23, TSDSON-8 FL).
 (rule "HV inside own footprint"
   (condition "(A.NetClass == 'COIL' || A.NetClass == 'RLY_HV') && A.Parent == B.Parent")
   (constraint clearance (min 0.2mm)))
+# Q801's gate pad is 0.21 mm from its own source pad (GV14_MID) in Infineon's PG-TSDSON-8 FL
+# pattern; its locked escape track (route.py PREROUTE) inside the courtyard keeps >= 0.3 mm.
+(rule "Q801 gate escape"
+  (condition "A.NetClass == 'COIL' && A.Parent == 'Q801' && B.NetName == 'Net-(D801-K)' && B.intersectsCourtyard('Q801')")
+  (constraint clearance (min 0.2mm)))
 """
+
+
+def hide_fields(fp):
+    """Schematic fields (MPN, Manufacturer, Dielectric ...) copied onto a footprint default to
+    visible on F.Silkscreen; they belong on F.Fab, hidden."""
+    for f in fp.GetFields():
+        if f.IsReference() or f.IsValue():
+            continue
+        f.SetLayer(pcbnew.F_Fab)
+        f.SetVisible(False)
 
 
 def export_netlist():
@@ -212,8 +227,9 @@ def main():
             net = pinnet.get((ref, num)) if num else None
             if net:
                 pad.SetNet(netinfo[net])
-        # silk: small reference only; value lives on F.Fab
+        # silk: small reference only; value lives on F.Fab; every other field hidden on F.Fab
         fp.Value().SetLayer(pcbnew.F_Fab)
+        hide_fields(fp)
         r_ = fp.Reference()
         r_.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8)))
         r_.SetTextThickness(MM(0.12))

@@ -61,11 +61,36 @@ def strip(board, keep_zones=False):
                 board.Remove(z)
 
 
+# Locked escape stubs routed before Freerouting (it cannot neck down or ignore a clearance
+# that the land pattern itself breaks): (ref, pad, end dx, end dy from the pad centre, width) mm.
+#  Q801-4: the gate pad sits 0.21 mm from source pad 3 (GV14_MID, COIL 0.5 mm class) inside
+#          Infineon's PG-TSDSON-8 FL pattern, so no track can leave it under the COIL clearance;
+#          1.6 mm straight out of the package, then Freerouting takes over 0.8 mm clear.
+#  U701-14: +5V (PWR_2A, 0.8 mm) into a 0.65 mm-pitch TSSOP pin; 0.4 mm neck 1.5 mm long.
+PREROUTE = [("Q801", "4", 0.0, -1.6, 0.25), ("U701", "14", 1.55, 0.0, 0.4)]
+
+
+def preroute(board):
+    for ref, num, dx, dy, w in PREROUTE:
+        fp = board.FindFootprintByReference(ref)
+        pad = next(p for p in fp.Pads() if p.GetNumber() == num)
+        t = pcbnew.PCB_TRACK(board)
+        a = pad.GetPosition()
+        t.SetStart(a)
+        t.SetEnd(pcbnew.VECTOR2I(a.x + MM(dx), a.y + MM(dy)))
+        t.SetWidth(MM(w))
+        t.SetLayer(pcbnew.F_Cu)
+        t.SetNet(pad.GetNet())
+        t.SetLocked(True)
+        board.Add(t)
+
+
 def main():
     passes = int(sys.argv[1]) if len(sys.argv) > 1 else 30
     os.makedirs(WORK, exist_ok=True)
     board = pcbnew.LoadBoard(PCB)
     strip(board)
+    preroute(board)
     add_zone(board, "GND", pcbnew.In1_Cu)
     add_zone(board, "+BATT", pcbnew.In2_Cu)
     fill(board)
@@ -77,8 +102,9 @@ def main():
     print("  DSN export:", ok)
     log = os.path.join(WORK, "freerouting.log")
     with open(log, "w") as f:
-        subprocess.run([FR, "-de", dsn, "-do", ses, "-mp", str(passes)], stdout=f, stderr=subprocess.STDOUT,
-                       timeout=3600)
+        subprocess.run([FR, "-de", dsn, "-do", ses, "-mp", str(passes),
+                        "--router.optimizer.max_passes=4", "--router.max_threads=6"],
+                       stdout=f, stderr=subprocess.STDOUT, timeout=7200)
     if not os.path.exists(ses):
         print("  freerouting produced no session; see", log)
         sys.exit(1)
