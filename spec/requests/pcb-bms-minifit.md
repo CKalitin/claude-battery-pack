@@ -17,7 +17,7 @@
 | J3 power | 0039300040 (2×2) | 1 B+, 2 LOAD+, 3 GND (node A), 4 CHASSIS |
 | J4 GV14 | 0039300020 (2×1) | 1 X1 (B+), 2 X2 |
 | J5 LED board | 0039300040 (2×2) | 1 5V switched, 2 DATA, 3 GND, 4 GND |
-| J6 charger relay | 0039300040 (2×2) | 1 coil 86 (B+), 2 coil 85, 3 AC_SENSE, 4 unused |
+| J6 charger relay | **0039300060 (2×3)**, housing 39-01-2060 (2026-11-29: keyed against the J3 2×2, main-battery's mis-mate check) | 1 coil 86 (B+), 2 spare, 3 coil 85, 4 spare, 5 AC_SENSE, 6 spare |
 | J7 inverter CN301 | 0039300020 (2×1) | 1, 2 dry contact (short = inverter off) |
 | J8 lid button | 0039300020 (2×1) | 1 BTN, 2 GND |
 | J9 box NTC | 0039300020 (2×1) | 1 NTC, 2 GND |

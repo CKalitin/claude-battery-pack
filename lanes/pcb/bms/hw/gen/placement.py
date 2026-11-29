@@ -57,7 +57,7 @@ ANCHORS = {
     "J203": ("edge", "bottom", 32.0, 180),   # power taps: pack x -73 (< -62 rule)
     "J204": ("edge", "right", 45.0, 270),    # GV14 coil
     "J205": ("edge", "right", 22.0, 270),    # LED board
-    "J206": ("edge", "top", 40.0, 0),        # charger relay
+    "J206": ("edge", "top", 39.0, 0),        # charger relay, 2x3 (keyed against the J203 2x2)
     "J207": ("edge", "top", 51.0, 0),        # inverter CN301
     "J208": ("edge", "top", 60.0, 0),        # lid button
     "J209": ("edge", "top", 69.0, 0),        # box NTC

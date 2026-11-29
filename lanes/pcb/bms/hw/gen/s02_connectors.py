@@ -59,11 +59,12 @@ CONNS = [
      ["LED_5V_SW", "LED_DATA_5V", "GND", "GND"],
      "5 V switched by the eFuse: <= 2 A (10 W firmware cap), 2.58 A limit.\n"
      "Two GND pins: return current and a ground beside DATA."),
-    ("CHARGER RELAY + AC PRESENT", "0039300040", "Connector_Generic:Conn_02x02_Top_Bottom",
-     MJ.format("04A2_2x02"),
-     ["+BATT", "CHG_RLY_X", "AC_SENSE", None],
-     "Pin 1 coil 86 = B+, pin 2 coil 85 (0.16-0.20 A).\n"
-     "Pin 3 AC_SENSE: charger output side, uA. Pin 4 unused."),
+    ("CHARGER RELAY + AC PRESENT", "0039300060", "Connector_Generic:Conn_02x03_Top_Bottom",
+     MJ.format("06A2_2x03"),
+     ["+BATT", None, "CHG_RLY_X", None, "AC_SENSE", None],
+     "2x3 so the J203 2x2 power harness can't mate here (and back): main-battery 2026-11-29.\n"
+     "Pin 1 coil 86 = B+, pin 3 coil 85 (0.16-0.20 A, kicks to ~150 V: spare pin 2 between).\n"
+     "Pin 5 AC_SENSE: relay pin 30 side (fused 1 A in the harness), uA. Pins 2, 4, 6 unused."),
     ("INVERTER REMOTE (NTS-400P CN301)", "0039300020", "Connector_Generic:Conn_01x02",
      MJ.format("02A2_2x01"),
      ["INV_CN301_A", "INV_CN301_B"],

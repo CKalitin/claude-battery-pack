@@ -50,5 +50,9 @@ Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `wide
 ## Before ordering (open items)
 - ⚠️ **Chris:** confirm the J2 pin map against your 8-pin shunt harness (sheet 2).
 - ⚠️ **Antenna:** the U.FL coax route is 187 mm (main-battery v17), so buy a flex antenna with a ≥ 250 mm pigtail.
-- ⚠️ **Mis-plug:** J203 (B+ LD+ GND CHS), J205 (LED) and J206 (charger relay) are identical 2×2 housings. The silk labels name each one. main-battery to confirm that no harness can reach the wrong header (lengths and positions), or to key them.
+- **Mis-plug (main-battery's reach check, 2026-11-29):**
+  - J206 is a 2×3 (0039300060), so the J203 2×2 power harness can't mate with the charger relay in either direction.
+  - J203 and J205 (both 2×2) are out of each other's harness reach in the pack.
+  - The 2×1 harnesses (J204/J207/J208/J209) are passive, so a swap gives a wrong reading or a blown B+ fuse.
+  - Each header has a silk label.
 - **Bench-only items** (not blocking the order): `design/gates/phase1.md` "carried to the bench", and the TP_REGIN fallback (B12).
