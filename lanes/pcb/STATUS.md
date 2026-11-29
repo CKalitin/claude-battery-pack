@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS phase 3 schematic (hierarchical, wired, HVC style), started 2026-11-29 on Chris's go
+Current task: BMS phase 3 schematic: framework + sheet 3 POWER done (netlist verified); teammates pcb-bms-sch-monitor (4,7,13), pcb-bms-sch-mcu (5,6,12), pcb-bms-sch-drivers (8-11) drawing in parallel; pcb drawing sheet 2 CONNECTORS + root
 Blockers: none
-Next step: sheet plan + root sheet, then power / BQ76952 / ESP32 sheets; first PDF to Chris when those three exist
-Last result: Chris signed off intent.md ("Start the schematic", 2026-11-29); phase 1 gate passed (gates/phase1.md)
+Next step: integrate all sheets, full verify/ERC, render PDF to Chris, then independent pcb-review-schematic
+Last result: generator lanes/pcb/bms/hw/gen/ (build.py: lint -> write -> KiCad netlist == spec -> ERC -> PDF); sheet 3 matches its spec exactly
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
