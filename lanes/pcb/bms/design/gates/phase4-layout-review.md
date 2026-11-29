@@ -247,3 +247,56 @@ That is one cheap fix: an order option, or a re-route with via-in-pad forbidden.
   - `buck-5v.md` §8 and SNAS875E §8.4.1 (M1).
   - B16 "no via in an SMD pad" (B1).
   - The rest of intent §7 (0.15/0.15 mm rules both fabs meet; 0.3/0.6 mm vias) is met.
+
+---
+
+## Re-check 2 (commit d84fcc4, board md5 a3a25d3a…, `pcb-review-layout-2`, 2026-11-29)
+
+**Verdict: ORDER, once B1's 20 vias are closed.** Either way works:
+- **(a)** POFV is written into fab-notes as a required order line (not a choice), including U501's EPAD holes; or
+- **(b)** `viapad.py` reports 0.
+
+Every other finding is closed.
+
+**DRC (my run):** 0 errors, 0 unconnected, 0 parity, 1 warning. The warning is a 0.162 mm connection-width neck on /BOARD_NTC_ADC: an ADC input carrying µA, accepted ✓.
+
+| Item | Result | Evidence |
+|---|---|---|
+| **B1** vias in pads | **Open in layout: 20 remain (19 that matter). Closed by POFV** | See below |
+| **M1** C301 → VIN | **Closed** | 0.5 mm F.Cu track (46.80, 50.07) → (48.28, 50.07). +BATT via 0.5/0.2 at (47.43, 50.07), mid-track; its hole edge is 0.17 mm from the nearest mask opening. No via in the C301.1 or U301.1 pads |
+| **m1** D801 loop | **Closed** | The D801.1 → Q801.1 path is 4.1 mm: F.Cu stub → via (107.05, 18.90) → 3.0 mm × 0.8 mm B.Cu → via (110.40, 19.25) → 1.0 mm × 0.6 mm F.Cu. GV14_MID totals 7.0 mm F.Cu + 5.3 mm B.Cu, 3 vias. The 55 mm loop is gone, and no via sits in Q802's drain pad |
+| **m2** labels | **Closed** | 10 function labels on F.Silkscreen, 0 silk warnings in DRC |
+| **m3** trunk vias | **Closed for the 2 A path** | Both C306 → C1202 layer changes have twins: (61.42, 62.76) + (62.20, 63.54), and (66.55, 63.54) + (67.65, 63.54). The single vias left, at (49.12, 60.47) and (57.00, 48.92), feed ≤ 0.4 A of logic and K1101 ✓ |
+
+**B1 in detail:**
+- **The gate is correct.** `viapad.py` flags a via when its hole reaches within 0.05 mm of an SMD pad's copper. That is exactly the mask opening, since `pad_to_mask_clearance` is 0.05.
+  - My independent shapely check agrees: **20 vias, all centred inside a pad**.
+  - The other 351 vias have their holes outside every opening.
+- **The 20, worst first:**
+  1. **U501.5, U501.6, U501.36:** ESP32 module lands (FLEX_NTC4_ADC, FLEX_NTC5_ADC, RXD0). A joint under the module that can't be inspected; rework means removing the module.
+  2. **D403.2:** TPD1E10B09, DPY0002A 0.6 × 1 mm. The 0.3 mm hole is most of the pad.
+  3. **U601.1, U601.6:** USBLC6 D− pins. Leaded and visible, so reworkable.
+  4. **13 passives:** 0402/0603 C701, C1302, C1303, C309, C404, C414, R409, R414, R417, R704, R1103, R1305, TH1301. Tombstone or starved-joint risk, but reworkable.
+  5. **TP403:** a test pad with nothing placed on it. Harmless.
+- **Does POFV close B1? Yes.**
+  - Resin-filled, copper-capped vias (IPC-4761 type VII) leave a flat, solderable pad. That is the standard via-in-pad process, and it covers all 20.
+  - One trap: U501's 12 × 0.2 mm EPAD holes come from the module footprint. They are drilled as **ComponentDrill (tool T2)**, not ViaDrill. A fab filling "vias" may skip them, so name them on the order: "fill and cap all 0.2–0.4 mm holes, including the 12 × 0.2 mm in U501's thermal pad".
+  - Cost and lead-time adder ⚠️ not quoted.
+- **Does re-placing work? Yes,** if `viapad.py` gets to 0. If time is short, clear the first three groups (U501, D403, U601) first, but then POFV is still needed for the rest. POFV is whole-board, so a mixed approach saves nothing.
+- **Dog-bones look sane.**
+  - 208 vias are in new positions versus `bms.r4-finished`. Stub to pad: 19 are < 0.5 mm, 119 are 0.5–1 mm, 51 are 1–1.5 mm, 17 are 1.5–3.5 mm.
+  - Power classes keep their class width at the stub (PWR_05A ≥ 0.4, PWR_2A 0.8, COIL ≥ 0.6, RLY_HV 0.4).
+  - All copper clearances pass DRC.
+  - In the U401 crop, every stub leaves the pad end and none crosses a neighbouring pin.
+- **The eight 0.5/0.2 mm fallback vias** are U402.3, R415.2, C307.2, R702.1, R503.1, C1302.1, C1301.1 and the C301 VIN via.
+  - Ring 0.15 mm, drill 0.2 mm, aspect 8:1: within PCBWay's limits ✓.
+  - They do depart from intent §7 ("0.3/0.6 mm vias, rules both fabs meet"), so add a decisions.md line, and check NextPCB if it is still the alternative fab.
+
+**New, small:**
+- **m4 (MINOR, moot with POFV):** three tented vias have a mask web under 0.1 mm between their hole and a pad opening. PCBWay's minimum mask web is about 0.1 mm and its registration about ±0.05 mm ⚠️ typical values, not quoted. A misregistered mask can uncover a sliver of the hole:
+  - R904.2: via (85.43, 45.52), web 0.014 mm;
+  - C301.2: (46.23, 51.16), 0.057 mm;
+  - U1002.5: (27.65, 31.36), 0.057 mm.
+  - Fix: raise the `viapad.py` margin to hole ≥ 0.1 mm outside the opening (in-house) and nudge these three.
+- **n6 (NOTE):** a dead-end GV14_MID via at (113.82, 22.38) with about 1.5 mm² of 2 mm B.Cu stub (left from the old loop; no current). Harmless; delete it if you touch the area.
+- **n7 (NOTE):** the "B+ LD+ GND CHS" label at (38.2, 53.8, 90°) runs straight into D301's designator, so it reads "D301B+ LD+ GND CHS". Leave a 1 mm gap, or move the label to J203's −x side.

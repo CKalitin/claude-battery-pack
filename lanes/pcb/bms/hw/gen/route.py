@@ -144,6 +144,9 @@ def preroute(board):
         v.SetNet(p.GetNet())
         v.SetLocked(True)
         board.Add(v)
+    # every GND / +BATT SMD pad gets its own via beside the pad (fanout.py; layout re-review B1)
+    import fanout
+    fanout.fanout(board)
 
 
 def main():
@@ -169,8 +172,9 @@ def main():
     open(dsn, "w").write(txt)
     log = os.path.join(WORK, "freerouting.log")
     with open(log, "w") as f:
-        # fanout stays on (off left 10 unrouted, pass r5); with via_at_smd off its vias sit beside the pins
+        # fanout off: plane pads are fanned out by fanout.py; Freerouting's own fanout put vias in pads
         subprocess.run([FR, "-de", dsn, "-do", ses, "--router.autorouter.max_passes=" + str(passes),
+                        "--router.fanout.enabled=false",
                         "--router.optimizer.max_passes=4", "--router.max_threads=6"],
                        stdout=f, stderr=subprocess.STDOUT, timeout=7200)
     if not os.path.exists(ses):
