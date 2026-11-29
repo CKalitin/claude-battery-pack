@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS overnight pass: routing pass 4 done (2 unconnected, 5 starved thermals); finishing the last 2 connections
+Current task: BMS overnight pass: routed board under independent layout review (pcb-review-layout, Opus)
 Blockers: none
-Next step: DRC to 0, silk pass, fab package, independent layout review (pcb-review-layout), fixes, final STATUS for Chris
-Last result: pass 4 routed all but Q801 gate -> D801 and U301 VOUT sense; silk warnings traced to visible MPN fields (fixed in silk.py/pcb_build.py)
+Next step: fix review findings, regenerate fab package, final STATUS for Chris (ordering NOT done; needs Chris)
+Last result: board routed, DRC 0 errors / 0 warnings / 0 unconnected / parity 0; 0.8 mm LED trunk; fab package in lanes/pcb/bms/hw/fab/ (commit 69c679c)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
