@@ -15,6 +15,7 @@
 | Debug info easy to reach: Wi-Fi (ESP32) telemetry | early |
 | Off-the-shelf AFE for cell monitoring and balancing (BQ76952) | early |
 | Keep Chris's Tesla Model S shunt module in the pack (tesla-shunt.md) | v14 |
+| **Molex Mini-Fit Jr for every BMS wire connector** (J2–J9; J1 stays the flex FPC, J10 USB-C), "mini fits for everything, debate increasing space with main battery agent" (Chris to pcb, relayed 2026-11-29). BMS board grows to ≤ 185 × 65 envelope, lowered 2 mm (1 mm standoffs) for the 13.8 mm mated height; lid unchanged | 2026-11-29 |
 | Tesla shunt bar bolts are **M8**, both bolts ("M8 v M8", Chris by Telegram, recorded in tesla-shunt.md §2 and the shunt repo) | 2026-11-28 |
 | Pack floats from chassis; simple divider-type IMD read by the ESP32 | v14 |
 

@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: v16 facet look (B/D built and rendered, waiting on Chris); recorded the shunt bolts as M8 (Chris 2026-11-28).
-Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); shunt harness end Micro-Fit 3.0 or Mini-Fit Jr; confirm the email-style rule wording (The X: lines + call offer). Zep (NextPCB): sponsorship + harness reply.
-Next step: make the chosen variant the v17 default, re-run all checks, BOM/flats, update spec + decisions.
-Last result: shunt bolts M8 recorded in tesla-shunt.md, decisions, harnesses, owner-req; shunt-repo patch in ~/outbox/shunt-m8.patch for ops to push.
+Current task: BMS goes Mini-Fit (Chris via pcb): gave pcb the envelope x −105…+80, y −20…+45, board lowered 2 mm; waiting on its placement proof. Facet B/D pick pending.
+Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); confirm the email-style rule wording (The X: lines + call offer). pcb: Mini-Fit placement + connector coords. Zep (NextPCB): sponsorship + harness reply.
+Next step: on pcb's coords, update tower17/harness17 (board, bridge, 1 mm standoffs, THT slots), re-run all checks, spec §4.
+Last result: shunt bolts M8 recorded; Docan email was sent by Chris 2026-11-28; email-style memory saved.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
