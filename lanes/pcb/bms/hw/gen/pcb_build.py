@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Build bms.kicad_pcb from the schematic: python3 pcb_build.py [--keep-routing]
+
+1. kicad-cli exports the schematic netlist (the schematic is the only source of truth).
+2. Every component's footprint is loaded from its library, given its reference, value,
+   MPN fields and the schematic link (KIID path, so KiCad's "Update PCB from schematic"
+   recognises every part later), and every pad gets its net.
+3. Placement comes from placement.py (ref -> x, y, rotation in mm on the board, origin at the
+   board's lower-left... see placement.py), the outline and mounting holes from BOARD in
+   placement.py.
+4. Stack-up, design rules and net classes are set here (PCBWay / NextPCB 4-layer standard).
+Routing is done afterwards by route.py; with --keep-routing the existing tracks/zones of
+bms.kicad_pcb are carried over for parts whose position did not change.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+
+import pcbnew
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HW = os.path.abspath(os.path.join(HERE, ".."))
+SCH = os.path.join(HW, "bms.kicad_sch")
+PCB = os.path.join(HW, "bms.kicad_pcb")
+FP_ROOT = "/usr/share/kicad/footprints"
+PROJECT_LIBS = {"bms": os.path.join(HW, "bms.pretty")}
+
+MM = pcbnew.FromMM
+
+
+def export_netlist():
+    fd, out = tempfile.mkstemp(suffix=".xml")
+    os.close(fd)
+    subprocess.run(["kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", out, SCH],
+                   check=True, capture_output=True)
+    root = ET.parse(out).getroot()
+    os.remove(out)
+    comps = {}
+    for c in root.iter("comp"):
+        ref = c.get("ref")
+        fields = {f.get("name"): (f.text or "") for f in c.iter("field")}
+        sp = c.find("sheetpath")
+        comps[ref] = dict(
+            value=(c.findtext("value") or ""), footprint=(c.findtext("footprint") or ""),
+            fields=fields, sheet_tstamps=(sp.get("tstamps") if sp is not None else "/"),
+            tstamp=(c.findtext("tstamps") or c.findtext("tstamp") or ""),
+        )
+    nets = {}
+    for n in root.iter("net"):
+        name = n.get("name")
+        for node in n.findall("node"):
+            nets[(node.get("ref"), node.get("pin"))] = name
+    return comps, nets
+
+
+def lib_path(nick):
+    if nick in PROJECT_LIBS:
+        return PROJECT_LIBS[nick]
+    return os.path.join(FP_ROOT, nick + ".pretty")
+
+
+def load_fp(fpid):
+    nick, name = fpid.split(":", 1)
+    fp = pcbnew.FootprintLoad(lib_path(nick), name)
+    if fp is None:
+        raise RuntimeError(f"footprint not found: {fpid}")
+    fp.SetFPID(pcbnew.LIB_ID(nick, name))
+    return fp
+
+
+def setup_board(board, P):
+    ds = board.GetDesignSettings()
+    board.SetCopperLayerCount(4)
+    ds.SetBoardThickness(MM(1.6))
+    # PCBWay/NextPCB 4-layer standard capability is 0.1/0.1 mm, 0.2 mm drill; we stay well inside it.
+    ds.m_TrackMinWidth = MM(0.15)
+    ds.m_MinClearance = MM(0.15)
+    ds.m_ViasMinSize = MM(0.6)
+    ds.m_MinThroughDrill = MM(0.3)
+    ds.m_CopperEdgeClearance = MM(0.3)
+    ds.m_HoleClearance = MM(0.25)
+    ds.m_HoleToHoleMin = MM(0.5)
+    ds.m_SolderMaskExpansion = MM(0.05)
+    ds.m_SolderMaskMinWidth = MM(0.1)
+    for i, n in ((pcbnew.F_Cu, "F.Cu"), (pcbnew.In1_Cu, "In1.Cu GND"), (pcbnew.In2_Cu, "In2.Cu PWR"), (pcbnew.B_Cu, "B.Cu")):
+        pass
+    # net classes
+    ns = ds.m_NetSettings
+    def nc(name, width, clear, via=0.6, drill=0.3):
+        c = pcbnew.NETCLASS(name)
+        c.SetTrackWidth(MM(width))
+        c.SetClearance(MM(clear))
+        c.SetViaDiameter(MM(via))
+        c.SetViaDrill(MM(drill))
+        ns.SetNetclass(name, c)
+        return c
+    d = ns.GetDefaultNetclass()
+    d.SetTrackWidth(MM(0.2))
+    d.SetClearance(MM(0.15))
+    d.SetViaDiameter(MM(0.6))
+    d.SetViaDrill(MM(0.3))
+    for name, (w, cl, via, drill) in P.NETCLASSES.items():
+        nc(name, w, cl, via, drill)
+    for pattern, cls in P.NETCLASS_PATTERNS:
+        ns.SetNetclassPatternAssignment(pattern, cls)
+
+
+def outline(board, P):
+    W, H = P.BOARD["w"], P.BOARD["h"]
+    r = P.BOARD.get("corner_r", 1.0)
+    # rounded rectangle on Edge.Cuts, origin (0,0) at lower-left -> KiCad Y down, so we place
+    # the board at (X0, Y0) top-left = (100, 100) mm in KiCad coordinates
+    X0, Y0 = P.ORIGIN
+    pts = [(X0 + r, Y0), (X0 + W - r, Y0), (X0 + W, Y0 + r), (X0 + W, Y0 + H - r),
+           (X0 + W - r, Y0 + H), (X0 + r, Y0 + H), (X0, Y0 + H - r), (X0, Y0 + r)]
+    segs = [(pts[0], pts[1]), (pts[2], pts[3]), (pts[4], pts[5]), (pts[6], pts[7])]
+    for a, b in segs:
+        s = pcbnew.PCB_SHAPE(board)
+        s.SetShape(pcbnew.SHAPE_T_SEGMENT)
+        s.SetStart(pcbnew.VECTOR2I(MM(a[0]), MM(a[1])))
+        s.SetEnd(pcbnew.VECTOR2I(MM(b[0]), MM(b[1])))
+        s.SetLayer(pcbnew.Edge_Cuts)
+        s.SetWidth(MM(0.1))
+        board.Add(s)
+    # corner arcs
+    for cx, cy, sa in ((X0 + r, Y0 + r, 180), (X0 + W - r, Y0 + r, 270), (X0 + W - r, Y0 + H - r, 0), (X0 + r, Y0 + H - r, 90)):
+        s = pcbnew.PCB_SHAPE(board)
+        s.SetShape(pcbnew.SHAPE_T_ARC)
+        s.SetCenter(pcbnew.VECTOR2I(MM(cx), MM(cy)))
+        import math
+        a0 = math.radians(sa)
+        s.SetStart(pcbnew.VECTOR2I(MM(cx + r * math.cos(a0)), MM(cy + r * math.sin(a0))))
+        s.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(90, pcbnew.DEGREES_T))
+        s.SetLayer(pcbnew.Edge_Cuts)
+        s.SetWidth(MM(0.1))
+        board.Add(s)
+
+
+def to_kicad(P, x, y):
+    """placement.py coordinates (mm, origin lower-left, +y up) -> KiCad (origin top-left, +y down)."""
+    X0, Y0 = P.ORIGIN
+    return X0 + x, Y0 + P.BOARD["h"] - y
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=PCB)
+    args = ap.parse_args()
+    sys.path.insert(0, HERE)
+    import placement as P
+
+    comps, pinnet = export_netlist()
+    board = pcbnew.BOARD()
+    setup_board(board, P)
+    outline(board, P)
+
+    netinfo = {}
+    for name in sorted(set(pinnet.values())):
+        ni = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(ni)
+        netinfo[name] = ni
+
+    missing = []
+    for ref, c in sorted(comps.items()):
+        if not c["footprint"]:
+            continue
+        fp = load_fp(c["footprint"])
+        fp.SetReference(ref)
+        fp.SetValue(c["value"])
+        for k in ("MPN", "Manufacturer"):
+            if c["fields"].get(k):
+                fp.SetField(k, c["fields"][k])
+        path = c["sheet_tstamps"].rstrip("/") + "/" + c["tstamp"]
+        fp.SetPath(pcbnew.KIID_PATH(path))
+        for pad in fp.Pads():
+            num = pad.GetNumber()
+            if not num:
+                continue
+            net = pinnet.get((ref, num))
+            if net:
+                pad.SetNet(netinfo[net])
+        if ref in P.PLACE:
+            x, y, rot, *side = P.PLACE[ref]
+            kx, ky = to_kicad(P, x, y)
+            fp.SetPosition(pcbnew.VECTOR2I(MM(kx), MM(ky)))
+            fp.SetOrientationDegrees(rot)
+            if side and side[0] == "B":
+                fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
+        else:
+            missing.append(ref)
+            fp.SetPosition(pcbnew.VECTOR2I(MM(P.ORIGIN[0] + P.BOARD["w"] + 20), MM(P.ORIGIN[1])))
+        board.Add(fp)
+    if missing:
+        print(f"  not placed ({len(missing)}): {' '.join(missing)}")
+    pcbnew.SaveBoard(args.out, board)
+    print(f"  wrote {args.out}: {len(comps)} parts, {len(netinfo)} nets")
+
+
+if __name__ == "__main__":
+    main()

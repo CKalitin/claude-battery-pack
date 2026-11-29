@@ -1,4 +1,5 @@
-"""Sheet 2: CONNECTORS. One connector per destination, each titled by what it connects to
+"""Sheet 2: CONNECTORS. Harness headers: Molex Mini-Fit Jr 5569 right-angle, gold, with pegs
+(Chris 2026-11-29: "mini fits for everything"); the sense flex stays an FPC. One connector per destination, each titled by what it connects to
 (Chris's HVC style). Audit: design/parts/connectors.md; pin maps: intent.md §3.
 J10 (USB-C) is drawn on sheet 6 with its protection."""
 from common import G, at, place
@@ -24,7 +25,7 @@ PORTS = {
 # root block: the connector sheet's ports all face the board (right side)
 PORT_SIDES = {p: "right" for p in PORTS}
 
-MF = "Connector_Molex:Molex_Micro-Fit_3.0_{}_P3.00mm_Horizontal"
+MJ = "Connector_Molex:Molex_Mini-Fit_Jr_5569-{}_P4.20mm_Horizontal"
 MF_DS = "https://www.molex.com/en-us/products/part-detail/{}"
 
 # (title, MPN, symbol, footprint, [pin nets], current note)
@@ -36,42 +37,43 @@ CONNS = [
      "Taps descend so the only neighbour of GND is CELL0 (~0 V apart); NTCs sit between\n"
      "the two GND returns. Flex fusible necks protect adjacent-pin shorts. Contacts down.\n"
      "<= 0.5 A/contact, 20 mating cycles. MP (metal tabs) not connected."),
-    ("TESLA SHUNT 1016792-00-C (SPI, 5 V)", "43045-0800", "Connector_Generic:Conn_02x04_Top_Bottom",
-     MF.format("43045-0800_2x04"),
-     ["+5V", "SH_NSS_5V", "SH_SCK_5V", "SH_MOSI_5V", "GND", "SH_MISO_5V", "SH_OC_5V", None],
-     "Pin map is ours (harness built to it). 5 V 30-50 mA ⚠️. Pin 8 spare.\n"
-     "Mini-Fit Jr 39-30-1102 option only if the pigtail test fit passes (connectors.md 3a):\n"
-     "its pin map differs, so this sheet changes with that choice."),
-    ("POWER TAPS + CHASSIS (B+, LOAD+, node A, IMD ring lug)", "43650-0400", "Connector_Generic:Conn_01x04",
-     MF.format("43650-0400_1x04"),
+    ("TESLA SHUNT 1016792-00-C (takes its pigtail directly)", "39-30-1102", "Connector_Generic:Conn_02x05_Top_Bottom",
+     MJ.format("10A2_2x05"),
+     ["+5V", None, "SH_MISO_5V", "SH_SCK_5V", "SH_OC_5V", "GND", "SH_NSS_5V", "SH_MOSI_5V", None, None],
+     "Pin map = the shunt pigtail's (connectors.md 3a, tesla-shunt.md 3a): 1 VDD, 2 PC4 (unused),\n"
+     "3 MISO, 4 SCK, 5 OC, 6 GND, 7 NSS, 8 MOSI, 9-10 empty. 5 V 30-50 mA ⚠️.\n"
+     "⚠️ Pigtail housing is not catalog: test-fit before release (circuits 6-7, 9-10)."),
+    ("POWER TAPS + CHASSIS (B+, LOAD+, node A, IMD ring lug)", "39-30-1042", "Connector_Generic:Conn_02x02_Top_Bottom",
+     MJ.format("04A2_2x02"),
      ["+BATT", "LOAD_P", "GND", "CHASSIS"],
      "Pin 1 B+: 6.5 A pk for 75 ms (GV14 pick-up + buck + relay), <= 1.8 A cont.\n"
      "Pin 2 LOAD+: <= 1.46 A for <= 0.5 s (precharge). 18 AWG, 5 A / 2 A ATM off-board.\n"
      "Pin 3 = pack- at node A (cell side of the shunt). Pin 4: chassis, >= 1 mm from B+/LOAD+."),
-    ("GV14 CONTACTOR COIL", "43650-0200", "Connector_Generic:Conn_01x02",
-     MF.format("43650-0200_1x02"),
+    ("GV14 CONTACTOR COIL", "39-30-1022", "Connector_Generic:Conn_01x02",
+     MJ.format("02A2_2x01"),
      ["+BATT", "GV14_X2"],
      "X1 (+, red) = B+; X2 (-, black) to the low-side FETs.\n"
      "5.2 A pk 75 ms (cold coil, 14.6 V), 0.23 A hold. X2 kicks to B+ + 55 V."),
-    ("LED BOARD (front panel)", "43650-0300", "Connector_Generic:Conn_01x03",
-     MF.format("43650-0300_1x03"),
-     ["LED_5V_SW", "LED_DATA_5V", "GND"],
-     "5 V switched by the eFuse: <= 2 A (10 W firmware cap), 2.58 A limit."),
-    ("CHARGER RELAY + AC PRESENT", "43650-0300", "Connector_Generic:Conn_01x03",
-     MF.format("43650-0300_1x03"),
-     ["+BATT", "CHG_RLY_X", "AC_SENSE"],
+    ("LED BOARD (front panel)", "39-30-1042", "Connector_Generic:Conn_02x02_Top_Bottom",
+     MJ.format("04A2_2x02"),
+     ["LED_5V_SW", "LED_DATA_5V", "GND", "GND"],
+     "5 V switched by the eFuse: <= 2 A (10 W firmware cap), 2.58 A limit.\n"
+     "Two GND pins: return current and a ground beside DATA."),
+    ("CHARGER RELAY + AC PRESENT", "39-30-1042", "Connector_Generic:Conn_02x02_Top_Bottom",
+     MJ.format("04A2_2x02"),
+     ["+BATT", "CHG_RLY_X", "AC_SENSE", None],
      "Pin 1 coil 86 = B+, pin 2 coil 85 (0.16-0.20 A).\n"
-     "Pin 3 AC_SENSE: charger output side, uA."),
-    ("INVERTER REMOTE (NTS-400P CN301)", "43650-0200", "Connector_Generic:Conn_01x02",
-     MF.format("43650-0200_1x02"),
+     "Pin 3 AC_SENSE: charger output side, uA. Pin 4 unused."),
+    ("INVERTER REMOTE (NTS-400P CN301)", "39-30-1022", "Connector_Generic:Conn_01x02",
+     MJ.format("02A2_2x01"),
      ["INV_CN301_A", "INV_CN301_B"],
      "Dry contact: short = inverter OFF. Levels unpublished ⚠️ (bench)."),
-    ("LID BUTTON", "43650-0200", "Connector_Generic:Conn_01x02",
-     MF.format("43650-0200_1x02"),
+    ("LID BUTTON", "39-30-1022", "Connector_Generic:Conn_01x02",
+     MJ.format("02A2_2x01"),
      ["BTN_IN", "GND"],
      "Momentary to GND: wake (BQ TS2) / long press = off."),
-    ("BOX-AIR NTC (NTCLE413E2103F102L)", "43650-0200", "Connector_Generic:Conn_01x02",
-     MF.format("43650-0200_1x02"),
+    ("BOX-AIR NTC (NTCLE413E2103F102L)", "39-30-1022", "Connector_Generic:Conn_01x02",
+     MJ.format("02A2_2x01"),
      ["BOX_NTC", "GND"],
      "10 k 3435 K bead on AWG30 leads."),
 ]
@@ -82,7 +84,7 @@ def spec(sh):
     for title, mpn, sym, fp, pins, note in CONNS:
         mfr = "Hirose" if mpn.startswith("FH12") else "Molex"
         ds = ("https://www.hirose.com/en/product/p/CL0586-0526-6-55" if mfr == "Hirose"
-              else MF_DS.format(mpn.replace("-", "")))
+              else MF_DS.format("00" + mpn.replace("-", "")))
         r = sh.part("J", sym, mpn, fp, mpn, mfr, datasheet=ds, Description=title)
         for i, net in enumerate(pins, 1):
             if net is None:

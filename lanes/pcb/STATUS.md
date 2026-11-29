@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS phase 3 schematic: framework + sheet 3 POWER done (netlist verified); teammates pcb-bms-sch-monitor (4,7,13), pcb-bms-sch-mcu (5,6,12), pcb-bms-sch-drivers (8-11) drawing in parallel; pcb drawing sheet 2 CONNECTORS + root
-Blockers: none
-Next step: integrate all sheets, full verify/ERC, render PDF to Chris, then independent pcb-review-schematic
-Last result: generator lanes/pcb/bms/hw/gen/ (build.py: lint -> write -> KiCad netlist == spec -> ERC -> PDF); sheet 3 matches its spec exactly
+Current task: BMS overnight pass (Chris 2026-11-29): finish schematic, then placement + routing to an orderable standard; connectors -> Mini-Fit Jr (Chris)
+Blockers: main-battery: bigger BMS outline (~105x62 to 110x65) and +2 mm height for Mini-Fit Jr (13.8 mm mated)
+Next step: integrate sheets 4-13 from teammates, schematic review, then placement/routing (pcb_build.py + Freerouting 2.6.0)
+Last result: sheets 2 (Mini-Fit Jr now) and 3 verified; teammates on sheets 4-13 and custom footprints (pcb-bms-footprints)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
