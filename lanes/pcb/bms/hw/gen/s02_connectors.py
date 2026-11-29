@@ -37,12 +37,12 @@ CONNS = [
      "Taps descend so the only neighbour of GND is CELL0 (~0 V apart); NTCs sit between\n"
      "the two GND returns. Flex fusible necks protect adjacent-pin shorts. Contacts down.\n"
      "<= 0.5 A/contact, 20 mating cycles. MP (metal tabs) not connected."),
-    ("TESLA SHUNT 1016792-00-C (takes its pigtail directly)", "39-30-1102", "Connector_Generic:Conn_02x05_Top_Bottom",
-     MJ.format("10A2_2x05"),
-     ["+5V", None, "SH_MISO_5V", "SH_SCK_5V", "SH_OC_5V", "GND", "SH_NSS_5V", "SH_MOSI_5V", None, None],
-     "Pin map = the shunt pigtail's (connectors.md 3a, tesla-shunt.md 3a): 1 VDD, 2 PC4 (unused),\n"
-     "3 MISO, 4 SCK, 5 OC, 6 GND, 7 NSS, 8 MOSI, 9-10 empty. 5 V 30-50 mA ⚠️.\n"
-     "⚠️ Pigtail housing is not catalog: test-fit before release (circuits 6-7, 9-10)."),
+    ("TESLA SHUNT 1016792-00-C (Chris's 8-pin harness)", "39-30-1082", "Connector_Generic:Conn_02x04_Top_Bottom",
+     MJ.format("08A2_2x04"),
+     ["+5V", "SH_NSS_5V", "SH_SCK_5V", "SH_MOSI_5V", "GND", "SH_MISO_5V", "SH_OC_5V", None],
+     "Chris's new shunt harness ends in an 8-pin Mini-Fit Jr (200 mm; via main-battery\n"
+     "2026-11-28). Pin map is ours, harness built to it ⚠️ confirm with Chris:\n"
+     "row 1 = 5V, NSS, SCK, MOSI; row 2 = GND, MISO, OC, spare. 5 V 30-50 mA ⚠️."),
     ("POWER TAPS + CHASSIS (B+, LOAD+, node A, IMD ring lug)", "39-30-1042", "Connector_Generic:Conn_02x02_Top_Bottom",
      MJ.format("04A2_2x02"),
      ["+BATT", "LOAD_P", "GND", "CHASSIS"],
