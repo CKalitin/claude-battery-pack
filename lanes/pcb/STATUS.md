@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS overnight pass: fixing layout review (FIX THEN ORDER: 0 blocker, 3 major, 8 minor); rev-2 placement re-routing now
+Current task: BMS overnight pass: fixing layout review (FIX THEN ORDER: 0 blocker, 3 major, 8 minor); rev-3 placement (J206 2x3) routed by Freerouting; finishing passes running
 Blockers: none
 Next step: finish/widen/trunk/silk, DRC to 0, fab package, fresh layout re-review, final STATUS (ordering NOT done; needs Chris)
-Last result: review fixes in: HV DRU rule fixed, RLY_X 1.25 / CHASSIS 1.0 mm classes, spark gap at J203, buck PGND vias+copper, FETs rotated, BQ caps at pins, keepouts, fiducials, connector labels (lanes/pcb/bms/design/gates/phase4-layout-review.md)
+Last result: route r3: 4 unconnected, 5 track_width before finishing; review fixes in: HV DRU rule fixed, RLY_X 1.25 / CHASSIS 1.0 mm classes, spark gap at J203, buck PGND vias+copper, FETs rotated, BQ caps at pins, keepouts, fiducials, connector labels (lanes/pcb/bms/design/gates/phase4-layout-review.md)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
