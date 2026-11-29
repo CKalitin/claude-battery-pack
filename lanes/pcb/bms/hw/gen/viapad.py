@@ -13,7 +13,7 @@ from collections import Counter
 import pcbnew
 
 
-MASK = 0.05      # mm, pad solder-mask expansion (board setting 0 + fab registration allowance)
+MASK = 0.1       # mm: hole edge to pad mask opening (board expansion 0 + a 0.1 mm mask web; re-check 2)
 
 
 def in_pad_vias(board):
