@@ -28,7 +28,7 @@ The board measures the cells (BQ76952) and current (Tesla shunt over SPI), and d
 | J3 | −y | Power taps + chassis (**1×4**, Chris 2026-11-27) | B+, LOAD+, GND, CHASSIS (ring lug on a chassis screw, for the IMD) | B+ ≤ 6.5 A peak for 75 ms (GV14 pick-up ≈ 5.2 A cold at 14.6 V + buck + relay; recheck m14); LOAD+ ≤ 1.46 A (precharge) |
 | J4 | +x | GV14 coil (1×2) | X1 (+ = B+ switched), X2 | 12 V coil; pick-up 3.9 A nominal, **≈ 5.2 A at 14.6 V / −10 °C**, 75 ms; 0.23 A hold (built-in economizer) |
 | J5 | +x | LED board (1×3) | 5V (switched by a TPS259530 eFuse, 2.58 A limit, off by default), DATA (SN74LV1T34 on the switched rail, 100 Ω series, TPD1E10B09 ESD), GND | ≈ 287 lit pixels on a 15.6 mm checkerboard lattice (main-battery, v16 grid ⚠️ option D may change it). 5 V WS2812-protocol RGB 2020 LEDs (Würth 1312020030000 proposed, Inolux IN-PI20TAT5R5G5B alternate ⚠️ audit in the LED-board phase). **Power cap ≤ 5 W typical / ≤ 10 W peak (2 A) in firmware** (main-battery: box cooling is marginal). High-side load switch so the LED rail is fully off when the display is off. Shows SOC as digits + a fill bar |
-| J6 | +y | Charger relay (1×3) | coil 86, coil 85, AC_SENSE | coil 12 V 90 Ω: 162 mA at 14.6 V; AC_SENSE 0–14.6 V, µA |
+| J6 | +y | Charger relay (Mini-Fit 2×3, keyed against J3, B18) | 1 coil 86, 3 coil 85, 5 AC_SENSE (2, 4, 6 spare) | coil 12 V 90 Ω: 162 mA at 14.6 V; AC_SENSE 0–14.6 V, µA |
 | J7 | +y | Inverter CN301 (1×2) | dry contact | short = inverter remote OFF (NTS-400P-SPEC) |
 | J8 | +y | Lid button (1×2) | BTN, GND | momentary; wakes the BQ76952 via TS2; long press = off |
 | J9 | +y | Box-air NTC (1×2) | NTC, GND | 10 k NTC ⚠️ |
