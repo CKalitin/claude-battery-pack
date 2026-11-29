@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: BMS goes Mini-Fit (Chris via pcb): gave pcb the envelope x −105…+80, y −20…+45, board lowered 2 mm; waiting on its placement proof. Facet B/D pick pending.
+Current task: putting pcb's Mini-Fit BMS placement (140 × 65, x −105…35, y −20…45) into the v17 CAD; interference + clearance checks running.
 Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); confirm the email-style rule wording (The X: lines + call offer). pcb: Mini-Fit placement + connector coords. Zep (NextPCB): sponsorship + harness reply.
-Next step: on pcb's coords, update tower17/harness17 (board, bridge, 1 mm standoffs, THT slots), re-run all checks, spec §4.
+Next step: fix any clashes, re-run assembly/flats/BOM, update harness lengths, tell pcb.
 Last result: shunt bolts M8 recorded; Docan email was sent by Chris 2026-11-28; email-style memory saved.
 
 ## Teammates
