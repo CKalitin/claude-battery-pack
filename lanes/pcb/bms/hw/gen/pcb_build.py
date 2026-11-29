@@ -34,6 +34,19 @@ PROJECT_LIBS = {"bms": os.path.join(HW, "bms.pretty")}
 MM = pcbnew.FromMM
 
 
+DRU = """(version 1)
+# GCT USB4105 land pattern (maker drawing): its own shell pads sit 0.19 mm from its NPTH pegs.
+(rule "USB-C own pegs"
+  (condition "A.Parent == 'J601' && B.Parent == 'J601'")
+  (constraint hole_clearance (min 0.15mm)))
+# High-voltage net classes keep 0.6 mm to other copper, but not between the pads of one
+# part: those gaps are the maker's land pattern (SOT-23, TSDSON-8 FL).
+(rule "HV inside own footprint"
+  (condition "(A.NetClass == 'COIL' || A.NetClass == 'RLY_HV') && A.Parent == B.Parent")
+  (constraint clearance (min 0.2mm)))
+"""
+
+
 def export_netlist():
     fd, out = tempfile.mkstemp(suffix=".xml")
     os.close(fd)
@@ -50,6 +63,8 @@ def export_netlist():
             value=(c.findtext("value") or ""), footprint=(c.findtext("footprint") or ""),
             fields=fields, sheet_tstamps=(sp.get("tstamps") if sp is not None else "/"),
             tstamp=(c.findtext("tstamps") or c.findtext("tstamp") or ""),
+            dnp=any(p.get("name") == "dnp" for p in c.findall("property")),
+            exclude_bom=any(p.get("name") == "exclude_from_bom" for p in c.findall("property")),
         )
     nets = {}
     for n in root.iter("net"):
@@ -82,7 +97,7 @@ def setup_board(board, P):
     ds.m_TrackMinWidth = MM(0.15)
     ds.m_MinClearance = MM(0.15)
     ds.m_ViasMinSize = MM(0.6)
-    ds.m_MinThroughDrill = MM(0.3)
+    ds.m_MinThroughDrill = MM(0.2)      # footprint thermal vias (ESP32, WSON) are 0.2 mm; PCBWay min 0.2
     ds.m_CopperEdgeClearance = MM(0.3)
     ds.m_HoleClearance = MM(0.25)
     ds.m_HoleToHoleMin = MM(0.5)
@@ -156,7 +171,9 @@ def main():
     import placement as P
 
     comps, pinnet = export_netlist()
-    board = pcbnew.BOARD()
+    if os.path.exists(args.out):
+        os.remove(args.out)
+    board = pcbnew.NewBoard(args.out)      # attached to bms.kicad_pro: rules and net classes persist there
     setup_board(board, P)
     outline(board, P)
 
@@ -166,39 +183,40 @@ def main():
         board.Add(ni)
         netinfo[name] = ni
 
-    missing = []
+    fps = {}
     for ref, c in sorted(comps.items()):
         if not c["footprint"]:
             continue
         fp = load_fp(c["footprint"])
         fp.SetReference(ref)
         fp.SetValue(c["value"])
-        for k in ("MPN", "Manufacturer"):
-            if c["fields"].get(k):
-                fp.SetField(k, c["fields"][k])
+        for k, v in c["fields"].items():
+            if k in ("Footprint", "Reference", "Value"):
+                continue
+            fp.SetField(k, v)
+        if c.get("dnp"):
+            fp.SetDNP(True)
+        if c.get("exclude_bom"):
+            fp.SetExcludedFromBOM(True)
         path = c["sheet_tstamps"].rstrip("/") + "/" + c["tstamp"]
         fp.SetPath(pcbnew.KIID_PATH(path))
         for pad in fp.Pads():
             num = pad.GetNumber()
-            if not num:
-                continue
-            net = pinnet.get((ref, num))
+            net = pinnet.get((ref, num)) if num else None
             if net:
                 pad.SetNet(netinfo[net])
-        if ref in P.PLACE:
-            x, y, rot, *side = P.PLACE[ref]
-            kx, ky = to_kicad(P, x, y)
-            fp.SetPosition(pcbnew.VECTOR2I(MM(kx), MM(ky)))
-            fp.SetOrientationDegrees(rot)
-            if side and side[0] == "B":
-                fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
-        else:
-            missing.append(ref)
-            fp.SetPosition(pcbnew.VECTOR2I(MM(P.ORIGIN[0] + P.BOARD["w"] + 20), MM(P.ORIGIN[1])))
+        # silk: small reference only; value lives on F.Fab
+        fp.Value().SetLayer(pcbnew.F_Fab)
+        r_ = fp.Reference()
+        r_.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8)))
+        r_.SetTextThickness(MM(0.12))
         board.Add(fp)
-    if missing:
-        print(f"  not placed ({len(missing)}): {' '.join(missing)}")
+        fps[ref] = fp
+    import placer
+    placer.place_all(board, fps, P, pinnet)
     pcbnew.SaveBoard(args.out, board)
+    with open(os.path.join(HW, "bms.kicad_dru"), "w") as f:
+        f.write(DRU)
     print(f"  wrote {args.out}: {len(comps)} parts, {len(netinfo)} nets")
 
 

@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS overnight pass (Chris 2026-11-29): finish schematic, then placement + routing to an orderable standard; connectors -> Mini-Fit Jr (Chris)
-Blockers: main-battery: bigger BMS outline (~105x62 to 110x65) and +2 mm height for Mini-Fit Jr (13.8 mm mated)
-Next step: integrate sheets 4-13 from teammates, schematic review, then placement/routing (pcb_build.py + Freerouting 2.6.0)
-Last result: sheets 2 (Mini-Fit Jr now) and 3 verified; teammates on sheets 4-13 and custom footprints (pcb-bms-footprints)
+Current task: BMS overnight pass: schematic assembled (217 parts, 142 nets, netlist == spec, ERC 0 errors); first placement (130 x 65 mm, 51 %) and Freerouting passes running
+Blockers: none (main-battery agreed: board lowered 2 mm, envelope x -105...+80, y -20...+45)
+Next step: route to 0 unconnected / 0 DRC errors, BOM stock check, fab outputs, independent schematic + layout reviews
+Last result: pcb_build.py (netlist -> board, placer) + route.py (planes, Freerouting 2.6.0, DRC); pass 1 routed all but 1 connection
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
