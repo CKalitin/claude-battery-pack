@@ -20,7 +20,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     driver on screws_d2_top (4 screws): clear
 [9 40 mm fan lowered to the rear wall, flat on the rear plate; M3 from outside, nyloc nuts inside] 3 parts; sweep 120 mm: CLEAR
     nut driver 9 mm x 40 mm along +x on nuts_fan: clear
-[10 BMS bridge (bench: standoffs, board, 4 x M3) lowered onto the posts; 4 M3 from above] 19 parts; sweep 120 mm: CLEAR
+[10 BMS bridge (bench: standoffs, board, 4 x M3) lowered onto the posts; 4 M3 from above] 17 parts; sweep 120 mm: CLEAR
     driver on screws_bridge (4 screws): clear
     driver on screws_bms (4 screws): clear
 [11 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B] 6 parts; sweep 120 mm: CLEAR
@@ -28,7 +28,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeB: clear
     socket 18.0 mm on nut_2151_inv: clear
-[13 signal harness: BMS J2-J9, shunt pigtail pair, coil, relay coil, LOAD+ run, chassis ref, NTC, LED, antenna] 35 parts; sweep 80 mm: CLEAR
+[13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ref, NTC, LED, antenna] 33 parts; sweep 80 mm: CLEAR
     nut driver 10 mm x 60 mm along +x on imd_nut: clear
 [14 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 8 parts; sweep 150 mm: CLEAR
     socket 15.0 mm on nut_foot: clear
@@ -43,4 +43,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(116 s)
+(121 s)

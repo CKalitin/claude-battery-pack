@@ -107,7 +107,7 @@ STEPS = [
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
     ("12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
         "lug_neg_inv", "ring_pos_load", "w_ring_load", "nut_2151_inv", "nut_nodeB"), UP, 120.0, ""),
-    ("13 signal harness: BMS J2-J9, shunt pigtail pair, coil, relay coil, LOAD+ run, chassis ref, NTC, LED, antenna", ("plug_j", "plug_shunt_pair", "w_shunt", "screws_imd", "imd_", "ring_chassis", "w_ring_chassis", "w_h2b",
+    ("13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ref, NTC, LED, antenna", ("plug_j", "screws_imd", "imd_", "ring_chassis", "w_ring_chassis", "w_h2b",
         "plug_relay_85", "plug_relay_86", "plug_led", "w_h1", "w_h2_load", "w_h2_gnd", "fuseholder_load", "w_h3", "w_h5", "w_h4_led",
         "w_h4_ntc", "ntc_probe", "w_h6", "w_h7"), UP, 80.0, ""),
     ("14 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus",

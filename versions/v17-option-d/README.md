@@ -39,7 +39,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. �
 | Cooling | NF-A14 pack fan | Sunon 40 × 40 × 20 intake at the rear, 50 mm from the inverter DC face, on an SCS frame spacer |
 | Power bay | C1 module across the front | Strip along −y on one copper plane (z 249.8–253.0) on a G10 bay plate: shunt → SB175 → 2151 → GV141BAX → 5191 + Z-strap |
 | Pack straps | long − band to the front | short Zs: − riser at the rear to shunt node A; + riser at the front to the 5191 |
-| BMS | front board back | 95 × 55 on a G10 bridge over the inverter, J1–J9 |
+| BMS | front board back | 140 × 65 (2026-11-29, Mini-Fit Jr J2–J9, was 95 × 55 Micro-Fit) on 1 mm standoffs on a G10 .125 bridge over the inverter, THT relief slots in the bridge |
 | Front board | LEDs + control | LEDs only; 3 mm gap to the diffuser; 309 lit pixels |
 | Lid | AC at the rear | C14 + 5-15R over the front corner, button rear −y, SB175 face 8.2 mm above the lid |
 | Shell | F 15, W 190 | F 8, W 174 (D40); rear plate 7.95 mm behind the footprint (D41) |
@@ -72,7 +72,7 @@ Shell first: body halves, feet, rear plate. Then top-down:
 8. **5191 + MRBF 250 A**, M10 nut.
 9. **Deck 2** (bench: inverter and bridge posts screwed from below; PP45, CN100, CN301, CN500 plugged in). Lower; 4 nylon M4.
 10. **Fan spacer + fan**; M3 from outside, nyloc nuts inside.
-11. **BMS bridge** (bench: standoffs, board) onto its posts; 4 M3.
+11. **BMS bridge** (bench: 1 mm standoffs, board) onto its posts; 4 M3.
 12. **Charger leads:** P1b on relay 87 and its lug on the 2151 charger stud; P2 lug on node B (bottom).
 13. **Inverter leads:** P3 lug then the LOAD+ ring on the 2151 inverter stud, nut; P4 lug on node B (top), nut.
 14. **Signal harness:** J2–J9, shunt pigtail pair, relay coil, taps, chassis ring on the rear −y top screw, NTC, LED link, antenna.

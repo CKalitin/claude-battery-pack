@@ -1,4 +1,4 @@
-"""v17 harnesses (docs/harnesses.md) as real parts: device-end connectors, BMS-end Micro-Fit plugs (J2-J9, one per
+"""v17 harnesses (docs/harnesses.md) as real parts: device-end connectors, BMS-end Mini-Fit Jr plugs (J2-J9, one per
 destination), wire bundles as tubes along top-down routes, lugs and rings on existing studs, inline ATM holders.
 Naming: w_* wire tubes (insulated), plug_* connector bodies (insulated), lug_pos_/lug_neg_/ring_pos_/ring_neg_ bare
 metal, fuseholder_*, ntc_probe, pe_ring.
@@ -15,7 +15,7 @@ import bay17 as b
 from tower17 import box, cyl_z, cyl_x, cyl_y, Z_P1, CU, Z_D1, Z_D2, LID_IN
 
 LOOP = 150.0
-OD = {"26": 1.3, "22": 1.6, "20": 1.9, "18": 1.85}     # 18 AWG: thin-wall, Micro-Fit crimps take <= 1.85 mm (harnesses.md)
+OD = {"26": 1.3, "22": 1.6, "20": 1.9, "18": 1.85}     # 18 AWG thin-wall (harnesses.md); Mini-Fit Jr 39-00-0038 takes 18-24 AWG
 def rb(n, awg):
     return round(OD[awg] / 2 + 0.05, 2) if n == 1 else round(0.6 * OD[awg] * math.sqrt(n) + 0.3, 2)
 
@@ -77,12 +77,11 @@ def build():
     p["plug_cn301"] = box(-94.0, -86.0, 45.0, 52.5, 288.0, 296.0)                       # JST XHP-2 (position ⚠️)
     p["plug_cn500"] = box(100.0, 110.0, 54.0, 75.0, 288.0, 298.0)                       # JST VHR-6N (position ⚠️)
     p["plug_c13"] = box(t.CHG_X1, t.CHG_X1 + 36.0, 37.0, 63.0, 235.0, 257.0)            # L-com ACPWRC-C13LR right angle (depth 35.6-37.9)
-    p["plug_shunt_pair"] = box(-105.0, -75.0, -76.0, -54.0, 288.0, 298.0)               # pigtail receptacle + mating 2x5 plug (tesla-shunt.md §3a) ⚠️
     p["plug_led"] = box(t.XL0 - 6.0, t.XL0, t.LED_HDR_Y - 6.0, t.LED_HDR_Y + 6.0, 298.0, 308.0)
     for n, (x, y) in t.RELAY_PINS.items():
         p[f"plug_relay_{n}"] = box(x - 4.25, x + 4.25, y - 3.25, y + 3.25, 266.0, 286.0) - box(x - 3.2, x + 3.2, y - 0.5, y + 0.5, 265.0, 274.0)
     p["fuseholder_bplus"] = box(96.4, 136.0, -31.5, -16.5, 315.8, 326.2)                # Eaton ATM-FHID 39.6 x 10.4 x 15.0
-    p["fuseholder_load"] = box(-59.6, -20.0, -31.5, -16.5, 312.8, 323.2)
+    p["fuseholder_load"] = box(-59.6, -20.0, -32.6, -22.2, 312.8, 323.2)                # moved -y off the bigger BMS board
     p["ntc_probe"] = box(92.0, 100.0, 57.5, 62.5, 314.0, 319.0)
 
     # ------------------------------------------------ DC power (10 AWG fine strand, r 2.9)
@@ -103,29 +102,25 @@ def build():
            (topP4[0], topP4[1], 292.0), topP4]
     rec("P4", "inverter TB1 (PP45 black) -> shunt node B", wire("w_p4", pts, R10))
 
-    # ------------------------------------------------ H1 shunt: module pigtail (soldered to the module, ~300 mm) -> mating plug -> J2
-    pts = [(-107.25, -37.5, zb + 7.0), (-107.0, -45.0, 272.0), (-135.0, -50.0, 275.0), (-141.0, -70.0, 276.0), (-100.0, -73.0, 278.0),
-           (-76.0, -70.0, 281.0), (-77.0, -56.0, 285.0), (-100.0, -51.0, 285.0), (-130.0, -62.0, 286.0), (-100.0, -70.0, 280.0),
-           (-68.0, -68.0, 282.0), (-68.0, -65.0, 293.0), (-75.0, -65.0, 293.0)]
-    wire("w_shunt_pigtail", pts, rb(8, "26"))
-    rec("pigtail", "module pigtail -> 2x5 receptacle (existing, ~300 mm ⚠️)", length(pts))
-    pts = [(-105.0, -65.0, 293.0), (-112.0, -65.0, 293.0), (-118.0, -66.0, 295.0), (-135.0, -62.0, 301.0), (-135.0, -43.0, 314.0), (-129.0, -30.0, 320.0),
-           (-128.0, J["j2"][1], J["j2"][2]), J["j2"]]
-    rec("H1", "2x5 mating plug -> J2", wire("w_h1_shunt", pts, rb(7, "22")))
+    # ------------------------------------------------ H1 shunt: Chris's new 8-wire harness, soldered to the module PCB -> J2 (Mini-Fit Jr 2x4)
+    pts = [(-107.25, -37.5, zb + 7.0), (-107.0, -45.0, 272.0), (-135.0, -50.0, 280.0), (-136.0, -43.0, 314.0), (-131.0, -30.0, 322.0),
+           (-129.0, J["j2"][1], J["j2"][2]), J["j2"]]
+    rec("H1", "shunt module PCB (solder) -> J2", wire("w_h1_shunt", pts, rb(8, "22")))
 
     # ------------------------------------------------ H2 power taps -> J3 (18 AWG, fused at the source)
     j3 = J["j3"]
-    pin = {n: j3[0] + dx for n, dx in (("bplus", 4.5), ("load", 1.5), ("gnd", -1.5), ("chassis", -4.5))}     # J3 1x4 (pins ⚠️)
+    pin = {n: j3[0] + dx for n, dx in (("bplus", 3.6), ("load", 1.2), ("gnd", -1.2), ("chassis", -3.6))}     # J3 2x2 Mini-Fit: wires side by side at the plug
+    yj = j3[1] - 4.0                                                   # wires meet the J3 plug from -y (plug spans y -34...-20)
     a = [e_bp, (154.5, -15.5, 262.0), (154.5, -15.5, 312.0), (150.0, -21.5, 321.0), (136.0, -24.0, 321.0)]
-    a2 = [(96.4, -24.0, 321.0), (62.0, -24.0, 327.0), (-72.0, -24.0, 327.0), (pin["bplus"], -33.0, 326.0), (pin["bplus"], j3[1], j3[2])]
+    a2 = [(96.4, -24.0, 321.0), (62.0, -24.0, 327.0), (-63.0, -24.0, 327.0), (-63.0, yj, 326.0), (pin["bplus"], yj, 325.0), (pin["bplus"], j3[1], j3[2])]
     L = wire("w_h2_bplus_a", a, rb(1, "18")) + wire("w_h2_bplus_b", a2, rb(1, "18")) + 39.6
     rec("H2", "B+: strap-foot ring -> 5 A ATM holder -> J3-1", L, note=f"holder starts {length(a):.0f} mm from the ring")
-    a = [e_load, (87.0, -44.0, 288.0), (88.0, -38.0, 296.0), (88.0, -26.0, 312.0), (82.0, -24.0, 318.0), (-20.0, -24.0, 318.0)]
-    a2 = [(-59.6, -24.0, 318.0), (-76.0, -25.0, 319.0), (pin["load"], -34.0, 321.0), (pin["load"], j3[1], j3[2])]
+    a = [e_load, (87.0, -44.0, 288.0), (88.0, -38.0, 296.0), (88.0, -28.0, 312.0), (82.0, -27.4, 318.0), (-20.0, -27.4, 318.0)]
+    a2 = [(-59.6, -27.4, 318.0), (-62.5, -28.0, 319.0), (-62.5, yj, 322.0), (pin["load"], yj, 322.0), (pin["load"], j3[1], j3[2])]
     L = wire("w_h2_load_a", a, rb(1, "18")) + wire("w_h2_load_b", a2, rb(1, "18")) + 39.6
     rec("H2", "LOAD+: 2151 inverter-stud ring -> 2 A ATM holder -> J3-2", L, note=f"holder starts {length(a):.0f} mm from the ring")
     a = [e_gnd, (-134.0, -43.0, 264.0), (-143.0, -42.0, 280.0), (-143.0, -40.0, 325.0), (-134.0, -40.0, 329.0), (-108.0, -41.0, 329.0),
-         (pin["gnd"], -37.0, 326.0), (pin["gnd"], j3[1], j3[2])]
+         (pin["gnd"], -41.0, 329.0), (pin["gnd"], yj, 326.0), (pin["gnd"], j3[1], j3[2])]
     rec("H2", "GND: node-A ring -> J3-3", wire("w_h2_gnd", a, rb(1, "18")))
 
     # H2b: IMD chassis reference, J3-4 -> M4 ring under the rear -y top screw
@@ -134,17 +129,17 @@ def build():
     m = cyl_x(xi + 1.0, xi + 1.8, y, z, 5.0) - cyl_x(xi, xi + 3, y, z, 2.1)
     p["ring_chassis"] = m + box(xi + 1.0, xi + 1.8, y + 4.0, -68.0, z - 2.5, z + 2.5)
     p["w_ring_chassis"] = cyl_y(xi + 1.9, -68.0, -62.0, z, 2.4)
-    a = [(xi + 2.2, -62.0, z), (-155.0, -48.0, 306.0), (-150.0, -33.0, 320.0), (-134.0, -33.0, 327.0), (-104.0, -32.0, 326.0), (pin["chassis"], -31.0, 325.0),
+    a = [(xi + 2.2, -62.0, z), (-155.0, -48.0, 306.0), (-150.0, -33.0, 320.0), (-134.0, -33.0, 327.0), (-104.0, -36.0, 326.0), (pin["chassis"], yj, 325.0),
          (pin["chassis"], j3[1], j3[2])]
     rec("H2b", "J3-4 -> chassis ring (rear -y top screw)", wire("w_h2b_chassis", a, rb(1, "22")))
 
     # ------------------------------------------------ H3 outputs: GV14 flying leads -> J4; relay coil + AC sense -> J6; CN301 -> J7
     j4 = J["j4"]
     pts = [(b.CT[0] - 29.95, b.CT[1], Z_P1 + 5.0), (93.0, -49.0, Z_P1 + 6.0), (91.5, -49.5, 266.0), (92.0, -47.0, 312.0), (91.0, -36.0, 328.5),
-           (84.0, -12.0, 329.0), (60.0, 6.0, 328.0), (20.0, 25.0, 326.0), j4]
+           (84.0, -12.0, 329.0), (62.0, 6.0, 328.0), (60.0, 25.0, 326.0), j4]
     rec("H3", "GV14 flying leads (38 cm) -> J4", wire("w_h3_coil", pts, rb(2, "20")), note="GV14 lead 380 mm: not cut")
     j6 = J["j6"]
-    trunk = [j6, (j6[0] - 5.0, 58.0, 322.0), (-115.0, 59.0, 318.0), (-120.0, 63.0, 296.0), (-135.0, 63.0, 296.0)]
+    trunk = [j6, (j6[0] - 5.0, 63.0, 322.0), (-115.0, 63.0, 318.0), (-120.0, 63.0, 296.0), (-135.0, 63.0, 296.0)]
     wire("w_h3_relay", trunk, rb(3, "22"))
     tails = {"86": [(-135.0, 63.0, 296.0), (-146.0, 66.0, 294.0), (-146.0, 66.0, 286.0)],
              "85": [(-135.0, 63.0, 296.0), (-136.5, 66.0, 294.0), (-136.5, 66.0, 286.0)],
@@ -153,25 +148,25 @@ def build():
         wire(f"w_h3_relay_{n}" if n != "30" else "w_h5_acsense", tl, rb(1, "22"))
         rec("H3" if n != "30" else "H5", f"J6 -> relay pin {n}" + (" (AC sense piggyback)" if n == "30" else ""), length(trunk) + length(tl))
     j7 = J["j7"]
-    pts = [j7, (j7[0] - 2.0, 56.0, 321.0), (-87.0, 55.0, 316.0), (-100.0, 50.0, 308.0), (-101.0, 48.75, 292.0), (-94.0, 48.75, 292.0)]
+    pts = [j7, (j7[0] - 2.0, 62.0, 321.0), (-87.0, 60.0, 316.0), (-100.0, 50.0, 308.0), (-101.0, 48.75, 292.0), (-94.0, 48.75, 292.0)]
     rec("H3", "J7 -> inverter CN301", wire("w_h3_cn301", pts, rb(2, "22")))
 
     # ------------------------------------------------ H4: button (lid) -> J8, LED board -> J5, box NTC -> J9
     j8, j5, j9 = J["j8"], J["j5"], J["j9"]
     pts = [(-120.0, -55.0, LID_IN - 30.0), (-122.0, -55.0, 299.0), (-128.0, -45.0, 308.0), (-128.8, -30.0, 312.0), (-128.8, 40.0, 312.0),
-           (-126.0, 55.0, 320.0), (-100.0, 64.0, 327.0), (-60.0, 63.0, 326.0), (j8[0], 56.0, 324.5), j8]
+           (-126.0, 55.0, 320.0), (-100.0, 64.0, 327.0), (-60.0, 63.0, 326.0), (j8[0], 63.0, 324.5), j8]
     rec("H4", "lid button -> J8", wire("w_h4_btn", pts, rb(2, "22")), lid=True)
-    pts = [j5, (14.0, 8.0, 323.0), (30.0, 2.0, 322.0), (74.0, -9.0, 322.5), (98.0, -14.0, 329.0), (127.0, -18.0, 329.5), (137.0, -38.0, 329.0),
+    pts = [j5, (60.0, 2.0, 323.0), (74.0, -9.0, 322.5), (98.0, -14.0, 329.0), (127.0, -18.0, 329.5), (137.0, -38.0, 329.0),
            (148.0, -56.0, 322.0), (t.XL0 - 3.0, -60.0, 314.0), (t.XL0 - 3.0, -60.0, 308.0)]
     rec("H4", "J5 -> LED board header", wire("w_h4_led", pts, rb(3, "22")))
-    pts = [j9, (j9[0] + 2.0, 58.0, 322.0), (-20.0, 64.0, 321.0), (60.0, 61.0, 318.0), (92.0, 60.0, 316.5)]
+    pts = [j9, (j9[0] + 2.0, 63.0, 322.0), (-20.0, 64.0, 321.0), (60.0, 61.0, 318.0), (92.0, 60.0, 316.5)]
     rec("H4", "J9 -> box-air NTC", wire("w_h4_ntc", pts, rb(2, "22")))
 
     # ------------------------------------------------ H6 fan -> CN100, H7 antenna
     pts = [(t.FAN_X0 + t.FAN40[1], 17.0, 284.0), (-128.0, 22.0, 286.0), (-108.0, 32.0, 292.0), (-94.0, 32.0, 292.0)]
     rec("H6", "40 mm fan -> inverter CN100", wire("w_h6_fan", pts, rb(2, "26")), note="fan's own leads (length unread ⚠️)")
     u = t.ESP_UFL
-    pts = [u, (-20.0, 35.0, 324.0), (-8.0, 36.0, 322.0), (4.0, 36.0, 318.0), (40.0, 6.0, 316.0), (90.0, -6.0, 319.0), (105.0, -5.0, 319.0), (114.0, -12.0, 316.0),
+    pts = [u, (-20.0, 35.0, 324.0), (-8.0, 37.0, 324.0), (40.0, 37.0, 324.0), (52.0, 30.0, 322.0), (64.0, -4.0, 318.0), (90.0, -6.0, 319.0), (105.0, -5.0, 319.0), (114.0, -12.0, 316.0),
            (122.0, -17.0, 312.5), (137.0, -19.5, 312.0), (151.0, -19.5, 312.0), (t.XL0 + 0.8, -20.0, 310.0)]
     rec("H7", "ESP32 U.FL -> flex antenna", wire("w_h7_coax", pts, 0.7))
 

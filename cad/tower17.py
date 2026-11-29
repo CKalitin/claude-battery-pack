@@ -92,7 +92,7 @@ Z_DECK2 = Z_D2 - G125
 Z_INVT = Z_D2 + INV[2]                                           # 310.3
 Z_BRIDGE = Z_INVT + 1.0                                          # BMS bridge underside 311.3
 Z_BRT = Z_BRIDGE + G125
-Z_BMS = Z_BRT + 3.0                                              # board underside 317.5
+Z_BMS = Z_BRT + 1.0                                              # board underside 315.5 (1 mm standoffs: Mini-Fit Jr mated 13.8 tall, pcb 2026-11-29)
 Z_BMST = Z_BMS + 1.6
 LID_IN = 333.0                                                   # lid inside face (spec/interface.md §3)
 H = LID_IN + T                                                   # lid outer top 334.6
@@ -623,7 +623,7 @@ def tap_screws():
 
 FLEX_Y = -17.0
 FLEX_TAIL_X = (-125.5, -118.5)
-BMS = (-105.0, -10.0, -15.0, 40.0)                               # board x0 x1 y0 y1 (spec/interface.md §4)
+BMS = (-105.0, 35.0, -20.0, 45.0)                                # board x0 x1 y0 y1, 140 x 65 (spec/interface.md §4, spec/requests/pcb-bms-minifit.md)
 J1_Y = 24.5
 
 def sense_flex():
@@ -638,7 +638,7 @@ def sense_flex():
     for (x, y) in tap_pts():
         f -= cyl_z(x, y, Z_COP + 1.3, z + 1, 2.8)                # screw head seat
     x0, x1 = FLEX_TAIL_X
-    zt = 319.6
+    zt = Z_BMST + 1.0                                            # between the fan-nut driver (top 318.0) and the J2 plug (bottom 318.6 ⚠️ envelope)
     f += box(x0, x1, -18.65, -17.0, z, z + 0.3)                  # jog to the tail plane
     f += box(x0, x1, -18.65, -18.35, z, zt + 0.3)                # vertical, 0.35 mm beside the charger's -y face
     f += box(x0, x1, -18.65, J1_Y + 4, zt, zt + 0.3)             # over the top, in the BMS -x plug room
@@ -660,7 +660,7 @@ RELAY_SCREW_XY = (-141.0, 66.0)
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (95.0, -25.0)]
 D2_POST_XY = [(-150.0, -15.0), (-150.0, 38.0), (104.5, -20.0), (115.0, 74.0)]
 BRIDGE_POST_XY = [(-109.0, -19.0), (-109.0, 40.0), (105.0, -12.0), (105.0, 40.0)]      # spec/interface.md §4; -x/-y post y -14 -> -19 (PP45)
-BMS_HOLE_XY = [(-100.0, -10.0), (-100.0, 35.0), (-15.0, -10.0), (-15.0, 35.0)]
+BMS_HOLE_XY = [(-100.0, -15.0), (30.0, -15.0), (-100.0, 40.0), (30.0, 40.0)]
 TIE_SLOTS_D1 = []
 
 def deck1():
@@ -775,34 +775,42 @@ def relay():
     return p
 
 # ---- BMS bridge + board envelope (pcb lane; connectors J1-J9, spec/interface.md §4) ----
-BMS_J = {   # name: (edge, position along the edge, pins, rows)
-    "j2": ("-x", 9.0, 4, 2), "j3": ("-y", -88.5, 4, 1), "j4": ("+x", 25.0, 2, 1), "j5": ("+x", 10.0, 3, 1),
-    "j6": ("+y", -87.0, 3, 1), "j7": ("+y", -72.0, 2, 1), "j8": ("+y", -59.0, 2, 1), "j9": ("+y", -46.0, 2, 1),
+# Molex Mini-Fit Jr 5569 right-angle headers (tin), courtyards from pcb's placement (spec/requests/pcb-bms-minifit.md, 2026-11-29)
+BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), courtyard depth into the board)
+    "j2": ("-x", (-10.04, 9.04), 22.34), "j3": ("-y", (-78.34, -67.66), 22.34), "j4": ("+x", (21.75, 28.25), 22.34),
+    "j5": ("+x", (-3.34, 7.34), 22.34), "j6": ("+y", (-70.34, -59.66), 22.34), "j7": ("+y", (-57.25, -50.75), 22.34),
+    "j8": ("+y", (-48.25, -41.75), 22.34), "j9": ("+y", (-39.25, -32.75), 22.34),
 }
-def jwidth(pins):
-    return 3.0 * (pins - 1) + 6.9                                # Micro-Fit 3.0 single/dual row housing width
+MF_H = 13.8                                                      # mated height above the board (Molex 55690002-SD)
+MF_PLUG = 14.0                                                   # 5557 receptacle + latch past the board edge ⚠️ envelope
+BMS_THT = [(-99.9, -82.7, -8.8, 7.8), (-77.0, -69.0, -14.8, 2.3), (12.7, 29.9, 23.0, 27.0), (12.7, 29.9, -1.9, 6.0),
+           (-69.0, -61.0, 22.7, 39.9), (-56.0, -52.0, 22.7, 39.9), (-47.0, -43.0, 22.7, 39.9), (-38.0, -34.0, 22.7, 39.9),
+           (-26.3, -15.7, 36.1, 43.2), (-38.1, -11.9, -15.2, -11.8)]       # THT tails (<= 2.76 below the board): bridge relief slots
 
 def jgeom(name):
     """-> (header box on the board, plug box outside the edge, wire exit point, outward unit vector)."""
-    edge, p, pins, rows = BMS_J[name]
-    w = jwidth(pins) / 2
+    edge, (lo, hi), d = BMS_J[name]
+    c = (lo + hi) / 2
     x0, x1, y0, y1 = BMS
-    zh, zp = (Z_BMST, Z_BMST + 10.0), (Z_BMST + 0.5, Z_BMST + 9.5)
+    zh, zp, ze = (Z_BMST, Z_BMST + MF_H), (Z_BMST + 1.5, Z_BMST + MF_H - 1.0), Z_BMST + 7.0
+    L = MF_PLUG
     if edge == "-x":
-        return box(x0, x0 + 9, p - w, p + w, *zh), box(x0 - 12, x0, p - w, p + w, *zp), (x0 - 12, p, Z_BMST + 5.0), (-1, 0)
+        return box(x0, x0 + d, lo, hi, *zh), box(x0 - L, x0, lo + 0.5, hi - 0.5, *zp), (x0 - L, c, ze), (-1, 0)
     if edge == "+x":
-        return box(x1 - 9, x1, p - w, p + w, *zh), box(x1, x1 + 12, p - w, p + w, *zp), (x1 + 12, p, Z_BMST + 5.0), (1, 0)
+        return box(x1 - d, x1, lo, hi, *zh), box(x1, x1 + L, lo + 0.5, hi - 0.5, *zp), (x1 + L, c, ze), (1, 0)
     if edge == "-y":
-        return box(p - w, p + w, y0, y0 + 9, *zh), box(p - w, p + w, y0 - 12, y0, *zp), (p, y0 - 12, Z_BMST + 5.0), (0, -1)
-    return box(p - w, p + w, y1 - 9, y1, *zh), box(p - w, p + w, y1, y1 + 12, *zp), (p, y1 + 12, Z_BMST + 5.0), (0, 1)
+        return box(lo, hi, y0, y0 + d, *zh), box(lo + 0.5, hi - 0.5, y0 - L, y0, *zp), (c, y0 - L, ze), (0, -1)
+    return box(lo, hi, y1 - d, y1, *zh), box(lo + 0.5, hi - 0.5, y1, y1 + L, *zp), (c, y1 + L, ze), (0, 1)
 
-ESP_UFL = (-23.0, 34.0, Z_BMST + 3.4)
+ESP_UFL = (-23.0, 34.0, Z_BMST + 3.4)                           # ⚠️ old placement: ask pcb for the new U.FL position
 
 def bms():
     p = {}
-    br = box(-112.0, 108.0, -15.0, 43.0, Z_BRIDGE, Z_BRT) + box(-113.0, -105.0, -22.5, -15.0, Z_BRIDGE, Z_BRT)   # ear for the -y rear post
+    br = box(-112.0, 108.0, -21.0, 48.0, Z_BRIDGE, Z_BRT) + box(-113.0, -105.0, -22.5, -15.0, Z_BRIDGE, Z_BRT)   # ear for the -y rear post
     for (x, y) in BRIDGE_POST_XY + BMS_HOLE_XY:
         br -= cyl_z(x, y, Z_BRIDGE - 1, Z_BRT + 1, 1.7)
+    for (xa, xb, ya, yb) in BMS_THT:                                # relief slots for the board's THT tails (laser cut)
+        br -= box(xa - 1.0, xb + 1.0, ya - 1.0, yb + 1.0, Z_BRIDGE - 1, Z_BRT + 1)
     p["g10_bms_bridge"] = br
     p["bridge_posts"] = Compound([hexz(x, y, Z_D2, Z_BRIDGE, 6.0) - cyl_z(x, y, Z_D2 - 1, Z_BRIDGE + 1, 1.45) for (x, y) in BRIDGE_POST_XY])
     p["screws_bridge_posts_bot"] = Compound([cyl_z(x, y, Z_DECK2 - 2.0, Z_DECK2, 2.8) + cyl_z(x, y, Z_DECK2, Z_D2 + 6.0, 1.45) for (x, y) in BRIDGE_POST_XY])
@@ -817,11 +825,9 @@ def bms():
     p["bms_pcb"] = pcb
     for n in BMS_J:
         p[f"bms_hdr_{n}"] = jgeom(n)[0]
-    p["bms_hdr_j1"] = box(x0, x0 + 6.0, J1_Y - 7, J1_Y + 7, Z_BMST, Z_BMST + 3.0)
-    p["bms_esp32"] = box(-38.0, -20.0, 14.0, 33.0, Z_BMST, Z_BMST + 3.2)
-    p["bms_ac05"] = box(-68.0, -40.0, -12.0, -3.0, Z_BMST, Z_BMST + 10.0)
-    p["bms_bq76952"] = box(-80.0, -71.0, 6.0, 15.0, Z_BMST, Z_BMST + 1.2)
-    p["bms_power"] = box(-62.0, -44.0, 2.0, 12.0, Z_BMST, Z_BMST + 4.0)
+    p["bms_hdr_j1"] = box(x0, -97.0, 18.4, 30.6, Z_BMST, Z_BMST + 2.0)     # Hirose FH12-12S-0.5SH(55)
+    p["bms_usbc"] = box(-26.4, -15.6, 36.0, 45.0, Z_BMST, Z_BMST + 3.3)     # GCT USB4105-GF-A (J601, bench only)
+    p["bms_ac05"] = box(-36.0, -14.0, -17.5, -9.5, Z_BMST, Z_BMST + 8.0)    # R911 AC05 precharge resistor (body envelope ⚠️)
     return p
 
 # ======================= assemble =======================

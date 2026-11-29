@@ -109,7 +109,7 @@ def main():
         L.append(f"| {r['label']} | {r['qty']} | {r['w']} × {r['h']} | {r['cut']:.0f} | {r['p16']:.2f} | {r['f']:.2f} | {r['each']:.2f} | {r['total']:.2f} | {r['note']} | {r['ok']} |")
     L += [f"| **SCS total** | | | | | | | **{tot:,.0f}** | under the $2,000 sponsorship cap by ${2000 - tot:,.0f} ⚠️ | |", "",
           f"- Sensitivity of the scaling method: area-only **${tot_a:,.0f}**, cut-length-only **${tot_c:,.0f}** (both ⚠️).",
-          "- ⚠️ SCS had G10 .125 out of stock (v16-bom.md, 2026-11-25): deck 1, deck 2, bay plate and bridge are priced as .187. If .187 is ordered, deck 2 drops 1.6 mm and clears the charger by 0.9 mm (not 2.5), and the bay plate / bridge grow 1.6 mm (check before ordering).",
+          "- ⚠️ SCS had G10 .125 out of stock (v16-bom.md, 2026-11-25): deck 1, deck 2, bay plate and bridge are priced as .187. If .187 is ordered, deck 2 drops 1.6 mm and clears the charger by 0.9 mm (not 2.5), and the bay plate / bridge grow 1.6 mm (check before ordering). **The BMS bridge must stay .125**: at .187 the Mini-Fit plugs clear the lid by only 0.5 mm (2026-11-29).",
           "- ⚠️ Not priced: bends on the pack busbars and Z-strap, taps / clinch hardware changes on the shell, shipping to Canada.", ""]
     open(os.path.join(VER, "bom.md"), "w").write("\n".join(L))
     json.dump(dict(rows=rows, total=tot, total_area=tot_a, total_cut=tot_c), open(os.path.join(VER, "bom.json"), "w"), indent=1)

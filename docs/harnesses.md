@@ -10,7 +10,7 @@
 | W1 | Chris builds no harness: no crimping, no soldering, no cutting | Chris 2026-11-27 |
 | W2 | Ordered online from a vendor with a configurator or instant quote; no emailing to get a part | owner-req §2 |
 | W3 | Every wire tapped off pack copper is fused at the source end, within 178 mm (7 in) | signal-wiring R6 (ABYC E-11 ⚠️ from memory) |
-| W4 | Connectors mate from above; no new holes in purchased parts. **Exception (recorded 2026-11-27):** the BMS board's right-angle Micro-Fit headers mate horizontally. The plugs drop in from above with the lid off and slide sideways; vertical headers plus a mated plug and wire bend won't fit under the lid (pcb) | CLAUDE.md, signal-wiring R2, R7 |
+| W4 | Connectors mate from above; no new holes in purchased parts. **Exception (recorded 2026-11-27):** the BMS board's right-angle Mini-Fit Jr headers (Micro-Fit until 2026-11-29) mate horizontally. The plugs drop in from above with the lid off and slide sideways; vertical headers plus a mated plug and wire bend won't fit under the lid (pcb) | CLAUDE.md, signal-wiring R2, R7 |
 | W5 | Mains leads never bundled with low-voltage leads | signal-wiring R9 |
 | W6 | Lid-mounted parts get a 150 mm service loop so the lid can stand beside the pack | baseline M8 |
 | W7 | Wire gauge sized for current and fuse; 105 ℃ insulation | — |
@@ -59,41 +59,39 @@
 
 ## 3. Harness list
 Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
-**One connector per destination** (Chris, 2026-11-27; pcb `bms-area.md` §13). All Micro-Fit 3.0: right-angle **43650-0200 / -0300** on the board, **43645** housings on the cables.
+**One connector per destination** (Chris, 2026-11-27). **All Molex Mini-Fit Jr** (Chris, 2026-11-29: "mini fits for everything"): right-angle **5569 headers, tin, with pegs** on the board; **5557 receptacles + tin 5556 crimps 39-00-0038 (18–24 AWG)** on the cables. Never mix gold and tin. Was Micro-Fit 3.0 (43650 / 43025 / 43030) until 2026-11-29. Positions and pin maps: spec/interface.md §4, spec/requests/pcb-bms-minifit.md.
 
-| Edge | Connector | Pins (proposal) |
+| Edge | Connector | Pins (pcb schematic, 2026-11-29) |
 |---|---|---|
-| −x | J1 sense-flex FPC (the flex's own tail) | — |
-| −x | J2 shunt, Micro-Fit 2×4 | per H1 |
-| −y (x −105…−84) | J3 power, **1×4** | B+, LOAD+, GND, CHASSIS (IMD reference; Chris OK'd 2026-11-27) |
-| +x | J4 GV14 coil, 1×2 | X1, X2 |
-| +x | J5 LED board, 1×3 | 5V, DATA, GND |
-| +y (new edge, plug room y 40…65 confirmed free) | J6 charger relay, 1×3 | 86, 85, AC_SENSE |
-| +y | J7 inverter CN301, 1×2 | CN301-1, CN301-2 |
-| +y | J8 lid button, 1×2 | BTN, GND |
-| +y | J9 box-air NTC, 1×2 | NTC, GND |
+| −x | J1 sense-flex FPC (Hirose FH12, the flex's own tail) | — |
+| −x | J2 shunt, 2×4 (39-30-0080) | 1 +5V, 2 NSS, 3 SCK, 4 MOSI, 5 GND, 6 MISO, 7 OC, 8 spare **⚠️ Chris to confirm** |
+| −y (x −78.3…−67.7) | J3 power, 2×2 | 1 B+, 2 LOAD+, 3 GND (node A), 4 CHASSIS |
+| +x | J4 GV14 coil, 2×1 | 1 X1 (B+), 2 X2 |
+| +x | J5 LED board, 2×2 | 1 5V switched, 2 DATA, 3 GND, 4 GND |
+| +y | J6 charger relay, 2×2 | 1 coil 86 (B+), 2 coil 85, 3 AC_SENSE, 4 unused |
+| +y | J7 inverter CN301, 2×1 | 1, 2 dry contact (short = inverter off) |
+| +y | J8 lid button, 2×1 | 1 BTN, 2 GND |
+| +y | J9 box-air NTC, 2×1 | 1 NTC, 2 GND |
 
-**Pin numbers are proposals until pcb's schematic.**
-
-**BMS-connector facts (pcb audit, 2026-11-27):**
-- **Micro-Fit 3.0 crimps take insulation ≤ 1.85 mm OD.** Thick-wall 18 AWG (UL1015, ≈ 2.5 mm) won't fit. Use thin-wall 18 AWG on the J3 branches, e.g. UL1061 or XLPE UL3266 ⚠️ (verify OD). The 18 AWG terminal is **43030-0038**.
-- **J3 is 43650-0400 (1×4)** on the board.
-- **Box-air NTC = Vishay NTCLE413E2103F102L** (10 k, B 3435 K) with AWG30 leads, too thin for a Micro-Fit crimp. The vendor splices it to 22–24 AWG with heat shrink, or we pick a probe with thicker leads ⚠️.
+**BMS-connector facts:**
+- **Insulation OD:** Mini-Fit Jr 5556 crimps take a larger insulation OD than Micro-Fit (≤ 1.85 mm); check the 39-00-0038 drawing before choosing 18 AWG wire ⚠️. The modelled 18 AWG is thin-wall (1.85 mm).
+- Mated height **13.8 mm** (55690002-SD): the board was lowered 2 mm (1 mm standoffs) so plugs clear the lid by 2.1 mm.
+- **Box-air NTC = Vishay NTCLE413E2103F102L** (10 k, B 3435 K) with AWG30 leads, too thin for a Mini-Fit crimp. The vendor splices it to 22–24 AWG with heat shrink, or we pick a probe with thicker leads ⚠️.
 - **GV14 coil:** Sensata forbids an external diode (internal TVS; X2 can reach B+ + 55 V at turn-off). The board uses 100 V FETs; the harness wire must be ≥ 100 V rated (any normal hook-up wire is).
 
-### Signal (BMS side Molex Micro-Fit 3.0 43025 housings, 43030 crimps; 22–24 AWG unless noted)
+### Signal (BMS side Molex Mini-Fit Jr 5557 housings, tin 39-00-0038 crimps; 22–24 AWG unless noted)
 | ID | From → to | Wires | Device-side connector | Pinout (device → BMS) | Length (CAD route → order) |
 |---|---|---|---|---|---|
-| **H1 Shunt** | Shunt pigtail receptacle → J2 | The existing harness is the module's pigtail, **soldered directly to the shunt module PCB** (Chris, 2026-11-27 ✓). Its free end is a **10-position 2×5 Mini-Fit-Jr-style receptacle, 8 loaded, non-catalog Tesla coding** (bridge between ckts 6–7, non-standard polarization). **No catalog mate known** ⚠️. H1 = a plug that mates with it → J2 ([tesla-shunt.md §3a](tesla-shunt.md)) | Candidate: Mini-Fit Jr. plug 39-01-3103 + 5558 terminals, **test fit first** ⚠️ | Receptacle ckt → signal: 1 VDD, 2 PC4, 3 MISO, 4 SCK, 5 OC_FLAG, 6 GND, 7 NSS, 8 MOSI, 9–10 empty. To J2 (proposal): VDD, GND, NSS, SCK, MISO, MOSI, OC_FLAG → J2-1…7; PC4 unused | route 121 → **190** (plug to J2); the pigtail itself routes 279 of its ≈ 300 ⚠️ and parks the mated 2×5 pair at (−90, −65, 293), over the shunt |
-| **H1 new (Chris, 2026-11-28)** | Chris makes a new shunt harness: wires soldered to the shunt module PCB (replacing the Tesla pigtail) → 8-pin crimp housing that plugs into J2 | 8 wires, 22–24 AWG | **Mini-Fit Jr 2×4: cable 39-01-2080 (5557-08R) + 5556 crimps (39-00-0039, 18–24 AWG ⚠️ check the part number); board J2 39-30-1082** (Chris: "mini fits for everything", 2026-11-29). Pin map from pcb, ⚠️ Chris to confirm: row 1 5V/NSS/SCK/MOSI, row 2 GND/MISO/OC/spare. The board is lowered 2 mm for the 13.8 mm mated height; lid unchanged | Modelled route shunt solder exit (−107, −38, 263) → J2 plug face (−117, 9, 324): **142 mm**; **cut 200 mm** (re-check when pcb sends the new J2 position) (service slack to unplug with the BMS on its bridge) | — |
-| H1 options | If Chris's test-fit passes: J2 = Molex 39-30-1102 right-angle Mini-Fit Jr 2×5 and the Tesla pigtail plugs straight in (no harness). Needs 13.8 mm mated height (vs 12 limit) and 2.76 mm tails, so the lid goes up 2 mm (z 333 → 335) and the bridge standoffs to 4 mm. Otherwise: J2 Micro-Fit 2×4 plus a short Mini-Fit Jr ↔ Micro-Fit adapter harness (pcb audit, 2026-11-27) | — | — | — | — |
-| **H2 Power taps** | B+ (ring under the Z-strap foot nut, (143, −10, 256)); LOAD+ (2151 inverter stud, (71, −45, 282)); GND (node-A nut, (−134, −59, 256)) → J3 (x −88.5, −y edge) | 3 × 18 AWG | B+: M6 ring + **Eaton ATM-FHID inline holder, 5 A ATM**; LOAD+: M10 (3/8″) ring + ATM-FHID, 2 A; GND: M8 ring (node-A bolt M8, owner 2026-11-28 ✓) | B+ → J3-1; LOAD+ → J3-2; GND → J3-3 | B+ 311 → **380** (holder starts 81 mm from the ring ✓ W3); LOAD+ 222 → **290** (holder at 144 mm ✓); GND 133 → **200** mm |
-| **H2b IMD chassis reference** | J3-4 → ring under the **rear-plate −y top screw** (y −77.8, z 312.35, inside the wall tab; tower17, D44): star washer, ring, M4 nut | 1 × 22 AWG green/yellow | M4 ring (rear-plate screws are M4 button heads) | CHASSIS → J3-4 | 100 → **160** mm |
-| **H3 Outputs** | J4 → GV14 coil; J6 → charger relay coil (+ AC sense); J7 → inverter CN301 | 6 × 20 AWG | GV14: its own **38 cm flying leads**, red X1+ / black X2−, terminated by the vendor at full length (no cut; W1, R7). Relay: 2 × 6.3 mm FASTON receptacles + boots on pins 85/86 ⚠️ (coil tab size to check). CN301: **JST XHP-2 + SXH-001T** | J4: X1, X2. J6: 86, 85, AC_SENSE. J7: CN301-1, CN301-2 (*proposals*) | GV14 route 194 of its own 380 ✓ (≈ 190 mm slack to tie off ⚠️); J6 → relay 86 89 → **150**, 85 81 → **150**; CN301 59 → **120** mm |
-| **H4 Lid + front** | J8 → lid button; J5 → LED board; J9 → box-air NTC | 2 + 3 + 2 | Button: its own terminals (part TBD ⚠️); LED link: Micro-Fit 1×3 (5 V, GND, DATA); NTC: 10 k NTC on a 2-wire lead, sealed tip, near the inverter AC end | J5: 5V, DATA, GND. J8: BTN, GND. J9: NTC, GND (*proposals*) | button 202 + 150 → **420**; LED 195 → **260** (header on the LED board back, top, y −60); NTC 144 → **210** (tip at (96, 60, 316)) |
-| **H5 AC-present sense** | Charger side of the relay (−141, 66, 250) → BMS | 1 × 22 AWG + ring/FASTON piggyback | piggyback FASTON on relay pin 30 ⚠️ | → J6-3 AC_SENSE (*proposal*); no return wire (ground via J3) | 91 → **160** mm |
+| H1 Shunt (old, superseded 2026-11-29 by H1 new) | Shunt pigtail receptacle → J2 | The existing harness is the module's pigtail, **soldered directly to the shunt module PCB** (Chris, 2026-11-27 ✓). Its free end is a **10-position 2×5 Mini-Fit-Jr-style receptacle, 8 loaded, non-catalog Tesla coding** (bridge between ckts 6–7, non-standard polarization). **No catalog mate known** ⚠️. H1 = a plug that mates with it → J2 ([tesla-shunt.md §3a](tesla-shunt.md)) | Candidate: Mini-Fit Jr. plug 39-01-3103 + 5558 terminals, **test fit first** ⚠️ | Receptacle ckt → signal: 1 VDD, 2 PC4, 3 MISO, 4 SCK, 5 OC_FLAG, 6 GND, 7 NSS, 8 MOSI, 9–10 empty. To J2 (proposal): VDD, GND, NSS, SCK, MISO, MOSI, OC_FLAG → J2-1…7; PC4 unused | route 121 → **190** (plug to J2); the pigtail itself routes 279 of its ≈ 300 ⚠️ and parks the mated 2×5 pair at (−90, −65, 293), over the shunt |
+| **H1 new (Chris, 2026-11-28)** | Chris makes a new shunt harness: wires soldered to the shunt module PCB (replacing the Tesla pigtail) → 8-pin crimp housing that plugs into J2 | 8 wires, 22–24 AWG | **Mini-Fit Jr 2×4: cable 39-01-2080 (5557-08R) + tin crimps 39-00-0038; board J2 39-30-0080** (pcb) (Chris: "mini fits for everything", 2026-11-29). Pin map from pcb, ⚠️ Chris to confirm: row 1 5V/NSS/SCK/MOSI, row 2 GND/MISO/OC/spare. The board is lowered 2 mm for the 13.8 mm mated height; lid unchanged | Modelled route shunt solder exit (−107, −38, 263) → J2 plug face (−119, −0.5, 324): **132 mm**; **cut 200 mm** (route + 30 per end, rounded; Mini-Fit board 2026-11-29) (service slack to unplug with the BMS on its bridge) | — |
+| H1 options (superseded 2026-11-29 by H1 new) | If Chris's test-fit passes: J2 = Molex 39-30-1102 right-angle Mini-Fit Jr 2×5 and the Tesla pigtail plugs straight in (no harness). Needs 13.8 mm mated height (vs 12 limit) and 2.76 mm tails, so the lid goes up 2 mm (z 333 → 335) and the bridge standoffs to 4 mm. Otherwise: J2 Micro-Fit 2×4 plus a short Mini-Fit Jr ↔ Micro-Fit adapter harness (pcb audit, 2026-11-27) | — | — | — | — |
+| **H2 Power taps** | B+ (ring under the Z-strap foot nut, (143, −10, 256)); LOAD+ (2151 inverter stud, (71, −45, 282)); GND (node-A nut, (−134, −59, 256)) → J3 (x −73, −y edge) | 3 × 18 AWG | B+: M6 ring + **Eaton ATM-FHID inline holder, 5 A ATM**; LOAD+: M10 (3/8″) ring + ATM-FHID, 2 A; GND: M8 ring (node-A bolt M8, owner 2026-11-28 ✓) | B+ → J3-1; LOAD+ → J3-2; GND → J3-3 | B+ 305 → **370** (holder starts 81 mm from the ring ✓ W3); LOAD+ 210 → **270** (holder at 143 mm ✓); GND 147 → **210** mm (Mini-Fit board, 2026-11-29) |
+| **H2b IMD chassis reference** | J3-4 → ring under the **rear-plate −y top screw** (y −77.8, z 312.35, inside the wall tab; tower17, D44): star washer, ring, M4 nut | 1 × 22 AWG green/yellow | M4 ring (rear-plate screws are M4 button heads) | CHASSIS → J3-4 | 117 → **180** mm |
+| **H3 Outputs** | J4 → GV14 coil; J6 → charger relay coil (+ AC sense); J7 → inverter CN301 | 6 × 20 AWG | GV14: its own **38 cm flying leads**, red X1+ / black X2−, terminated by the vendor at full length (no cut; W1, R7). Relay: 2 × 6.3 mm FASTON receptacles + boots on pins 85/86 ⚠️ (coil tab size to check). CN301: **JST XHP-2 + SXH-001T** | J4: X1, X2. J6: 86, 85, AC_SENSE. J7: CN301-1, CN301-2 (*proposals*) | GV14 route 160 of its own 380 ✓ (≈ 220 mm slack to tie off ⚠️); J6 → relay 86 109 → **170**, 85 101 → **170**; CN301 78 → **140** mm |
+| **H4 Lid + front** | J8 → lid button; J5 → LED board; J9 → box-air NTC | 2 + 3 + 2 | Button: its own terminals (part TBD ⚠️); LED link: J5 Mini-Fit Jr 2×2 (5V, DATA, GND, GND); NTC: 10 k NTC on a 2-wire lead, sealed tip, near the inverter AC end | J5: 5V, DATA, GND. J8: BTN, GND. J9: NTC, GND (*proposals*) | button 209 + 150 → **420**; LED 149 → **210** (header on the LED board back, top, y −60); NTC 131 → **200** (tip at (96, 60, 316)) |
+| **H5 AC-present sense** | Charger side of the relay (−141, 66, 250) → BMS | 1 × 22 AWG + ring/FASTON piggyback | piggyback FASTON on relay pin 30 ⚠️ | → J6-3 AC_SENSE (*proposal*); no return wire (ground via J3) | 111 → **180** mm |
 | **H6 Inverter fan** | Sunon MF40201VX-1000U-G99 leads → inverter CN100 | 2 or 3 × 26 AWG | **JST XHP-3 + SXH-001T** (1 +V, 2 −V, 3 PWM if the fan has a tach/PWM lead; the -G99 is 2-wire ⚠️) | fan red → CN100-1, black → CN100-2 | route 47 on the fan's own leads (length unread ⚠️) |
-| H7 Antenna | ESP32-S3-WROOM-1U U.FL → flex antenna behind the front plate's light-pipe slot | coax 1.13 mm | **catalog flex antenna with a U.FL pigtail** (e.g. Molex 146153 series, ⚠️ length to confirm); antenna at (163.5, y −40…0, z 309) | — | route 206 → pick a **≥ 250** mm pigtail |
+| H7 Antenna | ESP32-S3-WROOM-1U U.FL → flex antenna behind the front plate's light-pipe slot | coax 1.13 mm | **catalog flex antenna with a U.FL pigtail** (e.g. Molex 146153 series, ⚠️ length to confirm); antenna at (163.5, y −40…0, z 309) | — | route 220 → pick a **≥ 280** mm pigtail |
 | — Sense flex | Flex PCB tail → J1 FPC | — | made with the flex (pcb lane) | — | — |
 
 ### DC power (105 ℃ fine-strand, tinned lugs, adhesive heat shrink)
@@ -120,9 +118,9 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 - Re-run: `~/.venvs/cad/bin/python cad/harness17.py` prints every route. The pre-CAD drawing set (`docs/harness-drawings/`) and its quotes used the old lengths ⚠️: regenerate before ordering.
 
 **CAD findings for the harness vendor and the pcb lane:**
-- J2, J4–J9 mate **horizontally** (right-angle Micro-Fit into the plug room), not from above (W4); every one is reachable with the lid off ✓ (assembly check).
+- J2, J4–J9 mate **horizontally** (right-angle Mini-Fit Jr into the plug room), not from above (W4); every one is reachable with the lid off ✓ (assembly check).
 - J3 (1×4, 15.9 mm wide) sits at x −88.5: it ends 3 mm outside the claimed −y plug room (x −105…−84) to clear the BMS M3 screw at (−100, −10) ⚠️ pcb.
-- GV14 coil lead has ≈ 190 mm of slack and the shunt pigtail ≈ 20 mm; tie points are not modelled ⚠️.
+- GV14 coil lead has ≈ 190 mm of slack and H1 none beyond its 60 mm; tie points are not modelled ⚠️.
 
 ## 4. Findings for the pcb lane (sent 2026-11-27)
 - ✓ **Resolved:** one connector per destination, J1–J9 (Chris approved, 2026-11-27); every branch has its own GND.
