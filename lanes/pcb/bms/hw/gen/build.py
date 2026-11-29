@@ -87,6 +87,7 @@ def draw_root(d, mods, specs, sheets):
     """Root = block diagram: one sheet symbol per function; ports as sheet pins with a
     short stub and a net label (same-named labels join the sheets)."""
     root = d.root_sheet(title=f"1. {TITLE}: block diagram", paper="A3")
+    links = []
     cols = [["s02_connectors"],
             ["s03_power", "s06_usb", "s04_cell_monitor", "s07_shunt", "s13_analog_sense"],
             ["s05_mcu"],
@@ -113,7 +114,7 @@ def draw_root(d, mods, specs, sheets):
                 pins.append((p, "left", y + 2.54 * (i + 1), sh.ports[p]))
             for i, p in enumerate(right):
                 pins.append((p, "right", y + 2.54 * (i + 1), sh.ports[p]))
-            d.link(s, x=x, y=y, w=w, h=h, pins=pins)
+            links.append((sh.num, s, x, y, w, h, pins))
             for p, side, py, _shape in pins:
                 if side == "left":
                     root.wire((x, py), (x - 5.08, py))
@@ -123,7 +124,23 @@ def draw_root(d, mods, specs, sheets):
                     root.label(p, x + w + 5.08, py, angle=0)
             y = schlib.snap(y + h + 12.7)
             colw = max(colw, w)
-        x = schlib.snap(x + colw + 63.5)
+        x = schlib.snap(x + colw + 76.2)
+    # link in sheet-number order so PDF pages follow the sheet numbers
+    for num, s, x_, y_, w_, h_, pins in sorted(links, key=lambda t: t[0]):
+        d.link(s, x=x_, y=y_, w=w_, h=h_, pins=pins)
+    # pack-voltage boundary around the coil drivers (sheets 8-10: X2 kick ~70 V, relay node <= 150 V)
+    hv = [(x_, y_, w_, h_) for num, s, x_, y_, w_, h_, pins in links if num in (8, 9, 10)]
+    if hv:
+        x0 = min(a[0] for a in hv) - 33.02
+        y0 = min(a[1] for a in hv) - 7.62
+        x1 = max(a[0] + a[2] for a in hv) + 33.02
+        y1 = max(a[1] + a[3] for a in hv) + 5.08
+        root.box(schlib.snap(x0), schlib.snap(y0), schlib.snap(x1), schlib.snap(y1),
+                 title="PACK VOLTAGE / COIL KICK (X2 ~70 V, relay node <= 150 V): 0.5 mm clearance class")
+    root.note("Design documents (repo lanes/pcb/bms/design/): intent.md (requirements, signed off by Chris\n"
+              "2026-11-29), decisions.md, parts/*.md (one audit per part, all calculations), gates/ (independent\n"
+              "reviews: phase1, phase3-schematic-review.md). Generator: lanes/pcb/bms/hw/gen/ (netlist == spec).",
+              25.4, 8.89, 1.27)
     return root
 
 

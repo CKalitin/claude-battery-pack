@@ -1,4 +1,4 @@
-"""Sheet 2: CONNECTORS. Harness headers: Molex Mini-Fit Jr 5569 right-angle, gold, with pegs
+"""Sheet 2: CONNECTORS. Harness headers: Molex Mini-Fit Jr 5569 right-angle, TIN (mates tin crimps 39-00-0038; never mix gold and tin), with pegs
 (Chris 2026-11-29: "mini fits for everything"); the sense flex stays an FPC. One connector per destination, each titled by what it connects to
 (Chris's HVC style). Audit: design/parts/connectors.md; pin maps: intent.md §3.
 J10 (USB-C) is drawn on sheet 6 with its protection."""
@@ -37,42 +37,42 @@ CONNS = [
      "Taps descend so the only neighbour of GND is CELL0 (~0 V apart); NTCs sit between\n"
      "the two GND returns. Flex fusible necks protect adjacent-pin shorts. Contacts down.\n"
      "<= 0.5 A/contact, 20 mating cycles. MP (metal tabs) not connected."),
-    ("TESLA SHUNT 1016792-00-C (Chris's 8-pin harness)", "0039301082", "Connector_Generic:Conn_02x04_Top_Bottom",
+    ("TESLA SHUNT 1016792-00-C (Chris's 8-pin harness)", "0039300080", "Connector_Generic:Conn_02x04_Top_Bottom",
      MJ.format("08A2_2x04"),
      ["+5V", "SH_NSS_5V", "SH_SCK_5V", "SH_MOSI_5V", "GND", "SH_MISO_5V", "SH_OC_5V", None],
      "Chris's new shunt harness ends in an 8-pin Mini-Fit Jr (200 mm; via main-battery\n"
      "2026-11-28). Pin map is ours, harness built to it (!) confirm with Chris:\n"
      "row 1 = 5V, NSS, SCK, MOSI; row 2 = GND, MISO, OC, spare. 5 V 30-50 mA (!)."),
-    ("POWER TAPS + CHASSIS (B+, LOAD+, node A, IMD ring lug)", "0039301042", "Connector_Generic:Conn_02x02_Top_Bottom",
+    ("POWER TAPS + CHASSIS (B+, LOAD+, node A, IMD ring lug)", "0039300040", "Connector_Generic:Conn_02x02_Top_Bottom",
      MJ.format("04A2_2x02"),
      ["+BATT", "LOAD_P", "GND", "CHASSIS"],
      "Pin 1 B+: 6.5 A pk for 75 ms (GV14 pick-up + buck + relay), <= 1.8 A cont.\n"
      "Pin 2 LOAD+: <= 1.46 A for <= 0.5 s (precharge). 18 AWG, 5 A / 2 A ATM off-board.\n"
      "Pin 3 = pack- at node A (cell side of the shunt). Pin 4: chassis, >= 1 mm from B+/LOAD+."),
-    ("GV14 CONTACTOR COIL", "0039301022", "Connector_Generic:Conn_01x02",
+    ("GV14 CONTACTOR COIL", "0039300020", "Connector_Generic:Conn_01x02",
      MJ.format("02A2_2x01"),
      ["+BATT", "GV14_X2"],
      "X1 (+, red) = B+; X2 (-, black) to the low-side FETs.\n"
      "5.2 A pk 75 ms (cold coil, 14.6 V), 0.23 A hold. X2 kicks to B+ + 55 V."),
-    ("LED BOARD (front panel)", "0039301042", "Connector_Generic:Conn_02x02_Top_Bottom",
+    ("LED BOARD (front panel)", "0039300040", "Connector_Generic:Conn_02x02_Top_Bottom",
      MJ.format("04A2_2x02"),
      ["LED_5V_SW", "LED_DATA_5V", "GND", "GND"],
      "5 V switched by the eFuse: <= 2 A (10 W firmware cap), 2.58 A limit.\n"
      "Two GND pins: return current and a ground beside DATA."),
-    ("CHARGER RELAY + AC PRESENT", "0039301042", "Connector_Generic:Conn_02x02_Top_Bottom",
+    ("CHARGER RELAY + AC PRESENT", "0039300040", "Connector_Generic:Conn_02x02_Top_Bottom",
      MJ.format("04A2_2x02"),
      ["+BATT", "CHG_RLY_X", "AC_SENSE", None],
      "Pin 1 coil 86 = B+, pin 2 coil 85 (0.16-0.20 A).\n"
      "Pin 3 AC_SENSE: charger output side, uA. Pin 4 unused."),
-    ("INVERTER REMOTE (NTS-400P CN301)", "0039301022", "Connector_Generic:Conn_01x02",
+    ("INVERTER REMOTE (NTS-400P CN301)", "0039300020", "Connector_Generic:Conn_01x02",
      MJ.format("02A2_2x01"),
      ["INV_CN301_A", "INV_CN301_B"],
      "Dry contact: short = inverter OFF. Levels unpublished (!) (bench)."),
-    ("LID BUTTON", "0039301022", "Connector_Generic:Conn_01x02",
+    ("LID BUTTON", "0039300020", "Connector_Generic:Conn_01x02",
      MJ.format("02A2_2x01"),
      ["BTN_IN", "GND"],
      "Momentary to GND: wake (BQ TS2) / long press = off."),
-    ("BOX-AIR NTC (NTCLE413E2103F102L)", "0039301022", "Connector_Generic:Conn_01x02",
+    ("BOX-AIR NTC (NTCLE413E2103F102L)", "0039300020", "Connector_Generic:Conn_01x02",
      MJ.format("02A2_2x01"),
      ["BOX_NTC", "GND"],
      "10 k 3435 K bead on AWG30 leads."),

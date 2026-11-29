@@ -58,6 +58,7 @@ def main():
 
     # BOM grouped by MPN; CPL per part
     groups = defaultdict(list)
+    values = {}
     cpl = []
     for fp in board.GetFootprints():
         ref = fp.GetReference()
@@ -68,8 +69,9 @@ def main():
         desc = fp.GetFieldText("Description") if fp.HasField("Description") else ""
         thru = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in fp.Pads())
         pkg = fp.GetFPID().GetLibItemName().wx_str() if hasattr(fp.GetFPID().GetLibItemName(), "wx_str") else str(fp.GetFPID().GetLibItemName())
-        key = (mpn, mfr, fp.GetValue(), pkg, "THT" if thru else "SMD")
+        key = (mpn, mfr, pkg, "THT" if thru else "SMD")      # one BOM line per MPN + package
         groups[key].append(ref)
+        values.setdefault(key, fp.GetValue())
         pos = fp.GetPosition()
         cpl.append((ref, round(pcbnew.ToMM(pos.x) - x0, 3), round(y1 - pcbnew.ToMM(pos.y), 3),
                     round(fp.GetOrientationDegrees() % 360, 1), "Top" if fp.GetLayer() == pcbnew.F_Cu else "Bottom"))
@@ -79,8 +81,8 @@ def main():
         w = csv.writer(f)
         w.writerow(["Item", "Designator", "Qty", "Manufacturer", "Manufacturer Part Number", "Value", "Package", "Type"])
         for i, (k, refs) in enumerate(sorted(groups.items(), key=lambda kv: natural(sorted(kv[1], key=natural)[0])), 1):
-            mpn, mfr, val, pkg, typ = k
-            w.writerow([i, ",".join(sorted(refs, key=natural)), len(refs), mfr, mpn, val, pkg, typ])
+            mpn, mfr, pkg, typ = k
+            w.writerow([i, ",".join(sorted(refs, key=natural)), len(refs), mfr, mpn, values[k], pkg, typ])
     with open(os.path.join(OUT, "bms-cpl.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Rotation", "Layer"])

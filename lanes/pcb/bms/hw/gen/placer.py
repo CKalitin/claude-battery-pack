@@ -111,6 +111,21 @@ def place_all(board, fps, P, pinnet):
         occ.add(r)
         placed.add(ref)
 
+    # relative anchors: ("rel", parent, dx, dy, rot) -> footprint origin = parent origin + (dx, dy)
+    # in KiCad mm (y down), parent at rotation 0. Used for hot loops placed by hand.
+    for ref, a in getattr(P, "REL", {}).items():
+        if ref not in fps or a[0] not in fps:
+            print(f"  rel anchor {ref}: missing part")
+            continue
+        parent, dx, dy, rot = a
+        pp = fps[parent].GetPosition()
+        set_pose(fps[ref], pcbnew.ToMM(pp.x) + dx, pcbnew.ToMM(pp.y) + dy, rot)
+        r = crtyd(fps[ref])
+        if not occ.free(r, 0.0):
+            print(f"  WARNING rel anchor {ref} overlaps a placed courtyard")
+        occ.add(r)
+        placed.add(ref)
+
     # net -> pads
     pads_by_net = {}
     for ref, fp in fps.items():

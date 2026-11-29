@@ -166,7 +166,7 @@ def draw(sh, s):
         s.power("PWR_FLAG", *at(o5, 5.08, 0))
         # FB senses at the output (fixed 5 V mode), clear of the SW node
         fx = lend[0] + 2.54
-        s.wire(fb, (fx, fb[1]), (fx, sw[1]))
+        s.wire(fb, (fb[0] + 2.54, fb[1]), (fb[0] + 2.54, fb[1] + 5.08), (fx, fb[1] + 5.08), (fx, sw[1]))
         s.nc(u, 5)
         s.note("Fixed 5 V (FB to VOUT at COUT). RT 33.2k -> 993 kHz. MODE = GND: auto PFM.\n"
                "dI = 1.0 A p-p at 14.6 V; L Isat 8 A >= HS limit 7.5 A.\n"

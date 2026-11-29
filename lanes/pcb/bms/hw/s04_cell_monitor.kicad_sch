@@ -2617,19 +2617,6 @@
 		(uuid "2d197329-0c9d-5eec-8e9c-3d26c7fbdf2d")
 	)
 	(rectangle
-		(start 259.8553 20.955)
-		(end 351.4976 91.84)
-		(stroke
-			(width 0.254)
-			(type dash)
-			(color 132 132 132 1)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "66ec9509-cccb-5185-ae2e-8a4bb3dbb0de")
-	)
-	(rectangle
 		(start 259.7959 175.6735)
 		(end 363.2297 237.89)
 		(stroke
@@ -2654,6 +2641,19 @@
 			(type none)
 		)
 		(uuid "dce304bc-7e92-56f4-b45d-420520474e59")
+	)
+	(rectangle
+		(start 259.8553 20.955)
+		(end 351.852 91.84)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "ed03f3d2-f99b-5c06-ba96-304866681ab0")
 	)
 	(text "stuck in soft SHUTDOWN, so no capacitor on TS2. TVS leaks <= 100 nA into"
 		(exclude_from_sim no)
@@ -2721,6 +2721,17 @@
 		)
 		(uuid "11bd24f2-16d3-5e39-b81d-37dc565b8f60")
 	)
+	(text "V_EB 4.5 < 7 V). NEVER drive TP_REG1 (abs max REGIN+0.3)."
+		(exclude_from_sim no)
+		(at 186.69 76.2 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "19ac457f-14f3-57e8-a597-18ae3284e47f")
+	)
 	(text "(ERJ-PA3 anti-surge 0.33 W: 26 %). BQ heat 0.17 W typ,"
 		(exclude_from_sim no)
 		(at 34.29 149.86 0)
@@ -2753,6 +2764,17 @@
 			(justify left)
 		)
 		(uuid "23f3ba85-8cb3-5d20-9af1-7f25e081fafc")
+	)
+	(text "4.5 V into TP_REGIN (4.1-5.5 V; SLUSE13B 7.5, NPN off,"
+		(exclude_from_sim no)
+		(at 186.69 73.66 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "26b892ae-17a2-55de-9d98-7afc62420e19")
 	)
 	(text "V_C >= 8.4 V at a 10 V pack, 5 mA (REGIN needs 5.5 V). TI uses 300R"
 		(exclude_from_sim no)
@@ -2799,6 +2821,17 @@
 		)
 		(uuid "2fce514d-6fcf-5801-b2fd-0746cfc8b93f")
 	)
+	(text "GND pad: TP_GND (sheet 3)."
+		(exclude_from_sim no)
+		(at 186.69 78.74 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "30b36d6c-a767-561e-9b3a-7914d445d9de")
+	)
 	(text "DDSG / DCHG: active-low, REG1 drive (OTP 0xAA), hi-Z in"
 		(exclude_from_sim no)
 		(at 186.69 137.16 0)
@@ -2832,6 +2865,17 @@
 		)
 		(uuid "41525df8-0825-5b13-9407-83964f591a2d")
 	)
+	(text "(!) If REG0 is off by default, TP_REG1 reads 0 V: feed"
+		(exclude_from_sim no)
+		(at 186.69 71.12 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "4848a1f3-9469-5fa7-92e8-4e7281dba7c6")
+	)
 	(text "45.8 at 53, 50.9 at 60 C; OTP limits are in BQ degrees (bq76952.md 7.3)."
 		(exclude_from_sim no)
 		(at 266.7 147.32 0)
@@ -2864,17 +2908,6 @@
 			(justify left)
 		)
 		(uuid "5e2a0efd-039b-5502-a67d-7b04992a45fb")
-	)
-	(text "with 3.3 V (<= 3.6 V). GND pad: TP_GND (sheet 3)."
-		(exclude_from_sim no)
-		(at 186.69 73.66 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "60ce0f88-deb9-5b5d-9584-bc98b1ce60ad")
 	)
 	(text "0R would read cell 1 low by the J3 ground drop"
 		(exclude_from_sim no)
@@ -2941,17 +2974,6 @@
 			(justify left)
 		)
 		(uuid "7652bf89-ce3d-5de3-9459-ffb5fd7a9a5b")
-	)
-	(text "REG1 = 3.3 V from the factory (-04). (!) REG0 default"
-		(exclude_from_sim no)
-		(at 186.69 68.58 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "77d9211c-7c40-56dd-a36b-efd66dc38665")
 	)
 	(text "Balancing: I = 3.4 V / (2 x 20R + 28R) = 50 mA typ,"
 		(exclude_from_sim no)
@@ -3098,6 +3120,17 @@
 		)
 		(uuid "af2a7141-ed58-5d8b-9983-034edd4c35d1")
 	)
+	(text "ESP32 from USB-C. REG1 = 3.3 V from the factory (-04)."
+		(exclude_from_sim no)
+		(at 186.69 68.58 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "bb9c4be3-ce3d-5e8a-bb29-c1bd3697e97b")
+	)
 	(text "Momentary to GND: pulls TS2 low = wake; held low at shutdown entry ="
 		(exclude_from_sim no)
 		(at 267.97 222.25 0)
@@ -3130,17 +3163,6 @@
 			(justify left)
 		)
 		(uuid "c7eee107-a2d9-5661-b275-55211812370d")
-	)
-	(text "per TI FAQ only: if TP_REG1 stays 0 V, overdrive it"
-		(exclude_from_sim no)
-		(at 186.69 71.12 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "c8d22622-f7c0-52db-8027-98d5c7d43a43")
 	)
 	(text "1 k + 1 nF: tau <= 19 us; cap < 4 nF (SLUSE13B p. 65). Pin: 1.46 V at -20 C,"
 		(exclude_from_sim no)
@@ -3301,6 +3323,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "236e6513-f0ca-5abd-9bca-04301f0bdfc0")
+	)
+	(junction
+		(at 334.01 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2a9720d9-f0a9-5e4e-91e3-90d4876a396b")
 	)
 	(junction
 		(at 118.11 96.52)
@@ -4096,16 +4124,6 @@
 	)
 	(wire
 		(pts
-			(xy 326.39 58.42) (xy 339.09 58.42)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "6a5e6941-10a7-5b9e-a704-c13d2cee707e")
-	)
-	(wire
-		(pts
 			(xy 189.23 116.84) (xy 189.23 119.38)
 		)
 		(stroke
@@ -4263,6 +4281,16 @@
 			(type solid)
 		)
 		(uuid "735c040b-5f2e-5170-aeb5-1886d626614e")
+	)
+	(wire
+		(pts
+			(xy 326.39 58.42) (xy 334.01 58.42)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "744df893-f2ef-55c6-8799-d69016c9f1a9")
 	)
 	(wire
 		(pts
@@ -4943,6 +4971,16 @@
 			(type solid)
 		)
 		(uuid "d7ab4bed-81a1-5235-980f-ed7bb55e5eb4")
+	)
+	(wire
+		(pts
+			(xy 334.01 58.42) (xy 339.09 58.42)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "db59f795-a4db-5571-b696-1d9bd5a326b2")
 	)
 	(wire
 		(pts
@@ -9792,6 +9830,84 @@
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c5bab05b-d5ee-5889-96dc-d510abb299a9"
 					(reference "R413")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 334.01 58.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "98d5638a-5435-5ffb-a5ea-8d5d2959e5e4")
+		(property "Reference" "TP404"
+			(at 334.772 49.786 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TP_REGIN"
+			(at 334.772 52.326 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 334.01 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 334.01 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 334.01 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c314a1f9-6a1c-5ea3-89ab-fea760c137a7")
+		)
+		(instances
+			(project "bms"
+				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c5bab05b-d5ee-5889-96dc-d510abb299a9"
+					(reference "TP404")
 					(unit 1)
 				)
 			)

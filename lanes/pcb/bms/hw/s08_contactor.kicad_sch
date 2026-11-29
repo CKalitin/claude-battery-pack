@@ -3966,7 +3966,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SN74LV1T34"
+		(property "Value" "SN74LV1T34DBVR"
 			(at 73.66 51.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4623,7 +4623,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SN74LV1T34"
+		(property "Value" "SN74LV1T34DBVR"
 			(at 73.66 89.41 0)
 			(show_name no)
 			(do_not_autoplace no)

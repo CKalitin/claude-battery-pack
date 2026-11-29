@@ -59,13 +59,12 @@ ANCHORS = {
     "U501": (91.0, 38.0, 270),               # ESP32 module, U.FL toward +x (front)
     "R911": (80.0, 6.5, 0),                  # AC05 precharge resistor along the bottom edge
     "U301": (49.0, 14.0, 0),                 # buck
-    "L301": (56.0, 8.0, 0),
     "U302": (59.0, 17.0, 0),                 # 3V3 mux
     "U303": (71.0, 26.5, 0),                 # LDO, toward the ESP32
     "D301": (41.0, 4.0, 90),                 # B+ TVS at J3
     "U701": (28.0, 27.0, 0),                 # shunt translator near J2
-    "Q801": (112.0, 48.0, 0),                # GV14 FETs next to J4
-    "Q802": (112.0, 42.0, 0),
+    "Q801": (112.0, 48.0, 180),                # GV14 FETs next to J4
+    "Q802": (112.0, 42.0, 180),
     "U1201": (110.0, 20.0, 0),               # LED eFuse next to J5
     "K1101": (52.0, 33.0, 0),                # inverter latching relay below J207
 }
@@ -87,6 +86,22 @@ REGIONS = {
     11: [(44, 21, 62, 43)],                        # inverter latching relay under J207
     12: [(96, 0, 140, 30)],                        # LED eFuse at J205
     13: [(50, 21, 78, 43), (37, 18, 62, 26)],      # NTC bias, IMD
+}
+
+# Hand-placed hot loops, relative to their IC's origin (KiCad mm, y down, IC at rot 0).
+# 5 V buck per TI SNAS875E 8.4: C301 (100 nF) straight across VIN (pad 1, top-left) and the
+# PGND strip; bulk 4.7 uF beside it; boot cap under BOOT/SW; inductor below SW; output caps at
+# the inductor's output end; RT and EN resistors at their pins.
+REL = {
+    "C301": ("U301", -2.2, -0.45, 270),
+    "C302": ("U301", -4.3, -0.95, 270),
+    "C303": ("U301", -6.9, -0.95, 270),
+    "C304": ("U301", -0.4, 2.4, 180),
+    "L301": ("U301", -2.6, 6.6, 270),
+    "C305": ("U301", 2.2, 8.0, 90),
+    "C306": ("U301", 4.8, 8.0, 90),
+    "R302": ("U301", 2.6, -1.6, 0),
+    "R301": ("U301", -0.1, -2.9, 90),
 }
 
 # placer priority: parts whose refs match these prefixes go first (decoupling at pins)

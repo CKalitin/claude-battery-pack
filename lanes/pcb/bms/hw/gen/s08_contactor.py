@@ -42,7 +42,7 @@ def table(s, x, y, rows, widths, size=1.0):
 
 
 def buffer(sh):
-    return sh.part("U", "Logic_LevelTranslator:SN74LV1T34DBV", "SN74LV1T34",
+    return sh.part("U", "Logic_LevelTranslator:SN74LV1T34DBV", "SN74LV1T34DBVR",
                    "Package_TO_SOT_SMD:SOT-23-5", "SN74LV1T34DBVR", "Texas Instruments")
 
 

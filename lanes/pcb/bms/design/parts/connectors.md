@@ -1,5 +1,7 @@
 # Connectors: Molex Micro-Fit 3.0 THT right-angle (J2–J9) + Hirose FH12 FPC (J1); J10 USB-C
 
+> **Superseded 2026-11-29 (decision B13):** Chris chose Molex **Mini-Fit Jr** for every harness header. J2 0039300080 (2×4), J3/J5/J6 0039300040 (2×2), J4/J7/J8/J9 0039300020 (2×1), all tin with pegs, crimps 39-00-0038. Pin maps are on schematic sheet 2. Mini-Fit is 13.8 mm mated and ≈ 22 mm deep: main-battery lowered the board 2 mm and grew the envelope (B14: 140 × 65 mm). The Micro-Fit analysis below is kept as the losing branch.
+
 ## 1. Requirements
 | # | Requirement | From |
 |---|---|---|

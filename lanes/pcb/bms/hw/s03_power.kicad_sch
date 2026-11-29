@@ -2559,16 +2559,6 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 97.79) (xy 243.84 92.71)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "2380dbd1-4766-5af3-8aa1-88516dcdd056")
-	)
-	(wire
-		(pts
 			(xy 326.39 85.09) (xy 326.39 87.63)
 		)
 		(stroke
@@ -2679,6 +2669,16 @@
 	)
 	(wire
 		(pts
+			(xy 228.6 97.79) (xy 228.6 102.87)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "6186ad68-de67-57be-9018-dd494638e014")
+	)
+	(wire
+		(pts
 			(xy 49.53 90.17) (xy 49.53 92.71)
 		)
 		(stroke
@@ -2686,16 +2686,6 @@
 			(type solid)
 		)
 		(uuid "69445546-bd48-5d4e-bf6a-3deed0e6e4bb")
-	)
-	(wire
-		(pts
-			(xy 226.06 97.79) (xy 243.84 97.79)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "6eec3749-3c82-5af2-953e-5d5e4b109b95")
 	)
 	(wire
 		(pts
@@ -2776,6 +2766,16 @@
 			(type solid)
 		)
 		(uuid "8fed6c5f-001f-584b-abc6-49af4da29a2f")
+	)
+	(wire
+		(pts
+			(xy 226.06 97.79) (xy 228.6 97.79)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "97afec4b-bada-5eba-ae99-5c99c62983bc")
 	)
 	(wire
 		(pts
@@ -2976,6 +2976,26 @@
 			(type solid)
 		)
 		(uuid "d1bc435d-b981-562f-8665-984046cfcd89")
+	)
+	(wire
+		(pts
+			(xy 228.6 102.87) (xy 243.84 102.87)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "d22cdb6e-ca53-52fe-a193-c3c21147d0d4")
+	)
+	(wire
+		(pts
+			(xy 243.84 102.87) (xy 243.84 92.71)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "d5151a44-d1f8-506f-a100-c625fb1ef984")
 	)
 	(wire
 		(pts
@@ -4849,7 +4869,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07301KL"
+		(property "MPN" "ERJ-2RKF3013X"
 			(at 326.39 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4860,7 +4880,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Panasonic"
 			(at 326.39 81.28 0)
 			(hide yes)
 			(show_name no)

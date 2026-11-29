@@ -39,6 +39,10 @@ DRU = """(version 1)
 (rule "USB-C own pegs"
   (condition "A.Parent == 'J601' && B.Parent == 'J601'")
   (constraint hole_clearance (min 0.15mm)))
+# TI RAK0009A land pattern (SNAS875E): PGND to FB/MODE pads are 0.125 mm apart by design.
+(rule "LMR60430 own pads"
+  (condition "A.Parent == 'U301' && B.Parent == 'U301'")
+  (constraint clearance (min 0.12mm)))
 # High-voltage net classes keep 0.6 mm to other copper, but not between the pads of one
 # part: those gaps are the maker's land pattern (SOT-23, TSDSON-8 FL).
 (rule "HV inside own footprint"

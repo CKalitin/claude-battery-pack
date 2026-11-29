@@ -133,7 +133,8 @@ def spec(sh):
     sh.conn("COL_D", (sh.d_col, 3), (sh.r_col, 1))
     sh.conn("REG_C", (sh.r_col, 2), (sh.c_col, 1), (q, 2))
     sh.conn("BREG", (u, 37), (q, 1), (sh.r_breg, 1))
-    sh.conn("REGIN", (u, 36), (q, 3), (sh.c_regin, 1))
+    sh.tp_regin = sh.TP("TP_REGIN")
+    sh.conn("REGIN", (u, 36), (q, 3), (sh.c_regin, 1), (sh.tp_regin, 1))
     sh.conn("GND", (sh.c_col, 2), (sh.r_breg, 2), (sh.c_regin, 2))
     sh.nc_pins(sh.d_col, 2)
 
@@ -333,9 +334,11 @@ def monitor(sh, s):
                "unplugged, 11.3 V / 100 mA: + to J3-1 AND TP_VC16\n"
                "- to GND (TP_BAT 10.5 V; window 10-12 V). Write\n"
                "Vcell Mode 0x8007 first, then the 7.3 list, verify.\n"
-               "REG1 = 3.3 V from the factory (-04). (!) REG0 default\n"
-               "per TI FAQ only: if TP_REG1 stays 0 V, overdrive it\n"
-               "with 3.3 V (<= 3.6 V). GND pad: TP_GND (sheet 3).", *P(45.72, -50.8), 1.0)
+               "ESP32 from USB-C. REG1 = 3.3 V from the factory (-04).\n"
+               "(!) If REG0 is off by default, TP_REG1 reads 0 V: feed\n"
+               "4.5 V into TP_REGIN (4.1-5.5 V; SLUSE13B 7.5, NPN off,\n"
+               "V_EB 4.5 < 7 V). NEVER drive TP_REG1 (abs max REGIN+0.3).\n"
+               "GND pad: TP_GND (sheet 3).", *P(45.72, -50.8), 1.0)
         para(s, "DDSG / DCHG: active-low, REG1 drive (OTP 0xAA), hi-Z in\n"
                "SHUTDOWN; pull-downs on sheets 8 and 10. SRP = SRN = VSS\n"
                "(current is the Tesla shunt). LD = VSS: no charger wake.\n"
@@ -369,7 +372,8 @@ def prereg(sh, s):
         s.wire(P(-15.24, 0), P(-15.24, 2.54))
         down(sh, s, sh.r_breg, P(-15.24, 2.54))
         # emitter: REGIN with 22n
-        s.wire(e, (e[0], Y + 7.62), P(12.7, 7.62), P(25.4, 7.62))
+        s.wire(e, (e[0], Y + 7.62), P(12.7, 7.62), P(20.32, 7.62), P(25.4, 7.62))
+        place_pin(sh, s, sh.tp_regin, 1, P(20.32, 7.62))
         s.wire(P(12.7, 7.62), P(12.7, 10.16))
         down(sh, s, sh.c_regin, P(12.7, 10.16))
         s.label("REGIN", *P(25.4, 7.62), angle=0)

@@ -20,11 +20,11 @@ The board measures the cells (BQ76952) and current (Tesla shunt over SPI), and d
 | Temperature (board air) | **−10 to +60 °C** operating ⚠️ (box air ≈ 10–24 K over a 25–35 °C room, board over the inverter); storage −20 to +60 °C (LFP storage) | cooling.md, converters §4 ⚠️ |
 | ESD | Harness-only exposure (inside the closed box); lid button lead and LED-board lead leave the board area → ESD diode at their pins | design |
 
-## 3. Interfaces (connectors one per destination; Micro-Fit 3.0 unless noted)
+## 3. Interfaces (connectors one per destination; **Molex Mini-Fit Jr 5569 right-angle, tin**, since 2026-11-29 (B13); the pin counts below are circuits, the headers are 2×1 / 2×2 / 2×4; exact pin maps on schematic sheet 2)
 | J | Edge | To | Pins | Signal levels and currents |
 |---|---|---|---|---|
 | J1 | −x | Sense flex (FPC 12-pin 0.5 mm ZIF) | VC0–VC4, 5 × NTC, GND ×2 | cells 0–14.6 V common-mode, µA; NTC 10 k ⚠️ part |
-| J2 | −x | Tesla shunt 1016792-00-C (Micro-Fit 2×4, **or Mini-Fit Jr 2×5 taking the shunt's own pigtail directly if Chris's test-fit passes**: 13.8 mm mated, so it needs main-battery's lid raise to z 335 + 4 mm standoffs; layout reserves its 23.2 × 22.2 mm courtyard so the swap moves nothing) | 5V, GND, NSS, SCK, MISO, MOSI, OC, spare | 5 V logic (VIH 3.5 V); SPI mode 0, 500 kHz; 5 V supply ≈ 30–50 mA ⚠️ |
+| J2 | −x | Tesla shunt 1016792-00-C via **Chris's new 8-pin Mini-Fit Jr harness** (2×4, 0039300080; pin map ⚠️ for Chris to confirm) | 5V, GND, NSS, SCK, MISO, MOSI, OC, spare | 5 V logic (VIH 3.5 V); SPI mode 0, 500 kHz; 5 V supply ≈ 30–50 mA ⚠️ |
 | J3 | −y | Power taps + chassis (**1×4**, Chris 2026-11-27) | B+, LOAD+, GND, CHASSIS (ring lug on a chassis screw, for the IMD) | B+ ≤ 6.5 A peak for 75 ms (GV14 pick-up ≈ 5.2 A cold at 14.6 V + buck + relay; recheck m14); LOAD+ ≤ 1.46 A (precharge) |
 | J4 | +x | GV14 coil (1×2) | X1 (+ = B+ switched), X2 | 12 V coil; pick-up 3.9 A nominal, **≈ 5.2 A at 14.6 V / −10 °C**, 75 ms; 0.23 A hold (built-in economizer) |
 | J5 | +x | LED board (1×3) | 5V (switched by a TPS259530 eFuse, 2.58 A limit, off by default), DATA (SN74LV1T34 on the switched rail, 100 Ω series, TPD1E10B09 ESD), GND | ≈ 287 lit pixels on a 15.6 mm checkerboard lattice (main-battery, v16 grid ⚠️ option D may change it). 5 V WS2812-protocol RGB 2020 LEDs (Würth 1312020030000 proposed, Inolux IN-PI20TAT5R5G5B alternate ⚠️ audit in the LED-board phase). **Power cap ≤ 5 W typical / ≤ 10 W peak (2 A) in firmware** (main-battery: box cooling is marginal). High-side load switch so the LED rail is fully off when the display is off. Shows SOC as digits + a fill bar |
@@ -69,17 +69,17 @@ The board measures the cells (BQ76952) and current (Tesla shunt over SPI), and d
 Coil currents (GV14, charger relay) come straight from B+ through their drivers, not from the 5 V rail.
 
 ## 6. Mechanical (from spec §4, final)
-95 × 55 × 1.6 mm, 4 layers; 4 × M3 at 5 mm from the edges on 3 mm standoffs on the G10 bridge; top-side parts only, ≤ 12 mm including mated plugs; THT tails ≤ 2.5 mm; plug room 25 mm beyond −x, +x, +y and the −y strip at x −105…−84.
+**140 × 65 × 1.6 mm** (B14; was 95 × 55 before Mini-Fit), 4 layers; 4 × M3 at 5 mm from the edges on **1 mm** standoffs on the G10 bridge (board lowered 2 mm, main-battery 2026-11-29); top-side parts only, ≤ 13.8 mm including mated Mini-Fit plugs (2.1 mm under the lid); THT tails up to 2.76 mm into relief slots in the bridge; plug room 25 mm beyond −x, +x, +y and the −y strip at x −105…−84.
 
 ## 7. Manufacturing
 - Fab: **PCBWay full PCBA** (or NextPCB if Zep sponsors both boards; owner-req §6). Design to rules both meet (0.15/0.15 mm, 0.3/0.6 mm vias).
 - Quantity: **5** assembled (PCBWay minimum; Chris 2026-11-27).
-- Single-sided assembly. THT parts: the AC05 resistor and the Micro-Fit headers (or SMT Micro-Fit if available: phase 1).
+- Single-sided assembly. THT parts: the AC05 resistor and the Mini-Fit Jr headers.
 - 4-layer standard 1.6 mm stack-up, ENIG ⚠️ (TQFP-48 0.5 mm pitch and the 0.5 mm FPC prefer ENIG).
 
 ## 8. Test and debug (Chris, 2026-11-27: "consider what is likely to break or you'd want me to test… you should do better" than student-board habits)
 - **Firmware self-test instead of LEDs:** every switched output (GV14 low side, the precharge FETs, the charger-relay low side, the inverter remote) gets an ESP32-readable sense, so firmware detects a stuck-on FET, an open coil or a shorted coil and reports it over Wi-Fi. No per-output LEDs, no manual force-on hooks.
-- **Test points only where a probe is needed at bring-up:** B+, LOAD+, 5V, 3V3, REG1 (also the B12 overdrive fallback), **BAT and VC16 (OTP programming, B9)**, GND. Everything else is read by firmware.
+- **Test points only where a probe is needed at bring-up:** B+, LOAD+, 5V, 3V3, REG1 (probe only, never driven), REGIN (the B12 fallback: 4.5 V in), **BAT and VC16 (OTP programming, B9)**, GND. Everything else is read by firmware.
 - **One status LED** (heartbeat/fault), visible with the lid off ⚠️ optional: the LED board shows state in normal use.
 - Bring-up isolation: one 0 Ω link between the buck and its loads, so the 5 V rail can be checked before the ESP32 sees it ⚠️.
 

@@ -50,8 +50,10 @@ U1 and U2 are audited by the pcb session; the rest by `pcb-bms-part-audits`. The
 | Charger-relay FETs (two in series) | ≈ 0.1 | 0.5 |
 | Self-test zeners (X2 and relay drain sit at B+) | ≈ 0.05 | 0.2 (at 14 V; ⚠️ 14.6 V) |
 | B+ MLCCs | ≈ 0.1 | 0.3 |
-| **Total** | **≈ 4.6** | **≈ 10.6** |
-**≤ 10 µA is met typically; the summed 25 °C maxima are still ≈ 10.6 µA**, and leakage rises with temperature. Bench-measure it. USB, the LED eFuse, the latching relay, the 3V3 mux, the MISO buffer, AC_SENSE and the precharge pump draw nothing from B+ in sleep.
+| 2 × BSS138 self-test gates (I_GSS, gates at B+ through 47 k) | ≈ 0.01 | 0.2 |
+| TPD1E10B09 on the TS2 button path (leakage at 5 V) | ≈ 0.01 | 0.1 |
+| **Total** | **≈ 4.7** | **≈ 10.9** |
+**≤ 10 µA is met typically; the summed 25 °C maxima are ≈ 10.9 µA** (rows added from the phase 3 schematic review m3), and leakage rises with temperature. Bench-measure it. USB, the LED eFuse, the latching relay, the 3V3 mux, the MISO buffer, AC_SENSE and the precharge pump draw nothing from B+ in sleep.
 
 ## Single-source parts: spares plan (review m12; 5 boards)
 | Part | Per board | Buy | Fallback (not audited unless said) |
