@@ -73,6 +73,8 @@ PRETRACKS = [
     ("C301", "2", (0, 0), "U301", "2", (-0.8, 0), 0.45, "F"),
     ("C302", "2", (0, 0), "C301", "2", (0, 0), 0.6, "F"),
     ("C303", "2", (0, 0), "C302", "2", (0, 0), 0.6, "F"),
+    # LMR60430 VIN: HF input cap C301 straight to VIN on F.Cu (re-review M1, TI SNAS875E 8.4.1 / Fig. 8-38)
+    ("C301", "1", (0, 0), "U301", "1", (0, 0), 0.5, "F"),
 ]
 PREVIAS = [
     # PGND: right end of the bar (beside GND pin 7), at C301-GND and under C302/C303 GND
@@ -156,7 +158,10 @@ def main():
     print("  DSN export:", ok)
     log = os.path.join(WORK, "freerouting.log")
     with open(log, "w") as f:
-        subprocess.run([FR, "-de", dsn, "-do", ses, "-mp", str(passes),
+        # fanout off: Freerouting 2.6's fanout pass drops ~300 vias into SMD pads despite (attach off)
+        # (layout re-review B1); viapad.py gates the result
+        subprocess.run([FR, "-de", dsn, "-do", ses, "--router.autorouter.max_passes=" + str(passes),
+                        "--router.fanout.enabled=false",
                         "--router.optimizer.max_passes=4", "--router.max_threads=6"],
                        stdout=f, stderr=subprocess.STDOUT, timeout=7200)
     if not os.path.exists(ses):
@@ -187,6 +192,8 @@ def drc():
         print(f"    {n:4d} {sev:8s} {typ}")
     for typ, n in p.items():
         print(f"    {n:4d} parity   {typ}")
+    r = subprocess.run([sys.executable, os.path.join(HERE, "viapad.py"), PCB], capture_output=True, text=True)
+    print([l for l in r.stdout.splitlines() if "via-in-pad:" in l][-1].split(";")[0])
 
 
 if __name__ == "__main__":

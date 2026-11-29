@@ -74,9 +74,48 @@ def old_path(board, net, a_pad, b_pads):
     return []
 
 
+def add_twins(b, new, w):
+    """A second via beside each trunk via (re-review m3), joined on F.Cu and B.Cu by a stub of the trunk
+    width. Each twin is tried at four offsets; stage 2 drops any twin group that DRC rejects."""
+    added = []
+    segs = [t for t in new if t.GetClass() != "PCB_VIA"]
+    for v in [t for t in new if t.GetClass() == "PCB_VIA"]:
+        p = v.GetPosition()
+        d = v.GetWidth(pcbnew.F_Cu) + MM(0.3)
+        # prefer offsets along the trunk (inside its own copper corridor)
+        dirs = []
+        for t in segs:
+            for a, c in ((t.GetStart(), t.GetEnd()), (t.GetEnd(), t.GetStart())):
+                if a == p and c != p:
+                    L = ((c.x - a.x) ** 2 + (c.y - a.y) ** 2) ** 0.5
+                    dirs.append(((c.x - a.x) / L, (c.y - a.y) / L))
+        dirs += [(1, 0), (-1, 0), (0, 1), (0, -1)]
+        dx, dy = dirs[0]
+        q = pcbnew.VECTOR2I(int(p.x + dx * d), int(p.y + dy * d))
+        tv = pcbnew.PCB_VIA(b)
+        tv.SetPosition(q)
+        tv.SetWidth(v.GetWidth(pcbnew.F_Cu))
+        tv.SetDrill(v.GetDrillValue())
+        tv.SetNet(v.GetNet())
+        b.Add(tv)
+        grp = [tv.m_Uuid.AsString()]
+        for lay in (pcbnew.F_Cu, pcbnew.B_Cu):
+            t = pcbnew.PCB_TRACK(b)
+            t.SetStart(p)
+            t.SetEnd(q)
+            t.SetWidth(MM(w))
+            t.SetLayer(lay)
+            t.SetNet(v.GetNet())
+            b.Add(t)
+            grp.append(t.m_Uuid.AsString())
+        added.append(grp)
+    return added
+
+
 def stage1():
     b = pcbnew.LoadBoard(R.PCB)
     remove = []
+    twins = []
     for ra, pa, rb, pb, w, why in TRUNKS:
         A = next(p for p in b.FindFootprintByReference(ra).Pads() if p.GetNumber() == pa)
         B = next(p for p in b.FindFootprintByReference(rb).Pads() if p.GetNumber() == pb)
@@ -88,14 +127,18 @@ def stage1():
         for t in b.GetTracks():
             if t.m_Uuid.AsString() in old and t.GetClass() != "PCB_VIA" and pcbnew.ToMM(t.GetWidth()) + 1e-6 < w:
                 narrow.append(t.m_Uuid.AsString())
+        before = {t.m_Uuid.AsString() for t in b.GetTracks()}
         ok, msg = F.route_one(b, A, None, B, None, width=w, via_cost=200, margin=8)
+        if ok:
+            twins += add_twins(b, [t for t in b.GetTracks() if t.m_Uuid.AsString() not in before], w)
         print(f"  trunk {ra}.{pa} -> {rb}.{pb} {w} mm: {'routed' if ok else 'FAILED'} {msg}; old path "
               f"{len(old)} items, {len(narrow)} narrow segments to remove")
         if ok:
             remove += narrow
-    # a second via beside each trunk via (current sharing): left to the reviewer's call
+    print(f"  {len(twins)} twin vias added beside the trunk vias")
     pcbnew.SaveBoard(R.PCB, b)
     json.dump(remove, open(STATE, "w"))
+    json.dump(twins, open(STATE + ".twins", "w"))
 
 
 def stage2():
@@ -125,6 +168,13 @@ def main():
     if "--stage2" in sys.argv:
         stage2()
         unc, errs, dangl = check()
+        bad = {it["uuid"] for v in errs for it in v["items"]}
+        drop = [u for g in json.load(open(STATE + ".twins")) if bad & set(g) for u in g]
+        if drop:                                        # twin vias that do not fit: take them out again
+            json.dump(drop, open(STATE, "w"))
+            subprocess.run([sys.executable, __file__, "--strip"])
+            print(f"  dropped {len(drop) // 3} twin vias that broke DRC")
+            unc, errs, dangl = check()
         if unc:
             shutil.copy(os.path.join(R.WORK, "bms.kicad_pcb.trunk-bak"), R.PCB)
             print(f"  removal left {unc} unconnected: restored (old path kept in parallel)")

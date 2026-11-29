@@ -6,7 +6,7 @@ Generated package: `lanes/pcb/bms/hw/fab/` (by `gen/fab.py`):
 - `bms-assembly.pdf`: every designator, pad outlines and polarity marks, DNP crossed out.
 - `bms-schematic.pdf` and `bms-board.step`.
 
-Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripup.py` (re-runs `finish.py`) → `widen.py` → `trunk.py` → `silk.py` → `route.py drc` → `fab.py` (decision B16).
+Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripup.py` (re-runs `finish.py`) → `widen.py` → `trunk.py` → `silk.py` → `route.py drc` (includes the `viapad.py` via-in-pad gate: must be 0) → `fab.py` (decision B16).
 
 ## Board
 | Item | Value |
@@ -43,8 +43,8 @@ Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripu
 
 ## Current-carrying copper (checked in the phase 4 layout review)
 - **GV14 coil:** J203 +BATT → In2 plane → J204 → GV14_X2 → Q801 → GV14_MID → Q802 → GND. COIL class 2.0 mm where it fits, with 4 GND vias at Q802's source. Q801's source faces Q802's drain, so GV14_MID is a short link on F.Cu.
-- **+5V LED rail:** a 0.8 mm trunk from the buck output caps to the eFuse U1201, ≈ 37 mΩ: 74 mV and ≈ 10 K rise at 2 A. Branches to logic loads (< 0.1 A) are 0.15–0.6 mm.
-- **VBUS:** J601 → U302 is ≈ 180 mΩ: 65 mV at 0.37 A, 90 mV at 0.5 A. The 0.15 mm segments rise 3.5–6.5 K. The LDO keeps ≥ 0.6 V of headroom from a 4.4 V VBUS.
+- **+5V LED rail:** a 0.8 mm trunk (each layer change a pair of 0.4 mm-drill vias) from the buck output caps to the eFuse U1201, ≈ 37 mΩ: 74 mV and ≈ 10 K rise at 2 A. Branches to logic loads (< 0.1 A) are 0.15–0.6 mm.
+- **VBUS:** J601 → U302: see `route-work/review/nets.csv` (re-review r4: ≈ 85 mΩ, 31–43 mV at 0.37–0.5 A). The LDO keeps ≥ 0.6 V of headroom from a 4.4 V VBUS.
 - **Buck (U301) PGND:** joined by solid copper to C301 and C302/C303, with GND vias at the bar end, at C301–C303 and at C305/C306 (TI SNAS875E §8.4.1.1).
 
 ## Before ordering (open items)

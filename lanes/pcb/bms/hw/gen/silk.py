@@ -202,6 +202,40 @@ def main():
                 (cb.GetRight() + tw, cb.GetTop()), (cb.GetLeft() - tw, cb.GetBottom()),
                 (cb.GetRight() + tw, cb.GetBottom())]
 
+    # connector function labels first (layout review m6; re-review m2: placed after the designators
+    # they found no free spot for J201/J203/J206/J207)
+    nlab = 0
+    for ref, label in CONN_LABELS.items():
+        fp = b.FindFootprintByReference(ref)
+        if fp is None:
+            continue
+        fp.BuildCourtyardCaches()
+        cb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        old = [d for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetText() == label]
+        t = old[0] if old else pcbnew.PCB_TEXT(b)
+        t.SetText(label)
+        t.SetLayer(pcbnew.F_SilkS)
+        ok = False
+        for size in (1.0, 0.8):
+            t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+            t.SetTextThickness(MM(0.15 * size))
+            for ang in (0, 90):
+                t.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
+                for g in (0.15, 0.6, 1.2, 2.0, 3.0, 4.0):
+                    if try_spots(t, ref, around(t, cb, g)):
+                        ok = True
+                        break
+                if ok:
+                    break
+            if ok:
+                break
+        if not ok:
+            t.SetLayer(pcbnew.F_Fab)
+        else:
+            nlab += 1
+        if not old:
+            b.Add(t)
+    print(f"  silk: {nlab} of {len(CONN_LABELS)} connector labels placed")
     for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
         ref = fp.GetReference()
         t = fp.Reference()
@@ -244,39 +278,6 @@ def main():
             t.SetLayer(pcbnew.F_Fab)     # no clean spot: assembly drawing only
             hidden += 1
 
-    # connector function labels (layout review m6): what plugs in where
-    nlab = 0
-    for ref, label in CONN_LABELS.items():
-        fp = b.FindFootprintByReference(ref)
-        if fp is None:
-            continue
-        fp.BuildCourtyardCaches()
-        cb = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
-        old = [d for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT" and d.GetText() == label]
-        t = old[0] if old else pcbnew.PCB_TEXT(b)
-        t.SetText(label)
-        t.SetLayer(pcbnew.F_SilkS)
-        ok = False
-        for size in (1.0, 0.8):
-            t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
-            t.SetTextThickness(MM(0.15 * size))
-            for ang in (0, 90):
-                t.SetTextAngle(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T))
-                for g in (0.15, 0.6, 1.2, 2.0):
-                    if try_spots(t, ref, around(t, cb, g)):
-                        ok = True
-                        break
-                if ok:
-                    break
-            if ok:
-                break
-        if not ok:
-            t.SetLayer(pcbnew.F_Fab)
-        else:
-            nlab += 1
-        if not old:
-            b.Add(t)
-    print(f"  silk: {nlab} of {len(CONN_LABELS)} connector labels placed")
     # board title (re-used on re-runs)
     title = old_titles[0] if old_titles else pcbnew.PCB_TEXT(b)
     title.SetText(TITLE)

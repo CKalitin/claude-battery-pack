@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: BMS overnight pass: layout re-review of routed board r4 (DRC 0/0/0, parity 0; fab package built)
+Current task: BMS: fixing layout re-review (FIX THEN ORDER: B1 182 vias in SMD pads from Freerouting fanout, M1 C301-VIN link, 3 minors); re-route r5 running with fanout off
 Blockers: none
-Next step: fix re-review findings, final STATUS for Chris (ordering NOT done; needs Chris)
+Next step: finish/ripup/widen/trunk/silk, DRC 0 + via-in-pad 0, fab, quick re-check by the reviewer (ordering NOT done; needs Chris)
 Last result: r4 routed + finished: DRC 0/0/0, parity 0; fab package built; main-battery confirmed the mechanics match v17 (4bded52)
 
 ## Notes
