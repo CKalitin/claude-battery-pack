@@ -6,7 +6,7 @@ Generated package: `lanes/pcb/bms/hw/fab/` (by `gen/fab.py`):
 - `bms-assembly.pdf`: every designator, pad outlines and polarity marks, DNP crossed out.
 - `bms-schematic.pdf` and `bms-board.step`.
 
-Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `widen.py` → `trunk.py` → `silk.py` → `route.py drc` → `fab.py` (decision B16).
+Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripup.py` (re-runs `finish.py`) → `widen.py` → `trunk.py` → `silk.py` → `route.py drc` → `fab.py` (decision B16).
 
 ## Board
 | Item | Value |

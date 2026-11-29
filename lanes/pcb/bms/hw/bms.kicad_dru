@@ -15,6 +15,12 @@
 # Q801's gate net and its source (GV14_MID) differ by at most ~6 V: D801 (BAS116, anode on
 # GV14_MID) clamps the gate to >= GV14_MID - 0.9 V and the 5 V buffer limits it above, so the
 # COIL class's HV clearance does not apply between these two nets (Q801 pads 3-4 are 0.21 mm apart).
+# Q1001 (DMN61D8L, 60 V min BVdss) sits between the charger-relay X node and CHG_MID, so X - MID is
+# limited to Q1001's own avalanche clamp (<= ~75 V; charger-relay-driver.md 5c); IPC-2221B B2 31-150 V
+# is 0.6 mm. X keeps 1.25 mm to everything else (up to ~150 V to GND).
+(rule "Charger relay X to MID, clamped by Q1001"
+  (condition "A.NetName == '/CHG_RLY_X' && B.NetName == '/10. CHARGER RELAY/CHG_MID'")
+  (constraint clearance (min 0.6mm)))
 (rule "Q801 gate to source, clamped by D801"
   (condition "A.NetName == '/8. CONTACTOR/GV14_MID' && B.NetName == 'Net-(D801-K)'")
   (constraint clearance (min 0.2mm)))

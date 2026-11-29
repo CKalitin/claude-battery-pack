@@ -22,7 +22,7 @@ sys.path.insert(0, HERE)
 import placement as P  # noqa: E402
 import route as R  # noqa: E402
 
-LADDER = (2.0, 1.0, 0.8, 0.6, 0.5, 0.4, 0.3, 0.25, 0.2)
+LADDER = (2.0, 1.0, 0.8, 0.6, 0.5, 0.4, 0.3, 0.25, 0.2, 0.15)   # 0.15: board minimum
 MM = pcbnew.FromMM
 
 
@@ -58,6 +58,8 @@ def main():
         w = pcbnew.ToMM(t.GetWidth())
         if w + 1e-6 < cw:
             steps = [x for x in LADDER if w + 1e-6 < x <= cw + 1e-6]
+            if w + 1e-6 < 0.15:                         # Freerouting necks to the pad (0.1 mm at 0.5 mm pitch)
+                steps = [x for x in steps if x > 0.15] + [0.15]
             if steps:
                 plan[t.m_Uuid.AsString()] = [w, steps, 0]
     print(f"  widen: {len(plan)} tracks below their class width")

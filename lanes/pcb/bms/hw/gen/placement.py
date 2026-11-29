@@ -131,6 +131,8 @@ NEAR = {
     "C408": ("U401", "24", 0.0, 2.6, 270),
     # GV14 upper-gate clamp against Q801's gate pin
     "D801": ("Q801", "1", -2.8, 0.6, 90),
+    # charger-relay X sense resistor: its X pad (1) faces Q1001's drain (RLY_X 1.25 mm route, ripup.py)
+    "R1005": ("Q1001", "3", 3.39, 4.29, 270),
 }
 
 # placer priority: parts whose refs match these prefixes go first (decoupling at pins)

@@ -34,7 +34,10 @@ ESCAPE = {"U301": 0.12}        # footprints whose own pads may sit at this clear
 # Net pairs whose voltage difference is bounded by the circuit, so the HV class clearance does
 # not apply between them (DRU rule of the same name): D801 clamps Q801's gate to GV14_MID - 0.7 V
 # and the 5 V buffer limits it to GV14_MID + 5 V.
-PAIR = {frozenset({"/8. CONTACTOR/GV14_MID", "Net-(D801-K)"}): 0.2}
+PAIR = {frozenset({"/8. CONTACTOR/GV14_MID", "Net-(D801-K)"}): 0.2,
+        # Q1001 clamps CHG_RLY_X - CHG_MID to its own avalanche (<= ~75 V): IPC-2221B B2 0.6 mm
+        frozenset({"/CHG_RLY_X", "/10. CHARGER RELAY/CHG_MID"}): 0.6}
+EPS = 0.03                     # mm added to every clearance: grid and polygon rounding
 VIA_COST = 30                  # cells
 LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
 
@@ -148,8 +151,10 @@ def route_one(board, a_it, a_pos, b_it, b_pos, width=None, via_cost=None, margin
             hr = pcbnew.ToMM(it.GetDrillSize().x if is_pad else it.GetDrillValue()) / 2
             g.draw_poly(via, hole_poly(it.GetPosition(), hr + 0.5 + vh / 2))      # hole to hole
         if it.GetNetCode() == net.GetNetCode() and it.GetNetCode() > 0:
+            if is_pad and not it.HasHole():             # no via in an SMD pad of our own net
+                g.draw_poly(via, inflated(it, it.GetLayer(), vd / 2 + 0.05))
             continue
-        c = PAIR.get(frozenset({netname, it.GetNetname()}), max(cc, item_clearance(it)))
+        c = PAIR.get(frozenset({netname, it.GetNetname()}), max(cc, item_clearance(it))) + EPS
         esc = is_pad and it.GetParentFootprint() in esc_fps
         for l in LAYERS:
             if not it.IsOnLayer(l):
@@ -200,7 +205,7 @@ def route_one(board, a_it, a_pos, b_it, b_pos, width=None, via_cost=None, margin
             ni, nj = i + di, j + dj
             if 0 <= ni < g.nx and 0 <= nj < g.ny and not blocked[LAYERS[k]][ni, nj]:
                 nb.append(((ni, nj, k, n), c + (0.2 if k == 1 else 0)))
-        if not vblock[i, j] or (((i, j), 1 - k) in goals) or ((i, j), k) in starts:
+        if not vblock[i, j]:
             if not blocked[LAYERS[1 - k]][i, j]:
                 nb.append(((i, j, 1 - k, -1), vcost))
         for t, c in nb:
@@ -276,8 +281,9 @@ def main():
     byid = {t.m_Uuid.AsString(): t for t in board.GetTracks()}
     # route.py PREROUTE stubs Freerouting did not use: remove, then re-run DRC for fresh items
     dangl = [it["uuid"] for v in d.get("violations", []) if v["type"] == "track_dangling" for it in v["items"]]
+    rnd = int(os.environ.get("FINISH_ROUND", "0"))
     if dangl:
-        if "--stage2" in sys.argv:
+        if rnd >= 12:
             print("  dangling tracks remain after stripping:", dangl)
         else:
             for u in dangl:
@@ -286,6 +292,7 @@ def main():
                     print("  removed dangling stub", u)
             pcbnew.SaveBoard(pcb, board)
             # pcbnew's SWIG objects do not survive a Remove + second LoadBoard in one process
+            os.environ["FINISH_ROUND"] = str(rnd + 1)       # a cut chain dangles one segment at a time
             os.execv(sys.executable, [sys.executable, __file__, "--stage2"])
     byid = {t.m_Uuid.AsString(): t for t in board.GetTracks()}
     byid.update({p.m_Uuid.AsString(): p for fp in board.GetFootprints() for p in fp.Pads()})
@@ -297,9 +304,13 @@ def main():
             print("  cannot resolve", a["description"], b["description"])
             continue
         jobs.append((ia, a["pos"], ib, b["pos"]))
+    # high-voltage classes first, then wider classes: they need the most room
+    jobs.sort(key=lambda j: (j[0].GetNetClassName() not in P.HV_CLASSES, -cls(j[0].GetNetClassName())[0]))
     ok_all = len(jobs) == len(d.get("unconnected_items", []))
     for ia, pa, ib, pb in jobs:
         ok, msg = route_one(board, ia, pa, ib, pb)
+        if not ok:                                      # long nets: a wider search window
+            ok, msg = route_one(board, ia, pa, ib, pb, margin=15.0)
         print("  ", "routed" if ok else "FAILED", msg)
         ok_all &= ok
     for z in board.Zones():                             # outer GND pours: solid pad connection
