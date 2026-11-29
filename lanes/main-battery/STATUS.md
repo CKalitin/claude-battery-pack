@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: putting pcb's Mini-Fit BMS placement (140 × 65, x −105…35, y −20…45) into the v17 CAD; interference + clearance checks running.
-Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); confirm the email-style rule wording (The X: lines + call offer). pcb: Mini-Fit placement + connector coords. Zep (NextPCB): sponsorship + harness reply.
-Next step: fix any clashes, re-run assembly/flats/BOM, update harness lengths, tell pcb.
-Last result: shunt bolts M8 recorded; Docan email was sent by Chris 2026-11-28; email-style memory saved.
+Current task: Mini-Fit BMS (140 × 65) is in v17 CAD: 0 interferences, clearance + assembly PASS; regenerating STEP.
+Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); confirm J2 shunt pin order (1 +5V, 2 NSS, 3 SCK, 4 MOSI, 5 GND, 6 MISO, 7 OC, 8 spare); confirm the email-style rule wording. pcb: U.FL position, tall parts, FH12 entry height. Zep (NextPCB): sponsorship + harness reply.
+Next step: commit STEP; apply facet pick when Chris answers.
+Last result: 2ee15b6 Mini-Fit BMS in CAD, SCS total $1,832 (cap $2,000); harness lengths updated.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
