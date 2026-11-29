@@ -59,7 +59,7 @@ def spec(sh):
     m = sh.u_mux = sh.part("U", "Power_Management:TPS2116DRL", "TPS2116DRLR",
                            "Package_TO_SOT_SMD:SOT-583-8", "TPS2116DRLR", "Texas Instruments")
     sh.r_link = sh.R("0", size="0603", Description="bring-up link: lift to check 5 V before the 3V3 domain sees it")
-    sh.r_pr1t = sh.R("301k")
+    sh.r_pr1t = sh.R("301k", mpn="ERJ-2RKF3013X", mfr="Panasonic")  # Yageo 301k 0402 not stocked (DigiKey 2026-11-29)
     sh.r_pr1b = sh.R("100k")
     sh.c_vb_hf = sh.C("100n", "50V", "X7R", "0402")
     sh.r_vb_damp = sh.R("1.8", size="0805", mpn="CRCW08051R80FKEA", mfr="Vishay Dale")

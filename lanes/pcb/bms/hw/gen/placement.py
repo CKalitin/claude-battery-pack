@@ -22,8 +22,10 @@ PACK_OFFSET = (-105.0, -20.0)
 
 # width mm, clearance mm, via dia, via drill
 NETCLASSES = {
-    "COIL":    (2.0, 0.6, 0.8, 0.4),    # GV14 low side: 5.2 A pick-up pulse; X2 kicks to B+ + 55 V
-    "RLY_HV":  (0.4, 0.6, 0.6, 0.3),    # charger-relay coil node: <= ~150 V with both clamps (IPC-2221 B2 31-150 V: 0.6 mm)
+    # HV clearance 0.5 mm: IPC-2221B B4 (solder-mask coated) 101-150 V needs 0.4 mm; exposed SOT-23
+    # pins sit 0.53 mm apart by the maker's land pattern, so 0.6 (B2, uncoated) can't be met at the pads.
+    "COIL":    (1.0, 0.5, 0.8, 0.4),    # GV14 low side: 5.2 A for 75 ms -> ~9 C rise in 1.0 mm 1 oz (Onderdonk, adiabatic); X2 kicks to ~70 V
+    "RLY_HV":  (0.4, 0.5, 0.6, 0.3),    # charger-relay coil node: <= ~150 V with both clamps
     "PWR_2A":  (1.0, 0.2, 0.8, 0.4),    # +5V (buck 3 A max), LED rail, buck SW node
     "PRE":     (0.8, 0.2, 0.8, 0.4),    # precharge path B+ -> FETs -> AC05 -> LOAD+ (1.46 A, 0.5 s)
     "PWR_05A": (0.5, 0.2, 0.6, 0.3),    # +BATT taps (the In2 plane carries the current), +3V3, VBUS, LDO in
@@ -81,7 +83,7 @@ REGIONS = {
     7: [(22, 22, 46, 34)],                         # shunt translator beside J202
     8: [(100, 28, 140, 65)],                       # GV14 drivers at J204
     9: [(62, 0, 104, 22)],                         # precharge along the bottom
-    10: [(30, 22, 56, 43)],                        # charger-relay drivers under J206
+    10: [(26, 21, 60, 43)],                        # charger-relay drivers under J206
     11: [(44, 21, 62, 43)],                        # inverter latching relay under J207
     12: [(96, 0, 140, 30)],                        # LED eFuse at J205
     13: [(50, 21, 78, 43), (37, 18, 62, 26)],      # NTC bias, IMD

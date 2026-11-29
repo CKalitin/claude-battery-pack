@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS overnight pass: schematic assembled (217 parts, 142 nets, netlist == spec, ERC 0 errors); first placement (130 x 65 mm, 51 %) and Freerouting passes running
-Blockers: none (main-battery agreed: board lowered 2 mm, envelope x -105...+80, y -20...+45)
-Next step: route to 0 unconnected / 0 DRC errors, BOM stock check, fab outputs, independent schematic + layout reviews
-Last result: pcb_build.py (netlist -> board, placer) + route.py (planes, Freerouting 2.6.0, DRC); pass 1 routed all but 1 connection
+Current task: BMS overnight pass: schematic complete (12 sheets, 217 parts, ERC 0 errors, commit 69b7b78), independent schematic review running (pcb-review-schematic); board 140 x 65 mm placed (47 %), Freerouting pass running
+Blockers: none
+Next step: DRC to 0 errors / 0 unconnected, apply schematic-review fixes, rebuild + reroute, fab package, layout review
+Last result: DigiKey check 2026-11-29: every part active and stocked except Yageo 301k 0402 (-> Panasonic ERJ-2RKF3013X) and the DNP 10 pF; Mini-Fit Jr 0039301022/42/82 stocked
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
