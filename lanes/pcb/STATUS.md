@@ -3,7 +3,7 @@
 Current task: BMS overnight pass: routing r4 (Freerouting with the 1.25 mm charger-relay X route locked in first)
 Blockers: none
 Next step: finish/widen/trunk/silk, DRC 0, fab package, mech report to main-battery, fresh layout re-review (ordering NOT done; needs Chris)
-Last result: r3 + rip-up routed X at 1.25 mm but left 2 SPI nets unroutable at U401; X path now a locked pre-route (route.py PREPATHS), R1005 turned (placement NEAR)
+Last result: route r4 done (48 min): 3 unconnected, 4 clearance, 1 track_width before finishing
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
