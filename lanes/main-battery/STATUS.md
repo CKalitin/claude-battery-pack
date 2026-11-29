@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: Mini-Fit BMS (140 × 65) in v17 is done (checks PASS, STEP regenerated); waiting on Chris's facet pick.
+Current task: H5 AC-sense tap gets a 1 A inline fuse (pin 30 is pack + when the relay closes); answered pcb on 2×2 header keying (J3↔J6 swap could short the pack: suggested J6+J7 → one 2×3).
 Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); confirm J2 shunt pin order (1 +5V, 2 NSS, 3 SCK, 4 MOSI, 5 GND, 6 MISO, 7 OC, 8 spare); confirm the email-style rule wording. Zep (NextPCB): sponsorship + harness reply.
-Next step: apply the facet pick as the v17 default and re-run all checks.
+Next step: finish H5 fuse checks; wait on pcb's keying choice; then the facet pick.
 Last result: BMS tall parts + U.FL from pcb modelled; 0 interferences, clearance + assembly PASS; SCS $1,832.
 
 ## Teammates
