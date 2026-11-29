@@ -183,7 +183,8 @@ def rip():
     """python3 dogbone.py --rip: delete the in-pad vias still left (crowded spots), then finish.py
     reconnects their pads without vias in pads (GND pads usually need nothing: the F/B pour)."""
     b = pcbnew.LoadBoard(R.PCB)
-    bad = [(v, p) for v, p in viapad.in_pad_vias(b) if not v.IsLocked()]
+    only = set(sys.argv[sys.argv.index("--rip") + 1:])
+    bad = [(v, p) for v, p in viapad.in_pad_vias(b) if not v.IsLocked() and (not only or v.GetNetname() in only)]
     for v, p in bad:
         print(f"  rip in-pad via {v.GetNetname()} {p.GetParentFootprint().GetReference()}.{p.GetNumber()}")
         b.Remove(v)
@@ -192,9 +193,37 @@ def rip():
     os.execv(sys.executable, [sys.executable, os.path.join(HERE, "finish.py")])
 
 
+def clear(box=1.5):
+    """python3 dogbone.py --clear: for every in-pad via the dog-bone could not move, remove the unlocked
+    Default-class signal tracks/vias within `box` mm of its pad (its own net included), then the dog-bone
+    runs again with that room and finish.py re-routes what was cleared (no vias in pads)."""
+    b = pcbnew.LoadBoard(R.PCB)
+    stuck = [(v, p) for v, p in viapad.in_pad_vias(b) if not v.IsLocked()]
+    boxes = []
+    for v, p in stuck:
+        bb = p.GetBoundingBox()
+        bb.Inflate(MM(box))
+        boxes.append(bb)
+    gone = []
+    for t in b.GetTracks():
+        if t.IsLocked() or t.GetNetClassName() != "Default" or t.GetNetname() in ("GND",):
+            continue
+        if any(t.GetBoundingBox().Intersects(bb) for bb in boxes):
+            gone.append(t)
+    nets = {t.GetNetname() for t in gone}
+    for t in gone:
+        b.Remove(t)
+    print(f"  clear: {len(gone)} tracks/vias of {len(nets)} signal nets around {len(stuck)} stuck vias")
+    pcbnew.SaveBoard(R.PCB, b)
+    sys.stdout.flush()
+    os.execv(sys.executable, [sys.executable, __file__])
+
+
 def main():
     if "--rip" in sys.argv:
         rip()
+    if "--clear" in sys.argv:
+        clear()
     b = pcbnew.LoadBoard(R.PCB)
     keepouts = [z for z in b.Zones() if z.GetIsRuleArea()]
     bad = viapad.in_pad_vias(b)

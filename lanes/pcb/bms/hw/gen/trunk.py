@@ -90,8 +90,17 @@ def add_twins(b, new, w):
                     L = ((c.x - a.x) ** 2 + (c.y - a.y) ** 2) ** 0.5
                     dirs.append(((c.x - a.x) / L, (c.y - a.y) / L))
         dirs += [(1, 0), (-1, 0), (0, 1), (0, -1)]
-        dx, dy = dirs[0]
-        q = pcbnew.VECTOR2I(int(p.x + dx * d), int(p.y + dy * d))
+        import viapad
+        pads = [pd for fp in b.GetFootprints() for pd in fp.Pads() if not pd.HasHole()]
+        reach = v.GetDrillValue() // 2 + MM(viapad.MASK)
+        q = None
+        for dx, dy in dirs:                             # first offset whose hole is clear of every SMD pad
+            c = pcbnew.VECTOR2I(int(p.x + dx * d), int(p.y + dy * d))
+            if not any(pd.HitTest(c, reach) for pd in pads):
+                q = c
+                break
+        if q is None:
+            continue
         tv = pcbnew.PCB_VIA(b)
         tv.SetPosition(q)
         tv.SetWidth(v.GetWidth(pcbnew.F_Cu))

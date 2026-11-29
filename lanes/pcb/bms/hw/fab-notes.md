@@ -16,7 +16,8 @@ Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripu
 | Copper | 1 oz outer. 0.5 oz inner is acceptable: In2 carries ≤ 6.5 A for 75 ms across a 140 mm-wide plane. ⚠️ Ask for 1 oz inner at no cost |
 | Material | FR-4 TG150+ (board air up to 60 °C; AC05 precharge pulses) |
 | Min track / space | 0.15 / 0.15 mm. One TI land-pattern gap is 0.12 mm, inside U301 (the +5V sense escape); PCBWay's capability is 0.1 mm |
-| Min drill | 0.3 mm vias. 0.2 mm: 12 vias in the ESP32 module's EPAD (from its footprint). Ask PCBWay to plug them, or accept some solder wicking (the module is grounded through its pins too) |
+| Min drill | 0.3 mm vias (0.4 mm on power classes). 0.2 mm: 12 vias in the ESP32 module's EPAD (from its footprint) and 0.5/0.2 mm dog-bone vias in a few crowded spots (PCBWay min drill 0.2, annular ring 0.15). POFV (above) plugs the EPAD vias too |
+| Vias in pads | ⚠️ **20 vias sit inside SMD pads** (crowded spots Freerouting packed; 191 others were moved out, decision B16). Listed by `gen/viapad.py`. Either order **resin-filled, capped vias (POFV / via-in-pad plating, IPC-4761 type VII) for the whole board** (this also covers the ESP32 module's 0.2 mm EPAD vias), or re-place around U401/U501/U601 and re-route until `viapad.py` reports 0. Open vias in these pads would starve the joints. **Chris decides** (POFV costs extra) |
 | Finish | **ENIG** (0.5 mm TQFP-48, 0.5 mm FPC, WSON). **Select it on the order form**: the Gerber job file says "None" (no stackup is defined in the board) |
 | Solder mask / silk | Any colour; Chris's choice ⚠️ (default green / white). Vias tented both sides |
 | Fiducials | 3 global: ⌀1 mm copper, ⌀2 mm mask (FID1–FID3, board-only, not in the BOM or CPL) |
@@ -48,6 +49,8 @@ Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripu
 - **Buck (U301) PGND:** joined by solid copper to C301 and C302/C303, with GND vias at the bar end, at C301–C303 and at C305/C306 (TI SNAS875E §8.4.1.1).
 
 ## Before ordering (open items)
+- ⚠️ **Chris:** POFV for the 20 vias in SMD pads, or more layout time to clear them (Board table, 'Vias in pads').
+- One DRC warning is accepted: a 0.16 mm neck where three /BOARD_NTC_ADC tracks meet (an ADC input, µA): connection width only, no clearance issue.
 - ⚠️ **Chris:** confirm the J2 pin map against your 8-pin shunt harness (sheet 2).
 - ⚠️ **Antenna:** the U.FL coax route is 187 mm (main-battery v17), so buy a flex antenna with a ≥ 250 mm pigtail.
 - **Mis-plug (main-battery's reach check, 2026-11-29):**

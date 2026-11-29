@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS: fixing re-review B1 (vias in SMD pads): cleared room around the 28 stuck vias (1 left), completing 29 cleared connections with Freerouting (rest locked) + dogbone
-Blockers: none
-Next step: finish/ripup/widen/trunk/silk, DRC 0 + via-in-pad 0, fab, quick re-check by the reviewer (ordering NOT done; needs Chris)
-Last result: r5 (fanout off) still 192 in-pad vias + 10 unrouted; dogbone.py moved 183 of 211 on r4 with DRC 0 but 28 crowded ones could not move
+Current task: BMS rev A: re-review fixes done except 20 vias left in SMD pads; reviewer re-checking
+Blockers: Chris: BMS rev A has 20 vias left inside SMD pads (191 moved out). Order resin-filled capped vias (POFV, extra cost) for the 5 boards, or give me more layout time to clear them? Details: lanes/pcb/bms/hw/fab-notes.md
+Next step: reviewer re-check of M1/m1-m3 and B1 state; then POFV in the fab notes or re-place around U401/U501 per Chris (ordering NOT done)
+Last result: r4 + dogbone: DRC 0 errors / 1 accepted warning / 0 unconnected / parity 0; C301-VIN F.Cu link + via (M1), D801 loop gone (m1), all 10 connector labels on silk (m2), 4 twin trunk vias (m3); skill updated with the via-in-pad rule (5c0fb1e)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
