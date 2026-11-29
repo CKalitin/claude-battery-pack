@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS overnight pass: schematic complete (12 sheets, 217 parts, ERC 0 errors, commit 69b7b78), independent schematic review running (pcb-review-schematic); board 140 x 65 mm placed (47 %), Freerouting pass running
+Current task: BMS overnight pass: schematic reviewed and fixed (0 BLOCKER; M1/M2 fixed, commit 83f49be); board 140 x 65 placed (buck loop by hand), routing pass running; main-battery has the Mini-Fit placement in v17 (0 clashes)
 Blockers: none
-Next step: DRC to 0 errors / 0 unconnected, apply schematic-review fixes, rebuild + reroute, fab package, layout review
-Last result: DigiKey check 2026-11-29: every part active and stocked except Yageo 301k 0402 (-> Panasonic ERJ-2RKF3013X) and the DNP 10 pF; Mini-Fit Jr 0039301022/42/82 stocked
+Next step: DRC to 0 errors / 0 unconnected, fab package (fab.py), independent layout review, final STATUS for Chris
+Last result: spec/requests/pcb-bms-minifit.md (pin maps, connector + THT positions) accepted by main-battery (v17 2ee15b6)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
