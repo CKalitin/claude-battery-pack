@@ -1,4 +1,4 @@
-# BMS board: design intent (phase 0) — DRAFT for Chris's sign-off
+# BMS board: design intent (phase 0) — SIGNED OFF by Chris 2026-11-29 ("Start the schematic")
 
 **Board:** the pack's BMS / control board. 4S2P LFP, 12.8 V nominal. Sits flat over the inverter under the lid.
 **Rev:** A (first). **Date:** 2026-11-27. **Author:** pcb lane. **Open source:** yes (public repo); no UBC Solar content.
