@@ -17,10 +17,10 @@ import pcbnew
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HW = os.path.abspath(os.path.join(HERE, ".."))
-PCB = os.path.join(HW, "bms.kicad_pcb")
+PCB = os.environ.get("BMS_PCB", os.path.join(HW, "bms.kicad_pcb"))   # override: experiments on a copy
 FR = os.path.expanduser("~/tools/freerouting/freerouting-cli")
 MM = pcbnew.FromMM
-WORK = os.path.join(HW, "route-work")
+WORK = os.environ.get("BMS_WORK", os.path.join(HW, "route-work"))
 
 
 def board_rect(board):
