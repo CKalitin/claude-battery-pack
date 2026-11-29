@@ -80,11 +80,17 @@ Check: courtyards don't overlap; occupancy is in the area budget's band; render 
 2. **Via arrays** where current changes layer, sized from `nets.csv`.
 3. **Short critical connections by script from pad positions:** gate and coil drive, crystal, shunt and cell Kelvin pairs, the buck hot loop. Placement should have made them a few mm long.
 4. **Autorouter for the rest:** Freerouting, governed. Lock only what the mechanics fix. Run `nice -n 15`, with a wall-clock `timeout`, a memory cap (`systemd-run --user --scope -p MemoryMax=…`), one run at a time and a fixed seed. If it can't finish, the fix is almost always placement (a part blocking a pin's escape), not more compute.
+4a. **Via-in-pad gate, after EVERY Freerouting import (a nonzero result is a DRC error):** run `viapad.py` (BMS `hw/gen/`: flags any via whose drilled hole reaches an SMD pad's mask opening) or kicad-happy `analyze_via_in_pad`. kicad-cli DRC does not flag a same-net via in a pad, and an open via in a pad wicks the joint's solder (0.3 mm barrel ≈ 7× an 0402 joint's solder): starved or open joints on every board.
+   - **Cause (BMS rev A, 2026-11-29):** KiCad's Specctra DSN export writes no `(control)` scope, and Freerouting 2.6 then places vias at SMD pins: 182 on rev A. Layout re-review 2 caught it ~4 h after the first routed board.
+   - **What did not work:** fanout off (pass 5: still 192 in pads, and 10 nets unrouted); injecting `(structure (control (via_at_smd off)))` into the DSN (pass 6: Freerouting parsed it and still left 179); a Freerouting completion run with every track locked and the session imported back (the import dropped hundreds of existing connections).
+   - **What worked (~3 h):** `dogbone.py` moves each in-pad via to the nearest legal spot outside the pad and joins it back on both layers (Dijkstra on a 0.05 mm grid with class/pair clearances, keepouts and hole-to-hole; 0.5/0.2 mm vias where the class via finds no room). It fixed 183 of 211 on rev A with DRC still 0. Then `dogbone.py --rip NET…` deletes the in-pad vias of nets that `finish.py` (grid A*, never vias in pads) can reconnect. A few crowded spots (0.5 mm-pitch IC pins, module castellations, 0402 GND pads with no free via spot) were still left after that: free them with placement room or order resin-filled, capped vias (POFV / VIPPO).
+   - **Prevention:** leave ≥ 1 via pitch of free copper beside every SMD pin that must change layer (fine-pitch IC rows, module edges, decoupling GND pads), and run the gate before any other clean-up step.
 5. **Clean-up:** acute angles, detours, dangling stubs and vias, then refill and DRC.
 6. **Ground stitching** along edges and pours. A GND via beside every fast signal's layer change.
 
 **Checks:**
 - DRC 0 errors and 0 unrouted, every warning explained;
+- via-in-pad 0 (`viapad.py` / kicad-happy `analyze_via_in_pad`), or POFV ordered and written in the fab notes;
 - schematic parity;
 - per-net minimum width met;
 - no track on L2;

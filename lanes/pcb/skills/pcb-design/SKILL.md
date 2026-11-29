@@ -28,7 +28,7 @@ Read **LESSONS.md** first. It lists the corrections owners have already had to g
 - **Headless:** `kicad-cli` (ERC, DRC, netlist, exports) and `import pcbnew` (board scripting). Details and traps: `references/kicad-headless.md`.
 - **Schematic writer:** `scripts/vendor_diode663/schlib.py` (MIT, vendored unmodified). It writes native KiCad 10 schematics with real wires, power ports and titled blocks. `verify()` checks the drawing against your written netlist; `check_text()` and `render()` cover the visual pass.
 - **Area proof:** `scripts/courtyards.py` (courtyards read from library footprints) plus a placement script on the same pattern as `place.py` in the BMS project.
-- **Routing:** placement and critical nets by script. Freerouting only for leftover low-speed nets, governed (`references/layout.md`).
+- **Routing:** placement and critical nets by script. Freerouting only for leftover low-speed nets, governed (`references/layout.md`). **After every Freerouting import, run a via-in-pad check and treat a nonzero count like a DRC error:** Freerouting puts vias inside SMD pads and kicad-cli DRC does not flag them (`references/layout.md` §4 step 4a).
 - **Simulation:** ngspice (apt) for precharge, drivers, latches, converter start-up.
 
 ## Phases (detail in `references/`; read each file when you start that phase)
