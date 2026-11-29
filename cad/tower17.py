@@ -776,15 +776,16 @@ def relay():
 
 # ---- BMS bridge + board envelope (pcb lane; connectors J1-J9, spec/interface.md §4) ----
 # Molex Mini-Fit Jr 5569 right-angle headers (tin), courtyards from pcb's placement (spec/requests/pcb-bms-minifit.md, 2026-11-29)
+# J6 is a 2x3 (0039300060) so the relay harness can't mate with J3 or J5 (keying, pcb 2026-11-29)
 BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), courtyard depth into the board)
     "j2": ("-x", (-10.04, 9.04), 22.34), "j3": ("-y", (-78.34, -67.66), 22.34), "j4": ("+x", (21.75, 28.25), 22.34),
-    "j5": ("+x", (-3.34, 7.34), 22.34), "j6": ("+y", (-70.34, -59.66), 22.34), "j7": ("+y", (-57.25, -50.75), 22.34),
+    "j5": ("+x", (-3.34, 7.34), 22.34), "j6": ("+y", (-73.45, -58.55), 22.34), "j7": ("+y", (-57.25, -50.75), 22.34),
     "j8": ("+y", (-48.25, -41.75), 22.34), "j9": ("+y", (-39.25, -32.75), 22.34),
 }
 MF_H = 13.8                                                      # mated height above the board (Molex 55690002-SD)
 MF_PLUG = 14.0                                                   # 5557 receptacle + latch past the board edge ⚠️ envelope
 BMS_THT = [(-99.9, -82.7, -8.8, 7.8), (-77.0, -69.0, -14.8, 2.3), (12.7, 29.9, 23.0, 27.0), (12.7, 29.9, -1.9, 6.0),
-           (-69.0, -61.0, 22.7, 39.9), (-56.0, -52.0, 22.7, 39.9), (-47.0, -43.0, 22.7, 39.9), (-38.0, -34.0, 22.7, 39.9),
+           (-72.1, -59.9, 22.7, 39.9), (-56.0, -52.0, 22.7, 39.9), (-47.0, -43.0, 22.7, 39.9), (-38.0, -34.0, 22.7, 39.9),
            (-26.3, -15.7, 36.1, 43.2), (-38.1, -11.9, -15.2, -11.8)]       # THT tails (<= 2.76 below the board): bridge relief slots
 
 def jgeom(name):

@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: H5 AC-sense tap gets a 1 A inline fuse (pin 30 is pack + when the relay closes); answered pcb on 2×2 header keying (J3↔J6 swap could short the pack: suggested J6+J7 → one 2×3).
+Current task: v17 harness safety pass done (H5 fused, J6 keyed 2×3); waiting on Chris's facet pick.
 Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); confirm J2 shunt pin order (1 +5V, 2 NSS, 3 SCK, 4 MOSI, 5 GND, 6 MISO, 7 OC, 8 spare); confirm the email-style rule wording. Zep (NextPCB): sponsorship + harness reply.
-Next step: finish H5 fuse checks; wait on pcb's keying choice; then the facet pick.
-Last result: BMS tall parts + U.FL from pcb modelled; 0 interferences, clearance + assembly PASS; SCS $1,832.
+Next step: apply the facet pick as the v17 default and re-run all checks; update v17 if pcb's mech report moves anything.
+Last result: H5 AC-sense gets a 1 A ATM holder 42 mm from relay pin 30 (W3); J6 = 2×3 0039300060 from pcb (keyed vs J3/J5); 0 interferences (ALLOW 32/32), clearance + assembly PASS; SCS $1,832.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.

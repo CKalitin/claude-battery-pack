@@ -28,6 +28,7 @@ ALLOW = [
     ("w_h3_relay", "w_h3_relay", "one cable splitting at the relay"),
     ("w_h5_acsense", "w_h3_relay", "AC-sense core in the same J6 cable"),
     ("w_h5_acsense", "w_p1a", "piggyback shares pin 30 with the charger + lead"),
+    ("w_h5_acsense", "fuseholder_acsense", "leads into the 1 A inline holder"),
     ("w_h3_cn301", "plug_j7", "into J7"),
     ("w_h3_coil", "plug_j4", "into J4"),
     ("w_h4_btn", "panel_pushbutton", "button terminals"),

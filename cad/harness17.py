@@ -139,14 +139,23 @@ def build():
            (84.0, -12.0, 329.0), (62.0, 6.0, 328.0), (60.0, 25.0, 326.0), j4]
     rec("H3", "GV14 flying leads (38 cm) -> J4", wire("w_h3_coil", pts, rb(2, "20")), note="GV14 lead 380 mm: not cut")
     j6 = J["j6"]
-    trunk = [j6, (j6[0] - 5.0, 63.0, 322.0), (-115.0, 63.0, 318.0), (-120.0, 63.0, 296.0), (-135.0, 63.0, 296.0)]
+    trunk = [j6, (j6[0] - 5.0, 63.0, 322.0), (-88.0, 63.0, 320.6)]                     # 86 + 85 + AC_SENSE
+    trunk2 = [(-88.0, 63.0, 320.6), (-115.0, 63.0, 318.0), (-120.0, 63.0, 296.0), (-135.0, 63.0, 296.0)]   # 86 + 85
     wire("w_h3_relay", trunk, rb(3, "22"))
+    wire("w_h3_relay_b", trunk2, rb(2, "22"))
     tails = {"86": [(-135.0, 63.0, 296.0), (-146.0, 66.0, 294.0), (-146.0, 66.0, 286.0)],
-             "85": [(-135.0, 63.0, 296.0), (-136.5, 66.0, 294.0), (-136.5, 66.0, 286.0)],
-             "30": [(-135.0, 63.0, 296.0), (-143.5, 57.0, 297.0), (-143.5, 57.0, 286.0)]}
+             "85": [(-135.0, 63.0, 296.0), (-136.5, 66.0, 294.0), (-136.5, 66.0, 286.0)]}
     for n, tl in tails.items():
-        wire(f"w_h3_relay_{n}" if n != "30" else "w_h5_acsense", tl, rb(1, "22"))
-        rec("H3" if n != "30" else "H5", f"J6 -> relay pin {n}" + (" (AC sense piggyback)" if n == "30" else ""), length(trunk) + length(tl))
+        wire(f"w_h3_relay_{n}", tl, rb(1, "22"))
+        rec("H3", f"J6 -> relay pin {n}", length(trunk) + length(trunk2) + length(tl))
+    # H5: relay pin 30 is pack + whenever the relay is closed -> fused at the source (W3), 1 A ATM in an ATM-FHID (2026-11-29)
+    p["fuseholder_acsense"] = box(-130.0, -90.4, 67.0, 77.4, 312.0, 327.0)
+    a = [(-88.0, 63.0, 320.6), (-90.4, 72.2, 319.5)]
+    a2 = [(-130.0, 72.2, 319.5), (-138.0, 66.0, 306.0), (-143.5, 57.0, 298.0), (-143.5, 57.0, 286.0)]
+    wire("w_h5_acsense_a", a, rb(1, "22"))
+    wire("w_h5_acsense_b", a2, rb(1, "22"))
+    rec("H5", "J6-5 -> 1 A ATM holder -> relay pin 30 (AC sense piggyback)", length(trunk) + length(a) + 39.6 + length(a2),
+        note=f"holder starts {length(a2):.0f} mm from pin 30")
     j7 = J["j7"]
     pts = [j7, (j7[0] - 2.0, 62.0, 321.0), (-87.0, 60.0, 316.0), (-100.0, 50.0, 308.0), (-101.0, 48.75, 292.0), (-94.0, 48.75, 292.0)]
     rec("H3", "J7 -> inverter CN301", wire("w_h3_cn301", pts, rb(2, "22")))
