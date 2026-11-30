@@ -44,3 +44,14 @@ Chris named his UBC Solar **HVC rev 1.0** schematic (Altium 365 project `E_BMS_H
 | Current flags on nets | Carry into nets.csv and the DRC width rules |
 | Notes with truth tables, intent, app-note citations, datasheet links | Required (calculations and intent on the sheet) |
 | Labels at MCU pins, wires inside channels | Same rule: wires within a block, labels between blocks |
+
+## Layout style (HVC rev 1.1, read in Altium 365 on 2026-11-30; style only, no content)
+- **Repeated channels are identical columns at one pitch:** transistor on top, its resistors stacked beneath, columns side by side; every column has the same order, so a row of parts is one function across all channels.
+- **Everything sits on one grid;** passives in a block share one orientation; nothing is rotated individually to shorten one track.
+- **ICs in the middle of their own parts,** placed evenly on the four sides; decoupling at the pins.
+- **Connectors in straight lines along the edges,** flush with each other, each with a boxed (inverted) destination label on the inside or beside it. Same-family parts touch the same line.
+- **Edge band:** apart from connectors nothing sits near the edge (about 4–5 mm); mounting holes centred in the corners at equal insets; rounded corners.
+- **Test points in rows,** each with a boxed signal name; designators all in one direction at one size, in the same place relative to each part.
+- **Functional blocks separated by clear lanes;** the lanes carry the tracks.
+- **Tracks run as parallel buses** with 45° corners that turn together; power as pours. No wandering single tracks.
+- A title block on silk in the one open area (logo, name, revision).
