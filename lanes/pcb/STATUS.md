@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: getting the firm PCBWay quote (upload Gerbers, BOM, placement; Chris OK 2026-11-30); stop before payment
-Blockers: none
-Next step: on Chris's OK, upload for a firm quote (no purchase without a second OK)
+Blockers: Chris: PCBWay has no Google sign-in; its sign-up needs a password and a CAPTCHA, which I cannot do. Please sign in (or sign up) at pcbway.com on the host Chromium and I will upload and get the firm price
+Next step: NextPCB upload quote now; PCBWay upload once Chris is signed in
 Last result: delta review ORDER, 0 blockers, 0 majors; DRC 0 errors, 0 open, parity 0; PCBWay estimate 283 USD + parts (not firm)
 
 ## Notes
