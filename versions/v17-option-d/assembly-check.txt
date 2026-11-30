@@ -10,8 +10,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [3 LED board, 4 x 3 mm spacers + diffuser lowered in front of the module; M3 from the front] 6 parts; sweep 360 mm: CLEAR  (front plate still off)
 [4 front plate + light pipe (slides in along -x)] 3 parts; sweep 40 mm: CLEAR
 [4b rubber edge trim pushed up onto the four legs] 1 parts; sweep 30 mm: CLEAR
-[5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above] 27 parts; sweep 360 mm: 1 HIT(S)  (on the bench: contactor and SB175 nuts under the plate; hex bolts (node B M8, 2151 M10, foot M6) dropped head-up into their hex pockets, Kapton over the heads; 2151 M10 thin nut before the SB175)
-    hit: g10_bay sweeps through ledboard_hdr (363.7 mm3)
+[5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above] 27 parts; sweep 360 mm: CLEAR  (on the bench: contactor and SB175 nuts under the plate; hex bolts (node B M8, 2151 M10, foot M6) dropped head-up into their hex pockets, Kapton over the heads; 2151 M10 thin nut before the SB175)
     driver on screws_bay_top (5 screws): clear
     socket 23.5 mm on nut_2151_m10: clear
 [5b 2151 MRBF fuses (30 A, 50 A) onto their studs] 6 parts; sweep 150 mm: CLEAR
@@ -42,5 +41,5 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     bs2151_fuse_1 (moved: nut_2151_inv, lug_pos_inv, w_p3, ring_pos_load, w_ring_load, w_h2_load, fuseholder_load): CLEAR
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
-OVERALL: FAIL
-(340 s)
+OVERALL: PASS
+(250 s)

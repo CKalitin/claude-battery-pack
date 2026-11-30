@@ -3,7 +3,7 @@
 Current task: run with LED header at -72.96, P3 clear of the fuse lift, flex spine +17 (checks in progress); pcb LED board routing.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: assembly result; new renders; fresh mechanics review; LOAD+ holder, lid leads, A2 lead; pcb LED GND fuse.
-Last result: full run: interference, holes, webs, all clearances PASS; assembly sweep still finishing. Chris decided: LED GND fuse + keep-outs (with pcb).
+Last result: FULL RUN PASSES (2026-11-30 23:25 UTC): 0 interferences, holes, webs, every clearance, assembly sweep with the deck-2 module. 16 of 26 leads still bend under 3 × OD.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
