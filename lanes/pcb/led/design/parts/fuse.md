@@ -13,3 +13,5 @@
 Rated 5 A; load 2.78 A max = 56 %. Pre-arcing: 1.5×In ≥ 60 min, 2.1×In ≤ 30 min. Melting I²t 97.5 A²s; total clearing not stated ⚠️. Lead Ø0.65 mm, body 5.4 × 22.5 mm.
 
 Limits: protects wire and copper against a fault through LED GND only. +5 V and DATA are not covered: see review-1 / the note to main-battery. R1 is 680 Ω 1206 so a raised LED ground (14.6 V) puts ≤ 17.8 mA into the buffer (25 mA abs max); open fuse 5.5 mA.
+
+**Accepted limit (default, main-battery 2026-11-30; main-battery is asking Chris about covering +5 V):** a B+ to chassis fault together with LED GND to chassis raises LED GND to about 14.6 V. +5 V and DATA are then not protected by the fuse; the pixels' reverse behaviour is untested (Inolux claims protection). main-battery's argument that the BQ half (REG2) still opens the contactor on an overvolted +5 V is theirs and not verified by me. Before ordering: the current Schurter sheet, and a bend and clip drawing for the leads (Ø0.65, 31.1 mm hole pitch, body 22.5 max).
