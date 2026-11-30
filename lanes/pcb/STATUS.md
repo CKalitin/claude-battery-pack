@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: rev B quotes: NextPCB 678.19 + shipping; PCBWay under review (parts price in 1-2 days)
-Blockers: PCBWay: file review, 1-2 days
-Next step: read the PCBWay total when reviewed (no checkout); flex traces when asked; ordering is for Chris
+Current task: flex electrical design draft 1 (lanes/pcb/flex/design.md); interfaces to main-battery for locking
+Blockers: main-battery: flex inputs (tap node order, NTC sites, spine side); PCBWay: file review 1-2 days
+Next step: Fallback: bring-up plan for rev B, then firmware self-test spec; read PCBWay's total when reviewed (no checkout)
 Last result: PCBWay W703793AS1P5 submitted for review, nothing paid; NextPCB 678.19 USD + shipping
 
 ## Notes
