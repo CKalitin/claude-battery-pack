@@ -461,7 +461,7 @@ def feet():
     return Compound(out)
 
 # ======================= front zone: LED board only =======================
-LED_HDR_Y = -60.0
+LED_HDR_Y = -72.96                                              # pcb LED board 2026-11-30: no pixels lost, one air hole dropped
 LEDB_Y = 80.0                                                    # LED board half-width (pcb, spec §5); only the diffuser is PANEL_Y wide
 def _front_panel(x0, x1, hw=PANEL_Y):
     p = box(x0, x1, -hw, hw, ZB - 4.0, PIPE_Z - ACR_PIPE / 2 - 1.0)
@@ -489,7 +489,7 @@ def led_spacers():
 
 def led_header():
     """LED link header on the board's back, top edge, mating from above (Mini-Fit Jr 2x2 envelope)."""
-    return box(XL0 - 6.0, XL0, LED_HDR_Y - 6.0, LED_HDR_Y + 6.0, 290.0, 298.0)
+    return box(XL0 - 13.8, XL0, -77.85, -68.15, 290.95, 303.85)          # Mini-Fit Jr 2x2 0039300040, back face, mates +z (off-board depth 13.8 from the BMS figure, not re-read from Molex)
 
 def panel_mount():
     xe = ep_x[1] + EP_T / 2
