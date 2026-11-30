@@ -43,7 +43,7 @@ def mat(name, color, metal=0.0, rough=0.5, coat=0.0, bump=None, bevel=0.25, emit
     if bump or brushed:
         tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); nz = nt.nodes.new("ShaderNodeTexNoise"); bp = nt.nodes.new("ShaderNodeBump")
         nt.links.new(tc.outputs["Object"], mp.inputs[0]); nt.links.new(mp.outputs[0], nz.inputs["Vector"])
-        if brushed: mp.inputs["Scale"].default_value = brushed; nz.inputs["Scale"].default_value = 6; bp.inputs["Strength"].default_value = 0.05
+        if brushed: mp.inputs["Scale"].default_value = brushed; nz.inputs["Scale"].default_value = 45; bp.inputs["Strength"].default_value = 0.05
         else: nz.inputs["Scale"].default_value = bump[0]; bp.inputs["Strength"].default_value = bump[1]
         nz.inputs["Detail"].default_value = 3; bp.inputs["Distance"].default_value = 0.002
         nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
@@ -78,8 +78,8 @@ REDP = lambda: mat("red_plastic", "#B3201B", 0, 0.4, 0.1, None, 0.4)
 CER = lambda: mat("fuse_body", "#E9E2D0", 0, 0.35, 0.2, None, 0.3)
 CASE = lambda: mat("psu_case", "#A7ABB0", 1, 0.38, 0, None, 0.3, brushed=(1, 30, 30))
 CASE2 = lambda: mat("inv_case", "#34373C", 0.4, 0.42, 0, (900, 0.08), 0.4)
-LED = lambda: mat("diffuser_glow", "#FFF2DC", 0, 0.4, emit=opt("--glow", 1.6), bevel=0)
-PIPE = lambda: mat("pipe_glow", "#FFE9C8", 0, 0.2, emit=4.0, bevel=0)
+LED = lambda: mat("diffuser_glow", "#FFE2B4", 0, 0.4, emit=opt("--glow", 1.6), bevel=0)
+PIPE = lambda: mat("pipe_glow", "#FFDCA6", 0, 0.2, emit=4.0, bevel=0)
 def sil(c): return mat("sil_" + c, c, 0, 0.42, 0.05, None, 0)
 TAB = [("body_half", RED), ("lid", RED), ("screws_lid", BLKS), ("plate_", GRA), ("screws", BLKS), ("screws_term", STE), ("screws_tap", STE), ("feet", BLK), ("pem", STE),
        ("cell_tray", ALF), ("rail_", ALF), ("cell_", PET), ("g10", G10), ("deck", G10), ("mylar", MYL), ("module_endplates", ALU), ("rods", STE), ("rodnuts", STE), ("tnuts", STE),
@@ -118,7 +118,7 @@ PATHS = json.load(open(os.path.join(HERE, "harness17_paths.json")))
 R_, K_, Y_, B_, G_, W_, O_, GR_, V_ = "#C4161C", "#131315", "#E0B41E", "#1E5FC2", "#1E8E46", "#ECEAE4", "#E46A1B", "#8A8D92", "#7A4BB0"
 COND = {"w_p1a": [R_], "w_p1b": [R_], "w_p3": [R_], "w_p2": [K_], "w_p4": [K_], "w_h1_shunt": [R_, K_, Y_, B_, G_, W_, O_, V_], "w_h2_bplus_a": [R_], "w_h2_bplus_b": [R_], "w_h2_load_a": [O_], "w_h2_load_b": [O_],
         "w_h2_gnd": [K_], "w_h2b_chassis": [G_], "w_h3_coil": [R_, K_], "w_h3_relay_86": [Y_], "w_h3_relay_85": [K_], "w_h5_acsense_a": [W_], "w_h5_acsense_b": [W_], "w_h3_cn301": [B_, K_],
-        "w_h4_btn": [W_, K_], "w_h4_led": [R_, K_, G_], "w_h4_ntc": [V_, K_], "w_h6_fan": [R_, K_], "w_h7_coax": [K_], "w_a1_ac_in": [K_], "w_a2_ac_out": [K_], "w_a3_pe_in": [G_], "w_a3_pe_out": [G_]}
+        "w_h4_btn": [W_, K_], "w_h4_led": [R_, K_, G_], "w_h4_ntc": [V_, K_], "w_h6_fan": [R_, K_], "w_h7_coax": [K_], "w_a1_ac_in": [K_, W_], "w_a2_ac_out": [K_, W_], "w_a3_pe_in": [G_], "w_a3_pe_out": [G_]}
 def smooth_path(pts, step=1.5):
     p = np.array(pts, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; n = max(8, int(s[-1] / step)); t = np.linspace(0, s[-1], n)
     # Catmull-Rom on the 3 mm nodes
@@ -208,6 +208,17 @@ def bms_glb():
             if "mask" in m.name.lower() or (c[1] > c[0] * 1.15 and c[1] > c[2] * 1.02 and b_.inputs["Metallic"].default_value < 0.5):
                 b_.inputs["Base Color"].default_value = hexc("#0A0B0C"); b_.inputs["Roughness"].default_value = 0.35; b_.inputs["Alpha"].default_value = 1.0
             print("bms material", m.name, [round(x, 2) for x in c[:]], round(b_.inputs["Alpha"].default_value, 2))
+def decals():
+    W_ = mat("print_white", "#D9DBDE", 0, 0.5, 0, None, 0)
+    def top_z(n):
+        o = OBJ.get(n); return max((o.matrix_world @ Vector(c)).z for c in o.bound_box) / S if o else None
+    for n, txt, x, y, size, rot in (("inverter_nts400p", "NTS-400P-112", 30, 67, 7.5, 0), ("inverter_nts400p", "400 W  PURE SINE  120 VAC", 30, 57, 3.6, 0), ("contactor", "GV14", 126, -50, 9, 0),
+                                    ("fuseholder_bplus", "B+  5 A", 116, -24, 5.0, 0), ("fuseholder_load", "LOAD+  2 A", -25.8, -27.4, 4.4, 0), ("fuseholder_acsense", "AC  1 A", -110, 72.2, 5.0, 0)):
+        z = top_z(n)
+        if z is None: continue
+        cu = bpy.data.curves.new("txt", "FONT"); cu.body = txt; cu.size = size * S; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = 0.02 * S
+        o = bpy.data.objects.new(f"decal_{txt}", cu); sc.collection.objects.link(o); o.location = (x * S, y * S, (z + 0.05) * S); o.rotation_euler = (0, 0, math.radians(rot)); cu.materials.append(W_)
+        OBJ[f"{n}~{txt}"] = o
 BMS, BMSZ = (-105.0, 55.0, -20.0, 45.0), (315.5, 317.1)
 
 # ------------------------------------------------------------------ stage
@@ -220,7 +231,7 @@ def stage():
     nt.links.new(cr.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 0.75
     bg2 = nt.nodes.new("ShaderNodeBackground"); bg2.inputs[0].default_value = hexc(BACK); bg2.inputs[1].default_value = 1.0
     lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); nt.links.new(bg.outputs[0], mx.inputs[1]); nt.links.new(bg2.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
-BACK = "#46494F"
+BACK = "#33363B"
 def area(loc, target, size, power, color="#FFFFFF", sy=None):
     l = bpy.data.lights.new("a", "AREA"); l.shape = "RECTANGLE"; l.size = size; l.size_y = sy or size; l.energy = power; l.color = hexc(color)[:3]
     o = bpy.data.objects.new("a", l); sc.collection.objects.link(o); o.location = loc; d = Vector(target) - Vector(loc); o.rotation_euler = d.to_track_quat("-Z", "Y").to_euler(); return o
@@ -228,6 +239,11 @@ def set_scene(zfloor, focal, view, floor="#3B3E44"):
     for o in list(sc.collection.objects):
         if o.name.startswith(("a.", "floor")) or o.type == "LIGHT": bpy.data.objects.remove(o, do_unlink=True)
     bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, zfloor * S)); f = bpy.context.object; f.name = "floor"; fm = mat("floor" + floor, floor, 0, 0.38, 0, None, 0, spec=0.35); f.data.materials.append(fm)
+    nt = fm.node_tree                                             # fade the floor into the backdrop: no hard horizon
+    if "fade" not in nt.nodes:
+        out = nt.nodes["Material Output"]; tc = nt.nodes.new("ShaderNodeTexCoord"); ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; mr = nt.nodes.new("ShaderNodeMapRange"); mr.name = "fade"
+        mr.interpolation_type = "SMOOTHSTEP"; mr.inputs["From Min"].default_value = 6; mr.inputs["From Max"].default_value = 26; em = nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value = hexc(BACK); mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(tc.outputs["Object"], ln.inputs[0]); nt.links.new(ln.outputs["Value"], mr.inputs[0]); nt.links.new(mr.outputs[0], mx.inputs[0]); nt.links.new(nt.nodes["Principled BSDF"].outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
     v = Vector(view).normalized(); rt = v.cross(Vector((0, 0, 1))).normalized(); ft = Vector(focal) * S
     area(ft + v * 5 - rt * 6.5 + Vector((0, 0, 7)), ft, 4.5, 900, "#FFF6EC")                # key
     area(ft + v * 4 + rt * 8 + Vector((0, 0, 3)), ft, 5.0, 260, "#E6EEFF")                  # fill
@@ -272,20 +288,20 @@ def shot(name, ar=0.75):
 SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
 MODULE = ("cell_", "cell_tray", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
 if __name__ == "__main__":
-    load(); wires(); ties(); bms_glb(); stage(); print("objects", len(OBJ), flush=True)
+    load(); wires(); ties(); bms_glb(); decals(); stage(); print("objects", len(OBJ), flush=True)
     for v in VIEWS:
-        move({}); vis(); glow(0.8)
+        move({}); vis(); glow(0.8); sc.view_settings.exposure = 0.0
         if v == "hero":
             glow(7.0); set_scene(-19.5, (0, 0, 190), (1.0, -0.72, 0.34)); cam((0, 0, 182), (1.0, -0.62, 0.27), 1800, 85); shot("v17b_01_hero")
         elif v == "rear":
             set_scene(-20, (0, 0, 190), (-1.0, -0.75, 0.4)); cam((0, 0, 182), (-1.0, -0.75, 0.36), 1800, 85); shot("v17b_02_rear")
         elif v == "open":
             vis(hide=("lid", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn"))
-            set_scene(-19.5, (0, 0, 250), (0.62, -1.0, 0.95)); cam((0, 0, 215), (0.55, -1.0, 0.85), 1750, 85); shot("v17b_03_open")
+            set_scene(-19.5, (0, 0, 250), (0.62, -1.0, 0.95)); cam((10, -10, 268), (0.5, -1.0, 1.05), 1150, 85); shot("v17b_03_open")
         elif v == "harness":
             vis(hide=SHELL + ("screws_hold",)); set_scene(0.5, (0, 0, 230), (-0.55, -1.0, 0.7)); cam((0, 0, 172), (-0.55, -1.0, 0.55), 1620, 85); shot("v17b_04_harness")
         elif v == "top":
-            vis(hide=SHELL + ("screws_hold",)); set_scene(-2, (0, 0, 300), (0, -0.25, 1)); cam((0, 0, 290), (0.0, -0.14, 1), 1150, 85); shot("v17b_05_top", 0.6)
+            sc.view_settings.exposure = -0.9; vis(hide=SHELL + ("screws_hold",)); set_scene(-2, (0, 0, 300), (0, -0.25, 1)); cam((0, 0, 290), (0.0, -0.14, 1), 1150, 85); shot("v17b_05_top", 0.6)
         elif v == "module":
             vis(keep=MODULE); set_scene(0.5, (0, 0, 100), (1.0, -1.0, 0.6)); cam((0, 0, 100), (0.9, -1.0, 0.62), 1400, 85); shot("v17b_06_module")
         elif v == "exploded":
@@ -296,6 +312,6 @@ if __name__ == "__main__":
             vis(keep=("module_endplates", "cell_tray", "body_half", "screws_hold", "rods", "rodnuts", "tnuts", "cell_", "rail_", "so_deck1", "so_studs", "mylar"), hide=())
             set_scene(-400, (150, -50, 20), (1, -0.8, -0.6)); area((2, -3, -3), (1.4, -0.4, 0), 4, 350); cam((145, -40, 8), (0.75, -0.9, -0.55), 420, 60); shot("v17b_08_feet")
         elif v == "section":
-            vis(hide=("w_", "tie_")); set_scene(-20, (0, 0, 180), (0.15, -1.0, 0.2)); section(10.0); cam((0, 0, 178), (0.12, -1.0, 0.16), 1500, 85); shot("v17b_09_section", 0.9)
+            vis(hide=("w_", "tie_")); set_scene(-20, (0, 0, 180), (0.15, -1.0, 0.2)); section(10.0); cam((0, 0, 184), (0.12, -1.0, 0.16), 1320, 85); shot("v17b_09_section", 0.95)
         elif v == "corner":
             vis(keep=MODULE + ("cell_",), hide=("bus_", "screws_t", "so_", "mylar_cap")); set_scene(0.5, (140, -60, 190), (1, -0.9, 0.7)); cam((140, -62, 188), (0.8, -1.0, 0.75), 330, 60, 8); shot("v17b_10_corner")

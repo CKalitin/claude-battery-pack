@@ -29,11 +29,11 @@ if __name__=="__main__":
      "lengthways D46-before-feet (friction only, stop = cell face at 2 mm)":(4e6,2.0e-3,1e9,0,1,1200.),
      "lengthways D47 (feet in tray + body slots)":(20e6,.15e-3,1e9,0,1,600.),
      "up D46 (friction only)":(10e6,0,1176.,0,1,0),
-     "up D47 (rails, 0.5 mm gap)":(10e6,0,1176.,2*155.4*.5/.00015/1e0*0+2*(155.4/2)/(.149e-3)*1.,.5e-3,0),
-     "up D47, friction lost":(10e6,0,50.,2*(155.4/2)/(.149e-3),.5e-3,0),
+     "up D47 (rails, 0.5 mm gap)":(10e6,0,1176.,2*(155.4/2)/(.127e-3),.5e-3,0),
+     "up D47, friction lost":(10e6,0,50.,2*(155.4/2)/(.127e-3),.5e-3,0),
      "sideways D46 (friction only: frame sags 36 mm / 5 g)":(10e6,.2e-3,1176.,155.4/2/7.26e-3,.3e-3,0),
-     "sideways D47 (tray web + rail)":(10e6,.15e-3,1176.,155.4/2/.3e-3+155.4/2/.021e-3,.65e-3,0),
-     "sideways D47, friction lost":(10e6,.15e-3,50.,155.4/2/.3e-3+155.4/2/.021e-3,.65e-3,0)}
+     "sideways D47 (tray web + rail)":(10e6,.15e-3,1176.,155.4/2/.34e-3+155.4/2/.0214e-3,.65e-3,0),
+     "sideways D47, friction lost":(10e6,.15e-3,50.,155.4/2/.34e-3+155.4/2/.0214e-3,.65e-3,0)}
     fig,ax=plt.subplots(len(pulses),1,figsize=(9,10),sharex=True)
     for k,(pn,(A,T)) in enumerate(pulses.items()):
         print(f"\n{pn} (peak {A:.0f} g)")

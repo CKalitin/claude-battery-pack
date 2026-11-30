@@ -74,7 +74,7 @@ MATE = {"plug_c13": (Vector(1, 0, 0), 25.0), "plug_pp45": (Vector(-1, 0, 0), 15.
         "plug_cn301": (Vector(-1, 0, 0), 8.0), "plug_cn500": (Vector(1, 0, 0), 8.0), "plug_j2": (Vector(-1, 0, 0), 8.0),
         "plug_j3": (Vector(0, -1, 0), 8.0), "plug_j4": (Vector(1, 0, 0), 8.0), "plug_j5": (Vector(1, 0, 0), 8.0),
         "plug_j6": (Vector(0, 1, 0), 8.0), "plug_j7": (Vector(0, 1, 0), 8.0), "plug_j8": (Vector(0, 1, 0), 8.0), "plug_j9": (Vector(0, 1, 0), 8.0)}
-BENCH_MATED = ("plug_c13", "plug_pp45", "plug_cn100", "plug_cn301", "plug_cn500")      # mated on the bench, ride in with their deck
+BENCH_MATED = ("plug_pp45", "plug_cn100", "plug_cn301", "plug_cn500")      # mated on the bench, ride in with their deck
 NOSWEEP = ("screws_", "bolt_", "hw_ct_stud", "hw_sb_stud", "pem_", "w_", "nut", "flex_ccs", "pe_star", "pe_nut")
 
 # (step, part prefixes, direction the parts LEAVE along (reverse of insertion), travel mm, note)
@@ -84,10 +84,11 @@ STEPS = [
         "so_deck1", "so_rail_studs", "screws_hold", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap", "flex_ccs",
         "bus_pack_pos", "bus_pack_neg", "bolt_nodeA", "bolt_5191", "panel_standoffs"), UP, 360.0,
         "carriage bolts into the two flange square holes before the straps go on (M8 node A, M10 5191)"),
-    ("2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30, C13 plugged in) "
+    ("2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) "
         "lowered; 7 screws into the module standoffs",
         ("deck1", "charger_npb360", "term_chg", "screws_chg", "relay_", "screws_relay", "bay_standoffs", "screws_bay_bot", "posts_d2", "screws_d2_bot",
-         "screws_deck1", "plug_c13", "plug_relay_30", "w_p1a"), UP, 360.0, "flex tail fed up through the deck slot; loose lead ends parked to the sides"),
+         "screws_deck1", "plug_relay_30", "w_p1a"), UP, 360.0, "flex tail fed up through the deck slot; loose lead ends parked to the sides"),
+    ("2b C13 into the charger (slides in along -x after the deck-1 screws)", ("plug_c13",), UP, 360.0, ""),
     ("3 LED board, 4 x 3 mm spacers + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "antenna", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
     ("4 front plate + light pipe (slides in along -x)", ("plate_front", "screws_front", "pipe_f"), Vector(1, 0, 0), 40.0, ""),

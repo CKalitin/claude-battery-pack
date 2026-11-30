@@ -3,7 +3,11 @@
 Brief (Chris, 2026-11-30): "extreme iteration on module mounting … the best part is no part … it must be beautiful … properly constrained … professional guidelines where they fit a hobby pack."
 Blog post: [It Must Be Beautiful](https://ckalitin.github.io/posts/must-be-beautiful/) (an elegant design gets the function with the least complexity; a loose wire ended UBC Solar's FSGP 2025).
 
-**Result: the cassette.** One bent aluminium **cell tray** + two identical **top rails** + the two end plates and four rods we already had. It deletes the G10 floor ($97–105), the G10 frame ($96) and 4 standoffs. Every cell is held in all six directions by metal, not by friction, and the module is fixed at the front and free to grow at the rear.
+**Result: the cassette.** One bent aluminium **cell tray** + two identical **top rails** + the two end plates and four rods we already had. It deletes the G10 floor ($97–105), the G10 frame ($96), 4 standoffs and 4 studs; it adds 3 mid standoffs with set screws and screws. Live SCS prices (guest quote 2026-11-30): tray $65.06, rails 2 × $33.26, end plates 2 × $54.83. **$132 of bent aluminium replaces $193 of G10.** Every cell is held in all six directions by metal, not by friction, and the module is fixed at the front and free to grow at the rear.
+
+| ![module](../versions/v17-option-d/renders/v17b_06_module.jpg) | ![exploded](../versions/v17-option-d/renders/v17b_07_exploded.jpg) |
+|---|---|
+| ![corner](../versions/v17-option-d/renders/v17b_10_corner.jpg) | ![feet](../versions/v17-option-d/renders/v17b_08_feet.jpg) |
 
 ## 1. Requirements
 | # | Requirement | Source |
@@ -42,41 +46,42 @@ Load cases: 1 g and 5 g handling (v14 rule); 10 g, 11 ms; 0.10 m drop (≈ 37 g,
 | C7 | PET or steel strapping | 0 | Crosses busbars and vents |
 | C8 | Full-height C side plates (VDA style), no rods | −9 | Preload not adjustable; one bend tolerance sets cell height; tension through a bent tab |
 | C9 | Four identical corner rails, no floor | −6 | Good, but the shell seam at y +24 loses the sheet that covers and ties it |
-| **C10** | **Bent tray + two top rails (the cassette)** | **−5** | **Chosen**: tray = floor + frame + seam cover in one part |
+| **C10** | **Bent tray + two top rails (the cassette)** | **−6** | **Chosen**: tray = floor + frame + seam cover in one part |
 
 ## 4. The design
 - **Tray** (5052 .090, 2 bends): 30 mm webs hold the cell bottoms sideways; covers the shell seam; ties both body halves.
 - **Top rails** (5052 .090, 1 bend, the same part turned 180°): flange 0.5 mm over the cell shoulders (up), web beside the cells (sideways). The web drops into a slot in each end plate, so it can't twist. The four deck-1 standoffs clamp it: **no new fastener at the ends**.
-- **Mid supports:** three more of the same 15 mm standoffs on set screws in M4 taps in the rails. They tie the rails to deck 1 and stop the deck bouncing.
+- **Deck standoffs:** 4 M4 male-female (8 mm male goes through the rail into the end-plate nyloc, so one part clamps rail, plate and deck) and 3 F-F mid supports on set screws in the rails' M4 taps. The mids tie the rails to deck 1 and triple its first mode.
 - **End-plate feet:** two 10 × 3.8 mm feet per plate drop through the tray *and* the shell floor. Lengthways load goes end plate → shell floor directly.
 - **Exact constraint:** the front end plate is the datum. −y feet locate y (0.15 mm), +y feet float (0.6 mm). Rear slots (feet, screws, rails, deck 1) give 3 mm for swelling. The LED gap never changes because the front never moves.
-- **Locks:** DIN 985 nylocs in the T-slots instead of square nuts. Same count.
+- **Locks:** ISO 10511 thin nylocs in the T-slots instead of square nuts. Same count.
 - **Insulation:** PET wrap + one folded Mylar sheet below and one above (0.25 mm) + powder coat.
-- The rail has a 42 mm notch so it stays 8 mm from the pack − arm.
+- The rail has a 47 mm notch so it stays ≥ 7 mm from the pack − arm and riser.
 
 ## 5. Results
 FE: gmsh tet10 + CalculiX, checked on a cantilever (tip 0.1903 vs 0.1905 mm, f1 834 vs 835 Hz). Friction is ignored unless stated.
 
-| Check | Value | Limit |
+| Check | Value | Against |
 |---|---|---|
-| Rail, up (half the cells) | 0.15 mm/g, 10.6 MPa/g → yield at **18 g** | 5 g (3.6×) |
-| Rail, sideways (tied at 2 points) | 0.38 mm/g web, 17.6 MPa/g → yield at **11 g** | 5 g (2.2×) |
-| Tray web, sideways | 0.1 mm, 37 MPa peak at 5 g; 246 MPa peak at 33 g | 193 MPa |
-| Feet (4 total, 2 carry) | 14 kN peak in the 0.10 m drop vs ≈ 27 kN bearing ⚠️ | 1.9× |
-| Deck 1 | 0.25 mm sag at 1 g, first mode **38 Hz** (was 0.69 mm, 24 Hz) | — |
+| Rail, up (half the cells), as modelled | 0.13 mm/g, 18.6 MPa/g → local yield at **10 g** | 5 g (2.1×) |
+| Rail, sideways, tied to deck 1 | 0.34 mm/g, 16.1 MPa/g → yield at **12 g** (30 g if the cells bear on the top 10 mm) | 5 g (2.4×) |
+| Rail, sideways, deck 1 off (bench) | yields at 3.6 g: don't throw the bare module; clamp friction (7.6 g ⚠️) also holds it | — |
+| Tray web, sideways | 0.02 mm/g, 5.3 MPa/g → yield at **37 g** | 5 g (7×) |
+| Feet (4; the 2 front ones carry x) | 14 kN peak in the 0.10 m drop vs ≈ 27 kN bearing ⚠️ | 1.9× |
+| Deck 1, 4 corners → +3 mid standoffs | sag 0.69 → **0.05 mm**; first mode 24 → **81 Hz**; 5 g stress 38 → 11 MPa | `fe_deck_supports.py` |
 | End plate at 300 kgf | bow 0.112 mm, 39 MPa (99.5 %) | EVE 0.1 mm |
-| End plate at 30 kN (EOL, rigid-fixture figure) | **399 MPa > 276**: would yield. Our frame is compliant, so it won't see 30 kN ⚠️ | open |
+| End plate at 30 kN (EOL, EVE's rigid-fixture figure) | **399 MPa > 276**: would yield. Our frame is compliant and won't see 30 kN ⚠️ | open |
 
 ![shock](img/mount_shock.png)
 
-Peak cell motion inside the module (Coulomb friction + gapped stops):
-| Pulse | Up D46 | Up D47 | Up D47, no friction | Side D46 | Side D47 |
-|---|---|---|---|---|---|
-| 10 g, 11 ms | 1.0 mm | 0.8 | 2.6 | 1.7 | 0.9 |
-| 0.10 m drop | **10.5** | 3.7 | 5.1 | **10.5** | 2.3 |
-| 33 g, 11 ms | **25.5** | 5.5 | 7.2 | **23.3** | 2.7 |
+Peak cell motion inside the module (Coulomb friction + gapped elastic stops, `shock.py`):
+| Pulse | Up D46 | Up D47 | Up D47, no friction | Side D46 | Side D47 | Side D47, no friction |
+|---|---|---|---|---|---|---|
+| 10 g, 11 ms | 1.0 mm | 0.8 | 2.4 | 1.7 | 0.9 | 1.6 |
+| 0.10 m drop | **10.5** | 3.5 | 4.7 | **10.5** | 2.3 | 2.7 |
+| 33 g, 11 ms | **25.5** | 5.1 | 6.6 | **23.3** | 2.7 | 3.3 |
 
-At 33 g the rails bend permanently but keep the cells (the stop force, 5–7 kN, is above their 2.8 kN elastic limit). They are elastic to 10 g even with all friction lost.
+Elastic limit of both rails upwards: ≈ 1.6 kN. The 10 g pulse stays elastic (0.4 kN); a 0.10 m upside-down drop (3.7 kN) and 33 g (5.7 kN) bend the rails locally but the cells stay put. Replace the rails after a hard drop: $33 each.
 
 **Rod height sweep** (end-plate bow at 300 kgf, rods at cell centre ± z): ±37 0.202, ±46 0.151, **±54 0.121**, ±61 0.113 mm. Kept ±54: ±61 would hit the rails and the tray.
 
@@ -86,8 +91,11 @@ At 33 g the rails bend permanently but keep the cells (the stop force, 5–7 kN,
 - **T3** CalculiX with 4 threads gave non-linear garbage (a 7 kN case off by 13 %). Run single-threaded and check that results scale.
 - **T4** Bolting a swelling module at both ends. Fix one end, float the other.
 
+- **T5** The SCS quote tool found two errors my checks missed: the rail's rear slot broke out of the edge (now an open fork; deck 1 had the same), and an LED hole 0.55 mm from a rail slot (min 2.39; moved). Upload early.
+- **T6** The clearance script found the first rail 5.4 mm from pack copper and two mains wires under 6 mm from the Z-strap. Both are now rules in the rail geometry and the wire router.
+
 ## 7. Open
 - ⚠️ Friction μ 0.2, G10 modulus, LF105 edge radius, EOL growth and the UN formula are assumptions.
 - ⚠️ Mylar on metal needs a hipot check after assembly (FS wants rigid insulation). Pack is floating with insulation monitoring.
-- ⚠️ SCS quote for .090 5052 parts not taken yet.
+- Matte black powder coat on tray and rails: tray $98.35 (+$33). Not chosen: bare + Mylar. Adds a second insulation layer if wanted.
 - ⚠️ End plate at EOL force: log stack length at service.

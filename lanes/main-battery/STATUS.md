@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: overnight: final CAD check chain running on the cassette (live SCS quotes taken); then studio renders + docs.
+Current task: overnight: last routing fixes done (0 interferences); final check chain + studio renders running.
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
 Next step: finish cassette CAD + shock sim, full checks, then spline wires and studio renders.
 Last result: cassette CAD 0 interferences, FE + shock sims done; harness now routed as splines (tuning the last tight bends); BMS 160 x 65 provisional from pcb.

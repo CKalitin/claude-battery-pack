@@ -14,13 +14,19 @@ LO, HI = np.array([-168., -90., 222.]), np.array([178., 90., 338.]); VX = 1.0
 H, CLEAR, WCLEAR = 2.0, 0.9, 0.35
 LEADDEF = 6.0
 TW = 0.01
-SLACK = {'w_p1a': 1.13, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.0, 'w_a2_ac_out': 1.1, 'w_a3_pe_out': 1.25, 'w_a3_pe_in': 1.0, 'w_h2_load_b': 1.2, 'w_h2_bplus_b': 1.09, 'w_h1_shunt': 1.0, 'w_h3_cn301': 1.15, 'w_h4_btn': 0.97, 'w_h2_bplus_a': 0.97, 'w_p2': 1.0}
+# straight trunk lines the wires are pulled onto (tidy, parallel runs; cable ties every 50 mm)
+GUIDES = {"w_p1b": ((-118, -27.2, 299.2), (4, -27.2, 299.2)), "w_p3": ((-118, -27.2, 292.4), (4, -27.2, 292.4)), "w_h2_bplus_b": ((88, -24.2, 326.5), (-44, -24.2, 326.5)),
+          "w_h2_load_a": ((82, -27.4, 318.2), (2, -27.4, 318.2)), "w_h4_btn": ((-129, -26, 313), (-129, 36, 313)), "w_h4_ntc": ((2, 61.5, 319), (80, 60.4, 317)),
+          "w_h7_coax": ((12, 11, 321), (48, 11, 321))}
+SLACK = {'w_p1a': 1.13, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.0, 'w_a2_ac_out': 1.1, 'w_a3_pe_out': 1.25, 'w_a3_pe_in': 1.0, 'w_h2_load_b': 1.2, 'w_h2_bplus_b': 1.02, 'w_h1_shunt': 1.0, 'w_h3_cn301': 1.15, 'w_h4_btn': 0.97, 'w_h2_bplus_a': 0.97, 'w_p2': 1.0}
 
-def obstacle_field(skip):
+KEEPOUT = [(-157.0, -147.0, 43.2, 52.8, 222.0, 330.0),            # driver to the rear +y deck-1 screw
+           (112.5, 153.0, -19.4, 42.0, 283.0, 338.0)]                   # Z-strap lift-out (service disconnect)
+def obstacle_field(skip, only=None, zones=()):
     dims = np.ceil((HI - LO) / VX).astype(int) + 1; occ = np.zeros(dims, bool); rng = np.random.default_rng(0)
     for f in sorted(glob.glob(os.path.join(STL, "*.stl"))):
         n = os.path.basename(f)[:-4]
-        if n.startswith(skip): continue
+        if n.startswith(skip) or (only and not n.startswith(only)): continue
         m = pv.read(f); b = np.array(m.bounds)
         if b[5] < LO[2] - 2: continue
         tri = m.faces.reshape(-1, 4)[:, 1:]; P = np.asarray(m.points, float); a, bb, c = P[tri[:, 0]], P[tri[:, 1]], P[tri[:, 2]]
@@ -34,6 +40,9 @@ def obstacle_field(skip):
         lo, hi = k.min(0), k.max(0) + 1; sub = np.zeros(hi - lo, bool); sub[tuple((k - lo).T)] = True
         if not n.startswith(("body_half", "lid")): sub = ndimage.binary_fill_holes(sub)
         occ[tuple(slice(l, h) for l, h in zip(lo, hi))] |= sub
+    for (a, b_, c, e, f_, g_) in zones:
+        i0, i1 = np.round((np.array([a, c, f_]) - LO) / VX).astype(int), np.round((np.array([b_, e, g_]) - LO) / VX).astype(int)
+        occ[tuple(slice(max(0, l), h_ + 1) for l, h_ in zip(i0, i1))] = True
     d = ndimage.distance_transform_edt(~occ, sampling=VX) - 0.5 - (ndimage.distance_transform_edt(occ, sampling=VX) - 0.0)
     return d.astype(np.float32)
 
@@ -51,7 +60,10 @@ def radius(p):
     a, b, c = p[:-2], p[1:-1], p[2:]; l1, l2, l3 = (np.linalg.norm(x, axis=1) for x in (b - a, c - b, c - a))
     ar = np.linalg.norm(np.cross(b - a, c - a), axis=1); return l1 * l2 * l3 / np.maximum(2 * ar, 1e-9)
 
-def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None):
+MAINS = ("w_a1_ac_in", "w_a2_ac_out", "w_a3_pe_in", "w_a3_pe_out")
+FREE = ("w_h4_led", "w_h7_coax", "w_a3_pe_in", "w_a3_pe_out", "w_h2b_chassis", "w_h6_fan")          # leads that end in the front / rear zones
+COPPER = ("bus_", "strap_main", "bs2151_", "bs5191_", "lug_", "ring_pos", "ring_neg", "shunt_", "bolt_", "nut_", "hw_", "sb175_contact", "relay_tab", "plug_j", "plug_cn1", "plug_cn3", "plug_led", "fuseholder", "ntc", "bms_")
+def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None, guide=None, F2=None, box=None):
     """Adam on the node positions; penalties ramp up. lead nodes stay on the connector axes."""
     n = len(p); k = min(max(2, int(round(lead / H)) + 1), max(1, (n - 3) // 2)); p = p.copy(); hs = np.linalg.norm(np.diff(p, axis=0), axis=1).mean()
     if ends:
@@ -68,11 +80,18 @@ def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None):
         t_ = TW * d1 + (2.0 * (L - Lm) / L)[:, None] * d1 + (60.0 * min(0.0, Lm - h0) / h0) * d1; g[1:] += t_; g[:-1] -= t_
         v, gv = F(q); o = np.maximum(0, r + CLEAR - v) * sw; g -= (45 * w * o)[:, None] * gv
         if others is not None:
-            tree, R, O = others; dn, ii = tree.query(q, k=5, distance_upper_bound=r + 6.0); ok = np.isfinite(dn); jj = np.where(ok, ii, 0)
+            tree, R, O = others; dn, ii = tree.query(q, k=5, distance_upper_bound=r + 14.0); ok = np.isfinite(dn); jj = np.where(ok, ii, 0)
             oo = np.where(ok, np.maximum(0, r + R[jj] + WCLEAR - np.where(ok, dn, 0)), 0); dv = q[:, None] - O[jj]
             g -= (sw * 1.0)[:, None] * ((40 * w * oo / np.maximum(np.where(ok, dn, 1), 1e-6))[..., None] * dv).sum(1)
         if att is not None:
             dd_, ia = att[0].query(q); m_ = (dd_ < 25) * sw; g += (0.01 * m_)[:, None] * (q - att[1][ia])
+        if guide is not None:
+            a_, b_ = (np.array(x, float) for x in guide); d_ = b_ - a_; u_ = (q - a_) @ d_ / (d_ @ d_); in_ = ((u_ > 0) & (u_ < 1)) * sw
+            g += (0.12 * in_)[:, None] * (q - (a_ + u_[:, None] * d_))
+        if F2 is not None:
+            v2, g2 = F2(q); o2 = np.maximum(0, r + 6.4 - v2) * sw; g -= (45 * w * o2)[:, None] * g2
+        if box is not None:
+            lim = np.array([box[0] - r, box[1] - r, 1e9]); ex = np.maximum(0, np.abs(q) - lim) * np.sign(q); g += 45 * w * ex * (sw > 0)[:, None]
         m1 = 0.9 * m1 + 0.1 * g; m2 = 0.99 * m2 + 0.01 * g * g
         st = lr * m1 / (np.sqrt(m2) + 1e-6); q[var] -= st[var]
     return q
@@ -84,6 +103,8 @@ def main(rounds=5):
     f = os.path.join(HERE, "out_tower17", "sdf.npy")
     d = np.load(f) if os.environ.get('SDF_CACHE') and os.path.exists(f) else obstacle_field(("w_", "antenna", "tie_"))
     np.save(f, d); F = Field(d); print(f"field {d.shape} in {time.time() - t0:.0f} s", flush=True)
+    fk = f.replace('sdf', 'sdf_k'); dk = np.load(fk) if os.environ.get('SDF_CACHE') and os.path.exists(fk) else obstacle_field(("w_", "antenna", "tie_"), zones=KEEPOUT); np.save(fk, dk); FK = Field(dk)
+    f2 = f.replace('sdf', 'sdf_cu'); d2_ = np.load(f2) if os.environ.get('SDF_CACHE') and os.path.exists(f2) else obstacle_field(('w_', 'antenna', 'tie_'), COPPER); np.save(f2, d2_); F2 = Field(d2_)
     P, L0s = {}, {}
     for n, w in W.items():
         p = resample(w["pts"]); P[n] = p
@@ -92,9 +113,9 @@ def main(rounds=5):
         mv = 0.
         for n, w in W.items():
             oth = [(P[m], W[m]["r"]) for m in W if m != n and not h.same_group(n, m)]
-            O = np.vstack([a for a, _ in oth]); R = np.concatenate([np.full(len(a), b) for a, b in oth]); tr = cKDTree(O)
+            O = np.vstack([a for a, _ in oth]); R = np.concatenate([np.full(len(P[m]), W[m]['r'] + (6.0 if (m in MAINS) != (n in MAINS) else 0.0)) for m in W if m != n and not h.same_group(n, m)]); tr = cKDTree(O)
             old = P[n]; g_ = [P[m] for grp in h.BUNDLES if n in grp for m in grp if m != n]; att = (cKDTree(np.vstack(g_)), np.vstack(g_)) if g_ else None
-            q = relax(resample(old), w["r"], w["rmin"], F, (tr, R, O), att, w.get("lead", LEADDEF), w["ends"], 700 if it < rounds - 1 else 1500, L0s[n])
+            q = relax(resample(old), w["r"], w["rmin"], F if n in MAINS or n in ("w_h2_bplus_a", "w_h4_btn") else FK, (tr, R, O), att, w.get("lead", LEADDEF), w["ends"], 700 if it < rounds - 1 else 1500, L0s[n], GUIDES.get(n), F2 if n in MAINS else None, None if n in FREE else (154.6, 78.2))
             P[n] = q; mv = max(mv, np.abs(resample(q)[: len(old)] - old[: len(resample(q))]).max() if len(q) == len(old) else 9)
         print(f"round {it}: max move {mv:.2f} mm, {time.time() - t0:.0f} s", flush=True)
     out = {}
@@ -104,6 +125,8 @@ def main(rounds=5):
         dd = np.sqrt(((q[k:-k, None] - O[None]) ** 2).sum(2)) - R[None] - w["r"] if len(q) > 2 * k else np.array([[9.]])
         L = np.linalg.norm(np.diff(q, axis=0), axis=1).sum(); rr = radius(q).min()
         i_ = int(radius(q).argmin()) + 1
+        ext = f" copper {(F2(q[k:-k])[0].min() - w['r']):.1f}" if n in MAINS and len(q) > 2 * k else ""
+        print(ext, end="")
         print(f"{n:20s} L {L:5.0f}  min bend R {rr:5.1f} ({rr / (2 * w['r']):4.1f} x OD)  clearance part {mid.min():5.2f}  wire {dd.min():5.2f}  at {np.round(q[i_]).astype(int).tolist()} node {i_}/{len(q)} cl at {np.round(q[k:-k][int(mid.argmin())]).astype(int).tolist() if len(q) > 2 * k else 0}", flush=True)
         out[n] = dict(pts=[[round(float(a), 3) for a in x] for x in q], r=w["r"], length=round(float(L), 1), rbend=round(float(rr), 1))
     json.dump(out, open(os.path.join(HERE, "harness17_paths.json"), "w"), indent=0)

@@ -38,6 +38,15 @@ LV = ("w_h", "w_ring", "w_shunt", "plug_j", "plug_shunt", "plug_cn100", "plug_cn
 def sel(p, pre):
     return [k for k in p if k.startswith(pre)]
 
+_SB = {}
+def sb_(p, k):
+    if k not in _SB:
+        _SB[k] = [q.bounding_box() for q in p[k].solids()]
+    return _SB[k]
+def bbd(a, b):
+    dx = max(b.min.X - a.max.X, a.min.X - b.max.X, 0); dy = max(b.min.Y - a.max.Y, a.min.Y - b.max.Y, 0); dz = max(b.min.Z - a.max.Z, a.min.Z - b.max.Z, 0)
+    return (dx * dx + dy * dy + dz * dz) ** 0.5
+
 def mind(p, bbs, A, B, cutoff):
     """sorted list of (distance, a, b) for pairs closer than cutoff by bounding box."""
     rows = []
@@ -47,8 +56,14 @@ def mind(p, bbs, A, B, cutoff):
         dz = max(bb.min.Z - ba.max.Z, ba.min.Z - bb.max.Z, 0)
         if (dx * dx + dy * dy + dz * dz) ** 0.5 > cutoff:
             continue
-        d = min(sa.distance_to(sb) for sa in p[a].solids() for sb in p[b].solids())
-        rows.append((d, a, b))
+        pairs = sorted(((bbd(x, y), i, j) for i, x in enumerate(sb_(p, a)) for j, y in enumerate(sb_(p, b))), key=lambda q: q[0])
+        d, SA, SB = float("inf"), p[a].solids(), p[b].solids()
+        for lb, i, j in pairs:                                   # nearest boxes first; stop when the box gap already exceeds the best distance
+            if lb > min(d, cutoff):
+                break
+            d = min(d, SA[i].distance_to(SB[j]))
+        if d < float("inf"):
+            rows.append((d, a, b))
     return sorted(rows)
 
 def main(parts=None):

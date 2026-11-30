@@ -122,6 +122,36 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 - J3 (1×4, 15.9 mm wide) sits at x −88.5: it ends 3 mm outside the claimed −y plug room (x −105…−84) to clear the BMS M3 screw at (−100, −10) ⚠️ pcb.
 - GV14 coil lead has ≈ 190 mm of slack and H1 none beyond its 60 mm; tie points are not modelled ⚠️.
 
+## 3b. Spline-routed lengths (D47, 2026-11-30): these replace the model lengths above
+Routes are now true splines (`cad/wire_router.py`: minimum bending energy, straight leads at every connector, ≥ 0.9 mm to parts, mains ≥ 6 mm to copper and LV). Order length = model + 50 mm service slack, rounded up to 10 (lid ends + 150 mm loop as well). ⚠️ The LOAD+ holder moved 14 mm toward +x and the BMS connectors moved (160 × 65 board, provisional), so re-run before Rev B. Tie every 50 mm, nibs up, first tie ≤ 25 mm from a connector.
+
+| ID | Run | Model mm | Order mm |
+|---|---|---|---|
+| P1a | charger TB V+ -> relay pin 30 | 124 | **180** |
+| P1b | relay pin 87 -> 2151 charger stud | 335 | **390** |
+| P2 | charger TB V- -> shunt node B | 142 | **200** |
+| P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 305 | **360** |
+| P4 | inverter TB1 (PP45 black) -> shunt node B | 136 | **190** |
+| H1 | shunt module PCB (solder) -> J2 | 132 | **190** |
+| H2 | B+: strap-foot ring -> 5 A ATM holder -> J3-1 (holder starts 84 mm from the ring) | 334 | **390** |
+| H2 | LOAD+: 2151 inverter-stud ring -> 2 A ATM holder -> J3-2 (holder starts 137 mm from the ring) | 237 | **290** |
+| H2 | GND: node-A ring -> J3-3 | 154 | **210** |
+| H2b | J3-4 -> chassis ring (rear -y top screw) | 112 | **170** |
+| H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 143 | **200** |
+| H3 | J6 -> relay pin 86 | 100 | **150** |
+| H3 | J6 -> relay pin 85 | 98 | **150** |
+| H5 | J6-5 -> 1 A ATM holder -> relay pin 30 (AC sense piggyback) (holder starts 46 mm from pin 30) | 126 | **180** |
+| H3 | J7 -> inverter CN301 | 100 | **150** |
+| H4 | lid button -> J8 | 227 + 150 | **430** |
+| H4 | J5 -> LED board header | 126 | **180** |
+| H4 | J9 -> box-air NTC | 126 | **180** |
+| H6 | 40 mm fan -> inverter CN100 (fan's own leads (length unread ⚠️)) | 54 | **110** |
+| H7 | ESP32 U.FL -> flex antenna | 182 | **240** |
+| A1 | charger C13 -> lid C14 inlet | 149 + 150 | **350** |
+| A2 | inverter CN500 -> lid NEMA 5-15R | 59 + 150 | **260** |
+| A3 | PE: inlet -> chassis lug | 84 + 150 | **290** |
+| A3 | PE: outlet ground (= inverter FG via A2) -> chassis lug | 74 + 150 | **280** |
+
 ## 4. Findings for the pcb lane (sent 2026-11-27)
 - ✓ **Resolved:** one connector per destination, J1–J9 (Chris approved, 2026-11-27); every branch has its own GND.
 - The G6S precharge relay is gone (two P-FETs), so the board no longer has a relay coil for precharge. **H3 still carries the charger-relay coil.**

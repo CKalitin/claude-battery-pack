@@ -62,8 +62,7 @@ def spline_tube(pts, r):
     from build123d import Spline, Circle, Vector, Plane, sweep
     p = np.array(pts); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     t0 = (Vector(*pts[1]) - Vector(*pts[0])).normalized()
-    for st in (4.0, 4.5, 3.5, 5.0, 6.0, 3.0, 7.0, 9.0):
-        for fr in (False, True):
+    for st, fr, tol in [(st, fr, tol) for tol in (0.03, 0.08) for st in (4.0, 4.5, 3.5, 5.0, 6.0, 3.0, 2.5, 7.0, 9.0) for fr in (False, True)]:
             N = max(4, int(round(s[-1] / st)) + 1)
             q = [Vector(*[float(np.interp(t_, s, p[:, i])) for i in range(3)]) for t_ in np.linspace(0, s[-1], N)]
             path = Spline(*q)
@@ -71,7 +70,7 @@ def spline_tube(pts, r):
                 so = sweep(Plane(origin=q[0], z_dir=t0) * Circle(r), path=path, is_frenet=fr)
             except Exception:
                 continue
-            if so.is_valid and abs(so.volume / (math.pi * r * r * path.length) - 1) < 0.03:
+            if so.is_valid and abs(so.volume / (math.pi * r * r * path.length) - 1) < tol:
                 return so
     print("spline_tube: fallback to short cylinders", len(pts))
     return tube([tuple(map(float, x)) for x in pts], r)
@@ -190,7 +189,7 @@ def build(solids=True):
     pin = {n: j3[0] + dx for n, dx in (("bplus", 3.6), ("load", 1.2), ("gnd", -1.2), ("chassis", -3.6))}     # J3 2x2 Mini-Fit: wires side by side at the plug
     yj = j3[1] - 4.0                                                   # wires meet the J3 plug from -y (plug spans y -34...-20)
     a = [e_bp, (154.5, -15.5, 262.0), (154.5, -15.5, 312.0), (150.0, -21.5, 321.0), (136.0, -24.0, 321.0)]
-    a2 = [(96.4, -24.0, 321.0), (62.0, -24.0, 326.0), (-48.0, -26.5, 326.0), (-60.0, -29.0, 326.0), (-64.0, -36.0, 325.0), (-65.0, -43.0, 324.0), (pin["bplus"], j3[1], j3[2])]
+    a2 = [(96.4, -24.0, 321.0), (62.0, -24.0, 326.0), (-48.0, -25.0, 326.0), (-58.0, -29.0, 324.0), (-62.5, -39.0, 321.0), (-64.0, -50.0, 319.0), (-69.0, -55.0, 320.0), (-70.5, -48.0, 323.0), (pin["bplus"], j3[1], j3[2])]
     La = wire("w_h2_bplus_a", a, rb(1, "18")); L = La + wire("w_h2_bplus_b", a2, rb(1, "18")) + 39.6
     rec("H2", "B+: strap-foot ring -> 5 A ATM holder -> J3-1", L, note=f"holder starts {La:.0f} mm from the ring")
     a = [e_load, (87.0, -44.0, 288.0), (88.0, -38.0, 296.0), (88.0, -28.0, 312.0), (82.0, -27.4, 318.0), (-6.0, -27.4, 318.0)]
