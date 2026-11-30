@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: BMS rev B (215 x 65): schematic split, placement v1 (0 overlaps) and MCU pin swap done; power copper and routing next
+Current task: BMS rev B (215 x 65): placement v1 and MCU pin swap done; baseline autoroute stopped by the system for low memory (no result, not restarted)
 Blockers: Chris: PCBWay asks you to click Agree on its export-control / content statement before files can be uploaded (tab is open on the host Chromium, form filled; or reply "agree" and I will click it). Then I upload and get the firm price
 Next step: power copper + zones, hand buses, route, silk, gates, independent review, fab; then re-quote (rev A order path on hold)
 Last result: rev B netlist matches, ERC 0 errors, crossings 115 -> 36; rev A kept as tag bms-revA
