@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: review pass 2 of iteration 2 (agent reading) + draft Blender renders; then iteration 3 on its findings. pcb routing BMS rev B.
+Current task: iteration 3 on review pass 2: real GV14 outline (turned 45°), deck-2 tie holes, SB175 retention, G10 stock, fan tap, rod nuts.
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
-Next step: act on pass-2 findings; harnesses.md lengths; SCS upload check of changed parts.
-Last result: iteration 2 passes every check (interference 0 with ties, clearance, 2.8 mm rear float, top-down assembly); SCS est. $1,715 (was $1,792).
+Next step: rebuild + checks with datasheet asserts for purchased parts, then pass 3.
+Last result: pass 2 found the modelled contactor is not the real part (flange axis, barrier): iteration 2 is NOT orderable although every script passed; docs/reviews/chris-review-pass2.md.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
