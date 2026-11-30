@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: module stop (end-plate feet) + deck-1 standoff fix, full checks re-running (~20 min).
+Current task: overnight (Chris asleep, 10 h): module mounting iteration with sims + beautiful CAD and renders (spline wires).
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
-Next step: commit, then SCS re-quote, stale docs (spec §3, cooling).
+Next step: read blog post + pack design guidelines, compare mounting concepts, build the winner, re-render.
 Last result: no Canadian seller with 8 LF105 proven in stock (docs/cells.md 4b); module stop 0 interferences.
 
 ## Teammates
