@@ -43,12 +43,13 @@ CONNS = [
      "Pin map: Chris 2026-11-30, plug's mating face, latch up (confirmed):\n"
      "latch row 5-8 = VSS NSS MOSI OC; row 1-4 = VDD, PIN8, MISO, SCK.\n"
      "Pin 2 = STM8 PC4, function unknown: left open. 5 V 30-50 mA (!)."),
-    ("POWER TAPS + CHASSIS (B+, LOAD+, node A, IMD ring lug)", "0039300040", "Connector_Generic:Conn_02x02_Top_Bottom",
-     MJ.format("04A2_2x02"),
-     ["+BATT", "LOAD_P", "GND", "CHASSIS"],
-     "Pin 1 B+: 6.5 A pk for 75 ms (GV14 pick-up + buck + relay), <= 1.8 A cont.\n"
-     "Pin 2 LOAD+: <= 1.46 A for <= 0.5 s (precharge). 18 AWG, 5 A / 2 A ATM off-board.\n"
-     "Pin 3 = pack- at node A (cell side of the shunt). Pin 4: chassis, >= 1 mm from B+/LOAD+."),
+    ("POWER TAPS (B+, LOAD+, GND node A)", "0039300060", "Connector_Generic:Conn_02x03_Top_Bottom",
+     MJ.format("06A2_2x03"),
+     [None, "+BATT", None, "LOAD_P", None, "GND"],
+     "Pin 2 B+: 6.5 A pk for 75 ms (GV14 pick-up + buck + relay), <= 1.8 A cont.\n"
+     "Pin 4 LOAD+: <= 1.46 A for <= 0.5 s (precharge). 18 AWG, 5 A / 2 A ATM off-board.\n"
+     "Pin 6 = pack- at node A. B+ and GND share this plug so the board can't be live without\n"
+     "its return. Swapped with J206 (live 1, 3, 5), every contact lands on an open cavity."),
     ("GV14 CONTACTOR COIL", "0039300020", "Connector_Generic:Conn_01x02",
      MJ.format("02A2_2x01"),
      ["+BATT", "GV14_X2"],
@@ -62,7 +63,7 @@ CONNS = [
     ("CHARGER RELAY + AC PRESENT", "0039300060", "Connector_Generic:Conn_02x03_Top_Bottom",
      MJ.format("06A2_2x03"),
      ["+BATT", None, "CHG_RLY_X", None, "AC_SENSE", None],
-     "2x3 so the J203 2x2 power harness can't mate here (and back): main-battery 2026-11-29.\n"
+     "Pins 2, 4, 6 open: a J203 power plug here lands on open cavities.\n"
      "Pin 1 coil 86 = B+, pin 3 coil 85 (0.16-0.20 A, kicks to ~150 V: spare pin 2 between).\n"
      "Pin 5 AC_SENSE: relay pin 30 side (fused 1 A in the harness), uA. Pins 2, 4, 6 unused."),
     ("INVERTER REMOTE (NTS-400P CN301)", "0039300020", "Connector_Generic:Conn_01x02",
@@ -77,6 +78,10 @@ CONNS = [
      MJ.format("02A2_2x01"),
      ["BOX_NTC", "GND"],
      "10 k 3435 K bead on AWG30 leads."),
+    ("IMD CHASSIS (rear-plate ring lug)", "0039300020", "Connector_Generic:Conn_01x02",
+     MJ.format("02A2_2x01"),
+     ["CHASSIS", None],
+     "Chassis reference for the IMD only; >= 1 mm from B+/LOAD+. Pin 2 unused."),
 ]
 
 
@@ -133,10 +138,10 @@ def draw(sh, s):
                 s.stub(r, "MP", length=2.54, power="GND")
             ys = [s.pin(r, i)[1] for i in range(1, len(pins) + 1)]
             s.note(note, ox - 17.78, max(ys) + (17.78 if title.startswith("SENSE FLEX") else 10.16), 1.0)
-    with s.block("MOUNTING: 4 x M3, 5 mm from the edges, on 3 mm standoffs (G10 bridge)"):
+    with s.block("MOUNTING: 4 x M3 on 45 mm posts (the board is the bridge over the inverter)"):
         for i, h in enumerate(sh.holes):
             place(sh, s, h, 1524 + 15.24 * i, 50.8)
-        s.note("Unplated, no net: the board floats on the G10 bridge; chassis is reached\n"
-               "only through J3 pin 4 (IMD).", 1518.92, 60.96, 1.0)
+        s.note("Unplated, no net: posts stand on G10 deck 2; chassis is reached\n"
+               "only through J210 pin 1 (IMD).", 1518.92, 60.96, 1.0)
     s.arrange(relieve=False)
     s._relieved = True   # keep the label column aligned (relief staggers it)
