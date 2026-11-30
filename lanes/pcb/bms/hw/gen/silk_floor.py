@@ -36,11 +36,12 @@ def text(s, x, y, h=.8, box=False, ang=0, force=False):
     r = (100 + x - hw, 100 + y - hh, 100 + x + hw, 100 + y + hh)
     if not force and not free(r): return None
     b.Add(t); obst.append(r); return t
-CONN = {"J201": ("CELLS", 5.0, 12.6), "J202": ("SHUNT", 4.5, 34.6), "J203": ("PACK", 25.0, 51.2), "J204": ("GV14 COIL", 149, 15.6), "J205": ("LED BOARD", 149, 38.4),
-        "J206": ("CHG RELAY", 42, 22.95), "J207": ("INVERTER", 60, 23.6), "J208": ("BUTTON", 71, 23.4), "J209": ("BOX NTC", 82, 23.6), "J601": ("USB", 102.2, 2.4)}
-PINS = [("B+", 38.0, 48.4), ("GND", 38.0, 45.05), ("LD+", 27.6, 48.4), ("CHS", 27.6, 45.05)]
+CONN = {"J201": ("CELLS", 5.0, 12.6), "J208": ("BUTTON", 5.5, 33.9), "J210": ("CHASSIS", 13.0, 41.6), "J202": ("SHUNT", 22.5, 43.9), "J205": ("LED BOARD", 111.8, 57), "J204": ("GV14 COIL", 183.5, 44.2),
+        "J203": ("PACK", 205.35, 41.8), "J206": ("CHG RELAY", 42, 22.95), "J207": ("INVERTER", 60, 23.6), "J209": ("BOX NTC", 175, 23.6), "J601": ("USB", 118.2, 2.4)}
+PINS = [("B+", 205.36, 53.4), ("LD+", 209.56, 42.3), ("GND", 201.15, 42.3)]
 for r, v in CONN.items():
-    if text(v[0], v[1], v[2], 1.1, True, v[3] if len(v) > 3 else 0) is None: print("label blocked", r)
+    near = sorted(((dx * .4, dy * .4) for dx in range(-15, 16) for dy in range(-15, 16)), key=lambda d: d[0] ** 2 + d[1] ** 2)
+    if not any(text(v[0], v[1] + dx, v[2] + dy, 1.1, True, v[3] if len(v) > 3 else 0) for dx, dy in near): print("label blocked", r)
 for v in PINS:
     if text(*v, .8, True) is None: print("pin label blocked", v)
 for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
@@ -49,7 +50,7 @@ for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
         if not any(text(s, x + dx, y + dy, .8, True) for dx, dy in (((1.25 + len(s) * .37 + .15, 0),) if f.GetReference().startswith("TP5") else ()) + ((0, 1.85), (0, -1.85), (1 + w, 0), (-1 - w, 0))): print("TP label blocked", s)
 for s, x, y in getattr(__import__("floor"), "CAPTIONS", []):
     if text(s, x, y, 1.0) is None: print("caption blocked", s)
-text("Claude battery pack", 140, 55.6, 1.6, force=True); text("BMS  rev A  2026-11", 140, 58.3, 1.2, force=True)
+text("Claude battery pack", 80, 59.0, 1.6, force=True); text("BMS  rev B  2026-11", 80, 61.7, 1.2, force=True)
 n = [0, 0]
 def key(f): m = re.match(r"[A-Z]+", f.GetReference())[0]; return ({"J": 0, "K": 0, "U": 1, "Q": 2, "D": 3, "L": 3}.get(m, 4), f.GetReference())
 for f in sorted(b.GetFootprints(), key=key):
@@ -63,6 +64,8 @@ for f in sorted(b.GetFootprints(), key=key):
     cand = [(cx, K[1] - g, 0), (cx, K[3] + g, 0), (K[2] + w + .2, cy, 0), (K[0] - w - .2, cy, 0)]
     if K[3] - K[1] > K[2] - K[0] + .5: cand += [(K[0] - g, cy, 90), (K[2] + g, cy, 90)]
     if r[0] in "JKU": cand += [(cx, cy, 0)]
+    ring = [(x, y, 0) for d in range(1, 9) for x, y in [(cx + s * k * .2, yy) for k in range(0, 12) for s in (1, -1) for yy in (K[1] - g - .2 * d, K[3] + g + .2 * d)] + [(xx, cy + s * k * .2) for k in range(0, 12) for s in (1, -1) for xx in (K[2] + w + .2 * d, K[0] - w - .2 * d)]]
+    cand += sorted(ring, key=lambda c: max(K[0] - c[0] - w, c[0] - w - K[2], K[1] - c[1] - .4, c[1] - .4 - K[3], 0)) + [(K[0] - g, cy, 90), (K[2] + g, cy, 90)]     # then the nearest free spot
     for x, y, a in cand:
         t.SetTextAngleDegrees(a); t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y))); q = (x - (w if not a else .45), y - (.45 if not a else w), x + (w if not a else .45), y + (.45 if not a else w))
         if free(q): obst.append(q); n[0] += 1; break

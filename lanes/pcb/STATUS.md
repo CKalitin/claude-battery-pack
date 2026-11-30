@@ -1,7 +1,7 @@
 # pcb status
 
-Current task: BMS rev B (215 x 65): power copper, In2 GND/+BATT split and main buses laid by hand (DRC-checked on a copy)
-Blockers: Chris: PCBWay asks you to click Agree on its export-control / content statement before files can be uploaded (tab is open on the host Chromium, form filled; or reply "agree" and I will click it). Then I upload and get the firm price
+Current task: BMS rev B: hand copper, In2 split, buses and silk rule done; routing of the remaining nets waits on the autoroute OK
+Blockers: Chris: OK to restart the BMS rev B autoroute? (the system stopped it for low memory and said not to restart unasked; ops has it on your morning list). PCBWay Agree can wait for rev B
 Next step: route the remaining nets (Freerouting restart waits for Chris: a low-memory stop is not mine to override), then silk, gates, review, fab, re-quote; rev A on hold
 Last result: rev B baseline autoroute did finish before the stop (6 unrouted, 26 clearance violations, no hand copper yet); rev A = tag bms-revA
 
