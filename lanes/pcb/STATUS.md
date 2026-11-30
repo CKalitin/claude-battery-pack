@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: 0603 minimum conversion: power nets mostly rerouted, signals rerouting
+Current task: Chris 2026-11-30: overnight run at an extremely clean placement and routing (HVC as style reference), 0603 minimum; dimensions being agreed with main-battery
 Blockers: none (PCBWay: ops says Chris signed in; check when the new fab files are ready)
-Next step: reroute (running), in-pad vias, decoupling, silk, checks, review, fab, quote
+Next step: study HVC, agree outline, block plan, aligned placement, route, checks, review, PCBWay quote
 Last result: ESD diodes now TSD12C (button) and TSD05C (LED); MCU bootstrap parts moved for room; signal router running
 
 ## Notes
