@@ -729,7 +729,9 @@ def tap_screws():
     return Compound(out)
 
 FLEX_Y = -17.0
-FLEX_TAIL_X = (-125.5, -118.5)
+FLEX_W, FLEX_T, FLEX_R = 8.0, 0.3, 4.0                          # tail width, envelope thickness, bend radius (rule >= 3)
+FLEX_X = -158.5                                                  # tail rises outside the rear edge of both decks (x -156), 7 mm off the rear plate: no slot in any G10 (Chris 2026-11-30)
+FLEX_YV = 36.0                                                   # +y of the fan (y 27.8)
 BMS = (-105.0, 108.4, -20.0, 45.0)                                # rev B 213.4 x 65: +x edge 0.7 inside the 5191 fuse lift-out (x 109.1); rev A was 160 x 65 on a bridge
 J1_Y = 24.5
 
@@ -744,12 +746,21 @@ def sense_flex():
         f += box(x - 3, x + 3, y - 3, y + 3, Z_COP + 1.3, z + 0.3) - cyl_z(x, y, Z_COP - 1, z + 1, 1.7)
     for (x, y) in tap_pts():
         f -= cyl_z(x, y, Z_COP + 1.3, z + 1, 2.8)                # screw head seat
-    x0, x1 = FLEX_TAIL_X
-    zt = Z_BMST + 1.0                                            # between the fan-nut driver (top 318.0) and the J2 plug (bottom 318.6 ⚠️ envelope)
-    f += box(x0, x1, -18.65, -17.0, z, z + 0.3)                  # jog to the tail plane
-    f += box(x0, x1, -18.65, -18.35, z, zt + 0.3)                # vertical, 0.35 mm beside the charger's -y face
-    f += box(x0, x1, -18.65, J1_Y + 4, zt, zt + 0.3)             # over the top, in the BMS -x plug room
-    f += box(x0, BMS[0] + 1.0, J1_Y - 4, J1_Y + 4, zt, zt + 0.3)
+    # tail: two out-of-plane bends only (both about y, R 4); every sideways move is cut in the flat outline, so nothing twists or creases at a corner
+    h, zt, yb = FLEX_W / 2, Z_BMST + 1.0, -14.6
+    f += box(cell_x[0] - 8, cell_x[0] - 6, FLEX_Y - 4, yb + h, z, z + FLEX_T) + box(FLEX_X + FLEX_R, cell_x[0] - 6, yb - h, yb + h, z, z + FLEX_T)
+    def arc_solid(cx, cz, a0, a1, y0, y1):
+        n = 10
+        pts = [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cz + r * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for r, rng in ((FLEX_R, range(n + 1)), (FLEX_R + FLEX_T, range(n, -1, -1))) for k in rng]
+        return extrude(Plane(origin=(0, y0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * make_face(Polyline(*pts, close=True)), -(y1 - y0))
+    f += arc_solid(FLEX_X + FLEX_R, z + FLEX_T + FLEX_R, 270, 180, yb - h, yb + h)            # bend 1: rearward -> up (centre above the strip)
+    xv = FLEX_X
+    zv0, zv1 = z + FLEX_T + FLEX_R, zt - FLEX_R
+    v = [(yb - h, zv0), (yb + h, zv0), (yb + h, 224.0), (FLEX_YV + h, 266.0), (FLEX_YV + h, zv1), (FLEX_YV - h, zv1), (FLEX_YV - h, 270.0), (yb - h, 227.0)]
+    f += extrude(Plane(origin=(xv, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * make_face(Polyline(*v, close=True)), FLEX_T, dir=(-1, 0, 0))
+    f += arc_solid(FLEX_X + FLEX_R, zt - FLEX_R, 180, 90, FLEX_YV - h, FLEX_YV + h)            # bend 2: up -> forward over the fan's +y side
+    H = [(FLEX_X + FLEX_R, FLEX_YV - h), (FLEX_X + FLEX_R, FLEX_YV + h), (-140.0, FLEX_YV + h), (-126.0, J1_Y + h), (-114.0, J1_Y + h), (-112.0, J1_Y + 3.25), (BMS[0] + 1.0, J1_Y + 3.25), (BMS[0] + 1.0, J1_Y - 3.25), (-112.0, J1_Y - 3.25), (-114.0, J1_Y - h), (-126.0, J1_Y - h), (-142.0, FLEX_YV - h)]
+    f += Pos(0, 0, zt) * extrude(Polygon(*H, align=None), FLEX_T, dir=(0, 0, 1))
     return f
 
 # ======================= decks =======================
@@ -774,7 +785,6 @@ def deck1():
     t = box(-FX, FX, -D1Y, D1Y, Z_DECK1, Z_D1)
     for (x0, x1, y0, y1) in (NEG_CUT, POS_CUT):
         t -= box(x0, x1, y0, y1, Z_DECK1 - 1, Z_D1 + 1)
-    t -= box(FLEX_TAIL_X[0] - 1, FLEX_TAIL_X[1] + 1, -20.5, -17.0, Z_DECK1 - 1, Z_D1 + 1)   # flex tail slot
     for x in ep_x:
         for y in so_ys(x):
             t -= slot_z(x - (10.0 if x < 0 else 0.0), x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
@@ -799,7 +809,6 @@ def deck2_outline():
 def deck2():
     face = Polygon(*deck2_outline(), align=None)
     t = Pos(0, 0, Z_DECK2) * extrude(face, G125)
-    t -= box(FLEX_TAIL_X[0] - 1, FLEX_TAIL_X[1] + 1, -19.8, -17.0, Z_DECK2 - 1, Z_D2 + 1)
     for (x, y) in D2_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 2.2)
     for (x, y) in tie_holes():

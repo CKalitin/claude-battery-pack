@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: draft renders sent to Chris; run 6 checks queued; fresh mechanics reviewer (pass 5) on iteration 4; pcb on local re-route.
+Current task: Chris: flex + plug-in ergonomics. New flex path outside the deck edges (no G10 slots, 2 bends), every tight lead re-slacked, plug audit; run queued. pcb local re-route continues.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
 Next step: run 4 results → renders → independent mechanics review; layout review (running) → pcb edits → fab re-check. Fallback: remaining fuse holders, tight wires.
-Last result: run 5 passes; ten draft renders done 20:25 UTC; run 6 (tie height, AC-sense tie) queued.
+Last result: plug audit: all board plugs 89–100% visible; inverter plugs sit under the board (bench-plugged); J3/J4 2.9 mm apart. 18 of 26 leads bend under 3 × OD (before this batch).
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
