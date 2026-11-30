@@ -58,18 +58,24 @@ def pack_straps():
     neg -= cyl_z(*NODE_A, Z_P0 - 1, Z_P1 + 1, 4.3)
     return pos, neg
 
+# Anderson SB175 sheet p. 59 bus bar layout (180BBS): D-hole Ø9.53, flat 3.43 from centre (= 8.20 overall on the PP180 sheet), pitch 26.8; E 88.9, F 10.2, stud B 25.4, knurl F 4.6, body C 12.7
+SB_D, SB_FLAT, SB_E, SB_F = 9.53, 3.43, 88.9, 10.2
+def dhole(x, y, z0, z1):
+    """D-hole (flat toward +y on both, as Anderson draws them) ⚠️ flat side and drawing B02043S1 to confirm on a real part before cutting."""
+    return cyl_z(x, y, z0, z1, SB_D / 2) & box(x - 6, x + 6, y - 6, y + SB_FLAT, z0 - 1, z1 + 1)
+
 def bay_copper():
     p = {}
-    nr = box(-92.0, -70.0, -73.0, -45.0, Z_P0, Z_P1) + box(-92.0, -39.0, -58.0, -39.0, Z_P0, Z_P1)       # 19 mm: 2.9 A/mm2 at 175 A
-    for (x, y), r in ((NODE_B, 4.3), (SBN, 4.15)):
-        nr -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
+    nr = box(-92.0, -70.0, -73.0, -45.0, Z_P0, Z_P1) + box(-92.0, -38.4, -58.0, -39.0, Z_P0, Z_P1)       # 19 mm: 2.9 A/mm2 at 175 A
+    nr -= cyl_z(*NODE_B, Z_P0 - 1, Z_P1 + 1, 4.3) + dhole(*SBN, Z_P0 - 1, Z_P1 + 1)
     p["bus_mod_neg"] = nr
     u = lambda c: CT[0] + CT[1] + c * math.sqrt(2)                 # x + y on the line at distance c from the barrier centre line
     k = u(-5.0)                                                     # rail ends 5 mm short of the contactor barrier's centre line
     pts = [(-26.5, -57.0), (100.0, -57.0), (108.0, -66.5), (124.5, -66.5), (124.5, k - 124.5), (k + 37.0, -37.0), (-26.5, -37.0)]
     pr = Pos(0, 0, Z_P0) * extrude(Polygon(*pts, align=None), CU) + box(-4.0, 26.0, -57.0, -29.0, Z_P0, Z_P1)      # widened at the 2151 M10 hole
-    for (x, y), r in ((SBP, 4.15), ((X2151, Y2151), 5.25), (T2, 4.3)):
+    for (x, y), r in (((X2151, Y2151), 5.25), (T2, 4.3)):
         pr -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
+    pr -= dhole(*SBP, Z_P0 - 1, Z_P1 + 1)
     p["bus_mod_pos"] = pr
     k = u(5.0)
     ib = Pos(0, 0, Z_P0) * extrude(Polygon((133.3, 6.0), (133.3, -25.0), (126.0, -30.0), (126.0, k - 126.0), (k + 46.0, -46.0), (152.0, -46.0), (152.0, 6.0), align=None), CU)
@@ -87,9 +93,10 @@ def bay_plate():
     pl = box(-150.0, 152.0, -t.FY, -20.0, Z_PL, Z_P0) + box(136.0, 152.0, -20.0, 7.0, Z_PL, Z_P0)
     pl -= box(-151.0, -111.0, -73.0, -46.0, Z_PL - 1, Z_P0 + 1)                      # pack- riser / flange / node A head
     pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.3)                               # passage for the deck-2 post
-    holes = [(SBN, 4.15), (SBP, 4.15), (T1, 4.3), (T2, 4.3)]
+    holes = [(T1, 4.3), (T2, 4.3)]
+    pl -= dhole(*SBN, Z_PL - 1, Z_P0 + 1) + dhole(*SBP, Z_PL - 1, Z_P0 + 1)
     for (x, y), sz in ((NODE_B, "M8"), ((X2151, Y2151), "M10"), (FOOT, "M6")):
-        pl -= hexr(x, y, Z_PL - 1, Z_P0 + 1, HEX[sz][1] + 0.3, POCKET_ROT[sz])
+        pl -= hexr(x, y, Z_PL - 1, Z_P0 + 1, HEX[sz][1] + 0.5, POCKET_ROT[sz])
     for (x, y), r in holes:
         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, r)
     for (x, y) in BAY_SO:
@@ -106,7 +113,7 @@ def standoffs():
 # hex heads (ISO 4017: AF, head height) sit in hex pockets cut in the bay plate, bearing on the copper: held against rotation, no G10 in the clamp.
 # serrated-flange bolts (DIN 6921: flange dia, AF, height) under the two pack-strap flanges, where no plate is below.  nominal sizes from the standards (est.) ⚠️
 HEX = {"M6": (3.0, 10.0, 4.0), "M8": (4.0, 13.0, 5.3), "M10": (4.985, 16.0, 6.4)}           # thread r, AF, head height
-FLG = {"M8": (4.0, 17.9, 13.0, 8.1), "M10": (4.985, 21.8, 15.0, 9.2)}                       # thread r, flange dia, AF, total head height
+FLG = {"M8": (4.0, 17.9, 13.0, 9.4), "M10": (4.985, 21.8, 15.0, 11.4)}                       # thread r, flange dia, AF, total head height
 CLR = {"M6": 3.3, "M8": 4.3, "M10": 5.25}                                                    # clearance-hole radius in copper
 def hexr(x, y, z0, z1, af, rot=0):
     return Pos(x, y, z0) * extrude(RegularPolygon(af / math.sqrt(3), 6, rotation=rot), z1 - z0)
@@ -131,14 +138,14 @@ def shunt():
 def sb175():
     p = {}
     cx, cy = SB_C
-    zb, zt = Z_P1 + 10.2, Z_P1 + 89.8
+    zb, zt = Z_P1 + SB_F, Z_P1 + SB_E
     h = box(cx - 27.8, cx + 27.8, cy - 12.7, cy + 12.7, zb, zt)
     for s in (-1, 1):
         h -= box(cx + s * 13.4 - 10.0, cx + s * 13.4 + 10.0, cy - 9.0, cy + 9.0, zt - 20.0, zt + 1)
     p["sb175_housing"] = h
     for n, (x, y) in (("neg", SBN), ("pos", SBP)):
         p[f"sb175_contact_{n}"] = box(x - 6.35, x + 6.35, y - 6.35, y + 6.35, Z_P1, zb)
-        p[f"hw_sb_stud_{n}"] = cyl_z(x, y, Z_P1 - 4.57, Z_P1, 4.05) + cyl_z(x, y, Z_P1 - 25.4, Z_P1, 3.175)      # 180BBS: knurled neck Ø8.1 (scaled, ⚠️) x 4.57 and 25.4 stud (Anderson SB175 sheet)
+        p[f"hw_sb_stud_{n}"] = (cyl_z(x, y, Z_P1 - 4.57, Z_P1, SB_D / 2 - 0.05) & box(x - 6, x + 6, y - 6, y + SB_FLAT - 0.05, Z_P1 - 5, Z_P1 + 1)) + cyl_z(x, y, Z_P1 - 25.4, Z_P1, 3.175)      # 180BBS: knurl Ø9.53 D-shape x 4.57 and 25.4 stud (Anderson SB175 sheet)
         p[f"hw_sb_nut_{n}"] = (cyl_z(x, y, Z_PL - 1.6, Z_PL, 7.95) + cyl_z(x, y, Z_PL - 7.6, Z_PL - 1.6, 6.4)) - cyl_z(x, y, Z_PL - 30, Z_PL + 1, 3.175)      # ¼ in SAE washer Ø15.9 (Ø18 left only 8.8 between + and -) + lock nut
     return p
 
