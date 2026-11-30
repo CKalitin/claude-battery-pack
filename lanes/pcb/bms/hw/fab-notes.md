@@ -36,5 +36,15 @@ Board `bms.kicad_pcb` md5 7a54acfe62cb41c3bfd69da63af60370, fab files from it (2
 - Known, accepted: REG1 0.586 mm from +BATT, DDSG 0.326 mm from REG2 at U401, C1203 without its own via, J601 0.55 mm inside the edge, PRE_PUMP and LED_DATA adjacent.
 - Antenna: U.FL at pack (19.6, 11.3): buy a pigtail ≥ 250 mm.
 
-## Quotes
-Rev A quotes (2026-11-30): NextPCB 787.70 USD + shipping, PCBWay 283.62 + parts. Rev B preliminary (unrouted copy, 174 parts, other board options unknown): NextPCB 692.34 + shipping. **Firm rev B quotes: pending.**
+## Quotes (5 assembled, USD, before shipping, duty and tax; no order placed, nothing in a cart)
+| | Rev A (2026-11-30) | Rev B, NextPCB firm (2026-11-30, files of md5 7a54acfe) |
+|---|---|---|
+| Boards | 202.66 | 124.04 |
+| Parts | 322.94 (77/77) | 309.64 (66/66 matched) |
+| Assembly | 462.10 | 444.51 (setup 50, material 20, assembly 258.28, operation 116.23) |
+| Subtotal | 987.70 | 878.19 |
+| After the 200 promo | **787.70** | **678.19** |
+| Time | 19-29 working days | 19-29 working days |
+
+Options: TG150, 1.6 mm, plain black, white silk, 1 oz outer, 0.5 oz inner, ENIG 1 u", 0.2 mm drill, tented, 4/4 mil (the form set this from the file's 0.125 mm land-pattern gap inside U301), cross-outs accepted. Rev A's options were not recorded, so part of the difference is options. Longest leads: K1101 12-20 working days, others up to 7-18. Sponsorship: not on the form; nothing was sent to Zep.
+PCBWay rev B: **pending** (rev A calculator was 283.62 + parts).
