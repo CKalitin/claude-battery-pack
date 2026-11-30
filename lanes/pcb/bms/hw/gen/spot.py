@@ -4,7 +4,7 @@ Spots: rings round the pad, straight stub on the pad layer, straight jumper on t
 ended on the old via. Hard obstacles: pads, locked copper, non-Default nets, holes, keepouts, edge. Soft:
 unlocked Default signal tracks/vias, which are deleted (finish.py re-routes them). Rank: ripped nets, then
 ripped items, then distance. Exit 4: no K-th spot."""
-import math, sys, os
+import math, sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pcbnew, viapad, route as R, fanout as F
 MM = pcbnew.FromMM
@@ -26,7 +26,7 @@ w, cc, vd0, vh0 = F.cls(pad.GetNetClassName())
 ES = 0.03
 
 def soft(it):
-    return it.GetClass() != "PAD" and not it.IsLocked() and it.GetNetClassName() == "Default" and it.GetNetname() != "GND"
+    return it.GetClass() != "PAD" and not it.IsLocked() and it.GetNetClassName() == "Default" and it.GetNetname() != "GND" and not re.search(r"USB|CELL\d|VC\d|SRP|SRN|/SW|BOOT|\bFB\b", it.GetNetname())
 
 def hits(pt, vd, vh):
     out = {}

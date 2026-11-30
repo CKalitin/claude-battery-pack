@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Clear in-pad vias one at a time, transactionally: python3 padclear.py   (honours BMS_PCB / BMS_WORK)
 
-For each in-pad via, spot.py tries up to 6 spots (least rip-up first); finish.py re-routes what was ripped.
+For each in-pad via, spot.py tries up to 6 spots (least rip-up first); nego.py re-routes what was ripped.
 Accept only if DRC errors = 0, unconnected = 0, connection_width warnings do not grow, in-pad count drops.
 Each step is its own process (pcbnew Remove + LoadBoard segfaults).
 """
@@ -45,13 +45,19 @@ def drc():
             sum(v["type"] == "connection_width" for v in d["violations"]))
 
 
-def finish():
-    env = dict(os.environ); env.pop("FINISH_ROUND", None)
-    try:
-        subprocess.run([sys.executable, os.path.join(HERE, "finish.py")], capture_output=True, env=env, timeout=150)
-        return True
-    except subprocess.TimeoutExpired:
-        return False
+def reroute():
+    """nego.py (negotiated rip-up): dear crossings first, then cheaper ones."""
+    snap = PCB + ".snap"
+    shutil.copy(PCB, snap)
+    for sc, mr in (("150", "25"), ("50", "45")):
+        shutil.copy(snap, PCB)
+        env = dict(os.environ, NEGO_SOFTC=sc, NEGO_MAXRIP=mr)
+        try:
+            if subprocess.run([sys.executable, os.path.join(HERE, "nego.py")], capture_output=True, env=env, timeout=240).returncode == 0:
+                return True
+        except subprocess.TimeoutExpired:
+            pass
+    return False
 
 
 def main():
@@ -75,8 +81,9 @@ def main():
                 ok = True
                 e, u, w = drc()
                 if u:
-                    ok = finish()
-                    e, u, w = drc()
+                    ok = reroute()
+                    if ok:
+                        e, u, w = drc()
                 now = inpad()
                 good = ok and e == 0 and u == 0 and w <= w0 and len(now) < len(best)
                 print(f"  {ref}.{num} {net} {info}: in pads {len(now)}, drc {e}/{u}/{w} -> {'KEEP' if good else 'revert'}", flush=True)

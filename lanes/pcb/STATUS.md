@@ -2,7 +2,7 @@
 
 Current task: clearing the 18 vias left in SMD pads, one at a time with accept/revert (gen/padclear.py)
 Blockers: none
-Next step: padclear.py is running on a copy (18 in-pad vias, spot by spot, accept only DRC 0 + 0 open); then adopt, regenerate fab, fresh review (ordering NOT done)
+Next step: padclear.py with the new negotiated rip-up router (nego.py) is running on a copy (18 in-pad vias); then adopt, regenerate fab, fresh review (ordering NOT done)
 Last result: J202 = Chris's harness map (B19, mating face confirmed), bms.kicad_pcb re-routed incrementally: DRC 0 errors, 0 open, parity 0, 1 accepted warning, in-pad vias 21 -> 18; fab/ regenerated. Not yet re-reviewed
 
 ## Notes
