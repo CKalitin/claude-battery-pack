@@ -40,4 +40,6 @@ for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
         caps = {("pad", g.GetReference(), q.GetNumber()) for g in b.GetFootprints() if g.GetReference().startswith("C") for q in g.Pads() if q.GetNetname() == n}
         r = dist(n, ("pad", f.GetReference(), p.GetNumber()), caps)
         print(f"{f.GetReference()}.{p.GetNumber()} {n[-12:]}: {r}" + ("  <-- far" if not r or r[0] > 5 else ""))
+for net, pin, cap in (("/4. CELL MONITOR/TS1", "21", "C412"), ("/4. CELL MONITOR/TS3", "23", "C413"), ("/4. CELL MONITOR/DFETOFF", "30", "C414")):
+    print("U401." + pin, dist(net, ("pad", "U401", pin), {("pad", cap, "1")}))
 print("U501.2 -> C502", dist("+3V3", ("pad", "U501", "2"), {("pad", "C502", "1")}))

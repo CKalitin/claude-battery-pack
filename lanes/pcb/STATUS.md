@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: clean BMS layout, review fixes in, recheck by pcb-review-clean-layout
+Current task: BMS clean layout passed review (ORDER); delta check of two minor fixes, then PCBWay firm quote
 Blockers: none
-Next step: fix review findings, then upload to PCBWay for the firm price (stop before payment)
-Last result: all review-4 findings fixed: DRC 0/0/0, 0 in-pad vias, 368 vias, 4.06 m track; fab regenerated
+Next step: upload Gerbers, BOM, CPL to PCBWay for the firm price (stop before payment)
+Last result: e0805c0 reviewed ORDER 0/0; both minors fixed since: DRC 0/0/0, 0 in-pad vias
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

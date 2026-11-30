@@ -46,7 +46,7 @@ Reproduce the board: `gen/pcb_floor.py` (placement from `floor.py`) → `route.p
 ## Current-carrying copper (checked in the phase 4 layout review)
 - **GV14 coil:** J203 +BATT → In2 plane → J204 → GV14_X2 → Q801 → GV14_MID → Q802 → GND. COIL class 2.0 mm where it fits, with 4 GND vias at Q802's source. Q801's source faces Q802's drain, so GV14_MID is a short link on F.Cu.
 - **+5V LED rail:** L301 to C305/C306 is a 2 mm locked track inside one solid F.Cu pour (review M1); then two 0.8/0.4 mm vias, a 1.0 mm B.Cu trunk and two more vias to C1202. About 45 mΩ, 90 mV at 2 A (review FEM of the same trunk, 60 °C). Branches to logic loads 0.25–0.8 mm.
-- **VBUS:** J601 → U302, 0.4 mm (0.27–0.3 mm at the pins): ≈ 97 mΩ, 48 mV at 0.5 A before the last re-route (review FEM). The LDO keeps ≥ 0.6 V of headroom from a 4.4 V VBUS.
+- **VBUS:** J601 → U302, 0.4 mm (0.27–0.3 mm at the pins): ≈ 86 mΩ, 43 mV at 0.5 A (review FEM). The LDO keeps ≥ 0.6 V of headroom from a 4.4 V VBUS.
 - **Buck (U301) PGND:** joined by solid copper to C301 and C302/C303, with GND vias at the bar end, at C301–C303 and at C305/C306 (TI SNAS875E §8.4.1.1).
 
 ## Before ordering (open items)
