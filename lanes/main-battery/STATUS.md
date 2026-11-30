@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: iteration 3: BMS interface lock + electrical simplification with pcb (202→169 parts) before routing; final checks + renders queued (heavy-run).
-Blockers: none (Chris: optional — keep 2 extra flex NTCs? J209 cut provisional, keep H5 AC sense as pcb says). Docan: confirm LF105 (quote says 314Ah). Zep (NextPCB): sponsorship reply.
+Blockers: none. Waiting: Docan (confirm LF105, quote says 314Ah), Zep (NextPCB sponsorship reply).
 Next step: pcb updates schematic → independent electrical + CAD review (pass 3) → harness update. Fallback while waiting: docs and render review.
 Last result: SCS live total $1,828 (G10 .125 back in stock, decks + rear plate live); iteration 3 final interference 0, clearance and assembly re-run pending.
 
