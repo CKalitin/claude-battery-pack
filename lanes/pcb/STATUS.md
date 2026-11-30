@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: BMS rev B (215 x 65, board is its own bridge; spec/requests/main-battery-bms-revB.md); sent main-battery its conflicts, starting with the schematic split of J203
+Current task: BMS rev B (215 x 65, board is its own bridge): waiting on main-battery for tail clearance, mid support, J203/J205 spots and connector pin counts (2x1 split would mis-mate)
 Blockers: Chris: PCBWay asks you to click Agree on its export-control / content statement before files can be uploaded (tab is open on the host Chromium, form filled; or reply "agree" and I will click it). Then I upload and get the firm price
-Next step: J203 split in schematic, then re-place when main-battery settles tail-to-inverter clearance, mid support and J203/J204/J205 spots; rev A order path on hold
+Next step: J203 split in schematic, re-place, MCU pin re-swap, route, silk, review; rev A order path on hold
 Last result: rev A tagged bms-revA (board bdf9dcf0, reviewed ORDER, not ordered); NextPCB rev A quote 787.70 USD + shipping
 
 ## Notes
