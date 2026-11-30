@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: overnight: studio stills (6 of 10 done), then turntable + explode videos; CAD and docs are committed.
+Current task: overnight: last stills, then explode + turntable videos rendering (~2.5 h); CAD, checks and docs are done and pushed.
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
 Next step: publish renders, morning summary for Chris.
 Last result: cassette module mount (D47), 0 interferences, SCS $1,792 (live quotes), spline harness, FE + shock sims in docs/module-mounting.md.
