@@ -1,6 +1,6 @@
 # Sense flex: electrical design, draft 1 (2026-11-30)
 
-**Not locked.** Waits for main-battery's answers (end). Sources: cad/tower17.py (geometry), docs/v14-design-notes.md §1, Hirose FH12 catalog, hw/ (BMS rev B md5 7a54acfe). ✓ = checked by me, ⚠️ = assumption.
+**Interfaces locked with main-battery (section 5).** Sources: cad/tower17.py (geometry), docs/v14-design-notes.md §1, Hirose FH12 catalog, hw/ (BMS rev B md5 7a54acfe). ✓ = checked by me, ⚠️ = assumption.
 
 ## 1. What it must do
 | # | Requirement | From |
@@ -13,7 +13,7 @@
 | R6 | One piece, no harness, plugs in by hand (Chris, 2026-11-30) | owner-requirements |
 
 ## 2. Geometry read from CAD ✓ (tower17.py)
-Pitch 36.954 mm; taps (pack x, y): T1 (−110.9, −26.0), T2 (−73.9, +26.0), T3 (0, −26.0), T4 (+73.9, +26.0), T5 (+110.9, −26.0). Node names from the −x (pack−) end: T1 = CELL0 ... T5 = CELL4 ⚠️ (main-battery to confirm). Spine at y −17. Screw M3 into the 3.175 mm busbar. Trace length to J201 (tail 216 + spine + tab): about 260 mm (T1) to 490 mm (T5).
+Pitch 36.954 mm; taps (pack x, y): T1 (−110.9, −26.0), T2 (−73.9, +26.0), T3 (0, −26.0), T4 (+73.9, +26.0), T5 (+110.9, −26.0). Node names from the −x (pack−) end: T1 = CELL0 ... T5 = CELL4 ✓. Spine at y +17 (section 5). Screw M3 into the 3.175 mm busbar. Trace length to J201: 266 mm (T1) to 488 mm (T5).
 
 ## 3. Findings
 1. **The neck claim in v14 does not hold at the far end as drawn.** A short at J201 sees only the trace resistance: two taps, 0.30 mm × 18 µm, 300-600 mm each, is 1.9-3.8 Ω, so 0.9-1.7 A from one cell ✓ calc. IPC-2221 external gives 0.3 mm × 18 µm about 1.36 A at 60 K rise and 1.70 A at 100 K: **the trace would carry the short hot for a long time, not open in milliseconds.** A plain neck of 0.10 mm × 18 µm (0.77 A at 100 K) opens on 1.7 A but only just on 0.9 A (T5, the longest).
@@ -29,14 +29,37 @@ Pitch 36.954 mm; taps (pack x, y): T1 (−110.9, −26.0), T2 (−73.9, +26.0), 
 | Base | 25 µm PI; **35 µm RA copper** on the UP face, 18 µm on the other (spine only, removed in tail and bends) |
 | Coverlay | 25 µm PI + 25 µm adhesive, both faces; open at rings, NTC pads, J201 fingers |
 | Tail total | about 0.13 mm in the bends (single copper); 0.30 ± 0.05 at J201 with PI stiffener ≥ 0.188 |
-| Tap traces | 0.40 mm, 0.25 gap; GND 0.6; NTC 0.15-0.20; J201 fingers 0.35 ± 0.03 at 0.50 pitch |
+| Tap traces | 0.50 mm (section 5a), 0.20-0.25 gap; GND 0.6; NTC 0.15-0.20; J201 fingers 0.35 ± 0.03 at 0.50 pitch |
 | Tap neck | 0.10 × 3 mm at the ring root, coverlay open 0 ⚠️ (keep covered), with tear stop |
-| Balancing drop | 66 mA × 0.40 mm × 35 µm: 1.2 Ω/m × 0.49 m = 0.6 Ω → 40 mV, only while balancing (BQ measures with balancing off ⚠️) |
+| Balancing drop | 66 mA × 0.50 mm × 35 µm: 0.98 Ω/m × 0.49 m = 0.48 Ω → 32 mV, only while balancing (BQ measures with balancing off ⚠️) |
 | Ring pad | M3: hole 3.2, land 7, ENIG; FR4 stiffener under it |
 | Bends | 8 mm wide at R 4: strain ≈ 0.13/8.13 = 1.6 % in the outer fibre (tail total thickness ≈ 0.13), static bend ⚠️ check against RA copper limit at the fab |
 
-## 5. Proposal to main-battery (simpler flex, less stress)
-**Put the spine on the +y side of the taps, or at least at +17 instead of −17.** The tail must reach y 36 anyway, so a −17 spine buys a 50.6 mm jog. At +17 the first jog is about 19 mm (or none if the spine reaches y 36), the tail shortens by about 30 mm, and only one jog remains. Open: what is at y +17...+60 under the tail on the rear end plate and beside the fan (27.8), and which deck parts it meets; tabs to the −26 taps then cross 43 mm of cell top (vents at y ±12).
+## 5. Locked with main-battery (2026-11-30)
+| Item | Value |
+|---|---|
+| **Spine** | y **+17 ± 4** (was −17), x −135...+120, ≤ 0.3 thick, 8 mm air to deck 1; stay at \|y\| ≥ 13 of the vents (outline not confirmed ⚠️) and inside the bars (\|y\| 21); taped with Kapton at 2-3 points |
+| **Tail** | from (−135, 17): one jog, 19 mm over z 228...270 (24.3°), then the top jog 36 -> 24.5. Centreline **198.8 mm** to the tip (217.4 before). Straight after bend 1: 11.3 mm. The jog corner ends at z 272.2, 4.6 mm under the fan (276.8) |
+| **Taps** (M3, Ø2.5 tap, ring on top of the copper, z 208.59) | T1 CELL0 pack− (−110.86, −26); T2 CELL1 (−73.91, +26); T3 CELL2 (0, −26); T4 CELL3 (73.91, +26); T5 CELL4 pack+ (110.86, −26) ✓ matches J201 pins 5...1 |
+| Tabs | T1, T3, T5: 43 mm, crossing y 0 at cell boundaries, clear of the vents; T2, T4: 9 mm. Move ± 2 mm x, ± 1 y, ± 0.5 z: S-loop |
+| Ring | bore 3.4, OD ≤ 8, FR4 stiffener; M3 × 6, about 0.6 N·m ⚠️, threadlocker. **Screw carries the ≤ 0.1 A: serrated or plated M3** |
+| Current | 0.1 A per tap; GND return only AFE current (real ground on J203) |
+| NTC | 0603 10 k beside each ring, on the tab |
+| Piece | one piece (spine + tail, about 255 + 199 mm flat); split only if a fab limit forces it, and tell main-battery first |
+| Neck | within 10 mm of the ring, ≥ 3 mm from other tap copper, coverlay over it, nothing bare within 5 mm |
+| Look | no instruction from Chris; amber coverlay |
 
-## 6. Not done
-Outline of spine and tabs, trace layout, NTC sites, fab choice (Chris: shop around, not NextPCB by default), DFM, coupon.
+## 5a. Neck, recomputed with the real lengths
+Copper lengths to J201: T1 266, T2 269, T3 377, T4 417, T5 488 mm. Neck 0.10 × 3 mm × 35 µm, adiabatic melt (Onderdonk) ⚠️, one-cell short (3.3 V) at J201, two traces and two necks:
+
+| Tap trace width | T1-T2 | T2-T3 | T3-T4 | T4-T5 |
+|---|---|---|---|---|
+| 0.40 mm (accepted default) | 47 ms | 67 | 98 | **126** (misses the 100 ms target) |
+| **0.50 mm (my choice now)** | 31 | 44 | 64 | **83** |
+| 0.60 | 22 | 31 | 46 | 59 |
+
+0.50 mm meets main-battery's 100 ms target on paper for every adjacent pair; polyimide heat loss makes the real time longer. **Coupon test before any order; a chip fuse per tap is the open fallback (main-battery said none by default).** The neck carries 1.24 A for 100 K rise, so 1 A continuous does not open it.
+Tail budget at 8 mm: 5 × 0.50 + 7 × 0.25 + 11 gaps × 0.20 + 2 × 0.50 edges = 7.45 mm ✓.
+
+## 6. Open
+Spine and tab outline, trace layout and NTC pads; crossing via sites (spine, stiffened); fab shop-around (Chris: several fabs, cheapest that meets the spec) and its limits (length, 35 µm RA, 0.10 mm neck); coupon; FH12 insertion depth, front face, lever clearance. **Parts order for one real fit check:** 2 × FH12-12S-0.5SH(55), one 0.5 mm 12-way FFC or flex sample, 10 × M3 × 6 (stainless and plated, serrated).

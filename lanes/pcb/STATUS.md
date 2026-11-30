@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: flex electrical design draft 1 (lanes/pcb/flex/design.md); interfaces to main-battery for locking
-Blockers: main-battery: flex inputs (tap node order, NTC sites, spine side); PCBWay: file review 1-2 days
-Next step: Fallback: bring-up plan for rev B, then firmware self-test spec; read PCBWay's total when reviewed (no checkout)
-Last result: PCBWay W703793AS1P5 submitted for review, nothing paid; NextPCB 678.19 USD + shipping
+Current task: flex interfaces locked with main-battery (design.md 5); tail redrawn with spine at y +17
+Blockers: PCBWay: file review 1-2 days
+Next step: Fallback: flex spine outline and trace layout, then fab shop-around; read the PCBWay total when reviewed (no checkout)
+Last result: OTP REG12 Config corrected to 0xFD; bring-up plan and self-test spec drafts; flex tail 198.8 mm (was 217)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

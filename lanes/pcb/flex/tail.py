@@ -14,7 +14,7 @@ TIP = MOUTH + D_INS
 U1 = 154.5 - 135; U2 = U1 + ARC; U3 = U2 + (320 - 214.5); U4 = U3 + ARC
 ux = lambda x: U4 + (x + 154.5)                       # last horizontal run
 uz = lambda z: U2 + (z - 214.5)
-P = [(0, -14.6), (uz(228), -14.6), (uz(270), 36), (ux(-142), 36), (ux(-126), 24.5), (ux(TIP), 24.5)]
+P = [(0, 17.0), (uz(228), 17.0), (uz(270), 36), (ux(-142), 36), (ux(-126), 24.5), (ux(TIP), 24.5)]
 W, WN = 8.0, 6.5
 def fillet(pts, r):
     out = [pts[0]]
@@ -55,7 +55,7 @@ m.add_text("1", height=1.0, dxfattribs={"layer": "MARK"}).set_placement((ux(-110
 doc.saveas("tail.dxf")
 info = dict(centreline_length=round(cl.length, 2), centreline_unfilleted=round(LineString(P).length, 2), flat_u=round(ux(TIP), 2), bends={n: round(u, 2) for n, u in BENDS}, area_mm2=round(outline.area, 1),
             bbox=[round(v, 2) for v in outline.bounds], tip_x=TIP, mouth_x=MOUTH, D_INS_placeholder=D_INS, u_of_x_minus112=round(uN1, 2), valid=outline.is_valid, pieces=1 if outline.geom_type == "Polygon" else len(outline.geoms),
-            jog1_deg=round(math.degrees(math.atan2(50.6, 42)), 1), min_corner_radius_centreline=10.0)
+            jog1_deg=round(math.degrees(math.atan2(19, 42)), 1), min_corner_radius_centreline=10.0)
 json.dump(dict(info, outline=[[round(a, 3), round(b, 3)] for a, b in outline.exterior.coords]), open("tail.json", "w")); print(json.dumps(info, indent=1))
 x0, y0, x1, y1 = outline.bounds
 path = lambda g: "M" + " L".join(f"{a:.2f},{-b:.2f}" for a, b in g.exterior.coords) + "Z"
