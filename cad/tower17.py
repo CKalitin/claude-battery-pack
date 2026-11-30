@@ -756,7 +756,7 @@ def sense_flex():
     f += arc_solid(FLEX_X + FLEX_R, z + FLEX_T + FLEX_R, 270, 180, yb - h, yb + h)            # bend 1: rearward -> up (centre above the strip)
     xv = FLEX_X
     zv0, zv1 = z + FLEX_T + FLEX_R, zt - FLEX_R
-    v = [(yb - h, zv0), (yb + h, zv0), (yb + h, 224.0), (FLEX_YV + h, 266.0), (FLEX_YV + h, zv1), (FLEX_YV - h, zv1), (FLEX_YV - h, 270.0), (yb - h, 227.0)]
+    v = [(yb - h, zv0), (yb + h, zv0), (yb + h, 228.0), (FLEX_YV + h, 270.0), (FLEX_YV + h, zv1), (FLEX_YV - h, zv1), (FLEX_YV - h, 274.0), (yb - h, 231.0)]
     f += extrude(Plane(origin=(xv, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * make_face(Polyline(*v, close=True)), FLEX_T, dir=(-1, 0, 0))
     f += arc_solid(FLEX_X + FLEX_R, zt - FLEX_R, 180, 90, FLEX_YV - h, FLEX_YV + h)            # bend 2: up -> forward over the fan's +y side
     H = [(FLEX_X + FLEX_R, FLEX_YV - h), (FLEX_X + FLEX_R, FLEX_YV + h), (-140.0, FLEX_YV + h), (-126.0, J1_Y + h), (-114.0, J1_Y + h), (-112.0, J1_Y + 3.25), (BMS[0] + 1.0, J1_Y + 3.25), (BMS[0] + 1.0, J1_Y - 3.25), (-112.0, J1_Y - 3.25), (-114.0, J1_Y - h), (-126.0, J1_Y - h), (-142.0, FLEX_YV - h)]
@@ -776,7 +776,7 @@ INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1)
 RELAY = (-156.0, -126.2, 53.2, 79.0)
 RELAY_SCREW_XY = (-141.0, 66.0)
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (86.0, -25.0)]
-D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (95.9, -24.6), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above
+D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (95.9, -25.6), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
@@ -803,7 +803,7 @@ def tie_holes():
     return [(x, y) for x in TIE_X for y in (-23.0, -29.9)]
 
 def deck2_outline():
-    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -28.6), (100.4, -28.6), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
+    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -29.6), (100.4, -29.6), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
             (-126.0, 44.0), (-FX, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():

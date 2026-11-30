@@ -10,7 +10,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "concepts", "contactor"))
 from lib import tube, cyl_between
-from build123d import Pos, Rot
+from build123d import Pos, Rot, Cylinder
 import tower17 as t
 import bay17 as b
 from tower17 import box, cyl_z, cyl_x, cyl_y, Z_P1, CU, Z_D1, Z_D2, LID_IN
@@ -29,6 +29,15 @@ def lug90(x, y, z, ang, off, h, r_ring=8.5, r_barrel=5.0, th=1.8, hole=4.2):
     s = cyl_z(x, y, z, z + th, r_ring) + tongue + cyl_z(bx, by, z, z + h, r_barrel)
     s -= cyl_z(x, y, z - 1, z + th + 1, hole)
     return s, (bx, by, z + h)
+
+def lugS(x, y, z, ang, L=30.0, r_ring=8.5, r_barrel=4.5, th=1.8, hole=4.2):
+    """Straight ring lug pointing along its lead (outline UNCONFIRMED): no bend at the lug. Returns (solid, wire point, outward unit vector)."""
+    a = math.radians(ang); u = (math.cos(a), math.sin(a))
+    t0 = Pos(x, y, z) * (Rot(0, 0, ang) * box(0, L - 13.0, -4.5, 4.5, 0, th))
+    ex, ey = x + L * u[0], y + L * u[1]
+    s = cyl_z(x, y, z, z + th, r_ring) + t0 + Pos(x + (L - 7.0) * u[0], y + (L - 7.0) * u[1], z + r_barrel) * (Rot(0, 0, ang) * (Rot(0, 90, 0) * Cylinder(r_barrel, 14.0)))
+    s -= cyl_z(x, y, z - 1, z + th + 1, hole)
+    return s, (ex, ey, z + r_barrel), (u[0], u[1], 0.0)
 
 def ring(x, y, z, ang, r_ring, hole, L=14.0, th=0.8, r_barrel=2.4):
     """Straight insulated ring terminal: bare ring + tongue (returned as metal), barrel (insulated). Returns (metal, barrel, end)."""
@@ -136,10 +145,12 @@ def build(solids=True):
         p[f"plug_{n}"] = t.jgeom(n)[1]
 
     # ------------------------------------------------ lugs and rings on existing studs
-    lc, topP1b = lug90(*b.ST_CHG, zf, -90.0, 20.0, 24.0)
-    li, topP3 = lug90(*b.ST_INV, zf, -90.0, 20.0, 24.0)
-    ln2, topP2 = lug90(*b.NODE_B, zb, 90.0, 17.0, 24.0)
-    ln4, topP4 = lug90(*b.NODE_B, zb + 1.8, 47.0, 17.5, 22.2)
+    lc, topP1b, dP1b = lugS(*b.ST_CHG, zf, 154.0)
+    li, topP3, dP3 = lugS(*b.ST_INV, zf, 150.0)
+    ln2, topP2, dP2 = lugS(*b.NODE_B, zb, 150.0)
+    ln4, topP4, dP4 = lugS(*b.NODE_B, zb + 1.8, 95.0)
+    for _n, _d in (("w_p1b", dP1b), ("w_p3", dP3), ("w_p2", dP2), ("w_p4", dP4)):
+        DIRS[_n] = (DIRS[_n][0], _d, DIRS[_n][2])
     p["lug_pos_chg"], p["lug_pos_inv"], p["lug_neg_chg"], p["lug_neg_inv"] = lc, li, ln2, ln4
     cu, bar, e_gnd = ring(*b.NODE_A, zb, 90.0, 7.0, 4.2)
     p["ring_neg_gnd"], p["w_ring_gnd"] = cu, bar
@@ -167,15 +178,14 @@ def build(solids=True):
     pts = [vp, (-136.0, 41.0, 246.0), (-137.0, 47.5, 262.0), (-133.0, 48.0, 285.0), (-133.0, 49.0, 303.0), (-137.0, 54.0, 311.0), (-141.0, 59.0, 305.0), (-141.0, 59.0, 286.0)]
     rec("P1a", "charger TB V+ -> relay pin 30", wire("w_p1a", pts, R10))
     pts = [(-141.0, 73.0, 286.0), (-141.0, 74.5, 300.0), (-129.0, 74.0, 304.0), (-129.0, 50.0, 304.0), (-132.0, 40.0, 303.0), (-132.0, -10.0, 300.0),
-           (-124.0, -26.0, 290.0), (-104.0, -26.4, 286.2), (0.0, -26.4, 286.2), (14.0, -40.0, 298.0), (26.0, -58.0, 321.0), (37.0, -65.0, 326.0), topP1b]
+           (-124.0, -26.0, 290.0), (-104.0, -26.4, 286.2), (0.0, -26.4, 286.2), (10.0, -28.0, 285.0), topP1b]
     rec("P1b", "relay pin 87 -> 2151 charger stud", wire("w_p1b", pts, R10))
-    pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-136.0, -18.0, 262.0), (-122.0, -27.0, 272.0), (-100.0, -30.0, 279.0), (-92.0, -35.0, 293.0), (-86.0, -39.0, 301.0), topP2]
+    pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -36.0, 264.0), topP2]
     rec("P2", "charger TB V- -> shunt node B", wire("w_p2", pts, R10))
     pts = [(-111.0, -9.0, 290.0 + dz), (-124.0, -9.0, 290.0), (-136.0, -12.0, 291.0), (-137.0, -24.0, 287.0), (-128.0, -28.0, 282.0), (-117.0, -26.4, 280.0), (0.0, -26.4, 279.8),
-           (10.0, -42.0, 282.0), (18.0, -70.0, 290.0), (45.0, -75.0, 304.0), (58.0, -71.0, 318.0), (66.0, -66.0, 325.0), topP3]
+           (14.0, -27.0, 280.0), (30.0, -28.5, 281.0), topP3]
     rec("P3", "inverter TB1 (PP45 red) -> 2151 inverter stud", wire("w_p3", pts, R10))
-    pts = [(-111.0, -1.0, 290.0 + dz), (-124.0, -1.0, 290.0), (-136.0, -5.0, 288.0), (-138.0, -16.0, 285.0), (-128.0, -25.0, 283.0), (-108.0, -28.0, 284.0), (-90.0, -34.0, 292.0), (-76.0, -42.0, 303.0),
-           (topP4[0], topP4[1], 292.0), topP4]
+    pts = [(-111.0, -1.0, 290.0 + dz), (-124.0, -1.0, 290.0), (-136.0, -5.0, 288.0), (-138.0, -16.0, 285.0), (-128.0, -25.0, 283.0), (-104.0, -26.0, 274.0), topP4]
     rec("P4", "inverter TB1 (PP45 black) -> shunt node B", wire("w_p4", pts, R10))
 
     # ------------------------------------------------ H1 shunt: Chris's new 8-wire harness, soldered to the module PCB -> J2 (Mini-Fit Jr 2x4)

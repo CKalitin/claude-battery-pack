@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: Chris: second pass for flex-like problems. Deck 2 is now one bench module (inverter + BMS), flex outside the decks, SB175 D-hole; full run queued. pcb completion queued.
+Current task: deck-2 module + straight power lugs (no bend at the lug) + flex jog + SB175 run; interlock reviewer on pcb board e08fe8f2.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
 Next step: run results → fix; lug directions for tight bends; LOAD+ holder; LED spacers; interlock re-check when pcb sends the board.
 Last result: flex2 run: flex path, new SB175 D-hole built; 2 overlaps left (P4 and AC-sense wires vs ties); bends 16 of 26 still under 3 × OD (tight at the lugs, slack alone does not help).
