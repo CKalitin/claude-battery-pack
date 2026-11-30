@@ -11,6 +11,7 @@ import itertools, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tower17 as t
+from build123d import Pos
 from tower17 import box
 
 POS = ("bus_pack_pos", "bus_mod_in", "bus_mod_pos", "strap_main", "bs5191_strap", "bs5191_stud", "bs5191_fuse_0_bot", "bs5191_fuse_0_top",
@@ -23,12 +24,12 @@ COIL = ("relay_tab_85", "relay_tab_86")                       # battery-referenc
 MID = ("bus_A", "bus_B", "bus_C")
 CHASSIS = ("body_half", "lid", "plate_front", "plate_rear", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "ring_chassis", "screws_lid", "pem_", "module_endplates",
            "rods", "rodnuts", "tnuts", "so_deck1", "so_rail_studs", "cell_tray", "rail_neg", "rail_pos", "screws_hold", "screws_deck1", "charger_npb360", "screws_chg",
-           "inverter_nts400p", "screws_inv", "screws_fan", "nuts_fan", "panel_standoffs", "screws_panelmount", "screws_panel",
+           "inverter_nts400p", "screws_inv", "screws_fan", "panel_standoffs", "screws_panelmount", "screws_panel",
            "panel_pushbutton")
 # footprint exemptions (outside x ±156, y ±79 above the cells), each with its reason
 SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "screws_lid", "pem_", "feet", "screws_hold")
 FRONT_ZONE = ("ledboard", "diffuser", "pipe_f", "antenna", "panel_standoffs", "panel_spacers", "screws_panelmount", "plug_led")
-FRONT_WIRES = ("w_h4_led", "w_h7_coax", "w_a3_pe", "w_pe_barrel")                     # end on front-zone parts / the front-plate PE screw
+FRONT_WIRES = ("w_h4_led", "w_h7_coax", "w_a3_pe", "w_pe_barrel", "tie_w_a3")                     # end on front-zone parts / the front-plate PE screw
 REAR_WALL = ("fan_4020", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b")                                              # rear-wall hardware behind x -156
 LID_TOP = ("panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
 MODULE = ("cell_", "g10_spacers", "module_endplates", "rods", "rodnuts", "tnuts", "cell_tray", "mylar_", "rail_neg", "rail_pos", "so_deck1", "so_rail_studs")
@@ -107,7 +108,7 @@ def main(parts=None):
             continue
         b = bbs[f]
         prism = box(b.min.X, b.max.X, b.min.Y, b.max.Y, b.max.Z + 1.2, t.LID_IN)
-        for k in sel(p, ("w_", "plug_", "fuseholder", "ntc", "bms_", "g10_bms", "deck", "bridge", "inverter", "charger", "g10_sb", "sb175", "contactor")):
+        for k in sel(p, ("w_", "plug_", "fuseholder", "ntc", "bms_", "deck", "inverter", "charger", "sb175", "contactor")):
             if k.startswith(("w_ring", "ring_")):                # ring + barrel on that stud come off with its nut
                 continue
             x = p[k] & prism
@@ -117,6 +118,21 @@ def main(parts=None):
     ok &= not bad
     out.append(f"--- fuse lift-out prisms clear of wiring and structure: {'PASS' if not bad else 'FAIL'}")
     out += [f"      {x}" for x in bad]
+    # cell swelling: the rear end plate, rods, rear nuts and rear T-nuts move 3 mm rearward; nothing in the shell may be in the way
+    mov = {k: p[k] for k in ("module_endplates", "rods", "rodnuts", "tnuts")}; hit = []
+    for k, v in mov.items():
+        for s_ in v.solids():
+            if s_.bounding_box().min.X > 0:
+                continue
+            m_ = s_.moved(Pos(-t.GROW + 0.2, 0, 0))
+            for o_ in sel(p, ("body_half", "plate_rear", "screws_rear", "screws_imd", "cell_tray", "rail_", "deck1", "fan", "screws_fan")):
+                for so in p[o_].solids():
+                    if bbd(m_.bounding_box(), so.bounding_box()) > 0:
+                        continue
+                    x_ = m_ & so; v_ = x_.volume if x_ is not None else 0.0
+                    if v_ > 0.5: hit.append(f"{k} -> {o_} {v_:.1f} mm3")
+    ok &= not hit
+    out.append(f"--- rear floats {t.GROW - 0.2:.1f} mm for swelling (rear end plate, rods, nuts moved rearward): {'PASS' if not hit else 'FAIL ' + '; '.join(hit)}")
     out.append("OVERALL: " + ("PASS" if ok else "FAIL"))
     txt = "\n".join(out)
     print(txt)

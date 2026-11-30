@@ -78,17 +78,18 @@ REDP = lambda: mat("red_plastic", "#B3201B", 0, 0.4, 0.1, None, 0.4)
 CER = lambda: mat("fuse_body", "#E9E2D0", 0, 0.35, 0.2, None, 0.3)
 CASE = lambda: mat("psu_case", "#A7ABB0", 1, 0.38, 0, None, 0.3, brushed=(1, 30, 30))
 CASE2 = lambda: mat("inv_case", "#34373C", 0.4, 0.42, 0, (900, 0.08), 0.4)
+DIF = lambda: mat("diffuser_acr", "#F4F0E8", 0, 0.35, bevel=0)                    # unlit between pixels (honest: 309 pixels, pipe dark)
 LED = lambda: mat("diffuser_glow", "#FFE2B4", 0, 0.4, emit=opt("--glow", 1.6), bevel=0)
-PIPE = lambda: mat("pipe_glow", "#FFDCA6", 0, 0.2, emit=4.0, bevel=0)
+PIPE = lambda: mat("pipe_acr", "#E9EEF0", 0, 0.1, trans=0.6, alpha=0.6, bevel=0)
 def sil(c): return mat("sil_" + c, c, 0, 0.42, 0.05, None, 0)
-TAB = [("body_half", RED), ("lid", RED), ("screws_lid", BLKS), ("plate_", GRA), ("screws", BLKS), ("screws_term", STE), ("screws_tap", STE), ("feet", BLK), ("pem", STE),
+TAB = [("body_half", RED), ("lid", RED), ("screws_lid", BLKS), ("plate_", GRA), ("screws", BLKS), ("screws_term", STE), ("screws_tap", STE), ("feet", BLK), ("tie_", lambda: mat("tie", "#16171A", 0, 0.4, 0, None, 0)), ("pem", STE),
        ("cell_tray", ALF), ("rail_", ALF), ("cell_", PET), ("g10", G10), ("deck", G10), ("mylar", MYL), ("module_endplates", ALU), ("rods", STE), ("rodnuts", STE), ("tnuts", STE),
-       ("so_", BRA), ("bus_", COP), ("strap_main", COP), ("flex", lambda: mat("kapton", "#C9791B", 0, 0.3, 0.3, None, 0)), ("posts_d2", NYL), ("bay_standoffs", NYL), ("bridge_posts", NYL),
+       ("so_", BRA), ("bus_", COP), ("strap_main", COP), ("flex", lambda: mat("kapton", "#C9791B", 0, 0.3, 0.3, None, 0)), ("posts_d2", NYL), ("bay_standoffs", NYL), ("bms_posts", NYL),
        ("bms_standoffs", BRA), ("bms_pcb", PCB), ("bms_", BLK), ("charger", CASE), ("inverter", CASE2), ("fan", BLK), ("nuts", STE), ("nut_", STE), ("term_", BLK), ("relay_body", BLK), ("relay_", STE),
        ("panel_", BLK), ("panel_standoffs", BRA), ("panel_spacers", NYL), ("shunt_bar", COP), ("shunt_pcb", GRN), ("sb175_housing", GRY), ("sb175_contact", STE), ("contactor", BLK),
        ("bs2151_body", REDP), ("bs5191_body", REDP), ("bs2151_fuse", CER), ("bs5191_fuse", CER), ("bs2151_", COP), ("bs5191_", COP), ("bolt_", STE), ("hw_", STE),
        ("lug_", STE), ("ring_", STE), ("pe_", STE), ("imd_", STE), ("plug_", BLK), ("plug_j", NYL), ("plug_pp45_pos", REDP), ("fuseholder", BLK), ("ntc", BLK),
-       ("ledboard", GRN), ("diffuser", LED), ("pipe", PIPE), ("antenna", BRA), ("w_ring", lambda: sil("#555555"))]
+       ("ledboard", GRN), ("diffuser", DIF), ("pipe", PIPE), ("antenna", BRA), ("w_ring", lambda: sil("#555555"))]
 def mat_of(n):
     b = max((t for t in TAB if n.startswith(t[0])), key=lambda t: len(t[0]), default=None)
     return (b[1] if b else NYL)()
@@ -149,40 +150,12 @@ def wires():
             else:
                 a = 2 * math.pi * ((j - (1 if k == 8 else 0)) / ring + s / pitch); q = p + rr * (np.cos(a)[:, None] * N + np.sin(a)[:, None] * B)
             curve(f"{n}#{j}", q, rs, sil(c))
-# cable ties: every 50 mm along each bundle, nibs up (Chris's "It Must Be Beautiful" post)
-TIES = [("w_p1b", ("w_p3",)), ("w_h1_shunt", ()), ("w_h2_bplus_b", ("w_h2_load_a",)), ("w_h2_gnd", ("w_h2b_chassis",)), ("w_h3_relay_86", ("w_h3_relay_85",)), ("w_h3_coil", ()), ("w_h4_led", ()), ("w_h4_ntc", ()), ("w_h4_btn", ()), ("w_a1_ac_in", ()), ("w_a3_pe_in", ()), ("w_h3_cn301", ())]
-def ties():
-    TM = mat("tie", "#16171A", 0, 0.4, 0, None, 0)
-    for n, mates in TIES:
-        if n not in PATHS: continue
-        p = smooth_path(PATHS[n]["pts"]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; L = s[-1]; c = max(1, int((L - 40) // 50) + 1); off = (L - 50 * (c - 1)) / 2
-        for k in range(c):
-            i = int(np.searchsorted(s, off + 50 * k)); i = min(max(i, 1), len(p) - 2); t = p[i + 1] - p[i - 1]; t /= np.linalg.norm(t); pts = [(p[i], PATHS[n]["r"])]
-            for m in mates:
-                q = smooth_path(PATHS[m]["pts"]); d = q - p[i]; j = int(np.linalg.norm(d, axis=1).argmin())
-                if np.linalg.norm(d[j]) < PATHS[n]["r"] + PATHS[m]["r"] + 2.5: pts.append((q[j], PATHS[m]["r"]))
-            cen = np.mean([a for a, _ in pts], axis=0); up = np.array([0, 0, 1.0]) - t * t[2]
-            if np.linalg.norm(up) < 0.3: up = np.array([0, 1.0, 0]) - t * t[1]
-            up /= np.linalg.norm(up); sd = np.cross(t, up); ring = []
-            for a in np.linspace(0, 2 * math.pi, 49):
-                dv = math.cos(a) * up + math.sin(a) * sd; h = max(np.dot(a_ - cen, dv) + r_ for a_, r_ in pts) + 0.45; ring.append(cen + dv * h)
-            # convex support -> hull points
-            ring = np.array(ring); verts, faces = [], []
-            for q in ring[:-1]:
-                dv = q - cen; dv = dv / np.linalg.norm(dv)
-                for w_, h_ in ((-1.25, -0.45), (1.25, -0.45), (1.25, 0.35), (-1.25, 0.35)): verts.append(tuple((q + t * w_ + dv * h_) * S))
-            m_ = len(ring) - 1
-            for a in range(m_):
-                for b in range(4): faces.append((a * 4 + b, a * 4 + (b + 1) % 4, ((a + 1) % m_) * 4 + (b + 1) % 4, ((a + 1) % m_) * 4 + b))
-            top = cen + up * (max(np.dot(a_ - cen, up) + r_ for a_, r_ in pts) + 0.6)
-            def bx(c_, a1, a2, a3, d1, d2, d3):
-                o_ = len(verts)
-                for i1 in (-1, 1):
-                    for i2 in (-1, 1):
-                        for i3 in (-1, 1): verts.append(tuple((c_ + a1 * d1 * i1 + a2 * d2 * i2 + a3 * d3 * i3) * S))
-                for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)): faces.append(tuple(o_ + x for x in f))
-            bx(top + up * 0.9, t, sd, up, 1.6, 1.5, 1.1); bx(top + up * 2.6, t, sd, up, 0.95, 0.35, 1.1)
-            me = bpy.data.meshes.new(f"tie_{n}_{k}"); me.from_pydata(verts, [], faces); me.update(); o = bpy.data.objects.new(me.name, me); sc.collection.objects.link(o); me.materials.append(TM); OBJ[me.name] = o
+def pixels():
+    """309 lit spots on the diffuser front face (LED 4.6 mm behind it; spot radius is a guess for 3 mm opal acrylic)."""
+    d = json.load(open(os.path.join(HERE, "led_pixels17.json"))); v, f = [], []
+    for y, z in d["px"]:
+        n0 = len(v); v += [((d["x"] + 0.05) * S, (y + 2.9 * math.cos(a)) * S, (z + 2.9 * math.sin(a)) * S) for a in np.linspace(0, 2 * math.pi, 25)[:-1]]; f.append(tuple(range(n0, n0 + 24)))
+    me = bpy.data.meshes.new("diffuser_px"); me.from_pydata(v, [], f); me.update(); o = bpy.data.objects.new("diffuser_px", me); sc.collection.objects.link(o); me.materials.append(LED()); OBJ["diffuser_px"] = o
 def bms_glb():
     f = os.path.expanduser("~/.cache/bms/bms.glb")
     if not os.path.exists(f) or "--nobms" in A: return
@@ -205,7 +178,7 @@ def bms_glb():
     for m in bpy.data.materials:                                   # black solder mask (Chris 2026-11-30)
         if m.use_nodes and "Principled BSDF" in m.node_tree.nodes and m.name not in MATS:
             b_ = m.node_tree.nodes["Principled BSDF"]; c = b_.inputs["Base Color"].default_value
-            if "mask" in m.name.lower() or (c[1] > c[0] * 1.15 and c[1] > c[2] * 1.02 and b_.inputs["Metallic"].default_value < 0.5):
+            if "mask" in m.name.lower() or (0.38 < c[0] < 0.46 and 0.4 < c[1] < 0.5 and 0.25 < c[2] < 0.33) or (c[1] > c[0] * 1.15 and c[1] > c[2] * 1.02 and b_.inputs["Metallic"].default_value < 0.5):
                 b_.inputs["Base Color"].default_value = hexc("#0A0B0C"); b_.inputs["Roughness"].default_value = 0.35; b_.inputs["Alpha"].default_value = 1.0
             print("bms material", m.name, [round(x, 2) for x in c[:]], round(b_.inputs["Alpha"].default_value, 2))
 def decals():
@@ -213,7 +186,7 @@ def decals():
     def top_z(n):
         o = OBJ.get(n); return max((o.matrix_world @ Vector(c)).z for c in o.bound_box) / S if o else None
     for n, txt, x, y, size, rot in (("inverter_nts400p", "NTS-400P-112", 30, 67, 7.5, 0), ("inverter_nts400p", "400 W  PURE SINE  120 VAC", 30, 57, 3.6, 0), ("contactor", "GV14", 126, -50, 9, 0),
-                                    ("fuseholder_bplus", "B+  5 A", 116, -24, 5.0, 0), ("fuseholder_load", "LOAD+  2 A", -25.8, -27.4, 4.4, 0), ("fuseholder_acsense", "AC  1 A", -110, 72.2, 5.0, 0)):
+                                    ("fuseholder_bplus", "B+  5 A", 121, -27.5, 4.6, 0), ("fuseholder_load", "LOAD+  2 A", -25.8, -27.4, 4.4, 0), ("fuseholder_acsense", "AC  1 A", -110, 72.2, 5.0, 0)):
         z = top_z(n)
         if z is None: continue
         cu = bpy.data.curves.new("txt", "FONT"); cu.body = txt; cu.size = size * S; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = 0.02 * S
@@ -257,7 +230,7 @@ def cam(focal, view, dist, lens=70, dof=None, up=None):
     if dof: c.dof.use_dof = True; c.dof.focus_distance = dist * S; c.dof.aperture_fstop = dof
     sc.camera = o
 def glow(v):
-    for k in ("diffuser_glow", "pipe_glow"):
+    for k in ("diffuser_glow",):
         if k in MATS: MATS[k].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = v
 def vis(keep=None, hide=()):
     for n, o in OBJ.items():
@@ -288,7 +261,7 @@ def shot(name, ar=0.75):
 SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
 MODULE = ("cell_", "cell_tray", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
 if __name__ == "__main__":
-    load(); wires(); ties(); bms_glb(); decals(); stage(); print("objects", len(OBJ), flush=True)
+    load(); wires(); pixels(); bms_glb(); decals(); stage(); print("objects", len(OBJ), flush=True)
     for v in VIEWS:
         move({}); vis(); glow(0.8); sc.view_settings.exposure = 0.0
         if v == "hero":
@@ -297,7 +270,7 @@ if __name__ == "__main__":
             set_scene(-20, (0, 0, 190), (-1.0, -0.75, 0.4)); cam((0, 0, 182), (-1.0, -0.75, 0.36), 1800, 85); shot("v17b_02_rear")
         elif v == "open":
             vis(hide=("lid", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn"))
-            set_scene(-19.5, (0, 0, 250), (0.62, -1.0, 0.95)); cam((10, -10, 268), (0.5, -1.0, 1.05), 1150, 85); shot("v17b_03_open")
+            set_scene(-19.5, (0, 0, 250), (0.62, -1.0, 0.95)); cam((8, 0, 300), (0.42, -0.8, 1.25), 1150, 85); shot("v17b_03_open")
         elif v == "harness":
             vis(hide=SHELL + ("screws_hold",)); set_scene(0.5, (0, 0, 230), (-0.55, -1.0, 0.7)); cam((0, 0, 172), (-0.55, -1.0, 0.55), 1620, 85); shot("v17b_04_harness")
         elif v == "top":
@@ -310,7 +283,7 @@ if __name__ == "__main__":
             set_scene(-115, (0, 0, 150), (1.0, -1.0, 0.5)); cam((0, 0, 195), (0.9, -1.0, 0.40), 2000, 85); shot("v17b_07_exploded", 1.1)
         elif v == "feet":
             vis(keep=("module_endplates", "cell_tray", "body_half", "screws_hold", "rods", "rodnuts", "tnuts", "cell_", "rail_", "so_deck1", "so_studs", "mylar"), hide=())
-            set_scene(-400, (150, -50, 20), (1, -0.8, -0.6)); area((2, -3, -3), (1.4, -0.4, 0), 4, 350); cam((145, -40, 8), (0.75, -0.9, -0.55), 420, 60); shot("v17b_08_feet")
+            set_scene(-400, (150, -50, 20), (1, -0.8, -0.6)); area((2, -3, -3), (1.4, -0.4, 0), 4, 350); cam((140, -30, 12), (0.75, -0.9, -0.6), 520, 60); shot("v17b_08_feet")
         elif v == "section":
             vis(hide=("w_", "tie_")); set_scene(-20, (0, 0, 180), (0.15, -1.0, 0.2)); section(10.0); cam((0, 0, 184), (0.12, -1.0, 0.16), 1320, 85); shot("v17b_09_section", 0.95)
         elif v in ("turntable", "explode"):

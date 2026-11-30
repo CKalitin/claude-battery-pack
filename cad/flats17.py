@@ -255,9 +255,8 @@ def v17():
     from_solid("diffuser_f", p["diffuser_f"], "x")
     from_solid("pipe_f", p["pipe_f"], "z")
     tray_flat(lines); rail_flat(lines)
-    for n in ("deck1", "deck2", "g10_bay", "g10_bms_bridge"):
+    for n in ("deck1", "deck2", "g10_bay"):
         from_solid(n, p[n], "z")
-    from_solid("g10_sb_cheek", p["g10_sb_cheek_0"], "y", qty=2)
     pl = Plane.XY.offset(t.Z_CBODY + t.LINER / 2)
     cf = [pl.to_local_coords(f) for f in section(p["mylar_cap"], section_by=pl).faces()]
     f0 = cf[0] + Pos(0, (65.3 + 101.0) / 2) * Rectangle(2 * t.TRAY_XE, 35.9) + Pos(0, -(65.3 + 101.0) / 2) * Rectangle(2 * t.TRAY_XE, 35.9)

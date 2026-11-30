@@ -92,7 +92,8 @@ if __name__ == "__main__":
         say(f"  {v:6.2f} W  {k}")
     say()
     say(f"{'rear-plate case':52s} {'fan CFM':>8s} {'front m3/h':>10s} {'dT mixed':>9s} {'dT front-only':>13s}")
-    cases = [("as drawn: Ø4.8 grid holes", R_area(CD * fan_open_area(4.8), 1.0), True),
+    cases = [("Ø4.8 grid holes everywhere", R_area(CD * fan_open_area(4.8), 1.0), True),
+             ("as drawn: Ø6.1 fan holes", R_area(CD * fan_open_area(6.1), 1.0), True),
              ("Ø6.5 holes at the same positions", R_area(CD * fan_open_area(6.5), 1.0), True),
              ("Ø37 cutout + 40 mm wire guard (+1 part)", R_area(CD * math.pi * 0.0185 ** 2, 1.0) + R_area(math.pi * 0.0185 ** 2, 0.3), True),
              ("Ø37 cutout, rear grid blanked (+1 sheet)", R_area(CD * math.pi * 0.0185 ** 2, 1.0), False),
@@ -109,9 +110,9 @@ if __name__ == "__main__":
                      ("charging 20 A only (inverter off)", P - HEAT[list(HEAT)[0]]),
                      ("UPS with inverter at 300 W", P - 400 * (1 / 0.89 - 1) + 300 * (1 / 0.89 - 1))):
         say(f"Ø6.5, {name:48s} P {p_:5.1f} W: dT mixed {p_ / (RHO * CP * q + UA):4.1f} K | front-only {p_ / (RHO * CP * qf + UA):4.1f} K")
-    q, qf, _, _ = res["as drawn: Ø4.8 grid holes"]
+    q, qf, _, _ = res["as drawn: Ø6.1 fan holes"]
     for name, p_ in (("inverting 400 W only", P - HEAT[list(HEAT)[1]] - 13.2 ** 2 / 90), ("charging 20 A only", P - HEAT[list(HEAT)[0]])):
-        say(f"Ø4.8, {name:48s} P {p_:5.1f} W: dT mixed {p_ / (RHO * CP * q + UA):4.1f} K | front-only {p_ / (RHO * CP * qf + UA):4.1f} K")
+        say(f"Ø6.1, {name:48s} P {p_:5.1f} W: dT mixed {p_ / (RHO * CP * q + UA):4.1f} K | front-only {p_ / (RHO * CP * qf + UA):4.1f} K")
     txt = "\n".join(out)
     print(txt)
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "versions", "v17-option-d")

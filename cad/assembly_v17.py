@@ -75,11 +75,11 @@ MATE = {"plug_c13": (Vector(1, 0, 0), 25.0), "plug_pp45": (Vector(-1, 0, 0), 15.
         "plug_j3": (Vector(0, -1, 0), 8.0), "plug_j4": (Vector(1, 0, 0), 8.0), "plug_j5": (Vector(1, 0, 0), 8.0),
         "plug_j6": (Vector(0, 1, 0), 8.0), "plug_j7": (Vector(0, 1, 0), 8.0), "plug_j8": (Vector(0, 1, 0), 8.0), "plug_j9": (Vector(0, 1, 0), 8.0)}
 BENCH_MATED = ("plug_pp45", "plug_cn100", "plug_cn301", "plug_cn500")      # mated on the bench, ride in with their deck
-NOSWEEP = ("screws_", "bolt_", "hw_ct_stud", "hw_sb_stud", "pem_", "w_", "nut", "flex_ccs", "pe_star", "pe_nut")
+NOSWEEP = ("tie_", "screws_", "bolt_", "hw_ct_stud", "hw_sb_stud", "pem_", "w_", "nut", "flex_ccs", "pe_star", "pe_nut")
 
 # (step, part prefixes, direction the parts LEAVE along (reverse of insertion), travel mm, note)
 STEPS = [
-    ("0 shell: body halves, feet, rear plate", ("body_half", "feet", "plate_rear", "screws_rear", "pem_body_lid"), None, 0, "reference: open body"),
+    ("0 shell: body halves, rear plate", ("body_half", "plate_rear", "screws_rear", "pem_body_lid"), None, 0, "reference: open body"),
     ("1 pack module (bench) lowered into the body", ("cell_", "g10_spacers", "module_endplates", "tnuts", "rods", "rodnuts", "cell_tray", "mylar_liner", "mylar_cap", "rail_neg", "rail_pos",
         "so_deck1", "so_rail_studs", "screws_hold", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap", "flex_ccs",
         "bus_pack_pos", "bus_pack_neg", "bolt_nodeA", "bolt_5191", "panel_standoffs"), UP, 360.0,
@@ -92,42 +92,43 @@ STEPS = [
     ("3 LED board, 4 x 3 mm spacers + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "antenna", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
     ("4 front plate + light pipe (slides in along -x)", ("plate_front", "screws_front", "pipe_f"), Vector(1, 0, 0), 40.0, ""),
+    ("4b rubber edge trim pushed up onto the four legs", ("feet",), Vector(0, 0, -1), 30.0, ""),
     ("5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above",
-        ("g10_bay", "shunt_", "sb175", "g10_sb_cheek", "screws_sb_cheek", "hw_sb", "contactor", "hw_ct", "nut_ct", "bus_mod", "bs2151_strap",
+        ("g10_bay", "shunt_", "sb175", "hw_sb", "contactor", "hw_ct", "nut_ct", "bus_mod", "bs2151_strap",
          "bs2151_body", "bs2151_stud", "bolt_2151", "nut_2151_m10", "bolt_nodeB", "bolt_foot", "screws_bay_top"), UP, 360.0,
-        "on the bench: contactor and SB175 nuts under the plate; 2151 M10 thin nut before the SB175 + cheeks"),
+        "on the bench: contactor and SB175 nuts under the plate; 2151 M10 thin nut before the SB175"),
     ("5b 2151 MRBF fuses (30 A, 50 A) onto their studs", ("bs2151_fuse",), UP, 150.0, ""),
     ("6 node-A nut + GND ring", ("ring_neg_gnd", "w_ring_gnd", "nut_nodeA"), UP, 120.0, ""),
     ("7 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut", ("bs5191_", "nut_5191"), UP, 200.0, ""),
-    ("8 deck 2 (bench: inverter + bridge posts screwed from below; PP45, CN100, CN301, CN500 plugged in) lowered onto its 4 posts; 4 nylon M4 from above",
-        ("deck2", "inverter_nts400p", "screws_inv", "bridge_posts", "screws_bridge_posts_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
+    ("8 deck 2 (bench: inverter + BMS posts screwed from below; PP45, CN100, CN301, CN500 plugged in) lowered onto its 4 posts; 4 nylon M4 from above",
+        ("deck2", "inverter_nts400p", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
          "plug_cn301", "plug_cn500"), UP, 360.0, "loose lead ends parked to the sides"),
-    ("9 40 mm fan lowered to the rear wall, flat on the rear plate; M3 from outside, nyloc nuts inside", ("fan_4020", "screws_fan", "nuts_fan"), UP, 120.0, ""),
-    ("10 BMS bridge (bench: standoffs, board, 4 x M3) lowered onto the posts; 4 M3 from above", ("g10_bms_bridge", "bms_", "screws_bms", "screws_bridge"), UP, 120.0, ""),
+    ("9 40 mm fan lowered to the rear wall; 4 M3 from inside into the tapped rear plate", ("fan_4020", "screws_fan"), UP, 120.0, ""),
+    ("10 BMS board lowered onto its 4 posts; 4 M3 from above", ("bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "screws_bms"), UP, 120.0, ""),
     ("11 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
     ("12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
         "lug_neg_inv", "ring_pos_load", "w_ring_load", "nut_2151_inv", "nut_nodeB"), UP, 120.0, ""),
     ("13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ref, NTC, LED, antenna", ("plug_j", "screws_imd", "imd_", "ring_chassis", "w_ring_chassis", "w_h2b",
         "plug_relay_85", "plug_relay_86", "plug_led", "w_h1", "w_h2_load", "w_h2_gnd", "fuseholder_load", "w_h3", "w_h5", "fuseholder_acsense", "w_h4_led",
-        "w_h4_ntc", "ntc_probe", "w_h6", "w_h7"), UP, 80.0, ""),
+        "w_h4_ntc", "ntc_probe", "w_h6", "w_h7", "tie_shelf", "tie_w_p", "tie_w_h1", "tie_w_h2", "tie_w_h3", "tie_w_h4_led", "tie_w_h5"), UP, 80.0, ""),
     ("14 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus",
         "w_h2_bplus", "fuseholder_bplus"), UP, 150.0, ""),
     ("15 PE lug on the front +y screw (star washer, ring, nut)", ("screws_pe", "pe_star", "pe_nut", "pe_ring", "w_pe_barrel"), UP, 80.0, ""),
     ("16 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close", ("lid", "panel_", "pem_lid_panel", "screws_panel",
-        "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn"), UP, 120.0, "unplug J8 first if the lid has to leave the bench"),
+        "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "unplug J8 first if the lid has to leave the bench"),
 ]
 # screw groups / nuts that need a vertical tool at their step: name -> tool diameter [mm] (None = head diameter + 1)
-TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "screws_bridge": None, "screws_bms": None, "screws_term": None}
+TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "screws_bms": None, "screws_term": None}
 SOCKETS = {"nut_nodeA": 18.0, "nut_5191_m10": 23.5, "nut_2151_chg": 18.0, "nut_2151_inv": 18.0, "nut_nodeB": 18.0, "nut_strap_top": 18.0, "nut_foot": 15.0,
            "nut_2151_m10": 23.5}
-HORIZ = {"nuts_fan": (Vector(1, 0, 0), 9.0, 40.0), "pe_nut": (Vector(-1, 0, 0), 10.0, 60.0), "imd_nut": (Vector(1, 0, 0), 10.0, 60.0)}
-LID_OFF = ("lid", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn")
+HORIZ = {"screws_fan": (Vector(1, 0, 0), 6.0, 50.0), "pe_nut": (Vector(-1, 0, 0), 10.0, 60.0), "imd_nut": (Vector(1, 0, 0), 10.0, 60.0)}
+LID_OFF = ("lid", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn")
 SERVICE = (("bs5191_fuse_0", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus", "w_h2_bplus", "fuseholder_bplus")),
            ("bs2151_fuse_0", ("nut_2151_chg", "lug_pos_chg", "w_p1b")),
            ("bs2151_fuse_1", ("nut_2151_inv", "lug_pos_inv", "w_p3", "ring_pos_load", "w_ring_load", "w_h2_load", "fuseholder_load")))
 # mating contacts that a swept part legitimately starts in; the flex is flexible and fed through after (v16 rule)
-ALLOW = [("w_", ""), ("flex_ccs", ""), ("bs2151_", "bs2151_"), ("bs5191_", "bs5191_"), ("relay_tab", "plug_relay"),
+ALLOW = [("w_", ""), ("tie_", ""), ("flex_ccs", ""), ("bs2151_", "bs2151_"), ("bs5191_", "bs5191_"), ("relay_tab", "plug_relay"),
          ("plug_c13", "term_chg_c14"), ("plug_led", "ledboard_hdr")]
 
 def tool_check(cyl, placed, skip):
@@ -176,7 +177,7 @@ def main(parts=None):
         placed.update(mv)
         # tools
         for k in mv:
-            if k in TOOL_Z or (k.startswith("screws_bridge") and k == "screws_bridge"):
+            if k in TOOL_Z:
                 res = []
                 for s in mv[k].solids():
                     bb = s.bounding_box()
@@ -193,7 +194,7 @@ def main(parts=None):
                 sock = Pos(cx, cy, z0 + 60.0) * Cylinder(od / 2, 120.0) - Pos(cx, cy, z0 + 60.0) * Cylinder(od / 2 - 2.0, 120.0)
                 skip = (k, "bolt_", "bs5191_stud", "bs2151_stud")
                 if k == "nut_2151_m10":
-                    skip += ("sb175", "g10_sb_cheek", "screws_sb_cheek", "bs2151_fuse")          # bench: fitted before them
+                    skip += ("sb175", "bs2151_fuse")          # bench: fitted before them
                 res = tool_check(sock, placed, skip)
                 ok &= not res
                 lines.append(f"    socket {od:.1f} mm on {k}: " + ("clear" if not res else "BLOCKED by " + ", ".join(f"{a} ({v} mm3)" for a, v in res)))

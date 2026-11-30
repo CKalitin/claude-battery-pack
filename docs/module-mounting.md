@@ -3,7 +3,7 @@
 Brief (Chris, 2026-11-30): "extreme iteration on module mounting … the best part is no part … it must be beautiful … properly constrained … professional guidelines where they fit a hobby pack."
 Blog post: [It Must Be Beautiful](https://ckalitin.github.io/posts/must-be-beautiful/) (an elegant design gets the function with the least complexity; a loose wire ended UBC Solar's FSGP 2025).
 
-**Result: the cassette.** One bent aluminium **cell tray** + two identical **top rails** + the two end plates and four rods we already had. It deletes the G10 floor ($97–105), the G10 frame ($96), 4 standoffs and 4 studs; it adds 3 mid standoffs with set screws and screws. Live SCS prices (guest quote 2026-11-30): tray $65.06, rails 2 × $33.26, end plates 2 × $54.83. **$132 of bent aluminium replaces $193 of G10.** Every cell is held in all six directions by metal, not by friction, and the module is fixed at the front and free to grow at the rear.
+**Result: the cassette.** One bent aluminium **cell tray** + two identical **top rails** + the two end plates and four rods we already had. It deletes the G10 floor ($97–105), the G10 frame ($96), 4 standoffs and 4 studs; it adds 3 mid standoffs with set screws and screws. Live SCS prices (guest quote 2026-11-30): tray $65.06, rails 2 × $33.26, end plates 2 × $54.83. **$132 of bent aluminium + a $16 liner replaces $193 of G10 (≈ −$45).** Every cell is held in all six directions by metal, not by friction (cells 2 and 7 have only 6 mm of rail flange on one side), and the module is fixed at the front and free to grow at the rear.
 
 | ![module](../versions/v17-option-d/renders/v17b_06_module.jpg) | ![exploded](../versions/v17-option-d/renders/v17b_07_exploded.jpg) |
 |---|---|
@@ -53,7 +53,7 @@ Load cases: 1 g and 5 g handling (v14 rule); 10 g, 11 ms; 0.10 m drop (≈ 37 g,
 - **Top rails** (5052 .090, 1 bend, the same part turned 180°): flange 0.5 mm over the cell shoulders (up), web beside the cells (sideways). The web drops into a slot in each end plate, so it can't twist. The four deck-1 standoffs clamp it: **no new fastener at the ends**.
 - **Deck standoffs:** 4 M4 male-female (8 mm male goes through the rail into the end-plate nyloc, so one part clamps rail, plate and deck) and 3 F-F mid supports on set screws in the rails' M4 taps. The mids tie the rails to deck 1 and triple its first mode.
 - **End-plate feet:** two 10 × 3.8 mm feet per plate drop through the tray *and* the shell floor. Lengthways load goes end plate → shell floor directly.
-- **Exact constraint:** the front end plate is the datum. −y feet locate y (0.15 mm), +y feet float (0.6 mm). Rear slots (feet, screws, rails, deck 1) give 3 mm for swelling. The LED gap never changes because the front never moves.
+- **Exact constraint:** the front end plate is the datum. −y feet locate y (0.15 mm), +y feet float (0.6 mm). Rear slots (feet, screws, rails, deck 1) give 3 mm; the rod ends stop it at **2.8 mm** (checked by moving the rear end plate, rods and nuts in `clearance_v17.py`; the pre-review model only had 0.96 mm). The LED gap never changes because the front never moves.
 - **Locks:** ISO 10511 thin nylocs in the T-slots instead of square nuts. Same count.
 - **Insulation:** PET wrap + one folded Mylar sheet below and one above (0.25 mm). Tray and rails are bare aluminium.
 - The rail has a 47 mm notch so it stays ≥ 7 mm from the pack − arm and riser.
@@ -65,7 +65,7 @@ Load cases: 1 g and 5 g handling (v14 rule); 10 g, 11 ms; 0.10 m drop (≈ 37 g,
 | Added for the cell mount: tray, 2 rails, Mylar liner | +4 |
 | **Cell mount** | **−6** |
 | Added for deck 1 (bounce, rail tie): 3 standoffs, 3 set screws, 3 screws | +9 |
-| **Net** | **+3 pieces, −$61 of SCS parts** |
+| **Net** | **+3 pieces, ≈ −$45 of SCS parts** (−$61 before the $16.34 liner) |
 
 The mids are optional for the cells and earn their place on deck 1 (24 → 81 Hz) and on the rails sideways (3.6 → 12 g). Cheapest cut if Chris wants fewer: drop (−70, −57.5) → 48 Hz (−3 pieces). Not simulated: the rail's sideways strength without that tie; it is the one nearest the notch.
 
@@ -94,7 +94,7 @@ Peak cell motion inside the module (Coulomb friction + gapped elastic stops, `sh
 
 Elastic limit of both rails upwards: ≈ 1.6 kN. The 10 g pulse stays elastic (0.4 kN); a 0.10 m upside-down drop (3.7 kN) and 33 g (5.7 kN) bend the rails locally but the cells stay put. Replace the rails after a hard drop: $33 each.
 
-**Rod height sweep** (end-plate bow at 300 kgf, rods at cell centre ± z): ±37 0.202, ±46 0.151, **±54 0.121**, ±61 0.113 mm. Kept ±54: ±61 would hit the rails and the tray.
+**Rod height sweep** (end-plate bow at 300 kgf, rods at cell centre ± z): ±37 0.202, ±46 0.151, **±54 0.121**, ±61 0.113 mm. As built ±51.5 (nut clearance for the float; between ±46 and ±54, ≈ 0.13 mm): ±61 would hit the rails and the tray.
 
 ## 6. Traps
 - **T1** A frame looks like a constraint in CAD. Compute its stiffness.

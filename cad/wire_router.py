@@ -10,18 +10,16 @@ from scipy.spatial import cKDTree
 import pyvista as pv
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 STL = os.path.join(HERE, "out_tower17", "stl")
-LO, HI = np.array([-168., -90., 222.]), np.array([178., 90., 338.]); VX = 1.0
+LO, HI = np.array([-168., -90., 222.]), np.array([178., 90., 343.]); VX = 1.0
 H, CLEAR, WCLEAR = 2.0, 0.9, 0.35
 LEADDEF = 6.0
 TW = 0.01
 # straight trunk lines the wires are pulled onto (tidy, parallel runs; cable ties every 50 mm)
-GUIDES = {"w_p1b": ((-118, -27.2, 299.2), (4, -27.2, 299.2)), "w_p3": ((-118, -27.2, 292.4), (4, -27.2, 292.4)), "w_h2_bplus_b": ((88, -24.2, 326.5), (-44, -24.2, 326.5)),
-          "w_h2_load_a": ((82, -27.4, 318.2), (2, -27.4, 318.2)), "w_h4_btn": ((-129, -26, 313), (-129, 36, 313)), "w_h4_ntc": ((2, 61.5, 319), (80, 60.4, 317)),
-          "w_h7_coax": ((12, 11, 321), (48, 11, 321))}
-SLACK = {'w_p1a': 1.13, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.0, 'w_a2_ac_out': 1.1, 'w_a3_pe_out': 1.25, 'w_a3_pe_in': 1.0, 'w_h2_load_b': 1.2, 'w_h2_bplus_b': 1.02, 'w_h1_shunt': 1.0, 'w_h3_cn301': 1.15, 'w_h4_btn': 0.97, 'w_h2_bplus_a': 0.97, 'w_p2': 1.0}
+GUIDES = {"w_p1b": ((-104, -27.8, 286.2), (2, -27.8, 286.2)), "w_p3": ((-104, -27.8, 279.8), (2, -27.8, 279.8)), "w_h4_led": ((30, -23.6, 319.0), (80, -23.6, 317.0)), "w_h2_gnd": ((-104, -27.8, 290.4), (2, -27.8, 290.4))}
+SLACK = {'w_h7_coax': 1.02, 'w_p1a': 1.13, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.0, 'w_a2_ac_out': 1.1, 'w_a3_pe_out': 1.25, 'w_a3_pe_in': 1.0, 'w_h1_shunt': 1.0, 'w_h3_cn301': 1.15, 'w_h4_btn': 0.97, 'w_p2': 1.05, 'w_h2_load_a': 1.05, 'w_h2_bplus_b': 1.0, 'w_h2_load_b': 1.04, 'w_h3_coil': 1.08, 'w_h2_gnd': 0.94, 'w_h4_led': 0.95, 'w_h4_ntc': 1.4}
 
-KEEPOUT = [(-157.0, -147.0, 43.2, 52.8, 222.0, 330.0),            # driver to the rear +y deck-1 screw
-           (112.5, 153.0, -19.4, 42.0, 283.0, 338.0)]                   # Z-strap lift-out (service disconnect)
+KEEPOUT = [(-157.0, -147.0, 43.2, 52.8, 222.0, 334.0),            # driver to the rear +y deck-1 screw
+           (112.5, 153.0, -19.4, 42.0, 283.0, 341.0)]                   # Z-strap lift-out (service disconnect)
 def obstacle_field(skip, only=None, zones=()):
     dims = np.ceil((HI - LO) / VX).astype(int) + 1; occ = np.zeros(dims, bool); rng = np.random.default_rng(0)
     for f in sorted(glob.glob(os.path.join(STL, "*.stl"))):
@@ -60,10 +58,14 @@ def radius(p):
     a, b, c = p[:-2], p[1:-1], p[2:]; l1, l2, l3 = (np.linalg.norm(x, axis=1) for x in (b - a, c - b, c - a))
     ar = np.linalg.norm(np.cross(b - a, c - a), axis=1); return l1 * l2 * l3 / np.maximum(2 * ar, 1e-9)
 
+RAW = ("w_h7_coax",)                                         # thin coax: plain spline through its waypoints
+def raw(pts):
+    from scipy.interpolate import CubicSpline
+    p = np.array(pts, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; cs = CubicSpline(s, p); return cs(np.linspace(0, s[-1], max(8, int(s[-1] / H))))
 MAINS = ("w_a1_ac_in", "w_a2_ac_out", "w_a3_pe_in", "w_a3_pe_out")
 FREE = ("w_h4_led", "w_h7_coax", "w_a3_pe_in", "w_a3_pe_out", "w_h2b_chassis", "w_h6_fan")          # leads that end in the front / rear zones
 COPPER = ("bus_", "strap_main", "bs2151_", "bs5191_", "lug_", "ring_pos", "ring_neg", "shunt_", "bolt_", "nut_", "hw_", "sb175_contact", "relay_tab", "plug_j", "plug_cn1", "plug_cn3", "plug_led", "fuseholder", "ntc", "bms_")
-def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None, guide=None, F2=None, box=None):
+def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None, guide=None, F2=None, box=None, n_=''):
     """Adam on the node positions; penalties ramp up. lead nodes stay on the connector axes."""
     n = len(p); k = min(max(2, int(round(lead / H)) + 1), max(1, (n - 3) // 2)); p = p.copy(); hs = np.linalg.norm(np.diff(p, axis=0), axis=1).mean()
     if ends:
@@ -87,7 +89,7 @@ def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None, guide=None
             dd_, ia = att[0].query(q); m_ = (dd_ < 25) * sw; g += (0.01 * m_)[:, None] * (q - att[1][ia])
         if guide is not None:
             a_, b_ = (np.array(x, float) for x in guide); d_ = b_ - a_; u_ = (q - a_) @ d_ / (d_ @ d_); in_ = ((u_ > 0) & (u_ < 1)) * sw
-            g += (0.12 * in_)[:, None] * (q - (a_ + u_[:, None] * d_))
+            g += ((0.6 if n_ == 'w_h7_coax' else 0.12) * in_)[:, None] * (q - (a_ + u_[:, None] * d_))
         if F2 is not None:
             v2, g2 = F2(q); o2 = np.maximum(0, r + 6.4 - v2) * sw; g -= (45 * w * o2)[:, None] * g2
         if box is not None:
@@ -107,15 +109,16 @@ def main(rounds=5):
     f2 = f.replace('sdf', 'sdf_cu'); d2_ = np.load(f2) if os.environ.get('SDF_CACHE') and os.path.exists(f2) else obstacle_field(('w_', 'antenna', 'tie_'), COPPER); np.save(f2, d2_); F2 = Field(d2_)
     P, L0s = {}, {}
     for n, w in W.items():
-        p = resample(w["pts"]); P[n] = p
+        p = raw(w["pts"]) if n in RAW else resample(w["pts"]); P[n] = p
         L0s[n] = np.linalg.norm(np.diff(np.array(w['pts']), axis=0), axis=1).sum() * SLACK.get(n, 0.8)
     for it in range(rounds):
         mv = 0.
         for n, w in W.items():
+            if n in RAW: continue
             oth = [(P[m], W[m]["r"]) for m in W if m != n and not h.same_group(n, m)]
             O = np.vstack([a for a, _ in oth]); R = np.concatenate([np.full(len(P[m]), W[m]['r'] + (6.0 if (m in MAINS) != (n in MAINS) else 0.0)) for m in W if m != n and not h.same_group(n, m)]); tr = cKDTree(O)
             old = P[n]; g_ = [P[m] for grp in h.BUNDLES if n in grp for m in grp if m != n]; att = (cKDTree(np.vstack(g_)), np.vstack(g_)) if g_ else None
-            q = relax(resample(old), w["r"], w["rmin"], F if n in MAINS or n in ("w_h2_bplus_a", "w_h4_btn") else FK, (tr, R, O), att, w.get("lead", LEADDEF), w["ends"], 700 if it < rounds - 1 else 1500, L0s[n], GUIDES.get(n), F2 if n in MAINS else None, None if n in FREE else (154.6, 78.2))
+            q = relax(resample(old), w["r"], w["rmin"], F if n in MAINS or n in ("w_h2_bplus_a", "w_h4_btn") else FK, (tr, R, O), att, w.get("lead", LEADDEF), w["ends"], 700 if it < rounds - 1 else 1500, L0s[n], GUIDES.get(n), F2 if n in MAINS else None, None if n in FREE else (154.6, 78.2), n)
             P[n] = q; mv = max(mv, np.abs(resample(q)[: len(old)] - old[: len(resample(q))]).max() if len(q) == len(old) else 9)
         print(f"round {it}: max move {mv:.2f} mm, {time.time() - t0:.0f} s", flush=True)
     out = {}

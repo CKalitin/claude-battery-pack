@@ -1,7 +1,7 @@
 """Claude battery pack v17, option D (D39): 4S2P EVE LF105, everything above the cells inside the module footprint
 (x ±156, y ±79 incl. end plates). MEAN WELL NPB-360-12TB flat on deck 1, NTS-400P-112 flat on deck 2, 40 mm fan at the
 rear wall, TE F4 charger relay in the rear +y corner, power-bay strip along -y open to the lid (cad/bay17.py), BMS board
-140 x 65 on a G10 bridge over the inverter, lid C14 inlet + NEMA 5-15R over the front corner. Harnesses: cad/harness17.py.
+215 x 65 BMS board on 4 x 45 mm posts over the inverter (no bridge), lid C14 inlet + NEMA 5-15R over the front corner. Harnesses: cad/harness17.py.
 Source of truth for the layout: cad/analysis/converter_packing.py opt_D(); deviations are listed in
 versions/v17-option-d/README.md.
 Units mm. x = length (front +x), y = width, z = up. Module centred at x = 0. Body bottom at z = 0.
@@ -42,7 +42,7 @@ G10_FLOOR = 0.187 * IN    # 4.750
 G10_FRAME = 0.187 * IN    # 4.750
 G10_TOP = 0.010 * IN      # 0.254  Mylar cell-top sheet
 G10_SPACER = 0.010 * IN   # 0.254  Mylar cell insulators
-G125 = 0.125 * IN         # 3.175  deck 1, deck 2, bay plate, BMS bridge ⚠️ .125 out of stock at SCS Nov 2026
+G125 = 0.125 * IN         # 3.175  deck 1, deck 2, bay plate ⚠️ .125 out of stock at SCS Nov 2026
 CU = 0.125 * IN           # 3.175  every copper part
 ACR_DIFF = 0.118 * IN
 ACR_PIPE = 0.118 * IN
@@ -101,18 +101,16 @@ Z_TERM = Z_CELL + CELL_TOT
 Z_G10TOP = Z_CBODY
 Z_BB = Z_TERM                                                    # 206.85
 Z_COP = Z_BB + CU                                                # 210.0 collector / series bar top
-ROD_Z = [Z_CELL + 0.5 * CELL_BODY - 0.293 * 185.5, Z_CELL + 0.5 * CELL_BODY + 0.293 * 185.5]   # symmetric about the cell centre
+ROD_Z = [Z_CELL + 0.5 * CELL_BODY - 51.5, Z_CELL + 0.5 * CELL_BODY + 51.5]   # symmetric about the cell centre
 Z_D1 = Z_DECK1 + G125                                            # deck 1 top 221.62
 CHG = (182.7, 96.0, 49.0)                                        # MEAN WELL NPB-360-12TB (NPB-360-SPEC 2026-07-06)
 INV = (186.0, 100.5, 34.0)                                       # MEAN WELL NTS-400P-112 (SPEC 2026-03-26)
-Z_D2 = Z_D1 + CHG[2] + 2.5 + G125                                # deck 2 top 276.3
+Z_D2 = Z_D1 + 51.5 + G125                                        # 50 mm posts + 1.5 washer: the inverter's screw heads (2.0) sit over the charger (50.0 tried 2026-11-30: heads foul it)                                # deck 2 top 276.3
 Z_DECK2 = Z_D2 - G125
 Z_INVT = Z_D2 + INV[2]                                           # 310.3
-Z_BRIDGE = Z_INVT + 1.0                                          # BMS bridge underside 311.3
-Z_BRT = Z_BRIDGE + G125
-Z_BMS = Z_BRT + 1.0                                              # board underside 315.5 (1 mm standoffs: Mini-Fit Jr mated 13.8 tall, pcb 2026-11-29)
+Z_BMS = Z_D2 + 45.0                                              # board underside on 45 mm M3 posts (THT tails 8.2 mm above the inverter case, rule 7): the board is the bridge
 Z_BMST = Z_BMS + 1.6
-LID_IN = 333.0                                                   # lid inside face (spec/interface.md §3)
+LID_IN = 337.7                                                   # lid inside face (spec/interface.md §3)
 H = LID_IN + T                                                   # lid outer top 334.6
 # copper plane of the power bay (bay17): G10 bay plate on 25.0 mm nylon standoffs
 Z_P0 = Z_D1 + 25.0 + G125                                        # copper plane bottom 249.8
@@ -164,18 +162,18 @@ ZB = 40.0
 ROWS_F = 34
 ROWS_R = 36
 HOLE_D = 4.8
-FAN_GRID_D = 4.8                                                 # rear holes in front of the 40 mm fan (open cooling item)
+FAN_GRID_D = 6.1                                                 # rear holes in front of the fan: 0 parts; web 1.68 vs 1.59 (half of .125) ⚠️ SCS rule to confirm on upload
 SCREW_CLR = 4.5
 def node(k, j):
     return GRID_Y0 + j * PITCH, ZB + k * PITCH
-MID_K = 15
+MID_K = 19                                                       # z 187.8 (was k 15, z 156.7): the tab blocked the upper rear rods when the cells swell (review 2026-11-30)
 TOP_SCREW_K = 35                                                 # z 312.35: above the LED board and light pipe (PE lug)
 SCREW_KJ = [(0, 0), (0, COLS - 1), (0, (COLS - 1) // 2), (MID_K, 0), (MID_K, COLS - 1), (TOP_SCREW_K, 0), (TOP_SCREW_K, COLS - 1)]
 SCREW_YZ = [node(k, j) for (k, j) in SCREW_KJ]
 PE_YZ = node(TOP_SCREW_K, COLS - 1)                              # front plate, +y top screw = chassis PE lug
 FAN40 = (40.0, 20.0)
-FAN_Y, FAN_Z = 10.0, Z_D2 + 1.2 + 20.0                           # fan centre (packing: y -10..30)
-FAN_SCREW_YZ = [(FAN_Y + sy * 16.0, FAN_Z + sz * 16.0) for sy in (-1, 1) for sz in (-1, 1)]
+FAN_Y, FAN_Z = GRID_Y0 + 11 * PITCH, ZB + 33 * PITCH                           # fan centre (packing: y -10..30)
+FAN_SCREW_YZ = [(FAN_Y + sy * 2 * PITCH, FAN_Z + sz * 2 * PITCH) for sy in (-1, 1) for sz in (-1, 1)]   # grid nodes; fan holes at 16.0: 0.44 mm inside the 4.3 hole
 FAN_R = 20.0                                                     # fan opening radius: grid holes inside it feed the fan
 PIPE_Z, PIPE_SLOT = ZB + (ROWS_F - 1) * PITCH + 6.6, 3.2         # 303.4
 TAB_H = 10.0
@@ -210,7 +208,7 @@ def front_holes():
     skip = set(SCREW_KJ) | text_mask()
     return [node(k, j) for k in range(ROWS_F) for j in range(COLS) if (k, j) not in skip]
 
-PANEL_Y = 80.0                                                   # LED board / diffuser half-width (drops in past the lips)
+PANEL_Y = 81.8                                                   # LED board / diffuser half-width (drops in past the lips)
 def air_holes():
     """Checkerboard holes through diffuser + LED board. The control board left the front board in option D: no keep-outs."""
     skip = set(SCREW_KJ) | text_mask()
@@ -306,9 +304,9 @@ SB_HOUS = (55.6, 25.4)
 # lid connectors: name: (x, y, sx, sy, depth below the lid inside face, clinch-nut axis)
 CONN_HOLE = 7.5
 CONNS = {
-    "inlet_iec_c14": (144.0, 0.0, 20.0, 27.0, 25.0, "x"),       # packing (138, 20): moved off the 5191 fuse / lid facet
-    "outlet_nema515": (138.0, 42.0, 30.0, 38.0, 30.0, "x"),     # packing (138, 58)
-    "pushbutton": (-120.0, -52.0, 19.0, 19.0, 30.0, "n"),
+    "inlet_iec_c14": (141.0, 0.0, 20.0, 27.0, 25.0, "x"),       # packing (138, 20): moved off the 5191 fuse / lid facet
+    "outlet_nema515": (141.0, 42.0, 30.0, 38.0, 30.0, "x"),     # packing (138, 58)
+    "pushbutton": (-120.0, -47.0, 19.0, 19.0, 30.0, "n"),
 }
 
 def conn_holes(c):
@@ -402,7 +400,7 @@ def plate(front):
             Circle(SCREW_CLR / 2, mode=Mode.SUBTRACT)
         if not front:
             with Locations(*FAN_SCREW_YZ):
-                Circle(1.7, mode=Mode.SUBTRACT)
+                Circle(1.45, mode=Mode.SUBTRACT)
         if front:
             with Locations((0, PIPE_Z)):
                 SlotCenterToCenter(2 * abs(GRID_Y0) - PIPE_SLOT, PIPE_SLOT, mode=Mode.SUBTRACT)
@@ -445,23 +443,28 @@ def imd_stack():
     return screw, star, nut
 
 def feet():
+    """4 x push-on rubber edge trim (catalog U profile for 3.2 mm) on the plates' legs: can't peel off like stick-on dots."""
     out = []
     for x in (XF + PT / 2, XR - PT / 2):
         for s in (-1, 1):
-            out.append(cyl_z(x, s * (PW / 2 - LEG / 2), PZ0 - 2.0, PZ0, 4.0))
+            yc = s * (PW / 2 - LEG / 2)
+            t = box(x - PT / 2 - 2.0, x + PT / 2 + 2.0, yc - 6.0, yc + 6.0, PZ0 - 2.0, PZ0 + 8.0) - box(x - PT / 2, x + PT / 2, yc - 8.0, yc + 8.0, PZ0, PZ0 + 9.0)
+            out.append(t)
     return Compound(out)
 
 # ======================= front zone: LED board only =======================
 LED_HDR_Y = -60.0
-def _front_panel(x0, x1):
-    p = box(x0, x1, -PANEL_Y, PANEL_Y, ZB - 4.0, PIPE_Z - ACR_PIPE / 2 - 1.0)
+LEDB_Y = 80.0                                                    # LED board half-width (pcb, spec §5); only the diffuser is PANEL_Y wide
+def _front_panel(x0, x1, hw=PANEL_Y):
+    p = box(x0, x1, -hw, hw, ZB - 4.0, PIPE_Z - ACR_PIPE / 2 - 1.0)
     for (y, z) in SCREW_YZ:
         if abs(y) < 1e-6:
             p -= box(x0 - 1, x1 + 1, -5.4, 5.4, ZB - 5, z + TAB_H / 2 + 0.4)
         else:
             p -= box(x0 - 1, x1 + 1, math.copysign(TAB_END - 0.4, y), math.copysign(PANEL_Y + 1, y), z - TAB_H / 2 - 0.4, z + TAB_H / 2 + 0.4)
     for (y, z) in air_holes():
-        p -= cyl_x(x0 - 1, x1 + 1, y, z, 3.0)
+        if abs(y) + 4.0 <= hw:
+            p -= cyl_x(x0 - 1, x1 + 1, y, z, 3.0)
     for (y, z) in panel_screw_yz():
         p -= cyl_x(x0 - 1, x1 + 1, y, z, 1.7)
     return p
@@ -470,14 +473,14 @@ def diffuser():
     return _front_panel(XD0, XD1)
 
 def led_board():
-    return _front_panel(XL0, XL0 + 1.6)
+    return _front_panel(XL0, XL0 + 1.6, LEDB_Y)
 
 def led_spacers():
     """4 x 3 mm spacers on the panel screws, LED board -> diffuser (spec/interface.md §5)."""
     return Compound([cyl_x(XL0 + 1.6, XD0, y, z, 2.75) - cyl_x(XL0, XD0 + 1, y, z, 1.5) for (y, z) in panel_screw_yz()])
 
 def led_header():
-    """LED link header on the board's back, top edge, mating from above (Micro-Fit 1x3 envelope)."""
+    """LED link header on the board's back, top edge, mating from above (Mini-Fit Jr 2x2 envelope)."""
     return box(XL0 - 6.0, XL0, LED_HDR_Y - 6.0, LED_HDR_Y + 6.0, 290.0, 298.0)
 
 def panel_mount():
@@ -616,10 +619,10 @@ def rods():
     r, n = [], []
     for y in (-ROD_Y, ROD_Y):
         for z in ROD_Z:
-            r.append(cyl_x(-STACK_L / 2 - 5.5, STACK_L / 2 + 7.0, y, z, ROD_D / 2))
+            r.append(cyl_x(-STACK_L / 2 - 5.2, STACK_L / 2 + 7.0, y, z, ROD_D / 2))
             for s in (-1, 1):
                 x0 = s * STACK_L / 2
-                hx = Pos(x0 + (0 if s > 0 else -5.0), y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(10.0 / math.sqrt(3), 6), 5.0)
+                hx = Pos(x0 + (0 if s > 0 else -5.0), y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(10.0 / math.sqrt(3), 6, rotation=30), 5.0)   # flats up/down: clear of the wall tabs in swelling
                 if s > 0:
                     hx += cyl_x(x0 + 5.0, x0 + 6.0, y, z, 4.4)                # front: nyloc collar
                 n.append(hx - cyl_x(x0 - 1, x0 + 1, y, z, ROD_D / 2) - cyl_x(x0 - s * 1, x0 + s * 8, y, z, ROD_D / 2))
@@ -718,7 +721,7 @@ def tap_screws():
 
 FLEX_Y = -17.0
 FLEX_TAIL_X = (-125.5, -118.5)
-BMS = (-105.0, 55.0, -20.0, 45.0)                                # board x0 x1 y0 y1, 160 x 65 (pcb final rev A, 2026-11-30); was 140 x 65 (spec/interface.md §4, spec/requests/pcb-bms-minifit.md)
+BMS = (-105.0, 108.4, -20.0, 45.0)                                # rev B 213.4 x 65: +x edge 0.7 inside the 5191 fuse lift-out (x 109.1); rev A was 160 x 65 on a bridge
 J1_Y = 24.5
 
 def sense_flex():
@@ -753,9 +756,8 @@ INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1)
 RELAY = (-156.0, -126.2, 53.2, 79.0)
 RELAY_SCREW_XY = (-141.0, 66.0)
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (95.0, -25.0)]
-D2_POST_XY = [(-150.0, -15.0), (-150.0, 38.0), (104.5, -20.0), (115.0, 74.0)]
-BRIDGE_POST_XY = [(-109.0, -19.0), (-109.0, 40.0), (105.0, -12.0), (105.0, 40.0)]      # spec/interface.md §4; -x/-y post y -14 -> -19 (PP45)
-BMS_HOLE_XY = [(-100.0, -15.0), (50.0, -15.0), (-100.0, 40.0), (50.0, 40.0)]
+D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (104.5, -20.0), (115.0, 74.0)]
+BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
 def deck1():
@@ -774,8 +776,14 @@ def deck1():
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     return t
 
+TIE_X = (-96.0, -46.0, 4.0)                                        # every 50 mm on the wire shelf (cable ties, nibs up)
+SHELF = (-104.0, 10.0, -33.0)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
+def tie_holes():
+    """Pairs of Ø3.2 holes each side of the shelf wires."""
+    return [(x, y) for x in TIE_X for y in (-24.0, -31.6)]
+
 def deck2_outline():
-    return [(-FX, -21.5), (-113.5, -21.5), (-113.5, -23.0), (-104.5, -23.0), (-104.5, -21.5), (98.0, -21.5), (98.0, -24.5), (109.0, -24.5), (109.0, -21.5), (108.0, -21.5), (108.0, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
+    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (98.0, -21.5), (98.0, -24.5), (104.0, -24.5), (109.0, -21.5), (108.0, -21.5), (108.0, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
             (-126.0, 44.0), (-FX, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():
@@ -784,6 +792,8 @@ def deck2():
     t -= box(FLEX_TAIL_X[0] - 1, FLEX_TAIL_X[1] + 1, -20.0, -17.0, Z_DECK2 - 1, Z_D2 + 1)
     for (x, y) in D2_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 2.2)
+    for (x, y) in tie_holes():
+        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.6)
     for (x, y) in INV_SCREW_XY + BRIDGE_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.7)
     return t
@@ -842,22 +852,15 @@ def fan():
     for k in range(7):                                               # blades
         f += Pos(x0 + FAN40[1] / 2, FAN_Y, FAN_Z) * Rot(k * 360 / 7, 0, 0) * Pos(0, 0, 13.0) * Rot(0, 0, 38) * box(-6.5, 6.5, -0.5, 0.5, -5.0, 5.0)
     f += box(x0 + FAN40[1] - 2.0, x0 + FAN40[1] - 1.0, FAN_Y - 19.5, FAN_Y + 19.5, FAN_Z - 1.2, FAN_Z + 1.2) + box(x0 + FAN40[1] - 2.0, x0 + FAN40[1] - 1.0, FAN_Y - 1.2, FAN_Y + 1.2, FAN_Z - 19.5, FAN_Z + 19.5)
-    for a in range(5):
-        f += Pos(x0 + 10, FAN_Y, FAN_Z) * Rot(a * 72, 0, 0) * Pos(0, 0, 13.4) * Rot(0, 0, 30) * Box(1.5, 8, 11)
-    for (y, z) in FAN_SCREW_YZ:
-        f -= cyl_x(x0 - 1, x0 + FAN40[1] + 1, y, z, 1.7)
+    for sy in (-1, 1):
+        for sz in (-1, 1):
+            f -= cyl_x(x0 - 1, x0 + FAN40[1] + 1, FAN_Y + sy * 16.0, FAN_Z + sz * 16.0, 2.15)      # fan's own Ø4.3 holes
     return f
 
 def fan_screws():
-    out = []
-    for (y, z) in FAN_SCREW_YZ:
-        xo = XR - PT
-        out.append(cyl_x(xo - 1.65, xo, y, z, 2.85) + cyl_x(xo, FAN_X0 + FAN40[1] + 3.5, y, z, 1.45))
-    return Compound(out)
-
-def fan_nuts():
-    x = FAN_X0 + FAN40[1]
-    return Compound([cyl_x(x, x + 3.0, y, z, 3.1) - cyl_x(x - 1, x + 5, y, z, 1.45) for (y, z) in FAN_SCREW_YZ])
+    """4 x M3 x 25 from inside, into M3 taps in the rear plate at grid nodes: no nuts, nothing outside but flush screw ends."""
+    xi = FAN_X0 + FAN40[1]
+    return Compound([cyl_x(xi, xi + 1.65, y, z, 2.85) + cyl_x(XR - PT + 0.2, xi, y, z, 1.45) for (y, z) in FAN_SCREW_YZ])
 
 # ---- charger stop relay: TE V23134-B1052-C642 (Mini ISO, bracket) ----
 RELAY_PINS = {"30": (-141.0, 59.0), "87": (-141.0, 73.0), "86": (-146.0, 66.0), "85": (-136.5, 66.0)}   # ⚠️ pin map from ISO 7588 layout, not read
@@ -878,17 +881,13 @@ def relay():
 # ---- BMS bridge + board envelope (pcb lane; connectors J1-J9, spec/interface.md §4) ----
 # Molex Mini-Fit Jr 5569 right-angle headers (tin), courtyards from pcb's placement (spec/requests/pcb-bms-minifit.md, 2026-11-29)
 # J6 is a 2x3 (0039300060) so the relay harness can't mate with J3 or J5 (keying, pcb 2026-11-29)
-BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), courtyard depth into the board); pcb 2026-11-30
-    "j2": ("-x", (-10.04, 9.04), 22.34), "j3": ("-y", (-77.34, -66.66), 22.34), "j4": ("+x", (21.25, 27.75), 22.34),
-    "j5": ("+x", (-5.84, 4.84), 22.34), "j6": ("+y", (-70.45, -55.55), 22.34), "j7": ("+y", (-48.25, -41.75), 22.34),
-    "j8": ("+y", (-37.25, -30.75), 22.34), "j9": ("+y", (-26.25, -19.75), 22.34),
+BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), depth); agreed with pcb 2026-11-30 (rev B in progress)
+    "jg": ("-y", (-94.25, -87.75), 22.34), "j2": ("-y", (-85.1, -66.0), 22.34), "j5": ("-y", (12.66, 23.34), 22.34), "j4": ("-y", (84.25, 90.75), 22.34),
+    "j3": ("-y", (92.9, 107.8), 22.34), "j6": ("+y", (-70.45, -55.55), 22.34), "j7": ("+y", (-48.25, -41.75), 22.34),
+    "j8": ("-x", (4.25, 10.75), 22.34), "j9": ("+y", (66.75, 73.25), 22.34),
 }
 MF_H = 13.8                                                      # mated height above the board (Molex 55690002-SD)
 MF_PLUG = 14.0                                                   # 5557 receptacle + latch past the board edge ⚠️ envelope
-BMS_THT = [(-99.9, -82.7, -8.8, 7.8), (-76.0, -68.0, -14.8, 2.3), (32.7, 49.9, 22.5, 26.5), (32.7, 49.9, -4.5, 3.5),
-           (-69.2, -56.8, 22.7, 39.9), (-47.0, -43.0, 22.7, 39.9), (-36.0, -32.0, 22.7, 39.9), (-25.0, -21.0, 22.7, 39.9),
-           (-16.3, -5.7, 36.1, 43.2), (-14.2, 12.1, -13.3, -9.9)]       # THT tails (<= 2.76 below the board): bridge relief slots
-
 def jgeom(name):
     """-> (header box on the board, plug box outside the edge, wire exit point, outward unit vector)."""
     edge, (lo, hi), d = BMS_J[name]
@@ -904,25 +903,16 @@ def jgeom(name):
         return box(lo, hi, y0, y0 + d, *zh), box(lo + 0.5, hi - 0.5, y0 - L, y0, *zp), (c, y0 - L, ze), (0, -1)
     return box(lo, hi, y1 - d, y1, *zh), box(lo + 0.5, hi - 0.5, y1, y1 + L, *zp), (c, y1 + L, ze), (0, 1)
 
-ESP_UFL = (5.0, 11.0, Z_BMST + 3.2)                            # U.FL on the WROOM-1U (pcb 2026-11-29)
+ESP_UFL = (60.0, 11.0, Z_BMST + 3.2)                            # U.FL on the WROOM-1U (pcb 2026-11-29)
 
 def bms():
     p = {}
-    br = box(-112.0, 108.0, -21.0, 48.0, Z_BRIDGE, Z_BRT) + box(-113.0, -105.0, -22.5, -15.0, Z_BRIDGE, Z_BRT)   # ear for the -y rear post
-    for (x, y) in BRIDGE_POST_XY + BMS_HOLE_XY:
-        br -= cyl_z(x, y, Z_BRIDGE - 1, Z_BRT + 1, 1.7)
-    for (xa, xb, ya, yb) in BMS_THT:                                # relief slots for the board's THT tails (laser cut)
-        br -= box(xa - 1.0, xb + 1.0, ya - 1.0, yb + 1.0, Z_BRIDGE - 1, Z_BRT + 1)
-    p["g10_bms_bridge"] = br
-    p["bridge_posts"] = Compound([hexz(x, y, Z_D2, Z_BRIDGE, 6.0) - cyl_z(x, y, Z_D2 - 1, Z_BRIDGE + 1, 1.45) for (x, y) in BRIDGE_POST_XY])
-    p["screws_bridge_posts_bot"] = Compound([cyl_z(x, y, Z_DECK2 - 2.0, Z_DECK2, 2.8) + cyl_z(x, y, Z_DECK2, Z_D2 + 6.0, 1.45) for (x, y) in BRIDGE_POST_XY])
-    p["screws_bridge"] = Compound([cyl_z(x, y, Z_BRT, Z_BRT + 2.0, 2.8) + cyl_z(x, y, Z_BRIDGE - 6.0, Z_BRT, 1.45) for (x, y) in BRIDGE_POST_XY])
-    p["bms_standoffs"] = Compound([hexz(x, y, Z_BRT, Z_BMS, 5.5) - cyl_z(x, y, Z_BRT - 1, Z_BMS + 1, 1.45) for (x, y) in BMS_HOLE_XY])
-    p["screws_bms_bot"] = Compound([cyl_z(x, y, Z_BRIDGE - 0.9, Z_BRIDGE, 2.8) + cyl_z(x, y, Z_BRIDGE, Z_BRT + 1.4, 1.45) for (x, y) in BMS_HOLE_XY])
-    p["screws_bms"] = Compound([cyl_z(x, y, Z_BMST, Z_BMST + 2.0, 2.8) + cyl_z(x, y, Z_BRT + 1.6, Z_BMST, 1.45) for (x, y) in BMS_HOLE_XY])
+    p["bms_posts"] = Compound([hexz(x, y, Z_D2, Z_BMS, 5.0) - cyl_z(x, y, Z_D2 - 1, Z_BMS + 1, 1.45) for (x, y) in BMS_HOLE_XY])
+    p["screws_bms_bot"] = Compound([cyl_z(x, y, Z_DECK2 - 2.0, Z_DECK2, 2.8) + cyl_z(x, y, Z_DECK2, Z_D2 + 6.0, 1.45) for (x, y) in BMS_HOLE_XY])
+    p["screws_bms"] = Compound([cyl_z(x, y, Z_BMST, Z_BMST + 2.0, 2.8) + cyl_z(x, y, Z_BMS - 6.0, Z_BMST, 1.45) for (x, y) in BMS_HOLE_XY])
     x0, x1, y0, y1 = BMS
     pcb = box(x0, x1, y0, y1, Z_BMS, Z_BMST)
-    pcb = fillet(pcb.edges().filter_by(Axis.Z), 3.0)
+    pcb = fillet(pcb.edges().filter_by(Axis.Z), 1.5)
     for (x, y) in BMS_HOLE_XY:
         pcb -= cyl_z(x, y, Z_BMS - 1, Z_BMST + 1, 1.6)
     p["bms_pcb"] = pcb
@@ -930,16 +920,16 @@ def bms():
         p[f"bms_hdr_{n}"] = jgeom(n)[0]
     p["bms_hdr_j1"] = box(x0, -97.0, 18.4, 30.6, Z_BMST, Z_BMST + 2.0)     # Hirose FH12-12S-0.5SH(55)
     p["bms_usbc"] = box(-16.4, -5.6, 36.0, 45.0, Z_BMST, Z_BMST + 3.3)     # GCT USB4105-GF-A (J601, bench only)
-    p["bms_ac05"] = box(-14.0, 12.0, -16.1, -6.5, Z_BMST, Z_BMST + 8.0)   # R911 AC05 precharge resistor (body envelope ⚠️)
-    p["bms_k1101"] = box(-49.4, -40.6, 4.2, 19.8, Z_BMST, Z_BMST + 10.0)    # KEMET EE2 latching relay (charger relay coil drive)
-    p["bms_esp32"] = box(-13.6, 6.6, 7.2, 26.8, Z_BMST, Z_BMST + 3.2)      # ESP32-S3-WROOM-1U, antenna end +x
+    p["bms_ac05"] = box(56.0, 82.0, -16.1, -6.5, Z_BMST, Z_BMST + 8.0)   # R911 AC05 precharge resistor (body envelope ⚠️)
+    p["bms_k1101"] = box(-41.0, -32.2, 4.2, 19.8, Z_BMST, Z_BMST + 10.0)    # KEMET EE2 latching relay (charger relay coil drive)
+    p["bms_esp32"] = box(41.0, 61.2, 7.2, 26.8, Z_BMST, Z_BMST + 3.2)      # ESP32-S3-WROOM-1U, antenna end +x
     p["bms_l301"] = box(-61.5, -55.7, -16.2, -9.1, Z_BMST, Z_BMST + 3.0)    # buck inductor
     # every other top-side part <= 2.4 mm (pcb placement 2026-11-29)
     return p
 
 # ======================= detail: sockets, hex nuts (cosmetic, no envelope change) =======================
 SOCKETS = {"screws_term": (1, 3.0, 1.8), "screws_tap": (1, 2.0, 1.2), "screws_deck1": (1, 2.5, 1.3), "screws_d2_top": (1, 2.5, 1.3), "screws_bay_top": (1, 2.5, 1.3),
-           "screws_bridge": (1, 2.0, 1.2), "screws_bms": (1, 2.0, 1.2), "screws_hold": (-1, 2.5, 1.3), "screws_panel": (1, 1.5, 0.9), "screws_d2_bot": (-1, 2.5, 1.3), "screws_bay_bot": (-1, 2.5, 1.3)}
+           "screws_bms": (1, 2.0, 1.2), "screws_hold": (-1, 2.5, 1.3), "screws_panel": (1, 1.5, 0.9), "screws_d2_bot": (-1, 2.5, 1.3), "screws_bay_bot": (-1, 2.5, 1.3)}
 def socketize(comp, side, af, depth):
     """Hex socket + rounded rim on every vertical screw of a group."""
     out = []
@@ -1009,7 +999,6 @@ def build(harness=True):
     p["screws_inv"] = inverter_screws()
     p["fan_4020"] = fan()
     p["screws_fan"] = fan_screws()
-    p["nuts_fan"] = fan_nuts()
     p.update(bms())
     for k, v in lid_connectors().items():
         p[f"panel_{k}"] = v
