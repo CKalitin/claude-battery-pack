@@ -213,7 +213,17 @@ def air_holes():
     """Checkerboard holes through diffuser + LED board. The control board left the front board in option D: no keep-outs."""
     skip = set(SCREW_KJ) | text_mask()
     h = [node(k, j) for k in range(ROWS_F) for j in range(COLS) if (k, j) not in skip and (k + j) % 2 == 1]
-    return [(y, z) for (y, z) in h if abs(y) + 4.0 <= PANEL_Y]
+    h = [(y, z) for (y, z) in h if abs(y) + 4.0 <= PANEL_Y]
+    def near_notch(y, z, r=3.0, web=1.6):                                # no hole may break (or thin) a screw-tab notch (pcb's LED board review 2026-11-30)
+        for (sy, sz) in SCREW_YZ:
+            if abs(sy) < 1e-6:
+                x0, x1, z0, z1 = -5.4, 5.4, ZB - 5.0, sz + TAB_H / 2 + 0.4
+            else:
+                a, b_ = sorted((math.copysign(TAB_END - 0.4, sy), math.copysign(PANEL_Y + 1, sy))); x0, x1, z0, z1 = a, b_, sz - TAB_H / 2 - 0.4, sz + TAB_H / 2 + 0.4
+            dx, dz = max(x0 - y, 0, y - x1), max(z0 - z, 0, z - z1)
+            if math.hypot(dx, dz) < r + web: return True
+        return False
+    return [(y, z) for (y, z) in h if not near_notch(y, z)]
 
 def panel_screw_yz():
     """4 unlit text pixels, symmetric: clear of the rail slots, T-slots and rods in the end plate (SCS hole-to-edge 2.39 mm, 2026-11-30)."""

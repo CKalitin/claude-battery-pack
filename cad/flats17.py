@@ -240,9 +240,9 @@ def copper_flats(lines):
     lines.append(f"  copper pack Z joggle height {rise_out:.1f} mm {'OK' if 12.9 <= rise_out <= 95 else 'FAIL'}; riser flange pos {130 - 103:.0f}, neg {147.5 - 115:.0f} mm")
 
 # least web (hole to hole, hole to edge) and break-outs, measured on the 2D sections (review pass 2, N3: a hole broke out of deck 2 and no check saw it)
-WEB = {"g10": 1.6, "cu": 2.0, "al": 1.55}
+WEB = {"g10": 1.6, "cu": 2.0, "al": 1.55, "acr": 1.5}
 KIND = {"deck1": "g10", "deck2": "g10", "g10_bay": "g10", "bus_mod_pos": "cu", "bus_mod_neg": "cu", "bus_mod_in": "cu", "bus_A": "cu", "bus_B": "cu", "bus_C": "cu",
-        "plate_front": "al", "plate_rear": "al", "module_endplate": "al"}
+        "diffuser_f": "acr", "plate_front": "al", "plate_rear": "al", "module_endplate": "al"}
 FACES = {}
 def edge_rules():
     out = ["--- webs: least distance between any two cut loops, and holes that break out of the outline"]

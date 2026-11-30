@@ -146,6 +146,11 @@ def main(parts=None):
     sh = p["sb175_housing"].bounding_box(); ds.append(("SB175 mating face 88.9, housing 10.2 off the bar", abs(sh.max.Z - t.Z_P1 - 88.9) < 0.1 and abs(sh.min.Z - t.Z_P1 - 10.2) < 0.1))
     ok &= all(v for _, v in ds)
     out.append("--- purchased parts vs datasheet: " + ("PASS" if all(v for _, v in ds) else "FAIL") + " " + "; ".join(f"{n} {'ok' if v else 'WRONG'}" for n, v in ds))
+    # LED board: its GND is pack node A. Reported, not failed: a fuse in its GND and standard keep-outs answer this (Chris 2026-11-30)
+    lb = [k for k in p if k.startswith(("ledboard_f", "ledboard_hdr"))]
+    if lb:
+        gap = min((bbd(a_.bounding_box(), b_.bounding_box()), m) for k in lb for a_ in p[k].solids() for m in p if m.startswith(("body_half", "plate_front", "module_endplates", "panel_standoffs")) for b_ in p[m].solids())
+        out.append(f"--- LED board (pack node A) to chassis metal: {gap[0]:.2f} mm bounding-box gap to {gap[1]} (exception: GND fuse, Chris 2026-11-30; not held to 7)")
     out.append("OVERALL: " + ("PASS" if ok else "FAIL"))
     txt = "\n".join(out)
     print(txt)
