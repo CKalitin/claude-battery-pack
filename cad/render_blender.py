@@ -260,7 +260,7 @@ def shot(name, ar=0.75):
     import time; t = time.time(); bpy.ops.render.render(write_still=True); print(f"RENDERED {name} {time.time() - t:.0f} s", flush=True)
 
 SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "w_pe_barrel", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
-MODULE = ("cell_", "cell_tray", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
+MODULE = ("cell_", "cell_tray", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_pack", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
 if __name__ == "__main__":
     load(); wires(); pixels(); bms_glb(); decals(); stage(); print("objects", len(OBJ), flush=True)
     for v in VIEWS:
