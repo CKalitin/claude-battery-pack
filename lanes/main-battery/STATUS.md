@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: iteration 2: 0 interferences with ties modelled, full check chain running; README + renders next; pcb routing BMS rev B.
+Current task: review pass 2 of iteration 2 (agent reading) + draft Blender renders; then iteration 3 on its findings. pcb routing BMS rev B.
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
-Next step: fix what the check chain finds, ties in CAD, update renderers + stale docs, then reviewer pass 2.
-Last result: iteration 2 geometry 0 interferences incl. 20 real cable ties; docs, spec and budget corrected for the pass-1 findings; cooling Ø6.1 fan holes 17.3 K.
+Next step: act on pass-2 findings; harnesses.md lengths; SCS upload check of changed parts.
+Last result: iteration 2 passes every check (interference 0 with ties, clearance, 2.8 mm rear float, top-down assembly); SCS est. $1,715 (was $1,792).
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
