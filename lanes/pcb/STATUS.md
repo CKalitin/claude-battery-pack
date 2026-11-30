@@ -3,7 +3,7 @@
 Current task: clean re-placement on a 160 x 65 outline (agreed with main-battery): HVC studied, hand placement of all ~215 parts on a grid
 Blockers: none (PCBWay: ops says Chris signed in; check when the new fab files are ready)
 Next step: placement plan, route, checks, independent review, PCBWay quote
-Last result: placement v2 (0 overlaps, decoupling gate 0, mask gate 0, 182 of 202 references on silk, boxed labels); Freerouting running with the signal bus pre-laid
+Last result: clean layout reroute with wide power copper pre-laid: 5 of 309 open after autoroute, optimiser running
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

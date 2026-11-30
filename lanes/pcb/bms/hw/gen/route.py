@@ -83,8 +83,8 @@ PREVIAS = [
     ("C305", "2", 0.0, -1.33), ("C306", "2", 0.0, -1.33),
     # spark gap GND side: two vias straight into In1 (layout review M3)
     ("SG1301", "2", -0.45, -0.95), ("SG1301", "2", 0.45, -0.95),
-    # Q802 source: 5.2 A coil current to GND through 4 vias (layout review m1)
-    ("Q802", "1", 0.0, 1.1), ("Q802", "3", 0.0, 1.1), ("Q802", "2", 0.0, 1.9), ("Q802", "1", -0.6, 1.9),
+    # Q802 source (rot 180, source row on top): 5.2 A coil current to GND through 4 vias (layout review m1)
+    ("Q802", "1", 0.0, -1.1), ("Q802", "3", 0.0, -1.1), ("Q802", "2", 0.0, -1.9), ("Q802", "1", 0.6, -1.9),
 ]
 
 
@@ -93,8 +93,8 @@ PREVIAS = [
 # it goes in first: J206.3 (far row) round the right end of J206, into Q1001's drain from above,
 # and a branch to R1005's X pad (path found by finish.py/ripup.py on routing pass 3).
 PREPATHS = [
-    (0.4, "F", [("J206", "3", 0.6, 1.5), ("J206", "3", 2.85, 3.75), ("J206", "3", 2.85, 7.4), ("Q1001", "3", 1.0, -1.0), ("Q1001", "3", 0.1, -0.1)]),
-    (0.4, "F", [("Q1001", "3", 0.1, -0.1), ("R1005", "1", -1.4, 0.0), ("R1005", "1", 0.0, 0.0)]),
+    (0.4, "F", [("J206", "3", 0.6, 1.5), ("J206", "3", 2.95, 3.85), ("J206", "3", 2.95, 7.4), ("Q1001", "3", 1.1, -1.0), ("Q1001", "3", 0.2, -0.1)]),
+    (0.4, "F", [("Q1001", "3", 0.2, -0.1), ("R1005", "1", -1.2, -0.3), ("R1005", "1", 0.0, -0.3)]),
 ]
 
 
@@ -137,6 +137,17 @@ def preroute(board):
             t = pcbnew.PCB_TRACK(board); y = 100 + FL.BUS_Y + k * FL.BUS_P
             t.SetStart(pcbnew.VECTOR2I(MM(100 + xa), MM(y))); t.SetEnd(pcbnew.VECTOR2I(MM(100 + xb), MM(y)))
             t.SetWidth(MM(0.2)); t.SetLayer(pcbnew.B_Cu); t.SetNet(board.FindNet(nm)); t.SetLocked(True); board.Add(t)
+        LY = {"F": pcbnew.F_Cu, "B": pcbnew.B_Cu}; V = lambda x, y: pcbnew.VECTOR2I(MM(100 + x), MM(100 + y))
+        for nm, w, l, pts in FL.PRE:
+            for p0, p1 in zip(pts, pts[1:]):
+                t = pcbnew.PCB_TRACK(board); t.SetStart(V(*p0)); t.SetEnd(V(*p1)); t.SetWidth(MM(w)); t.SetLayer(LY[l]); t.SetNet(board.FindNet(nm)); t.SetLocked(True); board.Add(t)
+        for nm, x, y in FL.PREV:
+            v = pcbnew.PCB_VIA(board); v.SetPosition(V(x, y)); v.SetWidth(MM(.8)); v.SetDrill(MM(.4)); v.SetNet(board.FindNet(nm)); v.SetLocked(True); board.Add(v)
+        for nm, l, pts in FL.ZONES:
+            z = pcbnew.ZONE(board); z.SetLayer(LY[l]); z.SetNet(board.FindNet(nm)); z.SetAssignedPriority(5); z.SetLocalClearance(MM(.25)); z.SetMinThickness(MM(.25))
+            z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); o = z.Outline(); o.NewOutline()
+            for q in pts: o.Append(MM(100 + q[0]), MM(100 + q[1]))
+            board.Add(z)
     except ImportError:
         pass
     sys.path.insert(0, HERE)
