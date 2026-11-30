@@ -7,7 +7,7 @@
 | Flat coordinates | U 0 at pack x −135 on the cell tops, V = pack y |
 | Width | 8.0, necking 8 -> 6.5 over x −115...−112 (U 177.5...180.5), 6.5 to the tip |
 | Bends | 1: U 19.50...26.02; 2: U 131.52...138.04 (inside R 4.0, neutral axis 4.15 at t 0.30) |
-| Jogs | 50.3° (50.6 over 42), and 35.7° (11.5 over 16); centreline corners R 10, so the inside edge is R 6. First jog corner starts 4.8 mm after bend 1 (U 30.8 against 26.0), the second 9.3 mm after bend 2 (U 147.3 against 138.0). An R 6 corner would give 6.7 mm at bend 1 |
+| Jogs | 50.3° (50.6 over 42), and 35.7° (11.5 over 16); centreline corners R 10, so the inside edge is R 6. First jog z 228...270 (raised 4 mm, 2026-11-30): its corner starts 8.8 mm after bend 1 (U 34.8 against 26.0); the second starts 9.3 mm after bend 2 (U 147.3 against 138.0) |
 | Centreline length to the tip | 217.4 mm (216 to x −104) |
 | **View** | the side shown is DOWN on the cell tops and **UP at J201**. Contacts are on the far face |
 | Stiffener (shown side) | x −111.5 to the tip, plus ears and pull tab |

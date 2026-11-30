@@ -14,7 +14,7 @@ TIP = MOUTH + D_INS
 U1 = 154.5 - 135; U2 = U1 + ARC; U3 = U2 + (320 - 214.5); U4 = U3 + ARC
 ux = lambda x: U4 + (x + 154.5)                       # last horizontal run
 uz = lambda z: U2 + (z - 214.5)
-P = [(0, -14.6), (uz(224), -14.6), (uz(266), 36), (ux(-142), 36), (ux(-126), 24.5), (ux(TIP), 24.5)]
+P = [(0, -14.6), (uz(228), -14.6), (uz(270), 36), (ux(-142), 36), (ux(-126), 24.5), (ux(TIP), 24.5)]
 W, WN = 8.0, 6.5
 def fillet(pts, r):
     out = [pts[0]]
