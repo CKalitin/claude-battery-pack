@@ -82,8 +82,9 @@ for i, n in enumerate(CHAIN):
     y, z = node(*n); last = i == 308; s = 1 if ((33 - n[0]) // 2) % 2 == 0 else -1   # right-to-left row pairs: pixel turned 180 deg
     led("LED%d" % (i + 1), y, z, D[i], net("DOUT_END") if last else D[i + 1], s)
     if n == (32, 0):                                               # C1 away from the header pins
-        lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y - .5, z - 3.2, 90, {"1": V5, "2": G})
-        trk(G, .3, [(y - .65, z + .6), (y - .65, z + 1.6)]); via(G, (y - .65, z + 1.6)); trk(G, .3, [(y - .5, z - 2.425), (y - .5 + 1.0, z - 2.425)] if False else [(y - .5, z - 3.975), (y - .5 + .9, z - 4.6)]); via(G, (y + .4, z - 4.6)); continue
+        lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y - .5, z - 3.2, 270, {"1": V5, "2": G})
+        trk(G, .3, [(y - .65, z + .6), (y - .65, z + 1.6)]); via(G, (y - .65, z + 1.6)); trk(G, .3, [(y - .5, z - 3.975), (y + .4, z - 4.7)]); via(G, (y + .4, z - 4.7))
+        trk(V5, .3, [(y + .65, z - .6), (y + .65, z - 1.9), (y - .5, z - 2.425)]); continue
     if n == (18, 0):                                               # no room above (notch) or below (edge): cap on the board side of the pixel
         lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y + 2.25, z, 270, {"1": V5, "2": G})
         trk(V5, .3, [(y - .65, z + .6), (y - .65, z + 1.4), (y + 2.25, z + 1.4), (y + 2.25, z + .775)]); trk(G, .3, [(y + 2.25, z - .775), (y + 2.25, z - 1.9)]); via(G, (y + 2.25, z - 1.9)); trk(G, .3, [(y + .65, z - .6), (y + .65, z - 1.6)]); via(G, (y + .65, z - 1.6)); continue
@@ -241,7 +242,7 @@ def zone(n, l, prio=0):
     o = z.Outline(); o.NewOutline()
     
     _area = Polygon(poly).buffer(-.5, join_style=2)
-    for a0, a1, c0, c1 in ((te, 81, Z0 - 1, n0), (-81, -te, Z0 - 1, n0), (-5.4, 5.4, Z0 - 1, n0), (te, 81, zm - 5.4, zm + 5.4), (-81, -te, zm - 5.4, zm + 5.4)): _area = _area.difference(shapely.box(a0, c0, a1, c1).buffer(1.5))
+    for a0, a1, c0, c1 in ((te, 81, Z0 - 1, n0), (-81, -te, Z0 - 1, n0), (-5.4, 5.4, Z0 - 1, n0), (te, 81, zm - 5.4, zm + 5.4), (-81, -te, zm - 5.4, zm + 5.4)): _area = _area.difference(shapely.box(a0, c0, a1, c1).buffer(1.5) if a0 != te or c0 < 100 else shapely.union(shapely.box(a0, c0, a1, c1).buffer(.9), shapely.box(a0 - 1.5, c0 - 1.5, a1 + 1.5, c1)))   # 0.9 above the right notch: the pixel at (20, 20) sits there
     if _area.geom_type != "Polygon": _area = max(_area.geoms, key=lambda g: g.area)
     for y, zz in _area.exterior.coords[:-1]: o.Append(P(y, zz))
     b.Add(z); return z
@@ -251,5 +252,15 @@ for _hy, _hz in STAND:
     b.Add(k)
 zone(V5, F); zone(G, B)
 ds.m_MinResolvedSpokes = 1
+# ---------- every track and via must touch only pads of its own net (KiCad re-labels copper that touches a pad, which hides a short)
+bad = []
+for t in b.GetTracks():
+    for q in ([t.GetPosition()] if t.GetClass() == "PCB_VIA" else [t.GetStart(), t.GetEnd(), pcbnew.VECTOR2I((t.GetStart() + t.GetEnd()).x // 2, (t.GetStart() + t.GetEnd()).y // 2)]):
+        for f in b.GetFootprints():
+            o = f.GetPosition()
+            if abs(o.x - q.x) > MM(9) or abs(o.y - q.y) > MM(9): continue
+            for p in f.Pads():
+                if p.GetNetCode() and p.GetNetCode() != t.GetNetCode() and (t.GetClass() == "PCB_VIA" or p.IsOnLayer(t.GetLayer())) and p.HitTest(q): bad.append((f.GetReference(), p.GetNumber(), p.GetNetname(), t.GetNetname()))
+print("copper on a foreign pad:", sorted(set(bad))); assert not bad
 if __name__ == "__main__":
     pcbnew.SaveBoard(OUT, b); print("saved", len(LIT), len(AIR))

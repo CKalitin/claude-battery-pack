@@ -13,6 +13,6 @@ for x in r.iter("net"):
 for c in r.iter("comp"):
     q = b.FindFootprintByReference(c.get("ref"))
     for x in c.iter("field"):
-        if x.get("name") in ("MPN", "Manufacturer") and x.text: q.SetField(x.get("name"), x.text); q.GetFieldByName(x.get("name")).SetVisible(False)
+        if x.get("name") in ("MPN", "Manufacturer") and x.text: q.SetField(x.get("name"), x.text); q.GetField(x.get("name")).SetVisible(False)
     pth = c.find("sheetpath").get("tstamps").rstrip("/") + "/" + c.find("tstamps").text; q.SetPath(pcbnew.KIID_PATH(pth))
 pcbnew.SaveBoard(f, b); print("renamed", n)

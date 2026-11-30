@@ -16,7 +16,7 @@ def polys(z):
     for i in range(p.OutlineCount()):
         o = p.Outline(i); q = Polygon([(mm(o.CPoint(k).x), mm(o.CPoint(k).y)) for k in range(o.PointCount())], [[(mm(p.Hole(i, h).CPoint(k).x), mm(p.Hole(i, h).CPoint(k).y)) for k in range(p.Hole(i, h).PointCount())] for h in range(p.HoleCount(i))]); out.append(q.buffer(0))
     return out
-fill(); zv = [z for z in b.Zones() if z.GetNetname() == "+5V"][0]; V5 = zv.GetNet()
+fill(); zv = [z for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetname() == "+5V"][0]; V5 = zv.GetNet()
 W, VD = 1.2, .7
 obs = []                                                            # things a B.Cu 5 V bridge must clear: (geometry, clearance)
 for fp in b.GetFootprints():
@@ -71,5 +71,5 @@ far = [i for i in range(len(isl)) if root(i) != root(max(range(len(isl)), key=la
 print("left at", [(round(isl[i].centroid.x - 130, 1), round(350.9 - isl[i].centroid.y, 1), round(isl[i].area, 1)) for i in far])
 print("islands", len(isl), "bridges", added, "doubled via ends", dbl, "separate groups left", len({root(i) for i in range(len(isl))}), "areas of the unjoined", sorted(round(isl[i].area, 1) for i in range(len(isl)) if root(i) != root(max(range(len(isl)), key=lambda k: isl[k].area)))[:8])
 fill()
-for z in b.Zones(): print(z.GetNetname(), z.GetLayerName(), "islands", z.GetFilledPolysList(z.GetLayer()).OutlineCount(), "area mm2", round(z.GetFilledArea() / 1e12))
+for z in [z for z in b.Zones() if not z.GetIsRuleArea()]: print(z.GetNetname(), z.GetLayerName(), "islands", z.GetFilledPolysList(z.GetLayer()).OutlineCount(), "area mm2", round(z.GetFilledArea() / 1e12))
 pcbnew.SaveBoard(f, b)

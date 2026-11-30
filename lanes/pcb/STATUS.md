@@ -1,7 +1,7 @@
 # pcb status
 
-Current task: LED board routed (0 errors, 0 open), silk on, drop checked; independent review running
-Blockers: PCBWay: BMS file review 1-2 days
+Current task: LED board: review 1 fixes, re-route running (guard against copper on foreign pads added)
+Blockers: main-battery puts the notch-tab exception (Kapton) to Chris; PCBWay: BMS file review 1-2 days
 Next step: fix review findings, fab files and NextPCB quote for the LED board (no order). Fallback: PCBWay BMS total
 Last result: LED board drop 36 mV at 2 A; flex priced NextPCB 212, PCBWay 282 USD
 

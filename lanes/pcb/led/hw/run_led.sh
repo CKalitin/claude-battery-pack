@@ -1,6 +1,7 @@
 #!/bin/bash
-cd "$(dirname "$0")"; /usr/bin/python3 led_gen.py 2>&1 | grep -v Debug | tail -12; /usr/bin/python3 led_fill.py 2>&1 | grep -v Debug; /usr/bin/python3 led_names.py 2>&1 | grep -v Debug | tail -4; /usr/bin/python3 led_silk.py 2>&1 | grep -v Debug
-kicad-cli pcb drc --severity-error --format json -o /tmp/led.json led.kicad_pcb | grep Found
+set -o pipefail
+cd "$(dirname "$0")"; /usr/bin/python3 led_gen.py 2>&1 | grep -v Debug | tail -12 || { echo GEN FAILED; exit 1; }; /usr/bin/python3 led_fill.py 2>&1 | grep -v Debug; /usr/bin/python3 led_names.py 2>&1 | grep -v Debug | tail -4; /usr/bin/python3 led_silk.py 2>&1 | grep -v Debug
+kicad-cli pcb drc --severity-all --schematic-parity --format json -o /tmp/led.json led.kicad_pcb | grep Found
 python3 -c "
 import json,collections
 d=json.load(open('/tmp/led.json'));print(collections.Counter(v['type'] for v in d['violations']))
