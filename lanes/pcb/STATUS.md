@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B autoroute queued/running through heavy-run (review pass 3 findings applied); doc fixes meanwhile
+Current task: rev B route 2 running through heavy-run (about 20 min)
 Blockers: none
 Next step: finish routing passes, gates, independent layout review, fab, re-quote (tick PCBWay Agree)
-Last result: schematic 170 parts / 65 unique / 9 connectors, ERC 0 errors; BQ-side gate buffers on REG2 (E1), USB hot plug 5.2 V max in ngspice (E2); prep copy DRC 0 errors, 237 open
+Last result: route 1 finished in 20 min at 725 MB heap: 2 open (both CHASSIS, now laid by hand), 3 errors, 49 vias in pads before cleanup
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
