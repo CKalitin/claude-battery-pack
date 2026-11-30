@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B route 2 running through heavy-run (about 20 min)
+Current task: rev B route 3 running (route 2 connected everything; IMD divider order flipped to clear +BATT from CHASSIS)
 Blockers: none
 Next step: finish routing passes, gates, independent layout review, fab, re-quote (tick PCBWay Agree)
-Last result: route 1 finished in 20 min at 725 MB heap: 2 open (both CHASSIS, now laid by hand), 3 errors, 49 vias in pads before cleanup
+Last result: route 2: 0 unconnected, 7 errors (4 CHASSIS to +BATT spacing, fixed by re-ordering the IMD resistors; 3 thin necks), 49 vias in pads before cleanup
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
