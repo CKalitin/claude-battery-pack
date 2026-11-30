@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B fab files made from md5 7a54acfe; firm quotes next
-Blockers: none
-Next step: firm rev B quotes at NextPCB and PCBWay (no order, no payment)
-Last result: review pass 6 edits F1-F3 in; hw/bms.kicad_pcb md5 7a54acfe: DRC 0/0/0, ERC 0 errors; fab files and fab-notes are rev B
+Current task: rev B quotes in (NextPCB firm 678.19 + shipping; PCBWay calculator 274.93 + parts)
+Blockers: ops: may pcb use PCBWay "Save to Cart" and upload files to get its parts price (no order, no payment)?
+Next step: PCBWay parts price if ops allows the cart step; otherwise wait for Chris on ordering and J209
+Last result: rev B fab files md5 7a54acfe, verified by main-battery; NextPCB 678.19 USD + shipping (66/66 parts), PCBWay 274.93 + parts; nothing ordered
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

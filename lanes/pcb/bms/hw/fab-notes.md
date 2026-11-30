@@ -47,4 +47,4 @@ Board `bms.kicad_pcb` md5 7a54acfe62cb41c3bfd69da63af60370, fab files from it (2
 | Time | 19-29 working days | 19-29 working days |
 
 Options: TG150, 1.6 mm, plain black, white silk, 1 oz outer, 0.5 oz inner, ENIG 1 u", 0.2 mm drill, tented, 4/4 mil (the form set this from the file's 0.125 mm land-pattern gap inside U301), cross-outs accepted. Rev A's options were not recorded, so part of the difference is options. Longest leads: K1101 12-20 working days, others up to 7-18. Sponsorship: not on the form; nothing was sent to Zep.
-PCBWay rev B: **pending** (rev A calculator was 283.62 + parts).
+PCBWay rev B, calculator only (2026-11-30, no files uploaded, "final price subject to review"): boards 117.70 + assembly 160.01, member -2.78, shipping 28.95 fully discounted: **274.93 USD + parts** (rev A 283.62 + parts). Entered 213.4 x 65, 66 unique, 169 SMD, 4 BGA/QFP, 8 through-hole; other options as left from rev A. A parts price needs their "Save to Cart" and file upload: not done (ops rule: stop before any cart).
