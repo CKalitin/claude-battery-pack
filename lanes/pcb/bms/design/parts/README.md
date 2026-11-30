@@ -1,3 +1,4 @@
+<!-- rev B 2026-11-30: precharge mid sense, 22 k bleed, status LED, UART pads, TPS2116, BQ MISO buffer, box NTC connector and J210 are gone; connectors are Mini-Fit Jr (see simplification.md). Rows below not yet rewritten for those. -->
 # BMS parts: phase 1 picks (2026-11-27)
 
 U1 and U2 are audited by the pcb session; the rest by `pcb-bms-part-audits`. The phase-1 review findings ([../gates/phase1-review.md](../gates/phase1-review.md)) were folded in on 2026-11-27 by `pcb-bms-review-fixes`: not yet re-reviewed. ✓ = picked and checked against the datasheet. ⚠️ = picked with an open item. No prices or distributor stock numbers (public repo).
@@ -12,11 +13,11 @@ U1 and U2 are audited by the pcb session; the rest by `pcb-bms-part-audits`. The
 | 3.3 V LDO | TLV1117LV33DCYR (1) | SOT-223 | `SOT-223-3_TabPin2` (tab = OUT) | 113 °C at 500 mA | ✓ | [reg-3v3.md](reg-3v3.md) |
 | USB-C | USB4105-GF-A (1) | SMT R/A | `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` | maker drawing, 3.31 mm | ⚠️ footprint check | [usb-c.md](usb-c.md) |
 | USB ESD / CC | USBLC6-2SC6 (ST) (1) + 2 × 5.1 k + 2 × 22 Ω; VBUS damper 1.8 Ω + 4.7 µF + 100 nF | SOT-23-6 | `SOT-23-6` | 3.5 pF; hot plug ≤ 5.85 V simulated | ⚠️ scope | same |
-| 3V3 source mux | TPS2116DRLR (1) | SOT-583 | `SOT-583-8` | no back-feed either way | ✓ | same |
+| 3V3 source OR | SS14-E3/61T (2) | D_SMA | `D_SMA` | ≤ 0.5 V drop; leak ≤ 0.2 mA at 25 °C | ✓ (rev B, TPS2116 removed 2026-11-30) | [usb-c.md](usb-c.md) |
 | Precharge FETs | SI2319DDS-T1-GE3 (2); alternate **PJA3441** | SOT-23 | `SOT-23` | 40 V, SOA margin | ⚠️ alternate has no SOA chart | [precharge-fets.md](precharge-fets.md) |
 | Precharge drivers | MMBT3904LT1G (2) + 100 k / **27 k** / 1 nF (GRM1885C1H102JA01D); T2 behind a diode pump: BAT54SLT1G, 1 k, 10 nF, 100 nF, 100 k, 33 k; 22 k mid-node bleed | SOT-23 | `SOT-23` | channel 2 releases ≤ 6.5 ms after toggling stops (sim) | ⚠️ bench | same |
 | GV14 FETs | BSZ146N10LS5ATMA1 (2) | TSDSON-8 FL | **custom** | 100 V, 20.8 mΩ at 4.5 V | ⚠️ footprint | [gv14-driver.md](gv14-driver.md) |
-| Gate / data buffers | SN74LV1T34DBVR (**6**: GV14 2, charger relay 2, LED data 1, BQ MISO 1) | SOT-23-5 | `SOT-23-5` | 3.3 → 5 V; 1.8 → 3.3 V | ⚠️ DDSG/DCHG config | gv14, relay, led-link, bq76952 |
+| Gate / data buffers | SN74LV1T34DBVR (**5**: GV14 2, charger relay 2, LED data 1; the two BQ-side ones run from BQ REG2, review E1) | SOT-23-5 | `SOT-23-5` | 3.3 → 5 V; 1.8 → 3.3 V | ⚠️ DDSG/DCHG config | gv14, relay, led-link, bq76952 |
 | GV14 clamp | **none** (forbidden by Sensata) | — | — | internal TVS | ✓ | gv14-driver |
 | Relay drivers | DMN61D8L-7 (**4**: charger 2 in series, latch set/reset 2); charger upper gate 10 k 0805 + BAS116 | SOT-23 | `SOT-23` | built-in clamp; hardware charge stop | ⚠️ bench X ≤ 150 V | [charger-relay-driver.md](charger-relay-driver.md) |
 | Inverter remote | EE2-5TNUH-L latching relay (1) | SMT 15 × 7.5 × 10 | `Relay_SMD:Relay_DPDT_Kemet_EE2_NUH_DoubleCoil` | no holding current, state readback | ✓ pin names (datasheet); ⚠️ symbol numbering | [inverter-remote.md](inverter-remote.md) |

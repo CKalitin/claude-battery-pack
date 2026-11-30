@@ -1,3 +1,5 @@
+> **Rev B (2026-11-30) supersedes below:** 213.4 x 65 mm, no G10 bridge; J203 is 2x3 (2 B+, 4 LOAD+, 6 GND); J209, J210 and the TPS2116 are gone; chassis on plated H201; USB powers the 3V3 rail through a Schottky OR (Chris 2026-11-30: USB powers the board when flashing; keep all five flex NTCs). Numbers in simplification.md §0 and decisions B27-B29.
+
 # BMS board: design intent (phase 0) — SIGNED OFF by Chris 2026-11-29 ("Start the schematic")
 
 **Board:** the pack's BMS / control board. 4S2P LFP, 12.8 V nominal. Sits flat over the inverter under the lid.

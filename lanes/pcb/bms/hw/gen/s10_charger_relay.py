@@ -9,7 +9,7 @@ from s08_contactor import (CH_PITCH, FLAG, done, para, sense_draw, sense_spec, s
 NUM = 10
 TITLE = "10. CHARGER RELAY"
 PAPER = "A4"
-PORTS = {"CHG_RLY_X": "passive", "CHG_RLY_EN": "input", "BQ_DCHG": "input",
+PORTS = {"CHG_RLY_X": "passive", "CHG_RLY_EN": "input", "BQ_DCHG": "input", "BQ_REG2": "input",
          "SNS_RLY": "output", "AC_SENSE": "passive", "AC_SENSE_ADC": "output"}
 
 DMN = dict(lib="Transistor_FET:DMN61D8LQ", value="DMN61D8L-7",
@@ -21,7 +21,7 @@ def spec(sh):
     sh.st = stack_spec(
         sh, "CHG_RLY_X", "CHG_MID",
         upper=dict(sig="CHG_RLY_EN", rg=("10k", "0805"), gate_pd=False, clamp=True, tag="ESP"),
-        lower=dict(sig="BQ_DCHG", rg=("100", "0603"), gate_pd=False, clamp=False, tag="BQ"),
+        lower=dict(sig="BQ_DCHG", rg=("100", "0603"), gate_pd=False, clamp=False, tag="BQ", vcc="BQ_REG2"),
         fet=DMN)
     sh.sn = sense_spec(sh, "CHG_RLY_X", "SNS_RLY")
     # AC-present divider

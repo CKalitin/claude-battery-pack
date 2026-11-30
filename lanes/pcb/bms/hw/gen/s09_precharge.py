@@ -21,7 +21,7 @@ def _fet(sh):
 def _channel(sh, r_base):
     c = {}
     c["r_gs"] = sh.R("100k")
-    c["c_gs"] = sh.C("1n", "50V", "C0G", "0603")
+    c["c_gs"] = sh.C("1n", "50V", "X7R", "0603", mpn="CC0603KRX7R9BB102", mfr="Yageo")
     c["r_g"] = sh.R("27k", mpn="CRCW060327K0FKEA", mfr="Vishay Dale")
     c["t"] = sh.part("Q", "Transistor_BJT:MMBT3904", "MMBT3904LT1G",
                      "Package_TO_SOT_SMD:SOT-23", "MMBT3904LT1G", "onsemi")

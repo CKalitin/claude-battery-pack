@@ -1,3 +1,5 @@
+> **Rev B (2026-11-30):** SNS_PRE, its 22 k bleed and USB_ST are removed. Precharge is self-tested through LOAD+ on the BQ PACK pin (sheet 9). GV14 order swapped: Q801 = ESP32 (upper), Q802 = BQ (lower); the G1/G2 text on sheet 8 follows that. Below is rev A where it mentions them.
+
 # Firmware self-test of the switched outputs (no per-output LEDs)
 
 **Pick:** one identical "is this node high?" sense per switched output: **BSS138 + 47 kΩ + 18 V zener gate clamp to GND** (47 k, was 100 k: recheck R4), read by an ESP32 GPIO with its internal pull-up. Digital only, **no ADC channel**, **no current from B+ in sleep** (the node only drives a gate).

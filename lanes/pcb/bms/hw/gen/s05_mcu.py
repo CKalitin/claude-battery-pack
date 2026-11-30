@@ -54,12 +54,12 @@ def spec(sh):
 
     # ---- reset and boot -------------------------------------------------------
     sh.r_en = sh.R("10k")
-    sh.c_en = sh.C("1u", "25V", "X7R", "0603")
-    sh.r_io0 = sh.R("10k")
+    sh.c_en = sh.C("1u", "50V", "X7R", "0805", mpn="CC0805KKX7R9BB105", mfr="Yageo")
+    sh.ref("R")                  # R504 retired: GPIO0 weak pull-up
     sh.tp_en, sh.tp_io0, sh.tp_gnd = sh.TP("TP_EN"), sh.TP("TP_IO0"), sh.TP("TP_GND")
-    sh.conn("+3V3", (sh.r_en, 1), (sh.r_io0, 1))
+    sh.conn("+3V3", (sh.r_en, 1))
     sh.conn("EN", (sh.r_en, 2), (sh.c_en, 1), (sh.tp_en, 1))
-    sh.conn("IO0", (sh.r_io0, 2), (sh.tp_io0, 1))
+    sh.conn("IO0", (sh.tp_io0, 1))
     sh.conn("GND", (sh.c_en, 2), (sh.tp_gnd, 1))
 
 
@@ -103,7 +103,7 @@ def draw(sh, s):
                "Module DS v1.8 Fig. 9-1 draws 22u + 100n. (!) scope 3V3 in TX.",
                cx - 66.04, cy - 50.8, 1.0)
         s.note("Straps (module DS v1.8 Table 4-1; held 3 ms after EN rises):\n"
-               "GPIO0: weak PU + 10k. 1 = boot from flash; TP_IO0 low = ROM download.\n"
+               "GPIO0: weak PU. 1 = boot from flash; TP_IO0 low = ROM download.\n"
                "GPIO3 (pin 15): open (JTAG strap unused with default eFuses).\n"
                "GPIO45: weak PD + 100k. 0 = VDD_SPI 3.3 V; also holds the LED eFuse off.\n"
                "GPIO46: weak PD, 0 = ROM download allowed. The 100k PD on PRE_EN1\n"
@@ -129,11 +129,9 @@ def draw(sh, s):
         s.wire(n1, n2, tp)
         down(sh, s, sh.c_en, n2)
         place_pin(sh, s, sh.tp_en, 1, tp, rot=270)
-        # IO0: 10k up, pad
+        # IO0: pad (internal weak pull-up)
         x1 = x0 + 45.72
-        rail(s, (x1, y0), "+3V3", G)
-        place_pin(sh, s, sh.r_io0, 1, (x1, y0))
-        m = s.pin(sh.r_io0, 2)
+        m = (x1, y0 + 10.16)
         s.wire(at(m, -7.62, 0), m, at(m, 7.62, 0))
         s.label("IO0", *at(m, -7.62, 0), angle=180)
         place_pin(sh, s, sh.tp_io0, 1, at(m, 7.62, 0), rot=270)
@@ -145,8 +143,8 @@ def draw(sh, s):
                "0.75 x VDD after 14 ms >= tSTBL 50 us. Keep the EN trace short.\n"
                "Normal flashing: USB-Serial-JTAG resets into the loader (J10).\n"
                "Fallback: hold TP_IO0 to GND and pulse TP_EN to GND -> ROM download.\n"
-               "Place TP_IO0, TP_EN, TP_GND side by side. IO0 10k: Espressif advises a\n"
-               "pull-up on this exposed strap; no capacitor on IO0.",
+               "Place TP_IO0, TP_EN, TP_GND side by side. IO0: chip pull-up only (45k typ);\n"
+               "no capacitor on IO0.",
                x0 - 10.16, y0 + 26.67, 1.0)
 
     # no text relief: it would stagger the GPIO labels out of their two aligned columns

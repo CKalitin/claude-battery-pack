@@ -39,14 +39,12 @@ def spec(sh):
                        "Texas Instruments", Description="4-channel level translator, 3 out + 1 in")
     sh.c_a = sh.C("100n", "50V", "X7R", "0603", datasheet=DS_YAGEO_X7R)
     sh.c_b = sh.C("100n", "50V", "X7R", "0603", datasheet=DS_YAGEO_X7R)
-    sh.r_nss_pu = r("100k")
-    sh.r_oe = r("10k")
+    sh.ref("R"); sh.ref("R")          # R701 (NSS pull-up: TXU has 5 M), R702 (OE: tied to 3V3) retired
     sh.r_ser = {b: r("100") for _a_net, b, _a, _b in CH}
-    sh.conn("+3V3", (u, 1), (sh.c_a, 1), (sh.r_nss_pu, 1), (sh.r_oe, 1))
+    sh.conn("+3V3", (u, 1), (sh.c_a, 1), (u, 8))
     sh.conn("+5V", (u, 14), (sh.c_b, 1))
     sh.conn("GND", (u, 7), (sh.c_a, 2), (sh.c_b, 2))
-    sh.conn("OE", (u, 8), (sh.r_oe, 2))
-    sh.conn("SH_NSS", (u, 2), (sh.r_nss_pu, 2))
+    sh.conn("SH_NSS", (u, 2))
     sh.conn("SH_SCK", (u, 3))
     sh.conn("SH_MOSI", (u, 4))
     sh.conn("SH_MISO", (u, 5))
@@ -83,12 +81,11 @@ def draw(sh, s):
             rail(s, (x_cap, yt), name, 2.54)
         gnd(s, s.pin(u, 7), 2.54)
         s.nc(u, 6, 9)
-        # OE: 10 k to 3V3
+        # OE straight to 3V3
         oe = s.pin(u, 8)
         n_oe = at(oe, -7.62, 0)
         s.wire(oe, n_oe, at(n_oe, 0, -2.54))
-        place_pin(sh, s, sh.r_oe, 2, at(n_oe, 0, -2.54))
-        rail(s, s.pin(sh.r_oe, 1), "+3V3", 0)
+        rail(s, at(n_oe, 0, -2.54), "+3V3", 0)
         # four rows, 10.16 apart, fanned out from the pins
         rows = (-15.24, -5.08, 5.08, 15.24)
         jog = (2.54, 5.08, 5.08, 2.54)
@@ -110,16 +107,11 @@ def draw(sh, s):
             end = series(sh, s, res, r0)
             s.wire(end, (X + 40.64, y))
             s.hlabel(b_net, X + 40.64, y, angle=0, shape=PORTS[b_net])
-        # NSS idle-high pull-up on A1
-        n = P(-35.56, -15.24)
-        s.wire(n, at(n, 0, -2.54))
-        place_pin(sh, s, sh.r_nss_pu, 2, at(n, 0, -2.54))
-        rail(s, s.pin(sh.r_nss_pu, 1), "+3V3", 0)
         para(s, "Mode 0, 500 kHz. 3 out (NSS, SCK, MOSI), 1 back (MISO).\n"
                "STM8 V_IH 3.5 V: B outputs >= 4.8 V ok. ESP32 V_OH >= 2.64 V\n"
                "vs A V_T+ <= 2.1 V ok. OE low or floating = all Hi-Z; either\n"
                "rail < 100 mV = outputs Hi-Z (safe with 5 V or 3V3 off).\n"
-               "100 k on A1: NSS idles high while the ESP32 pins float.\n"
+               "NSS floats in reset (TXU 5 M pull-down): harmless, SCK is low.\n"
                "(!) STM8 V_OH (about its V_DD) vs B4 V_T+ max 3.33 V at 5.5 V.\n"
                "100R: outputs at the driver, MISO at board entry. tau = 100R x\n"
                "200 pF (!) cable = 20 ns; limits ESD and short current.\n"

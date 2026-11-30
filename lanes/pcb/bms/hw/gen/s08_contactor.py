@@ -9,7 +9,7 @@ from common import at, down, gnd, place, place_pin, rail, schlib, series
 NUM = 8
 TITLE = "8. CONTACTOR"
 PAPER = "A4"
-PORTS = {"GV14_X2": "passive", "GV14_EN": "input", "BQ_DDSG": "input", "SNS_GV14": "output"}
+PORTS = {"GV14_X2": "passive", "GV14_EN": "input", "BQ_DDSG": "input", "BQ_REG2": "input", "SNS_GV14": "output"}
 
 
 # ===========================================================================
@@ -57,7 +57,7 @@ def stack_spec(sh, load, mid, upper, lower, fet):
     upper/lower: dict(sig=net, rg=(value, size), gate_pd=bool, clamp=bool, tag=str).
     fet: dict(lib, value, fp, mpn, mfr, G, S=(pins), D=(pins))."""
     out = []
-    for ch in (upper, lower):
+    for ch in (upper, lower):              # vcc: the BQ side uses BQ_REG2 so no +5V fault can drive both gates (review E1)
         c = dict(ch)
         c["r_in"] = sh.R("100k")
         c["u"] = buffer(sh)
@@ -71,7 +71,7 @@ def stack_spec(sh, load, mid, upper, lower, fet):
         u, q, tag = c["u"], c["q"], c["tag"]
         drain, source = (load, mid) if i == 0 else (mid, "GND")
         sh.conn(c["sig"], (c["r_in"], 1), (u, 2))
-        sh.conn("+5V", (u, 5), (c["c"], 1))
+        sh.conn(c.get("vcc", "+5V"), (u, 5), (c["c"], 1))
         sh.conn("GND", (u, 3), (c["c"], 2), (c["r_in"], 2))
         sh.nc_pins(u, 1)
         sh.conn(f"BUF_{tag}", (u, 4), (c["r_g"], 1))
@@ -111,8 +111,12 @@ def stack_draw(sh, s, st, x0, y0):
         vcc = s.pin(u, 5)
         top = (xu, y - 15.24)
         s.wire(vcc, top)
-        rail(s, top, "+5V")
         cap = (xu + 10.16, y - 15.24)
+        if c.get("vcc", "+5V") == "+5V":
+            rail(s, top, "+5V")
+        else:
+            s.wire(top, at(top, -7.62, 0))
+            s.hlabel(c["vcc"], *at(top, -7.62, 0), angle=180, shape="input")
         s.wire(top, cap)
         down(sh, s, c["c"], cap)
         gnd(s, s.pin(u, 3), 0)
@@ -212,8 +216,8 @@ BSZ = dict(lib="Transistor_FET:Si4162DY", value="BSZ146N10LS5",
 def spec(sh):
     sh.st = stack_spec(
         sh, "GV14_X2", "GV14_MID",
-        upper=dict(sig="BQ_DDSG", rg=("1k", "0603"), gate_pd=True, clamp=True, tag="BQ"),
-        lower=dict(sig="GV14_EN", rg=("100", "0603"), gate_pd=True, clamp=False, tag="ESP"),
+        upper=dict(sig="GV14_EN", rg=("1k", "0603"), gate_pd=True, clamp=True, tag="ESP"),
+        lower=dict(sig="BQ_DDSG", rg=("100", "0603"), gate_pd=True, clamp=False, tag="BQ", vcc="BQ_REG2"),
         fet=BSZ)
     sh.sn = sense_spec(sh, "GV14_X2", "SNS_GV14")
 
@@ -242,15 +246,18 @@ def draw(sh, s):
              "FETs. X2 >= 0.6 mm to logic.")
         yt = y0 + CH_PITCH + 17.78
         table(s, x0 - 15.24, yt,
-              [("GV14_EN (ESP32)", "BQ_DDSG", f"{qu} (BQ)", f"{ql} (ESP)", "COIL"),
+              [("GV14_EN (ESP32)", "BQ_DDSG", f"{qu} (ESP)", f"{ql} (BQ)", "COIL"),
                ("0", "0", "off", "off", "off"),
-               ("1", "0", "off", "on", "off: BQ protection or SHUTDOWN blocks"),
-               ("0", "1", "on", "off", "off: firmware has not asked"),
+               ("1", "0", "on", "off", "off: BQ protection or SHUTDOWN blocks"),
+               ("0", "1", "off", "on", "off: firmware has not asked"),
                ("1", "1", "on", "on", "ON")],
               (27.94, 17.78, 20.32, 20.32, 40.64))
         para(s, x0 - 15.24, yt + 13.97,
-             "Either FET or buffer stuck on: the other signal still opens the coil. 5 V off, ESP32 in\n"
-             "reset or DDSG hi-Z: the 100k pull-downs hold both off. DDSG: OTP 'DDSG Pin Config'\n"
+             "Either FET or buffer stuck on: the other signal still opens the coil. BQ buffer runs on BQ_REG2\n"
+             "(5 V, own LDO in the BQ): a +5V overvoltage (buck short, 14.6 V) cannot drive both gates.\n"
+             "BQ FET is the lower one: its drain sees <= ~3 V if its gate shorts to drain. REG2 is off\n"
+             "before OTP, in SHUTDOWN and on a dead BQ = coil off; 100k pull-downs hold both gates.\n"
+             "DDSG: OTP 'DDSG Pin Config'\n"
              f"= 0xAA (active-low, from REG1). LV1T34 VIH <= 2.03 V; ESP32 >= 2.64 V; DDSG >= 2.9 V {FLAG}.\n"
              f"{du}: at turn-off the mid node rises with X2 while the {qu} gate is ground-referenced\n"
              "(est. V_GS -17..-19 V, limit 20 V). The clamp holds V_GS >= -0.9 V; the 1k keeps the\n"
@@ -271,8 +278,8 @@ def draw(sh, s):
              "BOOT TEST, contactor open: 50 us RMT pulses (never a\n"
              "software delay), read at 30 us.\n"
              "G0 both off: X2 high (else coil open or both FETs shorted)\n"
-             f"G1 ESP32 only: stays high (else {qu} shorted)\n"
-             f"G2 DDSG only: stays high (else {ql} shorted)\n"
+             f"G1 ESP32 only: stays high (else {ql} shorted)\n"
+             f"G2 DDSG only: stays high (else {qu} shorted)\n"
              "G3 pulse both: low (high: shorted coil or a FET open)\n"
              "G4 1 ms later: high (low: open coil)\n"
              "G2, G3: drive DDSG as a GPO (0x29), then restore 0xAA\n"

@@ -12,7 +12,7 @@ PORTS = {
     "CELL3_TAP": "passive", "CELL4_TAP": "passive",
     "FLEX_NTC1": "passive", "FLEX_NTC2": "passive", "FLEX_NTC3": "passive",
     "LOAD_P": "input", "BTN_IN": "input",
-    "BQ_REG1": "output", "BQ_DDSG": "output", "BQ_DCHG": "output",
+    "BQ_REG1": "output", "BQ_REG2": "output", "BQ_DDSG": "output", "BQ_DCHG": "output",
     "BQ_SCLK": "input", "BQ_MOSI": "input", "BQ_CS": "input", "BQ_RST_SHUT": "input",
     "BQ_MISO": "output", "BQ_ALERT": "output", "BUTTON": "output",
 }
@@ -116,8 +116,8 @@ def spec(sh):
     sh.conn("BQ_MOSI", (u, 28))
     sh.conn("BQ_DDSG", (u, 32))
     sh.conn("BQ_DCHG", (u, 31))
-    # unused: NC x2, CHG, DSG, PCHG, PDSG, REG2
-    sh.nc_pins(u, 19, 44, 45, 43, 40, 39, 34)
+    # unused: NC x2, CHG, DSG, PCHG, PDSG
+    sh.nc_pins(u, 19, 44, 45, 43, 40, 39)
 
     # ---- REG0 NPN pre-regulator -----------------------------------------------
     sh.d_col = bas116()
@@ -150,15 +150,18 @@ def spec(sh):
         sh.conn("GND", (c, 2))
 
     # ---- SPI / ALERT interface --------------------------------------------------
-    sh.ref("U"); sh.ref("C")          # U402, C415 retired (MISO buffer)
+    sh.ref("U")          # U402 retired (MISO buffer); C415 is now the REG2 capacitor
+    sh.c_reg2 = c_samsung("2.2u", "10V", "0603", "CL10B225KP8NNNC")      # REG2 5 V: supply of the BQ-side gate buffers (E1)
+    sh.conn("BQ_REG2", (u, 34), (sh.c_reg2, 1))
+    sh.conn("GND", (sh.c_reg2, 2))
     sh.r_miso = r_yageo("100k")
     sh.r_cs = r_yageo("100k")
-    sh.r_alert = r_yageo("100k")
+    sh.ref("R")                       # R417 retired: ESP32 pull-up on ALERT
     sh.conn("BQ_MISO", (u, 27), (sh.r_miso, 1))
-    sh.conn("+3V3", (sh.r_cs, 1), (sh.r_alert, 1))
+    sh.conn("+3V3", (sh.r_cs, 1))
     sh.conn("GND", (sh.r_miso, 2))
     sh.conn("BQ_CS", (u, 29), (sh.r_cs, 2))
-    sh.conn("BQ_ALERT", (u, 25), (sh.r_alert, 2))
+    sh.conn("BQ_ALERT", (u, 25))
 
     # ---- button -----------------------------------------------------------------
     sh.d_esd = sh.part("D", "Device:D_TVS", "TSD12CDYFR",
@@ -277,7 +280,7 @@ def monitor(sh, s):
         gnd(s, s.pin(u, 17), 2.54)
 
         # ---- right side ---------------------------------------------------------------
-        s.nc(u, 45, 43, 39, 40, 34)
+        s.nc(u, 45, 43, 39, 40)
         fuse = s.pin(u, 38)
         s.wire(fuse, P(30.48, -35.56))
         gnd(s, P(30.48, -35.56), 0)
@@ -307,6 +310,13 @@ def monitor(sh, s):
         down(sh, s, sh.c_reg1, P(68.58, 5.08))
         place_pin(sh, s, sh.tp_reg1, 1, P(83.82, 2.54))
         s.hlabel("BQ_REG1", *P(91.44, 2.54), angle=0, shape="output")
+        r2 = s.pin(u, 34)
+        s.wire(r2, at(r2, 7.62, 0))
+        s.label("BQ_REG2", *at(r2, 7.62, 0), angle=0)
+        s.label("BQ_REG2", *P(68.58, -12.7), angle=180)
+        s.wire(P(68.58, -12.7), P(76.2, -12.7), P(91.44, -12.7))
+        down(sh, s, sh.c_reg2, P(76.2, -12.7))
+        s.hlabel("BQ_REG2", *P(91.44, -12.7), angle=0, shape="output")
 
         para(s, "CELL FILTERS 20R + 220n 50 V (SLUSE13B 9, Fig. 16-1)\n"
                "Cell 4 is measured VC16 - VC15, so VC4...VC15 tie to VC3\n"
@@ -417,18 +427,19 @@ def interface(sh, s):
         s.hlabel("BQ_MISO", *P(12.7, 0), angle=0, shape="output")
         # pull-ups for chip select and alert: identical pair
         for i, (net, r, shape) in enumerate((("BQ_CS", sh.r_cs, "input"),
-                                             ("BQ_ALERT", sh.r_alert, "output"))):
+                                             ("BQ_ALERT", None, "output"))):
             x0 = 58.42 + 35.56 * i
             node = P(x0, 0)
             s.label(net, *P(x0 - 7.62, 0), angle=180)
             s.wire(P(x0 - 7.62, 0), node, P(x0 + 7.62, 0))
-            s.wire(node, at(node, 0, -2.54))
-            place_pin(sh, s, r, 2, at(node, 0, -2.54))
-            rail(s, s.pin(r, 1), "+3V3", 2.54)
+            if r:
+                s.wire(node, at(node, 0, -2.54))
+                place_pin(sh, s, r, 2, at(node, 0, -2.54))
+                rail(s, s.pin(r, 1), "+3V3", 2.54)
             s.hlabel(net, *P(x0 + 7.62, 0), angle=0, shape=shape)
         para(s, "MISO drives at REG18 (1.6-2.0 V) until OTP sets MISO_REG1 (3.3 V): the ESP32 (V_IH 2.48 V)\n"
-               "writes the setting blind first (!) bench check. 100 k holds MISO when the BQ is off.\n"
-               "CS idles high; ALERT is active-low open drain (100 k (!) value ours).\n"
+               "writes the setting blind, then SWAP_TO_SPI() 0x7C35 (!) bench check. 100 k holds MISO when the BQ is off.\n"
+               "CS idles high; ALERT is active-low open drain (ESP32 pull-up).\n"
                "SPI CPOL 0 / CPHA 0, 24-bit with CRC; the first CS edge may need a retry.",
                *P(-40.64, 22.86), 1.0)
 

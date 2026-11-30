@@ -38,7 +38,7 @@ def spec(sh):
     sh.c_in1 = sh.C("4.7u", "50V", "X7R", "1206")
     sh.c_in2 = sh.C("4.7u", "50V", "X7R", "1206")
     sh.r_en = sh.R("100k")
-    sh.r_rt = sh.R("33.2k")
+    sh.r_rt = sh.R("33k")
     sh.c_boot = sh.C("100n", "50V", "X7R", "0603")
     sh.l1 = sh.part("L", "Device:L", "3.3uH 5A", "Inductor_SMD:L_Bourns_SRP5030T",
                     "SRP5030TA-3R3M", "Bourns", Description="3.3 uH, Isat 8 A, DCR 38 mOhm")
@@ -65,8 +65,8 @@ def spec(sh):
     for _k in range(3):
         sh.ref("R")                                    # R303-R305 retired
     sh.ref("C")                                        # C307 retired (VBUS 100n)
-    sh.r_vb_damp = sh.R("1.8", size="0805", mpn="CRCW08051R80FKEA", mfr="Vishay Dale")
-    sh.c_vb_bulk = sh.C("4.7u", "16V", "X7R", "0805")
+    sh.r_vb_damp = sh.R("1", size="0805", mpn="CRCW08051R00FKEA", mfr="Vishay Dale")
+    sh.c_vb_bulk = sh.C("22u", "16V", "X7R", "1206")
     sh.ref("C")                                        # C309 retired
     sh.conn("+5V", (sh.d_buck, 2))
     sh.conn("VBUS", (sh.d_usb, 2), (sh.r_vb_damp, 1))
@@ -78,7 +78,7 @@ def spec(sh):
     l = sh.u_ldo = sh.part("U", "Regulator_Linear:AMS1117-3.3", "TLV1117LV33",
                            "Package_TO_SOT_SMD:SOT-223-3_TabPin2", "TLV1117LV33DCYR",
                            "Texas Instruments", datasheet="https://www.ti.com/lit/ds/symlink/tlv1117lv.pdf")
-    sh.c_ldo_in = sh.C("22u", "16V", "X7R", "1206")
+    sh.c_ldo_in = sh.C("1u", "50V", "X7R", "0805", mpn="CC0805KKX7R9BB105", mfr="Yageo")     # small on purpose: peak-hold of VBUS ring (review E2)
     sh.c_ldo_out = sh.C("22u", "16V", "X7R", "1206")
     sh.conn("V_LDO", (l, 3), (sh.c_ldo_in, 1))
     sh.conn("+3V3", (l, 2), (sh.c_ldo_out, 1))
@@ -168,7 +168,7 @@ def draw(sh, s):
         fx = lend[0] + 2.54
         s.wire(fb, (fb[0] + 2.54, fb[1]), (fb[0] + 2.54, fb[1] + 5.08), (fx, fb[1] + 5.08), (fx, sw[1]))
         s.nc(u, 5)
-        s.note("Fixed 5 V (FB to VOUT at COUT). RT 33.2k -> 993 kHz. MODE = GND: auto PFM.\n"
+        s.note("Fixed 5 V (FB to VOUT at COUT). RT 33k -> 1.0 MHz. MODE = GND: auto PFM.\n"
                "dI = 1.0 A p-p at 14.6 V; L Isat 8 A >= HS limit 7.5 A.\n"
                "EN: REG1 is ~10 MOhm to VSS in SHUTDOWN; R_EN 100k holds the buck off\n"
                "(0.665 uA x 100k = 67 mV < 0.9 V). Shutdown 0.7 uA typ / 1 uA max.\n"
@@ -201,8 +201,8 @@ def draw(sh, s):
         s.note("The higher source feeds the 3V3 LDO. SS14 V_F <= 0.5 V at 1 A: LDO input >= 4.25 V\n"
                "from 4.75 V, needs 3.3 V + 0.455 V at 1 A. USB cannot feed the buck or LEDs beyond\n"
                "the diode's reverse leakage (!) measure on +5V with USB only.\n"
-               "VBUS damper: 1.8R + 4.7u + the LDO input 22u behind the diode: hot plug (!) scope it\n"
-               "(LDO VIN abs max 6 V). Bring-up: lift D302 to check +5V before the 3V3 domain.",
+               "VBUS damper 1R + 22u; only 1u at the LDO input: ngspice hot plug 4.99-5.17 V (abs max 6).\n"
+               "Plug-in charge is above the USB 10 uF rule (about 17 uF at 5 V, bench port only). Bring-up: lift D302 to check +5V before the 3V3 domain.",
                x0 - 25.4, y2 + 27.94, 1.0)
 
     # ===== 3.3 V LDO =====

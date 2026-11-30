@@ -62,7 +62,7 @@ def spec(sh):
 
     sh.r_p1 = crcw("2.2M", "CRCW08052M20FKEA")
     sh.r_p2 = crcw("2.2M", "CRCW08052M20FKEA")
-    sh.r_n = crcw("1.8M", "CRCW08051M80FKEA")
+    sh.r_n = crcw("2.2M", "CRCW08052M20FKEA")
     sh.r_sense = crcw("200k", "CRCW0805200KFKEA")
     sh.c_imd = c100n()
     sh.gap = sh.part("SG", "Device:SparkGap", "0.3mm gap",
@@ -142,10 +142,10 @@ def draw(sh, s):
         down(sh, s, sh.c_imd, at(cn, 0, 2.54))
         s.hlabel("IMD_ADC", *at(cn, 10.16, 0), angle=0, shape="output")
         para(s, "Floating pack: this divider is the only pack-chassis path.\n"
-               "R+ = 2 x 2.2 M, R- = 1.8 M + 200 k. Sleep: 14.6 V / 6.4 M = 2.3 uA.\n"
-               "r = V_ADC x (2.0 M / 0.2 M) / V_pack; healthy r0 = 2.0 / 6.4 = 0.3125,\n"
-               "alarm |r - r0| > 0.02. V_ADC 400 mV at 12.8 V (456 at 14.6, 0 dB).\n"
-               "Short to B+ reads 1.46 V, short to pack- reads 0 V. tau 19 ms.\n"
+               "R+ = 2 x 2.2 M, R- = 2.2 M + 200 k. Sleep: 14.6 V / 6.8 M = 2.1 uA.\n"
+               "r = V_ADC x (2.4 M / 0.2 M) / V_pack; healthy r0 = 2.4 / 6.8 = 0.353,\n"
+               "alarm |r - r0| > 0.02. V_ADC 376 mV at 12.8 V (429 at 14.6, 0 dB).\n"
+               "Short to B+ reads 1.22 V, short to pack- reads 0 V. tau 19 ms.\n"
                "V_pack = sum of the 4 BQ cell voltages; >= 64 samples over >= 20 ms.\n"
                "(!) Error sum (27 mV) is about the alarm band (25.6 mV): store r0\n"
                "at commissioning. USB laptop on an earthed charger reads as a fault.\n"

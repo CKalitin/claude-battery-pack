@@ -4,6 +4,9 @@
 
 Original proposal follows. "Parts" = placed electrical parts (no test points, holes, fiducials, net-tie SG1301). Courtyard areas are measured on the rev B copy. DigiKey prices stay out of the repo, so cost is a class: L = small passive or transistor, M = IC, relay or diode, H = connector plus harness or module. A money total needs a re-quote; baseline is rev A, NextPCB firm quote 787.70 USD for 5 assembled + shipping (fab-notes.md).
 
+## 0. After review pass 3 (2026-11-30)
+**170 fitted, 65 unique, 9 connectors.** Cut R417, R504, R701, R702, D1202; merged values (R302, R1311, C503, C901/902, C308, C310 reuse existing parts); added C415 (REG2). Rejected: R1008 15 k -> 18 k (AC_SENSE reaches 1.2 V, above the 1.1 V range). E1: the BQ-side gate buffers (U802, U1002) run from BQ REG2 (5 V), and the BQ FET is now the lower one in both stacks, so a shorted gate-drain never reaches REG2. A +5V clamp was checked and rejected: SMAJ5.0A, 14.6 V source, about 0.26 Ω loop ⚠️ est., 8.6 V at 30 A (7.0 V abs max on the LV1T34), and a 5 A ATM takes about 30 ms ⚠️ est. at 30 A, about 7 J, so the TVS dies first. Residual: a +5V overvoltage may turn the ESP32-side FET on, but then the BQ still opens the coil on any protection. Chris: USB powers the board; all five flex NTCs stay. `LDO input worst case`: 3.9 V at a compliant 4.40 V sink (reviewer), not 4.25.
+
 ## 1. Table
 | Function | Parts (refs) | Count | Cost | What else could do it | Verdict |
 |---|---|---|---|---|---|
@@ -47,8 +50,8 @@ Two checks I rejected on the way: fewer parts by moving the relay's ESP32 FET to
 ## 3. Before and after (if every "Cut" and "Merge" is accepted)
 | | Rev A | Rev B now | After |
 |---|---|---|---|
-| Placed parts | 201 | 202 | **169** |
-| Unique part numbers | 78 | 78 | ≈ **71** |
+| Placed parts | 201 | 202 | ~~169~~ **170** |
+| Unique part numbers | 78 | 78 | ~~71~~ **65** |
 | Connectors incl. USB and flex | 10 | 11 | **9** |
 | Sum of part courtyards | 4149 mm² | 4385 mm² | ≈ **3970 mm²** |
 | Board | 160 x 65 | 213.4 x 65 | 213.4 x 65 or less (below) |

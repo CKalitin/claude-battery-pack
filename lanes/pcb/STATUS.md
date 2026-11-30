@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B ready to route; waiting for the schematic review findings
-Blockers: main-battery: independent schematic review findings
-Next step: apply review findings, then route via heavy-run (2 GB Java heap), then silk, gates, layout review, fab, re-quote
-Last result: preliminary NextPCB rev B quote 692.34 USD + shipping (rev A 787.70, board options not matched); route setup done, 244 open, DRC 0 errors
+Current task: rev B autoroute queued/running through heavy-run (review pass 3 findings applied); doc fixes meanwhile
+Blockers: none
+Next step: finish routing passes, gates, independent layout review, fab, re-quote (tick PCBWay Agree)
+Last result: schematic 170 parts / 65 unique / 9 connectors, ERC 0 errors; BQ-side gate buffers on REG2 (E1), USB hot plug 5.2 V max in ngspice (E2); prep copy DRC 0 errors, 237 open
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

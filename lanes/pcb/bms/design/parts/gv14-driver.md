@@ -1,3 +1,5 @@
+> **Rev B (2026-11-30, review pass 3 E1):** the BQ FET is the LOWER one (Q802) and its buffer runs from BQ REG2; the ESP32 FET is the upper one (Q801) with the 1 k and BAS116. The roles in the text below are swapped.
+
 # GV14 coil driver: 2 × Infineon BSZ146N10LS5 in series, each gate from its own TI SN74LV1T34
 
 **Pick:** two 100 V N-FETs in series from J4-X2 to GND. FET A's gate comes from the ESP32 and FET B's from the BQ76952 DDSG, each through its own 3.3 V → 5 V buffer. This is the hardware AND. A BAS116 across the upper FET's gate-source protects V_GS (review m7). **No external clamp of any kind on the coil.**

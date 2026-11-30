@@ -52,14 +52,11 @@ def spec(sh):
     sh.r_pd = sh.R("100k")
     sh.c_vcc = sh.C("100n", "50V", "X7R", "0603")
     sh.r_ser = sh.R("100")
-    sh.d_esd = sh.part("D", "Device:D_TVS", "TSD05CDYFR",
-                       "bms:TI_DYF0002A_SOD-323", "TSD05CDYFR",
-                       "Texas Instruments", Description="bidirectional ESD, 5.5 V, 4 pF")
     sh.conn("LED_DATA", (b, 2), (sh.r_pd, 1))
     sh.conn("LED_5V_SW", (b, 5), (sh.c_vcc, 1))
     sh.conn("BUF_Y", (b, 4), (sh.r_ser, 1))
-    sh.conn("LED_DATA_5V", (sh.r_ser, 2), (sh.d_esd, 1))
-    sh.conn("GND", (b, 3), (sh.r_pd, 2), (sh.c_vcc, 2), (sh.d_esd, 2))
+    sh.conn("LED_DATA_5V", (sh.r_ser, 2))
+    sh.conn("GND", (b, 3), (sh.r_pd, 2), (sh.c_vcc, 2))
     sh.nc_pins(b, 1)
 
 
@@ -122,7 +119,7 @@ def draw(sh, s):
                vin[0] - 38.1, vin[1] + 33.02, 1.0)
 
     # ===== DATA BUFFER =====
-    with s.block("LED DATA: 3.3 -> 5 V BUFFER, ESD AT J5"):
+    with s.block("LED DATA: 3.3 -> 5 V BUFFER"):
         b = sh.u_buf
         place(sh, s, b, 228.6, 63.5)
         a, y, vcc = s.pin(b, 2), s.pin(b, 4), s.pin(b, 5)
@@ -146,19 +143,14 @@ def draw(sh, s):
         ra = at(y, 7.62, 0)
         s.wire(y, ra)
         far = series(sh, s, sh.r_ser, ra)
-        n = at(far, 10.16, 0)
-        end = at(n, 10.16, 0)
-        s.wire(far, n, end)
-        place_pin(sh, s, sh.d_esd, 1, at(n, 0, G), rot=270)
-        s.wire(n, at(n, 0, G))
-        gnd(s, s.pin(sh.d_esd, 2), G)
+        end = at(far, 10.16, 0)
+        s.wire(far, end)
         s.hlabel("LED_DATA_5V", *end, angle=0, shape="output")
         s.note("Powered from LED_5V_SW, so DIN dies with the LEDs (no back-feed).\n"
                "Input tolerates 3.3 V with V_CC = 0 (V_I 7 V abs max).\n"
                "At 5 V: V_IH 2.03 V <= ESP32 V_OH 2.64 V; meets LED V_IH = 3.5 V.\n"
                "100R = source termination for the twisted pair (DATA with GND, Z0 100R (!));\n"
                "tau = 150R x 100 pF = 15 ns. (!) Check edges at the first pixel (68-220R).\n"
-               "D1202 at J5 pin 2, short path to the GND plane.\n"
                "Firmware: LED_EN, wait >= 10 ms, send data; LED_DATA low before disabling.",
                e[0] - 5.08, a[1] + 25.4, 1.0)
     s._relieved = True   # positions are set by hand; no automatic text relief
