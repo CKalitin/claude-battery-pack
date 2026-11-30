@@ -32,6 +32,15 @@
 ## 4. Wire bends
 Before this batch: 18 of 26 leads under 3 × OD (worst A2 0.8, LED 0.9, P2 1.2). Re-slacked and re-routed; new numbers in this file when the run is done. A 10 AWG lead needs R ≥ 17.7 mm, so a short lead between two fixed connectors may not reach it: those get listed as such, not hidden.
 
+## 4a. Flex, pcb's design so far (lanes/pcb/flex/, 2026-11-30)
+- Spine moved to **y +17** (pcb's idea): one vertical jog of 19 mm instead of 51; developed length 198.8 mm to the tip (was 217.4); 11.3 mm straight after bend 1; jog ends 4.6 mm under the fan. Three taps on the −y side get 43 mm tabs that cross y 0 only at cell boundaries (clear of the vents).
+- Two copper layers, vias only in the stiffened spine, 0603 NTCs on the tap tabs, M3 screw as the tap contact (serrated or plated).
+- **The old "fusible neck opens in milliseconds" rule is false** for a short at the connector: 0.3 mm × 18 µm traces limit it to ≈ 1–1.7 A. New: 0.50 mm tap traces, 0.10 × 3 mm neck, 31–83 ms on paper for every adjacent pair; ⚠️ coupon test before ordering; chip fuse per tap is the open fallback.
+- REG12 bug found by pcb in the BQ OTP list (0x0D → REG2 off, contactor dead): corrected to 0xFD.
+
+## 4b. Order for the fit check (with the parts order, not now)
+2 × FH12-12S-0.5SH(55), 1 × 0.5 mm 12-way FFC, 10 × M3 × 6 plated/serrated. Used to measure insertion depth, the connector's front face, and whether the ears clear the open lever.
+
 ## 5. Open
 - ⚠️ Flex outline, stack and stiffener: pcb. Insertion depth unmeasured (measure a real FH12).
 - ⚠️ A skewed tail can bridge two neighbouring cell taps (0.25 mm, 3.2–3.65 V) through the necks; not verified that the necks open.
