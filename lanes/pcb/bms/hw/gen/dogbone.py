@@ -238,7 +238,7 @@ def main():
         (moved if d is not None else failed).append((v, pad, d))
     for z in b.Zones():                                 # keep the outer pours' solid pad connection
         if not z.GetIsRuleArea() and z.GetLayer() in OUTER:
-            z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+            pass  # keeps the zone setting (it used to force FULL and undid the thermal spokes, review 6 F2)
     R.fill(b)
     pcbnew.SaveBoard(R.PCB, b)
     print(f"  dogbone: {len(moved)} vias moved out of pads (mean {np.mean([d for *_, d in moved]) if moved else 0:.2f} mm), "

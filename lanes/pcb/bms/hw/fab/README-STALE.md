@@ -1,1 +1,0 @@
-These fab files are **rev A** (tag bms-revA, 160 x 65). The board file is rev B since 2026-11-30 and has not been reviewed: do not send these, and do not generate new ones until the independent layout and interlock review passes.

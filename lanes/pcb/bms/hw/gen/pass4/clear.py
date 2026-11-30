@@ -16,3 +16,4 @@ def mind(n1,n2,tr=True):
           if hi/1e6<best[0]: best=(round(hi/1e6,3),b.GetLayerName(l),round(T(a.GetPosition().x),1),round(T(a.GetPosition().y),1))
   return best
 for p in(('/BQ_REG1','+BATT'),('/BQ_RST_SHUT','/BQ_SCLK'),('/BQ_REG2','+5V'),('/BQ_REG2','+3V3'),('/BQ_REG2','/GV14_EN'),('/BQ_REG2','/5. MCU/EN'),('/BQ_REG2','/5. MCU/IO0'),('/GV14_EN','/5. MCU/IO0'),('/GV14_EN','+3V3'),('/BQ_DDSG','/GV14_EN'),('/BQ_DDSG','/BQ_REG2'),('/BQ_DCHG','/4. CELL MONITOR/TS1'),('/BQ_DDSG','/BQ_DCHG')): print(p,mind(*p))
+for p in(('/GV14_X2','/LOAD_P'),('/GV14_X2','+BATT'),('/GV14_X2','GND')): print(p,mind(*p,tr=False))

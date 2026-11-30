@@ -1,3 +1,5 @@
+> Superseded 2026-11-30: written before routing. Board is md5 7a54acfe, J210 and U302 are gone; reviews are docs/reviews/chris-review-pass4-layout.md and pass6-interlock.md.
+
 # Rev B layout review: brief (prepared 2026-11-30, before routing)
 
 Run with the pcb-review skill on the routed board, by a fresh reviewer who gets only the artifacts below. Not run yet.

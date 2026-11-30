@@ -73,6 +73,10 @@ DRU = """(version 1)
 (rule "COIL to pours"
   (condition "A.NetClass == 'COIL' && B.Type == 'Zone' && B.NetName != A.NetName")
   (constraint clearance (min 1.25mm)))
+# X2 to LOAD+ puts the coil in series with the load, with no FET in the path (review 6 F1).
+(rule "X2 apart from LOAD+"
+  (condition "A.NetName == '/GV14_X2' && B.NetName == '/LOAD_P'")
+  (constraint clearance (min 1.0mm)))
 # REG2 supplies the BQ-side gate buffers; a bridge to +5V restores the common rail (review 4 L4).
 (rule "BQ_REG2 apart"
   (condition "A.NetName == '/BQ_REG2' && (B.NetName == '+5V' || B.NetName == '+3V3' || B.NetName == '/GV14_EN') && A.Type != 'Pad' && B.Type != 'Pad'")

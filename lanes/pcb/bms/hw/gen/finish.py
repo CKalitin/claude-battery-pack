@@ -341,7 +341,7 @@ def main():
         ok_all &= ok
     for z in board.Zones():                             # outer GND pours: solid pad connection
         if not z.GetIsRuleArea() and z.GetLayer() in LAYERS:    # (thermal spokes starved on small islands)
-            z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
+            pass  # keeps the zone setting (review 6 F2)
     R.fill(board)
     pcbnew.SaveBoard(pcb, board)
     R.drc()

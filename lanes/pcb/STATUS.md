@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: applying interlock re-check edits F1-F3 on a copy; 3D render of e08fe8f2 queued
+Current task: rev B fab files made from md5 7a54acfe; firm quotes next
 Blockers: none
-Next step: clear 2 GND sliver warnings, install board, new md5, then fab files, fab-notes, quotes
-Last result: hw/bms.kicad_pcb md5 e08fe8f2: DRC 0 errors, 0 unconnected, 0 parity, 0 vias in pads, 178/178 silk labels; interlock spacings measured
+Next step: firm rev B quotes at NextPCB and PCBWay (no order, no payment)
+Last result: review pass 6 edits F1-F3 in; hw/bms.kicad_pcb md5 7a54acfe: DRC 0/0/0, ERC 0 errors; fab files and fab-notes are rev B
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

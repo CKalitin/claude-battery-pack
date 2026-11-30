@@ -47,14 +47,14 @@
 
 ## 5. Circuit
 ```
-X1 (B+ from J3) ── coil ── X2 ── D[Q_BQ]S ── D[Q_ESP]S ── GND
-ESP32 GPIO ─┬─ A [LV1T34 #1] Y ─100Ω─ G(Q_ESP), 100k G→GND
-            └─100k→GND
-BQ DDSG  ───┬─ A [LV1T34 #2] Y ─100Ω─┬─ G(Q_BQ),  100k G→GND (to GND, not source)
-            └─100k→GND               └──|◄── S(Q_BQ)   (BAS116: anode source, cathode gate)
-VCC = 5 V, 100 nF each
+X1 (B+ from J3) ── coil ── X2 ── D[Q801, ESP32]S ── MID ── D[Q802, BQ]S ── GND
+GPIO41 GV14_EN ─┬─ A [U801, VCC +5V] Y ─1k─┬─ G(Q801), 100k G→GND (to GND, not source)
+                └─100k→GND                 └──|◄── MID   (D801 BAS116: anode MID, cathode gate)
+BQ DDSG ────────┬─ A [U802, VCC BQ_REG2] Y ─100Ω─ G(Q802), 100k G→GND
+                └─100k→GND
+100 nF at each buffer
 ```
-Q_BQ (upper) source = lower drain, ≈ 0.1 V at pick-up → V_GS ≈ 4.9 V ✓.
+Q801 (upper) source = lower drain, ≈ 0.1 V at pick-up → V_GS ≈ 4.9 V ✓.
 
 **Upper gate (review m7):** during the 70–80 V kick the mid node rises capacitively while the gate is ground-referenced: estimated V_GS −17…−19 V against ±20 V. The BAS116 holds V_GS ≥ −0.9 V and passes the mid-node charging current into the buffer through **1 kΩ** (was 100 Ω: C_oss ≈ 400 pF at ≈ 0.7 V/ns gave ≈ 0.2–0.3 A peak against the LV1T34's ±20 mA; 1 kΩ keeps it ≤ 20 mA for a gate node up to ≈ 25 V; recheck R3); the upper FET then blocks the whole X2 voltage (≤ 80 V on a 100 V part ✓). The review suggested a 15 V zener in the same position: its forward diode clamps identically, and the positive side can't exceed the 5 V buffer, so the BAS116 (already on the BOM, ≤ 5 nA) does the job. A shorted clamp diode holds V_GS = 0 (coil can't close: safe). ⚠️ Scope V_GS and the mid node at 14.6 V and 20 V.
 
@@ -71,8 +71,9 @@ Q_BQ (upper) source = lower drain, ≈ 0.1 V at pick-up → V_GS ≈ 4.9 V ✓.
 | LV1T34 V_OH at 5 V, 20 µA | ≥ V_CC − 0.1 | gate ≈ 4.9 V ✓ |
 | 5 V rail off | output undriven, 100 k gate pull-down | off ✓ |
 | ESP32 in reset | 100 k input pull-down | off ✓ (avoid GPIOs with power-up high glitches ⚠️) |
-| One FET shorted | the other signal still opens the coil | ✓ |
-| One buffer stuck high | the other signal still opens | ✓ |
+| Q802 (BQ) shorted, or U802 stuck high | the ESP32 still opens the coil | ✓ |
+| Q801 (ESP32) shorted, or U801 stuck high | **the coil closes uncommanded** while the BQ sees no fault (DDSG is high then); the BQ opens it on any protection | ⚠️ accepted, bench-checks (L2) |
+| X2 to GND, or X2 to LOAD+ with a load attached | coil energised or chattering, neither FET can stop it | ⚠️ spacing 1.25 / 1.10 mm on the board (L1, F1) |
 
 ## 8. Electrical checks
 | Item | Value | |
