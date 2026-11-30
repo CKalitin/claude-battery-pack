@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: iteration 4: hex pockets + serrated-flange bolts instead of carriage bolts, SB175 neck holes, B+ fuse holder on the BMS post; rebuild and checks running; pcb on E1-E4.
+Current task: iteration 4 + deck 1 widened to ±82.5 (side-load stop): rebuild, re-route, checks, fastener check, renders on heavy-run slot 2; pcb autorouting the board.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB sponsorship reply).
 Next step: finish iteration 4 checks; side-load case (module to walls): simulate floor + find a 0-part stop inside the ±79 rule (deck 1 at ±85 breaks it, lip opening is ±83.15); pcb E1-E4 then routing. Fallback: side-load FE, SB175/G10 creep write-up, remaining fuse holders, tight wires.
 Last result: review pass 3: schematic 0 blockers, 4 majors (sent to pcb); mechanics NOT orderable: carriage bolts in round holes, SB175 contact neck needs Ø8.3, fuse holders unheld.

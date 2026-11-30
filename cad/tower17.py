@@ -769,8 +769,9 @@ D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (104.6, -18.4), (115.0, 74.0)]
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
+D1Y = 82.5                                                       # side-load stop: wider than the ±79 footprint (Chris OK, 2026-11-30); lips let ±83.15 past
 def deck1():
-    t = box(-FX, FX, -FY, FY, Z_DECK1, Z_D1)
+    t = box(-FX, FX, -D1Y, D1Y, Z_DECK1, Z_D1)
     for (x0, x1, y0, y1) in (NEG_CUT, POS_CUT):
         t -= box(x0, x1, y0, y1, Z_DECK1 - 1, Z_D1 + 1)
     t -= box(FLEX_TAIL_X[0] - 1, FLEX_TAIL_X[1] + 1, -20.5, -17.0, Z_DECK1 - 1, Z_D1 + 1)   # flex tail slot
