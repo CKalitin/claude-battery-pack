@@ -7,13 +7,13 @@
 - **Size: 140 × 65 × 1.6 mm** (was 95 × 55), pack x −105…+35, y −20…+45. Board top z 317.1, underside 315.5. Mated Mini-Fit top z 330.9 (13.8 mm), 2.1 mm under the lid.
 - **Headers: Molex Mini-Fit Jr 5569 right-angle, tin, with pegs**; cable side 5557 receptacles with **tin** crimps 39-00-0038 (18–24 AWG). Don't mix gold and tin.
 - THT tails up to 2.76 mm below the board: relief slots in the G10 bridge at the rectangles below (main-battery's offer).
-- J2 is a 2×4 for Chris's new 8-pin shunt harness (pin map ⚠️ for Chris to confirm).
+- J2 is a 2×4 for Chris's new 8-pin shunt harness (pin map: Chris 2026-11-30; ⚠️ viewing side, see J2 row).
 
 ## Pin maps (schematic sheet 2; Mini-Fit circuit numbers; row 1 = circuits 1…n/2)
 | J | Header | Pins |
 |---|---|---|
 | J1 | Hirose FH12-12S-0.5SH(55) FPC, unchanged | 1 CELL4, 2 CELL3, 3 CELL2, 4 CELL1, 5 CELL0, 6 GND, 7–11 NTC1–5, 12 GND |
-| J2 shunt | 0039300080 (2×4) | 1 +5V, 2 NSS, 3 SCK, 4 MOSI, 5 GND, 6 MISO, 7 OC, 8 spare |
+| J2 shunt | 0039300080 (2×4) | **Chris 2026-11-30:** 1 +5V (VDD), 2 open (PIN8 = STM8 PC4), 3 MISO, 4 SCK, 5 GND (VSS), 6 NSS, 7 MOSI, 8 OC (PIN7). Plug mating face, latch up: latch row 5 6 7 8, board-side row 1 2 3 4. Circuit numbering ✓ Molex 55690002-SD A2; ⚠️ that his view is the mating face (main-battery is asking him) |
 | J3 power | 0039300040 (2×2) | 1 B+, 2 LOAD+, 3 GND (node A), 4 CHASSIS |
 | J4 GV14 | 0039300020 (2×1) | 1 X1 (B+), 2 X2 |
 | J5 LED board | 0039300040 (2×2) | 1 5V switched, 2 DATA, 3 GND, 4 GND |

@@ -51,7 +51,7 @@ Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripu
 ## Before ordering (open items)
 - ⚠️ **Chris:** POFV for the 20 vias in SMD pads, or more layout time to clear them (Board table, 'Vias in pads').
 - One DRC warning is accepted: a 0.16 mm neck where three /BOARD_NTC_ADC tracks meet (an ADC input, µA): connection width only, no clearance issue.
-- ⚠️ **Chris:** confirm the J2 pin map against your 8-pin shunt harness (sheet 2).
+- ⚠️ **Chris:** confirm the J2 map's viewing side (plug mating face, latch up; decision B19).
 - ⚠️ **Antenna:** the U.FL coax route is 187 mm (main-battery v17), so buy a flex antenna with a ≥ 250 mm pigtail.
 - **Mis-plug (main-battery's reach check, 2026-11-29):**
   - J206 is a 2×3 (0039300060), so the J203 2×2 power harness can't mate with the charger relay in either direction.

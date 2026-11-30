@@ -1,15 +1,15 @@
 {
-  "bms.kicad_sch": "b2be4c725b6687df90d965380c823568448971749a92aac06e6268a9528a7adb",
-  "s02_connectors.kicad_sch": "cc923cc9518801d6ae5b7fb63997e6e83418fbdfbef2f23779abd7d20063779d",
-  "s03_power.kicad_sch": "50a3ad2f1354ea8ee6ee38c376d77a644a252a5ae7e81cffec000cca1fbe65d3",
-  "s04_cell_monitor.kicad_sch": "39cebfda005f06a4e9134e78399e240527023a0dac0c193ba30bc9d7546d7815",
-  "s05_mcu.kicad_sch": "d347fcdf9a3b326b4a022853e457c479f43cdc118904933a0b89ed36c46b6c2d",
-  "s06_usb.kicad_sch": "8100764173c15e7aeeda9d41eb5b189037b3dd1872482b56b29abfaeddefec02",
-  "s07_shunt.kicad_sch": "e80443924e05879a396b1c49f7549f171689a8b5b57ac5f66b5e24feeaefcfab",
-  "s08_contactor.kicad_sch": "679d2aede409a7aa0b6142ff61a61d07eb53f94518d82c9e4c29b809f2a7ab14",
-  "s09_precharge.kicad_sch": "e37ac1d3df2b9ba43c4473f3fc7b890bc2bf1d36f97493d29945b2fc7f9311a5",
-  "s10_charger_relay.kicad_sch": "bf99b6ea415f1171830eee769931fb27b86dac01302e236447540aaecb2083c3",
-  "s11_inverter_remote.kicad_sch": "0ae4e99fec199a06dec0479565fbdba7c67ed8cd5674ff97480c4a413edb88d6",
-  "s12_led_output.kicad_sch": "6c257398560b3c8cec56d9b8525e9a047f43d1de29715998ab852ce5d3813b26",
-  "s13_analog_sense.kicad_sch": "299225cba944027894551ef5baaf115edb65b723409ea86ff6977f3f8d53274f"
+  "bms.kicad_sch": "8d7cec500e8f23edbf189b7a96f29e46478706267a913e6174ef3642ae383e4b",
+  "s02_connectors.kicad_sch": "15efcdb05fa84bc814f7474657245af6737be08ee7a946a90cecaea9935a7a45",
+  "s03_power.kicad_sch": "c10766e3b553fb7d068c9627d236504bef544167c7ede0600bfffd1c9c7d78b3",
+  "s04_cell_monitor.kicad_sch": "ee40af4bf9923ba753a0aa25f2d6c993f076ae9c912bc384f68cabf7723bd7ad",
+  "s05_mcu.kicad_sch": "c29858970bdbdaf754fefdeb0f0c75bfa72888d9e4842d9f05bc29feeafdf315",
+  "s06_usb.kicad_sch": "95accea1df62f563bdcaf17d919b3d3a2b7b91254bba67c4ca2cb81dd1ed686a",
+  "s07_shunt.kicad_sch": "d2d1e10e3d4bb25ba9ee22e2d683eb938bbd64437f0bd0c77e6460cc7d770864",
+  "s08_contactor.kicad_sch": "78e1902d9ac32677b864de0ef8be387e99438ea957570c8a61889d8a81e70975",
+  "s09_precharge.kicad_sch": "b244268732ba5c4aaeade1af4a46e9ad1f1056ff6c9df2bac73066ce5b7db283",
+  "s10_charger_relay.kicad_sch": "dfe14b7481e37fdce499771cf994fab69cdd2aa820857973d38abfc3b195cac1",
+  "s11_inverter_remote.kicad_sch": "feef3c23b7a4ba482ab50d9a885c823e87373ffc293ec2b472d6667737969e5a",
+  "s12_led_output.kicad_sch": "0c771303200ab4844d37ff6a174fb774d1d66c730c904aa85f74f39e26fbc227",
+  "s13_analog_sense.kicad_sch": "143d066f2b5540619eb1eeb2a2217568cdbac04fb38cf08a82ca4b44ffbdd338"
 }
