@@ -93,9 +93,8 @@ PREVIAS = [
 # it goes in first: J206.3 (far row) round the right end of J206, into Q1001's drain from above,
 # and a branch to R1005's X pad (path found by finish.py/ripup.py on routing pass 3).
 PREPATHS = [
-    (0.4, "F", [("J206", "3", 0.602, 1.5), ("J206", "3", 2.852, 3.75), ("J206", "3", 2.852, 7.15),
-                ("Q1001", "3", 1.1, -0.104), ("Q1001", "3", 0.1, -0.104)]),
-    (0.4, "F", [("Q1001", "3", 1.15, -0.1), ("R1005", "1", -0.138, -1.383), ("R1005", "1", -0.138, -0.283)]),
+    (0.4, "F", [("J206", "3", 0.6, 1.5), ("J206", "3", 2.85, 3.75), ("J206", "3", 2.85, 7.4), ("Q1001", "3", 1.0, -1.0), ("Q1001", "3", 0.1, -0.1)]),
+    (0.4, "F", [("Q1001", "3", 0.1, -0.1), ("R1005", "1", -1.4, 0.0), ("R1005", "1", 0.0, 0.0)]),
 ]
 
 
@@ -132,6 +131,14 @@ def preroute(board):
             t.SetNet(net)
             t.SetLocked(True)
             board.Add(t)
+    try:
+        import floor as FL                          # bus lanes (B26): locked, parallel, B.Cu
+        for k, (nm, xa, xb) in enumerate(FL.BUS):
+            t = pcbnew.PCB_TRACK(board); y = 100 + FL.BUS_Y + k * FL.BUS_P
+            t.SetStart(pcbnew.VECTOR2I(MM(100 + xa), MM(y))); t.SetEnd(pcbnew.VECTOR2I(MM(100 + xb), MM(y)))
+            t.SetWidth(MM(0.2)); t.SetLayer(pcbnew.B_Cu); t.SetNet(board.FindNet(nm)); t.SetLocked(True); board.Add(t)
+    except ImportError:
+        pass
     sys.path.insert(0, HERE)
     import placement as P
     for ref, num, dx, dy in PREVIAS:
