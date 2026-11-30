@@ -98,6 +98,8 @@ Blaine is in the lower 48, so every US reseller's domestic ground service applie
 
 **Result:** no reseller has 8 in stock and ready to ship today. Fastest realistic options: Docan's Houston stock (quote for 8, about 1 week door to door), or Full Battery's 3 now plus 5 from fresh production (≈ 60 days; buying all 8 as one matched batch is better).
 
+**Full Battery quote request sent 2026-11-29** (info@fullbattery.com, from Chris's Gmail; per ops, not read here): 8 + 1 spare LF105 from one matched batch; Burnaby BC direct or Blaine WA, carrier and duty, ship date, QR/production date, test report, matching, busbars, payment. Backup to the Docan request (2026-11-28, no reply as of 2026-11-29).
+
 ## 5. Getting cells into Canada
 
 Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, and drive the cells across the border.

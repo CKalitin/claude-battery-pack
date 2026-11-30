@@ -18,6 +18,16 @@ Model: `cad/analysis/structure_v16.py` (numbers in [`v16-structure.txt`](v16-str
 4. **Body → front/rear plates.** The two L-shaped 5052 .063 body halves form a U section (walls 287 mm tall). They carry the load as a beam to the wall tabs, with 7 × M4 per end into the plates.
 5. **Plates → ground or hands.** The 6061 .125 front/rear plates carry the feet (standing) and the handle slots (carrying).
 
+## 2a. What constrains the module in v17 (2026-11-30, D45; 22.2 kg module + decks, 5 g = 1,088 N)
+| Direction | Cells | Module in the shell |
+|---|---|---|
+| Down | stand on the G10 floor | end plates are on the same floor |
+| Up | end-plate clamp friction only (5 g on 15.8 kg = 777 N vs 2 × 0.2 ⚠️ × 2.94 kN = 1,176 N, 1.5×). Nothing presses on the cell tops | 4 × M4 into T-nuts: 272 N each vs 4.8 kN floor pull-through (17.7×) |
+| Sideways (y) | frame (0.3 mm gap) + clamp friction | 4 × M4 in their slots (≈ 0.5 mm play), 272 N each; tipping tension ≈ 540–740 N per screw (COM 110–150 mm ⚠️), ≥ 6.5× on pull-through |
+| Lengthways (x) | end plates and 4 M6 rods | ⚠️ **clamp friction of the 4 M4 only**: the T-slots are open through the plate. ≈ 4 × 2 kN ⚠️ × 0.15 ⚠️ = 1.2 kN vs 1,088 N (1.1×). After ≈ 2 mm of slip a screw shank reaches a cell. The frame isn't fastened to the shell, so it doesn't stop this |
+
+Open: give the module a positive lengthways stop (e.g. longer G10 frame end strips that meet the front/rear structure; no new part) ⚠️ not designed. The other values here are hand calculations, not tests.
+
 **How the two body halves are joined.** There is no fastener on the seam itself. The halves butt at y +24 (0.5 mm gap), under the G10 floor, which covers the seam. They are tied together by three parts:
 - the front and rear plates (each half's wall tabs, plus half A's floor tab, all M4);
 - the two module end plates (one M4 per half at each end, through the floor into the end-plate T-nuts);

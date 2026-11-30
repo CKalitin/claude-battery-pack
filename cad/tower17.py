@@ -63,15 +63,17 @@ cell_x = [(k - (N - 1) / 2) * PITCH_C for k in range(N)]
 ep_x = [-(STACK_L / 2 - EP_T / 2), STACK_L / 2 - EP_T / 2]
 spacer_x = [cell_x[0] - PITCH_C / 2 + k * PITCH_C for k in range(N + 1)]
 EP_W = 158.0
+EP_FOOT = 65.0                                                   # D: end-plate foot half-width between the corner notches
 FX, FY = 156.0, 79.0                                             # footprint rule (owner-req §3)
 ROD_Y, ROD_D = 72.0, 6.0
 
 # ======================= vertical stack =======================
-# Facet variant (D40 follow-up, Chris 2026-11-28 "V16 look matters"): env V17_FACET = "" (as built, F 8) | "B" | "D"
+# Facet variant (D40 follow-up, Chris 2026-11-28 "V16 look matters"): env V17_FACET = "A" (F 8) | "B" | "D" (default)
 #   B: F 15, shell bottom 8 mm lower (ZS = -8), G10 floor 8 mm thicker; everything above the floor unchanged, box 8 mm taller
-#   D: F 15, module end-plate bottom corners chamfered 6 mm, G10 frame narrowed to ±73, G10 floor to ±65.9
-VARIANT = os.environ.get("V17_FACET", "")
-RAISE = 8.0 if VARIANT == "B" else 0.0
+#   D: F 15, module end-plate bottom corners notched 14 x 6, G10 frame narrowed to ±73, G10 floor to ±65.9
+FACET = os.environ.get("V17_FACET", "D")                         # D is the default (Chris 2026-11-30); "A" = old F 8, "B" = 8 mm deeper
+VARIANT = "" if FACET == "D" else FACET                          # output-folder suffix: only D writes the committed files
+RAISE = 8.0 if FACET == "B" else 0.0
 ZS = -RAISE                                                      # shell outer bottom
 Z_FLOOR = ZS + T
 Z_CELL = T + G10_FLOOR                                           # fixed: in variant B the G10 floor grows downward (Z_CELL - Z_FLOOR)
@@ -116,7 +118,7 @@ XD1 = XD0 + ACR_DIFF
 XF = XD1 + PANEL_GAP                                             # front plate inner face 173.0
 L_IN = XF - XR
 XM = (XF + XR) / 2
-F = 15.0 if VARIANT in ("B", "D") else 8.0                     # facet length (v16: 15; D40: floor facets must clear the 158 end plates)
+F = 15.0 if FACET in ("B", "D") else 8.0                     # facet length (v16: 15; D40: floor facets must clear the 158 end plates)
 CNR = F * (math.cos(math.radians(30)) + math.cos(math.radians(60)))
 A_FLAT = W / 2 - CNR
 SEAM_Y = 24.0
@@ -291,8 +293,8 @@ SB_HOUS = (55.6, 25.4)
 CONN_HOLE = 7.5
 CONNS = {
     "inlet_iec_c14": (144.0, 0.0, 20.0, 27.0, 25.0, "x"),       # packing (138, 20): moved off the 5191 fuse / lid facet
-    "outlet_nema515": (138.0, 44.0, 30.0, 38.0, 30.0, "x"),     # packing (138, 58)
-    "pushbutton": (-120.0, -55.0, 19.0, 19.0, 30.0, "n"),
+    "outlet_nema515": (138.0, 42.0, 30.0, 38.0, 30.0, "x"),     # packing (138, 58)
+    "pushbutton": (-120.0, -52.0, 19.0, 19.0, 30.0, "n"),
 }
 
 def conn_holes(c):
@@ -507,9 +509,10 @@ def module_endplates():
             c, n = tslot(x, y, EP_TOP, -1); p -= c; nuts.append(n)
         for (yy, zz) in CB_SO_YZ:
             p -= cyl_x(x - EP_T / 2 - 1, x + EP_T / 2 + 1, yy, zz, 1.25)
-        if VARIANT == "D":                                       # 6 mm x 45 deg corner chamfers: clear the 15 mm floor facets (profile cut, free at SCS)
-            for s in (-1, 1):
-                p -= Pos(x, s * EP_W / 2, Z_CELL) * Rot(45, 0, 0) * Box(EP_T + 2, 6.0 * 2 ** 0.5, 6.0 * 2 ** 0.5)
+        if FACET == "D":                                         # 14 x 6 corner notches (profile cut): clear the 15 mm floor facets, and the one-piece G10 frame runs through
+            for sy in (-1, 1):
+                a, b = sorted((sy * EP_FOOT, sy * (EP_W / 2 + 1)))
+                p -= box(x - EP_T, x + EP_T, a, b, Z_CELL - 1, Z_CELL + 6.0)
         eps.append(p)
     return Compound(eps), Compound(nuts)
 
@@ -540,7 +543,7 @@ def spacers():
     return Compound([box(x - G10_SPACER / 2, x + G10_SPACER / 2, -CELL_W / 2, CELL_W / 2, Z_CELL, Z_CBODY) for x in spacer_x])
 
 def g10_floor():
-    _fy = 65.9 if VARIANT in ("B", "D") else 72.0           # B, D: clear the 15 mm floor facet
+    _fy = 65.9 if FACET in ("B", "D") else 72.0           # B, D: clear the 15 mm floor facet
     f = box(-STACK_L / 2 - 0.5, STACK_L / 2 + 0.5, -_fy, _fy, Z_FLOOR, Z_CELL)
     for x in ep_x:
         for y in (-HOLD_Y, HOLD_Y):
@@ -549,13 +552,14 @@ def g10_floor():
 
 def g10_frame():
     z0 = Z_CELL
-    xo, yo = STACK_L / 2 + 6.0, (73.0 if VARIANT == "D" else EP_W / 2 + 2.4)   # D: ±73 clears the facet; y 81.4 (v16: 82): drops past the lips (inner |y| 81.76)
+    xo, yo = STACK_L / 2 + 6.0, (73.0 if FACET == "D" else EP_W / 2 + 2.4)   # D: ±73 clears the facet; y 81.4 (v16: 82): drops past the lips (inner |y| 81.76)
     f = box(-xo, xo, -yo, yo, z0, z0 + G10_FRAME)
     xi = STACK_L / 2 - EP_T
     f -= box(-xi, xi, -(CELL_W / 2 + 0.3), CELL_W / 2 + 0.3, z0 - 1, z0 + G10_FRAME + 1)
     for sx in (-1, 1):
         a, b = sorted((sx * (xi - 0.3), sx * (STACK_L / 2 + 0.3)))
-        f -= box(a, b, -(EP_W / 2 + 0.3), EP_W / 2 + 0.3, z0 - 1, z0 + G10_FRAME + 1)
+        yf = EP_FOOT if FACET == "D" else EP_W / 2
+        f -= box(a, b, -(yf + 0.3), yf + 0.3, z0 - 1, z0 + G10_FRAME + 1)
     return f
 
 def g10_top():

@@ -27,7 +27,7 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power str
 | Fuse lift-out prisms (wiring, structure) | same | clear |
 | Top-down assembly, tool access | `cad/assembly_v17.py` → [assembly-check.txt](assembly-check.txt) | every step's sweep clear; every driver / socket path clear |
 | Service, lid off | same | each MRBF lifts 150 mm after only its own nut, lug and leads; the Z-strap comes out with every other lead in place |
-| SCS bend rules | `cad/flats17.py` → [scs_dxf/DFM_report.txt](scs_dxf/DFM_report.txt) | all OK; facet flats 6.67 mm vs 6.59 minimum |
+| SCS bend rules | `cad/flats17.py` → [scs_dxf/DFM_report.txt](scs_dxf/DFM_report.txt) | all OK; facet flats 13.67 mm vs 6.59 minimum; lid holes 6.4 mm, slots 6.6 mm from a bend vs 6.0 |
 
 The checks prove geometry only: rigid sweeps, with leads treated as flexible. ⚠️ **Wire bend radius is not checked** (routes are straight segments with sharp corners).
 
@@ -42,7 +42,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. �
 | BMS | front board back | 140 × 65 (2026-11-29, Mini-Fit Jr J2–J9, was 95 × 55 Micro-Fit) on 1 mm standoffs on a G10 .125 bridge over the inverter, THT relief slots in the bridge |
 | Front board | LEDs + control | LEDs only; 3 mm gap to the diffuser; 309 lit pixels |
 | Lid | AC at the rear | C14 + 5-15R over the front corner, button rear −y, SB175 face 8.2 mm above the lid |
-| Shell | F 15, W 190 | F 8, W 174 (D40); rear plate 7.95 mm behind the footprint (D41) |
+| Shell | F 15, W 190 | F 15, W 174 (D45, method D); rear plate 7.95 mm behind the footprint (D41) |
 | Module | standoffs y ±55 | y ±48 (D42); G10 frame 1.2 mm narrower |
 | Wiring | envelopes + harness.py | all of [harnesses.md](../../docs/harnesses.md) as tubes with end connectors |
 
@@ -54,7 +54,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. �
 | Shunt | x −150…−66.5 | x −149…−65.5 | − riser flange geometry (hole ≥ 8 mm from the bend) |
 | 2151 | y −37.75 | y −45 | top contact discs ≥ 7 mm from the inverter case |
 | 5191 + in-bar | in-bar under the GV14; fuse y −19…4 | 5191 at (123, −2) along +y, fuse y 21…44; in-bar round the GV14 on +x | no live bar under the contactor; fuse clear of deck 2 and the bridge |
-| Lid inlet / outlet | (138, 20) / (138, 58) | (144, 0) / (138, 44) | off the lid facet, clear of the 5191 lift-out |
+| Lid inlet / outlet | (138, 20) / (138, 58) | (144, 0) / (138, 42) | off the lid facet, clear of the 5191 lift-out |
 | Fan | y −10…30, z 276.3 | z 277.5 (1.2 mm up) | nut driver clears deck 2 |
 | Deck 2 | two rectangles, no supports | one outline; 4 nylon posts (−150, −15), (−150, 38), (104.5, −20), (115, 74) | screws reachable after the inverter is on |
 | BMS bridge post | (−109, −14) | (−109, −19), bridge ear to y −22.5 | PP45 plug |

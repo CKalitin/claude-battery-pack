@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: J2 pinout matches in harness, schematic and routed board; waiting on Chris's facet pick.
-Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended). Zep (NextPCB): sponsorship + harness reply.
-Next step: apply the facet pick as the v17 default and re-run all checks, one job at a time.
-Last result: J202 pads in pcb's routed board (e81f4aa) match Chris's pinout; diagrams in docs/img/j2.
+Current task: facet method D is the v17 default; module lengthways stop proposed to Chris.
+Blockers: Chris: OK to add a lengthways stop for the module (longer G10 frame ends, no new part)? Zep (NextPCB): sponsorship + harness reply. Docan + Full Battery: cell quotes.
+Next step: design the module stop, then spec §3/structure/cooling updates, SCS re-quote.
+Last result: facets F 15 (D), frame fixed to one piece, lid button/outlet moved for the bend rule; 0 interferences, clearance + assembly + DFM PASS; SCS $1,814.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
