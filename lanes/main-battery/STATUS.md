@@ -2,7 +2,7 @@
 
 Current task: run again after lug fixes (INV lug off the fuse lift-out, node-B lugs back to 90° with wide loops); pcb flex electrical design started, interfaces sent.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
-Next step: run results → fix; lug directions for tight bends; LOAD+ holder; LED spacers; interlock re-check when pcb sends the board.
+Next step: run result; next batch: flex spine to y +17 (pcb idea), LOAD+ holder, lid stowage; pcb flex electrical design.
 Last result: BMS rev B 7a54acfe: F1–F3 applied; I re-ran DRC with refilled zones 0/0/0, parity 0; X2–LOAD+ track gap 1.10 mm (pads by DRU 1.0); quotes next, no order.
 
 ## Teammates
