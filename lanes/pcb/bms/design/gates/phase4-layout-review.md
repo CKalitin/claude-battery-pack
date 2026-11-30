@@ -300,3 +300,16 @@ Every other finding is closed.
   - Fix: raise the `viapad.py` margin to hole ≥ 0.1 mm outside the opening (in-house) and nudge these three.
 - **n6 (NOTE):** a dead-end GV14_MID via at (113.82, 22.38) with about 1.5 mm² of 2 mm B.Cu stub (left from the old loop; no current). Harmless; delete it if you touch the area.
 - **n7 (NOTE):** the "B+ LD+ GND CHS" label at (38.2, 53.8, 90°) runs straight into D301's designator, so it reads "D301B+ LD+ GND CHS". Leave a 1 mm gap, or move the label to J203's −x side.
+
+## Review 3 (2026-11-30, pcb-review-layout-3, fresh context)
+**5577cfa: DO NOT ORDER** (0 blockers, 1 major). M1: decoupling caps 10-38 mm of copper from U701, U1002, U303, U402, U1202, U801 (in the placement all along; the earlier layout reviews didn't flag it). Minors: in-pad gate measured from pad copper instead of the mask opening (4 vias at 0.05-0.10 mm); +5V via with a 0.10 mm ring; no cap near U601.5. The earlier via-in-pad blocker is closed.
+
+**0f1d8f7 (after B21): ORDER, 0 blockers, 0 majors, 4 minors.** M1, in-pad gate and ring closed.
+| # | Minor | State |
+|---|---|---|
+| 1 | U1001.5 lost its cap (24.5 mm of copper) | C1001 moved to 1.4 mm in 268b5e4 (delta check pending) |
+| 2 | U302 output lost C310 (9.6 mm straight) | kept, B21; ⚠️ Chris to accept, or 100 nF in rev B |
+| 3 | U802.5 cap path 7.4 mm | C801 moved to 1.7 mm in 268b5e4 (delta check pending) |
+| 4 | U601.5 (USBLC6 VBUS) has no cap within 59 mm | ⚠️ Chris to accept (bench-only USB), or 100 nF in rev B |
+
+Notes: BQ_ALERT 84 mm beside BQ_MOSI (0.06-0.16 V estimated, passes; 10 k R417 would cut it); R1306.2 via 0.098 mm from the opening (2 um under target); 0.5/0.2 vias now 15. J202 matches harnesses.md and the Molex drawing. HV clearances, planes, USB skew, fab outputs: pass. Not judged: EMI, yield, stock and prices, harness as built, enclosure fit. Reviewer corrections: path lengths are supply leg only; nH figures are hand estimates; it is a fresh reviewer, so "mine included" was wrong.
