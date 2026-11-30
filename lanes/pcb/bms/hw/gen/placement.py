@@ -133,6 +133,15 @@ NEAR = {
     "D801": ("Q801", "1", -2.8, 0.6, 90),
     # charger-relay X sense resistor: its X pad (1) faces Q1001's drain (RLY_X 1.25 mm route, ripup.py)
     "R1005": ("Q1001", "3", 3.39, 4.29, 270),
+    # decoupling at its pin (layout review 3 M1, decision B21; offsets from the routed board)
+    "C701": ("U701", "1", -0.8, -1.4, 90),
+    "C702": ("U701", "14", 0.6, -1.0, 0),
+    "C311": ("U303", "2", 8.7, 1.0, 270),
+    "C310": ("U303", "3", -1.0, 2.6, 180),
+    "C1002": ("U1002", "5", -1.4, -0.4, 90),
+    "C415": ("U402", "5", 0.0, 1.4, 0),
+    "C1205": ("U1202", "5", -0.4, 1.6, 270),
+    "C802": ("U801", "5", 1.6, -1.4, 0),
 }
 
 # placer priority: parts whose refs match these prefixes go first (decoupling at pins)

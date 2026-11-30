@@ -69,6 +69,8 @@ Widths from IPC-2152 at a stated temperature rise (inner layers run hotter). Via
 | Copper / SMD pad / body to edge | 0.4 / 0.8 / 0.5 mm |
 | Mounting hardware | no other-net copper under the screw head, washer or standoff on **either** outer layer |
 
+**Measure decoupling, don't trust the placer** (BMS 2026-11-30: 8 caps sat 7–18 mm from their pins and two layout reviews missed it). Run `hw/gen/decap.py` after placement and at every gate: it lists every IC supply pin whose nearest cap on that net is beyond a limit (straight line, so it catches gross errors only). Moving a cap can strand another load that shared it: re-run it after each move.
+
 *(Values: studio-edul/pcb-layout-skill §4–5, MIT; rules of thumb ⚠️. The datasheet's own layout guidance wins.)*
 
 **Never** place passives in a row for tidiness: each belongs to a pin. Every "no copper under…" line in a part audit becomes a rule area that DRC enforces.
