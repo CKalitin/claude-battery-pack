@@ -913,7 +913,7 @@ def jgeom(name):
         return box(lo, hi, y0, y0 + d, *zh), box(lo + 0.5, hi - 0.5, y0 - L, y0, *zp), (c, y0 - L, ze), (0, -1)
     return box(lo, hi, y1 - d, y1, *zh), box(lo + 0.5, hi - 0.5, y1, y1 + L, *zp), (c, y1 + L, ze), (0, 1)
 
-ESP_UFL = (60.0, 11.0, Z_BMST + 3.2)                            # U.FL on the WROOM-1U (pcb 2026-11-29)
+ESP_UFL = (19.6, 11.3, Z_BMST + 3.2)                            # U.FL on the WROOM-1U (board md5 24a82849, layout review L6)
 
 def bms():
     p = {}
@@ -930,11 +930,11 @@ def bms():
     for n in BMS_J:
         p[f"bms_hdr_{n}"] = jgeom(n)[0]
     p["bms_hdr_j1"] = box(x0, -97.0, 18.4, 30.6, Z_BMST, Z_BMST + 2.0)     # Hirose FH12-12S-0.5SH(55)
-    p["bms_usbc"] = box(-16.4, -5.6, 36.0, 45.0, Z_BMST, Z_BMST + 3.3)     # GCT USB4105-GF-A (J601, bench only)
-    p["bms_ac05"] = box(56.0, 82.0, -16.1, -6.5, Z_BMST, Z_BMST + 8.0)   # R911 AC05 precharge resistor (body envelope ⚠️)
-    p["bms_k1101"] = box(-41.0, -32.2, 4.2, 19.8, Z_BMST, Z_BMST + 10.0)    # KEMET EE2 latching relay (charger relay coil drive)
-    p["bms_esp32"] = box(41.0, 61.2, 7.2, 26.8, Z_BMST, Z_BMST + 3.2)      # ESP32-S3-WROOM-1U, antenna end +x
-    p["bms_l301"] = box(-61.5, -55.7, -16.2, -9.1, Z_BMST, Z_BMST + 3.0)    # buck inductor
+    p["bms_usbc"] = box(-0.4, 10.4, 36.0, 45.0, Z_BMST, Z_BMST + 3.3)     # GCT USB4105-GF-A (J601, bench only)
+    p["bms_ac05"] = box(58.4, 83.6, -16.3, -7.3, Z_BMST, Z_BMST + 8.0)   # R911 AC05 precharge resistor (body envelope ⚠️)
+    p["bms_k1101"] = box(-49.4, -40.6, 4.2, 19.8, Z_BMST, Z_BMST + 10.0)    # KEMET EE2 latching relay (charger relay coil drive)
+    p["bms_esp32"] = box(2.5, 22.5, 7.2, 27.4, Z_BMST, Z_BMST + 3.2)      # ESP32-S3-WROOM-1U, antenna end +x
+    p["bms_l301"] = box(28.5, 35.5, -13.6, -6.6, Z_BMST, Z_BMST + 3.0)    # buck inductor
     # every other top-side part <= 2.4 mm (pcb placement 2026-11-29)
     return p
 

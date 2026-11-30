@@ -113,7 +113,7 @@ STEPS = [
         "plug_relay_85", "plug_relay_86", "plug_led", "w_h1", "w_h2_load", "w_h2_gnd", "fuseholder_load", "w_h3", "w_h5", "fuseholder_acsense", "w_h4_led",
         "w_h6", "w_h7", "tie_shelf", "tie_w_p", "tie_w_h1", "tie_w_h2", "tie_w_h3", "tie_w_h4_led", "tie_w_h5"), UP, 80.0, ""),
     ("14 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus",
-        "w_h2_bplus", "fuseholder_bplus"), UP, 150.0, ""),
+        "w_h2_bplus", "fuseholder_bplus", "tie_bplus"), UP, 150.0, ""),
     ("15 PE lug on the front +y screw (star washer, ring, nut)", ("screws_pe", "pe_star", "pe_nut", "pe_ring", "w_pe_barrel"), UP, 80.0, ""),
     ("16 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close", ("lid", "panel_", "pem_lid_panel", "screws_panel",
         "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "unplug J8 first if the lid has to leave the bench"),

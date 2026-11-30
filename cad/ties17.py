@@ -86,6 +86,12 @@ def place():
         hit, d = add("shelf", c, T, mem2, mem, skip=("deck2",))
         out.append(d); rep.append(f"shelf x {x}: {mem} hit {hit}")
         for n in mem: done[n].append(c)
+    # B+ ATM holder (vertical) tied to the BMS post (105, 7) at z 300
+    c = np.array([112.0, 1.0, 300.0]); T = np.array([0.0, 0, 1.0]); up, sd = frame(T)
+    pts = [(109.2, -9.0, 0.01), (119.6, -9.0, 0.01), (109.2, 6.0, 0.01), (119.6, 6.0, 0.01), (105.0, 7.0, 2.9)]
+    mem2 = [((np.array([x, y, 300.0]) - c) @ sd, (np.array([x, y, 300.0]) - c) @ up, r) for x, y, r in pts]
+    hit, d = add("bplus", c, T, mem2, ["fuseholder_bplus"], skip=("fuseholder_bplus", "bms_posts"))
+    out.append(d); rep.append(f"bplus holder to post: hit {hit}")
     for n in BUNDLES:
         p = PT[n]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; L = s[-1]; k = max(1, int((L - 40) // STEP) + 1); off = (L - STEP * (k - 1)) / 2
         for j in range(k):

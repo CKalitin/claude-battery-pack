@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: iteration 4 PASSES all checks; draft renders running; pcb applying layout-review fix list (L1–L5); my items: coax from the real U.FL spot, B+ holder tie, remaining fuse holders.
+Current task: iteration 4 passed; run 5 (real board-part positions, B+ holder tie, antenna lead) + draft renders queued in one heavy job; pcb on layout fix list.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
 Next step: run 4 results → renders → independent mechanics review; layout review (running) → pcb edits → fab re-check. Fallback: remaining fuse holders, tight wires.
 Last result: run 4: 0 interferences, holes/webs/clearance/assembly PASS (2026-11-30 19:17 UTC). Layout review pass 4: 0 blockers, 6 majors, fix list.
