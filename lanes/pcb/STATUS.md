@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B quotes in (NextPCB firm 678.19 + shipping; PCBWay calculator 274.93 + parts)
-Blockers: ops: may pcb use PCBWay "Save to Cart" and upload files to get its parts price (no order, no payment)?
-Next step: PCBWay parts price if ops allows the cart step; otherwise wait for Chris on ordering and J209
-Last result: rev B fab files md5 7a54acfe, verified by main-battery; NextPCB 678.19 USD + shipping (66/66 parts), PCBWay 274.93 + parts; nothing ordered
+Current task: rev B quotes: NextPCB 678.19 + shipping; PCBWay under review (parts price in 1-2 days)
+Blockers: PCBWay: file review, 1-2 days
+Next step: read the PCBWay total when reviewed (no checkout); flex traces when asked; ordering is for Chris
+Last result: PCBWay W703793AS1P5 submitted for review, nothing paid; NextPCB 678.19 USD + shipping
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
