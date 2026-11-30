@@ -55,13 +55,14 @@ def npth(y, z, d, ref):
 for i, n in enumerate(AIR): npth(*node(*n), 6.0, "A%d" % i)
 for i, (y, z) in enumerate(STAND): npth(y, z, 3.4, "H%d" % (i + 1))
 # ---------- parts
-def led(ref, y, z, nin, nout):
+def led(ref, y, z, nin, nout, rs=1):
     f = pcbnew.FOOTPRINT(b); f.SetReference(ref); f.SetValue("IN-PI20TAT5R5G5B"); f.SetPosition(P(y, z)); f.SetAttributes(pcbnew.FP_SMD)
     for num, dx, dz, n in (("1", .65, -.6, V5), ("2", .65, .6, nout), ("3", -.65, .6, G), ("4", -.65, -.6, nin)):
         p = pcbnew.PAD(f); p.SetNumber(num); p.SetAttribute(pcbnew.PAD_ATTRIB_SMD); p.SetShape(pcbnew.PAD_SHAPE_RECT); p.SetSize(V(.8, .7)); p.SetLayerSet(pcbnew.PAD.SMDMask()); p.SetPosition(P(y + dx, z + dz)); p.SetNet(n); f.Add(p)
     for l, h, w in ((pcbnew.F_CrtYd, 1.25, .05), (pcbnew.F_Fab, 1.0, .1)):
         s = pcbnew.PCB_SHAPE(f); s.SetShape(pcbnew.SHAPE_T_RECT); s.SetLayer(l); s.SetWidth(MM(w)); s.SetStart(P(y - h, z + h)); s.SetEnd(P(y + h, z - h)); f.Add(s)
     f.Reference().SetLayer(pcbnew.F_Fab); f.Reference().SetTextSize(V(.5, .5)); f.Reference().SetTextThickness(MM(.08)); f.Value().SetVisible(False); b.Add(f)
+    if rs < 0: f.SetOrientationDegrees(180)
 def lib(l, n, ref, val, y, z, ang, netmap, back=False):
     f = pcbnew.FootprintLoad(FP + l + ".pretty", n); f.SetReference(ref); f.SetValue(val); f.SetFPID(pcbnew.LIB_ID(l, n)); b.Add(f); f.SetPosition(P(y, z)); f.SetOrientationDegrees(ang)
     if back: f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
@@ -69,15 +70,16 @@ def lib(l, n, ref, val, y, z, ang, netmap, back=False):
         if p.GetNumber() in netmap: p.SetNet(netmap[p.GetNumber()])
     f.Value().SetVisible(False); f.Reference().SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab); f.Reference().SetTextSize(V(.5, .5)); f.Reference().SetTextThickness(MM(.08)); return f
 D = [net("D%d" % (i + 1)) for i in range(310)]                     # D[i] = input of pixel i
+CAPFLIP = {(20, 0), (20, 20), (18, 0), (18, 20), (31, 1)}             # cap on the far side: shell-screw notches, header pin
 for i, n in enumerate(CHAIN):
-    y, z = node(*n); last = i == 308; led("LED%d" % (i + 1), y, z, D[i], net("DOUT_END") if last else D[i + 1])
-    u = 1 if n in ((20, 0), (20, 20)) else -1                      # cap above the pixel beside the shell-screw notches
-    cz = z + u * (2.1 if u < 0 else 2.3)
-    lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y, cz, 180, {"1": V5, "2": G})
-    if u < 0: trk(V5, .4, [(y + .65, z - .6), (y + .775, cz)])
-    via(G, (y - .775, cz + u * 1.2)); trk(G, .3, [(y - .775, cz), (y - .775, cz + u * 1.2)])
-    if u < 0: via(G, (y - .65, z + 1.6)); trk(G, .3, [(y - .65, z + .6), (y - .65, z + 1.6)])
-    else: trk(G, .3, [(y - .65, z + .6), (y - .65, cz)])
+    y, z = node(*n); last = i == 308; s = 1 if ((33 - n[0]) // 2) % 2 == 0 else -1   # right-to-left row pairs: pixel turned 180 deg
+    led("LED%d" % (i + 1), y, z, D[i], net("DOUT_END") if last else D[i + 1], s)
+    fl = n in CAPFLIP; cz = z + s * (2.3 if fl else -2.1)
+    lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y, cz, 180 if s > 0 else 0, {"1": V5, "2": G})
+    gx = y - s * .775; gv = cz + (s if fl else -s) * 1.2
+    via(G, (gx, gv)); trk(G, .3, [(gx, cz), (gx, gv)])
+    if fl: trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65, cz)])
+    else: trk(V5, .4, [(y + s * .65, z - s * .6), (y + s * .775, cz)]); via(G, (y - s * .65, z + s * 1.6)); trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65, z + s * 1.6)])
 hdr = lib("Connector_Molex", "Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal", "J1", "0039300040", HY, HZ, 0, {"1": V5, "2": net("DATA_IN"), "3": G, "4": G}, back=True)
 pk = {}
 for p in hdr.Pads():
@@ -145,7 +147,7 @@ pad = {}
 for f in b.GetFootprints():
     for p in f.Pads():
         if p.GetNetname().startswith("D") and p.GetNetname() != "DOUT_END": q = p.GetPosition(); pad.setdefault(p.GetNetname(), []).append((q.x / 1e6 - 130, 350.9 - q.y / 1e6))
-base = occ.copy(); order = ["DATA_IN"] + ["D%d" % (i + 1) for i in range(309)]; hard, res = [], {}
+base = occ.copy(); order = ["DATA_IN"] + ["D%d" % (i + 1) for i in range(309)]; hard, res, best_run = [], {}, None
 for it in range(5):                                                 # nets that fail are routed first in the next pass
     occ[:] = base; res, fails = {}, []
     for nn in hard + [n for n in order if n not in hard]:
@@ -157,10 +159,53 @@ for it in range(5):                                                 # nets that 
         for p, q in zip(keep, keep[1:]):
             m = max(int(math.dist(p, q) / .2), 1)
             for j in range(m + 1): mark(p[0] + (q[0] - p[0]) * j / m, p[1] + (q[1] - p[1]) * j / m, W / 2, W / 2, code, r=W / 2)
-    print("pass", it, "failed", fails, flush=True)
+    print("pass", it, "failed", len(fails), fails[:12], flush=True)
+    if best_run is None or len(fails) < len(best_run[1]): best_run = (dict(res), list(fails), occ.copy())
     if not fails: break
     hard = fails + [h for h in hard if h not in fails]
+res, fails, occ[:] = best_run
 for nn, keep in res.items(): trk(net(nn), W, keep)
+occB = np.zeros((NX, NZ), dtype=np.int32); occB[~shapely.contains_xy(Polygon(poly).buffer(-.55), _y, _z)] = -1; occF, occ = occ, occB
+for f in b.GetFootprints():
+    for p in f.Pads():
+        if p.IsOnLayer(B) or p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+            q = p.GetPosition(); bb = p.GetBoundingBox(); mark(q.x / 1e6 - 130, 350.9 - q.y / 1e6, bb.GetWidth() / 2e6 + .1, bb.GetHeight() / 2e6 + .1, -1 if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH else p.GetNetCode())
+for t in b.GetTracks():
+    if t.GetClass() == "PCB_VIA": q = t.GetPosition(); mark(q.x / 1e6 - 130, 350.9 - q.y / 1e6, .3, .3, t.GetNetCode(), r=.3)
+occB = occ; occ = occF
+def route2(code, s, t, m=150):
+    S, T = ix(*s) + (0,), ix(*t) + (0,); OC = (occF, occB); lo = (min(S[0], T[0]) - m, min(S[1], T[1]) - m); hi = (max(S[0], T[0]) + m, max(S[1], T[1]) + m)
+    ok = lambda c: 0 <= c[0] < NX and 0 <= c[1] < NZ and lo[0] <= c[0] <= hi[0] and lo[1] <= c[1] <= hi[1] and OC[c[2]][c[0], c[1]] in (0, code)
+    vok = lambda c: all(0 <= c[0] + a < NX and 0 <= c[1] + e < NZ and o[c[0] + a, c[1] + e] in (0, code) for o in OC for a in (-1, 0, 1) for e in (-1, 0, 1))
+    h = lambda c: math.hypot(c[0] - T[0], c[1] - T[1]); q = [(h(S), 0.0, S)]; best = {S: 0.0}; par = {}
+    while q:
+        _, g, c = heapq.heappop(q)
+        if best.get(c, 1e9) < g: continue
+        if c == T:
+            path = [c]
+            while path[-1] in par: path.append(par[path[-1]])
+            return path[::-1]
+        for n, w in [((c[0] + dx, c[1] + dy, c[2]), math.hypot(dx, dy)) for dx, dy in DIRS] + [((c[0], c[1], 1 - c[2]), 15.0)]:
+            if not ok(n) or (n[2] != c[2] and not vok(n)): continue
+            if g + w < best.get(n, 1e9): best[n] = g + w; par[n] = c; heapq.heappush(q, (g + w + h(n), g + w, n))
+    return None
+left = []
+for nn in fails:
+    a, c = pad[nn][:2]; code = net(nn).GetNetCode(); r = route2(code, a, c)
+    if not r: left.append(nn); continue
+    trk(net(nn), W, [a, xy(r[0])]); trk(net(nn), W, [xy(r[-1]), c]); i0 = 0
+    for i in range(1, len(r)):
+        if r[i][2] != r[i - 1][2]: via(net(nn), xy(r[i]))
+        elif i == len(r) - 1 or r[i + 1][2] != r[i][2] or tuple(r[i + 1][k] - r[i][k] for k in (0, 1)) != tuple(r[i][k] - r[i - 1][k] for k in (0, 1)): pass
+    for i in range(1, len(r)):
+        if r[i][2] == r[i - 1][2]: trk(net(nn), W, [xy(r[i - 1]), xy(r[i])], B if r[i][2] else F)
+    for c0 in r:
+        occ = occB if c0[2] else occF; p = xy(c0); mark(p[0], p[1], W / 2, W / 2, code, r=W / 2)
+    for i in range(1, len(r)):
+        if r[i][2] != r[i - 1][2]:
+            for occ in (occF, occB): mark(*xy(r[i]), .3, .3, code, r=.3)
+occ = occF
+print("two-layer fallback for", len(fails), "still open", left)
 print("data total mm", round(sum(math.dist(p, q) for k in res.values() for p, q in zip(k, k[1:]))))
 # ---------- 5 V bridges under each zigzag: 2 vias + 6 mm of B.Cu, every third column
 def free(y, z, r=.4):
@@ -169,13 +214,14 @@ def free(y, z, r=.4):
 nb = {}
 for p in range(ROWS):
     zmid = 40 + (p + .5) * PT
-    if p % 2 == 1 and p != 33: continue                             # zigzag of rows p, p+1 (p even)
+    if p % 2 == 1: continue                             # zigzag of rows p, p+1 (p even)
     for j in range(COLS - 1):
         for dy in (0, .6, -.6, 1.2, -1.2):
             for h in (3.0, 2.6, 3.4):
                 y = G0 + (j + .5) * PT + dy; a, c = (y, zmid + h), (y, zmid - h)
-                if free(*a) and free(*c) and (p, j - 1) not in nb and (p, j - 2) not in nb and (p, j) not in nb:
-                    nb[(p, j)] = 1; via(V5, a, .8, .4); via(V5, c, .8, .4); trk(V5, 1.5, [a, c], B)
+                seg = all(occB[i, k] in (0, V5.GetNetCode()) for i in range(ix(y - .85, 0)[0], ix(y + .85, 0)[0] + 1) for k in range(ix(0, zmid - h - .4)[1], ix(0, zmid + h + .4)[1] + 1))
+                if seg and free(*a) and free(*c) and (p, j - 1) not in nb and (p, j - 2) not in nb and (p, j) not in nb:
+                    nb[(p, j)] = 1; via(V5, a, .8, .4); via(V5, c, .8, .4); trk(V5, 1.4, [a, c], B)
                     for q in (a, c): mark(q[0], q[1], .4, .4, V5.GetNetCode(), r=.4)
 print("bridges", len(nb))
 # ---------- pours
