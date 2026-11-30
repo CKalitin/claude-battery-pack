@@ -1,6 +1,8 @@
 # BMS simplification pass (2026-11-30, asked by main-battery and ops)
 
-Proposal only: nothing is changed in the schematic yet. "Parts" = placed electrical parts (no test points, holes, fiducials, net-tie SG1301). Courtyard areas are measured on the rev B copy. DigiKey prices stay out of the repo, so cost is a class: L = small passive or transistor, M = IC, relay or diode, H = connector plus harness or module. A money total needs a re-quote; baseline is rev A, NextPCB firm quote 787.70 USD for 5 assembled + shipping (fab-notes.md).
+**Applied 2026-11-30** after main-battery agreed, except the dual gate buffers (datasheet not read: four SN74LV1T34 stay) and R502 (kept: the eFuse EN must not float before the ESP32 runs). Result: **174 fitted parts, 70 unique, 9 connectors** (my "202" counted C601/C602, which were DNP: 200 were fitted). J210 is replaced by plated hole H201 (M3 ring lug). Flex NTC 4/5 removal and connector merges: needs Chris, not done.
+
+Original proposal follows. "Parts" = placed electrical parts (no test points, holes, fiducials, net-tie SG1301). Courtyard areas are measured on the rev B copy. DigiKey prices stay out of the repo, so cost is a class: L = small passive or transistor, M = IC, relay or diode, H = connector plus harness or module. A money total needs a re-quote; baseline is rev A, NextPCB firm quote 787.70 USD for 5 assembled + shipping (fab-notes.md).
 
 ## 1. Table
 | Function | Parts (refs) | Count | Cost | What else could do it | Verdict |

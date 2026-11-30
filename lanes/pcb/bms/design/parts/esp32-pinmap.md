@@ -3,7 +3,7 @@
 Source: Espressif ESP32-S3-WROOM-1/1U datasheet **v1.8** (`datasheets/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf`): §3 pins (36 GPIOs), Table 4-1 strapping (GPIO0 weak pull-up, GPIO3 floating, GPIO45 and GPIO46 weak pull-down), Table 4-3 boot mode (download needs GPIO0 = 0 and GPIO46 = 0), Table 4-4 VDD_SPI (GPIO45 must be 0 at reset for 3.3 V flash).
 Only ADC1 (GPIO1–10) is usable while Wi-Fi runs.
 
-Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT pad only; GPIO35–37 free because N8 has no PSRAM). **Used: 31. Spare: 2** (GPIO43/44 = UART0, brought to pads for a fallback console).
+Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT pad only; GPIO35–37 free because N8 has no PSRAM). **Used: 29. Spare: 4** (GPIO3, 5, 43, 44; rev B after the simplification pass).
 
 **Rev B (2026-11-30, B27): re-assigned by `hw/gen/mcu_swap.py` for the rev B (213.4 x 65) placement (straight-line crossings 115 -> 36). Rules kept: ADC nets on ADC1, power enables on GPIO21/35-48 except GPIO39, BQ_RST_SHUT on a pin with no high power-up glitch. Notes below are for the rev B pins.**
 
@@ -11,11 +11,11 @@ Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT p
 |---|---|---|---|
 | 1 | IMD_ADC | ADC1_CH0 | 200 k / 100 nF source; 0 dB atten, calibrated (review m13) |
 | 9 | AC_SENSE_ADC | ADC1_CH8 | divider from J6-3 |
-| 5 | BOX_NTC_ADC | ADC1_CH4 | J9 |
+| 5 | (open) | - | was BOX_NTC_ADC (J209), retired 2026-11-30 |
 | 6 | FLEX_NTC4_ADC | ADC1_CH5 | moved off the BQ (review B1: DCHG becomes the charge gate) |
 | 7 | FLEX_NTC5_ADC | ADC1_CH6 | |
 | 8 | BOARD_NTC_ADC | ADC1_CH7 | 33 k bias (ntc.md; review m8) |
-| 3 | SNS_PRE | in | **strap pin, no internal pulls**: add a **100 k external pull-up to 3V3** so it's defined at reset (the internal pull-up is off at reset; recheck R7). JTAG strap ignored with default eFuses anyway |
+| 3 | (open) | - | was SNS_PRE, retired 2026-11-30 (simplification.md); strap, ignored with default eFuses |
 | 4 | SNS_GV14 | in | self-test; **enable the internal pull-up** (open-drain BSS138 sense, no external pull-up; schematic review m2) |
 | 2 | SNS_RLY | in | self-test; **enable the internal pull-up** (as SNS_GV14) |
 | 12 | BUTTON | in | via BAS116 from TS2; 100 k external pull-up (review n3); **internal pull-up off** |
@@ -40,8 +40,8 @@ Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT p
 | 45 | LED_EN | out | **strap**: weak pull-down at reset = LEDs off ✓ and VDD_SPI = 3.3 V ✓; drives the eFuse EN (high-Z input) |
 | 40 | LED_DATA | out (RMT) | → LV1T34 on the switched 5 V |
 | 39 | LED_FLT | in | eFuse FLT (open drain), pull-up. **GPIO39 = MTCK has a 45 k pull-up after reset** (chip DS v2.2 Table 2-1 note 7): fine for an input, not for an actuator |
-| 43 | (TXD0 pad) | — | boot log; spare / UART console |
-| 44 | (RXD0 pad) | — | spare / UART console |
+| 43 | (open) | - | TXD0; pad retired 2026-11-30 |
+| 44 | (open) | - | RXD0; pad and status LED retired 2026-11-30 |
 | 0 | BOOT pad | — | weak pull-up; short to GND for ROM download (USB auto-download normally) |
 | EN | EN pad + RC | — | |
 

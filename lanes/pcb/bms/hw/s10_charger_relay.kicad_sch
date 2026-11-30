@@ -7,7 +7,7 @@
 	(title_block
 		(title "10. CHARGER RELAY")
 		(date "2026-11-30")
-		(rev "A")
+		(rev "B")
 	)
 	(lib_symbols
 		(symbol "Device:C"
@@ -2922,7 +2922,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "215b72ee-6020-5037-b739-2cf5be0541c3")
-		(property "Reference" "#PWR139"
+		(property "Reference" "#PWR123"
 			(at 234.95 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -2974,12 +2974,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "dce3d9f8-c221-5a53-9e8d-5e3cab95d600")
+			(uuid "6b217807-fed6-534c-8fe1-9fe18e57045b")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR139")
+					(reference "#PWR123")
 					(unit 1)
 				)
 			)
@@ -3097,7 +3097,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "313cc1a1-1f71-537e-8380-534e08508ec1")
-		(property "Reference" "#PWR136"
+		(property "Reference" "#PWR120"
 			(at 71.12 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -3149,12 +3149,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "710d2cdf-4891-524f-bedb-f388bcf24589")
+			(uuid "abff73e2-b495-511e-b567-27ff9b474a20")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR136")
+					(reference "#PWR120")
 					(unit 1)
 				)
 			)
@@ -3171,7 +3171,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "37089130-4d87-56ce-8601-6cf8eb4744b0")
-		(property "Reference" "#PWR132"
+		(property "Reference" "#PWR116"
 			(at 71.12 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3223,12 +3223,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fd2601cd-6b1c-54da-94f6-786a3e15cd5e")
+			(uuid "3d1cbec9-81d7-5056-8329-6ccc288b0873")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR132")
+					(reference "#PWR116")
 					(unit 1)
 				)
 			)
@@ -3452,7 +3452,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4c5cbdfb-e25e-50d6-9959-073673f2c0ec")
-		(property "Reference" "#PWR129"
+		(property "Reference" "#PWR113"
 			(at 55.88 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -3504,12 +3504,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bdd9dbe2-7a95-51d3-adac-f1cfa6f5a75b")
+			(uuid "64774f4c-7ea0-53b6-8cdf-eea4effd10de")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR129")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -3526,7 +3526,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "54cbf446-5363-5c09-a38c-39ff71e70368")
-		(property "Reference" "#PWR137"
+		(property "Reference" "#PWR121"
 			(at 127 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -3578,12 +3578,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6ec691ef-452f-54f0-873b-6a45efcfbf96")
+			(uuid "f1f2bfe2-9312-5f6c-bc0e-1b42fd109020")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR137")
+					(reference "#PWR121")
 					(unit 1)
 				)
 			)
@@ -3706,7 +3706,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "63928651-ef9f-547a-b30d-a984a90de360")
-		(property "Reference" "#PWR130"
+		(property "Reference" "#PWR114"
 			(at 71.12 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -3758,12 +3758,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0cfc2c07-a7fc-5433-8c77-51a0c612a17b")
+			(uuid "a3cacac4-30dc-56ae-a70a-b2a877840b7b")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR130")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -3780,7 +3780,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "645d6d32-97de-5945-861c-263c46f33d18")
-		(property "Reference" "#PWR140"
+		(property "Reference" "#PWR124"
 			(at 227.33 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -3832,12 +3832,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cf69123c-633d-5dd1-9ec3-fd2c8ef1b0c1")
+			(uuid "56e49c4f-4e15-5032-be20-0352c1564892")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR140")
+					(reference "#PWR124")
 					(unit 1)
 				)
 			)
@@ -4162,7 +4162,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "96604232-a6f6-5a2c-8a2c-b938a74ef672")
-		(property "Reference" "#PWR134"
+		(property "Reference" "#PWR118"
 			(at 71.12 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -4214,12 +4214,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "445dc003-7f85-5545-bd7b-c31bcad4a271")
+			(uuid "5dcfd854-23bb-5dc8-a658-f591eb8435b9")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR134")
+					(reference "#PWR118")
 					(unit 1)
 				)
 			)
@@ -4236,7 +4236,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9ca990c2-fde1-5580-a20b-7e25d7ebd641")
-		(property "Reference" "#PWR135"
+		(property "Reference" "#PWR119"
 			(at 81.28 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -4288,12 +4288,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c1a3134d-8f8c-59d0-9981-7c0f85d00ba5")
+			(uuid "a86b37ba-307b-513c-aeac-005cb9246769")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR135")
+					(reference "#PWR119")
 					(unit 1)
 				)
 			)
@@ -4310,7 +4310,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a94667d1-7ae4-53a7-8df6-437c46039e1d")
-		(property "Reference" "#PWR131"
+		(property "Reference" "#PWR115"
 			(at 81.28 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -4362,12 +4362,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ae8445d5-1844-577b-9079-3b5b05b1f3b2")
+			(uuid "62e6edb5-d1a4-5169-9cf5-28baef5882b5")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR131")
+					(reference "#PWR115")
 					(unit 1)
 				)
 			)
@@ -4819,7 +4819,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c951a287-4486-56f9-8b7b-194ed79592a9")
-		(property "Reference" "#PWR138"
+		(property "Reference" "#PWR122"
 			(at 214.63 46.99 0)
 			(hide yes)
 			(show_name no)
@@ -4871,12 +4871,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d6a3c637-93ff-574d-8cd8-b1806edbd8f8")
+			(uuid "14cc178e-a216-5055-b47b-c8c8e7f6409a")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR138")
+					(reference "#PWR122")
 					(unit 1)
 				)
 			)
@@ -4996,7 +4996,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d4921042-6e4f-545b-b2d4-01b59a0a5bfb")
-		(property "Reference" "#PWR133"
+		(property "Reference" "#PWR117"
 			(at 55.88 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -5048,12 +5048,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "55821de3-13cc-5527-ab9f-6124ef372492")
+			(uuid "b431a328-35cb-5aef-b1eb-e1dccf762fa0")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR133")
+					(reference "#PWR117")
 					(unit 1)
 				)
 			)
@@ -5388,7 +5388,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e7bc82f9-54fb-5d0f-bb8d-2b274c5b389a")
-		(property "Reference" "#PWR141"
+		(property "Reference" "#PWR125"
 			(at 240.03 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -5440,12 +5440,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d065f677-c93b-5b97-a013-17ccdfa5ba5d")
+			(uuid "80dbd8b5-c995-5be9-b4b5-cb2ea03a1116")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/c045815e-5628-526f-ae8e-43a6025ec961"
-					(reference "#PWR141")
+					(reference "#PWR125")
 					(unit 1)
 				)
 			)

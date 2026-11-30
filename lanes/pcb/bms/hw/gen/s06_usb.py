@@ -22,8 +22,7 @@ def spec(sh):
     sh.r_cc2 = sh.R("5.1k")
     sh.r_dn = sh.R("22")
     sh.r_dp = sh.R("22")
-    sh.c_dn = sh.C("10p", "50V", "C0G", "0603", mpn="CC0603JRNPO9BN100", mfr="Yageo", dnp=True)
-    sh.c_dp = sh.C("10p", "50V", "C0G", "0603", mpn="CC0603JRNPO9BN100", mfr="Yageo", dnp=True)
+    sh.ref("C"); sh.ref("C")          # C601, C602 retired (were DNP)
     sh.c_esd = sh.C("10n", "50V", "X7R", "0603")       # local charge sink at U601 VBUS; 10n, not 100n: short-cable hot plug (B23)
     sh.flag_vbus = sh.part("#FLG", "power:PWR_FLAG", "PWR_FLAG", "", "", "", datasheet="~")
 
@@ -33,12 +32,12 @@ def spec(sh):
     # connector side -> through the ESD array -> series R -> module
     sh.conn("USB_CONN_D_N", (j, "A7"), (j, "B7"), (u, 3))
     sh.conn("USB_CONN_D_P", (j, "A6"), (j, "B6"), (u, 1))
-    sh.conn("USB_ESD_D_N", (u, 4), (sh.r_dn, 1), (sh.c_dn, 1))
-    sh.conn("USB_ESD_D_P", (u, 6), (sh.r_dp, 1), (sh.c_dp, 1))
+    sh.conn("USB_ESD_D_N", (u, 4), (sh.r_dn, 1))
+    sh.conn("USB_ESD_D_P", (u, 6), (sh.r_dp, 1))
     sh.conn("USB_D_N", (sh.r_dn, 2))
     sh.conn("USB_D_P", (sh.r_dp, 2))
     sh.conn("GND", (j, "A1"), (j, "A12"), (j, "B1"), (j, "B12"), (j, "SH"), (u, 2),
-            (sh.r_cc1, 2), (sh.r_cc2, 2), (sh.c_dn, 2), (sh.c_dp, 2), (sh.c_esd, 2))
+            (sh.r_cc1, 2), (sh.r_cc2, 2), (sh.c_esd, 2))
     sh.nc_pins(j, "A8", "B8")
 
 
@@ -93,12 +92,11 @@ def draw(sh, s):
         # ---- series R and DNP capacitors, rows spread apart --------------------
         o6, o4 = s.pin(u, 6), s.pin(u, 4)
         un, up = o6[1] - 5.08, o4[1] + 12.7
-        for p, y, xk, r, c, name in ((o6, un, o6[0] + 7.62, sh.r_dp, sh.c_dp, "USB_D_P"),
-                                     (o4, up, o4[0] + 5.08, sh.r_dn, sh.c_dn, "USB_D_N")):
+        for p, y, xk, r, name in ((o6, un, o6[0] + 7.62, sh.r_dp, "USB_D_P"),
+                                     (o4, up, o4[0] + 5.08, sh.r_dn, "USB_D_N")):
             node = (o6[0] + 27.94, y)
             s.wire(p, (xk, p[1]), (xk, y), node)
             s.label(name.replace("USB_", "USB_ESD_"), o6[0] + 10.16, y, justify="left bottom")
-            down(sh, s, c, node)
             ra = at(node, 7.62, 0)
             s.wire(node, ra)
             far = series(sh, s, r, ra)
@@ -106,20 +104,18 @@ def draw(sh, s):
             s.wire(far, end)
             s.hlabel(name, *end, angle=0, shape="bidirectional")
         s.note("CC1, CC2: separate 5.1k Rd to GND -> a USB-C source gives default 5 V.\n"
-               "VBUS leaves as the VBUS rail: hot-plug damper (100n || 1.8R + 4.7u)\n"
-               "and the TPS2116 mux are on sheet 3. VBUS feeds only the 3V3 LDO.\n"
+               "VBUS leaves as the VBUS rail: hot-plug damper (1.8R + 4.7u)\n"
+               "and the Schottky OR are on sheet 3. VBUS feeds only the 3V3 LDO.\n"
                "D+/D-: receptacle -> U601 -> 22R -> module, full speed, short, no stubs.\n"
                "U601 is flow-through: pins 1-6 and 3-4 are joined inside the part (DS4260).\n"
-               "22R and the DNP pads close to the module (Espressif HW Design Guidelines,\n"
-               "USB: reserve 22/33R and capacitors to GND, capacitors unpopulated).\n"
-               "(!) 10 pF is a placeholder value: fit only if EMI testing asks for it.\n"
+               "22R close to the module (Espressif HW Design Guidelines, USB).\n"
                "(!) Shell tied straight to GND. Board GND = pack-.",
                25.4, 134.62, 1.0)
         s.note("(!) With the pack connected, USB ground bonds pack- to the laptop's earth:\n"
                "the IMD reads an insulation fault if the chassis is earthed (expected).\n"
                "Flash with AC unplugged or the laptop on battery (review m10).\n"
                "(!) Check the KiCad footprint against GCT drawing rev 18/12/23.\n"
-               "(!) Scope VBUS on a hot plug (TPS2116 abs max 6 V; short AND long cable).\n"
+               "(!) Scope VBUS on a hot plug (LDO VIN abs max 6 V; short AND long cable).\n"
                "Plug room beyond the +y edge is 25 mm: program with the lid off.",
                139.7, 134.62, 1.0)
     s.arrange()

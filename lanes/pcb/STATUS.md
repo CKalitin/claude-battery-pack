@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS simplification pass with main-battery (design/simplification.md proposed)
-Blockers: main-battery: verdicts on the simplification cuts and the interface lock (routing waits for both)
-Next step: apply agreed cuts, re-place, route through `heavy-run` with a 2 GB Java heap. Fallback queue while gated: dual-buffer datasheet audit, schematic edits for the cuts that need no answer (USB caps, pulls, status LED), fab-notes text
-Last result: simplification table: 202 -> 169 parts, 78 -> 71 unique, 11 -> 9 connectors proposed
+Current task: rev B schematic simplified; main-battery re-routes the harness and gets an independent schematic review
+Blockers: main-battery: harness update and schematic review before routing
+Next step: re-place the board for the new parts (floor.py), then route via heavy-run after review. Fallback queue: placement, dual-buffer datasheet audit
+Last result: schematic rev B simplified, netlist matches, ERC 0 errors (1 pin_to_pin warning), 174 parts / 70 unique / 9 connectors; design/bench-checks.md added
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

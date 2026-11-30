@@ -7,7 +7,7 @@
 	(title_block
 		(title "12. LED OUTPUT")
 		(date "2026-11-30")
-		(rev "A")
+		(rev "B")
 	)
 	(lib_symbols
 		(symbol "Device:C"
@@ -1109,145 +1109,6 @@
 				)
 				(embedded_fonts no)
 			)
-		(symbol "power:+3V3"
-				(power global)
-				(pin_numbers
-					(hide yes)
-				)
-				(pin_names
-					(offset 0)
-					(hide yes)
-				)
-				(exclude_from_sim no)
-				(in_bom yes)
-				(on_board yes)
-				(in_pos_files yes)
-				(duplicate_pin_numbers_are_jumpers no)
-				(property "Reference" "#PWR"
-					(at 0 -3.81 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Value" "+3V3"
-					(at 0 3.556 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Footprint" ""
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Datasheet" ""
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Description" "Power symbol creates a global label with name \"+3V3\""
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "ki_keywords" "global power"
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(symbol "+3V3_0_1"
-					(polyline
-						(pts
-							(xy -0.762 1.27) (xy 0 2.54)
-						)
-						(stroke
-							(width 0)
-							(type default)
-						)
-						(fill
-							(type none)
-						)
-					)
-					(polyline
-						(pts
-							(xy 0 2.54) (xy 0.762 1.27)
-						)
-						(stroke
-							(width 0)
-							(type default)
-						)
-						(fill
-							(type none)
-						)
-					)
-					(polyline
-						(pts
-							(xy 0 0) (xy 0 2.54)
-						)
-						(stroke
-							(width 0)
-							(type default)
-						)
-						(fill
-							(type none)
-						)
-					)
-				)
-				(symbol "+3V3_1_1"
-					(pin power_in line
-						(at 0 0 90)
-						(length 0)
-						(name ""
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-						(number "1"
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-					)
-				)
-				(embedded_fonts no)
-			)
 		(symbol "power:+5V"
 				(power global)
 				(pin_numbers
@@ -1529,17 +1390,6 @@
 		)
 		(uuid "bc61ef04-8fe9-5c39-822d-62bc2d0d3398")
 	)
-	(text "I_LIM = 2000 / 787 + 0.04 = 2.58 A (+/-7.5 %: 2.39-2.78 A).\nMin 2.39 A > 2 A LED peak (firmware cap 10 W). Max 2.78 + 0.45 A board =\n3.23 A < buck valley limit 3.4 A min: a shorted cable keeps 5 V up.\ndVdt 47n: 42000 / 47000 = 0.89 V/ms -> 5.6 ms to 5 V; inrush 0.45 A per\n500 uF on the LED board (SLVSE57C eq. 2-3). (!) LED-board C unknown.\nEN/UVLO threshold 1.13-1.27 V; 100k pull-down on sheet 5 (GPIO45 strap).\nLatch-off on a fault: FLT low; clear by toggling LED_EN. 10k pull-up (!).\n5.7 V output clamp. Loss 4 A^2 x 47 mR = 0.19 W at 2 A (+12 K).\nILM monitor (0.43 V at 2 A) not read: no spare ADC1 channel.\nD1201 anode to GND absorbs the cable's negative spike on a short (10.1).\nLayout: C_OUT and the diode at J5; exposed pad on the GND plane."
-		(exclude_from_sim no)
-		(at 25.4 111.76 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "3838bcb9-9ac8-5fce-875e-20451e612176")
-	)
 	(text "SWITCHED 5 V LED RAIL: eFuse, 2.58 A limit, off by default"
 		(exclude_from_sim no)
 		(at 18.2831 51.945 0)
@@ -1575,6 +1425,17 @@
 		)
 		(uuid "9b7929ff-10ed-5422-9138-4cf19f5dcc0f")
 	)
+	(text "I_LIM = 2000 / 787 + 0.04 = 2.58 A (+/-7.5 %: 2.39-2.78 A).\nMin 2.39 A > 2 A LED peak (firmware cap 10 W). Max 2.78 + 0.45 A board =\n3.23 A < buck valley limit 3.4 A min: a shorted cable keeps 5 V up.\ndVdt 47n: 42000 / 47000 = 0.89 V/ms -> 5.6 ms to 5 V; inrush 0.45 A per\n500 uF on the LED board (SLVSE57C eq. 2-3). (!) LED-board C unknown.\nEN/UVLO threshold 1.13-1.27 V; 100k pull-down on sheet 5 (GPIO45 strap).\nLatch-off on a fault: FLT low; clear by toggling LED_EN. ESP32 pull-up.\n5.7 V output clamp. Loss 4 A^2 x 47 mR = 0.19 W at 2 A (+12 K).\nILM monitor (0.43 V at 2 A) not read: no spare ADC1 channel.\nD1201 anode to GND absorbs the cable's negative spike on a short (10.1).\nLayout: C_OUT and the diode at J5; exposed pad on the GND plane."
+		(exclude_from_sim no)
+		(at 25.4 111.76 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "d40f2408-897f-5143-9a72-64d5dad4589c")
+	)
 	(junction
 		(at 215.9 59.69)
 		(diameter 0)
@@ -1604,12 +1465,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6ee37ad7-ad3c-5e8c-b076-e77f7176b3fc")
-	)
-	(junction
-		(at 99.06 83.82)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "970ced06-fe4a-5a00-8208-37b44e4a7dea")
 	)
 	(junction
 		(at 50.8 66.04)
@@ -1839,16 +1694,6 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 76.2) (xy 99.06 73.66)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "c2d3c1c8-e2bb-5677-87df-02c5da5902dc")
-	)
-	(wire
-		(pts
 			(xy 132.08 63.5) (xy 139.7 63.5)
 		)
 		(stroke
@@ -1993,7 +1838,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "077d1ec8-6921-5bab-b76b-4c8456373d2c")
-		(property "Reference" "#PWR150"
+		(property "Reference" "#PWR131"
 			(at 50.8 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -2045,12 +1890,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a249c8cc-0778-50f3-8db6-3a85d2da05ea")
+			(uuid "267be7e5-15cf-5579-b005-43849ea8ab95")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR150")
+					(reference "#PWR131")
 					(unit 1)
 				)
 			)
@@ -2179,80 +2024,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 99.06 73.66 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "12b90b1b-39aa-5804-863f-f26fee32bbae")
-		(property "Reference" "#PWR157"
-			(at 99.06 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 99.06 70.104 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 99.06 73.66 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ec47c81f-dac4-5439-8593-fe716db21ae3")
-		)
-		(instances
-			(project "bms"
-				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR157")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 55.88 93.98 0)
 		(unit 1)
@@ -2263,7 +2034,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "15432a02-8cbb-5c97-9fd7-e20757950f03")
-		(property "Reference" "#PWR153"
+		(property "Reference" "#PWR134"
 			(at 55.88 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -2315,12 +2086,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1f44cd8d-d634-5c03-bf87-58eff252c1ff")
+			(uuid "98680a70-03b4-51c4-8353-7748c44014f1")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR153")
+					(reference "#PWR134")
 					(unit 1)
 				)
 			)
@@ -2538,109 +2309,6 @@
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
 					(reference "C1204")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 99.06 80.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2aaa7c73-5815-5f1e-9401-cf38736da7ad")
-		(property "Reference" "R1202"
-			(at 101.856 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 101.856 81.28 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
-			(at 99.06 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 99.06 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 99.06 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-0710KL"
-			(at 99.06 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 99.06 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e0acf011-84d0-5d3e-9020-ce436bace1b6")
-		)
-		(pin "2"
-			(uuid "ad467cf7-0c4e-5fbf-bf23-83fb79de2318")
-		)
-		(instances
-			(project "bms"
-				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "R1202")
 					(unit 1)
 				)
 			)
@@ -2975,7 +2643,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5228c008-6020-5791-af51-3e656c868c6a")
-		(property "Reference" "#PWR152"
+		(property "Reference" "#PWR133"
 			(at 25.4 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -3027,12 +2695,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "545801ec-540a-5250-aa66-13c9261432a7")
+			(uuid "4baee10d-56bc-5b99-afbb-45a429a348a0")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR152")
+					(reference "#PWR133")
 					(unit 1)
 				)
 			)
@@ -3266,7 +2934,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "63a8d27f-b4a4-575e-b125-fb57d4e6b44f")
-		(property "Reference" "#PWR151"
+		(property "Reference" "#PWR132"
 			(at 35.56 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -3318,12 +2986,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8358f954-7a3d-55fa-be3b-51ef9008bcdc")
+			(uuid "3f28dcc0-7eef-5f18-978f-b5ac4ee49b62")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR151")
+					(reference "#PWR132")
 					(unit 1)
 				)
 			)
@@ -3340,7 +3008,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "697748eb-5acc-564a-b081-be3d4d16e995")
-		(property "Reference" "#PWR161"
+		(property "Reference" "#PWR141"
 			(at 228.6 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -3392,12 +3060,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "aba9eddf-3b88-55b0-bb55-efc85ca0a91d")
+			(uuid "0b96a997-bb69-5a59-98cb-2db6cc4f9efb")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR161")
+					(reference "#PWR141")
 					(unit 1)
 				)
 			)
@@ -3414,7 +3082,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a631b4a2-b5ab-5b3b-b141-31fe601616d1")
-		(property "Reference" "#PWR158"
+		(property "Reference" "#PWR138"
 			(at 96.52 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -3466,12 +3134,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8a1b0019-9d78-5805-b389-69476e679087")
+			(uuid "0e3c9334-a8c0-5e89-8f78-ffde31f14862")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR158")
+					(reference "#PWR138")
 					(unit 1)
 				)
 			)
@@ -3488,7 +3156,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b44bd62a-01ee-59e4-a86f-60cfc10034e6")
-		(property "Reference" "#PWR160"
+		(property "Reference" "#PWR140"
 			(at 215.9 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -3540,12 +3208,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6dc5da7f-c512-5570-926a-25fef279e27f")
+			(uuid "cf393342-3c32-59c1-b716-5873cf422ceb")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR160")
+					(reference "#PWR140")
 					(unit 1)
 				)
 			)
@@ -3676,7 +3344,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bc0b7cf1-0cb1-5c04-adec-86b0b58e254f")
-		(property "Reference" "#PWR159"
+		(property "Reference" "#PWR139"
 			(at 193.04 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -3728,12 +3396,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6046d8cc-5456-5ba7-be0d-f79fdb34e4bf")
+			(uuid "8595221e-2395-5812-be46-32b5f2831849")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR159")
+					(reference "#PWR139")
 					(unit 1)
 				)
 			)
@@ -3967,7 +3635,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "df0b3655-d4e5-5d78-9fd7-e78f55d6e2d7")
-		(property "Reference" "#PWR156"
+		(property "Reference" "#PWR137"
 			(at 132.08 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -4019,12 +3687,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "27bfec00-35e0-5de9-88a2-264b87600317")
+			(uuid "05700afc-5601-5d59-91ba-38ed843422a1")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR156")
+					(reference "#PWR137")
 					(unit 1)
 				)
 			)
@@ -4041,7 +3709,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ec35bf1b-4d4c-560a-af02-f551516236eb")
-		(property "Reference" "#PWR162"
+		(property "Reference" "#PWR142"
 			(at 248.92 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -4093,12 +3761,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "31de952c-b39e-52d0-9932-0ddc5dd249e9")
+			(uuid "1a66cced-5300-5844-ba23-13299bfade42")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR162")
+					(reference "#PWR142")
 					(unit 1)
 				)
 			)
@@ -4115,7 +3783,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f5670e18-bc78-5570-9eca-9828a61debad")
-		(property "Reference" "#PWR155"
+		(property "Reference" "#PWR136"
 			(at 119.38 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -4167,12 +3835,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "54439d45-2e99-5ccf-b066-123e38883392")
+			(uuid "70069588-b7ac-5c6b-a2fd-8303b0ded286")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR155")
+					(reference "#PWR136")
 					(unit 1)
 				)
 			)
@@ -4189,7 +3857,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f5b229d3-2ec3-5e0d-bc99-32da76d719ef")
-		(property "Reference" "#PWR154"
+		(property "Reference" "#PWR135"
 			(at 77.47 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -4241,12 +3909,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f549034b-4056-515b-94c1-3ec1f2cb6ee5")
+			(uuid "20b709fa-f004-51fb-99ac-0d219cda41c8")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/e184d3aa-3e69-5e6a-8120-1b5cfbd34125"
-					(reference "#PWR154")
+					(reference "#PWR135")
 					(unit 1)
 				)
 			)

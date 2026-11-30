@@ -1,15 +1,15 @@
 """Sheet 9: PRECHARGE. B+ -> two SI2319DDS P-FETs in series (same orientation) -> AC05
 10 R -> LOAD+. Each gate pulled down by its own MMBT3904; channel 2 is AC-coupled through
-a diode pump (hardware time limit, B10). LOAD+ TVS, mid-node bleed and self-test sense.
+a diode pump (hardware time limit, B10). LOAD+ TVS; self-test through LOAD+ (BQ PACK).
 Audits: design/parts/precharge-fets.md, self-test.md, input-protection.md; decisions B3,
 B10; pump netlist design/sim/precharge-pump/pump.cir; AC05: docs/power-train.md §9."""
 from common import at, down, ds, gnd, place, place_pin, rail, series
-from s08_contactor import FLAG, done, para, sense_draw, sense_spec, table
+from s08_contactor import FLAG, done, para, table
 
 NUM = 9
 TITLE = "9. PRECHARGE"
 PAPER = "A3"
-PORTS = {"PRE_EN1": "input", "PRE_PUMP": "input", "LOAD_P": "passive", "SNS_PRE": "output"}
+PORTS = {"PRE_EN1": "input", "PRE_PUMP": "input", "LOAD_P": "passive"}
 
 
 def _fet(sh):
@@ -50,7 +50,6 @@ def spec(sh):
                        "SMAJ15A-E3/61", "Vishay", datasheet=ds("SMAJ15A-E3"),
                        Description="400 W TVS, 15 V standoff")
     sh.tp = sh.TP("TP_LOAD+")
-    sh.sn = sense_spec(sh, "PRE_MID", "SNS_PRE", bleed="22k")
 
     q1, q2, c1, c2 = sh.q1, sh.q2, sh.c1, sh.c2
     sh.conn("+BATT", (q1, 2), (c1["r_gs"], 1), (c1["c_gs"], 1))
@@ -198,24 +197,17 @@ def draw(sh, s):
              "One retry per button press, then latch.\n"
              "'Done': BQ PACK pin reads LOAD+.")
 
-    with s.block("SELF-TEST SENSE + BLEED: MID -> SNS_PRE"):
-        sense_draw(sh, s, sh.sn, 50.8, 172.72)
-        para(s, 129.54, 163.83,
-             "SNS_PRE (GPIO3 strap pin: 100k pull-up on sheet 5):\n"
-             "LOW = MID high, HIGH = MID low.\n"
-             f"22k bleed: {q1} leakage 15 uA x 22k = 0.33 V < 0.85 V;\n"
-             f"0.66 mA (10 mW) when {q1} is on.")
-        table(s, 200.66, 165.1,
-              [("TEST", "COMMAND", "MID", "LOAD+", "FAULT IF NOT"),
-               ("P0", "both off", "low", "low", f"{q1} short (MID high)"),
-               ("P1", f"{q1} only", "high", "low", f"{q1} open / {q2} short"),
-               ("P2", f"{q2} only, 10 ms", "low", "low", f"{q1} short"),
-               ("P4", f"{q1}, PUMP static", "high", "low", "AC coupling broken"),
-               ("P3", f"{q1} + toggling", "high", "rises", "open path / short")],
-              (8.89, 24.13, 9.65, 11.43, 30.48))
-        para(s, 129.54, 175.26,
-             "Contactor open, LOAD+ low (check PACK),\n"
-             "else report 'not tested'. P4 = PUMP held\n"
-             "high 50 ms, then low: >= 10 ms after P2,\n"
-             "BEFORE P3. P3: ~B+ in 0.15 s, 0.5 s limit.")
+    with s.block("SELF-TEST: LOAD+ ON THE BQ PACK PIN"):
+        table(s, 50.8, 172.72,
+              [("TEST", "COMMAND", "LOAD+", "FAULT IF NOT"),
+               ("P1", f"{q1} only", "stays low", f"{q2} short"),
+               ("P2", f"{q2} only, 10 ms", "stays low", f"{q1} short"),
+               ("P4", f"{q1}, PUMP static", "stays low", "AC coupling broken"),
+               ("P3", f"{q1} + toggling", "rises", "open path / short")],
+              (8.89, 24.13, 17.78, 30.48))
+        para(s, 157.48, 170.18,
+             "Contactor open, LOAD+ low (check PACK), else report 'not tested'.\n"
+             "P4 = PUMP held high 50 ms, then low: >= 10 ms after P2, BEFORE P3.\n"
+             "P3: ~B+ in 0.15 s, 0.5 s limit. (!) No mid-node bleed: hot FET\n"
+             "leakage (15 uA) into LOAD+ to be checked on the bench.")
     done(s)

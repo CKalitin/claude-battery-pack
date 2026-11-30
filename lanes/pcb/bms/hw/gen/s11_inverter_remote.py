@@ -2,7 +2,7 @@
 dry contact on the NTS-400P CN301, pole B reads the state back. Two DMN61D8L-7 pulse
 drivers. Audit: design/parts/inverter-remote.md; pins checked against KEMET R7002_EC2_EE2
 (2026-07-15) p. 3 (bottom view) and p. 6 (EE2 land pattern)."""
-from common import at, down, gnd, place, place_pin, rail
+from common import at, gnd, place, place_pin, rail
 from s08_contactor import FLAG, done, para, table
 
 NUM = 11
@@ -20,18 +20,16 @@ def spec(sh):
     for sig, coil_pin, net in (("INV_SET", 12, "SET_COIL"), ("INV_RESET", 7, "RST_COIL")):
         q = sh.part("Q", "Transistor_FET:DMN61D8LQ", "DMN61D8L-7",
                     "Package_TO_SOT_SMD:SOT-23", "DMN61D8L-7", "Diodes Inc.")
-        r = sh.R("100k")
-        sh.ch.append((sig, q, r, coil_pin))
-        sh.conn(sig, (r, 1), (q, 1))
+        sh.ref("R")                 # R1101/R1102 retired: 100 k is inside the DMN61D8L (DS37630 p. 1)
+        sh.ch.append((sig, q, coil_pin))
+        sh.conn(sig, (q, 1))
         sh.conn(net, (q, 3), (k, coil_pin))
-        sh.conn("GND", (r, 2), (q, 2))
-    sh.r_pu = sh.R("10k")
+        sh.conn("GND", (q, 2))
     sh.conn("+5V", (k, 1), (k, 6))
     sh.conn("INV_CN301_A", (k, 4))
     sh.conn("INV_CN301_B", (k, 5))
     sh.conn("GND", (k, 9))
-    sh.conn("INV_STATE", (k, 8), (sh.r_pu, 2))
-    sh.conn("+3V3", (sh.r_pu, 1))
+    sh.conn("INV_STATE", (k, 8))
     sh.nc_pins(k, 3, 10)
 
 
@@ -42,7 +40,7 @@ def draw(sh, s):
         place(sh, s, k, xk, yk, rot=270)
         s.nc(k, 3, 10)
         col = xk - 55.88
-        for sig, q, r, coil_pin in sh.ch:
+        for sig, q, coil_pin in sh.ch:
             cp = s.pin(k, coil_pin)
             yq = cp[1] + 10.16
             place_pin(sh, s, q, 3, (col, yq - 5.08))
@@ -50,7 +48,6 @@ def draw(sh, s):
             gnd(s, s.pin(q, 2), 2.54)
             g = s.pin(q, 1)
             n = (g[0] - 7.62, g[1])
-            down(sh, s, r, n)
             s.wire(g, n, at(n, -10.16, 0))
             s.hlabel(sig, *at(n, -10.16, 0), angle=180, shape="input")
         # coil supplies
@@ -74,9 +71,6 @@ def draw(sh, s):
         n = at(st, 43.18, 0)
         end = at(n, 7.62, 0)
         s.wire(st, n, end)
-        place_pin(sh, s, sh.r_pu, 2, at(n, 0, -2.54))
-        s.wire(n, at(n, 0, -2.54))
-        rail(s, s.pin(sh.r_pu, 1), "+3V3", 2.54)
         s.hlabel("INV_STATE", *end, angle=0, shape="output")
 
         para(s, xk + 22.86, yk - 22.86,
@@ -87,7 +81,7 @@ def draw(sh, s):
              "open = ON (MEAN WELL NTS-400P). Isolated dry\n"
              "contact, no holding current in either state.\n"
              "INV_STATE (GPIO13): LOW = set, HIGH = reset.\n"
-             "10k: 0.33 mA wets the pole-B contact.")
+             "ESP32 pull-up (45 k typ): 73 uA wets pole B (min load 10 uA).")
 
         yt = yk + 40.64
         table(s, col - 25.4, yt,

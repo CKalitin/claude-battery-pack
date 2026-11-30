@@ -7,149 +7,9 @@
 	(title_block
 		(title "11. INVERTER REMOTE")
 		(date "2026-11-30")
-		(rev "A")
+		(rev "B")
 	)
 	(lib_symbols
-		(symbol "Device:R"
-				(pin_numbers
-					(hide yes)
-				)
-				(pin_names
-					(offset 0)
-				)
-				(exclude_from_sim no)
-				(in_bom yes)
-				(on_board yes)
-				(in_pos_files yes)
-				(duplicate_pin_numbers_are_jumpers no)
-				(property "Reference" "R"
-					(at 2.032 0 90)
-					(show_name no)
-					(do_not_autoplace no)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Value" "R"
-					(at 0 0 90)
-					(show_name no)
-					(do_not_autoplace no)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Footprint" ""
-					(at -1.778 0 90)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Datasheet" ""
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Description" "Resistor"
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "ki_keywords" "R res resistor"
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "ki_fp_filters" "R_*"
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(symbol "R_0_1"
-					(rectangle
-						(start -1.016 -2.54)
-						(end 1.016 2.54)
-						(stroke
-							(width 0.254)
-							(type default)
-						)
-						(fill
-							(type none)
-						)
-					)
-				)
-				(symbol "R_1_1"
-					(pin passive line
-						(at 0 3.81 270)
-						(length 1.27)
-						(name ""
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-						(number "1"
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-					)
-					(pin passive line
-						(at 0 -3.81 90)
-						(length 1.27)
-						(name ""
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-						(number "2"
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-					)
-				)
-				(embedded_fonts no)
-			)
 		(symbol "Relay:EE2-5TNUH"
 				(exclude_from_sim no)
 				(in_bom yes)
@@ -1191,145 +1051,6 @@
 				)
 				(embedded_fonts no)
 			)
-		(symbol "power:+3V3"
-				(power global)
-				(pin_numbers
-					(hide yes)
-				)
-				(pin_names
-					(offset 0)
-					(hide yes)
-				)
-				(exclude_from_sim no)
-				(in_bom yes)
-				(on_board yes)
-				(in_pos_files yes)
-				(duplicate_pin_numbers_are_jumpers no)
-				(property "Reference" "#PWR"
-					(at 0 -3.81 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Value" "+3V3"
-					(at 0 3.556 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Footprint" ""
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Datasheet" ""
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "Description" "Power symbol creates a global label with name \"+3V3\""
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(property "ki_keywords" "global power"
-					(at 0 0 0)
-					(show_name no)
-					(do_not_autoplace no)
-					(hide yes)
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(symbol "+3V3_0_1"
-					(polyline
-						(pts
-							(xy -0.762 1.27) (xy 0 2.54)
-						)
-						(stroke
-							(width 0)
-							(type default)
-						)
-						(fill
-							(type none)
-						)
-					)
-					(polyline
-						(pts
-							(xy 0 2.54) (xy 0.762 1.27)
-						)
-						(stroke
-							(width 0)
-							(type default)
-						)
-						(fill
-							(type none)
-						)
-					)
-					(polyline
-						(pts
-							(xy 0 0) (xy 0 2.54)
-						)
-						(stroke
-							(width 0)
-							(type default)
-						)
-						(fill
-							(type none)
-						)
-					)
-				)
-				(symbol "+3V3_1_1"
-					(pin power_in line
-						(at 0 0 90)
-						(length 0)
-						(name ""
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-						(number "1"
-							(effects
-								(font
-									(size 1.27 1.27)
-								)
-							)
-						)
-					)
-				)
-				(embedded_fonts no)
-			)
 		(symbol "power:+5V"
 				(power global)
 				(pin_numbers
@@ -1768,6 +1489,17 @@
 		)
 		(uuid "ca058098-d33b-5abd-b305-d7024b34013a")
 	)
+	(text "CN301 (J7): pins shorted = inverter remote OFF,\nopen = ON (MEAN WELL NTS-400P). Isolated dry\ncontact, no holding current in either state.\nINV_STATE (GPIO13): LOW = set, HIGH = reset.\nESP32 pull-up (45 k typ): 73 uA wets pole B (min load 10 uA)."
+		(exclude_from_sim no)
+		(at 175.26 92.82 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "d0305b9e-400f-53b4-b5b0-4003cbad0891")
+	)
 	(text "unchanged"
 		(exclude_from_sim no)
 		(at 111.76 116.84 0)
@@ -1811,35 +1543,6 @@
 			(justify left)
 		)
 		(uuid "f1a208d4-ea2d-591e-915d-334442639335")
-	)
-	(text "CN301 (J7): pins shorted = inverter remote OFF,\nopen = ON (MEAN WELL NTS-400P). Isolated dry\ncontact, no holding current in either state.\nINV_STATE (GPIO13): LOW = set, HIGH = reset.\n10k: 0.33 mA wets the pole-B contact."
-		(exclude_from_sim no)
-		(at 175.26 92.82 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "faf1798a-56e9-5084-9874-89f8b2c39695")
-	)
-	(junction
-		(at 88.9 63.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "006280de-b692-5e1b-8ef7-9fad66b08b6e")
-	)
-	(junction
-		(at 210.82 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cb807e0a-9209-55c3-86c6-0d9b8dbc5e60")
-	)
-	(junction
-		(at 88.9 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f869a42d-94c8-5c28-ad2b-89b8d97c6e5c")
 	)
 	(no_connect
 		(at 167.64 71.12)
@@ -1918,26 +1621,6 @@
 			(type solid)
 		)
 		(uuid "51238a89-a693-511e-ba67-fa0dc3240204")
-	)
-	(wire
-		(pts
-			(xy 210.82 66.04) (xy 210.82 63.5)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "5178f312-cb17-59fe-887c-a75d3acda2e9")
-	)
-	(wire
-		(pts
-			(xy 210.82 76.2) (xy 210.82 73.66)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "54e85e4e-7b00-59bc-8516-b7df0912b707")
 	)
 	(wire
 		(pts
@@ -2125,109 +1808,6 @@
 		(uuid "e2d7d75d-6108-50bf-8b2e-6507cb5849bd")
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 210.82 69.85 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "14ef859d-520f-5ee3-a2c8-5e4ef3a6a3fa")
-		(property "Reference" "R1103"
-			(at 213.616 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 213.616 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
-			(at 210.82 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 210.82 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 210.82 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-0710KL"
-			(at 210.82 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 210.82 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5da2cb61-3e5b-520a-9833-489dbeba91c0")
-		)
-		(pin "2"
-			(uuid "b0d376c1-bcba-5e90-9ec3-329b56aabf58")
-		)
-		(instances
-			(project "bms"
-				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "R1103")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 104.14 101.6 0)
 		(unit 1)
@@ -2238,7 +1818,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "29db8e71-5415-5cef-9f0b-114274308c44")
-		(property "Reference" "#PWR144"
+		(property "Reference" "#PWR127"
 			(at 104.14 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -2290,12 +1870,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "613a579c-21e8-53a8-8dfb-95bd357a8966")
+			(uuid "262f94c8-7113-5845-b76f-5ffbaf2a1466")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "#PWR144")
+					(reference "#PWR127")
 					(unit 1)
 				)
 			)
@@ -2312,7 +1892,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3150601f-04f0-5b77-ab04-e33b148f3471")
-		(property "Reference" "#PWR142"
+		(property "Reference" "#PWR126"
 			(at 104.14 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -2364,86 +1944,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "817e0295-4607-5317-bb07-f41b77d0ee63")
+			(uuid "177b713b-72f0-5572-be68-8501437ee73b")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "#PWR142")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 210.82 63.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "424f6f7d-b78f-5e13-8c47-bae489f11cad")
-		(property "Reference" "#PWR149"
-			(at 210.82 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 210.82 59.944 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 210.82 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 210.82 63.5 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c843b107-27be-5183-a76f-2d69b6c313d8")
-		)
-		(instances
-			(project "bms"
-				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "#PWR149")
+					(reference "#PWR126")
 					(unit 1)
 				)
 			)
@@ -2460,7 +1966,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "727b5a1d-7c67-5063-b7fe-d16b84a955d0")
-		(property "Reference" "#PWR146"
+		(property "Reference" "#PWR128"
 			(at 175.26 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -2512,12 +2018,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1998362d-da74-5e18-b0d5-d58ba878ab01")
+			(uuid "68963daf-2875-5e1a-ac2d-5484d00ab18b")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "#PWR146")
+					(reference "#PWR128")
 					(unit 1)
 				)
 			)
@@ -2534,7 +2040,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "730b711a-ef84-5077-b108-3e67385784e8")
-		(property "Reference" "#PWR148"
+		(property "Reference" "#PWR130"
 			(at 147.32 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -2586,12 +2092,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "67cb0a86-ff52-5c54-9877-bc1c5802c3e9")
+			(uuid "3db96173-345e-59a0-8180-2225281ead3a")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "#PWR148")
+					(reference "#PWR130")
 					(unit 1)
 				)
 			)
@@ -2829,286 +2335,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 88.9 71.12 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a89a1c71-d2d3-5e7b-8977-9bdf861162ab")
-		(property "Reference" "#PWR143"
-			(at 88.9 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 88.9 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 88.9 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "78dea95f-257f-5eab-a3bf-39ab173e749a")
-		)
-		(instances
-			(project "bms"
-				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "#PWR143")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 88.9 67.31 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b0587e29-8f66-5921-9eea-d9880a4323fd")
-		(property "Reference" "R1101"
-			(at 86.104 66.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "100k"
-			(at 86.104 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
-			(at 88.9 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 88.9 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CRCW0603100KFKEA"
-			(at 88.9 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 88.9 67.31 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "765d86a6-ea6f-5af9-b8a3-3b17fcdcacb3")
-		)
-		(pin "2"
-			(uuid "ac33368f-aadc-53b4-b05b-f0ce91d50fab")
-		)
-		(instances
-			(project "bms"
-				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "R1101")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 88.9 97.79 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ba42c20d-a95a-56ee-af3c-adcf56df0401")
-		(property "Reference" "R1102"
-			(at 86.104 96.52 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "100k"
-			(at 86.104 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
-			(at 88.9 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 88.9 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CRCW0603100KFKEA"
-			(at 88.9 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Vishay Dale"
-			(at 88.9 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e059f4b5-e58b-5839-ba01-5153216ffaac")
-		)
-		(pin "2"
-			(uuid "bb688b6d-7b7e-5126-a9c9-1a1581fc5ee5")
-		)
-		(instances
-			(project "bms"
-				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "R1102")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Transistor_FET:DMN61D8LQ")
 		(at 101.6 63.5 0)
 		(unit 1)
@@ -3225,7 +2451,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "db28a741-26b9-5b87-a13c-eb3a0fd7e09c")
-		(property "Reference" "#PWR147"
+		(property "Reference" "#PWR129"
 			(at 175.26 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -3277,86 +2503,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e3dc2a23-0cbc-53c4-83bc-8e6a9f49f1d3")
+			(uuid "e92bb037-336d-559d-b1f6-4de525c2f23a")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "#PWR147")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 88.9 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e9fdc8db-e837-5913-81cb-c5f323f121a9")
-		(property "Reference" "#PWR145"
-			(at 88.9 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 88.9 105.41 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 88.9 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 101.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3bf73707-b903-5760-a67e-13f55c81af27")
-		)
-		(instances
-			(project "bms"
-				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/4291ad75-9f15-5272-8934-ca51f4a47aa0"
-					(reference "#PWR145")
+					(reference "#PWR129")
 					(unit 1)
 				)
 			)

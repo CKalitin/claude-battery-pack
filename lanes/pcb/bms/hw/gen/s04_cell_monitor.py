@@ -150,20 +150,15 @@ def spec(sh):
         sh.conn("GND", (c, 2))
 
     # ---- SPI / ALERT interface --------------------------------------------------
-    b = sh.u_miso = sh.part("U", "Logic_LevelTranslator:SN74LV1T34DBV", "SN74LV1T34DBVR",
-                            "Package_TO_SOT_SMD:SOT-23-5", "SN74LV1T34DBVR",
-                            "Texas Instruments", Description="single buffer level shifter")
-    sh.c_miso = sh.C("100n", "50V", "X7R", "0603", datasheet=DS_YAGEO_X7R)
+    sh.ref("U"); sh.ref("C")          # U402, C415 retired (MISO buffer)
     sh.r_miso = r_yageo("100k")
     sh.r_cs = r_yageo("100k")
     sh.r_alert = r_yageo("100k")
-    sh.conn("BQ_MISO_RAW", (u, 27), (sh.r_miso, 1), (b, 2))
-    sh.conn("BQ_MISO", (b, 4))
-    sh.conn("+3V3", (b, 5), (sh.c_miso, 1), (sh.r_cs, 1), (sh.r_alert, 1))
-    sh.conn("GND", (b, 3), (sh.c_miso, 2), (sh.r_miso, 2))
+    sh.conn("BQ_MISO", (u, 27), (sh.r_miso, 1))
+    sh.conn("+3V3", (sh.r_cs, 1), (sh.r_alert, 1))
+    sh.conn("GND", (sh.r_miso, 2))
     sh.conn("BQ_CS", (u, 29), (sh.r_cs, 2))
     sh.conn("BQ_ALERT", (u, 25), (sh.r_alert, 2))
-    sh.nc_pins(b, 1)
 
     # ---- button -----------------------------------------------------------------
     sh.d_esd = sh.part("D", "Device:D_TVS", "TSD12CDYFR",
@@ -294,7 +289,7 @@ def monitor(sh, s):
         series(sh, s, sh.r_pack, P(30.48, -22.86), flip=True)
         s.wire(P(38.1, -22.86), P(43.18, -22.86))
         s.hlabel("LOAD_P", *P(43.18, -22.86), angle=0, shape="input")
-        for pin, net in ((37, "BREG"), (36, "REGIN"), (29, "BQ_CS"), (27, "BQ_MISO_RAW"),
+        for pin, net in ((37, "BREG"), (36, "REGIN"), (29, "BQ_CS"), (27, "BQ_MISO"),
                          (25, "BQ_ALERT"), (30, "DFETOFF")):
             p = s.pin(u, pin)
             s.wire(p, at(p, 7.62, 0))
@@ -413,26 +408,13 @@ def interface(sh, s):
     def P(dx, dy):
         return (round(X + dx, 4), round(Y + dy, 4))
 
-    b = sh.u_miso
     with s.block("BQ SPI / ALERT TO ESP32 (3V3)"):
-        place(sh, s, b, X, Y)
-        a = s.pin(b, 2)
-        n = P(-15.24, 0)
-        s.wire(a, n, P(-27.94, 0))
-        s.label("BQ_MISO_RAW", *P(-27.94, 0), angle=180)
-        s.wire(n, at(n, 0, 2.54))
-        down(sh, s, sh.r_miso, at(n, 0, 2.54))
-        vcc = s.pin(b, 5)
-        top = P(0, -17.78)
-        s.wire(vcc, top, P(15.24, -17.78))
-        s.wire(P(15.24, -17.78), P(15.24, -15.24))
-        down(sh, s, sh.c_miso, P(15.24, -15.24))
-        rail(s, top, "+3V3", 2.54)
-        gnd(s, s.pin(b, 3), 2.54)
-        y = s.pin(b, 4)
-        s.wire(y, P(27.94, 0))
-        s.hlabel("BQ_MISO", *P(27.94, 0), angle=0, shape="output")
-        s.nc(b, 1)
+        node = P(0, 0)
+        s.label("BQ_MISO", *P(-12.7, 0), angle=180)
+        s.wire(P(-12.7, 0), node, P(12.7, 0))
+        s.wire(node, at(node, 0, 2.54))
+        down(sh, s, sh.r_miso, at(node, 0, 2.54))
+        s.hlabel("BQ_MISO", *P(12.7, 0), angle=0, shape="output")
         # pull-ups for chip select and alert: identical pair
         for i, (net, r, shape) in enumerate((("BQ_CS", sh.r_cs, "input"),
                                              ("BQ_ALERT", sh.r_alert, "output"))):
@@ -444,8 +426,8 @@ def interface(sh, s):
             place_pin(sh, s, r, 2, at(node, 0, -2.54))
             rail(s, s.pin(r, 1), "+3V3", 2.54)
             s.hlabel(net, *P(x0 + 7.62, 0), angle=0, shape=shape)
-        para(s, "MISO may drive at REG18 (1.6-2.0 V) until OTP sets MISO_REG1: LV1T34\n"
-               "V_IH <= 1.42 V at 3.35 V. 100 k holds A when the BQ is off (0.1 V).\n"
+        para(s, "MISO drives at REG18 (1.6-2.0 V) until OTP sets MISO_REG1 (3.3 V): the ESP32 (V_IH 2.48 V)\n"
+               "writes the setting blind first (!) bench check. 100 k holds MISO when the BQ is off.\n"
                "CS idles high; ALERT is active-low open drain (100 k (!) value ours).\n"
                "SPI CPOL 0 / CPHA 0, 24-bit with CRC; the first CS edge may need a retry.",
                *P(-40.64, 22.86), 1.0)

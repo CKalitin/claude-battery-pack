@@ -56,24 +56,23 @@ def spec(sh):
     sh.flag_5 = sh.part("#FLG", "power:PWR_FLAG", "PWR_FLAG", "", "", "", datasheet="~")
 
     # ---- 3V3 source mux -----------------------------------------------------
-    m = sh.u_mux = sh.part("U", "Power_Management:TPS2116DRL", "TPS2116DRLR",
-                           "bms:SOT-583-8_BlackMask", "TPS2116DRLR", "Texas Instruments")
-    sh.r_link = sh.R("0", size="0603", Description="bring-up link: lift to check 5 V before the 3V3 domain sees it")
-    sh.r_pr1t = sh.R("301k", mpn="ERJ-3EKF3013V", mfr="Panasonic")  # Yageo 301k 0603 not stocked (DigiKey 2026-11-29)
-    sh.r_pr1b = sh.R("100k")
-    sh.c_vb_hf = sh.C("100n", "50V", "X7R", "0603")
+    # diode OR into the LDO: buck or USB, whichever is higher (simplification 2026-11-30; was TPS2116)
+    sh.d_buck = sh.part("D", "Diode:SS14", "SS14-E3/61T", "Diode_SMD:D_SMA", "SS14-E3/61T", "Vishay",
+                        Description="1 A 40 V Schottky: source OR into the LDO")
+    sh.d_usb = sh.part("D", "Diode:SS14", "SS14-E3/61T", "Diode_SMD:D_SMA", "SS14-E3/61T", "Vishay",
+                       Description="1 A 40 V Schottky: source OR into the LDO")
+    sh.ref("U")                                        # U302 retired
+    for _k in range(3):
+        sh.ref("R")                                    # R303-R305 retired
+    sh.ref("C")                                        # C307 retired (VBUS 100n)
     sh.r_vb_damp = sh.R("1.8", size="0805", mpn="CRCW08051R80FKEA", mfr="Vishay Dale")
     sh.c_vb_bulk = sh.C("4.7u", "16V", "X7R", "0805")
-    sh.c_vin1 = sh.C("100n", "50V", "X7R", "0603")
-    sh.conn("+5V", (sh.r_link, 1))
-    sh.conn("5V_MUX", (sh.r_link, 2), (m, 3), (m, 5), (sh.r_pr1t, 1), (sh.c_vin1, 1))
-    sh.conn("GND", (sh.c_vin1, 2))
-    sh.conn("PR1", (m, 4), (sh.r_pr1t, 2), (sh.r_pr1b, 1))
-    sh.conn("VBUS", (m, 6), (sh.c_vb_hf, 1), (sh.r_vb_damp, 1))
+    sh.ref("C")                                        # C309 retired
+    sh.conn("+5V", (sh.d_buck, 2))
+    sh.conn("VBUS", (sh.d_usb, 2), (sh.r_vb_damp, 1))
     sh.conn("VBUS_RC", (sh.r_vb_damp, 2), (sh.c_vb_bulk, 1))
-    sh.conn("GND", (m, 1), (sh.r_pr1b, 2), (sh.c_vb_hf, 2), (sh.c_vb_bulk, 2))
-    sh.conn("V_LDO", (m, 2), (m, 7))
-    sh.nc_pins(m, 8)
+    sh.conn("GND", (sh.c_vb_bulk, 2))
+    sh.conn("V_LDO", (sh.d_buck, 1), (sh.d_usb, 1))
 
     # ---- 3.3 V LDO ----------------------------------------------------------
     l = sh.u_ldo = sh.part("U", "Regulator_Linear:AMS1117-3.3", "TLV1117LV33",
@@ -84,9 +83,7 @@ def spec(sh):
     sh.conn("V_LDO", (l, 3), (sh.c_ldo_in, 1))
     sh.conn("+3V3", (l, 2), (sh.c_ldo_out, 1))
     sh.conn("GND", (l, 1), (sh.c_ldo_in, 2), (sh.c_ldo_out, 2))
-    sh.c_mux_out = sh.C("100n", "50V", "X7R", "0603")      # TPS2116 10.1: output cap at the pins; C310 (22u) sits at the LDO
-    sh.conn("V_LDO", (sh.c_mux_out, 1))
-    sh.conn("GND", (sh.c_mux_out, 2))
+    sh.ref("C")                                        # C312 retired
     sh.flag_3 = sh.part("#FLG", "power:PWR_FLAG", "PWR_FLAG", "", "", "", datasheet="~")
 
     # ---- test pads ----------------------------------------------------------
@@ -159,7 +156,7 @@ def draw(sh, s):
         s.wire(boot, (xr + 2.54, boot[1]), (xr + 2.54, s.pin(sh.c_boot, 1)[1]), s.pin(sh.c_boot, 1))
         s.wire(sw, (xb, sw[1]))
         lend = series(sh, s, sh.l1, (xb, sw[1]))
-        out_nodes = [at(lend, 7.62 + 12.7 * i, 0) for i in range(2)]
+        out_nodes = [at(lend, 7.62 + 15.24 * i, 0) for i in range(2)]
         for c, node in zip((sh.c_out1, sh.c_out2), out_nodes):
             down(sh, s, c, node)
         o5 = at(out_nodes[-1], 7.62, 0)
@@ -178,58 +175,35 @@ def draw(sh, s):
                "Layout: SNAS875E 8.4, CIN_HF across pins 1-2, small SW copper.",
                xl - 35.56, sw[1] + 25.4, 1.0)
 
-    # ===== 3V3 SOURCE MUX =====
-    with s.block("3V3 SOURCE: BUCK OR USB (TPS2116)"):
-        m = sh.u_mux
-        place(sh, s, m, 228.6, 50.8)
-        vin1, pr1, mode, v2 = s.pin(m, 3), s.pin(m, 4), s.pin(m, 5), s.pin(m, 6)
-        xl, y = vin1[0], pr1[1] + 2.54
-        top = y - 12.7
-        xd = xl - 12.7
-        # MODE tied to VIN1: one vertical at xl-2.54 joins both (crosses the PR1 wire, no junction)
-        s.wire(mode, (xl - 2.54, mode[1]), (xl - 2.54, top))
-        s.wire(vin1, (xl - 2.54, vin1[1]))
-        cv = (xd - 7.62, top)
-        s.wire((xl - 2.54, top), (xd, top), cv)
-        down(sh, s, sh.c_vin1, cv)
-        s.wire((xd, top), (xd, top - 5.08))
-        s.power("PWR_FLAG", xd, top - 5.08)
-        # PR1 divider hangs from the 5V_MUX node
-        place_pin(sh, s, sh.r_pr1t, 1, (xd, top))
-        mid = s.pin(sh.r_pr1t, 2)
-        s.wire(mid, (xl, mid[1])) if mid[1] == pr1[1] else s.wire(mid, (mid[0], pr1[1]), pr1)
-        down(sh, s, sh.r_pr1b, mid if mid[1] == pr1[1] else (mid[0], pr1[1]))
-        # 0R bring-up link from +5V
-        a = (xd - 22.86, top)
-        series(sh, s, sh.r_link, a)
-        s.wire(s.pin(sh.r_link, 2), cv)
-        s.wire(a, at(a, -2.54, 0))
-        rail(s, at(a, -2.54, 0), "+5V", G)
-        # VIN2 = VBUS through the hot-plug damper, routed below the divider
-        low = v2[1] + 10.16
-        s.wire(v2, (xl - 5.08, v2[1]), (xl - 5.08, low))
-        hf = (xl - 15.24, low)
-        dmp = (xl - 22.86, low)
-        vb = (xl - 30.48, low)
-        s.wire((xl - 5.08, low), hf, dmp, vb)
-        down(sh, s, sh.c_vb_hf, hf)
-        rb = down(sh, s, sh.r_vb_damp, dmp, to_gnd=False)
-        down(sh, s, sh.c_vb_bulk, rb)
-        rail(s, vb, "VBUS", G)
-        gnd(s, s.pin(m, 1), G)
-        s.nc(m, 8)
-        vout = s.pin(m, 2)
-        nv = at(vout, 5.08, 0)
-        s.wire(vout, nv, at(nv, 10.16, 0))
-        down(sh, s, sh.c_mux_out, nv)
-        s.label("V_LDO", *at(nv, 10.16, 0))
-        s.note("Switch-over: V_VIN1 = 1.0 V x (301k + 100k) / 100k = 4.0 V (3.7-4.3 V).\n"
-               "Buck present -> VIN1, else USB (VIN2). Reverse blocking on both inputs:\n"
-               "USB never back-drives the buck or reaches other 5 V loads (usb-c.md 4a).\n"
-               "VBUS damper 100n + (1.8R + 4.7u): hot plug 5.7 V (sim, B23), abs 6 V: scope it..\n"
-               "ST unused (no spare GPIO): firmware reads 'USB only' as a silent BQ.\n"
-               "R_LINK: lift to check +5V before the 3V3 domain sees it (bring-up).",
-               xl - 40.64, low + 20.32, 1.0)
+    # ===== 3V3 SOURCE OR =====
+    with s.block("3V3 SOURCE: BUCK OR USB (SCHOTTKY OR)"):
+        x0, y1, y2 = 200.66, 40.64, 60.96
+        join = (x0 + 25.4, y1)
+        for d, y, net in ((sh.d_buck, y1, "+5V"), (sh.d_usb, y2, "VBUS")):
+            place(sh, s, d, x0 + 12.7, y, rot=180)
+            a, k = s.pin(d, 2), s.pin(d, 1)
+            st = at(a, -7.62, 0)
+            s.wire(a, st)
+            rail(s, st, net, G)
+            if net == "VBUS":
+                dmp = at(st, -15.24, 0)
+                s.wire(st, dmp)
+                rb = down(sh, s, sh.r_vb_damp, dmp, to_gnd=False)
+                down(sh, s, sh.c_vb_bulk, rb)
+            s.wire(k, (join[0], y))
+        s.wire((join[0], y1), (join[0], y2))
+        o = at(join, 7.62, 0)
+        s.wire(join, o)
+        s.power("PWR_FLAG", *at(join, 7.62, -5.08))
+        s.wire(o, at(o, 0, -5.08))
+        s.wire(o, at(o, 7.62, 0))
+        s.label("V_LDO", *at(o, 7.62, 0))
+        s.note("The higher source feeds the 3V3 LDO. SS14 V_F <= 0.5 V at 1 A: LDO input >= 4.25 V\n"
+               "from 4.75 V, needs 3.3 V + 0.455 V at 1 A. USB cannot feed the buck or LEDs beyond\n"
+               "the diode's reverse leakage (!) measure on +5V with USB only.\n"
+               "VBUS damper: 1.8R + 4.7u + the LDO input 22u behind the diode: hot plug (!) scope it\n"
+               "(LDO VIN abs max 6 V). Bring-up: lift D302 to check +5V before the 3V3 domain.",
+               x0 - 25.4, y2 + 27.94, 1.0)
 
     # ===== 3.3 V LDO =====
     with s.block("3.3 V LDO (TLV1117LV33)"):

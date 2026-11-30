@@ -20,7 +20,7 @@ PORTS = {
     "LED_5V_SW": "passive", "LED_DATA_5V": "passive",
     "CHG_RLY_X": "passive", "AC_SENSE": "passive",
     "INV_CN301_A": "passive", "INV_CN301_B": "passive",
-    "BTN_IN": "passive", "BOX_NTC": "passive",
+    "BTN_IN": "passive",
 }
 # root block: the connector sheet's ports all face the board (right side)
 PORT_SIDES = {p: "right" for p in PORTS}
@@ -74,14 +74,6 @@ CONNS = [
      MJ.format("02A2_2x01"),
      ["BTN_IN", "GND"],
      "Momentary to GND: wake (BQ TS2) / long press = off."),
-    ("BOX-AIR NTC (NTCLE413E2103F102L)", "0039300020", "Connector_Generic:Conn_01x02",
-     MJ.format("02A2_2x01"),
-     ["BOX_NTC", "GND"],
-     "10 k 3435 K bead on AWG30 leads."),
-    ("IMD CHASSIS (rear-plate ring lug)", "0039300020", "Connector_Generic:Conn_01x02",
-     MJ.format("02A2_2x01"),
-     ["CHASSIS", None],
-     "Chassis reference for the IMD only; >= 1 mm from B+/LOAD+. Pin 2 unused."),
 ]
 
 
@@ -102,8 +94,12 @@ def spec(sh):
         sh.conns.append((r, title, pins, note))
     sh.holes = []
     for i in range(4):
-        h = sh.part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3",
+        pad = i == 0        # H201: chassis contact for the IMD
+        h = sh.part("H", "Mechanical:MountingHole_Pad" if pad else "Mechanical:MountingHole", "M3",
+                    "MountingHole:MountingHole_3.2mm_M3" + ("_Pad" if pad else ""),
                     "", "", datasheet="~", **{"Exclude from BOM": "yes"})
+        if pad:
+            sh.conn("CHASSIS", (h, 1))
         sh.holes.append(h)
 
 
@@ -141,7 +137,12 @@ def draw(sh, s):
     with s.block("MOUNTING: 4 x M3 on 45 mm posts (the board is the bridge over the inverter)"):
         for i, h in enumerate(sh.holes):
             place(sh, s, h, 1524 + 15.24 * i, 50.8)
-        s.note("Unplated, no net: posts stand on G10 deck 2; chassis is reached\n"
-               "only through J210 pin 1 (IMD).", 1518.92, 60.96, 1.0)
+            if i == 0:
+                p = s.pin(h, 1)
+                s.wire(p, at(p, 0, 5.08), at(p, -7.62, 5.08))
+                s.hlabel("CHASSIS", *at(p, -7.62, 5.08), angle=180, shape="passive")
+        s.note("H202-H204 unplated, no net: nylon posts on G10 deck 2. H201 is plated = CHASSIS:\n"
+               "M3 ring lug (<= 7.5 mm) under its screw, 22 AWG lead to the rear-plate ring (IMD).\n"
+               "CHASSIS >= 1 mm from B+ / LOAD+ copper.", 1518.92, 63.5, 1.0)
     s.arrange(relieve=False)
     s._relieved = True   # keep the label column aligned (relief staggers it)

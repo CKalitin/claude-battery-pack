@@ -1,5 +1,5 @@
 """Sheet 5: MCU. ESP32-S3-WROOM-1U-N8, 3V3 decoupling, EN RC, strap resistors, BOOT/EN/GND
-pads, UART0 fallback pads and the status LED. Audits: design/parts/esp32-s3.md,
+pads. Audits: design/parts/esp32-s3.md,
 esp32-pinmap.md (final pin plan), usb-c.md section 5."""
 from common import G, at, down, ds, gnd, place, place_pin, rail, series
 
@@ -8,19 +8,20 @@ TITLE = "5. MCU"
 PAPER = "A4"
 
 # module pin number -> net, in the order the pins sit on the symbol (top to bottom)
-LEFT = [("3", "EN"), ("27", "IO0"), ("39", "IMD_ADC"), ("38", "SNS_RLY"), ("15", "SNS_PRE"),
-        ("4", "SNS_GV14"), ("5", "BOX_NTC_ADC"), ("6", "FLEX_NTC4_ADC"),
+NC = ("15", "5", "36", "37")      # SNS_PRE, BOX_NTC_ADC, UART0 retired (simplification 2026-11-30)
+LEFT = [("3", "EN"), ("27", "IO0"), ("39", "IMD_ADC"), ("38", "SNS_RLY"), 
+        ("4", "SNS_GV14"), ("6", "FLEX_NTC4_ADC"),
         ("7", "FLEX_NTC5_ADC"), ("12", "BOARD_NTC_ADC"), ("17", "AC_SENSE_ADC"), ("18", "BQ_ALERT"),
         ("19", "BQ_MISO"), ("20", "BUTTON"), ("21", "INV_STATE"), ("22", "SH_OC"),
         ("8", "BQ_SCLK"), ("9", "BQ_RST_SHUT")]
-RIGHT = [("37", "TXD0"), ("36", "RXD0"), ("10", "BQ_MOSI"), ("11", "BQ_CS"),
+RIGHT = [("10", "BQ_MOSI"), ("11", "BQ_CS"),
          ("13", "USB_D_N"), ("14", "USB_D_P"), ("23", "INV_SET"), ("28", "SH_MISO"),
          ("29", "SH_MOSI"), ("30", "SH_SCK"), ("31", "SH_NSS"), ("32", "LED_FLT"),
          ("33", "LED_DATA"), ("34", "GV14_EN"), ("35", "PRE_PUMP"), ("26", "LED_EN"),
          ("16", "PRE_EN1"), ("24", "CHG_RLY_EN"), ("25", "INV_RESET")]
-LOCAL = {"EN", "IO0", "TXD0", "RXD0"}
+LOCAL = {"EN", "IO0"}
 
-_IN = ("IMD_ADC", "AC_SENSE_ADC", "SNS_PRE", "BOX_NTC_ADC", "FLEX_NTC4_ADC", "FLEX_NTC5_ADC",
+_IN = ("IMD_ADC", "AC_SENSE_ADC", "FLEX_NTC4_ADC", "FLEX_NTC5_ADC",
        "BOARD_NTC_ADC", "SNS_GV14", "SNS_RLY", "BUTTON", "BQ_MISO", "BQ_ALERT", "SH_MISO",
        "SH_OC", "INV_STATE", "LED_FLT")
 PORTS = {n: ("input" if n in _IN else "output")
@@ -35,6 +36,7 @@ def spec(sh):
                            Description="Wi-Fi/BLE module, 8 MB flash, no PSRAM, U.FL antenna")
     for pin, net in LEFT + RIGHT:
         sh.conn(net, (u, pin))
+    sh.nc_pins(u, *NC)
     sh.conn("+3V3", (u, 2))
     sh.conn("GND", (u, 1), (u, 40), (u, 41))
 
@@ -45,10 +47,8 @@ def spec(sh):
     sh.conn("GND", (sh.c_hf, 2), (sh.c_bulk, 2))
 
     # ---- strap resistors that sit at the module pins ------------------------
-    sh.r_io3 = sh.R("100k")      # GPIO3 / SNS_PRE pull-up
+    sh.ref("R")                  # R501 retired (SNS_PRE)
     sh.r_io45 = sh.R("100k")     # GPIO45 / LED_EN pull-down
-    sh.conn("+3V3", (sh.r_io3, 1))
-    sh.conn("SNS_PRE", (sh.r_io3, 2))
     sh.conn("LED_EN", (sh.r_io45, 1))
     sh.conn("GND", (sh.r_io45, 2))
 
@@ -62,23 +62,6 @@ def spec(sh):
     sh.conn("IO0", (sh.r_io0, 2), (sh.tp_io0, 1))
     sh.conn("GND", (sh.c_en, 2), (sh.tp_gnd, 1))
 
-    # ---- UART0 pads and status LED -------------------------------------------
-    sh.r_led = sh.R("1k")
-    sh.d_led = sh.part("D", "Device:LED", "150060YS75000", "LED_SMD:LED_0603_1608Metric",
-                       "150060YS75000", "Wurth Elektronik",
-                       datasheet="https://www.we-online.com/components/products/datasheet/"
-                                 "150060YS75000.pdf",
-                       Description="status LED, yellow 590 nm, Vf 2.0 V typ")
-    sh.r_rx = sh.R("470")
-    sh.r_tx = sh.R("499")
-    sh.tp_tx, sh.tp_rx = sh.TP("TP_TXD0"), sh.TP("TP_RXD0")
-    sh.conn("+3V3", (sh.r_led, 1))
-    sh.conn("LED_A", (sh.r_led, 2), (sh.d_led, 2))
-    sh.conn("RXD0", (sh.d_led, 1), (sh.r_rx, 1))
-    sh.conn("RXD0_PAD", (sh.r_rx, 2), (sh.tp_rx, 1))
-    sh.conn("TXD0", (sh.r_tx, 1))
-    sh.conn("TXD0_PAD", (sh.r_tx, 2), (sh.tp_tx, 1))
-
 
 def draw(sh, s):
     # ===== MODULE =====
@@ -90,16 +73,12 @@ def draw(sh, s):
             for pin, net in pins:
                 p = s.pin(u, pin)
                 ang = 180 if side < 0 else 0
-                if net in ("SNS_PRE", "LED_EN"):
+                if net == "LED_EN":
                     # strap resistor in line, out beyond the neighbouring labels
                     j = at(p, side * 27.94, 0)
                     end = at(j, side * 5.08, 0)
                     s.wire(p, j, end)
-                    if net == "SNS_PRE":
-                        place_pin(sh, s, sh.r_io3, 2, j)
-                        rail(s, s.pin(sh.r_io3, 1), "+3V3", G)
-                    else:
-                        down(sh, s, sh.r_io45, j)
+                    down(sh, s, sh.r_io45, j)
                 else:
                     end = at(p, side * 5.08, 0)
                     s.wire(p, end)
@@ -107,6 +86,7 @@ def draw(sh, s):
                     s.label(net, *end, angle=ang)
                 else:
                     s.hlabel(net, *end, angle=ang, shape=PORTS[net])
+        s.nc(u, *NC)
         gnd(s, s.pin(u, 1), G)
         # decoupling row on the 3V3 pin: 100n nearest the pin, then 10u
         v = s.pin(u, 2)
@@ -124,7 +104,7 @@ def draw(sh, s):
                cx - 66.04, cy - 50.8, 1.0)
         s.note("Straps (module DS v1.8 Table 4-1; held 3 ms after EN rises):\n"
                "GPIO0: weak PU + 10k. 1 = boot from flash; TP_IO0 low = ROM download.\n"
-               "GPIO3: floating, so 100k PU defines SNS_PRE at reset (JTAG strap unused).\n"
+               "GPIO3 (pin 15): open (JTAG strap unused with default eFuses).\n"
                "GPIO45: weak PD + 100k. 0 = VDD_SPI 3.3 V; also holds the LED eFuse off.\n"
                "GPIO46: weak PD, 0 = ROM download allowed. The 100k PD on PRE_EN1\n"
                "(T1 base to GND, precharge off) is drawn on sheet 9, not here.\n"
@@ -169,40 +149,6 @@ def draw(sh, s):
                "pull-up on this exposed strap; no capacitor on IO0.",
                x0 - 10.16, y0 + 26.67, 1.0)
 
-    # ===== UART0 + STATUS LED =====
-    with s.block("UART0 FALLBACK PADS + STATUS LED"):
-        x0, y0 = 233.68, 116.84
-        rail(s, (x0, y0), "+3V3", G)
-        place_pin(sh, s, sh.r_led, 1, (x0, y0))
-        a = at(s.pin(sh.r_led, 2), 0, G)
-        s.wire(s.pin(sh.r_led, 2), a)
-        place_pin(sh, s, sh.d_led, 2, a, rot=90)
-        k = s.pin(sh.d_led, 1)
-        n = at(k, 0, G)
-        s.wire(k, n)
-        s.wire(at(n, -10.16, 0), n)
-        s.label("RXD0", *at(n, -10.16, 0), angle=180)
-        r0 = at(n, 7.62, 0)
-        s.wire(n, r0)
-        far = series(sh, s, sh.r_rx, r0)
-        s.wire(far, at(far, 7.62, 0))
-        place_pin(sh, s, sh.tp_rx, 1, at(far, 7.62, 0), rot=270)
-        # TXD0
-        t = (n[0] - 10.16, n[1] + 12.7)
-        r1 = (r0[0], t[1])
-        s.wire(t, r1)
-        s.label("TXD0", *t, angle=180)
-        far = series(sh, s, sh.r_tx, r1)
-        s.wire(far, at(far, 7.62, 0))
-        place_pin(sh, s, sh.tp_tx, 1, at(far, 7.62, 0), rot=270)
-        s.note("D501 = status LED on GPIO44 (U0RXD), active LOW, 1.3 mA.\n"
-               "Dark in reset (GPIO44 weak pull-up). Firmware: slow blink = alive,\n"
-               "fast blink = fault. (!) Console is TX only while the app runs.\n"
-               "ROM UART download still works (GPIO44 stays an input): adapter low\n"
-               "gives (3.3 - 1.9 V) x 470/1470 + 0.1 V = 0.55 V < V_IL 0.82 V.\n"
-               "470R limits contention to 7 mA if firmware drives against an adapter.\n"
-               "499R on U0TXD: Espressif guideline (harmonics). Use TP_GND.",
-               x0 + 35.56, y0 + 5.08, 1.0)
     # no text relief: it would stagger the GPIO labels out of their two aligned columns
     s._relieved = True
-    s.arrange(layout=[["ESP32", ["RESET", "UART0"]]], gutter=7.62, relieve=False)
+    s.arrange(layout=[["ESP32", ["RESET"]]], gutter=7.62, relieve=False)

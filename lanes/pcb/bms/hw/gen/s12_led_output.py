@@ -32,7 +32,7 @@ def spec(sh):
     sh.c_in = sh.C("22u", "16V", "X7R", "1206")
     sh.c_dvdt = sh.C("47n", "50V", "X7R", "0603")
     sh.r_ilm = sh.R("787")
-    sh.r_flt = sh.R("10k")
+    sh.ref("R")                 # R1202 retired: ESP32 pull-up on GPIO39
     sh.d_out = sh.part("D", "Diode:SS14", "SS14-E3/61T", "Diode_SMD:D_SMA", "SS14-E3/61T",
                        "Vishay", datasheet=ds("SS14-E3"),
                        Description="1 A 40 V Schottky: catches the cable's negative spike")
@@ -41,8 +41,7 @@ def spec(sh):
     sh.conn("LED_EN", (u, 2))
     sh.conn("DVDT", (u, 1), (sh.c_dvdt, 1))
     sh.conn("ILM", (u, 7), (sh.r_ilm, 1))
-    sh.conn("LED_FLT", (u, 6), (sh.r_flt, 2))
-    sh.conn("+3V3", (sh.r_flt, 1))
+    sh.conn("LED_FLT", (u, 6))
     sh.conn("LED_5V_SW", (u, 5), (sh.d_out, 1), (sh.c_out, 1))
     sh.conn("GND", (u, 8), (u, 9), (sh.c_in_hf, 2), (sh.c_in, 2), (sh.c_dvdt, 2),
             (sh.r_ilm, 2), (sh.d_out, 2), (sh.c_out, 2))
@@ -102,8 +101,6 @@ def draw(sh, s):
         # FLT with its pull-up
         f = at(flt, 10.16, 0)
         s.wire(flt, f)
-        place_pin(sh, s, sh.r_flt, 2, f)
-        rail(s, s.pin(sh.r_flt, 1), "+3V3", G)
         fe = at(f, 27.94, 0)
         s.wire(f, fe)
         s.hlabel("LED_FLT", *fe, angle=0, shape="output")
@@ -117,7 +114,7 @@ def draw(sh, s):
                "dVdt 47n: 42000 / 47000 = 0.89 V/ms -> 5.6 ms to 5 V; inrush 0.45 A per\n"
                "500 uF on the LED board (SLVSE57C eq. 2-3). (!) LED-board C unknown.\n"
                "EN/UVLO threshold 1.13-1.27 V; 100k pull-down on sheet 5 (GPIO45 strap).\n"
-               "Latch-off on a fault: FLT low; clear by toggling LED_EN. 10k pull-up (!).\n"
+               "Latch-off on a fault: FLT low; clear by toggling LED_EN. ESP32 pull-up.\n"
                "5.7 V output clamp. Loss 4 A^2 x 47 mR = 0.19 W at 2 A (+12 K).\n"
                "ILM monitor (0.43 V at 2 A) not read: no spare ADC1 channel.\n"
                "D1201 anode to GND absorbs the cable's negative spike on a short (10.1).\n"

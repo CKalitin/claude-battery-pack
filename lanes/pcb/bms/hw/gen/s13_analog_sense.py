@@ -1,4 +1,4 @@
-"""Sheet 13: ANALOG SENSE. Four identical NTC front ends (board, flex 4, flex 5, box air) into
+"""Sheet 13: ANALOG SENSE. Three NTC front ends (board, flex 4, flex 5) into
 ESP32 ADC1, and the insulation monitor (IMD) divider with its copper spark gap.
 Audits: design/parts/ntc.md, ad-dividers.md §2."""
 from common import at, down, gnd, place_pin, rail, series
@@ -7,11 +7,11 @@ NUM = 13
 TITLE = "13. ANALOG SENSE"
 PAPER = "A4"
 PORTS = {
-    "FLEX_NTC4": "passive", "FLEX_NTC5": "passive", "BOX_NTC": "passive", "CHASSIS": "passive",
+    "FLEX_NTC4": "passive", "FLEX_NTC5": "passive", "CHASSIS": "passive",
     "BOARD_NTC_ADC": "output", "FLEX_NTC4_ADC": "output", "FLEX_NTC5_ADC": "output",
-    "BOX_NTC_ADC": "output", "IMD_ADC": "output",
+    "IMD_ADC": "output",
 }
-PORT_SIDES = {p: "left" for p in ("FLEX_NTC4", "FLEX_NTC5", "BOX_NTC", "CHASSIS")}
+PORT_SIDES = {p: "left" for p in ("FLEX_NTC4", "FLEX_NTC5", "CHASSIS")}
 
 DS_YAGEO_R = "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
 DS_YAGEO_X7R = "https://yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V"
@@ -20,8 +20,7 @@ DS_CRCW = "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 # (block title, sensor port or None for the on-board NTC, ADC net)
 CHANNELS = (("BOARD NTC", None, "BOARD_NTC_ADC"),
             ("FLEX NTC 4", "FLEX_NTC4", "FLEX_NTC4_ADC"),
-            ("FLEX NTC 5", "FLEX_NTC5", "FLEX_NTC5_ADC"),
-            ("BOX-AIR NTC (J9)", "BOX_NTC", "BOX_NTC_ADC"))
+            ("FLEX NTC 5", "FLEX_NTC5", "FLEX_NTC5_ADC"))
 
 
 def para(s, text, x, y, size=1.0):
@@ -40,21 +39,23 @@ def spec(sh):
 
     sh.ch = []
     for _title, port, adc in CHANNELS:
-        ch = dict(rb=r("33k"), rs=r("10k"), c=c100n())
+        ch = dict(rb=r("33k"), rs=r("10k") if port else sh.ref("R") and None, c=c100n())
         node = port
         if port is None:
             ch["ntc"] = sh.part("TH", "Device:Thermistor_NTC", "NCU18XH103F6SRB",
                                 "bms:R_0603_1608Metric_NoBody", "NCU18XH103F6SRB", "Murata",
                                 Description="NTC 10 k 1 %, B25/85 3434 K")
-            node = "BOARD_NTC"
-            sh.conn(node, (ch["ntc"], 1))
             sh.conn("GND", (ch["ntc"], 2))
         sh.ch.append(ch)
         sh.conn("+3V3", (ch["rb"], 1))
-        sh.conn(node, (ch["rb"], 2), (ch["rs"], 1))
-        sh.conn(adc, (ch["rs"], 2), (ch["c"], 1))
+        if port is None:
+            sh.conn(adc, (ch["rb"], 2), (ch["ntc"], 1), (ch["c"], 1))
+        else:
+            sh.conn(node, (ch["rb"], 2), (ch["rs"], 1))
+            sh.conn(adc, (ch["rs"], 2), (ch["c"], 1))
         sh.conn("GND", (ch["c"], 2))
 
+    sh.ref("R"), sh.ref("R"), sh.ref("C")       # R1307, R1308, C1304 retired (box NTC, J209)
     # ---- IMD divider ----------------------------------------------------------
     def crcw(value, mpn):
         return sh.R(value, size="0805", mpn=mpn, mfr="Vishay Dale", datasheet=DS_CRCW)
@@ -77,7 +78,7 @@ def spec(sh):
 
 def draw(sh, s):
     # ===== four identical NTC channels, two by two =====
-    with s.block("NTC FRONT ENDS (4 identical channels)"):
+    with s.block("NTC FRONT ENDS (board sensor + 2 flex channels)"):
         for i, ((title, port, adc), ch) in enumerate(zip(CHANNELS, sh.ch)):
             x, y = 50.8 + 71.12 * (i % 2), 63.5 + 38.1 * (i // 2)
             node = (x, y)
@@ -86,7 +87,9 @@ def draw(sh, s):
             place_pin(sh, s, ch["rb"], 2, at(node, 0, -2.54))
             rail(s, s.pin(ch["rb"], 1), "+3V3", 0)
             s.wire(node, at(node, 5.08, 0))
-            end = series(sh, s, ch["rs"], at(node, 5.08, 0))
+            end = at(node, 5.08, 0)
+            if port:
+                end = series(sh, s, ch["rs"], end)
             tap = at(node, 17.78, 0)
             s.wire(end, tap, at(node, 25.4, 0))
             s.wire(tap, at(tap, 0, 2.54))
@@ -98,7 +101,7 @@ def draw(sh, s):
             else:
                 s.wire(at(node, -10.16, 0), node)
                 s.hlabel(port, *at(node, -10.16, 0), angle=180, shape="passive")
-        para(s, "10 k 3435 K NTC to GND, 33 k from 3V3, then 10 k + 100 nF to ADC1\n"
+        para(s, "10 k 3435 K NTC to GND, 33 k from 3V3, then 10 k (flex only) + 100 nF to ADC1\n"
                "(series R after the bias node: no temperature error). Node voltage:\n"
                "-20 C 2.32 V, 0 C 1.54 V, 25 C 0.77 V, 45 C 0.42 V, 60 C 0.27 V;\n"
                "open = 3.3 V, short = 0 V (both detectable). >= 0 C fits the 0-1600 mV\n"
@@ -147,7 +150,7 @@ def draw(sh, s):
                "(!) Error sum (27 mV) is about the alarm band (25.6 mV): store r0\n"
                "at commissioning. USB laptop on an earthed charger reads as a fault.\n"
                "No TVS on CHASSIS (leakage biases r): 0.3 mm copper spark gap to GND\n"
-               "at J3-4; CHASSIS >= 1 mm from B+ / LOAD+ copper (!) layout.",
+               "at H201; CHASSIS >= 1 mm from B+ / LOAD+ copper (!) layout.",
                x - 35.56, y + 58.42)
     s.arrange(relieve=False)
     s._relieved = True          # hand-placed: no relief pass
