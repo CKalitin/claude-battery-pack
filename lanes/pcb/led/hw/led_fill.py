@@ -1,6 +1,64 @@
 #!/usr/bin/env python3
-"""Fill zones in a fresh process (filling the in-memory NewBoard ignored the NPTH holes)."""
-import os, pcbnew
-f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "led.kicad_pcb"); b = pcbnew.LoadBoard(f); b.BuildConnectivity(); pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+"""Fill in a fresh process, then join the 5 V strips on F.Cu with B.Cu bridges placed from the real filled copper. Last step: refill and count."""
+import math, os, pcbnew, shapely
+from shapely.geometry import Polygon, LineString, Point
+from shapely.ops import unary_union
+f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "led.kicad_pcb"); b = pcbnew.LoadBoard(f); F, B = pcbnew.F_Cu, pcbnew.B_Cu; mm = lambda v: v / 1e6
+def fill():
+    b.BuildConnectivity(); pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+def polys(z):
+    p = z.GetFilledPolysList(z.GetLayer()); out = []
+    for i in range(p.OutlineCount()):
+        o = p.Outline(i); q = Polygon([(mm(o.CPoint(k).x), mm(o.CPoint(k).y)) for k in range(o.PointCount())], [[(mm(p.Hole(i, h).CPoint(k).x), mm(p.Hole(i, h).CPoint(k).y)) for k in range(p.Hole(i, h).PointCount())] for h in range(p.HoleCount(i))]); out.append(q.buffer(0))
+    return out
+fill(); zv = [z for z in b.Zones() if z.GetNetname() == "+5V"][0]; V5 = zv.GetNet()
+W, VD = 1.2, .7
+obs = []                                                            # things a B.Cu 5 V bridge must clear: (geometry, clearance)
+for fp in b.GetFootprints():
+    for p in fp.Pads():
+        c = p.GetPosition(); r = max(mm(p.GetSize().x), mm(p.GetSize().y)) / 2
+        if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH: obs.append(Point(mm(c.x), mm(c.y)).buffer(r + .35))
+        elif p.IsOnLayer(B) and p.GetNetname() != "+5V": obs.append(Point(mm(c.x), mm(c.y)).buffer(r + .3))
+for t in b.GetTracks():
+    s, e = t.GetStart(), t.GetEnd()
+    if t.GetClass() == "PCB_VIA": obs.append(Point(mm(s.x), mm(s.y)).buffer(.3 + .3))
+    elif t.GetLayer() == B: obs.append(LineString([(mm(s.x), mm(s.y)), (mm(e.x), mm(e.y))]).buffer(mm(t.GetWidth()) / 2 + .3))
+tree = shapely.STRtree(obs)
+isl = [p for p in polys(zv) if p.area > .5]; par = list(range(len(isl))); good = [p.buffer(-(VD / 2 + .02)) for p in isl]
+def root(i):
+    while par[i] != i: i = par[i]
+    return i
+via_pts, cnt, cand = [], {}, []
+x0, y0, x1, y1 = shapely.union_all(isl).bounds
+def scan(horizontal):
+    lo, hi = (y0, y1) if horizontal else (x0, x1); n = int((hi - lo) / .4)
+    for k in range(n):
+        c = lo + k * .4; ln = LineString([(x0, c), (x1, c)]) if horizontal else LineString([(c, y0), (c, y1)]); iv = []
+        for i, g in enumerate(good):
+            gb = g.bounds
+            if not gb or not ((gb[1] <= c <= gb[3]) if horizontal else (gb[0] <= c <= gb[2])): continue
+            h = g.intersection(ln)
+            for s in getattr(h, "geoms", [h]):
+                if s.geom_type == "LineString" and s.length > .05:
+                    q = sorted(p[0 if horizontal else 1] for p in s.coords); iv.append((q[0], q[-1], i))
+        iv.sort()
+        for a, d in zip(iv, iv[1:]):
+            if a[2] != d[2] and 0 < d[0] - a[1] < 14:
+                p, q = ((a[1], c), (d[0], c)) if horizontal else ((c, a[1]), (c, d[0])); cand.append((d[0] - a[1], p, q, a[2], d[2]))
+scan(False); scan(True); cand.sort(key=lambda t: t[0]); added = 0
+for want, big in ((1, False), (4, True)):                           # first join every island, then up to 4 bridges between big neighbours
+    for L, p, q, i, j in cand:
+        key = (min(i, j), max(i, j))
+        if not big and root(i) == root(j): continue
+        if big and (cnt.get(key, 0) >= want or min(isl[i].area, isl[j].area) < 60): continue
+        if any(math.dist(v, w) < 9 for v in (p, q) for w in via_pts) and big: continue
+        geo = LineString([p, q]).buffer(W / 2)
+        if len(tree.query(geo, predicate="intersects")) or any(math.dist(v, w) < 1.0 for v in (p, q) for w in via_pts): continue
+        for v in (p, q):
+            x = pcbnew.PCB_VIA(b); x.SetPosition(pcbnew.VECTOR2I(int(v[0] * 1e6), int(v[1] * 1e6))); x.SetWidth(int(VD * 1e6)); x.SetDrill(300000); x.SetNet(V5); b.Add(x)
+        t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(int(p[0] * 1e6), int(p[1] * 1e6))); t.SetEnd(pcbnew.VECTOR2I(int(q[0] * 1e6), int(q[1] * 1e6))); t.SetWidth(int(W * 1e6)); t.SetLayer(B); t.SetNet(V5); b.Add(t)
+        par[root(i)] = root(j); via_pts += [p, q]; cnt[key] = cnt.get(key, 0) + 1; added += 1
+print("islands", len(isl), "bridges", added, "separate groups left", len({root(i) for i in range(len(isl))}), "areas of the unjoined", sorted(round(isl[i].area, 1) for i in range(len(isl)) if root(i) != root(max(range(len(isl)), key=lambda k: isl[k].area)))[:8])
+fill()
 for z in b.Zones(): print(z.GetNetname(), z.GetLayerName(), "islands", z.GetFilledPolysList(z.GetLayer()).OutlineCount(), "area mm2", round(z.GetFilledArea() / 1e12))
 pcbnew.SaveBoard(f, b)

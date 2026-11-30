@@ -3,7 +3,7 @@
 Current task: LED board routing re-run (pixels on right-to-left rows turned 180 deg); schematic done and matches the board
 Blockers: PCBWay: BMS file review 1-2 days
 Next step: check routing result, led_sync.py, silk, review. Fallback: LED bring-up notes
-Last result: LED header position locked with main-battery (y -72.96); flex priced NextPCB 212, PCBWay 282 USD
+Last result: LED board: all 310 data nets routed with 0 DRC violations; 12 open joins left (11 of 5 V, 1 GND), bridge pass running
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

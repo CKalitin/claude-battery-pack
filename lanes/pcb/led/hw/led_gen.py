@@ -70,10 +70,13 @@ def lib(l, n, ref, val, y, z, ang, netmap, back=False):
         if p.GetNumber() in netmap: p.SetNet(netmap[p.GetNumber()])
     f.Value().SetVisible(False); f.Reference().SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab); f.Reference().SetTextSize(V(.5, .5)); f.Reference().SetTextThickness(MM(.08)); return f
 D = [net("D%d" % (i + 1)) for i in range(310)]                     # D[i] = input of pixel i
-CAPFLIP = {(20, 0), (20, 20), (18, 0), (18, 20), (31, 1)}             # cap on the far side: shell-screw notches, header pin
+CAPFLIP = {(20, 0), (20, 20), (18, 20), (31, 1)}             # cap on the far side: shell-screw notches, header pin
 for i, n in enumerate(CHAIN):
     y, z = node(*n); last = i == 308; s = 1 if ((33 - n[0]) // 2) % 2 == 0 else -1   # right-to-left row pairs: pixel turned 180 deg
     led("LED%d" % (i + 1), y, z, D[i], net("DOUT_END") if last else D[i + 1], s)
+    if n == (18, 0):                                               # no room above (notch) or below (edge): cap on the board side of the pixel
+        lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y + 2.25, z, 270, {"1": V5, "2": G})
+        trk(V5, .3, [(y - .65, z + .6), (y - .65, z + 1.4), (y + 2.25, z + 1.4), (y + 2.25, z + .775)]); trk(G, .3, [(y + 2.25, z - .775), (y + 2.25, z - 1.9)]); via(G, (y + 2.25, z - 1.9)); trk(G, .3, [(y + .65, z - .6), (y + .65, z - 1.6)]); via(G, (y + .65, z - 1.6)); continue
     fl = n in CAPFLIP; cz = z + s * (2.3 if fl else -2.1)
     lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y, cz, 180 if s > 0 else 0, {"1": V5, "2": G})
     gx = y - s * .775; gv = cz + (s if fl else -s) * 1.2
@@ -207,23 +210,6 @@ for nn in fails:
 occ = occF
 print("two-layer fallback for", len(fails), "still open", left)
 print("data total mm", round(sum(math.dist(p, q) for k in res.values() for p, q in zip(k, k[1:]))))
-# ---------- 5 V bridges under each zigzag: 2 vias + 6 mm of B.Cu, every third column
-def free(y, z, r=.4):
-    i, k = ix(y, z); n = int((r - W / 2) / GR) + 1
-    return all(occ[i + a, k + c] in (0, V5.GetNetCode()) for a in range(-n, n + 1) for c in range(-n, n + 1) if 0 <= i + a < NX and 0 <= k + c < NZ)
-nb = {}
-for p in range(ROWS):
-    zmid = 40 + (p + .5) * PT
-    if p % 2 == 1: continue                             # zigzag of rows p, p+1 (p even)
-    for j in range(COLS - 1):
-        for dy in (0, .6, -.6, 1.2, -1.2):
-            for h in (3.0, 2.6, 3.4):
-                y = G0 + (j + .5) * PT + dy; a, c = (y, zmid + h), (y, zmid - h)
-                seg = all(occB[i, k] in (0, V5.GetNetCode()) for i in range(ix(y - .85, 0)[0], ix(y + .85, 0)[0] + 1) for k in range(ix(0, zmid - h - .4)[1], ix(0, zmid + h + .4)[1] + 1))
-                if seg and free(*a) and free(*c) and (p, j - 1) not in nb and (p, j - 2) not in nb and (p, j) not in nb:
-                    nb[(p, j)] = 1; via(V5, a, .8, .4); via(V5, c, .8, .4); trk(V5, 1.4, [a, c], B)
-                    for q in (a, c): mark(q[0], q[1], .4, .4, V5.GetNetCode(), r=.4)
-print("bridges", len(nb))
 # ---------- pours
 def zone(n, l, prio=0):
     z = pcbnew.ZONE(b); z.SetLayer(l); z.SetNet(n); z.SetLocalClearance(MM(.3)); z.SetMinThickness(MM(.25)); z.SetThermalReliefGap(MM(.25)); z.SetThermalReliefSpokeWidth(MM(.35)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); z.SetAssignedPriority(prio)
