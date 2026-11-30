@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS rev A ready; PCBWay firm quote waits for Chris
+Current task: BMS rev A; waiting on main-battery review findings; PCBWay firm quote waits for Chris
 Blockers: Chris: PCBWay asks you to click Agree on its export-control / content statement before files can be uploaded (tab is open on the host Chromium, form filled; or reply "agree" and I will click it). Then I upload and get the firm price
-Next step: PCBWay upload after Chris agrees to its statement (stop before payment)
-Last result: final BMS rev A board (md5 bdf9dcf0) reviewed ORDER, 0 blockers, 0 majors, 0 open minors except missing silk designators by choice; NextPCB 787.70 USD + shipping
+Next step: fix review findings together with the missing silk designators, regenerate fab + staged bundle, delta review; PCBWay upload after Chris agrees (stop before payment)
+Last result: board bdf9dcf0 reviewed ORDER (21 parts lack silk designators, most fixable: earlier "by choice" corrected); 3D renders refreshed; PCBWay bundle staged in host ~/vm-outbox/pcbway-bms-revA; NextPCB 787.70 USD + shipping
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
