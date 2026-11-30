@@ -65,9 +65,10 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 |---|---|---|
 | −x | J1 sense-flex FPC (Hirose FH12, the flex's own tail) | — |
 | −x | J2 shunt, 2×4 (39-30-0080) | **Chris, 2026-11-30:** 1 VDD (+5V), 2 PIN8 (PC4, function unknown), 3 MISO, 4 SCK, 5 VSS (GND), 6 NSS, 7 MOSI, 8 PIN7 (OC). Cable plug, mating face, latch up: top 5 6 7 8 = VSS NSS MOSI PIN7; bottom 1 2 3 4 = VDD PIN8 MISO SCK. Mating-face view confirmed by Chris 2026-11-30 ✓. Numbering ✓ Molex 55690002-SD A2 sheet 1 and KiCad 5569-08A2 pads. pcb schematic matches (B19, netlist checked 2026-11-30); routed board matches (e81f4aa, pads checked 2026-11-30 ✓). Diagrams: [j2_pinout.png](img/j2/j2_pinout.png) (cad/analysis/j2_pinout.py) |
-| −y (x −78.3…−67.7) | J3 power, 2×2 | 1 B+, 2 LOAD+, 3 GND (node A), 4 CHASSIS |
-| +x | J4 GV14 coil, 2×1 | 1 X1 (B+), 2 X2 |
-| +x | J5 LED board, 2×2 | 1 5V switched, 2 DATA, 3 GND, 4 GND |
+| −y (x 92.9…107.8) | J3 power, **2×3** (39-30-0060) | rev B: 2 B+, 4 LOAD+, 6 GND (node A); 1/3/5 open |
+| −y (x ≈ −91) | J210 chassis, 2×1 | 1 CHASSIS, 2 open (keep its lead short: CHASSIS into CN301 is the one mis-mate not shown harmless) |
+| −y (x 87.5) | J4 GV14 coil, 2×1 | 1 X1 (B+), 2 X2 |
+| −y (x 18) | J5 LED board, 2×2 | 1 5V switched, 2 DATA, 3 GND, 4 GND |
 | +y | J6 charger relay, **2×3 0039300060** (keyed vs the 2×2 J3/J5, pcb 2026-11-29); cable 39-01-2060 + tin 39-00-0038 | 1 coil 86 (B+), 2 spare, 3 coil 85 (kicks to ≈ 150 V; spare 2 separates it from B+), 4 spare, 5 AC_SENSE (relay pin 30, 1 A fused), 6 spare |
 | +y | J7 inverter CN301, 2×1 | 1, 2 dry contact (short = inverter off) |
 | +y | J8 lid button, 2×1 | 1 BTN, 2 GND |
@@ -121,7 +122,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 **CAD findings for the harness vendor and the pcb lane:**
 - J2, J4–J9 mate **horizontally** (right-angle Mini-Fit Jr into the plug room), not from above (W4); every one is reachable with the lid off ✓ (assembly check).
 - J3 (1×4, 15.9 mm wide) sits at x −88.5: it ends 3 mm outside the claimed −y plug room (x −105…−84) to clear the BMS M3 screw at (−100, −10) ⚠️ pcb.
-- GV14 coil lead has ≈ 190 mm of slack and H1 none beyond its 60 mm; tie points are not modelled ⚠️.
+- GV14 coil lead has ≈ 190 mm of slack and H1 none beyond its 60 mm.
 
 ## 3b. Spline-routed lengths (D47, 2026-11-30): these replace the model lengths above
 Routes are now true splines (`cad/wire_router.py`: minimum bending energy, straight leads at every connector, ≥ 0.9 mm to parts, mains ≥ 6 mm to copper and LV). Order length = model + 50 mm service slack, rounded up to 10 (lid ends + 150 mm loop as well). ⚠️ The LOAD+ holder moved 14 mm toward +x and the BMS connectors moved (160 × 65 board, final rev A 2026-11-30): lengths below are final for that board. Tie every 50 mm, nibs up, first tie ≤ 25 mm from a connector.
@@ -182,7 +183,7 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. 20 ties modelled (`ca
 
 ## 7. Open items
 - ✓ tower17 routed every harness (2026-11-27). Next: regenerate the vendor drawings with the CAD lengths, then re-quote.
-- ⚠️ No cable ties or P-clips modelled yet: tie points on the deck edges still to be chosen.
+- ✓ Cable ties modelled (`cad/ties17.py`, 20): 3 loops through deck-2 hole pairs, the rest bundle ties. Single leads (H2b, H5, PE) carry none.
 - Chris: the existing shunt harness, its far-end connector and length (H1).
 - Chris: vendor. Loombotic ≈ $2,245 vs NextPCB ≈ $495 (estimate, or $0 if Zep sponsors) vs PCBWay (unquoted).
 - ⚠️ Parts still to pick: lid C14 inlet, NEMA 5-15R outlet, push-button, NTC lead, U.FL antenna (with their terminals).
