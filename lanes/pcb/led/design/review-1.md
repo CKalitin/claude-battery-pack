@@ -13,3 +13,5 @@
 | m5 | led_drop.py misses spokes | ✓ noted in the script's use: mV totals only |
 | m6 | Two rotations, no F.Silk pin 1 | fab note: check first article; CPL rotation check at the fab |
 | m7 | Stale docs | ✓ led-link.md; spec by main-battery |
+
+Reviewer's addendum: not checked: J1 tail length, plug to lid, header and cable clearance; stock and fab capability; thermal; signal edges; 22 µF derating; notch-tab x overlap (0.9 mm is CAD offsets only). It saw LED41 and LED138 without 5 V in its 0.3 mm grid (KiCad: 0 unconnected; thin spokes suspected): **inspect both by hand.** m4 is eleven islands, not ten. The "repair" wording in M3 is the reviewer's extension of datasheet p 12. It also broke the 500 MB cap twice (1,149 and 694 MB); that may have added to the memory pressure.
