@@ -5,7 +5,7 @@ Pad pairs of one footprint, different nets (same-net pairs may merge); the NPTH 
 import sys
 import pcbnew
 MM, mm = pcbnew.FromMM, pcbnew.ToMM
-FIX = ("U401", "U302", "J201", "J601")
+FIX = ("U401", "J201", "J601")
 GAP = 0.2185                                             # 0.22 less polygon rounding
 def poly(p):
     s = pcbnew.SHAPE_POLY_SET(); p.TransformShapeToPolygon(s, pcbnew.F_Cu, 0, 2000, pcbnew.ERROR_INSIDE); return s

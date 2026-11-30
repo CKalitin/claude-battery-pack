@@ -198,10 +198,10 @@ def main():
     log = os.path.join(WORK, "freerouting.log")
     with open(log, "w") as f:
         # fanout off: plane pads are fanned out by fanout.py; Freerouting's own fanout put vias in pads
-        subprocess.run([FR, "-de", dsn, "-do", ses, "--router.autorouter.max_passes=" + str(passes),
+        subprocess.run(["heavy-run", FR, "-Xmx2g", "-de", dsn, "-do", ses, "--router.autorouter.max_passes=" + str(passes),
                         "--router.fanout.enabled=false",
-                        "--router.optimizer.max_passes=2", "--router.max_threads=6"],
-                       stdout=f, stderr=subprocess.STDOUT, timeout=7200)
+                        "--router.optimizer.max_passes=2", "--router.max_threads=4"],
+                       stdout=f, stderr=subprocess.STDOUT)   # no timeout: heavy-run may queue
     if not os.path.exists(ses):
         print("  freerouting produced no session; see", log)
         sys.exit(1)

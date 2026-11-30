@@ -43,7 +43,7 @@ NETCLASS_PATTERNS = [
     ("+5V", "PWR_2A"), ("/LED_5V_SW", "PWR_2A"), ("Net-(U301-SW)", "PWR_2A"),
     ("/LOAD_P", "PRE"), ("/9. PRECHARGE/PRE_MID", "PRE"), ("Net-(Q902-D)", "PRE"),
     ("+BATT", "PWR_05A"), ("+3V3", "PWR_05A"), ("VBUS", "PWR_05A"), ("/3. POWER/V_LDO", "PWR_05A"),
-    ("Net-(U302-MODE)", "PWR_05A"), ("Net-(C308-Pad1)", "PWR_05A"), ("Net-(U301-BOOT)", "PWR_05A"),
+    ("Net-(C308-Pad1)", "PWR_05A"), ("Net-(U301-BOOT)", "PWR_05A"),
 ]
 HV_CLASSES = ("COIL", "RLY_X", "RLY_HV", "CHASSIS")
 
