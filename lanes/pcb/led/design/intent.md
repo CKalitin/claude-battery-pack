@@ -23,6 +23,6 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 - Not started: silk, review, fab files. Chain, DOUT_END test point: none.
 
 ## Routed draft (2026-11-30)
-- DRC: 0 errors, 0 warnings target, 0 open; 0 vias in SMD pads; board = schematic (312 nets). One data net uses the back layer; everything else is F.Cu. 5 V = F.Cu strips joined by 69 B.Cu bridges; GND = one B.Cu plane.
+- DRC all severities: 0 errors, 0 open, 1 warning (J1 footprint differs from the library: its silk past the top edge was moved to B.Fab); 0 vias in SMD pads; board = schematic (312 nets). One data net uses the back layer; everything else is F.Cu. 5 V = F.Cu strips joined by 69 B.Cu bridges; GND = one B.Cu plane.
 - Drop (hw/led_drop.py, 0.4 mm resistor grid, 35 µm, 2.0 A over 309 pixels): 5 V 36 mV worst, GND 3 mV.
 - Not done: independent review, black mask and finish choice, fab files, BOM check at the fab, 240 °C reflow limit note.

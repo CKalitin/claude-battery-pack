@@ -95749,7 +95749,7 @@
 	(gr_text "4 GND"
 		(at 53.869266 76.395518 0)
 		(layer "B.SilkS")
-		(uuid "023b57d6-67db-46e4-ae9e-165f7a4830f2")
+		(uuid "8aa4b79e-459c-4733-8604-ca836fd1678d")
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -95761,7 +95761,7 @@
 	(gr_text "2 DATA"
 		(at 54.692893 71.407106 0)
 		(layer "B.SilkS")
-		(uuid "c02aefa1-9ea2-409c-a185-11b8c537ec74")
+		(uuid "fe95e468-ae0f-4c0b-bfa0-2e4956ccec4a")
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -95773,7 +95773,7 @@
 	(gr_text "3 GND"
 		(at 60.964466 70.035533 0)
 		(layer "B.SilkS")
-		(uuid "6c7c48e3-3cf0-425f-a315-e1587ec14f12")
+		(uuid "1dd66506-9669-4d07-99b0-0e1e20fa5b7c")
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -95785,7 +95785,19 @@
 	(gr_text "1 +5V"
 		(at 64.882683 61.923879 0)
 		(layer "B.SilkS")
-		(uuid "b0a2f160-7ff2-4776-80d3-176f6c9519ef")
+		(uuid "f40925c4-efa9-4649-a176-96e8bf27d9c5")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.165)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "J1 LED LINK  5 V  2.4 A MAX"
+		(at 110 143.899999 0)
+		(layer "B.SilkS")
+		(uuid "4ac4bdf4-91d8-43e6-aa5e-b0ea3a0cf8c6")
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -95797,7 +95809,7 @@
 	(gr_text "FRONT LED BOARD  REV A"
 		(at 116.223396 148.240336 0)
 		(layer "B.SilkS")
-		(uuid "d3049c2e-23be-467a-9556-9f0c9af863d1")
+		(uuid "ff80f42e-dfed-49e8-b48a-f887345f8870")
 		(effects
 			(font
 				(size 1.6 1.6)
@@ -95809,7 +95821,7 @@
 	(gr_text "CLAUDE BATTERY PACK"
 		(at 120.432914 155.803011 0)
 		(layer "B.SilkS")
-		(uuid "ea7e8dab-970a-4a21-bb4f-985530fd01c5")
+		(uuid "a316880b-b34d-4fa9-8edd-2be67244b96a")
 		(effects
 			(font
 				(size 1.6 1.6)
@@ -95821,7 +95833,7 @@
 	(gr_text "C. KALITIN  2026-11"
 		(at 130 215.099999 0)
 		(layer "B.SilkS")
-		(uuid "2bb27713-991a-4b6b-bcfe-67f8ba6f68d8")
+		(uuid "5e85d9f2-2bf6-4d7e-861c-626bac6a6c58")
 		(effects
 			(font
 				(size 1.6 1.6)
