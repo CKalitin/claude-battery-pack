@@ -99,13 +99,13 @@ def main():
         txt = txt.replace(f'(model "{old}"', f'(model "{new}"')
     open(pcb, "w").write(txt)
     print("  stand-in models:", "; ".join(stand) or "none")
-    views = {"top": ["--side", "top"],
-             "bottom": ["--side", "bottom"],
+    views = {"top": ["--side", "top", "--zoom", "1.5"],
+             "bottom": ["--side", "bottom", "--zoom", "1.5"],
              "iso": ["--side", "top", "--rotate", "-40,0,-30", "--perspective", "--zoom", "0.85"]}
     for name, args in views.items():
         png = os.path.join(OUT, f"bms-3d-{name}.png")
-        r = subprocess.run(["kicad-cli", "pcb", "render", "-o", png, "--width", "2400", "--height", "1350",
-                            "--quality", "high", "--background", "opaque", "--floor"] + args + [pcb],
+        r = subprocess.run(["kicad-cli", "pcb", "render", "-o", png, "--width", "2400", "--height", "1250",
+                            "--quality", "high", "--background", "opaque", "--floor", "--use-board-stackup-colors"] + args + [pcb],
                            capture_output=True, text=True)
         print(f"  {name}: {'ok' if os.path.exists(png) else 'FAILED ' + r.stderr[-300:]} {png}")
 

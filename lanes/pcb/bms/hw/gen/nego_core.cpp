@@ -5,7 +5,7 @@
 #include <vector>
 struct N { float f; int32_t s; bool operator<(const N&o) const { return f > o.f; } };
 extern "C" int nego_route(int nx, int ny, const uint8_t* hard /*2*ny*nx*/, const uint8_t* vhard, const float* cost /*2*ny*nx*/,
-    const float* vsoft, const uint8_t* start, const uint8_t* goal, float viac, int32_t* out, int maxout) {
+    const float* vsoft, const uint8_t* start, const uint8_t* goal, float viac, float turn, int32_t* out, int maxout) {
   const int64_t A = (int64_t)nx * ny; std::vector<float> d(2 * A, 1e30f); std::vector<int8_t> pv(2 * A, -1);
   int gx0 = nx, gx1 = -1, gy0 = ny, gy1 = -1;
   for (int64_t s = 0; s < 2 * A; s++) if (goal[s]) { int c = (s % A) % nx, r = (s % A) / nx; if (c < gx0) gx0 = c; if (c > gx1) gx1 = c; if (r < gy0) gy0 = r; if (r > gy1) gy1 = r; }
@@ -21,7 +21,7 @@ extern "C" int nego_route(int nx, int ny, const uint8_t* hard /*2*ny*nx*/, const
     int l = s / A, c = (s % A) % nx, r = (s % A) / nx;
     for (int k = 0; k < 8; k++) { int x = c + dx[k], y = r + dy[k]; if (x < 0 || y < 0 || x >= nx || y >= ny) continue;
       int64_t n = l * A + (int64_t)y * nx + x; if (hard[n] && !goal[n] && !start[n]) continue;
-      float nd = d[s] + ((k & 1) ? 1.4142f : 1.f) * (1.f + cost[n]) + ((pv[s] >= 0 && pv[s] < 8 && pv[s] != k) ? 0.6f : 0.f);
+      float nd = d[s] + ((k & 1) ? 1.4142f : 1.f) * (1.f + cost[n]) + ((pv[s] >= 0 && pv[s] < 8 && pv[s] != k) ? turn : 0.f);
       if (nd < d[n] - 1e-4f) { d[n] = nd; pv[n] = k; q.push({nd + h(x, y), (int32_t)n}); } }
     int64_t a = s % A, n = (1 - l) * A + a;
     if (!vhard[a] && !hard[n]) { float nd = d[s] + viac + vsoft[a]; if (nd < d[n] - 1e-4f) { d[n] = nd; pv[n] = 8; q.push({nd + h(c, r), (int32_t)n}); } }

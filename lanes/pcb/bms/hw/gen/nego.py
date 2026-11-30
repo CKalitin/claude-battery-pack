@@ -18,6 +18,7 @@ import route as R
 MM, TO = pcbnew.FromMM, pcbnew.ToMM
 RES, LAY = 0.05, (pcbnew.F_Cu, pcbnew.B_Cu)
 W, CC = 0.2, 0.2
+VIAC, TURN = float(os.environ.get("NEGO_VIAC", "30")), float(os.environ.get("NEGO_TURN", "0.6"))     # cost of a via and of a bend, in 0.05 mm cells
 VD, VH = (0.5, 0.2) if os.environ.get("NEGO_SMALL", "1") == "1" else (0.6, 0.3)
 KEEP = re.compile(os.environ.get("NEGO_HOLD", r"USB|CELL\d|VC\d|SRP|SRN|/SW|BOOT|\bFB\b"))      # never ripped for someone else
 MAXRIP = int(os.environ.get("NEGO_MAXRIP", "60"))
@@ -192,7 +193,7 @@ class Router:
             ptr = lambda a, t: np.ascontiguousarray(a).ctypes.data_as(ctypes.POINTER(t))
             H, V, C, VS, S, G = (np.ascontiguousarray(x) for x in (hard.astype(np.uint8), vh.astype(np.uint8), cost, vs, s.astype(np.uint8), g.astype(np.uint8)))
             n = self.lib.nego_route(self.nx, self.ny, ptr(H, ctypes.c_uint8), ptr(V, ctypes.c_uint8), ptr(C, ctypes.c_float), ptr(VS, ctypes.c_float),
-                                    ptr(S, ctypes.c_uint8), ptr(G, ctypes.c_uint8), ctypes.c_float(30), ptr(out, ctypes.c_int32), 200000)
+                                    ptr(S, ctypes.c_uint8), ptr(G, ctypes.c_uint8), ctypes.c_float(VIAC), ctypes.c_float(TURN), ptr(out, ctypes.c_int32), 200000)
             if not n: return None
             A = self.nx * self.ny
             path = [(int(o) // A, (int(o) % A) % self.nx, (int(o) % A) // self.nx) for o in out[:n]]

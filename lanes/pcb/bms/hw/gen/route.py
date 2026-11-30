@@ -173,8 +173,8 @@ def main():
     board = pcbnew.LoadBoard(PCB)
     strip(board)
     preroute(board)
-    add_zone(board, "GND", pcbnew.In1_Cu)
-    add_zone(board, "+BATT", pcbnew.In2_Cu, inset=1.0)   # battery plane 1 mm back from the edge
+    add_zone(board, "GND", pcbnew.In1_Cu, min_w=0.4)
+    add_zone(board, "+BATT", pcbnew.In2_Cu, inset=1.0, min_w=0.4)   # battery plane 1 mm back from the edge
     fill(board)
     dsn = os.path.join(WORK, "bms.dsn")
     ses = os.path.join(WORK, "bms.ses")

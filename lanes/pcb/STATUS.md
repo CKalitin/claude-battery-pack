@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: clean re-placement on a 160 x 65 outline (agreed with main-battery): HVC studied, hand placement of all ~215 parts on a grid
+Current task: clean BMS layout finished, going to independent review
 Blockers: none (PCBWay: ops says Chris signed in; check when the new fab files are ready)
 Next step: placement plan, route, checks, independent review, PCBWay quote
-Last result: clean layout v3: 0 DRC errors, 0 open, 0 vias in pads; widening power, then silk, gates and review
+Last result: clean layout done: 160 x 65, 0 DRC errors, 0 warnings target, 0 open, 0 in-pad vias, 0603 minimum; fab files regenerated; independent review next
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

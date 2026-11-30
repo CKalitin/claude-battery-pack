@@ -56,7 +56,7 @@ for f in sorted(b.GetFootprints(), key=key):
     pads = [rect(q.GetBoundingBox()) for q in f.Pads()]; B = (min(q[0] for q in pads), min(q[1] for q in pads), max(q[2] for q in pads), max(q[3] for q in pads))
     small = bool(re.search(r":(R|C)_(0603|0805)_", f.GetFPIDAsString())); K = B if small else c
     t.SetLayer(F); t.SetVisible(True); t.SetKeepUpright(True); t.SetTextSize(pcbnew.VECTOR2I(MM(.8), MM(.8))); t.SetTextThickness(MM(.15))
-    cx, cy = (K[0] + K[2]) / 2, (K[1] + K[3]) / 2; w = len(r) * .72 / 2; g = .66
+    cx, cy = (K[0] + K[2]) / 2, (K[1] + K[3]) / 2; w = len(r) * .78 / 2; g = .66
     cand = [(cx, K[1] - g, 0), (cx, K[3] + g, 0), (K[2] + w + .2, cy, 0), (K[0] - w - .2, cy, 0)]
     if K[3] - K[1] > K[2] - K[0] + .5: cand += [(K[0] - g, cy, 90), (K[2] + g, cy, 90)]
     if r[0] in "JKU": cand += [(cx, cy, 0)]
