@@ -3,7 +3,7 @@
 Current task: 0603 minimum conversion: power nets mostly rerouted, signals rerouting
 Blockers: none (PCBWay: ops says Chris signed in; check when the new fab files are ready)
 Next step: reroute (running), in-pad vias, decoupling, silk, checks, review, fab, quote
-Last result: 102 parts converted to 0603 / SOD-323 in place; repairing routing (16 open, 60 in-pad vias to clear)
+Last result: 102 parts converted (0603 minimum, ESD diodes SOD-323); power and USB rerouted, 0 DRC errors; signal nets routing
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
