@@ -2,7 +2,7 @@
 
 ADC facts: ESP32-S3 chip datasheet v2.2 (`datasheets/esp32-s3_datasheet_en.pdf`). Calibrated total error ±5 mV at 0 dB (0–850 mV), ±6 mV (0–1100), ±10 mV (0–1600), ±50 mV (0–2900), at 25 °C with 100 nF at the pin and Wi-Fi off (Tables 5-5, 5-6). Pin leakage ≤ 50 nA (Table 5-4). Pin abs max ≈ VDD + 0.3. NTC channels: [ntc.md](ntc.md).
 
-## 1. AC_SENSE (J6-3 → GPIO2)
+## 1. AC_SENSE (J6-3 → GPIO9)
 
 ### Requirements
 | # | Requirement | From |
@@ -14,7 +14,7 @@ ADC facts: ESP32-S3 chip datasheet v2.2 (`datasheets/esp32-s3_datasheet_en.pdf`)
 
 ### Circuit
 ```
-J6-3 ── 100 k ── 100 k ──┬── GPIO2 (ADC1_CH1)
+J6-3 ── 100 k ── 100 k ──┬── GPIO9 (ADC1_CH8)
                          ├── 15 k ── GND
                          └── 100 nF ── GND
 ```

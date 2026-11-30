@@ -128,7 +128,7 @@ def draw(sh, s):
                "GPIO45: weak PD + 100k. 0 = VDD_SPI 3.3 V; also holds the LED eFuse off.\n"
                "GPIO46: weak PD, 0 = ROM download allowed. The 100k PD on PRE_EN1\n"
                "(T1 base to GND, precharge off) is drawn on sheet 9, not here.\n"
-               "Actuators sit on GPIO35-48: no power-up glitch (chip DS v2.2 Table 2-2).\n"
+               "Actuators sit on GPIO21, 35-48: no power-up glitch (chip DS v2.2 Table 2-2).\n"
                "CHG_RLY_EN is not on GPIO39: MTCK has a 45k pull-up after reset.\n"
                "ADC inputs on ADC1 only (ADC2 is unusable with Wi-Fi on).\n"
                "GPIO35-37 are free because the N8 has no PSRAM.\n"

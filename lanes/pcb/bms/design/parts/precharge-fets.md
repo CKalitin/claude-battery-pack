@@ -117,7 +117,7 @@ Q I_DSS ≤ 1 µA at 25 °C (≤ 15 µA at 70 °C, spec at −40 V) in series; t
 ## 8. Rules / traps
 - Q2's source is the mid node: its R_gs and C_gs go to the **mid node**, not B+.
 - Q2 alone commanded on: the mid node is pulled low (22 k bleed and 127 k gate divider); nothing flows from B+. Q1 alone: mid node = B+. Firmware tests each FET with `SNS_PRE` and PACK (self-test.md).
-- The two control lines are separate GPIOs without power-up high glitches or reset pull-ups: `PRE_EN1` GPIO46, `PRE_PUMP` GPIO38 ✓ (datasheet v2.2 Tables 2-1, 2-2).
+- The two control lines are separate GPIOs without power-up high glitches or reset pull-ups: `PRE_EN1` GPIO46, `PRE_PUMP` GPIO42 ✓ (datasheet v2.2 Tables 2-1, 2-2).
 - AC05 resistor sees the same current; its audit is power-train.md §9.
 
 ## 9. Open

@@ -1808,17 +1808,6 @@
 		)
 		(uuid "159df5e8-0702-547a-b88e-c2da2c02cae1")
 	)
-	(text "Straps (module DS v1.8 Table 4-1; held 3 ms after EN rises):\nGPIO0: weak PU + 10k. 1 = boot from flash; TP_IO0 low = ROM download.\nGPIO3: floating, so 100k PU defines SNS_PRE at reset (JTAG strap unused).\nGPIO45: weak PD + 100k. 0 = VDD_SPI 3.3 V; also holds the LED eFuse off.\nGPIO46: weak PD, 0 = ROM download allowed. The 100k PD on PRE_EN1\n(T1 base to GND, precharge off) is drawn on sheet 9, not here.\nActuators sit on GPIO35-48: no power-up glitch (chip DS v2.2 Table 2-2).\nCHG_RLY_EN is not on GPIO39: MTCK has a 45k pull-up after reset.\nADC inputs on ADC1 only (ADC2 is unusable with Wi-Fi on).\nGPIO35-37 are free because the N8 has no PSRAM.\nOther pulls and buffers live on the sheet of the circuit they serve."
-		(exclude_from_sim no)
-		(at 25.4 128.27 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "1ceffef2-a6ce-5c37-90cf-0d2c6a5df4a7")
-	)
 	(text "RESET + BOOT PADS"
 		(exclude_from_sim no)
 		(at 160.9173 31.625 0)
@@ -1864,6 +1853,17 @@
 			(justify left)
 		)
 		(uuid "ca2e1b6d-565c-5338-b7b0-5eab183ea931")
+	)
+	(text "Straps (module DS v1.8 Table 4-1; held 3 ms after EN rises):\nGPIO0: weak PU + 10k. 1 = boot from flash; TP_IO0 low = ROM download.\nGPIO3: floating, so 100k PU defines SNS_PRE at reset (JTAG strap unused).\nGPIO45: weak PD + 100k. 0 = VDD_SPI 3.3 V; also holds the LED eFuse off.\nGPIO46: weak PD, 0 = ROM download allowed. The 100k PD on PRE_EN1\n(T1 base to GND, precharge off) is drawn on sheet 9, not here.\nActuators sit on GPIO21, 35-48: no power-up glitch (chip DS v2.2 Table 2-2).\nCHG_RLY_EN is not on GPIO39: MTCK has a 45k pull-up after reset.\nADC inputs on ADC1 only (ADC2 is unusable with Wi-Fi on).\nGPIO35-37 are free because the N8 has no PSRAM.\nOther pulls and buffers live on the sheet of the circuit they serve."
+		(exclude_from_sim no)
+		(at 25.4 128.27 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "efbb184d-f0a0-578d-a257-1ab0c6010e67")
 	)
 	(junction
 		(at 177.8 53.34)

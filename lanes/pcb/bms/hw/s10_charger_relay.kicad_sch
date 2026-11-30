@@ -1852,17 +1852,6 @@
 		)
 		(uuid "1dc708f7-9b46-5f09-878a-ad5cf7b8f1ae")
 	)
-	(text "AC_SENSE_ADC = GPIO2, ADC1_CH1, 0-1100 mV range.\nRatio 15 / 215 = 0.0698: 12 V -> 0.84 V,\n14.2 V (charger CV) -> 0.99 V, 15 V -> 1.05 V. tau 1.4 ms.\n2 x 100k 0805 in series (150 V each): a 150 V transient\npushes <= 0.75 mA into the pin clamp. ESP32 unpowered,\nJ6-3 live: ~35 uA, harmless. Relay closed: this reads the\nbattery, so detect AC loss from the shunt current, open\nthe relay, read again. (!) Bench: decay with AC off, ESD."
-		(exclude_from_sim no)
-		(at 181.61 142.23 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "1f768eb3-e79a-53ca-b697-a92a37355c1b")
-	)
 	(text "open"
 		(exclude_from_sim no)
 		(at 119.38 113.03 0)
@@ -2064,6 +2053,17 @@
 		)
 		(uuid "8f479cbd-319d-5f69-957a-11f62a58465a")
 	)
+	(text "SNS_RLY (GPIO2, internal pull-up): LOW = X high, HIGH = X low.\nZener 2.8 mA at 150 V (ms only). On state X <= 1.0 V worst,\ncan be above the BSS138 V_th min (!): do not use it as a\ncontinuous 'on' readback."
+		(exclude_from_sim no)
+		(at 189.23 60.26 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "90a44e3a-ecf3-53c2-ab6b-f4be36afe9ce")
+	)
 	(text "on"
 		(exclude_from_sim no)
 		(at 78.74 115.57 0)
@@ -2109,6 +2109,17 @@
 			(justify left)
 		)
 		(uuid "ca5d4a20-e365-55ab-987c-9de34af1c9a0")
+	)
+	(text "AC_SENSE_ADC = GPIO9, ADC1_CH8, 0-1100 mV range.\nRatio 15 / 215 = 0.0698: 12 V -> 0.84 V,\n14.2 V (charger CV) -> 0.99 V, 15 V -> 1.05 V. tau 1.4 ms.\n2 x 100k 0805 in series (150 V each): a 150 V transient\npushes <= 0.75 mA into the pin clamp. ESP32 unpowered,\nJ6-3 live: ~35 uA, harmless. Relay closed: this reads the\nbattery, so detect AC loss from the shunt current, open\nthe relay, read again. (!) Bench: decay with AC off, ESD."
+		(exclude_from_sim no)
+		(at 181.61 142.23 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "d44cf125-eb41-50a2-8ebe-70149d05fb5f")
 	)
 	(text "CHARGER RELAY COIL, LOW SIDE: ESP32 AND BQ76952 DCHG (HARDWARE AND)"
 		(exclude_from_sim no)
@@ -2176,17 +2187,6 @@
 			(justify left)
 		)
 		(uuid "fbc94c74-fe6d-5a3b-8490-450754431a59")
-	)
-	(text "SNS_RLY (GPIO9, internal pull-up): LOW = X high, HIGH = X low.\nZener 2.8 mA at 150 V (ms only). On state X <= 1.0 V worst,\ncan be above the BSS138 V_th min (!): do not use it as a\ncontinuous 'on' readback."
-		(exclude_from_sim no)
-		(at 189.23 60.26 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "fe4c8a2d-a27c-564a-8259-5b5ef19d3287")
 	)
 	(junction
 		(at 227.33 118.11)

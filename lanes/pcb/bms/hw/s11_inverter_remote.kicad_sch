@@ -1734,17 +1734,6 @@
 		)
 		(uuid "ad54ecf0-45cd-5a32-a34e-6c9c6e202eb4")
 	)
-	(text "CN301 (J7): pins shorted = inverter remote OFF,\nopen = ON (MEAN WELL NTS-400P). Isolated dry\ncontact, no holding current in either state.\nINV_STATE (GPIO39): LOW = set, HIGH = reset.\n10k: 0.33 mA wets the pole-B contact."
-		(exclude_from_sim no)
-		(at 175.26 92.82 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "aeb85a5e-0b64-5a13-b0a8-089ecc4bd678")
-	)
 	(text "INV_STATE"
 		(exclude_from_sim no)
 		(at 177.8 109.22 0)
@@ -1822,6 +1811,17 @@
 			(justify left)
 		)
 		(uuid "f1a208d4-ea2d-591e-915d-334442639335")
+	)
+	(text "CN301 (J7): pins shorted = inverter remote OFF,\nopen = ON (MEAN WELL NTS-400P). Isolated dry\ncontact, no holding current in either state.\nINV_STATE (GPIO13): LOW = set, HIGH = reset.\n10k: 0.33 mA wets the pole-B contact."
+		(exclude_from_sim no)
+		(at 175.26 92.82 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "faf1798a-56e9-5084-9874-89f8b2c39695")
 	)
 	(junction
 		(at 88.9 63.5)

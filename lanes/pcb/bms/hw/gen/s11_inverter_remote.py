@@ -86,7 +86,7 @@ def draw(sh, s):
              "CN301 (J7): pins shorted = inverter remote OFF,\n"
              "open = ON (MEAN WELL NTS-400P). Isolated dry\n"
              "contact, no holding current in either state.\n"
-             "INV_STATE (GPIO39): LOW = set, HIGH = reset.\n"
+             "INV_STATE (GPIO13): LOW = set, HIGH = reset.\n"
              "10k: 0.33 mA wets the pole-B contact.")
 
         yt = yk + 40.64

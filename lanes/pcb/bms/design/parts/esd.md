@@ -38,7 +38,7 @@ Worst case 10 nA × 4.6 MΩ = 0.05 V drop → TS2 ≈ 4.95 V, above the 1.1 V wa
 ## 5. Trap: the button also goes to an ESP32 GPIO
 In SHUTDOWN the ESP32 is unpowered; a pin wired straight to the button node is clamped by its internal diode to the dead 3V3 rail. That holds TS2 low: **no wake, soft-SHUTDOWN stuck**.
 
-Fix: GPIO10 with an **external 100 kΩ pull-up to 3V3** (CRCW0603100KFKEA; internal pull-up disabled; review n3) → anode of **BAS116LT1G**, cathode → button node.
+Fix: GPIO12 with an **external 100 kΩ pull-up to 3V3** (CRCW0603100KFKEA; internal pull-up disabled; review n3) → anode of **BAS116LT1G**, cathode → button node.
 | State | Result |
 |---|---|
 | Button pressed | node 0 V; diode conducts ≈ 27 µA (was ≈ 60 µA on the internal pull-up); GPIO ≈ V_F ≈ 0.6 V at −10 °C ⚠️ (V_F ≤ 0.9 V at 1 mA; typical curve) < V_IL 0.825 V ✓ |

@@ -2032,6 +2032,17 @@
 		)
 		(uuid "7a617bdf-6f4b-5818-bf80-1b8c8a653c08")
 	)
+	(text "SNS_GV14 (GPIO4, internal pull-up): LOW = X2 high (> 1.5 V),\nHIGH = X2 low (< 0.75 V). Gate sense only: no current from B+\nin sleep (zener leakage <= 0.1 uA (!) at 14.6 V, hot).\n18 V zener: V_GS <= 19.5 V (20 V max). 47k: 1.3 mA at 80 V."
+		(exclude_from_sim no)
+		(at 193.04 64.07 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "7b90a603-ff4d-5cbe-92ef-af3bc3a6377e")
+	)
 	(text "off: firmware has not asked"
 		(exclude_from_sim no)
 		(at 127 121.92 0)
@@ -2097,17 +2108,6 @@
 			(justify left)
 		)
 		(uuid "b9532274-ed73-53a0-9e72-7c68126898f6")
-	)
-	(text "SNS_GV14 (GPIO8, internal pull-up): LOW = X2 high (> 1.5 V),\nHIGH = X2 low (< 0.75 V). Gate sense only: no current from B+\nin sleep (zener leakage <= 0.1 uA (!) at 14.6 V, hot).\n18 V zener: V_GS <= 19.5 V (20 V max). 47k: 1.3 mA at 80 V."
-		(exclude_from_sim no)
-		(at 193.04 64.07 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "bd995309-a272-5f2e-8ca5-f90a7defbfc1")
 	)
 	(text "ON"
 		(exclude_from_sim no)

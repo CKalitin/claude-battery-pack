@@ -263,7 +263,7 @@ def draw(sh, s):
     with s.block("SELF-TEST SENSE: X2 -> SNS_GV14"):
         sense_draw(sh, s, sh.sn, 203.2, 45.72)
         para(s, 198.12, 63.5,
-             "SNS_GV14 (GPIO8, internal pull-up): LOW = X2 high (> 1.5 V),\n"
+             "SNS_GV14 (GPIO4, internal pull-up): LOW = X2 high (> 1.5 V),\n"
              "HIGH = X2 low (< 0.75 V). Gate sense only: no current from B+\n"
              f"in sleep (zener leakage <= 0.1 uA {FLAG} at 14.6 V, hot).\n"
              "18 V zener: V_GS <= 19.5 V (20 V max). 47k: 1.3 mA at 80 V.")

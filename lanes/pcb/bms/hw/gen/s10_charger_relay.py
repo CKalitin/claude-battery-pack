@@ -77,7 +77,7 @@ def draw(sh, s):
     with s.block("SELF-TEST SENSE: X -> SNS_RLY"):
         sense_draw(sh, s, sh.sn, 203.2, 45.72)
         para(s, 198.12, 63.5,
-             "SNS_RLY (GPIO9, internal pull-up): LOW = X high, HIGH = X low.\n"
+             "SNS_RLY (GPIO2, internal pull-up): LOW = X high, HIGH = X low.\n"
              "Zener 2.8 mA at 150 V (ms only). On state X <= 1.0 V worst,\n"
              f"can be above the BSS138 V_th min {FLAG}: do not use it as a\n"
              "continuous 'on' readback.")
@@ -107,7 +107,7 @@ def draw(sh, s):
         down(sh, s, sh.c_a, n2)
         s.hlabel("AC_SENSE_ADC", *end, angle=0, shape="output")
         para(s, 38.1, y + 17.78,
-             "AC_SENSE_ADC = GPIO2, ADC1_CH1, 0-1100 mV range.\n"
+             "AC_SENSE_ADC = GPIO9, ADC1_CH8, 0-1100 mV range.\n"
              "Ratio 15 / 215 = 0.0698: 12 V -> 0.84 V,\n"
              "14.2 V (charger CV) -> 0.99 V, 15 V -> 1.05 V. tau 1.4 ms.\n"
              "2 x 100k 0805 in series (150 V each): a 150 V transient\n"
