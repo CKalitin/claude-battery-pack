@@ -79,7 +79,7 @@ def place():
         c = np.array([x, -26.4, t.Z_D2 + 6.0]); T = np.array([1.0, 0, 0]); up, sd = frame(T); mem2, mem = [], []
         for n in PT:
             i = int(np.abs(PT[n][:, 0] - x).argmin()); q = PT[n][i]
-            if abs(q[0] - x) < 1 and -33 < q[1] < -22 and t.Z_D2 < q[2] < t.Z_D2 + 16 and n in ("w_p1b", "w_p3", "w_h2_gnd"):
+            if abs(q[0] - x) < 1 and -33 < q[1] < -22 and t.Z_D2 < q[2] < t.Z_D2 + 16 and n in ("w_p1b", "w_p3", "w_h2_gnd", "w_p4"):
                 mem.append(n); mem2 += [((e - c) @ sd, (e - c) @ up, R[n]) for e in PT[n][i - 2:i + 3]]
         for y in (-23.55, -29.45):                                    # strands through the Ø3.2 holes (tie 1.0 thick, hole centre 0.7 outside)
             for z in (zb, t.Z_D2):

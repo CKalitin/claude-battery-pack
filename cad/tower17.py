@@ -775,8 +775,8 @@ INV_YC = (INV_Y0 + INV_Y1) / 2
 INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1) / 2 + 87.3) for y in (INV_YC - 44.3, INV_YC + 44.3)]
 RELAY = (-156.0, -126.2, 53.2, 79.0)
 RELAY_SCREW_XY = (-141.0, 66.0)
-BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (95.0, -25.0)]
-D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (104.6, -18.4), (115.0, 74.0)]
+BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (86.0, -25.0)]
+D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (95.9, -24.6), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
@@ -803,7 +803,7 @@ def tie_holes():
     return [(x, y) for x in TIE_X for y in (-23.0, -29.9)]
 
 def deck2_outline():
-    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (98.0, -21.5), (98.0, -24.5), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
+    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -28.6), (100.4, -28.6), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
             (-126.0, 44.0), (-FX, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():

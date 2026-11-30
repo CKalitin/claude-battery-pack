@@ -92,6 +92,7 @@ def bay_copper():
 def bay_plate():
     pl = box(-150.0, 152.0, -t.FY, -20.0, Z_PL, Z_P0) + box(136.0, 152.0, -20.0, 7.0, Z_PL, Z_P0)
     pl -= box(-151.0, -111.0, -73.0, -46.0, Z_PL - 1, Z_P0 + 1)                      # pack- riser / flange / node A head
+    pl -= box(t.D2_POST_XY[2][0] - 5.3, t.D2_POST_XY[2][0] + 5.3, t.D2_POST_XY[2][1], -19.0, Z_PL - 1, Z_P0 + 1)
     pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.3)                               # passage for the deck-2 post
     holes = [(T1, 4.3), (T2, 4.3)]
     pl -= dhole(*SBN, Z_PL - 1, Z_P0 + 1) + dhole(*SBP, Z_PL - 1, Z_P0 + 1)

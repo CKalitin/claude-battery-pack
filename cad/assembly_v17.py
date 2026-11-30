@@ -87,7 +87,7 @@ STEPS = [
     ("2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) "
         "lowered; 7 screws into the module standoffs",
         ("deck1", "charger_npb360", "term_chg", "screws_chg", "relay_", "screws_relay", "bay_standoffs", "screws_bay_bot", "posts_d2", "screws_d2_bot",
-         "screws_deck1", "plug_relay_30", "w_p1a"), UP, 360.0, "flex tail already standing outside the rear edge (taped to the rear end plate): nothing to thread; loose lead ends parked to the sides"),
+         "screws_deck1", "plug_relay_30", "w_p1a"), UP, 360.0, "flex tail standing outside the rear edge (taped to the rear end plate): nothing to thread; loose lead ends parked to the sides"),
     ("2b C13 into the charger (slides in along -x after the deck-1 screws)", ("plug_c13",), UP, 360.0, ""),
     ("3 LED board, 4 x 3 mm spacers + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "antenna", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
@@ -100,11 +100,11 @@ STEPS = [
     ("5b 2151 MRBF fuses (30 A, 50 A) onto their studs", ("bs2151_fuse",), UP, 150.0, ""),
     ("6 node-A nut + GND ring", ("ring_neg_gnd", "w_ring_gnd", "nut_nodeA"), UP, 120.0, ""),
     ("7 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut", ("bs5191_", "nut_5191"), UP, 200.0, ""),
-    ("8 deck 2 (bench: inverter + BMS posts screwed from below; PP45, CN100, CN301, CN500 plugged in) lowered onto its 4 posts; 4 nylon M4 from above",
+    ("8 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board",
         ("deck2", "inverter_nts400p", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
-         "plug_cn301", "plug_cn500"), UP, 360.0, "loose lead ends parked to the sides"),
-    ("9 40 mm fan lowered to the rear wall; 4 M3 from inside into the tapped rear plate", ("fan_4020", "screws_fan"), UP, 120.0, ""),
-    ("10 BMS board lowered onto its 4 posts; 4 M3 from above", ("bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "screws_bms", "ring_chassis_bms", "w_ring_chassis_bms"), UP, 120.0, ""),
+         "plug_cn301", "plug_cn500", "bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "screws_bms", "ring_chassis_bms", "w_ring_chassis_bms",
+         "plug_j7", "w_h3_cn301", "tie_w_h3_cn301"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
+    ("9 40 mm fan pushed against the rear wall; 4 M3 from inside into the tapped rear plate", ("fan_4020", "screws_fan"), UP, 120.0, ""),
     ("11 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
     ("12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
@@ -119,7 +119,7 @@ STEPS = [
         "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "unplug J8 first if the lid has to leave the bench"),
 ]
 # screw groups / nuts that need a vertical tool at their step: name -> tool diameter [mm] (None = head diameter + 1)
-TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "screws_bms": None, "screws_term": None}
+TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "screws_term": None}
 SOCKETS = {"nut_nodeA": 18.0, "nut_5191_m10": 23.5, "nut_2151_chg": 18.0, "nut_2151_inv": 18.0, "nut_nodeB": 18.0, "nut_strap_top": 18.0, "nut_foot": 15.0,
            "nut_2151_m10": 23.5}
 HORIZ = {"screws_fan": (Vector(1, 0, 0), 6.0, 50.0), "pe_nut": (Vector(-1, 0, 0), 10.0, 60.0), "imd_nut": (Vector(1, 0, 0), 10.0, 60.0)}

@@ -96,3 +96,4 @@
 - **2026-11-30 (Chris):** "Widening the deck seems ok." → exception to the ±79 footprint rule for deck 1, as a side-load stop. Assembly would limit it to ±81.9. **Not used:** FE showed no need; deck 1 stays ±79.
 - **2026-11-30 (Chris):** every lesson on working faster goes to ops for future mech agents (`docs/mech-process.md`); request ledger `docs/requests.md`.
 - **2026-11-30 (Chris):** "Iterate on the flex PCB and my experience plugging in connectors. All runs should be minimal stress on corners and easy to plug in. My instinct is that routing the flex PCB through the G10 board will be difficult."
+- **2026-11-30 (Chris):** "Do another pass for flex PCB harness like issues, with the goal of having a more elegant design and simplifying assembly."
