@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: quotes for 5 assembled BMS rev A (Chris OK 2026-11-30, black mask); first checking U601 without a local cap (OK only if sure)
+Current task: C603 at U601 (B23) and pad gaps for black mask (B24) done; fab files and delta review running; PCBWay estimate in hand
 Blockers: none
-Next step: settle U601, set black mask in fab-notes, PCBWay / NextPCB quotes (no purchase without a second OK)
+Next step: delta review, then report the estimate and ask Chris about the PCBWay account + upload needed for a firm quote
 Last result: 79f7ff4 reviewed: DRC 0 errors, 0 open, parity 0, in-pad vias 0, decoupling at the pins, fab/ matches the board; J202 = Chris's pinout
 
 ## Notes

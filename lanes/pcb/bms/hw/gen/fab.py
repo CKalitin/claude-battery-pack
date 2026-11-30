@@ -78,7 +78,7 @@ def main():
         mpn = fp.GetFieldText("MPN") if fp.HasField("MPN") else ""
         mfr = fp.GetFieldText("Manufacturer") if fp.HasField("Manufacturer") else ""
         desc = fp.GetFieldText("Description") if fp.HasField("Description") else ""
-        thru = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in fp.Pads())
+        thru = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in fp.Pads()) and not any(p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD for p in fp.Pads())  # J601 (shell) and U501 (EPAD vias) reflow as SMD
         pkg = fp.GetFPID().GetLibItemName().wx_str() if hasattr(fp.GetFPID().GetLibItemName(), "wx_str") else str(fp.GetFPID().GetLibItemName())
         key = (mpn, mfr, pkg, "THT" if thru else "SMD")      # one BOM line per MPN + package
         groups[key].append(ref)

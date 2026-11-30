@@ -4,12 +4,12 @@
   "s03_power.kicad_sch": "5ce11b4c524cedc97146a0e3f10a2fdca706ddd8f13812535e62c08df987ffc1",
   "s04_cell_monitor.kicad_sch": "070d0a8c09ef40c24bab3db57d2e2d6d59a19e1e8191140fdaa50f48afcfaa5b",
   "s05_mcu.kicad_sch": "b8c1c5a0e4191249cb947b3ae828418c6a47021e19b8ab8c27ffe27f9005ce98",
-  "s06_usb.kicad_sch": "5df2863255ee7a8323b930175dea19f2d026cce79635745fb43f9ad8fab8609a",
-  "s07_shunt.kicad_sch": "ee84d5b418d17bed8ecbe0e0726bac6e55d87f2e775e336107d6b74d27e6dd36",
-  "s08_contactor.kicad_sch": "32d8a612a735509be449cefa29242d36fcadfe26f36f94e423c18b4855c45e62",
-  "s09_precharge.kicad_sch": "dc3b5076d8ba684940a460c00b79cd9d1a0f77365fb24745674fb9e88a3c040d",
-  "s10_charger_relay.kicad_sch": "a6cf1e1770857c9e2dff0d585416cdadf54ea8fd973b6671fd0694b94ca49ddc",
-  "s11_inverter_remote.kicad_sch": "817973b85a132038f694e6cfe5042c427cada8c403f90c53e99725539e09f260",
-  "s12_led_output.kicad_sch": "60fffa2744ef573d9b7639d457694ab5129cc2f9a18ee4044492a916fb6cf5de",
-  "s13_analog_sense.kicad_sch": "16086e563855c479febc17faabed0d4b8606c7b24c4df54417b0c2e1a0a2a043"
+  "s06_usb.kicad_sch": "3ac581d9d5f6378a4a2f9be2823e5ebf12a013cd94b9bd9d91d9e96e79919878",
+  "s07_shunt.kicad_sch": "2a7a6983eaf3dd2b1b45041c1a7c81476a6692e28908998734a99737d1961f23",
+  "s08_contactor.kicad_sch": "0eea6b4f883f2f49932c29cf5b2103b87b3667607277188469d7b7e1d4efa6e5",
+  "s09_precharge.kicad_sch": "1ec3961798bdc5e15b0018236f127a0b65ceb350c203f2da8d0412c2ba23f45b",
+  "s10_charger_relay.kicad_sch": "eefee5f37b3c7c46a92c5676449d4f9dd7fdaf222937b0a840e01995aba8a680",
+  "s11_inverter_remote.kicad_sch": "56e65e9bd94154bba634bec3055e1c8f1a23a8fd22e786942752a01236807a3c",
+  "s12_led_output.kicad_sch": "000c9021bc5f891619c1e4253211a27498756bb6af10e091d13b19666310f325",
+  "s13_analog_sense.kicad_sch": "10be5f6b2a9f5d4d617ac8de16e0730cc9168eb32d2e747ff7484697dfe24c27"
 }

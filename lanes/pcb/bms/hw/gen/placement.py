@@ -146,6 +146,7 @@ NEAR = {
     "C801": ("U802", "5", 2.2, 0.0, 0),
     "C312": ("U302", "7", 1.66, -0.61, 270),
     "C309": ("U302", "5", 1.16, 1.15, 270),
+    "C603": ("U601", "5", 3.2, 0.8, 0),
 }
 
 # placer priority: parts whose refs match these prefixes go first (decoupling at pins)

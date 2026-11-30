@@ -24,9 +24,10 @@ def spec(sh):
     sh.r_dp = sh.R("22")
     sh.c_dn = sh.C("10p", "50V", "C0G", "0402", mpn="GRM1555C1H100JA01D", mfr="Murata", dnp=True)
     sh.c_dp = sh.C("10p", "50V", "C0G", "0402", mpn="GRM1555C1H100JA01D", mfr="Murata", dnp=True)
+    sh.c_esd = sh.C("100n", "50V", "X7R", "0402")      # local charge sink at U601 VBUS (B23)
     sh.flag_vbus = sh.part("#FLG", "power:PWR_FLAG", "PWR_FLAG", "", "", "", datasheet="~")
 
-    sh.conn("VBUS", (j, "A4"), (j, "A9"), (j, "B4"), (j, "B9"), (u, 5))
+    sh.conn("VBUS", (j, "A4"), (j, "A9"), (j, "B4"), (j, "B9"), (u, 5), (sh.c_esd, 1))
     sh.conn("CC1", (j, "A5"), (sh.r_cc1, 1))
     sh.conn("CC2", (j, "B5"), (sh.r_cc2, 1))
     # connector side -> through the ESD array -> series R -> module
@@ -37,7 +38,7 @@ def spec(sh):
     sh.conn("USB_D_N", (sh.r_dn, 2))
     sh.conn("USB_D_P", (sh.r_dp, 2))
     sh.conn("GND", (j, "A1"), (j, "A12"), (j, "B1"), (j, "B12"), (j, "SH"), (u, 2),
-            (sh.r_cc1, 2), (sh.r_cc2, 2), (sh.c_dn, 2), (sh.c_dp, 2))
+            (sh.r_cc1, 2), (sh.r_cc2, 2), (sh.c_dn, 2), (sh.c_dp, 2), (sh.c_esd, 2))
     sh.nc_pins(j, "A8", "B8")
 
 
@@ -80,7 +81,13 @@ def draw(sh, s):
             s.wire(c, top)
             down(sh, s, r, top)
         # ---- ESD array supply and ground -------------------------------------
-        rail(s, s.pin(u, 5), "VBUS", G)
+        v5 = s.pin(u, 5)
+        n5 = at(v5, 0, -15.24)
+        s.wire(v5, n5)
+        rail(s, n5, "VBUS", G)
+        c5 = at(n5, 12.7, 0)
+        s.wire(n5, c5)
+        down(sh, s, sh.c_esd, c5)
         gnd(s, s.pin(u, 2), G)
         # ---- series R and DNP capacitors, rows spread apart --------------------
         o6, o4 = s.pin(u, 6), s.pin(u, 4)

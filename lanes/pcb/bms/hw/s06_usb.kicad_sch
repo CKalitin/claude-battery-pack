@@ -1911,6 +1911,12 @@
 		(uuid "16d79e0e-7f61-5e75-984d-a857cff08827")
 	)
 	(junction
+		(at 152.4 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1839b304-569a-5ab1-9f9c-6da2fd84f512")
+	)
+	(junction
 		(at 109.22 53.34)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2024,16 +2030,6 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 88.9) (xy 152.4 86.36)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "44685ff8-9b8a-51d3-819b-b1d0b8592cde")
-	)
-	(wire
-		(pts
 			(xy 101.6 53.34) (xy 109.22 53.34)
 		)
 		(stroke
@@ -2051,6 +2047,16 @@
 			(type solid)
 		)
 		(uuid "562b950b-903f-503e-a0e9-74ca81f69c9b")
+	)
+	(wire
+		(pts
+			(xy 152.4 88.9) (xy 152.4 73.66)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "57420db9-92c8-5ea8-8bb9-9d2bfe5f8e9a")
 	)
 	(wire
 		(pts
@@ -2131,6 +2137,16 @@
 			(type solid)
 		)
 		(uuid "9b4d66ca-0a13-5fbb-90a8-88a4bb2a2180")
+	)
+	(wire
+		(pts
+			(xy 152.4 73.66) (xy 165.1 73.66)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "a237d57b-9901-5806-9bc4-6976a7f3b8b9")
 	)
 	(wire
 		(pts
@@ -2241,6 +2257,16 @@
 			(type solid)
 		)
 		(uuid "e031a525-8e72-5653-ae8a-074bbec5e67b")
+	)
+	(wire
+		(pts
+			(xy 152.4 73.66) (xy 152.4 71.12)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "e48e755d-d68c-56f0-b2df-04598602426c")
 	)
 	(wire
 		(pts
@@ -2430,6 +2456,80 @@
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/f358f44b-a773-558f-87b2-6344b2ee7739"
 					(reference "R604")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 152.4 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1844604f-cf17-5aba-853c-a0049975bb08")
+		(property "Reference" "#PWR091"
+			(at 152.4 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 152.4 67.564 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "83ee5bcc-1c98-5860-a426-ed9b507ebb2e")
+		)
+		(instances
+			(project "bms"
+				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/f358f44b-a773-558f-87b2-6344b2ee7739"
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -3032,7 +3132,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "65d5e838-ff30-5074-9086-be61b4b18fb0")
-		(property "Reference" "#PWR092"
+		(property "Reference" "#PWR093"
 			(at 152.4 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -3075,6 +3175,80 @@
 		)
 		(property "Description" ""
 			(at 152.4 104.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ccd41baf-bab5-5ad4-9453-102cc016a702")
+		)
+		(instances
+			(project "bms"
+				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/f358f44b-a773-558f-87b2-6344b2ee7739"
+					(reference "#PWR093")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 165.1 81.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6712c5e7-8b31-58af-ab43-371f4ca2670e")
+		(property "Reference" "#PWR092"
+			(at 165.1 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.1 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 81.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 165.1 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3274,80 +3448,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VBUS")
-		(at 152.4 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b4bbd1f4-96a1-59dd-ab45-a9279acad935")
-		(property "Reference" "#PWR091"
-			(at 152.4 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBUS"
-			(at 152.4 82.804 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 86.36 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "83ee5bcc-1c98-5860-a426-ed9b507ebb2e")
-		)
-		(instances
-			(project "bms"
-				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/f358f44b-a773-558f-87b2-6344b2ee7739"
-					(reference "#PWR091")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 196.85 88.9 90)
 		(unit 1)
@@ -3459,7 +3559,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c1871bc5-6484-5cd4-b49a-6371b8f2ecaf")
-		(property "Reference" "#PWR093"
+		(property "Reference" "#PWR094"
 			(at 185.42 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3511,12 +3611,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ccd41baf-bab5-5ad4-9453-102cc016a702")
+			(uuid "39ecfa92-e87d-50a2-a29e-dff7182596b2")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/f358f44b-a773-558f-87b2-6344b2ee7739"
-					(reference "#PWR093")
+					(reference "#PWR094")
 					(unit 1)
 				)
 			)
@@ -3647,7 +3747,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d8cef5f8-6c75-563f-932b-34f6cf3af5b3")
-		(property "Reference" "#PWR094"
+		(property "Reference" "#PWR095"
 			(at 185.42 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3699,12 +3799,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "39ecfa92-e87d-50a2-a29e-dff7182596b2")
+			(uuid "153942fc-95f2-50d2-b95b-1ffc278e91b5")
 		)
 		(instances
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/f358f44b-a773-558f-87b2-6344b2ee7739"
-					(reference "#PWR094")
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -3779,6 +3879,120 @@
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/f358f44b-a773-558f-87b2-6344b2ee7739"
 					(reference "#PWR088")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 165.1 77.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "df7f4902-ccea-5f25-adda-25fd3d41b452")
+		(property "Reference" "C603"
+			(at 168.912 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n 50V"
+			(at 168.912 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 165.1 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 165.1 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 165.1 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CC0402KRX7R9BB104"
+			(at 165.1 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 165.1 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X7R"
+			(at 165.1 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2927c817-5fd1-58d7-999f-fe99c22a1f8e")
+		)
+		(pin "2"
+			(uuid "e41e19b3-c269-511a-83ec-3fd52dc6a698")
+		)
+		(instances
+			(project "bms"
+				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/f358f44b-a773-558f-87b2-6344b2ee7739"
+					(reference "C603")
 					(unit 1)
 				)
 			)
