@@ -50,15 +50,20 @@ def line(p, q, l=pcbnew.Edge_Cuts, w=.05):
 te = abs(G0) - 5.0 - .4; zm = node(19, 0)[1]; Z0, Z1 = 36.0, 40 + 33 * PT + 6.6 - .118 * 25.4 / 2 - 1.0; n0 = 40 + 5.4
 half = [(5.4, Z0), (te, Z0), (te, n0), (80, n0), (80, zm - 5.4), (te, zm - 5.4), (te, zm + 5.4), (80, zm + 5.4), (80, Z1)]
 poly = [(5.4, n0)] + half + [(-y, z) for y, z in half[::-1]] + [(-5.4, n0)]
-for p, q in zip(poly, poly[1:] + poly[:1]): line(p, q)
+from shapely.geometry import Polygon as _Pg, Point as _Pt
+_out = _Pg(poly); CUT = [n for n in AIR if not _out.buffer(-3.0).contains(_Pt(*node(*n)))]; AIR = [n for n in AIR if n not in CUT]
+for n in CUT: _out = _out.difference(_Pt(*node(*n)).buffer(3.0, quad_segs=24))
+_ext = list(_out.exterior.coords)[:-1]; assert _out.geom_type == "Polygon" and not _out.interiors, (_out.geom_type, len(_out.interiors))
+for p, q in zip(_ext, _ext[1:] + _ext[:1]): line(p, q)
+SMALL = {n for n in AIR if _out.exterior.distance(_Pt(*node(*n))) - 3.0 < 1.0}; print("holes merged into the outline", CUT, "holes 4.6 mm", sorted(SMALL)); poly = _ext
 def npth(y, z, d, ref):
     f = pcbnew.FOOTPRINT(b); f.SetReference(ref); f.SetPosition(P(y, z)); p = pcbnew.PAD(f); p.SetAttribute(pcbnew.PAD_ATTRIB_NPTH); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(d, d)); p.SetDrillSize(V(d, d)); p.SetLayerSet(pcbnew.PAD.UnplatedHoleMask()); p.SetPosition(P(y, z)); f.Add(p)
     f.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_BOARD_ONLY); f.Reference().SetVisible(False); f.Value().SetVisible(False); b.Add(f)
-for i, n in enumerate(AIR): npth(*node(*n), 6.0, "A%d" % i)
+for i, n in enumerate(AIR): npth(*node(*n), 4.6 if n in SMALL else 6.0, "A%d" % i)
 for i, (y, z) in enumerate(STAND): npth(y, z, 3.4, "H%d" % (i + 1))
 # ---------- parts
 def led(ref, y, z, nin, nout, rs=1):
-    f = pcbnew.FOOTPRINT(b); f.SetReference(ref); f.SetValue("IN-PI20TAT5R5G5B"); f.SetPosition(P(y, z)); f.SetAttributes(pcbnew.FP_SMD)
+    f = pcbnew.FOOTPRINT(b); f.SetReference(ref); f.SetValue("IN-PI20TAT5R5G5B"); f.SetFPID(pcbnew.LIB_ID("led", "IN-PI20TAT")); f.SetPosition(P(y, z)); f.SetAttributes(pcbnew.FP_SMD)
     for num, dx, dz, n in (("1", .65, -.6, V5), ("2", .65, .6, nout), ("3", -.65, .6, G), ("4", -.65, -.6, nin)):
         p = pcbnew.PAD(f); p.SetNumber(num); p.SetAttribute(pcbnew.PAD_ATTRIB_SMD); p.SetShape(pcbnew.PAD_SHAPE_RECT); p.SetSize(V(.8, .7)); p.SetLayerSet(pcbnew.PAD.SMDMask()); p.SetPosition(P(y + dx, z + dz)); p.SetNet(n); f.Add(p)
     for l, h, w in ((pcbnew.F_CrtYd, 1.25, .05), (pcbnew.F_Fab, 1.0, .1)):
@@ -76,6 +81,9 @@ CAPFLIP = {(20, 0), (20, 20), (18, 20), (31, 1)}             # cap on the far si
 for i, n in enumerate(CHAIN):
     y, z = node(*n); last = i == 308; s = 1 if ((33 - n[0]) // 2) % 2 == 0 else -1   # right-to-left row pairs: pixel turned 180 deg
     led("LED%d" % (i + 1), y, z, D[i], net("DOUT_END") if last else D[i + 1], s)
+    if n == (32, 0):                                               # C1 away from the header pins
+        lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y - .5, z - 3.2, 90, {"1": V5, "2": G})
+        trk(G, .3, [(y - .65, z + .6), (y - .65, z + 1.6)]); via(G, (y - .65, z + 1.6)); trk(G, .3, [(y - .5, z - 2.425), (y - .5 + 1.0, z - 2.425)] if False else [(y - .5, z - 3.975), (y - .5 + .9, z - 4.6)]); via(G, (y + .4, z - 4.6)); continue
     if n == (18, 0):                                               # no room above (notch) or below (edge): cap on the board side of the pixel
         lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y + 2.25, z, 270, {"1": V5, "2": G})
         trk(V5, .3, [(y - .65, z + .6), (y - .65, z + 1.4), (y + 2.25, z + 1.4), (y + 2.25, z + .775)]); trk(G, .3, [(y + 2.25, z - .775), (y + 2.25, z - 1.9)]); via(G, (y + 2.25, z - 1.9)); trk(G, .3, [(y + .65, z - .6), (y + .65, z - 1.6)]); via(G, (y + .65, z - 1.6)); continue
@@ -86,14 +94,16 @@ for i, n in enumerate(CHAIN):
     if fl: trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65, cz)])
     else: trk(V5, .4, [(y + s * .65, z - s * .6), (y + s * .775, cz)]); via(G, (y - s * .65, z + s * 1.6)); trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65, z + s * 1.6)])
 hdr = lib("Connector_Molex", "Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal", "J1", "0039300040", HY, HZ, 0, {"1": V5, "2": net("DATA_IN"), "3": G, "4": G}, back=True)
+for p in hdr.Pads():
+    if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH: p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(2.5, 2.5))
 pk = {}
 for p in hdr.Pads():
     q = p.GetPosition(); pk.setdefault(p.GetNumber() or "peg", (q.x / 1e6 - 130, 350.9 - q.y / 1e6))
 off = (HY - (pk["1"][0] + pk["2"][0]) / 2, HZ - pk["1"][1]); hdr.Move(V(off[0], -off[1])); print("header", {p.GetNumber() or "peg": (round(p.GetPosition().x / 1e6 - 130, 2), round(350.9 - p.GetPosition().y / 1e6, 2)) for p in hdr.Pads()})
 # ---------- input resistor, bulk caps (in the cells beside the board edge that have no air hole)
 lib("Resistor_SMD", "R_0603_1608Metric", "R1", "220", -75.6, 293.6, 180, {"1": net("DATA_IN"), "2": D[0]})
-for r, z in (("C310", node(31, 0)[1]), ("C311", node(33, 0)[1])): lib("Capacitor_SMD", "C_1206_3216Metric", r, "22u", node(0, 0)[0] + .1, z, 90, {"1": V5, "2": G}); 
-for r, z in (("C310", node(31, 0)[1]), ("C311", node(33, 0)[1])):
+for r, z in (("C310", node(31, 0)[1] - 1.6), ("C311", node(33, 0)[1])): lib("Capacitor_SMD", "C_1206_3216Metric", r, "22u", node(0, 0)[0] + .1, z, 90, {"1": V5, "2": G}); 
+for r, z in (("C310", node(31, 0)[1] - 1.6), ("C311", node(33, 0)[1])):
     for p in b.FindFootprintByReference(r).Pads():
         if p.GetNetname() == "GND":
             q = p.GetPosition(); y, zz = q.x / 1e6 - 130, 350.9 - q.y / 1e6
@@ -117,6 +127,7 @@ from shapely import prepared
 import shapely
 _y, _z = np.meshgrid(OY + np.arange(NX) * GR, OZ + np.arange(NZ) * GR, indexing="ij")
 occ[~shapely.contains_xy(Polygon(poly).buffer(-.55), _y, _z)] = -1
+for _hy, _hz in STAND: occ[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.15 ** 2] = -1
 for f in b.GetFootprints():
     for p in f.Pads():
         q = p.GetPosition(); y, z = q.x / 1e6 - 130, 350.9 - q.y / 1e6; bb = p.GetBoundingBox(); hy, hz = bb.GetWidth() / 2e6, bb.GetHeight() / 2e6
@@ -170,7 +181,9 @@ for it in range(5):                                                 # nets that 
     hard = fails + [h for h in hard if h not in fails]
 res, fails, occ[:] = best_run
 for nn, keep in res.items(): trk(net(nn), W, keep)
-occB = np.zeros((NX, NZ), dtype=np.int32); occB[~shapely.contains_xy(Polygon(poly).buffer(-.55), _y, _z)] = -1; occF, occ = occ, occB
+occB = np.zeros((NX, NZ), dtype=np.int32); occB[~shapely.contains_xy(Polygon(poly).buffer(-.55), _y, _z)] = -1
+for _hy, _hz in STAND: occB[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.15 ** 2] = -1
+occF, occ = occ, occB
 for f in b.GetFootprints():
     for p in f.Pads():
         if p.IsOnLayer(B) or p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
@@ -212,12 +225,30 @@ for nn in fails:
 occ = occF
 print("two-layer fallback for", len(fails), "still open", left)
 print("data total mm", round(sum(math.dist(p, q) for k in res.values() for p, q in zip(k, k[1:]))))
+for i, (y, z) in enumerate(((-20.0, 292.89), (54.47 + 3.9, 292.89), (-7.0, 43.0))): pass
+def fid(ref, y, z):
+    f = pcbnew.FOOTPRINT(b); f.SetReference(ref); f.SetValue("FID"); f.SetPosition(P(y, z)); f.SetAttributes(pcbnew.FP_SMD | pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); p = pcbnew.PAD(f); p.SetAttribute(pcbnew.PAD_ATTRIB_SMD); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(1, 1)); ls = pcbnew.LSET(); ls.AddLayer(F); ls.AddLayer(pcbnew.F_Mask); p.SetLayerSet(ls); p.SetLocalSolderMaskMargin(MM(.5)); p.SetLocalClearance(MM(.8)); p.SetPosition(P(y, z)); f.Add(p); f.Reference().SetVisible(False); f.Value().SetVisible(False); b.Add(f)
+def clear_spot(y0, z0):
+    for r in range(0, 160):
+        for a in range(24 if r else 1):
+            y, z = y0 + r * .4 * math.cos(a * math.pi / 12), z0 + r * .4 * math.sin(a * math.pi / 12); i, k = ix(y, z); n = int(1.6 / GR)
+            if n <= i < NX - n and n <= k < NZ - n and not np.any(occ[i - n:i + n + 1, k - n:k + n + 1]): return y, z
+for i, (y, z) in enumerate(((-70, 270), (70, 270), (-70, 70))):
+    q = clear_spot(y, z); fid("FID%d" % (i + 1), *q); mark(q[0], q[1], 1.4, 1.4, -1, r=1.4); print("FID%d" % (i + 1), [round(v, 2) for v in q])
 # ---------- pours
 def zone(n, l, prio=0):
     z = pcbnew.ZONE(b); z.SetLayer(l); z.SetNet(n); z.SetLocalClearance(MM(.3)); z.SetMinThickness(MM(.25)); z.SetThermalReliefGap(MM(.25)); z.SetThermalReliefSpokeWidth(MM(.35)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); z.SetAssignedPriority(prio)
     o = z.Outline(); o.NewOutline()
-    for y, zz in Polygon(poly).buffer(-.5, join_style=2).exterior.coords[:-1]: o.Append(P(y, zz))
+    
+    _area = Polygon(poly).buffer(-.5, join_style=2)
+    for a0, a1, c0, c1 in ((te, 81, Z0 - 1, n0), (-81, -te, Z0 - 1, n0), (-5.4, 5.4, Z0 - 1, n0), (te, 81, zm - 5.4, zm + 5.4), (-81, -te, zm - 5.4, zm + 5.4)): _area = _area.difference(shapely.box(a0, c0, a1, c1).buffer(1.5))
+    if _area.geom_type != "Polygon": _area = max(_area.geoms, key=lambda g: g.area)
+    for y, zz in _area.exterior.coords[:-1]: o.Append(P(y, zz))
     b.Add(z); return z
+for _hy, _hz in STAND:
+    k = pcbnew.ZONE(b); k.SetIsRuleArea(True); k.SetDoNotAllowZoneFills(True); k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(True); k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False); ls = pcbnew.LSET(); ls.AddLayer(F); ls.AddLayer(B); k.SetLayerSet(ls); o = k.Outline(); o.NewOutline()
+    for t in range(48): o.Append(P(_hy + 5 * math.cos(t * math.pi / 24), _hz + 5 * math.sin(t * math.pi / 24)))
+    b.Add(k)
 zone(V5, F); zone(G, B)
 ds.m_MinResolvedSpokes = 1
 if __name__ == "__main__":

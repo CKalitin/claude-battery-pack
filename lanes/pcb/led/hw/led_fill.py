@@ -50,7 +50,7 @@ def scan(horizontal):
         for a, d in zip(iv, iv[1:]):
             if a[2] != d[2] and 0 < d[0] - a[1] < 30:
                 p, q = ((a[1], c), (d[0], c)) if horizontal else ((c, a[1]), (c, d[0])); cand.append((d[0] - a[1], p, q, a[2], d[2]))
-scan(False); scan(True); cand.sort(key=lambda t: t[0]); added = 0
+scan(False); scan(True); cand.sort(key=lambda t: t[0]); added = 0; dbl = 0
 for want, big, W in ((1, False, 1.2), (1, False, .6), (4, True, 1.2)):                           # first join every island, then up to 4 bridges between big neighbours
     for L, p, q, i, j in cand:
         key = (min(i, j), max(i, j))
@@ -60,12 +60,16 @@ for want, big, W in ((1, False, 1.2), (1, False, .6), (4, True, 1.2)):          
         geo = LineString([p, q]).buffer(W / 2)
         if not brd.contains(geo) or len(tree.query(geo, predicate="intersects")) or any(math.dist(v, w) < 1.0 for v in (p, q) for w in via_pts): continue
         for v in (p, q):
+            o = q if v is p else p; n = math.dist(v, o) or 1; ux, uy = (v[0] - o[0]) / n, (v[1] - o[1]) / n; isl_i = i if v is p else j
+            w2 = next((w for w in ((v[0] + ux * d + sx * uy * 0, v[1] + uy * d) if sx == 0 else (v[0] - uy * sx * d, v[1] + ux * sx * d) for d in (.95,) for sx in (0, 1, -1)) if good[isl_i].contains(Point(w)) and not len(tree.query(Point(w).buffer(VD / 2), predicate="intersects")) and brd.contains(Point(w).buffer(VD / 2)) and all(math.dist(w, z0) > .95 for z0 in via_pts)), None)
+            if w2:
+                x = pcbnew.PCB_VIA(b); x.SetPosition(pcbnew.VECTOR2I(int(w2[0] * 1e6), int(w2[1] * 1e6))); x.SetWidth(int(VD * 1e6)); x.SetDrill(300000); x.SetNet(V5); b.Add(x); via_pts.append(w2); k2 = pcbnew.PCB_TRACK(b); k2.SetStart(pcbnew.VECTOR2I(int(v[0] * 1e6), int(v[1] * 1e6))); k2.SetEnd(pcbnew.VECTOR2I(int(w2[0] * 1e6), int(w2[1] * 1e6))); k2.SetWidth(700000); k2.SetLayer(B); k2.SetNet(V5); b.Add(k2); dbl += 1
             x = pcbnew.PCB_VIA(b); x.SetPosition(pcbnew.VECTOR2I(int(v[0] * 1e6), int(v[1] * 1e6))); x.SetWidth(int(VD * 1e6)); x.SetDrill(300000); x.SetNet(V5); b.Add(x)
         t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(int(p[0] * 1e6), int(p[1] * 1e6))); t.SetEnd(pcbnew.VECTOR2I(int(q[0] * 1e6), int(q[1] * 1e6))); t.SetWidth(int(W * 1e6)); t.SetLayer(B); t.SetNet(V5); b.Add(t)
         par[root(i)] = root(j); via_pts += [p, q]; cnt[key] = cnt.get(key, 0) + 1; added += 1
 far = [i for i in range(len(isl)) if root(i) != root(max(range(len(isl)), key=lambda k: isl[k].area))]
 print("left at", [(round(isl[i].centroid.x - 130, 1), round(350.9 - isl[i].centroid.y, 1), round(isl[i].area, 1)) for i in far])
-print("islands", len(isl), "bridges", added, "separate groups left", len({root(i) for i in range(len(isl))}), "areas of the unjoined", sorted(round(isl[i].area, 1) for i in range(len(isl)) if root(i) != root(max(range(len(isl)), key=lambda k: isl[k].area)))[:8])
+print("islands", len(isl), "bridges", added, "doubled via ends", dbl, "separate groups left", len({root(i) for i in range(len(isl))}), "areas of the unjoined", sorted(round(isl[i].area, 1) for i in range(len(isl)) if root(i) != root(max(range(len(isl)), key=lambda k: isl[k].area)))[:8])
 fill()
 for z in b.Zones(): print(z.GetNetname(), z.GetLayerName(), "islands", z.GetFilledPolysList(z.GetLayer()).OutlineCount(), "area mm2", round(z.GetFilledArea() / 1e12))
 pcbnew.SaveBoard(f, b)

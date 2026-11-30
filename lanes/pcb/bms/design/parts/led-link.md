@@ -1,6 +1,6 @@
 # J5 LED link: TI TPS259530DSGR eFuse (5 V switch) + SN74LV1T34 data buffer
 
-**Load:** ≈ 287 WS2812-protocol RGB pixels, firmware cap 5 W typical / 10 W peak (**2 A**), ≈ 310 mm cable.
+**Load:** 309 IN-PI20TAT5R5G5B pixels (see ../../../led/design/parts/led.md), firmware cap 5 W typical / 10 W peak (**2 A**), ≈ 196 mm cable.
 
 ## 1. Requirements
 | # | Requirement | From |
@@ -59,8 +59,8 @@ Circuit: ESP32 `LED_DATA` (100 k to GND) → A; Y → **100 Ω** → J5 pin 2; T
 Firmware: set LED_EN, wait ≥ 10 ms, then send data; drive LED_DATA low before disabling.
 
 ## 6. J5 connector
-1×3 Micro-Fit (5V switched, DATA, GND), 20–22 AWG: 2 A ✓ ([connectors.md](connectors.md)).
+Mini-Fit Jr 2×2 0039300040 (1 5 V switched, 2 DATA, 3, 4 GND), 20–22 AWG: 2 A ✓ ([connectors.md](connectors.md)).
 
 ## 7. Open
-- ⚠️ LED-board capacitance (LED-board phase) → recheck C_dVdt.
+- ✓ LED-board capacitance: 309 × 100 nF + 2 × 22 µF ≈ 75 µF; inrush 0.07 A at 0.89 V/ms.
 - ⚠️ LED-board V_IH of the chosen LED (Würth/Inolux audit).
