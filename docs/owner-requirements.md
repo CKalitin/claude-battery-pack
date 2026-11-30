@@ -84,4 +84,5 @@
 - Await Zep's answer to the one-round, both-boards ask (sent 2026-11-27).
 - **Harness vendor: wait for Zep's reply before choosing** (Chris, 2026-11-28). Chris is considering an X post about Loombotic (for a sponsorship or discount). Their @loombotic account (read 2026-11-28, logged out): 11 posts since June 2025, 1,087 followers, so it does not post a lot.
 - **Shunt test fit: don't order the Molex housings.** UBC Solar has Mini-Fit Jr housings Chris can use for the fit (Chris, 2026-11-28).
+- **Shunt harness J2 pinout (Chris, 2026-11-30):** "looking at the connector (not PCB side) head on with the clip facing up: VSS NSS MOSI PIN7 / VDD PIN8 MISO SCK". Circuits in harnesses.md.
 - **Next email to Zep (NextPCB): ask whether the sponsorship can also cover the wire harnesses** (≈ 5 assemblies; their cable-assembly tool lists $99 per design; docs/harnesses.md). (Chris, 2026-11-27)
