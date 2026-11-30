@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS rev A layout: in-pad vias 18 -> 0; independent layout review of the new routing running
+Current task: review 3 findings fixed on the board (8 decoupling caps at their pins, in-pad gate corrected); re-check running
 Blockers: none
-Next step: fix review findings, regenerate renders, then ask Chris about ordering (NOT authorised yet)
-Last result: bms.kicad_pcb: DRC 0 errors, 0 open, parity 0, in-pad vias 0, 1 accepted warning; fab/ regenerated; J202 = Chris's map. Not yet re-reviewed
+Next step: reviewer re-check; then ask Chris about ordering (NOT authorised yet)
+Last result: bms.kicad_pcb DRC 0 errors, 0 open, parity 0, in-pad vias 0 (corrected gate); 2 warnings (accepted neck, silk on U701 pin-1 mark); fab/ regenerated
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

@@ -6,7 +6,7 @@ Generated package: `lanes/pcb/bms/hw/fab/` (by `gen/fab.py`):
 - `bms-assembly.pdf`: every designator, pad outlines and polarity marks, DNP crossed out.
 - `bms-schematic.pdf` and `bms-board.step`.
 
-Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripup.py` (re-runs `finish.py`) → `widen.py` → `trunk.py` → `silk.py` → `padclear.py` (clears the last in-pad vias with `spot.py` + `nego.py`, accept/revert) → `upsize.py` → `route.py drc` (includes the `viapad.py` via-in-pad gate: must be 0) → `fab.py` (decision B16).
+Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripup.py` (re-runs `finish.py`) → `widen.py` → `trunk.py` → `silk.py` → `padclear.py` (clears the last in-pad vias with `spot.py` + `nego.py`, accept/revert) → `recap_all.py` (decoupling caps to their pins, B21) → `upsize.py` → `route.py drc` (includes the `viapad.py` via-in-pad gate: must be 0) → `fab.py` (decision B16).
 
 ## Board
 | Item | Value |
@@ -17,7 +17,7 @@ Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripu
 | Material | FR-4 TG150+ (board air up to 60 °C; AC05 precharge pulses) |
 | Min track / space | 0.15 / 0.15 mm. One TI land-pattern gap is 0.12 mm, inside U301 (the +5V sense escape); PCBWay's capability is 0.1 mm |
 | Min drill | 0.3 mm vias (0.4 mm on power classes). 0.2 mm: 12 vias in the ESP32 module's EPAD (from its footprint) and 0.5/0.2 mm dog-bone vias in a few crowded spots (PCBWay min drill 0.2, annular ring 0.15). |
-| Vias in pads | **None** (`gen/viapad.py` = 0, 2026-11-30; a via hole within 0.1 mm of an SMD pad's mask opening counts). POFV is **not** needed for signal vias. The ESP32 module's own 12 EPAD thermal vias (0.2 mm, from its footprint) stay: standard tented/open thermal vias under the module |
+| Vias in pads | **None** (`gen/viapad.py` = 0, 2026-11-30; a via hole within 0.1 mm of an SMD pad's mask opening counts, i.e. 0.15 mm from pad copper with the 0.05 mm mask expansion). POFV is **not** needed for signal vias. The ESP32 module's own 12 EPAD thermal vias (0.2 mm, from its footprint) stay: standard tented/open thermal vias under the module |
 | Finish | **ENIG** (0.5 mm TQFP-48, 0.5 mm FPC, WSON). **Select it on the order form**: the Gerber job file says "None" (no stackup is defined in the board) |
 | Solder mask / silk | Any colour; Chris's choice ⚠️ (default green / white). Vias tented both sides |
 | Fiducials | 3 global: ⌀1 mm copper, ⌀2 mm mask (FID1–FID3, board-only, not in the BOM or CPL) |

@@ -13,7 +13,7 @@ from collections import Counter
 import pcbnew
 
 
-MASK = 0.1       # mm: hole edge to pad mask opening (board expansion 0 + a 0.1 mm mask web; re-check 2)
+MASK = 0.15      # mm from pad COPPER: 0.05 mm board mask expansion + 0.1 mm hole edge to mask opening (review 3)
 
 
 def in_pad_vias(board):

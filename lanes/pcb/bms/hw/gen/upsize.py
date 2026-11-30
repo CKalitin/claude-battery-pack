@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Grow 0.5/0.2 mm vias back to 0.6/0.3 wherever DRC and the via-in-pad gate stay clean: python3 upsize.py
 (nego.py routes with small vias; keep them only where the space needs it). Also strips dangling items."""
-import json, os, subprocess, sys
+import json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import route as R
 OUT = os.path.join(R.WORK, "upsize.json")
@@ -23,12 +23,15 @@ for _ in range(15):
     d = drc()
     dang = {i["uuid"] for v in d["violations"] if v["type"] in ("track_dangling", "via_dangling") for i in v["items"]}
     if not dang: break
+    u0 = len(d["unconnected_items"]); shutil.copy(R.PCB, OUT + ".bak")
     print("strip", len(dang)); stage(DEL, put(dang))
+    if len(drc()["unconnected_items"]) > u0:
+        shutil.copy(OUT + ".bak", R.PCB); print("strip opened a net: undone"); break
 small = set(js(stage(LIST))); print("small", len(small))
 bad = set(js(stage(SET, put(small), "0.6", "0.3")))
 for _ in range(10):
     d = drc()
-    off = {i["uuid"] for v in d["violations"] if v["severity"] == "error" for i in v["items"]} & small
+    off = {i["uuid"] for v in d["violations"] if v["severity"] == "error" or v["type"] == "hole_to_hole" for i in v["items"]} & small
     off |= bad & small
     if not off: break
     bad = set(js(stage(SET, put(off), "0.5", "0.2"))); small -= off
