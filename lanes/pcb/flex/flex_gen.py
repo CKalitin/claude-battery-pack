@@ -122,10 +122,10 @@ for t, c, n, xt, yt in TAPS:
     near = {"N": up if s > 0 else dn, "G": dn if s > 0 else up}
     near["N"].SetNet(N(n)); near["G"].SetNet(N("GND"))
     pn = (near["N"].GetPosition().x / 1e6 - OX, OY - near["N"].GetPosition().y / 1e6); pg = (near["G"].GetPosition().x / 1e6 - OX, OY - near["G"].GetPosition().y / 1e6)
-    vn, vg = (xt - 4.4, pn[1]), (xt - 8.2, pg[1])
+    vn, vg = (xt - 4.75, pn[1]), (xt - 8.2, pg[1])
     en, eg = drop[n + "e"], drop["GNDe"]
     via(n, *vn); via("GND", *vg); trk(n, .2, [vn, pn], F); trk("GND", .25, [vg, pg], F)
-    trk(n, .2, [en, (en[0], yt + s * 4.2), (xt - 4.4, vn[1] + s * 1.1), vn], B)
+    trk(n, .2, [en, (en[0], yt + s * 4.5), (xt - 4.75, yt + s * 2.35), (xt - 4.75, vn[1]), vn], B)
     trk("GND", .25, [eg, (eg[0], yt + s * 4.7), (xt - 8.2, yt + s * 2.3), vg], B)
     # ring: PTH 3.4, pad 7 on both layers
     r = pcbnew.FOOTPRINT(b); r.SetReference(t); r.SetValue("M3 ring"); r.SetPosition(P(xt, yt)); r.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
