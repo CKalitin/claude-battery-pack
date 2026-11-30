@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: run 5 passed all checks (19:40 UTC); draft renders running; pcb local re-route of the layout fixes; next CAD batch: LED-lead tie height (lid gap 0.7), LOAD+ and AC-sense fuse holders, tight wires.
+Current task: draft renders (7+ of 10 done) then run 6 (tie-height cap, AC-sense holder tie, renderer label fixes); pcb on local re-route.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
 Next step: run 4 results → renders → independent mechanics review; layout review (running) → pcb edits → fab re-check. Fallback: remaining fuse holders, tight wires.
 Last result: run 5: 0 interferences, all checks PASS (real BMS part positions, B+ holder tied, coax 169 mm); lid gap 0.7 at one tie head (tie-height cap added, unverified).

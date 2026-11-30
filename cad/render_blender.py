@@ -186,13 +186,14 @@ def decals():
     def top_z(n):
         o = OBJ.get(n); return max((o.matrix_world @ Vector(c)).z for c in o.bound_box) / S if o else None
     for n, txt, x, y, size, rot in (("inverter_nts400p", "NTS-400P-112", 30, 67, 7.5, 0), ("inverter_nts400p", "400 W  PURE SINE  120 VAC", 30, 57, 3.6, 0), ("contactor", "GV14", 126, -50, 9, 0),
-                                    ("fuseholder_bplus", "B+  5 A", 121, -27.5, 4.6, 0), ("fuseholder_load", "LOAD+  2 A", -25.8, -27.4, 4.4, 0), ("fuseholder_acsense", "AC  1 A", -110, 72.2, 5.0, 0)):
+                                    ("fuseholder_bplus", "B+ 5A", None, None, 2.6, 90), ("fuseholder_load", "LOAD+ 2A", None, None, 4.4, 90), ("fuseholder_acsense", "AC 1A", None, None, 5.0, 0)):
         z = top_z(n)
         if z is None: continue
+        if x is None: o_ = OBJ[n]; x, y = [sum((o_.matrix_world @ Vector(c))[k] for c in o_.bound_box) / 8 / S for k in (0, 1)]
         cu = bpy.data.curves.new("txt", "FONT"); cu.body = txt; cu.size = size * S; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = 0.02 * S
         o = bpy.data.objects.new(f"decal_{txt}", cu); sc.collection.objects.link(o); o.location = (x * S, y * S, (z + 0.05) * S); o.rotation_euler = (0, 0, math.radians(rot)); cu.materials.append(W_)
         OBJ[f"{n}~{txt}"] = o
-BMS, BMSZ = (-105.0, 55.0, -20.0, 45.0), (315.5, 317.1)
+BMS, BMSZ = (-105.0, 108.4, -20.0, 45.0), (321.3, 322.9)
 
 # ------------------------------------------------------------------ stage
 def stage():
@@ -258,7 +259,7 @@ def shot(name, ar=0.75):
     sc.render.resolution_x = RW; sc.render.resolution_y = int(RW * ar); sc.render.image_settings.file_format = "PNG"; sc.render.filepath = os.path.join(OUT, name + ".png")
     import time; t = time.time(); bpy.ops.render.render(write_still=True); print(f"RENDERED {name} {time.time() - t:.0f} s", flush=True)
 
-SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
+SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "w_pe_barrel", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
 MODULE = ("cell_", "cell_tray", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
 if __name__ == "__main__":
     load(); wires(); pixels(); bms_glb(); decals(); stage(); print("objects", len(OBJ), flush=True)
