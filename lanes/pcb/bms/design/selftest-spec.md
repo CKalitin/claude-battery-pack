@@ -1,0 +1,61 @@
+# Firmware self-test specification, rev B (draft 2026-11-30)
+
+Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). Where the older text (parts/self-test.md) mentions SNS_PRE, USB_ST or Q801/Q802 roles, this file wins. ⚠️ = not bench-proven. Pins from parts/esp32-pinmap.md.
+
+## 1. Rules
+1. Nothing closes until the boot test passes; a failed or "not tested" step is never treated as a pass.
+2. Tests run with the contactor open, no precharge, LOAD+ < 1 V where stated.
+3. Pulses come from the RMT peripheral, 50 µs, read at 30 µs; never a software delay.
+4. After driving DDSG or DCHG as GPO: restore 0xAA, read back; mismatch = latched fault.
+5. A latched fault needs a button long-press or a command, and the fault stays in the log (NVS, 32 entries: time, code, 4 values).
+6. **Interlock meaning: "ESP32 AND no fault"**, not two keys (bench-checks): the firmware must treat GPIO41, Q801, U801 faults as able to close the GV14, and react (section 5).
+
+## 2. Checks, order, what each can and cannot show
+| ID | When | Check | Pass | Finds | Cannot find |
+|---|---|---|---|---|---|
+| B0 | boot | reset cause, 3V3 (ADC), USB present, LED rail off | within limits | brown-out loop (3 in 60 s = latch) | |
+| B1 | boot | BQ: device number, CRC, every OTP register of bq76952.md 7.3 against a table, **REG12 Config = 0xFD** | all equal | wrong or lost OTP, REG2 off | REG2 actually 5 V: no ADC (I1) |
+| B2 | boot | PACK, 4 cells, 3 BQ NTC, 2 ESP NTC, TH1301, AC_SENSE, IMD, shunt | in range and plausible (cells 2.5-3.65 V, NTC 0.1-3.2 V, spread < 10 K at rest) | open or shorted wires | an NTC that reads a plausible wrong value |
+| G0 | boot | X2 (SNS_GV14) high with both off | high | open coil, both FETs shorted | |
+| G1 | boot | pulse GV14_EN (Q801) only, DDSG low | X2 stays high | Q802 shorted | |
+| G2 | boot | DDSG_HI only (Q802) | X2 stays high | Q801 shorted | |
+| G3 | boot | pulse both | X2 low | shorted coil, a FET open | partial coil fault |
+| G4 | +1 ms | X2 high again | high | open coil | |
+| C0-C4 | boot | same five on the charger relay (SNS_RLY, CHG_RLY_EN, DCHG) | as tabled | as above | |
+| P1 | boot, LOAD+ < 1 V | Q901 only, 10 ms | LOAD+ stays low | **Q902 shorted** | Q901 open (looks the same) |
+| P2 | | pump only, 10 ms | LOAD+ stays low | Q901 shorted | |
+| P4 | | Q901 on, pump static high then low | LOAD+ stays low | AC coupling broken | needs P1 |
+| P3 | | Q901 + pump ≤ 0.5 s | LOAD+ ≥ B+ − 1 V in 0.5 s | open path | |
+| L1 | boot and on change | LED_EN on: LED_FLT high after 10 ms; off: rail low | as tabled | short, overcurrent | dead LED (no readback) |
+| V1 | after each pulse | INV_STATE matches the last command within 50 ms | equal | stuck relay, driver | |
+| S1 | 1 Hz | shunt SPI frame and OC flag, current vs commanded state (e.g. charging with the relay "open") | consistent | **relay or contactor welded**, missing current | |
+| R1 | 1 Hz | GV14_EN readback and SNS_GV14 state vs command | consistent | commanded-off but X2 low | |
+| I1r | once per power cycle, before close | BQ REG2 off (0x0098), pulse GV14_EN: X2 stays high; REG2 on again | high | REG2-to-+5V bridge | |
+| M1 | while charging | 60 Hz on IMD_ADC | present ⚠️ | open chassis lead | on battery only: no signal, report "unknown" |
+| M2 | 10 s | IMD r within ± 0.02 of the stored r0 | yes | insulation fault | uncalibrated board: alarm disabled, says so |
+
+## 3. Not testable on the board (say so in the report)
+Coil contact weld before the first close (only S1 and LOAD+ show it), REG2 voltage itself, the BQ's own comparators (a true OV/UV trip needs the bench), R911 health beyond P3, chassis lead on battery, both gate-source shorts at the same time.
+
+## 4. Timing (budget at boot, contactor open)
+B0-B2 < 600 ms (BQ read 100 ms after wake), G and C steps < 20 ms each with 100 ms coil rest, P steps about 1.5 s, total < 5 s before "ready". If LOAD+ > 1 V at boot: skip P1-P4, report "not tested", retry after 60 s; **never close the contactor on an untested precharge pair** unless the user overrides with a held button ⚠️ decide with Chris.
+
+## 5. Reactions
+| Condition | Action | Reported as |
+|---|---|---|
+| any boot-test failure | no close, latched, LEDs show E-code, Wi-Fi/USB log | `E<ID>` + values |
+| SNS_GV14 low with no command | RST_SHUT high > 1 s (BQ SHUTDOWN drops REG1 and REG2) ⚠️ bench I6; log first | `E_X2` |
+| LOAD+ ≥ B+ − 2 V with precharge off and contactor not commanded | open everything, latched | `E_WELD` |
+| ALERT/XDSG/XCHG from the BQ | drop GV14_EN / CHG_RLY_EN at once, latched until re-qualified (cell min ≥ 3.00 V for UV) | `E_BQ` + safety status |
+| OTP mismatch (B1) | no close; do not rewrite OTP from firmware | `E_OTP` |
+| SPI CRC errors > 1 % over 10 s | drop GV14_EN, log | `E_SPI` |
+| Reserved: PRE_PUMP while LED data runs (pins 36/37 adjacent) | run P4 with LED frames on, once per boot | `E_PUMP` |
+
+## 6. Reporting
+- **Wi-Fi/HTTP:** `/status` JSON (state, faults, last test with each ID: pass, fail, not_tested, value), `/log` (NVS entries), `/selftest` runs it on request with the contactor open.
+- **USB console:** same JSON one line per second on request; boot prints one summary line.
+- **LED board:** red "E" plus the ID number; amber = "not tested"; never green while anything is untested.
+- **Button:** short press shows the last fault for 5 s.
+
+## 7. Open (with whom)
+Override policy for an untested precharge (Chris); LED code set (LED-board design); whether REG2 off/on once per power cycle is acceptable for the GV14 path (it opens the coil); times above are estimates.

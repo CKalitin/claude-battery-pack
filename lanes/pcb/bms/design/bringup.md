@@ -1,0 +1,34 @@
+# BMS rev B bring-up, in order (draft 2026-11-30)
+
+Board only until step 9: **no pack, no GV14, no relay** before it. Read bench-checks.md first (it holds the assumptions and the destructive test). Every step: stop on a failure, write the value and the date. ⚠️ = number from a datasheet or estimate, not yet seen on a board. Do not plug or unplug any connector live.
+
+Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator (4 × 1 kΩ string, 3 × 10 kΩ from the BQ NTC pins to GND; add 10 kΩ for NTC4/5), 12 V resistor loads for GV14 (12 Ω 20 W) and relay (91 Ω), sacrificial board for I3.
+
+| # | Do | Pass | If not |
+|---|---|---|---|
+| 0 | Inspect: polarity (D301, D302, D303, D902, D1201, U401 pin 1, J201 lever), no bridges at U401, U501, U301; DMM ohms: B+ to GND, +5V, +3V3, LOAD+ to GND, REG2 (C415) to GND, CHASSIS to each | no short: > 1 kΩ on every rail (B+ reads through the IMD divider, MΩ) | find it |
+| 1 | B+ 12.0 V, limit 50 mA, nothing else. Button not pressed | draw < 1 mA; +5V 0 V, REG1 0 V (SHUTDOWN) ⚠️ | BQ or TVS |
+| 2 | USB only, no B+ | +3V3 3.20-3.40 V; V_LDO ≥ 3.9 V at a 4.40 V source; +5V < 0.3 V; B+ < 0.1 V; LED rail off; both gates < 0.1 V (bench 4, 5b) | back-feed: stop |
+| 3 | USB only: flash the ESP32, console on USB-JTAG, UART0 log off | enumerates; IDF "hello"; boot from flash after a reset | IO0/EN pads |
+| 4 | USB only: read SH, BQ SPI idle, GPIO33/40/42 (open) levels | firmware sees the BQ silent and holds every output low | |
+| 5 | Plug in: USB 4.75 V low, hot-plug short and long cables | LDO VIN peak < 6 V (sim 5.17 V) | bench 5 |
+| 6 | B+ 12.0 V (J3 pin 2, GND 6), press the button | REG1 3.30-3.45 V, +5V 4.9-5.1 V, +3V3 3.28-3.35 V; BAT pad ≈ 11.3 V; V_LDO ≈ 4.6 V; draw < 150 mA with Wi-Fi off | |
+| 7 | BQ SPI, cold start, blind: write MISO_REG1 = 0x60, SWAP_TO_SPI 0x7C35, read back | reads valid, CRC clean, device number 0x7695 ⚠️ | bench 1, 13: lower clock (≤ 500 kHz) |
+| 8 | **RAM trial** (bq76952.md 7.2): 12.8 V, cell simulator; write 0xED then 0xFD, registers of 7.3 except OTP | REG2 4.5-5.5 V at C415; DDSG and DCHG high with no fault; open NTC → DCHG low; tap < 2.78 V 2 s → DDSG low; < 2.60 V 5 s → SHUTDOWN | fix the list; **never write OTP until this passes** |
+| 9 | **OTP write** (board only, cells off, 11.3 V on B+ and VC16) | OTP_WR_CHECK byte 0 = 0x80; write result OK; readback 0xFD at 0x9236 | stop |
+| 10 | Off ≥ 5 s, simulator on, 12.8 V: repeat 8 from OTP, ESP32 held in reset | same results from OTP alone | |
+| 11 | Interlock I1, I2, I4 (bench-checks): REG2 5 V at U802.5/U1002.5; SHUTDOWN: both off; REG2 off with GV14_EN pulsed: X2 high | as listed | reject board |
+| 12 | **NTCs:** TH1301 at 25 °C; flex NTC4, NTC5 inputs with 10 kΩ; BQ TS1/TS3/DFETOFF with 10 kΩ | TH1301 0.77 V ± 0.03; NTC4/5 0.77 V ± 0.02 at 10 kΩ; BQ 22.6 °C ± 2 (1 kΩ series makes it read cold) | open ≈ 3.3 V, short 0 V |
+| 13 | **Self-test** (selftest-spec.md) with a 12 Ω load on J4 instead of the GV14, 91 Ω on J6 | G0-G4, C0-C4, P1-P4 as tabled | no load connection until fixed |
+| 14 | **Precharge:** P1-P4; then Q901 + pump into a 4.7 mF ⚠️ + 1 kΩ load at LOAD+ | LOAD+ to ≥ B+ − 1 V in < 0.5 s, peak 1.4 ± 0.2 A, R911 < 60 °C; pump static leaves LOAD+ < 0.1 V | R911 is 21 W if driven steadily: stop on > 0.5 s |
+| 15 | **Contactor path:** 12 Ω load on J4, GV14_EN and DDSG | off with either low; on only with both; X2 ≤ B+ + 80 V (scope) with an inductive load | stop |
+| 16 | **Charger relay** with 91 Ω, AC_SENSE 0-14.6 V | off with either low; AC_SENSE ADC 1.02 V at 14.6 V (range 0-1.1 V) | |
+| 17 | Inverter remote: 20-50 ms pulses, 1000 cycles | INV_STATE matches every time | bench 8 |
+| 18 | LED: 1 A resistor on J5, rail on/off, short | rail 4.8-5.1 V; FLT low on a short, 3V3 does not dip; 2 A max | |
+| 19 | Shunt (J202) bench supply, 500 kHz, OC flag: polarity | valid frames; write the polarity down (unknown) | bench 11 |
+| 20 | IMD: calibrate r0, chassis lead on/off, 2.2 MΩ faults | bench 10, 10a, 10b | alarm stays off until stored |
+| 21 | Sleep: SHUTDOWN current from B+ 12.8 V at 25 °C | ≤ 10 µA typ ⚠️ (11 µA datasheet-max sum) | find the leak |
+| 22 | Pack: J203 plugged **before** J201, cells in range, then repeat 8 read-only, then 13 | all pass with LOAD+ < 1 V | do not close the contactor |
+| 23 | First close of the GV14, unloaded, precharge first | self-test G-steps pass; LOAD+ = B+; no arc sound; release ≤ 25 ms ⚠️ | open by button |
+
+**Not covered here:** E1 under +5 V overvoltage (bench I3, sacrificial board), ALL_FETS_OFF (I5), RST_SHUT recovery (I6), IMD with real converters, 60 °C runs.
