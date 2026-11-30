@@ -111,7 +111,7 @@ for r, z in (("C310", node(29, 0)[1]), ("C311", node(33, 0)[1])):
     for p in b.FindFootprintByReference(r).Pads():
         if p.GetNetname() == "GND":
             q = p.GetPosition(); y, zz = q.x / 1e6 - 130, 350.9 - q.y / 1e6
-            for dy in (-1.0, 1.0): trk(G, .4, [(y, zz), (y + dy * 1.3, zz)]); via(G, (y + dy * 1.3, zz))
+            for dz in (-.5, .5): trk(G, .4, [(y, zz), (y + 1.5, zz + dz)]); via(G, (y + 1.5, zz + dz))
 # ---------- GND fuse F1 (Schurter SPT 5x20 pigtail, lies flat on the back along the left edge, leads in two empty grid cells, 31.1 mm apart)
 FX, FZ1, FZ2 = -77.4, node(31, 0)[1] - .2, node(27, 0)[1] - .2
 def fuse():

@@ -22,7 +22,10 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 - Schematic (hw/led_sch.py): 9 sheets, netlist = spec exactly, ERC 0 errors 0 warnings. Header position confirmed by main-battery.
 - Not started: silk, review, fab files. Chain, DOUT_END test point: none.
 
-## Routed draft (2026-11-30)
-- DRC all severities: 0 errors, 0 open, 1 warning (J1 footprint differs from the library: its silk past the top edge was moved to B.Fab); 0 vias in SMD pads; board = schematic (312 nets). One data net uses the back layer; everything else is F.Cu. 5 V = F.Cu strips joined by 69 B.Cu bridges; GND = one B.Cu plane.
-- Drop (hw/led_drop.py, 0.4 mm resistor grid, 35 µm, 2.0 A over 309 pixels): 5 V 36 mV worst, GND 3 mV.
-- Not done: independent review, black mask and finish choice, fab files, BOM check at the fab, 240 °C reflow limit note.
+## Routed draft 2 (2026-11-30, board md5 a7a7b5fa..., gates.sh passes)
+- DRC all severities: 1 warning (J1 footprint differs from the library: its silk past the edge was moved to B.Fab), 0 open, 0 parity issues; 313 nets match the schematic; 0 vias in SMD pads; no copper on a foreign pad (checked in led_gen.py before KiCad can relabel it).
+- Data: all on F.Cu. 5 V: F.Cu strips + 64 B.Cu bridges, most via ends doubled. GND: one B.Cu plane behind F1; GND_IN pour at J1.
+- Drop (led_drop.py, 0.25 mm grid, 2.0 A): 5 V 32 mV worst, GND 3 mV. Modelled, not measured.
+- Edge rules: power copper ≥ 1.0 mm (2.0 at notches); data traces ≥ 0.5 mm. **Exceptions:** pours and 5 V/GND traces near the side notches down to 0.83 mm (gate allows 0.69); pour 0.9 mm above both side notches at pixels (20, 0), (20, 20).
+- 271 air holes drilled, 5 more as open arcs in the outline (of 277 nodes, (32,1) dropped); four holes Ø4.6.
+- Not done: second review, fab files, fab quote, coil-lead and lead-bend confirmation for F1 and J1.

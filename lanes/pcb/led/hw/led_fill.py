@@ -8,7 +8,7 @@ for t in list(b.GetTracks()):                                        # idempoten
     if t.GetNetname() == "+5V" and (t.GetClass() == "PCB_VIA" or t.GetLayer() == B): b.Delete(t)
 import shapely.ops
 edge = [LineString([(mm(d.GetStart().x), mm(d.GetStart().y)), (mm(d.GetEnd().x), mm(d.GetEnd().y))]) for d in b.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]
-brd = max(shapely.ops.polygonize(shapely.ops.unary_union(edge)), key=lambda q: q.area).buffer(-.55)
+brd = max(shapely.ops.polygonize(shapely.ops.unary_union(edge)), key=lambda q: q.area).buffer(-1.05)
 def fill():
     b.BuildConnectivity(); pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 def polys(z):
@@ -30,7 +30,7 @@ for t in b.GetTracks():
     elif t.GetLayer() == B: obs.append(LineString([(mm(s.x), mm(s.y)), (mm(e.x), mm(e.y))]).buffer(mm(t.GetWidth()) / 2 + .3))
 obs.append(shapely.box(130 - 79.2, 350.9 - 286.7, 130 - 68.9, 350.9 - 278.7))   # GND_IN pour
 tree = shapely.STRtree(obs)
-isl = [p for p in polys(zv) if p.area > .5]; par = list(range(len(isl))); good = [p.buffer(-(VD / 2 + .02)) if p.area > 5 else p.buffer(-.28) for p in isl]
+isl = [p for p in polys(zv) if p.area > .5]; par = list(range(len(isl))); good = [p.buffer(-(VD / 2 + .02)) if p.area > 5 else p.buffer(-.32) for p in isl]
 def root(i):
     while par[i] != i: i = par[i]
     return i
@@ -51,7 +51,7 @@ def scan(horizontal):
         for a, d in zip(iv, iv[1:]):
             if a[2] != d[2] and 0 < d[0] - a[1] < 30:
                 p, q = ((a[1], c), (d[0], c)) if horizontal else ((c, a[1]), (c, d[0])); cand.append((d[0] - a[1], p, q, a[2], d[2]))
-brd2 = brd.buffer(.1)
+brd2 = brd
 scan(False); scan(True); cand.sort(key=lambda t: t[0]); added = 0; dbl = 0
 for want, big, W in ((1, False, 1.2), (1, False, .6), (4, True, 1.2)):                           # first join every island, then up to 4 bridges between big neighbours
     for L, p, q, i, j in cand:
@@ -59,7 +59,7 @@ for want, big, W in ((1, False, 1.2), (1, False, .6), (4, True, 1.2)):          
         if not big and root(i) == root(j): continue
         if big and (cnt.get(key, 0) >= want or min(isl[i].area, isl[j].area) < 60): continue
         if any(math.dist(v, w) < 9 for v in (p, q) for w in via_pts) and big: continue
-        small = min(isl[i].area, isl[j].area) < 5; W_ = min(W, .5) if small else W; VD_ = .5 if small else VD; geo = LineString([p, q]).buffer(W_ / 2)
+        small = min(isl[i].area, isl[j].area) < 5; W_ = min(W, .5) if small else W; VD_ = .6 if small else VD; geo = LineString([p, q]).buffer(W_ / 2)
         if not (brd2 if small else brd).contains(geo) or len(tree.query(geo, predicate="intersects")) or any(math.dist(v, w) < 1.0 for v in (p, q) for w in via_pts): continue
         for v in (p, q):
             o = q if v is p else p; n = math.dist(v, o) or 1; ux, uy = (v[0] - o[0]) / n, (v[1] - o[1]) / n; isl_i = i if v is p else j

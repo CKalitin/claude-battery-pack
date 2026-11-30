@@ -4,7 +4,7 @@ import os, sys, numpy as np, pcbnew, shapely
 from shapely.geometry import Polygon
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
-I = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0; G = .4; RS = 1.72e-5 / .035                                  # ohm per square, mm units
+I = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0; G = .25; RS = 1.72e-5 / .035                                  # ohm per square, mm units
 b = pcbnew.LoadBoard(os.path.join(os.path.dirname(os.path.abspath(__file__)), "led.kicad_pcb")); mm = lambda v: v / 1e6
 def polys(z):
     p = z.GetFilledPolysList(z.GetLayer()); out = []
@@ -25,7 +25,7 @@ def solve(net):
             c = (mm(p.GetPosition().x), mm(p.GetPosition().y)); bb = p.GetBoundingBox(); sh = shapely.box(mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
             for l in lay:
                 if p.IsOnLayer(l): lay[l].append(sh)
-            if f.GetReference() == "J1": vias.append(c); src.append(c)
+            if f.GetReference() == ("J1" if net == "+5V" else "F1"): vias.append(c); src.append(c)
             elif f.GetReference().startswith("LED"): snk.append(c)
     x = np.arange(49, 211.5, G); y = np.arange(49, 316.5, G); X, Y = np.meshgrid(x, y, indexing="ij"); idx = {}; n = 0
     for l in lay:
@@ -40,8 +40,8 @@ def solve(net):
             r.extend(np.concatenate([P, Q, P, Q]).tolist()); c.extend(np.concatenate([Q, P, P, Q]).tolist()); v.extend(np.concatenate([-g * np.ones(2 * len(P)), g * np.ones(2 * len(P))]).tolist())
     def near(l, pt):
         a = idx[l]; i, k = int(round((pt[0] - 49) / G)), int(round((pt[1] - 49) / G)); best = None
-        for di in range(-2, 3):
-            for dk in range(-2, 3):
+        for di in range(-3, 4):
+            for dk in range(-3, 4):
                 if 0 <= i + di < a.shape[0] and 0 <= k + dk < a.shape[1] and a[i + di, k + dk] >= 0 and (best is None or di * di + dk * dk < best[0]): best = (di * di + dk * dk, a[i + di, k + dk])
         return None if best is None else best[1]
     for p in vias:
