@@ -50,7 +50,7 @@ for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
         if not any(text(s, x + dx, y + dy, .8, True) for dx, dy in (((1.25 + len(s) * .37 + .15, 0),) if f.GetReference().startswith("TP5") else ()) + ((0, 1.85), (0, -1.85), (1 + w, 0), (-1 - w, 0))): print("TP label blocked", s)
 for s, x, y in getattr(__import__("floor"), "CAPTIONS", []):
     if text(s, x, y, 1.0) is None: print("caption blocked", s)
-text("LID OFF: NEVER PLUG OR UNPLUG LIVE", 80, 55.6, 1.0, force=True); text("Claude battery pack", 80, 59.0, 1.6, force=True); text("BMS  rev B  2026-11", 80, 61.7, 1.2, force=True)
+text("LID OFF: NEVER PLUG OR UNPLUG LIVE", 80, 56.9, 1.0, force=True); text("Claude battery pack", 80, 59.0, 1.6, force=True); text("BMS  rev B  2026-11", 80, 61.7, 1.2, force=True)
 n = [0, 0]
 def key(f): m = re.match(r"[A-Z]+", f.GetReference())[0]; return ({"J": 0, "K": 0, "U": 1, "Q": 2, "D": 3, "L": 3}.get(m, 4), f.GetReference())
 for f in sorted(b.GetFootprints(), key=key):
@@ -64,10 +64,10 @@ for f in sorted(b.GetFootprints(), key=key):
     cand = [(cx, K[1] - g, 0), (cx, K[3] + g, 0), (K[2] + w + .2, cy, 0), (K[0] - w - .2, cy, 0)]
     if K[3] - K[1] > K[2] - K[0] + .5: cand += [(K[0] - g, cy, 90), (K[2] + g, cy, 90)]
     if r[0] in "JKU": cand += [(cx, cy, 0)]
-    ring = [(x, y, 0) for d in range(1, 9) for x, y in [(cx + s * k * .2, yy) for k in range(0, 12) for s in (1, -1) for yy in (K[1] - g - .2 * d, K[3] + g + .2 * d)] + [(xx, cy + s * k * .2) for k in range(0, 12) for s in (1, -1) for xx in (K[2] + w + .2 * d, K[0] - w - .2 * d)]]
+    ring = [(x, y, 0) for d in range(1, 18) for x, y in [(cx + s * k * .2, yy) for k in range(0, 12) for s in (1, -1) for yy in (K[1] - g - .2 * d, K[3] + g + .2 * d)] + [(xx, cy + s * k * .2) for k in range(0, 12) for s in (1, -1) for xx in (K[2] + w + .2 * d, K[0] - w - .2 * d)]]
     cand += sorted(ring, key=lambda c: max(K[0] - c[0] - w, c[0] - w - K[2], K[1] - c[1] - .4, c[1] - .4 - K[3], 0)) + [(K[0] - g, cy, 90), (K[2] + g, cy, 90)]     # then the nearest free spot
     for x, y, a in cand:
-        t.SetTextAngleDegrees(a); t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y))); hb = .48 if r in ("Q401", "R411", "C301", "C302", "C413", "C412") else .45; q = (x - (w if not a else hb), y - (hb if not a else w), x + (w if not a else hb), y + (hb if not a else w))
+        t.SetTextAngleDegrees(a); t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y))); hb = .48 if r in ("Q401", "R411", "C301", "C302", "C413", "C412", "R601", "R511") else .45; q = (x - (w if not a else hb), y - (hb if not a else w), x + (w if not a else hb), y + (hb if not a else w))
         if free(q): obst.append(q); n[0] += 1; break
     else: t.SetLayer(pcbnew.F_Fab); n[1] += 1; print("  no room", r, end="")
 print("\nrefs on silk", n[0], "F.Fab only", n[1]); pcbnew.SaveBoard(p, b)

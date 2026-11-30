@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: pass 4 edits routed on a copy (DRC 0 errors, 0 open); cleanup of the last via in pad running
-Blockers: none
-Next step: extra GND vias, stitching, silk, stack-up, gates, then new md5 to main-battery for the interlock re-check
-Last result: connector and flex-tail audit (design/parts/connectors-revB-audit.md); pass 4 edits on a copy, Freerouting completion queued in heavy-run; board file still md5 24a82849
+Current task: pass 4 edits finished; waiting for the interlock re-check
+Blockers: main-battery: short interlock re-check of the new board file
+Next step: after the re-check passes: fab files, firm quotes (NextPCB, PCBWay)
+Last result: hw/bms.kicad_pcb md5 e08fe8f2: DRC 0 errors, 0 unconnected, 0 parity, 0 vias in pads, 178/178 silk labels; interlock spacings measured
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
