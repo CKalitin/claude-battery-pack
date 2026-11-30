@@ -313,3 +313,5 @@ Every other finding is closed.
 | 4 | U601.5 (USBLC6 VBUS) has no cap within 59 mm | ⚠️ Chris to accept (bench-only USB), or 100 nF in rev B |
 
 Notes: BQ_ALERT 84 mm beside BQ_MOSI (0.06-0.16 V estimated, passes; 10 k R417 would cut it); R1306.2 via 0.098 mm from the opening (2 um under target); 0.5/0.2 vias now 15. J202 matches harnesses.md and the Molex drawing. HV clearances, planes, USB skew, fab outputs: pass. Not judged: EMI, yield, stock and prices, harness as built, enclosure fit. Reviewer corrections: path lengths are supply leg only; nH figures are hand estimates; it is a fresh reviewer, so "mine included" was wrong.
+
+**268b5e4: ORDER, 0 blockers, 0 majors, 3 minors** (first-list minors 1 and 3 closed). U302 output: C310 23.9 mm of copper away, B21's reason wrong (TPS2116 10.1). U302.3: C309 12.9 mm of copper (pre-existing). U601.5: 59 mm, bench only. Follow-up: C312 added at U302.7 and C309 moved to U302 (B22), so this verdict does not cover the current board until the delta check; placement.py now has C1001, C801, C309, C312; decap.py rail list widened.

@@ -84,6 +84,9 @@ def spec(sh):
     sh.conn("V_LDO", (l, 3), (sh.c_ldo_in, 1))
     sh.conn("+3V3", (l, 2), (sh.c_ldo_out, 1))
     sh.conn("GND", (l, 1), (sh.c_ldo_in, 2), (sh.c_ldo_out, 2))
+    sh.c_mux_out = sh.C("100n", "50V", "X7R", "0402")      # TPS2116 10.1: output cap at the pins; C310 (22u) sits at the LDO
+    sh.conn("V_LDO", (sh.c_mux_out, 1))
+    sh.conn("GND", (sh.c_mux_out, 2))
     sh.flag_3 = sh.part("#FLG", "power:PWR_FLAG", "PWR_FLAG", "", "", "", datasheet="~")
 
     # ---- test pads ----------------------------------------------------------
@@ -216,8 +219,10 @@ def draw(sh, s):
         gnd(s, s.pin(m, 1), G)
         s.nc(m, 8)
         vout = s.pin(m, 2)
-        s.wire(vout, at(vout, 7.62, 0))
-        s.label("V_LDO", *at(vout, 7.62, 0))
+        nv = at(vout, 5.08, 0)
+        s.wire(vout, nv, at(nv, 10.16, 0))
+        down(sh, s, sh.c_mux_out, nv)
+        s.label("V_LDO", *at(nv, 10.16, 0))
         s.note("Switch-over: V_VIN1 = 1.0 V x (301k + 100k) / 100k = 4.0 V (3.7-4.3 V).\n"
                "Buck present -> VIN1, else USB (VIN2). Reverse blocking on both inputs:\n"
                "USB never back-drives the buck or reaches other 5 V loads (usb-c.md 4a).\n"

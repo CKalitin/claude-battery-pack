@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: layout review 3: ORDER for 0f1d8f7; delta check of 268b5e4 (2 more caps moved) running
+Current task: C312 (100 nF) added at the mux output and C309 moved (B22); reviewer delta check running
 Blockers: none
 Next step: reviewer re-check; then ask Chris about ordering (NOT authorised yet)
-Last result: review 3: 0 blockers, 0 majors, 4 minors (2 fixed in 268b5e4; U302 and U601 caps for Chris to accept). Board: DRC 0 errors, 0 open, parity 0, in-pad vias 0; fab/ current
+Last result: review 3: ORDER for 268b5e4; since then B22. Board: DRC 0 errors, 0 open, parity 0, in-pad vias 0; fab/ current
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
