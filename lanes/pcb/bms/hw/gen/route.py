@@ -175,7 +175,13 @@ def main():
     strip(board)
     preroute(board)
     add_zone(board, "GND", pcbnew.In1_Cu, min_w=0.4)
-    add_zone(board, "+BATT", pcbnew.In2_Cu, inset=1.0, min_w=0.4)   # battery plane 1 mm back from the edge
+    import floor as FL
+    for nm, pts in (("+BATT", FL.BATT_AREA), ("GND", FL.GND_AREA)):     # In2 split (B27)
+        z = add_zone(board, nm, pcbnew.In2_Cu, min_w=0.4); o = z.Outline(); o.RemoveAllContours(); o.NewOutline()
+        for x, y in pts:
+            x, y = min(max(x, .6), FL.W - 1), min(max(y, .6), FL.H - 1); o.Append(MM(100 + x), MM(100 + y))
+    if os.environ.get("BMS_PREP"):                 # hand copper only: check it before any autoroute
+        fill(board); pcbnew.SaveBoard(PCB, board); drc(); return
     fill(board)
     dsn = os.path.join(WORK, "bms.dsn")
     ses = os.path.join(WORK, "bms.ses")
