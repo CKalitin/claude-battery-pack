@@ -122,7 +122,9 @@ for t in b.GetTracks():
         y, z = (s0.x + (e0.x - s0.x) * j / n) / 1e6 - 130, 350.9 - (s0.y + (e0.y - s0.y) * j / n) / 1e6; r = t.GetWidth() / 2e6 if t.GetClass() != "PCB_VIA" else .3; mark(y, z, r, r, t.GetNetCode(), r=r)
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 def route(code, s, t):
-    S, T = ix(*s), ix(*t); ok = lambda c: 0 <= c[0] < NX and 0 <= c[1] < NZ and (occ[c] in (0, code))
+    S, T = ix(*s), ix(*t); m = 60                                       # search window: 12 mm round the two ends (bounds time and memory)
+    x0, x1, z0, z1 = max(min(S[0], T[0]) - m, 0), min(max(S[0], T[0]) + m, NX - 1), max(min(S[1], T[1]) - m, 0), min(max(S[1], T[1]) + m, NZ - 1)
+    ok = lambda c: x0 <= c[0] <= x1 and z0 <= c[1] <= z1 and (occ[c] in (0, code))
     h = lambda c: (lambda dx, dy: max(dx, dy) + .414 * min(dx, dy))(abs(c[0] - T[0]), abs(c[1] - T[1]))
     q = [(h(S), 0.0, S, -1)]; best = {(S, -1): 0.0}; par = {}
     while q:
