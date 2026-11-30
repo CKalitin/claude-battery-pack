@@ -17,3 +17,7 @@
 **Recommendation:** ask them to recommend. Say what we have (MRBF, 10 kA at 14 V, stud mount), what we need (≥ 6.9 kA at 14.6 VDC, stud or bolt mount, ≤ 62 mm long, 250/50/30 A), and ask specifically whether any OptiFuse terminal/MRBF-style fuse or stud-mount fuse meets it, and the holder for F3T-250A. Offer F3T-250A/50A/30A as our guess.
 
 **Sources:** OptiFuse F3T sheet Rev B 08/2024 (https://www.zoro.com/static/cms/enhanced_pdf/Triad%20Components%20Group%20dba%20Optifuse_F3Txxa1725c.pdf), OptiFuse MEGA/MIDI family pages, Eaton MRBF page. ⚠️ Not verified: dimension letters' meaning, BLT3-400, holder part numbers, and that their stock matches the sheet.
+
+
+## Drafts sent to ops for Chris's Gmail (2026-11-30, not sent by me)
+OptiFuse (reply to Cynthia Velazco): asks them to recommend, names F3T-250A / 50A / 30A as our guess. Eaton (reply to Mansij): the three MRBF amp sizes and that the blocks are Blue Sea 5191 / 2151. Eaton catalog numbers come from a distributor snippet (MRBF-030 style); Eaton's page refused the fetch (403), so they are asked as a question, not stated.
