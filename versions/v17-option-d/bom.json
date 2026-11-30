@@ -125,14 +125,14 @@
    "label": "deck1 (G10 .125)",
    "qty": 1,
    "p16": 146.7,
-   "f": 0.85,
+   "f": 0.84,
    "each": 146.7,
    "total": 146.7,
    "note": "live SCS guest quote 2026-11-30, in stock, no DFM warning",
    "ok": "\u2713",
    "w": 312.0,
    "h": 158.0,
-   "cut": 1470.0,
+   "cut": 1445.0,
    "bends": 0
   },
   {
@@ -140,14 +140,14 @@
    "label": "deck2 (G10 .125)",
    "qty": 1,
    "p16": 108.41,
-   "f": 1.1,
+   "f": 1.09,
    "each": 108.41,
    "total": 108.41,
    "note": "live SCS guest quote 2026-11-30 (tie hole moved 6 mm after)",
    "ok": "\u2713",
    "w": 277.0,
    "h": 112.2,
-   "cut": 1006.0,
+   "cut": 991.0,
    "bends": 0
   },
   {
@@ -155,14 +155,14 @@
    "label": "g10_bay (G10 .125)",
    "qty": 1,
    "p16": 84.58,
-   "f": 2.06,
+   "f": 2.08,
    "each": 84.58,
    "total": 84.58,
    "note": "live SCS guest quote 2026-11-30, no DFM warning",
    "ok": "\u2713",
    "w": 302.0,
    "h": 86.0,
-   "cut": 1253.0,
+   "cut": 1276.0,
    "bends": 0
   },
   {
@@ -261,13 +261,13 @@
    "qty": 1,
    "p16": 34.29,
    "f": 1.32,
-   "each": 45.11,
-   "total": 45.11,
+   "each": 45.29,
+   "total": 45.29,
    "note": "scaled from the C1 load bar",
    "ok": "\u26a0\ufe0f",
    "w": 151.0,
    "h": 37.5,
-   "cut": 448.0,
+   "cut": 451.0,
    "bends": 0
   },
   {
@@ -275,14 +275,14 @@
    "label": "bus_mod_neg (Cu .125, - rail)",
    "qty": 1,
    "p16": 9.53,
-   "f": 1.63,
-   "each": 15.5,
-   "total": 15.5,
+   "f": 1.65,
+   "each": 15.72,
+   "total": 15.72,
    "note": "scaled",
    "ok": "\u26a0\ufe0f",
-   "w": 53.0,
+   "w": 53.6,
    "h": 34.0,
-   "cut": 227.0,
+   "cut": 231.0,
    "bends": 0
   },
   {
@@ -346,7 +346,7 @@
    "bends": 0
   }
  ],
- "total": 1828.4776619596985,
- "total_area": 1767.8931772704138,
- "total_cut": 1889.0621466489833
+ "total": 1828.8750021625015,
+ "total_area": 1768.0650407781932,
+ "total_cut": 1889.6849635468095
 }

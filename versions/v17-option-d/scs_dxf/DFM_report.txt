@@ -34,10 +34,10 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
   top_rail flange (formed) 14.6, web 35 mm (min 8.3) OK; hole edge to bend line 7.1 mm (need >= 6.0) OK; bend support 85% of length (need >= 50 %) OK
 --- webs: least distance between any two cut loops, and holes that break out of the outline
   deck1: least web 1.62 mm (rule used 1.6) OK
-  deck2: least web 1.60 mm (rule used 1.6) OK
-  g10_bay: least web 1.85 mm (rule used 1.6) OK
-  bus_mod_pos: least web 3.75 mm (rule used 2.0) OK
-  bus_mod_neg: least web 2.25 mm (rule used 2.0) OK
+  deck2: least web 1.70 mm (rule used 1.6) OK
+  g10_bay: least web 1.75 mm (rule used 1.6) OK
+  bus_mod_pos: least web 3.13 mm (rule used 2.0) OK
+  bus_mod_neg: least web 2.23 mm (rule used 2.0) OK
   bus_mod_in: least web 3.74 mm (rule used 2.0) OK
   bus_A: least web 3.75 mm (rule used 2.0) OK
   bus_B: least web 3.75 mm (rule used 2.0) OK
