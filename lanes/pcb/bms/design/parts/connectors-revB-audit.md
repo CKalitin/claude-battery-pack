@@ -46,3 +46,10 @@ Latch on the **top** of the plug, away from the board (Molex drawing); thumb rel
 5. Pin-1 mark and the arrow "THIS SIDE UP" on the side away from the copper; an insertion line that must disappear at the housing edge.
 6. Slack: 5 mm of free S before the straight run, so plugging never pulls on the bend, and a mark for the board-side hold point.
 7. Copper side at J201 must face down: check that the two bends (out of plane, no twist) leave it there.
+
+## 5. Follow-up, 2026-11-30
+- **Flex side confirmed for main-battery's path.** Tail runs −x with its upper face +z. Bend 1 turns −x to +z and takes the upper face to +x (toward the pack). Bend 2 turns +z to +x in the same sense and takes it to −z. So the face that is UP on the cell tops faces DOWN at J201: the exposed J201 contacts are on the cell-top UP face, and the ring pads need copper on the opposite face (double-sided flex with vias clear of both bends, or single-sided with windowed coverlay at the rings). The upper face is on the inside of both bends.
+- **Developed length 216 mm** along the given centreline (x −135 to −104; arcs at R 4.15 on the neutral axis), not 207: 19.5 + 6.5 + 9.5 + 65.8 (jog, 50.6 over 42) + 54 + 6.5 + 12.5 + 19.7 (jog back) + 22. Add 5 mm slack: 221 mm. Bend lines at x −154.5/z 210.2 and z 320. Stiffener plus ears must end before x −112.
+- **J204 to pack x 78: no.** Its courtyard would be board x 179.75...186.25, inside R911's (163.0...188.9). R911 would have to move 9 mm left into C310, R408, TP901 and U303. That is a re-placement of the precharge and 3V3 corner, not a local move.
+- **Silk (next silk pass):** "LID OFF: NEVER PLUG OR UNPLUG LIVE" beside the title, and "GV14 COIL: OUT FIRST" at J204.
+- **Do not plug or unplug any connector while the pack is live** (Molex 55690002-SD note 9): put this in the pack README.
