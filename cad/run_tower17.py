@@ -11,7 +11,6 @@ from build123d import Compound, export_step, export_stl
 ALLOW = [
     ("pipe_f", "plate_front", "light pipe press-fit in the 3.2 mm slot"),
     ("screws_term", "cell_", "M4 into the cell pole thread"),
-    ("rods", "rodnuts", "M6 rod in nut"),
     ("cell_", "mylar_liner", "liner fold radius at the square model corner (real can edges are rounded)"),
     ("flex_ccs", "bms_hdr_j1", "flex tail seated in the J1 FPC connector"),
     ("bs2151_", "bs2151_", "purchased block: its own internal parts"),
@@ -123,7 +122,8 @@ if __name__ == "__main__":
         os.remove(os.path.join(stl, f))
     for n, s in parts.items():
         s.label = n
-        export_stl(s, os.path.join(stl, f"{n}.stl"), tolerance=0.05, angular_tolerance=0.15)
+        w_ = n.startswith("w_")                       # spline pipes: coarse STL (the Blender renderer draws wires from the paths)
+        export_stl(s, os.path.join(stl, f"{n}.stl"), tolerance=0.2 if w_ else 0.05, angular_tolerance=0.6 if w_ else 0.15)
     ver = os.path.join(HERE, "..", "versions", "v17-option-d"); os.makedirs(ver, exist_ok=True)
     if not t.VARIANT:
       export_step(Compound(label="claude_battery_pack_v17_assembly", children=list(parts.values())),

@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: overnight: full-quality studio renders + final clearance and assembly checks running; turntable video next.
+Current task: overnight: CAD done (interference 0, clearance PASS, assembly re-running); studio stills rendering, then turntable video.
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
 Next step: finish cassette CAD + shock sim, full checks, then spline wires and studio renders.
 Last result: cassette module mount (D47), 0 interferences, SCS $1,792 (live quotes), spline harness, FE + shock sims in docs/module-mounting.md.

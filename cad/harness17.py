@@ -79,7 +79,7 @@ def spline_tube(pts, r):
 PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
 R2 = math.sqrt(0.5)
 DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_h1_shunt": (PZ, NX, 5),
-        "w_h2_bplus_a": ((R2, -R2, 0), PX, 5), "w_h2_bplus_b": (NX, NY, 5), "w_h2_load_a": (PX, PX, 5), "w_h2_load_b": (NX, NY, 4),
+        "w_h2_bplus_a": ((0.5, -0.866, 0), PX, 4), "w_h2_bplus_b": (NX, NY, 5), "w_h2_load_a": (PX, PX, 5), "w_h2_load_b": (NX, NY, 4),
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, NY, 5), "w_h3_coil": ((-0.35, 0.35, 0.87), PX, 3), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PX, 5), "w_h5_acsense_b": (NX, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, PY, 6), "w_h4_led": (PX, PZ, 5),
         "w_h4_ntc": (PY, NX, 5), "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, NZ, 8), "w_a2_ac_out": (PX, NZ, 5),
@@ -145,7 +145,7 @@ def build(solids=True):
     p["ring_neg_gnd"], p["w_ring_gnd"] = cu, bar
     cu, bar, e_load = ring(*b.ST_INV, zf + 1.8, 0.0, 7.0, 5.0, L=14.0)                  # M10 / 3/8 in ring on the inverter stud
     p["ring_pos_load"], p["w_ring_load"] = cu, bar
-    cu, bar, e_bp = ring(*b.FOOT, Z_P1 + CU, -45.0, 5.8, 3.2, L=13.0)                   # M6 ring under the strap-foot nut
+    cu, bar, e_bp = ring(*b.FOOT, Z_P1 + CU, -60.0, 5.8, 3.2, L=13.0)                   # M6 ring under the strap-foot nut
     p["ring_pos_bplus"], p["w_ring_bplus"] = cu, bar
 
     # ------------------------------------------------ device-end connectors

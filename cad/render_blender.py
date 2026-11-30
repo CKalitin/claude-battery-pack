@@ -313,5 +313,27 @@ if __name__ == "__main__":
             set_scene(-400, (150, -50, 20), (1, -0.8, -0.6)); area((2, -3, -3), (1.4, -0.4, 0), 4, 350); cam((145, -40, 8), (0.75, -0.9, -0.55), 420, 60); shot("v17b_08_feet")
         elif v == "section":
             vis(hide=("w_", "tie_")); set_scene(-20, (0, 0, 180), (0.15, -1.0, 0.2)); section(10.0); cam((0, 0, 184), (0.12, -1.0, 0.16), 1320, 85); shot("v17b_09_section", 0.95)
+        elif v in ("turntable", "explode"):
+            N = opt("--frames", 120); d_ = os.path.join(OUT, v); os.makedirs(d_, exist_ok=True); sc.render.resolution_x, sc.render.resolution_y = 1280, 960; sc.render.image_settings.file_format = "PNG"; sc.render.use_persistent_data = True
+            if v == "turntable":
+                glow(7.0); set_scene(-19.5, (0, 0, 190), (1.0, -0.72, 0.34)); cam((0, 0, 182), (1.0, -0.62, 0.27), 1800, 85)
+                for i in range(N):
+                    f = os.path.join(d_, f"{i:04d}.png")
+                    if os.path.exists(f): continue
+                    a = 2 * math.pi * i / N - math.atan2(0.62, 1.0); vw = Vector((math.cos(a), math.sin(a), 0.27)).normalized(); ft = Vector((0, 0, 182)) * S
+                    sc.camera.location = ft + vw * 1800 * S; sc.camera.rotation_euler = (ft - sc.camera.location).to_track_quat("-Z", "Y").to_euler(); sc.render.filepath = f; bpy.ops.render.render(write_still=True)
+            else:
+                vis(hide=("screws_hold", "tie_w_a", "w_a1", "w_a2", "w_a3")); set_scene(-19.5, (0, 0, 190), (0.9, -1.0, 0.4)); cam((0, 0, 330), (0.9, -1.0, 0.33), 2700, 85)
+                G = {"lid": 420, "screws_lid": 430, "panel_": 420, "pem_lid": 420, "screws_panel": 430, "plate_front": (170, 0, 0), "screws_front": (230, 0, 0), "pipe": (170, 0, 0), "screws_pe": (230, 0, 0), "plate_rear": (-170, 0, 0), "screws_rear": (-230, 0, 0), "screws_imd": (-230, 0, 0),
+                     "body_half_A": (0, -230, 0), "body_half_B": (0, 230, 0), "pem_body": 0, "diffuser": (110, 0, 0), "ledboard": (70, 0, 0), "panel_standoffs": (45, 0, 0), "panel_spacers": (90, 0, 0), "screws_panelmount": (130, 0, 0), "antenna": (70, 0, 0), "feet": (0, 0, 0)}
+                for i in range(N):
+                    f = os.path.join(d_, f"{i:04d}.png")
+                    if os.path.exists(f): continue
+                    u = i / (N - 1); e = u * u * (3 - 2 * u); e2 = max(0, (u - 0.35) / 0.65); e2 = e2 * e2 * (3 - 2 * e2)
+                    off = {k: (tuple(x * e for x in g) if isinstance(g, tuple) else (0, 0, g * e)) for k, g in G.items()}
+                    up = {k: (0, 0, 170 * e2) for k in ("deck", "charger", "inverter", "g10_b", "g10_sb", "bus_mod", "bus_pack", "strap", "sb175", "contactor", "bs2", "bs5", "hw_", "nut_", "bolt_", "shunt", "relay", "term_", "posts_d2", "bay_", "bridge", "bms", "plug", "fuseh", "w_", "tie_", "lug", "ring", "fan", "nuts_fan", "screws_fan", "screws_deck1", "screws_chg", "screws_relay", "screws_d2", "screws_bay", "screws_bridge", "screws_bms", "screws_inv", "screws_sb", "flex", "ntc", "decal", "imd_", "pe_")}
+                    up.update({"rail_": (0, 0, 80 * e2), "mylar_cap": (0, 0, 40 * e2), "bus_A": (0, 0, 110 * e2), "bus_B": (0, 0, 110 * e2), "bus_C": (0, 0, 110 * e2), "screws_term": (0, 0, 125 * e2), "screws_tap": (0, 0, 122 * e2), "so_": (0, 0, 135 * e2), "cell_tray": (0, 0, -60 * e2), "mylar_liner": (0, 0, -30 * e2)})
+                    off.update({k: x for k, x in up.items() if k not in off}); move(off); sc.render.filepath = f; bpy.ops.render.render(write_still=True)
+            print("FRAMES", v, flush=True)
         elif v == "corner":
             vis(keep=MODULE + ("cell_",), hide=("bus_", "screws_t", "so_", "mylar_cap")); set_scene(0.5, (140, -60, 190), (1, -0.9, 0.7)); cam((140, -62, 188), (0.8, -1.0, 0.75), 330, 60, 8); shot("v17b_10_corner")

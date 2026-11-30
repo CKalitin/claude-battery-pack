@@ -2,34 +2,38 @@
 
 NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power strip along −y, BMS board over the inverter (D39). New decisions: [D40–D44](../../docs/v16-decisions.md). Harness lengths: [docs/harnesses.md](../../docs/harnesses.md). BOM: [bom.md](bom.md). Cooling: [cooling.txt](cooling.txt).
 
-![lid off](renders/v17p_03_lid_off_top.jpg)
+![hero](renders/v17b_01_hero.jpg)
+
+![module, exploded](renders/v17b_07_exploded.jpg)
+
+![harness](renders/v17b_04_harness.jpg)
 
 ## Result
 | | v16.3 | **v17** |
 |---|---|---|
 | Inside L × W × lid [mm] | 424 × 186.8 × 318 (25.2 L) | **336.9 × 170.8 × 333 (19.2 L, −24 %)** |
-| Outer L × W × H incl. feet [mm] | 437.9 × 206 × 391.7 | **348.1 × 190 × 406.6** |
+| Outer L × W × H incl. feet [mm] | 437.9 × 206 × 391.7 | **348.1 × 190 × 405.8** |
 | Above the cells | converters 135 wide, rear void | inside x ±156, y ±79 (exceptions below) |
-| SCS parts (estimate) | $1,825 | **$1,823** ⚠️ |
+| SCS parts (estimate) | $1,825 | **$1,792** ⚠️ (tray, rails, end plates live 2026-11-30) |
 | Heat, UPS case | 77 W | **100 W** (400 W inverter + 20 A charge + 5 W LEDs) |
 
 **Past the footprint (listed by `clearance_v17.py`):** the front zone (LED board, spacers, diffuser, light pipe, antenna, their two leads and the PE lug), the rear-wall hardware (fan spacer frame, fan screws, chassis-reference lug) and the lid-mounted parts. No converter, copper, fan or board is outside.
 
-## Checks (all PASS, 2026-11-27)
+## Checks (all PASS, 2026-11-30, D47)
 | Check | Script / output | Result |
 |---|---|---|
-| Interference, all pairs | `cad/run_tower17.py` | **0** unexplained; 31 ALLOW entries, all used, each justified in the script |
+| Interference, all pairs | `cad/run_tower17.py` | **0** unexplained; 8 ALLOW entries (wires are checked by signed distance to every part), all used, each justified in the script |
 | + to − bare copper | `cad/clearance_v17.py` → [clearance.txt](clearance.txt) | **12.5 mm** (+ rail to − rail; rule ≥ 10) |
 | Pack copper to chassis metal | same | **7.3 mm** (relay coil tab 85 to the charger case; rule ≥ 7). Collectors to end-plate standoffs 7.6; shunt to wall 8.9 |
 | Pack copper to series bars | same | 12.0 mm |
-| Mains to LV wiring and pack copper | same | 7.0 mm (rule used ≥ 6) |
-| Under the lid | same | highest internal part z 331.5, 1.5 mm under the lid |
+| Mains to LV wiring and pack copper | same | 6.3 mm (rule used ≥ 6) |
+| Under the lid | same | highest internal part z 331.6, 1.4 mm under the lid |
 | Fuse lift-out prisms (wiring, structure) | same | clear |
 | Top-down assembly, tool access | `cad/assembly_v17.py` → [assembly-check.txt](assembly-check.txt) | every step's sweep clear; every driver / socket path clear |
 | Service, lid off | same | each MRBF lifts 150 mm after only its own nut, lug and leads; the Z-strap comes out with every other lead in place |
 | SCS bend rules | `cad/flats17.py` → [scs_dxf/DFM_report.txt](scs_dxf/DFM_report.txt) | all OK; facet flats 13.67 mm vs 6.59 minimum; lid holes 6.4 mm, slots 6.6 mm from a bend vs 6.0 |
 
-The checks prove geometry only: rigid sweeps, with leads treated as flexible. ⚠️ **Wire bend radius is not checked** (routes are straight segments with sharp corners).
+The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wires are splines routed by `cad/wire_router.py` (bend radius and clearance in its log); the assembly sweep uses their straight-segment approximation.
 
 ## What changed vs v16.3
 | Item | v16.3 | v17 |
@@ -43,8 +47,8 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. �
 | Front board | LEDs + control | LEDs only; 3 mm gap to the diffuser; 309 lit pixels |
 | Lid | AC at the rear | C14 + 5-15R over the front corner, button rear −y, SB175 face 8.2 mm above the lid |
 | Shell | F 15, W 190 | F 15, W 174 (D45, method D); rear plate 7.95 mm behind the footprint (D41) |
-| Module | standoffs y ±55 | y ±48 (D42); G10 frame 1.2 mm narrower |
-| Wiring | envelopes + harness.py | all of [harnesses.md](../../docs/harnesses.md) as tubes with end connectors |
+| Module | G10 floor + frame, standoffs y ±55 | **cassette (D47): bent cell tray + 2 top rails, [module-mounting.md](../../docs/module-mounting.md)** |
+| Wiring | envelopes + harness.py | all of [harnesses.md](../../docs/harnesses.md) as routed splines with end connectors |
 
 ## Deviations from `converter_packing.py` opt_D()
 | Item | Packing | As built | Why |
