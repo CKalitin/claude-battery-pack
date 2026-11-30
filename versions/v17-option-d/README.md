@@ -74,7 +74,7 @@ Shell first: body halves, rear plate. Then top-down:
 6. **2151 fuses** (30 A, 50 A). 7. **Node-A nut** with the GND ring. 8. **5191 + MRBF 250 A**, M10 nut.
 9. **Deck 2** (bench: inverter and BMS posts screwed from below; PP45, CN100, CN301, CN500 plugged in). Lower; 4 nylon M4.
 10. **Fan**: 4 M3 × 22 from inside into the tapped rear plate.
-11. **BMS board** onto its four 45 mm posts; 4 M3, head ≤ 6.8 mm, no washers at x 105.
+11. **BMS board** onto its four 45 mm posts; 4 M3: H201 metal with the chassis ring, H202–H204 **nylon M3 × 10, no washer**.
 12. **Charger leads:** P1b on relay 87 and its lug on the 2151 charger stud; P2 lug on node B (bottom).
 13. **Inverter leads:** P3 lug then the LOAD+ ring on the 2151 inverter stud, nut; P4 lug on node B (top), nut. P1b, P3 and GND lie on the deck-2 shelf: one tie every 50 mm through the hole pairs, heads up.
 14. **Signal harness:** J2–J8, shunt pair, relay coil, taps, chassis ring on the rear −y top screw, LED link, antenna; bundle ties.

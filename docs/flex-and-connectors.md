@@ -45,3 +45,8 @@ Before this batch: 18 of 26 leads under 3 × OD (worst A2 0.8, LED 0.9, P2 1.2).
 - ⚠️ Flex outline, stack and stiffener: pcb. Insertion depth unmeasured (measure a real FH12).
 - ⚠️ A skewed tail can bridge two neighbouring cell taps (0.25 mm, 3.2–3.65 V) through the necks; not verified that the necks open.
 - ⚠️ Flex behaviour over the rear end plate with the cells growing 2.85 mm: the tail has slack in the vertical part, not simulated.
+
+## 6. LED board ground fuse (Chris, 2026-11-30)
+- Schurter SPT 5 × 20 pigtail 5 A (0001.2511.PT) in LED GND, beside J1 on the board's back; UL breaking 1500 A at 150 VDC (2014 sheet, ⚠️ not the current one) against an estimated 330–420 A: 3.6–4.5 ×. Opens slowly (minutes) on a few amps of fault. Not covered: +5 V and DATA. **Double fault (LED GND on chassis while B+ is on chassis):** pixels see about 9.6 V reversed (untested); DATA limited to 17.8 mA by 680 Ω (buffer abs max 25); +5 V may be back-fed past the eFuse's OUT limit. Accepted by default; the BQ half of the interlock still opens the contactor on a +5 V overvoltage (E1).
+- BMS top screws at H202–H204: nylon M3 × 10, no washer. Keep-out round holes: head/washer/hex + 1.0 mm on every layer; H202–H204 as built are 3.5 mm (GND, +BATT on In2), rev C 4.0.
+
