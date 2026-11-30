@@ -891,9 +891,9 @@ def relay():
 # Molex Mini-Fit Jr 5569 right-angle headers (tin), courtyards from pcb's placement (spec/requests/pcb-bms-minifit.md, 2026-11-29)
 # J6 is a 2x3 (0039300060) so the relay harness can't mate with J3 or J5 (keying, pcb 2026-11-29)
 BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), depth); agreed with pcb 2026-11-30 (rev B in progress)
-    "jg": ("-y", (-94.25, -87.75), 22.34), "j2": ("-y", (-85.1, -66.0), 22.34), "j5": ("-y", (12.66, 23.34), 22.34), "j4": ("-y", (84.25, 90.75), 22.34),
+    "j2": ("-y", (-85.1, -66.0), 22.34), "j5": ("-y", (12.66, 23.34), 22.34), "j4": ("-y", (84.25, 90.75), 22.34),
     "j3": ("-y", (92.9, 107.8), 22.34), "j6": ("+y", (-70.45, -55.55), 22.34), "j7": ("+y", (-48.25, -41.75), 22.34),
-    "j8": ("-x", (4.25, 10.75), 22.34), "j9": ("+y", (66.75, 73.25), 22.34),
+    "j8": ("-x", (4.25, 10.75), 22.34),
 }
 MF_H = 13.8                                                      # mated height above the board (Molex 55690002-SD)
 MF_PLUG = 14.0                                                   # 5557 receptacle + latch past the board edge ⚠️ envelope
@@ -918,7 +918,8 @@ def bms():
     p = {}
     p["bms_posts"] = Compound([hexz(x, y, Z_D2, Z_BMS, 5.0) - cyl_z(x, y, Z_D2 - 1, Z_BMS + 1, 1.45) for (x, y) in BMS_HOLE_XY])
     p["screws_bms_bot"] = Compound([cyl_z(x, y, Z_DECK2 - 2.0, Z_DECK2, 2.8) + cyl_z(x, y, Z_DECK2, Z_D2 + 6.0, 1.45) for (x, y) in BMS_HOLE_XY])
-    p["screws_bms"] = Compound([cyl_z(x, y, Z_BMST, Z_BMST + 2.0, 2.8) + cyl_z(x, y, Z_BMS - 6.0, Z_BMST, 1.45) for (x, y) in BMS_HOLE_XY])
+    lift = [0.8, 0.0, 0.0, 0.0]                                    # M3 chassis ring under the head at H201
+    p["screws_bms"] = Compound([cyl_z(x, y, Z_BMST + l, Z_BMST + 2.0 + l, 2.8) + cyl_z(x, y, Z_BMS - 6.0, Z_BMST + l, 1.45) for (x, y), l in zip(BMS_HOLE_XY, lift)])
     x0, x1, y0, y1 = BMS
     pcb = box(x0, x1, y0, y1, Z_BMS, Z_BMST)
     pcb = fillet(pcb.edges().filter_by(Axis.Z), 1.5)

@@ -80,9 +80,9 @@ PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1)
 R2 = math.sqrt(0.5)
 DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
         "w_h2_bplus_a": (NY, PY, 3), "w_h2_bplus_b": (NY, NY, 4), "w_h2_load_a": (PX, PY, 2), "w_h2_load_b": (NY, NY, 4),
-        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, NY, 5), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
+        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, (-0.866, -0.5, 0.0), 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PX, 5), "w_h5_acsense_b": (NX, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
-        "w_h4_ntc": (PY, NX, 5), "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, NZ, 8), "w_a2_ac_out": (PX, NZ, 5),
+        "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, NZ, 8), "w_a2_ac_out": (PX, NZ, 5),
         "w_a3_pe_in": (NY, NZ, 5), "w_a3_pe_out": (NY, NZ, 5)}
 
 def aimed(name, pts):
@@ -159,7 +159,6 @@ def build(solids=True):
     p["plug_led"] = box(t.XL0 - 6.0, t.XL0, t.LED_HDR_Y - 6.0, t.LED_HDR_Y + 6.0, 298.0, 308.0)
     for n, (x, y) in t.RELAY_PINS.items():
         p[f"plug_relay_{n}"] = box(x - 4.25, x + 4.25, y - 3.25, y + 3.25, 266.0, 286.0) - box(x - 3.2, x + 3.2, y - 0.5, y + 0.5, 265.0, 274.0)
-    p["ntc_probe"] = box(92.0, 100.0, 57.5, 62.5, 314.0, 319.0)
 
     # ------------------------------------------------ DC power (10 AWG fine strand, r 2.9)
     R10 = 2.9
@@ -184,7 +183,7 @@ def build(solids=True):
     rec("H1", "shunt module PCB (solder) -> J2", wire("w_h1_shunt", pts, rb(8, "22")))
 
     # ------------------------------------------------ H2 power taps: B+ and LOAD+ -> J3 (right), node A GND + chassis -> JG (left), 18 AWG, fused at the source
-    j3, jg = J["j3"], J["jg"]
+    j3 = J["j3"]
     xl, xb, xg = j3[0] - 4.2, j3[0], j3[0] + 4.2
     p["fuseholder_bplus"] = box(108.0, 118.4, -66.0, -26.4, 310.8, 321.2)
     a = [e_bp, (120.0, 8.0, 288.0), (114.5, 0.0, 300.0), (113.0, -12.0, 311.0), (113.2, -26.4, 316.0)]
@@ -205,8 +204,11 @@ def build(solids=True):
     m = cyl_x(xi + 1.0, xi + 1.8, y, z, 5.0) - cyl_x(xi, xi + 3, y, z, 2.1)
     p["ring_chassis"] = m + box(xi + 1.0, xi + 1.8, y + 4.0, -68.0, z - 2.5, z + 2.5)
     p["w_ring_chassis"] = cyl_y(xi + 1.9, -68.0, -62.0, z, 2.4)
-    a = [(xi + 2.2, -62.0, z), (-156.0, -52.0, 310.0), (-142.0, -56.0, 316.0), (-122.0, -62.0, 320.0), (-104.0, -58.0, 324.0), (jg[0], -47.0, 328.0), jg]
-    rec("H2b", "J210-1 -> chassis ring (rear -y top screw)", wire("w_h2b_chassis", a, rb(1, "22")))
+    hx, hy = t.BMS_HOLE_XY[0]
+    cu, bar, e_ch = ring(hx, hy, t.Z_BMST, -150.0, 3.6, 1.6, L=11.0, r_barrel=2.0)                  # M3 ring on the plated hole H201 (chassis)
+    p["ring_chassis_bms"], p["w_ring_chassis_bms"] = cu, bar
+    a = [(xi + 2.2, -62.0, z), (-156.0, -52.0, 310.0), (-142.0, -56.0, 316.0), (-122.0, -62.0, 320.0), (-126.0, -52.0, 326.0), (-116.0, -30.0, 327.0), e_ch]
+    rec("H2b", "BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw)", wire("w_h2b_chassis", a, rb(1, "22")))
 
     # ------------------------------------------------ H3 outputs: GV14 flying leads -> J4; relay coil + AC sense -> J6; CN301 -> J7
     j4 = J["j4"]
@@ -229,14 +231,12 @@ def build(solids=True):
     rec("H3", "J7 -> inverter CN301", wire("w_h3_cn301", pts, rb(2, "22")))
 
     # ------------------------------------------------ H4: button (lid) -> J8, LED board -> J5, box NTC -> J9
-    j8, j5, j9 = J["j8"], J["j5"], J["j9"]
+    j8, j5 = J["j8"], J["j5"]
     pts = [(-120.0, -47.0, LID_IN - 30.0), (-121.0, -46.0, 296.0), (-128.0, -36.0, 300.0), (-131.0, -10.0, 318.0), (-131.0, j8[1], j8[2]), j8]
     rec("H4", "lid button -> J8", wire("w_h4_btn", pts, rb(2, "22")), lid=True)
     pts = [j5, (18.0, -39.0, 327.0), (19.0, -42.0, 320.0), (24.0, -32.0, 317.0), (36.0, -24.5, 317.0), (70.0, -24.5, 316.0), (100.0, -23.5, 320.0), (113.0, -23.0, 324.5), (126.0, -32.0, 324.0), (140.0, -42.0, 319.0),
            (152.0, -52.0, 318.0), (t.XL0 - 3.0, -60.0, 316.0), (t.XL0 - 3.0, -60.0, 308.0)]
     rec("H4", "J5 -> LED board header", wire("w_h4_led", pts, rb(3, "22")))
-    pts = [j9, (72.0, 66.0, 326.0), (80.0, 66.0, 320.0), (92.0, 60.0, 316.5)]
-    rec("H4", "J9 -> box-air NTC", wire("w_h4_ntc", pts, rb(2, "22")))
 
     # ------------------------------------------------ H6 fan -> CN100, H7 antenna
     pts = [(t.FAN_X0 + t.FAN40[1], 17.0, 284.0), (-128.0, 22.0, 286.0), (-108.0, 32.0, 292.0), (-94.0, 32.0, 292.0 + dz)]

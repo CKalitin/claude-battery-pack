@@ -58,13 +58,13 @@ No power current on the board. The CAN transceiver and the pack-fan header are d
 | Mounting | 4 × M3 at (−100, −16.5), (105, 7), (−100, 40), (105, 40) on 45 mm hex posts from deck 2; heads ≤ 6.8 mm, no washers at x 105. No bridge, no standoffs. 39 Hz first mode (pcb hand calc) | tower17.py |
 | Plug room | ≈ 14 mm past each edge on −x, ±y. **No connector on +x** (lid inlet body from x 120.5). SB175 limits −y headers to x ≤ −66 or ≥ 2 | pcb / main-battery 2026-11-30 |
 | Connectors | **One per destination**, **Molex Mini-Fit Jr 5569 right-angle, tin, with pegs**; cables 5557 receptacles + **tin** crimps 39-00-0038 (18–24 AWG); never mix gold and tin. J1 stays the Hirose FH12-12S-0.5SH(55) flex FPC; J10 USB-C GCT USB4105-GF-A (bench only, lid off). Pin maps in spec/requests/pcb-bms-minifit.md; **J2 pin order ⚠️ Chris to confirm** (1 +5V, 2 NSS, 3 SCK, 4 MOSI, 5 GND, 6 MISO, 7 OC, 8 spare) | pcb B13/B14 |
-| Connector positions (rev B, pcb v1) | −x: J1 y 24.5 (centre), J8 button 2×1 y 4.25…10.75. −y: **J210 chassis 2×1** x −94.25…−87.75; J2 shunt 2×4 −85.1…−66.0; J5 LED 2×2 12.7…23.3; J4 GV14 2×1 84.25…90.75; **J3 2×3** 92.9…107.8 (2 B+, 4 LOAD+, 6 GND; 1/3/5 open). +y: J6 2×3 −70.45…−55.55, J7 CN301 −48.25…−41.75, J9 NTC 66.75…73.25. J10 USB-C x ≈ 5. U.FL ≈ (60, 11) ⚠️ pcb to confirm | pcb 2026-11-30 |
+| Connector positions (rev B, pcb v1) | −x: J1 y 24.5 (centre), J8 button 2×1 y 4.25…10.75. −y: J2 shunt 2×4 −85.1…−66.0; J5 LED 2×2 12.7…23.3; J4 GV14 2×1 84.25…90.75; **J3 2×3** 92.9…107.8 (2 B+, 4 LOAD+, 6 GND; 1/3/5 open). +y: J6 2×3 −70.45…−55.55, J7 CN301 −48.25…−41.75, J10 USB-C x ≈ 5. U.FL ≈ (60, 11) ⚠️ pcb to confirm | pcb 2026-11-30 |
 | Antenna | U.FL coax from the WROOM-1U to a flex antenna behind the clear acrylic light-pipe slot in the front plate, as in v16; ≈ 150–200 mm coax ⚠️. The lid and shell are aluminium, so a PCB antenna under the lid won't radiate | signal-wiring.md |
 | Taps | B+ = in-bar after the main fuse, before the GV14; LOAD+ = 2151 inverter-fuse stud. 18 AWG. **B+ fuse 5 A ATM** (was 2 A: the GV14's 3.9 A, 75 ms pick-up is 195 % of a 2 A fuse; 5 A still protects 18 AWG). LOAD+ fuse 2 A ATM (precharge peak 1.46 A) | signal-wiring.md §3b–3d; pcb 2026-11-27 |
-| IMD chassis reference | One 22 AWG lead from **J210-1** to an M4 ring under the rear-plate −y top screw (z 312.35; D44). GND stays in J3 with B+ (split would lose the return path when J2 is out, pcb) | harnesses.md H2b |
+| IMD chassis reference | One 22 AWG lead from **H201** (plated M3 hole (−100, −16.5), ring lug) to an M4 ring under the rear-plate −y top screw (z 312.35; D44). GND stays in J3 with B+ (split would lose the return path when J2 is out, pcb) | harnesses.md H2b |
 
 ### 4b. Electrical simplification, accepted 2026-11-30 (lanes/pcb/bms/design/simplification.md)
-202 → 169 placed parts, 78 → ≈ 71 unique, 11 → 9 connectors. J209 cut (provisional, Chris's call; TH1301 serves), J210 cut (plated M3 hole at (−100, −16.5) + ring lug on the same 22 AWG chassis lead). Not cut: 5 flex NTCs (needs Chris to drop 2), AC sense, two-FET GV14 interlock, USB-C. Routing waits for the schematic review.
+As built (pcb, ERC 0): **174 fitted parts (was 200), 70 unique (was 78), 9 connectors (was 11)**; the 4 gate buffers and R502 stay. J209 cut (provisional, Chris's call; TH1301 serves), J210 cut (plated M3 hole at (−100, −16.5) + ring lug on the same 22 AWG chassis lead). Not cut: 5 flex NTCs (needs Chris to drop 2), AC sense, two-FET GV14 interlock, USB-C. Routing waits for the schematic review.
 
 ### 4a. BMS interface lock (2026-11-30, before simplification and routing)
 Dimensions, mounting and connector spots above are **locked**; simplification may only shrink the board or drop a connector, and then main-battery moves the posts. Connector spots minimise the wire runs (model lengths, connector to device end, mm; total 1,649 mm + 3 × 40 mm fuse holders = 1,769 mm; iteration 1 (rev A spots) was 2,101 mm for the same runs):
@@ -82,8 +82,7 @@ Dimensions, mounting and connector spots above are **locked**; simplification ma
 | J6-5 AC sense | 88 | + 40 mm holder |
 | J7 CN301 | 108 |  |
 | J8 button | 94 | +150 lid loop |
-| J9 NTC | 57 |  |
-| J210 chassis | 96 |  |
+| Chassis (H201 plated hole) | 96 | M3 ring lug |
 | USB | — | bench only |
 | U.FL antenna | 127 |  |
 
