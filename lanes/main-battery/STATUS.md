@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: full run with the P3 fix and the +17 flex spine; pcb flex layout draft, PCBWay price review.
+Current task: run with LED header at -72.96, P3 clear of the fuse lift, flex spine +17 (checks in progress); pcb LED board routing.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: run result; next batch: flex spine to y +17 (pcb idea), LOAD+ holder, lid stowage; pcb flex electrical design.
-Last result: deck-2 module passes the top-down assembly sweep; 1 overlap (tie) + P3 outside the footprint by 0.7 mm left; P2/P4 bends now 2.3–2.4 × OD (were 1.2 / 0.6).
+Last result: last finished run: 0 interferences, all clearance PASS but fuse lift-out (P3 50 mm3, fixed); P2/P4 bends 2.2+ × OD; A2 outlet lead still 0.8.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
