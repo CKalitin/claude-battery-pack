@@ -135,6 +135,8 @@ def tool_check(cyl, placed, skip):
     bad = []
     cb = cyl.bounding_box()
     for pn, ps in placed.items():
+        if pn == "flex_ccs":                                        # laid over after the screws (flexible, unplugged until then)
+            continue
         if pn.startswith(skip):
             continue
         v = 0.0
