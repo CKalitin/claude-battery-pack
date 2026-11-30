@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: iteration 4: captive bolts, SB175 contact fit, fuse holder ties, wire bends; pcb applying schematic fixes before routing.
+Current task: iteration 4: hex pockets + serrated-flange bolts instead of carriage bolts, SB175 neck holes, B+ fuse holder on the BMS post; rebuild and checks running; pcb on E1-E4.
 Blockers: none. Waiting: Docan (confirm LF105, quote says 314Ah), Zep (NextPCB sponsorship reply).
 Next step: pcb updates schematic → independent electrical + CAD review (pass 3) → harness update. Fallback while waiting: docs and render review.
 Last result: review pass 3: schematic 0 blockers, 4 majors (sent to pcb); mechanics NOT orderable: carriage bolts in round holes, SB175 contact neck needs Ø8.3, fuse holders unheld.

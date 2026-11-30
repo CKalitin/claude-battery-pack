@@ -83,7 +83,7 @@ STEPS = [
     ("1 pack module (bench) lowered into the body", ("cell_", "g10_spacers", "module_endplates", "tnuts", "rods", "rodnuts", "cell_tray", "mylar_liner", "mylar_cap", "rail_neg", "rail_pos",
         "so_deck1", "so_rail_studs", "screws_hold", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap", "flex_ccs",
         "bus_pack_pos", "bus_pack_neg", "bolt_nodeA", "bolt_5191", "panel_standoffs"), UP, 360.0,
-        "carriage bolts into the two flange square holes before the straps go on (M8 node A, M10 5191)"),
+        "serrated-flange bolts (DIN 6921, M8 node A, M10 5191) up through the two strap flanges before the straps go on; Kapton tape over the heads keeps them up until the nuts are on"),
     ("2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) "
         "lowered; 7 screws into the module standoffs",
         ("deck1", "charger_npb360", "term_chg", "screws_chg", "relay_", "screws_relay", "bay_standoffs", "screws_bay_bot", "posts_d2", "screws_d2_bot",
@@ -96,7 +96,7 @@ STEPS = [
     ("5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above",
         ("g10_bay", "shunt_", "sb175", "hw_sb", "contactor", "hw_ct", "nut_ct", "bus_mod", "bs2151_strap",
          "bs2151_body", "bs2151_stud", "bolt_2151", "nut_2151_m10", "bolt_nodeB", "bolt_foot", "screws_bay_top"), UP, 360.0,
-        "on the bench: contactor and SB175 nuts under the plate; 2151 M10 thin nut before the SB175"),
+        "on the bench: contactor and SB175 nuts under the plate; hex bolts (node B M8, 2151 M10, foot M6) dropped head-up into their hex pockets, Kapton over the heads; 2151 M10 thin nut before the SB175"),
     ("5b 2151 MRBF fuses (30 A, 50 A) onto their studs", ("bs2151_fuse",), UP, 150.0, ""),
     ("6 node-A nut + GND ring", ("ring_neg_gnd", "w_ring_gnd", "nut_nodeA"), UP, 120.0, ""),
     ("7 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut", ("bs5191_", "nut_5191"), UP, 200.0, ""),

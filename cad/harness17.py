@@ -79,7 +79,7 @@ def spline_tube(pts, r):
 PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
 R2 = math.sqrt(0.5)
 DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
-        "w_h2_bplus_a": (NY, PY, 3), "w_h2_bplus_b": (NY, NY, 4), "w_h2_load_a": (PX, PY, 2), "w_h2_load_b": (NY, NY, 4),
+        "w_h2_bplus_a": (NY, PZ, 3), "w_h2_bplus_b": (PZ, NY, 3), "w_h2_load_a": (PX, PY, 2), "w_h2_load_b": (NY, NY, 4),
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, (-0.866, -0.5, 0.0), 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PX, 5), "w_h5_acsense_b": (NX, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, NZ, 8), "w_a2_ac_out": (PX, NZ, 5),
@@ -185,9 +185,9 @@ def build(solids=True):
     # ------------------------------------------------ H2 power taps: B+ and LOAD+ -> J3 (right), node A GND + chassis -> JG (left), 18 AWG, fused at the source
     j3 = J["j3"]
     xl, xb, xg = j3[0] - 4.2, j3[0], j3[0] + 4.2
-    p["fuseholder_bplus"] = box(108.0, 118.4, -66.0, -26.4, 310.8, 321.2)
-    a = [e_bp, (120.0, 8.0, 288.0), (114.5, 0.0, 300.0), (113.0, -12.0, 311.0), (113.2, -26.4, 316.0)]
-    a2 = [(113.2, -66.0, 316.0), (112.0, -73.0, 319.0), (105.0, -70.0, 325.0), (xb, -54.0, 330.0), (xb, j3[1], j3[2])]
+    p["fuseholder_bplus"] = box(109.2, 119.6, -9.0, 6.0, 284.0, 323.6)              # vertical beside the BMS post (105, 7): one tie round both
+    a = [e_bp, (121.5, 13.0, 284.5), (119.0, 8.0, 281.0), (114.4, -1.5, 279.0), (114.4, -1.5, 284.0)]
+    a2 = [(114.4, -1.5, 323.6), (114.4, -8.0, 328.5), (110.0, -22.0, 330.0), (xb, -40.0, 330.0), (xb, j3[1], j3[2])]
     La = wire("w_h2_bplus_a", a, rb(1, "18")); L = La + wire("w_h2_bplus_b", a2, rb(1, "18")) + 39.6
     rec("H2", "B+: strap-top ring -> 5 A ATM holder -> J3-1", L, note=f"holder starts {La:.0f} mm from the ring")
     p["fuseholder_load"] = box(84.0, 94.4, -70.4, -30.8, 291.0, 306.0)

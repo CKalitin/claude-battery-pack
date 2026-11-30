@@ -27,7 +27,7 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power str
 | Pack copper to chassis metal | same | **7.3 mm** (relay coil tab 85 to the charger case; rule ≥ 7). Collectors to end-plate standoffs 7.6; shunt to wall 8.9 |
 | Pack copper to series bars | same | 12.0 mm |
 | Mains to LV wiring and pack copper | same | 6.3 mm (rule used ≥ 6) |
-| Under the lid | same | highest internal part z 336.7 (BMS connectors), 1.0 mm under the lid (inside z 337.7) |
+| Under the lid | same | highest internal part: see clearance.txt (under 1 mm) (inside z 337.7) |
 | Fuse lift-out prisms (wiring, structure) | same | clear |
 | Top-down assembly, tool access | `cad/assembly_v17.py` → [assembly-check.txt](assembly-check.txt) | every step's sweep clear; every driver / socket path clear |
 | Service, lid off | same | each MRBF lifts 150 mm after only its own nut, lug and leads; the Z-strap comes out with every other lead in place |
@@ -66,18 +66,18 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 
 ## Assembly order (checked by `cad/assembly_v17.py`)
 Shell first: body halves, rear plate. Then top-down:
-1. **Pack module** (bench): carriage bolts into the two flange square holes (M8 node A on the −, M10 5191 on the +) before the straps go on. Lower into the body, 4 M4 up into captive nylocs.
+1. **Pack module** (bench): serrated-flange bolts (DIN 6921: M8 node A on the −, M10 5191 on the +) up through the strap flanges, Kapton over the heads, before the straps go on (the serrations hold the head: thread torque is ≈ a third of what the head can react; hold the thread end with pliers to start). Lower into the body, 4 M4 up into captive nylocs.
 2. **Deck 1** (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a / P2 in the terminal block, P1a on relay 30). Lower, feed the flex tail through its slot, 7 screws. Then the C13 slides in.
 3. **LED board, 4 spacers, diffuser** in front of the module; M3 from the front.
 4. **Front plate + light pipe**, then the rubber edge trim pushed up onto the four legs (it blocks the plate if fitted first).
-5. **Power bay** (bench, upside down: contactor and SB175 nuts under the plate; 2151 M10 thin nut before the SB175). Lower onto the standoffs, shunt node-A hole over its bolt; 5 screws.
+5. **Power bay** (bench, upside down: contactor and SB175 nuts under the plate; hex bolts in hex pockets cut in the bay plate, bearing on the copper (node B M8, 2151 M10, foot M6); 2151 M10 thin nut before the SB175). Lower onto the standoffs, shunt node-A hole over its bolt; 5 screws.
 6. **2151 fuses** (30 A, 50 A). 7. **Node-A nut** with the GND ring. 8. **5191 + MRBF 250 A**, M10 nut.
 9. **Deck 2** (bench: inverter and BMS posts screwed from below; PP45, CN100, CN301, CN500 plugged in). Lower; 4 nylon M4.
 10. **Fan**: 4 M3 × 22 from inside into the tapped rear plate.
 11. **BMS board** onto its four 45 mm posts; 4 M3, head ≤ 6.8 mm, no washers at x 105.
 12. **Charger leads:** P1b on relay 87 and its lug on the 2151 charger stud; P2 lug on node B (bottom).
 13. **Inverter leads:** P3 lug then the LOAD+ ring on the 2151 inverter stud, nut; P4 lug on node B (top), nut. P1b, P3 and GND lie on the deck-2 shelf: one tie every 50 mm through the hole pairs, heads up.
-14. **Signal harness:** J2–J10, shunt pair, relay coil, taps, chassis ring on the rear −y top screw, NTC, LED link, antenna; bundle ties.
+14. **Signal harness:** J2–J8, shunt pair, relay coil, taps, chassis ring on the rear −y top screw, LED link, antenna; bundle ties.
 15. **Z-strap** (service disconnect) with the B+ ring under its foot nut.
 16. **PE lug** on the front +y top screw.
 17. **Lid:** wire inlet, outlet, PE and button beside the pack (150 mm loops), close.

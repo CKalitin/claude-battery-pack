@@ -31,7 +31,7 @@ Z_SHT = Z_P1 + CU                                 # shunt bar top
 SBN, SBP = (SB_C[0] - 13.4, SB_C[1]), (SB_C[0] + 13.4, SB_C[1])      # SB175 busbar contacts, pitch 26.8 (UNCONFIRMED)
 X2151, Y2151 = 11.0, -47.0                        # 2151 M10 hole; fuses at x 45.2 (charger) and 71.4 (inverter)
 ST_CHG, ST_INV = (X2151 + 34.2, Y2151), (X2151 + 60.4, Y2151)
-CT = (125.7, -47.4)
+CT = (125.3, -47.4)
 A45 = 13.35 / math.sqrt(2)
 T1, T2 = (CT[0] + A45, CT[1] + A45), (CT[0] - A45, CT[1] - A45)      # A1 (+, line) and A2 (-, load): flange ears share the A1-A2 axis (Sensata p.3), so the whole part turns 45 deg
 X5191, Y5191 = 123.0, -2.0                        # 5191 M10 hole on the pack+ flange, block along +y
@@ -48,7 +48,7 @@ def pack_straps():
     for k in (6, 7):
         pos -= cyl_z(t.cell_x[k], t.cell_pos_y(6), Z_BB - 1, zt + 1, 3.3)
     pos -= cyl_z(*t.tap_pts()[4], Z_BB - 1, zt + 1, 1.25)
-    pos -= cyl_z(X5191, Y5191, Z_P0 - 1, Z_P1 + 1, 4.9)
+    pos -= cyl_z(X5191, Y5191, Z_P0 - 1, Z_P1 + 1, 5.25)
     neg = box(-140.5, t.cell_x[1] + t.BB_W / 2, -46.0, -21.0, Z_BB, zt)
     neg += box(-115.0, -88.0, -71.0, -46.0, Z_BB, zt)                                # arm over the cell edge to the riser
     neg += zbend_y(-71.0, -48.5, -115.0, -1, zt, Z_P0, -147.5)                       # riser x -119.4..-116.3, flange = shunt node A seat
@@ -61,19 +61,19 @@ def pack_straps():
 def bay_copper():
     p = {}
     nr = box(-92.0, -70.0, -73.0, -45.0, Z_P0, Z_P1) + box(-92.0, -39.0, -58.0, -39.0, Z_P0, Z_P1)       # 19 mm: 2.9 A/mm2 at 175 A
-    for (x, y), r in ((NODE_B, 4.3), (SBN, 3.3)):
+    for (x, y), r in ((NODE_B, 4.3), (SBN, 4.15)):
         nr -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
     p["bus_mod_neg"] = nr
     u = lambda c: CT[0] + CT[1] + c * math.sqrt(2)                 # x + y on the line at distance c from the barrier centre line
     k = u(-5.0)                                                     # rail ends 5 mm short of the contactor barrier's centre line
     pts = [(-26.5, -57.0), (100.0, -57.0), (108.0, -66.5), (124.5, -66.5), (124.5, k - 124.5), (k + 37.0, -37.0), (-26.5, -37.0)]
     pr = Pos(0, 0, Z_P0) * extrude(Polygon(*pts, align=None), CU) + box(-4.0, 26.0, -57.0, -29.0, Z_P0, Z_P1)      # widened at the 2151 M10 hole
-    for (x, y), r in ((SBP, 3.3), ((X2151, Y2151), 4.9), (T2, 4.3)):
+    for (x, y), r in ((SBP, 4.15), ((X2151, Y2151), 5.25), (T2, 4.3)):
         pr -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
     p["bus_mod_pos"] = pr
     k = u(5.0)
     ib = Pos(0, 0, Z_P0) * extrude(Polygon((133.3, 6.0), (133.3, -25.0), (126.0, -30.0), (126.0, k - 126.0), (k + 46.0, -46.0), (152.0, -46.0), (152.0, 6.0), align=None), CU)
-    for (x, y), r in ((T1, 4.3), (FOOT, 3.2)):
+    for (x, y), r in ((T1, 4.3), (FOOT, 3.3)):
         ib -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
     p["bus_mod_in"] = ib
     z1 = ZF + CU
@@ -87,7 +87,9 @@ def bay_plate():
     pl = box(-150.0, 152.0, -t.FY, -20.0, Z_PL, Z_P0) + box(136.0, 152.0, -20.0, 7.0, Z_PL, Z_P0)
     pl -= box(-151.0, -111.0, -73.0, -46.0, Z_PL - 1, Z_P0 + 1)                      # pack- riser / flange / node A head
     pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.3)                               # passage for the deck-2 post
-    holes = [(NODE_B, 4.3), (SBN, 3.3), (SBP, 3.3), ((X2151, Y2151), 4.9), (T1, 4.3), (T2, 4.3), (FOOT, 3.2)]
+    holes = [(SBN, 4.15), (SBP, 4.15), (T1, 4.3), (T2, 4.3)]
+    for (x, y), sz in ((NODE_B, "M8"), ((X2151, Y2151), "M10"), (FOOT, "M6")):
+        pl -= hexz(x, y, Z_PL - 1, Z_P0 + 1, HEX[sz][1] + 0.3)
     for (x, y), r in holes:
         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, r)
     for (x, y) in BAY_SO:
@@ -101,9 +103,18 @@ def standoffs():
     bot = Compound([cyl_z(x, y, Z_DECK1 - 2.4, Z_DECK1, 3.8) + cyl_z(x, y, Z_DECK1, Z_D1 + 8.0, 1.95) for (x, y) in BAY_SO])
     return so, top, bot
 
-def carriage(x, y, r, rh, z_under, z_top):
-    """Carriage bolt: head under the copper or plate (underside z_under), shank up to z_top."""
-    return cyl_z(x, y, z_under - 4.2, z_under - 0.01, rh) + cyl_z(x, y, z_under - 0.05, z_top, r)
+# hex heads (ISO 4017: AF, head height) sit in hex pockets cut in the bay plate, bearing on the copper: held against rotation, no G10 in the clamp.
+# serrated-flange bolts (DIN 6921: flange dia, AF, height) under the two pack-strap flanges, where no plate is below.  nominal sizes from the standards (est.) ⚠️
+HEX = {"M6": (3.0, 10.0, 4.0), "M8": (4.0, 13.0, 5.3), "M10": (4.985, 16.0, 6.4)}           # thread r, AF, head height
+FLG = {"M8": (4.0, 17.9, 13.0, 8.1), "M10": (4.985, 21.8, 15.0, 9.2)}                       # thread r, flange dia, AF, total head height
+CLR = {"M6": 3.3, "M8": 4.3, "M10": 5.25}                                                    # clearance-hole radius in copper
+def hexbolt(x, y, size, z_under, z_top):
+    """Hex head bolt: head underside of the copper at z_under (pocket in the G10), shank up to z_top."""
+    r, af, k = HEX[size]
+    return hexz(x, y, z_under - k, z_under, af) + cyl_z(x, y, z_under - 0.05, z_top, r)
+def flangebolt(x, y, size, z_under, z_top):
+    r, d, af, k = FLG[size]
+    return cyl_z(x, y, z_under - 3.0, z_under - 0.01, d / 2) + hexz(x, y, z_under - k, z_under - 3.0, af) + cyl_z(x, y, z_under - 0.05, z_top, r)
 
 def shunt():
     x0, x1, y0, y1 = SH
@@ -124,8 +135,8 @@ def sb175():
     p["sb175_housing"] = h
     for n, (x, y) in (("neg", SBN), ("pos", SBP)):
         p[f"sb175_contact_{n}"] = box(x - 6.35, x + 6.35, y - 6.35, y + 6.35, Z_P1, zb)
-        p[f"hw_sb_stud_{n}"] = cyl_z(x, y, Z_PL - 7.0, Z_P1, 3.175)
-        p[f"hw_sb_nut_{n}"] = cyl_z(x, y, Z_PL - 5.6, Z_PL, 6.4) - cyl_z(x, y, Z_PL - 8, Z_PL + 1, 3.175)
+        p[f"hw_sb_stud_{n}"] = cyl_z(x, y, Z_P1 - 4.57, Z_P1, 4.05) + cyl_z(x, y, Z_P1 - 25.4, Z_P1, 3.175)      # 180BBS: knurled neck Ø8.1 (scaled, ⚠️) x 4.57 and 25.4 stud (Anderson SB175 sheet)
+        p[f"hw_sb_nut_{n}"] = (cyl_z(x, y, Z_PL - 1.6, Z_PL, 9.0) + cyl_z(x, y, Z_PL - 7.6, Z_PL - 1.6, 6.4)) - cyl_z(x, y, Z_PL - 30, Z_PL + 1, 3.175)      # M6/¼ washer Ø18 + lock nut
     return p
 
 # Sensata GV14 datasheet p. 3, upright mount (verified 2026-11-30)
@@ -145,7 +156,7 @@ def contactor():
     for (x, y) in (T1, T2):
         b += cyl_z(x, y, Z_P1, Z_P1 + 2.0, 8.0)
         b -= cyl_z(x, y, Z_P1 - 1, Z_P1 + 12.0, 4.0)
-    b += Pos(cx, cy, 0) * (Rot(0, 0, -45) * (box(-16.0, 16.0, -3.4, 3.4, Z_P0 - 1.5, Z_P1 + 2.0) + box(-16.0, 16.0, -1.0, 1.0, Z_P1 - (GV14["over"] - GV14["seat"]), Z_P1)))      # barrier, 16.8 past the seat
+    b += Pos(cx, cy, 0) * (Rot(0, 0, -45) * (box(-16.0, 16.0, -3.4, 3.4, Z_P1 - 7.5, Z_P1 + 2.0) + box(-16.0, 16.0, -1.0, 1.0, Z_P1 - (GV14["over"] - GV14["seat"]), Z_P1)))      # barrier, 16.8 past the seat
     p = {"contactor_gv141bax": b}
     for i, (x, y) in enumerate((T1, T2)):
         p[f"hw_ct_stud_{i}"] = cyl_z(x, y, Z_P1 - GV14["stud"], Z_P1 + 12.0, 4.0)        # M8 stud
@@ -160,23 +171,23 @@ def fuse_blocks():
     parts, studs, _ = bs_block("2151", X2151, Y2151, Z_P1, d=(1, 0), prefix="bs2151")
     assert abs(studs[0][0] - ST_CHG[0]) < 1e-6 and abs(studs[1][0] - ST_INV[0]) < 1e-6
     p.update({k: v for k, (v, r) in parts.items()})
-    # M10 studs of the two blocks: carriage bolts from under the copper
-    p["bolt_5191"] = carriage(X5191, Y5191, 4.75, 11.0, Z_P0, Z_P1 + 15.0)
-    p["nut_5191_m10"] = cyl_z(X5191, Y5191, Z_P1 + 2.5, Z_P1 + 10.5, 9.25) - cyl_z(X5191, Y5191, Z_P1, Z_P1 + 12, 4.75)
-    p["bolt_2151"] = carriage(X2151, Y2151, 4.75, 12.0, Z_PL, Z_P1 + 14.0)
-    p["nut_2151_m10"] = cyl_z(X2151, Y2151, Z_P1 + 2.5, Z_P1 + 7.5, 9.25) - cyl_z(X2151, Y2151, Z_P1, Z_P1 + 12, 4.75)   # thin M10 (DIN 439)
+    # M10 studs of the two blocks: bolts from under the copper
+    p["bolt_5191"] = flangebolt(X5191, Y5191, "M10", Z_P0, Z_P1 + 15.0)
+    p["nut_5191_m10"] = cyl_z(X5191, Y5191, Z_P1 + 2.5, Z_P1 + 10.5, 9.25) - cyl_z(X5191, Y5191, Z_P1, Z_P1 + 12, 5.0)
+    p["bolt_2151"] = hexbolt(X2151, Y2151, "M10", Z_P0, Z_P1 + 14.0)
+    p["nut_2151_m10"] = cyl_z(X2151, Y2151, Z_P1 + 2.5, Z_P1 + 7.5, 9.25) - cyl_z(X2151, Y2151, Z_P1, Z_P1 + 12, 5.0)   # thin M10 (DIN 439)
     return p
 
 def joints():
     """Bolted copper joints made in the pack (nuts from above). Rings and lugs of the harness sit under these nuts."""
     p = {}
     zb = Z_SHT
-    p["bolt_nodeA"] = carriage(*NODE_A, 4.0, 10.0, Z_P0, zb + 0.8 + 1.6 + 6.5 + 3.0)
+    p["bolt_nodeA"] = flangebolt(*NODE_A, "M8", Z_P0, zb + 0.8 + 1.6 + 6.5 + 3.0)
     p["nut_nodeA"] = stud_stack(*NODE_A, zb + 0.8) - cyl_z(*NODE_A, zb, zb + 14, 4.0)
-    p["bolt_nodeB"] = carriage(*NODE_B, 4.0, 10.0, Z_PL, zb + 3.6 + 1.6 + 6.5 + 3.0)
+    p["bolt_nodeB"] = hexbolt(*NODE_B, "M8", Z_P0, zb + 3.6 + 1.6 + 6.5 + 3.0)
     p["nut_nodeB"] = stud_stack(*NODE_B, zb + 3.6) - cyl_z(*NODE_B, zb, zb + 16, 4.0)
     zf = Z_P1 + CU
-    p["bolt_foot"] = carriage(*FOOT, 3.0, 8.0, Z_PL, zf + 1.6 + 5.2 + 2.0)
+    p["bolt_foot"] = hexbolt(*FOOT, "M6", Z_P0, zf + 1.6 + 5.2 + 2.0)
     p["nut_foot"] = stud_stack(*FOOT, zf, r_w=6.0, r_n=5.75, h_n=5.2) - cyl_z(*FOOT, zf, zf + 14, 3.0)
     z1 = ZF + CU
     p["nut_strap_top"] = stud_stack(*ST_MAIN, z1 + 0.8) - cyl_z(*ST_MAIN, z1 - 1, z1 + 11, 4.0)
