@@ -14,7 +14,7 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power str
 | Inside L × W × lid [mm] | 424 × 186.8 × 318 (25.2 L) | **336.9 × 170.8 × 337.7 (19.4 L, −23 %)** |
 | Outer L × W × H incl. feet [mm] | 437.9 × 206 × 391.7 | **347.7 × 190 × 410.5** |
 | Above the cells | converters 135 wide, rear void | inside x ±156, y ±79 (exceptions below) |
-| SCS parts (estimate) | $1,825 | **$1,792** ⚠️ (tray, rails, end plates live 2026-11-30) |
+| SCS parts (estimate) | $1,825 | **$1,715** ⚠️ (tray, rails, end plates live 2026-11-30; rest scaled) |
 | Heat, UPS case | 77 W | **100 W** (400 W inverter + 20 A charge + 5 W LEDs) |
 
 **Past the footprint (listed by `clearance_v17.py`):** the front zone (LED board, spacers, diffuser, light pipe, antenna, their two leads and the PE lug), the rear-wall hardware (fan screws, chassis-reference lug) and the lid-mounted parts. No converter, copper, fan or board is outside.
