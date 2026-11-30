@@ -60,3 +60,14 @@ One night of assembly; SCS < $2,000; everything inside x ±156, y ±79 above the
 7. **Beauty.** Lines, symmetry, alignment, colour, wiring; would he put this picture on his portfolio?
 
 Verdicts: DELETE / MERGE / SHRINK / REDESIGN / KEEP, each with the number saved and how. Rank by embarrassment in the interview.
+
+## Electrical rubric (2026-11-30, for board reviews: schematic as well as layout)
+Score each 1–5 with the parts named.
+1. **Fewest parts per function.** Give the count per function (BOM-per-function table) and what a pin, the AFE, the MCU or firmware could do instead.
+2. **No part a pin or firmware can replace.** Discretes that duplicate an AFE/MCU feature (comparators, timers, level shifters, second regulators, external pull-ups) must say why.
+3. **Merge connectors where possible** and fewer unique part numbers; one connector per destination is Chris's rule, so a merge across destinations needs Chris.
+4. **Protection is kept, not bloated:** one fuse at each source, one interlock path, no redundant sense path without a stated failure mode.
+5. **Wire-run length** per connector is stated and minimal; connectors on the edge nearest the device.
+6. **Evidence:** part count, unique parts, connectors, area, cost against the previous rev; datasheet cited for each kept part.
+7. **Same honesty test as the mechanics:** a check that tests the model, not the part, is worth nothing (pass 2).
+

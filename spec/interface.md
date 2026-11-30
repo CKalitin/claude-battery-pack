@@ -63,6 +63,29 @@ No power current on the board. The CAN transceiver and the pack-fan header are d
 | Taps | B+ = in-bar after the main fuse, before the GV14; LOAD+ = 2151 inverter-fuse stud. 18 AWG. **B+ fuse 5 A ATM** (was 2 A: the GV14's 3.9 A, 75 ms pick-up is 195 % of a 2 A fuse; 5 A still protects 18 AWG). LOAD+ fuse 2 A ATM (precharge peak 1.46 A) | signal-wiring.md §3b–3d; pcb 2026-11-27 |
 | IMD chassis reference | One 22 AWG lead from **J210-1** to an M4 ring under the rear-plate −y top screw (z 312.35; D44). GND stays in J3 with B+ (split would lose the return path when J2 is out, pcb) | harnesses.md H2b |
 
+### 4a. BMS interface lock (2026-11-30, before simplification and routing)
+Dimensions, mounting and connector spots above are **locked**; simplification may only shrink the board or drop a connector, and then main-battery moves the posts. Connector spots minimise the wire runs (model lengths, connector to device end, mm; total 1,649 mm + 3 × 40 mm fuse holders = 1,769 mm; iteration 1 (rev A spots) was 2,101 mm for the same runs):
+
+| Connector | Wire run [mm] | Note |
+|---|---|---|
+| J1 (flex) | — | flex, not wire |
+| J2 shunt | 93 | 8 cores |
+| J3 B+ | 116 | + 40 mm holder |
+| J3 LOAD+ | 120 | + 40 mm holder |
+| J3 GND | 294 | the long one: node A is at the far end; a GND tap nearer would shorten it |
+| J4 GV14 | 159 | 380 mm flying leads |
+| J5 LED | 196 | LED header at y −60 |
+| J6 relay 86/85 | 102 |  |
+| J6-5 AC sense | 88 | + 40 mm holder |
+| J7 CN301 | 108 |  |
+| J8 button | 94 | +150 lid loop |
+| J9 NTC | 57 |  |
+| J210 chassis | 96 |  |
+| USB | — | bench only |
+| U.FL antenna | 127 |  |
+
+**Longest runs and why they stay:** GND (J3-6) needs pack-side node A at the −x end while B+ is at +x; moving it to its own plug would lose the return path when J2 is unplugged (pcb). Candidates to cut: put the AC-sense fuse/holder out (H5), drop J9, or move J3 to the −x end if the 5191 tap moves.
+
 ## 5. Front LED board (pcb lane; NextPCB sponsored)
 | Item | Value | Ref |
 |---|---|---|
