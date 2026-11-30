@@ -67,7 +67,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 ## Assembly order (checked by `cad/assembly_v17.py`)
 Shell first: body halves, rear plate. Then top-down:
 1. **Pack module** (bench): serrated-flange bolts (DIN 6921: M8 node A on the −, M10 5191 on the +) up through the strap flanges, Kapton over the heads, before the straps go on (the serrations hold the head: thread torque is ≈ a third of what the head can react; hold the thread end with pliers to start). Lower into the body, 4 M4 up into captive nylocs.
-2. **Deck 1** (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a / P2 in the terminal block, P1a on relay 30). Lower, feed the flex tail through its slot, 7 screws. Then the C13 slides in.
+2. **Deck 1** (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a / P2 in the terminal block, P1a on relay 30). Lower, feed the flex tail (stands outside the rear edge), 7 screws. Then the C13 slides in.
 3. **LED board, 4 spacers, diffuser** in front of the module; M3 from the front.
 4. **Front plate + light pipe**, then the rubber edge trim pushed up onto the four legs (it blocks the plate if fitted first).
 5. **Power bay** (bench, upside down: contactor and SB175 nuts under the plate; hex bolts in hex pockets cut in the bay plate, bearing on the copper (node B M8, 2151 M10, foot M6); 2151 M10 thin nut before the SB175). Lower onto the standoffs, shunt node-A hole over its bolt; 5 screws.
@@ -81,6 +81,12 @@ Shell first: body halves, rear plate. Then top-down:
 15. **Z-strap** (service disconnect) with the B+ ring under its foot nut.
 16. **PE lug** on the front +y top screw.
 17. **Lid:** wire inlet, outlet, PE and button beside the pack (150 mm loops), close.
+
+## Before you plug anything
+- **Lid off, pack isolated (Z-strap out): never plug or unplug live** (Molex note, pcb). GV14 COIL (J4) comes out first; J3/J4 sit 3 mm apart.
+- **Joint bolts** (pass 5 M1): three hang from their pockets on tape until the nuts are on. Put a bead of epoxy round each hex head in its pocket on the bench (foot M6, node B M8, 2151 M10) so the Z-strap's foot bolt can't drop when its nut comes off. Let it cure before the plate is flipped. The two flange bolts (node A, 5191): Kapton only, hold the thread end with pliers; they sit over the cell area, so lay a sheet of Mylar under the deck-1 window while working.
+- **Buy ISO 4017 bolts, M10 = 16 mm across flats** (DIN 933 M10 is 17 and won't enter the pocket).
+- ⚠️ **No torque table yet for any joint.** Datasheet values in hand: GV14 10 N·m max; Blue Sea 75 in-lb (8.5 N·m, web). MRBF and 5191 values conflict with Eaton's 12 N·m: resolve before assembly.
 
 ## Copper (1/8″ C110) at 175 A continuous / 210 A
 | Narrowest section | mm² | A/mm² @ 175 / 210 |
