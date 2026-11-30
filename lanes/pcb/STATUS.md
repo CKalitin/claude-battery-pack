@@ -3,7 +3,7 @@
 Current task: clean re-placement on a 160 x 65 outline (agreed with main-battery): HVC studied, hand placement of all ~215 parts on a grid
 Blockers: none (PCBWay: ops says Chris signed in; check when the new fab files are ready)
 Next step: placement plan, route, checks, independent review, PCBWay quote
-Last result: v2 complete except 1 open; cell-tap rows reordered for a clean fan-out, full v3 pipeline running (~25 min)
+Last result: clean layout v3: 0 DRC errors, 0 open, 0 vias in pads; widening power, then silk, gates and review
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
