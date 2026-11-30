@@ -11,10 +11,10 @@ import pyvista as pv
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 STL = os.path.join(HERE, "out_tower17", "stl")
 LO, HI = np.array([-168., -90., 222.]), np.array([178., 90., 338.]); VX = 1.0
-H, CLEAR, WCLEAR = 3.0, 0.8, 0.25
+H, CLEAR, WCLEAR = 2.0, 0.9, 0.35
 LEADDEF = 6.0
 TW = 0.01
-SLACK = {'w_p1a': 1.0, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.0, 'w_a2_ac_out': 0.97, 'w_a3_pe_out': 1.25, 'w_a3_pe_in': 1.0, 'w_h2_load_b': 1.1, 'w_h2_bplus_b': 1.03, 'w_h1_shunt': 1.0, 'w_h3_cn301': 1.15, 'w_h4_btn': 0.97, 'w_h2_bplus_a': 0.97, 'w_p2': 1.0}
+SLACK = {'w_p1a': 1.13, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.0, 'w_a2_ac_out': 1.1, 'w_a3_pe_out': 1.25, 'w_a3_pe_in': 1.0, 'w_h2_load_b': 1.2, 'w_h2_bplus_b': 1.09, 'w_h1_shunt': 1.0, 'w_h3_cn301': 1.15, 'w_h4_btn': 0.97, 'w_h2_bplus_a': 0.97, 'w_p2': 1.0}
 
 def obstacle_field(skip):
     dims = np.ceil((HI - LO) / VX).astype(int) + 1; occ = np.zeros(dims, bool); rng = np.random.default_rng(0)
@@ -63,16 +63,16 @@ def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None):
     for it in range(iters):
         f = it / iters; w = 0.3 + 0.7 * f; lr = 0.35 * (1 - f) ** 1.5 + 0.004
         g = np.zeros_like(q); d2 = q[:-2] - 2 * q[1:-1] + q[2:]; d1 = np.diff(q, axis=0); L = np.linalg.norm(d1, axis=1) + 1e-9; Lm = L.mean()
-        kk = 8.0 * d2; c = np.linalg.norm(d2, axis=1); o = np.maximum(0, c - Lm * Lm / rmin); kk = kk + (200 * w * o / np.maximum(c, 1e-9))[:, None] * d2
+        kk = 18.0 * d2; c = np.linalg.norm(d2, axis=1); o = np.maximum(0, c - Lm * Lm / rmin); kk = kk + (200 * w * o / np.maximum(c, 1e-9))[:, None] * d2
         g[:-2] += kk; g[1:-1] -= 2 * kk; g[2:] += kk
         t_ = TW * d1 + (2.0 * (L - Lm) / L)[:, None] * d1 + (60.0 * min(0.0, Lm - h0) / h0) * d1; g[1:] += t_; g[:-1] -= t_
-        v, gv = F(q); o = np.maximum(0, r + CLEAR - v) * sw; g -= (18 * w * o)[:, None] * gv
+        v, gv = F(q); o = np.maximum(0, r + CLEAR - v) * sw; g -= (45 * w * o)[:, None] * gv
         if others is not None:
             tree, R, O = others; dn, ii = tree.query(q, k=5, distance_upper_bound=r + 6.0); ok = np.isfinite(dn); jj = np.where(ok, ii, 0)
             oo = np.where(ok, np.maximum(0, r + R[jj] + WCLEAR - np.where(ok, dn, 0)), 0); dv = q[:, None] - O[jj]
-            g -= (sw * 1.0)[:, None] * ((10 * w * oo / np.maximum(np.where(ok, dn, 1), 1e-6))[..., None] * dv).sum(1)
+            g -= (sw * 1.0)[:, None] * ((40 * w * oo / np.maximum(np.where(ok, dn, 1), 1e-6))[..., None] * dv).sum(1)
         if att is not None:
-            dd_, ia = att[0].query(q); m_ = (dd_ < 25) * sw; g += (0.02 * m_)[:, None] * (q - att[1][ia])
+            dd_, ia = att[0].query(q); m_ = (dd_ < 25) * sw; g += (0.01 * m_)[:, None] * (q - att[1][ia])
         m1 = 0.9 * m1 + 0.1 * g; m2 = 0.99 * m2 + 0.01 * g * g
         st = lr * m1 / (np.sqrt(m2) + 1e-6); q[var] -= st[var]
     return q

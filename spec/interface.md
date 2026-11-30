@@ -27,9 +27,9 @@ Single source of truth for numbers that more than one lane uses. Only `main-batt
 | Item | Value | Ref |
 |---|---|---|
 | Footprint for everything above the cells | **x ±156, y ±79** (module incl. end plates, 312 × 158) | owner-req §3 |
-| Box (v17 as built) | Inside **336.9 × 170.8**, lid inside **z 333**; outer 348.1 × 190 × 406.6 incl. feet (19.2 L inside vs 25.2). Rear plate inner face x −163.95, front x 173.0 | versions/v17-option-d/README.md |
+| Box (v17 as built) | Inside **336.9 × 170.8**, lid inside **z 333**; outer 348.1 × 190 × 405.8 incl. feet (19.2 L inside vs 25.2). Rear plate inner face x −163.95, front x 173.0 | versions/v17-option-d/README.md |
 | Footprint exceptions | Front zone 17 mm (LED board, 3 mm gap, diffuser, light pipe, antenna, LED/coax/PE leads); rear-wall 40 mm fan (7.95 mm past) + fan screws + chassis lug (rear plate sits 7.95 mm behind the footprint because the rod ends stand 6 mm proud); lid-mounted parts. No converter, copper or board outside | D41, clearance_v17 |
-| Lid inside | **z 333** (can tops z 201.85); z 335 if the shunt pigtail plugs straight into J2 | converters.md §3; harnesses.md H1 |
+| Lid inside | **z 333** (can tops z 200.41 since D47); z 335 if the shunt pigtail plugs straight into J2 | converters.md §3; harnesses.md H1 |
 | Deck 1 / deck 2 tops | z 221.6 / 276.3 | converter_packing.py |
 | Power-bay strip | y −79…−20, the full length, open to the lid (fuse lift-out) | converters.md §3 |
 
@@ -52,7 +52,7 @@ No power current on the board. The CAN transceiver and the pack-fan header are d
 
 | Item | Value | Ref |
 |---|---|---|
-| Size | **140 × 65 × 1.6 mm, 4 layers** (was 95 × 55; grown for Mini-Fit Jr headers, Chris 2026-11-29: "mini fits for everything, debate increasing space with main battery agent"). Placed by pcb at 47 % occupancy; 130 × 65 was too congested | spec/requests/pcb-bms-minifit.md (2026-11-29, accepted) |
+| Size | **160 × 65 × 1.6 mm, 4 layers, x −105…+55 (provisional, pcb 2026-11-30)**; before that 140 × 65 (was 95 × 55; grown for Mini-Fit Jr headers, Chris 2026-11-29: "mini fits for everything, debate increasing space with main battery agent"). Placed by pcb at 47 % occupancy; 130 × 65 was too congested | spec/requests/pcb-bms-minifit.md (2026-11-29, accepted) |
 | Position | x −105…+35, y −20…+45, flat over the inverter. Envelope main-battery gave: x −105…+80, y −20…+45 | same |
 | Height | Board underside z 315.5, top z 317.1; mated Mini-Fit top z 330.9 (13.8 mm, Molex 55690002-SD), **2.1 mm under the lid** (z 333, unchanged). No bottom parts; THT tails ≤ 2.76 mm, in relief slots cut through the bridge | same |
 | Mounting | 4 × M3 at (−100, −15), (30, −15), (−100, 40), (30, 40) on **1 mm standoffs** (was 3 mm) on a **G10 .125 bridge** (SCS, x −112…108, y −21…48, + ear to y −22.5) spanning the inverter. The bridge stands on 4 M3 posts on deck 2 beyond the inverter's ends ((−109, −19), (−109, 40), (105, −12), (105, 40)). ⚠️ The bridge must be .125: a .187 bridge raises the board 1.6 mm and leaves 0.5 mm under the lid. Nothing touches the NTS-400P | tower17.py |
@@ -70,6 +70,6 @@ No power current on the board. The CAN transceiver and the pack-fan header are d
 | LED board outline (v17) | y ±80, z 36…300.9, back face x 162.9; header top at y −60; antenna y −40…0 | tower17 |
 | LEDs | 5 V addressable RGB 2020, one per lit pixel: Würth WL-ICLED 1312020030000 (alt. Inolux IN-PI20TAT5R5G5B) ⚠️ audit pending | pcb 2026-11-27 |
 | Power | Firmware cap **≤ 5 W typical, ≤ 10 W peak** (full white ≈ 86 W is not allowed; front = air exit, cooling marginal). LED rail switched fully off by a load switch on the BMS when the display is off | converters.md §4; pcb |
-| Stack | Front plate (6061 .125, Ø4.8) → 2.5 mm → white acrylic diffuser 3.0 mm (Ø6 air holes) → **3 mm gap** (spacers on the 4 M3 standoffs) ⚠️ tentative until a mock-up → LED board 1.6 mm (LEDs on its front face) → standoffs to the module front end plate | pcb 2026-11-27 |
+| Stack | Front plate (6061 .125, Ø4.8) → 2.5 mm → white acrylic diffuser 3.0 mm (Ø6 air holes) → **3 mm gap** (spacers on the 4 M3 standoffs) ⚠️ tentative until a mock-up → LED board 1.6 mm (LEDs on its front face) → standoffs to the module front end plate. **Standoff holes (y, z): (±46.69, 102.25) and (±46.69, 164.5)**, moved 2026-11-30 (were ±46.69/102.25 and −62.25, 46.69/180.06) | pcb 2026-11-27; D47 |
 | Link | J5 (5V, DATA, GND) from the BMS | §4 |
 | Display | Digits on the 15.6 mm lit lattice + full-height SOC fill bar | pcb |

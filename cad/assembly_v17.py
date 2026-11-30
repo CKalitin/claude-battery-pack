@@ -80,12 +80,12 @@ NOSWEEP = ("screws_", "bolt_", "hw_ct_stud", "hw_sb_stud", "pem_", "w_", "nut", 
 # (step, part prefixes, direction the parts LEAVE along (reverse of insertion), travel mm, note)
 STEPS = [
     ("0 shell: body halves, feet, rear plate", ("body_half", "feet", "plate_rear", "screws_rear", "pem_body_lid"), None, 0, "reference: open body"),
-    ("1 pack module (bench) lowered into the body", ("cell_", "g10_spacers", "module_endplates", "tnuts", "rods", "rodnuts", "g10_floor", "g10_frame",
-        "g10_top", "so_lower", "so_upper", "so_studs", "screws_hold", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap", "flex_ccs",
+    ("1 pack module (bench) lowered into the body", ("cell_", "g10_spacers", "module_endplates", "tnuts", "rods", "rodnuts", "cell_tray", "mylar_liner", "mylar_cap", "rail_neg", "rail_pos",
+        "so_deck1", "so_rail_studs", "screws_hold", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap", "flex_ccs",
         "bus_pack_pos", "bus_pack_neg", "bolt_nodeA", "bolt_5191", "panel_standoffs"), UP, 360.0,
         "carriage bolts into the two flange square holes before the straps go on (M8 node A, M10 5191)"),
     ("2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30, C13 plugged in) "
-        "lowered; 4 screws into the end-plate standoffs",
+        "lowered; 7 screws into the module standoffs",
         ("deck1", "charger_npb360", "term_chg", "screws_chg", "relay_", "screws_relay", "bay_standoffs", "screws_bay_bot", "posts_d2", "screws_d2_bot",
          "screws_deck1", "plug_c13", "plug_relay_30", "w_p1a"), UP, 360.0, "flex tail fed up through the deck slot; loose lead ends parked to the sides"),
     ("3 LED board, 4 x 3 mm spacers + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "antenna", "screws_panelmount"), UP, 360.0,

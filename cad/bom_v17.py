@@ -63,15 +63,16 @@ PARTS = [
     ("lid", "lid (5052 .063, 6 bends, gloss red, 4 clinch nuts)", 1, "lid", 131.28, "v16.3 live quote + clinch nuts"),
     ("plate_front", "plate_front (6061 .125, hole grid)", 1, "plate_front", 206.02, "v16.3"),
     ("plate_rear", "plate_rear (6061 .125, full grid)", 1, "plate_rear", 232.39, "v16.3 live quote"),
-    ("module_endplate", "module_endplate (6061 .313)", 2, "module_endplate", 53.43, "v16.3 live quote; SO_Y moved, same part otherwise"),
-    ("g10_floor", "g10_floor (G10 .187)", 1, "g10_floor", 97.15, "v16.3 quote, unchanged"),
-    ("g10_frame", "g10_frame (G10 .187; ±73, one piece)", 1, "g10_frame", 95.70, "v16.3 quote"),
+    ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 54.83, "live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings"),
+    ("cell_tray", "cell_tray (5052 .090, 2 bends, deburred; replaces G10 floor + frame)", 1, "body_half_A", 65.06, "live SCS guest quote 2026-11-30 (matte black powder coat would be $98.35)"),
+    ("top_rail", "top_rail (5052 .090, 1 bend, 2 M4 taps)", 2, "body_half_A", 33.26, "live SCS guest quote 2026-11-30, qty-1 price; taps not added"),
     ("deck1", "deck1 (G10 .125 design, priced .187)", 1, "tray1", 92.85, "scaled from tray 1"),
     ("deck2", "deck2 (G10 .125 design, priced .187)", 1, "tray2", 86.89, "scaled from tray 2"),
     ("g10_bay", "g10_bay (G10 .125 design, priced .187)", 1, "g10_plate", 33.36, "scaled from the C1 plate"),
     ("g10_bms_bridge", "g10_bms_bridge (G10 .125 design, priced .187) NEW", 1, "g10_plate", 33.36, "scaled from the C1 plate"),
     ("g10_sb_cheek", "g10_sb_cheek (G10)", 2, "g10_sb_cheek", 9.23, "v16.3 quote"),
-    ("mylar_top", "mylar_top (Mylar .010)", 1, "mylar_top", 19.16, "v16.3 quote"),
+    ("mylar_cap", "mylar_cap (Mylar .010, folded by hand)", 1, "mylar_top", 19.16, "scaled"),
+    ("mylar_liner", "mylar_liner (Mylar .010, folded by hand)", 1, "mylar_top", 19.16, "scaled"),
     ("mylar_spacer", "mylar_spacers (Mylar .010)", 9, "mylar_spacer", 4.57, "v16.3 quote"),
     ("bus_A", "bus_A/B/C (Cu .125)", 3, "bus_ABC", 25.47, "v16.3 quote"),
     ("bus_pack_pos", "bus_pack_pos (Cu .125, 2 bends)", 1, "bus_pack_pos", 46.98, "v16.3 flat price, re-quote bent"),
@@ -84,7 +85,7 @@ PARTS = [
     ("pipe_f", "pipe_f (clear acrylic .118)", 1, "pipe_f", 2.00, "v16.3 quote"),
 ]
 FLOOR = 5.0
-UNCHANGED = ("g10_floor", "mylar_spacer", "bus_A", "pipe_f")   # identical to the v16.3 parts: quote stands
+UNCHANGED = ("cell_tray", "top_rail", "module_endplate", "mylar_spacer", "bus_A", "pipe_f")   # identical to the v16.3 parts: quote stands
 
 def main():
     st = json.load(open(os.path.join(VER, "scs_dxf", "parts.json")))

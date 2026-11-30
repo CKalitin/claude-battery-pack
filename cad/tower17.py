@@ -1,7 +1,7 @@
 """Claude battery pack v17, option D (D39): 4S2P EVE LF105, everything above the cells inside the module footprint
 (x ±156, y ±79 incl. end plates). MEAN WELL NPB-360-12TB flat on deck 1, NTS-400P-112 flat on deck 2, 40 mm fan at the
 rear wall, TE F4 charger relay in the rear +y corner, power-bay strip along -y open to the lid (cad/bay17.py), BMS board
-95 x 55 on a G10 bridge over the inverter, lid C14 inlet + NEMA 5-15R over the front corner. Harnesses: cad/harness17.py.
+140 x 65 on a G10 bridge over the inverter, lid C14 inlet + NEMA 5-15R over the front corner. Harnesses: cad/harness17.py.
 Source of truth for the layout: cad/analysis/converter_packing.py opt_D(); deviations are listed in
 versions/v17-option-d/README.md.
 Units mm. x = length (front +x), y = width, z = up. Module centred at x = 0. Body bottom at z = 0.
@@ -63,6 +63,20 @@ cell_x = [(k - (N - 1) / 2) * PITCH_C for k in range(N)]
 ep_x = [-(STACK_L / 2 - EP_T / 2), STACK_L / 2 - EP_T / 2]
 spacer_x = [cell_x[0] - PITCH_C / 2 + k * PITCH_C for k in range(N + 1)]
 EP_W = 158.0
+TRAY_T = 0.090 * IN                                                # 2.286  5052 cell tray + top rails (D47)
+LINER = 0.010 * IN                                                 # 0.254  Mylar liner / cap (D47)
+# exact constraint (D47): front end plate = datum, -y side = datum; rear and +y float
+KEY = (53.0, 63.0)                                                 # end-plate feet, |y| range; they drop through tray + body floor
+KEY_H = TRAY_T + T - 0.1                                           # foot depth: 0.1 short of the shell's outer face
+KEY_GAP = 0.15                                                     # front slot, per face in x; -y slots per face in y
+GROW = 3.0                                                         # rear: free travel for cell swelling
+TWI = CELL_W / 2 + LINER + 0.4                                     # tray / rail web inner face (cells +-65.15)
+WEB_TRAY, WEB_RAIL = 30.0, 35.0
+RAIL_IN = 52.0                                                     # rail flange inner edge (series bars end at 46)
+EAR_IN = 42.5
+TRAY_X = STACK_L / 2 + 5.5
+RAIL_NOTCH = (-122.5, -80.5)                                       # -y rail: 7 mm around the pack- arm; the +y rail is the same part turned 180 deg
+MID_SO = [(-70.0, -57.5), (45.0, -57.5), (70.0, 57.5)]                            # tapped holes in the rails: deck-1 mid supports
 EP_FOOT = 65.0                                                   # D: end-plate foot half-width between the corner notches
 FX, FY = 156.0, 79.0                                             # footprint rule (owner-req §3)
 ROD_Y, ROD_D = 72.0, 6.0
@@ -73,19 +87,21 @@ ROD_Y, ROD_D = 72.0, 6.0
 #   D: F 15, module end-plate bottom corners notched 14 x 6, G10 frame narrowed to ±73, G10 floor to ±65.9
 FACET = os.environ.get("V17_FACET", "D")                         # D is the default (Chris 2026-11-30); "A" = old F 8, "B" = 8 mm deeper
 VARIANT = "" if FACET == "D" else FACET                          # output-folder suffix: only D writes the committed files
-RAISE = 8.0 if FACET == "B" else 0.0
+SO_H = 15.0                                                        # deck-1 standoffs, M4 F-F hex (catalog)
+CAP_GAP = 0.5                                                      # cell top (with cap) -> rail flange, nominal
+Z_DECK1 = 218.4502                                                 # deck 1 underside: the fixed frame everything above hangs on
+EP_TOP = Z_DECK1 - SO_H - TRAY_T                                   # end-plate top = rail flange underside
+Z_CBODY = EP_TOP - CAP_GAP - LINER                                 # cell shoulder
+Z_CELL = Z_CBODY - CELL_BODY                                       # cell bottom
+Z_TRAY = Z_CELL - LINER                                            # tray floor top = end-plate bottom
+RAISE = -(Z_TRAY - TRAY_T - T)                                     # shell bottom follows the module (negative = shorter pack)
 ZS = -RAISE                                                      # shell outer bottom
 Z_FLOOR = ZS + T
-Z_CELL = T + G10_FLOOR                                           # fixed: in variant B the G10 floor grows downward (Z_CELL - Z_FLOOR)
-Z_CBODY = Z_CELL + CELL_BODY                                     # 201.85
 Z_TERM = Z_CELL + CELL_TOT
 Z_G10TOP = Z_CBODY
 Z_BB = Z_TERM                                                    # 206.85
 Z_COP = Z_BB + CU                                                # 210.0 collector / series bar top
-EP_TOP = Z_CBODY - 10.0 + 0.063 * IN
-ROD_Z = [6.35 + 0.207 * 185.5, 6.35 + 0.793 * 185.5]
-SO_UP = 15.0
-Z_DECK1 = EP_TOP + 10.0 + SO_UP                                  # deck 1 bottom 218.45
+ROD_Z = [Z_CELL + 0.5 * CELL_BODY - 0.293 * 185.5, Z_CELL + 0.5 * CELL_BODY + 0.293 * 185.5]   # symmetric about the cell centre
 Z_D1 = Z_DECK1 + G125                                            # deck 1 top 221.62
 CHG = (182.7, 96.0, 49.0)                                        # MEAN WELL NPB-360-12TB (NPB-360-SPEC 2026-07-06)
 INV = (186.0, 100.5, 34.0)                                       # MEAN WELL NTS-400P-112 (SPEC 2026-03-26)
@@ -202,13 +218,9 @@ def air_holes():
     return [(y, z) for (y, z) in h if abs(y) + 4.0 <= PANEL_Y]
 
 def panel_screw_yz():
-    pts = [node(k, j) for (k, j) in text_mask() if node(k, j)[1] <= 185.0]
-    lo = min(p[1] for p in pts); hi = max(p[1] for p in pts)
-    c = []
-    for zz in (lo, hi):
-        row = [p for p in pts if abs(p[1] - zz) < 1e-6]
-        c += [min(row, key=lambda p: p[0]), max(row, key=lambda p: p[0])]
-    return c
+    """4 unlit text pixels, symmetric: clear of the rail slots, T-slots and rods in the end plate (SCS hole-to-edge 2.39 mm, 2026-11-30)."""
+    y = node(0, COLS // 2 + 6)[0]
+    return [(sy * y, node(k, 0)[1]) for k in (8, 16) for sy in (-1, 1)]
 
 def rear_holes():
     """Full rear grid (owner: looks better); holes under a fan screw are dropped."""
@@ -279,10 +291,12 @@ def body_half(side):
             t = box(xa, xb, y0, y1, z - TAB_H / 2, z + TAB_H / 2)
             t -= cyl_x(xa - 1, xb + 1, y, z, TAB_TAP / 2)
             b += t
-    for x in ep_x:
-        for y in (-HOLD_Y, HOLD_Y):
-            if (y > SEAM_Y) == (side > 0):
-                b -= cyl_z(x, y, ZS - 1, Z_FLOOR + 1, 2.25)
+    for (x0, x1, y) in hold_slots():
+        if (y > SEAM_Y) == (side > 0):
+            b -= slot_z(x0, x1, y, ZS - 1, Z_FLOOR + 1, 2.25)
+    for (x0, x1, y0, y1) in key_slots():
+        if (y0 > 0) == (side > 0):
+            b -= box(x0, x1, y0, y1, ZS - 1, Z_FLOOR + 1)
     for x in LID_SCREW_X:
         b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), LID_SCREW_Z, 4.25 / 2)
     return b
@@ -482,16 +496,21 @@ def light_pipe():
     return box(XF - 5.8, XF + PT - 0.2, -(abs(GRID_Y0) - 0.5), abs(GRID_Y0) - 0.5, PIPE_Z - ACR_PIPE / 2, PIPE_Z + ACR_PIPE / 2)
 
 # ======================= module =======================
-NUT_W, NUT_H = 7.0, 3.2
-HOLD_Y = 40.0
+NUT_W, NUT_H = 7.0, 2.9                                            # ISO 10511 thin nyloc M4
+HOLD_Y = 46.0
+def so_ys(x):
+    """Deck-1 standoffs: front (-48, +55), rear the same end plate turned 180 deg (-55, +48). +55 at the front: the LED panel hole at y +46.7
+    broke into the T-slot at +48; +48 at the rear clears the relay (D46)."""
+    return (-SO_Y, 55.0) if x > 0 else (-55.0, SO_Y)
 SO_Y = 48.0                    # v16: 55. Moved so the deck-1 screw at the rear +y end clears the relay (y >= 53)
 
-def tslot(x, y, z_edge, inward):
-    z0, z1 = sorted((z_edge - inward * 1, z_edge + inward * 15))
+def tslot(x, y, z_edge, inward, depth=7.0):
+    """T-slot for a captive ISO 10511 M4 thin nyloc (AF 7, 2.9 high): positive locking."""
+    z0, z1 = sorted((z_edge - inward * 1, z_edge + inward * 16))
     cut = box(x - 5, x + 5, y - 2.25, y + 2.25, z0, z1)
-    n0, n1 = sorted((z_edge + inward * 7.0, z_edge + inward * (7.0 + NUT_H + 0.2)))
+    n0, n1 = sorted((z_edge + inward * depth, z_edge + inward * (depth + NUT_H + 0.2)))
     cut += box(x - 5, x + 5, y - NUT_W / 2 - 0.15, y + NUT_W / 2 + 0.15, n0, n1)
-    nut = box(x - NUT_W / 2, x + NUT_W / 2, y - NUT_W / 2, y + NUT_W / 2, n0 + 0.1, n1 - 0.1) - cyl_z(x, y, n0 - 1, n1 + 1, 2.0)
+    nut = Pos(x, y, n0 + 0.1) * extrude(RegularPolygon(NUT_W / math.sqrt(3), 6), NUT_H) - cyl_z(x, y, n0 - 1, n1 + 1, 2.0)
     return cut, nut
 
 CB_SO_YZ = panel_screw_yz()
@@ -499,32 +518,111 @@ CB_SO_YZ = panel_screw_yz()
 def module_endplates():
     eps, nuts = [], []
     for x in ep_x:
-        p = box(x - EP_T / 2, x + EP_T / 2, -EP_W / 2, EP_W / 2, Z_CELL, EP_TOP)
+        p = box(x - EP_T / 2, x + EP_T / 2, -EP_W / 2, EP_W / 2, Z_TRAY, EP_TOP)
         for y in (-ROD_Y, ROD_Y):
             for z in ROD_Z:
                 p -= cyl_x(x - 5, x + 5, y, z, ROD_D / 2 + 0.25)
         for y in (-HOLD_Y, HOLD_Y):
-            c, n = tslot(x, y, Z_CELL, +1); p -= c; nuts.append(n)
-        for y in (-SO_Y, SO_Y):
-            c, n = tslot(x, y, EP_TOP, -1); p -= c; nuts.append(n)
+            c, n = tslot(x, y, Z_TRAY, +1); p -= c; nuts.append(n)
+        for y in so_ys(x):
+            c, n = tslot(x, y, EP_TOP, -1, 2.5); p -= c; nuts.append(n)
         for (yy, zz) in CB_SO_YZ:
-            p -= cyl_x(x - EP_T / 2 - 1, x + EP_T / 2 + 1, yy, zz, 1.25)
-        if FACET == "D":                                         # 14 x 6 corner notches (profile cut): clear the 15 mm floor facets, and the one-piece G10 frame runs through
-            for sy in (-1, 1):
-                a, b = sorted((sy * EP_FOOT, sy * (EP_W / 2 + 1)))
-                p -= box(x - EP_T, x + EP_T, a, b, Z_CELL - 1, Z_CELL + 6.0)
+            p -= cyl_x(x - EP_T / 2 - 1, x + EP_T / 2 + 1, yy if x > 0 else -yy, zz, 1.25)
+        for sy in (-1, 1):                                       # corner notches (profile cut): clear the 15 mm floor facets
+            a, b = sorted((sy * EP_FOOT, sy * (EP_W / 2 + 1)))
+            p -= box(x - EP_T, x + EP_T, a, b, Z_TRAY - 1, Z_TRAY + 8.5)
+            a, b = sorted((sy * KEY[0], sy * KEY[1]))
+            p += box(x - EP_T / 2, x + EP_T / 2, a, b, Z_TRAY - KEY_H, Z_TRAY)      # foot: through the tray into the body floor
+            a, b = sorted((sy * (TWI - 1.5), sy * (TWI + TRAY_T + 0.15)))           # rail web slot, open at the top (1.5 wider inside: bend radius)
+            p -= box(x - EP_T, x + EP_T, a, b, EP_TOP - WEB_RAIL + TRAY_T - 0.5, EP_TOP + 1)
         eps.append(p)
     return Compound(eps), Compound(nuts)
 
+def key_slots():
+    """Foot slots shared by tray and body floor: (x0, x1, y0, y1)."""
+    out = []
+    for x in ep_x:
+        for sy in (-1, 1):
+            gy = KEY_GAP if sy < 0 else 0.6                      # -y feet locate the module sideways, +y feet float
+            y0, y1 = sorted((sy * (KEY[0] - gy), sy * (KEY[1] + gy)))
+            x0, x1 = x - EP_T / 2 - KEY_GAP, x + EP_T / 2 + KEY_GAP
+            if x < 0:
+                x0 -= GROW                                       # rear floats for swelling
+            out.append((x0, x1, y0, y1))
+    return out
+
+def hold_slots():
+    """M4 hold-down holes: round at the front, slotted at the rear: (x0, x1, y)."""
+    return [(x - (GROW if x < 0 else 0.0), x, y) for x in ep_x for y in (-HOLD_Y, HOLD_Y)]
+
+def slot_z(x0, x1, y, z0, z1, r):
+    c = cyl_z(x0, y, z0, z1, r)
+    if x1 > x0:
+        c += cyl_z(x1, y, z0, z1, r) + box(x0, x1, y - r, y + r, z0, z1)
+    return c
+
+def bent(profile, x0, x1):
+    """Constant-section part: closed (y, z) outline extruded along x."""
+    return Pos(x0, 0, 0) * extrude(Plane.YZ * Polygon(*profile, align=None), amount=x1 - x0, dir=(1, 0, 0))
+
+TRAY_RI = 0.032 * IN                                               # SCS 5052 .090: effective bend radius, K 0.37, BD90 .142 in, min flange .326 in
+TRAY_XE = STACK_L / 2 - EP_T - 2.0                                 # webs stop 2 mm short of the end plates
+def _arc(cy, cz, r, a0, a1, n=6):
+    return [(cy + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), cz + r * math.sin(math.radians(a0 + (a1 - a0) * i / n))) for i in range(n + 1)]
+
+def cell_tray():
+    """One bent 5052 .090 part: floor, two 30 mm webs. Replaces the G10 floor and frame."""
+    z0, z1, yo, ri, ro = Z_TRAY - TRAY_T, Z_TRAY, TWI + TRAY_T, TRAY_RI, TRAY_RI + TRAY_T
+    zt = Z_TRAY + WEB_TRAY
+    right = _arc(yo - ro, z0 + ro, ro, -90, 0) + [(yo, zt), (TWI, zt)] + _arc(TWI - ri, z1 + ri, ri, 0, -90)
+    left = [(-y, z) for (y, z) in right]
+    n = len(right) // 2
+    prof = right + left[::-1]
+    t = bent(prof, -TRAY_XE, TRAY_XE)
+    t += box(-TRAY_X - 0.5, TRAY_X, -63.8, 63.8, z0, z1)
+    t -= box(-TRAY_X - 1, -TRAY_X + 0.3, -5.6, 5.6, z0 - 1, z1 + 1)     # rear floor tab
+    for (x0, x1, y0, y1) in key_slots():
+        t -= box(x0, x1, y0, min(y1, 70), z0 - 1, z1 + 1)
+    for (x0, x1, y) in hold_slots():
+        t -= slot_z(x0, x1, y, z0 - 1, z1 + 1, 2.25)
+    return t
+
+def top_rails():
+    """Two identical 5052 .090 angles (the +y one is the -y one turned 180 deg): cells up + sideways, deck-1 mid support."""
+    z0, z1, yo, ri, ro = EP_TOP, EP_TOP + TRAY_T, TWI + TRAY_T, TRAY_RI, TRAY_RI + TRAY_T
+    zb = z1 - WEB_RAIL
+    prof = [(RAIL_IN, z0)] + _arc(TWI - ri, z0 - ri, ri, 90, 0) + [(TWI, zb), (yo, zb)] + _arc(yo - ro, z1 - ro, ro, 0, 90) + [(RAIL_IN, z1)]
+    web = [( -y, z) for (y, z) in prof]
+    r = bent(web, -STACK_L / 2, STACK_L / 2)                    # the web drops into the end-plate slots: it can't twist
+    for sx in (-1, 1):
+        a, b = sorted((sx * 148.4, sx * STACK_L / 2))
+        r += box(a, b, -63.0, -EAR_IN, z0, z1)
+    r -= box(RAIL_NOTCH[0], RAIL_NOTCH[1], -75.0, -40.0, z1 - 6.0, z1 + 1)
+    for x in ep_x:
+        y = so_ys(x)[0]
+        r -= slot_z(x - (10.0 if x < 0 else 0.0), x, y, z0 - 1, z1 + 1, 2.25)      # rear: open fork (the stud moves outward as the cells swell)
+    for (mx, my) in MID_SO:
+        if my < 0:
+            r -= cyl_z(mx, my, z0 - 1, z1 + 1, 1.65)                   # M4 tap (set screw, no PEM: edge distance)
+    other = Rot(0, 0, 180) * Pos(0, 0, 0) * r
+    return r, other
+
+def mid_studs():
+    """M4 x 8 set screws in the rails' tapped holes, flush underneath, up into the mid standoffs."""
+    return Compound([cyl_z(x, y, EP_TOP, EP_TOP + 8.0, 1.65) for (x, y) in MID_SO])
+
 def rods():
-    L = STACK_L + 12.0
+    L = STACK_L + 12.5                                            # front tail 7.0 (nyloc), rear 5.5: room for swelling before the rear plate
     r, n = [], []
     for y in (-ROD_Y, ROD_Y):
         for z in ROD_Z:
-            r.append(cyl_x(-L / 2, L / 2, y, z, ROD_D / 2))
+            r.append(cyl_x(-STACK_L / 2 - 5.5, STACK_L / 2 + 7.0, y, z, ROD_D / 2))
             for s in (-1, 1):
                 x0 = s * STACK_L / 2
-                n.append(cyl_x(x0, x0 + s * 5.0, y, z, 5.8) - cyl_x(x0 - 1, x0 + s * 6, y, z, ROD_D / 2))
+                hx = Pos(x0 + (0 if s > 0 else -5.0), y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(10.0 / math.sqrt(3), 6), 5.0)
+                if s > 0:
+                    hx += cyl_x(x0 + 5.0, x0 + 6.0, y, z, 4.4)                # front: nyloc collar
+                n.append(hx - cyl_x(x0 - 1, x0 + 1, y, z, ROD_D / 2) - cyl_x(x0 - s * 1, x0 + s * 8, y, z, ROD_D / 2))
     return Compound(r), Compound(n)
 
 def cell_pos_y(k):
@@ -542,53 +640,46 @@ def cells():
 def spacers():
     return Compound([box(x - G10_SPACER / 2, x + G10_SPACER / 2, -CELL_W / 2, CELL_W / 2, Z_CELL, Z_CBODY) for x in spacer_x])
 
-def g10_floor():
-    _fy = 65.9 if FACET in ("B", "D") else 72.0           # B, D: clear the 15 mm floor facet
-    f = box(-STACK_L / 2 - 0.5, STACK_L / 2 + 0.5, -_fy, _fy, Z_FLOOR, Z_CELL)
-    for x in ep_x:
-        for y in (-HOLD_Y, HOLD_Y):
-            f -= cyl_z(x, y, Z_FLOOR - 1, Z_CELL + 1, 2.25)
-    return f
-
-def g10_frame():
-    z0 = Z_CELL
-    xo, yo = STACK_L / 2 + 6.0, (73.0 if FACET == "D" else EP_W / 2 + 2.4)   # D: ±73 clears the facet; y 81.4 (v16: 82): drops past the lips (inner |y| 81.76)
-    f = box(-xo, xo, -yo, yo, z0, z0 + G10_FRAME)
-    xi = STACK_L / 2 - EP_T
-    f -= box(-xi, xi, -(CELL_W / 2 + 0.3), CELL_W / 2 + 0.3, z0 - 1, z0 + G10_FRAME + 1)
-    for sx in (-1, 1):
-        a, b = sorted((sx * (xi - 0.3), sx * (STACK_L / 2 + 0.3)))
-        yf = EP_FOOT if FACET == "D" else EP_W / 2
-        f -= box(a, b, -(yf + 0.3), yf + 0.3, z0 - 1, z0 + G10_FRAME + 1)
-    return f
-
-def g10_top():
-    z0 = Z_G10TOP
-    t = box(-STACK_L / 2 - 0.5, STACK_L / 2 + 0.5, -70.0, 70.0, z0, z0 + G10_TOP)
+def mylar_cap():
+    """Cell-top Mylar, folded 33 mm down each side: insulates poles side and rail webs in one sheet."""
+    z0 = Z_CBODY
+    yi = CELL_W / 2 + 0.05
+    t = box(-STACK_L / 2, STACK_L / 2, -yi - LINER, yi + LINER, z0, z0 + LINER)
+    for s in (-1, 1):
+        a, b = sorted((s * yi, s * (yi + LINER)))
+        t += box(-TRAY_XE, TRAY_XE, a, b, z0 - 36.0, z0)
     for x in cell_x:
         for y in (-TERM_OFF, TERM_OFF):
-            t -= cyl_z(x, y, z0 - 1, z0 + G10_TOP + 1, TERM_D / 2 + 0.3)
-        t -= box(x - 6, x + 6, -12, 12, z0 - 1, z0 + G10_TOP + 1)
+            t -= cyl_z(x, y, z0 - 1, z0 + LINER + 1, TERM_D / 2 + 0.3)
+        t -= box(x - 6, x + 6, -12, 12, z0 - 1, z0 + LINER + 1)
     for x in ep_x:
-        for y in (-SO_Y, SO_Y):
-            t -= cyl_z(x, y, z0 - 1, z0 + G10_TOP + 1, 4.5)
+        t -= box(x - EP_T / 2 - 0.2, x + EP_T / 2 + 2, -80, 80, z0 - 1, z0 + LINER + 1)
     return t
 
+def mylar_liner():
+    """Mylar under the cells, folded up inside the tray webs (follows the tray's bend radius; cell can edges are rounded)."""
+    yo = CELL_W / 2 + 0.05 + LINER
+    r = TRAY_RI
+    zt = Z_TRAY + WEB_TRAY + 4.0
+    right = _arc(yo - r, Z_TRAY + r, r, -90, 0) + [(yo, zt), (yo - LINER, zt)] + _arc(yo - r, Z_TRAY + r, r - LINER, 0, -90)
+    left = [(-y, z) for (y, z) in right]
+    return bent(right + left[::-1], -TRAY_XE, TRAY_XE)
+
 def standoffs():
-    lo, up, stud = [], [], []
-    for x in ep_x:
-        for y in (-SO_Y, SO_Y):
-            lo.append(hexz(x, y, EP_TOP, EP_TOP + 10.0, 7.0) - cyl_z(x, y, EP_TOP - 1, EP_TOP + 11, 1.95))
-            stud.append(cyl_z(x, y, EP_TOP - 10.5, EP_TOP + 4.0, 1.95))
-            up.append((hexz(x, y, EP_TOP + 10.0, Z_DECK1, 7.0) - cyl_z(x, y, Z_DECK1 - 9.0, Z_DECK1 + 1, 1.95))
-                      + (cyl_z(x, y, EP_TOP + 4.0, EP_TOP + 10.0, 1.95)))
-    return Compound(lo), Compound(up), Compound(stud)
+    """Deck-1 standoffs, M4 hex 15 mm: 4 M-F (8 mm male through the rail into the end-plate T-nut: they clamp the rails) and
+    3 F-F on set screws in the rails' M4 taps."""
+    so, z0 = [], EP_TOP + TRAY_T
+    ends = [(x, y) for x in ep_x for y in so_ys(x)]
+    for (x, y) in ends + MID_SO:
+        h = hexz(x, y, z0, Z_DECK1, 7.0) - cyl_z(x, y, z0 - 1 if (x, y) in MID_SO else Z_DECK1 - 9.0, Z_DECK1 + 1, 1.95)
+        so.append(h + cyl_z(x, y, z0 - 8.0, z0, 1.95) if (x, y) in ends else h)
+    return Compound(so)
 
 def holddown_screws():
     out = []
     for x in ep_x:
         for y in (-HOLD_Y, HOLD_Y):
-            out.append(cyl_z(x, y, ZS - 2.2, ZS, 3.8) + cyl_z(x, y, ZS, Z_CELL + 9.5, 1.95))
+            out.append(cyl_z(x, y, ZS - 2.2, ZS, 3.8) + cyl_z(x, y, ZS, Z_TRAY + 13.5, 1.95))
     return Compound(out)
 
 BB_W = 25.0
@@ -627,7 +718,7 @@ def tap_screws():
 
 FLEX_Y = -17.0
 FLEX_TAIL_X = (-125.5, -118.5)
-BMS = (-105.0, 35.0, -20.0, 45.0)                                # board x0 x1 y0 y1, 140 x 65 (spec/interface.md §4, spec/requests/pcb-bms-minifit.md)
+BMS = (-105.0, 55.0, -20.0, 45.0)                                # board x0 x1 y0 y1, 160 x 65 (pcb 2026-11-30, provisional); was 140 x 65 (spec/interface.md §4, spec/requests/pcb-bms-minifit.md)
 J1_Y = 24.5
 
 def sense_flex():
@@ -664,7 +755,7 @@ RELAY_SCREW_XY = (-141.0, 66.0)
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (95.0, -25.0)]
 D2_POST_XY = [(-150.0, -15.0), (-150.0, 38.0), (104.5, -20.0), (115.0, 74.0)]
 BRIDGE_POST_XY = [(-109.0, -19.0), (-109.0, 40.0), (105.0, -12.0), (105.0, 40.0)]      # spec/interface.md §4; -x/-y post y -14 -> -19 (PP45)
-BMS_HOLE_XY = [(-100.0, -15.0), (30.0, -15.0), (-100.0, 40.0), (30.0, 40.0)]
+BMS_HOLE_XY = [(-100.0, -15.0), (50.0, -15.0), (-100.0, 40.0), (50.0, 40.0)]
 TIE_SLOTS_D1 = []
 
 def deck1():
@@ -673,8 +764,10 @@ def deck1():
         t -= box(x0, x1, y0, y1, Z_DECK1 - 1, Z_D1 + 1)
     t -= box(FLEX_TAIL_X[0] - 1, FLEX_TAIL_X[1] + 1, -20.5, -17.0, Z_DECK1 - 1, Z_D1 + 1)   # flex tail slot
     for x in ep_x:
-        for y in (-SO_Y, SO_Y):
-            t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
+        for y in so_ys(x):
+            t -= slot_z(x - (10.0 if x < 0 else 0.0), x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
+    for (x, y) in MID_SO:
+        t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     for (x, y) in CHG_SCREW_XY:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 1.7)
     for (x, y) in BAY_SO_XY + D2_POST_XY + [RELAY_SCREW_XY]:
@@ -683,7 +776,7 @@ def deck1():
 
 def deck2_outline():
     return [(-FX, -21.5), (-113.5, -21.5), (-113.5, -23.0), (-104.5, -23.0), (-104.5, -21.5), (98.0, -21.5), (98.0, -24.5), (109.0, -24.5), (109.0, -21.5), (108.0, -21.5), (108.0, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
-            (-126.0, 53.0), (-FX, 53.0)]
+            (-126.0, 44.0), (-FX, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():
     face = Polygon(*deck2_outline(), align=None)
@@ -707,7 +800,7 @@ def d2_screws_top():
     return Compound([cyl_z(x, y, Z_D2, Z_D2 + 2.4, 3.8) + cyl_z(x, y, Z_D2 - 10.0, Z_D2, 1.95) for (x, y) in D2_POST_XY])
 
 def deck1_screws():
-    return Compound([cyl_z(x, y, Z_D1, Z_D1 + 2.2, 3.8) + cyl_z(x, y, Z_DECK1 - 8, Z_D1, 1.95) for x in ep_x for y in (-SO_Y, SO_Y)])
+    return Compound([cyl_z(x, y, Z_D1, Z_D1 + 2.2, 3.8) + cyl_z(x, y, Z_DECK1 - 8, Z_D1, 1.95) for (x, y) in [(x, y) for x in ep_x for y in so_ys(x)] + MID_SO])
 
 def charger():
     b = box(CHG_X0, CHG_X1, CHG_Y0, CHG_Y1, Z_D1, Z_D1 + CHG[2])
@@ -744,7 +837,11 @@ def fan():
     x0 = FAN_X0
     f = box(x0, x0 + FAN40[1], FAN_Y - 20, FAN_Y + 20, FAN_Z - 20, FAN_Z + 20)
     f -= cyl_x(x0 - 1, x0 + FAN40[1] + 1, FAN_Y, FAN_Z, 18.5)
+    f = fillet(f.edges().filter_by(Axis.X).filter_by(lambda e: e.geom_type == GeomType.LINE), 2.5)
     f += cyl_x(x0 + 1.0, x0 + FAN40[1] - 1.0, FAN_Y, FAN_Z, 9.0)
+    for k in range(7):                                               # blades
+        f += Pos(x0 + FAN40[1] / 2, FAN_Y, FAN_Z) * Rot(k * 360 / 7, 0, 0) * Pos(0, 0, 13.0) * Rot(0, 0, 38) * box(-6.5, 6.5, -0.5, 0.5, -5.0, 5.0)
+    f += box(x0 + FAN40[1] - 2.0, x0 + FAN40[1] - 1.0, FAN_Y - 19.5, FAN_Y + 19.5, FAN_Z - 1.2, FAN_Z + 1.2) + box(x0 + FAN40[1] - 2.0, x0 + FAN40[1] - 1.0, FAN_Y - 1.2, FAN_Y + 1.2, FAN_Z - 19.5, FAN_Z + 19.5)
     for a in range(5):
         f += Pos(x0 + 10, FAN_Y, FAN_Z) * Rot(a * 72, 0, 0) * Pos(0, 0, 13.4) * Rot(0, 0, 30) * Box(1.5, 8, 11)
     for (y, z) in FAN_SCREW_YZ:
@@ -781,16 +878,16 @@ def relay():
 # ---- BMS bridge + board envelope (pcb lane; connectors J1-J9, spec/interface.md §4) ----
 # Molex Mini-Fit Jr 5569 right-angle headers (tin), courtyards from pcb's placement (spec/requests/pcb-bms-minifit.md, 2026-11-29)
 # J6 is a 2x3 (0039300060) so the relay harness can't mate with J3 or J5 (keying, pcb 2026-11-29)
-BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), courtyard depth into the board)
-    "j2": ("-x", (-10.04, 9.04), 22.34), "j3": ("-y", (-78.34, -67.66), 22.34), "j4": ("+x", (21.75, 28.25), 22.34),
-    "j5": ("+x", (-3.34, 7.34), 22.34), "j6": ("+y", (-73.45, -58.55), 22.34), "j7": ("+y", (-57.25, -50.75), 22.34),
-    "j8": ("+y", (-48.25, -41.75), 22.34), "j9": ("+y", (-39.25, -32.75), 22.34),
+BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), courtyard depth into the board); pcb 2026-11-30
+    "j2": ("-x", (-10.04, 9.04), 22.34), "j3": ("-y", (-77.34, -66.66), 22.34), "j4": ("+x", (21.25, 27.75), 22.34),
+    "j5": ("+x", (-5.84, 4.84), 22.34), "j6": ("+y", (-70.45, -55.55), 22.34), "j7": ("+y", (-48.25, -41.75), 22.34),
+    "j8": ("+y", (-37.25, -30.75), 22.34), "j9": ("+y", (-26.25, -19.75), 22.34),
 }
 MF_H = 13.8                                                      # mated height above the board (Molex 55690002-SD)
 MF_PLUG = 14.0                                                   # 5557 receptacle + latch past the board edge ⚠️ envelope
-BMS_THT = [(-99.9, -82.7, -8.8, 7.8), (-77.0, -69.0, -14.8, 2.3), (12.7, 29.9, 23.0, 27.0), (12.7, 29.9, -1.9, 6.0),
-           (-72.2, -59.8, 22.7, 39.9), (-56.0, -52.0, 22.7, 39.9), (-47.0, -43.0, 22.7, 39.9), (-38.0, -34.0, 22.7, 39.9),
-           (-26.3, -15.7, 36.1, 43.2), (-38.1, -11.9, -15.2, -11.8)]       # THT tails (<= 2.76 below the board): bridge relief slots
+BMS_THT = [(-99.9, -82.7, -8.8, 7.8), (-76.0, -68.0, -14.8, 2.3), (32.7, 49.9, 22.5, 26.5), (32.7, 49.9, -4.4, 3.5),
+           (-69.2, -56.8, 22.7, 39.9), (-47.0, -43.0, 22.7, 39.9), (-36.0, -32.0, 22.7, 39.9), (-25.0, -21.0, 22.7, 39.9),
+           (-16.3, -5.7, 36.1, 43.2), (-14.1, 12.0, -13.0, -9.6)]       # THT tails (<= 2.76 below the board): bridge relief slots
 
 def jgeom(name):
     """-> (header box on the board, plug box outside the edge, wire exit point, outward unit vector)."""
@@ -807,7 +904,7 @@ def jgeom(name):
         return box(lo, hi, y0, y0 + d, *zh), box(lo + 0.5, hi - 0.5, y0 - L, y0, *zp), (c, y0 - L, ze), (0, -1)
     return box(lo, hi, y1 - d, y1, *zh), box(lo + 0.5, hi - 0.5, y1, y1 + L, *zp), (c, y1 + L, ze), (0, 1)
 
-ESP_UFL = (-6.6, 12.0, Z_BMST + 3.2)                            # U.FL on the WROOM-1U (pcb 2026-11-29)
+ESP_UFL = (5.0, 11.0, Z_BMST + 3.2)                            # U.FL on the WROOM-1U (pcb 2026-11-29)
 
 def bms():
     p = {}
@@ -825,19 +922,38 @@ def bms():
     p["screws_bms"] = Compound([cyl_z(x, y, Z_BMST, Z_BMST + 2.0, 2.8) + cyl_z(x, y, Z_BRT + 1.6, Z_BMST, 1.45) for (x, y) in BMS_HOLE_XY])
     x0, x1, y0, y1 = BMS
     pcb = box(x0, x1, y0, y1, Z_BMS, Z_BMST)
+    pcb = fillet(pcb.edges().filter_by(Axis.Z), 3.0)
     for (x, y) in BMS_HOLE_XY:
         pcb -= cyl_z(x, y, Z_BMS - 1, Z_BMST + 1, 1.6)
     p["bms_pcb"] = pcb
     for n in BMS_J:
         p[f"bms_hdr_{n}"] = jgeom(n)[0]
     p["bms_hdr_j1"] = box(x0, -97.0, 18.4, 30.6, Z_BMST, Z_BMST + 2.0)     # Hirose FH12-12S-0.5SH(55)
-    p["bms_usbc"] = box(-26.4, -15.6, 36.0, 45.0, Z_BMST, Z_BMST + 3.3)     # GCT USB4105-GF-A (J601, bench only)
-    p["bms_ac05"] = box(-37.9, -12.1, -18.3, -8.7, Z_BMST, Z_BMST + 8.0)   # R911 AC05 precharge resistor (body envelope ⚠️)
+    p["bms_usbc"] = box(-16.4, -5.6, 36.0, 45.0, Z_BMST, Z_BMST + 3.3)     # GCT USB4105-GF-A (J601, bench only)
+    p["bms_ac05"] = box(-14.0, 12.0, -16.1, -6.5, Z_BMST, Z_BMST + 8.0)   # R911 AC05 precharge resistor (body envelope ⚠️)
     p["bms_k1101"] = box(-57.4, -48.6, 5.2, 20.8, Z_BMST, Z_BMST + 10.0)    # KEMET EE2 latching relay (charger relay coil drive)
-    p["bms_esp32"] = box(-24.1, -3.9, 8.2, 27.8, Z_BMST, Z_BMST + 3.2)      # ESP32-S3-WROOM-1U, antenna end +x
+    p["bms_esp32"] = box(-13.6, 6.6, 7.2, 26.8, Z_BMST, Z_BMST + 3.2)      # ESP32-S3-WROOM-1U, antenna end +x
     p["bms_l301"] = box(-61.5, -55.7, -16.2, -9.1, Z_BMST, Z_BMST + 3.0)    # buck inductor
     # every other top-side part <= 2.4 mm (pcb placement 2026-11-29)
     return p
+
+# ======================= detail: sockets, hex nuts (cosmetic, no envelope change) =======================
+SOCKETS = {"screws_term": (1, 3.0, 1.8), "screws_tap": (1, 2.0, 1.2), "screws_deck1": (1, 2.5, 1.3), "screws_d2_top": (1, 2.5, 1.3), "screws_bay_top": (1, 2.5, 1.3),
+           "screws_bridge": (1, 2.0, 1.2), "screws_bms": (1, 2.0, 1.2), "screws_hold": (-1, 2.5, 1.3), "screws_panel": (1, 1.5, 0.9), "screws_d2_bot": (-1, 2.5, 1.3), "screws_bay_bot": (-1, 2.5, 1.3)}
+def socketize(comp, side, af, depth):
+    """Hex socket + rounded rim on every vertical screw of a group."""
+    out = []
+    for q in comp.solids():
+        b = q.bounding_box(); x, y = (b.min.X + b.max.X) / 2, (b.min.Y + b.max.Y) / 2
+        zt = b.max.Z if side > 0 else b.min.Z
+        try:
+            rim = [e for e in q.edges() if e.geom_type == GeomType.CIRCLE and abs(e.center().Z - zt) < 1e-3]
+            q2 = fillet(rim, 0.5).solids()[0] if rim else q
+        except Exception:
+            q2 = q
+        h = Pos(x, y, zt - (depth if side > 0 else 0)) * extrude(RegularPolygon(af / math.sqrt(3), 6), depth)
+        out.append((q2 - h).solids()[0])
+    return Compound(out)
 
 # ======================= assemble =======================
 def build(harness=True):
@@ -867,10 +983,12 @@ def build(harness=True):
     p["g10_spacers"] = spacers()
     p["module_endplates"], p["tnuts"] = module_endplates()
     p["rods"], p["rodnuts"] = rods()
-    p["g10_floor"] = g10_floor()
-    p["g10_frame"] = g10_frame()
-    p["g10_top"] = g10_top()
-    p["so_lower"], p["so_upper"], p["so_studs"] = standoffs()
+    p["cell_tray"] = cell_tray()
+    p["rail_neg"], p["rail_pos"] = top_rails()
+    p["mylar_liner"] = mylar_liner()
+    p["mylar_cap"] = mylar_cap()
+    p["so_deck1"] = standoffs()
+    p["so_rail_studs"] = mid_studs()
     p["screws_hold"] = holddown_screws()
     for k, v in busbars().items():
         p[f"bus_{k}"] = v
@@ -898,6 +1016,9 @@ def build(harness=True):
     p["pem_lid_panel"] = pem_lid_panel()
     p["screws_panel"] = panel_screws()
     p.update(bay17.build())
+    for n, (side, af, dp) in SOCKETS.items():
+        if n in p:
+            p[n] = socketize(p[n], side, af, dp)
     if harness:
         import harness17
         p.update(harness17.build()[0])

@@ -12,35 +12,12 @@ ALLOW = [
     ("pipe_f", "plate_front", "light pipe press-fit in the 3.2 mm slot"),
     ("screws_term", "cell_", "M4 into the cell pole thread"),
     ("rods", "rodnuts", "M6 rod in nut"),
+    ("cell_", "mylar_liner", "liner fold radius at the square model corner (real can edges are rounded)"),
     ("flex_ccs", "bms_hdr_j1", "flex tail seated in the J1 FPC connector"),
     ("bs2151_", "bs2151_", "purchased block: its own internal parts"),
     ("bs5191_", "bs5191_", "purchased block: its own internal parts"),
-    ("w_p1a", "term_chg_tb", "ferrule in the charger TB"),
-    ("w_p2", "term_chg_tb", "ferrule in the charger TB"),
-    ("w_p1b", "plug_relay_87", "into receptacle 87"),
-    ("w_p4", "plug_pp45_neg", "in PP45"),
-    ("w_h1_shunt", "shunt_pcb", "Chris's new H1 harness soldered to the module PCB"),
-    ("w_h2_gnd", "w_ring_gnd", "crimp"),
-    ("w_h2_load_a", "w_ring_load", "crimp"),
-    ("w_h2_bplus_a", "w_ring_bplus", "crimp"),
     ("w_h3_coil", "contactor", "flying leads leave the contactor's notch"),
-    ("w_h3_relay", "plug_j6", "into J6"),
-    ("w_h3_relay", "w_h3_relay", "one cable splitting at the relay"),
-    ("w_h5_acsense", "w_h3_relay", "AC-sense core in the same J6 cable"),
     ("w_h5_acsense", "w_p1a", "piggyback shares pin 30 with the charger + lead"),
-    ("w_h5_acsense", "fuseholder_acsense", "leads into the 1 A inline holder"),
-    ("w_h3_cn301", "plug_j7", "into J7"),
-    ("w_h3_coil", "plug_j4", "into J4"),
-    ("w_h4_btn", "panel_pushbutton", "button terminals"),
-    ("w_h4_ntc", "plug_j9", "into J9"),
-    ("w_a1_ac_in", "plug_c13", "cord into the right-angle C13"),
-    ("w_a1_ac_in", "panel_inlet", "FASTONs on the inlet"),
-    ("w_a2_ac_out", "plug_cn500", "into CN500"),
-    ("w_a2_ac_out", "panel_outlet", "on the outlet terminals"),
-    ("w_a3_pe_in", "panel_inlet", "PE FASTON"),
-    ("w_a3_pe_out", "panel_outlet", "ground terminal"),
-    ("w_a3_pe", "w_a3_pe", "PE splice into one lug barrel"),
-    ("w_a3_pe_trunk", "w_pe_barrel", "crimp"),
 ]
 
 def allowed(a, b):
@@ -50,11 +27,57 @@ def overlap(ba, bb):
     return not (ba.min.X >= bb.max.X or bb.min.X >= ba.max.X or ba.min.Y >= bb.max.Y or bb.min.Y >= ba.max.Y
                 or ba.min.Z >= bb.max.Z or bb.min.Z >= ba.max.Z)
 
+def wire_meshes(parts, names):
+    import numpy as np, vtk
+    from vtk.util.numpy_support import numpy_to_vtk
+    out = {}
+    for n in names:
+        v, f = parts[n].tessellate(0.05, 0.2)
+        pd = vtk.vtkPolyData(); P = vtk.vtkPoints(); P.SetData(numpy_to_vtk(np.array([[a.X, a.Y, a.Z] for a in v], float), deep=True)); C = vtk.vtkCellArray()
+        for tri in f:
+            C.InsertNextCell(3); [C.InsertCellPoint(i) for i in tri]
+        pd.SetPoints(P); pd.SetPolys(C); cl = vtk.vtkCleanPolyData(); cl.SetInputData(pd); cl.Update(); d = vtk.vtkImplicitPolyDataDistance(); d.SetInput(cl.GetOutput()); out[n] = d
+    return out
+
+def wire_hits(parts, bbs):
+    """Routed spline wires: centre line (0.75 mm steps) against every part's surface (signed distance) and every other wire."""
+    import numpy as np, harness17 as h
+    L = {}
+    for n, w in h.PATHS.items():
+        p = np.array(w["pts"]); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; tt = np.linspace(0, s[-1], int(s[-1] / 0.75) + 2)
+        L[n] = (np.stack([np.interp(tt, s, p[:, i]) for i in range(3)], 1), w["r"])
+    res = []
+    for a, b in itertools.combinations(L, 2):
+        d = np.sqrt(((L[a][0][:, None] - L[b][0][None]) ** 2).sum(2)).min() - L[a][1] - L[b][1]
+        if d < -0.15: res.append((a, b, round(float(-d), 2)))
+    others = [n for n in parts if n not in L and bbs[n].max.Z > 225]
+    M = wire_meshes(parts, others)
+    for n, (q, r) in L.items():
+        for m in others:
+            q_ = q[max(1, int((r + 0.5) / 0.75) + 1): -max(1, int((r + 0.5) / 0.75) + 1)]       # flat ends: skip the last r of the centre line
+            b = bbs[m]; k = ((q_ > np.array([b.min.X, b.min.Y, b.min.Z]) - r) & (q_ < np.array([b.max.X, b.max.Y, b.max.Z]) + r)).all(1)
+            if k.any():
+                d = min(M[m].EvaluateFunction(*x) for x in q_[k]) - r
+                if d < -0.15: res.append((n, m, round(-d, 2)))
+    return res
+
 def interferences(parts):
     bbs = {k: v.bounding_box() for k, v in parts.items()}
     sols = {k: [(s, s.bounding_box()) for s in v.solids()] for k, v in parts.items()}
     bad, used = [], set()
+    import harness17
+    W = set(harness17.PATHS)
+    hits = {(a, b): v for a, b, v in wire_hits(parts, bbs)}
+    for (a, b), v in hits.items():
+        if allowed(a, b):
+            for p, q, _ in ALLOW:
+                if (a.startswith(p) and b.startswith(q)) or (b.startswith(p) and a.startswith(q)):
+                    used.add((p, q)); break
+        else:
+            bad.append((a, b, f'{v} mm deep'))
     for a, b in itertools.combinations(parts, 2):
+        if a in W or b in W:
+            continue
         if not overlap(bbs[a], bbs[b]):
             continue
         v = 0.0
@@ -82,7 +105,10 @@ if __name__ == "__main__":
     t0 = time.time()
     parts = t.build()
     print(f"built {len(parts)} parts in {time.time() - t0:.0f} s", flush=True)
-    bad, used = interferences(parts)
+    if "--export" in sys.argv:                          # STL only (renders, wire_router)
+        bad, used = [], set()
+    else:
+        bad, used = interferences(parts)
     print(f"interferences ({len(bad)}):" if bad else "interferences: none")
     for x in bad:
         print("   ", x)

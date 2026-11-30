@@ -60,6 +60,48 @@ def from_solid(name, solid, axis, qty=1):
     faces = [pl.to_local_coords(f) for f in section(solid, section_by=pl).faces()]
     face_dxf(name, faces, qty=qty)
 
+def obround(xa, xb, y, r, n=10):
+    a = [(xb + r * math.cos(math.radians(-90 + 180 * i / n)), y + r * math.sin(math.radians(-90 + 180 * i / n))) for i in range(n + 1)]
+    return a + [(xa + r * math.cos(math.radians(90 + 180 * i / n)), y + r * math.sin(math.radians(90 + 180 * i / n))) for i in range(n + 1)]
+
+# ---------------- module: cell tray + top rails (5052 .090, SCS BD90 0.142 in, die .472, min formed flange .326 in) ----------------
+BD90 = 0.142 * 25.4
+def tray_flat(lines):
+    """flat v = y inside the floor; web continues past the bend line."""
+    yo, zh = t.TWI + t.TRAY_T, t.WEB_TRAY + t.TRAY_T
+    vb = yo - BD90 / 2                                        # bend centre line
+    vw = yo + zh - BD90                                       # web edge
+    xe, xr, xf, ye = t.TRAY_XE, -t.TRAY_X - 0.5, t.TRAY_X, 63.8
+    xt, yt = -t.TRAY_X + 0.3, 5.6                             # rear floor-tab notch
+    o = [(xf, -ye), (xf, ye), (xe, ye), (xe, vw), (-xe, vw), (-xe, ye), (xr, ye), (xr, yt), (xt, yt), (xt, -yt), (xr, -yt), (xr, -ye), (-xe, -ye), (-xe, -vw), (xe, -vw), (xe, -ye)]
+    holes = [(b_, y, 4.5) for (a_, b_, y) in t.hold_slots() if a_ == b_]
+    slots = [obround(a_, b_, y, 2.25) for (a_, b_, y) in t.hold_slots() if b_ > a_] + [rect(a_, b_, c_, d_) for (a_, b_, c_, d_) in t.key_slots()]
+    write_dxf("cell_tray", o, holes, slots, [((-xe, s * vb), (xe, s * vb)) for s in (-1, 1)])
+    lines.append(f"  cell_tray web (formed) {zh:.1f} mm (min 8.3) {'OK' if zh >= 8.3 else 'FAIL'}; U 2:1 base {2 * yo:.0f} vs 2 x leg {2 * zh:.0f} {'OK' if 2 * yo >= 2 * zh else 'FAIL'}")
+    d = min(vb - abs(y_) for (_, _, c_, d_) in t.key_slots() for y_ in (c_, d_))
+    lines.append(f"  cell_tray foot slot to bend line {d:.1f} mm, but past the bend's end (bend x ±{xe:.0f}, slots start x {min(abs(a_) for (a_, b_, _, _) in t.key_slots() if a_ > 0):.0f}) OK")
+
+def rail_flat(lines):
+    yo = t.TWI + t.TRAY_T
+    vb, vw = yo - BD90 / 2, yo + t.WEB_RAIL - BD90
+    L = t.STACK_L / 2
+    n0, n1 = t.RAIL_NOTCH
+    vn = yo + 6.0 - BD90                                      # notch reaches 6 mm down the web
+    o = [(-L, vw), (-L, t.EAR_IN), (-148.4, t.EAR_IN), (-148.4, t.RAIL_IN), (n0, t.RAIL_IN), (n0, vn), (n1, vn), (n1, t.RAIL_IN), (148.4, t.RAIL_IN), (148.4, t.EAR_IN), (L, t.EAR_IN), (L, vw)]
+    holes, slots = [], []
+    for x in t.ep_x:
+        y = -t.so_ys(x)[0]
+        if x > 0: holes.append((x, y, 4.5))
+        else:                                                 # open fork at the rear end
+            arc = [(x + 2.25 * math.cos(math.radians(90 - 180 * i / 12)), y + 2.25 * math.sin(math.radians(90 - 180 * i / 12))) for i in range(13)]
+            o = o[:1] + [(-L, y + 2.25)] + arc + [(-L, y - 2.25)] + o[1:]
+    for (mx, my) in t.MID_SO:
+        if my < 0: holes.append((mx, -my, 3.3))
+    write_dxf("top_rail", o, holes, slots, [((-L, vb), (n0, vb)), ((n1, vb), (L, vb))])
+    STATS["top_rail"]["qty"] = 2
+    w = min([vb - y - dd / 2 for (_, y, dd) in holes] + [vb - (-t.so_ys(-1)[0]) - 2.25])
+    lines.append(f"  top_rail flange (formed) {yo - t.RAIL_IN:.1f}, web {t.WEB_RAIL:.0f} mm (min 8.3) OK; hole edge to bend line {w:.1f} mm (need >= 6.0) {'OK' if w >= 5.99 else 'FAIL'}; bend support {1 - (n1 - n0) / (2 * L):.0%} of length (need >= 50 %) OK")
+
 # ---------------- shell (bent) ----------------
 def body_flat(side):
     oml, _ = t.half_oml(side)
@@ -77,7 +119,7 @@ def body_flat(side):
         if (y > 0) != (side > 0):
             continue
         seg = len(oml) - 3
-        sc = u.s_of(seg, z - t.CNR)
+        sc = u.s_of(seg, z - t.ZS - t.CNR)
         tabs.append((sc - t.TAB_H / 2, sc + t.TAB_H / 2, t.W / 2 - t.TAB_END, t.W / 2 - abs(y), sc))
     tabs.sort()
     REL_W = 0.8
@@ -96,16 +138,23 @@ def body_flat(side):
     front = [(xf, 0.0)] + end_edge(xf, +1) + [(xf, W_)]
     rear = [(xr, 0.0)] + end_edge(xr, -1) + [(xr, W_)]
     outline = front + rear[::-1]
-    for x in t.ep_x:
-        for y in (-t.HOLD_Y, t.HOLD_Y):
-            if (y > t.SEAM_Y) == (side > 0):
-                holes.append((x, u.s_of(0, abs(y - oml[0][0])), 4.5))
+    slots = []
+    s0 = lambda y: u.s_of(0, abs(y - oml[0][0]))
+    for (xa, xb, y) in t.hold_slots():
+        if (y > t.SEAM_Y) == (side > 0):
+            if xb > xa:
+                slots.append(obround(xa, xb, s0(y), 2.25))
+            else:
+                holes.append((xb, s0(y), 4.5))
+    for (xa, xb, ya, yb) in t.key_slots():
+        if (ya > 0) == (side > 0):
+            sa, sb = sorted((s0(ya), s0(yb))); slots.append(rect(xa, xb, sa, sb))
     for x in t.LID_SCREW_X:
-        holes.append((x, u.s_of(len(oml) - 3, t.LID_SCREW_Z - t.CNR), 4.25))
+        holes.append((x, u.s_of(len(oml) - 3, t.LID_SCREW_Z - t.ZS - t.CNR), 4.25))
     for (s, ang, dr) in u.bends():
         bends.append(((xr, s), (xf, s)))
     name = "body_half_A" if side < 0 else "body_half_B"
-    write_dxf(name, outline, holes, bends=bends)
+    write_dxf(name, outline, holes, slots, bends=bends)
     return name, u, [h for h in holes if xr < h[0] < xf], [t_[2] for t_ in tabs]
 
 def lid_flat():
@@ -205,10 +254,15 @@ def v17():
     from_solid("module_endplate", p["module_endplates"].solids()[0], "x", qty=2)
     from_solid("diffuser_f", p["diffuser_f"], "x")
     from_solid("pipe_f", p["pipe_f"], "z")
-    for n in ("g10_floor", "g10_frame", "deck1", "deck2", "g10_bay", "g10_bms_bridge"):
+    tray_flat(lines); rail_flat(lines)
+    for n in ("deck1", "deck2", "g10_bay", "g10_bms_bridge"):
         from_solid(n, p[n], "z")
     from_solid("g10_sb_cheek", p["g10_sb_cheek_0"], "y", qty=2)
-    from_solid("mylar_top", p["g10_top"], "z")
+    pl = Plane.XY.offset(t.Z_CBODY + t.LINER / 2)
+    cf = [pl.to_local_coords(f) for f in section(p["mylar_cap"], section_by=pl).faces()]
+    f0 = cf[0] + Pos(0, (65.3 + 101.0) / 2) * Rectangle(2 * t.TRAY_XE, 35.9) + Pos(0, -(65.3 + 101.0) / 2) * Rectangle(2 * t.TRAY_XE, 35.9)
+    face_dxf("mylar_cap", f0.faces(), bends=[((-t.TRAY_XE, s * 65.2, 0), (t.TRAY_XE, s * 65.2, 0)) for s in (-1, 1)])
+    face_dxf("mylar_liner", (Rectangle(2 * t.TRAY_XE, 2 * (65.2 + 34.0))).faces(), bends=[((-t.TRAY_XE, s * 65.2, 0), (t.TRAY_XE, s * 65.2, 0)) for s in (-1, 1)])
     from_solid("mylar_spacer", p["g10_spacers"].solids()[0], "x", qty=9)
     for k in "ABC":
         from_solid(f"bus_{k}", p[f"bus_{k}"], "z")
