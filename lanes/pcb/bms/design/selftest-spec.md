@@ -14,8 +14,10 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | ID | When | Check | Pass | Finds | Cannot find |
 |---|---|---|---|---|---|
 | B0 | boot | reset cause, 3V3 (ADC), USB present, LED rail off | within limits | brown-out loop (3 in 60 s = latch) | |
-| B1 | boot | BQ: device number, CRC, every OTP register of bq76952.md 7.3 against a table, **REG12 Config = 0xFD** | all equal | wrong or lost OTP, REG2 off | REG2 actually 5 V: no ADC (I1) |
+| B1 | boot (the coil enables stay low until B1, B1a, B1b and G0-G4 have passed) | BQ: device number, CRC, every OTP register of bq76952.md 7.3 against a table, **REG12 Config = 0xFD** | all equal | wrong or lost OTP, REG2 off | REG2 actually 5 V: no ADC (I1) |
 | B2 | boot | PACK, 4 cells, 3 BQ NTC, 2 ESP NTC, TH1301, AC_SENSE, IMD, shunt | in range and plausible (cells 2.5-3.65 V, NTC 0.1-3.2 V, spread < 10 K at rest) | open or shorted wires | an NTC that reads a plausible wrong value |
+| B1a | boot, before any G or C step | **Wrong-OTP trap:** read 0x9236 from data memory. 0xFD = go on. **0x0D (REG2 off) = `E_OTP_REG2`: no test pulses, no close, say "BQ programmed before 2026-11-30: top up OTP to 0xFD".** Anything else = `E_OTP` | 0xFD | a board written with the old list | a REG2 that is enabled but not 5 V |
+| B1b | boot, after B1a | **REG2 is proven by its effect:** G3 and C3 must pull X2 and the relay node low. With REG2 absent U802/U1002 are unpowered and both nodes stay high, so G3 and C3 fail together = `E_REG2` (a FET open on one path fails only its own) | both pass | REG2 missing, cut, or shorted low | exact voltage |
 | G0 | boot | X2 (SNS_GV14) high with both off | high | open coil, both FETs shorted | |
 | G1 | boot | pulse GV14_EN (Q801) only, DDSG low | X2 stays high | Q802 shorted | |
 | G2 | boot | DDSG_HI only (Q802) | X2 stays high | Q801 shorted | |
@@ -35,7 +37,7 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | M2 | 10 s | IMD r within ± 0.02 of the stored r0 | yes | insulation fault | uncalibrated board: alarm disabled, says so |
 
 ## 3. Not testable on the board (say so in the report)
-Coil contact weld before the first close (only S1 and LOAD+ show it), REG2 voltage itself, the BQ's own comparators (a true OV/UV trip needs the bench), R911 health beyond P3, chassis lead on battery, both gate-source shorts at the same time.
+Coil contact weld before the first close (only S1 and LOAD+ show it), **the REG2 voltage itself: nothing on rev B measures it.** main-battery asked that the coil stay off until REG2 measures 5 V: on rev B the board can only check the register (B1a) and the effect (B1b); 4.5-5.5 V is measured once by hand at bring-up (I1). Next rev: a 2-resistor divider from REG2 to the free GPIO5 (ADC1) would do it properly. The BQ's own comparators (a true OV/UV trip needs the bench), R911 health beyond P3, chassis lead on battery, both gate-source shorts at the same time.
 
 ## 4. Timing (budget at boot, contactor open)
 B0-B2 < 600 ms (BQ read 100 ms after wake), G and C steps < 20 ms each with 100 ms coil rest, P steps about 1.5 s, total < 5 s before "ready". If LOAD+ > 1 V at boot: skip P1-P4, report "not tested", retry after 60 s; **never close the contactor on an untested precharge pair** unless the user overrides with a held button ⚠️ decide with Chris.
