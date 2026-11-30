@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: iteration 4 run 4 (deck 1 back to ±79, B+ lead fixed): full chain; pcb on board route 4.
-Blockers: ops: system low on memory stopped the iteration 4 check chain (run 4); needs a go-ahead to restart. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
+Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
 Next step: run 4 results → renders → independent review pass 4 (mechanics + routed board). Fallback: remaining fuse holders, tight wires, EVE cell-orientation rule.
 Last result: side-load FE: 0.08–0.44 mm lean, ≈ 2.9 g to yield; no fix needed. Iteration 4 run 3: 2 overlaps left (fixed for run 4).
 
