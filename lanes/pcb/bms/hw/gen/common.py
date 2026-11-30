@@ -59,10 +59,10 @@ def ds(mpn):
 # ---------------------------------------------------------------------------
 # Passives with real MPNs (PCBWay/NextPCB turnkey BOMs are MPN based)
 # ---------------------------------------------------------------------------
-FP_R = {"0402": "Resistor_SMD:R_0402_1005Metric", "0603": "Resistor_SMD:R_0603_1608Metric",
-        "0805": "Resistor_SMD:R_0805_2012Metric", "1206": "Resistor_SMD:R_1206_3216Metric"}
-FP_C = {"0402": "Capacitor_SMD:C_0402_1005Metric", "0603": "Capacitor_SMD:C_0603_1608Metric",
-        "0805": "Capacitor_SMD:C_0805_2012Metric", "1206": "Capacitor_SMD:C_1206_3216Metric"}
+FP_R = {"0402": "Resistor_SMD:R_0402_1005Metric", "0603": "bms:R_0603_1608Metric_NoBody",
+        "0805": "bms:R_0805_2012Metric_NoBody", "1206": "Resistor_SMD:R_1206_3216Metric"}
+FP_C = {"0402": "Capacitor_SMD:C_0402_1005Metric", "0603": "bms:C_0603_1608Metric_NoBody",
+        "0805": "bms:C_0805_2012Metric_NoBody", "1206": "Capacitor_SMD:C_1206_3216Metric"}
 
 
 def _yageo_code(value):

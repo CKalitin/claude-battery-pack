@@ -44,7 +44,7 @@ def spec(sh):
         node = port
         if port is None:
             ch["ntc"] = sh.part("TH", "Device:Thermistor_NTC", "NCU18XH103F6SRB",
-                                "Resistor_SMD:R_0603_1608Metric", "NCU18XH103F6SRB", "Murata",
+                                "bms:R_0603_1608Metric_NoBody", "NCU18XH103F6SRB", "Murata",
                                 Description="NTC 10 k 1 %, B25/85 3434 K")
             node = "BOARD_NTC"
             sh.conn(node, (ch["ntc"], 1))

@@ -2157,7 +2157,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
 			(at 210.82 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2935,7 +2935,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
 			(at 88.9 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3038,7 +3038,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
 			(at 88.9 97.79 0)
 			(hide yes)
 			(show_name no)

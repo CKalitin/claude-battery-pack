@@ -2391,7 +2391,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
 			(at 196.85 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -2642,7 +2642,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
 			(at 144.78 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -3006,7 +3006,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
+		(property "Footprint" "bms:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal_BlackMask"
 			(at 86.36 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3302,7 +3302,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
 			(at 129.54 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -3478,7 +3478,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
 			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -3655,7 +3655,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "bms:C_0603_1608Metric_NoBody"
 			(at 185.42 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -3917,7 +3917,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "bms:C_0603_1608Metric_NoBody"
 			(at 165.1 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -4031,7 +4031,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "bms:C_0603_1608Metric_NoBody"
 			(at 185.42 113.03 0)
 			(hide yes)
 			(show_name no)

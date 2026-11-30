@@ -31,7 +31,7 @@ MF_DS = "https://www.molex.com/en-us/products/part-detail/{}"
 # (title, MPN, symbol, footprint, [pin nets], current note)
 CONNS = [
     ("SENSE FLEX (cell taps + NTCs)", "FH12-12S-0.5SH(55)", "Connector_Generic_MountingPin:Conn_01x12_MountingPin",
-     "Connector_FFC-FPC:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal",
+     "bms:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal_BlackMask",
      ["CELL4_TAP", "CELL3_TAP", "CELL2_TAP", "CELL1_TAP", "CELL0_TAP", "GND",
       "FLEX_NTC1", "FLEX_NTC2", "FLEX_NTC3", "FLEX_NTC4", "FLEX_NTC5", "GND"],
      "Taps descend so the only neighbour of GND is CELL0 (~0 V apart); NTCs sit between\n"

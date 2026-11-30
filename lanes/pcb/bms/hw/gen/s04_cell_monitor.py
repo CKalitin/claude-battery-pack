@@ -58,7 +58,7 @@ def spec(sh):
 
     # ---- U: monitor ---------------------------------------------------------
     u = sh.u = sh.part("U", "Battery_Management:BQ7695204PFB", "BQ7695204PFBR",
-                       "Package_QFP:TQFP-48_7x7mm_P0.5mm", "BQ7695204PFBR",
+                       "bms:TQFP-48_7x7mm_P0.5mm_BlackMask", "BQ7695204PFBR",
                        "Texas Instruments", datasheet=DS_BQ)
 
     # ---- cell-tap filters ---------------------------------------------------

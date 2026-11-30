@@ -12,7 +12,7 @@ PORT_SIDES = {"USB_D_P": "right", "USB_D_N": "right"}
 
 def spec(sh):
     j = sh.j_usb = sh.part("J", "Connector:USB_C_Receptacle_USB2.0_16P", "USB4105-GF-A",
-                           "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+                           "bms:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal_BlackMask",
                            "USB4105-GF-A", "GCT", datasheet=ds("USB4105-GF-A_dwg"),
                            Description="J10: USB-C receptacle, USB 2.0, top mount, +y edge")
     u = sh.u_esd = sh.part("U", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6",

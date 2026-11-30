@@ -182,7 +182,7 @@ def main():
         # fanout off: plane pads are fanned out by fanout.py; Freerouting's own fanout put vias in pads
         subprocess.run([FR, "-de", dsn, "-do", ses, "--router.autorouter.max_passes=" + str(passes),
                         "--router.fanout.enabled=false",
-                        "--router.optimizer.max_passes=4", "--router.max_threads=6"],
+                        "--router.optimizer.max_passes=2", "--router.max_threads=6"],
                        stdout=f, stderr=subprocess.STDOUT, timeout=7200)
     if not os.path.exists(ses):
         print("  freerouting produced no session; see", log)
