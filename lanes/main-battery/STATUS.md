@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: building a taste dossier from Chris's own words, then a reviewer agent that goes through each iteration of the whole pack + BMS board.
+Current task: Chris-style reviewer running on the whole pack + BMS; computing MCU pin swaps for pcb; videos rendering.
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
 Next step: reviewer pass 1; cut metal and fasteners; board placement/routing review with pcb.
 Last result: cassette module mount (D47), 0 interferences, SCS $1,792 (live quotes), spline harness, FE + shock sims in docs/module-mounting.md.
