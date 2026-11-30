@@ -1,12 +1,12 @@
 """v17 power-bay strip (-y, open to the lid), on one flat copper plane on a G10 bay plate (C1 convention, contactor-mounting.md):
 GV141BAX inverted and SB175 busbar contacts face down onto 1/8 in copper; heads of carriage bolts under the plate/flange.
 Rear -> front: Tesla shunt (node A on the pack- riser flange, node B on the - rail), SB175 (- rail -> + rail, contacts
-along x), Blue Sea 2151 (30 A charger, 50 A inverter) on the + rail, GV141BAX at the front (A1 = line at -y, A2 = load
-at +y), Z-strap (service disconnect) from the 250 A MRBF on the 5191 down to the in-bar.
+along x), Blue Sea 2151 (30 A charger, 50 A inverter) on the + rail, GV141BAX at the front (turned 45 deg: A1 = line at +x +y, A2 = load
+at -x -y), Z-strap (service disconnect) from the 250 A MRBF on the 5191 down to the in-bar.
 + path: pack+ riser flange -> 5191 tab -> MRBF 250 A -> strap_main -> bus_mod_in -> GV14 A1 -> A2 -> bus_mod_pos (rail)
 -> 2151 / SB175+.  - path: cells -> pack- riser flange -> shunt A -> shunt B -> bus_mod_neg -> SB175-.
 Deviations from converter_packing.py opt_D(): SB175 long axis along x (the packing box 55.6 x 44), centre y -47;
-shunt bar x -149..-65.5 (7.5 mm to the rear plate); 2151 at y -45; GV14 as packed (126, -49)."""
+shunt bar x -149..-65.5 (7.5 mm to the rear plate); 2151 at y -47; GV14 at (125.7, -47.4)."""
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "concepts", "contactor"))
@@ -31,8 +31,9 @@ Z_SHT = Z_P1 + CU                                 # shunt bar top
 SBN, SBP = (SB_C[0] - 13.4, SB_C[1]), (SB_C[0] + 13.4, SB_C[1])      # SB175 busbar contacts, pitch 26.8 (UNCONFIRMED)
 X2151, Y2151 = 11.0, -47.0                        # 2151 M10 hole; fuses at x 45.2 (charger) and 71.4 (inverter)
 ST_CHG, ST_INV = (X2151 + 34.2, Y2151), (X2151 + 60.4, Y2151)
-CT = (126.0, -47.0)
-T1, T2 = (126.0 + 13.35, CT[1]), (126.0 - 13.35, CT[1])              # turned 90 deg (review 2026-11-30): A1 line +x, A2 load -x; straight rail and in-bar, no 12.8 mm neck
+CT = (125.7, -47.4)
+A45 = 13.35 / math.sqrt(2)
+T1, T2 = (CT[0] + A45, CT[1] + A45), (CT[0] - A45, CT[1] - A45)      # A1 (+, line) and A2 (-, load): flange ears share the A1-A2 axis (Sensata p.3), so the whole part turns 45 deg
 X5191, Y5191 = 123.0, -2.0                        # 5191 M10 hole on the pack+ flange, block along +y
 ST_MAIN = (X5191, Y5191 + 34.4)
 ZF = Z_P1 + 11.0 + 16.3                           # MRBF top face (strap / lugs sit here)
@@ -63,11 +64,15 @@ def bay_copper():
     for (x, y), r in ((NODE_B, 4.3), (SBN, 3.3)):
         nr -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
     p["bus_mod_neg"] = nr
-    pr = box(-26.5, 123.0, -57.0, -37.0, Z_P0, Z_P1) + box(-4.0, 26.0, -57.0, -29.0, Z_P0, Z_P1)      # straight; widened at the 2151 M10 hole
+    u = lambda c: CT[0] + CT[1] + c * math.sqrt(2)                 # x + y on the line at distance c from the barrier centre line
+    k = u(-5.0)                                                     # rail ends 5 mm short of the contactor barrier's centre line
+    pts = [(-26.5, -57.0), (100.0, -57.0), (108.0, -66.5), (124.5, -66.5), (124.5, k - 124.5), (k + 37.0, -37.0), (-26.5, -37.0)]
+    pr = Pos(0, 0, Z_P0) * extrude(Polygon(*pts, align=None), CU) + box(-4.0, 26.0, -57.0, -29.0, Z_P0, Z_P1)      # widened at the 2151 M10 hole
     for (x, y), r in ((SBP, 3.3), ((X2151, Y2151), 4.9), (T2, 4.3)):
         pr -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
     p["bus_mod_pos"] = pr
-    ib = box(133.3, 152.0, -57.5, 6.0, Z_P0, Z_P1)                  # straight, 18.7 wide
+    k = u(5.0)
+    ib = Pos(0, 0, Z_P0) * extrude(Polygon((133.3, 6.0), (133.3, -25.0), (126.0, -30.0), (126.0, k - 126.0), (k + 46.0, -46.0), (152.0, -46.0), (152.0, 6.0), align=None), CU)
     for (x, y), r in ((T1, 4.3), (FOOT, 3.2)):
         ib -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
     p["bus_mod_in"] = ib
@@ -87,6 +92,7 @@ def bay_plate():
         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, r)
     for (x, y) in BAY_SO:
         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, 2.2)
+    pl -= Pos(CT[0], CT[1], Z_PL - 1) * (Rot(0, 0, -45) * box(-17.0, 17.0, -4.0, 4.0, 0, G125 + 2))      # slot for the barrier between the studs
     return pl
 
 def standoffs():
@@ -122,22 +128,28 @@ def sb175():
         p[f"hw_sb_nut_{n}"] = cyl_z(x, y, Z_PL - 5.6, Z_PL, 6.4) - cyl_z(x, y, Z_PL - 8, Z_PL + 1, 3.175)
     return p
 
+# Sensata GV14 datasheet p. 3, upright mount (verified 2026-11-30)
+GV14 = dict(od=59.9, seat=55.7, over=72.5, flange=80.5, holes=68.3, hole_d=5.8, ear_t=12.7, pitch=26.7, stud=15.7)      # stud length scaled off the drawing
 def contactor():
-    """Gigavac GV141BAX (upright version) inverted: round body 59.9, 55.7 to the stud seat, flange 80.5 x holes 68.3
-    turned diagonal at the top. Flange width and coil-notch height UNCONFIRMED."""
+    """GV141BAX (upright version) inverted, turned 45 deg: ears on the A1-A2 axis, barrier between the studs goes down through the plate."""
     cx, cy = CT
-    b = cyl_z(cx, cy, Z_P1 + 2.0, Z_P1 + 55.7, 29.95)
-    fl = Pos(cx, cy, Z_P1 + 49.7) * (Rot(0, 0, 45) * (box(-35.25, 35.25, -5.0, 5.0, 0, 6.0) + cyl_z(-35.25, 0, 0, 6.0, 5.0) + cyl_z(35.25, 0, 0, 6.0, 5.0)))
+    zs = Z_P1 + GV14["seat"]                                          # mounting face of the flange, up
+    b = cyl_z(cx, cy, Z_P1 + 2.0, zs, GV14["od"] / 2)
+    r2 = GV14["holes"] / 2
+    ears = Pos(0, 0, zs - GV14["ear_t"]) * extrude(Polygon((-28.0, -11.0), (-r2, -5.95), (-r2, 5.95), (-28.0, 11.0), (28.0, 11.0), (r2, 5.95), (r2, -5.95), (28.0, -11.0), align=None), GV14["ear_t"])
     for s in (-1, 1):
-        fl -= cyl_z(cx + s * 34.15 * math.cos(math.pi / 4), cy + s * 34.15 * math.sin(math.pi / 4), Z_P1 + 49, Z_P1 + 57, 2.75)
-    b += fl
+        ears += cyl_z(s * r2, 0, zs - GV14["ear_t"], zs, GV14["flange"] / 2 - r2)
+    b += Pos(cx, cy, 0) * (Rot(0, 0, 45) * ears)
+    for s in (-1, 1):
+        b -= cyl_z(cx + s * r2 * math.cos(math.pi / 4), cy + s * r2 * math.sin(math.pi / 4), zs - 20, zs + 1, GV14["hole_d"] / 2)
     for (x, y) in (T1, T2):
         b += cyl_z(x, y, Z_P1, Z_P1 + 2.0, 8.0)
         b -= cyl_z(x, y, Z_P1 - 1, Z_P1 + 12.0, 4.0)
+    b += Pos(cx, cy, 0) * (Rot(0, 0, -45) * (box(-16.0, 16.0, -3.4, 3.4, Z_P0 - 1.5, Z_P1 + 2.0) + box(-16.0, 16.0, -1.0, 1.0, Z_P1 - (GV14["over"] - GV14["seat"]), Z_P1)))      # barrier, 16.8 past the seat
     p = {"contactor_gv141bax": b}
     for i, (x, y) in enumerate((T1, T2)):
-        p[f"hw_ct_stud_{i}"] = cyl_z(x, y, Z_PL - 8.0, Z_P1 + 12.0, 4.0)                 # M8 stud
-        p[f"nut_ct_{i}"] = cyl_z(x, y, Z_PL - 6.5, Z_PL, 7.3) - cyl_z(x, y, Z_PL - 8, Z_PL + 1, 4.0)
+        p[f"hw_ct_stud_{i}"] = cyl_z(x, y, Z_P1 - GV14["stud"], Z_P1 + 12.0, 4.0)        # M8 stud
+        p[f"nut_ct_{i}"] = cyl_z(x, y, Z_PL - 8.0, Z_PL, 8.5) - cyl_z(x, y, Z_PL - 9, Z_PL + 1, 4.0)      # M8 flanged nut
     return p
 
 def fuse_blocks():
@@ -164,10 +176,10 @@ def joints():
     p["bolt_nodeB"] = carriage(*NODE_B, 4.0, 10.0, Z_PL, zb + 3.6 + 1.6 + 6.5 + 3.0)
     p["nut_nodeB"] = stud_stack(*NODE_B, zb + 3.6) - cyl_z(*NODE_B, zb, zb + 16, 4.0)
     zf = Z_P1 + CU
-    p["bolt_foot"] = carriage(*FOOT, 3.0, 8.0, Z_PL, zf + 0.8 + 1.6 + 5.2 + 2.0)
-    p["nut_foot"] = stud_stack(*FOOT, zf + 0.8, r_w=6.0, r_n=5.75, h_n=5.2) - cyl_z(*FOOT, zf, zf + 14, 3.0)
+    p["bolt_foot"] = carriage(*FOOT, 3.0, 8.0, Z_PL, zf + 1.6 + 5.2 + 2.0)
+    p["nut_foot"] = stud_stack(*FOOT, zf, r_w=6.0, r_n=5.75, h_n=5.2) - cyl_z(*FOOT, zf, zf + 14, 3.0)
     z1 = ZF + CU
-    p["nut_strap_top"] = stud_stack(*ST_MAIN, z1) - cyl_z(*ST_MAIN, z1 - 1, z1 + 10, 4.0)
+    p["nut_strap_top"] = stud_stack(*ST_MAIN, z1 + 0.8) - cyl_z(*ST_MAIN, z1 - 1, z1 + 11, 4.0)
     p["nut_2151_chg"] = stud_stack(*ST_CHG, ZF + 1.8) - cyl_z(*ST_CHG, ZF, ZF + 14, 4.0)
     p["nut_2151_inv"] = stud_stack(*ST_INV, ZF + 2.6) - cyl_z(*ST_INV, ZF, ZF + 14, 4.0)
     return p

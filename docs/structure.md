@@ -25,7 +25,7 @@ Full write-up, options and simulations: [module-mounting.md](module-mounting.md)
 | Down | tray floor, flat on the shell floor | end plates stand on the same tray |
 | Up | two top rails, 0.5 mm over the cell shoulders (yield 10 g, module-mounting §5) | 4 × M4 into captive nylocs |
 | Sideways | tray webs (bottom) + rail webs (top), 0.4 mm per side | −y feet in their slots (0.15 mm); +y feet float |
-| Lengthways | end plates + 4 M6 rods | front feet in the shell floor (0.15 mm); the rear floats 2.8 mm for swelling (rod ends to rear plate, `clearance_v17.py`) |
+| Lengthways | end plates + 4 M6 rods | front feet in the shell floor (0.15 mm); the rear floats 2.85 mm for swelling (rod ends to rear plate, `clearance_v17.py`); the − riser then pulls ≤ 306–431 N per pole (EVE limit 700 N, plastic hand bound, `docs/neg_strap_growth.txt`) |
 
 **How the two body halves are joined.** There is no fastener on the seam itself. The halves butt at y +24 (0.5 mm gap), under the cell tray, which covers the seam. They are tied together by three parts:
 - the front and rear plates (each half's wall tabs, plus half A's floor tab, all M4);

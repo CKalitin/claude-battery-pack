@@ -7,10 +7,11 @@
   6. no wire or connector over an MRBF fuse lift-out prism (fuse footprint, fuse top -> lid);
   7. mains (A1-A3) to low-voltage wiring and bare pack copper >= 6 mm.
 Run: ~/.venvs/cad/bin/python cad/clearance_v17.py   (writes versions/v17-option-d/clearance.txt)"""
-import itertools, os, sys
+import itertools, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tower17 as t
+import bay17 as bay
 from build123d import Pos
 from tower17 import box
 
@@ -133,6 +134,15 @@ def main(parts=None):
                     if v_ > 0.5: hit.append(f"{k} -> {o_} {v_:.1f} mm3")
     ok &= not hit
     out.append(f"--- rear floats {t.GROW - 0.2:.1f} mm for swelling (rear end plate, rods, nuts moved rearward): {'PASS' if not hit else 'FAIL ' + '; '.join(hit)}")
+    # purchased parts against their datasheets (review pass 2: every script passed a contactor that was not the part)
+    ds = []
+    g = bay.GV14; c = p["contactor_gv141bax"]; cb = c.bounding_box()
+    ds.append(("GV14 height over the barrier 72.5", abs((cb.max.Z - cb.min.Z) - g["over"]) < 0.6))
+    ds.append(("GV14 seat to flange face 55.7", abs(cb.max.Z - t.Z_P1 - g["seat"]) < 0.3))
+    ds.append(("GV14 studs 26.7 apart", abs(math.dist(bay.T1, bay.T2) - g["pitch"]) < 0.05))
+    ds.append(("GV14 ears on the A1-A2 axis", abs((cb.max.X - cb.min.X) - 2 * (g["holes"] / 2 / math.sqrt(2) + g["flange"] / 2 - g["holes"] / 2)) < 0.8 and abs((bay.T1[0] - bay.T2[0]) - (bay.T1[1] - bay.T2[1])) < 0.05))
+    ok &= all(v for _, v in ds)
+    out.append("--- purchased parts vs datasheet: " + ("PASS" if all(v for _, v in ds) else "FAIL") + " " + "; ".join(f"{n} {'ok' if v else 'WRONG'}" for n, v in ds))
     out.append("OVERALL: " + ("PASS" if ok else "FAIL"))
     txt = "\n".join(out)
     print(txt)

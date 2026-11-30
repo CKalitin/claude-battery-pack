@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: iteration 3 on review pass 2: real GV14 outline (turned 45°), deck-2 tie holes, SB175 retention, G10 stock, fan tap, rod nuts.
+Current task: iteration 3: real GV14 in CAD, all pass-2 blockers edited, rebuilding and re-routing.
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
 Next step: rebuild + checks with datasheet asserts for purchased parts, then pass 3.
-Last result: pass 2 found the modelled contactor is not the real part (flange axis, barrier): iteration 2 is NOT orderable although every script passed; docs/reviews/chris-review-pass2.md.
+Last result: iteration 3: real GV14 modelled, pass-2 blockers fixed, 0 interferences, webs ≥ 1.6 mm; full chain re-running. SCS: G10 .125 in stock, deck 1 live $146.76 (estimate was $78.91).
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.

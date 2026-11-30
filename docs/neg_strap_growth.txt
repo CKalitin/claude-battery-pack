@@ -1,0 +1,9 @@
+k elastic 1219 N/mm; rod stretch at EVE 30 kN 0.57 mm; bow ≈ 1.33 mm (0.13 mm at 300 kgf, linear)
+move 0.50 mm, yield 220 MPa: F 610 N total, 305 N per pole of 2 (elastic); limit 700 N per pole: OK
+move 0.50 mm, yield 310 MPa: F 610 N total, 305 N per pole of 2 (elastic); limit 700 N per pole: OK
+move 1.00 mm, yield 220 MPa: F 612 N total, 306 N per pole of 2 (plastic, bends once); limit 700 N per pole: OK
+move 1.00 mm, yield 310 MPa: F 862 N total, 431 N per pole of 2 (plastic, bends once); limit 700 N per pole: OK
+move 1.23 mm, yield 220 MPa: F 612 N total, 306 N per pole of 2 (plastic, bends once); limit 700 N per pole: OK
+move 1.23 mm, yield 310 MPa: F 862 N total, 431 N per pole of 2 (plastic, bends once); limit 700 N per pole: OK
+move 2.85 mm, yield 220 MPa: F 612 N total, 306 N per pole of 2 (plastic, bends once); limit 700 N per pole: OK
+move 2.85 mm, yield 310 MPa: F 862 N total, 431 N per pole of 2 (plastic, bends once); limit 700 N per pole: OK

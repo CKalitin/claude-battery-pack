@@ -121,7 +121,7 @@ W = 174.0                                                        # body outer wi
 W_IN = W - 2 * T
 # The rod ends stand 6 mm past each end plate (x ±161.9) and the rear wall tabs are 1.6 thick, so the plates cannot sit
 # on the footprint (v17 finding): rear inner face = -156 - 7.95 (rod ends + nuts), front = LED zone. The fan screws flat onto it (D41a).
-FAN_SP = 0.313 * IN                                              # 7.95: rear-plate offset (was the fan spacer frame, dropped D41a)
+FAN_SP = 9.75                                                    # rear plate inner face behind the footprint: stack 155.9 + all-metal lock nut 6.0 + 1.0 thread + 2.85 float
 XR = -(FX + FAN_SP)                                              # rear plate inner face -163.95
 LED_SO = 7.0                                                     # LED board standoffs on the front end plate
 XL0 = STACK_L / 2 + LED_SO                                       # LED board back face 162.9
@@ -400,7 +400,7 @@ def plate(front):
             Circle(SCREW_CLR / 2, mode=Mode.SUBTRACT)
         if not front:
             with Locations(*FAN_SCREW_YZ):
-                Circle(1.45, mode=Mode.SUBTRACT)
+                Circle(1.25, mode=Mode.SUBTRACT)                                # M3 tap drill 2.5
         if front:
             with Locations((0, PIPE_Z)):
                 SlotCenterToCenter(2 * abs(GRID_Y0) - PIPE_SLOT, PIPE_SLOT, mode=Mode.SUBTRACT)
@@ -442,14 +442,22 @@ def imd_stack():
     nut = cyl_x(xi + 1.8, xi + 5.0, y, z, 4.0) - cyl_x(xi, xi + 6, y, z, 1.65)
     return screw, star, nut
 
+FOOT_H = 12.0                                                    # edge trim reaches this far up each leg
 def feet():
-    """4 x push-on rubber edge trim (catalog U profile for 3.2 mm) on the plates' legs: can't peel off like stick-on dots."""
+    """4 x push-on rubber edge trim (catalog U profile for 3.2 mm): one bent length per leg that follows the outer corner, the sole and the arch."""
+    zc = (PZ0 + PZ1) / 2
+    with BuildSketch(Plane.YZ) as sk:
+        with Locations((0, zc)):
+            RectangleRounded(PW, PZ1 - PZ0, PR)
+        with Locations((0, PZ0)):
+            RectangleRounded(PW - 2 * LEG, 2 * ARCH_H, ARCH_R, mode=Mode.SUBTRACT)
+    face = sk.sketch
+    band = (extrude(offset(face, 2.0, kind=Kind.INTERSECTION), PT + 4.0) - Pos(-1, 0, 0) * extrude(offset(face, -4.0, kind=Kind.INTERSECTION), PT + 6.0)) & box(-1, PT + 5, -PW, PW, PZ0 - 3, PZ0 + FOOT_H)
+    groove = Pos(2.0, 0, 0) * extrude(face, PT)
+    foot = band - groove
     out = []
     for x in (XF + PT / 2, XR - PT / 2):
-        for s in (-1, 1):
-            yc = s * (PW / 2 - LEG / 2)
-            t = box(x - PT / 2 - 2.0, x + PT / 2 + 2.0, yc - 6.0, yc + 6.0, PZ0 - 2.0, PZ0 + 8.0) - box(x - PT / 2, x + PT / 2, yc - 8.0, yc + 8.0, PZ0, PZ0 + 9.0)
-            out.append(t)
+        out += list((Pos(x - PT / 2 - 2.0, 0, 0) * foot).solids())
     return Compound(out)
 
 # ======================= front zone: LED board only =======================
@@ -615,14 +623,15 @@ def mid_studs():
     return Compound([cyl_z(x, y, EP_TOP, EP_TOP + 8.0, 1.65) for (x, y) in MID_SO])
 
 def rods():
-    L = STACK_L + 12.5                                            # front tail 7.0 (nyloc), rear 5.5: room for swelling before the rear plate
+    L = STACK_L + 12.5                                            # both tails 7.0: nut + >= 1 mm of thread; 2.85 mm to the rear plate
     r, n = [], []
     for y in (-ROD_Y, ROD_Y):
         for z in ROD_Z:
-            r.append(cyl_x(-STACK_L / 2 - 5.2, STACK_L / 2 + 7.0, y, z, ROD_D / 2))
+            r.append(cyl_x(-STACK_L / 2 - 7.0, STACK_L / 2 + 7.0, y, z, ROD_D / 2))
             for s in (-1, 1):
                 x0 = s * STACK_L / 2
-                hx = Pos(x0 + (0 if s > 0 else -5.0), y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(10.0 / math.sqrt(3), 6, rotation=30), 5.0)   # flats up/down: clear of the wall tabs in swelling
+                hn = 5.0 if s > 0 else 6.0                                  # front: nyloc (collar below); rear: ISO 7042 M6 all-metal prevailing-torque, full strength
+                hx = Pos(x0 + (0 if s > 0 else -hn), y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(10.0 / math.sqrt(3), 6, rotation=30), hn)   # flats up/down: clear of the wall tabs in swelling
                 if s > 0:
                     hx += cyl_x(x0 + 5.0, x0 + 6.0, y, z, 4.4)                # front: nyloc collar
                 n.append(hx - cyl_x(x0 - 1, x0 + 1, y, z, ROD_D / 2) - cyl_x(x0 - s * 1, x0 + s * 8, y, z, ROD_D / 2))
@@ -744,7 +753,7 @@ def sense_flex():
     return f
 
 # ======================= decks =======================
-NEG_CUT = (-149.0, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
+NEG_CUT = (-148.1, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
 POS_CUT = (102.5, 135.0, -14.0, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
 CHG_X0, CHG_X1 = -126.0, -126.0 + CHG[0]
 CHG_Y0, CHG_Y1 = FY - CHG[1], FY
@@ -756,7 +765,7 @@ INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1)
 RELAY = (-156.0, -126.2, 53.2, 79.0)
 RELAY_SCREW_XY = (-141.0, 66.0)
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (95.0, -25.0)]
-D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (104.5, -20.0), (115.0, 74.0)]
+D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (104.2, -18.5), (115.0, 74.0)]
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
@@ -777,19 +786,19 @@ def deck1():
     return t
 
 TIE_X = (-96.0, -46.0, 4.0)                                        # every 50 mm on the wire shelf (cable ties, nibs up)
-SHELF = (-104.0, 10.0, -33.0)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
+SHELF = (-104.0, 10.0, -33.2)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
 def tie_holes():
     """Pairs of Ø3.2 holes each side of the shelf wires."""
-    return [(x, y) for x in TIE_X for y in (-24.0, -31.6)]
+    return [(x, y) for x in TIE_X for y in (-23.0, -29.9)]
 
 def deck2_outline():
-    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (98.0, -21.5), (98.0, -24.5), (104.0, -24.5), (109.0, -21.5), (108.0, -21.5), (108.0, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
+    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (98.0, -21.5), (98.0, -24.5), (103.5, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
             (-126.0, 44.0), (-FX, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():
     face = Polygon(*deck2_outline(), align=None)
     t = Pos(0, 0, Z_DECK2) * extrude(face, G125)
-    t -= box(FLEX_TAIL_X[0] - 1, FLEX_TAIL_X[1] + 1, -20.0, -17.0, Z_DECK2 - 1, Z_D2 + 1)
+    t -= box(FLEX_TAIL_X[0] - 1, FLEX_TAIL_X[1] + 1, -19.8, -17.0, Z_DECK2 - 1, Z_D2 + 1)
     for (x, y) in D2_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 2.2)
     for (x, y) in tie_holes():
@@ -858,9 +867,9 @@ def fan():
     return f
 
 def fan_screws():
-    """4 x M3 x 25 from inside, into M3 taps in the rear plate at grid nodes: no nuts, nothing outside but flush screw ends."""
+    """4 x M3 x 22 from inside, into M3 taps in the rear plate at grid nodes: no nuts, nothing outside but flush screw ends."""
     xi = FAN_X0 + FAN40[1]
-    return Compound([cyl_x(xi, xi + 1.65, y, z, 2.85) + cyl_x(XR - PT + 0.2, xi, y, z, 1.45) for (y, z) in FAN_SCREW_YZ])
+    return Compound([cyl_x(xi, xi + 1.65, y, z, 2.85) + cyl_x(xi - 22.0, xi, y, z, 1.25) for (y, z) in FAN_SCREW_YZ])
 
 # ---- charger stop relay: TE V23134-B1052-C642 (Mini ISO, bracket) ----
 RELAY_PINS = {"30": (-141.0, 59.0), "87": (-141.0, 73.0), "86": (-146.0, 66.0), "85": (-136.5, 66.0)}   # ⚠️ pin map from ISO 7588 layout, not read

@@ -58,6 +58,7 @@ def from_solid(name, solid, axis, qty=1):
     c = {"x": (bb.min.X + bb.max.X) / 2, "y": (bb.min.Y + bb.max.Y) / 2, "z": (bb.min.Z + bb.max.Z) / 2}[axis]
     pl = {"x": Plane.YZ.offset(c), "y": Plane.XZ.offset(-c), "z": Plane.XY.offset(c)}[axis]
     faces = [pl.to_local_coords(f) for f in section(solid, section_by=pl).faces()]
+    FACES[name] = faces
     face_dxf(name, faces, qty=qty)
 
 def obround(xa, xb, y, r, n=10):
@@ -238,6 +239,27 @@ def copper_flats(lines):
     rise_out = t.Z_P1 - t.Z_BB
     lines.append(f"  copper pack Z joggle height {rise_out:.1f} mm {'OK' if 12.9 <= rise_out <= 95 else 'FAIL'}; riser flange pos {130 - 103:.0f}, neg {147.5 - 115:.0f} mm")
 
+# least web (hole to hole, hole to edge) and break-outs, measured on the 2D sections (review pass 2, N3: a hole broke out of deck 2 and no check saw it)
+WEB = {"g10": 1.6, "cu": 2.0, "al": 1.55}
+KIND = {"deck1": "g10", "deck2": "g10", "g10_bay": "g10", "bus_mod_pos": "cu", "bus_mod_neg": "cu", "bus_mod_in": "cu", "bus_A": "cu", "bus_B": "cu", "bus_C": "cu",
+        "plate_front": "al", "plate_rear": "al", "module_endplate": "al"}
+FACES = {}
+def edge_rules():
+    out = ["--- webs: least distance between any two cut loops, and holes that break out of the outline"]
+    for n, k in KIND.items():
+        for f in FACES[n]:
+            ow, inn = f.outer_wire(), f.inner_wires()
+            brk = [e for e in ow.edges() if e.geom_type == GeomType.CIRCLE and e.radius < 2.5 and e.length > 1.2 * math.pi * e.radius]
+            bx = [w.bounding_box() for w in inn]; best = 1e9
+            for i, w in enumerate(inn):
+                best = min(best, w.distance_to(ow))
+                for j in range(i):
+                    if bx[i].min.X - bx[j].max.X < 9 and bx[j].min.X - bx[i].max.X < 9 and bx[i].min.Y - bx[j].max.Y < 9 and bx[j].min.Y - bx[i].max.Y < 9:
+                        best = min(best, w.distance_to(inn[j]))
+            ok = best >= WEB[k] and not brk
+            out.append(f"  {n}: least web {best:.2f} mm (rule used {WEB[k]}) {'OK' if ok else 'FAIL'}" + (f"; {len(brk)} break-out arcs" if brk else ""))
+    return out
+
 def v17():
     lines = [f"SCS 5052 .063: BA90 {BA(math.pi / 2):.3f}  BD30 {2 * OSSB(math.pi / 6) - BA(math.pi / 6):.3f} mm; copper .125 BA90 {BA_CU:.3f} mm",
              f"facet F {t.F}, lip {t.LIP_L}, body W {t.W}, lid width {t.WL:.1f}, H {t.H:.1f}"]
@@ -267,6 +289,7 @@ def v17():
         from_solid(f"bus_{k}", p[f"bus_{k}"], "z")
     for n in ("bus_mod_pos", "bus_mod_neg", "bus_mod_in"):
         from_solid(n, p[n], "z")
+    lines += edge_rules()
     txt = "\n".join(lines)
     print(txt)
     open(os.path.join(OUT, "DFM_report.txt"), "w").write(txt + "\n")

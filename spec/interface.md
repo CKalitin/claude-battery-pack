@@ -27,9 +27,9 @@ Single source of truth for numbers that more than one lane uses. Only `main-batt
 | Item | Value | Ref |
 |---|---|---|
 | Footprint for everything above the cells | **x ±156, y ±79** (module incl. end plates, 312 × 158) | owner-req §3 |
-| Box (v17 as built) | Inside **336.9 × 170.8**, lid inside **z 333**; outer 348.1 × 190 × 405.8 incl. feet (19.2 L inside vs 25.2). Rear plate inner face x −163.95, front x 173.0 | versions/v17-option-d/README.md |
+| Box (v17 as built) | Inside **338.7 × 170.8**, lid inside **z 337.7**; outer 349.5 × 190 × 410.5 incl. feet (19.5 L inside vs 25.2). Rear plate inner face x −163.95, front x 173.0 | versions/v17-option-d/README.md |
 | Footprint exceptions | Front zone 17 mm (LED board, 3 mm gap, diffuser, light pipe, antenna, LED/coax/PE leads); rear-wall 40 mm fan (7.95 mm past) + fan screws + chassis lug (rear plate sits 7.95 mm behind the footprint because the rod ends stand 6 mm proud); lid-mounted parts. No converter, copper or board outside | D41, clearance_v17 |
-| Lid inside | **z 333** (can tops z 200.41 since D47); z 335 if the shunt pigtail plugs straight into J2 | converters.md §3; harnesses.md H1 |
+| Lid inside | **z 337.7** (was 333) (can tops z 200.41 since D47); z 335 if the shunt pigtail plugs straight into J2 | converters.md §3; harnesses.md H1 |
 | Deck 1 / deck 2 tops | z 221.6 / 276.3 | converter_packing.py |
 | Power-bay strip | y −79…−20, the full length, open to the lid (fuse lift-out) | converters.md §3 |
 
@@ -54,7 +54,7 @@ No power current on the board. The CAN transceiver and the pack-fan header are d
 |---|---|---|
 | Size | **Rev B: 213.4 × 65 × 1.6 mm, 4 layers, corners r 1.5** (2026-11-30, board is the bridge, review pass 1). Rev A was 160 × 65 on a G10 bridge (tag bms-revA, held) | spec/requests/main-battery-bms-revB.md |
 | Position | x −105…+108.4, y −20…+45, flat over the inverter. The +x edge is 0.7 mm inside the 5191 main-fuse lift-out (x 109.1) | tower17.py BMS |
-| Height | Underside z 321.3, top 322.9; THT tails (2.76) clear the inverter case by ≈ 10 mm nominal (≥ 7 rule, no insulating sheet); mated Mini-Fit top z 336.7, **1.0 mm under the lid** (inside z 337.7) | tower17.py |
+| Height | Underside z 321.3, top 322.9; THT tails (2.76) clear the inverter case by 8.2 mm (≥ 7 rule, no insulating sheet); mated Mini-Fit top z 336.7, **1.0 mm under the lid** (inside z 337.7) | tower17.py |
 | Mounting | 4 × M3 at (−100, −16.5), (105, 7), (−100, 40), (105, 40) on 45 mm hex posts from deck 2; heads ≤ 6.8 mm, no washers at x 105. No bridge, no standoffs. 39 Hz first mode (pcb hand calc) | tower17.py |
 | Plug room | ≈ 14 mm past each edge on −x, ±y. **No connector on +x** (lid inlet body from x 120.5). SB175 limits −y headers to x ≤ −66 or ≥ 2 | pcb / main-battery 2026-11-30 |
 | Connectors | **One per destination**, **Molex Mini-Fit Jr 5569 right-angle, tin, with pegs**; cables 5557 receptacles + **tin** crimps 39-00-0038 (18–24 AWG); never mix gold and tin. J1 stays the Hirose FH12-12S-0.5SH(55) flex FPC; J10 USB-C GCT USB4105-GF-A (bench only, lid off). Pin maps in spec/requests/pcb-bms-minifit.md; **J2 pin order ⚠️ Chris to confirm** (1 +5V, 2 NSS, 3 SCK, 4 MOSI, 5 GND, 6 MISO, 7 OC, 8 spare) | pcb B13/B14 |

@@ -1,6 +1,6 @@
 # v17: option D, everything above the cells inside the module footprint
 
-NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power strip along −y, BMS board over the inverter (D39). New decisions: [D40–D44](../../docs/v16-decisions.md). Harness lengths: [docs/harnesses.md](../../docs/harnesses.md). BOM: [bom.md](bom.md). Cooling: [cooling.txt](cooling.txt).
+NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power strip along −y, BMS board over the inverter (D39). New decisions: [D40–D49](../../docs/v16-decisions.md). Harness lengths: [docs/harnesses.md](../../docs/harnesses.md). BOM: [bom.md](bom.md). Cooling: [cooling.txt](cooling.txt).
 
 ![hero](renders/v17b_01_hero.jpg)
 
@@ -11,15 +11,15 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power str
 ## Result
 | | v16.3 | **v17** |
 |---|---|---|
-| Inside L × W × lid [mm] | 424 × 186.8 × 318 (25.2 L) | **336.9 × 170.8 × 337.7 (19.4 L, −23 %)** |
-| Outer L × W × H incl. feet [mm] | 437.9 × 206 × 391.7 | **347.7 × 190 × 410.5** |
+| Inside L × W × lid [mm] | 424 × 186.8 × 318 (25.2 L) | **338.7 × 170.8 × 337.7 (19.5 L, −23 %)** |
+| Outer L × W × H incl. feet [mm] | 437.9 × 206 × 391.7 | **349.5 × 190 × 410.5** |
 | Above the cells | converters 135 wide, rear void | inside x ±156, y ±79 (exceptions below) |
 | SCS parts (estimate) | $1,825 | **$1,715** ⚠️ (tray, rails, end plates live 2026-11-30; rest scaled) |
 | Heat, UPS case | 77 W | **100 W** (400 W inverter + 20 A charge + 5 W LEDs) |
 
 **Past the footprint (listed by `clearance_v17.py`):** the front zone (LED board, spacers, diffuser, light pipe, antenna, their two leads and the PE lug), the rear-wall hardware (fan screws, chassis-reference lug) and the lid-mounted parts. No converter, copper, fan or board is outside.
 
-## Checks (all PASS, 2026-11-30, D47)
+## Checks (all PASS, 2026-11-30, iteration 3, D49)
 | Check | Script / output | Result |
 |---|---|---|
 | Interference, all pairs | `cad/run_tower17.py` | **0** unexplained; 8 ALLOW entries (wires are checked by signed distance to every part), all used, each justified in the script |
@@ -45,7 +45,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 | Pack straps | long − band to the front | short Zs: − riser at the rear to shunt node A; + riser at the front to the 5191 |
 | BMS | front board back | **213.4 × 65 (rev B): the board is the bridge**, on four 45 mm posts over the inverter; the G10 bridge, its posts, standoffs and screws are gone |
 | Front board | LEDs + control | LEDs only; 3 mm gap to the diffuser; 309 lit pixels |
-| Lid | AC at the rear | C14 + 5-15R over the front corner, button rear −y, SB175 face 8.2 mm above the lid |
+| Lid | AC at the rear | C14 + 5-15R over the front corner, button rear −y, SB175 face 3.5 mm above the lid |
 | Shell | F 15, W 190 | F 15, W 174 (D45, method D); rear plate 7.95 mm behind the footprint (D41) |
 | Module | G10 floor + frame, standoffs y ±55 | **cassette (D47): bent cell tray + 2 top rails, [module-mounting.md](../../docs/module-mounting.md)** |
 | Wiring | envelopes + harness.py | all of [harnesses.md](../../docs/harnesses.md) as routed splines with end connectors |
@@ -57,8 +57,8 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 | SB175 | box 55.6 × 44, "straddling" rails side by side | long axis along x, rails end to end, centre (−32, −47) | 55.6 mm across the strip hits the lid facet or the charger |
 | Shunt | x −150…−66.5 | x −149…−65.5 | − riser flange geometry (hole ≥ 8 mm from the bend) |
 | 2151 | y −37.75 | y −47 | top contact discs ≥ 7 mm from the inverter case |
-| 5191 + in-bar | in-bar under the GV14; fuse y −19…4 | 5191 at (123, −2) along +y, fuse y 21…44; in-bar straight beside the GV14, which is turned 90° | no live bar under the contactor; fuse clear of deck 2 and the bridge |
-| Lid inlet / outlet | (138, 20) / (138, 58) | (144, 0) / (138, 42) | off the lid facet, clear of the 5191 lift-out |
+| 5191 + in-bar | in-bar under the GV14; fuse y −19…4 | 5191 at (123, −2) along +y, fuse y 21…44; in-bar beside the GV14, which is turned 45° (flange ears and terminals share an axis) | no live bar under the contactor; fuse clear of deck 2 and the bridge |
+| Lid inlet / outlet | (138, 20) / (138, 58) | (141, 0) / (141, 42) | off the lid facet, clear of the 5191 lift-out |
 | Fan | y −10…30, z 276.3 | centre (7.78, 296.78) | on the rear-hole grid so its screws land in grid nodes |
 | Deck 2 | two rectangles, no supports | one outline; 4 nylon posts (−150, −15), (−150, 38), (104.5, −20), (115, 74) | screws reachable after the inverter is on |
 | BMS posts | – | (−100, −16.5), (105, 7), (±, 40) | J203 and the 5191 fuse lift-out |
@@ -73,7 +73,7 @@ Shell first: body halves, rear plate. Then top-down:
 5. **Power bay** (bench, upside down: contactor and SB175 nuts under the plate; 2151 M10 thin nut before the SB175). Lower onto the standoffs, shunt node-A hole over its bolt; 5 screws.
 6. **2151 fuses** (30 A, 50 A). 7. **Node-A nut** with the GND ring. 8. **5191 + MRBF 250 A**, M10 nut.
 9. **Deck 2** (bench: inverter and BMS posts screwed from below; PP45, CN100, CN301, CN500 plugged in). Lower; 4 nylon M4.
-10. **Fan**: 4 M3 × 25 from inside into the tapped rear plate.
+10. **Fan**: 4 M3 × 22 from inside into the tapped rear plate.
 11. **BMS board** onto its four 45 mm posts; 4 M3, head ≤ 6.8 mm, no washers at x 105.
 12. **Charger leads:** P1b on relay 87 and its lug on the 2151 charger stud; P2 lug on node B (bottom).
 13. **Inverter leads:** P3 lug then the LOAD+ ring on the 2151 inverter stud, nut; P4 lug on node B (top), nut. P1b, P3 and GND lie on the deck-2 shelf: one tie every 50 mm through the hole pairs, heads up.
@@ -85,7 +85,7 @@ Shell first: body halves, rear plate. Then top-down:
 ## Copper (1/8″ C110) at 175 A continuous / 210 A
 | Narrowest section | mm² | A/mm² @ 175 / 210 |
 |---|---|---|
-| In-bar (18.7 wide) ⚠️ re-measure net at T1 | 59 | 3.0 / 3.6 |
+| In-bar (18.7 wide; 26 wide at A1) | 59 | 3.0 / 3.6 |
 | Z-strap run (15) | 48 | 3.7 / 4.4 |
 | − rail (19) | 60 | 2.9 / 3.5 |
 | + rail at the 2151 M10 hole (widened to 28; 18.2 net); straight since 2026-11-30, the 12.8 mm corner (5.2) is gone | 58 | 3.0 / 3.6 |
@@ -110,15 +110,15 @@ Single loads: inverting 400 W 10.6 K, charging 8.7 K. Chosen: Ø6.1 (web 1.68 mm
 - ⚠️ NPB-360: terminal block and C14 positions, bottom mounting-hole pattern (modelled 15 / 8 mm inset).
 - ⚠️ NTS-400P: PP45, CN100, CN301, CN500 positions on the end faces.
 - ⚠️ TE relay: pin map and bracket geometry. If the real bracket differs, the relay mount changes.
-- ⚠️ SB175 contact depth (89.8) and flange screw positions; GV14 flange width; lid inlet, outlet and button parts not picked.
+- ⚠️ SB175 contact depth (89.8); GV14 stud length (15.7, scaled off the drawing; nut + plate + bar use 14.4); lid inlet, outlet and button parts not picked.
 - ⚠️ SCS minimum web for the Ø6.1 fan holes (1.68 mm in .125) and M3 taps in the .125 rear plate: upload check.
 
 **Design:**
-- ⚠️ SB175 plug-in and pull-out loads go into 5 nylon M4 standoffs: strength not checked. The G10 cheeks were removed; the flange screws alone react the plug now.
+- SB175 has **no bracket and no screws through its housing**. Axially the two 180BBS contacts hold it: Anderson SB175 sheet (Farnell 2892209) gives 111 N average mating force against ≥ 667 N contact retention (6×). Sideways the lid hole (1 mm per side) takes the load. The 111 N then goes through the two ¼-20 studs, the bay plate and 5 nylon M4 standoffs ⚠️ standoffs not tested.
 - ⚠️ BMS board spans 205 mm on 4 posts: 39 Hz first mode (pcb, hand calc), 4 mm at mid-span for a 10 N press against an 8 mm gap.
 - ⚠️ Deck 2: ≈ 90 mm unsupported at the rear +y corner.
 - ⚠️ Lid bond: the powder-coated lid with the mains parts bonds only through its six M3 screws. Add a star washer under one bare-metal screw, or check the resistance.
-- ⚠️ Tight wires: P2 and the LED link bend at ≈ 0.9 and 0.6 × OD in CAD; the real leads need slack the router couldn't give them.
+- ⚠️ Tight wires: many CAD runs bend below the 3 × OD rule (per-run numbers: `cad/wire_router.py` log). The LED, A2, LOAD+ and P2 leads are the worst. They are short leads between fixed connectors; add slack on the bench and check the bend by hand.
 - ⚠️ End plate yields locally at EVE's 30 kN; .375 plates not adopted (a cascade; the miss is 12 % peak).
 
 ## Model and how to run
