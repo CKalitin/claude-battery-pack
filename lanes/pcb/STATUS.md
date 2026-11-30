@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: PCBWay firm quote: form filled (160 x 65, black, ENIG, 5 assembled); waiting for the reviewer delta check before uploading
-Blockers: none
-Next step: upload Gerbers, BOM, CPL to PCBWay for the firm price (stop before payment)
+Blockers: Chris: PCBWay asks you to click Agree on its export-control / content statement before files can be uploaded (tab is open on the host Chromium, form filled; or reply "agree" and I will click it). Then I upload and get the firm price
+Next step: NextPCB firm quote now; PCBWay upload after Chris agrees
 Last result: e0805c0 reviewed ORDER 0/0; both minors fixed since: DRC 0/0/0, 0 in-pad vias
 
 ## Notes
