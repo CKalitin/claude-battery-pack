@@ -24,7 +24,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
   lid closest hole edge to a bend centre line: 9.2 mm (need >= 6.0) OK
   lid closest slot edge to a bend centre line: 6.6 mm OK
   lid U-channel 2:1: base 135 vs 2 x leg 84 OK
-  copper pack+ 5191 hole: edge 9.4 mm from the bend centre (rule used >= 8) OK
+  copper pack+ 5191 hole: edge 9.0 mm from the bend centre (rule used >= 8) OK
   copper pack- node-A hole: edge 9.0 mm from the bend centre (rule used >= 8) OK
   copper strap: foot flange 19.4, top flange 33.9 mm (min .471in = 12.0) OK; joggle height 27.3 mm (SCS .506-3.75in = 12.9-95) OK
   copper strap foot hole: edge 10.1 mm from the lower bend centre (rule used >= 8)
@@ -35,9 +35,9 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
 --- webs: least distance between any two cut loops, and holes that break out of the outline
   deck1: least web 1.62 mm (rule used 1.6) OK
   deck2: least web 1.60 mm (rule used 1.6) OK
-  g10_bay: least web 2.80 mm (rule used 1.6) OK
-  bus_mod_pos: least web 3.94 mm (rule used 2.0) OK
-  bus_mod_neg: least web 3.10 mm (rule used 2.0) OK
+  g10_bay: least web 1.85 mm (rule used 1.6) OK
+  bus_mod_pos: least web 3.75 mm (rule used 2.0) OK
+  bus_mod_neg: least web 2.25 mm (rule used 2.0) OK
   bus_mod_in: least web 3.74 mm (rule used 2.0) OK
   bus_A: least web 3.75 mm (rule used 2.0) OK
   bus_B: least web 3.75 mm (rule used 2.0) OK
