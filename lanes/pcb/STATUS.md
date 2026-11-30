@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS rev B waits for the autoroute OK; router-free prep done
-Blockers: Chris: OK to restart the BMS rev B autoroute? (the system stopped it for low memory and said not to restart unasked; ops has it on your morning list). PCBWay Agree can wait for rev B
-Next step: on Chris's OK, route the remaining 286 connections, then gates, independent review (design/gates/revB-review-brief.md), fab, re-quote
-Last result: rev B silk 203 of 203, TH1301 at the cool top edge, stale pin numbers fixed in schematic notes and part docs (netlist match, ERC 0 errors), review brief written; DRC 0 errors, 286 unconnected
+Current task: BMS simplification pass with main-battery (design/simplification.md proposed)
+Blockers: main-battery: verdicts on the simplification cuts and the interface lock (routing waits for both)
+Next step: apply agreed cuts to the schematic, re-place, then route (no autoroute until then)
+Last result: simplification table: 202 -> 169 parts, 78 -> 71 unique, 11 -> 9 connectors proposed
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
