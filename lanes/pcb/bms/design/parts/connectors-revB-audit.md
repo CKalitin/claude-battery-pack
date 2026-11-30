@@ -40,7 +40,7 @@ Latch on the **top** of the plug, away from the board (Molex drawing); thumb rel
 
 ## 4. Flex tail features
 1. Tip 6.50 ± 0.05 wide and ≥ 8 mm long at that width, square, corners R ≤ 0.3; then widen to 8 mm with R ≥ 1 shoulders.
-2. Two **ears** on the stiffener (about 2 mm each side) that stop against the connector front: set the distance from the tip to the **measured** full-insertion depth of a real FH12 ⚠️. Ears outside the 10.1 mm body, clear of the lever ends.
+2. Two **ears** on the stiffener (about 2 mm each side) that stop against the connector front: set the distance from the tip to the **measured** full-insertion depth of a real FH12 ⚠️. Ears overlap the housing side walls (half width 4.5 against slot 3.29 and body 5.05; corrected 2026-11-30: outside the body they would not stop) and must clear the open lever ⚠️.
 3. Stiffener (polyimide, to 0.30 total) on the side **opposite** the copper, ≥ 4.5 mm from the tip, ending before the first bend; bend starts ≥ 3 mm after its end, R ≥ 4, no vias, pads or pours in it, traces perpendicular.
 4. A **pull tab** behind the stiffener: a 10 x 8 mm tongue to grip, never the tail itself.
 5. Pin-1 mark and the arrow "THIS SIDE UP" on the side away from the copper; an insertion line that must disappear at the housing edge.
