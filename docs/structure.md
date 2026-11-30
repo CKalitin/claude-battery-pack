@@ -72,3 +72,13 @@ For vertical loads each L half is its own beam, so the seam carries no shear. (T
 - ✓ EOL swelling vs rods: M6 (D36).
 - ⚠️ End plate at 30 kN: FE done 2026-11-30 (99.5 percentile 399 MPa > 276). 30 kN is EVE's rigid-fixture figure; ours is compliant. Log the stack length at service. 7075 (500 MPa) only comes to .250 at SCS, under EVE's 8 mm splint rule.
 - ⚠️ The handle-slot edge in .125 plate: comfort only, not strength.
+
+## Side loads (pack laid on ±y): found 2026-11-30, not fixed yet
+- **Problem (hand model, est. ±50 %, `cad/analysis/side_load.py`, [side_load.txt](side_load.txt)):** the module and decks are held only by the floor (4 M4 at y ±46 in 1.6 mm sheet). At 1 g on its side: ≈ 30 N·m on the floor, ≈ 105 MPa in the floor sheet (yield 193), top leans ≈ 3.4 mm of a 6.4 mm gap, yields at ≈ 1.8 g. Cells and rails are not the limit (12 g).
+- **Candidates, 0 added parts:**
+  1. **Front: the four M3 LED-panel screws go on through the front plate** (they sit on unlit grid nodes already, z 102 and 165), so the plate, stiff in its plane, holds the module's front sideways. Longer screws only.
+  2. **Rear: rod ends (y ±72, z 51 / 154) run into Ø6.5 holes in the rear plate.** Lateral stop, free in x for swelling. Needs rods ≈ 5 mm longer, the rear plate fitted after the module, and about 8 grid holes dropped round the rods.
+  3. Deck 1 to ±85: **rejected**, breaks the ±79 footprint rule (Chris) and won't pass the lips (±83.15).
+  4. Adhesive pads on the walls (+ parts): fallback.
+- With either stop the lean drops to ≈ 0.04 mm and the floor to ≈ 1–3 MPa; stop force ≈ 180–300 N at 1 g. ⚠️ FE to confirm before adopting; end plates and plates' edge stiffness are assumed (20 kN/mm).
+- ⚠️ EVE's rule on cell orientation (lying on the narrow face) not found.
