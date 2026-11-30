@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: run with LED header at -72.96, P3 clear of the fuse lift, flex spine +17 (checks in progress); pcb LED board routing.
+Current task: draft renders (real board) running; then fresh mechanics review (flex, deck-2 module); LED board in pcb review.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: assembly result; new renders; fresh mechanics review; LOAD+ holder, lid leads, A2 lead; pcb LED GND fuse.
-Last result: FULL RUN PASSES (2026-11-30 23:25 UTC): 0 interferences, holes, webs, every clearance, assembly sweep with the deck-2 module. 16 of 26 leads still bend under 3 × OD.
+Last result: run passes except diffuser edge web 1.00 mm (edge holes now Ø5, unverified in a full run); renders with the real BMS board running.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.

@@ -482,7 +482,7 @@ def _front_panel(x0, x1, hw=PANEL_Y):
             p -= box(x0 - 1, x1 + 1, math.copysign(TAB_END - 0.4, y), math.copysign(PANEL_Y + 1, y), z - TAB_H / 2 - 0.4, z + TAB_H / 2 + 0.4)
     for (y, z) in air_holes():
         if abs(y) + 4.0 <= hw:
-            p -= cyl_x(x0 - 1, x1 + 1, y, z, 3.0)
+            p -= cyl_x(x0 - 1, x1 + 1, y, z, 2.5 if abs(y) + 4.5 > hw else 3.0)      # edge column Ø5: web 1.5 to the edge
     for (y, z) in panel_screw_yz():
         p -= cyl_x(x0 - 1, x1 + 1, y, z, 1.7)
     return p
