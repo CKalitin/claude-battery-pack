@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: C312 (100 nF) added at the mux output and C309 moved (B22); reviewer delta check running
-Blockers: none
-Next step: reviewer re-check; then ask Chris about ordering (NOT authorised yet)
-Last result: review 3: ORDER for 268b5e4; since then B22. Board: DRC 0 errors, 0 open, parity 0, in-pad vias 0; fab/ current
+Current task: BMS rev A layout finished and independently reviewed (ORDER, 0 blockers, 0 majors)
+Blockers: Chris: BMS rev A is ready to order (5 assembled). Need: go-ahead to get a PCBWay (or NextPCB) quote, mask colour (default green), and OK to leave the USB protection chip without a local cap
+Next step: on Chris's OK, quote (no purchase without a second explicit OK)
+Last result: 79f7ff4 reviewed: DRC 0 errors, 0 open, parity 0, in-pad vias 0, decoupling at the pins, fab/ matches the board; J202 = Chris's pinout
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
