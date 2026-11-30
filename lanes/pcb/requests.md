@@ -1,0 +1,12 @@
+# pcb requests ledger (Chris's words; started 2026-11-30)
+
+| # | Chris's words | Where from | Done-test | Owner | Status |
+|---|---|---|---|---|---|
+| 1 | "Status of latest PCB Rev?" | typed to pcb, 2026-11-30 | answered | pcb | done |
+| 2 | "Send renders." | typed to pcb | layer images and 3D of rev B sent | pcb | done |
+| 3 | "What are the other heavy jobs?" | typed to pcb | answered | pcb | done |
+| 4 | "Look, refer to the ops agent. Ops agent manages blockers and machine resources. Both of your points fall under its responsibility." | typed to pcb | heavy jobs and the PCBWay attestation go through ops | pcb | standing |
+| 5 | "I'm fine with all of PCBs recommended solutions" / "Sensor on board taking over is good" | **relayed by ops** (typed to ops), 2026-11-30 | recorded (decisions B31): BMS fab PCBWay once its price is back; J209 out; no close without Chris's override on an untested precharge | pcb | recorded; **an order still needs Chris's own yes to the total** |
+| 6 | "Do another pass for flex PCB harness like issues, with the goal of having a more elegant design and simplifying assembly." | owner-requirements (to main-battery) | flex layout DRC clean, fits the CAD, coupon passes, fab quotes compared | pcb + main-battery | layout draft 1; CAD fit and coupon open |
+| 7 | "Iterate on the flex PCB and my experience plugging in connectors. All runs should be minimal stress on corners and easy to plug in." | owner-requirements (to main-battery) | tail with one 19 mm jog, R 10 corners, FH12 fit check on a real part | pcb + main-battery | path locked; fit check needs parts |
+| 8 | BMS rev B: "Ensure that all routing and placement is as optimal as possible." / black mask / minimum 0603 | typed earlier | reviews passed, fab files, quotes | pcb | done except PCBWay's parts price |

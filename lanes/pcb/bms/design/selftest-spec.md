@@ -40,7 +40,7 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 Coil contact weld before the first close (only S1 and LOAD+ show it), **the REG2 voltage itself: nothing on rev B measures it.** main-battery asked that the coil stay off until REG2 measures 5 V: on rev B the board can only check the register (B1a) and the effect (B1b); 4.5-5.5 V is measured once by hand at bring-up (I1). Next rev: a 2-resistor divider from REG2 to the free GPIO5 (ADC1) would do it properly. The BQ's own comparators (a true OV/UV trip needs the bench), R911 health beyond P3, chassis lead on battery, both gate-source shorts at the same time.
 
 ## 4. Timing (budget at boot, contactor open)
-B0-B2 < 600 ms (BQ read 100 ms after wake), G and C steps < 20 ms each with 100 ms coil rest, P steps about 1.5 s, total < 5 s before "ready". If LOAD+ > 1 V at boot: skip P1-P4, report "not tested", retry after 60 s; **never close the contactor on an untested precharge pair** unless the user overrides with a held button ⚠️ decide with Chris.
+B0-B2 < 600 ms (BQ read 100 ms after wake), G and C steps < 20 ms each with 100 ms coil rest, P steps about 1.5 s, total < 5 s before "ready". If LOAD+ > 1 V at boot: skip P1-P4, report "not tested", retry after 60 s; **never close the contactor on an untested precharge pair** unless Chris overrides with a held button (decided, B31).
 
 ## 5. Reactions
 | Condition | Action | Reported as |
@@ -60,4 +60,4 @@ B0-B2 < 600 ms (BQ read 100 ms after wake), G and C steps < 20 ms each with 100 
 - **Button:** short press shows the last fault for 5 s.
 
 ## 7. Open (with whom)
-Override policy for an untested precharge (Chris); LED code set (LED-board design); whether REG2 off/on once per power cycle is acceptable for the GV14 path (it opens the coil); times above are estimates.
+LED code set (LED-board design); whether REG2 off/on once per power cycle is acceptable for the GV14 path (it opens the coil); times above are estimates.

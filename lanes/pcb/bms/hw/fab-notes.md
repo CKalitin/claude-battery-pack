@@ -32,7 +32,7 @@ Board `bms.kicad_pcb` md5 7a54acfe62cb41c3bfd69da63af60370, fab files from it (2
 ## Before ordering
 - DRC (refilled, all severities, parity) 0 / 0 / 0; ERC 0 errors, 1 pin_to_pin warning (U401.38); netlist diff against e08fe8f2: only the X2 and REG1 edits.
 - **Not bounded or bench-only:** design/bench-checks.md (interlock first; OTP is mandatory before the coil can close; IMD calibration).
-- J209 (box NTC connector) is out, provisional until Chris confirms.
+- J209 (box NTC connector) is out, confirmed by Chris (via ops, 2026-11-30).
 - Known, accepted: REG1 0.586 mm from +BATT, DDSG 0.326 mm from REG2 at U401, C1203 without its own via, J601 0.55 mm inside the edge, PRE_PUMP and LED_DATA adjacent.
 - Antenna: U.FL at pack (19.6, 11.3): buy a pigtail ≥ 250 mm.
 

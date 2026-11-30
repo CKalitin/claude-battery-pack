@@ -83,7 +83,7 @@ for k, (n, w) in enumerate(L):
     xj = TIPX + 6.0
     trk(n, w, o, F)
     wt = min(w, .30)
-    trk(n, wt, [o[-1], (NECK1, vf)], F); trk(n, wt, [(NECK1, vf), (TIPX + 1.5, vf)], F)
+    trk(n, wt, [o[-1], (NECK1, vf)], F); trk(n, wt, [(NECK1, vf), (TIPX + 3.8, vf)], F)
     f = pcbnew.FOOTPRINT(b) if k == 0 else f
 # ---- J201 fingers: one footprint with 12 pads on F.Cu, coverlay open 3.8 mm from the tip
 f = pcbnew.FOOTPRINT(b); f.SetReference("J1"); f.SetValue("FH12-12S-0.5SH tail"); f.SetPosition(P(TIPX, 24.5)); f.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
@@ -91,9 +91,9 @@ for k, (n, w) in enumerate(L):
     p = pcbnew.PAD(f); p.SetNumber(str(k + 1)); p.SetAttribute(pcbnew.PAD_ATTRIB_CONN); p.SetShape(pcbnew.PAD_SHAPE_RECT); p.SetSize(pcbnew.VECTOR2I(MM(3.6), MM(.35)))
     ls = pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.F_Mask); p.SetLayerSet(ls); p.SetPosition(P(TIPX + 2.05, 24.5 + 2.75 - .5 * k)); p.SetNet(N(n)); f.Add(p)
 f.Reference().SetLayer(pcbnew.F_Fab); f.Value().SetLayer(pcbnew.F_Fab); b.Add(f)
-def win(x0, v0, x1, v1):                                    # one coverlay window over all fingers (no web between 0.5 mm fingers)
-    q = pcbnew.PCB_SHAPE(b); q.SetShape(pcbnew.SHAPE_T_RECT); q.SetLayer(pcbnew.F_Mask); q.SetFilled(True); q.SetWidth(0); q.SetStart(P(x0, v0)); q.SetEnd(P(x1, v1)); b.Add(q)
-win(TIPX, 24.5 - 3.25, TIPX + 3.9, 24.5 + 3.25)
+# one coverlay window over all fingers (no web between 0.5 mm fingers), part of J1, mask bridging allowed there
+f.SetAllowSolderMaskBridges(True)
+q = pcbnew.PCB_SHAPE(f); q.SetShape(pcbnew.SHAPE_T_RECT); q.SetLayer(pcbnew.F_Mask); q.SetFilled(True); q.SetWidth(0); q.SetStart(P(TIPX, 24.5 - 3.25)); q.SetEnd(P(TIPX + 3.6, 24.5 + 3.25)); f.Add(q)
 # ---- spine lanes to their drops, tabs
 for t, c, n, xt, yt in TAPS:
     s = 1 if yt > 0 else -1; p = paths[t]
