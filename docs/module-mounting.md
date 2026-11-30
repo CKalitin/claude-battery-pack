@@ -23,7 +23,7 @@ Blog post: [It Must Be Beautiful](https://ckalitin.github.io/posts/must-be-beaut
 
 Load cases: 1 g and 5 g handling (v14 rule); 10 g, 11 ms; 0.10 m drop (≈ 37 g, 6 ms); 33 g, 11 ms (UN 38.3 T4 for a 27 kg large battery, √(30000/m) ⚠️ formula from memory). Formula Student's 40 / 40 / 20 g is a racing-car crash case: used as a yardstick only.
 
-## 2. What was wrong before (measured, not guessed)
+## 2. What was wrong before (calculated; nothing here is a physical test)
 | Part (D46) | Finding | Where |
 |---|---|---|
 | G10 frame ($96) | As a sideways beam it sags **36 mm at 5 g**. All sideways support was friction | `screening.py` |
@@ -46,7 +46,7 @@ Load cases: 1 g and 5 g handling (v14 rule); 10 g, 11 ms; 0.10 m drop (≈ 37 g,
 | C7 | PET or steel strapping | 0 | Crosses busbars and vents |
 | C8 | Full-height C side plates (VDA style), no rods | −9 | Preload not adjustable; one bend tolerance sets cell height; tension through a bent tab |
 | C9 | Four identical corner rails, no floor | −6 | Good, but the shell seam at y +24 loses the sheet that covers and ties it |
-| **C10** | **Bent tray + two top rails (the cassette)** | **−6** | **Chosen**: tray = floor + frame + seam cover in one part |
+| **C10** | **Bent tray + two top rails (the cassette)** | **−6** (+9 pieces for the deck mids) | **Chosen**: tray = floor + frame + seam cover in one part |
 
 ## 4. The design
 - **Tray** (5052 .090, 2 bends): 30 mm webs hold the cell bottoms sideways; covers the shell seam; ties both body halves.
@@ -55,8 +55,19 @@ Load cases: 1 g and 5 g handling (v14 rule); 10 g, 11 ms; 0.10 m drop (≈ 37 g,
 - **End-plate feet:** two 10 × 3.8 mm feet per plate drop through the tray *and* the shell floor. Lengthways load goes end plate → shell floor directly.
 - **Exact constraint:** the front end plate is the datum. −y feet locate y (0.15 mm), +y feet float (0.6 mm). Rear slots (feet, screws, rails, deck 1) give 3 mm for swelling. The LED gap never changes because the front never moves.
 - **Locks:** ISO 10511 thin nylocs in the T-slots instead of square nuts. Same count.
-- **Insulation:** PET wrap + one folded Mylar sheet below and one above (0.25 mm) + powder coat.
+- **Insulation:** PET wrap + one folded Mylar sheet below and one above (0.25 mm). Tray and rails are bare aluminium.
 - The rail has a 47 mm notch so it stays ≥ 7 mm from the pack − arm and riser.
+
+## 4a. Honest part count
+| | Pieces |
+|---|---|
+| Deleted: G10 floor, G10 frame, 4 lower standoffs, 4 studs | −10 |
+| Added for the cell mount: tray, 2 rails, Mylar liner | +4 |
+| **Cell mount** | **−6** |
+| Added for deck 1 (bounce, rail tie): 3 standoffs, 3 set screws, 3 screws | +9 |
+| **Net** | **+3 pieces, −$61 of SCS parts** |
+
+The mids are optional for the cells and earn their place on deck 1 (24 → 81 Hz) and on the rails sideways (3.6 → 12 g). Cheapest cut if Chris wants fewer: drop (−70, −57.5) → 48 Hz (−3 pieces). Not simulated: the rail's sideways strength without that tie; it is the one nearest the notch.
 
 ## 5. Results
 FE: gmsh tet10 + CalculiX, checked on a cantilever (tip 0.1903 vs 0.1905 mm, f1 834 vs 835 Hz). Friction is ignored unless stated.
