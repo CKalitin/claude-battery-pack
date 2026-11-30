@@ -2,7 +2,7 @@
 
 Current task: BMS simplification pass with main-battery (design/simplification.md proposed)
 Blockers: main-battery: verdicts on the simplification cuts and the interface lock (routing waits for both)
-Next step: apply agreed cuts to the schematic, re-place, then route (no autoroute until then)
+Next step: apply agreed cuts, re-place, route through `heavy-run` with a 2 GB Java heap. Fallback queue while gated: dual-buffer datasheet audit, schematic edits for the cuts that need no answer (USB caps, pulls, status LED), fab-notes text
 Last result: simplification table: 202 -> 169 parts, 78 -> 71 unique, 11 -> 9 connectors proposed
 
 ## Notes
