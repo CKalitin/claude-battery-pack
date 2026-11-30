@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: run again after lug fixes (INV lug off the fuse lift-out, node-B lugs back to 90° with wide loops); pcb flex electrical design started, interfaces sent.
-Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
+Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: run result; next batch: flex spine to y +17 (pcb idea), LOAD+ holder, lid stowage; pcb flex electrical design.
 Last result: BMS rev B 7a54acfe: F1–F3 applied; I re-ran DRC with refilled zones 0/0/0, parity 0; X2–LOAD+ track gap 1.10 mm (pads by DRU 1.0); quotes next, no order.
 
