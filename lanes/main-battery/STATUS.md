@@ -3,7 +3,7 @@
 Current task: full run with flex outside the decks, SB175 D-hole (Anderson p.59), re-slacked leads, plug + bend audits; pcb completion queued.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
 Next step: run results → fix list; bolt retention, stowed slack (GV14, lid loops), heavy-lead ties; interlock re-check when pcb sends the board.
-Last result: review pass 5 (mechanics): 1 blocker (SB175 hole is a Ø9.53 D, not Ø8.3), 5 majors; flex rebuilt outside the deck edges; flex/bend run queued.
+Last result: flex2 run: flex path, new SB175 D-hole built; 2 overlaps left (P4 and AC-sense wires vs ties); bends 16 of 26 still under 3 × OD (tight at the lugs, slack alone does not help).
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
