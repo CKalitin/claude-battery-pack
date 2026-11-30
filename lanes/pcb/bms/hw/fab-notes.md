@@ -58,3 +58,16 @@ Reproduce the board: `gen/pcb_floor.py` (placement from `floor.py`) → `route.p
   - The 2×1 harnesses (J204/J207/J208/J209) are passive, so a swap gives a wrong reading or a blown B+ fuse.
   - Each header has a silk label.
 - **Bench-only items** (not blocking the order): `design/gates/phase1.md` "carried to the bench", and the TP_REGIN fallback (B12).
+
+## Quotes, 2026-11-30 (5 assembled, 160 × 65, 4 layers, black, ENIG, USD, before duty and tax)
+| | NextPCB (files uploaded, all 77 parts matched) | PCBWay (calculator, no files yet) |
+|---|---|---|
+| Boards | 202.66 | 109.74 |
+| Parts | 322.94 | not in the calculator |
+| Assembly | 462.10 (262.10 after promo) | 176.74 |
+| Shipping to Canada | not included | 28.95, offset by a discount |
+| Discount | −200 promo | −2.86 member |
+| **Total** | **787.70 + shipping** (987.70 without the promo) | **283.62 + parts** |
+| Time | 19–29 working days | boards 4–5 days; parts and assembly not stated |
+
+NextPCB prices U601 at 0.025 USD: ask for genuine ST USBLC6-2SC6 (see sheet 6). Longest NextPCB lead: J601 and K1101, 12–20 days.
