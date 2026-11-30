@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: pass 4 edits finished; waiting for the interlock re-check
-Blockers: main-battery: short interlock re-check of the new board file
-Next step: after the re-check passes: fab files, firm quotes (NextPCB, PCBWay)
+Current task: applying interlock re-check edits F1-F3 on a copy; 3D render of e08fe8f2 queued
+Blockers: none
+Next step: clear 2 GND sliver warnings, install board, new md5, then fab files, fab-notes, quotes
 Last result: hw/bms.kicad_pcb md5 e08fe8f2: DRC 0 errors, 0 unconnected, 0 parity, 0 vias in pads, 178/178 silk labels; interlock spacings measured
 
 ## Notes
