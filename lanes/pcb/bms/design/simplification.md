@@ -65,3 +65,16 @@ By area alone 150 x 65 holds it at about the density of rev A (40 %). Not placed
 
 ## 6. Dual gate buffer audit (2026-11-30): not adopted
 DigiKey search: only Nexperia parts fit (74HCT2G34GV, 74AHCT2G125DP/DC, Active); no Texas Instruments part was found under the names tried (SN74LV2T34, SN74AHCT2G125). Nexperia's site refuses automated downloads and the second search found no other readable copy, so input thresholds, drive and injected current stay unchecked. A part that can turn on the contactor is not chosen on an unread datasheet: the four audited SN74LV1T34 stay (4 parts, 2 of them capacitors). Revisit if someone supplies the PDF.
+
+## 7. Preliminary rev B quote (NextPCB, 2026-11-30, 5 assembled, black, ENIG, USD, before shipping, duty and tax)
+Unrouted placed copy; nothing added to the cart. Final quote after routing.
+
+| | Rev A | Rev B, preliminary |
+|---|---|---|
+| Boards | 202.66 | 124.04 |
+| Parts | 322.94 (77 of 77 matched) | 311.99 (70 of 70 matched) |
+| Assembly | 462.10 | 456.31 |
+| Subtotal | 987.70 | 892.34 |
+| After the 200 promo | **787.70** | **692.34** |
+
+Board options for rev B: TG150, 1 oz outer, 0.5 oz inner, 6/6 mil, 0.2 mm drill, tented, ENIG 1 u". Rev A's exact options were not recorded, so most of the 78.62 board difference may be options, not the design. With these same options 160 x 65 costs 119.79 and 213.4 x 65 costs 124.04: the longer board costs 4.25. The simplification itself saves about 17 (parts 10.95, assembly 5.79).

@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B route setup done (244 open); preliminary NextPCB re-quote while the schematic review runs
+Current task: rev B ready to route; waiting for the schematic review findings
 Blockers: main-battery: independent schematic review findings
 Next step: apply review findings, then route via heavy-run (2 GB Java heap), then silk, gates, layout review, fab, re-quote
-Last result: re-placed copy: DRC 0 errors, 0 via-in-pad, 249 unconnected, 175 of 175 silk labels (1 clipped-silk warning); H201 ring keep-out r 4.5 added; dual buffer not adopted
+Last result: preliminary NextPCB rev B quote 692.34 USD + shipping (rev A 787.70, board options not matched); route setup done, 244 open, DRC 0 errors
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
