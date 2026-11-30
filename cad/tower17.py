@@ -718,7 +718,7 @@ def tap_screws():
 
 FLEX_Y = -17.0
 FLEX_TAIL_X = (-125.5, -118.5)
-BMS = (-105.0, 55.0, -20.0, 45.0)                                # board x0 x1 y0 y1, 160 x 65 (pcb 2026-11-30, provisional); was 140 x 65 (spec/interface.md §4, spec/requests/pcb-bms-minifit.md)
+BMS = (-105.0, 55.0, -20.0, 45.0)                                # board x0 x1 y0 y1, 160 x 65 (pcb final rev A, 2026-11-30); was 140 x 65 (spec/interface.md §4, spec/requests/pcb-bms-minifit.md)
 J1_Y = 24.5
 
 def sense_flex():
@@ -885,9 +885,9 @@ BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), courtyard depth in
 }
 MF_H = 13.8                                                      # mated height above the board (Molex 55690002-SD)
 MF_PLUG = 14.0                                                   # 5557 receptacle + latch past the board edge ⚠️ envelope
-BMS_THT = [(-99.9, -82.7, -8.8, 7.8), (-76.0, -68.0, -14.8, 2.3), (32.7, 49.9, 22.5, 26.5), (32.7, 49.9, -4.4, 3.5),
+BMS_THT = [(-99.9, -82.7, -8.8, 7.8), (-76.0, -68.0, -14.8, 2.3), (32.7, 49.9, 22.5, 26.5), (32.7, 49.9, -4.5, 3.5),
            (-69.2, -56.8, 22.7, 39.9), (-47.0, -43.0, 22.7, 39.9), (-36.0, -32.0, 22.7, 39.9), (-25.0, -21.0, 22.7, 39.9),
-           (-16.3, -5.7, 36.1, 43.2), (-14.1, 12.0, -13.0, -9.6)]       # THT tails (<= 2.76 below the board): bridge relief slots
+           (-16.3, -5.7, 36.1, 43.2), (-14.2, 12.1, -13.3, -9.9)]       # THT tails (<= 2.76 below the board): bridge relief slots
 
 def jgeom(name):
     """-> (header box on the board, plug box outside the edge, wire exit point, outward unit vector)."""

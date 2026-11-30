@@ -123,7 +123,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 - GV14 coil lead has ≈ 190 mm of slack and H1 none beyond its 60 mm; tie points are not modelled ⚠️.
 
 ## 3b. Spline-routed lengths (D47, 2026-11-30): these replace the model lengths above
-Routes are now true splines (`cad/wire_router.py`: minimum bending energy, straight leads at every connector, ≥ 0.9 mm to parts, mains ≥ 6 mm to copper and LV). Order length = model + 50 mm service slack, rounded up to 10 (lid ends + 150 mm loop as well). ⚠️ The LOAD+ holder moved 14 mm toward +x and the BMS connectors moved (160 × 65 board, provisional), so re-run before Rev B. Tie every 50 mm, nibs up, first tie ≤ 25 mm from a connector.
+Routes are now true splines (`cad/wire_router.py`: minimum bending energy, straight leads at every connector, ≥ 0.9 mm to parts, mains ≥ 6 mm to copper and LV). Order length = model + 50 mm service slack, rounded up to 10 (lid ends + 150 mm loop as well). ⚠️ The LOAD+ holder moved 14 mm toward +x and the BMS connectors moved (160 × 65 board, final rev A 2026-11-30): lengths below are final for that board. Tie every 50 mm, nibs up, first tie ≤ 25 mm from a connector.
 
 | ID | Run | Model mm | Order mm |
 |---|---|---|---|
@@ -133,7 +133,7 @@ Routes are now true splines (`cad/wire_router.py`: minimum bending energy, strai
 | P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 305 | **360** |
 | P4 | inverter TB1 (PP45 black) -> shunt node B | 136 | **190** |
 | H1 | shunt module PCB (solder) -> J2 | 132 | **190** |
-| H2 | B+: strap-foot ring -> 5 A ATM holder -> J3-1 (holder starts 84 mm from the ring) | 334 | **390** |
+| H2 | B+: strap-foot ring -> 5 A ATM holder -> J3-1 (holder starts 86 mm from the ring) | 336 | **390** |
 | H2 | LOAD+: 2151 inverter-stud ring -> 2 A ATM holder -> J3-2 (holder starts 137 mm from the ring) | 237 | **290** |
 | H2 | GND: node-A ring -> J3-3 | 154 | **210** |
 | H2b | J3-4 -> chassis ring (rear -y top screw) | 112 | **170** |
