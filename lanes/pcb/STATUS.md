@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: BMS clean layout passed review (ORDER); delta check of two minor fixes, then PCBWay firm quote
+Current task: PCBWay firm quote: form filled (160 x 65, black, ENIG, 5 assembled); waiting for the reviewer delta check before uploading
 Blockers: none
 Next step: upload Gerbers, BOM, CPL to PCBWay for the firm price (stop before payment)
 Last result: e0805c0 reviewed ORDER 0/0; both minors fixed since: DRC 0/0/0, 0 in-pad vias
