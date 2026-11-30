@@ -159,3 +159,5 @@ for k, n in enumerate(["/FLEX_NTC4", "/FLEX_NTC5", "/BQ_CS", "/BQ_MOSI", "/BQ_RS
     PRE.append((n, 0.2, "B", [(44, 22.6 + .5 * k), (104 if k > 1 else 106, 22.6 + .5 * k)]))
 for k, n in enumerate(["/SH_MISO", "/SH_MOSI", "/SH_SCK", "/SH_NSS"]): PRE.append((n, 0.2, "B", [(53.6 , 43.0 + .5 * k), (106, 43.0 + .5 * k)]))
 mv("R802 R803 R805 R806", -0.4)
+P["TH1301"] = (88, 6.5, 0)     # ambient sensor at the top edge, 20 mm from USB / ESP32 heat; R1301, R1302, C1301 filter stays at U501
+mv("C312", 0, -0.5)            # room for the U302 reference

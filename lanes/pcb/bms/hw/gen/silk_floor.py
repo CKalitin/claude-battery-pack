@@ -67,7 +67,7 @@ for f in sorted(b.GetFootprints(), key=key):
     ring = [(x, y, 0) for d in range(1, 9) for x, y in [(cx + s * k * .2, yy) for k in range(0, 12) for s in (1, -1) for yy in (K[1] - g - .2 * d, K[3] + g + .2 * d)] + [(xx, cy + s * k * .2) for k in range(0, 12) for s in (1, -1) for xx in (K[2] + w + .2 * d, K[0] - w - .2 * d)]]
     cand += sorted(ring, key=lambda c: max(K[0] - c[0] - w, c[0] - w - K[2], K[1] - c[1] - .4, c[1] - .4 - K[3], 0)) + [(K[0] - g, cy, 90), (K[2] + g, cy, 90)]     # then the nearest free spot
     for x, y, a in cand:
-        t.SetTextAngleDegrees(a); t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y))); q = (x - (w if not a else .45), y - (.45 if not a else w), x + (w if not a else .45), y + (.45 if not a else w))
+        t.SetTextAngleDegrees(a); t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y))); hb = .48 if r in ("Q401", "R411", "C301", "C302") else .45; q = (x - (w if not a else hb), y - (hb if not a else w), x + (w if not a else hb), y + (hb if not a else w))
         if free(q): obst.append(q); n[0] += 1; break
     else: t.SetLayer(pcbnew.F_Fab); n[1] += 1; print("  no room", r, end="")
 print("\nrefs on silk", n[0], "F.Fab only", n[1]); pcbnew.SaveBoard(p, b)
