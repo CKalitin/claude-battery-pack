@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: iteration 4 third run: only the B+ lead to J3 still wrong (2 overlaps), fix edited for run 4; side-load FE queued; pcb on board route 4.
+Current task: iteration 4 run 4 (deck 1 back to ±79, B+ lead fixed): full chain; pcb on board route 4.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB sponsorship reply).
-Next step: finish iteration 4 checks; side-load case (module to walls): simulate floor + find a 0-part stop inside the ±79 rule (deck 1 at ±85 breaks it, lip opening is ±83.15); pcb E1-E4 then routing. Fallback: side-load FE, SB175/G10 creep write-up, remaining fuse holders, tight wires.
-Last result: iteration 4 run 3: fastener holes + webs pass; 2 overlaps left (B+ lead at J3).
+Next step: run 4 results → renders → independent review pass 4 (mechanics + routed board). Fallback: remaining fuse holders, tight wires, EVE cell-orientation rule.
+Last result: side-load FE: 0.08–0.44 mm lean, ≈ 2.9 g to yield; no fix needed. Iteration 4 run 3: 2 overlaps left (fixed for run 4).
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.

@@ -90,7 +90,7 @@ def main(parts=None):
             continue
         over = max(bb.max.X - t.FX, -t.FX - bb.min.X, bb.max.Y - t.FY, -t.FY - bb.min.Y)
         if over > 0.05:
-            tag = next((n for n, pre in (("front zone", FRONT_ZONE), ("wire to front zone", FRONT_WIRES), ("rear wall", REAR_WALL), ("lid", LID_TOP), ("deck 1 side stop, Chris 2026-11-30", ("deck1",))) if k.startswith(pre)), None)
+            tag = next((n for n, pre in (("front zone", FRONT_ZONE), ("wire to front zone", FRONT_WIRES), ("rear wall", REAR_WALL), ("lid", LID_TOP)) if k.startswith(pre)), None)
             (notes.setdefault(tag, []) if tag else viol).append(f"{k} (+{over:.2f} mm: x {bb.min.X:.1f}..{bb.max.X:.1f}, y {bb.min.Y:.1f}..{bb.max.Y:.1f})")
     ok &= not viol
     out.append(f"--- footprint above the cells (x ±{t.FX:.0f}, y ±{t.FY:.0f}): {'PASS' if not viol else 'FAIL'}")
