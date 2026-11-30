@@ -56,6 +56,7 @@ def place():
         return np.array(S + [c + T * k + sd * (m0 + j) + up * (top + h) for k in (-1.5, 1.5) for j in (-1.5, 1.5) for h in (0.0, 1.8)])
     def clash(S, mem, c, skip=()):
         if not any(m.startswith('w_a') for m in mem) and (np.abs(S[:, 0]).max() > 155.7 or np.abs(S[:, 1]).max() > 78.7): return 'footprint'
+        if S[:, 2].max() > t.LID_IN - 1.3 and not any(m.startswith('w_a') for m in mem): return 'lid'
         for m in PT:
             if m in mem: continue
             d = np.linalg.norm(PT[m] - c, axis=1)

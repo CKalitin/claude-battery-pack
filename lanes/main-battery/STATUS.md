@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: iteration 4 passed; run 5 (real board-part positions, B+ holder tie, antenna lead) + draft renders queued in one heavy job; pcb on layout fix list.
+Current task: run 5 passed all checks (19:40 UTC); draft renders running; pcb local re-route of the layout fixes; next CAD batch: LED-lead tie height (lid gap 0.7), LOAD+ and AC-sense fuse holders, tight wires.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
 Next step: run 4 results → renders → independent mechanics review; layout review (running) → pcb edits → fab re-check. Fallback: remaining fuse holders, tight wires.
-Last result: run 4: 0 interferences, holes/webs/clearance/assembly PASS (2026-11-30 19:17 UTC). Layout review pass 4: 0 blockers, 6 majors, fix list.
+Last result: run 5: 0 interferences, all checks PASS (real BMS part positions, B+ holder tied, coax 169 mm); lid gap 0.7 at one tie head (tie-height cap added, unverified).
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.

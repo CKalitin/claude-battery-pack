@@ -31,7 +31,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     socket 18.0 mm on nut_2151_inv: clear
 [13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 39 parts; sweep 80 mm: CLEAR
     nut driver 10 mm x 60 mm along +x on imd_nut: clear
-[14 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 8 parts; sweep 150 mm: CLEAR
+[14 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 9 parts; sweep 150 mm: CLEAR
     socket 15.0 mm on nut_foot: clear
     socket 18.0 mm on nut_strap_top: clear
 [15 PE lug on the front +y screw (star washer, ring, nut)] 5 parts; sweep 80 mm: CLEAR
@@ -44,4 +44,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(292 s)
+(353 s)
