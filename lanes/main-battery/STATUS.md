@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: iteration 4: first run found 6 overlaps + 1 thin web + 1 wrong hole; fixed, full chain re-running (heavy-run slot 2); pcb on board route 2.
+Current task: iteration 4 third run: SB175 washer, deck 1 ±81.9, wire ends, assembly order fixed; pcb on board route 2.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB sponsorship reply).
 Next step: finish iteration 4 checks; side-load case (module to walls): simulate floor + find a 0-part stop inside the ±79 rule (deck 1 at ±85 breaks it, lip opening is ±83.15); pcb E1-E4 then routing. Fallback: side-load FE, SB175/G10 creep write-up, remaining fuse holders, tight wires.
 Last result: checkpoint cron confirmed working (18:09 UTC). Iteration 4 first run: clearance FAIL, 6 interferences; fixes in, unverified.

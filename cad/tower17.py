@@ -769,7 +769,7 @@ D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (104.6, -18.4), (115.0, 74.0)]
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
-D1Y = 82.5                                                       # side-load stop: wider than the ±79 footprint (Chris OK, 2026-11-30); lips let ±83.15 past
+D1Y = 81.9                                                       # side-load stop: wider than the ±79 footprint (Chris OK, 2026-11-30); the lip sheet leaves ±82.3 (its inner face, 1.6 mm inside the ±83.15 edge)
 def deck1():
     t = box(-FX, FX, -D1Y, D1Y, Z_DECK1, Z_D1)
     for (x0, x1, y0, y1) in (NEG_CUT, POS_CUT):

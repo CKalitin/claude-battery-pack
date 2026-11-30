@@ -104,7 +104,7 @@ STEPS = [
         ("deck2", "inverter_nts400p", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
          "plug_cn301", "plug_cn500"), UP, 360.0, "loose lead ends parked to the sides"),
     ("9 40 mm fan lowered to the rear wall; 4 M3 from inside into the tapped rear plate", ("fan_4020", "screws_fan"), UP, 120.0, ""),
-    ("10 BMS board lowered onto its 4 posts; 4 M3 from above", ("bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "screws_bms"), UP, 120.0, ""),
+    ("10 BMS board lowered onto its 4 posts; 4 M3 from above", ("bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "screws_bms", "ring_chassis_bms", "w_ring_chassis_bms"), UP, 120.0, ""),
     ("11 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
     ("12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",

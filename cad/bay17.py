@@ -139,7 +139,7 @@ def sb175():
     for n, (x, y) in (("neg", SBN), ("pos", SBP)):
         p[f"sb175_contact_{n}"] = box(x - 6.35, x + 6.35, y - 6.35, y + 6.35, Z_P1, zb)
         p[f"hw_sb_stud_{n}"] = cyl_z(x, y, Z_P1 - 4.57, Z_P1, 4.05) + cyl_z(x, y, Z_P1 - 25.4, Z_P1, 3.175)      # 180BBS: knurled neck Ø8.1 (scaled, ⚠️) x 4.57 and 25.4 stud (Anderson SB175 sheet)
-        p[f"hw_sb_nut_{n}"] = (cyl_z(x, y, Z_PL - 1.6, Z_PL, 9.0) + cyl_z(x, y, Z_PL - 7.6, Z_PL - 1.6, 6.4)) - cyl_z(x, y, Z_PL - 30, Z_PL + 1, 3.175)      # M6/¼ washer Ø18 + lock nut
+        p[f"hw_sb_nut_{n}"] = (cyl_z(x, y, Z_PL - 1.6, Z_PL, 7.95) + cyl_z(x, y, Z_PL - 7.6, Z_PL - 1.6, 6.4)) - cyl_z(x, y, Z_PL - 30, Z_PL + 1, 3.175)      # ¼ in SAE washer Ø15.9 (Ø18 left only 8.8 between + and -) + lock nut
     return p
 
 # Sensata GV14 datasheet p. 3, upright mount (verified 2026-11-30)
