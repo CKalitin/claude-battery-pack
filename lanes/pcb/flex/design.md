@@ -78,7 +78,9 @@ Tail budget at 8 mm: 5 × 0.50 + 7 × 0.25 + 11 gaps × 0.20 + 2 × 0.50 edges =
 | Total at the tip 0.30 ± 0.05 | PI stiffener | stiffener ≤ 0.3: ± 0.05 ✓ | ask |
 | Stiffeners PI + FR4, ENIG, PCBA of 5 × 0603 | yes | ask for PCBA on flex | ask |
 
-Not read: PCBWay's flex page in full, AllFlex and others, any price. The neck has no margin for the JLC 20 % trace tolerance: **coupon before order, at the chosen fab.**
+**PCBWay calculator, 2026-11-30** (no upload, "final price subject to review"): 446.5 × 87 mm, 5 pieces, 2 layers, polyimide, 0.2 mm total, 1 oz, ENIG, yellow coverlay, stiffener both sides, no PCBA: **244.24 USD + 40.28 DHL − 2.44 = 282.08 USD** (6-7 days). Its size field accepted 446.5 × 87; 0.2 mm is its nearest total, not my stack. Smallest order, and a one-piece flex pays for its whole 446 × 87 rectangle: **making the spine and tabs narrower, or nesting two per panel, is the way to cut cost.**
+
+**JLCPCB: no price yet** (its quote needs an upload; not done). Not read: PCBWay's flex page in full, AllFlex and others, any price. The neck has no margin for the JLC 20 % trace tolerance: **coupon before order, at the chosen fab.**
 
 ## 6. Open
 Spine and tab outline, trace layout and NTC pads; crossing via sites (spine, stiffened); fab shop-around (Chris: several fabs, cheapest that meets the spec) and its limits (length, 35 µm RA, 0.10 mm neck); coupon; FH12 insertion depth, front face, lever clearance. **Parts order for one real fit check:** 2 × FH12-12S-0.5SH(55), one 0.5 mm 12-way FFC or flex sample, 10 × M3 × 6 (stainless and plated, serrated).

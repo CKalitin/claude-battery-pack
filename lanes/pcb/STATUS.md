@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: flex interfaces locked with main-battery (design.md 5); tail redrawn with spine at y +17
-Blockers: PCBWay: file review 1-2 days
-Next step: Fallback: flex spine outline and trace layout, then fab shop-around; read the PCBWay total when reviewed (no checkout)
-Last result: OTP REG12 Config corrected to 0xFD; bring-up plan and self-test spec drafts; flex tail 198.8 mm (was 217)
+Current task: flex layout draft 1 waits for the CAD fit check; fab comparison started (PCBWay 282 USD for 5, JLC price next)
+Blockers: main-battery: flex outline fit; PCBWay: BMS file review 1-2 days
+Next step: Fallback: JLCPCB flex quote, coupon design for the neck, then read the PCBWay BMS total (no checkout)
+Last result: flex layout 446.5 x 87 mm DRC 0/0/0; Chris decisions B31 recorded (via ops)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
