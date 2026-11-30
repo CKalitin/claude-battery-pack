@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: run again after lug fixes (INV lug off the fuse lift-out, node-B lugs back to 90° with wide loops); pcb flex electrical design started, interfaces sent.
+Current task: full run with the P3 fix and the +17 flex spine; pcb flex layout draft, PCBWay price review.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: run result; next batch: flex spine to y +17 (pcb idea), LOAD+ holder, lid stowage; pcb flex electrical design.
-Last result: BMS rev B 7a54acfe: F1–F3 applied; I re-ran DRC with refilled zones 0/0/0, parity 0; X2–LOAD+ track gap 1.10 mm (pads by DRU 1.0); quotes next, no order.
+Last result: deck-2 module passes the top-down assembly sweep; 1 overlap (tie) + P3 outside the footprint by 0.7 mm left; P2/P4 bends now 2.3–2.4 × OD (were 1.2 / 0.6).
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
