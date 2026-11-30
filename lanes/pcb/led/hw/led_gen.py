@@ -38,7 +38,7 @@ F, B = pcbnew.F_Cu, pcbnew.B_Cu; nets = {}
 def net(n):
     if n not in nets: nets[n] = pcbnew.NETINFO_ITEM(b, n); b.Add(nets[n])
     return nets[n]
-G, V5 = net("GND"), net("+5V")
+G, V5, GIN = net("GND"), net("+5V"), net("GND_IN")
 def trk(n, w, pts, l=F):
     for p, q in zip(pts[:-1], pts[1:]):
         t = pcbnew.PCB_TRACK(b); t.SetStart(P(*p)); t.SetEnd(P(*q)); t.SetWidth(MM(w)); t.SetLayer(l); t.SetNet(n); b.Add(t)
@@ -94,7 +94,7 @@ for i, n in enumerate(CHAIN):
     via(G, (gx, gv)); trk(G, .3, [(gx, cz), (gx, gv)])
     if fl: trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65, cz)])
     else: trk(V5, .4, [(y + s * .65, z - s * .6), (y + s * .775, cz)]); via(G, (y - s * .65, z + s * 1.6)); trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65, z + s * 1.6)])
-hdr = lib("Connector_Molex", "Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal", "J1", "0039300040", HY, HZ, 0, {"1": V5, "2": net("DATA_IN"), "3": G, "4": G}, back=True)
+hdr = lib("Connector_Molex", "Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal", "J1", "0039300040", HY, HZ, 0, {"1": V5, "2": net("DATA_IN"), "3": GIN, "4": GIN}, back=True)
 for p in hdr.Pads():
     if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH: p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(2.5, 2.5))
 pk = {}
@@ -102,13 +102,24 @@ for p in hdr.Pads():
     q = p.GetPosition(); pk.setdefault(p.GetNumber() or "peg", (q.x / 1e6 - 130, 350.9 - q.y / 1e6))
 off = (HY - (pk["1"][0] + pk["2"][0]) / 2, HZ - pk["1"][1]); hdr.Move(V(off[0], -off[1])); print("header", {p.GetNumber() or "peg": (round(p.GetPosition().x / 1e6 - 130, 2), round(350.9 - p.GetPosition().y / 1e6, 2)) for p in hdr.Pads()})
 # ---------- input resistor, bulk caps (in the cells beside the board edge that have no air hole)
-lib("Resistor_SMD", "R_0603_1608Metric", "R1", "220", -75.6, 293.6, 180, {"1": net("DATA_IN"), "2": D[0]})
-for r, z in (("C310", node(31, 0)[1] - 1.6), ("C311", node(33, 0)[1])): lib("Capacitor_SMD", "C_1206_3216Metric", r, "22u", node(0, 0)[0] + .1, z, 90, {"1": V5, "2": G}); 
-for r, z in (("C310", node(31, 0)[1] - 1.6), ("C311", node(33, 0)[1])):
+lib("Resistor_SMD", "R_1206_3216Metric", "R1", "680", -73.9, 293.8, 180, {"1": net("DATA_IN"), "2": D[0]})
+for r, z in (("C310", node(29, 0)[1]), ("C311", node(33, 0)[1])): lib("Capacitor_SMD", "C_1206_3216Metric", r, "22u", node(0, 0)[0] + .1, z, 90, {"1": V5, "2": G}); 
+for r, z in (("C310", node(29, 0)[1]), ("C311", node(33, 0)[1])):
     for p in b.FindFootprintByReference(r).Pads():
         if p.GetNetname() == "GND":
             q = p.GetPosition(); y, zz = q.x / 1e6 - 130, 350.9 - q.y / 1e6
             for dy in (-1.0, 1.0): trk(G, .4, [(y, zz), (y + dy * 1.3, zz)]); via(G, (y + dy * 1.3, zz))
+# ---------- GND fuse F1 (Schurter SPT 5x20 pigtail, lies flat on the back along the left edge, leads in two empty grid cells, 31.1 mm apart)
+FX, FZ1, FZ2 = -77.4, node(31, 0)[1] - .2, node(27, 0)[1] - .2
+def fuse():
+    f = pcbnew.FOOTPRINT(b); f.SetReference("F1"); f.SetValue("5A 0001.2511.PT"); f.SetPosition(P(FX, (FZ1 + FZ2) / 2)); f.SetAttributes(pcbnew.FP_THROUGH_HOLE); f.SetFPID(pcbnew.LIB_ID("led", "SPT_5x20_pigtail"))
+    for num, z, n in (("1", FZ1, GIN), ("2", FZ2, G)):
+        p = pcbnew.PAD(f); p.SetNumber(num); p.SetAttribute(pcbnew.PAD_ATTRIB_PTH); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(2.0, 2.0)); p.SetDrillSize(V(1.0, 1.0)); p.SetLayerSet(pcbnew.PAD.PTHMask()); p.SetPosition(P(FX, z)); p.SetNet(n); f.Add(p)
+    for l, hw, hl, w in ((pcbnew.B_CrtYd, 3.2, 16.6, .05), (pcbnew.B_Fab, 2.7, 11.25, .1), (pcbnew.B_SilkS, 2.7, 11.25, .15)):
+        q = pcbnew.PCB_SHAPE(f); q.SetShape(pcbnew.SHAPE_T_RECT); q.SetLayer(l); q.SetWidth(MM(w)); q.SetStart(P(FX - hw + .4, (FZ1 + FZ2) / 2 + hl)); q.SetEnd(P(FX + hw + .4, (FZ1 + FZ2) / 2 - hl)); f.Add(q)
+    f.Reference().SetLayer(pcbnew.B_Fab); f.Value().SetVisible(False); b.Add(f)
+fuse()
+trk(GIN, 2.4, [(-70.86, 284.4), (-75.06, 284.4)], B); trk(GIN, 2.4, [(-75.06, 284.4), (FX, FZ1)], B)
 # ---------- data chain: A* on a 0.2 mm grid, F.Cu only
 GR = .2; NX, NZ = int(162 / GR) + 1, int(268 / GR) + 1; OY, OZ = -81.0, 34.0
 ix = lambda y, z: (int(round((y - OY) / GR)), int(round((z - OZ) / GR))); xy = lambda c: (OY + c[0] * GR, OZ + c[1] * GR)
@@ -127,7 +138,7 @@ from shapely.geometry import Polygon, Point
 from shapely import prepared
 import shapely
 _y, _z = np.meshgrid(OY + np.arange(NX) * GR, OZ + np.arange(NZ) * GR, indexing="ij")
-occ[~shapely.contains_xy(Polygon(poly).buffer(-.55), _y, _z)] = -1
+occ[~shapely.contains_xy(Polygon(poly).buffer(-1.1), _y, _z)] = -1
 for _hy, _hz in STAND: occ[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.15 ** 2] = -1
 for f in b.GetFootprints():
     for p in f.Pads():
@@ -136,6 +147,7 @@ for f in b.GetFootprints():
         if npthp: mark(y, z, hy + .1, hy + .1, -1, r=hy + .1)
         else: mark(y, z, hy, hz, p.GetNetCode())
 for t in b.GetTracks():
+    if t.GetClass() != "PCB_VIA" and t.GetLayer() == B: continue
     s0, e0 = t.GetStart(), t.GetEnd(); n = max(int(math.hypot(e0.x - s0.x, e0.y - s0.y) / 1e6 / .3), 1)
     for j in range(n + 1):
         y, z = (s0.x + (e0.x - s0.x) * j / n) / 1e6 - 130, 350.9 - (s0.y + (e0.y - s0.y) * j / n) / 1e6; r = t.GetWidth() / 2e6 if t.GetClass() != "PCB_VIA" else .3; mark(y, z, r, r, t.GetNetCode(), r=r)
@@ -182,7 +194,7 @@ for it in range(5):                                                 # nets that 
     hard = fails + [h for h in hard if h not in fails]
 res, fails, occ[:] = best_run
 for nn, keep in res.items(): trk(net(nn), W, keep)
-occB = np.zeros((NX, NZ), dtype=np.int32); occB[~shapely.contains_xy(Polygon(poly).buffer(-.55), _y, _z)] = -1
+occB = np.zeros((NX, NZ), dtype=np.int32); occB[~shapely.contains_xy(Polygon(poly).buffer(-1.1), _y, _z)] = -1
 for _hy, _hz in STAND: occB[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.15 ** 2] = -1
 occF, occ = occ, occB
 for f in b.GetFootprints():
@@ -191,6 +203,9 @@ for f in b.GetFootprints():
             q = p.GetPosition(); bb = p.GetBoundingBox(); mark(q.x / 1e6 - 130, 350.9 - q.y / 1e6, bb.GetWidth() / 2e6 + .1, bb.GetHeight() / 2e6 + .1, -1 if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH else p.GetNetCode())
 for t in b.GetTracks():
     if t.GetClass() == "PCB_VIA": q = t.GetPosition(); mark(q.x / 1e6 - 130, 350.9 - q.y / 1e6, .3, .3, t.GetNetCode(), r=.3)
+    elif t.GetLayer() == B:
+        s0, e0 = t.GetStart(), t.GetEnd(); n = max(int(math.hypot(e0.x - s0.x, e0.y - s0.y) / 1e6 / .3), 1)
+        for j in range(n + 1): mark((s0.x + (e0.x - s0.x) * j / n) / 1e6 - 130, 350.9 - (s0.y + (e0.y - s0.y) * j / n) / 1e6, t.GetWidth() / 2e6, t.GetWidth() / 2e6, t.GetNetCode(), r=t.GetWidth() / 2e6)
 occB = occ; occ = occF
 def route2(code, s, t, m=150):
     S, T = ix(*s) + (0,), ix(*t) + (0,); OC = (occF, occB); lo = (min(S[0], T[0]) - m, min(S[1], T[1]) - m); hi = (max(S[0], T[0]) + m, max(S[1], T[1]) + m)
@@ -241,8 +256,8 @@ def zone(n, l, prio=0):
     z = pcbnew.ZONE(b); z.SetLayer(l); z.SetNet(n); z.SetLocalClearance(MM(.3)); z.SetMinThickness(MM(.25)); z.SetThermalReliefGap(MM(.25)); z.SetThermalReliefSpokeWidth(MM(.35)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); z.SetAssignedPriority(prio)
     o = z.Outline(); o.NewOutline()
     
-    _area = Polygon(poly).buffer(-.5, join_style=2)
-    for a0, a1, c0, c1 in ((te, 81, Z0 - 1, n0), (-81, -te, Z0 - 1, n0), (-5.4, 5.4, Z0 - 1, n0), (te, 81, zm - 5.4, zm + 5.4), (-81, -te, zm - 5.4, zm + 5.4)): _area = _area.difference(shapely.box(a0, c0, a1, c1).buffer(1.5) if a0 != te or c0 < 100 else shapely.union(shapely.box(a0, c0, a1, c1).buffer(.9), shapely.box(a0 - 1.5, c0 - 1.5, a1 + 1.5, c1)))   # 0.9 above the right notch: the pixel at (20, 20) sits there
+    _area = Polygon(poly).buffer(-1.0, join_style=2)
+    for a0, a1, c0, c1 in ((te, 81, Z0 - 1, n0), (-81, -te, Z0 - 1, n0), (-5.4, 5.4, Z0 - 1, n0), (te, 81, zm - 5.4, zm + 5.4), (-81, -te, zm - 5.4, zm + 5.4)): _area = _area.difference(shapely.box(a0, c0, a1, c1).buffer(2.0) if a0 != te or c0 < 100 else shapely.union(shapely.box(a0, c0, a1, c1).buffer(.9), shapely.box(a0 - 2, c0 - 2, a1 + 2, c1)))   # 0.9 above the right notch: the pixel at (20, 20) sits there (exception)
     if _area.geom_type != "Polygon": _area = max(_area.geoms, key=lambda g: g.area)
     for y, zz in _area.exterior.coords[:-1]: o.Append(P(y, zz))
     b.Add(z); return z
@@ -251,6 +266,9 @@ for _hy, _hz in STAND:
     for t in range(48): o.Append(P(_hy + 5 * math.cos(t * math.pi / 24), _hz + 5 * math.sin(t * math.pi / 24)))
     b.Add(k)
 zone(V5, F); zone(G, B)
+kz = pcbnew.ZONE(b); kz.SetLayer(B); kz.SetNet(GIN); kz.SetLocalClearance(MM(.3)); kz.SetMinThickness(MM(.25)); kz.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); kz.SetAssignedPriority(5); o = kz.Outline(); o.NewOutline()
+for y, zz in ((-78.9, 279.0), (-69.2, 279.0), (-69.2, 286.4), (-78.9, 286.4)): o.Append(P(y, zz))
+b.Add(kz)
 ds.m_MinResolvedSpokes = 1
 # ---------- every track and via must touch only pads of its own net (KiCad re-labels copper that touches a pad, which hides a short)
 bad = []

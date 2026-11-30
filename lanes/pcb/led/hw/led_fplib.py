@@ -8,4 +8,8 @@ for n, x, y in (("1", .65, .6), ("2", .65, -.6), ("3", -.65, -.6), ("4", -.65, .
 for l, h, w in ((pcbnew.F_CrtYd, 1.25, .05), (pcbnew.F_Fab, 1.0, .1)):
     s = pcbnew.PCB_SHAPE(f); s.SetShape(pcbnew.SHAPE_T_RECT); s.SetLayer(l); s.SetWidth(MM(w)); s.SetStart(V(-h, -h)); s.SetEnd(V(h, h)); f.Add(s)
 (pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.KICAD_SEXP)).FootprintSave(L, f)
+f = pcbnew.FOOTPRINT(None); f.SetFPID(pcbnew.LIB_ID("led", "SPT_5x20_pigtail")); f.SetReference("F**"); f.SetValue("SPT_5x20_pigtail"); f.SetAttributes(pcbnew.FP_THROUGH_HOLE)
+for n, y in (("1", -15.5625), ("2", 15.5625)):
+    p = pcbnew.PAD(f); p.SetNumber(n); p.SetAttribute(pcbnew.PAD_ATTRIB_PTH); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(2, 2)); p.SetDrillSize(V(1, 1)); p.SetLayerSet(pcbnew.PAD.PTHMask()); p.SetPosition(V(0, y)); f.Add(p)
+(pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.KICAD_SEXP)).FootprintSave(L, f)
 open(os.path.join(H, "fp-lib-table"), "w").write('(fp_lib_table\n  (version 7)\n  (lib (name "led")(type "KiCad")(uri "${KIPRJMOD}/led.pretty")(options "")(descr ""))\n)\n')
