@@ -286,3 +286,10 @@ Model: `cad/concepts/contactor/lib.py` (`bs_block`, `bs_cap`, `lug90`, `stud_sta
 
 ## 12. v16.1 traps (2026-11-25)
 T12–T18 (strap-foot nut didn't fit, leads over nuts, harness across the service-disconnect prism, missing node-A nut, leads lost in the v16 merge, control parts on air holes, fuse-holder envelope) are written up in [signal-wiring.md](signal-wiring.md) §4. New check: `cad/assembly_v16.py` (insertion sweeps + socket access + service removal).
+
+## G10 in the current joints (review pass 3, M6)
+- **Where:** the bay plate (G10 .125) is inside the clamp at the GV14 studs (2 × M8, 10 N·m max) and the two SB175 ¼-20 studs. Node B, the 2151 and the strap foot use hex bolts in pockets (iteration 4): head on copper, **no G10 in the clamp**. Node A and the 5191 flange have none.
+- **Stress:** GV14: 10 N·m on M8 ≈ 6 kN, flange nut Ø17 on an Ø8.6 hole ≈ 170 mm² → ≈ 37 MPa on G10 (est.). G10's compressive strength is ≈ 350 MPa ⚠️ (data-sheet class value, not measured for SCS material), so strength isn't the issue; **relaxation** is: a glass-epoxy laminate loses clamp over months, faster when warm.
+- **Why keep it:** the plate has to hold the contactor (0.44 kg) and the bars; the GV14's stud length (15.7, scaled) leaves ≈ 1.4 mm past the nut, so a spring washer doesn't fit.
+- **Do (no parts):** torque to the datasheet, **re-torque after the first 24 h and after the first hot run**, and re-check at each service. ⚠️ First-run check: mV drop across A1–A2 studs at 100 A before and after 10 thermal cycles; a rise of more than ~20 % means the clamp has relaxed (est. criterion).
+- **If it relaxes:** open the plate at the nuts (Ø18) and let the nuts bear on the copper; then the plate needs its own clamp points for the contactor (a bay screw through its ears). Rejected for now: adds parts.
