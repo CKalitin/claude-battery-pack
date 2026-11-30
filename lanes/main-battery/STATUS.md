@@ -3,7 +3,7 @@
 Current task: deck-2 module + straight power lugs (no bend at the lug) + flex jog + SB175 run; interlock reviewer on pcb board e08fe8f2.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
 Next step: run results → fix; lug directions for tight bends; LOAD+ holder; LED spacers; interlock re-check when pcb sends the board.
-Last result: flex2 run: flex path, new SB175 D-hole built; 2 overlaps left (P4 and AC-sense wires vs ties); bends 16 of 26 still under 3 × OD (tight at the lugs, slack alone does not help).
+Last result: interlock re-check (pass 6): OK for quote after F1–F3 (X2–LOAD+ 0.50 mm, thermal spokes missing, REG1–+BATT 0.316), sent to pcb.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
