@@ -64,7 +64,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | Edge | Connector | Pins (pcb schematic, 2026-11-29) |
 |---|---|---|
 | −x | J1 sense-flex FPC (Hirose FH12, the flex's own tail) | — |
-| −x | J2 shunt, 2×4 (39-30-0080) | **Chris, 2026-11-30:** 1 VDD (+5V), 2 PIN8 (PC4, function unknown), 3 MISO, 4 SCK, 5 VSS (GND), 6 NSS, 7 MOSI, 8 PIN7 (OC). Cable plug, mating face, latch up: top 5 6 7 8 = VSS NSS MOSI PIN7; bottom 1 2 3 4 = VDD PIN8 MISO SCK. Mating-face view is inferred ⚠️ (it matches his cavity labels, tesla-shunt.md; a wire-side view would mirror it). Numbering follows the KiCad 5569-08A2 pads (1–4 front row, 5–8 rear/latch row). ⚠️ Board J202 still has the old map (pcb asked to change) |
+| −x | J2 shunt, 2×4 (39-30-0080) | **Chris, 2026-11-30:** 1 VDD (+5V), 2 PIN8 (PC4, function unknown), 3 MISO, 4 SCK, 5 VSS (GND), 6 NSS, 7 MOSI, 8 PIN7 (OC). Cable plug, mating face, latch up: top 5 6 7 8 = VSS NSS MOSI PIN7; bottom 1 2 3 4 = VDD PIN8 MISO SCK. Mating-face view confirmed by Chris 2026-11-30 ✓. Numbering ✓ Molex 55690002-SD A2 sheet 1 and KiCad 5569-08A2 pads. pcb schematic matches (B19, netlist checked 2026-11-30); ⚠️ routed board still has the old nets. Diagrams: [j2_pinout.png](img/j2/j2_pinout.png) (cad/analysis/j2_pinout.py) |
 | −y (x −78.3…−67.7) | J3 power, 2×2 | 1 B+, 2 LOAD+, 3 GND (node A), 4 CHASSIS |
 | +x | J4 GV14 coil, 2×1 | 1 X1 (B+), 2 X2 |
 | +x | J5 LED board, 2×2 | 1 5V switched, 2 DATA, 3 GND, 4 GND |

@@ -1,7 +1,7 @@
 # main-battery status
 
-Current task: Chris's J2 shunt pinout recorded (2026-11-30); waiting on his facet pick.
-Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); email rule: is the wording I saved right? pcb: change J202 nets to the new pinout. Zep (NextPCB): sponsorship + harness reply.
+Current task: J2 pinout diagrams sent to Chris; waiting on his facet pick.
+Blockers: Chris: pick facet method B (8 mm taller) or D (same height, notched end plates; recommended); check the J2 pinout diagrams. pcb: route the new J202 nets. Zep (NextPCB): sponsorship + harness reply.
 Next step: check pcb's J202 change; then apply the facet pick as the v17 default and re-run all checks, one job at a time.
 Last result: J6 THT slot matched to pcb's mech report (x −72.2…−59.8); H5 fused, J6 keyed 2×3; 0 interferences, clearance + assembly PASS; SCS $1,832.
 
