@@ -97,3 +97,4 @@
 - **2026-11-30 (Chris):** every lesson on working faster goes to ops for future mech agents (`docs/mech-process.md`); request ledger `docs/requests.md`.
 - **2026-11-30 (Chris):** "Iterate on the flex PCB and my experience plugging in connectors. All runs should be minimal stress on corners and easy to plug in. My instinct is that routing the flex PCB through the G10 board will be difficult."
 - **2026-11-30 (Chris):** "Do another pass for flex PCB harness like issues, with the goal of having a more elegant design and simplifying assembly."
+- **2026-11-30 (Chris, on the LED board near chassis metal):** "We can solve this with a fuse on the GND, right? And follow good design principles on copper keep out around holes?" → a fuse in the LED board's GND replaces the tape and the nylon hardware; standard copper keep-outs round every hole and edge. The 7 mm pack-copper-to-chassis rule is relaxed for the LED board only, on that basis.
