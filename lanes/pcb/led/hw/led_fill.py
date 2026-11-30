@@ -4,6 +4,11 @@ import math, os, pcbnew, shapely
 from shapely.geometry import Polygon, LineString, Point
 from shapely.ops import unary_union
 f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "led.kicad_pcb"); b = pcbnew.LoadBoard(f); F, B = pcbnew.F_Cu, pcbnew.B_Cu; mm = lambda v: v / 1e6
+for t in list(b.GetTracks()):                                        # idempotent: drop bridges from an earlier run (only bridges use 5 V vias or B.Cu)
+    if t.GetNetname() == "+5V" and (t.GetClass() == "PCB_VIA" or t.GetLayer() == B): b.Delete(t)
+import shapely.ops
+edge = [LineString([(mm(d.GetStart().x), mm(d.GetStart().y)), (mm(d.GetEnd().x), mm(d.GetEnd().y))]) for d in b.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]
+brd = max(shapely.ops.polygonize(shapely.ops.unary_union(edge)), key=lambda q: q.area).buffer(-.55)
 def fill():
     b.BuildConnectivity(); pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 def polys(z):
@@ -43,21 +48,23 @@ def scan(horizontal):
                     q = sorted(p[0 if horizontal else 1] for p in s.coords); iv.append((q[0], q[-1], i))
         iv.sort()
         for a, d in zip(iv, iv[1:]):
-            if a[2] != d[2] and 0 < d[0] - a[1] < 14:
+            if a[2] != d[2] and 0 < d[0] - a[1] < 30:
                 p, q = ((a[1], c), (d[0], c)) if horizontal else ((c, a[1]), (c, d[0])); cand.append((d[0] - a[1], p, q, a[2], d[2]))
 scan(False); scan(True); cand.sort(key=lambda t: t[0]); added = 0
-for want, big in ((1, False), (4, True)):                           # first join every island, then up to 4 bridges between big neighbours
+for want, big, W in ((1, False, 1.2), (1, False, .6), (4, True, 1.2)):                           # first join every island, then up to 4 bridges between big neighbours
     for L, p, q, i, j in cand:
         key = (min(i, j), max(i, j))
         if not big and root(i) == root(j): continue
         if big and (cnt.get(key, 0) >= want or min(isl[i].area, isl[j].area) < 60): continue
         if any(math.dist(v, w) < 9 for v in (p, q) for w in via_pts) and big: continue
         geo = LineString([p, q]).buffer(W / 2)
-        if len(tree.query(geo, predicate="intersects")) or any(math.dist(v, w) < 1.0 for v in (p, q) for w in via_pts): continue
+        if not brd.contains(geo) or len(tree.query(geo, predicate="intersects")) or any(math.dist(v, w) < 1.0 for v in (p, q) for w in via_pts): continue
         for v in (p, q):
             x = pcbnew.PCB_VIA(b); x.SetPosition(pcbnew.VECTOR2I(int(v[0] * 1e6), int(v[1] * 1e6))); x.SetWidth(int(VD * 1e6)); x.SetDrill(300000); x.SetNet(V5); b.Add(x)
         t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(int(p[0] * 1e6), int(p[1] * 1e6))); t.SetEnd(pcbnew.VECTOR2I(int(q[0] * 1e6), int(q[1] * 1e6))); t.SetWidth(int(W * 1e6)); t.SetLayer(B); t.SetNet(V5); b.Add(t)
         par[root(i)] = root(j); via_pts += [p, q]; cnt[key] = cnt.get(key, 0) + 1; added += 1
+far = [i for i in range(len(isl)) if root(i) != root(max(range(len(isl)), key=lambda k: isl[k].area))]
+print("left at", [(round(isl[i].centroid.x - 130, 1), round(350.9 - isl[i].centroid.y, 1), round(isl[i].area, 1)) for i in far])
 print("islands", len(isl), "bridges", added, "separate groups left", len({root(i) for i in range(len(isl))}), "areas of the unjoined", sorted(round(isl[i].area, 1) for i in range(len(isl)) if root(i) != root(max(range(len(isl)), key=lambda k: isl[k].area)))[:8])
 fill()
 for z in b.Zones(): print(z.GetNetname(), z.GetLayerName(), "islands", z.GetFilledPolysList(z.GetLayer()).OutlineCount(), "area mm2", round(z.GetFilledArea() / 1e12))

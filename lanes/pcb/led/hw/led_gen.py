@@ -30,7 +30,9 @@ HY, HZ = -57.4 - 2 * PT, 289.9                                 # y -72.96: clear
 CHAIN = []
 for p in range(ROWS // 2):
     a = 33 - 2 * p; seq = sorted([n for n in LIT if n[0] in (a, a - 1)], key=lambda n: (n[1], -n[0])); CHAIN += seq if p % 2 == 0 else seq[::-1]
-assert len(CHAIN) == 309
+_i = CHAIN.index((20, 20)); assert CHAIN[_i - 1:_i + 3] == [(21, 19), (20, 20), (18, 20), (19, 19)], CHAIN[_i - 2:_i + 4]
+CHAIN[_i - 1:_i + 3] = [(20, 20), (21, 19), (19, 19), (18, 20)]      # the direct hop would have to pass behind the shell-screw notch
+assert len(CHAIN) == 309 and len(set(CHAIN)) == 309
 b = pcbnew.NewBoard(OUT); ds = b.GetDesignSettings(); b.SetCopperLayerCount(2); ds.SetBoardThickness(MM(1.6)); ds.m_TrackMinWidth = MM(.2); ds.m_MinClearance = MM(.2); ds.m_CopperEdgeClearance = MM(.4); ds.m_ViasMinSize = MM(.6); ds.m_MinThroughDrill = MM(.3); ds.m_HoleToHoleMin = MM(.25); ds.m_HoleClearance = MM(.25)
 F, B = pcbnew.F_Cu, pcbnew.B_Cu; nets = {}
 def net(n):
@@ -179,7 +181,7 @@ occB = occ; occ = occF
 def route2(code, s, t, m=150):
     S, T = ix(*s) + (0,), ix(*t) + (0,); OC = (occF, occB); lo = (min(S[0], T[0]) - m, min(S[1], T[1]) - m); hi = (max(S[0], T[0]) + m, max(S[1], T[1]) + m)
     ok = lambda c: 0 <= c[0] < NX and 0 <= c[1] < NZ and lo[0] <= c[0] <= hi[0] and lo[1] <= c[1] <= hi[1] and OC[c[2]][c[0], c[1]] in (0, code)
-    vok = lambda c: all(0 <= c[0] + a < NX and 0 <= c[1] + e < NZ and o[c[0] + a, c[1] + e] in (0, code) for o in OC for a in (-1, 0, 1) for e in (-1, 0, 1))
+    vok = lambda c: all(0 <= c[0] + a < NX and 0 <= c[1] + e < NZ and o[c[0] + a, c[1] + e] == 0 for o in OC for a in (-2, -1, 0, 1, 2) for e in (-2, -1, 0, 1, 2))
     h = lambda c: math.hypot(c[0] - T[0], c[1] - T[1]); q = [(h(S), 0.0, S)]; best = {S: 0.0}; par = {}
     while q:
         _, g, c = heapq.heappop(q)
