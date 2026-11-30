@@ -1,7 +1,7 @@
 """Hand placement on the 160 x 65 outline (B26). Board mm, origin top-left, y DOWN (KiCad - 100). (x, y, rot); footprint anchor.
 Style from Chris's HVC: one grid, identical channels in columns, IC in the middle of its parts, connectors in lines, >= 4 mm edge band.
 2-pin passives may be turned 180 deg by flip() (pcb_floor.py) to shorten the ratsnest; orientation class never changes."""
-W, H = 215.0, 65.0
+W, H = 213.4, 65.0
 HOLES = {"H201": (5, 61.5), "H202": (210, 38), "H203": (5, 5), "H204": (210, 5)}
 # connectors: (side, along, rot), courtyard flush with the edge
 EDGE = {"J201": ("left", 20.5, 270), "J208": ("left", 37.5, 90), "J210": ("bottom", 14, 180), "J202": ("bottom", 29.45, 180), "J205": ("bottom", 123, 180),
@@ -115,7 +115,7 @@ PREV = []
 CAPS = [("C603", "U601", "5", .3), ("C702", "U701", "14", .3), ("C701", "U701", "1", .3), ("C1001", "U1001", "5", .4), ("C1002", "U1002", "5", .4), ("C801", "U801", "5", .4), ("C802", "U802", "5", .4), ("C1205", "U1202", "5", .4), ("C415", "U402", "5", .4)]
 ZONES = []
 
-# ---- rev B (215 x 65) moves ----
+# ---- rev B (213.4 x 65) moves ----
 def mv(refs, dx, dy=0):
     for r in refs.split():
         x, y, a = P[r]; P[r] = (x + dx, y + dy, a)
@@ -152,7 +152,7 @@ PRE += [("Net-(D1002-K)", 0.25, "F", [(51.5, 27.7), (51.5, 29.35)]), ("Net-(U401
 PREV = [("+5V", 139.7, 57.0), ("+5V", 139.7, 58.1), ("+5V", 92.3, 51.4), ("+5V", 93.2, 51.4), ("+5V", 55.1, 54.2), ("+5V", 42.2, 54.2), ("/LOAD_P", 196.8, 34.9),
         ("+3V3", 161.55, 46.3), ("+3V3", 122.7, 16.9), ("GND", 97.6, 46.2), ("GND", 97.6, 49.9)]
 ZONES = [("+5V", "F", [(135.2, 56.2), (147.1, 56.2), (147.1, 61.1), (140.2, 61.1), (140.2, 59.0), (135.2, 59.0)]), ("+3V3", "F", [(159.8, 46.8), (165.4, 46.8), (165.4, 49.3), (163.3, 49.3), (163.3, 52.2), (159.8, 52.2)])]
-BATT_AREA = [(13.2, 6.4), (26, 6.4), (26, 9.6), (130, 9.6), (130, 1), (214, 1), (214, 64), (130, 64), (130, 11.7), (39.9, 11.7), (39.9, 16.6), (35.7, 16.6), (35.7, 11.7), (13.2, 11.7)]
+BATT_AREA = [(13.2, 6.4), (26, 6.4), (26, 9.6), (130, 9.6), (130, 1), (212.4, 1), (212.4, 64), (130, 64), (130, 11.7), (39.9, 11.7), (39.9, 16.6), (35.7, 16.6), (35.7, 11.7), (13.2, 11.7)]
 GND_AREA = [(0, 0), (129.5, 0), (129.5, 9.1), (26.5, 9.1), (26.5, 5.9), (12.7, 5.9), (12.7, 12.1), (35.2, 12.1), (35.2, 17.1), (40.4, 17.1), (40.4, 12.1), (129.5, 12.1), (129.5, 65), (0, 65)]
 # signal buses, B.Cu, 0.5 mm pitch, order follows the U501 pins (B27); the router only joins the ends
 for k, n in enumerate(["/FLEX_NTC4", "/FLEX_NTC5", "/BQ_CS", "/BQ_MOSI", "/BQ_RST_SHUT", "/BQ_SCLK", "/BQ_ALERT", "/BQ_MISO", "/BUTTON"]):

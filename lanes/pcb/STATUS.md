@@ -2,8 +2,8 @@
 
 Current task: BMS rev B: hand copper, In2 split, buses and silk rule done; routing of the remaining nets waits on the autoroute OK
 Blockers: Chris: OK to restart the BMS rev B autoroute? (the system stopped it for low memory and said not to restart unasked; ops has it on your morning list). PCBWay Agree can wait for rev B
-Next step: route the remaining nets (Freerouting restart waits for Chris: a low-memory stop is not mine to override), then silk, gates, review, fab, re-quote; rev A on hold
-Last result: rev B baseline autoroute did finish before the stop (6 unrouted, 26 clearance violations, no hand copper yet); rev A = tag bms-revA
+Next step: router-free work (TH1301 cool edge, silk leftovers, review prep); routing waits for Chris
+Last result: rev B outline cut to 213.4 x 65 (+x edge 108.4, corner radius 1.5) for main-battery; prep copy DRC 0 errors, 0 via-in-pad, 286 unconnected; 202/203 silk labels
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

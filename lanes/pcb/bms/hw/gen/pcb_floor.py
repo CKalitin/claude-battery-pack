@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pcbnew, pcb_build as B, placement as PL, floor as FL
 MM, mm = pcbnew.FromMM, pcbnew.ToMM
 out = os.path.abspath(sys.argv[1])
-PL.BOARD.update(w=FL.W, h=FL.H, corner_r=3.0)
+PL.BOARD.update(w=FL.W, h=FL.H, corner_r=1.5)
 PL.HOLES = {r: (x, FL.H - y) for r, (x, y) in FL.HOLES.items()}
 comps, pinnet = B.export_netlist()
 if os.path.exists(out): os.remove(out)
