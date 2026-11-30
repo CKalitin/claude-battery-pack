@@ -16,7 +16,7 @@ Reproduce the board: `gen/pcb_floor.py` (placement from `floor.py`) → `route.p
 | Copper | 1 oz outer. 0.5 oz inner is acceptable: In2 carries ≤ 6.5 A for 75 ms across a 160 mm-wide plane. PCBWay's form defaults to 1 oz inner (2026-11-30): keep it |
 | Material | FR-4 TG150+ (board air up to 60 °C; AC05 precharge pulses) |
 | Min track / space | 0.15 / 0.15 mm. One TI land-pattern gap is 0.12 mm, inside U301 (the +5V sense escape); PCBWay's capability is 0.1 mm |
-| Min drill | 0.3 mm vias (0.4 mm on power classes). 0.2 mm: 12 vias in the ESP32 module's EPAD (from its footprint) and 0.5/0.2 mm dog-bone vias in a few crowded spots (PCBWay min drill 0.2, annular ring 0.15). |
+| Min drill | 0.3 mm vias (0.4 mm on power classes). 0.2 mm: 12 vias in the ESP32 module's EPAD (from its footprint) and one 0.5/0.2 mm via (PCBWay min drill 0.2, annular ring 0.15). |
 | Vias in pads | **None** (`gen/viapad.py` = 0, 2026-11-30; a via hole within 0.1 mm of an SMD pad's mask opening counts, i.e. 0.15 mm from pad copper with the 0.05 mm mask expansion). POFV is **not** needed for signal vias. The ESP32 module's own 12 EPAD thermal vias (0.2 mm, from its footprint) stay: standard tented/open thermal vias under the module |
 | Finish | **ENIG** (0.5 mm TQFP-48, 0.5 mm FPC, WSON). Also in the Gerber job file; select it on the order form too |
 | Solder mask / silk | **Black / white** (Chris, 2026-11-30). Vias tented both sides. Keep the mask web between the 0.5 mm pitch pads: every pad gap is ≥ 0.22 mm (`gen/maskweb.py`, B24). **Plain black, not matte.** Order note: "Keep solder mask webs between 0.5 mm pitch pads (pad gap 0.22 mm, web 0.12 mm); please confirm." PCBWay's pages say 0.22 mm, 9 mil (0.229) and 8 mil in different places |
@@ -45,8 +45,8 @@ Reproduce the board: `gen/pcb_floor.py` (placement from `floor.py`) → `route.p
 
 ## Current-carrying copper (checked in the phase 4 layout review)
 - **GV14 coil:** J203 +BATT → In2 plane → J204 → GV14_X2 → Q801 → GV14_MID → Q802 → GND. COIL class 2.0 mm where it fits, with 4 GND vias at Q802's source. Q801's source faces Q802's drain, so GV14_MID is a short link on F.Cu.
-- **+5V LED rail:** a 0.8 mm trunk (each layer change a pair of 0.4 mm-drill vias) from the buck output caps to the eFuse U1201, ≈ 37 mΩ: 74 mV and ≈ 10 K rise at 2 A. Branches to logic loads (< 0.1 A) are 0.15–0.6 mm.
-- **VBUS:** J601 → U302: see `route-work/review/nets.csv` (re-review r4: ≈ 85 mΩ, 31–43 mV at 0.37–0.5 A). The LDO keeps ≥ 0.6 V of headroom from a 4.4 V VBUS.
+- **+5V LED rail:** L301 to C305/C306 is a 2 mm locked track inside one solid F.Cu pour (review M1); then two 0.8/0.4 mm vias, a 1.0 mm B.Cu trunk and two more vias to C1202. About 45 mΩ, 90 mV at 2 A (review FEM of the same trunk, 60 °C). Branches to logic loads 0.25–0.8 mm.
+- **VBUS:** J601 → U302, 0.4 mm (0.27–0.3 mm at the pins): ≈ 97 mΩ, 48 mV at 0.5 A before the last re-route (review FEM). The LDO keeps ≥ 0.6 V of headroom from a 4.4 V VBUS.
 - **Buck (U301) PGND:** joined by solid copper to C301 and C302/C303, with GND vias at the bar end, at C301–C303 and at C305/C306 (TI SNAS875E §8.4.1.1).
 
 ## Before ordering (open items)

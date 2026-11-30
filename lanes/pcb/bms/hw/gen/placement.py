@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import math
 
-BOARD = dict(w=140.0, h=65.0, corner_r=1.0)
+BOARD = dict(w=160.0, h=65.0, corner_r=3.0)      # B26; placement itself is floor.py now
 ORIGIN = (100.0, 100.0)          # KiCad position of the board's top-left corner
 PACK_OFFSET = (-105.0, -20.0)
 
@@ -47,7 +47,7 @@ NETCLASS_PATTERNS = [
 ]
 HV_CLASSES = ("COIL", "RLY_X", "RLY_HV", "CHASSIS")
 
-HOLES = {"H201": (5.0, 5.0), "H202": (135.0, 5.0), "H203": (5.0, 60.0), "H204": (135.0, 60.0)}
+HOLES = {"H201": (5.0, 5.0), "H202": (155.0, 5.0), "H203": (5.0, 60.0), "H204": (155.0, 60.0)}
 
 # --- hand anchors ----------------------------------------------------------------------------
 ANCHORS = {

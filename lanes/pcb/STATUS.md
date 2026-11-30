@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: fixing the clean-layout review (DO NOT ORDER: 3 majors, 9 minors, all local) and re-running the routing pipeline
+Current task: clean BMS layout, review fixes in, recheck by pcb-review-clean-layout
 Blockers: none
 Next step: fix review findings, then upload to PCBWay for the firm price (stop before payment)
-Last result: review of 0c6ae98: 0 blockers, 3 majors (+5V pour split, C502 far from ESP32, 2 caps via-only), 9 minors
+Last result: all review-4 findings fixed: DRC 0/0/0, 0 in-pad vias, 368 vias, 4.06 m track; fab regenerated
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

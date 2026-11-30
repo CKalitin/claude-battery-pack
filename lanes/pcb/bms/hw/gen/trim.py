@@ -7,6 +7,7 @@ J = os.path.join(R.WORK, "trim.json"); MM = pcbnew.FromMM
 b = pcbnew.LoadBoard(R.PCB)
 subprocess.run(["kicad-cli", "pcb", "drc", "--severity-all", "--format", "json", "-o", J, R.PCB], capture_output=True); d = json.load(open(J))
 T = {t.m_Uuid.AsString(): t for t in b.GetTracks()}
+T.update({p.m_Uuid.AsString(): p for f in b.GetFootprints() for p in f.Pads()})
 for v in d["violations"]:
     if v["type"] == "track_dangling":
         t = T.get(v["items"][0]["uuid"])
@@ -32,11 +33,11 @@ for v in d["violations"]:
     elif v["type"] == "connection_width" and len(v["items"]) == 2:
         t, o = (T.get(i["uuid"]) for i in v["items"])
         if not t or not o: continue
-        E = lambda x: [x.GetPosition()] if x.GetClass() == "PCB_VIA" else [x.GetStart(), x.GetEnd()]
+        E = lambda x: [x.GetPosition()] if x.GetClass() in ("PCB_VIA", "PAD") else [x.GetStart(), x.GetEnd()]
         p, q = min(((p, q) for p in E(t) for q in E(o)), key=lambda z: (z[0].x - z[1].x) ** 2 + (z[0].y - z[1].y) ** 2)
-        if (p - q).EuclideanNorm() > MM(1): continue
-        n = pcbnew.PCB_TRACK(b); n.SetStart(p); n.SetEnd(q); w = [x.GetWidth() for x in (t, o) if x.GetClass() != "PCB_VIA"]; n.SetWidth(max(MM(.2), min(w))); n.SetLayer(t.GetLayer() if t.GetClass() != "PCB_VIA" else o.GetLayer()); n.SetNet(t.GetNet()); b.Add(n)
+        if (p - q).EuclideanNorm() > MM(1) or t.GetClass() == o.GetClass() == "PCB_VIA": continue
+        n = pcbnew.PCB_TRACK(b); n.SetStart(p); n.SetEnd(q); w = [x.GetWidth() for x in (t, o) if x.GetClass() not in ("PCB_VIA", "PAD")]; n.SetWidth(max(MM(.2), min(w or [MM(.2)]))); n.SetLayer(t.GetLayer() if t.GetClass() not in ("PCB_VIA", "PAD") else o.GetLayer()); n.SetNet(t.GetNet()); b.Add(n)
         for x in (t, o):
-            if x.GetClass() != "PCB_VIA" and x.GetWidth() < MM(.2): x.SetWidth(MM(.2))
+            if x.GetClass() not in ("PCB_VIA", "PAD") and x.GetWidth() < MM(.2): x.SetWidth(MM(.2))
         print("bridged", v["items"][0]["description"][:50])
 R.fill(b); pcbnew.SaveBoard(R.PCB, b)

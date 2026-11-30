@@ -103,8 +103,8 @@ def main():
 
     run("kicad-cli", "sch", "export", "pdf", "-o", os.path.join(OUT, "bms-schematic.pdf"), SCH)
     # assembly drawing: every designator (F.Fab), pad outlines, polarity marks, DNP crossed out
-    run("kicad-cli", "pcb", "export", "pdf", "--mode-single", "--layers", "F.Fab,F.Silkscreen,Edge.Cuts",
-        "--sp", "--cdnp", "--scale", "0", "--ibt", "-o", os.path.join(OUT, "bms-assembly.pdf"), PCB)
+    run("kicad-cli", "pcb", "export", "pdf", "--mode-single", "--layers", "F.Fab,Edge.Cuts",
+        "--sp", "--cdnp", "--ev", "--scale", "0", "--ibt", "-o", os.path.join(OUT, "bms-assembly.pdf"), PCB)
     try:
         run("kicad-cli", "pcb", "export", "step", "--subst-models", "--force", "-o",
             os.path.join(OUT, "bms-board.step"), PCB)
