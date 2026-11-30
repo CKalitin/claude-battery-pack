@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B routed; widen/polish/silk and gates running on the copy
-Blockers: none
-Next step: gates, copy into bms.kicad_pcb, independent layout + interlock review, then fab files and re-quote
-Last result: rev B route 4: DRC 0 errors, 0 unconnected, 0 vias in pads (lanes/pcb/bms/hw/wip/bms-revB-route4.kicad_pcb)
+Current task: rev B board routed and checked by our own gates; waiting for the independent layout + interlock review
+Blockers: main-battery: independent layout and interlock review of hw/bms.kicad_pcb (md5 24a82849)
+Next step: apply review findings, then fab files, firm quotes; meanwhile 3D renders, plane-split/return-path audit
+Last result: hw/bms.kicad_pcb is rev B: DRC 0 errors, 0 unconnected, 0 parity, 0 vias in pads, decap and mask gates clean, 171/171 silk labels, 469 vias (289 GND); fab/ is still rev A
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

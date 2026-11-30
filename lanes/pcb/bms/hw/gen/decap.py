@@ -4,7 +4,7 @@ schematic, the nearest capacitor on the same net whose other pad is GND. Straigh
 tracks is longer, so this catches gross errors only. Exit 1 if any pin is beyond the limit (accepted ones: ACCEPT)."""
 import sys
 import pcbnew
-ACCEPT = {("U301", "6"): "buck VOUT sense", ("U301", "9"): "buck EN input, not a supply",
+ACCEPT = {("U701", "8"): "OE input, tied to 3V3", ("U301", "6"): "buck VOUT sense", ("U301", "9"): "buck EN input, not a supply",
           ("U303", "2"): "LDO output, 22u at 3.2 mm in the tab pour",
           ("U401", "46"): "BAT, 3.4 mm: review 3 judged fine", ("U401", "47"): "BAT, 3.1 mm: review 3 judged fine",
           ("U501", "2"): "module has its own decoupling; C501 4.0 mm"}
