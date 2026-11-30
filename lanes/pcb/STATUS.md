@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: clean BMS layout finished, going to independent review
-Blockers: none (PCBWay: ops says Chris signed in; check when the new fab files are ready)
-Next step: placement plan, route, checks, independent review, PCBWay quote
-Last result: clean layout done: 160 x 65, 0 DRC errors, 0 warnings target, 0 open, 0 in-pad vias, 0603 minimum; fab files regenerated; independent review next
+Current task: clean BMS layout (0c6ae98) in full independent review (pcb-review-clean-layout)
+Blockers: none
+Next step: fix review findings, then upload to PCBWay for the firm price (stop before payment)
+Last result: 0c6ae98: 160 x 65, 0603 minimum, DRC 0 errors 0 warnings 0 open, 0 in-pad vias, 181 refs on silk
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
