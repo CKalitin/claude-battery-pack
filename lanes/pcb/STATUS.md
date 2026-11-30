@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: LED board: wired schematic done; routing job stopped by the system for low memory, search now bounded (not re-run)
-Blockers: ops: go-ahead to restart the LED route (killed for low memory; main-battery CAD export is running); PCBWay: BMS file review 1-2 days
-Next step: check LED routing result, sync check PCB vs schematic, then silk and review. Fallback: flex NTC assembly price
+Current task: LED board: routing running under a 1.5 GB cap (ops go-ahead); silk text next
+Blockers: PCBWay: BMS file review 1-2 days
+Next step: check routing result, led_sync.py, silk, review. Fallback: LED bring-up notes
 Last result: LED header position locked with main-battery (y -72.96); flex priced NextPCB 212, PCBWay 282 USD
 
 ## Notes
