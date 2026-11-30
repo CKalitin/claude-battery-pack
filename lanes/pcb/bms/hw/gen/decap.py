@@ -6,6 +6,7 @@ import sys
 import pcbnew
 ACCEPT = {("U601", "5"): "USBLC6 VBUS, bench-only USB (review 3 m3)", ("U301", "6"): "buck VOUT sense", ("U301", "9"): "buck EN input, not a supply",
           ("U302", "2"): "joined to U302.7 under the part; C312 serves both (B22)",
+          ("U401", "46"): "BAT, 3.4 mm: review 3 judged fine", ("U401", "47"): "BAT, 3.1 mm: review 3 judged fine",
           ("U501", "2"): "module has its own decoupling; C501 4.0 mm"}
 RAILS = ("+3V3", "+5V", "VBUS", "+BATT", "LED_5V_SW", "V_LDO", "REG18", "BQ_REG1",
          "Net-(U302-MODE)", "Net-(U401-REG18)", "Net-(U401-BAT)", "Net-(U401-REGIN)", "REGIN")
