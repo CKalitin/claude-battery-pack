@@ -40,7 +40,7 @@ CONNS = [
     ("TESLA SHUNT 1016792-00-C (Chris's 8-pin harness)", "0039300080", "Connector_Generic:Conn_02x04_Top_Bottom",
      MJ.format("08A2_2x04"),
      ["+5V", None, "SH_MISO_5V", "SH_SCK_5V", "GND", "SH_NSS_5V", "SH_MOSI_5V", "SH_OC_5V"],
-     "Pin map: Chris 2026-11-30, read as the plug's mating face, latch up (!) view to confirm:\n"
+     "Pin map: Chris 2026-11-30, plug's mating face, latch up (confirmed):\n"
      "latch row 5-8 = VSS NSS MOSI OC; row 1-4 = VDD, PIN8, MISO, SCK.\n"
      "Pin 2 = STM8 PC4, function unknown: left open. 5 V 30-50 mA (!)."),
     ("POWER TAPS + CHASSIS (B+, LOAD+, node A, IMD ring lug)", "0039300040", "Connector_Generic:Conn_02x02_Top_Bottom",
