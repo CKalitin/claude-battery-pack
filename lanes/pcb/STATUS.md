@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: flex layout accepted by main-battery against the cell tops; coupon and gates added
+Current task: front LED board started (intent, LED part audit); flex priced at NextPCB 212 USD list and PCBWay 282 USD (5 bare, shipped)
 Blockers: PCBWay: BMS file review 1-2 days
-Next step: PCBWay BMS total when reviewed (no checkout); JLCPCB flex price needs an account there (not created); Fallback: LED-board or telemetry firmware notes when asked
+Next step: LED board header position with main-battery, then generator (outline, 309 pixels, chain, power pours). Fallback: LED firmware power-cap note
 Last result: flex layout 446.5 x 87 mm DRC 0/0/0; Chris decisions B31 recorded (via ops)
 
 ## Notes
