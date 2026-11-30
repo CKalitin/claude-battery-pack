@@ -8,13 +8,13 @@ U1 and U2 are audited by the pcb session; the rest by `pcb-bms-part-audits`. The
 | BQ pre-regulator NPN | FCX491ATA (1) | SOT-89 | `Package_TO_SOT_SMD:SOT-89-3` | 40 V, h_FE ≥ 300 | ⚠️ pin numbering | same |
 | MCU | ESP32-S3-WROOM-1U-N8 (1) | module | `RF_Module:ESP32-S3-WROOM-1U` | in stock, U.FL | ✓ pin plan (GPIO39 resolved) | [esp32-s3.md](esp32-s3.md), [esp32-pinmap.md](esp32-pinmap.md) |
 | 5 V buck (3 A) | LMR604305SBRAKRQ1 (1) | WQFN-HR-9 | **custom** (TI RAK0009A) | ≤ 1 µA shutdown max, 3 A, in stock | ⚠️ footprint | [buck-5v.md](buck-5v.md) |
-| Buck L / Cin / Cout | SRP5030TA-3R3M (1) / C3216X7R1H475K160AE (2) / GRM31CZ71C226ME15L (6: buck 2, LDO 2, LED 2) / CC0402KRX7R9BB104 | 5030 / 1206 / 1206 / 0402 | `L_Bourns_SRP5030T`, `C_1206…`, `C_0402…` | bias-checked | ⚠️ L land | same |
+| Buck L / Cin / Cout | SRP5030TA-3R3M (1) / C3216X7R1H475K160AE (2) / GRM31CZ71C226ME15L (6: buck 2, LDO 2, LED 2) / CC0603KRX7R9BB104 | 5030 / 1206 / 1206 / 0603 | `L_Bourns_SRP5030T`, `C_1206…`, `C_0603…` | bias-checked | ⚠️ L land | same |
 | 3.3 V LDO | TLV1117LV33DCYR (1) | SOT-223 | `SOT-223-3_TabPin2` (tab = OUT) | 113 °C at 500 mA | ✓ | [reg-3v3.md](reg-3v3.md) |
 | USB-C | USB4105-GF-A (1) | SMT R/A | `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` | maker drawing, 3.31 mm | ⚠️ footprint check | [usb-c.md](usb-c.md) |
 | USB ESD / CC | USBLC6-2SC6 (ST) (1) + 2 × 5.1 k + 2 × 22 Ω; VBUS damper 1.8 Ω + 4.7 µF + 100 nF | SOT-23-6 | `SOT-23-6` | 3.5 pF; hot plug ≤ 5.85 V simulated | ⚠️ scope | same |
 | 3V3 source mux | TPS2116DRLR (1) | SOT-583 | `SOT-583-8` | no back-feed either way | ✓ | same |
 | Precharge FETs | SI2319DDS-T1-GE3 (2); alternate **PJA3441** | SOT-23 | `SOT-23` | 40 V, SOA margin | ⚠️ alternate has no SOA chart | [precharge-fets.md](precharge-fets.md) |
-| Precharge drivers | MMBT3904LT1G (2) + 100 k / **27 k** / 1 nF (GRM1555C1H102JA01D); T2 behind a diode pump: BAT54SLT1G, 1 k, 10 nF, 100 nF, 100 k, 33 k; 22 k mid-node bleed | SOT-23 | `SOT-23` | channel 2 releases ≤ 6.5 ms after toggling stops (sim) | ⚠️ bench | same |
+| Precharge drivers | MMBT3904LT1G (2) + 100 k / **27 k** / 1 nF (GRM1885C1H102JA01D); T2 behind a diode pump: BAT54SLT1G, 1 k, 10 nF, 100 nF, 100 k, 33 k; 22 k mid-node bleed | SOT-23 | `SOT-23` | channel 2 releases ≤ 6.5 ms after toggling stops (sim) | ⚠️ bench | same |
 | GV14 FETs | BSZ146N10LS5ATMA1 (2) | TSDSON-8 FL | **custom** | 100 V, 20.8 mΩ at 4.5 V | ⚠️ footprint | [gv14-driver.md](gv14-driver.md) |
 | Gate / data buffers | SN74LV1T34DBVR (**6**: GV14 2, charger relay 2, LED data 1, BQ MISO 1) | SOT-23-5 | `SOT-23-5` | 3.3 → 5 V; 1.8 → 3.3 V | ⚠️ DDSG/DCHG config | gv14, relay, led-link, bq76952 |
 | GV14 clamp | **none** (forbidden by Sensata) | — | — | internal TVS | ✓ | gv14-driver |
@@ -30,10 +30,10 @@ U1 and U2 are audited by the pcb session; the rest by `pcb-bms-part-audits`. The
 | J5, J6 | 43650-0300 (2) | THT R/A 1×3 | `..._43650-0300_1x03_…_Horizontal` | 7.17 mm mated | ✓ | same |
 | J4, J7, J8, J9 | 43650-0200 (4) | THT R/A 1×2 | `..._43650-0200_1x02_…_Horizontal` | | ✓ | same |
 | J1 flex | FH12-12S-0.5SH(55) (1) | SMT ZIF | `Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal` | footprint exists; bottom contact | ✓ | same |
-| Board NTC | NCU15XH103F6SRC (1) + **33 k** bias, 10 k series, 100 nF (same circuit for flex NTC 4, 5 and box) | 0402 | `R_0402_1005Metric` | 0.27–1.93 V; ≤ ±1.3 K at 0…60 °C | ✓ | [ntc.md](ntc.md) |
+| Board NTC | NCU18XH103F6SRB (1) + **33 k** bias, 10 k series, 100 nF (same circuit for flex NTC 4, 5 and box) | 0603 | `R_0603_1608Metric` | 0.27–1.93 V; ≤ ±1.3 K at 0…60 °C | ✓ | [ntc.md](ntc.md) |
 | Box-air NTC (harness) | NTCLE413E2103F102L (1) | lead bead | — | 10 k 3435 K | ⚠️ AWG30 crimp | same |
-| ESD J8, J5 | TPD1E10B09DPYR (2) | X1SON | `Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm` | ≤ 100 nA | ✓ | [esd.md](esd.md) |
-| AC-present sense | 2 × 100 k 0805 + 15 k + 100 nF | 0805 / 0402 | `R_0805…` | 14.2 V → 0.99 V | ⚠️ bench | [ad-dividers.md](ad-dividers.md) |
+| ESD J8, J5 | TSD12CDYFR, TSD05CDYFR | SOD-323 | `Diode_SMD:D_SOD-323` | ≤ 10 nA | ✓ | [esd.md](esd.md) |
+| AC-present sense | 2 × 100 k 0805 + 15 k + 100 nF | 0805 / 0603 | `R_0805…` | 14.2 V → 0.99 V | ⚠️ bench | [ad-dividers.md](ad-dividers.md) |
 | IMD divider | CRCW08052M20FKEA ×2, CRCW08051M80FKEA, CRCW0805200KFKEA, 100 nF; copper spark gap | 0805 | `R_0805_2012Metric` | 2.3 µA; calibrate at commissioning | ⚠️ | same |
 | Low-leakage diodes | BAS116LT1G (**5**: button, BQ BAT, BQ collector, GV14 upper gate, relay upper gate) + 100 k button pull-up | SOT-23 | `SOT-23` (pin 1 anode, pin 3 cathode) | nA leakage, 75 V | ⚠️ bench V_OL | esd, bq76952, gv14, relay |
 
@@ -51,7 +51,7 @@ U1 and U2 are audited by the pcb session; the rest by `pcb-bms-part-audits`. The
 | Self-test zeners (X2 and relay drain sit at B+) | ≈ 0.05 | 0.2 (at 14 V; ⚠️ 14.6 V) |
 | B+ MLCCs | ≈ 0.1 | 0.3 |
 | 2 × BSS138 self-test gates (I_GSS, gates at B+ through 47 k) | ≈ 0.01 | 0.2 |
-| TPD1E10B09 on the TS2 button path (leakage at 5 V) | ≈ 0.01 | 0.1 |
+| TSD12C on the TS2 button path (leakage) | ≈ 0.005 | 0.01 |
 | **Total** | **≈ 4.7** | **≈ 10.9** |
 **≤ 10 µA is met typically; the summed 25 °C maxima are ≈ 10.9 µA** (rows added from the phase 3 schematic review m3), and leakage rises with temperature. Bench-measure it. USB, the LED eFuse, the latching relay, the 3V3 mux, the MISO buffer, AC_SENSE and the precharge pump draw nothing from B+ in sleep.
 

@@ -3880,7 +3880,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 181.61 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -3913,7 +3913,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0733K2L"
+		(property "MPN" "RC0603FR-0733K2L"
 			(at 181.61 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -4160,7 +4160,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 166.37 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -4193,7 +4193,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 166.37 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -4204,7 +4204,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 166.37 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -4263,7 +4263,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 320.04 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -4296,7 +4296,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 320.04 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -4777,7 +4777,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 322.58 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -4810,7 +4810,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF3013X"
+		(property "MPN" "ERJ-3EKF3013V"
 			(at 322.58 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -5513,7 +5513,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 360.68 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -5546,7 +5546,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 360.68 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -5971,7 +5971,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 171.45 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6004,7 +6004,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 171.45 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6387,7 +6387,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 322.58 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -6420,7 +6420,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 322.58 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -6431,7 +6431,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 322.58 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -6565,7 +6565,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 314.96 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -6598,7 +6598,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 314.96 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -7155,7 +7155,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 229.87 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -7188,7 +7188,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 229.87 88.9 0)
 			(hide yes)
 			(show_name no)

@@ -328,6 +328,8 @@ def main():
             print("  cannot resolve", a["description"], b["description"])
             continue
         jobs.append((ia, a["pos"], ib, b["pos"]))
+    if os.environ.get('FINISH_POWER'):                 # only what nego.py can't route: every class but Default, and USB
+        jobs = [j for j in jobs if j[0].GetNetClassName() != 'Default' or 'USB' in j[0].GetNetname()]
     # high-voltage classes first, then wider classes: they need the most room
     jobs.sort(key=lambda j: (j[0].GetNetClassName() not in P.HV_CLASSES, -cls(j[0].GetNetClassName())[0]))
     ok_all = len(jobs) == len(d.get("unconnected_items", []))

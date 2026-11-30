@@ -51,11 +51,11 @@
 |---|---|---|---|---|
 | L1 | Bourns SRP5030TA-3R3M | 3.3 µH, DCR ≤ 38 mΩ, Irms 5 A, Isat 8 A (−20 %), 5.7 × 5.2 × 3 mm | `Inductor_SMD:L_Bourns_SRP5030T` ⚠️ verify TA land pattern | in stock |
 | C_IN ×2 | TDK C3216X7R1H475K160AE | 4.7 µF 50 V X7R 1206 | `Capacitor_SMD:C_1206_3216Metric` | in stock |
-| C_INHF | Yageo CC0402KRX7R9BB104 | 100 nF 50 V X7R 0402 | `Capacitor_SMD:C_0402_1005Metric` | in stock |
+| C_INHF | Yageo CC0603KRX7R9BB104 | 100 nF 50 V X7R 0603 | `Capacitor_SMD:C_0603_1608Metric` | in stock |
 | C_OUT ×2 | Murata GRM31CZ71C226ME15L | 22 µF 16 V X7R 1206 | `Capacitor_SMD:C_1206_3216Metric` | in stock |
-| C_BOOT | CC0402KRX7R9BB104 | 100 nF | 0402 | |
-| R_T | 1 % | 33.2 kΩ | 0402 | |
-| R_EN | 1 % | 100 kΩ | 0402 | |
+| C_BOOT | CC0603KRX7R9BB104 | 100 nF | 0603 | |
+| R_T | 1 % | 33.2 kΩ | 0603 | |
+| R_EN | 1 % | 100 kΩ | 0603 | |
 
 ## 5. Calculations
 **Frequency** (B variant, §7.3.3): f_sw = 1 / (R_T × 2.825×10⁻¹¹ + 69.6 ns) = 1 / (937.9 + 69.6 ns) = **993 kHz** (table 8-2 uses 33.2 kΩ for 1 MHz).

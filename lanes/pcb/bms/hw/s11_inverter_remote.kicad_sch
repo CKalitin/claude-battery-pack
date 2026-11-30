@@ -2157,7 +2157,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 210.82 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2190,7 +2190,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 210.82 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2935,7 +2935,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 88.9 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -2968,7 +2968,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 88.9 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -2979,7 +2979,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 88.9 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3038,7 +3038,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 88.9 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -3071,7 +3071,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 88.9 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -3082,7 +3082,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 88.9 97.79 0)
 			(hide yes)
 			(show_name no)

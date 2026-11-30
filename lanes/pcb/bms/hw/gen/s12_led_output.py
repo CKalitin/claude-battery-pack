@@ -1,5 +1,5 @@
 """Sheet 12: LED OUTPUT (to J5). TPS259530 eFuse switching the 5 V LED rail, SS14 catch
-diode, SN74LV1T34 data buffer on the switched rail, 100R series and TPD1E10B09 ESD.
+diode, SN74LV1T34 data buffer on the switched rail, 100R series and TSD05C ESD.
 Audits: design/parts/led-link.md, esd.md."""
 from common import G, at, down, ds, gnd, place, place_pin, rail, series
 
@@ -28,9 +28,9 @@ def spec(sh):
     u = sh.u_fuse = sh.part("U", "bms:TPS259530", "TPS259530DSGR",
                             SYMBOLS["TPS259530"]["footprint"], "TPS259530DSGR",
                             "Texas Instruments")
-    sh.c_in_hf = sh.C("100n", "50V", "X7R", "0402")
+    sh.c_in_hf = sh.C("100n", "50V", "X7R", "0603")
     sh.c_in = sh.C("22u", "16V", "X7R", "1206")
-    sh.c_dvdt = sh.C("47n", "50V", "X7R", "0402")
+    sh.c_dvdt = sh.C("47n", "50V", "X7R", "0603")
     sh.r_ilm = sh.R("787")
     sh.r_flt = sh.R("10k")
     sh.d_out = sh.part("D", "Diode:SS14", "SS14-E3/61T", "Diode_SMD:D_SMA", "SS14-E3/61T",
@@ -51,11 +51,11 @@ def spec(sh):
     b = sh.u_buf = sh.part("U", "Logic_LevelTranslator:SN74LV1T34DBV", "SN74LV1T34DBVR",
                            "Package_TO_SOT_SMD:SOT-23-5", "SN74LV1T34DBVR", "Texas Instruments")
     sh.r_pd = sh.R("100k")
-    sh.c_vcc = sh.C("100n", "50V", "X7R", "0402")
+    sh.c_vcc = sh.C("100n", "50V", "X7R", "0603")
     sh.r_ser = sh.R("100")
-    sh.d_esd = sh.part("D", "Device:D_TVS", "TPD1E10B09DPYR",
-                       "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm", "TPD1E10B09DPYR",
-                       "Texas Instruments", Description="bidirectional ESD, 9 V, 10 pF")
+    sh.d_esd = sh.part("D", "Device:D_TVS", "TSD05CDYFR",
+                       "Diode_SMD:D_SOD-323", "TSD05CDYFR",
+                       "Texas Instruments", Description="bidirectional ESD, 5.5 V, 4 pF")
     sh.conn("LED_DATA", (b, 2), (sh.r_pd, 1))
     sh.conn("LED_5V_SW", (b, 5), (sh.c_vcc, 1))
     sh.conn("BUF_Y", (b, 4), (sh.r_ser, 1))

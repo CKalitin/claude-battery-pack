@@ -2056,7 +2056,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 142.24 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -2089,7 +2089,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "RC0603FR-07100RL"
 			(at 142.24 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -2233,7 +2233,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 95.25 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2266,7 +2266,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 95.25 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2845,7 +2845,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 85.09 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -2878,7 +2878,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 85.09 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -3033,7 +3033,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 140.97 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -3066,7 +3066,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 140.97 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -3219,7 +3219,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 142.24 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3252,7 +3252,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "RC0603FR-07100RL"
 			(at 142.24 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3320,7 +3320,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 142.24 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -3353,7 +3353,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "RC0603FR-07100RL"
 			(at 142.24 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -3423,7 +3423,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 77.47 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3456,7 +3456,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 77.47 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3467,7 +3467,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 77.47 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -3526,7 +3526,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 218.44 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -3559,7 +3559,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0718KL"
+		(property "MPN" "RC0603FR-0718KL"
 			(at 218.44 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -3627,7 +3627,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 142.24 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -3660,7 +3660,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "RC0603FR-07100RL"
 			(at 142.24 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -3728,7 +3728,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 209.55 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -3761,7 +3761,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 209.55 45.72 0)
 			(hide yes)
 			(show_name no)

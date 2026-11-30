@@ -88,9 +88,9 @@ Without these two parts V_GS would reach about −55 V.
 | Ref | Value | MPN | Note |
 |---|---|---|---|
 | Buffers (2) | SN74LV1T34DBVR + 100 nF | | inputs from ESP32 and DCHG |
-| R_pd (2) | 100 kΩ buffer input → GND | RC0402FR-07100KL | off while the GPIO or DCHG floats |
+| R_pd (2) | 100 kΩ buffer input → GND | CRCW0603100KFKEA | off while the GPIO or DCHG floats |
 | R_g upper | 10 kΩ 0805 | RC0805FR-0710KL | §5a |
-| R_g lower | 100 Ω | RC0402FR-07100RL | |
+| R_g lower | 100 Ω | RC0603FR-07100RL | |
 | D upper | BAS116LT1G, anode M, cathode gate | | §5a |
 | Self-test | `SNS_RLY` BSS138 gate sense on X ([self-test.md](self-test.md)) | | no indicator LED (Chris, 2026-11-27) |
 

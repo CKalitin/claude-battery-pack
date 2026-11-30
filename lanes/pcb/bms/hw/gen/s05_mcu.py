@@ -39,7 +39,7 @@ def spec(sh):
     sh.conn("GND", (u, 1), (u, 40), (u, 41))
 
     # ---- decoupling at pin 2 ------------------------------------------------
-    sh.c_hf = sh.C("100n", "50V", "X7R", "0402")
+    sh.c_hf = sh.C("100n", "50V", "X7R", "0603")
     sh.c_bulk = sh.C("10u", "16V", "X7R", "0805")
     sh.conn("+3V3", (sh.c_hf, 1), (sh.c_bulk, 1))
     sh.conn("GND", (sh.c_hf, 2), (sh.c_bulk, 2))

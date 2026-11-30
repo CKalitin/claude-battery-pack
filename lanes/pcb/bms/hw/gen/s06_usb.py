@@ -22,19 +22,19 @@ def spec(sh):
     sh.r_cc2 = sh.R("5.1k")
     sh.r_dn = sh.R("22")
     sh.r_dp = sh.R("22")
-    sh.c_dn = sh.C("10p", "50V", "C0G", "0402", mpn="GRM1555C1H100JA01D", mfr="Murata", dnp=True)
-    sh.c_dp = sh.C("10p", "50V", "C0G", "0402", mpn="GRM1555C1H100JA01D", mfr="Murata", dnp=True)
-    sh.c_esd = sh.C("10n", "50V", "X7R", "0402")       # local charge sink at U601 VBUS; 10n, not 100n: short-cable hot plug (B23)
+    sh.c_dn = sh.C("10p", "50V", "C0G", "0603", mpn="CC0603JRNPO9BN100", mfr="Yageo", dnp=True)
+    sh.c_dp = sh.C("10p", "50V", "C0G", "0603", mpn="CC0603JRNPO9BN100", mfr="Yageo", dnp=True)
+    sh.c_esd = sh.C("10n", "50V", "X7R", "0603")       # local charge sink at U601 VBUS; 10n, not 100n: short-cable hot plug (B23)
     sh.flag_vbus = sh.part("#FLG", "power:PWR_FLAG", "PWR_FLAG", "", "", "", datasheet="~")
 
     sh.conn("VBUS", (j, "A4"), (j, "A9"), (j, "B4"), (j, "B9"), (u, 5), (sh.c_esd, 1))
     sh.conn("CC1", (j, "A5"), (sh.r_cc1, 1))
     sh.conn("CC2", (j, "B5"), (sh.r_cc2, 1))
     # connector side -> through the ESD array -> series R -> module
-    sh.conn("USB_CONN_D_N", (j, "A7"), (j, "B7"), (u, 1))
-    sh.conn("USB_CONN_D_P", (j, "A6"), (j, "B6"), (u, 3))
-    sh.conn("USB_ESD_D_N", (u, 6), (sh.r_dn, 1), (sh.c_dn, 1))
-    sh.conn("USB_ESD_D_P", (u, 4), (sh.r_dp, 1), (sh.c_dp, 1))
+    sh.conn("USB_CONN_D_N", (j, "A7"), (j, "B7"), (u, 3))
+    sh.conn("USB_CONN_D_P", (j, "A6"), (j, "B6"), (u, 1))
+    sh.conn("USB_ESD_D_N", (u, 4), (sh.r_dn, 1), (sh.c_dn, 1))
+    sh.conn("USB_ESD_D_P", (u, 6), (sh.r_dp, 1), (sh.c_dp, 1))
     sh.conn("USB_D_N", (sh.r_dn, 2))
     sh.conn("USB_D_P", (sh.r_dp, 2))
     sh.conn("GND", (j, "A1"), (j, "A12"), (j, "B1"), (j, "B12"), (j, "SH"), (u, 2),
@@ -69,11 +69,12 @@ def draw(sh, s):
         xn, xp = jx + 12.7, jx + 7.62
         ex = xn + 30.48
         place_pin(sh, s, u, 1, (ex, yn))
-        s.wire((jx, b7[1]), (xn, b7[1]), (xn, yn), (ex, yn))
-        s.wire((jx, b6[1]), (xp, b6[1]), (xp, yp), s.pin(u, 3))
+        # I/O1 carries D+, I/O2 D-: no crossing on the board (B25)
+        s.wire((jx, b7[1]), (xp, b7[1]), (xp, yp), s.pin(u, 3))
+        s.wire((jx, b6[1]), (xn, b6[1]), (xn, yn), (ex, yn))
         # net names so layout can route each segment as a differential pair
-        s.label("USB_CONN_D_N", xn + 5.08, yn, justify="left bottom")
-        s.label("USB_CONN_D_P", xn + 5.08, yp, justify="left bottom")
+        s.label("USB_CONN_D_P", xn + 5.08, yn, justify="left bottom")
+        s.label("USB_CONN_D_N", xn + 5.08, yp, justify="left bottom")
         # ---- CC resistors ------------------------------------------------------
         for pin, r, dx in (("B5", sh.r_cc2, 12.7), ("A5", sh.r_cc1, 27.94)):
             c = s.pin(j, pin)
@@ -92,8 +93,8 @@ def draw(sh, s):
         # ---- series R and DNP capacitors, rows spread apart --------------------
         o6, o4 = s.pin(u, 6), s.pin(u, 4)
         un, up = o6[1] - 5.08, o4[1] + 12.7
-        for p, y, xk, r, c, name in ((o6, un, o6[0] + 7.62, sh.r_dn, sh.c_dn, "USB_D_N"),
-                                     (o4, up, o4[0] + 5.08, sh.r_dp, sh.c_dp, "USB_D_P")):
+        for p, y, xk, r, c, name in ((o6, un, o6[0] + 7.62, sh.r_dp, sh.c_dp, "USB_D_P"),
+                                     (o4, up, o4[0] + 5.08, sh.r_dn, sh.c_dn, "USB_D_N")):
             node = (o6[0] + 27.94, y)
             s.wire(p, (xk, p[1]), (xk, y), node)
             s.label(name.replace("USB_", "USB_ESD_"), o6[0] + 10.16, y, justify="left bottom")
@@ -107,7 +108,7 @@ def draw(sh, s):
         s.note("CC1, CC2: separate 5.1k Rd to GND -> a USB-C source gives default 5 V.\n"
                "VBUS leaves as the VBUS rail: hot-plug damper (100n || 1.8R + 4.7u)\n"
                "and the TPS2116 mux are on sheet 3. VBUS feeds only the 3V3 LDO.\n"
-               "D+/D-: 90R differential pair, receptacle -> U601 -> 22R -> module, no stubs.\n"
+               "D+/D-: receptacle -> U601 -> 22R -> module, full speed, short, no stubs.\n"
                "U601 is flow-through: pins 1-6 and 3-4 are joined inside the part (DS4260).\n"
                "22R and the DNP pads close to the module (Espressif HW Design Guidelines,\n"
                "USB: reserve 22/33R and capacitors to GND, capacitors unpopulated).\n"

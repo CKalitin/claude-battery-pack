@@ -21,14 +21,14 @@ def spec(sh):
     sh.st = stack_spec(
         sh, "CHG_RLY_X", "CHG_MID",
         upper=dict(sig="CHG_RLY_EN", rg=("10k", "0805"), gate_pd=False, clamp=True, tag="ESP"),
-        lower=dict(sig="BQ_DCHG", rg=("100", "0402"), gate_pd=False, clamp=False, tag="BQ"),
+        lower=dict(sig="BQ_DCHG", rg=("100", "0603"), gate_pd=False, clamp=False, tag="BQ"),
         fet=DMN)
     sh.sn = sense_spec(sh, "CHG_RLY_X", "SNS_RLY")
     # AC-present divider
     sh.r_a1 = sh.R("100k", size="0805")
     sh.r_a2 = sh.R("100k", size="0805")
     sh.r_ab = sh.R("15k")
-    sh.c_a = sh.C("100n", "50V", "X7R", "0402")
+    sh.c_a = sh.C("100n", "50V", "X7R", "0603")
     sh.conn("AC_SENSE", (sh.r_a1, 1))
     sh.conn("AC_DIV", (sh.r_a1, 2), (sh.r_a2, 1))
     sh.conn("AC_SENSE_ADC", (sh.r_a2, 2), (sh.r_ab, 1), (sh.c_a, 1))

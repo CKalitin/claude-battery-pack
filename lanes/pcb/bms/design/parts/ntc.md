@@ -1,11 +1,11 @@
-# NTCs: Murata NCU15XH103F6SRC (board), Vishay NTCLE413E2103F102L (box air, J9)
+# NTCs: Murata NCU18XH103F6SRB (board), Vishay NTCLE413E2103F102L (box air, J9)
 
 ## 1. Requirements
 | # | Requirement | From |
 |---|---|---|
 | R1 | 10 kΩ at 25 °C, B25/85 ≈ 3435 K (same curve as the BQ's default 18 k model, Semitec 103AT class) | BQ SLUUBY2B §4 (18 k model intended for 103AT) |
 | R2 | Usable on a BQ76952 TS pin if needed: V within −0.2 V … V_REG18 | SLUSE13B §7 |
-| R3 | Board: small 0402, −10…+60 °C | intent §2 |
+| R3 | Board: small, ≥ 0603 (Chris 2026-11-30, B25), −10…+60 °C | intent §2 |
 | R4 | Box air: sealed tip on a catalog lead ≈ 200 mm | intent §3 J9 |
 
 Where they're read: per [bq76952.md](bq76952.md), the BQ takes **flex NTCs 1–3** (TS1, TS3, DFETOFF; DCHG became the charge gate, decision B8); **flex NTCs 4 and 5, the board NTC and the box NTC go to ESP32 ADC1** ([esp32-pinmap.md](esp32-pinmap.md)).
@@ -13,8 +13,8 @@ Where they're read: per [bq76952.md](bq76952.md), the BQ takes **flex NTCs 1–3
 ## 2. Candidates
 | Part | Type | R / B25/85 | Verdict |
 |---|---|---|---|
-| **NCU15XH103F6SRC** | 0402 | 10 k ±1 % / 3434 K (B25/50 3380 K ±1 %) | **✓ board**; Active, "In Production" (murata.com) |
-| NCP15XH103F03RC | 0402 | same curve | ✗ NRND |
+| **NCU18XH103F6SRB** | 0603 | 10 k ±1 % / 3434 K (B25/50 3380 K ±1 %) | **✓ board**; Active, "In Production" (murata.com) |
+| NCP15XH103F03RC | 0603 | same curve | ✗ NRND |
 | **NTCLE413E2103F102L** | epoxy bead, 1000 mm PVC AWG30 twin lead | 10 k ±1 % / 3435 K ±1 % | **✓ box air**; in stock; vendor cuts to length |
 | NTCLE413E2103F520L / F524A | same, 52 mm | same | ✗ too short |
 | NTCLE433E3103F106A | multistranded, for crimping | same | better for crimping; not stocked ⚠️ |
@@ -26,9 +26,9 @@ Where they're read: per [bq76952.md](bq76952.md), the BQ takes **flex NTCs 1–3
 ## 3. Identity
 | Item | Board | Box air |
 |---|---|---|
-| Datasheet | Murata NCU15 series (`NCU15XH103F6SRC.pdf`) | Vishay 29078, rev. 15-Oct-2026 |
+| Datasheet | Murata NCU18 series (0603 part of the NCU15XH103F6SRC; same 10 k ±1 %, B25/50 3380 K, B25/85 3434 K: DigiKey parameters 2026-11-30 ⚠️ Murata sheet not read) | Vishay 29078, rev. 15-Oct-2026 |
 | Limits | −55…+150 °C; 100 mW max | −40…+105 °C; 100 mW at 55 °C; 500 VRMS lead-to-body; **not for water immersion** |
-| Footprint | `Resistor_SMD:R_0402_1005Metric` | harness (J9, 43645-0200) |
+| Footprint | `Resistor_SMD:R_0603_1608Metric` | harness (J9, 43645-0200) |
 Dissipation factor of the bead ≈ 3 mW/K (still air).
 
 ## 4. Ranges (computed with R = 10 k × exp(3435 (1/T − 1/298.15)); Murata is within its tolerance ⚠️ not re-tabulated)
@@ -56,8 +56,8 @@ Reads colder, so uncorrected over-temperature trips would be late: the OTP thres
 ## 5. Externals
 | Channel | Bias | Series | Capacitor | Note |
 |---|---|---|---|---|
-| BQ TS1, TS3, DFETOFF | internal 18 k | **1 kΩ** ERJ-PA3F1001V (0603, 0.33 W: 0.15 W in a fault to 14.6 V) | **1 nF** at the pin (GRM155R71H102KA01D), < 4 nF (SLUSE13B p. 65) | τ ≈ 20 µs vs 3 ms conversion ✓ |
-| ESP32: flex NTC 4, 5, box (J9), board | **33 kΩ 1 %** (RC0402FR-0733KL) at the connector-side node | **10 kΩ** (RC0402FR-0710KL) from that node to the ADC pin | 100 nF at the pin (CC0402KRX7R9BB104) | series R is after the bias node, so **no temperature error**; fault to 14.6 V: ≤ 1.1 mA into the pin clamp, 0.35 mA into 3V3. Leakage 50 nA × 10 k = 0.5 mV ✓. Used 10 k instead of the review's 1 k for that reason; the board NTC doesn't need it but keeps one circuit |
+| BQ TS1, TS3, DFETOFF | internal 18 k | **1 kΩ** ERJ-PA3F1001V (0603, 0.33 W: 0.15 W in a fault to 14.6 V) | **1 nF** at the pin (CC0603KRX7R9BB102), < 4 nF (SLUSE13B p. 65) | τ ≈ 20 µs vs 3 ms conversion ✓ |
+| ESP32: flex NTC 4, 5, box (J9), board | **33 kΩ 1 %** (RC0603FR-0733KL) at the connector-side node | **10 kΩ** (RC0603FR-0710KL) from that node to the ADC pin | 100 nF at the pin (CC0603KRX7R9BB104) | series R is after the bias node, so **no temperature error**; fault to 14.6 V: ≤ 1.1 mA into the pin clamp, 0.35 mA into 3V3. Leakage 50 nA × 10 k = 0.5 mV ✓. Used 10 k instead of the review's 1 k for that reason; the board NTC doesn't need it but keeps one circuit |
 
 ## 6. Open
 - ⚠️ Harness: AWG30 PVC lead in a Micro-Fit needs 43030-0010 (26–30 AWG); ask the vendor, or use a splice to 24 AWG.

@@ -21,15 +21,15 @@ J6-3 ── 100 k ── 100 k ──┬── GPIO2 (ADC1_CH1)
 | Ref | MPN | Package | Note |
 |---|---|---|---|
 | R_top (2 in series) | RC0805FR-07100KL × 2 | 0805, 150 V each | two in series for voltage and ESD |
-| R_bot | RC0402FR-0715KL | 0402 | |
-| C | CC0402KRX7R9BB104 | 0402 | τ = (200 k ∥ 15 k) × 100 nF = 1.4 ms |
+| R_bot | ERJ-3EKF1502V | 0603 | |
+| C | CC0603KRX7R9BB104 | 0603 | τ = (200 k ∥ 15 k) × 100 nF = 1.4 ms |
 
 ### Checks
 | Case | Result | |
 |---|---|---|
 | Ratio | 15/215 = 0.0698: 12 V → 0.84 V, 14.2 V → **0.99 V**, 15 V → 1.05 V; ADC range 0–1100 mV (±6 mV ≈ ±0.09 V at J6) ✓ R1 | ✓ |
 | Pin abs max | reached at ≈ 51 V in; 150 V transient → ≤ 0.75 mA into the clamp | ✓ R2 |
-| ESD on the cable (150 pF, 8 kV ⚠️ not tested) | ≤ 40 mA for µs through 200 kΩ into the clamp / 100 nF | ⚠️ add a TPD1E10B09 only if the bench shows a need |
+| ESD on the cable (150 pF, 8 kV ⚠️ not tested) | ≤ 40 mA for µs through 200 kΩ into the clamp / 100 nF | ⚠️ add a TSD05C only if the bench shows a need |
 | ESP32 unpowered, J6-3 at 14.6 V | pin sits near a diode drop; ≈ 35 µA into the dead 3V3, ≈ 33 µA in R_bot ✓ harmless | ✓ R3 |
 | Sleep | relay open: the node is the charger side, no path from B+ | ✓ R4 |
 
@@ -50,7 +50,7 @@ B+ ── 2.2 M ── 2.2 M ──┬── CHASSIS (J3-4 → ring lug)
 | R+ (2) | CRCW08052M20FKEA | 0805 | ≈ 5 V each / ≤ 7.3 V ✓ (150 V rating) |
 | R− upper | CRCW08051M80FKEA | 0805 | 3.6 V / ≤ 13.1 V ✓ |
 | R sense | CRCW0805200KFKEA | 0805 | 0.46 V / ≤ 1.46 V ✓ |
-| C | CC0402KRX7R9BB104 | 0402 | τ = (200 k ∥ 6.2 M) × 100 nF ≈ 19 ms ✓ |
+| C | CC0603KRX7R9BB104 | 0603 | τ = (200 k ∥ 6.2 M) × 100 nF ≈ 19 ms ✓ |
 Sleep: 14.6 V / 6.4 MΩ = **2.3 µA** (in the budget). X7R insulation resistance ⚠️ (≥ 5 GΩ class) vs 194 kΩ: negligible.
 
 **Chassis-lead ESD (review M4):** no TVS (leakage biases the reading, [input-protection.md](input-protection.md) §4a). Add a **copper spark gap ≈ 0.3 mm from the J3-4 net to ground** at the connector (no part, no leakage; TI uses board spark gaps, SLUSE13B §18.2) and keep the chassis net ≥ 1 mm from B+/LOAD+ copper ⚠️ layout and fab clearance rules. Behind it, 1.8 MΩ limits the current into the ADC clamp to a few mA. ⚠️ Pulse behaviour of the 0805 resistors not verified.

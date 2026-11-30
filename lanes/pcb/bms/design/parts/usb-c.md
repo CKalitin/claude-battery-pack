@@ -68,7 +68,7 @@ Everything else on 5 V (shunt, translator, buffers, relay coils, LED switch) sta
 | Limits | 1.6–5.5 V (abs 6 V), 2.5 A; I_Q 1.3 µA typ |
 | Switch threshold | V_REF 1 V (0.92–1.08) × (301 + 100)/100 = **4.0 V** (3.7–4.3 V): buck present → VIN1 |
 | ST | open drain, low = powered from VIN2 (USB) → firmware knows it has no pack power |
-| Caps | VIN2 (VBUS): **100 nF** (CC0402KRX7R9BB104) + **1.8 Ω** (CRCW08051R80FKEA) in series with **4.7 µF** 16 V X7R (CL21B475KOFNNNE); total 4.8 µF ≤ 10 µF USB inrush rule. VIN1: buck caps; VOUT: the LDO's 22 µF (soft start ≈ 1–2 ms → ≈ 0.1 A inrush ✓) |
+| Caps | VIN2 (VBUS): **100 nF** (CC0603KRX7R9BB104) + **1.8 Ω** (CRCW08051R80FKEA) in series with **4.7 µF** 16 V X7R (CL21B475KOFNNNE); total 4.8 µF ≤ 10 µF USB inrush rule. VIN1: buck caps; VOUT: the LDO's 22 µF (soft start ≈ 1–2 ms → ≈ 0.1 A inrush ✓) |
 
 **VBUS hot-plug (review m9; TPS2116 abs max 6 V).** ngspice: 5.25 V step, cable R 0.1–0.2 Ω, 4.7 µF taken as 3.5–4.7 µF effective.
 | VIN2 network | Peak, L = 0.5–3 µH |

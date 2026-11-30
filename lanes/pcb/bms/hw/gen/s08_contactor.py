@@ -61,7 +61,7 @@ def stack_spec(sh, load, mid, upper, lower, fet):
         c = dict(ch)
         c["r_in"] = sh.R("100k")
         c["u"] = buffer(sh)
-        c["c"] = sh.C("100n", "50V", "X7R", "0402")
+        c["c"] = sh.C("100n", "50V", "X7R", "0603")
         c["r_g"] = sh.R(ch["rg"][0], size=ch["rg"][1])
         c["r_pd"] = sh.R("100k") if ch["gate_pd"] else None
         c["q"] = sh.part("Q", fet["lib"], fet["value"], fet["fp"], fet["mpn"], fet["mfr"])
@@ -212,8 +212,8 @@ BSZ = dict(lib="Transistor_FET:Si4162DY", value="BSZ146N10LS5",
 def spec(sh):
     sh.st = stack_spec(
         sh, "GV14_X2", "GV14_MID",
-        upper=dict(sig="BQ_DDSG", rg=("1k", "0402"), gate_pd=True, clamp=True, tag="BQ"),
-        lower=dict(sig="GV14_EN", rg=("100", "0402"), gate_pd=True, clamp=False, tag="ESP"),
+        upper=dict(sig="BQ_DDSG", rg=("1k", "0603"), gate_pd=True, clamp=True, tag="BQ"),
+        lower=dict(sig="GV14_EN", rg=("100", "0603"), gate_pd=True, clamp=False, tag="ESP"),
         fet=BSZ)
     sh.sn = sense_spec(sh, "GV14_X2", "SNS_GV14")
 

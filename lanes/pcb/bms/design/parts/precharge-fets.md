@@ -81,11 +81,11 @@ GPIO → 1 kΩ → 10 nF → pump (BAT54S) → 100 nF reservoir with 100 kΩ ble
 | Item | Value / MPN | Note |
 |---|---|---|
 | Drive | **10 kHz, 50 % square wave** on `PRE_PUMP` | from a source that **stops by itself**: RMT finite burst (≤ 50 ms, re-queued only inside the supervised 0.5 s window) or a software toggle. **Not free-running LEDC/MCPWM**: that hardware keeps toggling through a hung CPU or a logic bug and defeats the limit |
-| R_s | 1 kΩ (RC0402FR-071KL) | GPIO peak ≤ 3.3 mA; τ 10 µs ≪ 50 µs half period |
-| C_c | 10 nF 50 V X7R (CC0402KRX7R9BB103) | sees ≤ 3.3 V |
+| R_s | 1 kΩ (RC0603FR-071KL) | GPIO peak ≤ 3.3 mA; τ 10 µs ≪ 50 µs half period |
+| C_c | 10 nF 50 V X7R (CC0603KRX7R9BB103) | sees ≤ 3.3 V |
 | D_a, D_b | onsemi **BAT54SLT1G** (Rev. 18): pin 1 anode (GND), pin 3 junction (C_c), pin 2 cathode (reservoir); `SOT-23` | V_F ≤ 0.24 V at 0.1 mA; 30 V |
-| C_r / R_bleed | 100 nF (CC0402KRX7R9BB104) / 100 kΩ (RC0402FR-07100KL) | |
-| R_b / R_be (T2) | **33 kΩ** (RC0402FR-0733KL) / 100 kΩ | |
+| C_r / R_bleed | 100 nF (CC0603KRX7R9BB104) / 100 kΩ (CRCW0603100KFKEA) | |
+| R_b / R_be (T2) | **33 kΩ** (RC0603FR-0733KL) / 100 kΩ | |
 
 **ngspice results** (generic diode and NPN models, β 40; 3.0–3.3 V drive, 8–10 nF; B+ 10 / 14.6 / 24.4 V):
 | Quantity | Result |
@@ -106,11 +106,11 @@ Q I_DSS ≤ 1 µA at 25 °C (≤ 15 µA at 70 °C, spec at −40 V) in series; t
 ## 7. Externals (per channel)
 | Ref | Value | Package |
 |---|---|---|
-| R_gs | 100 kΩ 1 % | 0402 |
-| C_gs | 1 nF 50 V C0G, Murata GRM1555C1H102JA01D (in stock) | 0402 |
-| R_g | **27 kΩ** 1 % (CRCW040227K0FKED; ≤ 1 mW) | 0402 |
-| R_b | T1: 10 kΩ; T2: 33 kΩ after the pump (§5a) | 0402 |
-| R_be | 100 kΩ | 0402 |
+| R_gs | 100 kΩ 1 % | 0603 |
+| C_gs | 1 nF 50 V C0G, Murata GRM1885C1H102JA01D (in stock) | 0603 |
+| R_g | **27 kΩ** 1 % (CRCW060327K0FKEA; ≤ 1 mW) | 0603 |
+| R_b | T1: 10 kΩ; T2: 33 kΩ after the pump (§5a) | 0603 |
+| R_be | 100 kΩ | 0603 |
 | R_M | **22 kΩ mid node → GND** (self-test bleed; 0.66 mA when Q1 is on) | 0603 |
 | Sense | `SNS_PRE` BSS138 gate sense on the mid node ([self-test.md](self-test.md)); LOAD+ via BQ PACK | no indicator LEDs (Chris, 2026-11-27) |
 

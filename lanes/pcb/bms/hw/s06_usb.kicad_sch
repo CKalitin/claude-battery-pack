@@ -1876,6 +1876,17 @@
 		)
 		(uuid "068dde9d-ed19-57ff-b18b-da0d33c00a74")
 	)
+	(text "CC1, CC2: separate 5.1k Rd to GND -> a USB-C source gives default 5 V.\nVBUS leaves as the VBUS rail: hot-plug damper (100n || 1.8R + 4.7u)\nand the TPS2116 mux are on sheet 3. VBUS feeds only the 3V3 LDO.\nD+/D-: receptacle -> U601 -> 22R -> module, full speed, short, no stubs.\nU601 is flow-through: pins 1-6 and 3-4 are joined inside the part (DS4260).\n22R and the DNP pads close to the module (Espressif HW Design Guidelines,\nUSB: reserve 22/33R and capacitors to GND, capacitors unpopulated).\n(!) 10 pF is a placeholder value: fit only if EMI testing asks for it.\n(!) Shell tied straight to GND. Board GND = pack-."
+		(exclude_from_sim no)
+		(at 60.96 129.54 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "28049d80-8cee-50e8-86b1-6e05cfb008a7")
+	)
 	(text "(!) With the pack connected, USB ground bonds pack- to the laptop's earth:\nthe IMD reads an insulation fault if the chassis is earthed (expected).\nFlash with AC unplugged or the laptop on battery (review m10).\n(!) Check the KiCad footprint against GCT drawing rev 18/12/23.\n(!) Scope VBUS on a hot plug (TPS2116 abs max 6 V; short AND long cable).\nPlug room beyond the +y edge is 25 mm: program with the lid off."
 		(exclude_from_sim no)
 		(at 175.26 129.54 0)
@@ -1886,17 +1897,6 @@
 			(justify left)
 		)
 		(uuid "8191b69a-c716-5f9a-a8a6-4be2ab2b3846")
-	)
-	(text "CC1, CC2: separate 5.1k Rd to GND -> a USB-C source gives default 5 V.\nVBUS leaves as the VBUS rail: hot-plug damper (100n || 1.8R + 4.7u)\nand the TPS2116 mux are on sheet 3. VBUS feeds only the 3V3 LDO.\nD+/D-: 90R differential pair, receptacle -> U601 -> 22R -> module, no stubs.\nU601 is flow-through: pins 1-6 and 3-4 are joined inside the part (DS4260).\n22R and the DNP pads close to the module (Espressif HW Design Guidelines,\nUSB: reserve 22/33R and capacitors to GND, capacitors unpopulated).\n(!) 10 pF is a placeholder value: fit only if EMI testing asks for it.\n(!) Shell tied straight to GND. Board GND = pack-."
-		(exclude_from_sim no)
-		(at 60.96 129.54 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "9e464e6d-f5d9-5f85-bf84-eecaf625a2bb")
 	)
 	(junction
 		(at 104.14 68.58)
@@ -1950,16 +1950,6 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 68.58) (xy 116.84 93.98)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "104feb5b-d8a3-5043-bf82-b90e0c7a2c21")
-	)
-	(wire
-		(pts
 			(xy 104.14 73.66) (xy 101.6 73.66)
 		)
 		(stroke
@@ -1977,16 +1967,6 @@
 			(type solid)
 		)
 		(uuid "225d1bfe-58b6-5818-88b4-f988ccb6d478")
-	)
-	(wire
-		(pts
-			(xy 111.76 73.66) (xy 111.76 96.52)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "2bb8a122-b2cf-51e6-9f1a-ca2c7bcf26c3")
 	)
 	(wire
 		(pts
@@ -2067,6 +2047,36 @@
 			(type solid)
 		)
 		(uuid "57932b5d-35fa-5170-aa3d-b654e2ce7e78")
+	)
+	(wire
+		(pts
+			(xy 104.14 68.58) (xy 111.76 68.58)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "5d68dfe4-0bd2-5dbd-9d27-ba5846bf80de")
+	)
+	(wire
+		(pts
+			(xy 116.84 73.66) (xy 116.84 93.98)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "6bb068e4-8530-52ae-80dc-fc99b3883d5d")
+	)
+	(wire
+		(pts
+			(xy 111.76 68.58) (xy 111.76 96.52)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "6c5bc0d7-2ea8-50d8-8bd8-b26110bbe952")
 	)
 	(wire
 		(pts
@@ -2180,13 +2190,13 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 68.58) (xy 116.84 68.58)
+			(xy 104.14 73.66) (xy 116.84 73.66)
 		)
 		(stroke
 			(width 0)
 			(type solid)
 		)
-		(uuid "be63f8a7-a3c7-5b15-924e-f794d50993db")
+		(uuid "c096ad61-bf97-549c-96b6-953d53fb6283")
 	)
 	(wire
 		(pts
@@ -2240,16 +2250,6 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 73.66) (xy 111.76 73.66)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "dca18950-7696-51b8-adf6-f62918a1c0d1")
-	)
-	(wire
-		(pts
 			(xy 104.14 71.12) (xy 104.14 73.66)
 		)
 		(stroke
@@ -2299,26 +2299,6 @@
 		(uuid "fb63891e-0b54-5fca-afdd-a9a4b6aade8c")
 	)
 	(label "USB_CONN_D_N"
-		(at 121.92 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "461b578c-c2ca-5ae3-87ad-31c5c2545145")
-	)
-	(label "USB_ESD_D_N"
-		(at 167.64 88.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4d87f4c6-1846-5cfe-8866-1fc5f5ddb983")
-	)
-	(label "USB_CONN_D_P"
 		(at 121.92 96.52 0)
 		(effects
 			(font
@@ -2326,9 +2306,29 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "762ce2f0-2ea5-5da0-8b58-c828f7299bb1")
+		(uuid "5893cdc1-fb4e-55d1-aba0-94e2538836d1")
+	)
+	(label "USB_CONN_D_P"
+		(at 121.92 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7539daa2-a1c1-57ee-bee3-6576de2b4462")
 	)
 	(label "USB_ESD_D_P"
+		(at 167.64 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8901d1d-c23f-5cef-8dc5-c9aa1bf5b28c")
+	)
+	(label "USB_ESD_D_N"
 		(at 167.64 109.22 0)
 		(effects
 			(font
@@ -2336,9 +2336,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c16e7466-0da3-5b42-83c3-423220f5acbb")
+		(uuid "ef9fe928-aacd-5aa9-ae89-bb31be6ea2ab")
 	)
-	(hierarchical_label "USB_D_N"
+	(hierarchical_label "USB_D_P"
 		(shape bidirectional)
 		(at 208.28 88.9 0)
 		(effects
@@ -2347,9 +2347,9 @@
 			)
 			(justify left)
 		)
-		(uuid "2389e2ca-80bb-57f3-9d03-eb466482c564")
+		(uuid "34b26b07-1116-5512-a68b-b69888503419")
 	)
-	(hierarchical_label "USB_D_P"
+	(hierarchical_label "USB_D_N"
 		(shape bidirectional)
 		(at 208.28 109.22 0)
 		(effects
@@ -2358,11 +2358,11 @@
 			)
 			(justify left)
 		)
-		(uuid "6d1e2425-5766-5503-ac5c-15461aa27218")
+		(uuid "c30bfa6c-f0d4-59d7-9a19-5ced161cf843")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 196.85 109.22 90)
+		(at 196.85 88.9 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2372,7 +2372,7 @@
 		(dnp no)
 		(uuid "03af6daa-e2e7-50e0-bcbb-c6f182f47b1f")
 		(property "Reference" "R604"
-			(at 196.85 103.634 270)
+			(at 196.85 83.314 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2382,7 +2382,7 @@
 			)
 		)
 		(property "Value" "22R"
-			(at 196.85 106.174 270)
+			(at 196.85 85.854 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2391,8 +2391,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 196.85 109.22 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 196.85 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2403,7 +2403,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 196.85 109.22 0)
+			(at 196.85 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2414,7 +2414,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 196.85 109.22 0)
+			(at 196.85 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2424,8 +2424,8 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0722RL"
-			(at 196.85 109.22 0)
+		(property "MPN" "RC0603FR-0722RL"
+			(at 196.85 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2436,7 +2436,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 196.85 109.22 0)
+			(at 196.85 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2642,7 +2642,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 144.78 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -2675,7 +2675,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-075K1L"
+		(property "MPN" "RC0603FR-075K1L"
 			(at 144.78 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -3302,7 +3302,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 129.54 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -3335,7 +3335,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-075K1L"
+		(property "MPN" "RC0603FR-075K1L"
 			(at 129.54 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -3449,7 +3449,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 196.85 88.9 90)
+		(at 196.85 109.22 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3459,7 +3459,7 @@
 		(dnp no)
 		(uuid "ba25e523-d122-531c-9130-d196e8b23949")
 		(property "Reference" "R603"
-			(at 196.85 83.314 270)
+			(at 196.85 103.634 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3469,7 +3469,7 @@
 			)
 		)
 		(property "Value" "22R"
-			(at 196.85 85.854 270)
+			(at 196.85 106.174 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3478,8 +3478,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 196.85 88.9 0)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3490,7 +3490,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 196.85 88.9 0)
+			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3501,7 +3501,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 196.85 88.9 0)
+			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3511,8 +3511,8 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0722RL"
-			(at 196.85 88.9 0)
+		(property "MPN" "RC0603FR-0722RL"
+			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3523,7 +3523,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 196.85 88.9 0)
+			(at 196.85 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3624,7 +3624,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 185.42 113.03 0)
+		(at 185.42 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3634,7 +3634,7 @@
 		(dnp yes)
 		(uuid "ceedf112-85b8-5c71-b2d0-5672451e9a68")
 		(property "Reference" "C602"
-			(at 189.232 111.76 0)
+			(at 189.232 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3645,7 +3645,7 @@
 			)
 		)
 		(property "Value" "10p 50V"
-			(at 189.232 114.3 0)
+			(at 189.232 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3655,8 +3655,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 185.42 113.03 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 185.42 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3667,7 +3667,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 185.42 113.03 0)
+			(at 185.42 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3678,7 +3678,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 113.03 0)
+			(at 185.42 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3688,8 +3688,8 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H100JA01D"
-			(at 185.42 113.03 0)
+		(property "MPN" "CC0603JRNPO9BN100"
+			(at 185.42 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3699,8 +3699,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
-			(at 185.42 113.03 0)
+		(property "Manufacturer" "Yageo"
+			(at 185.42 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3711,7 +3711,7 @@
 			)
 		)
 		(property "Dielectric" "C0G"
-			(at 185.42 113.03 0)
+			(at 185.42 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3917,7 +3917,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 165.1 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -3950,7 +3950,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB103"
+		(property "MPN" "CC0603KRX7R9BB103"
 			(at 165.1 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -4000,7 +4000,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 185.42 92.71 0)
+		(at 185.42 113.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4010,7 +4010,7 @@
 		(dnp yes)
 		(uuid "e0d2db55-94f7-5262-9515-e8af48423968")
 		(property "Reference" "C601"
-			(at 189.232 91.44 0)
+			(at 189.232 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4021,7 +4021,7 @@
 			)
 		)
 		(property "Value" "10p 50V"
-			(at 189.232 93.98 0)
+			(at 189.232 114.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4031,8 +4031,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 185.42 92.71 0)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 185.42 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4043,7 +4043,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 185.42 92.71 0)
+			(at 185.42 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4054,7 +4054,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 92.71 0)
+			(at 185.42 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4064,8 +4064,8 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H100JA01D"
-			(at 185.42 92.71 0)
+		(property "MPN" "CC0603JRNPO9BN100"
+			(at 185.42 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4075,8 +4075,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
-			(at 185.42 92.71 0)
+		(property "Manufacturer" "Yageo"
+			(at 185.42 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4087,7 +4087,7 @@
 			)
 		)
 		(property "Dielectric" "C0G"
-			(at 185.42 92.71 0)
+			(at 185.42 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

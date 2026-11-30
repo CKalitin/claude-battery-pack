@@ -10,7 +10,7 @@ A part has to be right three ways:
 - **Ask of every part: what fails without it?** A fuse that duplicates an upstream fuse, a relay a MOSFET can replace, a connector two signals could share. Remove it, or justify it.
 - Switching regulators: start from the vendor's reference design or design tool (TI WEBENCH), then check its picks against the datasheet yourself.
 - **Interface parts: check directions and levels, not the family name.** SPI is 3 lines out and 1 in, so a 4-same-direction translator is wrong.
-- Prefer one package size for passives (0402 for logic, 0603 where voltage or power needs it) and the fewest unique MPNs.
+- Prefer one package size for passives (0603 minimum for Chris, BMS 2026-11-30: confirm the minimum before placement, a late 0402 to 0603 change reopened about 85 nets; nothing smaller than 0603, incl. X1SON diodes) and the fewest unique MPNs.
 
 ## One audit file per part: `design/parts/<ref-or-function>.md`
 Download the datasheet into `design/datasheets/` and record it in `sources.csv` (gitignore the PDFs, commit the list). For text: `pdftotext -layout ds.pdf ds.txt`, then search it for "Absolute Maximum", "Typical Application", "Layout", "Unused", "must", "should", "do not". Read the figures as rendered pages (`pdftoppm -f N -l N -png`).

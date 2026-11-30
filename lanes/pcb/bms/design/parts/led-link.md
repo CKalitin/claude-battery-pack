@@ -52,7 +52,7 @@ Loss at 2 A: 4 × 0.047 = 0.19 W; θJA 65.6 °C/W → +12 K ✓. Drop at J5: 2 A
 | 74AHCT1G125 | same function with an OE pin we don't need; second MPN |
 | No buffer (3.3 V direct) | ✗ R5 |
 
-Circuit: ESP32 `LED_DATA` (100 k to GND) → A; Y → **100 Ω** → J5 pin 2; TPD1E10B09 from the J5 pin to GND ([esd.md](esd.md)); 100 nF on V_CC.
+Circuit: ESP32 `LED_DATA` (100 k to GND) → A; Y → **100 Ω** → J5 pin 2; TSD05C from the J5 pin to GND ([esd.md](esd.md)); 100 nF on V_CC.
 - V_IH 2.03 V at 5 V vs ESP32 ≥ 2.64 V ✓; V_OH ≥ V_CC − 0.1 at light load ✓ R5.
 - Series R: source termination ≈ Z0 (≈ 100 Ω twisted ⚠️) − driver ≈ 40 Ω; 100 Ω also limits ESD current; τ ≈ 150 Ω × 100 pF = 15 ns ≪ 350 ns bit pulse ✓. ⚠️ Check edges at the first pixel; 68–220 Ω is the tuning range.
 - Cable: DATA twisted with GND.

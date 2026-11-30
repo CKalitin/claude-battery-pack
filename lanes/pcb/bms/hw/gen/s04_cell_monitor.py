@@ -42,7 +42,7 @@ def para(s, text, x, y, size=1.0):
 
 
 def spec(sh):
-    def r_yageo(value, size="0402", **kw):
+    def r_yageo(value, size="0603", **kw):
         return sh.R(value, size=size, datasheet=DS_YAGEO_R, **kw)
 
     def r_erj(value, mpn, size="0603"):
@@ -82,7 +82,7 @@ def spec(sh):
     sh.r_bat = r_erj("100", "ERJ-PA3F1000V")
     sh.c_bat = sh.C("1u", "50V", "X7R", "0805", mpn="CC0805KKX7R9BB105", mfr="Yageo",
                     datasheet=DS_YAGEO_X7R)
-    sh.c_bat_hf = sh.C("100p", "50V", "C0G", "0402", mpn="CC0402JRNPO9BN101", mfr="Yageo",
+    sh.c_bat_hf = sh.C("100p", "50V", "C0G", "0603", mpn="CC0603JRNPO9BN101", mfr="Yageo",
                        datasheet=DS_YAGEO_C0G)
     sh.tp_bat = sh.TP("TP_BAT")
     sh.conn("+BATT", (sh.d_bat, 1))
@@ -128,7 +128,7 @@ def spec(sh):
                        "bms:Diodes_SOT89-3", "FCX491ATA", "Diodes Incorporated",
                        Description="NPN 40 V 1 A, SOT-89: 1 = B, 2 = C (tab), 3 = E")
     sh.r_breg = r_yageo("10M")
-    sh.c_regin = c_samsung("22n", "50V", "0402", "CL05B223KB5NNNC")
+    sh.c_regin = c_samsung("22n", "50V", "0603", "CL10B223KB8NNNC")
     sh.conn("+BATT", (sh.d_col, 1))
     sh.conn("COL_D", (sh.d_col, 3), (sh.r_col, 1))
     sh.conn("REG_C", (sh.r_col, 2), (sh.c_col, 1), (q, 2))
@@ -142,8 +142,8 @@ def spec(sh):
     sh.ts = []
     for (port, net), pin in zip(TS, (21, 23, 30)):
         r = r_erj("1k", "ERJ-PA3F1001V")
-        c = sh.C("1n", "50V", "X7R", "0402", mpn="GRM155R71H102KA01D", mfr="Murata",
-                 datasheet=DS_GRM1N)
+        c = sh.C("1n", "50V", "X7R", "0603", mpn="CC0603KRX7R9BB102", mfr="Yageo",
+                 datasheet=DS_YAGEO_X7R)
         sh.ts.append((port, net, r, c))
         sh.conn(port, (r, 1))
         sh.conn(net, (r, 2), (c, 1), (u, pin))
@@ -153,7 +153,7 @@ def spec(sh):
     b = sh.u_miso = sh.part("U", "Logic_LevelTranslator:SN74LV1T34DBV", "SN74LV1T34DBVR",
                             "Package_TO_SOT_SMD:SOT-23-5", "SN74LV1T34DBVR",
                             "Texas Instruments", Description="single buffer level shifter")
-    sh.c_miso = sh.C("100n", "50V", "X7R", "0402", datasheet=DS_YAGEO_X7R)
+    sh.c_miso = sh.C("100n", "50V", "X7R", "0603", datasheet=DS_YAGEO_X7R)
     sh.r_miso = r_yageo("100k")
     sh.r_cs = r_yageo("100k")
     sh.r_alert = r_yageo("100k")
@@ -166,9 +166,9 @@ def spec(sh):
     sh.nc_pins(b, 1)
 
     # ---- button -----------------------------------------------------------------
-    sh.d_esd = sh.part("D", "Device:D_TVS", "TPD1E10B09DPYR",
-                       "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm", "TPD1E10B09DPYR",
-                       "Texas Instruments", Description="ESD, +/-9 V, <= 100 nA at 5 V")
+    sh.d_esd = sh.part("D", "Device:D_TVS", "TSD12CDYFR",
+                       "Diode_SMD:D_SOD-323", "TSD12CDYFR",
+                       "Texas Instruments", Description="ESD, bidirectional, 12 V, <= 10 nA")
     sh.r_btn = r_yageo("1k")
     sh.d_btn = bas116()
     sh.r_btn_pu = r_yageo("100k")

@@ -34,12 +34,12 @@ def spec(sh):
     u = sh.u_buck = sh.part("U", "bms:LMR60430", "LMR604305SBRAKRQ1",
                             "bms:TI_RAK0009A_WQFN-HR-9_2.5x2mm", "LMR604305SBRAKRQ1",
                             "Texas Instruments")
-    sh.c_inhf = sh.C("100n", "50V", "X7R", "0402")
+    sh.c_inhf = sh.C("100n", "50V", "X7R", "0603")
     sh.c_in1 = sh.C("4.7u", "50V", "X7R", "1206")
     sh.c_in2 = sh.C("4.7u", "50V", "X7R", "1206")
     sh.r_en = sh.R("100k")
     sh.r_rt = sh.R("33.2k")
-    sh.c_boot = sh.C("100n", "50V", "X7R", "0402")
+    sh.c_boot = sh.C("100n", "50V", "X7R", "0603")
     sh.l1 = sh.part("L", "Device:L", "3.3uH 5A", "Inductor_SMD:L_Bourns_SRP5030T",
                     "SRP5030TA-3R3M", "Bourns", Description="3.3 uH, Isat 8 A, DCR 38 mOhm")
     sh.c_out1 = sh.C("22u", "16V", "X7R", "1206")
@@ -59,12 +59,12 @@ def spec(sh):
     m = sh.u_mux = sh.part("U", "Power_Management:TPS2116DRL", "TPS2116DRLR",
                            "Package_TO_SOT_SMD:SOT-583-8", "TPS2116DRLR", "Texas Instruments")
     sh.r_link = sh.R("0", size="0603", Description="bring-up link: lift to check 5 V before the 3V3 domain sees it")
-    sh.r_pr1t = sh.R("301k", mpn="ERJ-2RKF3013X", mfr="Panasonic")  # Yageo 301k 0402 not stocked (DigiKey 2026-11-29)
+    sh.r_pr1t = sh.R("301k", mpn="ERJ-3EKF3013V", mfr="Panasonic")  # Yageo 301k 0603 not stocked (DigiKey 2026-11-29)
     sh.r_pr1b = sh.R("100k")
-    sh.c_vb_hf = sh.C("100n", "50V", "X7R", "0402")
+    sh.c_vb_hf = sh.C("100n", "50V", "X7R", "0603")
     sh.r_vb_damp = sh.R("1.8", size="0805", mpn="CRCW08051R80FKEA", mfr="Vishay Dale")
     sh.c_vb_bulk = sh.C("4.7u", "16V", "X7R", "0805")
-    sh.c_vin1 = sh.C("100n", "50V", "X7R", "0402")
+    sh.c_vin1 = sh.C("100n", "50V", "X7R", "0603")
     sh.conn("+5V", (sh.r_link, 1))
     sh.conn("5V_MUX", (sh.r_link, 2), (m, 3), (m, 5), (sh.r_pr1t, 1), (sh.c_vin1, 1))
     sh.conn("GND", (sh.c_vin1, 2))
@@ -84,7 +84,7 @@ def spec(sh):
     sh.conn("V_LDO", (l, 3), (sh.c_ldo_in, 1))
     sh.conn("+3V3", (l, 2), (sh.c_ldo_out, 1))
     sh.conn("GND", (l, 1), (sh.c_ldo_in, 2), (sh.c_ldo_out, 2))
-    sh.c_mux_out = sh.C("100n", "50V", "X7R", "0402")      # TPS2116 10.1: output cap at the pins; C310 (22u) sits at the LDO
+    sh.c_mux_out = sh.C("100n", "50V", "X7R", "0603")      # TPS2116 10.1: output cap at the pins; C310 (22u) sits at the LDO
     sh.conn("V_LDO", (sh.c_mux_out, 1))
     sh.conn("GND", (sh.c_mux_out, 2))
     sh.flag_3 = sh.part("#FLG", "power:PWR_FLAG", "PWR_FLAG", "", "", "", datasheet="~")

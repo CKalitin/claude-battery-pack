@@ -37,8 +37,8 @@ def spec(sh):
     u = sh.u = sh.part("U", "Logic_LevelTranslator:TXU0304PW", "TXU0304PWR",
                        "Package_SO:TSSOP-14_4.4x5mm_P0.65mm", "TXU0304PWR",
                        "Texas Instruments", Description="4-channel level translator, 3 out + 1 in")
-    sh.c_a = sh.C("100n", "50V", "X7R", "0402", datasheet=DS_YAGEO_X7R)
-    sh.c_b = sh.C("100n", "50V", "X7R", "0402", datasheet=DS_YAGEO_X7R)
+    sh.c_a = sh.C("100n", "50V", "X7R", "0603", datasheet=DS_YAGEO_X7R)
+    sh.c_b = sh.C("100n", "50V", "X7R", "0603", datasheet=DS_YAGEO_X7R)
     sh.r_nss_pu = r("100k")
     sh.r_oe = r("10k")
     sh.r_ser = {b: r("100") for _a_net, b, _a, _b in CH}

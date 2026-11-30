@@ -1,15 +1,15 @@
 {
   "bms.kicad_sch": "8d7cec500e8f23edbf189b7a96f29e46478706267a913e6174ef3642ae383e4b",
   "s02_connectors.kicad_sch": "40391d2de0b399765b72927b2ed9e21fa6efaf51d95a9297d1bec53b68c6fff2",
-  "s03_power.kicad_sch": "a05f0f5e28a3eba1c5eeba63212af36ce8872652f7fa743cda04fe6db3b9b398",
-  "s04_cell_monitor.kicad_sch": "070d0a8c09ef40c24bab3db57d2e2d6d59a19e1e8191140fdaa50f48afcfaa5b",
-  "s05_mcu.kicad_sch": "b8c1c5a0e4191249cb947b3ae828418c6a47021e19b8ab8c27ffe27f9005ce98",
-  "s06_usb.kicad_sch": "5654d99f218574a45475d2c06b2471b98e6f2c9233b47d8a2f5145d6585d9604",
-  "s07_shunt.kicad_sch": "2a7a6983eaf3dd2b1b45041c1a7c81476a6692e28908998734a99737d1961f23",
-  "s08_contactor.kicad_sch": "0eea6b4f883f2f49932c29cf5b2103b87b3667607277188469d7b7e1d4efa6e5",
-  "s09_precharge.kicad_sch": "1ec3961798bdc5e15b0018236f127a0b65ceb350c203f2da8d0412c2ba23f45b",
-  "s10_charger_relay.kicad_sch": "eefee5f37b3c7c46a92c5676449d4f9dd7fdaf222937b0a840e01995aba8a680",
-  "s11_inverter_remote.kicad_sch": "56e65e9bd94154bba634bec3055e1c8f1a23a8fd22e786942752a01236807a3c",
-  "s12_led_output.kicad_sch": "000c9021bc5f891619c1e4253211a27498756bb6af10e091d13b19666310f325",
-  "s13_analog_sense.kicad_sch": "10be5f6b2a9f5d4d617ac8de16e0730cc9168eb32d2e747ff7484697dfe24c27"
+  "s03_power.kicad_sch": "5feba2ee3760fa8cb5a3e298758f7380e186a1114e662a4979762694031eb775",
+  "s04_cell_monitor.kicad_sch": "5eae83ee857bf714039ebd04ce8b5a5c885098f33ed38beafe3ea630cf10925e",
+  "s05_mcu.kicad_sch": "e17bfe426406f621d536f00b3ca590bcbfc3c2c6532aa9d6d3af3ee4121d5671",
+  "s06_usb.kicad_sch": "2e0a143f224168998df57134cf5fbe2a0794025da4a6912b8542cf655e17ecce",
+  "s07_shunt.kicad_sch": "ef07f609529e332b0abed6e3f85c5acd3d5f18ffc3fef767afe4c305e9c2a094",
+  "s08_contactor.kicad_sch": "4faa4200403aa9b77998b1e97c40246bae1ec3ae652f88ef95a60cba324d030f",
+  "s09_precharge.kicad_sch": "6a11506041152dde80f5c75b7ff87f6301d8decc9f6ef8ce4228b1f4d05744f5",
+  "s10_charger_relay.kicad_sch": "1da5349cf8f907600dcf99b8623c1920c9ad0f34aee73a2d2f118ddda090978b",
+  "s11_inverter_remote.kicad_sch": "51da36d3e3d83a9df53b80b10d2cd56bf5eab53f2db83e2d68d542480a07a4c7",
+  "s12_led_output.kicad_sch": "e437559bdac57ce709a57ce5b0fa362de1af65ef35336b4ff9c5856249908c0b",
+  "s13_analog_sense.kicad_sch": "9d7a0f947b553a345949cd390e5cf6ee6fd3056e09d13b3b7d004245051f0b79"
 }

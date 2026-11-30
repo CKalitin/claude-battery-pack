@@ -5717,7 +5717,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 302.26 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -5750,7 +5750,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-071KL"
+		(property "MPN" "RC0603FR-071KL"
 			(at 302.26 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -6074,7 +6074,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 158.75 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -6107,7 +6107,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 158.75 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -6118,7 +6118,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 158.75 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -8702,7 +8702,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 298.45 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -8735,7 +8735,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710ML"
+		(property "MPN" "RC0603FR-0710ML"
 			(at 298.45 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -8909,7 +8909,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 326.39 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -8920,7 +8920,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B223KB5NNN.do"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10B223KB8NNN.do"
 			(at 326.39 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -8942,7 +8942,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B223KB5NNNC"
+		(property "MPN" "CL10B223KB8NNNC"
 			(at 326.39 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -9664,7 +9664,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 123.19 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -9697,7 +9697,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 123.19 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -9708,7 +9708,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 123.19 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -9946,7 +9946,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 105.41 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -9979,7 +9979,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 105.41 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -9990,7 +9990,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 105.41 138.43 0)
 			(hide yes)
 			(show_name no)
@@ -10451,7 +10451,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 383.54 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -10462,7 +10462,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H102KA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V"
 			(at 383.54 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -10484,7 +10484,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71H102KA01D"
+		(property "MPN" "CC0603KRX7R9BB102"
 			(at 383.54 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -10495,7 +10495,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 383.54 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -10565,7 +10565,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 337.82 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -10576,7 +10576,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H102KA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V"
 			(at 337.82 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -10598,7 +10598,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71H102KA01D"
+		(property "MPN" "CC0603KRX7R9BB102"
 			(at 337.82 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -10609,7 +10609,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 337.82 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -10780,7 +10780,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 118.11 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -10813,7 +10813,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402JRNPO9BN101"
+		(property "MPN" "CC0603JRNPO9BN101"
 			(at 118.11 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -10968,7 +10968,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 49.53 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -11001,7 +11001,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 49.53 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -11012,7 +11012,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 49.53 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -11371,7 +11371,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 80.01 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -11404,7 +11404,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 80.01 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -11633,7 +11633,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 292.1 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -11644,7 +11644,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H102KA01-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V"
 			(at 292.1 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -11666,7 +11666,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R71H102KA01D"
+		(property "MPN" "CC0603KRX7R9BB102"
 			(at 292.1 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -11677,7 +11677,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Yageo"
 			(at 292.1 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -12135,7 +12135,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TPD1E10B09DPYR"
+		(property "Value" "TSD12CDYFR"
 			(at 283.72 207.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12146,7 +12146,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"
+		(property "Footprint" "Diode_SMD:D_SOD-323"
 			(at 280.67 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -12157,7 +12157,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd1e10b09.pdf"
+		(property "Datasheet" "~"
 			(at 280.67 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -12168,7 +12168,7 @@
 				)
 			)
 		)
-		(property "Description" "ESD, +/-9 V, <= 100 nA at 5 V"
+		(property "Description" "ESD, bidirectional, 12 V, <= 10 nA"
 			(at 280.67 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -12179,7 +12179,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPD1E10B09DPYR"
+		(property "MPN" "TSD12CDYFR"
 			(at 280.67 205.74 0)
 			(hide yes)
 			(show_name no)
@@ -12323,7 +12323,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 336.55 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -12356,7 +12356,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 336.55 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -12367,7 +12367,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 336.55 193.04 0)
 			(hide yes)
 			(show_name no)

@@ -79,7 +79,11 @@ def _yageo_code(value):
     return f"{v}{mult}"
 
 
-def r_mpn(value, size="0402", tol="F"):
+# Yageo RC0603 values DigiKey had none of (2026-11-30), same 1 % 0603 from a second maker. Minimum passive size 0603 (Chris 2026-11-30, B25).
+R_ALT = {("100k", "0603"): ("CRCW0603100KFKEA", "Vishay Dale"), ("15k", "0603"): ("ERJ-3EKF1502V", "Panasonic")}
+
+
+def r_mpn(value, size="0603", tol="F"):
     """Yageo RC-series thick film, 1 % (tol F) or 5 % (J, used for 0 Ω)."""
     code = _yageo_code(value)
     if value.strip() in ("0", "0R"):
@@ -89,12 +93,10 @@ def r_mpn(value, size="0402", tol="F"):
 
 # Capacitors used on this board: (value, voltage, dielectric, size) -> (MPN, manufacturer)
 CAPS = {
-    ("100n", "50V", "X7R", "0402"): ("CC0402KRX7R9BB104", "Yageo"),
-    ("10n", "50V", "X7R", "0402"): ("CC0402KRX7R9BB103", "Yageo"),
-    ("1n", "50V", "C0G", "0402"): ("GRM1555C1H102JA01D", "Murata"),
-    ("22n", "50V", "X7R", "0402"): ("CC0402KRX7R9BB223", "Yageo"),
-    ("47n", "50V", "X7R", "0402"): ("CC0402KRX7R9BB473", "Yageo"),
-    ("220n", "25V", "X7R", "0402"): ("CC0402KRX7R8BB224", "Yageo"),  # ⚠️ check 25 V vs use
+    ("100n", "50V", "X7R", "0603"): ("CC0603KRX7R9BB104", "Yageo"),
+    ("10n", "50V", "X7R", "0603"): ("CC0603KRX7R9BB103", "Yageo"),
+    ("1n", "50V", "C0G", "0603"): ("GRM1885C1H102JA01D", "Murata"),
+    ("47n", "50V", "X7R", "0603"): ("CC0603KRX7R9BB473", "Yageo"),
     ("1u", "25V", "X7R", "0603"): ("CC0603KRX7R8BB105", "Yageo"),
     ("2.2u", "25V", "X7R", "0603"): ("CC0603KRX7R8BB225", "Yageo"),  # ⚠️ check availability
     ("4.7u", "16V", "X7R", "0805"): ("CL21B475KOFNNNE", "Samsung"),
@@ -134,15 +136,15 @@ class SheetSpec:
                                mfr=mfr, datasheet=datasheet, dnp=dnp, fields=fields)
         return ref
 
-    def R(self, value, size="0402", mpn=None, mfr=None, note=None, **fields):
+    def R(self, value, size="0603", mpn=None, mfr=None, note=None, **fields):
         """Resistor. value like '10k', '33.2k', '100', '2.2M'. Shown value gets the unit style
         KiCad readers expect ('10k', '100R')."""
         shown = value if value[-1] in "kKMR" else value + "R"
         if mpn is None:
-            mpn, mfr = r_mpn(value, size), "Yageo"
+            mpn, mfr = R_ALT.get((value, size)) or (r_mpn(value, size), "Yageo")
         return self.part("R", "Device:R", shown, FP_R[size], mpn, mfr or "", **fields)
 
-    def C(self, value, voltage="50V", diel="X7R", size="0402", mpn=None, mfr=None, **fields):
+    def C(self, value, voltage="50V", diel="X7R", size="0603", mpn=None, mfr=None, **fields):
         if mpn is None:
             key = (value, voltage, diel, size)
             if key not in CAPS:

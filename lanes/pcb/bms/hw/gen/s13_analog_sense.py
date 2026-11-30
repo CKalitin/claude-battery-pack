@@ -36,15 +36,15 @@ def spec(sh):
         return sh.R(value, datasheet=DS_YAGEO_R)
 
     def c100n():
-        return sh.C("100n", "50V", "X7R", "0402", datasheet=DS_YAGEO_X7R)
+        return sh.C("100n", "50V", "X7R", "0603", datasheet=DS_YAGEO_X7R)
 
     sh.ch = []
     for _title, port, adc in CHANNELS:
         ch = dict(rb=r("33k"), rs=r("10k"), c=c100n())
         node = port
         if port is None:
-            ch["ntc"] = sh.part("TH", "Device:Thermistor_NTC", "NCU15XH103F6SRC",
-                                "Resistor_SMD:R_0402_1005Metric", "NCU15XH103F6SRC", "Murata",
+            ch["ntc"] = sh.part("TH", "Device:Thermistor_NTC", "NCU18XH103F6SRB",
+                                "Resistor_SMD:R_0603_1608Metric", "NCU18XH103F6SRB", "Murata",
                                 Description="NTC 10 k 1 %, B25/85 3434 K")
             node = "BOARD_NTC"
             sh.conn(node, (ch["ntc"], 1))

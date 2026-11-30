@@ -239,14 +239,14 @@ class Router:
             self.prune(net)
             r = self.route(net)
             if r is None:
-                print(f"   nego: no path for {n}"); return False
+                print(f"   nego: no path for {n}", flush=True); fails += 1; continue
             for m in sorted(r):
                 self.prune(self.b.FindNet(m))
                 if m not in queue: queue.append(m)
             if r: print(f"   nego: {n} ripped {sorted(r)} (total {self.rips})", flush=True)
             if self.rips > MAXRIP:
-                print("   nego: gave up"); return False
-        return True
+                print("   nego: gave up", queue); return False
+        return not fails
 
 
 def main():
@@ -256,7 +256,7 @@ def main():
         names = [x for x in {t.GetNetname() for t in r.b.GetTracks() if t.GetNetClassName() == "Default" and t.GetNetname() != "GND"}
                  if len([c for c in r.comps(r.b.FindNet(x)) if any(i.GetClass() == "PAD" for i in c)]) > 1]
     ok = r.run(names)
-    if ok:
+    if ok or os.environ.get("NEGO_KEEP"):           # NEGO_KEEP: save a partial result
         R.fill(r.b); pcbnew.SaveBoard(R.PCB, r.b)
     sys.exit(0 if ok else 2)
 

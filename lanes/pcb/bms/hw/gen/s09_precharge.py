@@ -21,8 +21,8 @@ def _fet(sh):
 def _channel(sh, r_base):
     c = {}
     c["r_gs"] = sh.R("100k")
-    c["c_gs"] = sh.C("1n", "50V", "C0G", "0402")
-    c["r_g"] = sh.R("27k", mpn="CRCW040227K0FKED", mfr="Vishay Dale")
+    c["c_gs"] = sh.C("1n", "50V", "C0G", "0603")
+    c["r_g"] = sh.R("27k", mpn="CRCW060327K0FKEA", mfr="Vishay Dale")
     c["t"] = sh.part("Q", "Transistor_BJT:MMBT3904", "MMBT3904LT1G",
                      "Package_TO_SOT_SMD:SOT-23", "MMBT3904LT1G", "onsemi")
     c["r_b"] = sh.R(r_base)
@@ -36,10 +36,10 @@ def spec(sh):
     sh.c2 = _channel(sh, "33k")
     # diode pump in front of channel 2
     sh.r_s = sh.R("1k")
-    sh.c_c = sh.C("10n", "50V", "X7R", "0402")
+    sh.c_c = sh.C("10n", "50V", "X7R", "0603")
     sh.d_p = sh.part("D", "Diode:BAT54S", "BAT54S", "Package_TO_SOT_SMD:SOT-23",
                      "BAT54SLT1G", "onsemi")
-    sh.c_r = sh.C("100n", "50V", "X7R", "0402")
+    sh.c_r = sh.C("100n", "50V", "X7R", "0603")
     sh.r_bl = sh.R("100k")
     # load side
     sh.r_pre = sh.part("R", "Device:R", "10R 5W",

@@ -2004,7 +2004,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 135.89 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -2037,7 +2037,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 135.89 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -2107,7 +2107,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 127 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -2140,7 +2140,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0733KL"
+		(property "MPN" "RC0603FR-0733KL"
 			(at 127 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -2506,7 +2506,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 127 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -2539,7 +2539,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0733KL"
+		(property "MPN" "RC0603FR-0733KL"
 			(at 127 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -2762,7 +2762,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 64.77 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -2795,7 +2795,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 64.77 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -2865,7 +2865,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 144.78 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2898,7 +2898,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 144.78 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -3302,7 +3302,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 64.77 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -3335,7 +3335,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 64.77 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -3685,7 +3685,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 55.88 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -3718,7 +3718,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0733KL"
+		(property "MPN" "RC0603FR-0733KL"
 			(at 55.88 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -3891,7 +3891,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 144.78 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -3924,7 +3924,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 144.78 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -4005,7 +4005,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 245.11 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -4038,7 +4038,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 245.11 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -4182,7 +4182,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "NCU15XH103F6SRC"
+		(property "Value" "NCU18XH103F6SRB"
 			(at 50.925 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4193,7 +4193,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 55.88 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4204,7 +4204,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/-/media/webrenewal/products/thermistor/ntc/ncu/ncu15-s.ashx?la=en-us&cvid=20230317010443000000"
+		(property "Datasheet" "~"
 			(at 55.88 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4226,7 +4226,7 @@
 				)
 			)
 		)
-		(property "MPN" "NCU15XH103F6SRC"
+		(property "MPN" "NCU18XH103F6SRB"
 			(at 55.88 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4296,7 +4296,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 73.66 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -4329,7 +4329,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 73.66 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -4408,7 +4408,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 135.89 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -4441,7 +4441,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 135.89 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -4511,7 +4511,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 73.66 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4544,7 +4544,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 73.66 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -4699,7 +4699,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 55.88 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -4732,7 +4732,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0733KL"
+		(property "MPN" "RC0603FR-0733KL"
 			(at 55.88 57.15 0)
 			(hide yes)
 			(show_name no)

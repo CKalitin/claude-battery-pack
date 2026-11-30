@@ -2576,7 +2576,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 99.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -2609,7 +2609,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "RC0603FR-0710KL"
 			(at 99.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -2679,7 +2679,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 50.8 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2712,7 +2712,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 50.8 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -2791,7 +2791,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 234.95 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -2824,7 +2824,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "RC0603FR-07100RL"
 			(at 234.95 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -2883,7 +2883,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TPD1E10B09DPYR"
+		(property "Value" "TSD05CDYFR"
 			(at 251.97 87.63 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2894,7 +2894,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"
+		(property "Footprint" "Diode_SMD:D_SOD-323"
 			(at 248.92 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -2905,7 +2905,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd1e10b09.pdf"
+		(property "Datasheet" "~"
 			(at 248.92 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -2916,7 +2916,7 @@
 				)
 			)
 		)
-		(property "Description" "bidirectional ESD, 9 V, 10 pF"
+		(property "Description" "bidirectional ESD, 5.5 V, 4 pF"
 			(at 248.92 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -2927,7 +2927,7 @@
 				)
 			)
 		)
-		(property "MPN" "TPD1E10B09DPYR"
+		(property "MPN" "TSD05CDYFR"
 			(at 248.92 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -3071,7 +3071,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 96.52 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -3104,7 +3104,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07787RL"
+		(property "MPN" "RC0603FR-07787RL"
 			(at 96.52 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -3584,7 +3584,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 228.6 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -3617,7 +3617,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0603KRX7R9BB104"
 			(at 228.6 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -3772,7 +3772,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 55.88 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -3805,7 +3805,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB473"
+		(property "MPN" "CC0603KRX7R9BB473"
 			(at 55.88 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -3886,7 +3886,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 193.04 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -3919,7 +3919,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "CRCW0603100KFKEA"
 			(at 193.04 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -3930,7 +3930,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 193.04 83.82 0)
 			(hide yes)
 			(show_name no)
