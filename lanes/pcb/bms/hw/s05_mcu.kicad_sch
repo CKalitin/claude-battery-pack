@@ -2613,17 +2613,6 @@
 		)
 		(uuid "bf27b0c9-8d2b-5dc1-abf5-57689f7e8095")
 	)
-	(hierarchical_label "AC_SENSE_ADC"
-		(shape input)
-		(at 71.12 77.47 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "043026dc-ffb5-5ba8-9403-f7fcb09c8a84")
-	)
 	(hierarchical_label "USB_D_N"
 		(shape bidirectional)
 		(at 111.76 77.47 0)
@@ -2635,27 +2624,16 @@
 		)
 		(uuid "09443818-8eae-585e-9f44-bb4c9a464e37")
 	)
-	(hierarchical_label "SH_OC"
+	(hierarchical_label "BOARD_NTC_ADC"
 		(shape input)
-		(at 111.76 87.63 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0a76d1a5-eb63-514e-b314-d028f7e67de8")
-	)
-	(hierarchical_label "BQ_MOSI"
-		(shape output)
-		(at 71.12 102.87 180)
+		(at 71.12 92.71 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "11c0da05-c29a-528a-854c-44ac04666bd5")
+		(uuid "0b4eb6e3-5c38-536c-984f-1292df1f5465")
 	)
 	(hierarchical_label "PRE_EN1"
 		(shape output)
@@ -2668,16 +2646,27 @@
 		)
 		(uuid "16ee4176-1299-5c67-9cc9-2f27468d03ae")
 	)
-	(hierarchical_label "LED_FLT"
+	(hierarchical_label "FLEX_NTC5_ADC"
 		(shape input)
-		(at 111.76 113.03 0)
+		(at 71.12 90.17 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "185d8353-0320-5148-a9a2-5751559e4c87")
+	)
+	(hierarchical_label "CHG_RLY_EN"
+		(shape output)
+		(at 111.76 110.49 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "1a49ca0a-9755-5c63-a86d-fbfbb4bf0836")
+		(uuid "1c0426f6-38f2-55d3-8ce2-b220f080f3c9")
 	)
 	(hierarchical_label "LED_EN"
 		(shape output)
@@ -2690,82 +2679,93 @@
 		)
 		(uuid "1e75b1dd-c154-56fc-9aee-31c63326dbe6")
 	)
+	(hierarchical_label "BQ_MOSI"
+		(shape output)
+		(at 111.76 72.39 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "26408926-6237-5b16-a255-46084c20a7d7")
+	)
+	(hierarchical_label "BUTTON"
+		(shape input)
+		(at 71.12 102.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3b38df81-c142-548f-8b62-b5e67cb8ad6a")
+	)
+	(hierarchical_label "INV_STATE"
+		(shape input)
+		(at 71.12 105.41 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3ba3ff52-ac87-5ba7-999c-4e6da6fd99d4")
+	)
+	(hierarchical_label "LED_FLT"
+		(shape input)
+		(at 111.76 95.25 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3c8341fc-32e6-5915-a7d2-b47b9d2fec14")
+	)
+	(hierarchical_label "SH_NSS"
+		(shape output)
+		(at 111.76 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4312350a-ad1d-5d26-9573-8e780bedcd77")
+	)
+	(hierarchical_label "BQ_MISO"
+		(shape input)
+		(at 71.12 100.33 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "56ff1317-6b8e-537f-9ae6-193bdedf6152")
+	)
 	(hierarchical_label "INV_RESET"
 		(shape output)
-		(at 111.76 100.33 0)
+		(at 111.76 113.03 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "5682c2ba-1d2a-5d24-9e9c-1bd3bd440d2c")
+		(uuid "6d57a8e1-e03c-5552-b0e7-4fae02b0ba7b")
 	)
-	(hierarchical_label "BQ_CS"
+	(hierarchical_label "LED_DATA"
 		(shape output)
-		(at 71.12 107.95 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "607131ce-3e8b-526c-972e-041a832d8c4c")
-	)
-	(hierarchical_label "SNS_RLY"
-		(shape input)
-		(at 71.12 95.25 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6515ec72-51d1-5b7a-8897-e63d228691cb")
-	)
-	(hierarchical_label "SNS_GV14"
-		(shape input)
-		(at 71.12 92.71 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "69807300-a550-5dca-b70f-09c4202d58a7")
-	)
-	(hierarchical_label "BOX_NTC_ADC"
-		(shape input)
-		(at 71.12 82.55 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7553e6eb-fa4f-54f2-9960-31303f89a6df")
-	)
-	(hierarchical_label "CHG_RLY_EN"
-		(shape output)
-		(at 111.76 102.87 0)
+		(at 111.76 97.79 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "79cfdafe-cdbc-5e82-9e8c-3e3424fad86d")
-	)
-	(hierarchical_label "BOARD_NTC_ADC"
-		(shape input)
-		(at 71.12 90.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "837f3371-7a38-55bd-af0f-330acfe1f7ea")
+		(uuid "7d62ef5c-d531-5cec-a7a2-c2eafae459f9")
 	)
 	(hierarchical_label "IMD_ADC"
 		(shape input)
@@ -2789,38 +2789,16 @@
 		)
 		(uuid "8c21eb17-5adc-52fe-9f99-e9d37df8a8fe")
 	)
-	(hierarchical_label "BQ_ALERT"
-		(shape input)
-		(at 71.12 110.49 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "8f2bd258-927f-5e97-a472-f8a9268e6b22")
-	)
-	(hierarchical_label "SH_MOSI"
-		(shape output)
-		(at 111.76 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9289fce1-200a-5e18-b5fc-a78bbee174f6")
-	)
 	(hierarchical_label "INV_SET"
 		(shape output)
-		(at 111.76 97.79 0)
+		(at 111.76 82.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "9841d436-2717-5c98-a31c-0c950113ff46")
+		(uuid "8c55e0c6-8074-500a-a9d9-c4c2de5a1e67")
 	)
 	(hierarchical_label "SNS_PRE"
 		(shape input)
@@ -2833,62 +2811,29 @@
 		)
 		(uuid "9c1bf313-9d01-5739-a78d-85f00fcc4faa")
 	)
-	(hierarchical_label "BQ_MISO"
+	(hierarchical_label "SH_OC"
 		(shape input)
-		(at 71.12 105.41 180)
+		(at 71.12 107.95 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "a4e52a67-4779-5e30-9218-d28b518397fe")
+		(uuid "9c814fe0-4d39-53d9-843d-ca0f7bbac76d")
 	)
-	(hierarchical_label "FLEX_NTC5_ADC"
-		(shape input)
-		(at 71.12 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a50bc71c-f38b-5eb5-a77a-d4d6e3853c58")
-	)
-	(hierarchical_label "LED_DATA"
+	(hierarchical_label "PRE_PUMP"
 		(shape output)
-		(at 111.76 110.49 0)
+		(at 111.76 102.87 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "af0cc69e-2a6e-5dbb-8cbf-1d9ff1c8dc18")
-	)
-	(hierarchical_label "SH_MISO"
-		(shape input)
-		(at 111.76 82.55 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ba0fcbb4-2285-5648-8238-4fd0fab1c4d1")
+		(uuid "9dea6c62-1731-5c68-aad0-bc01f3cc18a9")
 	)
 	(hierarchical_label "SH_SCK"
-		(shape output)
-		(at 111.76 72.39 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "be7dcb55-40ad-5153-b119-1d579224f072")
-	)
-	(hierarchical_label "GV14_EN"
 		(shape output)
 		(at 111.76 90.17 0)
 		(effects
@@ -2897,31 +2842,64 @@
 			)
 			(justify left)
 		)
-		(uuid "c9303679-612c-5f19-a953-5f4b7acb6ddc")
-	)
-	(hierarchical_label "INV_STATE"
-		(shape input)
-		(at 111.76 95.25 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "cf783d74-1a60-567f-805d-82920dd3d648")
+		(uuid "ad31022d-89e9-5cf3-a334-d23ae62bf12e")
 	)
 	(hierarchical_label "BQ_SCLK"
 		(shape output)
-		(at 71.12 100.33 180)
+		(at 71.12 110.49 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "ded335c8-784e-5e26-a5ee-94caace882ab")
+		(uuid "b3a9665a-b7ea-53ae-a10d-30bd6038011e")
 	)
-	(hierarchical_label "BUTTON"
+	(hierarchical_label "SNS_GV14"
+		(shape input)
+		(at 71.12 82.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b57feb33-4751-58a2-b308-10725a406545")
+	)
+	(hierarchical_label "BOX_NTC_ADC"
+		(shape input)
+		(at 71.12 85.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b6d365ab-ed2e-5c95-bdcf-327a3a66e5f4")
+	)
+	(hierarchical_label "SNS_RLY"
+		(shape input)
+		(at 71.12 77.47 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c09265c8-43c9-5b17-b167-91374b3d0df5")
+	)
+	(hierarchical_label "SH_MOSI"
+		(shape output)
+		(at 111.76 87.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c1943969-ab40-5742-90ef-08b852b6e0e3")
+	)
+	(hierarchical_label "BQ_ALERT"
 		(shape input)
 		(at 71.12 97.79 180)
 		(effects
@@ -2930,7 +2908,40 @@
 			)
 			(justify right)
 		)
-		(uuid "ea6eb186-d826-5933-9f6c-2f59a576ca00")
+		(uuid "c2154694-6694-5e6b-9090-b306fee1abf9")
+	)
+	(hierarchical_label "GV14_EN"
+		(shape output)
+		(at 111.76 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cee625ab-6c19-5531-b96b-52f713f4faf3")
+	)
+	(hierarchical_label "FLEX_NTC4_ADC"
+		(shape input)
+		(at 71.12 87.63 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cf7ec1ff-8507-559f-af4d-83eb1bc7e6f6")
+	)
+	(hierarchical_label "SH_MISO"
+		(shape input)
+		(at 111.76 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ddc51be2-5fa5-57f8-bb05-9196f2bc2332")
 	)
 	(hierarchical_label "USB_D_P"
 		(shape bidirectional)
@@ -2943,38 +2954,27 @@
 		)
 		(uuid "ed99ba3d-cf90-560c-bcc1-55a3309af6bd")
 	)
-	(hierarchical_label "SH_NSS"
-		(shape output)
-		(at 111.76 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ef8dd650-1138-5178-a0ed-19b2af1054af")
-	)
-	(hierarchical_label "FLEX_NTC4_ADC"
+	(hierarchical_label "AC_SENSE_ADC"
 		(shape input)
-		(at 71.12 85.09 180)
+		(at 71.12 95.25 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "f81101f0-cbc9-5920-9357-b3a063bfbb6b")
+		(uuid "eec3e1b9-22ac-5a1b-beec-dc5b6e731d60")
 	)
-	(hierarchical_label "PRE_PUMP"
+	(hierarchical_label "BQ_CS"
 		(shape output)
-		(at 111.76 92.71 0)
+		(at 111.76 74.93 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "f9f02f5f-739f-58fc-b2dc-8a9b10872005")
+		(uuid "fd30fa3d-2343-5cef-a47a-591438d32f5a")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5080,25 +5080,25 @@
 		(dnp no)
 		(uuid "eb0bdf0d-b275-5eab-b563-f20fc213ff1c")
 		(property "Reference" "R501"
-			(at 45.464 74.93 0)
+			(at 51.056 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "100k"
-			(at 45.464 77.47 0)
+			(at 51.056 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Footprint" "bms:R_0603_1608Metric_NoBody"

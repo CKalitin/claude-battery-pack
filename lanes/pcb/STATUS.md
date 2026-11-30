@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS rev B (215 x 65, board is its own bridge): waiting on main-battery for tail clearance, mid support, J203/J205 spots and connector pin counts (2x1 split would mis-mate)
+Current task: BMS rev B (215 x 65): schematic split, placement v1 (0 overlaps) and MCU pin swap done; power copper and routing next
 Blockers: Chris: PCBWay asks you to click Agree on its export-control / content statement before files can be uploaded (tab is open on the host Chromium, form filled; or reply "agree" and I will click it). Then I upload and get the firm price
-Next step: J203 split in schematic, re-place, MCU pin re-swap, route, silk, review; rev A order path on hold
-Last result: rev A tagged bms-revA (board bdf9dcf0, reviewed ORDER, not ordered); NextPCB rev A quote 787.70 USD + shipping
+Next step: power copper + zones, hand buses, route, silk, gates, independent review, fab; then re-quote (rev A order path on hold)
+Last result: rev B netlist matches, ERC 0 errors, crossings 115 -> 36; rev A kept as tag bms-revA
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

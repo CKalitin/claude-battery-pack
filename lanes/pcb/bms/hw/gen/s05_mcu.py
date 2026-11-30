@@ -8,16 +8,16 @@ TITLE = "5. MCU"
 PAPER = "A4"
 
 # module pin number -> net, in the order the pins sit on the symbol (top to bottom)
-LEFT = [("3", "EN"), ("27", "IO0"), ("39", "IMD_ADC"), ("38", "AC_SENSE_ADC"), ("15", "SNS_PRE"),
-        ("4", "BOX_NTC_ADC"), ("5", "FLEX_NTC4_ADC"), ("6", "FLEX_NTC5_ADC"),
-        ("7", "BOARD_NTC_ADC"), ("12", "SNS_GV14"), ("17", "SNS_RLY"), ("18", "BUTTON"),
-        ("19", "BQ_SCLK"), ("20", "BQ_MOSI"), ("21", "BQ_MISO"), ("22", "BQ_CS"),
-        ("8", "BQ_ALERT"), ("9", "BQ_RST_SHUT")]
-RIGHT = [("37", "TXD0"), ("36", "RXD0"), ("10", "SH_SCK"), ("11", "SH_MOSI"),
-         ("13", "USB_D_N"), ("14", "USB_D_P"), ("23", "SH_MISO"), ("28", "SH_NSS"),
-         ("29", "SH_OC"), ("30", "GV14_EN"), ("31", "PRE_PUMP"), ("32", "INV_STATE"),
-         ("33", "INV_SET"), ("34", "INV_RESET"), ("35", "CHG_RLY_EN"), ("26", "LED_EN"),
-         ("16", "PRE_EN1"), ("24", "LED_DATA"), ("25", "LED_FLT")]
+LEFT = [("3", "EN"), ("27", "IO0"), ("39", "IMD_ADC"), ("38", "SNS_RLY"), ("15", "SNS_PRE"),
+        ("4", "SNS_GV14"), ("5", "BOX_NTC_ADC"), ("6", "FLEX_NTC4_ADC"),
+        ("7", "FLEX_NTC5_ADC"), ("12", "BOARD_NTC_ADC"), ("17", "AC_SENSE_ADC"), ("18", "BQ_ALERT"),
+        ("19", "BQ_MISO"), ("20", "BUTTON"), ("21", "INV_STATE"), ("22", "SH_OC"),
+        ("8", "BQ_SCLK"), ("9", "BQ_RST_SHUT")]
+RIGHT = [("37", "TXD0"), ("36", "RXD0"), ("10", "BQ_MOSI"), ("11", "BQ_CS"),
+         ("13", "USB_D_N"), ("14", "USB_D_P"), ("23", "INV_SET"), ("28", "SH_MISO"),
+         ("29", "SH_MOSI"), ("30", "SH_SCK"), ("31", "SH_NSS"), ("32", "LED_FLT"),
+         ("33", "LED_DATA"), ("34", "GV14_EN"), ("35", "PRE_PUMP"), ("26", "LED_EN"),
+         ("16", "PRE_EN1"), ("24", "CHG_RLY_EN"), ("25", "INV_RESET")]
 LOCAL = {"EN", "IO0", "TXD0", "RXD0"}
 
 _IN = ("IMD_ADC", "AC_SENSE_ADC", "SNS_PRE", "BOX_NTC_ADC", "FLEX_NTC4_ADC", "FLEX_NTC5_ADC",
