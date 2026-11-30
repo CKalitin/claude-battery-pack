@@ -69,18 +69,23 @@ Tail budget at 8 mm: 5 × 0.50 + 7 × 0.25 + 11 gaps × 0.20 + 2 × 0.50 edges =
 - **Real neck times with the real tab copper (adiabatic, one cell, short at J201):** T1-T2 40 ms, T2-T3 54, T3-T4 77, T4-T5 **97** (target < 100 ms, no margin for heat loss; fab trace tolerance ± 20 % on 0.10 mm). 0.60 mm taps would give margin but do not fit the 8 mm strip.
 - Length is inside the FPC limits below. NTC return shares the GND lane; GND6 ties to GND at x −128.
 
-## 5c. Fabs (shop around, Chris) ⚠️ read 2026-11-30, capability pages only, no quotes yet
-| Item | Need | JLCPCB | PCBWay |
+## 5c. Fabs (shop around, Chris) ⚠️ calculator prices 2026-11-30, nothing uploaded, nothing in a cart
+Common spec asked: 446.5 × 87 mm bounding rectangle, 5 pieces, 2 layers, 25 µm PI, 1 oz, ENIG 1 µ", yellow coverlay both sides, stiffeners, bare (no NTC assembly), ship to Canada by DHL.
+
+| | NextPCB | PCBWay | JLCPCB |
 |---|---|---|---|
-| Size | 446.5 × 87 | 234 × 490 regular (250 × 600 with rails, ask) ✓ | about 220 × 698 (8.668 × 27.5 in) ✓ search summary |
-| 35 µm copper, 4/4 mil | 0.10 neck, 0.15 space | 4/4 mil on 1 oz ✓; 0.10 trace may print 0.08-0.12 | 3/3 mil class, 0.5-2 oz ✓ |
-| Via | 0.45 / 0.20 | regular 0.30 / 0.55; smaller is "extreme, extra cost" ⚠️ | 0.10 / 0.35 ✓ |
-| Total at the tip 0.30 ± 0.05 | PI stiffener | stiffener ≤ 0.3: ± 0.05 ✓ | ask |
-| Stiffeners PI + FR4, ENIG, PCBA of 5 × 0603 | yes | ask for PCBA on flex | ask |
+| Boards [USD] | **186.13** (166.13 with first-order promo) | 244.24 (241.80 with 1 % member discount) | not priced (ops: leave it until Chris answers about an account) |
+| Shipping [USD] | 25.45 (15.45 promo) | 40.28 | |
+| **Total [USD]** | **211.58 list / 181.58 promo** | **282.08** | |
+| Build | 6 days | 6-7 days | |
+| Options actually set | 4/4 mil, 0.2 drill, 0.2 mm film, **adhesiveless RA**, PI 0.1 mm + FR4 0.1 mm stiffener (its defaults) | ≥ 0.06 mm track, 0.15/0.35 hole (form defaults), copper type not offered, stiffener "both sides" with **no material or thickness chosen** | |
+| Not like for like | FR4 stiffener thickness to set | RA copper has to be asked for; stiffener thickness unset, so its price may rise | |
+| 0.10 mm neck on a 446 mm part | 4/4 mil is a menu choice; tolerance not read ⚠️ | form note: "normally min track/spacing is 0.12 mm/0.12 mm (dimension ≤ 150 × 150)", so **0.10 mm at 446 mm must be asked** ⚠️ | 4/4 mil on 1 oz; 0.10 may print 0.08-0.12 |
+| Max size | form accepted 446.5; limit not read ⚠️ | form accepted 446.5 | 234 × 490 (250 × 600 with rails, ask) |
 
-**PCBWay calculator, 2026-11-30** (no upload, "final price subject to review"): 446.5 × 87 mm, 5 pieces, 2 layers, polyimide, 0.2 mm total, 1 oz, ENIG, yellow coverlay, stiffener both sides, no PCBA: **244.24 USD + 40.28 DHL − 2.44 = 282.08 USD** (6-7 days). Its size field accepted 446.5 × 87; 0.2 mm is its nearest total, not my stack. Smallest order, and a one-piece flex pays for its whole 446 × 87 rectangle: **making the spine and tabs narrower, or nesting two per panel, is the way to cut cost.**
-
-**JLCPCB: no price yet** (its quote needs an upload; not done). Not read: PCBWay's flex page in full, AllFlex and others, any price. The neck has no margin for the JLC 20 % trace tolerance: **coupon before order, at the chosen fab.**
+- Both totals are calculator prices, subject to file review. NextPCB leads by ≈ 70 USD at list and lets me pick RA copper. The promo may go to the BMS or LED order instead, so compare at list.
+- Earlier text here said the price is mostly the rectangle: **not tested, withdrawn.**
+- Not priced: NTC assembly (5 × 0603) and the coupon; AllFlex and others not read.
 
 ## 6. Open
 Spine and tab outline, trace layout and NTC pads; crossing via sites (spine, stiffened); fab shop-around (Chris: several fabs, cheapest that meets the spec) and its limits (length, 35 µm RA, 0.10 mm neck); coupon; FH12 insertion depth, front face, lever clearance. **Parts order for one real fit check:** 2 × FH12-12S-0.5SH(55), one 0.5 mm 12-way FFC or flex sample, 10 × M3 × 6 (stainless and plated, serrated).
