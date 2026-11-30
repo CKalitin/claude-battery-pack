@@ -2,7 +2,7 @@
 
 Current task: draft renders (real board) running; then fresh mechanics review (flex, deck-2 module); LED board in pcb review.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
-Next step: assembly result; new renders; fresh mechanics review; LOAD+ holder, lid leads, A2 lead; pcb LED GND fuse.
+Next step: after the renders finish, fresh mechanics reviewer (pass 7: flex, deck-2 module, tie + holder, looks); then re-run with the diffuser fix; LOAD+ holder, lid leads, A2.
 Last result: run passes except diffuser edge web 1.00 mm (edge holes now Ø5, unverified in a full run); renders with the real BMS board running.
 
 ## Teammates
