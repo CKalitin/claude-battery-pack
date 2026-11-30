@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: flex layout draft 1 waits for the CAD fit check; fab comparison started (PCBWay 282 USD for 5, JLC price next)
-Blockers: main-battery: flex outline fit; PCBWay: BMS file review 1-2 days
-Next step: Fallback: JLCPCB flex quote, coupon design for the neck, then read the PCBWay BMS total (no checkout)
+Current task: flex layout accepted by main-battery against the cell tops; coupon and gates added
+Blockers: PCBWay: BMS file review 1-2 days
+Next step: PCBWay BMS total when reviewed (no checkout); JLCPCB flex price needs an account there (not created); Fallback: LED-board or telemetry firmware notes when asked
 Last result: flex layout 446.5 x 87 mm DRC 0/0/0; Chris decisions B31 recorded (via ops)
 
 ## Notes
