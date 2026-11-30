@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: LED board draft 1 (placement DRC clean, data chain 306 of 310 nets, power pours in work)
+Current task: LED board: wired schematic done (netlist = spec, ERC 0); routing run in progress
 Blockers: PCBWay: BMS file review 1-2 days
-Next step: finish LED routing (4 nets, 5 V bridges), then wired schematic. Fallback: flex NTC assembly price
-Last result: LED header moved to y -72.96 for the GV14, all 309 pixels kept; flex priced NextPCB 212, PCBWay 282 USD
+Next step: check LED routing result, sync check PCB vs schematic, then silk and review. Fallback: flex NTC assembly price
+Last result: LED header position locked with main-battery (y -72.96); flex priced NextPCB 212, PCBWay 282 USD
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

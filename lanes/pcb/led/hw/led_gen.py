@@ -36,7 +36,7 @@ F, B = pcbnew.F_Cu, pcbnew.B_Cu; nets = {}
 def net(n):
     if n not in nets: nets[n] = pcbnew.NETINFO_ITEM(b, n); b.Add(nets[n])
     return nets[n]
-G, V5 = net("GND"), net("+5V_LED")
+G, V5 = net("GND"), net("+5V")
 def trk(n, w, pts, l=F):
     for p, q in zip(pts[:-1], pts[1:]):
         t = pcbnew.PCB_TRACK(b); t.SetStart(P(*p)); t.SetEnd(P(*q)); t.SetWidth(MM(w)); t.SetLayer(l); t.SetNet(n); b.Add(t)
@@ -96,7 +96,7 @@ GR = .2; NX, NZ = int(162 / GR) + 1, int(268 / GR) + 1; OY, OZ = -81.0, 34.0
 ix = lambda y, z: (int(round((y - OY) / GR)), int(round((z - OZ) / GR))); xy = lambda c: (OY + c[0] * GR, OZ + c[1] * GR)
 import numpy as np
 occ = np.zeros((NX, NZ), dtype=np.int32)                            # 0 free, -1 blocked, n = net code
-W, CL = .2, .22
+W, CL = .2, .24
 def mark(y, z, hy, hz, code, r=0.0):                                # rectangle grown by clearance + half track (round if r)
     g = CL + W / 2; a, c = ix(y - hy - g, z - hz - g), ix(y + hy + g, z + hz + g)
     for i in range(max(a[0], 0), min(c[0], NX - 1) + 1):
@@ -143,17 +143,23 @@ pad = {}
 for f in b.GetFootprints():
     for p in f.Pads():
         if p.GetNetname().startswith("D") and p.GetNetname() != "DOUT_END": q = p.GetPosition(); pad.setdefault(p.GetNetname(), []).append((q.x / 1e6 - 130, 350.9 - q.y / 1e6))
-fails, tot = [], 0.0
-for nn in ["DATA_IN"] + ["D%d" % (i + 1) for i in range(309)]:
-    a, c = pad[nn][:2]; code = net(nn).GetNetCode(); r = route(code, a, c)
-    if not r: fails.append(nn); continue
-    pts = [xy(p) for p in r]; keep = [a, pts[0]] + [pts[i] for i in range(1, len(pts) - 1) if (round(pts[i + 1][0] - pts[i][0], 3), round(pts[i + 1][1] - pts[i][1], 3)) != (round(pts[i][0] - pts[i - 1][0], 3), round(pts[i][1] - pts[i - 1][1], 3))] + [pts[-1], c]
-    keep = [p for i, p in enumerate(keep) if i == 0 or math.dist(p, keep[i - 1]) > 1e-4]
-    trk(net(nn), W, keep); tot += sum(math.dist(p, q) for p, q in zip(keep, keep[1:]))
-    for p, q in zip(keep, keep[1:]):
-        m = max(int(math.dist(p, q) / .2), 1)
-        for j in range(m + 1): mark(p[0] + (q[0] - p[0]) * j / m, p[1] + (q[1] - p[1]) * j / m, W / 2, W / 2, code, r=W / 2)
-print("data nets failed:", fails, "total mm", round(tot))
+base = occ.copy(); order = ["DATA_IN"] + ["D%d" % (i + 1) for i in range(309)]; hard, res = [], {}
+for it in range(5):                                                 # nets that fail are routed first in the next pass
+    occ[:] = base; res, fails = {}, []
+    for nn in hard + [n for n in order if n not in hard]:
+        a, c = pad[nn][:2]; code = net(nn).GetNetCode(); r = route(code, a, c)
+        if not r: fails.append(nn); continue
+        pts = [xy(p) for p in r]
+        keep = [a, pts[0]] + [pts[i] for i in range(1, len(pts) - 1) if (round(pts[i + 1][0] - pts[i][0], 3), round(pts[i + 1][1] - pts[i][1], 3)) != (round(pts[i][0] - pts[i - 1][0], 3), round(pts[i][1] - pts[i - 1][1], 3))] + [pts[-1], c]
+        res[nn] = [p for i, p in enumerate(keep) if i == 0 or math.dist(p, keep[i - 1]) > 1e-4]; keep = res[nn]
+        for p, q in zip(keep, keep[1:]):
+            m = max(int(math.dist(p, q) / .2), 1)
+            for j in range(m + 1): mark(p[0] + (q[0] - p[0]) * j / m, p[1] + (q[1] - p[1]) * j / m, W / 2, W / 2, code, r=W / 2)
+    print("pass", it, "failed", fails, flush=True)
+    if not fails: break
+    hard = fails + [h for h in hard if h not in fails]
+for nn, keep in res.items(): trk(net(nn), W, keep)
+print("data total mm", round(sum(math.dist(p, q) for k in res.values() for p, q in zip(k, k[1:]))))
 # ---------- 5 V bridges under each zigzag: 2 vias + 6 mm of B.Cu, every third column
 def free(y, z, r=.4):
     i, k = ix(y, z); n = int((r - W / 2) / GR) + 1
@@ -179,6 +185,4 @@ def zone(n, l, prio=0):
 zone(V5, F); zone(G, B)
 ds.m_MinResolvedSpokes = 1
 if __name__ == "__main__":
-    b.BuildConnectivity(); pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-    for z in b.Zones(): print(z.GetNetname(), z.GetLayerName(), "islands", z.GetFilledPolysList(z.GetLayer()).OutlineCount(), "area mm2", round(z.GetFilledArea() / 1e12))
     pcbnew.SaveBoard(OUT, b); print("saved", len(LIT), len(AIR))
