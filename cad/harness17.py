@@ -30,7 +30,7 @@ def lug90(x, y, z, ang, off, h, r_ring=8.5, r_barrel=5.0, th=1.8, hole=4.2):
     s -= cyl_z(x, y, z - 1, z + th + 1, hole)
     return s, (bx, by, z + h)
 
-def lugS(x, y, z, ang, L=30.0, r_ring=8.5, r_barrel=4.5, th=1.8, hole=4.2):
+def lugS(x, y, z, ang, L=30.0, r_ring=8.5, r_barrel=4.0, th=1.8, hole=4.2):
     """Straight ring lug pointing along its lead (outline UNCONFIRMED): no bend at the lug. Returns (solid, wire point, outward unit vector)."""
     a = math.radians(ang); u = (math.cos(a), math.sin(a))
     t0 = Pos(x, y, z) * (Rot(0, 0, ang) * box(0, L - 13.0, -4.5, 4.5, 0, th))
@@ -146,9 +146,9 @@ def build(solids=True):
 
     # ------------------------------------------------ lugs and rings on existing studs
     lc, topP1b, dP1b = lugS(*b.ST_CHG, zf, 154.0)
-    li, topP3, dP3 = lugS(*b.ST_INV, zf, 150.0)
-    ln2, topP2, dP2 = lugS(*b.NODE_B, zb, 150.0)
-    ln4, topP4, dP4 = lugS(*b.NODE_B, zb + 1.8, 95.0)
+    li, topP3, dP3 = lugS(*b.ST_INV, zf, 151.3)
+    ln2, topP2, dP2 = lugS(*b.NODE_B, zb, 112.0)
+    ln4, topP4, dP4 = lugS(*b.NODE_B, zb + 1.8, 84.0)
     for _n, _d in (("w_p1b", dP1b), ("w_p3", dP3), ("w_p2", dP2), ("w_p4", dP4)):
         DIRS[_n] = (DIRS[_n][0], _d, DIRS[_n][2])
     p["lug_pos_chg"], p["lug_pos_inv"], p["lug_neg_chg"], p["lug_neg_inv"] = lc, li, ln2, ln4
@@ -180,7 +180,7 @@ def build(solids=True):
     pts = [(-141.0, 73.0, 286.0), (-141.0, 74.5, 300.0), (-129.0, 74.0, 304.0), (-129.0, 50.0, 304.0), (-132.0, 40.0, 303.0), (-132.0, -10.0, 300.0),
            (-124.0, -26.0, 290.0), (-104.0, -26.4, 286.2), (0.0, -26.4, 286.2), (10.0, -28.0, 285.0), topP1b]
     rec("P1b", "relay pin 87 -> 2151 charger stud", wire("w_p1b", pts, R10))
-    pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -36.0, 264.0), topP2]
+    pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-122.0, -24.0, 267.0), (-104.0, -26.0, 266.0), topP2]
     rec("P2", "charger TB V- -> shunt node B", wire("w_p2", pts, R10))
     pts = [(-111.0, -9.0, 290.0 + dz), (-124.0, -9.0, 290.0), (-136.0, -12.0, 291.0), (-137.0, -24.0, 287.0), (-128.0, -28.0, 282.0), (-117.0, -26.4, 280.0), (0.0, -26.4, 279.8),
            (14.0, -27.0, 280.0), (30.0, -28.5, 281.0), topP3]
