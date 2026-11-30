@@ -19,7 +19,7 @@ Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripu
 | Min drill | 0.3 mm vias (0.4 mm on power classes). 0.2 mm: 12 vias in the ESP32 module's EPAD (from its footprint) and 0.5/0.2 mm dog-bone vias in a few crowded spots (PCBWay min drill 0.2, annular ring 0.15). |
 | Vias in pads | **None** (`gen/viapad.py` = 0, 2026-11-30; a via hole within 0.1 mm of an SMD pad's mask opening counts, i.e. 0.15 mm from pad copper with the 0.05 mm mask expansion). POFV is **not** needed for signal vias. The ESP32 module's own 12 EPAD thermal vias (0.2 mm, from its footprint) stay: standard tented/open thermal vias under the module |
 | Finish | **ENIG** (0.5 mm TQFP-48, 0.5 mm FPC, WSON). **Select it on the order form**: the Gerber job file says "None" (no stackup is defined in the board) |
-| Solder mask / silk | **Black / white** (Chris, 2026-11-30). Vias tented both sides. Keep the mask web between the 0.5 mm pitch pads: every pad gap is ≥ 0.22 mm (`gen/maskweb.py`, B24) |
+| Solder mask / silk | **Black / white** (Chris, 2026-11-30). Vias tented both sides. Keep the mask web between the 0.5 mm pitch pads: every pad gap is ≥ 0.22 mm (`gen/maskweb.py`, B24). **Plain black, not matte.** Order note: "Keep solder mask webs between 0.5 mm pitch pads (pad gap 0.22 mm, web 0.12 mm); please confirm." PCBWay's pages say 0.22 mm, 9 mil (0.229) and 8 mil in different places |
 | Fiducials | 3 global: ⌀1 mm copper, ⌀2 mm mask (FID1–FID3, board-only, not in the BOM or CPL) |
 | Impedance control | None required (USB 2.0 full speed, 12 Mb/s) |
 | Quantity | **5 assembled** (Chris 2026-11-27) |

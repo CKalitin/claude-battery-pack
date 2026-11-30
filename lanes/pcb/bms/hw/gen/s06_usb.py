@@ -24,7 +24,7 @@ def spec(sh):
     sh.r_dp = sh.R("22")
     sh.c_dn = sh.C("10p", "50V", "C0G", "0402", mpn="GRM1555C1H100JA01D", mfr="Murata", dnp=True)
     sh.c_dp = sh.C("10p", "50V", "C0G", "0402", mpn="GRM1555C1H100JA01D", mfr="Murata", dnp=True)
-    sh.c_esd = sh.C("100n", "50V", "X7R", "0402")      # local charge sink at U601 VBUS (B23)
+    sh.c_esd = sh.C("10n", "50V", "X7R", "0402")       # local charge sink at U601 VBUS; 10n, not 100n: short-cable hot plug (B23)
     sh.flag_vbus = sh.part("#FLG", "power:PWR_FLAG", "PWR_FLAG", "", "", "", datasheet="~")
 
     sh.conn("VBUS", (j, "A4"), (j, "A9"), (j, "B4"), (j, "B9"), (u, 5), (sh.c_esd, 1))
@@ -118,7 +118,7 @@ def draw(sh, s):
                "the IMD reads an insulation fault if the chassis is earthed (expected).\n"
                "Flash with AC unplugged or the laptop on battery (review m10).\n"
                "(!) Check the KiCad footprint against GCT drawing rev 18/12/23.\n"
-               "(!) Scope VBUS on a hot plug (TPS2116 abs max 6 V; simulated <= 5.85 V).\n"
+               "(!) Scope VBUS on a hot plug (TPS2116 abs max 6 V; short AND long cable).\n"
                "Plug room beyond the +y edge is 25 mm: program with the lid off.",
                139.7, 134.62, 1.0)
     s.arrange()

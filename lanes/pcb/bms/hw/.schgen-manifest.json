@@ -1,10 +1,10 @@
 {
   "bms.kicad_sch": "8d7cec500e8f23edbf189b7a96f29e46478706267a913e6174ef3642ae383e4b",
   "s02_connectors.kicad_sch": "40391d2de0b399765b72927b2ed9e21fa6efaf51d95a9297d1bec53b68c6fff2",
-  "s03_power.kicad_sch": "5ce11b4c524cedc97146a0e3f10a2fdca706ddd8f13812535e62c08df987ffc1",
+  "s03_power.kicad_sch": "40c141abe33fa6f1c7e84f5c7bb66fde74c5349fcc7ae6b9d6d28b4bc20cc7fd",
   "s04_cell_monitor.kicad_sch": "070d0a8c09ef40c24bab3db57d2e2d6d59a19e1e8191140fdaa50f48afcfaa5b",
   "s05_mcu.kicad_sch": "b8c1c5a0e4191249cb947b3ae828418c6a47021e19b8ab8c27ffe27f9005ce98",
-  "s06_usb.kicad_sch": "3ac581d9d5f6378a4a2f9be2823e5ebf12a013cd94b9bd9d91d9e96e79919878",
+  "s06_usb.kicad_sch": "5654d99f218574a45475d2c06b2471b98e6f2c9233b47d8a2f5145d6585d9604",
   "s07_shunt.kicad_sch": "2a7a6983eaf3dd2b1b45041c1a7c81476a6692e28908998734a99737d1961f23",
   "s08_contactor.kicad_sch": "0eea6b4f883f2f49932c29cf5b2103b87b3667607277188469d7b7e1d4efa6e5",
   "s09_precharge.kicad_sch": "1ec3961798bdc5e15b0018236f127a0b65ceb350c203f2da8d0412c2ba23f45b",

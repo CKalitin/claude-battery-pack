@@ -226,7 +226,7 @@ def draw(sh, s):
         s.note("Switch-over: V_VIN1 = 1.0 V x (301k + 100k) / 100k = 4.0 V (3.7-4.3 V).\n"
                "Buck present -> VIN1, else USB (VIN2). Reverse blocking on both inputs:\n"
                "USB never back-drives the buck or reaches other 5 V loads (usb-c.md 4a).\n"
-               "VBUS damper 100n + (1.8R + 4.7u): hot-plug peak <= 5.85 V (sim), abs 6 V.\n"
+               "VBUS damper 100n + (1.8R + 4.7u): hot-plug peak <= 5.7 V (sim: 5.25 V, 0.2 ohm, 0.1-4 uH), abs 6 V: scope it.\n"
                "ST unused (no spare GPIO): firmware reads 'USB only' as a silent BQ.\n"
                "R_LINK: lift to check +5V before the 3V3 domain sees it (bring-up).",
                xl - 40.64, low + 20.32, 1.0)

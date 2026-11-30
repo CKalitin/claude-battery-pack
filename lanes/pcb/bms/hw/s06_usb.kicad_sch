@@ -1853,7 +1853,7 @@
 	)
 	(rectangle
 		(start 55.88 38.735)
-		(end 240.644 147.9)
+		(end 240.6915 147.9)
 		(stroke
 			(width 0.254)
 			(type dash)
@@ -1862,7 +1862,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "d5c7f71c-f55a-5bba-9094-82ab727a7102")
+		(uuid "929ff128-efdb-5944-a6d7-eea7fdcddb35")
 	)
 	(text "USB-C PROGRAMMING PORT (J10): ESD, CC, SERIES R"
 		(exclude_from_sim no)
@@ -1876,7 +1876,7 @@
 		)
 		(uuid "068dde9d-ed19-57ff-b18b-da0d33c00a74")
 	)
-	(text "(!) With the pack connected, USB ground bonds pack- to the laptop's earth:\nthe IMD reads an insulation fault if the chassis is earthed (expected).\nFlash with AC unplugged or the laptop on battery (review m10).\n(!) Check the KiCad footprint against GCT drawing rev 18/12/23.\n(!) Scope VBUS on a hot plug (TPS2116 abs max 6 V; simulated <= 5.85 V).\nPlug room beyond the +y edge is 25 mm: program with the lid off."
+	(text "(!) With the pack connected, USB ground bonds pack- to the laptop's earth:\nthe IMD reads an insulation fault if the chassis is earthed (expected).\nFlash with AC unplugged or the laptop on battery (review m10).\n(!) Check the KiCad footprint against GCT drawing rev 18/12/23.\n(!) Scope VBUS on a hot plug (TPS2116 abs max 6 V; short AND long cable).\nPlug room beyond the +y edge is 25 mm: program with the lid off."
 		(exclude_from_sim no)
 		(at 175.26 129.54 0)
 		(effects
@@ -1885,7 +1885,7 @@
 			)
 			(justify left)
 		)
-		(uuid "2808cdc4-3b93-5468-9554-3763852d20f1")
+		(uuid "8191b69a-c716-5f9a-a8a6-4be2ab2b3846")
 	)
 	(text "CC1, CC2: separate 5.1k Rd to GND -> a USB-C source gives default 5 V.\nVBUS leaves as the VBUS rail: hot-plug damper (100n || 1.8R + 4.7u)\nand the TPS2116 mux are on sheet 3. VBUS feeds only the 3V3 LDO.\nD+/D-: 90R differential pair, receptacle -> U601 -> 22R -> module, no stubs.\nU601 is flow-through: pins 1-6 and 3-4 are joined inside the part (DS4260).\n22R and the DNP pads close to the module (Espressif HW Design Guidelines,\nUSB: reserve 22/33R and capacitors to GND, capacitors unpopulated).\n(!) 10 pF is a placeholder value: fit only if EMI testing asks for it.\n(!) Shell tied straight to GND. Board GND = pack-."
 		(exclude_from_sim no)
@@ -3906,7 +3906,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n 50V"
+		(property "Value" "10n 50V"
 			(at 168.912 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3950,7 +3950,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0402KRX7R9BB104"
+		(property "MPN" "CC0402KRX7R9BB103"
 			(at 165.1 77.47 0)
 			(hide yes)
 			(show_name no)
