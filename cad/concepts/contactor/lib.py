@@ -262,7 +262,7 @@ def bs_block(kind, hx, hy, z0, d=(1, 0), prefix="bs"):
     strap = B(0, ub + t, -10, 10, z0, z0 + t)                       # tab (on the M10 stud)
     strap += B(ub, ub + t, -8, 8, z0, z0 + 11.0)                     # bends up at the body
     strap += B(ub, L - 2.0, -8, 8, z0 + 11.0 - t, z0 + 11.0)          # runs along the top under the studs (width UNCONFIRMED)
-    strap -= cyl_z(*P(s["hole"]), z0 - 1, z0 + t + 1, 9.525 / 2)
+    strap -= cyl_z(*P(s["hole"]), z0 - 1, z0 + t + 1, 10.3 / 2)                       # Eaton Bussmann "CF" 3/8 in: hole Ø10.3 (docs/v16-decisions)
     for u in s["studs"]:
         strap -= cyl_z(*P(u), z0, z0 + 12, 6.0)                      # clearance round the stud: stud is isolated
     parts[f"{prefix}_strap"] = (strap, "pos")

@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: iteration 4 + deck 1 widened to ±82.5 (side-load stop): rebuild, re-route, checks, fastener check, renders on heavy-run slot 2; pcb autorouting the board.
+Current task: iteration 4: first run found 6 overlaps + 1 thin web + 1 wrong hole; fixed, full chain re-running (heavy-run slot 2); pcb on board route 2.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB sponsorship reply).
 Next step: finish iteration 4 checks; side-load case (module to walls): simulate floor + find a 0-part stop inside the ±79 rule (deck 1 at ±85 breaks it, lip opening is ±83.15); pcb E1-E4 then routing. Fallback: side-load FE, SB175/G10 creep write-up, remaining fuse holders, tight wires.
-Last result: review pass 3: schematic 0 blockers, 4 majors (sent to pcb); mechanics NOT orderable: carriage bolts in round holes, SB175 contact neck needs Ø8.3, fuse holders unheld.
+Last result: checkpoint cron confirmed working (18:09 UTC). Iteration 4 first run: clearance FAIL, 6 interferences; fixes in, unverified.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.

@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "concepts", "contactor"))
 import lib
 from lib import cyl_x, zbend_x, bs_block, stud_stack
-from build123d import Polygon, extrude, Pos, Rot, Plane, Compound
+from build123d import Polygon, RegularPolygon, extrude, Pos, Rot, Plane, Compound
 import tower17 as t
 from tower17 import box, cyl_z, hexz, Z_P0, Z_P1, Z_COP, Z_BB, CU, G125, Z_D1, Z_DECK1, SB_C
 
@@ -89,7 +89,7 @@ def bay_plate():
     pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.3)                               # passage for the deck-2 post
     holes = [(SBN, 4.15), (SBP, 4.15), (T1, 4.3), (T2, 4.3)]
     for (x, y), sz in ((NODE_B, "M8"), ((X2151, Y2151), "M10"), (FOOT, "M6")):
-        pl -= hexz(x, y, Z_PL - 1, Z_P0 + 1, HEX[sz][1] + 0.3)
+        pl -= hexr(x, y, Z_PL - 1, Z_P0 + 1, HEX[sz][1] + 0.3, POCKET_ROT[sz])
     for (x, y), r in holes:
         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, r)
     for (x, y) in BAY_SO:
@@ -108,10 +108,13 @@ def standoffs():
 HEX = {"M6": (3.0, 10.0, 4.0), "M8": (4.0, 13.0, 5.3), "M10": (4.985, 16.0, 6.4)}           # thread r, AF, head height
 FLG = {"M8": (4.0, 17.9, 13.0, 8.1), "M10": (4.985, 21.8, 15.0, 9.2)}                       # thread r, flange dia, AF, total head height
 CLR = {"M6": 3.3, "M8": 4.3, "M10": 5.25}                                                    # clearance-hole radius in copper
+def hexr(x, y, z0, z1, af, rot=0):
+    return Pos(x, y, z0) * extrude(RegularPolygon(af / math.sqrt(3), 6, rotation=rot), z1 - z0)
+POCKET_ROT = {"M6": 30, "M8": 0, "M10": 0}                                                  # foot: flats toward the plate edges (web 1.85)
 def hexbolt(x, y, size, z_under, z_top):
     """Hex head bolt: head underside of the copper at z_under (pocket in the G10), shank up to z_top."""
     r, af, k = HEX[size]
-    return hexz(x, y, z_under - k, z_under, af) + cyl_z(x, y, z_under - 0.05, z_top, r)
+    return hexr(x, y, z_under - k, z_under, af, POCKET_ROT[size]) + cyl_z(x, y, z_under - 0.05, z_top, r)
 def flangebolt(x, y, size, z_under, z_top):
     r, d, af, k = FLG[size]
     return cyl_z(x, y, z_under - 3.0, z_under - 0.01, d / 2) + hexz(x, y, z_under - k, z_under - 3.0, af) + cyl_z(x, y, z_under - 0.05, z_top, r)

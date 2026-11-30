@@ -79,8 +79,8 @@ def spline_tube(pts, r):
 PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
 R2 = math.sqrt(0.5)
 DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
-        "w_h2_bplus_a": (NY, PZ, 3), "w_h2_bplus_b": (PZ, NY, 3), "w_h2_load_a": (PX, PY, 2), "w_h2_load_b": (NY, NY, 4),
-        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, (-0.866, -0.5, 0.0), 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
+        "w_h2_bplus_a": (NY, NZ, 3), "w_h2_bplus_b": (NZ, NY, 3), "w_h2_load_a": (PX, PY, 2), "w_h2_load_b": (NY, NY, 4),
+        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, PY, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PX, 5), "w_h5_acsense_b": (NX, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, NZ, 8), "w_a2_ac_out": (PX, NZ, 5),
         "w_a3_pe_in": (NY, NZ, 5), "w_a3_pe_out": (NY, NZ, 5)}
@@ -185,9 +185,9 @@ def build(solids=True):
     # ------------------------------------------------ H2 power taps: B+ and LOAD+ -> J3 (right), node A GND + chassis -> JG (left), 18 AWG, fused at the source
     j3 = J["j3"]
     xl, xb, xg = j3[0] - 4.2, j3[0], j3[0] + 4.2
-    p["fuseholder_bplus"] = box(109.2, 119.6, -9.0, 6.0, 284.0, 323.6)              # vertical beside the BMS post (105, 7): one tie round both
-    a = [e_bp, (121.5, 13.0, 284.5), (119.0, 8.0, 281.0), (114.4, -1.5, 279.0), (114.4, -1.5, 284.0)]
-    a2 = [(114.4, -1.5, 323.6), (114.4, -8.0, 328.5), (110.0, -22.0, 330.0), (xb, -40.0, 330.0), (xb, j3[1], j3[2])]
+    p["fuseholder_bplus"] = box(109.2, 119.6, -9.0, 6.0, 279.0, 318.6)              # vertical beside the BMS post (105, 7): one tie round both
+    a = [e_bp, (124.0, 8.0, 288.0), (124.0, 3.0, 306.0), (120.0, 0.5, 322.0), (114.4, -1.5, 324.5), (114.4, -1.5, 318.6)]
+    a2 = [(114.4, -1.5, 279.0), (114.4, -4.0, 273.0), (113.0, -12.0, 272.0), (110.0, -15.0, 290.0), (109.0, -15.0, 310.0), (106.0, -26.0, 322.0), (xb, -42.0, 329.0), (xb, j3[1], j3[2])]
     La = wire("w_h2_bplus_a", a, rb(1, "18")); L = La + wire("w_h2_bplus_b", a2, rb(1, "18")) + 39.6
     rec("H2", "B+: strap-top ring -> 5 A ATM holder -> J3-1", L, note=f"holder starts {La:.0f} mm from the ring")
     p["fuseholder_load"] = box(84.0, 94.4, -70.4, -30.8, 291.0, 306.0)
@@ -205,9 +205,9 @@ def build(solids=True):
     p["ring_chassis"] = m + box(xi + 1.0, xi + 1.8, y + 4.0, -68.0, z - 2.5, z + 2.5)
     p["w_ring_chassis"] = cyl_y(xi + 1.9, -68.0, -62.0, z, 2.4)
     hx, hy = t.BMS_HOLE_XY[0]
-    cu, bar, e_ch = ring(hx, hy, t.Z_BMST, -150.0, 3.6, 1.6, L=11.0, r_barrel=2.0)                  # M3 ring on the plated hole H201 (chassis)
+    cu, bar, e_ch = ring(hx, hy, t.Z_BMST, -90.0, 3.6, 1.6, L=11.0, r_barrel=2.0)                  # M3 ring on the plated hole H201 (chassis)
     p["ring_chassis_bms"], p["w_ring_chassis_bms"] = cu, bar
-    a = [(xi + 2.2, -62.0, z), (-156.0, -52.0, 310.0), (-142.0, -56.0, 316.0), (-122.0, -62.0, 320.0), (-126.0, -52.0, 326.0), (-116.0, -30.0, 327.0), e_ch]
+    a = [(xi + 2.2, -62.0, z), (-156.0, -54.0, 310.0), (-142.0, -64.0, 314.0), (-120.0, -68.0, 318.0), (-104.0, -62.0, 322.0), (-100.0, -44.0, 325.0), e_ch]
     rec("H2b", "BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw)", wire("w_h2b_chassis", a, rb(1, "22")))
 
     # ------------------------------------------------ H3 outputs: GV14 flying leads -> J4; relay coil + AC sense -> J6; CN301 -> J7
@@ -242,7 +242,7 @@ def build(solids=True):
     pts = [(t.FAN_X0 + t.FAN40[1], 17.0, 284.0), (-128.0, 22.0, 286.0), (-108.0, 32.0, 292.0), (-94.0, 32.0, 292.0 + dz)]
     rec("H6", "40 mm fan -> inverter CN100", wire("w_h6_fan", pts, rb(2, "26")), note="fan's own leads (length unread ⚠️)")
     u = (t.ESP_UFL[0], t.ESP_UFL[1], t.ESP_UFL[2] + 0.9)
-    pts = [u, (78.0, 11.5, 328.5), (96.0, 12.0, 329.5), (109.0, 9.5, 328.5), (115.5, 0.0, 325.0), (117.5, -11.0, 320.5), (121.0, -18.0, 316.0), (131.0, -20.0, 312.5), (146.0, -20.0, 310.5), (t.XL0 + 0.8, -20.0, 310.0)]
+    pts = [u, (78.0, 11.5, 328.5), (96.0, 12.0, 329.5), (106.0, 10.0, 329.0), (109.0, 2.0, 327.5), (110.5, -8.0, 325.5), (114.0, -16.0, 321.0), (121.0, -20.0, 316.0), (131.0, -20.0, 312.5), (146.0, -20.0, 310.5), (t.XL0 + 0.8, -20.0, 310.0)]
     rec("H7", "ESP32 U.FL -> flex antenna", wire("w_h7_coax", pts, 0.7))
 
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
