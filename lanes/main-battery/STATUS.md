@@ -2,8 +2,8 @@
 
 Current task: run with LED header at -72.96, P3 clear of the fuse lift, flex spine +17 (checks in progress); pcb LED board routing.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
-Next step: run result; next batch: flex spine to y +17 (pcb idea), LOAD+ holder, lid stowage; pcb flex electrical design.
-Last result: last finished run: 0 interferences, all clearance PASS but fuse lift-out (P3 50 mm3, fixed); P2/P4 bends 2.2+ × OD; A2 outlet lead still 0.8.
+Next step: run result → draft renders; LOAD+ holder, lid leads stowage, A2 lead; pcb LED board and flex reviews.
+Last result: full run: 0 interferences, holes, webs, clearance PASS; assembly FAILS on one item (bay plate sweeps the new LED header 364 mm3): notch added, re-running.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
