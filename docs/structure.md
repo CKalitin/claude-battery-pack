@@ -82,4 +82,4 @@ For vertical loads each L half is its own beam, so the seam carries no shear. (T
 - The hand model was ≈ 8 × too pessimistic at best: it ignored the tray and put the bolts in mid-floor; they are 13 mm from the plates.
 - Reverted: deck 1 at ±81.9 as a stop (Chris OK'd it), rod pins, front screws through the plate: **not needed**. They stay as options in git history.
 - ⚠️ Not modelled: bolt slop, tray/floor contact (bonded here), end-plate bending, deck posts' own sway, the lid, drops. Mesh 6 mm (one tet through the 1.6 mm sheet): stress ± 30 %, est. Static 1 g only.
-- ⚠️ EVE's rule on cell orientation not found.
+- Cell orientation: EVE's LF105 rev D has no rule against lying on a side (docs/cells.md, 2026-11-30).

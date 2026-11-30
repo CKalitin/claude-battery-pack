@@ -2,7 +2,7 @@
 
 Current task: iteration 4 run 4 (full chain, one heavy slot); BMS rev B routed by pcb (DRC 0), fresh layout reviewer running; fab held.
 Blockers: none. Waiting: Docan (confirm LF105), Zep (NextPCB reply).
-Next step: run 4 results → renders → independent review pass 4 (mechanics + routed board). Fallback: remaining fuse holders, tight wires, EVE cell-orientation rule.
+Next step: run 4 results → renders → independent mechanics review; layout review (running) → pcb edits → fab re-check. Fallback: remaining fuse holders, tight wires.
 Last result: side-load FE: 0.08–0.44 mm lean, ≈ 2.9 g to yield; no fix needed. Iteration 4 run 3: 2 overlaps left (fixed for run 4).
 
 ## Teammates
