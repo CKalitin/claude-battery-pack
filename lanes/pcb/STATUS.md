@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: BMS rev A layout finished and independently reviewed (ORDER, 0 blockers, 0 majors)
-Blockers: Chris: BMS rev A is ready to order (5 assembled). Need: go-ahead to get a PCBWay (or NextPCB) quote, mask colour (default green), and OK to leave the USB protection chip without a local cap
-Next step: on Chris's OK, quote (no purchase without a second explicit OK)
+Current task: quotes for 5 assembled BMS rev A (Chris OK 2026-11-30, black mask); first checking U601 without a local cap (OK only if sure)
+Blockers: none
+Next step: settle U601, set black mask in fab-notes, PCBWay / NextPCB quotes (no purchase without a second OK)
 Last result: 79f7ff4 reviewed: DRC 0 errors, 0 open, parity 0, in-pad vias 0, decoupling at the pins, fab/ matches the board; J202 = Chris's pinout
 
 ## Notes
