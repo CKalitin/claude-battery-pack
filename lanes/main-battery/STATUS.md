@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: overnight: last routing fixes done (0 interferences); final check chain + studio renders running.
+Current task: overnight: full-quality studio renders + final clearance and assembly checks running; turntable video next.
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
 Next step: finish cassette CAD + shock sim, full checks, then spline wires and studio renders.
-Last result: cassette CAD 0 interferences, FE + shock sims done; harness now routed as splines (tuning the last tight bends); BMS 160 x 65 provisional from pcb.
+Last result: cassette module mount (D47), 0 interferences, SCS $1,792 (live quotes), spline harness, FE + shock sims in docs/module-mounting.md.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
