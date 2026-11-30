@@ -19,7 +19,7 @@ MM, TO = pcbnew.FromMM, pcbnew.ToMM
 RES, LAY = 0.05, (pcbnew.F_Cu, pcbnew.B_Cu)
 W, CC = 0.2, 0.2
 VD, VH = (0.5, 0.2) if os.environ.get("NEGO_SMALL", "1") == "1" else (0.6, 0.3)
-KEEP = re.compile(r"USB|CELL\d|VC\d|SRP|SRN|/SW|BOOT|\bFB\b")      # never ripped for someone else
+KEEP = re.compile(os.environ.get("NEGO_HOLD", r"USB|CELL\d|VC\d|SRP|SRN|/SW|BOOT|\bFB\b"))      # never ripped for someone else
 MAXRIP = int(os.environ.get("NEGO_MAXRIP", "60"))
 SOFTC = float(os.environ.get("NEGO_SOFTC", "40"))                                             # extra cost per cell per crossed net
 

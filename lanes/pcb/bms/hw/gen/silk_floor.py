@@ -36,7 +36,7 @@ def text(s, x, y, h=.8, box=False, ang=0, force=False):
     r = (100 + x - hw, 100 + y - hh, 100 + x + hw, 100 + y + hh)
     if not force and not free(r): return None
     b.Add(t); obst.append(r); return t
-CONN = {"J201": ("CELLS", 12.0, 12.4), "J202": ("SHUNT", 4.5, 34.6), "J203": ("B+ LD+ GND CHS", 25.6, 57, 90), "J204": ("GV14 COIL", 149, 15.6), "J205": ("LED BOARD", 149, 38.4),
+CONN = {"J201": ("CELLS", 5.0, 12.6), "J202": ("SHUNT", 4.5, 34.6), "J203": ("B+ LD+ GND CHS", 25.6, 57, 90), "J204": ("GV14 COIL", 149, 15.6), "J205": ("LED BOARD", 149, 38.4),
         "J206": ("CHG RELAY", 53.6, 12, 90), "J207": ("INVERTER", 65.2, 11, 90), "J208": ("BUTTON", 76.2, 11, 90), "J209": ("BOX NTC", 87.0, 14, 90), "J601": ("USB", 102.2, 2.4)}
 for r, v in CONN.items():
     if text(v[0], v[1], v[2], 1.1, True, v[3] if len(v) > 3 else 0) is None: print("label blocked", r)
