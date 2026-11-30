@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: iteration 3: real GV14 in CAD, all pass-2 blockers edited, rebuilding and re-routing.
+Current task: iteration 3: clearance + top-down assembly pass; last tie hole moved 6 mm, final chain + draft renders running; live SCS quotes of changed parts; then reviewer pass 3.
 Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
-Next step: rebuild + checks with datasheet asserts for purchased parts, then pass 3.
+Next step: SCS live quotes (G10, rear plate, copper), reviewer pass 3 with inside renders.
 Last result: iteration 3: real GV14 modelled, pass-2 blockers fixed, 0 interferences, webs ≥ 1.6 mm; full chain re-running. SCS: G10 .125 in stock, deck 1 live $146.76 (estimate was $78.91).
 
 ## Teammates

@@ -765,7 +765,7 @@ INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1)
 RELAY = (-156.0, -126.2, 53.2, 79.0)
 RELAY_SCREW_XY = (-141.0, 66.0)
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (95.0, -25.0)]
-D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (104.2, -18.5), (115.0, 74.0)]
+D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (104.6, -18.4), (115.0, 74.0)]
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
@@ -785,14 +785,14 @@ def deck1():
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     return t
 
-TIE_X = (-96.0, -46.0, 4.0)                                        # every 50 mm on the wire shelf (cable ties, nibs up)
+TIE_X = (-96.0, -47.0, -2.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up)
 SHELF = (-104.0, 10.0, -33.2)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
 def tie_holes():
     """Pairs of Ø3.2 holes each side of the shelf wires."""
     return [(x, y) for x in TIE_X for y in (-23.0, -29.9)]
 
 def deck2_outline():
-    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (98.0, -21.5), (98.0, -24.5), (103.5, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
+    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (98.0, -21.5), (98.0, -24.5), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
             (-126.0, 44.0), (-FX, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():
