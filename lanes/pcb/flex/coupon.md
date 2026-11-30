@@ -8,7 +8,7 @@
 | 2 | Resistance of each strip, 4-wire, 100 mA | within 15 % of the calculated value (0.10 neck 14.7 mΩ plus feeds) ⚠️ |
 | 3 | 1.0 A for 10 min, S4: temperature of the neck | no damage, coverlay not discoloured |
 | 4 | Current step from a supply **with a ≥ 3 mF capacitor and 10 mΩ shunt** (or a real LF105 cell behind a 0.1 Ω resistor): 3.3 A, S5: scope the current to the moment it stops | opens in < 100 ms (target), no arc or smoke that spreads |
-| 5 | 4.3 A (T2-T3 level), S6; 5.1 A (T1-T2), S7; 3.25 A (T4-T5, worst) S8, S9 | same; write the times |
+| 5 | 4.3 A (T2-T3 level), S6; then the wide-tolerance end on 0.12 mm: 5.1 A (T1-T2) S7, **3.25 A (T4-T5, worst case of all) S8 and S9** | same; write the times |
 | 6 | 1.2-1.4 A for 60 s on S1: does it open? | it may or may not: record it, the trace must not burn the film |
 | 7 | 0.5 A for 30 min on S4 | nothing changes (balancing is 0.066 A) |
 | 8 | Look for bare copper within 5 mm of the gap, and film hole size | gap stays under coverlay, no fragment free |

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Flex gates: regenerate, DRC with every severity (mask bridges included), zero violations and zero open. Run after the LAST edit.
-set -e; cd "$(dirname "$0")"; for g in flex coupon; do [ -f ${g}_gen.py ] || continue; python3 ${g}_gen.py 2>/dev/null | tail -1
+set -eo pipefail; cd "$(dirname "$0")"; for g in flex coupon; do [ -f ${g}_gen.py ] || continue; python3 ${g}_gen.py 2>/dev/null | tail -1
 kicad-cli pcb drc --severity-all --exit-code-violations -o /tmp/$g-drc.rpt $g.kicad_pcb | tail -3 || { echo "$g: GATE FAILED"; exit 1; }; done
 python3 - <<'P' 2>/dev/null
 import pcbnew
