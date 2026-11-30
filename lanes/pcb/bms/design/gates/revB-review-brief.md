@@ -17,3 +17,6 @@ Run with the pcb-review skill on the routed board, by a fresh reviewer who gets 
 8. Looks: empty areas at x 68-100 (top) and x 125-175 (middle), alignment, label legibility.
 
 **Known and accepted:** Mini-Fit top 1.0 mm below the lid; 39 Hz board mode; 148 lib_footprint_issues warnings.
+
+## Return-path audit by pcb (2026-11-30, routed board md5 24a82849)
+F.Cu sits over the unbroken In1 GND plane. Only B.Cu nets see the In2 split. B.Cu nets crossing it: +3V3, +5V, VBUS (rails), BQ_DDSG, PRE_EN1, SNS_GV14 (static or slow), BOARD_NTC_ADC, FLEX_NTC4, FLEX_NTC5, U401-PACK, CELL4_TAP, REGIN, Q401-C, VC16 (slow or DC), and USB_CONN_D_N at the +BATT finger (12 Mb/s, about 2 mm over the finger). No SPI, LED data or buck switching node crosses. Judge USB and the 2.1 mm finger.
