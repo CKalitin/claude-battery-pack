@@ -33,7 +33,7 @@ for p in range(ROWS // 2):
 _i = CHAIN.index((20, 20)); assert CHAIN[_i - 1:_i + 3] == [(21, 19), (20, 20), (18, 20), (19, 19)], CHAIN[_i - 2:_i + 4]
 CHAIN[_i - 1:_i + 3] = [(20, 20), (21, 19), (19, 19), (18, 20)]      # the direct hop would have to pass behind the shell-screw notch
 assert len(CHAIN) == 309 and len(set(CHAIN)) == 309
-b = pcbnew.NewBoard(OUT); ds = b.GetDesignSettings(); b.SetCopperLayerCount(2); ds.SetBoardThickness(MM(1.6)); ds.m_TrackMinWidth = MM(.2); ds.m_MinClearance = MM(.2); ds.m_CopperEdgeClearance = MM(.4); ds.m_ViasMinSize = MM(.6); ds.m_MinThroughDrill = MM(.3); ds.m_HoleToHoleMin = MM(.25); ds.m_HoleClearance = MM(.25)
+b = pcbnew.NewBoard(OUT); ds = b.GetDesignSettings(); b.SetCopperLayerCount(2); ds.SetBoardThickness(MM(1.6)); ds.m_TrackMinWidth = MM(.2); ds.m_MinClearance = MM(.2); ds.m_CopperEdgeClearance = MM(.4); ds.m_ViasMinSize = MM(.5); ds.m_MinThroughDrill = MM(.3); ds.m_HoleToHoleMin = MM(.25); ds.m_HoleClearance = MM(.25)
 F, B = pcbnew.F_Cu, pcbnew.B_Cu; nets = {}
 def net(n):
     if n not in nets: nets[n] = pcbnew.NETINFO_ITEM(b, n); b.Add(nets[n])
@@ -77,23 +77,26 @@ def lib(l, n, ref, val, y, z, ang, netmap, back=False):
         if p.GetNumber() in netmap: p.SetNet(netmap[p.GetNumber()])
     f.Value().SetVisible(False); f.Reference().SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab); f.Reference().SetTextSize(V(.5, .5)); f.Reference().SetTextThickness(MM(.08)); return f
 D = [net("D%d" % (i + 1)) for i in range(310)]                     # D[i] = input of pixel i
-CAPFLIP = {(20, 0), (20, 20), (18, 20), (31, 1)}             # cap on the far side: shell-screw notches, header pin
+CAPFLIP = {(20, 0), (18, 20), (31, 1), (1, 1), (1, 19), (1, 11)} | {(0, j) for j in range(2, 20, 2)}
+VSHIFT = {(19, 19): -.9}                                        # GND vias moved into the B.Cu pour beside the right notch             # cap on the far side: shell-screw notches, header pin
 for i, n in enumerate(CHAIN):
-    y, z = node(*n); last = i == 308; s = 1 if ((33 - n[0]) // 2) % 2 == 0 else -1   # right-to-left row pairs: pixel turned 180 deg
+    y, z = node(*n); last = i == 308; s = -1 if n == (20, 20) else 1 if ((33 - n[0]) // 2) % 2 == 0 else -1   # right-to-left row pairs: pixel turned 180 deg
     led("LED%d" % (i + 1), y, z, D[i], net("DOUT_END") if last else D[i + 1], s)
-    if n == (32, 0):                                               # C1 away from the header pins
-        lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y - .5, z - 3.2, 270, {"1": V5, "2": G})
-        trk(G, .3, [(y - .65, z + .6), (y - .65, z + 1.6)]); via(G, (y - .65, z + 1.6)); trk(G, .3, [(y - .5, z - 3.975), (y + .4, z - 4.7)]); via(G, (y + .4, z - 4.7))
-        trk(V5, .3, [(y + .65, z - .6), (y + .65, z - 1.9), (y - .5, z - 2.425)]); continue
+    if n == (32, 0):                                               # C1 away from the header pins; its GND stays above the GND_IN pour
+        lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y - .5, z - 3.5, 90, {"1": V5, "2": G})
+        trk(G, .3, [(y - .65, z + .6), (y - .65, z + 1.6)]); via(G, (y - .65, z + 1.6)); trk(G, .3, [(y - .5, z - 2.725), (y - .5, z - 1.6)]); via(G, (y - .5, z - 1.6))
+        trk(V5, .3, [(y + .65, z - .6), (y + .65, z - 3.6), (y - .5, z - 4.275)]); continue
     if n == (18, 0):                                               # no room above (notch) or below (edge): cap on the board side of the pixel
         lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y + 2.25, z, 270, {"1": V5, "2": G})
-        trk(V5, .3, [(y - .65, z + .6), (y - .65, z + 1.4), (y + 2.25, z + 1.4), (y + 2.25, z + .775)]); trk(G, .3, [(y + 2.25, z - .775), (y + 2.25, z - 1.9)]); via(G, (y + 2.25, z - 1.9)); trk(G, .3, [(y + .65, z - .6), (y + .65, z - 1.6)]); via(G, (y + .65, z - 1.6)); continue
+        trk(V5, .3, [(y - .65, z + .6), (y - .65, z + 1.4), (y + 2.25, z + 1.4), (y + 2.25, z + .775)]); trk(G, .3, [(y + 2.25, z - .775), (y + 2.25, z - 1.9)]); via(G, (y + 2.25, z - 1.9)); trk(G, .3, [(y + .65, z - .6), (y + .65, z - 1.6)]); via(G, (y + .65, z - 1.6)); trk(V5, .3, [(y + 2.25, z + .775), (y + 3.5, z + .775), (y + 4.1, z - .5)]); continue
     fl = n in CAPFLIP; cz = z + s * (2.3 if fl else -2.1)
     lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y, cz, 180 if s > 0 else 0, {"1": V5, "2": G})
+    if n == (19, 1): trk(V5, .25, [(y - .65, z + .6), (y - .65, z + 1.29), (y + 1.9, z + 1.29)])
+    if n == (20, 20): trk(G, .25, [(y + .65, z - .6), (y + .65, z - 1.38), (y - 1.6, z - 1.38)]); via(G, (y - 1.6, z - 1.1))
     gx = y - s * .775; gv = cz + (s if fl else -s) * 1.2
-    via(G, (gx, gv)); trk(G, .3, [(gx, cz), (gx, gv)])
+    vs = VSHIFT.get(n, 0.0); via(G, (gx + vs, gv)); trk(G, .3, [(gx, cz), (gx + vs, gv)])
     if fl: trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65, cz)])
-    else: trk(V5, .4, [(y + s * .65, z - s * .6), (y + s * .775, cz)]); via(G, (y - s * .65, z + s * 1.6)); trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65, z + s * 1.6)])
+    else: trk(V5, .4, [(y + s * .65, z - s * .6), (y + s * .775, cz)]); (via(G, (y - s * .65 + vs, z + s * 1.6)), trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65 + vs, z + s * 1.6)])) if n != (20, 20) else None
 hdr = lib("Connector_Molex", "Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal", "J1", "0039300040", HY, HZ, 0, {"1": V5, "2": net("DATA_IN"), "3": GIN, "4": GIN}, back=True)
 for p in hdr.Pads():
     if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH: p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(2.5, 2.5))
@@ -112,12 +115,9 @@ for r, z in (("C310", node(29, 0)[1]), ("C311", node(33, 0)[1])):
 # ---------- GND fuse F1 (Schurter SPT 5x20 pigtail, lies flat on the back along the left edge, leads in two empty grid cells, 31.1 mm apart)
 FX, FZ1, FZ2 = -77.4, node(31, 0)[1] - .2, node(27, 0)[1] - .2
 def fuse():
-    f = pcbnew.FOOTPRINT(b); f.SetReference("F1"); f.SetValue("5A 0001.2511.PT"); f.SetPosition(P(FX, (FZ1 + FZ2) / 2)); f.SetAttributes(pcbnew.FP_THROUGH_HOLE); f.SetFPID(pcbnew.LIB_ID("led", "SPT_5x20_pigtail"))
-    for num, z, n in (("1", FZ1, GIN), ("2", FZ2, G)):
-        p = pcbnew.PAD(f); p.SetNumber(num); p.SetAttribute(pcbnew.PAD_ATTRIB_PTH); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(2.0, 2.0)); p.SetDrillSize(V(1.0, 1.0)); p.SetLayerSet(pcbnew.PAD.PTHMask()); p.SetPosition(P(FX, z)); p.SetNet(n); f.Add(p)
-    for l, hw, hl, w in ((pcbnew.B_CrtYd, 3.2, 16.6, .05), (pcbnew.B_Fab, 2.7, 11.25, .1), (pcbnew.B_SilkS, 2.7, 11.25, .15)):
-        q = pcbnew.PCB_SHAPE(f); q.SetShape(pcbnew.SHAPE_T_RECT); q.SetLayer(l); q.SetWidth(MM(w)); q.SetStart(P(FX - hw + .4, (FZ1 + FZ2) / 2 + hl)); q.SetEnd(P(FX + hw + .4, (FZ1 + FZ2) / 2 - hl)); f.Add(q)
-    f.Reference().SetLayer(pcbnew.B_Fab); f.Value().SetVisible(False); b.Add(f)
+    f = pcbnew.FootprintLoad(os.path.join(os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else HERE, "led.pretty"), "SPT_5x20_pigtail"); f.SetReference("F1"); f.SetValue("5A 0001.2511.PT"); f.SetFPID(pcbnew.LIB_ID("led", "SPT_5x20_pigtail")); b.Add(f); f.SetPosition(P(FX, (FZ1 + FZ2) / 2)); f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+    for p in f.Pads(): p.SetNet({"1": GIN, "2": G}[p.GetNumber()])
+    f.Value().SetVisible(False); f.Reference().SetVisible(False)
 fuse()
 trk(GIN, 2.4, [(-70.86, 284.4), (-75.06, 284.4)], B); trk(GIN, 2.4, [(-75.06, 284.4), (FX, FZ1)], B)
 # ---------- data chain: A* on a 0.2 mm grid, F.Cu only
@@ -138,7 +138,7 @@ from shapely.geometry import Polygon, Point
 from shapely import prepared
 import shapely
 _y, _z = np.meshgrid(OY + np.arange(NX) * GR, OZ + np.arange(NZ) * GR, indexing="ij")
-occ[~shapely.contains_xy(Polygon(poly).buffer(-1.1), _y, _z)] = -1
+occ[~shapely.contains_xy(Polygon(poly).buffer(-.58), _y, _z)] = -1          # data traces: 0.5 mm from the edge (power copper 1.0, 2.0 at notches)
 for _hy, _hz in STAND: occ[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.15 ** 2] = -1
 for f in b.GetFootprints():
     for p in f.Pads():
@@ -257,7 +257,7 @@ def zone(n, l, prio=0):
     o = z.Outline(); o.NewOutline()
     
     _area = Polygon(poly).buffer(-1.0, join_style=2)
-    for a0, a1, c0, c1 in ((te, 81, Z0 - 1, n0), (-81, -te, Z0 - 1, n0), (-5.4, 5.4, Z0 - 1, n0), (te, 81, zm - 5.4, zm + 5.4), (-81, -te, zm - 5.4, zm + 5.4)): _area = _area.difference(shapely.box(a0, c0, a1, c1).buffer(2.0) if a0 != te or c0 < 100 else shapely.union(shapely.box(a0, c0, a1, c1).buffer(.9), shapely.box(a0 - 2, c0 - 2, a1 + 2, c1)))   # 0.9 above the right notch: the pixel at (20, 20) sits there (exception)
+    for a0, a1, c0, c1 in ((te, 81, Z0 - 1, n0), (-81, -te, Z0 - 1, n0), (-5.4, 5.4, Z0 - 1, n0), (te, 81, zm - 5.4, zm + 5.4), (-81, -te, zm - 5.4, zm + 5.4)): _area = _area.difference(shapely.box(a0, c0, a1, c1).buffer(2.0) if c0 < 100 else shapely.union(shapely.box(a0, c0, a1, c1).buffer(.9), shapely.box(a0 - 2, c0 - 2, a1 + 2, c1)))   # 0.9 above both side notches: pixels (20, 0) and (20, 20) sit there (exception)
     if _area.geom_type != "Polygon": _area = max(_area.geoms, key=lambda g: g.area)
     for y, zz in _area.exterior.coords[:-1]: o.Append(P(y, zz))
     b.Add(z); return z

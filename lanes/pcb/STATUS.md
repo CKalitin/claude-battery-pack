@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: LED board: GND fuse (Schurter 0001.2511.PT) added, re-routing
-Blockers: PCBWay: BMS file review 1-2 days
-Next step: fix review findings, fab files and NextPCB quote for the LED board (no order). Fallback: PCBWay BMS total
+Current task: LED board routing with the GND fuse and edge rules: data row turns and one 5 V join being closed
+Blockers: none (PCBWay BMS file review is pending, parts price not in, but it stops no work)
+Next step: finish LED route, checks, second review, fab files and NextPCB quote (no order). Fallback: read PCBWay BMS total
 Last result: LED board drop 36 mV at 2 A; flex priced NextPCB 212, PCBWay 282 USD
 
 ## Notes
