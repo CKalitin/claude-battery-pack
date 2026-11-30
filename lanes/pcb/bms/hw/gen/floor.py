@@ -4,8 +4,8 @@ Style from Chris's HVC: one grid, identical channels in columns, IC in the middl
 W, H = 213.4, 65.0
 HOLES = {"H201": (5, 61.5), "H202": (210, 38), "H203": (5, 5), "H204": (210, 5)}
 # connectors: (side, along, rot), courtyard flush with the edge
-EDGE = {"J201": ("left", 20.5, 270), "J208": ("left", 37.5, 90), "J210": ("bottom", 14, 180), "J202": ("bottom", 29.45, 180), "J205": ("bottom", 123, 180),
-        "J204": ("bottom", 192.5, 180), "J203": ("bottom", 205.35, 180), "J206": ("top", 42, 0), "J207": ("top", 60, 0), "J209": ("top", 175, 0), "J601": ("top", 110, 180)}
+EDGE = {"J201": ("left", 20.5, 270), "J208": ("left", 37.5, 90), "J202": ("bottom", 29.45, 180), "J205": ("bottom", 123, 180),
+        "J204": ("bottom", 192.5, 180), "J203": ("bottom", 205.35, 180), "J206": ("top", 42, 0), "J207": ("top", 60, 0), "J601": ("top", 110, 180)}
 P = {}
 def row(y, xs, refs, rot=0):
     for x, r in zip(xs, refs): P[r] = (x, y, rot)
@@ -112,7 +112,7 @@ BUS = []
 # ---- locked power copper (net, width, layer, points) and vias (net, x, y): rails on B.Cu under the signal bus ----
 PRE = []
 PREV = []
-CAPS = [("C603", "U601", "5", .3), ("C702", "U701", "14", .3), ("C701", "U701", "1", .3), ("C1001", "U1001", "5", .4), ("C1002", "U1002", "5", .4), ("C801", "U801", "5", .4), ("C802", "U802", "5", .4), ("C1205", "U1202", "5", .4), ("C415", "U402", "5", .4)]
+CAPS = [("C603", "U601", "5", .3), ("C702", "U701", "14", .3), ("C701", "U701", "1", .3), ("C1001", "U1001", "5", .4), ("C1002", "U1002", "5", .4), ("C801", "U801", "5", .4), ("C802", "U802", "5", .4), ("C1205", "U1202", "5", .4)]
 ZONES = []
 
 # ---- rev B (213.4 x 65) moves ----
@@ -134,7 +134,7 @@ mv("U501 R504 R701 R506 R507 R1008 R501 R505 D501 C1003 C1305", 0, -0.3)
 # ---- rev B power copper: (net, width, layer, points); In2 = GND with a +BATT area on the right and a finger to the AFE and J206 ----
 mv("R913 D903 Q905 R912", -2.5); mv("R909 C903 D901 C904 R910", -2.5)
 def sh(L, dx, dy=0): return [(n, w, l, [(x + dx, y + dy) for x, y in pts]) for n, w, l, pts in L]
-PRE = sh([("+5V", 2.0, "F", [(58.4, 57.35), (66.0, 57.1)]), ("+5V", 0.25, "F", [(61.88, 48.03), (62.93, 48.03), (64.6, 49.7), (64.6, 56.6)]), ("VBUS", 0.27, "F", [(70.74, 47.75), (71.85, 47.75), (72.9, 46.7)]),
+PRE = sh([("+5V", 2.0, "F", [(58.4, 57.35), (66.0, 57.1)]), ("+5V", 0.25, "F", [(61.88, 48.03), (62.93, 48.03), (64.6, 49.7), (64.6, 56.6)]), 
           ("+5V", 0.8, "F", [(63, 57.2), (63, 60.2)])], 78.6)
 PRE += sh([("+5V", 1.2, "F", [(122.7, 45.4), (122.3, 44.2), (121.7, 43.48)]), ("+5V", 0.6, "F", [(121.7, 43.48), (124.1, 42.9), (124.8, 42.5), (126.5, 42.5)]), ("/LED_5V_SW", 0.3, "F", [(128.55, 42.75), (129.1, 43.2)]),
            ("/LED_5V_SW", 0.8, "F", [(129.1, 43.47), (132.4, 43.47)]), ("Net-(U1201-ILM)", 0.2, "F", [(128.55, 41.75), (129.97, 41.75), (130.3, 41.42)]), ("GND", 0.2, "F", [(128.55, 41.25), (127.6, 41.25)]),
@@ -160,4 +160,9 @@ for k, n in enumerate(["/FLEX_NTC4", "/FLEX_NTC5", "/BQ_CS", "/BQ_MOSI", "/BQ_RS
 for k, n in enumerate(["/SH_MISO", "/SH_MOSI", "/SH_SCK", "/SH_NSS"]): PRE.append((n, 0.2, "B", [(53.6 , 43.0 + .5 * k), (106, 43.0 + .5 * k)]))
 mv("R802 R803 R805 R806", -0.4)
 P["TH1301"] = (88, 6.5, 0)     # ambient sensor at the top edge, 20 mm from USB / ESP32 heat; R1301, R1302, C1301 filter stays at U501
-mv("C312", 0, -0.5)            # room for the U302 reference
+# ---- simplification (B28): retired parts drop out, the rest closes up ----
+for _r in "U302 C312 C309 C307 R303 R304 R305 U402 C415 Q905 D903 R912 R913 R501 R505 R506 R507 D501 TP504 TP505 R1101 R1102 R1103 R1202 R1302 R1307 R1308 C1304 C601 C602".split(): P.pop(_r, None)
+P["D302"], P["D303"] = (149.2, 46.9, 180), (149.2, 51.2, 180)      # source OR: anodes left, cathodes toward the LDO
+P["R306"], P["C308"] = (149.2, 55.2, 0), (149.2, 57.6, 0)
+row(39.3, [113.5, 117.5, 121.5, 125.5, 129.5], ["R504", "R701", "R1008", "C1003", "C1305"])
+P["C1301"] = (127, 9, 0)

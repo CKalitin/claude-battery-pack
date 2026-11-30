@@ -36,8 +36,8 @@ def text(s, x, y, h=.8, box=False, ang=0, force=False):
     r = (100 + x - hw, 100 + y - hh, 100 + x + hw, 100 + y + hh)
     if not force and not free(r): return None
     b.Add(t); obst.append(r); return t
-CONN = {"J201": ("CELLS", 5.0, 12.6), "J208": ("BUTTON", 5.5, 33.9), "J210": ("CHASSIS", 13.0, 41.6), "J202": ("SHUNT", 22.5, 43.9), "J205": ("LED BOARD", 111.8, 57), "J204": ("GV14 COIL", 183.5, 44.2),
-        "J203": ("PACK", 205.35, 41.8), "J206": ("CHG RELAY", 42, 22.95), "J207": ("INVERTER", 60, 23.6), "J209": ("BOX NTC", 175, 23.6), "J601": ("USB", 118.2, 2.4)}
+CONN = {"J201": ("CELLS", 5.0, 12.6), "J208": ("BUTTON", 5.5, 33.9), "H201": ("CHASSIS", 13.0, 60.0), "J202": ("SHUNT", 22.5, 43.9), "J205": ("LED BOARD", 111.8, 57), "J204": ("GV14 COIL", 183.5, 44.2),
+        "J203": ("PACK", 205.35, 41.8), "J206": ("CHG RELAY", 42, 22.95), "J207": ("INVERTER", 60, 23.6), "J601": ("USB", 118.2, 2.4)}
 PINS = [("B+", 205.36, 53.4), ("LD+", 209.56, 42.3), ("GND", 201.15, 42.3)]
 for r, v in CONN.items():
     near = sorted(((dx * .4, dy * .4) for dx in range(-15, 16) for dy in range(-15, 16)), key=lambda d: d[0] ** 2 + d[1] ** 2)

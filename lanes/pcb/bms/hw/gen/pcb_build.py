@@ -69,6 +69,10 @@ DRU = """(version 1)
 (rule "CHASSIS to pack copper"
   (condition "A.NetClass == 'CHASSIS' && (B.NetName == '+BATT' || B.NetName == '/LOAD_P')")
   (constraint clearance (min 1.0mm)))
+# H201 is the plated chassis hole (B28): its ring lug needs a copper-free r 4.5 (pad r 3.2 + 1.3).
+(rule "H201 ring lug"
+  (condition "A.Parent == 'H201' && A.Type == 'Pad' && B.NetName != '/CHASSIS'")
+  (constraint clearance (min 1.3mm)))
 """
 
 
@@ -91,6 +95,23 @@ def keepouts(board, P):
         if fp is None:
             continue
         c = fp.GetPosition()
+        if any(p.GetNetname() == "/CHASSIS" for p in fp.Pads()):
+            # plated chassis hole with a ring lug (B28): copper-free to r 4.5 on every layer except the pad
+            # and one 44-degree slot (toward SG1301) for the CHASSIS track
+            z = pcbnew.ZONE(board); z.SetIsRuleArea(True)
+            ls = pcbnew.LSET()
+            for l in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+                ls.AddLayer(l)
+            z.SetLayerSet(ls)
+            z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowZoneFills(True)
+            z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+            ol = z.Outline(); ol.NewOutline(); ol.Append(c.x, c.y)
+            a0 = math.radians(-49)
+            for k in range(41):
+                a = a0 + math.radians(22) + math.radians(316) * k / 40
+                ol.Append(int(c.x + MM(4.5) * math.cos(a)), int(c.y + MM(4.5) * math.sin(a)))
+            board.Add(z)
+            continue
         for layers, d in (((pcbnew.F_Cu, pcbnew.B_Cu), 7.0), ((pcbnew.In1_Cu, pcbnew.In2_Cu), 5.0)):
             z = pcbnew.ZONE(board)
             z.SetIsRuleArea(True)

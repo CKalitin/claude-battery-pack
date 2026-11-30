@@ -62,3 +62,6 @@ By area alone 150 x 65 holds it at about the density of rev A (40 %). Not placed
 ## 5. Risks I would keep in view
 - Cutting the mid-node bleed and the MISO buffer lean on bench checks.
 - The cuts remove 33 parts. The spare GPIO list grows by SNS_PRE, BOX_NTC_ADC and the UART pins.
+
+## 6. Dual gate buffer audit (2026-11-30): not adopted
+DigiKey search: only Nexperia parts fit (74HCT2G34GV, 74AHCT2G125DP/DC, Active); no Texas Instruments part was found under the names tried (SN74LV2T34, SN74AHCT2G125). Nexperia's site refuses automated downloads and the second search found no other readable copy, so input thresholds, drive and injected current stay unchecked. A part that can turn on the contactor is not chosen on an unread datasheet: the four audited SN74LV1T34 stay (4 parts, 2 of them capacitors). Revisit if someone supplies the PDF.

@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B schematic simplified; main-battery re-routes the harness and gets an independent schematic review
-Blockers: main-battery: harness update and schematic review before routing
-Next step: re-place the board for the new parts (floor.py), then route via heavy-run after review. Fallback queue: placement, dual-buffer datasheet audit
-Last result: schematic rev B simplified, netlist matches, ERC 0 errors (1 pin_to_pin warning), 174 parts / 70 unique / 9 connectors; design/bench-checks.md added
+Current task: rev B re-placed for the simplified schematic; routing waits for the schematic review findings
+Blockers: main-battery: independent schematic review findings
+Next step: apply review findings, then route via heavy-run (2 GB Java heap), then silk, gates, layout review, fab, re-quote
+Last result: re-placed copy: DRC 0 errors, 0 via-in-pad, 249 unconnected, 175 of 175 silk labels (1 clipped-silk warning); H201 ring keep-out r 4.5 added; dual buffer not adopted
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
