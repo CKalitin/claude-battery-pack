@@ -95296,26 +95296,6 @@
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 7.01 14.01)
-			(end 2.1 14.01)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "ec5590a5-42e2-4be0-8169-f39c372a835d")
-		)
-		(fp_line
-			(start 7.01 0.99)
-			(end 7.01 14.01)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "9d2463c5-0710-47b6-8898-ab85841ebf8b")
-		)
-		(fp_line
 			(start 6.2 0.99)
 			(end 7.01 0.99)
 			(stroke
@@ -95415,26 +95395,6 @@
 			(layer "B.SilkS")
 			(uuid "d1293f78-a21c-45eb-8ab3-1969aca307dc")
 		)
-		(fp_line
-			(start -2.81 14.01)
-			(end 2.1 14.01)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "40283468-0423-4248-8ab2-1a4abb5ca95c")
-		)
-		(fp_line
-			(start -2.81 0.99)
-			(end -2.81 14.01)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "2e3e33fb-c97c-430c-b71a-1087b1905b40")
-		)
 		(fp_rect
 			(start -3.2 14.4)
 			(end 7.4 -7.85)
@@ -95445,6 +95405,26 @@
 			(fill no)
 			(layer "B.CrtYd")
 			(uuid "a36cd6c0-5e4c-4b24-975d-c6e62169fb28")
+		)
+		(fp_line
+			(start 7.01 14.01)
+			(end 2.1 14.01)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "ec5590a5-42e2-4be0-8169-f39c372a835d")
+		)
+		(fp_line
+			(start 7.01 0.99)
+			(end 7.01 14.01)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "9d2463c5-0710-47b6-8898-ab85841ebf8b")
 		)
 		(fp_line
 			(start 0 2.514214)
@@ -95465,6 +95445,26 @@
 			)
 			(layer "B.Fab")
 			(uuid "431fb1a4-0473-45a8-9417-b62c3d713aa0")
+		)
+		(fp_line
+			(start -2.81 14.01)
+			(end 2.1 14.01)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "40283468-0423-4248-8ab2-1a4abb5ca95c")
+		)
+		(fp_line
+			(start -2.81 0.99)
+			(end -2.81 14.01)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "2e3e33fb-c97c-430c-b71a-1087b1905b40")
 		)
 		(fp_rect
 			(start -2.7 13.9)
@@ -95745,6 +95745,90 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "734a8363-81bc-4171-a07c-d3d3d4bb8378")
+	)
+	(gr_text "4 GND"
+		(at 53.869266 76.395518 0)
+		(layer "B.SilkS")
+		(uuid "023b57d6-67db-46e4-ae9e-165f7a4830f2")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.165)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "2 DATA"
+		(at 54.692893 71.407106 0)
+		(layer "B.SilkS")
+		(uuid "c02aefa1-9ea2-409c-a185-11b8c537ec74")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.165)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "3 GND"
+		(at 60.964466 70.035533 0)
+		(layer "B.SilkS")
+		(uuid "6c7c48e3-3cf0-425f-a315-e1587ec14f12")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.165)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "1 +5V"
+		(at 64.882683 61.923879 0)
+		(layer "B.SilkS")
+		(uuid "b0a2f160-7ff2-4776-80d3-176f6c9519ef")
+		(effects
+			(font
+				(size 1.1 1.1)
+				(thickness 0.165)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "FRONT LED BOARD  REV A"
+		(at 116.223396 148.240336 0)
+		(layer "B.SilkS")
+		(uuid "d3049c2e-23be-467a-9556-9f0c9af863d1")
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.24)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "CLAUDE BATTERY PACK"
+		(at 120.432914 155.803011 0)
+		(layer "B.SilkS")
+		(uuid "ea7e8dab-970a-4a21-bb4f-985530fd01c5")
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.24)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "C. KALITIN  2026-11"
+		(at 130 215.099999 0)
+		(layer "B.SilkS")
+		(uuid "2bb27713-991a-4b6b-bcfe-67f8ba6f68d8")
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.24)
+			)
+			(justify mirror)
+		)
 	)
 	(segment
 		(start 137.13125 131.331249)

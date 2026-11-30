@@ -21,3 +21,8 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 - Header tails ≈ 1.9 mm ⚠️ into the 3.0 mm diffuser gap. Standoffs: nearest pad edge 8.55 mm from the hole centre (M3 spacer Ø5.5 has 5.8 mm clear).
 - Schematic (hw/led_sch.py): 9 sheets, netlist = spec exactly, ERC 0 errors 0 warnings. Header position confirmed by main-battery.
 - Not started: silk, review, fab files. Chain, DOUT_END test point: none.
+
+## Routed draft (2026-11-30)
+- DRC: 0 errors, 0 warnings target, 0 open; 0 vias in SMD pads; board = schematic (312 nets). One data net uses the back layer; everything else is F.Cu. 5 V = F.Cu strips joined by 69 B.Cu bridges; GND = one B.Cu plane.
+- Drop (hw/led_drop.py, 0.4 mm resistor grid, 35 µm, 2.0 A over 309 pixels): 5 V 36 mV worst, GND 3 mV.
+- Not done: independent review, black mask and finish choice, fab files, BOM check at the fab, 240 °C reflow limit note.

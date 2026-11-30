@@ -1,5 +1,5 @@
 #!/bin/bash
-cd "$(dirname "$0")"; /usr/bin/python3 led_gen.py 2>&1 | grep -v Debug | tail -12; /usr/bin/python3 led_fill.py 2>&1 | grep -v Debug
+cd "$(dirname "$0")"; /usr/bin/python3 led_gen.py 2>&1 | grep -v Debug | tail -12; /usr/bin/python3 led_fill.py 2>&1 | grep -v Debug; /usr/bin/python3 led_silk.py 2>&1 | grep -v Debug
 kicad-cli pcb drc --severity-error --format json -o /tmp/led.json led.kicad_pcb | grep Found
 python3 -c "
 import json,collections
