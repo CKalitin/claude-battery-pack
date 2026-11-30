@@ -64,7 +64,7 @@ No power current on the board. The CAN transceiver and the pack-fan header are d
 | IMD chassis reference | One 22 AWG lead from **H201** (plated M3 hole (−100, −16.5), ring lug) to an M4 ring under the rear-plate −y top screw (z 312.35; D44). GND stays in J3 with B+ (split would lose the return path when J2 is out, pcb) | harnesses.md H2b |
 
 ### 4b. Electrical simplification, accepted 2026-11-30 (lanes/pcb/bms/design/simplification.md)
-As built (pcb, ERC 0): **174 fitted parts (was 200), 70 unique (was 78), 9 connectors (was 11)**; the 4 gate buffers and R502 stay. J209 cut (provisional, Chris's call; TH1301 serves), J210 cut (plated M3 hole at (−100, −16.5) + ring lug on the same 22 AWG chassis lead). Not cut: 5 flex NTCs (needs Chris to drop 2), AC sense, two-FET GV14 interlock, USB-C. Routing waits for the schematic review.
+As built (pcb, ERC 0): **174 fitted parts (was 200), 70 unique (was 78), 9 connectors (was 11)**; the 4 gate buffers and R502 stay. J209 cut (provisional, Chris's call; TH1301 serves), J210 cut (plated M3 hole at (−100, −16.5) + ring lug on the same 22 AWG chassis lead). Not cut: 5 flex NTCs (Chris, 2026-11-30: keep all five), USB power for flashing (Chris, 2026-11-30), AC sense, two-FET GV14 interlock, USB-C. Routing waits for the schematic review.
 
 ### 4a. BMS interface lock (2026-11-30, before simplification and routing)
 Dimensions, mounting and connector spots above are **locked**; simplification may only shrink the board or drop a connector, and then main-battery moves the posts. Connector spots minimise the wire runs (model lengths, connector to device end, mm; total 1,649 mm + 3 × 40 mm fuse holders = 1,769 mm; iteration 1 (rev A spots) was 2,101 mm for the same runs):
