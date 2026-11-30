@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: BMS quotes: NextPCB done (787.70 USD + shipping); PCBWay waits for Chris to agree to its statement; delta check running
+Current task: BMS rev A ready; PCBWay firm quote waits for Chris
 Blockers: Chris: PCBWay asks you to click Agree on its export-control / content statement before files can be uploaded (tab is open on the host Chromium, form filled; or reply "agree" and I will click it). Then I upload and get the firm price
-Next step: NextPCB firm quote now; PCBWay upload after Chris agrees
-Last result: clean BMS layout reviewed ORDER (0 blockers, 0 majors); NextPCB total 787.70 USD + shipping for 5 assembled, 77/77 parts
+Next step: PCBWay upload after Chris agrees to its statement (stop before payment)
+Last result: final BMS rev A board (md5 bdf9dcf0) reviewed ORDER, 0 blockers, 0 majors, 0 open minors except missing silk designators by choice; NextPCB 787.70 USD + shipping
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
