@@ -6,7 +6,7 @@ Generated package: `lanes/pcb/bms/hw/fab/` (by `gen/fab.py`):
 - `bms-assembly.pdf`: every designator, pad outlines and polarity marks, DNP crossed out.
 - `bms-schematic.pdf` and `bms-board.step`.
 
-Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripup.py` (re-runs `finish.py`) → `widen.py` → `trunk.py` → `silk.py` → `route.py drc` (includes the `viapad.py` via-in-pad gate: must be 0) → `fab.py` (decision B16).
+Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripup.py` (re-runs `finish.py`) → `widen.py` → `trunk.py` → `silk.py` → `padclear.py` (clears the last in-pad vias with `spot.py` + `nego.py`, accept/revert) → `upsize.py` → `route.py drc` (includes the `viapad.py` via-in-pad gate: must be 0) → `fab.py` (decision B16).
 
 ## Board
 | Item | Value |
@@ -16,8 +16,8 @@ Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripu
 | Copper | 1 oz outer. 0.5 oz inner is acceptable: In2 carries ≤ 6.5 A for 75 ms across a 140 mm-wide plane. ⚠️ Ask for 1 oz inner at no cost |
 | Material | FR-4 TG150+ (board air up to 60 °C; AC05 precharge pulses) |
 | Min track / space | 0.15 / 0.15 mm. One TI land-pattern gap is 0.12 mm, inside U301 (the +5V sense escape); PCBWay's capability is 0.1 mm |
-| Min drill | 0.3 mm vias (0.4 mm on power classes). 0.2 mm: 12 vias in the ESP32 module's EPAD (from its footprint) and 0.5/0.2 mm dog-bone vias in a few crowded spots (PCBWay min drill 0.2, annular ring 0.15). POFV (above) plugs the EPAD vias too |
-| Vias in pads | ⚠️ **18 vias sit inside SMD pads** (2026-11-30, after the J202 re-route; the board before it re-checked at 21, not the 20 written here earlier) (crowded spots Freerouting packed; 191 others were moved out, decision B16). Listed by `gen/viapad.py`. Either order **resin-filled, capped vias (POFV / via-in-pad plating, IPC-4761 type VII) for the whole board** (this also covers the ESP32 module's 0.2 mm EPAD vias), or re-place around U401/U501/U601 and re-route until `viapad.py` reports 0. Open vias in these pads would starve the joints. **Chris decides** (POFV costs extra) |
+| Min drill | 0.3 mm vias (0.4 mm on power classes). 0.2 mm: 12 vias in the ESP32 module's EPAD (from its footprint) and 0.5/0.2 mm dog-bone vias in a few crowded spots (PCBWay min drill 0.2, annular ring 0.15). |
+| Vias in pads | **None** (`gen/viapad.py` = 0, 2026-11-30; a via hole within 0.1 mm of an SMD pad's mask opening counts). POFV is **not** needed for signal vias. The ESP32 module's own 12 EPAD thermal vias (0.2 mm, from its footprint) stay: standard tented/open thermal vias under the module |
 | Finish | **ENIG** (0.5 mm TQFP-48, 0.5 mm FPC, WSON). **Select it on the order form**: the Gerber job file says "None" (no stackup is defined in the board) |
 | Solder mask / silk | Any colour; Chris's choice ⚠️ (default green / white). Vias tented both sides |
 | Fiducials | 3 global: ⌀1 mm copper, ⌀2 mm mask (FID1–FID3, board-only, not in the BOM or CPL) |
@@ -49,7 +49,6 @@ Reproduce the board: `gen/pcb_build.py` → `route.py` → `finish.py` → `ripu
 - **Buck (U301) PGND:** joined by solid copper to C301 and C302/C303, with GND vias at the bar end, at C301–C303 and at C305/C306 (TI SNAS875E §8.4.1.1).
 
 ## Before ordering (open items)
-- ⚠️ Vias in SMD pads (18): Chris chose more layout time (2026-11-29); POFV stays the fallback (Board table, 'Vias in pads').
 - One DRC warning is accepted: a 0.16 mm neck where three /BOARD_NTC_ADC tracks meet (an ADC input, µA): connection width only, no clearance issue.
 - ⚠️ **Antenna:** the U.FL coax route is 187 mm (main-battery v17), so buy a flex antenna with a ≥ 250 mm pigtail.
 - **Mis-plug (main-battery's reach check, 2026-11-29):**

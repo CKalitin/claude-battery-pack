@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: clearing the 18 vias left in SMD pads, one at a time with accept/revert (gen/padclear.py)
+Current task: BMS rev A layout: in-pad vias 18 -> 0; independent layout review of the new routing running
 Blockers: none
-Next step: padclear.py with the new negotiated rip-up router (nego.py) is running on a copy (18 in-pad vias); then adopt, regenerate fab, fresh review (ordering NOT done)
-Last result: J202 = Chris's harness map (B19, mating face confirmed), bms.kicad_pcb re-routed incrementally: DRC 0 errors, 0 open, parity 0, 1 accepted warning, in-pad vias 21 -> 18; fab/ regenerated. Not yet re-reviewed
+Next step: fix review findings, regenerate renders, then ask Chris about ordering (NOT authorised yet)
+Last result: bms.kicad_pcb: DRC 0 errors, 0 open, parity 0, in-pad vias 0, 1 accepted warning; fab/ regenerated; J202 = Chris's map. Not yet re-reviewed
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
