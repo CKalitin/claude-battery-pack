@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B route 4 running (USB connector laid by hand); cleanup passes follow
+Current task: rev B routed; widen/polish/silk and gates running on the copy
 Blockers: none
-Next step: finish routing passes, gates, independent layout review, fab, re-quote (tick PCBWay Agree)
-Last result: route 3: 1 unconnected (USB), 3 thin necks, 48 vias in pads (1 after cleanup on a copy)
+Next step: gates, copy into bms.kicad_pcb, independent layout + interlock review, then fab files and re-quote
+Last result: rev B route 4: DRC 0 errors, 0 unconnected, 0 vias in pads (lanes/pcb/bms/hw/wip/bms-revB-route4.kicad_pcb)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
