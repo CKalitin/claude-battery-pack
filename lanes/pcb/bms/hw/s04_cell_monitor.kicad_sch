@@ -12146,7 +12146,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SOD-323"
+		(property "Footprint" "bms:TI_DYF0002A_SOD-323"
 			(at 280.67 205.74 0)
 			(hide yes)
 			(show_name no)

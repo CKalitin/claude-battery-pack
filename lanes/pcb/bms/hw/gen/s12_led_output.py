@@ -54,7 +54,7 @@ def spec(sh):
     sh.c_vcc = sh.C("100n", "50V", "X7R", "0603")
     sh.r_ser = sh.R("100")
     sh.d_esd = sh.part("D", "Device:D_TVS", "TSD05CDYFR",
-                       "Diode_SMD:D_SOD-323", "TSD05CDYFR",
+                       "bms:TI_DYF0002A_SOD-323", "TSD05CDYFR",
                        "Texas Instruments", Description="bidirectional ESD, 5.5 V, 4 pF")
     sh.conn("LED_DATA", (b, 2), (sh.r_pd, 1))
     sh.conn("LED_5V_SW", (b, 5), (sh.c_vcc, 1))

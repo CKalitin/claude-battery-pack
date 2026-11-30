@@ -52,7 +52,7 @@ def main():
     b = pcbnew.LoadBoard(pcb)
     plan = {}                                           # uuid -> [original width, ladder list, index]
     for t in b.GetTracks():
-        if t.GetClass() == "PCB_VIA":
+        if t.GetClass() == "PCB_VIA" or t.IsLocked():      # locked copper was sized by hand (floor.PRE)
             continue
         cw = class_width(t.GetNetClassName())
         w = pcbnew.ToMM(t.GetWidth())

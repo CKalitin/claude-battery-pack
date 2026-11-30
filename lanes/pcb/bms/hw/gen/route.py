@@ -66,8 +66,6 @@ def strip(board, keep_zones=False):
 # PRETRACKS: (ref A, pad A, (dx, dy) from pad A's centre, ref B, pad B, (dx, dy), width mm, layer)
 # PREVIAS:   (ref, pad, dx, dy): a via of the pad's net, class via size, at pad centre + (dx, dy)
 PRETRACKS = [
-    # U701-14: +5V (PWR_2A) into a 0.65 mm-pitch TSSOP pin, 0.4 mm neck out of the pin row
-    ("U701", "14", (0, 0), "U701", "14", (1.55, 0), 0.4, "F"),
     # LMR60430 PGND (layout review M2, TI SNAS875E 8.4.1.1): solid copper from the PGND bar to the
     # HF input cap C301 and on to the bulk input caps C302/C303
     ("C301", "2", (0, 0), "U301", "2", (-0.8, 0), 0.45, "F"),
@@ -141,6 +139,9 @@ def preroute(board):
         for nm, w, l, pts in FL.PRE:
             for p0, p1 in zip(pts, pts[1:]):
                 t = pcbnew.PCB_TRACK(board); t.SetStart(V(*p0)); t.SetEnd(V(*p1)); t.SetWidth(MM(w)); t.SetLayer(LY[l]); t.SetNet(board.FindNet(nm)); t.SetLocked(True); board.Add(t)
+        for c, ic, pin, w in FL.CAPS:
+            q = _pad(board, ic, pin); p = [x for x in board.FindFootprintByReference(c).Pads() if x.GetNetCode() == q.GetNetCode()][0]
+            t = pcbnew.PCB_TRACK(board); t.SetStart(p.GetPosition()); t.SetEnd(q.GetPosition()); t.SetWidth(MM(w)); t.SetLayer(pcbnew.F_Cu); t.SetNet(q.GetNet()); t.SetLocked(True); board.Add(t)
         for nm, x, y in FL.PREV:
             v = pcbnew.PCB_VIA(board); v.SetPosition(V(x, y)); v.SetWidth(MM(.8)); v.SetDrill(MM(.4)); v.SetNet(board.FindNet(nm)); v.SetLocked(True); board.Add(v)
         for nm, l, pts in FL.ZONES:

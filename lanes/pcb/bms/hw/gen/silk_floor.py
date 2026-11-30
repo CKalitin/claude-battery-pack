@@ -36,14 +36,17 @@ def text(s, x, y, h=.8, box=False, ang=0, force=False):
     r = (100 + x - hw, 100 + y - hh, 100 + x + hw, 100 + y + hh)
     if not force and not free(r): return None
     b.Add(t); obst.append(r); return t
-CONN = {"J201": ("CELLS", 5.0, 12.6), "J202": ("SHUNT", 4.5, 34.6), "J203": ("B+ LD+ GND CHS", 25.6, 57, 90), "J204": ("GV14 COIL", 149, 15.6), "J205": ("LED BOARD", 149, 38.4),
-        "J206": ("CHG RELAY", 53.6, 12, 90), "J207": ("INVERTER", 65.2, 11, 90), "J208": ("BUTTON", 76.2, 11, 90), "J209": ("BOX NTC", 87.0, 14, 90), "J601": ("USB", 102.2, 2.4)}
+CONN = {"J201": ("CELLS", 5.0, 12.6), "J202": ("SHUNT", 4.5, 34.6), "J203": ("PACK", 25.0, 51.2), "J204": ("GV14 COIL", 149, 15.6), "J205": ("LED BOARD", 149, 38.4),
+        "J206": ("CHG RELAY", 42, 22.95), "J207": ("INVERTER", 60, 23.6), "J208": ("BUTTON", 71, 23.4), "J209": ("BOX NTC", 82, 23.6), "J601": ("USB", 102.2, 2.4)}
+PINS = [("B+", 38.0, 48.4), ("GND", 38.0, 45.05), ("LD+", 27.6, 48.4), ("CHS", 27.6, 45.05)]
 for r, v in CONN.items():
     if text(v[0], v[1], v[2], 1.1, True, v[3] if len(v) > 3 else 0) is None: print("label blocked", r)
+for v in PINS:
+    if text(*v, .8, True) is None: print("pin label blocked", v)
 for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
     if f.GetReference().startswith("TP"):
         x, y = mm(f.GetPosition().x) - 100, mm(f.GetPosition().y) - 100; s = f.GetValue().replace("TP_", ""); w = len(s) * .4 + 1.4
-        if not any(text(s, x + dx, y + dy, .8, True) for dx, dy in ((0, 1.85), (0, -1.85), (1 + w, 0), (-1 - w, 0))): print("TP label blocked", s)
+        if not any(text(s, x + dx, y + dy, .8, True) for dx, dy in (((1.25 + len(s) * .37 + .15, 0),) if f.GetReference().startswith("TP5") else ()) + ((0, 1.85), (0, -1.85), (1 + w, 0), (-1 - w, 0))): print("TP label blocked", s)
 for s, x, y in getattr(__import__("floor"), "CAPTIONS", []):
     if text(s, x, y, 1.0) is None: print("caption blocked", s)
 text("Claude battery pack", 140, 55.6, 1.6, force=True); text("BMS  rev A  2026-11", 140, 58.3, 1.2, force=True)

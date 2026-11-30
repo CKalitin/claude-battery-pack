@@ -167,7 +167,7 @@ def spec(sh):
 
     # ---- button -----------------------------------------------------------------
     sh.d_esd = sh.part("D", "Device:D_TVS", "TSD12CDYFR",
-                       "Diode_SMD:D_SOD-323", "TSD12CDYFR",
+                       "bms:TI_DYF0002A_SOD-323", "TSD12CDYFR",
                        "Texas Instruments", Description="ESD, bidirectional, 12 V, <= 10 nA")
     sh.r_btn = r_yageo("1k")
     sh.d_btn = bas116()

@@ -254,7 +254,7 @@ def main():
     r = Router(R.PCB)
     names = sys.argv[1:]
     if not names:
-        names = [x for x in {t.GetNetname() for t in r.b.GetTracks() if t.GetNetClassName() == "Default" and t.GetNetname() != "GND"}
+        names = [x for x in {p.GetNetname() for p in r.pads if p.GetNetClassName() == "Default" and p.GetNetname() not in ("GND", "")}
                  if len([c for c in r.comps(r.b.FindNet(x)) if any(i.GetClass() == "PAD" for i in c)]) > 1]
     ok = r.run(names)
     if ok or os.environ.get("NEGO_KEEP"):           # NEGO_KEEP: save a partial result

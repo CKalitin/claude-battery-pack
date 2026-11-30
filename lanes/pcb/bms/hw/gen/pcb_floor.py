@@ -64,6 +64,12 @@ def mst(net):
     return tot
 def cost(f): return sum(mst(n) for n in {p.GetNetCode() for p in f.Pads()} if n in pads)
 flip = [r for r, f in fps.items() if r in FL.P and f.GetPadCount() == 2 and r[0] in "RC" and r != "R911" and r not in FL.NOFLIP]
+for c, ic, pin, _w in FL.CAPS:                       # rail pad toward its pin
+    f = fps[c]; q = [x for x in fps[ic].Pads() if x.GetNumber() == pin][0]
+    dist = lambda: min((x.GetPosition() - q.GetPosition()).EuclideanNorm() for x in f.Pads() if x.GetNetCode() == q.GetNetCode())
+    d0 = dist(); f.SetOrientationDegrees(f.GetOrientationDegrees() + 180)
+    if dist() > d0: f.SetOrientationDegrees(f.GetOrientationDegrees() + 180)
+flip = [r for r in flip if r not in {c[0] for c in FL.CAPS}]
 for _ in range(3):
     for r in flip:
         f = fps[r]; c = cost(f); a = f.GetOrientationDegrees(); f.SetOrientationDegrees(a + 180)
