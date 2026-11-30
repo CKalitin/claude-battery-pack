@@ -146,10 +146,10 @@ def build(solids=True):
 
     # ------------------------------------------------ lugs and rings on existing studs
     lc, topP1b, dP1b = lugS(*b.ST_CHG, zf, 154.0)
-    li, topP3, dP3 = lugS(*b.ST_INV, zf, 240.0)
+    li, topP3 = lug90(*b.ST_INV, zf, -90.0, 20.0, 24.0)            # no straight lug: it would sit on the next fuse's lift-out
     ln2, topP2 = lug90(*b.NODE_B, zb, 90.0, 17.0, 24.0)                # node B has no room for straight lugs (shunt board on the rear side): up, then a wide loop
     ln4, topP4 = lug90(*b.NODE_B, zb + 1.8, 47.0, 17.5, 22.2)
-    for _n, _d in (("w_p1b", dP1b), ("w_p3", dP3)):
+    for _n, _d in (("w_p1b", dP1b),):
         DIRS[_n] = (DIRS[_n][0], _d, DIRS[_n][2])
     p["lug_pos_chg"], p["lug_pos_inv"], p["lug_neg_chg"], p["lug_neg_inv"] = lc, li, ln2, ln4
     cu, bar, e_gnd = ring(*b.NODE_A, zb, 90.0, 7.0, 4.2)
@@ -183,7 +183,7 @@ def build(solids=True):
     pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -33.0, 285.0), (-112.0, -37.0, 304.0), (-92.0, -40.0, 308.0), (topP2[0], topP2[1], 299.0), topP2]
     rec("P2", "charger TB V- -> shunt node B", wire("w_p2", pts, R10))
     pts = [(-111.0, -9.0, 290.0 + dz), (-124.0, -9.0, 290.0), (-136.0, -12.0, 291.0), (-137.0, -24.0, 287.0), (-128.0, -28.0, 282.0), (-117.0, -26.4, 280.0), (0.0, -26.4, 279.8),
-           (10.0, -38.0, 279.0), (20.0, -60.0, 280.0), (32.0, -73.0, 281.0), (44.0, -76.0, 282.0), topP3]
+           (10.0, -36.0, 282.0), (28.0, -54.0, 298.0), (50.0, -64.0, 314.0), (topP3[0] - 8.0, topP3[1], 318.0), (topP3[0], topP3[1], 314.0), topP3]
     rec("P3", "inverter TB1 (PP45 red) -> 2151 inverter stud", wire("w_p3", pts, R10))
     pts = [(-111.0, -1.0, 290.0 + dz), (-124.0, -1.0, 290.0), (-136.0, -5.0, 288.0), (-138.0, -16.0, 285.0), (-128.0, -25.0, 283.0), (-130.0, -32.0, 290.0), (-108.0, -40.0, 308.0), (-88.0, -45.0, 310.0), (topP4[0], topP4[1], 300.0), topP4]
     rec("P4", "inverter TB1 (PP45 black) -> shunt node B", wire("w_p4", pts, R10))

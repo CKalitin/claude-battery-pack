@@ -728,7 +728,7 @@ def tap_screws():
         out.append(cyl_z(x, y, zt, zt + 2.0, 2.75) + cyl_z(x, y, Z_BB + 0.5, zt, 1.25))
     return Compound(out)
 
-FLEX_Y = -17.0
+FLEX_Y = 17.0                                                    # +y side: one 19 mm jog instead of 51 (pcb, 2026-11-30); taps T1/T3/T5 on -y get long tabs that cross y 0 at cell boundaries
 FLEX_W, FLEX_T, FLEX_R = 8.0, 0.3, 4.0                          # tail width, envelope thickness, bend radius (rule >= 3)
 FLEX_X = -158.5                                                  # tail rises outside the rear edge of both decks (x -156), 7 mm off the rear plate: no slot in any G10 (Chris 2026-11-30)
 FLEX_YV = 36.0                                                   # +y of the fan (y 27.8)
@@ -747,7 +747,7 @@ def sense_flex():
     for (x, y) in tap_pts():
         f -= cyl_z(x, y, Z_COP + 1.3, z + 1, 2.8)                # screw head seat
     # tail: two out-of-plane bends only (both about y, R 4); every sideways move is cut in the flat outline, so nothing twists or creases at a corner
-    h, zt, yb = FLEX_W / 2, Z_BMST + 1.0, -14.6
+    h, zt, yb = FLEX_W / 2, Z_BMST + 1.0, FLEX_Y
     f += box(cell_x[0] - 8, cell_x[0] - 6, FLEX_Y - 4, yb + h, z, z + FLEX_T) + box(FLEX_X + FLEX_R, cell_x[0] - 6, yb - h, yb + h, z, z + FLEX_T)
     def arc_solid(cx, cz, a0, a1, y0, y1):
         n = 10
@@ -796,7 +796,7 @@ def deck1():
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     return t
 
-TIE_X = (-96.0, -47.0, -2.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up)
+TIE_X = (-96.0, -47.0, -10.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up)
 SHELF = (-104.0, 10.0, -33.2)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
 def tie_holes():
     """Pairs of Ø3.2 holes each side of the shelf wires."""
