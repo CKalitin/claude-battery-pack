@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: Chris 2026-11-30: minimum 0603 passives. Converting every 0402, then re-place, re-route, re-check, re-quote
-Blockers: none (for the later PCBWay quote Chris will need to sign in there: password + CAPTCHA)
-Next step: 0603 parts in the schematic, then layout
-Last result: delta review ORDER, 0 blockers, 0 majors; DRC 0 errors, 0 open, parity 0; PCBWay estimate 283 USD + parts (not firm)
+Current task: 0603 minimum conversion: power nets mostly rerouted, signals rerouting
+Blockers: none (PCBWay: ops says Chris signed in; check when the new fab files are ready)
+Next step: reroute (running), in-pad vias, decoupling, silk, checks, review, fab, quote
+Last result: 102 parts converted to 0603 / SOD-323 in place; repairing routing (16 open, 60 in-pad vias to clear)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
