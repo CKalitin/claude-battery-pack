@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: applying layout review pass 4 (L1-L5 and minors) on a copy; local reroute running
+Current task: pass 4 edits routed on a copy (DRC 0 errors, 0 open); cleanup of the last via in pad running
 Blockers: none
-Next step: cleanup and gates on the edited copy, new md5 to main-battery, short interlock re-check, then fab and quotes
+Next step: extra GND vias, stitching, silk, stack-up, gates, then new md5 to main-battery for the interlock re-check
 Last result: connector and flex-tail audit (design/parts/connectors-revB-audit.md); pass 4 edits on a copy, Freerouting completion queued in heavy-run; board file still md5 24a82849
 
 ## Notes
