@@ -1,7 +1,7 @@
 # pcb status
 
-Current task: BMS rev A delta review passed (ORDER); C603 set to 10 nF; waiting on Chris for the firm PCBWay quote
-Blockers: Chris: firm PCBWay quote needs (1) a PCBWay account: do you have one, or will you sign up/sign in on the host Chromium? (2) OK to upload the gerbers, BOM and placement file to PCBWay
+Current task: getting the firm PCBWay quote (upload Gerbers, BOM, placement; Chris OK 2026-11-30); stop before payment
+Blockers: none
 Next step: on Chris's OK, upload for a firm quote (no purchase without a second OK)
 Last result: delta review ORDER, 0 blockers, 0 majors; DRC 0 errors, 0 open, parity 0; PCBWay estimate 283 USD + parts (not firm)
 
