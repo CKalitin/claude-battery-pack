@@ -53,7 +53,7 @@ def export(nets):
     for t in b.GetTracks():
         t.SetLocked(True)
     for z in list(b.Zones()):
-        if not z.GetIsRuleArea() and z.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu):
+        if not z.GetIsRuleArea() and z.GetNetname() == "GND" and z.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu):
             b.Remove(z)
     ok = pcbnew.ExportSpecctraDSN(b, DSN)
     txt = open(DSN).read().replace("(structure", "(structure\n    (control\n      (via_at_smd off)\n    )", 1)
@@ -127,9 +127,9 @@ def main():
         if os.path.exists(SES):
             os.remove(SES)
         with open(os.path.join(R.WORK, "frc.log"), "w") as f:
-            subprocess.run([R.FR, "-de", DSN, "-do", SES, "--router.autorouter.max_passes=20",
+            subprocess.run(["heavy-run", R.FR, "-Xmx2g", "-de", DSN, "-do", SES, "--router.autorouter.max_passes=20",
                             "--router.fanout.enabled=false", "--router.optimizer.max_passes=1",
-                            "--router.max_threads=6"], stdout=f, stderr=subprocess.STDOUT, timeout=3600)
+                            "--router.max_threads=4"], stdout=f, stderr=subprocess.STDOUT)
         if not os.path.exists(SES):
             sys.exit("  freerouting produced no session; see frc.log")
         stage = "collect"
