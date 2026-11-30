@@ -1,0 +1,38 @@
+# Sense flex route and plug-in experience (Chris, 2026-11-30)
+
+> "Iterate on the flex PCB and my experience plugging in connectors. All runs should be minimal stress on corners and easy to plug in. My instinct is that routing the flex PCB through the G10 board will be difficult."
+
+## 1. Requirements
+| # | Requirement | Source |
+|---|---|---|
+| R1 | No threading of the flex through a closed hole while a deck is being lowered | Chris 2026-11-30 |
+| R2 | Out-of-plane bends few, straight, R ≥ 3 mm (static, once), no vias/pads/pours in them; sideways moves are cut in the outline, not folded | v14-design-notes §1 |
+| R3 | The connector end is a straight run of ≥ 20 mm, reached from above with the lid off | Chris |
+| R4 | Flex contacts face DOWN at J201 (FH12-12S-0.5SH bottom contact); tail tip 6.5 ± 0.07 wide, 0.30 ± 0.05 thick, exposed ≥ 3.5 | pcb, connectors-revB-audit.md |
+| R5 | Every lead bends ≥ 3 × OD; every connector can be gripped, seen and unplugged | Chris; `bends17.py`, `plugaudit17.py` |
+
+## 2. Flex: routes considered
+| Route | Why it lost / won |
+|---|---|
+| Old: closed slots in deck 1 and deck 2 at x −122, y −17 | Two 9 × 3 mm slots, threaded blind under the charger and then the inverter while they are lowered. Model had sharp corners. **Lost** |
+| Open notches in the deck edges | No threading, but a 28–45 mm notch into each deck, next to the rear posts. **Lost** |
+| **Outside the rear edges of both decks (x −158.5)** | 2 straight bends, no slots, the tail just stands against the rear wall (7 mm gap, 2.5 mm off the decks) while decks go in. Costs about 30 mm of tail. **Chosen** |
+| Connector on the cell tops, or a wire harness instead of the flex | Extra connector and five sense leads. **Lost** |
+
+**Chosen path:** spine y −17 → over the rear end plate at y −14.6 → bend 1 (R 4) up → in-plane jog to y 36 (clear of the 40 mm fan) → bend 2 (R 4) toward +x at z 323.9 → jog to y 24.5 → straight into J201. With two same-sense bends, the face that is UP on the cell tops ends DOWN at J201: contacts on that face. Slots removed from both decks (two fewer waterjet features).
+
+**Assembly:** flex screwed to the busbars on the bench; tail folded up and taped to the rear end plate; module in; deck 1 and deck 2 lowered beside it (nothing to thread); tail let down over the fan's +y side, then: lift J201's lever, push the squared tail in against its ears, press the lever down.
+
+## 3. Connectors (all plugs, lid off; numbers from `plugaudit17.py` on the model)
+- **Easy (board edge):** J2, J3, J5, J6, J7, J8: 96–100 % visible from above, ≥ 46 mm of pull room. J4 and J3 sit 2.9 mm apart: only the pair a hand can't straddle (unplug J204 first from its −x side, or move it: asked pcb).
+- **Bench-only (under the board by design):** CN100, CN301 and both PP45 halves (9–44 % visible). They are plugged on the bench before deck 2 goes in; unplugging later means lifting the BMS board (4 screws, 8 plugs).
+- **C13:** slides in along −x after the deck-1 screws.
+- **Latch:** Mini-Fit latch on top, reached from above with the board in place (pcb). ⚠️ Mating force not found (PS-5556-001 not in hand). Never mate live (Molex).
+
+## 4. Wire bends
+Before this batch: 18 of 26 leads under 3 × OD (worst A2 0.8, LED 0.9, P2 1.2). Re-slacked and re-routed; new numbers in this file when the run is done. A 10 AWG lead needs R ≥ 17.7 mm, so a short lead between two fixed connectors may not reach it: those get listed as such, not hidden.
+
+## 5. Open
+- ⚠️ Flex outline, stack and stiffener: pcb. Insertion depth unmeasured (measure a real FH12).
+- ⚠️ A skewed tail can bridge two neighbouring cell taps (0.25 mm, 3.2–3.65 V) through the necks; not verified that the necks open.
+- ⚠️ Flex behaviour over the rear end plate with the cells growing 2.85 mm: the tail has slack in the vertical part, not simulated.
