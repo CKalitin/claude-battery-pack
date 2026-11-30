@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: C603 at U601 (B23) and pad gaps for black mask (B24) done; fab files and delta review running; PCBWay estimate in hand
-Blockers: none
-Next step: delta review, then report the estimate and ask Chris about the PCBWay account + upload needed for a firm quote
-Last result: 79f7ff4 reviewed: DRC 0 errors, 0 open, parity 0, in-pad vias 0, decoupling at the pins, fab/ matches the board; J202 = Chris's pinout
+Current task: BMS rev A quote: PCBWay online estimate done, firm quote needs an account and file upload; delta review of B23/B24 running (pcb-review-delta)
+Blockers: Chris: firm PCBWay quote needs (1) a PCBWay account: do you have one, or will you sign up/sign in on the host Chromium? (2) OK to upload the gerbers, BOM and placement file to PCBWay
+Next step: take the review verdict; on Chris's OK, upload for a firm quote (no purchase without a second OK)
+Last result: e724ae2: C603 added, pad gaps set for black mask, DRC 0 errors, 0 open, parity 0; PCBWay estimate 283 USD + parts (not firm)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
