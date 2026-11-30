@@ -14,3 +14,9 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 | Connector | Mini-Fit Jr 2×2 0039300040, same pin map as J205: 1 5 V, 2 DATA, 3 GND, 4 GND; on the back, mates upward | owner rule "mini fits for everything" |
 | Assembly | NextPCB PCBA (sponsored), 2 layers, minimum 0603 passives, black mask ⚠️ | owner-requirements §6; black and 0603 were for the BMS, taken as the default here |
 | Environment | front = air exit; 80 °C LED limit (Inolux) | parts/led.md |
+
+## Draft 1 status (hw/led_gen.py, hw/run_led.sh, not a release)
+- Placement ✓ DRC 0: 309 pixels, 276 air holes (one, node (32,1), dropped under the header pads), header J1 at y −72.96, pin rows z 289.9 / 284.4 (main-battery: free space is y −77...−67; body is −77.85...−68.15 ⚠️ confirm).
+- Data: zigzag over row pairs on F.Cu; first run left 4 of 310 nets open. 5 V pour F.Cu + B.Cu bridges, GND plane B.Cu: in work.
+- Header tails ≈ 1.9 mm ⚠️ into the 3.0 mm diffuser gap. Standoffs: nearest pad edge 8.55 mm from the hole centre (M3 spacer Ø5.5 has 5.8 mm clear).
+- Not started: schematic, silk, review, fab files. Chain, DOUT_END test point: none.
