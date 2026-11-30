@@ -25,6 +25,8 @@ Each line is an assumption the simplification pass (simplification.md) leans on.
 | 7 | TH1301 against a reference air sensor, board at full load | a fixed offset works for the thermostat | restore the box NTC connector |
 | 8 | INV_STATE and LED_FLT on ESP32 internal pull-ups; pole B reads reliably at 73 µA | 1000 set/reset cycles with no bad read | external 10 k |
 | 9 | INV_SET/RESET with no external pull-downs (DMN61D8L has 100 k inside) through power-up and brown-out | no coil pulse | fit pull-downs |
+| 10a | IMD r0 with a healthy pack: store it; firmware constants must match R1311 (1.8 M: 0.3125, threshold 0.02; 2.2 M: 0.3529) | stored value within 0.01 of nominal | check the fitted R1311 |
+| 10b | Known faults: 2.2 MΩ chassis to the 0.25 node, then to 0.5 | both alarm (1.8 M limit: 2.92 and 11.5 MΩ) | calibration or threshold |
 | 10 | Chassis ring on H201: resistance to the rear plate; IMD with the lead lifted | ≤ 1 Ω; firmware notices an open lead. Method to prove: 60 Hz on IMD_ADC while charging (C1305 attenuates it ≈ 7x: 26 k against 1.8 M, so ≈ 14 mV per volt of chassis AC). A 10 M GPIO resistor to CHASSIS does **not** detect an open lead at DC (it reads the same on board), only a change of capacitance | if not visible: second chassis lug or an isolated test source; decide then |
 | 11 | Shunt OC flag polarity (unchanged open item) | known | — |
 | 12 | GPIO44/43 (RXD0/TXD0) open: ROM log is not reachable without the pads | accepted; USB console only | — |

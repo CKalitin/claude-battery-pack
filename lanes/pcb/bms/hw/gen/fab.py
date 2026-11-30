@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import zipfile
 from collections import defaultdict
 
@@ -41,17 +42,24 @@ def natural(ref):
 
 
 def main():
+    # Never writes the board file: works on a copy with the drill origin and title block set (2026-11-30: this used to
+    # save the repo board in place).
+    global PCB
+    src = PCB
+    tmp = os.path.join(tempfile.mkdtemp(), "bms.kicad_pcb")
+    for ext in ("kicad_pcb", "kicad_pro", "kicad_dru"):
+        p = os.path.splitext(src)[0] + "." + ext
+        if os.path.exists(p):
+            shutil.copy(p, os.path.splitext(tmp)[0] + "." + ext)
+    PCB = tmp
     # One origin for Gerbers, drill and CPL: the board's lower-left corner (aux/drill origin).
     b0 = pcbnew.LoadBoard(PCB)
     e = b0.GetBoardEdgesBoundingBox()
-    ll = pcbnew.VECTOR2I(e.GetLeft(), e.GetBottom())
-    ds = b0.GetDesignSettings()
+    b0.GetDesignSettings().SetAuxOrigin(pcbnew.VECTOR2I(e.GetLeft(), e.GetBottom()))
     tb = b0.GetTitleBlock()
-    if ds.GetAuxOrigin() != ll or tb.GetRevision() != "A":
-        ds.SetAuxOrigin(ll)
-        tb.SetTitle("Claude battery pack BMS")
-        tb.SetRevision("A")                  # Gerber job file: rev A (ENIG goes on the order form)
-        pcbnew.SaveBoard(PCB, b0)
+    tb.SetTitle("Claude battery pack BMS")
+    tb.SetRevision("B")                      # Gerber job file (ENIG goes on the order form)
+    pcbnew.SaveBoard(PCB, b0)
     shutil.rmtree(OUT, ignore_errors=True)
     g = os.path.join(OUT, "gerbers")
     os.makedirs(g)

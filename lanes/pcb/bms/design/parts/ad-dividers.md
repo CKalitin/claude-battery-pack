@@ -75,6 +75,24 @@ Sleep: 14.6 V / 6.4 MΩ = **2.3 µA** (in the budget). X7R insulation resistance
 
 So **calibrate at commissioning**: with a healthy pack store r₀ and alarm on the deviation from the stored value. The remaining drift (resistor tempco ±100 ppm/K ≈ ±1 mV over 35 K, ADC drift ⚠️ unspecified) fits the band. A chassis short to B+ clips the ADC high (1.46 V), a short to pack− reads 0: both far outside the band.
 
+### R1311 at 1.8 M (rev A) against 2.2 M (rev B as routed), 2026-11-30
+Fault of R_f from chassis to node f of the pack; alarm when the reading moves by more than the threshold t. R_f(max) = R_th × (|f − r0|/t − 1), R_th = R+ ∥ R−.
+
+| | 1.8 M, t 0.02 | 2.2 M, t 0.02 | 2.2 M, t 0.025 |
+|---|---|---|---|
+| r0 | 0.3125 | 0.3529 | 0.3529 |
+| V_ADC at 12.8 / 14.6 V [mV] | 400 / 456 | 376 / 429 | same |
+| Short to B+ [V] | 1.46 | 1.22 | same |
+| R_f max, node 0 (pack−) [MΩ] | 20.1 | 25.9 | 20.4 |
+| node 0.25 (worst) | **2.92** | **6.44** | 4.84 |
+| node 0.5 | 11.5 | **9.87** (worse) | 7.58 |
+| node 0.75 | 28.7 | 29.3 | 23.1 |
+| node 1 (B+) | 45.9 | 48.7 | 38.6 |
+| Alarm band [mV at 12.8 V] | 25.6 | **21.3** (smaller) | 26.7 |
+| Error sum, uncalibrated [mV] | 27.4 | 26.5 | 26.5 |
+
+The worst-node sensitivity doubles, but two margins are worse: node 0.5, and the band against the error sum (1.24 against 1.07 times the band). Rule given by main-battery: any worse margin puts R1311 **back to 1.8 M** (CRCW08051M80FKEA). Threshold then |r − 0.3125| > 0.02, lowest flagged fault 2.92 MΩ at node 0.25 (uncalibrated reading cannot meet it; commissioning calibration stays required). **The frozen board and schematic still say 2.2 M; the value goes back with the next board edit.**
+
 ## 3. Open
 - ⚠️ ADC noise and drift with Wi-Fi on and over temperature (datasheet gives 25 °C, Wi-Fi off).
 - ⚠️ Recheck the fault-resistance sensitivity table of v14-design-notes §4 at the doubled values (intent §4).

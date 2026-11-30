@@ -1,4 +1,4 @@
-> **Rev B (2026-11-30) supersedes below:** 213.4 x 65 mm, no G10 bridge; J203 is 2x3 (2 B+, 4 LOAD+, 6 GND); J209, J210 and the TPS2116 are gone; chassis on plated H201; USB powers the 3V3 rail through a Schottky OR (Chris 2026-11-30: USB powers the board when flashing; keep all five flex NTCs). Numbers in simplification.md §0 and decisions B27-B29.
+> **Rev B (2026-11-30) supersedes below:** 213.4 x 65 mm, no G10 bridge; J203 is 2x3 (2 B+, 4 LOAD+, 6 GND); J209, J210 and the TPS2116 are gone; chassis on plated H201; USB powers the 3V3 rail through a Schottky OR (Chris 2026-11-30: USB powers the board when flashing; keep all five flex NTCs). IMD: R+ 2 x 2.2 M, R- 1.8 M + 0.2 M, r0 0.3125 (R1311 is 2.2 M on the frozen 2026-11-30 board, r0 0.3529, and returns to 1.8 M; ad-dividers.md). Numbers in simplification.md §0 and decisions B27-B29.
 
 # BMS board: design intent (phase 0) — SIGNED OFF by Chris 2026-11-29 ("Start the schematic")
 
