@@ -92,7 +92,7 @@ Dimensions, mounting and connector spots above are **locked**; simplification ma
 | Item | Value | Ref |
 |---|---|---|
 | Pixels | **309 lit pixels** (v17 as built), 21 cols on the front checkerboard ((k+j) even; pitch 7.78125 mm; "WE WILL WIN" dark) | tower17 |
-| LED board outline (v17) | y ±80, z 36…300.9, back face x 162.9; header top at y −60; antenna y −40…0 | tower17 |
+| LED board outline (v17) | y ±80, z 36…300.9, back face x 162.9; header centre y −72.96 (Mini-Fit Jr 2×2, 13.8 deep, body y −77.85…−68.15); antenna y −40…0 | tower17 |
 | LEDs | 5 V addressable RGB 2020, one per lit pixel: **Inolux IN-PI20TAT5R5G5B** (pcb 2026-11-30; Würth refused its datasheet). Full white ≈ 25 W (not 86), eFuse stops at 2.4–2.8 A; idle 1.5 W with the rail on; all pixels flash blue (1.85 A) at power-up until the first frame | pcb |
 | Power | Firmware cap **≤ 5 W typical, ≤ 10 W peak** (full white ≈ 86 W is not allowed; front = air exit, cooling marginal). LED rail switched fully off by a load switch on the BMS when the display is off | converters.md §4; pcb |
 | Stack | Front plate (6061 .125, Ø4.8) → 2.5 mm → white acrylic diffuser 3.0 mm (Ø6 air holes) → **3 mm gap** (spacers on the 4 M3 standoffs) ⚠️ tentative until a mock-up → LED board 1.6 mm (LEDs on its front face) → standoffs to the module front end plate. **Standoff holes (y, z): (±46.69, 102.25) and (±46.69, 164.5)**, moved 2026-11-30 (were ±46.69/102.25 and −62.25, 46.69/180.06) | pcb 2026-11-27; D47 |
