@@ -100,6 +100,26 @@ Blaine is in the lower 48, so every US reseller's domestic ground service applie
 
 **Full Battery quote request sent 2026-11-29** (info@fullbattery.com, from Chris's Gmail; per ops, not read here): 8 + 1 spare LF105 from one matched batch; Burnaby BC direct or Blaine WA, carrier and duty, ship date, QR/production date, test report, matching, busbars, payment. Backup to the Docan request (2026-11-28, no reply as of 2026-11-29).
 
+### 4b. Canadian sellers (searched 2026-11-30, in Chrome + web search)
+**Result: no seller found holding 8 × LF105 in Canada.** Every listing that ships to Canada is either from China or doesn't prove where its stock is. Prices as shown to a Canadian visitor; none of these vendors was contacted.
+
+| Rank | Seller | Cell | Stock / ships from | 8 cells | Delivery to BC | Grade A evidence | Thread | Link |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Alibaba, Dongguan Huaerdun ("Canada Stock") | "EVE/CATL" 105 Ah | Claims Canada stock ⚠️ not proven; supplier is in Dongguan, CN; 4.3/5 (47), no reviews on the item; MOQ 4 | $42.07/cell + $129.76 shipping per 4 (currency not shown, ⚠️ probably CAD): ≈ $596 if shipping is paid twice ⚠️ | "Guaranteed by Dec 15" | None. Brand field "EVE/CATL", "semi-solid state", 8000 cycles: **doesn't describe an LF105** | not stated | alibaba.com/product-detail/Canada-Stock-3-2V-105Ah-LiFePO4_1601864050710.html |
+| 2 | Amazon.ca, seller "Umsn Eve Sidz-CA", 8-pack | EVE LF105 | "Usually ships within 2 to 3 days"; the Dec 22 – Jan 13 window means overseas ⚠️ | **C$617.41** (C$77.18 each), free delivery | Dec 22 – Jan 13 | Seller's words only; 0 reviews; no QR / test report. Amazon returns are the one protection | ⚠️ M6 studs (stated on the seller's REPT listing only) | amazon.ca/dp/B0HRS4R8NW |
+| 3 | Amazon.ca 4-packs | LF105 | overseas windows ⚠️ | 2 × C$314.17 = C$628 (B0HRKNMTDT); 2 × C$326.50 = C$653 (B0F9ZWSKG2) | Dec 22 – Jan 15 | none; two packs aren't one matched batch | — | amazon.ca/dp/B0HRKNMTDT |
+| 4 | evcomponents.com | LF105 | "In stock", by sea, ⚠️ China | 4-pack $155.60 (currency ⚠️); 8 = +$155.60 | 42–55 days to Canada | "Grade A, same matched batch"; no report | — | evcomponents.com/4ps-eve-3-2v-105ah-lifepo4-cells.html |
+
+**Alternative 105 Ah cell:** REPT 105 Ah (titled "LF105"; not EVE), Amazon.ca 4-pack C$300.43, same seller and window, M6 studs (amazon.ca/dp/B0HRKQ3CJQ). Size not read ⚠️, and REPT's 3C / 30 s rating not read ⚠️: not a drop-in until both are. No CATL or Lishen 130 × 36.7 × 200 mm cell found at a Canadian seller.
+
+**Checked and ruled out:** eBay.ca, Canada-only: 0 LF105 (Windsor ON seller has EVE 314 Ah, wrong size). Kijiji Canada and BC: none. batteryfinds (US stock "cannot be shipped to Canada"). Canbat (Vancouver), Volts, M-Oceans: packs; no raw 105 Ah cell found (site search for Volts and M-Oceans; search results for Canbat). 18650batterystore: sold out. tewaycell: page didn't show a price or stock. diysolarforum Canada threads (older) name no Canadian raw-cell seller. **Not checked:** AliExpress, Facebook Marketplace, Reddit (blocked), phone-only shops.
+
+**Vendor replies (Gmail, read 2026-11-30):**
+- **Docan (Amy):** USD 55 × 8 = **USD 440 delivered** from Houston, one copper busbar + 2 nuts per cell; valid 1 week (≈ Dec 6); card/PayPal +5 % (USD 462). Her line says "EVE **314Ah** cell with welded M6 studs". Chris's reply asking for LF105, batch/QR, test report, thread and ship time was sent 2026-11-30 04:06 UTC. ⚠️ Welded M6 studs would replace the M4 screws in the model (busbar holes are 6.6 mm, so they pass; stud height vs the deck above not checked).
+- **Full Battery (Kevin):** sold out; ≈ 500 arriving in ≈ 3 weeks (≈ Dec 20). Says there "will be a reseller in Canada" but names none.
+
+**Recommendation:** Docan USD 440–462 to Blaine if Amy confirms LF105 and the batch/test report; Full Battery's ≈ Dec 20 shipment is the backup. The Canadian listings cost about the same, and none gives any Grade A evidence.
+
 ## 5. Getting cells into Canada
 
 Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, and drive the cells across the border.

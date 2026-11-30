@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: facet method D is the v17 default; module lengthways stop proposed to Chris.
-Blockers: Chris: OK to add a lengthways stop for the module (longer G10 frame ends, no new part)? Zep (NextPCB): sponsorship + harness reply. Docan + Full Battery: cell quotes.
-Next step: design the module stop, then spec §3/structure/cooling updates, SCS re-quote.
-Last result: facets F 15 (D), frame fixed to one piece, lid button/outlet moved for the bend rule; 0 interferences, clearance + assembly + DFM PASS; SCS $1,814.
+Current task: module stop (end-plate feet) + deck-1 standoff fix, full checks re-running (~20 min).
+Blockers: Docan: confirm LF105 (quote says 314Ah), batch, test report. Zep (NextPCB): sponsorship + harness reply.
+Next step: commit, then SCS re-quote, stale docs (spec §3, cooling).
+Last result: no Canadian seller with 8 LF105 proven in stock (docs/cells.md 4b); module stop 0 interferences.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
