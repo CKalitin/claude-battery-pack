@@ -4,13 +4,19 @@ Each line is an assumption the simplification pass (simplification.md) leans on.
 
 ## First: the GV14 and charger-relay interlock (E1, REG2)
 - **Before OTP the coil cannot close, by design:** the BQ-side buffers (U802, U1002) run from BQ REG2, and REG2 is off until OTP sets REG12 Config REG2V = 5.0 V and REG2_EN = 1. Do not read this as a fault, and do not bridge REG2.
-- **Residual after E1:** a +5V overvoltage (shorted buck) may turn the ESP32-side FETs on (Q801, Q1001) and kills the ESP32. The BQ still opens both outputs on any protection. It does not stop an unrequested close while the BQ sees no fault.
+- **What the interlock is (review 4 L2): "ESP32 AND no fault", not two keys.** DDSG is high whenever the BQ sees no fault, so Q802 is on while the pack is awake and healthy. These single ESP32-side faults close the GV14 uncommanded, **without precharge**: Q801 drain-source or drain-gate short, U801 stuck high, GPIO41 stuck high, GV14_EN shorted to a high net, +5 V overvoltage. X2 shorted to GND energises the coil and nothing opens it (pours now 1.25 mm away; keep the X2 lead from chafing on pack -).
+- **E1 under +5 V overvoltage: NOT BOUNDED.** At about 14 V on +5V the LDO can fail short and the six SPI/control lines reach the BQ (abs max VSS + 6 V). 1 k at the ESP32 end (about 8 mA per line) and 10 k in U301 EN limit it; BQ survival is not proven. I3 below must go to about 14 V, not 8 V, before anyone claims "the BQ still opens the coil".
+- **TRM reading (SLUUBY2B, 2026-11-30):** Table 5-8 forbids 0x0093 DSG_PDSG_OFF, 0x0094 CHG_PCHG_OFF and 0x0097 FET_CONTROL when DDSG/DCHG are in that mode; **0x0095 ALL_FETS_OFF carries no such note**, but it is described only as disabling the four FET drivers, and section 6.7 says DDSG/DCHG report protection faults. So the TRM does **not** say DDSG goes low. Bench it; not enabled. RST_SHUT (section on SHUTDOWN): high for 1 s starts the sequence; the BQ waits FET Off Delay (default 0), disables its FETs, enters SHUTDOWN after Shutdown Command Delay (default 0; must exceed FET Off Delay), and then REG1/REG2 and DDSG are off. It is delayed while LD is above VWAKEONLD (LD is tied to VSS here). A low-to-high edge of RST_SHUT also exits soft shutdown and causes a partial reset, so a short pulse is not a shutdown. The recovery action (SNS_GV14 low with no command -> RST_SHUT high > 1 s) therefore looks valid but the ESP32 loses its rail: prove that the 1 s completes.
 
 | # | Check | Pass if | If it fails |
 |---|---|---|---|
 | I1 | After OTP: REG2 at TP of C415, and U802/U1002 output high level | 4.5-5.5 V, gate drive ≥ 4.5 V | separate 5 V source for the BQ buffers |
 | I2 | BQ in SHUTDOWN, then unpowered: GV14 and relay coils | both off, REG2 ≈ 0 V | stop, review |
-| I3 | ⚠️ **Destructive, sacrificial board only:** no pack, GV14 replaced by a resistor load on a current-limited supply; force +5V to 7.5-8 V from a current-limited bench supply (it exceeds the 7.0 V buffer and 6 V LDO limits and will probably kill the ESP32 and U801). Run with the BQ off (REG2 off), then with REG2 on and a BQ fault active (DDSG and DCHG low) | coil load stays off both times | stop, review |
+| I3 | ⚠️ **Destructive, sacrificial board only:** no pack, GV14 replaced by a resistor load on a current-limited supply; force +5V in steps to about 14 V from a current-limited bench supply (it exceeds the 7.0 V buffer and 6 V LDO limits and will kill the ESP32, the LDO and U801). Run with the BQ off (REG2 off), then with REG2 on and a BQ fault active (DDSG and DCHG low) | coil load stays off both times | stop, review |
+
+| I4 | REG2 independence in service: BQ turns REG2 off (REG12_CONTROL 0x0098), ESP32 pulses GV14_EN (50 us) with DDSG high | X2 stays high | REG2-to-+5V bridge: reject the board |
+| I5 | ALL_FETS_OFF 0x0095 with DDSG in DDSG mode | record whether DDSG goes low | if yes, propose the two-key close sequence to Chris |
+| I6 | Recovery: SNS_GV14 low with no command, RST_SHUT high > 1 s | BQ reaches SHUTDOWN, coil opens although the ESP32 rail drops | another path needed |
 
 ## The rest
 | # | Check | Pass if | If it fails |

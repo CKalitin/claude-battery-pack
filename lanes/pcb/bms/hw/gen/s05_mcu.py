@@ -5,21 +5,22 @@ from common import G, at, down, ds, gnd, place, place_pin, rail, series
 
 NUM = 5
 TITLE = "5. MCU"
-PAPER = "A4"
+PAPER = "A3"
 
 # module pin number -> net, in the order the pins sit on the symbol (top to bottom)
-NC = ("15", "5", "36", "37")      # SNS_PRE, BOX_NTC_ADC, UART0 retired (simplification 2026-11-30)
+NC = ("15", "5", "33", "35")      # SNS_PRE, BOX_NTC_ADC, UART0 retired (simplification 2026-11-30)
 LEFT = [("3", "EN"), ("27", "IO0"), ("39", "IMD_ADC"), ("38", "SNS_RLY"), 
         ("4", "SNS_GV14"), ("6", "FLEX_NTC4_ADC"),
         ("7", "FLEX_NTC5_ADC"), ("12", "BOARD_NTC_ADC"), ("17", "AC_SENSE_ADC"), ("18", "BQ_ALERT"),
         ("19", "BQ_MISO"), ("20", "BUTTON"), ("21", "INV_STATE"), ("22", "SH_OC"),
         ("8", "BQ_SCLK"), ("9", "BQ_RST_SHUT")]
-RIGHT = [("10", "BQ_MOSI"), ("11", "BQ_CS"),
+RIGHT = [("37", "LED_DATA"), ("36", "PRE_PUMP"), ("10", "BQ_MOSI"), ("11", "BQ_CS"),
          ("13", "USB_D_N"), ("14", "USB_D_P"), ("23", "INV_SET"), ("28", "SH_MISO"),
          ("29", "SH_MOSI"), ("30", "SH_SCK"), ("31", "SH_NSS"), ("32", "LED_FLT"),
-         ("33", "LED_DATA"), ("34", "GV14_EN"), ("35", "PRE_PUMP"), ("26", "LED_EN"),
+         ("34", "GV14_EN"), ("26", "LED_EN"),
          ("16", "PRE_EN1"), ("24", "CHG_RLY_EN"), ("25", "INV_RESET")]
 LOCAL = {"EN", "IO0"}
+BQ1K = ("BQ_SCLK", "BQ_MOSI", "BQ_CS", "BQ_RST_SHUT", "BQ_ALERT", "BQ_MISO")      # 1 k at the ESP32 end (review 4 L3)
 
 _IN = ("IMD_ADC", "AC_SENSE_ADC", "FLEX_NTC4_ADC", "FLEX_NTC5_ADC",
        "BOARD_NTC_ADC", "SNS_GV14", "SNS_RLY", "BUTTON", "BQ_MISO", "BQ_ALERT", "SH_MISO",
@@ -35,10 +36,12 @@ def spec(sh):
                            datasheet=ds("esp32-s3-wroom-1_wroom-1u_datasheet_en"),
                            Description="Wi-Fi/BLE module, 8 MB flash, no PSRAM, U.FL antenna")
     for pin, net in LEFT + RIGHT:
-        sh.conn(net, (u, pin))
+        sh.conn(net + "_U" if net in BQ1K else net, (u, pin))
     sh.nc_pins(u, *NC)
     sh.conn("+3V3", (u, 2))
     sh.conn("GND", (u, 1), (u, 40), (u, 41))
+
+    sh.r_bq = {}
 
     # ---- decoupling at pin 2 ------------------------------------------------
     sh.c_hf = sh.C("100n", "50V", "X7R", "0603")
@@ -60,6 +63,12 @@ def spec(sh):
     sh.conn("+3V3", (sh.r_en, 1))
     sh.conn("EN", (sh.r_en, 2), (sh.c_en, 1), (sh.tp_en, 1))
     sh.conn("IO0", (sh.tp_io0, 1))
+    for _k in range(3):
+        sh.ref("R")                  # R505-R507 retired
+    for n in BQ1K:
+        r = sh.r_bq[n] = sh.R("1k")
+        sh.conn(n + "_U", (r, 1))
+        sh.conn(n, (r, 2))
     sh.conn("GND", (sh.c_en, 2), (sh.tp_gnd, 1))
 
 
@@ -82,7 +91,9 @@ def draw(sh, s):
                 else:
                     end = at(p, side * 5.08, 0)
                     s.wire(p, end)
-                if net in LOCAL:
+                if net in BQ1K:
+                    s.label(net + "_U", *end, angle=ang)
+                elif net in LOCAL:
                     s.label(net, *end, angle=ang)
                 else:
                     s.hlabel(net, *end, angle=ang, shape=PORTS[net])
@@ -147,6 +158,20 @@ def draw(sh, s):
                "no capacitor on IO0.",
                x0 - 10.16, y0 + 26.67, 1.0)
 
+    # ===== 1 k TO THE BQ =====
+    with s.block("1 k IN THE BQ LINES"):
+        x0, y0 = 233.68, 116.84
+        for k, n in enumerate(BQ1K):
+            y = y0 + 10.16 * k
+            e = series(sh, s, sh.r_bq[n], (x0, y))
+            s.wire((x0 - 7.62, y), (x0, y))
+            s.label(n + "_U", x0 - 7.62, y, angle=180)
+            s.wire(e, (e[0] + 7.62, y))
+            s.hlabel(n, e[0] + 7.62, y, angle=0, shape=PORTS[n])
+        s.note("At the ESP32 end (review 4 L3): if +5V reaches 14 V and the LDO fails short,\n"
+               "about 8 mA per line into the BQ (abs max VSS + 6 V (!) survival not proven).\n"
+               "SPI 1k x ~30 pF = 30 ns (500 kHz). ALERT: 45k pull-up, V_OL +0.07 V.",
+               x0 - 10.16, y0 + 66.04, 1.0)
     # no text relief: it would stagger the GPIO labels out of their two aligned columns
     s._relieved = True
-    s.arrange(layout=[["ESP32", ["RESET"]]], gutter=7.62, relieve=False)
+    s.arrange(layout=[["ESP32", ["RESET", "1 k IN"]]], gutter=7.62, relieve=False)

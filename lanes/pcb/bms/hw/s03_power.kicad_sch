@@ -2616,6 +2616,16 @@
 	)
 	(wire
 		(pts
+			(xy 146.05 100.33) (xy 151.13 100.33)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "6a9c5bdd-176f-5f24-acb5-03be4c1d28c8")
+	)
+	(wire
+		(pts
 			(xy 173.99 95.25) (xy 173.99 82.55)
 		)
 		(stroke
@@ -2826,6 +2836,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 100.33) (xy 133.35 100.33)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "e181c92e-b8fa-590c-ace0-bd087ca3a75d")
+	)
+	(wire
+		(pts
 			(xy 323.85 82.55) (xy 332.74 82.55)
 		)
 		(stroke
@@ -2886,16 +2906,6 @@
 	)
 	(wire
 		(pts
-			(xy 151.13 100.33) (xy 143.51 100.33)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "f88cdc11-0b33-5a68-be5d-f1ad563314ae")
-	)
-	(wire
-		(pts
 			(xy 67.31 172.72) (xy 74.93 172.72)
 		)
 		(stroke
@@ -2936,14 +2946,14 @@
 	)
 	(hierarchical_label "BQ_REG1"
 		(shape input)
-		(at 143.51 100.33 180)
+		(at 133.35 100.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "55e5c0fc-42b6-5750-b726-2ffc6535cf1e")
+		(uuid "f49fd43c-c805-53b4-892f-81ffc7fe7af9")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -6450,6 +6460,107 @@
 			(project "bms"
 				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/41ae9b2c-8401-556b-ae58-11ce5b487bf3"
 					(reference "#PWR040")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 142.24 100.33 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dff6e1b9-5f9d-599c-a913-1654a9c9872d")
+		(property "Reference" "R307"
+			(at 142.24 97.284 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 142.24 103.376 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "bms:R_0603_1608Metric_NoBody"
+			(at 142.24 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 142.24 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 142.24 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 142.24 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 142.24 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1b5a039b-7694-57f5-93fb-1dd82e105903")
+		)
+		(pin "2"
+			(uuid "4216c3f8-75d4-5830-86b2-46985582bc58")
+		)
+		(instances
+			(project "bms"
+				(path "/9a7d0c45-1a95-55a9-a8ca-98c0640a7af9/41ae9b2c-8401-556b-ae58-11ce5b487bf3"
+					(reference "R307")
 					(unit 1)
 				)
 			)

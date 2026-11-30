@@ -47,7 +47,7 @@ def spec(sh):
     sh.conn("+BATT", (u, 1), (sh.c_inhf, 1), (sh.c_in1, 1), (sh.c_in2, 1))
     sh.conn("GND", (u, 2), (sh.c_inhf, 2), (sh.c_in1, 2), (sh.c_in2, 2), (u, 7),
             (sh.r_en, 2), (sh.r_rt, 2), (sh.c_out1, 2), (sh.c_out2, 2))
-    sh.conn("BQ_REG1", (u, 9), (sh.r_en, 1))
+    sh.conn("BUCK_EN", (u, 9), (sh.r_en, 1))
     sh.conn("RT", (u, 8), (sh.r_rt, 1))
     sh.conn("SW_BUCK", (u, 3), (sh.c_boot, 2), (sh.l1, 1))
     sh.conn("BOOT", (u, 4), (sh.c_boot, 1))
@@ -85,6 +85,10 @@ def spec(sh):
     sh.conn("GND", (l, 1), (sh.c_ldo_in, 2), (sh.c_ldo_out, 2))
     sh.ref("C")                                        # C312 retired
     sh.flag_3 = sh.part("#FLG", "power:PWR_FLAG", "PWR_FLAG", "", "", "", datasheet="~")
+
+    sh.r_ens = sh.R("10k")                              # EN series: a shorted buck cannot push VIN into BQ REG1 (review 4 L3)
+    sh.conn("BQ_REG1", (sh.r_ens, 1))
+    sh.conn("BUCK_EN", (sh.r_ens, 2))
 
     # ---- test pads ----------------------------------------------------------
     sh.tps = {}
@@ -145,8 +149,11 @@ def draw(sh, s):
         ex = at(en, -25.4, 0)
         s.wire(en, ex)
         down(sh, s, sh.r_en, ex)
-        s.wire(ex, at(ex, -7.62, 0))
-        s.hlabel("BQ_REG1", *at(ex, -7.62, 0), angle=180, shape="input")
+        a = at(ex, -12.7, 0)
+        series(sh, s, sh.r_ens, a)
+        s.wire(s.pin(sh.r_ens, 2), ex)
+        s.wire(a, at(a, -5.08, 0))
+        s.hlabel("BQ_REG1", *at(a, -5.08, 0), angle=180, shape="input")
         gnd(s, s.pin(u, 2), G)
         # output side
         boot, sw, fb = s.pin(u, 4), s.pin(u, 3), s.pin(u, 6)

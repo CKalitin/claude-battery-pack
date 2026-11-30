@@ -1151,17 +1151,6 @@
 		)
 		(uuid "8c7d4f33-2eb4-5b86-a54c-17c860886206")
 	)
-	(text "alarm |r - r0| > 0.02. V_ADC 376 mV at 12.8 V (429 at 14.6, 0 dB)."
-		(exclude_from_sim no)
-		(at 191.77 116.84 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "12dd73a9-58fe-55da-94fd-9c49857da5b7")
-	)
 	(text "FLEX NTC 5"
 		(exclude_from_sim no)
 		(at 33.02 83.82 0)
@@ -1186,6 +1175,17 @@
 		)
 		(uuid "1d63b21b-73e5-59c9-bf73-dce3a7a61b32")
 	)
+	(text "R+ = 2 x 2.2 M, R- = 1.8 M + 200 k. Sleep: 14.6 V / 6.4 M = 2.3 uA."
+		(exclude_from_sim no)
+		(at 191.77 111.76 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "20838f0e-e37a-5b69-9a46-428bf26549f4")
+	)
 	(text "at commissioning. USB laptop on an earthed charger reads as a fault."
 		(exclude_from_sim no)
 		(at 191.77 127 0)
@@ -1197,16 +1197,16 @@
 		)
 		(uuid "22739fe0-5f9e-5219-8521-b8e8274cf75a")
 	)
-	(text "R+ = 2 x 2.2 M, R- = 2.2 M + 200 k. Sleep: 14.6 V / 6.8 M = 2.1 uA."
+	(text "Short to B+ reads 1.46 V, short to pack- reads 0 V. tau 19 ms."
 		(exclude_from_sim no)
-		(at 191.77 111.76 0)
+		(at 191.77 119.38 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left)
 		)
-		(uuid "480c35cb-f669-51c4-b18f-01f53d5c115e")
+		(uuid "4f997bd8-e620-5358-9b06-cc60525b0c44")
 	)
 	(text "No TVS on CHASSIS (leakage biases r): 0.3 mm copper spark gap to GND"
 		(exclude_from_sim no)
@@ -1219,18 +1219,7 @@
 		)
 		(uuid "5c9b9ccf-e076-541f-b506-7bd4a7b11ce6")
 	)
-	(text "Short to B+ reads 1.22 V, short to pack- reads 0 V. tau 19 ms."
-		(exclude_from_sim no)
-		(at 191.77 119.38 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "7572b31c-543b-5c64-8a41-beb2505e0785")
-	)
-	(text "r = V_ADC x (2.4 M / 0.2 M) / V_pack; healthy r0 = 2.4 / 6.8 = 0.353,"
+	(text "r = V_ADC x (2.0 M / 0.2 M) / V_pack; healthy r0 = 2.0 / 6.4 = 0.3125,"
 		(exclude_from_sim no)
 		(at 191.77 114.3 0)
 		(effects
@@ -1239,7 +1228,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7978697e-64a5-5924-9511-97a5643c2c60")
+		(uuid "62aa41b9-96c5-583f-88ce-51eee5735a56")
 	)
 	(text "Floating pack: this divider is the only pack-chassis path."
 		(exclude_from_sim no)
@@ -1419,6 +1408,17 @@
 			(justify left)
 		)
 		(uuid "e86a4f45-058a-5afe-b6ce-57f19b5e7f2b")
+	)
+	(text "alarm |r - r0| > 0.02. V_ADC 400 mV at 12.8 V (456 at 14.6, 0 dB)."
+		(exclude_from_sim no)
+		(at 191.77 116.84 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "f088ea74-6f1b-5157-8f8f-f081d7e269e2")
 	)
 	(junction
 		(at 144.78 63.5)
@@ -3261,7 +3261,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2.2M"
+		(property "Value" "1.8M"
 			(at 230.126 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3305,7 +3305,7 @@
 				)
 			)
 		)
-		(property "MPN" "CRCW08052M20FKEA"
+		(property "MPN" "CRCW08051M80FKEA"
 			(at 227.33 80.01 0)
 			(hide yes)
 			(show_name no)

@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: rev B board routed and checked by our own gates; waiting for the independent layout + interlock review
-Blockers: main-battery: independent layout and interlock review of hw/bms.kicad_pcb (md5 24a82849)
-Next step: apply review findings, then fab files, firm quotes; meanwhile 3D renders, plane-split/return-path audit
-Last result: hw/bms.kicad_pcb is rev B: DRC 0 errors, 0 unconnected, 0 parity, 0 vias in pads, decap and mask gates clean, 171/171 silk labels, 469 vias (289 GND); fab/ is still rev A
+Current task: applying layout review pass 4 (L1-L5 and minors) on a copy; local reroute running
+Blockers: none
+Next step: cleanup and gates on the edited copy, new md5 to main-battery, short interlock re-check, then fab and quotes
+Last result: schematic for pass 4 done (7 series resistors, GV14_EN between open pins, R1311 1.8 M): netlist match, ERC 0 errors; board file still md5 24a82849 until the edits are clean
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

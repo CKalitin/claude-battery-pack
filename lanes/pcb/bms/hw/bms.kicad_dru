@@ -33,6 +33,17 @@
 (rule "CHASSIS to pack copper"
   (condition "A.NetClass == 'CHASSIS' && (B.NetName == '+BATT' || B.NetName == '/LOAD_P')")
   (constraint clearance (min 1.0mm)))
+# X2 or MID to GND energises the coil (review 4 L1): pours stay 1.25 mm away from the coil nets.
+(rule "COIL to pours"
+  (condition "A.NetClass == 'COIL' && B.Type == 'Zone' && B.NetName != A.NetName")
+  (constraint clearance (min 1.25mm)))
+# REG2 supplies the BQ-side gate buffers; a bridge to +5V restores the common rail (review 4 L4).
+(rule "BQ_REG2 apart"
+  (condition "A.NetName == '/BQ_REG2' && (B.NetName == '+5V' || B.NetName == '+3V3' || B.NetName == '/GV14_EN') && A.Type != 'Pad' && B.Type != 'Pad'")
+  (constraint clearance (min 0.5mm)))
+(rule "GV14_EN apart from IO0"
+  (condition "A.NetName == '/GV14_EN' && B.NetName == '/5. MCU/IO0' && A.Type != 'Pad' && B.Type != 'Pad'")
+  (constraint clearance (min 1.0mm)))
 # H201 is the plated chassis hole (B28): its ring lug needs a copper-free r 4.5 (pad r 3.2 + 1.3).
 (rule "H201 ring lug"
   (condition "A.Parent == 'H201' && A.Type == 'Pad' && B.NetName != '/CHASSIS'")
