@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: BMS rev A layout rework (more layout time); J202 shunt pin map change done on the main board
+Current task: clearing the 18 vias left in SMD pads, one at a time with accept/revert (gen/padclear.py)
 Blockers: none
 Next step: clear the 18 in-pad vias (on the committed board, incrementally, or via the r7 copy: 2 open, 18 in pads), then regenerate fab, fresh review (ordering NOT done)
 Last result: J202 = Chris's harness map (B19, mating face confirmed), bms.kicad_pcb re-routed incrementally: DRC 0 errors, 0 open, parity 0, 1 accepted warning, in-pad vias 21 -> 18; fab/ regenerated. Not yet re-reviewed
