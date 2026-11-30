@@ -3,7 +3,7 @@ import os
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, FancyBboxPatch
-SIG = {1: "VDD\n+5 V", 2: "PIN8 (PC4)\nNC on BMS", 3: "MISO", 4: "SCK", 5: "VSS\nGND", 6: "NSS", 7: "MOSI", 8: "PIN7\n(OC)"}
+SIG = {1: "VDD\n+5 V", 2: "PIN8\n(NC)", 3: "MISO", 4: "SCK", 5: "VSS\nGND", 6: "NSS", 7: "MOSI", 8: "PIN7\n(OC)"}
 COL = {1: "#e53935", 2: "#d0d0d0", 3: "#ffb74d", 4: "#fff176", 5: "#555555", 6: "#81c784", 7: "#64b5f6", 8: "#ba68c8"}
 def cell(a, x, y, n, s=1.0, hole=False):
     a.add_patch(Rectangle((x - .45 * s, y - .45 * s), .9 * s, .9 * s, fc=COL[n], ec="k", lw=1.5))
@@ -33,7 +33,7 @@ a.text(0.1, 3.78, "−x board edge", fontsize=9); a.text(3.85, 3.2, "+y ↑", fo
 a.set_title("4  BMS PCB, top view (parts side): solder pads", fontsize=13, weight="bold", loc="left")
 a.text(1.5, -1.45, "Pads 1–4 are the row nearer the plug; 5–8 the row behind.", ha="center", va="top", fontsize=10.5)
 a.set_xlim(-2, 4.6); a.set_ylim(-2.1, 4.3); a.set_aspect("equal"); a.axis("off")
-fig.suptitle("J2 shunt connector, Mini-Fit Jr 2×4  (schematic B19; routed board not updated yet)", fontsize=15, weight="bold")
+fig.suptitle("J2 shunt connector, Mini-Fit Jr 2×4  (schematic B19, routed board e81f4aa)", fontsize=15, weight="bold")
 fig.text(.5, .012, "MISO: shunt → BMS.  MOSI, SCK, NSS: BMS → shunt.  Pin 2: wired in the harness, not connected on the BMS.\nColours are for the diagram only, not wire colours.", ha="center", fontsize=10)
 plt.tight_layout(rect=(0, .05, 1, .97))
 fig.savefig(os.path.join(os.path.dirname(__file__), "..", "..", "docs", "img", "j2", "j2_pinout.png"), dpi=130)
