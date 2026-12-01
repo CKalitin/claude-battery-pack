@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: final quotes for the main order (flex with necks, LED at JLCPCB, BMS at PCBWay)
-Blockers: PCBWay: BMS assembly audit and parts price
+Blockers: Chris: issue PCB-9 (thermistors by hand or NextPCB); main-battery: front fuse position; PCBWay: BMS assembly audit
 Next step: running: pcb-PCB-7-jlc; shut down for usage (ops): pcb-PCB-7-fuse, pcb-PCB-9-nextpcb-flex (queued); then one fab table refresh
 
 Last result: PCBWay LED 619.94 USD for 5 without parts (JLCPCB 220.87 with parts); BMS boards passed PCBWay review
