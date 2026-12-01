@@ -38,3 +38,5 @@ OPSCO SK6805-EC20 (spec A2, 2021-01-20, LCSC file): land pattern, pin numbering,
 
 ## Colour, asked by Chris (2026-12-01, PCB-7)
 Chris expected "only white or nothing"; the RGB part was chosen on the pcb side (no request found). White-only with plain 0603 LEDs and matrix drivers: about 25-30 USD for 5 boards in parts against 434 (Inolux) or about 116 (SK6805-EC20), but a new board, firmware and a BMS connector change (two wires): not by 22 Dec. White shown on RGB pixels costs nothing.
+
+**Rod ends (main-battery, 2026-12-01, provisional until its D53 run is clean):** steel rods end 3.0 mm from the board's back at y ±72, z 51.3 and 142.3 (were 51.2 / 154.2), chassis potential. Planned with the no-hole board (MB-13): no B.Cu copper within 7.0 mm and no via within 7.3 mm of the four points; pixel GND vias and two +5 V bridges move. Today 2-6 vias sit inside each.
