@@ -9,7 +9,7 @@
 |---|---|---|
 | W1 | Chris builds no harness: no crimping, no soldering, no cutting | Chris 2026-11-27 |
 | W2 | Ordered online from a vendor with a configurator or instant quote; no emailing to get a part | owner-req §2 |
-| W3 | Every wire tapped off pack copper is fused within 178 mm (7 in) of the tap (since 2026-12-01 the fuse is on the BMS board: B+, LOAD+; AC sense sits behind the 30 A MRBF and the board's 100 kΩ) | signal-wiring R6 (ABYC E-11 ⚠️ from memory) |
+| W3 | Every wire tapped off pack copper is fused within 178 mm (7 in) of the tap, **measured as ordered lead + board copper to the fuse clip** (since 2026-12-01 the fuse is on the BMS board: B+, LOAD+; AC sense sits behind the 30 A MRBF and the board's 100 kΩ) | signal-wiring R6 (ABYC E-11 ⚠️ from memory) |
 | W4 | Connectors mate from above; no new holes in purchased parts. **Exception (recorded 2026-11-27):** the BMS board's right-angle Mini-Fit Jr headers (Micro-Fit until 2026-11-29) mate horizontally. The plugs drop in from above with the lid off and slide sideways; vertical headers plus a mated plug and wire bend won't fit under the lid (pcb) | CLAUDE.md, signal-wiring R2, R7 |
 | W5 | Mains leads never bundled with low-voltage leads | signal-wiring R9 |
 | W6 | Lid-mounted parts get a 150 mm service loop so the lid can stand beside the pack | baseline M8 |
@@ -87,7 +87,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | **H1 new (Chris, 2026-11-28)** | Chris makes a new shunt harness: wires soldered to the shunt module PCB (replacing the Tesla pigtail) → 8-pin crimp housing that plugs into J2 | 8 wires, 22–24 AWG | **Mini-Fit Jr 2×4: cable 39-01-2080 (5557-08R) + tin crimps 39-00-0038; board J2 39-30-0080** (pcb) (Chris: "mini fits for everything", 2026-11-29). Pin map: Chris, 2026-11-30 (J2 row above). The board is lowered 2 mm for the 13.8 mm mated height; lid unchanged | Modelled route shunt solder exit (−107, −38, 263) → J2 plug face (−119, −0.5, 324): **132 mm**; **cut 200 mm** (route + 30 per end, rounded; Mini-Fit board 2026-11-29) (service slack to unplug with the BMS on its bridge) | — |
 | H1 options (superseded 2026-11-29 by H1 new) | If Chris's test-fit passes: J2 = Molex 39-30-1102 right-angle Mini-Fit Jr 2×5 and the Tesla pigtail plugs straight in (no harness). Needs 13.8 mm mated height (vs 12 limit) and 2.76 mm tails, so the lid goes up 2 mm (z 333 → 335) and the bridge standoffs to 4 mm. Otherwise: J2 Micro-Fit 2×4 plus a short Mini-Fit Jr ↔ Micro-Fit adapter harness (pcb audit, 2026-11-27) | — | — | — | — |
 | **H2 Power taps** | B+ (ring at the Z-strap top nut); LOAD+ (2151 inverter stud); GND (node-A nut) → J3 (x 92.9…107.8, −y edge) | 3 × 18 AWG | B+: M6 ring; LOAD+: M10 (3/8″) ring; GND: M8 ring. **No inline holder (Chris 2026-12-01); fuses F201 5 A and F202 2 A are on the BMS board** | B+ → J3-2; LOAD+ → J3-4; GND → J3-6 (rev B) | Model centreline **B+ 104, LOAD+ 67, GND 294 mm** (2026-12-01; unfused ≤ 178 mm ✓ W3 for B+ and LOAD+; order lengths are not set) |
-| **H2b IMD chassis reference** | J3-4 → ring under the **rear-plate −y top screw** (y −77.8, z 312.35, inside the wall tab; tower17, D44): star washer, ring, M4 nut | 1 × 22 AWG green/yellow | M4 ring (rear-plate screws are M4 button heads) | CHASSIS → J3-4 | 117 → **180** mm |
+| **H2b IMD chassis reference** | **H201 plated hole (M3 ring)** → ring under the **rear-plate −y top screw** (star washer, ring, M4 nut). ⚠️ Not J3: J3-4 is LOAD+ (was listed here by mistake until 2026-12-01, pass 10 B1: built as written it bolts LOAD+ to the shell) | 1 × 22 AWG green/yellow | M3 ring / M4 ring | CHASSIS ↔ H201 | 93 → **150** mm |
 | **H3 Outputs** | J4 → GV14 coil; J6 → charger relay coil (+ AC sense); J7 → inverter CN301 | 6 × 20 AWG | GV14: its own **38 cm flying leads**, red X1+ / black X2−, terminated by the vendor at full length (no cut; W1, R7). Relay: 2 × 6.3 mm FASTON receptacles + boots on pins 85/86 ⚠️ (coil tab size to check). CN301: **JST XHP-2 + SXH-001T** | J4: X1, X2 (plug tagged "GV14 COIL" in a distinct colour: the 2×1 group J4/J7–J9 is keyed only by labels, T6). J6 (2×3): 1 = 86, 3 = 85, 5 = AC_SENSE, 2/4/6 spare. J7: CN301-1, CN301-2 (*proposals*) | GV14 route 160 of its own 380 ✓ (≈ 220 mm slack to tie off ⚠️); J6 → relay 86 108 → **170**, 85 100 → **160**; CN301 78 → **140** mm |
 | **H4 Lid + front** | J8 → lid button; J5 → LED board; J9 → box-air NTC | 2 + 3 + 2 | Button: its own terminals (part TBD ⚠️); LED link: J5 Mini-Fit Jr 2×2 (5V, DATA, GND, GND); NTC: 10 k NTC on a 2-wire lead, sealed tip, near the inverter AC end | J5: 5V, DATA, GND. J8: BTN, GND. J9: NTC, GND (*proposals*) | button 209 + 150 → **420**; LED 149 → **210** (header on the LED board back, top, y −60); NTC 131 → **200** (tip at (96, 60, 316)) |
 | **H5 AC-present sense** | Charger side of the relay (pin 30) → BMS | 1 × 18 AWG + piggyback FASTON ⚠️ | No fuse on the wire (Chris 2026-12-01): 100 kΩ on the board at J6-5; behind the 30 A MRBF only from the pack side, not from the charger | → J6-5 AC_SENSE; no return wire (ground via J3) | Model centreline **119 mm** (✓ W3) |
@@ -139,14 +139,14 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 261 | **320** |
 | P4 | inverter TB1 (PP45 black) -> shunt node B | 160 | **210** |
 | H1 | shunt module PCB (solder) -> J2 | 111 | **170** |
-| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 104 | **160** |
-| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 67 | **120** |
+| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 104 | **130 max, ring included** |
+| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 67 | **85, ring included** |
 | H2 | GND: node-A ring -> J3-6 | 294 | **350** |
 | H2b | BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw) | 93 | **150** |
 | H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 155 | **210** |
 | H3 | J6 -> relay pin 86 | 104 | **160** |
 | H3 | J6 -> relay pin 85 | 100 | **160** |
-| H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 119 | **170** |
+| H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 119 | **135, ring included** |
 | H3 | J7 -> inverter CN301 | 111 | **170** |
 | H4 | lid button -> J8 | 103 + 150 | **310** |
 | H4 | J5 -> LED board header | 230 | **280** |
