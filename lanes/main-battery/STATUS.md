@@ -4,7 +4,7 @@ Current task: CLEAN (tag v17-layoutA-clean): layout A, R911 final, bracket foot,
 Blockers: Chris: MB-16 flex strip, MB-6 reply to TRC; pcb: none (layout A live 881f18ce); Docan: MB-5; other inverter sellers: MB-6
 Next step: MB-16 answer -> strip in the model, one run, renders; pcb review -> live.
 Idle-ok: Chris on MB-16 and MB-6; Docan and inverter vendors
-Last result: layout A live; clip height confirmed (8.7 mm); last full run CLEAN. Checked 22:39.
+Last result: layout A live; clip height confirmed (8.7 mm); last full run CLEAN. Checked 23:09.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
