@@ -15,7 +15,6 @@ def text(s, y, z, h, search=0):
             t.SetPosition(pcbnew.VECTOR2I(MM(y + 130 + r * math.cos(a * math.pi / 8)), MM(350.9 - z + r * math.sin(a * math.pi / 8)))); bb = t.GetBoundingBox(); bb.Inflate(MM(.25))
             if bb.GetTop() > MM(50.9) and bb.GetBottom() < MM(314) and bb.GetLeft() > MM(50.6) and bb.GetRight() < MM(209.4) and not any(bb.Intersects(q) for q, _ in hard): b.Add(t); hard.append((bb, 0)); return True
     print("no room for", s); return False
-text("J1 LED LINK  5 V  2.4 A MAX", -20, 214, 1.1, 60)
-text("1 +5V    2 DATA", -20, 211.5, 1.1, 60); text("3 GND    4 GND", -20, 209, 1.1, 60)
-for k, s in enumerate(("CLAUDE BATTERY PACK", "FRONT LED BOARD  REV A", "C. KALITIN  2026-11")): text(s, 0, 172 - 2.6 * k, 1.6, 60)
+text("J1 LED LINK 5V 2.4A MAX\n1 +5V    2 DATA\n3 GND    4 GND", -20, 211, 1.1, 60)
+text("CLAUDE BATTERY PACK\nFRONT LED BOARD  REV A\nC. KALITIN  2026-11", 0, 140, 1.4, 60)
 pcbnew.SaveBoard(f, b)

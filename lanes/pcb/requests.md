@@ -13,3 +13,5 @@
 | 9 | "We can solve this with a fuse on the GND, right? And follow good design principles on copper keep out around holes?" | **relayed by main-battery** (to main-battery), 2026-11-30 | LED board: fuse with read DC rating ≥ fault current, keep-outs checked, fault paths written down | pcb + main-battery | fuse chosen; board re-routing; +5V/DATA paths open ⚠️ |
 | 10 | "Should we fuse every LED board connection? or is that too much?" | typed to pcb, 2026-11-30 | answered with a recommendation; change only on Chris's word | pcb | answered: ground fuse only; Chris to say |
 | 11 | "are you 'Waiting on: PCBWay: BMS file review 1-2 days'?" | typed to pcb, 2026-11-30 | answered from the live page | pcb | answered |
+| 12 | "do we have a render of the led board yet?" | typed to pcb, 2026-11-30 | render sent | pcb | sent |
+| 13 | "Are the islands of interrupted copper that is missing a bad thing? fill with copper maybe a bad idea, but rerouting so we don't have empty islands might be a good one?" | typed to pcb, 2026-12-01 | strips kept as joined 5 V copper, no long bridges, gates pass | pcb | done on the board |
