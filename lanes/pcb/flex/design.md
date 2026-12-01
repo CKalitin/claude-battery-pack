@@ -130,3 +130,20 @@ Supersedes every neck statement above (R3 method, 4 neck row, 5 neck row, 5a tim
 - Pass 10 fatigue: the reviewer estimates about 1,200 cycles if the whole movement were reversible (x5 either way). Which share of the movement is reversible (cell breathing) against one-time (end-of-life swelling, assembly) is **not known to me and untested**; nothing here claims a cycle life.
 - CUT printed beside the empty pads. Not done: cutting trial, residue of an opened neck, stiffener cooling, 0.10 mm fab price.
 - **JLCPCB bare flex, this version (2026-12-01, signed in, files uploaded, nothing in a cart):** 5 pieces 446.54 x 85.99, 2 layers, 0.2 mm, 1 oz ED, coverlay 25/25 yellow, ENIG 1U", PI 0.20 + FR4 0.2: 8.00 + 19.80 + 21.63 + 26.10 = **75.53 USD** + 25.51 shipping, 4-5 days + 3-5 business days. Flex PCBA needs one side 79/119/240 mm with rails: panel editor hung, no assembly price. 0.10 mm neck not confirmed by any fab.
+- **NextPCB, this version, bare and fitted (2026-12-01, signed in, files uploaded, nothing in a cart):** calculator prices, 5 pieces, file parsed 446.5 x 86. Set and read back: 2 layers, 3/3 mil, 0.2 mm drill, 0.2 mm film, coverlay both sides yellow, black print, ENIG 1u", adhesiveless RA, PI 25 um, 1 oz, laser, FR4 0.2 + PI 0.2 stiffeners, IPC 2, data conflict "ask". CAD at 1.40.
+
+| [USD, 5 flexes] | Bare | + 5 thermistors each | + thermistors + 5 fuses each |
+|---|---|---|---|
+| Boards | 185.29 (165.29 first-order promo) | 185.29 | 185.29 |
+| Parts | - | 3.10 (25 + 25 overage, 0.06208 each, in stock) | 22.28 (fuses 25 + 15 overage, 0.47948 each) |
+| Assembly | - | 317.82 = setup 50.00 + material 20.00 + assembly 6.05 + operation 2.73 + **fixture 239.04** | 326.58 = 50.00 + 20.00 + 12.09 + 5.45 + **239.04** |
+| **Subtotal, no shipping** | **185.29** | **506.21** | **534.15** |
+| DHL to Canada, 2-5 business days | 25.45 (15.45 promo) | not read (needs the cart) | not read |
+| Production | 6 days | 13-15 working days | 14-27 working days |
+| Parts lead | - | in stock | fuses 7-18 days |
+
+  - **Fuses add 27.94 USD for 25 fitted:** 19.18 parts (40 bought) + 6.04 placing + 2.72 operation = 1.12 USD, **1.56 CAD each**; production range goes from 13-15 to 14-27 working days. Thermistors add 320.92 USD (449 CAD).
+  - **Size:** the form accepts 446.5 x 86 and prices assembly, no refusal and no panel-width rule seen. Their page: without rails a custom fixture may be needed and costs extra. Trials through Step 2, parts and fuses loaded: 5 mm top/bottom rails 193.72 boards, fixture still 239.04; a made-up 200 x 86 with rails 149.99 boards, fixture still 239.04. So in this calculator neither changed the fixture charge. Cause of the charge not stated on the page. "Panel by NextPCB" refuses 1 x 1; "Single piece" is greyed out for our file (form chose Panel by Customer 1 x 1).
+  - **Neck:** the form parsed 3.937/5.906 mil (0.100/0.150 mm). 4/4 mil (0.102) is wider than that, so 3/3 is the class that covers it. 4/4 and 3/3 gave the same price. Tolerance on 0.10 mm: not read ⚠️, not confirmed by their engineers.
+  - ⚠️ **The bare-board page silently reset** trace class to 6/6 and both stiffeners to "Not Required" when switching from assembly; I set them again. The price shown stayed 185.29 before and after, with 4/4 or 3/3 and with or without stiffeners; review may change it.
+  - Not read: shipping for assembled boards, whether flex assembly is accepted at review, how parts over stiffeners are held.
