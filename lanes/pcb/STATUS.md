@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: helper re-uploading LED, BMS rev C, flex for quotes, cart only (PCB-7)
+Current task: waiting on replies; layout A, LED REV B and flex tail 2 live and quoted (PCB-7)
 Blockers: Liam and Zep: replies
-Next step: PCBWay and NextPCB uploads; post prices in PCB-7
+Next step: read PCBWay's audit result (1-2 days), Liam and Zep replies, then bring the order choice to Chris
 
-Last result: BMS layout A live as rev C (71ce37f2), fab set regenerated; LED REV B and flex tail 2 live
+Last result: cart quotes BMS 277.94, LED 618.68 (PCBWay, parts excluded), flex 207.71 (NextPCB); nothing ordered
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
