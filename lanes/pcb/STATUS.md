@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: last delta check of layout A (881f18ce) before going live (PCB-15)
+Current task: BMS rev C renders (PCB-16), then re-upload and re-quote LED, BMS, flex (no order)
 Blockers: Liam and Zep: replies
-Next step: go live with layout A, fab files, BMS renders, re-upload and re-quote (no order)
+Next step: post BMS renders, send main-battery the new GLB, re-upload the three boards
 
-Last result: main-battery full run clean with R911's final box; layout A copy 881f18ce, 21 planted faults caught
+Last result: BMS layout A live as rev C (71ce37f2), fab set regenerated; LED REV B and flex tail 2 live
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
