@@ -171,7 +171,7 @@ def bms_glb():
     k = 1000 * S; tx, ty = (BMS[0] + BMS[1]) / 2 * S, (BMS[2] + BMS[3]) / 2 * S
     zb = min(bb(brd)[2]); root.scale = (k, k, k)
     root.location = (tx - b[0].mean() * k, ty - b[1].mean() * k, BMSZ[0] * S - b[2][0] * k)
-    for n in [n for n in OBJ if n.startswith(("bms_pcb", "bms_hdr_j1", "bms_usbc", "bms_ac05", "bms_k1101", "bms_l301", "bms_f"))]:
+    for n in [n for n in OBJ if n.startswith(("bms_pcb", "bms_hdr_j1", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "bms_f"))]:
         bpy.data.objects.remove(OBJ.pop(n), do_unlink=True)
     for i, o in enumerate(new):
         if o.type == "MESH": OBJ[f"bmsglb_{i}"] = o
