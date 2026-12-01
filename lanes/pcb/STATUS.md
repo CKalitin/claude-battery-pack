@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: final quotes for the main order (flex with necks, LED at JLCPCB, BMS at PCBWay)
-Blockers: Chris: issue PCB-9 (thermistors by hand or NextPCB); main-battery: front fuse position; PCBWay: BMS assembly audit
-Next step: pcb-PCB-7-jlc and pcb-PCB-7-fuse running; queued: PCBWay flex quote with thermistors; then refresh the fab table
+Blockers: PCBWay: BMS assembly audit and parts price
+Next step: helpers pcb-PCB-7-jlc, pcb-PCB-9-pcbway-flex (bare only); LED fuse build queued (~/pcb-work/ledf, build.log); then flex fab choice, thermistor soldering guide, PCB-11 table
 
-Last result: PCBWay LED 619.94 USD for 5 without parts (JLCPCB 220.87 with parts); BMS boards passed PCBWay review
+Last result: Chris decided thermistors by hand (PCB-9)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
