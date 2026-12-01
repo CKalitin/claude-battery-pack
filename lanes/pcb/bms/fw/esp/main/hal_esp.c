@@ -12,6 +12,8 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "nvs_flash.h"
+#include "otp_table.h"
+#include "shunt_proto.h"
 
 enum { P_IMD = 1, P_SNS_RLY = 2, P_SNS_GV14 = 4, P_NTC4 = 6, P_NTC5 = 7, P_BOARD_NTC = 8, P_AC = 9, P_ALERT = 10, P_MISO = 11, P_BUTTON = 12, P_INV_STATE = 13, P_SH_OC = 14, P_SCLK = 15, P_RST_SHUT = 16,
        P_MOSI = 17, P_CS = 18, P_INV_SET = 21, P_SH_MISO = 35, P_SH_MOSI = 36, P_SH_SCK = 37, P_SH_NSS = 38, P_LED_FLT = 39, P_GV14_EN = 41, P_LED_DATA = 43, P_PRE_PUMP = 44, P_LED_EN = 45, P_PRE_EN1 = 46, P_CHG_RLY = 47, P_INV_RESET = 48 };
@@ -42,11 +44,13 @@ static bool bq_rw(bool wr, uint8_t addr, uint8_t d, uint8_t *out) {
 static bool bq_rd(uint8_t a, uint8_t *v) { return bq_rw(false, a, 0xFF, v); }
 static bool bq_wr(uint8_t a, uint8_t v) { return bq_rw(true, a, v, NULL); }
 static bool bq_sub(uint16_t s) { return bq_wr(0x3E, (uint8_t)s) && bq_wr(0x3F, (uint8_t)(s >> 8)); }
-static bool bq_dm_read(uint16_t a, uint16_t *v) {
+static uint8_t dm_len(uint16_t a) { for (size_t i = 0; i < sizeof OTP / sizeof *OTP; i++) if (OTP[i].a == a) return OTP[i].n; return 1; }
+static bool bq_dm_read(uint16_t a, uint16_t *v) {                                                    /* little endian, 1 or 2 bytes */
     if (!bq_sub(a)) return false;
-    vTaskDelay(pdMS_TO_TICKS(2)); uint8_t x, e, f;
+    vTaskDelay(pdMS_TO_TICKS(2)); uint8_t x, y = 0, e, f;
     if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != a || !bq_rd(0x40, &x)) return false;   /* address must read back, else data is stale */
-    *v = x; return true;                                    /* H1 registers: one byte. TODO H2 (Mfg Status Init, FET protections) */
+    if (dm_len(a) == 2 && !bq_rd(0x41, &y)) return false;
+    *v = (uint16_t)(x | y << 8); return true;
 }
 static bool bq_dm_write(uint16_t a, uint8_t v) {            /* only inside CONFIG_UPDATE */
     if (!bq_sub(a) || !bq_wr(0x40, v)) return false;
@@ -94,18 +98,23 @@ static int h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
 }
 static bool h_restore(void *c) { (void)c; return pins_cfg(ALT_CFG, ALT_CFG); }
 static bool h_otp(void *c, uint16_t a, uint16_t *v) { (void)c; return bq_dm_read(a, v); }
-static uint16_t h_otp_expect(void *c, size_t i, uint16_t *a) {
-    (void)c; static const struct { uint16_t a, v; } T[] = {{0x9236, 0xFD}, {DM_DCHG, ALT_CFG}, {DM_DDSG, ALT_CFG}, {0x9308, 0x0D}};   /* TODO: the whole of bq76952.md 7.3, incl. H2 registers */
-    if (i >= sizeof T / sizeof *T) { *a = 0; return 0; } *a = T[i].a; return T[i].v;
+static uint16_t h_otp_expect(void *c, size_t i, uint16_t *a) {                                      /* every row of bq76952.md 7.3 (gen_otp.py) */
+    (void)c; if (i >= sizeof OTP / sizeof *OTP) { *a = 0; return 0; } *a = OTP[i].a; return OTP[i].v;
 }
 static int adc_mv(int ch) { int raw = 0; return adc_oneshot_read(s_adc, (adc_channel_t)ch, &raw) == ESP_OK ? raw * 950 / 4095 : -1; }   /* TODO calibrated; 0 dB atten is about 950 mV full scale */
-static bool h_sample(void *c, st_sample_t *s) {
-    (void)c; memset(s, 0, sizeof *s); uint8_t lo, hi;
-    for (int i = 0; i < 4; i++) { if (!bq_rd((uint8_t)(0x14 + 2 * i), &lo) || !bq_rd((uint8_t)(0x15 + 2 * i), &hi)) return false; s->cell_mv[i] = (int16_t)(lo | hi << 8); }   /* TODO: cell map (the pack uses a subset of inputs) */
-    if (!bq_rd(0x34, &lo) || !bq_rd(0x35, &hi)) return false;
-    s->pack_mv = (lo | hi << 8) * 10;                       /* Stack voltage, userV 10 mV units TBD */
-    s->load_mv = adc_mv(8);                                 /* TODO: LOAD+ divider scale and channel: not AC_SENSE */
-    s->imd_ppm_from_r0 = INT_MAX; s->rail_3v3_ok = true; return true;   /* TODO: IMD, NTCs, 3V3, brown-out count from NVS */
+static int s_brown;                                         /* TODO: RTC_NOINIT counter of brown-out resets inside 60 s */
+static bool bq_i16(uint8_t a, int *v) { uint8_t lo, hi; if (!bq_rd(a, &lo) || !bq_rd((uint8_t)(a + 1), &hi)) return false; *v = (int16_t)(lo | hi << 8); return true; }
+static int ntc_mv_of_bq(int dk) { return dk - 2231; }       /* BQ temperatures are 0.1 K: 25 C (2981) -> 750, -40 C -> 100, +275 C -> 3200, so the mV plausibility window of B2 fits */
+static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16 (Vcell Mode 0x8007): the BQ's cell inputs 1-3 and 16 */
+    (void)c; memset(s, 0, sizeof *s); static const uint8_t CELL[4] = {0x14, 0x16, 0x18, 0x32}, TS[3] = {0x70, 0x74, 0x6C}; int v;
+    for (int i = 0; i < 4; i++) { if (!bq_i16(CELL[i], &v)) return false; s->cell_mv[i] = v; }
+    if (!bq_i16(0x34, &v)) return false;
+    s->pack_mv = v * 10;                                    /* userV = 10 mV by default (DA Configuration: TO CHECK against OTP) */
+    if (!bq_i16(0x36, &v)) return false;
+    s->load_mv = v * 10;                                    /* PACK pin = LOAD+ through 10 k, refreshed every 189 ms, +-0.5 V */
+    for (int i = 0; i < 3; i++) { if (!bq_i16(TS[i], &v)) return false; s->ntc_mv[i] = ntc_mv_of_bq(v); }
+    for (int i = 0; i < 2; i++) s->ntc_mv[3 + i] = adc_mv(5 + i);                                   /* FLEX_NTC4/5 on ADC1_CH5/6 */
+    s->ntc_mv[5] = adc_mv(7); s->imd_ppm_from_r0 = INT_MAX; s->rail_3v3_ok = true; s->reset_brownouts = s_brown; return true;   /* IMD needs the stored r0 (bench); no 3V3 ADC exists on rev B */
 }
 static void h_set(void *c, uint8_t outs, bool on) {
     (void)c; if (outs & OUT_GV14_EN) gpio_set_level(P_GV14_EN, on); if (outs & OUT_CHG_RLY_EN) gpio_set_level(P_CHG_RLY, on); if (outs & OUT_Q901) gpio_set_level(P_PRE_EN1, on);
@@ -114,7 +123,7 @@ static void h_set(void *c, uint8_t outs, bool on) {
         rmt_symbol_word_t s = {.level0 = 1, .duration0 = RMT_HZ / PUMP_HZ / 2, .level1 = 0, .duration1 = RMT_HZ / PUMP_HZ / 2}; rmt_transmit_config_t t = {.loop_count = 450};
         rmt_transmit(s_pump, s_copy, &s, sizeof s, &t);
     }
-    if (on && (outs & OUT_PUMP_STATIC)) { rmt_symbol_word_t s = {.level0 = 1, .duration0 = 32767, .level1 = 1, .duration1 = 32767}; rmt_transmit_config_t t = {.loop_count = 0}; for (int k = 0; k < 3; k++) rmt_transmit(s_pump, s_copy, &s, sizeof s, &t); }
+    if (on && (outs & OUT_PUMP_STATIC)) { const rmt_symbol_word_t s = {.level0 = 1, .duration0 = 10, .level1 = 1, .duration1 = 10}; const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.eot_level = 1}}; rmt_transmit(s_pump, s_copy, &s, sizeof s, &t); }   /* stays high after the burst, no edges to couple */
     (void)s_ok;
 }
 static uint8_t h_inputs(void *c) { (void)c; return inputs_raw(); }
@@ -122,8 +131,32 @@ static void h_delay(void *c, int ms) { (void)c; vTaskDelay(pdMS_TO_TICKS(ms)); }
 static bool h_reg2(void *c, bool on) { (void)c; return bq_sub(0x0098) && bq_wr(0x40, on ? 0xFD : 0x0D) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x98 + (on ? 0xFD : 0x0D))) && bq_wr(0x61, 5); }
 static bool h_button(void *c) { (void)c; return !gpio_get_level(P_BUTTON); }
 static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_SET : P_INV_RESET; gpio_set_level(p, 1); vTaskDelay(pdMS_TO_TICKS(30)); gpio_set_level(p, 0); return true; }   /* TODO: hardware timer; spec 20-50 ms, never both */
-static void h_led(void *c, bool en, bool frames) { (void)c; gpio_set_level(P_LED_EN, en); (void)frames; }                   /* TODO: RMT WS2812 frames; black frame within 10 ms of enable */
-static bool h_shunt(void *c, int *ma, bool *oc) { (void)c; *ma = 0; *oc = gpio_get_level(P_SH_OC); return false; }           /* TODO: 8-byte frame, CRC-8 poly 0x07; sign and polarity of OC unverified. Returns "no valid frame" until written */
+/* LED chain: 309 pixels, G R B, 10 MHz ticks: 0 = 0.3/0.9 us, 1 = 0.6/0.6 us, period 1.2 us (Inolux v1.3 p 6: T >= 1.2, T0H 0.2-0.4, T1H 0.58-1.0), reset > 80 us low */
+#define NPIX 309
+static uint8_t s_px[NPIX * 3]; static rmt_channel_handle_t s_led; static rmt_encoder_handle_t s_bytes;
+static void led_send(int times) {                                                                    /* queue whole black frames: 9.3 ms + reset each */
+    rmt_transmit_config_t t = {.loop_count = 0}; rmt_transmit_config_t r = {.loop_count = 0}; static const rmt_symbol_word_t rst = {.level0 = 0, .duration0 = 1000, .level1 = 0, .duration1 = 1000};
+    for (int k = 0; k < times; k++) { rmt_transmit(s_led, s_bytes, s_px, sizeof s_px, &t); rmt_transmit(s_led, s_copy, &rst, sizeof rst, &r); }
+}
+static void h_led(void *c, bool en, bool frames) {
+    (void)c;
+    if (!en) { if (s_led) { rmt_disable(s_led); rmt_enable(s_led); } gpio_set_level(P_LED_EN, 0); return; }
+    if (!s_led) {
+        s_led = chan(P_LED_DATA); rmt_bytes_encoder_config_t bc = {.bit0 = {.level0 = 1, .duration0 = 3, .level1 = 0, .duration1 = 9}, .bit1 = {.level0 = 1, .duration0 = 6, .level1 = 0, .duration1 = 6}, .flags = {.msb_first = 1}}; ESP_ERROR_CHECK(rmt_new_bytes_encoder(&bc, &s_bytes));
+    }
+    gpio_set_level(P_LED_EN, 1); vTaskDelay(pdMS_TO_TICKS(12)); memset(s_px, 0, sizeof s_px); led_send(frames ? 6 : 1);   /* black at once: every pixel lights blue until the first frame (1.85 A) */
+}
+/* shunt: SPI mode 0, 500 kHz, CS manual with 10 us each side (shunt.c); replies come one frame late, so a first reply is discarded. "ma" is the module's own number before calibration */
+static spi_device_handle_t s_sh; static bool s_sh_ok;
+static bool sh_xfer(const uint8_t *tx, uint8_t *rx, size_t n) {
+    uint8_t dummy[11] = {0}; spi_transaction_t t = {.length = n * 8, .tx_buffer = tx, .rx_buffer = rx ? rx : dummy}; gpio_set_level(P_SH_NSS, 0); esp_rom_delay_us(10); bool ok = spi_device_polling_transmit(s_sh, &t) == ESP_OK; esp_rom_delay_us(10); gpio_set_level(P_SH_NSS, 1); esp_rom_delay_us(50); return ok;
+}
+static bool h_shunt(void *c, int *ma, bool *oc) {
+    (void)c; *oc = gpio_get_level(P_SH_OC);                 /* TBD: polarity of SH_OC (bench) */
+    if (!s_sh_ok) { s_sh_ok = sh_xfer(SH_WAKE, NULL, sizeof SH_WAKE); vTaskDelay(pdMS_TO_TICKS(2)); for (int i = 0; i < 7 && s_sh_ok; i++) { s_sh_ok = sh_xfer(SH_INIT[i], NULL, SH_LEN); vTaskDelay(pdMS_TO_TICKS(2)); } if (s_sh_ok) s_sh_ok = sh_xfer(SH_READ, NULL, SH_LEN); }
+    uint8_t rx[SH_LEN]; int32_t v = 0; if (!s_sh_ok || !sh_xfer(SH_READ, rx, SH_LEN) || !sh_parse(rx, &v)) { s_sh_ok = false; return false; }   /* any bad frame: re-init next time */
+    *ma = v; return true;
+}
 
 st_hal_t hal_esp(void) {
     const uint64_t outs = 1ULL << P_GV14_EN | 1ULL << P_CHG_RLY | 1ULL << P_PRE_EN1 | 1ULL << P_LED_EN | 1ULL << P_INV_SET | 1ULL << P_INV_RESET | 1ULL << P_RST_SHUT | 1ULL << P_CS;
@@ -133,6 +166,9 @@ st_hal_t hal_esp(void) {
     gpio_config_t j = {.pin_bit_mask = 1ULL << P_BUTTON | 1ULL << P_INV_STATE | 1ULL << P_ALERT | 1ULL << P_SH_OC, .mode = GPIO_MODE_INPUT}; gpio_config(&j);
     spi_bus_config_t bus = {.mosi_io_num = P_MOSI, .miso_io_num = P_MISO, .sclk_io_num = P_SCLK, .quadwp_io_num = -1, .quadhd_io_num = -1}; spi_device_interface_config_t dev = {.clock_speed_hz = 1000000, .mode = 0, .spics_io_num = P_CS, .queue_size = 2};
     ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &bus, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI2_HOST, &dev, &s_bq));
+    gpio_set_level(P_SH_NSS, 1); gpio_set_direction(P_SH_NSS, GPIO_MODE_OUTPUT);
+    spi_bus_config_t b2 = {.mosi_io_num = P_SH_MOSI, .miso_io_num = P_SH_MISO, .sclk_io_num = P_SH_SCK, .quadwp_io_num = -1, .quadhd_io_num = -1}; spi_device_interface_config_t d2 = {.clock_speed_hz = 500000, .mode = 0, .spics_io_num = -1, .queue_size = 2};
+    ESP_ERROR_CHECK(spi_bus_initialize(SPI3_HOST, &b2, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI3_HOST, &d2, &s_sh));
     s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy));
     adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1}; ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &s_adc)); adc_oneshot_chan_cfg_t ac = {.atten = ADC_ATTEN_DB_0, .bitwidth = ADC_BITWIDTH_12};
     const int chs[] = {0, 5, 6, 7, 8}; for (size_t k = 0; k < sizeof chs / sizeof *chs; k++) ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc, (adc_channel_t)chs[k], &ac));

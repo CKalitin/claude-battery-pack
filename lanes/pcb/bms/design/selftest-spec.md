@@ -24,10 +24,10 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | G3 | boot | pulse both | X2 low | shorted coil, a FET open | partial coil fault |
 | G4 | +1 ms | X2 high again | high | open coil | |
 | C0-C4 | boot | same five on the charger relay (SNS_RLY, CHG_RLY_EN, DCHG) | as tabled | as above | |
-| P1 | boot, LOAD+ < 1 V | Q901 only, 10 ms | LOAD+ stays low | **Q902 shorted** | Q901 open (looks the same) |
-| P2 | | pump only, 10 ms | LOAD+ stays low | Q901 shorted | |
-| P4 | | Q901 on, pump static high then low | LOAD+ stays low | AC coupling broken | needs P1 |
-| P3 | | Q901 + pump ≤ 0.5 s | LOAD+ ≥ B+ − 1 V in 0.5 s | open path | |
+| P1 | boot, LOAD+ < 1 V | Q901 only, **300 ms** (was 10 ms: the BQ measures PACK only once per 3 loops, 189 ms, TRM 4.1.1, so a 10 ms step read the value from before it) | LOAD+ stays low | **Q902 shorted** | Q901 open (looks the same) |
+| P2 | | pump only, 300 ms, burst re-armed every 40 ms | LOAD+ stays low | Q901 shorted | |
+| P4 | | Q901 on, pump static high, 300 ms | LOAD+ stays low | AC coupling broken | needs P1 |
+| P3 | | Q901 + pump 0.5 s, then both off and wait 300 ms | LOAD+ ≥ B+ − 1 V (PACK and stack are each ±0.5 V, so this is the margin) | open path | |
 | L1 | boot and on change | LED_EN on: LED_FLT high after 10 ms (black frame sent within 10 ms: every pixel lights blue until then, 1.85 A) | as tabled | short, overcurrent | dead LED; **the LED rail being off: no pin reads it (the "off: rail low" step written before 2026-12-01 is not testable on rev B)** |
 | P4L | boot, after L1 | P4 with LED frames streaming (GPIO43 data beside GPIO44 pump) | LOAD+ stays low | LED data coupling into the pump | |
 | V1 | after each pulse | INV_STATE matches the last command within 50 ms | equal | stuck relay, driver | |
@@ -48,7 +48,7 @@ B0-B2 < 600 ms (BQ read 100 ms after wake), G and C steps < 20 ms each with 100 
 |---|---|---|
 | any boot-test failure | no close, latched, LEDs show E-code, Wi-Fi/USB log | `E<ID>` + values |
 | SNS_GV14 low with no command | RST_SHUT high > 1 s (BQ SHUTDOWN drops REG1 and REG2) ⚠️ bench I6; log first | `E_X2` |
-| LOAD+ ≥ B+ − 2 V with precharge off and contactor not commanded | open everything, latched | `E_WELD` |
+| LOAD+ ≥ B+ − 2 V **60 s ⚠️ after** precharge and contactor were last commanded (its capacitors hold the voltage: without a grace every boot would latch this) | open everything, latched | `E_WELD` |
 | ALERT/XDSG/XCHG from the BQ | drop GV14_EN / CHG_RLY_EN at once, latched until re-qualified (cell min ≥ 3.00 V for UV) | `E_BQ` + safety status |
 | OTP mismatch (B1) | no close; do not rewrite OTP from firmware | `E_OTP` |
 | SPI CRC errors > 1 % over 10 s | drop GV14_EN, log | `E_SPI` |

@@ -9,6 +9,9 @@
 #define IDLE_MA 2000                                                        /* TBD bench: shunt noise is about 0.4 A (tesla-shunt.md) */
 #define SETTLE_MS 200                                                       /* GV14 pick-up 75 ms, with margin: TBD bench */
 #define SHUNT_MISS 3
+#define WELD_GRACE_MS 60000                                                 /* TBD bench: LOAD+ stays charged after precharge or the contactor opens until its capacitors bleed */
+#define FRESH_MS 300                                                        /* the BQ measures PACK once per 3 loops = 189 ms (TRM 4.1.1): wait one whole period plus a margin before believing LOAD+ */
+#define REARM_MS 40                                                         /* the pump burst is 45 ms */
 static const char *NAMES[] = {
 #define X(n) #n,
     ST_CHECKS(X)
@@ -23,12 +26,6 @@ static bool put(st_report_t *r, st_id_t id, bool ok, int v, st_code_t c) {
     r->r[id] = ok ? ST_PASS : ST_FAIL; r->value[id] = v;
     if (!ok && c != E_NONE) latch(r, c);
     return ok;
-}
-static void p4_led(const st_hal_t *h, st_report_t *r) {                      /* spec 5 "reserved": pump idle while LED data runs (pins 43/44 adjacent) */
-    st_sample_t s; if (r->r[ST_P4] != ST_PASS) return;
-    if (!h->sample(h->ctx, &s) || s.load_mv >= LOAD_IDLE_MV) return;
-    h->led(h->ctx, true, true); h->set(h->ctx, OUT_Q901, true); h->delay_ms(h->ctx, 10); bool ok = h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV; h->set(h->ctx, OUT_Q901, false); h->led(h->ctx, false, false);
-    put(r, ST_P4L, ok, s.load_mv, E_PUMP);
 }
 static bool between(int v, int lo, int hi) { return v >= lo && v <= hi; }
 
@@ -49,21 +46,32 @@ static void path(const st_hal_t *h, st_report_t *r, st_id_t base, uint8_t upper,
     if (!h->gpo_restore(h->ctx)) latch(r, E_GPO);                           /* spec 1.4 */
 }
 
+/* drive for ms, re-arming the pump; the caller turns things off */
+static void hold(const st_hal_t *h, uint8_t outs, int ms, bool led_frames) {
+    for (int t = 0; t < ms; t += 10) { if (t % REARM_MS == 0) { h->set(h->ctx, outs, true); if (led_frames) h->led(h->ctx, true, true); } h->delay_ms(h->ctx, 10); }
+}
+static bool low_while(const st_hal_t *h, uint8_t outs, int *mv, bool led_frames) {                    /* LOAD+ must still read low, from a fresh scan, while outs are driven */
+    st_sample_t s; hold(h, outs, FRESH_MS, led_frames); bool ok = h->sample(h->ctx, &s); *mv = ok ? s.load_mv : -1; h->set(h->ctx, outs, false); return ok && s.load_mv < LOAD_IDLE_MV;
+}
+static void p4_led(const st_hal_t *h, st_report_t *r) {                      /* LED data (GPIO43) beside the pump pin (GPIO44): LOAD+ must stay low. Runs before P3 charges LOAD+ */
+    st_sample_t s; int mv; if (r->r[ST_P4] != ST_PASS) return;
+    if (!h->sample(h->ctx, &s) || s.load_mv >= LOAD_IDLE_MV) return;
+    bool ok = low_while(h, OUT_Q901, &mv, true); h->led(h->ctx, false, false); put(r, ST_P4L, ok, mv, E_PUMP);
+}
 static void precharge(const st_hal_t *h, st_report_t *r) {
-    st_sample_t s;
+    st_sample_t s; int mv;
+    h->delay_ms(h->ctx, FRESH_MS);
     if (!h->sample(h->ctx, &s) || s.load_mv >= LOAD_IDLE_MV) return;        /* LOAD+ too high: P1..P3 stay NOT_TESTED */
-    h->set(h->ctx, OUT_Q901, true); h->delay_ms(h->ctx, 10); bool ok = h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV; h->set(h->ctx, OUT_Q901, false);
-    put(r, ST_P1, ok, s.load_mv, E_PRE); if (!ok) return;                   /* Q902 shorted: stop */
-    h->set(h->ctx, OUT_PUMP_RUN, true); h->delay_ms(h->ctx, 10); ok = h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV; h->set(h->ctx, OUT_PUMP_RUN, false);
-    put(r, ST_P2, ok, s.load_mv, E_PRE); if (!ok) return;                   /* Q901 shorted */
-    h->set(h->ctx, OUT_Q901, true); h->set(h->ctx, OUT_PUMP_STATIC, true); h->delay_ms(h->ctx, 10); ok = h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV;
-    h->set(h->ctx, OUT_PUMP_STATIC, false); h->delay_ms(h->ctx, 10); ok = ok && h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV; h->set(h->ctx, OUT_Q901, false);
-    put(r, ST_P4, ok, s.load_mv, E_PUMP); if (!ok) return;                  /* AC coupling broken */
-    h->set(h->ctx, OUT_Q901, true); ok = false;
-    for (int t = 0; t < 500 && !ok; t += 10) { if (t % 40 == 0) h->set(h->ctx, OUT_PUMP_RUN, true);                                  /* re-arm: the HAL burst is 45 ms */
-        h->delay_ms(h->ctx, 10); if (h->sample(h->ctx, &s)) ok = s.load_mv >= s.pack_mv - 1000; }
-    h->set(h->ctx, OUT_PUMP_RUN, false); h->set(h->ctx, OUT_Q901, false);
-    put(r, ST_P3, ok, s.load_mv, E_PRE);
+    bool ok = low_while(h, OUT_Q901, &mv, false);
+    if (!put(r, ST_P1, ok, mv, E_PRE)) return;                              /* Q902 shorted: stop */
+    ok = low_while(h, OUT_PUMP_RUN, &mv, false);
+    if (!put(r, ST_P2, ok, mv, E_PRE)) return;                              /* Q901 shorted */
+    ok = low_while(h, OUT_Q901 | OUT_PUMP_STATIC, &mv, false);
+    if (!put(r, ST_P4, ok, mv, E_PUMP)) return;                             /* AC coupling broken */
+    if (h->led) { p4_led(h, r); if (r->latched) return; }
+    hold(h, OUT_Q901 | OUT_PUMP_RUN, 500, false);                           /* spec limit 0.5 s; then read once the next scan has seen it. LOAD+ holds on its capacitors */
+    h->set(h->ctx, OUT_PUMP_RUN | OUT_Q901, false); h->delay_ms(h->ctx, FRESH_MS);
+    ok = h->sample(h->ctx, &s) && s.load_mv >= s.pack_mv - 1000; put(r, ST_P3, ok, s.load_mv, E_PRE);
 }
 
 void st_boot(const st_hal_t *h, st_report_t *r) {
@@ -88,12 +96,11 @@ void st_boot(const st_hal_t *h, st_report_t *r) {
     put(r, ST_B1b, g3 || c3, g3 + 2 * c3, E_REG2);
     if (g3 != c3) latch(r, g3 ? E_RLY : E_GV14);
     if (r->latched) return;
-    precharge(h, r); if (r->latched) return;
     if (h->led) {                                                            /* L1: FLT must be high 10 ms after enable. The rail itself has no readback on rev B: "off" is not testable */
         h->led(h->ctx, true, false); h->delay_ms(h->ctx, 10); bool f = h->inputs(h->ctx) & IN_LED_FLT_N; h->led(h->ctx, false, false);
         put(r, ST_L1, f, f, E_LED); if (r->latched) return;
-        p4_led(h, r); if (r->latched) return;
     }
+    precharge(h, r); if (r->latched) return;
     if (h->inv_command) { bool on = h->inv_command(h->ctx, true); h->delay_ms(h->ctx, 50); bool st = h->inputs(h->ctx) & IN_INV_STATE; bool off = h->inv_command(h->ctx, false); h->delay_ms(h->ctx, 50); bool st2 = h->inputs(h->ctx) & IN_INV_STATE; put(r, ST_V1, on && off && st && !st2, st + 2 * st2, E_INV); }
     if (r->latched) return;
     /* I1r: once per power cycle, before any close: with REG2 off, pulsing BOTH FET drives must leave X2 high. GV14_EN alone could never show a REG2-to-5V bridge */
@@ -130,7 +137,7 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
     else if (x2_low && !k.gv14 && settled) c = E_X2;                        /* R1: off but the coil node is low */
     else if (settled && k.gv14 && !x2_low) c = E_GV14;                      /* R1: commanded on, coil node still high */
     else if (settled && !!(in & IN_GV14_EN_RB) != k.gv14) c = E_GV14;       /* R1: pin readback disagrees with the command */
-    else if (!k.gv14 && !k.pre && settled && s.load_mv >= s.pack_mv - 2000) c = E_WELD;
+    else if (!k.gv14 && !k.pre && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= s.pack_mv - 2000) c = E_WELD;
     else if (settled && sh && !k.gv14 && !k.chg_rly && !k.pre && (ma > IDLE_MA || ma < -IDLE_MA)) c = E_WELD;   /* S1: current with everything commanded open */
     else if (r->shunt_misses >= SHUNT_MISS) c = E_SHUNT;
     if (c != E_NONE) { h->set(h->ctx, 0xFF, false); latch(r, c); }
