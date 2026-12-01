@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: CAD run with F202 at y 29 going; pass 9 says the fuse board is OK to order after N1-N5 (with pcb); 3-week list docs/schedule.md.
-Blockers: Chris: MB-5 order cells from Docan by 6 Dec?; MB-6 inverter buy or fallback?; pcb: N1-N5 on the BMS board; vendors: PCBWay review, OptiFuse, Eaton
-Next step: read the run; post in MB-2; fresh look at N1-N3 after pcb edits; re-render (MB-1); act on MB-5/MB-6 answers.
-Last result: run with BMS fuses (F202 at y 25) passes: 0 interferences, clearance and assembly PASS; pass 8: quote OK, not OK to order.
+Current task: Re-rendering the v17 set (fuses on the board, shorter P3); vendor stock emails drafted for the inverter (MB-6), Docan email sent (MB-5).
+Blockers: vendors: Docan reply (MB-5), TRC and MEAN WELL USA (MB-6), PCBWay review of the new BMS files, OptiFuse, Eaton
+Next step: post renders in MB-1; Docan answers to MB-5; movement check again if Chris says yes to PCB-9 both-version; fresh mechanics review.
+Last result: pack run with F202 at y 29: 0 interferences, clearance and assembly PASS; BMS 066c80a9 after pass 9 (N1, N3 checked), PCBWay new items under review, no order.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
