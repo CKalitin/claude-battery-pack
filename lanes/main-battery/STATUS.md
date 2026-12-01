@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: night plan (ops): CAD run queued (flex fixed), framing proof of 28 close-up views queued, then the morning render set by 07:00 Pacific.
-Blockers: Chris: MB-11, side bumpers at end plates or deck corners (default not taken in CAD); vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton; pcb: LED fuse position
+Current task: check run restarted (charger bumpers moved off the inverter screws, LED fuse window in the diffuser); then the morning renders (night.sh).
+Blockers: Chris: MB-11, coat the tray and rails? (default: not coated); vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
 Next step: night.sh runs the check run, then the morning render set if 0 interferences; post "Morning render set" before 07:00 Pacific; MB-11 morning ping (ops 07:03); cable lengths to pcb after the run; bends A2, LOAD+, P1a, P1b. Weekly usage: stop new work at 82 %.
-Last result: module-to-case answer given: held at the floor only, 6.4 mm air per side, drops not analysed; wall ≈ 57 N/mm in the middle [calc].
+Last result: run before this one: 1 interference (charger bumper on an inverter screw, fixed), clearance and assembly PASS.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
