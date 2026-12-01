@@ -143,6 +143,12 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
     if (c != E_NONE) { h->set(h->ctx, 0xFF, false); latch(r, c); }
     return c;
 }
+#define LINK_MISS 3
+st_code_t st_link(const st_hal_t *h, st_report_t *r, bool ok) {
+    r->link_misses = ok ? 0 : r->link_misses + 1;
+    if (r->link_misses < LINK_MISS) return E_NONE;
+    h->set(h->ctx, 0xFF, false); latch(r, E_SPI); return E_SPI;
+}
 bool st_clear(st_report_t *r, bool long_press) { if (!long_press) return false; memset(r, 0, sizeof *r); return true; }  /* caller must run st_boot again; results are "not tested" until then */
 size_t st_json(const st_report_t *r, char *o, size_t n) {
     static const char *rn[] = {"not_tested", "pass", "fail"}; size_t k = 0;

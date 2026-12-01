@@ -86,6 +86,14 @@ int main(void) {
     M("current with all open", E_WELD, 1, idle, b2.ma = 5000); M("reverse current with all open", E_WELD, 1, idle, b2.ma = -5000); M("noise is not a weld", E_NONE, 3, idle, b2.ma = 1500); M("charging is fine", E_NONE, 3, chg, b2.ma = -30000);
     M("overcurrent flag", E_OC, 1, on_, b2.gv14_on = 1; b2.oc = 1); M("2 missed shunt frames", E_NONE, 2, idle, b2.miss = 1); M("3 missed shunt frames", E_SHUNT, 3, idle, b2.miss = 1);
     { st_cmd_t k3 = on_; k3.bq_alert = true; M("BQ alert", E_BQ, 1, k3, b2.gv14_on = 1); k3 = on_; k3.spi_bad = true; M("SPI bad", E_SPI, 1, k3, b2.gv14_on = 1); }
+    /* BQ link watchdog: 3 misses in a row open everything; 2 do not; a good read resets the count; stays open afterwards */
+    { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); q.out = OUT_GV14_EN | OUT_CHG_RLY_EN; n += 6;
+      if (st_link(&k, &x, false) != E_NONE || st_link(&k, &x, false) != E_NONE || !q.out || x.latched) { fails++; puts("FAIL link: 2 misses must not open"); }
+      if (st_link(&k, &x, true) != E_NONE || x.link_misses) { fails++; puts("FAIL link: a good read must reset"); }
+      if (st_link(&k, &x, false) != E_NONE || st_link(&k, &x, false) != E_NONE || !q.out) { fails++; puts("FAIL link: count not reset"); }
+      if (st_link(&k, &x, false) != E_SPI) { fails++; puts("FAIL link: third miss must fault"); }
+      if (q.out) { fails++; puts("FAIL link: both relays must open"); }
+      st_link(&k, &x, true); if (!x.latched || st_close_allowed(&k, &x)) { fails++; puts("FAIL link: must stay latched when the BQ returns"); } }
     { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); q.miss = 1; st_monitor(&k, &x, idle); st_monitor(&k, &x, idle); q.miss = 0; st_monitor(&k, &x, idle); q.miss = 1; st_monitor(&k, &x, idle); n++; if (st_monitor(&k, &x, idle) != E_NONE) { fails++; puts("FAIL misses must reset on a good frame"); } }
     B b = good(); st_report_t r; st_hal_t h = H(&b); st_boot(&h, &r); b.x2stuck = 1; st_monitor(&h, &r, idle); b = good(); h = H(&b); st_monitor(&h, &r, idle);
     n++; if (st_clear(&r, false) || !r.latched || !st_clear(&r, true) || r.latched || st_close_allowed(&h, &r)) { fails++; puts("FAIL clear: cleared board must not close before a new boot test"); }

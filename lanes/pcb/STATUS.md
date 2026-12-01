@@ -4,7 +4,7 @@ Current task: BMS 066c80a9 at PCBWay for review (W703793AS1P9 / T-1P10W703793A);
 Blockers: Chris: issue PCB-7 (which LED), PCB-9 (fuse the flex taps); PCBWay: BMS file review 1-2 days
 Next step: read PCBWay review, parts price and assembly time; then draw the PCB-9 choice and LED BOM swap once answered
 
-Last result: BMS fab files regenerated (066c80a9) and uploaded, 277.94 USD before parts; nothing ordered
+Last result: BQ link watchdog in firmware (92 host checks, ESP build from the current sources); BMS still under PCBWay review
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

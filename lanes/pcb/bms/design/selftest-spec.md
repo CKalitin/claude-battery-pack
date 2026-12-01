@@ -51,6 +51,8 @@ B0-B2 < 600 ms (BQ read 100 ms after wake), G and C steps < 20 ms each with 100 
 | LOAD+ ≥ B+ − 2 V **60 s ⚠️ after** precharge and contactor were last commanded (its capacitors hold the voltage: without a grace every boot would latch this) | open everything, latched | `E_WELD` |
 | ALERT/XDSG/XCHG from the BQ | drop GV14_EN / CHG_RLY_EN at once, latched until re-qualified (cell min ≥ 3.00 V for UV) | `E_BQ` + safety status |
 | OTP mismatch (B1) | no close; do not rewrite OTP from firmware | `E_OTP` |
+| BQ silent: 3 failed CRC-checked reads in a row at 100 ms (about 0.3 s plus bus time) | open **both** relays at once, latched (st_link, review pass 8 G7) | `E_SPI` |
+| any failed 1 Hz sample | open everything, latched | `E_SPI` |
 | SPI CRC errors > 1 % over 10 s | drop GV14_EN, log | `E_SPI` |
 | Reserved: PRE_PUMP while LED data runs (pins 36/37 adjacent) | run P4 with LED frames on, once per boot | `E_PUMP` |
 
