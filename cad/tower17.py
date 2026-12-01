@@ -784,7 +784,7 @@ def sense_flex():
     return f
 
 # ======================= decks =======================
-NEG_CUT = (-147.4, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
+NEG_CUT = (-147.6, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
 POS_CUT = (102.5, 135.0, -14.0, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
 CHG_X0, CHG_X1 = -126.0, -126.0 + CHG[0]
 CHG_Y0, CHG_Y1 = FY - CHG[1], FY
@@ -811,7 +811,7 @@ def deck1():
         t -= box(x0, x1, y0, y1, Z_DECK1 - 1, Z_D1 + 1)
     for x in ep_x:
         for y in so_ys(x):
-            t -= slot_z(x - (10.0 if x < 0 else 0.0), x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
+            t -= slot_z(x - (10.0 if x < 0 else 0.0), x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2 if x < 0 else 2.15)     # front round holes Ø4.3 (M4 close fit): 1.93 mm web to the edge (SCS ≥ 1.9 on .250 G10)
     for (x, y) in MID_SO:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     for (x, y) in CHG_SCREW_XY:
