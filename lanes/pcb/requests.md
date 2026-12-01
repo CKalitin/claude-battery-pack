@@ -88,6 +88,7 @@
 | 84 | "you want to keep your idea?" | typed by Chris on issue PCB-15, 2026-12-01 | answered: no, his order if B+ passes | pcb | done |
 | 85 | "make me a diagram of the better odrer" | typed by Chris on issue PCB-15, 2026-12-01 | diagram of LED, coil, power from the front in PCB-15 | pcb | done |
 | 86 | "Decision: A" | typed by Chris on issue PCB-15, 2026-12-01 | layout A placed, routed, gates, review, live board; main-battery full check | pcb with main-battery | placed, routing |
+| 87 | "do we have a hole less led board?" / "let me know when we have renders, make a new issue for pcb renders" | typed by Chris to pcb, 2026-12-01 | PCB renders issue opened; LED renders posted and he is told; BMS layout A and flex added when ready | pcb | rendering |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
