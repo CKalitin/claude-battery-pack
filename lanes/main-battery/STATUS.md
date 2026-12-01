@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: pass 8 (fuse board): quote OK, not OK to order; G1-G5 sent to pcb. CAD run in clearance/assembly; F202 moves to y 29 after it.
-Blockers: pcb: G1-G5 on the BMS board, T2/T4 loops and FT5 fault current on the flex; vendors: PCBWay review, OptiFuse, Eaton, Docan, Zep
-Next step: move F202 to y 29 in CAD and re-run; fresh reviewer on pcb's edited board; re-render when both pass; torque table.
-Last result: run passes with no inline fuse holders: 0 interferences, all checks; tight leads 8 of 23 (were 11 of 26); B+ 104, LOAD+ 67, AC sense 119 mm (W3 178).
+Current task: CAD run with F202 at y 29 going; second fresh reviewer on pcb's edited fuse board (de192068). Issues MB-1 renders, MB-2 fuses, MB-3 flex.
+Blockers: main-battery-review-fuses-2: pass 9 verdict; pcb: round-pad ring and fab limits, flex untested limits; vendors: PCBWay review, OptiFuse, Eaton, Docan, Zep
+Next step: read the run and pass 9, forward to pcb, post in MB-2; re-render when both pass (MB-1); torque table.
+Last result: run with BMS fuses (F202 at y 25) passes: 0 interferences, clearance and assembly PASS; pass 8: quote OK, not OK to order.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
