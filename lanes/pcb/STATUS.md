@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: self-test: shunt, readback and LED checks with tests, then the ESP-IDF HAL compiled with the real toolchain
+Current task: self-test done to the draft stage (host tests, ESP-IDF build clean); flex and LED renders sent
 Blockers: none
-Next step: ESP-IDF HAL stub and LED/shunt checks in the self-test; vendor prices tomorrow. Fallback: renders of the flex and the updated LED board for Chris
-Last result: self-test skeleton: host tests pass, found a hole in spec I1r (fixed); flex fits the CAD, 0 interferences (main-battery)
+Next step: waits on PCBWay and NextPCB prices (tomorrow), coupon and FH12 fit (parts), Chris on the LED +5 V limit. Fallback: full OTP table and LED frame code in the HAL
+Last result: 66 host checks pass, 41 of 44 planted bugs caught; ESP-IDF 5.5 build clean (not run on hardware)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

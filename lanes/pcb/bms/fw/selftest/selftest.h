@@ -33,7 +33,7 @@ typedef struct {
     bool (*otp_read)(void *, uint16_t addr, uint16_t *val);                 /* false = CRC or link error */
     uint16_t (*otp_expect)(void *, size_t i, uint16_t *addr);               /* returns the i-th expected register; addr 0 = end of table */
     bool (*sample)(void *, st_sample_t *);
-    uint8_t (*pulse)(void *, uint8_t outs, int us, int read_at_us);         /* RMT: drive outs, return inputs (st_in_t bits) read at read_at_us, then release */
+    int (*pulse)(void *, uint8_t outs, int us, int read_at_us);             /* RMT: drive outs, return inputs (st_in_t bits) read at read_at_us, then release; < 0 = no usable sample */
     bool (*gpo_restore)(void *);                                            /* restore DDSG/DCHG config 0xAA and read it back */
     void (*set)(void *, uint8_t outs, bool on);
     uint8_t (*inputs)(void *);

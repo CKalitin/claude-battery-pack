@@ -36,13 +36,13 @@ static bool between(int v, int lo, int hi) { return v >= lo && v <= hi; }
 static void path(const st_hal_t *h, st_report_t *r, st_id_t base, uint8_t upper, uint8_t lower, uint8_t sense, st_code_t code) {
     bool hi0 = h->inputs(h->ctx) & sense;
     put(r, base, hi0, hi0, code);                                           /* 0: high with both off */
-    bool a = h->pulse(h->ctx, upper, PULSE_US, READ_US) & sense;
-    put(r, base + 1, a, a, code);                                           /* 1: ESP FET only, still high */
-    bool b = h->pulse(h->ctx, lower, PULSE_US, READ_US) & sense;
-    put(r, base + 2, b, b, code);                                           /* 2: BQ FET only, still high */
+    int pa = h->pulse(h->ctx, upper, PULSE_US, READ_US); bool a = pa >= 0 && (pa & sense);
+    put(r, base + 1, a, pa, code);                                           /* 1: ESP FET only, still high */
+    int pb = h->pulse(h->ctx, lower, PULSE_US, READ_US); bool b = pb >= 0 && (pb & sense);
+    put(r, base + 2, b, pb, code);                                           /* 2: BQ FET only, still high */
     h->delay_ms(h->ctx, 100);                                               /* coil rest, spec 4 */
-    bool c = h->pulse(h->ctx, upper | lower, PULSE_US, READ_US) & sense;
-    r->r[base + 3] = !c ? ST_PASS : ST_FAIL; r->value[base + 3] = c;        /* 3: both, low. Its code is decided with B1b */
+    int pc = h->pulse(h->ctx, upper | lower, PULSE_US, READ_US); bool c = pc < 0 || (pc & sense);
+    r->r[base + 3] = !c ? ST_PASS : ST_FAIL; r->value[base + 3] = pc;        /* 3: both, low. Its code is decided with B1b */
     h->delay_ms(h->ctx, 1);
     bool d = h->inputs(h->ctx) & sense;
     put(r, base + 4, d, d, code);                                           /* 4: high again */
@@ -98,7 +98,7 @@ void st_boot(const st_hal_t *h, st_report_t *r) {
     if (r->latched) return;
     /* I1r: once per power cycle, before any close: with REG2 off, pulsing BOTH FET drives must leave X2 high. GV14_EN alone could never show a REG2-to-5V bridge */
     if (h->reg2(h->ctx, false)) {
-        bool x = h->pulse(h->ctx, OUT_GV14_EN | OUT_DDSG_HI, PULSE_US, READ_US) & IN_SNS_GV14; bool back = h->reg2(h->ctx, true);   /* both sides: with REG2 off U802 is unpowered, so X2 must stay high */
+        int px = h->pulse(h->ctx, OUT_GV14_EN | OUT_DDSG_HI, PULSE_US, READ_US); bool x = px >= 0 && (px & IN_SNS_GV14); bool back = h->reg2(h->ctx, true);   /* both sides: with REG2 off U802 is unpowered, so X2 must stay high */
         if (!h->gpo_restore(h->ctx)) latch(r, E_GPO);
         put(r, ST_I1r, x && back, x + 2 * back, E_I1R);
     }

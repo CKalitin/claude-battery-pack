@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
-typedef struct { int q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond; } B;   /* 0 ok, 1 open, 2 short */
+typedef struct { int q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond, late; } B;   /* 0 ok, 1 open, 2 short */
 static int on(int f, int cmd) { return f == 2 ? 1 : f == 1 ? 0 : cmd; }
 static int x2_high(const B *b, int up, int lo) { if (b->x2stuck) return 0; int l = (b->reg2 || b->bridge) ? on(b->q802, lo) : (b->q802 == 2); if (b->coil) return !!0; return !(on(b->q801, up) && l); }
 static int r_high(const B *b, int up, int lo) { int l = b->reg2 ? on(b->qr2, lo) : (b->qr2 == 2); if (b->rcoil) return 0; return !(on(b->qr1, up) && l); }
@@ -11,7 +11,7 @@ static bool otp_read(void *c, uint16_t a, uint16_t *v) { B *b = c; *v = a == 0x9
 static uint16_t otp_expect(void *c, size_t i, uint16_t *a) { (void)c; static const uint16_t A[] = {0x9236, 0x9200, 0x9202}; if (i >= 3) { *a = 0; return 0; } *a = A[i]; return A[i] == 0x9236 ? 0xFD : 7; }
 static int load(const B *b) { int q1 = on(b->q901, b->out & OUT_Q901), q2 = b->q902 == 2 ? 1 : b->q902 == 1 ? 0 : (b->out & OUT_PUMP_RUN) || (b->accouple && (b->out & OUT_PUMP_STATIC)) || (b->ledcouple && b->frames); if (b->slow && q1 && q2) { return b->cond >= b->slow ? 13000 : b->load_mv; } return q1 && q2 ? 13000 : b->load_mv; }
 static bool sample(void *c, st_sample_t *s) { B *b = c; memset(s, 0, sizeof *s); s->pack_mv = 13200; s->load_mv = b->weld ? 13200 : load(b); for (int i = 0; i < 4; i++) s->cell_mv[i] = 3300; s->cell_mv[0] = b->cell0 ? b->cell0 : 3300; for (int i = 0; i < 6; i++) s->ntc_mv[i] = 1600; s->reset_brownouts = b->brownouts; s->rail_3v3_ok = true; s->imd_ppm_from_r0 = b->cal ? b->cal : INT_MAX; s->ac_hum_60hz = !b->hum; s->on_charger = b->charger; return true; }
-static uint8_t pulse(void *c, uint8_t o, int us, int at) { B *b = c; (void)us; (void)at; b->pulses++; uint8_t r = IN_LED_FLT_N; if (x2_high(b, o & OUT_GV14_EN, o & OUT_DDSG_HI)) r |= IN_SNS_GV14; if (r_high(b, o & OUT_CHG_RLY_EN, o & OUT_DCHG_HI)) r |= IN_SNS_RLY; return r; }
+static int pulse(void *c, uint8_t o, int us, int at) { B *b = c; (void)us; (void)at; b->pulses++; if (b->late && b->pulses == b->late) return -1; uint8_t r = IN_LED_FLT_N; if (x2_high(b, o & OUT_GV14_EN, o & OUT_DDSG_HI)) r |= IN_SNS_GV14; if (r_high(b, o & OUT_CHG_RLY_EN, o & OUT_DCHG_HI)) r |= IN_SNS_RLY; return r; }
 static uint8_t inputs(void *c) { B *b = c; uint8_t r = b->led_flt ? 0 : IN_LED_FLT_N; if (b->gv14_on && !b->nopull ? 0 : x2_high(b, 0, 0)) r |= IN_SNS_GV14; if (b->rb_bad ? !b->gv14_on : b->gv14_on) r |= IN_GV14_EN_RB; if (r_high(b, 0, 0)) r |= IN_SNS_RLY; if ((b->out & 128) && !b->inv_stuck) r |= IN_INV_STATE; return r; }
 static bool restore(void *c) { B *b = c; b->restores++; return !(b->restore_bad == 1 || b->restore_bad == b->restores + 1); }   /* 1 = always bad; n = only the (n-1)th call */
 static void setf(void *c, uint8_t o, bool s) { B *b = c; b->set_calls++; if (s && (o & OUT_PUMP_RUN)) b->armed = b->now + 45; if (s) b->out |= o; else b->out &= (uint8_t)~o; }
@@ -50,6 +50,7 @@ int main(void) {
     T("REG2-to-5V bridge (I1r)", E_I1R, 0, 0, b.bridge = 1);   /* bridge keeps U802 powered with REG2 off */
     { B q = good(); q.coil = 1; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (x.r[ST_G0] != ST_FAIL || x.r[ST_G4] != ST_FAIL) { fails++; puts("FAIL coil open must show at G0 and G4"); } }
     T("precharge slow, needs re-arm", E_NONE, 1, 0, b.slow = 300); T("precharge slower than 0.5 s", E_PRE, 0, 0, b.slow = 900);
+    T("G1 sample unusable", E_GV14, 0, 0, b.late = 1); T("G2 sample unusable", E_GV14, 0, 0, b.late = 2); T("G3 sample unusable (expects a low)", E_GV14, 0, 0, b.late = 3); T("C3 sample unusable", E_RLY, 0, 0, b.late = 6); T("I1r sample unusable", E_I1R, 0, 0, b.late = 7);
     T("LED eFuse fault", E_LED, 0, 0, b.led_flt = 1); T("LED data couples into the pump (P4L)", E_PUMP, 0, 0, b.ledcouple = 1);
     { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (q.led_on || q.frames || q.out) { fails++; puts("FAIL something left on after boot"); } }
     /* monitor: field overrides, then one or more 1 Hz passes */

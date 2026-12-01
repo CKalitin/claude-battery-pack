@@ -21,7 +21,7 @@ enum { P_IMD = 1, P_SNS_RLY = 2, P_SNS_GV14 = 4, P_NTC4 = 6, P_NTC5 = 7, P_BOARD
 #define ALT_CFG 0xAAu
 #define DM_DCHG 0x9301u
 #define DM_DDSG 0x9302u
-static spi_device_handle_t s_bq; static rmt_channel_handle_t s_gv, s_rly, s_pump; static rmt_encoder_handle_t s_copy; static adc_oneshot_unit_handle_t s_adc; static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED; static bool s_ok;
+static spi_device_handle_t s_bq; static rmt_channel_handle_t s_pump; static rmt_encoder_handle_t s_copy; static adc_oneshot_unit_handle_t s_adc; static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED; static bool s_ok;
 
 static uint8_t crc8(const uint8_t *p, size_t n) { uint8_t c = 0; while (n--) { c ^= *p++; for (int i = 0; i < 8; i++) c = (uint8_t)((c & 0x80) ? (c << 1) ^ 7 : c << 1); } return c; }
 static bool xfer(uint8_t rw_addr, uint8_t data, uint8_t rx[3]) {
@@ -66,18 +66,31 @@ static rmt_channel_handle_t chan(int gpio) {
 static uint8_t inputs_raw(void) {
     uint8_t r = 0; if (gpio_get_level(P_SNS_GV14)) r |= IN_SNS_GV14; if (gpio_get_level(P_SNS_RLY)) r |= IN_SNS_RLY; if (gpio_get_level(P_LED_FLT)) r |= IN_LED_FLT_N; if (gpio_get_level(P_INV_STATE)) r |= IN_INV_STATE; if (gpio_get_level(P_GV14_EN)) r |= IN_GV14_EN_RB; return r;
 }
-static uint8_t h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
-    (void)c; uint8_t r = 0; bool lower = outs & (OUT_DDSG_HI | OUT_DCHG_HI);
-    if (lower) { if (!pins_cfg(GPO_CFG, GPO_CFG)) { pins_cfg(ALT_CFG, ALT_CFG); return 0; } drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false); drive_lower(outs, true); vTaskDelay(pdMS_TO_TICKS(1)); }   /* 0x2808/0x2807: low first */
-    rmt_symbol_word_t s = {.level0 = 1, .duration0 = (uint32_t)us * 10, .level1 = 0, .duration1 = 10}; rmt_transmit_config_t t = {.loop_count = 0};
-    portENTER_CRITICAL(&s_mux);                             /* the RMT ends the pulse in hardware; only the sample time is ours */
-    if (outs & OUT_GV14_EN) rmt_transmit(s_gv, s_copy, &s, sizeof s, &t);
-    if (outs & OUT_CHG_RLY_EN) rmt_transmit(s_rly, s_copy, &s, sizeof s, &t);
-    esp_rom_delay_us((uint32_t)read_at_us); r = inputs_raw();
-    portEXIT_CRITICAL(&s_mux);
-    rmt_tx_wait_all_done(s_gv, 10); rmt_tx_wait_all_done(s_rly, 10);
-    if (lower) drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false);
-    return r;
+/* A 50 us pulse ended by hardware. The RMT channel is made for the pulse and deleted after it: while an RMT channel owns a pin, gpio_set_level does nothing. */
+static void pin_low(int p) { gpio_reset_pin(p); gpio_set_level(p, 0); gpio_set_direction(p, GPIO_MODE_INPUT_OUTPUT); }     /* INPUT_OUTPUT: readback */
+static int h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
+    uint8_t r = 0; bool lower = outs & (OUT_DDSG_HI | OUT_DCHG_HI), valid = false;
+    if (lower) { if (!pins_cfg(GPO_CFG, GPO_CFG)) { pins_cfg(ALT_CFG, ALT_CFG); return -1; } drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false); drive_lower(outs, true); vTaskDelay(pdMS_TO_TICKS(1)); }
+    const rmt_symbol_word_t s = {.level0 = 1, .duration0 = (uint32_t)us * 10, .level1 = 0, .duration1 = 10}; const rmt_transmit_config_t t = {.loop_count = 0}; rmt_encoder_handle_t enc = NULL; rmt_copy_encoder_config_t ec = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&ec, &enc));
+    rmt_channel_handle_t g = NULL, y = NULL; if (outs & OUT_GV14_EN) g = chan(P_GV14_EN); if (outs & OUT_CHG_RLY_EN) y = chan(P_CHG_RLY);
+    if (!g && !y) { esp_rom_delay_us((uint32_t)read_at_us); r = inputs_raw(); valid = true; }
+    for (int k = 0; k < 3 && !valid; k++) {
+        const int64_t t0 = esp_timer_get_time();
+        if (g) ESP_ERROR_CHECK(rmt_transmit(g, enc, &s, sizeof s, &t));
+        if (y) ESP_ERROR_CHECK(rmt_transmit(y, enc, &s, sizeof s, &t));
+        portENTER_CRITICAL(&s_mux);                         /* only the wait and the read: no driver call in here */
+        while (esp_timer_get_time() - t0 < read_at_us) { }
+        r = inputs_raw(); const int64_t dt = esp_timer_get_time() - t0;
+        portEXIT_CRITICAL(&s_mux);
+        valid = dt <= read_at_us + 5;                       /* a late sample would miss the pulse: retry (TBD: RMT start latency on the bench) */
+        if (g) rmt_tx_wait_all_done(g, 10);
+        if (y) rmt_tx_wait_all_done(y, 10);
+        if (!valid) vTaskDelay(pdMS_TO_TICKS(2));
+    }
+    if (g) { rmt_disable(g); rmt_del_channel(g); pin_low(P_GV14_EN); }
+    if (y) { rmt_disable(y); rmt_del_channel(y); pin_low(P_CHG_RLY); }
+    rmt_del_encoder(enc); if (lower) drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false);
+    return valid ? r : -1;                                  /* -1 = no usable sample: st_boot counts it as a failure on every step, including the ones that expect a low */
 }
 static bool h_restore(void *c) { (void)c; return pins_cfg(ALT_CFG, ALT_CFG); }
 static bool h_otp(void *c, uint16_t a, uint16_t *v) { (void)c; return bq_dm_read(a, v); }
@@ -120,7 +133,7 @@ st_hal_t hal_esp(void) {
     gpio_config_t j = {.pin_bit_mask = 1ULL << P_BUTTON | 1ULL << P_INV_STATE | 1ULL << P_ALERT | 1ULL << P_SH_OC, .mode = GPIO_MODE_INPUT}; gpio_config(&j);
     spi_bus_config_t bus = {.mosi_io_num = P_MOSI, .miso_io_num = P_MISO, .sclk_io_num = P_SCLK, .quadwp_io_num = -1, .quadhd_io_num = -1}; spi_device_interface_config_t dev = {.clock_speed_hz = 1000000, .mode = 0, .spics_io_num = P_CS, .queue_size = 2};
     ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &bus, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI2_HOST, &dev, &s_bq));
-    s_gv = chan(P_GV14_EN); s_rly = chan(P_CHG_RLY); s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {0}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy));
+    s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy));
     adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1}; ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &s_adc)); adc_oneshot_chan_cfg_t ac = {.atten = ADC_ATTEN_DB_0, .bitwidth = ADC_BITWIDTH_12};
     const int chs[] = {0, 5, 6, 7, 8}; for (size_t k = 0; k < sizeof chs / sizeof *chs; k++) ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc, (adc_channel_t)chs[k], &ac));
     st_hal_t h = {NULL, h_otp, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button, h_inv, h_led, h_shunt}; return h;
