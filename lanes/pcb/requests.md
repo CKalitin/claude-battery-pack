@@ -49,6 +49,7 @@
 | 45 | "Decision: Yes" (PCB-7: dimmer SK6805-EC20 pixel) | typed by Chris on issue PCB-7, 2026-12-01 | pixel fixed as SK6805-EC20; 2-board price with parts fitted and rotations checked | pcb | pixel settled; price and rotation next |
 | 46 | "give me all quotes side by side, what is the pcbway cost?" | typed by Chris on issue PCB-9, 2026-12-01 | one table of every flex quote; PCBWay current price with thermistors | pcb | table posted; PCBWay price queued |
 | 47 | "Decision: Hand" | typed by Chris on issue PCB-9, 2026-12-01 | bare flex; thermistor soldering guide and parts list attached in PCB-9 | pcb | guide posted; flex fab choice next |
+| 48 | "jeez ok I'll do it myself, or we just use the PCBWay sponsorship?????" | typed by Chris on issue PCB-7, 2026-12-01 | sponsorship state read from the emails; options and exact email in the card | pcb | asked |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
