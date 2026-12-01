@@ -72,18 +72,20 @@ Tail budget at 8 mm: 5 × 0.50 + 7 × 0.25 + 11 gaps × 0.20 + 2 × 0.50 edges =
 ## 5c. Fabs (shop around, Chris) ⚠️ calculator prices 2026-11-30, nothing uploaded, nothing in a cart
 Common spec asked: 446.5 × 87 mm bounding rectangle, 5 pieces, 2 layers, 25 µm PI, 1 oz, ENIG 1 µ", yellow coverlay both sides, stiffeners, bare (no NTC assembly), ship to Canada by DHL.
 
-| | NextPCB | PCBWay | JLCPCB |
+| | NextPCB | PCBWay | JLCPCB (2026-12-01, not signed in) |
 |---|---|---|---|
-| Boards [USD] | **186.13** (166.13 with first-order promo) | 244.24 (241.80 with 1 % member discount) | not priced (ops: leave it until Chris answers about an account) |
-| Shipping [USD] | 25.45 (15.45 promo) | 40.28 | |
-| **Total [USD]** | **211.58 list / 181.58 promo** | **282.08** | |
-| Build | 6 days | 6-7 days | |
+| Boards [USD] | **186.13** (166.13 with first-order promo) | 244.24 (241.80 with 1 % member discount) | **75.88** (73.88 in their desktop app) |
+| Shipping [USD] | 25.45 (15.45 promo) | 40.28 | 25.51 (UPS DDP) |
+| **Total [USD]** | **211.58 list / 181.58 promo** | **282.08** | **101.39** |
+| Build | 6 days | 6-7 days | 4-5 days |
 | Options actually set | 4/4 mil, 0.2 drill, 0.2 mm film, **adhesiveless RA**, PI 0.1 mm + FR4 0.1 mm stiffener (its defaults) | ≥ 0.06 mm track, 0.15/0.35 hole (form defaults), copper type not offered, stiffener "both sides" with **no material or thickness chosen** | |
 | Not like for like | FR4 stiffener thickness to set | RA copper has to be asked for; stiffener thickness unset, so its price may rise | |
 | 0.10 mm neck on a 446 mm part | 4/4 mil is a menu choice; tolerance not read ⚠️ | form note: "normally min track/spacing is 0.12 mm/0.12 mm (dimension ≤ 150 × 150)", so **0.10 mm at 446 mm must be asked** ⚠️ | 4/4 mil on 1 oz; 0.10 may print 0.08-0.12 |
 | Max size | form accepted 446.5; limit not read ⚠️ | form accepted 446.5 | 234 × 490 (250 × 600 with rails, ask) |
 
-- Both totals are calculator prices, subject to file review. NextPCB leads by ≈ 70 USD at list and lets me pick RA copper. The promo may go to the BMS or LED order instead, so compare at list.
+- **JLCPCB, options set:** 446.5 × 87, 5 pieces, 2 layers, 25 µm base, 0.2 mm, yellow, ENIG 1 µ", **1 oz electro-deposited**, coverlay 25 + 25, PI 0.20 and FR4 0.2 mm stiffeners, laser cut, "Other" EDA (stiffeners reviewed by hand). Breakdown 8.00 engineering + 19.80 finish + 21.68 stiffeners + 26.40 board. Gold fingers on/off did not change the price; its thickness field was left blank. **Rolled-annealed copper is greyed out whenever 1 oz is selected**, only white print is offered (yellow coverlay: weak contrast), and the quoted price "may change for special cases". JLC regular trace tolerance ± 20 % (0.10 mm neck).
+- **ED instead of RA copper (JLC):** my bend estimate is 0.46 % copper strain at R 4, one static bend. ED is more brittle than RA ⚠️; whether it is acceptable is a fab or coupon question, not settled here.
+- All three totals are calculator prices, subject to file review. JLCPCB is ≈ 110 USD under NextPCB at list, but with ED copper; NextPCB is the cheapest that offers RA at 1 oz. The promo may go to the BMS or LED order instead, so compare at list.
 - Earlier text here said the price is mostly the rectangle: **not tested, withdrawn.**
 - Not priced: NTC assembly (5 × 0603) and the coupon; AllFlex and others not read.
 

@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: LED draft 4 done (review 4 closed, gates pass, plants caught)
+Current task: flex prices at three fabs compared (quotes only)
 Blockers: none (vendors: PCBWay assembly review, NextPCB manual prices)
 Next step: all waiting: PCBWay assembly and parts price, NextPCB J1 and F1 prices, parts for coupon and FH12 fit, a board for the self-test
 Idle-ok: PCBWay and NextPCB prices due 2026-12-01 to -02 (checked 03:25 UTC, no change); everything else needs parts or Chris
-Last result: LED draft 4 md5 9c3e5c4c: 0 open, 33 mV at 2 A, GND-fuse bypass closed and gated; PCBWay passed the new BMS boards
+Last result: flex at JLCPCB 101.39 USD for 5 shipped (ED copper only at 1 oz), NextPCB 211.58, PCBWay 282.08; no sign-in needed
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
