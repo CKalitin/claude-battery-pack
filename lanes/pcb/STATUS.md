@@ -5,6 +5,7 @@ Blockers: Liam (PCBWay) and Zep (NextPCB) replies; main-battery: D53 run; Chris:
 Next step: on replies bring them to PCB-7; after Zep: flex order for Chris to pay; LED no-hole after clean run and fan
 
 Last result: Liam follow-up sent 1 Dec; PCBA process answered from PCBWay help pages
+Idle-ok: waiting on Liam and Zep replies, Chris (MB-13 fan) and main-battery D53 run
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
