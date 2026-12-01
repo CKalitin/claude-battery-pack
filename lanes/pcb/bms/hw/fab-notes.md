@@ -138,3 +138,49 @@ Cart was empty before. Three items saved, total **759.44 merchandise**; the page
 
 
 **Colour (Chris, 2026-12-01): "I want all PCBs black, and flex can be usual orange flex colour."** BMS and LED: black solder mask, white silk, on every quote and order. Flex: the usual orange polyimide / yellow coverlay is fine. Read it back before any order.
+
+## NextPCB per-line part leads and stocked swaps (2026-12-01, fresh calculator, qty 5, no cart, no order; USD, working days)
+Read from the BOM match table (bms-bom-nextpcb.xlsx, "follow BOM" for 3517): 68/69 matched; **stock counts are not in that table**, only lead and price. Candidates read by matching a scratch BOM (~/pcb-work/nextleads/cand.xlsx, cand2.xlsx). The match table shows no maker: names below are the matched MPN; the maker was not read except on hqonline.com (39300060, USB4105-GF-A, -060). hqonline has no listing for the searches BSZ146N10LS5, DMN61D8L, EE2-5TNUH, LMR604305, ERJPA3F20R0V, BQ7695204. No substitute is approved by this note.
+
+**The other lines (38 + U501, U303 etc.) are In Stock.** Lines over 5 days (upper figure):
+
+| Line | Now (price, lead) | Swap found | Verdict |
+|---|---|---|---|
+| J601 USB4105-GF-A | 0.998, 12-20 | same MPN written USB4105GFA: 1.010, **4-7**. HQ lists USB4105-GF-A 10456 in stock, ships 4-7, min 800 ⚠️ the MOQ is not in the calculator. USB4105-GF-A-060: 0.973, In Stock (HQ 377, ships at once) is a different variant (⚠️ shorter stakes, from memory; our stake is 0.95 mm) = design check | exact, 4-7 |
+| R1309/R1310 2M2 0805 | CRCW08052M20FKEA 0.048, 12-20 | RC0805FR-072M2L 0.0068, **In Stock** (Yageo RC, 1 %; 0805 150 V, 100 ppm per the JLCPCB listing) | swap |
+| R1311 1M8 0805 | CRCW08051M80FKEA 0.037, 7-18 | RC0805FR-071M8L 0.0067, **In Stock** | swap |
+| R1312 200k | 0.015, 4-7 | RC0805FR-07200KL 0.0046, In Stock | swap |
+| R902/R906 27k 0603 | 0.011, 4-7 | RC0603FR-0727KL 0.0027, In Stock | swap |
+| R401-405 20R | ERJ-PA3F20R0V 0.078-0.100, 7-18 | ERJPA3F20R0V (same part, no hyphen) 0.054, 4-7. CRCW060320R0FKEAHP 0.058, In Stock: rating not checked against the 0.25 W rule | exact, 4-7 |
+| R406/R407 100R | ERJ-PA3F1000V 0.078, 7-18 | ERJPA3F1000V 0.034, **In Stock** | exact |
+| R410 100R 0805 0.5 W | ERJ-P06F1000V 0.084, 7-18 | ERJP06F1000V 0.022, **In Stock** | exact |
+| R412-414 1k | ERJ-PA3F1001V 0.078, 7-18 | ERJPA3F1001V 0.029, 4-6 | exact, 4-6 |
+| R1008 15k | ERJ-3EKF1502V 0.033, 7-18 | ERJ3EKF1502V 0.0073, **In Stock** | exact |
+| C302/303 4.7u 50V X7R 1206 | C3216X7R1H475K160AE 0.918, 7-18 | CL31B475KBHNNNE 0.088, GRM31CR71H475KA12L 0.072, CC1206KKX7R9BB475 0.187, C3216X7R1H475KT000E 0.189: all **In Stock**; check DC-bias (buck input needs ≈ 3.3 uF each at 14.6 V) | swap after bias check |
+| J203/J206 | 0039300060 1.672, 7-18 | 39300060 0.800 **In Stock** (Molex, HQ 1750, ships at once) | exact |
+| J205 | 0039300040 0.695, 7-18 | 39300040 1.137, 4-6 | exact, 4-6 |
+| J202, J204/207/208 | 0039300080 0.723, 0039300020 0.398, 5-6 | 39300080 0.941, 39300020 0.583, **In Stock** | exact |
+| **K1101** EE2-5TNUH-L | 4.096, 7-18 | none. Only with a design change: TQ2SA-L2-5V / -Z 4.83 / 2.31, EE2-5TNU 6.40, all 4-7 (pinout and coil not checked) | **no** |
+| **Q801/802** BSZ146N10LS5ATMA1 | 1.625, 7-18 | none. Only with a design change: BSZ096N10LS5ATMA1 1.156, 4-7, 100 V TSDSON-8 (⚠️ FL footprint and gate charge not checked) | **no** |
+| **Q1001/1002/1101/1102** DMN61D8L-7 | 0.610, 7-18 | -13 not matched; DMN61D8LQ-7 175-186, LQ-13 7-18. Design change only: DMN61D8LVT-7 0.356, 4-7 (⚠️ dual, other package) | **no** |
+| **U301** LMR604305SBRAKRQ1 | 3.791, 7-18 | none. Design change: LMR33630ADDAR 0.593, LMR51430XDDCR 0.786, TPS62933DRLR 0.340, AP63205WU-7 0.359 In Stock (other packages) | **no** |
+| **F202** 0001.2507 | 1.188, 7-18 | none; pushed in by hand, buy at DigiKey | leave off |
+| **F201** 0001.2511 | Pending, no price or lead | none; same | leave off |
+| **3517 clips** | 0.210, 7-18 (read once; Pending without a BOM quantity match) | none (3517C not matched) | leave off or supply |
+| U401 BQ7695204PFBR | 7.141, 4-7 | BQ7695203PFBR is a different factory setting, 7-18 | 4-7 stays |
+| D301/D902, D403, Q901/902, R911 | 4-7 | D301: SMAJ15A-E3/5A 4-7, SMAJ15A-13-F In Stock is another maker (protection part: no) | 4-7 stays |
+| L301, U1201 | 4-6 | TPS259530DSGT 7-18 | 4-6 stays |
+
+**Estimate** (mine: boards 4 + slowest part line + assembly 3-5, in series; the calculator's 19-29 = 4 + 12-20 + 3-5 confirms this is how they add it. Mon-Fri, 2 Dec is day 0, 1 Jan off, no review hold):
+
+| BMS | Slowest line | Working days | Ships if ordered 2 Dec |
+|---|---|---|---|
+| As quoted | J601, R1309/1310 12-20 | 19-29 | 29 Dec to 13 Jan |
+| With the no-design-change swaps above | K1101, Q801/802, DMN61D8L, U301, clips, F202 7-18 | **14-27** | **22 Dec to 11 Jan** |
+| Same, with those lines left off and hand-fitted, or supplied by us (their freight and receiving time not counted) | U401 and others 4-7 | **11-16** | **17 to 24 Dec** |
+
+Add 2-4 business days for the courier (JLCPCB's DHL figure; NextPCB's not read): the third row arrives 21 to 31 Dec. F201 has no lead and is left out of every row. The page says orders "under 5% customer-supplied parts" keep the promo (how 5% is counted is not stated; 14 parts of 173 + clips is about 8% by count).
+
+**LED:** F1 0680H5000-05 7-18 (1.000, no exact swap: 0680H5000-01 unmatched); J1: 39300040 **4-6** (1.137) instead of 7-18; pixel 4-7. With F1 still in: 4 + 7-18 + 3-5 = 14-27 (22 Dec to 11 Jan). With F1 hand-fitted or supplied and J1 as 39300040: 4 + 4-7 + 3-5 = **11-16 (17 to 24 Dec)**.
+
+Not verified: that rewritten MPNs match on the real order (they may be re-checked by hand at review), stock counts, and NextPCB shipping. The BOM upload tool refused ~/vm-outbox (session file access); the same file from the repo was accepted.
