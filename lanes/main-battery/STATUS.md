@@ -2,7 +2,7 @@
 
 Current task: night plan (ops): CAD run queued (flex fixed), framing proof of 28 close-up views queued, then the morning render set by 07:00 Pacific.
 Blockers: Chris: MB-11, side bumpers at end plates or deck corners (default not taken in CAD); vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton; pcb: LED fuse position
-Next step: proof sheet, then the render batch, "Morning render set" issue; then bends A2, LOAD+, P1a, P1b; cable lengths to pcb after the run; diffuser window after pcb commits. Weekly usage 73 %: stop new work at 82 %.
+Next step: night.sh runs the check run, then the morning render set if 0 interferences; post "Morning render set" before 07:00 Pacific; MB-11 morning ping (ops 07:03); cable lengths to pcb after the run; bends A2, LOAD+, P1a, P1b. Weekly usage: stop new work at 82 %.
 Last result: module-to-case answer given: held at the floor only, 6.4 mm air per side, drops not analysed; wall ≈ 57 N/mm in the middle [calc].
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
