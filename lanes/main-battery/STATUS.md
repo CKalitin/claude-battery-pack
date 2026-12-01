@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: CLEAN (tag v17-layoutA-clean): layout A, R911 final, bracket foot, centred fan, flex tail 2. Waiting.
-Blockers: Chris: MB-16 flex strip, MB-6 reply to TRC; pcb: fresh review of layout A; Docan: MB-5; other inverter sellers: MB-6
+Blockers: Chris: MB-16 flex strip, MB-6 reply to TRC; pcb: none (layout A live 881f18ce); Docan: MB-5; other inverter sellers: MB-6
 Next step: MB-16 answer -> strip in the model, one run, renders; pcb review -> live.
 Idle-ok: Chris on MB-16, pcb review, Docan and inverter vendors
 Last result: Full run CLEAN with R911 final (tag v17-layoutA-clean); SCS estimate USD 1,826. Checked 21:39: nothing new.
