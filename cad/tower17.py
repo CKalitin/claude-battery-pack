@@ -955,8 +955,8 @@ def relay():
 # Molex Mini-Fit Jr 5569 right-angle headers (tin), courtyards from pcb's placement (spec/requests/pcb-bms-minifit.md, 2026-11-29)
 # J6 is a 2x3 (0039300060) so the relay harness can't mate with J3 or J5 (keying, pcb 2026-11-29)
 BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), depth); agreed with pcb 2026-11-30 (rev B in progress)
-    "j2": ("-y", (-85.1, -66.0), 22.34), "j5": ("-y", (12.66, 23.34), 22.34), "j4": ("-y", (84.25, 90.75), 22.34),
-    "j3": ("-y", (92.9, 107.8), 22.34), "j6": ("+y", (-70.45, -55.55), 22.34), "j7": ("+y", (-48.25, -41.75), 22.34),
+    "j2": ("-y", (-85.1, -66.0), 22.34), "j5": ("-y", (97.6, 108.3), 22.34), "j4": ("-y", (14.8, 21.3), 22.34),
+    "j3": ("-y", (82.5, 97.4), 22.34), "j6": ("+y", (-70.45, -55.55), 22.34), "j7": ("+y", (-48.25, -41.75), 22.34),
     "j8": ("-x", (4.25, 10.75), 22.34),
 }
 MF_H = 13.8                                                      # mated height above the board (Molex 55690002-SD)
@@ -994,7 +994,7 @@ def bms():
         p[f"bms_hdr_{n}"] = jgeom(n)[0]
     p["bms_hdr_j1"] = box(x0, -97.0, 18.4, 30.6, Z_BMST, Z_BMST + 2.0)     # Hirose FH12-12S-0.5SH(55)
     p["bms_usbc"] = box(-0.4, 10.4, 36.0, 45.0, Z_BMST, Z_BMST + 3.3)     # GCT USB4105-GF-A (J601, bench only)
-    p["bms_ac05"] = box(58.4, 83.6, -16.3, -7.3, Z_BMST, Z_BMST + 8.0)   # R911 AC05 precharge resistor (body envelope ⚠️)
+    p["bms_ac05"] = box(56.2, 81.4, -16.3, -7.3, Z_BMST, Z_BMST + 8.0)   # R911 AC05 precharge resistor (body envelope ⚠️)
     p["bms_k1101"] = box(-49.4, -40.6, 4.2, 19.8, Z_BMST, Z_BMST + 10.0)    # KEMET EE2 latching relay (charger relay coil drive)
     p["bms_esp32"] = box(2.5, 22.5, 7.2, 27.4, Z_BMST, Z_BMST + 3.2)      # ESP32-S3-WROOM-1U, antenna end +x
     for n, yf in (("201", 17.5), ("202", 29.0)):                                    # 5 A B+ / 2 A LOAD+: Schurter SPT 5x20 in Keystone 3517 clips (pcb 2026-12-01)

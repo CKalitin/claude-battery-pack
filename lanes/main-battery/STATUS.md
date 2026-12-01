@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: Waiting for the connector order (PCB-15, Chris) and pcb placement; CAD is the clean v17-fan80-centred-clean state.
-Blockers: Chris: PCB-15 connector order; pcb: placement and flex review; Docan: MB-5; inverter vendors: MB-6
-Next step: After PCB-15: put the order in the CAD (push GND off the 2151_1 prism), full run; then order lengths, deck-2 FE, SCS quotes (after Wed 10:00).
-Last result: MB-6: MEAN WELL USA replied (no stock answer); listings WI Automation USD 136.66, TRC 134.71 unconfirmed. Option A routed in a copy (LED 103, B+ 112).
+Current task: Full check of connector layout A (Chris, PCB-15 "Decision: A"), started 19:55 UTC.
+Blockers: pcb: placement and flex review (waits for my clean run); Docan: MB-5; inverter vendors: MB-6
+Next step: Read the verdict; if CLEAN lock layout A in spec/interface.md and tell pcb; then order lengths in docs/harnesses.md.
+Last result: Layout A routed in a copy: LED 103, B+ 113, GND 284 clear of the inverter fuse (router keep-out added), coil 221; 8 of 23 leads < 3 x OD.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
