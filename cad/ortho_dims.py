@@ -12,7 +12,7 @@ def run(name, scale, fx, fz, a0, a1, b0, b1, la, lb, flipx=False):
     def line(p, q, txt, off, vert):
         d.line([p, q], fill="#ffd24a", width=3)
         for (x, y) in (p, q): d.line([(x - 8, y) if vert else (x, y - 8), (x + 8, y) if vert else (x, y + 8)], fill="#ffd24a", width=3)
-        m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); d.text((m[0] + (12 if vert else -40), m[1] + (-12 if vert else off)), txt, fill="#ffd24a", font=F(30))
+        m = ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); d.text((m[0] + (12 if vert else -60), m[1] + (-12 if vert else (off if p[1] > 60 else 6))), txt, fill="#ffd24a", font=F(30))
     xs = sorted((U(a0), U(a1))); y = V(b1) - 45; line((xs[0], y), (xs[1], y), f"{la} mm", -42, False)
     x = xs[1] + 45; line((x, V(b1)), (x, V(b0)), f"{lb} mm", 0, True)
     im.save(os.path.join(D, f"v17c_{name}_dim.png")); print(name, W, H, round(k, 3))

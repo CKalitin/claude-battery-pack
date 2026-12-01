@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: morning renders going (35 of 42 at 11:39 UTC).
+Current task: morning render set posted (MB-12, 47 images, 12:13 UTC).
 Blockers: Chris: MB-5, order the Docan cells (studs look too tall, ask again first?); MB-11, coat the tray and rails?; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
-Next step: post "Morning render set" (review) before 07:00 Pacific, incl. pcb board renders and dimensions; MB-11 answer; bends A2, LOAD+, P1a, P1b; weekly usage: stop at 82 %.
-Last result: FULL RUN PASSES (08:38 UTC): 0 interferences, + to − 10.9, chassis 7.3, mains 6.3, assembly clear; SCS about 1,840 by the model (chg_bracket not quoted); 10 of 23 leads under the bend rule.
+Next step: bends A2, LOAD+, P1a, P1b (next CAD batch); MB-5 and MB-11 answers; stud height changes deck 1 (about +5 mm); vendor replies. Weekly usage: stop at 82 %.
+Last result: full run passes (08:38 UTC); 42 renders done; MB-12 in review.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
