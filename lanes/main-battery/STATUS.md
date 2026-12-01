@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: pass 10 fixes: flex outline + R 7, B+ tied to a post and off the coax; CAD run queued behind the render.
-Blockers: vendors: Docan (MB-5), TRC / MEAN WELL USA (MB-6), PCBWay review of the BMS files, OptiFuse, Eaton; pcb: flex stiffener thickness
+Blockers: vendors: Docan (MB-5), a confirmed NTS-400P-112 (MB-6: TRC, MEAN WELL USA), PCBWay review of the BMS files, OptiFuse, Eaton; pcb: flex stiffener thickness
 Next step: read the CAD run, post to MB-7; renders to MB-1; A2, LOAD+, P1a/P1b bends (pass 10 section 4).
 Last result: pass 10: 1 blocker (harness doc, fixed), 7 majors; doc fixes committed; CAD before it: 0 interferences.
 
