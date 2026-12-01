@@ -1,10 +1,9 @@
 # main-battery status
 
-Current task: MB-15 fan centred on the back plate (y 0) in CAD, unchecked; waiting on pcb for the flex redraw; only live requests until Wed 10:00 (ops).
-Blockers: pcb: flex redraw (MB-15), BMS placement (MB-14); Docan: MB-5; inverter vendors: MB-6
-Next step: read the verdict of the centred-fan run (no LED holes, corrected flex); post MB-15 with render; then deck-2 FE and SCS quote for floor and bracket (after Wed 10:00).
-Idle-ok: waiting on pcb, Docan and vendors; ops limits work to live requests until Wed 2 Dec 10:00
-Last result: D54 logged; fan candidate SameSky CFM-8015CF-130-301 (12 V, 0.26 A, under CN100's 0.4 A; no PWM or tach).
+Current task: Full check of the LED/coil/power connector order (PCB-15), started about 18:55 UTC.
+Blockers: pcb: BMS placement in the locked order (MB-14, PCB-15), flex review; Docan: MB-5; inverter vendors: MB-6
+Next step: Read that verdict, tell pcb; then harness order lengths in docs/harnesses.md (B+ 156, LED, GND), deck-2 FE and SCS quotes after Wed 10:00.
+Last result: CLEAN centred fan + +y flex + no LED holes (tag v17-fan80-centred-clean), SCS estimate USD 1,965; connector order routed in a copy: LED 103 mm, B+ 122.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
