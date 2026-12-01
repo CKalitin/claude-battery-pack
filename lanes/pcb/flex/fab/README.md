@@ -9,3 +9,5 @@ Flex fab package (2026-12-01, flex.kicad_pcb md5 in lanes/pcb/STATUS.md). 2 laye
 - Nothing is ordered without Chris's OK. The neck width 0.08...0.12 mm is wider than the time target allows (≤ 0.108 mm for 100 ms at 3.3 V).
 
 **NextPCB, tail 2 flex, 5 bare (2026-12-01, cart P-E115379ASA5, not ordered):** 207.71, DHL estimate 25.45, 7-day build (233.16 is a sum, not shown). Read back: 454.5 x 110.6 (they parse 110.6), yellow coverlay both sides, black print (no orange option), RA, 1 oz, ENIG 1 u", FR4 and PI stiffeners 0.2 each "Required (auto-confirms after 7 days)", E-test. ⚠️ Whether PI 0.2 gives the 0.30 tip is only asked in the note, not confirmed. Old flex P-E115379ASA3 (165.29) stays: do not order.
+
+NextPCB mail 2026-12-01 22:01 UTC: "verified your files" for P-E115379ASA5; it does not mention the 0.30 mm tip, the PI thickness or the 0.08...0.12 mm necks, so those stay unconfirmed. Not paid.
