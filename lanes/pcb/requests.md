@@ -56,6 +56,7 @@
 | 52 | "We're doing 5 bare flex with these costs obv" | typed by Chris on issue PCB-7, 2026-12-01 | flex is 5 bare in the plan and the email | pcb | done |
 | 53 | "Your 2 assembled costs don't seem to be much lower than 5?" | typed by Chris on issue PCB-7, 2026-12-01 | why, with the split | pcb | answered; BMS for 2 pending |
 | 54 | "IF it's <$50 to get 5 assembled, then get 5. / Lets propose all 3 PCBs to both manufacturers, say I want one round for each. Then ask which they'll sponsor. / For Liam we need to be slightly careful since we turned him down earlier. / For NextPCB, only whichever they'll do on time. / Show me drafts before sending" | typed by Chris on issue PCB-7, 2026-12-01 | both drafts in the PCB-7 card; sent only after he taps; replies brought to him; under-$50 rule applied per board | pcb | drafts shown; LED stays at 2; BMS pending |
+| 55 | "Not \"which of these would pcbway sponsor\" that makes them want to downselect. Refine wording. / Lets try to get 5 assembled of all, disregard that rule. / Also, do we need to get back to him about wire harnesses?" | typed by Chris on issue PCB-7, 2026-12-01 | drafts reworded, 5 assembled BMS and LED, flex 5 bare; harness state answered, drawings checked with main-battery | pcb | redrafted; awaiting his tap |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
