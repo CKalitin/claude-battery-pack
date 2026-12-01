@@ -31,7 +31,7 @@ Paper only: the neck cleared its 100 ms target by 3 ms (T4-T5, 97 ms) with no he
 - **J201 FH12**: wants 0.30 ± 0.05 mm, gold plated ✓. Tin FFCs (98266, 15166, 15266) are out: gold contacts, tin cable. 0.27 mm is cable thickness; the tip with backer ⚠️ read the 15020 drawing.
 
 ## Fault check (hot fuse resistance, FFC 0.2 m, contacts 4 × 50 mΩ, board 0.25-0.5 Ω ⚠️ assumed)
-One-cell short at J201: 1.2 A at 3.2 V (2.4×), 1.0 A at 2.5 V (2.0×): inside the < 5 s guarantee, and a depleted cell is right at its edge. Below 2 × the sheet promises only > 1 h at 1.25 ×, so **a short on a cell under about 2.5 V may never open (≤ 1 A)**. FFC at 1.0 A heats about 9 K/s with no heat loss, so ≤ 45 K in 5 s. Short just after the fuse: 11 A across all four groups, 2.8 A across one, both under 50 A.
+One-cell short at J201: 1.17-1.29 A at 3.2 V (2.3-2.6×), inside the < 5 s guarantee; 0.92-1.01 A at 2.5 V (1.8-2.0×), not guaranteed. Below 2 × the sheet promises only > 1 h at 1.25 ×, so **a short on a cell under about 2.5-2.7 V may never open (≤ 1 A)**. FFC at 1.0 A heats about 9 K/s with no heat loss, so ≤ 45 K in 5 s. Short just after the fuse: 11 A across all four groups, 2.8 A across one, both under 50 A.
 
 ## Open
 Movement after the screws are tight, and envelope (asked main-battery); S-loop tabs in FR4 (stress at that movement); FFC route, contact side (A or D), tip drawing; blown-fuse detection by firmware; interlock effect none expected (BMS unchanged) but not reviewed. The flex folder stays as the record; do not order it or its coupon.
