@@ -13,6 +13,6 @@ Use a bench supply, not the pack: 5.0 V, current limit as stated. `hw/led_map.cs
 | 7 | 37 % white (10 W cap) for 10 min, fan on | supply ≈ 2.0 A; hottest LED < 80 °C limit; 5 V droop between J1 and the far corner < 0.25 V |
 | 8 | Scope DIN of pixel 1 with the 196 mm cable and 100 + 820 Ω | edges < 100 ns, low ≤ 0.3 VDD, high ≥ 0.7 VDD |
 | 9 | With the real BMS: LED_EN on, data within 10 ms, then off | eFuse does not trip at switch-on |
-| 10 | **IMD check, LED GND to chassis.** Bench supply at 14.6 V as the pack (current-limited), chassis and board as in the pack, IMD running (`/…` see BMS bringup). Inject a known resistor LED GND to chassis (steps: 100 kΩ, 10 kΩ, 1 kΩ, 100 Ω, then a short) and record the threshold and latch time | alarm latches; the threshold matches the IMD calculation ⚠️ (not derived here) |
+| 10 | **IMD check, LED GND to chassis.** Bench supply at 14.6 V as the pack (current-limited), chassis and board as in the pack, IMD running. Inject a known resistor LED GND to chassis (steps: 100 kΩ, 10 kΩ, 1 kΩ, 100 Ω, then a short) and record the threshold and latch time | alarm latches; the threshold matches the IMD calculation ⚠️ (not derived here) |
 | 11 | **IMD check, B+ to chassis.** Same, B+ to chassis through the same resistors, LED GND to chassis still connected at 1 kΩ | alarm latches before the second fault closes; contactor opens |
 | 12 | Cross-mating: LED cable 2×2 plug offered to J203, J206 (2×3) and J204, J207, J208 (2×1), **unpowered** | none seats: if one does, stop and report |
