@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: re-upload and re-quote LED, BMS, flex (no order)
+Current task: helper re-uploading LED, BMS rev C, flex for quotes, cart only (PCB-7)
 Blockers: Liam and Zep: replies
 Next step: PCBWay and NextPCB uploads; post prices in PCB-7
 
