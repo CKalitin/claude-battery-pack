@@ -262,3 +262,12 @@ So the strip is **≥ 59 mm**, which leaves **≤ 96 mm of width for the convert
 - ⚠️ Inside width: pack copper on the strip at y −77 needs 7 mm to the wall (inside ≥ 168) or rails moved 5 mm inboard.
 - ✓ GV14 and NTS connector positions (§4b). ⚠️ SB175 busbar-contact depth; NPB-360 C14 exact position.
 - After the pick: `tower17.py` + bay module, interference/clearance/assembly checks, fast renders, BOM and SCS total.
+
+## 12. Charger mounting (D51, 2026-12-01)
+- **Requirement:** hold a 1.3 kg purchased charger on deck 1, through its own holes, inside the ±79 footprint; purchased parts are never modified.
+- **Trap:** the model screwed into the charger's base. NPB-360-SPEC 2026-07-06 p.6 shows **no base holes**: 4 × M3 (L 5) in the two long sides at x 44.65 and 151.05 from the TB end, with optional brackets PGG2MHS012D (4 pcs) that stick out of the 96 mm width. The hole pattern had been flagged unread since 2026-11-27. Rule: no purchased part goes into a checked run with an unread hole pattern; a clean interference check does not see a hole that doesn't exist.
+- **Candidates:** MEAN WELL brackets both sides (✗ +y foot leaves the ±79 footprint); nylon strap round the deck (✗ bulges 1.5 mm past the edge, no x location); brackets folded under the case (✗ raises it 1.6 mm into the 2.5 mm under deck 2 with 2.0 mm screw heads); VHB tape (✗ heat, no service); **two L brackets on the −y side only + two silicone bumpers under deck 2 (✓ chosen, modelled)**.
+- **Chosen:** 2 × 5052 .063 L (foot 16, leg 19.5, one bend), M3 × 5 into the charger side (max 5 mm deep; thread 3.4 mm), M3 × 8 up through deck 1 with a nyloc, 2 × 2.5 mm bumpers on the charger's +y top. Same part count as before (4 screws), 2 parts more.
+- **Load check [calc, rough]:** at 10 g up, 6 N·m on two brackets is above a 1.5 mm 5052 foot's yield (≈ 400 MPa bending), so the bumpers carry the uplift; not FE'd ⚠️.
+- **Open:** side-hole height 13.5 mm is scaled from MEAN WELL's photo ⚠️ (drawing gives none); SCS bracket not quoted; bumpers not chosen; charger case thread L 5 is MEAN WELL's "4*M3 L=5".
+

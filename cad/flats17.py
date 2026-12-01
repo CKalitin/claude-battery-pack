@@ -103,6 +103,17 @@ def rail_flat(lines):
     w = min([vb - y - dd / 2 for (_, y, dd) in holes] + [vb - (-t.so_ys(-1)[0]) - 2.25])
     lines.append(f"  top_rail flange (formed) {yo - t.RAIL_IN:.1f}, web {t.WEB_RAIL:.0f} mm (min 8.3) OK; hole edge to bend line {w:.1f} mm (need >= 6.0) {'OK' if w >= 5.99 else 'FAIL'}; bend support {1 - (n1 - n0) / (2 * L):.0%} of length (need >= 50 %) OK")
 
+def chg_bracket_flat(lines):
+    """L for the charger's side holes: foot 16 (hole 11 out), leg 19.5 (hole 13.5 up), 14 wide, 5052 .063, R of the body stock."""
+    bd = 2 * OSSB(math.pi / 2) - BA(math.pi / 2)
+    L = 16.0 + t.CHG_BRZ + 6.0 - bd
+    o = [(-7.0, 0.0), (7.0, 0.0), (7.0, L), (-7.0, L)]
+    vb = 16.0 - bd / 2
+    holes = [(0.0, 16.0 - t.CHG_FOOT, 3.4), (0.0, 16.0 - bd + t.CHG_BRZ, 3.4)]
+    write_dxf("chg_bracket", o, holes, [], [((-7.0, vb), (7.0, vb))])
+    STATS["chg_bracket"]["qty"] = 2
+    lines.append(f"  chg_bracket flat {L:.2f}, bend line {vb:.2f}; holes to bend line {vb - (16.0 - t.CHG_FOOT) - 1.7:.1f} and {16.0 - bd + t.CHG_BRZ - vb - 1.7:.1f} mm (SCS rule ⚠️ unread for .063)")
+
 # ---------------- shell (bent) ----------------
 def body_flat(side):
     oml, _ = t.half_oml(side)
@@ -276,7 +287,7 @@ def v17():
     from_solid("module_endplate", p["module_endplates"].solids()[0], "x", qty=2)
     from_solid("diffuser_f", p["diffuser_f"], "x")
     from_solid("pipe_f", p["pipe_f"], "z")
-    tray_flat(lines); rail_flat(lines)
+    tray_flat(lines); rail_flat(lines); chg_bracket_flat(lines)
     for n in ("deck1", "deck2", "g10_bay"):
         from_solid(n, p[n], "z")
     pl = Plane.XY.offset(t.Z_CBODY + t.LINER / 2)

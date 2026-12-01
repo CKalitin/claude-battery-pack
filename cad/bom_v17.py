@@ -65,6 +65,7 @@ PARTS = [
     ("plate_rear", "plate_rear (6061 .125, full grid)", 1, "plate_rear", 238.95, "live SCS guest quote 2026-11-30, no DFM warning; 4 M3 taps and powder coat not added"),
     ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 54.83, "live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings"),
     ("cell_tray", "cell_tray (5052 .090, 2 bends, deburred; replaces G10 floor + frame)", 1, "body_half_A", 65.06, "live SCS guest quote 2026-11-30 (matte black powder coat would be $98.35)"),
+    ("chg_bracket", "chg_bracket (5052 .063, 1 bend) for the charger side holes", 2, "body_half_A", 8.00, "⚠️ guess, not quoted"),
     ("top_rail", "top_rail (5052 .090, 1 bend, 2 M4 taps)", 2, "body_half_A", 33.26, "live SCS guest quote 2026-11-30, qty-1 price; taps not added"),
     ("deck1", "deck1 (G10 .125)", 1, "tray1", 146.70, "live SCS guest quote 2026-11-30, in stock, no DFM warning"),
     ("deck2", "deck2 (G10 .125)", 1, "tray2", 108.41, "live SCS guest quote 2026-11-30 (tie hole moved 6 mm after)"),

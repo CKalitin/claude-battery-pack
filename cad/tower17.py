@@ -778,7 +778,10 @@ NEG_CUT = (-148.1, -114.0, -73.0, -47.0)                         # deck-1 passag
 POS_CUT = (102.5, 135.0, -14.0, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
 CHG_X0, CHG_X1 = -126.0, -126.0 + CHG[0]
 CHG_Y0, CHG_Y1 = FY - CHG[1], FY
-CHG_SCREW_XY = [(x, y) for x in (CHG_X0 + 15.0, CHG_X1 - 15.0) for y in (CHG_Y0 + 8.0, CHG_Y1 - 8.0)]   # ⚠️ NPB-360 hole pattern unread
+CHG_BRX = (CHG_X0 + 44.65, CHG_X0 + 44.65 + 106.4)                  # NPB-360-SPEC 2026-07-06 p.6: 4 x M3 (L 5) in the SIDES only, none in the base; from the TB end
+CHG_BRZ = 13.5                                                     # side-hole height above the base ⚠️ scaled from MEAN WELL's photo
+CHG_FOOT = 11.0                                                    # foot screw, out from the charger's -y side
+CHG_SCREW_XY = [(x, CHG_Y0 - CHG_FOOT) for x in CHG_BRX]             # M3 up through deck 1 and the bracket foot, nyloc on top
 INV_X0, INV_X1 = -86.0, 100.0
 INV_Y0, INV_Y1 = FY - INV[1], FY
 INV_YC = (INV_Y0 + INV_Y1) / 2
@@ -847,9 +850,22 @@ def charger():
     b = box(CHG_X0, CHG_X1, CHG_Y0, CHG_Y1, Z_D1, Z_D1 + CHG[2])
     b -= box(CHG_X0 - 1, CHG_X0 + 4, 6.0, 50.0, Z_D1 + 8, Z_D1 + 30)       # DC terminal block recess (rear) ⚠️ position
     b -= box(CHG_X1 - 4, CHG_X1 + 1, 36.0, 64.0, Z_D1 + 12, Z_D1 + 36)     # C14 inlet recess (front, +y half) ⚠️ position
-    for (x, y) in CHG_SCREW_XY:
-        b -= cyl_z(x, y, Z_D1 - 1, Z_D1 + 5.0, 1.3)
+    for x in CHG_BRX:
+        b -= cyl_y(x, CHG_Y0 - 1, CHG_Y0 + 5.0, Z_D1 + CHG_BRZ, 1.5)
     return b
+
+def chg_brackets():
+    """2 x L, 5052 .063, on the charger's two -y side holes (the +y side sits at the footprint edge: no foot there)."""
+    out = []
+    for x in CHG_BRX:
+        b = box(x - 7, x + 7, CHG_Y0 - 1.6, CHG_Y0, Z_D1, Z_D1 + CHG_BRZ + 6.0) + box(x - 7, x + 7, CHG_Y0 - 16.0, CHG_Y0, Z_D1, Z_D1 + 1.6)
+        b -= cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, Z_D1 + CHG_BRZ, 1.7) + cyl_z(x, CHG_Y0 - CHG_FOOT, Z_D1 - 1, Z_D1 + 3, 1.7)
+        out.append(b)
+    return Compound(out)
+
+def chg_pads():
+    """2 silicone bumpers on the charger's +y top, lightly pressed by deck 2 (modelled 0.2 short of it)."""
+    return Compound([cyl_z(x, CHG_Y1 - 8.0, Z_D1 + CHG[2], Z_DECK2 - 0.2, 4.0) for x in CHG_BRX])
 
 CHG_VPOS = (CHG_X0 + 2.0, 38.0, 240.0)                           # V+ / V- screw terminals ⚠️ positions unread
 CHG_VNEG = (CHG_X0 + 2.0, 18.0, 240.0)
@@ -859,7 +875,9 @@ def charger_tb():
             "term_chg_c14": box(CHG_X1 - 4.0, CHG_X1 - 2.0, 37.0, 63.0, 235.0, 255.0)}
 
 def charger_screws():
-    return Compound([cyl_z(x, y, Z_DECK1 - 2.0, Z_DECK1, 2.8) + cyl_z(x, y, Z_DECK1, Z_D1 + 4.0, 1.3) for (x, y) in CHG_SCREW_XY])
+    foot = [cyl_z(x, y, Z_DECK1 - 2.0, Z_DECK1, 2.8) + cyl_z(x, y, Z_DECK1, Z_D1 + 5.6, 1.45) + (cyl_z(x, y, Z_D1 + 1.6, Z_D1 + 5.6, 3.1) - cyl_z(x, y, Z_D1 + 1, Z_D1 + 6, 1.45)) for (x, y) in CHG_SCREW_XY]
+    side = [cyl_y(x, CHG_Y0 - 3.6, CHG_Y0 - 1.6, Z_D1 + CHG_BRZ, 2.8) + cyl_y(x, CHG_Y0 - 1.6, CHG_Y0 + 3.0, Z_D1 + CHG_BRZ, 1.45) for x in CHG_BRX]
+    return Compound(foot + side)
 
 def inverter():
     b = box(INV_X0, INV_X1, INV_Y0, INV_Y1, Z_D2, Z_INVT)
@@ -1023,7 +1041,7 @@ def build(harness=True):
     p["screws_deck1"] = deck1_screws()
     p["charger_npb360"] = charger()
     p.update(charger_tb())
-    p["screws_chg"] = charger_screws()
+    p["screws_chg"] = charger_screws(); p["chg_brackets"] = chg_brackets(); p["chg_pads"] = chg_pads()
     p.update(relay())
     p["posts_d2"] = d2_posts()
     p["screws_d2_bot"] = d2_screws_bottom()
