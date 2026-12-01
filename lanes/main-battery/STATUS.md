@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: none running; main model CLEAN (run_summary.py, 13:05 UTC).
+Current task: bend batch (P1a, P1b, P3, LED) running alone through heavy-run; P2 and P4 stay listed (2.3 and 2.4 x OD).
 Blockers: Chris: MB-5, order the Docan cells (studs look too tall, ask again first?); MB-11, coat the tray and rails?; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
 Next step: h5 copy: move the rear wall-tab row (rods clash when the rear floats 2.8 mm); P1a, P1b, P3 bends; MB-5 / MB-11 answers; vendor replies. Weekly usage: stop at 82 %.
 Last result: MAIN: full run CLEAN (0 interferences, + to - 10.9, webs, assembly; 8 of 23 leads under the bend rule). H5 copy (415.5 mm, 20 mm standoffs): 0 interferences, assembly PASS, 1 FAIL (rear rods vs wall tabs at 2.8 mm float).
