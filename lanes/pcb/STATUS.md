@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: BMS layout A (PCB-15, router queued), LED no-hole independent review running, renders (PCB-16)
-Blockers: main-battery: full check of layout A; Liam and Zep replies
+Current task: BMS layout A on a copy: routed, 0 electrical errors; finishing checks (PCB-15)
+Blockers: Liam and Zep replies
 Next step: router result for layout A; then widths, gates, review, live
 
-Last result: layout A placed on a copy, 0 DRC errors (PCB-15); LED no-hole live
+Last result: layout A clean in main-battery full run and locked; LED renders posted (PCB-16)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
