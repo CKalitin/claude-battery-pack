@@ -3,7 +3,7 @@
 Current task: iteration 5 on pass 7: LED board 3 mm forward (rods touched it), feet, G10 hole, assembly directions; full run queued.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: after the renders finish, fresh mechanics reviewer (pass 7: flex, deck-2 module, tie + holder, looks); then re-run with the diffuser fix; LOAD+ holder, lid leads, A2.
-Last result: review pass 7: 1 blocker (rod ends on the LED board, 0.000 mm), 6 majors; my LED clearance check could not fail, rewritten with real distances.
+Last result: pass-7 fixes run: rods–LED 3.00 mm PASS, clearance PASS; panel-screw heads hit the front plate (gap 0.8 → 2.0 mm), hole-table rows added; re-running.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.

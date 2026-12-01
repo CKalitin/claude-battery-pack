@@ -8,13 +8,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); DXF = os.path.join(HERE, ".."
 CLEAR = {"M3": (3.2, 3.4), "M4": (4.3, 4.5), "M5": (5.3, 5.5), "M6": (6.4, 6.6), "M8": (8.4, 9.0), "M10": (10.5, 11.0)}
 TAP = {"M3": (2.5, 2.5), "M4": (3.3, 3.3)}
 OTHER = {  # dia range: (part, why)
-    "vent": (4.8, 4.8), "fan grid": (6.1, 6.1), "tie": (3.2, 3.2), "air": (6.0, 6.0), "pole contact cap": (18.6, 18.6), "clinch nut M3 (PEM .125 hole ⚠️)": (4.22, 4.28), "lid button (part not picked ⚠️)": (19.4, 19.4),
+    "vent": (4.8, 4.8), "edge vent": (5.0, 5.0), "SB175 knurl clearance": (10.5, 10.5), "fan grid": (6.1, 6.1), "tie": (3.2, 3.2), "air": (6.0, 6.0), "pole contact cap": (18.6, 18.6), "clinch nut M3 (PEM .125 hole ⚠️)": (4.22, 4.28), "lid button (part not picked ⚠️)": (19.4, 19.4),
     }
 PARTS = {
     "bus_A": ["M6", "tap M3"], "bus_B": ["M6", "tap M3"], "bus_C": ["M6", "tap M3"], "bus_mod_in": ["M8", "M6"], "bus_mod_neg": ["M8"], "bus_mod_pos": ["M8", "M10"],
-    "bus_pack_neg": ["M8", "M6", "tap M3"], "bus_pack_pos": ["M10", "M6", "tap M3"], "strap_main": ["M8", "M6"], "g10_bay": ["M4", "M8", "hex pockets are polygons"],
+    "bus_pack_neg": ["M8", "M6", "tap M3"], "bus_pack_pos": ["M10", "M6", "tap M3"], "strap_main": ["M8", "M6"], "g10_bay": ["M4", "M8", "SB175 knurl clearance", "hex pockets are polygons"],
     "deck1": ["M4", "M3"], "deck2": ["M4", "M3", "tie"], "plate_front": ["M4", "vent"], "plate_rear": ["M4", "vent", "fan grid", "tap M3"], "module_endplate": ["M6", "tap M3"],
-    "cell_tray": ["M4"], "top_rail": ["M4", "tap M4"], "diffuser_f": ["M3", "air"], "lid": ["M3", "clinch nut M3", "lid button"], "body_half_A": ["tap M4", "M4"], "body_half_B": ["tap M4", "M4"], "mylar_cap": ["pole"]}
+    "cell_tray": ["M4"], "top_rail": ["M4", "tap M4"], "diffuser_f": ["M3", "air", "edge vent"], "lid": ["M3", "clinch nut M3", "lid button"], "body_half_A": ["tap M4", "M4"], "body_half_B": ["tap M4", "M4"], "mylar_cap": ["pole"]}
 def rng(tag):
     if tag.startswith("tap "): return [TAP[tag[4:]]]
     if tag in CLEAR: return [CLEAR[tag]]
