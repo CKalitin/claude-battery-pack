@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: BMS on-board fuses done on the board (md5 9894ab56); waiting for main-battery's interlock reviewer; re-quote as a new item meanwhile
-Blockers: main-battery: fresh interlock verdict on 9894ab56 (board frozen until then)
-Next step: apply the reviewer's findings (AC_SENSE to DDSG 0.30 mm first), then upload as a new PCBWay item
+Current task: request 17 (Chris: no flex PCB, derisk): fused rigid tap board + catalog FFC vs fuses on the BMS; BMS 9894ab56 also in interlock review
+Blockers: main-battery: tap movement and FFC envelope; main-battery: interlock verdict on 9894ab56
+Next step: lay out the tap board once geometry arrives; read the 15020 tip drawing
 
-Last result: F201/F202 on board, DRC 0/0/0, netdiff = fuses and J203 only, BOM and fab files regenerated
+Last result: lanes/pcb/taps/design.md: rigid tap board + Vishay 0.5 A chip fuses + Molex gold FFC proposed, both sheets read
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
@@ -19,4 +19,3 @@ Last result: F201/F202 on board, DRC 0/0/0, netdiff = fuses and J203 only, BOM a
   - BMS fab PCBWay, or possibly NextPCB;
   - HVC rev 1.0 is the schematic style reference.
 
-Idle-ok: board frozen for main-battery's interlock reviewer; re-upload held at its request, until the verdict

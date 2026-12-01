@@ -18,6 +18,7 @@
 | 14 | "Apply this logic to the BMS board as well where applicable, wrt islands" | typed to pcb, 2026-12-01 | empty pockets filled with grounded copper where a via fits, checks pass, fab files regenerated | pcb | done on the board; **PCBWay/NextPCB re-upload pending, before any order** |
 | 15 | "What is the coupon?" | typed to pcb, 2026-12-01 | answered | pcb | done |
 | 16 | "I don't want anything on the wire, can we integrate into PCB? PCBs are easier to make than wire harnesses" | **relayed by main-battery**, 2026-12-01 | B+ 5 A and LOAD+ 2 A fuses on the BMS at J203, gates pass, netlist diff shows only this, fresh interlock review, new BOM and quote | pcb + main-battery | started |
+| 17 | "If fuse necks and the bending aren't established, I want to derisk instead of ordering a flex PCB. Integrate fuses onto BMS board or another solution." | typed to pcb, 2026-12-01 | no custom flex and no fusible neck in the design; every tap fused by a rated catalog fuse whose sheet covers the fault; every bend within a maker's published limit; checked by main-battery in CAD | pcb + main-battery | started; flex and coupon order dropped |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
