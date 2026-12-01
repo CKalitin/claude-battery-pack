@@ -252,6 +252,37 @@ def move(off):
     for n, o in OBJ.items():
         k = max((p for p in off if n.startswith(p)), key=len, default=None)
         o.delta_location = Vector(off[k]) * S if k else Vector((0, 0, 0))
+LIDOFF = ("lid", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn")
+SHELL_ = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "pem_", "feet", "screws_pe", "pe_", "screws_imd", "imd_", "diffuser", "pipe", "panel_", "screws_panel")
+# name: (keep, hide, focal, view direction, distance, lens, floor z, aspect, exposure)
+CLOSE = {
+    "bms": (None, LIDOFF + SHELL_ + ("side_pads",), (0, 15, 322), (0.35, -0.75, 1.0), 620, 85, 200, 0.62, -0.7),
+    "bms_fuses": (None, LIDOFF + SHELL_ + ("side_pads",), (94, 20, 325), (0.6, 0.5, 0.95), 190, 85, 200, 0.75, -0.7),
+    "bms_conn": (None, LIDOFF + SHELL_ + ("side_pads",), (90, -20, 320), (0.5, -1.0, 0.8), 260, 85, 200, 0.75, -0.5),
+    "powerbay": (None, LIDOFF + SHELL_ + ("side_pads", "bms", "inverter", "deck2", "posts_d2", "w_", "tie_", "plug_j", "bmsglb", "fan", "screws_bms"), (60, -40, 265), (0.4, -0.9, 0.9), 480, 85, 200, 0.7, -0.5),
+    "contactor_sb": (None, LIDOFF + SHELL_ + ("side_pads",), (70, -55, 275), (0.7, -0.9, 0.7), 420, 85, 200, 0.75, -0.6),
+    "mrbf": (None, LIDOFF + SHELL_ + ("side_pads",), (60, -40, 280), (0.5, -1.0, 0.55), 300, 85, 200, 0.72, -0.5),
+    "fuse5191": (None, LIDOFF + SHELL_ + ("side_pads",), (118, 25, 285), (0.9, 0.5, 0.75), 240, 85, 200, 0.78, -0.5),
+    "shunt": (None, LIDOFF + SHELL_ + ("side_pads",), (-105, -45, 262), (-0.8, -0.8, 0.8), 260, 85, 200, 0.75, -0.5),
+    "relay": (None, LIDOFF + SHELL_ + ("side_pads",), (-140, 65, 262), (-0.7, 1.0, 0.8), 260, 85, 200, 0.75, -0.5),
+    "charger_mount": (("deck1", "charger", "chg_", "screws_chg", "term_chg", "screws_deck1", "relay", "posts_d2", "bay_standoffs"), (), (-30, -15, 235), (0.2, -1.0, 0.55), 420, 85, 200, 0.6, -0.4),
+    "decks": (("deck1", "deck2", "charger", "inverter", "chg_", "screws_chg", "posts_d2", "screws_d2", "screws_deck1", "relay", "bay_standoffs", "bms", "bmsglb", "fan", "screws_inv"), (), (0, 10, 270), (0.7, -1.0, 0.55), 900, 85, 200, 0.75, -0.5),
+    "flex": (("cell_", "bus_", "rail_", "module_endplates", "mylar", "screws_t", "flex_ccs", "cell_tray"), (), (-30, 10, 212), (-0.35, -0.5, 1.0), 620, 85, 0.5, 0.6, -0.4),
+    "flex_tap": (("cell_", "bus_", "mylar", "screws_t", "flex_ccs"), (), (-74, 24, 211), (-0.5, -0.4, 0.8), 130, 85, 100, 0.78, -0.4),
+    "flex_bend": (None, LIDOFF + SHELL_ + ("side_pads",), (-150, 36, 270), (-1.0, 0.55, 0.4), 360, 85, 150, 0.9, -0.4),
+    "led": (("ledboard", "panel_spacers", "panel_standoffs", "screws_panelmount", "plug_led", "w_h4_led", "module_endplates", "rods", "rodnuts"), (), (165, 0, 160), (1.0, -0.35, 0.2), 620, 85, 0, 1.1, -0.2),
+    "led_back": (("ledboard", "panel_spacers", "panel_standoffs", "plug_led", "w_h4_led"), (), (160, -60, 290), (-1.0, -0.6, 0.35), 260, 85, 100, 0.78, -0.3),
+    "busbars": (("bus_", "cell_", "screws_term", "screws_tap", "mylar", "rail_", "module_endplates", "cell_tray", "so_deck1"), (), (0, 0, 205), (0.5, -0.9, 0.8), 760, 85, 0.5, 0.7, -0.4),
+    "bus_joint": (("bus_", "cell_", "screws_term", "screws_tap", "mylar"), (), (110, -26, 211), (0.5, -0.8, 0.8), 150, 85, 100, 0.75, -0.4),
+    "endplate": (("module_endplates", "cell_", "rail_", "cell_tray", "rods", "rodnuts", "tnuts", "so_deck1", "mylar"), (), (152, -50, 120), (1.0, -0.8, 0.5), 420, 85, 0.5, 0.9, -0.4),
+    "sidestop": (("body_half_A", "body_half_B", "deck1", "side_pads", "module_endplates", "screws_deck1", "so_deck1"), ("body_half_A",), (147, 60, 220), (0.9, -0.8, 0.9), 260, 85, 100, 0.75, -0.3),
+    "harness_front": (None, LIDOFF + SHELL_ + ("side_pads",), (120, -20, 310), (1.0, -0.5, 0.75), 360, 85, 200, 0.75, -0.5),
+    "harness_rear": (None, LIDOFF + SHELL_ + ("side_pads",), (-120, 20, 300), (-1.0, -0.5, 0.75), 380, 85, 200, 0.75, -0.5),
+    "lid": (("lid", "screws_lid", "panel_", "screws_panel", "pem_lid", "pem_body"), (), (30, 20, 380), (0.5, -0.8, 0.9), 800, 85, 330, 0.65, -0.2),
+    "fan_rear": (None, ("lid", "screws_lid"), (-150, 8, 290), (-1.0, -0.25, 0.25), 520, 85, -20, 0.85, -0.2),
+    "feet_bot": (("body_half", "feet", "screws_hold", "module_endplates"), (), (0, 0, 0), (0.5, -0.7, -1.0), 900, 85, -400, 0.8, -0.1),
+}
+ORTHO = {"ortho_front": ((0, 0, 185), (1, 0, 0), 520), "ortho_side": ((4, 0, 185), (0, -1, 0), 560), "ortho_top": ((4, 0, 185), (0, 0, 1), 460)}
 CUTTERS = []
 def section(y, keep_parts=None):
     """boolean-cut everything at y (keeps +y side)."""
@@ -313,6 +344,21 @@ if __name__ == "__main__":
                 cam((-70, 8, 262), (-1.0, 0.62, 0.62), 900, 85); shot("v17b_12_" + v, 0.68); continue
             vis(keep=P_ + N_ + X_ + G_, hide=("cell_tray", "bs5191_body~", "contactor~", "nut_ct~")); set_scene(190, (0, 0, 250), (0.4, -1.0, 0.75)); sc.view_settings.exposure = -0.2
             cam((2, -8, 250), (0.42, -1.0, 0.78), 1010, 85); shot("v17b_11_" + v, 0.6)
+        elif v == "sidestop_ep":                                     # copy only, not in the CAD: bumpers against the end plates (D52 alternative, MB issue)
+            ob = []
+            for sx in (-1, 1):
+                for sy in (-1, 1):
+                    bpy.ops.mesh.primitive_cylinder_add(radius=5.0 * S, depth=5.9 * S, location=(sx * 152.0 * S, sy * 82.45 * S, 188.0 * S), rotation=(math.pi / 2, 0, 0)); o = bpy.context.object; o.data.materials.append(BLK()); OBJ[f"alt_pad{sx}{sy}"] = o; ob.append(f"alt_pad{sx}{sy}")
+            vis(keep=("body_half_B", "module_endplates", "cell_", "rail_", "cell_tray", "rods", "rodnuts", "alt_pad"), hide=("side_pads", "body_half_A"))
+            set_scene(100, (150, 70, 190), (0.9, -0.8, 0.9)); sc.view_settings.exposure = -0.3; cam((150, 70, 190), (0.9, -0.8, 0.9), 260, 85); shot("v17c_sidestop_ep", 0.75)
+            for n in ob: bpy.data.objects.remove(OBJ.pop(n), do_unlink=True)
+        elif v in CLOSE:
+            keep, hide, foc, view, dist, lens, zf, ar, expo = CLOSE[v]
+            vis(keep=keep, hide=hide or ()); set_scene(zf, foc, view); sc.view_settings.exposure = expo
+            cam(foc, view, dist, lens); shot("v17c_" + v, ar)
+        elif v in ORTHO:
+            foc, view, sca = ORTHO[v]; vis(); set_scene(-20, foc, view); sc.view_settings.exposure = -0.1
+            cam(foc, view, 3000, 50); sc.camera.data.type = "ORTHO"; sc.camera.data.ortho_scale = sca * S; shot("v17c_" + v, 0.95)
         elif v == "module":
             vis(keep=MODULE); set_scene(0.5, (0, 0, 100), (1.0, -1.0, 0.6)); cam((0, 0, 100), (0.9, -1.0, 0.62), 1400, 85); shot("v17b_06_module")
         elif v == "exploded":
