@@ -18,7 +18,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     socket 18.0 mm on nut_nodeA: clear
 [7 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut] 7 parts; sweep 200 mm: CLEAR
     socket 23.5 mm on nut_5191_m10: clear
-[8 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board] 32 parts; sweep 360 mm: CLEAR  (fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides)
+[8 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board] 34 parts; sweep 360 mm: CLEAR  (fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides)
     driver on screws_d2_top (4 screws): clear
 [9 40 mm fan pushed against the rear wall; 4 M3 from inside into the tapped rear plate] 1 parts; sweep 120 mm: CLEAR
     nut driver 6 mm x 50 mm along +x on screws_fan: clear
@@ -42,4 +42,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(229 s)
+(299 s)
