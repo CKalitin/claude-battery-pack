@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: pass 7 items still open: SB175 flat side, slack, LOAD+ holder, motto, tight leads; waiting on quotes and replies.
+Current task: LOAD+ holder, lid tie point, spacers done in CAD; full run + draft renders queued (one job).
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
-Next step: LOAD+ fuse holder, GV14 lead length, lid lead tie point, captive LED spacers; re-render when the rest is settled.
+Next step: run result, renders, fresh review of this batch; SB175 orientation and quotes wait on others.
 Last result: FULL RUN PASSES with pcb’s real flex outline (2026-12-01 01:35 UTC).
 
 ## Teammates
