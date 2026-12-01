@@ -47,6 +47,8 @@
 ## Layout A, accepted review findings (2026-12-01, reviews 1 and 2 of layout A)
 - **R911 (10 Ω 5 W precharge) lies flat at (46, 8) over SNS_GV14, PACK and BQ_DDSG sense copper, and its own LOAD_P.** It is not over GV14_EN, BQ_REG2, PRE_EN1, PRE_PUMP or X2 (review 1 M5). A stuck precharge into 0 V is about 21 W (estimate, not simulated) and needs two faults. Accepted; raise the body 1-2 mm. ⚠️ R911 temperature isn't simulated.
 - **C311.2 keeps one GND via** 1.3 mm away: no room for a second between LOAD_P, X2 and U303.
-- **X2 via removal:** the route removes 6 GND stitch vias in the layout A pass plus those under the connectors. Reviewer counts 14 against base; none served a pad.
+- **X2 via removal:** the route removes 6 GND stitch vias in the layout A pass plus those under the connectors. Reviewer counts 14 removed against base, 8 since the first candidate (listed in review 2 NOTE 1); U801, U802, C801 and Q802 keep their via distances and no pad lost its plane by the reviewer's measurement.
 - **LOAD+ to the precharge pump nodes** stays ≥ 0.5 mm by rule; measured ≥ 1.16 mm except pads.
 - **R 1 tab roots on the flex** weren't done: they close holes in the generated outline.
+- **W3 length convention (open, with main-battery):** B+ board copper is 27.8 mm by the shortest path and 35.0 (F) / 32.5 (In2) by a 1.4 mm wide path. 147 + 35 = 182 > 178, so the lead goes to 142 mm if main-battery agrees.
+- Silk "GV14 COIL: OUT FIRST" became "GV14 COIL" (J203 is no longer next to it). DRC plants need `--all-track-errors`, or KiCad hides hits.
