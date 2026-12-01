@@ -65,14 +65,14 @@
    "label": "plate_rear (6061 .125, full grid)",
    "qty": 1,
    "p16": 238.95,
-   "f": 1.02,
+   "f": 1.03,
    "each": 238.95,
    "total": 238.95,
    "note": "live SCS guest quote 2026-11-30, no DFM warning; 4 M3 taps and powder coat not added",
    "ok": "\u2713",
    "w": 190.0,
    "h": 415.1,
-   "cut": 12832.0,
+   "cut": 13038.0,
    "bends": 0
   },
   {
@@ -132,7 +132,7 @@
    "ok": "\u2713",
    "w": 312.0,
    "h": 158.0,
-   "cut": 1381.0,
+   "cut": 1380.0,
    "bends": 0
   },
   {
@@ -140,14 +140,14 @@
    "label": "deck2 (G10 .125)",
    "qty": 1,
    "p16": 108.41,
-   "f": 1.11,
+   "f": 1.08,
    "each": 108.41,
    "total": 108.41,
    "note": "live SCS guest quote 2026-11-30 (tie hole moved 6 mm after)",
    "ok": "\u2713",
-   "w": 277.0,
+   "w": 269.5,
    "h": 112.2,
-   "cut": 1015.0,
+   "cut": 1000.0,
    "bends": 0
   },
   {
@@ -162,7 +162,7 @@
    "ok": "\u2713",
    "w": 302.0,
    "h": 86.0,
-   "cut": 1284.0,
+   "cut": 1285.0,
    "bends": 0
   },
   {

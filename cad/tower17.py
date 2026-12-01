@@ -212,7 +212,8 @@ def front_holes():
 
 PANEL_Y = 81.8                                                   # LED board / diffuser half-width (drops in past the lips)
 def air_holes():
-    """Checkerboard holes through diffuser + LED board. The control board left the front board in option D: no keep-outs."""
+    """None since 2026-12-01 (Chris, MB-13: "I want to delete perforated PCB"; the front path carried 8 % of the fan's air). Old grid kept below for the record."""
+    return []
     skip = set(SCREW_KJ) | text_mask()
     h = [node(k, j) for k in range(ROWS_F) for j in range(COLS) if (k, j) not in skip and (k + j) % 2 == 1]
     h = [(y, z) for (y, z) in h if abs(y) + 4.0 <= PANEL_Y]
