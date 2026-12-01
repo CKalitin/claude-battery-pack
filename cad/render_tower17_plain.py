@@ -22,7 +22,7 @@ MAT = {
     "bus_pack_neg": (NEG, 0.5, 1), "bus_mod_neg": (NEG, 0.5, 1), "flex": ("#E0A035", 0.2, 1),
     "deck1": ("#BDB55E", 0.2, 1), "deck2": ("#D2CC7E", 0.2, 1), "posts_d2": (NYLON, 0.2, 1), "bay_standoffs": (NYLON, 0.2, 1),
     "bms_posts": (NYLON, 0.2, 1), "tie_": ("#16171A", 0.2, 1), "charger": ("#8C9096", 0.4, 1), "inverter": ("#6E7278", 0.4, 1),
-    "fan_4020": ("#232325", 0.3, 1), "term_": (STEEL, 0.5, 1),
+    "fan_8015": ("#232325", 0.3, 1), "term_": (STEEL, 0.5, 1),
     "relay_body": ("#2A2A2E", 0.4, 1), "relay_bracket": (STEEL, 0.5, 1), "relay_tab": (BRASS, 0.5, 1),
     "bms_pcb": ("#1E5631", 0.2, 1), "bms_": ("#111113", 0.3, 1), "panel_": (BLK, 0.3, 1),
     "shunt_bar": ("#B87333", 0.5, 1), "shunt_pcb": ("#1E5631", 0.2, 1), "sb175_housing": ("#8A8D93", 0.3, 1), "sb175_contact": (STEEL, 0.6, 1),
@@ -43,7 +43,7 @@ LABELS = [
     ("panel_inlet", "IEC C14 AC inlet"), ("panel_outlet", "NEMA 5-15R outlet"), ("panel_pushbutton", "Wake button"),
     ("contactor", "Gigavac GV141BAX (inverted)"), ("bs5191_fuse_0_body", "MRBF 250 A main (5191)"), ("bs2151_fuse_0_body", "MRBF 30 A (charger)"),
     ("bs2151_fuse_1_body", "MRBF 50 A (inverter)"), ("strap_main", "Z-strap = service disconnect"), ("shunt_bar", "Tesla shunt"),
-    ("charger_npb360", "MEAN WELL NPB-360-12TB"), ("inverter_nts400p", "MEAN WELL NTS-400P-112"), ("fan_4020", "40 mm fan (intake)"),
+    ("charger_npb360", "MEAN WELL NPB-360-12TB"), ("inverter_nts400p", "MEAN WELL NTS-400P-112"), ("fan_8015", "80 mm fan (intake)"),
     ("relay_body", "Charger relay (TE F4)"), ("bms_pcb", "BMS board 215 x 65"), ("deck2", "Deck 2 (G10)"),
     ("deck1", "Deck 1 (G10)"), ("g10_bay", "G10 bay plate"), ("bus_mod_pos", "+ rail"), ("bus_mod_neg", "- rail"), ("bus_pack_pos", "Pack + riser"),
     ("bus_pack_neg", "Pack - riser"), ("bus_B", "Series busbars"), ("cell_4", "EVE LF105 cells (4S2P)"), ("ledboard", "LED board (front)"),
@@ -247,7 +247,7 @@ if __name__ == "__main__":
         shot("v17p_03_lid_off_top.png", "Lid off, from above: power strip on -y, BMS over the inverter", M, hide=LIDOFF,
              view=(0.0, -0.001, 1.0), focal=(3, 0, 270), dist=720, edges=False,
              labels=("sb175", "contactor", "bs5191_fuse", "bs2151_fuse", "strap_main", "shunt_bar", "inverter", "bms_pcb", "relay_body",
-                     "fan_4020", "fuseholder", "ledboard", "w_a1", "w_p3", "w_p1b"))
+                     "fan_8015", "fuseholder", "ledboard", "w_a1", "w_p3", "w_p1b"))
         jpg("v17p_03_lid_off_top.png")
     if want("strip"):
         shot("v17p_04_power_strip.png", "Power strip: shunt (rear) - SB175 - 2151 - GV14 - 5191 + Z-strap (front)", M,
@@ -258,7 +258,7 @@ if __name__ == "__main__":
     if want("section"):
         shot("v17p_05_section.png", "Section at y = 10: cells, deck 1 charger, deck 2 inverter + fan, BMS under the lid", M,
              view=(0.02, -1.0, 0.03), clip=((0, -1, 0), (0, 10.0, 0), ""), focal=(3, 0, 185), dist=820,
-             labels=("cell_4", "charger_npb360", "inverter_nts400p", "fan_4020", "bms_pcb", "g10_bms", "deck1", "deck2", "module_endplates",
+             labels=("cell_4", "charger_npb360", "inverter_nts400p", "fan_8015", "bms_pcb", "g10_bms", "deck1", "deck2", "module_endplates",
                      "ledboard", "panel_inlet", "bus_B"))
         jpg("v17p_05_section.png")
     if want("harness"):
