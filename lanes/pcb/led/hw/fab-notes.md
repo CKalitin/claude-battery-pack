@@ -73,3 +73,6 @@ Calculator, USD, parts NOT included ("final price subject to review", no duty or
 - Viewer: J1's mating side faces the board edge, as it should; drawn about half a pitch and 4 mm off because their origin is the pad centre and ours pin 1 (the holes decide where it goes). Pixels (LED1-LED6, LED22-41 region) read again: letters right, their dot opposite ours, as before.
 - Read back: 2 layers, 170 x 264.88 with rails, TG135, 1.6, black, white, ENIG 1 u", tented, 1 oz, 0.3 mm, no Kelvin, no mark; Standard, both sides, Confirm Parts Placement Yes (do not confirm automatically ticked, not shown in the read-back), no bake. Paste default High temp. on the BMS read-back; the LED line was cut off in my read. **No remark was entered: the 240 C reflow limit, the bake and "shield pixels 1, 41" are not on the item.** Customs description "DIY - HS Code 902300".
 - Traps: the quote form keeps BMS settings (TG155, 0.2 mm via) after a page change, and then kept a 19.52 Kelvin charge at 0.3 mm. Open the form with a fresh URL.
+
+
+**Colour (Chris, 2026-12-01): "I want all PCBs black, and flex can be usual orange flex colour."** BMS and LED: black solder mask, white silk, on every quote and order. Flex: the usual orange polyimide / yellow coverlay is fine. Read it back before any order.

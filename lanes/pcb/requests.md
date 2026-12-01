@@ -73,6 +73,7 @@
 | 69 | "I want it before Dec 30. What are the timelines for Next and Way" | typed by Chris on issue PCB-7, 2026-12-01 | dates table; NextPCB per-part leads read and slow parts swapped so the BMS lands before 30 Dec if possible | pcb | table posted; helper reading part leads |
 | 70 | "Decision: Submit" | typed by Chris on issue PCB-14, 2026-12-01 | JLCPCB Brand Advocate form submitted with the approved text | pcb | submitted 2026-12-01 ~16:41 UTC; reply watched |
 | 71 | "Let’s full port PCBWay, give flex to NextPCB as a test of their services. Let’s wait for Next response, then do the strategy outlined above. Follow up with Way on if they’d make it on a relaxed timeline" | typed by Chris on issue PCB-7, 2026-12-01 | PCBWay: BMS and LED assembled; NextPCB: flex; order nothing until Zep answers; Liam follow-up drafted and sent on his tap | pcb | draft shown |
+| 72 | "Ensure you remember that I want all PCBs black, and flex can be usual orange flex colour" | typed by Chris on issue PCB-7, 2026-12-01 | BMS and LED black solder mask on every quote, cart and order; flex natural/yellow coverlay; recorded in fab notes and told ops, main-battery | pcb | recorded |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
