@@ -1,9 +1,8 @@
 # main-battery status
 
-Current task: Waiting: MB-16 (flex strip), pcb final R911 box; then one full run (bracket foot +6 mm also unchecked).
-Blockers: Chris: MB-16 how to keep the flex off the back plate; pcb: final R911 box and flex; Docan: MB-5; inverter vendors: MB-6
+Current task: full check with R911 final + bracket foot, started now.
+Blockers: Chris: MB-16 how to keep the flex off the back plate; pcb: fresh review of layout A; Docan: MB-5; inverter vendors: MB-6
 Next step: After pcb's R911 box and MB-16: one full run (bracket foot, R911, strip). Then re-render.
-Idle-ok: pcb's final R911 box, Chris on MB-16, Docan and inverter vendors
 Last result: SCS live: g10_floor 86.49, chg_bracket bent 15.33 each; total estimate USD 1,826 of 2,000.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
