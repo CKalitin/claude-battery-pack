@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: CLEAN (tag v17-layoutA-clean): layout A, R911 final, bracket foot, centred fan, flex tail 2. Waiting.
+Current task: README, flex doc brought up to date; waiting.
 Blockers: Chris: MB-16 flex strip, MB-6 reply to TRC; pcb: none (layout A live 881f18ce); Docan: MB-5; other inverter sellers: MB-6
 Next step: MB-16 answer -> strip in the model, one run, renders; pcb review -> live.
 Idle-ok: Chris on MB-16 and MB-6; Docan and inverter vendors

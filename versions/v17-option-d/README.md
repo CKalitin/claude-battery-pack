@@ -1,6 +1,6 @@
 # v17: option D, everything above the cells inside the module footprint
 
-NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power strip along −y, BMS board over the inverter (D39). New decisions: [D40–D49](../../docs/v16-decisions.md). Harness lengths: [docs/harnesses.md](../../docs/harnesses.md). BOM: [bom.md](bom.md). Cooling: [cooling.txt](cooling.txt).
+NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 80 mm fan centred on the rear plate (D54), power strip along −y, BMS board over the inverter (D39). New decisions: [D40–D55](../../docs/v16-decisions.md). Harness lengths: [docs/harnesses.md](../../docs/harnesses.md). BOM: [bom.md](bom.md). Cooling: [cooling.txt](cooling.txt).
 
 ![hero](renders/v17b_01_hero.jpg)
 
@@ -12,21 +12,21 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power str
 | | v16.3 | **v17** |
 |---|---|---|
 | Inside L × W × lid [mm] | 424 × 186.8 × 318 (25.2 L) | **341.2 × 170.8 × 337.7 (19.7 L, −22 %)** |
-| Outer L × W × H incl. feet [mm] | 437.9 × 206 × 391.7 | **352.0 × 190 × 410.5** |
+| Outer L × W × H incl. feet [mm] | 437.9 × 206 × 391.7 | **352.3 × 190 × 417.1** |
 | Above the cells | converters 135 wide, rear void | inside x ±156, y ±79 (exceptions below) |
-| SCS parts (estimate) | $1,825 | **$1,830** ⚠️ (tray, rails, end plates, decks, bay plate, rear plate live 2026-11-30; rest scaled) |
+| SCS parts (estimate) | $1,825 | **$1,826** ⚠️ (floor, charger bracket, deck 1 live 2026-12-01; end plates, deck 2, bay plate, rear plate live 2026-11-30; rest scaled) |
 | Heat, UPS case | 77 W | **100 W** (400 W inverter + 20 A charge + 5 W LEDs) |
 
 **Past the footprint (listed by `clearance_v17.py`):** the front zone (LED board, spacers, diffuser, light pipe, antenna, their two leads and the PE lug), the rear-wall hardware (fan screws, chassis-reference lug) and the lid-mounted parts. No converter, copper, fan or board is outside.
 
-## Checks (all PASS, 2026-12-01 run; rods–LED 3.00 mm)
+## Checks (all PASS, 2026-12-01 run, tag `v17-layoutA-clean`; rods–LED 3.00 mm)
 | Check | Script / output | Result |
 |---|---|---|
-| Interference, all pairs | `cad/run_tower17.py` | **0** unexplained; 8 ALLOW entries (wires are checked by signed distance to every part), all used, each justified in the script |
+| Interference, all pairs | `cad/run_tower17.py` | **0** unexplained; 7 ALLOW entries (wires are checked by signed distance to every part), all used, each justified in the script |
 | + to − bare copper | `cad/clearance_v17.py` → [clearance.txt](clearance.txt) | **10.9 mm** (the Ø15.9 SB175 washers; rule ≥ 10) |
 | Pack copper to chassis metal | same | **7.3 mm** (relay coil tab 85 to the charger case; rule ≥ 7). Collectors to end-plate standoffs 7.6; shunt to wall 8.9 |
 | Pack copper to series bars | same | 12.0 mm |
-| Mains to LV wiring and pack copper | same | 6.3 mm (rule used ≥ 6) |
+| Mains to LV wiring and pack copper | same | 6.4 mm (rule used ≥ 6) |
 | Under the lid | same | highest internal part: see clearance.txt (under 1 mm) (inside z 337.7) |
 | Fuse lift-out prisms (wiring, structure) | same | clear |
 | Top-down assembly, tool access | `cad/assembly_v17.py` → [assembly-check.txt](assembly-check.txt) | every step's sweep clear; every driver / socket path clear |
@@ -47,7 +47,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 | Front board | LEDs + control | LEDs only; 3 mm gap to the diffuser; 309 lit pixels |
 | Lid | AC at the rear | C14 + 5-15R over the front corner, button rear −y, SB175 face 2.6 mm above the lid (mating face 88.9 off the bar) |
 | Shell | F 15, W 190 | F 15, W 174 (D45, method D); rear plate 9.75 mm behind the footprint (D41) |
-| Module | G10 floor + frame, standoffs y ±55 | **cassette (D47): bent cell tray + 2 top rails, [module-mounting.md](../../docs/module-mounting.md)** |
+| Module | G10 floor + frame, standoffs y ±55 | **v16-lite (D53): flat .125 G10 floor, .250 G10 deck 1 on 20 mm standoffs; the D47 tray and rails are gone (tag `v17-tray-clean`)** |
 | Wiring | envelopes + harness.py | all of [harnesses.md](../../docs/harnesses.md) as routed splines with end connectors |
 
 ## Deviations from `converter_packing.py` opt_D()
@@ -67,13 +67,13 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 ## Assembly order (checked by `cad/assembly_v17.py`)
 Shell first: body halves, rear plate. Then top-down:
 1. **Pack module** (bench): serrated-flange bolts (DIN 6921: M8 node A on the −, M10 5191 on the +) up through the strap flanges, Kapton over the heads, before the straps go on (the serrations hold the head: thread torque is ≈ a third of what the head can react; hold the thread end with pliers to start). Lower into the body, 4 M4 up into captive nylocs.
-2. **Deck 1** (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a / P2 in the terminal block, P1a on relay 30). Lower beside the flex tail (stands outside the rear edge, nothing fed), 7 screws. Then the C13 slides in.
+2. **Deck 1** (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a / P2 in the terminal block, P1a on relay 30). Lower beside the flex tail (its flat S lies under deck 1 and it rises outside the rear edge, past the relay, nothing fed), 7 screws. Then the C13 slides in.
 3. **LED board, 4 spacers, diffuser** in front of the module; M3 from the front.
 4. **Front plate + light pipe**, then the rubber edge trim pushed up onto the four legs (it blocks the plate if fitted first).
 5. **Power bay** (bench, upside down: contactor and SB175 nuts under the plate; hex bolts in hex pockets cut in the bay plate, bearing on the copper (node B M8, 2151 M10, foot M6); 2151 M10 thin nut before the SB175). Lower onto the standoffs, shunt node-A hole over its bolt; 5 screws.
 6. **2151 fuses** (30 A, 50 A). 7. **Node-A nut** with the GND ring. 8. **5191 + MRBF 250 A**, M10 nut.
 9. **Deck 2 module** (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7). Lower; 4 nylon M4 from above.
-10. **Fan**: 4 M3 × 22 from inside into the tapped rear plate.
+10. **Fan**: 80 × 80 × 15, held against the rear wall; 4 thread-forming fan screws from OUTSIDE (the charger is 24 mm away inside). The flex tail is let down after it, on the fan's +y side.
 11. (with deck 2) BMS board on its four 45 mm posts: H201 metal with the chassis ring, H202–H204 **nylon M3 × 10, no washer**.
 12. **Charger leads:** P1b on relay 87 and its lug on the 2151 charger stud; P2 lug on node B (bottom).
 13. **Inverter leads:** P3 lug then the LOAD+ ring on the 2151 inverter stud, nut; P4 lug on node B (top), nut. P1b, P3 and GND lie on the deck-2 shelf: one tie every 50 mm through the hole pairs, heads up.
@@ -102,6 +102,7 @@ Shell first: body halves, rear plate. Then top-down:
 ⚠️ Temperature rise not computed. v16 accepted a 4.9 A/mm² neck; nothing here is above 4.4.
 
 ## Cooling (as built)
+**Superseded for the fan: see [docs/cooling.md](../../docs/cooling.md), "80 mm fan (D54)".** The table below is the 40 mm fan with the perforated LED board (both gone).
 | Rear-plate case, UPS 100 W | Fan flow [CFM] | Box rise, mixed / front-only [K] |
 |---|---|---|
 | Ø4.8 everywhere | 5.1 | 20.8 / 46.7 |
@@ -123,7 +124,8 @@ Single loads: inverting 400 W 10.6 K, charging 8.7 K. Chosen: Ø6.1 (web 1.68 mm
 **Design:**
 - SB175 has **no bracket and no screws through its housing**. Axially the two 180BBS contacts hold it: Anderson SB175 sheet (Farnell 2892209) gives 111 N average mating force against ≥ 667 N contact retention (6×). Sideways the lid hole (1 mm per side) takes the load. The 111 N then goes through the two ¼-20 studs, the bay plate and 5 nylon M4 standoffs ⚠️ standoffs not tested.
 - ⚠️ BMS board spans 205 mm on 4 posts: 39 Hz first mode (pcb, hand calc), 4 mm at mid-span for a 10 N press against an 8 mm gap.
-- ⚠️ Deck 2: ≈ 90 mm unsupported at the rear +y corner.
+- ⚠️ Deck 2: rear posts moved in for the fan; FE 0.61 mm at 5 g, 55 Hz (docs/structure.md), assumed masses.
+- ⚠️ Fan: exact part not chosen; CN100 power and fan-lock behaviour unread. Flex: 2.6 mm slack can bow onto the rear plate (MB-16). LED 2×2 plug 1.3 mm from the unfused B+ header (D55). Side bumpers, fan screws, tape: parts not chosen.
 - ⚠️ Lid bond: the powder-coated lid with the mains parts bonds only through its six M3 screws. Add a star washer under one bare-metal screw, or check the resistance.
 - ⚠️ Tight wires: many CAD runs bend below the 3 × OD rule (per-run numbers: `cad/wire_router.py` log). The LED, A2, LOAD+ and P2 leads are the worst. They are short leads between fixed connectors; add slack on the bench and check the bend by hand.
 - ⚠️ End plate yields locally at EVE's 30 kN; .375 plates not adopted (a cascade; the miss is 12 % peak).

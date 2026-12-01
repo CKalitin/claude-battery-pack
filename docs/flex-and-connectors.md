@@ -23,6 +23,13 @@
 
 **Assembly:** flex screwed to the busbars on the bench; tail folded up and taped to the rear end plate; module in; deck 1 and deck 2 lowered beside it (nothing to thread); tail let down over the fan's +y side, then: lift J201's lever, push the squared tail in against its ears, press the lever down.
 
+### 2b. Tail 2 (2026-12-01, D54; replaces the path above)
+- **Why:** the 80 mm fan (Chris) sits where the old tail stood, and v16-lite (D53) lowered the busbars 5.9 mm while the BMS stayed up: the old tail was 5.9 mm short.
+- **Path:** spine y 17 → flat S under deck 1 (neutral z 203.05) → +y to y 62.5 → bend 1 (R 7) → riser x −159, y 57.9–67.1 → bend 2 (R 7) → shelf z 324 → J201 (unchanged). 9.25 mm strip, 0.85 mm taps, slack 2.6 mm; riser 109.3 mm (106.7 needed). Live board 08095e83; my model reads `cad/flex_tail17.json` and fails if the riser is short.
+- **Numbers:** 16 mm to the fan, 2.85 to the relay body and deck-1 edge, 6.6 to the rear plate (nominal; not in the ± copper list), 0.2 over bus_A's −x end (tape the deburred edge).
+- **Losing:** −y lane (fan then off-centre or the lane blocked by a standoff and the ground ring); in-plane jog above z 225 (edge reaches 231.5).
+- ⚠️ 2.6 mm slack bows up to ≈ 10.6 mm (estimate): MB-16. Whole flex 110 mm tall: panel price rises.
+
 ## 3. Connectors (all plugs, lid off; numbers from `plugaudit17.py` on the model)
 - **Easy (board edge):** J2, J3, J5, J6, J7, J8: 96–100 % visible from above, ≥ 46 mm of pull room. J4 and J3 sit 2.9 mm apart: only the pair a hand can't straddle (unplug J204 first from its −x side, or move it: asked pcb: **no**, J204 at x 78 lands in the precharge resistor, a re-placement; silk prints "GV14 COIL: OUT FIRST").
 - **Bench-only (under the board by design):** CN100, CN301 and both PP45 halves (9–44 % visible). They are plugged on the bench before deck 2 goes in; unplugging later means lifting the BMS board (4 screws, 8 plugs).
