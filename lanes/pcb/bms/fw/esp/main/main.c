@@ -1,18 +1,22 @@
 /* Boot: run the self-test, print and log the result, then monitor at 1 Hz with everything commanded off. This build never commands GV14_EN, the charge relay or precharge. Not run on hardware. */
 #include "selftest.h"
 #include "st_log.h"
+#include "st_rate.h"
 #include <stdio.h>
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 st_hal_t hal_esp(void);
 st_log_t log_nvs(void);
+void hal_spi_counts(uint32_t *t, uint32_t *b);
+bool hal_bq_alert(void);
 void app_main(void) {
-    static st_report_t r; static char buf[2048]; static st_log_t lg; st_hal_t h = hal_esp(); lg = log_nvs(); st_boot(&h, &r); st_json(&r, buf, sizeof buf); printf("%s\nclose allowed: %d\n", buf, st_close_allowed(&h, &r));
+    static st_report_t r; static char buf[2048]; static st_log_t lg; static st_rate_t rate; st_hal_t h = hal_esp(); lg = log_nvs(); st_boot(&h, &r); st_json(&r, buf, sizeof buf); printf("%s\nclose allowed: %d\n", buf, st_close_allowed(&h, &r));
     const int64_t t0 = esp_timer_get_time(); st_code_t logged = E_NONE;
     if (r.latched) { const int32_t v[4] = {r.value[ST_G3], r.value[ST_P3], r.value[ST_B2], r.value[ST_B1a]}; st_log_add(&lg, 0, (uint16_t)r.fault, v); logged = r.fault; }
     for (;;) {
-        vTaskDelay(pdMS_TO_TICKS(1000)); const st_cmd_t k = {.ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);   /* TODO: bq_alert from GPIO10, spi_bad from the CRC counter, button, Wi-Fi */
+        vTaskDelay(pdMS_TO_TICKS(1000)); uint32_t tt = 0, bb = 0; hal_spi_counts(&tt, &bb); st_rate_tick(&rate, tt, bb);
+        const st_cmd_t k = {.bq_alert = hal_bq_alert(), .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);   /* TODO: ALERT as an interrupt (this polls at 1 Hz: too slow to drop a closed contactor), clearing it on the BQ, button, Wi-Fi */
         if (c != E_NONE && c != logged) { int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc); const int32_t v[4] = {ma, oc, r.shunt_misses, 0}; st_log_add(&lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); logged = c; printf("fault %s\n", st_code_name(c)); }
     }
 }

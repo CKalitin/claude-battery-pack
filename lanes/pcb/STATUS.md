@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: self-test firmware draft plus fault log and monitor loop (79 host checks, ESP-IDF build clean, not run on hardware)
+Current task: LED draft 3 independent review running; self-test monitor wired to BQ ALERT and SPI error rate
 Blockers: none (vendors: PCBWay assembly review, NextPCB manual prices)
-Next step: all waiting: PCBWay assembly and parts price, NextPCB J1 and F1 prices, parts for coupon and FH12 fit, a board for the self-test. Fallback: wire GPIO10 and the BQ CRC counter into the monitor
-Last result: PCBWay passed the new BMS board files (P7, 117.70 USD, payable); assembly and parts still under review
+Next step: act on LED review 4 findings; then all waiting on PCBWay, NextPCB, parts
+Last result: host tests pass, ESP-IDF build clean; PCBWay passed the new BMS boards (117.70 USD, payable), assembly under review
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

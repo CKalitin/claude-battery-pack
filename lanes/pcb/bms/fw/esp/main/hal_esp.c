@@ -26,12 +26,15 @@ enum { P_IMD = 1, P_SNS_RLY = 2, P_SNS_GV14 = 4, P_NTC4 = 6, P_NTC5 = 7, P_BOARD
 static spi_device_handle_t s_bq; static rmt_channel_handle_t s_pump; static rmt_encoder_handle_t s_copy; static adc_oneshot_unit_handle_t s_adc; static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED; static bool s_ok;
 
 static uint8_t crc8(const uint8_t *p, size_t n) { uint8_t c = 0; while (n--) { c ^= *p++; for (int i = 0; i < 8; i++) c = (uint8_t)((c & 0x80) ? (c << 1) ^ 7 : c << 1); } return c; }
+static uint32_t s_total, s_bad;                              /* BQ transactions and failures since the last read */
+void hal_spi_counts(uint32_t *t, uint32_t *b) { *t = s_total; *b = s_bad; s_total = s_bad = 0; }
+bool hal_bq_alert(void) { return !gpio_get_level(P_ALERT); }                                        /* open drain, active low */
 static bool xfer(uint8_t rw_addr, uint8_t data, uint8_t rx[3]) {
     uint8_t tx[3] = {rw_addr, data, 0}; tx[2] = crc8(tx, 2); spi_transaction_t t = {.length = 24, .tx_buffer = tx, .rx_buffer = rx}; return spi_device_polling_transmit(s_bq, &t) == ESP_OK;
 }
 /* one command, read back in the next frame; a frame whose CRC is wrong, or 0xFFFF.., is retried (TRM: HFO not ready, or no data yet) */
 static bool bq_rw(bool wr, uint8_t addr, uint8_t d, uint8_t *out) {
-    uint8_t rx[3];
+    uint8_t rx[3]; s_total++;
     for (int k = 0; k < 5; k++) {
         if (!xfer((wr ? 0x80 : 0) | addr, d, rx)) return false;
         esp_rom_delay_us(60);                               /* TBD: TRM command times 50-500 us */
@@ -39,7 +42,7 @@ static bool bq_rw(bool wr, uint8_t addr, uint8_t d, uint8_t *out) {
         if (rx[0] == ((wr ? 0x80 : 0) | addr) && crc8(rx, 2) == rx[2]) { if (out) *out = rx[1]; return true; }
         esp_rom_delay_us(200);
     }
-    return false;
+    s_bad++; return false;
 }
 static bool bq_rd(uint8_t a, uint8_t *v) { return bq_rw(false, a, 0xFF, v); }
 static bool bq_wr(uint8_t a, uint8_t v) { return bq_rw(true, a, v, NULL); }

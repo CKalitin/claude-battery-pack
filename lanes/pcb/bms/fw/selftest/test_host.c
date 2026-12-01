@@ -2,6 +2,7 @@
 #include "selftest.h"
 #include "shunt_proto.h"
 #include "st_log.h"
+#include "st_rate.h"
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
@@ -95,6 +96,16 @@ int main(void) {
       f[4] ^= 1; if (sh_parse(f, &ma)) { fails++; puts("FAIL shunt accepts a bad CRC"); } }
     { n++; uint8_t z8[8] = {0}, o8[8]; memset(o8, 0xFF, 8); int32_t m2; if (sh_parse(z8, &m2) || sh_parse(o8, &m2)) { fails++; puts("FAIL dead bus must not read as a current"); } }
     log_tests();
+    { st_rate_t q = {0}; int bad = 0; n += 6; for (int i = 0; i < 10; i++) { st_rate_tick(&q, 100, 1); }
+      bad += st_rate_bad(&q);          /* exactly 1 %: allowed */
+      st_rate_tick(&q, 100, 2); bad += !st_rate_bad(&q);                                                                             /* 11 of 1000 */
+      for (int i = 0; i < 10; i++) { st_rate_tick(&q, 100, 0); }
+      bad += st_rate_bad(&q);                                                 /* old errors leave the window */
+      st_rate_tick(&q, 100, 100); for (int i = 0; i < 9; i++) { st_rate_tick(&q, 100, 0); }
+      bad += !st_rate_bad(&q); st_rate_tick(&q, 100, 0); bad += st_rate_bad(&q);
+      for (int i = 0; i < 10; i++) { st_rate_tick(&q, 0, 0); }
+      bad += !st_rate_bad(&q);                                                  /* silence */
+      if (bad) { fails++; printf("FAIL rate: %d\n", bad); } }
     char buf[2048]; b = good(); h = H(&b); st_boot(&h, &r); size_t k = st_json(&r, buf, sizeof buf); n++; if (k >= sizeof buf || buf[k - 1] != '}') { fails++; puts("FAIL json"); }
     printf("%d checks, %d failures\n", n, fails); return fails != 0;
 }
