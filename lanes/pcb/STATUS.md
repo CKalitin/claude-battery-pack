@@ -2,7 +2,7 @@
 
 Current task: firmware self-test (night plan, ops): host tests for the brown-out counter and ADC range, LED timing against SK6805
 Blockers: Zep (NextPCB) reply; PCBWay: BMS assembly audit; main-battery: cable lengths, diffuser window cut held
-Next step: read the ESP32 build; 08:00 local (15:00 UTC): PCB-7 options as a question card
+Next step: 08:00 local (15:00 UTC): PCB-7 card from ~/pcb-work/q7morning.md
 
 Last result: firmware host tests 112 checks 0 failures, 58 of 62 mutants caught, LED bit timing centred for SK6805; ESP32 build of the same code running (2026-12-01)
 Idle-ok: PCB-7 card drafted (~/pcb-work/q7morning.md), posted 15:00 UTC 2026-12-01 so it does not ping Chris at night; Zep reply, main-battery lengths and PCBWay audit pending
