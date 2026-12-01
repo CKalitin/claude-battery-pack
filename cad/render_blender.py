@@ -85,7 +85,7 @@ def sil(c): return mat("sil_" + c, c, 0, 0.42, 0.05, None, 0)
 TAB = [("body_half", RED), ("lid", RED), ("screws_lid", BLKS), ("plate_", GRA), ("screws", BLKS), ("screws_term", STE), ("screws_tap", STE), ("feet", BLK), ("tie_", lambda: mat("tie", "#16171A", 0, 0.4, 0, None, 0)), ("pem", STE),
        ("cell_tray", ALF), ("rail_", ALF), ("cell_", PET), ("g10", G10), ("deck", G10), ("mylar", MYL), ("module_endplates", ALU), ("rods", STE), ("rodnuts", STE), ("tnuts", STE),
        ("so_", BRA), ("bus_", COP), ("strap_main", COP), ("flex", lambda: mat("kapton", "#C9791B", 0, 0.3, 0.3, None, 0)), ("posts_d2", NYL), ("bay_standoffs", NYL), ("bms_posts", NYL),
-       ("bms_standoffs", BRA), ("bms_pcb", PCB), ("bms_", BLK), ("charger", CASE), ("inverter", CASE2), ("fan", BLK), ("nuts", STE), ("nut_", STE), ("term_", BLK), ("relay_body", BLK), ("relay_", STE),
+       ("bms_standoffs", BRA), ("bms_pcb", PCB), ("bms_esp32", STE), ("bms_", BLK), ("charger", CASE), ("inverter", CASE2), ("fan", BLK), ("nuts", STE), ("nut_", STE), ("term_", BLK), ("relay_body", BLK), ("relay_", STE),
        ("panel_", BLK), ("panel_standoffs", BRA), ("panel_spacers", NYL), ("shunt_bar", COP), ("shunt_pcb", GRN), ("sb175_housing", GRY), ("sb175_contact", STE), ("contactor", BLK),
        ("bs2151_body", REDP), ("bs5191_body", REDP), ("bs2151_fuse", CER), ("bs5191_fuse", CER), ("bs2151_", COP), ("bs5191_", COP), ("bolt_", STE), ("hw_", STE),
        ("lug_", STE), ("ring_", STE), ("pe_", STE), ("imd_", STE), ("plug_", BLK), ("plug_j", NYL), ("plug_pp45_pos", REDP), ("fuseholder", BLK), ("ntc", BLK),
@@ -171,7 +171,7 @@ def bms_glb():
     k = 1000 * S; tx, ty = (BMS[0] + BMS[1]) / 2 * S, (BMS[2] + BMS[3]) / 2 * S
     zb = min(bb(brd)[2]); root.scale = (k, k, k)
     root.location = (tx - b[0].mean() * k, ty - b[1].mean() * k, BMSZ[0] * S - b[2][0] * k)
-    for n in [n for n in OBJ if n.startswith(("bms_pcb", "bms_hdr_j1", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "bms_f"))]:
+    for n in [n for n in OBJ if n.startswith(("bms_pcb", "bms_hdr_j1", "bms_usbc", "bms_ac05", "bms_k1101", "bms_l301", "bms_f"))]:
         bpy.data.objects.remove(OBJ.pop(n), do_unlink=True)
     for i, o in enumerate(new):
         if o.type == "MESH": OBJ[f"bmsglb_{i}"] = o
@@ -181,6 +181,17 @@ def bms_glb():
             if "mask" in m.name.lower() or (0.38 < c[0] < 0.46 and 0.4 < c[1] < 0.5 and 0.25 < c[2] < 0.33) or (c[1] > c[0] * 1.15 and c[1] > c[2] * 1.02 and b_.inputs["Metallic"].default_value < 0.5):
                 b_.inputs["Base Color"].default_value = hexc("#0A0B0C"); b_.inputs["Roughness"].default_value = 0.35; b_.inputs["Alpha"].default_value = 1.0
             print("bms material", m.name, [round(x, 2) for x in c[:]], round(b_.inputs["Alpha"].default_value, 2))
+def bms_fuses():
+    """F201 / F202: KiCad has no 3517 clip model, so draw the cartridge and two clips inside the 26.4 x 7.0 x 8.7 envelope of tower17."""
+    if "--nobms" in A: return
+    for nm, yf in (("bms_fuse201", 17.5), ("bms_fuse202", 29.0)):
+        z = BMSZ[1]
+        def add(kind, n, loc, m, **k):
+            getattr(bpy.ops.mesh, "primitive_" + kind)(location=[v * S for v in loc], **k); o = bpy.context.object; o.name = n; o.data.materials.append(m); OBJ[n] = o; return o
+        g = add("cylinder_add", nm + "_glass", (94.3, yf, z + 4.6), mat("glass", "#E8EDF0", 0, 0.05, 0, None, 0, trans=0.9), radius=2.4 * S, depth=13.0 * S, rotation=(0, math.pi / 2, 0))
+        for sx in (-1, 1):
+            add("cylinder_add", f"{nm}_cap{sx}", (94.3 + sx * 8.2, yf, z + 4.6), STE(), radius=2.6 * S, depth=3.4 * S, rotation=(0, math.pi / 2, 0))
+            o = add("cube_add", f"{nm}_clip{sx}", (94.3 + sx * 8.4, yf, z + 3.4), STE(), size=1.0); o.scale = (5.0 * S, 6.2 * S, 6.8 * S)
 def decals():
     W_ = mat("print_white", "#D9DBDE", 0, 0.5, 0, None, 0)
     def top_z(n):
@@ -262,7 +273,7 @@ def shot(name, ar=0.75):
 SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "w_pe_barrel", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
 MODULE = ("cell_", "cell_tray", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_pack", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
 if __name__ == "__main__":
-    load(); wires(); pixels(); bms_glb(); decals(); stage(); print("objects", len(OBJ), flush=True)
+    load(); wires(); pixels(); bms_glb(); bms_fuses(); decals(); stage(); print("objects", len(OBJ), flush=True)
     for v in VIEWS:
         move({}); vis(); glow(0.8); sc.view_settings.exposure = 0.0
         if v == "hero":
