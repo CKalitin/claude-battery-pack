@@ -5,6 +5,10 @@ Blockers: vendors: Docan (MB-5), a confirmed NTS-400P-112 (MB-6: TRC, MEAN WELL 
 Next step: read the CAD run, post to MB-7; renders to MB-1; A2, LOAD+, P1a/P1b bends (pass 10 section 4).
 Last result: pass 10: 1 blocker (harness doc, fixed), 7 majors; doc fixes committed; CAD before it: 0 interferences.
 
+## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
+- **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
+- **22 Dec:** docs/schedule.md. Cells (MB-5), inverter (MB-6), BMS assembly time unknown at PCBWay, LED pixel lead 18 days, SCS 8-16 business days (order by about 3 Dec), no harness lead time.
+
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
 - main-battery-shunt-connector: finished and shut down.
