@@ -102,3 +102,33 @@ Solder two Keystone 3517 clips per fuse (BOM line "3517", 4 pcs), end stops outw
 | 3-4 days | 15-18 Dec | 16-21 Dec | 525.78 |
 
 - **Uncertain:** Christmas-season courier and customs; file/DFM review time; placement rotations and polarity not checked in their viewer; K1101 needs reflow <= 240 C and the paste default is "High temp." (ask, or hand-fit it too); whether they leave paste off the unfitted pads; rails have to be cut off (or depanel service priced); 2-assembled price not read; holiday working days unknown.
+
+## JLCPCB cart (2026-12-01, no checkout, no payment, nothing sent to staff; USD)
+Cart was empty before. Three items saved, total **759.44 merchandise**; the page showed UPS Saver **62.17** (3-5 business days) and coupons -9.00 applied by itself = 812.61, 4.50 kg; DHL 74.09 (2-4), FedEx 93.85 (4-6), Global Standard not offered (over 1.5 kg / 99 USD). Canada default, no address entered; duty and tax not shown. Page ship date 2026-12-09 for an order on 1 Dec, all items together; the whole cart waits for the slowest item.
+- **BMS bms-gerbers_Y9: Y9-9405566A (boards 118.34) + SMT026120164938-9405566A (assembly 292.79) = 411.13**, 5 made and 5 assembled, 2.59 kg on the quote. Assembly: setup 25.75, stencil 8.27, parts 151.03 (60 lines), feeders 86.80, SMT 5.81, placement confirmation 0.45, hand solder 3.61, manual 2.15, X-ray 8.25, packing 0.52, special 0.15. Build: PCB 3 days + assembly 5-6 days (saved); 4-5 days +49.63, 3-4 days +99.25.
+- Left out on purpose: the 8 hand lines of the section above and **K1101** (165 placements). Read back: 4 layers, 213.4 x 75 with rails, TG155, 1.6, black, white, ENIG 1 u", 1 oz / 1 oz, **via covering Plugged (Tented greyed out)**, 0.2 mm, Kelvin yes, no mark; Standard, top, rails by JLCPCB, **Confirm Parts Placement Yes** (with "do not confirm automatically" ticked; that tick is not shown in the read-back), depanel No, paste High temp., no bake, no remark, customs description "DIY - HS Code 902300" (my choice: a description is asked for; check it).
+- All parts as in the quote; J601 came up unticked and was ticked.
+
+**Placement viewer: our KiCad CPL did NOT match their library; the saved item uses a corrected scratch CPL** (`~/pcb-work/jlccart/bms-cpl-fix.xlsx`, made by fix.py; fab files untouched). Every change, then re-viewed in 2D with pin 1 marks on the silk marks:
+
+| Parts | KiCad CPL rotation | In the viewer | Saved |
+|---|---|---|---|
+| U401 | 0 | pin 1 lower left | 270 |
+| U601 | 0 | pin 1 lower left | 270 |
+| U701 | 180 | pin 1 upper right | 90 |
+| U801, U802, U1001, U1002, U1202 (SOT-23-5) | 0 | opposite corner | 180 |
+| U303 (SOT-223) | 0 | opposite corner | 180 |
+| D401, D402, D404, D801, D901, Q901-Q904 | 0 | opposite corner | 180 |
+| D1001, Q803 | 180 | opposite corner | 0 |
+| Q1003 | 270 | opposite corner | 90 |
+| J202, J203, J205 | 180, origin pin 1 | body over the board | 0, x/y = pad centre |
+| J206 | 0, origin pin 1 | body over the board | 180, x/y = pad centre |
+| R911 | origin pin 1 | 11.4 mm off | x 176.02 |
+| U501 | x 117.55 | 0.5 mm off | x 117.08 |
+| J601 | y 60.825 | pegs 1.2 mm off | y 59.575 (estimated from the viewer) |
+
+- Agree without change: J201, U1201, D302, D303, D802, D1002, D1201, L301 (no polarity). D403 is bidirectional. No electrolytics on the board.
+- **Not resolved, do not order before it is: D301 and D902 (SMAJ15A, TVS).** The viewer shows "+" at our pad 1 (cathode, +BATT / LOAD_P) and "-" at the other end; on the other diodes "+" is the anode. The model has no band, so either they are 180 off or the marks mean something else. Left at KiCad 0. Check in "Confirm Parts Placement" or ask JLCPCB. Not re-viewed after the fix: J203 (right edge), D301, D902, J601 pads up close.
+- Their viewer says "for reference only; check the final placement in DFM Analysis 4-6 hours after placing the order".
+- Dates if ordered 2 Dec (mine, business days, PCB and assembly in series, no holds): ship 14-15 Dec, UPS 17-22 Dec, DHL 16-21 Dec. With the page's shorter date moved one day (ship 10 Dec): DHL 14-16, UPS 15-17 Dec. Placement confirmation and file review add time, not counted.
+- Drafts auto-saved by the uploads: "bms-gerbers" (uncorrected CPL: do not order) and "led-gerbers-cart"; not deleted.
