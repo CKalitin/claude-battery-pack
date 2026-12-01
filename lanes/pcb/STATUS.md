@@ -2,7 +2,7 @@
 
 Current task: final quotes for the main order (flex with necks, LED at JLCPCB, BMS at PCBWay)
 Blockers: Chris: issue PCB-9 (which fuses are fitted on the flex); PCBWay: BMS file review 1-2 days
-Next step: upload LED (SK6805 BOM) and BMS (066c80a9) to NextPCB for quotes (Zep agreed to sponsor PCBA for both, 30 Nov); JLC 2-board LED quote with J1 F1 fitted; NextPCB flex quote; LED pixel rotation
+Next step: JLC LED quote, 2 boards, both sides with F1 and J1 fitted; upload both boards to NextPCB for Zep; NextPCB flex quote; LED pixel rotation; read PCBWay
 
 Last result: Zep sponsors PCBA for both boards (email 30 Nov); JLC LED 220.87 for 5; flex bare 75.53
 
