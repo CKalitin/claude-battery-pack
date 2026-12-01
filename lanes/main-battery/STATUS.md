@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: both checks (tie-hole web re-run; h5 copy) were stopped by the system for low memory at about 12:35-12:45 UTC; not restarted, ops asked.
+Current task: chained job (ops go-ahead): tie-hole web re-run, then the +5 mm deck copy; full_run.sh with run_summary verdicts.
 Blockers: Chris: MB-5, order the Docan cells (studs look too tall, ask again first?); MB-11, coat the tray and rails?; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
 Next step: read both runs; P1a, P1b bends; MB-5 and MB-11 answers; vendor replies. Weekly usage: stop at 82 %.
 Last result: CORRECTION: the 08:38 run had 1 failed rule I missed (deck-2 web 1.50 < 1.6); cause fixed in cad/run_summary.py (every failing line, missing stages; used by cad/full_run.sh and night.sh, docs/mech-process.md 8); web re-run going; A2 fixed, LOAD+ 2.8 x OD.
