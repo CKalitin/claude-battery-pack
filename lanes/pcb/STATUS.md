@@ -2,9 +2,9 @@
 
 Current task: fab plan PCBWay (BMS, LED) + NextPCB (flex), waiting on Zep
 Blockers: Chris: issue PCB-7 (send the Liam follow-up); Zep (NextPCB) reply; main-battery: D53 run; MB-13 fan choice (Chris)
-Next step: after Zep: NextPCB flex order for Chris to pay; LED no-hole board and any fan respin after main-battery clean run; PCBWay re-upload
+Next step: on Chris's Send: reply to Liam; after Zep: flex order for Chris to pay; LED no-hole after main-battery clean run and MB-13 fan
 
-Last result: JLCPCB cart read: 759.44 USD for BMS+LED+flex, 812.61 with UPS after coupon (stale LED and BMS parts, do not order); rotation table in bms fab-notes
+Last result: NextPCB BMS per-part leads read (14-27 wd with swaps, 11-16 hand-fit case); JLC form submitted; Liam follow-up in PCB-7 card
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
