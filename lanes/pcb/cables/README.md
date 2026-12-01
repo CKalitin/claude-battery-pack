@@ -62,3 +62,5 @@ main-battery:
 Chris:
 1. C01: who solders the shunt end? He makes no harness himself (W1, repeated by main-battery 2026-12-01), but H1 says he solders it.
 2. Consign the GV14 and the fan to NextPCB, or leave those two out of the order.
+
+**2026-12-01 14:30 UTC:** model values final in main-battery's clean model (574152d): P1a 200, P1b 320, P3 320, LOAD+ 110 max, LED 240, A2 250 ordered. Still provisional until connectors are confirmed on parts; tall-stud cells would move the GND ring end and flex tail.
