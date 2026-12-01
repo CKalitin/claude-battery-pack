@@ -28,6 +28,7 @@
 | 24 | "What are the sensors" | typed by Chris on issue PCB-9, 2026-12-01 | answered in the thread from the netlist | pcb | answered |
 | 25 | "If we're already soldering thermisters, I'd lean to also soldering the fuses. Though the best part is no part and I love LOVE the idea of the flex PCB being the fuse, but only if it won't require two runs. Any middle ground?" | typed by Chris on issue PCB-9, 2026-12-01 | middle ground answered with numbers (open solder gap + chip-fuse pads, one run); drawn after their yes | pcb | answered, asked in PCB-9 |
 | 26 | "I don't see the constriction in your CAD" | typed by Chris on issue PCB-9, 2026-12-01 | answered: it was not drawn; draft drawn on a copy (flex/draft-neck), DRC 0, found the back traces under the neck | pcb | posted, choice open |
+| 27 | "Wait we're doing all colours too?! I thought only white or nothing! Wow this is more than I expected! How does your cost decrease if we get rid of RBG" | typed by Chris on issue PCB-7, 2026-12-01 | answered with a cost table (RGB is not the driver; the per-pixel controller is); reasked with three options | pcb | answered, choice open |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |

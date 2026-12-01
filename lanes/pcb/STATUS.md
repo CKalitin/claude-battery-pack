@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: BMS 066c80a9 at PCBWay for review (W703793AS1P9 / T-1P10W703793A); flex and LED decisions with Chris
-Blockers: Chris: issue PCB-9 (fuse the flex taps), PCB-7 (swap LED pixel, dimmer); PCBWay: BMS file review 1-2 days
+Blockers: Chris: issue PCB-7 (which LED), PCB-9 (fuse the flex taps); PCBWay: BMS file review 1-2 days
 Next step: read PCBWay review, parts price and assembly time; then draw the PCB-9 choice and LED BOM swap once answered
 
 Last result: BMS fab files regenerated (066c80a9) and uploaded, 277.94 USD before parts; nothing ordered

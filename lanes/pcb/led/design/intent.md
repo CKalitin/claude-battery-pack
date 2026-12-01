@@ -35,3 +35,6 @@ WS2812B-2020 (LCSC lists 620 k of the V6 part; sheet read is V1.3, Adafruit copy
 
 ## Drop-in pixel (2026-12-01, Chris: "Holy shit the LEDs are expensive and long lead!!!!"; asked in PCB-7, not applied)
 OPSCO SK6805-EC20 (spec A2, 2021-01-20, LCSC file): land pattern, pin numbering, body, 5 mA class, VIH/VIL, T0H/T1H, supply and operating range equal to IN-PI20TAT5R5G5B (Inolux v1.3). Dimmer: 40-160 / 80-320 / 20-80 mcd against 200-400 / 300-500 / 50-100. LCSC 0.0684 USD at 500-2499, 4536 listed. Supersedes the WS2812B-2020 option (12 mA, different pads). Not compared: reflow, MSL, standby current. NextPCB lead time not quoted.
+
+## Colour, asked by Chris (2026-12-01, PCB-7)
+Chris expected "only white or nothing"; the RGB part was chosen on the pcb side (no request found). White-only with plain 0603 LEDs and matrix drivers: about 25-30 USD for 5 boards in parts against 434 (Inolux) or about 116 (SK6805-EC20), but a new board, firmware and a BMS connector change (two wires): not by 22 Dec. White shown on RGB pixels costs nothing.
