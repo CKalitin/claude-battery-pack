@@ -1046,6 +1046,17 @@
 				(embedded_fonts no)
 			)
 	)
+	(text "F1: 5000 A at 72 VDC (Bel 0680H, Feb 2025). Breaks a fault that returns through the LED ground. R1 limits DATA current if F1 is open or LED ground is raised."
+		(exclude_from_sim no)
+		(at 53.34 26.67 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5396a40b-b712-5b3f-b151-04ab8139fae3")
+	)
 	(text "5 V from the BMS eFuse (2.39-2.78 A). Idle 309 mA; all pixels flash blue (1.85 A) at power-up until the first frame. Firmware cap 5 W typ, 10 W peak."
 		(exclude_from_sim no)
 		(at 53.34 35.56 0)
@@ -1056,17 +1067,6 @@
 			(justify left)
 		)
 		(uuid "b3fc496b-26db-5f42-a8d4-6d63b527504f")
-	)
-	(text "F1: 1500 A at 150 VDC (Schurter SPT, 2014-06-16, UL note 2). Breaks a fault that returns through the LED ground. R1 limits DATA current if F1 is open or LED ground is raised."
-		(exclude_from_sim no)
-		(at 53.34 26.67 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "fc925155-c816-58a2-b4d1-cc63d120f837")
 	)
 	(wire
 		(pts
@@ -2336,7 +2336,7 @@
 				)
 			)
 		)
-		(property "Value" "5A 0001.2511.PT"
+		(property "Value" "5A 0680H5000-05"
 			(at 88.9 85.342 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2346,7 +2346,7 @@
 				)
 			)
 		)
-		(property "Footprint" "led:SPT_5x20_pigtail"
+		(property "Footprint" "led:Fuse_2410_Bel_0680H"
 			(at 88.9 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -2379,7 +2379,7 @@
 				)
 			)
 		)
-		(property "MPN" "0001.2511.PT"
+		(property "MPN" "0680H5000-05"
 			(at 88.9 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -2390,7 +2390,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Schurter"
+		(property "Manufacturer" "Bel Fuse"
 			(at 88.9 80.01 0)
 			(hide yes)
 			(show_name no)

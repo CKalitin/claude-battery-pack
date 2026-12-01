@@ -1,0 +1,4 @@
+(version 1)
+(rule "fuse_isolation"
+  (condition "(A.NetName == '/GND_IN' || A.NetName == 'GND_IN') && B.NetName == 'GND'")
+  (constraint clearance (min 1.0mm)))

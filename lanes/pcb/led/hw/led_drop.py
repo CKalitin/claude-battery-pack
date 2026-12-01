@@ -12,7 +12,7 @@ def polys(z):
         o = p.Outline(i); out.append(Polygon([(mm(o.CPoint(k).x), mm(o.CPoint(k).y)) for k in range(o.PointCount())], [[(mm(p.Hole(i, h).CPoint(k).x), mm(p.Hole(i, h).CPoint(k).y)) for k in range(p.Hole(i, h).PointCount())] for h in range(p.HoleCount(i))]).buffer(0))
     return out
 def solve(net):
-    L = {}; nz = [z for z in b.Zones() if z.GetNetname() == net][0]; lay = {pcbnew.F_Cu: [], pcbnew.B_Cu: []}; lay[nz.GetLayer()] += polys(nz)
+    L = {}; lay = {pcbnew.F_Cu: [], pcbnew.B_Cu: []}; [lay[z.GetLayer()].extend(polys(z)) for z in b.Zones() if z.GetNetname() == net]
     vias, src, snk = [], [], []
     for t in b.GetTracks():
         if t.GetNetname() != net: continue
@@ -25,7 +25,7 @@ def solve(net):
             c = (mm(p.GetPosition().x), mm(p.GetPosition().y)); bb = p.GetBoundingBox(); sh = shapely.box(mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
             for l in lay:
                 if p.IsOnLayer(l): lay[l].append(sh)
-            if f.GetReference() == ("J1" if net == "+5V" else "F1"): vias.append(c); src.append(c)
+            if f.GetReference() == ("J1" if net == "+5V" else "F1"): src.append(c); vias += [c] if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH else []
             elif f.GetReference().startswith("LED"): snk.append(c)
     x = np.arange(49, 211.5, G); y = np.arange(49, 316.5, G); X, Y = np.meshgrid(x, y, indexing="ij"); idx = {}; n = 0
     for l in lay:

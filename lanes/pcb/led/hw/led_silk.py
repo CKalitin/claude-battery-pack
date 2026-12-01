@@ -18,7 +18,7 @@ def text(s, y, z, h, search=0):
             if bb.GetTop() > MM(50.9) and bb.GetBottom() < MM(314) and bb.GetLeft() > MM(50.6) and bb.GetRight() < MM(209.4) and not any(bb.Intersects(q) for q, _ in hard): b.Add(t); hard.append((bb, 0)); return True
     print("no room for", s); return False
 for s, y, z in (("1", -68.7, 288.8), ("2", -78.4, 288.4), ("3", -68.6, 282.6), ("4", -76.9, 285.9)): text(s, y, z, 1.0, 3)
-t = pcbnew.PCB_TEXT(b); t.SetText("F1 T5A H 250V"); t.SetLayer(pcbnew.B_SilkS); t.SetMirrored(True); t.SetTextSize(pcbnew.VECTOR2I(MM(.8), MM(.8))); t.SetTextThickness(MM(.12)); t.SetTextAngleDegrees(90); t.SetPosition(pcbnew.VECTOR2I(MM(130 - 73.65), MM(350.9 - 262.0))); b.Add(t)   # beside the fuse body, still readable after assembly   # inside the fuse outline (tented vias only)
+text("F1 5A 0680H ON FRONT", -66, 270, .8, 14)
 text("J1 LED LINK 5V 2.8A MAX\n1 +5V    2 DATA\n3 GND    4 GND", -20, 211, 1.1, 60)
 text("CLAUDE BATTERY PACK\nFRONT LED BOARD  REV A\nC. KALITIN  2026-11", 0, 140, 1.4, 60)
 pcbnew.SaveBoard(f, b)

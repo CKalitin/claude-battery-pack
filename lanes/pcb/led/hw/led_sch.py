@@ -35,7 +35,7 @@ for k in range(0, 309, PER):
 r.place("J1", "Connector_Generic:Conn_02x02_Odd_Even", "0039300040", 30 * G, 30 * G, props={"Footprint": "Connector_Molex:Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal", "MPN": "0039300040", "Manufacturer": "Molex"})
 jx, jy = r.pin("J1", "2")
 r.stub("J1", "1", power="+5V", length=10.16); r.stub("J1", "3", label="GND_IN"); r.stub("J1", "4", label="GND_IN", length=7.62)
-r.place("F1", "Device:Fuse", "5A 0001.2511.PT", 48 * G, 52 * G, rot=90, props={"Footprint": "led:SPT_5x20_pigtail", "MPN": "0001.2511.PT", "Manufacturer": "Schurter"})
+r.place("F1", "Device:Fuse", "5A 0680H5000-05", 48 * G, 52 * G, rot=90, props={"Footprint": "led:Fuse_2410_Bel_0680H", "MPN": "0680H5000-05", "Manufacturer": "Bel Fuse"})
 r.stub("F1", "1", label="GND_IN"); r.stub("F1", "2", power="GND")
 r.place("R1", "Device:R_Small", "820", jx + 14 * G, jy, rot=90, props={"Footprint": "Resistor_SMD:R_1206_3216Metric", "MPN": "RC1206FR-07820RL", "Manufacturer": "Yageo"})
 lp = min(("1", "2"), key=lambda q: r.pin("R1", q)[0]); rp = "2" if lp == "1" else "1"
@@ -46,7 +46,7 @@ for n, x in (("C310", 80), ("C311", 92)):
 fx = 108 * G
 for j, kind in enumerate(("+5V", "GND")):
     r.power(kind, fx + j * 24 * G, 30 * G); r.power("PWR_FLAG", fx + j * 24 * G, 30 * G, rot=0 if kind == "GND" else 180)
-r.note("F1: 1500 A at 150 VDC (Schurter SPT, 2014-06-16, UL note 2). Breaks a fault that returns through the LED ground. R1 limits DATA current if F1 is open or LED ground is raised.", 20 * G, 10 * G)
+r.note("F1: 5000 A at 72 VDC (Bel 0680H, Feb 2025). Breaks a fault that returns through the LED ground. R1 limits DATA current if F1 is open or LED ground is raised.", 20 * G, 10 * G)
 r.note("5 V from the BMS eFuse (2.39-2.78 A). Idle 309 mA; all pixels flash blue (1.85 A) at power-up until the first frame. Firmware cap 5 W typ, 10 W peak.", 20 * G, 14 * G)
 for q, (s, ch) in enumerate(sheets):
     x, y = (20 + (q % 4) * 42) * G, (75 + (q // 4) * 24) * G

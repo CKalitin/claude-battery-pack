@@ -4,7 +4,7 @@ Rules: 1.0 mm for power copper (pads, pours, 5 V/GND tracks and vias), 0.5 for d
 import sys, os, pcbnew, shapely
 from shapely.geometry import Point, LineString, Polygon
 from shapely.ops import unary_union, polygonize
-b = pcbnew.LoadBoard(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "led.kicad_pcb"); mm = lambda v: v / 1e6; XY = lambda p: (mm(p.x), mm(p.y))
+F_, B_ = pcbnew.F_Cu, pcbnew.B_Cu; b = pcbnew.LoadBoard(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "led.kicad_pcb"); mm = lambda v: v / 1e6; XY = lambda p: (mm(p.x), mm(p.y))
 ed = [LineString([XY(d.GetStart()), XY(d.GetEnd())]) for d in b.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]; brd = max(polygonize(unary_union(ed)), key=lambda g: g.area); bnd = brd.exterior
 POW = {"+5V", "GND", "/GND_IN", "GND_IN"}; PAD_EXC = 0.95                     # pads are placed by the pixel grid: 0.95 at the edge columns
 NOTCH = [shapely.box(130 + a, 350.9 - d, 130 + c, 350.9 - z) for a, c, z, d in ((-81, -72.41, 182.44, 193.24), (72.41, 81, 182.44, 193.24), (-81, -72.41, 34, 45.4), (72.41, 81, 34, 45.4), (-5.4, 5.4, 34, 45.4))]
@@ -32,17 +32,36 @@ for n, c, g in items:
     for h in hole:
         if g.distance(h) < 4.999: bad.append(("standoff", n, c, round(g.distance(h), 2)))
 near = [k for k in exc]
-# fuse: nothing on GND under the GND_IN end cap (body y -79.7...-74.3, pin-1 end), spokes at F1.2 and J1.1
-box = shapely.box(130 - 80, 350.9 - 283, 130 - 74, 350.9 - 268.8)
-for z in b.Zones():
-    if z.GetIsRuleArea() or z.GetNetname() != "GND" or not z.IsOnLayer(pcbnew.B_Cu): continue
-    q = z.GetFilledPolysList(pcbnew.B_Cu)
-    for i in range(q.OutlineCount()):
-        o = q.Outline(i); g = Polygon([(mm(o.CPoint(k).x), mm(o.CPoint(k).y)) for k in range(o.PointCount())], [[(mm(q.Hole(i, h).CPoint(k).x), mm(q.Hole(i, h).CPoint(k).y)) for k in range(q.Hole(i, h).PointCount())] for h in range(q.HoleCount(i))]).buffer(0)
-        if g.intersection(box).area > .01: bad.append(("fuse", "GND pour", round(g.intersection(box).area, 2)))
+# fuse F1 (SMD, front): flood the copper from J1.3 and J1.4 by geometry (net names ignored). It may reach F1.1 and nothing else, so without F1 the board GND is off J1; GND_IN to GND >= 1.0 mm on each layer; nothing on F.Cu under the body
+cop = []                                                             # (layers, geometry, net, label)
 for t in b.GetTracks():
-    if t.GetClass() == "PCB_VIA" and t.GetNetname() == "GND" and box.buffer(mm(t.GetWidth(pcbnew.F_Cu)) / 2).contains(Point(XY(t.GetPosition()))): bad.append(("fuse", "GND via", XY(t.GetPosition())))
-for ref, num in (("F1", "2"), ("J1", "1")):
+    if t.GetClass() == "PCB_VIA": cop.append(({F_, B_}, Point(XY(t.GetPosition())).buffer(t.GetWidth(F_) / 2e6), t.GetNetname(), "via"))
+    else: cop.append(({t.GetLayer()}, LineString([XY(t.GetStart()), XY(t.GetEnd())]).buffer(t.GetWidth() / 2e6), t.GetNetname(), "track"))
+def psp(q):
+    return [Polygon([XY(o.CPoint(k)) for k in range(o.PointCount())], [[XY(h.CPoint(k)) for k in range(h.PointCount())] for h in (q.Hole(i, m) for m in range(q.HoleCount(i)))]).buffer(0) for i in range(q.OutlineCount()) for o in [q.Outline(i)]]
+for f in b.GetFootprints():
+    for p in f.Pads():
+        if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH:
+            for l in (F_, B_):
+                if p.IsOnLayer(l): ps = pcbnew.SHAPE_POLY_SET(); p.TransformShapeToPolygon(ps, l, 0, 5000, pcbnew.ERROR_INSIDE); cop += [({F_, B_} if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH else {l}, g, p.GetNetname(), f.GetReference() + "." + p.GetNumber()) for g in psp(ps)]
+for z in b.Zones():
+    if not z.GetIsRuleArea(): cop += [({z.GetLayer()}, g, z.GetNetname(), "zone") for g in psp(z.GetFilledPolysList(z.GetLayer()))]
+tr = shapely.STRtree([c[1] for c in cop]); reach = {i for i, c in enumerate(cop) if c[3] in ("J1.3", "J1.4")}; todo = list(reach)
+while todo:
+    i = todo.pop()
+    for k in tr.query(cop[i][1], predicate="intersects"):
+        if k not in reach and cop[i][0] & cop[k][0]: reach.add(int(k)); todo.append(int(k))
+got = sorted({cop[i][3] for i in reach} - {"zone", "track", "via"}); fine = got == ["F1.1", "J1.3", "J1.4"]
+if not fine: bad.append(("fuse", "copper from J1 ground pins reaches", got[:6]))
+gap = min((cop[i][1].distance(c[1]), c[3]) for i in reach for c in cop if c[2] == "GND" and cop[i][0] & c[0])
+if gap[0] < .999: bad.append(("fuse", "GND_IN to GND", gap))
+pd = {p.GetNumber(): p.GetBoundingBox() for p in b.FindFootprintByReference("F1").Pads()}; y1, y2 = mm(pd["1"].GetBottom()), mm(pd["2"].GetTop()); ub = shapely.box(mm(pd["1"].GetLeft()), y1 + .01, mm(pd["1"].GetRight()), y2 - .01)
+for c in cop:
+    if F_ in c[0] and c[1].intersection(ub).area > .01: bad.append(("fuse", "copper under the body", c[2], c[3]))
+f2 = next(c[1] for c in cop if c[3] == "F1.2"); g2 = [c[1] for c in cop if c[3] == "zone" and F_ in c[0] and c[2] == "GND" and c[1].intersects(f2)]; nv = sum(c[3] == "via" and c[2] == "GND" and any(q.contains(c[1].centroid) for q in g2) for c in cop)
+if nv < 6: bad.append(("fuse", "GND vias at F1.2", nv))
+print("fuse: copper reached from J1.3/J1.4 =", got, "gap to GND same layer %.2f mm (%s)" % gap, "GND vias at F1.2", nv)
+for ref, num in (("J1", "1"),):
     for p in b.FindFootprintByReference(ref).Pads():
         if p.GetNumber() == num and (p.GetLocalThermalSpokeWidthOverride() or 0) < 1000000: bad.append(("spokes", ref, num, p.GetLocalThermalSpokeWidthOverride()))
 smd = [(f.GetReference(), p) for f in b.GetFootprints() for p in f.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]

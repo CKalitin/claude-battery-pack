@@ -117,16 +117,18 @@ for r, z in (("C310", node(29, 0)[1]), ("C311", node(33, 0)[1])):
         if p.GetNetname() == "GND":
             q = p.GetPosition(); y, zz = q.x / 1e6 - 130, 350.9 - q.y / 1e6
             for dz in (-.5, .5): trk(G, .4, [(y, zz), (y + 1.5, zz + dz)]); via(G, (y + 1.5, zz + dz))
-# ---------- GND fuse F1 (Schurter SPT 5x20 pigtail, lies flat on the back along the left edge, leads in two empty grid cells, 31.1 mm apart)
-FX, FZ1, FZ2 = -77.0, node(31, 0)[1] - .2, node(27, 0)[1] - .2
+# ---------- GND fuse F1 (Bel 0680H5000-05, 2410 SMD on the front, vertical beside J1 pin 4; pad 1 = GND_IN on top). Lands: Bel 0680H p 4
+FX, FZ = -77.45, 279.7
 def fuse():
-    f = pcbnew.FootprintLoad(os.path.join(os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else HERE, "led.pretty"), "SPT_5x20_pigtail"); f.SetReference("F1"); f.SetValue("5A 0001.2511.PT"); f.SetFPID(pcbnew.LIB_ID("led", "SPT_5x20_pigtail")); b.Add(f); f.SetPosition(P(FX, (FZ1 + FZ2) / 2)); f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
-    for p in f.Pads():
-        p.SetNet({"1": GIN, "2": G}[p.GetNumber()])
-        if p.GetNumber() == "2": p.SetThermalGap(MM(.3)); p.SetLocalThermalSpokeWidthOverride(MM(1.5))
-    f.Value().SetVisible(False); f.Reference().SetVisible(False)
+    f = pcbnew.FootprintLoad(os.path.join(HERE, "led.pretty"), "Fuse_2410_Bel_0680H"); f.SetReference("F1"); f.SetValue("5A 0680H5000-05"); f.SetFPID(pcbnew.LIB_ID("led", "Fuse_2410_Bel_0680H")); b.Add(f); f.SetPosition(P(FX, FZ)); f.SetOrientationDegrees(270)
+    for p in f.Pads(): p.SetNet({"1": GIN, "2": G}[p.GetNumber()]); p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    pz = {p.GetNumber(): 350.9 - p.GetPosition().y / 1e6 for p in f.Pads()}; assert pz["1"] > FZ > pz["2"], pz
+    f.Value().SetVisible(False); f.Reference().SetLayer(pcbnew.F_Fab); f.Reference().SetTextSize(V(.5, .5)); f.Reference().SetTextThickness(MM(.08))
 fuse()
-trk(GIN, 2.4, [(-70.86, 284.4), (-75.06, 284.4)], B); trk(GIN, 2.4, [(-75.06, 284.4), (FX, FZ1)], B)
+FG = ((-79.0, 275.55), (-75.45, 275.55), (-75.45, 278.2), (-79.0, 278.2))                       # GND landing at F1 pin 2 (F.Cu), six vias to the plane; none in the pad
+FI = ((-79.0, 281.2), (-75.9, 281.2), (-75.2, 283.2), (-69.65, 283.2), (-69.65, 285.6), (-76.0, 285.6), (-77.2, 283.6), (-79.0, 283.6))   # GND_IN (F.Cu only): J1.3, J1.4, F1 pin 1
+FV = [(-78.7, 275.88), (-78.11, 275.88), (-77.52, 275.88), (-76.93, 275.88), (-76.34, 275.88), (-75.75, 275.88)]
+for v in FV: via(G, v)
 # ---------- data chain: A* on a 0.2 mm grid, F.Cu only
 GR = .2; NX, NZ = int(162 / GR) + 1, int(268 / GR) + 1; OY, OZ = -81.0, 34.0
 ix = lambda y, z: (int(round((y - OY) / GR)), int(round((z - OZ) / GR))); xy = lambda c: (OY + c[0] * GR, OZ + c[1] * GR)
@@ -158,6 +160,7 @@ for t in b.GetTracks():
     s0, e0 = t.GetStart(), t.GetEnd(); n = max(int(math.hypot(e0.x - s0.x, e0.y - s0.y) / 1e6 / .3), 1)
     for j in range(n + 1):
         y, z = (s0.x + (e0.x - s0.x) * j / n) / 1e6 - 130, 350.9 - (s0.y + (e0.y - s0.y) * j / n) / 1e6; r = t.GetWidth() / 2e6 if t.GetClass() != "PCB_VIA" else .3; mark(y, z, r, r, t.GetNetCode(), r=r)
+for _n, _a, _c, _d, _e in ((G, -79.0, -74.95, 275.05, 278.2), (GIN, -79.0, -75.9, 281.2, 283.6), (GIN, -76.0, -69.65, 283.2, 285.6), (None, FX - 1.6, FX + 1.6, 278.2, 281.2)): mark((_a + _c) / 2, (_d + _e) / 2, (_c - _a) / 2, (_e - _d) / 2, _n.GetNetCode() if _n else -1)
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 def route(code, s, t):
     S, T = ix(*s), ix(*t); m = 60                                       # search window: 12 mm round the two ends (bounds time and memory)
@@ -273,9 +276,13 @@ for _hy, _hz in STAND:
     for t in range(48): o.Append(P(_hy + 5.05 * math.cos(t * math.pi / 24), _hz + 5.05 * math.sin(t * math.pi / 24)))
     b.Add(k)
 zone(V5, F); zone(G, B)
-kz = pcbnew.ZONE(b); kz.SetLayer(B); kz.SetNet(GIN); kz.SetLocalClearance(MM(.3)); kz.SetMinThickness(MM(.25)); kz.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); kz.SetAssignedPriority(5); o = kz.Outline(); o.NewOutline()
-for y, zz in ((-78.9, 268.5), (-73.4, 268.5), (-73.4, 279.0), (-69.2, 279.0), (-69.2, 286.4), (-78.9, 286.4)): o.Append(P(y, zz))
-b.Add(kz)
+for _n, _pts in ((GIN, FI), (G, FG)):
+    kz = pcbnew.ZONE(b); kz.SetLayer(F); kz.SetNet(_n); kz.SetLocalClearance(MM(.3)); kz.SetMinThickness(MM(.25)); kz.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); kz.SetAssignedPriority(5); o = kz.Outline(); o.NewOutline()
+    for y, zz in _pts: o.Append(P(y, zz))
+    b.Add(kz)
+k = pcbnew.ZONE(b); k.SetIsRuleArea(True); k.SetDoNotAllowZoneFills(True); k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(True); k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False); ls = pcbnew.LSET(); ls.AddLayer(F); k.SetLayerSet(ls); o = k.Outline(); o.NewOutline()   # nothing on F.Cu under the fuse body between its pads
+for y, zz in ((FX - 1.6, 278.23), (FX + 1.6, 278.23), (FX + 1.6, 281.17), (FX - 1.6, 281.17)): o.Append(P(y, zz))
+b.Add(k)
 ds.m_MinResolvedSpokes = 1
 # ---------- every track and via must touch only pads of its own net (KiCad re-labels copper that touches a pad, which hides a short)
 bad = []

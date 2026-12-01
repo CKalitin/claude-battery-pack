@@ -188,7 +188,7 @@
 						(justify left)
 					)
 				)
-				(property "Value" "SK6805-EC20"
+				(property "Value" "IN-PI20TAT5R5G5B"
 					(at 0.33 -7.62 0)
 					(show_name no)
 					(do_not_autoplace no)
