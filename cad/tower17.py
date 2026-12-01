@@ -827,7 +827,7 @@ def deck1():
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     return t
 
-TIE_X = (-96.0, -47.0, -10.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up)
+TIE_X = (-88.0, -47.0, -10.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up)
 SHELF = (-104.0, 10.0, -33.2)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
 def side_pads():
     """4 rubber bumpers stuck inside the walls at deck-1 height: side stops for the module (D52)."""
