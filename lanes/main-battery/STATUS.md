@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: full run with pcb’s real flex outline in the model; pass 7 open items after.
+Current task: pass 7 items still open: SB175 flat side, slack, LOAD+ holder, motto, tight leads; waiting on quotes and replies.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: after the renders finish, fresh mechanics reviewer (pass 7: flex, deck-2 module, tie + holder, looks); then re-run with the diffuser fix; LOAD+ holder, lid leads, A2.
-Last result: FULL RUN PASSES (2026-12-01 00:57 UTC) on the pass-7 fixes: 0 interferences, holes, webs, clearance (rods–LED 3.00), assembly sweep. Files in scs_dxf match this run.
+Last result: FULL RUN PASSES with pcb’s real flex outline (2026-12-01 01:35 UTC).
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
