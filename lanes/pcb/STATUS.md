@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: none (docs, fab checks done); waiting on quotes and replies (PCB-7)
-Blockers: Liam and Zep: replies
+Current task: none; at 22:55 UTC no new vendor mail, waiting on quotes and replies (PCB-7)
+Blockers: PCBWay: audit of the rev C and REV B items; Liam and Zep: replies; NextPCB: flex tip 0.30 mm and neck widths unconfirmed (no one has asked them beyond the order note)
 Next step: read PCBWay's audit result (1-2 days), Liam and Zep replies, then bring the order choice to Chris
 
-Last result: cart quotes BMS 277.94, LED 618.68 (PCBWay, parts excluded), flex 207.71 (NextPCB); nothing ordered
+Last result: NextPCB verified the new flex files 22:01 UTC (not paid); cart quotes BMS 277.94, LED 618.68 (parts excluded), flex 207.71; nothing ordered
 Idle-ok: PCBWay audit (1-2 days), Liam and Zep replies, Chris on MB-16 (main-battery); no order allowed, until replies arrive (checked each checkpoint)
 
 ## Notes
