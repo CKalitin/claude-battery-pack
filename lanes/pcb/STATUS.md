@@ -2,7 +2,7 @@
 
 Current task: final quotes for the main order (flex with necks, LED at JLCPCB, BMS at PCBWay)
 Blockers: PCBWay: BMS file review 1-2 days
-Next step: LED pixel rotation check in JLCPCB viewer, final prices (flex at 0.10 mm, LED), PCBWay review
+Next step: NextPCB flex quote with 10 parts fitted (3/3 mil, RA); LED pixel rotation in JLCPCB viewer; read PCBWay BMS review
 
 Last result: neck flex adopted (bfb4f6e4, fab files regenerated); LED board carries SK6805-EC20 (10789528, gates pass)
 
