@@ -2,7 +2,7 @@
 
 Current task: final quotes for the main order (flex with necks, LED at JLCPCB, BMS at PCBWay)
 Blockers: PCBWay: BMS file review; main-battery: diffuser hole for the LED fuse
-Next step: helpers: pcb-PCB-7-fuse (SMD fuse on LED front), pcb-PCB-11-pcbway (PCBWay LED quote); then 2-board LED price, rotations, one table for PCB-11
+Next step: collect helpers: pcb-PCB-11-pcbway, pcb-PCB-7-fuse, pcb-PCB-7-jlc, pcb-PCB-9-nextpcb-flex; then one fab table for PCB-11
 
 Last result: sim posted (PCB-7); NextPCB BMS 668.86 USD, 19-29 working days, so BMS to PCBWay by Chris rule; helpers running
 
