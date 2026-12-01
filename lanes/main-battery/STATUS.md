@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: D53 v16-lite re-run in progress (MB-11); on the result: fix or post parts, price, height.
-Blockers: Chris: MB-13 fan choice (80 x 15 high / 50 / 40); Docan: MB-5 reply; inverter vendors: MB-6 replies (WI Automation receipt only)
-Next step: Read the v16-lite run verdict, post in MB-11, log D53 and ledger rows, re-render.
+Current task: v16-lite third check (queued in heavy-run), then the 80 mm fan in line .
+Blockers: Chris: MB-14 which LED connector end moves (or none); pcb: new flex outline; Docan MB-5; inverter vendors MB-6
+Next step: Read the v16-lite verdict and post in MB-11; build the 80 mm fan in the model, send pcb the final lengths and post positions.
 Last result: MB-13: 80 x 15 fits the same case (bounding-box scan, not a full run), BMS and flex unchanged; 3 moves needed. v16-lite third check waits in the heavy-run queue.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
