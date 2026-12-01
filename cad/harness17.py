@@ -88,9 +88,9 @@ def spline_tube(pts, r):
 PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
 R2 = math.sqrt(0.5)
 DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
-        "w_h2_bplus_a": (NY, NZ, 3), "w_h2_bplus_b": (PZ, NY, 3), "w_h2_load_a": (PX, PY, 2), "w_h2_load_b": (NY, NY, 4),
+        "w_h2_bplus_a": (NY, NY, 4), "w_h2_load_a": (PX, NY, 4),
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, NY, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
-        "w_h5_acsense_a": (PY, PX, 5), "w_h5_acsense_b": (NX, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
+        "w_h5_acsense_a": (PY, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, NZ, 8), "w_a2_ac_out": (PX, NZ, 5),
         "w_a3_pe_in": (NY, NZ, 5), "w_a3_pe_out": (NY, NZ, 5)}
 
@@ -107,7 +107,7 @@ BUNDLES = [("w_p1b", "w_p3"), ("w_h3_relay_86", "w_h3_relay_85"), ("w_a3_pe_in",
 
 def same_group(a, b):
     """wires that touch by design (splices, a cable splitting, shared terminal)."""
-    g = [("w_h5_acsense_b", "w_p1a")]
+    g = [("w_h5_acsense_a", "w_p1a")]
     return any(any(a.startswith(x) for x in k) and any(b.startswith(x) for x in k) for k in g)
 
 def length(pts):
@@ -195,16 +195,11 @@ def build(solids=True):
     # ------------------------------------------------ H2 power taps: B+ and LOAD+ -> J3 (right), node A GND + chassis -> JG (left), 18 AWG, fused at the source
     j3 = J["j3"]
     xl, xb, xg = j3[0] - 4.2, j3[0], j3[0] + 4.2
-    p["fuseholder_bplus"] = box(109.2, 119.6, -9.0, 6.0, 279.0, 318.6)              # vertical beside the BMS post (105, 7): one tie round both
-    a = [e_bp, (121.5, 10.0, 282.0), (120.0, 3.0, 272.0), (117.0, -1.0, 267.5), (114.4, -1.5, 270.5), (114.4, -1.5, 279.0)]
-    a2 = [(114.4, -1.5, 318.6), (114.0, -3.0, 323.0), (111.5, -14.0, 325.5), (111.5, -34.0, 327.5), (108.0, -48.0, 329.0), (xb + 1.5, -50.0, 329.8), (xb, -44.0, 329.9), (xb, j3[1], j3[2])]
-    La = wire("w_h2_bplus_a", a, rb(1, "18")); L = La + wire("w_h2_bplus_b", a2, rb(1, "18")) + 39.6
-    rec("H2", "B+: strap-top ring -> 5 A ATM holder -> J3-1", L, note=f"holder starts {La:.0f} mm from the ring")
-    p["fuseholder_load"] = box(84.0, 94.4, -72.7, -33.1, 291.0, 306.0)              # tied through the contactor's unused ear hole beside it (no part, hole not modified)
-    a = [e_load, (90.5, -42.0, 284.5), (92.0, -30.0, 285.0), (90.0, -24.2, 290.0), (89.3, -24.5, 297.0), (89.2, -33.1, 298.5)]
-    a2 = [(89.2, -72.7, 298.5), (89.4, -77.0, 301.0), (90.0, -77.0, 308.0), (91.5, -68.0, 320.0), (94.5, -52.0, 327.0), (xl, -46.0, 328.0), (xl, j3[1], j3[2])]
-    La = wire("w_h2_load_a", a, rb(1, "18")); L = La + wire("w_h2_load_b", a2, rb(1, "18")) + 39.6
-    rec("H2", "LOAD+: 2151 inverter-stud ring -> 2 A ATM holder -> J3-2", L, note=f"holder starts {La:.0f} mm from the ring")
+    # fuses are on the BMS board (Chris 2026-12-01: nothing on the wire); every unfused run <= 178 mm (W3)
+    a = [e_bp, (121.0, 10.0, 290.0), (117.0, -2.0, 306.0), (114.0, -16.0, 319.0), (111.5, -34.0, 326.0), (108.0, -48.0, 329.0), (xb + 1.5, -50.0, 329.8), (xb, -44.0, 329.9), (xb, j3[1], j3[2])]
+    rec("H2", "B+: strap-top ring -> J3-2 (5 A fuse on the board)", wire("w_h2_bplus_a", a, rb(1, "18")))
+    a = [e_load, (90.0, -44.0, 285.0), (92.0, -42.0, 300.0), (93.0, -46.0, 316.0), (94.5, -52.0, 327.0), (xl, -48.0, 329.0), (xl, j3[1], j3[2])]
+    rec("H2", "LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board)", wire("w_h2_load_a", a, rb(1, "18")))
     a = [e_gnd, (-133.0, -42.0, 270.0), (-126.0, -34.0, 288.0), (-104.0, -26.4, 290.6), (0.0, -26.4, 290.6), (14.0, -26.0, 298.0), (40.0, -24.6, 312.0), (90.0, -24.8, 313.0), (103.0, -27.0, 313.0), (xg + 2.5, -38.0, 313.0), (xg + 1.0, -46.0, 319.0), (xg, -45.0, 326.0), (xg, j3[1], j3[2])]
     rec("H2", "GND: node-A ring -> J3-6", wire("w_h2_gnd", a, rb(1, "18")))
 
@@ -231,11 +226,8 @@ def build(solids=True):
         pts = [(j6[0] + dx, j6[1], j6[2])] + tr[:3] + ([tr[3]] if n == "86" else []) + [(xp, 66.0, 297.0), (xp, 66.0, 286.0)]
         rec("H3", f"J6 -> relay pin {n}", wire(f"w_h3_relay_{n}", pts, rb(1, "22")))
     # H5: relay pin 30 is pack + whenever the relay is closed -> fused at the source (W3), 1 A ATM in an ATM-FHID (2026-11-29)
-    p["fuseholder_acsense"] = box(-130.0, -90.4, 67.0, 77.4, 312.0, 327.0)
-    a = [(j6[0] + 4.2, j6[1], j6[2]), (j6[0] + 4.0, 66.0, 321.0), (-76.0, 72.2, 319.5), (-90.4, 72.2, 319.5)]
-    a2 = [(-130.0, 72.2, 319.5), (-140.0, 68.0, 310.0), (-143.5, 57.0, 298.0), (-143.5, 57.0, 286.0)]
-    La, La2 = wire("w_h5_acsense_a", a, rb(1, "22")), wire("w_h5_acsense_b", a2, rb(1, "22"))
-    rec("H5", "J6-5 -> 1 A ATM holder -> relay pin 30 (AC sense piggyback)", La + 39.6 + La2, note=f"holder starts {La2:.0f} mm from pin 30")
+    a = [(j6[0] + 4.2, j6[1], j6[2]), (j6[0] + 4.0, 66.0, 321.0), (-78.0, 72.0, 319.5), (-110.0, 72.0, 318.0), (-132.0, 69.0, 314.0), (-143.5, 60.0, 302.0), (-143.5, 57.0, 286.0)]
+    rec("H5", "J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF)", wire("w_h5_acsense_a", a, rb(1, "18")))
     j7 = J["j7"]
     pts = [j7, (j7[0] - 2.0, 62.0, 321.0), (-87.0, 60.0, 316.0), (-100.0, 50.0, 308.0), (-101.0, 48.75, 292.0), (-94.0, 48.75, 292.0 + dz)]
     rec("H3", "J7 -> inverter CN301", wire("w_h3_cn301", pts, rb(2, "22")))

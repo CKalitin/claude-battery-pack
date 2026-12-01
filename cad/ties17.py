@@ -87,27 +87,6 @@ def place():
         hit, d = add("shelf", c, T, mem2, mem, skip=("deck2",))
         out.append(d); rep.append(f"shelf x {x}: {mem} hit {hit}")
         for n in mem: done[n].append(c)
-    # B+ ATM holder (vertical) tied to the BMS post (105, 7) at z 300
-    c = np.array([112.0, 1.0, 300.0]); T = np.array([0.0, 0, 1.0]); up, sd = frame(T)
-    pts = [(109.2, -9.0, 0.01), (119.6, -9.0, 0.01), (109.2, 6.0, 0.01), (119.6, 6.0, 0.01), (105.0, 7.0, 2.9)]
-    mem2 = [((np.array([x, y, 300.0]) - c) @ sd, (np.array([x, y, 300.0]) - c) @ up, r) for x, y, r in pts]
-    hit, d = add("bplus", c, T, mem2, ["fuseholder_bplus"], skip=("fuseholder_bplus", "bms_posts"))
-    out.append(d); rep.append(f"bplus holder to post: hit {hit}")
-    # AC-sense ATM holder tied to the relay bundle beside it (no structure in reach: 1 A, 22 AWG)
-    x0 = -112.0; c = np.array([x0, 68.0, 319.0]); T = np.array([1.0, 0, 0]); up, sd = frame(T)
-    mem2, mem = [((np.array([x0, y, z]) - c) @ sd, (np.array([x0, y, z]) - c) @ up, 0.01) for y in (67.0, 77.4) for z in (312.0, 327.0)], []
-    for n in ("w_h3_relay_86", "w_h3_relay_85"):
-        ii = int(np.abs(PT[n][:, 0] - x0).argmin())
-        if abs(PT[n][ii][0] - x0) < 2: mem.append(n); mem2 += [((e - c) @ sd, (e - c) @ up, R[n]) for e in PT[n][ii - 2:ii + 3]]
-    if mem:
-        hit, d = add("acsense", c, T, mem2, mem + ["w_h5_acsense_a", "w_h5_acsense_b"], skip=("fuseholder_acsense",))
-        rep.append(f"AC-sense holder to the relay bundle {mem}: hit {hit}")
-        if hit is None: out.append(d)
-    # LOAD+ ATM holder tied through the contactor's unused rear ear hole (101.15, -71.55), z 296..308.7
-    c = np.array([92.5, -71.5, 299.5]); T = np.array([0.0, 1.0, 0.0]); up, sd = frame(T)
-    mem2 = [((np.array([x, -71.5, z]) - c) @ sd, (np.array([x, -71.5, z]) - c) @ up, 0.01) for x, z in ((84.0, 291.0), (94.4, 291.0), (84.0, 306.0), (94.4, 306.0), (100.7, 291.0), (100.7, 309.0), (84.0, 309.0))]
-    hit, d = add("load", c, T, mem2, ["fuseholder_load"], skip=("fuseholder_load", "contactor"))
-    rep.append(f"LOAD+ holder to the contactor ear hole: hit {hit}"); out.append(d)
     for n in BUNDLES:
         p = PT[n]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; L = s[-1]; k = max(1, int((L - 40) // STEP) + 1); off = (L - STEP * (k - 1)) / 2
         for j in range(k):
