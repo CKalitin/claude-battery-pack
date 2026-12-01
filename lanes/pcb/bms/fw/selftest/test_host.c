@@ -105,6 +105,7 @@ int main(void) {
       bad += !st_rate_bad(&q); st_rate_tick(&q, 100, 0); bad += st_rate_bad(&q);
       for (int i = 0; i < 10; i++) { st_rate_tick(&q, 0, 0); }
       bad += !st_rate_bad(&q);                                                  /* silence */
+      { st_rate_t z = {0}; n++; for (int i = 0; i < 25000; i++) { st_rate_tick(&z, 0, 0); if (i >= 9 && !st_rate_bad(&z)) { bad++; break; } } }   /* silence stays a fault for hours */
       if (bad) { fails++; printf("FAIL rate: %d\n", bad); } }
     char buf[2048]; b = good(); h = H(&b); st_boot(&h, &r); size_t k = st_json(&r, buf, sizeof buf); n++; if (k >= sizeof buf || buf[k - 1] != '}') { fails++; puts("FAIL json"); }
     printf("%d checks, %d failures\n", n, fails); return fails != 0;
