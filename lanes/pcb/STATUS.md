@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: PCBWay BMS re-upload in progress (new cart item W703793AS1P7, files uploading); then NextPCB LED quote
+Current task: PCBWay BMS re-uploaded (new item P7, under review); NextPCB LED quote in cart (no order); review 3 recorded
 Blockers: none
-Next step: PCBWay file re-upload before any order; NextPCB LED quote (no order). Fallback: PCBWay BMS total
-Last result: BMS copper islands filled, fab files regenerated; LED board 0 open, strict edge gate passes
+Next step: read the PCBWay parts price and NextPCB J1+F1 prices tomorrow. Fallback: LED third review
+Last result: NextPCB LED 762.23 USD promo (962.23 list) for 5, J1 and F1 pending; PCBWay BMS 274.93 without parts
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
