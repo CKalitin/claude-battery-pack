@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: LED no-hole board building (queue); BMS connector order (PCB-15) waiting on B+ check; flex tail 2 (study) done
-Blockers: main-battery: B+ length for the LED-coil-power order (PCB-15); Liam and Zep replies
-Next step: LED gates and review after build; then BMS placement when locked
+Current task: BMS connector move (PCB-15): plan in lanes/pcb/bms/design/connector-move.md, placement next
+Blockers: Liam and Zep replies; main-battery full run with the new order
+Next step: placement script on a copy (J203-J205, F201/F202 turned, R911, eFuse group), then route and gates
 
 Last result: LED board without air holes live (md5 daa71b78), gates and planted faults pass, fab files redone
 Idle-ok: waiting on main-battery run, Liam, Zep, Chris (MB-14); usage limit to Wed 10:00
