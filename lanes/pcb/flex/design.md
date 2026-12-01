@@ -147,3 +147,21 @@ Supersedes every neck statement above (R3 method, 4 neck row, 5 neck row, 5a tim
   - **Neck:** the form parsed 3.937/5.906 mil (0.100/0.150 mm). 4/4 mil (0.102) is wider than that, so 3/3 is the class that covers it. 4/4 and 3/3 gave the same price. Tolerance on 0.10 mm: not read ⚠️, not confirmed by their engineers.
   - ⚠️ **The bare-board page silently reset** trace class to 6/6 and both stiffeners to "Not Required" when switching from assembly; I set them again. The price shown stayed 185.29 before and after, with 4/4 or 3/3 and with or without stiffeners; review may change it.
   - Not read: shipping for assembled boards, whether flex assembly is accepted at review, how parts over stiffeners are held.
+- **PCBWay, this version's size, bare and fitted (2026-12-01, signed in, flexible.aspx calculator, nothing uploaded, nothing saved, no item numbers):** 5 single pieces 446.5 x 86, 2 layers, polyimide, 0.2 mm, track >= 0.06 mm and hole/pad >= 0.15/0.35 (only choices), yellow coverlay, black print, ENIG 1U", 1 oz, bottom stiffeners PI 0.2 + FR4 0.2, E-test 100 %. Turnkey assembly, top side, no China substitutes, SMD count per board. All read back before the assembly prices.
+
+| [USD, 5 flexes] | Bare | + 5 thermistors each | + thermistors + 5 fuses each |
+|---|---|---|---|
+| Boards | 244.24 | 244.24 | 244.24 |
+| Assembly labour | - | 189.17 | 192.46 |
+| Member 1 % / order discount | -2.44 / - | -4.33 / -30.00 | -4.37 / -30.00 |
+| DHL Canada, 2-4 business days | 40.28 | 40.28 | 40.28 |
+| **Total shown (parts not included)** | **282.08** | **439.36** | **442.61** |
+| Parts cost, parts lead | - | not shown | not shown |
+| Build | 6-7 days (3-4: 303.07, 2-3: 347.97 boards) | assembly time not shown | not shown |
+
+  - Every price: "Final price is subject to our review". Assembly price excludes components; duties and VAT excluded. Origin of the -30.00 order discount not stated.
+  - Fuses add 3.29 labour (3.25 in the total), plus parts not shown.
+  - ⚠️ **Stiffeners probably not priced:** 244.24 was unchanged after clicking "without" (that click was not read back). Both stiffeners were set on the bottom; the PI side at J201 was assumed, not checked.
+  - ⚠️ **Neck:** PCBWay's table gives 0.12 mm minimum track/space at 1 oz (up to 150 x 150 mm); larger sizes are evaluated from the files, and they say a few traces beyond it can still be made. Our necks are 0.10 mm on a 446 mm part. Not confirmed by their engineers.
+  - Not in the form: rolled/adhesiveless copper, 25 um PI base, 25 um coverlay, neck tolerance, stiffener areas. They need the notes or files.
+  - The form dropped the part counts once when set by script (185.62 for blank counts); typed in, they read back.
