@@ -1,7 +1,7 @@
 # pcb status
 
-Current task: BMS islands done (52 ground vias, board 38a41502, all checks pass); LED board draft 3 passes all gates
-Blockers: none (PCBWay BMS file review is pending, parts price not in, but it stops no work)
+Current task: PCBWay BMS re-upload in progress (new cart item W703793AS1P7, files uploading); then NextPCB LED quote
+Blockers: none
 Next step: PCBWay file re-upload before any order; NextPCB LED quote (no order). Fallback: PCBWay BMS total
 Last result: BMS copper islands filled, fab files regenerated; LED board 0 open, strict edge gate passes
 
