@@ -42,7 +42,7 @@
 | C_OUT | GRM31CZ71C226ME15L 22 µF at J5 | |
 | D_OUT | **SS14-E3/61T** Schottky, OUT → GND (cathode OUT), `Diode_SMD:D_SMA` | datasheet §10.1: absorbs the negative spike from cable inductance on a short |
 
-Loss at 2 A: 4 × 0.047 = 0.19 W; θJA 65.6 °C/W → +12 K ✓. Drop at J5: 2 A × 47 mΩ = 94 mV + 22 AWG round trip (≈ 33 mΩ) ≈ 66 mV → ≈ 4.75 V at the LED board with a 4.90 V rail ✓.
+Loss at 2 A: 4 × 0.047 = 0.19 W; θJA 65.6 °C/W → +12 K ✓. Drop at J5: 2 A × 47 mΩ = 94 mV + 22 AWG round trip (≈ 33 mΩ) ≈ 66 mV + LED fuse F1 (20 mΩ: 100 mV max at 5 A) 40 mV → ≈ 4.70 V at the LED board, ≈ 4.66 V at the far pixel (board copper 33 + 3 mV) with a 4.90 V rail ✓.
 
 ## 5. Data buffer
 | Option | Verdict |

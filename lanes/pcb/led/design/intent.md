@@ -9,7 +9,7 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 | Outline | y ±80, z 36...300.9 (160 × 264.9 mm), 1.6 mm, notches at the shell screws | tower17 `_front_panel` |
 | Standoffs | 4 × M3 at (±46.69, 102.25), (±46.69, 164.5), hole Ø3.4 | spec §5 |
 | Heights | LED face ≤ 3.0 mm (diffuser gap, spacers on the standoffs); back 7.0 mm to the end plate below its top, free above | spec §5 |
-| Power | 5 V (≈ 4.75 V at the board) from the BMS eFuse, 2.39-2.78 A limit; firmware cap 5 W typical, 10 W peak | led-link.md |
+| Power | 5 V (≈ 4.70 V at the board at 2 A with F1, ≈ 4.66 V at the far pixel) from the BMS eFuse, 2.39-2.78 A limit; firmware cap 5 W typical, 10 W peak | led-link.md |
 | Data | one line, 5 V, 100 Ω at the BMS, cable ≈ 196 mm | led-link.md, spec §4 |
 | Connector | Mini-Fit Jr 2×2 0039300040, same pin map as J205: 1 5 V, 2 DATA, 3 GND, 4 GND; on the back, mates upward | owner rule "mini fits for everything" |
 | Assembly | NextPCB PCBA (sponsored), 2 layers, minimum 0603 passives, black mask ⚠️ | owner-requirements §6; black and 0603 were for the BMS, taken as the default here |
