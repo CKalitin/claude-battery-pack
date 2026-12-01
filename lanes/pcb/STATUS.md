@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: BMS on-board fuses done on the board (md5 9894ab56); waiting for main-battery's interlock reviewer; re-quote as a new item meanwhile
-Blockers: none on Chris; main-battery: fresh interlock review of 9894ab56
-Next step: upload the new BMS files to PCBWay as a new cart item (no order), read prices
+Blockers: main-battery: fresh interlock verdict on 9894ab56 (board frozen until then)
+Next step: apply the reviewer's findings (AC_SENSE to DDSG 0.30 mm first), then upload as a new PCBWay item
 
 Last result: F201/F202 on board, DRC 0/0/0, netdiff = fuses and J203 only, BOM and fab files regenerated
 
@@ -18,3 +18,5 @@ Last result: F201/F202 on board, DRC 0/0/0, netdiff = fuses and J203 only, BOM a
   - zero-holding-current inverter remote (latching relay);
   - BMS fab PCBWay, or possibly NextPCB;
   - HVC rev 1.0 is the schematic style reference.
+
+Idle-ok: board frozen for main-battery's interlock reviewer; re-upload held at its request, until the verdict

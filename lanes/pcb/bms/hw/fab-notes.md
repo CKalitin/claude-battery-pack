@@ -51,3 +51,6 @@ PCBWay rev B, calculator only (2026-11-30, no files uploaded, "final price subje
 
 ## Mounting hardware (main-battery, 2026-11-30; board unchanged)
 Posts under the board: **nylon** M3 hex, 5.0 AF. Top screws at H202, H203, H204: **nylon M3×10, no washer, head Ø5.6 (r 2.8)**. H201 alone is metal with its ring lug. **Do not fit steel screws or washers at H202-H204:** copper (+BATT on In2 at H202 and H204, GND elsewhere) starts 3.5 mm from the hole centre. Rev C: 4.0 mm copper keep-out at all four holes.
+
+## Fuses (F201, F202)
+Solder two Keystone 3517 clips per fuse (BOM line "3517", 4 pcs), end stops outward. The fuses (0001.2511 in F201, 0001.2507 in F202) are then pushed into the clips by hand: do not solder them.
