@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: draft renders (real board) running; then fresh mechanics review (flex, deck-2 module); LED board in pcb review.
+Current task: review pass 7 (mechanics + looks) running on the run that passed; last renders finishing; LED board at pcb review.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: after the renders finish, fresh mechanics reviewer (pass 7: flex, deck-2 module, tie + holder, looks); then re-run with the diffuser fix; LOAD+ holder, lid leads, A2.
-Last result: run passes except diffuser edge web 1.00 mm (edge holes now Ø5, unverified in a full run); renders with the real BMS board running.
+Last result: bend report made fair (single-wire rule for loose bundles): 12 of 26 under 3 × OD; worst A2 1.2, LOAD+ b 1.5, P3 1.6.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
