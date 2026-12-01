@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: morning render set posted (MB-12, 47 images, 12:13 UTC).
+Current task: two queued checks: (1) A2 and LOAD+ bends on the main model; (2) a copy (~/.cache/h5) with 20 mm deck standoffs for tall cell studs (pack 5 mm taller, 415.5 mm; terminal to deck 18.0 mm instead of 13.0).
 Blockers: Chris: MB-5, order the Docan cells (studs look too tall, ask again first?); MB-11, coat the tray and rails?; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
-Next step: bends A2, LOAD+, P1a, P1b (next CAD batch); MB-5 and MB-11 answers; stud height changes deck 1 (about +5 mm); vendor replies. Weekly usage: stop at 82 %.
+Next step: read both runs; P1a, P1b bends; MB-5 and MB-11 answers; vendor replies. Weekly usage: stop at 82 %.
 Last result: full run passes (08:38 UTC); 42 renders done; MB-12 in review.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
