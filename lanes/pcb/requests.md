@@ -33,6 +33,9 @@
 | 29 | "Why not have the copper neck always connect? it's the default and then we go to chip if required" | typed by Chris on issue PCB-9, 2026-12-01 | flex drawn with the neck connected, chip pads as fallback, back traces clear of the neck, DRC 0; same batch tested before it goes on the pack | pcb + main-battery | drawn as a draft (DRC 0), posted; main-battery tab check next |
 | 30 | "\"a day more layout\"? We'll do flex with both, chip fuses (manual isn't too bad if fab is expensive, but if fab is like $1 CAD per component go fab)" | typed by Chris on issue PCB-9, 2026-12-01 | flex with neck and chip pads on file; fab price per fitted part read against 1 CAD | pcb | JLC bare 75.53 USD; assembly price not obtained; NextPCB quote next |
 | 31 | "any other decosting methods? Can we try to sponsor this with Next or PCBWay?" | typed by Chris on issue PCB-7, 2026-12-01 | answered with sponsor history, cost table and a draft (not sent); send decision asked | pcb | asked |
+| 32 | "PCBWay did not decline, we did. 2 isntead of 5 is a gerat idea. What is OSP?" | typed by Chris on issue PCB-7, 2026-12-01 | OSP answered, record corrected; 2-board JLC quote | pcb | OSP answered; 2-board quote not done |
+| 33 | "Don't send an email with more context than he needs, he likely doesn't do fab and info on previously selected LEDs likely doesn't matter to him. Just confirmation that we can get both sponsored. Maybe he already said yes?" | typed by Chris on issue PCB-10, 2026-12-01 | Zep's answer found: yes to PCBA for both boards (30 Nov); short note to Zep only when there are order numbers, only on their word | pcb | answered; NextPCB uploads next |
+| 34 | "two hand sodlered parts?!" | typed by Chris on issue PCB-7, 2026-12-01 | why J1/F1 were off the JLC list, and fab-fit options | pcb | answered; fit price at JLC not read |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
