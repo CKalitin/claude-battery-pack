@@ -56,3 +56,5 @@ Posts under the board: **nylon** M3 hex, 5.0 AF. Top screws at H202, H203, H204:
 
 ## Fuses (F201, F202)
 Solder two Keystone 3517 clips per fuse (BOM line "3517", 4 pcs), end stops outward. The fuses (0001.2511 in F201, 0001.2507 in F202) are then pushed into the clips by hand: do not solder them.
+
+**PCBWay, board md5 066c80a9 (2026-12-01):** new cart item **W703793AS1P9** (boards) and **T-1P10W703793A** (assembly), files uploaded (gerbers, BOM, CPL, assembly drawing), state "Being reviewed" / "Subject to audit". Options read back: 4 layers, 213.4 x 65, 1.6 mm, S1000H TG150, 4/4 mil, 0.2 mm hole, black, white print, ENIG 1 u", tented, 1 oz outer, 1 oz inner, layers F/In1/In2/B, qty 5; turnkey, top side, 69 unique, 169 SMD, 4 BGA/QFP, 12 through-hole, no substitutes, 3517 clip note. Boards 117.70 + assembly 163.05 - 2.81 member, shipping 28.95 fully discounted = **277.94 USD before parts**, boards 4-5 days, assembly time not shown, review 1-2 days. Items W703793AS1P7/T-1P8 and W703793AS1P5/T-1P6 hold old files: do not order. Nothing ordered.

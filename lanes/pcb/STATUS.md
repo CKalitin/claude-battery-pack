@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: BMS 066c80a9 (pass 9 N1, N3 done) waiting for the short re-look; 3-week schedule
-Blockers: Chris: issue PCB-9 (how the flex taps are fused), PCB-7 (swap LED pixel, dimmer); main-battery: re-look at N1-N3 on BMS 066c80a9
-Next step: NextPCB LED re-quote (draft 4, 6/6 mil, J1 and F1 out, stocked pixel); BMS fab files on pass
+Current task: BMS 066c80a9 at PCBWay for review (W703793AS1P9 / T-1P10W703793A); flex and LED decisions with Chris
+Blockers: Chris: issue PCB-9 (fuse the flex taps), PCB-7 (swap LED pixel, dimmer); PCBWay: BMS file review 1-2 days
+Next step: read PCBWay review, parts price and assembly time; then draw the PCB-9 choice and LED BOM swap once answered
 
-Last result: BMS N1, N3 edited (DRC 0 errors), documents N2, N4, N5 done
+Last result: BMS fab files regenerated (066c80a9) and uploaded, 277.94 USD before parts; nothing ordered
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
