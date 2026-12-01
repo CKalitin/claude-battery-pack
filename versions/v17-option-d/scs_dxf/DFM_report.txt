@@ -35,7 +35,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
   chg_bracket flat 32.97, bend line 14.74; holes to bend line 8.0 and 10.5 mm (SCS rule ⚠️ unread for .063)
 --- webs: least distance between any two cut loops, and holes that break out of the outline
   deck1: least web 1.62 mm (rule used 1.6) OK
-  deck2: least web 1.50 mm (rule used 1.6) FAIL
+  deck2: least web 1.70 mm (rule used 1.6) OK
   g10_bay: least web 1.75 mm (rule used 1.6) OK
   bus_mod_pos: least web 3.13 mm (rule used 2.0) OK
   bus_mod_neg: least web 2.23 mm (rule used 2.0) OK
