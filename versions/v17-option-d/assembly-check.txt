@@ -1,10 +1,10 @@
 v17 top-down assembly check (cad/assembly_v17.py). Rigid parts swept out along their insertion path through
 everything installed before; screws/nuts get a driver or socket path (tool OD in mm).
 
-[0 shell: body halves, rear plate] 5 parts (reference: open body)
+[0 shell: body halves, rear plate] 6 parts (reference: open body)
 [1 pack module (bench) lowered into the body] 32 parts; sweep 360 mm: CLEAR  (serrated-flange bolts (DIN 6921, M8 node A, M10 5191) up through the two strap flanges before the straps go on; epoxy bead in the hex pockets on the bench; the two flange bolts: Kapton until the nuts are on)
     driver on screws_term (16 screws): clear
-[2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) lowered; 7 screws into the module standoffs] 19 parts; sweep 360 mm: CLEAR  (flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides)
+[2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) lowered; 7 screws into the module standoffs] 21 parts; sweep 360 mm: CLEAR  (flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides)
     driver on screws_deck1 (7 screws): clear
 [2b C13 into the charger (slides in along -x after the deck-1 screws)] 1 parts; sweep 360 mm: CLEAR
 [3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front] 6 parts; sweep 360 mm: CLEAR  (front plate still off)
@@ -27,19 +27,19 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeB: clear
     socket 18.0 mm on nut_2151_inv: clear
-[13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 30 parts; sweep 80 mm: CLEAR
+[13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 31 parts; sweep 80 mm: CLEAR
     nut driver 10 mm x 60 mm along +x on imd_nut: clear
-[14 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 6 parts; sweep 150 mm: CLEAR
+[14 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 7 parts; sweep 150 mm: CLEAR
     socket 15.0 mm on nut_foot: clear
     socket 18.0 mm on nut_strap_top: clear
 [15 PE lug on the front +y screw (star washer, ring, nut)] 5 parts; sweep 80 mm: CLEAR
     nut driver 10 mm x 60 mm along -x on pe_nut: clear
 [16 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close] 14 parts; sweep 120 mm: CLEAR  (unplug J8 first if the lid has to leave the bench)
 [service] lid off (lid, its connectors and leads beside the pack): each MRBF fuse lifts 150 mm after only its own nut, lug and leads move
-    bs5191_fuse_0 (moved: strap_main, nut_strap_top, nut_foot, ring_pos_bplus, w_ring_bplus, w_h2_bplus, fuseholder_bplus): CLEAR
+    bs5191_fuse_0 (moved: strap_main, nut_strap_top, nut_foot, ring_pos_bplus, w_ring_bplus, w_h2_bplus): CLEAR
     bs2151_fuse_0 (moved: nut_2151_chg, lug_pos_chg, w_p1b): CLEAR
-    bs2151_fuse_1 (moved: nut_2151_inv, lug_pos_inv, w_p3, ring_pos_load, w_ring_load, w_h2_load, fuseholder_load): CLEAR
+    bs2151_fuse_1 (moved: nut_2151_inv, lug_pos_inv, w_p3, ring_pos_load, w_ring_load, w_h2_load): CLEAR
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(299 s)
+(216 s)
