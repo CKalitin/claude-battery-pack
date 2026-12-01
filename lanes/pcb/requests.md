@@ -77,6 +77,7 @@
 | 73 | "We can send it out today, not Dec 3-4. Let’s just ask about “relaxed timeline” not a specific date" | typed by Chris on issue PCB-7, 2026-12-01 | email redrafted; sent on his tap | pcb | draft shown |
 | 74 | "What is the process for PCBA like? Search online. If, eg. They don’t have the proper components in stock so they inform me and ask if I’d like to not have them in?" | typed by Chris on issue PCB-7, 2026-12-01 | answered from PCBWay's own help pages with sources; email line added | pcb | done; email asked |
 | 75 | "Decision: Send" | typed by Chris on issue PCB-7, 2026-12-01 (Liam follow-up) | email sent verbatim | pcb | sent 2026-12-01 |
+| 76 | "You don't have to move the orange fan off to the side. Keep it in line with charger and inverter and coordinate with PCB to change flex dimensions" | typed by Chris in main-battery's chat, relayed 2026-12-01 | new flex outline around the 80 mm fan (keep-outs from main-battery), J201/BMS/taps unchanged; drop, price, review and coupon cost stated; no fab files until its full run passes with it | pcb | helper designing |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |

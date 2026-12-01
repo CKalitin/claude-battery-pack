@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: fab plan PCBWay (BMS, LED) + NextPCB (flex), waiting on Zep
+Current task: flex tail redesign for the 80 mm fan (Chris); fab replies
 Blockers: Liam (PCBWay) and Zep (NextPCB) replies; main-battery: D53 run; Chris: MB-13 fan
-Next step: on replies bring them to PCB-7; after Zep: flex order for Chris to pay; LED no-hole after clean run and fan
+Next step: helper pcb-MB-13-flex designs the flex tail around the fan; replies from Liam and Zep; LED no-hole after main-battery clean run
 
 Last result: board renders redone black/orange (lanes/pcb/renders); Liam follow-up sent 1 Dec
-Idle-ok: waiting on Liam and Zep replies, Chris (MB-13 fan) and main-battery D53 run
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
