@@ -5,7 +5,8 @@
 - PCBA: 309 pixels, 309 × 100 nF, R1, 2 × 22 µF, all on the front, two pixel rotations (0° and 180°): check the first article against the datasheet pin 1 (VDD).
 - **Reflow peak ≤ 240 °C**; pixels MSL-sensitive: use within 72 h of opening, bake 60 ± 5 °C 24 h if not (Inolux v1.3 p 10-11).
 - **F1 is now an SMD fuse on the front** (Bel 0680H5000-05, 2410, 2026-12-01): reflowed with the rest, no substitutes. JLCPCB has 0 stock; NextPCB 7-18 days.
-- J1 (Mini-Fit 2x2) is on the back: through-hole after reflow, by the fab where offered. **Mask pixel 1 and pixel 41 (0.45 and 0.98 mm from J1 joints); iron limits (260 C, 5 s, Inolux p 12) apply to the pixels only.**
+- J1 (Mini-Fit 2x2) is on the back: through-hole after reflow, by the fab where offered. **Mask pixel 1 and pixel 41 (0.45 and 0.98 mm from J1 joints); iron limits (260 C, 5 s, Inolux p 12) apply to the pixels only. Shield F1 too when J1 is soldered (J1.4 annulus to F1.1 is 0.25 mm, same net) and inspect F1.1 after.**
+- The **0680H5000-01** is the same silver-cap fuse in a 1000 reel: allowed.
 - Panel: 5 mm rails on both 264.9 mm sides, mouse-bite tabs clear of the notches; 3 fiducials on the board (F.Cu 1 mm, mask 2 mm).
 - Not checked by any fab: mask webs at 0.5 mm pads, J1 tails into the 3.0 mm diffuser gap.
 
@@ -61,3 +62,6 @@ Calculator, USD, parts NOT included ("final price subject to review", no duty or
 - ⚠️ The reflow, bake and iron limits come from the Inolux sheet (old pixel), not read in the SK6805 sheet. The bullets at the top of this file still describe the old Schurter fuse on the back; they were not put on the item. Old order group GE8174263 not touched.
 
 **Checked 2026-12-01:** OPSCO SK6805-EC20 sheet: solder-heat test 260 C, 10 s, 3 times; storage/bake limits and MSL not stated, so the 240 C / 72 h / bake line above stays as the conservative choice (Inolux figures, not confirmed for OPSCO).
+
+
+**Superseded:** any line above that puts F1 (Schurter 0001.2511) on the back, or lists its lead bend, or lists it as pending. Since 2026-12-01 F1 is the Bel SMD on the front. `fab-sk6805/` (JLCPCB) leaves J1 and F1 out on purpose: **a board from that set has no LED ground until F1 is fitted.**

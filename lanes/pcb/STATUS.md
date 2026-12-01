@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: night plan (ops): fab-ready sets, renders, firmware self-test; PCB-7 replies
-Blockers: Liam (PCBWay), Zep (NextPCB): replies to 1 Dec emails; PCBWay: BMS assembly audit; main-battery: cable lengths
-Next step: helper pcb-PCB-7-two saving LED to NextPCB cart with notes; then one independent review of the LED fuse change (pcb-review); firmware ADC and brown-out stubs
+Blockers: Zep (NextPCB) reply; PCBWay: BMS assembly audit; main-battery: cable lengths, diffuser window cut held
+Next step: JLCPCB partial-BMS price (helper), then the BMS options card in PCB-7; firmware ADC and brown-out stubs; LED on next spin: F1 silk, double two vias
 
 Last result: LED front SMD fuse live (2772da75), fab sets and renders done (lanes/pcb/renders), 2026-12-01
 

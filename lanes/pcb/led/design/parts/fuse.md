@@ -34,3 +34,11 @@ Front position search (helper, 2026-12-01, paused for usage; not in the live fil
 - Left: run_led.sh via heavy-run, gates.sh, planted-fault test of the new gate, led_drop.py, intent.md/fab-notes.md/bringup.md, fab.py (it deletes fab/*.xlsx and led-gerbers.zip and does not remake them), render, PCB-7 post.
 
 **Live 2026-12-01 (led.kicad_pcb md5 2772da7584b602987bab799038c9d42d):** GND landing narrowed to z 275.55...278.2, y -79.0...-75.45 with six vias in a row below the pad (first build cut off LED42 +5 V; second put vias in the pad; the gate caught both). Gates pass, led_drop 33 / 3 mV at 2.0 A, planted faults bypass / via / near track / missing vias / GND bridge all caught. Not independently reviewed.
+
+**Independent review 2026-12-01 (fresh helper, no DRC run): 0 blocker, 1 major (main-battery's diffuser window not in the CAD yet), isolation holds.** Limits to know:
+- Faults of 5-10 A may not clear: Bel says not for use at 100-200 % of rating (may overheat or desolder; 200 % blows in <= 120 s). A resistive chassis fault can sit there. Not covered.
+- A metal sliver across the caps (reachable through the front-plate hole over F1) would bypass the fuse unseen.
+- The 33 / 3 mV drop excludes the fuse: 26 mohm cold is 52 mV at 2.0 A, more warm.
+- Two +5 V vias carry 1.0-1.1 A each (not from this change); double them on the next spin.
+- F1 has no silk label on either side (no room); its reference is on F.Fab only.
+
