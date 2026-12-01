@@ -2,7 +2,7 @@
 
 Current task: one fab plan for all three boards (PCB-7); LED front-fuse board build
 Blockers: Liam (PCBWay), Zep (NextPCB): replies to 1 Dec emails; PCBWay: BMS assembly audit; main-battery: cable lengths
-Next step: upload BMS (5 assembled), LED (after fuse build) and flex (5 bare) at NextPCB for Zep; check Gmail for replies each checkpoint; helpers pcb-PCB-7-two, pcb-PCB-7-cables
+Next step: pcb-PCB-7-two saving BMS (5) and flex (5) to the NextPCB cart for Zep; LED after fuse build; pcb-PCB-7-cables; check Gmail each checkpoint
 
 Last result: sponsor emails to Liam and Zep sent 2026-12-01 (Chris approved)
 
