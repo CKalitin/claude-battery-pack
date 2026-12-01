@@ -1,6 +1,8 @@
 # BMS board rev B: fab and assembly notes (PCBWay / NextPCB turnkey PCBA)
 
-Board `bms.kicad_pcb` md5 **066c80a9109cc66e0483746f0493488e** (2026-12-01: on-board fuses F201/F202, review passes 8 and 9; supersedes 38a41502 and every file at PCBWay/NextPCB). Fab files regenerated from this md5 (main-battery GO, 2026-12-01).
+Board `bms.kicad_pcb` md5 **71ce37f2001a6b5575e4ba89a00e4802**, rev C, 2026-12-01: layout A (J203, J204, J205 and R911 moved, LED and coil nets re-routed; reviewed on 881f18ce, which differs only in the rev C silk text), black mask, 0 errors; CPL differs from the previous set in those four parts only, BOM unchanged. **Every cart item (PCBWay, NextPCB, JLCPCB) holds the superseded rev B board: don't order those.** Rules added to the .dru and proven with planted faults (`gen/pass5`).
+
+Earlier: Board `bms.kicad_pcb` md5 **066c80a9109cc66e0483746f0493488e** (2026-12-01: on-board fuses F201/F202, review passes 8 and 9; supersedes 38a41502 and every file at PCBWay/NextPCB). Fab files regenerated from this md5 (main-battery GO, 2026-12-01).
 
 Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01: 52 ground vias added to fill empty pockets and double-tie small ground islands, `gen/islands.py`, Chris; nothing else changed from 7a54acfe62cb41c3bfd69da63af60370). **PCBWay: new item W703793AS1P7 + T-1P8W703793A holds the 38a41502 files (2026-12-01, under review); the old W703793AS1P5 is still in the cart with the 7a54acfe files: do not order it. NextPCB still holds the old files.** Fab files (2026-12-01, `gen/fab.py`, which works on a copy). **Quotes only: no order without Chris.** Reviews: docs/reviews/chris-review-pass3, 4 and 6. Copper is the board file's only: `floor.py` and `route.py` no longer reproduce it (gen/pass4/README.md).
 
@@ -18,7 +20,7 @@ Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01:
 | Mask web | every pad gap ≥ 0.22 mm: "keep webs between 0.5 mm pitch pads, please confirm" |
 | Thermal spokes | outer GND pours, 0.5 mm (1.0 on plated-through), full on Q802, U301, U501, U303, U1201, TVS, J202.5 |
 | H201 | plated M3, CHASSIS, no mask on both pads; copper-free r 4.5. H202-H204 unplated |
-| Silk | "BMS rev B 2026-11", 178 references |
+| Silk | "BMS rev C 2026-12", 178 references |
 | Fiducials | 3 global |
 | Impedance control | none |
 | Quantity | 5 assembled |

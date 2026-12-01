@@ -58,7 +58,7 @@ def main():
     b0.GetDesignSettings().SetAuxOrigin(pcbnew.VECTOR2I(e.GetLeft(), e.GetBottom()))
     tb = b0.GetTitleBlock()
     tb.SetTitle("Claude battery pack BMS")
-    tb.SetRevision("B")                      # Gerber job file (ENIG goes on the order form)
+    tb.SetRevision("C")                      # Gerber job file (ENIG goes on the order form)
     pcbnew.SaveBoard(PCB, b0)
     shutil.rmtree(OUT, ignore_errors=True)
     g = os.path.join(OUT, "gerbers")
