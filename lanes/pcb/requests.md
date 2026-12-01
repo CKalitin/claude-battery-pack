@@ -27,6 +27,7 @@
 | 23 | "Aren't we reconsidering the in flex PCB fuses right now?" | typed by Chris on issue PCB-8, 2026-12-01 | answered in thread (pcb had dropped them on its own reading of "Reevaluate"); fuse choice asked again in PCB-8 | pcb | asked |
 | 24 | "What are the sensors" | typed by Chris on issue PCB-9, 2026-12-01 | answered in the thread from the netlist | pcb | answered |
 | 25 | "If we're already soldering thermisters, I'd lean to also soldering the fuses. Though the best part is no part and I love LOVE the idea of the flex PCB being the fuse, but only if it won't require two runs. Any middle ground?" | typed by Chris on issue PCB-9, 2026-12-01 | middle ground answered with numbers (open solder gap + chip-fuse pads, one run); drawn after their yes | pcb | answered, asked in PCB-9 |
+| 26 | "I don't see the constriction in your CAD" | typed by Chris on issue PCB-9, 2026-12-01 | answered: it was not drawn; draft drawn on a copy (flex/draft-neck), DRC 0, found the back traces under the neck | pcb | posted, choice open |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
