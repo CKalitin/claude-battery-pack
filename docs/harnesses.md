@@ -188,3 +188,8 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. 20 ties modelled (`ca
 - Chris: vendor. Loombotic ≈ $2,245 vs NextPCB ≈ $495 (estimate, or $0 if Zep sponsors) vs PCBWay (unquoted).
 - ⚠️ Parts still to pick: lid C14 inlet, NEMA 5-15R outlet, push-button, NTC lead, U.FL antenna (with their terminals).
 - ⚠️ Confirm: Tesla J1 housing, relay coil tab size, fan lead wires and length, NPB-360 TB wire range for 10 AWG.
+
+## LED / J6 / J3 mis-mate rule (pcb review 3, 2026-12-01)
+- The LED cable (2×2, J5) can reach J206 (2×3, ≈ 94 mm from J205) and J203. Whether a 2×2 housing can seat in a 2×3 is not decidable from the drawings; if it did, B+ would land on the LED 5 V pin (pixels destroyed) or put ≈ 11 mA into DATA. **Bring-up step 12 tests it unpowered before any power.**
+- Until tested: the LED cable gets **orange** wires/labels ("LED ONLY, 2 x 2, J5") and its length is kept to 230 mm so it reaches J5 and the LED board only; J6 (relay) is yellow, J3 power red. Silk on the BMS names every destination (pcb).
+
