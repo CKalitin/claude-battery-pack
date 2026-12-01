@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: none running; P3 lug angle at 224 deg failed the assembly check (fuse lift-out), reverted to the CLEAN model (574152d).
+Current task: none running; main model CLEAN (574152d); waiting on Chris and vendors (checked 15:09 UTC).
 Blockers: Chris: MB-5, order the Docan cells (studs look too tall, ask again first?); MB-11, coat the tray and rails?; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
 Next step: MB-5 / MB-11 answers; h5 copy rear-tab clash if Chris orders Docan cells; vendor replies; weekly usage: stop at 82 %.
 Last result: MAIN CLEAN (574152d, 13:55 UTC): 0 interferences, all rules; 7 of 23 leads under 3 x OD: P3 1.5, P1a 2.0, P4 2.0, P1b 2.2, P2 2.4, B+ 2.8, LOAD+ 2.8. P3 lug-angle try reverted (gain 0.1, blocked a fuse). STL files on disk (out_tower17) are from the failed try: re-export before any render.
