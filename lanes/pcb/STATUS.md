@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: PCBWay BMS re-uploaded (new item P7, under review); NextPCB LED quote in cart (no order); review 3 recorded
+Current task: sense flex iteration against the CAD outline (f39ccd7): stack-up, J201 end, current per net, gates
 Blockers: none
-Next step: read the PCBWay parts price and NextPCB J1+F1 prices tomorrow. Fallback: LED third review
+Next step: flex to main-battery for fit (md5). Fallback: firmware self-test skeleton from selftest-spec.md; then vendor prices
 Last result: NextPCB LED 762.23 USD promo (962.23 list) for 5, J1 and F1 pending; PCBWay BMS 274.93 without parts
 
 ## Notes
