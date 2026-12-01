@@ -2,7 +2,7 @@
 
 Current task: night plan (ops): fab-ready sets, renders, firmware self-test; PCB-7 replies
 Blockers: Zep (NextPCB) reply; PCBWay: BMS assembly audit; main-battery: cable lengths, diffuser window cut held
-Next step: 08:00 local: PCB-7 options as a question card; cable sheets with new provisional lengths (helper); firmware build check (ADC range fix)
+Next step: 08:00 local: PCB-7 options as a question card; firmware build check (ADC range fix); cable conflicts with main-battery (9 points)
 
 Last result: JLCPCB partial BMS 426.53-525.78 USD, 15-22 Dec, 15 hand-fit parts per board (PCB-7); LED fuse reviewed, no blocker
 
