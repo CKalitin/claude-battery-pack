@@ -54,6 +54,7 @@
 | 50 | "give me a cost table for all boards from all suppliers" | typed by Chris to pcb, 2026-12-01 | one table, all three boards, three suppliers | pcb | done, in PCB-7; BMS at JLCPCB not quoted |
 | 51 | "do we need 5 assembled? I'll do with 2 of each, and 3 raw if that's their policy." | typed by Chris on issue PCB-7, 2026-12-01 | BMS and LED priced at 2 assembled + 3 bare at each supplier; email says 2 | pcb | helper pricing |
 | 52 | "We're doing 5 bare flex with these costs obv" | typed by Chris on issue PCB-7, 2026-12-01 | flex is 5 bare in the plan and the email | pcb | done |
+| 53 | "Your 2 assembled costs don't seem to be much lower than 5?" | typed by Chris on issue PCB-7, 2026-12-01 | why, with the split | pcb | answered; BMS for 2 pending |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
