@@ -2,7 +2,7 @@
 """Mutation check: each change to selftest.c must make test_host fail. python3 mutate.py"""
 import os, subprocess, tempfile, shutil
 H = os.path.dirname(os.path.abspath(__file__)); S = open(os.path.join(H, "selftest.c")).read()
-M = [("link && v == 0xFD", "link"), ("if (r->latched || !required_ok(r, false)) return false;", "if (!required_ok(r, false)) return false;"), ("s.load_mv >= LOAD_IDLE_MV) return;        /* LOAD+ too high", "0) return;        /* LOAD+ too high"),
+M = [("if (t % 40 == 0) h->set", "if (t % 400 == 0) h->set"), ("t < 500 && !ok", "t < 5000 && !ok"), ("link && v == 0xFD", "link"), ("if (r->latched || !required_ok(r, false)) return false;", "if (!required_ok(r, false)) return false;"), ("s.load_mv >= LOAD_IDLE_MV) return;        /* LOAD+ too high", "0) return;        /* LOAD+ too high"),
      ("OUT_GV14_EN | OUT_DDSG_HI, PULSE_US, READ_US) & IN_SNS_GV14; bool back", "OUT_GV14_EN, PULSE_US, READ_US) & IN_SNS_GV14; bool back"), ("g3 || c3, g3", "true, g3"), ("if (!long_press) return false;", ""),
      ("s.load_mv >= s.pack_mv - 2000", "s.load_mv >= s.pack_mv + 2000"), ("put(r, ST_P2, ok,", "put(r, ST_P2, true,"), ("put(r, ST_P1, ok,", "put(r, ST_P1, true,"), ("put(r, ST_P4, ok,", "put(r, ST_P4, true,"), ("put(r, ST_P3, ok,", "put(r, ST_P3, true,"),
      ("if (!h->gpo_restore(h->ctx)) latch(r, E_GPO);                           /* spec", "                           /* spec"), ("bool back = h->reg2(h->ctx, true);", "bool back = true;"), ("if (g3 != c3) latch", "if (0) latch"), ("s.reset_brownouts < 3", "s.reset_brownouts < 9"),

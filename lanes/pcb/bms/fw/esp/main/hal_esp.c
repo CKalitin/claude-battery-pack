@@ -1,0 +1,127 @@
+/* ESP-IDF 5 side of the self-test (rev B pins: ../../../design/parts/esp32-pinmap.md). NOT RUN ON HARDWARE. "TBD" needs the bench.
+   BQ7695204 SPI: 24-bit frames (R/W + 7-bit address, data, CRC-8 poly 0x07 init 0), answer in the NEXT frame (TRM SLUUBY2B 8.3). */
+#include "selftest.h"
+#include <string.h>
+#include <limits.h>
+#include "driver/gpio.h"
+#include "driver/rmt_tx.h"
+#include "driver/spi_master.h"
+#include "esp_adc/adc_oneshot.h"
+#include "esp_rom_sys.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "nvs_flash.h"
+
+enum { P_IMD = 1, P_SNS_RLY = 2, P_SNS_GV14 = 4, P_NTC4 = 6, P_NTC5 = 7, P_BOARD_NTC = 8, P_AC = 9, P_ALERT = 10, P_MISO = 11, P_BUTTON = 12, P_INV_STATE = 13, P_SH_OC = 14, P_SCLK = 15, P_RST_SHUT = 16,
+       P_MOSI = 17, P_CS = 18, P_INV_SET = 21, P_SH_MISO = 35, P_SH_MOSI = 36, P_SH_SCK = 37, P_SH_NSS = 38, P_LED_FLT = 39, P_GV14_EN = 41, P_LED_DATA = 43, P_PRE_PUMP = 44, P_LED_EN = 45, P_PRE_EN1 = 46, P_CHG_RLY = 47, P_INV_RESET = 48 };
+#define RMT_HZ 10000000u                                    /* 0.1 us per tick */
+#define PUMP_HZ 10000u                                      /* precharge-fets.md: 10 kHz 50 %, bursts <= 50 ms, re-armed only inside the supervised window */
+#define GPO_CFG 0x29u                                       /* TRM table 6-5: GPO, REG1 drive, push-pull (self-test.md) */
+#define ALT_CFG 0xAAu
+#define DM_DCHG 0x9301u
+#define DM_DDSG 0x9302u
+static spi_device_handle_t s_bq; static rmt_channel_handle_t s_gv, s_rly, s_pump; static rmt_encoder_handle_t s_copy; static adc_oneshot_unit_handle_t s_adc; static portMUX_TYPE s_mux = portMUX_INITIALIZER_UNLOCKED; static bool s_ok;
+
+static uint8_t crc8(const uint8_t *p, size_t n) { uint8_t c = 0; while (n--) { c ^= *p++; for (int i = 0; i < 8; i++) c = (uint8_t)((c & 0x80) ? (c << 1) ^ 7 : c << 1); } return c; }
+static bool xfer(uint8_t rw_addr, uint8_t data, uint8_t rx[3]) {
+    uint8_t tx[3] = {rw_addr, data, 0}; tx[2] = crc8(tx, 2); spi_transaction_t t = {.length = 24, .tx_buffer = tx, .rx_buffer = rx}; return spi_device_polling_transmit(s_bq, &t) == ESP_OK;
+}
+/* one command, read back in the next frame; a frame whose CRC is wrong, or 0xFFFF.., is retried (TRM: HFO not ready, or no data yet) */
+static bool bq_rw(bool wr, uint8_t addr, uint8_t d, uint8_t *out) {
+    uint8_t rx[3];
+    for (int k = 0; k < 5; k++) {
+        if (!xfer((wr ? 0x80 : 0) | addr, d, rx)) return false;
+        esp_rom_delay_us(60);                               /* TBD: TRM command times 50-500 us */
+        if (!xfer((wr ? 0x80 : 0) | addr, d, rx)) return false;
+        if (rx[0] == ((wr ? 0x80 : 0) | addr) && crc8(rx, 2) == rx[2]) { if (out) *out = rx[1]; return true; }
+        esp_rom_delay_us(200);
+    }
+    return false;
+}
+static bool bq_rd(uint8_t a, uint8_t *v) { return bq_rw(false, a, 0xFF, v); }
+static bool bq_wr(uint8_t a, uint8_t v) { return bq_rw(true, a, v, NULL); }
+static bool bq_sub(uint16_t s) { return bq_wr(0x3E, (uint8_t)s) && bq_wr(0x3F, (uint8_t)(s >> 8)); }
+static bool bq_dm_read(uint16_t a, uint16_t *v) {
+    if (!bq_sub(a)) return false;
+    vTaskDelay(pdMS_TO_TICKS(2)); uint8_t x, e, f;
+    if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != a || !bq_rd(0x40, &x)) return false;   /* address must read back, else data is stale */
+    *v = x; return true;                                    /* H1 registers: one byte. TODO H2 (Mfg Status Init, FET protections) */
+}
+static bool bq_dm_write(uint16_t a, uint8_t v) {            /* only inside CONFIG_UPDATE */
+    if (!bq_sub(a) || !bq_wr(0x40, v)) return false;
+    uint8_t ck = (uint8_t)~(uint8_t)((a & 0xFF) + (a >> 8) + v); return bq_wr(0x60, ck) && bq_wr(0x61, 5);      /* checksum then length 4 + 1 */
+}
+static bool bq_cfg(bool enter) { if (!bq_sub(enter ? 0x0090 : 0x0092)) return false; vTaskDelay(pdMS_TO_TICKS(enter ? 10 : 5)); return true; }
+
+static bool pins_cfg(uint8_t dchg, uint8_t ddsg) { uint16_t a = 0, b = 0; bool ok = bq_cfg(true) && bq_dm_write(DM_DCHG, dchg) && bq_dm_write(DM_DDSG, ddsg); ok = bq_cfg(false) && ok; return ok && bq_dm_read(DM_DCHG, &a) && bq_dm_read(DM_DDSG, &b) && a == dchg && b == ddsg; }
+/* CFGUPDATE stops the BQ's protections, so this runs only with the contactor open (the caller's duty: st_boot) */
+static void drive_lower(uint8_t outs, bool on) {
+    if (outs & OUT_DDSG_HI) bq_sub(on ? 0x2818 : 0x2808);
+    if (outs & OUT_DCHG_HI) bq_sub(on ? 0x2817 : 0x2807);
+}
+static rmt_channel_handle_t chan(int gpio) {
+    rmt_tx_channel_config_t c = {.gpio_num = gpio, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = RMT_HZ, .mem_block_symbols = 48, .trans_queue_depth = 16}; rmt_channel_handle_t h = NULL; ESP_ERROR_CHECK(rmt_new_tx_channel(&c, &h)); ESP_ERROR_CHECK(rmt_enable(h)); return h;
+}
+static uint8_t inputs_raw(void) {
+    uint8_t r = 0; if (gpio_get_level(P_SNS_GV14)) r |= IN_SNS_GV14; if (gpio_get_level(P_SNS_RLY)) r |= IN_SNS_RLY; if (gpio_get_level(P_LED_FLT)) r |= IN_LED_FLT_N; if (gpio_get_level(P_INV_STATE)) r |= IN_INV_STATE; if (gpio_get_level(P_GV14_EN)) r |= IN_GV14_EN_RB; return r;
+}
+static uint8_t h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
+    (void)c; uint8_t r = 0; bool lower = outs & (OUT_DDSG_HI | OUT_DCHG_HI);
+    if (lower) { if (!pins_cfg(GPO_CFG, GPO_CFG)) { pins_cfg(ALT_CFG, ALT_CFG); return 0; } drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false); drive_lower(outs, true); vTaskDelay(pdMS_TO_TICKS(1)); }   /* 0x2808/0x2807: low first */
+    rmt_symbol_word_t s = {.level0 = 1, .duration0 = (uint32_t)us * 10, .level1 = 0, .duration1 = 10}; rmt_transmit_config_t t = {.loop_count = 0};
+    portENTER_CRITICAL(&s_mux);                             /* the RMT ends the pulse in hardware; only the sample time is ours */
+    if (outs & OUT_GV14_EN) rmt_transmit(s_gv, s_copy, &s, sizeof s, &t);
+    if (outs & OUT_CHG_RLY_EN) rmt_transmit(s_rly, s_copy, &s, sizeof s, &t);
+    esp_rom_delay_us((uint32_t)read_at_us); r = inputs_raw();
+    portEXIT_CRITICAL(&s_mux);
+    rmt_tx_wait_all_done(s_gv, 10); rmt_tx_wait_all_done(s_rly, 10);
+    if (lower) drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false);
+    return r;
+}
+static bool h_restore(void *c) { (void)c; return pins_cfg(ALT_CFG, ALT_CFG); }
+static bool h_otp(void *c, uint16_t a, uint16_t *v) { (void)c; return bq_dm_read(a, v); }
+static uint16_t h_otp_expect(void *c, size_t i, uint16_t *a) {
+    (void)c; static const struct { uint16_t a, v; } T[] = {{0x9236, 0xFD}, {DM_DCHG, ALT_CFG}, {DM_DDSG, ALT_CFG}, {0x9308, 0x0D}};   /* TODO: the whole of bq76952.md 7.3, incl. H2 registers */
+    if (i >= sizeof T / sizeof *T) { *a = 0; return 0; } *a = T[i].a; return T[i].v;
+}
+static int adc_mv(int ch) { int raw = 0; return adc_oneshot_read(s_adc, (adc_channel_t)ch, &raw) == ESP_OK ? raw * 950 / 4095 : -1; }   /* TODO calibrated; 0 dB atten is about 950 mV full scale */
+static bool h_sample(void *c, st_sample_t *s) {
+    (void)c; memset(s, 0, sizeof *s); uint8_t lo, hi;
+    for (int i = 0; i < 4; i++) { if (!bq_rd((uint8_t)(0x14 + 2 * i), &lo) || !bq_rd((uint8_t)(0x15 + 2 * i), &hi)) return false; s->cell_mv[i] = (int16_t)(lo | hi << 8); }   /* TODO: cell map (the pack uses a subset of inputs) */
+    if (!bq_rd(0x34, &lo) || !bq_rd(0x35, &hi)) return false;
+    s->pack_mv = (lo | hi << 8) * 10;                       /* Stack voltage, userV 10 mV units TBD */
+    s->load_mv = adc_mv(8);                                 /* TODO: LOAD+ divider scale and channel: not AC_SENSE */
+    s->imd_ppm_from_r0 = INT_MAX; s->rail_3v3_ok = true; return true;   /* TODO: IMD, NTCs, 3V3, brown-out count from NVS */
+}
+static void h_set(void *c, uint8_t outs, bool on) {
+    (void)c; if (outs & OUT_GV14_EN) gpio_set_level(P_GV14_EN, on); if (outs & OUT_CHG_RLY_EN) gpio_set_level(P_CHG_RLY, on); if (outs & OUT_Q901) gpio_set_level(P_PRE_EN1, on);
+    if (!on && (outs & (OUT_PUMP_RUN | OUT_PUMP_STATIC))) { rmt_disable(s_pump); rmt_enable(s_pump); gpio_set_level(P_PRE_PUMP, 0); }
+    if (on && (outs & OUT_PUMP_RUN)) {                      /* one 45 ms burst; the caller re-arms every 40 ms, so a hung CPU stops the pump within 45 ms */
+        rmt_symbol_word_t s = {.level0 = 1, .duration0 = RMT_HZ / PUMP_HZ / 2, .level1 = 0, .duration1 = RMT_HZ / PUMP_HZ / 2}; rmt_transmit_config_t t = {.loop_count = 450};
+        rmt_transmit(s_pump, s_copy, &s, sizeof s, &t);
+    }
+    if (on && (outs & OUT_PUMP_STATIC)) { rmt_symbol_word_t s = {.level0 = 1, .duration0 = 32767, .level1 = 1, .duration1 = 32767}; rmt_transmit_config_t t = {.loop_count = 0}; for (int k = 0; k < 3; k++) rmt_transmit(s_pump, s_copy, &s, sizeof s, &t); }
+    (void)s_ok;
+}
+static uint8_t h_inputs(void *c) { (void)c; return inputs_raw(); }
+static void h_delay(void *c, int ms) { (void)c; vTaskDelay(pdMS_TO_TICKS(ms)); }
+static bool h_reg2(void *c, bool on) { (void)c; return bq_sub(0x0098) && bq_wr(0x40, on ? 0xFD : 0x0D) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x98 + (on ? 0xFD : 0x0D))) && bq_wr(0x61, 5); }
+static bool h_button(void *c) { (void)c; return !gpio_get_level(P_BUTTON); }
+static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_SET : P_INV_RESET; gpio_set_level(p, 1); vTaskDelay(pdMS_TO_TICKS(30)); gpio_set_level(p, 0); return true; }   /* TODO: hardware timer; spec 20-50 ms, never both */
+static void h_led(void *c, bool en, bool frames) { (void)c; gpio_set_level(P_LED_EN, en); (void)frames; }                   /* TODO: RMT WS2812 frames; black frame within 10 ms of enable */
+static bool h_shunt(void *c, int *ma, bool *oc) { (void)c; *ma = 0; *oc = gpio_get_level(P_SH_OC); return false; }           /* TODO: 8-byte frame, CRC-8 poly 0x07; sign and polarity of OC unverified. Returns "no valid frame" until written */
+
+st_hal_t hal_esp(void) {
+    const uint64_t outs = 1ULL << P_GV14_EN | 1ULL << P_CHG_RLY | 1ULL << P_PRE_EN1 | 1ULL << P_LED_EN | 1ULL << P_INV_SET | 1ULL << P_INV_RESET | 1ULL << P_RST_SHUT | 1ULL << P_CS;
+    const int off[] = {P_GV14_EN, P_CHG_RLY, P_PRE_EN1, P_LED_EN, P_INV_SET, P_INV_RESET, P_RST_SHUT}; for (size_t i = 0; i < sizeof off / sizeof *off; i++) gpio_set_level(off[i], 0); gpio_set_level(P_CS, 1);
+    gpio_config_t o = {.pin_bit_mask = outs, .mode = GPIO_MODE_INPUT_OUTPUT}; gpio_config(&o);                              /* INPUT_OUTPUT: GV14_EN readback */
+    gpio_config_t i = {.pin_bit_mask = 1ULL << P_SNS_GV14 | 1ULL << P_SNS_RLY | 1ULL << P_LED_FLT, .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE}; gpio_config(&i);
+    gpio_config_t j = {.pin_bit_mask = 1ULL << P_BUTTON | 1ULL << P_INV_STATE | 1ULL << P_ALERT | 1ULL << P_SH_OC, .mode = GPIO_MODE_INPUT}; gpio_config(&j);
+    spi_bus_config_t bus = {.mosi_io_num = P_MOSI, .miso_io_num = P_MISO, .sclk_io_num = P_SCLK, .quadwp_io_num = -1, .quadhd_io_num = -1}; spi_device_interface_config_t dev = {.clock_speed_hz = 1000000, .mode = 0, .spics_io_num = P_CS, .queue_size = 2};
+    ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &bus, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI2_HOST, &dev, &s_bq));
+    s_gv = chan(P_GV14_EN); s_rly = chan(P_CHG_RLY); s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {0}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy));
+    adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1}; ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &s_adc)); adc_oneshot_chan_cfg_t ac = {.atten = ADC_ATTEN_DB_0, .bitwidth = ADC_BITWIDTH_12};
+    const int chs[] = {0, 5, 6, 7, 8}; for (size_t k = 0; k < sizeof chs / sizeof *chs; k++) ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc, (adc_channel_t)chs[k], &ac));
+    st_hal_t h = {NULL, h_otp, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button, h_inv, h_led, h_shunt}; return h;
+}

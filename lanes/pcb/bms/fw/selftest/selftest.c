@@ -59,8 +59,9 @@ static void precharge(const st_hal_t *h, st_report_t *r) {
     h->set(h->ctx, OUT_Q901, true); h->set(h->ctx, OUT_PUMP_STATIC, true); h->delay_ms(h->ctx, 10); ok = h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV;
     h->set(h->ctx, OUT_PUMP_STATIC, false); h->delay_ms(h->ctx, 10); ok = ok && h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV; h->set(h->ctx, OUT_Q901, false);
     put(r, ST_P4, ok, s.load_mv, E_PUMP); if (!ok) return;                  /* AC coupling broken */
-    h->set(h->ctx, OUT_Q901, true); h->set(h->ctx, OUT_PUMP_RUN, true); ok = false;
-    for (int t = 0; t < 500 && !ok; t += 10) { h->delay_ms(h->ctx, 10); if (h->sample(h->ctx, &s)) ok = s.load_mv >= s.pack_mv - 1000; }
+    h->set(h->ctx, OUT_Q901, true); ok = false;
+    for (int t = 0; t < 500 && !ok; t += 10) { if (t % 40 == 0) h->set(h->ctx, OUT_PUMP_RUN, true);                                  /* re-arm: the HAL burst is 45 ms */
+        h->delay_ms(h->ctx, 10); if (h->sample(h->ctx, &s)) ok = s.load_mv >= s.pack_mv - 1000; }
     h->set(h->ctx, OUT_PUMP_RUN, false); h->set(h->ctx, OUT_Q901, false);
     put(r, ST_P3, ok, s.load_mv, E_PRE);
 }
