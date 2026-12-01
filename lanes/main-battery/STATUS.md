@@ -1,9 +1,10 @@
 # main-battery status
 
-Current task: full check with R911 final + bracket foot, started now.
+Current task: CLEAN (tag v17-layoutA-clean): layout A, R911 final, bracket foot, centred fan, flex tail 2. Waiting.
 Blockers: Chris: MB-16 how to keep the flex off the back plate; pcb: fresh review of layout A; Docan: MB-5; inverter vendors: MB-6
-Next step: After pcb's R911 box and MB-16: one full run (bracket foot, R911, strip). Then re-render.
-Last result: SCS live: g10_floor 86.49, chg_bracket bent 15.33 each; total estimate USD 1,826 of 2,000.
+Next step: MB-16 answer -> strip in the model, one run, renders; pcb review -> live.
+Idle-ok: Chris on MB-16, pcb review, Docan and inverter vendors
+Last result: Full run CLEAN with R911 final; coax 21 mm from it. SCS estimate USD 1,826.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
