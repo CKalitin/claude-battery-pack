@@ -10,7 +10,7 @@ Target: about **22 Dec 2026** (Tue). Dates are working days from an order on Thu
 | LED, NextPCB turnkey as in the cart | boards 48 h, **parts 18 d**, assembly 3-5 d, ship 2-5 business d | about 30 Dec or later if 18 is working days; about 28 Dec-4 Jan if calendar ⚠️ | **no** (pixel IN-PI20TAT5R5G5B drives it) |
 
 ## What removes the risk
-1. **Parts from DigiKey, consigned:** 69 of 70 distinct MPNs on the two BOMs plus the flex fuse and clips were in stock at DigiKey in enough quantity for 5 boards (2026-12-01; one lookup, USBLC6-2SC6, failed). Skips a fab's sourcing time; adds DigiKey's shipping to China and customs (time not read ⚠️), and needs Chris's order.
+1. **Parts from DigiKey, consigned:** all 70 distinct MPNs on the two BOMs plus the flex fuse, clips and NTCs were in stock at DigiKey in enough quantity for 5 boards (2026-12-01; USBLC6-2SC6 confirmed on a second lookup). Skips a fab's sourcing time; adds DigiKey's shipping to China and customs (time not read ⚠️), and needs Chris's order.
 2. **LED pixel that is easy to buy:** WS2812B-2020-V6 (LCSC lists 620 k) could be bought by the fab, but pinout, land pattern and brightness against the Inolux part are not checked ⚠️ and the board would need re-routing if they differ.
 3. **LED board last:** it has no part in the pack's protection path (intent: front panel); the battery can run without it. Chris decides whether "complete" includes it.
 4. **Hand-fit the flex's 5 fuses and 5 NTCs** from DigiKey (0603) instead of fab assembly: removes the unread assembly time; needs Chris's agreement (hand soldering is off by default).
