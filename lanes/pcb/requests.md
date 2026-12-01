@@ -84,6 +84,7 @@
 | 80 | "ALL MINIFIT. Look, you'll need to reroute the board, and that's fine" | typed by Chris on issue PCB-15, 2026-12-01 | all connectors Mini-Fit Jr; positions locked with main-battery; board re-placed and re-routed, gates, fresh review, then files | pcb with main-battery | locking positions |
 | 81 | "when we have connector positions locked show me a diagram" | typed by Chris on issue PCB-15, 2026-12-01 | locked-positions diagram in PCB-15 | pcb | done |
 | 82 | "If PCB is fine with it, then I am. I wouldn't mine LED cnonector facing directly right on the diagram though, and placed in the top right corner, get PCB agent's thoughts and think about where the wire would be routed" | typed by Chris on issue PCB-15, 2026-12-01 | thoughts with the wire route in PCB-15; main-battery asked about the inlet and the LED board corner | pcb with main-battery | answered |
+| 83 | "No space? I see space in the renders. Also, by the destination of the wires, it looksl ike hte LE Dand power / cell connectors are swapped relative to what they should be" | typed by Chris on issue PCB-15, 2026-12-01 | order LED, coil, power from the front if the B+ 178 mm limit allows; lid-on picture; then diagram, placement, routing | pcb with main-battery | swapped order proposed |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
