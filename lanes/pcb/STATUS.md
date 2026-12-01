@@ -4,7 +4,7 @@ Current task: one fab plan for all three boards (PCB-7); LED front-fuse board bu
 Blockers: Chris: issue PCB-7 (send the PCBWay email for all three boards?); PCBWay: BMS assembly audit
 Next step: helper pcb-PCB-7-two (2-assembled prices); LED fuse rebuild (~/pcb-work/ledf)
 
-Last result: JLCPCB 2 LED boards 191.10 USD with J1 fitted, before shipping (PCB-7); thermistors by hand (PCB-9)
+Last result: LED first fuse build failed gates (LED42 +5V cut off); fix queued. JLCPCB 2 LED boards 191.10 USD with J1. Thermistors by hand, 2 assembled of each, 5 bare flex (Chris)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
