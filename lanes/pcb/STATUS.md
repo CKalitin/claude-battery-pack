@@ -3,7 +3,7 @@
 Current task: LED draft 4 done (review 4 closed, gates pass, plants caught)
 Blockers: none (vendors: PCBWay assembly review, NextPCB manual prices)
 Next step: all waiting: PCBWay assembly and parts price, NextPCB J1 and F1 prices, parts for coupon and FH12 fit, a board for the self-test
-Idle-ok: PCBWay and NextPCB prices due 2026-12-01 to -02; everything else needs parts or Chris
+Idle-ok: PCBWay and NextPCB prices due 2026-12-01 to -02 (checked 03:25 UTC, no change); everything else needs parts or Chris
 Last result: LED draft 4 md5 9c3e5c4c: 0 open, 33 mV at 2 A, GND-fuse bypass closed and gated; PCBWay passed the new BMS boards
 
 ## Notes
