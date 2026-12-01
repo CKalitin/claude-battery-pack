@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: coupon price and prior art answered (issues); BMS de192068 in second review; flex 24a023ec accepted by main-battery for now
+Current task: 3-week schedule (about 22 Dec): lanes/pcb/schedule.md; coupon dropped
 Blockers: main-battery: second interlock review of BMS de192068
-Next step: fab files for both boards once they close, re-quote as new items (no order)
+Next step: BMS files ready to upload the moment the second review passes; read PCBWay/NextPCB assembly lead times
 
 Last result: coupon 53.11 USD at JLCPCB, 134.69-164.69 at NextPCB; prior art in flex/coupon.md; issues opened
 
