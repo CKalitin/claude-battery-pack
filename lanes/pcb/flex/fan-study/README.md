@@ -1,0 +1,88 @@
+# Sense-flex tail 2: round the 80 mm rear fan (study, 2026-12-01). Not adopted, not reviewed, not for fab
+
+Request: Chris via main-battery, 2026-12-01: "You don't have to move the orange fan off to the side. Keep it in line with charger and inverter and coordinate with PCB to change flex dimensions".
+Nothing live changed. Files: `tail2.json` / `tail2.dxf` / `tail2.svg` (outline), `flex2.kicad_pcb` (routed copy), `drc.rpt`, `flat.png`, `path3d.png`.
+Scripts are copies made to run in one folder under the names `tail.py`, `flex_gen.py`, `tail.json`, `flex.kicad_pcb` (they were run in `~/pcb-work/flexfan`; rename to re-run; `res.py` also needs the live board and tail.json in `old/`).
+
+![flat pattern](flat.png)
+![3D path](path3d.png)
+
+## Result: it fits, with one change to the suggested path
+**The sideways move is made flat under deck 1, before bend 1, not in the vertical plane.** In the vertical plane it needs centre height z 217.5 + 10 and edge z 231.5 (90° corner, R 10, R 7 bend ends at z 217.5). The limit was z 225 and the fan starts at z 230. So that version fails by 6.5 mm.
+The flat S has two 102° corners (the run leans back 12°), so it fits between the fixed spine end (x -135) and bend 1 (x -151.85) with R 10.
+
+| | Live | Tail 2 |
+|---|---|---|
+| Centreline to the tip [mm] | 198.8 | **300.5** |
+| Tail outline area [mm²] | 1621 | **2435** |
+| Whole flex bounding box [mm] | 446.5 x 86.0 | **445.3 x 86.0** (KiCad box incl. line width) |
+| Bends, inside radius [mm] | R 4 pattern, formed at R 7 (2.6 mm slack, main-battery) | R 7 in the pattern, neutral 7.15 |
+| Bend lines U [mm] | 19.50...26.02, 131.52...138.04 | **1: 16.85...28.08; 2: 128.18...139.41** |
+| Corner radius, centreline [mm] | 10 | 10 (inside edge 6) |
+| Slack [mm] | 2.6 | **0.6** (`SLACK`; each extra 1 mm adds 1 mm to the box) |
+
+Straight: 0.8 after the spine end, 3.26 before bend 1, 3.85 after bend 2, 13.0 before the neck. Neutral planes z 210.35 / 324.15, vertical run x -159.0 (envelope -159.15...-158.85), y -43...-35. Tip, ears, tab, neck, PI stiffener at J201, marks, spine, taps: code unchanged. One piece, no hole.
+
+## 3D check (`check3d.py`)
+Strip edge + 0.4 x 0.2 mm grid on both faces, mapped by the exact unroll; measured against the 80 mm fan box and every mesh in main-battery `cad/out_tower17/stl` (read 2026-12-01 17:1x; main-battery was running a rebuild then, so the meshes may be mixed ages ⚠️; the old 40 mm fan, its screws and the old flex left out). Nominal positions, no movement or tolerance. The 0.6 mm slack is spread along the vertical run, not bowed.
+
+| Closest to | Gap [mm] | |
+|---|---|---|
+| 80 mm fan box | **6.0** | rule 5 |
+| deck 1 rear edge, in bend 1 | **2.3** | at z 214 |
+| screws_bay_bot head (x -136, y -30) | **2.4** | above the flat S |
+| screws_d2_bot head (x -145, y -16) | 2.8 | above the flat S |
+| screws_term | 5.0 | below |
+| rear plate | 6.6 | |
+| bus_pack_neg / bus_A | 7.5 / 7.5 | |
+| bay plate / shunt bar / h2b wire | 8.9 / 9.9 / 8.5 | |
+| push button / plug J8 | 9.8 / 9.8 | |
+| w_h4_btn and its tie | **0: crosses the shelf at (-140, -1...-4, 324)** | has to move |
+| J201 header, bms_pcb | mating contact; 1.1 | as today |
+
+Not covered: real fan screws, nuts, lead and guard (only the box was given), movement of the spine, assembly order, hand forming.
+
+## Routing
+Same lanes, widths, order; concentric offsets. `kicad-cli pcb drc --severity-all`: **0 violations, 0 unconnected, 0 footprint errors**. Vias or B.Cu at x < -135: 0 (res.py; the same test as gates.sh). gates.sh itself was not run on the copy.
+
+## Electrical effect (calculated, 20 °C, 35 µm, 1.72e-8 ohm m)
+| Net | Extra length [mm] | Extra R [ohm] | Extra drop |
+|---|---|---|---|
+| CELL0-4, 0.50 mm | 101.7 | **0.100** each (totals 0.41 / 0.41 / 0.52 / 0.56 / 0.63) | **10 mV at 0.1 A**, 6.6 mV at 66 mA |
+| NTC1-5, 0.20 mm | 101.7 | 0.25 | 16 µV at 65 µA |
+| GND 0.40 mm; GND6 0.20 | 101.7 | 0.125; 0.25 | < 0.1 mV |
+
+**The task said the neck time would be unaffected. That holds only for a short at the rings.** The neck copper is unchanged, but a short at J201 is limited by trace resistance, and the loop gains 0.20 ohm. Same adiabatic method as design.md 5b (3.3 V, Onderdonk, 0.10 x 35 µm ⚠️):
+
+| Pair | Loop before -> after [ohm] | Current [A] | Melt before -> after [ms] |
+|---|---|---|---|
+| T1-T2 | 0.65 -> 0.85 | 5.1 -> 3.9 | 40 -> 68 |
+| T2-T3 | 0.75 -> 0.95 | 4.4 -> 3.5 | 54 -> 86 |
+| T3-T4 | 0.90 -> 1.10 | 3.7 -> 3.0 | 77 -> **115** |
+| T4-T5 | 1.01 -> 1.21 | 3.3 -> 2.7 | 97 -> **139** |
+
+Two pairs miss main-battery's 100 ms target (T4-T5 had 3 ms margin before). Currents at 2.7 A and up stay above the neck's 1.24 A for 100 K, so this calculation still has them opening, later.
+Chip-fuse fallback (0.5 A, opens < 5 s at 1.0 A): T4-T5 one-cell short at 3.2 V 1.28 -> 1.19 A, still above 2x. At 2.5 V 1.00 -> **0.93 A**, T3-T4 about 0.96 A: below the guaranteed point.
+
+**What would restore it:** tap lanes 0.75 mm in the tail instead of 0.50 (0.298 -> 0.199 ohm, as today) makes the strip 9.25 mm wide. The -y lane takes it (y -43.6...-34.4, 5.4 to the fan). Not drawn: the brief fixed 8 mm.
+
+## Bends
+Same numbers as design.md 5d/7 (not recomputed from moduli): copper strain scales as 1/(R + 0.08): 0.46 % at R 4 -> **0.27 % at R 7**. Still two bends, each static. The in-plane corners are cut, so no bending strain by design; twist from spine movement is not modelled.
+
+## Panel and cost
+- 445.3 x 86.0 is inside the 446.5 x 86 that NextPCB's form accepted. That is one accepted size; their limit was not read.
+- Questions for a re-quote (nothing quoted or uploaded): does 814 mm² more flex in the same rectangle change the price; does a price change come with a larger slack.
+- The existing JLCPCB and NextPCB cart items hold the old Gerbers.
+- **Hours, my estimate:** coupon (stiffness: an 8 mm strip with the S and both R 7 bends, formed on a 14 mm rod, continuity and plug-in check) about 2 h to lay out and write up, 2 h bench, plus fab time; independent review about 2 h, plus 1 h of fixes.
+
+## main-battery to confirm
+1. Button lead w_h4_btn and its tie off the shelf: x -149...-106, y -44...32, z 322...326; the cross-run is x -142...-134.
+2. Deck 1 edge 2.3 mm in bend 1 and the 2.4 / 2.8 mm to the screw heads above the flat S: accept, or cap / tape them; whether the d2 posts at (-150, -17) and bay standoffs at (-135, -27) are in their final places.
+3. The real 80 mm fan with screws, nuts, lead and guard at y -35; rear-plate screws in the lane.
+4. P2 wire and relay: the mesh scan shows no relay part or w_p2 within 12 mm of this route; confirm both stay off the -y lane.
+5. Space outside the given boxes: bend 1 and flat S (x -135...-159, y -43...21, z 210...218) and bend 2 (x -159...-149, y -43...-35, z 317...324).
+6. Assembly: the S lies on the cell tops before deck 1 goes on, the tail held back over the rear edge. Is the spare 0.6 mm enough (was 2.6)?
+7. The 100 ms target: accept 139 ms, or widen the strip to 9.25 mm.
+
+## Sources
+Lane, fan and shelf boxes: main-battery, 2026-12-01 (bounding-box scan, not a full run). Live outline and lanes: `../tail.py`, `../flex_gen.py`. Neck and fuse method: `../design.md` 5a, 5b, 7, 8. Insertion depth 3.5 is still the old placeholder ⚠️.
