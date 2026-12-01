@@ -4,7 +4,7 @@ Current task: 3-week schedule (about 22 Dec): lanes/pcb/schedule.md; coupon drop
 Blockers: Chris: issue PCB-7 (LED board vs 22 Dec), PCB-8 (who solders the flex); main-battery: second interlock review of BMS de192068
 Next step: BMS files ready to upload the moment the second review passes; read PCBWay/NextPCB assembly lead times
 
-Last result: coupon 53.11 USD at JLCPCB, 134.69-164.69 at NextPCB; prior art in flex/coupon.md; issues opened
+Last result: flex fab files regenerated (24a023ec), PCBWay ring minimum read (0.15 mm), pixel swap checked on paper
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

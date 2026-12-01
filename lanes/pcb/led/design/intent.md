@@ -29,3 +29,6 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 - Edge rules: power copper ≥ 1.0 mm (2.0 at notches); data traces ≥ 0.5 mm. **Exceptions:** none under 1.0 mm for power copper (reviewed list in hw/led_edge_exc.json: pieces between 1.0 and 2.0 mm of a notch); pads 0.963 at the edge columns.
 - 267 air holes Ø6.0 (of 277 nodes: (32,1) at the header and the nine tower17 drops at the notches); plain outline, no arcs.
 - Not done: second review, fab files, fab quote, coil-lead and lead-bend confirmation for F1 and J1.
+
+## Pixel swap option (2026-12-01, for the 22 Dec date; not applied)
+WS2812B-2020 (LCSC lists 620 k of the V6 part; sheet read is V1.3, Adafruit copy; V6 not read ⚠️): pin order round the part is the same as IN-PI20TAT (DI, GND, DO, VDD clockwise), so a 90 degree turn keeps every net. Land: 0.7 x 0.7 pads, centres +-0.915 / +-0.55 (after the turn x +-0.55, y +-0.915) against ours x +-0.65, y +-0.60, 0.8 x 0.7. Body 2.2 x 2.0 x 0.84. So a new footprint and a rerun of the gates (edges, spacing, caps, air holes), not a re-route of the nets; 1 day est. Its channels draw 12 mA against 5 mA (Inolux name 5R5G5B): full white 309 x 36 mA = 11 A against the 2.58 A eFuse, so the firmware cap carries more weight; the 10 W cap and drop numbers were computed for the present part. Reflow and moisture limits not compared.
