@@ -16,6 +16,8 @@
 | 12 | "do we have a render of the led board yet?" | typed to pcb, 2026-11-30 | render sent | pcb | sent |
 | 13 | "Are the islands of interrupted copper that is missing a bad thing? fill with copper maybe a bad idea, but rerouting so we don't have empty islands might be a good one?" | typed to pcb, 2026-12-01 | strips kept as joined 5 V copper, no long bridges, gates pass | pcb | done on the board |
 | 14 | "Apply this logic to the BMS board as well where applicable, wrt islands" | typed to pcb, 2026-12-01 | empty pockets filled with grounded copper where a via fits, checks pass, fab files regenerated | pcb | done on the board; **PCBWay/NextPCB re-upload pending, before any order** |
+| 15 | "What is the coupon?" | typed to pcb, 2026-12-01 | answered | pcb | done |
+| 16 | "I don't want anything on the wire, can we integrate into PCB? PCBs are easier to make than wire harnesses" | **relayed by main-battery**, 2026-12-01 | B+ 5 A and LOAD+ 2 A fuses on the BMS at J203, gates pass, netlist diff shows only this, fresh interlock review, new BOM and quote | pcb + main-battery | started |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |

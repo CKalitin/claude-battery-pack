@@ -45,9 +45,11 @@ CONNS = [
      "Pin 2 = STM8 PC4, function unknown: left open. 5 V 30-50 mA (!)."),
     ("POWER TAPS (B+, LOAD+, GND node A)", "0039300060", "Connector_Generic:Conn_02x03_Top_Bottom",
      MJ.format("06A2_2x03"),
-     [None, "+BATT", None, "LOAD_P", None, "GND"],
+     [None, "BATT_IN", None, "LOAD_IN", None, "GND"],
      "Pin 2 B+: 6.5 A pk for 75 ms (GV14 pick-up + buck + relay), <= 1.8 A cont.\n"
-     "Pin 4 LOAD+: <= 1.46 A for <= 0.5 s (precharge). 18 AWG, 5 A / 2 A ATM off-board.\n"
+     "Pin 4 LOAD+: <= 1.46 A for <= 0.5 s (precharge). 18 AWG <= 178 mm, unfused: the fuses are\n"
+     "on this board (Chris 2026-12-01). F201 5 A T, F202 2 A T, Schurter SPT 5x20, 1500 A DC,\n"
+     "in Keystone 3517 clips. BATT_IN and LOAD_IN are unfused copper: shortest possible.\n"
      "Pin 6 = pack- at node A. B+ and GND share this plug so the board can't be live without\n"
      "its return. Swapped with J206 (live 1, 3, 5), every contact lands on an open cavity."),
     ("GV14 CONTACTOR COIL", "0039300020", "Connector_Generic:Conn_01x02",
@@ -65,7 +67,7 @@ CONNS = [
      ["+BATT", None, "CHG_RLY_X", None, "AC_SENSE", None],
      "Pins 2, 4, 6 open: a J203 power plug here lands on open cavities.\n"
      "Pin 1 coil 86 = B+, pin 3 coil 85 (0.16-0.20 A, kicks to ~150 V: spare pin 2 between).\n"
-     "Pin 5 AC_SENSE: relay pin 30 side (fused 1 A in the harness), uA. Pins 2, 4, 6 unused."),
+     "Pin 5 AC_SENSE: relay pin 30 side (behind the 30 A MRBF, no fuse: 100k + 100k on the board), uA. Pins 2, 4, 6 unused."),
     ("INVERTER REMOTE (NTS-400P CN301)", "0039300020", "Connector_Generic:Conn_01x02",
      MJ.format("02A2_2x01"),
      ["INV_CN301_A", "INV_CN301_B"],
@@ -77,7 +79,18 @@ CONNS = [
 ]
 
 
+FUSED = {"BATT_IN": ("5A T 5x20", "0001.2511", "+BATT"), "LOAD_IN": ("2A T 5x20", "0001.2507", "LOAD_P")}     # net at the connector -> fuse, net after it
+FUSE_FP = "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal"
+
+
 def spec(sh):
+    sh.fuses = {}
+    for net, (val, mpn, after) in FUSED.items():
+        f = sh.part("F", "Device:Fuse", val, FUSE_FP, mpn, "Schurter", datasheet="https://www.schurter.com/en/datasheet/typ_SPT_5x20.pdf",
+                    Description="5x20 ceramic time-lag fuse in two Keystone 3517 clips", Clip="3517", ClipQty="2")
+        sh.conn(net, (f, 1))
+        sh.conn(after, (f, 2))
+        sh.fuses[net] = (f, after)
     sh.conns = []
     for title, mpn, sym, fp, pins, note in CONNS:
         mfr = "Hirose" if mpn.startswith("FH12") else "Molex"
@@ -103,6 +116,23 @@ def spec(sh):
         sh.holes.append(h)
 
 
+def _fused(sh, s, ref, pin, net):
+    """Connector pin -> fuse (pin 1 first) -> rail or hierarchical label, on one line."""
+    f, after = sh.fuses[net]
+    p = s.pin(ref, pin)
+    dx, _dy = s.pin_dir(ref, pin)
+    place(sh, s, f, p[0] + dx * 15.24, p[1], rot=90 if dx > 0 else 270)
+    if abs(s.pin(f, 1)[0] - p[0]) > abs(s.pin(f, 2)[0] - p[0]):
+        s.symbols[-1]["rot"] = 270 if dx > 0 else 90
+    s.wire(p, s.pin(f, 1))
+    if after == "+BATT":
+        s.stub(f, 2, length=2.54, power=after)
+    else:
+        e = at(s.pin(f, 2), 7.62 * dx, 0)
+        s.wire(s.pin(f, 2), e)
+        s.hlabel(after, *e, angle=0 if dx > 0 else 180, shape="passive")
+
+
 def _pin_out(s, ref, pin, net, length=10.16, stagger=False):
     """Wire from a (mirrored) connector pin to the right, ending in a rail port or a
     hierarchical label. stagger: a longer stub, so two adjacent rail symbols don't overlap."""
@@ -126,6 +156,9 @@ def draw(sh, s):
                 if net is None:
                     s.nc(r, i)
                     prev = None
+                elif net in FUSED:
+                    _fused(sh, s, r, i, net)
+                    prev = None
                 else:
                     stg = net == prev and net in ("+BATT", "+5V", "GND")
                     _pin_out(s, r, i, net, stagger=stg)
@@ -133,7 +166,7 @@ def draw(sh, s):
             if title.startswith("SENSE FLEX"):
                 s.stub(r, "MP", length=2.54, power="GND")
             ys = [s.pin(r, i)[1] for i in range(1, len(pins) + 1)]
-            s.note(note, ox - 17.78, max(ys) + (17.78 if title.startswith("SENSE FLEX") else 10.16), 1.0)
+            s.note(note, ox - 17.78, max(ys) + (17.78 if title.startswith("SENSE FLEX") else 15.24 if title.startswith("POWER TAPS") else 10.16), 1.0)
     with s.block("MOUNTING: 4 x M3 on 45 mm posts (the board is the bridge over the inverter)"):
         for i, h in enumerate(sh.holes):
             place(sh, s, h, 1524 + 15.24 * i, 50.8)

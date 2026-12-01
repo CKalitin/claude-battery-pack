@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: none in hand; coupon bend test and coupon fab files ready
+Current task: BMS on-board fuses: schematic generator done (netlist = spec, ERC 0 errors, built in /tmp/hwbuild, not in the repo yet); layout next
 Blockers: none (vendors: PCBWay assembly review, NextPCB manual prices)
-Next step: all waiting: PCBWay BMS assembly and parts price; parts for FH12 fit; a board for the self-test; Chris: coupon order when he wants it
-Idle-ok: PCBWay parts price due 2026-12-02; LED quote in, everything else needs parts or Chris
-Last result: NextPCB LED quote done: 796.54 USD promo (996.54 list) before shipping, parts 18 days; flex JLC 101.39, NextPCB 211.58, PCBWay 282.08
+Next step: pass7_fuse.py: shift GV14 block 21 mm, F201 F202 at X 199.3, R1006 to J206, re-route 6 nets, gates, netdiff against 38a41502
+
+Last result: fuse plan approved by main-battery (no connector or hole moves); board 38a41502 unchanged so far
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
