@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: v16-lite third check (queued in heavy-run), then the 80 mm fan in line .
+Current task: v16-lite third check (running, interference stage 17:12 UTC), then the 80 mm fan in line .
 Blockers: Chris: MB-14 which LED connector end moves (or none); pcb: new flex outline; Docan MB-5; inverter vendors MB-6
 Next step: Read the v16-lite verdict and post in MB-11; build the 80 mm fan in the model, send pcb the final lengths and post positions.
-Last result: MB-13: 80 x 15 fits the same case (bounding-box scan, not a full run), BMS and flex unchanged; 3 moves needed. v16-lite third check waits in the heavy-run queue.
+Last result: MB-13: 80 x 15 fits the same case (bounding-box scan, not a full run), BMS and flex unchanged; 3 moves needed. v16-lite third check running.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
