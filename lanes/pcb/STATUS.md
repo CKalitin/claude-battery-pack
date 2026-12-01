@@ -5,6 +5,7 @@ Blockers: Chris: issue PCB-7 (BMS route: JLCPCB, wait for Zep, or January); Zep 
 Next step: act on the PCB-7 answer: prepare the chosen cart (no order), draft replies for Chris
 
 Last result: BMS options carded in PCB-7 (14:55 UTC)
+Idle-ok: waiting on Chris for PCB-7 and on Zep/Liam
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
