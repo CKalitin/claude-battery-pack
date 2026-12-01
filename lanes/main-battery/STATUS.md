@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: Holding for pcb (BMS re-route with J205 at x 70..81, no-hole LED board, flex review); only live requests until Wed 10:00 (ops, usage).
+Current task: MB-15 fan centred on the back plate (y 0) in CAD, unchecked; waiting on pcb for the flex redraw; only live requests until Wed 10:00 (ops).
 Blockers: pcb: BMS placement and review (MB-14), LED no-hole regen, flex review; Docan: MB-5; inverter vendors: MB-6
-Next step: After pcb places: next full run (no holes in diffuser/LED board, J205 lead, taped bar edges in BOM), fan part + current, deck-2 FE, quote floor and bracket.
+Next step: when pcb sends the new tail JSON: one full run (centred fan, no holes, P2 route); then fan part + current, deck-2 FE, quote floor and bracket.
 Idle-ok: waiting on pcb, Docan and vendors; ops limits work to live requests until Wed 2 Dec 10:00
 Last result: Full run CLEAN, tag v16lite-fan80-clean. SCS estimate USD 1,987 (cap 2,000). No-hole edit made after that run, unchecked.
 
