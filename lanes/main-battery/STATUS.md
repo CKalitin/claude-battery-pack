@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: morning renders going (24 of 46 at 10:39 UTC).
+Current task: morning renders going (29 of 46 at 11:09 UTC).
 Blockers: Chris: MB-5, order the Docan cells (studs look too tall, ask again first?); MB-11, coat the tray and rails?; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
 Next step: post "Morning render set" (review) before 07:00 Pacific, incl. pcb board renders and dimensions; MB-11 answer; bends A2, LOAD+, P1a, P1b; weekly usage: stop at 82 %.
 Last result: FULL RUN PASSES (08:38 UTC): 0 interferences, + to − 10.9, chassis 7.3, mains 6.3, assembly clear; SCS about 1,840 by the model (chg_bracket not quoted); 10 of 23 leads under the bend rule.
