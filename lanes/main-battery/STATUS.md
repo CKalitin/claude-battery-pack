@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: D53 v16-lite re-run (deck web 1.88 fixed, stale tray / rail DXFs removed); MB-13 fan choice and MB-5 reply pending.
-Blockers: Chris: MB-5, send the email to Docan; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
-Next step: read the v16-lite run, fix failures, post parts / price / height in MB-11; tell pcb (rods moved to z 51/142, cable lengths); re-render.
-Last result: MAIN CLEAN (574152d, 13:55 UTC): 0 interferences, all rules; 7 of 23 leads under 3 x OD: P3 1.5, P1a 2.0, P4 2.0, P1b 2.2, P2 2.4, B+ 2.8, LOAD+ 2.8. P3 lug-angle try reverted (gain 0.1, blocked a fuse). STL files on disk (out_tower17) are from the failed try: re-export before any render.
+Current task: D53 v16-lite re-run in progress (MB-11); on the result: fix or post parts, price, height.
+Blockers: Chris: MB-13 fan choice (120 x 15 lower / 50 / 40); Docan: MB-5 reply; inverter vendors: MB-6 replies (WI Automation receipt only)
+Next step: Read the v16-lite run verdict, post in MB-11, log D53 and ledger rows, re-render.
+Last result: MB-13: 120 mm fan at centre z 258 has full hole coverage (174 holes, 29.3 CFM model); ground lug clash found; pcb sees no board move, 3 points to check.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
