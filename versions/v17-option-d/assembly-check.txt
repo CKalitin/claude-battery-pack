@@ -38,8 +38,8 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [service] lid off (lid, its connectors and leads beside the pack): each MRBF fuse lifts 150 mm after only its own nut, lug and leads move
     bs5191_fuse_0 (moved: strap_main, nut_strap_top, nut_foot, ring_pos_bplus, w_ring_bplus, w_h2_bplus): CLEAR
     bs2151_fuse_0 (moved: nut_2151_chg, lug_pos_chg, w_p1b): CLEAR
-    bs2151_fuse_1 (moved: nut_2151_inv, lug_pos_inv, w_p3, ring_pos_load, w_ring_load, w_h2_load): bs2151_fuse_1_body through plug_j3 (132.2 mm3); bs2151_fuse_1_body through w_h2_gnd (129.3 mm3); bs2151_fuse_1_body through w_h2_bplus_a (58.9 mm3); bs2151_fuse_1_bot through w_h2_gnd (48.6 mm3); bs2151_fuse_1_bot through w_h2_bplus_a (29.9 mm3); bs2151_fuse_1_top through w_h2_gnd (79.8 mm3); bs2151_fuse_1_top through w_h2_bplus_a (29.9 mm3)
+    bs2151_fuse_1 (moved: nut_2151_inv, lug_pos_inv, w_p3, ring_pos_load, w_ring_load, w_h2_load): CLEAR
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
-OVERALL: FAIL
-(180 s)
+OVERALL: PASS
+(191 s)
