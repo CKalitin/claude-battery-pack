@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: Full check of connector layout A (Chris, PCB-15 "Decision: A"), started 19:55 UTC.
+Current task: Full check of connector layout A (Chris, PCB-15 "Decision: A"), started 19:49 UTC.
 Blockers: pcb: placement and flex review (waits for my clean run); Docan: MB-5; inverter vendors: MB-6
 Next step: Read the verdict; if CLEAN lock layout A in spec/interface.md and tell pcb; then order lengths in docs/harnesses.md.
 Last result: Layout A routed in a copy: LED 103, B+ 113, GND 284 clear of the inverter fuse (router keep-out added), coil 221; 8 of 23 leads < 3 x OD.
