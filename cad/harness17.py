@@ -146,10 +146,10 @@ def build(solids=True):
 
     # ------------------------------------------------ lugs and rings on existing studs
     lc, topP1b, dP1b = lugS(*b.ST_CHG, zf, 154.0)
-    li, topP3 = lug90(*b.ST_INV, zf, -90.0, 20.0, 24.0)            # no straight lug: it would sit on the next fuse's lift-out
+    li, topP3, dP3 = lugS(*b.ST_INV, zf, 240.0, L=24.0)           # short straight lug, clear of the next fuse's lift-out; the lead sweeps to -x along the wall
     ln2, topP2 = lug90(*b.NODE_B, zb, 90.0, 17.0, 24.0)                # node B has no room for straight lugs (shunt board on the rear side): up, then a wide loop
     ln4, topP4 = lug90(*b.NODE_B, zb + 1.8, 47.0, 17.5, 22.2)
-    for _n, _d in (("w_p1b", dP1b),):
+    for _n, _d in (("w_p1b", dP1b), ("w_p3", dP3)):
         DIRS[_n] = (DIRS[_n][0], _d, DIRS[_n][2])
     p["lug_pos_chg"], p["lug_pos_inv"], p["lug_neg_chg"], p["lug_neg_inv"] = lc, li, ln2, ln4
     cu, bar, e_gnd = ring(*b.NODE_A, zb, 90.0, 7.0, 4.2)
@@ -183,7 +183,7 @@ def build(solids=True):
     pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -33.0, 285.0), (-112.0, -37.0, 304.0), (-92.0, -40.0, 308.0), (topP2[0], topP2[1], 299.0), topP2]
     rec("P2", "charger TB V- -> shunt node B", wire("w_p2", pts, R10))
     pts = [(-111.0, -9.0, 290.0 + dz), (-124.0, -9.0, 290.0), (-136.0, -12.0, 291.0), (-137.0, -24.0, 287.0), (-128.0, -28.0, 282.0), (-117.0, -26.4, 280.0), (0.0, -26.4, 279.8),
-           (6.0, -38.0, 284.0), (14.0, -62.0, 294.0), (28.0, -74.0, 304.0), (50.0, -74.0, 314.0), (topP3[0] - 8.0, topP3[1], 318.0), (topP3[0], topP3[1], 314.0), topP3]
+           (8.0, -32.0, 280.5), (16.0, -52.0, 282.0), (28.0, -68.0, 283.0), (44.0, -74.5, 284.0), topP3]
     rec("P3", "inverter TB1 (PP45 red) -> 2151 inverter stud", wire("w_p3", pts, R10))
     pts = [(-111.0, -1.0, 290.0 + dz), (-124.0, -1.0, 290.0), (-136.0, -5.0, 288.0), (-138.0, -16.0, 285.0), (-128.0, -25.0, 283.0), (-130.0, -32.0, 290.0), (-108.0, -40.0, 308.0), (-88.0, -45.0, 310.0), (topP4[0], topP4[1], 300.0), topP4]
     rec("P4", "inverter TB1 (PP45 black) -> shunt node B", wire("w_p4", pts, R10))
@@ -197,7 +197,7 @@ def build(solids=True):
     xl, xb, xg = j3[0] - 4.2, j3[0], j3[0] + 4.2
     p["fuseholder_bplus"] = box(109.2, 119.6, -9.0, 6.0, 279.0, 318.6)              # vertical beside the BMS post (105, 7): one tie round both
     a = [e_bp, (121.5, 10.0, 282.0), (120.0, 3.0, 272.0), (117.0, -1.0, 267.5), (114.4, -1.5, 270.5), (114.4, -1.5, 279.0)]
-    a2 = [(114.4, -1.5, 318.6), (114.0, -3.0, 323.0), (111.0, -14.0, 325.5), (106.0, -30.0, 329.0), (xb, -44.0, 329.5), (xb, j3[1], j3[2])]
+    a2 = [(114.4, -1.5, 318.6), (114.0, -3.0, 323.0), (111.0, -14.0, 325.5), (107.0, -28.0, 327.0), (104.0, -44.0, 328.0), (xb, -50.0, 329.8), (xb, j3[1], j3[2])]
     La = wire("w_h2_bplus_a", a, rb(1, "18")); L = La + wire("w_h2_bplus_b", a2, rb(1, "18")) + 39.6
     rec("H2", "B+: strap-top ring -> 5 A ATM holder -> J3-1", L, note=f"holder starts {La:.0f} mm from the ring")
     p["fuseholder_load"] = box(84.0, 94.4, -72.7, -33.1, 291.0, 306.0)              # tied through the contactor's unused ear hole beside it (no part, hole not modified)
