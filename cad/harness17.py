@@ -154,7 +154,7 @@ def build(solids=True):
     p["lug_pos_chg"], p["lug_pos_inv"], p["lug_neg_chg"], p["lug_neg_inv"] = lc, li, ln2, ln4
     cu, bar, e_gnd = ring(*b.NODE_A, zb, 90.0, 7.0, 4.2)
     p["ring_neg_gnd"], p["w_ring_gnd"] = cu, bar
-    cu, bar, e_load = ring(*b.ST_INV, zf + 1.8, 0.0, 7.0, 5.0, L=14.0)                  # M10 / 3/8 in ring on the inverter stud
+    cu, bar, e_load = ring(*b.ST_INV, zf + 1.8, 0.0, 7.0, 4.3, L=14.0)                  # M8 (5/16 in) ring: Blue Sea 2151 terminal stud is M8
     p["ring_pos_load"], p["w_ring_load"] = cu, bar
     cu, bar, e_bp = ring(*b.ST_MAIN, b.ZF + CU, -90.0, 7.5, 4.3, L=17.0)                # M8 ring under the strap-top nut (same node as the foot, clear of the contactor ear)
     p["ring_pos_bplus"], p["w_ring_bplus"] = cu, bar

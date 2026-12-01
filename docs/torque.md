@@ -15,11 +15,18 @@ Formula for calculated rows: T = K·F·d, K = 0.2 (dry ⚠️; plated or greased
 | Z-strap foot nut (copper; **the B+ ring is under the strap-top nut**, M8) | M6 hex in G10 pocket | – | **5 N·m** ⚠️ | [calc] generic M6; no maker value; service disconnect, use a paint mark |
 | Node A (−) / shunt joint | M8 flange bolt, nut on the GND ring | none | **8 N·m** ⚠️ | M8 both ends (Chris, 2026-11-28) |
 | SB175 studs | ¼-20 | none read | **unknown** ⚠️ | No value taken; read Anderson's sheet before assembly |
+| Strap-top nut (5191 M8 stud, B+ ring under it) | M8 | 8.47 N·m (Blue Sea) | **7.5 N·m** | same limit as the other Blue Sea studs; live with the strap out until the ring is off |
+| Node B (P2 + P4 lugs on the shunt) | M8 hex, both sides | none | **8 N·m** ⚠️ | [calc] generic M8; Tesla shunt is the limit and unread |
+| PE lug (rear plate, safety) | M4 ⚠️ | – | **1.2 N·m** ⚠️ | generic; star washer bites paint, check continuity |
+| Charger terminal block | screw type unread | – | **unknown** ⚠️ | MEAN WELL sheet to read before assembly |
+| C13 cord clamps, relay bracket screw | – | – | **unknown** ⚠️ | not read |
+| MEAN WELL case screws (charger, inverter) | M3 / M4 | – | **hand-snug, and max penetration unread** ⚠️ | a long screw can hit the electronics: read the sheet |
+| Fan M3 × 22 into the tapped plate | M3 | – | **0.4 N·m** ⚠️ | generic, plastic fan frame |
 | LED standoffs, decks, posts | nylon M3 / M4 | – | **finger tight + ¼ turn** | nylon; no torque tool |
 | BMS H202–H204 | nylon M3 × 10 | – | **finger tight + ¼ turn** | H201 metal with the chassis ring: 0.5 N·m ⚠️ |
 | Lid, plates (M3 / M4 into tapped or clinch nuts) | M3 / M4 | – | **0.5 / 1.2 N·m** ⚠️ | generic for steel into aluminium, not from SCS |
 
 **Order:** snug all nuts of a joint first, then torque; paint-mark; re-torque every copper joint after 24 h and after the first hot run.
-**Unknowns that stop assembly:** SB175 studs, Eaton MRBF sheet re-read. Missing rows: node B, strap-top nut, PE lug, charger TB, C13 clamp, relay screw, MEAN WELL case screws (max penetration), fan (pass 10 m2).
+**Unknowns that stop assembly:** SB175 studs, Eaton MRBF sheet re-read. Rows marked unknown are in the table.
 
 Sources: [Blue Sea 5191](https://www.bluesea.com/products/5191), [Blue Sea 2151](https://www.bluesea.com/products/2151), [EVE 105 Ah spec](https://cdn.shopify.com/s/files/1/0603/8283/8841/files/EVE-105Ah-Lithium-Iron-PhosphateLiFePO4-LFP-Battery-Cell-Product-Specification.pdf), GV14 Sensata p.3 and contactor-mounting.md. Web values came from search summaries, pages not opened ⚠️.
