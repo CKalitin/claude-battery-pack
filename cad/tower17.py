@@ -174,7 +174,7 @@ SCREW_KJ = [(0, 0), (0, COLS - 1), (0, (COLS - 1) // 2), (MID_K, 0), (MID_K, COL
 SCREW_YZ = [node(k, j) for (k, j) in SCREW_KJ]
 PE_YZ = node(TOP_SCREW_K, COLS - 1)                              # front plate, +y top screw = chassis PE lug
 FAN40 = (80.0, 15.0)                                             # 80 x 15 in line with charger and inverter (Chris, MB-15, 2026-12-01)
-FAN_Y, FAN_Z = 11.0, 270.0                                         # centre; y 11 is as far +y as the charger relay allows (gap 2.2)
+FAN_Y, FAN_Z = 0.0, 270.0                                          # centred on the back plate (Chris, MB-15 2026-12-01); z faces both charger and inverter
 FAN_SCREW_YZ = [(FAN_Y + sy * 35.75, FAN_Z + sz * 35.75) for sy in (-1, 1) for sz in (-1, 1)]   # 71.5 mm hole square
 FAN_R = 38.0                                                     # fan opening radius: grid holes inside it feed the fan
 PIPE_Z, PIPE_SLOT = ZB + (ROWS_F - 1) * PITCH + 6.6, 3.2         # 303.4
