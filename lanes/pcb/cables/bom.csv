@@ -30,7 +30,7 @@ terminal,unselected (lid part open),7,C07 C16 C17,OPEN,"harnesses.md s3 (spec on
 wire (mm),"10 AWG 105C fine-strand, black",430,C12 C14,PROVISIONAL length,harnesses.md s3
 wire (mm),"10 AWG 105C fine-strand, red",840,C10 C11 C13,PROVISIONAL length,harnesses.md s3
 wire (mm),"18 AWG 105C thin-wall, OD <= 1.85 mm, black",340,C02,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"18 AWG 105C thin-wall, OD <= 1.85 mm, red",147,C02,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
+wire (mm),"18 AWG 105C thin-wall, OD <= 1.85 mm, red",142,C02,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
 wire (mm),"18 AWG 105C thin-wall, OD <= 1.85 mm, red / white stripe",110,C02,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
 wire (mm),"18 AWG 105C thin-wall, OD <= 1.85 mm, yellow / red stripe",150,C05,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
 wire (mm),"18 AWG UL1015 105C, black",600,C15 C16,PROVISIONAL length,harnesses.md s3

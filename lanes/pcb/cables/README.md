@@ -50,7 +50,7 @@
 
 ## Open decisions
 main-battery:
-1. Final lengths (these are provisional); model lengths start at the ring barrel outer end (main-battery), ring-included maxima B+ 147, LOAD+ 110, AC sense 150.
+1. Final lengths (these are provisional); model lengths start at the ring barrel outer end (main-battery), ring-included maxima B+ 142, LOAD+ 110, AC sense 150.
 2. LED cable: 140 mm (main-battery 2026-12-01, layout A; was 240).
 3. Studs: M8 everywhere (main-battery 2026-12-01, from a search summary; confirm on the part).
 4. Wire gauge for CN301: 22 AWG (H3 says 20; the XH crimp stops at 22).
@@ -65,4 +65,6 @@ Chris:
 
 **2026-12-01 14:30 UTC:** model values final in main-battery's clean model (574152d): P1a 200, P1b 320, P3 320, LOAD+ 110 max, LED 240, A2 250 ordered. Still provisional until connectors are confirmed on parts; tall-stud cells would move the GND ring end and flex tail.
 
-**2026-12-01, layout A:** B+ 147 max (was 150), GND 340, LED 140, GV14 275 of 380 used. LOAD+ board copper ≈ 30.3 mm along the routed track (not the filled copper). BMS layout A is not live yet, so these stay provisional.
+**2026-12-01, layout A:** B+ 142 max (was 150, then 147), GND 340, LED 140, GV14 275 of 380 used. LOAD+ board copper ≈ 30.3 mm along the routed track (not the filled copper). BMS layout A is not live yet, so these stay provisional.
+
+**W3 convention (interface.md, main-battery 2026-12-01):** ordered lead + board copper along a path at least 1.4 mm wide ≤ 178: 142 + 35.0 = 177.0. Check 142 against the real M8 ring before cutting.

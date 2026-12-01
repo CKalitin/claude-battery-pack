@@ -50,5 +50,5 @@
 - **X2 via removal:** the route removes 6 GND stitch vias in the layout A pass plus those under the connectors. Reviewer counts 14 removed against base, 8 since the first candidate (listed in review 2 NOTE 1); U801, U802, C801 and Q802 keep their via distances and no pad lost its plane by the reviewer's measurement.
 - **LOAD+ to the precharge pump nodes** stays ≥ 0.5 mm by rule; measured ≥ 1.16 mm except pads.
 - **R 1 tab roots on the flex** weren't done: they close holes in the generated outline.
-- **W3 length convention (open, with main-battery):** B+ board copper is 27.8 mm by the shortest path and 35.0 (F) / 32.5 (In2) by a 1.4 mm wide path. 147 + 35 = 182 > 178, so the lead goes to 142 mm if main-battery agrees.
+- **W3 length convention (closed 2026-12-01: 142 mm lead, wide-path count):** B+ board copper is 27.8 mm by the shortest path and 35.0 (F) / 32.5 (In2) by a 1.4 mm wide path. 147 + 35 = 182 > 178, so the lead goes to 142 mm if main-battery agrees.
 - Silk "GV14 COIL: OUT FIRST" became "GV14 COIL" (J203 is no longer next to it). DRC plants need `--all-track-errors`, or KiCad hides hits.
