@@ -197,7 +197,7 @@ def build(solids=True):
     xl, xb, xg = j3[0] - 4.2, j3[0], j3[0] + 4.2
     p["fuseholder_bplus"] = box(109.2, 119.6, -9.0, 6.0, 279.0, 318.6)              # vertical beside the BMS post (105, 7): one tie round both
     a = [e_bp, (121.5, 10.0, 282.0), (120.0, 3.0, 272.0), (117.0, -1.0, 267.5), (114.4, -1.5, 270.5), (114.4, -1.5, 279.0)]
-    a2 = [(114.4, -1.5, 318.6), (114.0, -3.0, 323.0), (111.0, -14.0, 325.5), (107.0, -28.0, 327.0), (104.0, -44.0, 328.0), (xb, -50.0, 329.8), (xb, j3[1], j3[2])]
+    a2 = [(114.4, -1.5, 318.6), (114.0, -3.0, 323.0), (111.0, -14.0, 325.5), (106.0, -30.0, 329.0), (xb, -44.0, 329.5), (xb, j3[1], j3[2])]
     La = wire("w_h2_bplus_a", a, rb(1, "18")); L = La + wire("w_h2_bplus_b", a2, rb(1, "18")) + 39.6
     rec("H2", "B+: strap-top ring -> 5 A ATM holder -> J3-1", L, note=f"holder starts {La:.0f} mm from the ring")
     p["fuseholder_load"] = box(84.0, 94.4, -72.7, -33.1, 291.0, 306.0)              # tied through the contactor's unused ear hole beside it (no part, hole not modified)
