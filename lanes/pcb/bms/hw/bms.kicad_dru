@@ -77,3 +77,7 @@
 (rule "CHASSIS to unfused copper"
   (condition "A.NetClass == 'CHASSIS' && (B.NetName == 'Net-(J203-Pin_2)' || B.NetName == 'Net-(J203-Pin_4)')")
   (constraint clearance (min 1.0mm)))
+# BATT_IN (unfused pack +) to GND, all items, vias included (review pass 9 N3).
+(rule "BATT_IN to GND"
+  (condition "A.NetName == 'Net-(J203-Pin_2)' && B.NetName == 'GND'")
+  (constraint clearance (min 0.6mm)))

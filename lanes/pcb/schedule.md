@@ -6,6 +6,7 @@ Target: about **22 Dec 2026** (Tue). Dates are working days from an order on Thu
 | Flex bare, JLCPCB (ED copper) | build 4-5 d, ship 2-4 business d | 11-16 Dec | yes |
 | Flex bare, NextPCB (rolled copper) | build 6 d, ship 2-5 business d | 15-18 Dec | yes, less margin |
 | Flex with 10 parts assembled | no assembly lead time read ⚠️ | unknown | not shown |
+| BMS, NextPCB turnkey (quote 2026-11-30, older files) | **19-29 working days** (parts up to 12-20 days for K1101) | about 30 Dec to mid Jan if ordered 3 Dec | **no** |
 | BMS, PCBWay turnkey | boards 4-5 d; **assembly + parts "PCB+Assembly+IC: ?"**, components not priced, audit pending ⚠️ | unknown | **not shown: biggest unknown.** Needs the interlock review passed, then new files, then their audit (1-2 d ⚠️) before an order |
 | LED, NextPCB turnkey as in the cart | boards 48 h, **parts 18 d**, assembly 3-5 d, ship 2-5 business d | about 30 Dec or later if 18 is working days; about 28 Dec-4 Jan if calendar ⚠️ | **no** (pixel IN-PI20TAT5R5G5B drives it) |
 
