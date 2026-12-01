@@ -24,18 +24,18 @@ v17 clearance check (cad/clearance_v17.py)
       bus_pack_pos           bus_C                      13.0 mm
       hw_sb_stud_neg         bus_B                      24.9 mm
       hw_sb_stud_pos         bus_B                      24.9 mm
---- mains to LV wiring / pack copper: minimum 6.3 mm  (rule >= 6: PASS)
-      w_a1_ac_in             strap_main                  6.3 mm
+--- mains to LV wiring / pack copper: minimum 6.4 mm  (rule >= 6: PASS)
+      w_a1_ac_in             strap_main                  6.4 mm
       w_a3_pe_out            strap_main                  7.3 mm
       plug_cn500             bms_posts                  11.5 mm
-      w_a3_pe_in             strap_main                 12.0 mm
+      w_a3_pe_in             strap_main                 12.1 mm
       w_a2_ac_out            strap_main                 12.4 mm
       w_a3_pe_in             w_h7_coax                  12.9 mm
-      w_a1_ac_in             bs5191_strap               13.1 mm
+      w_a1_ac_in             bs5191_strap               13.3 mm
       w_a2_ac_out            nut_strap_top              13.4 mm
 --- footprint above the cells (x ±156, y ±79): PASS
       exempt (front zone): diffuser_f (+17.49 mm: x 170.5..173.5, y -81.8..81.8); ledboard_f (+11.49 mm: x 165.9..167.5, y -80.0..80.0); ledboard_hdr (+9.89 mm: x 152.1..165.9, y -77.8..-68.2); pipe_f (+22.47 mm: x 169.7..178.5, y -77.3..77.3); antenna (+11.09 mm: x 166.5..167.1, y -40.0..0.0); plug_led (+6.89 mm: x 153.0..162.9, y -77.4..-68.6)
-      exempt (rear wall): flex_ccs (+3.15 mm: x -159.2..120.0, y -43.6..42.5); fan_8015 (+9.75 mm: x -165.8..-150.8, y -29.0..51.0); screws_fan (+15.43 mm: x -171.4..-158.8, y -29.2..51.2); ring_chassis (+7.15 mm: x -163.1..-162.3, y -82.8..-68.0); w_ring_chassis (+8.65 mm: x -164.6..-159.8, y -68.0..-62.0); w_h2b_chassis (+6.80 mm: x -162.8..-99.2, y -62.0..-27.5)
+      exempt (rear wall): flex_ccs (+3.15 mm: x -159.2..120.0, y -43.5..67.1); fan_8015 (+9.75 mm: x -165.8..-150.8, y -40.0..40.0); screws_fan (+15.43 mm: x -171.4..-158.8, y -40.2..40.2); ring_chassis (+7.15 mm: x -163.1..-162.3, y -82.8..-68.0); w_ring_chassis (+8.65 mm: x -164.6..-159.8, y -68.0..-62.0); w_h2b_chassis (+6.80 mm: x -162.8..-99.2, y -62.0..-27.5)
       exempt (lid): panel_inlet_iec_c14 (+5.50 mm: x 120.5..161.5, y -16.5..16.5); panel_outlet_nema515 (+10.50 mm: x 115.5..166.5, y 20.0..64.0); screws_panel (+9.70 mm: x 116.3..165.7, y -2.2..44.2)
       exempt (wire to front zone): w_h4_led (+3.85 mm: x 16.0..159.9, y -74.9..-20.4); w_h7_coax (+10.69 mm: x 19.6..166.7, y -20.7..13.0); w_pe_barrel (+18.39 mm: x 169.6..174.4, y 62.0..68.0); w_a3_pe_in (+17.44 mm: x 148.6..173.4, y -6.5..62.1); w_a3_pe_out (+17.44 mm: x 145.6..173.4, y 34.2..62.1)
 --- under the lid (inside z 338): PASS; highest internal part bms_hdr_j8 z 336.7 (1.0 mm below)

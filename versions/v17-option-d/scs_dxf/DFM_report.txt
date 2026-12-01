@@ -41,7 +41,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
   bus_A: least web 3.75 mm (rule used 2.0) OK
   bus_B: least web 3.75 mm (rule used 2.0) OK
   bus_C: least web 3.75 mm (rule used 2.0) OK
-  diffuser_f: least web 1.50 mm (rule used 1.5) OK
+  diffuser_f: least web 1.85 mm (rule used 1.5) OK
   plate_front: least web 2.60 mm (rule used 1.55) OK
   plate_rear: least web 1.68 mm (rule used 1.55) OK
   module_endplate: least web 3.75 mm (rule used 1.55) OK
