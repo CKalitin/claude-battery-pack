@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: waiting on replies; flex tail for the 80 mm fan paused for usage
+Current task: flex tail round the 80 mm fan (MB-15), fab replies
 Blockers: Liam (PCBWay) and Zep (NextPCB) replies; main-battery: D53 run; Chris: MB-13 fan
-Next step: usage limit to Wed 10:00 (ops): only Chris's live requests and vendor replies; then flex tail round the fan (paused), LED no-hole, U301 if needed
+Next step: main-battery settles two flex clashes (busbars 0.2 mm, button wire); replies from Liam and Zep; LED no-hole after clean run
 
-Last result: board renders redone black/orange (lanes/pcb/renders); Liam follow-up sent 1 Dec
-Idle-ok: usage limit until Wed 10:00 (ops); waiting on Liam, Zep, Chris (MB-14), main-battery
+Last result: flex tail 2 done on a copy (5.38 mm to fan, T4-T5 96 ms est.); live flex is 5.9 mm short for v16-lite, not to be ordered
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
