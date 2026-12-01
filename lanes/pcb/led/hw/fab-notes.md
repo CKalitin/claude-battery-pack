@@ -25,3 +25,27 @@ Calculator, USD, parts NOT included ("final price subject to review", no duty or
 **BMS there, read 2026-12-01:** W703793AS1P9 boards 117.70, 4-5 days, "Pass, Payment" (board files passed); T-1P10W703793A assembly 163.05, "Subject to audit", components 0.00, assembly time "?".
 
 **Correction to the PCBWay note above (2026-12-01):** the uploaded parts list is `fab/led-bom.csv` with MPN **SK6805-EC20**; IN-PI20TAT there is only the package column. The helper that quoted it reported the pixel as IN-PI20.
+
+**JLCPCB quote for 2 boards, SK6805-EC20 (2026-12-01 23:45 their page time 30 Nov, signed in, nothing in the cart, no order).** Files `fab-sk6805/` (draft 4, fuse still the old one). Read back: 160 x 264.88 (170 x 264.88 with rails), 2 layers, 1.6 mm, black, white silk, ENIG 1 u", tented, 1 oz, boards 5 (minimum), assembled 2, Standard, rails by JLCPCB, high-temp paste, no baking, no depanel, production file and parts placement confirmation both No. OSP instead of ENIG: bare boards 24.40 against 45.90 (before rails; not re-read with assembly on).
+
+| USD | Top side, no J1, no fuse | Both sides, J1 fitted, no fuse |
+|---|---|---|
+| Boards (4.00 engineering + 21.80 ENIG + 21.70 board) | 47.50 | 47.50 |
+| Setup | 25.75 | 51.50 |
+| Stencil | 8.27 | 8.27 |
+| Parts | 48.31 (pixels 620 pcs 42.78, 100 nF 3.20, 22 uF 2.23, R1 0.10) | 50.41 (J1 2 pcs 2.09) |
+| Feeders | 6.20 | 6.20 |
+| SMT | 6.42 | 6.42 |
+| Hand solder + manual | - | 3.61 + 0.13 |
+| Fixture | - | 16.54 |
+| Packing | 0.52 | 0.52 |
+| **Total before shipping** | **142.97** | **191.10** |
+| Build time | boards 24 h + assembly 3-4 days (2-3 days: +49.63) | boards 24 h + assembly 4-5 days |
+
+- Shipping: the quote page gives none for the assembled order (weight 2.47 kg). The form estimate for the bare boards was 30.40 UPS, 0.90 kg, 3-5 business days.
+- The page did not split the 24 h board time from the rest of the schedule; "24 hours PCBA only" was the form default at 0.00.
+- J1: **JLCPCB has two numbers for the Molex part. C429848 (0039300040): stock 0, "no longer manufactured", alternative C234187. C234187 (39300040): stock 39, 2x2, 4.2 mm, right angle, tin, wave soldering; matched as "JLCPCB" source, 2 pcs 2.0942.** Generic 5569-2x2 parts in stock (DLL C53198376 1395, hanxia C49010048 493) were only listed in search, drawings not opened.
+- J1 was quoted from a scratch BOM/CPL (one row added: 39300040, C234187, x 59.1375, y -61, bottom, 180). J1's own rotation and the pegs in the viewer: not checked. Moisture, iron limits near pixels 1 and 41: not discussed with JLCPCB.
+- Fuse Bel 0680H5000-05: C20040819, stock 0, pre-order min 13 pcs 9.35 (0.7189 each); 0680H5000-01 C20040818, stock 0. **No lead time shown before ordering; not ordered.** So no fuse in either quote.
+- **Pixel rotation in the placement viewer (2D, top): matches.** LED1, 2, 5 (CPL 0) show + at bottom right, DI bottom left, DO top right, - top left = our pads 1 +5V, 4 DIN, 2 DOUT, 3 GND (SK6805-EC20 A2 p 4-5, netlist). LED22, 23, 30 (CPL 180) show + top left, - bottom right, DI top right, DO bottom left; the board's silk dot is at + in all six. **Trap:** JLCPCB's own magenta pin-1 dot sits at - (GND), opposite our silk dot (VDD), because their library numbers pin 1 there. The letters agree, the dots do not: set Confirm Parts Placement = Yes before an order. The datasheet labels VDD pin 1.
+- Auto-saved as drafts in the JLCPCB account by the upload (two, led-gerbers).
