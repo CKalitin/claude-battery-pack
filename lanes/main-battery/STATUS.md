@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: full CAD run finishing (clearance, assembly); interlock review of the fuse board going; flex kept (Chris via pcb), T2/T4 loops and fuse fault current with pcb.
-Blockers: pcb: flex-replacement options; vendors: PCBWay review, OptiFuse, Eaton, Docan, Zep
-Next step: read the run and the review, forward the verdict to pcb; re-render the set when both pass; compare pcb's flex-replacement options; torque table.
+Current task: pass 8 (fuse board): quote OK, not OK to order; G1-G5 sent to pcb. CAD run in clearance/assembly; F202 moves to y 29 after it.
+Blockers: pcb: G1-G5 on the BMS board, T2/T4 loops and FT5 fault current on the flex; vendors: PCBWay review, OptiFuse, Eaton, Docan, Zep
+Next step: move F202 to y 29 in CAD and re-run; fresh reviewer on pcb's edited board; re-render when both pass; torque table.
 Last result: run passes with no inline fuse holders: 0 interferences, all checks; tight leads 8 of 23 (were 11 of 26); B+ 104, LOAD+ 67, AC sense 119 mm (W3 178).
 
 ## Teammates
