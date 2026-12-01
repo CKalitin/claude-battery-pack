@@ -61,6 +61,7 @@
 | 57 | "Decision: Send both" | typed by Chris on issue PCB-7, 2026-12-01 | both emails sent verbatim; replies brought to PCB-7; boards uploaded at NextPCB for quote | pcb | sent; uploads next (LED after fuse build) |
 | 58 | ops night plan (Chris: "if there are any tasks they haven't been doing or that are on the backburner, the night is when to bring them to the foreground") | ops, 2026-12-01 ~07:05 UTC | PCB-7 and flex results as `review`, one table per board; fab-ready sets BMS/LED/flex; firmware self-test; cable drawings after lengths; renders top+bottom to main-battery; Gmail each checkpoint; max 1 helper, stop new work past 82 % weekly | pcb | running |
 | 59 | "Gretchen? Yea don’t order yet obviously" | typed by Chris on issue PCB-13, 2026-12-01 | who Gretchen is answered; nothing ordered | pcb | done |
+| 60 | "Look this is so obviously a marketing email ignore it, jeez" | typed by Chris on issue PCB-13, 2026-12-01 | ignored, issue closed | pcb | done |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
