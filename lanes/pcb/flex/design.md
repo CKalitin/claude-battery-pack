@@ -100,6 +100,7 @@ Common spec asked: 446.5 × 87 mm bounding rectangle, 5 pieces, 2 layers, 25 µm
 | GND | NTC returns only, ≈ 0.3 mA: ≈ 0.5 mV along 1.79 Ω total (all GND pieces summed) | 1.79 total | 0.44 A at 0.25 mm |
 
 - **J201 end:** tip width 6.5 mm, 12 pads 0.35 × 3.6 at 0.50 pitch, CELL4 at +y (27.25) to GND at 21.75, ears and a pull tab as before. Insertion depth still not stated by Hirose ⚠️, so no depth line is printed.
+- **Print colour: black** (white on amber coverlay is hard to read; seen in the render).
 - **Labels (new):** each tab says its tap and cell ("T1 CELL0 PACK-" ... "T5 CELL4 PACK+"), the tail says PIN 1 CELL4 / J201 END, THIS SIDE FACES THE BOARD / PIN 12 GND.
 - **Not checked:** 3D fit, bend assembly, FH12 insertion by hand (needs parts), coupon, any fab's 35 µm / 0.10 mm / 446 mm limits, peel of the 0.10 neck over the stiffener edge.
 
