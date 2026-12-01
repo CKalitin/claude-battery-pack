@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: BMS connector move (PCB-15): plan in lanes/pcb/bms/design/connector-move.md, placement next
-Blockers: Liam and Zep replies; main-battery full run with the new order
-Next step: router result, then widths/zones/gates on the BMS copy, review, live
+Blockers: Chris: issue PCB-15 (connector layout A, B or C); Liam and Zep replies
+Next step: on the PCB-15 answer: main-battery routes it, then place, route, gates, review
 
-Last result: BMS connector move placed on a copy, 0 DRC errors, 13 nets routing (PCB-15); LED no-hole live
+Last result: locked connector order withdrawn (inverter fuse lift-out); LED no-hole live
 Idle-ok: waiting on main-battery run, Liam, Zep, Chris (MB-14); usage limit to Wed 10:00
 
 ## Notes
