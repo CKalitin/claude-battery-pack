@@ -24,6 +24,8 @@ LIT = {(k, j) for k in range(ROWS) for j in range(COLS) if (k, j) not in SK and 
 DROP = {(32, 1)} | {(0, 1), (0, 9), (0, 11), (0, 19), (1, 10), (18, 1), (18, 19), (20, 1), (20, 19)}   # header pad; the nine that tower17 drops at the notches (main-battery)
 AIR = [(k, j) for k in range(ROWS) for j in range(COLS) if (k, j) not in SK and (k + j) % 2 == 1 and (k, j) not in DROP and abs(node(k, j)[0]) + 4 <= 80]
 assert len(LIT) == 309 and len(AIR) == 267, (len(LIT), len(AIR))
+AIR = []                                                       # no air holes (Chris 2026-12-01, MB-13)
+RODS = [(y, z) for y in (-72.0, 72.0) for z in (51.3, 142.3)]; ROD_R = 7.0   # steel rod ends 3.0 mm behind the board (main-battery): no B.Cu copper within 7.0, no via within 7.3
 STAND = [(s * 6 * PT, 40 + k * PT) for s in (-1, 1) for k in (8, 16)]
 HY, HZ = -57.4 - 2 * PT, 289.9                                 # y -72.96: clear of the GV14 (main-battery)
 # ---------- chain: zigzag over row pairs, top to bottom
@@ -42,8 +44,56 @@ G, V5, GIN = net("GND"), net("+5V"), net("GND_IN")
 def trk(n, w, pts, l=F):
     for p, q in zip(pts[:-1], pts[1:]):
         t = pcbnew.PCB_TRACK(b); t.SetStart(P(*p)); t.SetEnd(P(*q)); t.SetWidth(MM(w)); t.SetLayer(l); t.SetNet(n); b.Add(t)
+def rod_hit(p, r=None): return any((p[0] - y) ** 2 + (p[1] - z) ** 2 < (r or ROD_R + .3) ** 2 for y, z in RODS)
+_defer = []; FORCE = {(-77.16, 53.96): (-73.4, 59.6)}
 def via(n, p, d=.6, h=.3):
+    if rod_hit(p): _defer.append((n, p)); return
     v = pcbnew.PCB_VIA(b); v.SetPosition(P(*p)); v.SetWidth(MM(d)); v.SetDrill(MM(h)); v.SetNet(n); b.Add(v)
+def place_deferred():
+    """vias that fell inside a rod circle: shortest straight F.Cu stub to a clear spot outside it, checked against every pad, track and via on F.Cu"""
+    import shapely as sh
+    for n, p in _defer:
+        c = min(RODS, key=lambda q: math.dist(q, p)); other, near = [], []
+        for f in b.GetFootprints():
+            for q in f.Pads():
+                if q.IsOnLayer(F) and q.GetNetCode() != n.GetNetCode():
+                    bb = q.GetBoundingBox(); other.append(sh.box(bb.GetLeft() / 1e6 - 130, 350.9 - bb.GetBottom() / 1e6, bb.GetRight() / 1e6 - 130, 350.9 - bb.GetTop() / 1e6))
+                    if q.GetNetname().startswith(("D", "/D")): near.append(other[-1])
+        for t in b.GetTracks():
+            if t.GetNetCode() != n.GetNetCode() and t.GetLayer() == F and t.GetClass() == "PCB_TRACK":
+                a_, e_ = t.GetStart(), t.GetEnd(); other.append(sh.LineString([(a_.x / 1e6 - 130, 350.9 - a_.y / 1e6), (e_.x / 1e6 - 130, 350.9 - e_.y / 1e6)]).buffer(t.GetWidth() / 2e6))
+        vs = [(v.GetPosition().x / 1e6 - 130, 350.9 - v.GetPosition().y / 1e6) for v in b.GetTracks() if v.GetClass() == "PCB_VIA"]
+        dl = {}
+        for f in b.GetFootprints():
+            for q in f.Pads():
+                if q.GetNetname().startswith(('D', '/D')) and q.GetNetname() not in ('DATA_IN', '/DATA_IN', 'DOUT_END'): dl.setdefault(q.GetNetname(), []).append((q.GetPosition().x / 1e6 - 130, 350.9 - q.GetPosition().y / 1e6))
+        LINES = sh.union_all([sh.LineString(v) for v in dl.values() if len(v) == 2])
+        U = sh.union_all(other); N2 = sh.union_all(near) if near else None; best = None
+        for r in (ROD_R + .55, ROD_R + 1.0, ROD_R + 1.6, ROD_R + 2.4):
+            for k in range(72):
+                t = k * math.pi / 36; q = (c[0] + r * math.cos(t), c[1] + r * math.sin(t))
+                if abs(q[0]) > 78.4 or q[1] < 37.8 or any(math.dist(q, w) < .95 for w in vs) or U.distance(sh.Point(q)) < .3 + .25: continue
+                st = sh.LineString([p, q]).buffer(.15)
+                if U.distance(st) < .25: continue
+                cost = math.dist(p, q) + (0 if N2 is None or N2.distance(sh.Point(q)) > 1.6 else 3) + (8 if LINES.distance(st) < .5 else 0)
+                if best is None or cost < best[0]: best = (cost, q)
+        if math.dist(p, (78.46, 53.96)) < .1:                 # two-segment stub, checked against every foreign copper (a straight one crossed LED271's +5 V)
+            best = None
+            for r in (ROD_R + .55, ROD_R + 1.0, ROD_R + 1.6, ROD_R + 2.4, ROD_R + 3.2):
+                for k in range(72):
+                    t = k * math.pi / 36; q = (c[0] + r * math.cos(t), c[1] + r * math.sin(t))
+                    if abs(q[0]) > 76.6 or q[1] < 50.5 or any(math.dist(q, w) < .95 for w in vs) or U.distance(sh.Point(q)) < .55: continue
+                    for wx in [p[0] + .6 * i for i in range(-10, 11)]:
+                        for wz in [p[1] + .6 * i for i in range(-10, 11)]:
+                            if abs(wx) > 78.6: continue
+                            st = sh.LineString([p, (wx, wz), q]).buffer(.15)
+                            cost = math.dist(p, (wx, wz)) + math.dist((wx, wz), q) + (6 if LINES.distance(st) < .5 else 0)
+                            if (best is None or cost < best[0]) and U.distance(st) >= .25: best = (cost, q, (wx, wz))
+            if best: trk(n, .3, [p, best[2], best[1]]); v = pcbnew.PCB_VIA(b); v.SetPosition(P(*best[1])); v.SetWidth(MM(.6)); v.SetDrill(MM(.3)); v.SetNet(n); b.Add(v); print("rod via 2seg", best); continue
+            raise SystemExit("no 2-segment stub")
+        if FORCE.get((round(p[0], 2), round(p[1], 2))): best = (0, FORCE[(round(p[0], 2), round(p[1], 2))])
+        if best is None: raise SystemExit("no place for a via near a rod: %s %s" % (n.GetNetname(), p))
+        trk(n, .3, [p, best[1]]); v = pcbnew.PCB_VIA(b); v.SetPosition(P(*best[1])); v.SetWidth(MM(.6)); v.SetDrill(MM(.3)); v.SetNet(n); b.Add(v); print("rod via", n.GetNetname(), [round(x, 2) for x in p], "->", [round(x, 2) for x in best[1]], "stub", round(math.dist(p, best[1]), 2))
 # ---------- outline + notches (tower17 _front_panel, half width 80)
 def line(p, q, l=pcbnew.Edge_Cuts, w=.05):
     s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(l); s.SetWidth(MM(w)); s.SetStart(P(*p)); s.SetEnd(P(*q)); b.Add(s)
@@ -129,6 +179,7 @@ FG = ((-79.0, 275.55), (-75.45, 275.55), (-75.45, 278.2), (-79.0, 278.2))       
 FI = ((-79.0, 281.2), (-75.9, 281.2), (-75.2, 283.2), (-69.65, 283.2), (-69.65, 285.6), (-76.0, 285.6), (-77.2, 283.6), (-79.0, 283.6))   # GND_IN (F.Cu only): J1.3, J1.4, F1 pin 1
 FV = [(-78.7, 275.88), (-78.11, 275.88), (-77.52, 275.88), (-76.93, 275.88), (-76.34, 275.88), (-75.75, 275.88)]
 for v in FV: via(G, v)
+place_deferred()
 # ---------- data chain: A* on a 0.2 mm grid, F.Cu only
 GR = .2; NX, NZ = int(162 / GR) + 1, int(268 / GR) + 1; OY, OZ = -81.0, 34.0
 ix = lambda y, z: (int(round((y - OY) / GR)), int(round((z - OZ) / GR))); xy = lambda c: (OY + c[0] * GR, OZ + c[1] * GR)
@@ -206,6 +257,7 @@ res, fails, occ[:] = best_run
 for nn, keep in res.items(): trk(net(nn), W, keep)
 occB = np.zeros((NX, NZ), dtype=np.int32); occB[~shapely.contains_xy(Polygon(poly).buffer(-1.1), _y, _z)] = -1
 for _hy, _hz in STAND: occB[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.2 ** 2] = -1
+for _hy, _hz in RODS: occB[(_y - _hy) ** 2 + (_z - _hz) ** 2 < (ROD_R + .45) ** 2] = -1
 occF, occ = occ, occB
 for f in b.GetFootprints():
     for p in f.Pads():
@@ -274,6 +326,10 @@ def zone(n, l, prio=0):
 for _hy, _hz in STAND:
     k = pcbnew.ZONE(b); k.SetIsRuleArea(True); k.SetDoNotAllowZoneFills(True); k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(True); k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False); ls = pcbnew.LSET(); ls.AddLayer(F); ls.AddLayer(B); k.SetLayerSet(ls); o = k.Outline(); o.NewOutline()
     for t in range(48): o.Append(P(_hy + 5.05 * math.cos(t * math.pi / 24), _hz + 5.05 * math.sin(t * math.pi / 24)))
+    b.Add(k)
+for _hy, _hz in RODS:
+    k = pcbnew.ZONE(b); k.SetIsRuleArea(True); k.SetDoNotAllowZoneFills(True); k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(True); k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False); ls = pcbnew.LSET(); ls.AddLayer(B); k.SetLayerSet(ls); o = k.Outline(); o.NewOutline()
+    for t in range(96): o.Append(P(_hy + (ROD_R + .05) * math.cos(t * math.pi / 48), _hz + (ROD_R + .05) * math.sin(t * math.pi / 48)))
     b.Add(k)
 zone(V5, F); zone(G, B)
 for _n, _pts in ((GIN, FI), (G, FG)):

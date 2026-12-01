@@ -9,4 +9,5 @@ print("violations beyond the J1 note:", len(bad), "unconnected", len(d["unconnec
 P
 [ "$F" = led.kicad_pcb ] && /usr/bin/python3 led_sync.py 2>/dev/null
 /usr/bin/python3 led_edge.py "$F" 2>/dev/null
+/usr/bin/python3 led_rods.py "$F" 2>/dev/null
 rm -f "$J"; echo "LED gates OK"

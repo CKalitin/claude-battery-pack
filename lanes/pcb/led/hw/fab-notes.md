@@ -1,7 +1,7 @@
 # Front LED board fab notes (draft, not released)
 
 - 2 layers, FR-4 1.6 mm, 1 oz, black mask both sides ⚠️ (mask colour follows the BMS default), silk: white, capacitor outlines on the front, text on the back, ENIG ⚠️ (HASL alternative), min trace/space 0.20/0.20 mm: order **6/6 mil** (the quote form was set to 8/8, 0.203 mm, too tight), NPTH to copper 0.25 mm (confirm with the fab), min drill 0.3, min via 0.6/0.3.
-- 267 non-plated Ø6.0 air holes, plain outline, 4 × Ø3.4 and 1 × Ø3.0 (J1 peg) NPTH. 
+- **No air holes since 2026-12-01** (Chris, MB-13). NPTH: 4 × Ø3.4 and 1 × Ø3.0 (J1 peg).
 - PCBA: 309 pixels, 309 × 100 nF, R1, 2 × 22 µF, all on the front, two pixel rotations (0° and 180°): check the first article against the datasheet pin 1 (VDD).
 - **Reflow peak ≤ 240 °C**; pixels MSL-sensitive: use within 72 h of opening, bake 60 ± 5 °C 24 h if not (Inolux v1.3 p 10-11).
 - **F1 is now an SMD fuse on the front** (Bel 0680H5000-05, 2410, 2026-12-01): reflowed with the rest, no substitutes. JLCPCB has 0 stock; NextPCB 7-18 days.
@@ -76,3 +76,6 @@ Calculator, USD, parts NOT included ("final price subject to review", no duty or
 
 
 **Colour (Chris, 2026-12-01): "I want all PCBs black, and flex can be usual orange flex colour."** BMS and LED: black solder mask, white silk, on every quote and order. Flex: the usual orange polyimide / yellow coverlay is fine. Read it back before any order.
+
+
+**LED board without air holes, live 2026-12-01 (led.kicad_pcb md5 daa71b7898abcac4cf9de1c52b3f9a5f):** pixels, J1, F1, data chain parts and outline unchanged (only the three fiducials and the GND vias near the rods moved). Rod ends (y ±72, z 51.3 and 142.3): no B.Cu copper within 7.05 mm, no via centre within 7.3 (new gate `led_rods.py`; planted via and track caught). Black mask, white silk in the board file. Gates OK; drop 25 / 2 mV at 2.0 A modelled (33 / 3 with holes). `fab/` and `fab-sk6805/` regenerated. **Not independently reviewed; every cart with the perforated LED (PCBWay, NextPCB, JLCPCB) is stale.**

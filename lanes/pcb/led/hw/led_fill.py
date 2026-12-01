@@ -30,6 +30,8 @@ for t in b.GetTracks():
     if t.GetClass() == "PCB_VIA": obs.append(Point(mm(s.x), mm(s.y)).buffer(.3 + .3))
     elif t.GetLayer() == B: obs.append(LineString([(mm(s.x), mm(s.y)), (mm(e.x), mm(e.y))]).buffer(mm(t.GetWidth()) / 2 + .3))
 obs.append(shapely.box(130 - 79.0, 350.9 - 278.2, 130 - 75.3, 350.9 - 274.9))   # GND landing at F1 pin 2: keep the plane whole there
+for _ry in (-72.0, 72.0):
+    for _rz in (51.3, 142.3): obs.append(Point(130 + _ry, 350.9 - _rz).buffer(7.0 + .3 + .3))   # rod ends (main-battery): no +5 V bridge or via near
 tree = shapely.STRtree(obs)
 isl = [p for p in polys(zv) if p.area > .5]; par = list(range(len(isl))); good = [p.buffer(-(VD / 2 + .02)) if p.area > 5 else p.buffer(-.32) for p in isl]
 def root(i):
