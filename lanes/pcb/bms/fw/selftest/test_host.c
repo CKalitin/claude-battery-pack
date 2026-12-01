@@ -1,6 +1,7 @@
 /* Host test: a simulated board with injectable faults. make && ./test_host. It checks the code against the spec's table, not the hardware. */
 #include "selftest.h"
 #include "shunt_proto.h"
+#include "st_log.h"
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
@@ -33,6 +34,21 @@ static void expect(const char *name, B b, st_code_t code, int close_ok, int must
     st_report_t r; st_hal_t h = H(&b); st_boot(&h, &r); bool c = st_close_allowed(&h, &r); n++;
     int ok = r.fault == code && c == close_ok && !(must_not_pulse && b.pulses);
     if (!ok) { fails++; printf("FAIL %-28s got %s close %d pulses %d, want %s close %d\n", name, st_code_name(r.fault), c, b.pulses, st_code_name(code), close_ok); }
+}
+static log_entry_t MEM[LOG_N]; static int log_wr_fail;
+static bool lrd(void *c, int i, log_entry_t *e) { (void)c; *e = MEM[i]; return true; }
+static bool lwr(void *c, int i, const log_entry_t *e) { (void)c; if (log_wr_fail) return false; MEM[i] = *e; return true; }
+static void log_tests(void) {
+    memset(MEM, 0, sizeof MEM); st_log_t l = {0, lrd, lwr, 0, 0, false}; log_entry_t o[LOG_N]; const int32_t v[4] = {1, -2, 3, -4}; int bad = 0;
+    bad += st_log_add(&l, 1, 5, v); st_log_open(&l); bad += st_log_list(&l, o) != 0; n += 7;                       /* not opened: no write */
+    for (uint32_t i = 0; i < 40; i++) bad += !st_log_add(&l, i, (uint16_t)i, v);
+    bad += st_log_list(&l, o) != 32 || o[0].code != 8 || o[31].code != 39 || o[31].v[1] != -2;                     /* wraps, newest 32 kept */
+    st_log_t r = {0, lrd, lwr, 0, 0, false}; st_log_open(&r); bad += r.seq != 40 || r.next != 8;                    /* after a restart it carries on */
+    bad += !st_log_add(&r, 99, 77, v); int k = st_log_list(&r, o); bad += k != 32 || o[31].code != 77 || o[0].code != 9;
+    MEM[r.next == 0 ? LOG_N - 1 : r.next - 1].v[0] ^= 4; k = st_log_list(&r, o); bad += k != 31 || o[30].code != 39;       /* torn entry ignored */
+    st_log_t q = {0, lrd, lwr, 0, 0, false}; st_log_open(&q); bad += q.seq != 40;
+    log_wr_fail = 1; int nx = q.next; bad += st_log_add(&q, 1, 1, v) || q.next != nx || q.seq != 40; log_wr_fail = 0;   /* failed write does not move */
+    if (bad) { fails++; printf("FAIL log: %d\n", bad); }
 }
 #define T(name, code, close, np, ...) do { B b = good(); __VA_ARGS__; expect(name, b, code, close, np); } while (0)
 int main(void) {
@@ -78,6 +94,7 @@ int main(void) {
       { uint8_t g[8]; memcpy(g, f, 8); g[0] = 0x4E; g[7] = sh_crc8(g, 7); if (sh_parse(g, &ma)) { fails++; puts("FAIL shunt accepts a reply to another command"); } }
       f[4] ^= 1; if (sh_parse(f, &ma)) { fails++; puts("FAIL shunt accepts a bad CRC"); } }
     { n++; uint8_t z8[8] = {0}, o8[8]; memset(o8, 0xFF, 8); int32_t m2; if (sh_parse(z8, &m2) || sh_parse(o8, &m2)) { fails++; puts("FAIL dead bus must not read as a current"); } }
+    log_tests();
     char buf[2048]; b = good(); h = H(&b); st_boot(&h, &r); size_t k = st_json(&r, buf, sizeof buf); n++; if (k >= sizeof buf || buf[k - 1] != '}') { fails++; puts("FAIL json"); }
     printf("%d checks, %d failures\n", n, fails); return fails != 0;
 }

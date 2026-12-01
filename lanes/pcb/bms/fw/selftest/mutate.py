@@ -12,8 +12,8 @@ M = [("t % REARM_MS == 0", "t % 400 == 0"), ("OUT_Q901 | OUT_PUMP_RUN, 500, fals
 surv = []
 for a, b in M:
     if a not in S: print("NOT FOUND", a); continue
-    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in ("selftest.h", "test_host.c", "shunt_proto.c", "shunt_proto.h")]; open(d + "/selftest.c", "w").write(S.replace(a, b, 1))
-    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c"]).returncode: print("NO BUILD", a); continue
+    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in ("selftest.h", "test_host.c", "shunt_proto.c", "shunt_proto.h", "st_log.c", "st_log.h")]; open(d + "/selftest.c", "w").write(S.replace(a, b, 1))
+    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c"]).returncode: print("NO BUILD", a); continue
     if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append(a)
     shutil.rmtree(d)
 print(len(M), "mutants, survived:", surv)

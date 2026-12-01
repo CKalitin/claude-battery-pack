@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: self-test to draft stage (72 host checks; ESP-IDF build clean, full OTP table, LED and shunt code)
-Blockers: none
-Next step: waits on PCBWay and NextPCB prices (tomorrow), parts for coupon and FH12 fit, hardware for the self-test. Fallback: hardware-free: NVS log and monitor loop in the ESP code
-Last result: 3 holes found in selftest-spec and fixed (I1r, precharge steps read stale BQ data, weld false alarm); flex and LED renders sent
+Current task: self-test firmware draft plus fault log and monitor loop (79 host checks, ESP-IDF build clean, not run on hardware)
+Blockers: none (vendors: PCBWay assembly review, NextPCB manual prices)
+Next step: all waiting: PCBWay assembly and parts price, NextPCB J1 and F1 prices, parts for coupon and FH12 fit, a board for the self-test. Fallback: wire GPIO10 and the BQ CRC counter into the monitor
+Last result: PCBWay passed the new BMS board files (P7, 117.70 USD, payable); assembly and parts still under review
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
