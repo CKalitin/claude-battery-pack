@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: BMS 066c80a9 at PCBWay for review (W703793AS1P9 / T-1P10W703793A); flex and LED decisions with Chris
-Blockers: Chris: issue PCB-7 (which LED), PCB-9 (fuse the flex taps); PCBWay: BMS file review 1-2 days
-Next step: read PCBWay review, parts price and assembly time; then draw the PCB-9 choice and LED BOM swap once answered
+Current task: LED pixel lead time at JLCPCB; flex with neck default + chip fallback (Chris); BMS at PCBWay for review
+Blockers: PCBWay: BMS file review 1-2 days; main-battery: tab movement check after the neck flex is drawn
+Next step: draw the neck-default flex (Chris); JLCPCB LED lead time and price; PCBWay review
 
 Last result: BQ link watchdog in firmware (92 host checks, ESP build from the current sources); BMS still under PCBWay review
 
