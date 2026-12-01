@@ -4,7 +4,7 @@ Current task: LED no-hole board building (queue); BMS connector order (PCB-15) w
 Blockers: main-battery: B+ length for the LED-coil-power order (PCB-15); Liam and Zep replies
 Next step: LED gates and review after build; then BMS placement when locked
 
-Last result: flex tail 2 centred fan, DRC 0 at 106 deg; LED no-hole routes all data links; connector order diagram posted
+Last result: LED board without air holes live (md5 daa71b78), gates and planted faults pass, fab files redone
 Idle-ok: waiting on main-battery run, Liam, Zep, Chris (MB-14); usage limit to Wed 10:00
 
 ## Notes
