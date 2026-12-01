@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: flex tail round the 80 mm fan (MB-15), fab replies
-Blockers: Chris: issue PCB-15 (LED connector family; positions); main-battery: lock positions in spec/interface.md; Liam and Zep replies
+Blockers: main-battery: lock connector positions (J205 x 70-81 proposed); Liam and Zep replies
 Next step: after the lock: place and route J203-J205 and R911 in short turns; flex after main-battery clean run
 
 Last result: flex tail 2 done on a copy (5.38 mm to fan, T4-T5 96 ms est.); live flex is 5.9 mm short for v16-lite, not to be ordered

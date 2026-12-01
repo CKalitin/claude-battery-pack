@@ -81,6 +81,7 @@
 | 77 | "Look, we can move compoennts on the PCB. Lets lock cnonectors first, then do the rest of component placement (by PCB! Not you). Your job is to insist on proper component placement, PCB is to route it and push back when required" | typed by Chris on MB-14, relayed by main-battery 2026-12-01 | connector positions agreed and locked in spec/interface.md, then pcb places and routes, review, fab files | pcb with main-battery | answered per line; waiting on the lock and Chris (Mini-Fit or Micro-Fit) |
 | 78 | "Make this an issue." | typed by Chris to pcb, 2026-12-01 (BMS connector positions) | PCB-15 opened with the per-connector answers and the LED family question | pcb | asked |
 | 79 | "Note that this must always be an issue on the site, required. remember this and consult ops as to how to ensure it's always enforced" | typed by Chris to pcb, 2026-12-01 (connector placement exchange) | every design proposal, trade-off or decision that involves Chris is opened as an issue before it is reported; ops consulted on enforcement and their answer applied | pcb with ops | ops asked; applying it from now |
+| 80 | "ALL MINIFIT. Look, you'll need to reroute the board, and that's fine" | typed by Chris on issue PCB-15, 2026-12-01 | all connectors Mini-Fit Jr; positions locked with main-battery; board re-placed and re-routed, gates, fresh review, then files | pcb with main-battery | locking positions |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
