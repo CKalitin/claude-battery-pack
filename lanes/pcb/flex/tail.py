@@ -6,16 +6,23 @@ import json, math
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 import ezdxf
-R_IN, T = 4.0, 0.30; RN = R_IN + T / 2                # inside radius, neutral axis
+R_IN, T = 7.0, 0.30; RN = R_IN + T / 2                # inside radius, neutral axis
 ARC = math.pi / 2 * RN
 D_INS = 3.5                                           # insertion depth, PLACEHOLDER: measure a real FH12 (not in the catalog pages)
 MOUTH = -104.5                                        # pack x of the FH12 front face (F.Fab 0.5 mm in from the board edge at -105)
 TIP = MOUTH + D_INS
-U1 = 154.5 - 135; U2 = U1 + ARC; U3 = U2 + (320 - 214.5); U4 = U3 + ARC
-ux = lambda x: U4 + (x + 154.5)                       # last horizontal run
-uz = lambda z: U2 + (z - 214.5)
-P = [(0, 17.0), (uz(228), 17.0), (uz(270), 36), (ux(-142), 36), (ux(-126), 24.5), (ux(TIP), 24.5)]
-W, WN = 8.0, 6.5
+ZB, ZT, XV = 203.05, 324.05, -159.0                   # neutral planes: cell-top run, top shelf, vertical run
+XB = XV + RN; SLACK = 2.6                             # bend tangent x; spare length, in the vertical run
+U1 = -135 - XB; U2 = U1 + ARC; U3 = U2 + (ZT - ZB - 2 * RN) + SLACK; U4 = U3 + ARC
+ux = lambda x: U4 + (x - XB)                          # last horizontal run
+uz = lambda z: U2 + (z - ZB - RN)
+YV, XC, RC = 62.5, -138.0, 10.0                      # lane centre, top cross-run x, corner radius
+TH = math.radians(106)                                # each corner of the flat S turns 106 deg: the run leans back 16 deg, so it fits behind the fixed spine end
+DY = abs(17.0 - YV); LS = (DY - 2*RC*(1-math.cos(TH)))/math.sin(TH); DXS = 2*RC*math.sin(TH) + LS*math.cos(TH); tt = RC*math.tan(TH/2)
+S0 = 0.8                                               # straight after the spine end, so the lanes leave it square
+DXS += S0
+P = [(0, 17.0), (S0 + tt, 17.0), (DXS - tt, YV), (ux(XC), YV), (ux(XC), 24.5), (ux(TIP), 24.5)]
+W, WN = 9.25, 6.5
 def fillet(pts, r):
     out = [pts[0]]
     for a, b, c in zip(pts, pts[1:], pts[2:]):
@@ -24,9 +31,9 @@ def fillet(pts, r):
         d = r / math.tan(ang/2); p, q = (b[0]+v1[0]*d, b[1]+v1[1]*d), (b[0]+v2[0]*d, b[1]+v2[1]*d)
         bis = (v1[0]+v2[0], v1[1]+v2[1]); L = math.hypot(*bis); h = r / math.sin(ang/2); o = (b[0]+bis[0]/L*h, b[1]+bis[1]/L*h)
         a0, a1 = math.atan2(p[1]-o[1], p[0]-o[0]), math.atan2(q[1]-o[1], q[0]-o[0]); da = (a1-a0+math.pi) % (2*math.pi) - math.pi
-        out += [(o[0]+r*math.cos(a0+da*k/16), o[1]+r*math.sin(a0+da*k/16)) for k in range(17)]
+        out += [(o[0]+r*math.cos(a0+da*k/32), o[1]+r*math.sin(a0+da*k/32)) for k in range(33)]
     return out + [pts[-1]]
-cl = LineString(fillet(P, 10.0))
+cl = LineString(fillet(P, RC))
 uN0, uN1 = ux(-115), ux(-112)
 body = cl.buffer(W/2, cap_style=2, join_style=1)
 body = body.intersection(box(-1, -60, uN0, 90))
@@ -46,16 +53,16 @@ def poly(g, layer):
     for q in (g.geoms if hasattr(g, "geoms") else [g]): m.add_lwpolyline(list(q.exterior.coords), close=True, dxfattribs={"layer": layer})
 poly(outline, "OUTLINE"); poly(stiff, "STIFFENER"); m.add_lwpolyline(list(cl.coords), dxfattribs={"layer": "CENTRELINE"})
 BENDS = [("bend 1 start", U1), ("bend 1 end", U2), ("bend 2 start", U3), ("bend 2 end", U4)]
-for n, u in BENDS: m.add_line((u, -30), (u, 50), dxfattribs={"layer": "BEND"})
+for n, u in BENDS: m.add_line((u, YV - 6), (u, YV + 6), dxfattribs={"layer": "BEND"})
 for k in range(12):
     v = 24.5 - 2.75 + 0.5 * k; poly(box(ux(TIP)-3.5, v-.175, ux(TIP), v+.175), "EXPOSED")
 m.add_line((ux(MOUTH), 24.5-WN/2), (ux(MOUTH), 24.5+WN/2), dxfattribs={"layer": "MARK"})
-m.add_text("THIS SIDE UP AT J201", height=1.0, dxfattribs={"layer": "MARK"}).set_placement((ux(-141), 30.2))
+m.add_text("THIS SIDE UP AT J201", height=1.0, dxfattribs={"layer": "MARK"}).set_placement((U2 + 40, YV - .5))
 m.add_text("1", height=1.0, dxfattribs={"layer": "MARK"}).set_placement((ux(-110.5), 24.5+1.9))
 doc.saveas("tail.dxf")
 info = dict(centreline_length=round(cl.length, 2), centreline_unfilleted=round(LineString(P).length, 2), flat_u=round(ux(TIP), 2), bends={n: round(u, 2) for n, u in BENDS}, area_mm2=round(outline.area, 1),
             bbox=[round(v, 2) for v in outline.bounds], tip_x=TIP, mouth_x=MOUTH, D_INS_placeholder=D_INS, u_of_x_minus112=round(uN1, 2), valid=outline.is_valid, pieces=1 if outline.geom_type == "Polygon" else len(outline.geoms),
-            jog1_deg=round(math.degrees(math.atan2(19, 42)), 1), min_corner_radius_centreline=10.0)
+            flat_S_corner_deg=106, slack=SLACK, vertical_neutral_x=XV, straight_before_bend1=round(U1-DXS,2), straight_after_bend2=round(ux(XC)-RC-U4,2), min_corner_radius_centreline=10.0)
 json.dump(dict(info, outline=[[round(a, 3), round(b, 3)] for a, b in outline.exterior.coords]), open("tail.json", "w")); print(json.dumps(info, indent=1))
 x0, y0, x1, y1 = outline.bounds
 path = lambda g: "M" + " L".join(f"{a:.2f},{-b:.2f}" for a, b in g.exterior.coords) + "Z"

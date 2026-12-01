@@ -80,14 +80,29 @@ def offs(line, d):                                           # positive d = left
 # ---- tail lanes: travel is -x, so +y (top) is to the right of travel
 end_u = cl.length; s_n0 = cl.project(Point(NECK0, 24.5))
 body = substring(cl, 0, s_n0)
+LT = [(n, {.5: .85}.get(w, w)) for n, w in L]; gt = [.25] * 11; tt_ = sum(w for _, w in LT) + sum(gt); offT = {}; y = tt_ / 2      # tail lanes: 0.85 mm taps in the 9.25 mm strip (no via here, so 0.25 gaps)
+for k, (n, w) in enumerate(LT):
+    offT[n] = y - w / 2; y -= w + (gt[k] if k < 11 else 0)
+WTAIL = dict(LT); print("tail lanes total", round(tt_, 2)); S_TAP = 3.0, 26.0   # taper from spine to tail offsets over s 3..26 (from u = 0)
+def lane_pts(line, n, s_end):
+    out = []; s = 0.0
+    while s < s_end:
+        f = min(1, max(0, (s - S_TAP[0]) / (S_TAP[1] - S_TAP[0]))); f = f * f * (3 - 2 * f); o = off[n] + (offT[n] - off[n]) * f
+        p = line.interpolate(s); q = line.interpolate(min(s + .05, line.length)); r = line.interpolate(max(s - .05, 0)); dx, dy = q.x - r.x, q.y - r.y; L_ = math.hypot(dx, dy)
+        out.append((p.x - o * (-dy) / L_ * -1, p.y - o * dx / L_ * -1, f)); s += .5
+    return out
 for k, (n, w) in enumerate(L):
-    o = offs(body, -off[n])
-    if math.dist(o[0], (cl.coords[0][0], cl.coords[0][1] + off[n])) > 1: o = o[::-1]
+    pts = lane_pts(body, n, s_n0)
+    o0 = [(p[0], p[1]) for p in pts]
+    if abs(o0[0][1] - (17.0 + off[n])) > .3: o0 = [(2 * body.interpolate(i * .5).x - a, 2 * body.interpolate(i * .5).y - b_) for i, (a, b_) in enumerate(o0)]
     vf = 24.5 + 2.75 - .5 * k
-    xj = TIPX + 6.0
-    trk(n, w, o, F)
+    i0 = 0
+    while i0 < len(o0) - 1:                                  # widths change along the taper: short runs
+        j = i0 + 1; f = pts[i0][2]
+        while j < len(o0) - 1 and abs(pts[j][2] - f) < .06: j += 1
+        trk(n, round(w + (WTAIL[n] - w) * (pts[i0][2] + pts[j][2]) / 2, 3), o0[i0:j + 1], F); i0 = j
     wt = min(w, .30)
-    trk(n, wt, [o[-1], (NECK1, vf)], F); trk(n, wt, [(NECK1, vf), (TIPX + 3.8, vf)], F)
+    trk(n, wt, [o0[-1], (NECK1, vf)], F); trk(n, wt, [(NECK1, vf), (TIPX + 3.8, vf)], F)
     f = pcbnew.FOOTPRINT(b) if k == 0 else f
 # ---- J201 fingers: one footprint with 12 pads on F.Cu, coverlay open 3.8 mm from the tip
 f = pcbnew.FOOTPRINT(b); f.SetReference("J1"); f.SetValue("FH12-12S-0.5SH tail"); f.SetPosition(P(TIPX, 24.5)); f.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
@@ -158,12 +173,12 @@ for t, c, n, xt, yt in TAPS:
     gpoly(box(xt + DX - 2.5, 13.2, xt + DX + 2.5, 20.8), pcbnew.User_2)
 gpoly(stiff_tail, pcbnew.User_2); gpoly(box(-130, 13.2, -126, 20.8), pcbnew.User_2)
 for u in (ns["U1"], ns["U2"], ns["U3"], ns["U4"]):
-    s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.User_3); s.SetWidth(MM(.1)); s.SetStart(P(X(u), 10)); s.SetEnd(P(X(u), 45)); b.Add(s)
+    s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.User_3); s.SetWidth(MM(.1)); s.SetStart(P(X(u), 56)); s.SetEnd(P(X(u), 69)); b.Add(s)
 def silk(t, x, v, ang=0, h=1.1):
     q = pcbnew.PCB_TEXT(b); q.SetText(t); q.SetLayer(pcbnew.F_SilkS); q.SetTextSize(pcbnew.VECTOR2I(MM(h), MM(h))); q.SetTextThickness(MM(h * .15)); q.SetTextAngleDegrees(ang); q.SetPosition(P(x, v)); b.Add(q)
 # ---- assembly labels (F.Cu = UP face): each tab says its tap and cell, the tail says where it goes
 for t, c, n, xt, yt in TAPS: silk("%s %s%s" % (t, c, " PACK-" if t == "T1" else " PACK+" if t == "T5" else ""), xt + 7.0, (9.0 if yt > 0 else -8.0) if yt < 0 else 31.5, 90, 1.0)
-silk("PIN 1  CELL4", -250.0, 39.0, 0, 1.0); silk("J201 END   THIS SIDE FACES THE BOARD", -250.0, 36.1, 0, 1.0); silk("PIN 12  GND", -250.0, 33.2, 0, 1.0)   # printed on the contact face; lanes run CELL4 (top, +y) to GND (bottom)
+silk("PIN 1  CELL4", -250.0, 65.4, 0, 1.0); silk("J201 END   THIS SIDE FACES THE BOARD", -250.0, 62.5, 0, 1.0); silk("PIN 12  GND", -250.0, 59.6, 0, 1.0)   # printed on the contact face; lanes run CELL4 (top, +y) to GND (bottom)
 for t, c, n, xt, yt in TAPS:                                                     # CUT mark: printed beside the neck, on the fuse side of the tab
     s_ = 1 if yt > 0 else -1; silk("CUT", xt - 1.0, yt + s_ * 6.4, 90, .8)
 pcbnew.SaveBoard(OUT, b)

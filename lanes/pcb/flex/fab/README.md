@@ -2,3 +2,8 @@ Flex fab package (2026-12-01, flex.kicad_pcb md5 in lanes/pcb/STATUS.md). 2 laye
 
 
 **Colour (Chris, 2026-12-01): "I want all PCBs black, and flex can be usual orange flex colour."** BMS and LED: black solder mask, white silk, on every quote and order. Flex: the usual orange polyimide / yellow coverlay is fine. Read it back before any order.
+
+**2026-12-01, tail 2 (flex.kicad_pcb md5 08095e83):** the flex in this folder is now the tail 2 board (fan box y −40..40, 106° corners, box 454.5 × 110.7 mm, area 6055 mm²), identical to the independently reviewed `fan-study/flex2.kicad_pcb` (outline and 7218 tracks; CPL unchanged). Earlier uploads and cart items are the old, 5.9 mm short flex: do not order them.
+- Stiffeners: PI on the B.Cu side (face opposite the contacts) at J201 so the finished tip is **0.30 ± 0.05 mm** total; FR4 0.2 mm on the rings (User.1). ⚠️ PI thickness to be confirmed by the fab against that total.
+- On assembly: bus_A's −x end deburred, 0.06 mm polyimide tape over it (`../hand/README.md`); 2.6 mm slack kept; the rear-plate strip is main-battery's MB-16.
+- Nothing is ordered without Chris's OK. The neck width 0.08...0.12 mm is wider than the time target allows (≤ 0.108 mm for 100 ms at 3.3 V).

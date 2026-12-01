@@ -1,9 +1,9 @@
-# Sense-flex tail 2: round the 80 mm rear fan (study). Not live, not for fab
+# Sense-flex tail 2 (adopted as the live flex 2026-12-01, flex.kicad_pcb 08095e83)
 
 **Current (Update 2, at the end): fan box y −40..40; tail on the +y lane, y 57.88..67.12; corners 106°; 9.25 mm strip; neutral z 203.05 / 324.05; slack 2.6; centreline 273.2 mm; area 2542 mm²; box 454.5 × 110.7 mm. Everything between here and Update 2 is history.** main-battery tag v17-layoutA-clean uses it.
 
 Independent review 2026-12-01 (flex2 md5 45721d37): no design blocker. Nets, taps, drill and DRC re-derived (0 / 0). Open:
-- B1: no fab package for tail 2 exists; `fab/` is still the short live flex.
+- B1: closed 2026-12-01: adopted, gates OK, fab set plotted. Cart items are still the old flex.
 - M1: the slack isn't modelled; it may bow onto the rear plate (estimate). With main-battery.
 - M2: neck times at 0.10 mm, 3.3 V: 32 / 45 / 65 / 84 ms, inside 100 ms. **At 0.12 mm (our own allowance) T4-T5 is 121 ms, and at 2.5 V two miss (114 / 146 ms at 0.10).** So the target holds at nominal 3.3 V with the neck ≤ 0.108 mm only. Onderdonk, adiabatic.
 - M3 (F1-F5 are not fitted today, so only if they are ever fitted): chip-fuse fallback at 2.5 V on T4-T5: 1.062 A against a 1.0 A guaranteed opening, and 0.98 A at about 30 µm copper. Not guaranteed below about 2.7 V.
