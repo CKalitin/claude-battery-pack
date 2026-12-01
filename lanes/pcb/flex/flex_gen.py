@@ -143,5 +143,10 @@ for t, c, n, xt, yt in TAPS:
 gpoly(stiff_tail, pcbnew.User_2); gpoly(box(-130, 13.2, -126, 20.8), pcbnew.User_2)
 for u in (ns["U1"], ns["U2"], ns["U3"], ns["U4"]):
     s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.User_3); s.SetWidth(MM(.1)); s.SetStart(P(X(u), 10)); s.SetEnd(P(X(u), 45)); b.Add(s)
+def silk(t, x, v, ang=0, h=1.1):
+    q = pcbnew.PCB_TEXT(b); q.SetText(t); q.SetLayer(pcbnew.F_SilkS); q.SetTextSize(pcbnew.VECTOR2I(MM(h), MM(h))); q.SetTextThickness(MM(h * .15)); q.SetTextAngleDegrees(ang); q.SetPosition(P(x, v)); b.Add(q)
+# ---- assembly labels (F.Cu = UP face): each tab says its tap and cell, the tail says where it goes
+for t, c, n, xt, yt in TAPS: silk("%s %s%s" % (t, c, " PACK-" if t == "T1" else " PACK+" if t == "T5" else ""), xt + 7.0, (9.0 if yt > 0 else -8.0) if yt < 0 else 31.5, 90, 1.0)
+silk("PIN 1  CELL4", -250.0, 39.0, 0, 1.0); silk("J201 END   THIS SIDE FACES THE BOARD", -250.0, 36.1, 0, 1.0); silk("PIN 12  GND", -250.0, 33.2, 0, 1.0)   # printed on the contact face; lanes run CELL4 (top, +y) to GND (bottom)
 pcbnew.SaveBoard(OUT, b)
 print("lanes total", round(tot, 2), "outline area", round(outline.area), "bbox", [round(v, 1) for v in outline.bounds], "outline vertices", len(outline_s.exterior.coords))

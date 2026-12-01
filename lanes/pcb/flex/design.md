@@ -87,5 +87,21 @@ Common spec asked: 446.5 × 87 mm bounding rectangle, 5 pieces, 2 layers, 25 µm
 - Earlier text here said the price is mostly the rectangle: **not tested, withdrawn.**
 - Not priced: NTC assembly (5 × 0603) and the coupon; AllFlex and others not read.
 
+## 5d. Checked against the CAD and completed (2026-12-01, flex.kicad_pcb md5 2b694cc6)
+- **Outline:** board outline vs cad/flex_outline17.json (f39ccd7): symmetric difference 0.157 mm², worst point 0.0006 mm. Interference, bends and tail in 3D: main-battery's check, not mine.
+- **Stack (proposed, not confirmed by any fab):** 25 µm PI base, 35 µm RA copper UP face, 35 µm copper DOWN face kept only in the spine and tabs (etched off in the tail), coverlay 25 + 25 both faces, FR4 stiffeners at the rings and NTCs, PI stiffener at J201.
+- **Bend strain (single-copper tail, 160 µm, neutral axis computed, typical moduli assumed ⚠️):** R 4 mm: copper 0.46 %, outer film 2.2 %; R 10 mm: 0.18 %. Section 4's 1.6 % was the outer fibre, not the copper. One static bend.
+- **Current and resistance per net** (from the real copper, 20 °C):
+
+| Net | Current | R [Ω] | IPC-2221 10 K limit at its narrowest (internal formula) |
+|---|---|---|---|
+| CELL0 / 1 / 2 / 3 / 4 | ≤ 66 mA balancing, ≤ 0.1 A by requirement | 0.31 / 0.31 / 0.42 / 0.46 / 0.53 | 0.23 A at the 0.10 mm neck (3 mm long), 0.72 A at 0.50 mm |
+| NTC1-5 | ≈ 65 µA (1.8 V over 18 k + 10 k, value not re-read ⚠️) | 0.76-1.30 | 0.37 A at 0.20 mm |
+| GND | NTC returns only, ≈ 0.3 mA: ≈ 0.5 mV along 1.79 Ω total (all GND pieces summed) | 1.79 total | 0.44 A at 0.25 mm |
+
+- **J201 end:** tip width 6.5 mm, 12 pads 0.35 × 3.6 at 0.50 pitch, CELL4 at +y (27.25) to GND at 21.75, ears and a pull tab as before. Insertion depth still not stated by Hirose ⚠️, so no depth line is printed.
+- **Labels (new):** each tab says its tap and cell ("T1 CELL0 PACK-" ... "T5 CELL4 PACK+"), the tail says PIN 1 CELL4 / J201 END, THIS SIDE FACES THE BOARD / PIN 12 GND.
+- **Not checked:** 3D fit, bend assembly, FH12 insertion by hand (needs parts), coupon, any fab's 35 µm / 0.10 mm / 446 mm limits, peel of the 0.10 neck over the stiffener edge.
+
 ## 6. Open
 Spine and tab outline, trace layout and NTC pads; crossing via sites (spine, stiffened); fab shop-around (Chris: several fabs, cheapest that meets the spec) and its limits (length, 35 µm RA, 0.10 mm neck); coupon; FH12 insertion depth, front face, lever clearance. **Parts order for one real fit check:** 2 × FH12-12S-0.5SH(55), one 0.5 mm 12-way FFC or flex sample, 10 × M3 × 6 (stainless and plated, serrated).
