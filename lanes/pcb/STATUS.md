@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: final quotes for the main order (flex with necks, LED at JLCPCB, BMS at PCBWay)
-Blockers: Chris: issue PCB-7 (who makes the LED board; ask PCBWay sponsorship?); PCBWay: BMS assembly audit
-Next step: pcb-PCB-9-pcbway-flex (bare price); LED fuse build queued (~/pcb-work/ledf/build.log); then flex fab choice, LED re-quote with fuse
+Blockers: Chris: issues PCB-7 (who makes the LED board) and PCB-12 (flex fab); PCBWay: BMS assembly audit
+Next step: check the LED fuse build (~/pcb-work/ledf), then confirm window to main-battery
 
 Last result: JLCPCB 2 LED boards 191.10 USD with J1 fitted, before shipping (PCB-7); thermistors by hand (PCB-9)
 
