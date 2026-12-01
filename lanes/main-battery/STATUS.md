@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: CAD run with F202 at y 29 going; second fresh reviewer on pcb's edited fuse board (de192068). Issues MB-1 renders, MB-2 fuses, MB-3 flex.
-Blockers: main-battery-review-fuses-2: pass 9 verdict; pcb: round-pad ring and fab limits, flex untested limits; vendors: PCBWay review, OptiFuse, Eaton, Docan, Zep
-Next step: read the run and pass 9, forward to pcb, post in MB-2; re-render when both pass (MB-1). Torque table done (docs/torque.md), 3 unknowns: SB175 studs, Tesla shunt thread, Eaton MRBF sheet.
+Current task: CAD run with F202 at y 29 going; pass 9 says the fuse board is OK to order after N1-N5 (with pcb); 3-week list docs/schedule.md.
+Blockers: Chris: MB-5 order cells from Docan by 6 Dec?; MB-6 inverter buy or fallback?; pcb: N1-N5 on the BMS board; vendors: PCBWay review, OptiFuse, Eaton
+Next step: read the run; post in MB-2; fresh look at N1-N3 after pcb edits; re-render (MB-1); act on MB-5/MB-6 answers.
 Last result: run with BMS fuses (F202 at y 25) passes: 0 interferences, clearance and assembly PASS; pass 8: quote OK, not OK to order.
 
 ## Teammates

@@ -116,6 +116,7 @@ Blaine is in the lower 48, so every US reseller's domestic ground service applie
 
 **Vendor replies (Gmail, read 2026-11-30):**
 - **Docan (Amy):** USD 55 × 8 = **USD 440 delivered** from Houston, one copper busbar + 2 nuts per cell; valid 1 week (≈ Dec 6); card/PayPal +5 % (USD 462). Her line says "EVE **314Ah** cell with welded M6 studs". Chris's reply asking for LF105, batch/QR, test report, thread and ship time was sent 2026-11-30 04:06 UTC. ⚠️ Welded M6 studs would replace the M4 screws in the model (busbar holes are 6.6 mm, so they pass; stud height vs the deck above not checked).
+- **Docan (Amy), second reply 2026-11-30 06:45 UTC (read 2026-12-01; missed before):** "8 X EVE 105Ah cells", the 314 Ah line was a typo; ready stock; about 1 week to the door after shipping; nuts and bolts included; test report attached (5,760-cell shipment 2026-4, average about 114.8 Ah; not our 8 by serial). Not said: one batch for all 8. Welded M6 studs: height unknown, 9.8 mm from bar top to deck underside. Quote lapses about 6 Dec (1 week from 02:18 UTC 30 Nov). Question to Chris: issue MB-5.
 - **Full Battery (Kevin):** sold out; ≈ 500 arriving in ≈ 3 weeks (≈ Dec 20). Says there "will be a reseller in Canada" but names none.
 
 **Recommendation:** Docan USD 440–462 to Blaine if Amy confirms LF105 and the batch/test report; Full Battery's ≈ Dec 20 shipment is the backup. The Canadian listings cost about the same, and none gives any Grade A evidence.
