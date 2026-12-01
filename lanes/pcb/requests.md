@@ -37,6 +37,8 @@
 | 33 | "Don't send an email with more context than he needs, he likely doesn't do fab and info on previously selected LEDs likely doesn't matter to him. Just confirmation that we can get both sponsored. Maybe he already said yes?" | typed by Chris on issue PCB-10, 2026-12-01 | Zep's answer found: yes to PCBA for both boards (30 Nov); short note to Zep only when there are order numbers, only on their word | pcb | answered; NextPCB uploads next |
 | 34 | "two hand sodlered parts?!" | typed by Chris on issue PCB-7, 2026-12-01 | why J1/F1 were off the JLC list, and fab-fit options | pcb | answered; fit price at JLC not read |
 | 35 | "Why fuse on front? Fuse on back. I'm fine with soldering the connector but don't like it, a better solution would be preferred. Coordinate with main battery in case we need to change connector position or something." | typed by Chris on issue PCB-7, 2026-12-01 | fuse shown to be on the back; fab-fit price for J1 and F1; main-battery asked | pcb + main-battery | answered, pricing next |
+| 36 | "I meant fuse on front, and why not SMD?" | typed by Chris on issue PCB-7, 2026-12-01 | Bel 0680H found (5000 A at 72 V DC, 2.54 mm); fuse on the front in the board files, gates pass | pcb | found; layout next |
+| 37 | "does it decost to go all white instead of equal rgb in firmware?" | typed by Chris on issue PCB-7, 2026-12-01 | answered with a table (no on this board) | pcb | answered |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
