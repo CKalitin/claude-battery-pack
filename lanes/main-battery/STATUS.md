@@ -1,10 +1,10 @@
 # main-battery status
 
 Current task: MB-15 fan centred on the back plate (y 0) in CAD, unchecked; waiting on pcb for the flex redraw; only live requests until Wed 10:00 (ops).
-Blockers: pcb: BMS placement and review (MB-14), LED no-hole regen, flex review; Docan: MB-5; inverter vendors: MB-6
+Blockers: pcb: flex redraw (MB-15), BMS placement (MB-14); Docan: MB-5; inverter vendors: MB-6
 Next step: when pcb sends the new tail JSON: one full run (centred fan, no holes, P2 route); then fan part + current, deck-2 FE, quote floor and bracket.
 Idle-ok: waiting on pcb, Docan and vendors; ops limits work to live requests until Wed 2 Dec 10:00
-Last result: Full run CLEAN, tag v16lite-fan80-clean. SCS estimate USD 1,987 (cap 2,000). No-hole edit made after that run, unchecked.
+Last result: D54 logged; fan candidate SameSky CFM-8015CF-130-301 (12 V, 0.26 A, under CN100's 0.4 A; no PWM or tach).
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
