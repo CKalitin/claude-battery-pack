@@ -67,6 +67,7 @@
 | 63 | "I would need a sponsorship, can we look into avenues for that? I’ve heard this sponsorship route is far harder than what I have with Next and Way" | typed by Chris on issue PCB-7, 2026-12-01 | avenues table with sources and a pick; applications drafted only on his word | pcb | answered; card asked |
 | 64 | "I don’t want to solder a WQFN buck, if we choose the route where I do some parts by hand, then we work on the component selection too" | typed by Chris on issue PCB-7, 2026-12-01 | JLCPCB-stocked replacements for U301, Q801/802, Q401 (audited against datasheets), board change on a copy with gates and review, then new price | pcb | candidates posted; copy work next |
 | 65 | "Show me the Q1001 package, if it’s not too bad I’ll do it" | typed by Chris on issue PCB-7, 2026-12-01 | image and size in the thread | pcb | done |
+| 66 | "TSOT? The standard FET package? This is fine. I’ll do it / Apply for the JLC programmes / I still want to go with Next or Way, what timeline would I get the boards if I did" | typed by Chris on issue PCB-7, 2026-12-01 | Q1001 hand-fit accepted; JLC form answers in PCB-14 (submit on his tap); timelines table in PCB-7 | pcb | table posted; form draft asked |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |

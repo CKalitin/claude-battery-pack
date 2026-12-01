@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: firmware self-test (night plan, ops): host tests for the brown-out counter and ADC range, LED timing against SK6805
-Blockers: Chris: issue PCB-7 (apply for sponsorship, pay JLCPCB, or 28 Dec); Zep (NextPCB) reply; PCBWay: BMS assembly audit
+Blockers: Chris: issues PCB-7 (22 Dec at JLCPCB, or Next/Way in January, or wait to 3 Dec) and PCB-14 (submit the JLC form); Zep reply; PCBWay BMS audit
 Next step: after the JLCPCB cart helper: helper for the U301 swap (TPS62933) on a copy; audit BSZ150N10LS3G, FCX495TA
 
 Last result: BMS options carded in PCB-7 (14:55 UTC); no Zep reply at 15:55 UTC
