@@ -78,6 +78,7 @@
 | 74 | "What is the process for PCBA like? Search online. If, eg. They don’t have the proper components in stock so they inform me and ask if I’d like to not have them in?" | typed by Chris on issue PCB-7, 2026-12-01 | answered from PCBWay's own help pages with sources; email line added | pcb | done; email asked |
 | 75 | "Decision: Send" | typed by Chris on issue PCB-7, 2026-12-01 (Liam follow-up) | email sent verbatim | pcb | sent 2026-12-01 |
 | 76 | "You don't have to move the orange fan off to the side. Keep it in line with charger and inverter and coordinate with PCB to change flex dimensions" | typed by Chris in main-battery's chat, relayed 2026-12-01 | new flex outline around the 80 mm fan (keep-outs from main-battery), J201/BMS/taps unchanged; drop, price, review and coupon cost stated; no fab files until its full run passes with it | pcb | helper designing |
+| 77 | "Look, we can move compoennts on the PCB. Lets lock cnonectors first, then do the rest of component placement (by PCB! Not you). Your job is to insist on proper component placement, PCB is to route it and push back when required" | typed by Chris on MB-14, relayed by main-battery 2026-12-01 | connector positions agreed and locked in spec/interface.md, then pcb places and routes, review, fab files | pcb with main-battery | answered per line; waiting on the lock and Chris (Mini-Fit or Micro-Fit) |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |

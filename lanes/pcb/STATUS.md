@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: flex tail round the 80 mm fan (MB-15), fab replies
-Blockers: Liam (PCBWay) and Zep (NextPCB) replies; main-battery: D53 run; Chris: MB-13 fan
-Next step: main-battery settles two flex clashes (busbars 0.2 mm, button wire); replies from Liam and Zep; LED no-hole after clean run
+Blockers: main-battery: lock connector positions in spec/interface.md (Chris' Mini-Fit or Micro-Fit answer); Liam and Zep replies
+Next step: after the lock: place and route J203-J205 and R911 in short turns; flex after main-battery clean run
 
 Last result: flex tail 2 done on a copy (5.38 mm to fan, T4-T5 96 ms est.); live flex is 5.9 mm short for v16-lite, not to be ordered
 Idle-ok: waiting on main-battery run, Liam, Zep, Chris (MB-14); usage limit to Wed 10:00
