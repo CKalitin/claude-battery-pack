@@ -834,7 +834,7 @@ def deck2():
     for (x, y) in ((104.2, 68.5), (104.2, 75.4)):
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.6)                      # tie point for the lid leads (A2, PE), front +y corner
     for (x, y) in tie_holes():
-        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.6)
+        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.8)
     for (x, y) in INV_SCREW_XY + BRIDGE_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.7)
     return t
