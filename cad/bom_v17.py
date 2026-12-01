@@ -65,7 +65,7 @@ PARTS = [
     ("plate_rear", "plate_rear (6061 .125, full grid)", 1, "plate_rear", 238.95, "live SCS guest quote 2026-11-30, no DFM warning; 4 M3 taps and powder coat not added"),
     ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 54.83, "live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings"),
     ("g10_floor", "g10_floor (G10 .125, flat)", 1, "g10_plate", 86.49, "live SCS guest quote 2026-12-01 (.125, qty 1)"),
-    ("chg_bracket", "chg_bracket (5052 .063, 1 bend) for the charger side holes", 2, "body_half_A", 8.00, "⚠️ guess; SCS 2026-12-01: cut-only 1.43 each, bending refused under 1.5 in (38.1 mm) flat, foot lengthened, bend price unread"),
+    ("chg_bracket", "chg_bracket (5052 .063, 1 bend) for the charger side holes", 2, "body_half_A", 15.33, "live SCS guest quote 2026-12-01, qty-1 price, one 90 deg bend, flat 38.97 (38.1 min)"),
     ("deck1", "deck1 (G10 .250)", 1, "tray1", 192.44, "live SCS guest quote 2026-12-01 of the .125 DXF outline at .250; hole-to-edge review noted"),
     ("deck2", "deck2 (G10 .125)", 1, "tray2", 108.41, "live SCS guest quote 2026-11-30 (tie hole moved 6 mm after)"),
     ("g10_bay", "g10_bay (G10 .125)", 1, "g10_plate", 84.58, "live SCS guest quote 2026-11-30, no DFM warning"),
@@ -82,7 +82,7 @@ PARTS = [
     ("pipe_f", "pipe_f (clear acrylic .118)", 1, "pipe_f", 2.00, "v16.3 quote"),
 ]
 FLOOR = 5.0
-UNCHANGED = ("g10_floor", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
+UNCHANGED = ("g10_floor", "chg_bracket", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
 
 def main():
     st = json.load(open(os.path.join(VER, "scs_dxf", "parts.json")))

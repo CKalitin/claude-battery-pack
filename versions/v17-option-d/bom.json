@@ -109,12 +109,12 @@
    "key": "chg_bracket",
    "label": "chg_bracket (5052 .063, 1 bend) for the charger side holes",
    "qty": 2,
-   "p16": 8.0,
+   "p16": 15.33,
    "f": 0.03,
-   "each": 5.0,
-   "total": 10.0,
-   "note": "\u26a0\ufe0f guess; SCS 2026-12-01: cut-only 1.43 each, bending refused under 1.5 in (38.1 mm) flat, foot lengthened, bend price unread",
-   "ok": "\u26a0\ufe0f",
+   "each": 15.33,
+   "total": 30.66,
+   "note": "live SCS guest quote 2026-12-01, qty-1 price, one 90 deg bend, flat 38.97 (38.1 min)",
+   "ok": "\u2713",
    "w": 14.0,
    "h": 39.0,
    "cut": 127.0,
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1805.6121520917338,
- "total_area": 1758.2469343221453,
- "total_cut": 1852.9773698613226
+ "total": 1826.272152091734,
+ "total_area": 1778.9069343221454,
+ "total_cut": 1873.6373698613227
 }
