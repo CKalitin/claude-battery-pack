@@ -22,7 +22,7 @@ for k in range(0, 309, PER):
         s.place("LED%d" % n, sym, "IN-PI20TAT5R5G5B", x, y, props={"Footprint": LEDFP, "MPN": "IN-PI20TAT5R5G5B", "Manufacturer": "Inolux"})
         s.stub("LED%d" % n, "GND", power="GND"); vx, vy = s.pin("LED%d" % n, "VDD"); ty = vy - 8 * G
         s.wire((vx, vy), (vx, ty)); s.power("+5V", vx, ty)
-        s.place("C%d" % n, "Device:C_Small", "100n", vx + 7 * G, ty + 2 * G, rot=90, props={"Footprint": CFP, "MPN": "CC0603KRX7R8BB104"})
+        s.place("C%d" % n, "Device:C_Small", "100n", vx + 7 * G, ty + 2 * G, rot=90, props={"Footprint": CFP, "MPN": "CC0603KRX7R8BB104", "Manufacturer": "Yageo"})
         p1, p2 = s.pin("C%d" % n, "1"), s.pin("C%d" % n, "2"); l, rr = (p1, p2) if p1[0] < p2[0] else (p2, p1); assert l == p1 or True
         rot1 = l == p1; s.wire((vx, l[1]), l); s.wire(rr, (rr[0] + 2 * G, rr[1])); s.power("GND", rr[0] + 2 * G, rr[1])
         caps[n] = rot1
@@ -37,12 +37,12 @@ jx, jy = r.pin("J1", "2")
 r.stub("J1", "1", power="+5V", length=10.16); r.stub("J1", "3", label="GND_IN"); r.stub("J1", "4", label="GND_IN", length=7.62)
 r.place("F1", "Device:Fuse", "5A 0001.2511.PT", 48 * G, 52 * G, rot=90, props={"Footprint": "led:SPT_5x20_pigtail", "MPN": "0001.2511.PT", "Manufacturer": "Schurter"})
 r.stub("F1", "1", label="GND_IN"); r.stub("F1", "2", power="GND")
-r.place("R1", "Device:R_Small", "820", jx + 14 * G, jy, rot=90, props={"Footprint": "Resistor_SMD:R_1206_3216Metric", "MPN": "RC1206FR-07820RL"})
+r.place("R1", "Device:R_Small", "820", jx + 14 * G, jy, rot=90, props={"Footprint": "Resistor_SMD:R_1206_3216Metric", "MPN": "RC1206FR-07820RL", "Manufacturer": "Yageo"})
 lp = min(("1", "2"), key=lambda q: r.pin("R1", q)[0]); rp = "2" if lp == "1" else "1"
 assert lp == "1"
 r.wire((jx, jy), r.pin("R1", "1")); r.label("DATA_IN", jx + 5 * G, jy, 0); r.stub("R1", "2", length=5.08, label="D1")
 for n, x in (("C310", 80), ("C311", 92)):
-    r.place(n, "Device:C_Small", "22u", x * G, 30 * G, props={"Footprint": "Capacitor_SMD:C_1206_3216Metric", "MPN": "GRM31CZ71C226ME15L"}); r.stub(n, "1", power="+5V"); r.stub(n, "2", power="GND")
+    r.place(n, "Device:C_Small", "22u", x * G, 30 * G, props={"Footprint": "Capacitor_SMD:C_1206_3216Metric", "MPN": "GRM31CZ71C226ME15L", "Manufacturer": "Murata"}); r.stub(n, "1", power="+5V"); r.stub(n, "2", power="GND")
 fx = 108 * G
 for j, kind in enumerate(("+5V", "GND")):
     r.power(kind, fx + j * 24 * G, 30 * G); r.power("PWR_FLAG", fx + j * 24 * G, 30 * G, rot=0 if kind == "GND" else 180)

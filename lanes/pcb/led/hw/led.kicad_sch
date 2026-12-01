@@ -1708,6 +1708,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Murata"
+			(at 147.32 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "476ab36e-a89a-5919-baf0-e731cdea85e0")
 		)
@@ -2087,6 +2098,17 @@
 			)
 		)
 		(property "MPN" "GRM31CZ71C226ME15L"
+			(at 129.54 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 129.54 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -2533,6 +2555,17 @@
 			)
 		)
 		(property "MPN" "RC1206FR-07820RL"
+			(at 91.44 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 91.44 52.07 0)
 			(hide yes)
 			(show_name no)

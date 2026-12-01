@@ -3566,6 +3566,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 163.83 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "082f2d23-8ba2-5da5-a6c0-9d794622be26")
 		)
@@ -3952,6 +3963,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 377.19 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e7ce95bc-6c3f-5745-a7f3-bb100d53bf37")
 		)
@@ -4180,6 +4202,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 92.71 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 92.71 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -4498,6 +4531,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 341.63 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a1ca961c-c9f6-557c-b2a8-ed240d0b59fc")
 		)
@@ -4578,6 +4622,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 57.15 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 57.15 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -4826,6 +4881,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 128.27 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f71ea280-73b2-5378-af5c-0b9c137674f4")
 		)
@@ -4906,6 +4972,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 199.39 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 199.39 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -6147,6 +6224,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 270.51 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "74498023-3912-58ee-9fad-1f22e1828a5c")
 		)
@@ -6410,6 +6498,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 163.83 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 163.83 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -6767,6 +6866,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 234.95 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "12196457-ab36-5520-ac9c-965a8b907f28")
 		)
@@ -6921,6 +7031,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 57.15 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 57.15 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -7387,6 +7508,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 163.83 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "933c6579-7a81-57fd-bfc5-babb7b4f33a9")
 		)
@@ -7689,6 +7821,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 306.07 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 306.07 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8416,6 +8559,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 128.27 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0a1bc624-8875-5f8d-a933-b2d7cfd1b193")
 		)
@@ -8728,6 +8882,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 199.39 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "ccee7b6d-9d69-5dbd-8e81-16f28f7b8d15")
 		)
@@ -9030,6 +9195,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 128.27 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 128.27 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -9387,6 +9563,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 270.51 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "efe01d12-0bfa-5644-af3a-f9cd89335ac0")
 		)
@@ -9467,6 +9654,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 341.63 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 341.63 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -9705,6 +9903,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 234.95 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 234.95 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -10284,6 +10493,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 92.71 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "faec2129-84f9-5fa4-be55-8d05e718bb82")
 		)
@@ -10438,6 +10658,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 163.83 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 163.83 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -10795,6 +11026,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 377.19 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bf9d1c76-203d-5fc1-b858-38bc4b73df30")
 		)
@@ -11058,6 +11300,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 199.39 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 199.39 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -11380,6 +11633,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 128.27 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "81e8d411-5a5c-54e7-b0b4-5c33c88c2370")
 		)
@@ -11544,6 +11808,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 270.51 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "831c55c4-bb79-54dc-bfe3-14452b841f06")
 		)
@@ -11698,6 +11973,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 199.39 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 199.39 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -12573,6 +12859,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 92.71 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9df27119-f99f-56f9-a162-007f6c5c42c9")
 		)
@@ -12811,6 +13108,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 306.07 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5ae4686c-2e10-5a1f-944e-9f59f4b72a49")
 		)
@@ -12965,6 +13273,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 234.95 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 234.95 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -13910,6 +14229,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 92.71 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1aec0fec-2a66-5674-ad05-119e4587e545")
 		)
@@ -14247,6 +14577,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 57.15 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 57.15 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -15266,6 +15607,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 57.15 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6dfabf20-02fb-5692-9e53-147a66e35a37")
 		)
@@ -16014,6 +16366,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 341.63 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b036a3de-fae1-57fc-9aa4-31ad0bb656f6")
 		)
@@ -16203,6 +16566,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 306.07 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 306.07 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -17183,6 +17557,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 234.95 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "963311d5-5e02-5f93-844e-334555f36175")
 		)
@@ -17861,6 +18246,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 377.19 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "da4e5dbc-8d22-5c85-950e-99685d604944")
 		)
@@ -18015,6 +18411,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 306.07 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 306.07 198.12 0)
 			(hide yes)
 			(show_name no)
@@ -18995,6 +19402,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 341.63 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "141ca30a-15ab-578d-9f0a-ee1e58d1d88f")
 		)
@@ -19673,6 +20091,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Yageo"
+			(at 270.51 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "4e214d9f-7a2c-521f-9568-23d6b4aaa5ac")
 		)
@@ -19753,6 +20182,17 @@
 			)
 		)
 		(property "MPN" "CC0603KRX7R8BB104"
+			(at 377.19 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 377.19 96.52 0)
 			(hide yes)
 			(show_name no)

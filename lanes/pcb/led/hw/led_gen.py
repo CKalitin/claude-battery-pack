@@ -66,6 +66,8 @@ def led(ref, y, z, nin, nout, rs=1):
     f = pcbnew.FOOTPRINT(b); f.SetReference(ref); f.SetValue("IN-PI20TAT5R5G5B"); f.SetFPID(pcbnew.LIB_ID("led", "IN-PI20TAT")); f.SetPosition(P(y, z)); f.SetAttributes(pcbnew.FP_SMD)
     for num, dx, dz, n in (("1", .65, -.6, V5), ("2", .65, .6, nout), ("3", -.65, .6, G), ("4", -.65, -.6, nin)):
         p = pcbnew.PAD(f); p.SetNumber(num); p.SetAttribute(pcbnew.PAD_ATTRIB_SMD); p.SetShape(pcbnew.PAD_SHAPE_RECT); p.SetSize(V(.8, .7)); p.SetLayerSet(pcbnew.PAD.SMDMask()); p.SetPosition(P(y + dx, z + dz)); p.SetNet(n); f.Add(p)
+    for l, hw in ((pcbnew.F_SilkS, .12),):                               # pin-1 (VDD) dot, also in led.pretty
+        q = pcbnew.PCB_SHAPE(f); q.SetShape(pcbnew.SHAPE_T_CIRCLE); q.SetLayer(l); q.SetFilled(True); q.SetWidth(MM(.0)); q.SetStart(P(y + 1.45, z - .6)); q.SetEnd(P(y + 1.45 + hw, z - .6)); f.Add(q)
     for l, h, w in ((pcbnew.F_CrtYd, 1.25, .05), (pcbnew.F_Fab, 1.0, .1)):
         s = pcbnew.PCB_SHAPE(f); s.SetShape(pcbnew.SHAPE_T_RECT); s.SetLayer(l); s.SetWidth(MM(w)); s.SetStart(P(y - h, z + h)); s.SetEnd(P(y + h, z - h)); f.Add(s)
     f.Reference().SetLayer(pcbnew.F_Fab); f.Reference().SetTextSize(V(.5, .5)); f.Reference().SetTextThickness(MM(.08)); f.Value().SetVisible(False); b.Add(f)
@@ -78,7 +80,7 @@ def lib(l, n, ref, val, y, z, ang, netmap, back=False):
     f.Value().SetVisible(False); f.Reference().SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab); f.Reference().SetTextSize(V(.5, .5)); f.Reference().SetTextThickness(MM(.08)); return f
 D = [net("D%d" % (i + 1)) for i in range(310)]                     # D[i] = input of pixel i
 CAPFLIP = {(20, 0), (18, 20), (31, 1), (1, 1), (1, 19), (1, 11), (30, 0)} | {(0, j) for j in range(2, 20, 2)}
-VSHIFT = {(19, 19): -.9}                                        # GND vias moved into the B.Cu pour beside the right notch             # cap on the far side: shell-screw notches, header pin
+VSHIFT = {(19, 19): -.9, (30, 0): 3.75}                                        # GND vias moved into the B.Cu pour beside the right notch             # cap on the far side: shell-screw notches, header pin
 for i, n in enumerate(CHAIN):
     y, z = node(*n); last = i == 308; s = -1 if n == (20, 20) else 1 if ((33 - n[0]) // 2) % 2 == 0 else -1   # right-to-left row pairs: pixel turned 180 deg
     led("LED%d" % (i + 1), y, z, D[i], net("DOUT_END") if last else D[i + 1], s)
@@ -102,6 +104,7 @@ for i, n in enumerate(CHAIN):
 hdr = lib("Connector_Molex", "Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal", "J1", "0039300040", HY, HZ, 0, {"1": V5, "2": net("DATA_IN"), "3": GIN, "4": GIN}, back=True)
 for p in hdr.Pads():
     if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH: p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(2.5, 2.5))
+    if p.GetNumber() == "1": p.SetThermalGap(MM(.3)); p.SetLocalThermalSpokeWidthOverride(MM(1.2))
 pk = {}
 for p in hdr.Pads():
     q = p.GetPosition(); pk.setdefault(p.GetNumber() or "peg", (q.x / 1e6 - 130, 350.9 - q.y / 1e6))
@@ -271,7 +274,7 @@ for _hy, _hz in STAND:
     b.Add(k)
 zone(V5, F); zone(G, B)
 kz = pcbnew.ZONE(b); kz.SetLayer(B); kz.SetNet(GIN); kz.SetLocalClearance(MM(.3)); kz.SetMinThickness(MM(.25)); kz.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); kz.SetAssignedPriority(5); o = kz.Outline(); o.NewOutline()
-for y, zz in ((-78.9, 271.4), (-73.4, 271.4), (-73.4, 279.0), (-69.2, 279.0), (-69.2, 286.4), (-78.9, 286.4)): o.Append(P(y, zz))
+for y, zz in ((-78.9, 268.5), (-73.4, 268.5), (-73.4, 279.0), (-69.2, 279.0), (-69.2, 286.4), (-78.9, 286.4)): o.Append(P(y, zz))
 b.Add(kz)
 ds.m_MinResolvedSpokes = 1
 # ---------- every track and via must touch only pads of its own net (KiCad re-labels copper that touches a pad, which hides a short)

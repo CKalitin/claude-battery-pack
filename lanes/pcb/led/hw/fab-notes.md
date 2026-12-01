@@ -1,6 +1,6 @@
 # Front LED board fab notes (draft, not released)
 
-- 2 layers, FR-4 1.6 mm, 1 oz, black mask both sides ⚠️ (mask colour follows the BMS default), silk: white, capacitor outlines on the front, text on the back, ENIG ⚠️ (HASL alternative), min trace/space 0.2/0.2 (0.25/0.3 at caps), min drill 0.3, min via 0.6/0.3.
+- 2 layers, FR-4 1.6 mm, 1 oz, black mask both sides ⚠️ (mask colour follows the BMS default), silk: white, capacitor outlines on the front, text on the back, ENIG ⚠️ (HASL alternative), min trace/space 0.20/0.20 mm: order **6/6 mil** (the quote form was set to 8/8, 0.203 mm, too tight), NPTH to copper 0.25 mm (confirm with the fab), min drill 0.3, min via 0.6/0.3.
 - 267 non-plated Ø6.0 air holes, plain outline, 4 × Ø3.4 and 1 × Ø3.0 (J1 peg) NPTH. 
 - PCBA: 309 pixels, 309 × 100 nF, R1, 2 × 22 µF, all on the front, two pixel rotations (0° and 180°): check the first article against the datasheet pin 1 (VDD).
 - **Reflow peak ≤ 240 °C**; pixels MSL-sensitive: use within 72 h of opening, bake 60 ± 5 °C 24 h if not (Inolux v1.3 p 10-11).
@@ -9,7 +9,7 @@
 - Not checked by any fab: mask webs at 0.5 mm pads, F1 lead bend, J1 tails into the 3.0 mm diffuser gap.
 
 ## NextPCB quote (2026-12-01, calculator plus files, no order)
-5 boards 160 × 264.9 mm, 2 layer, black, ENIG 1 µ", 8/8 mil, 0.3 drill, assembled, files led-gerbers.zip (their parser failed to read it; parameters set by hand ⚠️), led-bom-nextpcb.xlsx, led-cpl.xlsx:
+5 boards 160 × 264.9 mm, 2 layer, black, ENIG 1 µ", 8/8 mil (should have been 6/6; re-quote at 6/6), 0.3 drill, assembled, files led-gerbers.zip (their parser failed to read it; parameters set by hand ⚠️), led-bom-nextpcb.xlsx, led-cpl.xlsx:
 PCB 78.75 + BOM 413.98 + SMT 469.50 (269.50 after the 200 promo) = **962.23 list, 762.23 promo**, without shipping. J1 and F1 are pending (manual pricing). Assembly side "double-sided" because J1 and F1 are on the back. Build 65-78 working days, driven by IN-PI20TAT5R5G5B at 58-69 days from their source; other parts in stock.
 - **Sponsorship not applied:** the sponsor deal (front board) is with Zep; this is the public calculator.
 - **Lead-time fix:** supply the pixels (1545 for 5 boards; a distributor stocked enough on 2026-11-30) or ask NextPCB to; J1 and F1 can be hand-fitted.

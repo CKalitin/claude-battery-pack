@@ -16,4 +16,6 @@ rows = list(csv.DictReader(open(os.path.join(O, "pos.csv")))); os.remove(os.path
 with open(os.path.join(O, "led-cpl.csv"), "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["Designator", "Mid X", "Mid Y", "Rotation", "Layer"])
     for r in rows: w.writerow([r["Ref"], r["PosX"], r["PosY"], r["Rot"], r["Side"]])
+run("kicad-cli", "pcb", "export", "pdf", "--layers", "F.Fab,F.Silkscreen,F.Mask,Edge.Cuts", "--mode-single", "-o", os.path.join(O, "led-assembly-front.pdf"), B)
+run("kicad-cli", "pcb", "export", "pdf", "--layers", "B.Fab,B.Silkscreen,B.Mask,Edge.Cuts", "--mirror", "--mode-single", "-o", os.path.join(O, "led-assembly-back.pdf"), B)
 print("bom lines", len(groups), "parts", sum(len(r) for r in groups.values()), "cpl", len(rows), sorted(os.listdir(g)))

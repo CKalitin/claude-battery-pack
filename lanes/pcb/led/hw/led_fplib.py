@@ -5,6 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); L = os.path.join(H, "led.pretty"
 os.makedirs(L, exist_ok=True); f = pcbnew.FOOTPRINT(None); f.SetFPID(pcbnew.LIB_ID("led", "IN-PI20TAT")); f.SetReference("LED**"); f.SetValue("IN-PI20TAT"); f.SetAttributes(pcbnew.FP_SMD)
 for n, x, y in (("1", .65, .6), ("2", .65, -.6), ("3", -.65, -.6), ("4", -.65, .6)):
     p = pcbnew.PAD(f); p.SetNumber(n); p.SetAttribute(pcbnew.PAD_ATTRIB_SMD); p.SetShape(pcbnew.PAD_SHAPE_RECT); p.SetSize(V(.8, .7)); p.SetLayerSet(pcbnew.PAD.SMDMask()); p.SetPosition(V(x, y)); f.Add(p)
+q = pcbnew.PCB_SHAPE(f); q.SetShape(pcbnew.SHAPE_T_CIRCLE); q.SetLayer(pcbnew.F_SilkS); q.SetFilled(True); q.SetWidth(0); q.SetStart(V(1.45, .6)); q.SetEnd(V(1.57, .6)); f.Add(q)
 for l, h, w in ((pcbnew.F_CrtYd, 1.25, .05), (pcbnew.F_Fab, 1.0, .1)):
     s = pcbnew.PCB_SHAPE(f); s.SetShape(pcbnew.SHAPE_T_RECT); s.SetLayer(l); s.SetWidth(MM(w)); s.SetStart(V(-h, -h)); s.SetEnd(V(h, h)); f.Add(s)
 (pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.KICAD_SEXP)).FootprintSave(L, f)

@@ -5,7 +5,7 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 | Item | Value | From |
 |---|---|---|
 | Pixels | 309, (k + j) even, pitch 7.78125 mm, k 0-33, j 0-20, less 7 screws and the text | spec §5; re-counted ✓ 309 |
-| Air holes | Ø6, (k + j) odd, 277 fit inside \|y\| 80 | tower17 `air_holes`; re-counted ✓ 277 |
+| Air holes | Ø6, (k + j) odd: 277 nodes inside \|y\| 80, **267 drilled** ((32,1) at the header, nine near notches dropped with tower17) | tower17 `air_holes`; re-counted |
 | Outline | y ±80, z 36...300.9 (160 × 264.9 mm), 1.6 mm, notches at the shell screws | tower17 `_front_panel` |
 | Standoffs | 4 × M3 at (±46.69, 102.25), (±46.69, 164.5), hole Ø3.4 | spec §5 |
 | Heights | LED face ≤ 3.0 mm (diffuser gap, spacers on the standoffs); back 7.0 mm to the end plate below its top, free above | spec §5 |
@@ -26,6 +26,6 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 - DRC all severities: 1 warning (J1 footprint differs from the library: its silk past the edge was moved to B.Fab), 0 open, 0 parity issues; 313 nets match the schematic; 0 vias in SMD pads; no copper on a foreign pad (checked in led_gen.py before KiCad can relabel it).
 - Data: all on F.Cu. 5 V: F.Cu strips + 83 B.Cu bridges ≤ 2.2 mm (Chris: no empty islands), most via ends doubled. GND: one B.Cu plane behind F1; GND_IN pour at J1.
 - Drop (led_drop.py, 0.25 mm grid, 2.0 A): 5 V 33 mV worst, GND 3 mV. Modelled, not measured.
-- Edge rules: power copper ≥ 1.0 mm (2.0 at notches); data traces ≥ 0.5 mm. **Exceptions:** pours and 5 V/GND traces near the side notches down to 0.83 mm (gate allows 0.69); pour 0.9 mm above both side notches at pixels (20, 0), (20, 20).
+- Edge rules: power copper ≥ 1.0 mm (2.0 at notches); data traces ≥ 0.5 mm. **Exceptions:** none under 1.0 mm for power copper (reviewed list in hw/led_edge_exc.json: pieces between 1.0 and 2.0 mm of a notch); pads 0.963 at the edge columns.
 - 267 air holes Ø6.0 (of 277 nodes: (32,1) at the header and the nine tower17 drops at the notches); plain outline, no arcs.
 - Not done: second review, fab files, fab quote, coil-lead and lead-bend confirmation for F1 and J1.
