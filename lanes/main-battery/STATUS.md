@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: bend batch (P1a, P1b, P3, LED) running alone through heavy-run; P2 and P4 stay listed (2.3 and 2.4 x OD).
+Current task: P3 lug angle (last bend attempt) running alone; main model CLEAN before it.
 Blockers: Chris: MB-5, order the Docan cells (studs look too tall, ask again first?); MB-11, coat the tray and rails?; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
-Next step: h5 copy: move the rear wall-tab row (rods clash when the rear floats 2.8 mm); P1a, P1b, P3 bends; MB-5 / MB-11 answers; vendor replies. Weekly usage: stop at 82 %.
-Last result: MAIN: full run CLEAN (0 interferences, + to - 10.9, webs, assembly; 8 of 23 leads under the bend rule). H5 copy (415.5 mm, 20 mm standoffs): 0 interferences, assembly PASS, 1 FAIL (rear rods vs wall tabs at 2.8 mm float).
+Next step: P3 result; then MB-5 / MB-11 answers; h5 copy rear-tab clash if Chris orders Docan cells; vendor replies; weekly usage: stop at 82 %.
+Last result: MAIN CLEAN (13:55 UTC): 0 interferences, all rules; 7 of 23 leads under 3 x OD: P3 1.5, P1a 2.0, P4 2.0, P1b 2.2, P2 2.4, B+ 2.8, LOAD+ 2.8; A2 and LED fixed. P2 / P4 limited by fixed connectors (no more fixes planned).
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
