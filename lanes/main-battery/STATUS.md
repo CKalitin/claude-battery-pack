@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: pass 10 fixes: flex outline + R 7, B+ tied to a post and off the coax; CAD run queued behind the render.
-Blockers: vendors: Docan (MB-5), a confirmed NTS-400P-112 (MB-6: TRC, MEAN WELL USA), PCBWay review of the BMS files, OptiFuse, Eaton; pcb: flex stiffener thickness
-Next step: read the CAD run, renders to MB-1; A2, LOAD+, P1a/P1b bends (pass 10 section 4).
+Current task: renders (7 of 14) and the pass 10 CAD run are queued on the heavy slot; torque table rows added.
+Blockers: vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay review of the BMS files, OptiFuse, Eaton
+Next step: post renders in MB-1; read the CAD run (flex bfb4f6e4, R 7, B+ tie, coax); bends A2, LOAD+, P1a, P1b; watch inverter replies.
 Last result: pass 10: 1 blocker (harness doc, fixed), 7 majors; doc fixes committed; CAD before it: 0 interferences.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
