@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: charger mount redone (D51): MEAN WELL has no base holes; CAD run (also flex, B+ tie, coax) queued behind renders (8 of 14).
-Blockers: vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay review of the BMS files, OptiFuse, Eaton
-Next step: read the CAD run; post renders (they predate D51 and the flex edits) in MB-1; quote chg_bracket; bends A2, LOAD+, P1a, P1b; watch vendor replies.
-Last result: pass 10: 1 blocker (harness doc, fixed), 7 majors; doc fixes committed; CAD before it: 0 interferences.
+Current task: MB-1 board renders (1 of 3) and the CAD run are in the heavy queue; side-stop proposal waits for Chris.
+Blockers: Chris: in chat, deck 1 as a side stop + side-drop simulation (yes/no); vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton; pcb: LED fuse position commit
+Next step: post renders to MB-1; read the CAD run (charger mount D51, flex bfb4f6e4, R 7, B+ tie); then corner side-stop FE if Chris says yes; diffuser window after pcb commits; bends A2, LOAD+, P1a, P1b.
+Last result: module-to-case answer given: held at the floor only, 6.4 mm air per side, drops not analysed; wall ≈ 57 N/mm in the middle [calc].
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

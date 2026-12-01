@@ -83,3 +83,10 @@ For vertical loads each L half is its own beam, so the seam carries no shear. (T
 - Reverted: deck 1 at ±81.9 as a stop (Chris OK'd it), rod pins, front screws through the plate: **not needed**. They stay as options in git history.
 - ⚠️ Not modelled: bolt slop, tray/floor contact (bonded here), end-plate bending, deck posts' own sway, the lid, drops. Mesh 6 mm (one tet through the 1.6 mm sheet): stress ± 30 %, est. Static 1 g only.
 - Cell orientation: EVE's LF105 rev D has no rule against lying on a side (docs/cells.md, 2026-11-30).
+
+## Module-to-case: open question (Chris, 2026-12-01, "how do you know the module itself will be constrained?")
+- Held only at the floor: 4 M4 (x ±151.9, y ±46), feet in slots; 6.4 mm air per side (walls inside ±85.4, end plates ±79); nothing above the floor. FE covers 1 g on a side, not drops, slop, the rear end or the wall's own stiffness.
+- **Proposal, not decided:** deck 1 as a side stop near the top. Hand estimate [calc, clamped plate 341 × 287 × 1.6 mm, centre load]: the wall panel is about 57 N/mm, so a stop in the middle of the wall would push it out by millimetres; bear **near the four corners** (x ±140…156), where the wall is held by the end plates and tabs, not along the whole edge. Needs an FE of wall + tab at those corners and a side-drop case before it's claimed. Losing options so far: rod pins, front screws through the plate (git history), whole-edge contact (wall too soft, est.).
+- Breaks the ±79 footprint rule for deck 1 only (widening OK'd by Chris 2026-11-30).
+- Seam: butt at y +24, 0.5 mm; the tray covers it inside except 4 mm (rear) and 14 mm (front). A lap needs a 1.6 mm step, below SCS's minimum joggle (≈ 8 mm in our notes).
+
