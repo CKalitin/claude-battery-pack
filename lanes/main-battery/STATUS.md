@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: Full check of the LED/coil/power connector order (PCB-15), started about 18:55 UTC.
-Blockers: pcb: BMS placement in the locked order (MB-14, PCB-15), flex review; Docan: MB-5; inverter vendors: MB-6
-Next step: Read that verdict, tell pcb; then harness order lengths in docs/harnesses.md (B+ 156, LED, GND), deck-2 FE and SCS quotes after Wed 10:00.
-Last result: CLEAN centred fan + +y flex + no LED holes (tag v17-fan80-centred-clean), SCS estimate USD 1,965; connector order routed in a copy: LED 103 mm, B+ 122.
+Current task: Waiting for the connector order (PCB-15, Chris) and pcb placement; CAD is the clean v17-fan80-centred-clean state.
+Blockers: Chris: PCB-15 connector order; pcb: placement and flex review; Docan: MB-5; inverter vendors: MB-6
+Next step: After PCB-15: put the order in the CAD (push GND off the 2151_1 prism), full run; then order lengths, deck-2 FE, SCS quotes (after Wed 10:00).
+Last result: Plain render set posted (MB-15). Option A routed in a copy: LED 103, B+ 112, coil 221. The first locked order blocked the inverter fuse lift-out.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
