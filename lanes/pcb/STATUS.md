@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: night plan (ops): fab-ready sets, renders, firmware self-test; PCB-7 replies
+Current task: firmware self-test (night plan, ops): host tests for the brown-out counter and ADC range, LED timing against SK6805
 Blockers: Zep (NextPCB) reply; PCBWay: BMS assembly audit; main-battery: cable lengths, diffuser window cut held
-Next step: 08:00 local (15:00 UTC): PCB-7 options as a question card; wait on Zep
+Next step: read the ESP32 build; 08:00 local (15:00 UTC): PCB-7 options as a question card
 
-Last result: JLCPCB partial BMS 426.53-525.78 USD, 15-22 Dec, 15 hand-fit parts per board (PCB-7); LED fuse reviewed, no blocker; no Zep reply at 12:25 UTC
-Idle-ok: waiting on Zep and Chris until morning, firmware build queued behind other agents (2026-12-01)
+Last result: firmware host tests 112 checks 0 failures, 58 of 62 mutants caught, LED bit timing centred for SK6805; ESP32 build of the same code running (2026-12-01)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
