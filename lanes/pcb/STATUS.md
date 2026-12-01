@@ -1,11 +1,10 @@
 # pcb status
 
 Current task: BMS connector move (PCB-15): plan in lanes/pcb/bms/design/connector-move.md, placement next
-Blockers: Chris: issue PCB-15 (connector layout A, B or C); Liam and Zep replies
-Next step: on the PCB-15 answer: main-battery routes it, then place, route, gates, review
+Blockers: main-battery: full check of layout A; Liam and Zep replies
+Next step: router result for layout A; then widths, gates, review, live
 
-Last result: locked connector order withdrawn (inverter fuse lift-out); LED no-hole live
-Idle-ok: waiting on main-battery run, Liam, Zep, Chris (MB-14); usage limit to Wed 10:00
+Last result: layout A placed on a copy, 0 DRC errors (PCB-15); LED no-hole live
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

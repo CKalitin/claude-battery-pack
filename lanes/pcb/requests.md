@@ -87,6 +87,7 @@
 | 83 | "No space? I see space in the renders. Also, by the destination of the wires, it looksl ike hte LE Dand power / cell connectors are swapped relative to what they should be" | typed by Chris on issue PCB-15, 2026-12-01 | order LED, coil, power from the front if the B+ 178 mm limit allows; lid-on picture; then diagram, placement, routing | pcb with main-battery | swapped order proposed |
 | 84 | "you want to keep your idea?" | typed by Chris on issue PCB-15, 2026-12-01 | answered: no, his order if B+ passes | pcb | done |
 | 85 | "make me a diagram of the better odrer" | typed by Chris on issue PCB-15, 2026-12-01 | diagram of LED, coil, power from the front in PCB-15 | pcb | done |
+| 86 | "Decision: A" | typed by Chris on issue PCB-15, 2026-12-01 | layout A placed, routed, gates, review, live board; main-battery full check | pcb with main-battery | placed, routing |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
