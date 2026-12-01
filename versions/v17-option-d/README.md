@@ -19,11 +19,11 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 40 mm fan at the rear, power str
 
 **Past the footprint (listed by `clearance_v17.py`):** the front zone (LED board, spacers, diffuser, light pipe, antenna, their two leads and the PE lug), the rear-wall hardware (fan screws, chassis-reference lug) and the lid-mounted parts. No converter, copper, fan or board is outside.
 
-## Checks (all PASS, 2026-11-30, iteration 3, D49)
+## Checks (all PASS, 2026-12-01 run; rods–LED 3.00 mm)
 | Check | Script / output | Result |
 |---|---|---|
 | Interference, all pairs | `cad/run_tower17.py` | **0** unexplained; 8 ALLOW entries (wires are checked by signed distance to every part), all used, each justified in the script |
-| + to − bare copper | `cad/clearance_v17.py` → [clearance.txt](clearance.txt) | **12.5 mm** (+ rail to − rail; rule ≥ 10) |
+| + to − bare copper | `cad/clearance_v17.py` → [clearance.txt](clearance.txt) | **10.9 mm** (the Ø15.9 SB175 washers; rule ≥ 10) |
 | Pack copper to chassis metal | same | **7.3 mm** (relay coil tab 85 to the charger case; rule ≥ 7). Collectors to end-plate standoffs 7.6; shunt to wall 8.9 |
 | Pack copper to series bars | same | 12.0 mm |
 | Mains to LV wiring and pack copper | same | 6.3 mm (rule used ≥ 6) |
@@ -45,8 +45,8 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 | Pack straps | long − band to the front | short Zs: − riser at the rear to shunt node A; + riser at the front to the 5191 |
 | BMS | front board back | **213.4 × 65 (rev B): the board is the bridge**, on four 45 mm posts over the inverter; the G10 bridge, its posts, standoffs and screws are gone |
 | Front board | LEDs + control | LEDs only; 3 mm gap to the diffuser; 309 lit pixels |
-| Lid | AC at the rear | C14 + 5-15R over the front corner, button rear −y, SB175 face 3.5 mm above the lid |
-| Shell | F 15, W 190 | F 15, W 174 (D45, method D); rear plate 7.95 mm behind the footprint (D41) |
+| Lid | AC at the rear | C14 + 5-15R over the front corner, button rear −y, SB175 face 2.6 mm above the lid (mating face 88.9 off the bar) |
+| Shell | F 15, W 190 | F 15, W 174 (D45, method D); rear plate 9.75 mm behind the footprint (D41) |
 | Module | G10 floor + frame, standoffs y ±55 | **cassette (D47): bent cell tray + 2 top rails, [module-mounting.md](../../docs/module-mounting.md)** |
 | Wiring | envelopes + harness.py | all of [harnesses.md](../../docs/harnesses.md) as routed splines with end connectors |
 
@@ -60,25 +60,25 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 | 5191 + in-bar | in-bar under the GV14; fuse y −19…4 | 5191 at (123, −2) along +y, fuse y 21…44; in-bar beside the GV14, which is turned 45° (flange ears and terminals share an axis) | no live bar under the contactor; fuse clear of deck 2 and the bridge |
 | Lid inlet / outlet | (138, 20) / (138, 58) | (141, 0) / (141, 42) | off the lid facet, clear of the 5191 lift-out |
 | Fan | y −10…30, z 276.3 | centre (7.78, 296.78) | on the rear-hole grid so its screws land in grid nodes |
-| Deck 2 | two rectangles, no supports | one outline; 4 nylon posts (−150, −15), (−150, 38), (104.5, −20), (115, 74) | screws reachable after the inverter is on |
+| Deck 2 | two rectangles, no supports | one outline; 4 nylon posts (−150, −17), (−150, 38), (95.9, −26), (115, 74) | screws reachable after the inverter is on |
 | BMS posts | – | (−100, −16.5), (105, 7), (±, 40) | J203 and the 5191 fuse lift-out |
 | Bay plate | — | 5 nylon 25 mm standoffs on deck 1 | — |
 
 ## Assembly order (checked by `cad/assembly_v17.py`)
 Shell first: body halves, rear plate. Then top-down:
 1. **Pack module** (bench): serrated-flange bolts (DIN 6921: M8 node A on the −, M10 5191 on the +) up through the strap flanges, Kapton over the heads, before the straps go on (the serrations hold the head: thread torque is ≈ a third of what the head can react; hold the thread end with pliers to start). Lower into the body, 4 M4 up into captive nylocs.
-2. **Deck 1** (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a / P2 in the terminal block, P1a on relay 30). Lower, feed the flex tail (stands outside the rear edge), 7 screws. Then the C13 slides in.
+2. **Deck 1** (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a / P2 in the terminal block, P1a on relay 30). Lower beside the flex tail (stands outside the rear edge, nothing fed), 7 screws. Then the C13 slides in.
 3. **LED board, 4 spacers, diffuser** in front of the module; M3 from the front.
 4. **Front plate + light pipe**, then the rubber edge trim pushed up onto the four legs (it blocks the plate if fitted first).
 5. **Power bay** (bench, upside down: contactor and SB175 nuts under the plate; hex bolts in hex pockets cut in the bay plate, bearing on the copper (node B M8, 2151 M10, foot M6); 2151 M10 thin nut before the SB175). Lower onto the standoffs, shunt node-A hole over its bolt; 5 screws.
 6. **2151 fuses** (30 A, 50 A). 7. **Node-A nut** with the GND ring. 8. **5191 + MRBF 250 A**, M10 nut.
-9. **Deck 2** (bench: inverter and BMS posts screwed from below; PP45, CN100, CN301, CN500 plugged in). Lower; 4 nylon M4.
+9. **Deck 2 module** (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7). Lower; 4 nylon M4 from above.
 10. **Fan**: 4 M3 × 22 from inside into the tapped rear plate.
-11. **BMS board** onto its four 45 mm posts; 4 M3: H201 metal with the chassis ring, H202–H204 **nylon M3 × 10, no washer**.
+11. (with deck 2) BMS board on its four 45 mm posts: H201 metal with the chassis ring, H202–H204 **nylon M3 × 10, no washer**.
 12. **Charger leads:** P1b on relay 87 and its lug on the 2151 charger stud; P2 lug on node B (bottom).
 13. **Inverter leads:** P3 lug then the LOAD+ ring on the 2151 inverter stud, nut; P4 lug on node B (top), nut. P1b, P3 and GND lie on the deck-2 shelf: one tie every 50 mm through the hole pairs, heads up.
 14. **Signal harness:** J2–J8, shunt pair, relay coil, taps, chassis ring on the rear −y top screw, LED link, antenna; bundle ties.
-15. **Z-strap** (service disconnect) with the B+ ring under its foot nut.
+15. **Z-strap** (service disconnect) with the B+ ring under its top nut.
 16. **PE lug** on the front +y top screw.
 17. **Lid:** wire inlet, outlet, PE and button beside the pack (150 mm loops), close.
 
@@ -116,7 +116,7 @@ Single loads: inverting 400 W 10.6 K, charging 8.7 K. Chosen: Ø6.1 (web 1.68 mm
 - ⚠️ NPB-360: terminal block and C14 positions, bottom mounting-hole pattern (modelled 15 / 8 mm inset).
 - ⚠️ NTS-400P: PP45, CN100, CN301, CN500 positions on the end faces.
 - ⚠️ TE relay: pin map and bracket geometry. If the real bracket differs, the relay mount changes.
-- ⚠️ SB175 contact depth (89.8); GV14 stud length (15.7, scaled off the drawing; nut + plate + bar use 14.4); lid inlet, outlet and button parts not picked.
+- ⚠️ SB175: which way the D-flat faces is unproven (wrong = polarity reversed): check a real 180BBS before cutting; GV14 stud length (15.7, scaled off the drawing; nut + plate + bar use 14.4); lid inlet, outlet and button parts not picked.
 - ⚠️ SCS minimum web for the Ø6.1 fan holes (1.68 mm in .125) and M3 taps in the .125 rear plate: upload check.
 
 **Design:**

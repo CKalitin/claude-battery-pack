@@ -8,7 +8,7 @@ Class of problem: something **fed blind, held by tape, dangling, plugged where y
 | # | Problem (today) | Fix | Removes | Status |
 |---|---|---|---|---|
 | 1 | Flex fed through two closed slots while decks come down | Tail outside the rear deck edges (docs/flex-and-connectors.md) | 2 slots, 2 blind threadings | **Built; passes assembly, 0 overlaps on the flex** |
-| 2 | BMS board, its 4 screws and J7 done inside the box over the inverter's plugs; inverter plugs unreachable afterwards | **Deck 2 = one bench module**: inverter + 4 plugs + fan lead + BMS on its posts + J7, dropped in once, 4 screws from above (third post moved to (95.9, −24.6), outside the board) | step 10 (board lowering), 4 in-box screws, CN301/J7 in-box plug | **Built; assembly sweep passes with all screws reachable** |
+| 2 | BMS board, its 4 screws and J7 done inside the box over the inverter's plugs; inverter plugs unreachable afterwards | **Deck 2 = one bench module**: inverter + 4 plugs + fan lead + BMS on its posts + J7, dropped in once, 4 screws from above (third post moved to (95.9, −26), outside the board) | step 10 (board lowering), 4 in-box screws, CN301/J7 in-box plug | **Built; assembly sweep passes with all screws reachable** |
 | 3 | Three bolts in the bay plate held by tape; the Z-strap's foot bolt can fall out when its nut comes off | Epoxy bead round each head in its pocket on the bench | tape, lost bolts | README, no CAD change |
 | 4 | Three inline fuse holders hang on wires (B+, LOAD+, AC sense) | B+ tied to a post; AC sense: 100 kΩ at the source instead of fuse + holder (pending H5); LOAD+ open | 1–2 holders, 4 crimps | B+ done; H5 waits on your answer; LOAD+ open |
 | 5 | Four 3 mm loose LED spacers fall when the LED board goes in | Bond them to the LED board (or captive M3 standoffs) on the bench | 4 loose parts | Proposed |
@@ -29,7 +29,7 @@ Class of problem: something **fed blind, held by tape, dangling, plugged where y
 In-box after the four lifts: 7 + 5 + 4 screws, the power nuts, the lugs and seven plugs at the board edge plus the flex lever, coax and LED/shunt plugs.
 
 ## 3. Still inelegant (not solved here)
-- Bends: P2 and P4 improved to 2.3–2.4 × OD by rotating the lugs (were 1.2 and 0.6); P3 and A2 still tight (P3 fix in the current run). 16 of 26 under 3 × OD at the last count.
+- Bends: P2 and P4 improved to 2.3–2.4 × OD by rotating the lugs (were 1.2 and 0.6); P3 and A2 still tight (P3 fix in the current run). 12 of 26 under 3 × wire OD.
 - Three-deck stack and four post types.
 - The B+ lead makes a 120 mm loop.
 

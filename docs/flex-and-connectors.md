@@ -16,10 +16,10 @@
 |---|---|
 | Old: closed slots in deck 1 and deck 2 at x −122, y −17 | Two 9 × 3 mm slots, threaded blind under the charger and then the inverter while they are lowered. Model had sharp corners. **Lost** |
 | Open notches in the deck edges | No threading, but a 28–45 mm notch into each deck, next to the rear posts. **Lost** |
-| **Outside the rear edges of both decks (x −158.5)** | 2 straight bends, no slots, the tail just stands against the rear wall (7 mm gap, 2.5 mm off the decks) while decks go in. Tail 216 mm on the centre line (pcb), 221 with slack. **Chosen** |
+| **Outside the rear edges of both decks (x −158.5)** | 2 straight bends, no slots, the tail just stands against the rear wall (7 mm gap, 2.5 mm off the decks) while decks go in. Tail 198.8 mm to the tip (pcb; taped to the rear plate, not the end plate). **Chosen** |
 | Connector on the cell tops, or a wire harness instead of the flex | Extra connector and five sense leads. **Lost** |
 
-**Chosen path:** spine y −17 → over the rear end plate at y −14.6 → bend 1 (R 4) up → in-plane jog to y 36 (clear of the 40 mm fan) → bend 2 (R 4) toward +x at z 323.9 → jog to y 24.5 → straight into J201. With two same-sense bends, the face that is UP on the cell tops ends DOWN at J201: contacts on that face. Slots removed from both decks (two fewer waterjet features).
+**Chosen path:** spine y +17 → over the rear end plate → bend 1 (R 4) up → in-plane jog to y 36 (clear of the 40 mm fan) → bend 2 (R 4) toward +x at z 323.9 → jog to y 24.5 → straight into J201. With two same-sense bends, the face that is UP on the cell tops ends DOWN at J201: contacts on that face. Slots removed from both decks (two fewer waterjet features).
 
 **Assembly:** flex screwed to the busbars on the bench; tail folded up and taped to the rear end plate; module in; deck 1 and deck 2 lowered beside it (nothing to thread); tail let down over the fan's +y side, then: lift J201's lever, push the squared tail in against its ears, press the lever down.
 
@@ -30,10 +30,10 @@
 - **Latch:** Mini-Fit latch on top, reached from above with the board in place (pcb). ⚠️ Mating force unconfirmed (search summaries: ≤ 6.9 N mate, ≥ 3.4 N unmate, 2004; 14.7 N insertion, 2016); 30 mating cycles max (Molex part sheet, read by pcb). Never mate live (Molex).
 
 ## 4. Wire bends
-Before this batch: 18 of 26 leads under 3 × OD (worst A2 0.8, LED 0.9, P2 1.2). Re-slacked and re-routed; new numbers in this file when the run is done. A 10 AWG lead needs R ≥ 17.7 mm, so a short lead between two fixed connectors may not reach it: those get listed as such, not hidden.
+First count 18 of 26; now **12 of 26** under 3 × wire OD (loose bundles judged per wire) (worst A2 0.8, LED 0.9, P2 1.2). Re-slacked and re-routed; new numbers in this file when the run is done. A 10 AWG lead needs R ≥ 17.7 mm, so a short lead between two fixed connectors may not reach it: those get listed as such, not hidden.
 
 ## 4a. Flex, pcb's design so far (lanes/pcb/flex/, 2026-11-30)
-- Spine moved to **y +17** (pcb's idea): one vertical jog of 19 mm instead of 51; developed length 198.8 mm to the tip (was 217.4); 11.3 mm straight after bend 1; jog ends 4.6 mm under the fan. Three taps on the −y side get 43 mm tabs that cross y 0 only at cell boundaries (clear of the vents).
+- Spine moved to **y +17** (pcb's idea): one vertical jog of 19 mm instead of 51; developed length 198.8 mm to the tip (was 217.4); 11.3 mm straight after bend 1; jog ends 4.6 mm under the fan. Three taps on the −y side get 43 mm tabs that cross y 0 only at cell boundaries (clear of the vents by 1.0 mm).
 - Two copper layers, vias only in the stiffened spine, 0603 NTCs on the tap tabs, M3 screw as the tap contact (serrated or plated).
 - **The old "fusible neck opens in milliseconds" rule is false** for a short at the connector: 0.3 mm × 18 µm traces limit it to ≈ 1–1.7 A. New: 0.50 mm tap traces, 0.10 × 3 mm neck, 31–83 ms on paper for every adjacent pair; ⚠️ coupon test before ordering; chip fuse per tap is the open fallback.
 - REG12 bug found by pcb in the BQ OTP list (0x0D → REG2 off, contactor dead): corrected to 0xFD.
