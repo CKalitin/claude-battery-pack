@@ -39,7 +39,7 @@ First count 18 of 26; now **12 of 26** under 3 × wire OD (loose bundles judged 
 - REG12 bug found by pcb in the BQ OTP list (0x0D → REG2 off, contactor dead): corrected to 0xFD.
 
 ## 4a-2. Derisked flex (Chris via pcb, 2026-12-01: "I'm fine with flex, just so long as it's not high risk")
-- Chip fuses (Vishay MFU0603 0.5 A) at each ring replace the fusible necks; rated parts instead of untested geometry. pcb's `lanes/pcb/flex/design.md` §7.
+- ⚠️ **Not decided by Chris (2026-12-01, PCB-9, their own correction via pcb):** A neck only, B neck plus chip fuses, C chips only. The copper (bfb4f6e4) is the same for A and B; only the parts list differs. Earlier text here said chip fuses had replaced the necks: that was pcb's and ops' reading. Part under consideration: Vishay MFU0603 0.5 A.
 - **Bends at R 7 on the R 4 outline** (chosen: 2.58 mm shorter path becomes slack; a new outline for R 7 would leave a tight hand bend short). Distances to decks, posts, fan, rear plate unchanged at 2.5 mm; end plates and rods not covered by that check. Form over a Ø14 rod.
 - **Loop compliance [calc], beam model, no out-of-plane buckling:** growth hard limit 2.85 mm, front fixed. T1/T3/T5 loops 0.45 N/mm, ≤ 0.42 % edge strain; T2/T4 loops about 7.5 N/mm, so the free spine follows them: ±0.72 mm each, **1.8 % edge strain** (1.5 % before the longer stiffener). Fix asked: narrower legs. ⚠️ Not measured.
 - Losing options: rigid FR4 tap board clamped at 5 taps (2.13 mm end to end; slots do not work once clamped); straight FFC at y 24.5 (fan fills the rear gap to y 27.8; needs J201 at y ≥ 32, a BMS connector move); ring-lug wires with fuses on the BMS (0.3–0.5 m unfused, over W3's 178 mm).
