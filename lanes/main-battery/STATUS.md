@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: chained job (ops go-ahead): tie-hole web re-run, then the +5 mm deck copy; full_run.sh with run_summary verdicts.
+Current task: none running; main model CLEAN (run_summary.py, 13:05 UTC).
 Blockers: Chris: MB-5, order the Docan cells (studs look too tall, ask again first?); MB-11, coat the tray and rails?; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
-Next step: read both runs; P1a, P1b bends; MB-5 and MB-11 answers; vendor replies. Weekly usage: stop at 82 %.
-Last result: CORRECTION: the 08:38 run had 1 failed rule I missed (deck-2 web 1.50 < 1.6); cause fixed in cad/run_summary.py (every failing line, missing stages; used by cad/full_run.sh and night.sh, docs/mech-process.md 8); web re-run going; A2 fixed, LOAD+ 2.8 x OD.
+Next step: h5 copy: move the rear wall-tab row (rods clash when the rear floats 2.8 mm); P1a, P1b, P3 bends; MB-5 / MB-11 answers; vendor replies. Weekly usage: stop at 82 %.
+Last result: MAIN: full run CLEAN (0 interferences, + to - 10.9, webs, assembly; 8 of 23 leads under the bend rule). H5 copy (415.5 mm, 20 mm standoffs): 0 interferences, assembly PASS, 1 FAIL (rear rods vs wall tabs at 2.8 mm float).
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
