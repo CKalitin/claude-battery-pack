@@ -52,3 +52,28 @@
 (rule "H201 ring lug"
   (condition "A.Parent == 'H201' && A.Type == 'Pad' && B.NetName != '/CHASSIS'")
   (constraint clearance (min 1.3mm)))
+# ---- review pass 8 (2026-12-01): unfused nets BATT_IN = Net-(J203-Pin_2), LOAD_IN = Net-(J203-Pin_4)
+# KiCad: the LATER rule wins, so the 0.6 mm pour rule comes before the 1.0 mm ones.
+# Unfused copper and the unfused AC_SENSE stay 0.6 mm from any pour (G2).
+(rule "Unfused nets to pours"
+  (condition "(A.NetName == 'Net-(J203-Pin_2)' || A.NetName == 'Net-(J203-Pin_4)' || A.NetName == '/AC_SENSE') && B.Type == 'Zone' && B.NetName != A.NetName")
+  (constraint clearance (min 0.6mm)))
+# A bridge from B+ (either side of F201) to the load side bypasses the contactor and fuses (G1, G3, G5).
+(rule "B+ apart from LOAD+"
+  (condition "(A.NetName == 'Net-(J203-Pin_2)' || A.NetName == '+BATT') && (B.NetName == 'Net-(J203-Pin_4)' || B.NetName == '/LOAD_P')")
+  (constraint clearance (min 1.0mm)))
+# A bridge from BATT_IN to +BATT removes F201 silently (G5).
+(rule "BATT_IN apart from +BATT"
+  (condition "A.NetName == 'Net-(J203-Pin_2)' && B.NetName == '+BATT'")
+  (constraint clearance (min 1.0mm)))
+# AC_SENSE is at pack potential: 0.6 mm to the interlock nets it would destroy (G7).
+(rule "AC_SENSE apart from interlock"
+  (condition "A.NetName == '/AC_SENSE' && (B.NetName == '/BQ_DDSG' || B.NetName == '/BQ_REG2')")
+  (constraint clearance (min 0.6mm)))
+# X2 to the precharge pump and its filter nodes (G4).
+(rule "X2 apart from precharge pump"
+  (condition "A.NetName == '/GV14_X2' && (B.NetName == '/PRE_PUMP' || B.NetName == 'Net-(C903-Pad1)' || B.NetName == 'Net-(D901-COM)' || B.NetName == 'Net-(D901-K)')")
+  (constraint clearance (min 1.0mm)))
+(rule "CHASSIS to unfused copper"
+  (condition "A.NetClass == 'CHASSIS' && (B.NetName == 'Net-(J203-Pin_2)' || B.NetName == 'Net-(J203-Pin_4)')")
+  (constraint clearance (min 1.0mm)))

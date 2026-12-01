@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: request 17: flex kept, necks replaced by rated 0603 chip fuses (laid out, gates pass); BMS 9894ab56 in interlock review
-Blockers: main-battery: interlock verdict on 9894ab56; bend radius (R 7) and tab compliance with the longer stiffener
-Next step: apply the bend and compliance answers, regenerate flex fab files, re-price flex with 5 fuses
+Current task: BMS pass 8 edits done (md5 de192068), second reviewer next; flex with chip fuses and narrowed tabs (md5 24a023ec)
+Blockers: main-battery: fresh interlock reviewer on de192068; tab compliance and R7 confirmation
+Next step: fab files for both boards once they close, re-quote as new items (no order)
 
-Last result: flex.kicad_pcb with FT1-FT5 chip fuses, DRC 0, flex/design.md §7
+Last result: G1-G5, G7 edited, DRC 0 errors (2 expected library warnings), gaps measured with zones
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
