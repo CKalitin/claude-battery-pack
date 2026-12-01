@@ -7,7 +7,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) lowered; 7 screws into the module standoffs] 19 parts; sweep 360 mm: CLEAR  (flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides)
     driver on screws_deck1 (7 screws): clear
 [2b C13 into the charger (slides in along -x after the deck-1 screws)] 1 parts; sweep 360 mm: CLEAR
-[3 LED board, 4 x 3 mm spacers + diffuser lowered in front of the module; M3 from the front] 6 parts; sweep 360 mm: CLEAR  (front plate still off)
+[3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front] 6 parts; sweep 360 mm: CLEAR  (front plate still off)
 [4 front plate + light pipe (slides in along -x)] 3 parts; sweep 40 mm: CLEAR
 [4b rubber edge trim pushed up onto the four legs] 1 parts; sweep 30 mm: CLEAR
 [5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above] 27 parts; sweep 360 mm: CLEAR  (on the bench: contactor and SB175 nuts under the plate; hex bolts (node B M8, 2151 M10, foot M6) dropped head-up into their hex pockets, Kapton over the heads; 2151 M10 thin nut before the SB175)
@@ -27,7 +27,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeB: clear
     socket 18.0 mm on nut_2151_inv: clear
-[13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 35 parts; sweep 80 mm: CLEAR
+[13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 36 parts; sweep 80 mm: CLEAR
     nut driver 10 mm x 60 mm along +x on imd_nut: clear
 [14 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 9 parts; sweep 150 mm: CLEAR
     socket 15.0 mm on nut_foot: clear
@@ -42,4 +42,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(215 s)
+(213 s)
