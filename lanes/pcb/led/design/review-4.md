@@ -11,3 +11,5 @@
 | m6 | Quote says 8/8 mil, tracks are 0.200 mm | order 6/6 mil; fab notes |
 | m7 | Stale intent.md, blank manufacturers | fixed |
 | notes | Row-end data runs 0.6 mm from the edge without plane below (422 of 3712 mm); highest via 1.16 A; single-via strips ≤ 0.02 A | accepted, as reviewed |
+
+Reviewer verified (draft 3): fuse path, 24 5 V pieces joined (worst drop 56 mV at 2.78 A with copper 20 % hot), edges, pixel lands and chain, 623 parts, CPL rotations (163 at 0°, 146 at 180°). Correction: of the m2 plants, the notch track was only run through led_edge.py, not DRC. Not checked: NextPCB rotation convention, F1 bend, cap length and body tolerance, J1 tails, current Schurter sheet, stock, GND drop, thermals, mask webs, outline against tower17, fab-notes statements on reflow/MSL/iron. It started one DRC below the memory floor I set (2373 MB against 2500).
