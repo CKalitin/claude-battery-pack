@@ -173,10 +173,10 @@ TOP_SCREW_K = 35                                                 # z 312.35: abo
 SCREW_KJ = [(0, 0), (0, COLS - 1), (0, (COLS - 1) // 2), (MID_K, 0), (MID_K, COLS - 1), (TOP_SCREW_K, 0), (TOP_SCREW_K, COLS - 1)]
 SCREW_YZ = [node(k, j) for (k, j) in SCREW_KJ]
 PE_YZ = node(TOP_SCREW_K, COLS - 1)                              # front plate, +y top screw = chassis PE lug
-FAN40 = (40.0, 20.0)
-FAN_Y, FAN_Z = GRID_Y0 + 11 * PITCH, ZB + 33 * PITCH                           # fan centre (packing: y -10..30)
-FAN_SCREW_YZ = [(FAN_Y + sy * 2 * PITCH, FAN_Z + sz * 2 * PITCH) for sy in (-1, 1) for sz in (-1, 1)]   # grid nodes; fan holes at 16.0: 0.44 mm inside the 4.3 hole
-FAN_R = 20.0                                                     # fan opening radius: grid holes inside it feed the fan
+FAN40 = (80.0, 15.0)                                             # 80 x 15 in line with charger and inverter (Chris, MB-15, 2026-12-01)
+FAN_Y, FAN_Z = 11.0, 270.0                                         # centre; y 11 is as far +y as the charger relay allows (gap 2.2)
+FAN_SCREW_YZ = [(FAN_Y + sy * 35.75, FAN_Z + sz * 35.75) for sy in (-1, 1) for sz in (-1, 1)]   # 71.5 mm hole square
+FAN_R = 38.0                                                     # fan opening radius: grid holes inside it feed the fan
 PIPE_Z, PIPE_SLOT = ZB + (ROWS_F - 1) * PITCH + 6.6, 3.2         # 303.4
 TAB_H = 10.0
 TAB_TAP = 3.3
@@ -746,7 +746,7 @@ def tap_screws():
 FLEX_STF = 0.2
 FLEX_Y = 17.0                                                    # +y side: one 19 mm jog instead of 51 (pcb, 2026-11-30); taps T1/T3/T5 on -y get long tabs that cross y 0 at cell boundaries
 FLEX_W, FLEX_T, FLEX_R = 8.0, 0.3, 7.0                          # tail width, envelope thickness, bend radius (rule >= 3)
-FLEX_X = -158.5                                                  # tail rises outside the rear edge of both decks (x -156), 7 mm off the rear plate: no slot in any G10 (Chris 2026-11-30)
+FLEX_X = -158.85                                                 # tail rises outside the rear edge of both decks (x -156), 7 mm off the rear plate: no slot in any G10 (Chris 2026-11-30)
 FLEX_YV = 36.0                                                   # +y of the fan (y 27.8)
 BMS = (-105.0, 108.4, -20.0, 45.0)                                # rev B 213.4 x 65: +x edge 0.7 inside the 5191 fuse lift-out (x 109.1); rev A was 160 x 65 on a bridge
 J1_Y = 24.5
@@ -766,21 +766,26 @@ def sense_flex():
         f += cyl_z(x, y, Z_COP, Z_COP + FLEX_STF + 0.1, 3.8) - cyl_z(x, y, Z_COP - 1, Z_COP + 2, 1.7)                     # ring stiffener + pad
     for (x, y) in tap_pts():
         f -= cyl_z(x, y, z + 0.3, z + 1, 2.8)                # screw head seat (above the flex)
-    # tail: two out-of-plane bends only (both about y, R 4); every sideways move is cut in the flat outline, so nothing twists or creases at a corner
-    h, zt, yb = FLEX_W / 2, Z_BMST + 1.0, FLEX_Y
-    f += box(cell_x[0] - 8, cell_x[0] - 6, FLEX_Y - 4, yb + h, z, z + FLEX_T) + box(FLEX_X + FLEX_R, cell_x[0] - 6, yb - h, yb + h, z, z + FLEX_T)
+    # tail: pcb's flat outline (flex_tail17.json: U from the spine end at x -135, V = y), unrolled over two bends about y (R 7); sideways moves are cut in the flat
+    _t = _js.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "flex_tail17.json")))
+    from shapely.geometry import Polygon as SP, box as sbox
+    P_ = SP(_t["outline"]).buffer(0); b1a, b1b, b2a, b2b = (_t["bends"][k] for k in ("bend 1 start", "bend 1 end", "bend 2 start", "bend 2 end")); zt = Z_BMST + 1.0
+    def piece(u0, u1):
+        g = P_.intersection(sbox(u0, -100, u1, 100)); return g if g.geom_type == "Polygon" else max(g.geoms, key=lambda q: q.area)
     def arc_solid(cx, cz, a0, a1, y0, y1):
         n = 10
         pts = [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cz + r * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for r, rng in ((FLEX_R, range(n + 1)), (FLEX_R + FLEX_T, range(n, -1, -1))) for k in rng]
         return extrude(Plane(origin=(0, y0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * make_face(Polyline(*pts, close=True)), -(y1 - y0))
-    f += arc_solid(FLEX_X + FLEX_R, z + FLEX_T + FLEX_R, 270, 180, yb - h, yb + h)            # bend 1: rearward -> up (centre above the strip)
-    xv = FLEX_X
-    zv0, zv1 = z + FLEX_T + FLEX_R, zt - FLEX_R
-    v = [(yb - h, zv0), (yb + h, zv0), (yb + h, 228.0), (FLEX_YV + h, 270.0), (FLEX_YV + h, zv1), (FLEX_YV - h, zv1), (FLEX_YV - h, 274.0), (yb - h, 231.0)]
-    f += extrude(Plane(origin=(xv, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0)) * make_face(Polyline(*v, close=True)), FLEX_T, dir=(-1, 0, 0))
-    f += arc_solid(FLEX_X + FLEX_R, zt - FLEX_R, 180, 90, FLEX_YV - h, FLEX_YV + h)            # bend 2: up -> forward over the fan's +y side
-    H = [(FLEX_X + FLEX_R, FLEX_YV - h), (FLEX_X + FLEX_R, FLEX_YV + h), (-140.0, FLEX_YV + h), (-126.0, J1_Y + h), (-114.0, J1_Y + h), (-112.0, J1_Y + 3.25), (BMS[0] + 1.0, J1_Y + 3.25), (BMS[0] + 1.0, J1_Y - 3.25), (-112.0, J1_Y - 3.25), (-114.0, J1_Y - h), (-126.0, J1_Y - h), (-142.0, FLEX_YV - h)]
-    f += Pos(0, 0, zt) * extrude(Polygon(*H, align=None), FLEX_T, dir=(0, 0, 1))
+    xc = FLEX_X + FLEX_R; zv0, zv1 = z + FLEX_T + FLEX_R, zt - FLEX_R
+    short = (zv1 - zv0) - (b2a - b1b)                                # riser needed minus riser in pcb's flat outline: the model must not stretch the flex
+    print(f"flex tail: riser needs {zv1 - zv0:.1f} mm, outline has {b2a - b1b:.1f} mm, short by {short:.1f}" + (" FAIL" if abs(short) > 1.5 else " OK"))
+    flat = [(-135.0 - u, v) for u, v in piece(-5.0, b1a).exterior.coords[:-1]]
+    f += Pos(0, 0, z) * extrude(Polygon(*flat, align=None), FLEX_T, dir=(0, 0, 1))
+    y0_, y1_ = piece(b1a, b1b).bounds[1::2]; f += arc_solid(xc, zv0, 270, 180, y0_, y1_)                           # bend 1: rearward -> up
+    y0_, y1_ = piece(b1b, b2a).bounds[1::2]; f += box(FLEX_X - FLEX_T, FLEX_X, y0_, y1_, zv0, zv1)                   # straight riser beside the fan
+    y0_, y1_ = piece(b2a, b2b).bounds[1::2]; f += arc_solid(xc, zv1, 180, 90, y0_, y1_)                              # bend 2: up -> forward
+    shelf = [(xc + (u - b2b), v) for u, v in piece(b2b, 400.0).exterior.coords[:-1]]
+    f += Pos(0, 0, zt) * extrude(Polygon(*shelf, align=None), FLEX_T, dir=(0, 0, 1))
     return f
 
 # ======================= decks =======================
@@ -799,7 +804,8 @@ INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1)
 RELAY = (-156.0, -126.2, 53.2, 79.0)
 RELAY_SCREW_XY = (-141.0, 66.0)
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (86.0, -25.0)]
-D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (95.9, -26.0), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above
+D2_X0 = -148.5                                                   # deck 2 rear edge (was -156): clear of the 80 mm fan
+D2_POST_XY = [(-132.0, -6.0), (-143.0, 28.0), (95.9, -26.0), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
@@ -832,8 +838,8 @@ def tie_holes():
     return [(x, y) for x in TIE_X for y in (-23.0, -29.8)]
 
 def deck2_outline():
-    return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -30.0), (100.4, -30.0), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
-            (-126.0, 44.0), (-FX, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
+    return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -30.0), (100.4, -30.0), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
+            (-126.0, 44.0), (D2_X0, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():
     face = Polygon(*deck2_outline(), align=None)
@@ -909,23 +915,22 @@ def inverter_screws():
 FAN_X0 = XR                                                      # fan inlet face flat on the rear plate (Chris 2026-11-28, D41a): 7.95 past the footprint
 
 def fan():
-    x0 = FAN_X0
-    f = box(x0, x0 + FAN40[1], FAN_Y - 20, FAN_Y + 20, FAN_Z - 20, FAN_Z + 20)
-    f -= cyl_x(x0 - 1, x0 + FAN40[1] + 1, FAN_Y, FAN_Z, 18.5)
-    f = fillet(f.edges().filter_by(Axis.X).filter_by(lambda e: e.geom_type == GeomType.LINE), 2.5)
-    f += cyl_x(x0 + 1.0, x0 + FAN40[1] - 1.0, FAN_Y, FAN_Z, 9.0)
+    x0, (S_, dep) = FAN_X0, FAN40; h = S_ / 2
+    f = box(x0, x0 + dep, FAN_Y - h, FAN_Y + h, FAN_Z - h, FAN_Z + h)
+    f -= cyl_x(x0 - 1, x0 + dep + 1, FAN_Y, FAN_Z, FAN_R)
+    f = fillet(f.edges().filter_by(Axis.X).filter_by(lambda e: e.geom_type == GeomType.LINE), 4.0)
+    f += cyl_x(x0 + 1.0, x0 + dep - 1.0, FAN_Y, FAN_Z, 17.0)
     for k in range(7):                                               # blades
-        f += Pos(x0 + FAN40[1] / 2, FAN_Y, FAN_Z) * Rot(k * 360 / 7, 0, 0) * Pos(0, 0, 13.0) * Rot(0, 0, 38) * box(-6.5, 6.5, -0.5, 0.5, -5.0, 5.0)
-    f += box(x0 + FAN40[1] - 2.0, x0 + FAN40[1] - 1.0, FAN_Y - 19.5, FAN_Y + 19.5, FAN_Z - 1.2, FAN_Z + 1.2) + box(x0 + FAN40[1] - 2.0, x0 + FAN40[1] - 1.0, FAN_Y - 1.2, FAN_Y + 1.2, FAN_Z - 19.5, FAN_Z + 19.5)
-    for sy in (-1, 1):
-        for sz in (-1, 1):
-            f -= cyl_x(x0 - 1, x0 + FAN40[1] + 1, FAN_Y + sy * 16.0, FAN_Z + sz * 16.0, 2.15)      # fan's own Ø4.3 holes
+        f += Pos(x0 + dep / 2, FAN_Y, FAN_Z) * Rot(k * 360 / 7, 0, 0) * Pos(0, 0, 26.0) * Rot(0, 0, 38) * box(-5.0, 5.0, -0.5, 0.5, -9.0, 9.0)
+    f += box(x0 + dep - 2.0, x0 + dep - 1.0, FAN_Y - h + 0.5, FAN_Y + h - 0.5, FAN_Z - 1.2, FAN_Z + 1.2) + box(x0 + dep - 2.0, x0 + dep - 1.0, FAN_Y - 1.2, FAN_Y + 1.2, FAN_Z - h + 0.5, FAN_Z + h - 0.5)
+    for (y, z) in FAN_SCREW_YZ:
+        f -= cyl_x(x0 - 1, x0 + dep + 1, y, z, 2.15)                 # fan's own Ø4.3 holes
     return f
 
 def fan_screws():
-    """4 x M3 x 22 from inside, into M3 taps in the rear plate at grid nodes: no nuts, nothing outside but flush screw ends."""
+    """4 x M3 x 18 from inside, into M3 taps in the rear plate: no nuts, nothing outside but flush screw ends."""
     xi = FAN_X0 + FAN40[1]
-    return Compound([cyl_x(xi, xi + 1.65, y, z, 2.85) + cyl_x(xi - 22.0, xi, y, z, 1.25) for (y, z) in FAN_SCREW_YZ])
+    return Compound([cyl_x(xi, xi + 1.65, y, z, 2.85) + cyl_x(xi - FAN40[1] - 2.0, xi, y, z, 1.25) for (y, z) in FAN_SCREW_YZ])
 
 # ---- charger stop relay: TE V23134-B1052-C642 (Mini ISO, bracket) ----
 RELAY_PINS = {"30": (-141.0, 59.0), "87": (-141.0, 73.0), "86": (-146.0, 66.0), "85": (-136.5, 66.0)}   # ⚠️ pin map from ISO 7588 layout, not read
@@ -1062,7 +1067,7 @@ def build(harness=True):
     p["screws_d2_top"] = d2_screws_top()
     p["inverter_nts400p"] = inverter()
     p["screws_inv"] = inverter_screws()
-    p["fan_4020"] = fan()
+    p["fan_8015"] = fan()
     p["screws_fan"] = fan_screws()
     p.update(bms())
     for k, v in lid_connectors().items():
