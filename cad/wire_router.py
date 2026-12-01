@@ -16,7 +16,7 @@ LEADDEF = 6.0
 TW = 0.01
 # straight trunk lines the wires are pulled onto (tidy, parallel runs; cable ties every 50 mm)
 GUIDES = {"w_p1b": ((-104, -26.4, 286.2), (2, -26.4, 286.2)), "w_p3": ((-104, -26.4, 279.8), (2, -26.4, 279.8)), "w_h4_led": ((34, -23.6, 319.0), (80, -23.6, 317.0)), "w_h2_gnd": ((-104, -26.4, 290.4), (2, -26.4, 290.4))}
-SLACK = {'w_h7_coax': 1.02, 'w_p1a': 1.3, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.05, 'w_a2_ac_out': 1.5, 'w_a3_pe_out': 1.4, 'w_a3_pe_in': 1.0, 'w_h1_shunt': 1.2, 'w_h3_cn301': 1.18, 'w_h4_btn': 1.15, 'w_p2': 1.05, 'w_h2_load_a': 1.25, 'w_h2_bplus_b': 1.1, 'w_h2_load_b': 1.2, 'w_h3_coil': 1.08, 'w_h2_gnd': 0.94, 'w_h4_led': 1.2, 'w_h2_bplus_a': 1.2}
+SLACK = {'w_h7_coax': 1.02, 'w_p1a': 1.3, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.05, 'w_a2_ac_out': 1.5, 'w_a3_pe_out': 1.4, 'w_a3_pe_in': 1.0, 'w_h1_shunt': 1.2, 'w_h3_cn301': 1.18, 'w_h4_btn': 1.15, 'w_p2': 1.05, 'w_h2_load_a': 1.25, 'w_h2_bplus_b': 1.0, 'w_h2_load_b': 1.2, 'w_h3_coil': 1.08, 'w_h2_gnd': 0.94, 'w_h4_led': 1.2, 'w_h2_bplus_a': 1.2}
 
 KEEPOUT = [(-157.0, -147.0, 43.2, 52.8, 222.0, 334.0),            # driver to the rear +y deck-1 screw
            (112.5, 153.0, -19.4, 42.0, 283.0, 341.0)]                   # Z-strap lift-out (service disconnect)

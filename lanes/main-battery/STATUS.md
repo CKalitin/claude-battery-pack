@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: P3 sweep + B+ bend run; waiting on Chris (H5: resistor instead of the AC-sense fuse), quotes and replies.
+Current task: B+ lead waypoint was inside the J3 plug (router got lucky before); fixed, full run again. Waiting: Chris on the AC-sense resistor; PCBWay, OptiFuse, Eaton, Docan, Zep.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: run result, renders, fresh review of this batch; SB175 orientation and quotes wait on others.
-Last result: FULL RUN PASSES (2026-12-01): 0 interferences, every check; B+ lead 128+66 → 64+46 mm, no hoop, LOAD+ and B+ holders tied; B+ b bend 1.1 × OD at J3.
+Last result: P3 261 mm (was 311), curl gone; last run 1 overlap (B+ lead vs its plug, waypoint error); everything else in that run was not finished.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
