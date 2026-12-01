@@ -70,3 +70,35 @@ Solder two Keystone 3517 clips per fuse (BOM line "3517", 4 pcs), end stops outw
 - SMT list price was higher for 2 assembled (454.39) than for 5 (428.66): as read, reason not known.
 
 **NextPCB BMS notes not added (2026-12-01):** P-E115379ASA2, T-E115379AA2 and B-E115379AA2 are "Under Review" with only "Edit PO No." and "Delete", no "Edit Order". Adding the special requests (clips, K1101, U501, polarity, no substitutes) would mean deleting and saving again, or the review/staff; neither done.
+
+## JLCPCB, 5 boards made and 5 assembled, most parts from stock (2026-12-01, files of md5 066c80a9; USD)
+**426.53 before shipping, duty and tax: boards 118.34 + assembly 308.19.** 61 of 61 submitted lines confirmed (166 of 179 CPL placements). Nothing saved to cart, ordered, paid or sent; the upload auto-saved as a draft "bms-gerbers" (Projects > Quotes). Assembly 308.19 = setup 25.75, stencil 8.27, components 165.24, feeder loading 88.35, SMT 5.90, hand-soldering 3.61, manual 2.15, X-ray 8.25, packaging 0.52, special 0.15. Coupons of 30 and 20 are shown on the form; not tested.
+- Read back: 4 layers, 213.4 x 65, 1.6 (default, not changed), FR4 TG155, black, white, ENIG 1 u", 1 oz / 1 oz, 0.2 mm via (forces 4-wire Kelvin test), qty 5; Standard, top side, PCBA qty 5. **Via covering Plugged: Tented is greyed out.** JLCPCB adds 5 mm edge rails (213.4 x 75); depanel "No", solder paste "High temp.", no remark entered: defaults.
+- Equivalents fitted: C302/303 C3216X7R1H475KT000E (C342691, TDK 4.7u 50V X7R 1206; ⚠️ taken as the same TDK part under its other ordering code, TDK sheet not checked), R902/906 0603WAF2702T5E (C22967, 27k 1% 100 ppm 75 V), R1309/1310 RC0805FR-072M2L (C137552) and R1311 0805W8F1804T5E (C17399): IMD divider (R+ 2 x 2.2 M, R- 1.8 M + 0.2 M), 1%, 100 ppm, 0805, 150 V as listed by JLCPCB. Same parts under another spelling: J202 39300080 (C490533), J203/206 39300060 (C293509), J205 39300040 (C234187, 34 in stock), R401-405, R406/407, R410, R412-414, R1008 (Panasonic without hyphens).
+- Pinned to avoid look-alikes: U303 C15578 (a second "TLV1117LV33DCYR", C48937499, is listed at 12 V / 1.2 V dropout), U601 C7519. J601 C3020560 comes up unticked with a warning mark; ticking it worked (5.12). Maker column not read for every line.
+- Stock at the time: BQ7695204 60, L301 24, K1101 159.
+
+| Line | Who | Package | Difficulty | Buy (DigiKey.ca, single-piece CAD, all in stock) |
+|---|---|---|---|---|
+| All other 61 lines, incl. J202, J203, J205, J206, R911 (THT), J601, K1101, U401, U501 | JLCPCB | | | in the 165.24 |
+| U301 LMR604305SBRAKRQ1 | **hand** | WQFN-HR 2.5x2 | **hardest**: paste + hot air or plate, 1 per board, no 3V3/5V rail without it | 4.07 (3743) |
+| Q801, Q802 BSZ146N10LS5ATMA1 | **hand** | TSDSON-8 | hot air | 3.26 each (49046) |
+| Q401 FCX491ATA (JLCPCB has 1) | **hand** | SOT-89 | easy-medium | 1.79 |
+| Q1001, Q1002, Q1101, Q1102 DMN61D8L-7 (0; LQ-7 has 2) | **hand** | SOT-23 | easy | 1.28 each |
+| J204, J207, J208 0039300020 (0) | **hand** | THT 2x1 Mini-Fit | easy | 1.11 each |
+| F201, F202 clips: 4 x Keystone 3517 (0) | **hand** | THT | easy, end stops outward | 0.54 each, 36-3517-ND |
+| F201 0001.2511, F202 0001.2507 | **push in** | 5x20 | none | 1.63, 1.54 |
+
+15 parts to solder and 2 fuses to push in per board; about 26 CAD of parts per board at single prices, before shipping.
+- Semiconductors not substituted. Global sourcing (their page): LMR604305SBRAKRQ1 and BSZ146N10LS5ATMA1 **8-18 business days** (header says 9-15 days; DigiKey MOQ 3000 for U301), before assembly can start: too late. Pre-order for U301 is "Request a Quote", no lead time shown. Q401 and DMN61D8L not searched there.
+- The earlier 3 unselected lines: J204/207/208 had no part, J601 comes up unticked as above; the third was not identified (the pinned BOM removed the ambiguity).
+- **Times read:** PCB 3 days + assembly 5-6 days (0), 4-5 days (+49.63), 3-4 days (+99.25). Shipping to Canada as listed: DHL Express 2-4 business days, UPS Saver 3-5, FedEx 4-6, Global Standard 8-12. **Costs read (25.00-31.23 DHL, 25.51 UPS, 30.80 FedEx) are for a default 0.29 kg board; the assembled quote weighs 3.84 kg (their figure), so shipping will be higher and was not read.**
+- **Arrival estimate** (mine: PCB and assembly in series, all in business days, DHL, no review hold, no customs delay):
+
+| Assembly | Order 3 Dec | Order 4 Dec | Total before shipping |
+|---|---|---|---|
+| 5-6 days | 17-22 Dec | 18-23 Dec | 426.53 |
+| 4-5 days | 16-21 Dec | 17-22 Dec | 476.16 |
+| 3-4 days | 15-18 Dec | 16-21 Dec | 525.78 |
+
+- **Uncertain:** Christmas-season courier and customs; file/DFM review time; placement rotations and polarity not checked in their viewer; K1101 needs reflow <= 240 C and the paste default is "High temp." (ask, or hand-fit it too); whether they leave paste off the unfitted pads; rails have to be cut off (or depanel service priced); 2-assembled price not read; holiday working days unknown.
