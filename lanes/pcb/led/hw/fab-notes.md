@@ -7,3 +7,9 @@
 - Hand-solder after reflow, back side: J1 (Mini-Fit 2×2) and F1 (Schurter 0001.2511.PT, leads bent to 31.1 mm pitch, clipped flush on the front, ≤ 2 mm proud). **Mask pixel 1 and pixel 41 (0.45 and 0.98 mm from J1 joints); iron limits (260 °C, 5 s, Inolux p 12) apply to the pixels only: shield them and solder J1 and F1 normally.**
 - Panel: 5 mm rails on both 264.9 mm sides, mouse-bite tabs clear of the notches; 3 fiducials on the board (F.Cu 1 mm, mask 2 mm).
 - Not checked by any fab: mask webs at 0.5 mm pads, F1 lead bend, J1 tails into the 3.0 mm diffuser gap.
+
+## NextPCB quote (2026-12-01, calculator plus files, no order)
+5 boards 160 × 264.9 mm, 2 layer, black, ENIG 1 µ", 8/8 mil, 0.3 drill, assembled, files led-gerbers.zip (their parser failed to read it; parameters set by hand ⚠️), led-bom-nextpcb.xlsx, led-cpl.xlsx:
+PCB 78.75 + BOM 413.98 + SMT 469.50 (269.50 after the 200 promo) = **962.23 list, 762.23 promo**, without shipping. J1 and F1 are pending (manual pricing). Assembly side "double-sided" because J1 and F1 are on the back. Build 65-78 working days, driven by IN-PI20TAT5R5G5B at 58-69 days from their source; other parts in stock.
+- **Sponsorship not applied:** the sponsor deal (front board) is with Zep; this is the public calculator.
+- **Lead-time fix:** supply the pixels (1545 for 5 boards; a distributor stocked enough on 2026-11-30) or ask NextPCB to; J1 and F1 can be hand-fitted.
