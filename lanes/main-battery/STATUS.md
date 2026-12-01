@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: MB-15 full check re-running (fan screws now from outside, P4 moved), 17:50 UTC start; MB-11 last clash covered by the same run.
+Current task: MB-15 full check, last run (tie placement fixed), started 18:10 UTC; MB-11 covered by the same run.
 Blockers: Chris: MB-14 LED connector choice; Docan MB-5; inverter vendors MB-6
-Next step: read the verdict (bv8grxgvg); if CLEAN post MB-11 and MB-15 with parts, price, height; add tape, fan, screws to BOM; send pcb final lengths and posts.
-Last result: run with fan + new flex: 0 interferences, flats and clearance pass; assembly failed on fan-screw access and a 0.3 mm lead vs socket.
+Next step: read the verdict (latest full run); if CLEAN post MB-11 and MB-15 with parts, price, height; add tape, fan, screws to BOM; send pcb final lengths and posts.
+Last result: previous run: 1 interference left (tie_w_h3_cn301 vs w_h3_relay_85), all else passed; tie sampling bug fixed in ties17.py.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

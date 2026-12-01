@@ -53,7 +53,7 @@ def place():
     def samples(c, T, up, sd, P):
         Q = offset(P, TH + 0.2); q = np.vstack([Q, (Q + np.roll(Q, 1, 0)) / 2]); S = [c + T * k + up * a[1] + sd * a[0] for a in q for k in (-W / 2, 0, W / 2)]
         top = P[:, 1].max() + TH; m0 = P[:, 0].mean()
-        return np.array(S + [c + T * k + sd * (m0 + j) + up * (top + h) for k in (-1.5, 1.5) for j in (-1.5, 1.5) for h in (0.0, 1.8)])
+        return np.array(S + [c + T * k + sd * (m0 + j) + up * (top + h) for k in (-1.6, -0.8, 0, 0.8, 1.6) for j in (-1.5, -0.75, 0, 0.75, 1.5) for h in (0.0, 0.9, 1.8)])      # dense: a 1.7 mm wire slipped between corner samples (2026-12-01)
     def clash(S, mem, c, skip=()):
         if not any(m.startswith('w_a') for m in mem) and (np.abs(S[:, 0]).max() > 155.7 or np.abs(S[:, 1]).max() > 78.7): return 'footprint'
         if S[:, 2].max() > t.LID_IN - 1.3 and not any(m.startswith('w_a') for m in mem): return 'lid'
@@ -62,7 +62,7 @@ def place():
             d = np.linalg.norm(PT[m] - c, axis=1)
             if d.min() > 25: continue
             q = PT[m][d < 25]
-            if (np.linalg.norm(S[:, None] - q[None], axis=2).min() - R[m]) < 0.1: return m
+            if (np.linalg.norm(S[:, None] - q[None], axis=2).min() - R[m]) < 0.3: return m
         for n, b, d in obs:
             if n.startswith(skip): continue
             if not ((S > np.array(b[::2]) - .2) & (S < np.array(b[1::2]) + .2)).all(1).any(): continue
