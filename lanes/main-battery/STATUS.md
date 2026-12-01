@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: D53 v16-lite in the main model (Chris, MB-11); full check run alone. Clean tray version: tag v17-tray-clean.
+Current task: D53 v16-lite full run (16:44 UTC); MB-13 fan choice and MB-5 reply pending; pcb holding the no-hole LED board.
 Blockers: Chris: MB-5, send the email to Docan; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
 Next step: read the v16-lite run, fix failures, post parts / price / height in MB-11; tell pcb (rods moved to z 51/142, cable lengths); re-render.
 Last result: MAIN CLEAN (574152d, 13:55 UTC): 0 interferences, all rules; 7 of 23 leads under 3 x OD: P3 1.5, P1a 2.0, P4 2.0, P1b 2.2, P2 2.4, B+ 2.8, LOAD+ 2.8. P3 lug-angle try reverted (gain 0.1, blocked a fuse). STL files on disk (out_tower17) are from the failed try: re-export before any render.
