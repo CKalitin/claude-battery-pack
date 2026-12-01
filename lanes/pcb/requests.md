@@ -64,6 +64,7 @@
 | 60 | "Look this is so obviously a marketing email ignore it, jeez" | typed by Chris on issue PCB-13, 2026-12-01 | ignored, issue closed | pcb | done |
 | 61 | "He doesn’t know what parts there are, hes a rep, if it’s all in stock on their website we’re good, right?" | typed by Chris on issue PCB-7, 2026-12-01 | answered with what PCBWay's page shows; card has a wait-for-review option | pcb | answered; review due about 2-3 Dec |
 | 62 | "Dec 3 is forever away, is there a middle ground where we submit and if any parts are OOS I solder them manually? If we push the deadline to Dec28 do we improve?" | typed by Chris on issue PCB-7, 2026-12-01 | answered (JLCPCB now; 28 Dec effects); JLCPCB cart set up to payment | pcb | cart helper running |
+| 63 | "I would need a sponsorship, can we look into avenues for that? I’ve heard this sponsorship route is far harder than what I have with Next and Way" | typed by Chris on issue PCB-7, 2026-12-01 | avenues table with sources and a pick; applications drafted only on his word | pcb | answered; card asked |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
