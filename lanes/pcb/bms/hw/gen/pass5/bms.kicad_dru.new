@@ -107,5 +107,21 @@
   (condition "A.NetName == '/GV14_X2' && B.NetName == 'Net-(J203-Pin_2)'")
   (constraint clearance (min 1.25mm)))
 (rule "LOAD+ apart from precharge pump"
-  (condition "A.NetName == '/LOAD_P' && (B.NetName == '/PRE_PUMP' || B.NetName == 'Net-(C903-Pad1)' || B.NetName == 'Net-(D901-COM)' || B.NetName == 'Net-(D901-K)' || B.NetName == '/9. PRECHARGE/PRE_MID') && A.Type != 'Pad' && B.Type != 'Pad'")
-  (constraint clearance (min 0.5mm)))
+  (condition "A.NetName == '/LOAD_P' && (B.NetName == '/PRE_PUMP' || B.NetName == 'Net-(C903-Pad1)' || B.NetName == 'Net-(D901-COM)' || B.NetName == 'Net-(D901-K)' || B.NetName == '/9. PRECHARGE/PRE_MID')")
+  (constraint clearance (min 1.0mm)))
+(rule "Under clip F201_1"
+  (layer F.Cu)
+  (condition "A.intersectsArea('clip_F201_1') && A.NetName != 'Net-(J203-Pin_2)'")
+  (constraint disallow track via))
+(rule "Under clip F201_2"
+  (layer F.Cu)
+  (condition "A.intersectsArea('clip_F201_2') && A.NetName != '+BATT'")
+  (constraint disallow track via))
+(rule "Under clip F202_1"
+  (layer F.Cu)
+  (condition "A.intersectsArea('clip_F202_1') && A.NetName != 'Net-(J203-Pin_4)'")
+  (constraint disallow track via))
+(rule "Under clip F202_2"
+  (layer F.Cu)
+  (condition "A.intersectsArea('clip_F202_2') && A.NetName != '/LOAD_P'")
+  (constraint disallow track via))

@@ -48,7 +48,7 @@ for d in list(b.GetDrawings()):
         if s in('PACK','GND','B+','LD+') and x>90: d.Move(pcbnew.VECTOR2I(MM(-10.4),0))
         elif s=='GV14 COIL: OUT FIRST': d.SetText('GV14 COIL'); d.SetPosition(V(20.0,41.95))
         elif s=='LED BOARD': d.SetPosition(V(103.6,42.0))
-[fp(r).Reference().SetTextAngle(pcbnew.EDA_ANGLE(0,pcbnew.DEGREES_T)) for r in('J203','J204','J205')]; fp('J204').Reference().SetPosition(V(24.6,43.4)); fp('J205').Reference().SetPosition(V(97.6,42.3)); fp('J203').Reference().SetPosition(V(89.8,40.3))
+[fp(r).Reference().SetTextAngle(pcbnew.EDA_ANGLE(0,pcbnew.DEGREES_T)) for r in('J203','J204','J205')]; fp('J204').Reference().SetPosition(V(24.6,43.4)); fp('J205').Reference().SetPosition(V(97.7,43.6)); fp('J203').Reference().SetPosition(V(89.8,40.3))
 for t in list(b.GetTracks()):
     if t.GetClass()=='PCB_VIA' and t.GetNetname()=='GND' and abs(m(t.GetPosition().x)-205-94.95)<.1 and abs(m(t.GetPosition().y)-100-52.95)<.1: b.Delete(t)
 for d in b.GetDrawings():
@@ -56,5 +56,14 @@ for d in b.GetDrawings():
 z=pcbnew.ZONE(b);z.SetIsRuleArea(True);z.SetDoNotAllowZoneFills(True);z.SetDoNotAllowTracks(False);z.SetDoNotAllowVias(False);z.SetDoNotAllowPads(False);z.SetDoNotAllowFootprints(False);ls=pcbnew.LSET();ls.AddLayer(pcbnew.B_Cu);z.SetLayerSet(ls)
 o=z.Outline();o.NewOutline()
 for x,y in((1.0,64.15),(107.0,64.15),(107.0,65.2),(1.0,65.2)): o.Append(MM(205+x),MM(100+y))
+b.Add(z)
+for z in b.Zones():
+    if z.GetIsRuleArea() and z.GetDoNotAllowZoneFills() and not z.GetDoNotAllowTracks():
+        bb=z.GetBoundingBox();cx,cy=(m(bb.GetLeft())+m(bb.GetRight()))/2-205,(m(bb.GetTop())+m(bb.GetBottom()))/2-100
+        for nm,x,y in(('clip_F201_2',86.1,27.5),('clip_F202_1',102.5,16.0),('clip_F202_2',86.1,16.0)):
+            if abs(cx-x)<1 and abs(cy-y)<1: z.SetZoneName(nm)
+z=pcbnew.ZONE(b);z.SetIsRuleArea(True);z.SetDoNotAllowZoneFills(False);z.SetDoNotAllowTracks(False);z.SetDoNotAllowVias(False);z.SetDoNotAllowPads(False);z.SetDoNotAllowFootprints(False);ls=pcbnew.LSET();ls.AddLayer(pcbnew.F_Cu);z.SetLayerSet(ls);z.SetZoneName('clip_F201_1')
+o=z.Outline();o.NewOutline()
+for x,y in((98.75,23.7),(106.2,23.7),(106.2,31.3),(98.75,31.3)): o.Append(MM(205+x),MM(100+y))
 b.Add(z)
 b.Save('stepA.kicad_pcb')

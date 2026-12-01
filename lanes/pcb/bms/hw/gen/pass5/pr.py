@@ -1,6 +1,7 @@
 """Grid path search (F.Cu, B.Cu) for power nets at full width; 0.25 mm grid. pr.route(board, net, width, start(x,y,layer set), targets, clr(netname)->mm)"""
 import pcbnew,math,heapq,numpy as np
 VR=.4
+CLIPS=[((82.95,89.3,24.28,30.72),'+BATT'),((99.3,105.65,24.28,30.72),'Net-(J203-Pin_2)'),((99.3,105.65,12.78,19.22),'Net-(J203-Pin_4)'),((82.95,89.3,12.78,19.22),'/LOAD_P')]   # brass fuse-clip bases: only mask under them
 SOFT=set()   # (x,y) of GND stitching vias that may be deleted
 m=pcbnew.ToMM;G=.25;X0,Y0=-106,-1;NX,NY=int(216/G),int(68/G)
 F,B=pcbnew.F_Cu,pcbnew.B_Cu
@@ -52,6 +53,10 @@ def obstacles(b,net,w,clr,skip=()):
                     o=z.Outline().Outline(0);pts=[(m(o.CPoint(i).x)-205,m(o.CPoint(i).y)-100) for i in range(o.PointCount())]
                     gx,gy=np.meshgrid(np.arange(NX)*G+X0,np.arange(NY)*G+Y0,indexing='ij');ins=Path(pts).contains_points(np.c_[gx.ravel(),gy.ravel()]).reshape(NX,NY);from scipy.ndimage import binary_dilation
                     occ[k]|=binary_dilation(ins,iterations=int((w/2+clr(z.GetNetname()))/G))
+    for (x0,x1,y0,y1),own in CLIPS:
+        if own==net: continue
+        xs=(np.arange(NX)*G+X0)[:,None];ys=(np.arange(NY)*G+Y0)[None,:]
+        d=np.hypot(np.maximum(np.maximum(x0-xs,xs-x1),0),np.maximum(np.maximum(y0-ys,ys-y1),0));occ[0]|=d<w/2+1.05;vocc|=d<VR+1.05
     e=np.zeros((NX,NY),bool);xs=(np.arange(NX)*G+X0)[:,None];ys=(np.arange(NY)*G+Y0)[None,:];e|=(xs<-104.6+w/2)|(xs>107.9-w/2)|(ys<.6+w/2)|(ys>64.4-w/2)
     occ[0]|=e;occ[1]|=e;return occ,vocc
 def route(b,net,w,S,T,clr,skip=(),viacost=8):

@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: layout A delta check (ae7d1106) before going live (PCB-15)
+Current task: last delta check of layout A (881f18ce) before going live (PCB-15)
 Blockers: Liam and Zep: replies
 Next step: go live with layout A, fab files, BMS renders, re-upload and re-quote (no order)
 
-Last result: main-battery full run clean with R911's final box; layout A copy ae7d1106, 17 planted faults caught
+Last result: main-battery full run clean with R911's final box; layout A copy 881f18ce, 21 planted faults caught
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

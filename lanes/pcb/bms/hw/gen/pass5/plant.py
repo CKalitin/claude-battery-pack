@@ -10,3 +10,7 @@ for k,(n,o,g) in enumerate(T):
         if q is None: print('no net',net);continue
         t.SetNet(q);b.Add(t)
 pcbnew.SaveBoard('bms.kicad_pcb',b)
+b=pcbnew.LoadBoard('bms.kicad_pcb')
+for n,x,y in(('/LOAD_P',86.1,27.5),('/LED_DATA_5V',102.5,27.5),('GND',102.5,16.0),('+BATT',86.1,16.0)):
+    t=pcbnew.PCB_TRACK(b);t.SetStart(V(x-1.5,y));t.SetEnd(V(x+1.5,y));t.SetWidth(pcbnew.FromMM(.25));t.SetLayer(0);t.SetNet(b.FindNet(n));b.Add(t)
+pcbnew.SaveBoard('bms.kicad_pcb',b)
