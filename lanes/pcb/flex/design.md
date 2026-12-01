@@ -38,11 +38,11 @@ Pitch 36.954 mm; taps (pack x, y): T1 (−110.9, −26.0), T2 (−73.9, +26.0), 
 ## 5. Locked with main-battery (2026-11-30)
 | Item | Value |
 |---|---|
-| **Spine** | y **+17 ± 4** (was −17), x −135...+120, ≤ 0.3 thick, 8 mm air to deck 1; stay at \|y\| ≥ 13 of the vents (outline not confirmed ⚠️) and inside the bars (\|y\| 21); taped with Kapton at 2-3 points |
+| **Spine** | y **+17 ± 4** (was −17), x −135...+120, ≤ 0.3 thick, 8 mm air to deck 1; stay at \|y\| ≥ 13 of the vents (outline not confirmed ⚠️) and inside the bars (\|y\| 21); **not taped, or one point at T3 only** (a held spine gives T2 2.14 mm = 2.7 % strain, main-battery calc)|
 | **Tail** | from (−135, 17): one jog, 19 mm over z 228...270 (24.3°), then the top jog 36 -> 24.5. Centreline **198.8 mm** to the tip (217.4 before). Straight after bend 1: 11.3 mm. The jog corner ends at z 272.2, 4.6 mm under the fan (276.8) |
 | **Taps** (M3, Ø2.5 tap, ring on top of the copper, z 208.59) | T1 CELL0 pack− (−110.86, −26); T2 CELL1 (−73.91, +26); T3 CELL2 (0, −26); T4 CELL3 (73.91, +26); T5 CELL4 pack+ (110.86, −26) ✓ matches J201 pins 5...1 |
 | Tabs | T1, T3, T5: 43 mm, crossing y 0 at cell boundaries, clear of the vents; T2, T4: 9 mm. Move ± 2 mm x, ± 1 y, ± 0.5 z: S-loop |
-| Ring | bore 3.4, OD ≤ 8, FR4 stiffener; M3 × 6, about 0.6 N·m ⚠️, threadlocker. **Screw carries the ≤ 0.1 A: serrated or plated M3** |
+| Ring | bore 3.4, OD ≤ 8, FR4 stiffener; **M3 × 5** (0.2 mm FR4 stiffener; pass 10), about 0.6 N·m ⚠️, **no threadlocker** (the thread is the only sense-current path): serrated or plated M3 or Nord-Lock, retorque at 24 h |
 | Current | 0.1 A per tap; GND return only AFE current (real ground on J203) |
 | NTC | 0603 10 k beside each ring, on the tab |
 | Piece | one piece (spine + tail, about 255 + 199 mm flat); split only if a fab limit forces it, and tell main-battery first |
@@ -123,3 +123,9 @@ Supersedes every neck statement above (R3 method, 4 neck row, 5 neck row, 5a tim
 - **Full-pack fault through one fuse (F1 and F5 are both fitted):** typical cold 0.55 ohm, no minimum on the sheet (values are "typical"): 14.6 V / 0.55 = 26.5 A at the fuse itself, less behind copper. 50 A would need under 0.29 ohm (47 % below typical). ⚠️ not a guaranteed minimum.
 - **J201 contacts under a slow short (≤ 1.0 A, cells below about 2.5 V): not tested,** rated 0.5 A. A lower-rated fuse does not exist in MFU (0.5 A is the smallest).
 
+## 8. Neck connected by default (Chris, 2026-12-01, PCB-9) : draft in draft-neck/, not yet in place of flex.kicad_pcb
+- Neck 0.10 mm wide, 3.2 mm between its 0.3 mm ends, F.Cu over the stiffener, net-tie footprint NK1-NK5, at the outer tab edge (1.6 mm off centre; 1.45 on T2/T4) with no B.Cu under it. Chip-fuse pads F1-F5 left empty as the fallback: cut the neck, check open, solder. Both fitted: the neck (about 15 mohm) carries about 97 %, then the chip.
+- Rule: no flex goes on the pack until necks of the same batch have been opened on the bench (4 spares x 5).
+- T2/T4 stiffener back to 9.2 mm: 0.93 %. DRC 0, open 0.
+- Pass 10 fatigue: the reviewer estimates about 1,200 cycles if the whole movement were reversible (x5 either way). Which share of the movement is reversible (cell breathing) against one-time (end-of-life swelling, assembly) is **not known to me and untested**; nothing here claims a cycle life.
+- Not done: CUT mark, cutting trial, stiffener cooling, 0.10 mm fab price.

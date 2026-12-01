@@ -121,13 +121,12 @@ for t, c, n, xt, yt in TAPS:
             for p_ in fu.Pads():
                 near_ring = abs(OY - p_.GetPosition().y / 1e6 - yt) < fc
                 p_.SetNet(N(net + "R" if near_ring else net))
-            sg = 1 if ex > xt else -1; nx = xt - sg * 1.1                  # neck side: other side of the tab from the fuse
-            trk(net + "R", .5, [(nx, yt + s * 2.9), (nx, yt + s * 3.9)], F)
-            trk(net + "R", .10, [(nx, yt + s * 3.9), (nx, yt + s * 7.25)], F)      # fusible neck 0.10 x 3.0, over the stiffener, F.Cu
-            jf = pcbnew.FOOTPRINT(b); jf.SetReference("JP" + t[1]); jf.SetValue("neck gap, open"); jf.SetPosition(P(nx, yt + s * 7.65)); jf.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); jf.Reference().SetLayer(pcbnew.F_Fab); jf.Value().SetLayer(pcbnew.F_Fab)
-            for num, yy, nn in (("1", 7.25, net + "R"), ("2", 8.05, net)):
-                pa = pcbnew.PAD(jf); pa.SetNumber(num); pa.SetAttribute(pcbnew.PAD_ATTRIB_SMD); pa.SetShape(pcbnew.PAD_SHAPE_RECT); pa.SetSize(pcbnew.VECTOR2I(MM(.8), MM(.5))); lsj = pcbnew.LSET(); lsj.AddLayer(pcbnew.F_Cu); lsj.AddLayer(pcbnew.F_Mask); pa.SetLayerSet(lsj); pa.SetPosition(P(nx, yt + s * yy)); pa.SetNet(N(nn)); jf.Add(pa)
-            b.Add(jf); trk(net, .5, [(nx, yt + s * 8.05), (ex, yt + s * 8.4)], F)
+            sg = 1 if ex > xt else -1; nx = xt + sg * (1.45 if t in TWT else 1.6)      # outer edge of the tab, beyond the fuse: no B.Cu under it
+            trk(net + "R", .3, [(nx, yt + s * 3.0), (nx, yt + s * 4.0)], F); trk(net, .3, [(nx, yt + s * 7.2), (nx, yt + s * 7.6), (ex, yt + s * 8.4)], F)
+            nk = pcbnew.FOOTPRINT(b); nk.SetReference("NK" + t[1]); nk.SetValue("fusible neck 0.10 x 3.0, net tie"); nk.SetPosition(P(nx, yt + s * 5.6)); nk.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); nk.Reference().SetLayer(pcbnew.F_Fab); nk.Value().SetLayer(pcbnew.F_Fab)
+            for num, yy, nn in (("1", 4.0, net + "R"), ("2", 7.2, net)):
+                pa = pcbnew.PAD(nk); pa.SetNumber(num); pa.SetAttribute(pcbnew.PAD_ATTRIB_SMD); pa.SetShape(pcbnew.PAD_SHAPE_RECT); pa.SetSize(pcbnew.VECTOR2I(MM(.3), MM(.2))); lsj = pcbnew.LSET(); lsj.AddLayer(pcbnew.F_Cu); pa.SetLayerSet(lsj); pa.SetPosition(P(nx, yt + s * yy)); pa.SetNet(N(nn)); nk.Add(pa)
+            ln = pcbnew.PCB_SHAPE(nk); ln.SetShape(pcbnew.SHAPE_T_SEGMENT); ln.SetLayer(pcbnew.F_Cu); ln.SetWidth(MM(.10)); ln.SetStart(P(nx, yt + s * 4.0)); ln.SetEnd(P(nx, yt + s * 7.2)); nk.Add(ln); nk.AddNetTiePadGroup("1,2"); b.Add(nk)
             fu.Reference().SetLayer(pcbnew.F_Fab); fu.Value().SetLayer(pcbnew.F_Fab)
     # lanes
     for net in (c, n): trk(net, W[net], [(-135.0, SP_V + off[net]), (drop[net], SP_V + off[net])], F)

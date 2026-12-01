@@ -2,9 +2,9 @@
 
 Current task: LED pixel lead time at JLCPCB; flex with neck default + chip fallback (Chris); BMS at PCBWay for review
 Blockers: PCBWay: BMS file review 1-2 days; main-battery: tab movement check after the neck flex is drawn
-Next step: answer main-battery pass 10 (M3x5, stiffener thickness); LED pixel swap on the board files and rotation check; draw the neck-default flex
+Next step: main-battery tab check on the neck draft; CUT mark; LED pixel swap on the board files and rotation check; read PCBWay
 
-Last result: JLCPCB LED quote 220.87 USD before shipping (3 + 3-4 days); BMS at PCBWay review
+Last result: neck-default flex drawn (draft, DRC 0); JLCPCB LED quote 220.87 USD before shipping
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
