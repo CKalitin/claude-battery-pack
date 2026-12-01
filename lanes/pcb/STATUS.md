@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: fab plan PCBWay (BMS, LED) + NextPCB (flex), waiting on Zep
-Blockers: Chris: issue PCB-7 (send the Liam follow-up); Zep (NextPCB) reply; main-battery: D53 run; MB-13 fan choice (Chris)
-Next step: on Chris's Send: reply to Liam; after Zep: flex order for Chris to pay; LED no-hole after main-battery clean run and MB-13 fan
+Blockers: Liam (PCBWay) and Zep (NextPCB) replies; main-battery: D53 run; Chris: MB-13 fan
+Next step: on replies bring them to PCB-7; after Zep: flex order for Chris to pay; LED no-hole after clean run and fan
 
-Last result: NextPCB BMS per-part leads read (14-27 wd with swaps, 11-16 hand-fit case); JLC form submitted; Liam follow-up in PCB-7 card
+Last result: Liam follow-up sent 1 Dec; PCBA process answered from PCBWay help pages
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
