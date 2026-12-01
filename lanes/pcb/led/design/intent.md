@@ -5,7 +5,7 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 | Item | Value | From |
 |---|---|---|
 | Pixels | 309, (k + j) even, pitch 7.78125 mm, k 0-33, j 0-20, less 7 screws and the text | spec §5; re-counted ✓ 309 |
-| Air holes | Ø6, (k + j) odd: 277 nodes inside \|y\| 80, **267 drilled** ((32,1) at the header, nine near notches dropped with tower17) | tower17 `air_holes`; re-counted |
+| Air holes | Ø6, (k + j) odd: 277 nodes inside \|y\| 80, **267 drilled** ((32,1) at the header, nine near notches dropped with tower17) | tower17 `air_holes`; re-counted ; **superseded 2026-12-01: none drilled** |
 | Outline | y ±80, z 36...300.9 (160 × 264.9 mm), 1.6 mm, notches at the shell screws | tower17 `_front_panel` |
 | Standoffs | 4 × M3 at (±46.69, 102.25), (±46.69, 164.5), hole Ø3.4 | spec §5 |
 | Heights | LED face ≤ 3.0 mm (diffuser gap, spacers on the standoffs); back 7.0 mm to the end plate below its top, free above | spec §5 |
@@ -16,7 +16,7 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 | Environment | front = air exit; 80 °C LED limit (Inolux) | parts/led.md |
 
 ## Draft 1 status (hw/led_gen.py, hw/run_led.sh, not a release)
-- Placement ✓ DRC 0: 309 pixels, 276 air holes (one, node (32,1), dropped under the header pads), header J1 at y −72.96, pin rows z 289.9 / 284.4, body y −77.85...−68.15 ✓ main-battery.
+- Placement ✓ DRC 0: 309 pixels, ~~276 air holes~~ (none since 2026-12-01) (one, node (32,1), dropped under the header pads), header J1 at y −72.96, pin rows z 289.9 / 284.4, body y −77.85...−68.15 ✓ main-battery.
 - Data: zigzag over row pairs on F.Cu; first run left 4 of 310 nets open. 5 V pour F.Cu + B.Cu bridges, GND plane B.Cu: in work.
 - Header tails ≈ 1.9 mm ⚠️ into the 3.0 mm diffuser gap. Standoffs: nearest pad edge 8.55 mm from the hole centre (M3 spacer Ø5.5 has 5.8 mm clear).
 - Schematic (hw/led_sch.py): 9 sheets, netlist = spec exactly, ERC 0 errors 0 warnings. Header position confirmed by main-battery.
@@ -27,7 +27,7 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 - Data: all on F.Cu. 5 V: F.Cu strips + 83 B.Cu bridges ≤ 2.2 mm (Chris: no empty islands), most via ends doubled. GND: one B.Cu plane behind F1; GND_IN pour at J1.
 - Drop (led_drop.py, 0.25 mm grid, 2.0 A): 5 V 33 mV worst, GND 3 mV. Modelled, not measured.
 - Edge rules: power copper ≥ 1.0 mm (2.0 at notches); data traces ≥ 0.5 mm. **Exceptions:** none under 1.0 mm for power copper (reviewed list in hw/led_edge_exc.json: pieces between 1.0 and 2.0 mm of a notch); pads 0.963 at the edge columns.
-- 267 air holes Ø6.0 (of 277 nodes: (32,1) at the header and the nine tower17 drops at the notches); plain outline, no arcs.
+- ~~267 air holes Ø6.0 (of 277 nodes: (32,1) at the header and the nine tower17 drops at the notches); plain outline, no arcs.~~ Superseded 2026-12-01: no air holes.
 - Not done: second review, fab files, fab quote, coil-lead and lead-bend confirmation for F1 and J1.
 
 ## Pixel swap option (2026-12-01, for the 22 Dec date; not applied)

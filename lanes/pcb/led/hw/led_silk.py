@@ -20,5 +20,5 @@ def text(s, y, z, h, search=0):
 for s, y, z in (("1", -68.7, 288.8), ("2", -78.4, 288.4), ("3", -68.6, 282.6), ("4", -76.9, 285.9)): text(s, y, z, 1.0, 3)
 text("F1 5A 0680H ON FRONT", -66, 270, .8, 14)
 text("J1 LED LINK 5V 2.8A MAX\n1 +5V    2 DATA\n3 GND    4 GND", -20, 211, 1.1, 60)
-text("CLAUDE BATTERY PACK\nFRONT LED BOARD  REV A\nC. KALITIN  2026-11", 0, 140, 1.4, 60)
+text("CLAUDE BATTERY PACK\nFRONT LED BOARD  REV B\nC. KALITIN  2026-12", 0, 140, 1.4, 60)
 pcbnew.SaveBoard(f, b)
