@@ -2,9 +2,9 @@
 
 Current task: night plan (ops): fab-ready sets, renders, firmware self-test; PCB-7 replies
 Blockers: Liam (PCBWay), Zep (NextPCB): replies to 1 Dec emails; PCBWay: BMS assembly audit; main-battery: cable lengths
-Next step: LED fuse planted-fault results, live write, fab files, NextPCB LED upload and special notes on the BMS and flex items; renders to main-battery; helpers two and cables idle
+Next step: helper pcb-PCB-7-two saving LED (5 assembled) to NextPCB cart with notes; renders to main-battery; independent review of the LED fuse change; firmware ADC and brown-out stubs
 
-Last result: BMS (066c80a9) and flex (bfb4f6e4) Gerbers re-exported from the boards and identical to the fab sets, 2026-12-01; sponsor emails sent
+Last result: LED front SMD fuse board live (md5 2772da75), gates and 5 planted faults pass; fab sets for BMS, LED, flex regenerated or verified 2026-12-01
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
