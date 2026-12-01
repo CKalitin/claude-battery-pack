@@ -778,7 +778,7 @@ def sense_flex():
         return extrude(Plane(origin=(0, y0, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0)) * make_face(Polyline(*pts, close=True)), -(y1 - y0))
     xc = FLEX_X + FLEX_R; zv0, zv1 = z + FLEX_T + FLEX_R, zt - FLEX_R
     short = (zv1 - zv0) - (b2a - b1b)                                # riser needed minus riser in pcb's flat outline: the model must not stretch the flex
-    print(f"flex tail: riser needs {zv1 - zv0:.1f} mm, outline has {b2a - b1b:.1f} mm, short by {short:.1f}" + (" FAIL" if abs(short) > 1.5 else " OK"))
+    print(f"flex tail: riser needs {zv1 - zv0:.1f} mm, outline has {b2a - b1b:.1f} mm, short by {short:.1f}" + (" FAIL" if not -3.5 <= short <= 0.2 else " OK (negative = slack)"))
     flat = [(-135.0 - u, v) for u, v in piece(-5.0, b1a).exterior.coords[:-1]]
     f += Pos(0, 0, z) * extrude(Polygon(*flat, align=None), FLEX_T, dir=(0, 0, 1))
     y0_, y1_ = piece(b1a, b1b).bounds[1::2]; f += arc_solid(xc, zv0, 270, 180, y0_, y1_)                           # bend 1: rearward -> up
