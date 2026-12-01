@@ -88,11 +88,13 @@ for i, n in enumerate(CHAIN):
         trk(V5, .3, [(y + .65, z - .6), (y + .65, z - 3.6), (y - .5, z - 4.275)]); continue
     if n == (18, 0):                                               # no room above (notch) or below (edge): cap on the board side of the pixel
         lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y + 2.25, z, 270, {"1": V5, "2": G})
-        trk(V5, .3, [(y - .65, z + .6), (y - .65, z + 1.4), (y + 2.25, z + 1.4), (y + 2.25, z + .775)]); trk(G, .3, [(y + 2.25, z - .775), (y + 2.25, z - 1.9)]); via(G, (y + 2.25, z - 1.9)); trk(G, .3, [(y + .65, z - .6), (y + .65, z - 1.6)]); via(G, (y + .65, z - 1.6)); trk(V5, .3, [(y + 2.25, z + .775), (y + 3.5, z + .775), (y + 4.1, z - .5)]); continue
+        trk(V5, .2, [(y - .65, z + .6), (y - .65, z + 1.25), (y + 2.25, z + 1.25), (y + 2.25, z + .775)]); trk(G, .3, [(y + 2.25, z - .775), (y + 2.25, z - 1.9)]); via(G, (y + 2.25, z - 1.9)); trk(G, .3, [(y + .65, z - .6), (y + .65, z - 1.6)]); via(G, (y + .65, z - 1.6)); trk(V5, .3, [(y + 2.25, z + .775), (y + 3.5, z + .775), (y + 4.1, z - .5)]); continue
     fl = n in CAPFLIP; cz = z + s * (2.3 if fl else -2.1)
     lib("Capacitor_SMD", "C_0603_1608Metric", "C%d" % (i + 1), "100n", y, cz, 180 if s > 0 else 0, {"1": V5, "2": G})
+    if n == (1, 9): trk(V5, .25, [(y + .65, z - .6), (y + 1.9, z - .6), (y + 2.8, z + .4)])
+    if n == (18, 20): trk(V5, .25, [(y - .65, z + .6), (y - 2.2, z + .6), (y - 2.9, z - .3)])
     if n == (19, 1): trk(V5, .25, [(y - .65, z + .6), (y - .65, z + 1.29), (y + 1.9, z + 1.29)])
-    if n == (20, 20): trk(G, .25, [(y + .65, z - .6), (y + .65, z - 1.38), (y - 1.6, z - 1.38)]); via(G, (y - 1.6, z - 1.1))
+    if n == (20, 20): trk(G, .2, [(y + .65, z - .6), (y + .65, z - 1.25), (y - 1.6, z - 1.25)]); via(G, (y - 1.6, z - .95))
     gx = y - s * .775; gv = cz + (s if fl else -s) * 1.2
     vs = VSHIFT.get(n, 0.0); via(G, (gx + vs, gv)); trk(G, .3, [(gx, cz), (gx + vs, gv)])
     if fl: trk(G, .3, [(y - s * .65, z + s * .6), (y - s * .65, cz)])
@@ -141,7 +143,7 @@ from shapely import prepared
 import shapely
 _y, _z = np.meshgrid(OY + np.arange(NX) * GR, OZ + np.arange(NZ) * GR, indexing="ij")
 occ[~shapely.contains_xy(Polygon(poly).buffer(-.58), _y, _z)] = -1          # data traces: 0.5 mm from the edge (power copper 1.0, 2.0 at notches)
-for _hy, _hz in STAND: occ[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.15 ** 2] = -1
+for _hy, _hz in STAND: occ[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.2 ** 2] = -1
 for f in b.GetFootprints():
     for p in f.Pads():
         q = p.GetPosition(); y, z = q.x / 1e6 - 130, 350.9 - q.y / 1e6; bb = p.GetBoundingBox(); hy, hz = bb.GetWidth() / 2e6, bb.GetHeight() / 2e6
@@ -197,7 +199,7 @@ for it in range(5):                                                 # nets that 
 res, fails, occ[:] = best_run
 for nn, keep in res.items(): trk(net(nn), W, keep)
 occB = np.zeros((NX, NZ), dtype=np.int32); occB[~shapely.contains_xy(Polygon(poly).buffer(-1.1), _y, _z)] = -1
-for _hy, _hz in STAND: occB[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.15 ** 2] = -1
+for _hy, _hz in STAND: occB[(_y - _hy) ** 2 + (_z - _hz) ** 2 < 5.2 ** 2] = -1
 occF, occ = occ, occB
 for f in b.GetFootprints():
     for p in f.Pads():
@@ -265,7 +267,7 @@ def zone(n, l, prio=0):
     b.Add(z); return z
 for _hy, _hz in STAND:
     k = pcbnew.ZONE(b); k.SetIsRuleArea(True); k.SetDoNotAllowZoneFills(True); k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(True); k.SetDoNotAllowPads(False); k.SetDoNotAllowFootprints(False); ls = pcbnew.LSET(); ls.AddLayer(F); ls.AddLayer(B); k.SetLayerSet(ls); o = k.Outline(); o.NewOutline()
-    for t in range(48): o.Append(P(_hy + 5 * math.cos(t * math.pi / 24), _hz + 5 * math.sin(t * math.pi / 24)))
+    for t in range(48): o.Append(P(_hy + 5.05 * math.cos(t * math.pi / 24), _hz + 5.05 * math.sin(t * math.pi / 24)))
     b.Add(k)
 zone(V5, F); zone(G, B)
 kz = pcbnew.ZONE(b); kz.SetLayer(B); kz.SetNet(GIN); kz.SetLocalClearance(MM(.3)); kz.SetMinThickness(MM(.25)); kz.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); kz.SetAssignedPriority(5); o = kz.Outline(); o.NewOutline()

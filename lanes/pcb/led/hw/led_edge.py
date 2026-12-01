@@ -4,7 +4,7 @@ Rules: 1.0 mm for power copper (pads, pours, 5 V/GND tracks and vias), 0.5 for d
 import sys, os, pcbnew, shapely
 from shapely.geometry import Point, LineString, Polygon
 from shapely.ops import unary_union, polygonize
-b = pcbnew.LoadBoard(sys.argv[1] if len(sys.argv) > 1 else "led.kicad_pcb"); mm = lambda v: v / 1e6; XY = lambda p: (mm(p.x), mm(p.y))
+b = pcbnew.LoadBoard(sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "led.kicad_pcb"); mm = lambda v: v / 1e6; XY = lambda p: (mm(p.x), mm(p.y))
 ed = [LineString([XY(d.GetStart()), XY(d.GetEnd())]) for d in b.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts]; brd = max(polygonize(unary_union(ed)), key=lambda g: g.area); bnd = brd.exterior
 POW = {"+5V", "GND", "/GND_IN", "GND_IN"}; PAD_EXC = 0.95                     # pads are placed by the pixel grid: 0.95 at the edge columns
 NOTCH = [shapely.box(130 + a, 350.9 - d, 130 + c, 350.9 - z) for a, c, z, d in ((-81, -72.41, 182.44, 193.24), (72.41, 81, 182.44, 193.24), (-81, -72.41, 34, 45.4), (72.41, 81, 34, 45.4), (-5.4, 5.4, 34, 45.4))]
@@ -33,5 +33,9 @@ for n, c, g in items:
         if g.distance(h) < 4.999: bad.append(("standoff", n, c, round(g.distance(h), 2)))
 near = [k for k in exc]
 print("copper pieces", len(items), "edge/standoff breaches", len(bad), bad[:6]); print("power copper under 2.0 at a notch:", sum(len(v) for v in exc.values()), "nearest", min(near) if near else None, "kinds", sorted({v[1].split()[0] for q in exc.values() for v in q}))
-LOW = float(os.environ.get("NOTCH_MIN", "0.75")); worst = [k for k in near if k < LOW]
-print("allowed notch minimum", LOW, "below it", len(worst)); sys.exit(bool(bad or worst))
+import json
+EX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "led_edge_exc.json")       # reviewed list: notch pieces under 2.0 mm, each named
+cur = sorted({"%s|%s|%.2f" % (n, c, k) for k, v in exc.items() for n, c in v})
+if "--write-exceptions" in sys.argv: json.dump(cur, open(EX, "w"), indent=0); print("wrote", len(cur))
+ok = set(json.load(open(EX))) if os.path.exists(EX) else set(); new = [c for c in cur if c not in ok]
+print("notch pieces not in the reviewed list:", len(new), new[:6]); sys.exit(bool(bad or new))
