@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: flex checked in CAD (clean) and by my gates; firmware self-test skeleton written with host tests
+Current task: self-test: shunt, readback and LED checks with tests, then the ESP-IDF HAL compiled with the real toolchain
 Blockers: none
-Next step: ESP-IDF HAL stub and LED/shunt checks in the self-test; vendor prices tomorrow. Fallback: LED third review
+Next step: ESP-IDF HAL stub and LED/shunt checks in the self-test; vendor prices tomorrow. Fallback: renders of the flex and the updated LED board for Chris
 Last result: self-test skeleton: host tests pass, found a hole in spec I1r (fixed); flex fits the CAD, 0 interferences (main-battery)
 
 ## Notes
