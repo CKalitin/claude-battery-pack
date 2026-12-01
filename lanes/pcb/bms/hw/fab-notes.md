@@ -1,6 +1,6 @@
 # BMS board rev B: fab and assembly notes (PCBWay / NextPCB turnkey PCBA)
 
-Board `bms.kicad_pcb` md5 7a54acfe62cb41c3bfd69da63af60370, fab files from it (2026-11-30, `gen/fab.py`, which works on a copy). **Quotes only: no order without Chris.** Reviews: docs/reviews/chris-review-pass3, 4 and 6. Copper is the board file's only: `floor.py` and `route.py` no longer reproduce it (gen/pass4/README.md).
+Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01: 52 ground vias added to fill empty pockets and double-tie small ground islands, `gen/islands.py`, Chris; nothing else changed from 7a54acfe62cb41c3bfd69da63af60370). **PCBWay (W703793AS1P5) and NextPCB hold the 7a54acfe files: re-upload before any order.** Fab files (2026-12-01, `gen/fab.py`, which works on a copy). **Quotes only: no order without Chris.** Reviews: docs/reviews/chris-review-pass3, 4 and 6. Copper is the board file's only: `floor.py` and `route.py` no longer reproduce it (gen/pass4/README.md).
 
 ## Board
 | Item | Value |

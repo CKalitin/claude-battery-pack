@@ -15,3 +15,4 @@
 | 11 | "are you 'Waiting on: PCBWay: BMS file review 1-2 days'?" | typed to pcb, 2026-11-30 | answered from the live page | pcb | answered |
 | 12 | "do we have a render of the led board yet?" | typed to pcb, 2026-11-30 | render sent | pcb | sent |
 | 13 | "Are the islands of interrupted copper that is missing a bad thing? fill with copper maybe a bad idea, but rerouting so we don't have empty islands might be a good one?" | typed to pcb, 2026-12-01 | strips kept as joined 5 V copper, no long bridges, gates pass | pcb | done on the board |
+| 14 | "Apply this logic to the BMS board as well where applicable, wrt islands" | typed to pcb, 2026-12-01 | empty pockets filled with grounded copper where a via fits, checks pass, fab files regenerated | pcb | done on the board; **PCBWay/NextPCB re-upload pending, before any order** |
