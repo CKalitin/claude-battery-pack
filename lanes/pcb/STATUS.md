@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: BMS connector move (PCB-15): plan in lanes/pcb/bms/design/connector-move.md, placement next
+Current task: BMS layout A (PCB-15, router queued), LED no-hole independent review running, renders (PCB-16)
 Blockers: main-battery: full check of layout A; Liam and Zep replies
 Next step: router result for layout A; then widths, gates, review, live
 
