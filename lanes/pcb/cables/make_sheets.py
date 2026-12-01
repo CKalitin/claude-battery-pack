@@ -25,12 +25,12 @@ P = "PROV"
 def C(id, name, status, a, b, wires, notes, label, sleeve): return dict(id=id, name=name, status=status, a=a, b=b, wires=wires, notes=notes, label=label, sleeve=sleeve)
 TIE = "no sleeve; bundle tied, first tie <= 25 mm from each connector, then every 50 mm (harnesses.md 3b)"
 CABLES = [
-C("C01", "Shunt, J2 (H1)", "PROVISIONAL", H(8, "J2"), "Stripped and tinned ends (strip 4 mm PROPOSED); owner solders to the shunt module",
+C("C01", "Shunt, J2 (H1)", "PROVISIONAL", H(8, "J2"), "Stripped and tinned ends (strip 4 mm PROPOSED); who solders to the shunt module is OPEN",
   [(str(i), n, n, S22, c, "170 " + P, T, "strip + tin") for i, n, c in [(1,"VDD (+5V)","red"),(2,"PIN8 (BMS open)","violet"),(3,"MISO","blue"),(4,"SCK","yellow"),(5,"VSS (GND)","black"),(6,"NSS","white"),(7,"MOSI","green"),(8,"OC / PIN7","grey")]],
-  ["Circuit numbers are those moulded on the Molex housing. Pin map: Chris 2026-11-30; BMS board pads checked 2026-12-01.", "Tag each free end with its net name. Module pad locations are not specified here: the owner solders this end."], "SHUNT J2", TIE),
+  ["Circuit numbers are those moulded on the Molex housing. Pin map: Chris 2026-11-30; BMS board pads checked 2026-12-01.", "Tag each free end with its net name. Module pad locations are not specified here; who solders this end is OPEN."], "SHUNT J2", TIE),
 C("C02", "Power taps, J3 (H2)", "PROVISIONAL", H(6, "J3"), "Three separate ring tails",
-  [("2","B+","strap-top nut",TW,"red","130 MAX incl. ring "+P,T,M8_18),("4","LOAD+","2151 inverter stud",TW,"red / white stripe","85 incl. ring "+P,T,M8_18),("6","GND (node A)","node-A nut",TW,"black","350 "+P,T,M8_18),("1, 3, 5","EMPTY","-","-","-","-","none","none")],
-  ["B+ and LOAD+ are UNFUSED pack taps up to the BMS board: 130 mm is a hard maximum. Length tolerance PROPOSED +0/-5 mm on both.", "No inline fuse or holder on any wire (Chris 2026-12-01); fuses F201/F202 are on the BMS board."], "POWER J3  -  red; each tail: B+ / LOAD+ / GND", TIE+"; heat shrink over each ring barrel"),
+  [("2","B+","strap-top nut",TW,"red","130 MAX incl. ring "+P,T,M8_18),("4","LOAD+","2151 inverter stud",TW,"red / white stripe","85 MAX incl. ring "+P,T,M8_18),("6","GND (node A)","node-A nut",TW,"black","350 "+P,T,M8_18),("1, 3, 5","EMPTY","-","-","-","-","none","none")],
+  ["B+ and LOAD+ are UNFUSED pack taps up to the BMS board: 130 and 85 mm are hard maxima (ordered length + board copper <= 178). Length tolerance PROPOSED +0/-5 mm on both.", "No inline fuse or holder on any wire (Chris 2026-12-01); fuses F201/F202 are on the BMS board."], "POWER J3  -  red; each tail: B+ / LOAD+ / GND", TIE+"; heat shrink over each ring barrel"),
 C("C03", "IMD chassis reference (H2b)", "PROVISIONAL", "M3 ring (to BMS plated hole H201)", "M4 ring (rear-plate -y top screw)",
   [("ring","CHASSIS","ring","22 AWG 105C","green/yellow","150 "+P,"M3 ring, 22 AWG, MPN OPEN","M4 ring, 22 AWG, MPN OPEN")],
   ["One end is at H201, NOT at any J3 pin. J3-4 is LOAD+: building it there would put LOAD+ on the shell."], "CHASSIS H201", "heat shrink over both barrels"),
@@ -38,7 +38,7 @@ C("C04", "GV14 coil, J4 (H3)", "BLOCKED", H(2, "J4"), "Consigned part: Sensata G
   [("1","X1 (+)","red lead of GV14","supplied by part, gauge unread","red","380 as supplied",T,"part"),("2","X2 (-)","black lead of GV14","supplied by part, gauge unread","black","380 as supplied",T,"part")],
   ["Vendor crimps 39-00-0038 on the part's own leads and fits the housing. Needs the part consigned, or its lead gauge and insulation OD to prove the crimp fits.", "No external diode: Sensata forbids one.", "About 225 mm of slack is not routed in CAD."], "GV14 COIL J4 (distinct colour)", "none on the part's leads"),
 C("C05", "Charger relay + AC sense, J6 (H3, H5)", "PROVISIONAL", H(6, "J6"), "TE V23134-B1052-C642 tabs, 6.3 x 0.8 mm (TE Rev 0217 p.3)",
-  [("1","COIL + (B+)","86",S20,"yellow","160 "+P,T,QC),("3","COIL - (drive)","85",S20,"yellow / black stripe","160 "+P,T,QC),("5","AC_SENSE","30 (piggyback)",TW,"yellow / red stripe","135 incl. terminal "+P,T,"6.3 x 0.8 mm PIGGYBACK receptacle, MPN OPEN"),("2, 4, 6","EMPTY","-","-","-","-","none","none")],
+  [("1","COIL + (B+)","86",S20,"yellow","160 "+P,T,QC),("3","COIL - (drive)","85",S20,"yellow / black stripe","160 "+P,T,QC),("5","AC_SENSE","30 (piggyback)",TW,"yellow / red stripe","135 MAX incl. terminal "+P,T,"6.3 x 0.8 mm PIGGYBACK receptacle, MPN OPEN"),("2, 4, 6","EMPTY","-","-","-","-","none","none")],
   ["Pin 30 also carries P1a's receptacle: the piggyback must leave its tab free for P1a. Fit beside 85/86 is NOT measured.", "AC_SENSE length tolerance PROPOSED +0/-5 mm. Mark each tail 86 / 85 / 30. No fuse on the wire; 100 k is on the board."], "RELAY J6 (yellow); tails 86 / 85 / 30", TIE+"; insulating boots on all receptacles"),
 C("C06", "Inverter remote, J7 (H3)", "PROVISIONAL", H(2, "J7"), "JST XHP-2 (to NTS-400P CN301)",
   [("1","INV_CN301_A","1",S22,"white","170 "+P,T,XH),("2","INV_CN301_B","2",S22,"brown","170 "+P,T,XH)],

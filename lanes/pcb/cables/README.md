@@ -4,13 +4,13 @@
 
 - `all_cables.pdf`: all 17 sheets. `sheets/Cxx.pdf`: one per cable. `bom.csv`: quantities for one pack.
 - `make_sheets.py` writes all of these. When main-battery sends final lengths, edit the table and re-run. Don't edit the PDFs.
-- Lengths: `docs/harnesses.md` 3b, plus main-battery's 2026-12-01 values (B+ ≤ 130, LOAD+ 85, AC sense 135). Colours not in harnesses.md, tolerances, label text, strip length and test class are proposals. "MPN OPEN" means harnesses.md gives a size but no part number.
+- Lengths: `docs/harnesses.md` 3b, plus main-battery's 2026-12-01 values (B+ ≤ 130, LOAD+ ≤ 85, AC sense ≤ 135, ordered, rings included). Colours not in harnesses.md, tolerances, label text, strip length and test class are proposals. "MPN OPEN" means harnesses.md gives a size but no part number.
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
 
 ## Decision per cable
 | ID | Cable | Decision | Status | What is missing |
 |---|---|---|---|---|
-| C01 | Shunt, J2 | Custom, free ends at the shunt | Provisional | Length. Chris's soldering at the module contradicts W1 (he builds none) |
+| C01 | Shunt, J2 | Custom, free ends at the shunt | Provisional | Length. Who solders the module end: Chris makes no harness himself (main-battery, 2026-12-01) |
 | C02 | Power taps, J3 | Custom | Provisional | Lengths; M8 ring MPN |
 | C03 | Chassis, H201 | Custom (one wire, two rings) | Provisional | Length; ring MPNs |
 | C04 | GV14 coil, J4 | Vendor terminates the part's own leads | Blocked | GV14 consigned, or its lead gauge and insulation OD; 225 mm slack |
@@ -60,5 +60,5 @@ main-battery:
 8. Charger screw-terminal wire range and V+/V− order.
 
 Chris:
-1. C01: does he still solder the shunt end himself? W1 says he builds no harness.
+1. C01: who solders the shunt end? He makes no harness himself (W1, repeated by main-battery 2026-12-01), but H1 says he solders it.
 2. Consign the GV14 and the fan to NextPCB, or leave those two out of the order.
