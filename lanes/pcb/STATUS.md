@@ -2,9 +2,10 @@
 
 Current task: night plan (ops): fab-ready sets, renders, firmware self-test; PCB-7 replies
 Blockers: Zep (NextPCB) reply; PCBWay: BMS assembly audit; main-battery: cable lengths, diffuser window cut held
-Next step: 08:00 local: PCB-7 options as a question card; firmware build check (ADC range fix); cable conflicts with main-battery (9 points)
+Next step: 08:00 local: PCB-7 options as a question card; check the firmware build when the heavy-run slot opens
 
 Last result: JLCPCB partial BMS 426.53-525.78 USD, 15-22 Dec, 15 hand-fit parts per board (PCB-7); LED fuse reviewed, no blocker
+Idle-ok: waiting on Zep and Chris until morning, firmware build queued behind other agents (2026-12-01)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
