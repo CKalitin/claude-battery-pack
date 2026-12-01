@@ -51,3 +51,10 @@ From the vector data of MEAN WELL's derating curve (NTS-400P-SPEC 2026-03-26, pa
 | Control board | 2.0 | estimate ⚠️ |
 | Shunt module, fan motor, power path at 40 A | 1.9 | estimates / Noctua 0.99 W ✓ |
 | **Total** | **77.1** | |
+
+## 80 mm fan (D54, 2026-12-01)
+- **Fan:** 80 × 80 × 15 mm, centre y 0, z 270, on the rear plate, blowing in. Candidate SameSky CFM-8015CF-130-301: 34.85 CFM, 0.1 inH2O, 30.1 dBA, 12 V 0.26 A (search summaries of the maker's and distributors' pages ⚠️; not opened). Two wires, no PWM, no tach.
+- **Model** (`cad/analysis/cooling_fan.py`, same bounding network as option D, 100 W, rear grid open, LED board and diffuser without holes): ≈ 18 CFM whole-fan, box rise ≈ 8 K mixed. It was 7.3 CFM and 16.5 K with the 40 mm Sunon, under MEAN WELL's 10 CFM.
+- **Perforation deleted** (Chris, MB-13): with holes the front path carried 8 % of the fan's air, without holes 1–2 %; mixed rise changes by < 0.1 K.
+- **What the model can't say:** how much of the 18 CFM reaches the inverter's DC end (it faces the charger and the inverter, and 61 of the inverter's 100 mm width); recirculation with no front exhaust. ⚠️ Bench test at 400 W.
+- **Losing options** (all in MB-13): 50 × 15 (10.8 CFM), 60 × 15 (14.7 CFM, moves the flex connector), 120 × 15 (28.7 CFM, case 14 mm longer), 80 × 25 (does not fit), 80 off-centre.
