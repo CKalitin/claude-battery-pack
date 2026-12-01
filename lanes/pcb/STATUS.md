@@ -1,11 +1,10 @@
 # pcb status
 
 Current task: firmware self-test (night plan, ops): host tests for the brown-out counter and ADC range, LED timing against SK6805
-Blockers: Zep (NextPCB) reply; PCBWay: BMS assembly audit; main-battery: cable lengths, diffuser window cut held
-Next step: 08:00 local (15:00 UTC): PCB-7 card from ~/pcb-work/q7morning.md
+Blockers: Chris: issue PCB-7 (BMS route: JLCPCB, wait for Zep, or January); Zep (NextPCB) reply; PCBWay: BMS assembly audit
+Next step: act on the PCB-7 answer: prepare the chosen cart (no order), draft replies for Chris
 
-Last result: firmware host tests 112 checks 0 failures, ESP32 build clean (not run on hardware); no Zep reply at 14:25 UTC
-Idle-ok: PCB-7 card drafted (~/pcb-work/q7morning.md), posted 15:00 UTC 2026-12-01 so it does not ping Chris at night; Zep reply, main-battery lengths and PCBWay audit pending
+Last result: BMS options carded in PCB-7 (14:55 UTC)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
