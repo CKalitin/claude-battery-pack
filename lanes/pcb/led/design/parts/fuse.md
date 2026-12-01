@@ -22,3 +22,5 @@ The candidate table above was wrong to dismiss chip types: it only looked at 50 
 Placement (2026-12-01): near a spacer fails (z 99.5/167.2 against J1 z 287: 120 mm of GND unprotected); at J1 the 3.0 mm gap leaves 0.46 mm (main-battery: not safe there). Asked main-battery about a clearance hole in the diffuser over the fuse at the J1 corner; else SMD on the back by J1 (second side) or the pigtail.
 
 Front position search (helper, 2026-12-01, paused for usage; not in the live files): no position within 22 mm of J1 meets the 8 mm-to-a-pixel condition (max 7.78 by the checkerboard). Best: centre pack y -77.45, z 279.70, vertical; nearest pixels LED42 6.27, LED41 7.6, LED1 9.3 mm. Window 7.6 (z) x 5.0 (y); plate hole (31,0) shows; a 9 x 5 window would cut (30,0). Asked main-battery. JLCPCB stock 0 for 0680H5000-05 and -01.
+
+**main-battery accepted (2026-12-01):** window y -79.95...-74.95, z 275.9...283.5, centre (-77.45, 279.70), 1.85 mm to the diffuser edge, 2.5 mm to the nearest air hole; the 8 mm condition is waived; front plate hole (31,0) shows the fuse. Cut only after the board file with the fuse is committed and (y, z) confirmed.
