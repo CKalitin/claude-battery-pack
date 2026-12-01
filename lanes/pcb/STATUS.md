@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: BMS rev C renders (PCB-16), then re-upload and re-quote LED, BMS, flex (no order)
+Current task: re-upload and re-quote LED, BMS, flex (no order)
 Blockers: Liam and Zep: replies
-Next step: post BMS renders, send main-battery the new GLB, re-upload the three boards
+Next step: PCBWay and NextPCB uploads; post prices in PCB-7
 
 Last result: BMS layout A live as rev C (71ce37f2), fab set regenerated; LED REV B and flex tail 2 live
 
