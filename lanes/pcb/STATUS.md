@@ -2,7 +2,7 @@
 
 Current task: fresh review of BMS layout A pass 2 running (PCB-15); LED REV B files done
 Blockers: main-battery: run with R911's final box, MB-16 strip; Liam and Zep: replies
-Next step: act on the review, then layout A live after main-battery's run, fab files and re-uploads; adopt flex tail 2 and plot its fab set (no order)
+Next step: act on the review, then layout A live after main-battery's run, fab files and re-uploads; flex render for PCB-16
 
 Last result: flex tail 2 live (08095e83), gates OK, fab set plotted, nothing ordered; layout A pass 2 copy cd7577a1
 
