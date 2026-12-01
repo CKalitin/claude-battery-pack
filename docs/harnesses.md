@@ -139,19 +139,19 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 262 | **320** |
 | P4 | inverter TB1 (PP45 black) -> shunt node B | 160 | **210** |
 | H1 | shunt module PCB (solder) -> J2 | 111 | **170** |
-| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 116 | **140 max, ring included (W3: 140 + 23 board = 163 ≤ 178)** |
-| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 67 | **85, ring included** |
+| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 116 | **150, ring included (150 + 23 board = 173 ≤ 178)** |
+| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 67 | **110, ring included (110 + 37 board = 147)** |
 | H2 | GND: node-A ring -> J3-6 | 294 | **350** |
 | H2b | BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw) | 93 | **150** |
 | H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 155 | **210** |
 | H3 | J6 -> relay pin 86 | 104 | **160** |
 | H3 | J6 -> relay pin 85 | 100 | **160** |
-| H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 119 | **135, ring included** |
+| H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 119 | **150, ring included (150 + ~6 board = 156)** |
 | H3 | J7 -> inverter CN301 | 111 | **170** |
 | H4 | lid button -> J8 | 103 + 150 | **310** |
-| H4 | J5 -> LED board header | 230 | **280** |
+| H4 | J5 -> LED board header | 230 | **240** (straight line to J6 ≈ 250) |
 | H6 | 40 mm fan -> inverter CN100 (fan's own leads (length unread ⚠️)) | 55 | **110** |
-| H7 | ESP32 U.FL -> flex antenna | 174 | **230** |
+| H7 | ESP32 U.FL -> flex antenna | 174 | **≥ 250 mm bought pigtail, rest stowed** |
 | A1 | charger C13 -> lid C14 inlet | 150 + 150 | **350** |
 | A2 | inverter CN500 -> lid NEMA 5-15R | 90 + 150 | **290** |
 | A3 | PE: inlet -> chassis lug | 85 + 150 | **290** |
@@ -192,5 +192,5 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/t
 
 ## LED / J6 / J3 mis-mate rule (pcb review 3, 2026-12-01)
 - The LED cable (2×2, J5) can reach J206 (2×3, ≈ 94 mm from J205) and J203. Whether a 2×2 housing can seat in a 2×3 is not decidable from the drawings; if it did, B+ would land on the LED 5 V pin (pixels destroyed) or put ≈ 11 mA into DATA. **Bring-up step 12 tests it unpowered before any power.**
-- Until tested: the LED cable gets **orange** wires/labels ("LED ONLY, 2 x 2, J5") and its length is kept to 230 mm so it reaches J5 and the LED board only; J6 (relay) is yellow, J3 power red. Silk on the BMS names every destination (pcb).
+- Until tested: the LED cable gets **orange** wires/labels ("LED ONLY, 2 x 2, J5") and its length is kept to 240 mm (was 230) so it reaches J5 and the LED board only; J6 (relay) is yellow, J3 power red. Silk on the BMS names every destination (pcb).
 
