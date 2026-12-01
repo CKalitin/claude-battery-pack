@@ -16,6 +16,7 @@ ALLOW = [
     ("bs2151_", "bs2151_", "purchased block: its own internal parts"),
     ("bs5191_", "bs5191_", "purchased block: its own internal parts"),
     ("w_h3_coil", "contactor", "flying leads leave the contactor's notch"),
+    ("tie_load", "contactor", "strand through the contactor ear hole; its outline grazes the ear"),
     ("w_h5_acsense", "w_p1a", "piggyback shares pin 30 with the charger + lead"),
 ]
 

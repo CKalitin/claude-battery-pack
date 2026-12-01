@@ -103,6 +103,11 @@ def place():
         hit, d = add("acsense", c, T, mem2, mem + ["w_h5_acsense_a", "w_h5_acsense_b"], skip=("fuseholder_acsense",))
         rep.append(f"AC-sense holder to the relay bundle {mem}: hit {hit}")
         if hit is None: out.append(d)
+    # LOAD+ ATM holder tied through the contactor's unused rear ear hole (101.15, -71.55), z 296..308.7
+    c = np.array([92.5, -71.5, 299.5]); T = np.array([0.0, 1.0, 0.0]); up, sd = frame(T)
+    mem2 = [((np.array([x, -71.5, z]) - c) @ sd, (np.array([x, -71.5, z]) - c) @ up, 0.01) for x, z in ((84.0, 291.0), (94.4, 291.0), (84.0, 306.0), (94.4, 306.0), (100.7, 291.0), (100.7, 309.0), (84.0, 309.0))]
+    hit, d = add("load", c, T, mem2, ["fuseholder_load"], skip=("fuseholder_load", "contactor"))
+    rep.append(f"LOAD+ holder to the contactor ear hole: hit {hit}"); out.append(d)
     for n in BUNDLES:
         p = PT[n]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; L = s[-1]; k = max(1, int((L - 40) // STEP) + 1); off = (L - STEP * (k - 1)) / 2
         for j in range(k):

@@ -820,6 +820,8 @@ def deck2():
     t = Pos(0, 0, Z_DECK2) * extrude(face, G125)
     for (x, y) in D2_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 2.2)
+    for (x, y) in ((118.0, 70.6), (118.0, 77.4)):
+        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.6)                      # tie point for the lid leads (A2, PE), front +y corner
     for (x, y) in tie_holes():
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.6)
     for (x, y) in INV_SCREW_XY + BRIDGE_POST_XY:
