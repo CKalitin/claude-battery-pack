@@ -24,6 +24,7 @@
 | 20 | "Bigger back button and have the header always open, so I can always click back" | typed to pcb, 2026-12-01 | read as the Issues page (ops owns it): passed to ops word for word; ops confirms done | ops | done by ops (live, 246d12c); reload the page |
 | 21 | "Is it that the parts need to be shipped to the fab? What's the long lead item? I want it in the main order." | typed by Chris on issue PCB-7, 2026-12-01 | line-by-line lead times posted (done); re-quote of LED board with J1/F1 out and a stocked pixel; LED board included in the main order list | pcb | answered, re-quote next |
 | 22 | "Holy shit the LEDs are expensive and long lead!!!! Is there a way around this??? Keyboards are addressable in a similar manner but are stupid cheap." | typed by Chris on issue PCB-7, 2026-12-01 | a cheaper stocked pixel with its differences read from the sheets, price and lead time, decision asked | pcb | SK6805-EC20 found, asked |
+| 23 | "Aren't we reconsidering the in flex PCB fuses right now?" | typed by Chris on issue PCB-8, 2026-12-01 | answered in thread (pcb had dropped them on its own reading of "Reevaluate"); fuse choice asked again in PCB-8 | pcb | asked |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
