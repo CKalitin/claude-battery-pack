@@ -47,6 +47,7 @@
 | 43 | "With addressable there's no controller on the LED board/" ; "do some sims to see if the dimmer LED will actually be visible well behind the diffusers. \"2-3 days of design\" lmao you can do this in 2 hours overnight while I sleep." | typed by Chris on issue PCB-7, 2026-12-01 | sim posted (led/sim); grid version drawn overnight on a copy by a helper | pcb | sim posted; grid helper started |
 | 44 | "So is the dimmer LE dsuitable?" | typed by Chris on issue PCB-7, 2026-12-01 | answered: yes indoors by the model, no in direct sun; what could make it wrong | pcb | answered |
 | 45 | "Decision: Yes" (PCB-7: dimmer SK6805-EC20 pixel) | typed by Chris on issue PCB-7, 2026-12-01 | pixel fixed as SK6805-EC20; 2-board price with parts fitted and rotations checked | pcb | pixel settled; price and rotation next |
+| 46 | "give me all quotes side by side, what is the pcbway cost?" | typed by Chris on issue PCB-9, 2026-12-01 | one table of every flex quote; PCBWay current price with thermistors | pcb | table posted; PCBWay price queued |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
