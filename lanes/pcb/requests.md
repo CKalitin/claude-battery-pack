@@ -53,6 +53,7 @@
 | 49 | "ok lets coordinate all PCB orders so that we know who we're going with. If NextPCB won't meet timeline or make all three, then we go with PCBWay, see if they'll do it. If not, then a combo or potentially order the flex myself (if cheap enough, whcih it doesn't appear to be)" | typed by Chris on issue PCB-7, 2026-12-01 | one plan for BMS, LED, flex in PCB-7; PCBWay asked with text Chris approves; combo priced | pcb | NextPCB fails date; email text for approval |
 | 50 | "give me a cost table for all boards from all suppliers" | typed by Chris to pcb, 2026-12-01 | one table, all three boards, three suppliers | pcb | done, in PCB-7; BMS at JLCPCB not quoted |
 | 51 | "do we need 5 assembled? I'll do with 2 of each, and 3 raw if that's their policy." | typed by Chris on issue PCB-7, 2026-12-01 | BMS and LED priced at 2 assembled + 3 bare at each supplier; email says 2 | pcb | helper pricing |
+| 52 | "We're doing 5 bare flex with these costs obv" | typed by Chris on issue PCB-7, 2026-12-01 | flex is 5 bare in the plan and the email | pcb | done |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
