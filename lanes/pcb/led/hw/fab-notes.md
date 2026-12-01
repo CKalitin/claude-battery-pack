@@ -4,9 +4,10 @@
 - 267 non-plated Ø6.0 air holes, plain outline, 4 × Ø3.4 and 1 × Ø3.0 (J1 peg) NPTH. 
 - PCBA: 309 pixels, 309 × 100 nF, R1, 2 × 22 µF, all on the front, two pixel rotations (0° and 180°): check the first article against the datasheet pin 1 (VDD).
 - **Reflow peak ≤ 240 °C**; pixels MSL-sensitive: use within 72 h of opening, bake 60 ± 5 °C 24 h if not (Inolux v1.3 p 10-11).
-- Hand-solder after reflow, back side: J1 (Mini-Fit 2×2) and F1 (Schurter 0001.2511.PT, leads bent to 31.1 mm pitch, clipped flush on the front, ≤ 2 mm proud). **Mask pixel 1 and pixel 41 (0.45 and 0.98 mm from J1 joints); iron limits (260 °C, 5 s, Inolux p 12) apply to the pixels only: shield them and solder J1 and F1 normally.**
+- **F1 is now an SMD fuse on the front** (Bel 0680H5000-05, 2410, 2026-12-01): reflowed with the rest, no substitutes. JLCPCB has 0 stock; NextPCB 7-18 days.
+- J1 (Mini-Fit 2x2) is on the back: through-hole after reflow, by the fab where offered. **Mask pixel 1 and pixel 41 (0.45 and 0.98 mm from J1 joints); iron limits (260 C, 5 s, Inolux p 12) apply to the pixels only.**
 - Panel: 5 mm rails on both 264.9 mm sides, mouse-bite tabs clear of the notches; 3 fiducials on the board (F.Cu 1 mm, mask 2 mm).
-- Not checked by any fab: mask webs at 0.5 mm pads, F1 lead bend, J1 tails into the 3.0 mm diffuser gap.
+- Not checked by any fab: mask webs at 0.5 mm pads, J1 tails into the 3.0 mm diffuser gap.
 
 ## NextPCB quote (2026-12-01, calculator plus files, no order)
 5 boards 160 × 264.9 mm, 2 layer, black, ENIG 1 µ", 8/8 mil (should have been 6/6; re-quote at 6/6), 0.3 drill, assembled, files led-gerbers.zip (their parser failed to read it; parameters set by hand ⚠️), led-bom-nextpcb.xlsx, led-cpl.xlsx:
@@ -58,3 +59,5 @@ Calculator, USD, parts NOT included ("final price subject to review", no duty or
 - Read back from the cart: 2 layers, 160 x 264.9, 5 pcs, single piece, TG150, 1.6, black, white, 1 oz, 6/6 mil, 0.3 mm, tented, ENIG 1 u", IPC 2, cross-outs accepted, no rails; turnkey, double-sided, board breakout yes. "Data conflicts: ask" set in the form, not listed in the detail page.
 - Special requests stored on both items and read back. Boards: 0.20 mm min, NPTH holes and 0.25 mm to copper to confirm, mask webs, rails if needed, 3 fiducials. Assembly: rotations, silk dot = VDD, reflow <= 240 C, 72 h / bake 60 C 24 h, F1 front SMD, J1 back after reflow with pixels 1 and 41 shielded, no substitutes. The form says their engineer reviews assembly requests and replies by email.
 - ⚠️ The reflow, bake and iron limits come from the Inolux sheet (old pixel), not read in the SK6805 sheet. The bullets at the top of this file still describe the old Schurter fuse on the back; they were not put on the item. Old order group GE8174263 not touched.
+
+**Checked 2026-12-01:** OPSCO SK6805-EC20 sheet: solder-heat test 260 C, 10 s, 3 times; storage/bake limits and MSL not stated, so the 240 C / 72 h / bake line above stays as the conservative choice (Inolux figures, not confirmed for OPSCO).
