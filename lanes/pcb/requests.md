@@ -32,6 +32,7 @@
 | 28 | "they still need to be addressed individually like a display, just only white. We need a solution that's on time and meeting req's" | typed by Chris on issue PCB-7, 2026-12-01 | a pixel individually addressed, shown white, with a lead time read that fits 22 Dec | pcb | JLCPCB: 220.87 USD before shipping, arrives 16-21 Dec if ordered 3 Dec; checks before an order remain |
 | 29 | "Why not have the copper neck always connect? it's the default and then we go to chip if required" | typed by Chris on issue PCB-9, 2026-12-01 | flex drawn with the neck connected, chip pads as fallback, back traces clear of the neck, DRC 0; same batch tested before it goes on the pack | pcb + main-battery | drawn as a draft (DRC 0), posted; main-battery tab check next |
 | 30 | "\"a day more layout\"? We'll do flex with both, chip fuses (manual isn't too bad if fab is expensive, but if fab is like $1 CAD per component go fab)" | typed by Chris on issue PCB-9, 2026-12-01 | flex with neck and chip pads on file; fab price per fitted part read against 1 CAD | pcb | JLC bare 75.53 USD; assembly price not obtained; NextPCB quote next |
+| 31 | "any other decosting methods? Can we try to sponsor this with Next or PCBWay?" | typed by Chris on issue PCB-7, 2026-12-01 | answered with sponsor history, cost table and a draft (not sent); send decision asked | pcb | asked |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
