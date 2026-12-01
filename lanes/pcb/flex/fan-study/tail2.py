@@ -17,7 +17,7 @@ U1 = -135 - XB; U2 = U1 + ARC; U3 = U2 + (ZT - ZB - 2 * RN) + SLACK; U4 = U3 + A
 ux = lambda x: U4 + (x - XB)                          # last horizontal run
 uz = lambda z: U2 + (z - ZB - RN)
 YV, XC, RC = 62.5, -138.0, 10.0                      # lane centre, top cross-run x, corner radius
-TH = math.radians(110)                                # each corner of the flat S turns 102 deg: the run leans back 12 deg, so it fits behind the fixed spine end
+TH = math.radians(106)                                # each corner of the flat S turns 102 deg: the run leans back 12 deg, so it fits behind the fixed spine end
 DY = abs(17.0 - YV); LS = (DY - 2*RC*(1-math.cos(TH)))/math.sin(TH); DXS = 2*RC*math.sin(TH) + LS*math.cos(TH); tt = RC*math.tan(TH/2)
 S0 = 0.8                                               # straight after the spine end, so the lanes leave it square
 DXS += S0

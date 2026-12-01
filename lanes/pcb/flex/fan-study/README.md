@@ -96,7 +96,7 @@ Lane, fan and shelf boxes: main-battery, 2026-12-01 (bounding-box scan, not a fu
 
 ## Update 2 (fan centred at y 0, box y -40...40; supersedes Update 1's lane and the numbers above)
 - Tail on **+y**: lane centre y 62.5, strip y 57.88...67.12, vertical x -159.0 (16.1 mm to the fan box, 2.85 mm to the relay body, relay bracket and deck 1 edge). The -y lane fails: so_deck1 (y -58.5...-51.5) sits in the strip.
-- S corner 110 deg so the flat S clears so_deck1 (y 44.5...51.5); straight before bend 1 4.05 mm. Cross-run on the shelf over P1a: 4 mm above its top (z 320). bus_A still 0.2 mm below the flex at (-135.8, 21).
-- Centreline 275.1 mm; neck times T1-T2 33, T2-T3 46, T3-T4 67, T4-T5 86 ms (scaled from the recorded times, adiabatic, not measured). DRC 0 / 0.
+- S corner **106 deg**: straight before bend 1 2.56 mm, so_deck1 2.8 mm away. (110 deg gave 14 copper-to-edge violations; I had written DRC 0 for it by mistake. 108 deg gave 2.) The shelf cross-run passes over P1a: 4 mm above its top (z 320). bus_A still 0.2 mm below the flex at (-135.8, 21).
+- DRC at 106 deg: 0 violations, 0 unconnected. Centreline 273.2 mm; neck times (scaled from the recorded times, adiabatic, not measured): see neck_time.py output, T4-T5 about 86 ms.
 - The whole flex is now 454 x 110 mm (y -43.5...67.1): bigger panel, price not read.
 

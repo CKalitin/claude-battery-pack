@@ -1,64 +1,8 @@
 ** Drc report for flex.kicad_pcb **
-** Created on 2026-12-01T18:41:45 **
+** Created on 2026-12-01T18:42:39 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 14 DRC violations **
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.9408 mm, 49.3758 mm): Track [CELL4] on F.Cu, length 0.7322 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.2208 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.3552 mm, 43.1028 mm): Track [CELL4] on F.Cu, length 0.5033 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0094 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.5666 mm, 43.8005 mm): Track [CELL4] on F.Cu, length 0.7291 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(206.0671 mm, 47.1894 mm): Track [CELL4] on F.Cu, length 0.5048 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.6687 mm, 50.8143 mm): Track [CELL4] on F.Cu, length 0.7323 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0371 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.3202 mm, 51.9960 mm): Track [CELL4] on F.Cu, length 0.7260 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.5389 mm, 51.3038 mm): Track [CELL4] on F.Cu, length 0.5064 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(206.0628 mm, 47.9169 mm): Track [CELL4] on F.Cu, length 0.7275 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.8813 mm, 45.2302 mm): Track [CELL4] on F.Cu, length 0.7322 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.7425 mm, 44.5113 mm): Track [CELL4] on F.Cu, length 0.7322 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.9827 mm, 45.9554 mm): Track [CELL4] on F.Cu, length 0.7322 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(206.0207 mm, 48.6479 mm): Track [CELL4] on F.Cu, length 0.7322 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(206.0464 mm, 46.6850 mm): Track [CELL4] on F.Cu, length 0.7323 mm
-[copper_edge_clearance]: Board edge clearance violation (board setup constraints edge clearance 0.2500 mm; actual 0.0000 mm)
-    Rule: board setup constraints edge; error
-    @(206.0000 mm, 42.8149 mm): Segment on Edge.Cuts
-    @(205.8234 mm, 50.0985 mm): Track [CELL4] on F.Cu, length 0.7322 mm
+** Found 0 DRC violations **
 
 ** Found 0 unconnected pads **
 
