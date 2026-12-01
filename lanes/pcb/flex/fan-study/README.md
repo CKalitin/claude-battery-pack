@@ -6,7 +6,7 @@ Independent review 2026-12-01 (flex2 md5 45721d37): no design blocker. Nets, tap
 - B1: no fab package for tail 2 exists; `fab/` is still the short live flex.
 - M1: the slack isn't modelled; it may bow onto the rear plate (estimate). With main-battery.
 - M2: neck times at 0.10 mm, 3.3 V: 32 / 45 / 65 / 84 ms, inside 100 ms. **At 0.12 mm (our own allowance) T4-T5 is 121 ms, and at 2.5 V two miss (114 / 146 ms at 0.10).** So the target holds at nominal 3.3 V with the neck ≤ 0.108 mm only. Onderdonk, adiabatic.
-- M3: chip-fuse fallback at 2.5 V on T4-T5: 1.062 A against a 1.0 A guaranteed opening, and 0.98 A at about 30 µm copper. Not guaranteed below about 2.7 V.
+- M3 (F1-F5 are not fitted today, so only if they are ever fitted): chip-fuse fallback at 2.5 V on T4-T5: 1.062 A against a 1.0 A guaranteed opening, and 0.98 A at about 30 µm copper. Not guaranteed below about 2.7 V.
 - m1 no stiffener thickness in fab/README (J201 needs 0.30 ± 0.05 total); m2 the 3.5 mm insertion depth is a placeholder; m4 ear and tab roots R 0.5, want R 1.
 - Not checked: real fan, physical fit or forming, FH12 insertion, 0.10 mm at any fab, strip width 9.25.
 
