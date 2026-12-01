@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: independent reviews running: BMS layout A (PCB-15), flex tail 2 (PCB-7); LED REV B files queued behind main-battery's run
-Blockers: main-battery: re-run with R911's box; Liam and Zep: replies
+Current task: independent review running: BMS layout A (PCB-15); LED REV B files queued behind main-battery's run
+Blockers: main-battery: re-run with R911's box, flex slack bow fix; Liam and Zep: replies
 Next step: fix review findings, take layout A live after main-battery's run, fab files, cable lengths
 
-Last result: LED no-hole board reviewed, 0 blocker, 0 major, DRC clean (PCB-7); layout A copy 0 errors
+Last result: flex tail 2 reviewed: no design blocker, 1 release blocker (no fab set), slack bow open
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
