@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: renders (7 of 14) and the pass 10 CAD run are queued on the heavy slot; torque table rows added.
+Current task: charger mount redone (D51): MEAN WELL has no base holes; CAD run (also flex, B+ tie, coax) queued behind renders (8 of 14).
 Blockers: vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay review of the BMS files, OptiFuse, Eaton
-Next step: post renders in MB-1; read the CAD run (flex bfb4f6e4, R 7, B+ tie, coax); bends A2, LOAD+, P1a, P1b; watch inverter replies.
+Next step: read the CAD run; post renders (they predate D51 and the flex edits) in MB-1; quote chg_bracket; bends A2, LOAD+, P1a, P1b; watch vendor replies.
 Last result: pass 10: 1 blocker (harness doc, fixed), 7 majors; doc fixes committed; CAD before it: 0 interferences.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)

@@ -80,3 +80,5 @@ Every number here comes from `cad/concepts/contactor/calcs_v16.py`; its output i
 - ✓ **Blue Sea 2151/5191 outline** now matches Eaton Bussmann's "CF" bar drawing (MRBF brochure, Cooper Bussmann catalog pp. 76–77): 88.5 long, body 56.5, 20.0 wide, 2.5 tab, 11.0 body height, stud height "A" 44.5, hole Ø10.3 (3/8″ version). The single block is **61.9** long there (model 60.9 ⚠️ +1 mm). MRBF 27.8 × 23.0 ✓; MRBF height and the insulating cap (cover 82.2 / 22.0 / 6.0 dims, unlabelled) still ⚠️.
 - **The power-bay figures in contactor-mounting.md §6 (sections, levels, profile) predate D3–D27.**
 - ✓ **Pack copper `bus_pack_pos/neg` are now bend-legal Zs** (D28). ⚠️ Re-quote both at SCS as bent COP-125 parts; ⚠️ the 14 mm band neck under the − riser (4.9 A/mm²).
+
+**D51 (2026-12-01):** charger held by two L brackets on its −y side holes + two bumpers; the base holes in the model did not exist (MEAN WELL p.6). Losing options and load check: docs/converters.md §12. ⚠️ unchecked until the run.
