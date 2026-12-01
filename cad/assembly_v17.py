@@ -71,9 +71,9 @@ def hits(moving, placed, d, H, allow=()):
 # parts that are not swept: threaded in after the part arrives, or flexible
 # connectors that mate sideways: name prefix -> (direction they pull out, mating travel mm). Swept out that far, then up.
 MATE = {"plug_c13": (Vector(1, 0, 0), 25.0), "plug_pp45": (Vector(-1, 0, 0), 15.0), "plug_cn100": (Vector(-1, 0, 0), 8.0),
-        "plug_cn301": (Vector(-1, 0, 0), 8.0), "plug_cn500": (Vector(1, 0, 0), 8.0), "plug_j2": (Vector(-1, 0, 0), 8.0),
-        "plug_j3": (Vector(0, -1, 0), 8.0), "plug_j4": (Vector(1, 0, 0), 8.0), "plug_j5": (Vector(1, 0, 0), 8.0),
-        "plug_j6": (Vector(0, 1, 0), 8.0), "plug_j7": (Vector(0, 1, 0), 8.0), "plug_j8": (Vector(0, 1, 0), 8.0), "plug_j9": (Vector(0, 1, 0), 8.0)}
+        "plug_cn301": (Vector(-1, 0, 0), 8.0), "plug_cn500": (Vector(1, 0, 0), 8.0), "plug_j2": (Vector(0, -1, 0), 8.0),
+        "plug_j3": (Vector(0, -1, 0), 8.0), "plug_j4": (Vector(0, -1, 0), 8.0), "plug_j5": (Vector(0, -1, 0), 8.0),
+        "plug_j6": (Vector(0, 1, 0), 8.0), "plug_j7": (Vector(0, 1, 0), 8.0), "plug_j8": (Vector(-1, 0, 0), 8.0), "plug_j9": (Vector(0, 1, 0), 8.0)}
 BENCH_MATED = ("plug_pp45", "plug_cn100", "plug_cn301", "plug_cn500")      # mated on the bench, ride in with their deck
 NOSWEEP = ("tie_", "screws_", "bolt_", "hw_ct_stud", "hw_sb_stud", "pem_", "w_", "nut", "flex_ccs", "pe_star", "pe_nut")
 
@@ -83,11 +83,11 @@ STEPS = [
     ("1 pack module (bench) lowered into the body", ("cell_", "g10_spacers", "module_endplates", "tnuts", "rods", "rodnuts", "cell_tray", "mylar_liner", "mylar_cap", "rail_neg", "rail_pos",
         "so_deck1", "so_rail_studs", "screws_hold", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap", "flex_ccs",
         "bus_pack_pos", "bus_pack_neg", "bolt_nodeA", "bolt_5191", "panel_standoffs"), UP, 360.0,
-        "serrated-flange bolts (DIN 6921, M8 node A, M10 5191) up through the two strap flanges before the straps go on; Kapton tape over the heads keeps them up until the nuts are on"),
+        "serrated-flange bolts (DIN 6921, M8 node A, M10 5191) up through the two strap flanges before the straps go on; epoxy bead in the hex pockets on the bench; the two flange bolts: Kapton until the nuts are on"),
     ("2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) "
         "lowered; 7 screws into the module standoffs",
         ("deck1", "charger_npb360", "term_chg", "screws_chg", "relay_", "screws_relay", "bay_standoffs", "screws_bay_bot", "posts_d2", "screws_d2_bot",
-         "screws_deck1", "plug_relay_30", "w_p1a"), UP, 360.0, "flex tail standing outside the rear edge (taped to the rear end plate): nothing to thread; loose lead ends parked to the sides"),
+         "screws_deck1", "plug_relay_30", "w_p1a"), UP, 360.0, "flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides"),
     ("2b C13 into the charger (slides in along -x after the deck-1 screws)", ("plug_c13",), UP, 360.0, ""),
     ("3 LED board, 4 x 3 mm spacers + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "antenna", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
@@ -103,8 +103,8 @@ STEPS = [
     ("8 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board",
         ("deck2", "inverter_nts400p", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
          "plug_cn301", "plug_cn500", "bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "screws_bms", "ring_chassis_bms", "w_ring_chassis_bms",
-         "plug_j7", "w_h3_cn301", "tie_w_h3_cn301"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
-    ("9 40 mm fan pushed against the rear wall; 4 M3 from inside into the tapped rear plate", ("fan_4020", "screws_fan"), UP, 120.0, ""),
+         "plug_j7", "w_h3_cn301", "tie_w_h3_cn301", "fan_4020"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
+    ("9 40 mm fan pushed against the rear wall; 4 M3 from inside into the tapped rear plate", ("screws_fan",), UP, 120.0, ""),
     ("11 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
     ("12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",

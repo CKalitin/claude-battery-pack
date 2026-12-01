@@ -6,7 +6,7 @@ import numpy as np, pyvista as pv, vtk
 HERE = os.path.dirname(os.path.abspath(__file__)); STL = os.path.join(HERE, "out_tower17", "stl")
 SOFT = ("w_", "tie_", "lid", "screws_lid", "pem_lid", "panel_")
 PULL = {"j2": (0, -1, 0), "jg": (0, -1, 0), "j3": (0, -1, 0), "j4": (0, -1, 0), "j5": (0, -1, 0), "j6": (0, 1, 0), "j7": (0, 1, 0), "j8": (-1, 0, 0), "j9": (0, 1, 0),
-        "led": (0, 0, 1), "relay": (0, 0, 1), "cn100": (-1, 0, 0), "cn301": (-1, 0, 0), "cn500": (1, 0, 0), "pp45": (-1, 0, 0), "c13": (-1, 0, 0), "shunt": (0, 0, 1)}
+        "led": (0, 0, 1), "relay": (0, 0, 1), "cn100": (-1, 0, 0), "cn301": (-1, 0, 0), "cn500": (1, 0, 0), "pp45": (-1, 0, 0), "c13": (1, 0, 0), "shunt": (0, 0, 1)}
 def load():
     M = {}
     for f in sorted(glob.glob(os.path.join(STL, "*.stl"))):

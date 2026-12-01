@@ -96,7 +96,8 @@ def bay_plate():
     pl -= box(t.D2_POST_XY[2][0] - 5.3, t.D2_POST_XY[2][0] + 5.3, t.D2_POST_XY[2][1], -19.0, Z_PL - 1, Z_P0 + 1)
     pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.3)                               # passage for the deck-2 post
     holes = [(T1, 4.3), (T2, 4.3)]
-    pl -= dhole(*SBN, Z_PL - 1, Z_P0 + 1) + dhole(*SBP, Z_PL - 1, Z_P0 + 1)
+    for (x, y) in (SBN, SBP):
+        pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, 5.25)                 # plain Ø10.5: the G10 only has to clear the knurl (waterjet ±0.23); the D is in the copper
     for (x, y), sz in ((NODE_B, "M8"), ((X2151, Y2151), "M10"), (FOOT, "M6")):
         pl -= hexr(x, y, Z_PL - 1, Z_P0 + 1, HEX[sz][1] + 0.5, POCKET_ROT[sz])
     for (x, y), r in holes:

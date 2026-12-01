@@ -123,9 +123,9 @@ W_IN = W - 2 * T
 # on the footprint (v17 finding): rear inner face = -156 - 7.95 (rod ends + nuts), front = LED zone. The fan screws flat onto it (D41a).
 FAN_SP = 9.75                                                    # rear plate inner face behind the footprint: stack 155.9 + all-metal lock nut 6.0 + 1.0 thread + 2.85 float
 XR = -(FX + FAN_SP)                                              # rear plate inner face -163.95
-LED_SO = 7.0                                                     # LED board standoffs on the front end plate
+LED_SO = 10.0                                                    # catalog M3 x 10 F-F; was 7: the rod front ends (7.0 past the plate) sat on the LED board (review pass 7)
 XL0 = STACK_L / 2 + LED_SO                                       # LED board back face 162.9
-PANEL_GAP = 2.5
+PANEL_GAP = 0.8                                                  # diffuser to front plate (was 2.5; the LED board moved 3 mm forward) ⚠️ plate flatness
 LED_GAP = 3.0                                                    # LED board front -> diffuser (spec/interface.md §5, tentative)
 XD0 = XL0 + 1.6 + LED_GAP
 XD1 = XD0 + ACR_DIFF
@@ -452,22 +452,16 @@ def imd_stack():
     nut = cyl_x(xi + 1.8, xi + 5.0, y, z, 4.0) - cyl_x(xi, xi + 6, y, z, 1.65)
     return screw, star, nut
 
-FOOT_H = 12.0                                                    # edge trim reaches this far up each leg
+FOOT_YC, FOOT_LEN = 61.6, 12.0                                   # on the leg's flat sole (|y| 55..68.3); the corner beyond is rounded (review passes 5-7: no fangs)
 def feet():
-    """4 x push-on rubber edge trim (catalog U profile for 3.2 mm): one bent length per leg that follows the outer corner, the sole and the arch."""
-    zc = (PZ0 + PZ1) / 2
-    with BuildSketch(Plane.YZ) as sk:
-        with Locations((0, zc)):
-            RectangleRounded(PW, PZ1 - PZ0, PR)
-        with Locations((0, PZ0)):
-            RectangleRounded(PW - 2 * LEG, 2 * ARCH_H, ARCH_R, mode=Mode.SUBTRACT)
-    face = sk.sketch
-    band = (extrude(offset(face, 2.0, kind=Kind.INTERSECTION), PT + 4.0) - Pos(-1, 0, 0) * extrude(offset(face, -4.0, kind=Kind.INTERSECTION), PT + 6.0)) & box(-1, PT + 5, -PW, PW, PZ0 - 3, PZ0 + FOOT_H)
-    groove = Pos(2.0, 0, 0) * extrude(face, PT)
-    foot = band - groove
+    """4 x push-on rubber edge trim (catalog U profile for 3.2 mm): a straight 12 mm length on each leg's flat sole, rounded ends, 2 mm under the plate."""
     out = []
     for x in (XF + PT / 2, XR - PT / 2):
-        out += list((Pos(x - PT / 2 - 2.0, 0, 0) * foot).solids())
+        for s in (-1, 1):
+            y0, y1 = s * FOOT_YC - FOOT_LEN / 2, s * FOOT_YC + FOOT_LEN / 2
+            b_ = box(x - PT / 2 - 2.0, x + PT / 2 + 2.0, y0, y1, PZ0 - 2.0, PZ0 + 6.0)
+            b_ = fillet(b_.edges().filter_by(Axis.X), 1.5) - box(x - PT / 2, x + PT / 2, y0 - 3, y1 + 3, PZ0, PZ0 + 9.0)
+            out += list(b_.solids())
     return Compound(out)
 
 # ======================= front zone: LED board only =======================
