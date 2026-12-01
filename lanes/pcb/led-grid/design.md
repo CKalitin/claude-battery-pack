@@ -1,5 +1,7 @@
 # White LED grid alternative (PCB-7): study, stopped before layout
 
+**UNFINISHED.**
+
 **Status, 2026-12-01: stopped.** Chris answered "Decision: Yes" to SK6805-EC20 on PCB-7 and the pcb session posted that it was stopping the grid drawing. **No schematic, placement, routing, DRC or render exists.** This file keeps what was checked, for a later version. No decision is implied here.
 
 ## Result
