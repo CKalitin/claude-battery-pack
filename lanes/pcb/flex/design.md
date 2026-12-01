@@ -108,3 +108,12 @@ Common spec asked: 446.5 × 87 mm bounding rectangle, 5 pieces, 2 layers, 25 µm
 
 ## 6. Open
 Spine and tab outline, trace layout and NTC pads; crossing via sites (spine, stiffened); fab shop-around (Chris: several fabs, cheapest that meets the spec) and its limits (length, 35 µm RA, 0.10 mm neck); coupon; FH12 insertion depth, front face, lever clearance. **Parts order for one real fit check:** 2 × FH12-12S-0.5SH(55), one 0.5 mm 12-way FFC or flex sample, 10 × M3 × 6 (stainless and plated, serrated).
+
+## 7. Derisked: chip fuses instead of necks (Chris, 2026-12-01: "I'm fine with flex, just so long as it's not high risk")
+Supersedes every neck statement above (R3 method, 4 neck row, 5 neck row, 5a times). Record of the rejected rigid board, wires and BMS-fuse options: `../taps/design.md`.
+- **Fuse:** FT1-FT5 Vishay MFU0603FF00500P500 (doc 28747 ✓): 0.5 A, 32 V DC, 50 A breaking at 32 V, > 1 h at 1.25×, < 5 s at 2× (1.0 A), < 1 ms at 10×. 361 mV at 0.5 A. On F.Cu beside each ring, over the FR4 stiffener, which now runs to 9.2 mm from the screw; ring-to-fuse copper about 2 mm, 0.8 mm wide. Outline and J1 unchanged; DRC 0, open 0, gate OK.
+- **One-cell short at J201** (copper read from the board, hot fuses): 3.2 V: 1.28-1.50 A (2.6-3.0×), inside the < 5 s guarantee. 2.5 V: 1.00-1.17 A (2.0-2.3×); T4-T5 is at the edge. Below about 2.5 V the fuse may not open; the current is then ≤ 1.0 A. 0.50 mm × 35 µm: 0.72 A at 10 K (IPC-2221 internal formula), about 20 K at 1 A ⚠️ estimate. J201 contacts are 0.5 A rated ⚠️ not covered.
+- Narrowest copper is now 0.20 mm: no 0.10 mm neck, no ± 20 % question, so any fab.
+- Bends: main-battery says up to R 7 fits against R 4 (est.); estimated copper strain 0.27 % against 0.46 %. Its tail outline change, asked.
+- ⚠️ Added PCBA on the flex (5 fuses beside 5 NTCs); U-loop of T2/T4 loses 3-4 mm of free leg to the longer stiffener: main-battery to re-check compliance (2.49 mm at T1 is the largest movement). fab/ not regenerated until that closes. Coupon: neck steps obsolete, bend steps still apply.
+- **Bend rule, published (JLCPCB pages, search summaries only, pages not opened ⚠️):** single-sided static 6-10× thickness, double-sided 6-12×, multilayer up to 24×. Tail 0.16 mm, single copper: R 4 = 25×, R 7 = 44×; the 10× single-sided figure is 1.6 mm. Other fabs' rules not found; IPC-2223 not read.

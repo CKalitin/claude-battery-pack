@@ -2,7 +2,9 @@
 
 "If fuse necks and the bending aren't established, I want to derisk instead of ordering a flex PCB. Integrate fuses onto BMS board or another solution."
 
-**Proposed, not locked: rigid FR4 tap board on the cells with a rated chip fuse beside each M3 screw, plus a catalog gold FFC to the unchanged J201.** ✓ = read by me on the maker's sheet, ⚠️ = open.
+**Superseded the same day.** Chris: "No, I'm fine with flex, just so long as it's not high risk." main-battery: taps move 2.13 mm end to end after clamping, and the fan blocks a straight FFC unless J201 moves. Outcome: option C, flex with chip fuses, see ../flex/design.md §7.
+
+*Original proposal:* **rigid FR4 tap board on the cells with a rated chip fuse beside each M3 screw, plus a catalog gold FFC to the unchanged J201.** ✓ = read by me on the maker's sheet, ⚠️ = open.
 
 ## Requirements
 | # | Requirement | From |

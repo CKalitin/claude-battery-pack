@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: request 17 (Chris: no flex PCB, derisk): fused rigid tap board + catalog FFC vs fuses on the BMS; BMS 9894ab56 also in interlock review
-Blockers: main-battery: tap movement and FFC envelope; main-battery: interlock verdict on 9894ab56
-Next step: lay out the tap board once geometry arrives; read the 15020 tip drawing
+Current task: request 17: flex kept, necks replaced by rated 0603 chip fuses (laid out, gates pass); BMS 9894ab56 in interlock review
+Blockers: main-battery: interlock verdict on 9894ab56; bend radius (R 7) and tab compliance with the longer stiffener
+Next step: apply the bend and compliance answers, regenerate flex fab files, re-price flex with 5 fuses
 
-Last result: lanes/pcb/taps/design.md: rigid tap board + Vishay 0.5 A chip fuses + Molex gold FFC proposed, both sheets read
+Last result: flex.kicad_pcb with FT1-FT5 chip fuses, DRC 0, flex/design.md §7
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

@@ -50,10 +50,10 @@ outline = unary_union([outline, tip.intersection(tail_out)]).buffer(0)
 assert outline.geom_type == "Polygon" and not outline.interiors, (outline.geom_type, len(getattr(outline, "interiors", [])))
 # ---- board
 b = pcbnew.NewBoard(OUT); b.SetCopperLayerCount(2); ds = b.GetDesignSettings(); ds.SetBoardThickness(MM(.2))
-ds.m_TrackMinWidth = MM(.1); ds.m_MinClearance = MM(.15); ds.m_CopperEdgeClearance = MM(.25); ds.m_HoleClearance = MM(.2); ds.m_ViasMinSize = MM(.45); ds.m_ViasMinAnnularWidth = MM(.1); ds.m_MinThroughDrill = MM(.2); ds.m_HoleToHoleMin = MM(.25); ds.m_SolderMaskMinWidth = 0
+ds.m_TrackMinWidth = MM(.15); ds.m_MinClearance = MM(.15); ds.m_CopperEdgeClearance = MM(.25); ds.m_HoleClearance = MM(.2); ds.m_ViasMinSize = MM(.45); ds.m_ViasMinAnnularWidth = MM(.1); ds.m_MinThroughDrill = MM(.2); ds.m_HoleToHoleMin = MM(.25); ds.m_SolderMaskMinWidth = 0
 nc = ds.m_NetSettings.GetDefaultNetclass(); nc.SetClearance(MM(.15)); nc.SetTrackWidth(MM(.2)); nc.SetViaDiameter(MM(.45)); nc.SetViaDrill(MM(.2))
 nets = {}
-for n in ["CELL%d" % k for k in range(5)] + ["NTC%d" % k for k in range(1, 6)] + ["GND"]:
+for n in ["CELL%d" % k for k in range(5)] + ["CELL%dR" % k for k in range(5)] + ["NTC%d" % k for k in range(1, 6)] + ["GND"]:
     ni = pcbnew.NETINFO_ITEM(b, n); b.Add(ni); nets[n] = ni
 N = lambda n: nets["GND" if n == "GND6" else n]
 def poly_edge(g):
@@ -109,9 +109,14 @@ for t, c, n, xt, yt in TAPS:
         drop[net + "e"] = pts[-1]
         if net == c:
             ex = pts[-1][0]
-            trk(net, .5, [pts[-2], (ex, yt + s * 8.2)], B)
-            trk(net, .10, [(ex, yt + s * 8.2), (ex, yt + s * 5.2)], B)          # fusible neck 0.10 x 3.0 mm, 1.3 mm clear of the stiffener edge
-            trk(net, .5, [(ex, yt + s * 5.2), (ex, yt + s * 3.2)], B)
+            trk(net, .5, [pts[-2], (ex, yt + s * 8.4)], B)
+            via(net, ex, yt + s * 8.4)                                           # B.Cu -> F.Cu over the stiffener, then the rated chip fuse (no fusible neck; Chris 2026-12-01)
+            trk(net, .5, [(ex, yt + s * 8.4), (ex, yt + s * 7.03)], F); trk(net + "R", .8, [(ex, yt + s * 5.38), (ex, yt + s * 3.0)], F)
+            fu = pcbnew.FootprintLoad("/usr/share/kicad/footprints/Fuse.pretty", "Fuse_0603_1608Metric"); fu.SetReference("F" + t[1]); fu.SetValue("MFU0603FF00500P500"); fu.SetPosition(P(ex, yt + s * 6.2)); fu.SetOrientationDegrees(90); b.Add(fu)
+            for p_ in fu.Pads():
+                near_ring = abs(OY - p_.GetPosition().y / 1e6 - yt) < 6.2
+                p_.SetNet(N(net + "R" if near_ring else net))
+            fu.Reference().SetLayer(pcbnew.F_Fab); fu.Value().SetLayer(pcbnew.F_Fab)
     # lanes
     for net in (c, n): trk(net, W[net], [(-135.0, SP_V + off[net]), (drop[net], SP_V + off[net])], F)
     # NTC 0603 at (xt - 6.4, yt)
@@ -130,7 +135,7 @@ for t, c, n, xt, yt in TAPS:
     # ring: PTH 3.4, pad 7 on both layers
     r = pcbnew.FOOTPRINT(b); r.SetReference(t); r.SetValue("M3 ring"); r.SetPosition(P(xt, yt)); r.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
     pd = pcbnew.PAD(r); pd.SetNumber("1"); pd.SetAttribute(pcbnew.PAD_ATTRIB_PTH); pd.SetShape(pcbnew.PAD_SHAPE_CIRCLE); pd.SetSize(pcbnew.VECTOR2I(MM(7), MM(7))); pd.SetDrillSize(pcbnew.VECTOR2I(MM(3.4), MM(3.4)))
-    ls = pcbnew.LSET(); [ls.AddLayer(l) for l in (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.F_Mask)]; pd.SetLayerSet(ls); pd.SetPosition(P(xt, yt)); pd.SetNet(N(c)); r.Add(pd); r.Reference().SetLayer(pcbnew.F_Fab); r.Value().SetLayer(pcbnew.F_Fab); b.Add(r)
+    ls = pcbnew.LSET(); [ls.AddLayer(l) for l in (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.F_Mask)]; pd.SetLayerSet(ls); pd.SetPosition(P(xt, yt)); pd.SetNet(N(c + "R")); r.Add(pd); r.Reference().SetLayer(pcbnew.F_Fab); r.Value().SetLayer(pcbnew.F_Fab); b.Add(r)
 # GND lanes the whole spine; G6 tied to GND at the start of the spine on B.Cu
 xe = paths["T5"].coords[0][0] + .9
 trk("GND", W["GND"], [(-135.0, SP_V + off["GND"]), (max(p_.coords[0][0] for p_ in paths.values()) + .9, SP_V + off["GND"])], F)
@@ -138,7 +143,7 @@ trk("GND6", W["GND6"], [(-135.0, SP_V + off["GND6"]), (-128.0, SP_V + off["GND6"
 via("GND", -128.0, SP_V + off["GND6"]); via("GND", -128.0, SP_V + off["GND"]); trk("GND", .3, [(-128.0, SP_V + off["GND6"]), (-128.0, SP_V + off["GND"])], B)
 # ---- stiffeners (User.1 = FR4 rings, User.2 = PI patches)
 for t, c, n, xt, yt in TAPS:
-    gpoly(unary_union([Point(xt, yt).buffer(3.9), box(xt - 8.8, yt - 2.8, xt, yt + 2.8)]), pcbnew.User_1)
+    gpoly(unary_union([Point(xt, yt).buffer(3.9), box(xt - 8.8, yt - 2.8, xt, yt + 2.8), box(xt - 2, min(yt, yt + (9.2 if yt > 0 else -9.2)), xt + 2, max(yt, yt + (9.2 if yt > 0 else -9.2)))]), pcbnew.User_1)
     gpoly(box(xt + DX - 2.5, 13.2, xt + DX + 2.5, 20.8), pcbnew.User_2)
 gpoly(stiff_tail, pcbnew.User_2); gpoly(box(-130, 13.2, -126, 20.8), pcbnew.User_2)
 for u in (ns["U1"], ns["U2"], ns["U3"], ns["U4"]):
