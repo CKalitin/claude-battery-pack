@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: flex prices at three fabs compared (quotes only)
+Current task: none in hand; coupon bend test and coupon fab files ready
 Blockers: none (vendors: PCBWay assembly review, NextPCB manual prices)
-Next step: all waiting: PCBWay assembly and parts price, NextPCB J1 and F1 prices, parts for coupon and FH12 fit, a board for the self-test
-Idle-ok: PCBWay and NextPCB prices due 2026-12-01 to -02 (checked 03:25 UTC, no change); everything else needs parts or Chris
-Last result: flex at JLCPCB 101.39 USD for 5 shipped (ED copper only at 1 oz), NextPCB 211.58, PCBWay 282.08; no sign-in needed
+Next step: all waiting: PCBWay BMS assembly and parts price; parts for FH12 fit; a board for the self-test; Chris: coupon order when he wants it
+Idle-ok: PCBWay parts price due 2026-12-02; LED quote in, everything else needs parts or Chris
+Last result: NextPCB LED quote done: 796.54 USD promo (996.54 list) before shipping, parts 18 days; flex JLC 101.39, NextPCB 211.58, PCBWay 282.08
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

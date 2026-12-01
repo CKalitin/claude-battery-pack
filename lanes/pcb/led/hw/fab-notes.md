@@ -16,3 +16,4 @@ PCB 78.75 + BOM 413.98 + SMT 469.50 (269.50 after the 200 promo) = **962.23 list
 In the NextPCB cart since 2026-12-01 09:12 (their time): P-E115379ASA1 (boards), T-E115379AA1 (assembly), B-E115379AA1 (parts); conflicts = ask; **not checked out**. J1 and F1 get priced within about 1 working day.
 
 **Draft 4 (md5 9c3e5c4c, 2026-12-01): the NextPCB cart holds draft 3 files. Re-upload and re-quote at 6/6 mil before any order.** fab/ has led-assembly-front.pdf and -back.pdf.
+**NextPCB finished (2026-12-01, draft 3 files, read from the cart, no checkout):** boards 78.75 + assembly 269.50 (469.50 list) + parts 448.29 (whole BOM, 413.98 before J1 and F1; whether both are in the 448.29 was not opened line by line ⚠️) = **796.54 promo, 996.54 list, before shipping.** Parts build time now **18 days** (the calculator had said 65-78 working days). Status: waiting for payment. Draft 4 files and 6/6 mil would need a re-quote before ordering.

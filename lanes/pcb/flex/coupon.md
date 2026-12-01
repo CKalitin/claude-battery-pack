@@ -14,3 +14,15 @@
 | 8 | Look for bare copper within 5 mm of the gap, and film hole size | gap stays under coverlay, no fragment free |
 
 If the 0.10 does not open in 100 ms at 3.25 A: the 0.08, then 0.60 mm taps (not possible in 8 mm, so a 0603 fuse per tap), in that order. If the fab cannot hold 0.08-0.12: chip fuses.
+
+## Bend test (added 2026-12-01: decides electro-deposited against rolled copper; same coupon, strips S4-S6, 0.50 mm feeds)
+| # | Step | Pass |
+|---|---|---|
+| B1 | 4-wire resistance of S4, S5, S6 before bending, 100 mA | recorded |
+| B2 | Bend the feed of S4 once round an 8 mm rod (R 4 mm, the tail's tightest bend), 90°, copper outside; hold, measure while bent | change < 2 % ⚠️ my limit, not a standard |
+| B3 | S5: same, copper inside | as B2 |
+| B4 | S6: 10 bends and straightenings at R 4 (the flex sees one; this is the margin for rework) | change < 5 %, no open |
+| B5 | Microscope on the bend lines | no crack in copper or coverlay |
+| B6 | Leave S4 bent 24 h at room temperature, measure again | no further change |
+Bend the 0.50 mm feed, not the neck; the neck strips (S1-S3 and S7-S9) stay for the fuse steps. A pass at one fab says nothing about another fab's copper.
+
