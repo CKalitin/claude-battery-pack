@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: LOAD+ holder, lid tie point, spacers done in CAD; full run + draft renders queued (one job).
+Current task: full run with the shortened B+ lead (hoop removed) and the moved lid-tie holes; then review of this batch.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: run result, renders, fresh review of this batch; SB175 orientation and quotes wait on others.
-Last result: run passes except my lid-tie hole at deck 2 edge (moved, re-running); LOAD+ tie overlaps the contactor 0 mm3; renders running.
+Last result: run (lid-tie holes) 0 interferences; renders of 02:06–02:35 UTC done.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
