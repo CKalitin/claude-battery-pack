@@ -4,7 +4,7 @@ Current task: final quotes for the main order (flex with necks, LED at JLCPCB, B
 Blockers: Chris: issue PCB-7 (dimmer pixel: yes, no or wait for the grid); PCBWay: BMS file review
 Next step: helpers running: pcb-PCB-11-pcbway (PCBWay LED quote, BMS review state), pcb-PCB-7-grid (LED grid alternative on a copy, lanes/pcb/led-grid); then one table for PCB-11
 
-Last result: Zep sponsors PCBA for both boards (email 30 Nov); JLC LED 220.87 for 5; flex bare 75.53
+Last result: sim posted (PCB-7); NextPCB BMS 668.86 USD, 19-29 working days, so BMS to PCBWay by Chris rule; helpers running
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
