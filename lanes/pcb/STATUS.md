@@ -4,7 +4,7 @@ Current task: firmware self-test (night plan, ops): host tests for the brown-out
 Blockers: Zep (NextPCB) reply; PCBWay: BMS assembly audit; main-battery: cable lengths, diffuser window cut held
 Next step: 08:00 local (15:00 UTC): PCB-7 card from ~/pcb-work/q7morning.md
 
-Last result: firmware host tests 112 checks 0 failures, ESP32 build clean (not run on hardware); no Zep reply at 13:55 UTC
+Last result: firmware host tests 112 checks 0 failures, ESP32 build clean (not run on hardware); no Zep reply at 14:25 UTC
 Idle-ok: PCB-7 card drafted (~/pcb-work/q7morning.md), posted 15:00 UTC 2026-12-01 so it does not ping Chris at night; Zep reply, main-battery lengths and PCBWay audit pending
 
 ## Notes
