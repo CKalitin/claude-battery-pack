@@ -153,7 +153,7 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | H6 | 40 mm fan -> inverter CN100 (fan's own leads (length unread ⚠️)) | 55 | **110** |
 | H7 | ESP32 U.FL -> flex antenna | 174 | **≥ 250 mm bought pigtail, rest stowed** |
 | A1 | charger C13 -> lid C14 inlet | 150 + 150 | **350** |
-| A2 | inverter CN500 -> lid NEMA 5-15R | 45 + 150 | **290** |
+| A2 | inverter CN500 -> lid NEMA 5-15R | 45 + 150 | **250** |
 | A3 | PE: inlet -> chassis lug | 85 + 150 | **290** |
 | A3 | PE: outlet ground (= inverter FG via A2) -> chassis lug | 92 + 150 | **300** |
 
