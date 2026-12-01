@@ -2,9 +2,9 @@
 
 Current task: night plan (ops): fab-ready sets, renders, firmware self-test; PCB-7 replies
 Blockers: Zep (NextPCB) reply; PCBWay: BMS assembly audit; main-battery: cable lengths, diffuser window cut held
-Next step: JLCPCB partial-BMS price (helper), then the BMS options card in PCB-7; firmware ADC and brown-out stubs; LED on next spin: F1 silk, double two vias
+Next step: 08:00 local: turn the PCB-7 options into a question card (BMS route, flex reply to Liam); firmware ADC and brown-out stubs if usage allows
 
-Last result: LED front SMD fuse live (2772da75), fab sets and renders done (lanes/pcb/renders), 2026-12-01
+Last result: JLCPCB partial BMS 426.53-525.78 USD, 15-22 Dec, 15 hand-fit parts per board (PCB-7); LED fuse reviewed, no blocker
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
