@@ -2,7 +2,7 @@
 
 Current task: night plan (ops): fab-ready sets, renders, firmware self-test; PCB-7 replies
 Blockers: Liam (PCBWay), Zep (NextPCB): replies to 1 Dec emails; PCBWay: BMS assembly audit; main-battery: cable lengths
-Next step: pcb-PCB-7-two saving BMS (5) and flex (5) to the NextPCB cart for Zep; LED after fuse build; pcb-PCB-7-cables; check Gmail each checkpoint
+Next step: LED fuse planted-fault results, live write, fab files, NextPCB LED upload and special notes on the BMS and flex items; renders to main-battery; helpers two and cables idle
 
 Last result: BMS (066c80a9) and flex (bfb4f6e4) Gerbers re-exported from the boards and identical to the fab sets, 2026-12-01; sponsor emails sent
 
