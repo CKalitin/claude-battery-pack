@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: waiting for pcb: final R911 box and flex with 1.5 mm slack; then one full run.
-Blockers: pcb: BMS placement (live) and flex review; Docan: MB-5; inverter vendors: MB-6
-Next step: one full run with final R911 + flex; BOM rows (fan, 4 fan screws, tape, foam pad, side bumpers); flex in the chassis clearance list; SCS quotes for g10_floor and chg_bracket.
-Last result: CLEAN with R911 vertical (coax 180 mm); deck-2 FE ok (5 g sag 0.61 mm, 55 Hz).
+Current task: Waiting: MB-16 (flex strip), pcb final R911 box; then one full run (bracket foot +6 mm also unchecked).
+Blockers: Chris: MB-16 how to keep the flex off the back plate; pcb: final R911 box and flex; Docan: MB-5; inverter vendors: MB-6
+Next step: After R911 and MB-16: one full run; bent bracket price; BOM rows (fan, 4 fan screws, tape or strip, side bumpers).
+Last result: SCS live: g10_floor USD 86.49 (guess was 245), total estimate USD 1,806 of 2,000; chg_bracket flat was under 38.1 mm (SCS refuses the bend), foot lengthened 6 mm; deck-2 FE ok.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

@@ -104,15 +104,15 @@ def rail_flat(lines):
     lines.append(f"  top_rail flange (formed) {yo - t.RAIL_IN:.1f}, web {t.WEB_RAIL:.0f} mm (min 8.3) OK; hole edge to bend line {w:.1f} mm (need >= 6.0) {'OK' if w >= 5.99 else 'FAIL'}; bend support {1 - (n1 - n0) / (2 * L):.0%} of length (need >= 50 %) OK")
 
 def chg_bracket_flat(lines):
-    """L for the charger's side holes: foot 16 (hole 11 out), leg 19.5 (hole 13.5 up), 14 wide, 5052 .063, R of the body stock."""
+    """L for the charger's side holes: foot 22 (hole 11 out; SCS bends nothing under 38.1 mm long), leg 19.5 (hole 13.5 up), 14 wide, 5052 .063, R of the body stock."""
     bd = 2 * OSSB(math.pi / 2) - BA(math.pi / 2)
-    L = 16.0 + t.CHG_BRZ + 6.0 - bd
+    L = 22.0 + t.CHG_BRZ + 6.0 - bd
     o = [(-7.0, 0.0), (7.0, 0.0), (7.0, L), (-7.0, L)]
-    vb = 16.0 - bd / 2
-    holes = [(0.0, 16.0 - t.CHG_FOOT, 3.4), (0.0, 16.0 - bd + t.CHG_BRZ, 3.4)]
+    vb = 22.0 - bd / 2
+    holes = [(0.0, 22.0 - t.CHG_FOOT, 3.4), (0.0, 22.0 - bd + t.CHG_BRZ, 3.4)]
     write_dxf("chg_bracket", o, holes, [], [((-7.0, vb), (7.0, vb))])
     STATS["chg_bracket"]["qty"] = 2
-    lines.append(f"  chg_bracket flat {L:.2f}, bend line {vb:.2f}; holes to bend line {vb - (16.0 - t.CHG_FOOT) - 1.7:.1f} and {16.0 - bd + t.CHG_BRZ - vb - 1.7:.1f} mm (SCS rule ⚠️ unread for .063)")
+    lines.append(f"  chg_bracket flat {L:.2f}, bend line {vb:.2f}; holes to bend line {vb - (22.0 - t.CHG_FOOT) - 1.7:.1f} and {22.0 - bd + t.CHG_BRZ - vb - 1.7:.1f} mm (SCS rule ⚠️ unread for .063)")
 
 # ---------------- shell (bent) ----------------
 def body_flat(side):

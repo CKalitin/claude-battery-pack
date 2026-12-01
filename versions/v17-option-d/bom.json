@@ -94,12 +94,12 @@
    "key": "g10_floor",
    "label": "g10_floor (G10 .125, flat)",
    "qty": 1,
-   "p16": 97.15,
+   "p16": 86.49,
    "f": 2.53,
-   "each": 245.52,
-   "total": 245.52,
-   "note": "scaled; not quoted \u26a0\ufe0f (v16 .187 floor was 97.15)",
-   "ok": "\u26a0\ufe0f",
+   "each": 86.49,
+   "total": 86.49,
+   "note": "live SCS guest quote 2026-12-01 (.125, qty 1)",
+   "ok": "\u2713",
    "w": 323.3,
    "h": 131.8,
    "cut": 1144.0,
@@ -113,11 +113,11 @@
    "f": 0.03,
    "each": 5.0,
    "total": 10.0,
-   "note": "\u26a0\ufe0f guess, not quoted",
+   "note": "\u26a0\ufe0f guess; SCS 2026-12-01: cut-only 1.43 each, bending refused under 1.5 in (38.1 mm) flat, foot lengthened, bend price unread",
    "ok": "\u26a0\ufe0f",
    "w": 14.0,
-   "h": 33.0,
-   "cut": 115.0,
+   "h": 39.0,
+   "cut": 127.0,
    "bends": 1
   },
   {
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1964.6438085130608,
- "total_area": 1955.4502471647988,
- "total_cut": 1973.8373698613227
+ "total": 1805.6121520917338,
+ "total_area": 1758.2469343221453,
+ "total_cut": 1852.9773698613226
 }

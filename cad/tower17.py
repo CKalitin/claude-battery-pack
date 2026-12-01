@@ -881,7 +881,7 @@ def chg_brackets():
     """2 x L, 5052 .063, on the charger's two -y side holes (the +y side sits at the footprint edge: no foot there)."""
     out = []
     for x in CHG_BRX:
-        b = box(x - 7, x + 7, CHG_Y0 - 1.6, CHG_Y0, Z_D1, Z_D1 + CHG_BRZ + 6.0) + box(x - 7, x + 7, CHG_Y0 - 16.0, CHG_Y0, Z_D1, Z_D1 + 1.6)
+        b = box(x - 7, x + 7, CHG_Y0 - 1.6, CHG_Y0, Z_D1, Z_D1 + CHG_BRZ + 6.0) + box(x - 7, x + 7, CHG_Y0 - 22.0, CHG_Y0, Z_D1, Z_D1 + 1.6)
         b -= cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, Z_D1 + CHG_BRZ, 1.7) + cyl_z(x, CHG_Y0 - CHG_FOOT, Z_D1 - 1, Z_D1 + 3, 1.7)
         out.append(b)
     return Compound(out)
