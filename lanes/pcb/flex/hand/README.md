@@ -23,3 +23,7 @@
 
 ## Not checked
 Murata's iron limits; nothing has been soldered on a real flex. Bending near the parts: the pads sit on the stiffened tab, so bend only past it.
+
+## Before the flex goes in (tail 2, agreed with main-battery 2026-12-01; study until its run is clean)
+- Busbar edges deburred (main-battery to check at SCS). Put a **0.06 mm polyimide tape strip on the edges of bus_pack_neg, and on bus_A's corner, under the flat S** before the flex: the flex passes 0.2 mm over the bare bars.
+- Don't crease the tail; it passes 5.4 mm from the 80 mm fan and is not tied there. A clip on the tail is not drawn.
