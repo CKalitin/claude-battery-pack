@@ -20,3 +20,6 @@ main-battery's full run: J203 at 69.4...84.3 puts its plug and the B+ / LOAD+ / 
 
 
 Option A measured 2026-12-01: J203 pin 2 at (89.96, 50.56) to F201 pin 1 (99.1, 27.5) as it stands: 24.8 mm straight (limit 32 with B+ ordered 146).
+
+## Layout A placed on a copy (Chris 2026-12-01: "Decision: A"; gen/pass5/stepA_place.py)
+J203 82.5...97.4 (dx -10.4), J205 97.6...108.3 (+84.95), J204 14.8...21.3 (-69.45; the old J205 slot); F201, F202, D902 unchanged; R911 vertical at (43.0, 27.0), pin 1 down; a 2 mm +BATT feed from J204 pin 1 to the In2 plane (4 vias, x 25.6...26.6); LED_5V_SW 3 mm on B.Cu along the bottom edge; B+ pour re-cut (about 27 mm of copper from J203.2 to F201.1, limit 32 with 146 ordered). DRC 0 errors before routing, 11 nets to the router (LOAD_P, Q902-D, GV14_X2, LED_DATA_5V, Pin_4).
