@@ -1,11 +1,10 @@
 # pcb status
 
 Current task: firmware self-test (night plan, ops): host tests for the brown-out counter and ADC range, LED timing against SK6805
-Blockers: Chris: issue PCB-7 (BMS route: JLCPCB, wait for Zep, or January); Zep (NextPCB) reply; PCBWay: BMS assembly audit
-Next step: act on the PCB-7 answer: prepare the chosen cart (no order), draft replies for Chris
+Blockers: Chris: issue PCB-7 (JLCPCB now, wait, or 28 Dec); Zep (NextPCB) reply; PCBWay: BMS assembly audit
+Next step: helper pcb-PCB-7-jlccart fills the JLCPCB cart (BMS 5 assembled, LED, flex), no payment
 
 Last result: BMS options carded in PCB-7 (14:55 UTC); no Zep reply at 15:55 UTC
-Idle-ok: waiting on Chris for PCB-7 and on Zep/Liam
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
