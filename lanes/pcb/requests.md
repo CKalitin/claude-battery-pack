@@ -55,6 +55,7 @@
 | 51 | "do we need 5 assembled? I'll do with 2 of each, and 3 raw if that's their policy." | typed by Chris on issue PCB-7, 2026-12-01 | BMS and LED priced at 2 assembled + 3 bare at each supplier; email says 2 | pcb | helper pricing |
 | 52 | "We're doing 5 bare flex with these costs obv" | typed by Chris on issue PCB-7, 2026-12-01 | flex is 5 bare in the plan and the email | pcb | done |
 | 53 | "Your 2 assembled costs don't seem to be much lower than 5?" | typed by Chris on issue PCB-7, 2026-12-01 | why, with the split | pcb | answered; BMS for 2 pending |
+| 54 | "IF it's <$50 to get 5 assembled, then get 5. / Lets propose all 3 PCBs to both manufacturers, say I want one round for each. Then ask which they'll sponsor. / For Liam we need to be slightly careful since we turned him down earlier. / For NextPCB, only whichever they'll do on time. / Show me drafts before sending" | typed by Chris on issue PCB-7, 2026-12-01 | both drafts in the PCB-7 card; sent only after he taps; replies brought to him; under-$50 rule applied per board | pcb | drafts shown; LED stays at 2; BMS pending |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
