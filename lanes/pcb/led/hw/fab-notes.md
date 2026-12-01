@@ -14,3 +14,5 @@ PCB 78.75 + BOM 413.98 + SMT 469.50 (269.50 after the 200 promo) = **962.23 list
 - **Sponsorship not applied:** the sponsor deal (front board) is with Zep; this is the public calculator.
 - **Lead-time fix:** supply the pixels (1545 for 5 boards; a distributor stocked enough on 2026-11-30) or ask NextPCB to; J1 and F1 can be hand-fitted.
 In the NextPCB cart since 2026-12-01 09:12 (their time): P-E115379ASA1 (boards), T-E115379AA1 (assembly), B-E115379AA1 (parts); conflicts = ask; **not checked out**. J1 and F1 get priced within about 1 working day.
+
+**Draft 4 (md5 9c3e5c4c, 2026-12-01): the NextPCB cart holds draft 3 files. Re-upload and re-quote at 6/6 mil before any order.** fab/ has led-assembly-front.pdf and -back.pdf.

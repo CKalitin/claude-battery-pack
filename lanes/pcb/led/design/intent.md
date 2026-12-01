@@ -22,7 +22,7 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 - Schematic (hw/led_sch.py): 9 sheets, netlist = spec exactly, ERC 0 errors 0 warnings. Header position confirmed by main-battery.
 - Not started: silk, review, fab files. Chain, DOUT_END test point: none.
 
-## Routed draft 2 (2026-11-30, gates.sh passes)
+## Routed draft 4 (2026-12-01, md5 9c3e5c4c, gates.sh passes; review 4 findings closed or accepted)
 - DRC all severities: 1 warning (J1 footprint differs from the library: its silk past the edge was moved to B.Fab), 0 open, 0 parity issues; 313 nets match the schematic; 0 vias in SMD pads; no copper on a foreign pad (checked in led_gen.py before KiCad can relabel it).
 - Data: all on F.Cu. 5 V: F.Cu strips + 83 B.Cu bridges ≤ 2.2 mm (Chris: no empty islands), most via ends doubled. GND: one B.Cu plane behind F1; GND_IN pour at J1.
 - Drop (led_drop.py, 0.25 mm grid, 2.0 A): 5 V 33 mV worst, GND 3 mV. Modelled, not measured.
