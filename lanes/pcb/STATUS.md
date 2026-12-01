@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: one fab plan for all three boards (PCB-7); LED front-fuse board build
-Blockers: Chris: issue PCB-7 (read and approve the emails to Liam and Zep); PCBWay: BMS assembly audit
+Blockers: Chris: issue PCB-7 (read and approve the emails to Liam and Zep); PCBWay: BMS assembly audit; main-battery: cable drawings (Rev C)
 Next step: helper pcb-PCB-7-two (2-assembled prices); LED fuse rebuild (~/pcb-work/ledf)
 
 Last result: LED first fuse build failed gates (LED42 +5V cut off); fix queued. JLCPCB 2 LED boards 191.10 USD with J1. Thermistors by hand, 2 assembled of each, 5 bare flex (Chris)
