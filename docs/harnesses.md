@@ -133,14 +133,14 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 
 | ID | Run | Model mm | Order mm |
 |---|---|---|---|
-| P1a | charger TB V+ -> relay pin 30 | 143 | **200** |
-| P1b | relay pin 87 -> 2151 charger stud | 275 | **330** |
+| P1a | charger TB V+ -> relay pin 30 | 149 | **200** |
+| P1b | relay pin 87 -> 2151 charger stud | 269 | **320** |
 | P2 | charger TB V- -> shunt node B | 167 | **220** |
-| P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 262 | **320** |
+| P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 268 | **320** |
 | P4 | inverter TB1 (PP45 black) -> shunt node B | 160 | **210** |
 | H1 | shunt module PCB (solder) -> J2 | 111 | **170** |
 | H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 116 | **150, ring included (150 + 23 board = 173 ≤ 178)** |
-| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 67 | **110, ring included (110 + 37 board = 147)** |
+| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 73 | **110, ring included (110 + 37 board = 147)** |
 | H2 | GND: node-A ring -> J3-6 | 294 | **350** |
 | H2b | BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw) | 93 | **150** |
 | H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 155 | **210** |
@@ -149,11 +149,11 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 119 | **150, ring included (150 + ~6 board = 156)** |
 | H3 | J7 -> inverter CN301 | 111 | **170** |
 | H4 | lid button -> J8 | 103 + 150 | **310** |
-| H4 | J5 -> LED board header | 230 | **240** (straight line to J6 ≈ 250) |
+| H4 | J5 -> LED board header | 233 | **240** (straight line to J6 ≈ 250) |
 | H6 | 40 mm fan -> inverter CN100 (fan's own leads (length unread ⚠️)) | 55 | **110** |
 | H7 | ESP32 U.FL -> flex antenna | 174 | **≥ 250 mm bought pigtail, rest stowed** |
 | A1 | charger C13 -> lid C14 inlet | 150 + 150 | **350** |
-| A2 | inverter CN500 -> lid NEMA 5-15R | 90 + 150 | **290** |
+| A2 | inverter CN500 -> lid NEMA 5-15R | 45 + 150 | **290** |
 | A3 | PE: inlet -> chassis lug | 85 + 150 | **290** |
 | A3 | PE: outlet ground (= inverter FG via A2) -> chassis lug | 92 + 150 | **300** |
 
