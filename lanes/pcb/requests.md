@@ -82,6 +82,7 @@
 | 78 | "Make this an issue." | typed by Chris to pcb, 2026-12-01 (BMS connector positions) | PCB-15 opened with the per-connector answers and the LED family question | pcb | asked |
 | 79 | "Note that this must always be an issue on the site, required. remember this and consult ops as to how to ensure it's always enforced" | typed by Chris to pcb, 2026-12-01 (connector placement exchange) | every design proposal, trade-off or decision that involves Chris is opened as an issue before it is reported; ops consulted on enforcement and their answer applied | pcb with ops | ops asked; applying it from now |
 | 80 | "ALL MINIFIT. Look, you'll need to reroute the board, and that's fine" | typed by Chris on issue PCB-15, 2026-12-01 | all connectors Mini-Fit Jr; positions locked with main-battery; board re-placed and re-routed, gates, fresh review, then files | pcb with main-battery | locking positions |
+| 81 | "when we have connector positions locked show me a diagram" | typed by Chris on issue PCB-15, 2026-12-01 | locked-positions diagram in PCB-15 | pcb | done |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
