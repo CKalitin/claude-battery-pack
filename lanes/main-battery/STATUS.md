@@ -1,7 +1,7 @@
 # main-battery status
 
-Current task: none running; main model CLEAN (574152d); waiting on Chris and vendors (checked 15:38 UTC).
-Blockers: Chris: MB-5, order the Docan cells (studs look too tall, ask again first?); MB-11, coat the tray and rails?; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
+Current task: MB-5 email draft and MB-11 (v16-lite / keep / drop rails) with Chris; meanwhile FE of a .187 deck on four posts (the open number for v16-lite).
+Blockers: Chris: MB-5, send the email to Docan; MB-11, which cell mounting; vendors: six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton
 Next step: MB-5 / MB-11 answers; h5 copy rear-tab clash if Chris orders Docan cells; vendor replies; weekly usage: stop at 82 %.
 Last result: MAIN CLEAN (574152d, 13:55 UTC): 0 interferences, all rules; 7 of 23 leads under 3 x OD: P3 1.5, P1a 2.0, P4 2.0, P1b 2.2, P2 2.4, B+ 2.8, LOAD+ 2.8. P3 lug-angle try reverted (gain 0.1, blocked a fuse). STL files on disk (out_tower17) are from the failed try: re-export before any render.
 Idle-ok: waiting on Chris for MB-5 and MB-11, and on vendors (MB-6 inverter sellers; Docan price lapses 6 Dec)
