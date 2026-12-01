@@ -17,7 +17,7 @@ U1 = -135 - XB; U2 = U1 + ARC; U3 = U2 + (ZT - ZB - 2 * RN) + SLACK; U4 = U3 + A
 ux = lambda x: U4 + (x - XB)                          # last horizontal run
 uz = lambda z: U2 + (z - ZB - RN)
 YV, XC, RC = 62.5, -138.0, 10.0                      # lane centre, top cross-run x, corner radius
-TH = math.radians(106)                                # each corner of the flat S turns 102 deg: the run leans back 12 deg, so it fits behind the fixed spine end
+TH = math.radians(106)                                # each corner of the flat S turns 106 deg: the run leans back 16 deg, so it fits behind the fixed spine end
 DY = abs(17.0 - YV); LS = (DY - 2*RC*(1-math.cos(TH)))/math.sin(TH); DXS = 2*RC*math.sin(TH) + LS*math.cos(TH); tt = RC*math.tan(TH/2)
 S0 = 0.8                                               # straight after the spine end, so the lanes leave it square
 DXS += S0
@@ -62,7 +62,7 @@ m.add_text("1", height=1.0, dxfattribs={"layer": "MARK"}).set_placement((ux(-110
 doc.saveas("tail.dxf")
 info = dict(centreline_length=round(cl.length, 2), centreline_unfilleted=round(LineString(P).length, 2), flat_u=round(ux(TIP), 2), bends={n: round(u, 2) for n, u in BENDS}, area_mm2=round(outline.area, 1),
             bbox=[round(v, 2) for v in outline.bounds], tip_x=TIP, mouth_x=MOUTH, D_INS_placeholder=D_INS, u_of_x_minus112=round(uN1, 2), valid=outline.is_valid, pieces=1 if outline.geom_type == "Polygon" else len(outline.geoms),
-            flat_S_corner_deg=102, slack=SLACK, vertical_neutral_x=XV, straight_before_bend1=round(U1-DXS,2), straight_after_bend2=round(ux(XC)-RC-U4,2), min_corner_radius_centreline=10.0)
+            flat_S_corner_deg=106, slack=SLACK, vertical_neutral_x=XV, straight_before_bend1=round(U1-DXS,2), straight_after_bend2=round(ux(XC)-RC-U4,2), min_corner_radius_centreline=10.0)
 json.dump(dict(info, outline=[[round(a, 3), round(b, 3)] for a, b in outline.exterior.coords]), open("tail.json", "w")); print(json.dumps(info, indent=1))
 x0, y0, x1, y1 = outline.bounds
 path = lambda g: "M" + " L".join(f"{a:.2f},{-b:.2f}" for a, b in g.exterior.coords) + "Z"

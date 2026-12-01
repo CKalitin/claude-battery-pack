@@ -25,5 +25,6 @@
 Murata's iron limits; nothing has been soldered on a real flex. Bending near the parts: the pads sit on the stiffened tab, so bend only past it.
 
 ## Before the flex goes in (tail 2, agreed with main-battery 2026-12-01; study until its run is clean)
-- Busbar edges deburred (main-battery to check at SCS). Put a **0.06 mm polyimide tape strip on the edges of bus_pack_neg, and on bus_A's corner, under the flat S** before the flex: the flex passes 0.2 mm over the bare bars.
-- Don't crease the tail; it passes 5.4 mm from the 80 mm fan and is not tied there. A clip on the tail is not drawn.
+- Busbar edges deburred (main-battery to check at SCS). The tail crosses **bus_A only**: 74 mm² over its −x end (x −141.8 on, y 21 and up), 0.2 mm above. Put a **0.06 mm polyimide tape strip over bus_A's −x end and its y 21 edge** before the flex goes in. Nothing on bus_pack_neg: the tail doesn't go within 9 mm of it.
+- Don't crease the tail. Nominal gap to the 80 mm fan is 16.1 mm.
+- ⚠️ The 2.6 mm slack will bow the riser (review estimate 10.6 mm; room is 6.6 mm to the rear plate). main-battery decides: clip, tape the rear plate, or cut the slack. Don't order or fit before that.
