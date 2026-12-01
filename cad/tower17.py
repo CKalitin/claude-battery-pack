@@ -955,8 +955,8 @@ def relay():
 # Molex Mini-Fit Jr 5569 right-angle headers (tin), courtyards from pcb's placement (spec/requests/pcb-bms-minifit.md, 2026-11-29)
 # J6 is a 2x3 (0039300060) so the relay harness can't mate with J3 or J5 (keying, pcb 2026-11-29)
 BMS_J = {   # name: (edge, courtyard along the edge (lo, hi), depth); agreed with pcb 2026-11-30 (rev B in progress)
-    "j2": ("-y", (-85.1, -66.0), 22.34), "j5": ("-y", (12.66, 23.34), 22.34), "j4": ("-y", (84.25, 90.75), 22.34),
-    "j3": ("-y", (92.9, 107.8), 22.34), "j6": ("+y", (-70.45, -55.55), 22.34), "j7": ("+y", (-48.25, -41.75), 22.34),
+    "j2": ("-y", (-85.1, -66.0), 22.34), "j5": ("-y", (97.4, 108.1), 22.34), "j4": ("-y", (87.6, 94.1), 22.34),
+    "j3": ("-y", (69.4, 84.3), 22.34), "j6": ("+y", (-70.45, -55.55), 22.34), "j7": ("+y", (-48.25, -41.75), 22.34),
     "j8": ("-x", (4.25, 10.75), 22.34),
 }
 MF_H = 13.8                                                      # mated height above the board (Molex 55690002-SD)

@@ -88,8 +88,8 @@ def place():
         out.append(d); rep.append(f"shelf x {x}: {mem} hit {hit}")
         for n in mem: done[n].append(c)
     # B+ lead (unfused ahead of the board): tied to BMS post (105, 7)
-    n = "w_h2_bplus_a"; i = int(np.abs(PT[n][:, 2] - 311.0).argmin()); c = np.array([(105.0 + PT[n][i][0]) / 2, PT[n][i][1], 311.0]); T = np.array([0.0, 0, 1.0]); up, sd = frame(T)
-    mem2 = [((e - c) @ sd, (e - c) @ up, R[n]) for e in PT[n][i - 2:i + 3]] + [((np.array([105.0, 7.0, 311.0]) - c) @ sd, (np.array([105.0, 7.0, 311.0]) - c) @ up, 3.2)]
+    n = "w_h2_bplus_a"; i = int((np.abs(PT[n][:, 2] - 311.5) + 5 * np.maximum(0, np.hypot(PT[n][:, 0] - 105.0, PT[n][:, 1] - 7.0) - 6.0)).argmin()); c = np.array([(105.0 + PT[n][i][0]) / 2, PT[n][i][1], 311.5]); T = np.array([0.0, 0, 1.0]); up, sd = frame(T)
+    mem2 = [((e - c) @ sd, (e - c) @ up, R[n]) for e in PT[n][i - 2:i + 3]] + [((np.array([105.0, 7.0, 311.5]) - c) @ sd, (np.array([105.0, 7.0, 311.5]) - c) @ up, 3.2)]
     hit, d = add("post_bplus", c, T, mem2, [n], skip=("bms_posts",)); out.append(d); rep.append(f"post_bplus hit {hit}"); done[n].append(c)
     for n in BUNDLES:
         p = PT[n]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; L = s[-1]; k = max(1, int((L - 40) // STEP) + 1); off = (L - STEP * (k - 1)) / 2
