@@ -75,6 +75,7 @@
 | 71 | "Let’s full port PCBWay, give flex to NextPCB as a test of their services. Let’s wait for Next response, then do the strategy outlined above. Follow up with Way on if they’d make it on a relaxed timeline" | typed by Chris on issue PCB-7, 2026-12-01 | PCBWay: BMS and LED assembled; NextPCB: flex; order nothing until Zep answers; Liam follow-up drafted and sent on his tap | pcb | draft shown |
 | 72 | "Ensure you remember that I want all PCBs black, and flex can be usual orange flex colour" | typed by Chris on issue PCB-7, 2026-12-01 | BMS and LED black solder mask on every quote, cart and order; flex natural/yellow coverlay; recorded in fab notes and told ops, main-battery | pcb | recorded |
 | 73 | "We can send it out today, not Dec 3-4. Let’s just ask about “relaxed timeline” not a specific date" | typed by Chris on issue PCB-7, 2026-12-01 | email redrafted; sent on his tap | pcb | draft shown |
+| 74 | "What is the process for PCBA like? Search online. If, eg. They don’t have the proper components in stock so they inform me and ask if I’d like to not have them in?" | typed by Chris on issue PCB-7, 2026-12-01 | answered from PCBWay's own help pages with sources; email line added | pcb | done; email asked |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
