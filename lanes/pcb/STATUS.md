@@ -5,6 +5,7 @@ Blockers: Liam (PCBWay) and Zep (NextPCB) replies; main-battery: D53 run; Chris:
 Next step: main-battery settles two flex clashes (busbars 0.2 mm, button wire); replies from Liam and Zep; LED no-hole after clean run
 
 Last result: flex tail 2 done on a copy (5.38 mm to fan, T4-T5 96 ms est.); live flex is 5.9 mm short for v16-lite, not to be ordered
+Idle-ok: waiting on main-battery run, Liam, Zep, Chris (MB-14); usage limit to Wed 10:00
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
