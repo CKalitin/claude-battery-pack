@@ -4,7 +4,7 @@ Current task: night plan (ops): fab-ready sets, renders, firmware self-test; PCB
 Blockers: Zep (NextPCB) reply; PCBWay: BMS assembly audit; main-battery: cable lengths, diffuser window cut held
 Next step: 08:00 local (15:00 UTC): PCB-7 options as a question card; wait on Zep
 
-Last result: JLCPCB partial BMS 426.53-525.78 USD, 15-22 Dec, 15 hand-fit parts per board (PCB-7); LED fuse reviewed, no blocker; no Zep reply at 10:55 UTC
+Last result: JLCPCB partial BMS 426.53-525.78 USD, 15-22 Dec, 15 hand-fit parts per board (PCB-7); LED fuse reviewed, no blocker; no Zep reply at 11:25 UTC
 Idle-ok: waiting on Zep and Chris until morning, firmware build queued behind other agents (2026-12-01)
 
 ## Notes
