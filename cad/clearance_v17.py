@@ -24,7 +24,7 @@ NEG = ("bus_pack_neg", "shunt_bar", "shunt_pcb", "bus_mod_neg", "sb175_contact_n
 COIL = ("relay_tab_85", "relay_tab_86")                       # battery-referenced coil terminals: chassis rule applies
 MID = ("bus_A", "bus_B", "bus_C")
 CHASSIS = ("body_half", "lid", "plate_front", "plate_rear", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "ring_chassis", "screws_lid", "pem_", "module_endplates",
-           "rods", "rodnuts", "tnuts", "so_deck1", "so_rail_studs", "cell_tray", "rail_neg", "rail_pos", "screws_hold", "screws_deck1", "charger_npb360", "screws_chg",
+           "rods", "rodnuts", "tnuts", "so_deck1", "so_rail_studs", "g10_floor", "rail_neg", "rail_pos", "screws_hold", "screws_deck1", "charger_npb360", "screws_chg",
            "inverter_nts400p", "screws_inv", "screws_fan", "panel_standoffs", "screws_panelmount", "screws_panel",
            "panel_pushbutton")
 # footprint exemptions (outside x ±156, y ±79 above the cells), each with its reason
@@ -33,7 +33,7 @@ FRONT_ZONE = ("ledboard", "diffuser", "pipe_f", "antenna", "panel_standoffs", "p
 FRONT_WIRES = ("w_h4_led", "w_h7_coax", "w_a3_pe", "w_pe_barrel", "tie_w_a3")                     # end on front-zone parts / the front-plate PE screw
 REAR_WALL = ("flex_ccs", "fan_4020", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b")                                              # rear-wall hardware behind x -156
 LID_TOP = ("panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
-MODULE = ("cell_", "g10_spacers", "module_endplates", "rods", "rodnuts", "tnuts", "cell_tray", "mylar_", "rail_neg", "rail_pos", "so_deck1", "so_rail_studs")
+MODULE = ("cell_", "g10_spacers", "module_endplates", "rods", "rodnuts", "tnuts", "g10_floor", "mylar_", "rail_neg", "rail_pos", "so_deck1", "so_rail_studs")
 MAINS = ("w_a1", "w_a2", "w_a3", "plug_c13", "plug_cn500")
 LV = ("w_h", "w_ring", "w_shunt", "plug_j", "plug_shunt", "plug_cn100", "plug_cn301", "plug_led", "plug_relay", "fuseholder", "ntc", "bms_")
 
@@ -126,7 +126,7 @@ def main(parts=None):
             if s_.bounding_box().min.X > 0:
                 continue
             m_ = s_.moved(Pos(-t.GROW + 0.2, 0, 0))
-            for o_ in sel(p, ("body_half", "plate_rear", "screws_rear", "screws_imd", "cell_tray", "rail_", "deck1", "fan", "screws_fan")):
+            for o_ in sel(p, ("body_half", "plate_rear", "screws_rear", "screws_imd", "g10_floor", "rail_", "deck1", "fan", "screws_fan")):
                 for so in p[o_].solids():
                     if bbd(m_.bounding_box(), so.bounding_box()) > 0:
                         continue

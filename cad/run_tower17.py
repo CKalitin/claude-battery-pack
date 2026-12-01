@@ -11,7 +11,6 @@ from build123d import Compound, export_step, export_stl
 ALLOW = [
     ("pipe_f", "plate_front", "light pipe press-fit in the 3.2 mm slot"),
     ("screws_term", "cell_", "M4 into the cell pole thread"),
-    ("cell_", "mylar_liner", "liner fold radius at the square model corner (real can edges are rounded)"),
     ("flex_ccs", "bms_hdr_j1", "flex tail seated in the J1 FPC connector"),
     ("bs2151_", "bs2151_", "purchased block: its own internal parts"),
     ("bs5191_", "bs5191_", "purchased block: its own internal parts"),

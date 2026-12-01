@@ -63,11 +63,13 @@ cell_x = [(k - (N - 1) / 2) * PITCH_C for k in range(N)]
 ep_x = [-(STACK_L / 2 - EP_T / 2), STACK_L / 2 - EP_T / 2]
 spacer_x = [cell_x[0] - PITCH_C / 2 + k * PITCH_C for k in range(N + 1)]
 EP_W = 158.0
-TRAY_T = 0.090 * IN                                                # 2.286  5052 cell tray + top rails (D47)
+TRAY_T = 0.090 * IN                                                # 2.286  only for the end plates' rail slots now (hedge: the rails can come back, D53)
+FLOOR_T = G125                                                     # D53 (Chris, MB-11 2026-12-01: v16-lite): flat G10 floor
+G250 = 0.250 * IN                                                  # deck 1: 6.35 (.187 out of stock at SCS 2026-12-01)
 LINER = 0.010 * IN                                                 # 0.254  Mylar liner / cap (D47)
 # exact constraint (D47): front end plate = datum, -y side = datum; rear and +y float
 KEY = (53.0, 63.0)                                                 # end-plate feet, |y| range; they drop through tray + body floor
-KEY_H = TRAY_T + T - 0.1                                           # foot depth: 0.1 short of the shell's outer face
+KEY_H = FLOOR_T + T - 0.1                                           # foot depth: 0.1 short of the shell's outer face
 KEY_GAP = 0.15                                                     # front slot, per face in x; -y slots per face in y
 GROW = 3.0                                                         # rear: free travel for cell swelling
 TWI = CELL_W / 2 + LINER + 0.4                                     # tray / rail web inner face (cells +-65.15)
@@ -76,7 +78,7 @@ RAIL_IN = 53.5                                                     # rail flange
 EAR_IN = 42.5
 TRAY_X = STACK_L / 2 + 5.5
 RAIL_NOTCH = (-127.0, -80.0)                                       # -y rail: 7 mm around the pack- arm; the +y rail is the same part turned 180 deg
-MID_SO = [(-70.0, -57.5), (45.0, -57.5), (70.0, 57.5)]                            # tapped holes in the rails: deck-1 mid supports
+MID_SO = []                            # tapped holes in the rails: deck-1 mid supports
 EP_FOOT = 65.0                                                   # D: end-plate foot half-width between the corner notches
 FX, FY = 156.0, 79.0                                             # footprint rule (owner-req §3)
 ROD_Y, ROD_D = 72.0, 6.0
@@ -87,22 +89,22 @@ ROD_Y, ROD_D = 72.0, 6.0
 #   D: F 15, module end-plate bottom corners notched 14 x 6, G10 frame narrowed to ±73, G10 floor to ±65.9
 FACET = os.environ.get("V17_FACET", "D")                         # D is the default (Chris 2026-11-30); "A" = old F 8, "B" = 8 mm deeper
 VARIANT = "" if FACET == "D" else FACET                          # output-folder suffix: only D writes the committed files
-SO_H = 15.0                                                        # deck-1 standoffs, M4 F-F hex (catalog)
+SO_H = 20.0                                                        # deck-1 standoffs, M4 F-F hex (catalog)
 CAP_GAP = 0.5                                                      # cell top (with cap) -> rail flange, nominal
-Z_DECK1 = 218.4502                                                 # deck 1 underside: the fixed frame everything above hangs on
-EP_TOP = Z_DECK1 - SO_H - TRAY_T                                   # end-plate top = rail flange underside
+Z_DECK1 = 221.6252 - G250                                                 # deck 1 underside: the fixed frame everything above hangs on
+EP_TOP = Z_DECK1 - SO_H                                   # end-plate top = rail flange underside
 Z_CBODY = EP_TOP - CAP_GAP - LINER                                 # cell shoulder
 Z_CELL = Z_CBODY - CELL_BODY                                       # cell bottom
-Z_TRAY = Z_CELL - LINER                                            # tray floor top = end-plate bottom
-RAISE = -(Z_TRAY - TRAY_T - T)                                     # shell bottom follows the module (negative = shorter pack)
+Z_TRAY = Z_CELL                                            # tray floor top = end-plate bottom
+RAISE = -(Z_TRAY - FLOOR_T - T)                                     # shell bottom follows the module (negative = shorter pack)
 ZS = -RAISE                                                      # shell outer bottom
 Z_FLOOR = ZS + T
 Z_TERM = Z_CELL + CELL_TOT
 Z_G10TOP = Z_CBODY
 Z_BB = Z_TERM                                                    # 206.85
 Z_COP = Z_BB + CU                                                # 210.0 collector / series bar top
-ROD_Z = [Z_CELL + 0.5 * CELL_BODY - 51.5, Z_CELL + 0.5 * CELL_BODY + 51.5]   # symmetric about the cell centre
-Z_D1 = Z_DECK1 + G125                                            # deck 1 top 221.62
+ROD_Z = [Z_CELL + 0.5 * CELL_BODY - 45.5, Z_CELL + 0.5 * CELL_BODY + 45.5]   # symmetric about the cell centre
+Z_D1 = Z_DECK1 + G250                                            # deck 1 top 221.62
 CHG = (182.7, 96.0, 49.0)                                        # MEAN WELL NPB-360-12TB (NPB-360-SPEC 2026-07-06)
 INV = (186.0, 100.5, 34.0)                                       # MEAN WELL NTS-400P-112 (SPEC 2026-03-26)
 Z_D2 = Z_D1 + 51.5 + G125                                        # 50 mm posts + 1.5 washer: the inverter's screw heads (2.0) sit over the charger (50.0 tried 2026-11-30: heads foul it)                                # deck 2 top 276.3
@@ -604,6 +606,16 @@ def cell_tray():
         t -= slot_z(x0, x1, y, z0 - 1, z1 + 1, 2.25)
     return t
 
+def g10_floor():
+    """Flat G10 .125 floor: cells and end plates stand on it, feet and hold-down screws go through (D53). Covers the shell seam."""
+    t = box(-TRAY_X - 0.5, TRAY_X, -65.9, 65.9, Z_TRAY - FLOOR_T, Z_TRAY)
+    t -= box(-TRAY_X - 1, -TRAY_X + 0.3, -5.6, 5.6, Z_TRAY - FLOOR_T - 1, Z_TRAY + 1)     # rear floor tab
+    for (x0, x1, y0, y1) in key_slots():
+        t -= box(x0, x1, y0, min(y1, 70), Z_TRAY - FLOOR_T - 1, Z_TRAY + 1)
+    for (x0, x1, y) in hold_slots():
+        t -= slot_z(x0, x1, y, Z_TRAY - FLOOR_T - 1, Z_TRAY + 1, 2.25)
+    return t
+
 def top_rails():
     """Two identical 5052 .090 angles (the +y one is the -y one turned 180 deg): cells up + sideways, deck-1 mid support."""
     z0, z1, yo, ri, ro = EP_TOP, EP_TOP + TRAY_T, TWI + TRAY_T, TRAY_RI, TRAY_RI + TRAY_T
@@ -659,13 +671,10 @@ def spacers():
     return Compound([box(x - G10_SPACER / 2, x + G10_SPACER / 2, -CELL_W / 2, CELL_W / 2, Z_CELL, Z_CBODY) for x in spacer_x])
 
 def mylar_cap():
-    """Cell-top Mylar, folded 33 mm down each side: insulates poles side and rail webs in one sheet."""
+    """Cell-top Mylar, one flat sheet (D53: no rails, no folds)."""
     z0 = Z_CBODY
     yi = CELL_W / 2 + 0.05
-    t = box(-STACK_L / 2, STACK_L / 2, -yi - LINER, yi + LINER, z0, z0 + LINER)
-    for s in (-1, 1):
-        a, b = sorted((s * yi, s * (yi + LINER)))
-        t += box(-TRAY_XE, TRAY_XE, a, b, z0 - 36.0, z0)
+    t = box(-STACK_L / 2, STACK_L / 2, -yi, yi, z0, z0 + LINER)
     for x in cell_x:
         for y in (-TERM_OFF, TERM_OFF):
             t -= cyl_z(x, y, z0 - 1, z0 + LINER + 1, TERM_D / 2 + 0.3)
@@ -686,7 +695,7 @@ def mylar_liner():
 def standoffs():
     """Deck-1 standoffs, M4 hex 15 mm: 4 M-F (8 mm male through the rail into the end-plate T-nut: they clamp the rails) and
     3 F-F on set screws in the rails' M4 taps."""
-    so, z0 = [], EP_TOP + TRAY_T
+    so, z0 = [], EP_TOP
     ends = [(x, y) for x in ep_x for y in so_ys(x)]
     for (x, y) in ends + MID_SO:
         h = hexz(x, y, z0, Z_DECK1, 7.0) - cyl_z(x, y, z0 - 1 if (x, y) in MID_SO else Z_DECK1 - 9.0, Z_DECK1 + 1, 1.95)
@@ -775,7 +784,7 @@ def sense_flex():
     return f
 
 # ======================= decks =======================
-NEG_CUT = (-148.1, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
+NEG_CUT = (-147.6, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
 POS_CUT = (102.5, 135.0, -14.0, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
 CHG_X0, CHG_X1 = -126.0, -126.0 + CHG[0]
 CHG_Y0, CHG_Y1 = FY - CHG[1], FY
@@ -1032,12 +1041,9 @@ def build(harness=True):
     p["g10_spacers"] = spacers()
     p["module_endplates"], p["tnuts"] = module_endplates()
     p["rods"], p["rodnuts"] = rods()
-    p["cell_tray"] = cell_tray()
-    p["rail_neg"], p["rail_pos"] = top_rails()
-    p["mylar_liner"] = mylar_liner()
+    p["g10_floor"] = g10_floor()
     p["mylar_cap"] = mylar_cap()
     p["so_deck1"] = standoffs()
-    p["so_rail_studs"] = mid_studs()
     p["screws_hold"] = holddown_screws()
     for k, v in busbars().items():
         p[f"bus_{k}"] = v

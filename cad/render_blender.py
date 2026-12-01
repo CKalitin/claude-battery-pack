@@ -83,7 +83,7 @@ LED = lambda: mat("diffuser_glow", "#FFE2B4", 0, 0.4, emit=opt("--glow", 1.6), b
 PIPE = lambda: mat("pipe_acr", "#E9EEF0", 0, 0.1, trans=0.6, alpha=0.6, bevel=0)
 def sil(c): return mat("sil_" + c, c, 0, 0.42, 0.05, None, 0)
 TAB = [("side_pads", BLK), ("chg_pads", BLK), ("chg_brackets", ALF), ("body_half", RED), ("lid", RED), ("screws_lid", BLKS), ("plate_", GRA), ("screws", BLKS), ("screws_term", STE), ("screws_tap", STE), ("feet", BLK), ("tie_", lambda: mat("tie", "#16171A", 0, 0.4, 0, None, 0)), ("pem", STE),
-       ("cell_tray", ALF), ("rail_", ALF), ("cell_", PET), ("g10", G10), ("deck", G10), ("mylar", MYL), ("module_endplates", ALU), ("rods", STE), ("rodnuts", STE), ("tnuts", STE),
+       ("rail_", ALF), ("cell_", PET), ("g10", G10), ("deck", G10), ("mylar", MYL), ("module_endplates", ALU), ("rods", STE), ("rodnuts", STE), ("tnuts", STE),
        ("so_", BRA), ("bus_", COP), ("strap_main", COP), ("flex", lambda: mat("kapton", "#C9791B", 0, 0.3, 0.3, None, 0)), ("posts_d2", NYL), ("bay_standoffs", NYL), ("bms_posts", NYL),
        ("bms_standoffs", BRA), ("bms_pcb", PCB), ("bms_esp32", STE), ("bms_", BLK), ("charger", CASE), ("inverter", CASE2), ("fan", BLK), ("nuts", STE), ("nut_", STE), ("term_", BLK), ("relay_body", BLK), ("relay_", STE),
        ("panel_", BLK), ("panel_standoffs", BRA), ("panel_spacers", NYL), ("shunt_bar", COP), ("shunt_pcb", GRN), ("sb175_housing", GRY), ("sb175_contact", STE), ("contactor", BLK),
@@ -267,15 +267,15 @@ CLOSE = {
     "relay": (None, LIDOFF + SHELL_ + ("side_pads",), (-140, 65, 262), (-0.7, 1.0, 0.8), 260, 85, 200, 0.75, -0.5),
     "charger_mount": (("deck1", "charger", "chg_", "screws_chg", "term_chg", "screws_deck1", "relay", "posts_d2", "bay_standoffs"), (), (-30, -15, 235), (0.2, -1.0, 0.55), 420, 85, 200, 0.6, -0.4),
     "decks": (("deck1", "deck2", "charger", "inverter", "chg_", "screws_chg", "posts_d2", "screws_d2", "screws_deck1", "relay", "bay_standoffs", "bms", "bmsglb", "fan", "screws_inv"), (), (0, 10, 270), (0.7, -1.0, 0.55), 900, 85, 200, 0.75, -0.5),
-    "flex": (("cell_", "bus_", "rail_", "module_endplates", "mylar", "screws_t", "flex_ccs", "cell_tray"), (), (-30, 10, 212), (-0.35, -0.5, 1.0), 620, 85, 0.5, 0.6, -0.4),
+    "flex": (("cell_", "bus_", "rail_", "module_endplates", "mylar", "screws_t", "flex_ccs", "g10_floor"), (), (-30, 10, 212), (-0.35, -0.5, 1.0), 620, 85, 0.5, 0.6, -0.4),
     "flex_tap": (("cell_", "bus_", "mylar", "screws_t", "flex_ccs"), (), (-74, 24, 211), (-0.5, -0.4, 0.8), 130, 85, 100, 0.78, -0.4),
     "flex_bend": (None, LIDOFF + SHELL_ + ("side_pads",), (-150, 36, 270), (-1.0, 0.55, 0.4), 360, 85, 150, 0.9, -0.4),
     "led": (("ledboard", "panel_spacers", "panel_standoffs", "screws_panelmount", "plug_led", "w_h4_led", "module_endplates", "rods", "rodnuts"), (), (165, 0, 160), (1.0, -0.35, 0.2), 620, 85, 0, 1.1, -0.2),
     "led_back": (("ledboard", "panel_spacers", "panel_standoffs", "plug_led", "w_h4_led"), (), (160, -60, 290), (-1.0, -0.6, 0.35), 260, 85, 100, 0.78, -0.3),
-    "busbars": (("bus_", "cell_", "screws_term", "screws_tap", "mylar", "rail_", "module_endplates", "cell_tray", "so_deck1"), (), (0, 0, 205), (0.5, -0.9, 0.8), 760, 85, 0.5, 0.7, -0.4),
+    "busbars": (("bus_", "cell_", "screws_term", "screws_tap", "mylar", "rail_", "module_endplates", "g10_floor", "so_deck1"), (), (0, 0, 205), (0.5, -0.9, 0.8), 760, 85, 0.5, 0.7, -0.4),
     "bus_joint": (("bus_", "cell_", "screws_term", "screws_tap", "mylar"), (), (110, -26, 211), (0.5, -0.8, 0.8), 150, 85, 100, 0.75, -0.4),
-    "endplate": (("module_endplates", "cell_", "rail_", "cell_tray", "rods", "rodnuts", "tnuts", "so_deck1", "mylar"), (), (152, -50, 120), (1.0, -0.8, 0.5), 420, 85, 0.5, 0.9, -0.4),
-    "sidestop": (("body_half_B", "side_pads", "module_endplates", "cell_", "rail_", "cell_tray", "rods", "rodnuts"), (), (150, 72, 190), (0.9, -0.8, 0.9), 260, 85, 100, 0.75, -0.3),
+    "endplate": (("module_endplates", "cell_", "rail_", "g10_floor", "rods", "rodnuts", "tnuts", "so_deck1", "mylar"), (), (152, -50, 120), (1.0, -0.8, 0.5), 420, 85, 0.5, 0.9, -0.4),
+    "sidestop": (("body_half_B", "side_pads", "module_endplates", "cell_", "rail_", "g10_floor", "rods", "rodnuts"), (), (150, 72, 190), (0.9, -0.8, 0.9), 260, 85, 100, 0.75, -0.3),
     "harness_front": (None, LIDOFF + SHELL_ + ("side_pads",), (120, -20, 310), (1.0, -0.5, 0.75), 360, 85, 200, 0.75, -0.5),
     "harness_rear": (None, LIDOFF + SHELL_ + ("side_pads",), (-120, 20, 300), (-1.0, -0.5, 0.75), 380, 85, 200, 0.75, -0.5),
     "lid": (("lid", "screws_lid", "panel_", "screws_panel", "pem_lid", "pem_body"), (), (30, 20, 380), (0.5, -0.8, 0.9), 800, 85, 330, 0.65, -0.2),
@@ -302,7 +302,7 @@ def shot(name, ar=0.75):
     import time; t = time.time(); bpy.ops.render.render(write_still=True); print(f"RENDERED {name} {time.time() - t:.0f} s", flush=True)
 
 SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "w_pe_barrel", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
-MODULE = ("cell_", "cell_tray", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_pack", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
+MODULE = ("cell_", "g10_floor", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_pack", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
 if __name__ == "__main__":
     load(); wires(); pixels(); bms_glb(); bms_fuses(); decals(); stage(); print("objects", len(OBJ), flush=True)
     for v in VIEWS:
@@ -335,14 +335,14 @@ if __name__ == "__main__":
             if v in ("current_code", "conv_code"):
                 cp, cn, cx = mat("cc_pos", "#C8241B", 0.75, 0.3, 0.3, None, 0), mat("cc_neg", "#1D5FC4", 0.75, 0.3, 0.3, None, 0), mat("cc_ser", "#D9A03A", 0.85, 0.3, 0.2, None, 0)
                 for n, o in OBJ.items():
-                    m_ = cp if n.startswith(P_) else cn if n.startswith(N_) else cx if n.startswith(X_) and n != "cell_tray" else None
+                    m_ = cp if n.startswith(P_) else cn if n.startswith(N_) else cx if n.startswith(X_) and n != "g10_floor" else None
                     if m_ is not None and not n.startswith(G_) and o.type in ("MESH", "CURVE"): o.data.materials.clear(); o.data.materials.append(m_)
             if v.startswith("conv"):                                   # how the high current reaches the charger and inverter: seen from the rear, +y side
                 C_ = ("charger_npb360", "inverter_nts400p", "term_chg_tb")
-                vis(keep=P_ + N_ + X_ + G_ + C_ + ("relay_body",), hide=("cell_tray",))
+                vis(keep=P_ + N_ + X_ + G_ + C_ + ("relay_body",), hide=("g10_floor",))
                 set_scene(190, (-60, 10, 260), (-1.0, 0.7, 0.6)); sc.view_settings.exposure = -0.2
                 cam((-70, 8, 262), (-1.0, 0.62, 0.62), 900, 85); shot("v17b_12_" + v, 0.68); continue
-            vis(keep=P_ + N_ + X_ + G_, hide=("cell_tray", "bs5191_body~", "contactor~", "nut_ct~")); set_scene(190, (0, 0, 250), (0.4, -1.0, 0.75)); sc.view_settings.exposure = -0.2
+            vis(keep=P_ + N_ + X_ + G_, hide=("g10_floor", "bs5191_body~", "contactor~", "nut_ct~")); set_scene(190, (0, 0, 250), (0.4, -1.0, 0.75)); sc.view_settings.exposure = -0.2
             cam((2, -8, 250), (0.42, -1.0, 0.78), 1010, 85); shot("v17b_11_" + v, 0.6)
         elif v in CLOSE:
             keep, hide, foc, view, dist, lens, zf, ar, expo = CLOSE[v]
@@ -354,11 +354,11 @@ if __name__ == "__main__":
         elif v == "module":
             vis(keep=MODULE); set_scene(0.5, (0, 0, 100), (1.0, -1.0, 0.6)); cam((0, 0, 100), (0.9, -1.0, 0.62), 1400, 85); shot("v17b_06_module")
         elif v == "exploded":
-            vis(keep=MODULE + ("deck1", "screws_deck1")); move({"cell_tray": (0, 0, -110), "mylar_liner": (0, 0, -60), "mylar_cap": (0, 0, 70), "mylar_cap": (0, 0, 62), "rail_": (0, 0, 110), "bus_": (0, 0, 165), "screws_term": (0, 0, 190), "screws_tap": (0, 0, 187), "so_": (0, 0, 225), "deck1": (0, 0, 265), "screws_deck1": (0, 0, 295), "rodnuts": (0, 0, 0), "cell_": (0, 0, 0), "cell_tray": (0, 0, -110)})
+            vis(keep=MODULE + ("deck1", "screws_deck1")); move({"g10_floor": (0, 0, -110), "mylar_liner": (0, 0, -60), "mylar_cap": (0, 0, 70), "mylar_cap": (0, 0, 62), "rail_": (0, 0, 110), "bus_": (0, 0, 165), "screws_term": (0, 0, 190), "screws_tap": (0, 0, 187), "so_": (0, 0, 225), "deck1": (0, 0, 265), "screws_deck1": (0, 0, 295), "rodnuts": (0, 0, 0), "cell_": (0, 0, 0), "g10_floor": (0, 0, -110)})
             # end plates apart
             set_scene(-115, (0, 0, 150), (1.0, -1.0, 0.5)); cam((0, 0, 195), (0.9, -1.0, 0.40), 2000, 85); shot("v17b_07_exploded", 1.1)
         elif v == "feet":
-            vis(keep=("module_endplates", "cell_tray", "body_half", "screws_hold", "rods", "rodnuts", "tnuts", "cell_", "rail_", "so_deck1", "so_studs", "mylar"), hide=())
+            vis(keep=("module_endplates", "g10_floor", "body_half", "screws_hold", "rods", "rodnuts", "tnuts", "cell_", "rail_", "so_deck1", "so_studs", "mylar"), hide=())
             set_scene(-400, (150, -50, 20), (1, -0.8, -0.6)); area((2, -3, -3), (1.4, -0.4, 0), 4, 350); cam((140, -30, 12), (0.75, -0.9, -0.6), 520, 60); shot("v17b_08_feet")
         elif v == "section":
             vis(hide=("w_", "tie_")); set_scene(-20, (0, 0, 180), (0.15, -1.0, 0.2)); section(10.0); cam((0, 0, 184), (0.12, -1.0, 0.16), 1320, 85); shot("v17b_09_section", 0.95)
@@ -381,7 +381,7 @@ if __name__ == "__main__":
                     u = i / (N - 1); e = u * u * (3 - 2 * u); e2 = max(0, (u - 0.35) / 0.65); e2 = e2 * e2 * (3 - 2 * e2)
                     off = {k: (tuple(x * e for x in g) if isinstance(g, tuple) else (0, 0, g * e)) for k, g in G.items()}
                     up = {k: (0, 0, 170 * e2) for k in ("deck", "charger", "inverter", "g10_b", "g10_sb", "bus_mod", "bus_pack", "strap", "sb175", "contactor", "bs2", "bs5", "hw_", "nut_", "bolt_", "shunt", "relay", "term_", "posts_d2", "bay_", "bridge", "bms", "plug", "fuseh", "w_", "tie_", "lug", "ring", "fan", "nuts_fan", "screws_fan", "screws_deck1", "screws_chg", "screws_relay", "screws_d2", "screws_bay", "screws_bridge", "screws_bms", "screws_inv", "screws_sb", "flex", "ntc", "decal", "imd_", "pe_")}
-                    up.update({"rail_": (0, 0, 80 * e2), "mylar_cap": (0, 0, 40 * e2), "bus_A": (0, 0, 110 * e2), "bus_B": (0, 0, 110 * e2), "bus_C": (0, 0, 110 * e2), "screws_term": (0, 0, 125 * e2), "screws_tap": (0, 0, 122 * e2), "so_": (0, 0, 135 * e2), "cell_tray": (0, 0, -60 * e2), "mylar_liner": (0, 0, -30 * e2)})
+                    up.update({"rail_": (0, 0, 80 * e2), "mylar_cap": (0, 0, 40 * e2), "bus_A": (0, 0, 110 * e2), "bus_B": (0, 0, 110 * e2), "bus_C": (0, 0, 110 * e2), "screws_term": (0, 0, 125 * e2), "screws_tap": (0, 0, 122 * e2), "so_": (0, 0, 135 * e2), "g10_floor": (0, 0, -60 * e2), "mylar_liner": (0, 0, -30 * e2)})
                     off.update({k: x for k, x in up.items() if k not in off}); move(off); sc.render.filepath = f; bpy.ops.render.render(write_still=True)
             print("FRAMES", v, flush=True)
         elif v == "corner":

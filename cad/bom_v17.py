@@ -64,14 +64,12 @@ PARTS = [
     ("plate_front", "plate_front (6061 .125, hole grid)", 1, "plate_front", 206.02, "v16.3"),
     ("plate_rear", "plate_rear (6061 .125, full grid)", 1, "plate_rear", 238.95, "live SCS guest quote 2026-11-30, no DFM warning; 4 M3 taps and powder coat not added"),
     ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 54.83, "live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings"),
-    ("cell_tray", "cell_tray (5052 .090, 2 bends, deburred; replaces G10 floor + frame)", 1, "body_half_A", 65.06, "live SCS guest quote 2026-11-30 (matte black powder coat would be $98.35)"),
+    ("g10_floor", "g10_floor (G10 .125, flat)", 1, "g10_plate", 97.15, "scaled; not quoted ⚠️ (v16 .187 floor was 97.15)"),
     ("chg_bracket", "chg_bracket (5052 .063, 1 bend) for the charger side holes", 2, "body_half_A", 8.00, "⚠️ guess, not quoted"),
-    ("top_rail", "top_rail (5052 .090, 1 bend, 2 M4 taps)", 2, "body_half_A", 33.26, "live SCS guest quote 2026-11-30, qty-1 price; taps not added"),
-    ("deck1", "deck1 (G10 .125)", 1, "tray1", 146.70, "live SCS guest quote 2026-11-30, in stock, no DFM warning"),
+    ("deck1", "deck1 (G10 .250)", 1, "tray1", 192.44, "live SCS guest quote 2026-12-01 of the .125 DXF outline at .250; hole-to-edge review noted"),
     ("deck2", "deck2 (G10 .125)", 1, "tray2", 108.41, "live SCS guest quote 2026-11-30 (tie hole moved 6 mm after)"),
     ("g10_bay", "g10_bay (G10 .125)", 1, "g10_plate", 84.58, "live SCS guest quote 2026-11-30, no DFM warning"),
     ("mylar_cap", "mylar_cap (Mylar .010, folded by hand)", 1, "mylar_top", 19.16, "scaled"),
-    ("mylar_liner", "mylar_liner (Mylar .010, folded by hand)", 1, "mylar_top", 19.16, "scaled"),
     ("mylar_spacer", "mylar_spacers (Mylar .010)", 9, "mylar_spacer", 4.57, "v16.3 quote"),
     ("bus_A", "bus_A/B/C (Cu .125)", 3, "bus_ABC", 25.47, "v16.3 quote"),
     ("bus_pack_pos", "bus_pack_pos (Cu .125, 2 bends)", 1, "bus_pack_pos", 46.98, "v16.3 flat price, re-quote bent"),
@@ -84,7 +82,7 @@ PARTS = [
     ("pipe_f", "pipe_f (clear acrylic .118)", 1, "pipe_f", 2.00, "v16.3 quote"),
 ]
 FLOOR = 5.0
-UNCHANGED = ("cell_tray", "top_rail", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
+UNCHANGED = ("module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
 
 def main():
     st = json.load(open(os.path.join(VER, "scs_dxf", "parts.json")))

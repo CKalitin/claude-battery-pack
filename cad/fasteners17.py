@@ -14,7 +14,7 @@ PARTS = {
     "bus_A": ["M6", "tap M3"], "bus_B": ["M6", "tap M3"], "bus_C": ["M6", "tap M3"], "bus_mod_in": ["M8", "M6"], "bus_mod_neg": ["M8"], "bus_mod_pos": ["M8", "M10"],
     "bus_pack_neg": ["M8", "M6", "tap M3"], "bus_pack_pos": ["M10", "M6", "tap M3"], "strap_main": ["M8", "M6"], "g10_bay": ["M4", "M8", "SB175 knurl clearance", "hex pockets are polygons"],
     "deck1": ["M4", "M3"], "deck2": ["M4", "M3", "tie"], "plate_front": ["M4", "vent"], "plate_rear": ["M4", "vent", "fan grid", "tap M3"], "module_endplate": ["M6", "tap M3"],
-    "chg_bracket": ["M3"], "cell_tray": ["M4"], "top_rail": ["M4", "tap M4"], "diffuser_f": ["M3", "air", "edge vent"], "lid": ["M3", "clinch nut M3", "lid button"], "body_half_A": ["tap M4", "M4"], "body_half_B": ["tap M4", "M4"], "mylar_cap": ["pole"]}
+    "chg_bracket": ["M3"], "g10_floor": ["M4"], "diffuser_f": ["M3", "air", "edge vent"], "lid": ["M3", "clinch nut M3", "lid button"], "body_half_A": ["tap M4", "M4"], "body_half_B": ["tap M4", "M4"], "mylar_cap": ["pole"]}
 def rng(tag):
     if tag.startswith("tap "): return [TAP[tag[4:]]]
     if tag in CLEAR: return [CLEAR[tag]]

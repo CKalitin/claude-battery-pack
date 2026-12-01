@@ -251,8 +251,8 @@ def copper_flats(lines):
     lines.append(f"  copper pack Z joggle height {rise_out:.1f} mm {'OK' if 12.9 <= rise_out <= 95 else 'FAIL'}; riser flange pos {130 - 103:.0f}, neg {147.5 - 115:.0f} mm")
 
 # least web (hole to hole, hole to edge) and break-outs, measured on the 2D sections (review pass 2, N3: a hole broke out of deck 2 and no check saw it)
-WEB = {"g10": 1.6, "cu": 2.0, "al": 1.55, "acr": 1.5}
-KIND = {"deck1": "g10", "deck2": "g10", "g10_bay": "g10", "bus_mod_pos": "cu", "bus_mod_neg": "cu", "bus_mod_in": "cu", "bus_A": "cu", "bus_B": "cu", "bus_C": "cu",
+WEB = {"g10x": 1.9, "g10": 1.6, "cu": 2.0, "al": 1.55, "acr": 1.5}
+KIND = {"deck1": "g10x", "deck2": "g10", "g10_bay": "g10", "g10_floor": "g10", "bus_mod_pos": "cu", "bus_mod_neg": "cu", "bus_mod_in": "cu", "bus_A": "cu", "bus_B": "cu", "bus_C": "cu",
         "diffuser_f": "acr", "plate_front": "al", "plate_rear": "al", "module_endplate": "al"}
 FACES = {}
 def edge_rules():
@@ -287,14 +287,12 @@ def v17():
     from_solid("module_endplate", p["module_endplates"].solids()[0], "x", qty=2)
     from_solid("diffuser_f", p["diffuser_f"], "x")
     from_solid("pipe_f", p["pipe_f"], "z")
-    tray_flat(lines); rail_flat(lines); chg_bracket_flat(lines)
-    for n in ("deck1", "deck2", "g10_bay"):
+    chg_bracket_flat(lines)
+    for n in ("deck1", "deck2", "g10_bay", "g10_floor"):
         from_solid(n, p[n], "z")
     pl = Plane.XY.offset(t.Z_CBODY + t.LINER / 2)
     cf = [pl.to_local_coords(f) for f in section(p["mylar_cap"], section_by=pl).faces()]
-    f0 = cf[0] + Pos(0, (65.3 + 101.0) / 2) * Rectangle(2 * t.TRAY_XE, 35.9) + Pos(0, -(65.3 + 101.0) / 2) * Rectangle(2 * t.TRAY_XE, 35.9)
-    face_dxf("mylar_cap", f0.faces(), bends=[((-t.TRAY_XE, s * 65.2, 0), (t.TRAY_XE, s * 65.2, 0)) for s in (-1, 1)])
-    face_dxf("mylar_liner", (Rectangle(2 * t.TRAY_XE, 2 * (65.2 + 34.0))).faces(), bends=[((-t.TRAY_XE, s * 65.2, 0), (t.TRAY_XE, s * 65.2, 0)) for s in (-1, 1)])
+    face_dxf("mylar_cap", cf[0].faces())
     from_solid("mylar_spacer", p["g10_spacers"].solids()[0], "x", qty=9)
     for k in "ABC":
         from_solid(f"bus_{k}", p[f"bus_{k}"], "z")
