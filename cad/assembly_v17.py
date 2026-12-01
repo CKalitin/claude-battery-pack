@@ -79,7 +79,7 @@ NOSWEEP = ("tie_", "screws_", "bolt_", "hw_ct_stud", "hw_sb_stud", "pem_", "w_",
 
 # (step, part prefixes, direction the parts LEAVE along (reverse of insertion), travel mm, note)
 STEPS = [
-    ("0 shell: body halves, rear plate", ("body_half", "plate_rear", "screws_rear", "pem_body_lid"), None, 0, "reference: open body"),
+    ("0 shell: body halves, rear plate", ("body_half", "side_pads", "plate_rear", "screws_rear", "pem_body_lid"), None, 0, "reference: open body"),
     ("1 pack module (bench) lowered into the body", ("cell_", "g10_spacers", "module_endplates", "tnuts", "rods", "rodnuts", "cell_tray", "mylar_liner", "mylar_cap", "rail_neg", "rail_pos",
         "so_deck1", "so_rail_studs", "screws_hold", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap", "flex_ccs",
         "bus_pack_pos", "bus_pack_neg", "bolt_nodeA", "bolt_5191", "panel_standoffs"), UP, 360.0,

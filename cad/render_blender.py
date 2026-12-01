@@ -82,7 +82,7 @@ DIF = lambda: mat("diffuser_acr", "#F4F0E8", 0, 0.35, bevel=0)                  
 LED = lambda: mat("diffuser_glow", "#FFE2B4", 0, 0.4, emit=opt("--glow", 1.6), bevel=0)
 PIPE = lambda: mat("pipe_acr", "#E9EEF0", 0, 0.1, trans=0.6, alpha=0.6, bevel=0)
 def sil(c): return mat("sil_" + c, c, 0, 0.42, 0.05, None, 0)
-TAB = [("body_half", RED), ("lid", RED), ("screws_lid", BLKS), ("plate_", GRA), ("screws", BLKS), ("screws_term", STE), ("screws_tap", STE), ("feet", BLK), ("tie_", lambda: mat("tie", "#16171A", 0, 0.4, 0, None, 0)), ("pem", STE),
+TAB = [("side_pads", BLK), ("chg_pads", BLK), ("chg_brackets", ALF), ("body_half", RED), ("lid", RED), ("screws_lid", BLKS), ("plate_", GRA), ("screws", BLKS), ("screws_term", STE), ("screws_tap", STE), ("feet", BLK), ("tie_", lambda: mat("tie", "#16171A", 0, 0.4, 0, None, 0)), ("pem", STE),
        ("cell_tray", ALF), ("rail_", ALF), ("cell_", PET), ("g10", G10), ("deck", G10), ("mylar", MYL), ("module_endplates", ALU), ("rods", STE), ("rodnuts", STE), ("tnuts", STE),
        ("so_", BRA), ("bus_", COP), ("strap_main", COP), ("flex", lambda: mat("kapton", "#C9791B", 0, 0.3, 0.3, None, 0)), ("posts_d2", NYL), ("bay_standoffs", NYL), ("bms_posts", NYL),
        ("bms_standoffs", BRA), ("bms_pcb", PCB), ("bms_esp32", STE), ("bms_", BLK), ("charger", CASE), ("inverter", CASE2), ("fan", BLK), ("nuts", STE), ("nut_", STE), ("term_", BLK), ("relay_body", BLK), ("relay_", STE),

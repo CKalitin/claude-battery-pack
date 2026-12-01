@@ -793,9 +793,14 @@ D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (95.9, -26.0), (115.0, 74.0)]    
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
+SIDE_TAB = (138.0, 156.0, 81.3)                                    # D52: deck-1 corner tabs |x| 138...156 out to y ±81.3 (drops past the body lips: inner 81.6 at z 324.6)
+SIDE_PAD = (147.0, 6.35, 3.5, 220.0)                               # 4 stick-on rubber bumpers Ø12.7 x 3.5 on the walls (inner ±85.4): face ±81.9, 0.6 off the tabs; size from memory ⚠️
 D1Y = FY                                                         # ±79; ±81.9 side stop tried 2026-11-30 and reverted: FE shows the floor alone is enough (fe_side*.py)
 def deck1():
     t = box(-FX, FX, -D1Y, D1Y, Z_DECK1, Z_D1)
+    for sx in (-1, 1):
+        a, b_ = sorted((sx * SIDE_TAB[0], sx * SIDE_TAB[1]))
+        t += box(a, b_, -SIDE_TAB[2], SIDE_TAB[2], Z_DECK1, Z_D1)
     for (x0, x1, y0, y1) in (NEG_CUT, POS_CUT):
         t -= box(x0, x1, y0, y1, Z_DECK1 - 1, Z_D1 + 1)
     for x in ep_x:
@@ -811,6 +816,11 @@ def deck1():
 
 TIE_X = (-96.0, -47.0, -10.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up)
 SHELF = (-104.0, 10.0, -33.2)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
+def side_pads():
+    """4 rubber bumpers stuck inside the walls at deck-1 height: side stops for the module (D52)."""
+    x, r, h, z = SIDE_PAD
+    return Compound([cyl_y(sx * x, *sorted((sy * (W / 2 - T), sy * (W / 2 - T - h))), z, r) for sx in (-1, 1) for sy in (-1, 1)])
+
 def tie_holes():
     """Pairs of Ø3.2 holes each side of the shelf wires."""
     return [(x, y) for x in TIE_X for y in (-23.0, -29.9)]
@@ -1041,7 +1051,7 @@ def build(harness=True):
     p["screws_deck1"] = deck1_screws()
     p["charger_npb360"] = charger()
     p.update(charger_tb())
-    p["screws_chg"] = charger_screws(); p["chg_brackets"] = chg_brackets(); p["chg_pads"] = chg_pads()
+    p["side_pads"] = side_pads(); p["screws_chg"] = charger_screws(); p["chg_brackets"] = chg_brackets(); p["chg_pads"] = chg_pads()
     p.update(relay())
     p["posts_d2"] = d2_posts()
     p["screws_d2_bot"] = d2_screws_bottom()

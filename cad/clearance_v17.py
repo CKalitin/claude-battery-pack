@@ -28,7 +28,8 @@ CHASSIS = ("body_half", "lid", "plate_front", "plate_rear", "screws_front", "scr
            "inverter_nts400p", "screws_inv", "screws_fan", "panel_standoffs", "screws_panelmount", "screws_panel",
            "panel_pushbutton")
 # footprint exemptions (outside x ±156, y ±79 above the cells), each with its reason
-SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "screws_lid", "pem_", "feet", "screws_hold")
+SIDE_STOP = ("deck1",)                                             # corner side stops, Chris on MB-10 2026-12-01 (D52): y to ±81.3 only
+SHELL = ("side_pads", "body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "screws_lid", "pem_", "feet", "screws_hold")
 FRONT_ZONE = ("ledboard", "diffuser", "pipe_f", "antenna", "panel_standoffs", "panel_spacers", "screws_panelmount", "plug_led")
 FRONT_WIRES = ("w_h4_led", "w_h7_coax", "w_a3_pe", "w_pe_barrel", "tie_w_a3")                     # end on front-zone parts / the front-plate PE screw
 REAR_WALL = ("flex_ccs", "fan_4020", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b")                                              # rear-wall hardware behind x -156
@@ -90,7 +91,7 @@ def main(parts=None):
             continue
         over = max(bb.max.X - t.FX, -t.FX - bb.min.X, bb.max.Y - t.FY, -t.FY - bb.min.Y)
         if over > 0.05:
-            tag = next((n for n, pre in (("front zone", FRONT_ZONE), ("wire to front zone", FRONT_WIRES), ("rear wall", REAR_WALL), ("lid", LID_TOP)) if k.startswith(pre)), None)
+            tag = next((n for n, pre in (("front zone", FRONT_ZONE), ("wire to front zone", FRONT_WIRES), ("rear wall", REAR_WALL), ("lid", LID_TOP), ("side stop, MB-10", SIDE_STOP if bb.max.Y <= 81.35 and bb.min.Y >= -81.35 and bb.max.X <= t.FX + 0.05 and bb.min.X >= -t.FX - 0.05 else ())) if k.startswith(pre)), None)
             (notes.setdefault(tag, []) if tag else viol).append(f"{k} (+{over:.2f} mm: x {bb.min.X:.1f}..{bb.max.X:.1f}, y {bb.min.Y:.1f}..{bb.max.Y:.1f})")
     ok &= not viol
     out.append(f"--- footprint above the cells (x ±{t.FX:.0f}, y ±{t.FY:.0f}): {'PASS' if not viol else 'FAIL'}")
