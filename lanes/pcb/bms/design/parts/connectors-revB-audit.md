@@ -1,5 +1,7 @@
 # Rev B connector and flex-tail audit (2026-11-30, asked by main-battery)
 
+⚠️ **Layout A (BMS rev C, 2026-12-01) supersedes the positions in section 3:** J203 x 82.5…97.4, J204 14.8…21.3, J205 97.6…108.3, all on the −y edge. J203 (2×3, unfused B+) and J205 (2×2) are neighbours with courtyards 0.2-0.3 mm apart and plugs about 1.3 mm apart; whether a 2×2 plug can seat in the 2×3 header is not decided here, so bring-up must check it before power. See `../../hw/mech-report.md`.
+
 Sources: Hirose FH12 catalog (local PDF, pp. 2, 6, 10, 15, 16) ✓; Molex 55690002-SD rev A2 ✓; hw/bms.kicad_pcb md5 24a82849 ✓. Molex PS-5556-001 (forces, cycles) is **not in hand** ⚠️.
 
 ## 1. J201, FH12-12S-0.5SH(55)

@@ -1,10 +1,11 @@
 # pcb status
 
-Current task: waiting on replies; layout A, LED REV B and flex tail 2 live and quoted (PCB-7)
+Current task: none (docs, fab checks done); waiting on quotes and replies (PCB-7)
 Blockers: Liam and Zep: replies
 Next step: read PCBWay's audit result (1-2 days), Liam and Zep replies, then bring the order choice to Chris
 
 Last result: cart quotes BMS 277.94, LED 618.68 (PCBWay, parts excluded), flex 207.71 (NextPCB); nothing ordered
+Idle-ok: PCBWay audit (1-2 days), Liam and Zep replies, Chris on MB-16 (main-battery); no order allowed, until replies arrive (checked each checkpoint)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

@@ -52,3 +52,5 @@
 - **R 1 tab roots on the flex** weren't done: they close holes in the generated outline.
 - **W3 length convention (closed 2026-12-01: 142 mm lead, wide-path count):** B+ board copper is 27.8 mm by the shortest path and 35.0 (F) / 32.5 (In2) by a 1.4 mm wide path. 147 + 35 = 182 > 178, so the lead goes to 142 mm if main-battery agrees.
 - Silk "GV14 COIL: OUT FIRST" became "GV14 COIL" (J203 is no longer next to it). DRC plants need `--all-track-errors`, or KiCad hides hits.
+- **Keystone 3517 clip (drawing):** Keystone catalog M60 p. 44 (2013, Farnell copy 1703966.pdf): height above board 8.7 mm (.343), legs 3.6, spring width 6.3, base 6.4, overall leg span 6.8 mm. No tolerances given, spring flare not dimensioned. Supersedes the reseller figures (8.73, 8.96). The clip rule areas (7.45 × 7.6 mm) cover 6.8 × 6.4.
+- BMS, LED and flex Gerbers re-plotted 2026-12-01 and compared: 29 layers match the live boards, zips match the folders.
