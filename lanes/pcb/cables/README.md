@@ -50,11 +50,11 @@
 
 ## Open decisions
 main-battery:
-1. Final lengths from the CAD run, and where length is measured for ring and receptacle ends.
-2. LED cable: model 230 + 50 = 280 mm; the mis-mate rule says ≤ 230 mm, which leaves 0 mm slack.
-3. 2151 studs: P1b/P3 list a 3/8 in ring, LOAD+ lists M8 on the same inverter stud.
+1. Final lengths (these are provisional); model lengths start at the ring barrel outer end (main-battery), ring-included maxima B+ 150, LOAD+ 110, AC sense 150.
+2. LED cable: settled 240 mm (main-battery 2026-12-01).
+3. Studs: M8 everywhere (main-battery 2026-12-01, from a search summary; confirm on the part).
 4. Wire gauge for CN301: 22 AWG (H3 says 20; the XH crimp stops at 22).
-5. Fan lead: 110 mm, 120 mm (review pass 7) or full 305 mm; correct H6 to 3 leads.
+5. Fan lead: settled 305 mm as supplied, uncut; correct H6 to 3 leads.
 6. Relay position and 90° receptacles for P1a/P1b; piggyback fit.
 7. Lid inlet, outlet and button part numbers; mains sleeve; earth joints.
 8. Charger screw-terminal wire range and V+/V− order.

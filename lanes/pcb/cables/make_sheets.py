@@ -14,7 +14,7 @@ XH = "JST SXH-001T-P0.6"
 M8_18 = "M8 ring, 18 AWG, MPN OPEN"
 M8_10 = "M8 ring, 10 AWG, MPN OPEN"
 FER = "bootlace ferrule, 10 AWG, MPN OPEN"
-R38 = "3/8 in ring, 10 AWG, 90 deg barrel up, MPN OPEN"
+R38 = "M8 ring, 10 AWG, 90 deg barrel up, MPN OPEN"
 TW = "18 AWG 105C thin-wall, OD <= 1.85 mm"
 S20 = "20 AWG 105C, OD <= 1.85 mm"
 S22 = "22 AWG 105C, OD <= 1.85 mm"
@@ -29,8 +29,8 @@ C("C01", "Shunt, J2 (H1)", "PROVISIONAL", H(8, "J2"), "Stripped and tinned ends 
   [(str(i), n, n, S22, c, "170 " + P, T, "strip + tin") for i, n, c in [(1,"VDD (+5V)","red"),(2,"PIN8 (BMS open)","violet"),(3,"MISO","blue"),(4,"SCK","yellow"),(5,"VSS (GND)","black"),(6,"NSS","white"),(7,"MOSI","green"),(8,"OC / PIN7","grey")]],
   ["Circuit numbers are those moulded on the Molex housing. Pin map: Chris 2026-11-30; BMS board pads checked 2026-12-01.", "Tag each free end with its net name. Module pad locations are not specified here; who solders this end is OPEN."], "SHUNT J2", TIE),
 C("C02", "Power taps, J3 (H2)", "PROVISIONAL", H(6, "J3"), "Three separate ring tails",
-  [("2","B+","strap-top nut",TW,"red","140 MAX incl. ring "+P,T,M8_18),("4","LOAD+","2151 inverter stud",TW,"red / white stripe","85 MAX incl. ring "+P,T,M8_18),("6","GND (node A)","node-A nut",TW,"black","350 "+P,T,M8_18),("1, 3, 5","EMPTY","-","-","-","-","none","none")],
-  ["B+ and LOAD+ are UNFUSED pack taps up to the BMS board: 140 and 85 mm are hard maxima (W3: ordered length + board copper <= 178; B+ 140 + 23 = 163). Length tolerance PROPOSED +0/-5 mm on both.", "No inline fuse or holder on any wire (Chris 2026-12-01); fuses F201/F202 are on the BMS board."], "POWER J3  -  red; each tail: B+ / LOAD+ / GND", TIE+"; heat shrink over each ring barrel"),
+  [("2","B+","strap-top nut",TW,"red","150 MAX incl. ring "+P,T,M8_18),("4","LOAD+","2151 inverter stud",TW,"red / white stripe","110 MAX incl. ring "+P,T,M8_18),("6","GND (node A)","node-A nut",TW,"black","350 "+P,T,M8_18),("1, 3, 5","EMPTY","-","-","-","-","none","none")],
+  ["B+ and LOAD+ are UNFUSED pack taps up to the BMS board: 150 and 110 mm are hard maxima (W3: ordered length + board copper <= 178; B+ 150 + 23 = 173, LOAD+ 110 + 37 = 147). Length tolerance PROPOSED +0/-5 mm on both.", "No inline fuse or holder on any wire (Chris 2026-12-01); fuses F201/F202 are on the BMS board."], "POWER J3  -  red; each tail: B+ / LOAD+ / GND", TIE+"; heat shrink over each ring barrel"),
 C("C03", "IMD chassis reference (H2b)", "PROVISIONAL", "M3 ring (to BMS plated hole H201)", "M4 ring (rear-plate -y top screw)",
   [("ring","CHASSIS","ring","22 AWG 105C","green/yellow","150 "+P,"M3 ring, 22 AWG, MPN OPEN","M4 ring, 22 AWG, MPN OPEN")],
   ["One end is at H201, NOT at any J3 pin. J3-4 is LOAD+: building it there would put LOAD+ on the shell."], "CHASSIS H201", "heat shrink over both barrels"),
@@ -38,7 +38,7 @@ C("C04", "GV14 coil, J4 (H3)", "BLOCKED", H(2, "J4"), "Consigned part: Sensata G
   [("1","X1 (+)","red lead of GV14","supplied by part, gauge unread","red","380 as supplied",T,"part"),("2","X2 (-)","black lead of GV14","supplied by part, gauge unread","black","380 as supplied",T,"part")],
   ["Vendor crimps 39-00-0038 on the part's own leads and fits the housing. Needs the part consigned, or its lead gauge and insulation OD to prove the crimp fits.", "No external diode: Sensata forbids one.", "About 225 mm of slack is not routed in CAD."], "GV14 COIL J4 (distinct colour)", "none on the part's leads"),
 C("C05", "Charger relay + AC sense, J6 (H3, H5)", "PROVISIONAL", H(6, "J6"), "TE V23134-B1052-C642 tabs, 6.3 x 0.8 mm (TE Rev 0217 p.3)",
-  [("1","COIL + (B+)","86",S20,"yellow","160 "+P,T,QC),("3","COIL - (drive)","85",S20,"yellow / black stripe","160 "+P,T,QC),("5","AC_SENSE","30 (piggyback)",TW,"yellow / red stripe","135 MAX incl. terminal "+P,T,"6.3 x 0.8 mm PIGGYBACK receptacle, MPN OPEN"),("2, 4, 6","EMPTY","-","-","-","-","none","none")],
+  [("1","COIL + (B+)","86",S20,"yellow","160 "+P,T,QC),("3","COIL - (drive)","85",S20,"yellow / black stripe","160 "+P,T,QC),("5","AC_SENSE","30 (piggyback)",TW,"yellow / red stripe","150 MAX incl. terminal "+P,T,"6.3 x 0.8 mm PIGGYBACK receptacle, MPN OPEN"),("2, 4, 6","EMPTY","-","-","-","-","none","none")],
   ["Pin 30 also carries P1a's receptacle: the piggyback must leave its tab free for P1a. Fit beside 85/86 is NOT measured.", "AC_SENSE length tolerance PROPOSED +0/-5 mm. Mark each tail 86 / 85 / 30. No fuse on the wire; 100 k is on the board."], "RELAY J6 (yellow); tails 86 / 85 / 30", TIE+"; insulating boots on all receptacles"),
 C("C06", "Inverter remote, J7 (H3)", "PROVISIONAL", H(2, "J7"), "JST XHP-2 (to NTS-400P CN301)",
   [("1","INV_CN301_A","1",S22,"white","170 "+P,T,XH),("2","INV_CN301_B","2",S22,"brown","170 "+P,T,XH)],
@@ -47,23 +47,23 @@ C("C07", "Lid button, J8 (H4)", "BLOCKED", H(2, "J8"), "OPEN: button part not ch
   [("1","BTN","OPEN",S22,"blue","310 incl. 150 loop "+P,T,"OPEN"),("2","GND","OPEN",S22,"black","310 incl. 150 loop "+P,T,"OPEN")],
   ["Cannot be quoted as finished until the button and its terminals are chosen. A stripped end is a possible fallback, but then somebody wires it at home (against W1)."], "BUTTON J8", TIE+"; 150 mm service loop at the lid end"),
 C("C08", "LED board, J5 (H4)", "PROVISIONAL", H(4, "BMS J5"), H(4, "LED board J1"),
-  [("1","5V switched","1",S22,"red (orange tag)","280 "+P,T,T),("2","DATA","2",S22,"orange","280 "+P,T,T),("3","GND","3",S22,"black (orange tag)","280 "+P,T,T),("4","GND","4",S22,"black (orange tag)","280 "+P,T,T)],
-  ["1:1, same circuit number at both ends (pads read from bms.kicad_pcb and led.kicad_pcb, 2026-12-01).", "CONFLICT: model 230 + 50 slack = 280 ordered, but the mis-mate rule caps this cable at 230, leaving no slack. Owner decides; do not build until resolved."], "LED ONLY, 2 x 2, J5 (orange)", TIE),
+  [("1","5V switched","1",S22,"red (orange tag)","240 "+P,T,T),("2","DATA","2",S22,"orange","240 "+P,T,T),("3","GND","3",S22,"black (orange tag)","240 "+P,T,T),("4","GND","4",S22,"black (orange tag)","240 "+P,T,T)],
+  ["1:1, same circuit number at both ends (pads read from bms.kicad_pcb and led.kicad_pcb, 2026-12-01).", "240 ordered (main-battery 2026-12-01): about 10 mm slack over the 230 model; J3 is within reach, so colour and label carry the mis-mate risk."], "LED ONLY, 2 x 2, J5 (orange)", TIE),
 C("C09", "Inverter fan (H6)", "BLOCKED", "Consigned part: Sunon MF40201VX-1000U-G99, own leads UL1007 26 AWG, 305 +/-10 mm", "JST XHP-3 (to NTS-400P CN100)",
-  [("red","+12V","1","26 AWG, part","red","110 (cut from 305) "+P,"part",XH),("black","-V","2","26 AWG, part","black","110 (cut from 305) "+P,"part",XH),("yellow","fan output (3rd wire, FG)","NOT FITTED","26 AWG, part","yellow","insulate and fold back","part","none")],
-  ["Yellow is an FG (tach) OUTPUT. CN100-3 is the inverter's PWM signal OUTPUT. Never join them: cavity 3 stays empty.", "Leads: Sunon D04111330G-01 p.6, 8. Vendor needs the fan. Decide 110 mm, 120 mm (review pass 7) or the full 305 mm: repo rule is not to cut purchased parts' leads at home."], "FAN CN100", "none"),
+  [("red","+12V","1","26 AWG, part","red","305 as supplied "+P,"part",XH),("black","-V","2","26 AWG, part","black","305 as supplied "+P,"part",XH),("yellow","fan output (3rd wire, FG)","NOT FITTED","26 AWG, part","yellow","insulate and fold back","part","none")],
+  ["Yellow is an FG (tach) OUTPUT. CN100-3 is the inverter's PWM signal OUTPUT. Never join them: cavity 3 stays empty.", "Leads: Sunon D04111330G-01 p.6, 8. Vendor needs the fan. Full 305 mm as supplied, surplus tied up (main-battery 2026-12-01): do not cut."], "FAN CN100", "none"),
 C("C10", "P1a charger + to relay", "BLOCKED", "Ferrule (NPB-360-12TB V+ screw terminal)", "Relay pin 30, 6.3 x 0.8 mm",
   [("V+","CHG +","30",P10,"red","200 "+P,FER,"6.3 x 0.8 mm receptacle for 10 AWG, MPN OPEN")],
   ["Charger screw-terminal wire range, V+/V- order and location are unconfirmed. Receptacle must mate with C05's piggyback and rate 20 A continuous.", "Review pass 10: the P1a/P1b FASTON pull is refused as drawn; main-battery may move the relay or use 90 deg receptacles."], "P1a CHG+ RELAY 30", "insulating boot; heat shrink"),
 C("C11", "P1b relay to 2151 charger stud", "BLOCKED", "Relay pin 87, 6.3 x 0.8 mm", "Ring (2151 charger stud)",
   [("87","CHG + fused","stud",P10,"red","330 "+P,"6.3 x 0.8 mm receptacle for 10 AWG, MPN OPEN",R38)],
-  ["Stud size conflict: harnesses.md gives 3/8 in here, M8 for LOAD+ on the 2151 inverter stud.", "Same review pass 10 hold as C10 (bend 1.9 x OD at the FASTON)."], "P1b RELAY 87", "insulating boot; heat shrink"),
+  ["Studs M8 (5/16 in) per main-battery 2026-12-01, from a search summary of the maker page, not confirmed on the part.", "Same review pass 10 hold as C10 (bend 1.9 x OD at the FASTON)."], "P1b RELAY 87", "insulating boot; heat shrink"),
 C("C12", "P2 charger -", "PROVISIONAL", "Ferrule (NPB-360-12TB V- screw terminal)", "Ring (shunt node B, M8)",
   [("V-","CHG -","node B",P10,"black","220 "+P,FER,M8_10+", 90 deg")],
   ["Charger screw-terminal wire range unconfirmed, so the ferrule is too."], "P2 CHG-", "heat shrink over the barrel"),
 C("C13", "P3 inverter +", "PROVISIONAL", "Anderson 1327 red, PP45", "Ring (2151 inverter stud)",
   [("TB1 red","INV +","stud",P10,"red","320 "+P,"Anderson 261G2-LPBK",R38)],
-  ["Mates per NTS-400P-SPEC; TB1 not checked on the unit. 41 A, 50 A MRBF. 261G2-LPBK takes 10-14 AWG.", "Stud size conflict: same stud as LOAD+ (M8) but listed as 3/8 in. Review pass 10 also wants about +25 mm here."], "P3 INV+", "heat shrink over the ring barrel"),
+  ["Mates per NTS-400P-SPEC; TB1 not checked on the unit. 41 A, 50 A MRBF. 261G2-LPBK takes 10-14 AWG.", "Stud M8 (main-battery 2026-12-01, not confirmed on the part). Pass 10 bend: 1.4 x OD, listed, not fixed."], "P3 INV+", "heat shrink over the ring barrel"),
 C("C14", "P4 inverter -", "PROVISIONAL", "Anderson 1327G6 black, PP45", "Ring (shunt node B, M8)",
   [("TB1 black","INV -","node B",P10,"black","210 "+P,"Anderson 261G2-LPBK",M8_10)],
   ["TB1 not checked on the unit."], "P4 INV-", "heat shrink over the ring barrel"),
