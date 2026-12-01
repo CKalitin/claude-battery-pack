@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: final quotes for the main order (flex with necks, LED at JLCPCB, BMS at PCBWay)
-Blockers: PCBWay: BMS file review; main-battery: diffuser hole for the LED fuse
-Next step: running: pcb-PCB-11-pcbway, pcb-PCB-7-jlc; paused for usage (ops): pcb-PCB-7-fuse, pcb-PCB-9-nextpcb-flex; then one fab table for PCB-11
+Blockers: PCBWay: BMS assembly audit and parts price
+Next step: pcb-PCB-7-jlc result; pcb-PCB-7-fuse resumed; pcb-PCB-9-nextpcb-flex queued (max 2 helpers, ops)
 
-Last result: sim posted (PCB-7); NextPCB BMS 668.86 USD, 19-29 working days, so BMS to PCBWay by Chris rule; helpers running
+Last result: PCBWay LED 619.94 USD for 5 without parts (JLCPCB 220.87 with parts); BMS boards passed PCBWay review
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
