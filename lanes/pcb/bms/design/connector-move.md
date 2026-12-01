@@ -8,3 +8,10 @@ Work plan (board md5 066c80a9 is the base; copies only until the gates pass):
 3. eFuse group (U1201, U1202, D1201, C1201-C1205, R1201, R1203, R1204): either stays at x -14...3 with a long LED_5V_SW run, or goes to R911's old slot x 58...68, y 44...62 (10 x 18 mm, about 167 mm2 needed). Second choice first: shorter 2.8 A copper, next to the buck.
 4. Rip and re-route the right part; widths for 2.8 A LED, 5.5 A coil and B+ as in the rules; then DRC, clearance (meas_zones.py), W3 measurement, net comparison, gates, fresh independent review, fab files.
 Not started: routing. Risks to check: H202 screw head at (105, 38) vs J205 body (y >= 42.7), creepage at the LOAD_P/B+ nodes, heat of R911 beside parts.
+
+## Done on a copy, 2026-12-01 (gen/pass5/step1_place.py; not live)
+- J203/J204/J205 at the locked positions; F201 turned 180 deg and 3.5 mm down, D902 9.9 mm up, F202 left as is (LOAD_P end already on the left); R911 vertical at (43.0, 27.0), pin 1 down (the only clear spots found, 1.08 mm to foreign copper); Q902, R910, C904 up 0.9 / 1.0 / 0.5 mm out of J203's courtyard.
+- eFuse group stays; LED_5V_SW runs 3 mm on B.Cu along the bottom edge (about 110 mm, 14 mohm, 40 mV at 2.8 A) to J205 pin 1.
+- B+ pour re-cut on F.Cu and In2: J203.2 to F201's near clip 20.4 mm straight (W3 limit 22 with 156 ordered).
+- DRC 0 errors before routing; 13 open connections for the router (LOAD_P, Q902-D, GV14_X2, LED_DATA_5V, Pin_4, two stubs).
+
