@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: BMS layout A independent review running (PCB-15); LED REV B silk + fab files queued
+Current task: independent reviews running: BMS layout A (PCB-15), flex tail 2 (PCB-7); LED REV B files queued behind main-battery's run
 Blockers: main-battery: re-run with R911's box; Liam and Zep: replies
 Next step: fix review findings, take layout A live after main-battery's run, fab files, cable lengths
 
