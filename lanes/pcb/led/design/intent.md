@@ -27,5 +27,5 @@ Purpose: 309 RGB pixels behind the pack's front grille (SOC bar, digits, "WE WIL
 - Data: all on F.Cu. 5 V: F.Cu strips + 83 B.Cu bridges ≤ 2.2 mm (Chris: no empty islands), most via ends doubled. GND: one B.Cu plane behind F1; GND_IN pour at J1.
 - Drop (led_drop.py, 0.25 mm grid, 2.0 A): 5 V 33 mV worst, GND 3 mV. Modelled, not measured.
 - Edge rules: power copper ≥ 1.0 mm (2.0 at notches); data traces ≥ 0.5 mm. **Exceptions:** pours and 5 V/GND traces near the side notches down to 0.83 mm (gate allows 0.69); pour 0.9 mm above both side notches at pixels (20, 0), (20, 20).
-- 271 air holes drilled, 5 more as open arcs in the outline (of 277 nodes, (32,1) dropped); four holes Ø4.6.
+- 267 air holes Ø6.0 (of 277 nodes: (32,1) at the header and the nine tower17 drops at the notches); plain outline, no arcs.
 - Not done: second review, fab files, fab quote, coil-lead and lead-bend confirmation for F1 and J1.

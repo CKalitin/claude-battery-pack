@@ -3,7 +3,7 @@
 | # | Finding | Action |
 |---|---|---|
 | M1 | Pack GND 0.45 mm from M3 shanks, under metal hexes | ✓ copper-free 5 mm round H1-H4 both layers; main-battery makes standoffs, spacers, screws nylon. Notch tabs (chassis) stay within 7 mm of copper (0.9 mm): pours pulled back 1.5 mm (0.9 mm above the right notch, where the pixel pads are 1.4 mm away anyway); tabs get Kapton ⚠️ **main-battery puts this exception to Chris** |
-| M2 | 5 air holes break the outline, 4 thin webs | ✓ merged into Edge.Cuts; (18,1) (18,19) (20,1) (20,19) now Ø4.6 (web ≥ 1 mm) |
+| M2 | 5 air holes break the outline, 4 thin webs | ✓ all nine dropped (main-battery), plain outline |
 | M3 | J1 joints 0.25-0.40 mm from pixels and caps | ✓ C1, C310 moved; J1 pads Ø2.5. LED1 0.45 and LED41 0.98 mm: iron ≤ 260 °C, mask the pixel, solder J1 first (fab note) ⚠️ |
 | M4 | No fiducials, rails | ✓ 3 fiducials; 5 mm rails on the long sides, mouse-bite tabs clear of the notches (fab note) |
 | m1 | Parity issues | ✓ led_names.py, library ID on pixels ⚠️ re-run parity |

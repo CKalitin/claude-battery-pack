@@ -9,6 +9,6 @@
 | m2 | Silk | pin digits at J1, F1 rating, 2.8 A |
 | m3 | R1: 17.8 mA vs ±20 mA I_OK, 11 % margin | 820 Ω: ≈ 15.1 mA, 0.19 W in a 1206 |
 | m4 | Stale numbers | being corrected |
-| m5 | tower17 near_notch drops nine holes | told main-battery |
+| m5 | tower17 near_notch drops nine holes | main-battery: board drops all nine (267 holes, plain outline) |
 | m6 | F1 overhang | axis moved 0.4 mm in; body to ≈ −79.7 |
 | m7 | Fab notes (silk, peg, iron) | being corrected |

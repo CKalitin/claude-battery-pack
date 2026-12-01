@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board: empty copper strips joined (83 bridges, all 2.2 mm or less), gates pass; second review running
+Current task: LED board: review 2 fixes (fuse bypass, spokes, stricter gates), nine holes dropped, re-routing
 Blockers: none (PCBWay BMS file review is pending, parts price not in, but it stops no work)
 Next step: act on review 2, then NextPCB quote (no order). Fallback: PCBWay BMS total
 Last result: LED board render sent; 5 V drop 33 mV at 2 A, bridges 64 -> 83 but longest 17.6 -> 2.2 mm

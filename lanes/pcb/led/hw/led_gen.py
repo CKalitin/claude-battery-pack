@@ -21,9 +21,9 @@ def mask():
     return m
 SK = {(0, 0), (0, 20), (0, 10), (19, 0), (19, 20)} | mask()
 LIT = {(k, j) for k in range(ROWS) for j in range(COLS) if (k, j) not in SK and (k + j) % 2 == 0}
-DROP = {(32, 1)}                                          # air holes under the header pads
+DROP = {(32, 1)} | {(0, 1), (0, 9), (0, 11), (0, 19), (1, 10), (18, 1), (18, 19), (20, 1), (20, 19)}   # header pad; the nine that tower17 drops at the notches (main-battery)
 AIR = [(k, j) for k in range(ROWS) for j in range(COLS) if (k, j) not in SK and (k + j) % 2 == 1 and (k, j) not in DROP and abs(node(k, j)[0]) + 4 <= 80]
-assert len(LIT) == 309 and len(AIR) == 276, (len(LIT), len(AIR))
+assert len(LIT) == 309 and len(AIR) == 267, (len(LIT), len(AIR))
 STAND = [(s * 6 * PT, 40 + k * PT) for s in (-1, 1) for k in (8, 16)]
 HY, HZ = -57.4 - 2 * PT, 289.9                                 # y -72.96: clear of the GV14 (main-battery)
 # ---------- chain: zigzag over row pairs, top to bottom
@@ -118,7 +118,7 @@ def fuse():
     f = pcbnew.FootprintLoad(os.path.join(os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else HERE, "led.pretty"), "SPT_5x20_pigtail"); f.SetReference("F1"); f.SetValue("5A 0001.2511.PT"); f.SetFPID(pcbnew.LIB_ID("led", "SPT_5x20_pigtail")); b.Add(f); f.SetPosition(P(FX, (FZ1 + FZ2) / 2)); f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
     for p in f.Pads():
         p.SetNet({"1": GIN, "2": G}[p.GetNumber()])
-        if p.GetNumber() == "2": p.SetLocalThermalSpokeWidthOverride(MM(1.5)); p.SetLocalThermalGapOverride(MM(.3))
+        if p.GetNumber() == "2": p.SetThermalGap(MM(.3)); p.SetLocalThermalSpokeWidthOverride(MM(1.5))
     f.Value().SetVisible(False); f.Reference().SetVisible(False)
 fuse()
 trk(GIN, 2.4, [(-70.86, 284.4), (-75.06, 284.4)], B); trk(GIN, 2.4, [(-75.06, 284.4), (FX, FZ1)], B)
@@ -269,7 +269,7 @@ for _hy, _hz in STAND:
     b.Add(k)
 zone(V5, F); zone(G, B)
 kz = pcbnew.ZONE(b); kz.SetLayer(B); kz.SetNet(GIN); kz.SetLocalClearance(MM(.3)); kz.SetMinThickness(MM(.25)); kz.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); kz.SetAssignedPriority(5); o = kz.Outline(); o.NewOutline()
-for y, zz in ((-78.9, 271.4), (-73.4, 271.4), (-73.4, 279.0), (-69.2, 279.0), (-69.2, 286.4), (-78.9, 286.4))   # reaches under the fuse end cap, so no GND copper lies there: o.Append(P(y, zz))
+for y, zz in ((-78.9, 271.4), (-73.4, 271.4), (-73.4, 279.0), (-69.2, 279.0), (-69.2, 286.4), (-78.9, 286.4)): o.Append(P(y, zz))
 b.Add(kz)
 ds.m_MinResolvedSpokes = 1
 # ---------- every track and via must touch only pads of its own net (KiCad re-labels copper that touches a pad, which hides a short)
