@@ -86,7 +86,7 @@ Shell first: body halves, rear plate. Then top-down:
 - **Lid off, pack isolated (Z-strap out): never plug or unplug live** (Molex note, pcb). GV14 COIL (J4) comes out first; J3/J4 sit 3 mm apart.
 - **Joint bolts** (pass 5 M1): three hang from their pockets on tape until the nuts are on. Put a bead of epoxy round each hex head in its pocket on the bench (foot M6, node B M8, 2151 M10) so the Z-strap's foot bolt can't drop when its nut comes off. Let it cure before the plate is flipped. The two flange bolts (node A, 5191): Kapton only, hold the thread end with pliers; they sit over the cell area, so lay a sheet of Mylar under the deck-1 window while working.
 - **Buy ISO 4017 bolts, M10 = 16 mm across flats** (DIN 933 M10 is 17 and won't enter the pocket).
-- ⚠️ **No torque table yet for any joint.** Datasheet values in hand: GV14 10 N·m max; Blue Sea 75 in-lb (8.5 N·m, web). MRBF and 5191 values conflict with Eaton's 12 N·m: resolve before assembly.
+- **Torque table:** `docs/torque.md` (first version, nothing measured). ⚠️ SB175 studs, Tesla shunt thread and the Eaton MRBF sheet are unresolved.
 
 ## Copper (1/8″ C110) at 175 A continuous / 210 A
 | Narrowest section | mm² | A/mm² @ 175 / 210 |
