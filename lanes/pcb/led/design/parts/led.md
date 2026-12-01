@@ -15,5 +15,5 @@ Consequences:
 - **Power-up lights the blue die of every pixel** (p 1): 309 × (5 + 1) = 1.85 A until the first frame. Under the 2.39 A eFuse minimum, so it starts; firmware must send black at once (a frame is 309 × 24 × 1.25 µs = 9.3 ms).
 - Input series R: the BMS has 100 Ω; the maker wants 200 Ω-2 kΩ → add 220 Ω at the first pixel ⚠️ check the edge with the 196 mm cable (320 Ω × ≈ 30 pF ≈ 10 ns, fine).
 - Firmware cap: 10 W peak = 2.0 A − 0.31 idle = 1.69 A of light = 37 % of full white; 5 W typ = 0.69 A = 15 %.
-- C on the 5 V rail: 309 × 100 nF = 31 µF + bulk; inrush at 0.89 V/ms with 131 µF ≈ 0.12 A ✓ (closes led-link §7).
+- C on the 5 V rail: 309 × 100 nF = 31 µF + 2 × 22 µF = 75 µF (before derating); inrush at 0.89 V/ms ≈ 0.07 A ✓ (closes led-link §7).
 - One chain: one dead pixel blanks the rest after it. Accepted, no second data pin on J5.

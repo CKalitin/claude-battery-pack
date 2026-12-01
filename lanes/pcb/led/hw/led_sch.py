@@ -37,7 +37,7 @@ jx, jy = r.pin("J1", "2")
 r.stub("J1", "1", power="+5V", length=10.16); r.stub("J1", "3", label="GND_IN"); r.stub("J1", "4", label="GND_IN", length=7.62)
 r.place("F1", "Device:Fuse", "5A 0001.2511.PT", 48 * G, 52 * G, rot=90, props={"Footprint": "led:SPT_5x20_pigtail", "MPN": "0001.2511.PT", "Manufacturer": "Schurter"})
 r.stub("F1", "1", label="GND_IN"); r.stub("F1", "2", power="GND")
-r.place("R1", "Device:R_Small", "680", jx + 14 * G, jy, rot=90, props={"Footprint": "Resistor_SMD:R_1206_3216Metric", "MPN": "RC1206FR-07680RL"})
+r.place("R1", "Device:R_Small", "820", jx + 14 * G, jy, rot=90, props={"Footprint": "Resistor_SMD:R_1206_3216Metric", "MPN": "RC1206FR-07820RL"})
 lp = min(("1", "2"), key=lambda q: r.pin("R1", q)[0]); rp = "2" if lp == "1" else "1"
 assert lp == "1"
 r.wire((jx, jy), r.pin("R1", "1")); r.label("DATA_IN", jx + 5 * G, jy, 0); r.stub("R1", "2", length=5.08, label="D1")

@@ -77,7 +77,7 @@ def lib(l, n, ref, val, y, z, ang, netmap, back=False):
         if p.GetNumber() in netmap: p.SetNet(netmap[p.GetNumber()])
     f.Value().SetVisible(False); f.Reference().SetLayer(pcbnew.B_Fab if back else pcbnew.F_Fab); f.Reference().SetTextSize(V(.5, .5)); f.Reference().SetTextThickness(MM(.08)); return f
 D = [net("D%d" % (i + 1)) for i in range(310)]                     # D[i] = input of pixel i
-CAPFLIP = {(20, 0), (18, 20), (31, 1), (1, 1), (1, 19), (1, 11)} | {(0, j) for j in range(2, 20, 2)}
+CAPFLIP = {(20, 0), (18, 20), (31, 1), (1, 1), (1, 19), (1, 11), (30, 0)} | {(0, j) for j in range(2, 20, 2)}
 VSHIFT = {(19, 19): -.9}                                        # GND vias moved into the B.Cu pour beside the right notch             # cap on the far side: shell-screw notches, header pin
 for i, n in enumerate(CHAIN):
     y, z = node(*n); last = i == 308; s = -1 if n == (20, 20) else 1 if ((33 - n[0]) // 2) % 2 == 0 else -1   # right-to-left row pairs: pixel turned 180 deg
@@ -105,7 +105,7 @@ for p in hdr.Pads():
     q = p.GetPosition(); pk.setdefault(p.GetNumber() or "peg", (q.x / 1e6 - 130, 350.9 - q.y / 1e6))
 off = (HY - (pk["1"][0] + pk["2"][0]) / 2, HZ - pk["1"][1]); hdr.Move(V(off[0], -off[1])); print("header", {p.GetNumber() or "peg": (round(p.GetPosition().x / 1e6 - 130, 2), round(350.9 - p.GetPosition().y / 1e6, 2)) for p in hdr.Pads()})
 # ---------- input resistor, bulk caps (in the cells beside the board edge that have no air hole)
-lib("Resistor_SMD", "R_1206_3216Metric", "R1", "680", -73.9, 293.8, 180, {"1": net("DATA_IN"), "2": D[0]})
+lib("Resistor_SMD", "R_1206_3216Metric", "R1", "820", -73.9, 293.8, 180, {"1": net("DATA_IN"), "2": D[0]})
 for r, z in (("C310", node(29, 0)[1]), ("C311", node(33, 0)[1])): lib("Capacitor_SMD", "C_1206_3216Metric", r, "22u", node(0, 0)[0] + .1, z, 90, {"1": V5, "2": G}); 
 for r, z in (("C310", node(29, 0)[1]), ("C311", node(33, 0)[1])):
     for p in b.FindFootprintByReference(r).Pads():
@@ -113,10 +113,12 @@ for r, z in (("C310", node(29, 0)[1]), ("C311", node(33, 0)[1])):
             q = p.GetPosition(); y, zz = q.x / 1e6 - 130, 350.9 - q.y / 1e6
             for dz in (-.5, .5): trk(G, .4, [(y, zz), (y + 1.5, zz + dz)]); via(G, (y + 1.5, zz + dz))
 # ---------- GND fuse F1 (Schurter SPT 5x20 pigtail, lies flat on the back along the left edge, leads in two empty grid cells, 31.1 mm apart)
-FX, FZ1, FZ2 = -77.4, node(31, 0)[1] - .2, node(27, 0)[1] - .2
+FX, FZ1, FZ2 = -77.0, node(31, 0)[1] - .2, node(27, 0)[1] - .2
 def fuse():
     f = pcbnew.FootprintLoad(os.path.join(os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else HERE, "led.pretty"), "SPT_5x20_pigtail"); f.SetReference("F1"); f.SetValue("5A 0001.2511.PT"); f.SetFPID(pcbnew.LIB_ID("led", "SPT_5x20_pigtail")); b.Add(f); f.SetPosition(P(FX, (FZ1 + FZ2) / 2)); f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
-    for p in f.Pads(): p.SetNet({"1": GIN, "2": G}[p.GetNumber()])
+    for p in f.Pads():
+        p.SetNet({"1": GIN, "2": G}[p.GetNumber()])
+        if p.GetNumber() == "2": p.SetLocalThermalSpokeWidthOverride(MM(1.5)); p.SetLocalThermalGapOverride(MM(.3))
     f.Value().SetVisible(False); f.Reference().SetVisible(False)
 fuse()
 trk(GIN, 2.4, [(-70.86, 284.4), (-75.06, 284.4)], B); trk(GIN, 2.4, [(-75.06, 284.4), (FX, FZ1)], B)
@@ -267,7 +269,7 @@ for _hy, _hz in STAND:
     b.Add(k)
 zone(V5, F); zone(G, B)
 kz = pcbnew.ZONE(b); kz.SetLayer(B); kz.SetNet(GIN); kz.SetLocalClearance(MM(.3)); kz.SetMinThickness(MM(.25)); kz.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); kz.SetAssignedPriority(5); o = kz.Outline(); o.NewOutline()
-for y, zz in ((-78.9, 279.0), (-69.2, 279.0), (-69.2, 286.4), (-78.9, 286.4)): o.Append(P(y, zz))
+for y, zz in ((-78.9, 271.4), (-73.4, 271.4), (-73.4, 279.0), (-69.2, 279.0), (-69.2, 286.4), (-78.9, 286.4))   # reaches under the fuse end cap, so no GND copper lies there: o.Append(P(y, zz))
 b.Add(kz)
 ds.m_MinResolvedSpokes = 1
 # ---------- every track and via must touch only pads of its own net (KiCad re-labels copper that touches a pad, which hides a short)

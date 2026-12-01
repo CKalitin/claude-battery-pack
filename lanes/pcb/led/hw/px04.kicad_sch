@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "4. PIXELS 81-120")
-		(date "2026-11-30")
+		(date "2026-12-01")
 		(rev "A")
 		(company "Claude battery pack")
 		(comment 1 "Chain order = designator. 100 nF per pixel (Inolux v1.3 p 7)")

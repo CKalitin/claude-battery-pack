@@ -29,7 +29,7 @@ for t in b.GetTracks():
     s, e = t.GetStart(), t.GetEnd()
     if t.GetClass() == "PCB_VIA": obs.append(Point(mm(s.x), mm(s.y)).buffer(.3 + .3))
     elif t.GetLayer() == B: obs.append(LineString([(mm(s.x), mm(s.y)), (mm(e.x), mm(e.y))]).buffer(mm(t.GetWidth()) / 2 + .3))
-obs.append(shapely.box(130 - 79.2, 350.9 - 286.7, 130 - 68.9, 350.9 - 278.7))   # GND_IN pour
+obs.append(shapely.box(130 - 79.2, 350.9 - 286.7, 130 - 68.9, 350.9 - 271.1))   # GND_IN pour
 tree = shapely.STRtree(obs)
 isl = [p for p in polys(zv) if p.area > .5]; par = list(range(len(isl))); good = [p.buffer(-(VD / 2 + .02)) if p.area > 5 else p.buffer(-.32) for p in isl]
 def root(i):
