@@ -1,0 +1,12 @@
+#include "st_boot_aux.h"
+#include <string.h>
+static uint32_t sum(const st_br_t *s) { uint32_t x = BR_MAGIC; for (int i = 0; i < BR_N; i++) x = x * 31u + (uint32_t)s->t[i] + (uint32_t)(s->t[i] >> 32) * 7u; return x; }
+int st_br_boot(st_br_t *s, bool power_on, bool brown_out, uint64_t now_us) {
+    if (!now_us) now_us = 1;                                                                                          /* 0 marks an empty slot */
+    if (power_on || s->magic != BR_MAGIC || s->sum != sum(s)) { memset(s, 0, sizeof *s); s->magic = BR_MAGIC; }      /* garbage after a power loss is an empty record, not a count */
+    for (int i = 0; i < BR_N; i++) if (s->t[i] > now_us) s->t[i] = 0;                                                 /* the clock restarted: those stamps mean nothing */
+    if (brown_out) { for (int i = BR_N - 1; i > 0; i--) s->t[i] = s->t[i - 1]; s->t[0] = now_us; }
+    int n = 0; for (int i = 0; i < BR_N; i++) n += s->t[i] && now_us - s->t[i] < BR_WINDOW_US;
+    s->sum = sum(s); return n;
+}
+int st_adc_two(int (*rd)(void *c, int range), void *c) { const int a = rd(c, 1); return a < 1500 ? a : rd(c, 2); }

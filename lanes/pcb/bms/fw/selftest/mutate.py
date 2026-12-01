@@ -13,8 +13,16 @@ M += [("#define LINK_MISS 3", "#define LINK_MISS 2"), ("#define LINK_MISS 3", "#
 surv = []
 for a, b in M:
     if a not in S: print("NOT FOUND", a); continue
-    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in ("selftest.h", "test_host.c", "shunt_proto.c", "shunt_proto.h", "st_log.c", "st_log.h", "st_rate.c", "st_rate.h")]; open(d + "/selftest.c", "w").write(S.replace(a, b, 1))
-    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c"]).returncode: print("NO BUILD", a); continue
+    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in ("selftest.h", "test_host.c", "shunt_proto.c", "shunt_proto.h", "st_log.c", "st_log.h", "st_rate.c", "st_rate.h", "st_boot_aux.c", "st_boot_aux.h")]; open(d + "/selftest.c", "w").write(S.replace(a, b, 1))
+    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c"]).returncode: print("NO BUILD", a); continue
     if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append(a)
     shutil.rmtree(d)
-print(len(M), "mutants, survived:", surv)
+A = open(os.path.join(H, "st_boot_aux.c")).read()
+MA = [("power_on || ", ""), (" || s->sum != sum(s)", ""), ("if (s->t[i] > now_us) s->t[i] = 0;", ""), ("now_us - s->t[i] < BR_WINDOW_US", "now_us - s->t[i] <= BR_WINDOW_US"), ("if (!now_us) now_us = 1;", ""), ("a < 1500 ? a", "a < 1501 ? a"), ("a < 1500 ? a", "a < 1400 ? a"), ("rd(c, 2)", "a"), ("s->t[i] = s->t[i - 1]", "s->t[i] = 0"), ("s->magic != BR_MAGIC || ", "")]
+for a, b in MA:
+    if a not in A: print("NOT FOUND", a); continue
+    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; open(d + "/st_boot_aux.c", "w").write(A.replace(a, b, 1))
+    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c"]).returncode: print("NO BUILD", a); continue
+    if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append("aux: " + a)
+    shutil.rmtree(d)
+print(len(M) + len(MA), "mutants, survived:", surv)

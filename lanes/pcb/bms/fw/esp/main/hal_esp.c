@@ -19,6 +19,7 @@
 #include "nvs_flash.h"
 #include "otp_table.h"
 #include "shunt_proto.h"
+#include "st_boot_aux.h"
 
 enum { P_IMD = 1, P_SNS_RLY = 2, P_SNS_GV14 = 4, P_NTC4 = 6, P_NTC5 = 7, P_BOARD_NTC = 8, P_AC = 9, P_ALERT = 10, P_MISO = 11, P_BUTTON = 12, P_INV_STATE = 13, P_SH_OC = 14, P_SCLK = 15, P_RST_SHUT = 16,
        P_MOSI = 17, P_CS = 18, P_INV_SET = 21, P_SH_MISO = 35, P_SH_MOSI = 36, P_SH_SCK = 37, P_SH_NSS = 38, P_LED_FLT = 39, P_GV14_EN = 41, P_LED_DATA = 43, P_PRE_PUMP = 44, P_LED_EN = 45, P_PRE_EN1 = 46, P_CHG_RLY = 47, P_INV_RESET = 48 };
@@ -117,18 +118,13 @@ static int adc_at(int ch, int k) {
     if (adc_oneshot_config_channel(s_adc, (adc_channel_t)ch, &ac) != ESP_OK || !s_cal[k] || adc_oneshot_read(s_adc, (adc_channel_t)ch, &raw) != ESP_OK) return -1;
     return adc_cali_raw_to_voltage(s_cal[k], raw, &mv) == ESP_OK ? mv : -1;
 }
-static int adc_mv(int ch) { const int a = adc_at(ch, CAL_6); return a < 0 || a < 1500 ? a : adc_at(ch, CAL_12); }
+static int adc_rd(void *c, int k) { return adc_at((int)(intptr_t)c, k); }
+static int adc_mv(int ch) { return st_adc_two(adc_rd, (void *)(intptr_t)ch); }
 static void cal_init(void) { for (int k = 0; k < 3; k++) { adc_cali_curve_fitting_config_t c = {.unit_id = ADC_UNIT_1, .atten = ATT[k], .bitwidth = ADC_BITWIDTH_12}; if (adc_cali_create_scheme_curve_fitting(&c, &s_cal[k]) != ESP_OK) s_cal[k] = NULL; } }
-/* brown-out resets in the last 60 s: RTC memory survives a brown-out reset but not a power-on (the magic word decides); the RTC timer runs on through resets */
-#define BR_MAGIC 0x42524f57u
-static RTC_NOINIT_ATTR struct { uint32_t magic; uint64_t t[3]; } s_br;
+/* brown-out resets in the last 60 s (st_boot_aux.c): RTC memory, RTC clock. Unproven: that both survive a brown-out reset on the S3 */
+static RTC_NOINIT_ATTR st_br_t s_br;
 static int s_brown;
-static void brown_init(void) {
-    const uint64_t now = esp_rtc_get_time_us(); const esp_reset_reason_t why = esp_reset_reason();
-    if (s_br.magic != BR_MAGIC || why == ESP_RST_POWERON) { memset(&s_br, 0, sizeof s_br); s_br.magic = BR_MAGIC; }
-    if (why == ESP_RST_BROWNOUT) { s_br.t[2] = s_br.t[1]; s_br.t[1] = s_br.t[0]; s_br.t[0] = now ? now : 1; }
-    s_brown = 0; for (int i = 0; i < 3; i++) s_brown += s_br.t[i] && s_br.t[i] <= now && now - s_br.t[i] < 60000000ull;
-}
+static void brown_init(void) { const esp_reset_reason_t why = esp_reset_reason(); s_brown = st_br_boot(&s_br, why == ESP_RST_POWERON, why == ESP_RST_BROWNOUT, esp_rtc_get_time_us()); }
 static bool bq_i16(uint8_t a, int *v) { uint8_t lo, hi; if (!bq_rd(a, &lo) || !bq_rd((uint8_t)(a + 1), &hi)) return false; *v = (int16_t)(lo | hi << 8); return true; }
 static int ntc_mv_of_bq(int dk) { return dk - 2231; }       /* BQ temperatures are 0.1 K: 25 C (2981) -> 750, -40 C -> 100, +275 C -> 3200, so the mV plausibility window of B2 fits */
 static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16 (Vcell Mode 0x8007): the BQ's cell inputs 1-3 and 16 */
@@ -157,7 +153,7 @@ static void h_delay(void *c, int ms) { (void)c; vTaskDelay(pdMS_TO_TICKS(ms)); }
 static bool h_reg2(void *c, bool on) { (void)c; return bq_sub(0x0098) && bq_wr(0x40, on ? 0xFD : 0x0D) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x98 + (on ? 0xFD : 0x0D))) && bq_wr(0x61, 5); }
 static bool h_button(void *c) { (void)c; return !gpio_get_level(P_BUTTON); }
 static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_SET : P_INV_RESET; gpio_set_level(p, 1); vTaskDelay(pdMS_TO_TICKS(30)); gpio_set_level(p, 0); return true; }   /* TODO: hardware timer; spec 20-50 ms, never both */
-/* LED chain: 309 pixels, G R B, 10 MHz ticks: 0 = 0.3/0.9 us, 1 = 0.6/0.6 us, period 1.2 us (Inolux v1.3 p 6: T >= 1.2, T0H 0.2-0.4, T1H 0.58-1.0), reset > 80 us low */
+/* LED chain: 309 pixels, G R B, 10 MHz ticks: 0 = 0.3/0.9 us, 1 = 0.7/0.5 us, period 1.2 us (OPSCO SK6805-EC20 A2 section 12: T >= 1.2, T0H 0.2-0.4, T0L >= 0.8, T1H 0.58-1.0, T1L >= 0.2), reset > 80 us low */
 #define NPIX 309
 static uint8_t s_px[NPIX * 3]; static rmt_channel_handle_t s_led; static rmt_encoder_handle_t s_bytes;
 static void led_send(int times) {                                                                    /* queue whole black frames: 9.3 ms + reset each */
@@ -168,7 +164,7 @@ static void h_led(void *c, bool en, bool frames) {
     (void)c;
     if (!en) { if (s_led) { rmt_disable(s_led); rmt_enable(s_led); } gpio_set_level(P_LED_EN, 0); return; }
     if (!s_led) {
-        s_led = chan(P_LED_DATA); rmt_bytes_encoder_config_t bc = {.bit0 = {.level0 = 1, .duration0 = 3, .level1 = 0, .duration1 = 9}, .bit1 = {.level0 = 1, .duration0 = 6, .level1 = 0, .duration1 = 6}, .flags = {.msb_first = 1}}; ESP_ERROR_CHECK(rmt_new_bytes_encoder(&bc, &s_bytes));
+        s_led = chan(P_LED_DATA); rmt_bytes_encoder_config_t bc = {.bit0 = {.level0 = 1, .duration0 = 3, .level1 = 0, .duration1 = 9}, .bit1 = {.level0 = 1, .duration0 = 7, .level1 = 0, .duration1 = 5}, .flags = {.msb_first = 1}}; ESP_ERROR_CHECK(rmt_new_bytes_encoder(&bc, &s_bytes));
     }
     gpio_set_level(P_LED_EN, 1); vTaskDelay(pdMS_TO_TICKS(12)); memset(s_px, 0, sizeof s_px); led_send(frames ? 6 : 1);   /* black at once: every pixel lights blue until the first frame (1.85 A) */
 }

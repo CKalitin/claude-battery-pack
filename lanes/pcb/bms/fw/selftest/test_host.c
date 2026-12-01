@@ -3,6 +3,7 @@
 #include "shunt_proto.h"
 #include "st_log.h"
 #include "st_rate.h"
+#include "st_boot_aux.h"
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
@@ -52,6 +53,26 @@ static void log_tests(void) {
     if (bad) { fails++; printf("FAIL log: %d\n", bad); }
 }
 #define T(name, code, close, np, ...) do { B b = good(); __VA_ARGS__; expect(name, b, code, close, np); } while (0)
+static int rd_mv; static int rd_calls; static int rd_bad;
+static int rd2(void *c, int range) { (void)c; rd_calls++; if (rd_bad == range) return -1; return range == 1 ? (rd_mv > 1600 ? 1600 : rd_mv) : rd_mv; }
+static void aux_tests(int *n, int *fails) {
+    int bad = 0; const uint64_t S = 1000000ull; st_br_t b; memset(&b, 0xA5, sizeof b);
+    *n += 14;
+    bad += st_br_boot(&b, false, false, 5 * S) != 0;                        /* garbage memory */
+    bad += st_br_boot(&b, false, true, 10 * S) != 1; bad += st_br_boot(&b, false, true, 20 * S) != 2; bad += st_br_boot(&b, false, true, 30 * S) != 3;
+    bad += st_br_boot(&b, false, true, 31 * S) != 3;                        /* never above what it can store; the oldest is dropped */
+    bad += st_br_boot(&b, false, false, 89 * S) != 2;                       /* 20 is out (69 s), 30 and 31 in */
+    bad += st_br_boot(&b, false, false, 91 * S) != 0;                       /* exactly 60 s old is out; 31 s stamp is 60 s */
+    bad += st_br_boot(&b, false, true, 100 * S) != 1; b.t[0] ^= 1; bad += st_br_boot(&b, false, false, 101 * S) != 0;   /* corrupted record is empty */
+    bad += st_br_boot(&b, false, true, 200 * S) != 1; bad += st_br_boot(&b, true, false, 201 * S) != 0;                 /* power-on clears it */
+    bad += st_br_boot(&b, false, true, 300 * S) != 1; bad += st_br_boot(&b, false, true, 5 * S) != 1;                   /* clock restarted: the 300 s stamp is in the future, dropped */
+    { st_br_t z; memset(&z, 0, sizeof z); bad += st_br_boot(&z, false, true, 0) != 1; bad += st_br_boot(&z, false, false, 1) != 1; }   /* a stamp at t = 0 still counts */
+    rd_bad = 0; rd_mv = 900; rd_calls = 0; *n += 6; bad += st_adc_two(rd2, 0) != 900 || rd_calls != 1;
+    rd_mv = 1499; rd_calls = 0; bad += st_adc_two(rd2, 0) != 1499 || rd_calls != 1; rd_mv = 1930; rd_calls = 0; bad += st_adc_two(rd2, 0) != 1930 || rd_calls != 2;      /* the old 0 dB path saturated here */
+    rd_mv = 1500; rd_calls = 0; bad += st_adc_two(rd2, 0) != 1500 || rd_calls != 2;
+    rd_bad = 1; bad += st_adc_two(rd2, 0) != -1; rd_bad = 2; rd_mv = 1800; bad += st_adc_two(rd2, 0) != -1;
+    if (bad) { (*fails)++; printf("FAIL aux: %d\n", bad); }
+}
 int main(void) {
     T("healthy", E_NONE, 1, 0, (void)b);
     T("Q802 shorted", E_GV14, 0, 0, b.q802 = 2); T("Q801 shorted", E_GV14, 0, 0, b.q801 = 2);
@@ -103,7 +124,7 @@ int main(void) {
       { uint8_t g[8]; memcpy(g, f, 8); g[0] = 0x4E; g[7] = sh_crc8(g, 7); if (sh_parse(g, &ma)) { fails++; puts("FAIL shunt accepts a reply to another command"); } }
       f[4] ^= 1; if (sh_parse(f, &ma)) { fails++; puts("FAIL shunt accepts a bad CRC"); } }
     { n++; uint8_t z8[8] = {0}, o8[8]; memset(o8, 0xFF, 8); int32_t m2; if (sh_parse(z8, &m2) || sh_parse(o8, &m2)) { fails++; puts("FAIL dead bus must not read as a current"); } }
-    log_tests();
+    aux_tests(&n, &fails); log_tests();
     { st_rate_t q = {0}; int bad = 0; n += 6; for (int i = 0; i < 10; i++) { st_rate_tick(&q, 100, 1); }
       bad += st_rate_bad(&q);          /* exactly 1 %: allowed */
       st_rate_tick(&q, 100, 2); bad += !st_rate_bad(&q);                                                                             /* 11 of 1000 */
