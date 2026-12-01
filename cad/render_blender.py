@@ -276,7 +276,7 @@ if __name__ == "__main__":
             vis(hide=SHELL + ("screws_hold",)); set_scene(0.5, (0, 0, 230), (-0.55, -1.0, 0.7)); cam((0, 0, 172), (-0.55, -1.0, 0.55), 1620, 85); shot("v17b_04_harness")
         elif v == "top":
             sc.view_settings.exposure = -0.9; vis(hide=SHELL + ("screws_hold",)); set_scene(-2, (0, 0, 300), (0, -0.25, 1)); cam((0, 0, 290), (0.0, -0.14, 1), 1150, 85); shot("v17b_05_top", 0.6)
-        elif v in ("current", "current_code"):                         # high-current path only (run alone: the cells are cut down to their poles)
+        elif v in ("current", "current_code", "conv", "conv_code"):                         # high-current path only (run alone: the cells are cut down to their poles)
             import bmesh
             P_ = ("bus_pack_pos", "bolt_5191", "nut_5191_m10", "bs5191_", "strap_main", "nut_strap_top", "nut_foot", "bolt_foot", "bus_mod_in", "hw_ct_stud", "nut_ct", "bus_mod_pos", "bs2151_", "bolt_2151", "nut_2151",
                   "lug_pos", "w_p1a", "w_p1b", "w_p3", "plug_pp45_pos", "relay_tab_30", "relay_tab_87", "plug_relay_30", "plug_relay_87", "sb175_contact_pos", "hw_sb_stud_pos", "hw_sb_nut_pos")
@@ -290,11 +290,16 @@ if __name__ == "__main__":
             ghost = mat("ghost", "#9AA3AD", 0, 0.25, 0.2, None, 0, alpha=0.13)
             for n, o in OBJ.items():
                 if n.startswith(G_) and o.type == "MESH": o.data.materials.clear(); o.data.materials.append(ghost)
-            if v == "current_code":
+            if v in ("current_code", "conv_code"):
                 cp, cn, cx = mat("cc_pos", "#C8241B", 0.75, 0.3, 0.3, None, 0), mat("cc_neg", "#1D5FC4", 0.75, 0.3, 0.3, None, 0), mat("cc_ser", "#D9A03A", 0.85, 0.3, 0.2, None, 0)
                 for n, o in OBJ.items():
                     m_ = cp if n.startswith(P_) else cn if n.startswith(N_) else cx if n.startswith(X_) and n != "cell_tray" else None
                     if m_ is not None and not n.startswith(G_) and o.type in ("MESH", "CURVE"): o.data.materials.clear(); o.data.materials.append(m_)
+            if v.startswith("conv"):                                   # how the high current reaches the charger and inverter: seen from the rear, +y side
+                C_ = ("charger_npb360", "inverter_nts400p", "term_chg_tb")
+                vis(keep=P_ + N_ + X_ + G_ + C_ + ("relay_body",), hide=("cell_tray",))
+                set_scene(190, (-60, 10, 260), (-1.0, 0.7, 0.6)); sc.view_settings.exposure = -0.2
+                cam((-70, 8, 262), (-1.0, 0.62, 0.62), 900, 85); shot("v17b_12_" + v, 0.68); continue
             vis(keep=P_ + N_ + X_ + G_, hide=("cell_tray", "bs5191_body~", "contactor~", "nut_ct~")); set_scene(190, (0, 0, 250), (0.4, -1.0, 0.75)); sc.view_settings.exposure = -0.2
             cam((2, -8, 250), (0.42, -1.0, 0.78), 1010, 85); shot("v17b_11_" + v, 0.6)
         elif v == "module":
