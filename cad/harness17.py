@@ -154,7 +154,7 @@ def build(solids=True):
     p["lug_pos_chg"], p["lug_pos_inv"], p["lug_neg_chg"], p["lug_neg_inv"] = lc, li, ln2, ln4
     cu, bar, e_gnd = ring(*b.NODE_A, zb, 90.0, 7.0, 4.2)
     p["ring_neg_gnd"], p["w_ring_gnd"] = cu, bar
-    cu, bar, e_load = ring(*b.ST_INV, zf + 1.8, 0.0, 7.0, 4.3, L=14.0)                  # M8 (5/16 in) ring: Blue Sea 2151 terminal stud is M8
+    cu, bar, e_load = ring(*b.ST_INV, zf + 1.8, 35.0, 7.0, 4.3, L=14.0)                  # M8 (5/16 in) ring: Blue Sea 2151 terminal stud is M8
     p["ring_pos_load"], p["w_ring_load"] = cu, bar
     cu, bar, e_bp = ring(*b.ST_MAIN, b.ZF + CU, -90.0, 7.5, 4.3, L=17.0)                # M8 ring under the strap-top nut (same node as the foot, clear of the contactor ear)
     p["ring_pos_bplus"], p["w_ring_bplus"] = cu, bar
@@ -251,7 +251,7 @@ def build(solids=True):
     pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),
            (151.5, 50.0, 294.0), (152.0, 38.0, 297.5), (152.0, 12.0, 298.0), (145.0, 2.0, 301.0), (144.0, 0.0, LID_IN - 25.0)]
     rec("A1", "charger C13 -> lid C14 inlet", wire("w_a1_ac_in", pts, 3.3), lid=True)
-    pts = [(110.0, 62.0, 293.0 + dz), (122.0, 60.0, 289.0), (132.0, 55.0, 280.5), (140.0, 50.0, 284.0), (141.0, 49.0, LID_IN - 30.0)]
+    pts = [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (135.0, 56.5, 292.5), (140.5, 51.5, 298.5), (141.0, 49.0, LID_IN - 30.0)]
     rec("A2", "inverter CN500 -> lid NEMA 5-15R", wire("w_a2_ac_out", pts, 3.3), lid=True)
     y, z = t.PE_YZ
     xi = t.XF - t.T
