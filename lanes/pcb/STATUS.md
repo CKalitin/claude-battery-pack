@@ -2,9 +2,9 @@
 
 Current task: BMS connector move (PCB-15): plan in lanes/pcb/bms/design/connector-move.md, placement next
 Blockers: Liam and Zep replies; main-battery full run with the new order
-Next step: placement script on a copy (J203-J205, F201/F202 turned, R911, eFuse group), then route and gates
+Next step: router result, then widths/zones/gates on the BMS copy, review, live
 
-Last result: LED board without air holes live (md5 daa71b78), gates and planted faults pass, fab files redone
+Last result: BMS connector move placed on a copy, 0 DRC errors, 13 nets routing (PCB-15); LED no-hole live
 Idle-ok: waiting on main-battery run, Liam, Zep, Chris (MB-14); usage limit to Wed 10:00
 
 ## Notes
