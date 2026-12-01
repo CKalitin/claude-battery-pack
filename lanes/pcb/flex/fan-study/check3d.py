@@ -11,12 +11,12 @@ def f(u,v,off=0.):      # off + = towards bend centres' side (+z bottom, +x vert
     d=(u>U3)&(u<=U4); t=(u[d]-U3)/RN; x[d]=XB-r*np.cos(t); z[d]=ZT-RN+r*np.sin(t)
     e=u>U4; x[e]=XB+(u[e]-U4); z[e]=ZT-off
     return np.c_[x,np.broadcast_to(v,u.shape),z]
-o=ns["outline"]; gu,gv=np.meshgrid(np.arange(0,190.6,.4),np.arange(-43.2,37,.2)); k=contains_xy(o.buffer(.02),gu,gv); gu,gv=gu[k],gv[k]
+o=ns["outline"]; gu,gv=np.meshgrid(np.arange(0,200.6,.4),np.arange(-43.2,68,.2)); k=contains_xy(o.buffer(.02),gu,gv); gu,gv=gu[k],gv[k]
 ed=np.array([o.exterior.interpolate(s).coords[0] for s in np.arange(0,o.exterior.length,.3)]); gu=np.r_[gu,ed[:,0]]; gv=np.r_[gv,ed[:,1]]; keep=gu>0.5; gu,gv=gu[keep],gv[keep]
 pts=np.vstack([f(gu,gv,s*.15) for s in(-1,1)])
 def boxd(b,p=pts): 
     lo,hi=np.array(b[::2]),np.array(b[1::2]); return np.linalg.norm(np.maximum(0,np.maximum(lo-p,p-hi)),axis=1)
-fan=(-165.7,-150.7,-29,51,230,310); d=boxd(fan); i=d.argmin(); print("fan 80 mm box: min",round(d[i],2),"at",pts[i].round(1))
+fan=(-165.75,-150.75,-40,40,230,310); d=boxd(fan); i=d.argmin(); print("fan 80 mm box: min",round(d[i],2),"at",pts[i].round(1))
 # lane bounds
 m=(pts[:,2]>222)&(pts[:,2]<316); print("vertical x",pts[m,0].min().round(2),pts[m,0].max().round(2),"y",pts[m,1].min().round(2),pts[m,1].max().round(2))
 # curvature / isometry: 3D centreline length vs flat

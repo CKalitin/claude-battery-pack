@@ -173,12 +173,12 @@ for t, c, n, xt, yt in TAPS:
     gpoly(box(xt + DX - 2.5, 13.2, xt + DX + 2.5, 20.8), pcbnew.User_2)
 gpoly(stiff_tail, pcbnew.User_2); gpoly(box(-130, 13.2, -126, 20.8), pcbnew.User_2)
 for u in (ns["U1"], ns["U2"], ns["U3"], ns["U4"]):
-    s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.User_3); s.SetWidth(MM(.1)); s.SetStart(P(X(u), -45)); s.SetEnd(P(X(u), -33)); b.Add(s)
+    s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.User_3); s.SetWidth(MM(.1)); s.SetStart(P(X(u), 56)); s.SetEnd(P(X(u), 69)); b.Add(s)
 def silk(t, x, v, ang=0, h=1.1):
     q = pcbnew.PCB_TEXT(b); q.SetText(t); q.SetLayer(pcbnew.F_SilkS); q.SetTextSize(pcbnew.VECTOR2I(MM(h), MM(h))); q.SetTextThickness(MM(h * .15)); q.SetTextAngleDegrees(ang); q.SetPosition(P(x, v)); b.Add(q)
 # ---- assembly labels (F.Cu = UP face): each tab says its tap and cell, the tail says where it goes
 for t, c, n, xt, yt in TAPS: silk("%s %s%s" % (t, c, " PACK-" if t == "T1" else " PACK+" if t == "T5" else ""), xt + 7.0, (9.0 if yt > 0 else -8.0) if yt < 0 else 31.5, 90, 1.0)
-silk("PIN 1  CELL4", -250.0, -36.1, 0, 1.0); silk("J201 END   THIS SIDE FACES THE BOARD", -250.0, -39.0, 0, 1.0); silk("PIN 12  GND", -250.0, -41.9, 0, 1.0)   # printed on the contact face; lanes run CELL4 (top, +y) to GND (bottom)
+silk("PIN 1  CELL4", -250.0, 65.4, 0, 1.0); silk("J201 END   THIS SIDE FACES THE BOARD", -250.0, 62.5, 0, 1.0); silk("PIN 12  GND", -250.0, 59.6, 0, 1.0)   # printed on the contact face; lanes run CELL4 (top, +y) to GND (bottom)
 for t, c, n, xt, yt in TAPS:                                                     # CUT mark: printed beside the neck, on the fuse side of the tab
     s_ = 1 if yt > 0 else -1; silk("CUT", xt - 1.0, yt + s_ * 6.4, 90, .8)
 pcbnew.SaveBoard(OUT, b)
