@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: MB-15: put the 80 x 15 fan (y 11, z 270), deck-2 rear edge, posts and P2 in the model; only Chris's live requests until Wed 10:00 (ops, usage).
-Blockers: pcb: flex tail JSON; Chris: MB-14 LED connector choice; Docan MB-5; inverter vendors MB-6
-Next step: pcb redraws the flex tail (neutral z 203.05, 9.25 mm strip, 2.6 mm slack); copy it to cad/flex_tail17.json, then ONE full run (fan, deck 2, posts, flex, w_h4_btn, cn301 tie).
-Last result: fan 80x15, deck-2 edge, posts and new-tail code in the model (unchecked); live flex is 5.9 mm short in v16-lite (Z_COP 202.7 vs 208.6).
+Current task: MB-15 full check re-running (fan screws now from outside, P4 moved), 17:50 UTC start; MB-11 last clash covered by the same run.
+Blockers: Chris: MB-14 LED connector choice; Docan MB-5; inverter vendors MB-6
+Next step: read the verdict (bv8grxgvg); if CLEAN post MB-11 and MB-15 with parts, price, height; add tape, fan, screws to BOM; send pcb final lengths and posts.
+Last result: run with fan + new flex: 0 interferences, flats and clearance pass; assembly failed on fan-screw access and a 0.3 mm lead vs socket.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
