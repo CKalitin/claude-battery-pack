@@ -994,7 +994,7 @@ def bms():
         p[f"bms_hdr_{n}"] = jgeom(n)[0]
     p["bms_hdr_j1"] = box(x0, -97.0, 18.4, 30.6, Z_BMST, Z_BMST + 2.0)     # Hirose FH12-12S-0.5SH(55)
     p["bms_usbc"] = box(-0.4, 10.4, 36.0, 45.0, Z_BMST, Z_BMST + 3.3)     # GCT USB4105-GF-A (J601, bench only)
-    p["bms_ac05"] = box(38.0, 48.0, 5.0, 31.0, Z_BMST, Z_BMST + 9.5)   # R911 precharge resistor, vertical on the board (pcb layout A, 2026-12-01)
+    p["bms_ac05"] = box(33.1, 58.9, 32.2, 41.8, Z_BMST, Z_BMST + 9.5)   # R911 precharge resistor, horizontal (pcb layout A, final box 2026-12-01)
     p["bms_k1101"] = box(-49.4, -40.6, 4.2, 19.8, Z_BMST, Z_BMST + 10.0)    # KEMET EE2 latching relay (charger relay coil drive)
     p["bms_esp32"] = box(2.5, 22.5, 7.2, 27.4, Z_BMST, Z_BMST + 3.2)      # ESP32-S3-WROOM-1U, antenna end +x
     for n, yf in (("201", 17.5), ("202", 29.0)):                                    # 5 A B+ / 2 A LOAD+: Schurter SPT 5x20 in Keystone 3517 clips (pcb 2026-12-01)
