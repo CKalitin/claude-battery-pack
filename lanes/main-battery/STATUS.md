@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: Re-rendering the v17 set (fuses on the board, shorter P3); vendor stock emails drafted for the inverter (MB-6), Docan email sent (MB-5).
-Blockers: vendors: Docan reply (MB-5), TRC and MEAN WELL USA (MB-6), PCBWay review of the new BMS files, OptiFuse, Eaton
+Blockers: vendors: Docan (MB-5), TRC / MEAN WELL USA (MB-6), PCBWay review of the new BMS files, OptiFuse, Eaton
 Next step: post renders in MB-1; Docan answers to MB-5; movement check again if Chris says yes to PCB-9 both-version; fresh mechanics review.
 Last result: pack run with F202 at y 29: 0 interferences, clearance and assembly PASS; BMS 066c80a9 after pass 9 (N1, N3 checked), PCBWay new items under review, no order.
 
