@@ -27,7 +27,7 @@ Single source of truth for numbers that more than one lane uses. Only `main-batt
 | Item | Value | Ref |
 |---|---|---|
 | Footprint for everything above the cells | **x ±156, y ±79** (module incl. end plates, 312 × 158) | owner-req §3 |
-| Box (v17 as built) | Inside **338.7 × 170.8**, lid inside **z 337.7**; outer 349.5 × 190 × 410.5 incl. feet (19.5 L inside vs 25.2). Rear plate inner face x −163.95, front x 173.0 | versions/v17-option-d/README.md |
+| Box (v17 as built) | Inside **341.2 × 170.8**, lid inside **z 337.7**; outer 352.0 × 190 × 410.5 incl. feet (19.7 L inside vs 25.2). Rear plate inner face x −163.95, front x 173.0 | versions/v17-option-d/README.md |
 | Footprint exceptions | Front zone 17 mm (LED board, 3 mm gap, diffuser, light pipe, antenna, LED/coax/PE leads); rear-wall 40 mm fan (7.95 mm past) + fan screws + chassis lug (rear plate sits 7.95 mm behind the footprint because the rod ends stand 6 mm proud); lid-mounted parts. No converter, copper or board outside | D41, clearance_v17 |
 | Lid inside | **z 337.7** (was 333) (can tops z 200.41 since D47); z 335 if the shunt pigtail plugs straight into J2 | converters.md §3; harnesses.md H1 |
 | Deck 1 / deck 2 tops | z 221.6 / 276.3 | converter_packing.py |
