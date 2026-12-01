@@ -2,7 +2,7 @@
 
 Current task: D52 corner side stops modelled, wall FE queued; CAD run (all batch changes) and 3 ESP32 renders in the heavy queue.
 Blockers: vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton; pcb: LED fuse position commit
-Next step: end-plate bumpers (D52 rev) if Chris says yes (asked in chat); read the CAD run; harness drawings Rev C (27 Nov set is stale, not for upload); diffuser window; bends A2, LOAD+, P1a, P1b.
+Next step: end-plate bumpers (D52 rev) if Chris says yes (asked in chat); read the CAD run; send pcb-PCB-7-cables final lengths after the run (pcb does the drawings); diffuser window; bends A2, LOAD+, P1a, P1b.
 Last result: module-to-case answer given: held at the floor only, 6.4 mm air per side, drops not analysed; wall ≈ 57 N/mm in the middle [calc].
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
