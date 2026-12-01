@@ -9,3 +9,5 @@
 7. **Turns ≤ 45 min** so messages arrive. Status first.
 8. **Every owner request goes in `docs/requests.md`** with its own words, a measurable done-test and a status, and is re-read at each checkpoint.
 9. **Report doubt with the result:** what was verified on the real part, what is estimated, what no check looked at.
+
+8. **Verdicts come from `cad/run_summary.py`, not a hand-written filter** (2026-12-01): a grep that skipped one stage hid a deck-2 web FAIL, and I reported a passing run. `cad/full_run.sh` keeps every line of every stage in `~/renders/full_run.log`; the summary lists every failing line, flags missing stages, and only then says CLEAN. Positive control: it flags the old web FAIL. `cad/night.sh` starts renders only on CLEAN.
