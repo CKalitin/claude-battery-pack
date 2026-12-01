@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: board fuses added to the model, run queued; pcb moving the fuses onto the BMS.
-Blockers: none. Waiting: pcb (fuses on BMS), OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
-Next step: run result, renders, fresh review of this batch; SB175 orientation and quotes wait on others.
+Current task: CAD run with the BMS fuses going; interlock review of the fuse board (9894ab56) going; flex replacement: geometry sent to pcb.
+Blockers: pcb: flex-replacement options; vendors: PCBWay review, OptiFuse, Eaton, Docan, Zep
+Next step: read the run and the review, forward the verdict to pcb; re-render the set when both pass; compare pcb's flex-replacement options; torque table.
 Last result: run passes with no inline fuse holders: 0 interferences, all checks; tight leads 8 of 23 (were 11 of 26); B+ 104, LOAD+ 67, AC sense 119 mm (W3 178).
 
 ## Teammates
