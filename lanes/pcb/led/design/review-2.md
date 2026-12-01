@@ -12,3 +12,6 @@
 | m5 | tower17 near_notch drops nine holes | main-battery: board drops all nine (267 holes, plain outline) |
 | m6 | F1 overhang | axis moved 0.4 mm in; body to ≈ −79.7 |
 | m7 | Fab notes (silk, peg, iron) | being corrected |
+| m8 | 5 V via (−68.0, 279.3) carries 1.08 A at 2.78 A total (≈ 10 K rise, reviewer's IPC-2221 estimate) | accepted; that strip's links are re-placed in the new fill ⚠️ re-measure |
+
+Reviewer verified (board a7a7b5fa, before these fixes): fuse path (GND_IN = J1.3, J1.4, F1.1, two tracks, one pour), J1 pin map, pixel land, 309 pixels, sync 313/313, 43.9 mV at 2.78 A. Not checked: DRC and parity (reviewer), fab outputs, J1 tail length, space behind F1, GND drop, thermals, edges, BMS-side GND spokes, current Schurter sheet, stock, NextPCB capability. F1 .PT packing is bulk 1000: confirm single-piece supply.
