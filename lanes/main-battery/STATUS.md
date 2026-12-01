@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: Layout A CLEAN (tag v17-layoutA-clean) and locked; next deck-2 FE.
+Current task: waiting for pcb: final R911 box and flex with 1.5 mm slack; then one full run.
 Blockers: pcb: BMS placement (live) and flex review; Docan: MB-5; inverter vendors: MB-6
-Next step: Deck-2 FE with the posts moved; BOM rows (fan, 4 fan screws, tape, side bumpers); SCS quotes for g10_floor and chg_bracket.
-Last result: Full run CLEAN with layout A, centred fan, +y flex, no LED holes: LED lead 103 mm, B+ 113.
+Next step: one full run with final R911 + flex; BOM rows (fan, 4 fan screws, tape, foam pad, side bumpers); flex in the chassis clearance list; SCS quotes for g10_floor and chg_bracket.
+Last result: CLEAN with R911 vertical (coax 180 mm); deck-2 FE ok (5 g sag 0.61 mm, 55 Hz).
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
