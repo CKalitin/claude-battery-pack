@@ -65,3 +65,5 @@ Calculator, USD, parts NOT included ("final price subject to review", no duty or
 
 
 **Superseded:** any line above that puts F1 (Schurter 0001.2511) on the back, or lists its lead bend, or lists it as pending. Since 2026-12-01 F1 is the Bel SMD on the front. `fab-sk6805/` (JLCPCB) leaves J1 and F1 out on purpose: **a board from that set has no LED ground until F1 is fitted.**
+
+**PCBWay cart read 2026-12-01 (about 16:20 UTC):** LED T-1P12W703793A: assembly 304.29 + components 84.43 = 388.72 for 2 (before: 478.50 without parts), still "Being reviewed"; BMS T-1P10W703793A assembly 163.05, components 0.00, "Being reviewed"; both show "Estimated Finish Time 2026-12-07" (meaning unknown). Per-part stock or lead time is not shown ("Quoted BOM: File not upload").
