@@ -48,9 +48,13 @@ for d in list(b.GetDrawings()):
         if s in('PACK','GND','B+','LD+') and x>90: d.Move(pcbnew.VECTOR2I(MM(-10.4),0))
         elif s=='GV14 COIL: OUT FIRST': d.SetText('GV14 COIL'); d.SetPosition(V(20.0,41.95))
         elif s=='LED BOARD': d.SetPosition(V(103.6,42.0))
-[fp(r).Reference().SetTextAngle(pcbnew.EDA_ANGLE(0,pcbnew.DEGREES_T)) for r in('J203','J204','J205')]; fp('J204').Reference().SetPosition(V(24.6,43.4)); fp('J205').Reference().SetPosition(V(98.3,39.9)); fp('J203').Reference().SetPosition(V(89.8,40.3))
+[fp(r).Reference().SetTextAngle(pcbnew.EDA_ANGLE(0,pcbnew.DEGREES_T)) for r in('J203','J204','J205')]; fp('J204').Reference().SetPosition(V(24.6,43.4)); fp('J205').Reference().SetPosition(V(97.6,42.3)); fp('J203').Reference().SetPosition(V(89.8,40.3))
 for t in list(b.GetTracks()):
     if t.GetClass()=='PCB_VIA' and t.GetNetname()=='GND' and abs(m(t.GetPosition().x)-205-94.95)<.1 and abs(m(t.GetPosition().y)-100-52.95)<.1: b.Delete(t)
 for d in b.GetDrawings():
-    if d.GetClass()=='PCB_TEXT' and d.GetText()=='LED BOARD': d.SetPosition(V(103.6,42.1))
+    if d.GetClass()=='PCB_TEXT' and d.GetText()=='LED BOARD': d.SetPosition(V(103.6,41.9))
+z=pcbnew.ZONE(b);z.SetIsRuleArea(True);z.SetDoNotAllowZoneFills(True);z.SetDoNotAllowTracks(False);z.SetDoNotAllowVias(False);z.SetDoNotAllowPads(False);z.SetDoNotAllowFootprints(False);ls=pcbnew.LSET();ls.AddLayer(pcbnew.B_Cu);z.SetLayerSet(ls)
+o=z.Outline();o.NewOutline()
+for x,y in((1.0,64.15),(107.0,64.15),(107.0,65.2),(1.0,65.2)): o.Append(MM(205+x),MM(100+y))
+b.Add(z)
 b.Save('stepA.kicad_pcb')

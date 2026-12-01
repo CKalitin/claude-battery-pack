@@ -33,6 +33,10 @@
 (rule "CHASSIS to pack copper"
   (condition "A.NetClass == 'CHASSIS' && (B.NetName == '+BATT' || B.NetName == '/LOAD_P')")
   (constraint clearance (min 1.0mm)))
+# First: the stricter rules below (KiCad: the later rule wins) must stay able to override this 0.6 mm floor.
+(rule "Unfused copper apart from others"
+  (condition "(A.NetName == 'Net-(J203-Pin_2)' || A.NetName == 'Net-(J203-Pin_4)') && B.NetName != A.NetName && B.Type != 'Pad' && B.Type != 'Zone'")
+  (constraint clearance (min 0.6mm)))
 # X2 or MID to GND energises the coil (review 4 L1): pours stay 1.25 mm away from the coil nets.
 (rule "COIL to pours"
   (condition "A.NetClass == 'COIL' && B.Type == 'Zone' && B.NetName != A.NetName")
@@ -87,14 +91,21 @@
   (condition "A.NetName == '/GV14_X2' && B.NetName == 'GND' && B.Type != 'Zone'")
   (constraint clearance (min 1.25mm)))
 (rule "X2 apart from logic"
-  (condition "A.NetName == '/GV14_X2' && (B.NetName == '+5V' || B.NetName == '+3V3' || B.NetName == '/BQ_REG1' || B.NetName == '/BQ_REG2' || B.NetName == '*VBUS' || B.NetName == 'Net-(U401-PACK)')")
+  (condition "A.NetName == '/GV14_X2' && (B.NetName == '+5V' || B.NetName == '+3V3' || B.NetName == '/BQ_REG1' || B.NetName == '/BQ_REG2' || B.NetName == '*VBUS' || B.NetName == 'Net-(U401-PACK)') && B.Type != 'Zone'")
   (constraint clearance (min 1.0mm)))
 (rule "LOAD+ apart from BQ_REG2"
   (condition "A.NetName == '/LOAD_P' && B.NetName == '/BQ_REG2'")
   (constraint clearance (min 1.0mm)))
-(rule "Unfused copper apart from others"
-  (condition "(A.NetName == 'Net-(J203-Pin_2)' || A.NetName == 'Net-(J203-Pin_4)') && B.NetName != A.NetName && B.Type != 'Pad' && B.Type != 'Zone'")
-  (constraint clearance (min 0.6mm)))
 (rule "Precharge resistor away from +BATT"
   (condition "A.NetName == 'Net-(Q902-D)' && B.NetName == '+BATT'")
   (constraint clearance (min 1.0mm)))
+# X2 bridges that hold or feed the coil: LED feed, precharge nodes, unfused copper (review 2 of layout A).
+(rule "X2 apart from feeds"
+  (condition "A.NetName == '/GV14_X2' && (B.NetName == '/LED_5V_SW' || B.NetName == 'Net-(Q902-D)' || B.NetName == '/9. PRECHARGE/PRE_MID' || B.NetName == 'Net-(J203-Pin_4)') && B.Type != 'Zone'")
+  (constraint clearance (min 1.0mm)))
+(rule "X2 apart from BATT_IN"
+  (condition "A.NetName == '/GV14_X2' && B.NetName == 'Net-(J203-Pin_2)'")
+  (constraint clearance (min 1.25mm)))
+(rule "LOAD+ apart from precharge pump"
+  (condition "A.NetName == '/LOAD_P' && (B.NetName == '/PRE_PUMP' || B.NetName == 'Net-(C903-Pad1)' || B.NetName == 'Net-(D901-COM)' || B.NetName == 'Net-(D901-K)' || B.NetName == '/9. PRECHARGE/PRE_MID') && A.Type != 'Pad' && B.Type != 'Pad'")
+  (constraint clearance (min 0.5mm)))

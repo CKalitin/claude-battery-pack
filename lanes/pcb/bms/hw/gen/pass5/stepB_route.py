@@ -43,10 +43,11 @@ lay('Net-(J203-Pin_4)',1.5,P('J203','4'),P('F202','1'),p4,vn=1,viacost=20,softgn
 lp=C(d=.5,by={**LOG,'Net-(Q902-D)':1.08,'/GV14_X2':1.08,'/PRE_PUMP':.6,'+BATT':1.08,'Net-(J203-Pin_2)':1.08,'Net-(J203-Pin_4)':.65,'GND':.35})
 lay('/LOAD_P',1.0,P('F202','2'),P('R911','2'),lp,vn=1,viacost=20,softgnd=.35)
 lay('/LOAD_P',1.0,[(*pads('D902','1')[0],0)],P('F202','2'),lp,vn=1,viacost=20)
-lay('/LOAD_P',.6,[(*pads('TP901','1')[0],0)],P('F202','2'),C(d=.35,by={**LOG,'+BATT':1.08,'/GV14_X2':1.08,'Net-(J203-Pin_2)':1.08,'Net-(J203-Pin_4)':.65,'Net-(U401-PACK)':.35}),vn=1,viacost=12)
+lay('/LOAD_P',.6,[(*pads('TP901','1')[0],0)],P('F202','2'),C(d=.35,by={**LOG,'+BATT':1.08,'/GV14_X2':1.08,'Net-(J203-Pin_2)':1.08,'Net-(J203-Pin_4)':.65,'Net-(U401-PACK)':.35,'/9. PRECHARGE/PRE_MID':1.05,'Net-(D901-COM)':1.05,'Net-(D901-K)':1.05,'Net-(C903-Pad1)':1.05}),vn=1,viacost=12)
 lay('/LOAD_P',.6,[(*pads('TP901','1')[0],0)],[(*pads('R408','1')[0],0)],C(d=.3),vn=1,viacost=20)
 lay('Net-(Q902-D)',.6,P('R911','1'),[(*pads('Q902','3')[0],0)],C(d=.35,by={'/GV14_X2':1.08,'+BATT':1.0,'Net-(J203-Pin_2)':1.08,'/BQ_REG2':.6}),vn=1,viacost=20)
-lay('/LED_DATA_5V',.2,[(*pads('R1204','2')[0],0)],[(*pads('J205','2')[0],0),(*pads('J205','2')[0],1)],C(d=.25,by={'Net-(J203-Pin_2)':.68,'Net-(J203-Pin_4)':.68,'+BATT':.4,'+5V':.3,'/GV14_X2':.8,'/LOAD_P':.5}),vn=1,viacost=6,vd=(.6,.3))
+lay('/LED_DATA_5V',.2,[(*pads('R1204','2')[0],0)],[(*pads('J205','2')[0],0),(*pads('J205','2')[0],1)],C(d=.25,by={'Net-(J203-Pin_2)':.68,'Net-(J203-Pin_4)':.68,'+BATT':.4,'+5V':.3,'/GV14_X2':.8,'/LOAD_P':.5,'Net-(U401-PACK)':.68,'+3V3':.45}),vn=1,viacost=6,vd=(.6,.3))
 trk('Net-(J203-Pin_4)',[(*pads('F202','1')[0],) ,(*pads('F202','1')[1],)],1.5,B); trk('/LOAD_P',[(*pads('F202','2')[0],),(*pads('F202','2')[1],)],1.5,B)
 trk('/GV14_X2',[(75.3,24.9),(77.1,24.9)],.8,F);trk('/GV14_X2',[(*pads('R807','1')[0],),(75.3,26.4),(75.3,24.9)],.5,F)
+
 b.Save('stepB.kicad_pcb')

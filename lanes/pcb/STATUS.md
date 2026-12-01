@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: fresh review of BMS layout A pass 2 running (PCB-15); LED REV B files done
-Blockers: main-battery: run with R911's final box, MB-16 strip; Liam and Zep: replies
-Next step: act on the review, then layout A live after main-battery's run, fab files and re-uploads; flex render for PCB-16
+Current task: layout A delta check (ae7d1106) before going live (PCB-15)
+Blockers: Liam and Zep: replies
+Next step: go live with layout A, fab files, BMS renders, re-upload and re-quote (no order)
 
-Last result: flex tail 2 live (08095e83), gates OK, fab set plotted, nothing ordered; layout A pass 2 copy cd7577a1
+Last result: main-battery full run clean with R911's final box; layout A copy ae7d1106, 17 planted faults caught
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

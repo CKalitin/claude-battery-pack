@@ -43,3 +43,10 @@
 | trap | 2026-12-01 | pcbnew SaveBoard rewrites the .kicad_pro next to the file and the fill then uses default clearances: re-copy .kicad_pro and .kicad_dru before EVERY fill and DRC. In .kicad_dru the LATER matching rule wins | | |
 | B36 | 2026-12-01 | Pass 9 (docs/reviews/chris-review-pass9-fuses.md): no blocker or major left. N1 LOAD_P B.Cu link restored (`pass9_n.py`), N2 1 oz inner required, N3 rule BATT_IN to GND >= 0.6 (0.601 measured), N4 bench rows 15-18 reworded and row 16 made a gate, N5 fab notes. Board md5 066c80a9 | optional BATT_IN left edge 302.9 (0.40 to 0.53 mm only, gap to J203.6 would close): not done | waiting for the short re-look at N1-N3 |
 | B37 | 2026-12-01 | BQ link watchdog (pass 8 G7, bench row 18): `st_link`, 3 missed CRC-checked reads at 100 ms open both relays, latched; main.c polls at 100 ms between the 1 Hz checks | waiting for the 1 Hz sample (about 1 s); 10 s error rate only | 92 host checks, 52 mutants (same 3 known survivors); ESP32-S3 build rebuilt from the changed sources; not run on hardware. A responsive but damaged BQ is not detected |
+
+## Layout A, accepted review findings (2026-12-01, reviews 1 and 2 of layout A)
+- **R911 (10 Ω 5 W precharge) lies flat at (46, 8) over SNS_GV14, PACK and BQ_DDSG sense copper, and its own LOAD_P.** It is not over GV14_EN, BQ_REG2, PRE_EN1, PRE_PUMP or X2 (review 1 M5). A stuck precharge into 0 V is about 21 W (estimate, not simulated) and needs two faults. Accepted; raise the body 1-2 mm. ⚠️ R911 temperature isn't simulated.
+- **C311.2 keeps one GND via** 1.3 mm away: no room for a second between LOAD_P, X2 and U303.
+- **X2 via removal:** the route removes 6 GND stitch vias in the layout A pass plus those under the connectors. Reviewer counts 14 against base; none served a pad.
+- **LOAD+ to the precharge pump nodes** stays ≥ 0.5 mm by rule; measured ≥ 1.16 mm except pads.
+- **R 1 tab roots on the flex** weren't done: they close holes in the generated outline.
