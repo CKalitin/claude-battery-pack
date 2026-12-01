@@ -1,3 +1,3 @@
 Designator,Qty,Manufacturer,MPN,Package,Note
 "TH1,TH2,TH3,TH4,TH5",5,Murata,NCU18XH103F6SRB,0603,fit
-"F1,F2,F3,F4,F5",5,Vishay,MFU0603FF00500P500,0603,"fit (Chris 2026-12-01, PCB-9); neck stays connected in parallel and is cut only if it fails the bench test"
+"F1,F2,F3,F4,F5",5,Vishay,MFU0603FF00500P500,0603,"DO NOT FIT: baseline is the copper neck only (Chris 2026-12-01); fitted only if the price is very small"
