@@ -733,7 +733,7 @@ def tap_screws():
     return Compound(out)
 
 FLEX_Y = 17.0                                                    # +y side: one 19 mm jog instead of 51 (pcb, 2026-11-30); taps T1/T3/T5 on -y get long tabs that cross y 0 at cell boundaries
-FLEX_W, FLEX_T, FLEX_R = 8.0, 0.3, 4.0                          # tail width, envelope thickness, bend radius (rule >= 3)
+FLEX_W, FLEX_T, FLEX_R = 8.0, 0.3, 7.0                          # tail width, envelope thickness, bend radius (rule >= 3)
 FLEX_X = -158.5                                                  # tail rises outside the rear edge of both decks (x -156), 7 mm off the rear plate: no slot in any G10 (Chris 2026-11-30)
 FLEX_YV = 36.0                                                   # +y of the fan (y 27.8)
 BMS = (-105.0, 108.4, -20.0, 45.0)                                # rev B 213.4 x 65: +x edge 0.7 inside the 5191 fuse lift-out (x 109.1); rev A was 160 x 65 on a bridge
