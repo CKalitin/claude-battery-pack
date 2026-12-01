@@ -1,0 +1,8 @@
+solids 1 82252
+nodes 26433
+screw 77.8125 40.0 320
+screw 77.8125 187.84375 321
+screw 77.8125 312.34375 322
+pad nodes 23
+pad push 1000 N: wall moves 7.64 mm at the pad (max 8.48); max anywhere 11.23
+von Mises 99.5 % 536 MPa, 99.9 % 998, max 1692 (point/edge singularities) per 1000 N; 5052-H32 yield 193 (code)

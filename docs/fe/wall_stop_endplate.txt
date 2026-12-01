@@ -1,0 +1,12 @@
+== 152 187.8 5
+pad push 1000 N: wall moves 3.24 mm at the pad (max 3.82); max anywhere 7.66
+von Mises 99.5 % 355 MPa, 99.9 % 794, max 1160 (point/edge singularities) per 1000 N; 5052-H32 yield 193 (code)
+== 152 196 5
+pad push 1000 N: wall moves 3.29 mm at the pad (max 3.89); max anywhere 7.50
+von Mises 99.5 % 355 MPa, 99.9 % 829, max 1301 (point/edge singularities) per 1000 N; 5052-H32 yield 193 (code)
+== 152 170 5
+pad push 1000 N: wall moves 4.49 mm at the pad (max 5.09); max anywhere 8.17
+von Mises 99.5 % 418 MPa, 99.9 % 913, max 1409 (point/edge singularities) per 1000 N; 5052-H32 yield 193 (code)
+== 152 60 5
+pad push 1000 N: wall moves 3.81 mm at the pad (max 4.30); max anywhere 6.22
+von Mises 99.5 % 401 MPa, 99.9 % 800, max 1534 (point/edge singularities) per 1000 N; 5052-H32 yield 193 (code)

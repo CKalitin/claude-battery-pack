@@ -90,3 +90,15 @@ For vertical loads each L half is its own beam, so the seam carries no shear. (T
 - Breaks the ±79 footprint rule for deck 1 only (widening OK'd by Chris 2026-11-30).
 - Seam: butt at y +24, 0.5 mm; the tray covers it inside except 4 mm (rear) and 14 mm (front). A lap needs a 1.6 mm step, below SCS's minimum joggle (≈ 8 mm in our notes).
 
+### Side-stop FE (D52), 2026-12-01, `cad/analysis/mount/fe_wall_stop.py`, logs in docs/fe/
+1,000 N outward on a bumper, front half of one body half, held at its three plate screws, linear, 6 mm mesh (one tet through the sheet, ± 30 % est.), cropped edge at x 40 free in y, z (moves more than the pad: pessimistic), no lid, no plate flex, bumper itself rigid.
+| Bumper at | Wall movement | Stiffness | Stress 99.5 % per kN (yield 193) |
+|---|---|---|---|
+| deck corner (x 147, z 220) | 7.64 mm | 131 N/mm | 536 MPa |
+| **end plate (x 152, z 188)** | **3.24 mm** | **309 N/mm** | 355 MPa |
+| end plate (152, 196) | 3.29 | 304 | 355 |
+| end plate (152, 170) | 4.49 | 223 | 418 |
+| end plate (152, 60) | 3.81 | 262 | 401 |
+
+Reading [calc]: the floor alone yields at ≈ 2.9 g on its side (fe_side2). Two end-plate bumpers (617 N/mm) share about half after the gap closes: floor yield ≈ 6.0 g with no gap, ≈ 4.1 g with a 0.5 mm gap; each pad ≈ 41 N per g, wall 99.5 % stress ≈ 15 MPa per g, but the 99.9 % value (≈ 33 MPa/g) is near yield at ≈ 6 g. **This is an improvement, not a drop case**: the 0.10 m drop pulse in module-mounting.md is ≈ 37 g. Rubber is in series with these numbers and lowers them. Not modelled: drops, screw slop, rear end, lid.
+
