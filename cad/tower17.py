@@ -481,8 +481,10 @@ def _front_panel(x0, x1, hw=PANEL_Y):
         p -= cyl_x(x0 - 1, x1 + 1, y, z, 1.7)
     return p
 
+LED_FUSE_WIN = (-79.95, -74.95, 275.9, 283.5)                      # window over the LED board's SMD fuse (pcb 2772da75, reviewed 2026-12-01; centre y -77.45, z 279.70)
 def diffuser():
-    return _front_panel(XD0, XD1)
+    y0, y1, z0, z1 = LED_FUSE_WIN
+    return _front_panel(XD0, XD1) - box(XD0 - 1, XD1 + 1, y0, y1, z0, z1)
 
 def led_board():
     return _front_panel(XL0, XL0 + 1.6, LEDB_Y)
@@ -870,7 +872,7 @@ def chg_brackets():
 
 def chg_pads():
     """2 silicone bumpers on the charger's +y top, lightly pressed by deck 2 (modelled 0.2 short of it)."""
-    return Compound([cyl_z(x, CHG_Y1 - 8.0, Z_D1 + CHG[2], Z_DECK2 - 0.2, 4.0) for x in CHG_BRX])
+    return Compound([cyl_z(x, CHG_Y1 - 8.0, Z_D1 + CHG[2], Z_DECK2 - 0.2, 4.0) for x in (CHG_X0 + 62.0, CHG_X0 + 130.0)])            # clear of the inverter screw heads (x -80, 94)
 
 CHG_VPOS = (CHG_X0 + 2.0, 38.0, 240.0)                           # V+ / V- screw terminals ⚠️ positions unread
 CHG_VNEG = (CHG_X0 + 2.0, 18.0, 240.0)
