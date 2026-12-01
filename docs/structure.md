@@ -102,3 +102,5 @@ For vertical loads each L half is its own beam, so the seam carries no shear. (T
 
 Reading [calc]: the floor alone yields at ≈ 2.9 g on its side (fe_side2). Two end-plate bumpers (617 N/mm) share about half after the gap closes: floor yield ≈ 6.0 g with no gap, ≈ 4.1 g with a 0.5 mm gap; each pad ≈ 41 N per g, wall 99.5 % stress ≈ 15 MPa per g, but the 99.9 % value (≈ 33 MPa/g) is near yield at ≈ 6 g. **This is an improvement, not a drop case**: the 0.10 m drop pulse in module-mounting.md is ≈ 37 g. Rubber is in series with these numbers and lowers them. Not modelled: drops, screw slop, rear end, lid.
 
+## Deck 2 with its rear posts moved (D54, 2026-12-01, FE)
+`cad/analysis/mount/fe_deck2_posts.py`: .125 G10, four posts pinned, inverter 1.1 kg ⚠️, BMS 0.35 kg ⚠️ (masses not re-read). New posts (−132, −6), (−143, 28): 1 g sag 0.12 mm, 5 g 0.61 mm, 12 MPa, first mode 55 Hz. Old post positions on the same (cut) deck: 0.15 / 0.77 mm, 14 MPa, 49 Hz. Screws, post bending and deck-1 flexibility are not modelled.

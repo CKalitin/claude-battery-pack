@@ -20,7 +20,7 @@ Single source of truth for numbers that more than one lane uses. Only `main-batt
 | Charger | MEAN WELL **NPB-360-12TB**: 20 A, CV set to 14.2 V by VR, 2-stage by DIP. **No remote, no CAN** | converters.md |
 | Charger stop | **TE V23134-B1052-C642** N.O. relay (Mini ISO F4, bracket, 12 V 90 Ω coil, 1.6–2.4 W, operate 7.2 V) in the charger + lead, next to the charger TB. BMS drives the coil (low side + flyback diode); closes only after the GV14 is closed and AC is present; opens on cold (< 2 ℃), full, fault, or box air over the thermostat limit (cooling decision pending) | converters.md §4a |
 | Inverter | MEAN WELL **NTS-400P-112**: 400 W, 120 V 60 Hz, power-saving DIP SW4 on; remote off = dry contact on CN301 (relay or PhotoMOS) | NTS-400P-SPEC 2026-03-26 |
-| Inverter / pack fan | 80 × 80 × 15 mm 12 V (exact part not chosen ⚠️), centre y 11, z 270, x −165.75…−150.75, in line with charger and inverter (Chris, 2026-12-01, MB-15); on the inverter's CN100 ⚠️ (12 V, 0.4 A max); 4 fan screws from outside |
+| Inverter / pack fan | 80 × 80 × 15 mm 12 V (exact part not chosen ⚠️), centre y 0, z 270, x −165.75…−150.75, in line with charger and inverter (Chris, 2026-12-01, MB-15); on the inverter's CN100 ⚠️ (12 V, 0.4 A max); 4 fan screws from outside |
 | Pack fan | **none** (NF-A14 dropped) ⚠️ pending the cooling re-run | converters.md §4 |
 
 ## 3. Envelope
@@ -94,7 +94,8 @@ Dimensions, mounting and connector spots above are **locked**; simplification ma
 | Pixels | **309 lit pixels** (v17 as built), 21 cols on the front checkerboard ((k+j) even; pitch 7.78125 mm; "WE WILL WIN" dark) | tower17 |
 | LED board outline (v17) | y ±80, z 36…300.9, back face x 162.9; header centre y −72.96 (Mini-Fit Jr 2×2, 13.8 deep, body y −77.85…−68.15); antenna y −40…0 | tower17 |
 | LEDs | 5 V addressable RGB 2020, one per lit pixel: **Inolux IN-PI20TAT5R5G5B** (pcb 2026-11-30; Würth refused its datasheet). Full white ≈ 25 W (not 86), eFuse stops at 2.4–2.8 A; idle 1.5 W with the rail on; all pixels flash blue (1.85 A) at power-up until the first frame | pcb |
-| Power | Firmware cap **≤ 5 W typical, ≤ 10 W peak** (full white ≈ 86 W is not allowed; front = air exit, cooling marginal). LED rail switched fully off by a load switch on the BMS when the display is off | converters.md §4; pcb |
-| Stack | Front plate (6061 .125, Ø4.8) → 2.5 mm → white acrylic diffuser 3.0 mm (Ø6 air holes) → **3 mm gap** (spacers on the 4 M3 standoffs) ⚠️ tentative until a mock-up → LED board 1.6 mm (LEDs on its front face) → standoffs to the module front end plate. **Standoff holes (y, z): (±46.69, 102.25) and (±46.69, 164.5)**, moved 2026-11-30 (were ±46.69/102.25 and −62.25, 46.69/180.06) | pcb 2026-11-27; D47 |
+| Power | Firmware cap **≤ 5 W typical, ≤ 10 W peak** (full white ≈ 86 W is not allowed; front = no air exit since 2026-12-01, cooling marginal). LED rail switched fully off by a load switch on the BMS when the display is off | converters.md §4; pcb |
+| Stack | Front plate (6061 .125, Ø4.8) → 2.5 mm → white acrylic diffuser 3.0 mm (**no air holes since 2026-12-01**, MB-13; window over the LED-board fuse) → **3 mm gap** (spacers on the 4 M3 standoffs) ⚠️ tentative until a mock-up → LED board 1.6 mm (LEDs on its front face) → standoffs to the module front end plate. **Standoff holes (y, z): (±46.69, 102.25) and (±46.69, 164.5)**, moved 2026-11-30 (were ±46.69/102.25 and −62.25, 46.69/180.06) | pcb 2026-11-27; D47 |
+| Rod-end keep-out (LED board back) | y ±72, z 51.3 and 142.3: no B.Cu copper within 7.05 mm, no via centre within 7.3 mm; rod ends 3.0 mm from the board | D53; spec/requests/pcb-led-nohole.md |
 | Link | J5 (5V, DATA, GND) from the BMS | §4 |
 | Display | Digits on the 15.6 mm lit lattice + full-height SOC fill bar | pcb |

@@ -65,7 +65,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 |---|---|---|
 | −x | J1 sense-flex FPC (Hirose FH12, the flex's own tail) | — |
 | −x | J2 shunt, 2×4 (39-30-0080) | **Chris, 2026-11-30:** 1 VDD (+5V), 2 PIN8 (PC4, function unknown), 3 MISO, 4 SCK, 5 VSS (GND), 6 NSS, 7 MOSI, 8 PIN7 (OC). Cable plug, mating face, latch up: top 5 6 7 8 = VSS NSS MOSI PIN7; bottom 1 2 3 4 = VDD PIN8 MISO SCK. Mating-face view confirmed by Chris 2026-11-30 ✓. Numbering ✓ Molex 55690002-SD A2 sheet 1 and KiCad 5569-08A2 pads. pcb schematic matches (B19, netlist checked 2026-11-30); routed board matches (e81f4aa, pads checked 2026-11-30 ✓). Diagrams: [j2_pinout.png](img/j2/j2_pinout.png) (cad/analysis/j2_pinout.py) |
-| −y (x 92.9…107.8) | J3 power, **2×3** (39-30-0060) | rev B: 2 B+, 4 LOAD+, 6 GND (node A); 1/3/5 open |
+| −y (x 82.5…97.4) | J3 power, **2×3** (39-30-0060) | rev B: 2 B+, 4 LOAD+, 6 GND (node A); 1/3/5 open |
 | ~~−y (x ≈ −91) J210 chassis~~ | removed in rev B: chassis reference is H201 (interface.md) | — |
 | −y (x 87.5) | J4 GV14 coil, 2×1 | 1 X1 (B+), 2 X2 |
 | −y (x 18) | J5 LED board, 2×2 | 1 5V switched, 2 DATA, 3 GND, 4 GND |
@@ -191,6 +191,6 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/t
 - ⚠️ Confirm: Tesla J1 housing, relay coil tab size, fan lead wires and length, NPB-360 TB wire range for 10 AWG.
 
 ## LED / J6 / J3 mis-mate rule (pcb review 3, 2026-12-01)
-- The LED cable (2×2, J5) can reach J206 (2×3, ≈ 94 mm from J205) and J203. Whether a 2×2 housing can seat in a 2×3 is not decidable from the drawings; if it did, B+ would land on the LED 5 V pin (pixels destroyed) or put ≈ 11 mA into DATA. **Bring-up step 12 tests it unpowered before any power.**
-- Until tested: the LED cable gets **orange** wires/labels ("LED ONLY, 2 x 2, J5") and its length is kept to 240 mm (was 230) so it reaches J5 and the LED board only; J6 (relay) is yellow, J3 power red. Silk on the BMS names every destination (pcb).
+- **Layout A (2026-12-01): the LED plug (2×2, J205) sits 1.3 mm from the power header (2×3, J203, unfused B+).** The old argument (distance, 240 mm lead) no longer holds: the 140 mm LED lead reaches J203 easily. Chris chose A knowing the mis-plug risk (PCB-15). Whether a 2×2 housing can seat in a 2×3 is still not decidable from the drawings; if it did, B+ would land on the LED 5 V pin (pixels destroyed) or put ≈ 11 mA into DATA. **Bring-up step 12 tests it unpowered before any power.**
+- Until tested: orange LED wires and labels ("LED ONLY, 2 x 2, J5"), J6 (relay) yellow, J3 power red; plug and unplug only with the Z-strap off. Colour and label are the only protection now, not distance.
 
