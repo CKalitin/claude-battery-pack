@@ -1,5 +1,8 @@
 # Signal and low-power wiring (v16.1, 2026-11-25)
 
+> **Superseded 2026-12-01 (Chris: "I don't want anything on the wire"):** the inline ATM holders below (v16) are gone. B+ 5 A and LOAD+ 2 A fuses are on the BMS board (F201, F202, Schurter SPT 5 × 20 in Keystone 3517 clips); see docs/harnesses.md and lanes/pcb/bms. Rows kept as the v16 record.
+
+
 Every lead that isn't pack copper or a converter power lead: shunt, contactor coil, board supply and sense taps, converter control, fan, lid button, antenna, and the AC mains leads. All of them are modelled as parts in `cad/concepts/contactor/harness.py`: a plug at each end, the wire bundle as a tube along its route, ring terminals on existing studs, inline fuse holders, and cable ties. They are included in the power-module check (`c1_power_module.py gv14up`: 0 interferences) and in the assembly check (`cad/assembly_v16.py`). Lengths and bundle sizes come from `calcs_v16.py` §9 ([v16-calcs.txt](v16-calcs.txt)).
 
 Renders: `versions/v16-c1-power-module/renders/harness_*.jpg` (iso, top, shunt close-up, board end, fan lead).
