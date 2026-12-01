@@ -2,7 +2,7 @@
 
 Current task: firmware self-test (night plan, ops): host tests for the brown-out counter and ADC range, LED timing against SK6805
 Blockers: Chris: issues PCB-7 (22 Dec at JLCPCB, or Next/Way in January, or wait to 3 Dec) and PCB-14 (submit the JLC form); Zep reply; PCBWay BMS audit
-Next step: wait: Chris (PCB-7, PCB-14, MB-13), main-battery D53 run; then LED no-hole board and U301 swap
+Next step: helper pcb-PCB-7-nextleads (NextPCB per-part lead times and stocked swaps); then PCB-7 answer, MB-13 fan, LED no-hole
 
 Last result: JLCPCB cart read: 759.44 USD for BMS+LED+flex, 812.61 with UPS after coupon (stale LED and BMS parts, do not order); rotation table in bms fab-notes
 

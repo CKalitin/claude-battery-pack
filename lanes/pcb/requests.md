@@ -70,6 +70,7 @@
 | 66 | "TSOT? The standard FET package? This is fine. I’ll do it / Apply for the JLC programmes / I still want to go with Next or Way, what timeline would I get the boards if I did" | typed by Chris on issue PCB-7, 2026-12-01 | Q1001 hand-fit accepted; JLC form answers in PCB-14 (submit on his tap); timelines table in PCB-7 | pcb | table posted; form draft asked |
 | 67 | "You can get my follower counts and search my blog" | typed by Chris on issue PCB-14, 2026-12-01 | form answers use X 1,950, GitHub 18, blog posts; submit on his tap | pcb | asked |
 | 68 | "I want to delete perforated PCB and potentially increase fan size (requires some control board reorganization)" | typed by Chris on MB-13 (main-battery), 2026-12-01 | LED board without air holes (outline, J1, fuse unchanged); price and pixel effect; files cut after main-battery's D53 clean run; fan 60 mm would move the J201 connector | pcb with main-battery | planned, waiting on the fan choice |
+| 69 | "I want it before Dec 30. What are the timelines for Next and Way" | typed by Chris on issue PCB-7, 2026-12-01 | dates table; NextPCB per-part leads read and slow parts swapped so the BMS lands before 30 Dec if possible | pcb | table posted; helper reading part leads |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
