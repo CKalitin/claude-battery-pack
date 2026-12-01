@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: full run with the shortened B+ lead (hoop removed) and the moved lid-tie holes; then review of this batch.
+Current task: waiting on quotes and replies; next: B+ bend at J3, tight leads, fresh review of this batch.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
 Next step: run result, renders, fresh review of this batch; SB175 orientation and quotes wait on others.
-Last result: run (lid-tie holes) 0 interferences; renders of 02:06–02:35 UTC done.
+Last result: FULL RUN PASSES (2026-12-01): 0 interferences, every check; B+ lead 128+66 → 64+46 mm, no hoop, LOAD+ and B+ holders tied; B+ b bend 1.1 × OD at J3.
 
 ## Teammates
 - cad-tower17: finished (v17 pushed), shutdown requested.
