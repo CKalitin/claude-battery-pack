@@ -28,9 +28,10 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | P2 | | pump only, 10 ms | LOAD+ stays low | Q901 shorted | |
 | P4 | | Q901 on, pump static high then low | LOAD+ stays low | AC coupling broken | needs P1 |
 | P3 | | Q901 + pump ≤ 0.5 s | LOAD+ ≥ B+ − 1 V in 0.5 s | open path | |
-| L1 | boot and on change | LED_EN on: LED_FLT high after 10 ms; off: rail low | as tabled | short, overcurrent | dead LED (no readback) |
+| L1 | boot and on change | LED_EN on: LED_FLT high after 10 ms (black frame sent within 10 ms: every pixel lights blue until then, 1.85 A) | as tabled | short, overcurrent | dead LED; **the LED rail being off: no pin reads it (the "off: rail low" step written before 2026-12-01 is not testable on rev B)** |
+| P4L | boot, after L1 | P4 with LED frames streaming (GPIO43 data beside GPIO44 pump) | LOAD+ stays low | LED data coupling into the pump | |
 | V1 | after each pulse | INV_STATE matches the last command within 50 ms | equal | stuck relay, driver | |
-| S1 | 1 Hz | shunt SPI frame and OC flag, current vs commanded state (e.g. charging with the relay "open") | consistent | **relay or contactor welded**, missing current | |
+| S1 | 1 Hz, 200 ms after a command ⚠️ | shunt SPI frame and OC flag, current vs commanded state (e.g. charging with the relay "open") | consistent | **relay or contactor welded**, missing current | |
 | R1 | 1 Hz | GV14_EN readback and SNS_GV14 state vs command | consistent | commanded-off but X2 low | |
 | I1r | once per power cycle, before close | BQ REG2 off (0x0098), pulse **GV14_EN and DDSG_HI together**: X2 stays high; REG2 on again, DDSG restored to 0xAA and read back. (GV14_EN alone, as written before 2026-12-01, could not detect anything: Q802 is off either way. Found by fw/selftest.) | high | REG2-to-+5V bridge | a bridge too weak to run U802 ⚠️ bench |
 | M1 | while charging | 60 Hz on IMD_ADC | present ⚠️ | open chassis lead | on battery only: no signal, report "unknown" |

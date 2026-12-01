@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 typedef enum { ST_NOT_TESTED = 0, ST_PASS, ST_FAIL } st_result_t;           /* zero value is "not tested": never a pass by accident */
-#define ST_CHECKS(X) X(B0) X(B1a) X(B1) X(B2) X(G0) X(G1) X(G2) X(G3) X(G4) X(C0) X(C1) X(C2) X(C3) X(C4) X(B1b) X(P1) X(P2) X(P4) X(P3) X(L1) X(V1) X(I1r) X(M1) X(M2)
+#define ST_CHECKS(X) X(B0) X(B1a) X(B1) X(B2) X(G0) X(G1) X(G2) X(G3) X(G4) X(C0) X(C1) X(C2) X(C3) X(C4) X(B1b) X(P1) X(P2) X(P4) X(P3) X(L1) X(P4L) X(V1) X(I1r) X(M1) X(M2)
 typedef enum {
 #define X(n) ST_##n,
     ST_CHECKS(X)
@@ -16,10 +16,10 @@ typedef enum {
 } st_id_t;
 
 /* latched fault codes; the first one wins and stays */
-typedef enum { E_NONE = 0, E_BOOT, E_OTP_REG2, E_OTP, E_RANGE, E_REG2, E_GV14, E_RLY, E_GPO, E_PRE, E_LED, E_INV, E_I1R, E_IMD, E_X2, E_WELD, E_BQ, E_SPI, E_PUMP, E_COUNT } st_code_t;
+typedef enum { E_NONE = 0, E_BOOT, E_OTP_REG2, E_OTP, E_RANGE, E_REG2, E_GV14, E_RLY, E_GPO, E_PRE, E_LED, E_INV, E_I1R, E_IMD, E_X2, E_WELD, E_BQ, E_SPI, E_PUMP, E_SHUNT, E_OC, E_COUNT } st_code_t;
 
 typedef enum { OUT_GV14_EN = 1, OUT_DDSG_HI = 2, OUT_CHG_RLY_EN = 4, OUT_DCHG_HI = 8, OUT_Q901 = 16, OUT_PUMP_RUN = 32, OUT_PUMP_STATIC = 64 } st_out_t;
-typedef enum { IN_SNS_GV14 = 1, IN_SNS_RLY = 2, IN_LED_FLT_N = 4, IN_INV_STATE = 8 } st_in_t;
+typedef enum { IN_SNS_GV14 = 1, IN_SNS_RLY = 2, IN_LED_FLT_N = 4, IN_INV_STATE = 8, IN_GV14_EN_RB = 16 } st_in_t;
 
 typedef struct {
     int pack_mv, load_mv, cell_mv[4], reset_brownouts;                      /* brown-outs in the last 60 s */
@@ -41,6 +41,8 @@ typedef struct {
     bool (*reg2)(void *, bool on);                                          /* REG2 off/on command (0x0098) */
     bool (*button_held)(void *);
     bool (*inv_command)(void *, bool on);
+    void (*led)(void *, bool en, bool frames);                              /* LED rail enable; frames = stream data (a black frame first, always) */
+    bool (*shunt)(void *, int *ma, bool *oc);                               /* false = no valid frame (CRC-8) */
 } st_hal_t;
 
 typedef struct {
@@ -48,11 +50,13 @@ typedef struct {
     st_code_t fault;
     bool latched, override_used;
     int value[ST_COUNT];
+    int shunt_misses;
 } st_report_t;
 
 void st_boot(const st_hal_t *h, st_report_t *rep);                          /* B0 ... P3, contactor open throughout */
 bool st_close_allowed(const st_hal_t *h, st_report_t *rep);                 /* the only gate to GV14_EN */
-st_code_t st_monitor(const st_hal_t *h, st_report_t *rep, bool gv14_cmd, bool pre_cmd, bool bq_alert, bool spi_bad);   /* 1 Hz and on ALERT */
+typedef struct { bool gv14, pre, chg_rly, bq_alert, spi_bad; int ms_since_cmd; } st_cmd_t;
+st_code_t st_monitor(const st_hal_t *h, st_report_t *rep, st_cmd_t c);   /* 1 Hz and on ALERT */
 bool st_clear(st_report_t *rep, bool long_press);                           /* latched faults need a long press; the log keeps them */
 size_t st_json(const st_report_t *rep, char *out, size_t n);
 const char *st_name(st_id_t id);
