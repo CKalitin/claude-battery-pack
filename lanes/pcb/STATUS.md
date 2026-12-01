@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: BMS 066c80a9 (pass 9 N1, N3 done) waiting for the short re-look; 3-week schedule
-Blockers: Chris: issue PCB-8 (how the flex taps are fused), PCB-7 (swap LED pixel, dimmer); main-battery: re-look at N1-N3 on BMS 066c80a9
+Blockers: Chris: issue PCB-9 (how the flex taps are fused), PCB-7 (swap LED pixel, dimmer); main-battery: re-look at N1-N3 on BMS 066c80a9
 Next step: NextPCB LED re-quote (draft 4, 6/6 mil, J1 and F1 out, stocked pixel); BMS fab files on pass
 
 Last result: BMS N1, N3 edited (DRC 0 errors), documents N2, N4, N5 done
