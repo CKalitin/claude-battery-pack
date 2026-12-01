@@ -10,6 +10,8 @@ b = t.body_half(1) & (Pos((t.XF + 40) / 2, 0, 160) * Box(t.XF - 40 + 2, 400, 360
 sol = max(b.solids(), key=lambda q: q.volume); print("solids", len(b.solids()), round(sol.volume), flush=True)
 m = fe.mesh(sol, h); X = m["X"]; print("nodes", len(m["used"]), flush=True)
 px, r, hh, pz = t.SIDE_PAD
+if len(sys.argv) > 3: px, pz = float(sys.argv[2]), float(sys.argv[3])
+if len(sys.argv) > 4: r = float(sys.argv[4])
 fix = []
 for (y, z) in t.SCREW_YZ:
     if y <= 0: continue
