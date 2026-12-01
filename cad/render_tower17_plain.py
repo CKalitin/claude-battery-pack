@@ -15,7 +15,7 @@ BRASS, STEEL, CU, POS, NEG, G10, NYLON, BLK = "#C9A94A", "#C9CCD1", "#C8693A", "
 MAT = {
     "body_half": (RED, 0.7, 1), "lid": (RED, 0.7, 1), "plate": (GRAPH, 0.35, 1), "screws": ("#121214", 0.6, 1), "screws_lid": (RED, 0.6, 1),
     "screws_term": (STEEL, 0.6, 1), "screws_tap": (STEEL, 0.6, 1), "feet": ("#0C0C0E", 0.1, 1), "pem": ("#B0B4BA", 0.6, 1),
-    "ledboard": ("#1F6B2A", 0.2, 1), "pipe": ("#F3ECDD", 0.3, 1), "diffuser": ("#F4F1EA", 0.2, 0.85), "antenna": (BRASS, 0.4, 1),
+    "ledboard": ("#17181A", 0.2, 1), "pipe": ("#F3ECDD", 0.3, 1), "diffuser": ("#F4F1EA", 0.2, 0.85), "antenna": (BRASS, 0.4, 1),
     "panel_standoffs": (BRASS, 0.5, 1), "panel_spacers": (NYLON, 0.2, 1), "cell_": ("#2B6FC4", 0.3, 1), "g10": (G10, 0.2, 1),
     "module_endplates": ("#9EA3AA", 0.5, 1), "rods": (STEEL, 0.7, 1), "rodnuts": (STEEL, 0.7, 1), "tnuts": (STEEL, 0.6, 1), "cell_tray": ("#B9BEC5", 0.5, 1), "rail_": ("#B9BEC5", 0.5, 1), "mylar_": ("#ECE9DE", 0.2, 0.8), "so_": (BRASS, 0.5, 1),
     "bus_": (CU, 0.5, 1), "bus_pack_pos": (POS, 0.5, 1), "bus_mod_pos": (POS, 0.5, 1), "bus_mod_in": (POS, 0.5, 1), "strap_main": ("#F06A3A", 0.5, 1),
@@ -24,7 +24,7 @@ MAT = {
     "bms_posts": (NYLON, 0.2, 1), "tie_": ("#16171A", 0.2, 1), "charger": ("#8C9096", 0.4, 1), "inverter": ("#6E7278", 0.4, 1),
     "fan_8015": ("#232325", 0.3, 1), "term_": (STEEL, 0.5, 1),
     "relay_body": ("#2A2A2E", 0.4, 1), "relay_bracket": (STEEL, 0.5, 1), "relay_tab": (BRASS, 0.5, 1),
-    "bms_pcb": ("#1E5631", 0.2, 1), "bms_": ("#111113", 0.3, 1), "panel_": (BLK, 0.3, 1),
+    "bms_pcb": ("#1B1D20", 0.2, 1), "bms_": ("#3A3D42", 0.3, 1), "panel_": (BLK, 0.3, 1),
     "shunt_bar": ("#B87333", 0.5, 1), "shunt_pcb": ("#1E5631", 0.2, 1), "sb175_housing": ("#8A8D93", 0.3, 1), "sb175_contact": (STEEL, 0.6, 1),
     "contactor": ("#232325", 0.35, 1), "bs2151_body": ("#C4322B", 0.3, 1), "bs5191_body": ("#C4322B", 0.3, 1), "bs2151_fuse": ("#ECE7DA", 0.2, 0.9),
     "bs5191_fuse": ("#ECE7DA", 0.2, 0.9), "bs2151_": (CU, 0.5, 1), "bs5191_": (CU, 0.5, 1), "bolt_": (STEEL, 0.6, 1), "nut": (STEEL, 0.6, 1),
@@ -44,7 +44,7 @@ LABELS = [
     ("contactor", "Gigavac GV141BAX (inverted)"), ("bs5191_fuse_0_body", "MRBF 250 A main (5191)"), ("bs2151_fuse_0_body", "MRBF 30 A (charger)"),
     ("bs2151_fuse_1_body", "MRBF 50 A (inverter)"), ("strap_main", "Z-strap = service disconnect"), ("shunt_bar", "Tesla shunt"),
     ("charger_npb360", "MEAN WELL NPB-360-12TB"), ("inverter_nts400p", "MEAN WELL NTS-400P-112"), ("fan_8015", "80 mm fan (intake)"),
-    ("relay_body", "Charger relay (TE F4)"), ("bms_pcb", "BMS board 215 x 65"), ("deck2", "Deck 2 (G10)"),
+    ("relay_body", "Charger relay (TE F4)"), ("bms_pcb", "BMS board 213 x 65"), ("deck2", "Deck 2 (G10)"),
     ("deck1", "Deck 1 (G10)"), ("g10_bay", "G10 bay plate"), ("bus_mod_pos", "+ rail"), ("bus_mod_neg", "- rail"), ("bus_pack_pos", "Pack + riser"),
     ("bus_pack_neg", "Pack - riser"), ("bus_B", "Series busbars"), ("cell_4", "EVE LF105 cells (4S2P)"), ("ledboard", "LED board (front)"),
     ("module_endplates", "Module end plate"), ("fuseholder_bplus", "B+ 5 A inline fuse"), ("fuseholder_load", "LOAD+ 2 A inline fuse"),
@@ -240,7 +240,7 @@ if __name__ == "__main__":
              focal=(5, 0, 190), dist=860, labels=("sb175", "panel_", "lid"))
         jpg("v17p_01_hero.png")
     if want("rear"):
-        shot("v17p_02_rear.png", "Rear: full hole grid; the 40 mm fan draws through the holes in front of it", M, view=(-1.0, -0.45, 0.28),
+        shot("v17p_02_rear.png", "Rear: full hole grid; the 80 mm fan draws through the holes in front of it", M, view=(-1.0, -0.45, 0.28),
              focal=(-10, 0, 190), dist=860, labels=("sb175", "panel_"))
         jpg("v17p_02_rear.png")
     if want("top"):
