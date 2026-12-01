@@ -743,10 +743,15 @@ def sense_flex():
     """Flex CCS (PCB fab, pcb lane): spine at y -17 along the cell tops, ring tabs on the 5 taps, tail up beside the
     charger's -y face into J1 (FPC) on the BMS board's -x edge. Envelope only: outline not designed yet."""
     z = Z_COP + 1.65
-    f = box(cell_x[0] - 6, cell_x[7] - 10, FLEX_Y - 4, FLEX_Y + 4, z, z + 0.3)
+    # planar part: pcb's real outline (lanes/pcb/flex/flex-outline.dxf -> flex_outline17.json, pack coords), clipped at x -136; U-loop tabs to y ±43.5
+    import json as _js
+    _d = _js.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "flex_outline17.json")))
+    f = Pos(0, 0, z) * extrude(Polygon(*[tuple(p) for p in _d["outline"]], align=None), FLEX_T, dir=(0, 0, 1))
+    f &= box(-136.0, 121.0, -60.0, 60.0, z - 1, z + 1)
+    for (x, y, r) in _d["holes"]:
+        f -= cyl_z(x, y, z - 1, z + 1, r)
     for (x, y) in tap_pts():
-        f += box(x - 3, x + 3, min(FLEX_Y, y), max(FLEX_Y, y), z, z + 0.3)
-        f += cyl_z(x, y, Z_COP, Z_COP + 1.3, 4.0) - cyl_z(x, y, Z_COP - 1, Z_COP + 2, 1.7)
+        f += cyl_z(x, y, Z_COP, Z_COP + 1.3, 4.0) - cyl_z(x, y, Z_COP - 1, Z_COP + 2, 1.7)                     # ring stiffener + pad
         f += box(x - 3, x + 3, y - 3, y + 3, Z_COP + 1.3, z + 0.3) - cyl_z(x, y, Z_COP - 1, z + 1, 1.7)
     for (x, y) in tap_pts():
         f -= cyl_z(x, y, Z_COP + 1.3, z + 1, 2.8)                # screw head seat
