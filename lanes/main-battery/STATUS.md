@@ -1,9 +1,9 @@
 # main-battery status
 
 Current task: D53 v16-lite re-run in progress (MB-11); on the result: fix or post parts, price, height.
-Blockers: Chris: MB-13 fan choice (120 x 15 lower / 50 / 40); Docan: MB-5 reply; inverter vendors: MB-6 replies (WI Automation receipt only)
+Blockers: Chris: MB-13 fan choice (80 x 15 high / 50 / 40); Docan: MB-5 reply; inverter vendors: MB-6 replies (WI Automation receipt only)
 Next step: Read the v16-lite run verdict, post in MB-11, log D53 and ledger rows, re-render.
-Last result: MB-13: 120 mm fan at centre z 258 has full hole coverage (174 holes, 29.3 CFM model); ground lug clash found; pcb sees no board move, 3 points to check.
+Last result: MB-13: 80 x 15 fits the same case (bounding-box scan, not a full run), BMS and flex unchanged; 3 moves needed. v16-lite third check waits in the heavy-run queue.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
