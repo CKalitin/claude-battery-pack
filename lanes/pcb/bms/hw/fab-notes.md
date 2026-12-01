@@ -1,6 +1,6 @@
 # BMS board rev B: fab and assembly notes (PCBWay / NextPCB turnkey PCBA)
 
-Board `bms.kicad_pcb` md5 **066c80a9109cc66e0483746f0493488e** (2026-12-01: on-board fuses F201/F202, review passes 8 and 9; supersedes 38a41502 and every file at PCBWay/NextPCB). **Fab files not regenerated yet: they wait for the short re-look at N1-N3.**
+Board `bms.kicad_pcb` md5 **066c80a9109cc66e0483746f0493488e** (2026-12-01: on-board fuses F201/F202, review passes 8 and 9; supersedes 38a41502 and every file at PCBWay/NextPCB). Fab files regenerated from this md5 (main-battery GO, 2026-12-01).
 
 Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01: 52 ground vias added to fill empty pockets and double-tie small ground islands, `gen/islands.py`, Chris; nothing else changed from 7a54acfe62cb41c3bfd69da63af60370). **PCBWay: new item W703793AS1P7 + T-1P8W703793A holds the 38a41502 files (2026-12-01, under review); the old W703793AS1P5 is still in the cart with the 7a54acfe files: do not order it. NextPCB still holds the old files.** Fab files (2026-12-01, `gen/fab.py`, which works on a copy). **Quotes only: no order without Chris.** Reviews: docs/reviews/chris-review-pass3, 4 and 6. Copper is the board file's only: `floor.py` and `route.py` no longer reproduce it (gen/pass4/README.md).
 
@@ -48,7 +48,7 @@ Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01:
 | After the 200 promo | **787.70** | **678.19** |
 | Time | 19-29 working days | 19-29 working days |
 
-Options: TG150, 1.6 mm, plain black, white silk, 1 oz outer, 0.5 oz inner, ENIG 1 u", 0.2 mm drill, tented, 4/4 mil (the form set this from the file's 0.125 mm land-pattern gap inside U301), cross-outs accepted. Rev A's options were not recorded, so part of the difference is options. Longest leads: K1101 12-20 working days, others up to 7-18. Sponsorship: not on the form; nothing was sent to Zep.
+**Superseded (pass 9 N2: 1 oz inner is required; do not re-use this option set):** Options: TG150, 1.6 mm, plain black, white silk, 1 oz outer, 0.5 oz inner, ENIG 1 u", 0.2 mm drill, tented, 4/4 mil (the form set this from the file's 0.125 mm land-pattern gap inside U301), cross-outs accepted. Rev A's options were not recorded, so part of the difference is options. Longest leads: K1101 12-20 working days, others up to 7-18. Sponsorship: not on the form; nothing was sent to Zep.
 PCBWay rev B, calculator only (2026-11-30, no files uploaded, "final price subject to review"): boards 117.70 + assembly 160.01, member -2.78, shipping 28.95 fully discounted: **274.93 USD + parts** (0.5 oz inner not checked in this quote: re-quote at 1 oz inner) (rev A 283.62 + parts). Entered 213.4 x 65, 66 unique, 169 SMD, 4 BGA/QFP, 8 through-hole; other options as left from rev A. **Submitted for review 2026-11-30** (ops go-ahead; Chris put the attestation under ops): saved to cart as W703793AS1P5 (board) and its assembly item, export/content note agreed, Gerbers, BOM and CPL of md5 7a54acfe uploaded. Status "Under Review (2)", Awaiting Payment 0, no checkout, no payment. PCBWay says 1-2 days; the parts price comes with that. Inner copper 1 oz and S1000H TG150 there, against 0.5 oz and "Random" TG150 at NextPCB.
 
 ## Mounting hardware (main-battery, 2026-11-30; board unchanged)

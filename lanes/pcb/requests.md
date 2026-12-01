@@ -26,6 +26,7 @@
 | 22 | "Holy shit the LEDs are expensive and long lead!!!! Is there a way around this??? Keyboards are addressable in a similar manner but are stupid cheap." | typed by Chris on issue PCB-7, 2026-12-01 | a cheaper stocked pixel with its differences read from the sheets, price and lead time, decision asked | pcb | SK6805-EC20 found, asked |
 | 23 | "Aren't we reconsidering the in flex PCB fuses right now?" | typed by Chris on issue PCB-8, 2026-12-01 | answered in thread (pcb had dropped them on its own reading of "Reevaluate"); fuse choice asked again in PCB-8 | pcb | asked |
 | 24 | "What are the sensors" | typed by Chris on issue PCB-9, 2026-12-01 | answered in the thread from the netlist | pcb | answered |
+| 25 | "If we're already soldering thermisters, I'd lean to also soldering the fuses. Though the best part is no part and I love LOVE the idea of the flex PCB being the fuse, but only if it won't require two runs. Any middle ground?" | typed by Chris on issue PCB-9, 2026-12-01 | middle ground answered with numbers (open solder gap + chip-fuse pads, one run); drawn after their yes | pcb | answered, asked in PCB-9 |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
