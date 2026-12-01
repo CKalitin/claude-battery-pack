@@ -4,7 +4,7 @@ Current task: firmware self-test (night plan, ops): host tests for the brown-out
 Blockers: Chris: issues PCB-7 (22 Dec at JLCPCB, or Next/Way in January, or wait to 3 Dec) and PCB-14 (submit the JLC form); Zep reply; PCBWay BMS audit
 Next step: after the JLCPCB cart helper: helper for the U301 swap (TPS62933) on a copy; audit BSZ150N10LS3G, FCX495TA
 
-Last result: BMS options carded in PCB-7 (14:55 UTC); no Zep reply at 15:55 UTC
+Last result: Next/Way timelines and JLC form draft posted; no Zep reply at 16:25 UTC
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
