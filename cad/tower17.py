@@ -728,10 +728,11 @@ def terminal_screws():
 def tap_screws():
     out = []
     for (x, y) in tap_pts():
-        zt = Z_COP + 0.3 + 1.0
-        out.append(cyl_z(x, y, zt, zt + 2.0, 2.75) + cyl_z(x, y, Z_BB + 0.5, zt, 1.25))
+        zt = Z_COP + FLEX_STF + 0.3                                      # M3 x 5 on ring stiffener + flex: tip 1.3 below the bar
+        out.append(cyl_z(x, y, zt, zt + 2.0, 2.75) + cyl_z(x, y, zt - 5.0, zt, 1.25))
     return Compound(out)
 
+FLEX_STF = 0.2
 FLEX_Y = 17.0                                                    # +y side: one 19 mm jog instead of 51 (pcb, 2026-11-30); taps T1/T3/T5 on -y get long tabs that cross y 0 at cell boundaries
 FLEX_W, FLEX_T, FLEX_R = 8.0, 0.3, 7.0                          # tail width, envelope thickness, bend radius (rule >= 3)
 FLEX_X = -158.5                                                  # tail rises outside the rear edge of both decks (x -156), 7 mm off the rear plate: no slot in any G10 (Chris 2026-11-30)
@@ -742,7 +743,7 @@ J1_Y = 24.5
 def sense_flex():
     """Flex CCS (PCB fab, pcb lane): spine at y -17 along the cell tops, ring tabs on the 5 taps, tail up beside the
     charger's -y face into J1 (FPC) on the BMS board's -x edge. Envelope only: outline not designed yet."""
-    z = Z_COP + 1.65
+    z = Z_COP + FLEX_STF                                                # ring stiffener 0.2 FR4 (pcb 2026-12-01; was 1.3 assumed)
     # planar part: pcb's real outline (lanes/pcb/flex/flex-outline.dxf -> flex_outline17.json, pack coords), clipped at x -136; U-loop tabs to y ±43.5
     import json as _js
     _d = _js.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "flex_outline17.json")))
@@ -751,10 +752,10 @@ def sense_flex():
     for (x, y, r) in _d["holes"]:
         f -= cyl_z(x, y, z - 1, z + 1, r)
     for (x, y) in tap_pts():
-        f += cyl_z(x, y, Z_COP, Z_COP + 1.3, 4.0) - cyl_z(x, y, Z_COP - 1, Z_COP + 2, 1.7)                     # ring stiffener + pad
-        f += box(x - 3, x + 3, y - 3, y + 3, Z_COP + 1.3, z + 0.3) - cyl_z(x, y, Z_COP - 1, z + 1, 1.7)
+        f += cyl_z(x, y, Z_COP, Z_COP + FLEX_STF, 4.0) - cyl_z(x, y, Z_COP - 1, Z_COP + 2, 1.7)                     # ring stiffener + pad
+        f += box(x - 3, x + 3, y - 3, y + 3, Z_COP + FLEX_STF, z + 0.3) - cyl_z(x, y, Z_COP - 1, z + 1, 1.7)
     for (x, y) in tap_pts():
-        f -= cyl_z(x, y, Z_COP + 1.3, z + 1, 2.8)                # screw head seat
+        f -= cyl_z(x, y, Z_COP + FLEX_STF, z + 1, 2.8)                # screw head seat
     # tail: two out-of-plane bends only (both about y, R 4); every sideways move is cut in the flat outline, so nothing twists or creases at a corner
     h, zt, yb = FLEX_W / 2, Z_BMST + 1.0, FLEX_Y
     f += box(cell_x[0] - 8, cell_x[0] - 6, FLEX_Y - 4, yb + h, z, z + FLEX_T) + box(FLEX_X + FLEX_R, cell_x[0] - 6, yb - h, yb + h, z, z + FLEX_T)
