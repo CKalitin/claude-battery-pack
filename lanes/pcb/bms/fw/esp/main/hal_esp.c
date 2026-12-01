@@ -7,6 +7,11 @@
 #include "driver/rmt_tx.h"
 #include "driver/spi_master.h"
 #include "esp_adc/adc_oneshot.h"
+#include "esp_adc/adc_cali.h"
+#include "esp_adc/adc_cali_scheme.h"
+#include "esp_attr.h"
+#include "esp_rtc_time.h"
+#include "esp_system.h"
 #include "esp_rom_sys.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -104,8 +109,26 @@ static bool h_otp(void *c, uint16_t a, uint16_t *v) { (void)c; return bq_dm_read
 static uint16_t h_otp_expect(void *c, size_t i, uint16_t *a) {                                      /* every row of bq76952.md 7.3 (gen_otp.py) */
     (void)c; if (i >= sizeof OTP / sizeof *OTP) { *a = 0; return 0; } *a = OTP[i].a; return OTP[i].v;
 }
-static int adc_mv(int ch) { int raw = 0; return adc_oneshot_read(s_adc, (adc_channel_t)ch, &raw) == ESP_OK ? raw * 950 / 4095 : -1; }   /* TODO calibrated; 0 dB atten is about 950 mV full scale */
-static int s_brown;                                         /* TODO: RTC_NOINIT counter of brown-out resets inside 60 s */
+/* ADC1, curve-fitting calibration per attenuation (made once). NTC inputs reach 1.93 V (ntc.md): 6 dB (about 0-1600 mV, +-10 mV) first, 12 dB (0-2900, +-50 mV) only above 1500 mV. IMD stays at 0 dB (esp32-pinmap.md). -1 = no reading, never a plausible value */
+static adc_cali_handle_t s_cal[3]; enum { CAL_0, CAL_6, CAL_12 };
+static const adc_atten_t ATT[3] = {ADC_ATTEN_DB_0, ADC_ATTEN_DB_6, ADC_ATTEN_DB_12};
+static int adc_at(int ch, int k) {
+    adc_oneshot_chan_cfg_t ac = {.atten = ATT[k], .bitwidth = ADC_BITWIDTH_12}; int raw = 0, mv = 0;
+    if (adc_oneshot_config_channel(s_adc, (adc_channel_t)ch, &ac) != ESP_OK || !s_cal[k] || adc_oneshot_read(s_adc, (adc_channel_t)ch, &raw) != ESP_OK) return -1;
+    return adc_cali_raw_to_voltage(s_cal[k], raw, &mv) == ESP_OK ? mv : -1;
+}
+static int adc_mv(int ch) { const int a = adc_at(ch, CAL_6); return a < 0 || a < 1500 ? a : adc_at(ch, CAL_12); }
+static void cal_init(void) { for (int k = 0; k < 3; k++) { adc_cali_curve_fitting_config_t c = {.unit_id = ADC_UNIT_1, .atten = ATT[k], .bitwidth = ADC_BITWIDTH_12}; if (adc_cali_create_scheme_curve_fitting(&c, &s_cal[k]) != ESP_OK) s_cal[k] = NULL; } }
+/* brown-out resets in the last 60 s: RTC memory survives a brown-out reset but not a power-on (the magic word decides); the RTC timer runs on through resets */
+#define BR_MAGIC 0x42524f57u
+static RTC_NOINIT_ATTR struct { uint32_t magic; uint64_t t[3]; } s_br;
+static int s_brown;
+static void brown_init(void) {
+    const uint64_t now = esp_rtc_get_time_us(); const esp_reset_reason_t why = esp_reset_reason();
+    if (s_br.magic != BR_MAGIC || why == ESP_RST_POWERON) { memset(&s_br, 0, sizeof s_br); s_br.magic = BR_MAGIC; }
+    if (why == ESP_RST_BROWNOUT) { s_br.t[2] = s_br.t[1]; s_br.t[1] = s_br.t[0]; s_br.t[0] = now ? now : 1; }
+    s_brown = 0; for (int i = 0; i < 3; i++) s_brown += s_br.t[i] && s_br.t[i] <= now && now - s_br.t[i] < 60000000ull;
+}
 static bool bq_i16(uint8_t a, int *v) { uint8_t lo, hi; if (!bq_rd(a, &lo) || !bq_rd((uint8_t)(a + 1), &hi)) return false; *v = (int16_t)(lo | hi << 8); return true; }
 static int ntc_mv_of_bq(int dk) { return dk - 2231; }       /* BQ temperatures are 0.1 K: 25 C (2981) -> 750, -40 C -> 100, +275 C -> 3200, so the mV plausibility window of B2 fits */
 static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16 (Vcell Mode 0x8007): the BQ's cell inputs 1-3 and 16 */
@@ -173,7 +196,6 @@ st_hal_t hal_esp(void) {
     spi_bus_config_t b2 = {.mosi_io_num = P_SH_MOSI, .miso_io_num = P_SH_MISO, .sclk_io_num = P_SH_SCK, .quadwp_io_num = -1, .quadhd_io_num = -1}; spi_device_interface_config_t d2 = {.clock_speed_hz = 500000, .mode = 0, .spics_io_num = -1, .queue_size = 2};
     ESP_ERROR_CHECK(spi_bus_initialize(SPI3_HOST, &b2, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI3_HOST, &d2, &s_sh));
     s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy));
-    adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1}; ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &s_adc)); adc_oneshot_chan_cfg_t ac = {.atten = ADC_ATTEN_DB_0, .bitwidth = ADC_BITWIDTH_12};
-    const int chs[] = {0, 5, 6, 7, 8}; for (size_t k = 0; k < sizeof chs / sizeof *chs; k++) ESP_ERROR_CHECK(adc_oneshot_config_channel(s_adc, (adc_channel_t)chs[k], &ac));
+    adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1}; ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &s_adc)); cal_init(); brown_init();
     st_hal_t h = {NULL, h_otp, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button, h_inv, h_led, h_shunt}; return h;
 }
