@@ -1,9 +1,10 @@
 # main-battery status
 
-Current task: MB-15 full check, last run (tie placement fixed), started 18:10 UTC; MB-11 covered by the same run.
-Blockers: Chris: MB-14 LED connector choice; Docan MB-5; inverter vendors MB-6
-Next step: read the verdict (latest full run); if CLEAN post MB-11 and MB-15 with parts, price, height; add tape, fan, screws to BOM; send pcb final lengths and posts.
-Last result: previous run: 1 interference left (tie_w_h3_cn301 vs w_h3_relay_85), all else passed; tie sampling bug fixed in ties17.py.
+Current task: Holding for pcb (BMS re-route with J205 at x 70..81, no-hole LED board, flex review); only live requests until Wed 10:00 (ops, usage).
+Blockers: pcb: BMS placement and review (MB-14), LED no-hole regen, flex review; Docan: MB-5; inverter vendors: MB-6
+Next step: After pcb places: next full run (no holes in diffuser/LED board, J205 lead, taped bar edges in BOM), fan part + current, deck-2 FE, quote floor and bracket.
+Idle-ok: waiting on pcb, Docan and vendors; ops limits work to live requests until Wed 2 Dec 10:00
+Last result: Full run CLEAN, tag v16lite-fan80-clean. SCS estimate USD 1,987 (cap 2,000). No-hole edit made after that run, unchecked.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
