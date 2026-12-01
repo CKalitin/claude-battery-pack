@@ -123,9 +123,9 @@ Supersedes every neck statement above (R3 method, 4 neck row, 5 neck row, 5a tim
 - **Full-pack fault through one fuse (F1 and F5 are both fitted):** typical cold 0.55 ohm, no minimum on the sheet (values are "typical"): 14.6 V / 0.55 = 26.5 A at the fuse itself, less behind copper. 50 A would need under 0.29 ohm (47 % below typical). ⚠️ not a guaranteed minimum.
 - **J201 contacts under a slow short (≤ 1.0 A, cells below about 2.5 V): not tested,** rated 0.5 A. A lower-rated fuse does not exist in MFU (0.5 A is the smallest).
 
-## 8. Neck connected by default (Chris, 2026-12-01, PCB-9) : draft in draft-neck/, not yet in place of flex.kicad_pcb
+## 8. Neck connected by default (Chris, 2026-12-01, PCB-9): adopted in flex.kicad_pcb md5 bfb4f6e4 (main-battery passed the tabs: 0.90 % at 9.2 mm, M3 x 5 fits)
 - Neck 0.10 mm wide, 3.2 mm between its 0.3 mm ends, F.Cu over the stiffener, net-tie footprint NK1-NK5, at the outer tab edge (1.6 mm off centre; 1.45 on T2/T4) with no B.Cu under it. Chip-fuse pads F1-F5 left empty as the fallback: cut the neck, check open, solder. Both fitted: the neck (about 15 mohm) carries about 97 %, then the chip.
 - Rule: no flex goes on the pack until necks of the same batch have been opened on the bench (4 spares x 5).
 - T2/T4 stiffener back to 9.2 mm: 0.93 %. DRC 0, open 0.
 - Pass 10 fatigue: the reviewer estimates about 1,200 cycles if the whole movement were reversible (x5 either way). Which share of the movement is reversible (cell breathing) against one-time (end-of-life swelling, assembly) is **not known to me and untested**; nothing here claims a cycle life.
-- Not done: CUT mark, cutting trial, stiffener cooling, 0.10 mm fab price.
+- CUT printed beside the empty pads. Not done: cutting trial, residue of an opened neck, stiffener cooling, 0.10 mm fab price.

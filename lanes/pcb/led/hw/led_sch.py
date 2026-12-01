@@ -19,7 +19,7 @@ for k in range(0, 309, PER):
     s = d.sheet("px%02d.kicad_sch" % no, "%d. PIXELS %d-%d" % (no, ch[0], ch[-1]), paper="A3", comment="Chain order = designator. 100 nF per pixel (Inolux v1.3 p 7)"); sheets.append((s, ch))
     for m, n in enumerate(ch):
         row, col = divmod(m, COLS); x, y = 26 * G + col * PX, 30 * G + row * PY
-        s.place("LED%d" % n, sym, "IN-PI20TAT5R5G5B", x, y, props={"Footprint": LEDFP, "MPN": "IN-PI20TAT5R5G5B", "Manufacturer": "Inolux"})
+        s.place("LED%d" % n, sym, "SK6805-EC20", x, y, props={"Footprint": LEDFP, "MPN": "SK6805-EC20", "Manufacturer": "OPSCO Optoelectronics"})
         s.stub("LED%d" % n, "GND", power="GND"); vx, vy = s.pin("LED%d" % n, "VDD"); ty = vy - 8 * G
         s.wire((vx, vy), (vx, ty)); s.power("+5V", vx, ty)
         s.place("C%d" % n, "Device:C_Small", "100n", vx + 7 * G, ty + 2 * G, rot=90, props={"Footprint": CFP, "MPN": "CC0603KRX7R8BB104", "Manufacturer": "Yageo"})

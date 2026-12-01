@@ -188,7 +188,7 @@
 						(justify left)
 					)
 				)
-				(property "Value" "IN-PI20TAT5R5G5B"
+				(property "Value" "SK6805-EC20"
 					(at 0.33 -7.62 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -2960,7 +2960,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 77.47 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3004,7 +3004,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 85.09 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -3015,7 +3015,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 85.09 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -3069,7 +3069,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 184.15 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3113,7 +3113,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 191.77 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -3124,7 +3124,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 191.77 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -3178,7 +3178,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 255.27 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3222,7 +3222,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 262.89 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -3233,7 +3233,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 262.89 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -4182,7 +4182,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 41.91 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4226,7 +4226,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 49.53 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -4237,7 +4237,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 49.53 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -4365,7 +4365,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 255.27 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4409,7 +4409,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 262.89 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -4420,7 +4420,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 262.89 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -4474,7 +4474,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 77.47 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4518,7 +4518,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 85.09 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -4529,7 +4529,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 85.09 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -4583,7 +4583,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 326.39 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4627,7 +4627,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 334.01 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -4638,7 +4638,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 334.01 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -5190,7 +5190,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 77.47 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5234,7 +5234,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 85.09 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5245,7 +5245,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 85.09 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -5299,7 +5299,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 219.71 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5343,7 +5343,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 227.33 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -5354,7 +5354,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 227.33 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -5556,7 +5556,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 255.27 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5600,7 +5600,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 262.89 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -5611,7 +5611,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 262.89 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -5665,7 +5665,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 326.39 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5709,7 +5709,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 334.01 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -5720,7 +5720,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 334.01 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -6198,7 +6198,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 77.47 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6242,7 +6242,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 85.09 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -6253,7 +6253,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 85.09 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -6603,7 +6603,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 326.39 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6647,7 +6647,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 334.01 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -6658,7 +6658,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 334.01 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -6786,7 +6786,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 148.59 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6830,7 +6830,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 156.21 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -6841,7 +6841,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 156.21 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -7265,7 +7265,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 41.91 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7309,7 +7309,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 49.53 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -7320,7 +7320,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 49.53 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -7522,7 +7522,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 113.03 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7566,7 +7566,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 120.65 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -7577,7 +7577,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 120.65 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -8957,7 +8957,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 41.91 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9001,7 +9001,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 49.53 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -9012,7 +9012,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 49.53 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -9140,7 +9140,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 290.83 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9184,7 +9184,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 298.45 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -9195,7 +9195,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 298.45 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -10440,7 +10440,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 219.71 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10484,7 +10484,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 227.33 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -10495,7 +10495,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 227.33 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -10623,7 +10623,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 41.91 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10667,7 +10667,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 49.53 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -10678,7 +10678,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 49.53 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -11324,7 +11324,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 148.59 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11368,7 +11368,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 156.21 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -11379,7 +11379,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 156.21 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -11581,7 +11581,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 219.71 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11625,7 +11625,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 227.33 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11636,7 +11636,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 227.33 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -12538,7 +12538,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 361.95 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12582,7 +12582,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 369.57 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -12593,7 +12593,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 369.57 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -12795,7 +12795,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 113.03 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12839,7 +12839,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 120.65 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -12850,7 +12850,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 120.65 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -13974,7 +13974,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 113.03 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14018,7 +14018,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 120.65 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -14029,7 +14029,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 120.65 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -15025,7 +15025,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 184.15 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15069,7 +15069,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 191.77 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -15080,7 +15080,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 191.77 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -15309,7 +15309,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 290.83 104.65 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15353,7 +15353,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 298.45 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -15364,7 +15364,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 298.45 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -15492,7 +15492,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 255.27 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15536,7 +15536,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 262.89 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -15547,7 +15547,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 262.89 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -15823,7 +15823,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 219.71 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15867,7 +15867,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 227.33 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -15878,7 +15878,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 227.33 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -16080,7 +16080,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 361.95 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16124,7 +16124,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 369.57 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -16135,7 +16135,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 369.57 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -16189,7 +16189,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 148.59 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16233,7 +16233,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 156.21 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -16244,7 +16244,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 156.21 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -16621,7 +16621,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 148.59 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16665,7 +16665,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 156.21 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -16676,7 +16676,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 156.21 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -16730,7 +16730,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 184.15 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16774,7 +16774,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 191.77 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -16785,7 +16785,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 191.77 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -17559,7 +17559,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 113.03 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17603,7 +17603,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 120.65 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -17614,7 +17614,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 120.65 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -17917,7 +17917,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 326.39 53.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17961,7 +17961,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 334.01 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -17972,7 +17972,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 334.01 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -18376,7 +18376,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 361.95 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18420,7 +18420,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 369.57 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -18431,7 +18431,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 369.57 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -18882,7 +18882,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 290.83 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18926,7 +18926,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 298.45 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -18937,7 +18937,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 298.45 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -19240,7 +19240,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 361.95 206.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19284,7 +19284,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 369.57 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -19295,7 +19295,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 369.57 214.63 0)
 			(hide yes)
 			(show_name no)
@@ -19349,7 +19349,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 290.83 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19393,7 +19393,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 298.45 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -19404,7 +19404,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 298.45 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -19734,7 +19734,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 184.15 155.45 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19778,7 +19778,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 191.77 163.83 0)
 			(hide yes)
 			(show_name no)
@@ -19789,7 +19789,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 191.77 163.83 0)
 			(hide yes)
 			(show_name no)

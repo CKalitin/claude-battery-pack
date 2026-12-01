@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: LED pixel lead time at JLCPCB; flex with neck default + chip fallback (Chris); BMS at PCBWay for review
-Blockers: PCBWay: BMS file review 1-2 days; main-battery: tab movement check after the neck flex is drawn
-Next step: main-battery tab check on the neck draft; CUT mark; LED pixel swap on the board files and rotation check; read PCBWay
+Current task: final quotes for the main order (flex with necks, LED at JLCPCB, BMS at PCBWay)
+Blockers: PCBWay: BMS file review 1-2 days
+Next step: LED pixel rotation check in JLCPCB viewer, final prices (flex at 0.10 mm, LED), PCBWay review
 
-Last result: neck-default flex drawn (draft, DRC 0); JLCPCB LED quote 220.87 USD before shipping
+Last result: neck flex adopted (bfb4f6e4, fab files regenerated); LED board carries SK6805-EC20 (10789528, gates pass)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

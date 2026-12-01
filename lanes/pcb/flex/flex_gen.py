@@ -32,7 +32,7 @@ SP_V, SP_X1 = 17.0, 120.0
 TAPS = [("T1", "CELL0", "NTC1", -110.86, -26), ("T2", "CELL1", "NTC2", -73.91, 26), ("T3", "CELL2", "NTC3", 0.0, -26), ("T4", "CELL3", "NTC4", 73.91, 26), ("T5", "CELL4", "NTC5", 110.86, -26)]
 DX, RU, TW = 7.0, 3.5, 4.0
 TWT = {'T2': 2.0, 'T4': 2.0}      # short tabs: 2.0 mm legs, stiffener end 8.0 (tab_fe.py: 0.90 % at 0.72 mm, was 1.87 %)
-FT = {t: (dict(via=7.4, stiff=8.0, f=5.6) if t in TWT else dict(via=8.4, stiff=9.2, f=6.2)) for t in ('T1', 'T2', 'T3', 'T4', 'T5')}
+FT = {t: dict(via=8.4, stiff=9.2, f=6.2) for t in ('T1', 'T2', 'T3', 'T4', 'T5')}
 OFS = {t: ((.5, -.1, -.6) if t in TWT else (.9, -.2, -.9)) for t in FT}
 tabs, ends, paths = [], [], {}
 def upath(xt, yt):
@@ -54,10 +54,10 @@ outline = unary_union([outline, tip.intersection(tail_out)]).buffer(0)
 assert outline.geom_type == "Polygon" and not outline.interiors, (outline.geom_type, len(getattr(outline, "interiors", [])))
 # ---- board
 b = pcbnew.NewBoard(OUT); b.SetCopperLayerCount(2); ds = b.GetDesignSettings(); ds.SetBoardThickness(MM(.2))
-ds.m_TrackMinWidth = MM(.15); ds.m_MinClearance = MM(.15); ds.m_CopperEdgeClearance = MM(.25); ds.m_HoleClearance = MM(.2); ds.m_ViasMinSize = MM(.45); ds.m_ViasMinAnnularWidth = MM(.1); ds.m_MinThroughDrill = MM(.2); ds.m_HoleToHoleMin = MM(.25); ds.m_SolderMaskMinWidth = 0
+ds.m_TrackMinWidth = MM(.1); ds.m_MinClearance = MM(.15); ds.m_CopperEdgeClearance = MM(.25); ds.m_HoleClearance = MM(.2); ds.m_ViasMinSize = MM(.45); ds.m_ViasMinAnnularWidth = MM(.1); ds.m_MinThroughDrill = MM(.2); ds.m_HoleToHoleMin = MM(.25); ds.m_SolderMaskMinWidth = 0
 nc = ds.m_NetSettings.GetDefaultNetclass(); nc.SetClearance(MM(.15)); nc.SetTrackWidth(MM(.2)); nc.SetViaDiameter(MM(.45)); nc.SetViaDrill(MM(.2))
 nets = {}
-for n in ["CELL%d" % k for k in range(5)] + ["CELL%dR" % k for k in range(5)] + ["NTC%d" % k for k in range(1, 6)] + ["GND"]:
+for n in ["CELL%d" % k for k in range(5)] + ["CELL%dR" % k for k in range(5)] + ["CELL%dN" % k for k in range(5)] + ["NTC%d" % k for k in range(1, 6)] + ["GND"]:
     ni = pcbnew.NETINFO_ITEM(b, n); b.Add(ni); nets[n] = ni
 N = lambda n: nets["GND" if n == "GND6" else n]
 def poly_edge(g):
@@ -121,6 +121,12 @@ for t, c, n, xt, yt in TAPS:
             for p_ in fu.Pads():
                 near_ring = abs(OY - p_.GetPosition().y / 1e6 - yt) < fc
                 p_.SetNet(N(net + "R" if near_ring else net))
+            sg = 1 if ex > xt else -1; nx = xt + sg * (1.45 if t in TWT else 1.6)      # outer edge of the tab, beyond the fuse: no B.Cu under it
+            trk(net + "R", .3, [(nx, yt + s * 3.0), (nx, yt + s * 4.0)], F); trk(net, .3, [(nx, yt + s * 7.2), (nx, yt + s * 7.6), (ex, yt + s * 8.4)], F)
+            nk = pcbnew.FOOTPRINT(b); nk.SetReference("NK" + t[1]); nk.SetValue("fusible neck 0.10 x 3.0, net tie"); nk.SetPosition(P(nx, yt + s * 5.6)); nk.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); nk.Reference().SetLayer(pcbnew.F_Fab); nk.Value().SetLayer(pcbnew.F_Fab)
+            for num, yy, nn in (("1", 4.0, net + "R"), ("2", 7.2, net)):
+                pa = pcbnew.PAD(nk); pa.SetNumber(num); pa.SetAttribute(pcbnew.PAD_ATTRIB_SMD); pa.SetShape(pcbnew.PAD_SHAPE_RECT); pa.SetSize(pcbnew.VECTOR2I(MM(.3), MM(.2))); lsj = pcbnew.LSET(); lsj.AddLayer(pcbnew.F_Cu); pa.SetLayerSet(lsj); pa.SetPosition(P(nx, yt + s * yy)); pa.SetNet(N(nn)); nk.Add(pa)
+            ln = pcbnew.PCB_SHAPE(nk); ln.SetShape(pcbnew.SHAPE_T_SEGMENT); ln.SetLayer(pcbnew.F_Cu); ln.SetWidth(MM(.10)); ln.SetStart(P(nx, yt + s * 4.0)); ln.SetEnd(P(nx, yt + s * 7.2)); nk.Add(ln); nk.AddNetTiePadGroup("1,2"); b.Add(nk)
             fu.Reference().SetLayer(pcbnew.F_Fab); fu.Value().SetLayer(pcbnew.F_Fab)
     # lanes
     for net in (c, n): trk(net, W[net], [(-135.0, SP_V + off[net]), (drop[net], SP_V + off[net])], F)
@@ -158,5 +164,7 @@ def silk(t, x, v, ang=0, h=1.1):
 # ---- assembly labels (F.Cu = UP face): each tab says its tap and cell, the tail says where it goes
 for t, c, n, xt, yt in TAPS: silk("%s %s%s" % (t, c, " PACK-" if t == "T1" else " PACK+" if t == "T5" else ""), xt + 7.0, (9.0 if yt > 0 else -8.0) if yt < 0 else 31.5, 90, 1.0)
 silk("PIN 1  CELL4", -250.0, 39.0, 0, 1.0); silk("J201 END   THIS SIDE FACES THE BOARD", -250.0, 36.1, 0, 1.0); silk("PIN 12  GND", -250.0, 33.2, 0, 1.0)   # printed on the contact face; lanes run CELL4 (top, +y) to GND (bottom)
+for t, c, n, xt, yt in TAPS:                                                     # CUT mark: printed beside the neck, on the fuse side of the tab
+    s_ = 1 if yt > 0 else -1; silk("CUT", xt - 1.0, yt + s_ * 6.4, 90, .8)
 pcbnew.SaveBoard(OUT, b)
 print("lanes total", round(tot, 2), "outline area", round(outline.area), "bbox", [round(v, 1) for v in outline.bounds], "outline vertices", len(outline_s.exterior.coords))

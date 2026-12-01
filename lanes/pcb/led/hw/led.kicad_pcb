@@ -102,7 +102,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -135,7 +135,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -147,7 +147,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -416,7 +416,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -449,7 +449,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -461,7 +461,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1074,7 +1074,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1107,7 +1107,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1119,7 +1119,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1560,7 +1560,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1593,7 +1593,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -1605,7 +1605,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2336,7 +2336,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2369,7 +2369,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2381,7 +2381,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2478,7 +2478,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2511,7 +2511,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2523,7 +2523,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2792,7 +2792,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2825,7 +2825,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2837,7 +2837,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2934,7 +2934,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2967,7 +2967,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2979,7 +2979,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3651,7 +3651,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -3684,7 +3684,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3696,7 +3696,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3965,7 +3965,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3998,7 +3998,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -4010,7 +4010,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5316,7 +5316,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5349,7 +5349,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5361,7 +5361,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5517,7 +5517,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5550,7 +5550,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5562,7 +5562,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5718,7 +5718,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5751,7 +5751,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5763,7 +5763,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5860,7 +5860,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5893,7 +5893,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -5905,7 +5905,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6636,7 +6636,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6669,7 +6669,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6681,7 +6681,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6896,7 +6896,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -6929,7 +6929,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6941,7 +6941,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7210,7 +7210,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7243,7 +7243,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7255,7 +7255,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7352,7 +7352,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -7385,7 +7385,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7397,7 +7397,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7725,7 +7725,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7758,7 +7758,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -7770,7 +7770,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8039,7 +8039,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8072,7 +8072,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8084,7 +8084,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8869,7 +8869,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -8902,7 +8902,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -8914,7 +8914,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9011,7 +9011,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9044,7 +9044,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9056,7 +9056,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9556,7 +9556,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9589,7 +9589,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9601,7 +9601,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9698,7 +9698,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9731,7 +9731,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9743,7 +9743,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9840,7 +9840,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -9873,7 +9873,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9885,7 +9885,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10326,7 +10326,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10359,7 +10359,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10371,7 +10371,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10812,7 +10812,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10845,7 +10845,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10857,7 +10857,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11131,7 +11131,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11164,7 +11164,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11176,7 +11176,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11273,7 +11273,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11306,7 +11306,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11318,7 +11318,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11533,7 +11533,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11566,7 +11566,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11578,7 +11578,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11847,7 +11847,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11880,7 +11880,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11892,7 +11892,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11989,7 +11989,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12022,7 +12022,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12034,7 +12034,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12362,7 +12362,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12395,7 +12395,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12407,7 +12407,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12563,7 +12563,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12596,7 +12596,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12608,7 +12608,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12705,7 +12705,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12738,7 +12738,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12750,7 +12750,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12847,7 +12847,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12880,7 +12880,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12892,7 +12892,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13515,7 +13515,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13548,7 +13548,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13560,7 +13560,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13834,7 +13834,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13867,7 +13867,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13879,7 +13879,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13976,7 +13976,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14009,7 +14009,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14021,7 +14021,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14118,7 +14118,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14151,7 +14151,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14163,7 +14163,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14260,7 +14260,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14293,7 +14293,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14305,7 +14305,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14402,7 +14402,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14435,7 +14435,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14447,7 +14447,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14544,7 +14544,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14577,7 +14577,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14589,7 +14589,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -14981,7 +14981,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15014,7 +15014,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15026,7 +15026,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15123,7 +15123,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15156,7 +15156,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15168,7 +15168,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15324,7 +15324,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15357,7 +15357,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15369,7 +15369,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15869,7 +15869,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -15902,7 +15902,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15914,7 +15914,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17280,7 +17280,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17313,7 +17313,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17325,7 +17325,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17825,7 +17825,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17858,7 +17858,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17870,7 +17870,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17967,7 +17967,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18000,7 +18000,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -18012,7 +18012,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19716,7 +19716,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19749,7 +19749,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19761,7 +19761,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19858,7 +19858,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19891,7 +19891,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -19903,7 +19903,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20000,7 +20000,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20033,7 +20033,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20045,7 +20045,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20142,7 +20142,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20175,7 +20175,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20187,7 +20187,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20284,7 +20284,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -20317,7 +20317,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20329,7 +20329,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20426,7 +20426,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20459,7 +20459,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20471,7 +20471,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20912,7 +20912,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -20945,7 +20945,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20957,7 +20957,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21172,7 +21172,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -21205,7 +21205,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21217,7 +21217,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21663,7 +21663,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21696,7 +21696,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21708,7 +21708,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21805,7 +21805,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -21838,7 +21838,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21850,7 +21850,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22119,7 +22119,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22152,7 +22152,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22164,7 +22164,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22669,7 +22669,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22702,7 +22702,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22714,7 +22714,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22811,7 +22811,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -22844,7 +22844,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -22856,7 +22856,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23189,7 +23189,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -23222,7 +23222,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23234,7 +23234,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24422,7 +24422,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24455,7 +24455,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24467,7 +24467,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24623,7 +24623,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -24656,7 +24656,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24668,7 +24668,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24937,7 +24937,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24970,7 +24970,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -24982,7 +24982,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25251,7 +25251,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25284,7 +25284,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25296,7 +25296,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25737,7 +25737,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -25770,7 +25770,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -25782,7 +25782,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26798,7 +26798,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -26831,7 +26831,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26843,7 +26843,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -27579,7 +27579,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27612,7 +27612,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -27624,7 +27624,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -27893,7 +27893,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -27926,7 +27926,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -27938,7 +27938,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28035,7 +28035,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -28068,7 +28068,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28080,7 +28080,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28698,7 +28698,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -28731,7 +28731,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28743,7 +28743,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28840,7 +28840,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28873,7 +28873,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28885,7 +28885,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -29498,7 +29498,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -29531,7 +29531,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -29543,7 +29543,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -30387,7 +30387,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -30420,7 +30420,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -30432,7 +30432,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -30529,7 +30529,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30562,7 +30562,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -30574,7 +30574,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31359,7 +31359,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -31392,7 +31392,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31404,7 +31404,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -32076,7 +32076,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -32109,7 +32109,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -32121,7 +32121,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33255,7 +33255,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -33288,7 +33288,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33300,7 +33300,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33397,7 +33397,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33430,7 +33430,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33442,7 +33442,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33539,7 +33539,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -33572,7 +33572,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33584,7 +33584,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33740,7 +33740,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33773,7 +33773,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -33785,7 +33785,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -34054,7 +34054,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34087,7 +34087,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -34099,7 +34099,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -34540,7 +34540,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34573,7 +34573,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -34585,7 +34585,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -34682,7 +34682,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -34715,7 +34715,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -34727,7 +34727,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35399,7 +35399,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -35432,7 +35432,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35444,7 +35444,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35600,7 +35600,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35633,7 +35633,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35645,7 +35645,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35914,7 +35914,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -35947,7 +35947,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -35959,7 +35959,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36228,7 +36228,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -36261,7 +36261,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36273,7 +36273,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36370,7 +36370,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -36403,7 +36403,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36415,7 +36415,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36512,7 +36512,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -36545,7 +36545,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36557,7 +36557,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36654,7 +36654,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -36687,7 +36687,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36699,7 +36699,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -36968,7 +36968,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37001,7 +37001,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -37013,7 +37013,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -37169,7 +37169,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -37202,7 +37202,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -37214,7 +37214,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -37488,7 +37488,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37521,7 +37521,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -37533,7 +37533,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -37974,7 +37974,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -38007,7 +38007,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -38019,7 +38019,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -38116,7 +38116,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -38149,7 +38149,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -38161,7 +38161,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -38317,7 +38317,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -38350,7 +38350,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -38362,7 +38362,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -38631,7 +38631,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -38664,7 +38664,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -38676,7 +38676,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39692,7 +39692,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39725,7 +39725,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39737,7 +39737,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39834,7 +39834,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39867,7 +39867,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39879,7 +39879,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -39976,7 +39976,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -40009,7 +40009,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40021,7 +40021,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40118,7 +40118,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -40151,7 +40151,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40163,7 +40163,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40663,7 +40663,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -40696,7 +40696,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -40708,7 +40708,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41321,7 +41321,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -41354,7 +41354,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41366,7 +41366,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41635,7 +41635,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41668,7 +41668,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41680,7 +41680,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41836,7 +41836,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -41869,7 +41869,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -41881,7 +41881,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -42150,7 +42150,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -42183,7 +42183,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -42195,7 +42195,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -42636,7 +42636,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -42669,7 +42669,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -42681,7 +42681,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -42950,7 +42950,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -42983,7 +42983,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -42995,7 +42995,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -43269,7 +43269,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -43302,7 +43302,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -43314,7 +43314,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -43411,7 +43411,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -43444,7 +43444,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -43456,7 +43456,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -43553,7 +43553,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -43586,7 +43586,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -43598,7 +43598,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -43985,7 +43985,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -44018,7 +44018,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -44030,7 +44030,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -44186,7 +44186,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -44219,7 +44219,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -44231,7 +44231,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -44618,7 +44618,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -44651,7 +44651,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -44663,7 +44663,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -44819,7 +44819,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -44852,7 +44852,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -44864,7 +44864,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -44961,7 +44961,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -44994,7 +44994,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45006,7 +45006,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45103,7 +45103,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -45136,7 +45136,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45148,7 +45148,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45417,7 +45417,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -45450,7 +45450,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45462,7 +45462,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45618,7 +45618,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -45651,7 +45651,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45663,7 +45663,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -45991,7 +45991,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -46024,7 +46024,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -46036,7 +46036,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -46654,7 +46654,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -46687,7 +46687,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -46699,7 +46699,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -46796,7 +46796,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -46829,7 +46829,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -46841,7 +46841,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -47228,7 +47228,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -47261,7 +47261,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -47273,7 +47273,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -47429,7 +47429,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -47462,7 +47462,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -47474,7 +47474,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -47571,7 +47571,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -47604,7 +47604,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -47616,7 +47616,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -47713,7 +47713,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -47746,7 +47746,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -47758,7 +47758,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -48204,7 +48204,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -48237,7 +48237,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -48249,7 +48249,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -48346,7 +48346,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -48379,7 +48379,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -48391,7 +48391,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -48719,7 +48719,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -48752,7 +48752,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -48764,7 +48764,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49264,7 +49264,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -49297,7 +49297,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49309,7 +49309,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49524,7 +49524,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -49557,7 +49557,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49569,7 +49569,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49838,7 +49838,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -49871,7 +49871,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -49883,7 +49883,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50152,7 +50152,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -50185,7 +50185,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50197,7 +50197,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50294,7 +50294,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -50327,7 +50327,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50339,7 +50339,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50790,7 +50790,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -50823,7 +50823,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50835,7 +50835,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50932,7 +50932,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -50965,7 +50965,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -50977,7 +50977,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51418,7 +51418,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -51451,7 +51451,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51463,7 +51463,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51560,7 +51560,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -51593,7 +51593,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51605,7 +51605,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51702,7 +51702,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -51735,7 +51735,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51747,7 +51747,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51844,7 +51844,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -51877,7 +51877,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51889,7 +51889,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -51986,7 +51986,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -52019,7 +52019,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52031,7 +52031,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52128,7 +52128,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -52161,7 +52161,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52173,7 +52173,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52501,7 +52501,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -52534,7 +52534,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52546,7 +52546,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52643,7 +52643,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -52676,7 +52676,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -52688,7 +52688,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -53129,7 +53129,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -53162,7 +53162,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -53174,7 +53174,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -53443,7 +53443,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -53476,7 +53476,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -53488,7 +53488,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -54106,7 +54106,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -54139,7 +54139,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -54151,7 +54151,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -54651,7 +54651,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -54684,7 +54684,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -54696,7 +54696,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -54793,7 +54793,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -54826,7 +54826,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -54838,7 +54838,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -55628,7 +55628,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -55661,7 +55661,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -55673,7 +55673,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56001,7 +56001,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -56034,7 +56034,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56046,7 +56046,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56315,7 +56315,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -56348,7 +56348,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56360,7 +56360,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56457,7 +56457,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -56490,7 +56490,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56502,7 +56502,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56771,7 +56771,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -56804,7 +56804,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56816,7 +56816,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56913,7 +56913,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -56946,7 +56946,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -56958,7 +56958,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -57345,7 +57345,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -57378,7 +57378,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -57390,7 +57390,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -57487,7 +57487,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -57520,7 +57520,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -57532,7 +57532,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -57919,7 +57919,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -57952,7 +57952,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -57964,7 +57964,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -58120,7 +58120,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -58153,7 +58153,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -58165,7 +58165,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -58262,7 +58262,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -58295,7 +58295,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -58307,7 +58307,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -59328,7 +59328,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -59361,7 +59361,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -59373,7 +59373,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -59642,7 +59642,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -59675,7 +59675,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -59687,7 +59687,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -59961,7 +59961,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -59994,7 +59994,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60006,7 +60006,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60275,7 +60275,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -60308,7 +60308,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60320,7 +60320,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60535,7 +60535,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -60568,7 +60568,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60580,7 +60580,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60677,7 +60677,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -60710,7 +60710,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60722,7 +60722,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60819,7 +60819,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -60852,7 +60852,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60864,7 +60864,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -60961,7 +60961,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -60994,7 +60994,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -61006,7 +61006,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -61280,7 +61280,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -61313,7 +61313,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -61325,7 +61325,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -61825,7 +61825,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -61858,7 +61858,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -61870,7 +61870,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -61967,7 +61967,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -62000,7 +62000,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62012,7 +62012,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62109,7 +62109,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -62142,7 +62142,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62154,7 +62154,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62310,7 +62310,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -62343,7 +62343,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62355,7 +62355,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62624,7 +62624,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -62657,7 +62657,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62669,7 +62669,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62825,7 +62825,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -62858,7 +62858,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -62870,7 +62870,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -63606,7 +63606,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -63639,7 +63639,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -63651,7 +63651,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -63748,7 +63748,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -63781,7 +63781,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -63793,7 +63793,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -63890,7 +63890,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -63923,7 +63923,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -63935,7 +63935,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -64435,7 +64435,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -64468,7 +64468,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -64480,7 +64480,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -64577,7 +64577,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -64610,7 +64610,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -64622,7 +64622,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -64719,7 +64719,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -64752,7 +64752,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -64764,7 +64764,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -64861,7 +64861,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -64894,7 +64894,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -64906,7 +64906,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -65637,7 +65637,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -65670,7 +65670,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -65682,7 +65682,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -65779,7 +65779,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -65812,7 +65812,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -65824,7 +65824,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -65921,7 +65921,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -65954,7 +65954,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -65966,7 +65966,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -66471,7 +66471,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -66504,7 +66504,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -66516,7 +66516,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -66613,7 +66613,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -66646,7 +66646,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -66658,7 +66658,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -66814,7 +66814,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -66847,7 +66847,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -66859,7 +66859,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -67128,7 +67128,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -67161,7 +67161,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -67173,7 +67173,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -67904,7 +67904,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -67937,7 +67937,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -67949,7 +67949,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -68336,7 +68336,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -68369,7 +68369,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -68381,7 +68381,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -69225,7 +69225,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -69258,7 +69258,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -69270,7 +69270,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -69539,7 +69539,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -69572,7 +69572,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -69584,7 +69584,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70143,7 +70143,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -70176,7 +70176,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70188,7 +70188,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70344,7 +70344,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -70377,7 +70377,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70389,7 +70389,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70486,7 +70486,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -70519,7 +70519,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70531,7 +70531,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70688,7 +70688,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -70721,7 +70721,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70733,7 +70733,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70889,7 +70889,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -70922,7 +70922,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -70934,7 +70934,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -72122,7 +72122,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -72155,7 +72155,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -72167,7 +72167,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -72898,7 +72898,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -72931,7 +72931,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -72943,7 +72943,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -73099,7 +73099,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -73132,7 +73132,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -73144,7 +73144,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -73413,7 +73413,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -73446,7 +73446,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -73458,7 +73458,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -73614,7 +73614,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -73647,7 +73647,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -73659,7 +73659,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -73756,7 +73756,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -73789,7 +73789,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -73801,7 +73801,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -74129,7 +74129,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -74162,7 +74162,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -74174,7 +74174,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -74271,7 +74271,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -74304,7 +74304,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -74316,7 +74316,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -74585,7 +74585,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -74618,7 +74618,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -74630,7 +74630,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -75705,7 +75705,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -75738,7 +75738,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -75750,7 +75750,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -76599,7 +76599,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -76632,7 +76632,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -76644,7 +76644,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -77085,7 +77085,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -77118,7 +77118,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -77130,7 +77130,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -78259,7 +78259,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -78292,7 +78292,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -78304,7 +78304,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -79207,7 +79207,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -79240,7 +79240,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -79252,7 +79252,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -79521,7 +79521,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -79554,7 +79554,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -79566,7 +79566,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -79894,7 +79894,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -79927,7 +79927,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -79939,7 +79939,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -80380,7 +80380,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -80413,7 +80413,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -80425,7 +80425,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -80694,7 +80694,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -80727,7 +80727,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -80739,7 +80739,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -80895,7 +80895,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -80928,7 +80928,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -80940,7 +80940,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -81209,7 +81209,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -81242,7 +81242,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -81254,7 +81254,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -81351,7 +81351,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -81384,7 +81384,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -81396,7 +81396,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -82127,7 +82127,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -82160,7 +82160,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -82172,7 +82172,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -82790,7 +82790,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -82823,7 +82823,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -82835,7 +82835,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -82932,7 +82932,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -82965,7 +82965,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -82977,7 +82977,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -83424,7 +83424,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -83457,7 +83457,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -83469,7 +83469,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -83566,7 +83566,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -83599,7 +83599,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -83611,7 +83611,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84052,7 +84052,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -84085,7 +84085,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84097,7 +84097,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84366,7 +84366,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -84399,7 +84399,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84411,7 +84411,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84508,7 +84508,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -84541,7 +84541,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84553,7 +84553,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84650,7 +84650,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -84683,7 +84683,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84695,7 +84695,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84851,7 +84851,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -84884,7 +84884,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -84896,7 +84896,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -85165,7 +85165,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -85198,7 +85198,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -85210,7 +85210,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -85307,7 +85307,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -85340,7 +85340,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -85352,7 +85352,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -85508,7 +85508,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -85541,7 +85541,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -85553,7 +85553,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -85709,7 +85709,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -85742,7 +85742,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -85754,7 +85754,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -86254,7 +86254,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -86287,7 +86287,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -86299,7 +86299,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -86396,7 +86396,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -86429,7 +86429,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -86441,7 +86441,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -86538,7 +86538,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -86571,7 +86571,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -86583,7 +86583,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -86852,7 +86852,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -86885,7 +86885,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -86897,7 +86897,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -86994,7 +86994,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -87027,7 +87027,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87039,7 +87039,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87254,7 +87254,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -87287,7 +87287,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87299,7 +87299,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87455,7 +87455,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -87488,7 +87488,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87500,7 +87500,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87769,7 +87769,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -87802,7 +87802,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -87814,7 +87814,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -88609,7 +88609,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -88642,7 +88642,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -88654,7 +88654,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -88751,7 +88751,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -88784,7 +88784,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -88796,7 +88796,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -88952,7 +88952,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -88985,7 +88985,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -88997,7 +88997,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -89153,7 +89153,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -89186,7 +89186,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -89198,7 +89198,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -89295,7 +89295,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -89328,7 +89328,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -89340,7 +89340,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -89496,7 +89496,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -89529,7 +89529,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -89541,7 +89541,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -89756,7 +89756,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -89789,7 +89789,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -89801,7 +89801,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -90129,7 +90129,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -90162,7 +90162,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -90174,7 +90174,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -90271,7 +90271,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -90304,7 +90304,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -90316,7 +90316,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -91047,7 +91047,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -91080,7 +91080,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -91092,7 +91092,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -91366,7 +91366,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -91399,7 +91399,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -91411,7 +91411,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -91508,7 +91508,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -91541,7 +91541,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -91553,7 +91553,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -92053,7 +92053,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -92086,7 +92086,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -92098,7 +92098,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -93119,7 +93119,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -93152,7 +93152,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -93164,7 +93164,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -93433,7 +93433,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -93466,7 +93466,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -93478,7 +93478,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -94558,7 +94558,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -94591,7 +94591,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -94603,7 +94603,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -95570,7 +95570,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -95603,7 +95603,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -95615,7 +95615,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -95712,7 +95712,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -95745,7 +95745,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -95757,7 +95757,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96085,7 +96085,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -96118,7 +96118,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96130,7 +96130,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96227,7 +96227,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -96260,7 +96260,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96272,7 +96272,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96428,7 +96428,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -96461,7 +96461,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96473,7 +96473,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96629,7 +96629,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -96662,7 +96662,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96674,7 +96674,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96830,7 +96830,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -96863,7 +96863,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -96875,7 +96875,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -97719,7 +97719,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -97752,7 +97752,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -97764,7 +97764,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -97861,7 +97861,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -97894,7 +97894,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -97906,7 +97906,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -98062,7 +98062,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -98095,7 +98095,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -98107,7 +98107,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -98548,7 +98548,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -98581,7 +98581,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -98593,7 +98593,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -98862,7 +98862,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -98895,7 +98895,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -98907,7 +98907,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -99063,7 +99063,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -99096,7 +99096,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -99108,7 +99108,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -99377,7 +99377,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -99410,7 +99410,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -99422,7 +99422,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -99637,7 +99637,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -99670,7 +99670,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -99682,7 +99682,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -100128,7 +100128,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -100161,7 +100161,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -100173,7 +100173,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -100501,7 +100501,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -100534,7 +100534,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -100546,7 +100546,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -101046,7 +101046,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -101079,7 +101079,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -101091,7 +101091,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -101650,7 +101650,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -101683,7 +101683,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -101695,7 +101695,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -102367,7 +102367,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -102400,7 +102400,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -102412,7 +102412,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -102912,7 +102912,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -102945,7 +102945,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -102957,7 +102957,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -103226,7 +103226,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -103259,7 +103259,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -103271,7 +103271,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -103486,7 +103486,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -103519,7 +103519,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -103531,7 +103531,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -104842,7 +104842,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -104875,7 +104875,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -104887,7 +104887,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -104984,7 +104984,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -105017,7 +105017,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -105029,7 +105029,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -105470,7 +105470,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -105503,7 +105503,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -105515,7 +105515,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -105612,7 +105612,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -105645,7 +105645,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -105657,7 +105657,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -106098,7 +106098,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -106131,7 +106131,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -106143,7 +106143,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -106761,7 +106761,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -106794,7 +106794,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -106806,7 +106806,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -106962,7 +106962,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -106995,7 +106995,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -107007,7 +107007,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -107104,7 +107104,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -107137,7 +107137,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -107149,7 +107149,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -107595,7 +107595,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -107628,7 +107628,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -107640,7 +107640,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -107909,7 +107909,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -107942,7 +107942,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -107954,7 +107954,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -108051,7 +108051,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -108084,7 +108084,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -108096,7 +108096,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -108193,7 +108193,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -108226,7 +108226,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -108238,7 +108238,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -108335,7 +108335,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -108368,7 +108368,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -108380,7 +108380,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -109632,7 +109632,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -109665,7 +109665,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -109677,7 +109677,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -109774,7 +109774,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -109807,7 +109807,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -109819,7 +109819,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -110260,7 +110260,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -110293,7 +110293,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -110305,7 +110305,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -110402,7 +110402,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -110435,7 +110435,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -110447,7 +110447,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -110716,7 +110716,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -110749,7 +110749,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -110761,7 +110761,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -110917,7 +110917,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -110950,7 +110950,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -110962,7 +110962,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -111059,7 +111059,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -111092,7 +111092,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -111104,7 +111104,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -111260,7 +111260,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -111293,7 +111293,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -111305,7 +111305,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -111574,7 +111574,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -111607,7 +111607,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -111619,7 +111619,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -112060,7 +112060,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -112093,7 +112093,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -112105,7 +112105,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -112782,7 +112782,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -112815,7 +112815,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -112827,7 +112827,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -113499,7 +113499,7 @@
 				)
 			)
 		)
-		(property "Value" "IN-PI20TAT5R5G5B"
+		(property "Value" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -113532,7 +113532,7 @@
 				)
 			)
 		)
-		(property "MPN" "IN-PI20TAT5R5G5B"
+		(property "MPN" "SK6805-EC20"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -113544,7 +113544,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Inolux"
+		(property "Manufacturer" "OPSCO Optoelectronics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

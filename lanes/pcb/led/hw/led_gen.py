@@ -63,7 +63,7 @@ for i, n in enumerate(AIR): npth(*node(*n), 4.6 if n in SMALL else 6.0, "A%d" % 
 for i, (y, z) in enumerate(STAND): npth(y, z, 3.4, "H%d" % (i + 1))
 # ---------- parts
 def led(ref, y, z, nin, nout, rs=1):
-    f = pcbnew.FOOTPRINT(b); f.SetReference(ref); f.SetValue("IN-PI20TAT5R5G5B"); f.SetFPID(pcbnew.LIB_ID("led", "IN-PI20TAT")); f.SetPosition(P(y, z)); f.SetAttributes(pcbnew.FP_SMD)
+    f = pcbnew.FOOTPRINT(b); f.SetReference(ref); f.SetValue("SK6805-EC20"); f.SetFPID(pcbnew.LIB_ID("led", "IN-PI20TAT")); f.SetPosition(P(y, z)); f.SetAttributes(pcbnew.FP_SMD)
     for num, dx, dz, n in (("1", .65, -.6, V5), ("2", .65, .6, nout), ("3", -.65, .6, G), ("4", -.65, -.6, nin)):
         p = pcbnew.PAD(f); p.SetNumber(num); p.SetAttribute(pcbnew.PAD_ATTRIB_SMD); p.SetShape(pcbnew.PAD_SHAPE_RECT); p.SetSize(V(.8, .7)); p.SetLayerSet(pcbnew.PAD.SMDMask()); p.SetPosition(P(y + dx, z + dz)); p.SetNet(n); f.Add(p)
     for l, hw in ((pcbnew.F_SilkS, .12),):                               # pin-1 (VDD) dot, also in led.pretty
