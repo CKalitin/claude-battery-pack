@@ -792,14 +792,10 @@ D2_POST_XY = [(-150.0, -17.0), (-150.0, 38.0), (95.9, -26.0), (115.0, 74.0)]    
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
-SIDE_TAB = (138.0, 156.0, 81.3)                                    # D52: deck-1 corner tabs |x| 138...156 out to y ±81.3 (drops past the body lips: inner 81.6 at z 324.6)
-SIDE_PAD = (147.0, 6.35, 3.5, 220.0)                               # 4 stick-on rubber bumpers Ø12.7 x 3.5 on the walls (inner ±85.4): face ±81.9, 0.6 off the tabs; size from memory ⚠️
+SIDE_PAD = (151.92, 5.0, 5.9, 188.0)                                # D52 (Chris, MB-11 2026-12-01: end plates): 4 rubber bumpers Ø10 on the walls beside the end-plate edges (±79): 0.5 gap; part not chosen, 5.9 thick ⚠️
 D1Y = FY                                                         # ±79; ±81.9 side stop tried 2026-11-30 and reverted: FE shows the floor alone is enough (fe_side*.py)
 def deck1():
     t = box(-FX, FX, -D1Y, D1Y, Z_DECK1, Z_D1)
-    for sx in (-1, 1):
-        a, b_ = sorted((sx * SIDE_TAB[0], sx * SIDE_TAB[1]))
-        t += box(a, b_, -SIDE_TAB[2], SIDE_TAB[2], Z_DECK1, Z_D1)
     for (x0, x1, y0, y1) in (NEG_CUT, POS_CUT):
         t -= box(x0, x1, y0, y1, Z_DECK1 - 1, Z_D1 + 1)
     for x in ep_x:

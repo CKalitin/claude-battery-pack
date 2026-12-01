@@ -275,14 +275,14 @@ CLOSE = {
     "busbars": (("bus_", "cell_", "screws_term", "screws_tap", "mylar", "rail_", "module_endplates", "cell_tray", "so_deck1"), (), (0, 0, 205), (0.5, -0.9, 0.8), 760, 85, 0.5, 0.7, -0.4),
     "bus_joint": (("bus_", "cell_", "screws_term", "screws_tap", "mylar"), (), (110, -26, 211), (0.5, -0.8, 0.8), 150, 85, 100, 0.75, -0.4),
     "endplate": (("module_endplates", "cell_", "rail_", "cell_tray", "rods", "rodnuts", "tnuts", "so_deck1", "mylar"), (), (152, -50, 120), (1.0, -0.8, 0.5), 420, 85, 0.5, 0.9, -0.4),
-    "sidestop": (("body_half_A", "body_half_B", "deck1", "side_pads", "module_endplates", "screws_deck1", "so_deck1"), ("body_half_A",), (147, 60, 220), (0.9, -0.8, 0.9), 260, 85, 100, 0.75, -0.3),
+    "sidestop": (("body_half_B", "side_pads", "module_endplates", "cell_", "rail_", "cell_tray", "rods", "rodnuts"), (), (150, 72, 190), (0.9, -0.8, 0.9), 260, 85, 100, 0.75, -0.3),
     "harness_front": (None, LIDOFF + SHELL_ + ("side_pads",), (120, -20, 310), (1.0, -0.5, 0.75), 360, 85, 200, 0.75, -0.5),
     "harness_rear": (None, LIDOFF + SHELL_ + ("side_pads",), (-120, 20, 300), (-1.0, -0.5, 0.75), 380, 85, 200, 0.75, -0.5),
     "lid": (("lid", "screws_lid", "panel_", "screws_panel", "pem_lid", "pem_body"), (), (30, 20, 380), (0.5, -0.8, 0.9), 800, 85, 330, 0.65, -0.2),
-    "fan_rear": (None, ("lid", "screws_lid"), (-150, 8, 290), (-1.0, -0.25, 0.25), 520, 85, -20, 0.85, -0.2),
-    "feet_bot": (("body_half", "feet", "screws_hold", "module_endplates"), (), (0, 0, 0), (0.5, -0.7, -1.0), 900, 85, -400, 0.8, -0.1),
+    "fan_rear": (None, ("lid", "screws_lid"), (-150, 8, 290), (-1.0, -0.25, 0.25), 520, 85, -20, 0.85, 0.7),
+    "feet_bot": (("body_half", "feet", "screws_hold", "module_endplates", "plate_"), (), (0, 0, 0), (0.4, -0.8, -0.55), 900, 85, -3000, 0.8, -0.1),
 }
-ORTHO = {"ortho_front": ((0, 0, 185), (1, 0, 0), 520), "ortho_side": ((4, 0, 185), (0, -1, 0), 560), "ortho_top": ((4, 0, 185), (0, 0, 1), 460)}
+ORTHO = {"ortho_front": ((0, 0, 187), (1, 0, 0), 470, 0.1), "ortho_side": ((4, 0, 187), (0, -1, 0), 520, -0.9), "ortho_top": ((4, 0, 187), (0, 0, 1), 470, -2.0)}
 CUTTERS = []
 def section(y, keep_parts=None):
     """boolean-cut everything at y (keeps +y side)."""
@@ -344,20 +344,12 @@ if __name__ == "__main__":
                 cam((-70, 8, 262), (-1.0, 0.62, 0.62), 900, 85); shot("v17b_12_" + v, 0.68); continue
             vis(keep=P_ + N_ + X_ + G_, hide=("cell_tray", "bs5191_body~", "contactor~", "nut_ct~")); set_scene(190, (0, 0, 250), (0.4, -1.0, 0.75)); sc.view_settings.exposure = -0.2
             cam((2, -8, 250), (0.42, -1.0, 0.78), 1010, 85); shot("v17b_11_" + v, 0.6)
-        elif v == "sidestop_ep":                                     # copy only, not in the CAD: bumpers against the end plates (D52 alternative, MB issue)
-            ob = []
-            for sx in (-1, 1):
-                for sy in (-1, 1):
-                    bpy.ops.mesh.primitive_cylinder_add(radius=5.0 * S, depth=5.9 * S, location=(sx * 152.0 * S, sy * 82.45 * S, 188.0 * S), rotation=(math.pi / 2, 0, 0)); o = bpy.context.object; o.data.materials.append(BLK()); OBJ[f"alt_pad{sx}{sy}"] = o; ob.append(f"alt_pad{sx}{sy}")
-            vis(keep=("body_half_B", "module_endplates", "cell_", "rail_", "cell_tray", "rods", "rodnuts", "alt_pad"), hide=("side_pads", "body_half_A"))
-            set_scene(100, (150, 70, 190), (0.9, -0.8, 0.9)); sc.view_settings.exposure = -0.3; cam((150, 70, 190), (0.9, -0.8, 0.9), 260, 85); shot("v17c_sidestop_ep", 0.75)
-            for n in ob: bpy.data.objects.remove(OBJ.pop(n), do_unlink=True)
         elif v in CLOSE:
             keep, hide, foc, view, dist, lens, zf, ar, expo = CLOSE[v]
             vis(keep=keep, hide=hide or ()); set_scene(zf, foc, view); sc.view_settings.exposure = expo
             cam(foc, view, dist, lens); shot("v17c_" + v, ar)
         elif v in ORTHO:
-            foc, view, sca = ORTHO[v]; vis(); set_scene(-20, foc, view); sc.view_settings.exposure = -0.1
+            foc, view, sca, ex = ORTHO[v]; vis(); set_scene(-20, foc, view); sc.view_settings.exposure = ex
             cam(foc, view, 3000, 50); sc.camera.data.type = "ORTHO"; sc.camera.data.ortho_scale = sca * S; shot("v17c_" + v, 0.95)
         elif v == "module":
             vis(keep=MODULE); set_scene(0.5, (0, 0, 100), (1.0, -1.0, 0.6)); cam((0, 0, 100), (0.9, -1.0, 0.62), 1400, 85); shot("v17b_06_module")
