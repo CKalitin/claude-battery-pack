@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: final quotes for the main order (flex with necks, LED at JLCPCB, BMS at PCBWay)
-Blockers: Chris: issue PCB-9 (which fuses are fitted on the flex); PCBWay: BMS file review 1-2 days
+Blockers: Chris: issue PCB-7 (dimmer pixel yes or no), PCB-11 (how J1 is fitted), PCB-9 (chip fuses on the flex); PCBWay: BMS file review 1-2 days
 Next step: JLC LED quote, 2 boards, both sides with F1 and J1 fitted; upload both boards to NextPCB for Zep; NextPCB flex quote; LED pixel rotation; read PCBWay
 
 Last result: Zep sponsors PCBA for both boards (email 30 Nov); JLC LED 220.87 for 5; flex bare 75.53
