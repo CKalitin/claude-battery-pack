@@ -4,7 +4,7 @@ Current task: fab plan PCBWay (BMS, LED) + NextPCB (flex), waiting on Zep
 Blockers: Liam (PCBWay) and Zep (NextPCB) replies; main-battery: D53 run; Chris: MB-13 fan
 Next step: on replies bring them to PCB-7; after Zep: flex order for Chris to pay; LED no-hole after clean run and fan
 
-Last result: Liam follow-up sent 1 Dec; PCBA process answered from PCBWay help pages
+Last result: board renders redone black/orange (lanes/pcb/renders); Liam follow-up sent 1 Dec
 Idle-ok: waiting on Liam and Zep replies, Chris (MB-13 fan) and main-battery D53 run
 
 ## Notes
