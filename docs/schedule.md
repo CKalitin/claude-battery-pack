@@ -5,7 +5,7 @@ Nothing is ordered. Boards: `lanes/pcb/schedule.md` (flex fits; LED doesn't; BMS
 | Item | Lead | Order by | Fits 22 Dec? | Note |
 |---|---|---|---|---|
 | **Cells, 8 × LF105** | Docan Houston: 1–2 d + 2–5 d to Blaine (their words, cells.md) | **Docan quote lapses ≈ 6 Dec** | **Not shown; first risk** | Docan confirmed EVE 105 Ah and sent a (pallet-level) report on 30 Nov; batch of our 8 and M6 stud height open. Question: MB-5. Full Battery ≈ 20 Dec arrival is too late. No Canadian stock with Grade A evidence found; Amazon.ca 22 Dec–13 Jan. Chris: wait, no emails. Chinese-origin duty 7 %, surtax ⚠️ unread |
-| **Inverter NTS-400P-112** | none at DigiKey, maker lead 17 weeks (API, 2026-12-01); Findchips 0 at Avnet, RS, Sager; TRC and Jameco pages not readable | now | **not shown** | In stock, not chosen: NTS-250P-112 (same case, 250 W, under 300 W). Question: MB-6 |
+| **Inverter NTS-400P-112** | none at DigiKey, maker lead 17 weeks (API, 2026-12-01); Findchips 0 at Avnet, RS, Sager; TRC not readable; Jameco (browser, 2026-12-01): USD 104.95 + 27% tariff, 2-week lead, non-returnable | now | **not shown** | In stock, not chosen: NTS-250P-112 (same case, 250 W, under 300 W). Question: MB-6 |
 | SCS parts | 2–4 business d + bends 1–3 d + powder coat 3–5 d (some pages say 7–10) + 2–4 d to Canada: **8–16 business d [calc]** | by about 3 Dec | yes to barely (16 days from 3 Dec is about 24 Dec) | G10 .125 stock at SCS was empty in Nov ⚠️; live ship date only shows in the cart. SCS < $2,000 |
 | Harnesses, vendor-built | no lead time found (Loombotic, NextPCB) ⚠️ | – | **not shown** | Chris wants to build none himself |
 | Charger NPB-360-12TB | 64 in stock (Sager, 2026-11-27) | 10 Dec | likely | |
