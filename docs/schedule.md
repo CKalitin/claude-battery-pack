@@ -15,6 +15,7 @@ Nothing is ordered. Boards: `lanes/pcb/schedule.md` (flex fits; LED doesn't; BMS
 | Assembly, bench test, firmware | about 4–5 days ⚠️ my estimate | parts by ≈ 16 Dec | depends on the rows above | Torque table has 3 unknowns; no hardware tested |
 
 **Main reads:** (1) cells decide the date; (2) the inverter may be a single unit in stock; (3) BMS and LED boards from pcb. To land 22 Dec, everything needs ordering by about **3–4 Dec**, which needs Chris's payment.
+BMS at NextPCB: quote says 19–29 working days (pcb, quote of 30 Nov): misses 22 Dec; PCBWay assembly time still not shown. Board now at md5 066c80a9 after two reviews.
 **Not read:** live SCS cart date, live inverter stock, harness lead time, cell surtax, carrier cut-offs before Christmas.
 
 Sources: [SCS lead times](https://sendcutsend.com/lead-times-new/), [SCS powder FAQ](https://sendcutsend.com/faq/what-is-the-production-time-for-powder-coating/), [SCS Canada](https://sendcutsend.com/canada/), [DigiKey NTS-400P-112](https://www.digikey.hk/en/products/detail/mean-well-usa-inc/NTS-400P-112/15667042), cells.md, converters.md, harnesses.md, lanes/pcb/schedule.md.

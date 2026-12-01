@@ -35,7 +35,7 @@ Single source of truth for numbers that more than one lane uses. Only `main-batt
 
 ## 4. BMS board (pcb lane)
 **Scope (Chris, 2026-11-27):**
-- AFE **BQ7695204PFBR** (BQ76952 silicon, SPI + CRC, REG1 3.3 V at boot): 5 flex taps, balancing, protection; 4 NTCs on the BQ, flex NTC 5 + board NTC + box NTC on ESP32 ADCs;
+- AFE **BQ7695204PFBR** (BQ76952 silicon, SPI + CRC, REG1 3.3 V at boot): 5 flex taps, balancing, protection; 3 NTCs on the BQ (FLEX_NTC1-3), FLEX_NTC4 and 5 (ESP32 IO6, IO7) and one board NTC, TH1301 (ESP32 IO8), on ESP32 ADCs (netlist of rev B, 2026-12-01; no separate box NTC part);
 - **ESP32-S3-WROOM-1U-N8** (18 × 19.2 mm ⚠️; N8R2 out of stock, no PSRAM needed) with Wi-Fi;
 - Tesla shunt SPI (**TXU0304**: 3 out + 1 in, TI SCES935A; was TXU0104, corrected by pcb 2026-11-27; 5 V supply);
 - GV14 coil driver, enabled by ESP32 **AND** BQ in hardware;
@@ -46,7 +46,7 @@ Single source of truth for numbers that more than one lane uses. Only `main-batt
 - IMD divider;
 - lid button and LED-board link;
 - **AC-present sense**: one wire from the charger side of the charger relay to a divider into an ESP32 ADC (the NPB-360 has no AC-OK signal);
-- **box-air NTC** on an ESP32 ADC (all BQ76952 thermistor pins are used), for the charge-pause thermostat.
+- **box-air NTC**: this is BOARD_NTC, TH1301 on the ESP32 (U501.12), for the charge-pause thermostat.
 
 No power current on the board. The CAN transceiver and the pack-fan header are dropped.
 
