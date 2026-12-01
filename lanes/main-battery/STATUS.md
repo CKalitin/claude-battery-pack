@@ -2,7 +2,7 @@
 
 Current task: pass 7 items still open: SB175 flat side, slack, LOAD+ holder, motto, tight leads; waiting on quotes and replies.
 Blockers: none. Waiting: OptiFuse (Cynthia Velazco) and Eaton (Mansij) replies to the fuse emails (sent by ops 2026-11-30); Docan (confirm LF105); Zep (NextPCB); PCBWay price review.
-Next step: after the renders finish, fresh mechanics reviewer (pass 7: flex, deck-2 module, tie + holder, looks); then re-run with the diffuser fix; LOAD+ holder, lid leads, A2.
+Next step: LOAD+ fuse holder, GV14 lead length, lid lead tie point, captive LED spacers; re-render when the rest is settled.
 Last result: FULL RUN PASSES with pcb’s real flex outline (2026-12-01 01:35 UTC).
 
 ## Teammates
