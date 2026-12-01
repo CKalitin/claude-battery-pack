@@ -241,7 +241,7 @@ def rear_holes():
             y, z = node(k, j)
             if (round(y, 3), round(z, 3)) in sk:
                 continue
-            if any(math.hypot(y - fy, z - fz) < 1.7 + HOLE_D / 2 + 1.2 for fy, fz in FAN_SCREW_YZ):
+            if any(math.hypot(y - fy, z - fz) < 2.75 + FAN_GRID_D / 2 + 1.7 for fy, fz in FAN_SCREW_YZ):
                 continue
             out.append((y, z))
     return out
@@ -412,7 +412,7 @@ def plate(front):
             Circle(SCREW_CLR / 2, mode=Mode.SUBTRACT)
         if not front:
             with Locations(*FAN_SCREW_YZ):
-                Circle(1.25, mode=Mode.SUBTRACT)                                # M3 tap drill 2.5
+                Circle(2.75, mode=Mode.SUBTRACT)                                # fan screws from outside
         if front:
             with Locations((0, PIPE_Z)):
                 SlotCenterToCenter(2 * abs(GRID_Y0) - PIPE_SLOT, PIPE_SLOT, mode=Mode.SUBTRACT)
@@ -928,9 +928,11 @@ def fan():
     return f
 
 def fan_screws():
-    """4 x M3 x 18 from inside, into M3 taps in the rear plate: no nuts, nothing outside but flush screw ends."""
-    xi = FAN_X0 + FAN40[1]
-    return Compound([cyl_x(xi, xi + 1.65, y, z, 2.85) + cyl_x(xi - FAN40[1] - 2.0, xi, y, z, 1.25) for (y, z) in FAN_SCREW_YZ])
+    """4 thread-forming fan screws (M5 x 10 pan head ⚠️ exact part not chosen) from OUTSIDE through Ø5.5 plate holes into the fan's own Ø4.3 holes:
+    no taps, no nuts; from inside the charger is 24 mm away, so a driver cannot reach. Shank modelled at Ø4.2 (the thread forms into the fan's plastic)."""
+    xo = XR - PT
+    return Compound([cyl_x(xo - 2.5, xo, y, z, 4.5) + cyl_x(xo, XR + 7.0, y, z, 2.1) for (y, z) in FAN_SCREW_YZ])
+
 
 # ---- charger stop relay: TE V23134-B1052-C642 (Mini ISO, bracket) ----
 RELAY_PINS = {"30": (-141.0, 59.0), "87": (-141.0, 73.0), "86": (-146.0, 66.0), "85": (-136.5, 66.0)}   # ⚠️ pin map from ISO 7588 layout, not read

@@ -104,7 +104,7 @@ STEPS = [
         ("deck2", "inverter_nts400p", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
          "plug_cn301", "plug_cn500", "bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "bms_f", "screws_bms", "ring_chassis_bms", "w_ring_chassis_bms",
          "plug_j7", "w_h3_cn301", "tie_w_h3_cn301", "fan_8015"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
-    ("9 80 mm fan pushed against the rear wall; 4 M3 from inside into the tapped rear plate", ("screws_fan",), UP, 120.0, ""),
+    ("9 80 mm fan held against the rear wall; 4 fan screws from outside", ("screws_fan",), UP, 120.0, ""),
     ("11 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
     ("12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
@@ -122,7 +122,7 @@ STEPS = [
 TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "screws_term": None}
 SOCKETS = {"nut_nodeA": 18.0, "nut_5191_m10": 23.5, "nut_2151_chg": 18.0, "nut_2151_inv": 18.0, "nut_nodeB": 18.0, "nut_strap_top": 18.0, "nut_foot": 15.0,
            "nut_2151_m10": 23.5}
-HORIZ = {"screws_fan": (Vector(1, 0, 0), 6.0, 50.0), "pe_nut": (Vector(-1, 0, 0), 10.0, 60.0), "imd_nut": (Vector(1, 0, 0), 10.0, 60.0)}
+HORIZ = {"screws_fan": (Vector(-1, 0, 0), 8.0, 50.0), "pe_nut": (Vector(-1, 0, 0), 10.0, 60.0), "imd_nut": (Vector(1, 0, 0), 10.0, 60.0)}
 LID_OFF = ("lid", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn")
 SERVICE = (("bs5191_fuse_0", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus", "w_h2_bplus")),
            ("bs2151_fuse_0", ("nut_2151_chg", "lug_pos_chg", "w_p1b")),
