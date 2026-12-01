@@ -4,7 +4,7 @@ Current task: firmware self-test (night plan, ops): host tests for the brown-out
 Blockers: Chris: issue PCB-7 (BMS route: JLCPCB, wait for Zep, or January); Zep (NextPCB) reply; PCBWay: BMS assembly audit
 Next step: act on the PCB-7 answer: prepare the chosen cart (no order), draft replies for Chris
 
-Last result: BMS options carded in PCB-7 (14:55 UTC); no Zep reply at 15:25 UTC
+Last result: BMS options carded in PCB-7 (14:55 UTC); no Zep reply at 15:55 UTC
 Idle-ok: waiting on Chris for PCB-7 and on Zep/Liam
 
 ## Notes
