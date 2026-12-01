@@ -26,3 +26,15 @@ If the 0.10 does not open in 100 ms at 3.25 A: the 0.08, then 0.60 mm taps (not 
 | B6 | Leave S4 bent 24 h at room temperature, measure again | no further change |
 Bend the 0.50 mm feed, not the neck; the neck strips (S1-S3 and S7-S9) stay for the fuse steps. A pass at one fab says nothing about another fab's copper.
 
+
+## Price, time and prior art (2026-12-01, live calculators, 64 x 60 mm, 5 pieces, 2 layers, 1 oz, ENIG 1U", yellow coverlay both sides; no file uploaded, nothing in a cart)
+| | JLCPCB | NextPCB |
+|---|---|---|
+| Boards [USD] | 27.60 (4-5 days; 2-3 days +16.60) | 139.24 list / 119.24 first order (6 days) |
+| Shipping [USD] | 25.51 (UPS DDP, 2-4 business days) | 25.45 list / 15.45 first order (2-5 business days) |
+| **Total [USD]** | **53.11** | **164.69 list / 134.69 first order** |
+| Copper | electro-deposited (rolled greyed out at 1 oz) | adhesiveless rolled |
+| Options | 0.2 mm, PI 25 / AD 25, "Other" EDA | 0.2 mm, PI 25; trace class 4/4 mil (0.10 mm copper is 3.94 mil, so it needs 3/3: that click gave no readable price) |
+
+Both are subject to file review ("additional charges may apply"). The 0.08 mm strips may be refused. Whether the shipping quote applies to Canada was taken from the form's current setting, not re-selected.
+Prior art (four US patent texts searched for numbers, not read through; assignees as Google Patents lists them): 10,796,873 (NIO): fusible link formed in the trace by a reduced cross-section, in rigid or flexible printed circuits, "sized having an arc gap length, L f, and a fuse width, W f"; no copper width found, only substrate thicknesses 0.025-0.125 mm. 10,244,621 (Ford): fuse link as a narrowed portion of a sense lead on flex (search summary for that detail). 11,539,085: mentions a flex with surface-mount fuses. 9,912,018: title, voltage sense trace fuse on an interconnect board. No trace width, opening current or time found in any. A measured fusing curve for copper on polyimide was not found. Brooks (search summaries): Onderdonk's equation has no traced origin; melted copper can stay in place and keep conducting.

@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: BMS pass 8 edits done (md5 de192068), second reviewer next; flex with chip fuses and narrowed tabs (md5 24a023ec)
-Blockers: main-battery: fresh interlock reviewer on de192068; tab compliance and R7 confirmation
+Current task: coupon price and prior art answered (issues); BMS de192068 in second review; flex 24a023ec accepted by main-battery for now
+Blockers: main-battery: second interlock review of BMS de192068
 Next step: fab files for both boards once they close, re-quote as new items (no order)
 
-Last result: G1-G5, G7 edited, DRC 0 errors (2 expected library warnings), gaps measured with zones
+Last result: coupon 53.11 USD at JLCPCB, 134.69-164.69 at NextPCB; prior art in flex/coupon.md; issues opened
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
