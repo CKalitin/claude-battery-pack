@@ -86,3 +86,10 @@ Same numbers as design.md 5d/7 (not recomputed from moduli): copper strain scale
 
 ## Sources
 Lane, fan and shelf boxes: main-battery, 2026-12-01 (bounding-box scan, not a full run). Live outline and lanes: `../tail.py`, `../flex_gen.py`. Neck and fuse method: `../design.md` 5a, 5b, 7, 8. Insertion depth 3.5 is still the old placeholder ⚠️.
+
+## Update 2026-12-01, 17:30 UTC (lead, at main-battery's request; supersedes the numbers above)
+- Neutral planes now **z 203.05 / 324.05** (main-battery: v16-lite; 210.35 above was wrong, source not found; the live tail is 5.9 mm short for v16-lite too). Slack 2.6 mm, strip 9.25 mm wide in the tail (lane y -43.62...-34.38, **5.38 mm to the fan box**), spine still 8 mm.
+- Tail taps 0.85 mm (taper from the spine's 0.50 over the first 26 mm; NTC and GND lanes unchanged, gaps 0.25): DRC 0 / 0 unconnected. Loop resistance and scaled adiabatic neck times (design.md 5b method, `neck_time.py`): **T1-T2 40 -> 39, T2-T3 54 -> 53, T3-T4 77 -> 76, T4-T5 97 -> 96 ms** (estimate scaled from the recorded times, not measured).
+- Centreline 309.7 mm, flat x 199.5, tail area 2880 mm2, whole flex 454.5 x 86.2 mm (446.5 x 86.0 live). Re-quote needed at NextPCB; the price was not re-read.
+- Mesh check (`check3d.py`, STL ages mixed): the flat S passes **0.2 mm above bus_A and bus_pack_neg** (x -135.8, y 21; x -140.2, y -40.8); the button lead still crosses the shelf at z 324. **main-battery to confirm or move them.**
+- Not done: real fan screws and lead, assembly order, bend and flap test, coupon, independent review.
