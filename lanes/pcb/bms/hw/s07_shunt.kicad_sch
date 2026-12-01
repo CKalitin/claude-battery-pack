@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "7. SHUNT INTERFACE")
-		(date "2026-11-30")
+		(date "2026-12-01")
 		(rev "B")
 	)
 	(lib_symbols

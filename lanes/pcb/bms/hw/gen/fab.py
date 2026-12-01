@@ -102,6 +102,9 @@ def main():
         for i, (k, refs) in enumerate(sorted(groups.items(), key=lambda kv: natural(sorted(kv[1], key=natural)[0])), 1):
             mpn, mfr, pkg, typ = k
             w.writerow([i, ",".join(sorted(refs, key=natural)), len(refs), mfr, mpn, values[k], pkg, typ])
+        fus = sorted((fp.GetReference() for fp in board.GetFootprints() if fp.HasField("Clip")), key=natural)      # two clips per fuse share the fuse's footprint; only the clips are soldered
+        if fus:
+            w.writerow([len(groups) + 1, ",".join(f"{r} (2 clips)" for r in fus), 2 * len(fus), "Keystone", "3517", "5x20 fuse clip, solder these", "PC clip", "THT"])
     with open(os.path.join(OUT, "bms-cpl.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Rotation", "Layer"])

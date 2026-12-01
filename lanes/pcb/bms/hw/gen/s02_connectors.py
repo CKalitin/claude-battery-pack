@@ -49,7 +49,7 @@ CONNS = [
      "Pin 2 B+: 6.5 A pk for 75 ms (GV14 pick-up + buck + relay), <= 1.8 A cont.\n"
      "Pin 4 LOAD+: <= 1.46 A for <= 0.5 s (precharge). 18 AWG <= 178 mm, unfused: the fuses are\n"
      "on this board (Chris 2026-12-01). F201 5 A T, F202 2 A T, Schurter SPT 5x20, 1500 A DC,\n"
-     "in Keystone 3517 clips. BATT_IN and LOAD_IN are unfused copper: shortest possible.\n"
+     "in Keystone 3517 clips. Copper from pins 2 and 4 to the fuses is unfused: keep it short.\n"
      "Pin 6 = pack- at node A. B+ and GND share this plug so the board can't be live without\n"
      "its return. Swapped with J206 (live 1, 3, 5), every contact lands on an open cavity."),
     ("GV14 CONTACTOR COIL", "0039300020", "Connector_Generic:Conn_01x02",

@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: BMS on-board fuses: schematic generator done (netlist = spec, ERC 0 errors, built in /tmp/hwbuild, not in the repo yet); layout next
-Blockers: none (vendors: PCBWay assembly review, NextPCB manual prices)
-Next step: pass7_fuse.py: shift GV14 block 21 mm, F201 F202 at X 199.3, R1006 to J206, re-route 6 nets, gates, netdiff against 38a41502
+Current task: BMS on-board fuses done on the board (md5 9894ab56); waiting for main-battery's interlock reviewer; re-quote as a new item meanwhile
+Blockers: none on Chris; main-battery: fresh interlock review of 9894ab56
+Next step: upload the new BMS files to PCBWay as a new cart item (no order), read prices
 
-Last result: fuse plan approved by main-battery (no connector or hole moves); board 38a41502 unchanged so far
+Last result: F201/F202 on board, DRC 0/0/0, netdiff = fuses and J203 only, BOM and fab files regenerated
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
