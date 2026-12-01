@@ -82,3 +82,5 @@ Every number here comes from `cad/concepts/contactor/calcs_v16.py`; its output i
 - ✓ **Pack copper `bus_pack_pos/neg` are now bend-legal Zs** (D28). ⚠️ Re-quote both at SCS as bent COP-125 parts; ⚠️ the 14 mm band neck under the − riser (4.9 A/mm²).
 
 **D51 (2026-12-01):** charger held by two L brackets on its −y side holes + two bumpers; the base holes in the model did not exist (MEAN WELL p.6). Losing options and load check: docs/converters.md §12. ⚠️ unchecked until the run.
+
+**D52 (2026-12-01, Chris on MB-10 "Yes, corner stops"):** module side stops: deck-1 corner tabs (|x| 138–156) to y ±81.3 and 4 stick-on Ø12.7 × 3.5 rubber bumpers (catalog part not chosen, size from memory ⚠️) inside the walls at x ±147, z 220; 0.6 mm nominal gap. Losing options: whole-edge stop (wall ≈ 57 N/mm mid-span [calc]), trim on a ±85 deck (cannot pass the body lips, inner 81.6 at z 324.6), rod pins, front-plate screws. Deck 1 exempt from the ±79 rule to ±81.35 only. FE `cad/analysis/mount/fe_wall_stop.py` pending; no drop case yet.
