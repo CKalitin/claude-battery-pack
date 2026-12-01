@@ -43,6 +43,8 @@
 | 39 | "addressable as in the grid as addressable, not like pwm of the led is addressable? if it's a big grid of LEDs I imagine it's super cheap right? but can you control them" | typed by Chris on issue PCB-7, 2026-12-01 | answered with a parts table and why it isn't for 22 Dec | pcb | answered; pixel choice open |
 | 40 | "PCBway or NextPCB?" | typed by Chris on issue PCB-11, 2026-12-01 | answered; PCBWay LED quote to add | pcb | answered, PCBWay quote next |
 | 41 | "I need to know if we'll do everything with NextPCB and that sponsorship, or give something to PCBWay." | typed by Chris on issue PCB-11, 2026-12-01 | one table of dates and cost per board per fab with a pick; needs NextPCB quotes for current files and PCBWay review | pcb | answered with what is known; quotes next |
+| 42 | "Decision: Date" / "if not next, we do PCBWay." / "It appears PCBWay wins on cost and schedule." | typed by Chris on issue PCB-11, 2026-12-01 | BMS to PCBWay unless NextPCB makes 22 Dec; numbers corrected; LED quote at PCBWay | pcb | NextPCB BMS 19-29 wd; helper on PCBWay |
+| 43 | "With addressable there's no controller on the LED board/" ; "do some sims to see if the dimmer LED will actually be visible well behind the diffusers. \"2-3 days of design\" lmao you can do this in 2 hours overnight while I sleep." | typed by Chris on issue PCB-7, 2026-12-01 | sim posted (led/sim); grid version drawn overnight on a copy by a helper | pcb | sim posted; grid helper started |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
