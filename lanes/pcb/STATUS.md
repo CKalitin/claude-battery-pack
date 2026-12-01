@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: one fab plan for all three boards (PCB-7); LED front-fuse board build
+Current task: night plan (ops): fab-ready sets, renders, firmware self-test; PCB-7 replies
 Blockers: Liam (PCBWay), Zep (NextPCB): replies to 1 Dec emails; PCBWay: BMS assembly audit; main-battery: cable lengths
 Next step: pcb-PCB-7-two saving BMS (5) and flex (5) to the NextPCB cart for Zep; LED after fuse build; pcb-PCB-7-cables; check Gmail each checkpoint
 
-Last result: sponsor emails to Liam and Zep sent 2026-12-01 (Chris approved)
+Last result: BMS (066c80a9) and flex (bfb4f6e4) Gerbers re-exported from the boards and identical to the fab sets, 2026-12-01; sponsor emails sent
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

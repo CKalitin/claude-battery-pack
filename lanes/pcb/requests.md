@@ -59,6 +59,7 @@
 | 55 | "Not \"which of these would pcbway sponsor\" that makes them want to downselect. Refine wording. / Lets try to get 5 assembled of all, disregard that rule. / Also, do we need to get back to him about wire harnesses?" | typed by Chris on issue PCB-7, 2026-12-01 | drafts reworded, 5 assembled BMS and LED, flex 5 bare; harness state answered, drawings checked with main-battery | pcb | sent 2026-12-01 |
 | 56 | "and X for liam / make a subagent do the cable assembly work. / He doesn't have the BMS board so why ask what delivery date? this is bad emailing" | typed by Chris on issue PCB-7, 2026-12-01 | drafts fixed; helper pcb-PCB-7-cables delivers a quote-ready cable package (provisional lengths marked) | pcb, data from main-battery | helper running |
 | 57 | "Decision: Send both" | typed by Chris on issue PCB-7, 2026-12-01 | both emails sent verbatim; replies brought to PCB-7; boards uploaded at NextPCB for quote | pcb | sent; uploads next (LED after fuse build) |
+| 58 | ops night plan (Chris: "if there are any tasks they haven't been doing or that are on the backburner, the night is when to bring them to the foreground") | ops, 2026-12-01 ~07:05 UTC | PCB-7 and flex results as `review`, one table per board; fab-ready sets BMS/LED/flex; firmware self-test; cable drawings after lengths; renders top+bottom to main-battery; Gmail each checkpoint; max 1 helper, stop new work past 82 % weekly | pcb | running |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
