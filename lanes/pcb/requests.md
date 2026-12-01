@@ -50,6 +50,7 @@
 | 46 | "give me all quotes side by side, what is the pcbway cost?" | typed by Chris on issue PCB-9, 2026-12-01 | one table of every flex quote; PCBWay current price with thermistors | pcb | table posted; PCBWay price queued |
 | 47 | "Decision: Hand" | typed by Chris on issue PCB-9, 2026-12-01 | bare flex; thermistor soldering guide and parts list attached in PCB-9 | pcb | guide posted; flex fab choice next |
 | 48 | "jeez ok I'll do it myself, or we just use the PCBWay sponsorship?????" | typed by Chris on issue PCB-7, 2026-12-01 | sponsorship state read from the emails; options and exact email in the card | pcb | asked |
+| 49 | "ok lets coordinate all PCB orders so that we know who we're going with. If NextPCB won't meet timeline or make all three, then we go with PCBWay, see if they'll do it. If not, then a combo or potentially order the flex myself (if cheap enough, whcih it doesn't appear to be)" | typed by Chris on issue PCB-7, 2026-12-01 | one plan for BMS, LED, flex in PCB-7; PCBWay asked with text Chris approves; combo priced | pcb | NextPCB fails date; email text for approval |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
