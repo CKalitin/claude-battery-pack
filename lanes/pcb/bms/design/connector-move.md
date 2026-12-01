@@ -18,3 +18,5 @@ Not started: routing. Risks to check: H202 screw head at (105, 38) vs J205 body 
 ## Parked 2026-12-01: the locked order fails
 main-battery's full run: J203 at 69.4...84.3 puts its plug and the B+ / LOAD+ / GND leads over the 2151 inverter fuse's lift-out prism (x 59.9...82.9, y -60.9...-33.1 to the lid); the earlier J205 70...81 fails the same way; the charger fuse prism is x 33.7...56.7. On the -y edge plugs and leads fit only at x >= 83 or x <= 33. Options asked in PCB-15: A J203 82.5...97.4, J205 97.6...108.3, J204 about 14.8...21.3; B J203 92.9...107.8, J205 82.2...92.9, J204 same; C unchanged. The placed copy (gen/pass5/step1_place.py) is for the failed order.
 
+
+Option A measured 2026-12-01: J203 pin 2 at (89.96, 50.56) to F201 pin 1 (99.1, 27.5) as it stands: 24.8 mm straight (limit 32 with B+ ordered 146).
