@@ -2,7 +2,7 @@
 
 Current task: MB-15 fan centred on the back plate (y 0) in CAD, unchecked; waiting on pcb for the flex redraw; only live requests until Wed 10:00 (ops).
 Blockers: pcb: flex redraw (MB-15), BMS placement (MB-14); Docan: MB-5; inverter vendors: MB-6
-Next step: when pcb sends the new tail JSON: one full run (centred fan, no holes, P2 route); then fan part + current, deck-2 FE, quote floor and bracket.
+Next step: read the verdict of the centred-fan run (no LED holes, corrected flex); post MB-15 with render; then deck-2 FE and SCS quote for floor and bracket (after Wed 10:00).
 Idle-ok: waiting on pcb, Docan and vendors; ops limits work to live requests until Wed 2 Dec 10:00
 Last result: D54 logged; fan candidate SameSky CFM-8015CF-130-301 (12 V, 0.26 A, under CN100's 0.4 A; no PWM or tach).
 
