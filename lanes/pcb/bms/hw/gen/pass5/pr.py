@@ -1,5 +1,7 @@
 """Grid path search (F.Cu, B.Cu) for power nets at full width; 0.25 mm grid. pr.route(board, net, width, start(x,y,layer set), targets, clr(netname)->mm)"""
 import pcbnew,math,heapq,numpy as np
+VR=.4
+SOFT=set()   # (x,y) of GND stitching vias that may be deleted
 m=pcbnew.ToMM;G=.25;X0,Y0=-106,-1;NX,NY=int(216/G),int(68/G)
 F,B=pcbnew.F_Cu,pcbnew.B_Cu
 def seg_mask(x1,y1,x2,y2,r):
@@ -11,25 +13,29 @@ def obstacles(b,net,w,clr,skip=()):
         if n==net or n in skip: continue
         s,e=t.GetStart(),t.GetEnd();x1,y1,x2,y2=m(s.x)-205,m(s.y)-100,m(e.x)-205,m(e.y)-100
         c=clr(n)
+        if n=='GND' and t.GetClass()=='PCB_VIA' and (round(x1,2),round(y1,2)) in SOFT: continue
         if t.GetClass()=='PCB_VIA':
             r=m(t.GetWidth(F))/2
             for k in(0,1): occ[k]|=seg_mask(x1,y1,x1,y1,r+w/2+c)
-            vocc|=seg_mask(x1,y1,x1,y1,r+.4+c)
+            vocc|=seg_mask(x1,y1,x1,y1,r+VR+c)
         else:
             k=0 if t.GetLayer()==F else 1 if t.GetLayer()==B else None
             if k is None: continue
-            occ[k]|=seg_mask(x1,y1,x2,y2,m(t.GetWidth())/2+w/2+c); vocc|=seg_mask(x1,y1,x2,y2,m(t.GetWidth())/2+.4+c)
+            occ[k]|=seg_mask(x1,y1,x2,y2,m(t.GetWidth())/2+w/2+c); vocc|=seg_mask(x1,y1,x2,y2,m(t.GetWidth())/2+VR+c)
     for f in b.GetFootprints():
         for p in f.Pads():
             n=p.GetNetname()
-            if n==net and n: continue
+            if n==net and n:
+                if p.GetAttribute()==pcbnew.PAD_ATTRIB_SMD:
+                    bb=p.GetBoundingBox();px,py=m(p.GetPosition().x)-205,m(p.GetPosition().y)-100;vocc|=np.hypot(np.maximum(np.abs((np.arange(NX)*G+X0)[:,None]-px)-m(bb.GetWidth())/2,0),np.maximum(np.abs((np.arange(NY)*G+Y0)[None,:]-py)-m(bb.GetHeight())/2,0))<VR+.12
+                continue
             bb=p.GetBoundingBox();x,y=m(p.GetPosition().x)-205,m(p.GetPosition().y)-100;hx,hy=m(bb.GetWidth())/2,m(bb.GetHeight())/2
             c=clr(n) if n else .35
             for k,l in((0,F),(1,B)):
                 if p.IsOnLayer(l) or p.GetAttribute()==pcbnew.PAD_ATTRIB_NPTH or p.GetDrillSize().x>0:
                     xs=(np.arange(NX)*G+X0)[:,None];ys=(np.arange(NY)*G+Y0)[None,:]
                     d=np.hypot(np.maximum(np.abs(xs-x)-hx,0),np.maximum(np.abs(ys-y)-hy,0));occ[k]|=d<w/2+c
-                    if k==0: vocc|=d<.4+c
+                    if k==0: vocc|=d<VR+c
     for z in b.Zones():
         if z.GetIsRuleArea() and (z.GetDoNotAllowTracks()):
             o=z.Outline()
@@ -68,7 +74,7 @@ def route(b,net,w,S,T,clr,skip=(),viacost=8):
                 a=i+di,j+dj
                 if not(0<=a[0]<NX and 0<=a[1]<NY): continue
                 n=(a,k)
-                near=min((abs(a[0]-t[0])+abs(a[1]-t[1]) for t in tx),default=99)<8 or any(abs(a[0]-ix(x,y)[0])+abs(a[1]-ix(x,y)[1])<8 for x,y,_ in S)
+                near=min((abs(a[0]-t[0])+abs(a[1]-t[1]) for t in tx),default=99)<3 or any(abs(a[0]-ix(x,y)[0])+abs(a[1]-ix(x,y)[1])<3 for x,y,_ in S)
                 if occ[k][a] and not near: continue
                 ng=g+math.hypot(di,dj)*G
                 if ng<best.get(n,1e9)-1e-9: best[n]=ng;par[n]=c;heapq.heappush(q,(ng+h(n),ng,n))

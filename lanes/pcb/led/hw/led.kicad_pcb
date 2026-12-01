@@ -35,19 +35,49 @@
 	)
 	(setup
 		(stackup
-			(layer "F.SilkS" (type "Top Silk Screen") (color "White"))
-			(layer "F.Paste" (type "Top Solder Paste"))
-			(layer "F.Mask" (type "Top Solder Mask") (color "Black") (thickness 0.01))
-			(layer "F.Cu" (type "copper") (thickness 0.035))
-			(layer "dielectric 1" (type "core") (color "FR4 natural") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
-			(layer "B.Cu" (type "copper") (thickness 0.035))
-			(layer "B.Mask" (type "Bottom Solder Mask") (color "Black") (thickness 0.01))
-			(layer "B.Paste" (type "Bottom Solder Paste"))
-			(layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))
+			(layer "F.SilkS"
+				(type "Top Silk Screen")
+				(color "White")
+			)
+			(layer "F.Paste"
+				(type "Top Solder Paste")
+			)
+			(layer "F.Mask"
+				(type "Top Solder Mask")
+				(color "Black")
+				(thickness 0.01)
+			)
+			(layer "F.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "dielectric 1"
+				(type "core")
+				(color "FR4 natural")
+				(thickness 1.51)
+				(material "FR4")
+				(epsilon_r 4.5)
+				(loss_tangent 0.02)
+			)
+			(layer "B.Cu"
+				(type "copper")
+				(thickness 0.035)
+			)
+			(layer "B.Mask"
+				(type "Bottom Solder Mask")
+				(color "Black")
+				(thickness 0.01)
+			)
+			(layer "B.Paste"
+				(type "Bottom Solder Paste")
+			)
+			(layer "B.SilkS"
+				(type "Bottom Silk Screen")
+				(color "White")
+			)
 			(copper_finish "ENIG")
 			(dielectric_constraints no)
 		)
-		
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
@@ -98750,7 +98780,7 @@
 	(gr_text "F1 5A 0680H ON FRONT"
 		(at 65 80.899999 0)
 		(layer "B.SilkS")
-		(uuid "0df4978a-f697-4311-b7fa-4b96cae146dd")
+		(uuid "93c5ff8e-0b16-4b2c-9201-e5c4fa9e88a5")
 		(effects
 			(font
 				(size 0.8 0.8)
@@ -98762,7 +98792,7 @@
 	(gr_text "2"
 		(at 52.307106 61.792893 0)
 		(layer "B.SilkS")
-		(uuid "abe31209-48e6-482e-a68b-1d5c1b03bc8a")
+		(uuid "27c43541-4b9e-4e17-b77c-3d2602bfb0ea")
 		(effects
 			(font
 				(size 1 1)
@@ -98774,7 +98804,7 @@
 	(gr_text "4"
 		(at 52.717316 65.923879 0)
 		(layer "B.SilkS")
-		(uuid "e8d9fa60-5b69-4f9e-a5e0-27426219448e")
+		(uuid "ad3b25a7-b50e-4df7-9c9d-4bcb6dd2b589")
 		(effects
 			(font
 				(size 1 1)
@@ -98786,7 +98816,7 @@
 	(gr_text "3"
 		(at 61.4 68.299999 0)
 		(layer "B.SilkS")
-		(uuid "a5f3b5fb-a446-44a4-b0dc-0547c37573a9")
+		(uuid "754ec6e5-dae7-49fe-be09-213cf6050ce3")
 		(effects
 			(font
 				(size 1 1)
@@ -98798,7 +98828,7 @@
 	(gr_text "1"
 		(at 62.223879 62.482683 0)
 		(layer "B.SilkS")
-		(uuid "6dbe0f83-0efa-4bf4-b572-e694ef1f4bed")
+		(uuid "906394a8-635d-4f9f-8fba-30ea3f70f8fe")
 		(effects
 			(font
 				(size 1 1)
@@ -98810,7 +98840,7 @@
 	(gr_text "J1 LED LINK 5V 2.8A MAX\n1 +5V    2 DATA\n3 GND    4 GND"
 		(at 110 139.899999 0)
 		(layer "B.SilkS")
-		(uuid "2853c422-c132-4737-b6a8-c44bf88f04ed")
+		(uuid "3e379ac4-e9b3-4bf4-a211-df9bca2edaf1")
 		(effects
 			(font
 				(size 1.1 1.1)
@@ -98819,10 +98849,10 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "CLAUDE BATTERY PACK\nFRONT LED BOARD  REV A\nC. KALITIN  2026-11"
+	(gr_text "CLAUDE BATTERY PACK\nFRONT LED BOARD  REV B\nC. KALITIN  2026-12"
 		(at 130 217.899999 0)
 		(layer "B.SilkS")
-		(uuid "0536f410-ee20-45c5-968a-eb81b63915b6")
+		(uuid "535f21f9-0764-4680-a6ec-9afbd684812f")
 		(effects
 			(font
 				(size 1.4 1.4)

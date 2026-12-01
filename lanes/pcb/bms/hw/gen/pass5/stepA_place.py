@@ -2,11 +2,9 @@ import pcbnew,math
 MM=pcbnew.FromMM;m=pcbnew.ToMM;b=pcbnew.LoadBoard('base.kicad_pcb');V=lambda x,y:pcbnew.VECTOR2I(MM(205+x),MM(100+y));F,B,I1,I2=pcbnew.F_Cu,pcbnew.B_Cu,pcbnew.In1_Cu,pcbnew.In2_Cu
 def fp(r): return b.FindFootprintByReference(r)
 def mv(r,dx,dy): fp(r).Move(pcbnew.VECTOR2I(MM(dx),MM(dy)))
+R911ROT=float(__import__('os').environ.get('R911ROT','180'))
 mv('J203',-10.4,0); mv('J204',-69.45,0); mv('J205',84.95,0)
-f=fp('R911');ps=[p.GetPosition() for p in f.Pads()];c=pcbnew.VECTOR2I((ps[0].x+ps[1].x)//2,(ps[0].y+ps[1].y)//2);f.Rotate(c,pcbnew.EDA_ANGLE(90,pcbnew.DEGREES_T))
-p1=[p for p in f.Pads() if p.GetNumber()=='1'][0]
-if p1.GetPosition().y<c.y: f.Rotate(c,pcbnew.EDA_ANGLE(180,pcbnew.DEGREES_T))
-f.Move(pcbnew.VECTOR2I(MM(205+43.0)-c.x,MM(100+27.0)-c.y))
+f=fp('R911');f.SetOrientationDegrees(R911ROT);_p={q.GetNumber():q.GetPosition() for q in f.Pads()};f.Move(pcbnew.VECTOR2I(MM(205+46.0)-(_p['1'].x+_p['2'].x)//2,MM(100+8.0)-(_p['1'].y+_p['2'].y)//2))
 RIP={'/LOAD_P','Net-(Q902-D)','/GV14_X2','/LED_DATA_5V','Net-(J203-Pin_2)','Net-(J203-Pin_4)'}
 n=0
 for t in list(b.GetTracks()):
@@ -48,7 +46,11 @@ for d in list(b.GetDrawings()):
     if d.GetClass()=='PCB_TEXT':
         x,y=m(d.GetPosition().x)-205,m(d.GetPosition().y)-100;s=d.GetText()
         if s in('PACK','GND','B+','LD+') and x>90: d.Move(pcbnew.VECTOR2I(MM(-10.4),0))
-        elif s=='GV14 COIL: OUT FIRST': d.SetPosition(V(20.0,41.95))
+        elif s=='GV14 COIL: OUT FIRST': d.SetText('GV14 COIL'); d.SetPosition(V(20.0,41.95))
         elif s=='LED BOARD': d.SetPosition(V(103.6,42.0))
 [fp(r).Reference().SetTextAngle(pcbnew.EDA_ANGLE(0,pcbnew.DEGREES_T)) for r in('J203','J204','J205')]; fp('J204').Reference().SetPosition(V(24.6,43.4)); fp('J205').Reference().SetPosition(V(98.3,39.9)); fp('J203').Reference().SetPosition(V(89.8,40.3))
+for t in list(b.GetTracks()):
+    if t.GetClass()=='PCB_VIA' and t.GetNetname()=='GND' and abs(m(t.GetPosition().x)-205-94.95)<.1 and abs(m(t.GetPosition().y)-100-52.95)<.1: b.Delete(t)
+for d in b.GetDrawings():
+    if d.GetClass()=='PCB_TEXT' and d.GetText()=='LED BOARD': d.SetPosition(V(103.6,42.1))
 b.Save('stepA.kicad_pcb')
