@@ -110,3 +110,8 @@ Elastic limit of both rails upwards: ≈ 1.6 kN. The 10 g pulse stays elastic (0
 - ⚠️ Mylar on metal needs a hipot check after assembly (FS wants rigid insulation). Pack is floating with insulation monitoring.
 - Matte black powder coat on tray and rails: tray $98.35 (+$33). Not chosen: bare + Mylar. Adds a second insulation layer if wanted.
 - ⚠️ End plate at EOL force: log stack length at service.
+
+## 8. Regulations, read 2026-12-01 (not binding on this pack; Chris asked)
+- Formula Student 2026 v1.1 (p. 93; T 3.3.1): EV 5.5.9 each cell's mounting to the T 3.3.1 loads (40 g longitudinal, 40 g lateral, 20 g vertical); EV 5.5.11 per-cell 0.05 MPa shear / 1.0 MPa compression; EV 5.5.12 friction mounting needs physical testing.
+- ASC 2026 Rev C (p. 28): 8.4 enclosures electrically isolated with **non-conductive inside**; 8.4.A > 100 Ω/V; 8.4.B modules must not come loose, 5 G forward or vertical. ⚠️ bare aluminium tray and rails inside would not meet 8.4.
+- **Deck 1 on four corner posts (`cad/analysis/mount/fe_deck_187.py`):** .125 in 3.51 mm at 5 g, 24 Hz; **.187 in 1.12 mm, 42 Hz**, 19 MPa; .250 in 0.50 mm, 63 Hz.
