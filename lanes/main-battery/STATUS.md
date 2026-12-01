@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: MB-1 board renders (1 of 3) and the CAD run are in the heavy queue; side-stop proposal waits for Chris.
-Blockers: Chris: in chat, deck 1 as a side stop + side-drop simulation (yes/no); vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton; pcb: LED fuse position commit
+Blockers: Chris: MB-10, deck 1 as a side stop + side-drop simulation (yes/no); vendors: Docan (MB-5), six inverter sellers (MB-6), PCBWay, OptiFuse, Eaton; pcb: LED fuse position commit
 Next step: post renders to MB-1; read the CAD run (charger mount D51, flex bfb4f6e4, R 7, B+ tie); then corner side-stop FE if Chris says yes; diffuser window after pcb commits; bends A2, LOAD+, P1a, P1b.
 Last result: module-to-case answer given: held at the floor only, 6.4 mm air per side, drops not analysed; wall ≈ 57 N/mm in the middle [calc].
 
