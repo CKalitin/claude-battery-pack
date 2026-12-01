@@ -4,7 +4,7 @@
 
 - `all_cables.pdf`: all 17 sheets. `sheets/Cxx.pdf`: one per cable. `bom.csv`: quantities for one pack.
 - `make_sheets.py` writes all of these. When main-battery sends final lengths, edit the table and re-run. Don't edit the PDFs.
-- Lengths: `docs/harnesses.md` 3b, plus main-battery's 2026-12-01 values (B+ ≤ 130, LOAD+ ≤ 85, AC sense ≤ 135, ordered, rings included). Colours not in harnesses.md, tolerances, label text, strip length and test class are proposals. "MPN OPEN" means harnesses.md gives a size but no part number.
+- Lengths: main-battery's model centrelines of 2026-12-01, + 50 mm, rounded up to 10 (as harnesses.md 3b; + 150 mm loop on lid leads). Exceptions, rings included: B+ ≤ 140 (was 130), LOAD+ ≤ 85, AC sense ≤ 135. GV14 leads stay 380. All PROVISIONAL until main-battery says final. Colours not in harnesses.md, tolerances, label text, strip length and test class are proposals. "MPN OPEN" means harnesses.md gives a size but no part number.
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
 
 ## Decision per cable
@@ -51,7 +51,7 @@
 ## Open decisions
 main-battery:
 1. Final lengths from the CAD run, and where length is measured for ring and receptacle ends.
-2. LED cable: 3b says 280 mm, the mis-mate rule says ≤ 230 mm.
+2. LED cable: model 230 + 50 = 280 mm; the mis-mate rule says ≤ 230 mm, which leaves 0 mm slack.
 3. 2151 studs: P1b/P3 list a 3/8 in ring, LOAD+ lists M8 on the same inverter stud.
 4. Wire gauge for CN301: 22 AWG (H3 says 20; the XH crimp stops at 22).
 5. Fan lead: 110 mm, 120 mm (review pass 7) or full 305 mm; correct H6 to 3 leads.
