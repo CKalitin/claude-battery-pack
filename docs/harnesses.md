@@ -129,34 +129,35 @@ Routes are now true splines (`cad/wire_router.py`: minimum bending energy, strai
 
 Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = model + 50 mm (+150 mm loop on lid leads), rounded up.
 
+Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = model + 50 mm (+150 mm loop on lid leads), rounded up.
+
 | ID | Run | Model mm | Order mm |
 |---|---|---|---|
-| P1a | charger TB V+ -> relay pin 30 | 124 | **180** |
-| P1b | relay pin 87 -> 2151 charger stud | 345 | **400** |
-| P2 | charger TB V- -> shunt node B | 148 | **200** |
-| P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 306 | **360** |
-| P4 | inverter TB1 (PP45 black) -> shunt node B | 136 | **190** |
-| H1 | shunt module PCB (solder) -> J2 | 93 | **150** |
-| H2 | B+: strap-foot ring -> 5 A ATM holder -> J3-1 (holder starts 100 mm from the ring) | 176 | **230** |
-| H2 | LOAD+: 2151 inverter-stud ring -> 2 A ATM holder -> J3-2 (holder starts 42 mm from the ring) | 149 | **200** |
-| H2 | GND: node-A ring -> J3-6 | 293 | **350** |
-| H2b | J210-1 -> chassis ring (rear -y top screw) | 94 | **150** |
-| H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 108 | **160** |
-| H3 | J6 -> relay pin 86 | 102 | **160** |
+| P1a | charger TB V+ -> relay pin 30 | 143 | **200** |
+| P1b | relay pin 87 -> 2151 charger stud | 275 | **330** |
+| P2 | charger TB V- -> shunt node B | 167 | **220** |
+| P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 261 | **320** |
+| P4 | inverter TB1 (PP45 black) -> shunt node B | 160 | **210** |
+| H1 | shunt module PCB (solder) -> J2 | 111 | **170** |
+| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 104 | **160** |
+| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 67 | **120** |
+| H2 | GND: node-A ring -> J3-6 | 294 | **350** |
+| H2b | BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw) | 93 | **150** |
+| H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 155 | **210** |
+| H3 | J6 -> relay pin 86 | 104 | **160** |
 | H3 | J6 -> relay pin 85 | 100 | **160** |
-| H5 | J6-5 -> 1 A ATM holder -> relay pin 30 (AC sense piggyback) (holder starts 46 mm from pin 30) | 128 | **180** |
-| H3 | J7 -> inverter CN301 | 108 | **160** |
-| H4 | lid button -> J8 | 94 + 150 | **300** |
-| H4 | J5 -> LED board header | 177 | **230** |
-| H4 | J9 -> box-air NTC | 46 | **100** |
-| H6 | 40 mm fan -> inverter CN100 (fan's own leads (length unread ⚠️)) | 54 | **110** |
-| H7 | ESP32 U.FL -> flex antenna | 127 | **180** |
-| A1 | charger C13 -> lid C14 inlet | 151 + 150 | **360** |
-| A2 | inverter CN500 -> lid NEMA 5-15R | 65 + 150 | **270** |
-| A3 | PE: inlet -> chassis lug | 84 + 150 | **290** |
-| A3 | PE: outlet ground (= inverter FG via A2) -> chassis lug | 79 + 150 | **280** |
+| H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 119 | **170** |
+| H3 | J7 -> inverter CN301 | 111 | **170** |
+| H4 | lid button -> J8 | 103 + 150 | **310** |
+| H4 | J5 -> LED board header | 230 | **280** |
+| H6 | 40 mm fan -> inverter CN100 (fan's own leads (length unread ⚠️)) | 55 | **110** |
+| H7 | ESP32 U.FL -> flex antenna | 174 | **230** |
+| A1 | charger C13 -> lid C14 inlet | 150 + 150 | **350** |
+| A2 | inverter CN500 -> lid NEMA 5-15R | 90 + 150 | **290** |
+| A3 | PE: inlet -> chassis lug | 85 + 150 | **290** |
+| A3 | PE: outlet ground (= inverter FG via A2) -> chassis lug | 92 + 150 | **300** |
 
-P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. 20 ties modelled (`cad/ties17.py`).
+P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/ties17.py`).
 
 ## 4. Findings for the pcb lane (sent 2026-11-27)
 - ✓ **Resolved:** one connector per destination, J1–J9 (Chris approved, 2026-11-27); every branch has its own GND.

@@ -954,6 +954,8 @@ def bms():
     p["bms_ac05"] = box(58.4, 83.6, -16.3, -7.3, Z_BMST, Z_BMST + 8.0)   # R911 AC05 precharge resistor (body envelope ⚠️)
     p["bms_k1101"] = box(-49.4, -40.6, 4.2, 19.8, Z_BMST, Z_BMST + 10.0)    # KEMET EE2 latching relay (charger relay coil drive)
     p["bms_esp32"] = box(2.5, 22.5, 7.2, 27.4, Z_BMST, Z_BMST + 3.2)      # ESP32-S3-WROOM-1U, antenna end +x
+    for n, yf in (("201", 17.5), ("202", 25.0)):                                    # 5 A B+ / 2 A LOAD+: Schurter SPT 5x20 in Keystone 3517 clips (pcb 2026-12-01)
+        p["bms_f" + n] = box(94.3 - 13.2, 94.3 + 13.2, yf - 3.5, yf + 3.5, Z_BMST, Z_BMST + 8.7)
     p["bms_l301"] = box(28.5, 35.5, -13.6, -6.6, Z_BMST, Z_BMST + 3.0)    # buck inductor
     # every other top-side part <= 2.4 mm (pcb placement 2026-11-29)
     return p
