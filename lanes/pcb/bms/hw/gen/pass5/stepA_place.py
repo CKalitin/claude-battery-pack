@@ -35,4 +35,20 @@ for t in list(b.GetTracks()):
 # coil supply: J204 pin 1 to the +BATT plane on In2 (plane starts at x 24.5)
 trk('+BATT',[(18.05,50.56),(21.6,54.1),(21.6,56.0),(23.0,57.4),(26.4,57.4)],2.0,F)
 for x,y in((25.6,56.9),(26.6,56.9),(25.6,57.9),(26.6,57.9)): via('+BATT',x,y,.8,.4)
+# GND stitching vias that sit under the moved connectors' pads, pegs and holes
+pp=[(m(p.GetPosition().x)-205,m(p.GetPosition().y)-100,m(max(p.GetSize().x,p.GetDrillSize().x))/2) for r in('J203','J204','J205','R911') for p in fp(r).Pads()]
+for t in list(b.GetTracks()):
+    if t.GetClass()=='PCB_VIA' and t.GetNetname()=='GND':
+        x,y=m(t.GetStart().x)-205,m(t.GetStart().y)-100
+        if any(math.hypot(x-px,y-py)<pr+.3+.55 for px,py,pr in pp): b.Delete(t)
+for t in list(b.GetTracks()):
+    if t.GetNetname()=='/LED_5V_SW' and t.GetClass()=='PCB_TRACK' and abs(m(t.GetStart().x)-205-2.7)<.1 and abs(m(t.GetStart().y)-100-48.1)<.1: b.Delete(t)
+# silk
+for d in list(b.GetDrawings()):
+    if d.GetClass()=='PCB_TEXT':
+        x,y=m(d.GetPosition().x)-205,m(d.GetPosition().y)-100;s=d.GetText()
+        if s in('PACK','GND','B+','LD+') and x>90: d.Move(pcbnew.VECTOR2I(MM(-10.4),0))
+        elif s=='GV14 COIL: OUT FIRST': d.SetPosition(V(20.0,41.95))
+        elif s=='LED BOARD': d.SetPosition(V(103.6,42.0))
+[fp(r).Reference().SetTextAngle(pcbnew.EDA_ANGLE(0,pcbnew.DEGREES_T)) for r in('J203','J204','J205')]; fp('J204').Reference().SetPosition(V(24.6,43.4)); fp('J205').Reference().SetPosition(V(98.3,39.9)); fp('J203').Reference().SetPosition(V(89.8,40.3))
 b.Save('stepA.kicad_pcb')

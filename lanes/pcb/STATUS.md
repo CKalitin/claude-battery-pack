@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: BMS layout A on a copy: routed, 0 electrical errors; finishing checks (PCB-15)
-Blockers: Liam and Zep replies
-Next step: router result for layout A; then widths, gates, review, live
+Current task: BMS layout A routed on a copy (0 errors); independent reviews of BMS and LED boards running (PCB-15, PCB-7)
+Blockers: main-battery: re-run with R911's box; Liam and Zep: replies
+Next step: fix review findings, take layout A live after main-battery's run, fab files, cable lengths
 
-Last result: layout A clean in main-battery full run and locked; LED renders posted (PCB-16)
+Last result: layout A copy 119500d0, 0 errors, B+ copper 27.8 mm (147 mm lead ordered length)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
