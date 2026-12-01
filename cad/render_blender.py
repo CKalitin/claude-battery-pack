@@ -89,7 +89,7 @@ TAB = [("side_pads", BLK), ("chg_pads", BLK), ("chg_brackets", ALF), ("body_half
        ("panel_", BLK), ("panel_standoffs", BRA), ("panel_spacers", NYL), ("shunt_bar", COP), ("shunt_pcb", GRN), ("sb175_housing", GRY), ("sb175_contact", STE), ("contactor", BLK),
        ("bs2151_body", REDP), ("bs5191_body", REDP), ("bs2151_fuse", CER), ("bs5191_fuse", CER), ("bs2151_", COP), ("bs5191_", COP), ("bolt_", STE), ("hw_", STE),
        ("lug_", STE), ("ring_", STE), ("pe_", STE), ("imd_", STE), ("plug_", BLK), ("plug_j", NYL), ("plug_pp45_pos", REDP), ("fuseholder", BLK), ("ntc", BLK),
-       ("ledboard", GRN), ("diffuser", DIF), ("pipe", PIPE), ("antenna", BRA), ("w_ring", lambda: sil("#555555"))]
+       ("ledboard", PCB), ("diffuser", DIF), ("pipe", PIPE), ("antenna", BRA), ("w_ring", lambda: sil("#555555"))]
 def mat_of(n):
     b = max((t for t in TAB if n.startswith(t[0])), key=lambda t: len(t[0]), default=None)
     return (b[1] if b else NYL)()
