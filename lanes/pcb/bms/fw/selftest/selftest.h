@@ -1,0 +1,60 @@
+/* BMS rev B self-test skeleton. Spec: ../../design/selftest-spec.md (2026-11-30). Hardware behind st_hal_t; nothing here touches a register.
+   Not run on hardware. Thresholds marked TBD need the bench. */
+#ifndef SELFTEST_H
+#define SELFTEST_H
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+typedef enum { ST_NOT_TESTED = 0, ST_PASS, ST_FAIL } st_result_t;           /* zero value is "not tested": never a pass by accident */
+#define ST_CHECKS(X) X(B0) X(B1a) X(B1) X(B2) X(G0) X(G1) X(G2) X(G3) X(G4) X(C0) X(C1) X(C2) X(C3) X(C4) X(B1b) X(P1) X(P2) X(P4) X(P3) X(L1) X(V1) X(I1r) X(M1) X(M2)
+typedef enum {
+#define X(n) ST_##n,
+    ST_CHECKS(X)
+#undef X
+    ST_COUNT
+} st_id_t;
+
+/* latched fault codes; the first one wins and stays */
+typedef enum { E_NONE = 0, E_BOOT, E_OTP_REG2, E_OTP, E_RANGE, E_REG2, E_GV14, E_RLY, E_GPO, E_PRE, E_LED, E_INV, E_I1R, E_IMD, E_X2, E_WELD, E_BQ, E_SPI, E_PUMP, E_COUNT } st_code_t;
+
+typedef enum { OUT_GV14_EN = 1, OUT_DDSG_HI = 2, OUT_CHG_RLY_EN = 4, OUT_DCHG_HI = 8, OUT_Q901 = 16, OUT_PUMP_RUN = 32, OUT_PUMP_STATIC = 64 } st_out_t;
+typedef enum { IN_SNS_GV14 = 1, IN_SNS_RLY = 2, IN_LED_FLT_N = 4, IN_INV_STATE = 8 } st_in_t;
+
+typedef struct {
+    int pack_mv, load_mv, cell_mv[4], reset_brownouts;                      /* brown-outs in the last 60 s */
+    int ntc_mv[6];                                                          /* 3 BQ, 2 ESP, TH1301 */
+    int imd_ppm_from_r0;                                                    /* deviation of r from the stored r0, 1e-6; INT32_MAX = uncalibrated */
+    bool rail_3v3_ok, ac_hum_60hz, on_charger;
+} st_sample_t;
+
+typedef struct {
+    void *ctx;
+    bool (*otp_read)(void *, uint16_t addr, uint16_t *val);                 /* false = CRC or link error */
+    uint16_t (*otp_expect)(void *, size_t i, uint16_t *addr);               /* returns the i-th expected register; addr 0 = end of table */
+    bool (*sample)(void *, st_sample_t *);
+    uint8_t (*pulse)(void *, uint8_t outs, int us, int read_at_us);         /* RMT: drive outs, return inputs (st_in_t bits) read at read_at_us, then release */
+    bool (*gpo_restore)(void *);                                            /* restore DDSG/DCHG config 0xAA and read it back */
+    void (*set)(void *, uint8_t outs, bool on);
+    uint8_t (*inputs)(void *);
+    void (*delay_ms)(void *, int ms);
+    bool (*reg2)(void *, bool on);                                          /* REG2 off/on command (0x0098) */
+    bool (*button_held)(void *);
+    bool (*inv_command)(void *, bool on);
+} st_hal_t;
+
+typedef struct {
+    st_result_t r[ST_COUNT];
+    st_code_t fault;
+    bool latched, override_used;
+    int value[ST_COUNT];
+} st_report_t;
+
+void st_boot(const st_hal_t *h, st_report_t *rep);                          /* B0 ... P3, contactor open throughout */
+bool st_close_allowed(const st_hal_t *h, st_report_t *rep);                 /* the only gate to GV14_EN */
+st_code_t st_monitor(const st_hal_t *h, st_report_t *rep, bool gv14_cmd, bool pre_cmd, bool bq_alert, bool spi_bad);   /* 1 Hz and on ALERT */
+bool st_clear(st_report_t *rep, bool long_press);                           /* latched faults need a long press; the log keeps them */
+size_t st_json(const st_report_t *rep, char *out, size_t n);
+const char *st_name(st_id_t id);
+const char *st_code_name(st_code_t c);
+#endif

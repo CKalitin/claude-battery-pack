@@ -32,7 +32,7 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | V1 | after each pulse | INV_STATE matches the last command within 50 ms | equal | stuck relay, driver | |
 | S1 | 1 Hz | shunt SPI frame and OC flag, current vs commanded state (e.g. charging with the relay "open") | consistent | **relay or contactor welded**, missing current | |
 | R1 | 1 Hz | GV14_EN readback and SNS_GV14 state vs command | consistent | commanded-off but X2 low | |
-| I1r | once per power cycle, before close | BQ REG2 off (0x0098), pulse GV14_EN: X2 stays high; REG2 on again | high | REG2-to-+5V bridge | |
+| I1r | once per power cycle, before close | BQ REG2 off (0x0098), pulse **GV14_EN and DDSG_HI together**: X2 stays high; REG2 on again, DDSG restored to 0xAA and read back. (GV14_EN alone, as written before 2026-12-01, could not detect anything: Q802 is off either way. Found by fw/selftest.) | high | REG2-to-+5V bridge | a bridge too weak to run U802 ⚠️ bench |
 | M1 | while charging | 60 Hz on IMD_ADC | present ⚠️ | open chassis lead | on battery only: no signal, report "unknown" |
 | M2 | 10 s | IMD r within ± 0.02 of the stored r0 | yes | insulation fault | uncalibrated board: alarm disabled, says so |
 

@@ -1,0 +1,58 @@
+/* Host test: a simulated board with injectable faults. make && ./test_host. It checks the code against the spec's table, not the hardware. */
+#include "selftest.h"
+#include <stdio.h>
+#include <string.h>
+#include <limits.h>
+typedef struct { int q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad; } B;   /* 0 ok, 1 open, 2 short */
+static int on(int f, int cmd) { return f == 2 ? 1 : f == 1 ? 0 : cmd; }
+static int x2_high(const B *b, int up, int lo) { if (b->x2stuck) return 0; int l = (b->reg2 || b->bridge) ? on(b->q802, lo) : (b->q802 == 2); if (b->coil) return !!0; return !(on(b->q801, up) && l); }
+static int r_high(const B *b, int up, int lo) { int l = b->reg2 ? on(b->qr2, lo) : (b->qr2 == 2); if (b->rcoil) return 0; return !(on(b->qr1, up) && l); }
+static bool otp_read(void *c, uint16_t a, uint16_t *v) { B *b = c; *v = a == 0x9236 ? (uint16_t)b->otp_reg12 : b->otp_bad && a == 0x9202 ? 1 : 7; return true; }
+static uint16_t otp_expect(void *c, size_t i, uint16_t *a) { (void)c; static const uint16_t A[] = {0x9236, 0x9200, 0x9202}; if (i >= 3) { *a = 0; return 0; } *a = A[i]; return A[i] == 0x9236 ? 0xFD : 7; }
+static int load(const B *b) { int q1 = on(b->q901, b->out & OUT_Q901), q2 = b->q902 == 2 ? 1 : b->q902 == 1 ? 0 : (b->out & OUT_PUMP_RUN) || (b->accouple && (b->out & OUT_PUMP_STATIC)); return q1 && q2 ? 13000 : b->load_mv; }
+static bool sample(void *c, st_sample_t *s) { B *b = c; memset(s, 0, sizeof *s); s->pack_mv = 13200; s->load_mv = b->weld ? 13200 : load(b); for (int i = 0; i < 4; i++) s->cell_mv[i] = 3300; s->cell_mv[0] = b->cell0 ? b->cell0 : 3300; for (int i = 0; i < 6; i++) s->ntc_mv[i] = 1600; s->reset_brownouts = b->brownouts; s->rail_3v3_ok = true; s->imd_ppm_from_r0 = b->cal ? b->cal : INT_MAX; s->ac_hum_60hz = !b->hum; s->on_charger = b->charger; return true; }
+static uint8_t pulse(void *c, uint8_t o, int us, int at) { B *b = c; (void)us; (void)at; b->pulses++; uint8_t r = IN_LED_FLT_N; if (x2_high(b, o & OUT_GV14_EN, o & OUT_DDSG_HI)) r |= IN_SNS_GV14; if (r_high(b, o & OUT_CHG_RLY_EN, o & OUT_DCHG_HI)) r |= IN_SNS_RLY; return r; }
+static uint8_t inputs(void *c) { B *b = c; uint8_t r = IN_LED_FLT_N; if (x2_high(b, 0, 0)) r |= IN_SNS_GV14; if (r_high(b, 0, 0)) r |= IN_SNS_RLY; if ((b->out & 128) && !b->inv_stuck) r |= IN_INV_STATE; return r; }
+static bool restore(void *c) { B *b = c; b->restores++; return !(b->restore_bad == 1 || b->restore_bad == b->restores + 1); }   /* 1 = always bad; n = only the (n-1)th call */
+static void setf(void *c, uint8_t o, bool s) { B *b = c; b->set_calls++; if (s) b->out |= o; else b->out &= (uint8_t)~o; }
+static void dly(void *c, int m) { (void)c; (void)m; }
+static bool reg2f(void *c, bool s) { B *b = c; if (s && b->reg2_back_bad) return false; b->reg2 = s; return true; }
+static bool held(void *c) { return ((B *)c)->held; }
+static bool inv(void *c, bool s) { B *b = c; if (s) b->out |= 128; else b->out &= 127; return true; }
+static st_hal_t H(B *b) { st_hal_t h = {b, otp_read, otp_expect, sample, pulse, restore, setf, inputs, dly, reg2f, held, inv}; return h; }
+static B good(void) { B b; memset(&b, 0, sizeof b); b.otp_reg12 = 0xFD; b.reg2 = 1; b.load_mv = 0; return b; }
+static int fails = 0, n = 0;
+static void expect(const char *name, B b, st_code_t code, int close_ok, int must_not_pulse) {
+    st_report_t r; st_hal_t h = H(&b); st_boot(&h, &r); bool c = st_close_allowed(&h, &r); n++;
+    int ok = r.fault == code && c == close_ok && !(must_not_pulse && b.pulses);
+    if (!ok) { fails++; printf("FAIL %-28s got %s close %d pulses %d, want %s close %d\n", name, st_code_name(r.fault), c, b.pulses, st_code_name(code), close_ok); }
+}
+#define T(name, code, close, np, ...) do { B b = good(); __VA_ARGS__; expect(name, b, code, close, np); } while (0)
+int main(void) {
+    T("healthy", E_NONE, 1, 0, (void)b);
+    T("Q802 shorted", E_GV14, 0, 0, b.q802 = 2); T("Q801 shorted", E_GV14, 0, 0, b.q801 = 2);
+    T("Q801 open", E_GV14, 0, 0, b.q801 = 1); T("Q802 open", E_GV14, 0, 0, b.q802 = 1);
+    T("GV14 coil open", E_GV14, 0, 0, b.coil = 1); T("relay FET short upper", E_RLY, 0, 0, b.qr1 = 2); T("relay FET short lower", E_RLY, 0, 0, b.qr2 = 2);
+    T("relay FET open", E_RLY, 0, 0, b.qr1 = 1); T("relay coil open", E_RLY, 0, 0, b.rcoil = 1);
+    T("REG2 missing", E_REG2, 0, 0, b.reg2 = 0);
+    T("OTP old list (REG2 off)", E_OTP_REG2, 0, 1, b.otp_reg12 = 0x0D); T("OTP other value", E_OTP, 0, 1, b.otp_reg12 = 0x55); T("OTP table mismatch", E_OTP, 0, 1, b.otp_bad = 1);
+    T("3 brown-outs in 60 s", E_BOOT, 0, 1, b.brownouts = 3); T("cell out of range", E_RANGE, 0, 1, b.cell0 = 2000);
+    T("GPO restore mismatch", E_GPO, 0, 0, b.restore_bad = 1);
+    T("GPO restore bad, GV14 path only", E_GPO, 0, 0, b.restore_bad = 2); T("GPO restore bad, relay path only", E_GPO, 0, 0, b.restore_bad = 3); T("GPO restore bad, I1r only", E_GPO, 0, 0, b.restore_bad = 4);
+    T("Q902 shorted", E_PRE, 0, 0, b.q902 = 2); T("Q901 shorted", E_PRE, 0, 0, b.q901 = 2); T("precharge path open", E_PRE, 0, 0, b.q901 = 1); T("AC coupling broken", E_PUMP, 0, 0, b.accouple = 1);
+    T("REG2 will not come back", E_I1R, 0, 0, b.reg2_back_bad = 1);
+    T("inverter stuck", E_INV, 0, 0, b.inv_stuck = 1); T("IMD out of band", E_IMD, 0, 0, b.cal = 50000); T("IMD hum missing on charger", E_IMD, 0, 0, b.charger = 1; b.hum = 1);
+    T("IMD uncalibrated", E_NONE, 1, 0, (void)b); T("IMD in band", E_NONE, 1, 0, b.cal = 1000);
+    T("LOAD+ high: untested precharge", E_NONE, 0, 0, b.load_mv = 5000); T("same, button held (B31)", E_NONE, 1, 0, b.load_mv = 5000; b.held = 1);
+    T("Q902 short, button held: still no", E_PRE, 0, 0, b.q902 = 2; b.held = 1);
+    T("REG2-to-5V bridge (I1r)", E_I1R, 0, 0, b.bridge = 1);   /* bridge keeps U802 powered with REG2 off */
+    { B q = good(); q.coil = 1; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (x.r[ST_G0] != ST_FAIL || x.r[ST_G4] != ST_FAIL) { fails++; puts("FAIL coil open must show at G0 and G4"); } }
+    /* monitor */
+    B b = good(); st_report_t r; st_hal_t h = H(&b); st_boot(&h, &r); b.weld = 1; n++; if (st_monitor(&h, &r, false, false, false, false) != E_WELD || st_close_allowed(&h, &r)) { fails++; puts("FAIL weld"); }
+    b = good(); h = H(&b); st_boot(&h, &r); b.x2stuck = 1; n++; if (st_monitor(&h, &r, false, false, false, false) != E_X2) { fails++; puts("FAIL x2"); }
+    b = good(); h = H(&b); st_boot(&h, &r); n++; if (st_monitor(&h, &r, true, false, true, false) != E_BQ || !r.latched) { fails++; puts("FAIL bq"); }
+    n++; if (st_clear(&r, false) || !r.latched || !st_clear(&r, true) || r.latched || st_close_allowed(&h, &r)) { fails++; puts("FAIL clear: cleared board must not close before a new boot test"); }
+    st_report_t z; memset(&z, 0, sizeof z); n++; if (st_close_allowed(&h, &z)) { fails++; puts("FAIL zero report allowed close"); }
+    char buf[2048]; b = good(); h = H(&b); st_boot(&h, &r); size_t k = st_json(&r, buf, sizeof buf); n++; if (k >= sizeof buf || buf[k - 1] != '}') { fails++; puts("FAIL json"); }
+    printf("%d checks, %d failures\n", n, fails); return fails != 0;
+}

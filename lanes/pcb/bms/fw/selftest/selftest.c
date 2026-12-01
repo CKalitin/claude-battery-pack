@@ -1,0 +1,125 @@
+#include "selftest.h"
+#include <stdio.h>
+#include <string.h>
+#include <limits.h>
+#define PULSE_US 50                                                         /* spec 1.3 */
+#define READ_US 30
+#define LOAD_IDLE_MV 1000                                                   /* spec 4 */
+#define REG12_ADDR 0x9236
+static const char *NAMES[] = {
+#define X(n) #n,
+    ST_CHECKS(X)
+#undef X
+};
+static const char *CODES[] = {"E_NONE","E_BOOT","E_OTP_REG2","E_OTP","E_RANGE","E_REG2","E_GV14","E_RLY","E_GPO","E_PRE","E_LED","E_INV","E_I1R","E_IMD","E_X2","E_WELD","E_BQ","E_SPI","E_PUMP"};
+const char *st_name(st_id_t id) { return id < ST_COUNT ? NAMES[id] : "?"; }
+const char *st_code_name(st_code_t c) { return c < E_COUNT ? CODES[c] : "?"; }
+
+static void latch(st_report_t *r, st_code_t c) { if (!r->latched) r->fault = c; r->latched = true; }
+static bool put(st_report_t *r, st_id_t id, bool ok, int v, st_code_t c) {
+    r->r[id] = ok ? ST_PASS : ST_FAIL; r->value[id] = v;
+    if (!ok && c != E_NONE) latch(r, c);
+    return ok;
+}
+static bool between(int v, int lo, int hi) { return v >= lo && v <= hi; }
+
+/* G and C steps: node high unless both FETs of its path conduct */
+static void path(const st_hal_t *h, st_report_t *r, st_id_t base, uint8_t upper, uint8_t lower, uint8_t sense, st_code_t code) {
+    bool hi0 = h->inputs(h->ctx) & sense;
+    put(r, base, hi0, hi0, code);                                           /* 0: high with both off */
+    bool a = h->pulse(h->ctx, upper, PULSE_US, READ_US) & sense;
+    put(r, base + 1, a, a, code);                                           /* 1: ESP FET only, still high */
+    bool b = h->pulse(h->ctx, lower, PULSE_US, READ_US) & sense;
+    put(r, base + 2, b, b, code);                                           /* 2: BQ FET only, still high */
+    h->delay_ms(h->ctx, 100);                                               /* coil rest, spec 4 */
+    bool c = h->pulse(h->ctx, upper | lower, PULSE_US, READ_US) & sense;
+    r->r[base + 3] = !c ? ST_PASS : ST_FAIL; r->value[base + 3] = c;        /* 3: both, low. Its code is decided with B1b */
+    h->delay_ms(h->ctx, 1);
+    bool d = h->inputs(h->ctx) & sense;
+    put(r, base + 4, d, d, code);                                           /* 4: high again */
+    if (!h->gpo_restore(h->ctx)) latch(r, E_GPO);                           /* spec 1.4 */
+}
+
+static void precharge(const st_hal_t *h, st_report_t *r) {
+    st_sample_t s;
+    if (!h->sample(h->ctx, &s) || s.load_mv >= LOAD_IDLE_MV) return;        /* LOAD+ too high: P1..P3 stay NOT_TESTED */
+    h->set(h->ctx, OUT_Q901, true); h->delay_ms(h->ctx, 10); bool ok = h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV; h->set(h->ctx, OUT_Q901, false);
+    put(r, ST_P1, ok, s.load_mv, E_PRE); if (!ok) return;                   /* Q902 shorted: stop */
+    h->set(h->ctx, OUT_PUMP_RUN, true); h->delay_ms(h->ctx, 10); ok = h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV; h->set(h->ctx, OUT_PUMP_RUN, false);
+    put(r, ST_P2, ok, s.load_mv, E_PRE); if (!ok) return;                   /* Q901 shorted */
+    h->set(h->ctx, OUT_Q901, true); h->set(h->ctx, OUT_PUMP_STATIC, true); h->delay_ms(h->ctx, 10); ok = h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV;
+    h->set(h->ctx, OUT_PUMP_STATIC, false); h->delay_ms(h->ctx, 10); ok = ok && h->sample(h->ctx, &s) && s.load_mv < LOAD_IDLE_MV; h->set(h->ctx, OUT_Q901, false);
+    put(r, ST_P4, ok, s.load_mv, E_PUMP); if (!ok) return;                  /* AC coupling broken */
+    h->set(h->ctx, OUT_Q901, true); h->set(h->ctx, OUT_PUMP_RUN, true); ok = false;
+    for (int t = 0; t < 500 && !ok; t += 10) { h->delay_ms(h->ctx, 10); if (h->sample(h->ctx, &s)) ok = s.load_mv >= s.pack_mv - 1000; }
+    h->set(h->ctx, OUT_PUMP_RUN, false); h->set(h->ctx, OUT_Q901, false);
+    put(r, ST_P3, ok, s.load_mv, E_PRE);
+}
+
+void st_boot(const st_hal_t *h, st_report_t *r) {
+    memset(r, 0, sizeof *r);
+    h->set(h->ctx, 0xFF, false);                                            /* everything off first */
+    st_sample_t s; bool got = h->sample(h->ctx, &s);
+    if (!put(r, ST_B0, got && s.rail_3v3_ok && s.reset_brownouts < 3, got ? s.reset_brownouts : -1, E_BOOT)) return;
+    /* B1a: wrong-OTP trap, before any pulse */
+    uint16_t v = 0; bool link = h->otp_read(h->ctx, REG12_ADDR, &v);
+    if (!put(r, ST_B1a, link && v == 0xFD, v, (link && v == 0x0D) ? E_OTP_REG2 : E_OTP)) return;
+    bool ok = true; int bad = -1;
+    for (size_t i = 0; ; i++) { uint16_t a = 0, e = h->otp_expect(h->ctx, i, &a), got2 = 0; if (!a) { ok = ok && i > 0; break; } if (!h->otp_read(h->ctx, a, &got2) || got2 != e) { ok = false; bad = (int)i; break; } }
+    if (!put(r, ST_B1, ok, bad, E_OTP)) return;
+    ok = between(s.pack_mv, 9000, 15000);                                   /* TBD: limits */
+    for (int i = 0; i < 4; i++) ok = ok && between(s.cell_mv[i], 2500, 3650);
+    for (int i = 0; i < 6; i++) ok = ok && between(s.ntc_mv[i], 100, 3200);
+    if (!put(r, ST_B2, ok, s.pack_mv, E_RANGE)) return;
+    path(h, r, ST_G0, OUT_GV14_EN, OUT_DDSG_HI, IN_SNS_GV14, E_GV14);
+    path(h, r, ST_C0, OUT_CHG_RLY_EN, OUT_DCHG_HI, IN_SNS_RLY, E_RLY);
+    /* B1b: both G3 and C3 failing means REG2 (U802, U1002 unpowered); one failing is that path */
+    bool g3 = r->r[ST_G3] == ST_PASS, c3 = r->r[ST_C3] == ST_PASS;
+    put(r, ST_B1b, g3 || c3, g3 + 2 * c3, E_REG2);
+    if (g3 != c3) latch(r, g3 ? E_RLY : E_GV14);
+    if (r->latched) return;
+    precharge(h, r); if (r->latched) return;
+    h->set(h->ctx, 0, false);
+    if (h->inv_command) { bool on = h->inv_command(h->ctx, true); h->delay_ms(h->ctx, 50); bool st = h->inputs(h->ctx) & IN_INV_STATE; bool off = h->inv_command(h->ctx, false); h->delay_ms(h->ctx, 50); bool st2 = h->inputs(h->ctx) & IN_INV_STATE; put(r, ST_V1, on && off && st && !st2, st + 2 * st2, E_INV); }
+    if (r->latched) return;
+    /* I1r: once per power cycle, before any close: with REG2 off, pulsing BOTH FET drives must leave X2 high. GV14_EN alone could never show a REG2-to-5V bridge */
+    if (h->reg2(h->ctx, false)) {
+        bool x = h->pulse(h->ctx, OUT_GV14_EN | OUT_DDSG_HI, PULSE_US, READ_US) & IN_SNS_GV14; bool back = h->reg2(h->ctx, true);   /* both sides: with REG2 off U802 is unpowered, so X2 must stay high */
+        if (!h->gpo_restore(h->ctx)) latch(r, E_GPO);
+        put(r, ST_I1r, x && back, x + 2 * back, E_I1R);
+    }
+    st_sample_t m; if (h->sample(h->ctx, &m)) {
+        if (m.on_charger) put(r, ST_M1, m.ac_hum_60hz, m.ac_hum_60hz, E_IMD);                              /* on battery: no signal, stays NOT_TESTED */
+        if (m.imd_ppm_from_r0 != INT_MAX) put(r, ST_M2, between(m.imd_ppm_from_r0, -20000, 20000), m.imd_ppm_from_r0, E_IMD);
+    }
+}
+
+static bool required_ok(const st_report_t *r, bool with_precharge) {
+    static const st_id_t must[] = {ST_B0, ST_B1a, ST_B1, ST_B2, ST_G0, ST_G1, ST_G2, ST_G3, ST_G4, ST_C0, ST_C1, ST_C2, ST_C3, ST_C4, ST_B1b, ST_I1r};
+    for (size_t i = 0; i < sizeof must / sizeof *must; i++) if (r->r[must[i]] != ST_PASS) return false;
+    if (with_precharge) { const st_id_t p[] = {ST_P1, ST_P2, ST_P4, ST_P3}; for (int i = 0; i < 4; i++) if (r->r[p[i]] != ST_PASS) return false; }
+    return r->r[ST_M2] != ST_FAIL && r->r[ST_M1] != ST_FAIL;
+}
+bool st_close_allowed(const st_hal_t *h, st_report_t *r) {
+    if (r->latched || !required_ok(r, false)) return false;
+    if (required_ok(r, true)) return true;
+    for (st_id_t p = ST_P1; p <= ST_P3; p++) if (r->r[p] == ST_FAIL) return false;                         /* the override covers "not tested" only, never a failure (B31) */
+    r->override_used = h->button_held && h->button_held(h->ctx);
+    return r->override_used;
+}
+st_code_t st_monitor(const st_hal_t *h, st_report_t *r, bool gv14_cmd, bool pre_cmd, bool bq_alert, bool spi_bad) {
+    st_sample_t s; bool got = h->sample(h->ctx, &s); bool x2_low = !(h->inputs(h->ctx) & IN_SNS_GV14);
+    st_code_t c = E_NONE;
+    if (bq_alert) c = E_BQ; else if (spi_bad || !got) c = E_SPI;
+    else if (x2_low && !gv14_cmd) c = E_X2;
+    else if (!gv14_cmd && !pre_cmd && s.load_mv >= s.pack_mv - 2000) c = E_WELD;
+    if (c != E_NONE) { h->set(h->ctx, 0xFF, false); latch(r, c); }
+    return c;
+}
+bool st_clear(st_report_t *r, bool long_press) { if (!long_press) return false; memset(r, 0, sizeof *r); return true; }  /* caller must run st_boot again; results are "not tested" until then */
+size_t st_json(const st_report_t *r, char *o, size_t n) {
+    static const char *rn[] = {"not_tested", "pass", "fail"}; size_t k = 0;
+    k += (size_t)snprintf(o + k, n > k ? n - k : 0, "{\"fault\":\"%s\",\"latched\":%s,\"override\":%s", st_code_name(r->fault), r->latched ? "true" : "false", r->override_used ? "true" : "false");
+    for (int i = 0; i < ST_COUNT; i++) k += (size_t)snprintf(n > k ? o + k : NULL, n > k ? n - k : 0, ",\"%s\":[\"%s\",%d]", NAMES[i], rn[r->r[i]], r->value[i]);
+    k += (size_t)snprintf(n > k ? o + k : NULL, n > k ? n - k : 0, "}"); return k;
+}

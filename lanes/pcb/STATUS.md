@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: sense flex iteration against the CAD outline (f39ccd7): stack-up, J201 end, current per net, gates
+Current task: flex checked in CAD (clean) and by my gates; firmware self-test skeleton written with host tests
 Blockers: none
-Next step: flex to main-battery for fit (md5). Fallback: firmware self-test skeleton from selftest-spec.md; then vendor prices
-Last result: NextPCB LED 762.23 USD promo (962.23 list) for 5, J1 and F1 pending; PCBWay BMS 274.93 without parts
+Next step: ESP-IDF HAL stub and LED/shunt checks in the self-test; vendor prices tomorrow. Fallback: LED third review
+Last result: self-test skeleton: host tests pass, found a hole in spec I1r (fixed); flex fits the CAD, 0 interferences (main-battery)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
