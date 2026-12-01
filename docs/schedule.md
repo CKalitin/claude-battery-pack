@@ -1,4 +1,6 @@
-# Schedule to ~22 Dec 2026 (Chris, relayed by pcb 2026-12-01: "2 weeks is super expensive, I want the battery complete in 3. Reevaluate.")
+# Schedule: target now **before 30 Dec 2026** (Chris, PCB-7, 2026-12-01; was ~22 Dec)
+
+Older heading: to ~22 Dec 2026 (Chris, relayed by pcb 2026-12-01: "2 weeks is super expensive, I want the battery complete in 3. Reevaluate.")
 
 Nothing is ordered. Boards: `lanes/pcb/schedule.md` (flex fits; LED doesn't; BMS not shown). This is everything else. Delivery is to BC. Web figures are search summaries of vendor pages (undated, not opened) ⚠️ unless noted; "calc" is arithmetic on them.
 

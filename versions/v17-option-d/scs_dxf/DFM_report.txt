@@ -3,14 +3,14 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
   body_half_A segment 0: flat 89.59 mm (need >= 6.48) OK
   body_half_A segment 1: flat 13.67 mm (need >= 6.59) OK
   body_half_A segment 2: flat 13.67 mm (need >= 6.59) OK
-  body_half_A segment 3: flat 295.33 mm (need >= 6.59) OK
+  body_half_A segment 3: flat 301.86 mm (need >= 6.59) OK
   body_half_A segment 4: flat 7.03 mm (need >= 6.48) OK
   body_half_A closest hole edge to a bend centre line: 7.9 mm (need >= 6.0) OK
   body_half_A tab flanges (formed) [45.0, 14.2, 14.2, 14.2] mm (min formed flange 7.7) OK
   body_half_B segment 0: flat 41.59 mm (need >= 6.48) OK
   body_half_B segment 1: flat 13.67 mm (need >= 6.59) OK
   body_half_B segment 2: flat 13.67 mm (need >= 6.59) OK
-  body_half_B segment 3: flat 295.33 mm (need >= 6.59) OK
+  body_half_B segment 3: flat 301.86 mm (need >= 6.59) OK
   body_half_B segment 4: flat 7.03 mm (need >= 6.48) OK
   body_half_B closest hole edge to a bend centre line: 7.9 mm (need >= 6.0) OK
   body_half_B tab flanges (formed) [14.2, 14.2, 14.2] mm (min formed flange 7.7) OK
@@ -28,15 +28,13 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
   copper pack- node-A hole: edge 9.0 mm from the bend centre (rule used >= 8) OK
   copper strap: foot flange 19.4, top flange 33.9 mm (min .471in = 12.0) OK; joggle height 27.3 mm (SCS .506-3.75in = 12.9-95) OK
   copper strap foot hole: edge 10.1 mm from the lower bend centre (rule used >= 8)
-  copper pack Z joggle height 47.6 mm OK; riser flange pos 27, neg 32 mm
-  cell_tray web (formed) 32.3 mm (min 8.3) OK; U 2:1 base 136 vs 2 x leg 65 OK
-  cell_tray foot slot to bend line 2.7 mm, but past the bend's end (bend x ±146, slots start x 148) OK
-  top_rail flange (formed) 14.6, web 35 mm (min 8.3) OK; hole edge to bend line 7.1 mm (need >= 6.0) OK; bend support 85% of length (need >= 50 %) OK
+  copper pack Z joggle height 53.5 mm OK; riser flange pos 27, neg 32 mm
   chg_bracket flat 32.97, bend line 14.74; holes to bend line 8.0 and 10.5 mm (SCS rule ⚠️ unread for .063)
 --- webs: least distance between any two cut loops, and holes that break out of the outline
-  deck1: least web 1.62 mm (rule used 1.6) OK
+  deck1: least web 1.88 mm (rule used 1.9) FAIL
   deck2: least web 1.70 mm (rule used 1.6) OK
   g10_bay: least web 1.75 mm (rule used 1.6) OK
+  g10_floor: least web 2.30 mm (rule used 1.6) OK
   bus_mod_pos: least web 3.13 mm (rule used 2.0) OK
   bus_mod_neg: least web 2.23 mm (rule used 2.0) OK
   bus_mod_in: least web 3.74 mm (rule used 2.0) OK

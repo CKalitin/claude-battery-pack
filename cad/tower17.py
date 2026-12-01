@@ -784,7 +784,7 @@ def sense_flex():
     return f
 
 # ======================= decks =======================
-NEG_CUT = (-147.6, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
+NEG_CUT = (-147.4, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
 POS_CUT = (102.5, 135.0, -14.0, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
 CHG_X0, CHG_X1 = -126.0, -126.0 + CHG[0]
 CHG_Y0, CHG_Y1 = FY - CHG[1], FY
