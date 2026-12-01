@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); DXF = os.path.join(HERE, ".."
 CLEAR = {"M3": (3.2, 3.4), "M4": (4.3, 4.5), "M5": (5.3, 5.5), "M6": (6.4, 6.6), "M8": (8.4, 9.0), "M10": (10.5, 11.0)}
 TAP = {"M3": (2.5, 2.5), "M4": (3.3, 3.3)}
 OTHER = {  # dia range: (part, why)
-    "vent": (4.8, 4.8), "edge vent": (5.0, 5.0), "SB175 knurl clearance": (10.5, 10.5), "fan grid": (6.1, 6.1), "tie": (3.6, 3.6), "air": (6.0, 6.0), "pole contact cap": (18.6, 18.6), "clinch nut M3 (PEM .125 hole ⚠️)": (4.22, 4.28), "lid button (part not picked ⚠️)": (19.4, 19.4),
+    "vent": (4.8, 4.8), "edge vent": (5.0, 5.0), "SB175 knurl clearance": (10.5, 10.5), "fan grid": (6.1, 6.1), "tie": (3.4, 3.4), "air": (6.0, 6.0), "pole contact cap": (18.6, 18.6), "clinch nut M3 (PEM .125 hole ⚠️)": (4.22, 4.28), "lid button (part not picked ⚠️)": (19.4, 19.4),
     }
 PARTS = {
     "bus_A": ["M6", "tap M3"], "bus_B": ["M6", "tap M3"], "bus_C": ["M6", "tap M3"], "bus_mod_in": ["M8", "M6"], "bus_mod_neg": ["M8"], "bus_mod_pos": ["M8", "M10"],

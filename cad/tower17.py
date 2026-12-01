@@ -820,7 +820,7 @@ def side_pads():
 
 def tie_holes():
     """Pairs of Ø3.2 holes each side of the shelf wires."""
-    return [(x, y) for x in TIE_X for y in (-23.0, -29.9)]
+    return [(x, y) for x in TIE_X for y in (-23.0, -29.8)]
 
 def deck2_outline():
     return [(-FX, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -30.0), (100.4, -30.0), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
@@ -834,7 +834,7 @@ def deck2():
     for (x, y) in ((104.2, 68.5), (104.2, 75.4)):
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.6)                      # tie point for the lid leads (A2, PE), front +y corner
     for (x, y) in tie_holes():
-        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.8)
+        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.7)
     for (x, y) in INV_SCREW_XY + BRIDGE_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.7)
     return t
