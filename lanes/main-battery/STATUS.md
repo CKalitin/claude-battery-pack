@@ -1,9 +1,8 @@
 # main-battery status
 
-Current task: README, flex doc brought up to date; waiting.
+Current task: MB-5 Docan studs: module down 5.5 mm; full run started (flex riser waits for pcb).
 Blockers: Chris: MB-5 order Docan cells (20 mm studs, price to 6 Dec), MB-16 flex strip, MB-6 TRC reply; other inverter sellers: MB-6
 Next step: MB-16 answer -> strip in the model, one run, renders; pcb review -> live.
-Idle-ok: Chris on MB-16 and MB-6; Docan and inverter vendors
 Last result: docs up to date; last full run CLEAN (v17-layoutA-clean). Checked 02 04:09 UTC.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
