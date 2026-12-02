@@ -19,12 +19,12 @@
    "key": "body_half_B",
    "label": "body_half_B (5052 .063, gloss red, 6 M4 taps)",
    "qty": 1,
-   "p16": 159.35,
+   "p16": 141.45,
    "f": 0.88,
-   "each": 140.56,
-   "total": 140.56,
-   "note": "v16.3 live quote + taps",
-   "ok": "\u26a0\ufe0f",
+   "each": 141.45,
+   "total": 141.45,
+   "note": "live SCS guest quote 2026-12-02 (D56 height): 10 bends, deburr, gloss red powder; 6 M4 taps NOT added \u26a0\ufe0f",
+   "ok": "\u2713",
    "w": 362.1,
    "h": 386.6,
    "cut": 1897.0,
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1837.6939868340542,
- "total_area": 1800.138515747981,
- "total_cut": 1875.2494579201277
+ "total": 1838.5834139109302,
+ "total_area": 1809.4978298257015,
+ "total_cut": 1867.668997996159
 }

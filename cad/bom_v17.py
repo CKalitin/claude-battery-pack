@@ -59,7 +59,7 @@ def v16_flats():
 # v17 part: (label, qty, v16 twin for scaling, v16.3 price each, note, quote status)
 PARTS = [
     ("body_half_A", "body_half_A (5052 .063, gloss red, 8 M4 taps)", 1, "body_half_A", 165.85, "v16.3 live quote + taps"),
-    ("body_half_B", "body_half_B (5052 .063, gloss red, 6 M4 taps)", 1, "body_half_B", 159.35, "v16.3 live quote + taps"),
+    ("body_half_B", "body_half_B (5052 .063, gloss red, 6 M4 taps)", 1, "body_half_B", 141.45, "live SCS guest quote 2026-12-02 (D56 height): 10 bends, deburr, gloss red powder; 6 M4 taps NOT added ⚠️"),
     ("lid", "lid (5052 .063, 6 bends, gloss red, 4 clinch nuts)", 1, "lid", 131.28, "v16.3 live quote + clinch nuts"),
     ("plate_front", "plate_front (6061 .125, hole grid)", 1, "plate_front", 211.58, "live SCS guest quote 2026-12-02 (D56 height), qty 1, no DFM warning seen"),
     ("plate_rear", "plate_rear (6061 .125, full grid)", 1, "plate_rear", 243.56, "live SCS guest quote 2026-12-02 (D56 height, 80 mm fan holes), qty 1; powder coat not added"),
@@ -82,7 +82,7 @@ PARTS = [
     ("pipe_f", "pipe_f (clear acrylic .118)", 1, "pipe_f", 2.00, "v16.3 quote"),
 ]
 FLOOR = 5.0
-UNCHANGED = ("plate_front", "g10_floor", "chg_bracket", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
+UNCHANGED = ("body_half_B", "plate_front", "g10_floor", "chg_bracket", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
 
 def main():
     st = json.load(open(os.path.join(VER, "scs_dxf", "parts.json")))
