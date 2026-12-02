@@ -89,6 +89,7 @@
 | 85 | "make me a diagram of the better odrer" | typed by Chris on issue PCB-15, 2026-12-01 | diagram of LED, coil, power from the front in PCB-15 | pcb | done |
 | 86 | "Decision: A" | typed by Chris on issue PCB-15, 2026-12-01 | layout A placed, routed, gates, review, live board; main-battery full check | pcb with main-battery | done: BMS rev C live 2026-12-01 (71ce37f2) |
 | 87 | "do we have a hole less led board?" / "let me know when we have renders, make a new issue for pcb renders" | typed by Chris to pcb, 2026-12-01 | PCB renders issue opened; LED renders posted and he is told; BMS layout A and flex added when ready | pcb | done: PCB-16 has LED, flex, BMS rev C |
+| 88 | "Look, remember this, that gretchen is an automated bot. Doesn't matter." | typed by Chris on issue PCB-17, 2026-12-02 | no replies to Gretchen; PCB-17 closed; told ops (standing rule) | pcb | done |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
