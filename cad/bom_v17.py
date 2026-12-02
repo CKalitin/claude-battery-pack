@@ -61,8 +61,8 @@ PARTS = [
     ("body_half_A", "body_half_A (5052 .063, gloss red, 8 M4 taps)", 1, "body_half_A", 165.85, "v16.3 live quote + taps"),
     ("body_half_B", "body_half_B (5052 .063, gloss red, 6 M4 taps)", 1, "body_half_B", 159.35, "v16.3 live quote + taps"),
     ("lid", "lid (5052 .063, 6 bends, gloss red, 4 clinch nuts)", 1, "lid", 131.28, "v16.3 live quote + clinch nuts"),
-    ("plate_front", "plate_front (6061 .125, hole grid)", 1, "plate_front", 206.02, "v16.3"),
-    ("plate_rear", "plate_rear (6061 .125, full grid)", 1, "plate_rear", 238.95, "live SCS guest quote 2026-11-30, no DFM warning; 4 M3 taps and powder coat not added"),
+    ("plate_front", "plate_front (6061 .125, hole grid)", 1, "plate_front", 211.58, "live SCS guest quote 2026-12-02 (D56 height), qty 1, no DFM warning seen"),
+    ("plate_rear", "plate_rear (6061 .125, full grid)", 1, "plate_rear", 243.56, "live SCS guest quote 2026-12-02 (D56 height, 80 mm fan holes), qty 1; powder coat not added"),
     ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 54.83, "live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings"),
     ("g10_floor", "g10_floor (G10 .125, flat)", 1, "g10_plate", 86.49, "live SCS guest quote 2026-12-01 (.125, qty 1)"),
     ("chg_bracket", "chg_bracket (5052 .063, 1 bend) for the charger side holes", 2, "body_half_A", 15.33, "live SCS guest quote 2026-12-01, qty-1 price, one 90 deg bend, flat 38.97 (38.1 min)"),
@@ -82,7 +82,7 @@ PARTS = [
     ("pipe_f", "pipe_f (clear acrylic .118)", 1, "pipe_f", 2.00, "v16.3 quote"),
 ]
 FLOOR = 5.0
-UNCHANGED = ("g10_floor", "chg_bracket", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
+UNCHANGED = ("plate_front", "g10_floor", "chg_bracket", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
 
 def main():
     st = json.load(open(os.path.join(VER, "scs_dxf", "parts.json")))
