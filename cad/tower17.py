@@ -1072,6 +1072,7 @@ def build(harness=True):
     p["inverter_nts400p"] = inverter()
     p["screws_inv"] = inverter_screws()
     p["fan_8015"] = fan()
+    p["flex_strip"] = box(XR, XR + 0.06, 56.5, 68.5, 200.0, 325.0)      # black film tape on the rear plate behind the flex riser (MB-16, Chris "Film strip"); 0.06 thick ⚠️ part not chosen
     p["screws_fan"] = fan_screws()
     p.update(bms())
     for k, v in lid_connectors().items():
