@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: none; PCB-7 and PCB-17 wait on Chris; checked 18:25 UTC
-Blockers: Chris: PCB-7, which way for the three boards (NextPCB dates: BMS ships 29 Dec-13 Jan)
-Next step: review the firmware helper's work; then backlog (LED F1 silk label, doubled +5 V vias at next spin noted)
+Current task: NextPCB chosen for all three (Chris); waiting on his OK to send Zep the note; PCBWay BMS review for a speed comparison
+Blockers: Chris: PCB-7, send Zep the short upload note?; PCBWay: BMS review
+Next step: send Zep the note on his tap; compare BMS dates when PCBWay's review lands
 
 Last result: fw e209c78: Wi-Fi /status /log /selftest + lid button, 167 host checks pass (re-run by me), builds; button meaning conflict across docs noted for bring-up; not run on hardware
 
