@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: PCB-7: Chris to choose supplier now that NextPCB dates are in; checked 11:55 UTC
-Blockers: Chris: PCB-7, which way for the three boards (NextPCB dates: BMS ships 29 Dec-13 Jan)
+Blockers: Chris: PCB-7 supplier choice; PCB-17 reply to Gretchen (draft ready)
 Next step: send exactly the approved Liam draft when Chris answers; re-upload the flex at NextPCB when ordering
 
 Last result: NextPCB current items in cart: BMS 690.97, LED 503.68, flex 201.81; dates read
