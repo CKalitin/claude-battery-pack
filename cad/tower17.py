@@ -829,7 +829,7 @@ def deck1():
     return t
 
 TIE_X = (-88.0, -47.0, -10.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up)
-SHELF = (-104.0, 10.0, -33.2)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
+SHELF = (-104.0, 10.0, -34.0)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
 def side_pads():
     """4 rubber bumpers stuck inside the walls at deck-1 height: side stops for the module (D52)."""
     x, r, h, z = SIDE_PAD
@@ -837,7 +837,7 @@ def side_pads():
 
 def tie_holes():
     """Pairs of Ø3.2 holes each side of the shelf wires."""
-    return [(x, y) for x in TIE_X for y in (-23.0, -29.8)]
+    return [(x, y) for x in TIE_X for y in (-23.0, -30.2)]                  # Ø3.8: the 2.5 mm strap clears the hole wall at its corners (2026-12-02)
 
 def deck2_outline():
     return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -30.0), (100.4, -30.0), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
@@ -851,7 +851,7 @@ def deck2():
     for (x, y) in ((104.2, 68.5), (104.2, 75.4)):
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.6)                      # tie point for the lid leads (A2, PE), front +y corner
     for (x, y) in tie_holes():
-        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.7)
+        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.9)
     for (x, y) in INV_SCREW_XY + BRIDGE_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.7)
     return t
