@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: waiting on Zep (coverage) and PCBWay (BMS review) for PCB-7; checked 20:25 UTC
+Current task: waiting on Zep (coverage) and PCBWay (BMS review) for PCB-7; checked 20:55 UTC
 Blockers: Zep: what NextPCB covers; PCBWay: BMS review
 Next step: bring Zep's answer and the BMS date comparison to PCB-7
 
