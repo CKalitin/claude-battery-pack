@@ -4,7 +4,7 @@ Current task: PCB-7: Chris to decide on a reply to Liam (cart item numbers)
 Blockers: Chris: PCB-7, send Liam the two cart item numbers? (draft in the issue); PCBWay audit; Zep reply
 Next step: send exactly the approved draft, then report Liam's answer in PCB-7
 
-Last result: Liam 2 Dec 02:04 UTC: may sponsor the full order after their review
+Last result: Liam 2 Dec 02:04 UTC: may sponsor the full order after their review; checked 02:55 UTC, no answer from Chris yet
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
