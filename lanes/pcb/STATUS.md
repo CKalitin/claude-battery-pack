@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-7: NextPCB upload of all three for dates (helper); Chris to choose NextPCB vs PCBWay
-Blockers: Chris: PCB-7, NextPCB for all three if on time? (Zep offered all three 2 Dec)
+Current task: PCB-7: Chris to choose supplier now that NextPCB dates are in
+Blockers: Chris: PCB-7, which way for the three boards (NextPCB dates: BMS ships 29 Dec-13 Jan)
 Next step: send exactly the approved Liam draft when Chris answers; re-upload the flex at NextPCB when ordering
 
-Last result: Zep 2 Dec 09:47 UTC: should be able to sponsor 2 assembled PCBs + flex
+Last result: NextPCB current items in cart: BMS 690.97, LED 503.68, flex 201.81; dates read
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
