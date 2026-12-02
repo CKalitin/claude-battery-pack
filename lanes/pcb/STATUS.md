@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: none; PCB-7 and PCB-17 wait on Chris
+Current task: none; PCB-7 and PCB-17 wait on Chris; checked 17:55 UTC
 Blockers: Chris: PCB-7 supplier choice; PCB-17 reply to Gretchen (draft ready)
 Next step: review the firmware helper's work; then backlog (LED F1 silk label, doubled +5 V vias at next spin noted)
 
