@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-7: Chris to choose supplier now that NextPCB dates are in; checked 10:25 UTC
+Current task: PCB-7: Chris to choose supplier now that NextPCB dates are in; checked 10:55 UTC
 Blockers: Chris: PCB-7, which way for the three boards (NextPCB dates: BMS ships 29 Dec-13 Jan)
 Next step: send exactly the approved Liam draft when Chris answers; re-upload the flex at NextPCB when ordering
 
