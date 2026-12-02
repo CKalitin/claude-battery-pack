@@ -15,3 +15,5 @@ NextPCB mail 2026-12-01 22:01 UTC: "verified your files" for P-E115379ASA5; it d
 **2026-12-02, tail 3 live (flex.kicad_pcb md5 4e3b16ca):** Docan cells with 20 mm studs (Chris, MB-5 "Yes grow."): cell module 5.5 mm lower, so the straight riser is 5.5 mm longer (bend 1 end 28.08 → bend 2 start 142.88 = 114.8 mm). Nothing else changed: same tracks except the riser lanes, CPL identical, box **460.0 × 110.7 mm**, DRC 0 / 0, gates OK. main-battery's full run with it is clean (tag v17-docan-clean). The cart item P-E115379ASA5 is tail 2 (5.5 mm short): don't pay it.
 
 **NextPCB, tail 3 flex x5 (2026-12-02, cart P-E115379ASA8, no order):** 201.81 + DHL 25.45, 7-day build; read back 460 x 110.7, yellow coverlay, RA, stiffeners and special request stored. ASA5 (tail 2) is superseded.
+
+NextPCB mail 2026-12-02 10:04 UTC: files for P-E115379ASA8 (tail 3) verified, payable. Not paid; tip and neck widths still not confirmed by them.
