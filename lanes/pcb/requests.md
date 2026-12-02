@@ -90,7 +90,7 @@
 | 86 | "Decision: A" | typed by Chris on issue PCB-15, 2026-12-01 | layout A placed, routed, gates, review, live board; main-battery full check | pcb with main-battery | done: BMS rev C live 2026-12-01 (71ce37f2) |
 | 87 | "do we have a hole less led board?" / "let me know when we have renders, make a new issue for pcb renders" | typed by Chris to pcb, 2026-12-01 | PCB renders issue opened; LED renders posted and he is told; BMS layout A and flex added when ready | pcb | done: PCB-16 has LED, flex, BMS rev C |
 | 88 | "Look, remember this, that gretchen is an automated bot. Doesn't matter." | typed by Chris on issue PCB-17, 2026-12-02 | no replies to Gretchen; PCB-17 closed; told ops (standing rule) | pcb | done |
-| 89 | "The designs are not final. Zep says he can cover all, why ask? BMS maybe go to PCBWay if it'll be faster?" | typed by Chris on issue PCB-7, 2026-12-02 | NextPCB for all three; compare BMS ship dates when PCBWay's review lands; Zep note without "final" sent only on his tap | pcb | Zep draft asked; PCBWay BMS review pending |
+| 89 | "The designs are not final. Zep says he can cover all, why ask? BMS maybe go to PCBWay if it'll be faster?" | typed by Chris on issue PCB-7, 2026-12-02 | NextPCB for all three; compare BMS ship dates when PCBWay's review lands; Zep note without "final" sent only on his tap | pcb | Zep note sent 2 Dec on his "Decision: Send"; PCBWay BMS review pending |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |

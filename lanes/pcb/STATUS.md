@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: NextPCB chosen for all three (Chris); waiting on his OK to send Zep the note; PCBWay BMS review for a speed comparison; checked 18:55 UTC
-Blockers: Chris: PCB-7, send Zep the short upload note?; PCBWay: BMS review
-Next step: send Zep the note on his tap; compare BMS dates when PCBWay's review lands
+Current task: waiting on Zep (coverage) and PCBWay (BMS review) for PCB-7
+Blockers: Zep: what NextPCB covers; PCBWay: BMS review
+Next step: bring Zep's answer and the BMS date comparison to PCB-7
 
-Last result: fw e209c78: Wi-Fi /status /log /selftest + lid button, 167 host checks pass (re-run by me), builds; button meaning conflict across docs noted for bring-up; not run on hardware
+Last result: note sent to Zep 2 Dec (Chris: "Decision: Send")
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
