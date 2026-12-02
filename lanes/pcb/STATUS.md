@@ -2,7 +2,7 @@
 
 Current task: PCB-7: Chris to decide on a reply to Liam (cart item numbers)
 Blockers: Chris: PCB-7, send Liam the two cart item numbers? (draft in the issue); PCBWay audit; Zep reply
-Next step: send exactly the approved draft, then report Liam's answer in PCB-7
+Next step: send exactly the approved Liam draft when Chris answers; flex tail 3 (riser +5.5) goes live after main-battery's run, then re-upload
 
 Last result: Liam 2 Dec 02:04 UTC: may sponsor the full order after their review; checked 03:55 UTC, no answer from Chris yet
 

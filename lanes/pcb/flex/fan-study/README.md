@@ -111,3 +111,10 @@ Lane, fan and shelf boxes: main-battery, 2026-12-01 (bounding-box scan, not a fu
 - DRC at 106 deg: 0 violations, 0 unconnected. Centreline 273.2 mm; neck times (scaled from the recorded times, adiabatic, not measured): see neck_time.py output, T4-T5 about 86 ms.
 - The whole flex is now 454 x 110 mm (y -43.5...67.1): bigger panel, price not read.
 
+
+## Update 3 (2026-12-02): Docan cells with 20 mm welded M6 studs (Chris on MB-5, "Yes grow.")
+- The cell module drops 5.5 mm; the spine and flat S move from neutral z 203.05 to 197.55. Everything else stays.
+- `tail3.*`, `flex3.kicad_pcb`: same outline except the straight riser, which is 5.5 mm longer. Bend 1 end 28.08 → bend 2 start 142.88 = 114.8 mm (needed 112.2 + slack 2.6). Box 460 × 110.7, area 6106 mm²; DRC 0 / 0.
+- M6 nuts (10 AF, corners r 5.77) at cell x, y ±33.5: nearest flex edge 3.7 mm in plan; rings 19.9 mm from the nearest stud (`stud_check.py`). The M3 ring and its tapped hole in the bar are unchanged (main-battery keeps them in tower17).
+- Electrically: 5.5 mm more of each 0.85 mm tap lane is about 3 mΩ, so the neck times barely change (estimate).
+- Not live: re-plot after main-battery's clean run. The NextPCB cart flex (P-E115379ASA5) is now the wrong length too.
