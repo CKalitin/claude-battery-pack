@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: NextPCB chosen for all three (Chris); waiting on his OK to send Zep the note; PCBWay BMS review for a speed comparison
+Current task: NextPCB chosen for all three (Chris); waiting on his OK to send Zep the note; PCBWay BMS review for a speed comparison; checked 18:55 UTC
 Blockers: Chris: PCB-7, send Zep the short upload note?; PCBWay: BMS review
 Next step: send Zep the note on his tap; compare BMS dates when PCBWay's review lands
 
