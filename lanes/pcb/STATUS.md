@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-7: Chris reviews quotes in the morning (his words); question on the Liam reply open
-Blockers: Chris: PCB-7, send Liam the two cart item numbers? (draft in the issue); PCBWay audit; Zep reply
+Current task: PCB-7: NextPCB upload of all three for dates (helper); Chris to choose NextPCB vs PCBWay
+Blockers: Chris: PCB-7, NextPCB for all three if on time? (Zep offered all three 2 Dec)
 Next step: send exactly the approved Liam draft when Chris answers; re-upload the flex at NextPCB when ordering
 
-Last result: morning quote summary posted in PCB-7 (current BMS and LED still in PCBWay review); checked 09:55 UTC
+Last result: Zep 2 Dec 09:47 UTC: should be able to sponsor 2 assembled PCBs + flex
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
