@@ -23,7 +23,7 @@ Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT p
 | 17 | BQ_MOSI | out | |
 | 11 | BQ_MISO | in | through an SN74LV1T34 at 3.3 V: the BQ may drive MISO at REG18 = 1.8 V until configured (review m3) |
 | 18 | BQ_CS | out | idle high (pull-up) |
-| 10 | BQ_ALERT | in | interrupt; active-low open drain, external pull-up to 3V3 |
+| 10 | BQ_ALERT | in | interrupt; active-low open drain (OTP 0x82), **no external pull-up on the board**: firmware enables the ESP32 internal pull-up (corrected 2026-12-02, fw audit) |
 | 16 | BQ_RST_SHUT | out | 100 k pull-down; hold high ≥ 1 s = SHUTDOWN ("pack off") |
 | 37 | SH_SCK | out | → TXU0304 A1 |
 | 36 | SH_MOSI | out | → A2 |
@@ -31,7 +31,7 @@ Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT p
 | 35 | SH_MISO | in | ← A4Y |
 | 14 | SH_OC | in | 10 k / 18 k divider |
 | 41 | GV14_EN | out | → LV1T34 → upper GV14 FET; 100 k pull-down |
-| 46 | PRE_EN1 | out | **strap**: weak pull-down at reset = off ✓; download mode needs it low ✓; plus 100 k external pull-down |
+| 46 | PRE_EN1 | out | **strap**: weak pull-down at reset = off ✓; download mode needs it low ✓; **no external pull-down** (corrected 2026-12-02: the netlist has only R903, the series resistor to Q903's base; GPIO46's own pull-down holds it off at reset, and with the ESP32 unpowered nothing drives the base) |
 | 42 | (open) | - | beside GV14_EN, left open (review 4 L2); was PRE_PUMP |
 | 13 | INV_STATE | in | latch pole B readback |
 | 21 | INV_SET | out | latch coil pulse (hardware timer) |
