@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: firmware Wi-Fi status page and button (helper pcb-fw-http); PCB-7 and PCB-17 wait on Chris
+Current task: none; PCB-7 and PCB-17 wait on Chris
 Blockers: Chris: PCB-7 supplier choice; PCB-17 reply to Gretchen (draft ready)
 Next step: review the firmware helper's work; then backlog (LED F1 silk label, doubled +5 V vias at next spin noted)
 
-Last result: fw: 3 pin-reading bugs fixed (SNS_GV14/SNS_RLY polarity, INV_STATE, ALERT pull-up), 134 host checks pass, builds; not run on hardware
+Last result: fw e209c78: Wi-Fi /status /log /selftest + lid button, 167 host checks pass (re-run by me), builds; button meaning conflict across docs noted for bring-up; not run on hardware
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
