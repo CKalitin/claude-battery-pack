@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: Docan studs done: CLEAN (tag v17-docan-clean), 422.6 mm tall.
+Current task: backlog: live SCS quote of the body halves (bend angles first).
 Blockers: Chris: MB-5 place the Docan order (his), MB-16 flex strip, MB-6 TRC reply; inverter sellers
 Next step: live quote of body halves (8 bends each, 30/30/30 deg facets + 90 deg tabs: map angles to the SCS bend list first) when worth it; MB-16; renders.
 Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
