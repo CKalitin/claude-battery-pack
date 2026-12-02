@@ -89,7 +89,7 @@ ROD_Y, ROD_D = 72.0, 6.0
 #   D: F 15, module end-plate bottom corners notched 14 x 6, G10 frame narrowed to ±73, G10 floor to ±65.9
 FACET = os.environ.get("V17_FACET", "D")                         # D is the default (Chris 2026-11-30); "A" = old F 8, "B" = 8 mm deeper
 VARIANT = "" if FACET == "D" else FACET                          # output-folder suffix: only D writes the committed files
-SO_H = 20.0                                                        # deck-1 standoffs, M4 F-F hex (catalog)
+SO_H = 25.5                                                        # deck-1 standoffs, M4 F-F hex (catalog ⚠️ 25.5 not a stock length: 25 + washer, or 25.4 = 1 in); 25.5 for Docan 20 mm studs (MB-5, Chris "Yes grow.")
 CAP_GAP = 0.5                                                      # cell top (with cap) -> rail flange, nominal
 Z_DECK1 = 221.6252 - G250                                                 # deck 1 underside: the fixed frame everything above hangs on
 EP_TOP = Z_DECK1 - SO_H                                   # end-plate top = rail flange underside
@@ -103,7 +103,7 @@ Z_TERM = Z_CELL + CELL_TOT
 Z_G10TOP = Z_CBODY
 Z_BB = Z_TERM                                                    # 206.85
 Z_COP = Z_BB + CU                                                # 210.0 collector / series bar top
-ROD_Z = [Z_CELL + 0.5 * CELL_BODY - 45.5, Z_CELL + 0.5 * CELL_BODY + 45.5]   # symmetric about the cell centre
+ROD_Z = [51.3, 142.3]                                            # absolute since the 5.5 mm drop for Docan studs (MB-5): LED-board rod keep-outs unchanged; was ±45.5 about the cell centre
 Z_D1 = Z_DECK1 + G250                                            # deck 1 top 221.62
 CHG = (182.7, 96.0, 49.0)                                        # MEAN WELL NPB-360-12TB (NPB-360-SPEC 2026-07-06)
 INV = (186.0, 100.5, 34.0)                                       # MEAN WELL NTS-400P-112 (SPEC 2026-03-26)
@@ -730,11 +730,12 @@ def busbars():
         out[name] = bar
     return out
 
+DOCAN_STUD = 20.0                                                  # "Stud is 20mm" (Docan, 2026-12-02); measured from the terminal face ⚠️ assumed
 def terminal_screws():
     out = []
     for x in cell_x:
         for y in (-TERM_OFF, TERM_OFF):
-            out.append(cyl_z(x, y, Z_COP, Z_COP + 3.0, 4.5) + cyl_z(x, y, Z_BB - 4.0, Z_COP, 1.95))
+            out.append(cyl_z(x, y, Z_COP, Z_COP + 5.2, 5.5) + cyl_z(x, y, Z_BB, Z_BB + DOCAN_STUD, 3.0))   # Docan welded M6 stud + nut (MB-5)
     return Compound(out)
 
 def tap_screws():
