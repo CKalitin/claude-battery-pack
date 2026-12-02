@@ -1,10 +1,10 @@
 # main-battery status
 
 Current task: Waiting: WI Automation date and TRC number (MB-6), Docan order (MB-5, Chris).
-Blockers: Chris: MB-5 place the Docan order (his), MB-6 phone number for TRC; WI Automation: firm date (MB-6)
+Blockers: Chris: MB-17 pack + bar (keep or rotate), MB-6 phone number for TRC, MB-5 Docan order (his); WI Automation: firm date
 Next step: Post WI Automation answer in MB-6; lid and body_half_A live quotes if useful.
 Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
-Last result: CLEAN (tag v17-strip-clean). Checked 02 21:09 UTC.
+Last result: CLEAN (tag v17-strip-clean); MB-17 diagram posted. Checked 02 21:39 UTC.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
