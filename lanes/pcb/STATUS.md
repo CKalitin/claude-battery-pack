@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-7: Chris to choose supplier now that NextPCB dates are in; checked 11:55 UTC
+Current task: waiting on Chris (PCB-7 supplier, PCB-17 Gretchen reply); checked 13:25 UTC
 Blockers: Chris: PCB-7 supplier choice; PCB-17 reply to Gretchen (draft ready)
 Next step: send exactly the approved Liam draft when Chris answers; re-upload the flex at NextPCB when ordering
 
