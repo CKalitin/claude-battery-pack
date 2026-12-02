@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: waiting on Chris (PCB-7 supplier, PCB-17 Gretchen reply); checked 16:55 UTC
+Current task: firmware self-test audit + gaps (helper pcb-fw-selftest); PCB-7 and PCB-17 wait on Chris
 Blockers: Chris: PCB-7 supplier choice; PCB-17 reply to Gretchen (draft ready)
-Next step: send exactly the approved Liam draft when Chris answers; re-upload the flex at NextPCB when ordering
+Next step: review the firmware helper's work; then backlog (LED F1 silk label, doubled +5 V vias at next spin noted)
 
 Last result: NextPCB current items in cart: BMS 690.97, LED 503.68, flex 201.81; dates read
 
