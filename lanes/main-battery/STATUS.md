@@ -2,7 +2,8 @@
 
 Current task: Docan studs done: CLEAN (tag v17-docan-clean), 422.6 mm tall.
 Blockers: Chris: MB-5 place the Docan order (his), MB-16 flex strip, MB-6 TRC reply; inverter sellers
-Next step: quote body halves and lid live (bends, taps, powder); MB-16 answer; renders.
+Next step: live quote of body halves (8 bends each, 30/30/30 deg facets + 90 deg tabs: map angles to the SCS bend list first) when worth it; MB-16; renders.
+Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
 Last result: plates re-quoted at 422.6 mm (front 211.58, rear 243.56); SCS estimate USD 1,838.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
