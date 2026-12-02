@@ -1,2 +1,7 @@
 # Console on USB Serial/JTAG (spec 6). UART0 TX is GPIO43 = LED_DATA on rev B (esp32-pinmap.md), so the app must not print there.
 CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Soft-AP (selftest-spec.md 6). PLACEHOLDER password, flagged at boot and in /status: set the real one locally (menuconfig), never in git.
+CONFIG_BMS_AP_SSID="bms-revB"
+CONFIG_BMS_AP_PASSWORD="CHANGE-ME-bms-pw"
+# Wi-Fi + HTTP server push the app past the 1 MB default partition
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y

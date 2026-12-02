@@ -1,0 +1,50 @@
+/* Soft-AP and HTTP (selftest-spec.md 6): GET /status, GET /log, POST /selftest. No internet calls; no route can close anything.
+   The bodies come from ../selftest/st_web.c (host-tested); main.c owns the report and runs a requested self-test in its own task. Not run on hardware. */
+#include <stdio.h>
+#include <string.h>
+#include "esp_err.h"
+#include "esp_event.h"
+#include "esp_http_server.h"
+#include "esp_netif.h"
+#include "esp_wifi.h"
+#include "sdkconfig.h"
+size_t bms_status(char *o, size_t n);
+size_t bms_log(char *o, size_t n);
+int bms_request_selftest(const char **why);                                 /* 0 = queued */
+#define AP_PLACEHOLDER "CHANGE-ME-bms-pw"                                   /* sdkconfig.defaults; ⚠️ must be changed with menuconfig before the board leaves the bench */
+bool web_default_password(void) { return strcmp(CONFIG_BMS_AP_PASSWORD, AP_PLACEHOLDER) == 0; }
+static char s_buf[4096];                                                    /* one httpd task: handlers never run at the same time */
+static esp_err_t send(httpd_req_t *q, size_t k) {
+    httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
+    if (k >= sizeof s_buf) { httpd_resp_set_status(q, "500 Internal Server Error"); return httpd_resp_sendstr(q, "{\"error\":\"too_long\"}"); }
+    return httpd_resp_send(q, s_buf, (ssize_t)k);
+}
+static esp_err_t h_status(httpd_req_t *q) { return send(q, bms_status(s_buf, sizeof s_buf)); }
+static esp_err_t h_log(httpd_req_t *q) { return send(q, bms_log(s_buf, sizeof s_buf)); }
+static esp_err_t h_selftest(httpd_req_t *q) {
+    const char *why = ""; int r = bms_request_selftest(&why);
+    httpd_resp_set_type(q, "application/json");
+    if (r) { httpd_resp_set_status(q, "409 Conflict"); snprintf(s_buf, sizeof s_buf, "{\"queued\":false,\"refused\":\"%s\"}", why); }
+    else { httpd_resp_set_status(q, "202 Accepted"); snprintf(s_buf, sizeof s_buf, "{\"queued\":true,\"note\":\"poll /status: runs goes up by one\"}"); }
+    return httpd_resp_sendstr(q, s_buf);
+}
+void web_start(void) {                                                       /* errors are printed, never fatal: the BMS runs without Wi-Fi */
+    esp_err_t e;
+    if ((e = esp_netif_init()) != ESP_OK || ((e = esp_event_loop_create_default()) != ESP_OK && e != ESP_ERR_INVALID_STATE)) { printf("wifi: netif/event %s\n", esp_err_to_name(e)); return; }
+    if (!esp_netif_create_default_wifi_ap()) { printf("wifi: no AP netif\n"); return; }
+    wifi_init_config_t ic = WIFI_INIT_CONFIG_DEFAULT(); ic.nvs_enable = 0;   /* keep Wi-Fi out of NVS: it holds the fault log, and the SSID/password come from sdkconfig */
+    if ((e = esp_wifi_init(&ic)) != ESP_OK) { printf("wifi: init %s\n", esp_err_to_name(e)); return; }
+    wifi_config_t w; memset(&w, 0, sizeof w);
+    static const char ssid[] = CONFIG_BMS_AP_SSID, pw[] = CONFIG_BMS_AP_PASSWORD;
+    _Static_assert(sizeof ssid >= 2 && sizeof ssid - 1 <= 32, "SSID 1-32 characters");
+    _Static_assert(sizeof pw - 1 >= 8 && sizeof pw - 1 <= 63, "WPA2 password 8-63 characters");
+    memcpy(w.ap.ssid, ssid, sizeof ssid - 1); w.ap.ssid_len = (uint8_t)(sizeof ssid - 1); memcpy(w.ap.password, pw, sizeof pw - 1);
+    w.ap.channel = CONFIG_BMS_AP_CHANNEL; w.ap.max_connection = 2; w.ap.authmode = WIFI_AUTH_WPA2_PSK;
+    if ((e = esp_wifi_set_mode(WIFI_MODE_AP)) != ESP_OK || (e = esp_wifi_set_config(WIFI_IF_AP, &w)) != ESP_OK || (e = esp_wifi_start()) != ESP_OK) { printf("wifi: start %s\n", esp_err_to_name(e)); return; }
+    if (web_default_password()) printf("WARNING wifi: placeholder password in use, change CONFIG_BMS_AP_PASSWORD\n");
+    httpd_config_t c = HTTPD_DEFAULT_CONFIG(); c.stack_size = 6144; httpd_handle_t s = NULL;
+    if ((e = httpd_start(&s, &c)) != ESP_OK) { printf("http: %s\n", esp_err_to_name(e)); return; }
+    const httpd_uri_t u[] = {{.uri = "/status", .method = HTTP_GET, .handler = h_status}, {.uri = "/log", .method = HTTP_GET, .handler = h_log}, {.uri = "/selftest", .method = HTTP_POST, .handler = h_selftest}};
+    for (size_t i = 0; i < sizeof u / sizeof *u; i++) httpd_register_uri_handler(s, &u[i]);
+    printf("wifi: AP \"%s\" up, http://192.168.4.1/status\n", CONFIG_BMS_AP_SSID);
+}

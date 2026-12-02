@@ -16,8 +16,8 @@ M += [("if (r->fault == E_BQ) {", "if (0) {"), ("s.cell_mv[i] < REQUAL_MV", "s.c
 surv = []
 for a, b in M:
     if a not in S: print("NOT FOUND", a); continue
-    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in ("selftest.h", "test_host.c", "shunt_proto.c", "shunt_proto.h", "st_log.c", "st_log.h", "st_rate.c", "st_rate.h", "st_boot_aux.c", "st_boot_aux.h")]; open(d + "/selftest.c", "w").write(S.replace(a, b, 1))
-    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c"]).returncode: print("NO BUILD", a); continue
+    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; open(d + "/selftest.c", "w").write(S.replace(a, b, 1))
+    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c", d + "/st_button.c", d + "/st_web.c"]).returncode: print("NO BUILD", a); continue
     if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append(a)
     shutil.rmtree(d)
 A = open(os.path.join(H, "st_boot_aux.c")).read()
@@ -25,7 +25,25 @@ MA = [("power_on || ", ""), (" || s->sum != sum(s)", ""), ("if (s->t[i] > now_us
 for a, b in MA:
     if a not in A: print("NOT FOUND", a); continue
     d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; open(d + "/st_boot_aux.c", "w").write(A.replace(a, b, 1))
-    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c"]).returncode: print("NO BUILD", a); continue
+    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c", d + "/st_button.c", d + "/st_web.c"]).returncode: print("NO BUILD", a); continue
     if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append("aux: " + a)
     shutil.rmtree(d)
-print(len(M) + len(MA), "mutants, survived:", surv)
+
+def other(fname, muts, tag):   # same run for another source file
+    T = open(os.path.join(H, fname)).read()
+    for a, b in muts:
+        if a not in T: print("NOT FOUND", a); continue
+        d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; open(d + "/" + fname, "w").write(T.replace(a, b, 1))
+        if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t"] + [d + "/" + f for f in ("selftest.c", "test_host.c", "shunt_proto.c", "st_log.c", "st_rate.c", "st_boot_aux.c", "st_button.c", "st_web.c")]).returncode: print("NO BUILD", a); continue
+        if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append(tag + a)
+        shutil.rmtree(d)
+    return len(muts)
+MB = [("now - b->raw_t < BTN_DEBOUNCE_MS", "now - b->raw_t < 1"), ("if (b->locked) { b->locked = false; return BTN_NONE; }", ""), ("b->stable = b->raw = b->locked = pressed;", "b->stable = b->raw = pressed; b->locked = false;"),
+      ("if (held < BTN_SHORT_MAX_MS) return BTN_SHORT;", ""), ("if (held < BTN_LONG_MS) return BTN_NONE;", ""), ("if (held < BTN_OFF_MS) return BTN_LONG;", ""), ("if (held < BTN_STUCK_MS) return BTN_OFF;", ""), ("return BTN_NONE;\n}\nst_code_t", "return BTN_OFF;\n}\nst_code_t"),
+      ("if (b->stable) { b->down_t = b->raw_t; return BTN_NONE; }", "if (b->stable) { b->down_t = now; return BTN_NONE; }"), ("b->raw = pressed; b->raw_t = now; }", "b->raw = pressed; }"), ("uint32_t held = b->raw_t - b->down_t;", "uint32_t held = now - b->down_t;"),
+      ("if (b->stable) { b->down_t", "if (!b->stable) { b->down_t"), ("if (r->latched) return r->fault;", ""), ("e && e->code < E_COUNT", "e")]
+MW = [("if (c.gv14 || c.pre || c.chg_rly)", "if (c.gv14 || c.pre)"), ("if (c.gv14 || c.pre || c.chg_rly)", "if (c.gv14 || c.chg_rly)"), ("if (c.gv14 || c.pre || c.chg_rly)", "if (c.pre || c.chg_rly)"), ("if (in & IN_GV14_EN_RB) return", "if (0) return"),
+      ("if (!(in & IN_SNS_GV14)) return", "if (0) return"), ("if (!(in & IN_SNS_RLY)) return", "if (0) return"), ("sn[s], id >= 0 ?", "sn[0], id >= 0 ?"), ("w->shown_active ? st_code_name", "1 ? st_code_name"),
+      ("k += st_json(r, n > k ? o + k : NULL, n > k ? n - k : 0);", "st_json(r, n > k ? o + k : NULL, n > k ? n - k : 0);"), ("i ? \",\" : \"\"", "\",\""), ("if (m > 0) *k += (size_t)m;", "if (m > 0 && *k + (size_t)m < n) *k += (size_t)m;")]
+nb = other("st_button.c", MB, "button: "); nw = other("st_web.c", MW, "web: ")
+print(len(M) + len(MA) + nb + nw, "mutants, survived:", surv)

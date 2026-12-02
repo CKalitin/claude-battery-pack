@@ -4,6 +4,8 @@
 #include "st_log.h"
 #include "st_rate.h"
 #include "st_boot_aux.h"
+#include "st_button.h"
+#include "st_web.h"
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
@@ -173,5 +175,47 @@ int main(void) {
       if (m >= sizeof big || !strstr(big, "\"fault\":\"E_GV14\"") || !strstr(big, "\"G1\":[\"fail\"") || !strstr(big, "\"P1\":[\"not_tested\"") || !strstr(big, "\"latched\":true")) { fails++; puts("FAIL json content"); }
       if (m2 != m || t[sizeof t - 1] != 0) { fails++; puts("FAIL json truncation"); } }
     char buf[2048]; b = good(); h = H(&b); st_boot(&h, &r); size_t k = st_json(&r, buf, sizeof buf); n++; if (k >= sizeof buf || buf[k - 1] != '}') { fails++; puts("FAIL json"); }
+
+    { int bad = 0; st_btn_t b; n += 12;   /* button: debounce, classes on release, boot press ignored, bounce never splits a press */
+      #define RUN(p, from, to, ev) for (uint32_t t = (from); t < (to); t += 10) { st_btn_ev_t e_ = st_btn_step(&b, (p), t); if (e_ != BTN_NONE) ev = e_; }
+      st_btn_ev_t ev = BTN_NONE; st_btn_init(&b, false, 0); RUN(true, 0, 20, ev) RUN(false, 20, 200, ev) bad += ev != BTN_NONE;                         /* 20 ms blip: below debounce */
+      ev = BTN_NONE; st_btn_init(&b, false, 0); RUN(true, 0, 200, ev) bad += ev != BTN_NONE; RUN(false, 200, 400, ev) bad += ev != BTN_SHORT;         /* 200 ms */
+      ev = BTN_NONE; st_btn_init(&b, false, 0); RUN(true, 0, 1490, ev) RUN(false, 1490, 1600, ev) bad += ev != BTN_SHORT;                             /* 1.49 s: short */
+      ev = BTN_NONE; st_btn_init(&b, false, 0); RUN(true, 0, 2000, ev) RUN(false, 2000, 2200, ev) bad += ev != BTN_NONE;                              /* gap */
+      ev = BTN_NONE; st_btn_init(&b, false, 0); RUN(true, 0, 3000, ev) RUN(false, 3000, 3200, ev) bad += ev != BTN_LONG;                              /* 3.0 s: long */
+      ev = BTN_NONE; st_btn_init(&b, false, 0); RUN(true, 0, 9990, ev) RUN(false, 9990, 10200, ev) bad += ev != BTN_LONG;
+      ev = BTN_NONE; st_btn_init(&b, false, 0); RUN(true, 0, 12000, ev) bad += ev != BTN_NONE; RUN(false, 12000, 12200, ev) bad += ev != BTN_OFF;   /* off only on release */
+      ev = BTN_NONE; st_btn_init(&b, false, 0); RUN(true, 0, 31000, ev) RUN(false, 31000, 31200, ev) bad += ev != BTN_NONE;                           /* stuck: ignored */
+      ev = BTN_NONE; st_btn_init(&b, true, 0); RUN(true, 0, 12000, ev) RUN(false, 12000, 12200, ev) bad += ev != BTN_NONE;                            /* wake press held at boot */
+      RUN(true, 12200, 12400, ev) RUN(false, 12400, 12600, ev) bad += ev != BTN_SHORT;                                                                 /* ... the next press counts */
+      ev = BTN_NONE; st_btn_init(&b, false, 0); RUN(true, 0, 3000, ev) for (uint32_t t = 3000; t < 3100; t += 10) { st_btn_ev_t e_ = st_btn_step(&b, (t / 10) % 2, t); if (e_) ev = e_; } RUN(true, 3100, 4000, ev) bad += ev != BTN_NONE;   /* release bounce shorter than debounce */
+      RUN(false, 4000, 4200, ev) bad += ev != BTN_LONG;
+      ev = BTN_NONE; st_btn_init(&b, false, 0xFFFFFF00u); RUN(true, 0xFFFFFF00u, 0xFFFFFF00u + 200, ev) bad += ev != BTN_NONE; for (uint32_t t = 0xFFFFFF00u + 200; t != 0xFFFFFF00u + 400; t += 10) { st_btn_ev_t e_ = st_btn_step(&b, false, t); if (e_) ev = e_; } bad += ev != BTN_SHORT;   /* clock wraps */
+      #undef RUN
+      if (bad) { fails++; printf("FAIL button: %d\n", bad); } }
+    { int bad = 0; n += 4; st_report_t x; memset(&x, 0, sizeof x); log_entry_t e; memset(&e, 0, sizeof e); e.code = E_WELD;
+      bad += st_btn_fault(&x, NULL) != E_NONE; bad += st_btn_fault(&x, &e) != E_WELD; x.latched = true; x.fault = E_X2; bad += st_btn_fault(&x, &e) != E_X2; e.code = 999; x.latched = false; bad += st_btn_fault(&x, &e) != E_NONE;
+      if (bad) { fails++; printf("FAIL button fault shown: %d\n", bad); } }
+    { int bad = 0; n += 7; const uint8_t open_ = IN_SNS_GV14 | IN_SNS_RLY | IN_LED_FLT_N; st_cmd_t c0; memset(&c0, 0, sizeof c0);   /* /selftest guard */
+      bad += st_selftest_allowed(open_, c0) != ST_REQ_OK;
+      st_cmd_t c = c0; c.gv14 = true; bad += st_selftest_allowed(open_, c) != ST_REQ_COMMANDED; c = c0; c.pre = true; bad += st_selftest_allowed(open_, c) != ST_REQ_COMMANDED; c = c0; c.chg_rly = true; bad += st_selftest_allowed(open_, c) != ST_REQ_COMMANDED;
+      bad += st_selftest_allowed(open_ & ~IN_SNS_GV14, c0) != ST_REQ_COIL_LOW; bad += st_selftest_allowed(open_ | IN_GV14_EN_RB, c0) != ST_REQ_EN_HIGH; bad += st_selftest_allowed(open_ & ~IN_SNS_RLY, c0) != ST_REQ_RELAY_LOW;
+      if (bad) { fails++; printf("FAIL selftest guard: %d\n", bad); } }
+    { int bad = 0; n += 6; char big[4096], t[24]; B q = good(); q.q802 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); st_web_info_t w = {12, 3, E_GV14, true, true};   /* /status */
+      size_t m = st_status_json(&x, &w, big, sizeof big); bad += m >= sizeof big || big[m - 1] != '}' || big[m - 2] != '}';
+      bad += !strstr(big, "{\"state\":\"fault\",\"first\":\"G1\",\"uptime_s\":12,\"runs\":3,\"shown\":\"E_GV14\",\"ap_default_password\":true,\"report\":{\"fault\":\"E_GV14\"");
+      bad += !strstr(big, "\"G1\":[\"fail\"") || !strstr(big, "\"P1\":[\"not_tested\"");
+      bad += st_status_json(&x, &w, t, sizeof t) != m || t[sizeof t - 1] != 0;
+      q = good(); k = H(&q); st_boot(&k, &x); w.shown_active = false; w.ap_default_pw = false; st_status_json(&x, &w, big, sizeof big); bad += !strstr(big, "\"state\":\"incomplete\",\"first\":\"M1\"") || !strstr(big, "\"shown\":\"\",\"ap_default_password\":false");
+      { for (int i = 0; i < ST_COUNT; i++) x.r[i] = ST_PASS; } x.latched = false; st_status_json(&x, &w, big, sizeof big); bad += !strstr(big, "\"state\":\"pass\",\"first\":\"\"");
+      if (bad) { fails++; printf("FAIL status json: %d\n", bad); } }
+    { int bad = 0; n += 4; char big[4096], t[10]; log_entry_t e[LOG_N]; memset(e, 0, sizeof e);   /* /log */
+      bad += st_log_json(e, 0, big, sizeof big) != 2 || strcmp(big, "[]");
+      e[0].seq = 7; e[0].time_s = 61; e[0].code = E_X2; e[0].v[0] = -5; e[0].v[3] = 2147483647; e[1].seq = 8; e[1].code = 300;
+      size_t m = st_log_json(e, 2, big, sizeof big); bad += strcmp(big, "[{\"seq\":7,\"t_s\":61,\"code\":\"E_X2\",\"v\":[-5,0,0,2147483647]},{\"seq\":8,\"t_s\":0,\"code\":\"?\",\"v\":[0,0,0,0]}]") != 0;
+      bad += st_log_json(e, 2, t, sizeof t) != m || t[sizeof t - 1] != 0;
+      for (int i = 0; i < LOG_N; i++) { e[i].seq = 4000000000u; e[i].time_s = 4000000000u; e[i].code = E_PUMP; for (int j = 0; j < 4; j++) e[i].v[j] = -2147483647 - 1; }
+      bad += st_log_json(e, LOG_N, big, sizeof big) >= sizeof big;   /* the ESP buffer (4096) holds a full worst-case log */
+      if (bad) { fails++; printf("FAIL log json: %d\n", bad); } }
     printf("%d checks, %d failures\n", n, fails); return fails != 0;
 }

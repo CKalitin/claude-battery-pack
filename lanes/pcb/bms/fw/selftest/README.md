@@ -6,7 +6,7 @@ Portable C99, no ESP-IDF: `selftest.c` implements ../../design/selftest-spec.md 
 - `st_close_allowed()` is the only gate to GV14_EN. NOT_TESTED is never a pass. The button override (B31) covers only an untested precharge pair, never a failure.
 - Thresholds marked TBD (pack 9-15 V, plausibility) and all timings need the bench.
 - `mutate.py`: 78 deliberate breaks of the code must fail the host test (134 checks, 2026-12-02); 4 survive (the latched-fault check, where a second layer also stops two of them; 1 is equivalent: -1 has every bit set; the brown-out record's magic word, redundant with its checksum). They are redundant, not untested paths.
-- Not done here: the ESP side is a draft in ../esp; 100 ms-rest budgets, thresholds.
+- Not done here: the ESP side is a draft in ../esp (Wi-Fi/HTTP and button added 2026-12-02, see the last section); 100 ms-rest budgets, thresholds.
 
 ## Audit against selftest-spec.md rev B, and changes (2026-12-02)
 
@@ -71,3 +71,46 @@ All 29 GPIO numbers and the ADC channels match U501 (GPIO43 = TXD0 = LED_DATA, G
 ### Open
 - E_WELD grace is counted from boot (or a precharge retry) in `main.c`: P3 leaves LOAD+ charged, so if the bus capacitors hold more than B+ - 2 V for 60 s with no load, the board latches E_WELD a minute after boot. Bench the bleed time (WELD_GRACE_MS is TBD).
 - Device number expected value, DM CRC, B2 NTC spread, M1/M2 on the board, Wi-Fi/HTTP, button long/short press, ALERT as an interrupt, inverter-coil hardware timer.
+
+## Wi-Fi/HTTP and the lid button (2026-12-02, second pass)
+
+Nothing here has run on hardware. Portable parts are host-tested; the ESP glue only builds.
+
+### What was added
+| Item | Where | Tested |
+|---|---|---|
+| `/status` body: `state` (pass / incomplete / fault, from `st_indicate`), `first` (first failed or untested ID), `uptime_s`, `runs`, `shown` (fault on show after a short press), `ap_default_password`, then `report` = the existing `st_json` (fault, latched, override, every ID as `[pass/fail/not_tested, value]`) | `st_web.c` `st_status_json` | host: content, truncation, all three states |
+| `/log` body: NVS entries oldest first, `{"seq","t_s","code","v":[4]}`; unknown codes print `"?"` | `st_web.c` `st_log_json` | host: exact text, truncation, a full worst-case log fits the 4096 B buffer |
+| `/selftest` guard: refused unless nothing is commanded (GV14, precharge, charge relay), GV14_EN readback low, X2 high and the relay node high. HTTP answers 202 or 409 with the reason; `main.c` runs the test in its own task and **checks the guard again** just before `st_boot` | `st_web.c` `st_selftest_allowed`; `esp/main/main.c` | host: each refusal reason |
+| Lid button state machine (debounce, classes on release, wake press ignored, stuck lead ignored) | `st_button.c` | host: 12 timing cases incl. bounce and clock wrap |
+| Short press: last fault (latched, else newest log entry) for 5 s | `st_btn_fault`; `main.c` | host (selection); display only on console and `/status` |
+| Long press: `st_clear_checked` (E_BQ needs every cell ≥ 3.00 V), then the full self-test again, same guard as `/selftest` | `main.c` | parts host-tested; the wiring is not |
+| Off (held 10-30 s, acts on release): everything off, then `bq_shutdown` (RST_SHUT > 1 s) | `main.c` | not tested (needs bench I6) |
+| Soft-AP WPA2, SSID/password/channel from menuconfig (`esp/main/Kconfig.projbuild`), `esp_http_server` on 192.168.4.1; started **after** the boot test; any Wi-Fi error is printed and the BMS runs on without it; Wi-Fi kept out of NVS (`nvs_enable = 0`); no internet calls | `esp/main/web.c` | builds only |
+| Button GPIO: pressed = low. Netlist 2026-12-02: J208.1 (BTN_IN) to J208.2 GND; BTN_IN → R418 1 k → TS2_WAKE (U401.22); D404 BAS116 anode on BUTTON (GPIO12), cathode on TS2_WAKE; R419 100 k to +3V3. Pressed ≈ 0.5-0.6 V < V_IL 0.825 V (phase3 review row 9, esd.md) | `hal_esp.c` `hal_button` | polarity from the schematic, not the board |
+
+No HTTP route or button event can close anything: the only gate to GV14_EN is still `st_close_allowed`, and this build never calls `set(..., true)` outside the self-test pulses. ADC inputs are all on ADC1 (GPIO1-10), so Wi-Fi doesn't block them (ADC2 is shared with Wi-Fi on the S3).
+
+### Button timings (spec gives none: defaults, all ⚠️ to confirm with Chris)
+| Press | Held | Action |
+|---|---|---|
+| ignored | < 30 ms | debounce |
+| short | 30 ms - 1.5 s | show last fault 5 s (spec 6) |
+| none | 1.5 - 3 s | gap, so a press is never taken as the wrong class |
+| long | 3 - 10 s | clear a latched fault + re-run the self-test (spec 1.5) |
+| off | 10 - 30 s | BQ SHUTDOWN (intent.md "long press = off"), on release so a held button can't re-wake the BQ through TS2 |
+| ignored | > 30 s | stuck button or shorted lead |
+The press that woke the board is ignored until released.
+
+### Secrets
+`sdkconfig.defaults` carries the placeholder password `CHANGE-ME-bms-pw` ⚠️. Set the real one locally (`pio run -t menuconfig`, or edit the generated `sdkconfig.bms`, which is not in git); the firmware prints a warning at boot and `/status` reports `"ap_default_password":true` while the placeholder is in use. `/selftest` has no auth beyond WPA2.
+
+### Counts
+`make && ./test_host`: **167 checks, 0 failures** (was 134). `python3 mutate.py`: **103 mutants** (25 new: 14 button, 11 web), **all new ones killed**; the same 4 old survivors.
+
+### Open
+- ⚠️ Button meaning conflict: intent.md says "long press = off", spec 1.5 says a long press clears a latched fault, and B31 uses a *held* button as the precharge override at close. Implemented as three bands (above); the B31 hold, once close is ever wired, will also produce a long/off event on release. Chris to confirm.
+- LED code set (spec 7) still open: the short-press fault is shown on the console and in `/status`, not on the LED board.
+- USB console JSON once per second on request: not done.
+- Off: SHUTDOWN behaviour (REG1 drop, ESP32 brown-out) and whether TS2 re-wakes on release need bench I6.
+- Not run: Wi-Fi coexistence with the RMT pulses and SPI timing; a self-test requested over HTTP runs the full `st_boot` (incl. P3, which charges LOAD+), with the radio on, unlike the first boot.

@@ -153,6 +153,7 @@ static uint8_t h_inputs(void *c) { (void)c; return inputs_raw(); }
 static void h_delay(void *c, int ms) { (void)c; vTaskDelay(pdMS_TO_TICKS(ms)); }
 static bool h_reg2(void *c, bool on) { (void)c; return bq_sub(0x0098) && bq_wr(0x40, on ? 0xFD : 0x0D) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x98 + (on ? 0xFD : 0x0D))) && bq_wr(0x61, 5); }
 static bool h_button(void *c) { (void)c; return !gpio_get_level(P_BUTTON); }
+bool hal_button(void) { return h_button(NULL); }                                                     /* pressed = low: J208.1 to GND pulls TS2 (R418 1 k) and, through D404, BUTTON (R419 100 k up); netlist 2026-12-02, phase3 review row 9 */
 static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_SET : P_INV_RESET; gpio_set_level(p, 1); vTaskDelay(pdMS_TO_TICKS(30)); gpio_set_level(p, 0); return true; }   /* TODO: hardware timer; spec 20-50 ms, never both */
 /* LED chain: 309 pixels, G R B, 10 MHz ticks: 0 = 0.3/0.9 us, 1 = 0.7/0.5 us, period 1.2 us (OPSCO SK6805-EC20 A2 section 12: T >= 1.2, T0H 0.2-0.4, T0L >= 0.8, T1H 0.58-1.0, T1L >= 0.2), reset > 80 us low */
 #define NPIX 309

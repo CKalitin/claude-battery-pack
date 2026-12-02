@@ -1,26 +1,82 @@
-/* Boot: run the self-test, print and log the result, then monitor at 1 Hz with everything commanded off. This build never commands GV14_EN, the charge relay or precharge. Not run on hardware. */
+/* Boot: run the self-test, print and log the result, then monitor at 1 Hz with everything commanded off. This build never commands GV14_EN, the charge relay or precharge. Not run on hardware.
+   2026-12-02: lid button (10 ms poll, st_button.c) and Wi-Fi/HTTP (web.c). The HTTP task only reads a copy of the report and queues a self-test request; the self-test runs here, after the guard. */
 #include "selftest.h"
 #include "st_log.h"
 #include "st_rate.h"
+#include "st_button.h"
+#include "st_web.h"
 #include <stdio.h>
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 st_hal_t hal_esp(void);
 st_log_t log_nvs(void);
 void hal_spi_counts(uint32_t *t, uint32_t *b);
 bool hal_bq_alert(void);
+bool hal_button(void);
+void web_start(void);
+bool web_default_password(void);
+
+static SemaphoreHandle_t s_mx;                                              /* guards everything below, shared with the httpd task */
+static st_report_t s_pub; static st_log_t s_lg; static st_web_info_t s_info, s_mine;   /* s_mine: main task only, copied to s_info under the lock */
+static st_cmd_t s_cmd; static uint8_t s_in; static bool s_req;
+static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
+
+size_t bms_status(char *o, size_t n) { xSemaphoreTake(s_mx, portMAX_DELAY); size_t k = st_status_json(&s_pub, &s_info, o, n); xSemaphoreGive(s_mx); return k; }
+size_t bms_log(char *o, size_t n) { static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int c = s_lg.ready ? st_log_list(&s_lg, e) : 0; size_t k = st_log_json(e, c, o, n); xSemaphoreGive(s_mx); return k; }
+int bms_request_selftest(const char **why) {                                /* a first check here gives the client its answer; main re-checks before running (the state can change in between) */
+    xSemaphoreTake(s_mx, portMAX_DELAY); st_req_t q = st_selftest_allowed(s_in, s_cmd); if (q == ST_REQ_OK) s_req = true; xSemaphoreGive(s_mx); *why = st_req_name(q); return q != ST_REQ_OK;
+}
+
+static void boot_test(const st_hal_t *h, st_report_t *r, st_code_t *logged) {   /* everything off first (inside st_boot), then the full test; latched result logged */
+    static char buf[2048];
+    st_boot(h, r); st_summary(r, buf, sizeof buf); printf("%s\n", buf); st_json(r, buf, sizeof buf); printf("%s\nclose allowed: %d\n", buf, st_close_allowed(h, r));   /* spec 6: one summary line, then the JSON */
+    *logged = E_NONE;
+    if (r->latched) { const int32_t v[4] = {r->value[ST_G3], r->value[ST_P3], r->value[ST_B2], r->value[ST_B1a]}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)r->fault, v); xSemaphoreGive(s_mx); *logged = r->fault; }
+    s_mine.runs++;
+}
+
 void app_main(void) {
-    static st_report_t r; static char buf[2048]; static st_log_t lg; static st_rate_t rate; st_hal_t h = hal_esp(); lg = log_nvs(); st_boot(&h, &r); st_summary(&r, buf, sizeof buf); printf("%s\n", buf); st_json(&r, buf, sizeof buf); printf("%s\nclose allowed: %d\n", buf, st_close_allowed(&h, &r));   /* spec 6: one summary line, then the JSON */
+    static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs();
+    st_code_t logged; boot_test(&h, &r, &logged);
     int64_t t0 = esp_timer_get_time();                                         /* last precharge or contactor command: the E_WELD grace counts from here */
-    st_code_t logged = E_NONE; int64_t t_retry = t0;
-    if (r.latched) { const int32_t v[4] = {r.value[ST_G3], r.value[ST_P3], r.value[ST_B2], r.value[ST_B1a]}; st_log_add(&lg, 0, (uint16_t)r.fault, v); logged = r.fault; }
+    int64_t t_retry = t0; uint32_t show_until = 0;
+    st_btn_t btn; st_btn_init(&btn, hal_button(), now_ms());                   /* the press that woke the BQ is still down: ignored until released */
+    s_mine.ap_default_pw = web_default_password();
+    xSemaphoreTake(s_mx, portMAX_DELAY); s_pub = r; s_info = s_mine; xSemaphoreGive(s_mx);
+    web_start();                                                               /* after the boot test: radio current stays out of the test, and nothing can request a test before the first one ends */
     for (;;) {
-        bool early = false;                                                     /* 100 ms BQ ping and ALERT poll between the 1 Hz checks; reads are CRC checked */
-        for (int i = 0; i < 10 && !early; i++) { vTaskDelay(pdMS_TO_TICKS(100)); uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
+        bool early = false; st_btn_ev_t ev = BTN_NONE;
+        for (int i = 0; i < 100 && !early; i++) {                              /* 10 ms button poll; 100 ms BQ ping and ALERT poll between the 1 Hz checks; reads are CRC checked */
+            vTaskDelay(pdMS_TO_TICKS(10) ? pdMS_TO_TICKS(10) : 1);
+            st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e != BTN_NONE) ev = e;
+            if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
+        }
         uint32_t tt = 0, bb = 0; hal_spi_counts(&tt, &bb); st_rate_tick(&rate, tt, bb);
-        const st_cmd_t k = {.bq_alert = hal_bq_alert(), .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);   /* TODO: ALERT as an interrupt (this polls at 1 Hz: too slow to drop a closed contactor), clearing it on the BQ, button, Wi-Fi */
-        if (c != E_NONE && c != logged) { int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc); const int32_t v[4] = {ma, oc, r.shunt_misses, 0}; st_log_add(&lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); logged = c; printf("fault %s\n", st_code_name(c)); if (st_needs_bq_shutdown(c) && h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* logged first (spec 5) */
+        const st_cmd_t k = {.bq_alert = hal_bq_alert(), .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);   /* TODO: ALERT as an interrupt (this polls at 1 Hz: too slow to drop a closed contactor), clearing it on the BQ */
+        if (c != E_NONE && c != logged) { int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc); const int32_t v[4] = {ma, oc, r.shunt_misses, 0}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); xSemaphoreGive(s_mx); logged = c; printf("fault %s\n", st_code_name(c)); if (st_needs_bq_shutdown(c) && h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* logged first (spec 5) */
         if (esp_timer_get_time() - t_retry >= 60000000 && (t_retry = esp_timer_get_time(), st_retry_precharge(&h, &r))) { t0 = esp_timer_get_time(); st_summary(&r, buf, sizeof buf); printf("precharge retry: %s\n", buf); }   /* spec 4: about once a minute while P1..P3 are untested */
+        const uint8_t in = h.inputs(h.ctx);
+        xSemaphoreTake(s_mx, portMAX_DELAY); s_cmd = k; s_in = in; bool req = s_req; s_req = false; xSemaphoreGive(s_mx);
+        if (ev == BTN_SHORT) {                                                 /* spec 6: show the last fault for 5 s. ⚠️ LED code set still open (spec 7): console and /status only */
+            static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int n = s_lg.ready ? st_log_list(&s_lg, e) : 0; xSemaphoreGive(s_mx);
+            s_mine.shown = st_btn_fault(&r, n ? &e[n - 1] : NULL); show_until = (now_ms() + BTN_SHOW_MS) | 1; printf("button: last fault %s\n", st_code_name(s_mine.shown));
+        }
+        bool rerun = req;
+        if (ev == BTN_LONG) {                                                  /* spec 1.5: a latched fault needs a long press; E_BQ only once every cell is >= 3.00 V. The log keeps it */
+            if (!r.latched) printf("button: long press, nothing latched\n");
+            else if (st_selftest_allowed(in, k) != ST_REQ_OK) printf("button: clear refused, %s\n", st_req_name(st_selftest_allowed(in, k)));
+            else if (st_clear_checked(&h, &r, true)) { printf("button: fault cleared, self-test again\n"); rerun = true; }
+            else printf("button: clear refused (E_BQ: a cell is below 3.00 V, or no sample)\n");
+        }
+        if (rerun) {                                                           /* /selftest or a cleared fault: only with the contactor open, checked again here */
+            st_req_t q = st_selftest_allowed(in, k);
+            if (q == ST_REQ_OK) { boot_test(&h, &r, &logged); t0 = t_retry = esp_timer_get_time(); }   /* P3 charges LOAD+: the E_WELD grace restarts */
+            else printf("selftest refused: %s\n", st_req_name(q));
+        }
+        if (ev == BTN_OFF) { printf("button: off (BQ SHUTDOWN)\n"); h.set(h.ctx, 0xFF, false); if (h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* intent.md: long press = off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */
+        s_mine.uptime_s = (uint32_t)(esp_timer_get_time() / 1000000); s_mine.shown_active = show_until && (int32_t)(show_until - now_ms()) > 0;
+        xSemaphoreTake(s_mx, portMAX_DELAY); s_pub = r; s_info = s_mine; xSemaphoreGive(s_mx);
     }
 }
