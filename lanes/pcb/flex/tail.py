@@ -11,7 +11,7 @@ ARC = math.pi / 2 * RN
 D_INS = 3.5                                           # insertion depth, PLACEHOLDER: measure a real FH12 (not in the catalog pages)
 MOUTH = -104.5                                        # pack x of the FH12 front face (F.Fab 0.5 mm in from the board edge at -105)
 TIP = MOUTH + D_INS
-ZB, ZT, XV = 203.05, 324.05, -159.0                   # neutral planes: cell-top run, top shelf, vertical run
+ZB, ZT, XV = 197.55, 324.05, -159.0                   # neutral planes: cell-top run, top shelf, vertical run
 XB = XV + RN; SLACK = 2.6                             # bend tangent x; spare length, in the vertical run
 U1 = -135 - XB; U2 = U1 + ARC; U3 = U2 + (ZT - ZB - 2 * RN) + SLACK; U4 = U3 + ARC
 ux = lambda x: U4 + (x - XB)                          # last horizontal run

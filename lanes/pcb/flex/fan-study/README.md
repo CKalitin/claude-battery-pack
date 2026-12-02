@@ -1,4 +1,4 @@
-# Sense-flex tail 2 (adopted as the live flex 2026-12-01, flex.kicad_pcb 08095e83)
+# Sense-flex tail (tail 3 live since 2026-12-02; tail 2 was live 2026-12-01)
 
 **Current (Update 2, at the end): fan box y −40..40; tail on the +y lane, y 57.88..67.12; corners 106°; 9.25 mm strip; neutral z 203.05 / 324.05; slack 2.6; centreline 273.2 mm; area 2542 mm²; box 454.5 × 110.7 mm. Everything between here and Update 2 is history.** main-battery tag v17-layoutA-clean uses it.
 
