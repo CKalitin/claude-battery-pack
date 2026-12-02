@@ -4,7 +4,7 @@ Current task: waiting on Chris (MB-16, MB-6, Docan order).
 Blockers: Chris: MB-5 place the Docan order (his), MB-16 flex strip, MB-6 TRC reply; inverter sellers
 Next step: live quote of body halves (8 bends each, 30/30/30 deg facets + 90 deg tabs: map angles to the SCS bend list first) when worth it; MB-16; renders.
 Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
-Last result: body_half_B live 141.45 (10 bends, powder, taps not added); SCS estimate about USD 1,839.
+Last result: SCS estimate about USD 1,839; last full run CLEAN (v17-docan-clean). Checked 02 18:09 UTC.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
