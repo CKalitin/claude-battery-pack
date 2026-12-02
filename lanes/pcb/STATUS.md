@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-7: Chris to decide on a reply to Liam (cart item numbers); checked 06:25 UTC
+Current task: PCB-7: Chris to decide on a reply to Liam (cart item numbers); checked 06:55 UTC
 Blockers: Chris: PCB-7, send Liam the two cart item numbers? (draft in the issue); PCBWay audit; Zep reply
 Next step: send exactly the approved Liam draft when Chris answers; re-upload the flex at NextPCB when ordering
 
