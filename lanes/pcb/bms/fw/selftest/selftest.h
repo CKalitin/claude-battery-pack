@@ -43,6 +43,7 @@ typedef struct {
     bool (*inv_command)(void *, bool on);
     void (*led)(void *, bool en, bool frames);                              /* LED rail enable; frames = stream data (a black frame first, always) */
     bool (*shunt)(void *, int *ma, bool *oc);                               /* false = no valid frame (CRC-8) */
+    void (*bq_shutdown)(void *);                                             /* optional: RST_SHUT high > 1 s (spec 5, E_X2); the ESP32 may lose its rail during it */
 } st_hal_t;
 
 typedef struct {
@@ -59,6 +60,12 @@ typedef struct { bool gv14, pre, chg_rly, bq_alert, spi_bad; int ms_since_cmd; }
 st_code_t st_monitor(const st_hal_t *h, st_report_t *rep, st_cmd_t c);   /* 1 Hz and on ALERT */
 st_code_t st_link(const st_hal_t *h, st_report_t *rep, bool ok);          /* every 100 ms with the result of one BQ read: 3 misses in a row (about 300 ms plus bus time) open everything (review pass 8 G7, bench row 18) */
 bool st_clear(st_report_t *rep, bool long_press);                           /* latched faults need a long press; the log keeps them */
+bool st_clear_checked(const st_hal_t *h, st_report_t *rep, bool long_press); /* as st_clear, and E_BQ only once re-qualified: every cell >= 3.00 V (spec 5) */
+bool st_retry_precharge(const st_hal_t *h, st_report_t *rep);              /* spec 4: P1..P3 skipped at boot (LOAD+ > 1 V) are run again; call every 60 s. true = it ran */
+bool st_needs_bq_shutdown(st_code_t c);                                     /* spec 5: E_X2 -> RST_SHUT high > 1 s, after the fault is logged */
+typedef enum { ST_LED_GREEN = 0, ST_LED_AMBER, ST_LED_RED } st_led_t;
+st_led_t st_indicate(const st_report_t *rep, int *id);                      /* spec 6: red + first failed ID (or -1: fault with no failed step), amber + first untested ID, green only when every ID passed */
+size_t st_summary(const st_report_t *rep, char *out, size_t n);             /* spec 6: the one boot line for the USB console */
 size_t st_json(const st_report_t *rep, char *out, size_t n);
 const char *st_name(st_id_t id);
 const char *st_code_name(st_code_t c);

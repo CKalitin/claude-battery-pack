@@ -77,7 +77,8 @@ static rmt_channel_handle_t chan(int gpio) {
     rmt_tx_channel_config_t c = {.gpio_num = gpio, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = RMT_HZ, .mem_block_symbols = 48, .trans_queue_depth = 16}; rmt_channel_handle_t h = NULL; ESP_ERROR_CHECK(rmt_new_tx_channel(&c, &h)); ESP_ERROR_CHECK(rmt_enable(h)); return h;
 }
 static uint8_t inputs_raw(void) {
-    uint8_t r = 0; if (gpio_get_level(P_SNS_GV14)) r |= IN_SNS_GV14; if (gpio_get_level(P_SNS_RLY)) r |= IN_SNS_RLY; if (gpio_get_level(P_LED_FLT)) r |= IN_LED_FLT_N; if (gpio_get_level(P_INV_STATE)) r |= IN_INV_STATE; if (gpio_get_level(P_GV14_EN)) r |= IN_GV14_EN_RB; return r;
+    /* polarity in st_inputs_from_pins (host tested): SNS pins are inverted by Q803/Q1003, INV_STATE low = set. Before 2026-12-02 the raw levels were used: a healthy board failed G0 and a closed coil read as open */
+    return st_inputs_from_pins(gpio_get_level(P_SNS_GV14), gpio_get_level(P_SNS_RLY), gpio_get_level(P_LED_FLT), gpio_get_level(P_INV_STATE), gpio_get_level(P_GV14_EN));
 }
 /* A 50 us pulse ended by hardware. The RMT channel is made for the pulse and deleted after it: while an RMT channel owns a pin, gpio_set_level does nothing. */
 static void pin_low(int p) { gpio_reset_pin(p); gpio_set_level(p, 0); gpio_set_direction(p, GPIO_MODE_INPUT_OUTPUT); }     /* INPUT_OUTPUT: readback */
@@ -180,12 +181,15 @@ static bool h_shunt(void *c, int *ma, bool *oc) {
     *ma = v; return true;
 }
 
+/* spec 5 (E_X2): RST_SHUT high > 1 s starts SHUTDOWN, which drops REG1 and REG2 (TRM SHUTDOWN section, bench-checks.md). ⚠️ bench I6: whether the 1 s completes while the ESP32 rail falls */
+static void h_shutdown(void *c) { (void)c; gpio_set_level(P_RST_SHUT, 1); vTaskDelay(pdMS_TO_TICKS(1200)); gpio_set_level(P_RST_SHUT, 0); }
 st_hal_t hal_esp(void) {
     const uint64_t outs = 1ULL << P_GV14_EN | 1ULL << P_CHG_RLY | 1ULL << P_PRE_EN1 | 1ULL << P_LED_EN | 1ULL << P_INV_SET | 1ULL << P_INV_RESET | 1ULL << P_RST_SHUT | 1ULL << P_CS;
     const int off[] = {P_GV14_EN, P_CHG_RLY, P_PRE_EN1, P_LED_EN, P_INV_SET, P_INV_RESET, P_RST_SHUT}; for (size_t i = 0; i < sizeof off / sizeof *off; i++) gpio_set_level(off[i], 0); gpio_set_level(P_CS, 1);
     gpio_config_t o = {.pin_bit_mask = outs, .mode = GPIO_MODE_INPUT_OUTPUT}; gpio_config(&o);                              /* INPUT_OUTPUT: GV14_EN readback */
-    gpio_config_t i = {.pin_bit_mask = 1ULL << P_SNS_GV14 | 1ULL << P_SNS_RLY | 1ULL << P_LED_FLT, .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE}; gpio_config(&i);
-    gpio_config_t j = {.pin_bit_mask = 1ULL << P_BUTTON | 1ULL << P_INV_STATE | 1ULL << P_ALERT | 1ULL << P_SH_OC, .mode = GPIO_MODE_INPUT}; gpio_config(&j);
+    /* internal pull-ups: SNS_GV14/SNS_RLY (open-drain BSS138, pinmap), LED_FLT (open drain), INV_STATE (s11 sheet note: the ESP32 pull-up wets pole B), ALERT (OTP 0x82 = active low, tri-state high, no BQ pull-up: TRM SLUUBY2B Table 13-8 p. 145; the netlist has no external pull-up on BQ_ALERT) */
+    gpio_config_t i = {.pin_bit_mask = 1ULL << P_SNS_GV14 | 1ULL << P_SNS_RLY | 1ULL << P_LED_FLT | 1ULL << P_INV_STATE | 1ULL << P_ALERT, .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE}; gpio_config(&i);
+    gpio_config_t j = {.pin_bit_mask = 1ULL << P_BUTTON | 1ULL << P_SH_OC, .mode = GPIO_MODE_INPUT}; gpio_config(&j);   /* BUTTON: R419 100 k external; SH_OC: R707/R708 divider */
     spi_bus_config_t bus = {.mosi_io_num = P_MOSI, .miso_io_num = P_MISO, .sclk_io_num = P_SCLK, .quadwp_io_num = -1, .quadhd_io_num = -1}; spi_device_interface_config_t dev = {.clock_speed_hz = 1000000, .mode = 0, .spics_io_num = P_CS, .queue_size = 2};
     ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &bus, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI2_HOST, &dev, &s_bq));
     gpio_set_level(P_SH_NSS, 1); gpio_set_direction(P_SH_NSS, GPIO_MODE_OUTPUT);
@@ -193,5 +197,5 @@ st_hal_t hal_esp(void) {
     ESP_ERROR_CHECK(spi_bus_initialize(SPI3_HOST, &b2, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI3_HOST, &d2, &s_sh));
     s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy));
     adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1}; ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &s_adc)); cal_init(); brown_init();
-    st_hal_t h = {NULL, h_otp, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button, h_inv, h_led, h_shunt}; return h;
+    st_hal_t h = {NULL, h_otp, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button, h_inv, h_led, h_shunt, h_shutdown}; return h;
 }

@@ -10,3 +10,6 @@ int st_br_boot(st_br_t *s, bool power_on, bool brown_out, uint64_t now_us) {
     s->sum = sum(s); return n;
 }
 int st_adc_two(int (*rd)(void *c, int range), void *c) { const int a = rd(c, 1); return a < 1500 ? a : rd(c, 2); }
+uint8_t st_inputs_from_pins(bool sns_gv14, bool sns_rly, bool led_flt, bool inv_state, bool gv14_en) {
+    return (uint8_t)((!sns_gv14 ? IN_SNS_GV14 : 0) | (!sns_rly ? IN_SNS_RLY : 0) | (led_flt ? IN_LED_FLT_N : 0) | (!inv_state ? IN_INV_STATE : 0) | (gv14_en ? IN_GV14_EN_RB : 0));
+}

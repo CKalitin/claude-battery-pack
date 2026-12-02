@@ -1,0 +1,2 @@
+# Console on USB Serial/JTAG (spec 6). UART0 TX is GPIO43 = LED_DATA on rev B (esp32-pinmap.md), so the app must not print there.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y

@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
-typedef struct { int q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond, late, scan_at, scan_mv, hold_load, kept; } B;   /* 0 ok, 1 open, 2 short */
+typedef struct { int q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond, late, scan_at, scan_mv, hold_load, kept, shut; } B;   /* 0 ok, 1 open, 2 short */
 static int on(int f, int cmd) { return f == 2 ? 1 : f == 1 ? 0 : cmd; }
 static int x2_high(const B *b, int up, int lo) { if (b->x2stuck) return 0; int l = (b->reg2 || b->bridge) ? on(b->q802, lo) : (b->q802 == 2); if (b->coil) return !!0; return !(on(b->q801, up) && l); }
 static int r_high(const B *b, int up, int lo) { int l = b->reg2 ? on(b->qr2, lo) : (b->qr2 == 2); if (b->rcoil) return 0; return !(on(b->qr1, up) && l); }
@@ -29,7 +29,8 @@ static bool held(void *c) { return ((B *)c)->held; }
 static void ledf(void *c, bool e, bool f) { B *b = c; b->led_on = e; b->frames = e && f; }
 static bool shuntf(void *c, int *m, bool *o) { B *b = c; *m = b->ma; *o = b->oc; return !b->miss; }
 static bool inv(void *c, bool s) { B *b = c; if (s) b->out |= 128; else b->out &= 127; return true; }
-static st_hal_t H(B *b) { st_hal_t h = {b, otp_read, otp_expect, sample, pulse, restore, setf, inputs, dly, reg2f, held, inv, ledf, shuntf}; return h; }
+static void shutf(void *c) { ((B *)c)->shut++; }
+static st_hal_t H(B *b) { st_hal_t h = {b, otp_read, otp_expect, sample, pulse, restore, setf, inputs, dly, reg2f, held, inv, ledf, shuntf, shutf}; return h; }
 static B good(void) { B b; memset(&b, 0, sizeof b); b.otp_reg12 = 0xFD; b.reg2 = 1; b.load_mv = 0; b.hold_load = 1; return b; }
 static int fails = 0, n = 0;
 static void expect(const char *name, B b, st_code_t code, int close_ok, int must_not_pulse) {
@@ -136,6 +137,41 @@ int main(void) {
       bad += !st_rate_bad(&q);                                                  /* silence */
       { st_rate_t z = {0}; n++; for (int i = 0; i < 25000; i++) { st_rate_tick(&z, 0, 0); if (i >= 9 && !st_rate_bad(&z)) { bad++; break; } } }   /* silence stays a fault for hours */
       if (bad) { fails++; printf("FAIL rate: %d\n", bad); } }
+    /* 2026-12-02: spec 4 retry, spec 5 re-qualification and E_X2 shutdown, spec 6 LED state and summary line, pin polarity */
+    { B q = good(); q.load_mv = 5000; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n += 5; int bad = 0;
+      bad += st_close_allowed(&k, &x);                                                    /* untested pair, no button */
+      bad += st_retry_precharge(&k, &x);                                                  /* still high: no P step runs */
+      bad += x.r[ST_P1] != ST_NOT_TESTED;
+      q.load_mv = 0; bad += !st_retry_precharge(&k, &x) || x.r[ST_P3] != ST_PASS || !st_close_allowed(&k, &x) || x.override_used;   /* bled down: tested, closes without the button */
+      bad += st_retry_precharge(&k, &x);                                                  /* already tested: never re-run */
+      if (bad) { fails++; printf("FAIL retry: %d\n", bad); } }
+    { B q = good(); q.load_mv = 5000; q.q902 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); q.load_mv = 0; n++; st_retry_precharge(&k, &x);
+      if (x.r[ST_P1] != ST_FAIL || x.fault != E_PRE || !x.latched || st_close_allowed(&k, &x) || q.out) { fails++; puts("FAIL retry must find Q902 short"); } }
+    { B q = good(); q.load_mv = 5000; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); st_link(&k, &x, false); st_link(&k, &x, false); st_link(&k, &x, false); q.load_mv = 0; int p0 = q.set_calls; n++;
+      if (st_retry_precharge(&k, &x) || q.set_calls != p0 || x.r[ST_P1] != ST_NOT_TESTED) { fails++; puts("FAIL retry while a run-time fault is latched"); } }
+    { B q = good(); st_report_t x; st_hal_t k = H(&q); k.led = NULL; st_boot(&k, &x); int p0 = q.set_calls; n++;   /* no LED board: P4L stays untested, the P results alone must stop a re-run */
+      if (x.r[ST_P3] != ST_PASS || st_retry_precharge(&k, &x) || q.set_calls != p0) { fails++; puts("FAIL retry after a tested pair (no LED)"); } }
+    { B q = good(); q.q801 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); int p0 = q.pulses; n++; if (st_retry_precharge(&k, &x) || q.pulses != p0) { fails++; puts("FAIL retry after a boot failure"); } }
+    { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); st_cmd_t a = idle; a.bq_alert = true; st_monitor(&k, &x, a); n += 4; int bad = 0;
+      q.cell0 = 2900; bad += st_clear_checked(&k, &x, true) || !x.latched;                  /* UV not recovered */
+      q.cell0 = 3000; bad += st_clear_checked(&k, &x, false) || !x.latched;                 /* needs the long press */
+      bad += !st_clear_checked(&k, &x, true) || x.latched || st_close_allowed(&k, &x);     /* re-qualified; a new boot test is still needed */
+      { B q2 = good(); st_report_t y; st_hal_t k2 = H(&q2); st_boot(&k2, &y); y.latched = true; y.fault = E_X2; q2.cell0 = 2000; bad += !st_clear_checked(&k2, &y, true); }   /* the cell rule is E_BQ only */
+      if (bad) { fails++; printf("FAIL requalify: %d\n", bad); } }
+    { n++; int bad = 0; for (int c = 0; c < E_COUNT; c++) bad += st_needs_bq_shutdown((st_code_t)c) != (c == E_X2); if (bad) { fails++; puts("FAIL shutdown only on E_X2"); } }
+    { n += 4; int id = 0, bad = 0; char s1[512];
+      { B q = good(); q.cal = 1000; q.charger = 1; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); bad += st_indicate(&x, &id) != ST_LED_GREEN || id != -1; st_summary(&x, s1, sizeof s1); bad += strncmp(s1, "selftest PASS fault=E_NONE", 26) != 0 || strstr(s1, "not_tested") != NULL; }
+      { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); bad += st_indicate(&x, &id) != ST_LED_AMBER || id != ST_M1; st_summary(&x, s1, sizeof s1); bad += strstr(s1, "INCOMPLETE") == NULL || strstr(s1, " at=") != NULL || strstr(s1, "not_tested=M1,M2") == NULL; }   /* on battery, uncalibrated: never green */
+      { B q = good(); q.q802 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); bad += st_indicate(&x, &id) != ST_LED_RED || id != ST_G1; st_summary(&x, s1, sizeof s1); bad += strstr(s1, "FAIL fault=E_GV14 at=G1") == NULL; }
+      { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); st_link(&k, &x, false); st_link(&k, &x, false); st_link(&k, &x, false); bad += st_indicate(&x, &id) != ST_LED_RED || id != -1; char t[8]; size_t m = st_summary(&x, t, sizeof t); bad += m < sizeof t || t[sizeof t - 1] != 0; }
+      if (bad) { fails++; printf("FAIL indicate/summary: %d\n", bad); } }
+    { n += 2; int bad = 0;   /* X2 high = SNS pin low (BSS138), set = INV_STATE low, FLT high = ok */
+      bad += st_inputs_from_pins(false, false, true, false, false) != (IN_SNS_GV14 | IN_SNS_RLY | IN_LED_FLT_N | IN_INV_STATE);
+      bad += st_inputs_from_pins(true, true, false, true, true) != IN_GV14_EN_RB;
+      if (bad) { fails++; printf("FAIL pin polarity: %d\n", bad); } }
+    { char big[2048]; B q = good(); q.q802 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); size_t m = st_json(&x, big, sizeof big); char t[16]; size_t m2 = st_json(&x, t, sizeof t); n += 2;
+      if (m >= sizeof big || !strstr(big, "\"fault\":\"E_GV14\"") || !strstr(big, "\"G1\":[\"fail\"") || !strstr(big, "\"P1\":[\"not_tested\"") || !strstr(big, "\"latched\":true")) { fails++; puts("FAIL json content"); }
+      if (m2 != m || t[sizeof t - 1] != 0) { fails++; puts("FAIL json truncation"); } }
     char buf[2048]; b = good(); h = H(&b); st_boot(&h, &r); size_t k = st_json(&r, buf, sizeof buf); n++; if (k >= sizeof buf || buf[k - 1] != '}') { fails++; puts("FAIL json"); }
     printf("%d checks, %d failures\n", n, fails); return fails != 0;
 }

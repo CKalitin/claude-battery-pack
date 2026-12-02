@@ -10,6 +10,9 @@ M = [("t % REARM_MS == 0", "t % 400 == 0"), ("OUT_Q901 | OUT_PUMP_RUN, 500, fals
      ("if (!put(r, ST_B2, ok,", "if (!put(r, ST_B2, true,"), ("if (!put(r, ST_B1, ok,", "if (!put(r, ST_B1, true,"), ("put(r, base, hi0,", "put(r, base, true,"), ("put(r, base + 1, a,", "put(r, base + 1, true,"), ("put(r, base + 2, b,", "put(r, base + 2, true,"),
      ("r->override_used = h->button_held && h->button_held(h->ctx);", "r->override_used = true;"), ("if (r->r[p] == ST_FAIL) return false;", "")]
 M += [("#define LINK_MISS 3", "#define LINK_MISS 2"), ("#define LINK_MISS 3", "#define LINK_MISS 4"), ("r->link_misses = ok ? 0 : r->link_misses + 1;", "r->link_misses += !ok;"), ("h->set(h->ctx, 0xFF, false); latch(r, E_SPI); return E_SPI;", "latch(r, E_SPI); return E_SPI;"), ("h->set(h->ctx, 0xFF, false); latch(r, E_SPI); return E_SPI;", "h->set(h->ctx, 0xFF, false); return E_SPI;"), ("h->set(h->ctx, 0xFF, false); latch(r, E_SPI); return E_SPI;", "h->set(h->ctx, OUT_GV14_EN, false); latch(r, E_SPI); return E_SPI;")]
+M += [("if (r->fault == E_BQ) {", "if (0) {"), ("s.cell_mv[i] < REQUAL_MV", "s.cell_mv[i] < 2500"), ("if (!long_press) return false;\n    if (r->fault", "\n    if (r->fault"), ("if (r->latched || !required_ok(r, false)) return false;\n    for", "if (!required_ok(r, false)) return false;\n    for"),
+      ("if (r->r[p] != ST_NOT_TESTED) return false;\n    if (r->r[ST_P4L]", "\n    if (r->r[ST_P4L]"), ("precharge(h, r); return r->r[ST_P1] != ST_NOT_TESTED;", "precharge(h, r); return true;"), ("return c == E_X2;", "return c == E_X2 || c == E_WELD;"),
+      ("if (r->latched) { *id = -1; return ST_LED_RED; }", ""), ("if (r->r[i] == ST_NOT_TESTED) { *id = i; return ST_LED_AMBER; }", ""), ("if (r->r[i] == ST_FAIL) { *id = i; return ST_LED_RED; }", ""), ("u++ ? \",\" : \" not_tested=\"", "\" not_tested=\""), ("if (c == ST_LED_RED && id >= 0)", "if (id >= 0)")]
 surv = []
 for a, b in M:
     if a not in S: print("NOT FOUND", a); continue
@@ -18,7 +21,7 @@ for a, b in M:
     if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append(a)
     shutil.rmtree(d)
 A = open(os.path.join(H, "st_boot_aux.c")).read()
-MA = [("power_on || ", ""), (" || s->sum != sum(s)", ""), ("if (s->t[i] > now_us) s->t[i] = 0;", ""), ("now_us - s->t[i] < BR_WINDOW_US", "now_us - s->t[i] <= BR_WINDOW_US"), ("if (!now_us) now_us = 1;", ""), ("a < 1500 ? a", "a < 1501 ? a"), ("a < 1500 ? a", "a < 1400 ? a"), ("rd(c, 2)", "a"), ("s->t[i] = s->t[i - 1]", "s->t[i] = 0"), ("s->magic != BR_MAGIC || ", "")]
+MA = [("power_on || ", ""), (" || s->sum != sum(s)", ""), ("if (s->t[i] > now_us) s->t[i] = 0;", ""), ("now_us - s->t[i] < BR_WINDOW_US", "now_us - s->t[i] <= BR_WINDOW_US"), ("if (!now_us) now_us = 1;", ""), ("a < 1500 ? a", "a < 1501 ? a"), ("a < 1500 ? a", "a < 1400 ? a"), ("rd(c, 2)", "a"), ("s->t[i] = s->t[i - 1]", "s->t[i] = 0"), ("s->magic != BR_MAGIC || ", ""), ("!sns_gv14 ? IN_SNS_GV14", "sns_gv14 ? IN_SNS_GV14"), ("!sns_rly ? IN_SNS_RLY", "sns_rly ? IN_SNS_RLY"), ("!inv_state ? IN_INV_STATE", "inv_state ? IN_INV_STATE"), ("led_flt ? IN_LED_FLT_N", "!led_flt ? IN_LED_FLT_N")]
 for a, b in MA:
     if a not in A: print("NOT FOUND", a); continue
     d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; open(d + "/st_boot_aux.c", "w").write(A.replace(a, b, 1))

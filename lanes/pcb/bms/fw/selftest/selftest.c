@@ -156,3 +156,31 @@ size_t st_json(const st_report_t *r, char *o, size_t n) {
     for (int i = 0; i < ST_COUNT; i++) k += (size_t)snprintf(n > k ? o + k : NULL, n > k ? n - k : 0, ",\"%s\":[\"%s\",%d]", NAMES[i], rn[r->r[i]], r->value[i]);
     k += (size_t)snprintf(n > k ? o + k : NULL, n > k ? n - k : 0, "}"); return k;
 }
+#define REQUAL_MV 3000                                                      /* spec 5: E_BQ stays latched until every cell is back at 3.00 V or more */
+bool st_clear_checked(const st_hal_t *h, st_report_t *r, bool long_press) {
+    if (!long_press) return false;
+    if (r->fault == E_BQ) { st_sample_t s; if (!h->sample(h->ctx, &s)) return false; for (int i = 0; i < 4; i++) if (s.cell_mv[i] < REQUAL_MV) return false; }
+    return st_clear(r, true);
+}
+bool st_retry_precharge(const st_hal_t *h, st_report_t *r) {                 /* only the case spec 4 names: boot passed except an untested precharge pair */
+    if (r->latched || !required_ok(r, false)) return false;
+    for (st_id_t p = ST_P1; p <= ST_P3; p++) if (r->r[p] != ST_NOT_TESTED) return false;
+    if (r->r[ST_P4L] != ST_NOT_TESTED) return false;
+    precharge(h, r); return r->r[ST_P1] != ST_NOT_TESTED;
+}
+bool st_needs_bq_shutdown(st_code_t c) { return c == E_X2; }
+st_led_t st_indicate(const st_report_t *r, int *id) {
+    for (int i = 0; i < ST_COUNT; i++) if (r->r[i] == ST_FAIL) { *id = i; return ST_LED_RED; }
+    if (r->latched) { *id = -1; return ST_LED_RED; }                         /* a run-time fault has no failed boot step */
+    for (int i = 0; i < ST_COUNT; i++) if (r->r[i] == ST_NOT_TESTED) { *id = i; return ST_LED_AMBER; }
+    *id = -1; return ST_LED_GREEN;
+}
+size_t st_summary(const st_report_t *r, char *o, size_t n) {
+    int id; st_led_t c = st_indicate(r, &id); size_t k = 0; int u = 0;
+    static const char *cn[] = {"PASS", "INCOMPLETE", "FAIL"};
+    k += (size_t)snprintf(o, n, "selftest %s fault=%s", cn[c], st_code_name(r->fault));
+    if (c == ST_LED_RED && id >= 0) k += (size_t)snprintf(n > k ? o + k : NULL, n > k ? n - k : 0, " at=%s", NAMES[id]);
+    for (int i = 0; i < ST_COUNT; i++) if (r->r[i] == ST_NOT_TESTED) k += (size_t)snprintf(n > k ? o + k : NULL, n > k ? n - k : 0, "%s%s", u++ ? "," : " not_tested=", NAMES[i]);
+    if (r->override_used) k += (size_t)snprintf(n > k ? o + k : NULL, n > k ? n - k : 0, " override");
+    return k;
+}
