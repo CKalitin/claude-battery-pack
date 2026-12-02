@@ -1,7 +1,7 @@
 # main-battery status
 
-Current task: waiting on Chris (MB-16, MB-6, Docan order).
-Blockers: Chris: MB-5 place the Docan order (his), MB-16 flex strip, MB-6 TRC reply; inverter sellers
+Current task: MB-16 film strip in the model; one interference to fix.
+Blockers: Chris: MB-5 place the Docan order (his), MB-6 phone number for TRC; WI Automation: firm date (MB-6)
 Next step: live quote of body halves (8 bends each, 30/30/30 deg facets + 90 deg tabs: map angles to the SCS bend list first) when worth it; MB-16; renders.
 Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
 Last result: SCS estimate about USD 1,839; last full run CLEAN (v17-docan-clean). Checked 02 18:39 UTC.

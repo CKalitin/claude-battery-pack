@@ -1,7 +1,7 @@
 v17 top-down assembly check (cad/assembly_v17.py). Rigid parts swept out along their insertion path through
 everything installed before; screws/nuts get a driver or socket path (tool OD in mm).
 
-[0 shell: body halves, rear plate] 6 parts (reference: open body)
+[0 shell: body halves, rear plate (film strip stuck on its inner face behind the flex, MB-16)] 7 parts (reference: open body)
 [1 pack module (bench) lowered into the body] 28 parts; sweep 360 mm: CLEAR  (serrated-flange bolts (DIN 6921, M8 node A, M10 5191) up through the two strap flanges before the straps go on; epoxy bead in the hex pockets on the bench; the two flange bolts: Kapton until the nuts are on)
     driver on screws_term (16 screws): clear
 [2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) lowered; 7 screws into the module standoffs] 21 parts; sweep 360 mm: CLEAR  (flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides)
@@ -42,4 +42,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(161 s)
+(168 s)
