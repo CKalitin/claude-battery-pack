@@ -1,0 +1,14 @@
+# BMS rev D backlog (started 2026-12-03)
+
+Changes found after rev C was frozen for fab. None blocks building rev C; each is either worked around in firmware or on the bench, or needs a bench result first. Collected here so a rev D starts from one list. Nothing here is decided: a rev D needs Chris's go.
+
+| # | Change | Why (source) | Rev C workaround | Decide after |
+|---|---|---|---|---|
+| D1 | Pull-up to 5 V on SH_OC_5V before the R707/R708 divider | Shunt OC output is open collector; rev C has no pull-up on our side, so it relies on one inside the module ⚠️ (fw Q5, 2026-12-03) | Firmware ignores SH_OC if it reads low with no current | Bench: SH_OC level at zero current |
+| D2 | Defined bleed on LOAD_P (e.g. 100 k to GND) | Node leakage 100 k–1 M puts an open F202 inside firmware's band gate (fw Q-7) | Band gate 1.0 V…B+ − 2 V; bench 16a | Bench 16a |
+| D3 | K1101 fitted at the fab, or its function moved to a part the fab can place | Without K1101 the inverter starts during precharge and precharge can't finish (bench 16b, PCB-19) | Chris hand-fits K1101 with hot air | Lead time of K1101 at the fab |
+| D4 | External pull-ups on SNS_GV14, SNS_RLY, BQ_ALERT, INV_STATE | Rev C relies on ESP32 internal pull-ups set at init (fw safety review M5) | hal_esp enables internal pull-ups | None: cheap, do it |
+| D5 | NSS 100 k pull-up to 3V3 on the translator A side | Docs promised it; rev C omits it (fw safety review n3) | Harmless: module answers only clocked requests | None |
+| D6 | Contact-state sense for the GV14 (e.g. LOAD+ comparator to an ESP GPIO, faster than the 189 ms BQ scan) | X2/SNS_GV14 shows coil drive, not contacts (fw safety review M1); LOAD+ only via BQ PACK | Firmware uses current and LOAD+ after a full scan | Bench timing of the close |
+| D7 | AC_SENSE ahead of the charger relay | Reads the battery while the relay is closed, so AC loss is invisible while charging (fw safety review M4) | Firmware: low charge current → open relay → re-read | None |
+| D8 | Lower J208 button wetting current only if a silver-contact button is ever used | ≈ 0.15 mA pressed; silver needs mA | Gold-contact PV1 (main-battery) | None |
