@@ -1,4 +1,4 @@
-Current task: mutation run 9 folded in: 69/75 killed, 5 stale mutants updated, 1 survivor (abort not counted as an open for the D2 1 s rule) now killed by a new test
+Current task: weld-suspect warning added (d7535c6, display only); mutation run 10 queued behind main-battery's CAD run
 Blockers: none
-Next step: next mutation run with the updated list (heavy-run, 2 workers); bench-gated: gate delay (16d), P3 shunt proof (16c); FW-1/2/3 with Chris
-Last result: core 194/0; the new test fails on the survivor mutant, passes on the real code
+Next step: mutation run 10 results; pcb plans to review the safety spec; bench-gated: gate delay (16d), P3 shunt proof (16c), weld-suspect time (16a)
+Last result: live 13/0 incl. weld suspect at 16 min / none at 14 min / none after decay; page shows the pack's warnings first
