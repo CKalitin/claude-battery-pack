@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: Chris's review-first rule: NextPCB cart items under fresh review (PCB-19); renders of all three boards being refreshed for a reviewed PCB-16
+Current task: PCB-19 cart review running; BMS needs NextPCB's own review (DFM) before it goes back to Chris; PCB-16 renders reviewed and posted
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
