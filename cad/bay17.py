@@ -43,7 +43,7 @@ BAY_SO = t.BAY_SO_XY
 PP_X0, PP_X1, PP_YE = 108.0, 132.0, -21.0                   # bend at the strip edge: stud and tap holes 11 / 10.6 mm from it (pass 11 M2)                    # pack+ step (MB-17): x span, bend edge y
 PP_FX0, PP_FX1 = 108.0, 132.0
 PP_REL = 3.2                                                  # bend relief slot width (= t)
-PP_RD = 3.2                                                   # relief depth below the strip edge: bend line + t + R + 0.5 is clear (pass 11 M1)                                   # flange under the 5191 (bolt flange 22 mm)
+PP_RD = 4.5                                                   # relief depth below the strip edge: bend line + t + R + 0.5 is clear (pass 11 M1)                                   # flange under the 5191 (bolt flange 22 mm)
 def pack_straps():
     zt = Z_COP
     pos = box(t.cell_x[6] - t.BB_W / 2, 140.5, -46.0, -21.0, Z_BB, zt)
@@ -53,7 +53,7 @@ def pack_straps():
     pos += box(PP_FX0, PP_FX1, PP_YE + 2 * 1.27 + CU, 8.0, Z_P0, Z_P1)               # flange = 5191 seat, wider than the step
     for k in (6, 7):
         pos -= cyl_z(t.cell_x[k], t.cell_pos_y(6), Z_BB - 1, zt + 1, 3.3)
-    pos -= cyl_z(*t.tap_pts()[4], Z_BB - 1, zt + 1, 1.25)
+    pos -= cyl_z(*t.tap_pts()[4], Z_BB - 1, zt + 1, 1.30)
     pos -= cyl_z(X5191, Y5191, Z_P0 - 1, Z_P1 + 1, 5.25)
     neg = box(-140.5, t.cell_x[1] + t.BB_W / 2, -46.0, -21.0, Z_BB, zt)
     neg += box(-115.0, -88.0, -71.0, -46.0, Z_BB, zt)                                # arm over the cell edge to the riser
@@ -61,7 +61,7 @@ def pack_straps():
     neg += zbend_y(-71.0, -48.5, -115.0, -1, zt, Z_P0, -147.5)                       # riser x -119.4..-116.3, flange = shunt node A seat
     for k in (0, 1):
         neg -= cyl_z(t.cell_x[k], -t.cell_pos_y(0), Z_BB - 1, zt + 1, 3.3)
-    neg -= cyl_z(*t.tap_pts()[0], Z_BB - 1, zt + 1, 1.25)
+    neg -= cyl_z(*t.tap_pts()[0], Z_BB - 1, zt + 1, 1.30)
     neg -= cyl_z(*NODE_A, Z_P0 - 1, Z_P1 + 1, 4.3)
     return pos, neg
 
@@ -90,8 +90,8 @@ def bay_copper():
         ib -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
     p["bus_mod_in"] = ib
     z1 = ZF + CU
-    st = box(114.0, 151.5, 24.0, 41.0, ZF, z1) + box(136.5, 151.5, 2.7, 41.0, ZF, z1)
-    st += box(136.5, 151.5, 2.7, 2.7 + CU, Z_P1, z1) + box(136.5, 151.5, -16.8, 2.7 + CU, Z_P1, Z_P1 + CU)
+    st = box(114.0, 155.0, 24.0, 41.0, ZF, z1) + box(136.5, 155.0, 2.7, 41.0, ZF, z1)   # strap 18.5 wide (was 15): 3.7 A/mm² at 215 A (audit copper M5)
+    st += box(136.5, 155.0, 2.7, 2.7 + CU, Z_P1, z1) + box(136.5, 155.0, -18.0, 2.7 + CU, Z_P1, Z_P1 + CU)
     st -= cyl_z(*ST_MAIN, ZF - 1, z1 + 1, 4.3) + cyl_z(*FOOT, Z_P1 - 1, Z_P1 + CU + 1, 3.2)
     p["strap_main"] = st
     return p

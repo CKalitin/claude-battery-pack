@@ -133,7 +133,7 @@ ALLOW = [("w_", ""), ("tie_", ""), ("flex_ccs", ""), ("bs2151_", "bs2151_"), ("b
 
 # A rigid part swept past a placed FLEXIBLE part (wire, flex tail) is a hit unless listed here with how the flexible part is moved aside (audit 2026-12-03 M12).
 # Each entry was judged by hand from the model; unlisted pairs fail.
-FLEX_TAIL = "flex tail riser is folded out over the +y wall rim (lid off) until the BMS step, then stood up and plugged (114.8 mm riser, flexible)"
+FLEX_TAIL = "flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)"
 DEFLECT = [("deck1", "flex_ccs", FLEX_TAIL), ("charger_", "flex_ccs", FLEX_TAIL), ("term_chg_", "flex_ccs", FLEX_TAIL), ("relay_", "flex_ccs", FLEX_TAIL),
            ("posts_d2", "flex_ccs", FLEX_TAIL), ("plug_relay", "flex_ccs", FLEX_TAIL), ("deck2", "flex_ccs", FLEX_TAIL), ("bms_", "flex_ccs", FLEX_TAIL),
            ("deck2", "w_p1a", "P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30"),

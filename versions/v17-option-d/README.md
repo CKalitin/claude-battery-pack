@@ -67,14 +67,14 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 ## Assembly order (checked by `cad/assembly_v17.py`)
 Shell first: body halves, rear plate. Then top-down:
 1. **Pack module** (bench): serrated-flange bolts (DIN 6921: M8 node A on the −, M10 5191 on the +) up through the strap flanges, Kapton over the heads, before the straps go on (the serrations hold the head: thread torque is ≈ a third of what the head can react; hold the thread end with pliers to start). Lower into the body, 4 M4 up into captive nylocs.
-2. **Deck 1** (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a / P2 in the terminal block; P1a's relay end left free). Before lowering, fold the flex tail riser out over the +y wall rim (it stays there until step 11). Lower deck 1 (its flat S lies under deck 1), 4 screws. Then the C13 slides in.
+2. **Deck 1** (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a / P2 in the terminal block; P1a's relay end left free). Before lowering, bend the flex tail riser (rear, beside the fan) up and back over the rear plate top edge (it stays there until step 11). Lower deck 1 (its flat S lies under deck 1), 4 screws. Then the C13 slides in.
 3. **LED board, 4 spacers, diffuser** in front of the module; M3 from the front.
 4. **Front plate + light pipe**, then the rubber edge trim pushed up onto the four legs (it blocks the plate if fitted first).
 5. **Power bay** (bench, upside down: contactor and SB175 nuts under the plate; hex bolts in hex pockets cut in the bay plate, bearing on the copper (node B M8, 2151 M10, foot M6); 2151 M10 thin nut before the SB175). Lower onto the standoffs, shunt node-A hole over its bolt; 5 screws.
 6. **2151 fuses** (30 A, 50 A). 7. **Node-A nut** with the GND ring. 8. **5191 + MRBF 250 A**, M10 nut.
 9. **Deck 2 module** (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7). Lower, feeding P1a's free FASTON up through the relay opening; 4 nylon M4 from above. Then P1a on relay 30.
 10. **Fan**: 80 × 80 × 15, held against the rear wall; 4 thread-forming fan screws from OUTSIDE (the charger is 24 mm away inside).
-11. Stand the flex tail up from the wall rim and plug it into the BMS (J1). BMS board on its four 45 mm posts (fitted with deck 2): H201 metal with the chassis ring, H202–H204 **nylon M3 × 10, no washer**.
+11. Let the flex tail down from the rear plate edge, beside the fan, and plug it into the BMS (J1). BMS board on its four 45 mm posts (fitted with deck 2): H201 metal with the chassis ring, H202–H204 **nylon M3 × 10, no washer**.
 12. **Charger leads:** P1b on relay 87 and its lug on the 2151 charger stud; P2 lug on node B (bottom).
 13. **Inverter leads:** P3 lug then the LOAD+ ring on the 2151 inverter stud, nut; P4 lug on node B (top), nut. P1b, P3 and GND lie on the deck-2 shelf: one tie every 50 mm through the hole pairs, heads up.
 14. **Signal harness:** J2–J8, shunt pair, relay coil, taps, chassis ring on the rear −y top screw, LED link, antenna; bundle ties.
@@ -150,5 +150,5 @@ xvfb-run -a ~/.venvs/cad/bin/python cad/render_tower17_plain.py all
 ![harness](renders/v17p_06_harness.jpg)
 ![harness plan](renders/v17p_07_harness_top.jpg)
 
-- Assembly sweeps (audit 2026-12-03): rigid parts are now swept against placed wires and the flex too. Each pass of a rigid part past a flexible one is either fixed or listed in `cad/assembly_v17.py` DEFLECT with how the lead is moved aside (flex tail folded over the wall rim, P1a fed through the relay opening).
+- Assembly sweeps (audit 2026-12-03): rigid parts are now swept against placed wires and the flex too. Each pass of a rigid part past a flexible one is either fixed or listed in `cad/assembly_v17.py` DEFLECT with how the lead is moved aside (flex tail bent back over the rear plate edge, P1a fed through the relay opening).
 - Module hold-down: 4 M4 × 20 button screws up from under the shell into DIN 439 thin nuts in the end-plate pockets (threadlocker); drive them with the pack on its side before the decks go in ⚠️ tool access not in the automatic check.

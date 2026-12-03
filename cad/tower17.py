@@ -732,9 +732,12 @@ def busbars():
         y = cell_pos_y(2 * p)
         bar = box(cell_x[a] - BB_W / 2, cell_x[b] + BB_W / 2, y - BB_W / 2, y + BB_W / 2, Z_BB, Z_COP)
         for k in range(a, b + 1):
-            bar -= cyl_z(cell_x[k], y, Z_BB - 1, Z_COP + 1, 3.3)
+            if k == a:
+                bar -= cyl_z(cell_x[k], y, Z_BB - 1, Z_COP + 1, 3.3)
+            else:                                                    # 6.6 x 9.6 obround along x: stud-pitch tolerance and swelling (audit copper M2)
+                bar -= slot_z(cell_x[k] - 1.5, cell_x[k] + 1.5, y, Z_BB - 1, Z_COP + 1, 3.3)
         tx, ty = taps[p + 1]
-        bar -= cyl_z(tx, ty, Z_BB - 1, Z_COP + 1, 1.25)
+        bar -= cyl_z(tx, ty, Z_BB - 1, Z_COP + 1, 1.30)                # M3 tap drawn Ø2.60 per SCS tapping table (audit copper M1)
         out[name] = bar
     return out
 
@@ -955,7 +958,7 @@ def relay():
     brk = box(x0, x1, y0, y1, Z_D1, Z_D1 + 0.8)
     brk -= cyl_z(*RELAY_SCREW_XY, Z_D1 - 1, Z_D1 + 2, 2.2)
     body = box(x0, x1, y0, y1, Z_D1 + 0.8, 262.0)
-    body -= cyl_z(*RELAY_SCREW_XY, Z_D1 - 1, Z_D1 + 5.3, 4.6)          # bracket ear: nut + socket room (the real bracket tab is outside the body ⚠️ TE drawing)
+    body -= cyl_z(*RELAY_SCREW_XY, Z_D1 - 1, Z_D1 + 6.2, 4.6)          # bracket ear: nut + socket room (the real bracket tab is outside the body ⚠️ TE drawing)
     p["relay_bracket"] = brk
     p["relay_body"] = body
     for n, (x, y) in RELAY_PINS.items():

@@ -6,7 +6,7 @@ import ezdxf
 HERE = os.path.dirname(os.path.abspath(__file__)); DXF = os.path.join(HERE, "..", "versions", "v17-option-d", "scs_dxf")
 # clearance range per thread [mm], (fine .. medium) ISO 273, min is the fastener major diameter + 0.1
 CLEAR = {"M3": (3.2, 3.4), "M4": (4.3, 4.5), "M5": (5.3, 5.5), "M6": (6.4, 6.6), "M8": (8.4, 9.0), "M10": (10.5, 11.0)}
-TAP = {"M3": (2.5, 2.5), "M4": (3.3, 3.3)}
+TAP = {"M3": (2.5, 2.6), "M4": (3.3, 3.3)}
 OTHER = {  # dia range: (part, why)
     "vent": (4.8, 4.8), "M4 float + washer (bent-tab tolerance)": (5.5, 5.5), "M3 float + washer (lid skirt)": (4.5, 4.5), "stud tip clearance": (8.0, 8.0), "edge vent": (5.0, 5.0), "SB175 knurl clearance": (10.5, 10.5), "fan grid": (6.1, 6.1), "tie": (3.8, 3.8), "air": (6.0, 6.0), "pole contact cap": (18.6, 18.6), "clinch nut M3 (PEM .125 hole ⚠️)": (4.22, 4.28), "lid button (part not picked ⚠️)": (19.4, 19.4),
     }

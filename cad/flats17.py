@@ -222,7 +222,7 @@ def copper_flats(lines):
     s = s + rface(x0, x1, ye, yf0) + rface(b.PP_FX0, b.PP_FX1, yf0, yf0 + (8.0 - ystart))
     for k in (6, 7):
         s -= Pos(t.cell_x[k], -t.TERM_OFF) * Circle(3.3)
-    s -= Pos(*t.tap_pts()[4]) * Circle(1.25)
+    s -= Pos(*t.tap_pts()[4]) * Circle(1.30)
     ym5191 = yf0 + (b.Y5191 - ystart)
     s -= Pos(b.X5191, ym5191) * Circle(5.25)
     face_dxf("bus_pack_pos", s.faces(), bends=[((x0, yb1, 0), (x1, yb1, 0)), ((x0, ye + BA_CU * 1.5 + rise, 0), (x1, ye + BA_CU * 1.5 + rise, 0))])
@@ -232,7 +232,7 @@ def copper_flats(lines):
     s -= Pos((-115.1 - 110.4) / 2, (-48.5 - 46.0) / 2) * Rectangle(4.7, 2.5)       # arm corner cut (pass 11 M1)
     for k in (0, 1):
         s -= Pos(t.cell_x[k], -t.TERM_OFF) * Circle(3.3)
-    s -= Pos(*t.tap_pts()[0]) * Circle(1.25)
+    s -= Pos(*t.tap_pts()[0]) * Circle(1.30)
     xa = -115.0 - dev_n + (b.NODE_A[0] + 147.5)
     s -= Pos(xa, b.NODE_A[1]) * Circle(4.3)
     face_dxf("bus_pack_neg", s.faces(), bends=[((-115.0 - BA_CU / 2, -71, 0), (-115.0 - BA_CU / 2, -48.5, 0)),
@@ -248,11 +248,11 @@ def copper_flats(lines):
     top = (41.0 - 2.7) - o
     y0 = -18.0
     y1 = y0 + foot + BA_CU + legs + BA_CU                    # where the flat top run starts
-    s = rface(136.5, 151.5, y0, y1 + top) + rface(114.0, 136.5, y1 + top - 17.0, y1 + top)
+    s = rface(136.5, 155.0, y0, y1 + top) + rface(114.0, 136.5, y1 + top - 17.0, y1 + top)
     s -= Pos(b.FOOT[0], b.FOOT[1]) * Circle(3.2)
     s -= Pos(b.ST_MAIN[0], y1 + top - (41.0 - b.ST_MAIN[1])) * Circle(4.3)
     bl = [y0 + foot + BA_CU / 2, y0 + foot + BA_CU * 1.5 + legs]
-    face_dxf("strap_main", s.faces(), bends=[((136.5, v, 0), (151.5, v, 0)) for v in bl])
+    face_dxf("strap_main", s.faces(), bends=[((136.5, v, 0), (155.0, v, 0)) for v in bl])
     lines.append(f"  copper strap: foot flange {foot:.1f}, top flange {top:.1f} mm (min .471in = 12.0) {'OK' if min(foot, top) >= 12 else 'FAIL'}; "
                  f"joggle height {zf - t.Z_P1:.1f} mm (SCS .506-3.75in = 12.9-95) {'OK' if 12.9 <= zf - t.Z_P1 <= 95 else 'FAIL'}")
     lines.append(f"  copper strap foot hole: edge {bl[0] - BA_CU / 2 + BA_CU / 2 - (b.FOOT[1] + 3.2):.1f} mm from the lower bend centre (rule used >= 8)")
