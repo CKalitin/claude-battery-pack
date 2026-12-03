@@ -193,6 +193,34 @@ int main(void) {
       CHECK("PRECHARGE: board over 70 °C acts at once: E_TEMP, precharge off", p.state == PC_FAULT && p.fault == E_TEMP && !(o.outs & OUT_Q901));
       pc_init(&p); p.retried = true; p.ever_opened = true; p.t_last_open = 0; x.board_dc = 250; x.now_ms = 100000; x.load_mv = 0; x.close_press = true; pc_step(&p, &x);
       CHECK("a new press resets the one-retry budget", p.state == PC_PRE_GATE && !p.retried); }
+    /* 13. review test gaps: wrap, burst recovery, exact X1 and C3 timing */
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3300, 2850, 3300, 3300}, .stack_mv = 12750, .load_mv = 12750, .shunt_ok = true, .current_ma = 10000, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 50};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; uint32_t t0 = 0xFFFFFFFFu - 2000u; p.t_state = t0; p.t_pump = t0;
+      for (uint32_t k = 0; k <= 4900; k += 10) { x.now_ms = t0 + k; pc_step(&p, &x); }
+      CHECK("U1 timer across the uint32 wrap: not early (4.9 s)", p.state == PC_CLOSED);
+      for (uint32_t k = 4910; k <= 5010; k += 10) { x.now_ms = t0 + k; pc_step(&p, &x); }
+      CHECK("U1 timer across the uint32 wrap: trips at 5 s", p.state == PC_OPENING); }
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 300; run(&g, 20000); g.s.load_a = 0; run(&g, 60000); g.s.load_a = 300; run(&g, 25000);
+      CHECK("300 A 20 s, rest 60 s, 300 A 25 s: budget recovered, still CLOSED", g.p.state == PC_CLOSED); }
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 300; run(&g, 20000); g.s.load_a = 0; run(&g, 5000); g.s.load_a = 300; run(&g, 25000);
+      CHECK("300 A 20 s, rest 5 s, 300 A 25 s: budget not recovered, opened", g.p.state == PC_READY && !g.s.gv14_closed); }
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 50};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; p.t_state = 0; p.t_pump = 1000;
+      x.x2_low = false; for (x.now_ms = 1010; x.now_ms <= 1040; x.now_ms += 10) pc_step(&p, &x);
+      CHECK("X2 released 40 ms: still CLOSED (X1 is 50 ms)", p.state == PC_CLOSED);
+      x.now_ms = 1060; pc_step(&p, &x); CHECK("X2 released 60 ms: E_DROP", p.state == PC_FAULT && p.fault == E_DROP);
+      pc_init(&p); x.x2_low = false; x.current_ma = 5000; for (x.now_ms = 100000; x.now_ms <= 100900; x.now_ms += 10) pc_step(&p, &x);
+      CHECK("current while open 0.9 s: no E_WELD yet", p.state == PC_READY);
+      x.now_ms = 101010; pc_step(&p, &x); CHECK("current while open 1 s: E_WELD", p.state == PC_FAULT && p.fault == E_WELD); }
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 190; run(&g, 360000);
+      CHECK("190 A for 6 min: over 175 A continuous, budget runs out, opened", g.p.state == PC_READY && !g.s.gv14_closed); }
+    { pc_in_t x = {.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 2950, 3300, 3300}, .stack_mv = 12850, .shunt_ok = true, .selftest_ok = true, .close_press = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
+      pc_t p; pc_init(&p); pc_step(&p, &x); CHECK("cell 2.95 V: close refused (3.00 V)", p.state == PC_READY);
+      x.cell_mv[1] = 3650; pc_init(&p); pc_step(&p, &x); CHECK("cell 3.65 V: close refused (3.60 V)", p.state == PC_READY);
+      x.cell_mv[1] = 3300; x.close_press = false; pc_init(&p); p.state = PC_PRE_WAIT; p.t_state = 0; x.load_mv = 800; pc_step(&p, &x);
+      CHECK("band gate: 0.8 V after the pulse is out of band (open fuse)", p.state == PC_FAULT && p.fault == E_PRE_OPEN);
+      pc_init(&p); p.state = PC_PRECHARGE; p.t_state = 0; p.retried = true; x.load_mv = 6000; x.now_ms = 700; pc_step(&p, &x);
+      CHECK("E_PRE without K1101 says to fit K1101 or disconnect the inverter", p.fault == E_PRE && p.why[24] == ':'); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }

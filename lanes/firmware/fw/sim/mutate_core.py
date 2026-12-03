@@ -49,6 +49,27 @@ M += [("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - PC_PRE_DONE_G
       ("if (p->weld_on && p->fault != E_WELD", "if (0 && p->weld_on && p->fault != E_WELD"),
       ("p->retried = false; p->why = \"closing\";", "p->why = \"closing\";")]
 M += [("case PC_READY: case PC_OPENING: case PC_FAULT: o.outs = 0; o.pump_kick = false; break;", "case PC_READY: case PC_OPENING: case PC_FAULT: break;")]
+MH = [("#define PC_UV_MV           2900", "#define PC_UV_MV           2800"), ("#define PC_UV_MS           5000", "#define PC_UV_MS           6000"),
+      ("#define PC_X1_MS           50", "#define PC_X1_MS           100"), ("#define PC_WELD_MS         1000", "#define PC_WELD_MS         2000"),
+      ("#define PC_HOT_BOARD_DC    700", "#define PC_HOT_BOARD_DC    800"), ("#define PC_HOT_CELL_DC     600", "#define PC_HOT_CELL_DC     650"),
+      ("#define PC_COLD_CELL_DC    (-200)", "#define PC_COLD_CELL_DC    (-250)"), ("#define PC_TEMP_MS         2000", "#define PC_TEMP_MS         3000"),
+      ("#define PC_CONT_A          175", "#define PC_CONT_A          200"), ("#define PC_BURST_CAP_A     300", "#define PC_BURST_CAP_A     350"),
+      ("#define PC_BURST_S         30", "#define PC_BURST_S         40"), ("#define PC_OVER_MS         1000", "#define PC_OVER_MS         2000"),
+      ("#define PC_BREAK_MAX_A     400", "#define PC_BREAK_MAX_A     500"), ("#define PC_BREAK_WAIT_MS   10000", "#define PC_BREAK_WAIT_MS   30000"),
+      ("#define PC_GATE_WAIT_MS    400", "#define PC_GATE_WAIT_MS    100"), ("#define PC_PRE_DONE_GAP_MV 1000", "#define PC_PRE_DONE_GAP_MV 3000"),
+      ("#define PC_PRE_TIMEOUT_MS  600", "#define PC_PRE_TIMEOUT_MS  3000"), ("#define PC_OPERATE_MS      20", "#define PC_OPERATE_MS      0"),
+      ("#define PC_MIN_STACK_MV    10500", "#define PC_MIN_STACK_MV    9000"), ("#define PC_CELL_LO_MV      3000", "#define PC_CELL_LO_MV      2500"),
+      ("#define PC_CELL_HI_MV      3600", "#define PC_CELL_HI_MV      3700"), ("#define PC_IDLE_MA         2000", "#define PC_IDLE_MA         20000"),
+      ("#define PC_GATE_LO_MV      1000", "#define PC_GATE_LO_MV      0"), ("#define PC_GATE_HI_GAP_MV  2000", "#define PC_GATE_HI_GAP_MV  0"),
+      ("#define PC_REOPEN_MS       60000", "#define PC_REOPEN_MS       600000")]
+HD = open(os.path.join(H, "..", "core", "pack_core.h")).read()
+for a, b in MH:
+    if a not in HD: print("NOT FOUND", a); continue
+    d = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
+    open(d + "/fw/core/pack_core.h", "w").write(HD.replace(a, b, 1))
+    r = subprocess.run("make -s test_core >/dev/null 2>&1 && timeout 120 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim")
+    if r.returncode == 0: print("header survived:", a)
+    shutil.rmtree(d)
 surv = []
 d0 = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d0 + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
 assert subprocess.run("make -s test_core >/dev/null 2>&1 && ./test_core >/dev/null 2>&1", shell=True, cwd=d0 + "/fw/sim").returncode == 0, "baseline must pass"; shutil.rmtree(d0)

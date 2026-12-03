@@ -124,7 +124,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - PC_PRE_DONE_GAP_MV) { go(p, PC_CLOSING, now); o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
         if (dt >= PC_PRE_TIMEOUT_MS) {
             if (!p->retried) { p->retried = true; go(p, PC_PRECHARGE, now); }   /* one retry per press (R911 ≤ 2 × 10.7 J) */
-            else { fault(p, E_PRE, "precharge time-out twice", now); return o; }
+            else { fault(p, E_PRE, in->k1101_fitted ? "precharge time-out twice" : "precharge time-out twice: with no K1101 the inverter starts on LOAD+ and 10 ohm cannot lift it; fit K1101 or disconnect the inverter (pcb, PCB-19)", now); return o; }
         }
         o.outs = OUT_Q901;
         if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; }
