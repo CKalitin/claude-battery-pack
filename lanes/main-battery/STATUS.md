@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: queued model items: GV14 G10 relief (disc springs), fan holes Ø4.5
+Current task: Chris (via ops): Blender hero renders of the current pack incl. insides (hero, rear, lid off, shell off, section); rendering via heavy-run
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
 Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
 Last result: GV14 nuts on copper (G10 relief) + fan holes Ø4.5: full run CLEAN; bom.md totals now include hardware BOM (MB-24)
@@ -21,4 +21,3 @@ Last result: GV14 nuts on copper (G10 relief) + fan holes Ø4.5: full run CLEAN;
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
-Idle-ok: waiting on Chris (MB-24 look), Docan tracking (cells Dec 9-11), inverter sellers until the Dec 15 cut-off; low-priority queue only
