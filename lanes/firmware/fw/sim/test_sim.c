@@ -35,7 +35,13 @@ int main(void) {
         boot(&s, &r, &ok);
         if (r.fault != F[i].code || ok) printf("  %s: fault %s, close %d\n", F[i].name, st_code_name(r.fault), ok);
         CHECK(F[i].name, r.latched && r.fault == F[i].code && !ok);
-        if (F[i].field == &s.gv14_coil_open) CHECK("open coil: no shutdown request (harmless, must stay diagnosable)", !st_needs_bq_shutdown(r.fault));
+        if (F[i].field == &s.gv14_coil_open) {
+            CHECK("open coil: no shutdown request (harmless, must stay diagnosable)", !st_needs_bq_shutdown(r.fault));
+            sim_step(&s, 70000);   /* make the sim time match ms_since_cmd: LOAD+ has bled down */
+            st_hal_t h = sim_hal(&s); st_report_t r1 = r; r1.latched = false; r1.fault = E_NONE; st_cmd_t k = {.ms_since_cmd = 70000};
+            st_code_t c = st_monitor(&h, &r1, k);
+            CHECK("open coil at runtime: E_GV14, never E_X2 (pcb review M1)", c == E_GV14);
+        }
         if (F[i].field == &s.q801 && F[i].val == FET_SHORT) {
             /* physics: shorted Q801 + healthy BQ (DDSG high) closes the GV14 at power-up, with no precharge (bench-checks "ESP32 AND no fault").
                The boot latches E_GV14; the 1 Hz monitor (main.c) then sees X2 low with nothing commanded -> E_X2 -> RST_SHUT. Checked with ALERT stuck
@@ -44,8 +50,12 @@ int main(void) {
             CHECK("Q801 short: boot says E_X2 (G0 low, G1 high) and asks for SHUTDOWN", r.fault == E_X2 && st_needs_bq_shutdown(r.fault));
             st_hal_t h = sim_hal(&s); sim_step(&s, 300);
             st_cmd_t k = {.bq_alert = true, .spi_bad = true, .ms_since_cmd = 1000};
-            st_code_t c = st_monitor(&h, &r, k);
-            CHECK("Q801 short: monitor gives E_X2 even with ALERT and SPI bad", c == E_X2 && st_needs_bq_shutdown(c));
+            st_report_t r0 = r; r0.latched = false; r0.fault = E_NONE;
+            st_code_t c0 = st_monitor(&h, &r0, k);   /* no load, inside the weld grace: X2 alone can't tell this from an open coil (pcb review M1) */
+            CHECK("Q801 short, no load, in grace: E_GV14, no shutdown yet", c0 == E_GV14 && !st_needs_bq_shutdown(c0));
+            s.load_a = 5; sim_step(&s, 300); r0.latched = false; r0.fault = E_NONE;
+            st_code_t c = st_monitor(&h, &r0, k);
+            CHECK("Q801 short, current flows: monitor gives E_X2 even with ALERT and SPI bad", c == E_X2 && st_needs_bq_shutdown(c));
             h.bq_shutdown(h.ctx); sim_step(&s, 20);
             CHECK("Q801 short: SHUTDOWN opens the GV14", !s.gv14_closed);
         } else CHECK("no boot fault closes the GV14", s.gv14_closes == 0);

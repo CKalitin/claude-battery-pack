@@ -133,12 +133,16 @@ bool st_close_allowed(const st_hal_t *h, st_report_t *r) {
     return r->override_used;
 }
 st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
-    st_sample_t s; bool got = h->sample(h->ctx, &s); uint8_t in = h->inputs(h->ctx); bool x2_low = !(in & IN_SNS_GV14), settled = k.ms_since_cmd >= SETTLE_MS;
+    st_sample_t s; memset(&s, 0, sizeof s); bool got = h->sample(h->ctx, &s); uint8_t in = h->inputs(h->ctx); bool x2_low = !(in & IN_SNS_GV14), settled = k.ms_since_cmd >= SETTLE_MS;
     st_code_t c = E_NONE; int ma = 0; bool oc = false, sh = h->shunt && h->shunt(h->ctx, &ma, &oc);
     r->shunt_misses = sh || !h->shunt ? 0 : r->shunt_misses + 1;
     /* E_X2 first (2026-12-03, firmware; sim review M1): it is the only code that asks for BQ SHUTDOWN, the one actuator left when the coil is on uncommanded.
        Below E_BQ/E_SPI a stuck ALERT or a bad SPI rate hid it for ever. X2 is a GPIO, valid without the BQ link */
-    if (x2_low && !k.gv14 && settled) c = E_X2;                             /* R1: off but the coil node is low */
+    /* X2 is the coil-DRIVE node, not contact state (pcb review M1, 2026-12-03): an open coil also reads low. SHUTDOWN only when the contactor is shown closed
+       (current flowing, or LOAD+ at B+ after the weld grace); otherwise an open coil or lead: E_GV14, no shutdown. With no load and inside the 60 s grace a truly
+       energised coil is reported E_GV14 and becomes E_X2 as soon as current flows (boot G0b catches it at power-up) */
+    bool closed_evidence = (sh && (ma > IDLE_MA || ma < -IDLE_MA)) || (got && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= s.pack_mv - 1000);
+    if (x2_low && !k.gv14 && settled) c = closed_evidence ? E_X2 : E_GV14;  /* R1: off but the coil node is low */
     else if (k.bq_alert) c = E_BQ; else if (k.spi_bad || !got) c = E_SPI;
     else if (sh && oc) c = E_OC;
     else if (settled && k.gv14 && !x2_low) c = E_GV14;                      /* R1: commanded on, coil node still high */

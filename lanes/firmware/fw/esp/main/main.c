@@ -17,6 +17,7 @@ bool hal_bq_alert(void);
 uint32_t hal_bq_alert_count(void);
 bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]);
 bool hal_bq_alarm_clear(uint16_t bits);
+bool hal_bq_alarm_mask(void);
 bool hal_button(void);
 void web_start(void);
 bool web_default_password(void);
@@ -42,6 +43,7 @@ static void boot_test(const st_hal_t *h, st_report_t *r, st_code_t *logged) {   
 
 void app_main(void) {
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs();
+    { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     st_code_t logged; boot_test(&h, &r, &logged);
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first */
     int64_t t0 = esp_timer_get_time();                                         /* last precharge or contactor command: the E_WELD grace counts from here */
@@ -57,6 +59,7 @@ void app_main(void) {
             st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e != BTN_NONE) ev = e;
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
         }
+        hal_bq_alarm_mask();                                                    /* re-assert 0xC000 every loop: a BQ reset reloads 0xF800 (pcb review M2) */
         uint32_t tt = 0, bb = 0; hal_spi_counts(&tt, &bb); st_rate_tick(&rate, tt, bb);
         static uint32_t alerts_seen; const bool alert = hal_bq_alert() || hal_bq_alert_count() != alerts_seen; alerts_seen = hal_bq_alert_count();   /* an edge the ISR saw counts even if the pin is high again */
         const st_cmd_t k = {.bq_alert = alert, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);   /* ALERT: the ISR (hal_esp.c) already dropped every coil enable; this latches E_BQ and logs why */

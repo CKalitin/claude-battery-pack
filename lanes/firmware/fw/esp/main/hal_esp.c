@@ -38,8 +38,7 @@ bool hal_bq_alert(void) { return !gpio_get_level(P_ALERT); }                    
 /* ALERT as an interrupt (2026-12-03, firmware; runtime-safety.md B1; replaces the 1 Hz poll as the fast path). The ISR only OPENS: GV14_EN, CHG_RLY_EN and
    PRE_EN1 low (no SPI, no logging). The main loop then reads why (Alarm Status 0x62, Safety Status A/B/C 0x03/0x05/0x07), logs it, latches E_BQ and clears
    the BQ latch by writing the bits back (TRM SLUUBY2B 12.2.17: "Write a bit high to clear the latch"). Default Alarm Mask 0xF800 (TRM 13.3.4.1) = SSBC, SSA,
-   PF, MSK_SFALERT, MSK_PFALERT: no scan or balancing bits, so no nuisance alerts by default. ⚠️ MSK_SFALERT (safety alerts before a trip) may still latch early:
-   bench. While RMT owns GV14_EN during a 50 us self-test pulse gpio_set_level does nothing there; the pulse ends by itself. Not run on hardware. */
+   PF, MSK_SFALERT, MSK_PFALERT; firmware sets Alarm Enable 0xC000 (SSBC | SSA) instead: see hal_bq_alarm_mask. While RMT owns GV14_EN during a 50 us self-test pulse gpio_set_level does nothing there; the pulse ends by itself. Not run on hardware. */
 static volatile uint32_t s_alert_isr;
 static void IRAM_ATTR alert_isr(void *a) { (void)a; gpio_set_level(P_GV14_EN, 0); gpio_set_level(P_CHG_RLY, 0); gpio_set_level(P_PRE_EN1, 0); s_alert_isr++; }
 uint32_t hal_bq_alert_count(void) { return s_alert_isr; }
@@ -78,7 +77,12 @@ static bool bq_dm_write(uint16_t a, uint8_t v) {            /* only inside CONFI
     if (!bq_sub(a) || !bq_wr(0x40, v)) return false;
     uint8_t ck = (uint8_t)~(uint8_t)((a & 0xFF) + (a >> 8) + v); return bq_wr(0x60, ck) && bq_wr(0x61, 5);      /* checksum then length 4 + 1 */
 }
-static bool bq_cfg(bool enter) { if (!bq_sub(enter ? 0x0090 : 0x0092)) return false; vTaskDelay(pdMS_TO_TICKS(enter ? 10 : 5)); return true; }
+/* Alarm Enable (0x66, R/W, TRM 12.1 / 13.3.4.1): 0xC000 = SSBC | SSA only, i.e. faults AFTER their delays. The default 0xF800 also has MSK_SFALERT (safety
+   ALERTS fire on the first threshold crossing, before the delay), which would make the ALERT ISR open on a short sag and defeat the 2 s CUV delay (pcb review M2,
+   2026-12-03). The default reloads at every BQ reset and CONFIG_UPDATE exit, so this is written after each exit and once per main loop. ⚠️ bench */
+#define ALARM_ENABLE 0xC000u
+bool hal_bq_alarm_mask(void) { return bq_wr(0x66, (uint8_t)ALARM_ENABLE) && bq_wr(0x67, (uint8_t)(ALARM_ENABLE >> 8)); }
+static bool bq_cfg(bool enter) { if (!bq_sub(enter ? 0x0090 : 0x0092)) return false; vTaskDelay(pdMS_TO_TICKS(enter ? 10 : 5)); return enter || hal_bq_alarm_mask(); }
 
 static bool pins_cfg(uint8_t dchg, uint8_t ddsg) { uint16_t a = 0, b = 0; bool ok = bq_cfg(true) && bq_dm_write(DM_DCHG, dchg) && bq_dm_write(DM_DDSG, ddsg); ok = bq_cfg(false) && ok; return ok && bq_dm_read(DM_DCHG, &a) && bq_dm_read(DM_DDSG, &b) && a == dchg && b == ddsg; }
 /* CFGUPDATE stops the BQ's protections, so this runs only with the contactor open (the caller's duty: st_boot) */
