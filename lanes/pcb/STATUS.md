@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-19 swap review running; PCB-18 asks 2 vs 5 assembled
-Blockers: none urgent; Chris: PCB-18 (2 or 5 assembled); emails held on his word
+Current task: PCB-19 swap review running; then NextPCB re-quote at 2 assembled (PCB-18)
+Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
-Last result: PCBWay BMS quote: 22-25 days, 460.79 for 5 (older item AS1P7)
+Last result: Liam emailed on Chris's tap (3 Dec); NextPCB 2 assembled, PCBWay 5 (Chris)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
