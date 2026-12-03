@@ -192,7 +192,7 @@ function render(d) {
     const lo = Math.min(...cells), hi = Math.max(...cells), mean = cells.reduce((a, b) => a + b) / 4, bal = Array.isArray(d.balancing) ? d.balancing : [];
     $("cells").innerHTML = cells.map((c, k) => {
       const h = Math.max(4, Math.min(100, (c - 2.5) / (3.65 - 2.5) * 100)), dev = Math.round((c - mean) * 1000);
-      return `<div class="cell${c === lo && hi - lo >= 0.005 ? " lo" : ""}"><div class="bar${c < 2.95 ? " low" : ""}${bal[k] ? " bal" : ""}"><i style="height:${h}%"></i></div>
+      return `<div class="cell${c === lo && hi - lo >= 0.005 ? " lo" : ""}"><div class="bar${c * 1000 < (num(d.cell_low_mv) ? d.cell_low_mv : 2950) ? " low" : ""}${bal[k] ? " bal" : ""}"><i style="height:${h}%"></i></div>
         <div class="mv num">${(c * 1000).toFixed(0)}</div><div class="dev num">${dev > 0 ? "+" : ""}${dev}</div></div>`;
     }).join("");
     $("spread").textContent = Math.round((hi - lo) * 1000);
@@ -215,7 +215,7 @@ function render(d) {
       (fault.id ? `rule ${fault.id}` : "") + since + (fault.latched ? " \u00b7 latched: clears only with a long press on the lid button, after the cause is fixed" : " \u00b7 clears by itself when the cause goes"));
   } else banner(null);
   $("lim").textContent = num(d.limit_a) ? `discharge limit ${d.limit_a} A` : "";
-  $("st").textContent = `self-test ${(d.selftest && d.selftest.state) || "?"}` + (d.imd && d.imd.calibrated ? "" : " \u00b7 insulation monitor not calibrated");
+  $("st").textContent = `self-test ${(d.selftest && d.selftest.state) || "?"}` + (d.selftest && d.selftest.first ? ` (${d.selftest.first})` : "") + (d.imd && d.imd.calibrated ? "" : " \u00b7 insulation monitor not calibrated");
   if (I != null && V != null) { hist.push(V * I); if (hist.length > 600) hist.shift(); draw(); }
 }
 
