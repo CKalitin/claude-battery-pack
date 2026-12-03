@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: none; NextPCB items at 2 assembled quoted (PCB-19), Liam asked (PCB-18)
+Current task: Chris's review-first rule: NextPCB cart items under fresh review (PCB-19); renders of all three boards being refreshed for a reviewed PCB-16
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
