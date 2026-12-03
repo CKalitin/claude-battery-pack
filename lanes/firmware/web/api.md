@@ -14,7 +14,7 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
   "balancing": [false, false, true, false],
   "temps": {"cell": [24.1, 24.6, 23.9, 24.3, 24.0], "board": 31.2},
   "contactor": true, "charger_relay": false, "ac": false, "inverter": true,
-  "limit_a": 500,              // present discharge cap (D37), A
+  "limit_a": 300,              // present discharge cap, A: min(EVE Table 13, MRBF 300 A interim)
   "imd": {"calibrated": false, "dev_ppm": null},
   "runtime_s": 41200,          // at present load, null when idle
   "selftest": {"state":"pass","first":null}

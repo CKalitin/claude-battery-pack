@@ -140,7 +140,7 @@ function mock() {
   return {t: m.t, state: charging ? "CHARGING" : "CLOSED", fault: null, soc: m.soc, soc_known: true,
     v: cells.reduce((a, b) => a + b), i: m.i, cells, balancing: [false, false, charging, false],
     temps: {cell: [24.1, 24.6, 23.9, 24.3, 24.0].map(x => x + m.t / 200), board: 31.2 + m.t / 150},
-    contactor: true, charger_relay: charging, ac: charging, inverter: !charging, limit_a: 500,
+    contactor: true, charger_relay: charging, ac: charging, inverter: !charging, limit_a: 300,
     imd: {calibrated: false}, runtime_s: m.i > 1 ? m.soc * 210 / m.i * 3600 : null, selftest: {state: "pass"}};
 }
 
