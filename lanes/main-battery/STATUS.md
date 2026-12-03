@@ -3,7 +3,7 @@
 Current task: lid (solder inlet) clean at v17-lid3, fourth independent check running; MB-22 decost sweep running; PCB-16 renders sent to pcb
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
 Next step: fix lid review 4 findings; post the lid batch + renders to Chris; post MB-22 decost list and apply the safe savings
-Last result: MB-22: safe decost applied (-$147: 5052 plates, bus A×3, rear plate bare); hand-work options A/B/C asked
+Last result: PCB-16 renders fixed (nylon posts, M-F standoffs, labels) and sent to pcb; MB-22 hand-work question open
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

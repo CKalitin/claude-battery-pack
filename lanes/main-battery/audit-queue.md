@@ -29,3 +29,4 @@ copper: nothing yet.
 - Stale /04 outlet text in CONNS comment / lid-parts M2 (now /45, 0.8-2.0 panel, no coat scraping).
 - Inlet-to-coax minimum exactly 6.0 mm: add margin when re-routing.
 - harness17: add C15 PE as its own lead (w_a1_pe: bundle breakout (151,53,285) -> splice barrel) and record the L breakout point (150,30,294.5) in the json for pcb.
+- harness17: extend A1 (to L/N eyelets: N +11.2, L +25.2), C15 PE breakout (+6.8), A2/outlet PE to the -y splices (+22.2/+25.5), inlet PE to its eyelet (+11.3); tell pcb (rev N flags)
