@@ -23,3 +23,8 @@ copper: nothing yet.
 - Button: gold-contact PV1 code (J208 is a dry circuit ≲ 0.15 mA, pcb). Candidates PV1F240BBG (gold per TME), PV1F240SG-M01; read E-Switch PV1 ordering table; tell pcb.
 - NTS-400P: read the 12 V no-load / remote-off row in MEAN WELL's datasheet; send firmware the page.
 - Lid bond jumper route (70 mm est.) + model; outlet tab thickness (Qualtek drawing silent).
+## Lid batch, from review-lid3 (on b1139c6), still open after v17-lid2
+- clearance_v17 LV set: add ledboard, antenna, button, contactor, relay (ledboard 6.2 mm from outlet).
+- Lid bond lead gets the 150 mm loop like the other lid leads (pcb rev I: 230) - say so in lid-parts/README step 16.
+- Stale /04 outlet text in CONNS comment / lid-parts M2 (now /45, 0.8-2.0 panel, no coat scraping).
+- Inlet-to-coax minimum exactly 6.0 mm: add margin when re-routing.
