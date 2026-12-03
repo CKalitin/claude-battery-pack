@@ -8,7 +8,7 @@ Single source of truth for numbers that more than one lane uses. Only `main-batt
 | Cells | 8 × EVE LF105, **4S2P**, 12.8 V nominal, 210 Ah, 2.69 kWh | cells.md |
 | Voltage window | 10.0–14.6 V; charge CV **14.2 V**, 2-stage, charge inhibit < 2 ℃ | v14-baseline |
 | UV ladder (per cell) | 2.90 V for 5 s: inverter off (remote) first, then GV14 open (firmware) → 2.80 BQ UV (hardware backstop) → 2.60 BQ SHUTDOWN. The 2.75 inverter step was a v14 leftover (agreed with firmware, 2026-12-03) | v14-baseline, firmware 2026-12-03 |
-| DC out | SB175 on the lid, **175 A** continuous; burst **≤ 300 A / 30 s ⚠️** (was "500 A / 30 s": the 250 A MRBF opens in ~10 s nominal at 500 A, guaranteed 30 s carry < ~340 A, Blue Sea 5189 trip curve, audit 2026-12-03); firmware-limited to min(EVE rev E Tables 12–13, fuse curve) | D37 |
+| DC out | SB175 on the lid, **175 A** continuous; burst **≤ 300 A / 30 s** (Chris, MB-21, 3 Dec: "Decision: A") (was "500 A / 30 s": the 250 A MRBF opens in ~10 s nominal at 500 A, guaranteed 30 s carry < ~340 A, Blue Sea 5189 trip curve, audit 2026-12-03); firmware-limited to min(EVE rev E Tables 12–13, fuse curve) | D37 |
 | Main fuse | MRBF 250 A in Blue Sea 5191 | power-train.md |
 | Branch fuses | MRBF on Blue Sea 2151: inverter **50 A**, charger **30 A** | converters.md §4 |
 | Contactor | Gigavac GV141BAX (GV14): round body Ø59.9, 55.7 to the stud seat, M8 studs 26.7 apart; coil 12 V, 3.9 A pick-up ⚠️, 0.23 A hold (2.8 W) | Sensata GV14 datasheet; converters.md §4b |
