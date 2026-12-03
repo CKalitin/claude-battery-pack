@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting: PCBWay audit of BMS T-1P18 + Liam (PCB-18); main-battery to extend lid wire paths to joints for a final re-cut
-Blockers: none (PCBWay/Liam on PCB-18; main-battery lid paths)
-Next step: on PCBWay audit mail: post parts price in PCB-18; on main-battery paths: re-cut lid cables, drop ⚠️ gaps
+Current task: waiting: PCBWay audit T-1P18 + Liam (PCB-18); main-battery: A1 routes + mains-inlet options issue for Chris
+Blockers: none (main-battery checking inlet alternatives before opening the issue; PCBWay/Liam on PCB-18)
+Next step: link cable sheets to main-battery's inlet issue; re-cut lid lengths from the new A1 routes
 
-Last result: 20:55 UTC: PCB-16 answered with LED + BMS mounting CAD views (reviewed); cables rev N (84a6f9f) cut from v17-lid3
+Last result: 21:17 UTC: cables rev O (7c71df9): C15/C17 inlet ends stripped+tinned for Chris to solder (fallback until he decides)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
