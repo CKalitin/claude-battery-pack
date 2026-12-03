@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: lid cables: hold for main-battery's clean run (solder-terminal inlet 6162.0005, all leads +y); waiting on Chris (PCB-18, re-uploads)
+Current task: lid cables: hold for main-battery's clean-run lengths; waiting on Chris (PCB-18, re-uploads); checked 19:55 UTC
 Blockers: Chris: PCB-18, answer PCBWay and re-upload the checked BMS so Liam can decide on sponsoring it?
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
-Last result: cables 758f091 (summary-vs-data text check; inlet tabs measured: PE 10.8 off the row, flags clear 3.6 mm+)
+Last result: cables rev L: C15 = vendor-soldered 6162.0005 inlet assembly (094524b); inlet joint keep-out sent to main-battery
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
