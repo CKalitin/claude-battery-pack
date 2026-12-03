@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: lid parts modelled (snap-in inlet 6162.0025, outlet 739W-X2/04, lid PE bond stud); full run in progress
+Current task: lid parts modelled and clean; waiting on MB-21, MB-22
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
-Next step: clean run; then gold-contact button code (pcb), NTS-400P 12 V no-load row (firmware); wait MB-21, MB-22
-Last result: lid parts run 6: only A1 grazes the 5191 fuse lift-out prism (10 mm3); end moved 3 mm; run 7
+Next step: gold-contact button code for pcb; independent review of the lid batch; lid-bond jumper route; answers on MB-21 (burst), MB-22 (ship-to)
+Last result: lid parts (snap-in inlet 6162.0025 with flag FASTONs, outlet 739W-X2/04, lid PE bond stud) full run CLEAN, tag v17-lid-clean
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

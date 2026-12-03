@@ -35,14 +35,14 @@
    "label": "lid (5052 .063, 6 bends, gloss red, 4 clinch nuts)",
    "qty": 1,
    "p16": 131.28,
-   "f": 0.82,
-   "each": 108.01,
-   "total": 108.01,
+   "f": 0.8,
+   "each": 105.1,
+   "total": 105.1,
    "note": "v16.3 live quote + clinch nuts",
    "ok": "\u26a0\ufe0f",
    "w": 340.2,
    "h": 237.7,
-   "cut": 1764.0,
+   "cut": 1676.0,
    "bends": 6
   },
   {
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1838.8501307427684,
+ "total": 1835.9409098676535,
  "total_area": 1815.9490007815318,
- "total_cut": 1861.751260704005
+ "total_cut": 1855.9328189537755
 }
