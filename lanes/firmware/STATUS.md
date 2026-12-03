@@ -1,4 +1,4 @@
-Current task: reviews running - weld rule (972e42b), dashboard second review, lid-button question draft (fw/spec/ask-button.md); ESP32 build queued for a heavy slot
+Current task: weld-rule review BLOCKER (open-F202 inrush) fixed with pcb's D2 bleed (d117f8d); re-review running; dashboard review 2 and button-question review running; ESP32 build queued
 Blockers: none
-Next step: fold in the three reviews; post the lid-button question to Chris once reviewed; then the other FW questions (close only by button, clear from web, IMD action, auto-off)
-Last result: core 157/0 (mut6 survivors now killed), live 8/0; wiring review addendum fixed (0352681)
+Next step: fold in the re-review, dashboard review 2 and button-question review; post the button question; break run on d117f8d
+Last result: core 167/0, sim 79/0; pcb confirmed D2 (100 k LOAD_P bleed) on rev C as Chris hand-fit
