@@ -83,7 +83,10 @@ static uint8_t inputs_raw(void) {
 /* A 50 us pulse ended by hardware. The RMT channel is made for the pulse and deleted after it: while an RMT channel owns a pin, gpio_set_level does nothing. */
 static void pin_low(int p) { gpio_reset_pin(p); gpio_set_level(p, 0); gpio_set_direction(p, GPIO_MODE_INPUT_OUTPUT); }     /* INPUT_OUTPUT: readback */
 static int h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
-    uint8_t r = 0; bool lower = outs & (OUT_DDSG_HI | OUT_DCHG_HI), valid = false;
+    /* 2026-12-03 (firmware, found building the pack simulator): EVERY pulse that drives a coil FET puts DDSG/DCHG in GPO mode and holds the lower FET low
+       unless commanded. Before, G1/C1 (ESP FET only) ran with DDSG/DCHG still in protection mode (0xAA), which is HIGH on a healthy BQ: Q802/Qr2 conducted,
+       X2 went low and a healthy board failed G1/C1 (and the coil saw a 50 us pulse). Fail-safe, but the self-test could never pass. Not run on hardware. */
+    uint8_t r = 0; bool lower = outs & (OUT_GV14_EN | OUT_CHG_RLY_EN | OUT_DDSG_HI | OUT_DCHG_HI), valid = false;
     if (lower) { if (!pins_cfg(GPO_CFG, GPO_CFG)) { pins_cfg(ALT_CFG, ALT_CFG); return -1; } drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false); drive_lower(outs, true); vTaskDelay(pdMS_TO_TICKS(1)); }
     const rmt_symbol_word_t s = {.level0 = 1, .duration0 = (uint32_t)us * 10, .level1 = 0, .duration1 = 10}; const rmt_transmit_config_t t = {.loop_count = 0}; rmt_encoder_handle_t enc = NULL; rmt_copy_encoder_config_t ec = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&ec, &enc));
     rmt_channel_handle_t g = NULL, y = NULL; if (outs & OUT_GV14_EN) g = chan(P_GV14_EN); if (outs & OUT_CHG_RLY_EN) y = chan(P_CHG_RLY);

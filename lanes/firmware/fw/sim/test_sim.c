@@ -1,0 +1,76 @@
+/* Host tests on the pack simulator (plan phase 2): the existing boot self-test, unchanged, against a physical model.
+   make && ./test_sim */
+#include "pack_sim.h"
+#include <stdio.h>
+#include <math.h>
+
+static int n, fails;
+#define CHECK(name, cond) do { n++; if (!(cond)) { fails++; printf("FAIL %s (%s:%d)\n", name, __FILE__, __LINE__); } } while (0)
+
+static void boot(pack_sim_t *s, st_report_t *r, int *close_ok) { st_hal_t h = sim_hal(s); st_boot(&h, r); *close_ok = st_close_allowed(&h, r); }
+
+int main(void) {
+    pack_sim_t s; st_report_t r; int ok;
+
+    sim_init(&s); boot(&s, &r, &ok);
+    CHECK("healthy: no fault", !r.latched && r.fault == E_NONE);
+    CHECK("healthy: close allowed", ok);
+    { static const st_id_t must[] = {ST_B0, ST_B1a, ST_B1, ST_B2, ST_G0, ST_G1, ST_G2, ST_G3, ST_G4, ST_C0, ST_C1, ST_C2, ST_C3, ST_C4, ST_B1b, ST_P1, ST_P2, ST_P4, ST_P3, ST_V1, ST_I1r};
+      for (size_t i = 0; i < sizeof must / sizeof *must; i++) { if (r.r[must[i]] != ST_PASS) printf("  healthy: %s = %d\n", st_name(must[i]), r.r[must[i]]); CHECK("healthy: every boot check passes", r.r[must[i]] == ST_PASS); } }
+    CHECK("healthy: IMD stays not_tested when uncalibrated", r.r[ST_M2] == ST_NOT_TESTED);
+    CHECK("boot never closes the GV14", s.gv14_closes == 0);
+    CHECK("pulses <= 50 us", s.max_pulse_us <= 50);
+    CHECK("precharge charged LOAD+ to B+ - 1 V", s.load_v >= s.pack_v - 1.0);
+    CHECK("R911 energy bounded (<= 10.7 J per attempt)", s.r911_mj <= 10700);
+    printf("  healthy boot: %u ms, R911 %d mJ, LOAD+ %.2f V of %.2f V\n", s.now_ms, s.r911_mj, s.load_v, s.pack_v);
+
+    struct { const char *name; int *field; int val; st_code_t code; } F[] = {
+        {"Q801 shorted", &s.q801, FET_SHORT, E_GV14}, {"Q802 shorted", &s.q802, FET_SHORT, E_GV14}, {"Q801 open", &s.q801, FET_OPEN, E_GV14},
+        {"GV14 coil open", &s.gv14_coil_open, 1, E_GV14}, {"relay upper shorted", &s.qr1, FET_SHORT, E_RLY}, {"relay lower shorted", &s.qr2, FET_SHORT, E_RLY},
+        {"relay coil open", &s.rly_coil_open, 1, E_RLY}, {"Q901 shorted", &s.q901, FET_SHORT, E_PRE}, {"Q902 shorted", &s.q902, FET_SHORT, E_PRE},
+        {"pump coupling shorted (P4)", &s.pump_dc_coupled, 1, E_PUMP}, {"Q901 open", &s.q901, FET_OPEN, E_PRE}, {"K1101 relay missing but expected", &s.k1101_fitted, 0, E_INV},
+    };
+    for (size_t i = 0; i < sizeof F / sizeof *F; i++) {
+        sim_init(&s); *F[i].field = F[i].val;
+        boot(&s, &r, &ok);
+        if (r.fault != F[i].code || ok) printf("  %s: fault %s, close %d\n", F[i].name, st_code_name(r.fault), ok);
+        CHECK(F[i].name, r.latched && r.fault == F[i].code && !ok);
+        if (F[i].field == &s.q801 && F[i].val == FET_SHORT) {
+            /* physics: shorted Q801 + healthy BQ (DDSG high) closes the GV14 at power-up, with no precharge (bench-checks "ESP32 AND no fault").
+               FINDING 2026-12-03: the boot test latches E_GV14 but st_needs_bq_shutdown() is true only for E_X2, so nothing opens it. */
+            CHECK("Q801 short: GV14 closed uncommanded (hardware)", s.gv14_closed);
+            CHECK("Q801 short: KNOWN GAP - boot fault does not ask for BQ SHUTDOWN", !st_needs_bq_shutdown(r.fault));
+        } else CHECK("no boot fault closes the GV14", s.gv14_closes == 0);
+    }
+    sim_init(&s); s.otp_reg12 = 0x0D; boot(&s, &r, &ok);
+    CHECK("old OTP: E_OTP_REG2, no pulse, no close", r.fault == E_OTP_REG2 && s.pulses == 0 && !ok);
+    sim_init(&s); s.bq_silent = 1; boot(&s, &r, &ok);
+    CHECK("BQ silent: latched, no close, no pulse", r.latched && !ok && s.pulses == 0);
+    sim_init(&s); s.ntc_open[1] = 1; boot(&s, &r, &ok);
+    CHECK("open NTC: E_RANGE", r.fault == E_RANGE && !ok);
+
+    /* physics sanity, for the runtime core (phase 3) */
+    sim_init(&s); { st_hal_t h = sim_hal(&s); int t = 0;
+      h.set(h.ctx, OUT_Q901, true);
+      while (s.load_v < s.pack_v - 1.0 && t < 1000) { if (t % 40 == 0) h.set(h.ctx, OUT_PUMP_RUN, true); sim_step(&s, 1); t++; }
+      h.set(h.ctx, OUT_Q901 | OUT_PUMP_RUN, false);
+      printf("  precharge 4.7 mF to B+ - 1 V: %d ms (power-train.md expects < 500 ms)\n", t);
+      CHECK("precharge completes < 500 ms", t < 500);
+      h.set(h.ctx, OUT_GV14_EN, true); sim_step(&s, 25);
+      CHECK("GV14 closes with GV14_EN and DDSG (no fault) after the 20 ms operate time", s.gv14_closed);
+      s.load_a = 100; sim_step(&s, 1000);
+      CHECK("load current flows when closed", fabs(s.current_a - 100) < 1);
+      h.set(h.ctx, OUT_GV14_EN, false); sim_step(&s, 13);
+      CHECK("GV14 opens within 12 ms of GV14_EN low", !s.gv14_closed);
+      s.q801 = FET_SHORT; sim_step(&s, 25);
+      CHECK("shorted Q801 closes the GV14 uncommanded (firmware can only detect it)", s.gv14_closed);
+      for (int c = 0; c < 4; c++) { s.cell_soc[c] = 0.0; }
+      s.load_a = 0; sim_step(&s, 2100);
+      CHECK("BQ CUV after 2 s drops DDSG and opens the GV14 even with Q801 shorted", !s.ddsg_high && !s.gv14_closed && s.alert_low); }
+    sim_init(&s); s.load_fuse_open = 1; { st_hal_t h = sim_hal(&s); h.set(h.ctx, OUT_Q901 | OUT_PUMP_RUN, true); sim_step(&s, 10);
+      printf("  open load fuse: LOAD+ %.2f V after 10 ms (gate 16 needs this to look different from a charging bus)\n", s.load_v);
+      CHECK("open load fuse reads full almost at once", s.load_v > s.pack_v - 1.0); }
+
+    printf("%d checks, %d failures\n", n, fails);
+    return fails != 0;
+}
