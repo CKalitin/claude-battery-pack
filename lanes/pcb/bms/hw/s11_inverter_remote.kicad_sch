@@ -2112,7 +2112,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8995f7ed-c555-5756-b914-3078b92c5f95")
 		(property "Reference" "K1101"
 			(at 160.02 46.23 90)
