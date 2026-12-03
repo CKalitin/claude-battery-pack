@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: lid parts (helper main-battery-lid-parts) to unblock 6 harness drawings; waiting on Amy (MB-5) and inverter sellers (MB-6).
+Current task: independent review pass 11 of my recent work (helper running); lid parts helper running.
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
 Next step: Post WI Automation answer in MB-6; lid and body_half_A live quotes if useful.
 Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
