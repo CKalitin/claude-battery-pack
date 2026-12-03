@@ -18,4 +18,19 @@ config BMS_K1101_FITTED
     help
         Rev C boards ship with K1101 left off (PCB-19, Chris hand-fits it). With it off, the self-test must not drive
         INV_SET/RESET or run check V1, or V1 would latch E_INV and block the contactor. Turn this on after fitting K1101.
+config BMS_CORE_BENCH
+    bool "Runtime safety core drives the contactor (BENCH ONLY)"
+    default n
+    help
+        Runs pc_step (core/pack_core.c) every 10 ms and lets it drive GV14_EN, PRE_EN1, the pump and the charger relay.
+        Bench only, with pcb's bench-checks.md "Bench setup for any close attempt" (>= 0.5 mF on LOAD+, inverter disconnected
+        without K1101, current-limited supply). Off: the board runs the self-test and closes nothing.
+        Lid button with it on: short press = close when ready, open when closed; long press = clear a latched fault (as before);
+        the off hold opens first and shuts down only once open. ⚠️ Button meanings are a draft for Chris (FW-1).
+config BMS_SHUNT_SIGN
+    int "Shunt sign: +1 if the module reports discharge as positive, -1 otherwise"
+    range -1 1
+    default 1
+    help
+        ⚠️ Not known until the bench (tesla-shunt.md). The core wants + = discharge. Check with a known load before any close.
 endmenu

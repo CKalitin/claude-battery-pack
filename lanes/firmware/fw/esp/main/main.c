@@ -7,6 +7,7 @@
 #include "st_button.h"
 #include "st_web.h"
 #include <stdio.h>
+#include <string.h>
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
@@ -28,6 +29,39 @@ static SemaphoreHandle_t s_mx;                                              /* g
 static st_report_t s_pub; static st_log_t s_lg; static st_web_info_t s_info, s_mine;   /* s_mine: main task only, copied to s_info under the lock */
 static st_cmd_t s_cmd; static uint8_t s_in; static bool s_req;
 static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
+#if CONFIG_BMS_CORE_BENCH
+/* Runtime safety core, BENCH ONLY (Kconfig BMS_CORE_BENCH, default off). Not run on hardware yet (2026-12-03). Spec: ../../spec/runtime-safety.md.
+   One pc_step every 10 ms from the main task; the self-test monitor (1 Hz) is told what the core commands, so it judges the coil node against it. */
+#include "pack_core.h"
+#include "pc_temp.h"
+#ifdef CONFIG_BMS_K1101_FITTED
+#define K1101 true
+#else
+#define K1101 false
+#endif
+int hal_ac_mv(void); bool hal_pump_ms(int ms);
+static pc_t s_core; static uint8_t s_core_outs; static int64_t s_core_t_cmd;           /* last outputs and when they changed (st_monitor's ms_since_cmd) */
+static bool s_bq_dsg, s_bq_chg, s_bq_any;                                               /* latest Safety Status class, from the loop below */
+#define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
+static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
+static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
+    st_sample_t sm; memset(&sm, 0, sizeof sm); const bool ok = h->sample(h->ctx, &sm); int ma = 0; bool oc = false; const bool sh = h->shunt(h->ctx, &ma, &oc);
+    const uint8_t in = h->inputs(h->ctx); const int ac = hal_ac_mv();
+    pc_in_t x = {.now_ms = now_ms(), .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = ma * CONFIG_BMS_SHUNT_SIGN,
+                 .x2_low = !(in & IN_SNS_GV14), .bq_dsg_fault = s_bq_dsg, .bq_any = s_bq_any, .bq_chg_stop = s_bq_chg, .soc_pct = -1 /* no SOC estimator yet: 0.75C limit */,
+                 .selftest_ok = !r->latched, .close_press = close && st_close_allowed(h, r), .off_press = off, .ac_sense = ac >= AC_PRESENT_MV,
+                 .rly_driven = !(in & IN_SNS_RLY), .k1101_fitted = K1101};
+    for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i];
+    for (int i = 0; i < 3; i++) x.cell_dc[i] = sm.ntc_mv[i] < 0 ? PC_T_BAD : pc_dc_from_bq_dk(sm.ntc_mv[i] + 2231);   /* hal stores BQ 0.1 K as dk - 2231 (ntc_mv_of_bq) */
+    for (int i = 3; i < 5; i++) x.cell_dc[i] = sm.ntc_mv[i] < 0 ? PC_T_BAD : pc_dc_from_esp_mv(sm.ntc_mv[i]);
+    x.board_dc = sm.ntc_mv[5] < 0 ? PC_T_BAD : pc_dc_from_esp_mv(sm.ntc_mv[5]);
+    if (r->latched && core_active()) x.selftest_ok = false;                             /* any self-test latch opens the core too (E_BOOT) */
+    const pc_out_t o = pc_step(&s_core, &x);
+    pc_apply(h, o);
+    if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
+    const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); if (own != s_core_outs) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
+}
+#endif
 
 size_t bms_status(char *o, size_t n) { xSemaphoreTake(s_mx, portMAX_DELAY); size_t k = st_status_json(&s_pub, &s_info, o, n); xSemaphoreGive(s_mx); return k; }
 size_t bms_log(char *o, size_t n) { static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int c = s_lg.ready ? st_log_list(&s_lg, e) : 0; size_t k = st_log_json(e, c, o, n); xSemaphoreGive(s_mx); return k; }
@@ -59,6 +93,9 @@ void app_main(void) {
         for (int i = 0; i < 100 && !early; i++) {                              /* 10 ms button poll; 100 ms BQ ping and ALERT poll between the 1 Hz checks; reads are CRC checked */
             vTaskDelay(pdMS_TO_TICKS(10) ? pdMS_TO_TICKS(10) : 1);
             st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e != BTN_NONE) ev = e;
+#if CONFIG_BMS_CORE_BENCH
+            core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY, (e == BTN_SHORT || e == BTN_OFF) && core_active());
+#endif
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
         }
         hal_bq_alarm_mask();                                                    /* re-assert 0xC000 every loop: a BQ reset reloads 0xF800 (pcb review M2) */
@@ -72,9 +109,19 @@ void app_main(void) {
             al_ok = hal_bq_alarm_read(&al, ss);
             const st_bq_class_t q = al_ok ? st_bq_class(ss[0], ss[1], ss[2]) : ST_BQ_DSG_FAULT;
             if (q == ST_BQ_DSG_FAULT) dsg_fault = true;
-            else { h.set(h.ctx, OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false); hal_bq_alarm_clear(al); }   /* charge stop. A standing bit does not re-latch (latches on the rising edge, TRM 6.6): hence the read every loop */
+            else if (q == ST_BQ_CHG_STOP) { h.set(h.ctx, OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false); hal_bq_alarm_clear(al); }   /* was every loop: harmless with nothing driving, wrong with the core */
+            else hal_bq_alarm_clear(al);
+#if CONFIG_BMS_CORE_BENCH
+            s_bq_dsg = q == ST_BQ_DSG_FAULT; s_bq_chg = q == ST_BQ_CHG_STOP; s_bq_any = !al_ok || ss[0] || ss[1] || ss[2];
+#endif   /* charge stop. A standing bit does not re-latch (latches on the rising edge, TRM 6.6): hence the read every loop */
         }
-        const st_cmd_t k = {.bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);
+#if CONFIG_BMS_CORE_BENCH
+        if (s_core_t_cmd > t0) t0 = s_core_t_cmd;                               /* the core's last output change restarts the settle and weld grace */
+        const st_cmd_t k = {.gv14 = s_core_outs & OUT_GV14_EN, .pre = s_core_outs & OUT_Q901, .chg_rly = s_core_outs & OUT_CHG_RLY_EN, .bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)};
+#else
+        const st_cmd_t k = {.bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)};
+#endif
+        const st_code_t c = st_monitor(&h, &r, k);
         if (c != E_NONE && c != logged) {
             int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc);
             int32_t v[4] = {ma, oc, r.shunt_misses, 0};
@@ -83,6 +130,10 @@ void app_main(void) {
             if (c == E_BQ && al_ok) hal_bq_alarm_clear(al);                    /* BQ latch cleared after the log; firmware latch E_BQ stays until re-qualified */
         }
         if (st_needs_bq_shutdown(r.fault) && h.bq_shutdown) h.bq_shutdown(h.ctx);   /* logged first (spec 5); RETRIED every loop while E_X2 stands (spec review MAJOR 5: bench I6 may show one try isn't enough) */
+#if CONFIG_BMS_CORE_BENCH
+        if (core_active()) t_retry = esp_timer_get_time();                     /* the self-test precharge retry never runs while the core is using the contactor */
+        if (s_core.state == PC_FAULT && s_core.fault != logged) { const int32_t v[4] = {s_core.fault, 0, 0, 0}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)s_core.fault, v); xSemaphoreGive(s_mx); logged = s_core.fault; printf("core fault %s: %s\n", st_code_name(s_core.fault), s_core.why); }
+#endif
         if (esp_timer_get_time() - t_retry >= 60000000 && (t_retry = esp_timer_get_time(), st_retry_precharge(&h, &r))) { t0 = esp_timer_get_time(); st_summary(&r, buf, sizeof buf); printf("precharge retry: %s\n", buf); }   /* spec 4: about once a minute while P1..P3 are untested */
         const uint8_t in = h.inputs(h.ctx);
         xSemaphoreTake(s_mx, portMAX_DELAY); s_cmd = k; s_in = in; bool req = s_req; s_req = false; xSemaphoreGive(s_mx);
@@ -90,12 +141,23 @@ void app_main(void) {
             static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int n = s_lg.ready ? st_log_list(&s_lg, e) : 0; xSemaphoreGive(s_mx);
             s_mine.shown = st_btn_fault(&r, n ? &e[n - 1] : NULL); show_until = (now_ms() + BTN_SHOW_MS) | 1; printf("button: last fault %s\n", st_code_name(s_mine.shown));
         }
+#if CONFIG_BMS_CORE_BENCH
+        if (req && core_active()) { printf("/selftest refused: contactor in use (%s)\n", pc_state_name(s_core.state)); req = false; }
+        if (ev == BTN_OFF && core_active()) { printf("button: off, opening first; hold again to shut down\n"); ev = BTN_NONE; }
+#endif
         bool rerun = req && !r.latched;                                       /* HTTP never clears a latch or re-runs over one (spec §7; fixes review M2) */
         if (req && r.latched) printf("/selftest refused: fault %s latched, long press needed\n", st_code_name(r.fault));
         if (ev == BTN_LONG) {                                                  /* spec 1.5: a latched fault needs a long press; E_BQ only once every cell is >= 3.00 V. The log keeps it */
+#if CONFIG_BMS_CORE_BENCH
+            if (!r.latched && s_core.state == PC_FAULT) { bq_latch_clear(); printf(pc_clear(&s_core) ? "button: core fault cleared\n" : "button: core fault E_X2 not clearable\n"); } else
+#endif
             if (!r.latched) printf("button: long press, nothing latched\n");
             else if (st_selftest_allowed(in, k) != ST_REQ_OK) printf("button: clear refused, %s\n", st_req_name(st_selftest_allowed(in, k)));
-            else if (bq_latch_clear() && st_clear_checked(&h, &r, true)) { printf("button: fault cleared, self-test again\n"); rerun = true; }
+            else if (bq_latch_clear() && st_clear_checked(&h, &r, true)) { printf("button: fault cleared, self-test again\n"); rerun = true;
+#if CONFIG_BMS_CORE_BENCH
+                if (!pc_clear(&s_core)) printf("button: core fault %s not clearable (E_X2)\n", st_code_name(s_core.fault));
+#endif
+            }
             else printf("button: clear refused (E_BQ: a cell is below 3.00 V, or no sample)\n");
         }
         if (rerun) {                                                           /* /selftest or a cleared fault: only with the contactor open, checked again here */

@@ -6,7 +6,7 @@
 #define PACK_CORE_H
 #include <stdbool.h>
 #include <stdint.h>
-#include "../selftest/selftest.h"
+#include "selftest.h"                 /* -I../selftest (sim Makefile); copied flat in the ESP build */
 
 typedef enum { PC_READY = 0, PC_PRE_GATE, PC_PRE_WAIT, PC_PRECHARGE, PC_CLOSING, PC_CLOSED, PC_INV_OFF, PC_OPENING, PC_FAULT } pc_state_t;
 

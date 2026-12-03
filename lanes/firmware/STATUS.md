@@ -1,4 +1,4 @@
-Current task: charging reviews 1 and 2 fully folded in (c801611, core 149/0); next: break run on current code, then ESP32 wiring (bench-only switch)
+Current task: safety core wired into the ESP32 loop behind CONFIG_BMS_CORE_BENCH (default off); pio build SUCCESS with it on (82.1 % flash); independent review next
 Blockers: none
-Next step: rerun mutate_core on c801611 when mut5 ends; wire pc_step into the ESP32 loop behind a Kconfig switch (default off); fresh review of that
-Last result: charge re-review (0 blockers, 1 major: button off order) fixed + its item 8; dashboard draft 1 (c24cefa)
+Next step: review of the ESP32 wiring (fresh reviewer); build with the switch off; break run mut6 on c801611 running
+Last result: charge reviews 1+2 folded in (core 149/0, sim 79/0, temp 14/0, selftest 173/0)
