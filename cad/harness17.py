@@ -248,7 +248,7 @@ def build(solids=True):
 
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
     pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),
-           (150.0, 50.0, 294.0), (150.0, 38.0, 299.0), (147.0, 24.0, 305.0), (144.0, 14.5, LID_IN - 31.0)]      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
+           (150.0, 50.0, 294.5), (150.0, 40.0, 295.1), (149.0, 30.0, 295.3), (146.0, 22.0, 300.0), (141.0, 17.0, 305.0), (139.0, 14.5, LID_IN - 31.0)]      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
     rec("A1", "charger C13 -> lid C14 inlet", wire("w_a1_ac_in", pts, 3.3), lid=True)
     pts = [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (135.0, 56.5, 292.5), (140.5, 51.5, 298.5), (141.0, 49.0, LID_IN - t.CONNS["outlet_nema515"][4])]
     rec("A2", "inverter CN500 -> lid NEMA 5-15R", wire("w_a2_ac_out", pts, 3.3), lid=True)
@@ -259,7 +259,7 @@ def build(solids=True):
     p["pe_ring"] = ring_m
     p["w_pe_barrel"] = cyl_y(xi - 1.9, 62.0, 68.0, z, 2.4)
     to_out = [(xi - 1.9, 62.0, z - 1.5), (165.0, 54.0, 305.0), (162.0, 50.0, 292.0), (154.0, 54.0, 285.0), (148.0, 58.0, 291.0), (147.0, 52.0, LID_IN - t.CONNS["outlet_nema515"][4])]
-    to_in = [(xi - 1.9, 62.0, z + 1.5), (158.0, 50.0, 306.0), (150.0, 30.0, 307.0), (136.0, 14.5, LID_IN - 31.0)]      # PE flag FASTON, sideways
+    to_in = [(xi - 1.9, 62.0, z + 1.5), (158.0, 50.0, 306.0), (157.0, 22.0, 306.0), (147.0, 14.5, LID_IN - 31.0)]      # PE flag FASTON, sideways
     rec("A3", "PE: inlet -> chassis lug", wire("w_a3_pe_in", to_in, 1.45), lid=True)
     rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True)
     if solids:
