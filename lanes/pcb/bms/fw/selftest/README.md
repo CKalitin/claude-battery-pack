@@ -114,3 +114,7 @@ The press that woke the board is ignored until released.
 - USB console JSON once per second on request: not done.
 - Off: SHUTDOWN behaviour (REG1 drop, ESP32 brown-out) and whether TS2 re-wakes on release need bench I6.
 - Not run: Wi-Fi coexistence with the RMT pulses and SPI timing; a self-test requested over HTTP runs the full `st_boot` (incl. P3, which charges LOAD+), with the radio on, unlike the first boot.
+
+## 2026-12-03: K1101 not fitted (PCB-19)
+- Rev C boards ship without K1101 (Chris hand-fits it). New option `CONFIG_BMS_K1101_FITTED` (esp/main/Kconfig.projbuild, default off): when off, `hal_esp` passes no inverter command, so check V1 stays not_tested and nothing latches (independent review B1: with the relay missing, V1 would latch E_INV and block the contactor). Turn it on after fitting K1101.
+- Host test "K1101 absent must leave V1 untested and close allowed": 168 checks, 0 failures. ESP32 build (PlatformIO, Python 3.12, src/ layout as in the README) SUCCESS with the option off.
