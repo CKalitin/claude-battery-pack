@@ -5,14 +5,14 @@
    "label": "body_half_A (5052 .063, gloss red, 8 M4 taps)",
    "qty": 1,
    "p16": 165.85,
-   "f": 0.89,
-   "each": 148.42,
-   "total": 148.42,
+   "f": 0.9,
+   "each": 148.89,
+   "total": 148.89,
    "note": "v16.3 live quote + taps",
    "ok": "\u26a0\ufe0f",
    "w": 421.7,
    "h": 434.4,
-   "cut": 2148.0,
+   "cut": 2161.0,
    "bends": 12
   },
   {
@@ -20,14 +20,14 @@
    "label": "body_half_B (5052 .063, gloss red, 6 M4 taps)",
    "qty": 1,
    "p16": 141.45,
-   "f": 0.86,
+   "f": 0.87,
    "each": 141.45,
    "total": 141.45,
    "note": "live SCS guest quote 2026-12-02 (D56 height): 10 bends, deburr, gloss red powder; 6 M4 taps NOT added \u26a0\ufe0f",
    "ok": "\u2713",
    "w": 362.1,
    "h": 386.4,
-   "cut": 1827.0,
+   "cut": 1836.0,
    "bends": 10
   },
   {
@@ -36,13 +36,13 @@
    "qty": 1,
    "p16": 131.28,
    "f": 0.82,
-   "each": 107.97,
-   "total": 107.97,
+   "each": 108.01,
+   "total": 108.01,
    "note": "v16.3 live quote + clinch nuts",
    "ok": "\u26a0\ufe0f",
    "w": 340.2,
    "h": 237.7,
-   "cut": 1763.0,
+   "cut": 1764.0,
    "bends": 6
   },
   {
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1838.356769529622,
+ "total": 1838.8501307427684,
  "total_area": 1815.9490007815318,
- "total_cut": 1860.7645382777123
+ "total_cut": 1861.751260704005
 }
