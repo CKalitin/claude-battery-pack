@@ -24,6 +24,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   lid closest hole edge to a bend centre line: 7.2 mm (need >= 6.0) OK
   lid closest slot edge to a bend centre line: 8.0 mm OK
   lid U-channel 2:1: base 136 vs 2 x leg 84 OK
+  lid hardware (FH-M3 stud) centre to nearest cut-out: 8.28 mm (SCS >= 6.35) OK
   copper pack+ 5191 hole: edge 8.0 mm from the bend centre (rule used >= 8) OK
   copper pack- node-A hole: edge 9.0 mm from the bend centre (rule used >= 8) OK
   copper strap: foot flange 18.2, top flange 33.9 mm (min .471in = 12.0) OK; joggle height 27.3 mm (SCS .506-3.75in = 12.9-95) OK
