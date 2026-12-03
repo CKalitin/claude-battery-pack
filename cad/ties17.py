@@ -45,7 +45,7 @@ def place():
     obs = []
     for f in glob.glob(os.path.join(HERE, "out_tower17", "stl", "*.stl")):
         n = os.path.basename(f)[:-4]
-        if n in D or n.startswith(("tie_", "lid", "panel_in", "panel_out", "panel_push", "screws_panel", "screws_lid", "body_half", "cell")) and not n.startswith("lid"): continue
+        if n in D or n.startswith(("tie_", "lid", "screws_panel", "screws_lid", "body_half", "cell")) and not n.startswith("lid"): continue
         r = vtk.vtkSTLReader(); r.SetFileName(f); r.Update(); b = r.GetOutput().GetBounds()
         if b[5] < 235: continue
         d = vtk.vtkImplicitPolyDataDistance(); d.SetInput(r.GetOutput()); obs.append((n, b, d))
