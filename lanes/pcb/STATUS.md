@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-19 waits on NextPCB pricing the BMS parts; flex tip thickness needs NextPCB's written confirmation before paying (will need Chris's OK for any message)
+Current task: overnight DFM check of BMS, LED, flex and cables (3 independent reviewers running, adversarial pass next); results to main-battery for its morning issue
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 

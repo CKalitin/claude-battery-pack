@@ -98,6 +98,7 @@
 | 94 | "If next, 2, if Way, 5. Send email to liam" | typed by Chris on issue PCB-18, 2026-12-03 | Liam email sent as drafted; NextPCB re-quote BMS and LED at 2 assembled after PCB-19 review; PCBWay BMS at 5 | pcb | email sent; re-quote pending |
 | 95 | "IT IS NOT MY JOB TO CATCH THESE ISSUES. YOU HAVE REVIEW AGENTS FOR THAT." | Chris on MB-17, relayed by ops 2026-12-03 | fresh reviewer before anything is shown as ready or asked; PCB-16 and PCB-19 pulled back until reviewed | pcb | applying |
 | 96 | "No parts that can’t be manufactured can be part of design trades like this. … ensuring parts are manufacturable before making decisions is critical." | Chris on MB-17, relayed by ops 2026-12-03 | near ordering, every option shown to him passes the fab's DFM review and an independent review first (PCB-19 waits for NextPCB's review of the BMS) | pcb | applying |
+| 97 | overnight manufacturability check of the whole pack (Chris via ops, 3 Dec): boards, flex, cables vs real fab rules; BOM/CPL vs stock and footprints; hand-fit parts; independent reviewers then adversarial pass; fix and automate; results to main-battery | ops, 2026-12-03 | three reviewers + adversarial pass, fixes, new automated checks, summary to main-battery | pcb | running |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
