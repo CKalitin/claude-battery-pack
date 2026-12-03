@@ -5,7 +5,7 @@ Every run first proves each check fires on a planted fault (selftest), then runs
 stops the run before a file is written. sheets/Cxx.pdf are always written; all_cables.pdf + bom.csv only pass the gate."""
 import csv, textwrap, os, collections, re, sys, copy, math, datetime, subprocess, hashlib, argparse
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-REV = "H"   # H = C16 outlet Qualtek 739W-X2/45 (IDC, 14 AWG solid only; main-battery pick): 14 AWG solid tails <= 60 from the IDC slots, Molex 19164-0043 Perma-Seal step-down splices on L/N, ground tail + C16 FG + C17 outlet PE in one closed-end splice; fit check knows solid/stranded and mixed splices (2026-12-03). G = C16 outlet search (no 0.8 mm-tab snap-in 5-15R found): 739W-X2/04 kept with a BENCH pull-test + panel-range note (2026-12-03). F = inlet Schurter 6162.0010 (1061), outlet tab 4.8 x 0.4 (Qualtek rev C detail) -> TE .187 x .020 receptacles 2-520182-2 / 3-520151-2, tab thickness check, flag-lead-vs-tab-plane check (2026-12-03). E = C15/C17 inlet ends on TE 2-520128-2 90 deg flag receptacles (route A1/A3 v17-lid-clean), receptacle-orientation check, A1/A3 lengths from harness17_paths.json (2026-12-03). D = lid parts (Schurter 6162.0025 inlet, Qualtek 739W-X2/04 outlet, E-Switch PV1F240SS button soldered), lid PE bond, FASTON tab-size check (2026-12-03). C = C = W3 on conductor length, min-length check, B+ 150 (2026-12-03). B = bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
+REV = "I"   # I = lid leads re-cut in one pass from main-battery tag v17-lid-reviewed (b1139c6, 2026-12-03, lid closed) cad/harness17_paths.json: A1 128.6 (+10 flag tails), A2 48.9, A3 63.8 / 87.4 / 28.7, H4 93.8; PE splice moved to the chassis PE lug (5 x 18 AWG) with a 60 mm jumper to the M4 ring; lid stud (160.5, 60); A1 flag leads now leave along -x / +x (C15 conflict closed); C15 PE route PENDING (2026-12-03). H = C16 outlet Qualtek 739W-X2/45 (IDC, 14 AWG solid only; main-battery pick): 14 AWG solid tails <= 60 from the IDC slots, Molex 19164-0043 Perma-Seal step-down splices on L/N, ground tail + C16 FG + C17 outlet PE in one closed-end splice; fit check knows solid/stranded and mixed splices (2026-12-03). G = C16 outlet search (no 0.8 mm-tab snap-in 5-15R found): 739W-X2/04 kept with a BENCH pull-test + panel-range note (2026-12-03). F = inlet Schurter 6162.0010 (1061), outlet tab 4.8 x 0.4 (Qualtek rev C detail) -> TE .187 x .020 receptacles 2-520182-2 / 3-520151-2, tab thickness check, flag-lead-vs-tab-plane check (2026-12-03). E = C15/C17 inlet ends on TE 2-520128-2 90 deg flag receptacles (route A1/A3 v17-lid-clean), receptacle-orientation check, A1/A3 lengths from harness17_paths.json (2026-12-03). D = lid parts (Schurter 6162.0025 inlet, Qualtek 739W-X2/04 outlet, E-Switch PV1F240SS button soldered), lid PE bond, FASTON tab-size check (2026-12-03). C = C = W3 on conductor length, min-length check, B+ 150 (2026-12-03). B = bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
 DATE = datetime.date.today().isoformat()
 
 # ---------------------------------------------------------------- wire classes (one UL style per class)
@@ -66,8 +66,8 @@ TERMS = {
                src="as BSD_14 (Molex 191640043 part page 2026-12-03)", off=(8.0, 14.0), off_src="⚠️ estimate, as BSD_14"),
  "SPL_G": dict(d="outlet-ground closed-end splice, 14-10 AWG class (14 solid + 2 x 18), adhesive-lined shrink, MPN OPEN", awg=(10, 14), od=(0, 4.0), a=None, datum="splice",
                mix=(14, 18, 18), cond="any", src="class spec, vendor proposes MPN; 1 x 14 + 2 x 18 = 7,360 CM inside 14-10 (4,110-10,380)", off=(10.0, 16.0), off_src="⚠️ estimate, as SPL_PE"),
- "SPL_PE": dict(d="PE splice: insulated closed-end splice, 4 x 18 AWG (14-10 AWG class), MPN OPEN", awg=(10, 14), od=(0, 4.0),
-               a=None, datum="splice", nwire=4, src="class spec, vendor proposes MPN", off=(10.0, 16.0), off_src="⚠️ estimate: closed-end splice, closed tip to barrel mouth, MPN open"),
+ "SPL_PE": dict(d="PE splice: insulated closed-end splice, 5 x 18 AWG (14-10 AWG class), MPN OPEN", awg=(10, 14), od=(0, 4.0),
+               a=None, datum="splice", nwire=5, src="class spec, vendor proposes MPN; 5 x 18 AWG = 8,120 CM inside 14-10 (4,110-10,380)", off=(10.0, 16.0), off_src="⚠️ estimate: closed-end splice, closed tip to barrel mouth, MPN open"),
  "SOLDER": dict(d="soldered to the switch's own solder lug (E-Switch PV1 '2 - Solder' terminal), adhesive-lined heat shrink over each lug; no receptacle", awg=None, od=None, a=None, datum="lug",
                src="E-Switch PV1 datasheet 8.27.2025 p.1 order code (terminal 2 = solder); lug hole size and wire range not stated", off=(0.0, 5.0), off_src="⚠️ estimate: 0-5 mm of wire through and around the lug"),
  "PART": dict(d="part (own lead, as supplied)", awg=None, od=None, a=None, datum="part", src="-", off=(0.0, 0.0), off_src="part lead as supplied: datum is the lead itself"),
@@ -94,7 +94,7 @@ STUD_SRC = {
  "BMS H201":            dict(size="M3", pack_pos=False, src="lanes/pcb/bms/hw/bms.kicad_pcb H201: MountingHole 3.2 mm M3, drill 3.2"),
  "rear-plate -y top screw":  dict(size="M4", pack_pos=False, src="spec/interface.md IMD chassis reference row (D44); ⚠️ docs/bom.md l.106 lists nylon M4 top screws for bays: an earth bond needs a metal screw"),
  "front-plate +y top screw": dict(size="M4", pack_pos=False, src="docs/harnesses.md A3 (D44); ⚠️ same nylon-screw question as above"),
- "lid PE flush stud":        dict(size="M3", pack_pos=False, src="main-battery cad/tower17.py LID_BOND (118, 0) + docs/lid-parts.md 2026-12-03: PEM FH-M3-10 flush stud; ⚠️ SCS stud spec unread"),
+ "lid PE flush stud":        dict(size="M3", pack_pos=False, src="main-battery cad/tower17.py l.338 LID_BOND (160.5, 60.0) (tag v17-lid-reviewed, b1139c6) + docs/lid-parts.md 2026-12-03: PEM FH-M3-10 flush stud; ⚠️ SCS stud spec unread"),
 }
 # FASTON tabs on parts: every FASTON receptacle must name the tab it goes on, and its size must match that tab (chk_tab).
 # ok=False: size from the maker but the thickness is not dimensioned (blocks release, not a budget quote).
@@ -107,8 +107,8 @@ TAB_SRC = {
 }
 # Receptacle orientation the model route demands at an end (chk_orient). path / length from main-battery cad/harness17_paths.json.
 ROUTE_SRC = {
- "A1 inlet L/N": dict(orient="flag", exit="y",  path="w_a1_ac_in", length=126.5, src="main-battery cad/harness17.py l.251 (tag v17-lid-clean, 2026-12-03): '90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below'; harness17_paths.json w_a1_ac_in length 126.5"),
- "A3 inlet PE":  dict(orient="flag", exit="y",  path="w_a3_pe_in", length=62.1, src="main-battery cad/harness17.py l.262: 'PE flag FASTON, sideways'; harness17_paths.json w_a3_pe_in length 62.1 (ring to inlet PE tab)"),
+ "A1 inlet L/N": dict(orient="flag", exit="x",  path="w_a1_ac_in", length=128.6, src="main-battery (lead, 2026-12-03) for tag v17-lid-reviewed b1139c6: A1 lands at the inlet's +y side, then L tail -x and N tail +x inside the flag zone (about 10 mm each); harness17_paths.json w_a1_ac_in length 128.6"),
+ "A3 inlet PE":  dict(orient="flag", exit="y",  path="w_a3_pe_in", length=63.8, src="main-battery cad/harness17.py l.258 (v17-lid-reviewed): 'PE flag FASTON, sideways'; harness17_paths.json w_a3_pe_in length 63.8 (PE splice barrel at the chassis lug to the inlet PE tab)"),
 }
 W3_LIMIT = 178.0          # interface.md W3 (2026-12-03): unfused conductor = wire crimp to crimp + board copper <= 178 mm
 MIN_SLACK = 10.0          # min-length check: slack the ordered minimum must leave over route + terminal offsets [mm]
@@ -165,8 +165,9 @@ C("C06", "Inverter remote, J7 (H3)", "PROVISIONAL", H(2, "J7"), "JST XHP-2 (to N
   [W("1","INV_CN301_A","1","S22","white",170,"MFJ","XH",0.01,route=111), W("2","INV_CN301_B","2","S22","brown",170,"MFJ","XH",0.01,route=111)],
   ["Dry contact: polarity does not matter. Mates: NTS-400P-SPEC 2026-03-26.", "22 AWG, not the 20 AWG in harnesses.md H3: SXH-001T-P0.6 takes 22-28 AWG."], "INV REMOTE J7", TIE),
 C("C07", "Lid button, J8 (H4)", "PROVISIONAL", H(2, "J8"), "Switch: E-Switch PV1F240SS (silver, prototype), Ø19, solder lugs; leads soldered",
-  [W("1","BTN","lug 1","S22","blue",310,"MFJ","SOLDER",0.01,extra="incl. 150 loop",route=253), W("2","GND","lug 2","S22","black",310,"MFJ","SOLDER",0.01,extra="incl. 150 loop",route=253)],
-  ["Leads soldered to the switch's two solder lugs (main-battery docs/lid-parts.md 2026-12-03: no receptacles, keeps the button 30 mm deep under the lid). Polarity does not matter (dry contact).",
+  [W("1","BTN","lug 1","S22","blue",300,"MFJ","SOLDER",0.01,extra="incl. 150 loop",route=93.8), W("2","GND","lug 2","S22","black",300,"MFJ","SOLDER",0.01,extra="incl. 150 loop",route=93.8)],
+  ["Length (rev I): H4 button route 93.8 (harness17_paths.json w_h4_btn, v17-lid-reviewed, lid closed) + 50 = 143.8 -> 150 + 150 lid loop = 300.",
+   "Leads soldered to the switch's two solder lugs (main-battery docs/lid-parts.md 2026-12-03: no receptacles, keeps the button 30 mm deep under the lid). Polarity does not matter (dry contact).",
    "The vendor needs the switch (bought by the vendor or consigned): the cable and the switch are one assembly, fitted into the lid through its Ø19 hole before the M19 nut.",
    "Switch: E-Switch PV1F240SS, Ø19 anti-vandal, SPST Off-(On), solder lugs (PV1 datasheet 8.27.2025). MPN for the PROTOTYPE: PV1F240SS (silver contacts; main-battery 2026-12-03). J208 passes only ≈ 0.15 mA when pressed (R419 100 k + BQ TS2 bias), a dry circuit: silver may tarnish and wake intermittently after months. The finished pack gets an in-stock gold-contact Ø19 button (main-battery searching; gold PV1F240SSG has no distributor stock) or the rev D wetting capacitor (rev-d-backlog.md D8); lug hole size / wire range not on the maker sheet (22 AWG assumed to fit)."], "BUTTON J8", TIE+"; 150 mm service loop at the lid end; adhesive-lined heat shrink over each soldered lug"),
 C("C08", "LED board, J5 (H4)", "PROVISIONAL", H(4, "BMS J5"), H(4, "LED board J1"),
@@ -198,31 +199,31 @@ C("C14", "P4 inverter -", "PROVISIONAL", "Anderson 1327G6 black, PP45", "Ring (s
   [W("TB1 black","INV -","node B","P10","black",230,"PP45","R8_10",41,stud=(None,"node B nut"),route=160)],
   ["TB1 not checked on the unit. 261G2-LPBK insulation OD <= 4.45 mm: hence UL3321."], "P4 INV-", "adhesive-lined heat shrink over the ring barrel"),
 C("C15", "A1 mains in, 120 V", "PROVISIONAL", "Lid inlet Schurter 6162.0010 (1061, IEC C14, snap-in, 1.6-2.0 mm panel): L / N / PE 6.3 x 0.8 mm QC tabs (typ 1061 datasheet 21.09.2026 p.4), 90 deg FLAG receptacles; PE via the C17 PE splice", "L-com ACPWRC-C13LR, right-angle C13, screw terminals",
-  [W("L","LINE","L","P18","black",330,"QF63_18","SCREW",5,extra="incl. 150 loop",route=126.5,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None)),W("N","NEUTRAL","N","P18","white",330,"QF63_18","SCREW",5,extra="incl. 150 loop",route=126.5,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None)),
-   W("PE","EARTH","PE","P18","green/yellow",350,"SPL_PE","SCREW",5,extra="incl. 150 loop",route=147,bom_skip=(True,False))],
-  ["MAINS. Inlet Schurter 6162.0010, type 1061 (main-battery lid review 2026-12-03; was 6162.0025 type 6010), panel 1.6-2.0 mm, cutout 29.6 x 19.4 (1061 datasheet 21.09.2026 p.2). Its PE tab takes ONE receptacle on C17's pigtail; this cable's PE wire ends in the C17 PE splice, so C15 and C17 are built as ONE mains assembly.",
+  [W("L","LINE","L","P18","black",340,"QF63_18","SCREW",5,extra="incl. 150 loop",route=138.6,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None)),W("N","NEUTRAL","N","P18","white",340,"QF63_18","SCREW",5,extra="incl. 150 loop",route=138.6,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None)),
+   W("PE","EARTH","PE","P18","green/yellow",350,"SPL_PE","SCREW",5,extra="incl. 150 loop; route PENDING ⚠️",route=147,bom_skip=(True,False))],
+  ["MAINS. Inlet Schurter 6162.0010, type 1061 (main-battery lid review 2026-12-03; was 6162.0025 type 6010), panel 1.6-2.0 mm, cutout 29.6 x 19.4 (1061 datasheet 21.09.2026 p.2). Its PE tab takes ONE receptacle on C17's pigtail; this cable's PE wire ends in the C17 PE splice (now at the chassis PE lug), so C15 and C17 are built as ONE mains assembly.",
    "Inlet L/N: TE 2-520128-2 90 deg FLAG receptacles (Ultra-Fast, fully insulated nylon 6/6, 600 V AC 105 C per TE 108-2043 Rev F3; drawing C-520128 rev Y). Flag length datum = tab centreline.",
-   "⚠️ LEAD DIRECTION CONFLICT (open with main-battery): TE C-520128 shows the flag's wire leaving in the plane of the tab, across its width. The 1061 tabs lie in one row with their faces normal to y (L/N along x), so a flag lead can only leave along +/-x, never +y as route A1 assumes. Both along +x: L's funnel (9.8 past the tab centreline) runs into N's flag body (4.9 back from N's centreline) at 14.0 pitch: -0.7 mm, CLASH. Outward (L -x, N +x): 14.0 - 2 x 4.9 = 4.2 mm between bodies ⚠️ (body symmetric about the tab assumed, scaled). +y needs the tab faces normal to x, i.e. the inlet turned 90 deg.",
-   "Lengths (main-battery cad/harness17_paths.json, 2026-12-03): L/N route A1 126.5 -> 126.5 + 50 = 180 + 150 lid loop = 330. PE ends in the C17 splice beside the inlet: A1 + about 20 mm to the splice = 147 (⚠️ splice position not modelled) -> 200 + 150 = 350.",
+   "Flag lead direction (rev I, closes the rev F conflict): TE C-520128 shows the flag's wire leaving in the tab plane; the 1061 tab faces are normal to y, so the leads leave along x. Route A1 now lands at the inlet's +y side, then L turns -x and N +x inside the flag zone (outward: 14.0 - 2 x 4.9 = 4.2 mm between flag bodies ⚠️ body symmetric about the tab assumed, scaled).",
+   "Lengths (rev I, main-battery v17-lid-reviewed b1139c6, harness17_paths.json, lid closed): L/N route A1 128.6 + 10 flag tail = 138.6 -> + 50 = 188.6 -> 190 + 150 lid loop = 340. ⚠️ PE: charger C13 to the PE splice at the chassis lug NOT ROUTED yet (asked of main-battery 2026-12-03); 350 incl. loop and route 147 stay ESTIMATES, PENDING.",
    "C13 part number is from harnesses.md, its 18 AWG fit not checked. 5 A = NPB-360 input at 100 V (est).", HIPOT], "A1 AC IN 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
 C("C16", "A2 mains out, 120 V", "PROVISIONAL", "JST VHR-6N (to NTS-400P CN500)", "Lid outlet Qualtek 739W-X2/45 (NEMA 5-15R, snap-in, IDC): 14 AWG SOLID tails, spliced to 18 AWG stranded",
-  [W("6","AC/L","L splice","P18","black",210,"VH","BSD_18",4,extra="incl. 150 loop",route=150),W("4","AC/N","N splice","P18","white",210,"VH","BSD_18",4,extra="incl. 150 loop",route=150),
-   W("1","FG","G splice","P18","green/yellow",210,"VH","SPL_G",4,extra="incl. 150 loop",route=150),E("2, 3, 5"),
+  [W("6","AC/L","L splice","P18","black",250,"VH","BSD_18",4,extra="incl. 150 loop",route=48.9),W("4","AC/N","N splice","P18","white",250,"VH","BSD_18",4,extra="incl. 150 loop",route=48.9),
+   W("1","FG","G splice","P18","green/yellow",250,"VH","SPL_G",4,extra="incl. 150 loop",route=48.9),E("2, 3, 5"),
    W("L splice","AC/L tail","BK slot","S14","black",60,"BSD_14","IDC739",4,tol="+0/-3",extra="solid tail",route=30,bom_skip=(True,False)),
    W("N splice","AC/N tail","WHT slot","S14","white",60,"BSD_14","IDC739",4,tol="+0/-3",extra="solid tail",route=30,bom_skip=(True,False)),
    W("G splice","G tail","GN slot","S14","green",60,"SPL_G","IDC739",4,tol="+0/-3",extra="solid tail",route=30,bom_skip=(True,False))],
   ["MAINS. Pinout NTS-400P p.6. Outlet Qualtek 739W-X2/45 (drawing 739wx245, 01-06-15): IDC, 14 AWG SOLID only, 15 A, shipped unassembled; rear view WHT = N, GN = G, BK = L.",
    "VENDOR cuts the solid tails, insulation left on at the slot end ⚠️, and does not fit the outlet. CHRIS at lid assembly: tails into slots, press the back cover home, snap in, check L/N/G.",
    "L, N: Molex 19164-0043 Perma-Seal step-down (600 V 105 C; ⚠️ solid wire, adhesive unconfirmed). G: one closed-end splice = G tail + FG + C17 outlet PE. Splices staggered >= 15 mm, tied to the lid-lead bundle each side.",
-   "⚠️ Lead 210 incl. 150 loop; routes 150 / 30 estimated until main-battery sends A2 for the IDC outlet. 4 A = 400 W / 110 V.", HIPOT], "A2 AC OUT 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
-C("C17", "A3 earth bonds + lid PE bond", "PROVISIONAL", "M4 ring, one barrel, two wires (chassis, front +y top screw); M3 ring on the lid PE stud", "PE splice by the inlet; inlet PE tab; C16 outlet-G splice",
-  [W("ring","PE inlet","PE splice","P18","green/yellow",250,"R4_14","SPL_PE",5,stud=("front-plate +y top screw",None),extra="incl. 150 loop",route=42.1),
-   W("ring","PE outlet","outlet G splice","P18","green/yellow",240,"R4_14","SPL_G",4,stud=("front-plate +y top screw",None),extra="incl. 150 loop",route=52,bom_skip=(False,True)),
-   W("splice","PE inlet tab","inlet PE","P18","green/yellow",70,"SPL_PE","QF63_18",5,extra="splice position est.",route=20,tab=(None,"Schurter 6162.0010 L/N/PE"),bom_skip=(True,False),rte=(None,"A3 inlet PE")),
-   W("splice","PE lid bond","lid stud","P18","green/yellow",70,"SPL_PE","R3_22",5,stud=(None,"lid PE flush stud"),extra="est., route not modelled",route=30,bom_skip=(True,False))],
-  ["PE splice (closed-end, within ~40 mm of the inlet) joins 4 x 18 AWG = 6,500 CM: C15 PE, the pigtail to the inlet PE tab, the PE wire to the chassis ring, and the lid bond (third tail, audit F4).",
-   "Lid bond: M3 ring on the PEM FH-M3-10 flush stud at (118, 0) (tower17.py LID_BOND), tooth washer, M3 nyloc; 70 is an ESTIMATE ⚠️.",
-      "Chassis ring: both A3 wires in ONE 16-14 AWG M4 barrel (3,250 CM); outlet PE ends in C16's G splice (240 ⚠️). Inlet PE: TE 2-520128-2 FLAG (lead in the tab plane, see C15). Routes A3 (harness17_paths.json): 62.1 = ring 42.1 + pigtail 20 (splice ⚠️ not modelled) -> 250 / 70; outlet route 52 ⚠️ est.",
+   "Lengths (rev I): leads A2 48.9 (w_a2_ac_out, v17-lid-reviewed, outlet x 147.5 y 42) + 50 -> 100 + 150 loop = 250. Tails: route 30 ⚠️ est. 4 A = 400 W / 110 V.", HIPOT], "A2 AC OUT 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
+C("C17", "A3 earth bonds + lid PE bond", "PROVISIONAL", "PE splice at the chassis PE lug (front +y top screw), 5 x 18 AWG; M4 ring on that screw", "M4 ring; inlet PE tab; C16 outlet-G splice; M3 ring on the lid PE stud",
+  [W("splice","PE chassis","ring","P18","green/yellow",60,"SPL_PE","R4_22",5,stud=(None,"front-plate +y top screw"),extra="in-pack, no loop",route=10),
+   W("splice","PE outlet","outlet G splice","P18","green/yellow",290,"SPL_PE","SPL_G",4,extra="incl. 150 loop",route=87.4,bom_skip=(True,True)),
+   W("splice","PE inlet tab","inlet PE","P18","green/yellow",270,"SPL_PE","QF63_18",5,extra="incl. 150 loop",route=63.8,tab=(None,"Schurter 6162.0010 L/N/PE"),bom_skip=(True,False),rte=(None,"A3 inlet PE")),
+   W("splice","PE lid bond","lid stud","P18","green/yellow",230,"SPL_PE","R3_22",5,stud=(None,"lid PE flush stud"),extra="incl. 150 loop",route=28.7,bom_skip=(True,False))],
+  ["PE splice (closed-end, rev I: moved to the chassis PE lug, model barrel y 62-68 beside the ring at y 68-83) joins 5 x 18 AWG = 8,120 CM: C15 PE, the jumper to the chassis ring, the inlet PE pigtail, the outlet PE and the lid bond (audit F4).",
+   "Lid bond: M3 ring on the PEM FH-M3-10 flush stud at (160.5, 60) (tower17.py l.338 LID_BOND, v17-lid-reviewed), tooth washer, M3 nyloc.",
+   "Lengths (rev I, main-battery v17-lid-reviewed b1139c6, harness17_paths.json, lid closed; route + 50 rounded up to 10, + 150 loop on lid leads): jumper splice -> M4 ring ~10 ⚠️ (barrel-to-ring, lead's estimate) -> 60, in-pack, no loop; inlet PE w_a3_pe_in 63.8 -> 120 + 150 = 270; outlet PE w_a3_pe_out 87.4 -> 140 + 150 = 290 into C16's G splice; lid bond w_a3_pe_lid 28.7 -> 80 + 150 = 230. Inlet PE: TE 2-520128-2 FLAG (lead in the tab plane, see C15) ⚠️ A3 exit direction still open with main-battery.",
    EARTH, HIPOT], "PE", "adhesive-lined heat shrink over the barrels; separate from low-voltage wiring", mains=True),
 ]
 
@@ -394,7 +395,7 @@ def chk_orient(cs):
                     e.append(f"{c['id']} {w['net']} end {side}: flag lead along {r['exit']} (route {k}) but the tab face is normal to {tab['normal']}: a flag lead lies in the tab plane")
     return e
 # Known flag-lead conflicts, reported to the route owner; each blocks release (unready) until the route or the part turns.
-FLAG_CONFLICT = {("C15", "A1 inlet L/N"): "main-battery 2026-12-03", ("C17", "A3 inlet PE"): "main-battery 2026-12-03"}
+FLAG_CONFLICT = {("C17", "A3 inlet PE"): "main-battery 2026-12-03"}   # C15 A1 closed in rev I: L/N tails leave along -x / +x (tab plane)
 def unready(c):
     """Reasons a cable is not release-ready (PROV length, OPEN/unread terminal or wire, status)."""
     r = []
@@ -450,7 +451,7 @@ def selftest():
     def p_mix(cs): TERMS["SPL_GX"] = dict(TERMS["SPL_G"], mix=(14, 18, 18, 18, 18, 18)); g(cs, "C16")["wires"][2]["tb"] = "SPL_GX"  # 5 x 18 + 14 in the ground splice
     def p_flagsol(cs): g(cs, "C15")["wires"][0]["wire"] = "S14X"; WIRES["S14X"] = dict(WIRES["S14"], awg=18)  # solid wire in the stranded-only TE flag
     def p_tab_t2(cs): TERMS["QC63_20X"] = dict(TERMS["QF63_18"], tab="6.3x0.5"); g(cs, "C15")["wires"][0]["ta"] = "QC63_20X"  # .020 flag on the 0.8 inlet tab
-    def p_flag(cs): FLAG_CONFLICT.pop(("C15", "A1 inlet L/N"))                                              # flag lead along the tab-face normal, unlisted
+    def p_flag(cs): ROUTE_SRC["A1 inlet L/N"] = dict(ROUTE_SRC["A1 inlet L/N"], exit="y")                    # flag lead along the tab-face normal, unlisted
     def p_tab2(cs): g(cs, "C15")["wires"][0]["ta"] = "QC48_18"                                               # 4.8 receptacle on the 6.3 inlet tab
     def p_tab_none(cs): g(cs, "C05")["wires"][0]["tab"] = (None, None)                                        # FASTON with no named tab
     def p_tab_src(cs): TAB_SRC["TE V23134 relay 85/86/87/30"] = dict(TAB_SRC["TE V23134 relay 85/86/87/30"], src="")  # uncited tab size
@@ -459,7 +460,7 @@ def selftest():
     def p_or3(cs): ROUTE_SRC["X straight"] = dict(orient="straight", src="planted"); g(cs, "C15")["wires"][0]["rte"] = ("X straight", None)  # flag where a route wants straight
     def p_or4(cs): g(cs, "C15")["wires"][1]["ta"] = "SCREW"                                                  # not a FASTON at all
     def p_or_src(cs): ROUTE_SRC["A1 inlet L/N"] = dict(ROUTE_SRC["A1 inlet L/N"], src="")                    # uncited route demand
-    def p_spl(cs): g(cs, "C17")["wires"][0]["tb"] = "SPL_PE5"; TERMS["SPL_PE5"] = dict(TERMS["SPL_PE"], nwire=7)  # 7 x 18 AWG in the PE splice
+    def p_spl(cs): g(cs, "C17")["wires"][0]["ta"] = "SPL_PE5"; TERMS["SPL_PE5"] = dict(TERMS["SPL_PE"], nwire=7)  # 7 x 18 AWG in the PE splice
     def p_mains(cs): g(cs, "C16")["notes"] = [n for n in g(cs, "C16")["notes"] if "HIPOT" not in n]
     def p_mains2(cs): g(cs, "C15")["wires"][0]["wire"] = "LV"; WIRES["LV"] = dict(WIRES["P18"], v=60)
     plants = [(chk_fit, p_fit), (chk_fit, p_fit_unk), (chk_fit, p_fit_unkod), (chk_current, p_cur), (chk_tol, p_tol), (chk_tol, p_tol_pm),
@@ -573,7 +574,7 @@ def bom(cs):
            ("Anderson", "NTS-400P-SPEC 2026-03-26; PP15-45 data via search"), ("L-com", "harnesses.md A1; not checked"), ("Sensata", "GV14 datasheet; spec/interface.md"),
            ("SameSky", "CFM-80CF datasheet 09/12/2024"), ("TE 62253-2", "TE product page (search 2026-12-03); insulation range and A not read"), ("UL1569", "maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️"), ("UL1015", "Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"), ("UL3321", "Southwire spec 53005: 0.170 in OD, one source ⚠️"),
            ("TE 2-520184-2", "DigiKey A27817-ND (main-battery lid-parts.md, API 2026-12-03)"), ("TE 2-520194-2", "DigiKey A27806-ND (main-battery lid-parts.md, API 2026-12-03)"), ("Molex 19164-0043", "Molex part page 191640043 (2026-12-03): 600 V, 105 C, ins. dia <= 4.95; DigiKey WM2964-ND $2.09 (1) / $1.773 (10), 9,594 stock, API 2026-12-03; sales drawing not read ⚠️"),
-           ("TE 2-520128-2", "TE C-520128 rev Y; DigiKey A27840CT-ND, API 2026-12-03; lead direction vs route A1 ⚠️"),
+           ("TE 2-520128-2", "TE C-520128 rev Y; DigiKey A27840CT-ND, API 2026-12-03; A1 lead direction closed rev I; A3 inlet PE ⚠️"),
            ("E-Switch", "PV1 datasheet 8.27.2025; MPN pending (silver vs gold) ⚠️")]
     rows = []
     for (k, i), (q, cs_) in sorted(B.items()):
