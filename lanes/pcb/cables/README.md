@@ -122,8 +122,22 @@ Not tried: Kycon, Bulgin, Feller, CUI (no snap-in 5-15R in DigiKey's results); M
 - **Lengths ⚠️:** stranded 210 incl. the 150 lid loop, tails 60; routes 150 / 30 are estimates until main-battery sends A2 for the IDC outlet.
 - **Checks:** chk_fit now knows solid vs stranded (terminal `cond`; IDC solid-only, TE 2-520128-2 flag stranded-only per C-520128 note) and mixed-gauge splices (`mix`). New planted faults: stranded 14 AWG into the IDC, 18 AWG into the IDC, 18 AWG in the 14-16 side, 14 AWG in the 18-22 side, 6 wires in the G splice, solid wire in the TE flag. The FASTON tab/orientation plants that used the old outlet tab now use the relay tab and a planted straight route. Dense sheets (7+ rows) get a smaller note font. The 739W-X2/04 BENCH pull-test is gone with the /04.
 
-## Pending for the next re-cut (main-battery's final lid topology, 2026-12-03)
-- Inlet 1061 tab row along y; tab faces normal to x, so flags exit ±y. N flag +y into the A1 bundle; L flag −y on its own 18 AWG lead (w_a1_ac_L), up and over to z 319; PE tab 10.9 mm +x of the L/N row, flag +y, lead beside the body's +x face to the splice (≈ 4.9 mm from N's flag, scaled ⚠️). All three exits at z ≈ 311.7.
-- PE: one closed-end splice by the PE lug (charger PE, inlet-PE lead, outlet ground, lid bond) + one lead to a TE 165297 ring under the lug nut (check its range on TE's drawing).
-- Lid stud (166, 60). Outlet solid tails and splices on the outlet's +y face. H7 coax: pigtail ≥ 250 mm, unchanged.
-- Lengths: from main-battery's next clean run; cut once.
+## 2026-12-03 rev J: final lid re-cut (main-battery tag v17-lid2, 835412b, full run CLEAN)
+Lengths from cad/harness17_paths.json, lid closed; route + 50, rounded up to 10, + 150 loop on lid leads.
+
+| Lead | Route (mm) | Rev I → J |
+|---|---|---|
+| C07 button (H4) | 93.7 | 300 → 300 |
+| C15 N (A1 bundle, C13 → N flag +y) | 128.2 | 340 → 330 |
+| C15 L (bundle to breakout (150, 30, 294.5) 102.5 + w_a1_ac_L 76.7, flag −y) | 179.2 | 340 → 380 |
+| C15 PE (charger → splice, not modelled) | 113.1 ⚠️ | 170 → 170 |
+| C16 L/N/FG (A2 → outlet underside) | 49.0 | 250 → 250; solid tails 60 +0/−3 on the outlet's +y face |
+| C17 inlet PE (flag +y) | 59.8 | 270 → 260 |
+| C17 outlet PE | 87.1 | 290 → 290 |
+| C17 lid bond, stud (166, 60) | 26.9 | 230 → 230 |
+| C17 splice → chassis ring | ≈ 10 ⚠️ | 60 → 60 |
+
+- Breakout arc length: computed from the w_a1_ac_in polyline (nearest bundle point 4.8 mm from the breakout, at s = 102.5 from the C13 end).
+- Inlet tabs: row along y, faces normal to x (TAB_SRC normal = x). Flags N +y, L −y, PE +y all lie in the tab plane, so chk_orient now passes the A3 inlet PE on data; FLAG_CONFLICT is empty. Planted fault p_flag (exit along x) still fires.
+- Chassis ring: TE 165297 rejected. TE CD 165297 rev D2: 1.5–2.5 mm² (16–14 AWG), hole 4.30 for M4, t 0.80; one 18 AWG (0.82 mm²) is under range. New planted fault p_ring165 proves chk_fit catches it. Selected TE 2-34108-2 SOLISTRAND, 22–16 AWG, #8/M4, non-insulated, $0.19, 5,000 at DigiKey (API, 2026-12-03) ⚠️ TE drawing not read; heat shrink over the barrel.
+
