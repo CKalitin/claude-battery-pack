@@ -294,10 +294,16 @@ def v17():
     lines.append(f"  lid U-channel 2:1: base {u.flats[3]:.0f} vs 2 x leg {2 * t.LID_H:.0f} {'OK' if u.flats[3] >= 2 * t.LID_H else 'FAIL'}")
     from shapely.geometry import Point as _Pt, Polygon as _Pg
     _m = ezdxf.readfile(os.path.join(OUT, "lid.dxf")).modelspace()
-    _cuts = [_Pg([(v[0], v[1]) for v in e.get_points("xy")]) for e in _m if e.dxftype() == "LWPOLYLINE" and e.dxf.layer == "CUT"][1:]
+    from shapely.geometry import LineString as _Ls
+    _pl = [_Pg([(v[0], v[1]) for v in e.get_points("xy")]) for e in _m if e.dxftype() == "LWPOLYLINE" and e.dxf.layer == "CUT"]
+    _outline, _cuts = _pl[0], _pl[1:]
     _hw = [(e.dxf.center.x, e.dxf.center.y) for e in _m if e.dxftype() == "CIRCLE" and abs(2 * e.dxf.radius - 3.0) < 0.05]
-    _d = min((_Pt(c).distance(q) for c in _hw for q in _cuts), default=99)
-    lines.append(f"  lid hardware (FH-M3 stud) centre to nearest cut-out: {_d:.2f} mm (SCS >= 6.35) {'OK' if _d >= 6.35 else 'FAIL'}")     # lid re-review M1'
+    _cuts += [_Pt(e.dxf.center.x, e.dxf.center.y).buffer(e.dxf.radius) for e in _m if e.dxftype() == "CIRCLE" and abs(2 * e.dxf.radius - 3.0) >= 0.05]   # round holes too (lid review 3 m2)
+    _bl = [_Ls([(e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y)]) for e in _m if e.dxftype() == "LINE" and e.dxf.layer.upper() == "BEND"]
+    for _c in _hw:
+        _dc = min((_Pt(_c).distance(q) for q in _cuts), default=99); _de = _Pt(_c).distance(_outline.exterior); _db = min((_Pt(_c).distance(l) for l in _bl), default=99)
+        _ok = min(_dc, _de, _db) >= 6.35
+        lines.append(f"  lid hardware (FH-M3 stud) at ({_c[0]:.1f}, {_c[1]:.1f}): to cut-outs {_dc:.2f}, edge {_de:.2f}, bend line {_db:.2f} mm (SCS >= 6.35) {'OK' if _ok else 'FAIL'}")
 
     copper_flats(lines)
     p = t.build(harness=False)
