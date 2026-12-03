@@ -7,3 +7,15 @@ assembly: end-plate M4 nut pockets 2.9 mm vs ISO 10511 ~5 mm (only DIN 439 2.2 f
 sheet: chg_bracket 14x39 flat below SCS powder min 1x3 in; SCS doesn't mask taps before powder; M4 tap in 1.6 mm 5052 engagement; no countersinks under .125; G10 only .063/.125 black; fasteners17 +-0.06 tolerance may pass a PEM hole as M4 clearance.
 copper: nothing yet.
 - flex outline: copy lanes/pcb/flex/fan-study/flex_outline_dfm.json -> cad/flex_outline17.json (pcb DFM fillets, flex.kicad_pcb 8d907a96)
+## assembly audit (/home/claude/reviews/audit-assembly.md) - to fix in batch
+- B1 end-plate nut pockets: DIN 439 M4 thin nut 2.2 mm + threadlocker (no re-cut): rename NUT_H 2.2, BOM, torque.
+- M12 DONE in checker (one-directional wildcard) -> next run shows rigid-onto-wire hits: fix each.
+- M2 plate screws into 1.6 mm taps: switch to PEM/clinch nuts or rivnuts (check SCS hardware) - PE path.
+- M3 head gap 0.5 mm above charger: add washer to model+BOM or lower heads; allow deck-2 sag 0.61 mm.
+- M4 re-torque in built pack impossible: torque.md bench re-torque procedure + disc springs where G10 in clamp.
+- M5 Docan stud nut torque: re-derive for M6 (not M4), locking (flange nut/Nord-Lock).
+- M6 tolerance stack Z-strap/bay drop: enlarge holes / slot one end.
+- M7 relay screw no nut; M8 LED standoff to end plate no fastener.
+- M9 panel screws M3x4 -> >= M3x8; M10 rods 2 x 1 m (1303 mm) and tails +2 pitches; M11 charger foot M3 longer; M13 GV14 stud engagement (drawing).
+- M1 fastener lengths table with stock buy lengths (report has them) into bom.md.
+- minors: tool checks for ~70 fasteners; hold-down procedure in README; standoff M-F in BOM; README 4 deck-1 screws; torque.md PE lug front.

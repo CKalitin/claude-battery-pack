@@ -46,7 +46,7 @@ def hits(moving, placed, d, H, allow=()):
             hi = Vector(max(bb.max.X, bb.max.X + d.X * H), max(bb.max.Y, bb.max.Y + d.Y * H), max(bb.max.Z, bb.max.Z + d.Z * H))
             pieces = None
             for pn, sols in psol.items():
-                if any((mn.startswith(a) and pn.startswith(b)) or (mn.startswith(b) and pn.startswith(a)) for a, b in allow):
+                if any((mn.startswith(a) and pn.startswith(b)) or (b and mn.startswith(b) and pn.startswith(a)) for a, b in allow):   # a wildcard ("w_", "") only exempts the FLEXIBLE part moving; a rigid part swept onto a placed wire/tie/flex is a hit (audit 2026-12-03 M12)
                     continue
                 v = 0.0
                 for ps, b in sols:
