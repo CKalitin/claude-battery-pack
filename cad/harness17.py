@@ -248,7 +248,7 @@ def build(solids=True):
 
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
     pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),
-           (151.5, 50.0, 294.0), (152.0, 38.0, 297.5), (152.0, 12.0, 298.0), (145.0, 2.0, 301.0), (144.0, 0.0, LID_IN - t.CONNS["inlet_iec_c14"][4])]
+           (150.0, 50.0, 294.0), (150.0, 38.0, 297.5), (149.0, 20.0, 298.5), (146.0, 8.0, 299.0), (144.0, 0.0, LID_IN - t.CONNS["inlet_iec_c14"][4])]      # in under the inlet body from +y (2026-12-03 lid parts: 6 mm from the strap, x <= 150 for the tie)
     rec("A1", "charger C13 -> lid C14 inlet", wire("w_a1_ac_in", pts, 3.3), lid=True)
     pts = [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (135.0, 56.5, 292.5), (140.5, 51.5, 298.5), (141.0, 49.0, LID_IN - t.CONNS["outlet_nema515"][4])]
     rec("A2", "inverter CN500 -> lid NEMA 5-15R", wire("w_a2_ac_out", pts, 3.3), lid=True)
