@@ -212,7 +212,7 @@ def copper_flats(lines):
     # pack+ (MB-17, step turned 90 deg): strip on the cells (notched to the bend edge under the step), then BA + riser + BA along +y, flange 108..132 to y 8
     ye, x0, x1 = b.PP_YE, b.PP_X0, b.PP_X1
     yb1 = ye + BA_CU / 2; yf0 = ye + BA_CU + rise + BA_CU; ystart = ye + 2 * 1.27 + t.CU       # flange start in 3D (bend-2 tangent)
-    s = rface(t.cell_x[6] - t.BB_W / 2, 140.5, -46, -21) - Pos((x0 + x1) / 2, (ye - 21) / 2) * Rectangle(x1 - x0, -21 - ye)
+    s = rface(t.cell_x[6] - t.BB_W / 2, 140.5, -46, -21) - Pos((x0 + x1) / 2, (ye - 21) / 2) * Rectangle(x1 - x0 + 2 * b.PP_REL, -21 - ye)      # step + reliefs
     s = s + rface(x0, x1, ye, yf0) + rface(b.PP_FX0, b.PP_FX1, yf0, yf0 + (8.0 - ystart))
     for k in (6, 7):
         s -= Pos(t.cell_x[k], -t.TERM_OFF) * Circle(3.3)

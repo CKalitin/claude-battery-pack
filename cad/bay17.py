@@ -40,12 +40,13 @@ ZF = Z_P1 + 11.0 + 16.3                           # MRBF top face (strap / lugs 
 FOOT = (143.0, -10.0)                             # strap foot M6 on the in-bar
 BAY_SO = t.BAY_SO_XY
 
-PP_X0, PP_X1, PP_YE = 113.0, 129.0, -25.0                    # pack+ step (MB-17): x span, bend edge y
-PP_FX0, PP_FX1 = 108.0, 132.0                                   # flange under the 5191 (bolt flange 22 mm)
+PP_X0, PP_X1, PP_YE = 108.0, 132.0, -25.0                    # pack+ step (MB-17): x span, bend edge y
+PP_FX0, PP_FX1 = 108.0, 132.0
+PP_REL = 3.2                                                  # bend relief width = material thickness, depth past the bend zone                                   # flange under the 5191 (bolt flange 22 mm)
 def pack_straps():
     zt = Z_COP
     pos = box(t.cell_x[6] - t.BB_W / 2, 140.5, -46.0, -21.0, Z_BB, zt)
-    pos -= box(PP_X0, PP_X1, PP_YE, -20.0, Z_BB - 1, zt + 1)                       # strip ends at the bend line under the step (MB-17)
+    pos -= box(PP_X0 - PP_REL, PP_X1 + PP_REL, PP_YE, -20.0, Z_BB - 1, zt + 1)     # strip ends at the bend line; bend reliefs PP_REL wide each side (Chris MB-17: manufacturable)
     pos += zbend_x(PP_X0, PP_X1, PP_YE, +1, zt, Z_P0, -12.0)                       # step turned 90 deg (Chris, MB-17): rises straight off the cell strip, faces +y
     pos += box(PP_FX0, PP_FX1, PP_YE + 2 * 1.27 + CU, 8.0, Z_P0, Z_P1)               # flange = 5191 seat, wider than the step
     for k in (6, 7):
