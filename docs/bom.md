@@ -46,7 +46,7 @@
 | P10 | TE V23134-B1052-C642 charger relay + 4 × 6.3 mm receptacles and boots | 1 | 22.18 | 22.18 | relay Newark 18.18; receptacles ≈ 4 ⚠️ | ⚠️ |
 | P11 | Anderson SB175 housing **6810G1** ($7.89, 1,116 in stock) + 2 × **180BBS** contacts ($41.55 each, 0 at DigiKey US ⚠️ find stock) | 1 | 91.00 | 91.00 | DigiKey 2026-12-03 | ⚠️ contacts out of stock |
 | P12 | Anderson PP45 1327 + 1327G6 + contacts (inverter DC mate) | 1 | 6.00 | 6.00 | not priced | ⚠️ |
-| P13 | Lid: Schurter 6162.0005 C14 inlet (solder terminals), Qualtek 739W-X2/45 NEMA 5-15R (IDC), E-Switch PV1F240SS button, PEM FH-M3-10 (SCS) | 1 | 16.46 | 16.46 | DigiKey 2026-12-03 (3.07 + 1.79 + 10.19 + 1.41 ⚠️ button est.) | ✓ |
+| P13 | Lid: Schurter 6100-3 3-144-633 C14 inlet (inside-mounted, solder terminals; supplied soldered in the vendor lid harness), Qualtek 739W-X2/45 NEMA 5-15R (IDC), E-Switch PV1F240SS button, PEM FH-M3-10 (SCS) | 1 | 16.46 | 16.46 | DigiKey 2026-12-03 (2.73 + 1.79 + 10.19 + 1.41 ⚠️ button est.) | ✓ |
 | P14 | L-com ACPWRC-C13LR right-angle C13 (charger lead) | 1 | 28.09 | 28.09 | l-com (2026-11-25) | ✓ |
 | P15 | Wall cord NEMA 5-15P to C13 (into the lid inlet), 18 AWG SJT ≥ 10 A, 2 m | 1 | 8.00 | 8.00 | any UL-listed cord ⚠️ MPN not chosen | ⚠️ |
 | P16 | Wi-Fi antenna (flex, behind the light pipe) + U.FL pigtail ≥ 250 mm | 1 | 10.00 | 10.00 | not chosen (docs/harnesses.md H7) | ⚠️ |

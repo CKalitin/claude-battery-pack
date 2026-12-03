@@ -176,3 +176,8 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 - **B1:** the vendor cannot ship the inlet soldered on, because the molded C13 at the other end of A1 won't pass the cut-out. C15 comes stripped and tinned at the inlet end; Chris snaps the inlet in, then solders and boots the leads (README, "Lid mains wiring order"). pcb updates C15.
 - **M1:** joints modelled as axial sleeved joints plus their bend, reaching z ≈ 305 below the lid (strap top 283.5, coax well clear).
 - **M2:** the A1 bundle now runs to the joints, not just to the body's +y face.
+
+## Decision (Chris, MB-23, 2026-12-03: "Decision: A. The part is 3 dollars? Yea option a")
+- Inlet: **Schurter 6100-3, 3-144-633**, rear (inside) mounted, solder terminals, UL/CSA 15 A / 250 VAC, \$2.73 (DigiKey, 70 in stock). Cut-out 28.5 × 21 (+0.3), 2 × Ø4.0 holes at 40 mm pitch along y, Schurter M3 × 10 button + spring washer + nut, 0.4 N·m.
+- The harness vendor builds and hipots the whole C15 + C17 lid harness. The 6162.0005 snap-in and the "Chris solders" steps are superseded.
+- Review: docs/reviews/review-rearinlet-2026-12-03.md. Open minor: no drip seal round the inlet face (a silicone bead if used outdoors).
