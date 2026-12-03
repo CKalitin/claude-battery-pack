@@ -35,6 +35,14 @@ static uint8_t crc8(const uint8_t *p, size_t n) { uint8_t c = 0; while (n--) { c
 static uint32_t s_total, s_bad;                              /* BQ transactions and failures since the last read */
 void hal_spi_counts(uint32_t *t, uint32_t *b) { *t = s_total; *b = s_bad; s_total = s_bad = 0; }
 bool hal_bq_alert(void) { return !gpio_get_level(P_ALERT); }                                        /* open drain, active low */
+/* ALERT as an interrupt (2026-12-03, firmware; runtime-safety.md B1; replaces the 1 Hz poll as the fast path). The ISR only OPENS: GV14_EN, CHG_RLY_EN and
+   PRE_EN1 low (no SPI, no logging). The main loop then reads why (Alarm Status 0x62, Safety Status A/B/C 0x03/0x05/0x07), logs it, latches E_BQ and clears
+   the BQ latch by writing the bits back (TRM SLUUBY2B 12.2.17: "Write a bit high to clear the latch"). Default Alarm Mask 0xF800 (TRM 13.3.4.1) = SSBC, SSA,
+   PF, MSK_SFALERT, MSK_PFALERT: no scan or balancing bits, so no nuisance alerts by default. ⚠️ MSK_SFALERT (safety alerts before a trip) may still latch early:
+   bench. While RMT owns GV14_EN during a 50 us self-test pulse gpio_set_level does nothing there; the pulse ends by itself. Not run on hardware. */
+static volatile uint32_t s_alert_isr;
+static void IRAM_ATTR alert_isr(void *a) { (void)a; gpio_set_level(P_GV14_EN, 0); gpio_set_level(P_CHG_RLY, 0); gpio_set_level(P_PRE_EN1, 0); s_alert_isr++; }
+uint32_t hal_bq_alert_count(void) { return s_alert_isr; }
 static bool xfer(uint8_t rw_addr, uint8_t data, uint8_t rx[3]) {
     uint8_t tx[3] = {rw_addr, data, 0}; tx[2] = crc8(tx, 2); spi_transaction_t t = {.length = 24, .tx_buffer = tx, .rx_buffer = rx}; return spi_device_polling_transmit(s_bq, &t) == ESP_OK;
 }
@@ -53,6 +61,11 @@ static bool bq_rw(bool wr, uint8_t addr, uint8_t d, uint8_t *out) {
 static bool bq_rd(uint8_t a, uint8_t *v) { return bq_rw(false, a, 0xFF, v); }
 static bool bq_wr(uint8_t a, uint8_t v) { return bq_rw(true, a, v, NULL); }
 static bool bq_sub(uint16_t s) { return bq_wr(0x3E, (uint8_t)s) && bq_wr(0x3F, (uint8_t)(s >> 8)); }
+bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]) {    /* Alarm Status 0x62/0x63; Safety Status A 0x03, B 0x05, C 0x07 (TRM 12.1) */
+    uint8_t lo = 0, hi = 0; if (!bq_rd(0x62, &lo) || !bq_rd(0x63, &hi)) return false; *alarm = (uint16_t)(lo | hi << 8);
+    return bq_rd(0x03, &ss[0]) && bq_rd(0x05, &ss[1]) && bq_rd(0x07, &ss[2]);
+}
+bool hal_bq_alarm_clear(uint16_t bits) { return bq_wr(0x62, (uint8_t)bits) && bq_wr(0x63, (uint8_t)(bits >> 8)); }   /* only after the fault is logged */
 static uint8_t dm_len(uint16_t a) { for (size_t i = 0; i < sizeof OTP / sizeof *OTP; i++) if (OTP[i].a == a) return OTP[i].n; return 1; }
 static bool bq_dm_read(uint16_t a, uint16_t *v) {                                                    /* little endian, 1 or 2 bytes */
     if (!bq_sub(a)) return false;
@@ -201,6 +214,7 @@ st_hal_t hal_esp(void) {
     gpio_config_t o = {.pin_bit_mask = outs, .mode = GPIO_MODE_INPUT_OUTPUT}; gpio_config(&o);                              /* INPUT_OUTPUT: GV14_EN readback */
     /* internal pull-ups: SNS_GV14/SNS_RLY (open-drain BSS138, pinmap), LED_FLT (open drain), INV_STATE (s11 sheet note: the ESP32 pull-up wets pole B), ALERT (OTP 0x82 = active low, tri-state high, no BQ pull-up: TRM SLUUBY2B Table 13-8 p. 145; the netlist has no external pull-up on BQ_ALERT) */
     gpio_config_t i = {.pin_bit_mask = 1ULL << P_SNS_GV14 | 1ULL << P_SNS_RLY | 1ULL << P_LED_FLT | 1ULL << P_INV_STATE | 1ULL << P_ALERT, .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE}; gpio_config(&i);
+    gpio_set_intr_type(P_ALERT, GPIO_INTR_NEGEDGE); gpio_install_isr_service(0); gpio_isr_handler_add(P_ALERT, alert_isr, NULL);   /* ALERT: falling edge opens at once */
     gpio_config_t j = {.pin_bit_mask = 1ULL << P_BUTTON | 1ULL << P_SH_OC, .mode = GPIO_MODE_INPUT}; gpio_config(&j);   /* BUTTON: R419 100 k external; SH_OC: R707/R708 divider */
     spi_bus_config_t bus = {.mosi_io_num = P_MOSI, .miso_io_num = P_MISO, .sclk_io_num = P_SCLK, .quadwp_io_num = -1, .quadhd_io_num = -1}; spi_device_interface_config_t dev = {.clock_speed_hz = 1000000, .mode = 0, .spics_io_num = P_CS, .queue_size = 2};
     ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &bus, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI2_HOST, &dev, &s_bq));

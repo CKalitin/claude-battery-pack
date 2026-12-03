@@ -14,6 +14,9 @@ st_hal_t hal_esp(void);
 st_log_t log_nvs(void);
 void hal_spi_counts(uint32_t *t, uint32_t *b);
 bool hal_bq_alert(void);
+uint32_t hal_bq_alert_count(void);
+bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]);
+bool hal_bq_alarm_clear(uint16_t bits);
 bool hal_button(void);
 void web_start(void);
 bool web_default_password(void);
@@ -55,8 +58,9 @@ void app_main(void) {
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
         }
         uint32_t tt = 0, bb = 0; hal_spi_counts(&tt, &bb); st_rate_tick(&rate, tt, bb);
-        const st_cmd_t k = {.bq_alert = hal_bq_alert(), .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);   /* TODO: ALERT as an interrupt (this polls at 1 Hz: too slow to drop a closed contactor), clearing it on the BQ */
-        if (c != E_NONE && c != logged) { int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc); const int32_t v[4] = {ma, oc, r.shunt_misses, 0}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); xSemaphoreGive(s_mx); logged = c; printf("fault %s\n", st_code_name(c)); if (st_needs_bq_shutdown(c) && h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* logged first (spec 5) */
+        static uint32_t alerts_seen; const bool alert = hal_bq_alert() || hal_bq_alert_count() != alerts_seen; alerts_seen = hal_bq_alert_count();   /* an edge the ISR saw counts even if the pin is high again */
+        const st_cmd_t k = {.bq_alert = alert, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);   /* ALERT: the ISR (hal_esp.c) already dropped every coil enable; this latches E_BQ and logs why */
+        if (c != E_NONE && c != logged) { int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc); uint16_t al = 0; uint8_t ss[3] = {0}; const bool why = c == E_BQ && hal_bq_alarm_read(&al, ss); int32_t v[4] = {ma, oc, r.shunt_misses, 0}; if (why) { v[0] = al; v[1] = ss[0]; v[2] = ss[1]; v[3] = ss[2]; }   /* E_BQ: alarm + safety status A/B/C */ xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); xSemaphoreGive(s_mx); logged = c; printf("fault %s\n", st_code_name(c)); if (why) hal_bq_alarm_clear(al);   /* BQ latch cleared after the log; the firmware latch E_BQ stays until re-qualified (st_clear_checked) */ if (st_needs_bq_shutdown(c) && h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* logged first (spec 5) */
         if (esp_timer_get_time() - t_retry >= 60000000 && (t_retry = esp_timer_get_time(), st_retry_precharge(&h, &r))) { t0 = esp_timer_get_time(); st_summary(&r, buf, sizeof buf); printf("precharge retry: %s\n", buf); }   /* spec 4: about once a minute while P1..P3 are untested */
         const uint8_t in = h.inputs(h.ctx);
         xSemaphoreTake(s_mx, portMAX_DELAY); s_cmd = k; s_in = in; bool req = s_req; s_req = false; xSemaphoreGive(s_mx);

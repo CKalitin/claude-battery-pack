@@ -74,7 +74,7 @@ Build: PlatformIO 6, espressif32 6.13, ESP-IDF 5.5, **Python 3.12** (`~/.venvs/p
 ## 3. Stubs: code exists but the function doesn't work yet
 | Stub | Effect today | Needs |
 |---|---|---|
-| **ALERT polled at 1 Hz, not an interrupt, never cleared on the BQ** | **this build must never be given a close command** | GPIO ISR plus a clear-and-read sequence (TRM) |
+| ~~ALERT polled at 1 Hz, never cleared~~ **ALERT interrupt written 2026-12-03:** the ISR drops GV14_EN, CHG_RLY_EN and PRE_EN1; the main loop logs Alarm Status + Safety Status A/B/C, then clears the BQ latch (TRM 12.2.17). Builds; **not run on hardware, independent review pending** | the build still has no close path at all | review; bench (MSK_SFALERT nuisance?) |
 | IMD (M2): no stored r0, ADC not read | check stays not_tested | calibration store; bench 10a |
 | M1 60 Hz chassis check | not_tested | `on_charger` / AC sense wiring |
 | Inverter coil pulse uses a 30 ms task delay, not a hardware timer | timing unbounded | one-shot timer |
