@@ -59,7 +59,7 @@ def mat(name, color, metal=0.0, rough=0.5, coat=0.0, bump=None, bevel=0.25, emit
     if nrm: nt.links.new(nrm, I["Normal"])
     MATS[name] = m; return m
 RED = lambda: mat("powder_red", "#A80C12", 0, 0.26, 0.55, (900, 0.06), 0.6)
-GRA = lambda: mat("powder_graphite", "#24262A", 0.25, 0.42, 0.1, (1100, 0.12), 0.35)
+GRA = lambda: mat("powder_matte_black", "#1A1B1D", 0.15, 0.62, 0.0, (1100, 0.10), 0.35)      # SCS Matte Black powder, both plates (Chris MB-22 Decision A)
 ALU = lambda: mat("alu_brushed", "#C9CDD2", 1, 0.32, 0, None, 0.35, brushed=(1, 40, 1))
 ALF = lambda: mat("alu_formed", "#D4D7DB", 1, 0.28, 0, None, 0.4, brushed=(1, 30, 30))
 STE = lambda: mat("steel", "#C6C8CC", 1, 0.22, 0, None, 0.15)
