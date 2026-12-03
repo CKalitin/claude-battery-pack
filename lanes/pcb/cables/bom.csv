@@ -1,6 +1,6 @@
 type,item,quantity,cables,status,source
+consigned part,"SameSky CFM-8015CF-130-301, 80 x 80 x 15, 12 V 0.26 A, 2-wire (no PWM, no tach); own leads, gauge and length NOT READ",1,C09,selected,harnesses.md s3
 consigned part,"Sensata GV141BAX, own flying leads 38 cm (15 in), NOT cut",1,C04,selected,GV14 datasheet; spec/interface.md
-consigned part,"SameSky CFM-8015CF-130-301 (80 x 80 x 15, 12 V, 2-wire), own leads, gauge and length unread",1,C09,candidate (main-battery D54),"SameSky drawing not read"
 housing,"Anderson 1327 red, PP45",1,C13,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
 housing,"Anderson 1327G6 black, PP45",1,C14,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
 housing,JST VHR-6N,1,C16,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
