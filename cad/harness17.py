@@ -92,7 +92,7 @@ DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, NY, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_ac_L": (NY, NY, 3), "w_a1_pe": (PX, NZ, 3), "w_a2_ac_out": (PX, NZ, 5),
-        "w_a3_pe_in": (NY, NY, 4), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (PZ, PX, 3)}
+        "w_a3_pe_in": (NY, PY, 4), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (PZ, PX, 3)}
 
 def aimed(name, pts):
     """waypoints with true straight leads at both ends."""
@@ -261,7 +261,7 @@ def build(solids=True):
     p["pe_ring"] = ring_m
     p["w_pe_barrel"] = cyl_y(xi - 1.9, 62.0, 68.0, z, 2.4)
     to_out = [(xi - 1.9, 62.0, z - 1.5), (165.0, 54.0, 305.0), (162.0, 50.0, 292.0), (154.0, 54.0, 285.0), (148.0, 58.0, 291.0), (153.0, 54.0, LID_IN - t.CONNS["outlet_nema515"][4])]
-    to_in = [(xi - 1.9, 62.0, z + 1.5), (163.0, 56.0, 311.0), (162.5, 40.0, 311.0), (158.0, 20.0, 311.5), (155.5, 0.0, 313.0), (151.0, -11.0, 313.0), (147.5, -12.5, LID_IN - 26.0)]      # inlet PE flag: tab 10.9 mm +x of the L/N row ⚠️ scaled, exits +y beside the body      # PE flag FASTON, sideways
+    to_in = [(xi - 1.9, 62.0, z + 1.5), (163.0, 56.0, 311.0), (162.5, 40.0, 311.0), (158.0, 24.0, 311.5), (153.8, 18.0, LID_IN - 26.0)]      # inlet PE flag: tab 10.9 mm +x of the L/N row ⚠️ scaled, exits +y beside the body      # PE flag FASTON, sideways
     rec("A3", "PE: inlet -> chassis lug", wire("w_a3_pe_in", to_in, 1.45), lid=True)
     rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True)
     to_bond = [(xi - 1.9, 64.5, z + 4.0), (167.0, 63.0, 326.0), (t.LID_BOND[0] + 3.5, t.LID_BOND[1], LID_IN - 2.5)]   # short: stud beside the PE lug corner

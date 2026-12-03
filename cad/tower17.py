@@ -384,7 +384,8 @@ def lid_connectors():
             if n.startswith("outlet"):                               # 3 x 14 AWG solid IDC tails (<= 60 mm) to their butt / closed-end splices, beside the outlet's +x face
                 out[n] = out[n] + box(x - 7.5, x + 7.5, y + sy / 2, y + sy / 2 + 5.0, LID_IN - 31.0, LID_IN - 23.0)     # on the +y face: the PE leads pass the +x face
             if n.startswith("inlet"):                                # flag receptacles leave the tab row (along y) outward: L and PE to -y, N to +y (Schurter 1061 p.2, lid review 3)
-                out[n] = out[n] + box(x - 5.0, x + 7.0, y - 18.3, y + 18.3, LID_IN - d, LID_IN - d + 10.0)     # L (y-7), PE (x+4.5, mid-row), N (y+7) tabs ⚠️ scaled + flag bodies 9.8 + 1.5     # L/N tabs at x -/+7 (pitch 14 ⚠️ scaled) + flag 9.8 (TE C-520128 ⚠️ scaled): B+ lead 7.2 mm away
+                out[n] = out[n] + box(x - 5.0, x + 5.0, y - 18.3, y + 18.3, LID_IN - d, LID_IN - d + 10.0)     # L (y-7, flag -y), N (y+7, flag +y): tab pitch 14.0, flag 9.8 ahead (pcb from Schurter 1061 p.2 vectors + TE C-520128 rev Y)
+                out[n] = out[n] + box(x + 10.8 - 3.0, x + 10.8 + 3.0, y - 6.4, y + 11.3, LID_IN - d, LID_IN - d + 10.0)     # PE tab 10.8 off the row, flag +y     # L/N tabs at x -/+7 (pitch 14 ⚠️ scaled) + flag 9.8 (TE C-520128 ⚠️ scaled): B+ lead 7.2 mm away
             continue
         body = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H + 6)
         ex = CONN_HOLE + 3
