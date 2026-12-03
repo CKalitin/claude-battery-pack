@@ -1,7 +1,7 @@
 # pcb status
 
-Current task: lid cables: hold for main-battery's clean-run lengths; waiting on Chris (PCB-18, re-uploads); checked 20:25 UTC
-Blockers: Chris: PCB-18, answer PCBWay and re-upload the checked BMS so Liam can decide on sponsoring it?
+Current task: PCB-18 PCBWay BMS re-upload (helper); PCB-16 CAD views of board mounts (asked main-battery); C04 coil adapter (helper); checked 20:33 UTC
+Blockers: main-battery: CAD views for PCB-16, lid lengths
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
 Last result: cables rev L: C15 = vendor-soldered 6162.0005 inlet assembly (094524b); inlet joint keep-out sent to main-battery
