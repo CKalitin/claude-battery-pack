@@ -1,4 +1,4 @@
-Current task: phase 3 increment 3 (charging) committed; charge mutants running; second-pass core review running
-Blockers: none (two background jobs)
-Next step: fold mutant survivors + review 2; wire the core into the ESP32 loop (bench-only); then the dashboard review (phase 6)
-Last result: core 118/0, sim 79/0, host 173/0 (88e2a5b). Sim found AC_SENSE-with-shorted-relay hazard and the 14.2 V full-threshold issue; both fixed in the core. Not on hardware
+Current task: core review 2 (0 blocker, 2 major) - fixes ready in a scratch copy (core 130/0), to move into the repo when the running charge-mutant job ends (it copies the tree)
+Blockers: none (mutant job running)
+Next step: apply review-2 fixes + mutants for them; then wire the core into the ESP32 loop (bench-only, 10 ms safety loop)
+Last result: spec updated for review 2 (10 ms loop, RMT-timed gate pulse, R911 retry budget, S1 latched). core 118/0 in repo (88e2a5b). Not on hardware
