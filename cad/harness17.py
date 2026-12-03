@@ -248,7 +248,7 @@ def build(solids=True):
 
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
     pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),
-           (151.0, 52.0, 293.5), (151.0, 46.5, 294.5), (150.0, 40.0, 294.5), (149.0, 30.0, 294.5), (151.0, 27.0, 302.0), (146.0, 26.0, 309.0), (143.0, 24.5, LID_IN - 26.0)]      # N flag exit (+y); L leaves on w_a1_ac_L      # x >= 142: clear of the 5191 fuse lift-out prism      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
+           (151.0, 52.0, 293.5), (151.0, 46.5, 294.5), (150.0, 40.0, 294.5), (149.0, 30.0, 294.5), (151.0, 25.5, 300.0), (146.0, 25.0, 308.0), (143.0, 24.5, LID_IN - 26.0)]      # N flag exit (+y); L leaves on w_a1_ac_L      # x >= 142: clear of the 5191 fuse lift-out prism      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
     rec("A1", "charger C13 -> lid C14 inlet", wire("w_a1_ac_in", pts, 3.3), lid=True)
     pts = [(150.0, 30.0, 294.5), (155.0, 15.0, 306.0), (155.0, -5.0, 318.5), (149.0, -16.0, 318.5), (143.0, -12.5, LID_IN - 26.0)]      # up and over: the GV14 top is z 309 below the L flag
     rec("A1", "L breakout: A1 bundle -> inlet L flag (-y), round the inlet's +x side", wire("w_a1_ac_L", pts, 1.3), lid=True)
@@ -266,7 +266,7 @@ def build(solids=True):
     rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True)
     to_bond = [(xi - 1.9, 64.5, z + 4.0), (167.0, 63.0, 326.0), (t.LID_BOND[0] + 3.5, t.LID_BOND[1], LID_IN - 2.5)]   # short: stud beside the PE lug corner
     rec("A3", "PE: lid bond (splice -> lid flush stud ring)", wire("w_a3_pe_lid", to_bond, 1.45), lid=True)
-    pts = [(151.0, 53.0, 285.0), (160.0, 58.0, 296.0), (167.0, 61.0, 306.0), (xi - 1.9, 62.5, z - 3.0)]
+    pts = [(151.0, 53.0, 285.0), (160.0, 60.0, 298.0), (166.0, 66.0, 307.0), (xi - 1.9, 67.0, z - 1.0)]      # above the light pipe (z 305), y 67 beside the other PE ends
     rec("A1", "charger PE: A1 bundle breakout -> PE splice (in-pack, no loop)", wire("w_a1_pe", pts, 1.3))
     if solids:
         import ties17
