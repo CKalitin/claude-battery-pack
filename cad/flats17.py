@@ -135,14 +135,15 @@ def body_flat(side):
         tabs.append((sc - t.TAB_H / 2, sc + t.TAB_H / 2, t.W / 2 - t.TAB_END, t.W / 2 - abs(y), sc))
     tabs.sort()
     REL_W = 0.8
+    REL_D = 3.0                                             # relief depth past the tab bend line: SCS 5052 .063 .118 in (review pass 11 M4)
     def end_edge(xe, sign):
         pts = []
         xb = xe - sign * o90
         for (s0, s1, fl, hd, sc) in tabs:
             tab_len = ba90 / 2 + (fl - o90)
             xt = xb + sign * tab_len
-            pts.extend([(xe, s0 - REL_W), (xb - sign * 1.5, s0 - REL_W), (xb - sign * 1.5, s0), (xt, s0), (xt, s1), (xb - sign * 1.5, s1),
-                        (xb - sign * 1.5, s1 + REL_W), (xe, s1 + REL_W)])
+            pts.extend([(xe, s0 - REL_W), (xb - sign * REL_D, s0 - REL_W), (xb - sign * REL_D, s0), (xt, s0), (xt, s1), (xb - sign * REL_D, s1),
+                        (xb - sign * REL_D, s1 + REL_W), (xe, s1 + REL_W)])
             holes.append((xb + sign * (ba90 / 2 + hd - o90), sc, t.TAB_TAP))
             bends.append(((xb, s0), (xb, s1)))
         return pts
@@ -158,9 +159,6 @@ def body_flat(side):
                 slots.append(obround(xa, xb, s0(y), 2.25))
             else:
                 holes.append((xb, s0(y), 4.5))
-    for (xa, xb, ya, yb) in t.key_slots():
-        if (ya > 0) == (side > 0):
-            sa, sb = sorted((s0(ya), s0(yb))); slots.append(rect(xa, xb, sa, sb))
     for x in t.LID_SCREW_X:
         holes.append((x, u.s_of(len(oml) - 3, t.LID_SCREW_Z - t.ZS - t.CNR), 4.25))
     for (s, ang, dr) in u.bends():
@@ -212,7 +210,9 @@ def copper_flats(lines):
     # pack+ (MB-17, step turned 90 deg): strip on the cells (notched to the bend edge under the step), then BA + riser + BA along +y, flange 108..132 to y 8
     ye, x0, x1 = b.PP_YE, b.PP_X0, b.PP_X1
     yb1 = ye + BA_CU / 2; yf0 = ye + BA_CU + rise + BA_CU; ystart = ye + 2 * 1.27 + t.CU       # flange start in 3D (bend-2 tangent)
-    s = rface(t.cell_x[6] - t.BB_W / 2, 140.5, -46, -21) - Pos((x0 + x1) / 2, (ye - 21) / 2) * Rectangle(x1 - x0 + 2 * b.PP_REL, -21 - ye)      # step + reliefs
+    s = rface(t.cell_x[6] - t.BB_W / 2, 140.5, -46, -21)
+    for xa_, xb_ in ((x0 - b.PP_REL, x0), (x1, x1 + b.PP_REL)):
+        s -= Pos((xa_ + xb_) / 2, ye - b.PP_RD / 2) * Rectangle(xb_ - xa_, b.PP_RD)      # bend reliefs
     s = s + rface(x0, x1, ye, yf0) + rface(b.PP_FX0, b.PP_FX1, yf0, yf0 + (8.0 - ystart))
     for k in (6, 7):
         s -= Pos(t.cell_x[k], -t.TERM_OFF) * Circle(3.3)
@@ -223,6 +223,7 @@ def copper_flats(lines):
     pp_hole_edge = (b.Y5191 - 5.25) - ystart
     dev_n = BA_CU + rise + BA_CU + ((-115.0 - (2 * 1.27 + t.CU)) - (-147.5))
     s = rface(-140.5, t.cell_x[1] + t.BB_W / 2, -46, -21) + rface(-115.0, -88.0, -71, -46) + rface(-115.0 - dev_n, -115.0, -71, -48.5)
+    s -= Pos((-115.1 - 110.4) / 2, (-48.5 - 46.0) / 2) * Rectangle(4.7, 2.5)       # arm corner cut (pass 11 M1)
     for k in (0, 1):
         s -= Pos(t.cell_x[k], -t.TERM_OFF) * Circle(3.3)
     s -= Pos(*t.tap_pts()[0]) * Circle(1.25)

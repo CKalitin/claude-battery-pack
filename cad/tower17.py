@@ -69,7 +69,7 @@ G250 = 0.250 * IN                                                  # deck 1: 6.3
 LINER = 0.010 * IN                                                 # 0.254  Mylar liner / cap (D47)
 # exact constraint (D47): front end plate = datum, -y side = datum; rear and +y float
 KEY = (53.0, 63.0)                                                 # end-plate feet, |y| range; they drop through tray + body floor
-KEY_H = FLOOR_T + T - 0.1                                           # foot depth: 0.1 short of the shell's outer face
+KEY_H = FLOOR_T - 0.1                                               # foot depth: through the G10 floor only, 0.1 short of the shell; no shell slots (review pass 11 M3: they were 2.6-3.1 mm from the floor bend)
 KEY_GAP = 0.15                                                     # front slot, per face in x; -y slots per face in y
 GROW = 3.0                                                         # rear: free travel for cell swelling
 TWI = CELL_W / 2 + LINER + 0.4                                     # tray / rail web inner face (cells +-65.15)
@@ -171,8 +171,12 @@ def node(k, j):
 MID_K = 19                                                       # z 187.8 (was k 15, z 156.7): the tab blocked the upper rear rods when the cells swell (review 2026-11-30)
 TOP_SCREW_K = 35                                                 # z 312.35: above the LED board and light pipe (PE lug)
 SCREW_KJ = [(0, 0), (0, COLS - 1), (0, (COLS - 1) // 2), (MID_K, 0), (MID_K, COLS - 1), (TOP_SCREW_K, 0), (TOP_SCREW_K, COLS - 1)]
-SCREW_YZ = [node(k, j) for (k, j) in SCREW_KJ]
-PE_YZ = node(TOP_SCREW_K, COLS - 1)                              # front plate, +y top screw = chassis PE lug
+TOP_DZ = -3.6                                                    # top screw row 3.6 mm below its grid node: the top body tab clears the 30 deg lip bend (review pass 11 M4)
+def _sn(k, j):
+    y, z = node(k, j)
+    return (y, z + (TOP_DZ if k == TOP_SCREW_K else 0.0))
+SCREW_YZ = [_sn(k, j) for (k, j) in SCREW_KJ]
+PE_YZ = _sn(TOP_SCREW_K, COLS - 1)                              # front plate, +y top screw = chassis PE lug
 FAN40 = (80.0, 15.0)                                             # 80 x 15 in line with charger and inverter (Chris, MB-15, 2026-12-01)
 FAN_Y, FAN_Z = 0.0, 270.0                                          # centred on the back plate (Chris, MB-15 2026-12-01); z faces both charger and inverter
 FAN_SCREW_YZ = [(FAN_Y + sy * 35.75, FAN_Z + sz * 35.75) for sy in (-1, 1) for sz in (-1, 1)]   # 71.5 mm hole square
@@ -206,9 +210,12 @@ def text_mask():
                     m.add((top - (li * 6 + ri), c0 + cj))
     return m
 
+def near_screw(y, z, d):
+    return any(math.hypot(y - sy, z - sz) < SCREW_CLR / 2 + d / 2 + 1.6 for (sy, sz) in SCREW_YZ)
+
 def front_holes():
-    skip = set(SCREW_KJ) | text_mask()
-    return [node(k, j) for k in range(ROWS_F) for j in range(COLS) if (k, j) not in skip]
+    skip = text_mask()
+    return [node(k, j) for k in range(ROWS_F) for j in range(COLS) if (k, j) not in skip and not near_screw(*node(k, j), HOLE_D)]
 
 PANEL_Y = 81.8                                                   # LED board / diffuser half-width (drops in past the lips)
 def air_holes():
@@ -235,12 +242,11 @@ def panel_screw_yz():
 
 def rear_holes():
     """Full rear grid (owner: looks better); holes under a fan screw are dropped."""
-    sk = {(round(y, 3), round(z, 3)) for (y, z) in SCREW_YZ}
     out = []
     for k in range(ROWS_R):
         for j in range(COLS):
             y, z = node(k, j)
-            if (round(y, 3), round(z, 3)) in sk:
+            if near_screw(y, z, HOLE_D):
                 continue
             if any(math.hypot(y - fy, z - fz) < 2.75 + FAN_GRID_D / 2 + 1.7 for fy, fz in FAN_SCREW_YZ):
                 continue
@@ -305,9 +311,6 @@ def body_half(side):
     for (x0, x1, y) in hold_slots():
         if (y > SEAM_Y) == (side > 0):
             b -= slot_z(x0, x1, y, ZS - 1, Z_FLOOR + 1, 2.25)
-    for (x0, x1, y0, y1) in key_slots():
-        if (y0 > 0) == (side > 0):
-            b -= box(x0, x1, y0, y1, ZS - 1, Z_FLOOR + 1)
     for x in LID_SCREW_X:
         b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), LID_SCREW_Z, 4.25 / 2)
     return b
@@ -445,7 +448,7 @@ def pe_stack():
     nut = cyl_x(xi - 5.0, xi - 1.8, y, z, 4.0) - cyl_x(xi - 6, xi, y, z, 1.65)
     return screw, star, nut
 
-IMD_YZ = node(TOP_SCREW_K, 0)                                    # rear plate, -y top screw: BMS chassis reference (J3-4)
+IMD_YZ = _sn(TOP_SCREW_K, 0)                                    # rear plate, -y top screw: BMS chassis reference (J3-4)
 
 def imd_stack():
     y, z = IMD_YZ
@@ -822,6 +825,9 @@ def deck1():
             t -= slot_z(x - (10.0 if x < 0 else 0.0), x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2 if x < 0 else 2.15)     # front round holes Ø4.3 (M4 close fit): 1.93 mm web to the edge (SCS ≥ 1.9 on .250 G10)
     for (x, y) in MID_SO:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
+    for x in cell_x:
+        for y in (-TERM_OFF, TERM_OFF):
+            t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 5.0)              # Ø10 over each Docan M6 stud tip: no reliance on the 1.25 mm nominal gap (pass 11 M6)
     for (x, y) in CHG_SCREW_XY:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 1.7)
     for (x, y) in BAY_SO_XY + D2_POST_XY + [RELAY_SCREW_XY]:

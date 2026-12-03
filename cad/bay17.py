@@ -40,13 +40,15 @@ ZF = Z_P1 + 11.0 + 16.3                           # MRBF top face (strap / lugs 
 FOOT = (143.0, -10.0)                             # strap foot M6 on the in-bar
 BAY_SO = t.BAY_SO_XY
 
-PP_X0, PP_X1, PP_YE = 108.0, 132.0, -25.0                    # pack+ step (MB-17): x span, bend edge y
+PP_X0, PP_X1, PP_YE = 108.0, 132.0, -21.0                   # bend at the strip edge: stud and tap holes 11 / 10.6 mm from it (pass 11 M2)                    # pack+ step (MB-17): x span, bend edge y
 PP_FX0, PP_FX1 = 108.0, 132.0
-PP_REL = 3.2                                                  # bend relief width = material thickness, depth past the bend zone                                   # flange under the 5191 (bolt flange 22 mm)
+PP_REL = 3.2                                                  # bend relief slot width (= t)
+PP_RD = 3.2                                                   # relief depth below the strip edge: bend line + t + R + 0.5 is clear (pass 11 M1)                                   # flange under the 5191 (bolt flange 22 mm)
 def pack_straps():
     zt = Z_COP
     pos = box(t.cell_x[6] - t.BB_W / 2, 140.5, -46.0, -21.0, Z_BB, zt)
-    pos -= box(PP_X0 - PP_REL, PP_X1 + PP_REL, PP_YE, -20.0, Z_BB - 1, zt + 1)     # strip ends at the bend line; bend reliefs PP_REL wide each side (Chris MB-17: manufacturable)
+    for xa, xb in ((PP_X0 - PP_REL, PP_X0), (PP_X1, PP_X1 + PP_REL)):
+        pos -= box(xa, xb, PP_YE - PP_RD, -20.0, Z_BB - 1, zt + 1)               # bend reliefs each side of the step (Chris MB-17; pass 11 M1)
     pos += zbend_x(PP_X0, PP_X1, PP_YE, +1, zt, Z_P0, -12.0)                       # step turned 90 deg (Chris, MB-17): rises straight off the cell strip, faces +y
     pos += box(PP_FX0, PP_FX1, PP_YE + 2 * 1.27 + CU, 8.0, Z_P0, Z_P1)               # flange = 5191 seat, wider than the step
     for k in (6, 7):
@@ -55,6 +57,7 @@ def pack_straps():
     pos -= cyl_z(X5191, Y5191, Z_P0 - 1, Z_P1 + 1, 5.25)
     neg = box(-140.5, t.cell_x[1] + t.BB_W / 2, -46.0, -21.0, Z_BB, zt)
     neg += box(-115.0, -88.0, -71.0, -46.0, Z_BB, zt)                                # arm over the cell edge to the riser
+    neg -= box(-115.1, -110.4, -48.5, -45.9, Z_BB - 1, zt + 1)                      # arm corner cut: the bend runs edge to edge (pass 11 M1)
     neg += zbend_y(-71.0, -48.5, -115.0, -1, zt, Z_P0, -147.5)                       # riser x -119.4..-116.3, flange = shunt node A seat
     for k in (0, 1):
         neg -= cyl_z(t.cell_x[k], -t.cell_pos_y(0), Z_BB - 1, zt + 1, 3.3)
