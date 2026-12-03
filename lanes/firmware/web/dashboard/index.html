@@ -234,7 +234,7 @@ function render(d) {
   const tcl = t => !num(t) ? "" : t >= W_HOT ? " hot" : t <= W_COLD || (d.state === "CHARGING" && t < CHG_LO) ? " cold" : "";
   $("temps").innerHTML = tc.map((t, k) => `<div class="t${tcl(t)}"><div class="v num">${fx(t, 1)}</div><div class="k">NTC ${k + 1}</div></div>`).join("")
     + `<div class="t${num(T.board) && T.board >= W_BOARD ? " hot" : ""}"><div class="v num">${fx(T.board, 1)}</div><div class="k">BOARD</div></div>`;
-  const warn = [], tv = tc.filter(num);
+  const warn = (Array.isArray(d.warnings) ? d.warnings : []).map(String), tv = tc.filter(num);   /* the pack's own warnings first (e.g. weld suspect) */
   if (cells) cells.forEach((c, k) => { if (c * 1000 < lowMv) warn.push(`cell group ${k + 1} at ${(c * 1000).toFixed(0)} mV, under the ${lowMv} mV limit`); });
   if (tv.some(t => t >= W_HOT)) warn.push(`cell temperature ${Math.max(...tv).toFixed(1)} °C (pack stops at 60 °C)`);
   if (num(T.board) && T.board >= W_BOARD) warn.push(`board ${T.board.toFixed(1)} °C (pack stops at 70 °C)`);

@@ -81,7 +81,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
    - Leakage margin is 2× (1.5 V vs 3.0 V) and leakage about doubles per 10 °C: bench 16c measures the open node at 60 °C.
    - ⚠️ CONFIG_BMS_LOADP_BLEED set on a board without D2 brings back the inrush hazard: bring-up step checks D2 (LOAD+ falls to < 1 V within 10 ms after a pulse with F202 pulled) before the setting is turned on.
    - A BQ ALERT during precharge (the ISR cut Q901) aborts the close to READY without a latch.
-   - ⚠️ Still unseen: contacts welded while feeding a load under 2 A. Planned: warn when LOAD+ stays within 0.2 V of B+ and follows B+'s changes for longer than bench 16a's decay time.
+   - ⚠️ Contacts welded while feeding a load under 2 A are still not acted on. Since 2026-12-03 the pack **warns** (display only, `pc_weld_suspect` in `pc_live.c`, `/api/live` `warnings`): in READY or FAULT, LOAD+ within 0.2 V of B+ 15 min ⚠️ after the last open (a healthy bus decays with τ ≈ 470 s with no bleed, < 1 ms with D2). Bench 16a sets the time. The "follows B+'s changes" part is not built: an outside source on the output gives the same warning, which is also worth a look.
    - Planned (pcb idea): the boot P3 proves the bus from the precharge charge through the shunt (≈ 61 mC for 4.7 mF), so an open F202 fails P3 itself.
 7. **The request is a lid-button press** (Q-2). HTTP can never request a close.
 

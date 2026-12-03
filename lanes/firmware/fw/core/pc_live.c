@@ -45,7 +45,20 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     if (rt >= 0) snprintf(in->current_ma > 0 ? rs : fs, sizeof rs, "%ld", rt);
     ADD(",\"imd\":{\"calibrated\":false,\"dev_ppm\":null},\"runtime_s\":%s,\"full_s\":%s,\"selftest\":{\"state\":\"%s\",\"first\":", rs, fs, x->st_pass ? "pass" : (x->st_latched || x->st_first) ? "fail" : "incomplete");
     if (x->st_first) k = str(o, n, k, x->st_first); else ADD("null");
-    ADD("}}");
+    ADD("},\"warnings\":[");
+    const char *w = pc_weld_suspect(p, in); if (w) k = str(o, n, k, w);
+    ADD("]}");
     if (n && k >= n) o[n - 1] = 0;
     return k;
+}
+
+/* Contacts welded while feeding a small load (< 2 A) are unseen by the current rules (spec §4 guard 6). With everything open,
+   a healthy bus decays (470 s with no bleed, < 1 ms with D2), so LOAD+ still within 0.2 V of B+ 15 min after the last open means
+   welded contacts or an outside source on the output. Display only: it changes nothing the pack does. */
+const char *pc_weld_suspect(const pc_t *p, const pc_in_t *in) {
+    if (p->state != PC_READY && p->state != PC_FAULT) return NULL;
+    if (!p->ever_opened || !in->sample_ok || in->now_ms - p->t_last_open < PC_WELD_SUSPECT_MS) return NULL;
+    const int d = in->load_mv - in->stack_mv;
+    if (d > PC_WELD_SUSPECT_MV || d < -PC_WELD_SUSPECT_MV) return NULL;
+    return "output still at pack voltage 15 min after opening: welded contactor or another source on the output; check before touching the output";
 }
