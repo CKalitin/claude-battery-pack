@@ -262,7 +262,7 @@ def build(solids=True):
     to_in = [(xi - 1.9, 62.0, z + 1.5), (163.0, 56.0, 309.0), (162.0, 20.0, 309.0), (150.0, 10.5, LID_IN - 31.0)]      # PE flag FASTON, sideways
     rec("A3", "PE: inlet -> chassis lug", wire("w_a3_pe_in", to_in, 1.45), lid=True)
     rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True)
-    to_bond = [(xi - 1.9, 62.0, z + 3.0), (167.0, 62.0, 326.0), (t.LID_BOND[0] + 3.5, t.LID_BOND[1], LID_IN - 1.5)]   # short: stud beside the PE lug corner
+    to_bond = [(xi - 1.9, 64.5, z + 4.0), (167.0, 63.0, 326.0), (t.LID_BOND[0] + 3.5, t.LID_BOND[1], LID_IN - 1.5)]   # short: stud beside the PE lug corner
     rec("A3", "PE: lid bond (splice -> lid flush stud ring)", wire("w_a3_pe_lid", to_bond, 1.45), lid=True)
     if solids:
         import ties17

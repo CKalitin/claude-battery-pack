@@ -335,7 +335,7 @@ def conn_holes(c):
         return []
     return [(x + s * (sx / 2 + CONN_HOLE), y) for s in (-1, 1)]
 
-LID_BOND = (160.5, 61.5)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
+LID_BOND = (160.5, 60.0)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
 
 def lid():
     L = sheet_extrude(lid_oml(), XR + 0.5, XF - 0.5, inside_left=False)
@@ -382,7 +382,7 @@ def lid_connectors():
         if ax == "s":
             out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H) + box(x - sx / 2 - 3, x + sx / 2 + 3, y - sy / 2 - 3, y + sy / 2 + 3, H, H + 3.0)   # body incl. FASTONs + front flange ⚠️ 3 mm
             if n.startswith("inlet"):                                # flag receptacles + conductor tails leave the tab row outward, L to -x, N to +x (pcb, Schurter 1061 p.2)
-                out[n] = out[n] + box(x - sx / 2 - 12.0, x + sx / 2 + 12.0, y - sy / 2, y + sy / 2, LID_IN - d, LID_IN - d + 10.0)
+                out[n] = out[n] + box(x - 18.0, x + 18.0, y - 4.0, y + sy / 2, LID_IN - d, LID_IN - d + 10.0)     # L/N tabs at x -/+7 (pitch 14 ⚠️ scaled) + flag 9.8 + 1.2
             continue
         body = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H + 6)
         ex = CONN_HOLE + 3
@@ -1012,6 +1012,7 @@ def bms():
     for (x, y) in BMS_HOLE_XY:
         pcb -= cyl_z(x, y, Z_BMS - 1, Z_BMST + 1, 1.6)
     p["bms_pcb"] = pcb
+    p["bms_r2512"] = box(49.8 - 3.2, 49.8 + 3.2, -15.2 - 1.6, -15.2 + 1.6, Z_BMST, Z_BMST + 1.5)     # hand-fitted 2512 across TP901/TP304, RTV-staked (pcb, 3 Dec): keep leads off it
     for n in BMS_J:
         p[f"bms_hdr_{n}"] = jgeom(n)[0]
     p["bms_hdr_j1"] = box(x0, -97.0, 18.4, 30.6, Z_BMST, Z_BMST + 2.0)     # Hirose FH12-12S-0.5SH(55)
