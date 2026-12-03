@@ -2,8 +2,8 @@
 
 Current task: queued model items: GV14 G10 relief (disc springs), fan holes Ø4.5
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
-Next step: GV14 stud G10 relief + fan hole size in the model, full run
-Last result: hardware BOM posted MB-24 (review, ≈ $257, 2 review passes); MB-23 merged
+Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
+Last result: GV14 nuts on copper (G10 relief) + fan holes Ø4.5: full run CLEAN; bom.md totals now include hardware BOM (MB-24)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
