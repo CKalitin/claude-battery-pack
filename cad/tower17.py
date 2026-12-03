@@ -335,7 +335,7 @@ def conn_holes(c):
         return []
     return [(x + s * (sx / 2 + CONN_HOLE), y) for s in (-1, 1)]
 
-LID_BOND = (124.0, 22.0)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
+LID_BOND = (120.0, 16.0)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
 
 def lid():
     L = sheet_extrude(lid_oml(), XR + 0.5, XF - 0.5, inside_left=False)

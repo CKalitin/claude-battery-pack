@@ -92,7 +92,7 @@ DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, NY, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, PY, 4), "w_a2_ac_out": (PX, NZ, 5),
-        "w_a3_pe_in": (NY, PY, 4), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (NY, PX, 3)}
+        "w_a3_pe_in": (NY, PY, 4), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (NY, NX, 3)}
 
 def aimed(name, pts):
     """waypoints with true straight leads at both ends."""
@@ -243,14 +243,14 @@ def build(solids=True):
     pts = [(t.FAN_X0 + t.FAN40[1], 30.0, 306.0), (-128.0, 30.0, 300.0), (-108.0, 32.0, 294.0), (-94.0, 32.0, 292.0 + dz)]
     rec("H6", "80 mm fan -> inverter CN100", wire("w_h6_fan", pts, rb(2, "26")), note="fan's own leads (length unread ⚠️)")
     u = (t.ESP_UFL[0], t.ESP_UFL[1], t.ESP_UFL[2] + 0.9)
-    pts = [u, (26.0, 11.5, 327.5), (45.0, 11.4, 329.0), (78.0, 10.6, 329.5), (96.0, 11.9, 329.5), (106.0, 11.9, 330.5), (113.0, 8.0, 331.5), (118.0, -2.0, 332.0), (122.0, -13.0, 331.0), (128.0, -19.0, 325.0), (134.0, -20.0, 316.0), (146.0, -20.0, 310.5), (t.XL0 + 0.8, -20.0, 310.0)]
+    pts = [u, (26.0, 11.5, 327.5), (45.0, 11.4, 329.0), (78.0, 10.6, 329.5), (96.0, 11.9, 329.5), (106.0, 11.9, 330.5), (113.0, 8.0, 331.5), (118.0, -2.0, 332.0), (121.0, -16.0, 331.0), (127.0, -24.0, 325.0), (134.0, -20.0, 316.0), (146.0, -20.0, 310.5), (t.XL0 + 0.8, -20.0, 310.0)]
     rec("H7", "ESP32 U.FL -> flex antenna", wire("w_h7_coax", pts, 0.7))
 
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
     pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),
-           (151.0, 46.5, 294.8), (150.0, 40.0, 295.1), (149.0, 30.0, 295.3), (146.5, 22.0, 300.0), (143.5, 15.0, 305.0), (140.0, 10.5, LID_IN - 31.0)]      # x >= 142: clear of the 5191 fuse lift-out prism      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
+           (151.0, 46.5, 295.8), (150.0, 40.0, 295.8), (149.0, 30.0, 295.8), (146.5, 22.0, 300.0), (143.5, 15.0, 305.0), (140.0, 10.5, LID_IN - 31.0)]      # x >= 142: clear of the 5191 fuse lift-out prism      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
     rec("A1", "charger C13 -> lid C14 inlet", wire("w_a1_ac_in", pts, 3.3), lid=True)
-    pts = [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (135.0, 56.5, 292.5), (140.5, 51.5, 298.5), (147.5, 49.0, LID_IN - t.CONNS["outlet_nema515"][4])]
+    pts = [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (136.0, 58.0, 293.0), (145.0, 52.0, 295.5), (147.5, 49.0, LID_IN - t.CONNS["outlet_nema515"][4])]
     rec("A2", "inverter CN500 -> lid NEMA 5-15R", wire("w_a2_ac_out", pts, 3.3), lid=True)
     y, z = t.PE_YZ
     xi = t.XF - t.T
@@ -259,10 +259,10 @@ def build(solids=True):
     p["pe_ring"] = ring_m
     p["w_pe_barrel"] = cyl_y(xi - 1.9, 62.0, 68.0, z, 2.4)
     to_out = [(xi - 1.9, 62.0, z - 1.5), (165.0, 54.0, 305.0), (162.0, 50.0, 292.0), (154.0, 54.0, 285.0), (148.0, 58.0, 291.0), (153.0, 52.0, LID_IN - t.CONNS["outlet_nema515"][4])]
-    to_in = [(xi - 1.9, 62.0, z + 1.5), (158.0, 50.0, 306.0), (157.0, 20.0, 306.0), (150.0, 10.5, LID_IN - 31.0)]      # PE flag FASTON, sideways
+    to_in = [(xi - 1.9, 62.0, z + 1.5), (163.0, 56.0, 309.0), (162.0, 20.0, 309.0), (150.0, 10.5, LID_IN - 31.0)]      # PE flag FASTON, sideways
     rec("A3", "PE: inlet -> chassis lug", wire("w_a3_pe_in", to_in, 1.45), lid=True)
     rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True)
-    to_bond = [(xi - 1.9, 62.0, z + 3.0), (160.0, 60.0, 318.0), (140.0, 35.0, 330.0), (t.LID_BOND[0] + 3.5, t.LID_BOND[1], LID_IN - 1.0)]
+    to_bond = [(xi - 1.9, 62.0, z + 3.0), (165.0, 64.0, 322.0), (135.0, 64.0, 333.0), (105.0, 42.0, 333.5), (107.0, 18.0, 333.5), (t.LID_BOND[0] - 3.5, t.LID_BOND[1], LID_IN - 1.5)]   # around the outlet and the 5191 fuse lift-out
     rec("A3", "PE: lid bond (splice -> lid flush stud ring)", wire("w_a3_pe_lid", to_bond, 1.45), lid=True)
     if solids:
         import ties17
