@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """LED board fab outputs into fab/ (works on a copy; never writes the board). BOM and CPL are MPN based."""
 import csv, os, re, shutil, subprocess, tempfile, xml.etree.ElementTree as ET
-H = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(H, "fab"); T = tempfile.mkdtemp(); B = os.path.join(T, "led.kicad_pcb"); shutil.copy(os.path.join(H, "led.kicad_pcb"), B); shutil.copy(os.path.join(H, "led.kicad_pro"), T)
+H = os.path.dirname(os.path.abspath(__file__)); O = os.environ.get("FAB_OUT", os.path.join(H, "fab")); T = tempfile.mkdtemp(); B = os.path.join(T, "led.kicad_pcb"); shutil.copy(os.environ.get("FAB_PCB", os.path.join(H, "led.kicad_pcb")), B); shutil.copy(os.path.join(H, "led.kicad_pro"), T)
+import pcbnew   # one origin for Gerbers, drill and CPL: the board's lower-left corner (aux origin), as on the BMS (2026-12-03, NextPCB parser: no negative page coordinates)
+b0 = pcbnew.LoadBoard(B); e = b0.GetBoardEdgesBoundingBox(); b0.GetDesignSettings().SetAuxOrigin(pcbnew.VECTOR2I(e.GetLeft(), e.GetBottom())); pcbnew.SaveBoard(B, b0)
 shutil.rmtree(O, ignore_errors=True); os.makedirs(O); g = os.path.join(O, "gerbers"); os.makedirs(g); run = lambda *a: subprocess.run(a, check=True, capture_output=True, text=True)
-run("kicad-cli", "pcb", "export", "gerbers", "--layers", "F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts", "-o", g + "/", B)
-run("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "-o", g + "/", B)
-run("kicad-cli", "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both", "-o", os.path.join(O, "pos.csv"), B)
+run("kicad-cli", "pcb", "export", "gerbers", "--layers", "F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts", "--use-drill-file-origin", "-o", g + "/", B)
+run("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "--drill-origin", "plot", "-o", g + "/", B)
+run("kicad-cli", "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both", "--use-drill-file-origin", "-o", os.path.join(O, "pos.csv"), B)
 t = os.path.join(T, "n.xml"); run("kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", t, os.path.join(H, "led.kicad_sch")); groups = {}
 for c in ET.parse(t).getroot().iter("comp"):
     f = {x.get("name"): x.text for x in c.iter("field")}; groups.setdefault((f.get("MPN", "?"), c.find("value").text, c.find("footprint").text.split(":")[1], f.get("Manufacturer", "")), []).append(c.get("ref"))

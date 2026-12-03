@@ -17,6 +17,10 @@ Checks
     (EXC below, each with its reason).
  5. Hole to other-net copper >= 0.25 mm on every copper layer (board geometry), except listed parts.
  6. fab-notes "## Release claims" block: placements, BOM lines, DNP list, vias in pads and rails agree with the files.
+ 0. (adversarial DFM 2026-12-03, A5/B1) Gerber reader self-test: a known arc (R 2, quarter turn) must come back at R 2.
+ 7. What the fab receives: <name>-gerbers.zip has exactly the files of fab/gerbers/, byte for byte, and checks 3-4 read the
+    Gerbers out of the zip. The NextPCB xlsx pair equals the csv field by field: BOM qty, MPN and maker per designator line,
+    CPL X, Y, rotation and side per designator. Listed intended differences only (XLSX_OK).
 """
 from __future__ import annotations
 
@@ -42,9 +46,10 @@ BOARDS = {
                 exc_copper={"U301": (0.115, "TI RAK0009A land pattern (0.12-0.125 mm pad and pour gaps), accepted")},
                 exc_hole={"J601": (0.19, "GCT USB4105 peg NPTH 0.196 mm from GND pads, maker land pattern, accepted")},
                 exc_mask={}),
-    "led": dict(hw=os.path.join(LANES, "led", "hw"), origin="page",
+    "led": dict(hw=os.path.join(LANES, "led", "hw"), origin="board_ll",      # plotted from the board's lower-left since 2026-12-03
                 exc_copper={}, exc_hole={}, exc_mask={}),
 }
+XLSX_OK = {("J601", "MPN"): ("USB4105-GF-A", "USB4105GFA", "NextPCB's matcher finds GCT's part under this spelling (PCB-19)")}
 MASK_MIN, CU_MIN, HOLE_MIN, RAIL_EDGE = 0.127, 0.20, 0.25, 3.5
 IU = 1e6
 fails: list[str] = []
@@ -117,6 +122,12 @@ def main(name):
     fps = {f.GetReference(): f for f in b.GetFootprints()}
     dnp = sorted(r for r, f in fps.items() if f.IsDNP())
 
+    # ---- 0. Gerber reader self-test
+    print("0. Gerber reader arc self-test")
+    arc_selftest()
+    # ---- 7. what the fab receives (run first: checks 3-4 read the Gerbers out of the zip)
+    print("7. zip = gerbers/, xlsx = csv field by field")
+    zdir = zip_check(fab, name)
     # ---- 1. BOM / CPL / xlsx
     print("1. BOM, CPL, xlsx designators")
     bom = list(csv.DictReader(open(os.path.join(fab, f"{name}-bom.csv"))))
@@ -150,6 +161,7 @@ def main(name):
             for r in bom:
                 if q.get(",".join(refs_of(r["Designator"]))) != int(r["Qty"]):
                     fail(f"xlsx qty differs for {r['Designator'][:40]}")
+    xlsx_fields(fab, name, bom, cpl, mpn_col)
     print(f"   BOM {len(bom)} lines / {len(bom_refs)} refs, CPL {len(cpl)} rows")
 
     # ---- 2. CPL against the board
@@ -176,7 +188,17 @@ def main(name):
         if r in bom_refs or r in cpl_refs:
             fail(f"DNP {r} is in the BOM/CPL")
     paste_dnp = []
-    gdir = os.path.join(fab, "gerbers")
+    gdir = zdir or os.path.join(fab, "gerbers")      # the files inside the zip the fab receives
+    eg = glob.glob(os.path.join(gdir, f"{name}-Edge_Cuts.g*"))     # CPL origin = Gerber origin: the outline Gerber sits where tx() puts the board edge
+    if eg:
+        ge = gerber_geom(eg[0])[0]
+        want = (*tx(e.GetLeft() / IU, e.GetBottom() / IU), *tx(e.GetRight() / IU, e.GetTop() / IU))
+        if ge is None or max(abs(a_ - b_) for a_, b_ in zip(ge.bounds, want)) > 0.2:
+            fail(f"Edge_Cuts Gerber bounds {[round(v, 2) for v in ge.bounds] if ge is not None else None} != CPL frame {[round(v, 2) for v in want]} (origin mismatch)")
+        else:
+            print(f"   Edge_Cuts Gerber in the CPL frame: lower-left {ge.bounds[0]:.2f}, {ge.bounds[1]:.2f}")
+    else:
+        fail("no Edge_Cuts Gerber")
     pg = glob.glob(os.path.join(gdir, f"{name}-F_Paste.g*"))
     paste = gerber_geom(pg[0])[0] if pg else None
     for r in dnp:
@@ -339,8 +361,8 @@ def gerber_geom(path):
         if isinstance(p, gp.Line):
             return LineString([(p.x1, p.y1), (p.x2, p.y2)]).buffer(p.width / 2, 16)
         if isinstance(p, gp.Arc):
-            cx, cy = p.x1 + p.cx, p.y1 + p.cy
-            r = math.hypot(p.cx, p.cy)
+            cx, cy = p.cx, p.cy                       # gerbonara 1.6.3: absolute centre (was x1 + cx: radius of hundreds of mm, B1)
+            r = math.hypot(p.x1 - cx, p.y1 - cy)
             a1, a2 = math.atan2(p.y1 - cy, p.x1 - cx), math.atan2(p.y2 - cy, p.x2 - cx)
             if p.clockwise and a2 > a1:
                 a2 -= 2 * math.pi
@@ -382,6 +404,101 @@ def gerber_geom(path):
     if pending:
         acc = unary_union(([acc] if acc is not None else []) + pending)
     return acc, None
+
+
+ARC_GBR = """%FSLAX46Y46*%
+%MOMM*%
+%ADD10C,0.200000*%
+D10*
+G75*
+X12000000Y2000000D02*
+G03*
+X10000000Y4000000I-2000000J0D01*
+M02*
+"""
+
+
+def arc_selftest():
+    """Planted arc: quarter circle R 2 about (10, 2) from (12, 2) to (10, 4), 0.2 wide. Must read back at R 2."""
+    import tempfile
+    p = os.path.join(tempfile.mkdtemp(), "arc.gbr")
+    open(p, "w").write(ARC_GBR)
+    g, _ = gerber_geom(p)
+    want_area = math.pi / 2 * 2 * 0.2 + math.pi * 0.1 ** 2
+    x0, y0, x1, y1 = g.bounds if g is not None else (0, 0, 0, 0)
+    if g is None or abs(g.area - want_area) > 0.02 or abs(x0 - 9.9) > 0.02 or abs(y1 - 4.1) > 0.02 or abs(x1 - 12.1) > 0.02:
+        fail(f"Gerber reader arc self-test: area {getattr(g, 'area', 0):.3f} (want {want_area:.3f}), bounds {[round(v, 2) for v in (x0, y0, x1, y1)]} (want 9.9,1.9,12.1,4.1)")
+    else:
+        print(f"   arc R 2 read back: area {g.area:.3f}, bounds {[round(v, 2) for v in g.bounds]}")
+
+
+def zip_check(fab, name):
+    """Unzip <name>-gerbers.zip, assert its files == fab/gerbers/ byte for byte; return the unzip dir."""
+    import tempfile
+    import zipfile
+    zp, gd = os.path.join(fab, f"{name}-gerbers.zip"), os.path.join(fab, "gerbers")
+    if not os.path.exists(zp):
+        fail(f"missing {os.path.basename(zp)}")
+        return None
+    zd = tempfile.mkdtemp(prefix="rc-zip-")
+    with zipfile.ZipFile(zp) as z:
+        names = [n for n in z.namelist() if not n.endswith("/")]
+        if any("/" in n for n in names):
+            fail(f"zip has folders: {[n for n in names if '/' in n][:4]}")
+        z.extractall(zd)
+    disk = sorted(os.listdir(gd)) if os.path.isdir(gd) else []
+    if sorted(os.path.basename(n) for n in names) != disk:
+        fail(f"zip files != gerbers/: zip-only {sorted(set(map(os.path.basename, names)) - set(disk))}, gerbers-only {sorted(set(disk) - set(map(os.path.basename, names)))}")
+    for n in names:
+        q = os.path.join(gd, os.path.basename(n))
+        if os.path.exists(q) and open(os.path.join(zd, n), "rb").read() != open(q, "rb").read():
+            fail(f"zip member {n} differs from gerbers/{os.path.basename(n)} (stale zip)")
+    pdf = [n for n in names if n.lower().endswith(".pdf")]
+    if pdf:
+        fail(f"zip carries PDFs {pdf} (NextPCB parser; Gerbers and drills only)")
+    print(f"   zip {len(names)} files = gerbers/ ({len(disk)}), {os.path.getsize(zp) / 1e6:.2f} MB")
+    return zd
+
+
+def xlsx_fields(fab, name, bom, cpl, mpn_col):
+    """NextPCB xlsx against the csv, field by field (A5b)."""
+    pb, pc = os.path.join(fab, f"{name}-bom-nextpcb.xlsx"), os.path.join(fab, f"{name}-cpl-nextpcb.xlsx")
+    if not (os.path.exists(pb) and os.path.exists(pc)):
+        return
+    hdr, *rows = list(load_workbook(pb).active.values)
+    col = {h: i for i, h in enumerate(hdr)}
+    xb = {",".join(refs_of(r[0])): r for r in rows if r and r[0]}
+    nd = 0
+    for r in bom:
+        key = ",".join(refs_of(r["Designator"]))
+        x = xb.get(key)
+        if x is None:
+            fail(f"xlsx BOM has no line {key[:40]}")
+            continue
+        for fld, cv, xv in (("Qty", int(r["Qty"]), x[col["Quantity"]]), ("MPN", r[mpn_col], x[col["Manufacturer Part Number"]]),
+                            ("Maker", r["Manufacturer"], x[col["Manufacturer"]])):
+            if str(cv).strip() == str(xv if xv is not None else "").strip() or (fld == "Qty" and int(xv or -1) == cv):
+                continue
+            ok = XLSX_OK.get((key, fld))
+            if ok and (str(cv), str(xv)) == ok[:2]:
+                nd += 1
+                continue
+            fail(f"xlsx BOM {key[:40]} {fld} '{xv}' != csv '{cv}'")
+    hdr, *rows = list(load_workbook(pc).active.values)
+    col = {h: i for i, h in enumerate(hdr)}
+    xc = {r[0]: r for r in rows if r and r[0]}
+    for r in cpl:
+        x = xc.get(r["Designator"])
+        if x is None:
+            fail(f"xlsx CPL has no {r['Designator']}")
+            continue
+        for fld in ("Mid X", "Mid Y", "Rotation"):
+            if abs(float(x[col[fld]]) - float(r[fld])) > 1e-4:
+                fail(f"xlsx CPL {r['Designator']} {fld} {x[col[fld]]} != csv {r[fld]}")
+        if str(x[col["Layer"]]).lower() != r["Layer"].lower():
+            fail(f"xlsx CPL {r['Designator']} Layer {x[col['Layer']]} != csv {r['Layer']}")
+    print(f"   xlsx = csv field by field ({len(bom)} BOM lines, {len(cpl)} CPL rows; {nd} listed difference(s): "
+          + "; ".join(f"{k[0]} {k[1]} {v[0]} -> {v[1]}" for k, v in XLSX_OK.items()) + ")")
 
 
 if __name__ == "__main__":

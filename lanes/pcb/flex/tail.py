@@ -39,12 +39,14 @@ body = cl.buffer(W/2, cap_style=2, join_style=1)
 body = body.intersection(box(-1, -60, uN0, 90))
 neck = Polygon([(uN0, 24.5-W/2), (uN1, 24.5-WN/2), (ux(TIP), 24.5-WN/2), (ux(TIP), 24.5+WN/2), (uN1, 24.5+WN/2), (uN0, 24.5+W/2)])
 EAR = 4.5                                             # half width: overlaps the housing side walls (slot half 3.29, body half 5.05)
-ear = box(ux(MOUTH-2.5), 24.5-EAR, ux(MOUTH), 24.5+EAR)
+L_STRAIGHT = 5.0                                      # adversarial DFM A3 (2026-12-03): tip straight 6.50 for >= 4.5 mm (Hirose stiffener min), so the ear never enters the 6.57 slot;
+EARF = TIP - L_STRAIGHT                               # ear front edge 5.0 mm behind the tip edge (its R 0.5 root fillet ends at 4.5). Was MOUTH (3.5 from the tip).
+ear = box(ux(EARF-2.5), 24.5-EAR, ux(EARF), 24.5+EAR)
 tab = box(ux(-111.0), 24.5, ux(MOUTH-2.5+1.0), 24.5+3.25+9.0)
 tab = tab.buffer(-1).buffer(1)
 outline = unary_union([body, neck, ear, tab]).buffer(0)
 outline = outline.buffer(0.5).buffer(-1.0).buffer(0.5)  # R0.5 inside corners, R0.5 outside
-tip_sq = box(ux(TIP)-1.0, 24.5-WN/2, ux(TIP), 24.5+WN/2); ear_sq = box(ux(MOUTH)-1.0, 24.5-EAR, ux(MOUTH), 24.5+EAR)
+tip_sq = box(ux(TIP)-1.0, 24.5-WN/2, ux(TIP), 24.5+WN/2); ear_sq = box(ux(EARF)-1.0, 24.5-EAR, ux(EARF), 24.5+EAR)
 outline = unary_union([outline, tip_sq, ear_sq])
 stiff = unary_union([box(ux(-111.5), 24.5-WN/2, ux(TIP), 24.5+WN/2), ear, box(ux(-111.0), 24.5, ux(MOUTH-1.5), 24.5+3.25+8.5)]).intersection(outline)
 doc = ezdxf.new("R2010"); doc.units = 4; m = doc.modelspace()

@@ -18,7 +18,7 @@ Item,Designator,Qty,Manufacturer,Manufacturer Part Number,Value,Package,Type
 17,D403,1,Texas Instruments,TSD12CDYFR,TSD12CDYFR,TI_DYF0002A_SOD-323,SMD
 18,"D802,D1002",2,Diodes Inc.,MMSZ5248B-7-F,MMSZ5248B 18V,D_SOD-123,SMD
 19,D901,1,onsemi,BAT54SLT1G,BAT54S,SOT-23,SMD
-20,"F201,F202",4,Keystone,3517,"5x20 fuse clip x2 per ref, solder (fuse loose, not assembled)",Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal,THT
+20,"F201,F202",4,Keystone,3517,"5x20 fuse clip, 2 clips per fuse: qty 4 = 2 per designator F201, F202; solder; glass fuse loose, not assembled",Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal,THT
 21,J201,1,Hirose,FH12-12S-0.5SH(55),FH12-12S-0.5SH(55),Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal_BlackMask,SMD
 22,J202,1,Molex,0039300080,0039300080,Molex_Mini-Fit_Jr_5569-08A2_2x04_P4.20mm_Horizontal,THT
 23,"J203,J206",2,Molex,0039300060,0039300060,Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal,THT

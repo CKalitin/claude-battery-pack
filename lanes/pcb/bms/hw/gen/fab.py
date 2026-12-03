@@ -89,7 +89,7 @@ def main():
     run("kicad-cli", "pcb", "export", "gerbers", "--layers", LAYERS, "--subtract-soldermask",
         "--use-drill-file-origin", "-o", g + "/", PCB)
     run("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th",
-        "--drill-origin", "plot", "--generate-map", "--map-format", "pdf", "-o", g + "/", PCB)
+        "--drill-origin", "plot", "-o", g + "/", PCB)   # no drill-map PDFs: NextPCB's parser failed on the 4.5 MB zip with them (adversarial DFM note, 2026-12-03)
     with zipfile.ZipFile(os.path.join(OUT, "bms-gerbers.zip"), "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(g)):
             z.write(os.path.join(g, f), f)
@@ -116,7 +116,7 @@ def main():
         key = (mpn, mfr, pkg, "THT" if thru else "SMD")      # one BOM line per MPN + package
         if clip:
             key = ("3517", "Keystone", pkg, "THT")
-            values.setdefault(key, "5x20 fuse clip x2 per ref, solder (fuse loose, not assembled)")
+            values.setdefault(key, "5x20 fuse clip, 2 clips per fuse: qty 4 = 2 per designator F201, F202; solder; glass fuse loose, not assembled")
             loose.append((ref, mfr, mpn, fp.GetValue()))
         groups[key].append(ref)
         values.setdefault(key, fp.GetValue())
@@ -149,6 +149,8 @@ def main():
     run("kicad-cli", "pcb", "export", "pdf", "--mode-single", "--layers", "F.Fab,Edge.Cuts",
         "--sp", "--cdnp", "--ev", "--scale", "0", "--ibt", "-o", os.path.join(OUT, "bms-assembly.pdf"), PCB)
     try:
+        if os.environ.get("FAB_NOSTEP"):           # board geometry unchanged: keep the committed STEP (heavy export)
+            raise RuntimeError("skipped (FAB_NOSTEP)")
         run("kicad-cli", "pcb", "export", "step", "--subst-models", "--force", "-o",
             os.path.join(OUT, "bms-board.step"), PCB)
     except RuntimeError as e:

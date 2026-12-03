@@ -196,7 +196,7 @@ via("GND", -128.0, SP_V + off["GND6"]); via("GND", -128.0, SP_V + off["GND"]); t
 for t, c, n, xt, yt in TAPS:
     m = MIR.get(t, 1)
     gpoly(unary_union([Point(xt, yt).buffer(3.9), box(min(xt, xt - m * 8.8), yt - 2.8, max(xt, xt - m * 8.8), yt + 2.8), box(xt - 2, min(yt, yt + (1 if yt > 0 else -1) * FT[t]['stiff']), xt + 2, max(yt, yt + (1 if yt > 0 else -1) * FT[t]['stiff']))]).intersection(INSET), pcbnew.User_1)
-    h = pcbnew.PCB_SHAPE(b); h.SetShape(pcbnew.SHAPE_T_CIRCLE); h.SetLayer(pcbnew.User_1); h.SetFilled(False); h.SetWidth(MM(.1)); h.SetCenter(P(xt, yt)); h.SetEnd(P(xt + 1.7, yt)); b.Add(h)   # MAJ-2: 3.4 hole in the FR4 at the ring PTH (KiCad polys keep no holes: a User.1 circle inside a User.1 outline is a hole)
+    h = pcbnew.PCB_SHAPE(b); h.SetShape(pcbnew.SHAPE_T_CIRCLE); h.SetLayer(pcbnew.User_1); h.SetFilled(False); h.SetWidth(MM(.1)); h.SetCenter(P(xt, yt)); h.SetEnd(P(xt + 1.9, yt)); b.Add(h)   # MAJ-2 / adversarial B4: 3.8 hole (3.4 PTH + 0.2 radial for stiffener registration) in the FR4 at the ring PTH (KiCad polys keep no holes: a User.1 circle inside a User.1 outline is a hole)
     gpoly(box(xt + m * DX - 2.5, 13.2, xt + m * DX + 2.5, 20.8).intersection(INSET), pcbnew.User_2)
 gpoly(unary_union([stiff_tail.intersection(INSET), stiff_tail.intersection(TIPZ)]), pcbnew.User_2); gpoly(box(-130, 13.2, -126, 20.8).intersection(INSET), pcbnew.User_2)
 for u in (ns["U1"], ns["U2"], ns["U3"], ns["U4"]):

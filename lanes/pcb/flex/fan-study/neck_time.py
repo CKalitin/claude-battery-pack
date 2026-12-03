@@ -1,16 +1,27 @@
-import pcbnew, collections
-def loop(fn):
-    b=pcbnew.LoadBoard(fn);R=collections.defaultdict(float)
+#!/usr/bin/env python3
+"""neck_time.py: adiabatic (Onderdonk) neck opening time for a one-cell short across adjacent taps at J201, from the live board.
+Replaces the 2026-12-01 scaling script (it needed old/flex.kicad_pcb). Reproduces fan-study M2 (T4-T5 84 ms at 0.10 mm, 3.3 V).
+  python3 neck_time.py [board] [--w 0.10] [--v 3.3]
+Model: loop = tap copper of both nets (every track, 35 um) + 2 necks (w x 3.2 mm) ; I = V / loop ; t = A_cmil^2 * log10(1 + (1083-25)/(234+25)) / (33 I^2).
+Polyimide heat loss is ignored (real time longer). Estimate, not measured."""
+import sys, math, collections
+RHO, T_CU, L_NECK = 1.72e-8, 35e-6, 3.2e-3
+def loop_r(board):
+    import pcbnew
+    b = pcbnew.LoadBoard(board) if isinstance(board, str) else board; R = collections.defaultdict(float)
     for t in b.GetTracks():
-        if t.GetClass()!="PCB_TRACK": continue
-        n=t.GetNetname();w=t.GetWidth()/1e6
-        if w<=.11: continue
-        R[n]+=1.72e-8*(t.GetLength()/1e6*1e-3)/(w*1e-3*35e-6)
+        if t.GetClass() != "PCB_TRACK": continue
+        R[t.GetNetname()] += RHO * (t.GetLength() / 1e9) / (t.GetWidth() / 1e9 * T_CU)
     return R
-a=loop('old/flex.kicad_pcb');c=loop('flex.kicad_pcb')
-neck=1.72e-8*3e-3/(.1e-3*35e-6);Rold=[0.040,0.054,0.077,0.097]  # s, design.md 5b
-k=['CELL0','CELL1','CELL2','CELL3','CELL4']
-print('R old/new',[(n,round(a[n],3),round(c[n],3)) for n in k],'neck',round(neck,4))
-for i in range(4):
-    ro=a[k[i]]+a[k[i+1]]+2*neck;rn=c[k[i]]+c[k[i+1]]+2*neck
-    print('T%d-T%d loop %.3f -> %.3f ohm, I %.2f -> %.2f A, time %.0f -> %.0f ms'%(i+1,i+2,ro,rn,3.3/ro,3.3/rn,Rold[i]*1e3,Rold[i]*1e3*(rn/ro)**2))
+def times(board, w=0.10, v=3.3, t_cu=T_CU):
+    R = loop_r(board); rn = RHO * L_NECK / (w * 1e-3 * t_cu); out = []
+    a_cmil = w * 1e-3 * t_cu * 1e6 / 5.067e-4          # mm2 -> circular mil
+    for i in range(4):
+        a, c = "CELL%d" % i, "CELL%d" % (i + 1)
+        loop = R[a] + R[a + "R"] + R[c] + R[c + "R"] + 2 * rn; I = v / loop
+        out.append(("T%d-T%d" % (i + 1, i + 2), loop, I, 1e3 * a_cmil ** 2 * math.log10(1 + 1058 / 259) / (33 * I * I)))
+    return out
+if __name__ == "__main__":
+    a = sys.argv[1:]; w = float(a[a.index("--w") + 1]) if "--w" in a else .10; v = float(a[a.index("--v") + 1]) if "--v" in a else 3.3
+    brd = [x for i, x in enumerate(a) if not x.startswith("--") and (i == 0 or a[i - 1] not in ("--w", "--v"))]
+    for n, loop, I, t in times(brd[0] if brd else "flex.kicad_pcb", w, v): print("%s  loop %.3f ohm  I %.2f A  t %.0f ms  (neck %.3f mm, %.1f V)" % (n, loop, I, t, w, v))

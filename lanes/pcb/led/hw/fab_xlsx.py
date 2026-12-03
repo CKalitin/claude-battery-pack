@@ -2,7 +2,7 @@
 """After fab.py: NextPCB xlsx + zip in fab/, JLCPCB set (no J1, no F1) in fab-sk6805/. Run with a venv that has openpyxl (~/.venvs/pcbnum)."""
 import csv, os, shutil, zipfile
 from openpyxl import Workbook
-H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "fab"); J = os.path.join(H, "fab-sk6805")
+H = os.path.dirname(os.path.abspath(__file__)); F = os.environ.get("FAB_OUT", os.path.join(H, "fab")); J = os.environ.get("FAB_JLC", os.path.join(H, "fab-sk6805"))
 def book(path, rows):
     w = Workbook(); s = w.active
     for r in rows: s.append(r)
@@ -24,4 +24,4 @@ for n, t in (("led-bom-jlc", rows), ("led-cpl-jlc", out)):
 shutil.copy(os.path.join(F, "led-bom.csv"), os.path.join(J, "led-bom.csv"))
 print("bom", len(rows) - 1, "cpl", len(out) - 1, "longest cell", max(len(r[1]) for r in rows))
 import subprocess, sys                     # release check (BMS gen/release_check.py), fails loudly
-sys.exit(subprocess.run([sys.executable, os.path.join(H, "..", "..", "bms", "hw", "gen", "release_check.py"), "led"]).returncode)
+sys.exit(subprocess.run([sys.executable, os.path.join(H, "..", "..", "bms", "hw", "gen", "release_check.py"), "led"], env=dict(os.environ, RC_FAB=F, RC_PCB=os.environ.get("FAB_PCB", os.path.join(H, "led.kicad_pcb")))).returncode)

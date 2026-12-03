@@ -10,8 +10,8 @@
 - Panel: 5 mm rails on both 264.9 mm sides, mouse-bite tabs clear of the notches; 3 fiducials on the board (F.Cu 1 mm, mask 2 mm).
 - Not checked by any fab: mask webs at 0.5 mm pads, J1 tails into the 3.0 mm diffuser gap.
 - **Silk ≥ 0.15 mm** (2026-12-03, rigid DFM review #8: 635 strokes and texts raised from 0.12 mm; board md5 now b6aedb2c7e84e312ee6e14a864cb8030; copper, mask, paste, drill and outline Gerbers identical to 0b76eeb0). Mask webs ≥ 0.2 mm, Gerber-measured.
-- **CPL origin** is KiCad's page origin (Y negative), not the board corner; J1 (bottom) is at rotation 180 and F1 at -90. Consistent with the Gerbers: say so in the order notes.
-- **Order notes for the re-upload (2026-12-03):** "Add 5 mm breakaway rails on both 264.9 mm edges (0603 pads are 0.96 mm from them), or use your own rails. Top-side SMT reflow ≤ 240 °C; J1 (back) is the only through-hole part: hand solder after reflow, shield pixels LED1/LED41 and F1, trim J1 tails flush. CPL origin is the page origin (Y negative). No substitutes."
+- **CPL origin** is the board's lower-left corner (aux origin) since 2026-12-03, as on the BMS: Gerbers, drills and CPL all plotted from it, all coordinates positive (was KiCad's page origin with Y negative, a NextPCB parser suspect, adversarial DFM note). J1 (bottom) is at rotation 180 and F1 at -90. `release_check.py led` checks that the Edge_Cuts Gerber and the CPL share the origin.
+- **Order notes for the re-upload (2026-12-03):** "Add 5 mm breakaway rails on both 264.9 mm edges (0603 pads are 0.96 mm from them), or use your own rails. Top-side SMT reflow ≤ 240 °C; J1 (back) is the only through-hole part: hand solder after reflow, shield pixels LED1/LED41 and F1, trim J1 tails flush. Pixels (SK6805-EC20) are moisture-sensitive: use within 72 h of opening the bag, or bake 60 °C 24 h before reflow. CPL origin is the board's lower-left corner, the same as the Gerbers. No substitutes."
 
 ## Release claims (checked by `../bms/hw/gen/release_check.py led`)
 - Placements: 623
@@ -99,6 +99,6 @@ PCBWay CS (Taylor) 2026-12-02 02:49 UTC on W703793AS1P15: order notes ignored, b
 
 **NextPCB, REV B assembled x5 (2026-12-02, cart P-E115379ASA7 / T-AA5 / B-AA5, no order):** boards 85.59 + parts 148.59 + assembly 269.50 after promo = **503.68**, 14-27 working days; SK6805 4-7 days, F1 and J1 7-18. Gerber parse failed; options entered by hand and read back black/white.
 
-**NextPCB, REV B, 5 boards, 2 assembled (2026-12-03, cart P-E115379ASA11 / T-AA7 / B-AA7, not ordered):** boards 85.59 + parts 65.34 + assembly 341.74 - 200 promo = 292.67; 14-27 working days; F1 and J1 7-18, pixels 4-7. Read back black/white.
+**⚠️ SUPERSEDED, don't pay (2026-12-03, adversarial DFM fixes): ASA11 / AA7 hold page-origin files from before the fixes; re-upload the current fab/ set (lower-left origin) with the order notes above.** NextPCB, REV B, 5 boards, 2 assembled (2026-12-03, cart P-E115379ASA11 / T-AA7 / B-AA7, not ordered): boards 85.59 + parts 65.34 + assembly 341.74 - 200 promo = 292.67; 14-27 working days; F1 and J1 7-18, pixels 4-7. Read back black/white.
 
 **PCBWay 2026-12-03:** LED T-1P16 (5 assembled) quoted, lead 22-25 days (parts sheet in the mail, not opened). Old BMS T-1P8 "Passed Review" (superseded, payable: do not pay). Current BMS T-1P14 still in review (Liam waits on it).
