@@ -34,6 +34,7 @@ static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
    One pc_step every 10 ms from the main task; the self-test monitor (1 Hz) is told what the core commands, so it judges the coil node against it. */
 #include "pack_core.h"
 #include "pc_temp.h"
+#include "pc_live.h"
 #ifdef CONFIG_BMS_K1101_FITTED
 #define K1101 true
 #else
@@ -41,7 +42,8 @@ static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #endif
 int hal_ac_mv(void); bool hal_pump_ms(int ms);
 static pc_t s_core; static uint8_t s_core_outs; static int64_t s_core_t_cmd;           /* last outputs and when they changed (st_monitor's ms_since_cmd) */
-static bool s_bq_dsg, s_bq_chg, s_bq_any;                                               /* latest Safety Status class, from the loop below */
+static bool s_bq_dsg, s_bq_chg, s_bq_any;
+static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs_pub;   /* copies for /api/live, under s_mx */                                               /* latest Safety Status class, from the loop below */
 #define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
 static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
 static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
@@ -60,7 +62,18 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     pc_apply(h, o);
     if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
     const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); if (own != s_core_outs) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
+    xSemaphoreTake(s_mx, portMAX_DELAY); s_core_pub = s_core; s_core_in_pub = x; s_core_outs_pub = own; xSemaphoreGive(s_mx);
 }
+size_t bms_live(char *o, size_t n) {                                                   /* httpd task: GET /api/live (web/api.md) */
+    static pc_t p; static pc_in_t in; pc_live_extra_t x = {0}; static st_report_t r;
+    xSemaphoreTake(s_mx, portMAX_DELAY); p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; xSemaphoreGive(s_mx);
+    x.st_latched = r.latched; x.st_fault = r.fault; x.st_pass = !r.latched;          /* ⚠️ "pass" = nothing latched; per-check results stay on /status */
+    for (int i = 0; i < ST_COUNT; i++) if (r.r[i] == ST_FAIL) { x.st_first = st_name((st_id_t)i); break; }
+    if (x.st_first) x.st_pass = false;
+    return pc_live_json(&p, &in, &x, o, n);
+}
+#else
+size_t bms_live(char *o, size_t n) { return (size_t)snprintf(o, n, "{\"error\":\"core off: build with CONFIG_BMS_CORE_BENCH\"}"); }
 #endif
 
 size_t bms_status(char *o, size_t n) { xSemaphoreTake(s_mx, portMAX_DELAY); size_t k = st_status_json(&s_pub, &s_info, o, n); xSemaphoreGive(s_mx); return k; }
@@ -81,6 +94,9 @@ void app_main(void) {
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs();
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     st_code_t logged; boot_test(&h, &r, &logged);
+#if CONFIG_BMS_CORE_BENCH
+    pc_init(&s_core); pc_bus_charged(&s_core, now_ms());                          /* P3 charged LOAD+: not a weld (core guard 6) */
+#endif
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
     int64_t t0 = esp_timer_get_time();                                         /* last precharge or contactor command: the E_WELD grace counts from here */
     int64_t t_retry = t0; uint32_t show_until = 0;
@@ -134,7 +150,11 @@ void app_main(void) {
         if (core_active()) t_retry = esp_timer_get_time();                     /* the self-test precharge retry never runs while the core is using the contactor */
         if (s_core.state == PC_FAULT && s_core.fault != logged) { const int32_t v[4] = {s_core.fault, 0, 0, 0}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)s_core.fault, v); xSemaphoreGive(s_mx); logged = s_core.fault; printf("core fault %s: %s\n", st_code_name(s_core.fault), s_core.why); }
 #endif
-        if (esp_timer_get_time() - t_retry >= 60000000 && (t_retry = esp_timer_get_time(), st_retry_precharge(&h, &r))) { t0 = esp_timer_get_time(); st_summary(&r, buf, sizeof buf); printf("precharge retry: %s\n", buf); }   /* spec 4: about once a minute while P1..P3 are untested */
+        if (esp_timer_get_time() - t_retry >= 60000000 && (t_retry = esp_timer_get_time(), st_retry_precharge(&h, &r))) { t0 = esp_timer_get_time();
+#if CONFIG_BMS_CORE_BENCH
+            pc_bus_charged(&s_core, now_ms());
+#endif
+            st_summary(&r, buf, sizeof buf); printf("precharge retry: %s\n", buf); }   /* spec 4: about once a minute while P1..P3 are untested */
         const uint8_t in = h.inputs(h.ctx);
         xSemaphoreTake(s_mx, portMAX_DELAY); s_cmd = k; s_in = in; bool req = s_req; s_req = false; xSemaphoreGive(s_mx);
         if (ev == BTN_SHORT) {                                                 /* spec 6: show the last fault for 5 s. ⚠️ LED code set still open (spec 7): console and /status only */
@@ -162,7 +182,11 @@ void app_main(void) {
         }
         if (rerun) {                                                           /* /selftest or a cleared fault: only with the contactor open, checked again here */
             st_req_t q = st_selftest_allowed(in, k);
-            if (q == ST_REQ_OK) { boot_test(&h, &r, &logged); t0 = t_retry = esp_timer_get_time(); }   /* P3 charges LOAD+: the E_WELD grace restarts */
+            if (q == ST_REQ_OK) { boot_test(&h, &r, &logged); t0 = t_retry = esp_timer_get_time();
+#if CONFIG_BMS_CORE_BENCH
+                pc_bus_charged(&s_core, now_ms());
+#endif
+            }   /* P3 charges LOAD+: the E_WELD grace restarts */
             else printf("selftest refused: %s\n", st_req_name(q));
         }
         if (ev == BTN_OFF) { printf("button: off (BQ SHUTDOWN)\n"); h.set(h.ctx, 0xFF, false); if (h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* intent.md: long press = off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */

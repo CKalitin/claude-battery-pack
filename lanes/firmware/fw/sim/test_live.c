@@ -1,0 +1,17 @@
+/* pc_live_json: prints one body per case, one per line; test_live.py checks each parses and has the fields web/api.md promises. */
+#include <stdio.h>
+#include <string.h>
+#include "../core/pc_live.h"
+int main(void) {
+    static char b[2048]; pc_t p; pc_init(&p);
+    pc_in_t in = {.now_ms = 12345, .sample_ok = true, .stack_mv = 13205, .load_mv = 13205, .shunt_ok = true, .current_ma = -12400, .cell_mv = {3301, 3299, 3304, 3301},
+                  .cell_dc = {241, -15, PC_T_BAD, 243, 240}, .board_dc = 312, .soc_pct = -1, .ac_sense = true};
+    pc_live_extra_t x = {.outs = OUT_GV14_EN | OUT_CHG_RLY_EN, .st_pass = true};
+    p.state = PC_CLOSED; p.chg_on = true; pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
+    p.state = PC_FAULT; p.fault = E_TEMP; p.why = "quote \" backslash \\ newline \n <img src=x onerror=alert(1)>"; p.t_state = 9000; x.outs = 0;
+    pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
+    pc_init(&p); in.sample_ok = false; in.shunt_ok = false; x.st_latched = true; x.st_fault = E_SPI; x.st_pass = false; x.st_first = "B1a";
+    pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
+    char small[40]; size_t need = pc_live_json(&p, &in, &x, small, sizeof small); printf("TRUNC %zu %zu\n", need, strlen(small));
+    return 0;
+}

@@ -1,4 +1,4 @@
-Current task: safety core wired into the ESP32 loop behind CONFIG_BMS_CORE_BENCH (default off); pio build SUCCESS with it on (82.1 % flash); independent review next
+Current task: ESP32 wiring review running; dashboard now served by the firmware (GET /, /api/live)
 Blockers: none
-Next step: review of the ESP32 wiring (fresh reviewer); build with the switch off; break run mut6 on c801611 running
-Last result: charge reviews 1+2 folded in (core 149/0, sim 79/0, temp 14/0, selftest 173/0)
+Next step: fold in the ESP32 wiring review; check break run mut6; then the dashboard's second review and the FW-1 look question for Chris
+Last result: /api/live builder host-tested 8/0, page renders real bodies with no errors; pio build SUCCESS 84.0 % flash (core on), 81.0 % (off)

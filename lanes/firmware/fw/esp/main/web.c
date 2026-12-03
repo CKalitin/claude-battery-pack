@@ -10,6 +10,8 @@
 #include "sdkconfig.h"
 size_t bms_status(char *o, size_t n);
 size_t bms_log(char *o, size_t n);
+size_t bms_live(char *o, size_t n);
+extern const char dash_start[] asm("_binary_index_html_start"), dash_end[] asm("_binary_index_html_end");   /* web/dashboard/index.html, EMBED_TXTFILES */
 int bms_request_selftest(const char **why);                                 /* 0 = queued */
 #define AP_PLACEHOLDER "CHANGE-ME-bms-pw"                                   /* sdkconfig.defaults; ⚠️ must be changed with menuconfig before the board leaves the bench */
 bool web_default_password(void) { return strcmp(CONFIG_BMS_AP_PASSWORD, AP_PLACEHOLDER) == 0; }
@@ -21,6 +23,11 @@ static esp_err_t send(httpd_req_t *q, size_t k) {
 }
 static esp_err_t h_status(httpd_req_t *q) { return send(q, bms_status(s_buf, sizeof s_buf)); }
 static esp_err_t h_log(httpd_req_t *q) { return send(q, bms_log(s_buf, sizeof s_buf)); }
+static esp_err_t h_live(httpd_req_t *q) { return send(q, bms_live(s_buf, sizeof s_buf)); }
+static esp_err_t h_dash(httpd_req_t *q) {                                   /* the dashboard page: self-contained, no outside requests */
+    httpd_resp_set_type(q, "text/html; charset=utf-8"); httpd_resp_set_hdr(q, "Cache-Control", "no-cache");
+    return httpd_resp_send(q, dash_start, (ssize_t)(dash_end - dash_start - 1));   /* EMBED_TXTFILES adds a 0 terminator */
+}
 static esp_err_t h_selftest(httpd_req_t *q) {
     const char *why = ""; int r = bms_request_selftest(&why);
     httpd_resp_set_type(q, "application/json");
@@ -44,7 +51,8 @@ void web_start(void) {                                                       /* 
     if (web_default_password()) printf("WARNING wifi: placeholder password in use, change CONFIG_BMS_AP_PASSWORD\n");
     httpd_config_t c = HTTPD_DEFAULT_CONFIG(); c.stack_size = 6144; httpd_handle_t s = NULL;
     if ((e = httpd_start(&s, &c)) != ESP_OK) { printf("http: %s\n", esp_err_to_name(e)); return; }
-    const httpd_uri_t u[] = {{.uri = "/status", .method = HTTP_GET, .handler = h_status}, {.uri = "/log", .method = HTTP_GET, .handler = h_log}, {.uri = "/selftest", .method = HTTP_POST, .handler = h_selftest}};
+    const httpd_uri_t u[] = {{.uri = "/status", .method = HTTP_GET, .handler = h_status}, {.uri = "/log", .method = HTTP_GET, .handler = h_log}, {.uri = "/selftest", .method = HTTP_POST, .handler = h_selftest},
+                            {.uri = "/api/live", .method = HTTP_GET, .handler = h_live}, {.uri = "/", .method = HTTP_GET, .handler = h_dash}};
     for (size_t i = 0; i < sizeof u / sizeof *u; i++) httpd_register_uri_handler(s, &u[i]);
-    printf("wifi: AP \"%s\" up, http://192.168.4.1/status\n", CONFIG_BMS_AP_SSID);
+    printf("wifi: AP \"%s\" up, http://192.168.4.1/ (dashboard), /status\n", CONFIG_BMS_AP_SSID);
 }

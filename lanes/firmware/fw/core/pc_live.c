@@ -1,0 +1,48 @@
+#include "pc_live.h"
+#include <stdio.h>
+#define ADD(...) do { int w_ = snprintf(k < n ? o + k : NULL, k < n ? n - k : 0, __VA_ARGS__); if (w_ > 0) k += (size_t)w_; } while (0)
+static size_t str(char *o, size_t n, size_t k, const char *s) {        /* JSON string, escaped; the page inserts it as text anyway */
+    ADD("\"");
+    for (; s && *s; s++) {
+        const unsigned char c = (unsigned char)*s;
+        if (c == '"' || c == '\\') ADD("\\%c", c); else if (c < 0x20) ADD("\\u%04x", c); else ADD("%c", c);
+    }
+    ADD("\""); return k;
+}
+static size_t temp(char *o, size_t n, size_t k, int dc) { if (dc == PC_T_BAD) ADD("null"); else ADD("%d.%d", dc / 10, (dc < 0 ? -dc : dc) % 10); return k; }
+static const char *api_state(const pc_t *p, const pc_live_extra_t *x) {
+    if (x->st_latched || p->state == PC_FAULT) return "FAULT";
+    switch (p->state) {
+    case PC_READY: return "READY";
+    case PC_PRE_GATE: case PC_PRE_WAIT: case PC_PRECHARGE: return "PRECHARGE";
+    case PC_CLOSING: return "CLOSING";
+    case PC_CLOSED: return p->chg_on ? "CHARGING" : "CLOSED";
+    default: return "OPENING";
+    }
+}
+size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, char *o, size_t n) {
+    size_t k = 0; if (n) o[0] = 0;
+    ADD("{\"t\":%lu.%03lu,\"state\":\"%s\",\"fault\":", (unsigned long)(in->now_ms / 1000), (unsigned long)(in->now_ms % 1000), api_state(p, x));
+    if (p->state == PC_FAULT) {
+        ADD("{\"code\":\"%s\",\"id\":null,\"since\":%lu,\"latched\":true,\"text\":", st_code_name(p->fault), (unsigned long)(p->t_state / 1000)); k = str(o, n, k, p->why); ADD("}");
+    } else if (x->st_latched) {
+        ADD("{\"code\":\"%s\",\"id\":null,\"since\":null,\"latched\":true,\"text\":", st_code_name(x->st_fault)); k = str(o, n, k, "self-test fault: see /status"); ADD("}");
+    } else ADD("null");
+    ADD(",\"soc\":null,\"soc_known\":false");                                 /* no SOC estimator yet */
+    if (in->sample_ok) ADD(",\"v\":%d.%03d", in->stack_mv / 1000, in->stack_mv % 1000); else ADD(",\"v\":null");
+    if (in->shunt_ok) { const int a = in->current_ma < 0 ? -in->current_ma : in->current_ma; ADD(",\"i\":%s%d.%03d", in->current_ma < 0 ? "-" : "", a / 1000, a % 1000); } else ADD(",\"i\":null");
+    if (in->sample_ok) ADD(",\"cells\":[%d.%03d,%d.%03d,%d.%03d,%d.%03d]", in->cell_mv[0] / 1000, in->cell_mv[0] % 1000, in->cell_mv[1] / 1000, in->cell_mv[1] % 1000,
+                           in->cell_mv[2] / 1000, in->cell_mv[2] % 1000, in->cell_mv[3] / 1000, in->cell_mv[3] % 1000);
+    else ADD(",\"cells\":null");
+    ADD(",\"balancing\":[false,false,false,false],\"temps\":{\"cell\":[");      /* balancing control not written yet */
+    for (int i = 0; i < 5; i++) { if (i) ADD(","); k = temp(o, n, k, in->cell_dc[i]); }
+    ADD("],\"board\":"); k = temp(o, n, k, in->board_dc);
+    ADD("},\"contactor\":%s,\"charger_relay\":%s,\"ac\":%s,\"inverter\":null", (x->outs & OUT_GV14_EN) ? "true" : "false", (x->outs & OUT_CHG_RLY_EN) ? "true" : "false", in->ac_sense ? "true" : "false");
+    int tmin = 32767; for (int i = 0; i < 5; i++) if (in->cell_dc[i] != PC_T_BAD && in->cell_dc[i] < tmin) tmin = in->cell_dc[i];
+    ADD(",\"cell_low_mv\":%d,\"limit_a\":%d", PC_UV_MV, pc_burst_limit_a(tmin == 32767 ? PC_T_BAD : tmin, in->soc_pct));
+    ADD(",\"imd\":{\"calibrated\":false,\"dev_ppm\":null},\"runtime_s\":null,\"full_s\":null,\"selftest\":{\"state\":\"%s\",\"first\":", x->st_pass ? "pass" : x->st_latched ? "fail" : "incomplete");
+    if (x->st_first) k = str(o, n, k, x->st_first); else ADD("null");
+    ADD("}}");
+    if (n && k >= n) o[n - 1] = 0;
+    return k;
+}

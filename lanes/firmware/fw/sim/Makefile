@@ -3,9 +3,11 @@ SRC = test_sim.c pack_sim.c ../selftest/selftest.c ../selftest/st_boot_aux.c
 test_sim: $(SRC) pack_sim.h ../selftest/selftest.h
 	$(CC) $(CFLAGS) -o $@ $(SRC) -lm
 clean:
-	rm -f test_sim test_core test_temp
+	rm -f test_sim test_core test_temp test_live
 test_temp: test_temp.c ../core/pc_temp.c ../core/pc_temp.h
 	$(CC) $(CFLAGS) -o $@ test_temp.c ../core/pc_temp.c -lm
 CORE = test_core.c pack_sim.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c
 test_core: $(CORE) pack_sim.h ../core/pack_core.h ../selftest/selftest.h
 	$(CC) $(CFLAGS) -o $@ $(CORE) -lm
+test_live: test_live.c ../core/pc_live.c ../core/pc_live.h ../core/pack_core.c ../core/pack_core.h
+	$(CC) $(CFLAGS) -o $@ test_live.c ../core/pc_live.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c -lm
