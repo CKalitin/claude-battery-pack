@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: lid cable lengths wait on main-battery's routes; waiting on Chris (PCB-18, re-uploads); checked 14:55 UTC
+Current task: lid cables final re-cut waits on main-battery's next clean run; waiting on Chris (PCB-18, re-uploads); checked 15:25 UTC
 Blockers: Chris: PCB-18, answer PCBWay and re-upload the checked BMS so Liam can decide on sponsoring it?
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
-Last result: cables rev H (outlet 739W-X2/45 IDC), LOAD_P bleed hand-fit on rev C (reviewed, PCB-19), bench 16c
+Last result: cables rev I (lid leads re-cut from routed lengths, c270638); bench 16c/16d for firmware
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
