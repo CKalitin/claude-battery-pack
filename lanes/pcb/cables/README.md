@@ -1,13 +1,13 @@
-# Cable assemblies for NextPCB (rev D, 2026-12-03)
+# Cable assemblies for NextPCB (rev E, 2026-12-03)
 
 **Budget quote only: no length is final.** Status: 0 ready, 13 provisional, 3 blocked (C04, C10, C11), C01 not ordered.
 
 - `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
   - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
   - `python make_sheets.py`: release bundle; refused (exit 2) while any cable is PROV, OPEN, BLOCKED or unverified.
-  - Every run first plants one fault per check and proves it fires (selftest), then runs the checks; any failure stops the run (exit 1). Checks: terminal fit (AWG and insulation OD, both ends), current vs wire and terminal, one tolerance per wire (a note that disagrees with the Length column fails), W3 on the unfused taps, minimum length vs route, ring hole vs stud, FASTON receptacle size vs the part's tab (cited per tab), mains wire >= 300 V + HIPOT note + LV separation, upload gate.
+  - Every run first plants one fault per check and proves it fires (selftest), then runs the checks; any failure stops the run (exit 1). Checks: terminal fit (AWG and insulation OD, both ends), current vs wire and terminal, one tolerance per wire (a note that disagrees with the Length column fails), W3 on the unfused taps, minimum length vs route, ring hole vs stud, FASTON receptacle size vs the part's tab (cited per tab), receptacle orientation (straight / 90° flag) vs what the model route demands (ROUTE_SRC, cited), mains wire >= 300 V + HIPOT note + LV separation, upload gate.
 - Every sheet carries REV, date, git short hash (+mod if uncommitted) and a hash of make_sheets.py. Bump `REV` on every change.
-- **Length datum** (on every sheet): housing mating face; ring hole centre; ferrule tip; FASTON receptacle tip; part leads as supplied (fan: where the lead leaves the body, vendor trims).
+- **Length datum** (on every sheet): housing mating face; ring hole centre; ferrule tip; FASTON receptacle tip; flag FASTON tab centreline; part leads as supplied (fan: where the lead leaves the body, vendor trims).
 - **Tolerance:** the Length column governs; default +10/-0. B+ 135 -0/+5, LOAD+ 110 +0/-5, AC_SENSE 150 +0/-5.
 - **W3:** B+ 140 max (housing face to ring hole centre) + 35.0 board copper = 175 <= 178; LOAD+ 110 + 31 = 141.
 - **Wire classes:** UL1569 22/20 AWG 300 V 105 C (signal); UL1015 18 AWG 600 V 105 C (power taps, AC sense, mains); UL3321 10 AWG 600 V 150 C XLPE, OD <= 4.45 mm (all 10 AWG: PP45 261G2-LPBK limit; UL1015 10 AWG is 4.5-4.9 mm); fan's own UL1007 26 AWG.
@@ -30,7 +30,7 @@
 | C12 | P2 charger − | Custom | Provisional | Charger terminal wire range |
 | C13 | P3 inverter + | Custom, UL3321 10 AWG (OD <= 4.45 for PP45), M8 flag ring | Provisional | Length (review pass 10 wants about +25 mm) |
 | C14 | P4 inverter − | Custom | Provisional | TB1 check on the unit |
-| C15 | A1 mains in | Custom: Schurter 6162.0025 inlet L/N 6.3 × 0.8 tabs (TE 2-520184-2) to the C13; PE wire ends in the C17 PE splice | Provisional | L-com C13 18 AWG fit; lengths |
+| C15 | A1 mains in | Custom: Schurter 6162.0025 inlet L/N 6.3 × 0.8 tabs on **TE 2-520128-2 90° flag** receptacles (leads leave +y at tab level, route A1 v17-lid-clean) to the C13; PE wire ends in the C17 PE splice. L/N 330, PE 350 (A1 126.5 + 50 + 150 loop) | Provisional | L-com C13 18 AWG fit; ⚠️ splice position; flag current rating unread |
 | C16 | A2 mains out | Custom: CN500 to Qualtek 739W-X2/04 4.8 mm tabs (TE 2-520194-2); FG shares a 16-14 AWG .187 receptacle with C17 | Provisional | ⚠️ outlet tab thickness (not dimensioned); length (pass 10 bend) |
 | C17 | A3 earth bonds + lid PE bond | Custom: M4 chassis ring (2 wires), closed-end PE splice by the inlet (C15 PE, inlet-tab pigtail, chassis wire, lid bond), M3 ring on the lid flush stud | Provisional | ⚠️ pigtail 80 / lid bond 70 estimated (route not modelled); splice and ring MPNs |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what Zep means by "charger cables" | Not a design | — |
@@ -75,6 +75,8 @@ Chris:
 **2026-12-01, layout A (B+ superseded: now 135 -0/+5):** B+ 142 max (was 150, then 147), GND 340, LED 140, GV14 275 of 380 used. LOAD+ board copper ≈ 30.3 mm along the routed track (not the filled copper). BMS layout A is not live yet, so these stay provisional.
 
 **W3 convention (interface.md, main-battery 2026-12-01):** ordered max (housing face to ring hole centre) + board copper along a path at least 1.4 mm wide ≤ 178: now 140 + 35.0 = 175.0.
+
+**2026-12-03 (rev E):** C15 L/N and the C17 inlet-PE pigtail end on TE 2-520128-2, a 90° flag FASTON .250 × .032, fully insulated nylon 6/6 (no separate sleeve needed), 22-18 AWG stranded, insulation OD ≤ 4.19, strip 7.94 (TE drawing C-520128 rev Y notes 1-3), 600 V AC / 105 °C (TE 108-2043 Rev F3 §3.3). DigiKey A27840CT-ND $0.48 (1), $0.405 (10), 394,917 in stock (API 2026-12-03): https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2-520128-2/289228. Second source Molex 0190070001 (WM18247-ND, $0.48, 60,923; drawing not read). Flag datum: tab centreline, wire exit 9.8 mm along the wire axis (14.73 overall from C-520128; tab centreline at mid-body ⚠️ scaled). Lengths from main-battery cad/harness17_paths.json: A1 126.5, A3 inlet 62.1 (ring 42.1 + pigtail 20 ⚠️ splice not modelled), A3 outlet 81.9: C17 250 / 290 / pigtail 70; lid bond stays 70 ⚠️. C16 straight receptacles unchanged (its route 195 vs modelled A2 42.7: not re-cut here).
 
 **2026-12-03:** C09 now the 80 mm SameSky CFM-8015CF-130-301 (D54, main-battery), 2-wire on CN100 pins 1/2, pin 3 empty; modelled lead 59 mm, 110 ordered. The Sunon 40 mm notes above are superseded.
 
