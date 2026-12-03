@@ -12,7 +12,7 @@ Formula for calculated rows: T = K·F·d, K = 0.2 (dry ⚠️; plated or greased
 | Blue Sea 5191 / 2151 terminal studs (fuse nuts, cable lugs) | "M8 (5/16\")" per Blue Sea; thread pitch unconfirmed (likely 5/16-18 UNC ⚠️): **use the nuts supplied with the blocks**, rings 5/16"/M8 | **8.47 N·m (75 in-lb)** (bluesea.com product pages) | **7.5 N·m** | Blue Sea gives one maximum, no separate figure for the mounting nut |
 | 5191 / 2151 mounting (M10 flange bolt / hex bolt, thin nut) | M10 | none published | **8.47 N·m, not more** ⚠️ | Treat Blue Sea's single maximum as the block's limit. M10 thin nut (DIN 439) has few threads |
 | MRBF fuse tabs (30 / 50 / 250 A) | on the M8 studs | 12 N·m (Eaton, from earlier notes; not re-read) | as the Blue Sea stud, 7.5 N·m | Conflict settled: the weaker part (Blue Sea stud) governs |
-| Z-strap foot nut (copper; **the B+ ring is under the strap-top nut**, M8) | M6 hex in G10 pocket | – | **5 N·m** ⚠️ | [calc] generic M6; no maker value; service disconnect, use a paint mark |
+| Z-strap foot nut (copper; **the B+ ring is under the strap-top nut**, M8) | M6 hex in G10 pocket, DIN 6796 disc spring | – | **8 N·m** ⚠️ (matches the strap-foot joint note below; was 5) | [calc] generic M6; no maker value; service disconnect, use a paint mark |
 | Node A (−) / shunt joint | M8 flange bolt, nut on the GND ring | none | **8 N·m** ⚠️ | M8 both ends (Chris, 2026-11-28) |
 | SB175 studs | ¼-20 | none read | **unknown** ⚠️ | No value taken; read Anderson's sheet before assembly |
 | Strap-top nut (5191 M8 stud, B+ ring under it) | M8 | 8.47 N·m (Blue Sea) | **7.5 N·m** | same limit as the other Blue Sea studs; live with the strap out until the ring is off |

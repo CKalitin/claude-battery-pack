@@ -40,7 +40,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 |---|---|---|
 | Converters | NPB-450 + NTS-400P, 205 × 135 | NPB-360-12TB flat on deck 1; NTS-400P turned end-for-end on deck 2 (z 276.3) |
 | Charger stop | CAN / remote | TE V23134-B1052-C642 relay, rear +y corner |
-| Cooling | NF-A14 pack fan | Sunon 40 × 40 × 20 intake at the rear, 58 mm from the inverter DC face, on the rear plate; 4 M3 into its taps, no nuts |
+| Cooling | NF-A14 pack fan | 80 × 15 fan (SameSky CFM-8015CF-130-301) centred on the rear plate, 4 × M5-class thread-forming screws from outside (D54, MB-15) |
 | Power bay | C1 module across the front | Strip along −y on one copper plane (z 249.8–253.0) on a G10 bay plate: shunt → SB175 → 2151 → GV141BAX → 5191 + Z-strap |
 | Pack straps | long − band to the front | short Zs: − riser at the rear to shunt node A; + riser at the front to the 5191 |
 | BMS | front board back | **213.4 × 65 (rev B): the board is the bridge**, on four 45 mm posts over the inverter; the G10 bridge, its posts, standoffs and screws are gone |
@@ -74,7 +74,7 @@ Shell first: body halves, rear plate. Then top-down:
 6. **2151 fuses** (30 A, 50 A). 7. **Node-A nut** with the GND ring. 8. **5191 + MRBF 250 A**, M10 nut.
 9. **Deck 2 module** (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7). Lower, feeding P1a's free FASTON up through the relay opening; 4 nylon M4 from above. Then P1a on relay 30, and the relay coil receptacles on 85 / 86 (they can't go on after the flex tail is down: it has 2.6 mm slack).
 10. **Fan**: 80 × 80 × 15, held against the rear wall; 4 thread-forming fan screws from OUTSIDE (the charger is 24 mm away inside).
-11. Untape the flex tail, lay it down beside the fan and plug it into the BMS (J1). BMS board on its four 45 mm posts (fitted with deck 2): H201 metal with the chassis ring, H202–H204 **nylon M3 × 10, no washer**.
+11. Untape the flex tail, lay it down beside the fan and plug it into the BMS (J1). BMS board on its four 45 mm posts (fitted with deck 2): H201 metal with the chassis ring, all four on nylon posts; H202–H204 **nylon M3 × 8, no washer**, H201 ISO 7380 M3 × 8 with the chassis ring.
 12. **Charger leads:** P1b on relay 87 and its lug on the 2151 charger stud; P2 lug on node B (bottom).
 13. **Inverter leads:** P3 lug then the LOAD+ ring on the 2151 inverter stud, nut; P4 lug on node B (top), nut. P1b, P3 and GND lie on the deck-2 shelf: one tie every 50 mm through the hole pairs, heads up.
 14. **Signal harness:** J2–J8, shunt pair, relay coil, taps, chassis ring on the rear −y top screw, LED link, antenna; bundle ties.
