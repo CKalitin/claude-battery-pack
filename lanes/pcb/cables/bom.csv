@@ -20,7 +20,7 @@ terminal,JST SXH-001T-P0.6,4,C06 C09,selected,NTS-400P-SPEC 2026-03-26; Active o
 terminal,"Molex 19164-0043 step-down splice, 18-22 side",2,C16,selected,"Molex part page 191640043 (2026-12-03): 600 V, 105 C, ins. dia <= 4.95; DigiKey WM2964-ND $2.09 (1) / $1.773 (10), 9,594 stock, API 2026-12-03; sales drawing not read ⚠️"
 terminal,Molex 39-00-0038 (tin),20,C02 C04 C05 C06 C07 C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01
 terminal,"PE splice: insulated closed-end splice, 5 x 18 AWG (14-10 AWG class), MPN OPEN",1,C17,OPEN,class spec; vendor proposes MPN
-terminal,"TE 2-520128-2 90 deg FLAG .250 x .032 receptacle, fully insulated, 22-18 AWG",3,C15 C17,selected,"TE C-520128 rev Y; DigiKey A27840CT-ND, API 2026-12-03; A1 lead direction closed rev I; A3 inlet PE ⚠️"
+terminal,"TE 2-520128-2 90 deg FLAG .250 x .032 receptacle, fully insulated, 22-18 AWG",3,C15 C17,selected,"TE C-520128 rev Y; DigiKey A27840CT-ND, API 2026-12-03; flag exits L -y, N +y, PE -y; body geometry scaled ⚠️ (flag-clearance check)"
 terminal,"TE 62253-2 FASTON 250 PIGGYBACK receptacle, 14-10 AWG, uninsulated (fit insulating boot)",1,C10,selected,TE product page (search 2026-12-03); insulation range and A not read
 terminal,"insulated bootlace ferrule, 6 mm2 (10 AWG), MPN OPEN",2,C10 C12,OPEN,class spec; vendor proposes MPN
 terminal,"outlet-ground closed-end splice, 14-10 AWG class (14 solid + 2 x 18), adhesive-lined shrink, MPN OPEN",1,C16,OPEN,class spec; vendor proposes MPN

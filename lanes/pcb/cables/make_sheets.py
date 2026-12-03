@@ -3,9 +3,9 @@
      TMPDIR=... ~/.venvs/cad/bin/python make_sheets.py            (release bundle: refused while anything is PROV/OPEN)
 Every run first proves each check fires on a planted fault (selftest), then runs the checks on CABLES; any failure
 stops the run before a file is written. sheets/Cxx.pdf are always written; all_cables.pdf + bom.csv only pass the gate."""
-import csv, textwrap, os, collections, re, sys, copy, math, datetime, subprocess, hashlib, argparse
+import csv, textwrap, os, collections, re, sys, copy, math, itertools, datetime, subprocess, hashlib, argparse
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-REV = "J"   # J = lid leads re-cut from main-battery tag v17-lid2 (835412b, 2026-12-03, full run CLEAN, lid closed) cad/harness17_paths.json: A1 bundle 128.2 (C13 -> N flag, +y), L breaks out at bundle s 102.5 then w_a1_ac_L 76.7 (-y); A2 49.0; A3 59.8 / 87.1 / 26.9; H4 93.7; inlet tab row along y, faces normal to x, flags N +y, L -y, PE +y (A3 flag conflict closed by the data, check kept); PE jumper ring TE 165297 rejected (1.5-2.5 mm2, CD 165297 rev D2) -> TE 2-34108-2 (22-16 AWG, M4); lid stud (166, 60). I = lid leads re-cut in one pass from main-battery tag v17-lid-reviewed (b1139c6, 2026-12-03, lid closed) cad/harness17_paths.json: A1 128.6 (+10 flag tails), A2 48.9, A3 63.8 / 87.4 / 28.7, H4 93.8; PE splice moved to the chassis PE lug (5 x 18 AWG) with a 60 mm jumper to the M4 ring; lid stud (160.5, 60); A1 flag leads now leave along -x / +x (C15 conflict closed); C15 PE 170 in-pack from the A1 route (113.1 ⚠️ est., 2026-12-03). H = C16 outlet Qualtek 739W-X2/45 (IDC, 14 AWG solid only; main-battery pick): 14 AWG solid tails <= 60 from the IDC slots, Molex 19164-0043 Perma-Seal step-down splices on L/N, ground tail + C16 FG + C17 outlet PE in one closed-end splice; fit check knows solid/stranded and mixed splices (2026-12-03). G = C16 outlet search (no 0.8 mm-tab snap-in 5-15R found): 739W-X2/04 kept with a BENCH pull-test + panel-range note (2026-12-03). F = inlet Schurter 6162.0010 (1061), outlet tab 4.8 x 0.4 (Qualtek rev C detail) -> TE .187 x .020 receptacles 2-520182-2 / 3-520151-2, tab thickness check, flag-lead-vs-tab-plane check (2026-12-03). E = C15/C17 inlet ends on TE 2-520128-2 90 deg flag receptacles (route A1/A3 v17-lid-clean), receptacle-orientation check, A1/A3 lengths from harness17_paths.json (2026-12-03). D = lid parts (Schurter 6162.0025 inlet, Qualtek 739W-X2/04 outlet, E-Switch PV1F240SS button soldered), lid PE bond, FASTON tab-size check (2026-12-03). C = C = W3 on conductor length, min-length check, B+ 150 (2026-12-03). B = bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
+REV = "K"   # K = lid review 3 (2026-12-03): summary-text check (lengths, flag directions, ring counts, superseded phrases, README rev/status vs wire data); flag-clearance check from TE C-520128 rev Y body geometry and the 1061 tab positions measured from the p.2 vectors (L -7 / PE 0 / N +7 along the row, PE row 10.8 off L/N); C17 inlet PE flag exits -y (main-battery 1a1f4d4), 5.4 clear of L. Lengths unchanged (v17-lid2). J = lid leads re-cut from main-battery tag v17-lid2 (835412b, 2026-12-03, full run CLEAN, lid closed) cad/harness17_paths.json: A1 bundle 128.2 (C13 -> N flag, +y), L breaks out at bundle s 102.5 then w_a1_ac_L 76.7 (-y); A2 49.0; A3 59.8 / 87.1 / 26.9; H4 93.7; inlet tab row along y, faces normal to x, flags N +y, L -y, PE +y (A3 flag conflict closed by the data, check kept); PE jumper ring TE 165297 rejected (1.5-2.5 mm2, CD 165297 rev D2) -> TE 2-34108-2 (22-16 AWG, M4); lid stud (166, 60). I = lid leads re-cut in one pass from main-battery tag v17-lid-reviewed (b1139c6, 2026-12-03, lid closed) cad/harness17_paths.json: A1 128.6 (+10 flag tails), A2 48.9, A3 63.8 / 87.4 / 28.7, H4 93.8; PE splice moved to the chassis PE lug (5 x 18 AWG) with a 60 mm jumper to the M4 ring; lid stud (160.5, 60); A1 flag leads now leave along -x / +x (C15 conflict closed); C15 PE 170 in-pack from the A1 route (113.1 ⚠️ est., 2026-12-03). H = C16 outlet Qualtek 739W-X2/45 (IDC, 14 AWG solid only; main-battery pick): 14 AWG solid tails <= 60 from the IDC slots, Molex 19164-0043 Perma-Seal step-down splices on L/N, ground tail + C16 FG + C17 outlet PE in one closed-end splice; fit check knows solid/stranded and mixed splices (2026-12-03). G = C16 outlet search (no 0.8 mm-tab snap-in 5-15R found): 739W-X2/04 kept with a BENCH pull-test + panel-range note (2026-12-03). F = inlet Schurter 6162.0010 (1061), outlet tab 4.8 x 0.4 (Qualtek rev C detail) -> TE .187 x .020 receptacles 2-520182-2 / 3-520151-2, tab thickness check, flag-lead-vs-tab-plane check (2026-12-03). E = C15/C17 inlet ends on TE 2-520128-2 90 deg flag receptacles (route A1/A3 v17-lid-clean), receptacle-orientation check, A1/A3 lengths from harness17_paths.json (2026-12-03). D = lid parts (Schurter 6162.0025 inlet, Qualtek 739W-X2/04 outlet, E-Switch PV1F240SS button soldered), lid PE bond, FASTON tab-size check (2026-12-03). C = C = W3 on conductor length, min-length check, B+ 150 (2026-12-03). B = bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
 DATE = datetime.date.today().isoformat()
 
 # ---------------------------------------------------------------- wire classes (one UL style per class)
@@ -49,7 +49,9 @@ TERMS = {
                src="DigiKey A27817-ND via main-battery docs/lid-parts.md (API 2026-12-03); TE drawing not read: OD grip and A unread", off=(17.0, 22.0), off_src="⚠️ estimate: DigiKey overall 21.7 mm, tip to barrel end"),
  "QF63_18": dict(d="TE 2-520128-2 90 deg FLAG .250 x .032 receptacle, fully insulated, 22-18 AWG", awg=(18, 22), od=(0, 4.19), a=None, datum="flag", tab="6.3x0.8", orient="flag", cond="stranded",
                src="TE customer drawing C-520128 rev Y (ECR-13-004343, 30 Jul 2013) notes 1-3: fits 0.81 x 6.35 tab, 0.3-0.9 mm2 (22-18 AWG) stranded only, strip 7.94, insulation OD <= 4.19; TE 108-2043 Rev F3 (12 Jun 2024) 3.3: 600 V AC, 105 C; current rating not read",
-               off=(9.0, 11.0), off_src="TE C-520128 rev Y: 14.73 overall along the wire axis (funnel mouth to the far edge of the body), body 9.78 across the tab; tab centreline at mid-body (4.9) ⚠️ scaled from the drawing, not dimensioned -> 9.8; range 9-11"),
+               off=(9.0, 11.0), off_src="TE C-520128 rev Y: 14.73 overall along the wire axis (funnel mouth to the far edge of the body); tab centreline (tab dimple) 4.9 from the far edge ⚠️ scaled -> 9.8 to the funnel mouth; range 9-11",
+               body=dict(fwd=4.9, back=9.8, t=(1.2, 3.6), funnel=(3.9, 5.97, 1.2),
+                         src="TE C-520128 rev Y (read 2026-12-03 from the TE PDF, 1:1 vector drawing): main view = tab face-on, wire axis in the tab plane at 90 deg to insertion; along the wire 14.73 (dim) with the tab dimple 4.9 from the far edge (scaled ⚠️); across the tab plane housing 4.75 (dim), tab 1.2 from one face / 3.6 from the other (end view, scaled ⚠️); insulation-guide funnel 5.97 (dim) over the last 5.9 to the mouth (scaled ⚠️), wire axis 1.2 to the 3.6 side (scaled ⚠️); along insertion 16.14 (dim)")),
  "QC48_20_18": dict(d="TE 2-520182-2 FASTON .187 x .020 (4.8 x 0.5) receptacle, insulated, 22-18 AWG", awg=(18, 22), od=(0, 3.43), a=None, datum="faston", tab="4.8x0.5",
                src="TE customer drawing C-520182 rev P (ECR-13-004343, 30 Jul 2013) notes 1-3: mates .020 +/-.001 x .187 tab, strip 7.14 (.281), insulation <= 3.43 (.135) dia; TE 108-2043; DigiKey A27804-ND $0.35 (1), 118,971 in stock (API 2026-12-03); current rating not read",
                off=(17.0, 22.0), off_src="TE C-520182 rev P: .855 (21.7) overall; tip to barrel end est. 17-22"),
@@ -103,14 +105,18 @@ STUD_SRC = {
 TAB_SRC = {
  "Schurter 6162.0010 L/N/PE": dict(tab="6.3x0.8", ok=True, normal="x",
                src="Schurter typ 1061 datasheet (catalogue.schurter.com, dated 21.09.2026): p.4 Variants 6162.0010 = 1061-X-9990-A-300, L / N / ground 'Quick connect terminal (6.3 x 0.8 mm)', snap-in; p.1 panel S 0.8-1.5 / 1.6-2.0 mm; p.2 cutout 29.6 x 19.4 for 1.6-2.0 mm",
-               geom="1061 p.2 rear view: the three tabs stand in one row along the 34.6 mm flange axis, broad faces normal to the 23 mm axis; L-N pitch 14.0 mm ⚠️ scaled from p.2 (IEC 60320 C14 pin spacing), PE between them offset ~11 mm on the 23 mm axis (side view, scaled ⚠️). main-battery tag v17-lid2 (835412b, 2026-12-03, full run CLEAN, lid closed): L/N/PE tab row along y, tab faces normal to x (inlet tabs at harness17_paths.json ends N (141, 19.5, 311.7), L (141, -19.5, 311.7), PE (152.5, 11.0, 311.7): PE 11.5 +x of the row; lead brief 10.9)"),
+               pins={"L": (0.0, -7.0), "PE": (10.8, 0.0), "N": (0.0, 7.0)},   # (along the face normal = model x, along the row = model y) mm from the inlet axis, PE side +x
+               geom="1061 datasheet 21.09.2026 p.2, measured from the PDF vector paths (pdftocairo -svg, scale 1.860 pt/mm from the 34.6 / 23 / 26 / 19.3 dims, all four agree to 0.2 %): "
+                    "bottom view tab centres at -7.00 / 0.00 / +7.00 along the 34.6 axis (L-N pitch 14.0, PE midway; matches the front-face pins at +/-7.0), all three drawn face-on = faces normal to the 23 axis; "
+                    "side view tab lines 0.80 thick at +5.40 and -5.40 from the body centreline: PE row 10.8 off the L/N row, on the face-PE-pin side (front-face pins: PE 4.0 off the L/N row, which is not the tab offset). "
+                    "⚠️ positions scaled, not dimensioned; generic drawing (tabs drawn 4.8 wide). Model: tab row along y, faces normal to x (main-battery v17)"),
  "TE V23134 relay 85/86/87/30": dict(tab="6.3x0.8", ok=True, src="TE V23134 datasheet Rev 0217 p.3 drawing: 6.3 x 0.8 mm tabs"),
  "TE 62253-2 piggyback male tab": dict(tab="6.3x0.8", ok=False, src="TE 62253-2 is a FASTON 250 piggyback (product page, search 2026-12-03); .032 thickness of its male tab not read"),
 }
 # Receptacle orientation the model route demands at an end (chk_orient). path / length from main-battery cad/harness17_paths.json.
 ROUTE_SRC = {
  "A1 inlet L/N": dict(orient="flag", exit="y",  path="w_a1_ac_in", length=128.2, src="main-battery tag v17-lid2 (835412b, 2026-12-03, full run CLEAN, lid closed) cad/harness17_paths.json: N flag exits +y into the A1 bundle w_a1_ac_in (128.2, C13 -> N tab); L flag exits -y on w_a1_ac_L (76.7, breakout (150, 30, 294.5) -> L tab, up and over the GV14)"),
- "A3 inlet PE":  dict(orient="flag", exit="y",  path="w_a3_pe_in", length=59.8, src="main-battery tag v17-lid2 (835412b, 2026-12-03, full run CLEAN, lid closed) cad/harness17_paths.json w_a3_pe_in 59.8: PE splice -> inlet PE tab, flag exits +y (PE tab 10.9 mm +x of the L/N row, lead brief 2026-12-03)"),
+ "A3 inlet PE":  dict(orient="flag", exit="y",  path="w_a3_pe_in", length=59.8, src="main-battery tag v17-lid2 (835412b) cad/harness17_paths.json w_a3_pe_in 59.8: PE splice -> inlet PE tab; flag exits -y beside L's (main-battery lid review 3, 1a1f4d4, docs/lid-parts.md M1)"),
 }
 W3_LIMIT = 178.0          # interface.md W3 (2026-12-03): unfused conductor = wire crimp to crimp + board copper <= 178 mm
 MIN_SLACK = 10.0          # min-length check: slack the ordered minimum must leave over route + terminal offsets [mm]
@@ -119,12 +125,13 @@ MIN_SLACK = 10.0          # min-length check: slack the ordered minimum must lea
 MF = {2: "39-01-2020", 4: "39-01-2040", 6: "39-01-2060", 8: "39-01-2080"}
 H = lambda n, ref: f"Molex {MF[n]}, {n}-way Mini-Fit Jr (to {ref})"
 DEF = "+10/-0"
-def W(ap, net, bp, wire, col, L, ta, tb, amps, tol=DEF, prov=True, stud=(None, None), extra="", unfused=None, board_cu=None, route=None, tab=(None, None), bom_skip=(False, False), rte=(None, None)):
-    """unfused: True = W3 tap (board_cu = board copper to the fuse clip, mm); route = model route length, terminal exit to exit [mm]."""
+def W(ap, net, bp, wire, col, L, ta, tb, amps, tol=DEF, prov=True, stud=(None, None), extra="", unfused=None, board_cu=None, route=None, tab=(None, None), bom_skip=(False, False), rte=(None, None), flag=None, alias=()):
+    """flag = (tab pin, exit "+y"/"-y") for a 90 deg flag receptacle on a TAB_SRC tab with pins; alias = extra names the notes use for this wire (chk_text).
+    unfused: True = W3 tap (board_cu = board copper to the fuse clip, mm); route = model route length, terminal exit to exit [mm]."""
     return dict(ap=ap, net=net, bp=bp, wire=wire, col=col, L=L, tol=tol, ta=ta, tb=tb, amps=amps, prov=prov, stud=stud, extra=extra,
-                unfused=unfused, board_cu=board_cu, route=route, tab=tab, bom_skip=bom_skip, rte=rte)
+                unfused=unfused, board_cu=board_cu, route=route, tab=tab, bom_skip=bom_skip, rte=rte, flag=flag, alias=tuple(alias))
 E = lambda pins: dict(ap=pins, net="EMPTY", bp="-", wire=None, col="-", L=None, tol=None, ta="NONE", tb="NONE", amps=0, prov=False, stud=(None, None), extra="",
-                     unfused=None, board_cu=None, route=None, tab=(None, None), bom_skip=(False, False), rte=(None, None))
+                     unfused=None, board_cu=None, route=None, tab=(None, None), bom_skip=(False, False), rte=(None, None), flag=None, alias=())
 def C(id, name, status, a, b, wires, notes, label, sleeve, mains=False):
     return dict(id=id, name=name, status=status, a=a, b=b, wires=wires, notes=notes, label=label, sleeve=sleeve, mains=mains)
 TIE = "no sleeve; bundle tied, first tie <= 25 mm from each connector, then every 50 mm (harnesses.md 3b)"
@@ -201,11 +208,11 @@ C("C14", "P4 inverter -", "PROVISIONAL", "Anderson 1327G6 black, PP45", "Ring (s
   [W("TB1 black","INV -","node B","P10","black",230,"PP45","R8_10",41,stud=(None,"node B nut"),route=160)],
   ["TB1 not checked on the unit. 261G2-LPBK insulation OD <= 4.45 mm: hence UL3321."], "P4 INV-", "adhesive-lined heat shrink over the ring barrel"),
 C("C15", "A1 mains in, 120 V", "PROVISIONAL", "Lid inlet Schurter 6162.0010 (1061, IEC C14, snap-in, 1.6-2.0 mm panel): L / N / PE 6.3 x 0.8 mm QC tabs (typ 1061 datasheet 21.09.2026 p.4), 90 deg FLAG receptacles; PE via the C17 PE splice", "L-com ACPWRC-C13LR, right-angle C13, screw terminals",
-  [W("L","LINE","L","P18","black",380,"QF63_18","SCREW",5,extra="incl. 150 loop",route=179.2,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None)),W("N","NEUTRAL","N","P18","white",330,"QF63_18","SCREW",5,extra="incl. 150 loop",route=128.2,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None)),
+  [W("L","LINE","L","P18","black",380,"QF63_18","SCREW",5,extra="incl. 150 loop",route=179.2,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None),flag=("L","-y")),W("N","NEUTRAL","N","P18","white",330,"QF63_18","SCREW",5,extra="incl. 150 loop",route=128.2,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None),flag=("N","+y")),
    W("PE","EARTH","PE","P18","green/yellow",170,"SPL_PE","SCREW",5,extra="in-pack, no loop; route est. ⚠️ (not modelled in v17-lid2)",route=113.1,bom_skip=(True,False))],
   ["MAINS. Inlet Schurter 6162.0010, type 1061 (main-battery lid review 2026-12-03; was 6162.0025 type 6010), panel 1.6-2.0 mm, cutout 29.6 x 19.4 (1061 datasheet 21.09.2026 p.2). Its PE tab takes ONE receptacle on C17's pigtail; this cable's PE wire ends in the C17 PE splice (now at the chassis PE lug), so C15 and C17 are built as ONE mains assembly.",
    "Inlet L/N: TE 2-520128-2 90 deg FLAG receptacles (Ultra-Fast, fully insulated nylon 6/6, 600 V AC 105 C per TE 108-2043 Rev F3; drawing C-520128 rev Y). Flag length datum = tab centreline.",
-   "Flag lead direction (rev J, v17-lid2): TE C-520128 shows the flag's wire leaving in the tab plane; the 1061 tab row runs along y with faces normal to x, so N's flag exits +y into the A1 bundle and L's flag exits -y on its own lead.",
+   "Flag lead direction (rev K): TE C-520128 rev Y shows the flag's wire leaving in the tab plane; the 1061 tab row runs along y with faces normal to x, so N's flag exits +y into the A1 bundle and L's flag exits -y on its own lead. C17's inlet PE flag also exits -y, beside L's: PE tab 10.8 off the L/N row (1061 p.2 side view, measured from the PDF vectors ⚠️ scaled) leaves 5.4 between the PE funnel and the L body (flag-clearance check).",
    "Lengths (rev J, main-battery v17-lid2 835412b, harness17_paths.json, lid closed): N = A1 bundle w_a1_ac_in C13 -> N flag 128.2 -> + 50 = 178.2 -> 180 + 150 lid loop = 330. L = A1 bundle from the C13 end to the L breakout at (150, 30, 294.5) 102.5 (arc length to the nearest bundle point, 4.8 mm off-axis, computed from the polyline) + w_a1_ac_L 76.7 (up and over the GV14 to the L flag, -y) = 179.2 -> + 50 = 229.2 -> 230 + 150 = 380. L is cut 50 longer than N: mark L at the breakout. PE (in-pack, charger and splice both in the pack, NO lid loop): main-battery 2026-12-03, runs in the A1 bundle 78.0 from the C13 to (151, 53, 285), then breaks out 35.1 along the outlet's +x side to the splice barrel = 113.1 ⚠️ estimated from the A1 route (not modelled as its own lead) -> + 50 = 163.1 -> 170.",
    "C13 part number is from harnesses.md, its 18 AWG fit not checked. 5 A = NPB-360 input at 100 V (est).", HIPOT], "A1 AC IN 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
 C("C16", "A2 mains out, 120 V", "PROVISIONAL", "JST VHR-6N (to NTS-400P CN500)", "Lid outlet Qualtek 739W-X2/45 (NEMA 5-15R, snap-in, IDC): 14 AWG SOLID tails, spliced to 18 AWG stranded",
@@ -219,14 +226,14 @@ C("C16", "A2 mains out, 120 V", "PROVISIONAL", "JST VHR-6N (to NTS-400P CN500)",
    "L, N: Molex 19164-0043 Perma-Seal step-down (600 V 105 C; ⚠️ solid wire, adhesive unconfirmed). G: one closed-end splice = G tail + FG + C17 outlet PE. Splices staggered >= 15 mm, tied to the lid-lead bundle each side.",
    "Lengths (rev J): leads A2 49.0 (w_a2_ac_out, v17-lid2) + 50 -> 100 + 150 loop = 250. Tails on the outlet's +y face: route 30 ⚠️ est. 4 A = 400 W / 110 V.", HIPOT], "A2 AC OUT 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
 C("C17", "A3 earth bonds + lid PE bond", "PROVISIONAL", "PE splice at the chassis PE lug (front +y top screw), 5 x 18 AWG; M4 ring on that screw", "M4 ring; inlet PE tab; C16 outlet-G splice; M3 ring on the lid PE stud",
-  [W("splice","PE chassis","ring","P18","green/yellow",60,"SPL_PE","R4_34108",5,stud=(None,"front-plate +y top screw"),extra="in-pack, no loop",route=10),
-   W("splice","PE outlet","outlet G splice","P18","green/yellow",290,"SPL_PE","SPL_G",4,extra="incl. 150 loop",route=87.1,bom_skip=(True,True)),
-   W("splice","PE inlet tab","inlet PE","P18","green/yellow",260,"SPL_PE","QF63_18",5,extra="incl. 150 loop",route=59.8,tab=(None,"Schurter 6162.0010 L/N/PE"),bom_skip=(True,False),rte=(None,"A3 inlet PE")),
-   W("splice","PE lid bond","lid stud","P18","green/yellow",230,"SPL_PE","R3_22",5,stud=(None,"lid PE flush stud"),extra="incl. 150 loop",route=26.9,bom_skip=(True,False))],
-  ["PE splice (closed-end, rev I: moved to the chassis PE lug, model barrel y 62-68 beside the ring at y 68-83) joins 5 x 18 AWG = 8,120 CM: C15 PE, the jumper to the chassis ring, the inlet PE pigtail, the outlet PE and the lid bond (audit F4).",
+  [W("splice","PE chassis","ring","P18","green/yellow",60,"SPL_PE","R4_34108",5,stud=(None,"front-plate +y top screw"),extra="in-pack, no loop",route=10,alias=("jumper","chassis wire")),
+   W("splice","PE outlet","outlet G splice","P18","green/yellow",290,"SPL_PE","SPL_G",4,extra="incl. 150 loop",route=87.1,bom_skip=(True,True),alias=("outlet PE",)),
+   W("splice","PE inlet tab","inlet PE","P18","green/yellow",260,"SPL_PE","QF63_18",5,extra="incl. 150 loop",route=59.8,tab=(None,"Schurter 6162.0010 L/N/PE"),bom_skip=(True,False),rte=(None,"A3 inlet PE"),flag=("PE","-y"),alias=("inlet PE","pigtail")),
+   W("splice","PE lid bond","lid stud","P18","green/yellow",230,"SPL_PE","R3_22",5,stud=(None,"lid PE flush stud"),extra="incl. 150 loop",route=26.9,bom_skip=(True,False),alias=("lid bond",))],
+  ["PE splice (closed-end, at the chassis PE lug, model barrel y 62-68, ring y 68-83) joins 5 x 18 AWG = 8,120 CM: C15 PE, chassis jumper, inlet PE, outlet PE, lid bond (audit F4).",
    "Lid bond: M3 ring on the PEM FH-M3-10 flush stud at (166, 60) (tower17.py l.338 LID_BOND, v17-lid2 835412b), tooth washer, M3 nyloc.",
    "Chassis ring TE 2-34108-2 (22-16 AWG, M4, bare: heat shrink the barrel). TE 165297 rejected: CD 165297 rev D2 = 1.5-2.5 mm2, 18 AWG is 0.82.",
-   "Lengths (rev J, v17-lid2 835412b, lid closed; route + 50 up to 10, + 150 lid loop): jumper splice -> M4 ring ~10 ⚠️ (barrel-to-ring, lead's estimate) -> 60, in-pack, no loop; inlet PE w_a3_pe_in 59.8 -> 110 + 150 = 260; outlet PE w_a3_pe_out 87.1 -> 140 + 150 = 290 into C16's G splice; lid bond w_a3_pe_lid 26.9 -> 80 + 150 = 230. Inlet PE flag exits +y (tab plane).",
+   "Lengths (rev J, v17-lid2 835412b, lid closed; route + 50 up to 10, + 150 lid loop): jumper splice -> M4 ring ~10 ⚠️ (barrel-to-ring, lead's estimate) -> 60, in-pack, no loop; inlet PE w_a3_pe_in 59.8 -> 110 + 150 = 260; outlet PE w_a3_pe_out 87.1 -> 140 + 150 = 290 into C16's G splice; lid bond w_a3_pe_lid 26.9 -> 80 + 150 = 230. Inlet PE flag exits -y beside L's, 5.4 clear (flag-clearance check).",
    EARTH, HIPOT], "PE", "adhesive-lined heat shrink over the barrels; separate from low-voltage wiring", mains=True),
 ]
 
@@ -398,7 +405,114 @@ def chk_orient(cs):
                     e.append(f"{c['id']} {w['net']} end {side}: flag lead along {r['exit']} (route {k}) but the tab face is normal to {tab['normal']}: a flag lead lies in the tab plane")
     return e
 # Known flag-lead conflicts, reported to the route owner; each blocks release (unready) until the route or the part turns.
-FLAG_CONFLICT = {}   # rev J: none. A3 inlet PE closed by the v17-lid2 data (tab faces normal to x, flag exits +y); C15 A1 closed in rev I
+FLAG_CONFLICT = {}   # rev K: none (L -y, N +y, PE -y all clear: chk_flag)
+FLAG_GAP = 1.0       # min clearance between two flag receptacles (bodies, funnels, leads) on one part [mm]
+WIRE_RUN = 25.0      # length of lead modelled past the funnel mouth [mm]
+def flag_boxes(t, pin, exit, od, h):
+    """Rectangles (n0, n1, r0, r1) a flag receptacle and its lead fill in the tab's (face-normal n, row r) plane.
+    h = +/-1: which face of the tab the receptacle's 3.6 side sits on (handedness unknown: both are tried)."""
+    b = t["body"]; n, r = pin; e = 1 if exit[0] == "+" else -1; s = h * e      # turning the flag to the other exit puts its 3.6 side on the other face
+    span = lambda a0, a1: (r + e * a0, r + e * a1) if e > 0 else (r + e * a1, r + e * a0)
+    nb = sorted((n - s * b["t"][0], n + s * b["t"][1])); fo, fw, fa = b["funnel"]; ax = n + s * fa
+    return [("body", nb[0], nb[1], *span(-b["fwd"], b["back"] - fo)),
+            ("funnel", ax - fw / 2, ax + fw / 2, *span(b["back"] - fo, b["back"])),
+            ("lead", ax - od / 2, ax + od / 2, *span(b["back"], b["back"] + WIRE_RUN))]
+def box_gap(a, b):
+    """Signed clearance of two rectangles: > 0 apart, < 0 overlap depth (the smaller of the two axes)."""
+    gx = max(a[1] - b[2], b[1] - a[2]); gy = max(a[3] - b[4], b[3] - a[4])
+    return math.hypot(gx, gy) if gx > 0 and gy > 0 else max(gx, gy)
+def chk_flag(cs):
+    """Flag receptacles on one part (TAB_SRC pins, cited) must clear each other: bodies, funnels and the first WIRE_RUN mm of lead,
+    worst case over the receptacle's unknown handedness. Every flag on a pinned tab must name its pin and exit, along the row axis."""
+    e = []; on = collections.defaultdict(list)
+    for c in cs:
+        for w in c["wires"]:
+            if w["net"] == "EMPTY": continue
+            for side, tk, i in ends(w):
+                t = TERMS[tk]; tab = TAB_SRC.get(w["tab"][i] or "", {})
+                if t.get("orient") != "flag" or not tab.get("pins"): continue
+                if not w["flag"]: e.append(f"{c['id']} {w['net']} end {side}: flag on {w['tab'][i]} without flag=(pin, exit)"); continue
+                pin, ex = w["flag"]
+                if pin not in tab["pins"]: e.append(f"{c['id']} {w['net']}: pin {pin} not on {w['tab'][i]}"); continue
+                if ex not in ("+y", "-y"): e.append(f"{c['id']} {w['net']}: flag exit {ex} is not along the tab row (y)"); continue
+                if "body" not in t: e.append(f"{c['id']} {w['net']}: {tk} has no body geometry"); continue
+                on[w["tab"][i]].append((f"{c['id']} {w['net']} ({pin} {ex})", tab["pins"][pin], ex, t, WIRES[w["wire"]]["od"][1]))
+    for ref, fl in on.items():
+        for a, b in itertools.combinations(fl, 2):
+            worst = min((box_gap(x, y), x[0], y[0]) for h in (1, -1) for x in flag_boxes(a[3], a[1], a[2], a[4], h) for y in flag_boxes(b[3], b[1], b[2], b[4], h))
+            if worst[0] < FLAG_GAP: e.append(f"{ref}: {a[0]} {worst[1]} vs {b[0]} {worst[2]}: clearance {worst[0]:+.2f} mm < {FLAG_GAP}")
+    return e
+def flag_report(cs):
+    out = []; on = collections.defaultdict(list)
+    for c in cs:
+        for w in c["wires"]:
+            if w["flag"]: on[w["tab"][0] or w["tab"][1]].append((f"{c['id']} {w['net']} ({w['flag'][0]} {w['flag'][1]})", TAB_SRC[w["tab"][0] or w["tab"][1]]["pins"][w["flag"][0]], w["flag"][1], TERMS[w["ta"] if w["tab"][0] else w["tb"]], WIRES[w["wire"]]["od"][1]))
+    for ref, fl in on.items():
+        for a, b in itertools.combinations(fl, 2):
+            g = min(box_gap(x, y) for h in (1, -1) for x in flag_boxes(a[3], a[1], a[2], a[4], h) for y in flag_boxes(b[3], b[1], b[2], b[4], h))
+            out.append(f"{a[0]} vs {b[0]}: worst clearance {g:+.2f} mm")
+    return out
+
+# ---------------------------------------------------------------- summary text vs wire data (chk_text)
+# The README decision table restates each cable; it is read here so a stale number or direction there fails the run.
+def readme_rows():
+    rows = collections.defaultdict(list); meta = {}
+    try: txt = open("README.md").read()
+    except OSError: return dict(rows=rows, rev=None, status=None)
+    m = re.search(r"^# Cable assemblies for NextPCB \(rev (\w+),", txt, re.M); meta["rev"] = m.group(1) if m else None
+    m = re.search(r"Status: (\d+) ready, (\d+) provisional, (\d+) blocked", txt); meta["status"] = tuple(int(x) for x in m.groups()) if m else None
+    sec = txt.split("## Decision per cable", 1)[-1].split("\n## ", 1)[0]
+    for line in sec.splitlines():
+        cells = [x.strip() for x in line.strip().strip("|").split("|")]
+        for cid in re.findall(r"C\d\d", cells[0]) if cells and re.match(r"C\d\d", cells[0]) else []: rows[cid].append(" | ".join(cells[1:]))
+    return dict(rows=rows, **meta)
+README = readme_rows()
+SUPERSEDED = [("splice by the inlet", "the PE splice moved to the chassis PE lug in rev I"),
+              ("L tail −x", "rev J: L's flag exits -y"), ("N tail +x", "rev J: N's flag exits +y"), ("L tail -x", "rev J: L's flag exits -y")]
+_DIR = r"([+\-−]\s?[xyz])\b"
+def aliases(c):
+    """Names the text may use for each wire: pin names, net, alias=; a name two wires share is ambiguous and skipped."""
+    cnt = collections.Counter(); per = []
+    for w in c["wires"]:
+        if w["net"] == "EMPTY": per.append(set()); continue
+        a = {x for x in (w["ap"], w["bp"], w["net"], *w["alias"]) if x and x not in ("-", "splice", "ring")}; per.append(a); cnt.update(a)
+    return {n: w for w, a in zip(c["wires"], per) for n in a if cnt[n] == 1}
+def text_claims(c, txt):
+    """(alias, kind, value) claims in txt: 'NAME 340' / 'A/B 340' lengths and 'NAME [flag|tail|lead] [exits|leaves along] -y' directions."""
+    al = aliases(c); out = []
+    if not al: return out
+    names = "|".join(f"(?i:{re.escape(n)})" if len(n) > 2 else re.escape(n) for n in sorted(al, key=len, reverse=True))   # "Inlet PE" = "inlet PE"
+    grp = rf"(?<![\w/\-])((?:{names})(?:\s?/\s?(?:{names}))*)"
+    for m in re.finditer(grp + r"(?:\s+(?:wire|wires|lead|leads|pigtail|tail|tails))?\s+\(?(\d{2,4}(?:\.\d)?)(?![\d.]|\s?(?:AWG|V\b|A\b|mm2|C\b|%|x\b|W\b|CM))", txt):
+        for n in re.split(r"\s?/\s?", m.group(1)): out.append((n, "len", float(m.group(2))))
+    for m in re.finditer(grp + r"(?:'s)?(?:\s+(?:flag|tail|lead|wire))?(?:\s+(?:exits|leaves|runs))?(?:\s+along)?\s+" + _DIR, txt):
+        for n in re.split(r"\s?/\s?", m.group(1)): out.append((n, "dir", m.group(2).replace("−", "-").replace(" ", "")))
+    low = {k.lower(): k for k in al}
+    return [(low[n.lower()], k, v, al[low[n.lower()]]) for n, k, v in out if n.lower() in low]
+def chk_text(cs):
+    """Every length or flag direction a cable's free text (ends, notes, README decision row) states for a named wire must match
+    the wire data (ordered L, or the model route); ring wire counts must match; superseded phrases and a stale README rev fail."""
+    e = []
+    for c in cs:
+        srcs = [("end A", c["a"]), ("end B", c["b"])] + [(f"note {k + 1}", n) for k, n in enumerate(c["notes"])] + [("README row", r) for r in README["rows"].get(c["id"], [])]
+        for where, txt in srcs:
+            for n, k, v, w in text_claims(c, txt):
+                if k == "len" and w["L"] is not None and v not in {float(w["L"])} | ({round(w["route"], 1), float(round(w["route"]))} if w["route"] else set()):
+                    e.append(f"{c['id']} {where}: says {n} {v:g}, wire {w['net']} is {w['L']} (route {w['route']})")
+                if k == "dir" and w["flag"] and v != w["flag"][1]: e.append(f"{c['id']} {where}: says {n} {v}, wire {w['net']} flag exits {w['flag'][1]}")
+                if k == "dir" and not w["flag"]: e.append(f"{c['id']} {where}: gives {n} a direction {v} but wire {w['net']} has no flag=(pin, exit)")
+            for m in re.finditer(r"(M\d) (?:chassis )?ring \((\d+) wires?\)", txt):
+                nr = sum(1 for w in c["wires"] if w["net"] != "EMPTY" for _, tk, _ in ends(w) if TERMS[tk].get("hole") == m.group(1))
+                if nr != int(m.group(2)): e.append(f"{c['id']} {where}: says {m.group(1)} ring ({m.group(2)} wires), {nr} wire(s) land on an {m.group(1)} ring")
+            for ph, why in SUPERSEDED:
+                if ph in txt: e.append(f"{c['id']} {where}: '{ph}' is superseded ({why})")
+    if README["rows"]:
+        if README["rev"] != REV: e.append(f"README title rev {README['rev']} != REV {REV}")
+        st = collections.Counter("BLOCKED" if c["status"] == "BLOCKED" else ("ready" if not unready(c) else "PROVISIONAL") for c in cs if c["status"] != "NOT ORDERED")
+        if README["status"] != (st["ready"], st["PROVISIONAL"], st["BLOCKED"]): e.append(f"README status line {README['status']} != data {(st['ready'], st['PROVISIONAL'], st['BLOCKED'])}")
+        for c in cs:
+            if c["id"] not in README["rows"]: e.append(f"{c['id']}: no row in the README decision table")
+    return e
 def unready(c):
     """Reasons a cable is not release-ready (PROV length, OPEN/unread terminal or wire, status)."""
     r = []
@@ -422,7 +536,7 @@ def chk_gate(cs, budget):
         if not budget and unready(c): e.append(f"{c['id']}: not release-ready ({'; '.join(unready(c))}); use --budget for a quote-only bundle")
     return e
 CHECKS = [("terminal fit (AWG, OD)", chk_fit), ("current vs wire and terminal", chk_current), ("one tolerance per wire", chk_tol),
-          ("W3 unfused conductor", chk_w3), ("minimum length vs route", chk_minlen), ("ring hole vs stud", chk_ring), ("FASTON size vs part tab", chk_tab), ("receptacle orientation vs route", chk_orient), ("mains: >= 300 V wire, HIPOT note, separation", chk_mains)]
+          ("W3 unfused conductor", chk_w3), ("minimum length vs route", chk_minlen), ("ring hole vs stud", chk_ring), ("FASTON size vs part tab", chk_tab), ("receptacle orientation vs route", chk_orient), ("flag receptacles clear each other", chk_flag), ("summary text vs wire data", chk_text), ("mains: >= 300 V wire, HIPOT note, separation", chk_mains)]
 
 def selftest():
     """Plant one fault per check in a copy of CABLES; each check must catch it."""
@@ -467,20 +581,34 @@ def selftest():
     def p_spl(cs): g(cs, "C17")["wires"][0]["ta"] = "SPL_PE5"; TERMS["SPL_PE5"] = dict(TERMS["SPL_PE"], nwire=7)  # 7 x 18 AWG in the PE splice
     def p_mains(cs): g(cs, "C16")["notes"] = [n for n in g(cs, "C16")["notes"] if "HIPOT" not in n]
     def p_mains2(cs): g(cs, "C15")["wires"][0]["wire"] = "LV"; WIRES["LV"] = dict(WIRES["P18"], v=60)
-    plants = [(chk_fit, p_fit), (chk_fit, p_fit_unk), (chk_fit, p_fit_unkod), (chk_current, p_cur), (chk_tol, p_tol), (chk_tol, p_tol_pm),
+    def p_fl_pe(cs): TAB_SRC["Schurter 6162.0010 L/N/PE"]["pins"]["PE"] = (4.5, 0.0)                 # main-battery's mid-row reading: PE flag hits L's
+    def p_fl_dir(cs): g(cs, "C17")["wires"][2]["flag"] = ("PE", "+y"); TAB_SRC["Schurter 6162.0010 L/N/PE"]["pins"]["PE"] = (5.0, 0.0)   # PE +y into N's body
+    def p_fl_same(cs): g(cs, "C15")["wires"][1]["flag"] = ("L", "-y")                                    # two flags on one tab
+    def p_fl_ax(cs): g(cs, "C15")["wires"][0]["flag"] = ("L", "+x")                                      # exit off the row axis
+    def p_fl_none(cs): g(cs, "C15")["wires"][0]["flag"] = None                                           # flag with no declared exit
+    def p_tx_len(cs): README["rows"]["C15"] = [README["rows"]["C15"][0] + " L/N 340"]                    # stale length in the README row
+    def p_tx_len2(cs): g(cs, "C17")["notes"].append("lid bond 70 estimated")                               # stale length in a note
+    def p_tx_dir(cs): README["rows"]["C15"] = [README["rows"]["C15"][0] + " L flag exits +y"]            # stale direction
+    def p_tx_dir2(cs): g(cs, "C17")["notes"].append("Inlet PE flag exits +y.")
+    def p_tx_ring(cs): README["rows"]["C17"] = [README["rows"]["C17"][0] + " M4 chassis ring (2 wires)"]  # stale ring count
+    def p_tx_old(cs): g(cs, "C17")["notes"].append("closed-end PE splice by the inlet")                   # superseded position
+    def p_tx_rev(cs): README["rev"] = "H"                                                                  # README not bumped with REV
+    plants = [(chk_flag, p_fl_pe), (chk_flag, p_fl_dir), (chk_flag, p_fl_same), (chk_flag, p_fl_ax), (chk_flag, p_fl_none),
+              (chk_text, p_tx_len), (chk_text, p_tx_len2), (chk_text, p_tx_dir), (chk_text, p_tx_dir2), (chk_text, p_tx_ring), (chk_text, p_tx_old), (chk_text, p_tx_rev),
+              (chk_fit, p_fit), (chk_fit, p_fit_unk), (chk_fit, p_fit_unkod), (chk_current, p_cur), (chk_tol, p_tol), (chk_tol, p_tol_pm),
               (chk_tol, p_tol_pm2), (chk_tol, p_tol_pm3), (chk_tol, p_tol_col), (chk_w3, p_w3), (chk_w3, p_w3_cu), (chk_w3, p_w3_ren),
               (chk_w3, p_w3_off), (chk_w3, p_w3_note), (chk_minlen, p_min), (chk_minlen, p_min_tol), (chk_ring, p_ring), (chk_ring, p_ring_src),
               (chk_tab, p_tab), (chk_tab, p_tab_t), (chk_tab, p_tab_t2), (chk_orient, p_flag), (chk_tab, p_tab2), (chk_tab, p_tab_none), (chk_tab, p_tab_src), (chk_orient, p_or), (chk_orient, p_or2), (chk_orient, p_or3), (chk_orient, p_or4),
               (chk_orient, p_or_src), (chk_fit, p_spl), (chk_fit, p_ring165),
               (chk_fit, p_idc), (chk_fit, p_idc2), (chk_fit, p_bsd), (chk_fit, p_bsd2), (chk_fit, p_mix), (chk_fit, p_flagsol),
               (chk_mains, p_mains), (chk_mains, p_mains2)]
-    stud0 = copy.deepcopy(STUD_SRC); tab0 = copy.deepcopy(TAB_SRC); rte0 = copy.deepcopy(ROUTE_SRC); fc0 = dict(FLAG_CONFLICT); terms0 = copy.deepcopy(TERMS)
+    stud0 = copy.deepcopy(STUD_SRC); tab0 = copy.deepcopy(TAB_SRC); rte0 = copy.deepcopy(ROUTE_SRC); fc0 = dict(FLAG_CONFLICT); terms0 = copy.deepcopy(TERMS); rd0 = copy.deepcopy(README)
     assert ntol("\u00b15") == ntol("+/-5") == ntol("+-5") == ntol("+ / - 5") == (5.0, 5.0) and ntol("-0/+5") == (5.0, 0.0), "SELFTEST: ntol forms"
     out = []
     for fn, plant in plants:
         cs = copy.deepcopy(CABLES); base = set(fn(cs)); plant(cs); errs = [x for x in fn(cs) if x not in base]
         STUD_SRC.clear(); STUD_SRC.update(copy.deepcopy(stud0)); TAB_SRC.clear(); TAB_SRC.update(copy.deepcopy(tab0)); ROUTE_SRC.clear(); ROUTE_SRC.update(copy.deepcopy(rte0))
-        FLAG_CONFLICT.clear(); FLAG_CONFLICT.update(fc0); TERMS.clear(); TERMS.update(copy.deepcopy(terms0))
+        FLAG_CONFLICT.clear(); FLAG_CONFLICT.update(fc0); TERMS.clear(); TERMS.update(copy.deepcopy(terms0)); README.clear(); README.update(copy.deepcopy(rd0))
         assert errs, f"SELFTEST: {fn.__name__} did not catch {plant.__name__}"
         out.append(f"{fn.__name__} caught {plant.__name__}: {errs[0]}")
     cs = copy.deepcopy(CABLES)                                       # gate: C01 (NOT ORDERED) must be refused even with --budget
@@ -578,7 +706,7 @@ def bom(cs):
            ("Anderson", "NTS-400P-SPEC 2026-03-26; PP15-45 data via search"), ("L-com", "harnesses.md A1; not checked"), ("Sensata", "GV14 datasheet; spec/interface.md"),
            ("SameSky", "CFM-80CF datasheet 09/12/2024"), ("TE 62253-2", "TE product page (search 2026-12-03); insulation range and A not read"), ("UL1569", "maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️"), ("UL1015", "Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"), ("UL3321", "Southwire spec 53005: 0.170 in OD, one source ⚠️"),
            ("TE 2-520184-2", "DigiKey A27817-ND (main-battery lid-parts.md, API 2026-12-03)"), ("TE 2-520194-2", "DigiKey A27806-ND (main-battery lid-parts.md, API 2026-12-03)"), ("Molex 19164-0043", "Molex part page 191640043 (2026-12-03): 600 V, 105 C, ins. dia <= 4.95; DigiKey WM2964-ND $2.09 (1) / $1.773 (10), 9,594 stock, API 2026-12-03; sales drawing not read ⚠️"),
-           ("TE 2-520128-2", "TE C-520128 rev Y; DigiKey A27840CT-ND, API 2026-12-03; A1 lead direction closed rev I; A3 inlet PE ⚠️"),
+           ("TE 2-520128-2", "TE C-520128 rev Y; DigiKey A27840CT-ND, API 2026-12-03; flag exits L -y, N +y, PE -y; body geometry scaled ⚠️ (flag-clearance check)"),
            ("E-Switch", "PV1 datasheet 8.27.2025; MPN pending (silver vs gold) ⚠️")]
     rows = []
     for (k, i), (q, cs_) in sorted(B.items()):
@@ -593,6 +721,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--budget", action="store_true", help="write a quote-only bundle even with PROV/OPEN/BLOCKED cables (NOT ORDERED never goes in)")
     a = ap.parse_args()
     for line in selftest(): print("selftest:", line)
+    for line in flag_report(CABLES): print("flag clearance:", line)
     for cid, net, rt, need, mn, ok in min_len_rows(CABLES):
         print(f"min-length: {cid} {net:16s} " + (f"route {rt:g} -> need {need:g} vs ordered min {mn:g}: {'ok' if ok else 'FAIL'} (margin {mn - need:+g})"
               if ok is not None else f"not checked (route {rt}, ordered min {mn})"))
