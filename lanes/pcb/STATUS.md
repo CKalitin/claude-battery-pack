@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: lid cables final re-cut waits on main-battery's next clean run; waiting on Chris (PCB-18, re-uploads); checked 15:55 UTC
+Current task: lid cables: one re-cut once main-battery sends lengths for the inlet at (143, 6) and its PE flag direction; waiting on Chris (PCB-18, re-uploads); checked 16:25 UTC
 Blockers: Chris: PCB-18, answer PCBWay and re-upload the checked BMS so Liam can decide on sponsoring it?
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
-Last result: cables rev I (lid leads re-cut from routed lengths, c270638); bench 16c/16d for firmware
+Last result: cables 758f091 (summary-vs-data text check; inlet tabs measured: PE 10.8 off the row, flags clear 3.6 mm+)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
