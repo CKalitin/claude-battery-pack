@@ -23,3 +23,6 @@ BMS at NextPCB: quote says 19–29 working days (pcb, quote of 30 Nov): misses 2
 Sources: [SCS lead times](https://sendcutsend.com/lead-times-new/), [SCS powder FAQ](https://sendcutsend.com/faq/what-is-the-production-time-for-powder-coating/), [SCS Canada](https://sendcutsend.com/canada/), [DigiKey NTS-400P-112](https://www.digikey.hk/en/products/detail/mean-well-usa-inc/NTS-400P-112/15667042), cells.md, converters.md, harnesses.md, lanes/pcb/schedule.md.
 
 Issues: MB-9 (schedule, replaces MB-4), MB-5 (cells question), MB-6 (inverter question).
+
+
+> **Inverter dates (Chris, 3 Dec):** need it by **Sun 20 Dec**; order cut-off **Tue 15 Dec**, normal shipping ("Ok Dec 15 cutoff"). On 15 Dec, if no NTS-400P seller has confirmed delivery by 20 Dec in writing, the 250 W choice (NTS-250P-112, re-check DigiKey stock) goes to Chris in MB-6.

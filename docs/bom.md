@@ -101,3 +101,6 @@
 | Shipping, duty, GST (cells, inverter, boards) | not estimated |
 
 **Out of pocket if SCS is sponsored and the boards are sponsored:** ≈ 1,200 + shipping/duty. Biggest unknowns: inverter date, board sponsorship, the unpriced ⚠️ lines.
+
+
+> **Inverter dates (Chris, 3 Dec):** need it by **Sun 20 Dec**; order cut-off **Tue 15 Dec**, normal shipping ("Ok Dec 15 cutoff"). On 15 Dec, if no NTS-400P seller has confirmed delivery by 20 Dec in writing, the 250 W choice (NTS-250P-112, re-check DigiKey stock) goes to Chris in MB-6.
