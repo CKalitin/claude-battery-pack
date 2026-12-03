@@ -376,6 +376,12 @@ int main(void) {
       x.cell_mv[0] = 3500; RUN(1000); CHECK("3.50 V: starts", p.chg_on); }
 #undef RUN
     /* 20. D2 LOAD_P bleed fitted (pcb, rev C hand-fit) */
+    { pc_t p; pc_init(&p); pc_bus_charged(&p, 0);   /* mutation run 9 survivor: an off press that aborts a close must count as an open for the D2 1 s rule */
+      pc_in_t x = {.now_ms = 10000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 0, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1, .loadp_bleed = true, .x2_low = false};
+      x.close_press = true; pc_step(&p, &x); x.close_press = false; CHECK("D2: press with LOAD+ low runs the gate pulse", p.state == PC_PRE_GATE);
+      x.now_ms += 10; x.off_press = true; pc_step(&p, &x); x.off_press = false; CHECK("... off press aborts to READY", p.state == PC_READY);
+      x.now_ms += 490; x.load_mv = 13200; x.close_press = true; pc_step(&p, &x);
+      CHECK("... press 0.5 s after the abort with LOAD+ held up: refused (the pulse may have charged an isolated node), gate not skipped", p.state == PC_READY); }
     { rig_t g; rig_init(&g); g.s.loadp_bleed = 1; g.s.load_bleed_ohm = 1e9; rig_boot(&g); press(&g); run(&g, 2000);
       CHECK("D2 fitted, bus held up after boot (no bus bleed): a held-up LOAD+ 1 s after the last open is a real bus, closes", g.p.state == PC_CLOSED && g.s.gv14_closes == 1); }
     { rig_t g; rig_init(&g); g.s.loadp_bleed = 1; g.s.load_bleed_ohm = 1e9; rig_boot(&g); g.s.load_fuse_open = 1; g.s.load_v = 0; run(&g, 2000); press(&g); run(&g, 5000);

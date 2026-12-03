@@ -5,9 +5,10 @@ H0 = os.path.dirname(os.path.abspath(__file__))
 SNAP = tempfile.mkdtemp(); shutil.copytree(os.path.join(H0, ".."), SNAP + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host", "test_temp"))
 H = SNAP + "/fw/sim"   # one snapshot at start: edits to the repo during a long run can't mix into it (2026-12-03: it did, twice)
 C = os.path.join(H, "..", "core", "pack_core.c"); S = open(C).read()
-M = [("in->load_mv > PC_GATE_LO_MV && in->load_mv < in->stack_mv - PC_GATE_HI_GAP_MV", "1"),
-     ("        *skip_gate = true;   /* bus already charged", "        /* bus already charged"),
-     ("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - PC_PRE_DONE_GAP_MV) { go(p, PC_CLOSING", "if (1) { go(p, PC_CLOSING"),
+M = [
+     ("        *skip_gate = true;", "        ;"),
+     ("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= in->stack_mv + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", "if (dt >= PC_GATE_WAIT_MS) { go(p, PC_CLOSING"),
+     ("&& in->load_mv <= in->stack_mv + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", ") { go(p, PC_CLOSING"),
      ("if (dt >= PC_X2_DRIVE_MS && !in->x2_low) { fault(p, E_CLOSE", "if (0) { fault(p, E_CLOSE"),
      ("if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE", "if (0) { fault(p, E_CLOSE"),
      ("if (!in->shunt_ok) { fault(p, E_SHUNT", "if (0) { fault(p, E_SHUNT"),
@@ -42,7 +43,7 @@ M += [("int c = t_dc >= 250 ? 300 : t_dc >= 200 ? 282 : t_dc >= 0 ? 218 : 100;",
       ("if (p->weld_on && now - p->t_weld >= PC_WELD_MS", "if (0"),
       ("bool low = in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000;", "bool low = 1;"),
       ("    { const char *w; if (!temps_window(in, &w)) return w; }", "")]
-M += [("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - PC_PRE_DONE_GAP_MV) { go(p, PC_CLOSING", "if (in->load_mv >= in->stack_mv - PC_PRE_DONE_GAP_MV) { go(p, PC_CLOSING"),
+M += [("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - (p->skipped", "if (in->load_mv >= in->stack_mv - (p->skipped"),
       ("if (p->state != PC_FAULT || p->fault == E_X2) return false;", "if (p->state != PC_FAULT) return false;"),
       ("if (in->bq_dsg_fault || in->bq_any) return", "if (in->bq_dsg_fault) return"),
       ("if (!in->selftest_ok) { fault(p, E_BOOT", "if (0) { fault(p, E_BOOT"),
@@ -65,7 +66,7 @@ MH = [("#define PC_UV_MV           2900", "#define PC_UV_MV           2800"), ("
       ("#define PC_PRE_TIMEOUT_MS  600", "#define PC_PRE_TIMEOUT_MS  3000"), ("#define PC_OPERATE_MS      20", "#define PC_OPERATE_MS      0"),
       ("#define PC_MIN_STACK_MV    10500", "#define PC_MIN_STACK_MV    9000"), ("#define PC_CELL_LO_MV      3000", "#define PC_CELL_LO_MV      2500"),
       ("#define PC_CELL_HI_MV      3600", "#define PC_CELL_HI_MV      3700"), ("#define PC_IDLE_MA         2000", "#define PC_IDLE_MA         20000"),
-      ("#define PC_GATE_LO_MV      1000", "#define PC_GATE_LO_MV      0"), ("#define PC_GATE_HI_GAP_MV  2000", "#define PC_GATE_HI_GAP_MV  0"),
+      ("#define PC_GATE_LO_MV      3000", "#define PC_GATE_LO_MV      0"), ("#define PC_GATE_HI_GAP_MV  2000", "#define PC_GATE_HI_GAP_MV  0"),
       ("#define PC_REOPEN_MS       60000", "#define PC_REOPEN_MS       600000"),
       ("#define PC_HV_MV           3650", "#define PC_HV_MV           3800"), ("#define PC_EXT_MA          2000", "#define PC_EXT_MA          20000"),
       ("#define PC_STOP_HOLD_MS    600000", "#define PC_STOP_HOLD_MS    1000"), ("#define PC_CHG_BAND_DC     20", "#define PC_CHG_BAND_DC     0"),
@@ -85,7 +86,7 @@ M += [("if (in->rly_driven) { p->ac_ok = false; p->t_rly_open = now; }", "if (0)
       ("else if (cold || hot) stop =", "else if (0) stop ="),
       ("else if (p->chg_hot) stop =", "else if (0) stop ="),
       ("else if (in->board_dc < PC_CHG_RESUME_DC) p->chg_hot = false;", "else p->chg_hot = false;"),
-      ("{ p->chg_full = true; stop = \"full\"; }", "{ }"),
+      ("{ p->chg_full = true; stop = \"full\"; p->full_stops++; }", "{ }"),
       ("if (p->chg_full && in->stack_mv < PC_RESTART_MV) p->chg_full = false;", "p->chg_full = false;"),
       ("&& mx < PC_CHG_START_MV &&", "&&")]
 # equivalent today, kept as defence: "!in->bq_chg_stop" in the relay mismatch (a BQ stop also ends chg_on in the same step) and the INV_OFF relay mask (no INV_OFF path sets the relay bit)
