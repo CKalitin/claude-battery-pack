@@ -106,6 +106,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
             bool skip, weld; const char *w = guard(p, in, &skip, &weld);
             if (w) { p->why = w; if (weld) fault(p, E_WELD, w, now); break; }
             p->retried = false; p->why = "closing";
+            o.inv_off = in->k1101_fitted;                    /* §2: inverter remote held off through precharge and close (spec R1d); re-sent on every press */
             if (skip) { go(p, PC_PRECHARGE, now); p->t_pump = now - PC_PUMP_REARM_MS; }
             else { go(p, PC_PRE_GATE, now); o.pump_kick = true; o.outs = OUT_Q901; }
         }

@@ -221,6 +221,8 @@ int main(void) {
       CHECK("band gate: 0.8 V after the pulse is out of band (open fuse)", p.state == PC_FAULT && p.fault == E_PRE_OPEN);
       pc_init(&p); p.state = PC_PRECHARGE; p.t_state = 0; p.retried = true; x.load_mv = 6000; x.now_ms = 700; pc_step(&p, &x);
       CHECK("E_PRE without K1101 says to fit K1101 or disconnect the inverter", p.fault == E_PRE && p.why[24] == ':'); }
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 1; rig_boot(&g); g.s.inv_on = 1; run(&g, 61000); press(&g);
+      CHECK("K1101 fitted: a press first sends inverter-off (held off through precharge)", g.inv_offs == 1 && !g.s.inv_on); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }
