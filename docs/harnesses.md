@@ -139,7 +139,7 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 268 | **320** |
 | P4 | inverter TB1 (PP45 black) -> shunt node B | 160 | **210** |
 | H1 | shunt module PCB (solder) -> J2 | 111 | **170** |
-| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 113 | **135 −0/+5, ring included (worst case 140 + 35.0 board copper = 175 ≤ 178; review pass 11 M7: 142 passed by 1 mm on a toleranced length)** |
+| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 113 | **150 −0/+5 mating face to ring-hole centre** (W3 counts wire crimp-to-crimp + 35.0 board copper: 125–130 + 35 = 160–165 ≤ 178; 135 might not have reached: route 113–116 + housing ≈ 9.6 + ring ≈ 13–16, pcb DFM 2026-12-03) |
 | H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 71 | **110, ring included (board copper to re-measure for layout A ⚠️)** |
 | H2 | GND: node-A ring -> J3-6 | 284 | **340** |
 | H2b | BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw) | 93 | **150** |
