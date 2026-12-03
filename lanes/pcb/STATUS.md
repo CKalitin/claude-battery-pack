@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-19 swap review running; then NextPCB re-quote at 2 assembled (PCB-18)
+Current task: PCB-19 swap review running; then NextPCB re-quote at 2 assembled (PCB-18); checked 04:55 UTC
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
