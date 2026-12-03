@@ -162,3 +162,5 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 - **B1:** the L flag touched the GV14 housing (0.06 mm) once the wider low-voltage set was applied. Inlet moved to **(143, 6)** (its −y flag end ≥ 6 mm from the GV14 top, its body clear of the 5191 fuse lift-out); outlet to **(147.5, 44)**; the L lead crosses the GV14 at z ≥ 316.
 - **M1:** inlet PE tab is mid-row (L, PE, N), offset ≈ 4.5 mm in x ⚠️ scaled; its flag exits **−y** beside L's. The flag zone covers all three receptacles.
 - **M2:** README and these notes now carry one topology and the final positions.
+- **Clearance rule scope (2026-12-03):** the 6 mm mains-to-LV / pack-copper rule now applies to the live conductors and the live connector bodies (A1 L/N, A2, inlet, outlet, C13, CN500). The PE leads (w_a3_*, w_a1_pe) are at chassis potential and are checked for interference only, like other insulated wiring. ⚠️ for the next reviewer to confirm.
+- Inlet now at **(146.7, 9)**: its body clears the 5191 fuse lift-out by x, and the L lead can arc up from the −y flag with ≥ 6 mm over the GV14 top. Outlet at **(147.5, 45)**.
