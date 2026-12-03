@@ -1,4 +1,4 @@
-Current task: fold in reviews: gate now repeated 5 ms pulses to > 3.0 V (384ed4a), temp sign fix, dashboard majors fixed (7e9f75d), button question draft 2; fresh reviewer (gate + button) running; mutation run on 384ed4a running
+Current task: FW-2 posted (lid button meanings, waiting on Chris); gate delay+5 ms burst committed (3ece12c); bench 16c/16d pending at pcb
 Blockers: none
-Next step: fold in firmware-gate-button-review; post the button question (issue ask --reviewed); ESP32 build of latest; mutation survivors
-Last result: core 170/0, live 8/0, hist 6/0; ESP32 build of c387796 SUCCESS; dashboard on real data shows pack voltage hero, -0.5 C correct
+Next step: mutation run survivors on the new gate; dashboard minors (cell deviation bars, light theme, chart scale); boot P3 bus proof via shunt charge
+Last result: core 198/0, sim 79/0; FW-2 reviewed twice and posted; pcb: R911 0.6 s time-out is 12.8 J vs a 250 J short-time rating, OK
