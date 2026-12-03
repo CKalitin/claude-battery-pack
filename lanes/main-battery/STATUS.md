@@ -2,7 +2,7 @@
 
 Current task: lid re-review fixes clean (tag v17-lid2); third independent check of the lid next
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
-Next step: wait for the lid re-review (helper running); then fix, re-run, post renders + lid batch to Chris; Chris: MB-21, MB-22
+Next step: when lid review 4 lands: fix + one full run (also tests the wider LV clearance set); then post the lid batch + renders to Chris (MB-20); Chris: MB-21, MB-22
 Last result: lid: inlet row along y, L on its own lead over the GV14, PE flag +y, stud (166,60), one PE splice; full run CLEAN
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
