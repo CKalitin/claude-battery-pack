@@ -27,7 +27,7 @@ Every row assumes boot check B1 passed: the OTP table (incl. Mfg Status Init FET
 |---|---|---|---|---|---|---|
 | BOOT_TEST | low | test pulses only | test pulses only | init pulse (if K1101 fitted) | reset | pass → READY; fail → FAULT |
 | READY | low | off | low | off (latched) | test passed, or opened cleanly | close request (§4) → PRECHARGE; idle timeout → SLEEP |
-| PRECHARGE | low | on, ≤ 0.5 s | low | off | §4 guard true | done → CLOSING; timeout → FAULT(E_PRE) |
+| PRECHARGE | low | on, ≤ 0.6 s per attempt, one retry per press, and a new press within 60 s of the last attempt gets no fresh retry (R911 heat) | low | off | §4 guard true | done → CLOSING; timeout → FAULT(E_PRE) |
 | CLOSING | **high** | on, **≥ 20 ms after GV14_EN** (operate time) | low | off | precharge done | coil drive (X2) low within 5 ms and, at the next full scan, PACK ≥ B+ − 1 V with current consistent → CLOSED; else FAULT(E_CLOSE) [pcb M1] |
 | CLOSED | high | off | low | on, if cells allow | X2 confirmed | any §5 trip → OPENING; button off → OPENING |
 | CHARGING (sub-state of CLOSED) | high | off | **high** | per §6 | §6 guard | §6 stop → CLOSED |
@@ -42,7 +42,7 @@ Rules:
 - **R1d. Rev C without K1101 cannot close with the inverter connected** (pcb 2026-12-03): CN301 open = inverter ON, so the NTS-400P starts on LOAD+ during precharge and idles at about 0.8 A; R911 10 Ω gives about 0.1 A near B+, so precharge times out (E_PRE, safe, contactor stays open). The fault text says "fit K1101 or disconnect the inverter" (PCB-19). With K1101 fitted (remote held off through precharge and close), the remote-off draw is < 1 mA per MEAN WELL ⚠️ (main-battery, table row not yet read; bench row 16b).
 - **R1b.** Opening order for the current trip C1 and the UV trip U1 only: charger relay → inverter remote → GV14. Every other trip (X1, X2, B1, T1, B2) drops GV14_EN and CHG_RLY_EN at once; the inverter-off step must not delay them (sim review m5) (the GV14 breaks A1→A2 only, signal-wiring.md T19 ⚠️ numeric rating not in the repo).
 - **R2.** Every output is recomputed from the state each loop (no "set and forget"). An unknown state means everything low. **Internal pull-ups on GPIO2 (SNS_RLY), GPIO4 (SNS_GV14), GPIO10 (BQ_ALERT), GPIO13 (INV_STATE)** are set at init and re-asserted every loop: none has an external pull-up on rev C, so without them these inputs float [pcb M5].
-- **R3.** A safety loop runs at ≥ 10 Hz ⚠️ in its own task with the highest app priority. Wi-Fi, web and LED tasks may never block it.
+- **R3.** The safety loop runs **every 10 ms** (core review 2, 2026-12-03: the core's precharge timers count loop steps; at 100 ms the 40 ms pump re-arm and the 20 ms operate overlap stretch) in its own task with the highest app priority. Wi-Fi, web and LED tasks may never block it.
 - **R4.** Task watchdog 1 s ⚠️ on the safety task. On expiry: panic → reset → pull-downs open everything (§1). Panics are logged at the next boot (reset reason, B0).
 
 ## 3. Inputs and their freshness
@@ -51,7 +51,7 @@ Rules:
 | Cell V ×4, stack, PACK (LOAD+) | BQ, CRC-checked | read ≤ 300 ms ago | FAULT(E_SPI) (st_link: 3 misses at 100 ms) |
 | BQ safety status A/B/C, ALERT | BQ + GPIO10 ISR | ISR at once; status read ≤ 300 ms | E_SPI |
 | BQ temps (NTC 1-3) | BQ | ≤ 1 s | E_SPI |
-| NTC4, NTC5, board NTC | ESP32 ADC1 | ≤ 1 s; **open = > 2.9 V or full-scale raw count** (the S3 ADC saturates near 2.9-3.1 V, so a 3.2 V limit would never see an open NTC) [pcb m5] | E_NTC |
+| NTC4, NTC5, board NTC (an invalid NTC logs as E_TEMP with the text "NTC invalid"; there is no separate E_NTC code) | ESP32 ADC1 | ≤ 1 s; **open = > 2.9 V or full-scale raw count** (the S3 ADC saturates near 2.9-3.1 V, so a 3.2 V limit would never see an open NTC) [pcb m5] | E_NTC |
 | Pack current | Tesla shunt SPI frame (polled by the ESP32, command 0x41, 8 bytes, CRC-8; the module doesn't stream) | ≤ 200 ms ⚠️: the module's internal update rate isn't documented; bench: repeat reads until the value changes | E_SHUNT: open (current limits can't be enforced) |
 | Shunt OC flag | SH_OC (GPIO14) via R707 10 k / R708 18 k from the module's open-collector LM2903 | every loop | pull-up inside the module (R5 2.7 kΩ to +5 V, measured, shunt-spi-translator.md): about 2.9 V high at GPIO14; **polarity unknown ⚠️ bench** (pcb m4) |
 | X2, relay node | GPIO4, GPIO2 (inverted, st_inputs_from_pins) | every loop | – |
@@ -71,7 +71,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
 Sequence:
 1. PRECHARGE: PRE_EN1 high, pump bursts re-queued every 40 ms only while the state is PRECHARGE.
 2. **Open-fuse gate (bench-checks row 16), band method.** pcb 2026-12-03: LOAD+ reaches only the BQ PACK pin (through R408), with no ESP32 ADC on it and no faster path. A healthy 4.7 mF bus charges in about 127 ms, which is less than one 189 ms PACK scan, so "still low at the first scan" can't work. Instead:
-   - pulse precharge for **10 ms ⚠️**, then stop (Q901 off, pump idle);
+   - pulse precharge for **10 ms ⚠️, timed by the pump's RMT burst length (one 10 ms burst), not by the loop**, then stop (Q901 off, pump idle);
    - wait until one complete PACK scan has started after the pulse ended (≥ 2 × 189 ms ⚠️, or the BQ's measurement counter);
    - require **1.0 V < PACK < B+ − 2 V ⚠️**. A healthy bus holds a partial charge.
    - Simulator (`fw/sim`, 2026-12-03): healthy 0.5 / 1 / 2.2 / 4.7 mF reads 7.8 / 6.9 / 4.4 / 2.4 V. An open fuse reads about 0 V (node bleeds through ≤ 2 kΩ) or about 12.7 V (node holds, 10 MΩ).
@@ -102,7 +102,7 @@ Sequence:
 | X2b | **Phase 3, to implement:** before acting on X2 + closed evidence, discriminate as boot G1 does: turn DDSG off with the **DSG_PDSG_OFF() subcommand 0x0093** (TRM §5, host FET control), not by reconfiguring the pin as a GPO: that needs CONFIG_UPDATE, which stops all BQ measurement and protection (TRM §7.6) while current may be flowing [fw fixes review m3]. Wait 20 ms (release ≤ 12 ms). A load that stops by itself at that moment looks like "coil was energised": SHUTDOWN then is the safe side ⚠️. Current stops → the coil was energised: keep DDSG low, SHUTDOWN (E_X2). Current continues → contacts welded (an open coil can't hold them): **E_WELD, stay awake, no SHUTDOWN** (SHUTDOWN would end all monitoring while current flows) [fw review 2c] | 20 ms | as stated | yes | fw review 2c |
 | B1 | ALERT, with **Alarm Enable 0x66 = 0xC000 (SSBC, SSA)**, written after every BQ reset, every CONFIG_UPDATE exit and every loop [pcb M2]. **The ISR drops only CHG_RLY_EN and PRE_EN1.** The loop reads Safety Status A/B/C: a **DSG-side** bit (A 0xE4, B 0xE6, C 0xE2 = the DSG FET Protections defaults; DDSG has already opened the GV14 in hardware) → everything low, E_BQ latched; **CHG-side only** (COV, OCC, OTC, UTC, COVL) → a normal charge stop: relay off, no latch (O1/O2, §6, pcb M6); an unreadable status counts as DSG (fail open). `st_bq_class`, exhaustively sim-tested [fw review MAJOR 1] | ISR + next loop | as stated | DSG: yes; CHG: no | TRM 12.2 |
 | B2 | BQ link lost (3 × 100 ms) or CRC errors > 1 % | 0.3 s | open both | yes | st_link, st_rate |
-| S1 | shunt frame stale | 200 ms ⚠️ | open | no | §3 |
+| S1 | shunt frame stale | 200 ms ⚠️ | open | **yes** (E_SHUNT latched: the safer side; core review 2) | §3 |
 | I1 | IMD alarm (calibrated board only) | 10 s | warn; no close until cleared ⚠️ | – | Q-5 |
 | W1 | safety task watchdog | 1 s | reset (opens everything) | logged | R4 |
 
