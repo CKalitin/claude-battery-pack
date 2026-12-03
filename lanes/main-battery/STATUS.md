@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: lid re-review fixes clean (tag v17-lid2); third independent check of the lid next
+Current task: lid review 3 fixes (inlet (143,6), tab layout from pcb vector read, PE flag +y, leads over the GV14); full run iterating
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
 Next step: when lid review 4 lands: fix + one full run (also tests the wider LV clearance set); then post the lid batch + renders to Chris (MB-20); Chris: MB-21, MB-22
-Last result: charger PE lead + LV-set widening staged (not run); lid review 4 in progress
+Last result: lid review 3: 1 blocker (L flag on the GV14) + 2 majors; fixes in
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
