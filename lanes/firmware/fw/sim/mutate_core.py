@@ -6,7 +6,7 @@ SNAP = tempfile.mkdtemp(); shutil.copytree(os.path.join(H0, ".."), SNAP + "/fw",
 H = SNAP + "/fw/sim"   # one snapshot at start: edits to the repo during a long run can't mix into it (2026-12-03: it did, twice)
 C = os.path.join(H, "..", "core", "pack_core.c"); S = open(C).read()
 M = [("in->load_mv > PC_GATE_LO_MV && in->load_mv < in->stack_mv - PC_GATE_HI_GAP_MV", "1"),
-     ("if (p->ever_opened && in->now_ms - p->t_last_open < PC_REOPEN_MS) *skip_gate = true;", "*skip_gate = true;"),
+     ("        *skip_gate = true;   /* bus already charged", "        /* bus already charged"),
      ("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - PC_PRE_DONE_GAP_MV) { go(p, PC_CLOSING", "if (1) { go(p, PC_CLOSING"),
      ("if (dt >= PC_X2_DRIVE_MS && !in->x2_low) { fault(p, E_CLOSE", "if (0) { fault(p, E_CLOSE"),
      ("if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE", "if (0) { fault(p, E_CLOSE"),

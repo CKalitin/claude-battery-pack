@@ -83,8 +83,8 @@ int main(void) {
       CHECK("self-test not passed: refused, stays READY", g.p.state == PC_READY && g.s.gv14_closes == 0); }
     { rig_t g; rig_init(&g); for (int i = 0; i < 4; i++) g.s.cell_soc[i] = 0.01; rig_boot(&g); press(&g); run(&g, 500);
       CHECK("cells under 3.00 V: refused", g.p.state != PC_CLOSED && g.s.gv14_closes == 0); }
-    { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_v = g.s.pack_v; g.s.load_bleed_ohm = 1e9; run(&g, 61000); press(&g); run(&g, 500);
-      CHECK("LOAD+ held at B+ with everything open, never opened before: E_WELD, no close", g.p.state == PC_FAULT && g.p.fault == E_WELD && g.gv14_hi_ms == 0); }
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_v = g.s.pack_v; g.s.load_bleed_ohm = 1e9; run(&g, 61000); int k0 = g.kicks; press(&g); run(&g, 2000);
+      CHECK("LOAD+ held at B+ for 61 s with no current (pcb: the pack has no bleed): not a weld, closes (gate skipped, top-up precharge)", g.p.state == PC_CLOSED && g.p.fault == E_NONE && g.kicks > k0); }   /* the band gate is skipped; precharge only tops up */
     { rig_t g; rig_init(&g); rig_boot(&g); for (int t = 0; t < 500; t += 10) rig_loop(&g, false, false); g.p.state = PC_READY;
       pc_in_t x = {.now_ms = 1, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .shunt_ok = true, .current_ma = 5000, .selftest_ok = true, .close_press = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
       pc_step(&g.p, &x); CHECK("current with everything open: E_WELD", g.p.state == PC_FAULT && g.p.fault == E_WELD); }

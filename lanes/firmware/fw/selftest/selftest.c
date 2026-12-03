@@ -149,7 +149,7 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
     else if (sh && oc) c = E_OC;
     else if (settled && k.gv14 && !x2_low) c = E_GV14;                      /* R1: commanded on, coil node still high */
     else if (settled && !!(in & IN_GV14_EN_RB) != k.gv14) c = E_GV14;       /* R1: pin readback disagrees with the command */
-    else if (!k.gv14 && !k.pre && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= s.pack_mv - 2000) c = E_WELD;
+    /* LOAD+ >= B+ - 2 V after the grace was E_WELD here until 2026-12-03: pcb says the pack has no defined LOAD+ bleed, so a charged bus can sit for minutes. Current only (S1, next line) */
     else if (settled && sh && !k.gv14 && !k.chg_rly && !k.pre && (ma > IDLE_MA || ma < -IDLE_MA)) c = E_WELD;   /* S1: current with everything commanded open */
     else if (r->shunt_misses >= SHUNT_MISS) c = E_SHUNT;
     if (c != E_NONE) { h->set(h->ctx, 0xFF, false); latch(r, c); }

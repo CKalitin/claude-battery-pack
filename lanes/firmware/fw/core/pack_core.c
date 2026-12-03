@@ -108,7 +108,7 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
 
 /* spec §4 guard 1-6 (7 is the caller's: close_press only from the lid button). Returns NULL when every guard holds. */
 static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool *weld) {
-    *skip_gate = *weld = false;
+    *skip_gate = *weld = false; (void)p;
     if (!in->selftest_ok) return "self-test not passed";
     if (in->bq_dsg_fault || in->bq_any) return "BQ safety status not clear";
     if (!in->sample_ok) return "no BQ sample";
@@ -118,8 +118,8 @@ static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool
     if (!in->shunt_ok) return "shunt not fresh";
     if (in->current_ma > PC_IDLE_MA || in->current_ma < -PC_IDLE_MA) { *weld = true; return "current with everything open"; }
     if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) {
-        if (p->ever_opened && in->now_ms - p->t_last_open < PC_REOPEN_MS) *skip_gate = true;   /* re-close inside 60 s: bus still charged (fw review MAJOR 3) */
-        else { *weld = true; return "LOAD+ held up with everything open"; }
+        *skip_gate = true;   /* bus already charged: the band gate means nothing (fw review MAJOR 3). pcb 2026-12-03: with no defined bleed on the pack, LOAD+ can stay
+                                up for minutes after an open, so a held-up bus with no current is NOT weld evidence (it was, after 60 s). Welds are caught by current (C3, guard 5) */
     }
     return NULL;
 }
