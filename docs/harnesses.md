@@ -133,27 +133,27 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 
 | ID | Run | Model mm | Order mm |
 |---|---|---|---|
-| P1a | charger TB V+ -> relay pin 30 | 149 | **200** |
-| P1b | relay pin 87 -> 2151 charger stud | 269 | **320** |
-| P2 | charger TB V- -> shunt node B | 167 | **220** |
-| P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 268 | **320** |
-| P4 | inverter TB1 (PP45 black) -> shunt node B | 160 | **210** |
+| P1a | charger TB V+ -> relay pin 30 | 149 | **210** |
+| P1b | relay pin 87 -> 2151 charger stud | 269 | **335** |
+| P2 | charger TB V- -> shunt node B | 167 | **225** |
+| P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 268 | **335** |
+| P4 | inverter TB1 (PP45 black) -> shunt node B | 160 | **230** |
 | H1 | shunt module PCB (solder) -> J2 | 111 | **170** |
-| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 113 | **150 −0/+5 mating face to ring-hole centre** (W3 counts wire crimp-to-crimp + 35.0 board copper: 125–130 + 35 = 160–165 ≤ 178; 135 might not have reached: route 113–116 + housing ≈ 9.6 + ring ≈ 13–16, pcb DFM 2026-12-03) |
-| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 71 | **110, ring included (board copper to re-measure for layout A ⚠️)** |
+| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 113 | **162 −0/+5 mating face to ring-hole centre** (pcb min-length check: route + terminal offsets + 10 slack = 160.6; W3 wire + 35.0 board copper = 174.7 at max ≤ 178) |
+| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 71 | **120 −0/+5** (pcb min-length 115.6) |
 | H2 | GND: node-A ring -> J3-6 | 284 | **340** |
 | H2b | BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw) | 93 | **150** |
 | H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 221 | **275 of the GV14's own 380 mm** |
 | H3 | J6 -> relay pin 86 | 104 | **160** |
 | H3 | J6 -> relay pin 85 | 100 | **160** |
-| H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 119 | **150, ring included (150 + ~6 board = 156)** |
+| H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 119 | **175** (pcb min-length 172.6) |
 | H3 | J7 -> inverter CN301 | 111 | **170** |
 | H4 | lid button -> J8 | 103 + 150 | **310** |
-| H4 | J5 -> LED board header | 103 | **140** (layout A, 2026-12-01; was 240) |
+| H4 | J5 -> LED board header | 103 | **150** (pcb min-length 148.2) |
 | H6 | 80 mm fan -> inverter CN100 (fan's own leads, length unread ⚠️) | 59 | **110** |
 | H7 | ESP32 U.FL -> flex antenna | 174 | **≥ 250 mm bought pigtail, rest stowed** |
 | A1 | charger C13 -> lid C14 inlet | 150 + 150 | **350** |
-| A2 | inverter CN500 -> lid NEMA 5-15R | 45 + 150 | **250** |
+| A2 | inverter CN500 -> lid NEMA 5-15R | 45 + 150 | **255** (was exactly at the limit) |
 | A3 | PE: inlet -> chassis lug | 85 + 150 | **290** |
 | A3 | PE: outlet ground (= inverter FG via A2) -> chassis lug | 92 + 150 | **300** |
 
@@ -194,3 +194,5 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/t
 - **Layout A (2026-12-01): the LED plug (2×2, J205) sits 1.3 mm from the power header (2×3, J203, unfused B+).** The old argument (distance, 240 mm lead) no longer holds: the 140 mm LED lead reaches J203 easily. Chris chose A knowing the mis-plug risk (PCB-15). Whether a 2×2 housing can seat in a 2×3 is still not decidable from the drawings; if it did, B+ would land on the LED 5 V pin (pixels destroyed) or put ≈ 11 mA into DATA. **Bring-up step 12 tests it unpowered before any power.**
 - Until tested: orange LED wires and labels ("LED ONLY, 2 x 2, J5"), J6 (relay) yellow, J3 power red; plug and unplug only with the Z-strap off. Colour and label are the only protection now, not distance.
 
+
+- 2026-12-03 (pcb DFM min-length check): ordered lengths re-cut so route + terminal datum offsets (27–40 mm ⚠️ several estimated) + 10 mm slack ≤ ordered minimum. "Model + 50" was not enough.
