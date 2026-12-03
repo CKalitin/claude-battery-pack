@@ -32,7 +32,7 @@ The board measures the cells (BQ76952) and current (Tesla shunt over SPI), and d
 | J5 | +x | LED board (1×3) | 5V (switched by a TPS259530 eFuse, 2.58 A limit, off by default), DATA (SN74LV1T34 on the switched rail, 100 Ω series, TSD05C ESD), GND | ≈ 287 lit pixels on a 15.6 mm checkerboard lattice (main-battery, v16 grid ⚠️ option D may change it). 5 V WS2812-protocol RGB 2020 LEDs (Würth 1312020030000 proposed, Inolux IN-PI20TAT5R5G5B alternate ⚠️ audit in the LED-board phase). **Power cap ≤ 5 W typical / ≤ 10 W peak (2 A) in firmware** (main-battery: box cooling is marginal). High-side load switch so the LED rail is fully off when the display is off. Shows SOC as digits + a fill bar |
 | J6 | +y | Charger relay (Mini-Fit 2×3, keyed against J3, B18) | 1 coil 86, 3 coil 85, 5 AC_SENSE (2, 4, 6 spare) | coil 12 V 90 Ω: 162 mA at 14.6 V; AC_SENSE 0–14.6 V, µA |
 | J7 | +y | Inverter CN301 (1×2) | dry contact | short = inverter remote OFF (NTS-400P-SPEC) |
-| J8 | +y | Lid button (1×2) | BTN, GND | momentary; wakes the BQ76952 via TS2; long press = off |
+| J8 | +y | Lid button (1×2) | BTN, GND | momentary; wakes the BQ76952 via TS2. Meanings (Chris FW-2 "Decision: B", 2026-12-03): waking press only wakes + self-test; short press in READY closes, while closed opens; short in a fault shows the last fault 5 s; hold 3 s in a fault clears it; hold 10 s opens then shuts the pack down (on release); no override on the button |
 | J9 | +y | Box-air NTC (1×2) | NTC, GND | 10 k NTC ⚠️ |
 | — | — | U.FL on the WROOM-1U | 50 Ω coax ≈ 150–200 mm to the front-plate flex antenna | signal-wiring.md |
 | — | — | Chassis reference for the IMD | J3 pin 4 → ring lug (Q2 answered) | — |
@@ -52,7 +52,7 @@ The board measures the cells (BQ76952) and current (Tesla shunt over SPI), and d
 | IMD | **R₊ 4.4 MΩ (2 × 2.2 M), R₋ 1.8 + 0.2 MΩ** (doubled from v14's 2.2 / 0.9 + 0.1 M to halve sleep draw: 14.6 V / 6.4 MΩ = 2.3 µA); ESP32 reads across 200 k with 100 nF (τ 20 ms); r₀ = 0.3125 unchanged; alarm at |r − 0.312| > 0.02. ⚠️ Fault sensitivity per v14 table scales with R: a fault is now visible up to ≈ 2× higher resistance; recheck the table at schematic | v14-design-notes §4; pcb 2026-11-27 |
 | Board supply | B+ (J3) → TVS → **5 V buck, EN ← BQ76952 REG1** → 3.3 V (LDO) → ESP32, TXU0304 A-side | v14-design-notes §9 |
 | Sleep | **≤ 10 µA typical in SHUTDOWN** (≈ 4.6 µA typ, ≈ 10.6 µA summing 25 °C datasheet maxima: parts/README.md budget, IMD halved); nothing else may draw from B+ when off; bench-measure | v14-design-notes §9 |
-| Wake / off | Button → TS2 wakes from SHUTDOWN; same button to an ESP32 GPIO; long press = SHUTDOWN. **No charger wake** (D33). LD held low | v14-design-notes §9a; D33 |
+| Wake / off | Button → TS2 wakes from SHUTDOWN; same button to an ESP32 GPIO; hold 10 s = open then SHUTDOWN (FW-2 B). **No charger wake** (D33). LD held low | v14-design-notes §9a; D33 |
 | UV latch | Every UV trip latches (BQ SHUTDOWN at 2.60 V is the hardware latch); re-enable by button with min cell ≥ 3.00 V. **Works with a dead ESP32 only because the thresholds are in OTP** (B9). Firmware rule: any ALERT/XDSG drops GV14_EN and requires a full precharge before re-closing (review m1) | v14-design-notes §9a; decisions B9 |
 | Charge stop in hardware | Charger relay = ESP32 CHG_RLY_EN **AND** BQ DCHG (COV, OTC, UTC) | decisions B8 |
 | OTP bring-up | Mandatory bench step before any pack connection: cells disconnected, 10–12 V on BAT and VC16 (test pads), the ESP32 writes and checks OTP | decisions B9 |
