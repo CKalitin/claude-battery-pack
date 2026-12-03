@@ -18,7 +18,7 @@
 | C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | Provisional | Length |
 | C07 | Lid button, J8 | Custom | Blocked | Button part and terminals |
 | C08 | LED board, J5 | Custom (nearest to a standard cable: 2×2 Mini-Fit Jr both ends, 1:1) | Provisional | 140 mm (layout A) |
-| C09 | Inverter fan | Vendor terminates the fan's own leads | Blocked | Fan consigned; lead length choice |
+| C09 | Inverter fan (80 mm, D54) | Vendor terminates the fan's own leads | Blocked | Fan consigned; lead gauge and length unread |
 | C10, C11 | P1a, P1b charger + | Custom | Blocked | Receptacle MPN, relay position (review pass 10), charger terminal, C11 stud size |
 | C12 | P2 charger − | Custom | Provisional | Charger terminal wire range |
 | C13 | P3 inverter + | Custom | Provisional | Stud size; length (review pass 10 wants about +25 mm) |
@@ -68,3 +68,5 @@ Chris:
 **2026-12-01, layout A:** B+ 142 max (was 150, then 147), GND 340, LED 140, GV14 275 of 380 used. LOAD+ board copper ≈ 30.3 mm along the routed track (not the filled copper). BMS layout A is not live yet, so these stay provisional.
 
 **W3 convention (interface.md, main-battery 2026-12-01):** ordered lead + board copper along a path at least 1.4 mm wide ≤ 178: 142 + 35.0 = 177.0. Check 142 against the real M8 ring before cutting.
+
+**2026-12-03:** C09 now the 80 mm SameSky CFM-8015CF-130-301 (D54, main-battery), 2-wire on CN100 pins 1/2, pin 3 empty; modelled lead 59 mm, 110 ordered. The Sunon 40 mm notes above are superseded.
