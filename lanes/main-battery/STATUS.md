@@ -21,3 +21,4 @@ Last result: GV14 nuts on copper (G10 relief) + fan holes Ø4.5: full run CLEAN;
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
+Idle-ok: waiting on Chris (MB-24 look), Docan tracking (cells Dec 9-11), inverter sellers until the Dec 15 cut-off; low-priority queue only
