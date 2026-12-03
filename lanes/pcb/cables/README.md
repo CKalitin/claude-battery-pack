@@ -121,3 +121,9 @@ Not tried: Kycon, Bulgin, Feller, CUI (no snap-in 5-15R in DigiKey's results); M
 - **Tie-down:** splices staggered ≥ 15 mm and tied to the lid-lead bundle each side, so the IDC slots carry no pull (C16 note).
 - **Lengths ⚠️:** stranded 210 incl. the 150 lid loop, tails 60; routes 150 / 30 are estimates until main-battery sends A2 for the IDC outlet.
 - **Checks:** chk_fit now knows solid vs stranded (terminal `cond`; IDC solid-only, TE 2-520128-2 flag stranded-only per C-520128 note) and mixed-gauge splices (`mix`). New planted faults: stranded 14 AWG into the IDC, 18 AWG into the IDC, 18 AWG in the 14-16 side, 14 AWG in the 18-22 side, 6 wires in the G splice, solid wire in the TE flag. The FASTON tab/orientation plants that used the old outlet tab now use the relay tab and a planted straight route. Dense sheets (7+ rows) get a smaller note font. The 739W-X2/04 BENCH pull-test is gone with the /04.
+
+## Pending for the next re-cut (main-battery's final lid topology, 2026-12-03)
+- Inlet 1061 tab row along y; tab faces normal to x, so flags exit ±y. N flag +y into the A1 bundle; L flag −y on its own 18 AWG lead (w_a1_ac_L), up and over to z 319; PE tab 10.9 mm +x of the L/N row, flag +y, lead beside the body's +x face to the splice (≈ 4.9 mm from N's flag, scaled ⚠️). All three exits at z ≈ 311.7.
+- PE: one closed-end splice by the PE lug (charger PE, inlet-PE lead, outlet ground, lid bond) + one lead to a TE 165297 ring under the lug nut (check its range on TE's drawing).
+- Lid stud (166, 60). Outlet solid tails and splices on the outlet's +y face. H7 coax: pigtail ≥ 250 mm, unchanged.
+- Lengths: from main-battery's next clean run; cut once.
