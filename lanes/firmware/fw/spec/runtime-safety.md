@@ -183,3 +183,13 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 | Q-6 | D37 burst limit: with the cap now 300 A (below the 400 A rated break), firmware can open the GV14 itself on an over-current trip. Remaining question for Chris: open at the cap, or warn first? main-battery is bringing the 500 A → 300 A change to him | Chris (via main-battery's morning issue first) |
 | Q-7 | ~~Early LOAD+ measurement~~ pcb 2026-12-03: none on rev C. Replaced by the band method in §4 (bench values open) | closed |
 | Q-8 | ~~Thermostat limit~~ main-battery 2026-12-03: pause 45 °C, resume 40 °C ⚠️ | closed (provisional) |
+
+## 10. Randomised invariant test (`fw/sim/fuzz_core.c`, 2026-12-03)
+Random input sequences (60 s each, 10 ms steps; LOAD+ and the coil and relay readbacks follow the outputs, with rare wrong readbacks, jumps and flag episodes) against `pc_step`. After every step:
+- READY, OPENING and FAULT drive no output (R2).
+- The charger relay is on only in CLOSED (R1b).
+- GV14_EN rises only out of PRECHARGE or CLOSING.
+- READY is left only on a close press with a passed self-test, a good sample and no BQ alarm.
+- A cell ≥ 3.65 V for 2.5 s, or a cell NTC ≥ 60 °C for 3 s, leaves GV14 open (unless over 400 A waits for the fuse).
+- An off press opens GV14 within 1 s (same exception).
+Coverage is printed (3000 sequences: every state reached, GV14 on 135 k steps, relay 3.4 k). Checked that it has teeth: ignoring the off press is caught. `make check` runs it with every other host test.
