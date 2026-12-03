@@ -5,7 +5,7 @@ Every run first proves each check fires on a planted fault (selftest), then runs
 stops the run before a file is written. sheets/Cxx.pdf are always written; all_cables.pdf + bom.csv only pass the gate."""
 import csv, textwrap, os, collections, re, sys, copy, math, datetime, subprocess, hashlib, argparse
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-REV = "E"   # E = C15/C17 inlet ends on TE 2-520128-2 90 deg flag receptacles (route A1/A3 v17-lid-clean), receptacle-orientation check, A1/A3 lengths from harness17_paths.json (2026-12-03). D = lid parts (Schurter 6162.0025 inlet, Qualtek 739W-X2/04 outlet, E-Switch PV1F240SS button soldered), lid PE bond, FASTON tab-size check (2026-12-03). C = C = W3 on conductor length, min-length check, B+ 150 (2026-12-03). B = bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
+REV = "F"   # F = inlet Schurter 6162.0010 (1061), outlet tab 4.8 x 0.4 (Qualtek rev C detail) -> TE .187 x .020 receptacles 2-520182-2 / 3-520151-2, tab thickness check, flag-lead-vs-tab-plane check (2026-12-03). E = C15/C17 inlet ends on TE 2-520128-2 90 deg flag receptacles (route A1/A3 v17-lid-clean), receptacle-orientation check, A1/A3 lengths from harness17_paths.json (2026-12-03). D = lid parts (Schurter 6162.0025 inlet, Qualtek 739W-X2/04 outlet, E-Switch PV1F240SS button soldered), lid PE bond, FASTON tab-size check (2026-12-03). C = C = W3 on conductor length, min-length check, B+ 150 (2026-12-03). B = bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
 DATE = datetime.date.today().isoformat()
 
 # ---------------------------------------------------------------- wire classes (one UL style per class)
@@ -46,10 +46,14 @@ TERMS = {
  "QF63_18": dict(d="TE 2-520128-2 90 deg FLAG .250 x .032 receptacle, fully insulated, 22-18 AWG", awg=(18, 22), od=(0, 4.19), a=None, datum="flag", tab="6.3x0.8", orient="flag",
                src="TE customer drawing C-520128 rev Y (ECR-13-004343, 30 Jul 2013) notes 1-3: fits 0.81 x 6.35 tab, 0.3-0.9 mm2 (22-18 AWG) stranded only, strip 7.94, insulation OD <= 4.19; TE 108-2043 Rev F3 (12 Jun 2024) 3.3: 600 V AC, 105 C; current rating not read",
                off=(9.0, 11.0), off_src="TE C-520128 rev Y: 14.73 overall along the wire axis (funnel mouth to the far edge of the body), body 9.78 across the tab; tab centreline at mid-body (4.9) ⚠️ scaled from the drawing, not dimensioned -> 9.8; range 9-11"),
+ "QC48_20_18": dict(d="TE 2-520182-2 FASTON .187 x .020 (4.8 x 0.5) receptacle, insulated, 22-18 AWG", awg=(18, 22), od=(0, 3.43), a=None, datum="faston", tab="4.8x0.5",
+               src="TE customer drawing C-520182 rev P (ECR-13-004343, 30 Jul 2013) notes 1-3: mates .020 +/-.001 x .187 tab, strip 7.14 (.281), insulation <= 3.43 (.135) dia; TE 108-2043; DigiKey A27804-ND $0.35 (1), 118,971 in stock (API 2026-12-03); current rating not read",
+               off=(17.0, 22.0), off_src="TE C-520182 rev P: .855 (21.7) overall; tip to barrel end est. 17-22"),
+ "QC48_20_14x2": dict(d="TE 3-520151-2 FASTON .187 x .020 (4.8 x 0.5) receptacle, insulated, 16-14 AWG, 2 x 18 AWG in it", awg=(14, 16), od=(0, 6.6), a=None, datum="faston", tab="4.8x0.5",
+               nwire=2, src="TE customer drawing C-520151 rev N (ECR-13-004343, 30 Jul 2013) notes 1-3: mates .020 +/-.001 x .187 tab, strip 7.14 (.281), insulation <= 6.6 (.260) dia; TE 108-2043; DigiKey A27815-ND $0.41 (1), 7,176 in stock (API 2026-12-03); 2 x 18 AWG = 3,250 CM inside 16-14 range (16 AWG 2,580 - 14 AWG 4,110) ⚠️ two-wire crimp per TE 114-2123 not read",
+               off=(18.0, 23.5), off_src="TE C-520151 rev N: .935 (23.7) overall; tip to barrel end est. 18-23.5"),
  "QC48_18": dict(d="TE 2-520194-2 FASTON .187 x .032 (4.8 x 0.8 mm) receptacle, fully insulated, 22-18 AWG", awg=(18, 22), od=(0, 3.4), a=None, datum="faston", tab="4.8x0.8",
                src="DigiKey A27806-ND via main-battery docs/lid-parts.md (API 2026-12-03); TE drawing not read", off=(15.0, 21.0), off_src="⚠️ estimate: .187 insulated receptacle, TE drawing not read"),
- "QC48_14x2": dict(d="FASTON .187 (4.8 x 0.8 mm) receptacle, fully insulated, 16-14 AWG, 2 x 18 AWG in it, MPN OPEN", awg=(14, 16), od=(0, 4.4), a=None, datum="faston", tab="4.8x0.8",
-               nwire=2, src="class spec, vendor proposes MPN", off=(15.0, 22.0), off_src="⚠️ estimate: .187 16-14 AWG receptacle, MPN open"),
  "SPL_PE": dict(d="PE splice: insulated closed-end splice, 4 x 18 AWG (14-10 AWG class), MPN OPEN", awg=(10, 14), od=(0, 4.0),
                a=None, datum="splice", nwire=4, src="class spec, vendor proposes MPN", off=(10.0, 16.0), off_src="⚠️ estimate: closed-end splice, closed tip to barrel mouth, MPN open"),
  "SOLDER": dict(d="soldered to the switch's own solder lug (E-Switch PV1 '2 - Solder' terminal), adhesive-lined heat shrink over each lug; no receptacle", awg=None, od=None, a=None, datum="lug",
@@ -83,15 +87,17 @@ STUD_SRC = {
 # FASTON tabs on parts: every FASTON receptacle must name the tab it goes on, and its size must match that tab (chk_tab).
 # ok=False: size from the maker but the thickness is not dimensioned (blocks release, not a budget quote).
 TAB_SRC = {
- "Schurter 6162.0025 L/N/PE": dict(tab="6.3x0.8", ok=True, src="Schurter typ 6010 datasheet 01.10.2025 p.5 Variants: 6162.0025 = 6010-X-9990-A-4200, QC 6.3 x 0.8 mm on L/N and ground, panel s = 2 mm"),
- "Qualtek 739W-X2/04 L/N/G": dict(tab="4.8x0.8", ok=False, src="Qualtek drawing 739W-X2/04 rev C (09-14-07): '4.8 TAB FASTON terminal application'; tab thickness not dimensioned, contact strip t = 0.4 mm (parts list items 2-4): 0.8 (folded) assumed ⚠️ measure on receipt"),
+ "Schurter 6162.0010 L/N/PE": dict(tab="6.3x0.8", ok=True, normal="y",
+               src="Schurter typ 1061 datasheet (catalogue.schurter.com, dated 21.09.2026): p.4 Variants 6162.0010 = 1061-X-9990-A-300, L / N / ground 'Quick connect terminal (6.3 x 0.8 mm)', snap-in; p.1 panel S 0.8-1.5 / 1.6-2.0 mm; p.2 cutout 29.6 x 19.4 for 1.6-2.0 mm",
+               geom="1061 p.2 rear view: the three tabs stand in one row along the 34.6 mm flange axis, broad faces normal to the 23 mm axis; L-N pitch 14.0 mm ⚠️ scaled from p.2 (IEC 60320 C14 pin spacing), PE between them offset ~11 mm on the 23 mm axis (side view, scaled ⚠️). main-battery: L/N row along x -> tab faces normal to y"),
+ "Qualtek 739W-X2/04 L/N/G": dict(tab="4.8x0.4", ok=False, src="Qualtek drawing 739W-X2/04 rev C (09-14-07): '4.8 TAB FASTON terminal application'; terminal detail (right of the panel cutout) dimensions the contact tab 0.4 thick, single strip (parts list items 2-4: bronze strip t = 0.4 mm). 0.4 is below TE .187 x .020 receptacles' .020 +/-.001 (0.48-0.53) mating range: retention not proven ⚠️ pull-test on receipt"),
  "TE V23134 relay 85/86/87/30": dict(tab="6.3x0.8", ok=True, src="TE V23134 datasheet Rev 0217 p.3 drawing: 6.3 x 0.8 mm tabs"),
  "TE 62253-2 piggyback male tab": dict(tab="6.3x0.8", ok=False, src="TE 62253-2 is a FASTON 250 piggyback (product page, search 2026-12-03); .032 thickness of its male tab not read"),
 }
 # Receptacle orientation the model route demands at an end (chk_orient). path / length from main-battery cad/harness17_paths.json.
 ROUTE_SRC = {
- "A1 inlet L/N": dict(orient="flag", path="w_a1_ac_in", length=126.5, src="main-battery cad/harness17.py l.251 (tag v17-lid-clean, 2026-12-03): '90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below'; harness17_paths.json w_a1_ac_in length 126.5"),
- "A3 inlet PE":  dict(orient="flag", path="w_a3_pe_in", length=62.1, src="main-battery cad/harness17.py l.262: 'PE flag FASTON, sideways'; harness17_paths.json w_a3_pe_in length 62.1 (ring to inlet PE tab)"),
+ "A1 inlet L/N": dict(orient="flag", exit="y",  path="w_a1_ac_in", length=126.5, src="main-battery cad/harness17.py l.251 (tag v17-lid-clean, 2026-12-03): '90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below'; harness17_paths.json w_a1_ac_in length 126.5"),
+ "A3 inlet PE":  dict(orient="flag", exit="y",  path="w_a3_pe_in", length=62.1, src="main-battery cad/harness17.py l.262: 'PE flag FASTON, sideways'; harness17_paths.json w_a3_pe_in length 62.1 (ring to inlet PE tab)"),
  "A2 outlet":    dict(orient="straight", path="w_a2_ac_out", length=42.7, src="main-battery cad/harness17.py DIRS w_a2_ac_out end NZ: lead goes straight up onto the outlet tabs; harness17_paths.json w_a2_ac_out length 42.7"),
 }
 W3_LIMIT = 178.0          # interface.md W3 (2026-12-03): unfused conductor = wire crimp to crimp + board copper <= 178 mm
@@ -181,27 +187,28 @@ C("C13", "P3 inverter +", "PROVISIONAL", "Anderson 1327 red, PP45", "Flag ring (
 C("C14", "P4 inverter -", "PROVISIONAL", "Anderson 1327G6 black, PP45", "Ring (shunt node B, M8)",
   [W("TB1 black","INV -","node B","P10","black",230,"PP45","R8_10",41,stud=(None,"node B nut"),route=160)],
   ["TB1 not checked on the unit. 261G2-LPBK insulation OD <= 4.45 mm: hence UL3321."], "P4 INV-", "adhesive-lined heat shrink over the ring barrel"),
-C("C15", "A1 mains in, 120 V", "PROVISIONAL", "Lid inlet Schurter 6162.0025 (IEC C14, snap-in, 2.0 mm panel): L / N 6.3 x 0.8 mm QC tabs (typ 6010 datasheet 01.10.2025 p.5), 90 deg FLAG receptacles, leads leave sideways (+y) at tab level; PE via the C17 PE splice", "L-com ACPWRC-C13LR, right-angle C13, screw terminals",
-  [W("L","LINE","L","P18","black",330,"QF63_18","SCREW",5,extra="incl. 150 loop",route=126.5,tab=("Schurter 6162.0025 L/N/PE",None),rte=("A1 inlet L/N",None)),W("N","NEUTRAL","N","P18","white",330,"QF63_18","SCREW",5,extra="incl. 150 loop",route=126.5,tab=("Schurter 6162.0025 L/N/PE",None),rte=("A1 inlet L/N",None)),
+C("C15", "A1 mains in, 120 V", "PROVISIONAL", "Lid inlet Schurter 6162.0010 (1061, IEC C14, snap-in, 1.6-2.0 mm panel): L / N / PE 6.3 x 0.8 mm QC tabs (typ 1061 datasheet 21.09.2026 p.4), 90 deg FLAG receptacles; PE via the C17 PE splice", "L-com ACPWRC-C13LR, right-angle C13, screw terminals",
+  [W("L","LINE","L","P18","black",330,"QF63_18","SCREW",5,extra="incl. 150 loop",route=126.5,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None)),W("N","NEUTRAL","N","P18","white",330,"QF63_18","SCREW",5,extra="incl. 150 loop",route=126.5,tab=("Schurter 6162.0010 L/N/PE",None),rte=("A1 inlet L/N",None)),
    W("PE","EARTH","PE","P18","green/yellow",350,"SPL_PE","SCREW",5,extra="incl. 150 loop",route=147,bom_skip=(True,False))],
-  ["MAINS. Inlet Schurter 6162.0025 (main-battery 2026-12-03; was 6162.0156: the powder-coated 1.6 mm lid is past the 1.5 mm latch). Its PE tab takes ONE receptacle on C17's pigtail; this cable's PE wire ends in the C17 PE splice, so C15 and C17 are built as ONE mains assembly.",
-   "Inlet L/N: TE 2-520128-2 90 deg FLAG receptacles (Ultra-Fast, fully insulated nylon 6/6, 600 V AC 105 C per TE 108-2043 Rev F3; drawing C-520128 rev Y), NOT straight: main-battery's route A1 (v17-lid-clean) leaves the inlet sideways (+y) at tab level (z = 306.7) to clear the pack + strap by >= 6 mm. Fit each flag with its lead pointing +y (toward the charger side). Flag length datum = tab centreline.",
+  ["MAINS. Inlet Schurter 6162.0010, type 1061 (main-battery lid review 2026-12-03; was 6162.0025 type 6010), panel 1.6-2.0 mm, cutout 29.6 x 19.4 (1061 datasheet 21.09.2026 p.2). Its PE tab takes ONE receptacle on C17's pigtail; this cable's PE wire ends in the C17 PE splice, so C15 and C17 are built as ONE mains assembly.",
+   "Inlet L/N: TE 2-520128-2 90 deg FLAG receptacles (Ultra-Fast, fully insulated nylon 6/6, 600 V AC 105 C per TE 108-2043 Rev F3; drawing C-520128 rev Y). Flag length datum = tab centreline.",
+   "⚠️ LEAD DIRECTION CONFLICT (open with main-battery): TE C-520128 shows the flag's wire leaving in the plane of the tab, across its width. The 1061 tabs lie in one row with their faces normal to y (L/N along x), so a flag lead can only leave along +/-x, never +y as route A1 assumes. Both along +x: L's funnel (9.8 past the tab centreline) runs into N's flag body (4.9 back from N's centreline) at 14.0 pitch: -0.7 mm, CLASH. Outward (L -x, N +x): 14.0 - 2 x 4.9 = 4.2 mm between bodies ⚠️ (body symmetric about the tab assumed, scaled). +y needs the tab faces normal to x, i.e. the inlet turned 90 deg.",
    "Lengths (main-battery cad/harness17_paths.json, 2026-12-03): L/N route A1 126.5 -> 126.5 + 50 = 180 + 150 lid loop = 330. PE ends in the C17 splice beside the inlet: A1 + about 20 mm to the splice = 147 (⚠️ splice position not modelled) -> 200 + 150 = 350.",
    "C13 part number is from harnesses.md, its 18 AWG fit not checked. 5 A = NPB-360 input at 100 V (est).", HIPOT], "A1 AC IN 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
-C("C16", "A2 mains out, 120 V", "PROVISIONAL", "JST VHR-6N (to NTS-400P CN500)", "Lid outlet Qualtek 739W-X2/04 (NEMA 5-15R, snap-in): 4.8 mm FASTON tabs on L / N / G (Qualtek drawing rev C)",
-  [W("6","AC/L","brass (hot)","P18","black",255,"VH","QC48_18",4,extra="incl. 150 loop",route=195,tab=(None,"Qualtek 739W-X2/04 L/N/G"),rte=(None,"A2 outlet")),W("4","AC/N","silver (neutral)","P18","white",255,"VH","QC48_18",4,extra="incl. 150 loop",route=195,tab=(None,"Qualtek 739W-X2/04 L/N/G"),rte=(None,"A2 outlet")),
-   W("1","FG","ground","P18","green/yellow",255,"VH","QC48_14x2",4,extra="incl. 150 loop",route=195,tab=(None,"Qualtek 739W-X2/04 L/N/G"),bom_skip=(False,True),rte=(None,"A2 outlet")),E("2, 3, 5")],
-  ["MAINS. Pinout: NTS-400P-SPEC 2026-03-26 p.6. Outlet Qualtek 739W-X2/04 (main-battery 2026-12-03): 4.8 mm FASTON tabs, 10 A 125 VAC. Tab thickness is not dimensioned on the drawing (contact strip t = 0.4 mm): .032 (0.8) receptacles assumed; measure the tab before crimping (a 0.5 mm tab needs the .020 receptacle).",
-   "Ground tab: ONE 16-14 AWG .187 receptacle holds this FG wire and C17's outlet PE wire, so C16 and C17 are built as ONE mains assembly.",
+C("C16", "A2 mains out, 120 V", "PROVISIONAL", "JST VHR-6N (to NTS-400P CN500)", "Lid outlet Qualtek 739W-X2/04 (NEMA 5-15R, snap-in): 4.8 x 0.4 mm FASTON tabs on L / N / G (Qualtek drawing rev C)",
+  [W("6","AC/L","brass (hot)","P18","black",255,"VH","QC48_20_18",4,extra="incl. 150 loop",route=195,tab=(None,"Qualtek 739W-X2/04 L/N/G"),rte=(None,"A2 outlet")),W("4","AC/N","silver (neutral)","P18","white",255,"VH","QC48_20_18",4,extra="incl. 150 loop",route=195,tab=(None,"Qualtek 739W-X2/04 L/N/G"),rte=(None,"A2 outlet")),
+   W("1","FG","ground","P18","green/yellow",255,"VH","QC48_20_14x2",4,extra="incl. 150 loop",route=195,tab=(None,"Qualtek 739W-X2/04 L/N/G"),bom_skip=(False,True),rte=(None,"A2 outlet")),E("2, 3, 5")],
+  ["MAINS. Pinout: NTS-400P-SPEC 2026-03-26 p.6. Outlet Qualtek 739W-X2/04 (main-battery 2026-12-03): 4.8 x 0.4 mm FASTON tabs (drawing rev C terminal detail: 0.4; strip t = 0.4), 10 A 125 VAC. Receptacles TE .187 x .020 (2-520182-2 on L/N, 3-520151-2 on G): the thinnest standard FASTON; TE rates them for .020 +/-.001 tabs, so on 0.4 the grip is below spec ⚠️ pull-test one on a sample outlet before building (the drawing also shows 18 AWG SOLID wire pushed straight into the outlet: the fallback if retention fails).",
+   "Ground tab: ONE 16-14 AWG .187 x .020 receptacle (TE 3-520151-2) holds this FG wire and C17's outlet PE wire, so C16 and C17 are built as ONE mains assembly.",
    "Review pass 10 refuses the present A2 bend (1.3 x OD at CN500): the length will probably grow. 4 A = 400 W / 110 V.", HIPOT], "A2 AC OUT 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
 C("C17", "A3 earth bonds + lid PE bond", "PROVISIONAL", "M4 ring, one barrel, two wires (chassis, front +y top screw); M3 ring on the lid PE stud", "PE splice by the inlet; inlet PE tab; outlet ground tab",
   [W("ring","PE inlet","PE splice","P18","green/yellow",250,"R4_14","SPL_PE",5,stud=("front-plate +y top screw",None),extra="incl. 150 loop",route=42.1),
-   W("ring","PE outlet","outlet ground","P18","green/yellow",290,"R4_14","QC48_14x2",4,stud=("front-plate +y top screw",None),extra="incl. 150 loop",route=81.9,tab=(None,"Qualtek 739W-X2/04 L/N/G"),rte=(None,"A2 outlet")),
-   W("splice","PE inlet tab","inlet PE","P18","green/yellow",70,"SPL_PE","QF63_18",5,extra="splice position est.",route=20,tab=(None,"Schurter 6162.0025 L/N/PE"),bom_skip=(True,False),rte=(None,"A3 inlet PE")),
+   W("ring","PE outlet","outlet ground","P18","green/yellow",290,"R4_14","QC48_20_14x2",4,stud=("front-plate +y top screw",None),extra="incl. 150 loop",route=81.9,tab=(None,"Qualtek 739W-X2/04 L/N/G"),rte=(None,"A2 outlet")),
+   W("splice","PE inlet tab","inlet PE","P18","green/yellow",70,"SPL_PE","QF63_18",5,extra="splice position est.",route=20,tab=(None,"Schurter 6162.0010 L/N/PE"),bom_skip=(True,False),rte=(None,"A3 inlet PE")),
    W("splice","PE lid bond","lid stud","P18","green/yellow",70,"SPL_PE","R3_22",5,stud=(None,"lid PE flush stud"),extra="est., route not modelled",route=30,bom_skip=(True,False))],
   ["PE splice (closed-end, within ~40 mm of the inlet) joins 4 x 18 AWG = 6,500 CM: C15 PE, the pigtail to the inlet PE tab, the PE wire to the chassis ring, and the lid bond (third tail, audit F4).",
    "Lid bond: M3 ring on the PEM FH-M3-10 flush stud at (118, 0) (tower17.py LID_BOND), tooth washer, M3 nyloc; 70 is an ESTIMATE ⚠️.",
-      "Chassis ring: both A3 wires in ONE 16-14 AWG M4 barrel (3,250 CM); outlet ground shares C16's .187 receptacle. Inlet PE tab: TE 2-520128-2 90 deg FLAG (lead +y). Routes A3 (harness17_paths.json): 62.1 = ring 42.1 + pigtail 20 (splice ⚠️ not modelled) -> 250 / 70; outlet 81.9 -> 290 (incl. 150 loops).",
+      "Chassis ring: both A3 wires in ONE 16-14 AWG M4 barrel (3,250 CM); outlet ground: C16's TE 3-520151-2. Inlet PE: TE 2-520128-2 FLAG (lead in the tab plane, see C15). Routes A3 (harness17_paths.json): 62.1 = ring 42.1 + pigtail 20 (splice ⚠️ not modelled) -> 250 / 70; outlet 81.9 -> 290 (incl. 150 loops).",
    EARTH, HIPOT], "PE", "adhesive-lined heat shrink over the barrels; separate from low-voltage wiring", mains=True),
 ]
 
@@ -338,8 +345,12 @@ def chk_tab(cs):
                     continue
                 if ref not in TAB_SRC: e.append(f"{c['id']} {w['net']} end {side}: FASTON {tk} with no tab in TAB_SRC ({ref})")
                 elif not TAB_SRC[ref].get("src"): e.append(f"{c['id']} {w['net']} end {side}: tab {ref} has no cited source")
-                elif TAB_SRC[ref]["tab"] != t.get("tab"): e.append(f"{c['id']} {w['net']} end {side}: {t.get('tab')} receptacle {tk} on {ref} tab {TAB_SRC[ref]['tab']}")
+                else:
+                    tw, tt = (float(x) for x in TAB_SRC[ref]["tab"].split("x")); rw, rt = (float(x) for x in t["tab"].split("x"))
+                    if tw != rw: e.append(f"{c['id']} {w['net']} end {side}: {t['tab']} receptacle {tk} on {ref} tab {TAB_SRC[ref]['tab']} (width)")
+                    elif rt != min(x for x in RCPT_T if x >= tt): e.append(f"{c['id']} {w['net']} end {side}: {t['tab']} receptacle {tk} on {ref} tab {TAB_SRC[ref]['tab']} (thickness: needs {min(x for x in RCPT_T if x >= tt)})")
     return e
+RCPT_T = (0.5, 0.8)   # FASTON receptacle thickness families (.020, .032): a tab takes the thinnest family not thinner than itself
 FASTON_DATUMS = ("faston", "flag")
 def chk_orient(cs):
     """Where the model route demands a receptacle orientation at an end (ROUTE_SRC, cited), the terminal there must be a FASTON
@@ -357,7 +368,12 @@ def chk_orient(cs):
                 if t["datum"] not in FASTON_DATUMS: e.append(f"{c['id']} {w['net']} end {side}: route {k} demands a {r['orient']} receptacle, {tk} is not a FASTON"); continue
                 o = t.get("orient", "straight")
                 if o != r["orient"]: e.append(f"{c['id']} {w['net']} end {side}: {o} receptacle {tk} where route {k} demands {r['orient']}")
+                tab = TAB_SRC.get(w["tab"][i] or "", {})
+                if o == "flag" and r.get("exit") and tab.get("normal") and r["exit"] == tab["normal"] and (c["id"], k) not in FLAG_CONFLICT:
+                    e.append(f"{c['id']} {w['net']} end {side}: flag lead along {r['exit']} (route {k}) but the tab face is normal to {tab['normal']}: a flag lead lies in the tab plane")
     return e
+# Known flag-lead conflicts, reported to the route owner; each blocks release (unready) until the route or the part turns.
+FLAG_CONFLICT = {("C15", "A1 inlet L/N"): "main-battery 2026-12-03", ("C17", "A3 inlet PE"): "main-battery 2026-12-03"}
 def unready(c):
     """Reasons a cable is not release-ready (PROV length, OPEN/unread terminal or wire, status)."""
     r = []
@@ -371,7 +387,8 @@ def unready(c):
             if "OPEN" in t["d"] or (tk not in ("PART",) and (t["awg"] is None or t["od"] is None or (t["a"] is None and t["datum"] in ("housing",) + FASTON_DATUMS))):
                 r.append(f"{w['net']}: terminal {tk} OPEN/unverified"); break
         if WIRES[w["wire"]]["awg"] is None: r.append(f"{w['net']}: wire unread")
-        if any(x in TAB_SRC and not TAB_SRC[x]["ok"] for x in w["tab"]): r.append(f"{w['net']}: tab thickness unverified")
+        if any(x in TAB_SRC and not TAB_SRC[x]["ok"] for x in w["tab"]): r.append(f"{w['net']}: tab fit unverified")
+        if any((c["id"], k) in FLAG_CONFLICT for k in w["rte"] if k): r.append(f"{w['net']}: flag lead direction conflicts with the route")
     return sorted(set(r))
 def chk_gate(cs, budget):
     e = []
@@ -404,6 +421,9 @@ def selftest():
     def p_ring(cs): g(cs, "C02")["wires"][0]["tb"] = "R4_22"                                                  # M4 ring on an M8 stud
     def p_ring_src(cs): STUD_SRC["2151 stud"] = dict(STUD_SRC["2151 stud"], src="")                          # uncited stud size
     def p_tab(cs): g(cs, "C16")["wires"][0]["tb"] = "QC63_18"                                                # 6.3 receptacle on the 4.8 outlet tab
+    def p_tab_t(cs): g(cs, "C16")["wires"][0]["tb"] = "QC48_18"                                              # .032 receptacle on the 0.4 outlet tab
+    def p_tab_t2(cs): TERMS["QC63_20X"] = dict(TERMS["QF63_18"], tab="6.3x0.5"); g(cs, "C15")["wires"][0]["ta"] = "QC63_20X"  # .020 flag on the 0.8 inlet tab
+    def p_flag(cs): FLAG_CONFLICT.pop(("C15", "A1 inlet L/N"))                                              # flag lead along the tab-face normal, unlisted
     def p_tab2(cs): g(cs, "C15")["wires"][0]["ta"] = "QC48_18"                                               # 4.8 receptacle on the 6.3 inlet tab
     def p_tab_none(cs): g(cs, "C05")["wires"][0]["tab"] = (None, None)                                        # FASTON with no named tab
     def p_tab_src(cs): TAB_SRC["Qualtek 739W-X2/04 L/N/G"] = dict(TAB_SRC["Qualtek 739W-X2/04 L/N/G"], src="")  # uncited tab size
@@ -418,15 +438,16 @@ def selftest():
     plants = [(chk_fit, p_fit), (chk_fit, p_fit_unk), (chk_fit, p_fit_unkod), (chk_current, p_cur), (chk_tol, p_tol), (chk_tol, p_tol_pm),
               (chk_tol, p_tol_pm2), (chk_tol, p_tol_pm3), (chk_tol, p_tol_col), (chk_w3, p_w3), (chk_w3, p_w3_cu), (chk_w3, p_w3_ren),
               (chk_w3, p_w3_off), (chk_w3, p_w3_note), (chk_minlen, p_min), (chk_minlen, p_min_tol), (chk_ring, p_ring), (chk_ring, p_ring_src),
-              (chk_tab, p_tab), (chk_tab, p_tab2), (chk_tab, p_tab_none), (chk_tab, p_tab_src), (chk_orient, p_or), (chk_orient, p_or2), (chk_orient, p_or3), (chk_orient, p_or4),
+              (chk_tab, p_tab), (chk_tab, p_tab_t), (chk_tab, p_tab_t2), (chk_orient, p_flag), (chk_tab, p_tab2), (chk_tab, p_tab_none), (chk_tab, p_tab_src), (chk_orient, p_or), (chk_orient, p_or2), (chk_orient, p_or3), (chk_orient, p_or4),
               (chk_orient, p_or_src), (chk_fit, p_spl),
               (chk_mains, p_mains), (chk_mains, p_mains2)]
-    stud0 = copy.deepcopy(STUD_SRC); tab0 = copy.deepcopy(TAB_SRC); rte0 = copy.deepcopy(ROUTE_SRC)
+    stud0 = copy.deepcopy(STUD_SRC); tab0 = copy.deepcopy(TAB_SRC); rte0 = copy.deepcopy(ROUTE_SRC); fc0 = dict(FLAG_CONFLICT); terms0 = copy.deepcopy(TERMS)
     assert ntol("\u00b15") == ntol("+/-5") == ntol("+-5") == ntol("+ / - 5") == (5.0, 5.0) and ntol("-0/+5") == (5.0, 0.0), "SELFTEST: ntol forms"
     out = []
     for fn, plant in plants:
         cs = copy.deepcopy(CABLES); base = set(fn(cs)); plant(cs); errs = [x for x in fn(cs) if x not in base]
         STUD_SRC.clear(); STUD_SRC.update(copy.deepcopy(stud0)); TAB_SRC.clear(); TAB_SRC.update(copy.deepcopy(tab0)); ROUTE_SRC.clear(); ROUTE_SRC.update(copy.deepcopy(rte0))
+        FLAG_CONFLICT.clear(); FLAG_CONFLICT.update(fc0); TERMS.clear(); TERMS.update(copy.deepcopy(terms0))
         assert errs, f"SELFTEST: {fn.__name__} did not catch {plant.__name__}"
         out.append(f"{fn.__name__} caught {plant.__name__}: {errs[0]}")
     cs = copy.deepcopy(CABLES)                                       # gate: C01 (NOT ORDERED) must be refused even with --budget
@@ -523,7 +544,8 @@ def bom(cs):
     SRC = [("Molex 39", "Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01"), ("JST", "NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01"),
            ("Anderson", "NTS-400P-SPEC 2026-03-26; PP15-45 data via search"), ("L-com", "harnesses.md A1; not checked"), ("Sensata", "GV14 datasheet; spec/interface.md"),
            ("SameSky", "CFM-80CF datasheet 09/12/2024"), ("TE 62253-2", "TE product page (search 2026-12-03); insulation range and A not read"), ("UL1569", "maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️"), ("UL1015", "Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"), ("UL3321", "Southwire spec 53005: 0.170 in OD, one source ⚠️"),
-           ("TE 2-520184-2", "DigiKey A27817-ND (main-battery lid-parts.md, API 2026-12-03)"), ("TE 2-520194-2", "DigiKey A27806-ND (main-battery lid-parts.md, API 2026-12-03); outlet tab thickness ⚠️"),
+           ("TE 2-520184-2", "DigiKey A27817-ND (main-battery lid-parts.md, API 2026-12-03)"), ("TE 2-520194-2", "DigiKey A27806-ND (main-battery lid-parts.md, API 2026-12-03)"), ("TE 2-520182-2", "TE C-520182 rev P; DigiKey A27804-ND $0.35, API 2026-12-03; 0.4 outlet tab below .020 spec ⚠️"),
+           ("TE 3-520151-2", "TE C-520151 rev N; DigiKey A27815-ND $0.41, API 2026-12-03; 0.4 outlet tab below .020 spec ⚠️"), ("TE 2-520128-2", "TE C-520128 rev Y; DigiKey A27840CT-ND, API 2026-12-03; lead direction vs route A1 ⚠️"),
            ("E-Switch", "PV1 datasheet 8.27.2025; MPN pending (silver vs gold) ⚠️")]
     rows = []
     for (k, i), (q, cs_) in sorted(B.items()):

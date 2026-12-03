@@ -1,4 +1,4 @@
-# Cable assemblies for NextPCB (rev E, 2026-12-03)
+# Cable assemblies for NextPCB (rev F, 2026-12-03)
 
 **Budget quote only: no length is final.** Status: 0 ready, 13 provisional, 3 blocked (C04, C10, C11), C01 not ordered.
 
@@ -30,8 +30,8 @@
 | C12 | P2 charger − | Custom | Provisional | Charger terminal wire range |
 | C13 | P3 inverter + | Custom, UL3321 10 AWG (OD <= 4.45 for PP45), M8 flag ring | Provisional | Length (review pass 10 wants about +25 mm) |
 | C14 | P4 inverter − | Custom | Provisional | TB1 check on the unit |
-| C15 | A1 mains in | Custom: Schurter 6162.0025 inlet L/N 6.3 × 0.8 tabs on **TE 2-520128-2 90° flag** receptacles (leads leave +y at tab level, route A1 v17-lid-clean) to the C13; PE wire ends in the C17 PE splice. L/N 330, PE 350 (A1 126.5 + 50 + 150 loop) | Provisional | L-com C13 18 AWG fit; ⚠️ splice position; flag current rating unread |
-| C16 | A2 mains out | Custom: CN500 to Qualtek 739W-X2/04 4.8 mm tabs (TE 2-520194-2); FG shares a 16-14 AWG .187 receptacle with C17 | Provisional | ⚠️ outlet tab thickness (not dimensioned); length (pass 10 bend) |
+| C15 | A1 mains in | Custom: Schurter 6162.0010 (1061) inlet L/N 6.3 × 0.8 tabs on **TE 2-520128-2 90° flag** receptacles (⚠️ flag lead lies in the tab plane: ±x, not route A1's +y; see rev F) to the C13; PE wire ends in the C17 PE splice. L/N 330, PE 350 (A1 126.5 + 50 + 150 loop) | Provisional | L-com C13 18 AWG fit; ⚠️ splice position; flag current rating unread |
+| C16 | A2 mains out | Custom: CN500 to Qualtek 739W-X2/04 4.8 × 0.4 tabs (TE 2-520182-2 .187 × .020); FG shares a TE 3-520151-2 16-14 AWG .187 × .020 receptacle with C17 | Provisional | ⚠️ 0.4 tab below TE's .020 ± .001 mating range: pull-test; length (pass 10 bend) |
 | C17 | A3 earth bonds + lid PE bond | Custom: M4 chassis ring (2 wires), closed-end PE splice by the inlet (C15 PE, inlet-tab pigtail, chassis wire, lid bond), M3 ring on the lid flush stud | Provisional | ⚠️ pigtail 80 / lid bond 70 estimated (route not modelled); splice and ring MPNs |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what Zep means by "charger cables" | Not a design | — |
 | — | Antenna coax | **Buy** a U.FL pigtail ≥ 250 mm | Not a harness | — |
@@ -87,8 +87,11 @@ Chris:
 **2026-12-03, rev B (cable DFM review):** one tolerance per wire, length datums, UL style per wire, Mini-Fit OD 1.30-3.10 (was the stale 1.85), PP45 10 AWG OD <= 4.45, piggyback moved to P1a, ring spec (insulated nylon, tinned Cu, closed barrel; 90 deg = flag ring), C16 outlet must have QC tabs (else 14 AWG), earth rings on bare metal or a serrated washer, C17 16-14 AWG M4 ring for 2 x 18, HIPOT note on C15-C17, C09 unblocked, BOM lid terminals split per cable, C01 out of the bundle, scripted checks. The B+ "142" and "<= 140" figures above are superseded by 135 -0/+5.
 
 **2026-12-03, rev D (lid parts, main-battery docs/lid-parts.md):** C07, C15, C16, C17 unblocked (now provisional).
-- Inlet **Schurter 6162.0025**: L/N/PE quick-connect 6.3 × 0.8 mm, panel s = 2 mm (Schurter typ 6010 datasheet dated 01.10.2025, p. 5 Variants, config 6010-X-9990-A-4200 ✓; UL/CSA 15 A 250 VAC p. 1). Mate TE 2-520184-2.
-- Outlet **Qualtek 739W-X2/04**: "4.8 TAB FASTON" (Qualtek drawing rev C, 09-14-07; 10 A 125 VAC). ⚠️ Tab thickness not dimensioned; contact strip t = 0.4 mm in the parts list: 0.8 mm (folded) assumed, measure before crimping (a 0.5 mm tab needs a .020 receptacle). Mate TE 2-520194-2.
+- Inlet **Schurter 6162.0010** (type 1061, rev F; was 6162.0025 type 6010): L/N/PE quick-connect 6.3 × 0.8 mm (Schurter typ 1061 datasheet dated 21.09.2026, p. 4 Variants, 1061-X-9990-A-300 ✓), snap-in panel 1.6–2.0 mm, cutout 29.6 × 19.4 (p. 2). Tabs in one row along the 34.6 mm flange axis, faces normal to the 23 mm axis; L–N pitch 14.0 ⚠️ scaled from p. 2.
+- Outlet **Qualtek 739W-X2/04**: "4.8 TAB FASTON" (Qualtek drawing rev C, 09-14-07; 10 A 125 VAC). Terminal detail dimensions the tab **0.4 mm** thick, single strip (parts list: bronze strip t = 0.4). Receptacles moved to TE .187 × .020: 2-520182-2 (22-18, C-520182 rev P, DigiKey A27804-ND $0.35, 118,971 stock) and 3-520151-2 (16-14, C-520151 rev N, A27815-ND $0.41, 7,176 stock), API 2026-12-03. ⚠️ TE mates them with .020 ± .001 (0.48–0.53) tabs: 0.4 is under, pull-test on a sample; fallback is 18 AWG solid pushed into the outlet (drawing shows it).
 - Button **E-Switch PV1F240SS** (main-battery's brief called it APEM; the part and datasheet are E-Switch PV1, 8.27.2025): terminal code 2 = solder. Leads soldered, heat-shrunk, no receptacles. ⚠️ MPN may become the gold-contact PV1F240SSG.
 - New **lid PE bond** (audit F4): third tail on the PE splice, 18 AWG green/yellow, M3 ring on the PEM FH-M3-10 flush stud at (118, 0) inside the lid. ⚠️ Length 70 estimated (route not modelled).
 - New check **FASTON size vs part tab**: every receptacle names its tab (TAB_SRC, cited), sizes must match; planted faults: 6.3 receptacle on the 4.8 outlet tab, 4.8 on the 6.3 inlet tab, unnamed tab, uncited tab; plus a 7-wire PE splice for the fit check. An unverified tab thickness blocks release.
+
+
+**2026-12-03 (rev F):** inlet Schurter 6162.0010; outlet tab 4.8 × 0.4 → .187 × .020 receptacles; chk_tab checks width AND thickness (planted faults for both); chk_orient refuses a flag whose route exit is along the tab-face normal (TE C-520128: the flag's wire lies in the tab plane, across its width). C15 L/N and C17 inlet PE are listed in FLAG_CONFLICT (blocks release, reported to main-battery): with the 1061 L/N row along x the flag leads can go ±x only. Both +x: L's funnel reaches 9.8 past its tab centreline, N's body starts 4.9 before N's, pitch 14.0 → −0.7 mm clash. Outward (L −x, N +x): 4.2 mm between bodies ⚠️ scaled.
