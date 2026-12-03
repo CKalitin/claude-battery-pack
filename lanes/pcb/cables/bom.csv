@@ -1,4 +1,5 @@
 type,item,quantity,cables,status,source
+boot (mm of tube),"Qualtek Q5-3X-1/4-01-QB48IN-25 boot, 3:1 adhesive-lined polyolefin, black, 12 mm cut per joint",36,C15 C17,selected,"Qualtek Q5-3X datasheet (rev 2017-02-02): 6.0 / 2.0 mm, wall 1.00, -55..125 C, UL E236137 125 C VW-1 600 V; DigiKey Q5-3X-1/4-01-QB48IN-25 $3.81 per 4 ft, 3,219 stock, API 2026-12-03"
 consigned or vendor-bought part,"E-Switch PV1F240SS (silver, prototype)",1,C07,selected,PV1 datasheet 8.27.2025; MPN pending (silver vs gold) ⚠️
 consigned or vendor-bought part,"SameSky CFM-8015CF-130-301, 80 x 80 x 15, 12 V 0.26 A, 2-wire",1,C09,selected,CFM-80CF datasheet 09/12/2024
 consigned or vendor-bought part,"Sensata GV141BAX, own flying leads 38 cm (15 in), NOT cut",1,C04,selected,GV14 datasheet; spec/interface.md
@@ -20,7 +21,6 @@ terminal,JST SXH-001T-P0.6,4,C06 C09,selected,NTS-400P-SPEC 2026-03-26; Active o
 terminal,"Molex 19164-0043 step-down splice, 18-22 side",2,C16,selected,"Molex part page 191640043 (2026-12-03): 600 V, 105 C, ins. dia <= 4.95; DigiKey WM2964-ND $2.09 (1) / $1.773 (10), 9,594 stock, API 2026-12-03; sales drawing not read ⚠️"
 terminal,Molex 39-00-0038 (tin),20,C02 C04 C05 C06 C07 C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01
 terminal,"PE splice: insulated closed-end splice, 5 x 18 AWG (14-10 AWG class), MPN OPEN",1,C17,OPEN,class spec; vendor proposes MPN
-terminal,"TE 2-520128-2 90 deg FLAG .250 x .032 receptacle, fully insulated, 22-18 AWG",3,C15 C17,selected,"TE C-520128 rev Y; DigiKey A27840CT-ND, API 2026-12-03; flag exits L -y, N +y, PE -y; body geometry scaled ⚠️ (flag-clearance check)"
 terminal,"TE 62253-2 FASTON 250 PIGGYBACK receptacle, 14-10 AWG, uninsulated (fit insulating boot)",1,C10,selected,TE product page (search 2026-12-03); insulation range and A not read
 terminal,"insulated bootlace ferrule, 6 mm2 (10 AWG), MPN OPEN",2,C10 C12,OPEN,class spec; vendor proposes MPN
 terminal,"outlet-ground closed-end splice, 14-10 AWG class (14 solid + 2 x 18), adhesive-lined shrink, MPN OPEN",1,C16,OPEN,class spec; vendor proposes MPN
@@ -29,6 +29,7 @@ terminal,"ring: insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 12
 terminal,"ring: insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 22-18 AWG, MPN OPEN",3,C02,OPEN,class spec; vendor proposes MPN
 terminal,"ring: insulated nylon, tinned Cu, closed barrel, M3 hole, 22-18 AWG, MPN OPEN",2,C03 C17,OPEN,class spec; vendor proposes MPN
 terminal,"ring: insulated nylon, tinned Cu, closed barrel, M4 hole, 22-18 AWG, MPN OPEN",1,C03,OPEN,class spec; vendor proposes MPN
+vendor-bought part,"Schurter 6162.0005 (IEC C14, snap-in, 1.6-2.0 mm panel)",1,C15,selected,"Schurter typ 1061 datasheet 21.09.2026 p.2/p.4; PCN 21996 (2012) lug 0701.0112; DigiKey 486-4413-ND $3.07 (1), 96 stock, API 2026-12-03"
 wire (mm),"UL1015 14 AWG SOLID, 600 V 105 C, OD 3.1-3.45 ⚠️, black",60,C16,PROVISIONAL length,Qualtek 739W-X2/45 drawing: 14 AWG solid only; UL1015 14 AWG solid OD calc 1.63 + 2 x 0.8 ⚠️
 wire (mm),"UL1015 14 AWG SOLID, 600 V 105 C, OD 3.1-3.45 ⚠️, green",60,C16,PROVISIONAL length,Qualtek 739W-X2/45 drawing: 14 AWG solid only; UL1015 14 AWG solid OD calc 1.63 + 2 x 0.8 ⚠️
 wire (mm),"UL1015 14 AWG SOLID, 600 V 105 C, OD 3.1-3.45 ⚠️, white",60,C16,PROVISIONAL length,Qualtek 739W-X2/45 drawing: 14 AWG solid only; UL1015 14 AWG solid OD calc 1.63 + 2 x 0.8 ⚠️
