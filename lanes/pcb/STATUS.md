@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: lid cable re-cut to main-battery final layout v17-lid3 (helper pcb-cables-lid3-recut); PCB-16 renders from main-battery (~20 min)
-Blockers: none (PCB-18 waits on PCBWay audit of T-1P18 + Liam; tracked in issue)
-Next step: review lid re-cut; review main-battery PCB-16 renders with a fresh reviewer, post to PCB-16
+Current task: waiting: PCBWay audit of BMS T-1P18 + Liam (PCB-18); main-battery to extend lid wire paths to joints for a final re-cut
+Blockers: none (PCBWay/Liam on PCB-18; main-battery lid paths)
+Next step: on PCBWay audit mail: post parts price in PCB-18; on main-battery paths: re-cut lid cables, drop ⚠️ gaps
 
-Last result: 20:49 UTC: Liam emailed new BMS item W703793AS1P17 / T-1P18W703793A (Chris: "send it"); C04 rev M done; rev-d D8 updated for silver button
+Last result: 20:55 UTC: PCB-16 answered with LED + BMS mounting CAD views (reviewed); cables rev N (84a6f9f) cut from v17-lid3
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
