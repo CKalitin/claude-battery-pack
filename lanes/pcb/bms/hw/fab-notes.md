@@ -193,3 +193,5 @@ Not verified: that rewritten MPNs match on the real order (they may be re-checke
 
 **NextPCB BOM questions (Gretchen, 1 Dec quote of the older BMS, raised again 2 Dec 11:29 UTC):** F201 0001.2511 no stock, alternative 0001.2511.TR (same fuse, tape-and-reel: acceptable); 3517 "please confirm complete model" (3517 is complete). Reply drafted for Chris in PCB-17; not sent.
 - **Gretchen (NextPCB) mails are automated (Chris, PCB-17, 2026-12-02: "Look, remember this, that gretchen is an automated bot. Doesn't matter.").** No replies drafted to her. If NextPCB really needs the F201 (.TR) and 3517 answers, they go in the order notes when Chris orders.
+
+**PCBWay quotation for older BMS item T-1P8 / AS1P7 (2026-12-03 03:33 UTC):** lead time "22-25 days"; 5 assembled: parts 257.15 + assembly 88.00 + boards 117.70 - 2.06 = 460.79 before shipping. Slowest parts 7-10 workdays (0039300060, EE2-5TNUH-L, SRP5030TA-3R3M, FCX491ATA, DMN61D8L-7, LMR604305SBRAKRQ1); the rest in stock. J202 quoted as 0039300080 (matches). Current rev C item T-1P14 not yet quoted. Brought to Chris in PCB-18.

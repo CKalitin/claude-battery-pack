@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: PCB-18 Zep order numbers await Chris; checked 03:55 UTC
-Blockers: Chris: PCB-18, send Zep the three order numbers?; PCBWay: BMS review
+Blockers: Chris: PCB-18, BMS at NextPCB (sponsored) or PCBWay (faster, ~461 USD)?
 Next step: make flex T5 live and re-plot after main-battery's clean run, re-upload the flex at NextPCB
 
-Last result: flex T5 live (78776017), main-battery run clean (v17-step-clean), fab re-plotted
+Last result: PCBWay BMS quote: 22-25 days, 460.79 for 5 (older item AS1P7)
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
