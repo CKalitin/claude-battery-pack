@@ -2,7 +2,7 @@
 
 Current task: independent review pass 11 of my recent work (helper running); lid parts helper running.
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
-Next step: Post WI Automation answer in MB-6; lid and body_half_A live quotes if useful.
+Next step: after review pass 11: fix its findings; then model the lid parts (outlet cutout 24.5x24.5, snap-in so no screw holes, depth with FASTONs ~37/40 mm), tell pcb (C07/C15-17 terminals; J8 wetting current for a silver button), full run.
 Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
 Last result: CLEAN with pack+ step bend reliefs (tag v17-step-clean); NextPCB quote requests for 16 cables submitted (MB-18).
 
