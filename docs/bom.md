@@ -87,7 +87,8 @@ Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1
 | Deck-1 / bay / deck-2 bottom screws | M4 × 12 | 4 + 4 + 4 | |
 | Bay / deck-2 top screws | nylon M4 × 10 | 4 + 4 | |
 | Deck-2 posts | nylon M4 F-F 50 + 2 × DIN 125 M4 washer | 4 | washers were in neither model nor BOM |
-| BMS posts bottom | M3 × 8 | 4 | |
+| BMS posts | **M3 nylon hex F-F 45 mm** (all four; H202–H204 unplated holes with GND pour near the post, H201 bonds through its ring and lead, not the post) ⚠️ stock length to confirm | 4 | pcb PCB-16 review, 2026-12-03 |
+| BMS posts bottom | M3 × 8 (nylon) into deck 2 | 4 | |
 | Charger feet | M3 × 14 + M3 nyloc | 2 | 2 mm past the nut (model) |
 | Charger side | M3 × 5 (MEAN WELL max penetration ⚠️) | 4 | |
 | Relay bracket | M4 × 12 + M4 nyloc | 1 | had no nut |
@@ -96,8 +97,8 @@ Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1
 | Front / rear plates | M4 × 8 button + M4 washer into the tapped body tabs (chase threads after powder coat, 1.0 N·m max) | 12 | plate holes Ø5.5 float |
 | PE lug (front +y top) and IMD ring (rear −y top) | M4 × 12 button + washer + star washer + DIN 934 nut, steel | 2 | |
 | Lid PE bond | SCS PEM FH-M3-10 flush stud (in the SCS quote) + M3 internal-tooth washer + M3 nyloc | 1 | lid parts snap in: no panel screws or lid clinch nuts |
-| LED board | M3 × 12 into 10 mm F-F standoff | 4 | |
-| LED standoff → end plate | M3 M-F 10 mm standoff | 4 | joint had no fastener |
+| LED board | M3 × 12 through the diffuser and board into the standoff's female end | 4 | |
+| LED standoffs | **M3 M-F 10 mm** standoff, male end into the end-plate M3 tap | 4 | the F-F had no fastener at the end plate (audit) |
 | Node A | DIN 6921 M8 × 20 + washer + DIN 934 | 1 | |
 | Node B | ISO 4017 M8 × 25 + washer + nut | 1 | |
 | Strap foot | ISO 4017 M6 × 16 + washer + nut | 1 | |
