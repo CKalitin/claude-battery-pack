@@ -2,7 +2,7 @@
 
 Current task: lid review fixes done, full run CLEAN (tag v17-lid-reviewed); fresh review of the fixes next
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
-Next step: when the lid review lands: fix, re-run, then post the fresh plain renders (versions/v17-option-d/renders/v17p_0*.jpg) to Chris; wait MB-21, MB-22
+Next step: wait for the lid re-review (helper running); then fix, re-run, post renders + lid batch to Chris; Chris: MB-21, MB-22
 Last result: lid: outlet 739W-X2/45 at x 147.5, inlet 6162.0010 with flag zone, bond stud (160.5,60), A1 6 mm over the strap; CLEAN
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
