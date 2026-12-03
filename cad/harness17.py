@@ -91,7 +91,7 @@ DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_h2_bplus_a": (NY, NY, 4), "w_h2_load_a": (PX, NY, 4),
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, NY, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
-        "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_ac_L": (NY, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
+        "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_ac_L": (NY, NY, 3), "w_a1_pe": (PX, NZ, 3), "w_a2_ac_out": (PX, NZ, 5),
         "w_a3_pe_in": (NY, PY, 4), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (PZ, PX, 3)}
 
 def aimed(name, pts):
@@ -266,6 +266,8 @@ def build(solids=True):
     rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True)
     to_bond = [(xi - 1.9, 64.5, z + 4.0), (167.0, 63.0, 326.0), (t.LID_BOND[0] + 3.5, t.LID_BOND[1], LID_IN - 1.5)]   # short: stud beside the PE lug corner
     rec("A3", "PE: lid bond (splice -> lid flush stud ring)", wire("w_a3_pe_lid", to_bond, 1.45), lid=True)
+    pts = [(151.0, 53.0, 285.0), (160.0, 58.0, 296.0), (167.0, 61.0, 306.0), (xi - 1.9, 62.5, z - 3.0)]
+    rec("A1", "charger PE: A1 bundle breakout -> PE splice (in-pack, no loop)", wire("w_a1_pe", pts, 1.3))
     if solids:
         import ties17
         p.update(ties17.solids())

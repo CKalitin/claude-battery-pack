@@ -63,8 +63,8 @@ RAW = ("w_h7_coax",)                                         # thin coax: plain 
 def raw(pts):
     from scipy.interpolate import CubicSpline
     p = np.array(pts, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; cs = CubicSpline(s, p); return cs(np.linspace(0, s[-1], max(8, int(s[-1] / H))))
-MAINS = ("w_a1_ac_in", "w_a1_ac_L", "w_a2_ac_out", "w_a3_pe_in", "w_a3_pe_out", "w_a3_pe_lid")
-FREE = ("w_h4_led", "w_a1_ac_L", "w_h7_coax", "w_a3_pe_in", "w_a3_pe_out", "w_a3_pe_lid", "w_h2b_chassis", "w_h6_fan")          # leads that end in the front / rear zones
+MAINS = ("w_a1_ac_in", "w_a1_ac_L", "w_a1_pe", "w_a2_ac_out", "w_a3_pe_in", "w_a3_pe_out", "w_a3_pe_lid")
+FREE = ("w_h4_led", "w_a1_ac_L", "w_a1_pe", "w_h7_coax", "w_a3_pe_in", "w_a3_pe_out", "w_a3_pe_lid", "w_h2b_chassis", "w_h6_fan")          # leads that end in the front / rear zones
 COPPER = ("bus_", "strap_main", "bs2151_", "bs5191_", "lug_", "ring_pos", "ring_neg", "shunt_", "bolt_", "nut_", "hw_", "sb175_contact", "relay_tab", "plug_j", "plug_cn1", "plug_cn3", "plug_led", "fuseholder", "ntc", "bms_")
 def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None, guide=None, F2=None, box=None, n_=''):
     """Adam on the node positions; penalties ramp up. lead nodes stay on the connector axes."""
