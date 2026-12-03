@@ -1,4 +1,4 @@
-Current task: charging review fixes committed (34475da); ESP32 glue started (pc_apply, pc_temp, bcec866); charging re-review and break run on the fixed code running
+Current task: charging reviews 1 and 2 fully folded in (c801611, core 149/0); next: break run on current code, then ESP32 wiring (bench-only switch)
 Blockers: none
-Next step: fold in the charging re-review; check the break run (mut5); then wire pc_step into the ESP32 loop behind a bench-only Kconfig switch (default off) and get it reviewed
-Last result: core 143/0, sim 79/0, test_temp 14/0 (BQ 1 kΩ error removed, matches pcb ntc.md); dashboard draft 1 with review folded in (c24cefa)
+Next step: rerun mutate_core on c801611 when mut5 ends; wire pc_step into the ESP32 loop behind a Kconfig switch (default off); fresh review of that
+Last result: charge re-review (0 blockers, 1 major: button off order) fixed + its item 8; dashboard draft 1 (c24cefa)
