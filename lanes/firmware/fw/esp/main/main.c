@@ -42,7 +42,9 @@ static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #endif
 int hal_ac_mv(void); bool hal_pump_ms(int ms);
 static pc_t s_core; static uint8_t s_core_outs; static int64_t s_core_t_cmd;           /* last outputs and when they changed (st_monitor's ms_since_cmd) */
-static bool s_bq_dsg, s_bq_chg, s_bq_any;
+static bool s_bq_dsg, s_bq_chg, s_bq_any = true;                                      /* bq_any starts true until the first Safety Status read (review m2) */
+static uint32_t s_alert_read;                                                          /* ALERT count at the last Safety Status read */
+static bool s_pumping;
 static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs_pub;   /* copies for /api/live, under s_mx */                                               /* latest Safety Status class, from the loop below */
 #define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
 static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
@@ -58,8 +60,14 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     for (int i = 3; i < 5; i++) x.cell_dc[i] = sm.ntc_mv[i] < 0 ? PC_T_BAD : pc_dc_from_esp_mv(sm.ntc_mv[i]);
     x.board_dc = sm.ntc_mv[5] < 0 ? PC_T_BAD : pc_dc_from_esp_mv(sm.ntc_mv[5]);
     if (r->latched && core_active()) x.selftest_ok = false;                             /* any self-test latch opens the core too (E_BOOT) */
-    const pc_out_t o = pc_step(&s_core, &x);
+    const bool alert = hal_bq_alert() || hal_bq_alert_count() != s_alert_read;            /* wiring review M3: an ALERT not yet classified */
+    if (alert) x.bq_any = true;                                                         /* blocks a close or a charge start */
+    pc_out_t o = pc_step(&s_core, &x);
+    if (alert) o.outs &= (uint8_t)~(OUT_Q901 | OUT_CHG_RLY_EN);                          /* don't undo the ISR's drop before the loop reads why */
     pc_apply(h, o);
+    const bool pre = s_core.state == PC_PRE_GATE || s_core.state == PC_PRE_WAIT || s_core.state == PC_PRECHARGE || s_core.state == PC_CLOSING;
+    if (s_pumping && !pre) h->set(h->ctx, OUT_PUMP_RUN, false);                         /* review m3: a queued burst stops when precharge ends */
+    s_pumping = pre;
     if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
     const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); if (own != s_core_outs) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
     xSemaphoreTake(s_mx, portMAX_DELAY); s_core_pub = s_core; s_core_in_pub = x; s_core_outs_pub = own; xSemaphoreGive(s_mx);
@@ -120,12 +128,20 @@ void app_main(void) {
            a DSG-side fault (DDSG already opened the GV14 in hardware) latches E_BQ and drops everything; a CHG-side bit only (COV, OCC, OTC, UTC, COVL) is a
            normal charge stop: relay off, no latch, BQ latch cleared. An unreadable status counts as a DSG fault (fail open). */
         static uint32_t alerts_seen; const bool edge = hal_bq_alert_count() != alerts_seen; alerts_seen = hal_bq_alert_count();
+#if CONFIG_BMS_CORE_BENCH
+        s_alert_read = alerts_seen;
+#endif
         bool dsg_fault = false, al_ok = true; uint16_t al = 0; uint8_t ss[3] = {0};
         (void)edge; {                                                          /* Safety Status read EVERY loop, not only on ALERT: a standing CHG-side bit masks the edge of a DSG fault in the same group (UTC then UTD, OTC then OTD, COV then CUV; TRM 6.6; fixes review M3) */
             al_ok = hal_bq_alarm_read(&al, ss);
             const st_bq_class_t q = al_ok ? st_bq_class(ss[0], ss[1], ss[2]) : ST_BQ_DSG_FAULT;
             if (q == ST_BQ_DSG_FAULT) dsg_fault = true;
-            else if (q == ST_BQ_CHG_STOP) { h.set(h.ctx, OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false); hal_bq_alarm_clear(al); }   /* was every loop: harmless with nothing driving, wrong with the core */
+            else if (q == ST_BQ_CHG_STOP) {
+#if CONFIG_BMS_CORE_BENCH
+                if (!core_active())                                             /* review m1: with the core running, bq_chg_stop reaches charge() instead */
+#endif
+                h.set(h.ctx, OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false);
+                hal_bq_alarm_clear(al); }   /* was every loop: harmless with nothing driving, wrong with the core */
             else hal_bq_alarm_clear(al);
 #if CONFIG_BMS_CORE_BENCH
             s_bq_dsg = q == ST_BQ_DSG_FAULT; s_bq_chg = q == ST_BQ_CHG_STOP; s_bq_any = !al_ok || ss[0] || ss[1] || ss[2];
@@ -145,10 +161,15 @@ void app_main(void) {
             xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); xSemaphoreGive(s_mx); logged = c; printf("fault %s\n", st_code_name(c));
             if (c == E_BQ && al_ok) hal_bq_alarm_clear(al);                    /* BQ latch cleared after the log; firmware latch E_BQ stays until re-qualified */
         }
-        if (st_needs_bq_shutdown(r.fault) && h.bq_shutdown) h.bq_shutdown(h.ctx);   /* logged first (spec 5); RETRIED every loop while E_X2 stands (spec review MAJOR 5: bench I6 may show one try isn't enough) */
+#if CONFIG_BMS_CORE_BENCH
+        if (s_core.state == PC_FAULT && s_core.fault != logged) { const int32_t v[4] = {s_core.fault, 0, 0, 0}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)s_core.fault, v); xSemaphoreGive(s_mx); logged = s_core.fault; printf("core fault %s: %s\n", st_code_name(s_core.fault), s_core.why); }
+        const bool x2 = st_needs_bq_shutdown(r.fault) || (s_core.state == PC_FAULT && st_needs_bq_shutdown(s_core.fault));   /* wiring review M2: the core's own E_X2 (OPENING) shuts down too, logged first */
+#else
+        const bool x2 = st_needs_bq_shutdown(r.fault);
+#endif
+        if (x2 && h.bq_shutdown) h.bq_shutdown(h.ctx);   /* logged first (spec 5); RETRIED every loop while E_X2 stands (spec review MAJOR 5: bench I6 may show one try isn't enough) */
 #if CONFIG_BMS_CORE_BENCH
         if (core_active()) t_retry = esp_timer_get_time();                     /* the self-test precharge retry never runs while the core is using the contactor */
-        if (s_core.state == PC_FAULT && s_core.fault != logged) { const int32_t v[4] = {s_core.fault, 0, 0, 0}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)s_core.fault, v); xSemaphoreGive(s_mx); logged = s_core.fault; printf("core fault %s: %s\n", st_code_name(s_core.fault), s_core.why); }
 #endif
         if (esp_timer_get_time() - t_retry >= 60000000 && (t_retry = esp_timer_get_time(), st_retry_precharge(&h, &r))) { t0 = esp_timer_get_time();
 #if CONFIG_BMS_CORE_BENCH

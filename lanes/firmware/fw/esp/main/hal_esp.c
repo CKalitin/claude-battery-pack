@@ -71,7 +71,7 @@ bool hal_bq_alarm_clear(uint16_t bits) { return bq_wr(0x62, (uint8_t)bits) && bq
 static uint8_t dm_len(uint16_t a) { for (size_t i = 0; i < sizeof OTP / sizeof *OTP; i++) if (OTP[i].a == a) return OTP[i].n; return 1; }
 static bool bq_dm_read(uint16_t a, uint16_t *v) {                                                    /* little endian, 1 or 2 bytes */
     if (!bq_sub(a)) return false;
-    vTaskDelay(pdMS_TO_TICKS(2)); uint8_t x, y = 0, e, f;
+    vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1); uint8_t x, y = 0, e, f;
     if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != a || !bq_rd(0x40, &x)) return false;   /* address must read back, else data is stale */
     if (dm_len(a) == 2 && !bq_rd(0x41, &y)) return false;
     *v = (uint16_t)(x | y << 8); return true;
@@ -130,7 +130,7 @@ static int h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
         valid = dt <= read_at_us + 5;                       /* a late sample would miss the pulse: retry (TBD: RMT start latency on the bench) */
         if (g) rmt_tx_wait_all_done(g, 10);
         if (y) rmt_tx_wait_all_done(y, 10);
-        if (!valid) vTaskDelay(pdMS_TO_TICKS(2));
+        if (!valid) vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1);
     }
     if (g) { rmt_disable(g); rmt_del_channel(g); pin_low(P_GV14_EN); }
     if (y) { rmt_disable(y); rmt_del_channel(y); pin_low(P_CHG_RLY); }
@@ -208,7 +208,7 @@ static bool sh_xfer(const uint8_t *tx, uint8_t *rx, size_t n) {
 }
 static bool h_shunt(void *c, int *ma, bool *oc) {
     (void)c; *oc = gpio_get_level(P_SH_OC);                 /* TBD: polarity of SH_OC (bench) */
-    if (!s_sh_ok) { s_sh_ok = sh_xfer(SH_WAKE, NULL, sizeof SH_WAKE); vTaskDelay(pdMS_TO_TICKS(2)); for (int i = 0; i < 7 && s_sh_ok; i++) { s_sh_ok = sh_xfer(SH_INIT[i], NULL, SH_LEN); vTaskDelay(pdMS_TO_TICKS(2)); } if (s_sh_ok) s_sh_ok = sh_xfer(SH_READ, NULL, SH_LEN); }
+    if (!s_sh_ok) { s_sh_ok = sh_xfer(SH_WAKE, NULL, sizeof SH_WAKE); vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1); for (int i = 0; i < 7 && s_sh_ok; i++) { s_sh_ok = sh_xfer(SH_INIT[i], NULL, SH_LEN); vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1); } if (s_sh_ok) s_sh_ok = sh_xfer(SH_READ, NULL, SH_LEN); }
     uint8_t rx[SH_LEN]; int32_t v = 0; if (!s_sh_ok || !sh_xfer(SH_READ, rx, SH_LEN) || !sh_parse(rx, &v)) { s_sh_ok = false; return false; }   /* any bad frame: re-init next time */
     *ma = v; return true;
 }
