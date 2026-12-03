@@ -118,3 +118,10 @@ Lane, fan and shelf boxes: main-battery, 2026-12-01 (bounding-box scan, not a fu
 - M6 nuts (10 AF, corners r 5.77) at cell x, y ±33.5: nearest flex edge 3.7 mm in plan; rings 19.9 mm from the nearest stud (`stud_check.py`). The M3 ring and its tapped hole in the bar are unchanged (main-battery keeps them in tower17).
 - Electrically: 5.5 mm more of each 0.85 mm tap lane is about 3 mΩ, so the neck times barely change (estimate).
 - Not live: re-plot after main-battery's clean run. The NextPCB cart flex (P-E115379ASA5) is now the wrong length too.
+
+## Update 4 (2026-12-03): T5 ring moved for the 90° pack+ bar step (Chris on MB-17, "Decision: Build it")
+- T5 (CELL4, pack+) ring from (110.86, −26) to (110.86, −31.0), on main-battery's request; ring, stiffener, M3 tap and everything else unchanged. Copy `flex3-t5.kicad_pcb`, outline for CAD `flex_outline_t5.json` (pack coords, outline + holes as cad/flex_outline17.json). DRC 0 / 0.
+- CELL4 0.5 mm tap lane 2.2 mm shorter (323.6 → 321.4 mm), NTC5 5 mm shorter; neck unchanged, so the T4-T5 neck time gets very slightly shorter (better) and the balancing drop on CELL4 falls by about 1 %. Estimate.
+- Ring 18.6 mm from the nearest stud; flex edge ≥ 3.7 mm from every M6 nut in plan.
+- ⚠️ The T5 U-loop leg (x ≈ 116-120) still crosses the new bend region (x 113-129, y −25…−20.6) in plan: 17.6 mm² (was 20.2). Whether it lies flat over the bend is for main-battery's 3D run.
+- Not live until main-battery's run is clean.
