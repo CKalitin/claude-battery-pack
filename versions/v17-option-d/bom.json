@@ -35,14 +35,14 @@
    "label": "lid (5052 .063, 6 bends, gloss red, 4 clinch nuts)",
    "qty": 1,
    "p16": 131.28,
-   "f": 0.8,
-   "each": 105.23,
-   "total": 105.23,
+   "f": 0.81,
+   "each": 105.99,
+   "total": 105.99,
    "note": "v16.3 live quote + clinch nuts",
    "ok": "\u26a0\ufe0f",
    "w": 340.2,
    "h": 237.7,
-   "cut": 1680.0,
+   "cut": 1703.0,
    "bends": 6
   },
   {
@@ -53,7 +53,7 @@
    "f": 1.03,
    "each": 207.69,
    "total": 207.69,
-   "note": "live SCS guest cart 2026-12-03, Matte Black (all SCS blacks same price), no DFM warning (Chris MB-22)",
+   "note": "live SCS guest cart 2026-12-03, Matte Black (Chris MB-22 Decision A), no DFM warning",
    "ok": "\u2713",
    "w": 190.0,
    "h": 420.6,
@@ -68,7 +68,7 @@
    "f": 1.03,
    "each": 234.23,
    "total": 234.23,
-   "note": "live SCS guest cart 2026-12-03, Matte Black, no DFM warning (Chris MB-22)",
+   "note": "live SCS guest cart 2026-12-03, Matte Black (Chris MB-22 Decision A), no DFM warning",
    "ok": "\u2713",
    "w": 190.0,
    "h": 420.6,
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1821.3831471801589,
+ "total": 1822.143511727064,
  "total_area": 1801.259000781532,
- "total_cut": 1841.507293578786
+ "total_cut": 1843.028022672596
 }
