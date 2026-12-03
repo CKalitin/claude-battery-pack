@@ -1,4 +1,4 @@
-Current task: phase 5 first step - display-only charge estimate (3d8f552) under fresh review; mutation rerun queued in heavy-run behind main-battery's CAD export
+Current task: charge estimate reviewed and fixed (d32fffa); mutation rerun still queued in heavy-run
 Blockers: none
-Next step: fold in firmware-soc-review; ESP32 build of 3d8f552 (heavy-run); mutation survivors; bench-gated: gate delay (16d), P3 shunt proof (16c)
-Last result: pc_soc 14/0, live 9/0; dashboard shows % ring once anchored at full ('charging · full'); FW-1/2/3 no replies
+Next step: mutation survivors when the run gets a slot; bench-gated: gate delay (pcb 16d), P3 shunt proof (16c); FW-1/2/3 with Chris
+Last result: ESP32 build of d32fffa SUCCESS; soc 17/0, live 9/0, core 191/0
