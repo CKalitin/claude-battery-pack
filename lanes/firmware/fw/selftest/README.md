@@ -3,7 +3,7 @@
 Portable C99, no ESP-IDF: `selftest.c` implements ../../../pcb/bms/design/selftest-spec.md against the function table in `selftest.h`; `test_host.c` is a simulated board with injectable faults. `make && ./test_host` (gcc, -Werror, ASan, UBSan).
 
 - What the host test shows: each listed fault gives the specified code, nothing closes on it, the wrong-OTP cases never pulse, and a zeroed report never closes. The model was written by the same author as the code, from the same spec: **it does not prove the hardware.**
-- `st_close_allowed()` is the only gate to GV14_EN. NOT_TESTED is never a pass. The button override (B31) covers only an untested precharge pair, never a failure.
+- `st_close_allowed()` is the only gate to GV14_EN. NOT_TESTED is never a pass. The B31 override (close although the precharge pair was not tested) is not on the button: Chris, FW-2 2026-12-03, "Don't make clicking the button do anything potentially dangerous … That can be implemented on the site." Never for a failure.
 - Thresholds marked TBD (pack 9-15 V, plausibility) and all timings need the bench.
 - `mutate.py`: 78 deliberate breaks of the code must fail the host test (134 checks, 2026-12-02); 4 survive (the latched-fault check, where a second layer also stops two of them; 1 is equivalent: -1 has every bit set; the brown-out record's magic word, redundant with its checksum). They are redundant, not untested paths.
 - Not done here: the ESP side is a draft in ../esp (Wi-Fi/HTTP and button added 2026-12-02, see the last section); 100 ms-rest budgets, thresholds.
@@ -109,7 +109,7 @@ The press that woke the board is ignored until released.
 `make && ./test_host`: **167 checks, 0 failures** (was 134). `python3 mutate.py`: **103 mutants** (25 new: 14 button, 11 web), **all new ones killed**; the same 4 old survivors.
 
 ### Open
-- ⚠️ Button meaning conflict: intent.md says "long press = off", spec 1.5 says a long press clears a latched fault, and B31 uses a *held* button as the precharge override at close. Implemented as three bands (above); the B31 hold, once close is ever wired, will also produce a long/off event on release. Chris to confirm.
+- ⚠️ Button meaning conflict: intent.md says "long press = off", spec 1.5 says a long press clears a latched fault, and B31 once used a *held* button as the precharge override at close (removed from the button by Chris, FW-2 2026-12-03; it may go on the website). Implemented as three bands (above); the B31 hold, once close is ever wired, will also produce a long/off event on release. Chris to confirm.
 - LED code set (spec 7) still open: the short-press fault is shown on the console and in `/status`, not on the LED board.
 - USB console JSON once per second on request: not done.
 - Off: SHUTDOWN behaviour (REG1 drop, ESP32 brown-out) and whether TS2 re-wakes on release need bench I6.

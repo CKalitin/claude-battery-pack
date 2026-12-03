@@ -31,17 +31,17 @@ What each press does, per option
 | Press | A | B (recommended) | C |
 |---|---|---|---|
 | Waking press | wake, self-test, then close if it passes | wake and self-test only | wake and self-test only |
-| Short, ready | close the contactor | close the contactor, and show the last fault for 5 s | close the contactor |
+| Short, ready | close the contactor | close the contactor | close the contactor |
 | Short, ready, precharge untested | refused; shows why | refused; shows why | refused; shows why |
 | Short, closed | open the contactor (pack stays awake, Wi-Fi up) | open the contactor | open the contactor |
 | Short, fault | show the last fault for 5 s | show the last fault for 5 s (never closes) | nothing |
 | Hold 3 s, fault | clear the latched fault | clear the latched fault | nothing |
-| Hold 3 s, closed, or ready with everything tested | nothing | nothing | nothing |
+| Hold 3 s, no fault | nothing | nothing | nothing |
 | Hold 10 s (whole pack off: contactor opens first, then the BMS sleeps at ≈ 6 µA ⚠️; one press wakes it) | open first, then off, in one hold | open first, then off, in one hold | open first, then off |
 | Charger plugged in | 1 press | 2 presses | 2 presses |
 
 - Every hold acts when you let go, so the contactor stays closed for the whole 10 s of an off hold.
-- "Show the last fault for 5 s" means the front LED display shows the last fault's code (red E + number) for 5 s. Until the display is driven (it waits on pcb's LED-board protocol) it shows on the USB console and the /status web page.
+- "Show the last fault for 5 s" means the front LED display shows the last fault's code for 5 s (format ⚠️ proposed: red E + number; the LED code set is still open). Until the display is driven (it waits on pcb's LED-board protocol) it shows on the USB console and the /status web page.
 - No press does anything risky (your direction, FW-2, 2026-12-03: "Don't make clicking the button do anything potentially dangerous, like hold 3 seconds if precharge hasn't completed. That can be implemented on the site."). The B31 override (close although the precharge circuit wasn't tested) is off the button; if needed it goes on the website, tied to Q-2.
 - C's cost: with no 3 s fault clear, clearing a fault means hold 10 s, then press again to wake, then press to close. An under-voltage latch still needs every cell ≥ 3.00 V.
 
