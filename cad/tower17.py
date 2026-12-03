@@ -324,7 +324,7 @@ SB_HOUS = (55.6, 25.4)
 # lid connectors: name: (x, y, sx, sy, depth below the lid inside face, clinch-nut axis)
 CONN_HOLE = 7.5
 CONNS = {
-    "inlet_iec_c14": (146.7, 9.0, 19.4, 29.6, 21.0, "s"),     # Schurter 1061 6162.0005, solder terminals (~20.7 behind the panel + hooked joints): all three leads leave +y     # (143, 6): L flag >= 6 mm from the GV14 top, body clear of the 5191 fuse lift-out (lid review 3 B1)       # Schurter 1061 6162.0010 snap-in, panel 1.6-2.0 (coated lid 1.70-1.85), cutout 29.6 x 19.4, E 28.9 + flag FASTONs; tab row along y, flags exit outward: N +y into the A1 bundle, L -y on its own lead round the +x side (lid re-review B1')
+    "inlet_iec_c14": (146.7, 9.0, 21.0, 28.5, 23.0, "r"),     # Schurter 6100-3 3-144-633: screw flange, solder terminals, mounted from INSIDE (vendor-built C15); cut-out 28.5 x 21, 2 x M3 at 40 mm pitch along y     # Schurter 1061 6162.0005, solder terminals (~20.7 behind the panel + hooked joints): all three leads leave +y     # (143, 6): L flag >= 6 mm from the GV14 top, body clear of the 5191 fuse lift-out (lid review 3 B1)       # Schurter 1061 6162.0010 snap-in, panel 1.6-2.0 (coated lid 1.70-1.85), cutout 29.6 x 19.4, E 28.9 + flag FASTONs; tab row along y, flags exit outward: N +y into the A1 bundle, L -y on its own lead round the +x side (lid re-review B1')
     "outlet_nema515": (147.5, 50.0, 24.5, 24.5, 36.0, "s"),   # y 50: cut-out >= 6 mm from the lid facet bend   # Qualtek 739W-X2/45 (IDC, panel 0.8-2.0, 15 A): body ~30 + 14 AWG solid tails;   # x 147.5: >= 6 mm from the 5191 output stud tip and the strap-top nut (lid review B1; was 1.76 mm at x 141)     # Qualtek 739W-X2/04 snap-in, cutout 24.5 x 24.5, ~30 deep + 4.8 FASTONs; panel 0.8-1.8 mm ⚠️ coated lid at the top of that range
     "pushbutton": (-120.0, -47.0, 19.0, 19.0, 30.0, "n"),       # E-Switch PV1F240SS, leads soldered (no receptacles: keeps 30 mm)
 }
@@ -333,6 +333,8 @@ def conn_holes(c):
     x, y, sx, sy, d, ax = c
     if ax in ("n", "s"):                                          # round snap/nut-mount, or snap-in rectangle: no screws (lid parts chosen 2026-12-03)
         return []
+    if ax == "r":                                                 # rear-mount flange: 2 screws along y, 40 mm pitch
+        return [(x, y + s * 20.0) for s in (-1, 1)]
     return [(x + s * (sx / 2 + CONN_HOLE), y) for s in (-1, 1)]
 
 LID_BOND = (167.5, 60.0)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
@@ -344,13 +346,13 @@ def lid():
         if cc[5] == "n":
             L -= cyl_z(x, y, H - 8, H + 1, sx / 2 + 0.2)
             continue
-        g = 0.15 if cc[5] == "s" else 0.5                           # snap-in: maker's cutout +0.2/-0 is the window; cut +0.3 so 0.10-0.25 of coat leaves >= nominal (lid review M1)
+        g = 0.15 if cc[5] in ("s", "r") else 0.5                    # snap-in: maker's cutout +0.2/-0 is the window; cut +0.3 so 0.10-0.25 of coat leaves >= nominal (lid review M1)
         L -= box(x - sx / 2 - g, x + sx / 2 + g, y - sy / 2 - g, y + sy / 2 + g, H - 8, H + 1)
     L -= cyl_z(*LID_BOND, H - 8, H + 1, 1.5)                                                  # FH-M3 stud hole 3.0 ⚠️ PEM table from memory
     L -= box(SB_C[0] - SB_HOUS[0] / 2 - 1.0, SB_C[0] + SB_HOUS[0] / 2 + 1.0, SB_C[1] - SB_HOUS[1] / 2 - 1.0, SB_C[1] + SB_HOUS[1] / 2 + 1.0, H - 8, H + 1)
     for cc in CONNS.values():
         for (xx, yy) in conn_holes(cc):
-            L -= cyl_z(xx, yy, H - 8, H + 1, 4.30 / 2)
+            L -= cyl_z(xx, yy, H - 8, H + 1, (3.5 if cc[5] == "r" else 4.30) / 2)
     for x in LID_SCREW_X:
         for s in (-1, 1):
             L -= cyl_y(x, s * (WL / 2 + 1), s * (WL / 2 - T - 1), LID_SCREW_Z, 4.5 / 2)      # M3 + washer, float (audit F5)
@@ -379,11 +381,14 @@ def lid_connectors():
         if ax == "n":
             out[n] = cyl_z(x, y, LID_IN - d, H, sx / 2) + cyl_z(x, y, H, H + 3.0, sx / 2 + 2.5)
             continue
-        if ax == "s":
-            out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H) + box(x - sx / 2 - 3, x + sx / 2 + 3, y - sy / 2 - 3, y + sy / 2 + 3, H, H + 3.0)   # body incl. FASTONs + front flange ⚠️ 3 mm
-            if n.startswith("outlet"):                               # 3 x 14 AWG solid IDC tails (<= 60 mm) to their butt / closed-end splices, beside the outlet's +x face
+        if ax in ("r", "s"):
+            if ax == "r":                                        # rear mount: face 0.7 proud of the lid, flange inside under the lid
+                out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H + 0.7) + box(x - 12.5, x + 12.5, y - 25.0, y + 25.0, LID_IN - 3.0, LID_IN) - cyl_z(x, y - 20.0, LID_IN - 4, LID_IN + 1, 1.75) - cyl_z(x, y + 20.0, LID_IN - 4, LID_IN + 1, 1.75)   # flange 50 x 25 x 3 ⚠️ from the drawing
+            else:
+                out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H) + box(x - sx / 2 - 3, x + sx / 2 + 3, y - sy / 2 - 3, y + sy / 2 + 3, H, H + 3.0)   # body incl. FASTONs + front flange ⚠️ 3 mm
+            if n.startswith("outlet"):
                 out[n] = out[n] + box(x - 7.5, x + 7.5, y - sy / 2 - 3.0, y - sy / 2, LID_IN - 31.0, LID_IN - 23.0)     # on the -y face (the +y side is under the lid facet)
-            if n.startswith("inlet"):                                # flag receptacles leave the tab row (along y) outward: L and PE to -y, N to +y (Schurter 1061 p.2, lid review 3)
+            if n.startswith("inlet"):
                 out[n] = out[n] + box(x - 6.0, x + 6.0, y - 9.8, y + 9.8, LID_IN - 32.7, LID_IN - 16.0)     # L / N axial sleeved solder joints + their bend, down to z ~305 (lid review 4 M1)
                 out["pe_joint_inlet"] = box(x + sx / 2, x + 16.8, y - 9.8, y + 9.8, LID_IN - 32.7, LID_IN - 16.0)     # PE lug 10.8 off the row + boot: earth, not mains-live     # L/N tabs at x -/+7 (pitch 14 ⚠️ scaled) + flag 9.8 (TE C-520128 ⚠️ scaled): B+ lead 7.2 mm away
             continue
@@ -404,7 +409,10 @@ def panel_screws():
     """Lid bond stack on the flush stud, inside: internal-tooth washer, ring (green/yellow jumper to the PE lug), M3 nyloc (no panel screws: all lid parts snap in)."""
     x, y = LID_BOND
     z = H - T
-    return (cyl_z(x, y, z - 0.5, z, 3.0) + cyl_z(x, y, z - 1.3, z - 0.5, 3.5) + Pos(x, y, z - 5.3) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 4.0)) - cyl_z(x, y, z - 7, z + 1, 1.6)
+    st = (cyl_z(x, y, z - 0.5, z, 3.0) + cyl_z(x, y, z - 1.3, z - 0.5, 3.5) + Pos(x, y, z - 5.3) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 4.0)) - cyl_z(x, y, z - 7, z + 1, 1.6)
+    for (xx, yy) in conn_holes(CONNS["inlet_iec_c14"]):                  # rear-mount inlet: M3 x 12 button from outside, nyloc under the flange
+        st = st + cyl_z(xx, yy, H, H + 1.65, 2.85) + cyl_z(xx, yy, H - 12.0, H, 1.45) + (Pos(xx, yy, LID_IN - 3.0 - 4.0) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 4.0) - cyl_z(xx, yy, LID_IN - 8, LID_IN, 1.6))
+    return st
 
 # ======================= front / rear plates =======================
 def plate(front):
