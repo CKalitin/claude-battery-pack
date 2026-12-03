@@ -30,7 +30,7 @@ TXU0104 / TXB0104: ✗ wrong directions / auto-direction.
 | Pin | Name | Net | |
 |---|---|---|---|
 | 1 | VCCA | 3V3 | 100 nF |
-| 2 / 13 | A1 → B1Y | NSS | **100 kΩ pull-up on A1 to 3V3** (idle high while ESP32 pins float) |
+| 2 / 13 | A1 → B1Y | NSS | ~~100 kΩ pull-up on A1 to 3V3~~ **not fitted on rev B/C** (fw safety review n3, 2026-12-03: not in the netlist). With the ESP32 in reset SH_NSS sits low through the TXU0304 input pull-down (≈ 5 MΩ, datasheet figure ⚠️); harmless because the shunt module only answers clocked requests. Add the pull-up next rev if the module ever mis-reads during ESP reset. |
 | 3 / 12 | A2 → B2Y | SCK | |
 | 4 / 11 | A3 → B3Y | MOSI | |
 | 5 / 10 | A4Y ← B4 | MISO | |
