@@ -48,5 +48,5 @@ SCS offers **15 colours:**
 - To model with the lid parts (next batch).
 
 ## Plates finish (Chris, 2026-12-03, MB-22: "Black on both plates, go ahead"; "Rear plate must be as beautiful as the front!")
-- Front and rear plates: 5052 .125 (MB-22 decost), SendCutSend **black powder coat**, identical. Shell (body halves, lid) stays Gloss Red.
+- Front and rear plates: 5052 .125 (MB-22 decost), SendCutSend **Matte Black** powder coat, identical (Chris MB-22 "Decision: A"). Shell (body halves, lid) stays Gloss Red.
 - PE bonding through the coated plates: the plate screws bite through the coat with star washers at the PE and IMD lugs; bench bond test (as for the lid).
