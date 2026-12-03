@@ -109,12 +109,13 @@ Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1
 ## 4. Totals (estimates)
 | | USD |
 |---|---|
-| SendCutSend (sponsored if ≤ 2,000) | 1,839 |
+| SendCutSend, live cart 3 Dec (Matte Black plates, MB-22) | 1,908.70 + ≈ \$19 shipping + tax (≈ \$159 over the \$2,000 sponsorship; Chris covers it) |
 | Bought parts P1–P25 with known or estimated prices | ≈ 1,188 (sum of the priced lines) |
+| **Hardware: fuses (spares), fasteners, washers, nuts, standoffs, consumables** ([docs/hardware-bom.md](hardware-bom.md), MB-24, reviewed) | ≈ 256.77 + shipping (≈ 44 estimated; replaces P23 tape and the P25 cable ties) |
 | Boards | BMS ≈ 278 + parts; LED and flex not priced |
 | Shipping, duty, GST (cells, inverter, boards) | not estimated |
 
-**Out of pocket if SCS is sponsored and the boards are sponsored:** ≈ 1,200 + shipping/duty. Biggest unknowns: inverter date, board sponsorship, the unpriced ⚠️ lines.
+**Out of pocket if SCS is sponsored and the boards are sponsored:** ≈ 1,200 bought parts + ≈ 257 hardware + ≈ 160 SCS overage + shipping/duty ≈ **1,620**. Biggest unknowns: inverter date, board sponsorship, the unpriced ⚠️ lines.
 
 
 > **Inverter dates (Chris, 3 Dec):** need it by **Sun 20 Dec**; order cut-off **Tue 15 Dec**, normal shipping ("Ok Dec 15 cutoff"). On 15 Dec, if no NTS-400P seller has confirmed delivery by 20 Dec in writing, the 250 W choice (NTS-250P-112, re-check DigiKey stock) goes to Chris in MB-6.
