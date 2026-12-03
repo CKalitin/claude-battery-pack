@@ -28,3 +28,4 @@ copper: nothing yet.
 - Lid bond lead gets the 150 mm loop like the other lid leads (pcb rev I: 230) - say so in lid-parts/README step 16.
 - Stale /04 outlet text in CONNS comment / lid-parts M2 (now /45, 0.8-2.0 panel, no coat scraping).
 - Inlet-to-coax minimum exactly 6.0 mm: add margin when re-routing.
+- harness17: add C15 PE as its own lead (w_a1_pe: bundle breakout (151,53,285) -> splice barrel) and record the L breakout point (150,30,294.5) in the json for pcb.
