@@ -35,7 +35,7 @@
 Rules:
 - **R1.** Every write of GV14_EN goes through one output module. Pulses only in BOOT_TEST, ≤ 50 µs, far below the 75 ms pick-up. A steady high only in CLOSING or CLOSED, and only while `st_close_allowed()` and every §4 guard still hold, re-checked every loop. (Today the self-test and the HAL's `h_set`/RMT write the pin directly: phase 3 changes that.)
 - **R1a.** After any reset (panic, watchdog, brown-out) the firmware starts in BOOT_TEST and never re-closes without a new button request.
-- **R1b.** Opening order under load: charger relay → inverter remote → GV14 (the GV14 breaks A1→A2 only, signal-wiring.md T19 ⚠️ numeric rating not in the repo).
+- **R1b.** Opening order for the current trip C1 and the UV trip U1 only: charger relay → inverter remote → GV14. Every other trip (X1, X2, B1, T1, B2) drops GV14_EN and CHG_RLY_EN at once; the inverter-off step must not delay them (sim review m5) (the GV14 breaks A1→A2 only, signal-wiring.md T19 ⚠️ numeric rating not in the repo).
 - **R2.** Every output is recomputed from the state each loop (no "set and forget"). An unknown state means everything low.
 - **R3.** A safety loop runs at ≥ 10 Hz ⚠️ in its own task with the highest app priority. Wi-Fi, web and LED tasks may never block it.
 - **R4.** Task watchdog 1 s ⚠️ on the safety task. On expiry: panic → reset → pull-downs open everything (§1). Panics are logged at the next boot (reset reason, B0).
@@ -85,7 +85,7 @@ Sequence:
 | C3 | current ≠ 0 while the state is open (READY/FAULT) | 1 s | E_WELD | yes | S1 |
 | X1 | X2 high while CLOSED | 50 ms | open, E_DROP | yes | R1 |
 | X2 | X2 low while open | 50 ms | RST_SHUT ≥ 1 s after the log | yes | selftest §5 E_X2 |
-| B1 | ALERT, any reason | ISR | GV14_EN and CHG_RLY_EN low at once, then decode | yes | selftest §5 |
+| B1 | ALERT from a protection fault (the BQ alarm mask is set to Safety Status A/B/C only, so ALERT has no nuisance causes ⚠️ mask register to pick) | ISR | GV14_EN and CHG_RLY_EN low at once, then decode | yes | selftest §5 |
 | B2 | BQ link lost (3 × 100 ms) or CRC errors > 1 % | 0.3 s | open both | yes | st_link, st_rate |
 | S1 | shunt frame stale | 200 ms ⚠️ | open | no | §3 |
 | I1 | IMD alarm (calibrated board only) | 10 s | warn; no close until cleared ⚠️ | – | Q-5 |

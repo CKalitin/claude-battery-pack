@@ -83,7 +83,13 @@ static uint8_t inputs_raw(void) {
     return st_inputs_from_pins(gpio_get_level(P_SNS_GV14), gpio_get_level(P_SNS_RLY), gpio_get_level(P_LED_FLT), gpio_get_level(P_INV_STATE), gpio_get_level(P_GV14_EN));
 }
 /* A 50 us pulse ended by hardware. The RMT channel is made for the pulse and deleted after it: while an RMT channel owns a pin, gpio_set_level does nothing. */
-static void pin_low(int p) { gpio_reset_pin(p); gpio_set_level(p, 0); gpio_set_direction(p, GPIO_MODE_INPUT_OUTPUT); }     /* INPUT_OUTPUT: readback */
+/* 2026-12-03 (sim review m4): gpio_reset_pin turned the internal pull-up ON before the low was driven: about 45 k against the board's 100 k pull-down, about 2.3 V,
+   possibly above the LV1T34 threshold for a moment (stretching a coil pulse). Now: output latch low first, then gpio_config with both pulls off. ⚠️ bench: scope GV14_EN after a pulse */
+static void pin_low(int p) {
+    gpio_set_level(p, 0);
+    const gpio_config_t c = {.pin_bit_mask = 1ULL << p, .mode = GPIO_MODE_INPUT_OUTPUT, .pull_up_en = GPIO_PULLUP_DISABLE, .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE};
+    gpio_config(&c); gpio_set_level(p, 0);                  /* INPUT_OUTPUT: readback */
+}
 static int h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
     /* 2026-12-03 (firmware, found building the pack simulator): EVERY pulse that drives a coil FET puts DDSG/DCHG in GPO mode and holds the lower FET low
        unless commanded. Before, G1/C1 (ESP FET only) ran with DDSG/DCHG still in protection mode (0xAA), which is HIGH on a healthy BQ: Q802/Qr2 conducted,
