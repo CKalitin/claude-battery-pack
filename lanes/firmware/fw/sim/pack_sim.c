@@ -100,8 +100,10 @@ void sim_step(pack_sim_t *s, int ms) {
         if (s->gv14_closed) s->load_v = s->pack_v;
         else {                                   /* exact RC step (stable for any C): source through PRE_R when precharging, bleed always */
             int pre = q1 && q2;
-            double rpar = pre ? PRE_R_OHM * s->load_bleed_ohm / (PRE_R_OHM + s->load_bleed_ohm) : s->load_bleed_ohm;
-            double vss = pre ? s->pack_v * s->load_bleed_ohm / (PRE_R_OHM + s->load_bleed_ohm) : 0;
+            const double d2 = s->loadp_bleed ? 100e3 : 1e12;          /* the bus bleed is behind F202: an open fuse leaves only D2 on the node */
+            const double rb = s->load_fuse_open ? d2 : s->load_bleed_ohm * d2 / (s->load_bleed_ohm + d2);
+            double rpar = pre ? PRE_R_OHM * rb / (PRE_R_OHM + rb) : rb;
+            double vss = pre ? s->pack_v * rb / (PRE_R_OHM + rb) : 0;
             s->load_v = vss + (s->load_v - vss) * exp(-0.001 / (cap * rpar));
             s->load_v -= s->bus_idle_a * 0.001 / cap; if (s->load_v < 0) s->load_v = 0;   /* constant-current load on the bus */
         }

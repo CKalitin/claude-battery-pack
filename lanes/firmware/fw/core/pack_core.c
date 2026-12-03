@@ -12,6 +12,7 @@ static void opened(pc_t *p, uint32_t now) { p->t_last_open = now; p->ever_opened
 static void fault(pc_t *p, st_code_t c, const char *why, uint32_t now) {
     if (p->state != PC_READY && p->state != PC_FAULT) opened(p, now);   /* any active state may have charged the bus: no false E_WELD later (review 2) */
     if (p->state != PC_FAULT) p->fault = c;             /* first wins */
+    p->bus_good = false;                                /* any fault: the bus must be proven again (no gate skip) */
     p->why = why; go(p, PC_FAULT, now);
 }
 
@@ -108,7 +109,8 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
 
 /* spec §4 guard 1-6 (7 is the caller's: close_press only from the lid button). Returns NULL when every guard holds. */
 static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool *weld) {
-    *skip_gate = *weld = false; (void)p;
+    *skip_gate = *weld = false;
+    if (in->load_mv > in->stack_mv + PC_LOAD_OVER_MV) return "LOAD+ above B+: an outside source on the output";   /* review MAJOR: never close across it */
     if (!in->selftest_ok) return "self-test not passed";
     if (in->bq_dsg_fault || in->bq_any) return "BQ safety status not clear";
     if (!in->sample_ok) return "no BQ sample";
@@ -118,8 +120,11 @@ static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool
     if (!in->shunt_ok) return "shunt not fresh";
     if (in->current_ma > PC_IDLE_MA || in->current_ma < -PC_IDLE_MA) { *weld = true; return "current with everything open"; }
     if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) {
-        *skip_gate = true;   /* bus already charged: the band gate means nothing (fw review MAJOR 3). pcb 2026-12-03: with no defined bleed on the pack, LOAD+ can stay
-                                up for minutes after an open, so a held-up bus with no current is NOT weld evidence (it was, after 60 s). Welds are caught by current (C3, guard 5) */
+        /* pcb 2026-12-03: no defined bleed on LOAD+, so it can stay up for minutes after an open: not weld evidence. But an isolated PACK node behind an open F202 also
+           stays up (weld-rule review BLOCKER), so the gate is skipped only on a bus a confirmed close has proven; otherwise wait, no latch */
+        const bool node_gone = in->loadp_bleed && (!p->ever_opened || in->now_ms - p->t_last_open >= PC_NODE_DECAY_MS);   /* D2: an isolated node can't still be up */
+        if (!p->bus_good && !node_gone) return in->loadp_bleed ? "LOAD+ held up: checking it is a real bus (1 s)" : "LOAD+ held up and the bus is not proven (F202 may be open, no D2 bleed): wait until it falls under B+ - 2 V";
+        *skip_gate = true;
     }
     return NULL;
 }
@@ -137,6 +142,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (!in->shunt_ok) { fault(p, E_SHUNT, "shunt lost", now); return o; }
         if (p->state != PC_CLOSED) {                           /* before CLOSED (core review M6): an off press aborts, temperatures act at once */
             const char *w; if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); return o; }
+            if (in->bq_any && p->state != PC_CLOSING) { opened(p, now); go(p, PC_READY, now); p->why = "BQ alert during precharge: aborted, no latch"; return o; }   /* weld review m: the ISR cut Q901 */
             if (in->off_press) { p->why = "button off during close"; if (p->state == PC_CLOSING) { go(p, PC_OPENING, now); } else { opened(p, now); go(p, PC_READY, now); } return o; }
         }
     }
@@ -157,6 +163,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
             if (w) { p->why = w; if (weld) fault(p, E_WELD, w, now); break; }
             p->retried = p->t_pre_last && now - p->t_pre_last < PC_REOPEN_MS; p->t_pre_last = now; p->why = "closing";   /* R911 heat: a press within 60 s of the last attempt gets no fresh retry (review 2) */
             o.inv_off = in->k1101_fitted;                    /* §2: inverter remote held off through precharge and close (spec R1d); re-sent on every press */
+            p->skipped = skip;
             if (skip) { go(p, PC_PRECHARGE, now); p->t_pump = now - PC_PUMP_REARM_MS; }
             else { go(p, PC_PRE_GATE, now); o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS; o.outs = OUT_Q901; }   /* the 10 ms is the RMT burst, not the loop (review 2 M1) */
         }
@@ -172,7 +179,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         break;
     case PC_PRECHARGE:                                         /* §4 step 3. "Done" only from a PACK scan that started after precharge began (≥ 2 × 189 ms): an older value may show a bus
                                                                   the load has since drained (core review BLOCKER 1) */
-        if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - PC_PRE_DONE_GAP_MV) { go(p, PC_CLOSING, now); o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
+        if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= in->stack_mv + PC_LOAD_OVER_MV) { go(p, PC_CLOSING, now); o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
         if (dt >= PC_PRE_TIMEOUT_MS) {
             if (!p->retried) { p->retried = true; p->t_pre_last = now; go(p, PC_PRECHARGE, now); }   /* one retry per press (R911 ≤ 2 × 10.7 J) */
             else { fault(p, E_PRE, in->k1101_fitted ? "precharge time-out twice" : "precharge time-out twice: with no K1101 the inverter starts on LOAD+ and 10 ohm cannot lift it; fit K1101 or disconnect the inverter (pcb, PCB-19)", now); return o; }
@@ -185,7 +192,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; } break; }
         o.outs = OUT_GV14_EN;
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close", now); return o; }
-        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_hv = p->t_ext = now; p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
+        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->bus_good = true; p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_hv = p->t_ext = now; p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
         break;
     case PC_CLOSED:
         o.outs = OUT_GV14_EN;

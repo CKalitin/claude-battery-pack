@@ -27,6 +27,14 @@ config BMS_CORE_BENCH
         without K1101, current-limited supply). Off: the board runs the self-test and closes nothing.
         Lid button with it on: short press = close when ready, open when closed; long press = clear a latched fault (as before);
         the off hold opens first and shuts down only once open. ⚠️ Button meanings are a draft for Chris (FW-1).
+config BMS_LOADP_BLEED
+    bool "D2 fitted: 100 k LOAD_P bleed across TP901-TP304 (rev C hand-fit, PCB-19)"
+    default n
+    help
+        Only turn on once the resistor is soldered and checked (bench 16a). With it, a LOAD+ still held up 1 s after the last open
+        is a real bus and the close may skip the open-fuse gate. Without it, a held-up LOAD+ is never trusted: the close waits
+        until LOAD+ falls under B+ - 2 V (minutes on a pack with no bus bleed). Saying "fitted" when it isn't brings back the
+        open-F202 inrush hazard (weld-rule review, 2026-12-03).
 config BMS_SHUNT_SIGN
     int "Shunt sign: +1 if the module reports discharge as positive, -1 otherwise"
     range -1 1

@@ -26,6 +26,7 @@ typedef struct {
     bool bq_chg_stop;               /* st_bq_class == ST_BQ_CHG_STOP: COV/OCC/OTC/UTC/COVL, DCHG has opened the relay: a normal stop */
     bool k1101_fitted;              /* inverter-remote relay present: C1/U1 turn the inverter off first (R1b); rev C: false (R1c) */
     bool selftest_ok;               /* st_close_allowed() */
+    bool loadp_bleed;               /* D2 fitted: 100 k across TP901-TP304 (pcb, rev C hand-fit, PCB-19). Then an isolated PACK node (open F202) decays in < 1 ms */
     bool close_press, off_press;    /* lid button events this loop; HTTP can never set close_press (spec §4 guard 7) */
 } pc_in_t;
 
@@ -37,6 +38,7 @@ typedef struct {
     uint32_t t_uv, t_hot, t_over, t_weld; bool uv_on, hot_on, over_on, weld_on;
     uint32_t t_prev, t_pre_last; double burst_as2;               /* C1 budget used, A²·s above the continuous limit */
     st_code_t pending; bool pending_latch, rly_hold;
+    bool bus_good, skipped;         /* bus_good: the last close was confirmed (a real bus behind F202): only then may a held-up LOAD+ skip the gate (weld-rule review BLOCKER) */
     /* charging (§6) */
     bool chg_on, chg_full, chg_hot, chg_latched, ac_ok, cov_watch, dead_once, dead_check, stop_hold, rly_was_on;
     uint32_t t_rly, t_rly_open, t_stop, t_hv, t_ext, t_full, t_dead, t_dead_stop, t_ov, t_oc, t_cov, t_mis; int cov_mv; const char *chg_why;   /* why the inverter-off step runs */
@@ -55,7 +57,8 @@ void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge 
 /* tunables (spec values, ⚠️ bench) */
 #define PC_GATE_PULSE_MS   10
 #define PC_GATE_WAIT_MS    400      /* ≥ 2 × 189 ms PACK scan */
-#define PC_GATE_LO_MV      1000
+#define PC_GATE_LO_MV      2000     /* was 1000: Si2319 leakage (15 µA at 70 °C) holds an isolated node at up to 1.5 V across D2 (pcb 2026-12-03). 4.7 mF after the 10 ms pulse ≈ 2.8 V ⚠️ bench 16a */
+#define PC_NODE_DECAY_MS   1000     /* with D2: LOAD+ still >= B+ - 2 V this long after the last open/pulse = real bus capacitance (>= 1000 τ of the node, pcb) */
 #define PC_GATE_HI_GAP_MV  2000
 #define PC_PRE_DONE_GAP_MV 1000
 #define PC_PRE_TIMEOUT_MS  600      /* > PC_GATE_WAIT_MS so a fresh scan can call it done; R911 at a dead bus 17.4 W × 0.6 s = 10.5 J ≤ 10.7 J (power-train.md §9) */
@@ -63,6 +66,8 @@ void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge 
 #define PC_OPERATE_MS      20
 #define PC_CONFIRM_MS      600      /* ≥ 3 PACK scans after the pump stops */
 #define PC_REOPEN_MS       60000
+#define PC_LOAD_OVER_MV    300      /* LOAD+ above B+ by more than this: an outside source on the output, refuse ⚠️ PACK vs stack offset on the bench */
+#define PC_TOPUP_GAP_MV    300      /* skip-gate top-up: "done" only within 0.3 V of B+ (a stiff source 1 V low would push ~100 A) ⚠️ */
 #define PC_MIN_STACK_MV    10500
 #define PC_CELL_LO_MV      3000
 #define PC_CELL_HI_MV      3600

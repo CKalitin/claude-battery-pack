@@ -65,7 +65,16 @@ Guard (all must be true; each failure has its own reason in `/status`):
 3. Every cell 3.00 ≤ V ≤ 3.60 V ⚠️ (3.00 = the UV re-qualify level, selftest-spec §5); stack ≥ **10.5 V** (gv14-driver.md: hot-coil pick-up margin).
 4. Every temperature in the discharge window (§5 rows T1-T3).
 5. Shunt fresh; |I| < 2 A ⚠️ with everything open (no current while open: else weld or bypass).
-6. **LOAD+ held up is not a weld (changed 2026-12-03, pcb: no defined LOAD+ bleed on the pack, decay may take minutes ⚠️ bench 16a).** If LOAD+ is already ≥ B+ − 2 V, the open-fuse band gate (step 2) is skipped: its result means nothing with a charged bus. Precharge then only tops up, and step 3's "done" applies [fw review MAJOR 3]. Welds are found by current: guard 5 and C3 (and the self-test monitor's S1). The monitor's old "LOAD+ ≥ B+ − 2 V after 60 s = E_WELD" rule is removed. ⚠️ Lost: an F202 that blew while open, and contacts welded with no load drawing current, are not caught before such a close; the first is caught by X1b only if LOAD+ then falls, the second by C3 once current flows.
+6. **LOAD+ held up (≥ B+ − 2 V) with everything open** (rewritten 2026-12-03 after the weld-rule review BLOCKER):
+   - It is **not weld evidence** (pcb: no defined bus bleed, a charged bus can sit for minutes). Welds are found by current: guard 5, C3, the monitor's S1.
+   - It is **not proof of a bus** either: an isolated PACK node behind an open F202 is also held up after a gate pulse or the boot P3 precharge, and skipping the gate would close the GV14 onto an empty bus (kA inrush).
+   - So the open-fuse gate is skipped (precharge only tops up, "done" within **0.3 V ⚠️** of B+) only when (a) the last close was confirmed (`bus_good`; any fault clears it), or (b) **D2 is fitted** (100 kΩ across TP901–TP304, rev C hand-fit, `CONFIG_BMS_LOADP_BLEED`) and LOAD+ is still up **1 s** after the last open or pulse: with D2 the node decays in < 1 ms, a real bus in ≈ 470 s (pcb).
+   - Otherwise the close is **refused without a latch** until LOAD+ falls under B+ − 2 V.
+   - **LOAD+ > B+ + 0.3 V ⚠️** (an outside source on the output): refused, no latch; "done" also needs LOAD+ ≤ B+ + 0.3 V.
+   - The gate's "did not hold charge" level is **2.0 V** (was 1.0 V): FET leakage can hold an isolated node at up to 1.5 V across D2 (pcb). ⚠️ A 4.7 mF bus reaches ≈ 2.8 V after the 10 ms pulse: bench 16a.
+   - A BQ ALERT during precharge (the ISR cut Q901) aborts the close to READY without a latch.
+   - ⚠️ Still unseen: contacts welded while feeding a load under 2 A. Planned: warn when LOAD+ stays within 0.2 V of B+ and follows B+'s changes for longer than bench 16a's decay time.
+   - Planned (pcb idea): the boot P3 proves the bus from the precharge charge through the shunt (≈ 61 mC for 4.7 mF), so an open F202 fails P3 itself.
 7. **The request is a lid-button press** (Q-2). HTTP can never request a close.
 
 Sequence:

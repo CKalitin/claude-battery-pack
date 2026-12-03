@@ -12,7 +12,10 @@ static int n, fails;
 typedef struct { pack_sim_t s; pc_t p; st_report_t r; st_hal_t h; bool selftest_ok; uint32_t gv14_hi_ms, max_q901_ms, q901_ms, overlap_ms; int kicks, inv_offs, loop_ms; bool inv_cuts_load; } rig_t;
 
 static void rig_init(rig_t *g) { sim_init(&g->s); pc_init(&g->p); g->inv_offs = 0; g->inv_cuts_load = false; g->loop_ms = 0; g->overlap_ms = g->gv14_hi_ms = g->q901_ms = g->max_q901_ms = 0; g->kicks = 0; }
-static void rig_boot(rig_t *g) { g->h = sim_hal(&g->s); if (!g->s.k1101_fitted) g->h.inv_command = NULL;   /* as main.c: no K1101, no V1 */ sim_step(&g->s, 300); st_boot(&g->h, &g->r); g->selftest_ok = st_close_allowed(&g->h, &g->r); g->h.gpo_restore(g->h.ctx); pc_bus_charged(&g->p, g->s.now_ms); }
+static pc_out_t rig_loop(rig_t *g, bool close, bool off);
+static void rig_boot(rig_t *g) { g->h = sim_hal(&g->s); if (!g->s.k1101_fitted) g->h.inv_command = NULL;   /* as main.c: no K1101, no V1 */ sim_step(&g->s, 300); st_boot(&g->h, &g->r); g->selftest_ok = st_close_allowed(&g->h, &g->r); g->h.gpo_restore(g->h.ctx); pc_bus_charged(&g->p, g->s.now_ms);
+    /* boot P3 leaves LOAD+ charged; an unproven bus is not closed onto until it bleeds under B+ - 2 V (weld-rule review): the bench has a bleed (pcb, 1 k) */
+    for (int t = 0; t < 60000 && g->s.load_v > g->s.pack_v - 2.5; t += 10) rig_loop(g, false, false); }
 
 /* one 10 ms loop: read, step the core, drive outputs, advance physics */
 static pc_out_t rig_loop(rig_t *g, bool close, bool off) {
@@ -20,7 +23,7 @@ static pc_out_t rig_loop(rig_t *g, bool close, bool off) {
     uint8_t in = g->h.inputs(g->h.ctx);
     pc_in_t x = {.now_ms = g->s.now_ms, .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = ma,
                  .x2_low = !(in & IN_SNS_GV14), .bq_dsg_fault = g->s.bq_fault_bits & 0x29 /* CUV, OTD, UTD in the sim's bits */ ? true : false,
-                 .selftest_ok = g->selftest_ok, .close_press = close, .off_press = off, .soc_pct = (int)(g->s.cell_soc[0] * 100), .k1101_fitted = g->s.k1101_fitted,
+                 .selftest_ok = g->selftest_ok, .close_press = close, .off_press = off, .soc_pct = (int)(g->s.cell_soc[0] * 100), .k1101_fitted = g->s.k1101_fitted, .loadp_bleed = g->s.loadp_bleed != 0,
                  .ac_sense = g->s.ac_present || g->s.rly_closed /* pcb M4: with the relay closed AC_SENSE reads the battery */, .rly_driven = !(in & IN_SNS_RLY), .bq_chg_stop = (g->s.bq_fault_bits & 0x16) != 0, .bq_any = g->s.bq_fault_bits != 0,
                  .board_dc = (int)(g->s.board_temp_c * 10)};
     for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i];
@@ -83,8 +86,20 @@ int main(void) {
       CHECK("self-test not passed: refused, stays READY", g.p.state == PC_READY && g.s.gv14_closes == 0); }
     { rig_t g; rig_init(&g); for (int i = 0; i < 4; i++) g.s.cell_soc[i] = 0.01; rig_boot(&g); press(&g); run(&g, 500);
       CHECK("cells under 3.00 V: refused", g.p.state != PC_CLOSED && g.s.gv14_closes == 0); }
-    { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_v = g.s.pack_v; g.s.load_bleed_ohm = 1e9; run(&g, 61000); int k0 = g.kicks; press(&g); run(&g, 2000);
-      CHECK("LOAD+ held at B+ for 61 s with no current (pcb: the pack has no bleed): not a weld, closes (gate skipped, top-up precharge)", g.p.state == PC_CLOSED && g.p.fault == E_NONE && g.kicks > k0); }   /* the band gate is skipped; precharge only tops up */
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_v = g.s.pack_v; g.s.load_bleed_ohm = 1e9; run(&g, 61000); press(&g); run(&g, 2000);
+      CHECK("LOAD+ held at B+ for 61 s, bus never proven (could be an open F202 node): close refused, no latch, no E_WELD", g.p.state == PC_READY && g.p.fault == E_NONE && g.s.gv14_closes == 0); }
+    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); CHECK("proven bus: closed", g.p.state == PC_CLOSED);
+      rig_loop(&g, false, true); run(&g, 500); g.s.load_bleed_ohm = 1e9; run(&g, 120000); press(&g); run(&g, 2000);
+      CHECK("bus proven by the last close, still held up 2 min later (no bleed): closes with the gate skipped (top-up)", g.p.state == PC_CLOSED && g.s.gv14_closes == 2); }
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_fuse_open = 1; press(&g); run(&g, 1500);
+      CHECK("F202 open: gate catches it, E_PRE_OPEN", g.p.state == PC_FAULT && g.p.fault == E_PRE_OPEN);
+      g.s.load_bleed_ohm = 1e9; pc_clear(&g.p); run(&g, 5000); g.s.load_v = g.s.pack_v; run(&g, 400); press(&g); run(&g, 2000);
+      CHECK("... cleared and pressed again with the PACK node still at B+: refused, contactor never driven (weld-rule review BLOCKER)", g.p.state == PC_READY && g.s.gv14_closes == 0 && g.gv14_hi_ms == 0); }
+    { pc_in_t x = {.now_ms = 1000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13600, .shunt_ok = true, .selftest_ok = true, .close_press = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80};
+      pc_t p; pc_init(&p); p.bus_good = true; pc_step(&p, &x); CHECK("LOAD+ 0.4 V above B+ (outside source): refused, no latch", p.state == PC_READY && p.fault == E_NONE); }
+    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 100); pc_in_t dummy; (void)dummy;
+      bool pre = g.p.state == PC_PRE_GATE || g.p.state == PC_PRE_WAIT || g.p.state == PC_PRECHARGE; g.s.bq_fault_bits |= 0x2; run(&g, 50);
+      CHECK("BQ COV (charge-side) during precharge: close aborted to READY, no latch (weld-rule review m)", pre && g.p.state == PC_READY && g.p.fault == E_NONE); }
     { rig_t g; rig_init(&g); rig_boot(&g); for (int t = 0; t < 500; t += 10) rig_loop(&g, false, false); g.p.state = PC_READY;
       pc_in_t x = {.now_ms = 1, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .shunt_ok = true, .current_ma = 5000, .selftest_ok = true, .close_press = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
       pc_step(&g.p, &x); CHECK("current with everything open: E_WELD", g.p.state == PC_FAULT && g.p.fault == E_WELD); }
@@ -360,6 +375,16 @@ int main(void) {
       CHECK("max cell 3.56 V (over the 3.55 V start limit, under O1): charging doesn't start", !p.chg_on);
       x.cell_mv[0] = 3500; RUN(1000); CHECK("3.50 V: starts", p.chg_on); }
 #undef RUN
+    /* 20. D2 LOAD_P bleed fitted (pcb, rev C hand-fit) */
+    { rig_t g; rig_init(&g); g.s.loadp_bleed = 1; g.s.load_bleed_ohm = 1e9; rig_boot(&g); press(&g); run(&g, 2000);
+      CHECK("D2 fitted, bus held up after boot (no bus bleed): a held-up LOAD+ 1 s after the last open is a real bus, closes", g.p.state == PC_CLOSED && g.s.gv14_closes == 1); }
+    { rig_t g; rig_init(&g); g.s.loadp_bleed = 1; g.s.load_bleed_ohm = 1e9; rig_boot(&g); g.s.load_fuse_open = 1; g.s.load_v = 0; run(&g, 2000); press(&g); run(&g, 1500);
+      CHECK("D2 fitted, F202 open: gate pulse, E_PRE_OPEN", g.p.state == PC_FAULT && g.p.fault == E_PRE_OPEN);
+      pc_clear(&g.p); run(&g, 50); press(&g); run(&g, 1500);
+      CHECK("... clear and press at once: the node can't be held up with D2, gate runs again, E_PRE_OPEN, never closed", g.p.fault == E_PRE_OPEN && g.s.gv14_closes == 0 && g.gv14_hi_ms == 0); }
+    { pc_t p; pc_init(&p); p.state = PC_PRE_WAIT; p.t_state = 0;
+      pc_in_t x = {.now_ms = 500, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 1500, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80, .loadp_bleed = true, .x2_low = false};
+      pc_step(&p, &x); CHECK("1.5 V after the gate pulse (FET leakage across D2 on an open-F202 node): E_PRE_OPEN, not a healthy bus", p.state == PC_FAULT && p.fault == E_PRE_OPEN); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }

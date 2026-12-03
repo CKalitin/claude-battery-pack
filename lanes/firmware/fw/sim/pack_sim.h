@@ -16,6 +16,7 @@ typedef struct {
     int q901, q902;                 /* precharge P-FETs; q902 is the AC-coupled pump channel */
     int pump_dc_coupled;            /* AC coupling capacitor shorted: a static pump level conducts */
     int gv14_coil_open, gv14_welded, rly_coil_open;
+    int loadp_bleed;                /* D2: 100 k from the PACK node (board side of F202) to GND, rev C hand-fit (pcb 2026-12-03) */
     int load_fuse_open;             /* F202 / inverter MRBF open: LOAD+ capacitance disconnected from the precharge node */
     int bq_silent;                  /* SPI reads fail */
     int otp_reg12;                  /* 0xFD healthy; 0x0D = programmed before 2026-11-30 */

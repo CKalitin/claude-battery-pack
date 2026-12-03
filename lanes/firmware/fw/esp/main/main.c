@@ -35,6 +35,11 @@ static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #include "pack_core.h"
 #include "pc_temp.h"
 #include "pc_live.h"
+#ifdef CONFIG_BMS_LOADP_BLEED
+#define LOADP_BLEED true
+#else
+#define LOADP_BLEED false
+#endif
 #ifdef CONFIG_BMS_K1101_FITTED
 #define K1101 true
 #else
@@ -54,7 +59,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     pc_in_t x = {.now_ms = now_ms(), .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = ma * CONFIG_BMS_SHUNT_SIGN,
                  .x2_low = !(in & IN_SNS_GV14), .bq_dsg_fault = s_bq_dsg, .bq_any = s_bq_any, .bq_chg_stop = s_bq_chg, .soc_pct = -1 /* no SOC estimator yet: 0.75C limit */,
                  .selftest_ok = !r->latched, .close_press = close && st_close_allowed(h, r), .off_press = off, .ac_sense = ac >= AC_PRESENT_MV,
-                 .rly_driven = !(in & IN_SNS_RLY), .k1101_fitted = K1101};
+                 .rly_driven = !(in & IN_SNS_RLY), .k1101_fitted = K1101, .loadp_bleed = LOADP_BLEED};
     for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i];
     for (int i = 0; i < 3; i++) x.cell_dc[i] = sm.ntc_mv[i] < 0 ? PC_T_BAD : pc_dc_from_bq_dk(sm.ntc_mv[i] + 2231);   /* hal stores BQ 0.1 K as dk - 2231 (ntc_mv_of_bq) */
     for (int i = 3; i < 5; i++) x.cell_dc[i] = sm.ntc_mv[i] < 0 ? PC_T_BAD : pc_dc_from_esp_mv(sm.ntc_mv[i]);
