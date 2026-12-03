@@ -178,6 +178,6 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 - **M2:** the A1 bundle now runs to the joints, not just to the body's +y face.
 
 ## Decision (Chris, MB-23, 2026-12-03: "Decision: A. The part is 3 dollars? Yea option a")
-- Inlet: **Schurter 6100-3, 3-144-633**, rear (inside) mounted, solder terminals, UL/CSA 15 A / 250 VAC, \$2.73 (DigiKey, 70 in stock). Cut-out 28.5 × 21 (+0.3), 2 × Ø4.0 holes at 40 mm pitch along y, Schurter M3 × 10 button + spring washer + nut, 0.4 N·m.
+- Inlet: **Schurter 6100-3, 3-144-633**, rear (inside) mounted, solder terminals, UL/CSA 15 A / 250 VAC, $2.73 (DigiKey, 70 in stock). Cut-out 28.5 × 21 (+0.3), 2 × Ø4.0 holes at 40 mm pitch along y, Schurter M3 × 10 button + spring washer + nut, 0.4 N·m.
 - The harness vendor builds and hipots the whole C15 + C17 lid harness. The 6162.0005 snap-in and the "Chris solders" steps are superseded.
 - Review: docs/reviews/review-rearinlet-2026-12-03.md. Open minor: no drip seal round the inlet face (a silicone bead if used outdoors).
