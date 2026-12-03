@@ -140,10 +140,11 @@ A_FLAT = W / 2 - CNR
 SEAM_Y = 24.0
 LID_H = 42.0
 SEAM_Z = H - LID_H
-LID_GAP = 0.2
+LID_GAP = 0.8                                                     # per side; was 0.2: powder coat 0.05-0.13 per face + SCS bend tolerance (audit 2026-12-03 F2)
 WL = W + 2 * (T + LID_GAP)
 _D = T + LID_GAP
 LIP_L = 7.7                                                      # SCS min formed flange .303"
+LIP_CUT, LIP_REL = 12.0, 3.0                                     # lip stops 12 mm short of each end, wall cut 3.0 below the lip bend there: the top-tab relief notch is > 6 mm (half die) from the lip bend (audit F1)
 LID_SCREW_X = [XM - 140.0, XM, XM + 140.0]
 c30, s30 = math.cos(math.radians(30)), math.sin(math.radians(30))
 WALL_TOP = H - CNR - _D * s30 + _D * (1 - c30) * c30 / s30 - 0.4     # -0.4: lip tip clears the short (8 mm) lid facet
@@ -165,7 +166,7 @@ ROWS_F = 34
 ROWS_R = 36
 HOLE_D = 4.8
 FAN_GRID_D = 6.1                                                 # rear holes in front of the fan: 0 parts; web 1.68 vs 1.59 (half of .125) ⚠️ SCS rule to confirm on upload
-SCREW_CLR = 4.5
+SCREW_CLR = 5.5                                                  # plate holes for M4 + washer: float for bent-tab tolerance (audit 2026-12-03 F5; was 4.5)
 def node(k, j):
     return GRID_Y0 + j * PITCH, ZB + k * PITCH
 MID_K = 19                                                       # z 187.8 (was k 15, z 156.7): the tab blocked the upper rear rods when the cells swell (review 2026-11-30)
@@ -291,6 +292,9 @@ def lid_oml():
 def body_half(side):
     pts, _ = half_oml(side)
     b = sheet_extrude(pts, XR, XF, inside_left=(side > 0))
+    ya, yb = sorted((side * (W / 2 - 20.0), side * (W / 2 + 2.0)))
+    for xa_, xb_ in ((XR - 1, XR + LIP_CUT), (XF - LIP_CUT, XF + 1)):
+        b -= box(xa_, xb_, ya, yb, WALL_TOP - LIP_REL, WALL_TOP + 20.0)      # lip stops short of the ends (F1)
     for x_end in (XF, XR):
         sgn = 1 if x_end > 0 else -1
         xa, xb = sorted((x_end, x_end - sgn * T))
@@ -345,7 +349,7 @@ def lid():
             L -= cyl_z(xx, yy, H - 8, H + 1, 4.25 / 2)
     for x in LID_SCREW_X:
         for s in (-1, 1):
-            L -= cyl_y(x, s * (WL / 2 + 1), s * (WL / 2 - T - 1), LID_SCREW_Z, 3.4 / 2)
+            L -= cyl_y(x, s * (WL / 2 + 1), s * (WL / 2 - T - 1), LID_SCREW_Z, 4.5 / 2)      # M3 + washer, float (audit F5)
     return L
 
 def lid_screws():

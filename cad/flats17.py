@@ -161,8 +161,14 @@ def body_flat(side):
                 holes.append((xb, s0(y), 4.5))
     for x in t.LID_SCREW_X:
         holes.append((x, u.s_of(len(oml) - 3, t.LID_SCREW_Z - t.ZS - t.CNR), 4.25))
-    for (s, ang, dr) in u.bends():
-        bends.append(((xr, s), (xf, s)))
+    from shapely.geometry import Polygon as _P, box as _b
+    s_lb = u.bends()[-1][0]                                          # lip bend (last)
+    op = _P(outline)
+    for xa_, xb_ in ((xr - 1, xr + t.LIP_CUT), (xf - t.LIP_CUT, xf + 1)):
+        op = op.difference(_b(xa_, s_lb - t.LIP_REL, xb_, W_ + 1))      # lip stops short of the ends (audit F1)
+    outline = [(round(x, 4), round(y, 4)) for (x, y) in list(op.exterior.coords)[:-1]]
+    for i_, (s, ang, dr) in enumerate(u.bends()):
+        bends.append(((xr + t.LIP_CUT, s), (xf - t.LIP_CUT, s)) if i_ == len(u.bends()) - 1 else ((xr, s), (xf, s)))
     name = "body_half_A" if side < 0 else "body_half_B"
     write_dxf(name, outline, holes, slots, bends=bends)
     return name, u, [h for h in holes if xr < h[0] < xf], [t_[2] for t_ in tabs]
@@ -182,8 +188,8 @@ def lid_flat():
         holes += [(hx, s_top(hy), 4.25) for (hx, hy) in t.conn_holes(cc)]
     slots.append(rect(t.SB_C[0] - t.SB_HOUS[0] / 2 - 1, t.SB_C[0] + t.SB_HOUS[0] / 2 + 1, s_top(t.SB_C[1] - t.SB_HOUS[1] / 2 - 1), s_top(t.SB_C[1] + t.SB_HOUS[1] / 2 + 1)))
     for x in t.LID_SCREW_X:
-        holes.append((x, u.s_of(0, t.LID_SCREW_Z - t.SEAM_Z), 3.4))
-        holes.append((x, u.s_of(len(oml) - 2, t.H - t.CNR - t.LID_SCREW_Z), 3.4))
+        holes.append((x, u.s_of(0, t.LID_SCREW_Z - t.SEAM_Z), 4.5))
+        holes.append((x, u.s_of(len(oml) - 2, t.H - t.CNR - t.LID_SCREW_Z), 4.5))
     bends = [((x0, s), (x1, s)) for (s, a, d) in u.bends()]
     write_dxf("lid", rect(x0, x1, 0, u.width), holes, slots, bends)
     slot_edges = [(min(p[1] for p in sl), max(p[1] for p in sl)) for sl in slots]

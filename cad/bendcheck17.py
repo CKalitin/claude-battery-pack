@@ -50,6 +50,10 @@ def check(f):
                 if inside:
                     bad.append(f"{nm}: material {min(abs(k) for k in inside):.1f} mm from the line within the relief zone (need relief {rel:.1f})")
             seg = LineString([tuple(a), tuple(b)])
+            for q in list(P.exterior.coords)[:-1]:                       # outline corners inside the bend's span and within half a die (audit 2026-12-03 F1)
+                v = np.array(q) - a; along = float(v @ u); L_ = float(np.linalg.norm(b - a)); off = abs(float(v @ n))
+                if 0.5 < along < L_ - 0.5 and 0.05 < off < dmin - 0.05:
+                    bad.append(f"outline corner ({q[0]:.1f},{q[1]:.1f}) {off:.2f} mm from the line inside its span (need {dmin:.1f})")
             for h in inner:
                 d = h.exterior.distance(seg)
                 if d < dmin - 0.05:
