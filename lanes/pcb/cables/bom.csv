@@ -1,6 +1,8 @@
 type,item,quantity,cables,status,source
+boot (mm of tube),"Qualtek Q5-3X-1/4-01-QB48IN-25 boot, 3:1 adhesive-lined polyolefin, black, 12 mm cut per joint",36,C15 C17,selected,"Qualtek Q5-3X datasheet (rev 2017-02-02): 6.0 / 2.0 mm, wall 1.00, -55..125 C, UL E236137 125 C VW-1 600 V; DigiKey Q5-3X-1/4-01-QB48IN-25 $3.81 per 4 ft, 3,219 stock, API 2026-12-03"
 consigned or vendor-bought part,"E-Switch PV1F240SS (silver, final)",1,C07,selected,"PV1 datasheet 8.27.2025; PV1F240SS silver, final (main-battery 2026-12-03)"
 consigned or vendor-bought part,"SameSky CFM-8015CF-130-301, 80 x 80 x 15, 12 V 0.26 A, 2-wire",1,C09,selected,CFM-80CF datasheet 09/12/2024
+consigned or vendor-bought part,"Schurter 3-144-633 (6100-3) IEC C14, rear-mount screw flange, solder lugs 3.5 x 0.8",1,C15,selected,"Schurter typ_6100-3.pdf (01.10.2025) p.1/p.3/p.4 (solder 3.5 x 0.8, rear-side cut-out 28.5 x 21); DigiKey 486-3-144-633-ND $2.73 (1), 70 stock (main-battery API 2026-12-03); VENDOR buys and solders (Chris MB-23 A)"
 housing,"Anderson 1327 red, PP45",1,C13,selected,NTS-400P-SPEC 2026-03-26; PP15-45 data via search
 housing,"Anderson 1327G6 black, PP45",1,C14,selected,NTS-400P-SPEC 2026-03-26; PP15-45 data via search
 housing,JST VHR-6N,1,C16,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
@@ -10,8 +12,6 @@ housing,"L-com ACPWRC-C13LR, right-angle C13, screw terminals",1,C15,unconfirmed
 housing,"Molex 39-01-2020, 2-way Mini-Fit Jr",3,C04 C06 C07,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01
 housing,"Molex 39-01-2040, 4-way Mini-Fit Jr",2,C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01
 housing,"Molex 39-01-2060, 6-way Mini-Fit Jr",2,C02 C05,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01
-"loose, Chris buys (not supplied)","Schurter 6162.0005 inlet (IEC C14, solder eyelets)",1,C15,not supplied,"Schurter typ 1061 datasheet 21.09.2026 p.2/p.4; PCN 21996 (2012) lug 0701.0112; DigiKey 486-4413-ND $3.07 (1), 96 stock, API 2026-12-03"
-"loose, vendor bags with the cable","Qualtek Q5-3X-1/4-01-QB48IN-25 boot, 12 mm cut (3 + 2 spare)",5,C15,selected,"Qualtek Q5-3X datasheet (rev 2017-02-02): 6.0 / 2.0 mm, wall 1.00, -55..125 C, UL E236137 125 C VW-1 600 V; DigiKey Q5-3X-1/4-01-QB48IN-25 $3.81 per 4 ft, 3,219 stock, API 2026-12-03"
 terminal,Anderson 261G2-LPBK,2,C13 C14,selected,NTS-400P-SPEC 2026-03-26; PP15-45 data via search
 terminal,"FASTON 0.250 (6.3 x 0.8 mm) receptacle, 14-10 AWG, insulated or booted, MPN OPEN",1,C11,OPEN,class spec; vendor proposes MPN
 terminal,"FASTON 0.250 (6.3 x 0.8 mm) receptacle, fully insulated, 22-18 AWG, MPN OPEN",3,C05,OPEN,class spec; vendor proposes MPN
