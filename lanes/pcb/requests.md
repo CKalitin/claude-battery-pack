@@ -99,6 +99,7 @@
 | 95 | "IT IS NOT MY JOB TO CATCH THESE ISSUES. YOU HAVE REVIEW AGENTS FOR THAT." | Chris on MB-17, relayed by ops 2026-12-03 | fresh reviewer before anything is shown as ready or asked; PCB-16 and PCB-19 pulled back until reviewed | pcb | applying |
 | 96 | "No parts that can’t be manufactured can be part of design trades like this. … ensuring parts are manufacturable before making decisions is critical." | Chris on MB-17, relayed by ops 2026-12-03 | near ordering, every option shown to him passes the fab's DFM review and an independent review first (PCB-19 waits for NextPCB's review of the BMS) | pcb | applying |
 | 97 | overnight manufacturability check of the whole pack (Chris via ops, 3 Dec): boards, flex, cables vs real fab rules; BOM/CPL vs stock and footprints; hand-fit parts; independent reviewers then adversarial pass; fix and automate; results to main-battery | ops, 2026-12-03 | three reviewers + adversarial pass, fixes, new automated checks, summary to main-battery | pcb | running |
+| 98 | firmware agent owns all firmware, software and web GUI; pcb keeps hardware, answers pin/AFE/relay/contactor/IMD/LED-link questions and reviews its safety logic against the hardware | Chris via ops, 2026-12-03 | fw moved to lanes/firmware/fw (firmware does the git mv); hand-off notes sent | pcb | done; review its safety logic on request |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
