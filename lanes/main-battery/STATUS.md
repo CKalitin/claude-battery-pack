@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: MB-18 NextPCB harness cart (helper main-battery-MB-18-nextpcb running); MB-5 Docan email waits on Chris Send.
-Blockers: Chris: MB-5 Blaine address + phone and Send for the Docan order email; MB-6 phone number for TRC; WI Automation: firm date
+Current task: lid parts (helper main-battery-lid-parts) to unblock 6 harness drawings; waiting on Amy (MB-5) and inverter sellers (MB-6).
+Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
 Next step: Post WI Automation answer in MB-6; lid and body_half_A live quotes if useful.
 Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
-Last result: docs/bom.md is the one current BOM; Docan website cannot take 8 cells (EU link; US page min 16), order via Amy invoice. Checked 03 04:39 UTC.
+Last result: CLEAN with pack+ step bend reliefs (tag v17-step-clean); NextPCB quote requests for 16 cables submitted (MB-18).
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
