@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: none; waiting on Chris (via main-battery's morning issue) for re-uploads and the NextPCB confirmation message
+Current task: none; waiting on Chris (main-battery's morning issue) for re-uploads and the NextPCB confirmation message; checked 09:55 UTC
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
