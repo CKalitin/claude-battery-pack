@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: reviewing firmware's runtime safety spec against the hardware (helper); DFM summary with main-battery
+Current task: none; waiting on Chris (via main-battery's morning issue) for re-uploads and the NextPCB confirmation message
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
-Last result: DFM audit: all fixes live and re-checked (no blocker/major), lanes/pcb/dfm-2026-12-03.md
+Last result: firmware runtime-safety spec reviewed against hardware (6 majors to firmware); DFM audit done
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
