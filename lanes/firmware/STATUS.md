@@ -1,4 +1,4 @@
-Current task: charge estimate reviewed and fixed (d32fffa); mutation rerun still queued in heavy-run
+Current task: phase 3 tests - randomised invariant test for the safety core added (34a25f8); mutation rerun in progress
 Blockers: none
-Next step: mutation survivors when the run gets a slot; bench-gated: gate delay (pcb 16d), P3 shunt proof (16c); FW-1/2/3 with Chris
-Last result: ESP32 build of d32fffa SUCCESS; soc 17/0, live 9/0, core 191/0
+Next step: mutation survivors (update the stale 1000 mV header mutant); bench-gated: gate delay (16d), P3 shunt proof (16c); FW-1/2/3 with Chris
+Last result: make check all green: sim 79, core 191, temp 14, live 9, hist 6, soc 17, fuzz 6 M steps 0 failures
