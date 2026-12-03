@@ -1,10 +1,17 @@
-# Cable assemblies for NextPCB (2026-12-01)
+# Cable assemblies for NextPCB (rev B, 2026-12-03)
 
-**Not ready to upload: no length is final.** The connectors, pin maps and wires below are enough for a budget quote. Status: 0 ready, 9 provisional, 8 blocked.
+**Budget quote only: no length is final.** Status: 0 ready, 10 provisional, 6 blocked, C01 not ordered.
 
-- `all_cables.pdf`: all 17 sheets. `sheets/Cxx.pdf`: one per cable. `bom.csv`: quantities for one pack.
-- `make_sheets.py` writes all of these. When main-battery sends final lengths, edit the table and re-run. Don't edit the PDFs.
-- Lengths: main-battery's model centrelines of 2026-12-01, + 50 mm, rounded up to 10 (as harnesses.md 3b; + 150 mm loop on lid leads). Exceptions, rings included: B+ ≤ 140 (was 130), LOAD+ ≤ 85, AC sense ≤ 135. GV14 leads stay 380. All PROVISIONAL until main-battery says final. Colours not in harnesses.md, tolerances, label text, strip length and test class are proposals. "MPN OPEN" means harnesses.md gives a size but no part number.
+- `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
+  - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
+  - `python make_sheets.py`: release bundle; refused (exit 2) while any cable is PROV, OPEN, BLOCKED or unverified.
+  - Every run first plants one fault per check and proves it fires (selftest), then runs the checks; any failure stops the run (exit 1). Checks: terminal fit (AWG and insulation OD, both ends), current vs wire and terminal, one tolerance per wire (a note that disagrees with the Length column fails), W3 on the unfused taps, ring hole vs stud, mains wire >= 300 V + HIPOT note + LV separation, upload gate.
+- Every sheet carries REV, date, git short hash (+mod if uncommitted) and a hash of make_sheets.py. Bump `REV` on every change.
+- **Length datum** (on every sheet): housing mating face; ring hole centre; ferrule tip; FASTON receptacle tip; part leads as supplied (fan: where the lead leaves the body, vendor trims).
+- **Tolerance:** the Length column governs; default +10/-0. B+ 135 -0/+5, LOAD+ 110 +0/-5, AC_SENSE 150 +0/-5.
+- **W3:** B+ 140 max (housing face to ring hole centre) + 35.0 board copper = 175 <= 178; LOAD+ 110 + 31 = 141.
+- **Wire classes:** UL1569 22/20 AWG 300 V 105 C (signal); UL1015 18 AWG 600 V 105 C (power taps, AC sense, mains); UL3321 10 AWG 600 V 150 C XLPE, OD <= 4.45 mm (all 10 AWG: PP45 261G2-LPBK limit; UL1015 10 AWG is 4.5-4.9 mm); fan's own UL1007 26 AWG.
+- Lengths: main-battery's model centrelines + 50 mm, rounded up to 10 (harnesses.md 3b; + 150 mm loop on lid leads), except B+ 135, LOAD+ 110, AC sense 150. GV14 leads stay 380. "MPN OPEN" means the class is specified and the vendor proposes the part.
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
 
 ## Decision per cable
@@ -14,14 +21,14 @@
 | C02 | Power taps, J3 | Custom | Provisional | Lengths; M8 ring MPN |
 | C03 | Chassis, H201 | Custom (one wire, two rings) | Provisional | Length; ring MPNs |
 | C04 | GV14 coil, J4 | Vendor terminates the part's own leads | Blocked | GV14 consigned, or its lead gauge and insulation OD; 225 mm slack |
-| C05 | Relay + AC sense, J6 | Custom | Provisional | Lengths; piggyback fit on pin 30; receptacle MPNs |
+| C05 | Relay + AC sense, J6 | Custom; AC_SENSE plain 22-18 AWG receptacle on C10's piggyback tab | Provisional | Lengths; fit beside 85/86; receptacle MPNs |
 | C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | Provisional | Length |
 | C07 | Lid button, J8 | Custom | Blocked | Button part and terminals |
 | C08 | LED board, J5 | Custom (nearest to a standard cable: 2×2 Mini-Fit Jr both ends, 1:1) | Provisional | 140 mm (layout A) |
-| C09 | Inverter fan (80 mm, D54) | Vendor terminates the fan's own leads | Blocked | Fan consigned; lead gauge and length unread |
-| C10, C11 | P1a, P1b charger + | Custom | Blocked | Receptacle MPN, relay position (review pass 10), charger terminal, C11 stud size |
+| C09 | Inverter fan (80 mm, D54) | Vendor trims the fan's UL1007 26 AWG 300 mm leads to 110 and crimps XH | Provisional | Fan consigned or vendor-bought |
+| C10, C11 | P1a, P1b charger + | Custom; C10 carries TE 62253-2 piggyback (14-10 AWG) on relay 30 | Blocked | FASTON A rating at 20 A, relay position (review pass 10), charger terminal range |
 | C12 | P2 charger − | Custom | Provisional | Charger terminal wire range |
-| C13 | P3 inverter + | Custom | Provisional | Stud size; length (review pass 10 wants about +25 mm) |
+| C13 | P3 inverter + | Custom, UL3321 10 AWG (OD <= 4.45 for PP45), M8 flag ring | Provisional | Length (review pass 10 wants about +25 mm) |
 | C14 | P4 inverter − | Custom | Provisional | TB1 check on the unit |
 | C15 | A1 mains in | Custom: short, C13 to lid tabs | Blocked | Lid inlet part |
 | C16 | A2 mains out | Custom | Blocked | Lid outlet part; length |
@@ -33,7 +40,7 @@
 ## Checked in this pass
 - J203–J208 and LED J1 pad nets read from `bms.kicad_pcb` and `led.kicad_pcb`: they agree with the sheets. H201 is CHASSIS.
 - Relay tabs are **6.3 × 0.8 mm** on the datasheet drawing (TE F4 Rev 0217, p. 3). This answers the coil-tab-size question in harnesses.md; the piggyback fit is still open.
-- Fan: **3 leads, UL1007 26 AWG, 305 ± 10 mm** (Sunon D04111330G-01 p. 6). Yellow is an FG (tach) output (p. 8). CN100-3 is PWM, so yellow must stay unconnected. harnesses.md H6 says 2-wire.
+- (superseded 2026-12-03 by the SameSky fan, C09) Old fan: **3 leads, UL1007 26 AWG, 305 ± 10 mm** (Sunon D04111330G-01 p. 6). Yellow is an FG (tach) output (p. 8). CN100-3 is PWM, so yellow must stay unconnected. harnesses.md H6 says 2-wire.
 - Mates: NTS-400P-SPEC 2026-03-26 for TB1, CN500, CN301, CN100. Molex 39-01-2020/2040/2060/2080, 39-00-0038, JST and Anderson numbers are Active on DigiKey (2026-12-01). SXH-001T-P0.6 takes 22–28 AWG, 261G2-LPBK 10–14, SVH-21T-P1.1 18–22.
 - **Not checked:** the Molex 39-00-0038 insulation-OD limit (drawing not obtained), the L-com C13, anything on a real part.
 
@@ -50,11 +57,11 @@
 
 ## Open decisions
 main-battery:
-1. Final lengths (these are provisional); model lengths start at the ring barrel outer end (main-battery), ring-included maxima B+ 142, LOAD+ 110, AC sense 150.
+1. Final lengths (these are provisional). The sheets now measure to the ring HOLE CENTRE; the model counts from the ring barrel outer end, so B+ 135 holds about 113 routed + the ring (barrel end to hole centre, est. 15-20 mm) and leaves only a few mm slack: confirm on the real ring. Maxima: B+ 140, LOAD+ 110, AC sense 150.
 2. LED cable: 140 mm (main-battery 2026-12-01, layout A; was 240).
-3. Studs: M8 everywhere (main-battery 2026-12-01, from a search summary; confirm on the part).
+3. Studs: M8 (5/16 in) on 5191/2151 outputs (bluesea.com, Philippi 5194-96 sheet, DFM review 2026-12-03). harnesses.md P1b/P3 still say 3/8 in ring: that is the mounting hole; main-battery to fix.
 4. Wire gauge for CN301: 22 AWG (H3 says 20; the XH crimp stops at 22).
-5. Fan lead: settled 305 mm as supplied, uncut; correct H6 to 3 leads.
+5. Fan: SameSky 80 mm, 2 leads, UL1007 26 AWG 300 +/- 10 mm; the vendor trims to 110 (W1 bars only Chris). harnesses.md H6 should say so.
 6. Relay position and 90° receptacles for P1a/P1b; piggyback fit.
 7. Lid inlet, outlet and button part numbers; mains sleeve; earth joints.
 8. Charger screw-terminal wire range and V+/V− order.
@@ -65,12 +72,14 @@ Chris:
 
 **2026-12-01 14:30 UTC:** model values final in main-battery's clean model (574152d): P1a 200, P1b 320, P3 320, LOAD+ 110 max, LED 240, A2 250 ordered. Still provisional until connectors are confirmed on parts; tall-stud cells would move the GND ring end and flex tail.
 
-**2026-12-01, layout A:** B+ 142 max (was 150, then 147), GND 340, LED 140, GV14 275 of 380 used. LOAD+ board copper ≈ 30.3 mm along the routed track (not the filled copper). BMS layout A is not live yet, so these stay provisional.
+**2026-12-01, layout A (B+ superseded: now 135 -0/+5):** B+ 142 max (was 150, then 147), GND 340, LED 140, GV14 275 of 380 used. LOAD+ board copper ≈ 30.3 mm along the routed track (not the filled copper). BMS layout A is not live yet, so these stay provisional.
 
-**W3 convention (interface.md, main-battery 2026-12-01):** ordered lead + board copper along a path at least 1.4 mm wide ≤ 178: 142 + 35.0 = 177.0. Check 142 against the real M8 ring before cutting.
+**W3 convention (interface.md, main-battery 2026-12-01):** ordered max (housing face to ring hole centre) + board copper along a path at least 1.4 mm wide ≤ 178: now 140 + 35.0 = 175.0.
 
 **2026-12-03:** C09 now the 80 mm SameSky CFM-8015CF-130-301 (D54, main-battery), 2-wire on CN100 pins 1/2, pin 3 empty; modelled lead 59 mm, 110 ordered. The Sunon 40 mm notes above are superseded.
 
 **2026-12-03 (Chris via ops):** "I can hand solder, I am compienent and hand soldered the HVC." Hand soldering is for board parts only (not WQFN); harnesses stay vendor-built (W1). C01 dropped (he has the shunt harness). C09 is the 80 mm SameSky fan.
 
 **2026-12-03 (main-battery review pass 11):** B+ (C02, J3-2) ordered 135 mm -0/+5 incl. ring (worst 140 + 35.0 board copper = 175 <= 178; 142 left only 1 mm on a toleranced length). Rings on Blue Sea 5191/2151 studs (C02 B+ and LOAD+, C11, C13) are 5/16" (M8) hole rings; Blue Sea "M8 (5/16\")", pitch unconfirmed (likely 5/16-18 UNC), nuts are Blue Sea's own. A3 earth (290 / 300) and H2b chassis (150) lengths unchanged: the top screw row moved only 2.0 mm (z 310.35), well inside their slack (main-battery 3 Dec).
+
+**2026-12-03, rev B (cable DFM review):** one tolerance per wire, length datums, UL style per wire, Mini-Fit OD 1.30-3.10 (was the stale 1.85), PP45 10 AWG OD <= 4.45, piggyback moved to P1a, ring spec (insulated nylon, tinned Cu, closed barrel; 90 deg = flag ring), C16 outlet must have QC tabs (else 14 AWG), earth rings on bare metal or a serrated washer, C17 16-14 AWG M4 ring for 2 x 18, HIPOT note on C15-C17, C09 unblocked, BOM lid terminals split per cable, C01 out of the bundle, scripted checks. The B+ "142" and "<= 140" figures above are superseded by 135 -0/+5.

@@ -1,48 +1,48 @@
 type,item,quantity,cables,status,source
-consigned part,"SameSky CFM-8015CF-130-301, 80 x 80 x 15, 12 V 0.26 A, 2-wire (no PWM, no tach); own leads, gauge and length NOT READ",1,C09,selected,harnesses.md s3
-consigned part,"Sensata GV141BAX, own flying leads 38 cm (15 in), NOT cut",1,C04,selected,GV14 datasheet; spec/interface.md
-housing,"Anderson 1327 red, PP45",1,C13,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
-housing,"Anderson 1327G6 black, PP45",1,C14,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
+consigned or vendor-bought part,"SameSky CFM-8015CF-130-301, 80 x 80 x 15, 12 V 0.26 A, 2-wire",1,C09,selected,CFM-80CF datasheet 09/12/2024
+consigned or vendor-bought part,"Sensata GV141BAX, own flying leads 38 cm (15 in), NOT cut",1,C04,selected,GV14 datasheet; spec/interface.md
+housing,"Anderson 1327 red, PP45",1,C13,selected,NTS-400P-SPEC 2026-03-26; PP15-45 data via search
+housing,"Anderson 1327G6 black, PP45",1,C14,selected,NTS-400P-SPEC 2026-03-26; PP15-45 data via search
 housing,JST VHR-6N,1,C16,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
 housing,JST XHP-2,1,C06,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
 housing,JST XHP-3,1,C09,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
 housing,"L-com ACPWRC-C13LR, right-angle C13, screw terminals",1,C15,unconfirmed,harnesses.md A1; not checked
-housing,"Molex 39-01-2020, 2-way Mini-Fit Jr",3,C04 C06 C07,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
-housing,"Molex 39-01-2040, 4-way Mini-Fit Jr",2,C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
-housing,"Molex 39-01-2060, 6-way Mini-Fit Jr",2,C02 C05,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
-terminal,"5/16"" (M8) hole ring for Blue Sea stud, 10 AWG, 90 deg barrel up, MPN OPEN",2,C11 C13,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,"5/16"" (M8) hole ring for Blue Sea stud, 18 AWG, MPN OPEN",2,C02,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,"6.3 x 0.8 mm PIGGYBACK receptacle, MPN OPEN",1,C05,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,"6.3 x 0.8 mm receptacle for 10 AWG, MPN OPEN",2,C10 C11,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,"6.3 x 0.8 mm receptacle, insulated, MPN OPEN",5,C05 C15,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,Anderson 261G2-LPBK,2,C13 C14,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
+housing,"Molex 39-01-2020, 2-way Mini-Fit Jr",3,C04 C06 C07,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01
+housing,"Molex 39-01-2040, 4-way Mini-Fit Jr",2,C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01
+housing,"Molex 39-01-2060, 6-way Mini-Fit Jr",2,C02 C05,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01
+terminal,Anderson 261G2-LPBK,2,C13 C14,selected,NTS-400P-SPEC 2026-03-26; PP15-45 data via search
+terminal,"FASTON 0.250 (6.3 x 0.8 mm) receptacle, 14-10 AWG, insulated or booted, MPN OPEN",1,C11,OPEN,class spec; vendor proposes MPN
+terminal,"FASTON 0.250 (6.3 x 0.8 mm) receptacle, fully insulated, 22-18 AWG, MPN OPEN",9,C05 C15 C16,OPEN,class spec; vendor proposes MPN
+terminal,"FLAG ring (tongue at 90 deg to barrel, wire leaves upward): insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 12-10 AWG, MPN OPEN",3,C11 C12 C13,OPEN,class spec; vendor proposes MPN
 terminal,JST SVH-21T-P1.1,3,C16,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
 terminal,JST SXH-001T-P0.6,4,C06 C09,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
-terminal,"M3 ring, 22 AWG, MPN OPEN",1,C03,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,"M4 ring, 2 x 18 AWG, MPN OPEN",1,C17,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,"M4 ring, 22 AWG, MPN OPEN",1,C03,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,"M8 ring, 10 AWG, MPN OPEN",1,C14,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,"M8 ring, 10 AWG, MPN OPEN, 90 deg",1,C12,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,"M8 ring, 18 AWG, MPN OPEN",1,C02,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,Molex 39-00-0038 (tin),20,C02 C04 C05 C06 C07 C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
-terminal,"bootlace ferrule, 10 AWG, MPN OPEN",2,C10 C12,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,unselected (lid part open),7,C07 C16 C17,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-wire (mm),"10 AWG 105C fine-strand, black",430,C12 C14,PROVISIONAL length,harnesses.md s3
-wire (mm),"10 AWG 105C fine-strand, red",840,C10 C11 C13,PROVISIONAL length,harnesses.md s3
-wire (mm),"18 AWG 105C thin-wall, OD <= 1.85 mm, black",340,C02,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"18 AWG 105C thin-wall, OD <= 1.85 mm, red",135,C02,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"18 AWG 105C thin-wall, OD <= 1.85 mm, red / white stripe",110,C02,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"18 AWG 105C thin-wall, OD <= 1.85 mm, yellow / red stripe",150,C05,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"18 AWG UL1015 105C, black",600,C15 C16,PROVISIONAL length,harnesses.md s3
-wire (mm),"18 AWG UL1015 105C, green",1190,C15 C16 C17,PROVISIONAL length,harnesses.md s3
-wire (mm),"18 AWG UL1015 105C, white",600,C15 C16,PROVISIONAL length,harnesses.md s3
-wire (mm),"20 AWG 105C, OD <= 1.85 mm, yellow",160,C05,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"20 AWG 105C, OD <= 1.85 mm, yellow / black stripe",160,C05,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, black",310,C07,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, black (orange tag)",280,C08,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, blue",310,C07,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, brown",170,C06,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, orange",140,C08,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, red (orange tag)",140,C08,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, white",170,C06,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, green/yellow",150,C03,PROVISIONAL length,harnesses.md s3
+terminal,Molex 39-00-0038 (tin),20,C02 C04 C05 C06 C07 C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; Active on DigiKey 2026-12-01
+terminal,"TE 62253-2 FASTON 250 PIGGYBACK receptacle, 14-10 AWG, uninsulated (fit insulating boot)",1,C10,selected,TE product page (search 2026-12-03); insulation range and A not read
+terminal,"insulated bootlace ferrule, 6 mm2 (10 AWG), MPN OPEN",2,C10 C12,OPEN,class spec; vendor proposes MPN
+terminal,"ring: insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 12-10 AWG, MPN OPEN",1,C14,OPEN,class spec; vendor proposes MPN
+terminal,"ring: insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 22-18 AWG, MPN OPEN",3,C02,OPEN,class spec; vendor proposes MPN
+terminal,"ring: insulated nylon, tinned Cu, closed barrel, M3 hole, 22-18 AWG, MPN OPEN",1,C03,OPEN,class spec; vendor proposes MPN
+terminal,"ring: insulated nylon, tinned Cu, closed barrel, M4 hole, 16-14 AWG (2 x 18 AWG in one barrel), MPN OPEN",1,C17,OPEN,class spec; vendor proposes MPN
+terminal,"ring: insulated nylon, tinned Cu, closed barrel, M4 hole, 22-18 AWG, MPN OPEN",1,C03,OPEN,class spec; vendor proposes MPN
+terminal,"unselected, lid part OPEN (C07 BTN)",1,C07,OPEN,class spec; vendor proposes MPN
+terminal,"unselected, lid part OPEN (C07 GND)",1,C07,OPEN,class spec; vendor proposes MPN
+terminal,"unselected, lid part OPEN (C17 PE inlet)",1,C17,OPEN,class spec; vendor proposes MPN
+terminal,"unselected, lid part OPEN (C17 PE outlet)",1,C17,OPEN,class spec; vendor proposes MPN
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, black",940,C02 C15 C16,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, green",1190,C15 C16 C17,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, red",135,C02,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, red / white stripe",110,C02,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, white",600,C15 C16,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, yellow / red stripe",150,C05,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1569 20 AWG, 300 V 105 C PVC, OD 1.8 +/-0.1, yellow",160,C05,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 20 AWG, 300 V 105 C PVC, OD 1.8 +/-0.1, yellow / black stripe",160,C05,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, black",310,C07,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, black (orange tag)",280,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, blue",310,C07,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, brown",170,C06,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, green/yellow",150,C03,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, orange",140,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, red (orange tag)",140,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, white",170,C06,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45), black",430,C12 C14,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45), red",840,C10 C11 C13,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
