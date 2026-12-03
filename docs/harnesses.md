@@ -196,3 +196,4 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/t
 
 
 - 2026-12-03 (pcb DFM min-length check): ordered lengths re-cut so route + terminal datum offsets (27–40 mm ⚠️ several estimated) + 10 mm slack ≤ ordered minimum. "Model + 50" was not enough.
+- **C04 GV14 coil (2026-12-03, Chris MB-18 "Contactor coil, you own that"):** no consignment. pcb C04 rev M: J4 Mini-Fit Jr 2-pin + 2 × 22 AWG, 130 +10/−0, joined to the GV14's own leads (cut to 175 mm) with **2 × TE Raychem CWT-9002 SolderSleeve** (heat gun, no iron; CWT-9001 if the GV14 leads are 24 AWG). Splice point ≈ 80 mm from J4 along w_h3_coil (≈ 141 mm from the GV14, see model path). Buy 4 sleeves (2 spare).
