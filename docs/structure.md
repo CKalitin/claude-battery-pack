@@ -104,3 +104,9 @@ Reading [calc]: the floor alone yields at ≈ 2.9 g on its side (fe_side2). Two 
 
 ## Deck 2 with its rear posts moved (D54, 2026-12-01, FE)
 `cad/analysis/mount/fe_deck2_posts.py`: .125 G10, four posts pinned, inverter 1.1 kg ⚠️, BMS 0.35 kg ⚠️ (masses not re-read). New posts (−132, −6), (−143, 28): 1 g sag 0.12 mm, 5 g 0.61 mm, 12 MPa, first mode 55 Hz. Old post positions on the same (cut) deck: 0.15 / 0.77 mm, 14 MPa, 49 Hz. Screws, post bending and deck-1 flexibility are not modelled.
+
+## Copper tolerance stack (overnight audit 2026-12-03, copper M3) ⚠️ open
+- The Z-strap and the Tesla shunt each join a cell-referenced flange (pack± bars, hung off cells 7–8 / 1–2) to the deck-referenced bay plate. Estimated vertical stack ≈ ±1.4 mm RSS, ±3–4 mm worst case (4 copper bends at SCS ±0.015 in, copper and G10 thickness, cell height ⚠️, standoffs); horizontal ±0.8–0.9 mm against 0.2–0.33 mm hole float.
+- The Z bars are stiff (≈ 8 kN/mm at the 5191 hole, estimate): tightening the strap nuts closes any gap by loading the MRBF, the 5191 and the cell terminals.
+- Done (2026-12-03): series bars A/B/C have one round hole and three 6.6 × 9.6 slots along x.
+- Plan, to settle before the copper order: seat the strap joggle and the shunt node B 1.0 mm low and close the gap at assembly with tinned-copper shim washers; slot the strap foot hole along y; add a measure-and-shim step to the README. Alternative: a catalog laminated flexible link.

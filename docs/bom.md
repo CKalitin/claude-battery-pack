@@ -92,6 +92,9 @@
 | Cable ties 2.5 mm | | ≈ 25 | |
 ⚠️ Lengths are in the model (tower17.py, bay17.py); this table counts them, it is not yet a purchasing list with lengths and grades.
 
+### Bend direction for the three bent copper parts (audit copper M4)
+SCS takes 2D DXFs and the bend direction is chosen in their 3D preview at checkout; the wrong choice makes a mirror-image part. For bus_pack_pos, bus_pack_neg and strap_main, upload the per-part bent STEP from the model (export it from the assembly STEP, part by part) instead of the DXF, and check the preview against the render. ⚠️ per-part STEP export not yet scripted.
+
 ### 3a. Fastener buy lengths (overnight audit 2026-12-03, independent reviewer; joint table in docs/reviews/audit-assembly.md)
 Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1 d into a tapped part. ⚠️ = depends on an unread maker dimension.
 
