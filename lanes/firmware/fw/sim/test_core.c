@@ -375,6 +375,10 @@ int main(void) {
       CHECK("max cell 3.56 V (over the 3.55 V start limit, under O1): charging doesn't start", !p.chg_on);
       x.cell_mv[0] = 3500; RUN(1000); CHECK("3.50 V: starts", p.chg_on); }
 #undef RUN
+    { pc_t p; pc_init(&p); p.state = PC_PRECHARGE; p.t_state = 0; p.t_pump = 0;   /* mutation run 10 survivor: an outside source appearing during precharge */
+      pc_in_t x = {.now_ms = 500, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13700, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1};
+      pc_out_t o = pc_step(&p, &x);
+      CHECK("PRECHARGE with LOAD+ 0.5 V above B+ (outside source): not done, GV14 not driven", p.state != PC_CLOSING && !(o.outs & OUT_GV14_EN)); }
     /* 20. D2 LOAD_P bleed fitted (pcb, rev C hand-fit) */
     { pc_t p; pc_init(&p); pc_bus_charged(&p, 0);   /* mutation run 9 survivor: an off press that aborts a close must count as an open for the D2 1 s rule */
       pc_in_t x = {.now_ms = 10000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 0, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1, .loadp_bleed = true, .x2_low = false};
