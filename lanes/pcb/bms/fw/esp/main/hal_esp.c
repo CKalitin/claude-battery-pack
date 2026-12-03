@@ -198,5 +198,11 @@ st_hal_t hal_esp(void) {
     ESP_ERROR_CHECK(spi_bus_initialize(SPI3_HOST, &b2, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI3_HOST, &d2, &s_sh));
     s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy));
     adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1}; ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &s_adc)); cal_init(); brown_init();
-    st_hal_t h = {NULL, h_otp, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button, h_inv, h_led, h_shunt, h_shutdown}; return h;
+    st_hal_t h = {NULL, h_otp, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button,
+#if CONFIG_BMS_K1101_FITTED
+                  h_inv,
+#else
+                  NULL,                                                  /* K1101 not fitted (PCB-19): V1 stays not_tested, nothing latches */
+#endif
+                  h_led, h_shunt, h_shutdown}; return h;
 }

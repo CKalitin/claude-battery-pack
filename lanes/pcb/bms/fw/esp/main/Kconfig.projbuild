@@ -12,4 +12,10 @@ config BMS_AP_CHANNEL
     int "Soft-AP channel"
     range 1 13
     default 6
+config BMS_K1101_FITTED
+    bool "K1101 (inverter remote relay) is fitted"
+    default n
+    help
+        Rev C boards ship with K1101 left off (PCB-19, Chris hand-fits it). With it off, the self-test must not drive
+        INV_SET/RESET or run check V1, or V1 would latch E_INV and block the contactor. Turn this on after fitting K1101.
 endmenu

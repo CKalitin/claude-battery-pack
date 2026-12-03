@@ -153,6 +153,8 @@ int main(void) {
       if (st_retry_precharge(&k, &x) || q.set_calls != p0 || x.r[ST_P1] != ST_NOT_TESTED) { fails++; puts("FAIL retry while a run-time fault is latched"); } }
     { B q = good(); st_report_t x; st_hal_t k = H(&q); k.led = NULL; st_boot(&k, &x); int p0 = q.set_calls; n++;   /* no LED board: P4L stays untested, the P results alone must stop a re-run */
       if (x.r[ST_P3] != ST_PASS || st_retry_precharge(&k, &x) || q.set_calls != p0) { fails++; puts("FAIL retry after a tested pair (no LED)"); } }
+    { B q = good(); q.inv_stuck = 1; st_report_t x; st_hal_t k = H(&q); k.inv_command = NULL; st_boot(&k, &x); n++;   /* K1101 not fitted (PCB-19): no V1, no latch, close still allowed */
+      if (x.r[ST_V1] != ST_NOT_TESTED || x.latched || !st_close_allowed(&k, &x)) { fails++; puts("FAIL K1101 absent must leave V1 untested and close allowed"); } }
     { B q = good(); q.q801 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); int p0 = q.pulses; n++; if (st_retry_precharge(&k, &x) || q.pulses != p0) { fails++; puts("FAIL retry after a boot failure"); } }
     { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); st_cmd_t a = idle; a.bq_alert = true; st_monitor(&k, &x, a); n += 4; int bad = 0;
       q.cell0 = 2900; bad += st_clear_checked(&k, &x, true) || !x.latched;                  /* UV not recovered */
