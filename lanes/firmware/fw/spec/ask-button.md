@@ -1,50 +1,69 @@
 # Draft issue (not yet posted): lid button meanings
+Review 1 (firmware-ask-button-review, 2026-12-03): FIX FIRST; all 6 corrections and 4 gaps applied below. Needs a fresh check before posting.
 
 ## --issue
-The pack has one lid button, and three design documents give it different meanings (one says a long press turns the pack off, another says a long press clears a fault, a third says one press turns the whole pack on including the contactor). The firmware needs one fixed set of meanings before the first bench close, because the button is the only way to close the contactor and the only way to clear a latched fault.
+The pack has one lid button, and three design documents give it different meanings: one says a long press turns the pack off, one says a long press clears a fault, and the board notes say one press turns the whole pack on, contactor included. The firmware needs one fixed set before the first bench close (bring-up step 23), because the button closes the contactor and clears most latched faults.
 
 ## --question
 How should the lid button work?
 
 ## --option
-A: One press = on. The press that wakes the pack also closes the contactor once the boot self-test passes (a few seconds ⚠️ not timed). While on: a short press opens the contactor (pack stays awake, Wi-Fi up); hold 3 s = clear a latched fault; hold 10 s = whole pack off (contactor opens first, then the BMS shuts down to < 1 mA).
-B: Wake, then press again. The waking press only wakes the BMS and runs the self-test; a second short press closes the contactor. Short press while closed opens it; hold 3 s clears a fault; hold 10 s = off. One extra press, nothing closes without a press made after the self-test result is known.
-C: Minimal. Short press toggles the contactor (close/open); hold 10 s = off. Latched faults clear only by switching the pack off and on again (no 3 s hold).
+A: One press = on. The press that wakes the pack also closes the contactor once the boot self-test passes.
+B: Wake, then press again. The waking press only wakes the pack and runs the self-test; a second short press closes the contactor.
+C: Minimal. A short press toggles the contactor; hold 10 s = off; latched faults clear only by switching off and on.
 
 ## --recommend
 B
 
 ## --why
-B never closes the contactor on a press made before the self-test has finished, so a fault found at boot can't race a close, and the 3 s / 10 s holds keep clearing a fault and switching off as separate, deliberate actions. It costs one extra press compared with A.
+B makes you press deliberately once you can see the self-test result and know whether a load is plugged in, and it matches the existing rule that nothing closes without a fresh press (R1a). The cost is one extra press, including when you plug in the charger (2 presses).
 
 ## --context
-What it is
-- The lid button (J8, momentary, gold contacts) wakes the BQ76952 from SHUTDOWN through TS2 and is also read by the ESP32 (GPIO12).
-- It is the only way to close the contactor: nothing over Wi-Fi can close it (spec rule; separate question).
+What the button is
+- The lid button (J8 on pcb's board notes; the firmware header still says J208 ⚠️, to be renamed J8) wakes the BMS chip from its off state and is read by the ESP32.
+- Proposed: only the button closes the contactor, never Wi-Fi. That is a separate question (Q-2), ⚠️ not decided.
 - Wake is button-only: plugging in the charger does nothing until the button is pressed (your decision D33, 2026-11-27).
+- Off draw: ≈ 6 µA (BMS chip 1 µA + insulation-monitor divider 4.6 µA, v14 notes §9a) ⚠️ not measured.
+- Boot self-test: budget under 5 s (self-test spec §5) ⚠️ not yet measured.
+
+What each press does, per option
+| Press | A | B (recommended) | C |
+|---|---|---|---|
+| Waking press | wake, self-test, then close if it passes | wake and self-test only | wake and self-test only |
+| Short, ready | (pack already closed) | close the contactor, and show the last fault for 5 s | close the contactor |
+| Short, closed | open the contactor (pack stays awake, Wi-Fi up) | open the contactor | open the contactor |
+| Short, fault | show the last fault for 5 s | show the last fault for 5 s (never closes) | nothing |
+| Hold 3 s, fault | clear the latched fault | clear the latched fault | (no such press) |
+| Hold 3 s, ready, precharge untested | close anyway (your override, B31) | close anyway (B31) | close anyway (B31) |
+| Hold 10 s | open first, then off, in one hold | open first, then off, in one hold | open first, then off |
+| Charger plugged in | 1 press | 2 presses | 2 presses |
+
+- "Show the last fault" exists today (self-test spec §6): on the console and the /status page.
+- B31 is your 2026-11-30 decision: "no contactor close without Chris's override when precharge can't be tested". The 3 s hold means "clear" in a fault and "override" only when the self-test says the precharge was not tested; the two never overlap.
+- C's cost: with no 3 s clear, clearing a fault means hold 10 s, then press again to wake, then press to close. An under-voltage latch still needs every cell ≥ 3.00 V.
 
 Where the documents disagree
 - v14 design notes §9a: "One press = pack on" (wake → self-check → precharge → contactor closed), and "A long press tells the BQ76952 to enter SHUTDOWN, which is pack off."
-- pcb's board intent (intent.md J8 row): "long press = off".
-- The self-test spec (selftest-spec.md §5): "A latched fault needs a button long-press".
-- The firmware today (bench build only): option B, with 1.5 s / 3 s / 10 s press classes.
+- pcb's board notes (intent.md J8 row): "long press = off".
+- The self-test spec (§5): "A latched fault needs a button long-press or a command".
+- The firmware today (bench build only) is close to B, except that a 10 s hold while closed only opens the contactor; a second 10 s hold switches off.
 
 Timing (all ⚠️ defaults, easy to change)
 | Press | Length |
 |---|---|
 | short | 30 ms – 1.5 s |
 | (nothing) | 1.5 – 3 s, a gap so a press is never misread |
-| clear | 3 – 10 s |
+| clear / override | 3 – 10 s |
 | off | 10 – 30 s, acts on release |
 | ignored | > 30 s (stuck button or shorted lead) |
 
 What every option keeps
-- A fault that latched is never cleared by a short press.
-- E_X2 (the coil energised with nothing commanding it) never clears by button, only by a power cycle.
+- A short press never clears a latched fault.
+- Today only the button clears a latched fault (clearing from the web page is a separate question, Q-3 ⚠️ not decided). E_X2 (the contactor coil powered with nothing commanding it) clears only by a power cycle.
 - An under-voltage latch clears only with every cell ≥ 3.00 V.
-- "Off" always opens the contactor first (relay, then inverter, then contactor), then shuts the BMS down.
+- "Off" always opens in order: charger relay, then inverter, then contactor; then the BMS switches off.
 
 What happens after your answer
-- A or B: firmware set to match (A needs one change: close after a passing self-test on the waking press); the three documents updated; pcb told.
-- C: the 3 s clear is removed; the docs say faults clear by power cycle.
+- A or B: firmware set to match (B: the 10 s hold becomes open-then-off in one hold; A also: close after a passing self-test on the waking press); the three documents updated; pcb told.
+- C: the 3 s clear is removed; the docs say faults clear by a power cycle.
 - Deadline: before the first bench close (bring-up step 23).
