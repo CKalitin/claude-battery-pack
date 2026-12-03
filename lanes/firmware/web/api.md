@@ -23,8 +23,13 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
 }
 ```
 
-## `GET /api/history?s=3600`
-Ring buffer of 1-minute means (V, I, min/max cell, max temp, SOC) for the last 24 h. Columnar arrays, to keep it small.
+## `GET /api/history?s=600`
+Means over **10 s** for `s` ≤ 600 (the last 10 min, 60 points) or over **1 min** otherwise (up to 24 h, 1440 points); `s` is clamped to 10 … 86400. Columnar, oldest first, streamed in chunks. Display only: no safety decision reads it. RAM 18 kB (`fw/core/pc_hist.c`, host test `sim/test_hist` 6/0).
+```json
+{"period_s": 10, "t": [107280, 107290], "v": [13.70, 13.71], "i": [18.0, 17.9],
+ "cell_min_mv": [3290, 3290], "cell_max_mv": [3310, 3310], "temp_max": [24.1, null]}
+```
+`t` = start of each period, s since boot; `i` + = discharge; `temp_max` = hottest valid cell NTC, null when none was valid. The newest, unfinished period is not included. No SOC column until there is an estimator. The page backfills its 10-minute power chart from it on load.
 
 ## Existing (fw/selftest/st_web.c)
 `/status` (self-test report), `/log` (NVS fault log), `POST /selftest`. `/api/live` will take the place of `/status` for the dashboard. `/status` stays for bring-up.

@@ -35,6 +35,7 @@ static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #include "pack_core.h"
 #include "pc_temp.h"
 #include "pc_live.h"
+#include "pc_hist.h"
 #ifdef CONFIG_BMS_LOADP_BLEED
 #define LOADP_BLEED true
 #else
@@ -50,6 +51,7 @@ static pc_t s_core; static uint8_t s_core_outs; static int64_t s_core_t_cmd;    
 static bool s_bq_dsg, s_bq_chg, s_bq_any = true;                                      /* bq_any starts true until the first Safety Status read (review m2) */
 static uint32_t s_alert_read;                                                          /* ALERT count at the last Safety Status read */
 static bool s_pumping;
+static pc_hist_t s_hist; static SemaphoreHandle_t s_hx; static uint32_t s_hist_last_s = UINT32_MAX;   /* /api/history, own lock: the safety tick never waits on it */
 static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs_pub;   /* copies for /api/live, under s_mx */                                               /* latest Safety Status class, from the loop below */
 #define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
 static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
@@ -75,7 +77,16 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     s_pumping = pre;
     if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
     const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); if (own != s_core_outs) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
+    if (ok && sh && now_ms() / 1000 != s_hist_last_s && s_hx && xSemaphoreTake(s_hx, 0) == pdTRUE) {   /* one sample a second; skipped while /api/history streams */
+        int mn = x.cell_mv[0], mx = x.cell_mv[0], tm = PC_HIST_NONE; for (int i = 1; i < 4; i++) { if (x.cell_mv[i] < mn) mn = x.cell_mv[i]; if (x.cell_mv[i] > mx) mx = x.cell_mv[i]; }
+        for (int i = 0; i < 5; i++) if (x.cell_dc[i] != PC_T_BAD && (tm == PC_HIST_NONE || x.cell_dc[i] > tm)) tm = x.cell_dc[i];
+        s_hist_last_s = now_ms() / 1000; pc_hist_add(&s_hist, s_hist_last_s, x.stack_mv, x.current_ma, mn, mx, tm); xSemaphoreGive(s_hx);
+    }
     if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_core_in_pub = x; s_core_outs_pub = own; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
+}
+bool bms_history(uint32_t span_s, pc_emit_t emit, void *ctx) {                     /* httpd task: GET /api/history */
+    if (!s_hx || xSemaphoreTake(s_hx, pdMS_TO_TICKS(500)) != pdTRUE) return false;
+    pc_hist_json(&s_hist, now_ms() / 1000, span_s, emit, ctx); xSemaphoreGive(s_hx); return true;
 }
 size_t bms_live(char *o, size_t n) {                                                   /* httpd task: GET /api/live (web/api.md) */
     static pc_t p; static pc_in_t in; pc_live_extra_t x = {0}; static st_report_t r;
@@ -87,6 +98,7 @@ size_t bms_live(char *o, size_t n) {                                            
 }
 #else
 size_t bms_live(char *o, size_t n) { return (size_t)snprintf(o, n, "{\"error\":\"core off: build with CONFIG_BMS_CORE_BENCH\"}"); }
+bool bms_history(uint32_t span_s, void (*emit)(void *, const char *, size_t), void *ctx) { static const char e[] = "{\"period_s\":10,\"t\":[],\"v\":[],\"i\":[],\"cell_min_mv\":[],\"cell_max_mv\":[],\"temp_max\":[]}"; (void)span_s; emit(ctx, e, sizeof e - 1); return true; }
 #endif
 
 size_t bms_status(char *o, size_t n) { xSemaphoreTake(s_mx, portMAX_DELAY); size_t k = st_status_json(&s_pub, &s_info, o, n); xSemaphoreGive(s_mx); return k; }
@@ -108,7 +120,7 @@ void app_main(void) {
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     st_code_t logged; boot_test(&h, &r, &logged);
 #if CONFIG_BMS_CORE_BENCH
-    pc_init(&s_core); pc_bus_charged(&s_core, now_ms());                          /* P3 charged LOAD+: not a weld (core guard 6) */
+    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); pc_hist_init(&s_hist); s_hx = xSemaphoreCreateMutex();                          /* P3 charged LOAD+: not a weld (core guard 6) */
 #endif
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
     int64_t t0 = esp_timer_get_time();                                         /* last precharge or contactor command: the E_WELD grace counts from here */

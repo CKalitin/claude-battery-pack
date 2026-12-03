@@ -254,7 +254,16 @@ async function tick() {
   setTimeout(tick, 1000);
 }
 if (MOCK) for (let k = 0; k < 240; k++) { const d = mock(); hist.push(d.v * d.i); }
-m.t = 0; tick(); addEventListener("resize", draw);
+// the chart starts from the pack's own 10 s history (each point repeated over its 10 s), so a reload doesn't empty it
+async function backfill() {
+  try { const ac = new AbortController(), to = setTimeout(() => ac.abort(), FETCH_MS);
+    const r = await fetch("/api/history?s=600", {cache: "no-store", signal: ac.signal}); clearTimeout(to); if (!r.ok) return;
+    const d = await r.json(), n = Array.isArray(d.t) ? d.t.length : 0, rep = num(d.period_s) && d.period_s > 0 && d.period_s <= 60 ? d.period_s : 10;
+    for (let k = 0; k < n; k++) if (num(d.v[k]) && num(d.i[k])) for (let j = 0; j < rep; j++) hist.push(d.v[k] * d.i[k]);
+    while (hist.length > 600) hist.shift(); draw();
+  } catch (e) { /* no history: the chart fills from live data */ }
+}
+m.t = 0; (MOCK ? Promise.resolve() : backfill()).then(tick); addEventListener("resize", draw);
 </script>
 </body>
 </html>

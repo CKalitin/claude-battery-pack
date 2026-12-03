@@ -2,6 +2,7 @@
    The bodies come from ../selftest/st_web.c (host-tested); main.c owns the report and runs a requested self-test in its own task. Not run on hardware. */
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "esp_err.h"
 #include "esp_event.h"
 #include "esp_http_server.h"
@@ -11,6 +12,7 @@
 size_t bms_status(char *o, size_t n);
 size_t bms_log(char *o, size_t n);
 size_t bms_live(char *o, size_t n);
+bool bms_history(uint32_t span_s, void (*emit)(void *, const char *, size_t), void *ctx);
 extern const char dash_start[] asm("_binary_index_html_start"), dash_end[] asm("_binary_index_html_end");   /* web/dashboard/index.html, EMBED_TXTFILES */
 int bms_request_selftest(const char **why);                                 /* 0 = queued */
 #define AP_PLACEHOLDER "CHANGE-ME-bms-pw"                                   /* sdkconfig.defaults; ⚠️ must be changed with menuconfig before the board leaves the bench */
@@ -24,6 +26,22 @@ static esp_err_t send(httpd_req_t *q, size_t k) {
 static esp_err_t h_status(httpd_req_t *q) { return send(q, bms_status(s_buf, sizeof s_buf)); }
 static esp_err_t h_log(httpd_req_t *q) { return send(q, bms_log(s_buf, sizeof s_buf)); }
 static esp_err_t h_live(httpd_req_t *q) { return send(q, bms_live(s_buf, sizeof s_buf)); }
+typedef struct { httpd_req_t *q; char b[1024]; size_t n; bool err; } chunk_t;    /* /api/history streams in 1 kB chunks */
+static void chunk_emit(void *c, const char *s, size_t n) {
+    chunk_t *k = c; if (k->err) return;
+    if (k->n + n > sizeof k->b) { k->err = httpd_resp_send_chunk(k->q, k->b, (ssize_t)k->n) != ESP_OK; k->n = 0; }
+    if (n > sizeof k->b) { k->err = k->err || httpd_resp_send_chunk(k->q, s, (ssize_t)n) != ESP_OK; return; }
+    memcpy(k->b + k->n, s, n); k->n += n;
+}
+static esp_err_t h_hist(httpd_req_t *q) {
+    char qs[32] = "", v[12] = ""; uint32_t span = 600;
+    if (httpd_req_get_url_query_str(q, qs, sizeof qs) == ESP_OK && httpd_query_key_value(qs, "s", v, sizeof v) == ESP_OK) { long s = strtol(v, NULL, 10); span = s < 10 ? 10 : s > 86400 ? 86400 : (uint32_t)s; }
+    httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
+    static chunk_t k; k.q = q; k.n = 0; k.err = false;                       /* one httpd task: never two at once */
+    if (!bms_history(span, chunk_emit, &k)) { httpd_resp_set_status(q, "503 Service Unavailable"); return httpd_resp_sendstr(q, "{\"error\":\"busy\"}"); }
+    if (k.n && !k.err) k.err = httpd_resp_send_chunk(q, k.b, (ssize_t)k.n) != ESP_OK;
+    return httpd_resp_send_chunk(q, NULL, 0);
+}
 static esp_err_t h_dash(httpd_req_t *q) {                                   /* the dashboard page: self-contained, no outside requests */
     httpd_resp_set_type(q, "text/html; charset=utf-8"); httpd_resp_set_hdr(q, "Cache-Control", "no-cache");
     return httpd_resp_send(q, dash_start, (ssize_t)(dash_end - dash_start - 1));   /* EMBED_TXTFILES adds a 0 terminator */
@@ -52,7 +70,7 @@ void web_start(void) {                                                       /* 
     httpd_config_t c = HTTPD_DEFAULT_CONFIG(); c.stack_size = 6144; httpd_handle_t s = NULL;
     if ((e = httpd_start(&s, &c)) != ESP_OK) { printf("http: %s\n", esp_err_to_name(e)); return; }
     const httpd_uri_t u[] = {{.uri = "/status", .method = HTTP_GET, .handler = h_status}, {.uri = "/log", .method = HTTP_GET, .handler = h_log}, {.uri = "/selftest", .method = HTTP_POST, .handler = h_selftest},
-                            {.uri = "/api/live", .method = HTTP_GET, .handler = h_live}, {.uri = "/", .method = HTTP_GET, .handler = h_dash}};
+                            {.uri = "/api/live", .method = HTTP_GET, .handler = h_live}, {.uri = "/api/history", .method = HTTP_GET, .handler = h_hist}, {.uri = "/", .method = HTTP_GET, .handler = h_dash}};
     for (size_t i = 0; i < sizeof u / sizeof *u; i++) httpd_register_uri_handler(s, &u[i]);
     printf("wifi: AP \"%s\" up, http://192.168.4.1/ (dashboard), /status\n", CONFIG_BMS_AP_SSID);
 }
