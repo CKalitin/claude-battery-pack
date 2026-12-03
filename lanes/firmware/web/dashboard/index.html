@@ -66,7 +66,7 @@ body.fault .state{color:var(--red)}
 @keyframes blink{50%{opacity:.25}}
 .cell .mv{margin-top:10px;font-size:15px}
 .cell .dev{font-size:13px;color:var(--dim)}
-.cell.lo .mv{color:var(--red)}.cell.lo .dev::after{content:" min";font-size:11px}
+.cell.lo .mv{color:var(--text);font-weight:700}.bar.low~.mv{color:var(--red)}.cell.lo .dev::after{content:" min";font-size:11px}
 .spread{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--dim)}
 
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -216,7 +216,7 @@ function render(d) {
     });
     $("spread").textContent = Math.round((hi - lo) * 1000);
     $("bal").textContent = bal.some(x => x) ? "balancing" : "\u00a0";
-  } else { $("cells").textContent = "no cell data"; $("spread").textContent = "\u2014"; }
+  } else { $("cells").innerHTML = '<div style="grid-column:1/-1;color:var(--dim)">no cell data</div>'; $("spread").textContent = "\u2014"; }
 
   const node = (id, on, txt) => { $(id).className = "node" + (on ? " on" : ""); $(id).querySelector("span").textContent = txt; };
   node("n-ac", d.ac === true, d.ac === true ? "present" : d.ac === false ? "none" : "\u2014");
