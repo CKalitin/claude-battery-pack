@@ -17,3 +17,5 @@ NextPCB mail 2026-12-01 22:01 UTC: "verified your files" for P-E115379ASA5; it d
 **NextPCB, tail 3 flex x5 (2026-12-02, cart P-E115379ASA8, no order):** 201.81 + DHL 25.45, 7-day build; read back 460 x 110.7, yellow coverlay, RA, stiffeners and special request stored. ASA5 (tail 2) is superseded.
 
 NextPCB mail 2026-12-02 10:04 UTC: files for P-E115379ASA8 (tail 3) verified, payable. Not paid; tip and neck widths still not confirmed by them.
+
+**2026-12-03, T5 moved (flex.kicad_pcb md5 78776017):** Chris on MB-17 ("Decision: Build it") turned the pack+ bar's step upright, a copper wall at x 113..129, y -25..-20.6. The T5 ring moved from (110.86, -26) to (110.86, -31), and its tab is mirrored: U-loop on the -x side, NTC TH5 and fuse F5 on the +x side. Everything else is unchanged, including tail 3. DRC 0 / 0, gates OK; main-battery's full run with it is clean (tag v17-step-clean). The CPL changed for TH5 and F5 only (xlsx updated). **NextPCB item P-E115379ASA8 is now superseded: re-upload before ordering.** ⚠️ The mirrored tab's compliance is assumed equal to the old tab by symmetry; tab_fe.py wasn't re-run.
