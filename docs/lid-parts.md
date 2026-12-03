@@ -141,3 +141,11 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 - **Button:** leads soldered, no receptacles: 30 mm.
 - No panel screws and no lid clinch nuts any more (all three snap in).
 - **Lid PE bond (audit F4):** PEM FH-M3-10 flush stud pressed by SCS before coating at (118, 0), internal-tooth washer, ring, M3 nyloc inside; green/yellow jumper to the PE lug (third tail on the A3 PE barrel). ⚠️ SCS flush-stud hole and spec unread (3.0 mm assumed). Body halves bond through the chased tab threads to the bare plates; bench bond test on all three.
+
+## Independent lid review (2026-12-03, docs/reviews/review-lid-2026-12-03.md): fixes
+- **B1:** the outlet body (live FASTONs) was 1.76 mm from the bare 5191 output-stud tip; the clearance check never included the lid connectors. Outlet moved to x 147.5 (≥ 6 mm from the stud tip and the strap-top nut); `panel_inlet` / `panel_outlet` are now in the mains clearance set.
+- **M1:** makers' cutouts are +0.2 / −0; cut nominal + 0.3 so 0.10–0.25 mm of coat still leaves ≥ nominal.
+- **M2: inlet now Schurter 1061, 6162.0010** (panel 1.6–2.0 mm, cutout 29.6 × 19.4 +0.2, E 28.9 mm, $3.11, 2,136 in stock at DigiKey). The 6010 latches are a fixed thickness and would rattle on a 1.70–1.85 mm lid. ⚠️ outlet's 1.8 mm max can be exceeded: scrape the inside-face coat around the outlet cutout, measure.
+- **M3:** L and N tabs are side by side; the inlet is turned so both flag receptacles exit +y. pcb: flag receptacle per C15 (the reviewer names TE 2299280-1 POD-LOK as an alternative).
+- **M4:** lid PE bond: one description: SCS PEM FH-M3-10 flush stud at (124, 22) in the lid (OK in 5052 .063, 8.95 mm to the nearest edge), star washer, ring, M3 nyloc; green/yellow lead `w_a3_pe_lid` from the PE splice barrel beside the PE lug, modelled. The (118, 0) location above is superseded.
+- **M5: button:** gold-contact code is **PV1F240SSG** (E-Switch configurator) but no distributor stock found. Open: pcb adds wetting (capacitor discharge) on J208, or order SSG from E-Switch. Until settled, PV1F240SS stays in the BOM ⚠️ dry-circuit risk.

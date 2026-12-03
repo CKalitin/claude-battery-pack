@@ -95,7 +95,7 @@ Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1
 | Lid to body | M3 × 6 + M3 washer into body clinch nuts (SCS S-M3-0) | 6 | lid skirt holes Ø4.5 float |
 | Front / rear plates | M4 × 8 button + M4 washer into the tapped body tabs (chase threads after powder coat, 1.0 N·m max) | 12 | plate holes Ø5.5 float |
 | PE lug (front +y top) and IMD ring (rear −y top) | M4 × 12 button + washer + star washer + DIN 934 nut, steel | 2 | |
-| Lid panels | **M3 × 8** into lid clinch nuts (SCS S-M3-0) | 4 | ×4 gave 0.4 mm engagement |
+| Lid PE bond | SCS PEM FH-M3-10 flush stud (in the SCS quote) + M3 internal-tooth washer + M3 nyloc | 1 | lid parts snap in: no panel screws or lid clinch nuts |
 | LED board | M3 × 12 into 10 mm F-F standoff | 4 | |
 | LED standoff → end plate | M3 M-F 10 mm standoff | 4 | joint had no fastener |
 | Node A | DIN 6921 M8 × 20 + washer + DIN 934 | 1 | |
