@@ -1,0 +1,110 @@
+# Firmware lane: map of what exists (2026-12-03)
+
+Owner: **firmware** agent (Chris, 2026-12-03: owns all firmware, safety-critical firmware included, plus the software and web GUI).
+- `fw/`: ESP32-S3 firmware (moved from `lanes/pcb/bms/fw` on 2026-12-03, agreed with pcb).
+- `web/`: telemetry dashboard and host-side tools (empty so far).
+- Hardware facts (pins, BQ76952 OTP, drivers, IMD, LED link) belong to **pcb**: firmware asks, never guesses.
+- Plan: issue FW-1. Requests: `requests.md`. Status: `STATUS.md`.
+
+**Nothing below has run on hardware.** "Tested" means the host model (`fw/selftest/test_host.c`) and the mutation run, and both were written from the same spec as the code. Re-checked 2026-12-03: `make && ./test_host` gives 168 checks, 0 failures.
+
+## 1. The board the firmware runs on
+- BMS rev C. Gerbers are rev B copper with the layout A connector move. Cart only, not ordered.
+- ESP32-S3-WROOM-1U-N8: 8 MB flash, no PSRAM, Wi-Fi with a U.FL antenna.
+- BQ7695204 AFE on SPI with CRC. Tesla shunt on SPI through a TXU0304, 5 V.
+- Rev C ships with **K1101 not fitted** (the inverter latching relay). Chris hand-fits it. Firmware flag `CONFIG_BMS_K1101_FITTED`, default off.
+
+| Function | Hardware | Firmware's part | Hardware doc (pcb) |
+|---|---|---|---|
+| Contactor GV14 | 2 low-side FETs in series: GPIO41 GV14_EN **AND** BQ DDSG | close and open decisions; X2 sense | parts/gv14-driver.md |
+| Precharge | 2 P-FETs: PRE_EN1 (GPIO46) + AC-coupled PRE_PUMP (GPIO44). Hardware limit ≤ 1 s | sequence; "done" = BQ PACK ≥ B+ − 1 V | parts/precharge-fets.md |
+| Charger relay | GPIO47 CHG_RLY_EN **AND** BQ DCHG | charge on/off, thermostat, full | parts/charger-relay-driver.md |
+| Inverter remote | latching relay K1101, SET GPIO21, RESET GPIO48, state on GPIO13 | inverter off at 2.75 V/cell | parts/inverter-remote.md |
+| Cells, NTCs | BQ (4 cells, TS1, TS3, DFETOFF) + ESP ADC1 (NTC4, NTC5, board NTC) | limits, balancing, SOC | parts/bq76952.md, ntc.md |
+| Current | Tesla shunt SPI frames + OC flag (GPIO14) | coulomb count, current limits | docs/tesla-shunt.md, parts/shunt-spi-translator.md |
+| IMD | divider to GPIO1, r0 0.3125 nominal | insulation alarm after calibration | ad-dividers.md, bench 10/10a |
+| AC present | divider to GPIO9 | charger logic | interface §2 |
+| LED board | eFuse LED_EN GPIO45, FLT GPIO39, data GPIO43 (RMT); 309 pixels | SOC display; **5 W typical / 10 W peak cap** | parts/led-link.md, lanes/pcb/led/design |
+| Button | GPIO12 (wakes the BQ through TS2) | short / long / off presses | intent.md §3 J8 |
+| Wake / off | BQ_RST_SHUT GPIO16: held high ≥ 1 s = SHUTDOWN | sleep, UV latch | bench-checks I6 |
+
+Pins: `lanes/pcb/bms/design/parts/esp32-pinmap.md`. The fw README audited all 29 GPIOs against the netlist on 2026-12-02 and found them matching.
+
+## 2. What exists
+
+### 2a. Code in `fw/` (C99 and ESP-IDF 5.5; about 1,300 lines)
+| Part | Files | State |
+|---|---|---|
+| Boot self-test (selftest-spec rev B: B0-B2, G0-G4, C0-C4, P1-P4, L1, P4L, V1, I1r, R1, S1, M1, M2) | `selftest/selftest.[ch]` | **host-tested**: 168 checks, 103 mutants, 4 survive (judged redundant or equivalent) |
+| Only gate to GV14_EN: `st_close_allowed()` | selftest.c | host-tested. **No code path ever closes the contactor for use** |
+| Brown-out counter, pin polarity, two-range NTC ADC | `selftest/st_boot_aux.c` | host-tested |
+| Fault log, 32 entries in NVS | `selftest/st_log.c`, `esp/main/log_nvs.c` | logic host-tested; NVS untested |
+| SPI error rate (> 1 % over 10 s) | `selftest/st_rate.c` | host-tested |
+| Lid button state machine (short / long / off bands) | `selftest/st_button.c` | host-tested; the bands are defaults Chris hasn't confirmed ⚠️ |
+| `/status`, `/log`, `POST /selftest` JSON + guard | `selftest/st_web.c`, `esp/main/web.c` | JSON host-tested; HTTP and soft-AP only build |
+| Shunt frame parser | `selftest/shunt_proto.c` | from Chris's shunt repo; scale uncalibrated ⚠️ |
+| ESP32 HAL for the rev B pins | `esp/main/hal_esp.c` | builds with -Werror; never run |
+| BQ OTP table (42 registers) | `esp/main/otp_table.h`, made by `esp/gen_otp.py` from bq76952.md §7.3 | generated; **no OTP write code exists**, and none should run without the bench procedure |
+| Main loop | `esp/main/main.c` | boot test, 1 Hz checks, button, web. Never closes |
+
+Build: PlatformIO 6, espressif32 6.13, ESP-IDF 5.5, **Python 3.12** (`~/.venvs/pio312/bin/pio`). Copy `selftest/*.[ch]` except `test_host.c` next to the sources, use a `src/` layout with a top `CMakeLists.txt` (`project(st)`), and run it through `heavy-run`. Last build 2026-12-03: SUCCESS.
+
+### 2b. Specs and docs the firmware must follow (pcb's or main-battery's; read, don't edit)
+| Doc | What it gives firmware |
+|---|---|
+| `lanes/pcb/bms/design/selftest-spec.md` rev B | boot and run checks, reactions (E_X2, E_WELD, E_BQ, E_SPI, E_OTP, E_PUMP), reporting |
+| `lanes/pcb/bms/design/intent.md` | functions, safe states, wake and off, UV ladder, OTP mandatory (B9), USB rules |
+| `lanes/pcb/bms/design/bringup.md`, `bench-checks.md` | firmware steps 3, 4, 7-9a, 13-21; the I1-I6 interlock checks; **gate 16: refuse to close with F202 open** |
+| `lanes/pcb/bms/design/parts/esp32-pinmap.md`, `esp32-s3.md` | pins, straps, power-up glitches, ADC1 only with Wi-Fi |
+| `lanes/pcb/bms/design/parts/bq76952.md` | OTP list §7.3, RAM trial §7.2 |
+| `lanes/pcb/bms/design/parts/led-link.md`, `lanes/pcb/led/design/intent.md` | eFuse limit 2.58 A, 309 pixels, 2 A firmware cap |
+| `lanes/pcb/bms/design/decisions.md` | B8 (hardware charge stop), B9 (OTP), B10 (precharge time), B31 (button override) |
+| `docs/telemetry-ideas.md` | dashboard wish list. Chris: **"extremely beautiful"**, dark theme, red accent |
+| `docs/owner-requirements.md` | D37: **burst rating is a firmware rating** (500 A ≤ 30 s only at ≥ 30 % SOC and ≥ 10 °C) |
+| `spec/interface.md` §1-2 | voltage window, charge CV 14.2 V, charge inhibit < 2 °C, UV ladder 2.90/2.80/2.75/2.60, charger relay rules |
+| `docs/afe.md` | BQ's OCC/OCD/SCD are **off** (no SRP/SRN): over-current is fuses + firmware |
+| `docs/signal-wiring.md` | a blown inverter fuse shows as "precharge never completes" |
+| `docs/control-board-electrical.md` | mostly superseded (8S / dual-mode era); historical only |
+
+## 3. Stubs: code exists but the function doesn't work yet
+| Stub | Effect today | Needs |
+|---|---|---|
+| **ALERT polled at 1 Hz, not an interrupt, never cleared on the BQ** | **this build must never be given a close command** | GPIO ISR plus a clear-and-read sequence (TRM) |
+| IMD (M2): no stored r0, ADC not read | check stays not_tested | calibration store; bench 10a |
+| M1 60 Hz chassis check | not_tested | `on_charger` / AC sense wiring |
+| Inverter coil pulse uses a 30 ms task delay, not a hardware timer | timing unbounded | one-shot timer |
+| SH_OC polarity unknown | S1 OC flag meaning unknown | pcb / bench 11 |
+| 3V3 check | always "ok" (rev B has no 3V3 ADC) | hardware: none on rev C |
+| BQ device number and data-memory CRC | not checked | read once at bring-up, then pin it |
+| B2 NTC spread < 10 K | not implemented | common °C scale |
+| LED code set (spec §7) | faults shown on console and `/status` only | LED-board protocol and font |
+| Button bands | defaults | Chris (three meanings: intent "long = off", spec 1.5 "long = clear fault", B31 "held = precharge override") |
+| Wi-Fi password | placeholder `CHANGE-ME-bms-pw` | real one in local `sdkconfig`, never in git |
+
+## 4. Missing: no code and no spec
+The boot self-test is all that exists. **There is no firmware that runs the pack.**
+
+| # | Missing | Safety? | Notes |
+|---|---|---|---|
+| M1 | **Runtime safety spec**: state machine (SLEEP → BOOT_TEST → READY → PRECHARGE → CLOSED → FAULT), close and open rules, cell limits, fault table | **yes** | selftest-spec covers the boot test only |
+| M2 | Contactor close sequence: precharge → LOAD+ check (incl. bench gate 16, open F202) → close → verify X2 and current | **yes** | B31 override |
+| M3 | Cell limits in firmware: 2.90 V off, 2.75 V inverter off, OV and temperature, charge inhibit < 2 °C, burst and continuous current per D37 (EVE Tables 12-13) | **yes** | ⚠️ how firmware limits current: it can only open the GV14 or turn the inverter off; the SB175 DC out has no other limiter |
+| M4 | ALERT as an interrupt + BQ fault decode + latch and re-qualify | **yes** | stub above |
+| M5 | Charger control: relay closes only with GV14 closed, AC present, T > 2 °C, not full, box air under the thermostat limit | **yes** | interface §2; thermostat limit not decided ⚠️ |
+| M6 | Watchdogs: task WDT, BQ link loss → open both | **yes** | st_link exists for the BQ |
+| M7 | OTP programming procedure (bench only, RAM trial first) | **yes** | bringup 7-10; B9 |
+| M8 | SOC: coulomb count + OCV correction at the curve ends; SOH; energy ledger | no (feeds D37 limits) | needs shunt calibration |
+| M9 | Balancing policy (BQ internal, about 50 mA) | low | |
+| M10 | Sleep / auto-off: SHUTDOWN after idle; wake by button only (D33) | yes (UV latch) | ≤ 10 µA budget |
+| M11 | LED display: SOC digits + fill bar, fault codes, power cap enforced in code | yes for the cap (eFuse 2.58 A backs it) | 309 pixels, 2 A |
+| M12 | Telemetry API (stable JSON, history ring buffer) | no | |
+| M13 | **Web dashboard** in `web/`: "extremely beautiful", dark, red accent, served from flash | no | telemetry-ideas.md |
+| M14 | OTA update with rollback; flash layout (two app slots + web assets) | yes (a bad image must not close anything) | 8 MB |
+| M15 | Calibration store: IMD r0, shunt offset and gain, NTC | partly | |
+| M16 | Whole-pack host simulator (cells, shunt, BQ, coils) to test M1-M6 off hardware | test tool | extends test_host |
+| M17 | Independent review of each safety part before it is called done | process | Chris's review rule |
+
+## 5. Open questions owned by others
+- pcb: SH_OC polarity; REG2 divider to GPIO5 next rev; whether ALL_FETS_OFF drops DDSG (bench I5).
+- main-battery: charge-pause thermostat limit (box air); whether D37 current limits need a hardware actuator beyond opening the GV14.
+- Chris: button meanings and timings; SOC display style; dashboard look; who may command a close over Wi-Fi (the plan proposes nobody).

@@ -1,4 +1,4 @@
-/* BMS rev B self-test skeleton. Spec: ../../design/selftest-spec.md (2026-11-30). Hardware behind st_hal_t; nothing here touches a register.
+/* BMS rev B self-test skeleton. Spec: ../../../pcb/bms/design/selftest-spec.md (2026-11-30). Hardware behind st_hal_t; nothing here touches a register.
    Not run on hardware. Thresholds marked TBD need the bench. */
 #ifndef SELFTEST_H
 #define SELFTEST_H

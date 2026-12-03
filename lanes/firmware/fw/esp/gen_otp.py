@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""otp_table.h from ../../design/parts/bq76952.md section 7.3, sizes from the TRM data-memory table (../../design/datasheets). python3 gen_otp.py"""
+"""otp_table.h from ../../../pcb/bms/design/parts/bq76952.md section 7.3, sizes from the TRM data-memory table (../../../pcb/bms/design/datasheets). python3 gen_otp.py"""
 import os, re
-H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "../../design"); md = open(os.path.join(D, "parts/bq76952.md"), encoding="utf8").read(); trm = open(os.path.join(D, "datasheets/SLUUBY2B_BQ76952_TRM.txt"), encoding="utf8", errors="ignore").read()
+H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "../../../pcb/bms/design"); md = open(os.path.join(D, "parts/bq76952.md"), encoding="utf8").read(); trm = open(os.path.join(D, "datasheets/SLUUBY2B_BQ76952_TRM.txt"), encoding="utf8", errors="ignore").read()
 size = {int(m[0], 16): int(m[2][1]) for m in re.findall(r"^\s*Settings.*?(0x92[0-9A-F]{2}|0x93[0-9A-F]{2})\s+(.+?)\s+([HUI][124])\s", trm, re.M)} | {int(m[0], 16): int(m[1][1]) for m in re.findall(r"(0x9[23][0-9A-F]{2})\s+[A-Za-z][A-Za-z0-9 /()._-]+?\s+([HUI][124])\b", trm)}
 sec = md[md.index("### 7.3"):md.index("**Temperature offsets")]; rows = []
 for ln in sec.splitlines():

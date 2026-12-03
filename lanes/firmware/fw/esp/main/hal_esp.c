@@ -1,4 +1,4 @@
-/* ESP-IDF 5 side of the self-test (rev B pins: ../../../design/parts/esp32-pinmap.md). NOT RUN ON HARDWARE. "TBD" needs the bench.
+/* ESP-IDF 5 side of the self-test (rev B pins: ../../../../pcb/bms/design/parts/esp32-pinmap.md). NOT RUN ON HARDWARE. "TBD" needs the bench.
    BQ7695204 SPI: 24-bit frames (R/W + 7-bit address, data, CRC-8 poly 0x07 init 0), answer in the NEXT frame (TRM SLUUBY2B 8.3). */
 #include "selftest.h"
 #include <string.h>
