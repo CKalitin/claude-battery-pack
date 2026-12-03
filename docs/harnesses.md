@@ -187,7 +187,7 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/t
 - ✓ Cable ties modelled (`cad/ties17.py`, 20): 3 loops through deck-2 hole pairs, the rest bundle ties. Single leads (H2b, H5, PE) carry none.
 - Chris: the existing shunt harness, its far-end connector and length (H1).
 - Chris: vendor. Loombotic ≈ $2,245 vs NextPCB ≈ $495 (estimate, or $0 if Zep sponsors) vs PCBWay (unquoted).
-- ⚠️ Parts still to pick: lid C14 inlet, NEMA 5-15R outlet, push-button, NTC lead, U.FL antenna (with their terminals).
+- Lid parts chosen (2026-12-03): Schurter 6162.0005 inlet (soldered at lid assembly), Qualtek 739W-X2/45 outlet (IDC), E-Switch PV1F240SS button; PE: one splice by the lug (C17). ⚠️ Still to pick: NTC lead, U.FL antenna.
 - ⚠️ Confirm: Tesla J1 housing, relay coil tab size, fan lead wires and length, NPB-360 TB wire range for 10 AWG.
 
 ## LED / J6 / J3 mis-mate rule (pcb review 3, 2026-12-01)
