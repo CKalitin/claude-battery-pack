@@ -28,7 +28,8 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     } else if (x->st_latched) {
         ADD("{\"code\":\"%s\",\"id\":null,\"since\":null,\"latched\":true,\"text\":", st_code_name(x->st_fault)); k = str(o, n, k, "self-test fault: see /status"); ADD("}");
     } else ADD("null");
-    ADD(",\"soc\":null,\"soc_known\":false");                                 /* no SOC estimator yet */
+    const int s10 = x->soc ? pc_soc_pct10(x->soc) : -1;                        /* display-only estimate (pc_soc.h) */
+    if (s10 >= 0) ADD(",\"soc\":%d.%03d,\"soc_known\":true", s10 / 1000, s10 % 1000); else ADD(",\"soc\":null,\"soc_known\":false");
     if (in->sample_ok) ADD(",\"v\":%d.%03d", in->stack_mv / 1000, in->stack_mv % 1000); else ADD(",\"v\":null");
     if (in->shunt_ok) { const int a = in->current_ma < 0 ? -in->current_ma : in->current_ma; ADD(",\"i\":%s%d.%03d", in->current_ma < 0 ? "-" : "", a / 1000, a % 1000); } else ADD(",\"i\":null");
     if (in->sample_ok) ADD(",\"cells\":[%d.%03d,%d.%03d,%d.%03d,%d.%03d]", in->cell_mv[0] / 1000, in->cell_mv[0] % 1000, in->cell_mv[1] / 1000, in->cell_mv[1] % 1000,
@@ -40,7 +41,9 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     ADD("},\"contactor\":%s,\"charger_relay\":%s,\"ac\":%s,\"inverter\":null", (x->outs & OUT_GV14_EN) ? "true" : "false", (x->outs & OUT_CHG_RLY_EN) ? "true" : "false", in->ac_sense ? "true" : "false");
     int tmin = 32767; for (int i = 0; i < 5; i++) if (in->cell_dc[i] != PC_T_BAD && in->cell_dc[i] < tmin) tmin = in->cell_dc[i];
     ADD(",\"cell_low_mv\":%d,\"limit_a\":%d", PC_UV_MV, pc_burst_limit_a(tmin == 32767 ? PC_T_BAD : tmin, in->soc_pct));
-    ADD(",\"imd\":{\"calibrated\":false,\"dev_ppm\":null},\"runtime_s\":null,\"full_s\":null,\"selftest\":{\"state\":\"%s\",\"first\":", x->st_pass ? "pass" : (x->st_latched || x->st_first) ? "fail" : "incomplete");
+    const long rt = x->soc && in->shunt_ok ? pc_soc_runtime_s(x->soc, in->current_ma) : -1; char rs[24] = "null", fs[24] = "null";
+    if (rt >= 0) snprintf(in->current_ma > 0 ? rs : fs, sizeof rs, "%ld", rt);
+    ADD(",\"imd\":{\"calibrated\":false,\"dev_ppm\":null},\"runtime_s\":%s,\"full_s\":%s,\"selftest\":{\"state\":\"%s\",\"first\":", rs, fs, x->st_pass ? "pass" : (x->st_latched || x->st_first) ? "fail" : "incomplete");
     if (x->st_first) k = str(o, n, k, x->st_first); else ADD("null");
     ADD("}}");
     if (n && k >= n) o[n - 1] = 0;

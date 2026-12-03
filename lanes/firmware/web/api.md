@@ -36,3 +36,10 @@ Means over **10 s** for `s` ≤ 600 (the last 10 min, 60 points) or over **1 min
 
 ## Freshness
 `t` must change every frame. The page treats the data as stale (grey values, a full-width "No data since hh:mm:ss" banner, power path cleared) when no frame with a new `t` arrived for 3 s, and each request times out after 2 s.
+
+## Charge estimate (`soc`, `soc_known`, `runtime_s`, `full_s`), 2026-12-03
+- Display only (`fw/core/pc_soc.c`, host test `sim/test_soc` 14/0): the safety core never reads it; its burst limit still uses the most conservative row.
+- Coulomb count from the shunt on 210 Ah ⚠️ (2 × 105 Ah nominal, not measured).
+- Anchors: 100 % when the core stops charging at full; a low anchor after 30 min at rest under 3.22 V on the lowest group (generic LFP knee ⚠️, not EVE data).
+- `soc_known` is false until the first anchor, and again after more than 10 s without shunt data.
+- `runtime_s` while discharging (> 0.5 A), `full_s` while charging (constant current ⚠️, the CV tail adds time); null otherwise.
