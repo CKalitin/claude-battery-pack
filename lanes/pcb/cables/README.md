@@ -1,4 +1,4 @@
-# Cable assemblies for NextPCB (rev M, 2026-12-03)
+# Cable assemblies for NextPCB (rev N, 2026-12-03)
 
 **Budget quote only: no length is final.** Status: 0 ready, 14 provisional, 2 blocked (C10, C11), C01 not ordered.
 
@@ -20,7 +20,7 @@
 | C01 | Shunt, J2 | **Not ordered: Chris already has the shunt harness (3 Dec, via ops)** | Dropped | - |
 | C02 | Power taps, J3 | Custom | Provisional | Lengths; M8 ring MPN |
 | C03 | Chassis, H201 | Custom (one wire, two rings) | Provisional | Length; ring MPNs |
-| C04 | GV14 coil, J4 | Adapter: J4 plug + 2 × 22 AWG, ends stripped 9.5 and tinned; Chris cuts the GV14 leads to 175 and joins them with TE CWT-9002 solder sleeves (heat gun) | Provisional | Length (route 80 to the splice); ⚠️ GV14 lead gauge (assumed 22-16 AWG) |
+| C04 | GV14 coil, J4 | Adapter: J4 plug + 2 × 22 AWG, ends stripped 9.5 and tinned; Chris cuts the GV14 leads to 175 and joins them with TE CWT-9002 solder sleeves (heat gun) | Provisional | ⚠️ GV14 lead gauge (assumed 22-16 AWG); splice 80 from J4, 141 from the GV14 (v17-lid3) |
 | C05 | Relay + AC sense, J6 | Custom; AC_SENSE plain 22-18 AWG receptacle on C10's piggyback tab | Provisional | Lengths; fit beside 85/86; receptacle MPNs |
 | C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | Provisional | Length |
 | C07 | Lid button, J8 | Custom; leads soldered to the E-Switch PV1F240SS lugs (silver, final), heat shrink, no receptacles; switch vendor-bought or consigned | Provisional | Length; ⚠️ lug wire range unread |
@@ -30,9 +30,9 @@
 | C12 | P2 charger − | Custom | Provisional | Charger terminal wire range |
 | C13 | P3 inverter + | Custom, UL3321 10 AWG (OD <= 4.45 for PP45), M8 flag ring | Provisional | Length (review pass 10 wants about +25 mm) |
 | C14 | P4 inverter − | Custom | Provisional | TB1 check on the unit |
-| C15 | A1 mains in (inlet assembly) | Custom: **Schurter 6162.0005** (1061, short solder eyelets) inlet fitted by the vendor: L/N leads hooked through the eyelets, soldered, booted with Qualtek Q5-3X-1/4 (3:1 adhesive-lined, 600 V 125 °C); C17's inlet PE on the PE eyelet; to the C13. Hipot + 20 N pull per assembly. L 380 (route 179.2), N 330 (route 128.2), each incl. 150 lid loop; PE 170 in-pack, no loop (route 113.1 ⚠️ est.) | Provisional | Eyelet 2.0 × 2.7 scaled from Schurter PCN 21996 ⚠️, lug thickness and wire range unread; L-com C13 18 AWG fit; lengths from v17-lid2, re-cut from main-battery's 6162.0005 routes |
-| C16 | A2 mains out | Custom: CN500 18 AWG stranded → Molex 19164-0043 step-down splices (L/N) / closed-end G splice (with C17 outlet PE) → 14 AWG SOLID tails 60 → Qualtek **739W-X2/45** IDC slots (Chris presses them in at lid assembly) | Provisional | ⚠️ A2 route for the IDC outlet (main-battery); IDC insulation OD / strip unstated; Molex solid acceptance + adhesive (sales drawing unread); G splice MPN |
-| C17 | A3 earth bonds + lid PE bond | Custom: closed-end PE splice (5 × 18 AWG) at the chassis PE lug: jumper 60 to the M4 ring on the front +y top screw; inlet PE 260 (route 59.8) soldered to the 6162.0005 PE eyelet and booted (built with C15); outlet PE 290 (route 87.1) into C16's G splice; lid bond 230 (route 26.9) to an M3 ring on the lid flush stud | Provisional | ⚠️ jumper route ~10 est.; splice MPN; PE eyelet position scaled (1061 p.2) |
+| C15 | A1 mains in (inlet assembly) | Custom: **Schurter 6162.0005** (1061, short solder eyelets) inlet fitted by the vendor: L/N leads hooked through the eyelets, soldered, booted with Qualtek Q5-3X-1/4 (3:1 adhesive-lined, 600 V 125 °C); C17's inlet PE on the PE eyelet; to the C13. Hipot + 20 N pull per assembly. All three leads in the A1 bundle, no breakout, no flags: L 350 (route 145.8), N 340 (route 131.8), each incl. 150 lid loop; PE 180 in-pack, no loop (route 125.9) | Provisional | Eyelet 2.0 × 2.7 scaled from Schurter PCN 21996 ⚠️, lug thickness and wire range unread; L-com C13 18 AWG fit; under-body runs to the eyelets not modelled ⚠️ (v17-lid3) |
+| C16 | A2 mains out | Custom: CN500 18 AWG stranded → Molex 19164-0043 step-down splices (L/N) / closed-end G splice (with C17 outlet PE) → 14 AWG SOLID tails 60 → Qualtek **739W-X2/45** IDC slots (Chris presses them in at lid assembly) | Provisional | Leads 270 (route 69.9, v17-lid3; last 22.2 to the −y-face splices ⚠️ not modelled); tail route 30 ⚠️; IDC insulation OD / strip unstated; Molex solid acceptance + adhesive (sales drawing unread); G splice MPN |
+| C17 | A3 earth bonds + lid PE bond | Custom: closed-end PE splice (5 × 18 AWG) at the chassis PE lug: jumper 60 to the M4 ring on the front +y top screw; inlet PE 270 (route 60.1) soldered to the 6162.0005 PE eyelet and booted (built with C15); outlet PE 310 (route 109.6) into C16's G splice; lid bond 230 (route 27.7) to an M3 ring on the lid flush stud (167.5, 60) | Provisional | ⚠️ jumper route ~10 est.; last 11.3 / 25.5 to the eyelet / G splice not modelled; splice MPN; PE eyelet position scaled (1061 p.2) |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what Zep means by "charger cables" | Not a design | — |
 | — | Antenna coax | **Buy** a U.FL pigtail ≥ 250 mm | Not a harness | — |
 | — | SB175, sense flex | Not cables | — | — |
@@ -121,6 +121,24 @@ Not tried: Kycon, Bulgin, Feller, CUI (no snap-in 5-15R in DigiKey's results); M
 - **Tie-down:** splices staggered ≥ 15 mm and tied to the lid-lead bundle each side, so the IDC slots carry no pull (C16 note).
 - **Lengths ⚠️:** stranded 210 incl. the 150 lid loop, tails 60; routes 150 / 30 are estimates until main-battery sends A2 for the IDC outlet.
 - **Checks:** chk_fit now knows solid vs stranded (terminal `cond`; IDC solid-only, TE 2-520128-2 flag stranded-only per C-520128 note) and mixed-gauge splices (`mix`). New planted faults: stranded 14 AWG into the IDC, 18 AWG into the IDC, 18 AWG in the 14-16 side, 14 AWG in the 18-22 side, 6 wires in the G splice, solid wire in the TE flag. The FASTON tab/orientation plants that used the old outlet tab now use the relay tab and a planted straight route. Dense sheets (7+ rows) get a smaller note font. The 739W-X2/04 BENCH pull-test is gone with the /04.
+
+## 2026-12-03 rev N: lid re-cut from main-battery tag v17-lid3 (90a8502, full run CLEAN, lid closed)
+Solder-terminal inlet 6162.0005 at (146.7, 9), outlet (147.5, 50), lid stud (167.5, 60). Rule unchanged: route + 50, rounded up to 10, + 150 loop on lid leads. Where a model path stops short of the joint, the rest is a straight line from the path end to the joint ⚠️ (not modelled).
+
+| Lead | Route (mm) | Rev M → N |
+|---|---|---|
+| C07 button (H4) | 93.8 | 300 → 300 |
+| C15 N (A1 120.6 to the inlet +y face + 11.2 under the body ⚠️) | 131.8 | 330 → 340 |
+| C15 L (A1 120.6 + 25.2 under the body ⚠️; no breakout, no flag) | 145.8 | 380 → 350 |
+| C15 PE (bundle 76.7 + jump 6.8 ⚠️ + w_a1_pe 42.4, in-pack, no loop) | 125.9 | 170 → 180 |
+| C16 L/N/FG (A2 47.7 to the outlet underside + 22.2 to the −y-face splices ⚠️) | 69.9 | 250 → 270; solid tails 60 +0/−3 (route 30 ⚠️) |
+| C17 inlet PE (48.8 + 11.3 to the eyelet ⚠️) | 60.1 | 260 → 270 |
+| C17 outlet PE (84.1 + 25.5 to the G splice ⚠️) | 109.6 | 290 → 310 |
+| C17 lid bond, stud (167.5, 60) | 27.7 | 230 → 230 |
+| C17 splice → chassis ring | ≈ 10 ⚠️ | 60 → 60 |
+| C04 adapter (splice 80 from J4; GV14 → splice ≈ 141, cut 175 = 34 over) | 80 | 130 → 130 |
+
+- The C15 flag and breakout data are gone from the live cables; the 6162.0010 flag fixtures stay for the selftest only.
 
 ## 2026-12-03 rev J: final lid re-cut (main-battery tag v17-lid2, 835412b, full run CLEAN)
 Lengths from cad/harness17_paths.json, lid closed; route + 50, rounded up to 10, + 150 loop on lid leads.
