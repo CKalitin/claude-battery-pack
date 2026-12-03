@@ -32,3 +32,9 @@ Formula for calculated rows: T = K·F·d, K = 0.2 (dry ⚠️; plated or greased
 Sources: [Blue Sea 5191](https://www.bluesea.com/products/5191), [Blue Sea 2151](https://www.bluesea.com/products/2151), [EVE 105 Ah spec](https://cdn.shopify.com/s/files/1/0603/8283/8841/files/EVE-105Ah-Lithium-Iron-PhosphateLiFePO4-LFP-Battery-Cell-Product-Specification.pdf), GV14 Sensata p.3 and contactor-mounting.md. Web values came from search summaries, pages not opened ⚠️.
 
 - 2026-12-03 (review pass 11): pole-screw row replaced by Docan stud nuts; fan row updated; Blue Sea studs: use the supplied nuts (thread pitch unconfirmed). ⚠️ Docan nut torque still unknown: hand-tight plus a quarter turn with a calibrated driver once Docan or EVE gives a value.
+
+## Overnight audit 2026-12-03 (docs/reviews/audit-assembly.md, audit-sheet.md)
+- **Body-tab M4 taps (14, 1.6 mm 5052, powder coated):** SCS does not plug taps before coating. Chase every thread by hand with an M4 tap after coating. Torque **1.0 N·m max** ⚠️ (≈ 2.3 threads; strip estimate 1.4–1.7 kN). Plate holes are now Ø5.5 with an M4 washer under each button head.
+- **Re-torque at 24 h:** not possible in the built pack for the cell terminal nuts, the GV14 and SB175 nuts and the 2151 M10. Do the 24 h re-torque on the bench sub-assemblies (module with bars; bay with GV14 and 2151) before they go in. Where G10 is in the clamp (GV14, SB175), add a disc spring (DIN 6796) under the nut ⚠️ not yet modelled.
+- **Cell terminal nuts (Docan M6 studs):** the 1.5 N·m figure was for the old M4 pole screws. For an M6 stud welded to the terminal, Docan's/EVE's value is unknown ⚠️. Interim: 4 N·m with a flanged serrated nut or lock washer, pending Docan; do not exceed it.
+- **PE lug** is on the **front** plate (+y top screw), not the rear.

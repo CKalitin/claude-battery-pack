@@ -41,3 +41,8 @@ SCS offers **15 colours:**
 ## 4. Open items
 - ⚠️ Re-quote the shell from the tower17 flats (docs/budget.md scaled it).
 - ⚠️ PE bond through the powder coat: star washer, or a masked pad if SCS offers masking.
+
+## Earthing of powder-coated parts (overnight audit 2026-12-03, F4) ⚠️ open
+- SCS offers no masking. The body halves and the lid are joined only through coated faces and coated threads, so they are not reliably bonded to PE. The lid carries the IEC inlet and the NEMA outlet.
+- Plan: one bond point per coated part (lid, half A, half B): an internal-tooth washer under a screw on a bare spot, or an SCS flush stud (capped during coating) with a ring and a green/yellow jumper to the PE lug. Bench bond test after assembly (low resistance at high current ⚠️ exact clause and limit to be read from the applicable standard).
+- To model with the lid parts (next batch).
