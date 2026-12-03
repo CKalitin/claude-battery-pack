@@ -58,7 +58,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 | Shunt | x −150…−66.5 | x −149…−65.5 | − riser flange geometry (hole ≥ 8 mm from the bend) |
 | 2151 | y −37.75 | y −47 | top contact discs ≥ 7 mm from the inverter case |
 | 5191 + in-bar | in-bar under the GV14; fuse y −19…4 | 5191 at (123, −2) along +y, fuse y 21…44; in-bar beside the GV14, which is turned 45° (flange ears and terminals share an axis) | no live bar under the contactor; fuse clear of deck 2 and the bridge |
-| Lid inlet / outlet | (138, 20) / (138, 58) | inlet Schurter 6162.0010 (143, 6), tab row along y; outlet Qualtek 739W-X2/45 (147.5, 44) | off the lid facet, clear of the 5191 lift-out; live parts ≥ 6 mm from pack copper and LV (lid reviews 1–3) |
+| Lid inlet / outlet | (138, 20) / (138, 58) | inlet Schurter 6162.0005 (146.7, 9), solder terminals; outlet Qualtek 739W-X2/45 (147.5, 50) | off the lid facet, clear of the 5191 lift-out; live parts ≥ 6 mm from pack copper and LV (lid reviews 1–3) |
 | Fan | y −10…30, z 276.3 | centre (7.78, 296.78) | on the rear-hole grid so its screws land in grid nodes |
 | Deck 2 | two rectangles, no supports | one outline; 4 nylon posts (−150, −17), (−150, 38), (95.9, −26), (115, 74) | screws reachable after the inverter is on |
 | BMS posts | – | (−100, −16.5), (105, 7), (±, 40) | J203 and the 5191 fuse lift-out |
@@ -126,7 +126,7 @@ Single loads: inverting 400 W 10.6 K, charging 8.7 K. Chosen: Ø6.1 (web 1.68 mm
 - ⚠️ BMS board spans 205 mm on 4 posts: 39 Hz first mode (pcb, hand calc), 4 mm at mid-span for a 10 N press against an 8 mm gap.
 - ⚠️ Deck 2: rear posts moved in for the fan; FE 0.61 mm at 5 g, 55 Hz (docs/structure.md), assumed masses.
 - ⚠️ Fan: exact part not chosen; CN100 power and fan-lock behaviour unread. Flex: 2.6 mm slack can bow onto the rear plate (MB-16). LED 2×2 plug 1.3 mm from the unfused B+ header (D55). Side bumpers, fan screws, tape: parts not chosen.
-- Lid bond: SCS PEM FH-M3-10 flush stud at (166, 60) (capped during coating), star washer, ring, nyloc; green/yellow lead (with the 150 mm loop) to the single PE splice beside the PE lug; one 18 AWG lead from the splice to the lug ring (TE 2-34108-2). Bench bond test (docs/lid-parts.md, M2′).
+- Lid bond: SCS PEM FH-M3-10 flush stud at (167.5, 60) (capped during coating), star washer, ring, nyloc; green/yellow lead (with the 150 mm loop) to the single PE splice beside the PE lug; one 18 AWG lead from the splice to the lug ring (TE 2-34108-2). Bench bond test (docs/lid-parts.md, M2′).
 - ⚠️ Tight wires: many CAD runs bend below the 3 × OD rule (per-run numbers: `cad/wire_router.py` log). The LED, A2, LOAD+ and P2 leads are the worst. They are short leads between fixed connectors; add slack on the bench and check the bend by hand.
 - ⚠️ End plate yields locally at EVE's 30 kN; .375 plates not adopted (a cascade; the miss is 12 % peak).
 
@@ -153,3 +153,5 @@ xvfb-run -a ~/.venvs/cad/bin/python cad/render_tower17_plain.py all
 - Assembly sweeps (audit 2026-12-03): rigid parts are now swept against placed wires and the flex too. Each pass of a rigid part past a flexible one is either fixed or listed in `cad/assembly_v17.py` DEFLECT with how the lead is moved aside (flex tail taped upright against the rear plate, P1a fed through the relay opening).
 - Module hold-down: 4 M4 × 20 button screws up from under the shell into DIN 439 thin nuts in the end-plate pockets (threadlocker); drive them with the pack on its side before the decks go in ⚠️ tool access not in the automatic check.
 - Series busbars (MB-22, 2026-12-03): bus_A, bus_B and bus_C are one SendCutSend part ordered ×3. Fit **bus_B turned over** (its sense-tap hole then sits at y 5 of 25 instead of 20); A and C go in as cut.
+
+- **Lid mains wiring order (lid review 4, 2026-12-03):** the C14 inlet snaps in from the front, and the A1 cord's molded C13 plug cannot pass the 19.7 × 29.9 cut-out. So the harness vendor ships C15 with the inlet end **stripped and tinned, heat-shrink boots loose**. At lid assembly: (1) snap the inlet (6162.0005) into the lid; (2) slide a boot on each lead, hook it through its solder eyelet (L, N, PE), solder, shrink the boot; (3) strain-relief tie within 30 mm; (4) press the outlet's 14 AWG solid tails into its IDC slots (Qualtek's IDC tool or a flat blade per its sheet ⚠️); (5) bench check before first power: insulation test L/N to PE at 500 V DC ≥ 10 MΩ ⚠️ (megger), PE continuity lid stud → PE lug < 0.1 Ω.

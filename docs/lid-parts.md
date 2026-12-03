@@ -154,7 +154,7 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 - **B1′ (inlet leads):** the inlet's tab row now runs along y. Flags exit outward: **N +y** straight into the A1 bundle; **L −y** on its own 18 AWG lead (`w_a1_ac_L`) round the inlet's +x side, clear of the B+ sense lead. The coax was moved 12 mm further −y, clear of the L flag. The flag zone in the model is now ±5 mm in x and 3.5 mm past each end of the tab row in y.
 - **M1′:** the lid stud moves to **(166, 60)**, 8.3 mm from the outlet cut-out and 8.65 mm from the bend. The flats check now tests hardware-to-cut-out distance (≥ 6.35 mm).
 - **M2′ (one PE topology):** one closed-end splice (4 × 18 AWG: charger PE, inlet PE tab lead, outlet ground, lid bond) sits in the pack at the front plate's +y top corner, beside the PE lug. A single lead runs from it to the PE ring (TE 165297) under the lug nut. The lid bond goes from that splice to the stud at (166, 60). This supersedes the (118, 0) and (124, 22) positions above, and any text that has the lid bonded through its screws.
-- **M3′:** the outlet's 3 solid IDC tails and their splices are modelled as a block on the outlet's +y face (15 × 5 × 8 mm). A2 inside the pack is 48.9 mm plus the 150 mm loop.
+- **M3′:** the outlet's 3 solid IDC tails and their splices are modelled as a block on the outlet's −y face (15 × 3 × 8 mm). A2 inside the pack is 48.9 mm plus the 150 mm loop.
 - **Lid review 3 minors (2026-12-03):** the outlet is the **739W-X2/45** (panel 0.8–2.0 mm): no coat scraping needed, and older /04 notes above are superseded. The lid bond lead carries the same 150 mm service loop as the other lid leads (pcb C17: 230 mm), so it is never the first lead to take strain when the lid sits beside the pack. The clearance check's low-voltage set now includes the LED board, antenna, button, relay and GV14.
 - **PE ring (pcb, 2026-12-03):** TE 165297 takes 16–14 AWG only (TE CD 165297 rev D2); the single 18 AWG splice-to-lug lead uses **TE 2-34108-2** (22–16 AWG, #8/M4, non-insulated, $0.19) ⚠️ drawing not yet read. Same M4 stud and lug: no CAD change. References to 165297 above are superseded.
 
@@ -170,4 +170,9 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 - No unfiltered C14 with factory flying leads exists (≈ 300 DigiKey C14 parts; only EMI filters, too deep).
 - **Chosen: Schurter 1061 6162.0005**, the solder-terminal twin of 6162.0010: same body, latch (1.6–2.0 mm) and cut-out 29.6 × 19.4, ≈ 20.7 mm behind the panel, $3.07, 96 in stock (DigiKey 486-4413-ND). Backup 6162.0007 (long solder terminals). UL/CSA 15 A / 250 VAC.
 - 18 AWG UL1015 leads hooked through the eyelets and soldered so all three leave **+y**, adhesive-lined heat-shrink, tied within 30 mm. Chris can hand-solder; or the harness vendor solders the inlet (W1). Modelled depth 24 mm; the joints are a block on the inlet's +y face.
-- The outlet moves to **(147.5, 52)** to leave a corridor for the A1 bundle; its IDC tails and splices sit on its −y face. Lid stud **(167.5, 60)**.
+- The outlet moves to **(147.5, 50)** to leave a corridor for the A1 bundle; its IDC tails and splices sit on its −y face. Lid stud **(167.5, 60)**.
+
+## Lid review 4 (2026-12-03, docs/reviews/review-lid4-2026-12-03.md): fixes
+- **B1:** the vendor cannot ship the inlet soldered on, because the molded C13 at the other end of A1 won't pass the cut-out. C15 comes stripped and tinned at the inlet end; Chris snaps the inlet in, then solders and boots the leads (README, "Lid mains wiring order"). pcb updates C15.
+- **M1:** joints modelled as axial sleeved joints plus their bend, reaching z ≈ 305 below the lid (strap top 283.5, coax well clear).
+- **M2:** the A1 bundle now runs to the joints, not just to the body's +y face.

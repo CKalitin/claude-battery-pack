@@ -107,8 +107,8 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 ### Mains (UL 1015 / 105 ℃, 18 AWG, kept apart from LV, W5)
 | ID | From → to | Ends | Pinout | Length (route + loop → order) |
 |---|---|---|---|---|
-| **A1 AC in** | Lid IEC C14 inlet (144, 0, 308) → NPB-360 C14 inlet (front, y 50) | Inlet side: 3 × 6.3 mm FASTON + boots ⚠️ (inlet part TBD); charger side: **L-com ACPWRC-C13LR** right-angle C13 (field-term, screw terminals: the vendor terminates it) | L → L, N → N, PE → PE + PE jumper to chassis | 144 + 150 → **360** mm |
-| **A2 AC out** | NTS-400P CN500 (front, +y, (110, 62, 293)) → lid NEMA 5-15R (141, 49, 303) | CN500: **JST VHR-6N + SVH-21T-P1.1**; outlet: FASTON or screw ⚠️ (outlet part TBD) | CN500-6 L → outlet brass (hot); CN500-4 N → outlet silver (neutral); CN500-1 FG → outlet ground → chassis; CN500-2, 3, 5 empty | 40 + 150 → **250** mm |
+| **A1 AC in** | Lid IEC C14 inlet (144, 0, 308) → NPB-360 C14 inlet (front, y 50) | Inlet side: Schurter 6162.0005 solder eyelets, leads stripped + tinned by the vendor, soldered and booted by Chris at lid assembly (C15 rev N+); charger side: **L-com ACPWRC-C13LR** right-angle C13 (field-term, screw terminals: the vendor terminates it) | L → L, N → N, PE → PE + PE jumper to chassis | 144 + 150 → **360** mm |
+| **A2 AC out** | NTS-400P CN500 (front, +y, (110, 62, 293)) → lid NEMA 5-15R (141, 49, 303) | CN500: **JST VHR-6N + SVH-21T-P1.1**; outlet: Qualtek 739W-X2/45 IDC, 14 AWG solid tails spliced to the stranded lead ⚠️ (outlet part TBD) | CN500-6 L → outlet brass (hot); CN500-4 N → outlet silver (neutral); CN500-1 FG → outlet ground → chassis; CN500-2, 3, 5 empty | 40 + 150 → **250** mm |
 | **A3 PE bonds** | Inlet PE, outlet ground (carries inverter FG via A2) → chassis lug on the **front +y top screw** (y 77.8, z 310.35; D44, 2 mm lower since review pass 11), star washer | M4 ring, one barrel, two tails | — | inlet 89 + 150 → **300**; outlet 38 + 150 → **250** mm |
 
 **Not harnesses (no cable):** SB175 (busbar contacts bolted to the bay copper), all bay copper, the sense flex.

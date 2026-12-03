@@ -384,8 +384,8 @@ def lid_connectors():
             if n.startswith("outlet"):                               # 3 x 14 AWG solid IDC tails (<= 60 mm) to their butt / closed-end splices, beside the outlet's +x face
                 out[n] = out[n] + box(x - 7.5, x + 7.5, y - sy / 2 - 3.0, y - sy / 2, LID_IN - 31.0, LID_IN - 23.0)     # on the -y face (the +y side is under the lid facet)
             if n.startswith("inlet"):                                # flag receptacles leave the tab row (along y) outward: L and PE to -y, N to +y (Schurter 1061 p.2, lid review 3)
-                out[n] = out[n] + box(x - 6.0, x + 6.0, y - 9.8, y + 9.8, LID_IN - 24.0, LID_IN - 16.0)     # L / N solder joints + Q5-3X-1/4 boots behind the body (pcb rev L: lugs pitch 7 along the row, 12 mm boots)
-                out["pe_joint_inlet"] = box(x + sx / 2, x + 16.8, y - 9.8, y + 9.8, LID_IN - 24.0, LID_IN - 16.0)     # PE lug 10.8 off the row + boot: earth, not mains-live     # L/N tabs at x -/+7 (pitch 14 ⚠️ scaled) + flag 9.8 (TE C-520128 ⚠️ scaled): B+ lead 7.2 mm away
+                out[n] = out[n] + box(x - 6.0, x + 6.0, y - 9.8, y + 9.8, LID_IN - 32.7, LID_IN - 16.0)     # L / N axial sleeved solder joints + their bend, down to z ~305 (lid review 4 M1)
+                out["pe_joint_inlet"] = box(x + sx / 2, x + 16.8, y - 9.8, y + 9.8, LID_IN - 32.7, LID_IN - 16.0)     # PE lug 10.8 off the row + boot: earth, not mains-live     # L/N tabs at x -/+7 (pitch 14 ⚠️ scaled) + flag 9.8 (TE C-520128 ⚠️ scaled): B+ lead 7.2 mm away
             continue
         body = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H + 6)
         ex = CONN_HOLE + 3
