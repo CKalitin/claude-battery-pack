@@ -252,7 +252,7 @@ function render(d) {
   else banner(null);
   $("lim").textContent = num(d.limit_a) ? `discharge limit ${d.limit_a} A` : "";
   $("st").textContent = `self-test ${(d.selftest && d.selftest.state) || "?"}` + (d.selftest && d.selftest.first ? ` (${d.selftest.first})` : "") + (d.imd && d.imd.calibrated ? "" : " \u00b7 insulation monitor not calibrated");
-  if (I != null && V != null) { hist.push(V * I); if (hist.length > 600) hist.shift(); draw(); }
+  if (I != null && V != null && num(d.t)) { hist.push({t: d.t, p: V * I}); while (hist.length && hist[0].t < d.t - 600) hist.shift(); if (hist.length > 1200) hist.shift(); draw(); }   /* points carry the pack's own time (review 3 minor 6) */
 }
 
 function stale(why) {
@@ -268,12 +268,12 @@ function draw() {
   const cs = getComputedStyle(document.documentElement), CT = cs.getPropertyValue("--chart-txt").trim(), CL = cs.getPropertyValue("--chart-line").trim(), CR = cs.getPropertyValue("--red").trim();
   g.font = "11px system-ui"; g.fillStyle = CT;
   if (hist.length < 2) { g.fillText("collecting\u2026", 6, h / 2 - 6); return; }
-  const mx = Math.max(50, ...hist.map(Math.abs)) * 1.15, y = v => h / 2 - v / mx * (h / 2 - 6), x = k => k / 599 * w;
+  const tEnd = hist[hist.length - 1].t, mx = Math.max(50, ...hist.map(q => Math.abs(q.p))) * 1.15, y = v => h / 2 - v / mx * (h / 2 - 6), x = t => (t - (tEnd - 600)) / 600 * w;
+  const segs = []; hist.forEach((q, k) => { if (!k || q.t - hist[k - 1].t > 15) segs.push([]); segs[segs.length - 1].push(q); });   /* a gap over 15 s (link lost) breaks the line */
   g.strokeStyle = CL; g.lineWidth = 1; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
   const grad = g.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, "rgba(211,22,45,.35)"); grad.addColorStop(.5, "rgba(211,22,45,0)"); grad.addColorStop(1, "rgba(111,168,255,.25)");
-  const off = 600 - hist.length;
-  g.beginPath(); g.moveTo(x(off), h / 2); hist.forEach((v, k) => g.lineTo(x(off + k), y(v))); g.lineTo(x(599), h / 2); g.closePath(); g.fillStyle = grad; g.fill();
-  g.beginPath(); hist.forEach((v, k) => k ? g.lineTo(x(off + k), y(v)) : g.moveTo(x(off + k), y(v)));
+  for (const sg of segs) { g.beginPath(); g.moveTo(x(sg[0].t), h / 2); sg.forEach(q => g.lineTo(x(q.t), y(q.p))); g.lineTo(x(sg[sg.length - 1].t), h / 2); g.closePath(); g.fillStyle = grad; g.fill(); }
+  g.beginPath(); for (const sg of segs) sg.forEach((q, k) => k ? g.lineTo(x(q.t), y(q.p)) : g.moveTo(x(q.t), y(q.p)));
   g.strokeStyle = CR; g.lineWidth = 1.6; g.stroke();
   const tick = Math.round(mx / 1.15);   /* scale: the largest |W| shown, out above the line, in below */
   g.fillStyle = CT; g.fillText(`${tick} W out`, 6, y(tick) + 12); g.fillText(`${tick} W in`, 6, y(-tick) - 4);
@@ -295,14 +295,14 @@ async function tick() {
   if (Date.now() - lastChange > STALE_MS) stale(why);
   setTimeout(tick, 1000);
 }
-if (MOCK) for (let k = 0; k < 240; k++) { const d = mock(); hist.push(d.v * d.i); }
-// the chart starts from the pack's own 10 s history (each point repeated over its 10 s), so a reload doesn't empty it
+if (MOCK) for (let k = 0; k < 240; k++) { const d = mock(); hist.push({t: k - 240, p: d.v * d.i}); }
+// the chart starts from the pack's own 10 s history, so a reload doesn't empty it
 async function backfill() {
   try { const ac = new AbortController(), to = setTimeout(() => ac.abort(), FETCH_MS);
     const r = await fetch("/api/history?s=600", {cache: "no-store", signal: ac.signal}); clearTimeout(to); if (!r.ok) return;
     const d = await r.json(), n = Array.isArray(d.t) ? d.t.length : 0, rep = num(d.period_s) && d.period_s > 0 && d.period_s <= 60 ? d.period_s : 10;
-    for (let k = 0; k < n; k++) if (num(d.v[k]) && num(d.i[k])) for (let j = 0; j < rep; j++) hist.push(d.v[k] * d.i[k]);
-    while (hist.length > 600) hist.shift(); draw();
+    for (let k = 0; k < n; k++) if (num(d.t[k]) && num(d.v[k]) && num(d.i[k])) hist.push({t: d.t[k] + rep / 2, p: d.v[k] * d.i[k]});   /* each 10 s mean drawn at the middle of its period */
+    draw();
   } catch (e) { /* no history: the chart fills from live data */ }
 }
 m.t = 0; (MOCK ? Promise.resolve() : backfill()).then(tick); addEventListener("resize", draw);
