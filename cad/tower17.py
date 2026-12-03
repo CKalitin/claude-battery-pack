@@ -324,16 +324,18 @@ SB_HOUS = (55.6, 25.4)
 # lid connectors: name: (x, y, sx, sy, depth below the lid inside face, clinch-nut axis)
 CONN_HOLE = 7.5
 CONNS = {
-    "inlet_iec_c14": (141.0, 0.0, 20.0, 27.0, 25.0, "x"),       # packing (138, 20): moved off the 5191 fuse / lid facet
-    "outlet_nema515": (141.0, 42.0, 30.0, 38.0, 30.0, "x"),     # packing (138, 58)
-    "pushbutton": (-120.0, -47.0, 19.0, 19.0, 30.0, "n"),
+    "inlet_iec_c14": (141.0, 0.0, 20.0, 27.5, 38.0, "s"),       # Schurter 6162.0025 snap-in (2.0 mm panel: coated 1.6 lid is 1.7-1.85), cutout 27.5 x 20, 28 deep + 6.3 FASTONs (docs/lid-parts.md)
+    "outlet_nema515": (141.0, 42.0, 24.5, 24.5, 40.0, "s"),     # Qualtek 739W-X2/04 snap-in, cutout 24.5 x 24.5, ~30 deep + 4.8 FASTONs; panel 0.8-1.8 mm ⚠️ coated lid at the top of that range
+    "pushbutton": (-120.0, -47.0, 19.0, 19.0, 30.0, "n"),       # E-Switch PV1F240SS, leads soldered (no receptacles: keeps 30 mm)
 }
 
 def conn_holes(c):
     x, y, sx, sy, d, ax = c
-    if ax == "n":
+    if ax in ("n", "s"):                                          # round snap/nut-mount, or snap-in rectangle: no screws (lid parts chosen 2026-12-03)
         return []
     return [(x + s * (sx / 2 + CONN_HOLE), y) for s in (-1, 1)]
+
+LID_BOND = (118.0, 0.0)                                         # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
 
 def lid():
     L = sheet_extrude(lid_oml(), XR + 0.5, XF - 0.5, inside_left=False)
@@ -342,7 +344,9 @@ def lid():
         if cc[5] == "n":
             L -= cyl_z(x, y, H - 8, H + 1, sx / 2 + 0.2)
             continue
-        L -= box(x - sx / 2 - 0.5, x + sx / 2 + 0.5, y - sy / 2 - 0.5, y + sy / 2 + 0.5, H - 8, H + 1)
+        g = 0.1 if cc[5] == "s" else 0.5                            # snap-in: maker's cutout + 0.1 (coat closes it 0.1-0.25)
+        L -= box(x - sx / 2 - g, x + sx / 2 + g, y - sy / 2 - g, y + sy / 2 + g, H - 8, H + 1)
+    L -= cyl_z(*LID_BOND, H - 8, H + 1, 1.5)                                                  # FH-M3 stud hole 3.0 ⚠️ PEM table from memory
     L -= box(SB_C[0] - SB_HOUS[0] / 2 - 1.0, SB_C[0] + SB_HOUS[0] / 2 + 1.0, SB_C[1] - SB_HOUS[1] / 2 - 1.0, SB_C[1] + SB_HOUS[1] / 2 + 1.0, H - 8, H + 1)
     for cc in CONNS.values():
         for (xx, yy) in conn_holes(cc):
@@ -375,6 +379,9 @@ def lid_connectors():
         if ax == "n":
             out[n] = cyl_z(x, y, LID_IN - d, H, sx / 2) + cyl_z(x, y, H, H + 3.0, sx / 2 + 2.5)
             continue
+        if ax == "s":
+            out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H) + box(x - sx / 2 - 3, x + sx / 2 + 3, y - sy / 2 - 3, y + sy / 2 + 3, H, H + 3.0)   # body incl. FASTONs + front flange ⚠️ 3 mm
+            continue
         body = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H + 6)
         ex = CONN_HOLE + 3
         flange = box(x - sx / 2 - ex, x + sx / 2 + ex, y - sy / 2 - 3, y + sy / 2 + 3, H, H + 2)
@@ -384,18 +391,15 @@ def lid_connectors():
     return out
 
 def pem_lid_panel():
-    out = []
-    for cc in CONNS.values():
-        for (xx, yy) in conn_holes(cc):
-            out.append(cyl_z(xx, yy, H - T - 2.0, H - T, 2.6) - cyl_z(xx, yy, H - T - 3, H + 1, 1.25))
-    return Compound(out)
+    """Lid PE bond stud: PEM FH-M3-10 flush stud, head flush in the lid top, 10 mm stud inside (⚠️ SCS catalog spec unread)."""
+    x, y = LID_BOND
+    return cyl_z(x, y, H - T - 10.0, H, 1.5)
 
 def panel_screws():
-    out = []
-    for cc in CONNS.values():
-        for (xx, yy) in conn_holes(cc):
-            out.append(cyl_z(xx, yy, H + 2, H + 3.4, 2.2) + cyl_z(xx, yy, H + 2 - 8.0, H + 2, 1.25))     # M3 x 8 (audit M9: x4 gave 0.4 mm engagement)
-    return Compound(out)
+    """Lid bond stack on the flush stud, inside: internal-tooth washer, ring (green/yellow jumper to the PE lug), M3 nyloc (no panel screws: all lid parts snap in)."""
+    x, y = LID_BOND
+    z = H - T
+    return (cyl_z(x, y, z - 0.5, z, 3.0) + cyl_z(x, y, z - 1.3, z - 0.5, 3.5) - cyl_z(x, y, z - 2, z + 1, 1.6)) + Pos(x, y, z - 5.3) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 4.0)
 
 # ======================= front / rear plates =======================
 def plate(front):

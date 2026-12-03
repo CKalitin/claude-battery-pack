@@ -184,8 +184,10 @@ def lid_flat():
         x, y, sx, sy, d, ax = cc
         if ax == "n":
             holes.append((x, s_top(y), sx + 0.4)); continue
-        slots.append(rect(x - sx / 2 - 0.5, x + sx / 2 + 0.5, s_top(y - sy / 2 - 0.5), s_top(y + sy / 2 + 0.5)))
+        g = 0.1 if ax == "s" else 0.5
+        slots.append(rect(x - sx / 2 - g, x + sx / 2 + g, s_top(y - sy / 2 - g), s_top(y + sy / 2 + g)))
         holes += [(hx, s_top(hy), 4.30) for (hx, hy) in t.conn_holes(cc)]
+    holes.append((t.LID_BOND[0], s_top(t.LID_BOND[1]), 3.0))                       # FH-M3 flush stud ⚠️ hole per PEM
     slots.append(rect(t.SB_C[0] - t.SB_HOUS[0] / 2 - 1, t.SB_C[0] + t.SB_HOUS[0] / 2 + 1, s_top(t.SB_C[1] - t.SB_HOUS[1] / 2 - 1), s_top(t.SB_C[1] + t.SB_HOUS[1] / 2 + 1)))
     for x in t.LID_SCREW_X:
         holes.append((x, u.s_of(0, t.LID_SCREW_Z - t.SEAM_Z), 4.5))
