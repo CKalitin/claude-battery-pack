@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting: PCBWay audit T-1P18 + Liam (PCB-18); main-battery: A1 routes + mains-inlet options issue for Chris
-Blockers: none (main-battery checking inlet alternatives before opening the issue; PCBWay/Liam on PCB-18)
-Next step: link cable sheets to main-battery's inlet issue; re-cut lid lengths from the new A1 routes
+Current task: helper pcb-PCB-7-nextpcb re-uploading checked BMS/LED (2 assembled) + flex to NextPCB (cart only, due ~22:00 UTC); waiting on PCBWay audit T-1P18 + Liam
+Blockers: none (main-battery: rear-mount inlet 6100-3 option, then its issue for Chris on who solders mains)
+Next step: check NextPCB helper result, post in PCB-7; re-cut C15/C17 if Chris picks the rear-mount inlet
 
-Last result: 21:17 UTC: cables rev O (7c71df9): C15/C17 inlet ends stripped+tinned for Chris to solder (fallback until he decides)
+Last result: 21:25 UTC: cables rev P (9d99017): C15 L/N 320 from v17-lid4
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
