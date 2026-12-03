@@ -164,3 +164,10 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 - **M2:** README and these notes now carry one topology and the final positions.
 - **Clearance rule scope (2026-12-03):** the 6 mm mains-to-LV / pack-copper rule now applies to the live conductors and the live connector bodies (A1 L/N, A2, inlet, outlet, C13, CN500). The PE leads (w_a3_*, w_a1_pe) are at chassis potential and are checked for interference only, like other insulated wiring. ⚠️ for the next reviewer to confirm.
 - Inlet now at **(146.7, 9)**: its body clears the 5191 fuse lift-out by x, and the L lead can arc up from the −y flag with ≥ 6 mm over the GV14 top. Outlet at **(147.5, 45)**.
+
+## Inlet with soldered leads (2026-12-03, docs/reviews/inlet-leads-2026-12-03.md)
+- With push-on receptacles the live lead had no legal exit at the inlet: flags run along the tab row into the GV14 (3.2 mm against 6), straight ones drop toward the pack + strap, and nothing can pass over the inlet body, which reaches the lid.
+- No unfiltered C14 with factory flying leads exists (≈ 300 DigiKey C14 parts; only EMI filters, too deep).
+- **Chosen: Schurter 1061 6162.0005**, the solder-terminal twin of 6162.0010: same body, latch (1.6–2.0 mm) and cut-out 29.6 × 19.4, ≈ 20.7 mm behind the panel, $3.07, 96 in stock (DigiKey 486-4413-ND). Backup 6162.0007 (long solder terminals). UL/CSA 15 A / 250 VAC.
+- 18 AWG UL1015 leads hooked through the eyelets and soldered so all three leave **+y**, adhesive-lined heat-shrink, tied within 30 mm. Chris can hand-solder; or the harness vendor solders the inlet (W1). Modelled depth 24 mm; the joints are a block on the inlet's +y face.
+- The outlet moves to **(147.5, 52)** to leave a corridor for the A1 bundle; its IDC tails and splices sit on its −y face. Lid stud **(167.5, 60)**.
