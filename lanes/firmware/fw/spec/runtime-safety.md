@@ -106,7 +106,11 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9); every cell NTC b
 ## 8. Current limits (D37)
 - Envelope: I_lim = 2 × 105 A × C_MAP(T, SOC), from EVE PBRI-LF105-D06-01 rev E Table 13 (30 s pulse) and Table 12 (continuous). Capped at 500 A for ≤ 30 s and 175 A continuous (SB175).
 - Method: an I²t-style budget per 30 s window; open when the budget runs out.
-- **Q-6 is the hard question:** firmware can only enforce this by opening the GV14 under load (or turning off the inverter, which carries ≤ 400 W). Opening at up to 500 A needs the GV14's break rating, **not in the repo ⚠️** (Sensata datasheet to read). Otherwise the limit becomes a warning.
+- **GV14 breaking (Sensata GV14 datasheet, created 28-Apr-2022, p. 2 "DC Power Switching Cycles" and p. 3 notes; copy at /tmp/chris-review/w/gv/gv14.pdf, read 2026-12-03):**
+  - 24 V curve: about 1,000,000 cycles near 0 A, about 100,000 cycles at 400 A. Our pack is ≤ 14.6 V, lower than either curve, so ≤ 400 A breaks should be easier than charted (extrapolation ⚠️).
+  - **The chart stops at 400 A.** Breaking 400-500 A is not rated by the datasheet ⚠️. Carry: about 500 A for several hundred seconds with 4/0 (p. 2 carry chart), so carrying the 30 s burst is fine.
+  - Rated for current A1(+) → A2(−) only: "There are cases where the contactor will interrupt power in the opposite direction but please contact GIGAVAC to confirm suitability" (p. 3). Charge current (≤ 20 A) flows the other way, so the charger relay opens first (R1b) and the GV14 only breaks charge current as a back-up.
+- **Proposed method (Q-6):** trip so that the GV14 never has to break more than 400 A: inverter off first (≤ 40 A), then open the GV14 while |I| ≤ 400 A. If |I| > 400 A, wait for it to fall below 400 A or for the burst budget to run out; the MRBF 250 A main fuse is the backstop. ⚠️ needs a fuse-curve check against 500 A / 30 s (main-battery).
 - When SOC is unknown (no coulomb count since boot): use the most conservative row ⚠️.
 
 ## 9. Questions
@@ -117,6 +121,6 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9); every cell NTC b
 | Q-3 | Clear a latched fault from the web page? | Chris |
 | Q-4 | UV ladder order: firmware off at 2.90 V comes **before** "2.75 inverter off", but with the GV14 open the inverter is already unpowered. Is 2.75 meant for a different case? | main-battery |
 | Q-5 | IMD alarm: block close, open, or warn? | Chris |
-| Q-6 | D37 burst limit: open under load, or warn only? GV14 break rating | Chris, after the datasheet read |
+| Q-6 | D37 burst limit: open the GV14 only at ≤ 400 A (rated break), else wait or rely on the 250 A MRBF; or warn only? | Chris (GV14 datasheet read 2026-12-03, §8) |
 | Q-7 | Early LOAD+ measurement for the open-fuse gate given the 189 ms PACK scan | pcb |
 | Q-8 | Thermostat limit on box air for charging | main-battery |
