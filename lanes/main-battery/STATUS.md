@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: lid clean at v17-lid4; helper checking ways to keep the inlet mains joints vendor-made, then an issue for Chris
+Current task: rear-mount inlet option (Schurter 6100-3, vendor-built C15) modelled on branch lid-rear-inlet, CLEAN; independent review running; then the mains-solder question to Chris
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
 Next step: mains-solder issue for Chris (after the helper); post the lid batch + renders once settled
 Last result: MB-22 decided (Matte Black plates, cart $1,908.70); lid review 4 fixes CLEAN (3f69143)
