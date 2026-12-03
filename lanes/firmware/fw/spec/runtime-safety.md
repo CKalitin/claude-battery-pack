@@ -33,7 +33,9 @@
 | SLEEP | low | off | low | off | idle, or button off | RST_SHUT ≥ 1 s → BQ SHUTDOWN (board unpowered) |
 
 Rules:
-- **R1.** Only the state machine sets GV14_EN, through one function. That function sets it high only in CLOSING or CLOSED, and only while `st_close_allowed()` and every §4 guard still hold. It is re-checked every loop, not latched once.
+- **R1.** Every write of GV14_EN goes through one output module. Pulses only in BOOT_TEST, ≤ 50 µs, far below the 75 ms pick-up. A steady high only in CLOSING or CLOSED, and only while `st_close_allowed()` and every §4 guard still hold, re-checked every loop. (Today the self-test and the HAL's `h_set`/RMT write the pin directly: phase 3 changes that.)
+- **R1a.** After any reset (panic, watchdog, brown-out) the firmware starts in BOOT_TEST and never re-closes without a new button request.
+- **R1b.** Opening order under load: charger relay → inverter remote → GV14 (the GV14 breaks A1→A2 only, signal-wiring.md T19 ⚠️ numeric rating not in the repo).
 - **R2.** Every output is recomputed from the state each loop (no "set and forget"). An unknown state means everything low.
 - **R3.** A safety loop runs at ≥ 10 Hz ⚠️ in its own task with the highest app priority. Wi-Fi, web and LED tasks may never block it.
 - **R4.** Task watchdog 1 s ⚠️ on the safety task. On expiry: panic → reset → pull-downs open everything (§1). Panics are logged at the next boot (reset reason, B0).
@@ -63,7 +65,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
 Sequence:
 1. PRECHARGE: PRE_EN1 high, pump bursts re-queued every 40 ms only while the state is PRECHARGE.
 2. **Open-fuse gate (bench-checks 16):** at t = 10-50 ms ⚠️, LOAD+ must still be well below B+ (the load capacitors are charging). If LOAD+ ≥ B+ − 1 V that early, the load side is open (F202 blown or a loose clip): abort, E_PRE_OPEN. ⚠️ The BQ PACK scan is 189 ms (TRM 4.1.1), so this may need a different measurement: open item for pcb.
-3. Done when PACK ≥ B+ − 1 V; time-out 0.5 s → stop, FAULT(E_PRE). No automatic retry ⚠️.
+3. Done when PACK ≥ B+ − 1 V; time-out 0.5 s → stop. At most one retry per button press, then FAULT(E_PRE), latched (R911 energy ≤ 2 × 10.7 J, power-train.md §9).
 4. CLOSING: GV14_EN high with the pump still running; X2 low within 50 ms; pump off; PRE_EN1 low.
 5. CLOSED: within 1 s, current and X2 consistent (S1, R1).
 

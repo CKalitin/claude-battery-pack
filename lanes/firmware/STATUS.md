@@ -1,4 +1,4 @@
-Current task: firmware plan issue for Chris (independent review running); runtime safety spec draft 0
+Current task: runtime safety spec (phase 1) and pack simulator (phase 2)
 Blockers: none
-Next step: fold review findings into README/plan, open FW issue (state review, --reviewed)
-Last result: fw moved to lanes/firmware/fw (pcb agreed); host test 168/0; README map + plan + fw/spec/runtime-safety.md draft 0
+Next step: read GV14 datasheet break rating; spec draft 1 → pcb hardware-fact check + fresh reviewer
+Last result: FW-1 (plan + doc map, reviewed) in review for Chris; fw moved to lanes/firmware/fw; host test 168/0

@@ -6,4 +6,4 @@
 | 2 | "Move the existing drafts in lanes/pcb/bms/fw (esp/, selftest/) there with git mv, in agreement with pcb." | brief, 2026-12-03 | git mv done, pcb agreed, host test still 168/0 | firmware + pcb | done 2026-12-03 (pcb OK by message) |
 | 3 | "find ALL the prior work … Write lanes/firmware/README.md mapping what exists, what is stub, and what is missing." | brief, 2026-12-03 | README with exists / stub / missing tables, reviewed | firmware | done, see README |
 | 4 | "Safety logic (contactor close/open, faults, cell limits) gets a written spec, host tests, and an independent reviewer subagent before it is called done." | brief, 2026-12-03 | each safety module: spec doc + host tests + fresh-reviewer pass recorded | firmware | standing |
-| 5 | "Start with the doc map, then a plan as an issue for Chris to look at in the morning (state review, with --reviewed)." | brief, 2026-12-03 | FW issue in state review, reviewed | firmware | in progress |
+| 5 | "Start with the doc map, then a plan as an issue for Chris to look at in the morning (state review, with --reviewed)." | brief, 2026-12-03 | FW issue in state review, reviewed | firmware | done: FW-1 in review |

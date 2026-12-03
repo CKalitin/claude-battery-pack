@@ -4,7 +4,7 @@ Owner: **firmware** agent (Chris, 2026-12-03: owns all firmware, safety-critical
 - `fw/`: ESP32-S3 firmware (moved from `lanes/pcb/bms/fw` on 2026-12-03, agreed with pcb).
 - `web/`: telemetry dashboard and host-side tools (empty so far).
 - Hardware facts (pins, BQ76952 OTP, drivers, IMD, LED link) belong to **pcb**: firmware asks, never guesses.
-- Plan: issue FW-1. Requests: `requests.md`. Status: `STATUS.md`.
+- Plan: issue FW-1 (`plan.md`). Requests: `requests.md`. Status: `STATUS.md`.
 
 **Nothing below has run on hardware.** "Tested" means the host model (`fw/selftest/test_host.c`) and the mutation run, and both were written from the same spec as the code. Re-checked 2026-12-03: `make && ./test_host` gives 168 checks, 0 failures.
 
@@ -36,7 +36,7 @@ Pins: `lanes/pcb/bms/design/parts/esp32-pinmap.md`. The fw README audited all 29
 | Part | Files | State |
 |---|---|---|
 | Boot self-test (selftest-spec rev B: B0-B2, G0-G4, C0-C4, P1-P4, L1, P4L, V1, I1r, R1, S1, M1, M2) | `selftest/selftest.[ch]` | **host-tested**: 168 checks, 103 mutants, 4 survive (judged redundant or equivalent) |
-| Only gate to GV14_EN: `st_close_allowed()` | selftest.c | host-tested. **No code path ever closes the contactor for use** |
+| Close pre-condition check `st_close_allowed()` (a yes/no check; GV14_EN itself is written by the self-test pulses and the HAL's `h_set`/RMT) | selftest.c, hal_esp.c | host-tested. **No code path ever holds the contactor closed for use** |
 | Brown-out counter, pin polarity, two-range NTC ADC | `selftest/st_boot_aux.c` | host-tested |
 | Fault log, 32 entries in NVS | `selftest/st_log.c`, `esp/main/log_nvs.c` | logic host-tested; NVS untested |
 | SPI error rate (> 1 % over 10 s) | `selftest/st_rate.c` | host-tested |
@@ -54,7 +54,7 @@ Build: PlatformIO 6, espressif32 6.13, ESP-IDF 5.5, **Python 3.12** (`~/.venvs/p
 |---|---|
 | `lanes/pcb/bms/design/selftest-spec.md` rev B | boot and run checks, reactions (E_X2, E_WELD, E_BQ, E_SPI, E_OTP, E_PUMP), reporting |
 | `lanes/pcb/bms/design/intent.md` | functions, safe states, wake and off, UV ladder, OTP mandatory (B9), USB rules |
-| `lanes/pcb/bms/design/bringup.md`, `bench-checks.md` | firmware steps 3, 4, 7-9a, 13-21; the I1-I6 interlock checks; **gate 16: refuse to close with F202 open** |
+| `lanes/pcb/bms/design/bringup.md`, `bench-checks.md` | bringup steps 3, 4, 7-9a, 13-21; bench-checks I1-I6 interlock checks and **bench-checks row 16: refuse to close with F202 open** |
 | `lanes/pcb/bms/design/parts/esp32-pinmap.md`, `esp32-s3.md` | pins, straps, power-up glitches, ADC1 only with Wi-Fi |
 | `lanes/pcb/bms/design/parts/bq76952.md` | OTP list §7.3, RAM trial §7.2 |
 | `lanes/pcb/bms/design/parts/led-link.md`, `lanes/pcb/led/design/intent.md` | eFuse limit 2.58 A, 309 pixels, 2 A firmware cap |
@@ -64,6 +64,11 @@ Build: PlatformIO 6, espressif32 6.13, ESP-IDF 5.5, **Python 3.12** (`~/.venvs/p
 | `spec/interface.md` §1-2 | voltage window, charge CV 14.2 V, charge inhibit < 2 °C, UV ladder 2.90/2.80/2.75/2.60, charger relay rules |
 | `docs/afe.md` | BQ's OCC/OCD/SCD are **off** (no SRP/SRN): over-current is fuses + firmware |
 | `docs/signal-wiring.md` | a blown inverter fuse shows as "precharge never completes" |
+| `docs/power-train.md` §9 | precharge 0.5 s time-out, one retry, R911 energy |
+| `docs/v14-design-notes.md` §9a | UV latch, re-enable at min cell ≥ 3.00 V; per-group resistance for an open cell |
+| `docs/tesla-shunt.md` | shunt sign from a known current |
+| `docs/signal-wiring.md` T19, `docs/v16-decisions.md` D32/D43 | GV14 breaks A1→A2 only |
+| `docs/converters.md`, `docs/cooling.md` | thermostat example 45 °C; option-D inverter power limit |
 | `docs/control-board-electrical.md` | mostly superseded (8S / dual-mode era); historical only |
 
 ## 3. Stubs: code exists but the function doesn't work yet
