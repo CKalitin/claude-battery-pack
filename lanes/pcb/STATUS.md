@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: NextPCB items at 2 assembled quoted (PCB-19 review); ESP32 build queued
+Current task: none; NextPCB items at 2 assembled quoted (PCB-19), Liam asked (PCB-18)
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
