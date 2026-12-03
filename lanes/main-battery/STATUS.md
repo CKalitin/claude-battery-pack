@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: lid review 3 fixes (inlet (146.7,9), L lead over the GV14, PE flag +y); full run queued behind pcb jobs; MB-17 render posted
-Blockers: ops: heavy-run slots held >1 h (freerouting + mutate_core.py); my lid full run waits
+Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
 Next step: when lid review 4 lands: fix + one full run (also tests the wider LV clearance set); then post the lid batch + renders to Chris (MB-20); Chris: MB-21, MB-22
 Last result: MB-6: WI Automation out (no stock, no lead time), recorded; lid run in progress
 
