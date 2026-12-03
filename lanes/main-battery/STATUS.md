@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: lid review 3 fixes (inlet (146.7,9), L lead over the GV14, PE flag +y); full run queued behind pcb jobs; MB-17 render posted
+Current task: lid inlet: the live lead has no legal exit with flag or straight receptacles at (146.7,9); helper searching for a C14 inlet with flying leads
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
 Next step: when lid review 4 lands: fix + one full run (also tests the wider LV clearance set); then post the lid batch + renders to Chris (MB-20); Chris: MB-21, MB-22
-Last result: MB-6: WI Automation out (no stock, no lead time), recorded; lid run in progress
+Last result: lid run NOT CLEAN: L lead 3.2 mm from the GV14 and through the inlet body (router cannot pass the inlet: it reaches the lid)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
