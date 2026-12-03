@@ -87,3 +87,5 @@ PCBWay CS (Taylor) 2026-12-02 02:49 UTC on W703793AS1P15: order notes ignored, b
 **PCBWay BOM quotation for the OLD item T-1P12W703793A (perforated board, 2 assembled; 2026-12-02 04:06 UTC, not answered):** parts 84.43 for 2 sets (SK6805-EC20 0.111 each, 309 × 100 nF 0.006, J1 3.025 at 7-10 workdays), assembly 304.29, PCB 112.22, 1 % member off: **496.77 for 2**. Their one question: the old Schurter 0001.2511.PT THT fuse is out of stock, which the no-hole REV B (Bel 0680H5000-05 SMD) no longer uses. No reply needed for the old item; REV B (T-1P16) is still in review.
 
 **NextPCB, REV B assembled x5 (2026-12-02, cart P-E115379ASA7 / T-AA5 / B-AA5, no order):** boards 85.59 + parts 148.59 + assembly 269.50 after promo = **503.68**, 14-27 working days; SK6805 4-7 days, F1 and J1 7-18. Gerber parse failed; options entered by hand and read back black/white.
+
+**NextPCB, REV B, 5 boards, 2 assembled (2026-12-03, cart P-E115379ASA11 / T-AA7 / B-AA7, not ordered):** boards 85.59 + parts 65.34 + assembly 341.74 - 200 promo = 292.67; 14-27 working days; F1 and J1 7-18, pixels 4-7. Read back black/white.

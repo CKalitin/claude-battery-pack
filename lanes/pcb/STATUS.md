@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: NextPCB re-quote at 2 assembled with the new BMS BOM (helper); ESP32 build for the K1101 flag queued
+Current task: NextPCB items at 2 assembled quoted (PCB-19 review); ESP32 build queued
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
-Last result: PCB-19 swaps reviewed and live (bms.kicad_pcb 0ddd1e54); fw K1101 flag, 168 host checks pass
+Last result: NextPCB BMS ASA10 554.39 + 4 hand lines, LED ASA11 292.67, 14-27 wd, 2 assembled
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
