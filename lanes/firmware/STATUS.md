@@ -1,4 +1,4 @@
-Current task: mutation run 10 in progress (54 done); survivors killed as they appear (5f0f31d + this commit); no new heavy-run jobs until main-battery's CAD run starts (ops)
+Current task: mutation run 10 done: 73/75 killed, both survivors already killed by new direct tests (5f0f31d, dfc59e9); no stale mutants left
 Blockers: none
 Next step: finish run 10's survivors; pcb's safety spec review; bench-gated: gate delay (16d), P3 shunt proof (16c), weld-suspect time (16a)
-Last result: core 196/0; two survivors (LOAD+ upper bound at precharge done, wait for a fresh PACK scan) now killed by direct tests
+Last result: core 196/0; mutation 75 mutants, 0 stale, 2 survivors both now covered
