@@ -78,7 +78,7 @@ void sim_step(pack_sim_t *s, int ms) {
     for (int k = 0; k < ms; k++) {
         s->now_ms++;
         if (s->shutdown) { s->out = 0; s->reg2_on = 0; s->ddsg_high = 0; s->dchg_high = 0; }   /* SHUTDOWN: REG1/REG2 off, DDSG/DCHG low, ESP32 unpowered */
-        if ((s->out & OUT_PUMP_RUN) && s->now_ms >= s->pump_until_ms) s->out &= (uint8_t)~OUT_PUMP_RUN;   /* an RMT burst stops by itself (45 ms) */
+        if ((s->out & OUT_PUMP_RUN) && s->now_ms > s->pump_until_ms) s->out &= (uint8_t)~OUT_PUMP_RUN;   /* an RMT burst stops by itself (45 ms); each step integrates (now-1, now], so ">" gives the full burst (gate-delay review: ">=" lost 1 ms) */
         bq_step(s, 1);
         /* GV14: hardware AND of the two low-side FETs, both buffers need REG2 (U802 on the BQ side) */
         int upper = conducts(s->q801, !!(s->out & OUT_GV14_EN));
@@ -92,7 +92,7 @@ void sim_step(pack_sim_t *s, int ms) {
         s->rly_closed = rup && rlo && !s->rly_coil_open;
         /* precharge: Q901 (PRE_EN1) and Q902 (pump: conducts while toggling, or on a static level if the coupling is shorted) */
         int q1 = conducts(s->q901, !!(s->out & OUT_Q901));
-        int q2 = conducts(s->q902, ((s->out & OUT_PUMP_RUN) && s->now_ms >= s->pump_start_ms + (uint32_t)s->pump_delay_ms) || (s->pump_dc_coupled && (s->out & OUT_PUMP_STATIC)));
+        int q2 = conducts(s->q902, ((s->out & OUT_PUMP_RUN) && s->now_ms > s->pump_start_ms + (uint32_t)s->pump_delay_ms) || (s->pump_dc_coupled && (s->out & OUT_PUMP_STATIC)));
         /* bus */
         double cap = s->load_fuse_open ? 1e-6 : s->load_cap_f;        /* open fuse: only the tap wiring is left */
         double i_pre = (q1 && q2 && !s->gv14_closed) ? (s->pack_v - s->load_v) / PRE_R_OHM : 0;

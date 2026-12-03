@@ -59,7 +59,9 @@ void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge 
 #define PC_PUMP_DELAY_MS   5        /* ⚠️ charge-pump turn-on delay: the earlier sim read 7.8 V vs 11.1 V ideal for 0.5 mF after 10 ms, i.e. ~5 ms lost. Bench 16a measures it; set it here */
 #endif
 #define PC_GATE_ON_MS      5        /* effective on-time per pulse; the RMT burst is PC_GATE_PULSE_MS = delay + on-time */
-#define PC_GATE_PULSE_MS   (PC_PUMP_DELAY_MS + PC_GATE_ON_MS)        /* weld-rule re-review MAJOR: one 10 ms pulse fits only 0.65-4.5 mF (4.7 mF: 19 % of B+ = 2.0-2.5 V). Now 5 ms pulses, repeated: */
+#define PC_GATE_PULSE_MS   (PC_PUMP_DELAY_MS + PC_GATE_ON_MS) 
+_Static_assert(PC_GATE_PULSE_MS <= 45, "gate burst longer than hal_pump_ms allows (45 ms): every close would fail E_PRE_OPEN");   /* gate-delay review */
+       /* weld-rule re-review MAJOR: one 10 ms pulse fits only 0.65-4.5 mF (4.7 mF: 19 % of B+ = 2.0-2.5 V). Now 5 ms pulses, repeated: */
 #define PC_GATE_MAX_PULSES 8        /* until LOAD+ holds > PC_GATE_LO_MV. 4.7 mF: 10 % of the gap per pulse, 3 pulses; 0.5 mF: 63 % in one (8.3 V < B+ - 2 V) */
 #define PC_GATE_WAIT_MS    400      /* ≥ 2 × 189 ms PACK scan */
 #define PC_GATE_LO_MV      3000     /* was 1000: Si2319 leakage (15 µA at 70 °C) holds an isolated node at up to 1.5 V across D2 (pcb 2026-12-03). 4.7 mF after the 10 ms pulse ≈ 2.8 V ⚠️ bench 16a */
