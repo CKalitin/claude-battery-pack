@@ -116,6 +116,13 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 - **Dead charger while charging** [pcb M4]: AC_SENSE can't see AC loss with the relay closed. If I < +0.5 A ⚠️ (into the pack) for 60 s ⚠️ with stack < 14.2 V: open the relay, re-read AC_SENSE, re-close only if present (at most once per 10 min ⚠️).
 - Relay readback: relay node (SNS_RLY) vs command. **First check Safety Status / Alarm Status XCHG:** a CHG-FET protection (COV, OTC, UTC, OTINT) dropping DCHG is a normal charge stop (CHG_RLY_EN low, no latch). Only an unexplained mismatch opens both, latched [pcb M6].
 
+- **Charge review 2026-12-03 (1 blocker, 4 majors), fixed:**
+  - **B1, overvoltage whatever the relay command:** any cell ≥ **3.65 V ⚠️ for 2 s** → E_CHG, latched, contactor open (covers an external source on LOAD+, welded relay contacts the coil readback can't see, a COV after an O1/full stop). Charge current > **0.5 A for 2 s** with the relay commanded off and settled (≥ 1 s) → E_RLY, latched (then C3 → E_WELD if it keeps flowing with everything open).
+  - **M1, no relay cycling:** after an O1, BQ charge-side or cell-temperature stop, **no restart for 10 min ⚠️**; starts need cell NTCs **2 K inside** the stop window (4–48 °C). Sim: NTC chatter at 50.0/50.1 °C for 60 s gives ≤ 2 relay edges (was 545).
+  - **M2, charger floats under 14.1 V:** if AC_SENSE reads present right after a dead-charger stop, the pack counts as **full** (restart below 13.3 V), not a 10 min retry loop. ⚠️ NPB CV tolerance and float stage not known.
+  - **M3, load on mains:** "dead charger" needs |I| < 0.5 A (no net current either way), so a load above the charger's output no longer cuts it every 11 min. Trade-off: a charger that dies under such a load goes unseen until the load drops ⚠️.
+  - **M4, opening order without K1101:** on C1/U1 while charging, the relay drops first and GV14_EN follows **≥ 20 ms ⚠️ later** (relay release time to confirm from the datasheet), so the GV14 never breaks charge current (R1b).
+  - Open minors: the C2 latch clears only on reboot (by design, now written here); 200 ms AC_SENSE settle may still see the charger's output caps after AC loss ⚠️; the sim's OCV tops out at 3.557 V, so O1/COV/B1 are tested with fed values only.
 - **Implemented in the core 2026-12-03** (`charge()` in core/pack_core.c, sim-tested): start rules, O1, O2 (no latch; open + E_CHG latched if the max cell still rises 5 s after a BQ COV stop), C2 (charge-only latch: relay off, contactor stays closed), full + 13.3 V restart, 45/40 °C board pause, dead charger with a 10 min hold, relay readback after the BQ check. The relay opens first on C1/U1 (R1b).
 
 ## 7. Clearing a latched fault

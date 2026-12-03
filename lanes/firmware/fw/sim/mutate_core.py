@@ -10,6 +10,13 @@ M = [("in->load_mv > PC_GATE_LO_MV && in->load_mv < in->stack_mv - PC_GATE_HI_GA
      ("if (!in->shunt_ok) { fault(p, E_SHUNT", "if (0) { fault(p, E_SHUNT"),
      ("if (in->off_press) { go(p, PC_OPENING", "if (0) { go(p, PC_OPENING"),
      ("fault(p, E_DROP, \"coil drive released", "go(p, PC_CLOSED, now); (void)(\"coil drive released"),
+     ("if (mx >= PC_HV_MV) { if (now - p->t_hv >= PC_HV_MS)", "if (0) { if (1)"),
+     ("if (!p->chg_on && settled && now - p->t_rly >= 1000 && ich > PC_EXT_MA)", "if (0)"),
+     ("{ p->t_stop = now; p->stop_hold = true; }", "{ p->t_stop = now; }"),
+     ("in->cell_dc[i] < PC_CHG_T_LO_DC + PC_CHG_BAND_DC || in->cell_dc[i] > PC_CHG_T_HI_DC - PC_CHG_BAND_DC", "0"),
+     ("&& ich < PC_DEAD_MA && ich > -PC_DEAD_MA)", "&& ich < PC_DEAD_MA)"),
+     ("if (p->dead_once && now - p->t_dead_stop < PC_AC_SETTLE_MS + 100 && p->ac_ok)", "if (0)"),
+     ("(!p->rly_hold || dt >= PC_RLY_RELEASE_MS)", "1"),
      ("else if (now - p->t_drop >= PC_GATE_WAIT_MS) {", "else if (0) {"),
      ("if (in->bq_dsg_fault) { fault(p, E_BQ", "if (0) { fault(p, E_BQ"),
      ("if (!in->sample_ok) { fault(p, E_SPI", "if (0) { fault(p, E_SPI"),
@@ -61,7 +68,10 @@ MH = [("#define PC_UV_MV           2900", "#define PC_UV_MV           2800"), ("
       ("#define PC_MIN_STACK_MV    10500", "#define PC_MIN_STACK_MV    9000"), ("#define PC_CELL_LO_MV      3000", "#define PC_CELL_LO_MV      2500"),
       ("#define PC_CELL_HI_MV      3600", "#define PC_CELL_HI_MV      3700"), ("#define PC_IDLE_MA         2000", "#define PC_IDLE_MA         20000"),
       ("#define PC_GATE_LO_MV      1000", "#define PC_GATE_LO_MV      0"), ("#define PC_GATE_HI_GAP_MV  2000", "#define PC_GATE_HI_GAP_MV  0"),
-      ("#define PC_REOPEN_MS       60000", "#define PC_REOPEN_MS       600000")]
+      ("#define PC_REOPEN_MS       60000", "#define PC_REOPEN_MS       600000"),
+      ("#define PC_HV_MV           3650", "#define PC_HV_MV           3800"), ("#define PC_EXT_MA          500 ", "#define PC_EXT_MA          20000 "),
+      ("#define PC_STOP_HOLD_MS    600000", "#define PC_STOP_HOLD_MS    1000"), ("#define PC_CHG_BAND_DC     20", "#define PC_CHG_BAND_DC     0"),
+      ("#define PC_RLY_RELEASE_MS  20", "#define PC_RLY_RELEASE_MS  0")]
 HD = open(os.path.join(H, "..", "core", "pack_core.h")).read()
 for a, b in MH:
     if a not in HD: print("NOT FOUND", a); continue

@@ -292,11 +292,34 @@ int main(void) {
       x.cell_mv[0] = 3400; int early = 0; for (int k = 0; k < 15; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; early |= p.chg_on; }
       CHECK("after a stop AC_SENSE is not trusted for 200 ms (it may still read the battery)", !early);
       for (int k = 0; k < 30; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
-      CHECK("... then charging resumes with AC present", p.chg_on);
+      CHECK("... and not 0.5 s later either: 10 min hold after an O1 stop (charge review M1)", !p.chg_on);
+      for (int k = 0; k < 60100; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("... then charging resumes after 10 min", p.chg_on);
       x.cell_dc[4] = 15; for (int k = 0; k < 3; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
       CHECK("ESP-side NTC 1.5 °C while charging: relay off (2 °C floor)", !p.chg_on && p.state == PC_CLOSED);
       x.cell_dc[4] = 250; x.cell_mv[3] = 3560; for (int k = 0; k < 100; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
       CHECK("max cell 3.56 V: charging does not start (3.55 V)", !p.chg_on); }
+    /* 17. charge review */
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3400, 3400, 3400}, .stack_mv = 13600, .load_mv = 13600, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o = {0};
+      x.current_ma = -15000; for (x.now_ms = 1000; x.now_ms < 5000; x.now_ms += 10) o = pc_step(&p, &x);
+      CHECK("15 A into the pack with the relay off (external source / welded relay): E_RLY, contactor open; still flowing after the open -> E_WELD", p.state == PC_FAULT && (p.fault == E_RLY || p.fault == E_WELD) && !(o.outs & OUT_GV14_EN));
+      pc_init(&p); p.state = PC_CLOSED; x.current_ma = 0; x.cell_mv[1] = 3660; for (x.now_ms = 1000; x.now_ms < 3100; x.now_ms += 10) o = pc_step(&p, &x);
+      CHECK("cell 3.66 V for 2 s with the relay off: E_CHG, contactor open (charge review B1)", p.state == PC_FAULT && p.fault == E_CHG && !(o.outs & OUT_GV14_EN));
+      pc_init(&p); p.state = PC_CLOSED; x.cell_mv[1] = 3400; x.ac_sense = true; int edges = 0; bool last = false;
+      for (x.now_ms = 1000; x.now_ms < 61000; x.now_ms += 10) { x.cell_dc[2] = (x.now_ms / 10) % 2 ? 500 : 501; o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; if (x.rly_driven != last) edges++; last = x.rly_driven; }
+      CHECK("NTC chatter at 50.0/50.1 °C for 60 s: no relay cycling (start band + hold)", edges <= 2); }
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.ac_present = 1; press(&g); run(&g, 2000); g.s.load_a = 30; int edges = 0, last = g.s.rly_closed;
+      for (int k = 0; k < 1800; k++) { run(&g, 1000); if (g.s.rly_closed != last) edges++; last = g.s.rly_closed; }
+      CHECK("30 A load on AC for 30 min: the charger relay doesn't cycle (charge review M3)", edges == 0 && g.s.rly_closed); }
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); g.s.ac_present = 1; press(&g); run(&g, 2000); g.s.load_a = 360;
+      int t_rly = -1, t_gv = -1; for (int k = 0; k < 300; k++) { rig_loop(&g, false, false); if (t_rly < 0 && !(g.s.out & OUT_CHG_RLY_EN)) t_rly = k; if (t_gv < 0 && !(g.s.out & OUT_GV14_EN)) t_gv = k; }
+      CHECK("no K1101, C1 while charging: charger relay drops >= 20 ms before GV14 (R1b, charge review M4)", t_rly >= 0 && t_gv >= 0 && (t_gv - t_rly) * 10 >= 20); }
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3400, 3400, 3400}, .stack_mv = 13900, .load_mv = 13900, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 95, .ac_sense = true};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o;
+      for (x.now_ms = 1000; x.now_ms < 63000; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      for (int k = 0; k < 100; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("charger present but no current (float under 14.1 V): treated as full, no 10 min retry loop (charge review M2)", p.chg_full && !p.chg_on); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }

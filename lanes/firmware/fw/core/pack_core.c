@@ -51,7 +51,9 @@ static int t_min(const pc_in_t *in) { int m = in->cell_dc[0]; for (int i = 1; i 
 static pc_out_t begin_open(pc_t *p, const pc_in_t *in, st_code_t code, bool latch, const char *why) {
     pc_out_t o = {OUT_GV14_EN, false, false, 0}; p->pending = code; p->pending_latch = latch; p->why = why;
     if (in->k1101_fitted) o.inv_off = true;
-    if (in->k1101_fitted || in->current_ma > PC_BREAK_MAX_A * 1000 || in->current_ma < -PC_BREAK_MAX_A * 1000) go(p, PC_INV_OFF, in->now_ms);
+    p->rly_hold = p->rly_was_on && p->state == PC_CLOSED;      /* M4: relay drops now (INV_OFF masks it); GV14 waits PC_RLY_RELEASE_MS */
+    p->chg_on = false;
+    if (in->k1101_fitted || p->rly_hold || in->current_ma > PC_BREAK_MAX_A * 1000 || in->current_ma < -PC_BREAK_MAX_A * 1000) go(p, PC_INV_OFF, in->now_ms);
     else { go(p, PC_OPENING, in->now_ms); o.outs = 0; }
     return o;
 }
@@ -65,9 +67,12 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
     const bool settled = now - p->t_rly >= PC_RLY_SETTLE_MS;
     /* relay readback (§6): a CHG-side BQ stop drops DCHG, which is not a mismatch (pcb M6) */
     bool mismatch = settled && ((p->chg_on && !in->rly_driven && !in->bq_chg_stop) || (!p->chg_on && in->rly_driven));
-    if (!mismatch) p->t_mis = now; else if (now - p->t_mis >= PC_RLY_SETTLE_MS) return E_RLY;
+    if (!mismatch) p->t_mis = now; else if (now - p->t_mis >= PC_RLY_SETTLE_MS) { p->chg_why = "charger relay readback mismatch (unexplained by the BQ)"; return E_RLY; }
     /* O2 escalation: after a BQ COV stop the max cell must stop rising */
-    if (p->cov_watch && now - p->t_cov >= PC_COV_WATCH_MS) { p->cov_watch = false; if (mx > p->cov_mv + PC_COV_RISE_MV) return E_CHG; }
+    if (p->cov_watch && now - p->t_cov >= PC_COV_WATCH_MS) { p->cov_watch = false; if (mx > p->cov_mv + PC_COV_RISE_MV) { p->chg_why = "max cell still rising 5 s after a BQ COV stop (O2): something else is charging"; return E_CHG; } }
+    /* B1 (charge review 2026-12-03): overvoltage and charge current are checked whatever the relay command */
+    if (mx >= PC_HV_MV) { if (now - p->t_hv >= PC_HV_MS) { p->chg_why = "a cell at 3.65 V or more for 2 s: opening the contactor whatever charges it"; return E_CHG; } } else p->t_hv = now;
+    if (!p->chg_on && settled && now - p->t_rly >= 1000 && ich > PC_EXT_MA) { if (now - p->t_ext >= PC_EXT_MS) { p->chg_why = "charge current with the charger relay off: welded relay or another source"; return E_RLY; } } else p->t_ext = now;
     /* C2 */
     if (ich > PC_C2_MA) { if (now - p->t_oc >= PC_C2_MS) { p->chg_latched = true; p->chg_why = "charge current over 25 A (C2)"; } } else p->t_oc = now;
     if (p->chg_on) {
@@ -78,18 +83,24 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
         else if (p->chg_hot) stop = "board at 45 °C: paused";
         if (mx > PC_O1_MV) { if (now - p->t_ov >= 1000) stop = "max cell over 3.60 V (O1)"; } else p->t_ov = now;
         if (in->stack_mv >= PC_FULL_STACK_MV && ich < PC_FULL_MA && ich > -PC_FULL_MA) { if (now - p->t_full >= PC_FULL_MS) { p->chg_full = true; stop = "full"; } } else p->t_full = now;
-        if (in->stack_mv < PC_FULL_STACK_MV && ich < PC_DEAD_MA) { if (now - p->t_dead >= PC_DEAD_MS) { p->t_dead_stop = now; p->dead_once = true; stop = "no charge current for 60 s: AC lost? re-checking with the relay open"; } } else p->t_dead = now;
-        if (stop) { p->chg_on = false; p->t_rly = now; p->chg_why = stop; p->ac_ok = false; }
+        if (in->stack_mv < PC_FULL_STACK_MV && ich < PC_DEAD_MA && ich > -PC_DEAD_MA) {   /* M3: only with no net current; a dead charger under a load goes unseen until the load stops ⚠️ */ if (now - p->t_dead >= PC_DEAD_MS) { p->t_dead_stop = now; p->dead_once = true; stop = "no charge current for 60 s: AC lost? re-checking with the relay open"; } } else p->t_dead = now;
+        if (stop) { p->chg_on = false; p->t_rly = now; p->chg_why = stop; p->ac_ok = false;
+            if (in->bq_chg_stop || cold || hot || mx > PC_O1_MV) { p->t_stop = now; p->stop_hold = true; } }   /* M1: O1, BQ, cell temperature: no restart for 10 min */
     } else {
         if (in->rly_driven) { p->ac_ok = false; p->t_rly_open = now; }          /* relay actually closed (e.g. a shorted FET): AC_SENSE reads the battery, never trust it */
-        else if (settled && now - p->t_rly >= PC_AC_SETTLE_MS && now - p->t_rly_open >= PC_AC_SETTLE_MS) p->ac_ok = in->ac_sense;   /* trust AC_SENSE only with the relay open (commanded AND read back) and settled */
+        else if (settled && now - p->t_rly >= PC_AC_SETTLE_MS && now - p->t_rly_open >= PC_AC_SETTLE_MS) {
+            p->ac_ok = in->ac_sense;
+            if (p->dead_once && now - p->t_dead_stop < PC_AC_SETTLE_MS + 100 && p->ac_ok) { p->chg_full = true; p->chg_why = "charger present but gives no current: treated as full (float)"; }   /* M2 */
+        }   /* trust AC_SENSE only with the relay open (commanded AND read back) and settled */
         if (p->chg_full && in->stack_mv < PC_RESTART_MV) p->chg_full = false;
-        bool hold = p->dead_once && now - p->t_dead_stop < PC_DEAD_HOLD_MS;
+        bool hold = (p->dead_once && now - p->t_dead_stop < PC_DEAD_HOLD_MS) || (p->stop_hold && now - p->t_stop < PC_STOP_HOLD_MS);
+        for (int i = 0; i < 5; i++) if (in->cell_dc[i] < PC_CHG_T_LO_DC + PC_CHG_BAND_DC || in->cell_dc[i] > PC_CHG_T_HI_DC - PC_CHG_BAND_DC) cold = true;   /* M1: start 2 K inside */
         if (p->ac_ok && !hold && !p->chg_full && !p->chg_latched && !p->chg_hot && !cold && !hot && mx < PC_CHG_START_MV && !in->bq_chg_stop && !in->bq_any) {
             p->chg_on = true; p->t_rly = now; p->t_full = p->t_dead = p->t_ov = now; p->chg_why = "charging";
         }
     }
     if (p->chg_on) o->outs |= OUT_CHG_RLY_EN;
+    p->rly_was_on = p->chg_on;
     return E_NONE;
 }
 
@@ -202,7 +213,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
             if (p->burst_as2 > (ib * ib - ic * ic) * PC_BURST_S || (p->over_on && now - p->t_over >= PC_OVER_MS))
                 return begin_open(p, in, E_NONE, false, "discharge current over the limit (C1)");
         }
-        { st_code_t q = charge(p, in, &o); if (q != E_NONE) { fault(p, q, q == E_RLY ? "charger relay readback mismatch (unexplained by the BQ)" : "max cell still rising 5 s after a BQ COV stop (O2): something else is charging", now); o.outs = 0; return o; } }
+        { st_code_t q = charge(p, in, &o); if (q != E_NONE) { fault(p, q, p->chg_why, now); o.outs = 0; return o; } }
         break;
     case PC_INV_OFF: {                                         /* GV14 stays closed while the inverter stops, or while |I| > 400 A. Every trip that opens
                                                                   at once still does (§8; core review M2): B1, link, shunt, self-test, X1, temperature */
@@ -212,7 +223,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (!in->x2_low) { fault(p, E_DROP, "coil drive released while opening (X1)", now); o.outs = 0; return o; }
         if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); o.outs = 0; return o; }
         bool low = in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000;
-        if ((dt >= PC_INV_OFF_MS || !in->k1101_fitted) && low) { go(p, PC_OPENING, now); o.outs = 0; }
+        if ((in->k1101_fitted ? dt >= PC_INV_OFF_MS : (!p->rly_hold || dt >= PC_RLY_RELEASE_MS)) && low) { go(p, PC_OPENING, now); o.outs = 0; }
         else if (dt >= PC_BREAK_WAIT_MS) { go(p, PC_OPENING, now); o.outs = 0; p->why = "over 400 A for 10 s: opening anyway (the MRBF opens 500 A in about 10 s) ⚠️"; }
         break; }
     case PC_OPENING:                                           /* coil drive must release within 50 ms */
