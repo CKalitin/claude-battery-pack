@@ -15,7 +15,7 @@
 | Fuses | MRBF 250 A main, 50 A inverter, 30 A charger | power path | interface §1 |
 | Two-FET ANDs | GV14 = GV14_EN AND DDSG; charger relay = CHG_RLY_EN AND DCHG | coils | B8, gv14-driver.md |
 | Precharge hardware limit | AC-coupled pump: ≤ 6.5 ms after toggling stops | precharge path | B10 |
-| Pull-downs at reset | GV14_EN 100 k, PRE_EN1 strap, LED_EN strap | **any ESP32 reset, panic or brown-out opens the GV14** | esp32-pinmap.md |
+| Pull-downs at reset | GV14_EN R801 100 k → U801 (LV1T34 on +5 V) → Q801; CHG_RLY_EN R1001 100 k → U1001; PRE_EN1: GPIO46 strap pull-down + R904 100 k on Q903's base | **any ESP32 reset, panic or brown-out opens the GV14** within its 12 ms release (pcb 2026-12-03, rev C netlist). If +5 V itself collapses the buffer outputs are undefined, but the gates then have no supply ⚠️ bench | pcb; esp32-pinmap.md |
 
 **Not covered by hardware:** over-current below the fuses (BQ OCC/OCD/SCD are off: no SRP/SRN, afe.md), the D37 burst limit, NTC4/5 and board NTC (ESP32 ADC only), IMD, weld, charger stop on "full" or box air. **Those are firmware's job and the subject of this spec.**
 
@@ -47,7 +47,8 @@ Rules:
 | BQ safety status A/B/C, ALERT | BQ + GPIO10 ISR | ISR at once; status read ≤ 300 ms | E_SPI |
 | BQ temps (NTC 1-3) | BQ | ≤ 1 s | E_SPI |
 | NTC4, NTC5, board NTC | ESP32 ADC1 | ≤ 1 s, in 0.1-3.2 V | E_NTC |
-| Pack current | Tesla shunt SPI frame | ≤ 200 ms ⚠️ (frame rate unknown) | E_SHUNT: open (current limits can't be enforced) |
+| Pack current | Tesla shunt SPI frame (polled by the ESP32, command 0x41, 8 bytes, CRC-8; the module doesn't stream) | ≤ 200 ms ⚠️: the module's internal update rate isn't documented; bench: repeat reads until the value changes | E_SHUNT: open (current limits can't be enforced) |
+| Shunt OC flag | SH_OC (GPIO14) via R707 10 k / R708 18 k from the module's open-collector LM2903 | every loop | active-low **only if the module pulls up** ⚠️. No pull-up on our board. Bench: with no current it must read high; if it reads low, the input is unusable as wired and is ignored (pcb 2026-12-03) |
 | X2, relay node | GPIO4, GPIO2 (inverted, st_inputs_from_pins) | every loop | – |
 | AC present | GPIO9 ADC | ≤ 1 s | treat as absent |
 | IMD ratio | GPIO1 ADC | ≤ 10 s | M2 not_tested |
@@ -64,7 +65,13 @@ Guard (all must be true; each failure has its own reason in `/status`):
 
 Sequence:
 1. PRECHARGE: PRE_EN1 high, pump bursts re-queued every 40 ms only while the state is PRECHARGE.
-2. **Open-fuse gate (bench-checks 16):** at t = 10-50 ms ⚠️, LOAD+ must still be well below B+ (the load capacitors are charging). If LOAD+ ≥ B+ − 1 V that early, the load side is open (F202 blown or a loose clip): abort, E_PRE_OPEN. ⚠️ The BQ PACK scan is 189 ms (TRM 4.1.1), so this may need a different measurement: open item for pcb.
+2. **Open-fuse gate (bench-checks row 16), band method.** pcb 2026-12-03: LOAD+ reaches only the BQ PACK pin (through R408), with no ESP32 ADC on it and no faster path. A healthy 4.7 mF bus charges in about 127 ms, which is less than one 189 ms PACK scan, so "still low at the first scan" can't work. Instead:
+   - pulse precharge for **10 ms ⚠️**, then stop (Q901 off, pump idle);
+   - wait until one complete PACK scan has started after the pulse ended (≥ 2 × 189 ms ⚠️, or the BQ's measurement counter);
+   - require **1.0 V < PACK < B+ − 2 V ⚠️**. A healthy bus holds a partial charge.
+   - Simulator (`fw/sim`, 2026-12-03): healthy 0.5 / 1 / 2.2 / 4.7 mF reads 7.8 / 6.9 / 4.4 / 2.4 V. An open fuse reads about 0 V (node bleeds through ≤ 2 kΩ) or about 12.7 V (node holds, 10 MΩ).
+   - ⚠️ **Blind spot:** an open fuse whose node bleeds through about 100 kΩ-1 MΩ can land inside the band. Bench: measure the LOAD_P node leakage with F202 pulled (R408 into the PACK pin, D902, TP901) and the real bus capacitance, then set the pulse and the band.
+   - Out of band → no close, E_PRE_OPEN (latched). Then the normal precharge continues.
 3. Done when PACK ≥ B+ − 1 V; time-out 0.5 s → stop. At most one retry per button press, then FAULT(E_PRE), latched (R911 energy ≤ 2 × 10.7 J, power-train.md §9).
 4. CLOSING: GV14_EN high with the pump still running; X2 low within 50 ms; pump off; PRE_EN1 low.
 5. CLOSED: within 1 s, current and X2 consistent (S1, R1).
@@ -124,5 +131,5 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9); every cell NTC b
 | Q-4 | ~~UV ladder order~~ answered by main-battery 2026-12-03: the 2.75 step was a v14 leftover; interface §1 changes to 2.90 (5 s) → inverter off → GV14 | closed |
 | Q-5 | IMD alarm: block close, open, or warn? | Chris |
 | Q-6 | D37 burst limit: with the cap now 300 A (below the 400 A rated break), firmware can open the GV14 itself on an over-current trip. Remaining question for Chris: open at the cap, or warn first? main-battery is bringing the 500 A → 300 A change to him | Chris (via main-battery's morning issue first) |
-| Q-7 | Early LOAD+ measurement for the open-fuse gate given the 189 ms PACK scan | pcb |
+| Q-7 | ~~Early LOAD+ measurement~~ pcb 2026-12-03: none on rev C. Replaced by the band method in §4 (bench values open) | closed |
 | Q-8 | ~~Thermostat limit~~ main-battery 2026-12-03: pause 45 °C, resume 40 °C ⚠️ | closed (provisional) |
