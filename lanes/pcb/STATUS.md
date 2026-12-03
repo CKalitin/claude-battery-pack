@@ -4,7 +4,7 @@ Current task: waiting: Zep (flex neck/tip in writing; flex auto-verified 21:31, 
 Blockers: none (all outside parties; tracked in issues)
 Next step: post Zep/PCBWay/NextPCB replies in their issues
 
-Last result: 22:55 UTC: cables rev R (cb494c6), lid lengths confirmed from v17-lid5; inlet 3-144-633 x1 in Chris's DigiKey cart (his ask, not ordered)
+Last result: 23:55 UTC checkpoint: no vendor replies yet (Zep, PCBWay/Liam, NextPCB); cables rev R current
 Idle-ok: waiting on vendor replies (Zep, PCBWay/Liam, NextPCB)
 
 ## Notes
