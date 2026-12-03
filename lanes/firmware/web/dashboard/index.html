@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pack</title>
 <!-- Served from the ESP32's flash over its own Wi-Fi access point: no internet, so no web fonts, no CDN, no libraries.
-     ?mock=1 runs a local simulation of the pack (for design work and screenshots). Draft 0, 2026-12-03. -->
+     ?mock=1 runs a local simulation of the pack (for design work and screenshots). Draft 1, 2026-12-03 (independent review folded in). -->
 <style>
 :root{
-  --bg:#0b0b0d; --panel:#131317; --line:#22222a; --text:#ecebe8; --dim:#8c8b92; --faint:#55545c;
+  --bg:#0b0b0d; --panel:#131317; --line:#22222a; --text:#ecebe8; --dim:#9a99a0; --faint:#8c8b92;
   --red:#d3162d; --red-soft:rgba(211,22,45,.16); --ok:#e9e7e2; --warn:#f0a63a; --cold:#6fa8ff;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -25,8 +25,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .dot.live{background:var(--red);box-shadow:0 0 0 0 var(--red-soft);animation:pulse 2.4s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(211,22,45,.45)}70%{box-shadow:0 0 0 10px rgba(211,22,45,0)}100%{box-shadow:0 0 0 0 rgba(211,22,45,0)}}
 
-.grid{display:grid;grid-template-columns:minmax(300px,1.05fr) 1fr;gap:20px}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:minmax(300px,1.05fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
 .label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
 
@@ -47,8 +47,9 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .trio .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:4px}
 
 /* right column */
-.col{display:grid;gap:20px;align-content:start}
-.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:170px}
+.col{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start;min-width:0}
+.hero{overflow:hidden;min-width:0}
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:170px}
 .cell{display:flex;flex-direction:column;align-items:center;height:100%}
 .bar{position:relative;flex:1;width:100%;max-width:58px;border-radius:10px;background:#1a1a20;overflow:hidden}
 .bar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#f2f0ec,#b9b7b2);border-radius:10px;transition:height 1s cubic-bezier(.2,.8,.2,1)}
@@ -56,10 +57,12 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .bar.bal::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--warn);animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
 .cell .mv{margin-top:10px;font-size:15px}
-.cell .dev{font-size:11px;color:var(--faint)}
+.cell .dev{font-size:13px;color:var(--dim)}
+.cell.lo .mv{color:var(--red)}.cell.lo .dev::after{content:" min";font-size:11px}
 .spread{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--dim)}
 
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:20px 18px}}
 .node{border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;font-size:12px;color:var(--faint);transition:all .4s}
 .node b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:4px}
 .node.on{border-color:rgba(211,22,45,.6);color:var(--text);background:var(--red-soft)}
@@ -68,9 +71,16 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .t{min-width:64px}.t .v{font-size:22px;font-weight:300}.t .k{font-size:11px;color:var(--faint);letter-spacing:.12em}
 
 canvas{width:100%;height:120px;display:block}
-.alert{display:none;border:1px solid var(--red);background:var(--red-soft);border-radius:14px;padding:14px 18px;margin-bottom:20px}
+.alert{display:none;border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:15px;line-height:1.45}
 .alert.show{display:block}
-.alert b{color:var(--red);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.alert.fault{background:var(--red);color:#fff}.alert.stale{background:#e9e7e2;color:#111}
+.alert b{letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-right:8px}
+.alert small{display:block;margin-top:6px;font-size:13px;opacity:.9}
+/* a fault or stale data takes red off everything that normally means "running" */
+body.fault .ring .fill,body.stale .ring .fill{stroke:#3a3a42}
+body.fault .node.on,body.stale .node.on{background:none;border-color:var(--line);color:var(--dim)}
+body.stale .num,body.stale .node span{color:#4a4a52}
+body.stale .sub{visibility:hidden}body.stale .bar i,body.stale canvas{opacity:.25}
 footer{margin-top:22px;display:flex;justify-content:space-between;color:var(--faint);font-size:12px}
 </style>
 </head>
@@ -80,7 +90,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;color:var(--fa
   <div class="state"><span class="dot" id="dot"></span><span id="state">connecting</span></div>
 </header>
 
-<div class="alert" id="alert"><b id="acode"></b> <span id="atext"></span></div>
+<div class="alert" id="alert" role="alert"><b id="acode"></b><span id="atext"></span><small id="asub"></small></div>
 
 <div class="grid">
   <section class="panel hero">
@@ -90,9 +100,9 @@ footer{margin-top:22px;display:flex;justify-content:space-between;color:var(--fa
       <div class="center"><div class="soc num" id="soc">--<small>%</small></div><div class="sub" id="runtime">&nbsp;</div></div>
     </div>
     <div class="trio">
-      <div><span class="v num" id="pw">--</span><span class="u">W</span><div class="k">Power</div></div>
+      <div><span class="v num" id="pw">--</span><span class="u">W</span><div class="k" id="pwk">Power</div></div>
       <div><span class="v num" id="volt">--</span><span class="u">V</span><div class="k">Voltage</div></div>
-      <div><span class="v num" id="amp">--</span><span class="u">A</span><div class="k">Current</div></div>
+      <div><span class="v num" id="amp">--</span><span class="u">A</span><div class="k" id="ampk">Current</div></div>
     </div>
   </section>
 
@@ -125,69 +135,94 @@ footer{margin-top:22px;display:flex;justify-content:space-between;color:var(--fa
 
 <script>
 "use strict";
+// Units: api.md. Current + = discharge (out of the pack). Nothing on this page can close the contactor: only the lid button can (spec §4 guard 7).
 const $ = id => document.getElementById(id);
 const MOCK = new URLSearchParams(location.search).has("mock");
-const ARC = 414.7, hist = [];
+const ARC = 414.7, hist = [], STALE_MS = 3000, FETCH_MS = 2000;
+const num = v => typeof v === "number" && isFinite(v);
+const fx = (v, n) => num(v) ? v.toFixed(n) : "\u2014";
+let lastT = null, lastChange = 0, lastGood = null;
 
-// ---- mock pack: a gentle discharge into the outlet, then a charge ----
+// ---- mock pack: a gentle discharge into the outlet, then a charge (?mock=1; &mockfault=1 adds a latched fault; &mockstale=1 freezes t) ----
 let m = {t: 0, soc: .62, i: 18};
+const Q = new URLSearchParams(location.search);
 function mock() {
-  m.t++;
+  if (!Q.has("mockstale") || m.t < 3) m.t++;
   const charging = Math.floor(m.t / 90) % 2 === 1;
   m.i = charging ? -19.6 : 18 + 6 * Math.sin(m.t / 7) + (Math.random() - .5) * 2;
   m.soc = Math.min(1, Math.max(0, m.soc - m.i / 3600 / 210 * 30));
   const ocv = 3.25 + m.soc * .09, cells = [0, 1, 2, 3].map(k => ocv - m.i * .0005 + [0, -.002, .003, .001][k]);
-  return {t: m.t, state: charging ? "CHARGING" : "CLOSED", fault: null, soc: m.soc, soc_known: true,
-    v: cells.reduce((a, b) => a + b), i: m.i, cells, balancing: [false, false, charging, false],
+  const fault = Q.has("mockfault") ? {code: "E_PRE", id: "P", since: 12, latched: true, text: "precharge time-out twice: with no K1101 the inverter starts on LOAD+ and 10 ohm cannot lift it; fit K1101 or disconnect the inverter (pcb, PCB-19)"} : null;
+  return {t: m.t, state: fault ? "FAULT" : charging ? "CHARGING" : "CLOSED", fault, soc: m.soc, soc_known: true,
+    v: cells.reduce((a, b) => a + b), i: fault ? 0 : m.i, cells, balancing: [false, false, charging, false],
     temps: {cell: [24.1, 24.6, 23.9, 24.3, 24.0].map(x => x + m.t / 200), board: 31.2 + m.t / 150},
-    contactor: true, charger_relay: charging, ac: charging, inverter: !charging, limit_a: 300,
-    imd: {calibrated: false}, runtime_s: m.i > 1 ? m.soc * 210 / m.i * 3600 : null, selftest: {state: "pass"}};
+    contactor: !fault, charger_relay: charging && !fault, ac: charging, inverter: !charging && !fault, limit_a: 300,
+    imd: {calibrated: false}, runtime_s: !fault && m.i > 1 ? m.soc * 210 / m.i * 3600 : null, full_s: charging ? (1 - m.soc) * 210 / 19.6 * 3600 : null, selftest: {state: "pass"}};
 }
 
-function fmtTime(s) {
-  if (s == null) return " ";
-  const h = Math.floor(s / 3600), mn = Math.round(s % 3600 / 60);
-  return h ? `${h} h ${String(mn).padStart(2, "0")} min left` : `${mn} min left`;
+function dur(s) { if (!num(s)) return null; const h = Math.floor(s / 3600), mn = Math.round(s % 3600 / 60); return h ? `${h} h ${String(mn).padStart(2, "0")} min` : `${mn} min`; }
+const clock = ms => new Date(ms).toLocaleTimeString();
+
+function banner(kind, head, text, sub) {
+  const a = $("alert"); a.className = kind ? "alert show " + kind : "alert";
+  $("acode").textContent = head || ""; $("atext").textContent = text || ""; $("asub").textContent = sub || "";
 }
 
+// every field on its own: one bad value shows a dash, never a half-old page
 function render(d) {
-  const live = d.state === "CLOSED" || d.state === "CHARGING";
+  const fault = d.fault && typeof d.fault === "object" ? d.fault : null;
+  document.body.classList.toggle("fault", !!fault);
+  const live = !fault && (d.state === "CLOSED" || d.state === "CHARGING");
   $("dot").className = "dot" + (live ? " live" : "");
-  $("state").textContent = d.state.toLowerCase();
-  const soc = Math.round(d.soc * 100);
-  $("soc").innerHTML = (d.soc_known ? soc : "--") + "<small>%</small>";
-  $("arc").style.strokeDashoffset = ARC * (1 - d.soc);
-  $("runtime").textContent = d.state === "CHARGING" ? `charging · ${Math.round((1 - d.soc) * 210 / 19.6 * 60)} min to full` : fmtTime(d.runtime_s);
-  const p = d.v * d.i;
-  $("pw").textContent = Math.abs(p).toFixed(0);
-  $("volt").textContent = d.v.toFixed(2);
-  $("amp").textContent = (d.i > 0.05 ? "\u2212" : d.i < -0.05 ? "+" : "") + Math.abs(d.i).toFixed(1);   // + = into the pack
+  $("state").textContent = String(d.state || "?").toLowerCase();
+  const known = d.soc_known === true && num(d.soc);
+  $("soc").textContent = known ? Math.round(d.soc * 100) : "\u2014"; $("soc").insertAdjacentHTML("beforeend", "<small>%</small>");
+  $("arc").style.strokeDashoffset = known ? ARC * (1 - Math.min(1, Math.max(0, d.soc))) : ARC;
+  const full = dur(d.full_s), left = dur(d.runtime_s);
+  $("runtime").textContent = fault ? "" : !known ? "charge level unknown" : d.state === "CHARGING" ? (full ? `charging \u00b7 ${full} to full` : "charging") : (left ? `${left} left` : "\u00a0");
+  const I = num(d.i) ? d.i : null, V = num(d.v) ? d.v : null;
+  $("pw").textContent = I != null && V != null ? Math.abs(V * I).toFixed(0) : "\u2014";
+  $("volt").textContent = fx(V, 2);
+  $("amp").textContent = I == null ? "\u2014" : Math.abs(I).toFixed(1);
+  const dir = I == null || Math.abs(I) < 0.05 ? "idle" : I > 0 ? "out" : "in";
+  $("pwk").textContent = "Power " + dir; $("ampk").textContent = "Current " + dir;
 
-  const lo = Math.min(...d.cells), hi = Math.max(...d.cells), mean = d.cells.reduce((a, b) => a + b) / 4;
-  $("cells").innerHTML = d.cells.map((c, k) => {
-    const h = Math.max(4, Math.min(100, (c - 2.5) / (3.65 - 2.5) * 100));
-    const dev = Math.round((c - mean) * 1000);
-    return `<div class="cell"><div class="bar${c < 2.95 ? " low" : ""}${d.balancing[k] ? " bal" : ""}"><i style="height:${h}%"></i></div>
-      <div class="mv num">${(c * 1000).toFixed(0)}</div><div class="dev num">${dev > 0 ? "+" : ""}${dev}</div></div>`;
-  }).join("");
-  $("spread").textContent = Math.round((hi - lo) * 1000);
-  $("bal").textContent = d.balancing.some(x => x) ? "balancing" : " ";
+  const cells = Array.isArray(d.cells) && d.cells.length === 4 && d.cells.every(num) ? d.cells : null;
+  if (cells) {
+    const lo = Math.min(...cells), hi = Math.max(...cells), mean = cells.reduce((a, b) => a + b) / 4, bal = Array.isArray(d.balancing) ? d.balancing : [];
+    $("cells").innerHTML = cells.map((c, k) => {
+      const h = Math.max(4, Math.min(100, (c - 2.5) / (3.65 - 2.5) * 100)), dev = Math.round((c - mean) * 1000);
+      return `<div class="cell${c === lo && hi - lo >= 0.005 ? " lo" : ""}"><div class="bar${c < 2.95 ? " low" : ""}${bal[k] ? " bal" : ""}"><i style="height:${h}%"></i></div>
+        <div class="mv num">${(c * 1000).toFixed(0)}</div><div class="dev num">${dev > 0 ? "+" : ""}${dev}</div></div>`;
+    }).join("");
+    $("spread").textContent = Math.round((hi - lo) * 1000);
+    $("bal").textContent = bal.some(x => x) ? "balancing" : "\u00a0";
+  } else { $("cells").textContent = "no cell data"; $("spread").textContent = "\u2014"; }
 
   const node = (id, on, txt) => { $(id).className = "node" + (on ? " on" : ""); $(id).querySelector("span").textContent = txt; };
-  node("n-ac", d.ac, d.ac ? "present" : "none");
-  node("n-chg", d.charger_relay, d.charger_relay ? "on" : "off");
-  node("n-ctr", d.contactor, d.contactor ? "closed" : "open");
-  node("n-inv", d.inverter && d.contactor, d.inverter && d.contactor ? "on" : "off");
+  node("n-ac", d.ac === true, d.ac === true ? "present" : d.ac === false ? "none" : "\u2014");
+  node("n-chg", d.charger_relay === true, d.charger_relay === true ? "on" : "off");
+  node("n-ctr", d.contactor === true, d.contactor === true ? "closed" : "open");
+  node("n-inv", d.inverter === true && d.contactor === true, d.inverter === true && d.contactor === true ? "on" : "off");
 
-  $("temps").innerHTML = d.temps.cell.map((t, k) => `<div class="t"><div class="v num">${t.toFixed(1)}</div><div class="k">CELL ${k + 1}</div></div>`).join("")
-    + `<div class="t"><div class="v num">${d.temps.board.toFixed(1)}</div><div class="k">BOX AIR</div></div>`;
+  const T = d.temps || {}, tc = Array.isArray(T.cell) ? T.cell : [];
+  $("temps").innerHTML = tc.map((t, k) => `<div class="t"><div class="v num">${fx(t, 1)}</div><div class="k">NTC ${k + 1}</div></div>`).join("")
+    + `<div class="t"><div class="v num">${fx(T.board, 1)}</div><div class="k">BOARD</div></div>`;
 
-  const a = $("alert");
-  if (d.fault) { a.className = "alert show"; $("acode").textContent = d.fault.code; $("atext").textContent = d.fault.text || ""; } else a.className = "alert";
-  $("lim").textContent = `discharge limit ${d.limit_a} A`;
-  $("st").textContent = `self-test ${d.selftest.state}` + (d.imd.calibrated ? "" : " · insulation monitor not calibrated");
+  if (fault) {
+    const since = num(fault.since) ? ` \u00b7 since ${dur(Math.max(60, (num(d.t) ? d.t : 0) - fault.since)) || ""} ago` : "";
+    banner("fault", String(fault.code || "FAULT"), String(fault.text || ""),
+      (fault.id ? `rule ${fault.id}` : "") + since + (fault.latched ? " \u00b7 latched: clears only with a long press on the lid button, after the cause is fixed" : " \u00b7 clears by itself when the cause goes"));
+  } else banner(null);
+  $("lim").textContent = num(d.limit_a) ? `discharge limit ${d.limit_a} A` : "";
+  $("st").textContent = `self-test ${(d.selftest && d.selftest.state) || "?"}` + (d.imd && d.imd.calibrated ? "" : " \u00b7 insulation monitor not calibrated");
+  if (I != null && V != null) { hist.push(V * I); if (hist.length > 600) hist.shift(); draw(); }
+}
 
-  hist.push(p); if (hist.length > 600) hist.shift(); draw();
+function stale(why) {
+  document.body.classList.add("stale"); $("dot").className = "dot"; $("state").textContent = "no data";
+  banner("stale", "No data", lastChange ? `since ${clock(lastChange)}. Every value below is old.` : "The pack has not answered yet.", why);
+  ["n-ac", "n-chg", "n-ctr", "n-inv"].forEach(id => $(id).className = "node");
 }
 
 function draw() {
@@ -203,14 +238,23 @@ function draw() {
   g.strokeStyle = "#d3162d"; g.lineWidth = 1.6; g.stroke();
 }
 
+// one request at a time, 2 s timeout; data counts as live only while "t" keeps moving
 async function tick() {
+  let why = "";
   try {
-    const d = MOCK ? mock() : await (await fetch("/api/live", {cache: "no-store"})).json();
-    render(d);
-  } catch (e) { $("state").textContent = "no link"; $("dot").className = "dot"; }
+    let d;
+    if (MOCK) d = mock();
+    else { const ac = new AbortController(), to = setTimeout(() => ac.abort(), FETCH_MS);
+      try { const r = await fetch("/api/live", {cache: "no-store", signal: ac.signal}); if (!r.ok) throw new Error("HTTP " + r.status); d = await r.json(); } finally { clearTimeout(to); } }
+    if (!d || typeof d !== "object") throw new Error("bad frame");
+    if (d.t !== lastT) { lastT = d.t; lastChange = Date.now(); lastGood = d; document.body.classList.remove("stale"); render(d); }
+    else why = "the pack answers but its data stopped changing";
+  } catch (e) { why = e.name === "AbortError" ? "no answer within 2 s" : String(e.message || e); }
+  if (Date.now() - lastChange > STALE_MS) stale(why);
+  setTimeout(tick, 1000);
 }
 if (MOCK) for (let k = 0; k < 240; k++) { const d = mock(); hist.push(d.v * d.i); }
-tick(); setInterval(tick, 1000); addEventListener("resize", draw);
+m.t = 0; tick(); addEventListener("resize", draw);
 </script>
 </body>
 </html>
