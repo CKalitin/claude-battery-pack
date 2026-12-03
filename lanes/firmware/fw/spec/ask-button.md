@@ -1,3 +1,5 @@
+**DECIDED 2026-12-03: Chris, FW-2, "Decision: B".**
+
 # Draft issue (not yet posted): lid button meanings
 Review 1 (firmware-ask-button-review) and review 2 (firmware-gate-button-review), 2026-12-03: all points applied. Draft 4 (2026-12-03): B31 override removed from the button per Chris; "show last fault" and "hold 10 s" explained.
 
