@@ -131,6 +131,15 @@ SERVICE = (("bs5191_fuse_0", ("strap_main", "nut_strap_top", "nut_foot", "ring_p
 ALLOW = [("w_", ""), ("tie_", ""), ("flex_ccs", ""), ("bs2151_", "bs2151_"), ("bs5191_", "bs5191_"), ("relay_tab", "plug_relay"),
          ("plug_c13", "term_chg_c14"), ("plug_led", "ledboard_hdr")]
 
+# A rigid part swept past a placed FLEXIBLE part (wire, flex tail) is a hit unless listed here with how the flexible part is moved aside (audit 2026-12-03 M12).
+# Each entry was judged by hand from the model; unlisted pairs fail.
+FLEX_TAIL = "flex tail riser is folded out over the +y wall rim (lid off) until the BMS step, then stood up and plugged (114.8 mm riser, flexible)"
+DEFLECT = [("deck1", "flex_ccs", FLEX_TAIL), ("charger_", "flex_ccs", FLEX_TAIL), ("term_chg_", "flex_ccs", FLEX_TAIL), ("relay_", "flex_ccs", FLEX_TAIL),
+           ("posts_d2", "flex_ccs", FLEX_TAIL), ("plug_relay", "flex_ccs", FLEX_TAIL), ("deck2", "flex_ccs", FLEX_TAIL), ("bms_", "flex_ccs", FLEX_TAIL),
+           ("deck2", "w_p1a", "P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30"),
+           ("plug_relay", "w_p1", "relay leads are pushed aside by hand while the next receptacle is pushed on (loose 10 AWG ends)"),
+           ("plug_j2", "w_p4", "P4 lead is pushed aside while J2 is plugged (loose lead)")]
+
 def tool_check(cyl, placed, skip):
     bad = []
     cb = cyl.bounding_box()
@@ -172,6 +181,11 @@ def main(parts=None):
                 md, ml = next(MATE[n] for n in MATE if k.startswith(n))
                 own = {a: b for a, b in mv.items() if a != k and not a.startswith(NOSWEEP + ("plug_",))}
                 h += hits({k: v}, own, md, ml, ALLOW)
+        dfl = [x for x in h if any(x[0].startswith(r) and x[1].startswith(f) for r, f, _ in DEFLECT)]
+        h = [x for x in h if x not in dfl]
+        for x in dfl:
+            why = next(w for r, f, w in DEFLECT if x[0].startswith(r) and x[1].startswith(f))
+            lines.append(f"    deflect (reviewed): {x[0]} passes {x[1]} ({x[2]} mm3): {why}")
         ok &= not h
         lines.append(f"[{step}] {len(mv)} parts; sweep {H:.0f} mm: " + ("CLEAR" if not h else f"{len(h)} HIT(S)") + (f"  ({note})" if note else ""))
         for x in h:

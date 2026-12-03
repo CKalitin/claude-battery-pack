@@ -650,11 +650,11 @@ def mid_studs():
     return Compound([cyl_z(x, y, EP_TOP, EP_TOP + 8.0, 1.65) for (x, y) in MID_SO])
 
 def rods():
-    L = STACK_L + 16.0                                            # both tails 8.0: 2 pitches past each nut (audit 2026-12-03 M10); 1.85 mm to the rear plate; cut 327.8
+    L = STACK_L + 14.5                                            # tails: front 7.5 (1.5 mm past the nyloc collar, 2.5 mm to the LED board), rear 7.0 (1 pitch past the ISO 7042 prevailing-torque nut; the 2.8 mm swelling float to the rear plate wins); cut 326.3 (audit M10)
     r, n = [], []
     for y in (-ROD_Y, ROD_Y):
         for z in ROD_Z:
-            r.append(cyl_x(-STACK_L / 2 - 8.0, STACK_L / 2 + 8.0, y, z, ROD_D / 2))
+            r.append(cyl_x(-STACK_L / 2 - 7.0, STACK_L / 2 + 7.5, y, z, ROD_D / 2))
             for s in (-1, 1):
                 x0 = s * STACK_L / 2
                 hn = 5.0 if s > 0 else 6.0                                  # front: nyloc (collar below); rear: ISO 7042 M6 all-metal prevailing-torque, full strength

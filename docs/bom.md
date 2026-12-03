@@ -99,7 +99,7 @@ Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1
 |---|---|---|---|
 | Cell terminals | M6 nuts (Docan supplied) + M6 lock washer | 16 | torque re-derived for M6 ⚠️ |
 | Flex taps into copper | M3 × 5 | 6 | |
-| Module rods | 2 m M6 316 rod, cut 4 × 327.5 | 1 | 2 pitches past each nut |
+| Module rods | 2 m M6 316 rod, cut 4 × 326.3 | 1 | front 1.5 mm past the nyloc; rear 1 pitch past the ISO 7042 (swelling float to the rear plate limits it) |
 | Module hold-down | M4 × 20 button + **DIN 439 M4 thin nut (2.2 mm)** + threadlocker | 12 | end-plate pockets fit DIN 439 only (ISO 10511 nyloc is 5 mm) |
 | Deck-1 standoffs | M4 M-F 25 mm + 0.5 mm shim, DIN 439 nut | 4 | 25.5 not stock |
 | Deck-1 / bay / deck-2 bottom screws | M4 × 12 | 4 + 4 + 4 | |
