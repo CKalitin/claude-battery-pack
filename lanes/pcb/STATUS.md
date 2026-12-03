@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: PCB-18 Zep order numbers await Chris; checked 03:55 UTC
-Blockers: Chris: PCB-18, BMS at NextPCB (sponsored) or PCBWay (faster, ~461 USD)?
-Next step: make flex T5 live and re-plot after main-battery's clean run, re-upload the flex at NextPCB
+Current task: holding (Chris: no emails yet); BMS to PCBWay only if PCBWay sponsors
+Blockers: Chris: says when to email Liam (PCBWay sponsorship of the BMS) and Zep (order numbers)
+Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
 Last result: PCBWay BMS quote: 22-25 days, 460.79 for 5 (older item AS1P7)
 
