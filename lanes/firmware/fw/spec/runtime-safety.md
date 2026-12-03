@@ -70,7 +70,7 @@ Sequence:
    - wait until one complete PACK scan has started after the pulse ended (≥ 2 × 189 ms ⚠️, or the BQ's measurement counter);
    - require **1.0 V < PACK < B+ − 2 V ⚠️**. A healthy bus holds a partial charge.
    - Simulator (`fw/sim`, 2026-12-03): healthy 0.5 / 1 / 2.2 / 4.7 mF reads 7.8 / 6.9 / 4.4 / 2.4 V. An open fuse reads about 0 V (node bleeds through ≤ 2 kΩ) or about 12.7 V (node holds, 10 MΩ).
-   - ⚠️ **Blind spot:** an open fuse whose node bleeds through about 100 kΩ-1 MΩ can land inside the band. Bench: measure the LOAD_P node leakage with F202 pulled (R408 into the PACK pin, D902, TP901) and the real bus capacitance, then set the pulse and the band.
+   - ⚠️ **Blind spot:** an open fuse whose node bleeds through about 100 kΩ-1 MΩ can land inside the band. **Bench row 16a** (pcb, `bench-checks.md`, 2026-12-03) measures the LOAD_P node leakage and hold with F202 pulled, and the real bus capacitance. If the leakage falls in that range: a defined bleed on LOAD_P next rev (e.g. 100 k to GND), or a different gate.
    - Out of band → no close, E_PRE_OPEN (latched). Then the normal precharge continues.
 3. Done when PACK ≥ B+ − 1 V; time-out 0.5 s → stop. At most one retry per button press, then FAULT(E_PRE), latched (R911 energy ≤ 2 × 10.7 J, power-train.md §9).
 4. CLOSING: GV14_EN high with the pump still running; X2 low within 50 ms; pump off; PRE_EN1 low.
