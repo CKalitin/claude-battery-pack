@@ -35,12 +35,15 @@ static uint8_t crc8(const uint8_t *p, size_t n) { uint8_t c = 0; while (n--) { c
 static uint32_t s_total, s_bad;                              /* BQ transactions and failures since the last read */
 void hal_spi_counts(uint32_t *t, uint32_t *b) { *t = s_total; *b = s_bad; s_total = s_bad = 0; }
 bool hal_bq_alert(void) { return !gpio_get_level(P_ALERT); }                                        /* open drain, active low */
-/* ALERT as an interrupt (2026-12-03, firmware; runtime-safety.md B1; replaces the 1 Hz poll as the fast path). The ISR only OPENS: GV14_EN, CHG_RLY_EN and
+/* ALERT as an interrupt (2026-12-03, firmware; runtime-safety.md B1; replaces the 1 Hz poll as the fast path). The ISR only OPENS: CHG_RLY_EN and
    PRE_EN1 low (no SPI, no logging). The main loop then reads why (Alarm Status 0x62, Safety Status A/B/C 0x03/0x05/0x07), logs it, latches E_BQ and clears
    the BQ latch by writing the bits back (TRM SLUUBY2B 12.2.17: "Write a bit high to clear the latch"). Default Alarm Mask 0xF800 (TRM 13.3.4.1) = SSBC, SSA,
    PF, MSK_SFALERT, MSK_PFALERT; firmware sets Alarm Enable 0xC000 (SSBC | SSA) instead: see hal_bq_alarm_mask. While RMT owns GV14_EN during a 50 us self-test pulse gpio_set_level does nothing there; the pulse ends by itself. Not run on hardware. */
 static volatile uint32_t s_alert_isr;
-static void IRAM_ATTR alert_isr(void *a) { (void)a; gpio_set_level(P_GV14_EN, 0); gpio_set_level(P_CHG_RLY, 0); gpio_set_level(P_PRE_EN1, 0); s_alert_isr++; }
+/* Not IRAM_ATTR: gpio_set_level lives in flash and the ISR service is installed without ESP_INTR_FLAG_IRAM, so this ISR waits out flash writes (NVS) (spec review).
+   It drops only CHG_RLY_EN and PRE_EN1: whether a BQ event is a discharge fault or a normal charge stop is decided in the loop (spec review MAJOR 1); DDSG opens the
+   GV14 in hardware for every DSG-side fault anyway. */
+static void alert_isr(void *a) { (void)a; gpio_set_level(P_CHG_RLY, 0); gpio_set_level(P_PRE_EN1, 0); s_alert_isr++; }
 uint32_t hal_bq_alert_count(void) { return s_alert_isr; }
 static bool xfer(uint8_t rw_addr, uint8_t data, uint8_t rx[3]) {
     uint8_t tx[3] = {rw_addr, data, 0}; tx[2] = crc8(tx, 2); spi_transaction_t t = {.length = 24, .tx_buffer = tx, .rx_buffer = rx}; return spi_device_polling_transmit(s_bq, &t) == ESP_OK;

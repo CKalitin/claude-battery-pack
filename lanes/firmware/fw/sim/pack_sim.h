@@ -44,6 +44,7 @@ typedef struct {
     int gv14_closed, rly_closed, gv14_closes;
     int gv14_coil_ms, gv14_release_ms;
     int ddsg_high, dchg_high, alert_low;
+    int gpo_mode;                   /* DDSG/DCHG configured as GPO (low unless commanded) after a pulse, until gpo_restore: as hal_esp does */
     double bq_pack_scan_v;          /* PACK as last scanned by the BQ (every 189 ms) */
     uint32_t bq_fault_bits;         /* simulated Safety Status: bit0 CUV, bit1 COV, bit2 OTC, bit3 OTD, bit4 UTC, bit5 UTD */
     int cuv_ms, cov_ms, shutdown_ms;

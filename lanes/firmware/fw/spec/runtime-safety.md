@@ -1,6 +1,7 @@
-# Runtime safety specification, draft 1 (2026-12-03, firmware)
+# Runtime safety specification, draft 2 (2026-12-03, firmware)
 
-**Status: DRAFT 1.** Draft 0 hardware-reviewed by pcb's reviewer, 2026-12-03 (`lanes/pcb/bms/design/reviews/fw-runtime-safety-2026-12-03.md`: 0 blocker, 6 major, 8 minor, 4 notes, all folded in below as [pcb Mn/mn/nn]). A fresh firmware-side review is still due. Not built, not tested. No code may implement a close path from this draft until it has passed an independent review and pcb has checked the hardware facts (rule in `../../plan.md`).
+**Status: DRAFT 2.** Draft 1 reviewed by a fresh firmware-side reviewer 2026-12-03 (5 major, 6+ minor: folded in, tagged [fw review]).
+**Earlier:** Draft 0 hardware-reviewed by pcb's reviewer, 2026-12-03 (`lanes/pcb/bms/design/reviews/fw-runtime-safety-2026-12-03.md`: 0 blocker, 6 major, 8 minor, 4 notes, all folded in below as [pcb Mn/mn/nn]). A fresh firmware-side review is still due. Not built, not tested. No code may implement a close path from this draft until it has passed an independent review and pcb has checked the hardware facts (rule in `../../plan.md`).
 - Scope: everything after the boot self-test (`lanes/pcb/bms/design/selftest-spec.md` rev B, which stays the spec for boot checks).
 - ⚠️ = unconfirmed. **Q-n** = question; the owner is given in §9.
 
@@ -30,7 +31,7 @@ Every row assumes boot check B1 passed: the OTP table (incl. Mfg Status Init FET
 | CLOSING | **high** | on, **≥ 20 ms after GV14_EN** (operate time) | low | off | precharge done | coil drive (X2) low within 5 ms and, at the next full scan, PACK ≥ B+ − 1 V with current consistent → CLOSED; else FAULT(E_CLOSE) [pcb M1] |
 | CLOSED | high | off | low | on, if cells allow | X2 confirmed | any §5 trip → OPENING; button off → OPENING |
 | CHARGING (sub-state of CLOSED) | high | off | **high** | per §6 | §6 guard | §6 stop → CLOSED |
-| OPENING | low | off | low | off | trip or request | X2 high within 50 ms → READY or FAULT; else FAULT(E_X2) |
+| OPENING | low | off | low | off | trip or request | coil drive X2 high within 50 ms → READY or FAULT; X2 still low → apply the X2 row of §5 (closed evidence → E_X2 + SHUTDOWN; none → E_GV14, open coil) [fw review minor] |
 | FAULT | low | off | low | off | any latched fault | clear rules §7 → BOOT_TEST |
 | SLEEP | low | off | low | off | idle, or button off | RST_SHUT ≥ 1 s → BQ SHUTDOWN (board unpowered) |
 
@@ -63,7 +64,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
 3. Every cell 3.00 ≤ V ≤ 3.60 V ⚠️ (3.00 = the UV re-qualify level, selftest-spec §5); stack ≥ **10.5 V** (gv14-driver.md: hot-coil pick-up margin).
 4. Every temperature in the discharge window (§5 rows T1-T3).
 5. Shunt fresh; |I| < 2 A ⚠️ with everything open (no current while open: else weld or bypass).
-6. LOAD+ < B+ − 2 V, or the last open was < 60 s ago (else LOAD+ is held up by something: E_WELD rule).
+6. LOAD+ < B+ − 2 V, or the last open was < 60 s ago (else LOAD+ is held up by something: E_WELD rule). **If LOAD+ is already ≥ B+ − 2 V (a re-close inside the 60 s), the open-fuse band gate (step 2) is skipped:** its result is meaningless with a charged bus. Precharge then only tops up, and step 3's "done" applies [fw review MAJOR 3]. ⚠️ An F202 that blew while open is not caught on such a re-close: accepted for ≤ 60 s re-closes; bench row 16a may change this.
 7. **The request is a lid-button press** (Q-2). HTTP can never request a close.
 
 Sequence:
@@ -75,7 +76,7 @@ Sequence:
    - Simulator (`fw/sim`, 2026-12-03): healthy 0.5 / 1 / 2.2 / 4.7 mF reads 7.8 / 6.9 / 4.4 / 2.4 V. An open fuse reads about 0 V (node bleeds through ≤ 2 kΩ) or about 12.7 V (node holds, 10 MΩ).
    - ⚠️ **Blind spot:** an open fuse whose node bleeds through about 100 kΩ-1 MΩ can land inside the band. **Bench row 16a** (pcb, `bench-checks.md`, 2026-12-03) measures the LOAD_P node leakage and hold with F202 pulled, and the real bus capacitance. If the leakage falls in that range: a defined bleed on LOAD_P next rev (e.g. 100 k to GND), or a different gate.
    - With an ideal 10 Ω path a healthy 0.5 mF bus reads 11.1 V, above the band; the simulator's 7.8 V includes a pump turn-on delay. Bench row 16a also records that delay before the pulse length is fixed [pcb m7].
-   - Out of band → no close, E_PRE_OPEN (latched). Then the normal precharge continues.
+   - In band → the normal precharge (step 3) continues from that partial charge. Out of band → stop, no close, **E_PRE_OPEN** latched (new code: to add to `CODES[]` in phase 3).
 3. Done when PACK ≥ B+ − 1 V; time-out 0.5 s → stop. At most one retry per button press, then FAULT(E_PRE), latched (R911 energy ≤ 2 × 10.7 J, power-train.md §9).
 4. CLOSING: GV14_EN high with the pump still running for ≥ 20 ms (GV14 operate time); coil drive X2 low within 5 ms (proves only that the coil is driven); then pump off, PRE_EN1 low. **Contact state is PACK and current, never X2** [pcb M1].
 5. CLOSED: within 1 s, current and X2 consistent (S1, R1).
@@ -83,21 +84,21 @@ Sequence:
 ## 5. Trips while closed (open = GV14_EN low, precharge off, charger relay low)
 | ID | Condition | Delay | Action | Latched | Source |
 |---|---|---|---|---|---|
-| U1 | min cell < 2.90 V | 5 s ⚠️ (rides load sag) | inverter off, then open | no: READY, close again needs min cell ≥ 3.00 V | UV ladder as revised by main-battery 2026-12-03 (2.90 V 5 s → inverter off → GV14; 2.80 BQ; 2.60 SHUTDOWN) |
-| U2 | min cell < 2.80 V (BQ CUV) or ALERT with CUV | at once | open | **yes** | B9, review m1 |
+| U1 | min cell < 2.90 V | 5 s ⚠️ (rides load sag) | inverter off, then open (K1101 fitted); open directly when K1101 is absent (R1c) | no: READY, close again needs min cell ≥ 3.00 V | UV ladder as revised by main-battery 2026-12-03 (2.90 V 5 s → inverter off → GV14; 2.80 BQ; 2.60 SHUTDOWN) |
+| U2 | BQ CUV status set (Safety Status A bit 2: min cell < 2.78 V for ≥ 2 s, the BQ's own delay). **Never an instant firmware reading**, which would defeat the CUV delay and U1's ride-through on a load sag [fw review MAJOR 2] | per B1 | open (DDSG already has) | **yes** | B9, review m1 |
 | O1 | max cell > 3.60 V ⚠️ | 1 s | charger relay off (stay closed) | no | COV 3.64 V in OTP |
-| O2 | max cell ≥ 3.64 V or ALERT with COV | at once | charger off; open if still rising 5 s later ⚠️ | yes | |
+| O2 | BQ COV status set (≥ 3.64 V for 250 ms; DCHG has already opened the relay) | per B1 | charger relay off, **no latch** (normal end of charge, B1). Only if the max cell is still rising 5 s after the relay is off (something else is charging the pack) → open the GV14, latched ⚠️ | no / yes | B1, pcb M6 |
 | T1 | any cell NTC > 60 °C, or the board NTC > 70 °C ⚠️ | 2 s | open | yes | OTD 60 °C |
 | T2 | any cell NTC < −20 °C | 2 s | open | yes | UTD |
 | T3 | two NTCs disagree by > 10 K at rest | 10 s | warn; no close | no | B2 spread |
 | C1 | discharge current > I_lim(T, SOC) (§8) | per §8 | open | no | D37 |
 | C2 | charge current > 25 A ⚠️ (charger is 20 A) | 2 s | charger off | yes | NPB-360-12TB |
-| G0b | X2 low with nothing commanded at boot (G0 fails) **and high once the BQ FET is forced off (G1 passes)**: Q801 short + healthy BQ closes the coil at power-up, no precharge. An open coil reads low at G0 and G1 alike, so it stays E_GV14 with no shutdown | at once (implemented 2026-12-03, selftest.c + main.c; sim-tested, 2 hand mutants killed; review pending) | log, then RST_SHUT ≥ 1 s, same as E_X2 (found by the simulator 2026-12-03; today only E_X2 asks for SHUTDOWN). pcb 2026-12-03: same physics; SHUTDOWN drops REG2 and DDSG. If Q802 is also shorted nothing on the board can open it: the log says "fuse or manual disconnect only". Bench I6: DDSG drop time | yes | sim/README.md finding 2 |
+| G0b | X2 low with nothing commanded at boot (G0 fails) **and high once the BQ FET is forced off (G1 passes)**: Q801 short + healthy BQ closes the coil at power-up, no precharge. An open coil reads low at G0 and G1 alike, so it stays E_GV14 with no shutdown | at once: the self-test stops right after G1 **without gpo_restore**, so DDSG stays a low GPO and the coil stays off; main logs, then RST_SHUT ≥ 1 s, **retried every loop while E_X2 stands** [fw review MAJOR 4, 5; implemented 2026-12-03, sim-tested, hand mutants killed] | log, then RST_SHUT ≥ 1 s, same as E_X2 (found by the simulator 2026-12-03; today only E_X2 asks for SHUTDOWN). pcb 2026-12-03: same physics; SHUTDOWN drops REG2 and DDSG. If Q802 is also shorted nothing on the board can open it: the log says "fuse or manual disconnect only". Bench I6: DDSG drop time | yes | sim/README.md finding 2 |
 | C3 | current ≠ 0 while the state is open (READY/FAULT) | 1 s | E_WELD | yes | S1 |
 | X1 | coil drive X2 high while CLOSED (coil not driven: DDSG dropped, or a driver fault). **Decode Safety Status first** so a BQ trip logs E_BQ, not E_DROP [pcb m8] | 50 ms | GV14_EN low at once (it is also the only guard against a re-close without precharge when CUV or OTD recover on their own [pcb m8]) | yes | R1 |
 | X1b | CLOSED but PACK < B+ − 1 V for 2 scans, or current inconsistent with the state: **contacts open although the coil is driven** (open coil or broken lead reads X2 low = "driven") [pcb M1] | 2 scans | GV14_EN low, E_DROP; a reconnecting lead must not re-close without precharge | yes | pcb M1 |
 | X2 | coil drive X2 low while open **and** evidence the contacts are closed (current > 2 A, or LOAD+ ≥ B+ − 1 V after the 60 s grace). Without that evidence: E_GV14 (open coil or lead), no SHUTDOWN [pcb M1; implemented in st_monitor 2026-12-03] | 50 ms | RST_SHUT ≥ 1 s after the log | yes | selftest §5 E_X2 |
-| B1 | ALERT, with **Alarm Enable 0x66 = 0xC000 (SSBC, SSA)**, written after every BQ reset, every CONFIG_UPDATE exit and every loop (the 0xF800 default includes MSK_SFALERT, which fires before the protection delays and would defeat the 2 s CUV delay and U1's ride-through) [pcb M2; implemented in hal_esp 2026-12-03] | ISR | GV14_EN and CHG_RLY_EN low at once, then decode | yes | selftest §5 |
+| B1 | ALERT, with **Alarm Enable 0x66 = 0xC000 (SSBC, SSA)**, written after every BQ reset, every CONFIG_UPDATE exit and every loop [pcb M2]. **The ISR drops only CHG_RLY_EN and PRE_EN1.** The loop reads Safety Status A/B/C: a **DSG-side** bit (A 0xE4, B 0xE6, C 0xE2 = the DSG FET Protections defaults; DDSG has already opened the GV14 in hardware) → everything low, E_BQ latched; **CHG-side only** (COV, OCC, OTC, UTC, COVL) → a normal charge stop: relay off, no latch (O1/O2, §6, pcb M6); an unreadable status counts as DSG (fail open). `st_bq_class`, exhaustively sim-tested [fw review MAJOR 1] | ISR + next loop | as stated | DSG: yes; CHG: no | TRM 12.2 |
 | B2 | BQ link lost (3 × 100 ms) or CRC errors > 1 % | 0.3 s | open both | yes | st_link, st_rate |
 | S1 | shunt frame stale | 200 ms ⚠️ | open | no | §3 |
 | I1 | IMD alarm (calibrated board only) | 10 s | warn; no close until cleared ⚠️ | – | Q-5 |

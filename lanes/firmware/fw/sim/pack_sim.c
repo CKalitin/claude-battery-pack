@@ -81,13 +81,13 @@ void sim_step(pack_sim_t *s, int ms) {
         bq_step(s, 1);
         /* GV14: hardware AND of the two low-side FETs, both buffers need REG2 (U802 on the BQ side) */
         int upper = conducts(s->q801, !!(s->out & OUT_GV14_EN));
-        int lower = conducts(s->q802, s->reg2_on && ((s->out & OUT_DDSG_HI) || s->ddsg_high));
+        int lower = conducts(s->q802, s->reg2_on && ((s->out & OUT_DDSG_HI) || (!s->gpo_mode && s->ddsg_high)));
         int energised = upper && lower && !s->gv14_coil_open && s->pack_v >= COIL_PICKUP_V;
         if (energised) { s->gv14_coil_ms++; s->gv14_release_ms = 0; if (s->gv14_coil_ms >= COIL_OPERATE_MS && !s->gv14_closed) { s->gv14_closed = 1; s->gv14_closes++; } }
         else { s->gv14_coil_ms = 0; if (s->gv14_closed && !s->gv14_welded && ++s->gv14_release_ms >= COIL_RELEASE_MS) s->gv14_closed = 0; }
         /* charger relay */
         int rup = conducts(s->qr1, !!(s->out & OUT_CHG_RLY_EN));
-        int rlo = conducts(s->qr2, s->reg2_on && ((s->out & OUT_DCHG_HI) || s->dchg_high));
+        int rlo = conducts(s->qr2, s->reg2_on && ((s->out & OUT_DCHG_HI) || (!s->gpo_mode && s->dchg_high)));
         s->rly_closed = rup && rlo && !s->rly_coil_open;
         /* precharge: Q901 (PRE_EN1) and Q902 (pump: conducts while toggling, or on a static level if the coupling is shorted) */
         int q1 = conducts(s->q901, !!(s->out & OUT_Q901));
@@ -137,14 +137,14 @@ static bool h_sample(void *c, st_sample_t *o) {
 static uint8_t read_inputs(pack_sim_t *s, int x2_low) {
     uint8_t r = IN_LED_FLT_N;
     if (!x2_low) r |= IN_SNS_GV14;
-    int rup = conducts(s->qr1, !!(s->out & OUT_CHG_RLY_EN)), rlo = conducts(s->qr2, s->reg2_on && ((s->out & OUT_DCHG_HI) || s->dchg_high));
+    int rup = conducts(s->qr1, !!(s->out & OUT_CHG_RLY_EN)), rlo = conducts(s->qr2, s->reg2_on && ((s->out & OUT_DCHG_HI) || (!s->gpo_mode && s->dchg_high)));
     if (!(rup && rlo && !s->rly_coil_open)) r |= IN_SNS_RLY;
     if (s->inv_on) r |= IN_INV_STATE;
     if (s->out & OUT_GV14_EN) r |= IN_GV14_EN_RB;
     return r;
 }
 static int x2_low_now(pack_sim_t *s) {          /* X2 is pulled low whenever both FETs conduct through an intact coil, at once (no operate delay for the node) */
-    int upper = conducts(s->q801, !!(s->out & OUT_GV14_EN)), lower = conducts(s->q802, s->reg2_on && ((s->out & OUT_DDSG_HI) || s->ddsg_high));
+    int upper = conducts(s->q801, !!(s->out & OUT_GV14_EN)), lower = conducts(s->q802, s->reg2_on && ((s->out & OUT_DDSG_HI) || (!s->gpo_mode && s->ddsg_high)));
     return s->gv14_coil_open || (upper && lower);     /* open coil: nothing pulls X2 up to B+, so it reads low (selftest-spec G0 "finds open coil") */
 }
 static int h_pulse(void *c, uint8_t outs, int us, int at) {
@@ -154,10 +154,10 @@ static int h_pulse(void *c, uint8_t outs, int us, int at) {
     int save_d = s->ddsg_high, save_c = s->dchg_high; uint8_t save_o = s->out;
     s->ddsg_high = 0; s->dchg_high = 0; s->out = outs;
     uint8_t r = read_inputs(s, x2_low_now(s));
-    s->ddsg_high = save_d; s->dchg_high = save_c; s->out = save_o;
+    s->ddsg_high = save_d; s->dchg_high = save_c; s->out = save_o; s->gpo_mode = 1;   /* the HAL leaves both pins as low GPOs until gpo_restore */
     return r;                                   /* 50 us: far below the 20 ms operate time, the coil does not move */
 }
-static bool h_restore(void *c) { pack_sim_t *s = c; return !s->bq_silent; }
+static bool h_restore(void *c) { pack_sim_t *s = c; if (s->bq_silent) return false; s->gpo_mode = 0; return true; }
 static void h_set(void *c, uint8_t outs, bool on) { pack_sim_t *s = c; if (on && (outs & OUT_PUMP_RUN)) s->pump_until_ms = s->now_ms + 45; if (on) s->out |= outs; else s->out &= (uint8_t)~outs; }
 static uint8_t h_inputs(void *c) { pack_sim_t *s = c; return read_inputs(s, x2_low_now(s)); }   /* a weld is invisible at X2: only current and LOAD+ show it */
 static void h_delay(void *c, int ms) { sim_step(c, ms); }

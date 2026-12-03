@@ -35,6 +35,8 @@ static void path(const st_hal_t *h, st_report_t *r, st_id_t base, uint8_t upper,
     put(r, base, hi0, hi0, code);                                           /* 0: high with both off */
     int pa = h->pulse(h->ctx, upper, PULSE_US, READ_US); bool a = pa >= 0 && (pa & sense);
     put(r, base + 1, a, pa, code);                                           /* 1: ESP FET only, still high */
+    if (base == ST_G0 && !hi0 && a) return;                                  /* G0b: coil was energised uncommanded and released with DDSG forced off. Stop HERE, without
+                                                                                gpo_restore: DDSG stays a low GPO, so the coil stays off until BQ SHUTDOWN (spec review MAJOR 4) */
     int pb = h->pulse(h->ctx, lower, PULSE_US, READ_US); bool b = pb >= 0 && (pb & sense);
     put(r, base + 2, b, pb, code);                                           /* 2: BQ FET only, still high */
     h->delay_ms(h->ctx, 100);                                               /* coil rest, spec 4 */
@@ -93,7 +95,7 @@ void st_boot(const st_hal_t *h, st_report_t *r) {
     /* G0b (2026-12-03, firmware; runtime-safety.md §5): X2 low with nothing commanded (G0 fail) but high once the BQ FET is forced off (G1 pass) means the coil was
        ENERGISED through the ESP32 side (Q801/U801/GPIO41 short) with DDSG high: the contactor is closed without precharge and only BQ SHUTDOWN opens it.
        An open coil reads low at G0 and G1 alike, so it stays E_GV14 (no shutdown). E_X2 overrides the first-wins latch because it alone asks for SHUTDOWN */
-    if (r->r[ST_G0] == ST_FAIL && r->r[ST_G1] == ST_PASS) { r->fault = E_X2; r->latched = true; }
+    if (r->r[ST_G0] == ST_FAIL && r->r[ST_G1] == ST_PASS) { r->fault = E_X2; r->latched = true; return; }   /* nothing else runs: the caller logs, then SHUTDOWN */
     path(h, r, ST_C0, OUT_CHG_RLY_EN, OUT_DCHG_HI, IN_SNS_RLY, E_RLY);
     /* B1b: both G3 and C3 failing means REG2 (U802, U1002 unpowered); one failing is that path */
     bool g3 = r->r[ST_G3] == ST_PASS, c3 = r->r[ST_C3] == ST_PASS;

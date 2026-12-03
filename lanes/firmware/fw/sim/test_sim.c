@@ -1,13 +1,14 @@
 /* Host tests on the pack simulator (plan phase 2): the existing boot self-test, unchanged, against a physical model.
    make && ./test_sim */
 #include "pack_sim.h"
+#include "../selftest/st_boot_aux.h"
 #include <stdio.h>
 #include <math.h>
 
 static int n, fails;
 #define CHECK(name, cond) do { n++; if (!(cond)) { fails++; printf("FAIL %s (%s:%d)\n", name, __FILE__, __LINE__); } } while (0)
 
-static void boot(pack_sim_t *s, st_report_t *r, int *close_ok) { st_hal_t h = sim_hal(s); st_boot(&h, r); *close_ok = st_close_allowed(&h, r); }
+static void boot(pack_sim_t *s, st_report_t *r, int *close_ok) { st_hal_t h = sim_hal(s); sim_step(s, 300); /* power-up to boot test */ st_boot(&h, r); *close_ok = st_close_allowed(&h, r); }
 
 int main(void) {
     pack_sim_t s; st_report_t r; int ok;
@@ -46,9 +47,13 @@ int main(void) {
             /* physics: shorted Q801 + healthy BQ (DDSG high) closes the GV14 at power-up, with no precharge (bench-checks "ESP32 AND no fault").
                The boot latches E_GV14; the 1 Hz monitor (main.c) then sees X2 low with nothing commanded -> E_X2 -> RST_SHUT. Checked with ALERT stuck
                and a bad SPI rate as well (they used to hide E_X2: sim review M1, fixed 2026-12-03). */
-            CHECK("Q801 short: GV14 closed uncommanded (hardware)", s.gv14_closed);
+            CHECK("Q801 short: GV14 was closed uncommanded at power-up (hardware)", s.gv14_closes >= 1);
+            sim_step(&s, 20);
+            CHECK("Q801 short: after G0b the coil stays OFF (DDSG held as a low GPO, no restore) until SHUTDOWN", !s.gv14_closed && s.gpo_mode);
+            CHECK("Q801 short: nothing after G1 ran (no C steps, no precharge)", r.r[ST_C0] == ST_NOT_TESTED && r.r[ST_P1] == ST_NOT_TESTED);
             CHECK("Q801 short: boot says E_X2 (G0 low, G1 high) and asks for SHUTDOWN", r.fault == E_X2 && st_needs_bq_shutdown(r.fault));
-            st_hal_t h = sim_hal(&s); sim_step(&s, 300);
+            s.gpo_mode = 0; sim_step(&s, 300);   /* runtime case: the BQ's pin config reverted (BQ reset, or the SHUTDOWN didn't take): the coil is energised again */
+            st_hal_t h = sim_hal(&s);
             st_cmd_t k = {.bq_alert = true, .spi_bad = true, .ms_since_cmd = 1000};
             st_report_t r0 = r; r0.latched = false; r0.fault = E_NONE;
             st_code_t c0 = st_monitor(&h, &r0, k);   /* no load, inside the weld grace: X2 alone can't tell this from an open coil (pcb review M1) */
@@ -89,6 +94,18 @@ int main(void) {
       printf("  open load fuse: LOAD+ %.2f V after 10 ms (gate 16 needs this to look different from a charging bus)\n", s.load_v);
       CHECK("open load fuse reads full almost at once", s.load_v > s.pack_v - 1.0); }
 
+    /* BQ Safety Status classification (spec review MAJOR 1): charge stops must not open the GV14 or latch */
+    CHECK("bq class: nothing", st_bq_class(0, 0, 0) == ST_BQ_NONE);
+    CHECK("bq class: COV is a charge stop", st_bq_class(0x08, 0, 0) == ST_BQ_CHG_STOP);
+    CHECK("bq class: OTC, UTC are charge stops", st_bq_class(0, 0x10, 0) == ST_BQ_CHG_STOP && st_bq_class(0, 0x01, 0) == ST_BQ_CHG_STOP);
+    CHECK("bq class: COVL is a charge stop", st_bq_class(0, 0, 0x10) == ST_BQ_CHG_STOP);
+    CHECK("bq class: CUV is a DSG fault", st_bq_class(0x04, 0, 0) == ST_BQ_DSG_FAULT);
+    CHECK("bq class: OTD, UTD, OTINT are DSG faults", st_bq_class(0, 0x20, 0) == ST_BQ_DSG_FAULT && st_bq_class(0, 0x02, 0) == ST_BQ_DSG_FAULT && st_bq_class(0, 0x40, 0) == ST_BQ_DSG_FAULT);
+    CHECK("bq class: COV plus CUV is a DSG fault", st_bq_class(0x0C, 0, 0) == ST_BQ_DSG_FAULT);
+    CHECK("bq class: reserved bit fails open", st_bq_class(0x01, 0, 0) == ST_BQ_DSG_FAULT && st_bq_class(0, 0x08, 0) == ST_BQ_DSG_FAULT && st_bq_class(0, 0, 0x01) == ST_BQ_DSG_FAULT);
+    { int all = 1; for (int a = 0; a < 256; a++) for (int b = 0; b < 256; b++) { st_bq_class_t q = st_bq_class((uint8_t)a, (uint8_t)b, 0);
+        int dsg = (a & 0xE7) || (b & 0xEE); if ((q == ST_BQ_DSG_FAULT) != dsg) all = 0; }
+      CHECK("bq class: exhaustive A x B against the DSG FET protection masks", all); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }

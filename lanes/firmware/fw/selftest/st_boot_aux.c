@@ -13,3 +13,9 @@ int st_adc_two(int (*rd)(void *c, int range), void *c) { const int a = rd(c, 1);
 uint8_t st_inputs_from_pins(bool sns_gv14, bool sns_rly, bool led_flt, bool inv_state, bool gv14_en) {
     return (uint8_t)((!sns_gv14 ? IN_SNS_GV14 : 0) | (!sns_rly ? IN_SNS_RLY : 0) | (led_flt ? IN_LED_FLT_N : 0) | (!inv_state ? IN_INV_STATE : 0) | (gv14_en ? IN_GV14_EN_RB : 0));
 }
+
+st_bq_class_t st_bq_class(uint8_t a, uint8_t b, uint8_t c) {
+    const uint8_t chg_a = 0x18, chg_b = 0x11, chg_c = 0x10;                 /* COV OCC | OTC UTC | COVL */
+    if ((a & (uint8_t)~chg_a) || (b & (uint8_t)~chg_b) || (c & (uint8_t)~chg_c)) return ST_BQ_DSG_FAULT;
+    return (a | b | c) ? ST_BQ_CHG_STOP : ST_BQ_NONE;
+}

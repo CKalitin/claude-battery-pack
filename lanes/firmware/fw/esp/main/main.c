@@ -1,6 +1,7 @@
 /* Boot: run the self-test, print and log the result, then monitor at 1 Hz with everything commanded off. This build never commands GV14_EN, the charge relay or precharge. Not run on hardware.
    2026-12-02: lid button (10 ms poll, st_button.c) and Wi-Fi/HTTP (web.c). The HTTP task only reads a copy of the report and queues a self-test request; the self-test runs here, after the guard. */
 #include "selftest.h"
+#include "st_boot_aux.h"
 #include "st_log.h"
 #include "st_rate.h"
 #include "st_button.h"
@@ -18,6 +19,7 @@ uint32_t hal_bq_alert_count(void);
 bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]);
 bool hal_bq_alarm_clear(uint16_t bits);
 bool hal_bq_alarm_mask(void);
+static bool bq_latch_clear(void) { uint16_t a = 0; uint8_t ss[3]; if (hal_bq_alarm_read(&a, ss)) hal_bq_alarm_clear(a); return true; }   /* every clear also clears Alarm Status 0x62 (spec guard 2); a lasting fault re-latches at once */
 bool hal_button(void);
 void web_start(void);
 bool web_default_password(void);
@@ -45,7 +47,7 @@ void app_main(void) {
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs();
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     st_code_t logged; boot_test(&h, &r, &logged);
-    if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first */
+    if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
     int64_t t0 = esp_timer_get_time();                                         /* last precharge or contactor command: the E_WELD grace counts from here */
     int64_t t_retry = t0; uint32_t show_until = 0;
     st_btn_t btn; st_btn_init(&btn, hal_button(), now_ms());                   /* the press that woke the BQ is still down: ignored until released */
@@ -61,9 +63,26 @@ void app_main(void) {
         }
         hal_bq_alarm_mask();                                                    /* re-assert 0xC000 every loop: a BQ reset reloads 0xF800 (pcb review M2) */
         uint32_t tt = 0, bb = 0; hal_spi_counts(&tt, &bb); st_rate_tick(&rate, tt, bb);
-        static uint32_t alerts_seen; const bool alert = hal_bq_alert() || hal_bq_alert_count() != alerts_seen; alerts_seen = hal_bq_alert_count();   /* an edge the ISR saw counts even if the pin is high again */
-        const st_cmd_t k = {.bq_alert = alert, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);   /* ALERT: the ISR (hal_esp.c) already dropped every coil enable; this latches E_BQ and logs why */
-        if (c != E_NONE && c != logged) { int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc); uint16_t al = 0; uint8_t ss[3] = {0}; const bool why = c == E_BQ && hal_bq_alarm_read(&al, ss); int32_t v[4] = {ma, oc, r.shunt_misses, 0}; if (why) { v[0] = al; v[1] = ss[0]; v[2] = ss[1]; v[3] = ss[2]; }   /* E_BQ: alarm + safety status A/B/C */ xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); xSemaphoreGive(s_mx); logged = c; printf("fault %s\n", st_code_name(c)); if (why) hal_bq_alarm_clear(al);   /* BQ latch cleared after the log; the firmware latch E_BQ stays until re-qualified (st_clear_checked) */ if (st_needs_bq_shutdown(c) && h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* logged first (spec 5) */
+        /* BQ ALERT (spec review MAJOR 1, 2026-12-03): the ISR has already dropped CHG_RLY_EN and PRE_EN1 (never GV14_EN). Decide here from Safety Status:
+           a DSG-side fault (DDSG already opened the GV14 in hardware) latches E_BQ and drops everything; a CHG-side bit only (COV, OCC, OTC, UTC, COVL) is a
+           normal charge stop: relay off, no latch, BQ latch cleared so ALERT can show the next event. An unreadable status counts as a DSG fault (fail open). */
+        static uint32_t alerts_seen; const bool edge = hal_bq_alert_count() != alerts_seen; alerts_seen = hal_bq_alert_count();
+        bool dsg_fault = false, al_ok = true; uint16_t al = 0; uint8_t ss[3] = {0};
+        if (hal_bq_alert() || edge) {
+            al_ok = hal_bq_alarm_read(&al, ss);
+            const st_bq_class_t q = al_ok ? st_bq_class(ss[0], ss[1], ss[2]) : ST_BQ_DSG_FAULT;
+            if (q == ST_BQ_DSG_FAULT) dsg_fault = true;
+            else { h.set(h.ctx, OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false); hal_bq_alarm_clear(al); }   /* charge stop; a lasting COV re-latches at once */
+        }
+        const st_cmd_t k = {.bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);
+        if (c != E_NONE && c != logged) {
+            int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc);
+            int32_t v[4] = {ma, oc, r.shunt_misses, 0};
+            if (c == E_BQ) { if (al_ok) { v[0] = al; v[1] = ss[0]; v[2] = ss[1]; v[3] = ss[2]; } else { v[0] = -1; v[1] = v[2] = v[3] = -1; } }   /* -1 = alarm read failed */
+            xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); xSemaphoreGive(s_mx); logged = c; printf("fault %s\n", st_code_name(c));
+            if (c == E_BQ && al_ok) hal_bq_alarm_clear(al);                    /* BQ latch cleared after the log; firmware latch E_BQ stays until re-qualified */
+        }
+        if (st_needs_bq_shutdown(r.fault) && h.bq_shutdown) h.bq_shutdown(h.ctx);   /* logged first (spec 5); RETRIED every loop while E_X2 stands (spec review MAJOR 5: bench I6 may show one try isn't enough) */
         if (esp_timer_get_time() - t_retry >= 60000000 && (t_retry = esp_timer_get_time(), st_retry_precharge(&h, &r))) { t0 = esp_timer_get_time(); st_summary(&r, buf, sizeof buf); printf("precharge retry: %s\n", buf); }   /* spec 4: about once a minute while P1..P3 are untested */
         const uint8_t in = h.inputs(h.ctx);
         xSemaphoreTake(s_mx, portMAX_DELAY); s_cmd = k; s_in = in; bool req = s_req; s_req = false; xSemaphoreGive(s_mx);
@@ -75,7 +94,7 @@ void app_main(void) {
         if (ev == BTN_LONG) {                                                  /* spec 1.5: a latched fault needs a long press; E_BQ only once every cell is >= 3.00 V. The log keeps it */
             if (!r.latched) printf("button: long press, nothing latched\n");
             else if (st_selftest_allowed(in, k) != ST_REQ_OK) printf("button: clear refused, %s\n", st_req_name(st_selftest_allowed(in, k)));
-            else if (st_clear_checked(&h, &r, true)) { printf("button: fault cleared, self-test again\n"); rerun = true; }
+            else if (bq_latch_clear() && st_clear_checked(&h, &r, true)) { printf("button: fault cleared, self-test again\n"); rerun = true; }
             else printf("button: clear refused (E_BQ: a cell is below 3.00 V, or no sample)\n");
         }
         if (rerun) {                                                           /* /selftest or a cleared fault: only with the contactor open, checked again here */
