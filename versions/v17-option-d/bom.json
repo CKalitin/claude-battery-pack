@@ -125,14 +125,14 @@
    "label": "deck1 (G10 .250)",
    "qty": 1,
    "p16": 192.44,
-   "f": 0.82,
+   "f": 0.83,
    "each": 192.44,
    "total": 192.44,
    "note": "live SCS guest quote 2026-12-01 of the .125 DXF outline at .250; hole-to-edge review noted",
    "ok": "\u2713",
    "w": 312.0,
    "h": 158.0,
-   "cut": 1380.0,
+   "cut": 1396.0,
    "bends": 0
   },
   {
@@ -155,14 +155,14 @@
    "label": "g10_bay (G10 .125)",
    "qty": 1,
    "p16": 84.58,
-   "f": 2.09,
+   "f": 2.1,
    "each": 84.58,
    "total": 84.58,
    "note": "live SCS guest quote 2026-11-30, no DFM warning",
    "ok": "\u2713",
    "w": 302.0,
    "h": 86.0,
-   "cut": 1285.0,
+   "cut": 1298.0,
    "bends": 0
   },
   {
@@ -215,14 +215,14 @@
    "label": "bus_pack_pos (Cu .125, 2 bends)",
    "qty": 1,
    "p16": 46.98,
-   "f": 1.22,
-   "each": 57.12,
-   "total": 57.12,
+   "f": 1.23,
+   "each": 57.8,
+   "total": 57.8,
    "note": "v16.3 flat price, re-quote bent",
    "ok": "\u26a0\ufe0f",
-   "w": 101.8,
-   "h": 54.0,
-   "cut": 469.0,
+   "w": 60.6,
+   "h": 105.7,
+   "cut": 431.0,
    "bends": 2
   },
   {
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1838.5834139109302,
- "total_area": 1809.4978298257015,
- "total_cut": 1867.668997996159
+ "total": 1839.2635270644425,
+ "total_area": 1816.6206126207828,
+ "total_cut": 1861.9064415081023
 }
