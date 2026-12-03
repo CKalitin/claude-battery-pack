@@ -38,7 +38,7 @@ typedef struct {
     uint32_t t_uv, t_hot, t_over, t_weld; bool uv_on, hot_on, over_on, weld_on;
     uint32_t t_prev, t_pre_last; double burst_as2;               /* C1 budget used, A²·s above the continuous limit */
     st_code_t pending; bool pending_latch, rly_hold;
-    bool bus_good, skipped;         /* bus_good: the last close was confirmed (a real bus behind F202): only then may a held-up LOAD+ skip the gate (weld-rule review BLOCKER) */
+    bool bus_good, skipped; int gate_n;         /* bus_good: the last close was confirmed (a real bus behind F202): only then may a held-up LOAD+ skip the gate (weld-rule review BLOCKER) */
     /* charging (§6) */
     bool chg_on, chg_full, chg_hot, chg_latched, ac_ok, cov_watch, dead_once, dead_check, stop_hold, rly_was_on;
     uint32_t t_rly, t_rly_open, t_stop, t_hv, t_ext, t_full, t_dead, t_dead_stop, t_ov, t_oc, t_cov, t_mis; int cov_mv; const char *chg_why;   /* why the inverter-off step runs */
@@ -55,9 +55,10 @@ bool pc_clear(pc_t *p);
 void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge (P3) has just charged LOAD+: treat like an open, so guard 6 doesn't read it as a weld for 60 s */           /* long press while FAULT: back to READY only (a new close still needs a press and the full guard) */
 
 /* tunables (spec values, ⚠️ bench) */
-#define PC_GATE_PULSE_MS   10
+#define PC_GATE_PULSE_MS   5        /* weld-rule re-review MAJOR: one 10 ms pulse fits only 0.65-4.5 mF (4.7 mF: 19 % of B+ = 2.0-2.5 V). Now 5 ms pulses, repeated: */
+#define PC_GATE_MAX_PULSES 8        /* until LOAD+ holds > PC_GATE_LO_MV. 4.7 mF: 10 % of the gap per pulse, 3 pulses; 0.5 mF: 63 % in one (8.3 V < B+ - 2 V) */
 #define PC_GATE_WAIT_MS    400      /* ≥ 2 × 189 ms PACK scan */
-#define PC_GATE_LO_MV      2000     /* was 1000: Si2319 leakage (15 µA at 70 °C) holds an isolated node at up to 1.5 V across D2 (pcb 2026-12-03). 4.7 mF after the 10 ms pulse ≈ 2.8 V ⚠️ bench 16a */
+#define PC_GATE_LO_MV      3000     /* was 1000: Si2319 leakage (15 µA at 70 °C) holds an isolated node at up to 1.5 V across D2 (pcb 2026-12-03). 4.7 mF after the 10 ms pulse ≈ 2.8 V ⚠️ bench 16a */
 #define PC_NODE_DECAY_MS   1000     /* with D2: LOAD+ still >= B+ - 2 V this long after the last open/pulse = real bus capacitance (>= 1000 τ of the node, pcb) */
 #define PC_GATE_HI_GAP_MV  2000
 #define PC_PRE_DONE_GAP_MV 1000

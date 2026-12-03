@@ -8,7 +8,7 @@ def check(what, ok):
 d = [json.loads(l) for l in out[:3]]
 for k, x in enumerate(d): check(f"case {k}: every api.md field", all(f in x for f in F))
 check("charging, current sign kept (- = charge)", d[0]["state"] == "CHARGING" and d[0]["i"] == -12.4 and d[0]["v"] == 13.205)
-check("NTC: -1.5 C and a bad NTC as null", d[0]["temps"]["cell"][1] == -1.5 and d[0]["temps"]["cell"][2] is None)
+check("NTC: -1.5 C and a bad NTC as null", d[0]["temps"]["cell"][1] == -1.5 and d[0]["temps"]["cell"][2] is None and d[0]["temps"]["cell"][3] == -0.5)
 check("fault text survives quotes, backslash, newline", d[1]["fault"]["text"].startswith('quote " backslash \\ newline \n') and d[1]["fault"]["code"] == "E_TEMP" and d[1]["fault"]["since"] == 9)
 check("no data: v, i, cells null; self-test latch shown", d[2]["v"] is None and d[2]["i"] is None and d[2]["cells"] is None and d[2]["state"] == "FAULT" and d[2]["selftest"] == {"state": "fail", "first": "B1a"})
 t = out[3].split(); check("truncation reports the needed size and terminates", int(t[1]) > 39 and int(t[2]) == 39)

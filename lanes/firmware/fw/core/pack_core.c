@@ -165,7 +165,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
             o.inv_off = in->k1101_fitted;                    /* §2: inverter remote held off through precharge and close (spec R1d); re-sent on every press */
             p->skipped = skip;
             if (skip) { go(p, PC_PRECHARGE, now); p->t_pump = now - PC_PUMP_REARM_MS; }
-            else { go(p, PC_PRE_GATE, now); o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS; o.outs = OUT_Q901; }   /* the 10 ms is the RMT burst, not the loop (review 2 M1) */
+            else { p->gate_n = 1; go(p, PC_PRE_GATE, now); o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS; o.outs = OUT_Q901; }   /* the pulse is the RMT burst, not the loop (review 2 M1) */
         }
         break; }
     case PC_PRE_GATE:                                          /* §4 step 2: 10 ms pulse */
@@ -173,8 +173,10 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         break;
     case PC_PRE_WAIT:                                          /* wait ≥ 2 PACK scans, then the band */
         if (dt >= PC_GATE_WAIT_MS) {
-            if (in->load_mv > PC_GATE_LO_MV && in->load_mv < in->stack_mv - PC_GATE_HI_GAP_MV) { go(p, PC_PRECHARGE, now); p->t_pump = now - PC_PUMP_REARM_MS; }
-            else { fault(p, E_PRE_OPEN, in->load_mv <= PC_GATE_LO_MV ? "open-fuse gate: LOAD+ did not hold charge" : "open-fuse gate: LOAD+ jumped to B+ (no bus capacitance)", now); return o; }
+            if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) { fault(p, E_PRE_OPEN, "open-fuse gate: LOAD+ jumped to B+ (no bus capacitance)", now); return o; }
+            if (in->load_mv > PC_GATE_LO_MV) { go(p, PC_PRECHARGE, now); p->t_pump = now - PC_PUMP_REARM_MS; }
+            else if (p->gate_n < PC_GATE_MAX_PULSES) { p->gate_n++; go(p, PC_PRE_GATE, now); o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS; o.outs = OUT_Q901; }   /* a big bus climbs pulse by pulse; an open-F202 node with D2 falls back to leakage (<= 1.5 V) after each */
+            else { fault(p, E_PRE_OPEN, "open-fuse gate: LOAD+ did not hold charge after 8 pulses", now); return o; }
         }
         break;
     case PC_PRECHARGE:                                         /* §4 step 3. "Done" only from a PACK scan that started after precharge began (≥ 2 × 189 ms): an older value may show a bus

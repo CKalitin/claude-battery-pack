@@ -9,7 +9,7 @@ static size_t str(char *o, size_t n, size_t k, const char *s) {        /* JSON s
     }
     ADD("\""); return k;
 }
-static size_t temp(char *o, size_t n, size_t k, int dc) { if (dc == PC_T_BAD) ADD("null"); else ADD("%d.%d", dc / 10, (dc < 0 ? -dc : dc) % 10); return k; }
+static size_t temp(char *o, size_t n, size_t k, int dc) { if (dc == PC_T_BAD) ADD("null"); else { const int a = dc < 0 ? -dc : dc; ADD("%s%d.%d", dc < 0 ? "-" : "", a / 10, a % 10); } return k; }   /* -0.5 °C printed as 0.5 before (dashboard review 2) */
 static const char *api_state(const pc_t *p, const pc_live_extra_t *x) {
     if (x->st_latched || p->state == PC_FAULT) return "FAULT";
     switch (p->state) {

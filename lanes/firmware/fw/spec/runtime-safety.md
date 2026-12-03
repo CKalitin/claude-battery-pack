@@ -71,7 +71,13 @@ Guard (all must be true; each failure has its own reason in `/status`):
    - So the open-fuse gate is skipped (precharge only tops up, "done" within **0.3 V ⚠️** of B+) only when (a) the last close was confirmed (`bus_good`; any fault clears it), or (b) **D2 is fitted** (100 kΩ across TP901–TP304, rev C hand-fit, `CONFIG_BMS_LOADP_BLEED`) and LOAD+ is still up **1 s** after the last open or pulse: with D2 the node decays in < 1 ms, a real bus in ≈ 470 s (pcb).
    - Otherwise the close is **refused without a latch** until LOAD+ falls under B+ − 2 V.
    - **LOAD+ > B+ + 0.3 V ⚠️** (an outside source on the output): refused, no latch; "done" also needs LOAD+ ≤ B+ + 0.3 V.
-   - The gate's "did not hold charge" level is **2.0 V** (was 1.0 V): FET leakage can hold an isolated node at up to 1.5 V across D2 (pcb). ⚠️ A 4.7 mF bus reaches ≈ 2.8 V after the 10 ms pulse: bench 16a.
+   - The gate is now **repeated 5 ms pulses** (max 8, each followed by the 400 ms PACK read), until LOAD+ holds above **3.0 V** (was one 10 ms pulse and 1.0 V, then 2.0 V). Re-review MAJOR, 2026-12-03: one 10 ms pulse through 10 Ω only fits 0.65–4.5 mF (4.7 mF reaches 19 % of B+ = 2.0–2.5 V; 0.5 mF reaches 86 %, over B+ − 2 V).
+     - 0.5 mF: one pulse gives 63 % (≈ 8.3 V at 13.2 V), under B+ − 2 V.
+     - 4.7 mF: ≈ 10 % of the remaining gap per pulse; over 3.0 V by the 3rd pulse.
+     - An open-F202 node with D2 falls back to leakage (≤ 1.5 V, pcb) after every pulse, so it never passes 3.0 V: E_PRE_OPEN after 8.
+     - "Jumped to B+" (≥ B+ − 2 V) after any pulse is E_PRE_OPEN at once.
+     - ⚠️ Without D2, an isolated node keeps each pulse's charge and could climb over 3.0 V; it still fails "jumped to B+" on the first pulse (no capacitance), which is the case the gate is for. Bench 16c measures both bands.
+     - R911 energy: ≤ 8 × 5 ms × 17.4 W ≈ 0.7 J, well under 10.7 J.
    - A BQ ALERT during precharge (the ISR cut Q901) aborts the close to READY without a latch.
    - ⚠️ Still unseen: contacts welded while feeding a load under 2 A. Planned: warn when LOAD+ stays within 0.2 V of B+ and follows B+'s changes for longer than bench 16a's decay time.
    - Planned (pcb idea): the boot P3 proves the bus from the precharge charge through the shunt (≈ 61 mC for 4.7 mF), so an open F202 fails P3 itself.

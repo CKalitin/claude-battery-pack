@@ -91,6 +91,9 @@ M += [("if (in->rly_driven) { p->ac_ok = false; p->t_rly_open = now; }", "if (0)
 # equivalent today, kept as defence: "!in->bq_chg_stop" in the relay mismatch (a BQ stop also ends chg_on in the same step) and the INV_OFF relay mask (no INV_OFF path sets the relay bit)
 M += [("pc_out_t o = step(p, in);", "pc_out_t o = step(p, in); if (p->state == PC_PRE_GATE) o.pump_ms = 0;"),
       ("o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS;", "o.pump_kick = true;"),
+      ("else if (p->gate_n < PC_GATE_MAX_PULSES)", "else if (false)"),
+      ("if (in->load_mv > PC_GATE_LO_MV) { go(p, PC_PRECHARGE", "if (in->load_mv > 0) { go(p, PC_PRECHARGE"),
+      ("if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) { fault(p, E_PRE_OPEN", "if (false) { fault(p, E_PRE_OPEN"),
       ("p->retried = p->t_pre_last && now - p->t_pre_last < PC_REOPEN_MS;", "p->retried = false;"),
       ("else { opened(p, now); go(p, PC_READY, now); } return o; }", "else { go(p, PC_READY, now); } return o; }"),
       ("if (p->state != PC_READY && p->state != PC_FAULT) opened(p, now);", "if (p->state == PC_CLOSING || p->state == PC_CLOSED || p->state == PC_INV_OFF || p->state == PC_OPENING) opened(p, now);"),

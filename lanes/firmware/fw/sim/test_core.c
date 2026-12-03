@@ -75,10 +75,10 @@ int main(void) {
     { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_fuse_open = 1; g.s.load_bleed_ohm = 10e6; run(&g, 61000); press(&g); run(&g, 2000);
       CHECK("open load fuse (holds): E_PRE_OPEN, GV14 never driven", g.p.state == PC_FAULT && g.p.fault == E_PRE_OPEN && g.gv14_hi_ms == 0); }
     /* 4. precharge path dead (Q901 open): two time-outs, E_PRE, contactor never driven */
-    { rig_t g; rig_init(&g); rig_boot(&g); g.s.q901 = FET_OPEN; run(&g, 61000); press(&g); run(&g, 3000);
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.q901 = FET_OPEN; run(&g, 61000); press(&g); run(&g, 5000);
       CHECK("Q901 open after boot: refused (E_PRE_OPEN or E_PRE), GV14 never driven", g.p.state == PC_FAULT && (g.p.fault == E_PRE_OPEN || g.p.fault == E_PRE) && g.gv14_hi_ms == 0); }
     /* 5. coil open: contacts never close: E_CLOSE (X2 reads low for an open coil, so LOAD+ decides) */
-    { rig_t g; rig_init(&g); rig_boot(&g); g.s.gv14_coil_open = 1; g.s.load_a = 5; g.s.bus_idle_a = 5; run(&g, 300); press(&g);   /* the load also drains the bus while the contacts stay open */ run(&g, 2000);
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.gv14_coil_open = 1; g.s.load_a = 5; g.s.bus_idle_a = 5; run(&g, 300); press(&g);   /* the load also drains the bus while the contacts stay open */ run(&g, 5000);
       CHECK("coil open after boot, 5 A load: refused or E_CLOSE, never CLOSED", g.p.state == PC_FAULT && (g.p.fault == E_CLOSE || g.p.fault == E_PRE_OPEN) && !g.s.gv14_closed);
       if (g.p.state != PC_FAULT) printf("   state %s why %s\n", pc_state_name(g.p.state), g.p.why); }
     /* 6. guards */
@@ -130,7 +130,7 @@ int main(void) {
       CHECK("precharge time-out once: one retry, still PRECHARGE", p.state == PC_PRECHARGE);
       for (; x.now_ms <= 1200; x.now_ms += 10) pc_step(&p, &x);
       CHECK("precharge time-out twice: E_PRE", p.state == PC_FAULT && p.fault == E_PRE); }
-    { rig_t g; rig_init(&g); rig_boot(&g); g.s.q802 = FET_OPEN; run(&g, 61000); press(&g); run(&g, 2000);
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.q802 = FET_OPEN; run(&g, 61000); press(&g); run(&g, 5000);
       CHECK("lower coil FET open: E_CLOSE because the coil is not driven", g.p.state == PC_FAULT && g.p.fault == E_CLOSE && g.p.why[0] == 'c'); }
     /* 11. increment 2: limits and trips (spec §5 U1, T1, T2, C1, C3; §8; R1b) */
     CHECK("burst limit 25 °C, 50 %: 300 A (fuse cap)", pc_burst_limit_a(250, 50) == 300);
@@ -234,7 +234,7 @@ int main(void) {
     { pc_in_t x = {.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 2950, 3300, 3300}, .stack_mv = 12850, .shunt_ok = true, .selftest_ok = true, .close_press = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
       pc_t p; pc_init(&p); pc_step(&p, &x); CHECK("cell 2.95 V: close refused (3.00 V)", p.state == PC_READY);
       x.cell_mv[1] = 3650; pc_init(&p); pc_step(&p, &x); CHECK("cell 3.65 V: close refused (3.60 V)", p.state == PC_READY);
-      x.cell_mv[1] = 3300; x.close_press = false; pc_init(&p); p.state = PC_PRE_WAIT; p.t_state = 0; x.load_mv = 800; pc_step(&p, &x);
+      x.cell_mv[1] = 3300; x.close_press = false; pc_init(&p); p.state = PC_PRE_WAIT; p.t_state = 0; p.gate_n = PC_GATE_MAX_PULSES; x.load_mv = 800; pc_step(&p, &x);
       CHECK("band gate: 0.8 V after the pulse is out of band (open fuse)", p.state == PC_FAULT && p.fault == E_PRE_OPEN);
       pc_init(&p); p.state = PC_PRECHARGE; p.t_state = 0; p.retried = true; x.load_mv = 6000; x.now_ms = 700; pc_step(&p, &x);
       CHECK("E_PRE without K1101 says to fit K1101 or disconnect the inverter", p.fault == E_PRE && p.why[24] == ':'); }
@@ -378,13 +378,19 @@ int main(void) {
     /* 20. D2 LOAD_P bleed fitted (pcb, rev C hand-fit) */
     { rig_t g; rig_init(&g); g.s.loadp_bleed = 1; g.s.load_bleed_ohm = 1e9; rig_boot(&g); press(&g); run(&g, 2000);
       CHECK("D2 fitted, bus held up after boot (no bus bleed): a held-up LOAD+ 1 s after the last open is a real bus, closes", g.p.state == PC_CLOSED && g.s.gv14_closes == 1); }
-    { rig_t g; rig_init(&g); g.s.loadp_bleed = 1; g.s.load_bleed_ohm = 1e9; rig_boot(&g); g.s.load_fuse_open = 1; g.s.load_v = 0; run(&g, 2000); press(&g); run(&g, 1500);
+    { rig_t g; rig_init(&g); g.s.loadp_bleed = 1; g.s.load_bleed_ohm = 1e9; rig_boot(&g); g.s.load_fuse_open = 1; g.s.load_v = 0; run(&g, 2000); press(&g); run(&g, 5000);
       CHECK("D2 fitted, F202 open: gate pulse, E_PRE_OPEN", g.p.state == PC_FAULT && g.p.fault == E_PRE_OPEN);
-      pc_clear(&g.p); run(&g, 50); press(&g); run(&g, 1500);
+      pc_clear(&g.p); run(&g, 50); press(&g); run(&g, 5000);
       CHECK("... clear and press at once: the node can't be held up with D2, gate runs again, E_PRE_OPEN, never closed", g.p.fault == E_PRE_OPEN && g.s.gv14_closes == 0 && g.gv14_hi_ms == 0); }
     { pc_t p; pc_init(&p); p.state = PC_PRE_WAIT; p.t_state = 0;
       pc_in_t x = {.now_ms = 500, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 1500, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80, .loadp_bleed = true, .x2_low = false};
-      pc_step(&p, &x); CHECK("1.5 V after the gate pulse (FET leakage across D2 on an open-F202 node): E_PRE_OPEN, not a healthy bus", p.state == PC_FAULT && p.fault == E_PRE_OPEN); }
+      p.gate_n = 1; pc_step(&p, &x); CHECK("1.5 V after the first pulse: pulse again (a big bus climbs slowly)", p.state == PC_PRE_GATE && p.gate_n == 2);
+      for (int k = 0; k < 40 && p.state != PC_FAULT; k++) { x.now_ms += 100; pc_step(&p, &x); }
+      CHECK("1.5 V after every pulse (FET leakage across D2 on an open-F202 node): E_PRE_OPEN after 8 pulses, not a healthy bus", p.state == PC_FAULT && p.fault == E_PRE_OPEN && p.gate_n == PC_GATE_MAX_PULSES); }
+    { rig_t g; rig_init(&g); for (int i = 0; i < 4; i++) g.s.cell_soc[i] = 0.08; g.s.load_cap_f = 0.0047; rig_boot(&g); g.s.load_v = 0; run(&g, 400); press(&g); run(&g, 5000);
+      CHECK("4.7 mF at a low stack (about 12.8 V or less): the gate climbs over several pulses and closes (re-review MAJOR)", g.p.state == PC_CLOSED && g.p.gate_n >= 2); }
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_cap_f = 0.0005; g.s.load_v = 0; run(&g, 400); press(&g); run(&g, 3000);
+      CHECK("0.5 mF bus: one 5 ms pulse stays under B+ - 2 V, closes", g.p.state == PC_CLOSED); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }
