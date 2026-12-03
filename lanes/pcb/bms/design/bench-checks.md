@@ -2,6 +2,10 @@
 
 Each line is an assumption the simplification pass (simplification.md) leans on. Fill in the result and date.
 
+## Bench setup for any close attempt (firmware spec §4 step 2 and R1d, 2026-12-03)
+- **LOAD+ needs real capacitance:** at least 0.5 mF on LOAD+ to GND, ideally the real bus value (up to 4.7 mF; measure it in 16a). With none, LOAD+ jumps to B+ after the 10 ms precharge pulse, the open-fuse band gate reads it as an open F202, and every close latches E_PRE_OPEN (safe, but no close). Use a ≥ 25 V electrolytic bank with a bleed resistor.
+- **Without K1101 fitted, disconnect the inverter** (row 16b): its idle draw stalls precharge (E_PRE, "fit K1101 or disconnect the inverter").
+
 ## First: the GV14 and charger-relay interlock (E1, REG2)
 - **Before OTP the coil cannot close, by design:** the BQ-side buffers (U802, U1002) run from BQ REG2, and REG2 is off until OTP sets REG12 Config REG2V = 5.0 V and REG2_EN = 1. Do not read this as a fault, and do not bridge REG2.
 - **What the interlock is (review 4 L2): "ESP32 AND no fault", not two keys.** DDSG is high whenever the BQ sees no fault, so Q802 is on while the pack is awake and healthy. These single ESP32-side faults close the GV14 uncommanded, **without precharge**: Q801 drain-source or drain-gate short, U801 stuck high, GPIO41 stuck high, GV14_EN shorted to a high net, +5 V overvoltage. X2 shorted to GND energises the coil and nothing opens it; X2 to LOAD+ with a load attached puts the coil in series with that load (8.3-8.8 V at about 2 ohm against 8 V pick-up, reviewer) and nothing on the board stops it (pours now 1.25 mm away; keep the X2 lead from chafing on pack -).
