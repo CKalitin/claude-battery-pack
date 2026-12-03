@@ -171,7 +171,7 @@ def node(k, j):
 MID_K = 19                                                       # z 187.8 (was k 15, z 156.7): the tab blocked the upper rear rods when the cells swell (review 2026-11-30)
 TOP_SCREW_K = 35                                                 # z 312.35: above the LED board and light pipe (PE lug)
 SCREW_KJ = [(0, 0), (0, COLS - 1), (0, (COLS - 1) // 2), (MID_K, 0), (MID_K, COLS - 1), (TOP_SCREW_K, 0), (TOP_SCREW_K, COLS - 1)]
-TOP_DZ = -3.6                                                    # top screw row 3.6 mm below its grid node: the top body tab clears the 30 deg lip bend (review pass 11 M4)
+TOP_DZ = -2.0                                                    # top screw row 2.0 mm below its grid node: top body tab relief 1.5 mm from the 30 deg lip bend (SCS 0.76; pass 11 M4); -3.6 hit the light pipe (tab 0.45 mm above it now)
 def _sn(k, j):
     y, z = node(k, j)
     return (y, z + (TOP_DZ if k == TOP_SCREW_K else 0.0))
@@ -182,7 +182,7 @@ FAN_Y, FAN_Z = 0.0, 270.0                                          # centred on 
 FAN_SCREW_YZ = [(FAN_Y + sy * 35.75, FAN_Z + sz * 35.75) for sy in (-1, 1) for sz in (-1, 1)]   # 71.5 mm hole square
 FAN_R = 38.0                                                     # fan opening radius: grid holes inside it feed the fan
 PIPE_Z, PIPE_SLOT = ZB + (ROWS_F - 1) * PITCH + 6.6, 3.2         # 303.4
-TAB_H = 10.0
+TAB_H = 8.0                                                         # was 10: top tab 3.3 mm from the 30 deg lip bend (pass 11 M4); M4 tap edge 2.35 mm
 TAB_TAP = 3.3
 TAB_END = abs(GRID_Y0) - 5.0
 
@@ -827,7 +827,7 @@ def deck1():
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     for x in cell_x:
         for y in (-TERM_OFF, TERM_OFF):
-            t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 5.0)              # Ø10 over each Docan M6 stud tip: no reliance on the 1.25 mm nominal gap (pass 11 M6)
+            t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 4.0)              # Ø8 over each Docan M6 stud tip (1 mm radial; Ø10 left a 1.08 mm web to the standoff hole): no reliance on the 1.25 mm nominal gap (pass 11 M6)
     for (x, y) in CHG_SCREW_XY:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 1.7)
     for (x, y) in BAY_SO_XY + D2_POST_XY + [RELAY_SCREW_XY]:
