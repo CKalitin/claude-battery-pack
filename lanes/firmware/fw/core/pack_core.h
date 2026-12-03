@@ -89,7 +89,7 @@ _Static_assert(PC_GATE_PULSE_MS <= 45, "gate burst longer than hal_pump_ms allow
 #define PC_COLD_CELL_DC    (-200)   /* T2: −20 °C, 2 s */
 #define PC_TEMP_MS         2000
 #define PC_CONT_A          175      /* SB175 connector; EVE 1C = 210 A */
-#define PC_BURST_CAP_A     300      /* MRBF 250 A main fuse, interim ⚠️ (spec §8) */
+#define PC_BURST_CAP_A     300      /* MRBF 250 A main fuse: decided by Chris, MB-21 "Decision: A" (2026-12-03), 300 A / 30 s, no hardware change (spec §8) */
 #define PC_BURST_S         30
 #define PC_OVER_MS         1000     /* above the burst limit this long: open */
 #define PC_BREAK_MAX_A     400      /* GV14 break chart ends here: C1 waits for |I| ≤ 400 A (Q-6 proposal) */
