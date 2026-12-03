@@ -5,7 +5,7 @@ Every run first proves each check fires on a planted fault (selftest), then runs
 stops the run before a file is written. sheets/Cxx.pdf are always written; all_cables.pdf + bom.csv only pass the gate."""
 import csv, textwrap, os, collections, re, sys, copy, math, itertools, datetime, subprocess, hashlib, argparse
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-REV = "L"   # L = inlet Schurter 6162.0005 (1061 short solder eyelets, main-battery 2026-12-03 evening): C15 ships as an inlet assembly (vendor hooks, solders and boots L/N, and C17's inlet PE), Qualtek Q5-3X-1/4 boots, eyelet from Schurter PCN 21996 (lug 0701.0112, 3.6 x 5.5, slot 2.0 x 2.7 scaled), pull + hipot test; new check chk_eyelet (conductor vs eyelet, boot over joint and onto insulation, boot V/C); flag fixtures kept for the selftest only. Lengths unchanged (v17-lid2). K = lid review 3 (2026-12-03): summary-text check (lengths, flag directions, ring counts, superseded phrases, README rev/status vs wire data); flag-clearance check from TE C-520128 rev Y body geometry and the 1061 tab positions measured from the p.2 vectors (L -7 / PE 0 / N +7 along the row, PE row 10.8 off L/N); C17 inlet PE flag exits -y (main-battery 1a1f4d4), 5.4 clear of L. Lengths unchanged (v17-lid2). J = lid leads re-cut from main-battery tag v17-lid2 (835412b, 2026-12-03, full run CLEAN, lid closed) cad/harness17_paths.json: A1 bundle 128.2 (C13 -> N flag, +y), L breaks out at bundle s 102.5 then w_a1_ac_L 76.7 (-y); A2 49.0; A3 59.8 / 87.1 / 26.9; H4 93.7; inlet tab row along y, faces normal to x, flags N +y, L -y, PE +y (A3 flag conflict closed by the data, check kept); PE jumper ring TE 165297 rejected (1.5-2.5 mm2, CD 165297 rev D2) -> TE 2-34108-2 (22-16 AWG, M4); lid stud (166, 60). I = lid leads re-cut in one pass from main-battery tag v17-lid-reviewed (b1139c6, 2026-12-03, lid closed) cad/harness17_paths.json: A1 128.6 (+10 flag tails), A2 48.9, A3 63.8 / 87.4 / 28.7, H4 93.8; PE splice moved to the chassis PE lug (5 x 18 AWG) with a 60 mm jumper to the M4 ring; lid stud (160.5, 60); A1 flag leads now leave along -x / +x (C15 conflict closed); C15 PE 170 in-pack from the A1 route (113.1 ⚠️ est., 2026-12-03). H = C16 outlet Qualtek 739W-X2/45 (IDC, 14 AWG solid only; main-battery pick): 14 AWG solid tails <= 60 from the IDC slots, Molex 19164-0043 Perma-Seal step-down splices on L/N, ground tail + C16 FG + C17 outlet PE in one closed-end splice; fit check knows solid/stranded and mixed splices (2026-12-03). G = C16 outlet search (no 0.8 mm-tab snap-in 5-15R found): 739W-X2/04 kept with a BENCH pull-test + panel-range note (2026-12-03). F = inlet Schurter 6162.0010 (1061), outlet tab 4.8 x 0.4 (Qualtek rev C detail) -> TE .187 x .020 receptacles 2-520182-2 / 3-520151-2, tab thickness check, flag-lead-vs-tab-plane check (2026-12-03). E = C15/C17 inlet ends on TE 2-520128-2 90 deg flag receptacles (route A1/A3 v17-lid-clean), receptacle-orientation check, A1/A3 lengths from harness17_paths.json (2026-12-03). D = lid parts (Schurter 6162.0025 inlet, Qualtek 739W-X2/04 outlet, E-Switch PV1F240SS button soldered), lid PE bond, FASTON tab-size check (2026-12-03). C = C = W3 on conductor length, min-length check, B+ 150 (2026-12-03). B = bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
+REV = "M"   # M = C04 no longer consigned (main-battery 2026-12-03, Chris MB-18 "Just choose! Contactor coil, you own that"): J4 plug + 2 x 22 AWG adapter, 130 +10/-0, ends stripped 9.5 and tinned; at pack assembly Chris cuts the GV14 leads to 175 and joins them with TE CWT-9002 SolderSleeves (heat gun); new check chk_sleeve (total CMA in the sleeve range, insulation into the sleeve, wire temp, stranded); C07 button final PV1F240SS silver. L = inlet Schurter 6162.0005 (1061 short solder eyelets, main-battery 2026-12-03 evening): C15 ships as an inlet assembly (vendor hooks, solders and boots L/N, and C17's inlet PE), Qualtek Q5-3X-1/4 boots, eyelet from Schurter PCN 21996 (lug 0701.0112, 3.6 x 5.5, slot 2.0 x 2.7 scaled), pull + hipot test; new check chk_eyelet (conductor vs eyelet, boot over joint and onto insulation, boot V/C); flag fixtures kept for the selftest only. Lengths unchanged (v17-lid2). K = lid review 3 (2026-12-03): summary-text check (lengths, flag directions, ring counts, superseded phrases, README rev/status vs wire data); flag-clearance check from TE C-520128 rev Y body geometry and the 1061 tab positions measured from the p.2 vectors (L -7 / PE 0 / N +7 along the row, PE row 10.8 off L/N); C17 inlet PE flag exits -y (main-battery 1a1f4d4), 5.4 clear of L. Lengths unchanged (v17-lid2). J = lid leads re-cut from main-battery tag v17-lid2 (835412b, 2026-12-03, full run CLEAN, lid closed) cad/harness17_paths.json: A1 bundle 128.2 (C13 -> N flag, +y), L breaks out at bundle s 102.5 then w_a1_ac_L 76.7 (-y); A2 49.0; A3 59.8 / 87.1 / 26.9; H4 93.7; inlet tab row along y, faces normal to x, flags N +y, L -y, PE +y (A3 flag conflict closed by the data, check kept); PE jumper ring TE 165297 rejected (1.5-2.5 mm2, CD 165297 rev D2) -> TE 2-34108-2 (22-16 AWG, M4); lid stud (166, 60). I = lid leads re-cut in one pass from main-battery tag v17-lid-reviewed (b1139c6, 2026-12-03, lid closed) cad/harness17_paths.json: A1 128.6 (+10 flag tails), A2 48.9, A3 63.8 / 87.4 / 28.7, H4 93.8; PE splice moved to the chassis PE lug (5 x 18 AWG) with a 60 mm jumper to the M4 ring; lid stud (160.5, 60); A1 flag leads now leave along -x / +x (C15 conflict closed); C15 PE 170 in-pack from the A1 route (113.1 ⚠️ est., 2026-12-03). H = C16 outlet Qualtek 739W-X2/45 (IDC, 14 AWG solid only; main-battery pick): 14 AWG solid tails <= 60 from the IDC slots, Molex 19164-0043 Perma-Seal step-down splices on L/N, ground tail + C16 FG + C17 outlet PE in one closed-end splice; fit check knows solid/stranded and mixed splices (2026-12-03). G = C16 outlet search (no 0.8 mm-tab snap-in 5-15R found): 739W-X2/04 kept with a BENCH pull-test + panel-range note (2026-12-03). F = inlet Schurter 6162.0010 (1061), outlet tab 4.8 x 0.4 (Qualtek rev C detail) -> TE .187 x .020 receptacles 2-520182-2 / 3-520151-2, tab thickness check, flag-lead-vs-tab-plane check (2026-12-03). E = C15/C17 inlet ends on TE 2-520128-2 90 deg flag receptacles (route A1/A3 v17-lid-clean), receptacle-orientation check, A1/A3 lengths from harness17_paths.json (2026-12-03). D = lid parts (Schurter 6162.0025 inlet, Qualtek 739W-X2/04 outlet, E-Switch PV1F240SS button soldered), lid PE bond, FASTON tab-size check (2026-12-03). C = C = W3 on conductor length, min-length check, B+ 150 (2026-12-03). B = bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
 DATE = datetime.date.today().isoformat()
 
 # ---------------------------------------------------------------- wire classes (one UL style per class)
@@ -18,7 +18,7 @@ WIRES = {
  "S14": dict(awg=14, ul="UL1015", v=600, t=105, od=(3.10, 3.45), amp=32, solid=True, txt="UL1015 14 AWG SOLID, 600 V 105 C, OD 3.1-3.45 ⚠️"),
  "P10": dict(awg=10, ul="UL3321", v=600, t=150, od=(4.20, 4.45), amp=55, txt="UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45)"),
  "F26": dict(part_lead=True, awg=26, ul="UL1007", v=300, t=80, od=(1.20, 1.40), amp=2.2, txt="fan's own lead: UL1007 26 AWG, 300 V 80 C"),
- "GV":  dict(part_lead=True, awg=None, ul=None, v=None, t=None, od=None, amp=None, txt="GV14's own lead, gauge and OD unread"),
+ "GV":  dict(part_lead=True, awg=None, ul=None, v=None, t=None, od=None, amp=None, txt="GV14's own coil lead (Sensata GV14 rev 28-Apr-2022 p.5: flying leads 38 cm, red X1+ / black X2-; gauge, OD and insulation not stated)"),
 }
 WIRE_SRC = ("UL1569 22/20 AWG OD: maker table 1.60/1.80 +/-0.1 mm (search 2026-12-03). UL1015 18 AWG OD 2.64-2.9 mm (Prysmian, IEWC, "
             "Alpha 0.111 in, Helukabel 2.9). UL3321 10 AWG OD 0.170 in = 4.32 mm (Southwire spec 53005, one source). "
@@ -81,6 +81,12 @@ TERMS = {
                off=(1.0, 4.0), off_src="⚠️ estimate: eyelet centre to the insulation end (hook + 1-2 mm gap); vendor strips about 6 mm"),
  "SOLDER": dict(d="soldered to the switch's own solder lug (E-Switch PV1 '2 - Solder' terminal), adhesive-lined heat shrink over each lug; no receptacle", awg=None, od=None, a=None, datum="lug",
                src="E-Switch PV1 datasheet 8.27.2025 p.1 order code (terminal 2 = solder); lug hole size and wire range not stated", off=(0.0, 5.0), off_src="⚠️ estimate: 0-5 mm of wire through and around the lug"),
+ "SS9002": dict(d="TE Raychem SolderSleeve CWT-9002 wire-to-wire splice (red rings), to the GV14 coil lead; Chris installs it at pack assembly", awg=None, od=None, a=None, datum="sleeve", cond="stranded",
+               sleeve=dict(cma=(1250, 3500), ida=2.7, wire_t=85, mate="GV", mate_awg=(16, 22),
+                           mate_src="⚠️ GV14 lead gauge not stated by Sensata (GV14 rev 28-Apr-2022); assumed 22-16 AWG (signal-wiring.md: 20 AWG silicone, from the GX14/MX14 sisters, unconfirmed). Chris reads the print on the lead before cutting: 24 AWG or finer -> CWT-9001 (450-1500 CMA)",
+                           src="TE customer drawing CWT-900X rev 11 (ECO-20-009993, July 2020), table + notes: CWT-9002 red, L 42.0 max, bore 2.7 min (0.105), total conductor 0.8-2.0 mm2 / 1250-3500 CMA, Sn/Pb-free solder type CD18 with ROM1 flux, low-temperature version, for tin-plated or bare stranded Cu wire rated >= +85 C, -55..+125 C. "
+                               "TE RPIP-824-00 rev G (26-Jun-18) p.1: Steinel HL1802E + PR-25 reflector, 650 +-50 F (343 C); 4.2: strip 9.5, overlap >= 6.0, solder ring gone and fillet >= 4.5 visible. DigiKey CWT-9002-ND $0.81 (1) / $0.687 (10), 136,535 in stock (API 2026-12-03)"),
+               src="TE CWT-900X rev 11", off=(9.0, 10.0), off_src="TE RPIP-824-00 rev G 4.2.1: wire-splice strip 9.5 (+-0.5 per the strip table)"),
  "PART": dict(d="part (own lead, as supplied)", awg=None, od=None, a=None, datum="part", src="-", off=(0.0, 0.0), off_src="part lead as supplied: datum is the lead itself"),
  "PARTT": dict(d="part (own lead, vendor trims to length)", awg=(26, 26), od=(1.2, 1.4), a=None, datum="parttrim", src="SameSky CFM-80CF p.5", off=(0.0, 0.0), off_src="datum is where the lead leaves the part body"),
  "STRIP": dict(d="strip + tin", awg=None, od=None, a=None, datum="strip", src="-", off=(3.0, 5.0), off_src="strip length 4 mm PROPOSED"),
@@ -94,7 +100,7 @@ DATUM = {"housing": "housing mating face", "ring": "ring hole centre", "ferrule"
          "flag": "flag receptacle: tab centreline (wire-axis distance)",
          "part": "as supplied (part's own lead, not cut)", "parttrim": "where the lead leaves the part body", "strip": "stripped conductor tip",
          "open": "TBD with the part", "none": "-",
-         "splice": "closed-end splice tip", "bsplice": "butt-splice centre (wire stop)", "idc": "outlet IDC slot", "lug": "switch solder-lug hole", "eyelet": "inlet solder-eyelet centre"}
+         "splice": "closed-end splice tip", "sleeve": "stripped conductor tip (strip 9.5 for the solder sleeve)", "bsplice": "butt-splice centre (wire stop)", "idc": "outlet IDC slot", "lug": "switch solder-lug hole", "eyelet": "inlet solder-eyelet centre"}
 # Stud / screw sizes come from this source table, not from the cable rows: each entry carries its citation.
 # pack_pos = pack-positive copper: every wire landing there must declare unfused=True/False (W3 cannot be skipped by omission).
 STUD_SRC = {
@@ -166,11 +172,14 @@ C("C02", "Power taps, J3 (H2)", "PROVISIONAL", H(6, "J3"), "Three separate ring 
 C("C03", "IMD chassis reference (H2b)", "PROVISIONAL", "M3 ring (to BMS plated hole H201)", "M4 ring (rear-plate -y top screw)",
   [W("ring","CHASSIS","ring","S22","green/yellow",150,"R3_22","R4_22",0.1,stud=("BMS H201","rear-plate -y top screw"),route=93)],
   ["One end is at H201, NOT at any J3 pin. J3-4 is LOAD+: building it there would put LOAD+ on the shell.", EARTH], "CHASSIS H201", "adhesive-lined heat shrink over both barrels"),
-C("C04", "GV14 coil, J4 (H3)", "BLOCKED", H(2, "J4"), "Consigned part: Sensata GV141BAX, own flying leads 38 cm (15 in), NOT cut",
-  [W("1","X1 (+)","red lead of GV14","GV","red",380,"MFJ","PART",0.23,tol="as supplied",prov=False,route=221),
-   W("2","X2 (-)","black lead of GV14","GV","black",380,"MFJ","PART",0.23,tol="as supplied",prov=False,route=221)],
-  ["Vendor crimps 39-00-0038 on the part's own leads and fits the housing. Needs the part consigned, or its lead gauge and insulation OD to prove the crimp fits (sister GX14/MX14 use 20 AWG silicone: probably fits, unconfirmed). Hold 0.23 A.",
-   "No external diode: Sensata forbids one.", "Layout A: model 221 mm, 275 mm of the 380 mm used; about 105 mm stays as slack (main-battery 2026-12-01)."], "GV14 COIL J4 (distinct colour)", "none on the part's leads"),
+C("C04", "GV14 coil adapter, J4 (H3)", "PROVISIONAL", H(2, "J4"), "Two free ends, stripped 9.5 and tinned; Chris joins them to the GV14's cut coil leads with TE CWT-9002 solder sleeves at pack assembly",
+  [W("1","X1 (+)","GV14 red lead (sleeve)","S22","red",130,"MFJ","SS9002",0.23,route=80,bom_skip=(False,True)),
+   W("2","X2 (-)","GV14 black lead (sleeve)","S22","black",130,"MFJ","SS9002",0.23,route=80,bom_skip=(False,True))],
+  ["No GV14 consigned (main-battery 2026-12-03; Chris on MB-18: 'Just choose! Contactor coil, you own that'). The vendor builds only this adapter: J4 plug + two 22 AWG leads, free ends stripped 9.5 and tinned. Hold 0.23 A, pick-up 3.9 A for 75 ms (Sensata GV14 coil B). Not pack copper (W3 does not apply).",
+   "Length: H3 coil route w_h3_coil 221 (main-battery cad/harness17_paths.json); splice centre at 80 from J4 along it. Adapter = route 80 + Mini-Fit 17.6 + strip 10 + slack, rounded up to 130 (min-length margin +12.4).",
+   "CHRIS AT PACK ASSEMBLY: cut each GV14 coil lead to 175 mm from where it leaves the contactor cap to the stripped tip (route 141 from the cap to the splice centre + 25 slack + strip 9.5); cut long rather than short (0 to +5 mm). Read the print on the lead first: 24 AWG or finer -> use CWT-9001 instead.",
+   "Splice per TE RPIP-824-00 rev G: strip 9.5, twist red-to-red / black-to-black with overlap >= 6, centre the CWT-9002 solder ring on the overlap, heat gun about 650 F (343 C; TE window 600-700 F, Steinel HL1802E + PR-25 reflector) until the ring has flowed and a fillet >= 4.5 shows through the clear sleeve and the end rings have sealed. Stagger the two splices >= 20 mm. No soldering iron.",
+   "Sleeve: TE CWT-9002 (CWT-900X rev 11: 1250-3500 CMA; 22 + 20 AWG = 1,665). DigiKey CWT-9002-ND $0.81 (1), 136,535 in stock, 2026-12-03; buy 4 (2 + 2 spare): https://www.digikey.com/en/products/result?keywords=CWT-9002. No external diode on the coil: Sensata forbids one."], "GV14 COIL J4 (distinct colour)", TIE + "; free ends bare (Chris sleeves them)"),
 C("C05", "Charger relay coil + AC sense, J6 (H3, H5)", "PROVISIONAL", H(6, "J6"), "TE V23134-B1052-C642 tabs, 6.3 x 0.8 mm (TE Rev 0217 p.3)",
   [W("1","COIL + (B+)","86","S20","yellow",160,"MFJ","QC18",0.2,route=104,tab=(None,"TE V23134 relay 85/86/87/30")),
    W("3","COIL - (drive)","85","S20","yellow / black stripe",160,"MFJ","QC18",0.2,route=100,tab=(None,"TE V23134 relay 85/86/87/30")),
@@ -182,12 +191,12 @@ C("C05", "Charger relay coil + AC sense, J6 (H3, H5)", "PROVISIONAL", H(6, "J6")
 C("C06", "Inverter remote, J7 (H3)", "PROVISIONAL", H(2, "J7"), "JST XHP-2 (to NTS-400P CN301)",
   [W("1","INV_CN301_A","1","S22","white",170,"MFJ","XH",0.01,route=111), W("2","INV_CN301_B","2","S22","brown",170,"MFJ","XH",0.01,route=111)],
   ["Dry contact: polarity does not matter. Mates: NTS-400P-SPEC 2026-03-26.", "22 AWG, not the 20 AWG in harnesses.md H3: SXH-001T-P0.6 takes 22-28 AWG."], "INV REMOTE J7", TIE),
-C("C07", "Lid button, J8 (H4)", "PROVISIONAL", H(2, "J8"), "Switch: E-Switch PV1F240SS (silver, prototype), Ø19, solder lugs; leads soldered",
+C("C07", "Lid button, J8 (H4)", "PROVISIONAL", H(2, "J8"), "Switch: E-Switch PV1F240SS (silver, final), Ø19, solder lugs; leads soldered + heat shrink",
   [W("1","BTN","lug 1","S22","blue",300,"MFJ","SOLDER",0.01,extra="incl. 150 loop",route=93.7), W("2","GND","lug 2","S22","black",300,"MFJ","SOLDER",0.01,extra="incl. 150 loop",route=93.7)],
   ["Length (rev J): H4 button route 93.7 (harness17_paths.json w_h4_btn, v17-lid2 835412b, lid closed) + 50 = 143.7 -> 150 + 150 lid loop = 300.",
    "Leads soldered to the switch's two solder lugs (main-battery docs/lid-parts.md 2026-12-03: no receptacles, keeps the button 30 mm deep under the lid). Polarity does not matter (dry contact).",
    "The vendor needs the switch (bought by the vendor or consigned): the cable and the switch are one assembly, fitted into the lid through its Ø19 hole before the M19 nut.",
-   "Switch: E-Switch PV1F240SS, Ø19 anti-vandal, SPST Off-(On), solder lugs (PV1 datasheet 8.27.2025). MPN for the PROTOTYPE: PV1F240SS (silver contacts; main-battery 2026-12-03). J208 passes only ≈ 0.15 mA when pressed (R419 100 k + BQ TS2 bias), a dry circuit: silver may tarnish and wake intermittently after months. The finished pack gets an in-stock gold-contact Ø19 button (main-battery searching; gold PV1F240SSG has no distributor stock) or the rev D wetting capacitor (rev-d-backlog.md D8); lug hole size / wire range not on the maker sheet (22 AWG assumed to fit)."], "BUTTON J8", TIE+"; 150 mm service loop at the lid end; adhesive-lined heat shrink over each soldered lug"),
+   "Switch FINAL: E-Switch PV1F240SS, Ø19 anti-vandal, SPST Off-(On), silver contacts, solder lugs (PV1 datasheet 8.27.2025; main-battery 2026-12-03). J208 passes only ≈ 0.15 mA when pressed (R419 100 k + BQ TS2 bias), a dry circuit: silver may tarnish over months; the fix if it shows is the rev D wetting capacitor (rev-d-backlog.md D8), not a switch change. Lug hole size / wire range not on the maker sheet (22 AWG assumed to fit) ⚠️."], "BUTTON J8", TIE+"; 150 mm service loop at the lid end; adhesive-lined heat shrink over each soldered lug"),
 C("C08", "LED board, J5 (H4)", "PROVISIONAL", H(4, "BMS J5"), H(4, "LED board J1"),
   [W("1","5V switched","1","S22","red (orange tag)",150,"MFJ","MFJ",2.8,route=103),W("2","DATA","2","S22","orange",150,"MFJ","MFJ",0.01,route=103),
    W("3","GND","3","S22","black (orange tag)",150,"MFJ","MFJ",1.4,route=103),W("4","GND","4","S22","black (orange tag)",150,"MFJ","MFJ",1.4,route=103)],
@@ -482,6 +491,28 @@ def chk_eyelet(cs):
                 if b["rid"] > wd["od"][0]: e.append(f"{tag}: boot {ey['boot']} recovers to {b['rid']}, does not grip insulation OD {wd['od'][0]}")
                 if b["v"] < (wd["v"] or 0) or b["t"] < (wd["t"] or 0): e.append(f"{tag}: boot {b['v']} V / {b['t']} C below the wire's {wd['v']} V / {wd['t']} C")
     return e
+def chk_sleeve(cs):
+    """Wire on a solder-sleeve splice (TERMS sleeve=, cited): this wire + the mate lead (known gauge, or its declared assumed range, both
+    extremes) sum inside the sleeve's total CMA; both insulations enter the bore; wire rated >= the sleeve's minimum; stranded only."""
+    e = []
+    for c in cs:
+        for w in c["wires"]:
+            if w["net"] == "EMPTY": continue
+            for side, tk, _ in ends(w):
+                s = TERMS[tk].get("sleeve")
+                if not s: continue
+                tag = f"{c['id']} {w['net']} end {side}"; wd = WIRES[w["wire"]]
+                if not s.get("src"): e.append(f"{tag}: sleeve {tk} uncited"); continue
+                m = WIRES[s["mate"]]; mr = (m["awg"], m["awg"]) if m["awg"] else s.get("mate_awg")
+                if not mr or (not m["awg"] and not s.get("mate_src")): e.append(f"{tag}: mate lead {s['mate']} gauge unknown and no cited assumed range"); continue
+                lo, hi = cm(wd["awg"]) + cm(max(mr)), cm(wd["awg"]) + cm(min(mr))
+                if lo < s["cma"][0] * 0.999 or hi > s["cma"][1] * 1.001:
+                    e.append(f"{tag}: {wd['awg']} AWG + mate {mr[0]}-{mr[1]} AWG = {lo:.0f}-{hi:.0f} CMA outside {tk} {s['cma'][0]}-{s['cma'][1]}")
+                for nm, x in ((w["wire"], wd), (s["mate"], m)):
+                    if x["od"] and x["od"][1] > s["ida"]: e.append(f"{tag}: {nm} insulation OD {x['od'][1]} > {tk} bore {s['ida']}")
+                if (wd["t"] or 0) < s["wire_t"]: e.append(f"{tag}: wire rated {wd['t']} C < {s['wire_t']} C ({tk})")
+                if wd.get("solid"): e.append(f"{tag}: solid wire in {tk} (stranded only)")
+    return e
 def flag_report(cs):
     out = []; on = collections.defaultdict(list)
     for c in cs:
@@ -563,6 +594,8 @@ def unready(c):
         if w["net"] == "EMPTY": continue
         for _, tk, _ in ends(w):
             t = TERMS[tk]
+            if t.get("sleeve") and not WIRES[t["sleeve"]["mate"]]["awg"]: r.append(f"{w['net']}: mate lead gauge unread (sleeve {tk})"); continue
+            if t.get("sleeve"): continue
             if "OPEN" in t["d"] or (tk not in ("PART",) and (t["awg"] is None or t["od"] is None or (t["a"] is None and t["datum"] in ("housing",) + FASTON_DATUMS))):
                 r.append(f"{w['net']}: terminal {tk} OPEN/unverified"); break
         if WIRES[w["wire"]]["awg"] is None: r.append(f"{w['net']}: wire unread")
@@ -576,7 +609,7 @@ def chk_gate(cs, budget):
         if not budget and unready(c): e.append(f"{c['id']}: not release-ready ({'; '.join(unready(c))}); use --budget for a quote-only bundle")
     return e
 CHECKS = [("terminal fit (AWG, OD)", chk_fit), ("current vs wire and terminal", chk_current), ("one tolerance per wire", chk_tol),
-          ("W3 unfused conductor", chk_w3), ("minimum length vs route", chk_minlen), ("ring hole vs stud", chk_ring), ("FASTON size vs part tab", chk_tab), ("receptacle orientation vs route", chk_orient), ("flag receptacles clear each other", chk_flag), ("wire vs solder eyelet and boot", chk_eyelet), ("summary text vs wire data", chk_text), ("mains: >= 300 V wire, HIPOT note, separation", chk_mains)]
+          ("W3 unfused conductor", chk_w3), ("minimum length vs route", chk_minlen), ("ring hole vs stud", chk_ring), ("FASTON size vs part tab", chk_tab), ("receptacle orientation vs route", chk_orient), ("flag receptacles clear each other", chk_flag), ("wire vs solder eyelet and boot", chk_eyelet), ("solder sleeve vs wire pair", chk_sleeve), ("summary text vs wire data", chk_text), ("mains: >= 300 V wire, HIPOT note, separation", chk_mains)]
 
 def selftest():
     """Plant one fault per check in a copy of CABLES; each check must catch it."""
@@ -644,9 +677,13 @@ def selftest():
     def p_tx_dir2(cs): g(cs, "C17")["notes"].append("Inlet PE flag exits +y.")
     def p_tx_ring(cs): README["rows"]["C17"] = [README["rows"]["C17"][0] + " M4 chassis ring (2 wires)"]  # stale ring count
     def p_tx_old(cs): g(cs, "C17")["notes"].append("closed-end PE splice by the inlet")                   # superseded position
+    def p_ss_big(cs): g(cs, "C04")["wires"][0]["wire"] = "P10"                                                 # 10 AWG into the CWT-9002
+    def p_ss_mate(cs): TERMS["SS9002"]["sleeve"] = dict(TERMS["SS9002"]["sleeve"], mate_awg=(22, 24))            # GV14 lead 24 AWG: 22 + 24 under 1250 CMA
+    def p_ss_src(cs): TERMS["SS9002"]["sleeve"] = dict(TERMS["SS9002"]["sleeve"], mate_src="")                    # assumed mate gauge, uncited
+    def p_ss_t(cs): WIRES["S22C"] = dict(WIRES["S22"], t=80); g(cs, "C04")["wires"][1]["wire"] = "S22C"            # 80 C wire under TE's 85 C minimum
     def p_tx_rev(cs): README["rev"] = "H"                                                                  # README not bumped with REV
     for f in (p_flagsol, p_tab_t2, p_flag, p_tab2, p_or, p_or2, p_or3, p_or4, p_or_src, p_fl_pe, p_fl_dir, p_fl_same, p_fl_ax, p_fl_none): f.pre = flagify
-    plants = [(chk_eyelet, p_eye), (chk_eyelet, p_eye_c), (chk_eyelet, p_eye_s), (chk_eyelet, p_boot), (chk_eyelet, p_boot2), (chk_eyelet, p_boot3), (chk_eyelet, p_boot4), (chk_flag, p_fl_pe), (chk_flag, p_fl_dir), (chk_flag, p_fl_same), (chk_flag, p_fl_ax), (chk_flag, p_fl_none),
+    plants = [(chk_sleeve, p_ss_big), (chk_sleeve, p_ss_mate), (chk_sleeve, p_ss_src), (chk_sleeve, p_ss_t), (chk_eyelet, p_eye), (chk_eyelet, p_eye_c), (chk_eyelet, p_eye_s), (chk_eyelet, p_boot), (chk_eyelet, p_boot2), (chk_eyelet, p_boot3), (chk_eyelet, p_boot4), (chk_flag, p_fl_pe), (chk_flag, p_fl_dir), (chk_flag, p_fl_same), (chk_flag, p_fl_ax), (chk_flag, p_fl_none),
               (chk_text, p_tx_len), (chk_text, p_tx_len2), (chk_text, p_tx_dir), (chk_text, p_tx_dir2), (chk_text, p_tx_ring), (chk_text, p_tx_old), (chk_text, p_tx_rev),
               (chk_fit, p_fit), (chk_fit, p_fit_unk), (chk_fit, p_fit_unkod), (chk_current, p_cur), (chk_tol, p_tol), (chk_tol, p_tol_pm),
               (chk_tol, p_tol_pm2), (chk_tol, p_tol_pm3), (chk_tol, p_tol_col), (chk_w3, p_w3), (chk_w3, p_w3_cu), (chk_w3, p_w3_ren),
@@ -673,7 +710,7 @@ def selftest():
     assert chk_gate(cs, budget=True), "SELFTEST: gate let NOT ORDERED C01 through"
     assert chk_gate([g(cs, "C02")], budget=False), "SELFTEST: gate let a PROV cable into a release bundle"
     out.append("chk_gate caught C01 NOT ORDERED with --budget and C02 PROV without --budget")
-    for k in ("P18X", "LV", "UNK", "UNK2", "S14X", "P12X", "P18N", "S18X"): WIRES.pop(k, None)
+    for k in ("S22C", "P18X", "LV", "UNK", "UNK2", "S14X", "P12X", "P18N", "S18X"): WIRES.pop(k, None)
     TERMS.pop("R8_18X", None); TERMS.pop("SPL_PE5", None); TERMS.pop("QC63_20Y", None); TERMS.pop("SPL_GX", None)
     return out
 
@@ -769,7 +806,7 @@ def bom(cs):
            ("TE 2-520184-2", "DigiKey A27817-ND (main-battery lid-parts.md, API 2026-12-03)"), ("TE 2-520194-2", "DigiKey A27806-ND (main-battery lid-parts.md, API 2026-12-03)"), ("Molex 19164-0043", "Molex part page 191640043 (2026-12-03): 600 V, 105 C, ins. dia <= 4.95; DigiKey WM2964-ND $2.09 (1) / $1.773 (10), 9,594 stock, API 2026-12-03; sales drawing not read ⚠️"),
            ("Schurter 6162.0005", "Schurter typ 1061 datasheet 21.09.2026 p.2/p.4; PCN 21996 (2012) lug 0701.0112; DigiKey 486-4413-ND $3.07 (1), 96 stock, API 2026-12-03"),
            ("Qualtek Q5-3X", "Qualtek Q5-3X datasheet (rev 2017-02-02): 6.0 / 2.0 mm, wall 1.00, -55..125 C, UL E236137 125 C VW-1 600 V; DigiKey Q5-3X-1/4-01-QB48IN-25 $3.81 per 4 ft, 3,219 stock, API 2026-12-03"),
-           ("E-Switch", "PV1 datasheet 8.27.2025; MPN pending (silver vs gold) ⚠️")]
+           ("E-Switch", "PV1 datasheet 8.27.2025; PV1F240SS silver, final (main-battery 2026-12-03)")]
     rows = []
     for (k, i), (q, cs_) in sorted(B.items()):
         op = "OPEN" in i or "unselected" in i

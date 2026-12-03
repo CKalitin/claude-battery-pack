@@ -1,8 +1,7 @@
 type,item,quantity,cables,status,source
 boot (mm of tube),"Qualtek Q5-3X-1/4-01-QB48IN-25 boot, 3:1 adhesive-lined polyolefin, black, 12 mm cut per joint",36,C15 C17,selected,"Qualtek Q5-3X datasheet (rev 2017-02-02): 6.0 / 2.0 mm, wall 1.00, -55..125 C, UL E236137 125 C VW-1 600 V; DigiKey Q5-3X-1/4-01-QB48IN-25 $3.81 per 4 ft, 3,219 stock, API 2026-12-03"
-consigned or vendor-bought part,"E-Switch PV1F240SS (silver, prototype)",1,C07,selected,PV1 datasheet 8.27.2025; MPN pending (silver vs gold) ⚠️
+consigned or vendor-bought part,"E-Switch PV1F240SS (silver, final)",1,C07,selected,"PV1 datasheet 8.27.2025; PV1F240SS silver, final (main-battery 2026-12-03)"
 consigned or vendor-bought part,"SameSky CFM-8015CF-130-301, 80 x 80 x 15, 12 V 0.26 A, 2-wire",1,C09,selected,CFM-80CF datasheet 09/12/2024
-consigned or vendor-bought part,"Sensata GV141BAX, own flying leads 38 cm (15 in), NOT cut",1,C04,selected,GV14 datasheet; spec/interface.md
 housing,"Anderson 1327 red, PP45",1,C13,selected,NTS-400P-SPEC 2026-03-26; PP15-45 data via search
 housing,"Anderson 1327G6 black, PP45",1,C14,selected,NTS-400P-SPEC 2026-03-26; PP15-45 data via search
 housing,JST VHR-6N,1,C16,selected,NTS-400P-SPEC 2026-03-26; Active on DigiKey 2026-12-01
@@ -41,12 +40,13 @@ wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, white",580,C15 C16,PROVI
 wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, yellow / red stripe",175,C05,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
 wire (mm),"UL1569 20 AWG, 300 V 105 C PVC, OD 1.8 +/-0.1, yellow",160,C05,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 20 AWG, 300 V 105 C PVC, OD 1.8 +/-0.1, yellow / black stripe",160,C05,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
-wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, black",300,C07,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, black",430,C04 C07,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, black (orange tag)",300,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, blue",300,C07,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, brown",170,C06,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, green/yellow",150,C03,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, orange",150,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, red",130,C04,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, red (orange tag)",150,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, white",170,C06,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45), black",455,C12 C14,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"

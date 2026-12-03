@@ -1,6 +1,6 @@
-# Cable assemblies for NextPCB (rev L, 2026-12-03)
+# Cable assemblies for NextPCB (rev M, 2026-12-03)
 
-**Budget quote only: no length is final.** Status: 0 ready, 13 provisional, 3 blocked (C04, C10, C11), C01 not ordered.
+**Budget quote only: no length is final.** Status: 0 ready, 14 provisional, 2 blocked (C10, C11), C01 not ordered.
 
 - `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
   - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
@@ -11,7 +11,7 @@
 - **Tolerance:** the Length column governs; default +10/-0. B+ 135 -0/+5, LOAD+ 110 +0/-5, AC_SENSE 150 +0/-5.
 - **W3:** B+ 140 max (housing face to ring hole centre) + 35.0 board copper = 175 <= 178; LOAD+ 110 + 31 = 141.
 - **Wire classes:** UL1569 22/20 AWG 300 V 105 C (signal); UL1015 18 AWG 600 V 105 C (power taps, AC sense, mains); UL3321 10 AWG 600 V 150 C XLPE, OD <= 4.45 mm (all 10 AWG: PP45 261G2-LPBK limit; UL1015 10 AWG is 4.5-4.9 mm); fan's own UL1007 26 AWG.
-- Lengths: main-battery's model centrelines + 50 mm, rounded up to 10 (harnesses.md 3b; + 150 mm loop on lid leads), except B+ 135, LOAD+ 110, AC sense 150. GV14 leads stay 380. "MPN OPEN" means the class is specified and the vendor proposes the part.
+- Lengths: main-battery's model centrelines + 50 mm, rounded up to 10 (harnesses.md 3b; + 150 mm loop on lid leads), except B+ 135, LOAD+ 110, AC sense 150. C04 is an adapter to a solder-sleeve splice; Chris cuts the GV14's own leads (rev M). "MPN OPEN" means the class is specified and the vendor proposes the part.
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
 
 ## Decision per cable
@@ -20,10 +20,10 @@
 | C01 | Shunt, J2 | **Not ordered: Chris already has the shunt harness (3 Dec, via ops)** | Dropped | - |
 | C02 | Power taps, J3 | Custom | Provisional | Lengths; M8 ring MPN |
 | C03 | Chassis, H201 | Custom (one wire, two rings) | Provisional | Length; ring MPNs |
-| C04 | GV14 coil, J4 | Vendor terminates the part's own leads | Blocked | GV14 consigned, or its lead gauge and insulation OD; 225 mm slack |
+| C04 | GV14 coil, J4 | Adapter: J4 plug + 2 × 22 AWG, ends stripped 9.5 and tinned; Chris cuts the GV14 leads to 175 and joins them with TE CWT-9002 solder sleeves (heat gun) | Provisional | Length (route 80 to the splice); ⚠️ GV14 lead gauge (assumed 22-16 AWG) |
 | C05 | Relay + AC sense, J6 | Custom; AC_SENSE plain 22-18 AWG receptacle on C10's piggyback tab | Provisional | Lengths; fit beside 85/86; receptacle MPNs |
 | C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | Provisional | Length |
-| C07 | Lid button, J8 | Custom; leads soldered to the E-Switch PV1F240SS lugs, no receptacles; switch vendor-bought or consigned | Provisional | ⚠️ Final switch MPN (silver vs gold PV1F240SSG, main-battery); lug wire range unread |
+| C07 | Lid button, J8 | Custom; leads soldered to the E-Switch PV1F240SS lugs (silver, final), heat shrink, no receptacles; switch vendor-bought or consigned | Provisional | Length; ⚠️ lug wire range unread |
 | C08 | LED board, J5 | Custom (nearest to a standard cable: 2×2 Mini-Fit Jr both ends, 1:1) | Provisional | 140 mm (layout A) |
 | C09 | Inverter fan (80 mm, D54) | Vendor trims the fan's UL1007 26 AWG 300 mm leads to 110 and crimps XH | Provisional | Fan consigned or vendor-bought |
 | C10, C11 | P1a, P1b charger + | Custom; C10 carries TE 62253-2 piggyback (14-10 AWG) on relay 30 | Blocked | FASTON A rating at 20 A, relay position (review pass 10), charger terminal range |
@@ -63,12 +63,12 @@ main-battery:
 4. Wire gauge for CN301: 22 AWG (H3 says 20; the XH crimp stops at 22).
 5. Fan: SameSky 80 mm, 2 leads, UL1007 26 AWG 300 +/- 10 mm; the vendor trims to 110 (W1 bars only Chris). harnesses.md H6 should say so.
 6. Relay position and 90° receptacles for P1a/P1b; piggyback fit.
-7. ~~Lid inlet, outlet and button part numbers; earth joints~~ (rev D). Still open: final button code (silver/gold), mains sleeve, the lid-bond route in the model.
+7. ~~Lid inlet, outlet and button part numbers; earth joints~~ (rev D). Button final PV1F240SS silver (rev M). Still open: mains sleeve, the lid-bond route in the model.
 8. Charger screw-terminal wire range and V+/V− order.
 
 Chris:
 1. ~~C01~~: dropped, Chris already has the shunt harness (3 Dec, via ops). Harnesses stay vendor-built (W1); hand soldering applies to board parts only.
-2. Consign the GV14 and the fan to NextPCB, or leave those two out of the order.
+2. Consign the fan to NextPCB, or leave it out of the order. The GV14 is no longer consigned (rev M): Chris cuts its leads and fits two solder sleeves at pack assembly.
 
 **2026-12-01 14:30 UTC:** model values final in main-battery's clean model (574152d): P1a 200, P1b 320, P3 320, LOAD+ 110 max, LED 240, A2 250 ordered. Still provisional until connectors are confirmed on parts; tall-stud cells would move the GND ring end and flex tail.
 
@@ -160,3 +160,12 @@ Lengths from cad/harness17_paths.json, lid closed; route + 50, rounded up to 10,
 - **Booted envelope vs main-battery's model block (17.6 × 3.5 × 8 on the inlet's +y face, 24 deep):** each joint 5.6 along the row × 5.4 thick, along the lead from 2.7 behind the eyelet plane to ≈ 9.3 in front (≈ 12 mm), bottom ≈ 21.7 behind the panel. Three joints: **19.6 along the row** (> 17.6), **≈ 12 along the exit** for the L/N row (> 3.5), plus the PE row 10.8 off it, so ≈ 22.8 across both rows. Depth 21.7 fits 24 ⚠️. Block needed ≈ 19.6 × 22.8 × 8 (or 19.6 × 12 × 8 per row).
 - New check **chk_eyelet** (7 planted faults): conductor max OD + 0.2 ≤ eyelet clear width; solid wire refused; boot supplied ID ≥ joint diagonal + 0.3; boot recovered ID ≤ wire min OD; boot V/°C ≥ wire's; boot cited. The flag/orient/tab plants now run on a fixture (the rev K flag layout planted onto a copy), and the fixture itself must be clean.
 - Tests on C15 (proposed): hipot per the mains rule (1500 V AC 1 s, L+N to PE; Schurter rates the 1061 > 1.5 kVAC L/N–PE for 1 min), 20 N for 10 s pull on each soldered lead ⚠️ proposed, visual inspection.
+
+## Rev M (2026-12-03): C04 adapter + solder sleeves; C07 button final
+- **Decision** (main-battery; Chris on MB-18: "Just choose! Contactor coil, you own that"): no GV14 consignment. C04 = J4 Mini-Fit Jr 2-pin + 2 × 22 AWG UL1569, free ends stripped 9.5 and tinned. At pack assembly Chris cuts the GV14's own coil leads and joins them with solder sleeves (heat gun, no iron).
+- **GV14 lead:** Sensata GV14 datasheet rev 28-Apr-2022 gives only "flying leads 38 cm (15 in)", red X1+ / black X2−; gauge, OD and insulation are not stated ⚠️. Assumed 22-16 AWG (signal-wiring.md: 20 AWG silicone, from the GX14/MX14 sisters, unconfirmed).
+- **Sleeve: TE Raychem CWT-9002** (SolderSleeve one-step wire splice, low temperature, red rings). TE customer drawing CWT-900X rev 11 (July 2020): bore 2.7 min, L 42 max, **total conductor 1250-3500 CMA** (0.8-2.0 mm²), stranded Cu wire rated ≥ 85 °C, −55…125 °C. 22 AWG (643) + GV14 lead 22-16 AWG = 1,285-3,226 CMA, inside; 20 AWG = 1,665. A 24 AWG lead would need CWT-9001 (450-1500). DigiKey CWT-9002-ND **$0.81 (1), $0.687 (10), 136,535 in stock** (API 2026-12-03). Not in the vendor BOM: Chris buys 4.
+- **Install** (TE RPIP-824-00 rev G, 26-Jun-18): strip 9.5, overlap ≥ 6.0 (twisted, ≤ 1 mm²), heat gun Steinel HL1802E + PR-25 reflector at 650 °F (343 °C; TE gives a 100 °F window), until the solder ring is gone and a fillet ≥ 4.5 shows; end rings sealed.
+- **Lengths:** w_h3_coil 221 (main-battery cad/harness17_paths.json). Splice centre 80 from J4. C04 ordered 130 +10/-0 (route 80 + Mini-Fit 17.6 + strip 10 + 10 slack = 117.6 needed; margin 12.4). GV14 lead cut to **175 mm from the cap to the stripped tip** (route 141 + 25 slack + strip 9.5), cut long rather than short. Total slack ≈ 50 mm over 221.
+- **Checks:** W3 doesn't apply (the coil is driven from the BMS's J4 output, not pack copper; 0.23 A hold, 3.9 A for 75 ms pick-up, within 22 AWG 7 A and Mini-Fit 9 A). New `chk_sleeve`: wire + mate lead (known, or its cited assumed range at both extremes) inside the sleeve's CMA range; both insulations enter the 2.7 bore; wire ≥ 85 °C; stranded only. Four planted faults: 10 AWG in the CWT-9002, a 24 AWG GV14 lead, an uncited assumed gauge, an 80 °C wire. An unread mate gauge blocks release.
+- **C07:** E-Switch PV1F240SS (silver) is the final button (main-battery); the gold-variant search is closed. Dry-circuit tarnish fallback is the rev D wetting capacitor.
