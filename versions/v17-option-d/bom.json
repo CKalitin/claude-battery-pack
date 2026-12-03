@@ -155,14 +155,14 @@
    "label": "g10_bay (G10 .125)",
    "qty": 1,
    "p16": 84.58,
-   "f": 2.09,
+   "f": 2.14,
    "each": 84.58,
    "total": 84.58,
    "note": "live SCS guest quote 2026-11-30, no DFM warning",
    "ok": "\u2713",
    "w": 302.0,
    "h": 86.0,
-   "cut": 1290.0,
+   "cut": 1342.0,
    "bends": 0
   },
   {
