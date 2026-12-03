@@ -248,7 +248,7 @@ def build(solids=True):
 
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
     pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),
-           (151.0, 52.0, 293.5), (151.0, 46.5, 294.5), (150.0, 40.0, 294.5), (149.0, 30.0, 294.5), (152.0, 32.0, 303.0), (149.0, 31.5, 311.0), (146.7, 31.0, LID_IN - 20.0)]      # bundle meets the soldered joints on the inlet's +y face      # N flag exit (+y); L leaves on w_a1_ac_L      # x >= 142: clear of the 5191 fuse lift-out prism      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
+           (151.0, 52.0, 293.5), (151.0, 46.5, 294.5), (150.0, 40.0, 294.5), (149.0, 30.0, 294.5), (151.0, 30.5, 303.0), (148.0, 28.5, 311.0), (146.7, 27.2, LID_IN - 22.0)]      # bundle starts at the body's +y face; L/N run under the body to their joints      # bundle meets the soldered joints on the inlet's +y face      # N flag exit (+y); L leaves on w_a1_ac_L      # x >= 142: clear of the 5191 fuse lift-out prism      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
     rec("A1", "charger C13 -> lid C14 inlet", wire("w_a1_ac_in", pts, 3.3), lid=True)
     pts = [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (136.0, 58.0, 293.0), (145.0, 52.0, 295.5), (147.5, 56.5, LID_IN - t.CONNS["outlet_nema515"][4])]
     rec("A2", "inverter CN500 -> lid NEMA 5-15R", wire("w_a2_ac_out", pts, 3.3), lid=True)
@@ -259,7 +259,7 @@ def build(solids=True):
     p["pe_ring"] = ring_m
     p["w_pe_barrel"] = cyl_y(xi - 1.9, 62.0, 68.0, z, 2.4)
     to_out = [(xi - 1.9, 62.0, z - 1.5), (165.0, 54.0, 305.0), (162.0, 50.0, 292.0), (154.0, 54.0, 285.0), (148.0, 58.0, 291.0), (153.0, 59.5, LID_IN - t.CONNS["outlet_nema515"][4])]
-    to_in = [(xi - 1.9, 62.0, z + 1.5), (163.0, 56.0, 311.0), (162.5, 40.0, 313.0), (158.0, 33.0, 316.0), (154.5, 30.5, LID_IN - 20.0)]      # inlet PE flag: tab 10.9 mm +x of the L/N row ⚠️ scaled, exits +y beside the body      # PE flag FASTON, sideways
+    to_in = [(xi - 1.9, 62.0, z + 1.5), (163.0, 56.0, 311.0), (162.5, 40.0, 313.0), (159.0, 30.0, 315.0), (157.5, 20.5, LID_IN - 20.0)]      # to the PE joint (+y end)      # inlet PE flag: tab 10.9 mm +x of the L/N row ⚠️ scaled, exits +y beside the body      # PE flag FASTON, sideways
     rec("A3", "PE: inlet -> chassis lug", wire("w_a3_pe_in", to_in, 1.45), lid=True)
     rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True)
     to_bond = [(xi - 1.9, 64.5, z + 4.0), (169.0, 66.0, 326.0), (t.LID_BOND[0], t.LID_BOND[1] + 3.5, LID_IN - 2.5)]   # short: stud beside the PE lug corner
