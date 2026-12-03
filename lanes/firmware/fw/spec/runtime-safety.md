@@ -110,9 +110,12 @@ Every trip: log (code, 4 values) **after** the outputs are low, never before.
 
 ## 6. Charging (charger relay)
 Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while the relay is open**: with it closed AC_SENSE reads the battery bus [pcb M4]); every cell NTC between **2 °C** and **50 °C** ⚠️ (UTC 1 °C, OTC 53 °C in OTP); **board NTC TH1301 (GPIO8; the box-air NTC J209 was retired 2026-11-30, so this reads board temperature incl. R911, buck and FET heating)** under **45 °C, resume at 40 °C** ⚠️ (main-battery 2026-12-03; to re-confirm for a board sensor [pcb m6]); max cell < 3.55 V ⚠️; no charge fault latched.
-- Stop when "full": stack ≥ 14.2 V and |I| < 5 A ⚠️ for 60 s (charger CV 14.2 V, interface §1). Restart only below 13.3 V ⚠️ (no trickle cycling).
+- **AC_SENSE is trusted only when the relay is open as commanded AND as read back (SNS_RLY), for ≥ 200 ms ⚠️.** Found in the sim 2026-12-03: a relay closed by a shorted FET makes AC_SENSE read the battery, and trusting it would turn charging "on" and mask the relay-mismatch fault.
+- Stop when "full": stack ≥ **14.1 V** (charger CV 14.2 V minus lead drop: in the sim the CV taper settles at 14.16 V with 2 A) and |I| < 5 A ⚠️ for 60 s (interface §1). Restart only below 13.3 V ⚠️ (no trickle cycling).
 - **Dead charger while charging** [pcb M4]: AC_SENSE can't see AC loss with the relay closed. If I < +0.5 A ⚠️ (into the pack) for 60 s ⚠️ with stack < 14.2 V: open the relay, re-read AC_SENSE, re-close only if present (at most once per 10 min ⚠️).
 - Relay readback: relay node (SNS_RLY) vs command. **First check Safety Status / Alarm Status XCHG:** a CHG-FET protection (COV, OTC, UTC, OTINT) dropping DCHG is a normal charge stop (CHG_RLY_EN low, no latch). Only an unexplained mismatch opens both, latched [pcb M6].
+
+- **Implemented in the core 2026-12-03** (`charge()` in core/pack_core.c, sim-tested): start rules, O1, O2 (no latch; open + E_CHG latched if the max cell still rises 5 s after a BQ COV stop), C2 (charge-only latch: relay off, contactor stays closed), full + 13.3 V restart, 45/40 °C board pause, dead charger with a 10 min hold, relay readback after the BQ check. The relay opens first on C1/U1 (R1b).
 
 ## 7. Clearing a latched fault
 - A long press (or a local USB command), never HTTP alone ⚠️ Q-3.

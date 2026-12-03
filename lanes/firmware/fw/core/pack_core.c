@@ -56,6 +56,43 @@ static pc_out_t begin_open(pc_t *p, const pc_in_t *in, st_code_t code, bool latc
     return o;
 }
 
+/* §6 charging, only ever called in CLOSED. Sets OUT_CHG_RLY_EN in *o when the relay may be closed. Returns E_NONE, or a code that must open everything. */
+static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
+    const uint32_t now = in->now_ms; const int ich = -in->current_ma;   /* charge current, mA, + into the pack */
+    int mx = in->cell_mv[0]; for (int i = 1; i < 4; i++) if (in->cell_mv[i] > mx) mx = in->cell_mv[i];
+    bool cold = false, hot = false; for (int i = 0; i < 5; i++) { if (in->cell_dc[i] == PC_T_BAD || in->cell_dc[i] < PC_CHG_T_LO_DC) cold = true; if (in->cell_dc[i] == PC_T_BAD || in->cell_dc[i] > PC_CHG_T_HI_DC) hot = true; }
+    if (in->board_dc == PC_T_BAD || in->board_dc >= PC_CHG_BOARD_DC) p->chg_hot = true; else if (in->board_dc < PC_CHG_RESUME_DC) p->chg_hot = false;
+    const bool settled = now - p->t_rly >= PC_RLY_SETTLE_MS;
+    /* relay readback (§6): a CHG-side BQ stop drops DCHG, which is not a mismatch (pcb M6) */
+    bool mismatch = settled && ((p->chg_on && !in->rly_driven && !in->bq_chg_stop) || (!p->chg_on && in->rly_driven));
+    if (!mismatch) p->t_mis = now; else if (now - p->t_mis >= PC_RLY_SETTLE_MS) return E_RLY;
+    /* O2 escalation: after a BQ COV stop the max cell must stop rising */
+    if (p->cov_watch && now - p->t_cov >= PC_COV_WATCH_MS) { p->cov_watch = false; if (mx > p->cov_mv + PC_COV_RISE_MV) return E_CHG; }
+    /* C2 */
+    if (ich > PC_C2_MA) { if (now - p->t_oc >= PC_C2_MS) { p->chg_latched = true; p->chg_why = "charge current over 25 A (C2)"; } } else p->t_oc = now;
+    if (p->chg_on) {
+        const char *stop = NULL;
+        if (in->bq_chg_stop) { stop = "BQ charge-side stop (O2 / temperature)"; if (!p->cov_watch) { p->cov_watch = true; p->t_cov = now; p->cov_mv = mx; } }
+        else if (p->chg_latched) stop = p->chg_why;
+        else if (cold || hot) stop = "cell temperature outside 2-50 °C";
+        else if (p->chg_hot) stop = "board at 45 °C: paused";
+        if (mx > PC_O1_MV) { if (now - p->t_ov >= 1000) stop = "max cell over 3.60 V (O1)"; } else p->t_ov = now;
+        if (in->stack_mv >= PC_FULL_STACK_MV && ich < PC_FULL_MA && ich > -PC_FULL_MA) { if (now - p->t_full >= PC_FULL_MS) { p->chg_full = true; stop = "full"; } } else p->t_full = now;
+        if (in->stack_mv < PC_FULL_STACK_MV && ich < PC_DEAD_MA) { if (now - p->t_dead >= PC_DEAD_MS) { p->t_dead_stop = now; p->dead_once = true; stop = "no charge current for 60 s: AC lost? re-checking with the relay open"; } } else p->t_dead = now;
+        if (stop) { p->chg_on = false; p->t_rly = now; p->chg_why = stop; p->ac_ok = false; }
+    } else {
+        if (in->rly_driven) { p->ac_ok = false; p->t_rly_open = now; }          /* relay actually closed (e.g. a shorted FET): AC_SENSE reads the battery, never trust it */
+        else if (settled && now - p->t_rly >= PC_AC_SETTLE_MS && now - p->t_rly_open >= PC_AC_SETTLE_MS) p->ac_ok = in->ac_sense;   /* trust AC_SENSE only with the relay open (commanded AND read back) and settled */
+        if (p->chg_full && in->stack_mv < PC_RESTART_MV) p->chg_full = false;
+        bool hold = p->dead_once && now - p->t_dead_stop < PC_DEAD_HOLD_MS;
+        if (p->ac_ok && !hold && !p->chg_full && !p->chg_latched && !p->chg_hot && !cold && !hot && mx < PC_CHG_START_MV && !in->bq_chg_stop && !in->bq_any) {
+            p->chg_on = true; p->t_rly = now; p->t_full = p->t_dead = p->t_ov = now; p->chg_why = "charging";
+        }
+    }
+    if (p->chg_on) o->outs |= OUT_CHG_RLY_EN;
+    return E_NONE;
+}
+
 /* spec §4 guard 1-6 (7 is the caller's: close_press only from the lid button). Returns NULL when every guard holds. */
 static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool *weld) {
     *skip_gate = *weld = false;
@@ -135,7 +172,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; } break; }
         o.outs = OUT_GV14_EN;
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close", now); return o; }
-        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; }
+        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->t_rly = now; p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
         break;
     case PC_CLOSED:
         o.outs = OUT_GV14_EN;
@@ -165,6 +202,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
             if (p->burst_as2 > (ib * ib - ic * ic) * PC_BURST_S || (p->over_on && now - p->t_over >= PC_OVER_MS))
                 return begin_open(p, in, E_NONE, false, "discharge current over the limit (C1)");
         }
+        { st_code_t q = charge(p, in, &o); if (q != E_NONE) { fault(p, q, q == E_RLY ? "charger relay readback mismatch (unexplained by the BQ)" : "max cell still rising 5 s after a BQ COV stop (O2): something else is charging", now); o.outs = 0; return o; } }
         break;
     case PC_INV_OFF: {                                         /* GV14 stays closed while the inverter stops, or while |I| > 400 A. Every trip that opens
                                                                   at once still does (§8; core review M2): B1, link, shunt, self-test, X1, temperature */
@@ -196,7 +234,8 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
     switch (p->state) {
     case PC_READY: case PC_OPENING: case PC_FAULT: o.outs = 0; o.pump_kick = false; break;
     case PC_PRE_GATE: case PC_PRE_WAIT: case PC_PRECHARGE: o.outs &= OUT_Q901; break;
-    case PC_CLOSED: case PC_INV_OFF: o.outs &= OUT_GV14_EN; o.pump_kick = false; break;
+    case PC_CLOSED: o.outs &= OUT_GV14_EN | OUT_CHG_RLY_EN; o.pump_kick = false; break;
+    case PC_INV_OFF: o.outs &= OUT_GV14_EN; o.pump_kick = false; break;   /* R1b: charger relay first */
     case PC_CLOSING: default: o.outs &= OUT_GV14_EN | OUT_Q901; break;
     }
     return o;

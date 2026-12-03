@@ -21,6 +21,7 @@ static pc_out_t rig_loop(rig_t *g, bool close, bool off) {
     pc_in_t x = {.now_ms = g->s.now_ms, .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = ma,
                  .x2_low = !(in & IN_SNS_GV14), .bq_dsg_fault = g->s.bq_fault_bits & 0x29 /* CUV, OTD, UTD in the sim's bits */ ? true : false,
                  .selftest_ok = g->selftest_ok, .close_press = close, .off_press = off, .soc_pct = (int)(g->s.cell_soc[0] * 100), .k1101_fitted = g->s.k1101_fitted,
+                 .ac_sense = g->s.ac_present || g->s.rly_closed /* pcb M4: with the relay closed AC_SENSE reads the battery */, .rly_driven = !(in & IN_SNS_RLY), .bq_chg_stop = (g->s.bq_fault_bits & 0x16) != 0, .bq_any = g->s.bq_fault_bits != 0,
                  .board_dc = (int)(g->s.board_temp_c * 10)};
     for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i];
     for (int i = 0; i < 5; i++) x.cell_dc[i] = (int)(g->s.cell_temp_c[i < 4 ? i : 3] * 10);
@@ -223,6 +224,45 @@ int main(void) {
       CHECK("E_PRE without K1101 says to fit K1101 or disconnect the inverter", p.fault == E_PRE && p.why[24] == ':'); }
     { rig_t g; rig_init(&g); g.s.k1101_fitted = 1; rig_boot(&g); g.s.inv_on = 1; run(&g, 61000); press(&g);
       CHECK("K1101 fitted: a press first sends inverter-off (held off through precharge)", g.inv_offs == 1 && !g.s.inv_on); }
+    /* 14. charging (§6) */
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.ac_present = 1; press(&g); run(&g, 2000);
+      CHECK("AC present, CLOSED: charger relay on, about 20 A into the pack", g.p.state == PC_CLOSED && g.s.rly_closed && g.s.current_a < -15);
+      g.s.ac_present = 0; run(&g, 30000);
+      CHECK("AC lost: AC_SENSE reads the battery, relay stays on for now (pcb M4)", g.s.rly_closed);
+      run(&g, 31000); CHECK("no charge current for 60 s: relay opened", !g.s.rly_closed && g.p.state == PC_CLOSED);
+      run(&g, 5000); CHECK("re-read with the relay open: AC absent, stays open", !g.s.rly_closed);
+      g.s.ac_present = 1; run(&g, 60000); CHECK("AC back inside the 10 min hold: still open (no relay cycling)", !g.s.rly_closed);
+      run(&g, 600000); CHECK("after the 10 min hold: charging again", g.s.rly_closed && g.s.current_a < -15); }
+    { rig_t g; rig_init(&g); for (int i = 0; i < 4; i++) g.s.cell_soc[i] = 0.995; rig_boot(&g); g.s.ac_present = 1; press(&g); run(&g, 2000);
+      int on = g.s.rly_closed; run(&g, 600000);
+      CHECK("near full: charger in CV, |I| < 5 A for 60 s: stops as full", on && !g.s.rly_closed && g.p.chg_full);
+      run(&g, 120000); CHECK("full: no restart while the stack is above 13.3 V", !g.s.rly_closed); }
+    { rig_t g; rig_init(&g); for (int i = 0; i < 4; i++) g.s.cell_temp_c[i] = 1.5; rig_boot(&g); g.s.ac_present = 1; press(&g); run(&g, 3000);
+      CHECK("cells at 1.5 °C: closes, but no charging (2 °C floor)", g.p.state == PC_CLOSED && !g.s.rly_closed); }
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.ac_present = 1; press(&g); run(&g, 2000); g.s.board_temp_c = 46; run(&g, 500);
+      CHECK("board 46 °C: charging paused, contactor stays closed", !g.s.rly_closed && g.p.state == PC_CLOSED);
+      g.s.board_temp_c = 42; run(&g, 2000); CHECK("board 42 °C: still paused (resume at 40 °C)", !g.s.rly_closed);
+      g.s.board_temp_c = 39; run(&g, 2000); CHECK("board 39 °C: charging again", g.s.rly_closed); }
+    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.qr1 = FET_SHORT; run(&g, 300);
+      CHECK("charger relay closes uncommanded (upper FET short): E_RLY, everything opens", g.p.state == PC_FAULT && g.p.fault == E_RLY && !(g.s.out & OUT_GV14_EN)); }
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3400, 3400, 3400}, .stack_mv = 13600, .load_mv = 13600, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80, .ac_sense = true};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; p.t_rly = 0; p.t_mis = 0; pc_out_t o;
+      for (x.now_ms = 1000; x.now_ms < 1500; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("unit: charging on", p.chg_on);
+      x.current_ma = -30000; for (; x.now_ms < 3600; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("30 A charge for 2 s: relay off, charge latch, contactor stays closed (C2)", !p.chg_on && p.chg_latched && p.state == PC_CLOSED && (o.outs & OUT_GV14_EN));
+      x.current_ma = 0; for (; x.now_ms < 10000; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("C2 latch holds: no restart", !p.chg_on);
+      pc_init(&p); p.state = PC_CLOSED; for (x.now_ms = 1000; x.now_ms < 1500; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      x.cell_mv[2] = 3620; for (; x.now_ms < 2400; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("max cell 3.62 V for 0.9 s: still charging", p.chg_on);
+      for (; x.now_ms < 2600; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("max cell 3.62 V for 1 s: relay off, no latch (O1)", !p.chg_on && p.state == PC_CLOSED);
+      pc_init(&p); p.state = PC_CLOSED; x.cell_mv[2] = 3400; for (x.now_ms = 1000; x.now_ms < 1500; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      x.bq_chg_stop = true; x.rly_driven = false; o = pc_step(&p, &x); x.now_ms += 10;
+      CHECK("BQ COV stop: relay off, no E_RLY, no latch (O2, pcb M6)", !p.chg_on && p.state == PC_CLOSED);
+      for (int k = 0; k < 600; k++, x.now_ms += 10) { x.cell_mv[2] = 3400 + k / 10; pc_step(&p, &x); }
+      CHECK("max cell still rising 5 s after the COV stop: open, latched (O2)", p.state == PC_FAULT && p.fault == E_CHG); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }

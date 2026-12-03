@@ -70,6 +70,23 @@ for a, b in MH:
     r = subprocess.run("make -s test_core >/dev/null 2>&1 && timeout 120 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim")
     if r.returncode == 0: print("header survived:", a)
     shutil.rmtree(d)
+M += [("if (in->rly_driven) { p->ac_ok = false; p->t_rly_open = now; }", "if (0) { }"),
+      ("else if (settled && now - p->t_rly >= PC_AC_SETTLE_MS && now - p->t_rly_open >= PC_AC_SETTLE_MS) p->ac_ok = in->ac_sense;", "else p->ac_ok = in->ac_sense;"),
+      ("bool mismatch = settled && (", "bool mismatch = 0 && ("),
+      ("(p->chg_on && !in->rly_driven && !in->bq_chg_stop)", "(p->chg_on && !in->rly_driven)"),
+      ("if (mx > p->cov_mv + PC_COV_RISE_MV) return E_CHG;", ""),
+      ("p->chg_latched = true; p->chg_why = \"charge current over 25 A (C2)\";", ""),
+      ("if (in->bq_chg_stop) { stop =", "if (0) { stop ="),
+      ("else if (cold || hot) stop =", "else if (0) stop ="),
+      ("else if (p->chg_hot) stop =", "else if (0) stop ="),
+      ("else if (in->board_dc < PC_CHG_RESUME_DC) p->chg_hot = false;", "else p->chg_hot = false;"),
+      ("if (now - p->t_ov >= 1000) stop =", "if (0) stop ="),
+      ("{ p->chg_full = true; stop = \"full\"; }", "{ }"),
+      ("if (p->chg_full && in->stack_mv < PC_RESTART_MV) p->chg_full = false;", "p->chg_full = false;"),
+      ("p->dead_once = true; stop =", "stop ="),
+      ("bool hold = p->dead_once && now - p->t_dead_stop < PC_DEAD_HOLD_MS;", "bool hold = 0;"),
+      ("&& mx < PC_CHG_START_MV &&", "&&"),
+      ("case PC_INV_OFF: o.outs &= OUT_GV14_EN;", "case PC_INV_OFF: o.outs &= OUT_GV14_EN | OUT_CHG_RLY_EN;")]
 surv = []
 d0 = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d0 + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
 assert subprocess.run("make -s test_core >/dev/null 2>&1 && ./test_core >/dev/null 2>&1", shell=True, cwd=d0 + "/fw/sim").returncode == 0, "baseline must pass"; shutil.rmtree(d0)

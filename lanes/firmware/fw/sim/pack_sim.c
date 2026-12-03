@@ -26,6 +26,7 @@
 #define SHUTDOWN_MV     2600    /* row 27, 5 s (row 28) */
 #define CHARGER_A       20.0    /* NPB-360-12TB */
 #define CHARGER_CV_V    14.2
+#define CHARGER_R_OHM   0.02    /* SIM-TBD: charger output + leads + pack, for the CV taper */
 
 /* LFP rest voltage vs SOC (SIM-TBD: generic LFP shape; replace with the EVE LF105 OCV table when read) */
 static const double OCV_SOC[] = {0.00, 0.05, 0.10, 0.20, 0.30, 0.50, 0.70, 0.90, 0.95, 1.00};
@@ -106,7 +107,7 @@ void sim_step(pack_sim_t *s, int ms) {
         }
         /* pack current */
         double i = 0;
-        if (s->gv14_closed) { i += s->load_a; if (s->rly_closed && s->ac_present) i -= s->pack_v < CHARGER_CV_V ? CHARGER_A : CHARGER_A * 0.05; }
+        if (s->gv14_closed) { i += s->load_a; if (s->rly_closed && s->ac_present) { double oc = 0; for (int c = 0; c < 4; c++) oc += ocv(s->cell_soc[c]); double ich = (CHARGER_CV_V - oc) / CHARGER_R_OHM; i -= ich < 0 ? 0 : ich > CHARGER_A ? CHARGER_A : ich; } }   /* CC/CV: current tapers as the OCV nears 14.2 V */
         i += i_pre;
         s->current_a = i;
         for (int c = 0; c < 4; c++) { s->cell_soc[c] -= i / 3600.0 / 1000.0 / GROUP_AH; if (s->cell_soc[c] < 0) s->cell_soc[c] = 0; if (s->cell_soc[c] > 1) s->cell_soc[c] = 1; }

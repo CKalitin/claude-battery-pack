@@ -21,6 +21,9 @@ typedef struct {
     bool bq_any;                    /* any Safety Status A/B/C bit, or Alarm Status not yet cleared: guard 2 refuses a close */
     int cell_dc[5], board_dc;       /* temperatures, 0.1 °C: 3 BQ NTCs + NTC4/5 on the cells, TH1301 on the board. Invalid (open/short) must be passed as PC_T_BAD */
     int soc_pct;                    /* 0-100, or -1 = unknown (no coulomb count since boot): the most conservative row */
+    bool ac_sense;                  /* GPIO9 raw. Valid only with the relay open and settled: closed, it reads the battery bus (pcb M4) */
+    bool rly_driven;                /* charger relay coil node low = coil driven (SNS_RLY) */
+    bool bq_chg_stop;               /* st_bq_class == ST_BQ_CHG_STOP: COV/OCC/OTC/UTC/COVL, DCHG has opened the relay: a normal stop */
     bool k1101_fitted;              /* inverter-remote relay present: C1/U1 turn the inverter off first (R1b); rev C: false (R1c) */
     bool selftest_ok;               /* st_close_allowed() */
     bool close_press, off_press;    /* lid button events this loop; HTTP can never set close_press (spec §4 guard 7) */
@@ -33,7 +36,10 @@ typedef struct {
     int drop_scans; uint32_t t_drop;
     uint32_t t_uv, t_hot, t_over, t_weld; bool uv_on, hot_on, over_on, weld_on;
     uint32_t t_prev; double burst_as2;               /* C1 budget used, A²·s above the continuous limit */
-    st_code_t pending; bool pending_latch;   /* why the inverter-off step runs */
+    st_code_t pending; bool pending_latch;
+    /* charging (§6) */
+    bool chg_on, chg_full, chg_hot, chg_latched, ac_ok, cov_watch, dead_once;
+    uint32_t t_rly, t_rly_open, t_full, t_dead, t_dead_stop, t_ov, t_oc, t_cov, t_mis; int cov_mv; const char *chg_why;   /* why the inverter-off step runs */
     const char *why;                /* last refusal or trip reason, for /status */
 } pc_t;
 
@@ -77,5 +83,24 @@ void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge 
 #define PC_BREAK_WAIT_MS   10000    /* > 400 A: wait at most this long, then open (MRBF 250 A: 500 A opens in about 10 s) ⚠️ spec §8 */
 #define PC_X2_DRIVE_MS     5        /* coil drive low within 5 ms of GV14_EN (§4 step 4) */      /* ⚠️ inverter input current falls after remote-off: bench */
 #define PC_WELD_MS         1000     /* C3 */
+#define PC_AC_SETTLE_MS    200      /* relay open this long before AC_SENSE is trusted ⚠️ */
+#define PC_CHG_T_LO_DC     20       /* cells 2-50 °C (UTC 1, OTC 53 in OTP) */
+#define PC_CHG_T_HI_DC     500
+#define PC_CHG_BOARD_DC    450      /* pause at 45 °C, resume at 40 °C (main-battery; to re-confirm for a board sensor ⚠️) */
+#define PC_CHG_RESUME_DC   400
+#define PC_CHG_START_MV    3550     /* max cell to start */
+#define PC_O1_MV           3600     /* O1: 1 s */
+#define PC_FULL_STACK_MV   14100    /* charger CV 14.2 V minus lead drop: the sim's taper settles at 14.16 V at 2 A ⚠️ bench */
+#define PC_FULL_MA         5000
+#define PC_FULL_MS         60000
+#define PC_RESTART_MV      13300
+#define PC_DEAD_MA         500
+#define PC_DEAD_MS         60000
+#define PC_DEAD_HOLD_MS    600000
+#define PC_C2_MA           25000    /* C2: charge over 25 A for 2 s, latched (charger is 20 A) */
+#define PC_C2_MS           2000
+#define PC_RLY_SETTLE_MS   50
+#define PC_COV_RISE_MV     20       /* O2: max cell still rising 5 s after a BQ COV stop */
+#define PC_COV_WATCH_MS    5000
 int pc_burst_limit_a(int t_min_dc, int soc_pct);   /* min(2 × 105 A × C_MAP(T, SOC), 300 A) */
 #endif
