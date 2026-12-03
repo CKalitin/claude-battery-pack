@@ -102,3 +102,5 @@ PCBWay CS (Taylor) 2026-12-02 02:49 UTC on W703793AS1P15: order notes ignored, b
 **⚠️ SUPERSEDED, don't pay (2026-12-03, adversarial DFM fixes): ASA11 / AA7 hold page-origin files from before the fixes; re-upload the current fab/ set (lower-left origin) with the order notes above.** NextPCB, REV B, 5 boards, 2 assembled (2026-12-03, cart P-E115379ASA11 / T-AA7 / B-AA7, not ordered): boards 85.59 + parts 65.34 + assembly 341.74 - 200 promo = 292.67; 14-27 working days; F1 and J1 7-18, pixels 4-7. Read back black/white.
 
 **PCBWay 2026-12-03:** LED T-1P16 (5 assembled) quoted, lead 22-25 days (parts sheet in the mail, not opened). Old BMS T-1P8 "Passed Review" (superseded, payable: do not pay). Current BMS T-1P14 still in review (Liam waits on it).
+
+**PCBWay 2026-12-03 10:12 UTC:** LED T-1P16 (5 assembled, pre-audit files) "Passed Review", payable. Reference only: the LED goes to NextPCB; do not pay this item (its silk and origin predate the overnight fixes).
