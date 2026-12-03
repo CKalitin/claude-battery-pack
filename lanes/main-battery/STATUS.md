@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: lid with the solder-terminal inlet (6162.0005): all mains leads +y into one bundle; full run iterating
+Current task: lid with the solder-terminal inlet (6162.0005, joints per pcb rev L); full run re-queued after the host reboot
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
 Next step: when lid review 4 lands: fix + one full run (also tests the wider LV clearance set); then post the lid batch + renders to Chris (MB-20); Chris: MB-21, MB-22
 Last result: MB-21 decided (300 A / 30 s, closed); lid with solder inlet: runs iterating on PE lead grazes
