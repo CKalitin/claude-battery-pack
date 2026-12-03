@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: holding (Chris: no emails yet); BMS to PCBWay only if PCBWay sponsors
+Current task: holding (Chris: no emails yet); BMS to PCBWay only if PCBWay sponsors; checked 04:25 UTC
 Blockers: none urgent; emails to Liam and Zep held on Chris's word until he says (PCB-18)
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
