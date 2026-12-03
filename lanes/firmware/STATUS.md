@@ -1,4 +1,4 @@
-Current task: fixes re-review folded in; phase 3 core increment 1 done
-Blockers: none
-Next step: fold the fixes re-review; core increment 2 (current/UV/temperature trips C1-C3, U1, T1-T3, opening order R1b); then wire the core into the ESP32 main loop
-Last result: E_X2 latch/clear fixes, Safety Status every loop; host 173/0, sim 79/0, core 42/0, ESP32 build SUCCESS
+Current task: phase 3 safety core increments 1+2 done (close/open, C1/C3/U1/T1/T2, inverter-off order); fresh independent review of the core running
+Blockers: none (review helper running)
+Next step: fold the core review; then wire the core into the ESP32 main loop (bench-only) and add charging (§6, O1, C2)
+Last result: core 68/0 in the sim, 38/38 core mutants killed; host 173/0, sim 79/0 (4df8375). Not on hardware
