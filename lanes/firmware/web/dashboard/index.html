@@ -10,9 +10,15 @@
 :root{
   --bg:#0b0b0d; --panel:#131317; --line:#22222a; --text:#ecebe8; --dim:#9a99a0; --faint:#8c8b92;
   --red:#d3162d; --red-soft:rgba(211,22,45,.16); --ok:#e9e7e2; --warn:#f0a63a; --cold:#6fa8ff;
+  --track:#1a1a20; --ring:#1f1f25; --axis:#3a3a44; --bar-a:#f2f0ec; --bar-b:#b9b7b2; --old:#7a7a84; --chart-txt:#8a8a94; --chart-line:#22222a;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
 }
+/* sunlight: a light theme follows the phone's setting (review 2: dark-only was unreadable outdoors) */
+@media (prefers-color-scheme: light){:root{
+  --bg:#f4f3f0; --panel:#ffffff; --line:#d9d8d3; --text:#141417; --dim:#55555c; --faint:#6a6a72;
+  --red:#c0122a; --red-soft:rgba(192,18,42,.10); --warn:#b86b00;
+  --track:#ecebe7; --ring:#e6e5e0; --axis:#b9b8b2; --bar-a:#3a3a40; --bar-b:#1c1c20; --old:#76767e; --chart-txt:#55555c; --chart-line:#d9d8d3;}}
 *{box-sizing:border-box;margin:0}
 html,body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body{min-height:100vh;padding:28px clamp(16px,4vw,56px) 40px}
@@ -34,7 +40,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 26px 30px}
 .ring{position:relative;width:min(440px,78vw);aspect-ratio:1}
 .ring svg{width:100%;height:100%;transform:rotate(135deg)}
-.ring .track{stroke:#1f1f25}
+.ring .track{stroke:var(--ring)}
 .ring .fill{stroke:var(--red);transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
 .ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .soc{font-size:clamp(64px,11vw,104px);font-weight:300;line-height:1}
@@ -51,9 +57,9 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .hero{overflow:hidden;min-width:0}
 .cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:170px}
 .cell{display:flex;flex-direction:column;align-items:center;height:100%}
-.bar{position:relative;flex:1;width:100%;max-width:58px;border-radius:10px;background:#1a1a20;overflow:hidden}
-.bar b{position:absolute;left:0;right:0;top:50%;height:1px;background:#3a3a44}
-.bar i{position:absolute;left:0;right:0;bottom:50%;background:linear-gradient(180deg,#f2f0ec,#b9b7b2);border-radius:10px;transition:height 1s cubic-bezier(.2,.8,.2,1),bottom 1s cubic-bezier(.2,.8,.2,1)}
+.bar{position:relative;flex:1;width:100%;max-width:58px;border-radius:10px;background:var(--track);overflow:hidden}
+.bar b{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--axis)}
+.bar i{position:absolute;left:0;right:0;bottom:50%;background:linear-gradient(180deg,var(--bar-a),var(--bar-b));border-radius:10px;transition:height 1s cubic-bezier(.2,.8,.2,1),bottom 1s cubic-bezier(.2,.8,.2,1)}
 .bar.low i{background:linear-gradient(180deg,var(--red),#7d0d1b)}
 .bar.bal::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--warn);animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -74,15 +80,16 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 canvas{width:100%;height:120px;display:block}
 .alert{display:none;border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:15px;line-height:1.45}
 .alert.show{display:block}
-.alert.fault{background:var(--red);color:#fff}.alert.warn{background:var(--warn);color:#111}.alert.stale{background:#e9e7e2;color:#111}
+.alert.fault{background:var(--red);color:#fff}.alert.warn{background:#f0a63a;color:#111}.alert.stale{background:#e9e7e2;color:#111}
 .alert b{letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-right:8px}
 .alert small{display:block;margin-top:6px;font-size:13px;opacity:.9}
 /* a fault or stale data takes red off everything that normally means "running" */
-body.fault .ring .fill,body.stale .ring .fill{stroke:#3a3a42}
+body.fault .ring .fill,body.stale .ring .fill{stroke:var(--axis)}
 body.fault .node.on,body.stale .node.on{background:none;border-color:var(--line);color:var(--dim)}
-body.stale .num,body.stale .node span{color:#4a4a52}
+body.stale .num,body.stale .node span,body.stale footer{color:var(--old)}
 body.stale .sub{visibility:hidden}body.stale .bar i,body.stale canvas{opacity:.25}
-footer{margin-top:22px;display:flex;justify-content:space-between;color:var(--faint);font-size:12px}
+footer{margin-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:12px}
+@media (max-width:560px){footer{flex-direction:column;gap:4px}}
 </style>
 </head>
 <body>
@@ -240,17 +247,18 @@ function stale(why) {
 function draw() {
   const c = $("hist"), dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
   c.width = w * dpr; c.height = h * dpr; const g = c.getContext("2d"); g.scale(dpr, dpr);
-  g.font = "11px system-ui"; g.fillStyle = "#8a8a94";
+  const cs = getComputedStyle(document.documentElement), CT = cs.getPropertyValue("--chart-txt").trim(), CL = cs.getPropertyValue("--chart-line").trim(), CR = cs.getPropertyValue("--red").trim();
+  g.font = "11px system-ui"; g.fillStyle = CT;
   if (hist.length < 2) { g.fillText("collecting\u2026", 6, h / 2 - 6); return; }
   const mx = Math.max(50, ...hist.map(Math.abs)) * 1.15, y = v => h / 2 - v / mx * (h / 2 - 6), x = k => k / 599 * w;
-  g.strokeStyle = "#22222a"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+  g.strokeStyle = CL; g.lineWidth = 1; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
   const grad = g.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, "rgba(211,22,45,.35)"); grad.addColorStop(.5, "rgba(211,22,45,0)"); grad.addColorStop(1, "rgba(111,168,255,.25)");
   const off = 600 - hist.length;
   g.beginPath(); g.moveTo(x(off), h / 2); hist.forEach((v, k) => g.lineTo(x(off + k), y(v))); g.lineTo(x(599), h / 2); g.closePath(); g.fillStyle = grad; g.fill();
   g.beginPath(); hist.forEach((v, k) => k ? g.lineTo(x(off + k), y(v)) : g.moveTo(x(off + k), y(v)));
-  g.strokeStyle = "#d3162d"; g.lineWidth = 1.6; g.stroke();
+  g.strokeStyle = CR; g.lineWidth = 1.6; g.stroke();
   const tick = Math.round(mx / 1.15);   /* scale: the largest |W| shown, out above the line, in below */
-  g.fillStyle = "#8a8a94"; g.fillText(`${tick} W out`, 6, y(tick) + 12); g.fillText(`${tick} W in`, 6, y(-tick) - 4);
+  g.fillStyle = CT; g.fillText(`${tick} W out`, 6, y(tick) + 12); g.fillText(`${tick} W in`, 6, y(-tick) - 4);
   g.fillText("10 min ago", 6, h - 2); g.textAlign = "right"; g.fillText("now", w - 4, h - 2);
 }
 

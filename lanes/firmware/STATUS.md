@@ -1,4 +1,4 @@
-Current task: FW-2 waiting on Chris (button meanings); gate reviewed 3 times, fixes in 32d3ade; PC_PUMP_DELAY_MS waits on pcb bench 16d (window 1.5-7 ms)
+Current task: FW-2 waiting on Chris (button meanings); dashboard light theme done; mutation run on the new gate running (~1 h cap)
 Blockers: none
-Next step: mutation survivors on the new gate; dashboard light theme; boot P3 bus proof via shunt charge
-Last result: ESP32 build of 32d3ade SUCCESS; core 191/0, sim 79/0; gate-delay review: no blocker, 2 majors fixed
+Next step: mutation survivors; fresh dashboard review 3 before showing Chris the look; P3 shunt-charge bus proof once pcb's 16c shunt rate is in
+Last result: dashboard light theme (follows phone setting), stale values ~4:1 contrast both themes, footer stacks on phones; ESP32 build of 32d3ade SUCCESS
