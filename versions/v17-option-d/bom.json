@@ -5,14 +5,14 @@
    "label": "body_half_A (5052 .063, gloss red, 8 M4 taps)",
    "qty": 1,
    "p16": 165.85,
-   "f": 0.9,
-   "each": 149.27,
-   "total": 149.27,
+   "f": 0.89,
+   "each": 148.42,
+   "total": 148.42,
    "note": "v16.3 live quote + taps",
    "ok": "\u26a0\ufe0f",
    "w": 421.7,
-   "h": 434.6,
-   "cut": 2171.0,
+   "h": 434.4,
+   "cut": 2148.0,
    "bends": 12
   },
   {
@@ -20,14 +20,14 @@
    "label": "body_half_B (5052 .063, gloss red, 6 M4 taps)",
    "qty": 1,
    "p16": 141.45,
-   "f": 0.87,
+   "f": 0.86,
    "each": 141.45,
    "total": 141.45,
    "note": "live SCS guest quote 2026-12-02 (D56 height): 10 bends, deburr, gloss red powder; 6 M4 taps NOT added \u26a0\ufe0f",
    "ok": "\u2713",
    "w": 362.1,
-   "h": 386.6,
-   "cut": 1849.0,
+   "h": 386.4,
+   "cut": 1827.0,
    "bends": 10
   },
   {
@@ -35,14 +35,14 @@
    "label": "lid (5052 .063, 6 bends, gloss red, 4 clinch nuts)",
    "qty": 1,
    "p16": 131.28,
-   "f": 0.81,
-   "each": 106.96,
-   "total": 106.96,
+   "f": 0.82,
+   "each": 107.97,
+   "total": 107.97,
    "note": "v16.3 live quote + clinch nuts",
    "ok": "\u26a0\ufe0f",
    "w": 340.2,
-   "h": 236.5,
-   "cut": 1740.0,
+   "h": 237.7,
+   "cut": 1763.0,
    "bends": 6
   },
   {
@@ -57,7 +57,7 @@
    "ok": "\u2713",
    "w": 190.0,
    "h": 420.6,
-   "cut": 11126.0,
+   "cut": 11148.0,
    "bends": 0
   },
   {
@@ -72,7 +72,7 @@
    "ok": "\u2713",
    "w": 190.0,
    "h": 420.6,
-   "cut": 12985.0,
+   "cut": 13007.0,
    "bends": 0
   },
   {
@@ -200,14 +200,14 @@
    "label": "bus_A/B/C (Cu .125)",
    "qty": 3,
    "p16": 25.47,
-   "f": 1.0,
+   "f": 1.02,
    "each": 25.47,
    "total": 76.41,
    "note": "v16.3 quote",
    "ok": "\u2713",
    "w": 135.9,
    "h": 25.0,
-   "cut": 413.0,
+   "cut": 431.0,
    "bends": 0
   },
   {
@@ -216,13 +216,13 @@
    "qty": 1,
    "p16": 46.98,
    "f": 1.23,
-   "each": 57.57,
-   "total": 57.57,
+   "each": 57.95,
+   "total": 57.95,
    "note": "v16.3 flat price, re-quote bent",
    "ok": "\u26a0\ufe0f",
    "w": 60.6,
    "h": 105.7,
-   "cut": 428.0,
+   "cut": 433.0,
    "bends": 2
   },
   {
@@ -231,13 +231,13 @@
    "qty": 1,
    "p16": 89.47,
    "f": 0.56,
-   "each": 49.81,
-   "total": 49.81,
+   "each": 49.88,
+   "total": 49.88,
    "note": "v16.3 flat price, re-quote bent",
    "ok": "\u26a0\ufe0f",
    "w": 119.3,
    "h": 50.0,
-   "cut": 475.0,
+   "cut": 476.0,
    "bends": 2
   },
   {
@@ -290,14 +290,14 @@
    "label": "strap_main (Cu .125, 2 bends)",
    "qty": 1,
    "p16": 21.63,
-   "f": 1.17,
-   "each": 25.41,
-   "total": 25.41,
+   "f": 1.16,
+   "each": 25.08,
+   "total": 25.08,
    "note": "v16.3 flat price; bends not priced",
    "ok": "\u26a0\ufe0f",
    "w": 37.5,
-   "h": 82.3,
-   "cut": 287.0,
+   "h": 81.1,
+   "cut": 284.0,
    "bends": 2
   },
   {
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1838.0661453234484,
- "total_area": 1815.9338476388646,
- "total_cut": 1860.1984430080317
+ "total": 1838.356769529622,
+ "total_area": 1815.9490007815318,
+ "total_cut": 1860.7645382777123
 }

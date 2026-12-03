@@ -4,7 +4,16 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [0 shell: body halves, rear plate (film strip stuck on its inner face behind the flex, MB-16)] 7 parts (reference: open body)
 [1 pack module (bench) lowered into the body] 28 parts; sweep 360 mm: CLEAR  (serrated-flange bolts (DIN 6921, M8 node A, M10 5191) up through the two strap flanges before the straps go on; epoxy bead in the hex pockets on the bench; the two flange bolts: Kapton until the nuts are on)
     driver on screws_term (16 screws): clear
-[2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) lowered; 7 screws into the module standoffs] 21 parts; sweep 360 mm: CLEAR  (flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides)
+    deflect (reviewed): deck1 passes flex_ccs (237.6 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): charger_npb360 passes flex_ccs (74.0 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): term_chg_tb passes flex_ccs (5.6 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): relay_bracket passes flex_ccs (63.1 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): relay_body passes flex_ccs (64.6 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): relay_tab_30 passes flex_ccs (1.5 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): relay_tab_86 passes flex_ccs (1.5 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): posts_d2 passes flex_ccs (3.7 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): plug_relay_30 passes flex_ccs (16.2 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+[2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) lowered; 7 screws into the module standoffs] 22 parts; sweep 360 mm: CLEAR  (flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides)
     driver on screws_deck1 (4 screws): clear
 [2b C13 into the charger (slides in along -x after the deck-1 screws)] 1 parts; sweep 360 mm: CLEAR
 [3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front] 6 parts; sweep 360 mm: CLEAR  (front plate still off)
@@ -18,6 +27,10 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     socket 18.0 mm on nut_nodeA: clear
 [7 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut] 7 parts; sweep 200 mm: CLEAR
     socket 23.5 mm on nut_5191_m10: clear
+    deflect (reviewed): deck2 passes flex_ccs (149.2 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): deck2 passes w_p1a (1220.9 mm3): P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30
+    deflect (reviewed): bms_pcb passes flex_ccs (8.2 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): bms_hdr_j1 passes flex_ccs (8.2 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
 [8 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board] 34 parts; sweep 360 mm: CLEAR  (fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides)
     driver on screws_d2_top (4 screws): clear
 [9 80 mm fan held against the rear wall; 4 fan screws from outside] 1 parts; sweep 120 mm: CLEAR
@@ -27,6 +40,11 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeB: clear
     socket 18.0 mm on nut_2151_inv: clear
+    deflect (reviewed): plug_relay_86 passes flex_ccs (10.3 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): plug_relay_85 passes flex_ccs (1.3 mm3): flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)
+    deflect (reviewed): plug_relay_85 passes w_p1b (135.0 mm3): relay leads are pushed aside by hand while the next receptacle is pushed on (loose 10 AWG ends)
+    deflect (reviewed): plug_j2 passes w_p4 (19.5 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
+    deflect (reviewed): plug_j2 passes w_p4 (19.5 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
 [13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 30 parts; sweep 80 mm: CLEAR
     nut driver 10 mm x 60 mm along +x on imd_nut: clear
 [14 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 7 parts; sweep 150 mm: CLEAR
@@ -42,4 +60,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(281 s)
+(245 s)

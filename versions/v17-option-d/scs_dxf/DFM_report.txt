@@ -1,32 +1,32 @@
 SCS 5052 .063: BA90 2.452  BD30 0.517 mm; copper .125 BA90 3.691 mm
-facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
+facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   body_half_A segment 0: flat 89.59 mm (need >= 6.48) OK
   body_half_A segment 1: flat 13.67 mm (need >= 6.59) OK
   body_half_A segment 2: flat 13.67 mm (need >= 6.59) OK
-  body_half_A segment 3: flat 307.36 mm (need >= 6.59) OK
+  body_half_A segment 3: flat 307.20 mm (need >= 6.59) OK
   body_half_A segment 4: flat 7.03 mm (need >= 6.48) OK
-  body_half_A closest hole edge to a bend centre line: 7.9 mm (need >= 6.0) OK
+  body_half_A closest hole edge to a bend centre line: 7.8 mm (need >= 6.0) OK
   body_half_A tab flanges (formed) [44.0, 14.2, 14.2, 14.2] mm (min formed flange 7.7) OK
   body_half_B segment 0: flat 41.59 mm (need >= 6.48) OK
   body_half_B segment 1: flat 13.67 mm (need >= 6.59) OK
   body_half_B segment 2: flat 13.67 mm (need >= 6.59) OK
-  body_half_B segment 3: flat 307.36 mm (need >= 6.59) OK
+  body_half_B segment 3: flat 307.20 mm (need >= 6.59) OK
   body_half_B segment 4: flat 7.03 mm (need >= 6.48) OK
-  body_half_B closest hole edge to a bend centre line: 7.9 mm (need >= 6.0) OK
+  body_half_B closest hole edge to a bend centre line: 7.8 mm (need >= 6.0) OK
   body_half_B tab flanges (formed) [14.2, 14.2, 14.2] mm (min formed flange 7.7) OK
   lid segment 0: flat 20.84 mm (need >= 6.48) OK
   lid segment 1: flat 13.67 mm (need >= 6.59) OK
   lid segment 2: flat 13.67 mm (need >= 6.59) OK
-  lid segment 3: flat 135.29 mm (need >= 6.59) OK
+  lid segment 3: flat 136.49 mm (need >= 6.59) OK
   lid segment 4: flat 13.67 mm (need >= 6.59) OK
   lid segment 5: flat 13.67 mm (need >= 6.59) OK
   lid segment 6: flat 20.84 mm (need >= 6.48) OK
-  lid closest hole edge to a bend centre line: 9.2 mm (need >= 6.0) OK
-  lid closest slot edge to a bend centre line: 6.6 mm OK
-  lid U-channel 2:1: base 135 vs 2 x leg 84 OK
+  lid closest hole edge to a bend centre line: 8.8 mm (need >= 6.0) OK
+  lid closest slot edge to a bend centre line: 7.2 mm OK
+  lid U-channel 2:1: base 136 vs 2 x leg 84 OK
   copper pack+ 5191 hole: edge 8.0 mm from the bend centre (rule used >= 8) OK
   copper pack- node-A hole: edge 9.0 mm from the bend centre (rule used >= 8) OK
-  copper strap: foot flange 19.4, top flange 33.9 mm (min .471in = 12.0) OK; joggle height 27.3 mm (SCS .506-3.75in = 12.9-95) OK
+  copper strap: foot flange 18.2, top flange 33.9 mm (min .471in = 12.0) OK; joggle height 27.3 mm (SCS .506-3.75in = 12.9-95) OK
   copper strap foot hole: edge 10.1 mm from the lower bend centre (rule used >= 8)
   copper pack Z joggle height 59.0 mm OK; riser flange pos 27, neg 32 mm
   chg_bracket flat 38.97, bend line 20.74; holes to bend line 8.0 and 10.5 mm (SCS rule ⚠️ unread for .063)
@@ -38,9 +38,9 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
   bus_mod_pos: least web 3.13 mm (rule used 2.0) OK
   bus_mod_neg: least web 2.23 mm (rule used 2.0) OK
   bus_mod_in: least web 3.74 mm (rule used 2.0) OK
-  bus_A: least web 3.75 mm (rule used 2.0) OK
-  bus_B: least web 3.75 mm (rule used 2.0) OK
-  bus_C: least web 3.75 mm (rule used 2.0) OK
+  bus_A: least web 3.70 mm (rule used 2.0) OK
+  bus_B: least web 3.70 mm (rule used 2.0) OK
+  bus_C: least web 3.70 mm (rule used 2.0) OK
   diffuser_f: least web 1.85 mm (rule used 1.5) OK
   plate_front: least web 2.60 mm (rule used 1.55) OK
   plate_rear: least web 1.68 mm (rule used 1.55) OK

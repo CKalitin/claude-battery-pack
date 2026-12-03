@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461378.2672916665
+2461378.420717593
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461378.2672916665
+2461378.420717593
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-3E
+47
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{C992521C-0270-4875-B98D-6FDA93CFF7F5}
+{28012092-57F5-4303-81C7-DDE4A7514D3D}
   9
 $VERSIONGUID
   2
-{609B45F5-65CB-4226-B0A7-8C8ADAC159CE}
+{34A6E866-8343-4808-8271-2014BC45CF9C}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1377,7 +1377,7 @@ AcDbSymbolTable
   0
 VPORT
   5
-3A
+43
 330
 8
 100
@@ -1773,7 +1773,7 @@ ACAD
   0
 APPID
   5
-3B
+44
 330
 3
 100
@@ -1787,7 +1787,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-3C
+45
 330
 3
 100
@@ -2211,7 +2211,7 @@ AcDbCircle
  40
 3.3
   0
-CIRCLE
+ARC
   5
 36
 330
@@ -2223,17 +2223,97 @@ CUT
 100
 AcDbCircle
  10
--18.477
+-16.977
  20
 -33.5
  30
 0.0
  40
 3.3
+100
+AcDbArc
+ 50
+270.0
+ 51
+450.0
+  0
+LINE
+  5
+37
+330
+17
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-19.977
+ 20
+-30.2
+ 30
+0.0
+ 11
+-16.977
+ 21
+-30.2
+ 31
+0.0
+  0
+ARC
+  5
+38
+330
+17
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+-19.977
+ 20
+-33.5
+ 30
+0.0
+ 40
+3.3
+100
+AcDbArc
+ 50
+90.0
+ 51
+270.0
+  0
+LINE
+  5
+39
+330
+17
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+-16.977
+ 20
+-36.8
+ 30
+0.0
+ 11
+-19.977
+ 21
+-36.8
+ 31
+0.0
   0
 CIRCLE
   5
-37
+3A
 330
 17
 100
@@ -2249,11 +2329,11 @@ AcDbCircle
  30
 0.0
  40
-1.25
+1.3
   0
-CIRCLE
+ARC
   5
-38
+3B
 330
 17
 100
@@ -2263,17 +2343,47 @@ CUT
 100
 AcDbCircle
  10
-18.477
+19.977
  20
 -33.5
  30
 0.0
  40
 3.3
+100
+AcDbArc
+ 50
+270.0
+ 51
+450.0
   0
-CIRCLE
+LINE
   5
-39
+3C
+330
+17
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+16.977
+ 20
+-30.2
+ 30
+0.0
+ 11
+19.977
+ 21
+-30.2
+ 31
+0.0
+  0
+ARC
+  5
+3D
 330
 17
 100
@@ -2283,13 +2393,143 @@ CUT
 100
 AcDbCircle
  10
-55.431
+16.977
  20
 -33.5
  30
 0.0
  40
 3.3
+100
+AcDbArc
+ 50
+90.0
+ 51
+270.0
+  0
+LINE
+  5
+3E
+330
+17
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+19.977
+ 20
+-36.8
+ 30
+0.0
+ 11
+16.977
+ 21
+-36.8
+ 31
+0.0
+  0
+ARC
+  5
+3F
+330
+17
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+56.931
+ 20
+-33.5
+ 30
+0.0
+ 40
+3.3
+100
+AcDbArc
+ 50
+270.0
+ 51
+450.0
+  0
+LINE
+  5
+40
+330
+17
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+53.931
+ 20
+-30.2
+ 30
+0.0
+ 11
+56.931
+ 21
+-30.2
+ 31
+0.0
+  0
+ARC
+  5
+41
+330
+17
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbCircle
+ 10
+53.931
+ 20
+-33.5
+ 30
+0.0
+ 40
+3.3
+100
+AcDbArc
+ 50
+90.0
+ 51
+270.0
+  0
+LINE
+  5
+42
+330
+17
+100
+AcDbEntity
+  8
+CUT
+100
+AcDbLine
+ 10
+56.931
+ 20
+-36.8
+ 30
+0.0
+ 11
+53.931
+ 21
+-36.8
+ 31
+0.0
   0
 ENDSEC
   0
@@ -3281,7 +3521,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-3D
+46
   0
 DICTIONARYVAR
   5
@@ -3293,11 +3533,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-03T06:24:54.962672+00:00
+1.4.5 @ 2026-12-03T10:05:50.095860+00:00
   0
 DICTIONARYVAR
   5
-3D
+46
 330
 2D
 100
@@ -3305,7 +3545,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-03T06:24:54.966043+00:00
+1.4.5 @ 2026-12-03T10:05:50.100166+00:00
   0
 ENDSEC
   0
