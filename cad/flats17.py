@@ -248,11 +248,11 @@ def copper_flats(lines):
     top = (41.0 - 2.7) - o
     y0 = -18.0
     y1 = y0 + foot + BA_CU + legs + BA_CU                    # where the flat top run starts
-    s = rface(136.5, 155.0, y0, y1 + top) + rface(114.0, 136.5, y1 + top - 17.0, y1 + top)
+    s = rface(136.5, 151.5, y0, y1 + top) + rface(114.0, 136.5, y1 + top - 17.0, y1 + top)
     s -= Pos(b.FOOT[0], b.FOOT[1]) * Circle(3.2)
     s -= Pos(b.ST_MAIN[0], y1 + top - (41.0 - b.ST_MAIN[1])) * Circle(4.3)
     bl = [y0 + foot + BA_CU / 2, y0 + foot + BA_CU * 1.5 + legs]
-    face_dxf("strap_main", s.faces(), bends=[((136.5, v, 0), (155.0, v, 0)) for v in bl])
+    face_dxf("strap_main", s.faces(), bends=[((136.5, v, 0), (151.5, v, 0)) for v in bl])
     lines.append(f"  copper strap: foot flange {foot:.1f}, top flange {top:.1f} mm (min .471in = 12.0) {'OK' if min(foot, top) >= 12 else 'FAIL'}; "
                  f"joggle height {zf - t.Z_P1:.1f} mm (SCS .506-3.75in = 12.9-95) {'OK' if 12.9 <= zf - t.Z_P1 <= 95 else 'FAIL'}")
     lines.append(f"  copper strap foot hole: edge {bl[0] - BA_CU / 2 + BA_CU / 2 - (b.FOOT[1] + 3.2):.1f} mm from the lower bend centre (rule used >= 8)")
