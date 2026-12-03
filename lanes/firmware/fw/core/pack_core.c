@@ -2,7 +2,7 @@
 #include "pack_core.h"
 #include <string.h>
 
-static const char *SN[] = {"READY", "PRE_GATE", "PRE_WAIT", "PRECHARGE", "CLOSING", "CLOSED", "OPENING", "FAULT"};
+static const char *SN[] = {"READY", "PRE_GATE", "PRE_WAIT", "PRECHARGE", "CLOSING", "CLOSED", "INV_OFF", "OPENING", "FAULT"};
 const char *pc_state_name(pc_state_t s) { return s <= PC_FAULT ? SN[s] : "?"; }
 
 void pc_init(pc_t *p) { memset(p, 0, sizeof *p); p->state = PC_READY; p->why = "boot"; }
@@ -10,7 +10,7 @@ void pc_init(pc_t *p) { memset(p, 0, sizeof *p); p->state = PC_READY; p->why = "
 static void go(pc_t *p, pc_state_t s, uint32_t now) { p->state = s; p->t_state = now; }
 static void opened(pc_t *p, uint32_t now) { p->t_last_open = now; p->ever_opened = true; }
 static void fault(pc_t *p, st_code_t c, const char *why, uint32_t now) {
-    if (p->state == PC_CLOSING || p->state == PC_CLOSED || p->state == PC_OPENING) opened(p, now);
+    if (p->state == PC_CLOSING || p->state == PC_CLOSED || p->state == PC_INV_OFF || p->state == PC_OPENING) opened(p, now);
     if (p->state != PC_FAULT) p->fault = c;             /* first wins */
     p->why = why; go(p, PC_FAULT, now);
 }
@@ -22,6 +22,36 @@ bool pc_clear(pc_t *p) {
     p->fault = E_NONE; p->why = "cleared"; p->state = PC_READY; return true;
 }
 
+/* EVE PBRI-LF105-D06-01 rev E Table 13 (30 s pulse MAP), points quoted in docs/cells.md: 3C at 25-60 °C from 30 % SOC, 2.82C at 20 °C, 2.18C at 0 °C, 1.5C at 20 % SOC.
+   Between and below those points this takes the next LOWER quoted value; below 0 °C, under 20 % SOC and with SOC unknown the values are guesses on the safe side ⚠️ (full table not in the repo) */
+static int cmap_x100(int t_dc, int soc) {
+    int c = t_dc >= 250 ? 300 : t_dc >= 200 ? 282 : t_dc >= 0 ? 218 : 100;        /* < 0 °C: 1C ⚠️ */
+    int s = soc < 0 ? 150 : soc >= 30 ? 300 : soc >= 20 ? 150 : 100;              /* unknown: the 20 % row ⚠️; < 20 %: 1C ⚠️ */
+    return c < s ? c : s;
+}
+int pc_burst_limit_a(int t_min_dc, int soc) { int a = 2 * 105 * cmap_x100(t_min_dc, soc) / 100; return a < PC_BURST_CAP_A ? a : PC_BURST_CAP_A; }
+
+static bool temps_window(const pc_in_t *in, const char **why) {
+    for (int i = 0; i < 5; i++) {
+        if (in->cell_dc[i] == PC_T_BAD) { *why = "cell NTC invalid"; return false; }
+        if (in->cell_dc[i] >= PC_HOT_CELL_DC) { *why = "cell over 60 °C"; return false; }
+        if (in->cell_dc[i] <= PC_COLD_CELL_DC) { *why = "cell under -20 °C"; return false; }
+    }
+    if (in->board_dc == PC_T_BAD) { *why = "board NTC invalid"; return false; }
+    if (in->board_dc >= PC_HOT_BOARD_DC) { *why = "board over 70 °C"; return false; }
+    return true;
+}
+static int t_min(const pc_in_t *in) { int m = in->cell_dc[0]; for (int i = 1; i < 5; i++) if (in->cell_dc[i] < m) m = in->cell_dc[i]; return m; }
+
+/* R1b: C1 and U1 open in order (inverter off first when K1101 is fitted); never break more than 400 A (Q-6 proposal) */
+static pc_out_t begin_open(pc_t *p, const pc_in_t *in, st_code_t code, bool latch, const char *why) {
+    pc_out_t o = {OUT_GV14_EN, false, false}; p->pending = code; p->pending_latch = latch; p->why = why;
+    if (in->k1101_fitted) o.inv_off = true;
+    if (in->k1101_fitted || in->current_ma > PC_BREAK_MAX_A * 1000 || in->current_ma < -PC_BREAK_MAX_A * 1000) go(p, PC_INV_OFF, in->now_ms);
+    else { go(p, PC_OPENING, in->now_ms); o.outs = 0; }
+    return o;
+}
+
 /* spec §4 guard 1-6 (7 is the caller's: close_press only from the lid button). Returns NULL when every guard holds. */
 static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool *weld) {
     *skip_gate = *weld = false;
@@ -30,7 +60,7 @@ static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool
     if (!in->sample_ok) return "no BQ sample";
     for (int i = 0; i < 4; i++) if (in->cell_mv[i] < PC_CELL_LO_MV || in->cell_mv[i] > PC_CELL_HI_MV) return "cell outside 3.00-3.60 V";
     if (in->stack_mv < PC_MIN_STACK_MV) return "stack under 10.5 V";
-    if (!in->temps_ok) return "temperature outside the discharge window";
+    { const char *w; if (!temps_window(in, &w)) return w; }
     if (!in->shunt_ok) return "shunt not fresh";
     if (in->current_ma > PC_IDLE_MA || in->current_ma < -PC_IDLE_MA) { *weld = true; return "current with everything open"; }
     if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) {
@@ -41,17 +71,21 @@ static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool
 }
 
 pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
-    pc_out_t o = {0, false}; const uint32_t now = in->now_ms, dt = now - p->t_state;
+    pc_out_t o = {0, false, false}; const uint32_t now = in->now_ms, dt = now - p->t_state;
     const bool active = p->state != PC_READY && p->state != PC_FAULT;
+    const double step_s = p->t_prev && now > p->t_prev ? (now - p->t_prev) / 1000.0 : 0; p->t_prev = now;
 
     /* trips common to every active state: everything low at once (R1b: no ordering for these) */
-    if (active && p->state != PC_OPENING) {
+    if (active && p->state != PC_OPENING && p->state != PC_INV_OFF) {
         if (in->bq_dsg_fault) { fault(p, E_BQ, "BQ discharge-side fault (B1)", now); return o; }
         if (!in->sample_ok) { fault(p, E_SPI, "BQ sample lost", now); return o; }
     }
 
     switch (p->state) {
-    case PC_READY:
+    case PC_READY: {
+        bool flow = in->shunt_ok && (in->current_ma > PC_IDLE_MA || in->current_ma < -PC_IDLE_MA);   /* C3: current while open */
+        if (flow && !p->weld_on) { p->weld_on = true; p->t_weld = now; } else if (!flow) p->weld_on = false;
+        if (p->weld_on && now - p->t_weld >= PC_WELD_MS && (!p->ever_opened || now - p->t_last_open >= PC_WELD_MS)) { fault(p, E_WELD, "current with everything open (C3)", now); return o; }
         if (in->close_press) {
             bool skip, weld; const char *w = guard(p, in, &skip, &weld);
             if (w) { p->why = w; if (weld) fault(p, E_WELD, w, now); break; }
@@ -59,7 +93,7 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
             if (skip) { go(p, PC_PRECHARGE, now); p->t_pump = now - PC_PUMP_REARM_MS; }
             else { go(p, PC_PRE_GATE, now); o.pump_kick = true; o.outs = OUT_Q901; }
         }
-        break;
+        break; }
     case PC_PRE_GATE:                                          /* §4 step 2: 10 ms pulse */
         if (dt < PC_GATE_PULSE_MS) o.outs = OUT_Q901; else go(p, PC_PRE_WAIT, now);
         break;
@@ -83,7 +117,7 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
         if (!in->x2_low) { fault(p, E_CLOSE, "coil not driven after GV14_EN", now); return o; }
         o.outs = OUT_GV14_EN;
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close", now); return o; }
-        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; }
+        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->cold_on = p->over_on = false; }
         break;
     case PC_CLOSED:
         o.outs = OUT_GV14_EN;
@@ -95,9 +129,35 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
             if (!p->drop_scans) { p->drop_scans = 1; p->t_drop = now; }
             else if (now - p->t_drop >= PC_GATE_WAIT_MS) { fault(p, E_DROP, "LOAD+ below B+ while closed (X1b)", now); o.outs = 0; return o; }
         } else p->drop_scans = 0;
+        {   /* T1/T2: latched, open at once (not in the R1b order) */
+            const char *w = NULL; bool bad = !temps_window(in, &w);
+            if (bad && !p->hot_on) { p->hot_on = true; p->t_hot = now; } else if (!bad) p->hot_on = false;
+            if (p->hot_on && now - p->t_hot >= PC_TEMP_MS) { fault(p, E_TEMP, w, now); o.outs = 0; return o; }
+        }
+        {   /* U1: min cell < 2.90 V for 5 s: open in order, no latch */
+            int mn = in->cell_mv[0]; for (int i = 1; i < 4; i++) if (in->cell_mv[i] < mn) mn = in->cell_mv[i];
+            if (mn < PC_UV_MV && !p->uv_on) { p->uv_on = true; p->t_uv = now; } else if (mn >= PC_UV_MV) p->uv_on = false;
+            if (p->uv_on && now - p->t_uv >= PC_UV_MS) return begin_open(p, in, E_NONE, false, "min cell under 2.90 V for 5 s (U1)");
+        }
+        {   /* C1: discharge over the limit. Budget of A²·s above the continuous limit: 30 s at the burst limit, recovering below the continuous limit */
+            const double ib = pc_burst_limit_a(t_min(in), in->soc_pct), ic = ib < PC_CONT_A ? ib : PC_CONT_A, i = in->current_ma / 1000.0;
+            const double i2 = i > 0 ? i * i : 0;
+            p->burst_as2 += (i2 - ic * ic) * step_s; if (p->burst_as2 < 0) p->burst_as2 = 0;
+            bool over = i > ib;
+            if (over && !p->over_on) { p->over_on = true; p->t_over = now; } else if (!over) p->over_on = false;
+            if (p->burst_as2 > (ib * ib - ic * ic) * PC_BURST_S || (p->over_on && now - p->t_over >= PC_OVER_MS))
+                return begin_open(p, in, E_NONE, false, "discharge current over the limit (C1)");
+        }
+        break;
+    case PC_INV_OFF:                                           /* GV14 stays closed while the inverter stops, or while |I| > 400 A */
+        o.outs = OUT_GV14_EN;
+        if (in->bq_dsg_fault) { fault(p, E_BQ, "BQ discharge-side fault (B1)", now); o.outs = 0; return o; }
+        if (!in->sample_ok || !in->shunt_ok) { fault(p, in->sample_ok ? E_SHUNT : E_SPI, "link lost while opening", now); o.outs = 0; return o; }
+        if ((dt >= PC_INV_OFF_MS || !in->k1101_fitted) && in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000) { go(p, PC_OPENING, now); o.outs = 0; }
+        else if (dt >= PC_BURST_S * 1000) { go(p, PC_OPENING, now); o.outs = 0; p->why = "over 400 A for 30 s: opening anyway (MRBF is the backstop) ⚠️"; }
         break;
     case PC_OPENING:                                           /* coil drive must release within 50 ms */
-        if (!in->x2_low) { opened(p, now); go(p, PC_READY, now); break; }
+        if (!in->x2_low) { opened(p, now); if (p->pending_latch) { st_code_t q = p->pending; fault(p, q, p->why, now); } else go(p, PC_READY, now); p->pending = E_NONE; p->pending_latch = false; break; }
         if (dt >= PC_X1_MS) {
             bool closed = in->shunt_ok && (in->current_ma > PC_IDLE_MA || in->current_ma < -PC_IDLE_MA);   /* LOAD+ is no evidence here: the bus stays charged after an open */
             fault(p, closed ? E_X2 : E_GV14, closed ? "coil still driven and current flows after open" : "coil node low after open, no current (open coil?)", now); return o;

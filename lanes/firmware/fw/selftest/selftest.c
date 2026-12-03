@@ -17,7 +17,7 @@ static const char *NAMES[] = {
     ST_CHECKS(X)
 #undef X
 };
-static const char *CODES[] = {"E_NONE","E_BOOT","E_OTP_REG2","E_OTP","E_RANGE","E_REG2","E_GV14","E_RLY","E_GPO","E_PRE","E_LED","E_INV","E_I1R","E_IMD","E_X2","E_WELD","E_BQ","E_SPI","E_PUMP","E_SHUNT","E_OC","E_PRE_OPEN","E_CLOSE","E_DROP"};
+static const char *CODES[] = {"E_NONE","E_BOOT","E_OTP_REG2","E_OTP","E_RANGE","E_REG2","E_GV14","E_RLY","E_GPO","E_PRE","E_LED","E_INV","E_I1R","E_IMD","E_X2","E_WELD","E_BQ","E_SPI","E_PUMP","E_SHUNT","E_OC","E_PRE_OPEN","E_CLOSE","E_DROP","E_TEMP"};
 const char *st_name(st_id_t id) { return id < ST_COUNT ? NAMES[id] : "?"; }
 const char *st_code_name(st_code_t c) { return c < E_COUNT ? CODES[c] : "?"; }
 

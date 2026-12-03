@@ -7,11 +7,12 @@
 
 static int n, fails;
 #define CHECK(name, cond) do { n++; if (!(cond)) { fails++; printf("FAIL %s (%s:%d)\n", name, __FILE__, __LINE__); } } while (0)
+#define WHY(g) printf("   -> %s %s \"%s\" I %.0f A, cell %.3f V, load %.2f pack %.2f\n", pc_state_name((g).p.state), st_code_name((g).p.fault), (g).p.why, (g).s.current_a, sim_cell_v(&(g).s, 0), (g).s.load_v, (g).s.pack_v)
 
-typedef struct { pack_sim_t s; pc_t p; st_report_t r; st_hal_t h; bool selftest_ok; uint32_t gv14_hi_ms, max_q901_ms, q901_ms, overlap_ms; int kicks; } rig_t;
+typedef struct { pack_sim_t s; pc_t p; st_report_t r; st_hal_t h; bool selftest_ok; uint32_t gv14_hi_ms, max_q901_ms, q901_ms, overlap_ms; int kicks, inv_offs; bool inv_cuts_load; } rig_t;
 
-static void rig_init(rig_t *g) { sim_init(&g->s); pc_init(&g->p); }
-static void rig_boot(rig_t *g) { g->h = sim_hal(&g->s); sim_step(&g->s, 300); st_boot(&g->h, &g->r); g->selftest_ok = st_close_allowed(&g->h, &g->r); g->h.gpo_restore(g->h.ctx); pc_bus_charged(&g->p, g->s.now_ms); }
+static void rig_init(rig_t *g) { sim_init(&g->s); pc_init(&g->p); g->inv_offs = 0; g->inv_cuts_load = false; g->overlap_ms = g->gv14_hi_ms = g->q901_ms = g->max_q901_ms = 0; g->kicks = 0; }
+static void rig_boot(rig_t *g) { g->h = sim_hal(&g->s); if (!g->s.k1101_fitted) g->h.inv_command = NULL;   /* as main.c: no K1101, no V1 */ sim_step(&g->s, 300); st_boot(&g->h, &g->r); g->selftest_ok = st_close_allowed(&g->h, &g->r); g->h.gpo_restore(g->h.ctx); pc_bus_charged(&g->p, g->s.now_ms); }
 
 /* one 10 ms loop: read, step the core, drive outputs, advance physics */
 static pc_out_t rig_loop(rig_t *g, bool close, bool off) {
@@ -19,11 +20,14 @@ static pc_out_t rig_loop(rig_t *g, bool close, bool off) {
     uint8_t in = g->h.inputs(g->h.ctx);
     pc_in_t x = {.now_ms = g->s.now_ms, .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = ma,
                  .x2_low = !(in & IN_SNS_GV14), .bq_dsg_fault = g->s.bq_fault_bits & 0x29 /* CUV, OTD, UTD in the sim's bits */ ? true : false,
-                 .temps_ok = true, .selftest_ok = g->selftest_ok, .close_press = close, .off_press = off};
+                 .selftest_ok = g->selftest_ok, .close_press = close, .off_press = off, .soc_pct = (int)(g->s.cell_soc[0] * 100), .k1101_fitted = g->s.k1101_fitted,
+                 .board_dc = (int)(g->s.board_temp_c * 10)};
     for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i];
+    for (int i = 0; i < 5; i++) x.cell_dc[i] = (int)(g->s.cell_temp_c[i < 4 ? i : 3] * 10);
     pc_out_t o = pc_step(&g->p, &x);
     g->h.set(g->h.ctx, OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN, false); if (o.outs) g->h.set(g->h.ctx, o.outs, true);
     if (o.pump_kick) { g->h.set(g->h.ctx, OUT_PUMP_RUN, true); g->kicks++; }
+    if (o.inv_off) { if (g->h.inv_command) g->h.inv_command(g->h.ctx, false); g->inv_offs++; if (g->inv_cuts_load) g->s.load_a = 0; }
     if (o.outs & OUT_GV14_EN) g->gv14_hi_ms += 10;
     if ((o.outs & OUT_GV14_EN) && (o.outs & OUT_Q901)) g->overlap_ms += 10;
     if (o.outs & OUT_Q901) { g->q901_ms += 10; if (g->q901_ms > g->max_q901_ms) g->max_q901_ms = g->q901_ms; } else g->q901_ms = 0;
@@ -81,7 +85,7 @@ int main(void) {
     { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_v = g.s.pack_v; g.s.load_bleed_ohm = 1e9; run(&g, 61000); press(&g); run(&g, 500);
       CHECK("LOAD+ held at B+ with everything open, never opened before: E_WELD, no close", g.p.state == PC_FAULT && g.p.fault == E_WELD && g.gv14_hi_ms == 0); }
     { rig_t g; rig_init(&g); rig_boot(&g); for (int t = 0; t < 500; t += 10) rig_loop(&g, false, false); g.p.state = PC_READY;
-      pc_in_t x = {.now_ms = 1, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .shunt_ok = true, .current_ma = 5000, .temps_ok = true, .selftest_ok = true, .close_press = true};
+      pc_in_t x = {.now_ms = 1, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .shunt_ok = true, .current_ma = 5000, .selftest_ok = true, .close_press = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
       pc_step(&g.p, &x); CHECK("current with everything open: E_WELD", g.p.state == PC_FAULT && g.p.fault == E_WELD); }
     /* 7. trips while closed */
     { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.q802 = FET_OPEN; run(&g, 100);
@@ -101,17 +105,62 @@ int main(void) {
     { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.q801 = FET_SHORT; g.s.load_a = 10; rig_loop(&g, false, true); run(&g, 100);
       CHECK("Q801 shorted, off pressed under load: E_X2 (needs SHUTDOWN)", g.p.state == PC_FAULT && g.p.fault == E_X2 && st_needs_bq_shutdown(g.p.fault)); }
     /* 10. unit cases the sim can't reach */
-    { pc_t p; pc_init(&p); pc_in_t x = {.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 10000, .load_mv = 0, .shunt_ok = true, .temps_ok = true, .selftest_ok = true, .close_press = true};
+    { pc_t p; pc_init(&p); pc_in_t x = {.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 10000, .load_mv = 0, .shunt_ok = true, .selftest_ok = true, .close_press = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
       pc_step(&p, &x); CHECK("B+ under 10.5 V (measured apart from the cells): refused", p.state == PC_READY); }
-    { pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_in_t x = {.now_ms = 1000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .x2_low = true, .bq_dsg_fault = true, .temps_ok = true, .selftest_ok = true};
+    { pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_in_t x = {.now_ms = 1000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .x2_low = true, .bq_dsg_fault = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
       pc_out_t o = pc_step(&p, &x); CHECK("BQ discharge fault while CLOSED: E_BQ, GV14_EN low", p.state == PC_FAULT && p.fault == E_BQ && !(o.outs & OUT_GV14_EN)); }
-    { pc_t p; pc_init(&p); p.state = PC_PRECHARGE; p.t_state = 0; pc_in_t x = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 6000, .shunt_ok = true, .temps_ok = true, .selftest_ok = true};
+    { pc_t p; pc_init(&p); p.state = PC_PRECHARGE; p.t_state = 0; pc_in_t x = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 6000, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
       for (x.now_ms = 0; x.now_ms <= 600; x.now_ms += 10) pc_step(&p, &x);
       CHECK("precharge time-out once: one retry, still PRECHARGE", p.state == PC_PRECHARGE);
       for (; x.now_ms <= 1200; x.now_ms += 10) pc_step(&p, &x);
       CHECK("precharge time-out twice: E_PRE", p.state == PC_FAULT && p.fault == E_PRE); }
     { rig_t g; rig_init(&g); rig_boot(&g); g.s.q802 = FET_OPEN; run(&g, 61000); press(&g); run(&g, 2000);
       CHECK("lower coil FET open: E_CLOSE because the coil is not driven", g.p.state == PC_FAULT && g.p.fault == E_CLOSE && g.p.why[0] == 'c'); }
+    /* 11. increment 2: limits and trips (spec §5 U1, T1, T2, C1, C3; §8; R1b) */
+    CHECK("burst limit 25 °C, 50 %: 300 A (fuse cap)", pc_burst_limit_a(250, 50) == 300);
+    CHECK("burst limit -5 °C: 210 A (1C, guessed ⚠️)", pc_burst_limit_a(-50, 50) == 210);
+    CHECK("burst limit 25 °C, 25 % SOC: 315 -> 300 A", pc_burst_limit_a(250, 25) == 300);
+    CHECK("burst limit 25 °C, 10 % SOC: 210 A", pc_burst_limit_a(250, 10) == 210);
+    CHECK("burst limit SOC unknown: capped 300 A", pc_burst_limit_a(250, -1) == 300);
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 300; run(&g, 25000);
+      CHECK("300 A for 25 s: still CLOSED (inside the 30 s budget)", g.p.state == PC_CLOSED);
+      run(&g, 8000); CHECK("300 A past 30 s: opened, not latched (C1)", g.p.state == PC_READY && !g.s.gv14_closed); }
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 170; run(&g, 120000);
+      CHECK("170 A for 2 min: stays CLOSED (under 175 A continuous)", g.p.state == PC_CLOSED); }
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 350; run(&g, 800);
+      CHECK("350 A: still closed at 0.8 s", g.p.state == PC_CLOSED); run(&g, 500);
+      CHECK("350 A over the 300 A cap for > 1 s: opened (C1)", g.p.state == PC_READY && !g.s.gv14_closed); }
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 450; run(&g, 2000);
+      CHECK("450 A, no K1101: C1 waits, GV14 stays closed (never break > 400 A)", g.p.state == PC_INV_OFF && g.s.gv14_closed);
+      g.s.load_a = 380; run(&g, 100); CHECK("current falls to 380 A: opens", g.p.state == PC_READY && !g.s.gv14_closed); }
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 1; g.inv_cuts_load = true; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 350; run(&g, 1050);
+      CHECK("K1101 fitted: inverter-off pulse first, GV14 still closed", g.inv_offs == 1 && g.p.state == PC_INV_OFF && g.s.gv14_closed);
+      run(&g, 200); CHECK("then GV14 opens after the inverter step", g.p.state == PC_READY && !g.s.gv14_closed && g.s.current_a < 1); }
+    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.cell_temp_c[2] = 61; run(&g, 300);
+      CHECK("cell 61 °C on a BQ NTC: the BQ's OTD (60 °C) trips first: E_BQ", g.p.state == PC_FAULT && g.p.fault == E_BQ); }
+    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.board_temp_c = 71; run(&g, 1500);
+      CHECK("board 71 °C: still closed at 1.5 s", g.p.state == PC_CLOSED); run(&g, 700);
+      CHECK("board 71 °C for 2 s: E_TEMP latched, open at once (no inverter step)", g.p.state == PC_FAULT && g.p.fault == E_TEMP && !(g.s.out & OUT_GV14_EN) && g.inv_offs == 0); }
+    { pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_in_t x = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, -210}, .soc_pct = 50};
+      for (x.now_ms = 1000; x.now_ms < 3100; x.now_ms += 10) pc_step(&p, &x);
+      CHECK("NTC5 (ESP32 side) -21 °C for 2 s: E_TEMP latched", p.state == PC_FAULT && p.fault == E_TEMP);
+      pc_init(&p); p.state = PC_CLOSED; x.cell_dc[4] = PC_T_BAD; for (x.now_ms = 1000; x.now_ms < 3100; x.now_ms += 10) pc_step(&p, &x);
+      CHECK("NTC open while closed for 2 s: E_TEMP latched, reported as invalid", p.state == PC_FAULT && p.fault == E_TEMP && p.why[5] == 'N');
+      pc_init(&p); p.state = PC_CLOSED; x.cell_dc[4] = 610; for (x.now_ms = 1000; x.now_ms < 3100; x.now_ms += 10) pc_step(&p, &x);
+      CHECK("NTC5 (ESP32 side) 61 °C for 2 s: E_TEMP latched", p.state == PC_FAULT && p.fault == E_TEMP); }
+    { rig_t g; rig_init(&g); rig_boot(&g); g.s.board_temp_c = 71; run(&g, 61000); press(&g); run(&g, 500);
+      CHECK("board 71 °C: close refused", g.p.state == PC_READY && g.s.gv14_closes == 0); }
+    { pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_in_t x = {.sample_ok = true, .cell_mv = {3300, 2850, 3300, 3300}, .stack_mv = 12750, .load_mv = 12750, .shunt_ok = true, .current_ma = 20000, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 20};
+      for (x.now_ms = 1000; x.now_ms < 5900; x.now_ms += 10) pc_step(&p, &x);
+      CHECK("cell 2.85 V for 4.9 s: still CLOSED (rides a sag)", p.state == PC_CLOSED);
+      x.cell_mv[1] = 2950; for (; x.now_ms < 6000; x.now_ms += 10) pc_step(&p, &x); x.cell_mv[1] = 2850;
+      for (; x.now_ms < 10900; x.now_ms += 10) pc_step(&p, &x);
+      CHECK("sag interrupted: timer restarts", p.state == PC_CLOSED);
+      for (; x.now_ms <= 11010; x.now_ms += 10) pc_step(&p, &x);
+      CHECK("cell 2.85 V for 5 s: opening, not latched (U1)", p.state == PC_OPENING && p.fault == E_NONE);
+      x.x2_low = false; pc_step(&p, &x); CHECK("U1 ends in READY", p.state == PC_READY); }
+    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.gv14_welded = 1; rig_loop(&g, false, true); run(&g, 200); g.s.load_a = 10; run(&g, 1500);
+      CHECK("current flowing while open (weld) for 1 s: E_WELD (C3)", g.p.state == PC_FAULT && g.p.fault == E_WELD); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }

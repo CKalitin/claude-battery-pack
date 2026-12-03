@@ -1,13 +1,14 @@
 /* Runtime safety core, phase 3 increment 1 (2026-12-03): close sequence and opening, spec runtime-safety.md draft 2 §2, §4, §5 rows X1/X1b/B1.
  * Portable C, no ESP-IDF: the ESP32 main loop and the host simulator both call pc_step() once per loop (≤ 10 ms in the sim) with fresh inputs and apply the outputs.
- * Not yet: current/UV/temperature trips (C1-C3, U1, T1-T3), charging (§6), X2b, idle sleep. Until those exist this core must not be given a close request on hardware. */
+ * Increment 2 (2026-12-03): C1 burst budget + 400 A break lockout, C3, U1, T1/T2 (incl. ESP-side NTCs, invalid NTC), R1b inverter-off step.
+ * Not yet: charging (§6, O1, C2), T3, X2b, idle sleep, I1. Not wired into the ESP32 main loop: it must not be given a close request on hardware before that and a review. */
 #ifndef PACK_CORE_H
 #define PACK_CORE_H
 #include <stdbool.h>
 #include <stdint.h>
 #include "../selftest/selftest.h"
 
-typedef enum { PC_READY = 0, PC_PRE_GATE, PC_PRE_WAIT, PC_PRECHARGE, PC_CLOSING, PC_CLOSED, PC_OPENING, PC_FAULT } pc_state_t;
+typedef enum { PC_READY = 0, PC_PRE_GATE, PC_PRE_WAIT, PC_PRECHARGE, PC_CLOSING, PC_CLOSED, PC_INV_OFF, PC_OPENING, PC_FAULT } pc_state_t;
 
 typedef struct {
     uint32_t now_ms;
@@ -17,7 +18,9 @@ typedef struct {
     bool shunt_ok; int current_ma;  /* + = discharge */
     bool x2_low;                    /* coil drive node low = coil driven (NOT contact state) */
     bool bq_dsg_fault;              /* st_bq_class == ST_BQ_DSG_FAULT, or unreadable */
-    bool temps_ok;                  /* every temperature inside the discharge window (rows T1-T3 decide it, outside this module for now) */
+    int cell_dc[5], board_dc;       /* temperatures, 0.1 °C: 3 BQ NTCs + NTC4/5 on the cells, TH1301 on the board. Invalid (open/short) must be passed as PC_T_BAD */
+    int soc_pct;                    /* 0-100, or -1 = unknown (no coulomb count since boot): the most conservative row */
+    bool k1101_fitted;              /* inverter-remote relay present: C1/U1 turn the inverter off first (R1b); rev C: false (R1c) */
     bool selftest_ok;               /* st_close_allowed() */
     bool close_press, off_press;    /* lid button events this loop; HTTP can never set close_press (spec §4 guard 7) */
 } pc_in_t;
@@ -27,10 +30,13 @@ typedef struct {
     uint32_t t_state, t_last_open, t_pump;
     bool ever_opened, retried;
     int drop_scans; uint32_t t_drop;
+    uint32_t t_uv, t_hot, t_cold, t_over, t_weld; bool uv_on, hot_on, cold_on, over_on, weld_on;
+    uint32_t t_prev; double burst_as2;               /* C1 budget used, A²·s above the continuous limit */
+    st_code_t pending; bool pending_latch;   /* why the inverter-off step runs */
     const char *why;                /* last refusal or trip reason, for /status */
 } pc_t;
 
-typedef struct { uint8_t outs; bool pump_kick; } pc_out_t;   /* outs: OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN levels; pump_kick: start one ≤ 45 ms burst now */
+typedef struct { uint8_t outs; bool pump_kick; bool inv_off; } pc_out_t;   /* inv_off: pulse K1101 to "inverter off" now */   /* outs: OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN levels; pump_kick: start one ≤ 45 ms burst now */
 
 void pc_init(pc_t *p);
 pc_out_t pc_step(pc_t *p, const pc_in_t *in);
@@ -54,4 +60,19 @@ void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge 
 #define PC_CELL_HI_MV      3600
 #define PC_IDLE_MA         2000
 #define PC_X1_MS           50
+#define PC_T_BAD           (-32768)
+#define PC_UV_MV           2900     /* U1: 2.90 V for 5 s (main-battery UV ladder 2026-12-03) */
+#define PC_UV_MS           5000
+#define PC_HOT_CELL_DC     600      /* T1: 60 °C cells, 70 °C board, 2 s */
+#define PC_HOT_BOARD_DC    700
+#define PC_COLD_CELL_DC    (-200)   /* T2: −20 °C, 2 s */
+#define PC_TEMP_MS         2000
+#define PC_CONT_A          175      /* SB175 connector; EVE 1C = 210 A */
+#define PC_BURST_CAP_A     300      /* MRBF 250 A main fuse, interim ⚠️ (spec §8) */
+#define PC_BURST_S         30
+#define PC_OVER_MS         1000     /* above the burst limit this long: open */
+#define PC_BREAK_MAX_A     400      /* GV14 break chart ends here: C1 waits for |I| ≤ 400 A (Q-6 proposal) */
+#define PC_INV_OFF_MS      100      /* ⚠️ inverter input current falls after remote-off: bench */
+#define PC_WELD_MS         1000     /* C3 */
+int pc_burst_limit_a(int t_min_dc, int soc_pct);   /* min(2 × 105 A × C_MAP(T, SOC), 300 A) */
 #endif
