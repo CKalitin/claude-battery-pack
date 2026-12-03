@@ -22,21 +22,21 @@ v17 clearance check (cad/clearance_v17.py)
       bus_pack_pos           bus_B                      12.0 mm
       bus_pack_neg           bus_B                      12.0 mm
       bus_pack_pos           bus_C                      37.6 mm
---- mains to LV wiring / pack copper: minimum 6.3 mm  (rule >= 6: PASS)
+--- mains to LV wiring / pack copper: minimum 6.0 mm  (rule >= 6: PASS)
+      panel_inlet_iec_c14    w_h7_coax                   6.0 mm
       w_a1_ac_in             strap_main                  6.3 mm
-      w_a2_ac_out            strap_main                  7.7 mm
-      w_a3_pe_out            strap_main                  8.6 mm
-      w_a1_ac_in             bs5191_strap               10.9 mm
+      panel_inlet_iec_c14    w_h2_bplus_a                7.1 mm
+      w_a3_pe_out            strap_main                  7.4 mm
+      w_a2_ac_out            strap_main                  9.2 mm
+      panel_outlet_nema515   bs5191_stud_0               9.3 mm
+      panel_outlet_nema515   nut_strap_top              10.5 mm
       plug_cn500             bms_posts                  11.5 mm
-      w_a2_ac_out            nut_strap_top              12.3 mm
-      w_a1_ac_in             nut_strap_top              12.5 mm
-      w_a2_ac_out            bs5191_fuse_0_top          12.5 mm
 --- footprint above the cells (x ±156, y ±79): PASS
       exempt (front zone): diffuser_f (+17.49 mm: x 170.5..173.5, y -81.8..81.8); ledboard_f (+11.49 mm: x 165.9..167.5, y -80.0..80.0); ledboard_hdr (+9.89 mm: x 152.1..165.9, y -77.8..-68.2); pipe_f (+22.47 mm: x 169.7..178.5, y -77.3..77.3); antenna (+11.09 mm: x 166.5..167.1, y -40.0..0.0); plug_led (+6.89 mm: x 153.0..162.9, y -77.4..-68.6)
       exempt (rear wall): flex_ccs (+3.15 mm: x -159.2..120.0, y -43.5..67.1); fan_8015 (+9.75 mm: x -165.8..-150.8, y -40.0..40.0); flex_strip (+9.75 mm: x -165.8..-165.7, y 56.5..68.5); screws_fan (+15.43 mm: x -171.4..-158.8, y -40.2..40.2); ring_chassis (+7.15 mm: x -163.1..-162.3, y -82.8..-68.0); w_ring_chassis (+8.65 mm: x -164.6..-159.8, y -68.0..-62.0); w_h2b_chassis (+6.80 mm: x -162.8..-99.2, y -62.0..-27.5)
-      exempt (lid): panel_outlet_nema515 (+0.25 mm: x 125.8..156.2, y 26.8..57.2)
-      exempt (wire to front zone): w_h4_led (+3.85 mm: x 101.0..159.9, y -74.9..-34.0); w_h7_coax (+10.69 mm: x 19.6..166.7, y -20.7..13.0); w_pe_barrel (+18.39 mm: x 169.6..174.4, y 62.0..68.0); w_a3_pe_in (+17.44 mm: x 145.6..173.4, y 14.4..62.1); w_a3_pe_out (+17.44 mm: x 145.6..173.4, y 30.5..62.0)
---- under the lid (inside z 338): PASS; highest internal part bms_hdr_j8 z 336.7 (1.0 mm below)
+      exempt (lid): panel_inlet_iec_c14 (+2.80 mm: x 123.2..158.8, y -12.7..12.7); panel_outlet_nema515 (+6.75 mm: x 132.2..162.8, y 26.8..57.2); screws_panel (+8.00 mm: x 157.0..164.0, y 56.5..63.5)
+      exempt (wire to front zone): w_h4_led (+3.85 mm: x 101.0..159.9, y -74.9..-34.0); w_h7_coax (+10.70 mm: x 19.6..166.7, y -24.7..13.0); w_pe_barrel (+18.39 mm: x 169.6..174.4, y 62.0..68.0); w_a3_pe_in (+17.44 mm: x 148.6..173.4, y 10.5..62.0); w_a3_pe_out (+17.44 mm: x 151.6..173.4, y 30.8..62.1); w_a3_pe_lid (+17.69 mm: x 164.0..173.7, y 58.5..66.0)
+--- under the lid (inside z 338): PASS; highest internal part w_a3_pe_lid z 337.6 (0.1 mm below)
 --- fuse lift-out prisms clear of wiring and structure: PASS
 --- rear floats 2.8 mm for swelling (rear end plate, rods, nuts moved rearward): PASS
 --- purchased parts vs datasheet: PASS GV14 height over the barrier 72.5 ok; GV14 seat to flange face 55.7 ok; GV14 studs 26.7 apart ok; GV14 ears on the A1-A2 axis ok; SB175 D-hole 9.53 x 8.20 (Anderson) ok; SB175 mating face 88.9, housing 10.2 off the bar ok

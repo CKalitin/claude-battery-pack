@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: lid review fixes: outlet moved, inlet 6162.0010, lid bond wire; re-routing lid leads (runs iterating)
+Current task: lid review fixes done, full run CLEAN (tag v17-lid-reviewed); fresh review of the fixes next
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
 Next step: when the lid review lands: fix, re-run, then post the fresh plain renders (versions/v17-option-d/renders/v17p_0*.jpg) to Chris; wait MB-21, MB-22
-Last result: lid layout iterating: outlet moved clear of the 5191 stud, A1 held 6 mm over the strap, bond stud beside the PE corner, inlet flag zone sized; run in progress
+Last result: lid: outlet 739W-X2/45 at x 147.5, inlet 6162.0010 with flag zone, bond stud (160.5,60), A1 6 mm over the strap; CLEAN
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
