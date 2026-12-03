@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-18 Zep order numbers await Chris
+Current task: PCB-18 Zep order numbers await Chris; checked 01:25 UTC
 Blockers: Chris: PCB-18, send Zep the three order numbers?; PCBWay: BMS review
 Next step: make flex T5 live and re-plot after main-battery's clean run, re-upload the flex at NextPCB
 
