@@ -104,3 +104,5 @@ PCBWay CS (Taylor) 2026-12-02 02:49 UTC on W703793AS1P15: order notes ignored, b
 **PCBWay 2026-12-03:** LED T-1P16 (5 assembled) quoted, lead 22-25 days (parts sheet in the mail, not opened). Old BMS T-1P8 "Passed Review" (superseded, payable: do not pay). Current BMS T-1P14 still in review (Liam waits on it).
 
 **PCBWay 2026-12-03 10:12 UTC:** LED T-1P16 (5 assembled, pre-audit files) "Passed Review", payable. Reference only: the LED goes to NextPCB; do not pay this item (its silk and origin predate the overnight fixes).
+
+**NextPCB 2-pc quote, 2026-12-03 15:47 UTC (automated sender; no reply per Chris):** BMS 2 pcs $746.10, LED 2 pcs $492.67, both 14-27 working days; mentions part substitutions to confirm (PI/BOM xlsx attached in Gmail). For the pre-audit files: reference pricing only; the re-upload with the checked files gets its own quote.
