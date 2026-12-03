@@ -52,7 +52,8 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 .cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;height:170px}
 .cell{display:flex;flex-direction:column;align-items:center;height:100%}
 .bar{position:relative;flex:1;width:100%;max-width:58px;border-radius:10px;background:#1a1a20;overflow:hidden}
-.bar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#f2f0ec,#b9b7b2);border-radius:10px;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bar b{position:absolute;left:0;right:0;top:50%;height:1px;background:#3a3a44}
+.bar i{position:absolute;left:0;right:0;bottom:50%;background:linear-gradient(180deg,#f2f0ec,#b9b7b2);border-radius:10px;transition:height 1s cubic-bezier(.2,.8,.2,1),bottom 1s cubic-bezier(.2,.8,.2,1)}
 .bar.low i{background:linear-gradient(180deg,var(--red),#7d0d1b)}
 .bar.bal::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--warn);animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
@@ -108,7 +109,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;color:var(--fa
 
   <div class="col">
     <section class="panel">
-      <div class="label">Cell groups · mV</div>
+      <div class="label">Cell groups · mV · bars: difference from the mean, ±20 mV</div>
       <div class="cells" id="cells"></div>
       <div class="spread"><span>spread <span class="num" id="spread">--</span> mV</span><span id="bal">&nbsp;</span></div>
     </section>
@@ -192,11 +193,16 @@ function render(d) {
   const cells = Array.isArray(d.cells) && d.cells.length === 4 && d.cells.every(num) ? d.cells : null;
   if (cells) {
     const lo = Math.min(...cells), hi = Math.max(...cells), mean = cells.reduce((a, b) => a + b) / 4, bal = Array.isArray(d.balancing) ? d.balancing : [];
-    $("cells").innerHTML = cells.map((c, k) => {
-      const h = Math.max(4, Math.min(100, (c - 2.5) / (3.65 - 2.5) * 100)), dev = Math.round((c - mean) * 1000);
-      return `<div class="cell${c === lo && hi - lo >= 0.005 ? " lo" : ""}"><div class="bar${c * 1000 < (num(d.cell_low_mv) ? d.cell_low_mv : 2950) ? " low" : ""}${bal[k] ? " bal" : ""}"><i style="height:${h}%"></i></div>
-        <div class="mv num">${(c * 1000).toFixed(0)}</div><div class="dev num">${dev > 0 ? "+" : ""}${dev}</div></div>`;
-    }).join("");
+    /* bars show each group's difference from the mean, ±20 mV full scale: on LFP the absolute voltages all look the same (review 2) */
+    const box = $("cells");
+    if (box.children.length !== 4 || !box.querySelector(".bar")) box.innerHTML = cells.map(() => `<div class="cell"><div class="bar"><b></b><i></i></div><div class="mv num"></div><div class="dev num"></div></div>`).join("");
+    cells.forEach((c, k) => {
+      const el = box.children[k], dev = Math.round((c - mean) * 1000), f = Math.max(-1, Math.min(1, dev / 20)), bar = el.querySelector(".bar"), i = bar.querySelector("i");
+      el.className = "cell" + (c === lo && hi - lo >= 0.005 ? " lo" : "");
+      bar.className = "bar" + (c * 1000 < (num(d.cell_low_mv) ? d.cell_low_mv : 2950) ? " low" : "") + (bal[k] ? " bal" : "");
+      i.style.bottom = f >= 0 ? "50%" : `${50 + f * 50}%`; i.style.height = `${Math.max(1.5, Math.abs(f) * 50)}%`;
+      el.querySelector(".mv").textContent = (c * 1000).toFixed(0); el.querySelector(".dev").textContent = (dev > 0 ? "+" : "") + dev;
+    });
     $("spread").textContent = Math.round((hi - lo) * 1000);
     $("bal").textContent = bal.some(x => x) ? "balancing" : "\u00a0";
   } else { $("cells").textContent = "no cell data"; $("spread").textContent = "\u2014"; }
@@ -234,7 +240,8 @@ function stale(why) {
 function draw() {
   const c = $("hist"), dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
   c.width = w * dpr; c.height = h * dpr; const g = c.getContext("2d"); g.scale(dpr, dpr);
-  if (hist.length < 2) return;
+  g.font = "11px system-ui"; g.fillStyle = "#8a8a94";
+  if (hist.length < 2) { g.fillText("collecting\u2026", 6, h / 2 - 6); return; }
   const mx = Math.max(50, ...hist.map(Math.abs)) * 1.15, y = v => h / 2 - v / mx * (h / 2 - 6), x = k => k / 599 * w;
   g.strokeStyle = "#22222a"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
   const grad = g.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, "rgba(211,22,45,.35)"); grad.addColorStop(.5, "rgba(211,22,45,0)"); grad.addColorStop(1, "rgba(111,168,255,.25)");
@@ -242,6 +249,9 @@ function draw() {
   g.beginPath(); g.moveTo(x(off), h / 2); hist.forEach((v, k) => g.lineTo(x(off + k), y(v))); g.lineTo(x(599), h / 2); g.closePath(); g.fillStyle = grad; g.fill();
   g.beginPath(); hist.forEach((v, k) => k ? g.lineTo(x(off + k), y(v)) : g.moveTo(x(off + k), y(v)));
   g.strokeStyle = "#d3162d"; g.lineWidth = 1.6; g.stroke();
+  const tick = Math.round(mx / 1.15);   /* scale: the largest |W| shown, out above the line, in below */
+  g.fillStyle = "#8a8a94"; g.fillText(`${tick} W out`, 6, y(tick) + 12); g.fillText(`${tick} W in`, 6, y(-tick) - 4);
+  g.fillText("10 min ago", 6, h - 2); g.textAlign = "right"; g.fillText("now", w - 4, h - 2);
 }
 
 // one request at a time, 2 s timeout; data counts as live only while "t" keeps moving
