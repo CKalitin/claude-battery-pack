@@ -11,3 +11,5 @@
 9. **Report doubt with the result:** what was verified on the real part, what is estimated, what no check looked at.
 
 8. **Verdicts come from `cad/run_summary.py`, not a hand-written filter** (2026-12-01): a grep that skipped one stage hid a deck-2 web FAIL, and I reported a passing run. `cad/full_run.sh` keeps every line of every stage in `~/renders/full_run.log`; the summary lists every failing line, flags missing stages, and only then says CLEAN. Positive control: it flags the old web FAIL. `cad/night.sh` starts renders only on CLEAN.
+
+9. **Options must be manufacturable before they are offered** (Chris, MB-17, 2026-12-03). Near ordering, every option in a decision gets its flat pattern drawn and checked (`cad/bendcheck17.py`, `flats17.py` DFM, fasteners) and an independent review before Chris sees it. Concept sketches are fine only early, and must be labelled as concepts.
