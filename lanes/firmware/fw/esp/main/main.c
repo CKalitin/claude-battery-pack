@@ -40,6 +40,7 @@ static void boot_test(const st_hal_t *h, st_report_t *r, st_code_t *logged) {   
 void app_main(void) {
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs();
     st_code_t logged; boot_test(&h, &r, &logged);
+    if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first */
     int64_t t0 = esp_timer_get_time();                                         /* last precharge or contactor command: the E_WELD grace counts from here */
     int64_t t_retry = t0; uint32_t show_until = 0;
     st_btn_t btn; st_btn_init(&btn, hal_button(), now_ms());                   /* the press that woke the BQ is still down: ignored until released */

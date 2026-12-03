@@ -25,7 +25,7 @@ int main(void) {
     printf("  healthy boot: %u ms, R911 %d mJ, LOAD+ %.2f V of %.2f V\n", s.now_ms, s.r911_mj, s.load_v, s.pack_v);
 
     struct { const char *name; int *field; int val; st_code_t code; } F[] = {
-        {"Q801 shorted", &s.q801, FET_SHORT, E_GV14}, {"Q802 shorted", &s.q802, FET_SHORT, E_GV14}, {"Q801 open", &s.q801, FET_OPEN, E_GV14},
+        {"Q801 shorted", &s.q801, FET_SHORT, E_X2}, {"Q802 shorted", &s.q802, FET_SHORT, E_GV14}, {"Q801 open", &s.q801, FET_OPEN, E_GV14},
         {"GV14 coil open", &s.gv14_coil_open, 1, E_GV14}, {"relay upper shorted", &s.qr1, FET_SHORT, E_RLY}, {"relay lower shorted", &s.qr2, FET_SHORT, E_RLY},
         {"relay coil open", &s.rly_coil_open, 1, E_RLY}, {"Q901 shorted", &s.q901, FET_SHORT, E_PRE}, {"Q902 shorted", &s.q902, FET_SHORT, E_PRE},
         {"pump coupling shorted (P4)", &s.pump_dc_coupled, 1, E_PUMP}, {"Q901 open", &s.q901, FET_OPEN, E_PRE}, {"K1101 relay missing but expected", &s.k1101_fitted, 0, E_INV},
@@ -35,11 +35,13 @@ int main(void) {
         boot(&s, &r, &ok);
         if (r.fault != F[i].code || ok) printf("  %s: fault %s, close %d\n", F[i].name, st_code_name(r.fault), ok);
         CHECK(F[i].name, r.latched && r.fault == F[i].code && !ok);
+        if (F[i].field == &s.gv14_coil_open) CHECK("open coil: no shutdown request (harmless, must stay diagnosable)", !st_needs_bq_shutdown(r.fault));
         if (F[i].field == &s.q801 && F[i].val == FET_SHORT) {
             /* physics: shorted Q801 + healthy BQ (DDSG high) closes the GV14 at power-up, with no precharge (bench-checks "ESP32 AND no fault").
                The boot latches E_GV14; the 1 Hz monitor (main.c) then sees X2 low with nothing commanded -> E_X2 -> RST_SHUT. Checked with ALERT stuck
                and a bad SPI rate as well (they used to hide E_X2: sim review M1, fixed 2026-12-03). */
             CHECK("Q801 short: GV14 closed uncommanded (hardware)", s.gv14_closed);
+            CHECK("Q801 short: boot says E_X2 (G0 low, G1 high) and asks for SHUTDOWN", r.fault == E_X2 && st_needs_bq_shutdown(r.fault));
             st_hal_t h = sim_hal(&s); sim_step(&s, 300);
             st_cmd_t k = {.bq_alert = true, .spi_bad = true, .ms_since_cmd = 1000};
             st_code_t c = st_monitor(&h, &r, k);

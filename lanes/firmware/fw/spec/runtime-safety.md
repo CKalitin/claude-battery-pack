@@ -81,7 +81,7 @@ Sequence:
 | T3 | two NTCs disagree by > 10 K at rest | 10 s | warn; no close | no | B2 spread |
 | C1 | discharge current > I_lim(T, SOC) (§8) | per §8 | open | no | D37 |
 | C2 | charge current > 25 A ⚠️ (charger is 20 A) | 2 s | charger off | yes | NPB-360-12TB |
-| G0b | X2 low with nothing commanded at boot (G0 fails: Q801 short + healthy BQ closes the coil at power-up, no precharge) | at once | log, then RST_SHUT ≥ 1 s, same as E_X2 (found by the simulator 2026-12-03; today only E_X2 asks for SHUTDOWN). pcb 2026-12-03: same physics; SHUTDOWN drops REG2 and DDSG. If Q802 is also shorted nothing on the board can open it: the log says "fuse or manual disconnect only". Bench I6: DDSG drop time | yes | sim/README.md finding 2 |
+| G0b | X2 low with nothing commanded at boot (G0 fails) **and high once the BQ FET is forced off (G1 passes)**: Q801 short + healthy BQ closes the coil at power-up, no precharge. An open coil reads low at G0 and G1 alike, so it stays E_GV14 with no shutdown | at once (implemented 2026-12-03, selftest.c + main.c; sim-tested, 2 hand mutants killed; review pending) | log, then RST_SHUT ≥ 1 s, same as E_X2 (found by the simulator 2026-12-03; today only E_X2 asks for SHUTDOWN). pcb 2026-12-03: same physics; SHUTDOWN drops REG2 and DDSG. If Q802 is also shorted nothing on the board can open it: the log says "fuse or manual disconnect only". Bench I6: DDSG drop time | yes | sim/README.md finding 2 |
 | C3 | current ≠ 0 while the state is open (READY/FAULT) | 1 s | E_WELD | yes | S1 |
 | X1 | X2 high while CLOSED | 50 ms | open, E_DROP | yes | R1 |
 | X2 | X2 low while open | 50 ms | RST_SHUT ≥ 1 s after the log | yes | selftest §5 E_X2 |

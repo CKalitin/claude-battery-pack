@@ -145,7 +145,7 @@ static uint8_t read_inputs(pack_sim_t *s, int x2_low) {
 }
 static int x2_low_now(pack_sim_t *s) {          /* X2 is pulled low whenever both FETs conduct through an intact coil, at once (no operate delay for the node) */
     int upper = conducts(s->q801, !!(s->out & OUT_GV14_EN)), lower = conducts(s->q802, s->reg2_on && ((s->out & OUT_DDSG_HI) || s->ddsg_high));
-    return upper && lower && !s->gv14_coil_open;
+    return s->gv14_coil_open || (upper && lower);     /* open coil: nothing pulls X2 up to B+, so it reads low (selftest-spec G0 "finds open coil") */
 }
 static int h_pulse(void *c, uint8_t outs, int us, int at) {
     pack_sim_t *s = c; (void)at; s->pulses++; if (us > s->max_pulse_us) s->max_pulse_us = us;

@@ -90,6 +90,10 @@ void st_boot(const st_hal_t *h, st_report_t *r) {
     for (int i = 0; i < 6; i++) ok = ok && between(s.ntc_mv[i], 100, 3200);
     if (!put(r, ST_B2, ok, s.pack_mv, E_RANGE)) return;
     path(h, r, ST_G0, OUT_GV14_EN, OUT_DDSG_HI, IN_SNS_GV14, E_GV14);
+    /* G0b (2026-12-03, firmware; runtime-safety.md §5): X2 low with nothing commanded (G0 fail) but high once the BQ FET is forced off (G1 pass) means the coil was
+       ENERGISED through the ESP32 side (Q801/U801/GPIO41 short) with DDSG high: the contactor is closed without precharge and only BQ SHUTDOWN opens it.
+       An open coil reads low at G0 and G1 alike, so it stays E_GV14 (no shutdown). E_X2 overrides the first-wins latch because it alone asks for SHUTDOWN */
+    if (r->r[ST_G0] == ST_FAIL && r->r[ST_G1] == ST_PASS) { r->fault = E_X2; r->latched = true; }
     path(h, r, ST_C0, OUT_CHG_RLY_EN, OUT_DCHG_HI, IN_SNS_RLY, E_RLY);
     /* B1b: both G3 and C3 failing means REG2 (U802, U1002 unpowered); one failing is that path */
     bool g3 = r->r[ST_G3] == ST_PASS, c3 = r->r[ST_C3] == ST_PASS;
