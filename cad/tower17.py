@@ -390,7 +390,7 @@ def panel_screws():
     out = []
     for cc in CONNS.values():
         for (xx, yy) in conn_holes(cc):
-            out.append(cyl_z(xx, yy, H + 2, H + 3.4, 2.2) + cyl_z(xx, yy, H - T - 2.5, H + 2, 1.25))
+            out.append(cyl_z(xx, yy, H + 2, H + 3.4, 2.2) + cyl_z(xx, yy, H + 2 - 8.0, H + 2, 1.25))     # M3 x 8 (audit M9: x4 gave 0.4 mm engagement)
     return Compound(out)
 
 # ======================= front / rear plates =======================
@@ -519,7 +519,8 @@ def light_pipe():
     return box(XF - 5.8, XF + PT - 0.2, -(abs(GRID_Y0) - 0.5), abs(GRID_Y0) - 0.5, PIPE_Z - ACR_PIPE / 2, PIPE_Z + ACR_PIPE / 2)
 
 # ======================= module =======================
-NUT_W, NUT_H = 7.0, 2.9                                            # ISO 10511 thin nyloc M4
+NUT_W, NUT_H = 7.0, 2.2                                            # DIN 439 M4 thin nut + threadlocker (audit B1: ISO 10511 nyloc is 5.0 mm, not 2.9)
+POCKET_H = 2.9                                                     # pocket height kept (3.1 with the 0.2 gap): end plates unchanged
 HOLD_Y = 46.0
 def so_ys(x):
     """Deck-1 standoffs: front (-48, +55), rear the same end plate turned 180 deg (-55, +48). +55 at the front: the LED panel hole at y +46.7
@@ -531,7 +532,7 @@ def tslot(x, y, z_edge, inward, depth=7.0):
     """T-slot for a captive ISO 10511 M4 thin nyloc (AF 7, 2.9 high): positive locking."""
     z0, z1 = sorted((z_edge - inward * 1, z_edge + inward * 16))
     cut = box(x - 5, x + 5, y - 2.25, y + 2.25, z0, z1)
-    n0, n1 = sorted((z_edge + inward * depth, z_edge + inward * (depth + NUT_H + 0.2)))
+    n0, n1 = sorted((z_edge + inward * depth, z_edge + inward * (depth + POCKET_H + 0.2)))
     cut += box(x - 5, x + 5, y - NUT_W / 2 - 0.15, y + NUT_W / 2 + 0.15, n0, n1)
     nut = Pos(x, y, n0 + 0.1) * extrude(RegularPolygon(NUT_W / math.sqrt(3), 6), NUT_H) - cyl_z(x, y, n0 - 1, n1 + 1, 2.0)
     return cut, nut
@@ -645,11 +646,11 @@ def mid_studs():
     return Compound([cyl_z(x, y, EP_TOP, EP_TOP + 8.0, 1.65) for (x, y) in MID_SO])
 
 def rods():
-    L = STACK_L + 12.5                                            # both tails 7.0: nut + >= 1 mm of thread; 2.85 mm to the rear plate
+    L = STACK_L + 16.0                                            # both tails 8.0: 2 pitches past each nut (audit 2026-12-03 M10); 1.85 mm to the rear plate; cut 327.8
     r, n = [], []
     for y in (-ROD_Y, ROD_Y):
         for z in ROD_Z:
-            r.append(cyl_x(-STACK_L / 2 - 7.0, STACK_L / 2 + 7.0, y, z, ROD_D / 2))
+            r.append(cyl_x(-STACK_L / 2 - 8.0, STACK_L / 2 + 8.0, y, z, ROD_D / 2))
             for s in (-1, 1):
                 x0 = s * STACK_L / 2
                 hn = 5.0 if s > 0 else 6.0                                  # front: nyloc (collar below); rear: ISO 7042 M6 all-metal prevailing-torque, full strength
@@ -905,7 +906,7 @@ def charger_tb():
             "term_chg_c14": box(CHG_X1 - 4.0, CHG_X1 - 2.0, 37.0, 63.0, 235.0, 255.0)}
 
 def charger_screws():
-    foot = [cyl_z(x, y, Z_DECK1 - 2.0, Z_DECK1, 2.8) + cyl_z(x, y, Z_DECK1, Z_D1 + 5.6, 1.45) + (cyl_z(x, y, Z_D1 + 1.6, Z_D1 + 5.6, 3.1) - cyl_z(x, y, Z_D1 + 1, Z_D1 + 6, 1.45)) for (x, y) in CHG_SCREW_XY]
+    foot = [cyl_z(x, y, Z_DECK1 - 2.0, Z_DECK1, 2.8) + cyl_z(x, y, Z_DECK1, Z_DECK1 + 14.0, 1.45) + (cyl_z(x, y, Z_D1 + 1.6, Z_D1 + 5.6, 3.1) - cyl_z(x, y, Z_D1 + 1, Z_D1 + 6, 1.45)) for (x, y) in CHG_SCREW_XY]
     side = [cyl_y(x, CHG_Y0 - 3.6, CHG_Y0 - 1.6, Z_D1 + CHG_BRZ, 2.8) + cyl_y(x, CHG_Y0 - 1.6, CHG_Y0 + 3.0, Z_D1 + CHG_BRZ, 1.45) for x in CHG_BRX]
     return Compound(foot + side)
 
@@ -950,12 +951,13 @@ def relay():
     brk = box(x0, x1, y0, y1, Z_D1, Z_D1 + 0.8)
     brk -= cyl_z(*RELAY_SCREW_XY, Z_D1 - 1, Z_D1 + 2, 2.2)
     body = box(x0, x1, y0, y1, Z_D1 + 0.8, 262.0)
-    body -= cyl_z(*RELAY_SCREW_XY, Z_D1 - 1, Z_D1 + 4.0, 4.0)
+    body -= cyl_z(*RELAY_SCREW_XY, Z_D1 - 1, Z_D1 + 5.3, 4.6)          # bracket ear: nut + socket room (the real bracket tab is outside the body ⚠️ TE drawing)
     p["relay_bracket"] = brk
     p["relay_body"] = body
     for n, (x, y) in RELAY_PINS.items():
         p[f"relay_tab_{n}"] = box(x - 3.15, x + 3.15, y - 0.4, y + 0.4, 262.0, 273.5)
-    p["screws_relay"] = cyl_z(*RELAY_SCREW_XY, Z_DECK1 - 2.4, Z_DECK1, 3.8) + cyl_z(*RELAY_SCREW_XY, Z_DECK1, Z_D1 + 3.5, 1.95)
+    p["screws_relay"] = cyl_z(*RELAY_SCREW_XY, Z_DECK1 - 2.4, Z_DECK1, 3.8) + cyl_z(*RELAY_SCREW_XY, Z_DECK1, Z_DECK1 + 12.0, 1.95)     # M4 x 12
+    p["nut_relay"] = Pos(RELAY_SCREW_XY[0], RELAY_SCREW_XY[1], Z_D1 + 0.8) * extrude(RegularPolygon(7.0 / math.sqrt(3), 6), 4.0) - cyl_z(*RELAY_SCREW_XY, Z_D1, Z_D1 + 6, 2.0)   # M4 nyloc on the bracket (audit M7: joint had no nut)
     return p
 
 # ---- BMS bridge + board envelope (pcb lane; connectors J1-J9, spec/interface.md §4) ----
