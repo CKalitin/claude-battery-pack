@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-22 SCS decost sweep (helper); lid solder-inlet full run; PCB-16 mounting renders for pcb
+Current task: lid (solder inlet) clean at v17-lid3, fourth independent check running; MB-22 decost sweep running; PCB-16 renders sent to pcb
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
-Next step: when lid review 4 lands: fix + one full run (also tests the wider LV clearance set); then post the lid batch + renders to Chris (MB-20); Chris: MB-21, MB-22
+Next step: fix lid review 4 findings; post the lid batch + renders to Chris; post MB-22 decost list and apply the safe savings
 Last result: MB-21 closed (300 A); MB-18 parts chosen (button PV1F240SS, C04 adapter + solder sleeves); FW-2 button sequence in docs
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
