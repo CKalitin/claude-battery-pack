@@ -72,3 +72,5 @@ Chris:
 **2026-12-03:** C09 now the 80 mm SameSky CFM-8015CF-130-301 (D54, main-battery), 2-wire on CN100 pins 1/2, pin 3 empty; modelled lead 59 mm, 110 ordered. The Sunon 40 mm notes above are superseded.
 
 **2026-12-03 (Chris via ops):** "I can hand solder, I am compienent and hand soldered the HVC." Hand soldering is for board parts only (not WQFN); harnesses stay vendor-built (W1). C01 dropped (he has the shunt harness). C09 is the 80 mm SameSky fan.
+
+**2026-12-03 (main-battery review pass 11):** B+ (C02, J3-2) ordered 135 mm -0/+5 incl. ring (worst 140 + 35.0 board copper = 175 <= 178; 142 left only 1 mm on a toleranced length). Rings on Blue Sea 5191/2151 studs (C02 B+ and LOAD+, C11, C13) are 5/16" (M8) hole rings; Blue Sea "M8 (5/16\")", pitch unconfirmed (likely 5/16-18 UNC), nuts are Blue Sea's own. A3 earth and H2b chassis lengths change by a few mm (top screw row 3.6 mm lower): waiting for main-battery's final numbers.

@@ -15,6 +15,8 @@ M8_18 = "M8 ring, 18 AWG, MPN OPEN"
 M8_10 = "M8 ring, 10 AWG, MPN OPEN"
 FER = "bootlace ferrule, 10 AWG, MPN OPEN"
 R38 = "M8 ring, 10 AWG, 90 deg barrel up, MPN OPEN"
+BS18 = "5/16\" (M8) hole ring for Blue Sea stud, 18 AWG, MPN OPEN"
+BS38 = "5/16\" (M8) hole ring for Blue Sea stud, 10 AWG, 90 deg barrel up, MPN OPEN"
 TW = "18 AWG 105C thin-wall, OD <= 1.85 mm"
 S20 = "20 AWG 105C, OD <= 1.85 mm"
 S22 = "22 AWG 105C, OD <= 1.85 mm"
@@ -29,8 +31,8 @@ C("C01", "Shunt, J2 (H1) - Chris already has this harness (3 Dec)", "NOT ORDERED
   [(str(i), n, n, S22, c, "170 " + P, T, "strip + tin") for i, n, c in [(1,"VDD (+5V)","red"),(2,"PIN8 (BMS open)","violet"),(3,"MISO","blue"),(4,"SCK","yellow"),(5,"VSS (GND)","black"),(6,"NSS","white"),(7,"MOSI","green"),(8,"OC / PIN7","grey")]],
   ["Circuit numbers are those moulded on the Molex housing. Pin map: Chris 2026-11-30; BMS board pads checked 2026-12-01.", "Tag each free end with its net name. Module pad locations are not specified here; who solders this end is OPEN."], "SHUNT J2", TIE),
 C("C02", "Power taps, J3 (H2)", "PROVISIONAL", H(6, "J3"), "Three separate ring tails",
-  [("2","B+","strap-top nut",TW,"red","142 MAX incl. ring "+P,T,M8_18),("4","LOAD+","2151 inverter stud",TW,"red / white stripe","110 MAX incl. ring "+P,T,M8_18),("6","GND (node A)","node-A nut",TW,"black","340 "+P,T,M8_18),("1, 3, 5","EMPTY","-","-","-","-","none","none")],
-  ["B+ and LOAD+ are UNFUSED pack taps up to the BMS board: 142 and 110 mm are hard maxima (W3: ordered length + board copper <= 178; layout A copper measured 2026-12-01: B+ 142 + 35.0 = 177.0 counted along a path at least 1.4 mm wide, LOAD+ 110 + 31 = 141; board not yet released). Length tolerance PROPOSED +0/-5 mm on both. 29 mm over the 113 routed for ring, both crimps and slack: check against the real M8 ring before cutting.", "No inline fuse or holder on any wire (Chris 2026-12-01); fuses F201/F202 are on the BMS board."], "POWER J3  -  red; each tail: B+ / LOAD+ / GND", TIE+"; heat shrink over each ring barrel"),
+  [("2","B+","strap-top nut",TW,"red","135 -0/+5 incl. ring "+P,T,BS18),("4","LOAD+","2151 inverter stud",TW,"red / white stripe","110 MAX incl. ring "+P,T,BS18),("6","GND (node A)","node-A nut",TW,"black","340 "+P,T,M8_18),("1, 3, 5","EMPTY","-","-","-","-","none","none")],
+  ["B+ and LOAD+ are UNFUSED pack taps up to the BMS board: B+ 135 -0/+5 and LOAD+ 110 mm max (W3: ordered length + board copper <= 178; B+ worst case 140 + 35.0 = 175.0, counted along a path at least 1.4 mm wide (main-battery review pass 11, 3 Dec: 142 cleared by only 1 mm), LOAD+ 110 + 31 = 141; board not yet released). Length tolerance PROPOSED +0/-5 mm on both. 29 mm over the 113 routed for ring, both crimps and slack: check against the real M8 ring before cutting.", "No inline fuse or holder on any wire (Chris 2026-12-01); fuses F201/F202 are on the BMS board."], "POWER J3  -  red; each tail: B+ / LOAD+ / GND", TIE+"; heat shrink over each ring barrel"),
 C("C03", "IMD chassis reference (H2b)", "PROVISIONAL", "M3 ring (to BMS plated hole H201)", "M4 ring (rear-plate -y top screw)",
   [("ring","CHASSIS","ring","22 AWG 105C","green/yellow","150 "+P,"M3 ring, 22 AWG, MPN OPEN","M4 ring, 22 AWG, MPN OPEN")],
   ["One end is at H201, NOT at any J3 pin. J3-4 is LOAD+: building it there would put LOAD+ on the shell."], "CHASSIS H201", "heat shrink over both barrels"),
@@ -56,13 +58,13 @@ C("C10", "P1a charger + to relay", "BLOCKED", "Ferrule (NPB-360-12TB V+ screw te
   [("V+","CHG +","30",P10,"red","200 "+P,FER,"6.3 x 0.8 mm receptacle for 10 AWG, MPN OPEN")],
   ["Charger screw-terminal wire range, V+/V- order and location are unconfirmed. Receptacle must mate with C05's piggyback and rate 20 A continuous.", "Review pass 10: the P1a/P1b FASTON pull is refused as drawn; main-battery may move the relay or use 90 deg receptacles."], "P1a CHG+ RELAY 30", "insulating boot; heat shrink"),
 C("C11", "P1b relay to 2151 charger stud", "BLOCKED", "Relay pin 87, 6.3 x 0.8 mm", "Ring (2151 charger stud)",
-  [("87","CHG + fused","stud",P10,"red","320 "+P,"6.3 x 0.8 mm receptacle for 10 AWG, MPN OPEN",R38)],
+  [("87","CHG + fused","stud",P10,"red","320 "+P,"6.3 x 0.8 mm receptacle for 10 AWG, MPN OPEN",BS38)],
   ["Studs M8 (5/16 in) per main-battery 2026-12-01, from a search summary of the maker page, not confirmed on the part.", "Same review pass 10 hold as C10 (bend 1.9 x OD at the FASTON)."], "P1b RELAY 87", "insulating boot; heat shrink"),
 C("C12", "P2 charger -", "PROVISIONAL", "Ferrule (NPB-360-12TB V- screw terminal)", "Ring (shunt node B, M8)",
   [("V-","CHG -","node B",P10,"black","220 "+P,FER,M8_10+", 90 deg")],
   ["Charger screw-terminal wire range unconfirmed, so the ferrule is too."], "P2 CHG-", "heat shrink over the barrel"),
 C("C13", "P3 inverter +", "PROVISIONAL", "Anderson 1327 red, PP45", "Ring (2151 inverter stud)",
-  [("TB1 red","INV +","stud",P10,"red","320 "+P,"Anderson 261G2-LPBK",R38)],
+  [("TB1 red","INV +","stud",P10,"red","320 "+P,"Anderson 261G2-LPBK",BS38)],
   ["Mates per NTS-400P-SPEC; TB1 not checked on the unit. 41 A, 50 A MRBF. 261G2-LPBK takes 10-14 AWG.", "Stud M8 (main-battery 2026-12-01, not confirmed on the part). Pass 10 bend: 1.4 x OD, listed, not fixed."], "P3 INV+", "heat shrink over the ring barrel"),
 C("C14", "P4 inverter -", "PROVISIONAL", "Anderson 1327G6 black, PP45", "Ring (shunt node B, M8)",
   [("TB1 black","INV -","node B",P10,"black","210 "+P,"Anderson 261G2-LPBK",M8_10)],
