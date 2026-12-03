@@ -5,6 +5,7 @@ Blockers: none (all outside parties; tracked in issues)
 Next step: post Zep/PCBWay/NextPCB replies in their issues
 
 Last result: 22:55 UTC: cables rev R (cb494c6), lid lengths confirmed from v17-lid5; inlet 3-144-633 x1 in Chris's DigiKey cart (his ask, not ordered)
+Idle-ok: waiting on vendor replies (Zep, PCBWay/Liam, NextPCB)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
