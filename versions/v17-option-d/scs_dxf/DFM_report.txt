@@ -6,7 +6,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
   body_half_A segment 3: flat 307.36 mm (need >= 6.59) OK
   body_half_A segment 4: flat 7.03 mm (need >= 6.48) OK
   body_half_A closest hole edge to a bend centre line: 7.9 mm (need >= 6.0) OK
-  body_half_A tab flanges (formed) [45.0, 14.2, 14.2, 14.2] mm (min formed flange 7.7) OK
+  body_half_A tab flanges (formed) [44.0, 14.2, 14.2, 14.2] mm (min formed flange 7.7) OK
   body_half_B segment 0: flat 41.59 mm (need >= 6.48) OK
   body_half_B segment 1: flat 13.67 mm (need >= 6.59) OK
   body_half_B segment 2: flat 13.67 mm (need >= 6.59) OK
@@ -24,7 +24,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 177.6, H 339.3
   lid closest hole edge to a bend centre line: 9.2 mm (need >= 6.0) OK
   lid closest slot edge to a bend centre line: 6.6 mm OK
   lid U-channel 2:1: base 135 vs 2 x leg 84 OK
-  copper pack+ 5191 hole: edge 12.0 mm from the bend centre (rule used >= 8) OK
+  copper pack+ 5191 hole: edge 8.0 mm from the bend centre (rule used >= 8) OK
   copper pack- node-A hole: edge 9.0 mm from the bend centre (rule used >= 8) OK
   copper strap: foot flange 19.4, top flange 33.9 mm (min .471in = 12.0) OK; joggle height 27.3 mm (SCS .506-3.75in = 12.9-95) OK
   copper strap foot hole: edge 10.1 mm from the lower bend centre (rule used >= 8)

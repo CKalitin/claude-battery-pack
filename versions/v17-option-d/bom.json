@@ -5,14 +5,14 @@
    "label": "body_half_A (5052 .063, gloss red, 8 M4 taps)",
    "qty": 1,
    "p16": 165.85,
-   "f": 0.91,
-   "each": 150.89,
-   "total": 150.89,
+   "f": 0.9,
+   "each": 149.27,
+   "total": 149.27,
    "note": "v16.3 live quote + taps",
    "ok": "\u26a0\ufe0f",
-   "w": 423.7,
+   "w": 421.7,
    "h": 434.6,
-   "cut": 2207.0,
+   "cut": 2171.0,
    "bends": 12
   },
   {
@@ -20,14 +20,14 @@
    "label": "body_half_B (5052 .063, gloss red, 6 M4 taps)",
    "qty": 1,
    "p16": 141.45,
-   "f": 0.88,
+   "f": 0.87,
    "each": 141.45,
    "total": 141.45,
    "note": "live SCS guest quote 2026-12-02 (D56 height): 10 bends, deburr, gloss red powder; 6 M4 taps NOT added \u26a0\ufe0f",
    "ok": "\u2713",
    "w": 362.1,
    "h": 386.6,
-   "cut": 1897.0,
+   "cut": 1849.0,
    "bends": 10
   },
   {
@@ -72,7 +72,7 @@
    "ok": "\u2713",
    "w": 190.0,
    "h": 420.6,
-   "cut": 13015.0,
+   "cut": 12985.0,
    "bends": 0
   },
   {
@@ -80,14 +80,14 @@
    "label": "module_endplate (6061 .313; feet, rail slots)",
    "qty": 2,
    "p16": 54.83,
-   "f": 1.13,
+   "f": 1.12,
    "each": 54.83,
    "total": 109.66,
    "note": "live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings",
    "ok": "\u2713",
    "w": 158.0,
-   "h": 200.9,
-   "cut": 1124.0,
+   "h": 199.3,
+   "cut": 1117.0,
    "bends": 0
   },
   {
@@ -125,14 +125,14 @@
    "label": "deck1 (G10 .250)",
    "qty": 1,
    "p16": 192.44,
-   "f": 0.83,
+   "f": 0.96,
    "each": 192.44,
    "total": 192.44,
    "note": "live SCS guest quote 2026-12-01 of the .125 DXF outline at .250; hole-to-edge review noted",
    "ok": "\u2713",
    "w": 312.0,
    "h": 158.0,
-   "cut": 1401.0,
+   "cut": 1803.0,
    "bends": 0
   },
   {
@@ -155,14 +155,14 @@
    "label": "g10_bay (G10 .125)",
    "qty": 1,
    "p16": 84.58,
-   "f": 2.1,
+   "f": 2.09,
    "each": 84.58,
    "total": 84.58,
    "note": "live SCS guest quote 2026-11-30, no DFM warning",
    "ok": "\u2713",
    "w": 302.0,
    "h": 86.0,
-   "cut": 1298.0,
+   "cut": 1290.0,
    "bends": 0
   },
   {
@@ -216,13 +216,13 @@
    "qty": 1,
    "p16": 46.98,
    "f": 1.23,
-   "each": 57.8,
-   "total": 57.8,
+   "each": 57.57,
+   "total": 57.57,
    "note": "v16.3 flat price, re-quote bent",
    "ok": "\u26a0\ufe0f",
    "w": 60.6,
    "h": 105.7,
-   "cut": 431.0,
+   "cut": 428.0,
    "bends": 2
   },
   {
@@ -230,14 +230,14 @@
    "label": "bus_pack_neg (Cu .125, 2 bends)",
    "qty": 1,
    "p16": 89.47,
-   "f": 0.55,
-   "each": 49.15,
-   "total": 49.15,
+   "f": 0.56,
+   "each": 49.81,
+   "total": 49.81,
    "note": "v16.3 flat price, re-quote bent",
    "ok": "\u26a0\ufe0f",
    "w": 119.3,
    "h": 50.0,
-   "cut": 466.0,
+   "cut": 475.0,
    "bends": 2
   },
   {
@@ -306,13 +306,13 @@
    "qty": 1,
    "p16": 48.86,
    "f": 0.59,
-   "each": 28.61,
-   "total": 28.61,
+   "each": 28.6,
+   "total": 28.6,
    "note": "v16.3 quote",
    "ok": "\u26a0\ufe0f",
    "w": 163.6,
    "h": 264.9,
-   "cut": 981.0,
+   "cut": 979.0,
    "bends": 0
   },
   {
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1839.2635270644425,
- "total_area": 1816.6206126207828,
- "total_cut": 1861.9064415081023
+ "total": 1838.0661453234484,
+ "total_area": 1815.9338476388646,
+ "total_cut": 1860.1984430080317
 }
