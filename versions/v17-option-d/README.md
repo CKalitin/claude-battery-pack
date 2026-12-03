@@ -58,7 +58,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 | Shunt | x −150…−66.5 | x −149…−65.5 | − riser flange geometry (hole ≥ 8 mm from the bend) |
 | 2151 | y −37.75 | y −47 | top contact discs ≥ 7 mm from the inverter case |
 | 5191 + in-bar | in-bar under the GV14; fuse y −19…4 | 5191 at (123, −2) along +y, fuse y 21…44; in-bar beside the GV14, which is turned 45° (flange ears and terminals share an axis) | no live bar under the contactor; fuse clear of deck 2 and the bridge |
-| Lid inlet / outlet | (138, 20) / (138, 58) | (141, 0) / (141, 42) | off the lid facet, clear of the 5191 lift-out |
+| Lid inlet / outlet | (138, 20) / (138, 58) | inlet Schurter 6162.0010 (143, 6), tab row along y; outlet Qualtek 739W-X2/45 (147.5, 44) | off the lid facet, clear of the 5191 lift-out; live parts ≥ 6 mm from pack copper and LV (lid reviews 1–3) |
 | Fan | y −10…30, z 276.3 | centre (7.78, 296.78) | on the rear-hole grid so its screws land in grid nodes |
 | Deck 2 | two rectangles, no supports | one outline; 4 nylon posts (−150, −17), (−150, 38), (95.9, −26), (115, 74) | screws reachable after the inverter is on |
 | BMS posts | – | (−100, −16.5), (105, 7), (±, 40) | J203 and the 5191 fuse lift-out |
@@ -126,7 +126,7 @@ Single loads: inverting 400 W 10.6 K, charging 8.7 K. Chosen: Ø6.1 (web 1.68 mm
 - ⚠️ BMS board spans 205 mm on 4 posts: 39 Hz first mode (pcb, hand calc), 4 mm at mid-span for a 10 N press against an 8 mm gap.
 - ⚠️ Deck 2: rear posts moved in for the fan; FE 0.61 mm at 5 g, 55 Hz (docs/structure.md), assumed masses.
 - ⚠️ Fan: exact part not chosen; CN100 power and fan-lock behaviour unread. Flex: 2.6 mm slack can bow onto the rear plate (MB-16). LED 2×2 plug 1.3 mm from the unfused B+ header (D55). Side bumpers, fan screws, tape: parts not chosen.
-- ⚠️ Lid bond: the powder-coated lid with the mains parts bonds only through its six M3 screws. Add a star washer under one bare-metal screw, or check the resistance.
+- Lid bond: SCS PEM FH-M3-10 flush stud at (166, 60) (capped during coating), star washer, ring, nyloc; green/yellow lead (with the 150 mm loop) to the single PE splice beside the PE lug; one 18 AWG lead from the splice to the lug ring (TE 2-34108-2). Bench bond test (docs/lid-parts.md, M2′).
 - ⚠️ Tight wires: many CAD runs bend below the 3 × OD rule (per-run numbers: `cad/wire_router.py` log). The LED, A2, LOAD+ and P2 leads are the worst. They are short leads between fixed connectors; add slack on the bench and check the bend by hand.
 - ⚠️ End plate yields locally at EVE's 30 kN; .375 plates not adopted (a cascade; the miss is 12 % peak).
 
