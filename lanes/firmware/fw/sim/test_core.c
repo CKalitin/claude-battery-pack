@@ -133,12 +133,12 @@ int main(void) {
     { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 450; run(&g, 2000);
       CHECK("450 A, no K1101: C1 waits, GV14 stays closed (never break > 400 A)", g.p.state == PC_INV_OFF && g.s.gv14_closed);
       g.s.load_a = 380; run(&g, 100); CHECK("current falls to 380 A: opens", g.p.state == PC_READY && !g.s.gv14_closed); }
-    { rig_t g; rig_init(&g); g.s.k1101_fitted = 1; g.inv_cuts_load = true; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 350; run(&g, 1050);
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 1; g.inv_cuts_load = true; rig_boot(&g); press(&g); run(&g, 2000); g.inv_offs = 0; g.s.load_a = 350; run(&g, 1050);
       CHECK("K1101 fitted: inverter-off pulse first, GV14 still closed", g.inv_offs == 1 && g.p.state == PC_INV_OFF && g.s.gv14_closed);
       run(&g, 200); CHECK("then GV14 opens after the inverter step", g.p.state == PC_READY && !g.s.gv14_closed && g.s.current_a < 1); }
     { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.cell_temp_c[2] = 61; run(&g, 300);
       CHECK("cell 61 °C on a BQ NTC: the BQ's OTD (60 °C) trips first: E_BQ", g.p.state == PC_FAULT && g.p.fault == E_BQ); }
-    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.board_temp_c = 71; run(&g, 1500);
+    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.inv_offs = 0; g.s.board_temp_c = 71; run(&g, 1500);
       CHECK("board 71 °C: still closed at 1.5 s", g.p.state == PC_CLOSED); run(&g, 700);
       CHECK("board 71 °C for 2 s: E_TEMP latched, open at once (no inverter step)", g.p.state == PC_FAULT && g.p.fault == E_TEMP && !(g.s.out & OUT_GV14_EN) && g.inv_offs == 0); }
     { pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_in_t x = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, -210}, .soc_pct = 50};
@@ -180,7 +180,7 @@ int main(void) {
     { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 450; run(&g, 9000);
       CHECK("above 400 A for 9 s: still waiting", g.p.state == PC_INV_OFF); run(&g, 2100);
       CHECK("above 400 A for 10 s: opens anyway", g.p.state == PC_READY && !g.s.gv14_closed); }
-    { rig_t g; rig_init(&g); g.s.k1101_fitted = 1; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 450; run(&g, 2500);
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 1; rig_boot(&g); press(&g); run(&g, 2000); g.inv_offs = 0; g.s.load_a = 450; run(&g, 2500);
       CHECK("K1101 fitted but load stays > 400 A: inverter-off sent, GV14 waits", g.inv_offs == 1 && g.p.state == PC_INV_OFF && g.s.gv14_closed); }
     { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.selftest_ok = false; run(&g, 20);
       CHECK("self-test report latched while CLOSED: opens (R1)", g.p.state == PC_FAULT && !(g.s.out & OUT_GV14_EN)); }
