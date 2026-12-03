@@ -714,7 +714,7 @@ BB_W = 25.0
 TAP_Y = TERM_OFF - 7.5
 def tap_pts():
     return [((cell_x[0] + cell_x[1]) / 2, -TAP_Y), ((cell_x[1] + cell_x[2]) / 2, TAP_Y), ((cell_x[3] + cell_x[4]) / 2, -TAP_Y),
-            ((cell_x[5] + cell_x[6]) / 2, TAP_Y), ((cell_x[6] + cell_x[7]) / 2, -TAP_Y)]
+            ((cell_x[5] + cell_x[6]) / 2, TAP_Y), ((cell_x[6] + cell_x[7]) / 2, -TAP_Y - 5.0)]      # T5 moved -5 for the rotated pack+ step (MB-17)
 
 def busbars():
     out = {}
@@ -792,7 +792,7 @@ def sense_flex():
 
 # ======================= decks =======================
 NEG_CUT = (-147.6, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
-POS_CUT = (102.5, 135.0, -14.0, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
+POS_CUT = (111.0, 131.0, -26.5, -18.5)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
 CHG_X0, CHG_X1 = -126.0, -126.0 + CHG[0]
 CHG_Y0, CHG_Y1 = FY - CHG[1], FY
 CHG_BRX = (CHG_X0 + 44.65, CHG_X0 + 44.65 + 106.4)                  # NPB-360-SPEC 2026-07-06 p.6: 4 x M3 (L 5) in the SIDES only, none in the base; from the TB end

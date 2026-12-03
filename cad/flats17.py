@@ -209,16 +209,18 @@ def rface(x0, x1, y0, y1):
 
 def copper_flats(lines):
     rise = t.Z_P0 - t.Z_COP - 2 * 1.27                       # straight riser between the two bend tangents
-    # pack+ : low sheet to x_edge 103, then BA + riser + BA + flange to 130 (flange starts at the second bend centre 108.7)
-    dev_p = BA_CU + rise + BA_CU + (130.0 - (103.0 + 2 * 1.27 + t.CU))
-    s = rface(t.cell_x[6] - t.BB_W / 2, 140.5, -46, -21) + rface(t.cell_x[6] - t.BB_W / 2, 103.0, -21, 8) + rface(103.0, 103.0 + dev_p, -12, 8)
+    # pack+ (MB-17, step turned 90 deg): strip on the cells (notched to the bend edge under the step), then BA + riser + BA along +y, flange 108..132 to y 8
+    ye, x0, x1 = b.PP_YE, b.PP_X0, b.PP_X1
+    yb1 = ye + BA_CU / 2; yf0 = ye + BA_CU + rise + BA_CU; ystart = ye + 2 * 1.27 + t.CU       # flange start in 3D (bend-2 tangent)
+    s = rface(t.cell_x[6] - t.BB_W / 2, 140.5, -46, -21) - Pos((x0 + x1) / 2, (ye - 21) / 2) * Rectangle(x1 - x0, -21 - ye)
+    s = s + rface(x0, x1, ye, yf0) + rface(b.PP_FX0, b.PP_FX1, yf0, yf0 + (8.0 - ystart))
     for k in (6, 7):
         s -= Pos(t.cell_x[k], -t.TERM_OFF) * Circle(3.3)
     s -= Pos(*t.tap_pts()[4]) * Circle(1.25)
-    xm5191 = 103.0 + dev_p - (130.0 - b.X5191)
-    s -= Pos(xm5191, b.Y5191) * Circle(5.25)
-    face_dxf("bus_pack_pos", s.faces(), bends=[((103.0 + BA_CU / 2, -12, 0), (103.0 + BA_CU / 2, 8, 0)),
-                                               ((103.0 + BA_CU * 1.5 + rise, -12, 0), (103.0 + BA_CU * 1.5 + rise, 8, 0))])
+    ym5191 = yf0 + (b.Y5191 - ystart)
+    s -= Pos(b.X5191, ym5191) * Circle(5.25)
+    face_dxf("bus_pack_pos", s.faces(), bends=[((x0, yb1, 0), (x1, yb1, 0)), ((x0, ye + BA_CU * 1.5 + rise, 0), (x1, ye + BA_CU * 1.5 + rise, 0))])
+    pp_hole_edge = (b.Y5191 - 5.25) - ystart
     dev_n = BA_CU + rise + BA_CU + ((-115.0 - (2 * 1.27 + t.CU)) - (-147.5))
     s = rface(-140.5, t.cell_x[1] + t.BB_W / 2, -46, -21) + rface(-115.0, -88.0, -71, -46) + rface(-115.0 - dev_n, -115.0, -71, -48.5)
     for k in (0, 1):
@@ -228,7 +230,7 @@ def copper_flats(lines):
     s -= Pos(xa, b.NODE_A[1]) * Circle(4.3)
     face_dxf("bus_pack_neg", s.faces(), bends=[((-115.0 - BA_CU / 2, -71, 0), (-115.0 - BA_CU / 2, -48.5, 0)),
                                                ((-115.0 - BA_CU * 1.5 - rise, -71, 0), (-115.0 - BA_CU * 1.5 - rise, -48.5, 0))])
-    for nm, hole_edge in (("pack+ 5191 hole", b.X5191 - 5.25 - (103 + 2 * 1.27 + t.CU)), ("pack- node-A hole", -115 - 2 * 1.27 - t.CU - (b.NODE_A[0] + 4.3))):
+    for nm, hole_edge in (("pack+ 5191 hole", pp_hole_edge), ("pack- node-A hole", -115 - 2 * 1.27 - t.CU - (b.NODE_A[0] + 4.3))):
         lines.append(f"  copper {nm}: edge {hole_edge:.1f} mm from the bend centre (rule used >= 8) {'OK' if hole_edge >= 8 else 'FAIL'}")
     # Z-strap: foot (y -18 .. leg) -> leg up -> top run + pad
     zf = b.ZF

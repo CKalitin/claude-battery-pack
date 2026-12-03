@@ -40,11 +40,14 @@ ZF = Z_P1 + 11.0 + 16.3                           # MRBF top face (strap / lugs 
 FOOT = (143.0, -10.0)                             # strap foot M6 on the in-bar
 BAY_SO = t.BAY_SO_XY
 
+PP_X0, PP_X1, PP_YE = 113.0, 129.0, -25.0                    # pack+ step (MB-17): x span, bend edge y
+PP_FX0, PP_FX1 = 108.0, 132.0                                   # flange under the 5191 (bolt flange 22 mm)
 def pack_straps():
     zt = Z_COP
     pos = box(t.cell_x[6] - t.BB_W / 2, 140.5, -46.0, -21.0, Z_BB, zt)
-    pos += box(t.cell_x[6] - t.BB_W / 2, 103.0, -21.0, 8.0, Z_BB, zt)                # tongue to the riser
-    pos += zbend_y(-12.0, 8.0, 103.0, +1, zt, Z_P0, 130.0)                           # riser x 104.3..107.4, flange = 5191 seat
+    pos -= box(PP_X0, PP_X1, PP_YE, -20.0, Z_BB - 1, zt + 1)                       # strip ends at the bend line under the step (MB-17)
+    pos += zbend_x(PP_X0, PP_X1, PP_YE, +1, zt, Z_P0, -12.0)                       # step turned 90 deg (Chris, MB-17): rises straight off the cell strip, faces +y
+    pos += box(PP_FX0, PP_FX1, PP_YE + 2 * 1.27 + CU, 8.0, Z_P0, Z_P1)               # flange = 5191 seat, wider than the step
     for k in (6, 7):
         pos -= cyl_z(t.cell_x[k], t.cell_pos_y(6), Z_BB - 1, zt + 1, 3.3)
     pos -= cyl_z(*t.tap_pts()[4], Z_BB - 1, zt + 1, 1.25)
@@ -93,6 +96,7 @@ def bay_plate():
     pl = box(-150.0, 152.0, -t.FY, -20.0, Z_PL, Z_P0) + box(136.0, 152.0, -20.0, 7.0, Z_PL, Z_P0)
     pl -= box(147.8, 153.0, -80.0, -66.5, Z_PL - 1, Z_P0 + 1)                      # LED board header (x 149.1, y -77.9..-68.2): the plate is lowered past it
     pl -= box(-151.0, -111.0, -73.0, -46.0, Z_PL - 1, Z_P0 + 1)                      # pack- riser / flange / node A head
+    pl -= box(PP_X0 - 2.0, PP_X1 + 2.0, PP_YE - 1.5, -19.0, Z_PL - 1, Z_P0 + 1)        # notch for the rotated pack+ step (MB-17)
     pl -= box(t.D2_POST_XY[2][0] - 5.3, t.D2_POST_XY[2][0] + 5.3, t.D2_POST_XY[2][1], -19.0, Z_PL - 1, Z_P0 + 1)
     pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.3)                               # passage for the deck-2 post
     holes = [(T1, 4.3), (T2, 4.3)]
