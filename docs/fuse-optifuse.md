@@ -21,3 +21,10 @@
 
 ## Drafts sent to ops for Chris's Gmail (2026-11-30, not sent by me)
 OptiFuse (reply to Cynthia Velazco): asks them to recommend, names F3T-250A / 50A / 30A as our guess. Eaton (reply to Mansij): the three MRBF amp sizes and that the blocks are Blue Sea 5191 / 2151. Eaton catalog numbers come from a distributor snippet (MRBF-030 style); Eaton's page refused the fetch (403), so they are asked as a question, not stated.
+
+## OptiFuse's answer (Cynthia Velazco, 2 Dec 2026 21:07 UTC, from their product manager)
+- **Main:** F3T-250A (Class T, 160 VDC, 50 kA) in a BLT3-400 block. Their words: the fuse is "slightly larger than your available space" and the block's mounting is "considerably larger".
+- **Branches at 6.9 kA:** F3T-50A and F3T-30A, but OptiFuse has **no holder** for them. For 30 A also FPK-30A (BPK-I-501 holder) or FPK-R-30A (BPK-R-501/-101): "not used in battery applications", nuisance trips with inrush.
+- **Their question:** what minimum interrupt rating each branch really needs (fault current at the branches may be below 6.9 kA).
+
+**What it means:** no OptiFuse part drops into the bay. The design keeps the **Blue Sea MRBFs (10 kA at 14 V) bought retail**, in the 5191 and 2151 blocks (≈ USD 66 for three fuses, plus the blocks). The branch fault current is set by the same cells and copper (≈ 6.9 kA bound, docs/power-train.md), so the MRBF's 10 kA covers it; I would answer her "≥ 6.9 kA" if Chris wants to reply. No reply sent (ops: "Don't email anyone").
