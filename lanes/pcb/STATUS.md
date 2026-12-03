@@ -4,7 +4,7 @@ Current task: overnight DFM check of BMS, LED, flex and cables (3 independent re
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
-Last result: cables updated for main-battery pass 11 (B+ 135, 5/16 in rings); checked 05:55 UTC
+Last result: cable DFM fixes + 6 automated checks (REV B, 5d2aed2); flex and rigid DFM in progress; checked 06:25 UTC
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
