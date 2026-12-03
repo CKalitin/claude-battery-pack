@@ -106,3 +106,10 @@ PCBWay CS (Taylor) 2026-12-02 02:49 UTC on W703793AS1P15: order notes ignored, b
 **PCBWay 2026-12-03 10:12 UTC:** LED T-1P16 (5 assembled, pre-audit files) "Passed Review", payable. Reference only: the LED goes to NextPCB; do not pay this item (its silk and origin predate the overnight fixes).
 
 **NextPCB 2-pc quote, 2026-12-03 15:47 UTC (automated sender; no reply per Chris):** BMS 2 pcs $746.10, LED 2 pcs $492.67, both 14-27 working days; mentions part substitutions to confirm (PI/BOM xlsx attached in Gmail). For the pre-audit files: reference pricing only; the re-upload with the checked files gets its own quote.
+
+**NextPCB re-upload, checked files (2026-12-03 ~21:28 UTC = 12-04 05:28 their time; cart only, no checkout, no payment, no message).** Files: led-gerbers.zip (md5 70905700, board b6aedb2c, board-corner origin), led-cpl-nextpcb.xlsx, led-bom-nextpcb.xlsx. **5 boards, 2 assembled.** Their parser **still failed** on the corner-origin zip ("File parsing failed"), so the origin was not the cause; options entered by hand.
+- Items: **P-E115379ASA13** (boards 88.43, 4 days), **T-E115379AA9** (assembly 2 pcs, 341.74 list / 141.74 after the 200 promo, 3-5 days), **B-E115379AA9** (parts 65.34, 18 days). All "Waiting for Payment" (no review step).
+- Calculator: 88.43 + 65.34 + 341.74 (setup 75, material 50, assembly 149.47, operation 67.27) = **495.51 list, 295.51 after promo, before shipping; 14-27 working days.** 6/6 lines matched: F1 0680H5000-05 1.21 and J1 0039300040 1.76 at 7-18 days, SK6805-EC20 0.07485 4-7 days, plan qty 2 sets (618 pixels).
+- Read back from the saved item: 2 layers, 170 x 264.9 panel (160 + 5 mm rails left & right, panel by NextPCB 1x1), 5 pcs, TG150, 1.6, **black / white**, 1 oz, 6/6 mil, 0.3 mm, tented, ENIG 1 u", data conflicts "Ask". Assembly: double-sided, PCBA 2.
+- Special requests stored: board (rails on the 264.9 edges, NPTH sizes and 0.25 mm to copper to confirm, one origin) and assembly (no substitutes, silk dot = VDD, reflow <= 240 C, 72 h / bake 60 C 24 h, J1 hand-soldered last with LED1/LED41/F1 shielded, rotations).
+- **Superseded, don't pay:** ASA11/AA7/B-AA7 and all older LED items.
