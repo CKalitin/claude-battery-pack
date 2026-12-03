@@ -19,3 +19,7 @@ copper: nothing yet.
 - M9 panel screws M3x4 -> >= M3x8; M10 rods 2 x 1 m (1303 mm) and tails +2 pitches; M11 charger foot M3 longer; M13 GV14 stud engagement (drawing).
 - M1 fastener lengths table with stock buy lengths (report has them) into bom.md.
 - minors: tool checks for ~70 fasteners; hold-down procedure in README; standoff M-F in BOM; README 4 deck-1 screws; torque.md PE lug front.
+## Open after the lid-parts batch (2026-12-03)
+- Button: gold-contact PV1 code (J208 is a dry circuit ≲ 0.15 mA, pcb). Candidates PV1F240BBG (gold per TME), PV1F240SG-M01; read E-Switch PV1 ordering table; tell pcb.
+- NTS-400P: read the 12 V no-load / remote-off row in MEAN WELL's datasheet; send firmware the page.
+- Lid bond jumper route (70 mm est.) + model; outlet tab thickness (Qualtek drawing silent).

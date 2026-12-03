@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: overnight audit posted (MB-20 review, MB-21 burst decision); SCS live full-cart quote helper running
+Current task: lid parts modelled (snap-in inlet 6162.0025, outlet 739W-X2/04, lid PE bond stud); full run in progress
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
-Next step: answers on MB-21 (burst) and MB-22 (SCS ship-to); meanwhile model the lid parts + PE bond points; copper shim plan
-Last result: SCS live full cart $1,982.83 (US ship free; Canada goes over cap): MB-22 asked
+Next step: clean run; then gold-contact button code (pcb), NTS-400P 12 V no-load row (firmware); wait MB-21, MB-22
+Last result: lid parts runs 1-2 caught mains lead ends and a tie inside the new connector bodies; fixed; run 3 in progress
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
