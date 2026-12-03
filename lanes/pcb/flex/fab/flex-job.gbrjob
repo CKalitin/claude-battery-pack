@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8-10.0.8~ubuntu26.04.1"
     },
-    "CreationDate": "2026-12-03T01:13:01+00:00"
+    "CreationDate": "2026-12-03T08:14:33+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -39,11 +39,6 @@
     {
       "Path": "flex-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "flex-F_Paste.gtp",
-      "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {

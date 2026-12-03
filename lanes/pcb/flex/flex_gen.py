@@ -11,11 +11,11 @@ MM = pcbnew.FromMM
 P = lambda x, v: pcbnew.VECTOR2I(MM(OX + x), MM(OY - v))
 tail = json.load(open(os.path.join(HERE, "tail.json")))
 # ---- lanes: (net, width), top (+y) to bottom; offsets from the strip centre
-L = [("CELL4", .5), ("CELL3", .5), ("CELL2", .5), ("CELL1", .5), ("CELL0", .5), ("GND6", .2), ("NTC1", .2), ("NTC2", .2), ("NTC3", .2), ("NTC4", .2), ("NTC5", .2), ("GND", .4)]
-gaps = [.25, .25, .25, .25, .30, .30, .35, .35, .35, .35, .35]
+L = [("CELL4", .5), ("CELL3", .5), ("CELL2", .5), ("CELL1", .5), ("CELL0", .5), ("GND6", .2), ("NTC1", .2), ("NTC2", .2), ("NTC3", .2), ("NTC4", .2), ("NTC5", .2), ("GND", .35)]
+gaps = [.25, .25, .25, .25, .30, .30, .35, .35, .35, .35, .30]     # DFM m2 (2026-12-03): GND .35, last gap .30, stack shifted +0.025 so lanes and the 0.45 GND vias sit >= 0.3 from the 8 mm spine edge
 tot = sum(w for _, w in L) + sum(gaps); off = {}; y = tot / 2
 for k, (n, w) in enumerate(L):
-    off[n] = y - w / 2; y -= w + (gaps[k] if k < 11 else 0)
+    off[n] = y - w / 2 + .025; y -= w + (gaps[k] if k < 11 else 0)
 W = dict(L)
 assert tot <= 7.5, tot
 # ---- geometry from tail.py, mirrored to X = -U - 135
@@ -33,7 +33,9 @@ TAPS = [("T1", "CELL0", "NTC1", -110.86, -26), ("T2", "CELL1", "NTC2", -73.91, 2
 DX, RU, TW = 7.0, 3.5, 4.0
 TWT = {'T2': 2.0, 'T4': 2.0}      # short tabs: 2.0 mm legs, stiffener end 8.0 (tab_fe.py: 0.90 % at 0.72 mm, was 1.87 %)
 FT = {t: dict(via=8.4, stiff=9.2, f=6.2) for t in ('T1', 'T2', 'T3', 'T4', 'T5')}
-OFS = {t: ((.5, -.1, -.6) if t in TWT else (.9, -.2, -.9)) for t in FT}
+OFS = {t: ((.5, -.1, -.59) if t in TWT else (.9, -.2, -.9)) for t in FT}     # DFM m2: short-tab GND -.6 -> -.59 and .25 -> .20 wide (edge .69)
+GW = {t: (.2 if t in TWT else .25) for t in FT}
+CW = {t: (.38 if t in TWT else .5) for t in FT}                                  # DFM m2: short-tab C track .5 -> .38 so copper sits >= 0.3 from the 2.0 mm leg edge
 tabs, ends, paths = [], [], {}
 GDROP = {}
 MIR = {'T5': -1}                  # T5 mirrored (MB-17: pack+ bar step at x 113..129): loop on the -x side, NTC/fuse on +x
@@ -54,6 +56,14 @@ outline = unary_union([tail_out, spine] + tabs + ends).buffer(.4).buffer(-1.2).b
 tip = box(TIPX, 24.5 - 3.25, TIPX + 1.0, 24.5 + 3.25)
 outline = unary_union([outline, tip.intersection(tail_out)]).buffer(0)
 assert outline.geom_type == "Polygon" and not outline.interiors, (outline.geom_type, len(getattr(outline, "interiors", [])))
+OUTLINE_PRE_FILLET = outline
+_add = outline.buffer(1.0, quad_segs=64).buffer(-1.0, quad_segs=64).difference(outline)
+FILLETS = [g for g in getattr(_add, "geoms", [_add]) if g.area > 2e-3 and max(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) <= 1.05 and g.bounds[0] > TIPX + 12]
+outline = unary_union([outline] + [g.buffer(.002) for g in FILLETS]).buffer(0)
+_add = outline.buffer(.95, quad_segs=64).buffer(-.95, quad_segs=64).difference(outline)
+FILLETS += [g for g in getattr(_add, "geoms", [_add]) if g.area > 2e-3 and max(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) <= 1.05 and g.bounds[0] > TIPX + 12]
+outline = unary_union([outline] + [g.buffer(.002) for g in FILLETS]).buffer(0)    # DFM m1: R 1.0 at every concave corner except slot ends (they ARE the slot) and the J201 tip/ear (FH12 mouth)
+assert outline.geom_type == "Polygon" and not outline.interiors
 # ---- board
 b = pcbnew.NewBoard(OUT); b.SetCopperLayerCount(2); ds = b.GetDesignSettings(); ds.SetBoardThickness(MM(.2))
 ds.m_TrackMinWidth = MM(.1); ds.m_MinClearance = MM(.15); ds.m_CopperEdgeClearance = MM(.25); ds.m_HoleClearance = MM(.2); ds.m_ViasMinSize = MM(.45); ds.m_ViasMinAnnularWidth = MM(.1); ds.m_MinThroughDrill = MM(.2); ds.m_HoleToHoleMin = MM(.25); ds.m_SolderMaskMinWidth = 0
@@ -69,7 +79,16 @@ def poly_edge(g):
 outline_s = outline.simplify(.01); poly_edge(outline_s)
 def gpoly(g, layer):
     for q in (g.geoms if hasattr(g, "geoms") else [g]):
-        s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_POLY); s.SetLayer(layer); s.SetFilled(False); s.SetWidth(MM(.1)); s.SetPolyPoints([P(*c) for c in q.exterior.coords[:-1]]); b.Add(s)
+        sp = pcbnew.SHAPE_POLY_SET(); ch = pcbnew.SHAPE_LINE_CHAIN()
+        for c in q.exterior.coords[:-1]: ch.Append(P(*c))
+        ch.SetClosed(True); sp.AddOutline(ch)
+        for h in q.interiors:
+            hc = pcbnew.SHAPE_LINE_CHAIN()
+            for c in h.coords[:-1]: hc.Append(P(*c))
+            hc.SetClosed(True); sp.AddHole(hc)
+        s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_POLY); s.SetLayer(layer); s.SetFilled(False); s.SetWidth(MM(.1)); s.SetPolyShape(sp); b.Add(s)
+INSET = outline.buffer(-.22)                                                   # DFM m4: stiffener edges >= 0.2 inside the outline
+TIPZ = box(TIPX - 1, 24.5 - 3.25, TIPX + 3.0, 24.5 + 3.25)                      # ...except the PI over the J201 tip: flush, cut with the outline
 def trk(net, w, pts, layer):
     for a, c in zip(pts, pts[1:]):
         if math.dist(a, c) < 1e-6: continue
@@ -109,12 +128,13 @@ for k, (n, w) in enumerate(L):
 # ---- J201 fingers: one footprint with 12 pads on F.Cu, coverlay open 3.8 mm from the tip
 f = pcbnew.FOOTPRINT(b); f.SetReference("J1"); f.SetValue("FH12-12S-0.5SH tail"); f.SetPosition(P(TIPX, 24.5)); f.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
 for k, (n, w) in enumerate(L):
-    p = pcbnew.PAD(f); p.SetNumber(str(k + 1)); p.SetAttribute(pcbnew.PAD_ATTRIB_CONN); p.SetShape(pcbnew.PAD_SHAPE_RECT); p.SetSize(pcbnew.VECTOR2I(MM(3.6), MM(.35)))
-    ls = pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.F_Mask); p.SetLayerSet(ls); p.SetPosition(P(TIPX + 2.05, 24.5 + 2.75 - .5 * k)); p.SetNet(N(n)); f.Add(p)
+    p = pcbnew.PAD(f); p.SetNumber(str(k + 1)); p.SetAttribute(pcbnew.PAD_ATTRIB_CONN); p.SetShape(pcbnew.PAD_SHAPE_RECT); p.SetSize(pcbnew.VECTOR2I(MM(4.0), MM(.35)))
+    ls = pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); p.SetLayerSet(ls); p.SetPosition(P(TIPX + 2.25, 24.5 + 2.75 - .5 * k)); p.SetNet(N(n)); f.Add(p)
 f.Reference().SetLayer(pcbnew.F_Fab); f.Value().SetLayer(pcbnew.F_Fab); b.Add(f)
+J1_WIN = 3.95                                                               # DFM m3: one straight coverlay edge 3.95 mm from the tip
 # one coverlay window over all fingers (no web between 0.5 mm fingers), part of J1, mask bridging allowed there
 f.SetAllowSolderMaskBridges(True)
-q = pcbnew.PCB_SHAPE(f); q.SetShape(pcbnew.SHAPE_T_RECT); q.SetLayer(pcbnew.F_Mask); q.SetFilled(True); q.SetWidth(0); q.SetStart(P(TIPX, 24.5 - 3.25)); q.SetEnd(P(TIPX + 3.6, 24.5 + 3.25)); f.Add(q)
+q = pcbnew.PCB_SHAPE(f); q.SetShape(pcbnew.SHAPE_T_RECT); q.SetLayer(pcbnew.F_Mask); q.SetFilled(True); q.SetWidth(0); q.SetStart(P(TIPX - .2, 24.5 - 3.25)); q.SetEnd(P(TIPX + J1_WIN, 24.5 + 3.25)); f.Add(q)
 # ---- spine lanes to their drops, tabs
 for t, c, n, xt, yt in TAPS:
     s = 1 if yt > 0 else -1; p = paths[t]; m = MIR.get(t, 1)
@@ -128,18 +148,18 @@ for t, c, n, xt, yt in TAPS:
         x0 = pts[0][0]; lane = SP_V + off["GND" if net == "GND" else net]
         drop[net] = x0
         if net == 'GND': GDROP[t] = x0
-        via(net, x0, lane); trk(net, .5 if net == c else .2 if net == n else .25, [(x0, lane)] + (pts[1:-1] if net == c else pts[1:]), B)
+        via(net, x0, lane); trk(net, CW[t] if net == c else .2 if net == n else GW[t], [(x0, lane)] + (pts[1:-1] if net == c else pts[1:]), B)
         drop[net + "e"] = pts[-1]
         if net == c:
             ex = pts[-1][0]
-            trk(net, .5, [pts[-2], (ex, yt + s * fv)], B)
+            trk(net, CW[t], [pts[-2], (ex, yt + s * fv)], B)
             via(net, ex, yt + s * fv)                                           # B.Cu -> F.Cu over the stiffener, then the rated chip fuse (no fusible neck; Chris 2026-12-01)
             trk(net, .5, [(ex, yt + s * fv), (ex, yt + s * (fc + .83))], F); trk(net + "R", .8, [(ex, yt + s * (fc - .82)), (ex, yt + s * 3.0)], F)
             fu = pcbnew.FootprintLoad("/usr/share/kicad/footprints/Fuse.pretty", "Fuse_0603_1608Metric"); fu.SetReference("F" + t[1]); fu.SetValue("MFU0603FF00500P500"); fu.SetPosition(P(ex, yt + s * fc)); fu.SetOrientationDegrees(90); b.Add(fu)
             for p_ in fu.Pads():
                 near_ring = abs(OY - p_.GetPosition().y / 1e6 - yt) < fc
                 p_.SetNet(N(net + "R" if near_ring else net))
-            sg = 1 if ex > xt else -1; nx = xt + sg * (1.45 if t in TWT else 1.6)      # outer edge of the tab, beyond the fuse: no B.Cu under it
+            sg = 1 if ex > xt else -1; nx = xt + sg * (1.45 if t in TWT else 1.55)      # outer edge of the tab, beyond the fuse: no B.Cu under it
             trk(net + "R", .3, [(nx, yt + s * 3.0), (nx, yt + s * 4.0)], F); trk(net, .3, [(nx, yt + s * 7.2), (nx, yt + s * 7.6), (ex, yt + s * 8.4)], F)
             nk = pcbnew.FOOTPRINT(b); nk.SetReference("NK" + t[1]); nk.SetValue("fusible neck 0.10 x 3.0, net tie"); nk.SetPosition(P(nx, yt + s * 5.6)); nk.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES); nk.Reference().SetLayer(pcbnew.F_Fab); nk.Value().SetLayer(pcbnew.F_Fab)
             for num, yy, nn in (("1", 4.0, net + "R"), ("2", 7.2, net)):
@@ -151,6 +171,7 @@ for t, c, n, xt, yt in TAPS:
     # NTC 0603 at (xt - 6.4, yt)
     g = pcbnew.FootprintLoad("/usr/share/kicad/footprints/Resistor_SMD.pretty", "R_0603_1608Metric"); g.SetReference("TH" + t[1]); g.SetValue("NCU18XH103F6SRB"); g.SetPosition(P(xt - m * 6.4, yt)); g.SetOrientationDegrees(90)
     b.Add(g); pads = {p_.GetNumber(): p_ for p_ in g.Pads()}
+    for p_ in g.Pads(): p_.SetLocalSolderMaskMargin(MM(.1))                    # DFM m3: NTC coverlay opening +0.1 per side
     up, dn = sorted(g.Pads(), key=lambda p_: p_.GetPosition().y)     # up = smaller KiCad y
     a_, b_ = (up, dn)
     near = {"N": up if s > 0 else dn, "G": dn if s > 0 else up}
@@ -164,7 +185,7 @@ for t, c, n, xt, yt in TAPS:
     # ring: PTH 3.4, pad 7 on both layers
     r = pcbnew.FOOTPRINT(b); r.SetReference(t); r.SetValue("M3 ring"); r.SetPosition(P(xt, yt)); r.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
     pd = pcbnew.PAD(r); pd.SetNumber("1"); pd.SetAttribute(pcbnew.PAD_ATTRIB_PTH); pd.SetShape(pcbnew.PAD_SHAPE_CIRCLE); pd.SetSize(pcbnew.VECTOR2I(MM(7), MM(7))); pd.SetDrillSize(pcbnew.VECTOR2I(MM(3.4), MM(3.4)))
-    ls = pcbnew.LSET(); [ls.AddLayer(l) for l in (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.F_Mask)]; pd.SetLayerSet(ls); pd.SetPosition(P(xt, yt)); pd.SetNet(N(c + "R")); r.Add(pd); r.Reference().SetLayer(pcbnew.F_Fab); r.Value().SetLayer(pcbnew.F_Fab); b.Add(r)
+    ls = pcbnew.LSET(); [ls.AddLayer(l) for l in (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.F_Mask)]; pd.SetLayerSet(ls); pd.SetPosition(P(xt, yt)); pd.SetNet(N(c + "R")); pd.SetLocalSolderMaskMargin(MM(-.05)); r.Add(pd); r.Reference().SetLayer(pcbnew.F_Fab); r.Value().SetLayer(pcbnew.F_Fab); b.Add(r)   # ring coverlay opening 6.9: >= 0.5 coverlay to the R 4 edge
 # GND lanes the whole spine; G6 tied to GND at the start of the spine on B.Cu
 xe = paths["T5"].coords[0][0] + .9
 GND_END = max(GDROP.values())                                                 # last GND drop (T5 is mirrored, so not its loop start + 0.9)
@@ -174,9 +195,10 @@ via("GND", -128.0, SP_V + off["GND6"]); via("GND", -128.0, SP_V + off["GND"]); t
 # ---- stiffeners (User.1 = FR4 rings, User.2 = PI patches)
 for t, c, n, xt, yt in TAPS:
     m = MIR.get(t, 1)
-    gpoly(unary_union([Point(xt, yt).buffer(3.9), box(min(xt, xt - m * 8.8), yt - 2.8, max(xt, xt - m * 8.8), yt + 2.8), box(xt - 2, min(yt, yt + (1 if yt > 0 else -1) * FT[t]['stiff']), xt + 2, max(yt, yt + (1 if yt > 0 else -1) * FT[t]['stiff']))]), pcbnew.User_1)
-    gpoly(box(xt + m * DX - 2.5, 13.2, xt + m * DX + 2.5, 20.8), pcbnew.User_2)
-gpoly(stiff_tail, pcbnew.User_2); gpoly(box(-130, 13.2, -126, 20.8), pcbnew.User_2)
+    gpoly(unary_union([Point(xt, yt).buffer(3.9), box(min(xt, xt - m * 8.8), yt - 2.8, max(xt, xt - m * 8.8), yt + 2.8), box(xt - 2, min(yt, yt + (1 if yt > 0 else -1) * FT[t]['stiff']), xt + 2, max(yt, yt + (1 if yt > 0 else -1) * FT[t]['stiff']))]).intersection(INSET), pcbnew.User_1)
+    h = pcbnew.PCB_SHAPE(b); h.SetShape(pcbnew.SHAPE_T_CIRCLE); h.SetLayer(pcbnew.User_1); h.SetFilled(False); h.SetWidth(MM(.1)); h.SetCenter(P(xt, yt)); h.SetEnd(P(xt + 1.7, yt)); b.Add(h)   # MAJ-2: 3.4 hole in the FR4 at the ring PTH (KiCad polys keep no holes: a User.1 circle inside a User.1 outline is a hole)
+    gpoly(box(xt + m * DX - 2.5, 13.2, xt + m * DX + 2.5, 20.8).intersection(INSET), pcbnew.User_2)
+gpoly(unary_union([stiff_tail.intersection(INSET), stiff_tail.intersection(TIPZ)]), pcbnew.User_2); gpoly(box(-130, 13.2, -126, 20.8).intersection(INSET), pcbnew.User_2)
 for u in (ns["U1"], ns["U2"], ns["U3"], ns["U4"]):
     s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetLayer(pcbnew.User_3); s.SetWidth(MM(.1)); s.SetStart(P(X(u), 56)); s.SetEnd(P(X(u), 69)); b.Add(s)
 def silk(t, x, v, ang=0, h=1.1):

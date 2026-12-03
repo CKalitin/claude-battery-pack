@@ -11,6 +11,7 @@ Chris confirmed he hand-solders (3 Dec, via ops): "I can hand solder, I am compi
 - **Leave empty:** the pads by each CUT mark (F1-F5). The thin track beside them is the fuse; don't bridge, scrape or cut it.
 
 ## Steps
+0. Bake the flex 1-2 h at about 120 C just before soldering (polyimide absorbs moisture and can blister or delaminate under the iron; general practice).
 1. Solder flat on the bench, before the rings are screwed down. Tape the flex down with polyimide tape, 10 mm from the pads.
 2. Flux, fine tip, about 320 C, under 3 s a joint. Not checked against Murata's soldering sheet: read it first.
 3. Tin one pad, tack the part, solder the other end, reflow the first.
