@@ -325,7 +325,7 @@ SB_HOUS = (55.6, 25.4)
 CONN_HOLE = 7.5
 CONNS = {
     "inlet_iec_c14": (141.0, 0.0, 29.6, 19.4, 34.0, "s"),       # Schurter 1061 6162.0010 snap-in, panel 1.6-2.0 (coated lid 1.70-1.85), cutout 29.6 x 19.4, E 28.9 + flag FASTONs; turned so L/N sit side by side along x and both flags exit +y (lid review M2/M3)
-    "outlet_nema515": (147.5, 42.0, 24.5, 24.5, 40.0, "s"),   # x 147.5: >= 6 mm from the 5191 output stud tip and the strap-top nut (lid review B1; was 1.76 mm at x 141)     # Qualtek 739W-X2/04 snap-in, cutout 24.5 x 24.5, ~30 deep + 4.8 FASTONs; panel 0.8-1.8 mm ⚠️ coated lid at the top of that range
+    "outlet_nema515": (147.5, 42.0, 24.5, 24.5, 36.0, "s"),   # Qualtek 739W-X2/45 (IDC, panel 0.8-2.0, 15 A): body ~30 + 14 AWG solid tails;   # x 147.5: >= 6 mm from the 5191 output stud tip and the strap-top nut (lid review B1; was 1.76 mm at x 141)     # Qualtek 739W-X2/04 snap-in, cutout 24.5 x 24.5, ~30 deep + 4.8 FASTONs; panel 0.8-1.8 mm ⚠️ coated lid at the top of that range
     "pushbutton": (-120.0, -47.0, 19.0, 19.0, 30.0, "n"),       # E-Switch PV1F240SS, leads soldered (no receptacles: keeps 30 mm)
 }
 
@@ -335,7 +335,7 @@ def conn_holes(c):
         return []
     return [(x + s * (sx / 2 + CONN_HOLE), y) for s in (-1, 1)]
 
-LID_BOND = (120.0, 16.0)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
+LID_BOND = (160.5, 61.5)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
 
 def lid():
     L = sheet_extrude(lid_oml(), XR + 0.5, XF - 0.5, inside_left=False)
@@ -381,6 +381,8 @@ def lid_connectors():
             continue
         if ax == "s":
             out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H) + box(x - sx / 2 - 3, x + sx / 2 + 3, y - sy / 2 - 3, y + sy / 2 + 3, H, H + 3.0)   # body incl. FASTONs + front flange ⚠️ 3 mm
+            if n.startswith("inlet"):                                # flag receptacles + conductor tails leave the tab row outward, L to -x, N to +x (pcb, Schurter 1061 p.2)
+                out[n] = out[n] + box(x - sx / 2 - 12.0, x + sx / 2 + 12.0, y - sy / 2, y + sy / 2, LID_IN - d, LID_IN - d + 10.0)
             continue
         body = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H + 6)
         ex = CONN_HOLE + 3
