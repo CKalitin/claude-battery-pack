@@ -335,7 +335,7 @@ def conn_holes(c):
         return []
     return [(x + s * (sx / 2 + CONN_HOLE), y) for s in (-1, 1)]
 
-LID_BOND = (118.0, 0.0)                                         # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
+LID_BOND = (124.0, 22.0)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
 
 def lid():
     L = sheet_extrude(lid_oml(), XR + 0.5, XF - 0.5, inside_left=False)
@@ -399,7 +399,7 @@ def panel_screws():
     """Lid bond stack on the flush stud, inside: internal-tooth washer, ring (green/yellow jumper to the PE lug), M3 nyloc (no panel screws: all lid parts snap in)."""
     x, y = LID_BOND
     z = H - T
-    return (cyl_z(x, y, z - 0.5, z, 3.0) + cyl_z(x, y, z - 1.3, z - 0.5, 3.5) - cyl_z(x, y, z - 2, z + 1, 1.6)) + Pos(x, y, z - 5.3) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 4.0)
+    return (cyl_z(x, y, z - 0.5, z, 3.0) + cyl_z(x, y, z - 1.3, z - 0.5, 3.5) + Pos(x, y, z - 5.3) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 4.0)) - cyl_z(x, y, z - 7, z + 1, 1.6)
 
 # ======================= front / rear plates =======================
 def plate(front):
