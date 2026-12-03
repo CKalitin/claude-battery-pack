@@ -1,0 +1,120 @@
+# Runtime safety specification, draft 0 (2026-12-03, firmware)
+
+**Status: DRAFT, not reviewed.** Not built, not tested. No code may implement a close path from this draft until it has passed an independent review and pcb has checked the hardware facts (rule in `../../plan.md`).
+- Scope: everything after the boot self-test (`lanes/pcb/bms/design/selftest-spec.md` rev B, which stays the spec for boot checks).
+- ⚠️ = unconfirmed. **Q-n** = question; the owner is given in §9.
+
+## 1. What already protects the pack without firmware (never weakened by firmware)
+| Layer | Trip | Acts on | Source |
+|---|---|---|---|
+| BQ OTP CUV | 2.78 V for ≈ 2 s; recovers ≥ 3.04 V | DDSG low → GV14 opens | bq76952.md §7.3 row 21 |
+| BQ OTP COV | 3.64 V for ≈ 250 ms; recovers ≤ 3.34 V | DCHG low → charger relay opens | row 22 |
+| BQ OTC / UTC | 53 °C / ≈ 1 °C (BQ NTC 1-3) | DCHG | rows 23, 25 |
+| BQ OTD / UTD | 60 °C / −20 °C ⚠️ | DDSG | rows 24, 26 |
+| BQ SHUTDOWN | 2.60 V for 5 s | REG1 off → ESP32 and buck off: the UV latch | rows 27-28 |
+| Fuses | MRBF 250 A main, 50 A inverter, 30 A charger | power path | interface §1 |
+| Two-FET ANDs | GV14 = GV14_EN AND DDSG; charger relay = CHG_RLY_EN AND DCHG | coils | B8, gv14-driver.md |
+| Precharge hardware limit | AC-coupled pump: ≤ 6.5 ms after toggling stops | precharge path | B10 |
+| Pull-downs at reset | GV14_EN 100 k, PRE_EN1 strap, LED_EN strap | **any ESP32 reset, panic or brown-out opens the GV14** | esp32-pinmap.md |
+
+**Not covered by hardware:** over-current below the fuses (BQ OCC/OCD/SCD are off: no SRP/SRN, afe.md), the D37 burst limit, NTC4/5 and board NTC (ESP32 ADC only), IMD, weld, charger stop on "full" or box air. **Those are firmware's job and the subject of this spec.**
+
+## 2. States
+| State | GV14_EN | Precharge | CHG_RLY_EN | Inverter remote | Enter | Leave |
+|---|---|---|---|---|---|---|
+| BOOT_TEST | low | test pulses only | test pulses only | init pulse (if K1101 fitted) | reset | pass → READY; fail → FAULT |
+| READY | low | off | low | off (latched) | test passed, or opened cleanly | close request (§4) → PRECHARGE; idle timeout → SLEEP |
+| PRECHARGE | low | on, ≤ 0.5 s | low | off | §4 guard true | done → CLOSING; timeout → FAULT(E_PRE) |
+| CLOSING | **high** | on | low | off | precharge done | X2 low within 50 ms ⚠️ → CLOSED; else FAULT(E_CLOSE) |
+| CLOSED | high | off | low | on, if cells allow | X2 confirmed | any §5 trip → OPENING; button off → OPENING |
+| CHARGING (sub-state of CLOSED) | high | off | **high** | per §6 | §6 guard | §6 stop → CLOSED |
+| OPENING | low | off | low | off | trip or request | X2 high within 50 ms → READY or FAULT; else FAULT(E_X2) |
+| FAULT | low | off | low | off | any latched fault | clear rules §7 → BOOT_TEST |
+| SLEEP | low | off | low | off | idle, or button off | RST_SHUT ≥ 1 s → BQ SHUTDOWN (board unpowered) |
+
+Rules:
+- **R1.** Only the state machine sets GV14_EN, through one function. That function sets it high only in CLOSING or CLOSED, and only while `st_close_allowed()` and every §4 guard still hold. It is re-checked every loop, not latched once.
+- **R2.** Every output is recomputed from the state each loop (no "set and forget"). An unknown state means everything low.
+- **R3.** A safety loop runs at ≥ 10 Hz ⚠️ in its own task with the highest app priority. Wi-Fi, web and LED tasks may never block it.
+- **R4.** Task watchdog 1 s ⚠️ on the safety task. On expiry: panic → reset → pull-downs open everything (§1). Panics are logged at the next boot (reset reason, B0).
+
+## 3. Inputs and their freshness
+| Input | Source | Fresh if | Stale → |
+|---|---|---|---|
+| Cell V ×4, stack, PACK (LOAD+) | BQ, CRC-checked | read ≤ 300 ms ago | FAULT(E_SPI) (st_link: 3 misses at 100 ms) |
+| BQ safety status A/B/C, ALERT | BQ + GPIO10 ISR | ISR at once; status read ≤ 300 ms | E_SPI |
+| BQ temps (NTC 1-3) | BQ | ≤ 1 s | E_SPI |
+| NTC4, NTC5, board NTC | ESP32 ADC1 | ≤ 1 s, in 0.1-3.2 V | E_NTC |
+| Pack current | Tesla shunt SPI frame | ≤ 200 ms ⚠️ (frame rate unknown) | E_SHUNT: open (current limits can't be enforced) |
+| X2, relay node | GPIO4, GPIO2 (inverted, st_inputs_from_pins) | every loop | – |
+| AC present | GPIO9 ADC | ≤ 1 s | treat as absent |
+| IMD ratio | GPIO1 ADC | ≤ 10 s | M2 not_tested |
+
+## 4. Close: guard and sequence
+Guard (all must be true; each failure has its own reason in `/status`):
+1. Boot self-test passed this power cycle. Every check is PASS, except the ones listed as allowed not_tested: **none yet**. Q-1: V1 with K1101 not fitted, M1/M2 before IMD calibration.
+2. No latched fault; ALERT high; BQ safety status A/B/C all zero.
+3. Every cell 3.00 ≤ V ≤ 3.60 V ⚠️ (3.00 = the UV re-qualify level, selftest-spec §5); stack ≥ **10.5 V** (gv14-driver.md: hot-coil pick-up margin).
+4. Every temperature in the discharge window (§5 rows T1-T3).
+5. Shunt fresh; |I| < 2 A ⚠️ with everything open (no current while open: else weld or bypass).
+6. LOAD+ < B+ − 2 V, or the last open was < 60 s ago (else LOAD+ is held up by something: E_WELD rule).
+7. **The request is a lid-button press** (Q-2). HTTP can never request a close.
+
+Sequence:
+1. PRECHARGE: PRE_EN1 high, pump bursts re-queued every 40 ms only while the state is PRECHARGE.
+2. **Open-fuse gate (bench-checks 16):** at t = 10-50 ms ⚠️, LOAD+ must still be well below B+ (the load capacitors are charging). If LOAD+ ≥ B+ − 1 V that early, the load side is open (F202 blown or a loose clip): abort, E_PRE_OPEN. ⚠️ The BQ PACK scan is 189 ms (TRM 4.1.1), so this may need a different measurement: open item for pcb.
+3. Done when PACK ≥ B+ − 1 V; time-out 0.5 s → stop, FAULT(E_PRE). No automatic retry ⚠️.
+4. CLOSING: GV14_EN high with the pump still running; X2 low within 50 ms; pump off; PRE_EN1 low.
+5. CLOSED: within 1 s, current and X2 consistent (S1, R1).
+
+## 5. Trips while closed (open = GV14_EN low, precharge off, charger relay low)
+| ID | Condition | Delay | Action | Latched | Source |
+|---|---|---|---|---|---|
+| U1 | min cell < 2.90 V | 5 s ⚠️ (rides load sag) | inverter off, then open | no: READY, close again needs min cell ≥ 3.00 V | interface §1 UV ladder; Q-4 |
+| U2 | min cell < 2.80 V (BQ CUV) or ALERT with CUV | at once | open | **yes** | B9, review m1 |
+| O1 | max cell > 3.60 V ⚠️ | 1 s | charger relay off (stay closed) | no | COV 3.64 V in OTP |
+| O2 | max cell ≥ 3.64 V or ALERT with COV | at once | charger off; open if still rising 5 s later ⚠️ | yes | |
+| T1 | any cell NTC > 60 °C, or the board NTC > 70 °C ⚠️ | 2 s | open | yes | OTD 60 °C |
+| T2 | any cell NTC < −20 °C | 2 s | open | yes | UTD |
+| T3 | two NTCs disagree by > 10 K at rest | 10 s | warn; no close | no | B2 spread |
+| C1 | discharge current > I_lim(T, SOC) (§8) | per §8 | open | no | D37 |
+| C2 | charge current > 25 A ⚠️ (charger is 20 A) | 2 s | charger off | yes | NPB-360-12TB |
+| C3 | current ≠ 0 while the state is open (READY/FAULT) | 1 s | E_WELD | yes | S1 |
+| X1 | X2 high while CLOSED | 50 ms | open, E_DROP | yes | R1 |
+| X2 | X2 low while open | 50 ms | RST_SHUT ≥ 1 s after the log | yes | selftest §5 E_X2 |
+| B1 | ALERT, any reason | ISR | GV14_EN and CHG_RLY_EN low at once, then decode | yes | selftest §5 |
+| B2 | BQ link lost (3 × 100 ms) or CRC errors > 1 % | 0.3 s | open both | yes | st_link, st_rate |
+| S1 | shunt frame stale | 200 ms ⚠️ | open | no | §3 |
+| I1 | IMD alarm (calibrated board only) | 10 s | warn; no close until cleared ⚠️ | – | Q-5 |
+| W1 | safety task watchdog | 1 s | reset (opens everything) | logged | R4 |
+
+Every trip: log (code, 4 values) **after** the outputs are low, never before.
+
+## 6. Charging (charger relay)
+Close the relay only when all hold: CLOSED; AC present (GPIO9); every cell NTC between **2 °C** and **50 °C** ⚠️ (UTC 1 °C, OTC 53 °C in OTP); box air (board NTC) under the thermostat limit (**not decided**, main-battery, cooling.md); max cell < 3.55 V ⚠️; no charge fault latched.
+- Stop when "full": stack ≥ 14.2 V and |I| < 5 A ⚠️ for 60 s (charger CV 14.2 V, interface §1). Restart only below 13.3 V ⚠️ (no trickle cycling).
+- Relay readback: relay node vs command (R1-style). Mismatch → open both, latched.
+
+## 7. Clearing a latched fault
+- A long press (or a local USB command), never HTTP alone ⚠️ Q-3.
+- E_BQ (UV): min cell ≥ 3.00 V.
+- After any clear: a full boot self-test before READY.
+- The fault stays in the NVS log.
+
+## 8. Current limits (D37)
+- Envelope: I_lim = 2 × 105 A × C_MAP(T, SOC), from EVE PBRI-LF105-D06-01 rev E Table 13 (30 s pulse) and Table 12 (continuous). Capped at 500 A for ≤ 30 s and 175 A continuous (SB175).
+- Method: an I²t-style budget per 30 s window; open when the budget runs out.
+- **Q-6 is the hard question:** firmware can only enforce this by opening the GV14 under load (or turning off the inverter, which carries ≤ 400 W). Opening at up to 500 A needs the GV14's break rating, **not in the repo ⚠️** (Sensata datasheet to read). Otherwise the limit becomes a warning.
+- When SOC is unknown (no coulomb count since boot): use the most conservative row ⚠️.
+
+## 9. Questions
+| Q | Question | Owner |
+|---|---|---|
+| Q-1 | Which boot checks may stay not_tested at close (V1 with K1101 DNP; M2 before calibration)? | Chris |
+| Q-2 | Close only by the lid button, never Wi-Fi? | Chris |
+| Q-3 | Clear a latched fault from the web page? | Chris |
+| Q-4 | UV ladder order: firmware off at 2.90 V comes **before** "2.75 inverter off", but with the GV14 open the inverter is already unpowered. Is 2.75 meant for a different case? | main-battery |
+| Q-5 | IMD alarm: block close, open, or warn? | Chris |
+| Q-6 | D37 burst limit: open under load, or warn only? GV14 break rating | Chris, after the datasheet read |
+| Q-7 | Early LOAD+ measurement for the open-fuse gate given the 189 ms PACK scan | pcb |
+| Q-8 | Thermostat limit on box air for charging | main-battery |

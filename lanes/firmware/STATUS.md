@@ -1,4 +1,4 @@
-Current task: firmware plan issue for Chris (reviewed) after the doc map
+Current task: firmware plan issue for Chris (independent review running); runtime safety spec draft 0
 Blockers: none
-Next step: independent review of README + plan, then issue in state review
-Last result: fw moved from lanes/pcb/bms/fw to lanes/firmware/fw (pcb agreed); host test 168/0; README map written
+Next step: fold review findings into README/plan, open FW issue (state review, --reviewed)
+Last result: fw moved to lanes/firmware/fw (pcb agreed); host test 168/0; README map + plan + fw/spec/runtime-safety.md draft 0

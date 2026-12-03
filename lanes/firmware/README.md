@@ -86,7 +86,7 @@ The boot self-test is all that exists. **There is no firmware that runs the pack
 
 | # | Missing | Safety? | Notes |
 |---|---|---|---|
-| M1 | **Runtime safety spec**: state machine (SLEEP → BOOT_TEST → READY → PRECHARGE → CLOSED → FAULT), close and open rules, cell limits, fault table | **yes** | selftest-spec covers the boot test only |
+| M1 | **Runtime safety spec** (draft 0 started: `fw/spec/runtime-safety.md`, unreviewed): state machine (SLEEP → BOOT_TEST → READY → PRECHARGE → CLOSED → FAULT), close and open rules, cell limits, fault table | **yes** | selftest-spec covers the boot test only |
 | M2 | Contactor close sequence: precharge → LOAD+ check (incl. bench gate 16, open F202) → close → verify X2 and current | **yes** | B31 override |
 | M3 | Cell limits in firmware: 2.90 V off, 2.75 V inverter off, OV and temperature, charge inhibit < 2 °C, burst and continuous current per D37 (EVE Tables 12-13) | **yes** | ⚠️ how firmware limits current: it can only open the GV14 or turn the inverter off; the SB175 DC out has no other limiter |
 | M4 | ALERT as an interrupt + BQ fault decode + latch and re-qualify | **yes** | stub above |
