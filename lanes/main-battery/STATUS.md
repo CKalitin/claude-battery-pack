@@ -2,8 +2,8 @@
 
 Current task: overnight manufacturability audit (Chris via ops): 4 independent reviewers running on tag v17-audit-base (bought parts, SCS sheet, copper, fasteners/assembly); pcb auditing boards/flex/harnesses
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
-Next step: read reviews in ~/reviews/audit-*.md, adversarial pass (fresh helper), fix + add checks, one heavy-run full run, one MB issue by morning; then lid parts
-Last result: audit reports all in (bought, assembly, sheet, copper; pcb summary in); fix batches 1-3 applied; full run 3 in progress; flex outline updated to pcb adv
+Next step: clean run + tag; adversarial reviewer on the fixed model; then one MB issue with every part, result, evidence, fixes, open items (pcb summary: lanes/pcb/dfm-2026-12-03.md)
+Last result: audit fixes batches 1-5 applied; runs caught 3 knock-on clashes (rods vs rear plate, relay screw, strap foot vs GV14), each fixed; run 5 in progress
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
