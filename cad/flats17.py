@@ -292,6 +292,13 @@ def v17():
     u, holes, slots = lid_flat()
     check("lid", u, [(x, s, d) for x, s, d in holes], lines, slots)
     lines.append(f"  lid U-channel 2:1: base {u.flats[3]:.0f} vs 2 x leg {2 * t.LID_H:.0f} {'OK' if u.flats[3] >= 2 * t.LID_H else 'FAIL'}")
+    from shapely.geometry import Point as _Pt, Polygon as _Pg
+    _m = ezdxf.readfile(os.path.join(OUT, "lid.dxf")).modelspace()
+    _cuts = [_Pg([(v[0], v[1]) for v in e.get_points("xy")]) for e in _m if e.dxftype() == "LWPOLYLINE" and e.dxf.layer == "CUT"][1:]
+    _hw = [(e.dxf.center.x, e.dxf.center.y) for e in _m if e.dxftype() == "CIRCLE" and abs(2 * e.dxf.radius - 3.0) < 0.05]
+    _d = min((_Pt(c).distance(q) for c in _hw for q in _cuts), default=99)
+    lines.append(f"  lid hardware (FH-M3 stud) centre to nearest cut-out: {_d:.2f} mm (SCS >= 6.35) {'OK' if _d >= 6.35 else 'FAIL'}")     # lid re-review M1'
+
     copper_flats(lines)
     p = t.build(harness=False)
     from_solid("plate_front", p["plate_front"], "x"); from_solid("plate_rear", p["plate_rear"], "x")
