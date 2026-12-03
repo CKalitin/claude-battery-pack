@@ -1,6 +1,6 @@
 # BMS board rev B: fab and assembly notes (PCBWay / NextPCB turnkey PCBA)
 
-Board `bms.kicad_pcb` md5 **0ddd1e5450ad07381b7142bd4b829251** (2026-12-03: rev C plus PCB-19, K1101 DNP and R1309/R1310 Yageo; copper and Gerbers unchanged from 71ce37f2). Before that: md5 71ce37f2001a6b5575e4ba89a00e4802, rev C, 2026-12-01: layout A (J203, J204, J205 and R911 moved, LED and coil nets re-routed; reviewed on 881f18ce, which differs only in the rev C silk text), black mask, 0 errors; CPL differs from the previous set in those four parts only, BOM unchanged. **Every cart item (PCBWay, NextPCB, JLCPCB) holds the superseded rev B board: don't order those.** Rules added to the .dru and proven with planted faults (`gen/pass5`).
+Board `bms.kicad_pcb` md5 **1adaebb3a28e777eadc629a464b6eccb** (2026-12-03, rigid DFM fixes: mask margin on U401/J201/J601, silk ≥ 0.15 mm; **copper, paste, drills and outline Gerbers identical to 0ddd1e54**; fuses loose, clips on the BOM; `gen/release_check.py` passes). Before that: md5 0ddd1e5450ad07381b7142bd4b829251 (2026-12-03: rev C plus PCB-19, K1101 DNP and R1309/R1310 Yageo; copper and Gerbers unchanged from 71ce37f2). Before that: md5 71ce37f2001a6b5575e4ba89a00e4802, rev C, 2026-12-01: layout A (J203, J204, J205 and R911 moved, LED and coil nets re-routed; reviewed on 881f18ce, which differs only in the rev C silk text), black mask, 0 errors; CPL differs from the previous set in those four parts only, BOM unchanged. **Every cart item (PCBWay, NextPCB, JLCPCB) holds the superseded rev B board: don't order those.** Rules added to the .dru and proven with planted faults (`gen/pass5`).
 
 Earlier: Board `bms.kicad_pcb` md5 **066c80a9109cc66e0483746f0493488e** (2026-12-01: on-board fuses F201/F202, review passes 8 and 9; supersedes 38a41502 and every file at PCBWay/NextPCB). Fab files regenerated from this md5 (main-battery GO, 2026-12-01).
 
@@ -15,26 +15,45 @@ Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01:
 | Material | FR-4 TG150+ |
 | Min track / space | 0.20 / 0.20 mm (U301's land pattern has one 0.12 mm gap, USB pegs 0.15) |
 | Drills | 0.3 mm vias (453), 0.4 (26). **0.2 mm: 2 vias (BQ_MOSI at R509, one other) and the 12 holes of the ESP32 pad**: check the price step |
-| Vias in pads | none (gate 0); tented both sides |
+| Vias in pads | **U501 only: 12 Ø0.2 mm thermal vias in the ESP32 EPAD (pad 41)**, stock KiCad footprint, open on top inside the mask opening with a 3×3 paste grid between them, tented on the bottom. Intentional: **do not plug or fill**. No other via in a pad (gate 0). Other vias tented both sides |
 | Finish, colours | ENIG; **plain black** mask, white silk (Chris 2026-11-30) |
-| Mask web | every pad gap ≥ 0.22 mm: "keep webs between 0.5 mm pitch pads, please confirm" |
+| Mask web | **≥ 0.127 mm everywhere (Gerber-measured 2026-12-03, rigid DFM fix).** U401, J201 mask margin 0.03 mm and J601 0.02 mm (was the board's 0.05), so their webs are 0.16 mm (were 0.12 and 0.10). Webs still under 0.152 mm, all ≥ 0.127 (NextPCB black minimum): Q401 SOT-89 0.1385 (2), U301 0.145 (2), U701 0.15 (12), U1201 0.15 (14). Order note: "keep mask webs as drawn" |
 | Thermal spokes | outer GND pours, 0.5 mm (1.0 on plated-through), full on Q802, U301, U501, U303, U1201, TVS, J202.5 |
 | H201 | plated M3, CHASSIS, no mask on both pads; copper-free r 4.5. H202-H204 unplated |
-| Silk | "BMS rev C 2026-12", 178 references |
+| Silk | "BMS rev C 2026-12", 178 references; **line and text width ≥ 0.15 mm** (2026-12-03), except 6 J205 outline strokes at 0.12 mm by the board edge (0.15 would break the silk-to-edge rule) |
 | Fiducials | 3 global |
 | Impedance control | none |
 | Quantity | 5 assembled |
 
 ## Assembly
 - Top side only, SMT first, then through-hole: J202-J208 (Mini-Fit Jr 5569, tin, pegs) and R911 (body 1-2 mm above the board). J601 and U501 are listed SMD; J601's shell legs are through-hole.
-- K1101: reflow peak ≤ 240 °C, or fit by hand. U501: MSL 3.
-- 179 placements, 69 BOM lines (68 parts + clips) since the fuses; earlier text said 177 placements, 66 BOM lines, every line with an MPN. No DNP parts. Not parts: TP*, H*, FID*, SG1301 (copper gap, no paste).
+- **K1101 is DNP** (Chris fits it by hand with hot air or a hotplate, ≤ 240 °C, see PCB-19). **Its 10 pads keep their paste on purpose**: the reflowed domes pre-tin them for the hot-air fit (DFM review #4/#10). U501: MSL 3.
+- **178 placements, 66 BOM lines** (2026-12-03), every line with an MPN. F201/F202 are one BOM line: **Keystone 3517 clips, 4 pcs, through-hole, soldered**; the glass fuses 0001.2511 (F201) and 0001.2507 (F202) are **not assembled**: supplied loose (`fab/bms-loose.csv`), Chris pushes them in. DNP: K1101 only. Not parts: TP*, H*, FID*, SG1301 (copper gap, no paste).
+- THT joints on solid pours: J202.5 (all 4 layers full), F201.1 and J203.2 (F.Cu + In2 full): **preheat** (or selective solder) for hole fill.
 - CPL origin: outer edge of the board's lower-left corner, same as Gerbers and drills, KiCad rotations.
 - Polarity to check against `bms-assembly.pdf`: D301, D302, D303, D902, D1201 (SMA); D401, D402, D404, D801, D1001 (SOT-23); D802, D1002 (SOD-123); U401 pin 1; J201 (contacts down).
 - Ask for genuine ST USBLC6-2SC6 (U601).
 
+## Release claims (checked by `gen/release_check.py bms`)
+- Placements: 178
+- BOM lines: 66
+- DNP: K1101 (paste kept on its pads: pre-tin for the hot-air fit)
+- Vias in pads: U501 (12 Ø0.2 thermal vias in the EPAD, intentional, do not plug)
+- Rails: 5 mm on both long edges (or the fab's own rails)
+
+## Order notes for the re-upload (2026-12-03, rigid DFM review; paste into the special-request box of the board and the assembly item)
+- Panel: add 5 mm breakaway rails on both long (213.4 mm) edges, with fiducials, or use your own rails: copper reaches 0.30 mm from the edge and J601's pads are 2.3 mm from it.
+- Solder mask: black. Keep the mask webs as drawn (smallest 0.1385 mm, all ≥ 0.127 mm); do not gang-open fine-pitch pads.
+- U301 (TI RAK0009A) has 0.12-0.125 mm copper gaps between pads and to the GND pour: TI's land pattern, keep as drawn.
+- J601 (GCT USB4105-GF-A): shell-leg annular ring 0.20 mm and peg NPTH 0.196 mm from GND pads: GCT's land pattern, keep as drawn.
+- U501 EPAD: 12 Ø0.2 mm thermal vias in the pad are intentional; do not plug or fill them.
+- Through-hole joints on solid copper pours (J202 pin 5, F201 pin 1, J203 pin 2): please preheat or selective-solder for full hole fill.
+- K1101 is DNP: do not place it, but print paste on its pads (we pre-tin them and fit the relay by hand).
+- F201/F202: solder the Keystone 3517 clips (4 pcs, end stops outward). The 5×20 glass fuses are not part of this assembly; we fit them ourselves.
+- No substitutes.
+
 ## Before ordering
-- DRC (refilled, all severities, parity) 0 / 0 / 0; ERC 0 errors, 1 pin_to_pin warning (U401.38); netlist diff against e08fe8f2: only the X2 and REG1 edits.
+- DRC (refilled, all severities, parity) 0 errors, 0 unconnected, 0 parity, **2 known warnings**: J203 and J206 Mini-Fit 5569-06A2 footprints differ from KiCad's current library copy (board copy kept on purpose; present before the 2026-12-03 changes). `gen/release_check.py bms` passes (BOM/CPL/xlsx, CPL vs board, DNP and paste, Gerber mask webs and copper gaps, hole to copper, the claims below); ERC 0 errors, 1 pin_to_pin warning (U401.38); netlist diff against e08fe8f2: only the X2 and REG1 edits.
 - **Not bounded or bench-only:** design/bench-checks.md (interlock first; OTP is mandatory before the coil can close; IMD calibration).
 - J209 (box NTC connector) is out, confirmed by Chris (via ops, 2026-11-30).
 - Known, accepted: REG1 0.586 mm from +BATT, DDSG 0.326 mm from REG2 at U401, C1203 without its own via, J601 0.55 mm inside the edge, PRE_PUMP and LED_DATA adjacent.
@@ -57,7 +76,7 @@ PCBWay rev B, calculator only (2026-11-30, no files uploaded, "final price subje
 Posts under the board: **nylon** M3 hex, 5.0 AF. Top screws at H202, H203, H204: **nylon M3×10, no washer, head Ø5.6 (r 2.8)**. H201 alone is metal with its ring lug. **Do not fit steel screws or washers at H202-H204:** copper (+BATT on In2 at H202 and H204, GND elsewhere) starts 3.5 mm from the hole centre; **unfused BATT_IN (F.Cu) is 3.75 mm and LOAD_IN (B.Cu) 4.05 mm from H202's centre, so a 7 mm steel washer would sit 0.25 mm from unfused pack +: nylon only.** Rev C: 4.0 mm copper keep-out at all four holes.
 
 ## Fuses (F201, F202)
-Solder two Keystone 3517 clips per fuse (BOM line "3517", 4 pcs), end stops outward. The fuses (0001.2511 in F201, 0001.2507 in F202) are then pushed into the clips by hand: do not solder them.
+Solder two Keystone 3517 clips per fuse (BOM line "F201,F202 / 3517", 4 pcs; the CPL keeps one centroid per fuse footprint, for the clip pair), end stops outward. The fuses (0001.2511 in F201, 0001.2507 in F202) are not in the assembled BOM since 2026-12-03 (`bms-loose.csv`): supplied loose and pushed into the clips by hand: do not solder them.
 
 **PCBWay, board md5 066c80a9 (2026-12-01):** new cart item **W703793AS1P9** (boards) and **T-1P10W703793A** (assembly), files uploaded (gerbers, BOM, CPL, assembly drawing), state "Being reviewed" / "Subject to audit". Options read back: 4 layers, 213.4 x 65, 1.6 mm, S1000H TG150, 4/4 mil, 0.2 mm hole, black, white print, ENIG 1 u", tented, 1 oz outer, 1 oz inner, layers F/In1/In2/B, qty 5; turnkey, top side, 69 unique, 169 SMD, 4 BGA/QFP, 12 through-hole, no substitutes, 3517 clip note. Boards 117.70 + assembly 163.05 - 2.81 member, shipping 28.95 fully discounted = **277.94 USD before parts**, boards 4-5 days, assembly time not shown, review 1-2 days. Items W703793AS1P7/T-1P8 and W703793AS1P5/T-1P6 hold old files: do not order. Nothing ordered.
 
@@ -198,7 +217,7 @@ Not verified: that rewritten MPNs match on the real order (they may be re-checke
 
 **Hand soldering (Chris, 3 Dec, via ops):** "I can hand solder, I am compienent and hand soldered the HVC." Not WQFN. So F201/F202 fuses and the 3517 clips can be fitted by him, and K1101 can be left off the order (PCB-19).
 
-**2026-12-03, PCB-19 (Chris: "If PCB had a review agent go over it I’m fine with it. Use the sooner timeline."):** K1101 DNP (Chris hand-fits it: iron, not hot air, Q1101/Q1102 sit 0.58 mm away; KEMET EE2 reflow limit 240 °C), R1309/R1310 Yageo RC0805FR-072M2L (was Vishay CRCW08052M20FKEA; both 1 %, ±100 ppm/K, 150 V; Yageo gives no ESD/pulse rating, accepted), J601 written USB4105GFA in the NextPCB BOM only (= GCT USB4105-GF-A, 0.95 mm stake; check maker and full MPN in their match table at order review). Gerbers unchanged; BOM 68 lines, CPL 178 rows. Independent review: no design issue; its blocker (firmware latched E_INV with no relay) fixed by CONFIG_BMS_K1101_FITTED (default off). **Order notes to enter at NextPCB: "K1101 DNP: leave its pads empty", "No substitutes".** With K1101 off and the two swaps, NextPCB production 14-27 working days (was 19-29).
+**2026-12-03, PCB-19 (Chris: "If PCB had a review agent go over it I’m fine with it. Use the sooner timeline."):** K1101 DNP (Chris hand-fits it: iron, not hot air, Q1101/Q1102 sit 0.58 mm away; KEMET EE2 reflow limit 240 °C), R1309/R1310 Yageo RC0805FR-072M2L (was Vishay CRCW08052M20FKEA; both 1 %, ±100 ppm/K, 150 V; Yageo gives no ESD/pulse rating, accepted), J601 written USB4105GFA in the NextPCB BOM only (= GCT USB4105-GF-A, 0.95 mm stake; check maker and full MPN in their match table at order review). Gerbers unchanged; BOM 68 lines, CPL 178 rows. Independent review: no design issue; its blocker (firmware latched E_INV with no relay) fixed by CONFIG_BMS_K1101_FITTED (default off). **Order notes to enter at NextPCB: "K1101 DNP: leave its pads empty", "No substitutes".** (Superseded 2026-12-03: K1101's pads keep their paste as pre-tin; use the order-note text under "Order notes for the re-upload".) With K1101 off and the two swaps, NextPCB production 14-27 working days (was 19-29).
 - K1101 hand-fit: CORRECTED 3 Dec by the DFM review: NUH leads end under the body (0.40 mm of pad visible), so hot air or hotplate <= 240 C with flux and low airflow, not iron (Q1101/Q1102 0.58 mm away), no-clean flux, no wash (EE2 seal not stated ⚠️); the firmware initialise pulse sets the relay state at boot; turn on CONFIG_BMS_K1101_FITTED after fitting. Assembly PDF crosses out DNP parts (fab.py --cdnp).
 
 **NextPCB, rev C (PCB-19 swaps), 5 boards, 2 assembled (2026-12-03, cart P-E115379ASA10 / T-AA6 / B-AA6, "Under Review", not ordered):** boards 151.16 + parts 152.61 (2 sets) + assembly 450.62 - 200 promo = 554.39 before the 4 hand-priced lines (F201 0001.2511, F202 0001.2507, 3517 x4 "follow BOM", R1311 CRCW08051M80FKEA unmatched). Production 14-27 working days; slowest lines 7-18. J601 matched USB4105-GF-A, 4-7 days (maker not shown while under review: check GCT). Notes: "No substitutes. K1101 DNP: leave its pads empty." Data conflicts: Ask for Confirmation. Read back black/white, 1 oz outer and inner.

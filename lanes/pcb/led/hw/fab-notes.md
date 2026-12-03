@@ -9,6 +9,17 @@
 - The **0680H5000-01** is the same silver-cap fuse in a 1000 reel: allowed.
 - Panel: 5 mm rails on both 264.9 mm sides, mouse-bite tabs clear of the notches; 3 fiducials on the board (F.Cu 1 mm, mask 2 mm).
 - Not checked by any fab: mask webs at 0.5 mm pads, J1 tails into the 3.0 mm diffuser gap.
+- **Silk ≥ 0.15 mm** (2026-12-03, rigid DFM review #8: 635 strokes and texts raised from 0.12 mm; board md5 now b6aedb2c7e84e312ee6e14a864cb8030; copper, mask, paste, drill and outline Gerbers identical to 0b76eeb0). Mask webs ≥ 0.2 mm, Gerber-measured.
+- **CPL origin** is KiCad's page origin (Y negative), not the board corner; J1 (bottom) is at rotation 180 and F1 at -90. Consistent with the Gerbers: say so in the order notes.
+- **Order notes for the re-upload (2026-12-03):** "Add 5 mm breakaway rails on both 264.9 mm edges (0603 pads are 0.96 mm from them), or use your own rails. Top-side SMT reflow ≤ 240 °C; J1 (back) is the only through-hole part: hand solder after reflow, shield pixels LED1/LED41 and F1, trim J1 tails flush. CPL origin is the page origin (Y negative). No substitutes."
+
+## Release claims (checked by `../bms/hw/gen/release_check.py led`)
+- Placements: 623
+- BOM lines: 6
+- DNP: none
+- Vias in pads: none
+- Rails: 5 mm on both 264.9 mm edges (or the fab's own rails)
+
 
 ## NextPCB quote (2026-12-01, calculator plus files, no order)
 5 boards 160 × 264.9 mm, 2 layer, black, ENIG 1 µ", 8/8 mil (should have been 6/6; re-quote at 6/6), 0.3 drill, assembled, files led-gerbers.zip (their parser failed to read it; parameters set by hand ⚠️), led-bom-nextpcb.xlsx, led-cpl.xlsx:

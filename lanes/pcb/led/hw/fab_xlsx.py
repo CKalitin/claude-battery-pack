@@ -23,3 +23,5 @@ for n, t in (("led-bom-jlc", rows), ("led-cpl-jlc", out)):
     book(os.path.join(J, n + ".xlsx"), t); csv.writer(open(os.path.join(J, n + ".csv"), "w", newline="")).writerows(t)
 shutil.copy(os.path.join(F, "led-bom.csv"), os.path.join(J, "led-bom.csv"))
 print("bom", len(rows) - 1, "cpl", len(out) - 1, "longest cell", max(len(r[1]) for r in rows))
+import subprocess, sys                     # release check (BMS gen/release_check.py), fails loudly
+sys.exit(subprocess.run([sys.executable, os.path.join(H, "..", "..", "bms", "hw", "gen", "release_check.py"), "led"]).returncode)

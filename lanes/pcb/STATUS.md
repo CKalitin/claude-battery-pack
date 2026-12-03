@@ -4,7 +4,7 @@ Current task: overnight DFM: cable fixes done (REV B, 6 checks); rigid and flex 
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: adversarial pass over all three, then per-item summary to main-battery; re-upload BMS, LED and flex at NextPCB
 
-Last result: cable DFM fixes + 6 automated checks (REV B, 5d2aed2); flex and rigid DFM in progress; checked 06:25 UTC
+Last result: flex DFM fixes live (8d907a96, 8 gates) and outline json to main-battery; cables REV B; rigid fix finishing; checked 08:25 UTC
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.

@@ -41,6 +41,29 @@ def natural(ref):
     return (m.group(1), int(m.group(2))) if m else (ref, 0)
 
 
+NEXTPCB_MPN = {"USB4105-GF-A": "USB4105GFA"}      # NextPCB's matcher finds GCT's part under this spelling (PCB-19)
+
+
+def nextpcb_xlsx(out):
+    """bms-bom-nextpcb.xlsx / bms-cpl-nextpcb.xlsx from the csv files just written."""
+    from openpyxl import Workbook
+
+    def book(path, rows):
+        wb = Workbook()
+        s = wb.active
+        for r in rows:
+            s.append(r)
+        wb.save(path)
+    bom = list(csv.DictReader(open(os.path.join(out, "bms-bom.csv"))))
+    cpl = list(csv.DictReader(open(os.path.join(out, "bms-cpl.csv"))))
+    book(os.path.join(out, "bms-bom-nextpcb.xlsx"),
+         [["Designator", "Quantity", "Manufacturer Part Number", "Manufacturer", "Package/Footprint", "Procurement Type"]]
+         + [[r["Designator"], int(r["Qty"]), NEXTPCB_MPN.get(r["Manufacturer Part Number"], r["Manufacturer Part Number"]),
+             r["Manufacturer"], r["Package"], None] for r in bom])
+    book(os.path.join(out, "bms-cpl-nextpcb.xlsx"), [["Designator", "Mid X", "Mid Y", "Rotation", "Layer"]]
+         + [[r["Designator"], float(r["Mid X"]), float(r["Mid Y"]), float(r["Rotation"]), r["Layer"]] for r in cpl])
+
+
 def main():
     # Never writes the board file: works on a copy with the drill origin and title block set (2026-11-30: this used to
     # save the repo board in place).
@@ -79,16 +102,22 @@ def main():
     groups = defaultdict(list)
     values = {}
     cpl = []
+    loose = []          # fuses pushed into the clips by hand after assembly
     for fp in board.GetFootprints():
         ref = fp.GetReference()
         if fp.IsDNP() or fp.IsExcludedFromBOM() or ref.startswith(("TP", "H", "SG", "FID")):
             continue
+        clip = fp.HasField("Clip")       # F201/F202: the fab solders two Keystone 3517 clips; the glass fuse is supplied loose
         mpn = fp.GetFieldText("MPN") if fp.HasField("MPN") else ""
         mfr = fp.GetFieldText("Manufacturer") if fp.HasField("Manufacturer") else ""
         desc = fp.GetFieldText("Description") if fp.HasField("Description") else ""
         thru = any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in fp.Pads()) and not any(p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD for p in fp.Pads())  # J601 (shell) and U501 (EPAD vias) reflow as SMD
         pkg = fp.GetFPID().GetLibItemName().wx_str() if hasattr(fp.GetFPID().GetLibItemName(), "wx_str") else str(fp.GetFPID().GetLibItemName())
         key = (mpn, mfr, pkg, "THT" if thru else "SMD")      # one BOM line per MPN + package
+        if clip:
+            key = ("3517", "Keystone", pkg, "THT")
+            values.setdefault(key, "5x20 fuse clip x2 per ref, solder (fuse loose, not assembled)")
+            loose.append((ref, mfr, mpn, fp.GetValue()))
         groups[key].append(ref)
         values.setdefault(key, fp.GetValue())
         pos = fp.GetPosition()
@@ -101,16 +130,19 @@ def main():
         w.writerow(["Item", "Designator", "Qty", "Manufacturer", "Manufacturer Part Number", "Value", "Package", "Type"])
         for i, (k, refs) in enumerate(sorted(groups.items(), key=lambda kv: natural(sorted(kv[1], key=natural)[0])), 1):
             mpn, mfr, pkg, typ = k
-            w.writerow([i, ",".join(sorted(refs, key=natural)), len(refs), mfr, mpn, values[k], pkg, typ])
-        fus = sorted((fp.GetReference() for fp in board.GetFootprints() if fp.HasField("Clip")), key=natural)      # two clips per fuse share the fuse's footprint; only the clips are soldered
-        if fus:
-            w.writerow([len(groups) + 1, ",".join(f"{r} (2 clips)" for r in fus), 2 * len(fus), "Keystone", "3517", "5x20 fuse clip, solder these", "PC clip", "THT"])
+            w.writerow([i, ",".join(sorted(refs, key=natural)), 2 * len(refs) if mpn == "3517" else len(refs), mfr, mpn, values[k], pkg, typ])
+    with open(os.path.join(OUT, "bms-loose.csv"), "w", newline="") as f:       # not assembled: for the order note and Chris
+        w = csv.writer(f)
+        w.writerow(["Designator", "Manufacturer", "Manufacturer Part Number", "Value", "Note"])
+        for r in sorted(loose, key=lambda x: natural(x[0])):
+            w.writerow(list(r) + ["5x20 glass fuse, supplied loose, pushed into the 3517 clips by hand after assembly"])
     with open(os.path.join(OUT, "bms-cpl.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Rotation", "Layer"])
         for row in sorted(cpl, key=lambda r: natural(r[0])):
             w.writerow(row)
-    print(f"  BOM: {len(groups)} lines, {sum(len(v) for v in groups.values())} placements")
+    print(f"  BOM: {len(groups)} lines, {len(cpl)} placements")
+    nextpcb_xlsx(OUT)
 
     run("kicad-cli", "sch", "export", "pdf", "-o", os.path.join(OUT, "bms-schematic.pdf"), SCH)
     # assembly drawing: every designator (F.Fab), pad outlines, polarity marks, DNP crossed out
@@ -122,6 +154,10 @@ def main():
     except RuntimeError as e:
         print("  STEP export failed:", str(e)[:200])
     print("  wrote", OUT)
+    if OUT == os.path.join(HW, "fab") or os.environ.get("FAB_CHECK"):          # release check on the released set
+        r = subprocess.run(["python3", os.path.join(HERE, "release_check.py"), "bms"], env=dict(os.environ, RC_FAB=OUT, RC_PCB=src))
+        if r.returncode:
+            raise SystemExit("release_check.py failed: do not upload this set")
 
 
 if __name__ == "__main__":
