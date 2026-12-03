@@ -4,6 +4,6 @@ D=${1:-$HOME/agents/main-battery/cad}; LOG=${2:-$HOME/renders/full_run.log}; mkd
 cd "$D"; P=~/.venvs/cad/bin/python; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2; rm -f harness17_ties.json
 { echo "=== export"; $P run_tower17.py --export; echo "=== route"; timeout 900 $P wire_router.py 8; $P ties17.py
 echo "=== bends"; $P bends17.py; echo "=== plugs"; $P plugaudit17.py; echo "=== run"; $P run_tower17.py
-echo "=== flats"; $P flats17.py; $P bom_v17.py; $P fasteners17.py; export V17_WIRES=poly
+echo "=== flats"; $P flats17.py; $P bendcheck17.py; $P bom_v17.py; $P fasteners17.py; export V17_WIRES=poly
 echo "=== clearance"; $P clearance_v17.py; echo "=== assembly"; $P assembly_v17.py; echo ALLDONE; } > $LOG 2>&1
 $P run_summary.py $LOG
