@@ -1,4 +1,4 @@
-# Cable assemblies for NextPCB (rev Q, 2026-12-03)
+# Cable assemblies for NextPCB (rev R, 2026-12-03)
 
 **Budget quote only: no length is final.** Status: 0 ready, 14 provisional, 2 blocked (C10, C11), C01 not ordered.
 
@@ -13,6 +13,11 @@
 - **Wire classes:** UL1569 22/20 AWG 300 V 105 C (signal); UL1015 18 AWG 600 V 105 C (power taps, AC sense, mains); UL3321 10 AWG 600 V 150 C XLPE, OD <= 4.45 mm (all 10 AWG: PP45 261G2-LPBK limit; UL1015 10 AWG is 4.5-4.9 mm); fan's own UL1007 26 AWG.
 - Lengths: main-battery's model centrelines + 50 mm, rounded up to 10 (harnesses.md 3b; + 150 mm loop on lid leads), except B+ 135, LOAD+ 110, AC sense 150. C04 is an adapter to a solder-sleeve splice; Chris cuts the GV14's own leads (rev M). "MPN OPEN" means the class is specified and the vendor proposes the part.
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
+
+
+## 2026-12-03 rev R: lengths confirmed post-merge
+
+main-battery tag v17-lid5 (986fb83, clean): A1 117.8 unchanged (C15 L/N 320); C17 inlet PE ends at the 6100-3 PE lug behind the body, route 47.9 → **250** (was 270 with an 11.3 straight-line gap ⚠️, now modelled). Other lid leads unchanged. Lug hole Ø ≈ 1.8 ⚠️: first-article measurement before release.
 
 ## Decision per cable
 | ID | Cable | Decision | Status | What is missing |
@@ -32,7 +37,7 @@
 | C14 | P4 inverter − | Custom | Provisional | TB1 check on the unit |
 | C15 | A1 mains in (lid harness with C17) | Custom, **one vendor-built lid harness with C17** (rev Q, Chris MB-23 A). Inlet **Schurter 3-144-633 (6100-3)**, rear-mount screw flange, solder lugs 3.5 × 0.8 (typ_6100-3.pdf 01.10.2025 p.4): **vendor buys it**, hooks, solders and boots L/N (Qualtek Q5-3X-1/4, 12 mm) and C17's inlet PE, fits the C13; hipot 1500 V AC, 20 N pull on the inlet joints ⚠️ proposed, continuity. Chris: inlet in from inside, 2 × M3 from outside, PE continuity check. All three leads in the A1 bundle: L 320 (route 117.8), N 320 (route 117.8), each incl. 150 lid loop; PE 180 in-pack, no loop (route 125.9) | Provisional | Lug hole not dimensioned (drawn 1.8, generic tab) ⚠️; wire range and strip not stated ⚠️; L-com C13 18 AWG fit; lengths pending main-battery post-merge confirmation ⚠️ |
 | C16 | A2 mains out | Custom: CN500 18 AWG stranded → Molex 19164-0043 step-down splices (L/N) / closed-end G splice (with C17 outlet PE) → 14 AWG SOLID tails 60 → Qualtek **739W-X2/45** IDC slots (Chris presses them in at lid assembly) | Provisional | Leads 270 (route 69.9, v17-lid3; last 22.2 to the −y-face splices ⚠️ not modelled); tail route 30 ⚠️; IDC insulation OD / strip unstated; Molex solid acceptance + adhesive (sales drawing unread); G splice MPN |
-| C17 | A3 earth bonds + lid PE bond (lid harness with C15) | Custom: closed-end PE splice (5 × 18 AWG) at the chassis PE lug: jumper 60 to the M4 ring on the front +y top screw; inlet PE 270 (route 60.1) **soldered and booted on the 6100-3 PE lug by the vendor** (ships with C15); outlet PE 310 (route 109.6) into C16's G splice; lid bond 230 (route 27.7) to an M3 ring on the lid flush stud (167.5, 60) | Provisional | ⚠️ jumper route ~10 est.; last 11.3 / 25.5 to the lug / G splice not modelled; splice MPN; 6100-3 PE lug ≈ 4 off the L/N row (scaled), joint envelope reused from the 1061 model |
+| C17 | A3 earth bonds + lid PE bond (lid harness with C15) | Custom: closed-end PE splice (5 × 18 AWG) at the chassis PE lug: jumper 60 to the M4 ring on the front +y top screw; inlet PE 250 (route 47.9) **soldered and booted on the 6100-3 PE lug by the vendor** (ships with C15); outlet PE 310 (route 109.6) into C16's G splice; lid bond 230 (route 27.7) to an M3 ring on the lid flush stud (167.5, 60) | Provisional | ⚠️ jumper route ~10 est.; last 11.3 / 25.5 to the lug / G splice not modelled; splice MPN; 6100-3 PE lug ≈ 4 off the L/N row (scaled), joint envelope reused from the 1061 model |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what Zep means by "charger cables" | Not a design | — |
 | — | Antenna coax | **Buy** a U.FL pigtail ≥ 250 mm | Not a harness | — |
 | — | SB175, sense flex | Not cables | — | — |
