@@ -103,7 +103,7 @@ def bay_plate():
     pl -= box(PP_X0 - 2.0, PP_X1 + 2.0, PP_YE - 1.5, -19.0, Z_PL - 1, Z_P0 + 1)        # notch for the rotated pack+ step (MB-17)
     pl -= box(t.D2_POST_XY[2][0] - 5.3, t.D2_POST_XY[2][0] + 5.3, t.D2_POST_XY[2][1], -19.0, Z_PL - 1, Z_P0 + 1)
     pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.3)                               # passage for the deck-2 post
-    holes = [(T1, 4.3), (T2, 4.3)]
+    holes = [(T1, 9.5), (T2, 9.5)]                                 # Ø19 relief: the GV14 nut + DIN 6796 disc bear on the copper, no G10 in the clamp (hwbom review J14, 2026-12-03)
     for (x, y) in (SBN, SBP):
         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, 5.25)                 # plain Ø10.5: the G10 only has to clear the knurl (waterjet ±0.23); the D is in the copper
     for (x, y), sz in ((NODE_B, "M8"), ((X2151, Y2151), "M10"), (FOOT, "M6")):
@@ -181,7 +181,8 @@ def contactor():
     p = {"contactor_gv141bax": b}
     for i, (x, y) in enumerate((T1, T2)):
         p[f"hw_ct_stud_{i}"] = cyl_z(x, y, Z_P1 - GV14["stud"], Z_P1 + 12.0, 4.0)        # M8 stud
-        p[f"nut_ct_{i}"] = cyl_z(x, y, Z_PL - 8.0, Z_PL, 8.5) - cyl_z(x, y, Z_PL - 9, Z_PL + 1, 4.0)      # M8 flanged nut
+        p[f"hw_ct_disc_{i}"] = cyl_z(x, y, Z_P0 - 2.0, Z_P0, 9.0) - cyl_z(x, y, Z_P0 - 3, Z_P0 + 1, 4.2)      # DIN 6796 M8 disc spring (18 OD, flat 2.0)
+        p[f"nut_ct_{i}"] = cyl_z(x, y, Z_P0 - 10.0, Z_P0 - 2.0, 8.5) - cyl_z(x, y, Z_P0 - 11, Z_P0 - 1, 4.0)      # M8 flanged nut, up in the G10 relief on the copper
     return p
 
 def fuse_blocks():

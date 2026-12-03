@@ -17,7 +17,7 @@ from tower17 import box
 
 POS = ("bus_pack_pos", "bus_mod_in", "bus_mod_pos", "strap_main", "bs5191_strap", "bs5191_stud", "bs5191_fuse_0_bot", "bs5191_fuse_0_top",
        "bs2151_strap", "bs2151_stud", "bs2151_fuse_0_bot", "bs2151_fuse_0_top", "bs2151_fuse_1_bot", "bs2151_fuse_1_top", "bolt_5191", "nut_5191",
-       "bolt_2151", "nut_2151", "nut_strap_top", "bolt_foot", "nut_foot", "hw_ct_stud", "nut_ct", "sb175_contact_pos", "hw_sb_stud_pos",
+       "bolt_2151", "nut_2151", "nut_strap_top", "bolt_foot", "nut_foot", "hw_ct_stud", "hw_ct_disc", "nut_ct", "sb175_contact_pos", "hw_sb_stud_pos",
        "hw_sb_nut_pos", "relay_tab_30", "relay_tab_87", "lug_pos", "ring_pos")
 NEG = ("bus_pack_neg", "shunt_bar", "shunt_pcb", "bus_mod_neg", "sb175_contact_neg", "hw_sb_stud_neg", "hw_sb_nut_neg", "bolt_nodeA", "nut_nodeA",
        "bolt_nodeB", "nut_nodeB", "lug_neg", "ring_neg")

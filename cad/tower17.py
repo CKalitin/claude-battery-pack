@@ -956,7 +956,7 @@ def fan():
         f += Pos(x0 + dep / 2, FAN_Y, FAN_Z) * Rot(k * 360 / 7, 0, 0) * Pos(0, 0, 26.0) * Rot(0, 0, 38) * box(-5.0, 5.0, -0.5, 0.5, -9.0, 9.0)
     f += box(x0 + dep - 2.0, x0 + dep - 1.0, FAN_Y - h + 0.5, FAN_Y + h - 0.5, FAN_Z - 1.2, FAN_Z + 1.2) + box(x0 + dep - 2.0, x0 + dep - 1.0, FAN_Y - 1.2, FAN_Y + 1.2, FAN_Z - h + 0.5, FAN_Z + h - 0.5)
     for (y, z) in FAN_SCREW_YZ:
-        f -= cyl_x(x0 - 1, x0 + dep + 1, y, z, 2.15)                 # fan's own Ø4.3 holes
+        f -= cyl_x(x0 - 1, x0 + dep + 1, y, z, 2.25)                 # fan's own Ø4.5 holes (SameSky CFM-80CF rev 1.04 p.5)
     return f
 
 def fan_screws():
