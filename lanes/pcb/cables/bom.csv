@@ -28,21 +28,21 @@ terminal,"unselected, lid part OPEN (C07 BTN)",1,C07,OPEN,class spec; vendor pro
 terminal,"unselected, lid part OPEN (C07 GND)",1,C07,OPEN,class spec; vendor proposes MPN
 terminal,"unselected, lid part OPEN (C17 PE inlet)",1,C17,OPEN,class spec; vendor proposes MPN
 terminal,"unselected, lid part OPEN (C17 PE outlet)",1,C17,OPEN,class spec; vendor proposes MPN
-wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, black",940,C02 C15 C16,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
-wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, green",1190,C15 C16 C17,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
-wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, red",135,C02,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
-wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, red / white stripe",110,C02,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
-wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, white",600,C15 C16,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
-wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, yellow / red stripe",150,C05,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, black",945,C02 C15 C16,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, green",1195,C15 C16 C17,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, red",162,C02,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, red / white stripe",120,C02,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, white",605,C15 C16,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95, yellow / red stripe",175,C05,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
 wire (mm),"UL1569 20 AWG, 300 V 105 C PVC, OD 1.8 +/-0.1, yellow",160,C05,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 20 AWG, 300 V 105 C PVC, OD 1.8 +/-0.1, yellow / black stripe",160,C05,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, black",310,C07,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
-wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, black (orange tag)",280,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, black (orange tag)",300,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, blue",310,C07,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, brown",170,C06,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, green/yellow",150,C03,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
-wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, orange",140,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
-wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, red (orange tag)",140,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, orange",150,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
+wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, red (orange tag)",150,C08,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
 wire (mm),"UL1569 22 AWG, 300 V 105 C PVC, OD 1.6 +/-0.1, white",170,C06,PROVISIONAL length,maker table 1.60/1.80 mm +/-0.1 (search 2026-12-03) ⚠️
-wire (mm),"UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45), black",430,C12 C14,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
-wire (mm),"UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45), red",840,C10 C11 C13,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45), black",455,C12 C14,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
+wire (mm),"UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45), red",880,C10 C11 C13,PROVISIONAL length,"Prysmian, IEWC, Alpha, Helukabel sheets 2.64-2.9 mm (search 2026-12-03)"
