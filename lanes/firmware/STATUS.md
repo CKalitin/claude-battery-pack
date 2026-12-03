@@ -1,4 +1,4 @@
-Current task: weld-fuzz review folded in: fuzz v2 (held episodes, exposure minimums, 5 more rules) found a B1 timing gap, fixed in the core; weld warning one-sided
+Current task: B1 fix reviewed clean (2 minors fixed, 2c204f4); waiting on Chris (FW-1/2/3) and pcb bench data
 Blockers: none
-Next step: fresh review of the B1 fix (safety core change); bench-gated items; FW-1/2/3 with Chris
-Last result: make check all green (core 197, live 14, fuzz 18 M steps 0 failures, every rule exercised)
+Next step: next mutation run once main-battery's CAD run has started (ops); bench-gated: gate delay (16d), P3 shunt proof (16c), weld-suspect time (16a)
+Last result: make check all green: core 198, live 14, fuzz 6 M steps 0 failures, off-press exposure 330/400 seq
