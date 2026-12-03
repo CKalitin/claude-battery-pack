@@ -21,7 +21,7 @@ static const char *CODES[] = {"E_NONE","E_BOOT","E_OTP_REG2","E_OTP","E_RANGE","
 const char *st_name(st_id_t id) { return id < ST_COUNT ? NAMES[id] : "?"; }
 const char *st_code_name(st_code_t c) { return c < E_COUNT ? CODES[c] : "?"; }
 
-static void latch(st_report_t *r, st_code_t c) { if (!r->latched) r->fault = c; r->latched = true; }
+static void latch(st_report_t *r, st_code_t c) { if (!r->latched || c == E_X2) r->fault = c; r->latched = true; }   /* first wins, except E_X2: it alone asks for SHUTDOWN, so no earlier latch may hide it (fixes review M1) */
 static bool put(st_report_t *r, st_id_t id, bool ok, int v, st_code_t c) {
     r->r[id] = ok ? ST_PASS : ST_FAIL; r->value[id] = v;
     if (!ok && c != E_NONE) latch(r, c);
@@ -161,7 +161,7 @@ st_code_t st_link(const st_hal_t *h, st_report_t *r, bool ok) {
     if (r->link_misses < LINK_MISS) return E_NONE;
     h->set(h->ctx, 0xFF, false); latch(r, E_SPI); return E_SPI;
 }
-bool st_clear(st_report_t *r, bool long_press) { if (!long_press) return false; memset(r, 0, sizeof *r); return true; }  /* caller must run st_boot again; results are "not tested" until then */
+bool st_clear(st_report_t *r, bool long_press) { if (!long_press || r->fault == E_X2) return false; memset(r, 0, sizeof *r); return true; }  /* caller must run st_boot again; results are "not tested" until then */
 size_t st_json(const st_report_t *r, char *o, size_t n) {
     static const char *rn[] = {"not_tested", "pass", "fail"}; size_t k = 0;
     k += (size_t)snprintf(o + k, n > k ? n - k : 0, "{\"fault\":\"%s\",\"latched\":%s,\"override\":%s", st_code_name(r->fault), r->latched ? "true" : "false", r->override_used ? "true" : "false");

@@ -65,14 +65,14 @@ void app_main(void) {
         uint32_t tt = 0, bb = 0; hal_spi_counts(&tt, &bb); st_rate_tick(&rate, tt, bb);
         /* BQ ALERT (spec review MAJOR 1, 2026-12-03): the ISR has already dropped CHG_RLY_EN and PRE_EN1 (never GV14_EN). Decide here from Safety Status:
            a DSG-side fault (DDSG already opened the GV14 in hardware) latches E_BQ and drops everything; a CHG-side bit only (COV, OCC, OTC, UTC, COVL) is a
-           normal charge stop: relay off, no latch, BQ latch cleared so ALERT can show the next event. An unreadable status counts as a DSG fault (fail open). */
+           normal charge stop: relay off, no latch, BQ latch cleared. An unreadable status counts as a DSG fault (fail open). */
         static uint32_t alerts_seen; const bool edge = hal_bq_alert_count() != alerts_seen; alerts_seen = hal_bq_alert_count();
         bool dsg_fault = false, al_ok = true; uint16_t al = 0; uint8_t ss[3] = {0};
-        if (hal_bq_alert() || edge) {
+        (void)edge; {                                                          /* Safety Status read EVERY loop, not only on ALERT: a standing CHG-side bit masks the edge of a DSG fault in the same group (UTC then UTD, OTC then OTD, COV then CUV; TRM 6.6; fixes review M3) */
             al_ok = hal_bq_alarm_read(&al, ss);
             const st_bq_class_t q = al_ok ? st_bq_class(ss[0], ss[1], ss[2]) : ST_BQ_DSG_FAULT;
             if (q == ST_BQ_DSG_FAULT) dsg_fault = true;
-            else { h.set(h.ctx, OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false); hal_bq_alarm_clear(al); }   /* charge stop; a lasting COV re-latches at once */
+            else { h.set(h.ctx, OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false); hal_bq_alarm_clear(al); }   /* charge stop. A standing bit does not re-latch (latches on the rising edge, TRM 6.6): hence the read every loop */
         }
         const st_cmd_t k = {.bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)}; const st_code_t c = st_monitor(&h, &r, k);
         if (c != E_NONE && c != logged) {
@@ -90,7 +90,8 @@ void app_main(void) {
             static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int n = s_lg.ready ? st_log_list(&s_lg, e) : 0; xSemaphoreGive(s_mx);
             s_mine.shown = st_btn_fault(&r, n ? &e[n - 1] : NULL); show_until = (now_ms() + BTN_SHOW_MS) | 1; printf("button: last fault %s\n", st_code_name(s_mine.shown));
         }
-        bool rerun = req;
+        bool rerun = req && !r.latched;                                       /* HTTP never clears a latch or re-runs over one (spec §7; fixes review M2) */
+        if (req && r.latched) printf("/selftest refused: fault %s latched, long press needed\n", st_code_name(r.fault));
         if (ev == BTN_LONG) {                                                  /* spec 1.5: a latched fault needs a long press; E_BQ only once every cell is >= 3.00 V. The log keeps it */
             if (!r.latched) printf("button: long press, nothing latched\n");
             else if (st_selftest_allowed(in, k) != ST_REQ_OK) printf("button: clear refused, %s\n", st_req_name(st_selftest_allowed(in, k)));

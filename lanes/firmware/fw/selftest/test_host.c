@@ -121,6 +121,10 @@ int main(void) {
     { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); q.miss = 1; st_monitor(&k, &x, idle); st_monitor(&k, &x, idle); q.miss = 0; st_monitor(&k, &x, idle); q.miss = 1; st_monitor(&k, &x, idle); n++; if (st_monitor(&k, &x, idle) != E_NONE) { fails++; puts("FAIL misses must reset on a good frame"); } }
     B b = good(); st_report_t r; st_hal_t h = H(&b); st_boot(&h, &r); b.x2stuck = 1; st_monitor(&h, &r, idle); b = good(); h = H(&b); st_monitor(&h, &r, idle);
     n++; if (st_clear(&r, false) || !r.latched || !st_clear(&r, true) || r.latched || st_close_allowed(&h, &r)) { fails++; puts("FAIL clear: cleared board must not close before a new boot test"); }
+    { st_report_t q; memset(&q, 0, sizeof q); q.latched = true; q.fault = E_BQ; n++; if (st_clear(&q, true) == false) { fails++; puts("FAIL clear: E_BQ must clear on a long press"); }
+      memset(&q, 0, sizeof q); q.latched = true; q.fault = E_X2; n++; if (st_clear(&q, true) || q.fault != E_X2) { fails++; puts("FAIL clear: E_X2 must never clear while running (review M2)"); }
+      B bx = good(); st_hal_t hx = H(&bx); st_report_t rx; st_boot(&hx, &rx); rx.latched = true; rx.fault = E_SPI; bx.x2stuck = 1; bx.ma = 5000;
+      n++; if (st_monitor(&hx, &rx, idle) != E_X2 || rx.fault != E_X2 || !st_needs_bq_shutdown(rx.fault)) { fails++; puts("FAIL latch: E_X2 must override an earlier latch (review M1)"); } }
     st_report_t z; memset(&z, 0, sizeof z); n++; if (st_close_allowed(&h, &z)) { fails++; puts("FAIL zero report allowed close"); }
     { n += 3; int bad = !sh_frame_ok(SH_READ); for (int i = 0; i < 7; i++) bad += !sh_frame_ok(SH_INIT[i]); if (bad) { fails++; puts("FAIL shunt: the repo's own frames must satisfy the CRC rule"); }
       uint8_t f[8] = {0x41, 0, 0, 0x10, 0x27, 0, 0, 0}; int32_t ma = -1; f[7] = sh_crc8(f, 7); if (!sh_parse(f, &ma) || ma != 10000) { fails++; puts("FAIL shunt parse 10 A"); }
@@ -160,7 +164,7 @@ int main(void) {
       q.cell0 = 2900; bad += st_clear_checked(&k, &x, true) || !x.latched;                  /* UV not recovered */
       q.cell0 = 3000; bad += st_clear_checked(&k, &x, false) || !x.latched;                 /* needs the long press */
       bad += !st_clear_checked(&k, &x, true) || x.latched || st_close_allowed(&k, &x);     /* re-qualified; a new boot test is still needed */
-      { B q2 = good(); st_report_t y; st_hal_t k2 = H(&q2); st_boot(&k2, &y); y.latched = true; y.fault = E_X2; q2.cell0 = 2000; bad += !st_clear_checked(&k2, &y, true); }   /* the cell rule is E_BQ only */
+      { B q2 = good(); st_report_t y; st_hal_t k2 = H(&q2); st_boot(&k2, &y); y.latched = true; y.fault = E_GV14; q2.cell0 = 2000; bad += !st_clear_checked(&k2, &y, true); }   /* the cell rule is E_BQ only (E_X2 never clears: review M2) */
       if (bad) { fails++; printf("FAIL requalify: %d\n", bad); } }
     { n++; int bad = 0; for (int c = 0; c < E_COUNT; c++) bad += st_needs_bq_shutdown((st_code_t)c) != (c == E_X2); if (bad) { fails++; puts("FAIL shutdown only on E_X2"); } }
     { n += 4; int id = 0, bad = 0; char s1[512];
