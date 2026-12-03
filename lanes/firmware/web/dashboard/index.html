@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pack</title>
+<!-- Served from the ESP32's flash over its own Wi-Fi access point: no internet, so no web fonts, no CDN, no libraries.
+     ?mock=1 runs a local simulation of the pack (for design work and screenshots). Draft 0, 2026-12-03. -->
+<style>
+:root{
+  --bg:#0b0b0d; --panel:#131317; --line:#22222a; --text:#ecebe8; --dim:#8c8b92; --faint:#55545c;
+  --red:#d3162d; --red-soft:rgba(211,22,45,.16); --ok:#e9e7e2; --warn:#f0a63a; --cold:#6fa8ff;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding:28px clamp(16px,4vw,56px) 40px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}
+.brand{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
+.brand b{color:var(--text);font-weight:600}
+.state{display:flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--faint);transition:background .4s}
+.dot.live{background:var(--red);box-shadow:0 0 0 0 var(--red-soft);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(211,22,45,.45)}70%{box-shadow:0 0 0 10px rgba(211,22,45,0)}100%{box-shadow:0 0 0 0 rgba(211,22,45,0)}}
+
+.grid{display:grid;grid-template-columns:minmax(300px,1.05fr) 1fr;gap:20px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+
+/* hero */
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 26px 30px}
+.ring{position:relative;width:min(440px,78vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(135deg)}
+.ring .track{stroke:#1f1f25}
+.ring .fill{stroke:var(--red);transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.soc{font-size:clamp(64px,11vw,104px);font-weight:300;line-height:1}
+.soc small{font-size:.32em;color:var(--dim);margin-left:4px}
+.sub{margin-top:10px;font-size:14px;color:var(--dim)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.trio div{text-align:center}
+.trio .v{font-size:26px;font-weight:300}
+.trio .u{font-size:12px;color:var(--dim);margin-left:2px}
+.trio .k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+
+/* right column */
+.col{display:grid;gap:20px;align-content:start}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:170px}
+.cell{display:flex;flex-direction:column;align-items:center;height:100%}
+.bar{position:relative;flex:1;width:100%;max-width:58px;border-radius:10px;background:#1a1a20;overflow:hidden}
+.bar i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#f2f0ec,#b9b7b2);border-radius:10px;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bar.low i{background:linear-gradient(180deg,var(--red),#7d0d1b)}
+.bar.bal::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--warn);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.cell .mv{margin-top:10px;font-size:15px}
+.cell .dev{font-size:11px;color:var(--faint)}
+.spread{display:flex;justify-content:space-between;margin-top:16px;font-size:12px;color:var(--dim)}
+
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.node{border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;font-size:12px;color:var(--faint);transition:all .4s}
+.node b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-bottom:4px}
+.node.on{border-color:rgba(211,22,45,.6);color:var(--text);background:var(--red-soft)}
+
+.temps{display:flex;gap:18px;flex-wrap:wrap}
+.t{min-width:64px}.t .v{font-size:22px;font-weight:300}.t .k{font-size:11px;color:var(--faint);letter-spacing:.12em}
+
+canvas{width:100%;height:120px;display:block}
+.alert{display:none;border:1px solid var(--red);background:var(--red-soft);border-radius:14px;padding:14px 18px;margin-bottom:20px}
+.alert.show{display:block}
+.alert b{color:var(--red);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+footer{margin-top:22px;display:flex;justify-content:space-between;color:var(--faint);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>Pack</b> · 4S2P · 2.69 kWh</div>
+  <div class="state"><span class="dot" id="dot"></span><span id="state">connecting</span></div>
+</header>
+
+<div class="alert" id="alert"><b id="acode"></b> <span id="atext"></span></div>
+
+<div class="grid">
+  <section class="panel hero">
+    <div class="ring">
+      <svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="414.7 552.9"/>
+        <circle class="fill" id="arc" cx="100" cy="100" r="88" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="414.7 552.9" stroke-dashoffset="414.7"/></svg>
+      <div class="center"><div class="soc num" id="soc">--<small>%</small></div><div class="sub" id="runtime">&nbsp;</div></div>
+    </div>
+    <div class="trio">
+      <div><span class="v num" id="pw">--</span><span class="u">W</span><div class="k">Power</div></div>
+      <div><span class="v num" id="volt">--</span><span class="u">V</span><div class="k">Voltage</div></div>
+      <div><span class="v num" id="amp">--</span><span class="u">A</span><div class="k">Current</div></div>
+    </div>
+  </section>
+
+  <div class="col">
+    <section class="panel">
+      <div class="label">Cell groups · mV</div>
+      <div class="cells" id="cells"></div>
+      <div class="spread"><span>spread <span class="num" id="spread">--</span> mV</span><span id="bal">&nbsp;</span></div>
+    </section>
+    <section class="panel">
+      <div class="label">Power path</div>
+      <div class="flow">
+        <div class="node" id="n-ac"><b>AC in</b><span>--</span></div>
+        <div class="node" id="n-chg"><b>Charger</b><span>--</span></div>
+        <div class="node" id="n-ctr"><b>Contactor</b><span>--</span></div>
+        <div class="node" id="n-inv"><b>Outlet</b><span>--</span></div>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="label">Temperatures °C</div>
+      <div class="temps" id="temps"></div>
+    </section>
+    <section class="panel">
+      <div class="label">Last 10 minutes · power</div>
+      <canvas id="hist"></canvas>
+    </section>
+  </div>
+</div>
+<footer><span id="lim">&nbsp;</span><span id="st">&nbsp;</span></footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const MOCK = new URLSearchParams(location.search).has("mock");
+const ARC = 414.7, hist = [];
+
+// ---- mock pack: a gentle discharge into the outlet, then a charge ----
+let m = {t: 0, soc: .62, i: 18};
+function mock() {
+  m.t++;
+  const charging = Math.floor(m.t / 90) % 2 === 1;
+  m.i = charging ? -19.6 : 18 + 6 * Math.sin(m.t / 7) + (Math.random() - .5) * 2;
+  m.soc = Math.min(1, Math.max(0, m.soc - m.i / 3600 / 210 * 30));
+  const ocv = 3.25 + m.soc * .09, cells = [0, 1, 2, 3].map(k => ocv - m.i * .0005 + [0, -.002, .003, .001][k]);
+  return {t: m.t, state: charging ? "CHARGING" : "CLOSED", fault: null, soc: m.soc, soc_known: true,
+    v: cells.reduce((a, b) => a + b), i: m.i, cells, balancing: [false, false, charging, false],
+    temps: {cell: [24.1, 24.6, 23.9, 24.3, 24.0].map(x => x + m.t / 200), board: 31.2 + m.t / 150},
+    contactor: true, charger_relay: charging, ac: charging, inverter: !charging, limit_a: 500,
+    imd: {calibrated: false}, runtime_s: m.i > 1 ? m.soc * 210 / m.i * 3600 : null, selftest: {state: "pass"}};
+}
+
+function fmtTime(s) {
+  if (s == null) return " ";
+  const h = Math.floor(s / 3600), mn = Math.round(s % 3600 / 60);
+  return h ? `${h} h ${String(mn).padStart(2, "0")} min left` : `${mn} min left`;
+}
+
+function render(d) {
+  const live = d.state === "CLOSED" || d.state === "CHARGING";
+  $("dot").className = "dot" + (live ? " live" : "");
+  $("state").textContent = d.state.toLowerCase();
+  const soc = Math.round(d.soc * 100);
+  $("soc").innerHTML = (d.soc_known ? soc : "--") + "<small>%</small>";
+  $("arc").style.strokeDashoffset = ARC * (1 - d.soc);
+  $("runtime").textContent = d.state === "CHARGING" ? `charging · ${Math.round((1 - d.soc) * 210 / 19.6 * 60)} min to full` : fmtTime(d.runtime_s);
+  const p = d.v * d.i;
+  $("pw").textContent = Math.abs(p).toFixed(0);
+  $("volt").textContent = d.v.toFixed(2);
+  $("amp").textContent = (d.i > 0.05 ? "\u2212" : d.i < -0.05 ? "+" : "") + Math.abs(d.i).toFixed(1);   // + = into the pack
+
+  const lo = Math.min(...d.cells), hi = Math.max(...d.cells), mean = d.cells.reduce((a, b) => a + b) / 4;
+  $("cells").innerHTML = d.cells.map((c, k) => {
+    const h = Math.max(4, Math.min(100, (c - 2.5) / (3.65 - 2.5) * 100));
+    const dev = Math.round((c - mean) * 1000);
+    return `<div class="cell"><div class="bar${c < 2.95 ? " low" : ""}${d.balancing[k] ? " bal" : ""}"><i style="height:${h}%"></i></div>
+      <div class="mv num">${(c * 1000).toFixed(0)}</div><div class="dev num">${dev > 0 ? "+" : ""}${dev}</div></div>`;
+  }).join("");
+  $("spread").textContent = Math.round((hi - lo) * 1000);
+  $("bal").textContent = d.balancing.some(x => x) ? "balancing" : " ";
+
+  const node = (id, on, txt) => { $(id).className = "node" + (on ? " on" : ""); $(id).querySelector("span").textContent = txt; };
+  node("n-ac", d.ac, d.ac ? "present" : "none");
+  node("n-chg", d.charger_relay, d.charger_relay ? "on" : "off");
+  node("n-ctr", d.contactor, d.contactor ? "closed" : "open");
+  node("n-inv", d.inverter && d.contactor, d.inverter && d.contactor ? "on" : "off");
+
+  $("temps").innerHTML = d.temps.cell.map((t, k) => `<div class="t"><div class="v num">${t.toFixed(1)}</div><div class="k">CELL ${k + 1}</div></div>`).join("")
+    + `<div class="t"><div class="v num">${d.temps.board.toFixed(1)}</div><div class="k">BOX AIR</div></div>`;
+
+  const a = $("alert");
+  if (d.fault) { a.className = "alert show"; $("acode").textContent = d.fault.code; $("atext").textContent = d.fault.text || ""; } else a.className = "alert";
+  $("lim").textContent = `discharge limit ${d.limit_a} A`;
+  $("st").textContent = `self-test ${d.selftest.state}` + (d.imd.calibrated ? "" : " · insulation monitor not calibrated");
+
+  hist.push(p); if (hist.length > 600) hist.shift(); draw();
+}
+
+function draw() {
+  const c = $("hist"), dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  c.width = w * dpr; c.height = h * dpr; const g = c.getContext("2d"); g.scale(dpr, dpr);
+  if (hist.length < 2) return;
+  const mx = Math.max(50, ...hist.map(Math.abs)) * 1.15, y = v => h / 2 - v / mx * (h / 2 - 6), x = k => k / 599 * w;
+  g.strokeStyle = "#22222a"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+  const grad = g.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, "rgba(211,22,45,.35)"); grad.addColorStop(.5, "rgba(211,22,45,0)"); grad.addColorStop(1, "rgba(111,168,255,.25)");
+  const off = 600 - hist.length;
+  g.beginPath(); g.moveTo(x(off), h / 2); hist.forEach((v, k) => g.lineTo(x(off + k), y(v))); g.lineTo(x(599), h / 2); g.closePath(); g.fillStyle = grad; g.fill();
+  g.beginPath(); hist.forEach((v, k) => k ? g.lineTo(x(off + k), y(v)) : g.moveTo(x(off + k), y(v)));
+  g.strokeStyle = "#d3162d"; g.lineWidth = 1.6; g.stroke();
+}
+
+async function tick() {
+  try {
+    const d = MOCK ? mock() : await (await fetch("/api/live", {cache: "no-store"})).json();
+    render(d);
+  } catch (e) { $("state").textContent = "no link"; $("dot").className = "dot"; }
+}
+if (MOCK) for (let k = 0; k < 240; k++) { const d = mock(); hist.push(d.v * d.i); }
+tick(); setInterval(tick, 1000); addEventListener("resize", draw);
+</script>
+</body>
+</html>
