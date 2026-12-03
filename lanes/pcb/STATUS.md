@@ -4,7 +4,7 @@ Current task: waiting on Chris (PCB-18: PCBWay reply and re-upload; main-battery
 Blockers: Chris: PCB-18, answer PCBWay and re-upload the checked BMS so Liam can decide on sponsoring it?
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
-Last result: firmware runtime-safety spec reviewed against hardware (6 majors to firmware); DFM audit done
+Last result: cable sheets rev D (lid parts, 2d29b04); K1101 must be fitted before the inverter runs (PCB-19, bench 16b)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
