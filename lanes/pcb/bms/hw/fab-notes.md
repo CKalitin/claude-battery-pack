@@ -1,6 +1,6 @@
 # BMS board rev B: fab and assembly notes (PCBWay / NextPCB turnkey PCBA)
 
-Board `bms.kicad_pcb` md5 **71ce37f2001a6b5575e4ba89a00e4802**, rev C, 2026-12-01: layout A (J203, J204, J205 and R911 moved, LED and coil nets re-routed; reviewed on 881f18ce, which differs only in the rev C silk text), black mask, 0 errors; CPL differs from the previous set in those four parts only, BOM unchanged. **Every cart item (PCBWay, NextPCB, JLCPCB) holds the superseded rev B board: don't order those.** Rules added to the .dru and proven with planted faults (`gen/pass5`).
+Board `bms.kicad_pcb` md5 **0ddd1e5450ad07381b7142bd4b829251** (2026-12-03: rev C plus PCB-19, K1101 DNP and R1309/R1310 Yageo; copper and Gerbers unchanged from 71ce37f2). Before that: md5 71ce37f2001a6b5575e4ba89a00e4802, rev C, 2026-12-01: layout A (J203, J204, J205 and R911 moved, LED and coil nets re-routed; reviewed on 881f18ce, which differs only in the rev C silk text), black mask, 0 errors; CPL differs from the previous set in those four parts only, BOM unchanged. **Every cart item (PCBWay, NextPCB, JLCPCB) holds the superseded rev B board: don't order those.** Rules added to the .dru and proven with planted faults (`gen/pass5`).
 
 Earlier: Board `bms.kicad_pcb` md5 **066c80a9109cc66e0483746f0493488e** (2026-12-01: on-board fuses F201/F202, review passes 8 and 9; supersedes 38a41502 and every file at PCBWay/NextPCB). Fab files regenerated from this md5 (main-battery GO, 2026-12-01).
 
