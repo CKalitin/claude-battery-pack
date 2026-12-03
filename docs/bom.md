@@ -1,0 +1,103 @@
+# Bill of materials, v17 as built (tag `v17-step-clean`, 2026-12-03)
+
+**This is the one current BOM.** It replaces `docs/budget.md` (2026-11-27) and `docs/v16-bom.md`. USD unless noted. ✓ = a dated live price; ⚠️ = estimate or not priced. **Nothing here is bought.** Chris places and pays every order.
+
+## 1. SendCutSend (sponsorship cap 2,000), from `cad/bom_v17.py` over the model's DXFs
+
+| Part | Qty | Each | Total | Basis | |
+|---|---|---|---|---|---|
+| body_half_A (5052 .063, gloss red, 8 M4 taps) | 1 | 150.89 | 150.89 | v16.3 live quote + taps | ⚠️ |
+| body_half_B (5052 .063, gloss red, 6 M4 taps) | 1 | 141.45 | 141.45 | live SCS guest quote 2026-12-02 (D56 height): 10 bends, deburr, gloss red powder; 6 M4 taps NOT added ⚠️ | ✓ |
+| lid (5052 .063, 6 bends, gloss red, 4 clinch nuts) | 1 | 106.96 | 106.96 | v16.3 live quote + clinch nuts | ⚠️ |
+| plate_front (6061 .125, hole grid) | 1 | 211.58 | 211.58 | live SCS guest quote 2026-12-02 (D56 height), qty 1, no DFM warning seen | ✓ |
+| plate_rear (6061 .125, full grid) | 1 | 243.56 | 243.56 | live SCS guest quote 2026-12-02 (D56 height, 80 mm fan holes), qty 1; powder coat not added | ✓ |
+| module_endplate (6061 .313; feet, rail slots) | 2 | 54.83 | 109.66 | live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings | ✓ |
+| g10_floor (G10 .125, flat) | 1 | 86.49 | 86.49 | live SCS guest quote 2026-12-01 (.125, qty 1) | ✓ |
+| chg_bracket (5052 .063, 1 bend) for the charger side holes | 2 | 15.33 | 30.66 | live SCS guest quote 2026-12-01, qty-1 price, one 90 deg bend, flat 38.97 (38.1 min) | ✓ |
+| deck1 (G10 .250) | 1 | 192.44 | 192.44 | live SCS guest quote 2026-12-01 of the .125 DXF outline at .250; hole-to-edge review noted | ✓ |
+| deck2 (G10 .125) | 1 | 108.41 | 108.41 | live SCS guest quote 2026-11-30 (tie hole moved 6 mm after) | ✓ |
+| g10_bay (G10 .125) | 1 | 84.58 | 84.58 | live SCS guest quote 2026-11-30, no DFM warning | ✓ |
+| mylar_cap (Mylar .010, folded by hand) | 1 | 17.28 | 17.28 | scaled | ⚠️ |
+| mylar_spacers (Mylar .010) | 9 | 4.57 | 41.13 | v16.3 quote | ✓ |
+| bus_A/B/C (Cu .125) | 3 | 25.47 | 76.41 | v16.3 quote | ✓ |
+| bus_pack_pos (Cu .125, 2 bends) | 1 | 57.80 | 57.80 | v16.3 flat price, re-quote bent | ⚠️ |
+| bus_pack_neg (Cu .125, 2 bends) | 1 | 49.15 | 49.15 | v16.3 flat price, re-quote bent | ⚠️ |
+| bus_mod_pos (Cu .125, + rail) | 1 | 45.29 | 45.29 | scaled from the C1 load bar | ⚠️ |
+| bus_mod_neg (Cu .125, - rail) | 1 | 15.72 | 15.72 | scaled | ⚠️ |
+| bus_mod_in (Cu .125, in-bar) | 1 | 13.79 | 13.79 | scaled | ⚠️ |
+| strap_main (Cu .125, 2 bends) | 1 | 25.41 | 25.41 | v16.3 flat price; bends not priced | ⚠️ |
+| diffuser_f (white acrylic .118) | 1 | 28.61 | 28.61 | v16.3 quote | ⚠️ |
+| pipe_f (clear acrylic .118) | 1 | 2.00 | 2.00 | v16.3 quote | ✓ |
+| **SCS subtotal** | | | **1,839** | cap 2,000; shell halves B/plates/floor/bracket/decks live, A/lid/copper scaled | |
+
+## 2. Bought parts (catalog)
+
+| # | Item | Qty | Each | Total | Source / status | |
+|---|---|---|---|---|---|---|
+| P1 | EVE LF105 105 Ah, Grade A, welded M6 studs (20 mm), nuts and a busbar per cell included | 8 | 55.00 | 440.00 | Docan (Amy), USA stock, delivered to Blaine WA; valid to 6 Dec; card/PayPal +5 % (= 462) (MB-5, decided, Chris orders) | ✓ |
+| P2 | MEAN WELL NPB-360-12TB charger | 1 | 87.80 | 87.80 | Sager via Octopart (2026-11-27) | ⚠️ re-check |
+| P3 | MEAN WELL NTS-400P-112 inverter | 1 | 133.27 | 133.27 | WI Automation, in stock, + DHL 40.34 (US) / 41.63 (CA); no firm date yet (MB-6) | ⚠️ |
+| P4 | 80 × 80 × 15 mm 12 V fan, SameSky CFM-8015CF-130-301 (2-wire, 0.26 A) | 1 | — | — | candidate (D54); not priced | ⚠️ |
+| P5 | Fan screws, thread-forming M5 × 10 (fan-screw type) | 4 | — | — | not chosen | ⚠️ |
+| P6 | Gigavac GV141BAX contactor | 1 | 111.07 | 111.07 | ECCO / Master (2026-11-24) | ✓ |
+| P7 | Blue Sea 5191 MRBF block | 1 | 31.99 | 31.99 | Defender (2026-11-25) | ✓ |
+| P8 | Blue Sea 2151 dual MRBF block | 1 | 46.99 | 46.99 | Defender (2026-11-24) | ✓ |
+| P9 | MRBF fuses 250 / 50 / 30 A (Blue Sea/Eaton, 10 kA at 14 V) | 3 | 22.08 | 66.24 | Fisheries Supply (2026-11-25). OptiFuse has no drop-in (docs/fuse-optifuse.md): buy retail | ✓ |
+| P10 | TE V23134-B1052-C642 charger relay + 4 × 6.3 mm receptacles and boots | 1 | 22.18 | 22.18 | relay Newark 18.18; receptacles ≈ 4 ⚠️ | ⚠️ |
+| P11 | Anderson SB175 housing + 2 × 180BBS contacts | 1 | 26.00 | 26.00 | not priced individually | ⚠️ |
+| P12 | Anderson PP45 1327 + 1327G6 + contacts (inverter DC mate) | 1 | 6.00 | 6.00 | not priced | ⚠️ |
+| P13 | Lid: IEC C14 inlet, NEMA 5-15R outlet, wake push-button | 1 | 30.00 | 30.00 | parts not chosen | ⚠️ |
+| P14 | L-com ACPWRC-C13LR right-angle C13 (charger lead) | 1 | 28.09 | 28.09 | l-com (2026-11-25) | ✓ |
+| P15 | Wall cord NEMA 5-15P to C13 (into the lid inlet) | 1 | 8.00 | 8.00 | not chosen | ⚠️ |
+| P16 | Wi-Fi antenna (flex, behind the light pipe) + U.FL pigtail ≥ 250 mm | 1 | 10.00 | 10.00 | not chosen (docs/harnesses.md H7) | ⚠️ |
+| P17 | Box-air NTC (10 k, 2-wire lead) | 1 | 3.00 | 3.00 | not chosen | ⚠️ |
+| P18 | Tesla shunt module 1016792-00-C | 1 | 0.00 | 0.00 | owned | ✓ |
+| P19 | M6 316 threaded rod (4 rods cut from) | 1 m | 10.15 | 10.15 | Zoro G9463097 (2 m was 20.30) | ✓ |
+| P20 | Side bumpers, stick-on Ø10 × 5.9 (end-plate stops, D52) | 4 | — | 5.00 | not chosen | ⚠️ |
+| P21 | Silicone bumpers on the charger top | 2 | — | 2.00 | not chosen | ⚠️ |
+| P22 | Rubber edge trim feet (U profile for 3.2 mm, 12 mm pieces) | 4 | — | 5.00 | not chosen | ⚠️ |
+| P23 | Polyimide tape (bus_A edge under the flex) + black film strip on the rear plate (MB-16) | 1 | — | 10.00 | rolls, not chosen | ⚠️ |
+| P24 | Wire, lugs, heat shrink: 8/10 AWG power, 16–22 AWG signal, M8/M10/M6 rings | 1 | 65.00 | 65.00 | v16 estimate | ⚠️ |
+| P25 | Signal harness parts: Mini-Fit Jr housings and tin crimps, JST XHP-3 (fan), cable ties ≈ 25 | 1 | 40.00 | 40.00 | v16 estimate; cable drawings lanes/pcb/cables | ⚠️ |
+
+### Boards (pcb lane; numbers from pcb, not re-read here)
+| # | Item | Qty | Total | Status | |
+|---|---|---|---|---|---|
+| B1 | BMS rev C, 4-layer, black, assembled | 5 | 277.94 + parts | PCBWay calculator, under review; sponsorship talks (Zep) | ⚠️ |
+| B2 | Front LED board, no holes, black, assembled | 2 | — | PCBWay (pcb) | ⚠️ |
+| B3 | Sense flex, orange, bare + hand-fitted rings/NTCs | 5 | — | NextPCB re-upload (pcb) | ⚠️ |
+
+## 3. Fastener takeoff (counted from the model, tag `v17-step-clean`)
+| Where | Part | Qty | Note |
+|---|---|---|---|
+| Cell terminals | M6 nuts on the welded studs | 16 | Docan includes nuts |
+| Flex taps | M3 × 5 into the busbar taps | 5 | |
+| Module | M6 rod nuts, all-metal lock | 8 | + 4 rods (P19) |
+| Module | T-nuts in the end plates | 8 | ⚠️ type per end-plate drawing |
+| Module hold-down | M4 screws up through the floor into captive nylocs | 4 | |
+| Deck 1 | M4 F-F hex standoffs **25.5 mm** (25 + 0.5 washer, or 25.4) | 4 | ⚠️ not a stock length |
+| Deck 1 | M4 screws into those standoffs | 4 | |
+| Deck 1 → bay plate | nylon M4 F-F standoffs 25 mm + nylon M4 top and bottom | 5 + 10 | |
+| Deck 2 | M4 hex posts 50 mm + M4 bottom + nylon M4 top | 4 + 8 | |
+| BMS | M3 hex posts 45 mm; M3 × 10 top (1 metal at H201, 3 nylon), M3 bottom | 4 + 8 | |
+| Charger | M3 (2 foot + 2 side brackets) + nylocs | 4 | brackets are SCS (chg_bracket) |
+| Inverter | screws into its base | 4 | ⚠️ thread per MEAN WELL drawing |
+| Relay | M4 bracket screw | 1 | |
+| Fan | thread-forming fan screws (P5) | 4 | |
+| Front / rear plates | M4 button screws into the body tabs (PEM nuts in the body) | 6 + 6 | + PE stack (screw, star, ring, nut) and IMD stack (same) |
+| LED board | M3 screws, 4 standoffs, 4 × 3 mm spacers | 4 + 4 + 4 | |
+| Lid | M3 into 6 body clinch nuts; panel M3 × 4 into lid clinch nuts | 6 + 4 | clinch nuts are SCS |
+| Copper joints | M8 DIN 6921 (node A), M10 flange (5191), M10 hex (2151), M8 hex (node B), M6 hex (foot) | 5 | + nuts: M10 × 2 (one thin), M8 × 5 (node A, node B, strap top, 2151 studs × 2), M6 × 1 |
+| Contactor / SB175 | contactor M8 flanged nuts; SB175 nuts | 2 + 2 | |
+| Cable ties 2.5 mm | | ≈ 25 | |
+⚠️ Lengths are in the model (tower17.py, bay17.py); this table counts them, it is not yet a purchasing list with lengths and grades.
+
+## 4. Totals (estimates)
+| | USD |
+|---|---|
+| SendCutSend (sponsored if ≤ 2,000) | 1,839 |
+| Bought parts P1–P25 with known or estimated prices | ≈ 1,188 (sum of the priced lines) |
+| Boards | BMS ≈ 278 + parts; LED and flex not priced |
+| Shipping, duty, GST (cells, inverter, boards) | not estimated |
+
+**Out of pocket if SCS is sponsored and the boards are sponsored:** ≈ 1,200 + shipping/duty. Biggest unknowns: inverter date, board sponsorship, the unpriced ⚠️ lines.
