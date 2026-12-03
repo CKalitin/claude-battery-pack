@@ -16,6 +16,7 @@ ALLOW = [
     ("bs5191_", "bs5191_", "purchased block: its own internal parts"),
     ("w_h3_coil", "contactor", "flying leads leave the contactor's notch"),
     ("w_h5_acsense", "w_p1a", "piggyback shares pin 30 with the charger + lead"),
+    ("w_a1_pe", "w_a3_pe_out", "PE leads entering the same closed-end splice side by side (insulated, both earth)"),
 ]
 
 def allowed(a, b):
