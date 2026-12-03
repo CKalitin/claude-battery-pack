@@ -134,3 +134,10 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 - ⚠️ PV1 2.8 mm tab thickness and outlet depth to be measured on receipt.
 - ⚠️ Mouser/second-source price and stock not checked (Mouser blocks automated fetch; no Mouser API key on the VM).
 - Not tried: Bulgin/Qualtek/KE inlets, APEM AV19 (no readable maker sheet), E-Switch PVT4/PV4, duplex/TR outlets.
+
+## Modelled 2026-12-03 (after the overnight audit)
+- **Inlet changed to Schurter 6162.0025** (2.0 mm panel version, $3.20, 98 in stock): the coated 1.6 mm lid is 1.7–1.85 mm (SCS powder coat .002–.005 in per side), past the 1.5 mm latch of 6162.0156. ⚠️ 2.0 mm latch range for a 1.7–1.85 panel not read from Schurter's sheet. 3 mm deeper (28 mm); modelled depth with FASTONs 38 mm.
+- **Outlet 739W-X2/04:** cutout 24.5 × 24.5 (+0.1 cut); panel range 0.8–1.8 mm ⚠️ coated lid sits at the top of it; depth with FASTONs 40 mm.
+- **Button:** leads soldered, no receptacles: 30 mm.
+- No panel screws and no lid clinch nuts any more (all three snap in).
+- **Lid PE bond (audit F4):** PEM FH-M3-10 flush stud pressed by SCS before coating at (118, 0), internal-tooth washer, ring, M3 nyloc inside; green/yellow jumper to the PE lug (third tail on the A3 PE barrel). ⚠️ SCS flush-stud hole and spec unread (3.0 mm assumed). Body halves bond through the chased tab threads to the bare plates; bench bond test on all three.
