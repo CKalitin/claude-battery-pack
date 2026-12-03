@@ -108,3 +108,4 @@
 | 99 | "Show me where these mounting holes mount to, in CAD" / "I was talking about the LED board." | typed by Chris on issue PCB-16, 2026-12-03 | CAD views of the LED board on its standoffs (section + front, H1–H4 checked against the board) posted after independent review | pcb + main-battery | done: posted in PCB-16 (also BMS posts views), state review |
 | 100 | "email Liam the new item number" | typed to pcb, 2026-12-03 | draft shown on PCB-18; sent only after his OK | pcb | done: draft on PCB-18 |
 | 101 | "send it" | typed to pcb, 2026-12-03 (recorded on PCB-18 by ops) | Liam email sent word for word in the sponsorship thread | pcb | done 20:42 UTC; PCB-18 waits on PCBWay audit + Liam |
+| 102 | "keep 3 mm for now" | typed to pcb, 2026-12-03 (after asking why the 3 mm LED-to-diffuser spacer) | LED board to diffuser gap stays 3 mm (spacers on the 4 standoffs); revisit only after a bench mock-up | pcb + main-battery | done: no change; main-battery told |
