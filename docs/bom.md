@@ -75,7 +75,7 @@
 | Module | M6 rod nuts, all-metal lock | 8 | + 4 rods (P19) |
 | Module | T-nuts in the end plates | 8 | ⚠️ type per end-plate drawing |
 | Module hold-down | M4 screws up through the floor into captive nylocs | 4 | |
-| Deck 1 | M4 F-F hex standoffs **25.5 mm** (25 + 0.5 washer, or 25.4) | 4 | ⚠️ not a stock length |
+| Deck 1 | M4 F-F hex standoffs **25.5 mm** (25 + 0.5 washer, or 25.4) | 4 | ⚠️ not a stock length. Deck 1 now has Ø10 clearance holes over the 16 stud tips (pass 11 M6) |
 | Deck 1 | M4 screws into those standoffs | 4 | |
 | Deck 1 → bay plate | nylon M4 F-F standoffs 25 mm + nylon M4 top and bottom | 5 + 10 | |
 | Deck 2 | M4 hex posts 50 mm + M4 bottom + nylon M4 top | 4 + 8 | |
@@ -86,8 +86,8 @@
 | Fan | thread-forming fan screws (P5) | 4 | |
 | Front / rear plates | M4 button screws into the body tabs (PEM nuts in the body) | 6 + 6 | + PE stack (screw, star, ring, nut) and IMD stack (same) |
 | LED board | M3 screws, 4 standoffs, 4 × 3 mm spacers | 4 + 4 + 4 | |
-| Lid | M3 into 6 body clinch nuts; panel M3 × 4 into lid clinch nuts | 6 + 4 | clinch nuts are SCS |
-| Copper joints | M8 DIN 6921 (node A), M10 flange (5191), M10 hex (2151), M8 hex (node B), M6 hex (foot) | 5 | + nuts: M10 × 2 (one thin), M8 × 5 (node A, node B, strap top, 2151 studs × 2), M6 × 1 |
+| Lid | M3 into 6 body clinch nuts; panel M3 × 4 into lid clinch nuts | 6 + 4 | clinch nuts are SCS hardware insertion (6 in the body halves, 4 in the lid) ⚠️ not in the SCS price yet |
+| Copper joints | M8 DIN 6921 (node A), M10 flange (5191), M10 hex (2151), M8 hex (node B), M6 hex (foot) | 5 | + nuts: M10 × 2 (one thin), M8 × 2 (node A, node B), M6 × 1. **Blue Sea stud nuts (strap top, 2151 × 2): use the nuts supplied with the blocks** (studs "M8 (5/16\")", pitch unconfirmed ⚠️) |
 | Contactor / SB175 | contactor M8 flanged nuts; SB175 nuts | 2 + 2 | |
 | Cable ties 2.5 mm | | ≈ 25 | |
 ⚠️ Lengths are in the model (tower17.py, bay17.py); this table counts them, it is not yet a purchasing list with lengths and grades.
