@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: MB-23 (inlet: inside-mount vendor-built vs Chris solders) asked; hardware BOM helper running; MB-5 cells paid, arriving Dec 9-11
+Current task: lid final (inside-mount inlet, MB-23 A) CLEAN; hardware BOM helper running
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
-Next step: on MB-23 answer: merge lid-rear-inlet (A) or keep master (B); hardware BOM: review then MB issue
-Last result: rear-mount inlet option CLEAN + reviewed (tag v17-rear-inlet); MB-22 decided Matte Black; Amy invoice checked (MB-5)
+Next step: hardware BOM review + MB issue; post the final lid batch + renders to Chris (review state)
+Last result: MB-23 decided A, merged; 6100-3 joint block per pcb rev Q, full run CLEAN
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
