@@ -52,7 +52,7 @@
 | P16 | Wi-Fi antenna (flex, behind the light pipe) + U.FL pigtail ≥ 250 mm | 1 | 10.00 | 10.00 | not chosen (docs/harnesses.md H7) | ⚠️ |
 | P17 | Box-air NTC (10 k, 2-wire lead) | 1 | 3.00 | 3.00 | not chosen | ⚠️ |
 | P18 | Tesla shunt module 1016792-00-C | 1 | 0.00 | 0.00 | owned | ✓ |
-| P19 | M6 316 threaded rod (4 rods cut from) | 1 m | 10.15 | 10.15 | Zoro G9463097 (2 m was 20.30) | ✓ |
+| P19 | M6 316 threaded rod (4 rods cut 327.5 mm from; 1,310 mm needed) | 2 m | 20.30 | 20.30 | Zoro G9463097 (audit 2026-12-03: 1 m was short) | ✓ |
 | P20 | Side bumpers, stick-on Ø10 × 5.9 (end-plate stops, D52) | 4 | — | 5.00 | not chosen | ⚠️ |
 | P21 | Silicone bumpers on the charger top | 2 | — | 2.00 | not chosen | ⚠️ |
 | P22 | Rubber edge trim feet (U profile for 3.2 mm, 12 mm pieces) | 4 | — | 5.00 | not chosen | ⚠️ |
@@ -91,6 +91,35 @@
 | Contactor / SB175 | contactor M8 flanged nuts; SB175 nuts | 2 + 2 | |
 | Cable ties 2.5 mm | | ≈ 25 | |
 ⚠️ Lengths are in the model (tower17.py, bay17.py); this table counts them, it is not yet a purchasing list with lengths and grades.
+
+### 3a. Fastener buy lengths (overnight audit 2026-12-03, independent reviewer; joint table in docs/reviews/audit-assembly.md)
+Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1 d into a tapped part. ⚠️ = depends on an unread maker dimension.
+
+| Joint | Buy | Qty | Note |
+|---|---|---|---|
+| Cell terminals | M6 nuts (Docan supplied) + M6 lock washer | 16 | torque re-derived for M6 ⚠️ |
+| Flex taps into copper | M3 × 5 | 6 | |
+| Module rods | 2 m M6 316 rod, cut 4 × 327.5 | 1 | 2 pitches past each nut |
+| Module hold-down | M4 × 20 button + **DIN 439 M4 thin nut (2.2 mm)** + threadlocker | 12 | end-plate pockets fit DIN 439 only (ISO 10511 nyloc is 5 mm) |
+| Deck-1 standoffs | M4 M-F 25 mm + 0.5 mm shim, DIN 439 nut | 4 | 25.5 not stock |
+| Deck-1 / bay / deck-2 bottom screws | M4 × 12 | 4 + 4 + 4 | |
+| Bay / deck-2 top screws | nylon M4 × 10 | 4 + 4 | |
+| Deck-2 posts | nylon M4 F-F 50 + 2 × DIN 125 M4 washer | 4 | washers were in neither model nor BOM |
+| BMS posts bottom | M3 × 8 | 4 | |
+| Charger feet | M3 × 16 + M3 nyloc | 4 | ×12 ended 0.05 mm past the nut |
+| Charger side | M3 × 5 (MEAN WELL max penetration ⚠️) | 4 | |
+| Relay bracket | M4 × 12 + M4 nyloc | 1 | had no nut |
+| PE / IMD stacks | M4 × 12 + star washer + DIN 934 nut | 2 | |
+| Lid to body | M3 × 6 into body clinch nuts | 6 | |
+| Lid panels | **M3 × 8** into lid clinch nuts | 4 | ×4 gave 0.4 mm engagement |
+| LED board | M3 × 12 into 10 mm F-F standoff | 4 | |
+| LED standoff → end plate | M3 M-F 10 mm standoff | 4 | joint had no fastener |
+| Node A | DIN 6921 M8 × 20 + washer + DIN 934 | 1 | |
+| Node B | ISO 4017 M8 × 25 + washer + nut | 1 | |
+| Strap foot | ISO 4017 M6 × 16 + washer + nut | 1 | |
+| 5191 mount | DIN 6921 M10 × 20 + DIN 934 | 1 | |
+| 2151 mount | ISO 4017 M10 × 20 + DIN 439 | 1 | |
+| Fan | 4 × fan-maker thread-forming screw (#6-32 class ⚠️) | 4 | |
 
 ## 4. Totals (estimates)
 | | USD |
