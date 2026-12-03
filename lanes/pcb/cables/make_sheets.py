@@ -5,7 +5,7 @@ Every run first proves each check fires on a planted fault (selftest), then runs
 stops the run before a file is written. sheets/Cxx.pdf are always written; all_cables.pdf + bom.csv only pass the gate."""
 import csv, textwrap, os, collections, re, sys, copy, math, datetime, subprocess, hashlib, argparse
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-REV = "B"   # bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
+REV = "C"   # C = W3 on conductor length, min-length check, B+ 150 (2026-12-03). B = bump on every change to CABLES or the sheet text. A = sheets of 2026-12-01..03 (before the DFM review)
 DATE = datetime.date.today().isoformat()
 
 # ---------------------------------------------------------------- wire classes (one UL style per class)
@@ -16,8 +16,8 @@ WIRES = {
  "S20": dict(awg=20, ul="UL1569", v=300, t=105, od=(1.70, 1.90), amp=11, txt="UL1569 20 AWG, 300 V 105 C PVC, OD 1.8 +/-0.1"),
  "P18": dict(awg=18, ul="UL1015", v=600, t=105, od=(2.60, 2.95), amp=16, txt="UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95"),
  "P10": dict(awg=10, ul="UL3321", v=600, t=150, od=(4.20, 4.45), amp=55, txt="UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45)"),
- "F26": dict(awg=26, ul="UL1007", v=300, t=80, od=(1.20, 1.40), amp=2.2, txt="fan's own lead: UL1007 26 AWG, 300 V 80 C"),
- "GV":  dict(awg=None, ul=None, v=None, t=None, od=None, amp=None, txt="GV14's own lead, gauge and OD unread"),
+ "F26": dict(part_lead=True, awg=26, ul="UL1007", v=300, t=80, od=(1.20, 1.40), amp=2.2, txt="fan's own lead: UL1007 26 AWG, 300 V 80 C"),
+ "GV":  dict(part_lead=True, awg=None, ul=None, v=None, t=None, od=None, amp=None, txt="GV14's own lead, gauge and OD unread"),
 }
 WIRE_SRC = ("UL1569 22/20 AWG OD: maker table 1.60/1.80 +/-0.1 mm (search 2026-12-03). UL1015 18 AWG OD 2.64-2.9 mm (Prysmian, IEWC, "
             "Alpha 0.111 in, Helukabel 2.9). UL3321 10 AWG OD 0.170 in = 4.32 mm (Southwire spec 53005, one source). "
@@ -27,40 +27,56 @@ WIRE_SRC = ("UL1569 22/20 AWG OD: maker table 1.60/1.80 +/-0.1 mm (search 2026-1
 # awg = (thickest, thinnest); od = (min, max) insulation OD it grips; a = max A (None: not read);
 # datum = where the length is measured at that end; hole = ring hole size; None anywhere = not verified (blocks release)
 TERMS = {
- "MFJ":  dict(d="Molex 39-00-0038 (tin)", awg=(18, 24), od=(1.30, 3.10), a=9, datum="housing", src="element14 1462545 / Farnell listing, 600 V; Molex PS-5556 not read"),
- "XH":   dict(d="JST SXH-001T-P0.6", awg=(22, 28), od=(0.9, 1.9), a=3, datum="housing", src="LCSC C140573, Buerklin"),
- "VH":   dict(d="JST SVH-21T-P1.1", awg=(18, 22), od=(1.7, 3.0), a=None, datum="housing", src="Buerklin, JLCPCB, Farnell (OD); current not read"),
- "PP45": dict(d="Anderson 261G2-LPBK", awg=(10, 14), od=(0, 4.45), a=45, datum="housing", src="Anderson PP15-45 data via search"),
- "R8_18": dict(d="ring: insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="ring", hole="M8", src="class spec, vendor proposes MPN"),
- "R8_10": dict(d="ring: insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 12-10 AWG, MPN OPEN", awg=(10, 12), od=(0, 6.4), a=None, datum="ring", hole="M8", src="class spec, vendor proposes MPN"),
- "F8_10": dict(d="FLAG ring (tongue at 90 deg to barrel, wire leaves upward): insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 12-10 AWG, MPN OPEN", awg=(10, 12), od=(0, 6.4), a=None, datum="ring", hole="M8", src="class spec, vendor proposes MPN"),
- "R3_22": dict(d="ring: insulated nylon, tinned Cu, closed barrel, M3 hole, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="ring", hole="M3", src="class spec"),
- "R4_22": dict(d="ring: insulated nylon, tinned Cu, closed barrel, M4 hole, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="ring", hole="M4", src="class spec"),
- "R4_14": dict(d="ring: insulated nylon, tinned Cu, closed barrel, M4 hole, 16-14 AWG (2 x 18 AWG in one barrel), MPN OPEN", awg=(14, 16), od=(0, 4.4), a=None, datum="ring", hole="M4", src="class spec", nwire=2),
- "FER10": dict(d="insulated bootlace ferrule, 6 mm2 (10 AWG), MPN OPEN", awg=(10, 10), od=(0, 5.0), a=None, datum="ferrule", src="class spec; charger terminal range unread (M7)"),
- "QC18": dict(d="FASTON 0.250 (6.3 x 0.8 mm) receptacle, fully insulated, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="faston", src="class spec"),
- "PB10": dict(d="TE 62253-2 FASTON 250 PIGGYBACK receptacle, 14-10 AWG, uninsulated (fit insulating boot)", awg=(10, 14), od=None, a=None, datum="faston", src="TE product page 62253-2 (search 2026-12-03); insulation range and A not read"),
- "QC10": dict(d="FASTON 0.250 (6.3 x 0.8 mm) receptacle, 14-10 AWG, insulated or booted, MPN OPEN", awg=(10, 14), od=None, a=None, datum="faston", src="class spec"),
- "PART": dict(d="part (own lead, as supplied)", awg=None, od=None, a=None, datum="part", src="-"),
- "PARTT": dict(d="part (own lead, vendor trims to length)", awg=(26, 26), od=(1.2, 1.4), a=None, datum="parttrim", src="SameSky CFM-80CF p.5"),
- "STRIP": dict(d="strip + tin", awg=None, od=None, a=None, datum="strip", src="-"),
- "SCREW": dict(d="C13 screw terminal (L-com ACPWRC-C13LR)", awg=None, od=None, a=None, datum="strip", src="L-com part not read"),
- "OPEN": dict(d="OPEN", awg=None, od=None, a=None, datum="open", src="-"),
- "NONE": dict(d="none", awg=None, od=None, a=None, datum="none", src="-"),
+ "MFJ":  dict(d="Molex 39-00-0038 (tin)", awg=(18, 24), od=(1.30, 3.10), a=9, datum="housing", src="element14 1462545 / Farnell listing, 600 V; Molex PS-5556 not read", off=(14.3, 17.6), off_src="Molex 55560000-SD rev D (A1, 2018-06-17): 39-00-0038 overall 14.7 +/-0.4 from insulation-grip end to contact tip ✓; + 0-2.5 recess of the contact behind the 5557 mating face ⚠️ estimate (5557 housing drawing not read)"),
+ "XH":   dict(d="JST SXH-001T-P0.6", awg=(22, 28), od=(0.9, 1.9), a=3, datum="housing", src="LCSC C140573, Buerklin", off=(9.0, 13.0), off_src="⚠️ estimate (SXH-001T-P0.6 / XHP drawings not read)"),
+ "VH":   dict(d="JST SVH-21T-P1.1", awg=(18, 22), od=(1.7, 3.0), a=None, datum="housing", src="Buerklin, JLCPCB, Farnell (OD); current not read", off=(13.0, 19.0), off_src="⚠️ estimate (SVH-21T-P1.1 / VHR drawings not read)"),
+ "PP45": dict(d="Anderson 261G2-LPBK", awg=(10, 14), od=(0, 4.45), a=45, datum="housing", src="Anderson PP15-45 data via search", off=(22.0, 33.0), off_src="⚠️ estimate: 1327 housing 24.6 long (model), 261G2 contact position not read"),
+ "R8_18": dict(d="ring: insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="ring", hole="M8", src="class spec, vendor proposes MPN", off=(13.0, 17.0), off_src="⚠️ estimate: hole centre to rear of the conductor barrel; DFM review 13-16, CAD ring L = 17 (harness17.py); MPN open"),
+ "R8_10": dict(d="ring: insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 12-10 AWG, MPN OPEN", awg=(10, 12), od=(0, 6.4), a=None, datum="ring", hole="M8", src="class spec, vendor proposes MPN", off=(16.0, 22.0), off_src="⚠️ estimate: 12-10 AWG M8 ring, MPN open"),
+ "F8_10": dict(d="FLAG ring (tongue at 90 deg to barrel, wire leaves upward): insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 12-10 AWG, MPN OPEN", awg=(10, 12), od=(0, 6.4), a=None, datum="ring", hole="M8", src="class spec, vendor proposes MPN", off=(10.0, 22.0), off_src="⚠️ estimate: flag ring, hole centre to barrel end along the wire, MPN open"),
+ "R3_22": dict(d="ring: insulated nylon, tinned Cu, closed barrel, M3 hole, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="ring", hole="M3", src="class spec", off=(8.0, 14.0), off_src="⚠️ estimate: M3 ring 22-18 AWG, MPN open"),
+ "R4_22": dict(d="ring: insulated nylon, tinned Cu, closed barrel, M4 hole, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="ring", hole="M4", src="class spec", off=(9.0, 15.0), off_src="⚠️ estimate: M4 ring 22-18 AWG, MPN open"),
+ "R4_14": dict(d="ring: insulated nylon, tinned Cu, closed barrel, M4 hole, 16-14 AWG (2 x 18 AWG in one barrel), MPN OPEN", awg=(14, 16), od=(0, 4.4), a=None, datum="ring", hole="M4", src="class spec", nwire=2, off=(10.0, 17.0), off_src="⚠️ estimate: M4 ring 16-14 AWG, MPN open"),
+ "FER10": dict(d="insulated bootlace ferrule, 6 mm2 (10 AWG), MPN OPEN", awg=(10, 10), od=(0, 5.0), a=None, datum="ferrule", src="class spec; charger terminal range unread (M7)", off=(18.0, 22.0), off_src="⚠️ estimate: 6 mm2 insulated ferrule, 12 mm pin + collar, MPN open"),
+ "QC18": dict(d="FASTON 0.250 (6.3 x 0.8 mm) receptacle, fully insulated, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="faston", src="class spec", off=(18.0, 26.0), off_src="⚠️ estimate: insulated 0.250 receptacle 22-18 AWG, tip to barrel end, MPN open"),
+ "PB10": dict(d="TE 62253-2 FASTON 250 PIGGYBACK receptacle, 14-10 AWG, uninsulated (fit insulating boot)", awg=(10, 14), od=None, a=None, datum="faston", src="TE product page 62253-2 (search 2026-12-03); insulation range and A not read", off=(20.0, 28.0), off_src="⚠️ estimate: TE 62253-2 drawing not read"),
+ "QC10": dict(d="FASTON 0.250 (6.3 x 0.8 mm) receptacle, 14-10 AWG, insulated or booted, MPN OPEN", awg=(10, 14), od=None, a=None, datum="faston", src="class spec", off=(20.0, 30.0), off_src="⚠️ estimate: 0.250 receptacle 14-10 AWG, MPN open"),
+ "PART": dict(d="part (own lead, as supplied)", awg=None, od=None, a=None, datum="part", src="-", off=(0.0, 0.0), off_src="part lead as supplied: datum is the lead itself"),
+ "PARTT": dict(d="part (own lead, vendor trims to length)", awg=(26, 26), od=(1.2, 1.4), a=None, datum="parttrim", src="SameSky CFM-80CF p.5", off=(0.0, 0.0), off_src="datum is where the lead leaves the part body"),
+ "STRIP": dict(d="strip + tin", awg=None, od=None, a=None, datum="strip", src="-", off=(3.0, 5.0), off_src="strip length 4 mm PROPOSED"),
+ "SCREW": dict(d="C13 screw terminal (L-com ACPWRC-C13LR)", awg=None, od=None, a=None, datum="strip", src="L-com part not read", off=(6.0, 10.0), off_src="⚠️ estimate: strip length for the C13 screw terminal (L-com not read)"),
+ "OPEN": dict(d="OPEN", awg=None, od=None, a=None, datum="open", src="-", off=None, off_src="terminal not chosen"),
+ "NONE": dict(d="none", awg=None, od=None, a=None, datum="none", src="-", off=None, off_src="-"),
 }
+# off = (lo, hi) mm from the length datum to the end of the conductor (where free wire leaves the terminal).
+# W3 uses lo (longest possible wire); the min-length check uses hi (most length eaten by the terminal). None = unknown.
 DATUM = {"housing": "housing mating face", "ring": "ring hole centre", "ferrule": "ferrule tip", "faston": "receptacle tip (front end)",
          "part": "as supplied (part's own lead, not cut)", "parttrim": "where the lead leaves the part body", "strip": "stripped conductor tip",
          "open": "TBD with the part", "none": "-"}
-STUD = {"5191 strap-top stud": "M8", "2151 stud": "M8", "node A nut": "M8", "node B nut": "M8", "BMS H201": "M3", "rear-plate -y top screw": "M4", "front-plate +y top screw": "M4"}
-W3_LIMIT, W3_COPPER = 178.0, {"B+": 35.0, "LOAD+": 31.0}   # interface.md W3; board copper along a >= 1.4 mm path
+# Stud / screw sizes come from this source table, not from the cable rows: each entry carries its citation.
+# pack_pos = pack-positive copper: every wire landing there must declare unfused=True/False (W3 cannot be skipped by omission).
+STUD_SRC = {
+ "5191 strap-top stud": dict(size="M8", pack_pos=True, src="Blue Sea 5191 product page bluesea.com/products/5191: studs 5/16 in (M8) (DFM review 2026-12-03); docs/bom.md l.90"),
+ "2151 stud":           dict(size="M8", pack_pos=True, src="Blue Sea 2151 / Philippi 5194-96 sheet: output studs 5/16 in (M8) (DFM review 2026-12-03); docs/bom.md l.90"),
+ "node A nut":          dict(size="M8", pack_pos=False, src="docs/bom.md l.117: node A DIN 6921 M8 x 20 + DIN 934 nut"),
+ "node B nut":          dict(size="M8", pack_pos=False, src="docs/bom.md l.118: node B ISO 4017 M8 x 25; shunt bolts M8 (owner 2026-11-28, v16-decisions D14)"),
+ "BMS H201":            dict(size="M3", pack_pos=False, src="lanes/pcb/bms/hw/bms.kicad_pcb H201: MountingHole 3.2 mm M3, drill 3.2"),
+ "rear-plate -y top screw":  dict(size="M4", pack_pos=False, src="spec/interface.md IMD chassis reference row (D44); ⚠️ docs/bom.md l.106 lists nylon M4 top screws for bays: an earth bond needs a metal screw"),
+ "front-plate +y top screw": dict(size="M4", pack_pos=False, src="docs/harnesses.md A3 (D44); ⚠️ same nylon-screw question as above"),
+}
+W3_LIMIT = 178.0          # interface.md W3 (2026-12-03): unfused conductor = wire crimp to crimp + board copper <= 178 mm
+MIN_SLACK = 10.0          # min-length check: slack the ordered minimum must leave over route + terminal offsets [mm]
 
 # ---------------------------------------------------------------- cables
 MF = {2: "39-01-2020", 4: "39-01-2040", 6: "39-01-2060", 8: "39-01-2080"}
 H = lambda n, ref: f"Molex {MF[n]}, {n}-way Mini-Fit Jr (to {ref})"
 DEF = "+10/-0"
-def W(ap, net, bp, wire, col, L, ta, tb, amps, tol=DEF, prov=True, stud=(None, None), extra=""):
-    return dict(ap=ap, net=net, bp=bp, wire=wire, col=col, L=L, tol=tol, ta=ta, tb=tb, amps=amps, prov=prov, stud=stud, extra=extra)
-E = lambda pins: dict(ap=pins, net="EMPTY", bp="-", wire=None, col="-", L=None, tol=None, ta="NONE", tb="NONE", amps=0, prov=False, stud=(None, None), extra="")
+def W(ap, net, bp, wire, col, L, ta, tb, amps, tol=DEF, prov=True, stud=(None, None), extra="", unfused=None, board_cu=None, route=None):
+    """unfused: True = W3 tap (board_cu = board copper to the fuse clip, mm); route = model route length, terminal exit to exit [mm]."""
+    return dict(ap=ap, net=net, bp=bp, wire=wire, col=col, L=L, tol=tol, ta=ta, tb=tb, amps=amps, prov=prov, stud=stud, extra=extra,
+                unfused=unfused, board_cu=board_cu, route=route)
+E = lambda pins: dict(ap=pins, net="EMPTY", bp="-", wire=None, col="-", L=None, tol=None, ta="NONE", tb="NONE", amps=0, prov=False, stud=(None, None), extra="",
+                     unfused=None, board_cu=None, route=None)
 def C(id, name, status, a, b, wires, notes, label, sleeve, mains=False):
     return dict(id=id, name=name, status=status, a=a, b=b, wires=wires, notes=notes, label=label, sleeve=sleeve, mains=mains)
 TIE = "no sleeve; bundle tied, first tie <= 25 mm from each connector, then every 50 mm (harnesses.md 3b)"
@@ -75,74 +91,75 @@ C("C01", "Shunt, J2 (H1) - Chris already has this harness (3 Dec)", "NOT ORDERED
   [W(str(i), n, n, "S22", c, 170, "MFJ", "STRIP", 0.1) for i, n, c in [(1,"VDD (+5V)","red"),(2,"PIN8 (BMS open)","violet"),(3,"MISO","blue"),(4,"SCK","yellow"),(5,"VSS (GND)","black"),(6,"NSS","white"),(7,"MOSI","green"),(8,"OC / PIN7","grey")]],
   ["NOT ORDERED: kept as a record only, left out of all_cables.pdf and bom.csv. Pin map: Chris 2026-11-30; BMS pads checked 2026-12-01."], "SHUNT J2", TIE),
 C("C02", "Power taps, J3 (H2)", "PROVISIONAL", H(6, "J3"), "Three separate ring tails",
-  [W("2","B+","5191 strap-top stud","P18","red",135,"MFJ","R8_18",5,tol="-0/+5",stud=(None,"5191 strap-top stud")),
-   W("4","LOAD+","2151 inverter stud","P18","red / white stripe",110,"MFJ","R8_18",2,tol="+0/-5",stud=(None,"2151 stud")),
-   W("6","GND (node A)","node-A nut","P18","black",340,"MFJ","R8_18",5,stud=(None,"node A nut")), E("1, 3, 5")],
-  ["B+ and LOAD+ are UNFUSED pack taps up to the BMS board: B+ 135 -0/+5, LOAD+ 110 +0/-5, both measured from the J3 housing mating face to the ring HOLE CENTRE. "
-   "W3 (interface.md): ordered max + board copper <= 178: B+ 140 + 35.0 = 175.0; LOAD+ 110 + 31 = 141 (board copper along a path >= 1.4 mm wide; board not yet released). "
-   "B+ is 22 mm over the 113 routed in the model, for the ring, both crimps and slack: check against the real M8 ring before cutting.",
+  [W("2","B+","5191 strap-top stud","P18","red",150,"MFJ","R8_18",5,tol="-0/+5",stud=(None,"5191 strap-top stud"),unfused=True,board_cu=35.0,route=116),
+   W("4","LOAD+","2151 inverter stud","P18","red / white stripe",110,"MFJ","R8_18",2,tol="+0/-5",stud=(None,"2151 stud"),unfused=True,board_cu=31.0,route=71),
+   W("6","GND (node A)","node-A nut","P18","black",340,"MFJ","R8_18",5,stud=(None,"node A nut"),route=284), E("1, 3, 5")],
+  ["B+ and LOAD+ are UNFUSED pack taps up to the BMS board: B+ 150 -0/+5, LOAD+ 110 +0/-5, both measured from the J3 housing mating face to the ring HOLE CENTRE. "
+   "W3 (interface.md, 2026-12-03): unfused conductor = wire crimp to crimp + board copper <= 178: B+ wire <= 127.7 + 35 = 162.7; LOAD+ wire <= 82.7 + 31 = 113.7 "
+   "(wire = ordered max - housing face to crimp end 14.3 - ring hole to barrel end 13.0; LOAD+ board copper 31 to re-measure for layout A). "
+   "Check the real M8 ring and 5557 housing before cutting.",
    "No inline fuse or holder on any wire (Chris 2026-12-01); fuses F201 5 A / F202 2 A are on the BMS board."], "POWER J3  -  red; each tail: B+ / LOAD+ / GND", TIE+"; adhesive-lined heat shrink over each ring barrel"),
 C("C03", "IMD chassis reference (H2b)", "PROVISIONAL", "M3 ring (to BMS plated hole H201)", "M4 ring (rear-plate -y top screw)",
-  [W("ring","CHASSIS","ring","S22","green/yellow",150,"R3_22","R4_22",0.1,stud=("BMS H201","rear-plate -y top screw"))],
+  [W("ring","CHASSIS","ring","S22","green/yellow",150,"R3_22","R4_22",0.1,stud=("BMS H201","rear-plate -y top screw"),route=93)],
   ["One end is at H201, NOT at any J3 pin. J3-4 is LOAD+: building it there would put LOAD+ on the shell.", EARTH], "CHASSIS H201", "adhesive-lined heat shrink over both barrels"),
 C("C04", "GV14 coil, J4 (H3)", "BLOCKED", H(2, "J4"), "Consigned part: Sensata GV141BAX, own flying leads 38 cm (15 in), NOT cut",
-  [W("1","X1 (+)","red lead of GV14","GV","red",380,"MFJ","PART",0.23,tol="as supplied",prov=False),
-   W("2","X2 (-)","black lead of GV14","GV","black",380,"MFJ","PART",0.23,tol="as supplied",prov=False)],
+  [W("1","X1 (+)","red lead of GV14","GV","red",380,"MFJ","PART",0.23,tol="as supplied",prov=False,route=221),
+   W("2","X2 (-)","black lead of GV14","GV","black",380,"MFJ","PART",0.23,tol="as supplied",prov=False,route=221)],
   ["Vendor crimps 39-00-0038 on the part's own leads and fits the housing. Needs the part consigned, or its lead gauge and insulation OD to prove the crimp fits (sister GX14/MX14 use 20 AWG silicone: probably fits, unconfirmed). Hold 0.23 A.",
    "No external diode: Sensata forbids one.", "Layout A: model 221 mm, 275 mm of the 380 mm used; about 105 mm stays as slack (main-battery 2026-12-01)."], "GV14 COIL J4 (distinct colour)", "none on the part's leads"),
 C("C05", "Charger relay coil + AC sense, J6 (H3, H5)", "PROVISIONAL", H(6, "J6"), "TE V23134-B1052-C642 tabs, 6.3 x 0.8 mm (TE Rev 0217 p.3)",
-  [W("1","COIL + (B+)","86","S20","yellow",160,"MFJ","QC18",0.2),
-   W("3","COIL - (drive)","85","S20","yellow / black stripe",160,"MFJ","QC18",0.2),
-   W("5","AC_SENSE","30 (on C10's piggyback tab)","P18","yellow / red stripe",150,"MFJ","QC18",0.01,tol="+0/-5"),
+  [W("1","COIL + (B+)","86","S20","yellow",160,"MFJ","QC18",0.2,route=104),
+   W("3","COIL - (drive)","85","S20","yellow / black stripe",160,"MFJ","QC18",0.2,route=100),
+   W("5","AC_SENSE","30 (on C10's piggyback tab)","P18","yellow / red stripe",150,"MFJ","QC18",0.01,tol="+0/-5",route=119),
    E("2, 4, 6")],
   ["Pin 30: C10 (P1a, 20 A) carries the TE 62253-2 PIGGYBACK receptacle on the relay tab; AC_SENSE's plain 22-18 AWG receptacle goes on the piggyback's own male tab, so no charger current passes through this cable. Fit beside 85/86 is NOT measured.",
    "Mark each tail 86 / 85 / 30. No fuse on the wire; 100 k is on the board."], "RELAY J6 (yellow); tails 86 / 85 / 30", TIE+"; insulating boots on all receptacles"),
 C("C06", "Inverter remote, J7 (H3)", "PROVISIONAL", H(2, "J7"), "JST XHP-2 (to NTS-400P CN301)",
-  [W("1","INV_CN301_A","1","S22","white",170,"MFJ","XH",0.01), W("2","INV_CN301_B","2","S22","brown",170,"MFJ","XH",0.01)],
+  [W("1","INV_CN301_A","1","S22","white",170,"MFJ","XH",0.01,route=111), W("2","INV_CN301_B","2","S22","brown",170,"MFJ","XH",0.01,route=111)],
   ["Dry contact: polarity does not matter. Mates: NTS-400P-SPEC 2026-03-26.", "22 AWG, not the 20 AWG in harnesses.md H3: SXH-001T-P0.6 takes 22-28 AWG."], "INV REMOTE J7", TIE),
 C("C07", "Lid button, J8 (H4)", "BLOCKED", H(2, "J8"), "OPEN: button part not chosen",
-  [W("1","BTN","OPEN","S22","blue",310,"MFJ","OPEN",0.01,extra="incl. 150 loop"), W("2","GND","OPEN","S22","black",310,"MFJ","OPEN",0.01,extra="incl. 150 loop")],
+  [W("1","BTN","OPEN","S22","blue",310,"MFJ","OPEN",0.01,extra="incl. 150 loop",route=253), W("2","GND","OPEN","S22","black",310,"MFJ","OPEN",0.01,extra="incl. 150 loop",route=253)],
   ["Cannot be quoted as finished until the button and its terminals are chosen."], "BUTTON J8", TIE+"; 150 mm service loop at the lid end"),
 C("C08", "LED board, J5 (H4)", "PROVISIONAL", H(4, "BMS J5"), H(4, "LED board J1"),
-  [W("1","5V switched","1","S22","red (orange tag)",140,"MFJ","MFJ",2.8),W("2","DATA","2","S22","orange",140,"MFJ","MFJ",0.01),
-   W("3","GND","3","S22","black (orange tag)",140,"MFJ","MFJ",1.4),W("4","GND","4","S22","black (orange tag)",140,"MFJ","MFJ",1.4)],
+  [W("1","5V switched","1","S22","red (orange tag)",140,"MFJ","MFJ",2.8,route=103),W("2","DATA","2","S22","orange",140,"MFJ","MFJ",0.01,route=103),
+   W("3","GND","3","S22","black (orange tag)",140,"MFJ","MFJ",1.4,route=103),W("4","GND","4","S22","black (orange tag)",140,"MFJ","MFJ",1.4,route=103)],
   ["1:1, same circuit number at both ends (pads read from bms.kicad_pcb and led.kicad_pcb, 2026-12-01). 5 V limit 2.78 A (BMS eFuse), GND split over pins 3 and 4.",
    "140 ordered (main-battery, layout A, 2026-12-01): 37 mm over the 103 model; colour and label carry the mis-mate risk with J3."], "LED ONLY, 2 x 2, J5 (orange)", TIE),
-C("C09", "Inverter fan (H6)", "PROVISIONAL", "Fan: SameSky CFM-8015CF-130-301, 80 x 80 x 15, 12 V 0.26 A, 2-wire; own leads UL1007 26 AWG, 300 +/- 10 mm (CFM-80CF datasheet 09/12/2024 p.5). Vendor buys or Chris consigns.", "JST XHP-3 (to NTS-400P CN100)",
-  [W("red","+12V","1","F26","red",110,"PARTT","XH",0.26), W("black","-V","2","F26","black",110,"PARTT","XH",0.26), E("-  (pin 3)")],
+C("C09", "Inverter fan (H6)", "PROVISIONAL", "Fan: SameSky CFM-8015CF-130-301, 80 x 80 x 15, 12 V 0.26 A, 2-wire; own leads UL1007 26 AWG, 300 mm, maker tolerance 10 mm (CFM-80CF datasheet 09/12/2024 p.5). Vendor buys or Chris consigns.", "JST XHP-3 (to NTS-400P CN100)",
+  [W("red","+12V","1","F26","red",110,"PARTT","XH",0.26,route=59), W("black","-V","2","F26","black",110,"PARTT","XH",0.26,route=59), E("-  (pin 3)")],
   ["Fan D54 (main-battery 2026-12-03): 80 mm fan centred on the rear plate; modelled lead 59 mm to CN100, so 110 ordered (model + 50).",
    "The vendor trims the fan's leads to 110 and crimps SXH-001T-P0.6 (28-22 AWG takes 26 AWG). W1 only bars Chris from cutting.",
    "CN100-3 is the inverter's PWM OUTPUT; this fan has no PWM input: cavity 3 stays EMPTY. CN100 is 12 V / 0.4 A max (NTS-400P-SPEC)."], "FAN CN100", "none"),
 C("C10", "P1a charger + to relay", "BLOCKED", "Ferrule (NPB-360-12TB V+ screw terminal)", "Relay pin 30, 6.3 x 0.8 mm",
-  [W("V+","CHG +","30","P10","red",200,"FER10","PB10",20)],
+  [W("V+","CHG +","30","P10","red",200,"FER10","PB10",20,route=149)],
   [CHG_TB, "Relay end: TE 62253-2 PIGGYBACK receptacle on pin 30; C05's AC_SENSE receptacle goes on its male tab. FASTON 0.250 rating at 20 A with 10 AWG not read.",
    "Review pass 10: the P1a/P1b FASTON pull is refused as drawn; main-battery may move the relay."], "P1a CHG+ RELAY 30", "insulating boot; heat shrink"),
 C("C11", "P1b relay to 2151 charger stud", "BLOCKED", "Relay pin 87, 6.3 x 0.8 mm", "Flag ring (2151 charger stud)",
-  [W("87","CHG + fused","stud","P10","red",320,"QC10","F8_10",20,stud=(None,"2151 stud"))],
+  [W("87","CHG + fused","stud","P10","red",320,"QC10","F8_10",20,stud=(None,"2151 stud"),unfused=False,route=269)],
   ["2151 output studs M8 (5/16 in) per bluesea.com/products/5191 and the Philippi 5194-96 sheet (DFM review 2026-12-03).",
    "Same review pass 10 hold as C10 (bend 1.9 x OD at the FASTON)."], "P1b RELAY 87", "insulating boot; adhesive-lined heat shrink"),
 C("C12", "P2 charger -", "PROVISIONAL", "Ferrule (NPB-360-12TB V- screw terminal)", "Flag ring (shunt node B, M8)",
-  [W("V-","CHG -","node B","P10","black",220,"FER10","F8_10",20,stud=(None,"node B nut"))],
+  [W("V-","CHG -","node B","P10","black",220,"FER10","F8_10",20,stud=(None,"node B nut"),route=167)],
   [CHG_TB], "P2 CHG-", "adhesive-lined heat shrink over the barrel"),
 C("C13", "P3 inverter +", "PROVISIONAL", "Anderson 1327 red, PP45", "Flag ring (2151 inverter stud)",
-  [W("TB1 red","INV +","stud","P10","red",320,"PP45","F8_10",41,stud=(None,"2151 stud"))],
+  [W("TB1 red","INV +","stud","P10","red",320,"PP45","F8_10",41,stud=(None,"2151 stud"),unfused=False,route=268)],
   ["Mates per NTS-400P-SPEC; TB1 not checked on the unit. 41 A, 50 A MRBF. 261G2-LPBK takes 14-10 AWG with insulation OD <= 4.45 mm: hence UL3321, not UL1015.",
    "Pass 10 bend: 1.4 x OD, listed, not fixed."], "P3 INV+", "adhesive-lined heat shrink over the ring barrel"),
 C("C14", "P4 inverter -", "PROVISIONAL", "Anderson 1327G6 black, PP45", "Ring (shunt node B, M8)",
-  [W("TB1 black","INV -","node B","P10","black",210,"PP45","R8_10",41,stud=(None,"node B nut"))],
+  [W("TB1 black","INV -","node B","P10","black",210,"PP45","R8_10",41,stud=(None,"node B nut"),route=160)],
   ["TB1 not checked on the unit. 261G2-LPBK insulation OD <= 4.45 mm: hence UL3321."], "P4 INV-", "adhesive-lined heat shrink over the ring barrel"),
 C("C15", "A1 mains in, 120 V", "BLOCKED", "OPEN: lid IEC C14 inlet not chosen (6.3 mm tabs assumed)", "L-com ACPWRC-C13LR, right-angle C13, screw terminals",
-  [W("L","LINE","L","P18","black",350,"QC18","SCREW",5,extra="incl. 150 loop"),W("N","NEUTRAL","N","P18","white",350,"QC18","SCREW",5,extra="incl. 150 loop"),
-   W("PE","EARTH","PE","P18","green",350,"QC18","SCREW",5,extra="incl. 150 loop")],
+  [W("L","LINE","L","P18","black",350,"QC18","SCREW",5,extra="incl. 150 loop",route=300),W("N","NEUTRAL","N","P18","white",350,"QC18","SCREW",5,extra="incl. 150 loop",route=300),
+   W("PE","EARTH","PE","P18","green",350,"QC18","SCREW",5,extra="incl. 150 loop",route=300)],
   ["MAINS. Inlet and its tabs not chosen. C13 part number is from harnesses.md, its 18 AWG fit not checked. 5 A = NPB-360 input at 100 V (est).", HIPOT], "A1 AC IN 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
 C("C16", "A2 mains out, 120 V", "BLOCKED", "JST VHR-6N (to NTS-400P CN500)", "OPEN: lid NEMA 5-15R not chosen; must have 0.250 QC tabs",
-  [W("6","AC/L","brass (hot)","P18","black",250,"VH","QC18",4,extra="incl. 150 loop"),W("4","AC/N","silver (neutral)","P18","white",250,"VH","QC18",4,extra="incl. 150 loop"),
-   W("1","FG","ground","P18","green",250,"VH","QC18",4,extra="incl. 150 loop"),E("2, 3, 5")],
+  [W("6","AC/L","brass (hot)","P18","black",250,"VH","QC18",4,extra="incl. 150 loop",route=195),W("4","AC/N","silver (neutral)","P18","white",250,"VH","QC18",4,extra="incl. 150 loop",route=195),
+   W("1","FG","ground","P18","green",250,"VH","QC18",4,extra="incl. 150 loop",route=195),E("2, 3, 5")],
   ["MAINS. Pinout: NTS-400P-SPEC 2026-03-26 p.6. Outlet NOT chosen: pick one with 0.250 in QC tabs. A screw-terminal NEMA 5-15R normally takes 14-12 AWG (est.), so a screw outlet means changing these wires to 14 AWG (and CN500's VH crimp, 22-18 AWG, would not take it).",
    "Review pass 10 refuses the present A2 bend (1.3 x OD at CN500): the length will probably grow. 4 A = 400 W / 110 V.", HIPOT], "A2 AC OUT 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
 C("C17", "A3 earth bonds", "BLOCKED", "M4 ring, one barrel, two wires (chassis, front +y top screw)", "OPEN: inlet PE tab and outlet ground terminal",
-  [W("ring","PE inlet","inlet PE","P18","green",290,"R4_14","OPEN",5,stud=("front-plate +y top screw",None),extra="incl. 150 loop"),
-   W("ring","PE outlet","outlet ground","P18","green",300,"R4_14","OPEN",4,stud=("front-plate +y top screw",None),extra="incl. 150 loop")],
+  [W("ring","PE inlet","inlet PE","P18","green",290,"R4_14","OPEN",5,stud=("front-plate +y top screw",None),extra="incl. 150 loop",route=235),
+   W("ring","PE outlet","outlet ground","P18","green",300,"R4_14","OPEN",4,stud=("front-plate +y top screw",None),extra="incl. 150 loop",route=242)],
   ["Both wires share ONE 16-14 AWG ring barrel (2 x 18 AWG = 3,250 CM). The inlet PE and outlet ground each also take C15 / C16's earth: how two wires join each terminal is not specified.",
    EARTH, HIPOT], "PE", "adhesive-lined heat shrink over the barrel; separate from low-voltage wiring", mains=True),
 ]
@@ -156,9 +173,12 @@ def chk_fit(cs):
         for w in c["wires"]:
             if w["net"] == "EMPTY": continue
             wd = WIRES[w["wire"]]
+            if (wd["awg"] is None or wd["od"] is None) and not wd.get("part_lead"):    # unknown wire: fail, never skip
+                e.append(f"{c['id']} {w['net']}: wire {w['wire']} AWG or OD unknown (only a supplied part lead may be unread)")
+                continue
             for side, tk, _ in ends(w):
                 t = TERMS[tk]
-                if t["awg"] is None or wd["awg"] is None: continue                       # unverified: release gate handles it
+                if t["awg"] is None or wd["awg"] is None: continue                       # part lead or terminal w/o range: release gate (unready)
                 n = t.get("nwire", 1)
                 lo, hi = cm(t["awg"][1]), cm(t["awg"][0])
                 if not lo * 0.999 <= n * cm(wd["awg"]) <= hi * 1.001:
@@ -177,11 +197,14 @@ def chk_current(cs):
                 a = TERMS[tk]["a"]
                 if a is not None and w["amps"] > a: e.append(f"{c['id']} {w['net']} end {side}: {w['amps']} A > {TERMS[tk]['d']} {a} A")
     return e
-TOL_RE = re.compile(r"([+-]\s?\d+(?:\.\d+)?)\s?/\s?([+-]\s?\d+(?:\.\d+)?)")
+_N = r"\d+(?:\.\d+)?"
+TOL_RE = re.compile(rf"(?:([+-]\s?{_N})\s?/\s?([+-]\s?{_N}))|(?:(?:\u00b1|\+\s?/\s?-|\+\s?-|-\s?/\s?\+)\s?({_N}))")
 def ntol(s):
+    """(plus, minus) from '+10/-0', '-0/+5', '±5', '+/-5', '+-5', '-/+5'; None if absent."""
     m = TOL_RE.search(s or "")
     if not m: return None
-    v = sorted((float(x.replace(" ", "")) for x in m.groups()), reverse=True)
+    if m.group(3) is not None: v = float(m.group(3)); return (v, v)
+    v = sorted((float(x.replace(" ", "")) for x in m.groups()[:2]), reverse=True)
     return (abs(v[0]), abs(v[1]))   # (plus, minus)
 def chk_tol(cs):
     e = []
@@ -198,18 +221,48 @@ def chk_tol(cs):
             if ntol(m.group(0)) != ntol(owner["tol"]):
                 e.append(f"{c['id']} {owner['net']}: note says {m.group(0)}, length column says {owner['tol']}")
     return e
+def wire_len(w, which):
+    """Ordered datum-to-datum length -> free-wire length. which='max': ordered max - smallest offsets (W3);
+    returns None if a tolerance or an offset is unknown."""
+    t = (0.0, 0.0) if w["tol"] == "as supplied" else ntol(w["tol"])
+    oa, ob = TERMS[w["ta"]]["off"], TERMS[w["tb"]]["off"]
+    if t is None or oa is None or ob is None or w["L"] is None: return None
+    if which == "max": return w["L"] + t[0] - oa[0] - ob[0]
+    return w["L"] - t[1]                                                    # ordered minimum (datum to datum)
 def chk_w3(cs):
+    """W3 (interface.md 2026-12-03): unfused conductor = wire crimp to crimp + board copper <= W3_LIMIT. Keyed on the wire's
+    own unfused flag; a wire on a pack-positive stud must declare the flag."""
     e = []
     for c in cs:
+        notes = " ".join(c["notes"])
         for w in c["wires"]:
-            if w["net"] in W3_COPPER:
-                datums = {TERMS[w["ta"]]["datum"], TERMS[w["tb"]]["datum"]}
-                if datums != {"housing", "ring"}: e.append(f"{c['id']} {w['net']}: W3 needs housing-face to ring-hole-centre datum, got {datums}")
-                p, _ = ntol(w["tol"]); mx = w["L"] + p
-                if mx + W3_COPPER[w["net"]] > W3_LIMIT: e.append(f"{c['id']} {w['net']}: W3 {mx} + {W3_COPPER[w['net']]} > {W3_LIMIT}")
-                if not re.search(rf"{re.escape(w['net'])} {mx:g} \+ {W3_COPPER[w['net']]:g}", " ".join(c["notes"])):
-                    e.append(f"{c['id']} {w['net']}: notes do not state W3 sum '{w['net']} {mx:g} + {W3_COPPER[w['net']]:g}'")
+            if w["net"] == "EMPTY": continue
+            if w["unfused"] is None and any(s in STUD_SRC and STUD_SRC[s]["pack_pos"] for s in w["stud"]):
+                e.append(f"{c['id']} {w['net']}: lands on pack-positive copper but declares neither unfused=True nor unfused=False"); continue
+            if not w["unfused"]: continue
+            if w["board_cu"] is None: e.append(f"{c['id']} {w['net']}: unfused tap without a board_cu value"); continue
+            wl = wire_len(w, "max")
+            if wl is None: e.append(f"{c['id']} {w['net']}: unfused tap with unknown tolerance or terminal offset: W3 not provable"); continue
+            tot = wl + w["board_cu"]
+            if tot > W3_LIMIT: e.append(f"{c['id']} {w['net']}: W3 wire {wl:g} + board {w['board_cu']:g} = {tot:g} > {W3_LIMIT:g}")
+            if not re.search(rf"{re.escape(w['net'])} wire <= {wl:g} \+ {w['board_cu']:g} = {tot:g}", notes):
+                e.append(f"{c['id']} {w['net']}: notes do not state W3 sum '{w['net']} wire <= {wl:g} + {w['board_cu']:g} = {tot:g}'")
     return e
+def min_len_rows(cs):
+    """(cable, net, route, need, ordered min, ok) per wire; ok None = not checked (no route, or offsets/tolerance unknown)."""
+    r = []
+    for c in cs:
+        for w in c["wires"]:
+            if w["net"] == "EMPTY": continue
+            oa, ob = TERMS[w["ta"]]["off"], TERMS[w["tb"]]["off"]
+            mn = wire_len(w, "min")
+            if w["route"] is None or mn is None: r.append((c["id"], w["net"], w["route"], None, mn, None)); continue
+            need = w["route"] + oa[1] + ob[1] + MIN_SLACK
+            r.append((c["id"], w["net"], w["route"], need, mn, need <= mn))
+    return r
+def chk_minlen(cs):
+    return [f"{cid} {net}: route {rt:g} + offsets + slack {MIN_SLACK:g} = {need:g} > ordered min {mn:g}"
+            for cid, net, rt, need, mn, ok in min_len_rows(cs) if ok is False]
 def chk_ring(cs):
     e = []
     for c in cs:
@@ -218,8 +271,9 @@ def chk_ring(cs):
                 t = TERMS[tk]
                 if t["datum"] != "ring": continue
                 s = w["stud"][i]
-                if s not in STUD: e.append(f"{c['id']} {w['net']} end {side}: ring with no stud in STUD table ({s})")
-                elif STUD[s] != t["hole"]: e.append(f"{c['id']} {w['net']} end {side}: {t['hole']} ring on {s} ({STUD[s]})")
+                if s not in STUD_SRC: e.append(f"{c['id']} {w['net']} end {side}: ring with no stud in STUD_SRC ({s})")
+                elif not STUD_SRC[s].get("src"): e.append(f"{c['id']} {w['net']} end {side}: stud {s} has no cited source")
+                elif STUD_SRC[s]["size"] != t["hole"]: e.append(f"{c['id']} {w['net']} end {side}: {t['hole']} ring on {s} ({STUD_SRC[s]['size']})")
     return e
 def chk_mains(cs):
     e = []
@@ -251,29 +305,49 @@ def chk_gate(cs, budget):
         if not budget and unready(c): e.append(f"{c['id']}: not release-ready ({'; '.join(unready(c))}); use --budget for a quote-only bundle")
     return e
 CHECKS = [("terminal fit (AWG, OD)", chk_fit), ("current vs wire and terminal", chk_current), ("one tolerance per wire", chk_tol),
-          ("W3 unfused taps", chk_w3), ("ring hole vs stud", chk_ring), ("mains: >= 300 V wire, HIPOT note, separation", chk_mains)]
+          ("W3 unfused conductor", chk_w3), ("minimum length vs route", chk_minlen), ("ring hole vs stud", chk_ring), ("mains: >= 300 V wire, HIPOT note, separation", chk_mains)]
 
 def selftest():
     """Plant one fault per check in a copy of CABLES; each check must catch it."""
     g = lambda cs, i: next(c for c in cs if c["id"] == i)
     def p_fit(cs): g(cs, "C13")["wires"][0]["wire"] = "P18X"; WIRES["P18X"] = dict(WIRES["P10"], od=(4.5, 4.9))   # UL1015 10 AWG in PP45
+    def p_fit_unk(cs): g(cs, "C06")["wires"][0]["wire"] = "UNK"; WIRES["UNK"] = dict(WIRES["S22"], awg=None)   # unread wire, not a part lead
+    def p_fit_unkod(cs): g(cs, "C06")["wires"][0]["wire"] = "UNK2"; WIRES["UNK2"] = dict(WIRES["S22"], od=None)
     def p_cur(cs): g(cs, "C06")["wires"][0]["amps"] = 4                                                      # 4 A through a 3 A XH crimp
-    def p_tol(cs): g(cs, "C02")["notes"][0] += " Length tolerance +0/-5 mm on B+."                           # the B1 conflict
-    def p_w3(cs): g(cs, "C02")["wires"][0]["tol"] = "+10/-0"                                                  # 145 + 35 > 178
+    def p_tol(cs): g(cs, "C02")["notes"][0] += " B+ length +0/-5 mm."                                        # the B1 conflict
+    def p_tol_pm(cs): g(cs, "C02")["notes"][0] += " B+ length \u00b15 mm."                                    # bypass: ± form
+    def p_tol_pm2(cs): g(cs, "C02")["notes"][0] += " B+ length +/-5 mm."                                     # bypass: +/- form
+    def p_tol_pm3(cs): g(cs, "C02")["notes"][0] += " B+ length +-5 mm."                                      # bypass: +- form
+    def p_tol_col(cs): g(cs, "C08")["wires"][0]["tol"] = "\u00b15"; g(cs, "C08")["notes"][0] += " 5V switched +10/-0."  # column ± vs note
+    def p_w3(cs): g(cs, "C02")["wires"][0]["tol"] = "+25/-0"                                                  # 175 - 27.3 + 35 > 178
+    def p_w3_cu(cs): g(cs, "C02")["wires"][0]["board_cu"] = 60.0                                              # board copper grows
+    def p_w3_ren(cs): w = g(cs, "C02")["wires"][0]; w["net"] = "VBAT"; w["unfused"] = None                     # rename + flag dropped
+    def p_w3_off(cs): TERMS["R8_18X"] = dict(TERMS["R8_18"], off=(0.0, 17.0)); g(cs, "C02")["wires"][0]["tb"] = "R8_18X"  # shorter ring
+    def p_w3_note(cs): g(cs, "C02")["notes"][0] = g(cs, "C02")["notes"][0].replace("B+ wire <=", "B+ wire about")
+    def p_min(cs): g(cs, "C08")["wires"][1]["L"] = 120                                                       # 103 + 35.2 + 10 > 120
+    def p_min_tol(cs): g(cs, "C02")["wires"][2]["tol"] = "+0/-30"                                            # GND min 310 < 284 + 34.6 + 10
     def p_ring(cs): g(cs, "C02")["wires"][0]["tb"] = "R4_22"                                                  # M4 ring on an M8 stud
+    def p_ring_src(cs): STUD_SRC["2151 stud"] = dict(STUD_SRC["2151 stud"], src="")                          # uncited stud size
     def p_mains(cs): g(cs, "C16")["notes"] = [n for n in g(cs, "C16")["notes"] if "HIPOT" not in n]
     def p_mains2(cs): g(cs, "C15")["wires"][0]["wire"] = "LV"; WIRES["LV"] = dict(WIRES["P18"], v=60)
-    plants = [(chk_fit, p_fit), (chk_current, p_cur), (chk_tol, p_tol), (chk_w3, p_w3), (chk_ring, p_ring), (chk_mains, p_mains), (chk_mains, p_mains2)]
+    plants = [(chk_fit, p_fit), (chk_fit, p_fit_unk), (chk_fit, p_fit_unkod), (chk_current, p_cur), (chk_tol, p_tol), (chk_tol, p_tol_pm),
+              (chk_tol, p_tol_pm2), (chk_tol, p_tol_pm3), (chk_tol, p_tol_col), (chk_w3, p_w3), (chk_w3, p_w3_cu), (chk_w3, p_w3_ren),
+              (chk_w3, p_w3_off), (chk_w3, p_w3_note), (chk_minlen, p_min), (chk_minlen, p_min_tol), (chk_ring, p_ring), (chk_ring, p_ring_src),
+              (chk_mains, p_mains), (chk_mains, p_mains2)]
+    stud0 = copy.deepcopy(STUD_SRC)
+    assert ntol("\u00b15") == ntol("+/-5") == ntol("+-5") == ntol("+ / - 5") == (5.0, 5.0) and ntol("-0/+5") == (5.0, 0.0), "SELFTEST: ntol forms"
     out = []
     for fn, plant in plants:
-        cs = copy.deepcopy(CABLES); plant(cs); errs = fn(cs)
+        cs = copy.deepcopy(CABLES); base = set(fn(cs)); plant(cs); errs = [x for x in fn(cs) if x not in base]
+        STUD_SRC.clear(); STUD_SRC.update(copy.deepcopy(stud0))
         assert errs, f"SELFTEST: {fn.__name__} did not catch {plant.__name__}"
         out.append(f"{fn.__name__} caught {plant.__name__}: {errs[0]}")
     cs = copy.deepcopy(CABLES)                                       # gate: C01 (NOT ORDERED) must be refused even with --budget
     assert chk_gate(cs, budget=True), "SELFTEST: gate let NOT ORDERED C01 through"
     assert chk_gate([g(cs, "C02")], budget=False), "SELFTEST: gate let a PROV cable into a release bundle"
     out.append("chk_gate caught C01 NOT ORDERED with --budget and C02 PROV without --budget")
-    for k in ("P18X", "LV"): WIRES.pop(k, None)
+    for k in ("P18X", "LV", "UNK", "UNK2"): WIRES.pop(k, None)
+    TERMS.pop("R8_18X", None)
     return out
 
 # ---------------------------------------------------------------- sheet drawing
@@ -375,6 +449,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--budget", action="store_true", help="write a quote-only bundle even with PROV/OPEN/BLOCKED cables (NOT ORDERED never goes in)")
     a = ap.parse_args()
     for line in selftest(): print("selftest:", line)
+    for cid, net, rt, need, mn, ok in min_len_rows(CABLES):
+        print(f"min-length: {cid} {net:16s} " + (f"route {rt:g} -> need {need:g} vs ordered min {mn:g}: {'ok' if ok else 'FAIL'} (margin {mn - need:+g})"
+              if ok is not None else f"not checked (route {rt}, ordered min {mn})"))
     errs = [f"[{name}] {x}" for name, fn in CHECKS for x in fn(CABLES)]
     if errs: print("CHECKS FAILED:\n  " + "\n  ".join(errs)); sys.exit(1)
     print(f"checks: {len(CHECKS)} passed on {len(CABLES)} cables")
