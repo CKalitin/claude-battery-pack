@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: overnight DFM: cable fixes done (REV B, 6 checks); rigid and flex fixes being finished by helpers after the usage pause; adversarial pass and main-battery summary next
+Current task: overnight DFM: all fixes live (cables REV B, flex 8d907a96, BMS 1adaebb3, LED b6aedb2c); adversarial pass running; then main-battery summary and NextPCB re-uploads
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: adversarial pass over all three, then per-item summary to main-battery; re-upload BMS, LED and flex at NextPCB
 
