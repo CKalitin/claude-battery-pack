@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: none; waiting on Chris (main-battery's morning issue) for re-uploads and the NextPCB confirmation message; checked 09:55 UTC
-Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
+Blockers: Chris: PCB-18, answer PCBWay and re-upload the checked BMS so Liam can decide on sponsoring it?
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
 Last result: firmware runtime-safety spec reviewed against hardware (6 majors to firmware); DFM audit done
