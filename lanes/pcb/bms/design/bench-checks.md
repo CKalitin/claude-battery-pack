@@ -4,6 +4,7 @@ Each line is an assumption the simplification pass (simplification.md) leans on.
 
 ## Bench setup for any close attempt (firmware spec §4 step 2 and R1d, 2026-12-03)
 - **LOAD+ needs real capacitance:** at least 0.5 mF on LOAD+ to GND, ideally the real bus value (up to 4.7 mF; measure it in 16a). With none, LOAD+ jumps to B+ after the 10 ms precharge pulse, the open-fuse band gate reads it as an open F202, and every close latches E_PRE_OPEN (safe, but no close). Use a ≥ 25 V electrolytic bank with a bleed resistor.
+- **Bleed on LOAD+:** 1 kΩ ≥ 0.5 W from LOAD+ to LOAD− on the bench bus. With 4.7 mF, τ = 4.7 s and 14.6 V falls below 2 V in ≈ 9.3 s (≈ 0.21 W at 14.6 V). Without it an open contactor leaves LOAD+ near B+, and firmware reads that as a weld (core guard 6 / self-test E_WELD after their 60 s windows). The real pack's bleed (inverter input with remote off, BQ PACK pin via R408) is unknown ⚠️: measure it in 16a and give firmware the decay time.
 - **Without K1101 fitted, disconnect the inverter** (row 16b): its idle draw stalls precharge (E_PRE, "fit K1101 or disconnect the inverter").
 
 ## First: the GV14 and charger-relay interlock (E1, REG2)
