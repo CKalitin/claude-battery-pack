@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: lid parts modelled and clean; waiting on MB-21, MB-22
+Current task: independent review of the lid batch + gold-contact button code (helper running)
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
 Next step: gold-contact button code for pcb; independent review of the lid batch; lid-bond jumper route; answers on MB-21 (burst), MB-22 (ship-to)
 Last result: lid parts (snap-in inlet 6162.0025 with flag FASTONs, outlet 739W-X2/04, lid PE bond stud) full run CLEAN, tag v17-lid-clean
