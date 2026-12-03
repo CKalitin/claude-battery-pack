@@ -9,9 +9,9 @@ static int n, fails;
 #define CHECK(name, cond) do { n++; if (!(cond)) { fails++; printf("FAIL %s (%s:%d)\n", name, __FILE__, __LINE__); } } while (0)
 #define WHY(g) printf("   -> %s %s \"%s\" I %.0f A, cell %.3f V, load %.2f pack %.2f\n", pc_state_name((g).p.state), st_code_name((g).p.fault), (g).p.why, (g).s.current_a, sim_cell_v(&(g).s, 0), (g).s.load_v, (g).s.pack_v)
 
-typedef struct { pack_sim_t s; pc_t p; st_report_t r; st_hal_t h; bool selftest_ok; uint32_t gv14_hi_ms, max_q901_ms, q901_ms, overlap_ms; int kicks, inv_offs; bool inv_cuts_load; } rig_t;
+typedef struct { pack_sim_t s; pc_t p; st_report_t r; st_hal_t h; bool selftest_ok; uint32_t gv14_hi_ms, max_q901_ms, q901_ms, overlap_ms; int kicks, inv_offs, loop_ms; bool inv_cuts_load; } rig_t;
 
-static void rig_init(rig_t *g) { sim_init(&g->s); pc_init(&g->p); g->inv_offs = 0; g->inv_cuts_load = false; g->overlap_ms = g->gv14_hi_ms = g->q901_ms = g->max_q901_ms = 0; g->kicks = 0; }
+static void rig_init(rig_t *g) { sim_init(&g->s); pc_init(&g->p); g->inv_offs = 0; g->inv_cuts_load = false; g->loop_ms = 0; g->overlap_ms = g->gv14_hi_ms = g->q901_ms = g->max_q901_ms = 0; g->kicks = 0; }
 static void rig_boot(rig_t *g) { g->h = sim_hal(&g->s); if (!g->s.k1101_fitted) g->h.inv_command = NULL;   /* as main.c: no K1101, no V1 */ sim_step(&g->s, 300); st_boot(&g->h, &g->r); g->selftest_ok = st_close_allowed(&g->h, &g->r); g->h.gpo_restore(g->h.ctx); pc_bus_charged(&g->p, g->s.now_ms); }
 
 /* one 10 ms loop: read, step the core, drive outputs, advance physics */
@@ -27,12 +27,12 @@ static pc_out_t rig_loop(rig_t *g, bool close, bool off) {
     for (int i = 0; i < 5; i++) x.cell_dc[i] = (int)(g->s.cell_temp_c[i < 4 ? i : 3] * 10);
     pc_out_t o = pc_step(&g->p, &x);
     g->h.set(g->h.ctx, OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN, false); if (o.outs) g->h.set(g->h.ctx, o.outs, true);
-    if (o.pump_kick) { g->h.set(g->h.ctx, OUT_PUMP_RUN, true); g->kicks++; }
+    if (o.pump_kick) { g->h.set(g->h.ctx, OUT_PUMP_RUN, true); g->kicks++; if (o.pump_ms) g->s.pump_until_ms = g->s.now_ms + o.pump_ms; }
     if (o.inv_off) { if (g->h.inv_command) g->h.inv_command(g->h.ctx, false); g->inv_offs++; if (g->inv_cuts_load) g->s.load_a = 0; }
     if (o.outs & OUT_GV14_EN) g->gv14_hi_ms += 10;
     if ((o.outs & OUT_GV14_EN) && (o.outs & OUT_Q901)) g->overlap_ms += 10;
     if (o.outs & OUT_Q901) { g->q901_ms += 10; if (g->q901_ms > g->max_q901_ms) g->max_q901_ms = g->q901_ms; } else g->q901_ms = 0;
-    sim_step(&g->s, 10);
+    sim_step(&g->s, g->loop_ms ? g->loop_ms : 10);
     return o;
 }
 static void run(rig_t *g, int ms) { for (int t = 0; t < ms; t += 10) rig_loop(g, false, false); }
@@ -192,6 +192,7 @@ int main(void) {
       CHECK("CLOSING: LOAD+ falls after the pump stops: E_CLOSE, GV14_EN low", p.state == PC_FAULT && p.fault == E_CLOSE && !(o.outs & OUT_GV14_EN));
       pc_init(&p); p.state = PC_PRECHARGE; p.t_state = 1000; x.now_ms = 1100; x.load_mv = 6000; x.board_dc = 710; o = pc_step(&p, &x);
       CHECK("PRECHARGE: board over 70 °C acts at once: E_TEMP, precharge off", p.state == PC_FAULT && p.fault == E_TEMP && !(o.outs & OUT_Q901));
+      CHECK("a fault during precharge counts as an open (bus may be charged: no false E_WELD after the clear)", p.ever_opened && p.t_last_open == 1100);
       pc_init(&p); p.retried = true; p.ever_opened = true; p.t_last_open = 0; x.board_dc = 250; x.now_ms = 100000; x.load_mv = 0; x.close_press = true; pc_step(&p, &x);
       CHECK("a new press resets the one-retry budget", p.state == PC_PRE_GATE && !p.retried); }
     /* 13. review test gaps: wrap, burst recovery, exact X1 and C3 timing */
@@ -263,6 +264,39 @@ int main(void) {
       CHECK("BQ COV stop: relay off, no E_RLY, no latch (O2, pcb M6)", !p.chg_on && p.state == PC_CLOSED);
       for (int k = 0; k < 600; k++, x.now_ms += 10) { x.cell_mv[2] = 3400 + k / 10; pc_step(&p, &x); }
       CHECK("max cell still rising 5 s after the COV stop: open, latched (O2)", p.state == PC_FAULT && p.fault == E_CHG); }
+    /* 15. core review 2 */
+    { rig_t g; rig_init(&g); g.s.load_cap_f = 1e-3; rig_boot(&g); g.s.load_bleed_ohm = 20000; run(&g, 200000); g.loop_ms = 50; press(&g); for (int i = 0; i < 60; i++) rig_loop(&g, false, false);
+      CHECK("50 ms loop, 1 mF: the gate pulse is the 10 ms RMT burst (a loop-timed pulse overshoots the band), first close still works", g.p.state == PC_CLOSED); }
+    { pc_in_t base = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .current_ma = 450000, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 50};
+      const char *nm[] = {"INV_OFF: BQ discharge fault opens at once", "INV_OFF: BQ link lost opens at once", "INV_OFF: shunt lost opens at once", "INV_OFF: self-test latch opens at once", "INV_OFF: coil drive released: E_DROP at once"};
+      for (int k = 0; k < 5; k++) { pc_t p; pc_init(&p); p.state = PC_INV_OFF; p.t_state = 1000; pc_in_t x = base; x.now_ms = 1500;
+        switch (k) { case 0: x.bq_dsg_fault = true; break; case 1: x.sample_ok = false; break; case 2: x.shunt_ok = false; break; case 3: x.selftest_ok = false; break; default: x.x2_low = false; }
+        pc_out_t o = pc_step(&p, &x); CHECK(nm[k], p.state == PC_FAULT && !(o.outs & OUT_GV14_EN) && (k != 4 || p.fault == E_DROP)); }
+      pc_t p; pc_init(&p); p.state = PC_CLOSING; p.t_state = 1000; pc_in_t x = base; x.current_ma = 0; x.now_ms = 1010; x.board_dc = 710;
+      pc_out_t o = pc_step(&p, &x); CHECK("CLOSING: board over 70 °C acts at once", p.state == PC_FAULT && p.fault == E_TEMP && !(o.outs & OUT_GV14_EN));
+      pc_init(&p); p.state = PC_CLOSING; p.t_state = 1000; x.board_dc = 250; x.off_press = true; o = pc_step(&p, &x);
+      CHECK("off press in CLOSING: OPENING (the 50 ms release check still runs), GV14_EN low", p.state == PC_OPENING && !(o.outs & OUT_GV14_EN)); }
+    { rig_t g; rig_init(&g); rig_boot(&g); run(&g, 61000); g.s.load_bleed_ohm = 1e9; press(&g); run(&g, 500); rig_loop(&g, false, true); run(&g, 5000);
+      press(&g); run(&g, 100);
+      CHECK("aborted close leaves the bus charged; press 5 s later: no false E_WELD (the abort counts as an open)", !(g.p.state == PC_FAULT && g.p.fault == E_WELD)); }
+    { pc_t p; pc_init(&p); pc_in_t x = {.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .shunt_ok = true, .selftest_ok = true, .close_press = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
+      pc_step(&p, &x); CHECK("first press: retry available", !p.retried);
+      p.state = PC_READY; x.now_ms = 110000; pc_step(&p, &x); CHECK("press 10 s after the last attempt: no fresh retry (R911 heat)", p.retried);
+      p.state = PC_READY; x.now_ms = 200000; pc_step(&p, &x); CHECK("press 90 s later: retry available again", !p.retried); }
+    /* 16. charge mutant survivors */
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3400, 3400, 3400}, .stack_mv = 13600, .load_mv = 13600, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80, .ac_sense = true};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o;
+      for (x.now_ms = 1000; x.now_ms < 1500; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      x.cell_mv[0] = 3620; for (; x.now_ms < 2600 && p.chg_on; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("O1 stop", !p.chg_on);
+      x.cell_mv[0] = 3400; int early = 0; for (int k = 0; k < 15; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; early |= p.chg_on; }
+      CHECK("after a stop AC_SENSE is not trusted for 200 ms (it may still read the battery)", !early);
+      for (int k = 0; k < 30; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("... then charging resumes with AC present", p.chg_on);
+      x.cell_dc[4] = 15; for (int k = 0; k < 3; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("ESP-side NTC 1.5 °C while charging: relay off (2 °C floor)", !p.chg_on && p.state == PC_CLOSED);
+      x.cell_dc[4] = 250; x.cell_mv[3] = 3560; for (int k = 0; k < 100; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("max cell 3.56 V: charging does not start (3.55 V)", !p.chg_on); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }

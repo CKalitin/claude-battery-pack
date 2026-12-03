@@ -35,7 +35,7 @@ typedef struct {
     bool ever_opened, retried;
     int drop_scans; uint32_t t_drop;
     uint32_t t_uv, t_hot, t_over, t_weld; bool uv_on, hot_on, over_on, weld_on;
-    uint32_t t_prev; double burst_as2;               /* C1 budget used, A²·s above the continuous limit */
+    uint32_t t_prev, t_pre_last; double burst_as2;               /* C1 budget used, A²·s above the continuous limit */
     st_code_t pending; bool pending_latch;
     /* charging (§6) */
     bool chg_on, chg_full, chg_hot, chg_latched, ac_ok, cov_watch, dead_once;
@@ -43,7 +43,7 @@ typedef struct {
     const char *why;                /* last refusal or trip reason, for /status */
 } pc_t;
 
-typedef struct { uint8_t outs; bool pump_kick; bool inv_off; } pc_out_t;   /* inv_off: pulse K1101 to "inverter off" now */   /* outs: OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN levels; pump_kick: start one ≤ 45 ms burst now */
+typedef struct { uint8_t outs; bool pump_kick; bool inv_off; uint16_t pump_ms; } pc_out_t;   /* pump_ms: burst length for this kick, 0 = the standard 45 ms */   /* inv_off: pulse K1101 to "inverter off" now */   /* outs: OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN levels; pump_kick: start one ≤ 45 ms burst now */
 
 void pc_init(pc_t *p);
 pc_out_t pc_step(pc_t *p, const pc_in_t *in);

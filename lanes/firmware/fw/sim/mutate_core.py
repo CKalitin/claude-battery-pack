@@ -19,7 +19,7 @@ M = [("in->load_mv > PC_GATE_LO_MV && in->load_mv < in->stack_mv - PC_GATE_HI_GA
      ("else { *weld = true; return \"LOAD+ held", "else { return NULL; (void)(\"LOAD+ held"),
      ("pc_init(p); p->t_last_open = lo;", "p->state = PC_READY; p->fault = E_NONE; p->t_last_open = lo;"),
      ("bool closed = in->shunt_ok && (in->current_ma > PC_IDLE_MA || in->current_ma < -PC_IDLE_MA);", "bool closed = false;"),
-     ("if (!p->retried) { p->retried = true; go(p, PC_PRECHARGE, now); }", "if (1) { go(p, PC_PRECHARGE, now); }"),
+     ("if (!p->retried) { p->retried = true; p->t_pre_last = now; go(p, PC_PRECHARGE, now); }", "if (1) { go(p, PC_PRECHARGE, now); }"),
      ("if (dt < PC_OPERATE_MS) {", "if (0) {")]
 # not mutated, equivalent today (kept as defence): first-wins in fault() (fault() is never called from FAULT) and the final outs = 0 in FAULT (every fault path returns zero outputs)
 M += [("int c = t_dc >= 250 ? 300 : t_dc >= 200 ? 282 : t_dc >= 0 ? 218 : 100;", "int c = 300;"),
@@ -47,7 +47,7 @@ M += [("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - PC_PRE_DONE_G
       ("if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); o.outs = 0; return o; }", "(void)w;"),
       ("else if (dt >= PC_BREAK_WAIT_MS) {", "else if (0) {"),
       ("if (p->weld_on && p->fault != E_WELD", "if (0 && p->weld_on && p->fault != E_WELD"),
-      ("p->retried = false; p->why = \"closing\";", "p->why = \"closing\";")]
+      ("p->t_pre_last = now; p->why = \"closing\";", "p->why = \"closing\";")]
 M += [("case PC_READY: case PC_OPENING: case PC_FAULT: o.outs = 0; o.pump_kick = false; break;", "case PC_READY: case PC_OPENING: case PC_FAULT: break;")]
 MH = [("#define PC_UV_MV           2900", "#define PC_UV_MV           2800"), ("#define PC_UV_MS           5000", "#define PC_UV_MS           6000"),
       ("#define PC_X1_MS           50", "#define PC_X1_MS           100"), ("#define PC_WELD_MS         1000", "#define PC_WELD_MS         2000"),
@@ -73,7 +73,6 @@ for a, b in MH:
 M += [("if (in->rly_driven) { p->ac_ok = false; p->t_rly_open = now; }", "if (0) { }"),
       ("else if (settled && now - p->t_rly >= PC_AC_SETTLE_MS && now - p->t_rly_open >= PC_AC_SETTLE_MS) p->ac_ok = in->ac_sense;", "else p->ac_ok = in->ac_sense;"),
       ("bool mismatch = settled && (", "bool mismatch = 0 && ("),
-      ("(p->chg_on && !in->rly_driven && !in->bq_chg_stop)", "(p->chg_on && !in->rly_driven)"),
       ("if (mx > p->cov_mv + PC_COV_RISE_MV) return E_CHG;", ""),
       ("p->chg_latched = true; p->chg_why = \"charge current over 25 A (C2)\";", ""),
       ("if (in->bq_chg_stop) { stop =", "if (0) { stop ="),
@@ -85,8 +84,16 @@ M += [("if (in->rly_driven) { p->ac_ok = false; p->t_rly_open = now; }", "if (0)
       ("if (p->chg_full && in->stack_mv < PC_RESTART_MV) p->chg_full = false;", "p->chg_full = false;"),
       ("p->dead_once = true; stop =", "stop ="),
       ("bool hold = p->dead_once && now - p->t_dead_stop < PC_DEAD_HOLD_MS;", "bool hold = 0;"),
-      ("&& mx < PC_CHG_START_MV &&", "&&"),
-      ("case PC_INV_OFF: o.outs &= OUT_GV14_EN;", "case PC_INV_OFF: o.outs &= OUT_GV14_EN | OUT_CHG_RLY_EN;")]
+      ("&& mx < PC_CHG_START_MV &&", "&&")]
+# equivalent today, kept as defence: "!in->bq_chg_stop" in the relay mismatch (a BQ stop also ends chg_on in the same step) and the INV_OFF relay mask (no INV_OFF path sets the relay bit)
+M += [("pc_out_t o = step(p, in);", "pc_out_t o = step(p, in); if (p->state == PC_PRE_GATE) o.pump_ms = 0;"),
+      ("o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS;", "o.pump_kick = true;"),
+      ("p->retried = p->t_pre_last && now - p->t_pre_last < PC_REOPEN_MS;", "p->retried = false;"),
+      ("else { opened(p, now); go(p, PC_READY, now); } return o; }", "else { go(p, PC_READY, now); } return o; }"),
+      ("if (p->state != PC_READY && p->state != PC_FAULT) opened(p, now);", "if (p->state == PC_CLOSING || p->state == PC_CLOSED || p->state == PC_INV_OFF || p->state == PC_OPENING) opened(p, now);"),
+      ("if (!in->x2_low) { fault(p, E_DROP, \"coil drive released while opening (X1)\"", "if (0) { fault(p, E_DROP, \"coil drive released while opening (X1)\""),
+      ("if (in->bq_dsg_fault) { fault(p, E_BQ, \"BQ discharge-side fault (B1)\", now); o.outs = 0; return o; }\n        if (!in->sample_ok || !in->shunt_ok", "if (in->bq_dsg_fault && 0) { }\n        if (!in->sample_ok || !in->shunt_ok"),
+      ("if (p->state == PC_CLOSING) { go(p, PC_OPENING, now); }", "if (p->state == PC_CLOSING) { go(p, PC_READY, now); }")]
 surv = []
 d0 = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d0 + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
 assert subprocess.run("make -s test_core >/dev/null 2>&1 && ./test_core >/dev/null 2>&1", shell=True, cwd=d0 + "/fw/sim").returncode == 0, "baseline must pass"; shutil.rmtree(d0)

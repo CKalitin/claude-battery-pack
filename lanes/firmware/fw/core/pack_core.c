@@ -10,7 +10,7 @@ void pc_init(pc_t *p) { memset(p, 0, sizeof *p); p->state = PC_READY; p->why = "
 static void go(pc_t *p, pc_state_t s, uint32_t now) { p->state = s; p->t_state = now; }
 static void opened(pc_t *p, uint32_t now) { p->t_last_open = now; p->ever_opened = true; }
 static void fault(pc_t *p, st_code_t c, const char *why, uint32_t now) {
-    if (p->state == PC_CLOSING || p->state == PC_CLOSED || p->state == PC_INV_OFF || p->state == PC_OPENING) opened(p, now);
+    if (p->state != PC_READY && p->state != PC_FAULT) opened(p, now);   /* any active state may have charged the bus: no false E_WELD later (review 2) */
     if (p->state != PC_FAULT) p->fault = c;             /* first wins */
     p->why = why; go(p, PC_FAULT, now);
 }
@@ -49,7 +49,7 @@ static int t_min(const pc_in_t *in) { int m = in->cell_dc[0]; for (int i = 1; i 
 
 /* R1b: C1 and U1 open in order (inverter off first when K1101 is fitted); never break more than 400 A (Q-6 proposal) */
 static pc_out_t begin_open(pc_t *p, const pc_in_t *in, st_code_t code, bool latch, const char *why) {
-    pc_out_t o = {OUT_GV14_EN, false, false}; p->pending = code; p->pending_latch = latch; p->why = why;
+    pc_out_t o = {OUT_GV14_EN, false, false, 0}; p->pending = code; p->pending_latch = latch; p->why = why;
     if (in->k1101_fitted) o.inv_off = true;
     if (in->k1101_fitted || in->current_ma > PC_BREAK_MAX_A * 1000 || in->current_ma < -PC_BREAK_MAX_A * 1000) go(p, PC_INV_OFF, in->now_ms);
     else { go(p, PC_OPENING, in->now_ms); o.outs = 0; }
@@ -112,7 +112,7 @@ static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool
 }
 
 static pc_out_t step(pc_t *p, const pc_in_t *in) {
-    pc_out_t o = {0, false, false}; const uint32_t now = in->now_ms, dt = now - p->t_state;
+    pc_out_t o = {0, false, false, 0}; const uint32_t now = in->now_ms, dt = now - p->t_state;
     const bool active = p->state != PC_READY && p->state != PC_FAULT;
     const double step_s = p->t_prev && now > p->t_prev ? (now - p->t_prev) / 1000.0 : 0; p->t_prev = now;
 
@@ -124,7 +124,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (!in->shunt_ok) { fault(p, E_SHUNT, "shunt lost", now); return o; }
         if (p->state != PC_CLOSED) {                           /* before CLOSED (core review M6): an off press aborts, temperatures act at once */
             const char *w; if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); return o; }
-            if (in->off_press) { p->why = "button off during close"; if (p->state == PC_CLOSING) { go(p, PC_OPENING, now); } else go(p, PC_READY, now); return o; }
+            if (in->off_press) { p->why = "button off during close"; if (p->state == PC_CLOSING) { go(p, PC_OPENING, now); } else { opened(p, now); go(p, PC_READY, now); } return o; }
         }
     }
     if (p->state == PC_FAULT) {                                /* C3 in FAULT too: a weld escalates over another latch (spec §5) */
@@ -142,10 +142,10 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (in->close_press) {
             bool skip, weld; const char *w = guard(p, in, &skip, &weld);
             if (w) { p->why = w; if (weld) fault(p, E_WELD, w, now); break; }
-            p->retried = false; p->why = "closing";
+            p->retried = p->t_pre_last && now - p->t_pre_last < PC_REOPEN_MS; p->t_pre_last = now; p->why = "closing";   /* R911 heat: a press within 60 s of the last attempt gets no fresh retry (review 2) */
             o.inv_off = in->k1101_fitted;                    /* §2: inverter remote held off through precharge and close (spec R1d); re-sent on every press */
             if (skip) { go(p, PC_PRECHARGE, now); p->t_pump = now - PC_PUMP_REARM_MS; }
-            else { go(p, PC_PRE_GATE, now); o.pump_kick = true; o.outs = OUT_Q901; }
+            else { go(p, PC_PRE_GATE, now); o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS; o.outs = OUT_Q901; }   /* the 10 ms is the RMT burst, not the loop (review 2 M1) */
         }
         break; }
     case PC_PRE_GATE:                                          /* §4 step 2: 10 ms pulse */
@@ -161,7 +161,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
                                                                   the load has since drained (core review BLOCKER 1) */
         if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - PC_PRE_DONE_GAP_MV) { go(p, PC_CLOSING, now); o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
         if (dt >= PC_PRE_TIMEOUT_MS) {
-            if (!p->retried) { p->retried = true; go(p, PC_PRECHARGE, now); }   /* one retry per press (R911 ≤ 2 × 10.7 J) */
+            if (!p->retried) { p->retried = true; p->t_pre_last = now; go(p, PC_PRECHARGE, now); }   /* one retry per press (R911 ≤ 2 × 10.7 J) */
             else { fault(p, E_PRE, in->k1101_fitted ? "precharge time-out twice" : "precharge time-out twice: with no K1101 the inverter starts on LOAD+ and 10 ohm cannot lift it; fit K1101 or disconnect the inverter (pcb, PCB-19)", now); return o; }
         }
         o.outs = OUT_Q901;
