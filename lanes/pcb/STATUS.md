@@ -2,9 +2,9 @@
 
 Current task: waiting: Zep (flex neck/tip in writing; flex auto-verified 21:31, not paid), PCBWay audit T-1P18 + Liam, NextPCB BMS hand-priced parts, main-battery post-merge lid lengths
 Blockers: none (all outside parties; tracked in issues)
-Next step: post Zep/PCBWay/NextPCB replies in their issues; confirm lid lengths from main-battery post-merge run
+Next step: post Zep/PCBWay/NextPCB replies in their issues
 
-Last result: 22:25 UTC checkpoint: no vendor replies yet; cables rev Q (55ca2cf) done
+Last result: 22:55 UTC: cables rev R (cb494c6), lid lengths confirmed from v17-lid5; inlet 3-144-633 x1 in Chris's DigiKey cart (his ask, not ordered)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
