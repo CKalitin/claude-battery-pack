@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: flex T5 re-route for MB-17 at main-battery's check; PCB-7 waits on Zep and PCBWay; PCB-18 answers Chris's questions
-Blockers: main-battery: 3D run of flex T5; Zep: coverage; PCBWay: BMS review
+Blockers: Chris: PCB-18, send Zep the short update? (draft on the card); main-battery: flex T5 3D run; PCBWay: BMS review
 Next step: make flex T5 live and re-plot after main-battery's clean run, re-upload the flex at NextPCB
 
 Last result: note sent to Zep 2 Dec (Chris: "Decision: Send")
