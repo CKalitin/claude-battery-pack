@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: lid final (inside-mount inlet, MB-23 A) CLEAN; hardware BOM helper running
+Current task: hardware BOM written (≈ USD 262, 58 lines); independent review running; then MB issue (review)
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
 Next step: hardware BOM review + MB issue; post the final lid batch + renders to Chris (review state)
 Last result: MB-23 decided A, merged; 6100-3 joint block per pcb rev Q, full run CLEAN
