@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: lid cables: one re-cut once main-battery sends lengths for the inlet at (143, 6) and its PE flag direction; waiting on Chris (PCB-18, re-uploads); checked 17:25 UTC
+Current task: lid cables: one re-cut once main-battery sends lengths for the inlet at (143, 6) and its PE flag direction; waiting on Chris (PCB-18, re-uploads); checked 17:55 UTC
 Blockers: Chris: PCB-18, answer PCBWay and re-upload the checked BMS so Liam can decide on sponsoring it?
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
