@@ -103,11 +103,17 @@ M += [("pc_out_t o = step(p, in);", "pc_out_t o = step(p, in); if (p->state == P
 surv = []
 d0 = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d0 + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
 assert subprocess.run("make -s test_core >/dev/null 2>&1 && ./test_core >/dev/null 2>&1", shell=True, cwd=d0 + "/fw/sim").returncode == 0, "baseline must pass"; shutil.rmtree(d0)
-for a, b in M:
-    if a not in S: print("NOT FOUND", a); continue
+from concurrent.futures import ThreadPoolExecutor
+def one(ab):                                     # 2 at a time, 30 s each (a clean run takes 3.5 s; a hang counts as killed)
+    a, b = ab
+    if a not in S: return ("NOT FOUND", a)
     d = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
     open(d + "/fw/core/pack_core.c", "w").write(S.replace(a, b, 1))
-    r = subprocess.run("make -s test_core >/dev/null 2>&1 && timeout 120 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim")
-    if r.returncode == 0: surv.append(a[:60])
-    shutil.rmtree(d)
+    r = subprocess.run("make -s test_core >/dev/null 2>&1 && timeout 30 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim")
+    shutil.rmtree(d); return ("survived" if r.returncode == 0 else "killed", a)
+with ThreadPoolExecutor(2) as ex:   # 2: four ASan builds at once helped run the VM low on memory (2026-12-03)
+    for k, (res, a) in enumerate(ex.map(one, M)):
+        print(k + 1, res, a[:70], flush=True)
+        if res == "NOT FOUND": print("NOT FOUND", a, flush=True)
+        elif res == "survived": surv.append(a[:60])
 print(len(M), "mutants, survived:", surv)
