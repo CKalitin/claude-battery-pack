@@ -103,7 +103,7 @@ int main(void) {
       press(&g); run(&g, 500); CHECK("press while FAULT does nothing", g.p.state == PC_FAULT);
       pc_clear(&g.p); run(&g, 500); CHECK("after clear: READY, still open until a press", g.p.state == PC_READY && !g.s.gv14_closed); }
     /* 9. Q801 short (energised coil) can't be hidden: opening reports E_X2 only with current */
-    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.q801 = FET_SHORT; g.s.load_a = 10; rig_loop(&g, false, true); run(&g, 100);
+    { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.q801 = FET_SHORT; g.s.load_a = 10; rig_loop(&g, false, true); run(&g, 1000);   /* off now goes through INV_OFF when K1101 is fitted */
       CHECK("Q801 shorted, off pressed under load: E_X2 (needs SHUTDOWN)", g.p.state == PC_FAULT && g.p.fault == E_X2 && st_needs_bq_shutdown(g.p.fault)); }
     /* 10. unit cases the sim can't reach */
     { pc_t p; pc_init(&p); pc_in_t x = {.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 10000, .load_mv = 0, .shunt_ok = true, .selftest_ok = true, .close_press = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}};
@@ -294,7 +294,9 @@ int main(void) {
       for (int k = 0; k < 30; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
       CHECK("... and not 0.5 s later either: 10 min hold after an O1 stop (charge review M1)", !p.chg_on);
       for (int k = 0; k < 60100; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
-      CHECK("... then charging resumes after 10 min", p.chg_on);
+      CHECK("... and not after 10 min at 13.6 V: an O1 stop counts as full (re-review m3)", !p.chg_on);
+      x.stack_mv = 13200; for (int k = 0; k < 100; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("... then charging resumes below 13.3 V", p.chg_on);
       x.cell_dc[4] = 15; for (int k = 0; k < 3; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
       CHECK("ESP-side NTC 1.5 °C while charging: relay off (2 °C floor)", !p.chg_on && p.state == PC_CLOSED);
       x.cell_dc[4] = 250; x.cell_mv[3] = 3560; for (int k = 0; k < 100; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
@@ -320,6 +322,23 @@ int main(void) {
       for (x.now_ms = 1000; x.now_ms < 63000; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
       for (int k = 0; k < 100; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
       CHECK("charger present but no current (float under 14.1 V): treated as full, no 10 min retry loop (charge review M2)", p.chg_full && !p.chg_on); }
+    /* 18. charge re-review */
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); g.s.ac_present = 1; press(&g); run(&g, 2000);
+      int t_rly = -1, t_gv = -1; for (int k = 0; k < 100; k++) { rig_loop(&g, false, k == 0); if (t_rly < 0 && !(g.s.out & OUT_CHG_RLY_EN)) t_rly = k; if (t_gv < 0 && !(g.s.out & OUT_GV14_EN)) t_gv = k; }
+      CHECK("button off while charging, no K1101: relay drops >= 20 ms before GV14 (re-review M1)", t_rly >= 0 && t_gv >= 0 && (t_gv - t_rly) * 10 >= 20 && !g.s.gv14_closed); }
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3420, 3610, 3400}, .stack_mv = 13830, .load_mv = 13830, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 90, .ac_sense = true, .current_ma = -19600};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o; int edges = 0; bool last = false;
+      for (x.now_ms = 1000; x.now_ms < 1000 + 7200000; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0;
+        x.cell_mv[2] = x.rly_driven ? 3610 : 3500; x.current_ma = x.rly_driven ? -19600 : 0; if (x.rly_driven != last) edges++; last = x.rly_driven; }
+      CHECK("imbalanced pack (one cell hits 3.60 V at 13.8 V): stops once, no 10 min cycling over 2 h (re-review m3)", edges <= 2 && p.chg_full && p.state == PC_CLOSED); }
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3330, 3330, 3330, 3330}, .stack_mv = 13320, .load_mv = 13320, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 60, .ac_sense = true};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o;
+      for (x.now_ms = 1000; x.now_ms < 63000; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      for (int k = 0; k < 100; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("a load matching the charger at mid charge (no net current, 13.3 V): not marked full (re-review m4)", !p.chg_full); }
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3330, 3330, 3330, 3330}, .stack_mv = 13320, .load_mv = 13320, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 60, .current_ma = -1200};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; for (x.now_ms = 1000; x.now_ms < 10000; x.now_ms += 10) pc_step(&p, &x);
+      CHECK("-1.2 A shunt offset with no AC: no E_RLY (re-review m2: 2 A)", p.state == PC_CLOSED); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }

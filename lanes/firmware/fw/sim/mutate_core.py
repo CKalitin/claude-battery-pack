@@ -18,7 +18,7 @@ M = [("in->load_mv > PC_GATE_LO_MV && in->load_mv < in->stack_mv - PC_GATE_HI_GA
      ("{ p->t_stop = now; p->stop_hold = true; }", "{ p->t_stop = now; }"),
      ("in->cell_dc[i] < PC_CHG_T_LO_DC + PC_CHG_BAND_DC || in->cell_dc[i] > PC_CHG_T_HI_DC - PC_CHG_BAND_DC", "0"),
      ("&& ich < PC_DEAD_MA && ich > -PC_DEAD_MA)", "&& ich < PC_DEAD_MA)"),
-     ("if (p->dead_once && now - p->t_dead_stop < PC_AC_SETTLE_MS + 100 && p->ac_ok)", "if (0)"),
+     ("if (p->ac_ok && in->stack_mv >= PC_FLOAT_MV)", "if (0)"), ("p->chg_full = true; } } else p->t_ov = now;", "} } else p->t_ov = now;"), ("if (in->off_press) return begin_open(p, in, E_NONE, false, \"button off\");", "if (in->off_press) { go(p, PC_OPENING, now); o.outs = 0; break; }"),
      ("(!p->rly_hold || dt >= PC_RLY_RELEASE_MS)", "1"),
      ("else if (now - p->t_drop >= PC_GATE_WAIT_MS) {", "else if (0) {"),
      ("if (in->bq_dsg_fault) { fault(p, E_BQ", "if (0) { fault(p, E_BQ"),
@@ -72,7 +72,7 @@ MH = [("#define PC_UV_MV           2900", "#define PC_UV_MV           2800"), ("
       ("#define PC_CELL_HI_MV      3600", "#define PC_CELL_HI_MV      3700"), ("#define PC_IDLE_MA         2000", "#define PC_IDLE_MA         20000"),
       ("#define PC_GATE_LO_MV      1000", "#define PC_GATE_LO_MV      0"), ("#define PC_GATE_HI_GAP_MV  2000", "#define PC_GATE_HI_GAP_MV  0"),
       ("#define PC_REOPEN_MS       60000", "#define PC_REOPEN_MS       600000"),
-      ("#define PC_HV_MV           3650", "#define PC_HV_MV           3800"), ("#define PC_EXT_MA          500 ", "#define PC_EXT_MA          20000 "),
+      ("#define PC_HV_MV           3650", "#define PC_HV_MV           3800"), ("#define PC_EXT_MA          2000", "#define PC_EXT_MA          20000"),
       ("#define PC_STOP_HOLD_MS    600000", "#define PC_STOP_HOLD_MS    1000"), ("#define PC_CHG_BAND_DC     20", "#define PC_CHG_BAND_DC     0"),
       ("#define PC_RLY_RELEASE_MS  20", "#define PC_RLY_RELEASE_MS  0")]
 HD = open(os.path.join(H, "..", "core", "pack_core.h")).read()

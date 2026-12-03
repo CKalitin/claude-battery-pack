@@ -38,7 +38,7 @@ typedef struct {
     uint32_t t_prev, t_pre_last; double burst_as2;               /* C1 budget used, A²·s above the continuous limit */
     st_code_t pending; bool pending_latch, rly_hold;
     /* charging (§6) */
-    bool chg_on, chg_full, chg_hot, chg_latched, ac_ok, cov_watch, dead_once, stop_hold, rly_was_on;
+    bool chg_on, chg_full, chg_hot, chg_latched, ac_ok, cov_watch, dead_once, dead_check, stop_hold, rly_was_on;
     uint32_t t_rly, t_rly_open, t_stop, t_hv, t_ext, t_full, t_dead, t_dead_stop, t_ov, t_oc, t_cov, t_mis; int cov_mv; const char *chg_why;   /* why the inverter-off step runs */
     const char *why;                /* last refusal or trip reason, for /status */
 } pc_t;
@@ -105,10 +105,11 @@ void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge 
 #define PC_COV_WATCH_MS    5000
 #define PC_HV_MV           3650     /* B1 (charge review): any cell at/over this for PC_HV_MS opens the GV14, latched, whatever the relay command (external source, welded relay) */
 #define PC_HV_MS           2000
-#define PC_EXT_MA          500      /* charge current with the relay commanded off and settled: welded relay or an external source -> E_RLY */
+#define PC_EXT_MA          2000     /* charge current with the relay commanded off and settled: welded relay or an external source -> E_RLY */
 #define PC_EXT_MS          2000
 #define PC_STOP_HOLD_MS    600000   /* M1: after an O1 / BQ / cell-temperature stop, no restart for 10 min (no relay cycling at 20 A) */
 #define PC_CHG_BAND_DC     20       /* M1: start window is 2 K inside the stop window (4-48 °C) */
+#define PC_FLOAT_MV        13800    /* re-review m4: a charger present but silent counts as full only at or above this stack voltage ⚠️ */
 #define PC_RLY_RELEASE_MS  20       /* M4: relay release time: GV14 waits this long after the relay drops (R1b without K1101) ⚠️ datasheet */
 int pc_burst_limit_a(int t_min_dc, int soc_pct);   /* min(2 × 105 A × C_MAP(T, SOC), 300 A) */
 #endif

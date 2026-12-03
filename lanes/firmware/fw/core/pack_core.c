@@ -81,19 +81,21 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
         else if (p->chg_latched) stop = p->chg_why;
         else if (cold || hot) stop = "cell temperature outside 2-50 °C";
         else if (p->chg_hot) stop = "board at 45 °C: paused";
-        if (mx > PC_O1_MV) { if (now - p->t_ov >= 1000) stop = "max cell over 3.60 V (O1)"; } else p->t_ov = now;
+        if (mx > PC_O1_MV) { if (now - p->t_ov >= 1000) { stop = "max cell over 3.60 V (O1): counted as full until the stack is under 13.3 V"; p->chg_full = true; } } else p->t_ov = now;   /* re-review m3: no 10 min cycling on an imbalanced pack */
         if (in->stack_mv >= PC_FULL_STACK_MV && ich < PC_FULL_MA && ich > -PC_FULL_MA) { if (now - p->t_full >= PC_FULL_MS) { p->chg_full = true; stop = "full"; } } else p->t_full = now;
-        if (in->stack_mv < PC_FULL_STACK_MV && ich < PC_DEAD_MA && ich > -PC_DEAD_MA) {   /* M3: only with no net current; a dead charger under a load goes unseen until the load stops ⚠️ */ if (now - p->t_dead >= PC_DEAD_MS) { p->t_dead_stop = now; p->dead_once = true; stop = "no charge current for 60 s: AC lost? re-checking with the relay open"; } } else p->t_dead = now;
+        if (in->stack_mv < PC_FULL_STACK_MV && ich < PC_DEAD_MA && ich > -PC_DEAD_MA) {   /* M3: only with no net current; a dead charger under a load goes unseen until the load stops ⚠️ */ if (now - p->t_dead >= PC_DEAD_MS) { p->t_dead_stop = now; p->dead_once = true; p->dead_check = true; stop = "no charge current for 60 s: AC lost? re-checking with the relay open"; } } else p->t_dead = now;
         if (stop) { p->chg_on = false; p->t_rly = now; p->chg_why = stop; p->ac_ok = false;
             if (in->bq_chg_stop || cold || hot || mx > PC_O1_MV) { p->t_stop = now; p->stop_hold = true; } }   /* M1: O1, BQ, cell temperature: no restart for 10 min */
     } else {
         if (in->rly_driven) { p->ac_ok = false; p->t_rly_open = now; }          /* relay actually closed (e.g. a shorted FET): AC_SENSE reads the battery, never trust it */
         else if (settled && now - p->t_rly >= PC_AC_SETTLE_MS && now - p->t_rly_open >= PC_AC_SETTLE_MS) {
             p->ac_ok = in->ac_sense;
-            if (p->dead_once && now - p->t_dead_stop < PC_AC_SETTLE_MS + 100 && p->ac_ok) { p->chg_full = true; p->chg_why = "charger present but gives no current: treated as full (float)"; }   /* M2 */
+            if (p->dead_check) { p->dead_check = false; if (p->ac_ok && in->stack_mv >= PC_FLOAT_MV) { p->chg_full = true; p->chg_why = "charger present but gives no current: treated as full (float)"; } }   /* M2; re-review m4/m5: first trusted AC read after the dead stop, and only near full */
         }   /* trust AC_SENSE only with the relay open (commanded AND read back) and settled */
         if (p->chg_full && in->stack_mv < PC_RESTART_MV) p->chg_full = false;
-        bool hold = (p->dead_once && now - p->t_dead_stop < PC_DEAD_HOLD_MS) || (p->stop_hold && now - p->t_stop < PC_STOP_HOLD_MS);
+        if (p->dead_once && now - p->t_dead_stop >= PC_DEAD_HOLD_MS) p->dead_once = false;   /* re-review m6: no comeback at the 49.7-day wrap */
+        if (p->stop_hold && now - p->t_stop >= PC_STOP_HOLD_MS) p->stop_hold = false;
+        bool hold = p->dead_once || p->stop_hold;
         for (int i = 0; i < 5; i++) if (in->cell_dc[i] < PC_CHG_T_LO_DC + PC_CHG_BAND_DC || in->cell_dc[i] > PC_CHG_T_HI_DC - PC_CHG_BAND_DC) cold = true;   /* M1: start 2 K inside */
         if (p->ac_ok && !hold && !p->chg_full && !p->chg_latched && !p->chg_hot && !cold && !hot && mx < PC_CHG_START_MV && !in->bq_chg_stop && !in->bq_any) {
             p->chg_on = true; p->t_rly = now; p->t_full = p->t_dead = p->t_ov = now; p->chg_why = "charging";
@@ -183,11 +185,11 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; } break; }
         o.outs = OUT_GV14_EN;
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close", now); return o; }
-        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->t_rly = now; p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
+        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->t_rly = now; p->t_hv = p->t_ext = now; p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
         break;
     case PC_CLOSED:
         o.outs = OUT_GV14_EN;
-        if (in->off_press) { go(p, PC_OPENING, now); o.outs = 0; p->why = "button off"; break; }
+        if (in->off_press) return begin_open(p, in, E_NONE, false, "button off");   /* re-review M1: same order as U1/C1 (relay first, R1b) */
         if (!in->x2_low) { if (dt >= PC_X1_MS && now - p->t_pump >= PC_X1_MS) { fault(p, E_DROP, "coil drive released while closed (X1)", now); o.outs = 0; return o; } }
         else p->t_pump = now;                                  /* t_pump reused as "X2 last seen low" while CLOSED */
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) {   /* X1b: contacts open although driven; below for 2 PACK scans */
