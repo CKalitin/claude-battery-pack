@@ -14,6 +14,7 @@ typedef struct {
     int q801, q802;                 /* GV14 upper (ESP32) / lower (BQ DDSG) FET */
     int qr1, qr2;                   /* charger relay upper / lower FET */
     int q901, q902;                 /* precharge P-FETs; q902 is the AC-coupled pump channel */
+    int pump_delay_ms;              /* charge-pump turn-on delay: Q902 conducts only this long after a burst starts (gate-button review MAJOR 2; bench 16a) */
     int pump_dc_coupled;            /* AC coupling capacitor shorted: a static pump level conducts */
     int gv14_coil_open, gv14_welded, rly_coil_open;
     int loadp_bleed;                /* D2: 100 k from the PACK node (board side of F202) to GND, rev C hand-fit (pcb 2026-12-03) */
@@ -50,7 +51,7 @@ typedef struct {
     double bq_pack_scan_v;          /* PACK as last scanned by the BQ (every 189 ms) */
     uint32_t bq_fault_bits;         /* simulated Safety Status: bit0 CUV, bit1 COV, bit2 OTC, bit3 OTD, bit4 UTC, bit5 UTD */
     int cuv_ms, cov_ms, shutdown_ms;
-    uint32_t pump_until_ms;
+    uint32_t pump_until_ms, pump_start_ms;
     int shutdown;                   /* BQ in SHUTDOWN: board unpowered */
     int r911_mj;                    /* precharge resistor energy, mJ */
     int pulses, max_pulse_us;       /* evidence: every RMT pulse the code asked for */

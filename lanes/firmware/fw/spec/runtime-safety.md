@@ -68,16 +68,18 @@ Guard (all must be true; each failure has its own reason in `/status`):
 6. **LOAD+ held up (≥ B+ − 2 V) with everything open** (rewritten 2026-12-03 after the weld-rule review BLOCKER):
    - It is **not weld evidence** (pcb: no defined bus bleed, a charged bus can sit for minutes). Welds are found by current: guard 5, C3, the monitor's S1.
    - It is **not proof of a bus** either: an isolated PACK node behind an open F202 is also held up after a gate pulse or the boot P3 precharge, and skipping the gate would close the GV14 onto an empty bus (kA inrush).
-   - So the open-fuse gate is skipped (precharge only tops up, "done" within **0.3 V ⚠️** of B+) only when (a) the last close was confirmed (`bus_good`; any fault clears it), or (b) **D2 is fitted** (100 kΩ across TP901–TP304, rev C hand-fit, `CONFIG_BMS_LOADP_BLEED`) and LOAD+ is still up **1 s** after the last open or pulse: with D2 the node decays in < 1 ms, a real bus in ≈ 470 s (pcb).
+   - So the open-fuse gate is skipped (precharge only tops up, "done" within **0.3 V ⚠️** of B+) only when (a) the last close was confirmed (`bus_good`; any fault clears it), or (b) **D2 is fitted** (100 kΩ across TP901–TP304, rev C hand-fit, `CONFIG_BMS_LOADP_BLEED`) and LOAD+ is still up **1 s** after the last open (t_last_open; a gate fault also counts as an open): with D2 the node decays in < 1 ms, a real bus in ≈ 470 s (pcb).
    - Otherwise the close is **refused without a latch** until LOAD+ falls under B+ − 2 V.
    - **LOAD+ > B+ + 0.3 V ⚠️** (an outside source on the output): refused, no latch; "done" also needs LOAD+ ≤ B+ + 0.3 V.
    - The gate is now **repeated 5 ms pulses** (max 8, each followed by the 400 ms PACK read), until LOAD+ holds above **3.0 V** (was one 10 ms pulse and 1.0 V, then 2.0 V). Re-review MAJOR, 2026-12-03: one 10 ms pulse through 10 Ω only fits 0.65–4.5 mF (4.7 mF reaches 19 % of B+ = 2.0–2.5 V; 0.5 mF reaches 86 %, over B+ − 2 V).
      - 0.5 mF: one pulse gives 63 % (≈ 8.3 V at 13.2 V), under B+ − 2 V.
-     - 4.7 mF: ≈ 10 % of the remaining gap per pulse; over 3.0 V by the 3rd pulse.
+     - 4.7 mF: ≈ 10 % of the remaining gap per pulse; over 3.0 V by pulse 3 at ≥ 13 V with no bleed, by pulse 5 at 10.5 V with the 1 k bench bleed.
      - An open-F202 node with D2 falls back to leakage (≤ 1.5 V, pcb) after every pulse, so it never passes 3.0 V: E_PRE_OPEN after 8.
      - "Jumped to B+" (≥ B+ − 2 V) after any pulse is E_PRE_OPEN at once.
      - ⚠️ Without D2, an isolated node keeps each pulse's charge and could climb over 3.0 V; it still fails "jumped to B+" on the first pulse (no capacitance), which is the case the gate is for. Bench 16c measures both bands.
-     - R911 energy: ≤ 8 × 5 ms × 17.4 W ≈ 0.7 J, well under 10.7 J.
+     - R911 energy: ≤ 8 × 10 ms burst × 21.3 W (14.6 V into 10 Ω) ≈ 1.7 J, under 10.7 J. ⚠️ Pre-existing: a precharge time-out into a dead short at 14.6 V is 21.3 W × 0.6 s = 12.8 J per attempt, over 10.7 J; the 60 s no-retry rule limits repeats, but PC_PRE_TIMEOUT_MS must drop to 0.5 s or the limit be rechecked with pcb.
+   - Leakage margin is 2× (1.5 V vs 3.0 V) and leakage about doubles per 10 °C: bench 16c measures the open node at 60 °C.
+   - ⚠️ CONFIG_BMS_LOADP_BLEED set on a board without D2 brings back the inrush hazard: bring-up step checks D2 (LOAD+ falls to < 1 V within 10 ms after a pulse with F202 pulled) before the setting is turned on.
    - A BQ ALERT during precharge (the ISR cut Q901) aborts the close to READY without a latch.
    - ⚠️ Still unseen: contacts welded while feeding a load under 2 A. Planned: warn when LOAD+ stays within 0.2 V of B+ and follows B+'s changes for longer than bench 16a's decay time.
    - Planned (pcb idea): the boot P3 proves the bus from the precharge charge through the shunt (≈ 61 mC for 4.7 mF), so an open F202 fails P3 itself.
@@ -86,10 +88,11 @@ Guard (all must be true; each failure has its own reason in `/status`):
 Sequence:
 1. PRECHARGE: PRE_EN1 high, pump bursts re-queued every 40 ms only while the state is PRECHARGE.
 2. **Open-fuse gate (bench-checks row 16), band method.** pcb 2026-12-03: LOAD+ reaches only the BQ PACK pin (through R408), with no ESP32 ADC on it and no faster path. A healthy 4.7 mF bus charges in about 127 ms, which is less than one 189 ms PACK scan, so "still low at the first scan" can't work. Instead:
-   - pulse precharge for **10 ms ⚠️, timed by the pump's RMT burst length (one 10 ms burst), not by the loop**, then stop (Q901 off, pump idle);
-   - wait until one complete PACK scan has started after the pulse ended (≥ 2 × 189 ms ⚠️, or the BQ's measurement counter);
-   - require **1.0 V < PACK < B+ − 2 V ⚠️**. A healthy bus holds a partial charge.
-   - Simulator (`fw/sim`, 2026-12-03): healthy 0.5 / 1 / 2.2 / 4.7 mF reads 7.8 / 6.9 / 4.4 / 2.4 V. An open fuse reads about 0 V (node bleeds through ≤ 2 kΩ) or about 12.7 V (node holds, 10 MΩ).
+   - (Rewritten 2026-12-03, gate-button review; supersedes the single 10 ms pulse and 1.0 V band.) Pulse precharge for **PC_GATE_PULSE_MS = pump turn-on delay (PC_PUMP_DELAY_MS, 5 ms ⚠️ until bench 16a) + 5 ms effective on-time**, timed by the pump's RMT burst, not by the loop; then stop (Q901 off, pump idle);
+   - wait until one complete PACK scan has started after the pulse ended (400 ms, ≥ 2 × 189 ms ⚠️);
+   - PACK ≥ B+ − 2 V → E_PRE_OPEN at once; PACK > **3.0 V ⚠️** → pass; else pulse again, at most 8 pulses, then E_PRE_OPEN. Details and margins: guard 6 above.
+   - Simulator, 2026-12-03 (test_core section 20): 0.5 and 4.7 mF with the 1 k bench bleed pass at the full stack and at the lowest stack the sim lets close (cells ≈ 3.1 V ⚠️, not the 10.5 V minimum) for every real turn-on delay 0–6 ms. Reviewer's hand calculation: with the full 5 ms on-time every 0.5–4.7 mF bus passes at 10.5–14.6 V (worst 4.7 mF / 10.5 V / 1 k: pulse 5); with ≤ 3 ms effective on-time the low-stack cases fail (fails safe: E_PRE_OPEN). A bus load ≤ 300 Ω (≥ 40 mA) never reaches 3 V: false E_PRE_OPEN, so the bench rig must not load LOAD+ harder than the 1 k bleed.
+   - Older single-pulse simulator numbers (one 10 ms pulse): 0.5 / 1 / 2.2 / 4.7 mF read 7.8 / 6.9 / 4.4 / 2.4 V. An open fuse reads about 0 V (node bleeds through ≤ 2 kΩ) or about 12.7 V (node holds, 10 MΩ).
    - ⚠️ **Blind spot:** an open fuse whose node bleeds through about 100 kΩ-1 MΩ can land inside the band. **Bench row 16a** (pcb, `bench-checks.md`, 2026-12-03) measures the LOAD_P node leakage and hold with F202 pulled, and the real bus capacitance. If the leakage falls in that range: a defined bleed on LOAD_P next rev (e.g. 100 k to GND), or a different gate.
    - With an ideal 10 Ω path a healthy 0.5 mF bus reads 11.1 V, above the band; the simulator's 7.8 V includes a pump turn-on delay. Bench row 16a also records that delay before the pulse length is fixed [pcb m7].
    - **Bench:** needs a real capacitor on LOAD+ (≥ 0.5 mF, ideally the real bus up to 4.7 mF); with none, LOAD+ jumps to B+ and every close latches E_PRE_OPEN (core review 2).

@@ -11,7 +11,7 @@ static int n, fails;
 
 typedef struct { pack_sim_t s; pc_t p; st_report_t r; st_hal_t h; bool selftest_ok; uint32_t gv14_hi_ms, max_q901_ms, q901_ms, overlap_ms; int kicks, inv_offs, loop_ms; bool inv_cuts_load; } rig_t;
 
-static void rig_init(rig_t *g) { sim_init(&g->s); pc_init(&g->p); g->inv_offs = 0; g->inv_cuts_load = false; g->loop_ms = 0; g->overlap_ms = g->gv14_hi_ms = g->q901_ms = g->max_q901_ms = 0; g->kicks = 0; }
+static void rig_init(rig_t *g) { sim_init(&g->s); g->s.pump_delay_ms = PC_PUMP_DELAY_MS; pc_init(&g->p); g->inv_offs = 0; g->inv_cuts_load = false; g->loop_ms = 0; g->overlap_ms = g->gv14_hi_ms = g->q901_ms = g->max_q901_ms = 0; g->kicks = 0; }
 static pc_out_t rig_loop(rig_t *g, bool close, bool off);
 static void rig_boot(rig_t *g) { g->h = sim_hal(&g->s); if (!g->s.k1101_fitted) g->h.inv_command = NULL;   /* as main.c: no K1101, no V1 */ sim_step(&g->s, 300); st_boot(&g->h, &g->r); g->selftest_ok = st_close_allowed(&g->h, &g->r); g->h.gpo_restore(g->h.ctx); pc_bus_charged(&g->p, g->s.now_ms);
     /* boot P3 leaves LOAD+ charged; an unproven bus is not closed onto until it bleeds under B+ - 2 V (weld-rule review): the bench has a bleed (pcb, 1 k) */
@@ -281,7 +281,7 @@ int main(void) {
       CHECK("max cell still rising 5 s after the COV stop: open, latched (O2)", p.state == PC_FAULT && p.fault == E_CHG); }
     /* 15. core review 2 */
     { rig_t g; rig_init(&g); g.s.load_cap_f = 1e-3; rig_boot(&g); g.s.load_bleed_ohm = 20000; run(&g, 200000); g.loop_ms = 50; press(&g); for (int i = 0; i < 60; i++) rig_loop(&g, false, false);
-      CHECK("50 ms loop, 1 mF: the gate pulse is the 10 ms RMT burst (a loop-timed pulse overshoots the band), first close still works", g.p.state == PC_CLOSED); }
+      CHECK("50 ms loop, 1 mF: the gate pulse is the RMT burst (a loop-timed pulse overshoots the band), first close still works", g.p.state == PC_CLOSED); }
     { pc_in_t base = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .current_ma = 450000, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 50};
       const char *nm[] = {"INV_OFF: BQ discharge fault opens at once", "INV_OFF: BQ link lost opens at once", "INV_OFF: shunt lost opens at once", "INV_OFF: self-test latch opens at once", "INV_OFF: coil drive released: E_DROP at once"};
       for (int k = 0; k < 5; k++) { pc_t p; pc_init(&p); p.state = PC_INV_OFF; p.t_state = 1000; pc_in_t x = base; x.now_ms = 1500;
@@ -389,6 +389,12 @@ int main(void) {
       CHECK("1.5 V after every pulse (FET leakage across D2 on an open-F202 node): E_PRE_OPEN after 8 pulses, not a healthy bus", p.state == PC_FAULT && p.fault == E_PRE_OPEN && p.gate_n == PC_GATE_MAX_PULSES); }
     { rig_t g; rig_init(&g); for (int i = 0; i < 4; i++) g.s.cell_soc[i] = 0.08; g.s.load_cap_f = 0.0047; rig_boot(&g); g.s.load_v = 0; run(&g, 400); press(&g); run(&g, 5000);
       CHECK("4.7 mF at a low stack (about 12.8 V or less): the gate climbs over several pulses and closes (re-review MAJOR)", g.p.state == PC_CLOSED && g.p.gate_n >= 2); }
+    for (int dly = 0; dly <= PC_PUMP_DELAY_MS + 1; dly++) for (int lo = 0; lo < 2; lo++) {   /* gate-button review MAJOR 2: real turn-on delay 0..delay+1 ms, stack 10.5 or 14.6 V, 1 k bench bleed */
+      const double soc = lo ? 0.06 : 1.0;   /* lowest stack the BQ still lets close in the sim (cells about 3.1 V) */
+      rig_t g; rig_init(&g); for (int i = 0; i < 4; i++) g.s.cell_soc[i] = soc; g.s.pump_delay_ms = dly; g.s.load_cap_f = 0.0047; rig_boot(&g); g.s.load_v = 0; run(&g, 400); press(&g); run(&g, 6000);
+      char w[120]; snprintf(w, sizeof w, "4.7 mF, %s stack, pump delay %d ms: gate passes, closes", lo ? "low" : "full", dly); if (g.p.state != PC_CLOSED) WHY(g); CHECK(w, g.p.state == PC_CLOSED);
+      rig_t h; rig_init(&h); for (int i = 0; i < 4; i++) h.s.cell_soc[i] = soc; h.s.pump_delay_ms = dly; rig_boot(&h); h.s.load_cap_f = 0.0005; h.s.load_v = 0; run(&h, 400); press(&h); run(&h, 6000);
+      snprintf(w, sizeof w, "0.5 mF, %s stack, pump delay %d ms: gate passes, closes", lo ? "low" : "full", dly); CHECK(w, h.p.state == PC_CLOSED); }
     { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_cap_f = 0.0005; g.s.load_v = 0; run(&g, 400); press(&g); run(&g, 3000);
       CHECK("0.5 mF bus: one 5 ms pulse stays under B+ - 2 V, closes", g.p.state == PC_CLOSED); }
     printf("%d checks, %d failures\n", n, fails);

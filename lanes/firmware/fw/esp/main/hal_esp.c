@@ -241,7 +241,7 @@ st_hal_t hal_esp(void) {
 
 /* ---- runtime safety core (CONFIG_BMS_CORE_BENCH) ---- */
 int hal_ac_mv(void) { const int mv = adc_mv(8); return mv < 0 ? -1 : mv * 215 / 15; }   /* AC_SENSE: 100 k + 100 k over 15 k (ad-dividers.md §1): volts at J6-3; -1 = no reading */
-bool hal_pump_ms(int ms) {                                   /* one burst of ms (<= 45) at PUMP_HZ: the core's 10 ms gate pulse (spec §4) */
+bool hal_pump_ms(int ms) {                                   /* one burst of ms (<= 45) at PUMP_HZ: the core's gate pulse (PC_GATE_PULSE_MS, spec §4) */
     if (ms <= 0 || ms > 45) return false;
     rmt_symbol_word_t s = {.level0 = 1, .duration0 = RMT_HZ / PUMP_HZ / 2, .level1 = 0, .duration1 = RMT_HZ / PUMP_HZ / 2}; rmt_transmit_config_t t = {.loop_count = (int)(ms * PUMP_HZ / 1000)};
     return rmt_transmit(s_pump, s_copy, &s, sizeof s, &t) == ESP_OK;

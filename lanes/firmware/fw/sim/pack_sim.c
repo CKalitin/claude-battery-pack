@@ -92,7 +92,7 @@ void sim_step(pack_sim_t *s, int ms) {
         s->rly_closed = rup && rlo && !s->rly_coil_open;
         /* precharge: Q901 (PRE_EN1) and Q902 (pump: conducts while toggling, or on a static level if the coupling is shorted) */
         int q1 = conducts(s->q901, !!(s->out & OUT_Q901));
-        int q2 = conducts(s->q902, (s->out & OUT_PUMP_RUN) || (s->pump_dc_coupled && (s->out & OUT_PUMP_STATIC)));
+        int q2 = conducts(s->q902, ((s->out & OUT_PUMP_RUN) && s->now_ms >= s->pump_start_ms + (uint32_t)s->pump_delay_ms) || (s->pump_dc_coupled && (s->out & OUT_PUMP_STATIC)));
         /* bus */
         double cap = s->load_fuse_open ? 1e-6 : s->load_cap_f;        /* open fuse: only the tap wiring is left */
         double i_pre = (q1 && q2 && !s->gv14_closed) ? (s->pack_v - s->load_v) / PRE_R_OHM : 0;
@@ -162,7 +162,7 @@ static int h_pulse(void *c, uint8_t outs, int us, int at) {
     return r;                                   /* 50 us: far below the 20 ms operate time, the coil does not move */
 }
 static bool h_restore(void *c) { pack_sim_t *s = c; if (s->bq_silent) return false; s->gpo_mode = 0; return true; }
-static void h_set(void *c, uint8_t outs, bool on) { pack_sim_t *s = c; if (on && (outs & OUT_PUMP_RUN)) s->pump_until_ms = s->now_ms + 45; if (on) s->out |= outs; else s->out &= (uint8_t)~outs; }
+static void h_set(void *c, uint8_t outs, bool on) { pack_sim_t *s = c; if (on && (outs & OUT_PUMP_RUN)) { if (!(s->out & OUT_PUMP_RUN)) s->pump_start_ms = s->now_ms; s->pump_until_ms = s->now_ms + 45; } if (on) s->out |= outs; else s->out &= (uint8_t)~outs; }
 static uint8_t h_inputs(void *c) { pack_sim_t *s = c; return read_inputs(s, x2_low_now(s)); }   /* a weld is invisible at X2: only current and LOAD+ show it */
 static void h_delay(void *c, int ms) { sim_step(c, ms); }
 static bool h_reg2(void *c, bool on) { pack_sim_t *s = c; if (s->bq_silent) return false; s->reg2_on = on; return true; }

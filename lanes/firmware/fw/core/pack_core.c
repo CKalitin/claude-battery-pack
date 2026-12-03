@@ -168,7 +168,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
             else { p->gate_n = 1; go(p, PC_PRE_GATE, now); o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS; o.outs = OUT_Q901; }   /* the pulse is the RMT burst, not the loop (review 2 M1) */
         }
         break; }
-    case PC_PRE_GATE:                                          /* §4 step 2: 10 ms pulse */
+    case PC_PRE_GATE:                                          /* §4 step 2: one gate pulse (delay + 5 ms burst) */
         if (dt < PC_GATE_PULSE_MS) o.outs = OUT_Q901; else go(p, PC_PRE_WAIT, now);
         break;
     case PC_PRE_WAIT:                                          /* wait ≥ 2 PACK scans, then the band */
