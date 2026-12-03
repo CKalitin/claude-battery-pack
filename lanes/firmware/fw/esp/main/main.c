@@ -70,14 +70,14 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     s_pumping = pre;
     if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
     const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); if (own != s_core_outs) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
-    xSemaphoreTake(s_mx, portMAX_DELAY); s_core_pub = s_core; s_core_in_pub = x; s_core_outs_pub = own; xSemaphoreGive(s_mx);
+    if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_core_in_pub = x; s_core_outs_pub = own; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
 }
 size_t bms_live(char *o, size_t n) {                                                   /* httpd task: GET /api/live (web/api.md) */
     static pc_t p; static pc_in_t in; pc_live_extra_t x = {0}; static st_report_t r;
     xSemaphoreTake(s_mx, portMAX_DELAY); p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; xSemaphoreGive(s_mx);
-    x.st_latched = r.latched; x.st_fault = r.fault; x.st_pass = !r.latched;          /* ⚠️ "pass" = nothing latched; per-check results stay on /status */
-    for (int i = 0; i < ST_COUNT; i++) if (r.r[i] == ST_FAIL) { x.st_first = st_name((st_id_t)i); break; }
-    if (x.st_first) x.st_pass = false;
+    x.st_latched = r.latched; x.st_fault = r.fault; bool untested = false;           /* "pass" only when every check passed (review m7); else fail or incomplete */
+    for (int i = 0; i < ST_COUNT; i++) { if (r.r[i] == ST_FAIL && !x.st_first) x.st_first = st_name((st_id_t)i); if (r.r[i] == ST_NOT_TESTED) untested = true; }
+    x.st_pass = !r.latched && !x.st_first && !untested;
     return pc_live_json(&p, &in, &x, o, n);
 }
 #else

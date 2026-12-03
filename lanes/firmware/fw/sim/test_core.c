@@ -345,6 +345,21 @@ int main(void) {
       x.cell_dc[1] = 800; for (int k = 0; k < 400; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0;
         if (!x.rly_driven) { x.current_ma = 0; } if (t_rly < 0 && !(o.outs & OUT_CHG_RLY_EN)) t_rly = k; if (t_gv < 0 && !(o.outs & OUT_GV14_EN)) t_gv = k; }
       CHECK("cell at 80 °C while charging: relay first, GV14 >= 20 ms later, E_TEMP (re-review item 8)", t_rly >= 0 && t_gv >= 0 && (t_gv - t_rly) * 10 >= 20 && p.fault == E_TEMP); }
+    /* 19. charge mutant survivors (mut6): stop hold, start band, start cell limit */
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3400, 3400, 3400}, .stack_mv = 13600, .load_mv = 13600, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80, .ac_sense = true};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o;
+#define RUN(ms) for (int k_ = 0; k_ < (ms) / 10; k_++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      x.now_ms = 1000; RUN(1000); CHECK("19: charging at 25 °C", p.chg_on);
+      x.cell_dc[2] = 505; RUN(100); CHECK("cell 50.5 °C: charge stop", !p.chg_on);
+      x.cell_dc[2] = 400; RUN(60000); CHECK("cooled to 40 °C after 1 min: still held (10 min stop hold)", !p.chg_on);
+      RUN(540500); CHECK("... restarts after the 10 min hold", p.chg_on);
+      x.cell_dc[2] = 505; RUN(100); x.cell_dc[2] = 490; RUN(610000); CHECK("49.0 °C after the hold: no restart (start needs 2 K inside the 50 °C stop)", !p.chg_on);
+      x.cell_dc[2] = 470; RUN(1000); CHECK("47.0 °C: restarts", p.chg_on); }
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3560, 3400, 3400, 3400}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80, .ac_sense = true};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o; x.now_ms = 1000; RUN(2000);
+      CHECK("max cell 3.56 V (over the 3.55 V start limit, under O1): charging doesn't start", !p.chg_on);
+      x.cell_mv[0] = 3500; RUN(1000); CHECK("3.50 V: starts", p.chg_on); }
+#undef RUN
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }

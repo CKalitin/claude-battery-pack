@@ -40,7 +40,7 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     ADD("},\"contactor\":%s,\"charger_relay\":%s,\"ac\":%s,\"inverter\":null", (x->outs & OUT_GV14_EN) ? "true" : "false", (x->outs & OUT_CHG_RLY_EN) ? "true" : "false", in->ac_sense ? "true" : "false");
     int tmin = 32767; for (int i = 0; i < 5; i++) if (in->cell_dc[i] != PC_T_BAD && in->cell_dc[i] < tmin) tmin = in->cell_dc[i];
     ADD(",\"cell_low_mv\":%d,\"limit_a\":%d", PC_UV_MV, pc_burst_limit_a(tmin == 32767 ? PC_T_BAD : tmin, in->soc_pct));
-    ADD(",\"imd\":{\"calibrated\":false,\"dev_ppm\":null},\"runtime_s\":null,\"full_s\":null,\"selftest\":{\"state\":\"%s\",\"first\":", x->st_pass ? "pass" : x->st_latched ? "fail" : "incomplete");
+    ADD(",\"imd\":{\"calibrated\":false,\"dev_ppm\":null},\"runtime_s\":null,\"full_s\":null,\"selftest\":{\"state\":\"%s\",\"first\":", x->st_pass ? "pass" : (x->st_latched || x->st_first) ? "fail" : "incomplete");
     if (x->st_first) k = str(o, n, k, x->st_first); else ADD("null");
     ADD("}}");
     if (n && k >= n) o[n - 1] = 0;
