@@ -1,4 +1,4 @@
-Current task: /api/history added (10 s x 10 min, 1 min x 24 h; page backfills its chart); reviews running (weld re-review, dashboard 2, button question); ESP32 build queued behind main-battery's CAD run
+Current task: fold in reviews: gate now repeated 5 ms pulses to > 3.0 V (384ed4a), temp sign fix, dashboard majors fixed (7e9f75d), button question draft 2; fresh reviewer (gate + button) running; mutation run on 384ed4a running
 Blockers: none
-Next step: fold in the three reviews; post the button question; confirm the ESP32 build; break run on the latest core
-Last result: hist 6/0, core 167/0, live 8/0, temp 14/0; page backfill verified with a real history body (593 points, no errors)
+Next step: fold in firmware-gate-button-review; post the button question (issue ask --reviewed); ESP32 build of latest; mutation survivors
+Last result: core 170/0, live 8/0, hist 6/0; ESP32 build of c387796 SUCCESS; dashboard on real data shows pack voltage hero, -0.5 C correct
