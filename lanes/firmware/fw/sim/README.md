@@ -22,3 +22,9 @@ It implements `st_hal_t`, so `selftest.c` runs unchanged. It models pcb's docume
 5. ⚠️ I1r (open, from before 3 Dec): REG2 is switched off in RAM (0x0098), and then the pulse enters and exits CONFIG_UPDATE. If exiting re-applies REG12 Config 0xFD, REG2 comes back on and a healthy board fails I1r. Needs the TRM (asked pcb) or the bench.
 6. **ESP32 build 2026-12-03** with every fix above (HAL G1/C1, drive_lower, pin_low, E_X2 first): PlatformIO, ESP-IDF 5.5, -Werror: SUCCESS. Flash 846,681 B (80.7 %), RAM 48,408 B. Not run on hardware.
 7. **G0b implemented (2026-12-03):** G0 low and G1 high at boot means the coil is energised through the ESP32 side, so E_X2 is latched and `main.c` calls BQ SHUTDOWN after the log. An open coil (low at G0 and G1 alike) stays E_GV14 with no shutdown. The simulator's open-coil model was corrected to read X2 low, as the spec says. 66 checks, 0 failures; 2 hand mutants of the new rule are both caught. `mutate.py` only drives `test_host`, whose model never sets DDSG high, so it can't see this rule. **Independent review pending.**
+
+## Phase 3 core (2026-12-03)
+`make test_core && ./test_core` drives `core/pack_core.c` (close sequence, open, X1/X1b/B1/E_SPI/E_SHUNT trips) against this sim: 42 checks. `python3 mutate_core.py`: 19 mutants, all killed (a baseline build is checked first: a missing include once made every mutant "die").
+
+8. ⚠️ **Boot check P3 fails on a small bus.** With the sim's 2 kΩ bleed (SIM-TBD) a 0.5 mF bus falls to 9.7 V in the 300 ms between the end of precharge and the next PACK read, under P3's B+ − 1 V. 1 mF and up pass. The real bleed and bus capacitance come from bench row 16a; if they're like this, P3 must read sooner or allow for the decay.
+9. **Boot precharge charges LOAD+.** The boot test leaves the bus at about B+ − 0.6 V. Guard 6 would read that as a weld for the first close, so the core treats the end of the boot test as an open (`pc_bus_charged`), giving the same 60 s window.

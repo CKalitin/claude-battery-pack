@@ -64,7 +64,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
 3. Every cell 3.00 ≤ V ≤ 3.60 V ⚠️ (3.00 = the UV re-qualify level, selftest-spec §5); stack ≥ **10.5 V** (gv14-driver.md: hot-coil pick-up margin).
 4. Every temperature in the discharge window (§5 rows T1-T3).
 5. Shunt fresh; |I| < 2 A ⚠️ with everything open (no current while open: else weld or bypass).
-6. LOAD+ < B+ − 2 V, or the last open was < 60 s ago (else LOAD+ is held up by something: E_WELD rule). **If LOAD+ is already ≥ B+ − 2 V (a re-close inside the 60 s), the open-fuse band gate (step 2) is skipped:** its result is meaningless with a charged bus. Precharge then only tops up, and step 3's "done" applies [fw review MAJOR 3]. ⚠️ An F202 that blew while open is not caught on such a re-close: accepted for ≤ 60 s re-closes; bench row 16a may change this.
+6. LOAD+ < B+ − 2 V, or the last open (or the end of the boot test's precharge, which leaves LOAD+ charged: sim finding 9) was < 60 s ago (else LOAD+ is held up by something: E_WELD rule). **If LOAD+ is already ≥ B+ − 2 V (a re-close inside the 60 s), the open-fuse band gate (step 2) is skipped:** its result is meaningless with a charged bus. Precharge then only tops up, and step 3's "done" applies [fw review MAJOR 3]. ⚠️ An F202 that blew while open is not caught on such a re-close: accepted for ≤ 60 s re-closes; bench row 16a may change this.
 7. **The request is a lid-button press** (Q-2). HTTP can never request a close.
 
 Sequence:
