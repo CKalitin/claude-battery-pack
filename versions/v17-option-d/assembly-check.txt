@@ -28,7 +28,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [7 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut] 7 parts; sweep 200 mm: CLEAR
     socket 23.5 mm on nut_5191_m10: clear
     deflect (reviewed): deck2 passes flex_ccs (149.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
-    deflect (reviewed): deck2 passes w_p1a (1216.4 mm3): P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30
+    deflect (reviewed): deck2 passes w_p1a (1216.6 mm3): P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30
     deflect (reviewed): bms_pcb passes flex_ccs (8.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): bms_hdr_j1 passes flex_ccs (8.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): plug_relay_86 passes flex_ccs (10.3 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
@@ -42,8 +42,8 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeB: clear
     socket 18.0 mm on nut_2151_inv: clear
-    deflect (reviewed): plug_j2 passes w_p4 (6.6 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
-    deflect (reviewed): plug_j2 passes w_p4 (6.6 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
+    deflect (reviewed): plug_j2 passes w_p4 (3.9 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
+    deflect (reviewed): plug_j2 passes w_p4 (3.9 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
 [13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 28 parts; sweep 80 mm: CLEAR
     nut driver 10 mm x 60 mm along +x on imd_nut: clear
 [14 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 7 parts; sweep 150 mm: CLEAR
@@ -59,4 +59,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(266 s)
+(275 s)
