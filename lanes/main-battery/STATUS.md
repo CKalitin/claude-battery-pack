@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: MB-17 built and CLEAN (tag v17-step-clean); waiting on Chris (MB-6 number, MB-5 order) and WI Automation.
+Current task: MB-18 NextPCB harness cart (helper main-battery-MB-18-nextpcb running); MB-5 Docan email waits on Chris Send.
 Blockers: Chris: MB-5 Blaine address + phone and Send for the Docan order email; MB-6 phone number for TRC; WI Automation: firm date
 Next step: Post WI Automation answer in MB-6; lid and body_half_A live quotes if useful.
 Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
