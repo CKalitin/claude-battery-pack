@@ -37,9 +37,15 @@ int main(void) {
         CHECK(F[i].name, r.latched && r.fault == F[i].code && !ok);
         if (F[i].field == &s.q801 && F[i].val == FET_SHORT) {
             /* physics: shorted Q801 + healthy BQ (DDSG high) closes the GV14 at power-up, with no precharge (bench-checks "ESP32 AND no fault").
-               FINDING 2026-12-03: the boot test latches E_GV14 but st_needs_bq_shutdown() is true only for E_X2, so nothing opens it. */
+               The boot latches E_GV14; the 1 Hz monitor (main.c) then sees X2 low with nothing commanded -> E_X2 -> RST_SHUT. Checked with ALERT stuck
+               and a bad SPI rate as well (they used to hide E_X2: sim review M1, fixed 2026-12-03). */
             CHECK("Q801 short: GV14 closed uncommanded (hardware)", s.gv14_closed);
-            CHECK("Q801 short: KNOWN GAP - boot fault does not ask for BQ SHUTDOWN", !st_needs_bq_shutdown(r.fault));
+            st_hal_t h = sim_hal(&s); sim_step(&s, 300);
+            st_cmd_t k = {.bq_alert = true, .spi_bad = true, .ms_since_cmd = 1000};
+            st_code_t c = st_monitor(&h, &r, k);
+            CHECK("Q801 short: monitor gives E_X2 even with ALERT and SPI bad", c == E_X2 && st_needs_bq_shutdown(c));
+            h.bq_shutdown(h.ctx); sim_step(&s, 20);
+            CHECK("Q801 short: SHUTDOWN opens the GV14", !s.gv14_closed);
         } else CHECK("no boot fault closes the GV14", s.gv14_closes == 0);
     }
     sim_init(&s); s.otp_reg12 = 0x0D; boot(&s, &r, &ok);

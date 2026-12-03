@@ -9,12 +9,14 @@
 
 It implements `st_hal_t`, so `selftest.c` runs unchanged. It models pcb's documents, not a measured board, and has the same author as the code: it is a tool, not safety evidence.
 
-## Results, 2026-12-03 (63 checks, 0 failures)
+## Results, 2026-12-03 (64 checks, 0 failures)
 - Healthy pack: every boot check passes, the boot never closes the GV14, pulses ≤ 50 µs, R911 0.41 J, boot about 2.6 s.
 - 12 injected faults give the specified code with no close. The old-OTP trap fires with no pulse.
 - Precharge 4.7 mF to B+ − 1 V: 127 ms (budget 500 ms).
 
 ## Findings
 1. **HAL bug, fixed in `esp/main/hal_esp.c`:** G1 and C1 pulsed the ESP32 FET while DDSG and DCHG were still in protection mode (high on a healthy BQ). On a real board G1 and C1 would fail every time: fail-safe, but the self-test could never pass. Every coil pulse now switches DDSG and DCHG to GPO-low unless they are commanded. The contract is written in `selftest.h`. `test_host.c` couldn't see this because its model only used the command bit. ⚠️ Not built or run on hardware yet; independent review pending.
-2. **Gap, for phase 3:** a shorted Q801 with a healthy BQ closes the GV14 at power-up, with no precharge. The boot test latches E_GV14, but `st_needs_bq_shutdown()` is true only for E_X2, so nothing opens the contactor. Proposal: treat "X2 low with nothing commanded" at G0 like E_X2, i.e. log it, then RST_SHUT ≥ 1 s. Needs spec text, a test and a review.
+2. **Corrected after review (my first reading was wrong).** A shorted Q801 with a healthy BQ closes the GV14 at power-up, with no precharge. The boot test latches E_GV14. After that, the 1 Hz monitor in `main.c` sees X2 low with nothing commanded, returns E_X2 and calls RST_SHUT, so SHUTDOWN comes about 3.6 s after power-up. **The real gap:** E_X2 sat below E_BQ and E_SPI in `st_monitor`, so a stuck ALERT (never cleared, today's stub) or a bad SPI rate hid it for good. **Fixed:** E_X2 is now checked first. The simulator test runs the monitor with ALERT and SPI both bad. It fails on the old order and passes on the new one. Still to do (phase 3): shut down at G0 directly instead of waiting about 3 s.
 3. **Open-fuse gate (bench-checks row 16):** with F202 open, LOAD+ reaches B+ within 10 ms, while a healthy bus needs about 127 ms. The 189 ms PACK scan can't see that difference. Question Q-7 is with pcb.
+4. **The simulator can't catch HAL bugs** (sim review M2). It implements the `st_hal_t` contract directly, so `hal_esp.c` is never run. Fixed meanwhile: `drive_lower` ignored failed BQ commands, so I1r could pass without testing anything. It now returns false, and the pulse reports "no usable sample". ⚠️ The subcommands 0x2808/0x2818/0x2807/0x2817 still need a TRM page.
+5. ⚠️ I1r (open, from before 3 Dec): REG2 is switched off in RAM (0x0098), and then the pulse enters and exits CONFIG_UPDATE. If exiting re-applies REG12 Config 0xFD, REG2 comes back on and a healthy board fails I1r. Needs the TRM (asked pcb) or the bench.

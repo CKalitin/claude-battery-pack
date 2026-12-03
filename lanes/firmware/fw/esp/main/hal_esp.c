@@ -69,9 +69,11 @@ static bool bq_cfg(bool enter) { if (!bq_sub(enter ? 0x0090 : 0x0092)) return fa
 
 static bool pins_cfg(uint8_t dchg, uint8_t ddsg) { uint16_t a = 0, b = 0; bool ok = bq_cfg(true) && bq_dm_write(DM_DCHG, dchg) && bq_dm_write(DM_DDSG, ddsg); ok = bq_cfg(false) && ok; return ok && bq_dm_read(DM_DCHG, &a) && bq_dm_read(DM_DDSG, &b) && a == dchg && b == ddsg; }
 /* CFGUPDATE stops the BQ's protections, so this runs only with the contactor open (the caller's duty: st_boot) */
-static void drive_lower(uint8_t outs, bool on) {
-    if (outs & OUT_DDSG_HI) bq_sub(on ? 0x2818 : 0x2808);
-    if (outs & OUT_DCHG_HI) bq_sub(on ? 0x2817 : 0x2807);
+static bool drive_lower(uint8_t outs, bool on) {           /* false = a command failed (sim review M2: an ignored failure let I1r pass without testing anything). ⚠️ 0x2808/0x2818/0x2807/0x2817: no TRM page cited yet */
+    bool ok = true;
+    if (outs & OUT_DDSG_HI) ok = bq_sub(on ? 0x2818 : 0x2808) && ok;
+    if (outs & OUT_DCHG_HI) ok = bq_sub(on ? 0x2817 : 0x2807) && ok;
+    return ok;
 }
 static rmt_channel_handle_t chan(int gpio) {
     rmt_tx_channel_config_t c = {.gpio_num = gpio, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = RMT_HZ, .mem_block_symbols = 48, .trans_queue_depth = 16}; rmt_channel_handle_t h = NULL; ESP_ERROR_CHECK(rmt_new_tx_channel(&c, &h)); ESP_ERROR_CHECK(rmt_enable(h)); return h;
@@ -87,7 +89,7 @@ static int h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
        unless commanded. Before, G1/C1 (ESP FET only) ran with DDSG/DCHG still in protection mode (0xAA), which is HIGH on a healthy BQ: Q802/Qr2 conducted,
        X2 went low and a healthy board failed G1/C1 (and the coil saw a 50 us pulse). Fail-safe, but the self-test could never pass. Not run on hardware. */
     uint8_t r = 0; bool lower = outs & (OUT_GV14_EN | OUT_CHG_RLY_EN | OUT_DDSG_HI | OUT_DCHG_HI), valid = false;
-    if (lower) { if (!pins_cfg(GPO_CFG, GPO_CFG)) { pins_cfg(ALT_CFG, ALT_CFG); return -1; } drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false); drive_lower(outs, true); vTaskDelay(pdMS_TO_TICKS(1)); }
+    if (lower) { if (!pins_cfg(GPO_CFG, GPO_CFG) || !drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false) || !drive_lower(outs, true)) { drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false); pins_cfg(ALT_CFG, ALT_CFG); return -1; } vTaskDelay(pdMS_TO_TICKS(1)); }
     const rmt_symbol_word_t s = {.level0 = 1, .duration0 = (uint32_t)us * 10, .level1 = 0, .duration1 = 10}; const rmt_transmit_config_t t = {.loop_count = 0}; rmt_encoder_handle_t enc = NULL; rmt_copy_encoder_config_t ec = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&ec, &enc));
     rmt_channel_handle_t g = NULL, y = NULL; if (outs & OUT_GV14_EN) g = chan(P_GV14_EN); if (outs & OUT_CHG_RLY_EN) y = chan(P_CHG_RLY);
     if (!g && !y) { esp_rom_delay_us((uint32_t)read_at_us); r = inputs_raw(); valid = true; }

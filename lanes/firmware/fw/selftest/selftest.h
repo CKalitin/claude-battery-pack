@@ -58,7 +58,7 @@ typedef struct {
 void st_boot(const st_hal_t *h, st_report_t *rep);                          /* B0 ... P3, contactor open throughout */
 bool st_close_allowed(const st_hal_t *h, st_report_t *rep);                 /* the only gate to GV14_EN */
 typedef struct { bool gv14, pre, chg_rly, bq_alert, spi_bad; int ms_since_cmd; } st_cmd_t;
-st_code_t st_monitor(const st_hal_t *h, st_report_t *rep, st_cmd_t c);   /* 1 Hz and on ALERT */
+st_code_t st_monitor(const st_hal_t *h, st_report_t *rep, st_cmd_t c);   /* 1 Hz and on ALERT. E_X2 wins over every other code (it alone asks for SHUTDOWN) */
 st_code_t st_link(const st_hal_t *h, st_report_t *rep, bool ok);          /* every 100 ms with the result of one BQ read: 3 misses in a row (about 300 ms plus bus time) open everything (review pass 8 G7, bench row 18) */
 bool st_clear(st_report_t *rep, bool long_press);                           /* latched faults need a long press; the log keeps them */
 bool st_clear_checked(const st_hal_t *h, st_report_t *rep, bool long_press); /* as st_clear, and E_BQ only once re-qualified: every cell >= 3.00 V (spec 5) */

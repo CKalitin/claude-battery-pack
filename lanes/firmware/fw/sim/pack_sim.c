@@ -65,6 +65,7 @@ static void bq_step(pack_sim_t *s, int ms) {
     if (tmin < UTC_C) f |= 16; else if (tmin > UTC_C + 4) f &= ~16u;
     if (tmin < UTD_C) f |= 32; else if (tmin > UTD_C + 5) f &= ~32u;
     s->bq_fault_bits = f;
+    if (s->shutdown) return;
     s->ddsg_high = !(f & (1 | 8 | 32));          /* DSG FET protections: CUV, OTD, UTD (row 20) */
     s->dchg_high = !(f & (2 | 4 | 16));          /* CHG FET protections: COV, OTC, UTC (row 19) */
     s->alert_low = f != 0;
@@ -75,7 +76,7 @@ static void bq_step(pack_sim_t *s, int ms) {
 void sim_step(pack_sim_t *s, int ms) {
     for (int k = 0; k < ms; k++) {
         s->now_ms++;
-        if (s->shutdown) { s->out = 0; }        /* board unpowered: every pull-down wins */
+        if (s->shutdown) { s->out = 0; s->reg2_on = 0; s->ddsg_high = 0; s->dchg_high = 0; }   /* SHUTDOWN: REG1/REG2 off, DDSG/DCHG low, ESP32 unpowered */
         if ((s->out & OUT_PUMP_RUN) && s->now_ms >= s->pump_until_ms) s->out &= (uint8_t)~OUT_PUMP_RUN;   /* an RMT burst stops by itself (45 ms) */
         bq_step(s, 1);
         /* GV14: hardware AND of the two low-side FETs, both buffers need REG2 (U802 on the BQ side) */

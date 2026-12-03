@@ -132,9 +132,11 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
     st_sample_t s; bool got = h->sample(h->ctx, &s); uint8_t in = h->inputs(h->ctx); bool x2_low = !(in & IN_SNS_GV14), settled = k.ms_since_cmd >= SETTLE_MS;
     st_code_t c = E_NONE; int ma = 0; bool oc = false, sh = h->shunt && h->shunt(h->ctx, &ma, &oc);
     r->shunt_misses = sh || !h->shunt ? 0 : r->shunt_misses + 1;
-    if (k.bq_alert) c = E_BQ; else if (k.spi_bad || !got) c = E_SPI;
+    /* E_X2 first (2026-12-03, firmware; sim review M1): it is the only code that asks for BQ SHUTDOWN, the one actuator left when the coil is on uncommanded.
+       Below E_BQ/E_SPI a stuck ALERT or a bad SPI rate hid it for ever. X2 is a GPIO, valid without the BQ link */
+    if (x2_low && !k.gv14 && settled) c = E_X2;                             /* R1: off but the coil node is low */
+    else if (k.bq_alert) c = E_BQ; else if (k.spi_bad || !got) c = E_SPI;
     else if (sh && oc) c = E_OC;
-    else if (x2_low && !k.gv14 && settled) c = E_X2;                        /* R1: off but the coil node is low */
     else if (settled && k.gv14 && !x2_low) c = E_GV14;                      /* R1: commanded on, coil node still high */
     else if (settled && !!(in & IN_GV14_EN_RB) != k.gv14) c = E_GV14;       /* R1: pin readback disagrees with the command */
     else if (!k.gv14 && !k.pre && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= s.pack_mv - 2000) c = E_WELD;
