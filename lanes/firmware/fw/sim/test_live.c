@@ -17,7 +17,8 @@ int main(void) {
     { pc_t q; pc_init(&q); q.ever_opened = true; q.t_last_open = 0; pc_in_t w = in; w.sample_ok = true; w.stack_mv = 13200; w.load_mv = 13100; pc_live_extra_t y = {0};
       w.now_ms = 16u * 60000u; pc_live_json(&q, &w, &y, b, sizeof b); puts(b);      /* weld suspect: held 16 min after the open */
       w.now_ms = 14u * 60000u; pc_live_json(&q, &w, &y, b, sizeof b); puts(b);      /* 14 min: not yet */
-      w.now_ms = 16u * 60000u; w.load_mv = 9000; pc_live_json(&q, &w, &y, b, sizeof b); puts(b); }   /* decayed: none */
+      w.now_ms = 16u * 60000u; w.load_mv = 9000; pc_live_json(&q, &w, &y, b, sizeof b); puts(b);      /* decayed: none */
+      w.load_mv = 14400; pc_live_json(&q, &w, &y, b, sizeof b); puts(b); }   /* a source above B+: warns */
     char small[40]; size_t need = pc_live_json(&p, &in, &x, small, sizeof small); printf("TRUNC %zu %zu\n", need, strlen(small));
     return 0;
 }

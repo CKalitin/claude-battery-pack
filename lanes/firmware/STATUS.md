@@ -1,4 +1,4 @@
-Current task: mutation run 10 done: 73/75 killed, both survivors already killed by new direct tests (5f0f31d, dfc59e9); no stale mutants left
+Current task: weld-fuzz review folded in: fuzz v2 (held episodes, exposure minimums, 5 more rules) found a B1 timing gap, fixed in the core; weld warning one-sided
 Blockers: none
-Next step: finish run 10's survivors; pcb's safety spec review; bench-gated: gate delay (16d), P3 shunt proof (16c), weld-suspect time (16a)
-Last result: core 196/0; mutation 75 mutants, 0 stale, 2 survivors both now covered
+Next step: fresh review of the B1 fix (safety core change); bench-gated items; FW-1/2/3 with Chris
+Last result: make check all green (core 197, live 14, fuzz 18 M steps 0 failures, every rule exercised)

@@ -1,77 +1,93 @@
-/* Randomised invariant test for core/pack_core.c (phase 3 host tests). Thousands of random input sequences, 10 ms steps, inputs a
-   random walk with rare jumps; after every step the rules below must hold whatever the inputs did. Seeded: a failure prints its seed. */
+/* Randomised invariant test for core/pack_core.c (phase 3 host tests, spec §10). Seeded random 60 s sequences, 10 ms steps.
+   v2 (weld-fuzz review, 2026-12-03): faults come as held EPISODES (0.5-6 s) so the timed rules are really exercised; most
+   sequences close early and stay closed; the > 400 A exemption lasts only while the current is over 400 A; every rule counts
+   its exposure and the run fails if a rule was barely exercised. A failure prints its seed and step. */
 #include <stdio.h>
 #include <stdlib.h>
 #include "../core/pack_core.h"
 static unsigned long long rs;
 static unsigned rnd(void) { rs = rs * 6364136223846793005ULL + 1442695040888963407ULL; return (unsigned)(rs >> 33); }
 static int chance(int per_mille) { return (int)(rnd() % 1000) < per_mille; }
-static int walk(int v, int step, int lo, int hi) { v += (int)(rnd() % (2 * step + 1)) - step; if (chance(2)) v = lo + (int)(rnd() % (unsigned)(hi - lo + 1)); return v < lo ? lo : v > hi ? hi : v; }
+static int span(int lo, int hi) { return lo + (int)(rnd() % (unsigned)(hi - lo + 1)); }
 static int fails;
-#define BAD(seed, k, w) do { if (fails++ < 20) printf("FAIL seed %lu step %d: %s\n", (unsigned long)(seed), k, w); } while (0)
+#define BAD(seq, k, w) do { if (fails++ < 20) printf("FAIL seed %d step %d: %s\n", seq, k, w); } while (0)
+enum { EP_NONE, EP_HV, EP_HOT, EP_COLD, EP_DSG, EP_SAMPLE, EP_SHUNT, EP_BIGI, EP_OFF, EP_BQANY, EP_X2, EP_RLY, EP_LOADJUMP, EP_N };
+enum { X_R2, X_RLY, X_RISE, X_LEAVE, X_HV, X_HOT, X_OFF, X_Q901, X_RISE_BAD, X_RLY_GV, X_INVOFF, X_N };
+static const char *XN[X_N] = {"R2 outputs off", "relay only CLOSED", "GV14 rise from precharge", "leave READY on valid press", "B1 3.65 V 2 s",
+                              "T1 60 C 2 s", "off press 1 s", "Q901 on-time", "no GV14 rise on bad inputs", "relay needs GV14", "INV_OFF bounded"};
 int main(int argc, char **argv) {
-    const int SEQ = argc > 1 ? atoi(argv[1]) : 400, STEPS = 6000;   /* 400 x 60 s */
-    long checks = 0, cov[16] = {0}, gv_on = 0, rly_on = 0;
+    const int SEQ = argc > 1 ? atoi(argv[1]) : 400, STEPS = 6000;
+    long checks = 0, cov[16] = {0}, gv_on = 0, rly_on = 0, expo[X_N] = {0};
     for (int seq = 0; seq < SEQ; seq++) {
         rs = 0x9E3779B97F4A7C15ULL ^ (unsigned long long)seq * 0x2545F4914F6CDD1DULL; for (int w = 0; w < 4; w++) rnd();
         pc_t p; pc_init(&p); pc_bus_charged(&p, 0);
-        pc_in_t in = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1, .k1101_fitted = (seq & 1), .loadp_bleed = (seq & 2)};
-        pc_state_t prev = p.state; uint8_t prev_outs = 0; int hv_ms = 0, hot_ms = 0, big_i = 0; uint32_t off_at = 0; int off_pending = 0;
+        pc_in_t in = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1, .k1101_fitted = (seq & 1), .loadp_bleed = (seq & 2), .ac_sense = (seq & 4)};
+        int ep = EP_NONE, ep_end = 0, ep_cell = 0, ep_next = span(300, 1500);   /* first episode 3-15 s in, after a close */
+        uint8_t prev_outs = 0; pc_state_t before; int hv_ms = 0, hot_ms = 0, q_ms = 0, inv_ms = 0, prev_big = 0, off_pending = 0; uint32_t off_at = 0;
         for (int k = 0; k < STEPS; k++) {
             in.now_ms = 10u * (unsigned)(k + 1);
-            /* healthy most of the time: values sit in their normal bands, with rare jumps anywhere (walk) and rare flag episodes */
-            for (int i = 0; i < 4; i++) in.cell_mv[i] = chance(997) ? walk(in.cell_mv[i], 2, 3000, 3500) : walk(in.cell_mv[i], 50, 2500, 3800);
-            in.stack_mv = in.cell_mv[0] + in.cell_mv[1] + in.cell_mv[2] + in.cell_mv[3];
-            /* LOAD+ follows the outputs (crude bus): GV14 holds it at B+, precharge pulls it up, otherwise it sags; plus noise and rare jumps */
-            if (prev_outs & OUT_GV14_EN) in.load_mv = in.stack_mv - (int)(rnd() % 200);
+            if (ep == EP_NONE && k >= ep_next) { ep = span(1, EP_N - 1); ep_end = k + span(50, 600); ep_cell = span(0, 3); }
+            if (ep != EP_NONE && k >= ep_end) { ep = EP_NONE; ep_next = k + span(100, 1500); }
+            /* healthy values, then the episode overrides one thing for its whole length */
+            for (int i = 0; i < 4; i++) in.cell_mv[i] = 3300 + (int)(rnd() % 21) - 10;
+            for (int i = 0; i < 5; i++) in.cell_dc[i] = 250 + (int)(rnd() % 11) - 5;
+            in.board_dc = 300;
+            in.sample_ok = true; in.shunt_ok = true; in.bq_dsg_fault = false; in.bq_any = false; in.bq_chg_stop = false;
+            in.current_ma = (prev_outs & OUT_GV14_EN) ? span(-15000, 60000) : span(-200, 200);
+            if (prev_outs & OUT_GV14_EN) in.load_mv = in.stack_mv - span(0, 150);
             else if (prev_outs & OUT_Q901) in.load_mv += (in.stack_mv - in.load_mv) / 4;
-            else in.load_mv -= in.load_mv / 200;
-            if (chance(3)) in.load_mv = (int)(rnd() % (unsigned)(in.stack_mv + 600));
-            in.current_ma = (prev_outs & OUT_GV14_EN) ? walk(in.current_ma, 500, -30000, 150000) : (chance(995) ? (int)(rnd() % 400) - 200 : walk(0, 1, -30000, 500000));
-            if (chance(1)) in.current_ma = 450000;
-            for (int i = 0; i < 5; i++) in.cell_dc[i] = chance(1) ? PC_T_BAD : walk(in.cell_dc[i] == PC_T_BAD ? 250 : in.cell_dc[i], chance(995) ? 1 : 100, -300, 800);
-            in.board_dc = walk(in.board_dc, 1, -300, 900);
-            in.x2_low = chance(995) ? !!(prev_outs & OUT_GV14_EN) : !(prev_outs & OUT_GV14_EN);          /* coil node follows the drive, rarely wrong */
-            in.rly_driven = chance(995) ? !!(prev_outs & OUT_CHG_RLY_EN) : !(prev_outs & OUT_CHG_RLY_EN);
-            in.sample_ok = chance(998); in.shunt_ok = chance(998);
-            if (chance(2)) in.bq_dsg_fault = !in.bq_dsg_fault;
-            if (in.bq_dsg_fault && chance(50)) in.bq_dsg_fault = false;
-            if (chance(2)) in.bq_any = !in.bq_any;
-            if (in.bq_any && chance(30)) in.bq_any = false;
-            if (chance(2)) in.bq_chg_stop = !in.bq_chg_stop;
-            if (in.bq_chg_stop && chance(30)) in.bq_chg_stop = false;
-            if (chance(5)) in.ac_sense = !in.ac_sense;
-            in.selftest_ok = chance(999);
-            if (p.state == PC_FAULT && chance(2)) pc_clear(&p);   /* long press: keep exploring after a fault */
-            in.close_press = chance(8); in.off_press = chance(2);
-            const pc_state_t before = p.state;
+            else in.load_mv -= in.load_mv / 300;
+            in.x2_low = !!(prev_outs & OUT_GV14_EN); in.rly_driven = !!(prev_outs & OUT_CHG_RLY_EN);
+            switch (ep) {
+            case EP_HV: in.cell_mv[ep_cell] = span(3650, 3700); break;
+            case EP_HOT: in.cell_dc[ep_cell] = span(600, 700); break;
+            case EP_COLD: in.cell_dc[ep_cell] = span(-250, -200); break;
+            case EP_DSG: in.bq_dsg_fault = true; break;
+            case EP_SAMPLE: in.sample_ok = false; break;
+            case EP_SHUNT: in.shunt_ok = false; break;
+            case EP_BIGI: if (prev_outs & OUT_GV14_EN) in.current_ma = span(401000, 600000); break;
+            case EP_OFF: break;
+            case EP_BQANY: in.bq_any = true; break;
+            case EP_X2: in.x2_low = !in.x2_low; break;
+            case EP_RLY: in.rly_driven = !in.rly_driven; break;
+            case EP_LOADJUMP: if (chance(50)) in.load_mv = span(0, in.stack_mv + 600); break;
+            }
+            in.stack_mv = in.cell_mv[0] + in.cell_mv[1] + in.cell_mv[2] + in.cell_mv[3];
+            if (prev_outs & OUT_GV14_EN && ep != EP_LOADJUMP) in.load_mv = in.stack_mv - span(0, 150);
+            /* button: close presses only when READY (a short press while active is an off press, main.c); off presses in their episode */
+            in.close_press = p.state == PC_READY && chance(20);
+            in.off_press = ep == EP_OFF && chance(5);
+            if (p.state == PC_FAULT && chance(3)) pc_clear(&p);
+            before = p.state;
             const pc_out_t o = pc_step(&p, &in); checks++;
-            const int gv = !!(o.outs & OUT_GV14_EN), rly = !!(o.outs & OUT_CHG_RLY_EN); cov[p.state & 15]++; gv_on += gv; rly_on += rly;
-            /* R2: READY, OPENING and FAULT drive nothing */
-            if ((p.state == PC_READY || p.state == PC_OPENING || p.state == PC_FAULT) && o.outs) BAD(seq, k, "outputs driven in READY/OPENING/FAULT");
-            /* R1b: the charger relay only while CLOSED */
-            if (rly && p.state != PC_CLOSED) BAD(seq, k, "charger relay outside CLOSED");
-            /* the GV14 never rises except out of a finished precharge */
-            if (gv && !(prev_outs & OUT_GV14_EN) && !(before == PC_PRECHARGE || before == PC_CLOSING)) BAD(seq, k, "GV14_EN rose without a precharge before it");
-            /* leaving READY needs a close press with a passed self-test, a fresh sample and no BQ alarm */
-            if (before == PC_READY && p.state != PC_READY && p.state != PC_FAULT && !(in.close_press && in.selftest_ok && in.sample_ok && !in.bq_any)) BAD(seq, k, "left READY without a valid close press");
-            /* B1: a cell at 3.65 V for 2 s opens the GV14 (allow 0.5 s for the relay-first order; > 400 A may wait for the fuse) */
+            const int gv = !!(o.outs & OUT_GV14_EN), rly = !!(o.outs & OUT_CHG_RLY_EN), q = !!(o.outs & OUT_Q901);
+            cov[p.state & 15]++; gv_on += gv; rly_on += rly;
+            const int big = in.current_ma > 400000 || in.current_ma < -400000, exempt = big || prev_big; prev_big = big;
+            /* R2 */ if (p.state == PC_READY || p.state == PC_OPENING || p.state == PC_FAULT) { expo[X_R2]++; if (o.outs) BAD(seq, k, "outputs driven in READY/OPENING/FAULT"); }
+            /* R1b */ if (rly) { expo[X_RLY]++; if (p.state != PC_CLOSED) BAD(seq, k, "charger relay outside CLOSED"); if (!gv) BAD(seq, k, "charger relay on with GV14 off"); expo[X_RLY_GV]++; }
+            const int rise = gv && !(prev_outs & OUT_GV14_EN);
+            if (rise) { expo[X_RISE]++; if (!(before == PC_PRECHARGE || before == PC_CLOSING)) BAD(seq, k, "GV14_EN rose without a precharge before it");
+                        expo[X_RISE_BAD]++; if (in.bq_dsg_fault || !in.sample_ok || !in.shunt_ok) BAD(seq, k, "GV14_EN rose on a BQ fault or missing sample/shunt"); }
+            if (before == PC_READY && p.state != PC_READY) { expo[X_LEAVE]++; if (p.state != PC_FAULT && !(in.close_press && in.selftest_ok && in.sample_ok && !in.bq_any)) BAD(seq, k, "left READY without a valid close press"); }
             int mx = 0; for (int i = 0; i < 4; i++) if (in.cell_mv[i] > mx) mx = in.cell_mv[i];
-            hv_ms = in.sample_ok && mx >= PC_HV_MV ? hv_ms + 10 : 0;
-            big_i = in.current_ma > 400000 || in.current_ma < -400000 ? PC_BREAK_WAIT_MS + 1000 : (big_i > 10 ? big_i - 10 : 0);
-            if (hv_ms > PC_HV_MS + 500 && !big_i && gv) BAD(seq, k, "GV14 still closed 2.5 s into a cell >= 3.65 V");
-            /* T1: a valid cell NTC >= 60 °C for 2 s opens it (allow 1 s more) */
+            hv_ms = in.sample_ok && mx >= PC_HV_MV && (prev_outs & OUT_GV14_EN) ? hv_ms + 10 : 0;   /* B1 is about GV14 closed onto a high cell; with it open nothing charges the cells */
+            if (hv_ms >= 1000 && !exempt) expo[X_HV]++;   /* GV14 on with a high cell for 1 s: the rule is being tested */
+            if (hv_ms > PC_HV_MS + 500) { if (!exempt) { if (gv) BAD(seq, k, "GV14 still on 2.5 s into a cell >= 3.65 V"); } }
             int hot = 0; for (int i = 0; i < 5; i++) if (in.cell_dc[i] != PC_T_BAD && in.cell_dc[i] >= 600) hot = 1;
             hot_ms = hot ? hot_ms + 10 : 0;
-            if (hot_ms > 3000 && !big_i && gv) BAD(seq, k, "GV14 still closed 3 s into a cell at 60 °C");
-            /* off press: open within 1 s unless > 400 A waits for the fuse, or a new close press came after */
-            if (in.off_press && p.state != PC_READY && p.state != PC_FAULT) { off_pending = 1; off_at = in.now_ms; }
-            if (in.close_press && !in.off_press) off_pending = 0;
-            if (off_pending && gv && !big_i && in.now_ms - off_at > 1000) { BAD(seq, k, "GV14 still closed 1 s after an off press"); off_pending = 0; }
-            if (!gv) off_pending = 0;
-            prev = p.state; prev_outs = o.outs; (void)prev;
+            if (hot_ms >= 1000 && !exempt) expo[X_HOT]++;
+            if (hot_ms > 3000 && !exempt) { if (gv) BAD(seq, k, "GV14 still on 3 s into a cell at 60 C"); }
+            if (in.off_press && p.state != PC_READY && p.state != PC_FAULT && !off_pending) { off_pending = 1; off_at = in.now_ms; }
+            if (off_pending && in.now_ms - off_at > 1000) { if (!exempt) { if (gv) BAD(seq, k, "GV14 still on 1 s after an off press"); } off_pending = 0; }
+            if (off_pending && !gv) { expo[X_OFF]++; off_pending = 0; }   /* opened in time: this off press passed (a later close press starts afresh) */
+            q_ms = q ? q_ms + 10 : 0; if (q) { expo[X_Q901]++; if (q_ms > 2 * PC_PRE_TIMEOUT_MS + 200) BAD(seq, k, "Q901 on continuously past two precharge time-outs (R911 energy)"); }
+            inv_ms = p.state == PC_INV_OFF ? inv_ms + 10 : 0; if (p.state == PC_INV_OFF) { expo[X_INVOFF]++; if (inv_ms > PC_BREAK_WAIT_MS + 1000) BAD(seq, k, "INV_OFF longer than the break wait"); }
+            prev_outs = o.outs;
         }
     }
     printf("coverage (steps per state):"); for (int i = 0; i < 16; i++) if (cov[i]) printf(" %s %ld", pc_state_name((pc_state_t)i), cov[i]); printf("; GV14 on %ld, relay on %ld\n", gv_on, rly_on);
-    printf("fuzz: %d sequences, %ld steps, %d invariant failures\n", SEQ, checks, fails); return fails != 0;
+    printf("exposure (steps each rule was really tested):"); for (int i = 0; i < X_N; i++) printf(" [%s] %ld", XN[i], expo[i]); printf("\n");
+    const long need = SEQ / 10 + 1;   /* every rule must be exercised, scaled with the run */
+    for (int i = 0; i < X_N; i++) if (expo[i] < need) { printf("FAIL rule barely exercised: %s (%ld < %ld)\n", XN[i], expo[i], need); fails++; }
+    printf("fuzz: %d sequences, %ld steps, %d failures\n", SEQ, checks, fails); return fails != 0;
 }

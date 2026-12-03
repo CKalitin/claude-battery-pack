@@ -143,6 +143,8 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (p->state != PC_CLOSED) {                           /* before CLOSED (core review M6): an off press aborts, temperatures act at once */
             const char *w; if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); return o; }
             if (in->bq_any && p->state != PC_CLOSING) { opened(p, now); go(p, PC_READY, now); p->why = "BQ alert during precharge: aborted, no latch"; return o; }   /* weld review m: the ISR cut Q901 */
+            if (p->state != PC_CLOSING && in->sample_ok) { int hi = 0; for (int i = 0; i < 4; i++) if (in->cell_mv[i] > PC_CELL_HI_MV) hi = 1;   /* fuzz v2: guard 3 again before the coil is driven, */
+                if (hi) { opened(p, now); go(p, PC_READY, now); p->why = "a cell went over 3.60 V during precharge: aborted, no latch"; return o; } }   /* or a 3.65 V cell could see GV14 for CLOSING + 2 s */
             if (in->off_press) { p->why = "button off during close"; if (p->state == PC_CLOSING) { go(p, PC_OPENING, now); } else { opened(p, now); go(p, PC_READY, now); } return o; }
         }
     }
@@ -181,7 +183,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         break;
     case PC_PRECHARGE:                                         /* §4 step 3. "Done" only from a PACK scan that started after precharge began (≥ 2 × 189 ms): an older value may show a bus
                                                                   the load has since drained (core review BLOCKER 1) */
-        if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= in->stack_mv + PC_LOAD_OVER_MV) { go(p, PC_CLOSING, now); o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
+        if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= in->stack_mv + PC_LOAD_OVER_MV) { go(p, PC_CLOSING, now); p->t_hv = now; o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
         if (dt >= PC_PRE_TIMEOUT_MS) {
             if (!p->retried) { p->retried = true; p->t_pre_last = now; go(p, PC_PRECHARGE, now); }   /* one retry per press (R911 ≤ 2 × 10.7 J) */
             else { fault(p, E_PRE, in->k1101_fitted ? "precharge time-out twice" : "precharge time-out twice: with no K1101 the inverter starts on LOAD+ and 10 ohm cannot lift it; fit K1101 or disconnect the inverter (pcb, PCB-19)", now); return o; }
@@ -194,7 +196,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; } break; }
         o.outs = OUT_GV14_EN;
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close", now); return o; }
-        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->bus_good = true; p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_hv = p->t_ext = now; p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
+        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->bus_good = true; p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_ext = now;   /* t_hv is NOT reset here: it starts at CLOSING entry, when the coil is first driven (fuzz v2) */ p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
         break;
     case PC_CLOSED:
         o.outs = OUT_GV14_EN;

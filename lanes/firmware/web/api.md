@@ -46,4 +46,4 @@ Means over **10 s** for `s` ≤ 600 (the last 10 min, 60 points) or over **1 min
 - The count keeps its sub-µAh remainder, so a 0.3 A standby draw is counted (it was lost at 10 ms steps before review). The page marks every value as an estimate (≈).
 
 ## `warnings` (array of strings), 2026-12-03
-Display-only warnings from the pack, shown in the page's amber banner. Today one: LOAD+ still within 0.2 V of B+ 15 min ⚠️ after the contactor opened (welded contactor or another source on the output; `pc_weld_suspect`). Empty array when none.
+Display-only warnings from the pack, shown in the page's amber banner. Today one: LOAD+ still ≥ B+ − 1 V 15 min ⚠️ after the contactor opened (welded contactor or another source on the output; `pc_weld_suspect`). Empty array when none.

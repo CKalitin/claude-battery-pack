@@ -81,7 +81,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
    - Leakage margin is 2× (1.5 V vs 3.0 V) and leakage about doubles per 10 °C: bench 16c measures the open node at 60 °C.
    - ⚠️ CONFIG_BMS_LOADP_BLEED set on a board without D2 brings back the inrush hazard: bring-up step checks D2 (LOAD+ falls to < 1 V within 10 ms after a pulse with F202 pulled) before the setting is turned on.
    - A BQ ALERT during precharge (the ISR cut Q901) aborts the close to READY without a latch.
-   - ⚠️ Contacts welded while feeding a load under 2 A are still not acted on. Since 2026-12-03 the pack **warns** (display only, `pc_weld_suspect` in `pc_live.c`, `/api/live` `warnings`): in READY or FAULT, LOAD+ within 0.2 V of B+ 15 min ⚠️ after the last open (a healthy bus decays with τ ≈ 470 s with no bleed, < 1 ms with D2). Bench 16a sets the time. The "follows B+'s changes" part is not built: an outside source on the output gives the same warning, which is also worth a look.
+   - ⚠️ Contacts welded while feeding a load under 2 A are still not acted on. Since 2026-12-03 the pack **warns** (display only, `pc_weld_suspect` in `pc_live.c`, `/api/live` `warnings`): in READY or FAULT, LOAD+ ≥ B+ − 1 V (one-sided, so a source above B+ also warns) 15 min ⚠️ after the last open (a healthy bus decays with τ ≈ 470 s with no bleed, < 1 ms with D2). Bench 16a sets the time. The "follows B+'s changes" part is not built: an outside source on the output gives the same warning, which is also worth a look.
    - Planned (pcb idea): the boot P3 proves the bus from the precharge charge through the shunt (≈ 61 mC for 4.7 mF), so an open F202 fails P3 itself.
 7. **The request is a lid-button press** (Q-2). HTTP can never request a close.
 
@@ -184,12 +184,15 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 | Q-7 | ~~Early LOAD+ measurement~~ pcb 2026-12-03: none on rev C. Replaced by the band method in §4 (bench values open) | closed |
 | Q-8 | ~~Thermostat limit~~ main-battery 2026-12-03: pause 45 °C, resume 40 °C ⚠️ | closed (provisional) |
 
-## 10. Randomised invariant test (`fw/sim/fuzz_core.c`, 2026-12-03)
-Random input sequences (60 s each, 10 ms steps; LOAD+ and the coil and relay readbacks follow the outputs, with rare wrong readbacks, jumps and flag episodes) against `pc_step`. After every step:
-- READY, OPENING and FAULT drive no output (R2).
-- The charger relay is on only in CLOSED (R1b).
-- GV14_EN rises only out of PRECHARGE or CLOSING.
+## 10. Randomised invariant test (`fw/sim/fuzz_core.c`, v2 2026-12-03 after the weld-fuzz review)
+Seeded random 60 s sequences, 10 ms steps, against `pc_step`. Healthy inputs with held fault **episodes** (0.5–6 s): high cell, hot or cold NTC, BQ discharge fault, lost sample or shunt, > 400 A, off press, BQ alarm, wrong coil or relay readback, LOAD+ jumps. Most sequences close and stay closed (CLOSED is about 60 % of steps). After every step:
+- R2: READY, OPENING and FAULT drive nothing.
+- R1b: the charger relay only in CLOSED, and only with GV14 on.
+- GV14_EN rises only out of PRECHARGE or CLOSING, and never on a BQ discharge fault or a missing sample or shunt.
 - READY is left only on a close press with a passed self-test, a good sample and no BQ alarm.
-- A cell ≥ 3.65 V for 2.5 s, or a cell NTC ≥ 60 °C for 3 s, leaves GV14 open (unless over 400 A waits for the fuse).
-- An off press opens GV14 within 1 s (same exception).
-Coverage is printed (3000 sequences: every state reached, GV14 on 135 k steps, relay 3.4 k). Checked that it has teeth: ignoring the off press is caught. `make check` runs it with every other host test.
+- B1: GV14 on with a cell ≥ 3.65 V for 2.5 s → GV14 off. T1: a cell NTC ≥ 60 °C for 3 s → GV14 off. Off press → GV14 off within 1 s. Exempt only while |I| > 400 A (and one step after).
+- Q901 continuously on ≤ 2 × the precharge time-out + 0.2 s (R911 energy). INV_OFF ≤ the 10 s break wait + 1 s.
+- Every rule counts its exposure; the run fails if any rule was exercised fewer than SEQ/10 times (3000 sequences: B1 94 k, T1 275 k, off press 1.3 k, GV14 rises 14 k).
+- Teeth: an ignored off press gives 138 failures in 300 sequences.
+
+**Found by v2 and fixed in the core:** a cell going over 3.60 V during precharge or CLOSING could see GV14 for CLOSING time + 2 s, because the B1 timer restarted at CLOSED. Now precharge aborts (no latch) on a cell over 3.60 V, and the B1 timer starts at CLOSING entry.

@@ -53,12 +53,11 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
 }
 
 /* Contacts welded while feeding a small load (< 2 A) are unseen by the current rules (spec §4 guard 6). With everything open,
-   a healthy bus decays (470 s with no bleed, < 1 ms with D2), so LOAD+ still within 0.2 V of B+ 15 min after the last open means
+   a healthy bus decays (470 s with no bleed, < 1 ms with D2), so LOAD+ still at or above B+ - 1 V 15 min after the last open means
    welded contacts or an outside source on the output. Display only: it changes nothing the pack does. */
 const char *pc_weld_suspect(const pc_t *p, const pc_in_t *in) {
     if (p->state != PC_READY && p->state != PC_FAULT) return NULL;
     if (!p->ever_opened || !in->sample_ok || in->now_ms - p->t_last_open < PC_WELD_SUSPECT_MS) return NULL;
-    const int d = in->load_mv - in->stack_mv;
-    if (d > PC_WELD_SUSPECT_MV || d < -PC_WELD_SUSPECT_MV) return NULL;
+    if (in->load_mv < in->stack_mv - PC_WELD_SUSPECT_MV) return NULL;   /* one-sided: a source above B+ also warns (weld-fuzz review M4) */
     return "output still at pack voltage 15 min after opening: welded contactor or another source on the output; check before touching the output";
 }
