@@ -1,4 +1,4 @@
-Current task: FW-2 (button meanings) and FW-3 (dashboard look) with Chris; gate delay waits on pcb bench 16d; mutation run on the gate running
+Current task: phase 5 first step - display-only charge estimate (3d8f552) under fresh review; mutation rerun queued in heavy-run behind main-battery's CAD export
 Blockers: none
-Next step: rerun mutate_core (2 workers) once memory is back / ops OKs; P3 shunt-charge bus proof once pcb's 16c shunt rate is in
-Last result: mutation job reaped for low VM memory (free 344 MB, not mine); ops told; mutate_core now 2 parallel workers with flushed progress
+Next step: fold in firmware-soc-review; ESP32 build of 3d8f552 (heavy-run); mutation survivors; bench-gated: gate delay (16d), P3 shunt proof (16c)
+Last result: pc_soc 14/0, live 9/0; dashboard shows % ring once anchored at full ('charging · full'); FW-1/2/3 no replies
