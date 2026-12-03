@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: lid (solder inlet) clean at v17-lid3, fourth independent check running; MB-22 decost sweep running; PCB-16 renders sent to pcb
+Current task: MB-22: black powder coat on both plates being re-quoted (helper); lid review 4 running; PCB-16 LED views sent to pcb
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
 Next step: fix lid review 4 findings; post the lid batch + renders to Chris; post MB-22 decost list and apply the safe savings
 Last result: PCB-16 renders fixed (nylon posts, M-F standoffs, labels) and sent to pcb; MB-22 hand-work question open
