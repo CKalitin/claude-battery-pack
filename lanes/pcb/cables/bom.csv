@@ -1,5 +1,5 @@
 type,item,quantity,cables,status,source
-consigned or vendor-bought part,E-Switch PV1F240SS ⚠️ MPN pending,1,C07,selected,PV1 datasheet 8.27.2025; MPN pending (silver vs gold) ⚠️
+consigned or vendor-bought part,"E-Switch PV1F240SS (silver, prototype)",1,C07,selected,PV1 datasheet 8.27.2025; MPN pending (silver vs gold) ⚠️
 consigned or vendor-bought part,"SameSky CFM-8015CF-130-301, 80 x 80 x 15, 12 V 0.26 A, 2-wire",1,C09,selected,CFM-80CF datasheet 09/12/2024
 consigned or vendor-bought part,"Sensata GV141BAX, own flying leads 38 cm (15 in), NOT cut",1,C04,selected,GV14 datasheet; spec/interface.md
 housing,"Anderson 1327 red, PP45",1,C13,selected,NTS-400P-SPEC 2026-03-26; PP15-45 data via search
