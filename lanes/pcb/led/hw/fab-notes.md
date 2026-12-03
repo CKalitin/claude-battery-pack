@@ -100,3 +100,5 @@ PCBWay CS (Taylor) 2026-12-02 02:49 UTC on W703793AS1P15: order notes ignored, b
 **NextPCB, REV B assembled x5 (2026-12-02, cart P-E115379ASA7 / T-AA5 / B-AA5, no order):** boards 85.59 + parts 148.59 + assembly 269.50 after promo = **503.68**, 14-27 working days; SK6805 4-7 days, F1 and J1 7-18. Gerber parse failed; options entered by hand and read back black/white.
 
 **NextPCB, REV B, 5 boards, 2 assembled (2026-12-03, cart P-E115379ASA11 / T-AA7 / B-AA7, not ordered):** boards 85.59 + parts 65.34 + assembly 341.74 - 200 promo = 292.67; 14-27 working days; F1 and J1 7-18, pixels 4-7. Read back black/white.
+
+**PCBWay 2026-12-03:** LED T-1P16 (5 assembled) quoted, lead 22-25 days (parts sheet in the mail, not opened). Old BMS T-1P8 "Passed Review" (superseded, payable: do not pay). Current BMS T-1P14 still in review (Liam waits on it).
