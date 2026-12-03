@@ -1,7 +1,7 @@
 # pcb status
 
-Current task: holding (Chris: no emails yet); BMS to PCBWay only if PCBWay sponsors; checked 04:25 UTC
-Blockers: none urgent; emails to Liam and Zep held on Chris's word until he says (PCB-18)
+Current task: PCB-19 swap review running; PCB-18 asks 2 vs 5 assembled
+Blockers: none urgent; Chris: PCB-18 (2 or 5 assembled); emails held on his word
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
 Last result: PCBWay BMS quote: 22-25 days, 460.79 for 5 (older item AS1P7)

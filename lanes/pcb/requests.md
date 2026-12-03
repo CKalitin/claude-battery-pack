@@ -93,6 +93,8 @@
 | 89 | "The designs are not final. Zep says he can cover all, why ask? BMS maybe go to PCBWay if it'll be faster?" | typed by Chris on issue PCB-7, 2026-12-02 | NextPCB for all three; compare BMS ship dates when PCBWay's review lands; Zep note without "final" sent only on his tap | pcb | Zep note sent 2 Dec on his "Decision: Send"; PCBWay BMS review pending |
 | 90 | "Only if PCBWAY sponsors. Send no emails yet" | Chris via Telegram on PCB-18, 2026-12-03 | BMS to PCBWay only if PCBWay sponsors, else NextPCB; no emails to Zep or Liam until he says; drafts on request | pcb | holding |
 | 91 | "Ops told me this about ordering, what are your part swaps / approve pcb's part swaps, which bring the BMS to about Dec 22–Jan 11." | typed by Chris to pcb, 2026-12-03 | swaps listed with today's leads (K1101 now 12-20, so swaps alone no longer help); PCB-19 asks swap + K1101 hand-fit | pcb | asked |
+| 92 | "If PCB had a review agent go over it I’m fine with it. Use the sooner timeline." | typed by Chris on issue PCB-19, 2026-12-03 | swaps + K1101 DNP on a copy, independent review, then live files and NextPCB BOM; no order | pcb | review running |
+| 93 | "Is there a way to get only 2 assembled instead of 5, lower cost?" | typed by Chris on issue PCB-18, 2026-12-03 | prices for 2 vs 5 in PCB-18, card asks 2 or 5 | pcb | asked |
 
 ## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
 | Prompt |
