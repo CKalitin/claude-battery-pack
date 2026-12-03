@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: overnight manufacturability audit of the whole pack (Chris via ops, 3 Dec); first finishing MB-19 pass-11 fixes (full run 3 in progress)
+Current task: overnight manufacturability audit (Chris via ops): 4 independent reviewers running on tag v17-audit-base (bought parts, SCS sheet, copper, fasteners/assembly); pcb auditing boards/flex/harnesses
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
-Next step: clean run + tag; then area reviewers (SCS sheet, copper, fasteners/assembly, bought parts) read that one run, adversarial pass, fixes, one MB issue by morning; pcb auditing boards/flex/harnesses
+Next step: read reviews in ~/reviews/audit-*.md, adversarial pass (fresh helper), fix + add checks, one heavy-run full run, one MB issue by morning; then lid parts
 Idle-ok: Chris on MB-16, MB-6, Docan order (his); inverter sellers
-Last result: full run NOT CLEAN after pass-11 fixes: bend DFM PASS on 24 flats; 3 new failures from the fixes themselves
+Last result: MB-19 pass-11 majors fixed, full run CLEAN (41f2d10, tag v17-audit-base); bendcheck17 now covers relief depth + features near bends
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
