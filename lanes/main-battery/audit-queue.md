@@ -30,3 +30,4 @@ copper: nothing yet.
 - Inlet-to-coax minimum exactly 6.0 mm: add margin when re-routing.
 - harness17: add C15 PE as its own lead (w_a1_pe: bundle breakout (151,53,285) -> splice barrel) and record the L breakout point (150,30,294.5) in the json for pcb.
 - harness17: extend A1 (to L/N eyelets: N +11.2, L +25.2), C15 PE breakout (+6.8), A2/outlet PE to the -y splices (+22.2/+25.5), inlet PE to its eyelet (+11.3); tell pcb (rev N flags)
+- GV14 stud joints (hwbom review J14): relieve the G10 bay plate around the 2 GV14 studs (~Ø19) so nut + DIN 6796 disc bear on copper, not G10; check stud engagement (stud ends 2.5 mm past the nut) and contactor-mounting.md stack; full run
