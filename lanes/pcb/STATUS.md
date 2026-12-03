@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: waiting on Zep (coverage) and PCBWay (BMS review) for PCB-7; checked 00:25 UTC 3 Dec
-Blockers: Zep: what NextPCB covers; PCBWay: BMS review
-Next step: bring Zep's answer and the BMS date comparison to PCB-7
+Current task: flex T5 re-route for MB-17 at main-battery's check; PCB-7 waits on Zep and PCBWay; PCB-18 answers Chris's questions
+Blockers: main-battery: 3D run of flex T5; Zep: coverage; PCBWay: BMS review
+Next step: make flex T5 live and re-plot after main-battery's clean run, re-upload the flex at NextPCB
 
 Last result: note sent to Zep 2 Dec (Chris: "Decision: Send")
 
