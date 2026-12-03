@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: C15 inlet flag FASTONs (helper); waiting on Chris (PCB-18, re-uploads); checked 13:25 UTC
+Current task: lid cables (outlet search by helper; lengths wait on main-battery's routes); waiting on Chris (PCB-18, re-uploads); checked 13:55 UTC
 Blockers: Chris: PCB-18, answer PCBWay and re-upload the checked BMS so Liam can decide on sponsoring it?
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
-Last result: cable sheets rev D (lid parts, 2d29b04); K1101 must be fitted before the inverter runs (PCB-19, bench 16b)
+Last result: cables rev F (inlet 6162.0010, outlet tab thickness, flag direction check), 0206e83
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
