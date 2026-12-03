@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: overnight DFM done; summary sent to main-battery for its morning issue
+Current task: reviewing firmware's runtime safety spec against the hardware (helper); DFM summary with main-battery
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
