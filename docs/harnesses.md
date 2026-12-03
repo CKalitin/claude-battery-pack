@@ -99,9 +99,9 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | ID | From → to | Wire | Ends | Current / fuse | Length (route → order) |
 |---|---|---|---|---|---|
 | **P1a Charger + to relay** | NPB-360 TB V+ (−124, 38, 240) → relay pin 30 (−141, 59, 286) | 10 AWG red | TB: bootlace ferrule ⚠️ (DT-66 screw terminal) → 6.3 mm FASTON receptacle for 10–12 AWG ⚠️ | 20 A | 83 → **150** mm |
-| **P1b Relay to fuse** | relay pin 87 (−141, 73, 286) → 2151 charger stud (45, −45, 282), 90° lug barrel up | 10 AWG red | FASTON → 3/8″ ring | 20 A; MRBF 30 A | 326 → **390** mm |
+| **P1b Relay to fuse** | relay pin 87 (−141, 73, 286) → 2151 charger stud (45, −45, 282), 90° lug barrel up | 10 AWG red | FASTON → 5/16″ (M8) ring (2151 output stud is 5/16″, audit 2026-12-03) | 20 A; MRBF 30 A | 326 → **390** mm |
 | **P2 Charger −** | NPB-360 TB V− (−124, 18, 240) → shunt node B (−80.5, −59, 256), 90° lug | 10 AWG black | ferrule → M8 ring (node-B bolt M8 ✓) | 20 A | 129 → **190** mm |
-| **P3 Inverter +** | NTS-400P TB1 (red 1327) (−111, −9, 290) → 2151 inverter stud (71, −45, 282), 90° lug | 10 AWG red (max for 261G2) | **Anderson 1327 + 261G2-LPBK** → 3/8″ ring | 41 A at 400 W, 11 V; MRBF 50 A | 279 → **340** mm |
+| **P3 Inverter +** | NTS-400P TB1 (red 1327) (−111, −9, 290) → 2151 inverter stud (71, −45, 282), 90° lug | 10 AWG red (max for 261G2) | **Anderson 1327 + 261G2-LPBK** → 5/16″ (M8) ring | 41 A at 400 W, 11 V; MRBF 50 A | 279 → **340** mm |
 | **P4 Inverter −** | TB1 (black 1327G6) → node B | 10 AWG black | 1327G6 + 261G2-LPBK → M8 ring (node-B bolt M8 ✓) | 41 A | 90 → **150** mm |
 
 ### Mains (UL 1015 / 105 ℃, 18 AWG, kept apart from LV, W5)

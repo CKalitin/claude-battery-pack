@@ -39,12 +39,12 @@
 | P3 | MEAN WELL NTS-400P-112 inverter | 1 | 133.27 | 133.27 | WI Automation, in stock, + DHL 40.34 (US) / 41.63 (CA); no firm date yet (MB-6) | ⚠️ |
 | P4 | 80 × 80 × 15 mm 12 V fan, SameSky CFM-8015CF-130-301 (2-wire, 0.26 A) | 1 | — | — | candidate (D54); not priced | ⚠️ |
 | P5 | Fan screws, thread-forming M5 × 10 (fan-screw type) | 4 | — | — | not chosen | ⚠️ |
-| P6 | Gigavac GV141BAX contactor | 1 | 111.07 | 111.07 | ECCO / Master (2026-11-24) | ✓ |
+| P6 | Gigavac GV141BAX contactor | 1 | 168.40 | 168.40 | DigiKey, 14 in stock (2026-12-03; was 111.07 ECCO 2026-11-24) | ✓ |
 | P7 | Blue Sea 5191 MRBF block | 1 | 31.99 | 31.99 | Defender (2026-11-25) | ✓ |
 | P8 | Blue Sea 2151 dual MRBF block | 1 | 46.99 | 46.99 | Defender (2026-11-24) | ✓ |
 | P9 | MRBF fuses 250 / 50 / 30 A (Blue Sea/Eaton, 10 kA at 14 V) | 3 | 22.08 | 66.24 | Fisheries Supply (2026-11-25). OptiFuse has no drop-in (docs/fuse-optifuse.md): buy retail | ✓ |
 | P10 | TE V23134-B1052-C642 charger relay + 4 × 6.3 mm receptacles and boots | 1 | 22.18 | 22.18 | relay Newark 18.18; receptacles ≈ 4 ⚠️ | ⚠️ |
-| P11 | Anderson SB175 housing + 2 × 180BBS contacts | 1 | 26.00 | 26.00 | not priced individually | ⚠️ |
+| P11 | Anderson SB175 housing **6810G1** ($7.89, 1,116 in stock) + 2 × **180BBS** contacts ($41.55 each, 0 at DigiKey US ⚠️ find stock) | 1 | 91.00 | 91.00 | DigiKey 2026-12-03 | ⚠️ contacts out of stock |
 | P12 | Anderson PP45 1327 + 1327G6 + contacts (inverter DC mate) | 1 | 6.00 | 6.00 | not priced | ⚠️ |
 | P13 | Lid: IEC C14 inlet, NEMA 5-15R outlet, wake push-button | 1 | 30.00 | 30.00 | parts not chosen | ⚠️ |
 | P14 | L-com ACPWRC-C13LR right-angle C13 (charger lead) | 1 | 28.09 | 28.09 | l-com (2026-11-25) | ✓ |
