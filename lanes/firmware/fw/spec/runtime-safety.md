@@ -72,7 +72,7 @@ Sequence:
 ## 5. Trips while closed (open = GV14_EN low, precharge off, charger relay low)
 | ID | Condition | Delay | Action | Latched | Source |
 |---|---|---|---|---|---|
-| U1 | min cell < 2.90 V | 5 s ⚠️ (rides load sag) | inverter off, then open | no: READY, close again needs min cell ≥ 3.00 V | interface §1 UV ladder; Q-4 |
+| U1 | min cell < 2.90 V | 5 s ⚠️ (rides load sag) | inverter off, then open | no: READY, close again needs min cell ≥ 3.00 V | UV ladder as revised by main-battery 2026-12-03 (2.90 V 5 s → inverter off → GV14; 2.80 BQ; 2.60 SHUTDOWN) |
 | U2 | min cell < 2.80 V (BQ CUV) or ALERT with CUV | at once | open | **yes** | B9, review m1 |
 | O1 | max cell > 3.60 V ⚠️ | 1 s | charger relay off (stay closed) | no | COV 3.64 V in OTP |
 | O2 | max cell ≥ 3.64 V or ALERT with COV | at once | charger off; open if still rising 5 s later ⚠️ | yes | |
@@ -81,6 +81,7 @@ Sequence:
 | T3 | two NTCs disagree by > 10 K at rest | 10 s | warn; no close | no | B2 spread |
 | C1 | discharge current > I_lim(T, SOC) (§8) | per §8 | open | no | D37 |
 | C2 | charge current > 25 A ⚠️ (charger is 20 A) | 2 s | charger off | yes | NPB-360-12TB |
+| G0b | X2 low with nothing commanded at boot (G0 fails: Q801 short + healthy BQ closes the coil at power-up, no precharge) | at once | log, then RST_SHUT ≥ 1 s, same as E_X2 (found by the simulator 2026-12-03; today only E_X2 asks for SHUTDOWN) | yes | sim/README.md finding 2 |
 | C3 | current ≠ 0 while the state is open (READY/FAULT) | 1 s | E_WELD | yes | S1 |
 | X1 | X2 high while CLOSED | 50 ms | open, E_DROP | yes | R1 |
 | X2 | X2 low while open | 50 ms | RST_SHUT ≥ 1 s after the log | yes | selftest §5 E_X2 |
@@ -93,7 +94,7 @@ Sequence:
 Every trip: log (code, 4 values) **after** the outputs are low, never before.
 
 ## 6. Charging (charger relay)
-Close the relay only when all hold: CLOSED; AC present (GPIO9); every cell NTC between **2 °C** and **50 °C** ⚠️ (UTC 1 °C, OTC 53 °C in OTP); box air (board NTC) under the thermostat limit (**not decided**, main-battery, cooling.md); max cell < 3.55 V ⚠️; no charge fault latched.
+Close the relay only when all hold: CLOSED; AC present (GPIO9); every cell NTC between **2 °C** and **50 °C** ⚠️ (UTC 1 °C, OTC 53 °C in OTP); box air (TH1301) under **45 °C, resume at 40 °C** ⚠️ (main-battery 2026-12-03: converter-cooling limit, not bench-validated); max cell < 3.55 V ⚠️; no charge fault latched.
 - Stop when "full": stack ≥ 14.2 V and |I| < 5 A ⚠️ for 60 s (charger CV 14.2 V, interface §1). Restart only below 13.3 V ⚠️ (no trickle cycling).
 - Relay readback: relay node vs command (R1-style). Mismatch → open both, latched.
 
@@ -110,6 +111,7 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9); every cell NTC b
   - 24 V curve: about 1,000,000 cycles near 0 A, about 100,000 cycles at 400 A. Our pack is ≤ 14.6 V, lower than either curve, so ≤ 400 A breaks should be easier than charted (extrapolation ⚠️).
   - **The chart stops at 400 A.** Breaking 400-500 A is not rated by the datasheet ⚠️. Carry: about 500 A for several hundred seconds with 4/0 (p. 2 carry chart), so carrying the 30 s burst is fine.
   - Rated for current A1(+) → A2(−) only: "There are cases where the contactor will interrupt power in the opposite direction but please contact GIGAVAC to confirm suitability" (p. 3). Charge current (≤ 20 A) flows the other way, so the charger relay opens first (R1b) and the GV14 only breaks charge current as a back-up.
+- **Burst cap = the lower of EVE Table 13 and what the 250 A MRBF main fuse carries** (main-battery 2026-12-03: don't assume 500 A; it is reading the MRBF curve). **Open-command lockout at |I| > 400 A** (or the datasheet value): above the rated break, the fuse does the job.
 - **Proposed method (Q-6):** trip so that the GV14 never has to break more than 400 A: inverter off first (≤ 40 A), then open the GV14 while |I| ≤ 400 A. If |I| > 400 A, wait for it to fall below 400 A or for the burst budget to run out; the MRBF 250 A main fuse is the backstop. ⚠️ needs a fuse-curve check against 500 A / 30 s (main-battery).
 - When SOC is unknown (no coulomb count since boot): use the most conservative row ⚠️.
 
@@ -119,8 +121,8 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9); every cell NTC b
 | Q-1 | Which boot checks may stay not_tested at close (V1 with K1101 DNP; M2 before calibration)? | Chris |
 | Q-2 | Close only by the lid button, never Wi-Fi? | Chris |
 | Q-3 | Clear a latched fault from the web page? | Chris |
-| Q-4 | UV ladder order: firmware off at 2.90 V comes **before** "2.75 inverter off", but with the GV14 open the inverter is already unpowered. Is 2.75 meant for a different case? | main-battery |
+| Q-4 | ~~UV ladder order~~ answered by main-battery 2026-12-03: the 2.75 step was a v14 leftover; interface §1 changes to 2.90 (5 s) → inverter off → GV14 | closed |
 | Q-5 | IMD alarm: block close, open, or warn? | Chris |
 | Q-6 | D37 burst limit: open the GV14 only at ≤ 400 A (rated break), else wait or rely on the 250 A MRBF; or warn only? | Chris (GV14 datasheet read 2026-12-03, §8) |
 | Q-7 | Early LOAD+ measurement for the open-fuse gate given the 189 ms PACK scan | pcb |
-| Q-8 | Thermostat limit on box air for charging | main-battery |
+| Q-8 | ~~Thermostat limit~~ main-battery 2026-12-03: pause 45 °C, resume 40 °C ⚠️ | closed (provisional) |
