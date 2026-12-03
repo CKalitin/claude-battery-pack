@@ -36,7 +36,7 @@ def hexz(x, y, z0, z1, af):
 
 # ======================= materials =======================
 T = 0.063 * IN            # 1.600  5052 sheet: body halves, lid
-PT = 0.125 * IN           # 3.175  6061 front/rear plates
+PT = 0.125 * IN           # 3.175  5052 front/rear plates (MB-22 decost 2026-12-03; was 6061: same stiffness, margins >= 15x)
 EP_T = 0.313 * IN         # 7.950  6061 module end plates
 G10_FLOOR = 0.187 * IN    # 4.750
 G10_FRAME = 0.187 * IN    # 4.750
