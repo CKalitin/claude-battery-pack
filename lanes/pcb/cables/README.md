@@ -95,3 +95,18 @@ Chris:
 
 
 **2026-12-03 (rev F):** inlet Schurter 6162.0010; outlet tab 4.8 × 0.4 → .187 × .020 receptacles; chk_tab checks width AND thickness (planted faults for both); chk_orient refuses a flag whose route exit is along the tab-face normal (TE C-520128: the flag's wire lies in the tab plane, across its width). C15 L/N and C17 inlet PE are listed in FLAG_CONFLICT (blocks release, reported to main-battery): with the 1061 L/N row along x the flag leads can go ±x only. Both +x: L's funnel reaches 9.8 past its tab centreline, N's body starts 4.9 before N's, pitch 14.0 → −0.7 mm clash. Outward (L −x, N +x): 4.2 mm between bodies ⚠️ scaled.
+
+**2026-12-03 (rev G): outlet search, none qualifies; 739W-X2/04 kept + bench pull-test.** Wanted: snap-in NEMA 5-15R, ~24.5 sq cutout, panel range incl. 1.8-2.0 mm, 0.8 mm tabs (6.3 or 4.8 x 0.8) or screw terminals, UL, 15 A 125 V. DigiKey API search 2026-12-03 ("NEMA 5-15R snap-in" and variants, ~70 parts) + maker drawings:
+
+| Part | Maker doc | Cutout | Panel | Terminals | Stock / price (DigiKey API 2026-12-03) | Fails on |
+|---|---|---|---|---|---|---|
+| Qualtek 739W-X2/04 (kept) | drawing rev C 09-14-07 | 24.5 +0.2/0 sq | 0.8-1.8 | 4.8 tab, bronze t = 0.4 | 43,545 / $2.27 | tab 0.4; panel max 1.8 ⚠️ vs coated 1.6; 10 A |
+| Schurter 3-119-049 (NR010) | typ_NR010 datasheet 21.08.2025 p.2-3 | 24.6 x 24.8 (s 1.3-2.0) | 0.8-2.0 | 6.3 x 0.8 QC on LINE only; N/PE IDC 12-14 AWG solid | 0 / $1.53 (3-119-048 all-IDC: 11,151 / $1.39) | N/PE not tabs; UR only |
+| Qualtek 739W-X2/45 | 739wx245 drawing | 24.5 sq | 0.8-2.0 | IDC 14 AWG solid, t = 0.4 | 8,140 / $1.79 | no tabs |
+| Qualtek 738W-X2/03 | drawing rev D 11-13-08 | cross 26 x 22 | 0.8-2.0 | 4.8 tab, t = 0.6 | 21,328 / $1.33 | tab 0.6, cutout |
+| Power Dynamics PD-15-1 | PD-15-1X rev F | cross 18/22, L 24.5-25 | 0.8-2.5 | 4.8 tab, 0.6 typ | 2,300 / $1.20 | tab 0.6, cutout |
+| Power Dynamics PD-515R-6 | drawing 4/14/09 | 31.5 sq | 1.0-1.8 | 6.4 QC (t not dimensioned) | 0 | cutout, panel |
+| Adam Tech NEMA-5-1-B | drawing rev D 8/24/18 | cross 18 x 22 | 0.8-1.6 | 4.7 tab, t = 0.60 | 410 / $1.98 | tab, panel |
+| Interpower 88212100 | drawing rev C 2/13/26 | 27.2 x 19.6 | 0.81-2.00 | QC, size/thickness not dimensioned | 10 / $13.76 | tab unproven, cutout |
+
+Not tried: Kycon, Bulgin, Feller, CUI (no snap-in 5-15R in DigiKey's results); Mouser (blocks automated search); Eaton 49/4067 (QC, but no cutout/panel data in DigiKey). Result: C16 keeps 739W-X2/04 with a BENCH note (pull-test on 0.4 tabs, latch check in the coated lid, 10 A label). Fallback if the pull-test fails: 739W-X2/45 with 14 AWG solid IDC tails (0.8-2.0 panel, 15 A), spliced to C16's 18 AWG.
