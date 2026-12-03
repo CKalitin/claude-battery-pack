@@ -343,7 +343,7 @@ int main(void) {
       pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o; int t_rly = -1, t_gv = -1;
       for (x.now_ms = 1000; x.now_ms < 2000; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
       x.cell_dc[1] = 800; for (int k = 0; k < 400; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0;
-        if (!x.rly_driven) x.current_ma = 0; if (t_rly < 0 && !(o.outs & OUT_CHG_RLY_EN)) t_rly = k; if (t_gv < 0 && !(o.outs & OUT_GV14_EN)) t_gv = k; }
+        if (!x.rly_driven) { x.current_ma = 0; } if (t_rly < 0 && !(o.outs & OUT_CHG_RLY_EN)) t_rly = k; if (t_gv < 0 && !(o.outs & OUT_GV14_EN)) t_gv = k; }
       CHECK("cell at 80 °C while charging: relay first, GV14 >= 20 ms later, E_TEMP (re-review item 8)", t_rly >= 0 && t_gv >= 0 && (t_gv - t_rly) * 10 >= 20 && p.fault == E_TEMP); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
