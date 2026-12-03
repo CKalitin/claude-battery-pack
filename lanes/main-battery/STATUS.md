@@ -2,7 +2,7 @@
 
 Current task: independent review of the lid batch + gold-contact button code (helper running)
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
-Next step: gold-contact button code for pcb; independent review of the lid batch; lid-bond jumper route; answers on MB-21 (burst), MB-22 (ship-to)
+Next step: when the lid review lands: fix, re-run, then post the fresh plain renders (versions/v17-option-d/renders/v17p_0*.jpg) to Chris; wait MB-21, MB-22
 Last result: lid parts (snap-in inlet 6162.0025 with flag FASTONs, outlet 739W-X2/04, lid PE bond stud) full run CLEAN, tag v17-lid-clean
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
