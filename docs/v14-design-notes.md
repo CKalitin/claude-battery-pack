@@ -245,8 +245,8 @@ R4 is resolved: **one board, controls only**. It carries the BQ76952, ESP32, con
 **Power chain:** pack → 2 A fuse → 5 V buck (EN ← BQ76952 REG1) → 3.3 V regulator → ESP32. With the 5 V regulator off, everything is off except the BQ76952 (1 µA) and the IMD divider (4.6 µA).
 
 **Push-button (lid, momentary):**
-- **From SHUTDOWN:** the button pulls TS2 low → the BQ76952 boots → REG1 on → 5 V and 3.3 V up → the ESP32 boots and self-checks (cells, temperatures, IMD). Then precharge → contactor closed → inverter enabled if configured. **One press = pack on.**
-- **When on:** the same button also goes to an ESP32 GPIO. A long press tells the BQ76952 to enter SHUTDOWN, which is pack off.
+- **From SHUTDOWN:** the button pulls TS2 low → the BQ76952 boots → REG1 on → 5 V and 3.3 V up → the ESP32 boots and self-checks (cells, temperatures, IMD). The waking press only wakes and self-tests. **A second short press closes the contactor** (precharge → contactor closed → inverter enabled if configured). (Chris, FW-2, 2026-12-03: "Decision: B"; was "one press = pack on".)
+- **When on:** the same button also goes to an ESP32 GPIO. **Hold 10 s = pack off** (BQ76952 SHUTDOWN). **Hold 3 s while in a fault = clear the fault.** No override of protections from the button (FW-2, Decision B).
 - It must be momentary: TS2 held low during shutdown entry sticks the device in Soft SHUTDOWN.
 
 **Charger wake: DEFERRED (owner, 2026-11-24). Do not rely on the charger for wake.**
