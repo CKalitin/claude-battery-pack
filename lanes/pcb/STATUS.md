@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting: Zep (flex neck/tip confirmation, PCB-7), PCBWay audit T-1P18 + Liam (PCB-18), NextPCB BMS hand-priced parts, main-battery rear-mount inlet issue
+Current task: waiting: Zep (flex neck/tip in writing; flex auto-verified 21:31, not paid), PCBWay audit T-1P18 + Liam, NextPCB BMS hand-priced parts, main-battery post-merge lid lengths
 Blockers: none (all outside parties; tracked in issues)
 Next step: post Zep/PCBWay/NextPCB replies in their issues; confirm lid lengths from main-battery post-merge run
 
-Last result: 22:23 UTC: cables rev Q (55ca2cf): C15+C17 one vendor lid harness with the rear-mount Schurter 6100-3 (Chris MB-23 A)
+Last result: 22:25 UTC checkpoint: no vendor replies yet; cables rev Q (55ca2cf) done
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
