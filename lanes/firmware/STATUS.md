@@ -1,4 +1,4 @@
-Current task: G0b (boot: coil energised uncommanded → BQ SHUTDOWN) implemented, review pending; waiting on pcb facts for the spec
-Blockers: pcb: spec §1-4 facts, I1r REG2 order, GPO subcommand TRM pages
-Next step: one fresh reviewer pass over G0b + spec draft 1 once pcb answers; dashboard review
-Last result: G0b in selftest.c/main.c, sim 66/0 (open-coil model fixed), host 168/0; burst cap 300 A interim (MRBF); dashboard draft 0
+Current task: runtime safety spec draft 1 (pcb facts folded in); waiting on pcb's §1-4 review (later today), then a fresh reviewer over spec + G0b
+Blockers: pcb: spec §1-4 review; CHG_RLY_EN pin typo check
+Next step: fresh reviewer pass (spec draft 1 + G0b code); then phase 3 safety core
+Last result: open-fuse gate redesigned as a band check (sim: healthy 2.4-7.8 V vs open 0 or 12.7 V; blind spot 100 k-1 M leakage, bench); G0b implemented (sim 66/0)
