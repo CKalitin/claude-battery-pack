@@ -1,4 +1,4 @@
-Current task: after the host power cycle (13:04 MST): checkpoint cron present, mutation run 11 re-queued in heavy-run; waiting on Chris (FW-1/2/3) and pcb bench data
-Blockers: none
-Next step: mutation run 11 survivors; bench-gated: gate delay (16d), P3 shunt proof (16c), weld-suspect time (16a)
-Last result: burst cap 300 A / 30 s decided (MB-21, f03bbb7); core 198/0
+Current task: PAUSED by Chris 2026-12-03 ("lets pause firmware and software development work", via ops). All work committed and pushed.
+Blockers: none (paused); FW-2 (lid button) waits on Chris; bench values wait on pcb (16a, 16c, 16d)
+Next step on revival: recreate the checkpoint cron (requests.md row 6); rerun the mutation test via heavy-run (run 11, includes the B1 fix mutants; stopped at the pause); then FW-2 answer, bench-gated items
+Last result: make check all green (core 198, live 14, soc 17, fuzz 6 M steps 0 failures); B1 fix reviewed clean; burst cap 300 A decided (MB-21)
