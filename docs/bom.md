@@ -52,7 +52,7 @@
 | P16 | Wi-Fi antenna (flex, behind the light pipe) + U.FL pigtail ≥ 250 mm | 1 | 10.00 | 10.00 | not chosen (docs/harnesses.md H7) | ⚠️ |
 | P17 | Box-air NTC (10 k, 2-wire lead) | 1 | 3.00 | 3.00 | not chosen | ⚠️ |
 | P18 | Tesla shunt module 1016792-00-C | 1 | 0.00 | 0.00 | owned | ✓ |
-| P19 | M6 316 threaded rod (4 rods cut 327.5 mm from; 1,310 mm needed) | 2 m | 20.30 | 20.30 | Zoro G9463097 (audit 2026-12-03: 1 m was short) | ✓ |
+| P19 | M6 316 threaded rod (4 rods cut 326.3 mm from; 1,305 mm needed) | 2 m | 20.30 | 20.30 | Zoro G9463097 (audit 2026-12-03: 1 m was short) | ✓ |
 | P20 | Side bumpers, stick-on Ø10 × 5.9 (end-plate stops, D52) | 4 | — | 5.00 | not chosen | ⚠️ |
 | P21 | Silicone bumpers on the charger top | 2 | — | 2.00 | not chosen | ⚠️ |
 | P22 | Rubber edge trim feet (U profile for 3.2 mm, 12 mm pieces) | 4 | — | 5.00 | not chosen | ⚠️ |
@@ -67,30 +67,8 @@
 | B2 | Front LED board, no holes, black, assembled | 2 | — | PCBWay (pcb) | ⚠️ |
 | B3 | Sense flex, orange, bare + hand-fitted rings/NTCs | 5 | — | NextPCB re-upload (pcb) | ⚠️ |
 
-## 3. Fastener takeoff (counted from the model, tag `v17-step-clean`)
-| Where | Part | Qty | Note |
-|---|---|---|---|
-| Cell terminals | M6 nuts on the welded studs | 16 | Docan includes nuts |
-| Flex taps | M3 × 5 into the busbar taps | 5 | |
-| Module | M6 rod nuts, all-metal lock | 8 | + 4 rods (P19) |
-| Module | T-nuts in the end plates | 8 | ⚠️ type per end-plate drawing |
-| Module hold-down | M4 screws up through the floor into captive nylocs | 4 | |
-| Deck 1 | M4 F-F hex standoffs **25.5 mm** (25 + 0.5 washer, or 25.4) | 4 | ⚠️ not a stock length. Deck 1 now has Ø10 clearance holes over the 16 stud tips (pass 11 M6) |
-| Deck 1 | M4 screws into those standoffs | 4 | |
-| Deck 1 → bay plate | nylon M4 F-F standoffs 25 mm + nylon M4 top and bottom | 5 + 10 | |
-| Deck 2 | M4 hex posts 50 mm + M4 bottom + nylon M4 top | 4 + 8 | |
-| BMS | M3 hex posts 45 mm; M3 × 10 top (1 metal at H201, 3 nylon), M3 bottom | 4 + 8 | |
-| Charger | M3 (2 foot + 2 side brackets) + nylocs | 4 | brackets are SCS (chg_bracket) |
-| Inverter | screws into its base | 4 | ⚠️ thread per MEAN WELL drawing |
-| Relay | M4 bracket screw | 1 | |
-| Fan | thread-forming fan screws (P5) | 4 | |
-| Front / rear plates | M4 button screws into the body tabs (PEM nuts in the body) | 6 + 6 | + PE stack (screw, star, ring, nut) and IMD stack (same) |
-| LED board | M3 screws, 4 standoffs, 4 × 3 mm spacers | 4 + 4 + 4 | |
-| Lid | M3 into 6 body clinch nuts; panel M3 × 4 into lid clinch nuts | 6 + 4 | clinch nuts are SCS hardware insertion (6 in the body halves, 4 in the lid) ⚠️ not in the SCS price yet |
-| Copper joints | M8 DIN 6921 (node A), M10 flange (5191), M10 hex (2151), M8 hex (node B), M6 hex (foot) | 5 | + nuts: M10 × 2 (one thin), M8 × 2 (node A, node B), M6 × 1. **Blue Sea stud nuts (strap top, 2151 × 2): use the nuts supplied with the blocks** (studs "M8 (5/16\")", pitch unconfirmed ⚠️) |
-| Contactor / SB175 | contactor M8 flanged nuts; SB175 nuts | 2 + 2 | |
-| Cable ties 2.5 mm | | ≈ 25 | |
-⚠️ Lengths are in the model (tower17.py, bay17.py); this table counts them, it is not yet a purchasing list with lengths and grades.
+## 3. Fasteners
+The old count table (tag v17-step-clean) is replaced by §3a below, the single buy list (adversarial review A4, 2026-12-03).
 
 ### Bend direction for the three bent copper parts (audit copper M4)
 SCS takes 2D DXFs and the bend direction is chosen in their 3D preview at checkout; the wrong choice makes a mirror-image part. For bus_pack_pos, bus_pack_neg and strap_main, upload the per-part bent STEP from the model (export it from the assembly STEP, part by part) instead of the DXF, and check the preview against the render. ⚠️ per-part STEP export not yet scripted.
@@ -101,20 +79,23 @@ Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1
 | Joint | Buy | Qty | Note |
 |---|---|---|---|
 | Cell terminals | M6 nuts (Docan supplied) + M6 lock washer | 16 | torque re-derived for M6 ⚠️ |
-| Flex taps into copper | M3 × 5 | 6 | |
+| Flex taps into copper | M3 × 5 | 5 | |
 | Module rods | 2 m M6 316 rod, cut 4 × 326.3 | 1 | front 1.5 mm past the nyloc; rear 1 pitch past the ISO 7042 (swelling float to the rear plate limits it) |
-| Module hold-down | M4 × 20 button + **DIN 439 M4 thin nut (2.2 mm)** + threadlocker | 12 | end-plate pockets fit DIN 439 only (ISO 10511 nyloc is 5 mm) |
+| Module hold-down | M4 × 20 button screws | 4 | into DIN 439 nuts below |
+| End-plate captive nuts (hold-down 4 + deck-1 standoffs 4 + T-nuts 4) | **DIN 439 M4 thin nut (2.2 mm)** + threadlocker; Kapton over the outer pocket windows (pockets are open in x) | 12 | ISO 10511 nyloc is 5 mm and doesn't fit |
 | Deck-1 standoffs | M4 M-F 25 mm + 0.5 mm shim, DIN 439 nut | 4 | 25.5 not stock |
 | Deck-1 / bay / deck-2 bottom screws | M4 × 12 | 4 + 4 + 4 | |
 | Bay / deck-2 top screws | nylon M4 × 10 | 4 + 4 | |
 | Deck-2 posts | nylon M4 F-F 50 + 2 × DIN 125 M4 washer | 4 | washers were in neither model nor BOM |
 | BMS posts bottom | M3 × 8 | 4 | |
-| Charger feet | M3 × 16 + M3 nyloc | 4 | ×12 ended 0.05 mm past the nut |
+| Charger feet | M3 × 14 + M3 nyloc | 2 | 2 mm past the nut (model) |
 | Charger side | M3 × 5 (MEAN WELL max penetration ⚠️) | 4 | |
 | Relay bracket | M4 × 12 + M4 nyloc | 1 | had no nut |
 | PE / IMD stacks | M4 × 12 + star washer + DIN 934 nut | 2 | |
-| Lid to body | M3 × 6 into body clinch nuts | 6 | |
-| Lid panels | **M3 × 8** into lid clinch nuts | 4 | ×4 gave 0.4 mm engagement |
+| Lid to body | M3 × 6 + M3 washer into body clinch nuts (SCS S-M3-0) | 6 | lid skirt holes Ø4.5 float |
+| Front / rear plates | M4 × 8 button + M4 washer into the tapped body tabs (chase threads after powder coat, 1.0 N·m max) | 12 | plate holes Ø5.5 float |
+| PE lug (front +y top) and IMD ring (rear −y top) | M4 × 12 button + washer + star washer + DIN 934 nut, steel | 2 | |
+| Lid panels | **M3 × 8** into lid clinch nuts (SCS S-M3-0) | 4 | ×4 gave 0.4 mm engagement |
 | LED board | M3 × 12 into 10 mm F-F standoff | 4 | |
 | LED standoff → end plate | M3 M-F 10 mm standoff | 4 | joint had no fastener |
 | Node A | DIN 6921 M8 × 20 + washer + DIN 934 | 1 | |

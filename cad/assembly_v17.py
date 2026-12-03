@@ -103,14 +103,14 @@ STEPS = [
     ("8 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board",
         ("deck2", "inverter_nts400p", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
          "plug_cn301", "plug_cn500", "bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "bms_f", "screws_bms", "ring_chassis_bms", "w_ring_chassis_bms",
-         "plug_j7", "w_h3_cn301", "tie_w_h3_cn301", "fan_8015"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
+         "plug_j7", "w_h3_cn301", "tie_w_h3_cn301", "fan_8015", "plug_relay_85", "plug_relay_86"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
     ("9 80 mm fan held against the rear wall; 4 fan screws from outside", ("screws_fan",), UP, 120.0, ""),
     ("11 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
     ("12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
         "lug_neg_inv", "ring_pos_load", "w_ring_load", "nut_2151_inv", "nut_nodeB"), UP, 120.0, ""),
     ("13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna", ("plug_j", "screws_imd", "imd_", "ring_chassis", "w_ring_chassis", "w_h2b",
-        "plug_relay_85", "plug_relay_86", "plug_led", "w_h1", "w_h2_load", "w_h2_gnd", "w_h3", "w_h5", "fuseholder_acsense", "w_h4_led",
+        "plug_led", "w_h1", "w_h2_load", "w_h2_gnd", "w_h3", "w_h5", "fuseholder_acsense", "w_h4_led",
         "w_h6", "w_h7", "tie_shelf", "tie_w_p", "tie_w_h1", "tie_w_h2", "tie_w_h3", "tie_w_h4_led", "tie_w_h5", "tie_acsense"), UP, 80.0, ""),
     ("14 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus",
         "w_h2_bplus", "tie_post_bplus"), UP, 150.0, ""),
@@ -133,7 +133,7 @@ ALLOW = [("w_", ""), ("tie_", ""), ("flex_ccs", ""), ("bs2151_", "bs2151_"), ("b
 
 # A rigid part swept past a placed FLEXIBLE part (wire, flex tail) is a hit unless listed here with how the flexible part is moved aside (audit 2026-12-03 M12).
 # Each entry was judged by hand from the model; unlisted pairs fail.
-FLEX_TAIL = "flex tail riser (at the rear, x -158.85, beside the fan) is bent up and back over the rear plate top edge (lid off) until the BMS step, then let down and plugged (114.8 mm riser, flexible)"
+FLEX_TAIL = "flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)"
 DEFLECT = [("deck1", "flex_ccs", FLEX_TAIL), ("charger_", "flex_ccs", FLEX_TAIL), ("term_chg_", "flex_ccs", FLEX_TAIL), ("relay_", "flex_ccs", FLEX_TAIL),
            ("posts_d2", "flex_ccs", FLEX_TAIL), ("plug_relay", "flex_ccs", FLEX_TAIL), ("deck2", "flex_ccs", FLEX_TAIL), ("bms_", "flex_ccs", FLEX_TAIL),
            ("deck2", "w_p1a", "P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30"),

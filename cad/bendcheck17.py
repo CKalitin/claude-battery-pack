@@ -12,7 +12,7 @@ from ezdxf import path
 from shapely.geometry import Point, LineString
 from shapely.ops import polygonize, unary_union
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAT = {"body_half_A": (1.6, 0.8, 6.0), "body_half_B": (1.6, 0.8, 6.0), "lid": (1.6, 0.8, 6.0), "chg_bracket": (1.6, 0.8, 6.0)}
+MAT = {"body_half_A": (1.6, 0.89, 6.0), "body_half_B": (1.6, 0.89, 6.0), "lid": (1.6, 0.89, 6.0), "chg_bracket": (1.6, 0.89, 6.0)}   # SCS R .035 in
 CU = (3.175, 1.27, 8.0)                                    # t, inside R, min feature-to-bend distance
 def mat(name):
     return MAT.get(name, CU)

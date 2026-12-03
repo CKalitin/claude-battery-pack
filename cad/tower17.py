@@ -144,7 +144,7 @@ LID_GAP = 0.8                                                     # per side; wa
 WL = W + 2 * (T + LID_GAP)
 _D = T + LID_GAP
 LIP_L = 7.7                                                      # SCS min formed flange .303"
-LIP_CUT, LIP_REL = 12.0, 3.0                                     # lip stops 12 mm short of each end, wall cut 3.0 below the lip bend there: the top-tab relief notch is > 6 mm (half die) from the lip bend (audit F1)
+LIP_CUT, LIP_REL = 12.0, 3.3                                     # lip stops 12 mm short of each end, wall cut 3.0 below the lip bend there: the top-tab relief notch is > 6 mm (half die) from the lip bend (audit F1)
 LID_SCREW_X = [XM - 140.0, XM, XM + 140.0]
 c30, s30 = math.cos(math.radians(30)), math.sin(math.radians(30))
 WALL_TOP = H - CNR - _D * s30 + _D * (1 - c30) * c30 / s30 - 0.4     # -0.4: lip tip clears the short (8 mm) lid facet
@@ -184,7 +184,7 @@ FAN_SCREW_YZ = [(FAN_Y + sy * 35.75, FAN_Z + sz * 35.75) for sy in (-1, 1) for s
 FAN_R = 38.0                                                     # fan opening radius: grid holes inside it feed the fan
 PIPE_Z, PIPE_SLOT = ZB + (ROWS_F - 1) * PITCH + 6.6, 3.2         # 303.4
 TAB_H = 8.0                                                         # was 10: top tab 3.3 mm from the 30 deg lip bend (pass 11 M4); M4 tap edge 2.35 mm
-TAB_TAP = 3.3
+TAB_TAP = 3.41                                                    # SCS M4 tap drawn size
 TAB_END = abs(GRID_Y0) - 5.0
 
 FONT = {"W": ["10001", "10001", "10101", "10101", "01010"], "E": ["111", "100", "111", "100", "111"],
@@ -316,7 +316,7 @@ def body_half(side):
         if (y > SEAM_Y) == (side > 0):
             b -= slot_z(x0, x1, y, ZS - 1, Z_FLOOR + 1, 2.25)
     for x in LID_SCREW_X:
-        b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), LID_SCREW_Z, 4.25 / 2)
+        b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), LID_SCREW_Z, 4.30 / 2)
     return b
 
 SB_C = (-32.0, -47.0)                                            # SB175 centre (long axis along x)
@@ -346,7 +346,7 @@ def lid():
     L -= box(SB_C[0] - SB_HOUS[0] / 2 - 1.0, SB_C[0] + SB_HOUS[0] / 2 + 1.0, SB_C[1] - SB_HOUS[1] / 2 - 1.0, SB_C[1] + SB_HOUS[1] / 2 + 1.0, H - 8, H + 1)
     for cc in CONNS.values():
         for (xx, yy) in conn_holes(cc):
-            L -= cyl_z(xx, yy, H - 8, H + 1, 4.25 / 2)
+            L -= cyl_z(xx, yy, H - 8, H + 1, 4.30 / 2)
     for x in LID_SCREW_X:
         for s in (-1, 1):
             L -= cyl_y(x, s * (WL / 2 + 1), s * (WL / 2 - T - 1), LID_SCREW_Z, 4.5 / 2)      # M3 + washer, float (audit F5)

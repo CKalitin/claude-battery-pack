@@ -134,8 +134,8 @@ def body_flat(side):
         sc = u.s_of(seg, z - t.ZS - t.CNR)
         tabs.append((sc - t.TAB_H / 2, sc + t.TAB_H / 2, t.W / 2 - t.TAB_END, t.W / 2 - abs(y), sc))
     tabs.sort()
-    REL_W = 0.8
-    REL_D = 3.0                                             # relief depth past the tab bend line: SCS 5052 .063 .118 in (review pass 11 M4)
+    REL_W = 1.0                                             # was 0.8 = t/2 exactly (adversarial minor)
+    REL_D = 3.3                                             # relief depth past the tab bend line: SCS 5052 .063 .118 in (review pass 11 M4)
     def end_edge(xe, sign):
         pts = []
         xb = xe - sign * o90
@@ -160,7 +160,7 @@ def body_flat(side):
             else:
                 holes.append((xb, s0(y), 4.5))
     for x in t.LID_SCREW_X:
-        holes.append((x, u.s_of(len(oml) - 3, t.LID_SCREW_Z - t.ZS - t.CNR), 4.25))
+        holes.append((x, u.s_of(len(oml) - 3, t.LID_SCREW_Z - t.ZS - t.CNR), 4.30))   # SCS S-M3-0 hole 4.27-4.34
     from shapely.geometry import Polygon as _P, box as _b
     s_lb = u.bends()[-1][0]                                          # lip bend (last)
     op = _P(outline)
@@ -185,7 +185,7 @@ def lid_flat():
         if ax == "n":
             holes.append((x, s_top(y), sx + 0.4)); continue
         slots.append(rect(x - sx / 2 - 0.5, x + sx / 2 + 0.5, s_top(y - sy / 2 - 0.5), s_top(y + sy / 2 + 0.5)))
-        holes += [(hx, s_top(hy), 4.25) for (hx, hy) in t.conn_holes(cc)]
+        holes += [(hx, s_top(hy), 4.30) for (hx, hy) in t.conn_holes(cc)]
     slots.append(rect(t.SB_C[0] - t.SB_HOUS[0] / 2 - 1, t.SB_C[0] + t.SB_HOUS[0] / 2 + 1, s_top(t.SB_C[1] - t.SB_HOUS[1] / 2 - 1), s_top(t.SB_C[1] + t.SB_HOUS[1] / 2 + 1)))
     for x in t.LID_SCREW_X:
         holes.append((x, u.s_of(0, t.LID_SCREW_Z - t.SEAM_Z), 4.5))
