@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: independent review of the lid batch + gold-contact button code (helper running)
+Current task: lid review fixes: outlet moved, inlet 6162.0010, lid bond wire; re-routing lid leads (runs iterating)
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
 Next step: when the lid review lands: fix, re-run, then post the fresh plain renders (versions/v17-option-d/renders/v17p_0*.jpg) to Chris; wait MB-21, MB-22
-Last result: lid parts (snap-in inlet 6162.0025 with flag FASTONs, outlet 739W-X2/04, lid PE bond stud) full run CLEAN, tag v17-lid-clean
+Last result: lid review: 1 blocker (outlet 1.76 mm from bare 5191 stud) + 5 majors, fixes in; outlet now Qualtek 739W-X2/45 (IDC, panel to 2.0) with pcb
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
