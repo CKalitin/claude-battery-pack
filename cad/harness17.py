@@ -259,7 +259,7 @@ def build(solids=True):
     p["pe_ring"] = ring_m
     p["w_pe_barrel"] = cyl_y(xi - 1.9, 62.0, 68.0, z, 2.4)
     to_out = [(xi - 1.9, 62.0, z - 1.5), (165.0, 54.0, 305.0), (162.0, 50.0, 292.0), (154.0, 54.0, 285.0), (148.0, 58.0, 291.0), (153.0, 59.5, LID_IN - t.CONNS["outlet_nema515"][4])]
-    to_in = [(xi - 1.9, 62.0, z + 1.5), (163.0, 56.0, 311.0), (162.5, 40.0, 313.0), (161.0, 30.0, 315.0), (160.0, 20.0, LID_IN - 20.0)]      # to the PE joint (+y end)      # inlet PE flag: tab 10.9 mm +x of the L/N row ⚠️ scaled, exits +y beside the body      # PE flag FASTON, sideways
+    to_in = [(xi - 1.9, 62.0, z + 1.5), (163.0, 56.0, 311.0), (162.5, 40.0, 313.0), (160.0, 32.0, 313.0), (152.5, 26.0, LID_IN - 24.0)]      # to the PE lug behind the body (6100-3, pcb rev Q)      # to the PE joint (+y end)      # inlet PE flag: tab 10.9 mm +x of the L/N row ⚠️ scaled, exits +y beside the body      # PE flag FASTON, sideways
     rec("A3", "PE: inlet -> chassis lug", wire("w_a3_pe_in", to_in, 1.45), lid=True)
     rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True)
     to_bond = [(xi - 1.9, 64.5, z + 4.0), (169.0, 66.0, 326.0), (t.LID_BOND[0], t.LID_BOND[1] + 3.5, LID_IN - 2.5)]   # short: stud beside the PE lug corner
