@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: flex T5 re-route for MB-17 at main-battery's check; PCB-7 waits on Zep and PCBWay; PCB-18 answers Chris's questions; checked 00:55 UTC 3 Dec
-Blockers: Chris: PCB-18, send Zep the BMS and LED order numbers?; main-battery: flex T5 3D run; PCBWay: BMS review
+Current task: flex re-upload to NextPCB (helper); PCB-18 Zep order numbers await Chris
+Blockers: Chris: PCB-18, send Zep the BMS and LED order numbers?; PCBWay: BMS review
 Next step: make flex T5 live and re-plot after main-battery's clean run, re-upload the flex at NextPCB
 
-Last result: Zep 3 Dec 00:48 UTC asked for the order numbers
+Last result: flex T5 live (78776017), main-battery run clean (v17-step-clean), fab re-plotted
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
