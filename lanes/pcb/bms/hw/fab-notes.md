@@ -54,7 +54,7 @@ Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01:
 - No substitutes.
 
 ## Before ordering
-- DRC (refilled, all severities, parity) 0 errors, 0 unconnected, 0 parity, **2 known warnings**: J203 and J206 Mini-Fit 5569-06A2 footprints differ from KiCad's current library copy (board copy kept on purpose; present before the 2026-12-03 changes). `gen/release_check.py bms` passes (BOM/CPL/xlsx, CPL vs board, DNP and paste, Gerber mask webs and copper gaps, hole to copper, the claims below); ERC 0 errors, 1 pin_to_pin warning (U401.38); netlist diff against e08fe8f2: only the X2 and REG1 edits.
+- DRC (refilled, all severities, parity) 0 errors, 0 unconnected, 0 parity, **3 known warnings (lib_footprint_mismatch on J203, J206 and U501; U501 from its local via-mask edit)**: J203 and J206 Mini-Fit 5569-06A2 footprints differ from KiCad's current library copy (board copy kept on purpose; present before the 2026-12-03 changes). `gen/release_check.py bms` passes (BOM/CPL/xlsx, CPL vs board, DNP and paste, Gerber mask webs and copper gaps, hole to copper, the claims below); ERC 0 errors, 1 pin_to_pin warning (U401.38); netlist diff against e08fe8f2: only the X2 and REG1 edits.
 - **Not bounded or bench-only:** design/bench-checks.md (interlock first; OTP is mandatory before the coil can close; IMD calibration).
 - J209 (box NTC connector) is out, confirmed by Chris (via ops, 2026-11-30).
 - Known, accepted: REG1 0.586 mm from +BATT, DDSG 0.326 mm from REG2 at U401, C1203 without its own via, J601 0.55 mm inside the edge, PRE_PUMP and LED_DATA adjacent.
