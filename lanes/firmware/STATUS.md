@@ -1,4 +1,4 @@
-Current task: weld-suspect warning added (d7535c6, display only); mutation run 10 queued behind main-battery's CAD run
+Current task: mutation run 10 in progress (54 done); survivors killed as they appear (5f0f31d + this commit); no new heavy-run jobs until main-battery's CAD run starts (ops)
 Blockers: none
-Next step: mutation run 10 results; pcb plans to review the safety spec; bench-gated: gate delay (16d), P3 shunt proof (16c), weld-suspect time (16a)
-Last result: live 13/0 incl. weld suspect at 16 min / none at 14 min / none after decay; page shows the pack's warnings first
+Next step: finish run 10's survivors; pcb's safety spec review; bench-gated: gate delay (16d), P3 shunt proof (16c), weld-suspect time (16a)
+Last result: core 196/0; two survivors (LOAD+ upper bound at precharge done, wait for a fresh PACK scan) now killed by direct tests
