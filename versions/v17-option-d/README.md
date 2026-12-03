@@ -152,3 +152,4 @@ xvfb-run -a ~/.venvs/cad/bin/python cad/render_tower17_plain.py all
 
 - Assembly sweeps (audit 2026-12-03): rigid parts are now swept against placed wires and the flex too. Each pass of a rigid part past a flexible one is either fixed or listed in `cad/assembly_v17.py` DEFLECT with how the lead is moved aside (flex tail taped upright against the rear plate, P1a fed through the relay opening).
 - Module hold-down: 4 M4 × 20 button screws up from under the shell into DIN 439 thin nuts in the end-plate pockets (threadlocker); drive them with the pack on its side before the decks go in ⚠️ tool access not in the automatic check.
+- Series busbars (MB-22, 2026-12-03): bus_A, bus_B and bus_C are one SendCutSend part ordered ×3. Fit **bus_B turned over** (its sense-tap hole then sits at y 5 of 25 instead of 20); A and C go in as cut.
