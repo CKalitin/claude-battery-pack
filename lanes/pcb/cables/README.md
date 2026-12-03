@@ -122,6 +122,10 @@ Not tried: Kycon, Bulgin, Feller, CUI (no snap-in 5-15R in DigiKey's results); M
 - **Lengths ⚠️:** stranded 210 incl. the 150 lid loop, tails 60; routes 150 / 30 are estimates until main-battery sends A2 for the IDC outlet.
 - **Checks:** chk_fit now knows solid vs stranded (terminal `cond`; IDC solid-only, TE 2-520128-2 flag stranded-only per C-520128 note) and mixed-gauge splices (`mix`). New planted faults: stranded 14 AWG into the IDC, 18 AWG into the IDC, 18 AWG in the 14-16 side, 14 AWG in the 18-22 side, 6 wires in the G splice, solid wire in the TE flag. The FASTON tab/orientation plants that used the old outlet tab now use the relay tab and a planted straight route. Dense sheets (7+ rows) get a smaller note font. The 739W-X2/04 BENCH pull-test is gone with the /04.
 
+## Pending: who solders the mains inlet (Chris, MB-23)
+
+C15 and C17 rev O/P (inlet end stripped and tinned, Chris solders the snap-in 6162.0005) is option B of MB-23. If he picks A (inside-mount Schurter 6100-3, main-battery tag v17-rear-inlet), C15 + C17 become one vendor lid harness with the inlet soldered, booted, hipot and pull-tested; lengths come from main-battery's merged model.
+
 ## 2026-12-03 rev P: C15 L/N from v17-lid4
 
 main-battery tag v17-lid4 (3f69143, clean run): A1 now ends in the L/N joints, route 117.8 (was 120.6 to the inlet face + 11.2 / 25.2 straight-line gaps). L 350 → 320, N 340 → 320 (117.8 + 50 → 170 + 150 lid loop). The last few mm to each eyelet are inside the joint block, covered by the 6 mm strip. Other lid lengths unchanged.
