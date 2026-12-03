@@ -243,10 +243,10 @@ def copper_flats(lines):
     zf = b.ZF
     leg_h = zf + t.CU - t.Z_P1
     o = CRI + t.CU
-    foot = (2.7 + t.CU - (-18.0)) - o
+    foot = (2.7 + t.CU - (-16.8)) - o
     legs = leg_h - 2 * o
     top = (41.0 - 2.7) - o
-    y0 = -18.0
+    y0 = -16.8                                                 # = model; -18.0 made the real foot hit the GV14 on lift-out (found by the full run 2026-12-03)
     y1 = y0 + foot + BA_CU + legs + BA_CU                    # where the flat top run starts
     s = rface(136.5, 151.5, y0, y1 + top) + rface(114.0, 136.5, y1 + top - 17.0, y1 + top)
     s -= Pos(b.FOOT[0], b.FOOT[1]) * Circle(3.2)

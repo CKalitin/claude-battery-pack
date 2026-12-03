@@ -91,7 +91,7 @@ def bay_copper():
     p["bus_mod_in"] = ib
     z1 = ZF + CU
     st = box(114.0, 151.5, 24.0, 41.0, ZF, z1) + box(136.5, 151.5, 2.7, 41.0, ZF, z1)   # 15 wide: 18.5 hit the GV14 on the service lift-out (audit copper M5 open: bench temperature test at 175 A)
-    st += box(136.5, 151.5, 2.7, 2.7 + CU, Z_P1, z1) + box(136.5, 151.5, -18.0, 2.7 + CU, Z_P1, Z_P1 + CU)
+    st += box(136.5, 151.5, 2.7, 2.7 + CU, Z_P1, z1) + box(136.5, 151.5, -16.8, 2.7 + CU, Z_P1, Z_P1 + CU)
     st -= cyl_z(*ST_MAIN, ZF - 1, z1 + 1, 4.3) + cyl_z(*FOOT, Z_P1 - 1, Z_P1 + CU + 1, 3.2)
     p["strap_main"] = st
     return p
