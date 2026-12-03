@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
             if (prev_outs & OUT_GV14_EN && ep != EP_LOADJUMP) in.load_mv = in.stack_mv - span(0, 150);
             /* button: close presses only when READY (a short press while active is an off press, main.c); off presses in their episode */
             in.close_press = p.state == PC_READY && chance(20);
-            in.off_press = ep == EP_OFF && chance(5);
+            in.off_press = ep == EP_OFF && chance(p.state == PC_CLOSED ? 30 : 5);   /* more presses while closed (re-review m2) */
             if (p.state == PC_FAULT && chance(3)) pc_clear(&p);
             before = p.state;
             const pc_out_t o = pc_step(&p, &in); checks++;

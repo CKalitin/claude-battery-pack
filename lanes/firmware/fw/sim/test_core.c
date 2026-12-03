@@ -387,6 +387,9 @@ int main(void) {
       pc_in_t x = {.now_ms = 500, .sample_ok = true, .cell_mv = {3300, 3660, 3300, 3300}, .stack_mv = 13560, .load_mv = 13500, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1};
       pc_out_t o = pc_step(&p, &x);
       CHECK("PRECHARGE, a cell at 3.66 V: aborted to READY without a latch, GV14 never driven", p.state == PC_READY && !(o.outs & OUT_GV14_EN) && p.fault == E_NONE); }
+    { pc_t p; pc_init(&p); p.state = PC_CLOSING; p.t_state = 0; p.t_hv = 0;   /* re-review m1: CLOSING time is not counted as over-voltage time */
+      pc_in_t x = {.now_ms = 600, .sample_ok = true, .cell_mv = {3300, 3500, 3300, 3300}, .stack_mv = 13400, .load_mv = 13400, .shunt_ok = true, .selftest_ok = true, .x2_low = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1};
+      pc_step(&p, &x); CHECK("CLOSING with every cell under 3.65 V keeps the B1 timer at now", p.t_hv == 600); }
     /* 20. D2 LOAD_P bleed fitted (pcb, rev C hand-fit) */
     { pc_t p; pc_init(&p); pc_bus_charged(&p, 0);   /* mutation run 9 survivor: an off press that aborts a close must count as an open for the D2 1 s rule */
       pc_in_t x = {.now_ms = 10000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 0, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1, .loadp_bleed = true, .x2_low = false};

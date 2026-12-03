@@ -192,6 +192,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; }
         break;
     case PC_CLOSING:                                           /* §4 step 4: pump on ≥ 20 ms after GV14_EN, then off */
+        if (in->sample_ok) { int mx = 0; for (int i = 0; i < 4; i++) if (in->cell_mv[i] > mx) mx = in->cell_mv[i]; if (mx < PC_HV_MV) p->t_hv = now; }   /* B1 counts real time at >= 3.65 V only (re-review m1) */
         if (dt >= PC_X2_DRIVE_MS && !in->x2_low) { fault(p, E_CLOSE, "coil not driven after GV14_EN", now); return o; }
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; } break; }
         o.outs = OUT_GV14_EN;
