@@ -1,11 +1,11 @@
-# Cable assemblies for NextPCB (rev B, 2026-12-03)
+# Cable assemblies for NextPCB (rev D, 2026-12-03)
 
-**Budget quote only: no length is final.** Status: 0 ready, 10 provisional, 6 blocked, C01 not ordered.
+**Budget quote only: no length is final.** Status: 0 ready, 13 provisional, 3 blocked (C04, C10, C11), C01 not ordered.
 
 - `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
   - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
   - `python make_sheets.py`: release bundle; refused (exit 2) while any cable is PROV, OPEN, BLOCKED or unverified.
-  - Every run first plants one fault per check and proves it fires (selftest), then runs the checks; any failure stops the run (exit 1). Checks: terminal fit (AWG and insulation OD, both ends), current vs wire and terminal, one tolerance per wire (a note that disagrees with the Length column fails), W3 on the unfused taps, ring hole vs stud, mains wire >= 300 V + HIPOT note + LV separation, upload gate.
+  - Every run first plants one fault per check and proves it fires (selftest), then runs the checks; any failure stops the run (exit 1). Checks: terminal fit (AWG and insulation OD, both ends), current vs wire and terminal, one tolerance per wire (a note that disagrees with the Length column fails), W3 on the unfused taps, minimum length vs route, ring hole vs stud, FASTON receptacle size vs the part's tab (cited per tab), mains wire >= 300 V + HIPOT note + LV separation, upload gate.
 - Every sheet carries REV, date, git short hash (+mod if uncommitted) and a hash of make_sheets.py. Bump `REV` on every change.
 - **Length datum** (on every sheet): housing mating face; ring hole centre; ferrule tip; FASTON receptacle tip; part leads as supplied (fan: where the lead leaves the body, vendor trims).
 - **Tolerance:** the Length column governs; default +10/-0. B+ 135 -0/+5, LOAD+ 110 +0/-5, AC_SENSE 150 +0/-5.
@@ -23,16 +23,16 @@
 | C04 | GV14 coil, J4 | Vendor terminates the part's own leads | Blocked | GV14 consigned, or its lead gauge and insulation OD; 225 mm slack |
 | C05 | Relay + AC sense, J6 | Custom; AC_SENSE plain 22-18 AWG receptacle on C10's piggyback tab | Provisional | Lengths; fit beside 85/86; receptacle MPNs |
 | C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | Provisional | Length |
-| C07 | Lid button, J8 | Custom | Blocked | Button part and terminals |
+| C07 | Lid button, J8 | Custom; leads soldered to the E-Switch PV1F240SS lugs, no receptacles; switch vendor-bought or consigned | Provisional | ⚠️ Final switch MPN (silver vs gold PV1F240SSG, main-battery); lug wire range unread |
 | C08 | LED board, J5 | Custom (nearest to a standard cable: 2×2 Mini-Fit Jr both ends, 1:1) | Provisional | 140 mm (layout A) |
 | C09 | Inverter fan (80 mm, D54) | Vendor trims the fan's UL1007 26 AWG 300 mm leads to 110 and crimps XH | Provisional | Fan consigned or vendor-bought |
 | C10, C11 | P1a, P1b charger + | Custom; C10 carries TE 62253-2 piggyback (14-10 AWG) on relay 30 | Blocked | FASTON A rating at 20 A, relay position (review pass 10), charger terminal range |
 | C12 | P2 charger − | Custom | Provisional | Charger terminal wire range |
 | C13 | P3 inverter + | Custom, UL3321 10 AWG (OD <= 4.45 for PP45), M8 flag ring | Provisional | Length (review pass 10 wants about +25 mm) |
 | C14 | P4 inverter − | Custom | Provisional | TB1 check on the unit |
-| C15 | A1 mains in | Custom: short, C13 to lid tabs | Blocked | Lid inlet part |
-| C16 | A2 mains out | Custom | Blocked | Lid outlet part; length |
-| C17 | A3 earth bonds | Custom | Blocked | Lid parts; how two earths share a tab |
+| C15 | A1 mains in | Custom: Schurter 6162.0025 inlet L/N 6.3 × 0.8 tabs (TE 2-520184-2) to the C13; PE wire ends in the C17 PE splice | Provisional | L-com C13 18 AWG fit; lengths |
+| C16 | A2 mains out | Custom: CN500 to Qualtek 739W-X2/04 4.8 mm tabs (TE 2-520194-2); FG shares a 16-14 AWG .187 receptacle with C17 | Provisional | ⚠️ outlet tab thickness (not dimensioned); length (pass 10 bend) |
+| C17 | A3 earth bonds + lid PE bond | Custom: M4 chassis ring (2 wires), closed-end PE splice by the inlet (C15 PE, inlet-tab pigtail, chassis wire, lid bond), M3 ring on the lid flush stud | Provisional | ⚠️ pigtail 80 / lid bond 70 estimated (route not modelled); splice and ring MPNs |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what Zep means by "charger cables" | Not a design | — |
 | — | Antenna coax | **Buy** a U.FL pigtail ≥ 250 mm | Not a harness | — |
 | — | SB175, sense flex | Not cables | — | — |
@@ -63,7 +63,7 @@ main-battery:
 4. Wire gauge for CN301: 22 AWG (H3 says 20; the XH crimp stops at 22).
 5. Fan: SameSky 80 mm, 2 leads, UL1007 26 AWG 300 +/- 10 mm; the vendor trims to 110 (W1 bars only Chris). harnesses.md H6 should say so.
 6. Relay position and 90° receptacles for P1a/P1b; piggyback fit.
-7. Lid inlet, outlet and button part numbers; mains sleeve; earth joints.
+7. ~~Lid inlet, outlet and button part numbers; earth joints~~ (rev D). Still open: final button code (silver/gold), mains sleeve, the lid-bond route in the model.
 8. Charger screw-terminal wire range and V+/V− order.
 
 Chris:
@@ -83,3 +83,10 @@ Chris:
 **2026-12-03 (main-battery review pass 11):** B+ (C02, J3-2) ordered 135 mm -0/+5 incl. ring (worst 140 + 35.0 board copper = 175 <= 178; 142 left only 1 mm on a toleranced length). Rings on Blue Sea 5191/2151 studs (C02 B+ and LOAD+, C11, C13) are 5/16" (M8) hole rings; Blue Sea "M8 (5/16\")", pitch unconfirmed (likely 5/16-18 UNC), nuts are Blue Sea's own. A3 earth (290 / 300) and H2b chassis (150) lengths unchanged: the top screw row moved only 2.0 mm (z 310.35), well inside their slack (main-battery 3 Dec).
 
 **2026-12-03, rev B (cable DFM review):** one tolerance per wire, length datums, UL style per wire, Mini-Fit OD 1.30-3.10 (was the stale 1.85), PP45 10 AWG OD <= 4.45, piggyback moved to P1a, ring spec (insulated nylon, tinned Cu, closed barrel; 90 deg = flag ring), C16 outlet must have QC tabs (else 14 AWG), earth rings on bare metal or a serrated washer, C17 16-14 AWG M4 ring for 2 x 18, HIPOT note on C15-C17, C09 unblocked, BOM lid terminals split per cable, C01 out of the bundle, scripted checks. The B+ "142" and "<= 140" figures above are superseded by 135 -0/+5.
+
+**2026-12-03, rev D (lid parts, main-battery docs/lid-parts.md):** C07, C15, C16, C17 unblocked (now provisional).
+- Inlet **Schurter 6162.0025**: L/N/PE quick-connect 6.3 × 0.8 mm, panel s = 2 mm (Schurter typ 6010 datasheet dated 01.10.2025, p. 5 Variants, config 6010-X-9990-A-4200 ✓; UL/CSA 15 A 250 VAC p. 1). Mate TE 2-520184-2.
+- Outlet **Qualtek 739W-X2/04**: "4.8 TAB FASTON" (Qualtek drawing rev C, 09-14-07; 10 A 125 VAC). ⚠️ Tab thickness not dimensioned; contact strip t = 0.4 mm in the parts list: 0.8 mm (folded) assumed, measure before crimping (a 0.5 mm tab needs a .020 receptacle). Mate TE 2-520194-2.
+- Button **E-Switch PV1F240SS** (main-battery's brief called it APEM; the part and datasheet are E-Switch PV1, 8.27.2025): terminal code 2 = solder. Leads soldered, heat-shrunk, no receptacles. ⚠️ MPN may become the gold-contact PV1F240SSG.
+- New **lid PE bond** (audit F4): third tail on the PE splice, 18 AWG green/yellow, M3 ring on the PEM FH-M3-10 flush stud at (118, 0) inside the lid. ⚠️ Length 70 estimated (route not modelled).
+- New check **FASTON size vs part tab**: every receptacle names its tab (TAB_SRC, cited), sizes must match; planted faults: 6.3 receptacle on the 4.8 outlet tab, 4.8 on the 6.3 inlet tab, unnamed tab, uncited tab; plus a 7-wire PE splice for the fit check. An unverified tab thickness blocks release.
