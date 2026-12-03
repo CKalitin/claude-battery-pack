@@ -32,3 +32,5 @@ copper: nothing yet.
 - harness17: extend A1 (to L/N eyelets: N +11.2, L +25.2), C15 PE breakout (+6.8), A2/outlet PE to the -y splices (+22.2/+25.5), inlet PE to its eyelet (+11.3); tell pcb (rev N flags)
 - GV14 stud joints (hwbom review J14): relieve the G10 bay plate around the 2 GV14 studs (~Ø19) so nut + DIN 6796 disc bear on copper, not G10; check stud engagement (stud ends 2.5 mm past the nut) and contactor-mounting.md stack; full run
 - Fan: SameSky CFM-80CF datasheet rev 1.04 p.5: holes Ø4.5±0.3 (model Ø4.3), flange 3.0 mm, M5 self-tapping pan head 0.74 N·m: update fan model + torque.md
+
+## Status 2026-12-04: done since: LV set widened, bond loop documented, /04 text fixed, w_a1_pe modelled, GV14 relief, fan Ø4.5 + torque. Still open: A2/outlet-PE paths to the -y splices (pcb flags 22.2/25.5, 6.8), gold button (no stock; rev D wetting cap), tool checks for ~70 fasteners.

@@ -21,7 +21,7 @@ Formula for calculated rows: T = K·F·d, K = 0.2 (dry ⚠️; plated or greased
 | Charger terminal block | screw type unread | – | **unknown** ⚠️ | MEAN WELL sheet to read before assembly |
 | C13 cord clamps, relay bracket screw | – | – | **unknown** ⚠️ | not read |
 | MEAN WELL case screws (charger, inverter) | M3 / M4 | – | **hand-snug, and max penetration unread** ⚠️ | a long screw can hit the electronics: read the sheet |
-| Fan: 4 thread-forming fan screws from outside into the fan frame (D54; replaced M3 × 22 into a tapped plate) | M5-class thread-forming ⚠️ part not chosen | – | **snug, 0.5 N·m** ⚠️ | plastic frame: strip risk |
+| Fan: 4 × #12 × 3/8" (or M5 × 10) thread-forming pan head from outside into the fan's Ø4.5 holes (MB-24 S9) | M5 class | 0.74 N·m (SameSky CFM-80CF rev 1.04 p.5) | **0.7 N·m** | plastic frame: snug, don't strip |
 | LED standoffs, decks, posts | nylon M3 / M4 | – | **finger tight + ¼ turn** | nylon; no torque tool |
 | BMS H202–H204 | nylon M3 × 10 | – | **finger tight + ¼ turn** | H201 metal with the chassis ring: 0.5 N·m ⚠️ |
 | Lid, plates (M3 / M4 into tapped or clinch nuts) | M3 / M4 | – | **0.5 / 1.2 N·m** ⚠️ | generic for steel into aluminium, not from SCS |
