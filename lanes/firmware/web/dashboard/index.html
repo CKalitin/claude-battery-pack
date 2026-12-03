@@ -18,7 +18,7 @@
 @media (prefers-color-scheme: light){:root{
   --bg:#f4f3f0; --panel:#ffffff; --line:#d9d8d3; --text:#141417; --dim:#55555c; --faint:#6a6a72;
   --red:#c0122a; --red-soft:rgba(192,18,42,.10); --warn:#b86b00;
-  --track:#ecebe7; --ring:#e6e5e0; --axis:#b9b8b2; --bar-a:#3a3a40; --bar-b:#1c1c20; --old:#76767e; --chart-txt:#55555c; --chart-line:#d9d8d3;}}
+  --track:#ecebe7; --ring:#e6e5e0; --stale-bg:#1c1c20; --stale-fg:#f4f3f0; --axis:#b9b8b2; --bar-a:#3a3a40; --bar-b:#1c1c20; --old:#76767e; --chart-txt:#55555c; --chart-line:#d9d8d3;}}
 *{box-sizing:border-box;margin:0}
 html,body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body{min-height:100vh;padding:28px clamp(16px,4vw,56px) 40px}
@@ -26,6 +26,7 @@ body{min-height:100vh;padding:28px clamp(16px,4vw,56px) 40px}
 header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:28px}
 .brand{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
 .brand b{color:var(--text);font-weight:600}
+body.fault .state{color:var(--red)}
 .state{display:flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);transition:background .4s}
 .dot.live{background:var(--red);box-shadow:0 0 0 0 var(--red-soft);animation:pulse 2.4s infinite}
@@ -80,12 +81,14 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 canvas{width:100%;height:120px;display:block}
 .alert{display:none;border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:15px;line-height:1.45}
 .alert.show{display:block}
-.alert.fault{background:var(--red);color:#fff}.alert.warn{background:#f0a63a;color:#111}.alert.stale{background:#e9e7e2;color:#111}
+.alert.fault{background:var(--red);color:#fff}.alert.warn{background:#f0a63a;color:#111}.alert.stale{background:var(--stale-bg,#e9e7e2);color:var(--stale-fg,#111)}
 .alert b{letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-right:8px}
 .alert small{display:block;margin-top:6px;font-size:13px;opacity:.9}
 /* a fault or stale data takes red off everything that normally means "running" */
 body.fault .ring .fill,body.stale .ring .fill{stroke:var(--axis)}
 body.fault .node.on,body.stale .node.on{background:none;border-color:var(--line);color:var(--dim)}
+body.fault .node.alarm{background:var(--red);border-color:var(--red);color:#fff;animation:blink 1.2s infinite}
+.t.hot .v{color:var(--red)}.t.cold .v{color:var(--cold)}
 body.stale .num,body.stale .node span,body.stale footer{color:var(--old)}
 body.stale .sub{visibility:hidden}body.stale .bar i,body.stale canvas{opacity:.25}
 footer{margin-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:12px}
@@ -146,6 +149,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;gap:16px;flex-
 // Units: api.md. Current + = discharge (out of the pack). Nothing on this page can close the contactor: only the lid button can (spec §4 guard 7).
 const $ = id => document.getElementById(id);
 const MOCK = new URLSearchParams(location.search).has("mock");
+if (MOCK) document.querySelector(".brand").insertAdjacentHTML("beforeend", ' · <b style="color:var(--warn)">SIMULATED DATA</b>');   /* review 3 */
 const ARC = 414.7, hist = [], STALE_MS = 3000, FETCH_MS = 2000;
 const num = v => typeof v === "number" && isFinite(v);
 const fx = (v, n) => num(v) ? v.toFixed(n) : "\u2014";
@@ -180,7 +184,7 @@ function banner(kind, head, text, sub) {
 function render(d) {
   const fault = d.fault && typeof d.fault === "object" ? d.fault : null;
   document.body.classList.toggle("fault", !!fault);
-  const live = !fault && (d.state === "CLOSED" || d.state === "CHARGING");
+  const live = !fault && d.contactor === true && num(d.v) && num(d.i) && (d.state === "CLOSED" || d.state === "CHARGING");   /* a near-empty frame must not look live (review 3) */
   $("dot").className = "dot" + (live ? " live" : "");
   $("state").textContent = String(d.state || "?").toLowerCase();
   const known = d.soc_known === true && num(d.soc);
@@ -189,7 +193,7 @@ function render(d) {
   document.querySelector(".ring svg").style.visibility = known ? "" : "hidden";
   $("arc").style.strokeDashoffset = known ? ARC * (1 - Math.min(1, Math.max(0, d.soc))) : ARC;
   const full = dur(d.full_s), left = dur(d.runtime_s);
-  $("runtime").textContent = fault ? "" : !known ? (d.state === "CHARGING" ? "pack voltage \u00b7 charging" : "pack voltage \u00b7 charge level not estimated yet") : d.state === "CHARGING" ? (full ? `charging \u00b7 ${full} to full` : "charging") : (left ? `${left} left` : "\u00a0");
+  $("runtime").textContent = fault ? "" : !known && V0 == null ? "no voltage reading" : !known ? (d.state === "CHARGING" ? "pack voltage \u00b7 charging" : "pack voltage \u00b7 charge level not estimated yet") : d.state === "CHARGING" ? (full ? `charging \u00b7 ${full} to full` : "charging") : (left ? `${left} left` : "\u00a0");
   const I = num(d.i) ? d.i : null, V = num(d.v) ? d.v : null;
   $("pw").textContent = I != null && V != null ? Math.abs(V * I).toFixed(0) : "\u2014";
   $("volt").textContent = fx(V, 2);
@@ -218,12 +222,22 @@ function render(d) {
   node("n-ac", d.ac === true, d.ac === true ? "present" : d.ac === false ? "none" : "\u2014");
   const tri = (v, on, off) => v === true ? on : v === false ? off : "\u2014";   /* not reported = dash, never "off" (review 2 M1) */
   node("n-chg", d.charger_relay === true, tri(d.charger_relay, "on", "off"));
-  node("n-ctr", d.contactor === true, tri(d.contactor, "closed", "open"));
+  node("n-ctr", d.contactor === true, fault && d.contactor === true ? "STILL CLOSED" : tri(d.contactor, "closed", "open"));
+  $("n-ctr").classList.toggle("alarm", !!fault && d.contactor === true);   /* a fault with the contactor still closed is the worst case: loud, never dimmed (review 3) */
   node("n-inv", d.inverter === true && d.contactor === true, d.contactor === false ? "off" : tri(d.inverter, "on", "off"));
 
   const T = d.temps || {}, tc = Array.isArray(T.cell) ? T.cell : [];
-  $("temps").innerHTML = tc.map((t, k) => `<div class="t"><div class="v num">${fx(t, 1)}</div><div class="k">NTC ${k + 1}</div></div>`).join("")
-    + `<div class="t"><div class="v num">${fx(T.board, 1)}</div><div class="k">BOARD</div></div>`;
+  /* warnings before the pack's own trips (pack_core.h: cells 60 °C / -20 °C, board 70 °C, charging 2-50 °C) (review 3) */
+  const W_HOT = 55, W_COLD = -15, W_BOARD = 65, CHG_LO = 2, CHG_HI = 50, lowMv = num(d.cell_low_mv) ? d.cell_low_mv : 2950;
+  const tcl = t => !num(t) ? "" : t >= W_HOT ? " hot" : t <= W_COLD || (d.state === "CHARGING" && t < CHG_LO) ? " cold" : "";
+  $("temps").innerHTML = tc.map((t, k) => `<div class="t${tcl(t)}"><div class="v num">${fx(t, 1)}</div><div class="k">NTC ${k + 1}</div></div>`).join("")
+    + `<div class="t${num(T.board) && T.board >= W_BOARD ? " hot" : ""}"><div class="v num">${fx(T.board, 1)}</div><div class="k">BOARD</div></div>`;
+  const warn = [], tv = tc.filter(num);
+  if (cells) cells.forEach((c, k) => { if (c * 1000 < lowMv) warn.push(`cell group ${k + 1} at ${(c * 1000).toFixed(0)} mV, under the ${lowMv} mV limit`); });
+  if (tv.some(t => t >= W_HOT)) warn.push(`cell temperature ${Math.max(...tv).toFixed(1)} °C (pack stops at 60 °C)`);
+  if (num(T.board) && T.board >= W_BOARD) warn.push(`board ${T.board.toFixed(1)} °C (pack stops at 70 °C)`);
+  if (tv.some(t => t <= W_COLD)) warn.push(`cell temperature ${Math.min(...tv).toFixed(1)} °C (pack stops at -20 °C)`);
+  if (d.state === "CHARGING" && tv.some(t => t < CHG_LO || t > CHG_HI)) warn.push(`charging outside ${CHG_LO}-${CHG_HI} °C`);
 
   if (fault) {
     const since = num(fault.since) ? ` \u00b7 since ${fault.since <= (num(d.t) ? d.t : 0) ? (d.t - fault.since < 60 ? Math.round(d.t - fault.since) + " s" : dur(d.t - fault.since)) : "just now"}${fault.since <= (num(d.t) ? d.t : 0) ? " ago" : ""}` : "";
@@ -232,7 +246,8 @@ function render(d) {
   } else if (d.selftest && d.selftest.state === "fail") {   /* a failed self-test that has not latched still blocks a close: say so (review 2 M4) */
     banner("warn", "SELF-TEST FAILED", d.selftest.first ? `first failed check: ${d.selftest.first}` : "a boot check failed",
       "the contactor will not close until it passes \u00b7 details at /status");
-  } else banner(null);
+  } else if (warn.length) banner("warn", "CHECK THE PACK", warn[0], warn.slice(1).join(" \u00b7 ") || "the pack will act on its own at its limits");
+  else banner(null);
   $("lim").textContent = num(d.limit_a) ? `discharge limit ${d.limit_a} A` : "";
   $("st").textContent = `self-test ${(d.selftest && d.selftest.state) || "?"}` + (d.selftest && d.selftest.first ? ` (${d.selftest.first})` : "") + (d.imd && d.imd.calibrated ? "" : " \u00b7 insulation monitor not calibrated");
   if (I != null && V != null) { hist.push(V * I); if (hist.length > 600) hist.shift(); draw(); }
@@ -240,7 +255,8 @@ function render(d) {
 
 function stale(why) {
   document.body.classList.add("stale"); $("dot").className = "dot"; $("state").textContent = "no data";
-  banner("stale", "No data", lastChange ? `since ${clock(lastChange)}. Every value below is old.` : "The pack has not answered yet.", why);
+  const lf = lastGood && lastGood.fault && typeof lastGood.fault === "object" ? ` \u00b7 last seen fault: ${String(lastGood.fault.code || "FAULT")}` : "";   /* keep a fault visible when the link drops (review 3) */
+  banner("stale", "No data", lastChange ? `since ${clock(lastChange)}. Every value below is old.` : "The pack has not answered yet.", why + lf);
   ["n-ac", "n-chg", "n-ctr", "n-inv"].forEach(id => $(id).className = "node");
 }
 
@@ -269,11 +285,11 @@ async function tick() {
     let d;
     if (MOCK) d = mock();
     else { const ac = new AbortController(), to = setTimeout(() => ac.abort(), FETCH_MS);
-      try { const r = await fetch("/api/live", {cache: "no-store", signal: ac.signal}); if (!r.ok) throw new Error("HTTP " + r.status); d = await r.json(); } finally { clearTimeout(to); } }
-    if (!d || typeof d !== "object") throw new Error("bad frame");
+      try { const r = await fetch("/api/live", {cache: "no-store", signal: ac.signal}); if (!r.ok) { const e = new Error("pack error HTTP " + r.status); e.pack = true; throw e; } d = await r.json(); } finally { clearTimeout(to); } }
+    if (!d || typeof d !== "object") { const e = new Error("bad reply from the pack"); e.pack = true; throw e; }
     if (d.t !== lastT) { lastT = d.t; render(d); lastChange = Date.now(); lastGood = d; document.body.classList.remove("stale"); }   /* fresh only once it rendered (review 2) */
     else why = "the pack answers but its data stopped changing";
-  } catch (e) { why = e.name === "AbortError" ? "no answer within 2 s" : e instanceof SyntaxError ? "bad reply from the pack" : "pack not reachable (Wi-Fi?)"; }
+  } catch (e) { why = e.name === "AbortError" ? "no answer within 2 s" : e.pack ? e.message : e instanceof SyntaxError ? "bad reply from the pack" : "pack not reachable (Wi-Fi?)"; }
   if (Date.now() - lastChange > STALE_MS) stale(why);
   setTimeout(tick, 1000);
 }
