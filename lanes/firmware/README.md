@@ -32,7 +32,7 @@ Pins: `lanes/pcb/bms/design/parts/esp32-pinmap.md`. The fw README audited all 29
 
 ## 2. What exists
 
-### 2a. Code in `fw/` (C99 and ESP-IDF 5.5; about 1,300 lines)
+### 2a. Code in `fw/` (C99 and ESP-IDF 5.5; about 850 lines of code, 1,080 with the host test)
 | Part | Files | State |
 |---|---|---|
 | Boot self-test (selftest-spec rev B: B0-B2, G0-G4, C0-C4, P1-P4, L1, P4L, V1, I1r, R1, S1, M1, M2) | `selftest/selftest.[ch]` | **host-tested**: 168 checks, 103 mutants, 4 survive (judged redundant or equivalent) |
@@ -92,7 +92,7 @@ The boot self-test is all that exists. **There is no firmware that runs the pack
 | # | Missing | Safety? | Notes |
 |---|---|---|---|
 | M1 | **Runtime safety spec** (draft 0 started: `fw/spec/runtime-safety.md`, unreviewed): state machine (SLEEP → BOOT_TEST → READY → PRECHARGE → CLOSED → FAULT), close and open rules, cell limits, fault table | **yes** | selftest-spec covers the boot test only |
-| M2 | Contactor close sequence: precharge → LOAD+ check (incl. bench gate 16, open F202) → close → verify X2 and current | **yes** | B31 override |
+| M2 | Contactor close sequence: precharge → LOAD+ check (incl. bench-checks row 16, open F202) → close → verify X2 and current | **yes** | B31 override. **Today's self-test fails bench-checks row 16:** P3 can't see an open F202 (the simulator shows LOAD+ full in 10 ms with F202 open) |
 | M3 | Cell limits in firmware: 2.90 V off, 2.75 V inverter off, OV and temperature, charge inhibit < 2 °C, burst and continuous current per D37 (EVE Tables 12-13) | **yes** | ⚠️ how firmware limits current: it can only open the GV14 or turn the inverter off; the SB175 DC out has no other limiter |
 | M4 | ALERT as an interrupt + BQ fault decode + latch and re-qualify | **yes** | stub above |
 | M5 | Charger control: relay closes only with GV14 closed, AC present, T > 2 °C, not full, box air under the thermostat limit | **yes** | interface §2; thermostat limit not decided ⚠️ |
