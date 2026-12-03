@@ -26,9 +26,9 @@ static pc_out_t rig_loop(rig_t *g, bool close, bool off) {
     for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i];
     for (int i = 0; i < 5; i++) x.cell_dc[i] = (int)(g->s.cell_temp_c[i < 4 ? i : 3] * 10);
     pc_out_t o = pc_step(&g->p, &x);
-    g->h.set(g->h.ctx, OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN, false); if (o.outs) g->h.set(g->h.ctx, o.outs, true);
+    pc_apply(&g->h, o);                                                   /* the same writer the ESP32 uses */
     if (o.pump_kick) { g->h.set(g->h.ctx, OUT_PUMP_RUN, true); g->kicks++; if (o.pump_ms) g->s.pump_until_ms = g->s.now_ms + o.pump_ms; }
-    if (o.inv_off) { if (g->h.inv_command) g->h.inv_command(g->h.ctx, false); g->inv_offs++; if (g->inv_cuts_load) g->s.load_a = 0; }
+    if (o.inv_off) { g->inv_offs++; if (g->inv_cuts_load) g->s.load_a = 0; }
     if (o.outs & OUT_GV14_EN) g->gv14_hi_ms += 10;
     if ((o.outs & OUT_GV14_EN) && (o.outs & OUT_Q901)) g->overlap_ms += 10;
     if (o.outs & OUT_Q901) { g->q901_ms += 10; if (g->q901_ms > g->max_q901_ms) g->max_q901_ms = g->q901_ms; } else g->q901_ms = 0;

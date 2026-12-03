@@ -251,3 +251,10 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
     }
     return o;
 }
+
+void pc_apply(const st_hal_t *h, pc_out_t o) {
+    const uint8_t own = OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN, off = (uint8_t)(own & ~o.outs), on = (uint8_t)(own & o.outs);
+    if (off) h->set(h->ctx, off, false);
+    if (on) h->set(h->ctx, on, true);
+    if (o.inv_off && h->inv_command) h->inv_command(h->ctx, false);
+}

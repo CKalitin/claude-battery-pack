@@ -47,6 +47,7 @@ typedef struct { uint8_t outs; bool pump_kick; bool inv_off; uint16_t pump_ms; }
 
 void pc_init(pc_t *p);
 pc_out_t pc_step(pc_t *p, const pc_in_t *in);
+void pc_apply(const st_hal_t *h, pc_out_t o);   /* writes GV14_EN, Q901, CHG_RLY_EN (releases first, never toggles a held output) and the inverter-off command; the pump burst (pump_kick, pump_ms) is the caller's */
 const char *pc_state_name(pc_state_t s);
 bool pc_clear(pc_t *p);
 void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge (P3) has just charged LOAD+: treat like an open, so guard 6 doesn't read it as a weld for 60 s */           /* long press while FAULT: back to READY only (a new close still needs a press and the full guard) */
