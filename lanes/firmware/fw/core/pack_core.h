@@ -18,6 +18,7 @@ typedef struct {
     bool shunt_ok; int current_ma;  /* + = discharge */
     bool x2_low;                    /* coil drive node low = coil driven (NOT contact state) */
     bool bq_dsg_fault;              /* st_bq_class == ST_BQ_DSG_FAULT, or unreadable */
+    bool bq_any;                    /* any Safety Status A/B/C bit, or Alarm Status not yet cleared: guard 2 refuses a close */
     int cell_dc[5], board_dc;       /* temperatures, 0.1 °C: 3 BQ NTCs + NTC4/5 on the cells, TH1301 on the board. Invalid (open/short) must be passed as PC_T_BAD */
     int soc_pct;                    /* 0-100, or -1 = unknown (no coulomb count since boot): the most conservative row */
     bool k1101_fitted;              /* inverter-remote relay present: C1/U1 turn the inverter off first (R1b); rev C: false (R1c) */
@@ -30,7 +31,7 @@ typedef struct {
     uint32_t t_state, t_last_open, t_pump;
     bool ever_opened, retried;
     int drop_scans; uint32_t t_drop;
-    uint32_t t_uv, t_hot, t_cold, t_over, t_weld; bool uv_on, hot_on, cold_on, over_on, weld_on;
+    uint32_t t_uv, t_hot, t_over, t_weld; bool uv_on, hot_on, over_on, weld_on;
     uint32_t t_prev; double burst_as2;               /* C1 budget used, A²·s above the continuous limit */
     st_code_t pending; bool pending_latch;   /* why the inverter-off step runs */
     const char *why;                /* last refusal or trip reason, for /status */
@@ -50,7 +51,7 @@ void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge 
 #define PC_GATE_LO_MV      1000
 #define PC_GATE_HI_GAP_MV  2000
 #define PC_PRE_DONE_GAP_MV 1000
-#define PC_PRE_TIMEOUT_MS  500
+#define PC_PRE_TIMEOUT_MS  600      /* > PC_GATE_WAIT_MS so a fresh scan can call it done; R911 at a dead bus 17.4 W × 0.6 s = 10.5 J ≤ 10.7 J (power-train.md §9) */
 #define PC_PUMP_REARM_MS   40
 #define PC_OPERATE_MS      20
 #define PC_CONFIRM_MS      600      /* ≥ 3 PACK scans after the pump stops */
@@ -72,7 +73,9 @@ void pc_bus_charged(pc_t *p, uint32_t now);   /* the boot self-test's precharge 
 #define PC_BURST_S         30
 #define PC_OVER_MS         1000     /* above the burst limit this long: open */
 #define PC_BREAK_MAX_A     400      /* GV14 break chart ends here: C1 waits for |I| ≤ 400 A (Q-6 proposal) */
-#define PC_INV_OFF_MS      100      /* ⚠️ inverter input current falls after remote-off: bench */
+#define PC_INV_OFF_MS      100
+#define PC_BREAK_WAIT_MS   10000    /* > 400 A: wait at most this long, then open (MRBF 250 A: 500 A opens in about 10 s) ⚠️ spec §8 */
+#define PC_X2_DRIVE_MS     5        /* coil drive low within 5 ms of GV14_EN (§4 step 4) */      /* ⚠️ inverter input current falls after remote-off: bench */
 #define PC_WELD_MS         1000     /* C3 */
 int pc_burst_limit_a(int t_min_dc, int soc_pct);   /* min(2 × 105 A × C_MAP(T, SOC), 300 A) */
 #endif

@@ -102,6 +102,7 @@ void sim_step(pack_sim_t *s, int ms) {
             double rpar = pre ? PRE_R_OHM * s->load_bleed_ohm / (PRE_R_OHM + s->load_bleed_ohm) : s->load_bleed_ohm;
             double vss = pre ? s->pack_v * s->load_bleed_ohm / (PRE_R_OHM + s->load_bleed_ohm) : 0;
             s->load_v = vss + (s->load_v - vss) * exp(-0.001 / (cap * rpar));
+            s->load_v -= s->bus_idle_a * 0.001 / cap; if (s->load_v < 0) s->load_v = 0;   /* constant-current load on the bus */
         }
         /* pack current */
         double i = 0;

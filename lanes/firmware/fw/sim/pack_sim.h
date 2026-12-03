@@ -30,6 +30,7 @@ typedef struct {
     double load_a;                  /* demanded discharge current when the bus is up, A (+ = discharge) */
     double load_cap_f;              /* bus capacitance on LOAD+, F (SIM-TBD, pcb: <= 4.7 mF) */
     double load_bleed_ohm;          /* LOAD+ bleed with the contactor open, ohm (SIM-TBD) */
+    double bus_idle_a;              /* current the load (inverter idle) draws from LOAD+ while the contactor is open, A (SIM-TBD, default 0) */
     int ac_present;
     int button;
 

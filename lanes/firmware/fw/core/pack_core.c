@@ -17,16 +17,20 @@ static void fault(pc_t *p, st_code_t c, const char *why, uint32_t now) {
 
 void pc_bus_charged(pc_t *p, uint32_t now) { opened(p, now); }
 
+/* Long-press clear (§7). Never E_X2 (§8b: power cycle only). The caller must also clear the self-test report (st_clear_checked) and run st_boot again:
+   until it passes, selftest_ok is false and guard 1 refuses every close (core review M4). Timers and the retry/pending state start fresh. */
 bool pc_clear(pc_t *p) {
-    if (p->state != PC_FAULT) return false;
-    p->fault = E_NONE; p->why = "cleared"; p->state = PC_READY; return true;
+    if (p->state != PC_FAULT || p->fault == E_X2) return false;
+    uint32_t lo = p->t_last_open; bool eo = p->ever_opened;
+    pc_init(p); p->t_last_open = lo; p->ever_opened = eo; p->why = "cleared"; return true;
 }
 
 /* EVE PBRI-LF105-D06-01 rev E Table 13 (30 s pulse MAP), points quoted in docs/cells.md: 3C at 25-60 °C from 30 % SOC, 2.82C at 20 °C, 2.18C at 0 °C, 1.5C at 20 % SOC.
-   Between and below those points this takes the next LOWER quoted value; below 0 °C, under 20 % SOC and with SOC unknown the values are guesses on the safe side ⚠️ (full table not in the repo) */
+   and 0.75C at 10 % SOC. Between points this takes the next LOWER quoted value. Below 0 °C (1C) and under 10 % SOC (0.75C) are guesses ⚠️ (full table not in the repo).
+   SOC unknown: the most conservative quoted row, 0.75C (spec §8). Continuous: 175 A (SB175), not derated by Table 12 (not in the repo) ⚠️ (core review M3) */
 static int cmap_x100(int t_dc, int soc) {
     int c = t_dc >= 250 ? 300 : t_dc >= 200 ? 282 : t_dc >= 0 ? 218 : 100;        /* < 0 °C: 1C ⚠️ */
-    int s = soc < 0 ? 150 : soc >= 30 ? 300 : soc >= 20 ? 150 : 100;              /* unknown: the 20 % row ⚠️; < 20 %: 1C ⚠️ */
+    int s = soc < 0 ? 75 : soc >= 30 ? 300 : soc >= 20 ? 150 : 75;               /* < 20 %: the 10 % row 0.75C; unknown: the same, most conservative */
     return c < s ? c : s;
 }
 int pc_burst_limit_a(int t_min_dc, int soc) { int a = 2 * 105 * cmap_x100(t_min_dc, soc) / 100; return a < PC_BURST_CAP_A ? a : PC_BURST_CAP_A; }
@@ -56,7 +60,7 @@ static pc_out_t begin_open(pc_t *p, const pc_in_t *in, st_code_t code, bool latc
 static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool *weld) {
     *skip_gate = *weld = false;
     if (!in->selftest_ok) return "self-test not passed";
-    if (in->bq_dsg_fault) return "BQ safety status";
+    if (in->bq_dsg_fault || in->bq_any) return "BQ safety status not clear";
     if (!in->sample_ok) return "no BQ sample";
     for (int i = 0; i < 4; i++) if (in->cell_mv[i] < PC_CELL_LO_MV || in->cell_mv[i] > PC_CELL_HI_MV) return "cell outside 3.00-3.60 V";
     if (in->stack_mv < PC_MIN_STACK_MV) return "stack under 10.5 V";
@@ -70,7 +74,7 @@ static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool
     return NULL;
 }
 
-pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
+static pc_out_t step(pc_t *p, const pc_in_t *in) {
     pc_out_t o = {0, false, false}; const uint32_t now = in->now_ms, dt = now - p->t_state;
     const bool active = p->state != PC_READY && p->state != PC_FAULT;
     const double step_s = p->t_prev && now > p->t_prev ? (now - p->t_prev) / 1000.0 : 0; p->t_prev = now;
@@ -79,6 +83,18 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
     if (active && p->state != PC_OPENING && p->state != PC_INV_OFF) {
         if (in->bq_dsg_fault) { fault(p, E_BQ, "BQ discharge-side fault (B1)", now); return o; }
         if (!in->sample_ok) { fault(p, E_SPI, "BQ sample lost", now); return o; }
+        if (!in->selftest_ok) { fault(p, E_BOOT, "close no longer allowed (self-test report latched)", now); return o; }   /* R1, core review M5 */
+        if (!in->shunt_ok) { fault(p, E_SHUNT, "shunt lost", now); return o; }
+        if (p->state != PC_CLOSED) {                           /* before CLOSED (core review M6): an off press aborts, temperatures act at once */
+            const char *w; if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); return o; }
+            if (in->off_press) { p->why = "button off during close"; if (p->state == PC_CLOSING) { go(p, PC_OPENING, now); } else go(p, PC_READY, now); return o; }
+        }
+    }
+    if (p->state == PC_FAULT) {                                /* C3 in FAULT too: a weld escalates over another latch (spec §5) */
+        bool flow = in->shunt_ok && (in->current_ma > PC_IDLE_MA || in->current_ma < -PC_IDLE_MA);
+        if (flow && !p->weld_on) { p->weld_on = true; p->t_weld = now; } else if (!flow) p->weld_on = false;
+        if (p->weld_on && p->fault != E_WELD && p->fault != E_X2 && now - p->t_weld >= PC_WELD_MS && now - p->t_last_open >= PC_WELD_MS) { p->fault = E_WELD; p->why = "current with everything open while faulted (C3)"; }
+        return o;
     }
 
     switch (p->state) {
@@ -103,8 +119,9 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
             else { fault(p, E_PRE_OPEN, in->load_mv <= PC_GATE_LO_MV ? "open-fuse gate: LOAD+ did not hold charge" : "open-fuse gate: LOAD+ jumped to B+ (no bus capacitance)", now); return o; }
         }
         break;
-    case PC_PRECHARGE:                                         /* §4 step 3 */
-        if (in->load_mv >= in->stack_mv - PC_PRE_DONE_GAP_MV) { go(p, PC_CLOSING, now); o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
+    case PC_PRECHARGE:                                         /* §4 step 3. "Done" only from a PACK scan that started after precharge began (≥ 2 × 189 ms): an older value may show a bus
+                                                                  the load has since drained (core review BLOCKER 1) */
+        if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - PC_PRE_DONE_GAP_MV) { go(p, PC_CLOSING, now); o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
         if (dt >= PC_PRE_TIMEOUT_MS) {
             if (!p->retried) { p->retried = true; go(p, PC_PRECHARGE, now); }   /* one retry per press (R911 ≤ 2 × 10.7 J) */
             else { fault(p, E_PRE, "precharge time-out twice", now); return o; }
@@ -113,15 +130,14 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
         if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; }
         break;
     case PC_CLOSING:                                           /* §4 step 4: pump on ≥ 20 ms after GV14_EN, then off */
+        if (dt >= PC_X2_DRIVE_MS && !in->x2_low) { fault(p, E_CLOSE, "coil not driven after GV14_EN", now); return o; }
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; } break; }
-        if (!in->x2_low) { fault(p, E_CLOSE, "coil not driven after GV14_EN", now); return o; }
         o.outs = OUT_GV14_EN;
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close", now); return o; }
-        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->cold_on = p->over_on = false; }
+        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; }
         break;
     case PC_CLOSED:
         o.outs = OUT_GV14_EN;
-        if (!in->shunt_ok) { fault(p, E_SHUNT, "shunt lost while closed", now); o.outs = 0; return o; }
         if (in->off_press) { go(p, PC_OPENING, now); o.outs = 0; p->why = "button off"; break; }
         if (!in->x2_low) { if (dt >= PC_X1_MS && now - p->t_pump >= PC_X1_MS) { fault(p, E_DROP, "coil drive released while closed (X1)", now); o.outs = 0; return o; } }
         else p->t_pump = now;                                  /* t_pump reused as "X2 last seen low" while CLOSED */
@@ -149,13 +165,17 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
                 return begin_open(p, in, E_NONE, false, "discharge current over the limit (C1)");
         }
         break;
-    case PC_INV_OFF:                                           /* GV14 stays closed while the inverter stops, or while |I| > 400 A */
-        o.outs = OUT_GV14_EN;
+    case PC_INV_OFF: {                                         /* GV14 stays closed while the inverter stops, or while |I| > 400 A. Every trip that opens
+                                                                  at once still does (§8; core review M2): B1, link, shunt, self-test, X1, temperature */
+        o.outs = OUT_GV14_EN; const char *w;
         if (in->bq_dsg_fault) { fault(p, E_BQ, "BQ discharge-side fault (B1)", now); o.outs = 0; return o; }
-        if (!in->sample_ok || !in->shunt_ok) { fault(p, in->sample_ok ? E_SHUNT : E_SPI, "link lost while opening", now); o.outs = 0; return o; }
-        if ((dt >= PC_INV_OFF_MS || !in->k1101_fitted) && in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000) { go(p, PC_OPENING, now); o.outs = 0; }
-        else if (dt >= PC_BURST_S * 1000) { go(p, PC_OPENING, now); o.outs = 0; p->why = "over 400 A for 30 s: opening anyway (MRBF is the backstop) ⚠️"; }
-        break;
+        if (!in->sample_ok || !in->shunt_ok || !in->selftest_ok) { fault(p, !in->sample_ok ? E_SPI : !in->shunt_ok ? E_SHUNT : E_BOOT, "link or self-test lost while opening", now); o.outs = 0; return o; }
+        if (!in->x2_low) { fault(p, E_DROP, "coil drive released while opening (X1)", now); o.outs = 0; return o; }
+        if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); o.outs = 0; return o; }
+        bool low = in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000;
+        if ((dt >= PC_INV_OFF_MS || !in->k1101_fitted) && low) { go(p, PC_OPENING, now); o.outs = 0; }
+        else if (dt >= PC_BREAK_WAIT_MS) { go(p, PC_OPENING, now); o.outs = 0; p->why = "over 400 A for 10 s: opening anyway (the MRBF opens 500 A in about 10 s) ⚠️"; }
+        break; }
     case PC_OPENING:                                           /* coil drive must release within 50 ms */
         if (!in->x2_low) { opened(p, now); if (p->pending_latch) { st_code_t q = p->pending; fault(p, q, p->why, now); } else go(p, PC_READY, now); p->pending = E_NONE; p->pending_latch = false; break; }
         if (dt >= PC_X1_MS) {
@@ -165,6 +185,18 @@ pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
         break;
     case PC_FAULT: default: break;                             /* everything low; pc_clear() needs the caller's long-press rules (§7) */
     }
-    if (p->state == PC_FAULT) o.outs = 0, o.pump_kick = false;
+    return o;
+}
+
+/* Outputs follow the state, whatever path set them (R2; core review fix 2026-12-03: a fault found in CLOSING once returned GV14_EN high for that loop).
+   READY, OPENING and FAULT drive nothing; only the closing states may hold GV14_EN; precharge only before CLOSED. */
+pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
+    pc_out_t o = step(p, in);
+    switch (p->state) {
+    case PC_READY: case PC_OPENING: case PC_FAULT: o.outs = 0; o.pump_kick = false; break;
+    case PC_PRE_GATE: case PC_PRE_WAIT: case PC_PRECHARGE: o.outs &= OUT_Q901; break;
+    case PC_CLOSED: case PC_INV_OFF: o.outs &= OUT_GV14_EN; o.pump_kick = false; break;
+    case PC_CLOSING: default: o.outs &= OUT_GV14_EN | OUT_Q901; break;
+    }
     return o;
 }
