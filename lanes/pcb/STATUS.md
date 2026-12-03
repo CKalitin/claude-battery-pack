@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-19 cart review running; BMS needs NextPCB's own review (DFM) before it goes back to Chris; PCB-16 renders reviewed and posted
+Current task: PCB-19 waits on NextPCB pricing the BMS parts; flex tip thickness needs NextPCB's written confirmation before paying (will need Chris's OK for any message)
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
 Next step: on Chris's word, draft the Liam ask; watch PCBWay's rev C BMS quote
 
-Last result: NextPCB BMS ASA10 554.39 + 4 hand lines, LED ASA11 292.67, 14-27 wd, 2 assembled
+Last result: cart review: all 7 uploaded files match the repo; PCB-16 reviewed renders posted
 
 ## Notes
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
