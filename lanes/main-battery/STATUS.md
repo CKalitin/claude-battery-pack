@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: MB-22: black powder coat on both plates being re-quoted (helper); lid review 4 running; PCB-16 LED views sent to pcb
+Current task: lid clean at v17-lid4; helper checking ways to keep the inlet mains joints vendor-made, then an issue for Chris
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
-Next step: fix lid review 4 findings; post the lid batch + renders to Chris; post MB-22 decost list and apply the safe savings
-Last result: PCB-16 renders fixed (nylon posts, M-F standoffs, labels) and sent to pcb; MB-22 hand-work question open
+Next step: mains-solder issue for Chris (after the helper); post the lid batch + renders once settled
+Last result: MB-22 decided (Matte Black plates, cart $1,908.70); lid review 4 fixes CLEAN (3f69143)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
