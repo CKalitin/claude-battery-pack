@@ -73,7 +73,7 @@ header{display:flex;justify-content:space-between;align-items:baseline;margin-bo
 canvas{width:100%;height:120px;display:block}
 .alert{display:none;border-radius:14px;padding:16px 20px;margin-bottom:20px;font-size:15px;line-height:1.45}
 .alert.show{display:block}
-.alert.fault{background:var(--red);color:#fff}.alert.stale{background:#e9e7e2;color:#111}
+.alert.fault{background:var(--red);color:#fff}.alert.warn{background:var(--warn);color:#111}.alert.stale{background:#e9e7e2;color:#111}
 .alert b{letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-right:8px}
 .alert small{display:block;margin-top:6px;font-size:13px;opacity:.9}
 /* a fault or stale data takes red off everything that normally means "running" */
@@ -176,15 +176,17 @@ function render(d) {
   $("dot").className = "dot" + (live ? " live" : "");
   $("state").textContent = String(d.state || "?").toLowerCase();
   const known = d.soc_known === true && num(d.soc);
-  $("soc").textContent = known ? Math.round(d.soc * 100) : "\u2014"; $("soc").insertAdjacentHTML("beforeend", "<small>%</small>");
+  const V0 = num(d.v) ? d.v : null;   /* no charge estimate yet: the hero is the pack voltage, never a % that looks measured (review 2 M2) */
+  $("soc").textContent = known ? Math.round(d.soc * 100) : V0 != null ? V0.toFixed(2) : "\u2014"; $("soc").insertAdjacentHTML("beforeend", `<small>${known ? "%" : V0 != null ? "V" : ""}</small>`);
+  document.querySelector(".ring svg").style.visibility = known ? "" : "hidden";
   $("arc").style.strokeDashoffset = known ? ARC * (1 - Math.min(1, Math.max(0, d.soc))) : ARC;
   const full = dur(d.full_s), left = dur(d.runtime_s);
-  $("runtime").textContent = fault ? "" : !known ? "charge level unknown" : d.state === "CHARGING" ? (full ? `charging \u00b7 ${full} to full` : "charging") : (left ? `${left} left` : "\u00a0");
+  $("runtime").textContent = fault ? "" : !known ? (d.state === "CHARGING" ? "pack voltage \u00b7 charging" : "pack voltage \u00b7 charge level not estimated yet") : d.state === "CHARGING" ? (full ? `charging \u00b7 ${full} to full` : "charging") : (left ? `${left} left` : "\u00a0");
   const I = num(d.i) ? d.i : null, V = num(d.v) ? d.v : null;
   $("pw").textContent = I != null && V != null ? Math.abs(V * I).toFixed(0) : "\u2014";
   $("volt").textContent = fx(V, 2);
   $("amp").textContent = I == null ? "\u2014" : Math.abs(I).toFixed(1);
-  const dir = I == null || Math.abs(I) < 0.05 ? "idle" : I > 0 ? "out" : "in";
+  const dir = I == null ? "" : Math.abs(I) < 0.05 ? "idle" : I > 0 ? "out" : "in";
   $("pwk").textContent = "Power " + dir; $("ampk").textContent = "Current " + dir;
 
   const cells = Array.isArray(d.cells) && d.cells.length === 4 && d.cells.every(num) ? d.cells : null;
@@ -201,18 +203,22 @@ function render(d) {
 
   const node = (id, on, txt) => { $(id).className = "node" + (on ? " on" : ""); $(id).querySelector("span").textContent = txt; };
   node("n-ac", d.ac === true, d.ac === true ? "present" : d.ac === false ? "none" : "\u2014");
-  node("n-chg", d.charger_relay === true, d.charger_relay === true ? "on" : "off");
-  node("n-ctr", d.contactor === true, d.contactor === true ? "closed" : "open");
-  node("n-inv", d.inverter === true && d.contactor === true, d.inverter === true && d.contactor === true ? "on" : "off");
+  const tri = (v, on, off) => v === true ? on : v === false ? off : "\u2014";   /* not reported = dash, never "off" (review 2 M1) */
+  node("n-chg", d.charger_relay === true, tri(d.charger_relay, "on", "off"));
+  node("n-ctr", d.contactor === true, tri(d.contactor, "closed", "open"));
+  node("n-inv", d.inverter === true && d.contactor === true, d.contactor === false ? "off" : tri(d.inverter, "on", "off"));
 
   const T = d.temps || {}, tc = Array.isArray(T.cell) ? T.cell : [];
   $("temps").innerHTML = tc.map((t, k) => `<div class="t"><div class="v num">${fx(t, 1)}</div><div class="k">NTC ${k + 1}</div></div>`).join("")
     + `<div class="t"><div class="v num">${fx(T.board, 1)}</div><div class="k">BOARD</div></div>`;
 
   if (fault) {
-    const since = num(fault.since) ? ` \u00b7 since ${dur(Math.max(60, (num(d.t) ? d.t : 0) - fault.since)) || ""} ago` : "";
+    const since = num(fault.since) ? ` \u00b7 since ${fault.since <= (num(d.t) ? d.t : 0) ? (d.t - fault.since < 60 ? Math.round(d.t - fault.since) + " s" : dur(d.t - fault.since)) : "just now"}${fault.since <= (num(d.t) ? d.t : 0) ? " ago" : ""}` : "";
     banner("fault", String(fault.code || "FAULT"), String(fault.text || ""),
       (fault.id ? `rule ${fault.id}` : "") + since + (fault.latched ? " \u00b7 latched: clears only with a long press on the lid button, after the cause is fixed" : " \u00b7 clears by itself when the cause goes"));
+  } else if (d.selftest && d.selftest.state === "fail") {   /* a failed self-test that has not latched still blocks a close: say so (review 2 M4) */
+    banner("warn", "SELF-TEST FAILED", d.selftest.first ? `first failed check: ${d.selftest.first}` : "a boot check failed",
+      "the contactor will not close until it passes \u00b7 details at /status");
   } else banner(null);
   $("lim").textContent = num(d.limit_a) ? `discharge limit ${d.limit_a} A` : "";
   $("st").textContent = `self-test ${(d.selftest && d.selftest.state) || "?"}` + (d.selftest && d.selftest.first ? ` (${d.selftest.first})` : "") + (d.imd && d.imd.calibrated ? "" : " \u00b7 insulation monitor not calibrated");
@@ -247,9 +253,9 @@ async function tick() {
     else { const ac = new AbortController(), to = setTimeout(() => ac.abort(), FETCH_MS);
       try { const r = await fetch("/api/live", {cache: "no-store", signal: ac.signal}); if (!r.ok) throw new Error("HTTP " + r.status); d = await r.json(); } finally { clearTimeout(to); } }
     if (!d || typeof d !== "object") throw new Error("bad frame");
-    if (d.t !== lastT) { lastT = d.t; lastChange = Date.now(); lastGood = d; document.body.classList.remove("stale"); render(d); }
+    if (d.t !== lastT) { lastT = d.t; render(d); lastChange = Date.now(); lastGood = d; document.body.classList.remove("stale"); }   /* fresh only once it rendered (review 2) */
     else why = "the pack answers but its data stopped changing";
-  } catch (e) { why = e.name === "AbortError" ? "no answer within 2 s" : String(e.message || e); }
+  } catch (e) { why = e.name === "AbortError" ? "no answer within 2 s" : e instanceof SyntaxError ? "bad reply from the pack" : "pack not reachable (Wi-Fi?)"; }
   if (Date.now() - lastChange > STALE_MS) stale(why);
   setTimeout(tick, 1000);
 }
