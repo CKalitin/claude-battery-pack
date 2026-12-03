@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: overnight DFM: all fixes live (cables REV B, flex 8d907a96, BMS 1adaebb3, LED b6aedb2c); adversarial pass running; then main-battery summary and NextPCB re-uploads
+Current task: overnight DFM done; summary sent to main-battery for its morning issue
 Blockers: Liam: PCBWay BMS sponsorship; review agent: PCB-19
-Next step: adversarial pass over all three, then per-item summary to main-battery; re-upload BMS, LED and flex at NextPCB
+Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
-Last result: cables W3 conductor rule + min-length check (6343c6b): 9 wires too short, lengths with main-battery; adversarial fixes running; checked 08:55 UTC
+Last result: DFM audit: all fixes live and re-checked (no blocker/major), lanes/pcb/dfm-2026-12-03.md
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
