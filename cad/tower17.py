@@ -324,8 +324,8 @@ SB_HOUS = (55.6, 25.4)
 # lid connectors: name: (x, y, sx, sy, depth below the lid inside face, clinch-nut axis)
 CONN_HOLE = 7.5
 CONNS = {
-    "inlet_iec_c14": (141.0, 0.0, 20.0, 27.5, 34.0, "s"),       # Schurter 6162.0025 snap-in (2.0 mm panel: coated 1.6 lid is 1.7-1.85), cutout 27.5 x 20, 28 deep + 90 deg flag 6.3 FASTONs (34; straight ones put the leads 4.8 mm from the strap) (docs/lid-parts.md)
-    "outlet_nema515": (141.0, 42.0, 24.5, 24.5, 40.0, "s"),     # Qualtek 739W-X2/04 snap-in, cutout 24.5 x 24.5, ~30 deep + 4.8 FASTONs; panel 0.8-1.8 mm ⚠️ coated lid at the top of that range
+    "inlet_iec_c14": (141.0, 0.0, 29.6, 19.4, 34.0, "s"),       # Schurter 1061 6162.0010 snap-in, panel 1.6-2.0 (coated lid 1.70-1.85), cutout 29.6 x 19.4, E 28.9 + flag FASTONs; turned so L/N sit side by side along x and both flags exit +y (lid review M2/M3)
+    "outlet_nema515": (147.5, 42.0, 24.5, 24.5, 40.0, "s"),   # x 147.5: >= 6 mm from the 5191 output stud tip and the strap-top nut (lid review B1; was 1.76 mm at x 141)     # Qualtek 739W-X2/04 snap-in, cutout 24.5 x 24.5, ~30 deep + 4.8 FASTONs; panel 0.8-1.8 mm ⚠️ coated lid at the top of that range
     "pushbutton": (-120.0, -47.0, 19.0, 19.0, 30.0, "n"),       # E-Switch PV1F240SS, leads soldered (no receptacles: keeps 30 mm)
 }
 
@@ -344,7 +344,7 @@ def lid():
         if cc[5] == "n":
             L -= cyl_z(x, y, H - 8, H + 1, sx / 2 + 0.2)
             continue
-        g = 0.1 if cc[5] == "s" else 0.5                            # snap-in: maker's cutout + 0.1 (coat closes it 0.1-0.25)
+        g = 0.15 if cc[5] == "s" else 0.5                           # snap-in: maker's cutout +0.2/-0 is the window; cut +0.3 so 0.10-0.25 of coat leaves >= nominal (lid review M1)
         L -= box(x - sx / 2 - g, x + sx / 2 + g, y - sy / 2 - g, y + sy / 2 + g, H - 8, H + 1)
     L -= cyl_z(*LID_BOND, H - 8, H + 1, 1.5)                                                  # FH-M3 stud hole 3.0 ⚠️ PEM table from memory
     L -= box(SB_C[0] - SB_HOUS[0] / 2 - 1.0, SB_C[0] + SB_HOUS[0] / 2 + 1.0, SB_C[1] - SB_HOUS[1] / 2 - 1.0, SB_C[1] + SB_HOUS[1] / 2 + 1.0, H - 8, H + 1)

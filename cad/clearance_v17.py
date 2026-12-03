@@ -34,7 +34,7 @@ FRONT_WIRES = ("w_h4_led", "w_h7_coax", "w_a3_pe", "w_pe_barrel", "tie_w_a3")   
 REAR_WALL = ("flex_strip", "flex_ccs", "fan_8015", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b")                                              # rear-wall hardware behind x -156
 LID_TOP = ("panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
 MODULE = ("cell_", "g10_spacers", "module_endplates", "rods", "rodnuts", "tnuts", "g10_floor", "mylar_", "rail_neg", "rail_pos", "so_deck1", "so_rail_studs")
-MAINS = ("w_a1", "w_a2", "w_a3", "plug_c13", "plug_cn500")
+MAINS = ("w_a1", "w_a2", "w_a3", "plug_c13", "plug_cn500", "panel_inlet", "panel_outlet")      # lid review B1: the connector bodies carry live FASTONs
 LV = ("w_h", "w_ring", "w_shunt", "plug_j", "plug_shunt", "plug_cn100", "plug_cn301", "plug_led", "plug_relay", "fuseholder", "ntc", "bms_")
 
 def sel(p, pre):
