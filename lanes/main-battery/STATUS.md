@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: lid review 3 fixes (inlet (143,6), tab layout from pcb vector read, PE flag +y, leads over the GV14); full run iterating
+Current task: lid review 3 fixes (inlet (146.7,9), L lead over the GV14, PE flag +y); full run queued behind pcb jobs; MB-17 render posted
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
 Next step: when lid review 4 lands: fix + one full run (also tests the wider LV clearance set); then post the lid batch + renders to Chris (MB-20); Chris: MB-21, MB-22
 Last result: MB-6: WI Automation out (no stock, no lead time), recorded; lid run in progress
