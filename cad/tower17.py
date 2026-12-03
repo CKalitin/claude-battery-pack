@@ -352,7 +352,7 @@ def lid():
     L -= box(SB_C[0] - SB_HOUS[0] / 2 - 1.0, SB_C[0] + SB_HOUS[0] / 2 + 1.0, SB_C[1] - SB_HOUS[1] / 2 - 1.0, SB_C[1] + SB_HOUS[1] / 2 + 1.0, H - 8, H + 1)
     for cc in CONNS.values():
         for (xx, yy) in conn_holes(cc):
-            L -= cyl_z(xx, yy, H - 8, H + 1, (3.5 if cc[5] == "r" else 4.30) / 2)
+            L -= cyl_z(xx, yy, H - 8, H + 1, (4.0 if cc[5] == "r" else 4.30) / 2)
     for x in LID_SCREW_X:
         for s in (-1, 1):
             L -= cyl_y(x, s * (WL / 2 + 1), s * (WL / 2 - T - 1), LID_SCREW_Z, 4.5 / 2)      # M3 + washer, float (audit F5)
@@ -383,7 +383,7 @@ def lid_connectors():
             continue
         if ax in ("r", "s"):
             if ax == "r":                                        # rear mount: face 0.7 proud of the lid, flange inside under the lid
-                out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H + 0.7) + box(x - 12.5, x + 12.5, y - 25.0, y + 25.0, LID_IN - 3.0, LID_IN) - cyl_z(x, y - 20.0, LID_IN - 4, LID_IN + 1, 1.75) - cyl_z(x, y + 20.0, LID_IN - 4, LID_IN + 1, 1.75)   # flange 50 x 25 x 3 ⚠️ from the drawing
+                out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H + 0.7) + box(x - 11.5, x + 11.5, y - 24.0, y + 24.0, LID_IN - 2.5, LID_IN) - cyl_z(x, y - 20.0, LID_IN - 4, LID_IN + 1, 1.75) - cyl_z(x, y + 20.0, LID_IN - 4, LID_IN + 1, 1.75)   # flange 48 x 23 x 2.5 (Schurter 6100-3 datasheet 2025-10-01)
             else:
                 out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H) + box(x - sx / 2 - 3, x + sx / 2 + 3, y - sy / 2 - 3, y + sy / 2 + 3, H, H + 3.0)   # body incl. FASTONs + front flange ⚠️ 3 mm
             if n.startswith("outlet"):
@@ -410,8 +410,8 @@ def panel_screws():
     x, y = LID_BOND
     z = H - T
     st = (cyl_z(x, y, z - 0.5, z, 3.0) + cyl_z(x, y, z - 1.3, z - 0.5, 3.5) + Pos(x, y, z - 5.3) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 4.0)) - cyl_z(x, y, z - 7, z + 1, 1.6)
-    for (xx, yy) in conn_holes(CONNS["inlet_iec_c14"]):                  # rear-mount inlet: M3 x 12 button from outside, nyloc under the flange
-        st = st + cyl_z(xx, yy, H, H + 1.65, 2.85) + cyl_z(xx, yy, H - 12.0, H, 1.45) + (Pos(xx, yy, LID_IN - 3.0 - 4.0) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 4.0) - cyl_z(xx, yy, LID_IN - 8, LID_IN, 1.6))
+    for (xx, yy) in conn_holes(CONNS["inlet_iec_c14"]):                  # rear-mount inlet: ISO 7380 M3 x 10 button from outside, spring washer + nut under the flange (Schurter hardware), 0.4 N·m
+        st = st + cyl_z(xx, yy, H, H + 1.65, 2.85) + cyl_z(xx, yy, H - 10.0, H, 1.45) + (Pos(xx, yy, LID_IN - 2.5 - 3.2) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 2.4) - cyl_z(xx, yy, LID_IN - 8, LID_IN, 1.6))
     return st
 
 # ======================= front / rear plates =======================
