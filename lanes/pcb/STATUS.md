@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: waiting on Chris (PCB-18: PCBWay reply and re-upload; main-battery's morning issue for re-uploads at NextPCB); checked 10:25 UTC
+Current task: waiting on Chris (PCB-18: PCBWay reply and re-upload; main-battery's morning issue for re-uploads at NextPCB); checked 10:55 UTC
 Blockers: Chris: PCB-18, answer PCBWay and re-upload the checked BMS so Liam can decide on sponsoring it?
 Next step: on Chris's go: re-upload BMS, LED, flex at NextPCB; answer firmware's hardware questions; review its safety spec
 
