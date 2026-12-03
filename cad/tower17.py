@@ -324,7 +324,7 @@ SB_HOUS = (55.6, 25.4)
 # lid connectors: name: (x, y, sx, sy, depth below the lid inside face, clinch-nut axis)
 CONN_HOLE = 7.5
 CONNS = {
-    "inlet_iec_c14": (141.0, 0.0, 20.0, 27.5, 38.0, "s"),       # Schurter 6162.0025 snap-in (2.0 mm panel: coated 1.6 lid is 1.7-1.85), cutout 27.5 x 20, 28 deep + 6.3 FASTONs (docs/lid-parts.md)
+    "inlet_iec_c14": (141.0, 0.0, 20.0, 27.5, 34.0, "s"),       # Schurter 6162.0025 snap-in (2.0 mm panel: coated 1.6 lid is 1.7-1.85), cutout 27.5 x 20, 28 deep + 90 deg flag 6.3 FASTONs (34; straight ones put the leads 4.8 mm from the strap) (docs/lid-parts.md)
     "outlet_nema515": (141.0, 42.0, 24.5, 24.5, 40.0, "s"),     # Qualtek 739W-X2/04 snap-in, cutout 24.5 x 24.5, ~30 deep + 4.8 FASTONs; panel 0.8-1.8 mm ⚠️ coated lid at the top of that range
     "pushbutton": (-120.0, -47.0, 19.0, 19.0, 30.0, "n"),       # E-Switch PV1F240SS, leads soldered (no receptacles: keeps 30 mm)
 }
