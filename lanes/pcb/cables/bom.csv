@@ -10,7 +10,6 @@ housing,"L-com ACPWRC-C13LR, right-angle C13, screw terminals",1,C15,unconfirmed
 housing,"Molex 39-01-2020, 2-way Mini-Fit Jr",3,C04 C06 C07,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
 housing,"Molex 39-01-2040, 4-way Mini-Fit Jr",2,C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
 housing,"Molex 39-01-2060, 6-way Mini-Fit Jr",2,C02 C05,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
-housing,"Molex 39-01-2080, 8-way Mini-Fit Jr",1,C01,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
 terminal,"6.3 x 0.8 mm PIGGYBACK receptacle, MPN OPEN",1,C05,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
 terminal,"6.3 x 0.8 mm receptacle for 10 AWG, MPN OPEN",2,C10 C11,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
 terminal,"6.3 x 0.8 mm receptacle, insulated, MPN OPEN",5,C05 C15,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
@@ -24,7 +23,7 @@ terminal,"M8 ring, 10 AWG, 90 deg barrel up, MPN OPEN",2,C11 C13,OPEN,"harnesses
 terminal,"M8 ring, 10 AWG, MPN OPEN",1,C14,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
 terminal,"M8 ring, 10 AWG, MPN OPEN, 90 deg",1,C12,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
 terminal,"M8 ring, 18 AWG, MPN OPEN",3,C02,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
-terminal,Molex 39-00-0038 (tin),28,C01 C02 C04 C05 C06 C07 C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
+terminal,Molex 39-00-0038 (tin),20,C02 C04 C05 C06 C07 C08,selected,Mini-Fit Jr 5557/5556 per harnesses.md s3; number Active on DigiKey 2026-12-01
 terminal,"bootlace ferrule, 10 AWG, MPN OPEN",2,C10 C12,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
 terminal,unselected (lid part open),7,C07 C16 C17,OPEN,"harnesses.md s3 (spec only, vendor to propose MPN)"
 wire (mm),"10 AWG 105C fine-strand, black",430,C12 C14,PROVISIONAL length,harnesses.md s3
@@ -38,16 +37,11 @@ wire (mm),"18 AWG UL1015 105C, green",1190,C15 C16 C17,PROVISIONAL length,harnes
 wire (mm),"18 AWG UL1015 105C, white",600,C15 C16,PROVISIONAL length,harnesses.md s3
 wire (mm),"20 AWG 105C, OD <= 1.85 mm, yellow",160,C05,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
 wire (mm),"20 AWG 105C, OD <= 1.85 mm, yellow / black stripe",160,C05,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, black",480,C01 C07,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
+wire (mm),"22 AWG 105C, OD <= 1.85 mm, black",310,C07,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
 wire (mm),"22 AWG 105C, OD <= 1.85 mm, black (orange tag)",280,C08,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, blue",480,C01 C07,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
+wire (mm),"22 AWG 105C, OD <= 1.85 mm, blue",310,C07,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
 wire (mm),"22 AWG 105C, OD <= 1.85 mm, brown",170,C06,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, green",170,C01,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, grey",170,C01,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
 wire (mm),"22 AWG 105C, OD <= 1.85 mm, orange",140,C08,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, red",170,C01,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
 wire (mm),"22 AWG 105C, OD <= 1.85 mm, red (orange tag)",140,C08,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, violet",170,C01,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, white",340,C01 C06,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
-wire (mm),"22 AWG 105C, OD <= 1.85 mm, yellow",170,C01,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
+wire (mm),"22 AWG 105C, OD <= 1.85 mm, white",170,C06,PROVISIONAL length,"harnesses.md s3; OD limit 1.85 mm from its Mini-Fit note, 39-00-0038 drawing not read"
 wire (mm),"22 AWG 105C, green/yellow",150,C03,PROVISIONAL length,harnesses.md s3

@@ -1,5 +1,7 @@
 # Flex: hand-soldering the 5 thermistors
 
+Chris confirmed he hand-solders (3 Dec, via ops): "I can hand solder, I am compienent and hand soldered the HVC."
+
 ![All five sites, front side](all-sites.png)
 ![One site: TH1; the empty pair by CUT is the chip-fuse option](th1-site.png)
 

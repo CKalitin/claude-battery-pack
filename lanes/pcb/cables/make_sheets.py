@@ -25,7 +25,7 @@ P = "PROV"
 def C(id, name, status, a, b, wires, notes, label, sleeve): return dict(id=id, name=name, status=status, a=a, b=b, wires=wires, notes=notes, label=label, sleeve=sleeve)
 TIE = "no sleeve; bundle tied, first tie <= 25 mm from each connector, then every 50 mm (harnesses.md 3b)"
 CABLES = [
-C("C01", "Shunt, J2 (H1)", "PROVISIONAL", H(8, "J2"), "Stripped and tinned ends (strip 4 mm PROPOSED); who solders to the shunt module is OPEN",
+C("C01", "Shunt, J2 (H1) - Chris already has this harness (3 Dec)", "NOT ORDERED", H(8, "J2"), "Stripped and tinned ends (strip 4 mm PROPOSED); who solders to the shunt module is OPEN",
   [(str(i), n, n, S22, c, "170 " + P, T, "strip + tin") for i, n, c in [(1,"VDD (+5V)","red"),(2,"PIN8 (BMS open)","violet"),(3,"MISO","blue"),(4,"SCK","yellow"),(5,"VSS (GND)","black"),(6,"NSS","white"),(7,"MOSI","green"),(8,"OC / PIN7","grey")]],
   ["Circuit numbers are those moulded on the Molex housing. Pin map: Chris 2026-11-30; BMS board pads checked 2026-12-01.", "Tag each free end with its net name. Module pad locations are not specified here; who solders this end is OPEN."], "SHUNT J2", TIE),
 C("C02", "Power taps, J3 (H2)", "PROVISIONAL", H(6, "J3"), "Three separate ring tails",
@@ -77,7 +77,7 @@ C("C17", "A3 earth bonds", "BLOCKED", "M4 ring, one barrel, two wires (chassis, 
   [("ring","PE inlet","inlet PE",M18,"green","290 incl. 150 loop "+P,"M4 ring, 2 x 18 AWG, MPN OPEN","OPEN"),("ring","PE outlet","outlet ground",M18,"green","300 incl. 150 loop "+P,"(same barrel)","OPEN")],
   ["The inlet PE and outlet ground each also take C15 / C16's earth: how two wires join each terminal is not specified."], "PE", "heat shrink over the barrel"),
 ]
-COL = {"PROVISIONAL": "#b36b00", "BLOCKED": "#b00020"}
+COL = {"PROVISIONAL": "#b36b00", "BLOCKED": "#b00020", "NOT ORDERED": "#555555"}
 WC = dict(red="#d22", black="#111", white="#bbb", yellow="#d8b400", green="#1a8f3c", blue="#2457c5", violet="#8040b0", grey="#888", brown="#7a4a22", orange="#f07800")
 wrap = lambda s, n: "\n".join(textwrap.wrap(s, n)) or s
 def sheet(c):
@@ -124,6 +124,7 @@ def add(kind, item, q, cid):
     e = B[(kind, item)]; e[0] += q
     if cid not in e[1]: e[1].append(cid)
 for c in CABLES:
+    if c["status"] == "NOT ORDERED": continue
     for k in "ab":
         if c[k].startswith(("Molex", "JST", "Anderson", "L-com", "Consigned")): add("consigned part" if c[k].startswith("Cons") else "housing", c[k].split(" (to")[0].replace("Consigned part: ", ""), 1, c["id"])
     for w in c["wires"]:

@@ -10,7 +10,7 @@
 ## Decision per cable
 | ID | Cable | Decision | Status | What is missing |
 |---|---|---|---|---|
-| C01 | Shunt, J2 | Custom, free ends at the shunt | Provisional | Length. Who solders the module end: Chris makes no harness himself (main-battery, 2026-12-01) |
+| C01 | Shunt, J2 | **Not ordered: Chris already has the shunt harness (3 Dec, via ops)** | Dropped | - |
 | C02 | Power taps, J3 | Custom | Provisional | Lengths; M8 ring MPN |
 | C03 | Chassis, H201 | Custom (one wire, two rings) | Provisional | Length; ring MPNs |
 | C04 | GV14 coil, J4 | Vendor terminates the part's own leads | Blocked | GV14 consigned, or its lead gauge and insulation OD; 225 mm slack |
@@ -60,7 +60,7 @@ main-battery:
 8. Charger screw-terminal wire range and V+/V− order.
 
 Chris:
-1. C01: who solders the shunt end? He makes no harness himself (W1, repeated by main-battery 2026-12-01), but H1 says he solders it.
+1. ~~C01~~: dropped, Chris already has the shunt harness (3 Dec, via ops). Harnesses stay vendor-built (W1); hand soldering applies to board parts only.
 2. Consign the GV14 and the fan to NextPCB, or leave those two out of the order.
 
 **2026-12-01 14:30 UTC:** model values final in main-battery's clean model (574152d): P1a 200, P1b 320, P3 320, LOAD+ 110 max, LED 240, A2 250 ordered. Still provisional until connectors are confirmed on parts; tall-stud cells would move the GND ring end and flex tail.
@@ -70,3 +70,5 @@ Chris:
 **W3 convention (interface.md, main-battery 2026-12-01):** ordered lead + board copper along a path at least 1.4 mm wide ≤ 178: 142 + 35.0 = 177.0. Check 142 against the real M8 ring before cutting.
 
 **2026-12-03:** C09 now the 80 mm SameSky CFM-8015CF-130-301 (D54, main-battery), 2-wire on CN100 pins 1/2, pin 3 empty; modelled lead 59 mm, 110 ordered. The Sunon 40 mm notes above are superseded.
+
+**2026-12-03 (Chris via ops):** "I can hand solder, I am compienent and hand soldered the HVC." Hand soldering is for board parts only (not WQFN); harnesses stay vendor-built (W1). C01 dropped (he has the shunt harness). C09 is the 80 mm SameSky fan.

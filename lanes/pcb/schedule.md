@@ -14,7 +14,7 @@ Target: about **22 Dec 2026** (Tue). Dates are working days from an order on Thu
 1. **Parts from DigiKey, consigned:** all 70 distinct MPNs on the two BOMs plus the flex fuse, clips and NTCs were in stock at DigiKey in enough quantity for 5 boards (2026-12-01; USBLC6-2SC6 confirmed on a second lookup). Skips a fab's sourcing time; adds DigiKey's shipping to China and customs (time not read ⚠️), and needs Chris's order.
 2. **LED pixel that is easy to buy:** WS2812B-2020-V6 (LCSC lists 620 k) could be bought by the fab, but pinout, land pattern and brightness against the Inolux part are not checked ⚠️ and the board would need re-routing if they differ.
 3. **LED board last:** it has no part in the pack's protection path (intent: front panel); the battery can run without it. Chris decides whether "complete" includes it.
-4. **Hand-fit the flex's 5 fuses and 5 NTCs** from DigiKey (0603) instead of fab assembly: removes the unread assembly time; needs Chris's agreement (hand soldering is off by default).
+4. **Hand-fit the flex's 5 fuses and 5 NTCs** from DigiKey (0603) instead of fab assembly: removes the unread assembly time; **agreed (Chris, 3 Dec, relayed by ops: "I can hand solder, I am compienent and hand soldered the HVC.")**, not WQFN. Also covers F201/F202 and the 3517 clips on the BMS, and K1101 left off the BMS order (PCB-19).
 5. **Coupon: dropped.** Flex ships with chip fuses, so no waiting on a test.
 
 Not read: PCBWay assembly lead time, NextPCB flex assembly time, DigiKey to China transit, customs near Christmas, main-battery's machined-part lead times.
