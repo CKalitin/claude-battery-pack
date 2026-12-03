@@ -185,7 +185,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; } break; }
         o.outs = OUT_GV14_EN;
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close", now); return o; }
-        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->t_rly = now; p->t_hv = p->t_ext = now; p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
+        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_hv = p->t_ext = now; p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
         break;
     case PC_CLOSED:
         o.outs = OUT_GV14_EN;
@@ -199,7 +199,11 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         {   /* T1/T2: latched, open at once (not in the R1b order) */
             const char *w = NULL; bool bad = !temps_window(in, &w);
             if (bad && !p->hot_on) { p->hot_on = true; p->t_hot = now; } else if (!bad) p->hot_on = false;
-            if (p->hot_on && now - p->t_hot >= PC_TEMP_MS) { fault(p, E_TEMP, w, now); o.outs = 0; return o; }
+            if (p->hot_on && now - p->t_hot >= PC_TEMP_MS) {
+                if (p->chg_on) { p->chg_on = false; p->t_rly = now; }          /* re-review item 8: relay first, GV14 >= 20 ms later (R1b) */
+                if (p->rly_was_on && now - p->t_rly < PC_RLY_RELEASE_MS) { o.outs = OUT_GV14_EN; break; }
+                fault(p, E_TEMP, w, now); o.outs = 0; return o;
+            }
         }
         {   /* U1: min cell < 2.90 V for 5 s: open in order, no latch */
             int mn = in->cell_mv[0]; for (int i = 1; i < 4; i++) if (in->cell_mv[i] < mn) mn = in->cell_mv[i];
@@ -225,7 +229,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (!in->x2_low) { fault(p, E_DROP, "coil drive released while opening (X1)", now); o.outs = 0; return o; }
         if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); o.outs = 0; return o; }
         bool low = in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000;
-        if ((in->k1101_fitted ? dt >= PC_INV_OFF_MS : (!p->rly_hold || dt >= PC_RLY_RELEASE_MS)) && low) { go(p, PC_OPENING, now); o.outs = 0; }
+        if ((in->k1101_fitted ? dt >= PC_INV_OFF_MS : (!p->rly_hold || (dt >= PC_RLY_RELEASE_MS && !in->rly_driven))) && low) { go(p, PC_OPENING, now); o.outs = 0; }
         else if (dt >= PC_BREAK_WAIT_MS) { go(p, PC_OPENING, now); o.outs = 0; p->why = "over 400 A for 10 s: opening anyway (the MRBF opens 500 A in about 10 s) ⚠️"; }
         break; }
     case PC_OPENING:                                           /* coil drive must release within 50 ms */

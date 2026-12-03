@@ -304,8 +304,8 @@ int main(void) {
     /* 17. charge review */
     { pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3400, 3400, 3400}, .stack_mv = 13600, .load_mv = 13600, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80};
       pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o = {0};
-      x.current_ma = -15000; for (x.now_ms = 1000; x.now_ms < 5000; x.now_ms += 10) o = pc_step(&p, &x);
-      CHECK("15 A into the pack with the relay off (external source / welded relay): E_RLY, contactor open; still flowing after the open -> E_WELD", p.state == PC_FAULT && (p.fault == E_RLY || p.fault == E_WELD) && !(o.outs & OUT_GV14_EN));
+      x.current_ma = -15000; for (x.now_ms = 1000; x.now_ms < 5000 && p.state != PC_FAULT; x.now_ms += 10) o = pc_step(&p, &x);
+      CHECK("15 A into the pack with the relay off (external source / welded relay): E_RLY, contactor open; still flowing after the open -> E_WELD", p.state == PC_FAULT && p.fault == E_RLY && !(o.outs & OUT_GV14_EN));
       pc_init(&p); p.state = PC_CLOSED; x.current_ma = 0; x.cell_mv[1] = 3660; for (x.now_ms = 1000; x.now_ms < 3100; x.now_ms += 10) o = pc_step(&p, &x);
       CHECK("cell 3.66 V for 2 s with the relay off: E_CHG, contactor open (charge review B1)", p.state == PC_FAULT && p.fault == E_CHG && !(o.outs & OUT_GV14_EN));
       pc_init(&p); p.state = PC_CLOSED; x.cell_mv[1] = 3400; x.ac_sense = true; int edges = 0; bool last = false;
@@ -339,6 +339,12 @@ int main(void) {
     { pc_in_t x = {.sample_ok = true, .cell_mv = {3330, 3330, 3330, 3330}, .stack_mv = 13320, .load_mv = 13320, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 60, .current_ma = -1200};
       pc_t p; pc_init(&p); p.state = PC_CLOSED; for (x.now_ms = 1000; x.now_ms < 10000; x.now_ms += 10) pc_step(&p, &x);
       CHECK("-1.2 A shunt offset with no AC: no E_RLY (re-review m2: 2 A)", p.state == PC_CLOSED); }
+    { pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3400, 3400, 3400}, .stack_mv = 13600, .load_mv = 13600, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80, .ac_sense = true, .current_ma = -19600};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; pc_out_t o; int t_rly = -1, t_gv = -1;
+      for (x.now_ms = 1000; x.now_ms < 2000; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      x.cell_dc[1] = 800; for (int k = 0; k < 400; k++, x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0;
+        if (!x.rly_driven) x.current_ma = 0; if (t_rly < 0 && !(o.outs & OUT_CHG_RLY_EN)) t_rly = k; if (t_gv < 0 && !(o.outs & OUT_GV14_EN)) t_gv = k; }
+      CHECK("cell at 80 °C while charging: relay first, GV14 >= 20 ms later, E_TEMP (re-review item 8)", t_rly >= 0 && t_gv >= 0 && (t_gv - t_rly) * 10 >= 20 && p.fault == E_TEMP); }
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }
