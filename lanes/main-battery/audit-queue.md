@@ -6,3 +6,4 @@ bought: NTS-400P-112 and NPB-360-12TB 0 stock DigiKey (NTS-250P-112 43 @ $121.92
 assembly: end-plate M4 nut pockets 2.9 mm vs ISO 10511 ~5 mm (only DIN 439 2.2 fits); deck-1 standoffs BOM F-F vs model M-F, 25.5 non-stock, stale docstring; fastener takeoff has no lengths; hold-down screws ~18.3 non-stock, no tool-access check from below, torqued screw clamps the floating rear slot.
 sheet: chg_bracket 14x39 flat below SCS powder min 1x3 in; SCS doesn't mask taps before powder; M4 tap in 1.6 mm 5052 engagement; no countersinks under .125; G10 only .063/.125 black; fasteners17 +-0.06 tolerance may pass a PEM hole as M4 clearance.
 copper: nothing yet.
+- flex outline: copy lanes/pcb/flex/fan-study/flex_outline_dfm.json -> cad/flex_outline17.json (pcb DFM fillets, flex.kicad_pcb 8d907a96)
