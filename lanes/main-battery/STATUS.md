@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: overnight manufacturability audit (Chris via ops): 4 independent reviewers running on tag v17-audit-base (bought parts, SCS sheet, copper, fasteners/assembly); pcb auditing boards/flex/harnesses
+Current task: overnight audit posted (MB-20 review, MB-21 burst decision); SCS live full-cart quote helper running
 Blockers: Docan (Amy): invoice + arrival date (MB-5); inverter sellers: date (MB-6, cut-off 15 Dec)
-Next step: when the adversarial report lands: fix, re-run, post the one MB audit issue (draft in progress)
-Last result: adversarial review in (0 blockers, 6 majors), 5 fixed; final full run in progress; SCS live full-cart helper running; audit issue drafted
+Next step: post the SCS live total in MB-20; then model the lid parts + PE bond points; copper shims plan
+Last result: audit final: full run CLEAN (3109f71, tag v17-audit-final); MB-20 posted
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
