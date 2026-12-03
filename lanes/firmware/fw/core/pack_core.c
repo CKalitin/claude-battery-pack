@@ -83,7 +83,7 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
         else if (cold || hot) stop = "cell temperature outside 2-50 °C";
         else if (p->chg_hot) stop = "board at 45 °C: paused";
         if (mx > PC_O1_MV) { if (now - p->t_ov >= 1000) { stop = "max cell over 3.60 V (O1): counted as full until the stack is under 13.3 V"; p->chg_full = true; } } else p->t_ov = now;   /* re-review m3: no 10 min cycling on an imbalanced pack */
-        if (in->stack_mv >= PC_FULL_STACK_MV && ich < PC_FULL_MA && ich > -PC_FULL_MA) { if (now - p->t_full >= PC_FULL_MS) { p->chg_full = true; stop = "full"; } } else p->t_full = now;
+        if (in->stack_mv >= PC_FULL_STACK_MV && ich < PC_FULL_MA && ich > -PC_FULL_MA) { if (now - p->t_full >= PC_FULL_MS) { p->chg_full = true; stop = "full"; p->full_stops++; } } else p->t_full = now;
         if (in->stack_mv < PC_FULL_STACK_MV && ich < PC_DEAD_MA && ich > -PC_DEAD_MA) {   /* M3: only with no net current; a dead charger under a load goes unseen until the load stops ⚠️ */ if (now - p->t_dead >= PC_DEAD_MS) { p->t_dead_stop = now; p->dead_once = true; p->dead_check = true; stop = "no charge current for 60 s: AC lost? re-checking with the relay open"; } } else p->t_dead = now;
         if (stop) { p->chg_on = false; p->t_rly = now; p->chg_why = stop; p->ac_ok = false;
             if (in->bq_chg_stop || cold || hot || mx > PC_O1_MV) { p->t_stop = now; p->stop_hold = true; } }   /* M1: O1, BQ, cell temperature: no restart for 10 min */

@@ -191,11 +191,11 @@ function render(d) {
   $("state").textContent = String(d.state || "?").toLowerCase();
   const known = d.soc_known === true && num(d.soc);
   const V0 = num(d.v) ? d.v : null;   /* no charge estimate yet: the hero is the pack voltage, never a % that looks measured (review 2 M2) */
-  $("soc").textContent = known ? Math.round(d.soc * 100) : V0 != null ? V0.toFixed(2) : "\u2014"; $("soc").insertAdjacentHTML("beforeend", `<small>${known ? "%" : V0 != null ? "V" : ""}</small>`);
+  $("soc").textContent = known ? "\u2248" + Math.round(d.soc * 100) : V0 != null ? V0.toFixed(2) : "\u2014"; $("soc").insertAdjacentHTML("beforeend", `<small>${known ? "%" : V0 != null ? "V" : ""}</small>`);
   document.querySelector(".ring svg").style.visibility = known ? "" : "hidden";
   $("arc").style.strokeDashoffset = known ? ARC * (1 - Math.min(1, Math.max(0, d.soc))) : ARC;
   const full = dur(d.full_s), left = dur(d.runtime_s);
-  $("runtime").textContent = fault ? "" : !known && V0 == null ? "no voltage reading" : !known ? (d.state === "CHARGING" ? "pack voltage \u00b7 charging" : "pack voltage \u00b7 charge level not estimated yet") : d.state === "CHARGING" ? (d.full_s === 0 ? "charging \u00b7 full" : full ? `charging \u00b7 ${full} to full` : "charging") : (left ? `${left} left` : "estimated from charge counted");   /* the % is a coulomb-count estimate (pc_soc.h) */
+  $("runtime").textContent = fault ? "" : !known && V0 == null ? "no voltage reading" : !known ? (d.state === "CHARGING" ? "pack voltage \u00b7 charging" : "pack voltage \u00b7 charge level not estimated yet") : d.state === "CHARGING" ? (d.full_s === 0 ? "charging \u00b7 full" : full ? `charging \u00b7 \u2248 ${full} to full` : "charging") : (left ? `\u2248 ${left} left \u00b7 estimate` : "estimated from charge counted");   /* the % is a coulomb-count estimate (pc_soc.h) */
   const I = num(d.i) ? d.i : null, V = num(d.v) ? d.v : null;
   $("pw").textContent = I != null && V != null ? Math.abs(V * I).toFixed(0) : "\u2014";
   $("volt").textContent = fx(V, 2);

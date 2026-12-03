@@ -80,7 +80,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
     const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); if (own != s_core_outs) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
     { int mn = x.cell_mv[0]; for (int i = 1; i < 4; i++) if (x.cell_mv[i] < mn) mn = x.cell_mv[i];
-      pc_soc_step(&s_soc, x.now_ms, x.shunt_ok, x.current_ma, s_core.chg_full, x.sample_ok, mn); }
+      pc_soc_step(&s_soc, x.now_ms, x.shunt_ok, x.current_ma, s_core.full_stops, x.sample_ok, mn); }
     if (ok && sh && now_ms() / 1000 != s_hist_last_s && s_hx && xSemaphoreTake(s_hx, 0) == pdTRUE) {   /* one sample a second; skipped while /api/history streams */
         int mn = x.cell_mv[0], mx = x.cell_mv[0], tm = PC_HIST_NONE; for (int i = 1; i < 4; i++) { if (x.cell_mv[i] < mn) mn = x.cell_mv[i]; if (x.cell_mv[i] > mx) mx = x.cell_mv[i]; }
         for (int i = 0; i < 5; i++) if (x.cell_dc[i] != PC_T_BAD && (tm == PC_HIST_NONE || x.cell_dc[i] > tm)) tm = x.cell_dc[i];
