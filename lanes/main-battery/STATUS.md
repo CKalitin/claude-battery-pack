@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: 22:00 deadline: all main-battery orders ready (MB-28..33); watching NextPCB/PCBWay harness replies
-Blockers: none (PCBWay + NextPCB harness quotes awaited)
+Blockers: none; waiting on NextPCB + PCBWay harness quotes (vendors), Chris to pay MB-30..33; order-critical-only rule until 22:00 MST
 Next step: on a harness quote reply, compare with MB-33 fallback; merge pcb parts into MB-28 when boards ordered; after 22:00 write docs/fuses.md
 Last result: orders ready: MB-31 SCS 1,918.11 (2 cart edits by Chris), MB-30 McMaster 69.69, MB-32 Bolt Depot ≈86; MB-29 fuses ORDERED; MB-28 DigiKey held for PCB parts; harness: NextPCB/PCBWay quotes pending, fallback cart ready
 
