@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: none active; hero render posted (MB-25)
-Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
+Blockers: Chris: MB-6, buy the last NTS-400P-112 at TRC (1 in stock, $133.70)?
 Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
 Last result: Blender hero render, Matte Black plates, posted MB-25
 
@@ -21,4 +21,3 @@ Last result: Blender hero render, Matte Black plates, posted MB-25
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
-Idle-ok: waiting on Chris (MB-24, MB-25 look), Docan tracking (cells Dec 9-11), inverter sellers until Dec 15
