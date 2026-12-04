@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: DEADLINE 22:00 MST: BMS rev C1 in NextPCB review (P-ASA15/T-AA10/B-AA10, $488.21); LED PCB-22 held for the front-panel decision (main-battery issue); flex payable
+Current task: LED board REV C, 618 pixels (Chris MB-34 "I want all 600 LEDs"; cost confirm pending), helper pcb-led-618, routing target 12:00 UTC Dec 5; BMS rev C1 in NextPCB review
 Blockers: none
 Next step: when NextPCB prices B-AA10, reask PCB-23 to pay + Zep update card; 01:00 UTC report to ops; antenna line once main-battery gives the length
 
-Last result: 20:55 UTC: rev C1 uploaded (cb5fab91); front-panel LED facts to main-battery (c9d7d03f); antenna DigiKey draft (d333f1d1)
+Last result: 21:10 UTC: 618-px plan to main-battery (3.1 W idle, ~4 % white at 5 W, 4 layers, Dec 6-7); one data chain, no BMS change
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
