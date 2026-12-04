@@ -102,7 +102,7 @@ def pe_harness_docs(text=None):
     """review-pebond M3 / pebond2 MINOR 3: every PE / bond lead routed in harness17_paths.json (w_pe_*, w_a3_pe_*, w_a1_pe, w_h2b*) must be named in a
     docs/harnesses.md table row, and every bond ring (harness17.BOND_R) must be written "`<ring>` (M3 ring)" / "(M4 ring)" with the size taken from
     the model's hardware on that joint (tower17.BOND_SKU: FH-M4 -> M4, S-M3 -> M3), never a different size anywhere. The splice ring pe_ring_F1 must
-    also name its part (Molex 19073-0132). Positive controls (pem_checks): w_pe_bf row removed; "(M3 ring)" after pe_ring_RB deleted (P8); pe_ring_RB
+    also name its part (TE 35605). Positive controls (pem_checks): w_pe_bf row removed; "(M3 ring)" after pe_ring_RB deleted (P8); pe_ring_RB
     written "(M4 ring)" (P9); all must FAIL."""
     import json, harness17 as h, tower17 as t
     if text is None:
@@ -120,8 +120,8 @@ def pe_harness_docs(text=None):
             wrong = [m for r in rows for m in re.findall(rf"`{nm}` \((M\d) ring\)", r) if m != size]
             ok = right and not wrong; bad += not ok
             out.append(f"  ring size for {nm}: model {t.BOND_SKU[key]} -> {size}; " + ("OK" if ok else f"FAIL ({'not written' if not right else 'also written as ' + ', '.join(wrong)})"))
-    ok = any("`pe_ring_F1`" in r and "19073-0132" in r for r in rows); bad += not ok
-    out.append(f"  splice ring part named (Molex 19073-0132, 12-10 AWG M4): {'OK' if ok else 'FAIL'}")
+    ok = any("`pe_ring_F1`" in r and "35605" in r for r in rows); bad += not ok
+    out.append(f"  splice ring part named (TE 35605, 12-10 AWG M4): {'OK' if ok else 'FAIL'}")
     return bad, out
 def pem_checks():
     b1, o1 = pem_torque(); b2, o2 = pem_engagement()
@@ -140,7 +140,7 @@ def pem_checks():
     hp = [("harnesses.md without the w_pe_bf row", doc.replace("`w_pe_bf`", "w_pe_bf")),
           ("P8: '(M3 ring)' after pe_ring_RB removed", doc.replace("`pe_ring_RB` (M3 ring)", "`pe_ring_RB`")),
           ("P9: pe_ring_RB written as an M4 ring", doc.replace("`pe_ring_RB` (M3 ring)", "`pe_ring_RB` (M4 ring)")),
-          ("splice ring part number removed", doc.replace("19073-0132", "ring"))]
+          ("splice ring part number removed", doc.replace("35605", "ring"))]
     for nm, d in hp:
         r = pe_harness_docs(d)[0] > b3
         pcs.append((nm, r))

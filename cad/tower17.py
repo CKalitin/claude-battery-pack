@@ -367,7 +367,7 @@ RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 0.5, 5.0, 7.0                       # ring 
 TW3_T, TW3_R, BH3_K, BH3_R = 0.4, 3.0, 1.65, 2.85                        # DIN 6797 J M3 (6.0 x 0.4); ISO 7380 M3 button head (dk 5.7, k 1.65)
 BS3_L = {1: 4.0, 2: 5.0}                                                 # ISO 7380 M3 length by ring count: 1 ring M3 x 4, 2 rings M3 x 5 (one pair of bond screws)
 # Ring tongue thickness by ring, where it differs from RING_T (review-pebond2 MINOR 5): the PE splice ring crimps 4 x 18 AWG (3.3 mm2) and is a
-# 12-10 AWG #8 (M4) ring, Molex 19073-0132 (InsulKrimp, nylon, yellow): DigiKey 0190730132 lists 0.040 in = 1.02 mm ⚠️ Molex drawing not read.
+# 12-10 AWG #8 (M4) ring, TE 35605 (InsulKrimp, nylon, yellow): DigiKey A27887-ND ⚠️ lists 0.040 in = 1.02 mm ⚠️ Molex drawing not read.
 RING_TS = {"pe_ring_F1": 1.02}
 def ring_t(name):
     return RING_TS.get(name, RING_T)
