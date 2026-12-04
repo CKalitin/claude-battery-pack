@@ -4,6 +4,7 @@ Current task: PCB-21 reasked (A Canadian Circuits only / B all three / C none); 
 Blockers: none
 Next step: check harness quotes against bundle rev T when posted; act on PCB-21 answer
 
+Idle-ok: waiting on Christopher (PCB-21 A/B/C), NextPCB + PCBWay harness quotes, PCBWay BMS review/Liam, Zep flex confirmation
 Last result: 18:21 UTC: PCB-21 answered (all over $1k at 5 boards); drafts: HVC role + ckalitin.com; quote README trimmed (3224f91)
 
 ## Notes
