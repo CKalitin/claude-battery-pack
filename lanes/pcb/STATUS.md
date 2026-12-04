@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: LED board REV C, 618 pixels (Chris MB-34 "I want all 600 LEDs"; cost confirm pending), helper pcb-led-618, routing target 12:00 UTC Dec 5; BMS rev C1 in NextPCB review
+Current task: BMS rev C1: adding LED current sense ILM→GPIO5 (Chris "Let's add it to the PCB"; helper pcb-PCB-23-ilm) then re-upload; LED power = 617 px ≤50 % lit, no power hardware change (pending review + Chris yes)
 Blockers: none
 Next step: when NextPCB prices B-AA10, reask PCB-23 to pay + Zep update card; 01:00 UTC report to ops; antenna line once main-battery gives the length
 
-Last result: 21:10 UTC: 618-px plan to main-battery (3.1 W idle, ~4 % white at 5 W, 4 layers, Dec 6-7); one data chain, no BMS change
+Last result: 21:40 UTC: power study 016c0e2d; 50 % plan posted; LED 617 re-spin paused for the usage budget
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
