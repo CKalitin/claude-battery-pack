@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: PE bond review 3: NOT RELEASABLE (4 majors: shell support during build, ring barrel hits a tab, stud thread worst case, stale docs); fix helper running; then fresh review, then SCS re-quote
+Current task: PE bond round 4: fixes CLEAN (d16f770: build stand, F2 ring turned, plain nut + tooth washer, docs); fresh review running; then SCS re-quote
 Blockers: Chris: MB-27 OK to send the PCBWay harness quote email
 Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
 Last result: Docan confirmed payment, ships Fri Dec 4 (MB-5); PE bond fix 3 running
