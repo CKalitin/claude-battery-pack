@@ -70,7 +70,7 @@ TERMS = {
                off=(18.0, 23.5), off_src="TE C-520151 rev N: .935 (23.7) overall; tip to barrel end est. 18-23.5"),
  "QC48_18": dict(d="TE 2-520194-2 FASTON .187 x .032 (4.8 x 0.8 mm) receptacle, fully insulated, 22-18 AWG", awg=(18, 22), od=(0, 3.4), a=None, datum="faston", tab="4.8x0.8",
                src="DigiKey A27806-ND via main-battery docs/lid-parts.md (API 2026-12-03); TE drawing not read", off=(15.0, 21.0), off_src="⚠️ estimate: .187 insulated receptacle, TE drawing not read"),
- "IDC739": dict(d="Qualtek 739W-X2/45 IDC slot (14 AWG SOLID only; Chris presses in)", awg=(14, 14), od=(2.0, 3.5), a=15, datum="idc", cond="solid",
+ "IDC739": dict(d="Qualtek 739W-X2/45 IDC slot (14 AWG SOLID only; the customer presses in)", awg=(14, 14), od=(2.0, 3.5), a=15, datum="idc", cond="solid",
                src="Qualtek drawing 739W-X2/45 (sheet '739wx245', drawn R. Nuti 01-06-15, revision block empty, 1 page): 'USE 14AWG SOLID COPPER WIRE ONLY', 'PRODUCT SHIPPED UNASSEMBLED', 15 A 125 VAC, UL/cUL, panel 0.8-2.0, terminals brass t = 0.4; rear view: WHT (N) | GN (G) | BK (L, '125V AC') left to right. Insulation OD and insertion tool not stated: od (2.0, 3.5) is set to building-wire 14 AWG solid (THHN 2.62, the wire these outlets take); Chris presses the tails in at lid assembly (his step, not the vendor's) with the outlet's own back cover",
                off=(0.0, 0.0), off_src="datum is the IDC slot itself (wire passes through; stub past the slot trimmed flush ⚠️)"),
  "BSD_14": dict(d="Molex 19164-0043 step-down splice, 14-16 side", awg=(14, 16), od=(0, 4.95), a=None, datum="bsplice", cond="any",
@@ -216,7 +216,7 @@ C("C02", "Power taps, J3 (H2)", "PROVISIONAL", H(6, "J3"), "Three separate ring 
    "No inline fuse or holder on any wire (Chris 2026-12-01); fuses F201 5 A / F202 2 A are on the BMS board."], "POWER J3  -  red; each tail: B+ / LOAD+ / GND", TIE+"; adhesive-lined heat shrink over each ring barrel"),
 C("C03", "IMD chassis reference (H2b)", "RELEASED", "M3 ring (to BMS plated hole H201)", "M3 ring (rear-plate -y S-M3-0 bond nut, first ring)",
   [W("ring","CHASSIS","ring","A22","green/yellow (3051 GY005)",140,"R3_PN","R3_PN",0.1,stud=("BMS H201","rear-plate S-M3-0 nut"),route=87.6,prov=False)],
-  ["VENDOR SCOPE: Alpha Wire 3051 22 AWG green/yellow, 140 hole centre to hole centre, Panduit PN18-6R-C ring both ends (M3 screws). TEST: continuity ring to ring <= 0.1 ohm; 20 N pull per ring. BUILD NOTE: at the rear-plate ring the tongue points -y and the lead makes a U-turn there; dress it at >= 5.1 mm bend radius (main-battery f960fca, harnesses.md build rule). Length: route 87.6 (H201 to the rear -y S-M3-0 nut) + 50 -> 140.", "One end is at H201, NOT at any J3 pin. J3-4 is LOAD+: building it there would put LOAD+ on the shell.", EARTH], "CHASSIS H201", "adhesive-lined heat shrink over both barrels"),
+  ["VENDOR SCOPE: Alpha Wire 3051 22 AWG green/yellow, 140 hole centre to hole centre, Panduit PN18-6R-C ring both ends (M3 screws). TEST: continuity ring to ring <= 0.1 ohm; 20 N pull per ring. BUILD NOTE: at the rear-plate ring the tongue points -y and the lead makes a U-turn there; dress it at >= 5.1 mm bend radius (main-battery f960fca, harnesses.md build rule). Length: route 87.6 (H201 to the rear -y S-M3-0 nut) + 50 -> 140.", "One end is at H201, NOT at any J3 pin. J3-4 is LOAD+: building it there would put LOAD+ on the shell.", EARTH], "CHASSIS H201", "none (nylon-insulated rings)"),
 C("C04", "GV14 coil adapter, J4 (H3)", "RELEASED", H(2, "J4"), "Two free ends, stripped 9.5 and pre-tinned, no terminal (the customer joins them to the GV14 coil leads at pack assembly)",
   [W("1","X1 (+)","free end","A22","red (3051 RD005)",130,"MFJ","STRIP95",0.23,route=80,prov=False),
    W("2","X2 (-)","free end","A22","black (3051 BK005)",130,"MFJ","STRIP95",0.23,route=80,prov=False)],
@@ -279,7 +279,7 @@ C("C15", "A1 mains in, 120 V (lid harness with C17)", "PROVISIONAL", "Schurter 3
    "CHRIS AT LID ASSEMBLY (main-battery versions/v17-option-d/README.md 'Lid mains wiring order, superseded (Chris, MB-23)', 93d893c): (1) offer the inlet up from inside into the 28.5 x 21 cut-out; (2) 2 x ISO 7380 M3 x 10 button screws from outside, spring washer + nut inside, 0.4 N m; (3) press the C16 outlet's 14 AWG solid tails into its IDC slots; (4) bench check PE continuity, lid stud to PE lug < 0.1 ohm. No mains soldering by Chris.",
    "Lengths (v17 model, harness17_paths.json; route + 50 up to 10, + 150 lid loop on L/N): A1 117.8 into the L/N joints: L 320, N 320 (route 117.8). The charger PE lead (110) is C17's: land its stripped end in the C13 PE screw.",
    "C13 from harnesses.md, 18 AWG fit not checked. 5 A = NPB-360 input at 100 V (est)." + " " + HIPOT], "A1 AC IN 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
-C("C16", "A2 mains out, 120 V", "RELEASED", "JST VHR-6N (to NTS-400P CN500)", "Lid outlet Qualtek 739W-X2/45 (NEMA 5-15R, IDC; Chris fits it): 14 AWG SOLID tails, spliced to 18 AWG stranded",
+C("C16", "A2 mains out, 120 V", "RELEASED", "JST VHR-6N (to NTS-400P CN500)", "Lid outlet Qualtek 739W-X2/45 (NEMA 5-15R, IDC; the customer fits it): 14 AWG SOLID tails, spliced to 18 AWG stranded",
   [W("6","AC/L","L splice","A18","black (3075 BK005)",270,"VH","BSD_18",4,extra="incl. 150 loop",route=69.9,prov=False),W("4","AC/N","N splice","A18","white (3075 WH005)",270,"VH","BSD_18",4,extra="incl. 150 loop",route=69.9,prov=False),
    W("1","FG","G splice","A18","green/yellow (3075 GY005)",270,"VH","SPL_G",4,extra="incl. 150 loop",route=69.9,prov=False),E("2, 3, 5"),
    W("L splice","AC/L tail","BK slot","A14S","black (541401 BK005)",60,"BSD_14","IDC739",4,tol="+0/-3",extra="solid tail",route=30,bom_skip=(True,False),prov=False),
@@ -791,6 +791,7 @@ def selftest():
     def p_rel_word(cs): g(cs, "C04")["notes"].append("strip length PROV until the first article")              # stray PROV word on a released sheet
     def p_rel_prov(cs): g(cs, "C07")["wires"][0]["prov"] = True                                                 # provisional length on a released cable
     def p_rel_term(cs): g(cs, "C17")["wires"][3]["tb"] = "R4_22"                                                 # class-spec ring (MPN OPEN) on a released cable
+    def p_rel_prop(cs): g(cs, "C09")["notes"].append("TEST (PROPOSED): spin check")                           # PROPOSED wording on a released sheet
     def p_rel_bom(cs): g(cs, "C16")["wires"][0]["wire"] = "P18"                                                 # class-spec wire: BOM row says PROVISIONAL length
     def p_tx_rev(cs): README["rev"] = "H"                                                                  # README not bumped with REV
     for f in (p_cs_note, p_cs_loose, p_cs_pull, p_cs_strip): f.pre = custify
@@ -805,7 +806,7 @@ def selftest():
               (chk_orient, p_or_src), (chk_fit, p_spl), (chk_fit, p_ring165),
               (chk_fit, p_idc), (chk_fit, p_idc2), (chk_fit, p_bsd), (chk_fit, p_bsd2), (chk_fit, p_mix), (chk_fit, p_flagsol),
               (chk_mains, p_mains), (chk_mains, p_mains2),
-              (chk_release, p_rel_word), (chk_release, p_rel_prov), (chk_release, p_rel_term), (chk_release, p_rel_bom)]
+              (chk_release, p_rel_word), (chk_release, p_rel_prov), (chk_release, p_rel_term), (chk_release, p_rel_prop), (chk_release, p_rel_bom)]
     cs = copy.deepcopy(CABLES); sleeveify(cs); assert not chk_sleeve(cs), f"SELFTEST: solder-sleeve fixture not clean: {chk_sleeve(cs)[:2]}"
     cs = copy.deepcopy(CABLES); custify(cs); assert not chk_custsolder(cs), f"SELFTEST: customer-solder fixture not clean: {chk_custsolder(cs)[:2]}"
     assert not any(TERMS[tk].get('customer') for c in CABLES for w in c['wires'] if w['net'] != 'EMPTY' for _, tk, _ in ends(w)), 'rev Q: a live cable still has a customer-solder end'
