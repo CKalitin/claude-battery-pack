@@ -138,8 +138,8 @@ STEPS = [
     ("2b C13 into the charger (slides in along -x after the deck-1 screws)", ("plug_c13",), UP, 360.0, ""),
     ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "antenna", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
-    ("4 front plate + light pipe (off its parking spacers, slides 32.55 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg (35-45) toward -y, DIN 980 all-metal lock nut, no washer) was torqued on the LOOSE plate on the bench at step 0 "
-        "(Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm nutsetter, 1.5 N·m total): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)",
+    ("4 front plate + light pipe (off its parking spacers, slides 32.55 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
+        "(Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)",
         ("plate_front", "screws_front", "pipe_f", "pe_nut_F", "pe_ring_F", "w_pe_brl_F2", "w_pe_barrel"), Vector(1, 0, 0), 40.0, ""),
     ("4b rubber edge trim pushed up onto the four legs", ("feet",), Vector(0, 0, -1), 30.0, ""),
     ("5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above",
@@ -200,8 +200,10 @@ PARK = {"w_h2b": ("9b", MODULE + ("deck1", "g10_bay", "shunt_", "deck2"),
                     "rear PE jumper -y (18 AWG, 120 mm): spans the 32.55 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10"),
         "w_pe_lb": ("10 ", MODULE + ("deck1", "relay_"),
                     "rear PE jumper +y (18 AWG, 120 mm): as w_pe_la, taped in the +y corner (slab tape_pe_lb) UNDER the flex tail until step 10, then pressed into its route"),
-        "w_pe_bf": ("4 ", ("diffuser_f", "ledboard_f"),
-                    "w_pe_bf (18 AWG, 100 mm): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 32.55 mm in front of the tab, until step 4")}
+        # steps 1-3: the lead lies flat in the wall band y 82.5-85.4, where the 2336165 route ran and every one of these sweeps cleared it; the module,
+        # floor, rod nuts and deck 1 pass only through its FINAL route (the wall loop / under-outlet run), which it takes at step 4 (review-pebond5 M2)
+        "w_pe_bf": ("4 ", ("diffuser_f", "ledboard_f") + MODULE + ("deck1",),
+                    "w_pe_bf (18 AWG, cut 110): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 32.55 mm in front of the tab, until step 4; then it is dressed into its modelled final route: a wide loop down the wall band (lowest z ~271), under the outlet's footprint (z <= 298, the lid and outlet come later) and up the 4 mm gap between the outlet and the LED board to the barrel (min bend >= 3 x OD, review-pebond5 M2)")}
 def parked(name, step, by=None):
     """True while lead `name` is still parked at `step` (its release step comes later in STEPS) and, if `by` is given, `by` is one of its listed passers."""
     for pre, (rel, ok_by, _) in PARK.items():
@@ -503,7 +505,7 @@ def main(parts=None):
                     where = f"on the loose {loose}" if loose else "in place"
                     lines.append(f"    Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on {k} {where}: " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
                 else:
-                    p0 = axis_start(mv[k], dv, t.BNUT_H + 0.5)                # deep socket over the DIN 980 nut (h max 4.2)
+                    p0 = axis_start(mv[k], dv, t.BNUT_H + 0.5)                # deep socket over the ISO 4035 thin nut (2.2) + DIN 6796 M4 (1.3)
                     res = tool_check(wiha5(p0, dv), obst, own + ("plate_front_pem",))
                     lines.append(f"    Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm deep socket (Ø12 x 50, 870/1 + Wiha 27526 holder Ø11 x 177, hand Ø55 x 138) on {k} on the loose {loose} (bench, step 0): " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
                     # positive control: why the bench. Any torque wrench in place (CDI 501MRMH click wrench + socket, head Ø28) hits the body-B wall

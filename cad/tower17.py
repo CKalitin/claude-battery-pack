@@ -363,15 +363,19 @@ BOND_SKU = {"F": "FH-M4-12", "RA": "S-M3-0", "RB": "S-M3-0", "BF": "S-M3-0", "BR
 # PEM's own thread data, independent of the sheet constants (review-pebond M2 / MINOR 4). S-M3-0: S/CLS datasheet metric table, T 1.5 (head) + A max 0.77 (shank)
 # = 2.27 mm of thread, flush on the install face's far side only in a 0.8 sheet (in thicker sheet the screw runs on into the clear Ø4.27-4.34 hole).
 PEM_THREAD = {"S-M3-0": 2.27, "F-M4-2": 2.30}                          # F-M4-2: F/F4 datasheet p. F-2, A max 2.3 (positive control only)
-RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 0.0, 4.2, 7.0                       # ring tongue ⚠️; NO washer on the front stud since review-pebond4 M1;
-# front-stud nut: all-metal prevailing-torque (distorted-thread) lock nut DIN 980V M4, zinc-plated steel class 8, bought as McMaster 93795A205 (Ht 4.2,
-# Wd 7, "Specifications met DIN 980V", page read 2026-12-04; steel on the stainless stud: no galling. The A2 90045A111 (Ht 3.2) was dropped for galling).
-# ISO 2320 class 8 M4 first-assembly prevailing max 0.9 N·m (fasteners.eu ISO 2320 class 8 table). Modelled at DIN 980's h max 4.2 (fasteners.eu DIN 980 table, M4: h 3.9-4.2, s 7) so a
-# substituted DIN 980 nut still leaves >= 1.4 past it. History: DIN 985 nyloc (m 5.0: 0.37 past at the true worst case) until review-pebond3 M3;
-# ISO 4032 plain nut + DIN 6797 J (preload-only lock in a creeping coat + copper stack) until review-pebond4 M1. The tooth washer is dropped: the nut
-# is the lock, and the washer only cost 0.5 mm of thread (best part is no part).
-FRONT_LOCK = ("prevailing", "DIN 980V M4 all-metal lock nut, zinc-plated steel class 8, McMaster 93795A205")
-BNUT_H_BUY = 4.2                  # McMaster 93795A205 Ht (= DIN 980 h max; tolerance not listed ⚠️): the as-bought margin
+RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 1.3, 2.2, 7.0                       # ring tongue ⚠️; front stud: DIN 6796 M4 + ISO 4035 M4 thin nut (review-pebond5 M1)
+# Front PE stud stack (review-pebond5 MAJOR 1): F1 + F2 rings, then a DIN 6796 M4 conical spring washer, 18-8 (McMaster 91477A141: ID 4.3, OD 9.0, thk 1.0,
+# overall ht 1.3 = DIN 6796 h max; read 2026-12-04), concave side to the ring, then an ISO 4035 / DIN 439 B M4 thin hex nut, zinc-plated steel class 04
+# (McMaster 90695A035: 7 AF, 2.2 high; read 2026-12-04; steel, not A2, on the stainless stud). The washer is the lock: ≈ 0.3 mm of spring travel against
+# ≈ 10 µm of embedding + coat creep (review-pebond5), where the all-metal DIN 980V nut it replaces held position but kept only 2-5 µm of elastic reserve.
+# Thread past at the worst case 2.38 mm (stud_past). History: DIN 985 nyloc until review-pebond3 M3; ISO 4032 + DIN 6797 J until review-pebond4 M1;
+# DIN 980V all-metal lock nut (McMaster 93795A205, 4.2) until review-pebond5 M1 (DIN 6796 under it leaves 0.38 mm: fails).
+FRONT_LOCK = ("spring", "DIN 6796 M4 conical spring washer (McMaster 91477A141) under an ISO 4035 M4 thin nut (McMaster 90695A035)", "DIN 6796 M4")
+# Lid PE stud stack (review-pebond5 MAJOR 1 / MINOR 5, 6): ring on the coated lid, DIN 6796 M3 (S15) concave to the ring, DIN 985 M3 nyloc (D12, h 4.0).
+LID_LOCK = ("spring", "DIN 6796 M3 conical spring washer (McMaster 91477A121) under a DIN 985 M3 nyloc", "DIN 6796 M3")
+LID_RING_TMAX, LID_NUT_H, LID_STUD_L = 0.85, 4.0, 10.0      # lid ring tongue 0.8 + 0.05 ⚠️ (same class as F2); DIN 985 M3 h max 4.0; PEM FH-M3-10 L 10
+BOND_COAT = {"F": True, "lid": True}   # stacks whose clamp path includes powder coat (ring on a coated face; flush studs). Every bond stack clamps copper tongues.
+BNUT_H_BUY = 2.2                  # McMaster 90695A035 height 2.2 (= ISO 4035 m max)
 PEM_L_TOL = 0.4                   # PEM FH-M4-12 product page: L ± 0.4 mm (review-pebond4 MINOR 3: stud_past used the nominal 12.0)
 # Worst-case stud projection (review-pebond3 M3): L - (t + sheet tol) - SCS flush-stud raise - coat under the first ring.
 SCS_STUD_RAISE = 0.015 * IN       # 0.38: SCS hardware guidelines "flush standoffs and studs ... may be raised .015" (copy read 2026-12-04, l. 247-254)
@@ -382,7 +386,7 @@ RING_TMAX = {"pe_ring_F1": 1.07, "pe_ring_F2": 0.85}   # F1 TE 35605 1.02 ± 0.0
 def stud_past(L, t_, rings_max, washer, nut_h):
     """thread past the nut on a flush stud at the worst case; pass L already reduced by PEM_L_TOL. Positive controls (fasteners17 stud_thread), at
     L 11.6: the review-pebond3 stack (DIN 985 5.0 + washer 0.5, F1 1.07 + F2 0.86) gives 0.37 -> FAIL; DIN 6796 M4 (1.3) under an ISO 4032 (3.2) 1.37 -> FAIL;
-    DIN 980 at h max 4.2 over the old DIN 6797 J 1.17 -> FAIL."""
+    DIN 6796 M4 under the DIN 980V (4.2) 0.38 -> FAIL."""
     return L - (t_ + SHEET_TOL) - SCS_STUD_RAISE - COAT_MAX - (sum(rings_max) + washer + nut_h)
 TW3_T, TW3_R, BH3_K, BH3_R = 0.9, 3.5, 1.65, 2.85                        # DIN 6796 M3 conical spring washer, 18-8 (McMaster 91477A121: ID 3.2, OD 7.0,
 # thk 0.6, overall ht 0.9, read 2026-12-04), modelled at its free height; was a DIN 6797 J M3 tooth washer (6.0 x 0.4) until review-pebond4 M1 (lock check).
@@ -439,7 +443,7 @@ def bond_clinch():
     return Compound(out)
 
 def bond_nuts():
-    """front plate: DIN 980 M4 all-metal lock nut (modelled at h max 4.2) straight on its rings. Walls and rear plate: DIN 6796 M3 conical spring washer + M3 button head into the clinch nut."""
+    """front plate: DIN 6796 M4 conical spring washer + ISO 4035 M4 thin nut on its rings. Walls and rear plate: DIN 6796 M3 conical spring washer + M3 button head into the clinch nut."""
     out = {}
     for k, (c, n, t_, L, b) in bond_axes().items():
         a = b + ring_stack(k)
@@ -454,7 +458,8 @@ def bond_nuts():
         past = stud_past(L - PEM_L_TOL, t_, [RING_TMAX.get(x, ring_t(x)) for x in nm_], TW_T, BNUT_H)
         assert past >= THREAD_PAST_MIN - 1e-6, f"bond stud {k}: worst-case thread past the nut {past:.2f} < {THREAD_PAST_MIN}"
         nut = Plane(origin=c, z_dir=n).location * Pos(0, 0, a + TW_T) * extrude(RegularPolygon(BNUT_AF / math.sqrt(3), 6), BNUT_H)
-        out[f"pe_nut_{k}"] = nut - _ax(c, n, a, a + TW_T + BNUT_H + 1, 2.05)
+        nut = nut + _ax(c, n, a, a + TW_T, 4.5)                                          # DIN 6796 M4, OD 9, at its free height 1.3
+        out[f"pe_nut_{k}"] = nut - _ax(c, n, a - 1, a + TW_T + BNUT_H + 1, 2.05)
     return out
 
 def lid():
@@ -523,10 +528,11 @@ def pem_lid_panel():
     return cyl_z(x, y, H - T - 10.0, H, 1.5)
 
 def panel_screws():
-    """Lid bond stack on the flush stud, inside: internal-tooth washer, ring (green/yellow jumper to the PE lug), M3 nyloc (no panel screws: all lid parts snap in)."""
+    """Lid bond stack on the flush stud, inside: ring (green/yellow jumper to the PE lug) on the lid, DIN 6796 M3 conical spring washer (h 0.9), DIN 985 M3
+    nyloc (4.0) (review-pebond5 M1; was ring + DIN 6797 J + nyloc). No panel screws: all lid parts snap in."""
     x, y = LID_BOND
     z = H - T
-    st = (cyl_z(x, y, z - 0.5, z, 3.0) + cyl_z(x, y, z - 1.3, z - 0.5, 3.5) + Pos(x, y, z - 5.3) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 4.0)) - cyl_z(x, y, z - 7, z + 1, 1.6)
+    st = (cyl_z(x, y, z - 0.8, z, 3.5) + cyl_z(x, y, z - 0.8 - TW3_T, z - 0.8, 3.5) + Pos(x, y, z - 0.8 - TW3_T - LID_NUT_H) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), LID_NUT_H)) - cyl_z(x, y, z - 7, z + 1, 1.6)
     for (xx, yy) in conn_holes(CONNS["inlet_iec_c14"]):                  # rear-mount inlet: ISO 7380 M3 x 10 button from outside, spring washer + nut under the flange (Schurter hardware), 0.4 N·m
         st = st + cyl_z(xx, yy, H, H + 1.65, 2.85) + cyl_z(xx, yy, H - 10.0, H, 1.45) + (Pos(xx, yy, LID_IN - 2.5 - 3.2) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 2.4) - cyl_z(xx, yy, LID_IN - 8, LID_IN, 1.6))
     return st
