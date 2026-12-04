@@ -33,3 +33,7 @@ One rule per correction: `- [area] what went wrong → what to do instead (date,
 - [gates] A routed, DRC-clean board was called "basically finished" with no gate files → readiness is gate files with independent review, not DRC counts.
 - [review] Asked the owner to open `.md` files on a phone → every sign-off gets a readable rendered page with images inline.
 - [cost] Recommended a recurring fab charge (filled vias) to avoid layout work → price layout fixes, including a slightly larger board, before a per-board charge.
+
+- **Hand-solderable over no-lead (Chris, 2026-12-04, PCB-23):** "please remember my preference for hand solderable parts when it's easily swappable in place of the QFN version." When a leaded part does the job, pick it over QFN/WQFN/WSON/DFN; check fab stock too (a no-stock QFN set an 18-day lead and forced the BMS rev C1 respin).
+
+- **Hand-solderable over no-lead (Chris, 2026-12-04, PCB-23):** "please remember my preference for hand solderable parts when it's easily swappable in place of the QFN version." When a leaded part does the job, pick it over QFN/WQFN/WSON/DFN; check fab stock too (a no-stock QFN set an 18-day lead and forced the BMS rev C1 respin).
