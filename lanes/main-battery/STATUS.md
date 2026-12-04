@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: mech-design / mech-review skill pair (Chris "go!" via ops); helper writing, then fresh review, then MB issue
+Current task: PE bonding of the coated plates and body halves on capped studs (helper main-battery-pe-bond, mech-design rule 15)
 Blockers: none (waiting: TRC tracking #WEB54563, Docan tracking)
 Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
-Last result: Blender hero render, Matte Black plates, posted MB-25
+Last result: mech skills live + reviewed (MB-26); TRC inverter ordered (MB-6)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
