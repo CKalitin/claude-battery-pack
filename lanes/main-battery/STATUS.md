@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: MB-27 simplified PCBWay email (reviewer checking); PE leads re-route (helper); then fresh PE review, SCS re-quote
+Current task: DEADLINE 22:00 MST Dec 4 (Chris): everything ready to order. Order: PE re-route (helper) → fresh review → SCS re-quote → hardware carts (MB-24) → harness quotes + fallback
 Blockers: none (PCBWay + NextPCB harness quotes awaited)
 Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
 Last result: 69f08e1 CLEAN: spring washers in every PE stack, w_pe_bf 4.06 × OD (cut stays 110); helper re-routing 5 more PE leads to ≥ 3 × OD
@@ -21,4 +21,3 @@ Last result: 69f08e1 CLEAN: spring washers in every PE stack, w_pe_bf 4.06 × OD
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
-Idle-ok: waiting on helpers (MB-27 email reviewer, PE lead re-route); resumes when they report
