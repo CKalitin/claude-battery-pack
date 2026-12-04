@@ -2,7 +2,7 @@
 
 Current task: PE bonding D58: re-review 1 major (no torque tool reaches the bond screws) -> fit them on the empty shell at step 0; fix helper running
 Blockers: none (waiting: TRC tracking #WEB54563, Docan tracking)
-Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
+Next step: PE bond fix helper (review-pebond2: tool access at step 0, lid stud torque, check hardening, screws, splice ring) -> fresh review -> pcb lengths + SCS re-quote
 Last result: PE bonds on capped SCS hardware for plates + body halves, full run CLEAN
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
