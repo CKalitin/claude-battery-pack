@@ -2,17 +2,40 @@
 
 **What this is:** the orderable list of every small part the build needs that SendCutSend, the harness vendor, the board houses and the catalog lines in [bom.md](bom.md) §2 don't already cover. **Nothing here is bought. Quotes only.** Chris places every order.
 
-**Grand total: ≈ USD 257** (257.36; +0.59 for the PE bond hardware, 2026-12-04; S17 now TE 35605 at 4.90 CAD, was 3.24 for the rejected Molex part: +1.66 CAD not yet re-totalled ⚠️; review-pebond5 M1 (2026-12-04): S2 is now the McMaster 90695A035 thin nut (3.68 / 100) and S19 the 91477A141 spring washer (2.12 / 25), not yet re-totalled ⚠️; tools and build stand listed separately, not counted): 66.24 of spare fuses + 191.12 of hardware and consumables. Of that, 43.60 is estimated (⚠️ "est.": J5, M6, S9, C2, C7, C9); the rest are prices read on 2026-12-03. Shipping to Canada is not included: three main suppliers (Bolt Depot, DigiKey, McMaster) plus Fisheries Supply for the fuses.
+**Grand total: ≈ USD 253** (252.94, re-totalled 2026-12-04 for MB-24, CAD lines at 0.701 USD/CAD read 2026-12-04; tools and build stand listed separately, not counted; C1 solder sleeves optional and not counted): 66.24 of spare fuses + 186.70 of hardware and consumables. Only **8.60 is still estimated** (⚠️ "est.": S9 fan screws 0.60, C9 bench supplies 8.00); every other price was read on 2026-12-03 or 2026-12-04. Shipping is not in the total (see **Ordering plan** below: 3 online orders + 3 local Canadian buys).
 
 | Section | USD |
 |---|---|
 | Fuses (spares only) | 66.24 |
-| Power-joint hardware | 23.73 |
-| Module | 21.51 |
+| Power-joint hardware | 25.23 |
+| Module | 22.85 |
 | Decks, bay, BMS, converters | 31.26 |
-| Shell, lid, front | 9.94 |
-| Bench consumables | 104.68 |
-| **Total** | **257.36** |
+| Shell, lid, front | 25.52 |
+| Bench consumables | 81.84 |
+| **Total** | **252.94** |
+
+**What changed in the MB-24 re-total (2026-12-04), from 257.36:** PE rows S2, S15, S17, S18, S19 (+0.59 and the review-pebond5 M1 swaps) now counted; S16 M3 × 5 from Aspen's 300-bag (45.14) to Bolt Depot #18787, the same part as D10 (0.12); C3 Kapton on hand (−13.95); C1 optional (−3.24, not counted); J12 dropped (Sensata ships the flanged nuts, −1.32); J5 now read (10.82, was 8.00 est.); M6 read (6.34, was 5.00 est.); C2 read on Amazon.ca (12.58, was 12.00 est.); C7 read at Home Depot Canada (3.76, was 10.00 est.).
+
+## Ordering plan (MB-24, 2026-12-04): fewest orders, cheapest exact parts
+Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative cheaper local suppliers." Every McMaster line was checked against a cheaper or more local exact source; McMaster stays only where it is the cheapest exact source once shipping is counted.
+
+| Order | Lines | Subtotal | Shipping to Canada | Notes |
+|---|---|---|---|---|
+| **Bolt Depot** (ships to US, Canada, Mexico; "typically 1–4 weeks" international, UPS) | 36: J1–J4, J6–J11, J15, J16, M1–M4, M7, D2, D3, D5, D9–D14, S1, S4–S6, S9–S12, S16, C10 (+ tools F3, F4) | **USD 40.19** | ⚠️ not read: shown only at checkout (Bolt Depot FAQ). Shipping to a Bellingham WA address is the domestic rate | S16 moved here from Aspen (−45.02) |
+| **DigiKey** (digikey.ca bills in CAD) | 11: M5, D1, D4, D6, D7, S7, S8, S17, S18, C5, C8 (+ C1 if wanted) | **USD 85.64** (≈ CAD 122) | ⚠️ free-shipping threshold not read | prices are DigiKey API, US site in USD, except S17 (CAD) |
+| **McMaster** | 7: J5, J13, J14, M6, S2, S15, S19 | **USD 35.15** | ⚠️ not read (McMaster quotes international shipping at order) | cheapest exact source for these, see below |
+| Fisheries Supply | F1–F3 (MRBF spares) | USD 66.24 | ⚠️ not read | ⚠️ price from 2026-11-25, not re-read |
+| RobotShop Canada | S14 | CAD 1.95 | ships in Canada | |
+| Amazon.ca | C2 Loctite 243 | CAD 17.95 | free delivery (listing, 2026-12-04) | |
+| Home Depot Canada | C7 Ox-Gard | CAD 5.37 | free delivery (listing, 2026-12-04) | |
+| Local (Canadian Tire / London Drugs) | C9 | ≈ USD 8 est. | — | ⚠️ not read |
+
+**Cheaper alternatives checked and not taken (2026-12-04, prices read live):**
+- **Accu (UK)** has every McMaster spec exactly: ISO 4017 M10 × 20 A2 16 AF ([SEBFB-M10-20-A2](https://www.accu.co.uk/full-thread-hexagon-bolts/393044-SEBFB-M10-20-A2), £1.00 each at 2), DIN 6796 A2 M3/M4/M6/M8 ([HBW-M3-A2](https://www.accu.co.uk/belleville-washers/72443-HBW-M3-A2), [M4](https://www.accu.co.uk/belleville-washers/72444-HBW-M4-A2), [M6](https://www.accu.co.uk/belleville-washers/72446-HBW-M6-A2), [M8](https://www.accu.co.uk/belleville-washers/72447-HBW-M8-A2); dims match the BOM), but international express to Canada is **£34.95 + £2/kg** (Accu delivery page): more than the whole McMaster order. Use Accu only if McMaster falls through.
+- **Bolt Depot** does not stock DIN 6796 or an M10 16 AF hex bolt (its M10 is DIN 933, 17 AF), and its thin nuts are A2 (S2 must be steel). Its M3 × 5 ISO 7380 A2 (#18787, already D10) replaces S16's 300-bag.
+- **Fastenal Canada, KR Industrial, KMS Tools:** search pages did not load headless or in Chrome (403 or JS-only). Not checked ⚠️.
+- **Home Depot Canada:** no Loctite 243 (search empty); Noalox "not sold in stores". **Canadian Tire:** Loctite 242 only (242 needs primer on A2; C2 note).
+- **DigiKey:** Loctite 243 10 mL is MOQ 5; no DIN 6796, DIN 988 or ISO 4017 M10 in its catalogue (API keyword search, 2026-12-04).
 
 **Review applied (`~/reviews/review-hwbom.md`, independent, 3 Dec):** 4 MAJOR, 9 MINOR, all taken.
 - **M1 inlet hardware (MB-23, inside-mount 6100-3):** added S10 ISO 7380 M3 × 10 (2, buy 4), S11 DIN 127 M3 split washer (2, buy 4), S12 DIN 934 M3 nut (2, buy 4). The old D9 (M3 × 10, "need 3 buy 5" in the brief) is split: the inlet's 2 are S10, and H201 became M3 × 8 under m10 (D9).
@@ -29,7 +52,8 @@
 - Prices:
   - Bolt Depot: read from boltdepot.com product tables, 2026-12-03, single-piece prices.
   - DigiKey: from the DigiKey API (US site, USD), 2026-12-03.
-  - McMaster: disc springs read from the DIN 6796 table, 2026-12-03. The M10 ISO 4017 bolt, shims and joint compound are ⚠️ not read.
+  - McMaster: disc springs read from the DIN 6796 table, 2026-12-03; the M10 bolt (ISO 4017 hex head screws, M10 filter) and the DIN 988 shims read in Chrome, 2026-12-04.
+  - Amazon.ca, Home Depot Canada: read in Chrome, 2026-12-04, CAD.
 - **Material:** A2 (18-8) stainless for the plain fasteners. Class 8.8 zinc for the two serrated flange bolts, because Bolt Depot stocks DIN 6921 only in 8.8. Nylon wherever the model calls for nylon.
 
 **Already bought elsewhere, not counted here:**
@@ -55,16 +79,16 @@
 | J2 | Serrated flange bolt M10 × 20 | DIN 6921, full thread, serrated, class 8.8 zinc, 15 AF | 5191 mount (under the + strap flange) | 1 | 2 | 0.59 each | 1.18 | [Bolt Depot #17572](https://boltdepot.com/Product-Details?product=17572) |  |
 | J3 | Hex bolt M8 × 25 | full-thread hex (ISO 4017 / DIN 933 identical at M8, 13 AF), A2 18-8 | node B, in the bay-plate hex pocket | 1 | 2 | 0.53 each | 1.06 | [Bolt Depot #5982](https://boltdepot.com/Product-Details?product=5982) |  |
 | J4 | Hex bolt M6 × 20 | full-thread hex, 10 AF, A2 18-8 | Z-strap foot, in the hex pocket (×20 not ×16: the DIN 6796 disc spring adds 2.0 mm) | 1 | 2 | 0.21 each | 0.42 | [Bolt Depot #5965](https://boltdepot.com/Product-Details?product=5965) | tip room ✓ (review m4: 4.8–5.3 mm past the nut, nothing in a Ø7 column above it; not a swept check) |
-| J5 | Hex bolt M10 × 20, **16 mm AF** | **ISO 4017** (16 AF; DIN 933 is 17 AF and does NOT fit the 16.5 mm bay-plate pocket), A2 or 8.8 | 2151 mount, in the hex pocket | 1 | 2 | 4.00 est. each | 8.00 | [McMaster ISO 4017](https://www.mcmaster.com/products/iso-4017/) | ⚠️ price not read (McMaster table did not parse); Bolt Depot's M10 is 17 AF |
+| J5 | Hex bolt M10 × **25**, **16 mm AF** | ISO 4017 dims (16 AF, head 6.4, full thread), Bumax 88 stainless (110 ksi, ≥ A2). **No M10 × 20 with a 16 AF head is sold by McMaster** (its ISO 4017 M10 list: 16 and 55 mm at 17 AF in 316, 25–50 mm at 16 AF in Bumax 88; read 2026-12-04). DIN 933 (17 AF) does NOT fit the 16.5 mm bay-plate pocket | 2151 mount, in the hex pocket | 1 | 2 | 5.41 each | 10.82 | [McMaster 93810A523](https://www.mcmaster.com/93810A523/) (read 2026-12-04). Exact × 20: [Accu SEBFB-M10-20-A2](https://www.accu.co.uk/full-thread-hexagon-bolts/393044-SEBFB-M10-20-A2), £1.00 (head 6.69) but £34.95 shipping | **× 25 checked:** tip 7.8 mm above the modelled shank end (model 17.2 mm shank, Z_P1 + 14.0); a ray cast of a Ø10 column over the tip in the v17 STLs finds only `w_p3` at 13.15 mm above the model tip, so 5.3 mm clear; nothing else. ⚠️ re-run `assembly_v17.py` with a 25 mm shank (the 2151 drops over it 5 mm higher) |
 | J6 | Hex nut M8 | DIN 934 / ISO 4032, A2, 13 AF, 6.5 high | node A 1, node B 1 | 2 | 4 | 0.17 each | 0.68 | [Bolt Depot #4778](https://boltdepot.com/Product-Details?product=4778) |  |
 | J7 | Hex nut M10 | DIN 934, A2, 17 AF, 8 high | 5191 mount | 1 | 2 | 0.32 each | 0.64 | [Bolt Depot #4779](https://boltdepot.com/Product-Details?product=4779) |  |
 | J8 | Thin (jam) nut M10 | DIN 439 / ISO 4035, A2, 17 AF, 5.0 high (read) | 2151 mount (D19: under the SB175) | 1 | 2 | 0.34 each | 0.68 | [Bolt Depot #13574](https://boltdepot.com/Product-Details?product=13574) |  |
 | J9 | Hex nut M6 | DIN 934, A2, 10 AF, 5.2 high | Z-strap foot | 1 | 3 | 0.11 each | 0.33 | [Bolt Depot #4776](https://boltdepot.com/Product-Details?product=4776) |  |
 | J10 | Flat washer M8 | DIN 125, A2 | node A 1, node B 1 | 2 | 4 | 0.08 each | 0.32 | [Bolt Depot #4518](https://boltdepot.com/Product-Details?product=4518) |  |
 | J11 | Flat washer M6 | DIN 125, A2 | Z-strap foot | 1 | 3 | 0.06 each | 0.18 | [Bolt Depot #4516](https://boltdepot.com/Product-Details?product=4516) |  |
-| J12 | Serrated flange nut M8 | DIN 6923, A2, 8 high (as modelled) | GV141BAX studs A1, A2 | 2 | 3 | 0.44 each | 1.32 | [Bolt Depot #12010](https://boltdepot.com/Product-Details?product=12010) | ⚠️ Gigavac may ship nuts with the contactor (unread); buy anyway |
+| J12 | ~~Serrated flange nut M8~~ | **supplied by Sensata:** the GV14 drawing (Rev 28-Apr-2022 p. 3, "Upright Mount Power Connection") lists "Stainless M8x1.25 flanged nut", 10 N·m max | GV141BAX studs T1, T2 | 2 | 0 | — | 0.00 | if missing on receipt: [Bolt Depot #12010](https://boltdepot.com/Product-Details?product=12010), 0.44 each | model nut is 8.0 high, Ø17 flange ⚠️ Sensata gives neither: measure on receipt; the Ø19 relief needs flange ≤ Ø18.5 |
 | J13 | Disc spring M6 / ¼" | DIN 6796, 6.4 ID × 14 OD × 1.5, h 2.0 | SB175 studs 2 (¼-20, 6.35 fits 6.4 ID) + Z-strap foot 1 | 3 | 3 | 3.63 pack of 25 | 3.63 | [McMaster 91477A161](https://www.mcmaster.com/91477A161/) | 18-8 stainless ✓ (read, review m3) |
-| J14 | Disc spring M8 | DIN 6796, 8.4 ID × 18 OD × 2.0, h 2.6 | GV14 studs T1/T2 (audit M4), under the flange nut on the copper. **Needs the bay-plate relief (main-battery model change):** open the G10 at the studs from Ø8.6 to ≈ Ø19 so nut + disc bear on copper and the G10 leaves the clamp; that frees 3.175 mm → 2.5 mm past the stud end (2 pitches) | 2 | 2 | 3.59 pack of 10 | 3.59 | [McMaster 91477A181](https://www.mcmaster.com/91477A181/) | ⚠️ GV14 stud length (15.7, scaled) still unread; works only with the relief |
+| J14 | Disc spring M8 | DIN 6796, 8.4 ID × 18 OD × 2.0, h 2.6 | GV14 studs T1/T2 (audit M4), under the flange nut on the copper; **the bay-plate relief is in the model** (`bay17.py` g10_bay holes at T1/T2 r 9.5 = Ø19, 2026-12-03), so nut + disc bear on copper and the G10 is out of the clamp | 2 | 2 | 3.59 pack of 10 | 3.59 | [McMaster 91477A181](https://www.mcmaster.com/91477A181/) (Accu HBW-M8-A2 same dims, see Ordering plan) | **stud length now from Sensata's own drawing** (Rev 28-Apr-2022 p. 3): the stud is not dimensioned; scaled against the 72.5 and 55.7 dims at 600 dpi it stands **15.9 mm** above the terminal face (the model's 15.7 was a coarser scale), and the barrier (72.5 − 55.7 = 16.8) is taller, so 16.8 is a hard upper bound. Stack Cu 3.175 + disc 2.0 (flat) + nut 8.0 = 13.2 → **2.5–2.7 mm past the nut** (2 pitches); at the drawing's −0.5 mm tolerance still 2.0 mm ✓ |
 | J15 | Flat washer ¼" SAE | 18-8, 9/32 ID × 5/8 (15.9) OD, as modelled | SB175 180BBS studs | 2 | 4 | 0.07 each | 0.28 | [Bolt Depot #2947](https://boltdepot.com/Product-Details?product=2947) |  |
 | J16 | Nylon-insert lock nut ¼-20 | 18-8 | SB175 180BBS studs | 2 | 4 | 0.16 each | 0.64 | [Bolt Depot #2554](https://boltdepot.com/Product-Details?product=2554) | height 7.6–8.3 mm (read, ASME B18.16.6) vs 6.0 modelled ✓: the stud tip is fixed and still clears deck 1 by 5.95; nut bottom 13 mm above deck 1. Use C10 anti-seize (stainless nylocs gall) |
 
@@ -77,7 +101,7 @@
 | M3 | Button head M4 × 20 | ISO 7380, A2, hex socket | module hold-down, up from under the shell | 4 | 6 | 0.13 each | 0.78 | [Bolt Depot #6626](https://boltdepot.com/Product-Details?product=6626) |  |
 | M4 | Thin (jam) nut M4 | DIN 439 / ISO 4035, A2, 7 AF, **2.2 high (read: 1.95–2.20)** | end-plate captive pockets: hold-down 4 + deck-1 standoffs 4 (model) [+ 4 T-nuts in §3a] | 8 | 15 | 0.05 each | 0.75 | [Bolt Depot #13570](https://boltdepot.com/Product-Details?product=13570) | model has 8 pockets (tnuts.stl), §3a says 12: covered either way |
 | M5 | Hex standoff M4 M-F 25 mm | Würth 971250477, stainless, 7 AF, male 8 mm | deck-1 standoffs into the end-plate nuts | 4 | 5 | 2.37 each | 11.85 | [DigiKey](https://www.digikey.com/en/products/detail/würth-elektronik/971250477/9488862) |  |
-| M6 | Shim washer 4 × 8 × 0.5 | DIN 988, steel | under the 25 mm deck-1 standoffs (model is 25.5) | 4 | 10 | 5.00 est. pack | 5.00 | [McMaster shim washers](https://www.mcmaster.com/products/shim-washers/) | ⚠️ price and part not read |
+| M6 | Shim washer 4 × 8 × 0.5 | DIN 988, spring steel, ID 4 (+0.03/+0.4), OD 8, 0.5 −0.05/0 | under the 25 mm deck-1 standoffs (model is 25.5) | 4 | 50 (pack) | 6.34 / 50 | 6.34 | [McMaster 98055A088](https://www.mcmaster.com/98055A088/) (read 2026-12-04) |  |
 | M7 | Button head M4 × 12 | ISO 7380, A2 | deck-1 screws 4 + relay 1 (PE / IMD moved to S13, M4 × 14) | 5 | 7 | 0.09 each | 0.63 | [Bolt Depot #6624](https://boltdepot.com/Product-Details?product=6624) |  |
 
 ### Decks, bay, BMS, converters
@@ -117,7 +141,7 @@
 | S12 | Hex nut M3 | DIN 934, A2, 5.5 AF | 6100-3 inlet | 2 | 4 | 0.07 each | 0.28 | [Bolt Depot #4773](https://boltdepot.com/Product-Details?product=4773) |  |
 | ~~S13~~ | ~~Button head M4 × 14~~ | — | **dropped 2026-12-04:** the PE lug and IMD ring moved from plate screws to bare PE bond studs; those two screws are S1 now | 0 | 0 | — | 0.00 | — |  |
 | S14 | Button head M3 × 4 | ISO 7380-1, A2 (dk 5.7, k 1.65, 2.0 hex) | PE bonds with **one** ring, into SCS S-M3-0 clinch nuts (head inward): walls (body B ×2, body A ×1) + rear plate +y; tip 0.8 mm inside the wall outer face (with the S15 spring washer at free height; was 0.3 with the tooth washer). Engages the nut's whole 2.27 mm thread (PEM T 1.5 + A 0.77) = 4.5 pitches: **below the in-house 1 d rule, accepted** (D58 exception, PEM-rated joint carrying only its own clamp) | 4 | 10 (one pack) | 1.95 CAD / 10-pack | 1.95 CAD | [RobotShop Canada, 3D Printing Canada M3 × 4 stainless button head, 10-pack](https://ca.robotshop.com/products/3d-printing-canada-usa-3d-printing-canada-stainless-steel-metric-thread-button-head-cap-screw-m3-4-mm-10-pack) (304 = A2; ships in Canada; search listing 2026-12-04) ⚠️ ISO 7380 head dims (dk 5.7, k 1.65) not stated by the seller: measure on receipt. Bulk fallback: Aspen ME125-305X4, box of 900, $186.00 USD (review-pebond2 MINOR 4) | **bag and label "PE bond, M3 × 4"**: an M3 × 6 (S4) in a wall pokes 1.2 mm out (was 1.7), into the lid skirt |
-| S16 | Button head M3 × 5 | ISO 7380-1, A2 (dk 5.7, k 1.65, 2.0 hex) | PE bond with **two** rings: rear plate −y (IMD ring + body-A jumper) into the S-M3-0 clinch nut; tip 2.2 mm inside the 3.175 plate's outer face (S15 spring washer), whole 2.27 mm nut thread engaged. Was M4 × 5 / M4 × 4 into F-M4-2 flush nuts until review-pebond M2 (no M4 × 4 source was found) | 1 | 300 (bag) | 45.14 USD / bag of 300 | 45.14 USD | [Aspen Fasteners, M3-0.5 × 5 ISO 7380-1 A2, ME125-305X5](https://www.aspenfasteners.com/m3-0-5-x-5mm-iso-7380-1-metric-button-head-hex-socket-cap-screws-a2-stainless-steel/) (bag of 300 is the smallest pack: price read live by review-pebond2, 2026-12-04) ⚠️ Canada shipping not read; no small-pack M3 × 5 A2 found in Canada (3D Printing Canada lists 4, 6, 8 mm but not 5) | bag and label "PE bond, M3 × 5" |
+| S16 | Button head M3 × 5 | ISO 7380, A2 (same part as D10) | PE bond with **two** rings: rear plate −y (IMD ring + body-A jumper) into the S-M3-0 clinch nut; tip 2.2 mm inside the 3.175 plate's outer face (S15 spring washer), whole 2.27 mm nut thread engaged. Was M4 × 5 / M4 × 4 into F-M4-2 flush nuts until review-pebond M2 | 1 | 2 | 0.06 each | 0.12 | [Bolt Depot #18787](https://boltdepot.com/Product-Details?product=18787) (MB-24, 2026-12-04: replaces the Aspen ME125-305X5 bag of 300 at 45.14) | bag and label "PE bond, M3 × 5"; ⚠️ head dk 5.7 / k 1.65 as D10, measure on receipt |
 | S17 | Ring terminal, PE splice (`pe_ring_F1`) | TE 35605, 12–10 AWG class (5,180–13,100 CM), #8 / M4 stud, insulation entry up to 7.62 mm (pcb rev S); tongue 1.02 ± 0.05, width 9.53, hole 4.34 (TE C-35605 rev F, read by pcb) | PE splice on the front-plate FH-M4-12 stud: 4 × 18 AWG (3.3 mm²) in one barrel (review-pebond2 MINOR 5); harness vendor crimps it (W1); this line is the spare | 1 | 2 | 2.45 CAD each | 4.90 CAD | [DigiKey Canada, TE 35605](https://www.digikey.ca/en/products/detail/te-connectivity-amp-connectors/35605/293063) (3,429 in stock, CAD 2.45, DigiKey API 2026-12-04) | replaces the Molex part rejected by pcb rev S (insulation entry too small for 4 × 18 AWG). Worst-case thread past the stud nut with it: 2.38 mm (S19 + S2 at h max, PEM L − 0.4; tower17.stud_past) |
 | S18 | Ring terminal, uninsulated #8 (`pe_ring_F2`) | Panduit P18-8R-C, 22-18 AWG, #8 stud (hole 4.3), A 18.0, M 14.0 ± 0.76, barrel Ø3.56, 0.8 tin-plated copper (Panduit drawing A41263 rev 07) | `w_pe_bf` front end on the FH-M4-12 stud; harness vendor crimps it (C17); this line is the spare | 1 | 2 | 0.68 USD each (DigiKey API 2026-12-04, 4,034 in stock) | 1.36 | [DigiKey P18-8R-C](https://www.digikey.com/en/products/result?keywords=P18-8R-C) | replaces the insulated PN18-8R-C on this end (its rigid sleeve ended 17.6 mm out, over the light pipe); bare barrel at PE potential inside the earthed shell |
 | S15 | Conical spring washer M3 | DIN 6796, 18-8, ID 3.2, OD 7.0, thk 0.6, overall ht 0.9 | wall + rear-plate PE bonds under the M3 × 4 / × 5 heads, and the lid PE stud under its nyloc (review-pebond5 M1): keeps clamp through ring creep (review-pebond4 M1; was a DIN 6797 J M3 tooth washer). Concave side toward the ring | 6 | 100 (pack) | 4.97 USD / 100 | 4.97 USD | [McMaster 91477A121](https://www.mcmaster.com/91477A121/) (DIN 6796 table read 2026-12-04) | engagement with it at free height: 2.30 of the nut's 2.27 mm (M3 × 4, one ring); tip 0.8 inside the wall's outer face; flattened (0.6) the tip goes 0.3 deeper, still inside |
@@ -126,9 +150,9 @@
 
 | # | Item | Spec | Used at | Need | Unit | Supplier | |
 |---|---|---|---|---|---|---|---|
-| T1 | Torque screwdriver 0.1–0.6 N·m | Wiha TorqueVario-S 36850, 4 mm drive, ±6 %, handle Ø23 × 127 | the five S-M3-0 bond screws (0.4 N·m), H201 (0.5) | 1 | ⚠️ price not read | Wiha / RS (RS 2436291 lists 0.1–0.6 N·m, 4 mm drive) | bits not included |
+| T1 | Torque screwdriver 0.1–0.6 N·m | Wiha TorqueVario-S 36850, 4 mm drive, ±6 %, handle Ø23 × 127 | the five S-M3-0 bond screws (0.4 N·m), H201 (0.5) | 1 | ⚠️ price not read: not on DigiKey; Amazon.ca lists only the TorqueVario-S **Electric** sets (2026-12-04) | Wiha / RS (RS 2436291 lists 0.1–0.6 N·m, 4 mm drive) | bits not included |
 | T2 | System 4 (C4) micro-bit holder blade + 2.0 mm hex micro-bit | Wiha 09195 bit holder System 4 (Farnell U759 00) ⚠️ fit to 36850 not confirmed on wiha.com; 2.0 hex C4 micro-bit ⚠️ part number not read | with T1 | 1 + 2 | ⚠️ | Farnell / Wiha | the assembly sweep assumes 195 mm overall ⚠️ |
-| T3 | Torque screwdriver 0.8–5.0 N·m | Wiha TorqueVario-S 26463, 4 mm drive, ±6 %, Ø36 × 138 (Wiha listing: 0.8–5.0 N·m; one catalogue says 1.0–5.0 ⚠️) | front stud nut 1.5 N·m, lid stud 0.9 N·m | 1 | ⚠️ price not read; RS lists it discontinued: Wiha 30495 (0.8–5 N·m, 138 mm, Farnell 3775709) ⚠️ as the stand-in | Wiha / Farnell | if neither covers 0.9, the lid stud takes a 0.4–1.0 N·m TorqueVario-S (RS 7064821) |
+| T3 | Torque screwdriver 0.8–5.0 N·m | Wiha TorqueVario-S 26463, 4 mm drive, ±6 %, Ø36 × 138 (Wiha listing: 0.8–5.0 N·m; one catalogue says 1.0–5.0 ⚠️) | front stud nut 1.5 N·m, lid stud 0.9 N·m | 1 | ⚠️ price not read. **⚠️ part number suspect:** DigiKey's Wiha 26463 is "SCREWDRIVER HEX 1/8\" 6.3\"" (a ball-end hex driver), and Wiha 30495 is "WRENCH SET", CAD 279.64 (DigiKey API 2026-12-04): re-check both numbers on wiha.com before buying | Wiha / Farnell | if neither covers 0.9, the lid stud takes a 0.4–1.0 N·m TorqueVario-S (RS 7064821) |
 | T4 | 1/4″ bit holder for TorqueVario-S | Wiha 27526 (series 28599), ball clamping, 4 mm hex shank, 162 mm, Ø11 (wiha.com 27526 product listing, 2026-12-04) | with T3 | 1 | 1 | ≈ 34 CAD | ≈ 34 CAD | Amazon.ca / TME (Wiha 27526) | Wiha 28581 (named before) is not on wiha.com's TorqueVario-S pages (review-pebond4 MINOR 8) |
 | T5 | 7 mm deep socket 1/4″ + adaptor | Wera 8790 HMA Deep 7.0 mm (05004504001, L 50, d1 10.8) + Wera 870/1 adaptor 1/4″ hex → 1/4″ square (05136000001, 25 mm) (wera.de, read 2026-12-04) | front stud lock nut | 1 + 1 | ⚠️ | Wera | stud stands up to 4.2 mm past the nut top, so the socket needs ≥ 7.4 mm clear depth: a deep socket ("for protruding threaded rods", wera.de) ⚠️ depth not published: **before use, push it over an M4 screw standing 7.5 mm out of a nut; it must seat on the nut flats.** Replaces the 869/4 M nutsetter (magnet depth unknown, review-pebond4 MINOR 8) |
 | T6 | 5.5 mm 1/4″ nut bit | any 1/4″ hex nut setter 5.5 mm | lid stud M3 nyloc | 1 | ⚠️ | — |  |
@@ -142,11 +166,11 @@
 
 | # | Item | Spec | Used at | Need | Buy | Unit (USD) | Line (USD) | Supplier | |
 |---|---|---|---|---|---|---|---|---|---|
-| C1 | Solder sleeve (**optional**: Chris can solder + heat-shrink instead, MB-24 2026-12-04) | TE Raychem CWT-9002 (0.105", 22 AWG); CWT-9001 if the GV14 leads are 24 AWG | C04 GV14 coil splice: 2 used + 2 spare | 2 | 4 | 0.81 each | 3.24 | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-raychem-cable-protection/CWT-9002/573480) |  |
-| C2 | Threadlocker, medium | **Loctite 243** Blue, 6–10 mL (rated for inactive metals such as A2 without primer; 242 needs 7649 primer on stainless, review m7 ⚠️ from memory) | DIN 439 captive nuts, hold-down. **Not** on the flex tap screws (current path) | 1 | 1 | 12.00 est. each | 12.00 | local hardware store (Bolt Depot stocks only 242 and 271; DigiKey's Loctite blue 10 mL is MOQ 5 at 25.85) | ⚠️ price not read |
-| C3 | Polyimide tape ½" (**Chris has Kapton: don't buy**, MB-24 2026-12-04) | Bertech PPTA-1/2, 36 yd | bus_A edge under the flex, flange-bolt heads (README step 1), inner and outer pocket windows on the end plates (strips; C4 dropped); replaces bom.md P23's tape | 1 | 1 | 13.95 roll | 13.95 | [DigiKey](https://www.digikey.com/en/products/detail/bertech/PPTA-1-2/14670716) |  |
+| C1 | Solder sleeve (**optional, not in the total**: Chris can solder + heat-shrink instead, MB-24 2026-12-04) | TE Raychem CWT-9002 (0.105", 22 AWG); CWT-9001 if the GV14 leads are 24 AWG | C04 GV14 coil splice: 2 used + 2 spare | 2 | 0 (4 if wanted) | 0.81 each | 0.00 (3.24 if bought) | [DigiKey](https://www.digikey.com/en/products/detail/te-connectivity-raychem-cable-protection/CWT-9002/573480) |  |
+| C2 | Threadlocker, medium | **Loctite 243** Blue, 6 mL tube (Loctite 1330799; rated for inactive metals such as A2 without primer; 242 needs 7649 primer on stainless, review m7 ⚠️ from memory) | DIN 439 captive nuts, hold-down. **Not** on the flex tap screws (current path) | 1 | 1 | CAD 17.95 | 12.58 | [Amazon.ca, Loctite 1330799 243 6 mL](https://www.amazon.ca/s?k=loctite+243+10ml) (read 2026-12-04, free delivery) | Home Depot Canada has no 243; Canadian Tire has 242 only; DigiKey 10 mL is MOQ 5. Buy from the Loctite-sold offer (counterfeit risk on marketplace sellers) |
+| C3 | Polyimide tape ½" (**Chris has Kapton: don't buy**, MB-24 2026-12-04) | Bertech PPTA-1/2, 36 yd | bus_A edge under the flex, flange-bolt heads (README step 1), inner and outer pocket windows on the end plates (strips; C4 dropped); replaces bom.md P23's tape | 1 | 0 | — | 0.00 | on hand |  |
 | C5 | Cable tie 4" (100 mm), 18 lb | Panduit PLT1M-C, natural nylon 6/6, UL | 20 modelled ties + bundle ties; replaces the tie part of bom.md P25 | 20 | 50 | 0.22 each (25+) | 11.10 | [DigiKey](https://www.digikey.com/en/products/detail/panduit-corp/PLT1M-C/280033) |  |
-| C7 | Joint compound for bare copper | oxide-inhibiting compound for Cu–Cu bolted joints (e.g. NO-OX-ID A-Special or Panduit CMP-100) | Z-strap foot (audit A6) and other bare-copper faces, thin film | 1 | 1 | 10.00 est. tube | 10.00 | [McMaster electrical joint compound](https://www.mcmaster.com/products/electrical-joint-compound/) | ⚠️ price not read; DigiKey's Panduit CMP-100-1 is 0 stock. Not the silicone dielectric grease |
+| C7 | Joint compound for bare copper | oxide-inhibiting compound: Gardner Bender Ox-Gard OX-100B, 1 oz | Z-strap foot (audit A6) and other bare-copper faces, thin film | 1 | 1 | CAD 5.37 | 3.76 | [Home Depot Canada, OX-100B](https://www.homedepot.ca/search?q=anti-oxidant%20compound) (SKU 1000103601, read 2026-12-04, free delivery) | ⚠️ GB markets it for Al and Cu connections; composition (zinc-particle?) not read; fallback Panduit CMP-100 or NO-OX-ID A-Special. Not the silicone dielectric grease |
 | C8 | Fast-set epoxy | MG Chemicals 8332-25ML | bead round the 3 hex heads in the bay-plate pockets (README) | 1 | 1 | 30.49 each | 30.49 | [DigiKey](https://www.digikey.com/en/products/detail/mg-chemicals/8332-25ML/6035517) | any 5-min epoxy works; this is the DigiKey price |
 | C9 | Scotch-Brite pad + isopropyl alcohol | bench | clean copper faces before assembly | 1 | 1 | 8.00 est. | 8.00 | local hardware | ⚠️ estimate |
 | C10 | Anti-seize | MRO Solutions 1000, 8 oz brush-top can (Bolt Depot: "particularly suitable for stainless"; the 2000 is the copper one) | module rods into the A2 nylocs (torque.md "greased rod"), SB175 ¼-20 nylocs. **Not** on Cu–Cu joints (C7) | 1 | 1 | 15.90 can | 15.90 | [Bolt Depot #18793](https://boltdepot.com/MRO_solutions_1000_anti-seize) | ⚠️ composition not read (copper-free assumed from the range) |
@@ -154,8 +178,8 @@
 **Overlap with bom.md:** C3 replaces P23's tape (10.00 est.), and C5 replaces the cable-tie part of P25. P24's lugs and heat shrink are now the harness vendor's (W1), all of it (C6 dropped: MB-23 made the lid harness vendor-built). When bom.md is next re-totalled, take those amounts out of P23, P24 and P25 so nothing is counted twice.
 
 ## Findings from building this list (for main-battery)
-1. **⚠️ The M10 bolt for the 2151 must be ISO 4017 (16 mm AF).** The bay-plate pocket is cut for 16.0 + 0.5 mm (`bay17.py` HEX["M10"]). Bolt Depot's metric M10 hex bolt is 17 mm AF (DIN 933; read on the product page) and won't go in. Order it from McMaster ISO 4017 (J5). Don't substitute a DIN 933 bolt.
-2. **⚠️ The DIN 6796 disc spring under the GV14 nuts (bom.md "Overnight audit", audit M4) doesn't fit as modelled.** The stack is Cu 3.175 + G10 3.175 + an 8.0 mm flange nut on a 15.7 mm stud, so the nut passes the stud end by only 1.35 mm, and an M8 disc (2.6 mm) leaves it short. **Fix (review m5): relieve the G10 bay plate at T1/T2 from Ø8.6 to ≈ Ø19** (flange nut Ø17) so nut and disc bear on the copper. That takes the G10 out of the clamp (the creep case in torque.md) and frees 3.175 mm: 2.5 mm past the stud end (2 pitches). This is a bay17 change plus a clearance re-run (main-battery). J14 is now need 2 on that basis; the stud length (15.7, scaled) stays ⚠️ until Sensata's drawing is read (audit M13). The SB175 (11.45 mm past) has room for its disc springs.
+1. **The M10 bolt for the 2151 must have a 16 mm AF head (ISO 4017).** The bay-plate pocket is cut for 16.0 + 0.5 mm (`bay17.py` HEX["M10"]). DIN 933 (17 AF, Bolt Depot's and most "A2 M10" listings) won't go in. McMaster sells no 16 AF M10 × 20, so J5 is the Bumax 88 M10 × **25** (16 AF), checked for tip room (5.3 mm clear of `w_p3`); the exact × 20 exists only at Accu (UK, £34.95 shipping). ⚠️ The model's shank is 17.2 mm long, not 20: re-run `assembly_v17.py` with 25.
+2. **GV14 disc spring (J14): closed.** The Ø19 relief at T1/T2 is in the model (`bay17.py` g10_bay, r 9.5, 2026-12-03), so nut and disc bear on the copper and the G10 is out of the clamp. Sensata's drawing (Rev 28-Apr-2022 p. 3) doesn't dimension the stud; scaled at 600 dpi it stands 15.9 mm above the terminal face (≤ 16.8, the barrier height), so the nut ends 2.5–2.7 mm short of the stud tip, 2.0 mm at −0.5 tolerance ✓. The same drawing lists a stainless M8 flanged nut with the upright mount, so J12 isn't bought. The SB175 (11.45 mm past) has room for its disc springs.
 3. **Z-strap foot bolt goes from M6 × 16 to M6 × 20** (J4), because the disc spring adds 2.0 mm. Tip room checked by the review (m4): 4.8–5.3 mm past the nut, nothing above it ✓ (coarse STL column check; re-run `assembly_v17.py` next time).
 4. **The model has 5 bay standoffs** (and 5 top and 5 bottom screws). §3a says 4. The audit and the model agree on 5 bay-plate holes. This list uses 5.
 5. **These were missing from §3a:**
@@ -206,9 +230,9 @@
 | Node B (M8 × 25 + washer + nut) | J3, J10, J6, C8 (epoxy bead) |
 | Strap foot (M6 × 16 + washer + nut) | J4 (now × 20), J11, J9, J13, C7, C8 |
 | 5191 mount (DIN 6921 M10 × 20 + DIN 934) | J2, J7, C3 |
-| 2151 mount (ISO 4017 M10 × 20 + DIN 439) | J5, J8, C8 |
+| 2151 mount (ISO 4017-dims M10 × 25, 16 AF + DIN 439) | J5, J8, C8 |
 | Fan (4 thread-forming) | S9 (#10 pan tapping per SameSky; price ⚠️) |
-| *(not in §3a)* GV14 studs | J12, J14 (with the bay-plate relief) |
+| *(not in §3a)* GV14 studs | Sensata flanged nuts (J12 not bought), J14 (bay-plate relief in the model) |
 | *(not in §3a)* SB175 studs | J15, J16, J13, C10 |
 | *(not in §3a)* 6100-3 inlet, inside mount (MB-23) | S10, S11, S12 |
 | *(not in §3a)* bay standoffs, inverter base, LED spacers | D1, D10, S8 |
@@ -223,25 +247,21 @@
   - bumpers and edge trim (bom.md P20–P22);
   - the rear-plate black film strip (P23, not tape).
 - **Tools, not parts:** a torque driver for 0.4–8 N·m, a deep 10 mm socket for the terminal nuts, an M4 tap to chase the powder coat, and a heat gun for C1.
-- ⚠️ **Not resolved:** Gigavac and Anderson may ship hardware with the GV14 and the 180BBS (unread). If they do, J12, J15 and J16 become spares.
+- **GV14 nuts:** supplied (Sensata drawing p. 3), so J12 isn't bought. ⚠️ Anderson may ship hardware with the 180BBS (unread); if it does, J15 and J16 become spares.
 
-## ⚠️ items (16 lines)
-- **Price not read (6):**
-  - J5: M10 ISO 4017, McMaster;
-  - M6: DIN 988 shim;
-  - S9: #10 pan tapping fan screws;
-  - C2: Loctite 243 (local);
-  - C7: joint compound;
-  - C9: bench supplies.
-- **Fuse prices (3):** F1–F3 use the 2026-11-25 P9 price; Fisheries Supply's Canada shipping is not checked.
+## ⚠️ items (MB-24 re-check, 2026-12-04: 11 lines)
+- **Price not read (2):** S9 #12 pan tapping fan screws (0.60 est.); C9 bench supplies (8.00 est.).
+- **Shipping not read (4 orders):** Bolt Depot, DigiKey, McMaster and Fisheries Supply show Canada shipping only at checkout.
+- **Fuse prices (3):** F1–F3 use the 2026-11-25 P9 price.
 - **Stock (1):** S8 (DigiKey gives no stock figure; fallback spacer named).
-- **Fit or spec unconfirmed (6):**
-  - J12: maker may supply nuts;
-  - J14: GV14 stud length, and needs the bay-plate relief;
+- **Fit or spec unconfirmed (5):**
+  - J5: 25 mm shank, re-run the assembly sweep;
+  - J12: Sensata flanged-nut height and flange Ø (needs ≤ 18.5 for the Ø19 relief): measure on receipt;
   - M1: lock type and Docan torque;
   - D6: CBTS150A thread depth (M3 × 8 needs 6.4 mm);
-  - D10: screw penetration and head gap;
-  - C10: anti-seize composition.
+  - D10: screw penetration and head gap; C7 Ox-Gard composition; C10 anti-seize composition.
+- **Tools (not counted):** T1, T3 prices; T3's Wiha numbers 26463 / 30495 look wrong (DigiKey: a hex driver and a wrench set).
+- **Closed 2026-12-04 (MB-24):** J5 price; J14 GV14 stud length (Sensata drawing) and the bay-plate relief (in the model); J12 (Sensata supplies the nut); M6 price; C2 price; C7 price; S16 (Bolt Depot, no 300-bag).
 - **Closed by the review (3 Dec):** J4 tip room, J13 material, J16 nut height, C6 (deleted), S9 part choice, D6 stock.
 - **Not in this BOM, flagged for the owners:** ~~body-half ↔ lid bonding through coated faces~~ (closed by D58: every coated part has its own PEM bond on bare thread, enclosure.md); torque.md strap-foot 5 vs 8 N·m; README l.43 stale Sunon fan row; README step 11 "M3 × 10"; whether Bolt Depot / McMaster ship to Canada.
 
