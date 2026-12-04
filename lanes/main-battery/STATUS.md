@@ -2,7 +2,7 @@
 
 Current task: DEADLINE 22:00 MST Dec 4 (Chris): everything ready to order. Order: PE re-route (helper) → fresh review → SCS re-quote → hardware carts (MB-24) → harness quotes + fallback
 Blockers: none (PCBWay + NextPCB harness quotes awaited)
-Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
+Next step: when PE fix CLEAN → fresh review → SCS re-quote + issue; collect hardware carts (helper) and harness fallback cart (helper) → one issue per order; 18:00 MST not-ready list to ops
 Last result: 69f08e1 CLEAN: spring washers in every PE stack, w_pe_bf 4.06 × OD (cut stays 110); helper re-routing 5 more PE leads to ≥ 3 × OD
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
