@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: PCB-21 reasked (A Canadian Circuits only / B all three / C none); harness quotes out (NextPCB rev T+U diff, PCBWay email sent with U); vendor replies
+Current task: PCB-21 B: emails sent (Canadian Circuits, Bittele); Screaming Circuits form via helper pcb-PCB-21-screaming
 Blockers: none
 Next step: check harness quotes against bundle rev T when posted; act on PCB-21 answer
 
-Idle-ok: waiting on Christopher (PCB-21 A/B/C), NextPCB + PCBWay harness quotes, PCBWay BMS review/Liam, Zep flex confirmation
-Last result: 18:21 UTC: PCB-21 answered (all over $1k at 5 boards); drafts: HVC role + ckalitin.com; quote README trimmed (3224f91)
+Last result: 18:26 UTC: sponsorship emails sent per Christopher's "Decision: B"
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
