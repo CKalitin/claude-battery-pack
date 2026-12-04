@@ -148,3 +148,31 @@ Counts: 0 BLOCKER, 1 MAJOR, 6 MINOR, 7 NOTE. 41 items judged (table at the end),
 | 41 | LCSC stock TPS62933DRLR C3200405: 21,455 at USD 0.473 | PASS | LCSC API 2026-12-04 ~20:15 UTC |
 
 Not judged: MP2338 shutdown spec (datasheet not downloadable); LCSC stock of Yageo RC0603FR-0752K3L (search API unavailable).
+
+## Pass 2 (2026-12-04, commit 5ff8c536, board md5 4b18438b7da2b60c6a36a3d9bdf6e45b)
+Scope: only the fixes for M1, m1-m5b. I re-checked each on the artifacts myself, not from the fix notes.
+
+**Verdict pass 2: no BLOCKER or MAJOR remains.** M1 is closed as a board issue: copper added and the limit recorded in B38. One owner/firmware follow-up is left (P2-1). It is not a board defect.
+
+| Finding | Check done | Result |
+|---|---|---|
+| M1 copper | Read from the board: GND vias 0.3/0.6 at (239.2, 148.2), (238.65, 148.85), (237.85, 148.95) beside pin 4 in the F.Cu pour; (238.6, 145.45) in the pin-1 island, joined by a 0.28 mm stub; under-body pin 1-4 link now 0.3 mm (0.255 mm to the signal pads, above the 0.2 rule); +BATT vias at (235.75, 145.2) and (236.5, 145.5). Zone render checked | PASS |
+| M1 loss / TJ | calc .out: 1.19 W at 3 A → 131-193 °C; 0.88 W at 2.45 A → 113-159 °C; 0.33 W at 1.2 A → 80-97 °C. Matches my estimate (≈ 1.2 / 0.88 W) | PASS |
+| M1 limit | B38 and buck-5v.md §C1.7: "3 A continuous at 60 °C board air is not shown", bench at 2.5 A and 3 A, LED continuous at the 5 W default until then | Recorded (see P2-1) |
+| m1 | bms-bom.csv and NextPCB xlsx R302 = UNI-ROYAL 0603WAF5232T5E; LCSC C23198 180,700 in stock (API, 2026-12-04) | PASS |
+| m2 | fab-notes.md header md5 4b18438b… = md5sum of bms.kicad_pcb | PASS |
+| m3 | Footprint: copper pads F.Cu+F.Mask only, separate F.Paste pads 0.67 × 0.28 at ±0.74, i.e. TI's stencil span 0.405-1.075. In the regenerated zip's F_Paste Gerber, the 8 U301 flashes are 0.67 × 0.28 at x 138.61 / 140.09 | PASS |
+| m4 / m5 | calc: +5V ≈ 42 µF eff, flagged for bench; 1.5 A step dip ≈ 90 mV → 4.705 V vs 4.7 V (5 mV margin, assumes the step stays slow), bench item | PASS as bench items |
+| m5b | Sheet 3 at 300 dpi: R302 "52.3k" and C307 "47n 50V" are clear of other symbols and wires | PASS |
+| DRC on a copy | `--severity-all --schematic-parity --refill-zones`: 0 errors, 0 unconnected, 0 parity; 3 known lib_footprint_mismatch warnings (J206, J203, U501) | PASS |
+| release_check bms | PASS: 67 BOM lines, 180 CPL rows, mask webs 0 below 0.127, copper 0 below 0.2, holes 0 below 0.25 | PASS |
+
+**P2-1 (NOTE, owner and firmware follow-up):**
+- R4 ("up to 3 A continuous") is Chris's requirement (2026-11-27). The board now meets it only for bursts until the bench test passes.
+- B38 calls the limit "accepted", but only Chris can accept a reduced R4. Put it to him in the PCB-23 issue, or let the bench result settle it.
+- The "LED continuous at 5 W default" safeguard isn't in any firmware yet: `bms/fw` has only `selftest/`. Add it to the firmware requirements so it isn't lost.
+
+**P2-2 (NOTE):**
+- `bms-gerbers.zip` is gitignored, so commit 5ff8c536 doesn't contain it.
+- The copy on disk (md5 b0681510…, 20:24) is the one regenerated from board 4b18438b.
+- Upload that file, not an older download.
