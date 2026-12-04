@@ -49,7 +49,7 @@ Sign-offs that belong to the owner: intent (0), brief (2), release (8). Show the
 ## Owner standards this skill was built for
 **Reference schematic style:** `references/owner-style-chris.md`, from Chris's UBC Solar HVC rev 1.0. Read it before any schematic for Chris.
 
-Christopher Kalitin, worked on the battery at UBC Solar (never electrical lead):
+Christopher Kalitin, built the high-voltage controller (HVC) for UBC Solar's battery (never 'electrical lead'); blog ckalitin.com:
 - full PCBA at a catalog fab (PCBWay / NextPCB); Chris hand-solders board parts when it saves time (3 Dec: "I can hand solder, I am compienent and hand soldered the HVC."), never WQFN; harnesses vendor-built (W1);
 - readable schematics;
 - boards no bigger than proven;

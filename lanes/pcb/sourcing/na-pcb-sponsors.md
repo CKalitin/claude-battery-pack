@@ -13,7 +13,7 @@ Quotes only: no orders, accounts, forms or messages were sent. ⚠️ = estimate
 - **China isn't uniformly a month:** that's PCBWay/NextPCB (NextPCB parts 18 days, 2026-12-01). JLCPCB quoted boards 24 h plus assembly 3–4 days for the LED, and BMS delivery 16–22 Dec if ordered on 2 Dec (fab-notes), so about 2–3 weeks door to door.
 - **One parts catch on the LED board:** its pixel, the OPSCO SK6805-EC20, is not stocked at DigiKey (0 results, 2026-12-04). A North American turnkey build would need the Inolux **IN-PI20TAT5R5G5B** instead (DigiKey stock 8,440, enough for 5 boards at 1,545 pcs) or pixels shipped in by the customer. The current `led/hw/fab/led-bom.csv` lists the SK6805-EC20.
 - **Price:** for the 5-board quantity, a paid North American quick-turn turnkey build probably costs more than USD 1,000 per design ⚠️. It probably fits at **qty 2** or with a sponsor discount. For comparison, the paid China quotes for qty 2 assembled are BMS 203.64 + parts (rev C) and LED 142.97–191.10 at JLCPCB (fab-notes).
-- **Sponsorship:** the programs found are written for **college teams and nonprofits**. Christopher's build is a personal open project. Pitch it as an open-source student engineering project by a UBC student who worked on the battery at UBC Solar.
+- **Sponsorship:** the programs found are written for **college teams and nonprofits**. Christopher's build is a personal open project. Pitch it as an open-source student engineering project by a UBC student who built the high-voltage controller for UBC Solar's battery.
 
 ## Ranking
 Board facts: **BMS rev C** is 4 layers, 213.4 × 65 mm (21.5 in²), 178 placements (TQFP-48 AFE, WQFN-9 regulator, ESP32-S3 module with 12 via-in-pad holes), ENIG, black mask. **LED REV B** is 2 layers, 160 × 264.9 mm (65.7 in²), 623 placements (309 pixels), black mask.
@@ -69,7 +69,7 @@ Flex cell-sense board (446 × 86 mm, bare): CCI, Candor, Sierra and AdvancedPCB 
 - Circuits Central: https://www.circuits-central.com/services-capabilities/pcb-prototyping-and-quick-turn-assembly/
 - Candor: https://ubcorbit.com/ (silver sponsor logo) · https://iconnect007.com/article/145086/candor-elevates-pcb-fabrication-services-with-continued-facility-upgrades/145083/pcb
 - Tempo: https://iconnect007.com/article/137323/network-pcb-assumes-manufacturing-services-from-tempo-automation/137326/smt
-- Christopher's earlier PCBWay-sponsored write-up: https://ckalitin.github.io/posts/analog-bms-project/
+- Christopher's earlier PCBWay-sponsored write-up: https://ckalitin.com/posts/analog-bms-project/
 
 ## Draft emails (top 3; nothing sent)
 
@@ -78,7 +78,7 @@ Subject: Sponsorship request: two assembled prototype boards for an open battery
 
 Hello,
 
-I'm a UBC engineering student and worked on the battery at UBC Solar. I'm building a 1 kWh+ battery pack that I'm designing end to end in the open with Claude, Anthropic's AI. The design, CAD and every board are public on GitHub (github.com/CKalitin/claude-battery-pack), and I write the build up on my blog (ckalitin.github.io) and on X.
+I'm a UBC engineering student, and I built the high-voltage controller for UBC Solar's battery. I'm building a 1 kWh+ battery pack that I'm designing end to end in the open with Claude, Anthropic's AI. The design, CAD and every board are public on GitHub (github.com/CKalitin/claude-battery-pack), and I write the build up on my blog (ckalitin.com) and on X.
 
 Aaron Holtzman suggested on X that I ask you. I'd rather have the boards made in Surrey than overseas. Would CCI consider sponsoring, in full or in part, fabrication and assembly of these two boards?
 
@@ -87,7 +87,7 @@ Aaron Holtzman suggested on X that I ask you. I'd rather have the boards made in
 
 Gerbers, BOMs with manufacturer part numbers, and pick-and-place files are ready; I can supply the LED pixels if you can't source them. I'd like them assembled by about December 22 if that's possible. What turn time could you do, and can you source the parts?
 
-In return, I'd write up the build with CCI credited and photos of the boards, on my blog, GitHub and X, as I did for my earlier analog BMS board, which PCBWay made free for a review (ckalitin.github.io/posts/analog-bms-project). I can pick the boards up.
+In return, I'd write up the build with CCI credited and photos of the boards, on my blog, GitHub and X, as I did for my earlier analog BMS board, which PCBWay made free for a review (ckalitin.com/posts/analog-bms-project). I can pick the boards up.
 
 Thank you,
 Christopher Kalitin
@@ -97,7 +97,7 @@ Subject: Screaming Sponsorship: open-source battery pack boards (UBC student)
 
 Hello,
 
-I'm a UBC engineering student and worked on the battery at UBC Solar. I'm building an open 1 kWh+ battery pack, designed end to end with Claude, Anthropic's AI, and published on GitHub (github.com/CKalitin/claude-battery-pack), my blog (ckalitin.github.io) and X.
+I'm a UBC engineering student, and I built the high-voltage controller for UBC Solar's battery. I'm building an open 1 kWh+ battery pack, designed end to end with Claude, Anthropic's AI, and published on GitHub (github.com/CKalitin/claude-battery-pack), my blog (ckalitin.com) and X.
 
 I'd like to apply for your sponsorship program for assembly of two boards, turnkey:
 
@@ -106,7 +106,7 @@ I'd like to apply for your sponsorship program for assembly of two boards, turnk
 
 The key parts are in DigiKey stock, and Gerbers, BOMs and pick-and-place files are ready. I'm aiming to have the boards in Vancouver by about December 22. What turn time is realistic for you?
 
-In return, Screaming Circuits would be credited in the build write-up on my blog, GitHub and X, with photos of the boards, as I did for my earlier analog BMS board, which PCBWay made free for a review (ckalitin.github.io/posts/analog-bms-project).
+In return, Screaming Circuits would be credited in the build write-up on my blog, GitHub and X, with photos of the boards, as I did for my earlier analog BMS board, which PCBWay made free for a review (ckalitin.com/posts/analog-bms-project).
 
 Thank you,
 Christopher Kalitin
@@ -116,14 +116,14 @@ Subject: Student sponsorship request: assembled boards for an open battery pack
 
 Hello,
 
-I'm a UBC engineering student and worked on the battery at UBC Solar. I'm building an open 1 kWh+ battery pack, designed end to end with Claude, Anthropic's AI, and published on GitHub (github.com/CKalitin/claude-battery-pack), my blog (ckalitin.github.io) and X. I know Bittele has supported student projects before, such as Georgia Tech's solar car team. Would you consider sponsoring, in full or in part, turnkey assembly of these two boards?
+I'm a UBC engineering student, and I built the high-voltage controller for UBC Solar's battery. I'm building an open 1 kWh+ battery pack, designed end to end with Claude, Anthropic's AI, and published on GitHub (github.com/CKalitin/claude-battery-pack), my blog (ckalitin.com) and X. I know Bittele has supported student projects before, such as Georgia Tech's solar car team. Would you consider sponsoring, in full or in part, turnkey assembly of these two boards?
 
 - BMS board: 4 layers, 213 × 65 mm, ENIG, black mask, 178 parts (TQFP-48, ESP32-S3 module), 2 to 5 assembled.
 - Front LED board: 2 layers, 160 × 265 mm, black mask, 623 parts (309 2020 RGB pixels), 2 to 5 assembled.
 
 Gerbers, BOMs with manufacturer part numbers, and pick-and-place files are ready; I can supply the LED pixels if you can't source them. I'd like them delivered to Vancouver by about December 22. What turn time could you offer?
 
-In return, Bittele would be credited in the build write-up on my blog, GitHub and X, with photos of the boards, as I did for my earlier analog BMS board, which PCBWay made free for a review (ckalitin.github.io/posts/analog-bms-project).
+In return, Bittele would be credited in the build write-up on my blog, GitHub and X, with photos of the boards, as I did for my earlier analog BMS board, which PCBWay made free for a review (ckalitin.com/posts/analog-bms-project).
 
 Thank you,
 Christopher Kalitin
