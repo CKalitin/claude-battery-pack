@@ -3,7 +3,7 @@
 Current task: overnight: required work done (harness re-quote submitted; PCBWay email awaiting Chris in MB-27)
 Blockers: Chris: MB-27 OK to send the PCBWay harness quote email
 Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
-Last result: PE bonds on capped SCS hardware for plates + body halves, full run CLEAN
+Last result: harness rev T resubmitted to NextPCB (8 lines); PCBWay email in MB-27; overnight idle until ~08:00 MST
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
