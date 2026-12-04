@@ -1,0 +1,18 @@
+# Phase 8: Automated checks
+
+**Entry:** phases 3–7 implemented.
+
+## Rules
+1. **One full run, every stage, unfiltered log**, verdict by a summary script that lists every failing line and says NOT CLEAN if a stage is missing (a hand grep once hid a FAIL).
+2. **Each check states what it covers and what it doesn't**, in its docstring.
+3. **No check reads its own input.** Compare with typed tables from standards and drawings.
+4. **Positive control for every check:** plant the fault (old bad version, moved hole, removed relief, unclassified live part) and show the FAIL. Record it in the docstring.
+5. **ALLOW / DEFLECT lists are debts.** Each entry: which pair, why, the physical move, the reviewer who passed it. Prefix matches must hit only the parts meant.
+6. **New part class → new set membership.** A conductive part in no clearance set fails the run.
+7. **Order of runs:** fast checks off the source file first; then the full chain under the heavy queue (`heavy-run --alone` for full CAD runs and render sets), in the background, while you work on the next item.
+8. After any change, re-run all checks and explain every number that moved.
+
+## Exit checks
+- [ ] Summary verdict CLEAN on a log produced from the tagged commit.
+- [ ] Positive controls on record for every check used.
+- [ ] ALLOW/DEFLECT reviewed this pass.
