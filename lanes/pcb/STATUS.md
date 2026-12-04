@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: DEADLINE 22:00 MST: BMS/LED/flex carts ready to order (helper pcb-order-carts reading live carts), one issue per order
+Current task: DEADLINE 22:00 MST: LED order PCB-22 posted (+ Zep email for OK); BMS parts corrections (helper pcb-bms-bom-answers) → BMS order issue; flex under NextPCB review
 Blockers: none
 Next step: order issues with cart link + total + lead, fresh review; 18:00 MST report to ops
 
-Last result: 18:37 UTC: deadline logged; Zep asked for order numbers (Dec 3); NextPCB flex ASA14 verified payable
+Last result: 18:47 UTC: cart review: 7 files md5 OK; LED PASS $295.51; BMS parts FAIL (3 wrong subs); flex options PASS, Under Review
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
