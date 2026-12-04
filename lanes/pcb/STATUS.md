@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-21 B: emails sent (Canadian Circuits, Bittele); Screaming Circuits form via helper pcb-PCB-21-screaming
+Current task: waiting: CCI + Bittele sponsor replies (PCB-21), harness quotes, PCBWay review + Liam, Zep
 Blockers: none
 Next step: check harness quotes against bundle rev T when posted; act on PCB-21 answer
 
