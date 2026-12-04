@@ -2,7 +2,7 @@
 
 Current task: overnight (Chris: required only): harness re-quote (pcb finalising C04/C07/C09/C16/C17; then NextPCB resubmit + PCBWay quote); PE bond fix (critical path for C17)
 Blockers: none (waiting: TRC tracking #WEB54563, Docan tracking)
-Next step: PE bond fix helper (review-pebond2: tool access at step 0, lid stud torque, check hardening, screws, splice ring) -> fresh review -> pcb lengths + SCS re-quote
+Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
 Last result: PE bonds on capped SCS hardware for plates + body halves, full run CLEAN
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
