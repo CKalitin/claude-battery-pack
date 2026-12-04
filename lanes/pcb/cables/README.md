@@ -1,6 +1,6 @@
-# Cable assemblies for NextPCB (rev S, 2026-12-04)
+# Cable assemblies for NextPCB (rev T, 2026-12-04)
 
-**Rev S: C03, C04, C07, C09, C16, C17 RELEASED for quotation** (exact maker MPNs, `quote/harness-quote-S.zip`); the rest stay budget-only. Status: 6 ready, 8 provisional, 2 blocked (C10, C11), C01 not ordered.
+**Rev T: C02, C03, C04, C06, C07, C08, C09, C15, C16, C17 RELEASED for quotation** (exact maker MPNs, `quote/harness-quote-T.zip`); C05 and C10–C14 are not in the quote (reasons below). Status: 10 ready, 4 provisional, 2 blocked (C10, C11), C01 not ordered.
 
 - `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
   - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
@@ -19,6 +19,11 @@
 ## 2026-12-03 rev R: lengths confirmed post-merge
 
 main-battery tag v17-lid5 (986fb83, clean): A1 117.8 unchanged (C15 L/N 320); C17 inlet PE ends at the 6100-3 PE lug behind the body, route 47.9 → **250** (was 270 with an 11.3 straight-line gap ⚠️, now modelled). Other lid leads unchanged. Lug hole Ø ≈ 1.8 ⚠️: first-article measurement before release.
+
+## 2026-12-04 rev T: the whole vendor-built set in one quote
+- Team lead: "Another harness quote" means every cable the vendor builds. Released in addition to rev S: **C02** (Alpha 3075 18 AWG red RD005 / orange OR005 / black BK005, Molex 39-01-2060, Panduit PN18-56R-C 5/16 rings; B+ 162 and LOAD+ 120 kept short for W3), **C06** (Alpha 3051 white/brown, Molex 39-01-2020, JST XHP-2 + SXH-001T-P0.6, 170), **C08** (Alpha 3051 red/orange/black, Molex 39-01-2040 both ends 1:1, 160), **C15** (Alpha 3075 black/white 320 on the inlet lugs; L-com ACPWRC-C13LR, drawing ACPWRC-C13LR_2D rev C: 14-18 AWG, 15 A 250 V, UL/CSA; a 40 mm Qualtek Q5-3X-3/8 jacket where the C13 cord clamp closes, first-article pull on it).
+- C15 + C16 + C17 are one lid harness: the vendor now also lands C17's charger PE lead in the C13 PE screw. Inlet lug hole not dimensioned by Schurter: stated method (hook through, or wrap ≥ 180° if the hole clears < 1.5) plus a first-article check.
+- **Not in this quote:** C05, C10, C11 (relay pins 30/85/86/87: review pass 10 refused the FASTON pull on P1a/P1b and main-battery may move the relay; C05's AC_SENSE lands on C10's piggyback tab); C12, C13, C14 (10 AWG: the Anderson PP45 insulation limit 4.45 mm ⚠️ is from a search summary, no stocked 10 AWG wire at ≤ 4.45 mm found (Alpha 7048 4.67, Remington UL3173 4.75), M8 flag/ring and 6 mm² ferrule MPNs open, NPB-360 V± and NTS-400P TB1 terminals not checked on the units). C01 not ordered (Chris has the shunt harness).
 
 ## 2026-12-04 rev S: five cables released (NextPCB "Action Required", 4 Dec)
 
