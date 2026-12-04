@@ -40,7 +40,7 @@ The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wi
 |---|---|---|
 | Converters | NPB-450 + NTS-400P, 205 × 135 | NPB-360-12TB flat on deck 1; NTS-400P turned end-for-end on deck 2 (z 276.3) |
 | Charger stop | CAN / remote | TE V23134-B1052-C642 relay, rear +y corner |
-| Cooling | NF-A14 pack fan | 80 × 15 fan (SameSky CFM-8015CF-130-301) centred on the rear plate, 4 × #10 × 3/8" self-tapping screws from outside (S9; the maker's M5 / M4.8 class; D54, MB-15) |
+| Cooling | NF-A14 pack fan | 80 × 15 fan (SameSky CFM-8015CF-130-301) centred on the rear plate, 4 × #10 or #12 × 3/8" self-tapping screws from outside, chosen per hole with a 4.4 mm gauge (S9 / S9b; D54, MB-15, review-pebond7) |
 | Power bay | C1 module across the front | Strip along −y on one copper plane (z 249.8–253.0) on a G10 bay plate: shunt → SB175 → 2151 → GV141BAX → 5191 + Z-strap |
 | Pack straps | long − band to the front | short Zs: − riser at the rear to shunt node A; + riser at the front to the 5191 |
 | BMS | front board back | **213.4 × 65 (rev B): the board is the bridge**, on four 45 mm posts over the inverter; the G10 bridge, its posts, standoffs and screws are gone |

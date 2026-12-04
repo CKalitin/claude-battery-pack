@@ -9,7 +9,7 @@
 | R2 | Out-of-plane bends few, straight, R ≥ 3 mm (static, once), no vias/pads/pours in them; sideways moves are cut in the outline, not folded | v14-design-notes §1 |
 | R3 | The connector end is a straight run of ≥ 20 mm, reached from above with the lid off | Chris |
 | R4 | Flex contacts face DOWN at J201 (FH12-12S-0.5SH bottom contact); tail tip 6.5 ± 0.07 wide, 0.30 ± 0.05 thick, exposed ≥ 3.5 | pcb, connectors-revB-audit.md |
-| R5 | Every lead bends ≥ 3 × OD; every connector can be gripped, seen and unplugged | Chris; `bends17.py`, `plugaudit17.py` |
+| R5 | Every lead bends ≥ 3 × OD on the centre line; PE leads also ≥ 2.5 × OD on the inside of the bend (review floor, D59); every connector can be gripped, seen and unplugged | 3 × OD: Chris's post "It Must Be Beautiful" (skills/mech-design/LESSONS.md 15); 2.5 × inside: review-pebond6 MINOR 3 / team lead; D59; `bends17.py` (gates PE leads), `plugaudit17.py` |
 
 ## 2. Flex: routes considered
 | Route | Why it lost / won |

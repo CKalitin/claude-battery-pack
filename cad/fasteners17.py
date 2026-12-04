@@ -40,8 +40,11 @@ def main():
         r = hole_positions(planted)[0] > b2; bad += not r
         print(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     b3, o3 = bought_interface(); print("\n".join(o3)); bad += b2 + b3
-    for nm, row in (("S9 as #12 x 3/8 (Bolt Depot #9872, review-pebond6 M1)", ("#12 AB", 5.28, 5.46)), ("S9 as #8 AB (no bite)", ("#8 AB", 4.04, 4.22))):
-        r = bought_interface(row)[0] > 0; bad += not r
+    for nm, bands in (("#10 used in a Ø4.55 hole (gauge 4.55, review-pebond7 MINOR 1)", fan_bands(4.55)),
+                      ("the old 4.6 mm gauge (review-pebond6 rule)", fan_bands(4.6)),
+                      ("#12 in every hole, no gauge (review-pebond6 M1)", fan_bands(None, FAN_SCREW_B)),
+                      ("#8 AB in every hole (no bite)", fan_bands(None, ("#8 AB", 4.04, 4.22)))):
+        r = bought_interface(bands)[0] > 0; bad += not r
         print(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     return bad
 
@@ -82,13 +85,30 @@ def hole_positions(circ=None):
 # Thread majors: ASME B18.6.3-2013 type AB table (copy on a seller's page, SttypeAB.pdf, read 2026-12-04 ⚠️ not the ASME original):
 # #8 .159-.166 in, #10 .182-.189, #12 .208-.215.
 FAN_SCREW = ("#10 AB", 0.182 * 25.4, 0.189 * 25.4)          # S9, Bolt Depot #9870 #10 x 3/8" 18-8 Phillips pan, type A/AB (read 2026-12-04)
-def bought_interface(row=None):
-    nm, dmin, dmax = row or FAN_SCREW; coated = D_FAN - 2 * 0.13
-    ok = dmin >= 4.60 and dmax <= 5.10 and coated >= dmax + 0.3
-    bite = ((dmin - 4.8) / 2, (dmax - 4.2) / 2)
-    o = [f"--- bought-part screw interface (review-pebond6 MAJOR 1)", f"  fan S9 {nm}: major {dmin:.2f}-{dmax:.2f} mm vs rule 4.60-5.10 (Same Sky M5 / M4.8 into Ø4.50 ± 0.3); "
-         f"radial bite {bite[0]:+.2f} (hole max, screw min) to {bite[1]:+.2f} (hole min, screw max); coated plate hole {coated:.2f} -> {'OK' if ok else 'FAIL'}"]
-    return (0 if ok else 1), o
+FAN_SCREW_B = ("#12 AB", 0.208 * 25.4, 0.215 * 25.4)        # S9b, Bolt Depot #9872 #12 x 3/8" 18-8 Phillips pan, type A/AB (read 2026-12-04)
+# Fan holes: Same Sky CFM-80CF rev 1.04 p. 5, 4 x Ø4.50 ± 0.3 -> Ø4.2-4.8. The maker pairs M5 with Ø4.5 (p. 5) and M4.8 with Ø4.3 (p. 6): ≈ 0.25 mm
+# radial bite nominal each. Receiving rule (review-pebond7 MINOR 1): gauge each fan hole with a 4.4 mm drill shank; it enters -> #12 (S9b), else #10 (S9).
+FAN_HOLE = (4.2, 4.8); FAN_GAUGE = 4.4
+BITE_MIN = 0.10                   # mm radial, screw min major vs the LARGEST hole the screw is used in (review-pebond7 MINOR 1)
+BITE_MAX = 0.55                   # mm radial, screw max major vs the SMALLEST hole it is used in: the #12 in Ø4.4 is 0.53; a #12 in a Ø4.2 hole (0.63,
+                                  # ≈ 1.6 x the maker's own worst case, M5 5.0 in Ø4.2 = 0.40) risks cracking the PBT corner (review-pebond6 M1)
+PASS_CLR = 0.2                    # mm diametral, coated plate hole over the screw's max major (0.1 radial: the screw passes, never threads the coat;
+                                  # was 0.3 for the #10 alone; the #12 has 5.74 - 5.46 = 0.28)
+def fan_bands(gauge=FAN_GAUGE, small=FAN_SCREW, large=FAN_SCREW_B):
+    """(screw row, hole lo, hole hi) per gauge band. gauge None = one screw in every hole."""
+    if gauge is None: return [(small, *FAN_HOLE)]
+    return [(small, FAN_HOLE[0], gauge), (large, gauge, FAN_HOLE[1])]
+def bought_interface(bands=None):
+    """Each fan screw in its gauge band: radial bite (screw min - hole max)/2 >= BITE_MIN and (screw max - hole min)/2 <= BITE_MAX, and the
+    coated Ø6.0 plate hole clears the screw by >= PASS_CLR. Positive controls (pem_checks): #10 used up to Ø4.55, the old 4.6 mm gauge, the #12 in
+    every hole, the #8 in every hole: all must FAIL."""
+    bands = bands or fan_bands(); coated = D_FAN - 2 * 0.13; bad = 0
+    o = ["--- bought-part screw interface (review-pebond6 MAJOR 1, review-pebond7 MINOR 1): Same Sky fan holes Ø4.50 ± 0.3, gauge 4.4 mm"]
+    for (nm, dmin, dmax), lo, hi in bands:
+        bmin, bmax = (dmin - hi) / 2, (dmax - lo) / 2; ok = bmin >= BITE_MIN and bmax <= BITE_MAX and coated >= dmax + PASS_CLR; bad += not ok
+        o.append(f"  fan {nm} (major {dmin:.2f}-{dmax:.2f}) in holes Ø{lo:.2f}-{hi:.2f}: radial bite {bmin:+.2f} (hole max, screw min) to {bmax:+.2f} "
+                 f"(hole min, screw max) vs {BITE_MIN}-{BITE_MAX}; coated plate hole {coated:.2f} -> {'OK' if ok else 'FAIL'}")
+    return bad, o
 
 # ---- PEM bond joints (review-pebond M1, M2): torque in docs/torque.md vs PEM's own ratings, and screw engagement vs PEM thread length ----
 # (rec. tightening torque or None, torque-out, source). Limit = min(rec, 0.6 x torque-out). Typed from PEM sheets, not from the model.
