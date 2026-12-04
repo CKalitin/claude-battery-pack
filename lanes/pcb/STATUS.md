@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: PCB-16: fixing jagged connector shading in hero renders (helper pcb-PCB-16-hero2), then fresh review + re-post; vendor replies pending (Zep, PCBWay/Liam, NextPCB); D58 earth re-cut after main-battery confirms
-Blockers: heavy-run slots held by main-battery full_run.sh (--alone) since 02:57 UTC; PCB-16 re-renders queue behind it (ops asked)
+Blockers: none (ops approved PCB-16 kicad-cli renders outside heavy-run while ≥ 4 GB free)
 Next step: review new renders and crops with a fresh reviewer, post in PCB-16, send paths to ops
 
-Last result: 03:45 UTC: render artifact narrowed: not normals/coplanar faces, not SSAO; raytrace reflections next test
+Last result: 03:55 UTC: render helper continuing (reflections test, fix, 8 re-renders, crops)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
