@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: harness quotes (main-battery, MB-18) as they arrive; PCB-21 with Christopher; vendor replies
+Current task: cables rev U (C17 w_pe_bf 110, P18-8R-C) in re-review; then tell main-battery (NextPCB diff with their reply)
 Blockers: none
 Next step: check harness quotes against bundle rev T when posted; act on PCB-21 answer
 
-Last result: 15:55 UTC checkpoint: no new vendor mail
+Last result: 16:57 UTC: rev U built (harness-quote-U.zip), reviewer 2 majors fixed, re-check pending
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
