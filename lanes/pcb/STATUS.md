@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting: CCI + Bittele sponsor replies (PCB-21), harness quotes, PCBWay review + Liam, Zep
+Current task: DEADLINE 22:00 MST: BMS/LED/flex carts ready to order (helper pcb-order-carts reading live carts), one issue per order
 Blockers: none
-Next step: check harness quotes against bundle rev T when posted; act on PCB-21 answer
+Next step: order issues with cart link + total + lead, fresh review; 18:00 MST report to ops
 
-Last result: 18:26 UTC: sponsorship emails sent per Christopher's "Decision: B"
+Last result: 18:37 UTC: deadline logged; Zep asked for order numbers (Dec 3); NextPCB flex ASA14 verified payable
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
