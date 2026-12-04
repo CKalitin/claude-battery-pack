@@ -243,3 +243,7 @@ Lengths from cad/harness17_paths.json, lid closed; route + 50, rounded up to 10,
 - **Lengths:** w_h3_coil 221 (main-battery cad/harness17_paths.json). Splice centre 80 from J4. C04 ordered 130 +10/-0 (route 80 + Mini-Fit 17.6 + strip 10 + 10 slack = 117.6 needed; margin 12.4). GV14 lead cut to **175 mm from the cap to the stripped tip** (route 141 + 25 slack + strip 9.5), cut long rather than short. Total slack ≈ 50 mm over 221.
 - **Checks:** W3 doesn't apply (the coil is driven from the BMS's J4 output, not pack copper; 0.23 A hold, 3.9 A for 75 ms pick-up, within 22 AWG 7 A and Mini-Fit 9 A). New `chk_sleeve`: wire + mate lead (known, or its cited assumed range at both extremes) inside the sleeve's CMA range; both insulations enter the 2.7 bore; wire ≥ 85 °C; stranded only. Four planted faults: 10 AWG in the CWT-9002, a 24 AWG GV14 lead, an uncited assumed gauge, an 80 °C wire. An unread mate gauge blocks release.
 - **C07:** E-Switch PV1F240SS (silver) is the final button (main-battery); the gold-variant search is closed. Dry-circuit tarnish fallback is the rev D wetting capacitor.
+
+## Pending install notes for the next sheet rev (main-battery b8131f8, 2026-12-04; no length change)
+- Inlet PE lead leaves the Schurter 6100-3 PE lug toward +x, 36° up (was +y, 6 mm from the outlet body).
+- H201 chassis ring tongue points −x (was −y).
