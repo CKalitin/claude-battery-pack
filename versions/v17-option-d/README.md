@@ -82,7 +82,7 @@ Then top-down:
 5. **Power bay** (bench, upside down: contactor and SB175 nuts under the plate; hex bolts in hex pockets cut in the bay plate, bearing on the copper (node B M8, 2151 M10, foot M6); 2151 M10 thin nut before the SB175). Lower onto the standoffs, shunt node-A hole over its bolt; 5 screws.
 6. **2151 fuses** (30 A, 50 A). 7. **Node-A nut** with the GND ring. 8. **5191 + MRBF 250 A**, M10 nut.
 9. **Deck 2 module** (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7). Lower, feeding P1a's free FASTON up through the relay opening; 4 nylon M4 from above. Then P1a on relay 30, and the relay coil receptacles on 85 / 86 (they can't go on after the flex tail is down: it has 2.6 mm slack).
-9b. **H2b BMS end**: untape the H2b lead from the rear plate; its ring under the **H201 ISO 7380 M3 × 8**, 0.5 N·m with the same Wiha driver, vertical (H202–H204 nylon went in on the bench).
+9b. **H2b BMS end**: untape the H2b lead from the rear plate; its ring under the **H201 ISO 7380 M3 × 8**, tongue toward −x (the lead arrives along +x; one R 6 turn at the rear-plate ring, PE bend gate 2026-12-04), 0.5 N·m with the same Wiha driver, vertical (H202–H204 nylon went in on the bench).
 10. **Fan**: 80 × 80 × 15, held against the rear wall; 4 thread-forming fan screws from OUTSIDE (the charger is 24 mm away inside). Then untape the rear PE jumper loops and press them into their routes behind the module end plate; the +y jumper (`w_pe_lb`) goes **under** the flex tail, which is still taped over it until step 11 (lift the tail's edge tape, press the jumper in, re-tape).
 10b. *(moved to 0 / 0b, review-pebond2 M1: no torque tool reaches the rear bonds once deck 1 and the flex are in.)*
 11. Untape the flex tail, lay it down beside the fan and plug it into the BMS (J1). BMS board on its four 45 mm posts (fitted with deck 2): H201 metal with the chassis ring, all four on nylon posts; H202–H204 **nylon M3 × 8, no washer**, H201 ISO 7380 M3 × 8 with the chassis ring (fitted at 9b).
@@ -91,7 +91,7 @@ Then top-down:
 14. **Signal harness:** J2–J8, shunt pair, relay coil, taps, LED link, antenna; bundle ties (the chassis ring went on in 0b / 9b).
 15. **Z-strap** (service disconnect) with the B+ ring under its top nut.
 16. **Bond test** (every PE joint went on at step 0 / 0b on the loose body halves and plates). Bench bond test (docs/enclosure.md: ≥ 10 A for 60 s, ≤ 0.1 Ω, at a lid-screw clinch-nut thread in each body half). **At 24 h, repeat the bond test** (no re-torque: the wall and rear screws can't take a torque tool in the filled pack; coat creep under a ring stack shows up as resistance). A failing joint: lid off, and if it is a wall or rear-plate bond, the pack comes apart to step 0.
-17. **Lid:** wire inlet, outlet, PE and button beside the pack (150 mm loops), close.
+17. **Lid:** wire inlet, outlet, PE and button beside the pack (150 mm loops), close. The three PE lid leads fold back into their modelled lanes (docs/harnesses.md §3 "Bend radius, every PE lead"): lid lead in the front corridor (one U at y −17), inlet and outlet leads each one flat U in the free zone y −20…−55; every bend over a ≥ 9 mm mandrel, never at a barrel mouth.
 
 ## Before you plug anything
 - **Lid off, pack isolated (Z-strap out): never plug or unplug live** (Molex note, pcb). GV14 COIL (J4) comes out first; J3/J4 sit 3 mm apart.

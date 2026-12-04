@@ -5,8 +5,8 @@ import glob, json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 F = os.path.join(HERE, "harness17_ties.json")
-BUNDLES = ["w_p1b", "w_h1_shunt", "w_h2_gnd", "w_h2b_chassis", "w_h3_relay_86", "w_h3_coil", "w_h4_led", "w_h4_btn", "w_a1_ac_in", "w_a3_pe_in", "w_h3_cn301"]
-SINGLE = ("w_p1b", "w_h2_gnd", "w_h2b_chassis", "w_h3_relay_86", "w_a3_pe_in")          # one conductor: a lone tie does nothing
+BUNDLES = ["w_p1b", "w_h1_shunt", "w_h2_gnd", "w_h2b_chassis", "w_h3_relay_86", "w_h3_coil", "w_h4_led", "w_h4_btn", "w_a1_ac_in", "w_h3_cn301"]
+SINGLE = ("w_p1b", "w_h2_gnd", "w_h2b_chassis", "w_h3_relay_86")          # one conductor (the A3 PE leads run in separate lanes since 2026-12-04: no ties): a lone tie does nothing
 W, TH, STEP, SLIDE = 2.5, 1.0, 50.0, 20.0
 
 def smooth(pts, step=1.0):

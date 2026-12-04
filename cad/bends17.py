@@ -10,20 +10,20 @@ def rmin(p, r, h=4.0):
         a, b, c = q[i - k], q[i], q[i + k]; ab, bc, ca = np.linalg.norm(b - a), np.linalg.norm(c - b), np.linalg.norm(c - a); A = np.linalg.norm(np.cross(b - a, c - a)) / 2
         if A > 1e-6: best = min(best, (ab * bc * ca / (4 * A), u[i]))
     return best[0], best[1], s[-1]
-# PE / bond leads (review-pebond5 MAJOR 2): a broken strand bundle at a bare ring barrel opens the series PE chain with nothing to show it, so these
-# leads FAIL below 3 x OD (in-house rule; IPC/WHMA-A-620 / NASA-STD-8739.4 use >= 3 x OD for single unshielded wire ⚠️ tables not re-read) unless
-# EXCEPT names the lead with a MODELLED dressed route that justifies it (none today). Positive control: the 2336165 w_pe_bf route (1.0 x OD at the
-# P18-8R-C barrel mouth, fixture pc_w_pe_bf_2336165.json) must FAIL.
+# PE / bond leads (review-pebond5 MAJOR 2): a broken strand bundle at a bare ring barrel opens the series PE chain with nothing to show it, so EVERY
+# PE lead FAILS below 3 x OD (in-house rule; IPC/WHMA-A-620 / NASA-STD-8739.4 use >= 3 x OD for single unshielded wire ⚠️ tables not re-read) unless
+# EXCEPT names the lead with a MODELLED dressed route that justifies it (none today). Since 2026-12-04 every PE lead is a dressed route
+# (harness17.fillet, lid leads with their 150 mm service loops modelled). Positive controls, both must FAIL: the 2336165 w_pe_bf route (1.0 x OD at
+# the P18-8R-C barrel mouth, pc_w_pe_bf_2336165.json) and the 69f08e1 w_a3_pe_lid route (0.87 x OD at the lid ring, pc_w_a3_pe_lid_69f08e1.json).
 PE = ("w_pe_", "w_a3_pe_", "w_a1_pe", "w_h2b")
-GATED = ("w_pe_",)          # bond jumpers with bare / ring ends that move in service: FAIL. The A1 / A3 / H2b PE leads (pcb's harnesses, lid leads modelled
-                            # without their 150 mm service loop) are reported as OPEN until they are re-routed (open item in docs/harnesses.md, 2026-12-04)
+GATED = PE                  # all PE leads: bond jumpers, A1 / A3 PE leads and the H2b IMD chassis reference (was bond jumpers only until 2026-12-04)
 EXCEPT = {}
 def pe_gate(D):
     bad, out = 0, []
     for n, w in sorted(D.items()):
         if not n.startswith(PE): continue
         rr, at, L = rmin(w["pts"], w["r"]); od = WIRE.get(n, 2 * w["r"]); ri = rr - (w["r"] - od / 2); ok = ri / od >= 3.0 or n in EXCEPT; g = n.startswith(GATED); bad += g and not ok
-        out.append(f"  PE lead {n}: min bend R {ri:.1f} mm = {ri / od:.2f} x OD at {at:.0f} of {L:.0f} mm " + ('OK' if ok else 'FAIL (< 3 x OD)' if g else 'OPEN (< 3 x OD, not gated yet: re-route open item)'))
+        out.append(f"  PE lead {n}: min bend R {ri:.1f} mm = {ri / od:.2f} x OD at {at:.0f} of {L:.0f} mm " + ('OK' if ok else 'FAIL (< 3 x OD)' if g else 'not gated'))
     return bad, out
 if __name__ == "__main__":
     D = json.load(open(os.path.join(HERE, "harness17_paths.json"))); R = []
@@ -34,6 +34,7 @@ if __name__ == "__main__":
     for x, n, rr, at, L, r in R: print(f"{n:18s} {x:6.1f} {rr:6.1f} {2*r:6.1f} {at:9.0f} {L:6.0f}{'  <3' if x < 3 else ''}")
     print(sum(1 for x in R if x[0] < 3), "of", len(R), "under 3 x OD")
     b, o = pe_gate(D); print("--- PE / bond lead bend gate (>= 3 x OD, review-pebond5 MAJOR 2)"); print("\n".join(o))
-    pc = json.load(open(os.path.join(HERE, "pc_w_pe_bf_2336165.json"))); r = pe_gate(pc)[0] > 0; b += not r
-    print(f"  positive control: w_pe_bf as routed at 2336165 (1.0 x OD at the barrel mouth) -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
+    for fx, what in (("pc_w_pe_bf_2336165.json", "w_pe_bf as routed at 2336165 (1.0 x OD at the barrel mouth)"), ("pc_w_a3_pe_lid_69f08e1.json", "w_a3_pe_lid as routed at 69f08e1 (0.87 x OD at the lid ring)")):
+        pc = json.load(open(os.path.join(HERE, fx))); r = pe_gate(pc)[0] > 0; b += not r
+        print(f"  positive control: {what} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     print("PE lead bends:", "PASS" if not b else f"FAIL ({b})")

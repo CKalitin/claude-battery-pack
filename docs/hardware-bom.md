@@ -292,7 +292,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 - **Fuse prices (3):** F1–F3 use the 2026-11-25 P9 price.
 - **Stock (1):** S8 (DigiKey gives no stock figure; fallback spacer named).
 - **Fit or spec unconfirmed (5):**
-  - J5: 25 mm shank, re-run the assembly sweep;
+  - ~~J5: 25 mm shank, re-run the assembly sweep~~ closed 2026-12-04: modelled M10 × 25, no interference, tip 4.2 mm clear of w_p3, assembly sweep CLEAN (full run pe11);
   - J12: Sensata flanged-nut height and flange Ø (needs ≤ 18.5 for the Ø19 relief): measure on receipt;
   - M1: lock type and Docan torque;
   - D6: CBTS150A thread depth (M3 × 8 needs 6.4 mm);

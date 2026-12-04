@@ -194,7 +194,7 @@ WIHA5 = {"pe_nut_F": "plate_front"}      # Wiha TorqueVario-S 0.8-5.0 N·m (2646
 # listed with it (review-pebond3 MINOR 7: every hit used to be excused): the lead is then elsewhere, at a position named in the reason, and where that
 # position is inside the pack it is modelled as a TAPED slab (below) that every later part is swept against. Parked leads are not tool obstacles.
 MODULE = ("bus_pack_neg", "cell_", "g10_floor", "module_endplates", "mylar_cap", "rodnuts")
-PARK = {"w_h2b": ("9b", MODULE + ("deck1", "g10_bay", "shunt_", "deck2"),
+PARK = {"w_h2b": ("9b", MODULE + ("deck1", "g10_bay", "shunt_", "deck2", "g10_spacers", "charger_npb360", "bay_standoffs"),      # the last three pass only its FINAL route (dressed 2026-12-04, z 324-326 over the -y rear corner), which it takes at 9b
                   "H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b"),
         "w_pe_la": ("10 ", MODULE + ("deck1", "g10_bay", "shunt_"),
                     "rear PE jumper -y (18 AWG, 120 mm): spans the 32.55 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10"),
@@ -329,7 +329,7 @@ ALLOW = [("pe_nut_R", "pem_bond_clinch"), ("pe_ring_R", "pem_bond_clinch"), ("w_
 # Each entry was judged by hand from the model; unlisted pairs fail.
 FLEX_TAIL = "flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)"
 REAR_ON = "flex tail (module step 1) is held up out of the open rear while the rear plate slides on at 1b, then straightened and taped upright against the plate's inner face (FLEX_TAIL)"
-DEFLECT = [("plate_rear", "flex_ccs", REAR_ON), ("flex_strip", "flex_ccs", REAR_ON), ("pe_ring_R", "flex_ccs", REAR_ON), ("w_pe_brl_R", "flex_ccs", REAR_ON),
+DEFLECT = [("w_pe_brl_F2", "w_pe_bf", "the lead is crimped in this barrel and rides with it while the front plate slides on at step 4 (the routed centre line overlaps the barrel mouth by < 0.1 mm3)"), ("plate_rear", "flex_ccs", REAR_ON), ("flex_strip", "flex_ccs", REAR_ON), ("pe_ring_R", "flex_ccs", REAR_ON), ("w_pe_brl_R", "flex_ccs", REAR_ON),
            ("deck1", "flex_ccs", FLEX_TAIL), ("charger_", "flex_ccs", FLEX_TAIL), ("term_chg_", "flex_ccs", FLEX_TAIL), ("relay_", "flex_ccs", FLEX_TAIL),
            ("posts_d2", "flex_ccs", FLEX_TAIL), ("plug_relay", "flex_ccs", FLEX_TAIL), ("deck2", "flex_ccs", FLEX_TAIL), ("bms_", "flex_ccs", FLEX_TAIL),
            ("deck2", "w_p1a", "P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30"),

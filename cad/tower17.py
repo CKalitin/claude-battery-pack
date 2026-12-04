@@ -562,7 +562,7 @@ def plate(front):
             Circle((FH_M4_H if front else S_M3_H) / 2, mode=Mode.SUBTRACT)     # PE bond: front FH-M4-12 stud, rear S-M3-0 clinch nuts (head inward)
         if not front:
             with Locations(*FAN_SCREW_YZ):
-                Circle(2.75, mode=Mode.SUBTRACT)                                # fan screws from outside
+                Circle(3.0, mode=Mode.SUBTRACT)                                 # fan screws from outside: #12 x 3/8" tapper (5.49 mm, Bolt Depot #9872) through a coated hole: Ø6.0 (was Ø5.5, carts review 2026-12-04)
         if front:
             with Locations((0, PIPE_Z)):
                 SlotCenterToCenter(2 * abs(GRID_Y0) - PIPE_SLOT, PIPE_SLOT, mode=Mode.SUBTRACT)

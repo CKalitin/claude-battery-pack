@@ -16,7 +16,7 @@ LEADDEF = 6.0
 TW = 0.01
 # straight trunk lines the wires are pulled onto (tidy, parallel runs; cable ties every 50 mm)
 GUIDES = {"w_p1b": ((-104, -26.4, 286.2), (2, -26.4, 286.2)), "w_p3": ((-104, -26.4, 279.8), (2, -26.4, 279.8)), "w_h2_gnd": ((-104, -26.4, 290.4), (2, -26.4, 290.4))}
-SLACK = {'w_pe_bf': 1.0, 'w_h7_coax': 1.02, 'w_p1a': 1.0, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.05, 'w_a2_ac_out': 1.0, 'w_a3_pe_out': 1.4, 'w_a3_pe_in': 1.0, 'w_h1_shunt': 1.2, 'w_h3_cn301': 1.18, 'w_h4_btn': 1.15, 'w_p2': 1.05, 'w_h2_load_a': 1.0, 'w_h3_coil': 1.08, 'w_h2_gnd': 0.94, 'w_h4_led': 1.2, 'w_h2_bplus_a': 1.0}
+SLACK = {'w_pe_bf': 1.0, 'w_h7_coax': 1.02, 'w_p1a': 1.0, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.05, 'w_a2_ac_out': 1.0, 'w_h1_shunt': 1.2, 'w_h3_cn301': 1.18, 'w_h4_btn': 1.15, 'w_p2': 1.05, 'w_h2_load_a': 1.0, 'w_h3_coil': 1.08, 'w_h2_gnd': 0.94, 'w_h4_led': 1.2, 'w_h2_bplus_a': 1.0}
 
 KEEPOUT = [(-157.0, -147.0, 43.2, 52.8, 222.0, 334.0),            # driver to the rear +y deck-1 screw
            (59.0, 83.9, -61.5, -32.5, 306.0, 341.0),                    # 2151 inverter-fuse lift-out (owner rule; 2026-12-01)
@@ -115,7 +115,7 @@ def main(rounds=5):
     for it in range(rounds):
         mv = 0.
         for n, w in W.items():
-            if n in RAW: continue
+            if n in RAW or w.get("dressed"): continue          # dressed routes (harness17.fillet) are kept as built: true arcs, no relaxing
             oth = [(P[m], W[m]["r"]) for m in W if m != n and not h.same_group(n, m)]
             O = np.vstack([a for a, _ in oth]); R = np.concatenate([np.full(len(P[m]), W[m]['r'] + (6.0 if (m in MAINS) != (n in MAINS) else 0.0)) for m in W if m != n and not h.same_group(n, m)]); tr = cKDTree(O)
             old = P[n]; g_ = [P[m] for grp in h.BUNDLES if n in grp for m in grp if m != n]; att = (cKDTree(np.vstack(g_)), np.vstack(g_)) if g_ else None

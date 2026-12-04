@@ -196,7 +196,7 @@ def fuse_blocks():
     # M10 studs of the two blocks: bolts from under the copper
     p["bolt_5191"] = flangebolt(X5191, Y5191, "M10", Z_P0, Z_P1 + 15.0)
     p["nut_5191_m10"] = cyl_z(X5191, Y5191, Z_P1 + 2.5, Z_P1 + 10.5, 9.25) - cyl_z(X5191, Y5191, Z_P1, Z_P1 + 12, 5.0)
-    p["bolt_2151"] = hexbolt(X2151, Y2151, "M10", Z_P0, Z_P1 + 14.0)
+    p["bolt_2151"] = hexbolt(X2151, Y2151, "M10", Z_P0, Z_P0 + 25.0)        # J5: M10 x 25, 16 AF, ISO 4017 dims (McMaster 93810A523, Bumax 88; no 16 AF M10 x 20 sold), 2026-12-04
     p["nut_2151_m10"] = cyl_z(X2151, Y2151, Z_P1 + 2.5, Z_P1 + 7.5, 9.25) - cyl_z(X2151, Y2151, Z_P1, Z_P1 + 12, 5.0)   # thin M10 (DIN 439)
     return p
 
