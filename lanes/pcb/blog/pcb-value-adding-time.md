@@ -9,6 +9,8 @@
 
 ![chart](pcb-value-adding-time.png)
 
+Chart: `plot_value_adding_time.py` in this folder (numbers from §1, midpoints).
+
 ## 1. Summary
 
 | Board | Order | Elapsed, calendar days (✓ quoted) | Value-adding, hours (⚠️ est.) | Fraction, mid | Fraction, range |
@@ -36,7 +38,7 @@ Phases are in series. NextPCB builds its own total that way: "19-29 = 4 + 12-20 
 | Board fab | 4–5 | PCBWay boards 4–5 d (l. 82); NextPCB 4 d (l. 235) | 7.1–13.6 | see the fab step table below |
 | Assembly + QC | 4–7 | NextPCB assembly 3–5 working days (l. 235) | 1.0–2.6 | stencil, print, place, reflow, THT, AOI/X-ray |
 | Shipping + customs | 2–7 | DHL to Canada 2–4 / 2–5 business days (l. 117; flex README); customs not read ⚠️ | 0 | none |
-| **Total** | **21–47** | Cross-checks: NextPCB "14-27 working days" + DHL (l. 236); PCBWay "22-25 days" + DHL (l. 217); Liam (PCBWay), 1 Dec: "around one month is a more realistic lead time for an assembled order" | **8.1–16.2** | **0.7–3.2 %** |
+| **Total** | **21–47** | Cross-checks: NextPCB "14-27 working days" + DHL (l. 236); PCBWay "22-25 days" + DHL (l. 217); Liam (PCBWay), email 2026-12-01: "around one month is a more realistic lead time for an assembled order" | **8.1–16.2** | **0.7–3.2 %** |
 
 ### Front LED (2-layer, both sides, assembled)
 
@@ -78,7 +80,7 @@ Not counted: the flex stiffener approvals "auto-confirm after 7 days" (README). 
 | Silkscreen + cure | 0.3–0.5 | 0.3–0.5 | 0.3–0.5 | ⚠️ |
 | Route / laser outline | 0.2–0.5 | 0.2–0.5 | 0.2–0.5 | ⚠️ |
 | E-test (flying probe) | 0.2–0.5 | 0.2–0.5 | 0.2–0.5 | ⚠️ |
-| **Fab total** | **7.1–13.6** | **5.0–9.5** | **5.1–10.5** | matches the "~10 hours" of chemistry in Chris's draft |
+| **Fab total** | **7.1–13.6** | **5.0–9.5** | **5.1–10.5** | same order as the "~10 hours" of chemistry in Chris's draft (an independent estimate, not a check) |
 
 ### Assembly steps (batch, ⚠️ estimated)
 
@@ -104,7 +106,7 @@ The pattern behind all three: the fast path is **parts already on the shelf next
 
 ## 4. Paragraph for the post (adapt freely)
 
-I had Claude break down where the time goes for the pack's three PCBs, using our real quotes. The BMS board takes three to five weeks from order to my door. Out of those roughly 800 hours, the board is being transformed for about 12: the lamination press, the plating baths, the ENIG line, a few minutes on the pick-and-place and in the reflow oven. That is about 1.5 % value-adding time, and the LED board and the flex circuit are in the same 1–3 % band. The single biggest block isn't making or assembling the board. It is two to four weeks of waiting for the components to reach the factory, and the first quote for the LED board came back at 78 working days because of a single LED part. Starlink doesn't wait three weeks for its boards, because its parts are already sitting on reels next to the line. Prototypes deserve the same treatment.
+I had Claude break down where the time goes for the pack's three PCBs, using our real quotes. The BMS board takes three to five weeks from order to my door. Out of those roughly 800 hours, the board is being transformed for about 12: the lamination press, the plating baths, the ENIG line, a few minutes on the pick-and-place and in the reflow oven. That is about 1.5 % value-adding time, and the LED board and the flex circuit are in the same 1–3 % band. The single biggest block isn't making or assembling the board. It is two to four weeks of waiting for the components to reach the factory, and the first quote for the LED board came back at 65–78 working days because one LED part number was hard to get. A production line doesn't wait three weeks for its boards, because its parts are already on reels next to the machine. Prototypes deserve the same treatment.
 
 ## 5. Sources
 
@@ -113,7 +115,7 @@ Our quotes (✓, all 2026-11-30 to 2026-12-03, nothing ordered):
 - `lanes/pcb/led/hw/fab-notes.md`: LED quotes, including the 65–78 working-day Inolux pixel quote.
 - `lanes/pcb/flex/fab/README.md`: NextPCB flex items, 7-day build, DHL 2–5 business days.
 - `lanes/pcb/schedule.md`: lead-time comparison of 2026-12-01.
-- Liam (PCBWay) email, 2026-12-01: "around one month is a more realistic lead time for an assembled order" (quoted in `~/pcb-work/q7w.md`). "International sourcing can take more than 10 days" is quoted from the lead's brief; I didn't re-read it in the email.
+- Liam (PCBWay), email 2026-12-01: "international sourcing can take more than 10 days" and "around one month is a more realistic lead time for an assembled order".
 
 Process figures (published):
 - Yamaha YSM20R datasheet: 95,000 CPH (best case), 66,000 CPH (IPC-9850). https://yamaha-motor-im.de/smt-sub/wp-content/uploads/PDF/Mounters/Yamaha_Datasheet_YSM20R_EN.pdf
@@ -127,5 +129,5 @@ Process figures (published):
 ## 6. Caveats
 
 - ⚠️ Per-step fab times are estimates for a prototype shop. Only the press cycle, ENIG chemistry, CPH and reflow profile have published numbers behind them. The conclusion doesn't depend on them: doubling every value-adding hour still leaves every board under 10 %.
-- Batch time is counted once for the batch, not per board. Per board, the fraction would be 5× smaller for parallel steps (press, baths) and the same for serial ones (placement).
+- Batch time is counted once for the batch, not per board. Seen from one board, parallel steps (press, baths) are unchanged, since every board sits in the press for the whole cycle; serial steps (placement, AOI) shrink 5×, since each board gets only its own share. Those serial steps are under 1 h of the total, so the per-board fractions barely move.
 - Customs and Christmas-season courier delays were not read and are not included, so the true elapsed time is longer and the true fractions are lower.
