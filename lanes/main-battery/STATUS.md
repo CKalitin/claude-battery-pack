@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: overnight: required work done (harness re-quote submitted; PCBWay email awaiting Chris in MB-27)
+Current task: morning: fresh mech-review of PE bond (f960fca + TE 35605) running; then SCS re-quote with the PEM hardware
 Blockers: Chris: MB-27 OK to send the PCBWay harness quote email
 Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
 Last result: overnight idle (checked 07:09 MST); harness rev T at NextPCB, PCBWay email in MB-27
@@ -21,4 +21,3 @@ Last result: overnight idle (checked 07:09 MST); harness rev T at NextPCB, PCBWa
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
-Idle-ok: overnight, required work done (Chris 2026-12-03)
