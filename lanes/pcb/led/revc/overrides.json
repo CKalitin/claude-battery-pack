@@ -1,0 +1,146 @@
+{
+ "pixels": {
+  "33,0": {
+   "mode": "g",
+   "shift": [
+    1.4,
+    0
+   ],
+   "why": "left-turn A on the top row: cap below (no room above), shifted right off the turn column"
+  },
+  "31,0": {
+   "mode": "g",
+   "shift": [
+    1.4,
+    0
+   ],
+   "why": "cap above would be 0.39 mm from J1.4 (GND_IN, needs 1.0): below, shifted off the turn column"
+  },
+  "31,1": {
+   "mode": "g",
+   "why": "cap above would overlap J1.3"
+  },
+  "20,0": {
+   "rot": 180,
+   "mode": "v",
+   "why": "first pixel of row 20 above the left notch: DIN at top right (reachable), cap above"
+  },
+  "18,0": {
+   "rot": -90,
+   "mode": "cwB",
+   "why": "first pixel of row 18 under the left notch: DIN top left fed over it, VDD to a cap below, GND via to the right"
+  },
+  "18,20": {
+   "rot": 180,
+   "mode": "g",
+   "why": "last pixel of row 18 under the right notch: nothing above, cap below on GND, VDD via to the left"
+  },
+  "20,20": {
+   "rot": -90,
+   "mode": "cwA",
+   "why": "last pixel of row 20 over the right notch: DIN top left from the row, DOUT bottom right under VDD, VDD via to the left"
+  },
+  "2,20": {
+   "rot": 180,
+   "mode": "x",
+   "rod_ok": true,
+   "cap": [
+    -2.2,
+    -0.6,
+    90
+   ],
+   "links": [
+    [
+     "1",
+     "1",
+     [
+      [
+       -1.5,
+       0.6
+      ]
+     ]
+    ]
+   ],
+   "vias": [
+    [
+     "+5V",
+     [
+      "C1"
+     ],
+     []
+    ],
+    [
+     "GND",
+     [
+      "C2"
+     ],
+     []
+    ],
+    [
+     "GND",
+     [
+      "L3"
+     ],
+     [
+      [
+       0.8,
+       -3.6
+      ]
+     ]
+    ]
+   ],
+   "why": "bottom-right corner, rows 2->1 turn: DOUT bottom left feeds a straight column to (1,20); row 2 passes over the pixel to DIN top right; VDD out left to a vertical cap; GND down the edge to the via shared with (1,20) (6.6 mm from the rod)"
+  },
+  "1,20": {
+   "rot": -90,
+   "mode": "x",
+   "rod_ok": true,
+   "cap": [
+    -2.0,
+    2.6,
+    270
+   ],
+   "links": [
+    [
+     "1",
+     "1",
+     [
+      [
+       -2.0,
+       -0.65
+      ]
+     ]
+    ]
+   ],
+   "vias": [
+    [
+     "+5V",
+     [
+      "C1"
+     ],
+     []
+    ],
+    [
+     "GND",
+     [
+      "C2"
+     ],
+     []
+    ],
+    [
+     "GND",
+     [
+      "L3"
+     ],
+     [
+      [
+       0.8,
+       4.2
+      ]
+     ]
+    ]
+   ],
+   "why": "bottom-right corner over the notch and inside the rod circle: column into DIN top left, VDD out left to a vertical cap in the lane, GND up the edge to a via 6.6 mm from the rod (main-battery allows >= 6.0, 2026-12-04)"
+  }
+ }
+}

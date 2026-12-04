@@ -1,0 +1,112 @@
+(footprint "IN-PI20TAT"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "LED**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "b9de4a3e-a64d-4409-aa01-9ace9f0f69fa")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "IN-PI20TAT"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "adf9ba7e-54a9-4ac6-bd03-8da58aba2c95")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b78f76b4-0348-487e-a0bb-494c42e720a2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cdfe1702-6a28-4dd3-9407-67348a6e21e1")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 1.45 0.6)
+		(end 1.57 0.6)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "2c42c014-c9d4-44a8-9cee-8ad5fdf8f6e3")
+	)
+	(fp_rect
+		(start -1.25 -1.25)
+		(end 1.25 1.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "24c03ca7-5621-4375-bff2-dfd147804eb4")
+	)
+	(fp_rect
+		(start -1 -1)
+		(end 1 1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "1da24edd-3c41-491e-aec9-5505ba016c96")
+	)
+	(pad "1" smd rect
+		(at 0.65 0.6)
+		(size 0.8 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "86d55e84-d1a0-4562-9155-698d6df5eddb")
+	)
+	(pad "2" smd rect
+		(at 0.65 -0.6)
+		(size 0.8 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "46ea38d1-3cea-4dc2-a64d-e9409a1c5278")
+	)
+	(pad "3" smd rect
+		(at -0.65 -0.6)
+		(size 0.8 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "79534c1a-dfc5-49d5-b841-1b9ee3fc5ad8")
+	)
+	(pad "4" smd rect
+		(at -0.65 0.6)
+		(size 0.8 0.7)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(thermal_bridge_angle 45)
+		(uuid "ba8b4fa1-9ce6-4ace-9ee2-4a7137da1876")
+	)
+	(embedded_fonts no)
+)
