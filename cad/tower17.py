@@ -350,28 +350,44 @@ LID_BOND = (167.5, 60.0)                                                # PEM FH
 FH_M3_H, FH_M4_H = 0.121 * IN, 0.159 * IN                              # 3.07 / 4.04 hole in sheet
 FH_M3_K, FH_M4_K = 0.250 * IN, 0.283 * IN                              # 6.35 / 7.19
 S_M3_H, S_M3_K, S_M3_M, S_M3_T = 4.30, 0.250 * IN, 0.336 * IN, 0.059 * IN  # SCS S-M3-0 clinch nut: H .168 +.003 (4.27-4.34), K = N .250, M .336, head .059 above sheet (catalog 2026-12-04)
-F_M4_H, F_M4_K, F_M4_M = 0.290 * IN, 0.283 * IN, 0.428 * IN           # SCS F-M4-2 flush nut (.090-.500 in aluminium, flush both faces; catalog 2026-12-04)
+F_M4_H, F_M4_K, F_M4_M = 0.290 * IN, 0.283 * IN, 0.428 * IN           # SCS F-M4-2 flush nut (not used since review-pebond M2, 2026-12-04: PEM A max 2.3 mm, flush only in a 2.32 sheet)
 BOND_PLATE = {"F": (75.0, 324.0), "RA": (-49.0, 324.0), "RB": (49.0, 324.0)}   # (y, z) F = PE lug, FH-M4-12 stud (front plate goes on at step 4, along -x);
-                                                                    # RA = IMD ring + A link, RB = B link: F-M4-2 flush nuts + M4 button head. Nothing may project from the rear plate
-                                                                    # while the module goes in: the G10 floor reaches x -161.9 (3.85 from the plate) at |y| <= 65.9, rods / nuts |y| 66-78
-BOND_BODY = {"BF": (+1, 132.0, 304.0), "BR": (+1, -124.0, 304.0), "AR": (-1, -120.0, 304.0)}   # (side, x, z) S-M3-0 clinch nut + M3 x 4 button head in the .063 walls, under the lid skirt.
+                                                                    # RA = IMD ring + A link, RB = B link: S-M3-0 clinch nuts, head INWARD (install face = inside), M3 button head.
+                                                                    # The head stands 1.5 proud while the module goes in: the G10 floor reaches x -161.9 (3.85 from the plate,
+                                                                    # 2.35 past the head) at |y| <= 65.9, rods / nuts |y| 66-78. Was F-M4-2 flush nuts until review-pebond M2.
+BOND_BODY = {"BF": (+1, 132.0, 304.0), "BR": (+1, -124.0, 304.0), "AR": (-1, -120.0, 304.0)}   # (side, x, z) S-M3-0 clinch nut + M3 button head in the .063 walls, under the lid skirt.
                                                                     # A stud can't go in the walls: every lowered part reaches |y| 79 and the wall is at 85.4; this stack ends at 81.05.
                                                                     # x: clear of the side pads (|x| 146.9-156.9, reach the wall) and >= M from the lid clinch nuts (x 144.87, -135.13)
 BOND_RINGS = {"F": 2, "RA": 2, "RB": 1, "BF": 1, "BR": 1, "AR": 1}     # rings stacked on each stud / screw
+BOND_SKU = {"F": "FH-M4-12", "RA": "S-M3-0", "RB": "S-M3-0", "BF": "S-M3-0", "BR": "S-M3-0", "AR": "S-M3-0"}
+# PEM's own thread data, independent of the sheet constants (review-pebond M2 / MINOR 4). S-M3-0: S/CLS datasheet metric table, T 1.5 (head) + A max 0.77 (shank)
+# = 2.27 mm of thread, flush on the install face's far side only in a 0.8 sheet (in thicker sheet the screw runs on into the clear Ø4.27-4.34 hole).
+PEM_THREAD = {"S-M3-0": 2.27, "F-M4-2": 2.30}                          # F-M4-2: F/F4 datasheet p. F-2, A max 2.3 (positive control only)
 RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 0.5, 5.0, 7.0                       # ring tongue ⚠️ TE drawing unread; DIN 6797 J M4 (8 x 0.5); DIN 985 M4 nyloc (AF 7, m 5.0)
-TW3_T, TW3_R, BH3_K, BH3_R, BS3_L = 0.4, 3.0, 1.65, 2.85, 4.0            # DIN 6797 J M3 (6.0 x 0.4); ISO 7380 M3 button head (dk 5.7, k 1.65); screw length 4 ⚠️ stock not read
-BH4_K, BH4_R, BS4_L = 2.2, 3.8, {"RA": 5.0, "RB": 4.0}                  # ISO 7380 M4 button head (dk 7.6, k 2.2) into the rear flush nuts; length by ring count
+TW3_T, TW3_R, BH3_K, BH3_R = 0.4, 3.0, 1.65, 2.85                        # DIN 6797 J M3 (6.0 x 0.4); ISO 7380 M3 button head (dk 5.7, k 1.65)
+BS3_L = {1: 4.0, 2: 5.0}                                                 # ISO 7380 M3 length by ring count: 1 ring M3 x 4, 2 rings M3 x 5 (one pair of bond screws)
 
 def bond_axes():
     """name -> (point on the sheet's inner face, inward unit normal, sheet thickness, stud length L or None for a clinch nut, ring base offset).
-    Plates: FH-M4-12 stud, projection used = L - t (conservative). Bodies: S-M3-0 nut head (1.5 inward), rings on the head."""
+    Front plate: FH-M4-12 stud, projection used = L - t (conservative). Bodies and rear plate: S-M3-0 nut head (1.5 inward), rings on the head."""
     out = {}
     for k, (y, z) in BOND_PLATE.items():
         f = k == "F"
-        out[k] = ((XF if f else XR, y, z), (-1.0 if f else 1.0, 0.0, 0.0), PT, 12.0 if f else None, 0.0)
+        out[k] = ((XF if f else XR, y, z), (-1.0 if f else 1.0, 0.0, 0.0), PT, 12.0 if f else None, 0.0 if f else S_M3_T)
     for k, (s_, x, z) in BOND_BODY.items():
         out[k] = ((x, s_ * (W / 2 - T), z), (0.0, -float(s_), 0.0), T, None, S_M3_T)
     return out
+
+def bond_screw_ok(sku, entry, depth, tip, t_, min_full=True):
+    """Thread engagement of a bond screw in a PEM nut, from PEM's thread length (PEM_THREAD), not the sheet thickness (review-pebond M2: the old
+    assert used the plate constant and passed 2.9 mm in a 2.3 mm F-M4-2). entry = thread start below the ring-stack base (0 for a head-inward S nut;
+    for a flush nut pressed from the far side, sheet - A), depth = screw length past the stack base, tip = tip position (from the inner face, <0 into
+    the sheet), t_ = sheet. Needs: the whole PEM thread engaged, and the tip >= 0.2 inside the outer face. Returns (ok, engaged mm).
+    Positive control (fasteners17 pem_engagement): the old rear joint, F-M4-2 pressed from outside in 3.175 (entry 0.875) with M4 x 4 over 1 ring
+    (depth 2.7): engaged 1.83 < 2.3 -> FAIL."""
+    th = PEM_THREAD[sku]
+    eng = max(0.0, min(depth, entry + th) - entry)
+    return (eng >= th - 1e-6 and tip >= -t_ + 0.2), eng
 
 def _ax(c, n, z0, z1, r):
     """cylinder on the axis through c along n, from z0 to z1 (mm along n)."""
@@ -382,26 +398,24 @@ def bond_studs(keys):
     return Compound([_ax(c, n, -t_, L - t_, 2.0) for k, (c, n, t_, L, b) in bond_axes().items() if k in keys])
 
 def bond_clinch():
-    """SCS S-M3-0 clinch nuts in the body walls (head inward, 1.5 mm; flush outside), as pem_body_lid; F-M4-2 flush nuts in the rear plate (in the sheet)."""
+    """SCS S-M3-0 clinch nuts, head inward (1.5 mm, E 6.35 -> r 2.9 modelled), shank A 0.77 into the sheet: body walls and rear plate."""
     out = []
     for k, (c, n, t_, L, b) in bond_axes().items():
-        if k in BOND_BODY:
-            out.append(_ax(c, n, 0.0, b, 2.9) - _ax(c, n, -1, b + 1, 1.45))
-        elif L is None:
-            out.append(_ax(c, n, -t_, 0.0, F_M4_H / 2 - 0.05) - _ax(c, n, -t_ - 1, 1, 2.05))
+        if L is None:
+            out.append(_ax(c, n, 0.0, b, 2.9) + _ax(c, n, -0.77, 0.0, 2.08) - _ax(c, n, -1.77, b + 1, 1.45))   # head E 6.35 (r 2.9 modelled), shank C 4.2
     return Compound(out)
 
 def bond_nuts():
-    """plates: internal-tooth washer + M4 nyloc on each stud, on its rings. Bodies: internal-tooth washer + M3 x 4 button head into the clinch nut."""
+    """front plate: internal-tooth washer + M4 nyloc on the stud, on its rings. Walls and rear plate: internal-tooth washer + M3 button head into the clinch nut."""
     out = {}
     for k, (c, n, t_, L, b) in bond_axes().items():
         a = b + BOND_RINGS[k] * RING_T
         if L is None:
-            m3 = k in BOND_BODY
-            tw, twr, hk, hr, sl, rs = (TW3_T, TW3_R, BH3_K, BH3_R, BS3_L, 1.4) if m3 else (TW_T, 4.0, BH4_K, BH4_R, BS4_L[k], 1.9)
-            tip = a + tw - sl
-            assert -t_ + 0.2 <= tip and b - tip >= 2.5, f"bond screw {k}: tip {tip:.2f} (outer face {-t_:.2f}), engagement {b - tip:.2f}"
-            out[f"pe_nut_{k}"] = (_ax(c, n, a, a + tw, twr) - _ax(c, n, a - 1, a + tw + 1, rs + 0.2)) + _ax(c, n, a + tw, a + tw + hk, hr) + _ax(c, n, tip, a + tw, rs)
+            sl = BS3_L[BOND_RINGS[k]]
+            tip = a + TW3_T - sl
+            ok, eng = bond_screw_ok(BOND_SKU[k], 0.0, b - tip, tip, t_)
+            assert ok, f"bond screw {k}: tip {tip:.2f} (outer face {-t_:.2f}), engaged {eng:.2f} of PEM {BOND_SKU[k]} {PEM_THREAD[BOND_SKU[k]]}"
+            out[f"pe_nut_{k}"] = (_ax(c, n, a, a + TW3_T, TW3_R) - _ax(c, n, a - 1, a + TW3_T + 1, 1.6)) + _ax(c, n, a + TW3_T, a + TW3_T + BH3_K, BH3_R) + _ax(c, n, tip, a + TW3_T, 1.4)
             continue
         assert a + TW_T + BNUT_H + 2 * 0.7 <= L - t_ + 1e-6, f"bond stud {k}: stack {a + TW_T + BNUT_H:.1f} + 2 threads > projection {L - t_:.2f}"
         w = _ax(c, n, a, a + TW_T, 4.0) - _ax(c, n, a - 1, a + TW_T + 1, 2.15)
@@ -505,7 +519,7 @@ def plate(front):
         with Locations(*SCREW_YZ):
             Circle(SCREW_CLR / 2, mode=Mode.SUBTRACT)
         with Locations(*[yz for k, yz in BOND_PLATE.items() if (k == "F") == front]):
-            Circle((FH_M4_H if front else F_M4_H) / 2, mode=Mode.SUBTRACT)     # PE bond: front FH-M4-12 stud, rear F-M4-2 flush nuts
+            Circle((FH_M4_H if front else S_M3_H) / 2, mode=Mode.SUBTRACT)     # PE bond: front FH-M4-12 stud, rear S-M3-0 clinch nuts (head inward)
         if not front:
             with Locations(*FAN_SCREW_YZ):
                 Circle(2.75, mode=Mode.SUBTRACT)                                # fan screws from outside

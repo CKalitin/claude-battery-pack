@@ -22,41 +22,42 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above] 29 parts; sweep 360 mm: CLEAR  (on the bench: contactor and SB175 nuts under the plate; hex bolts (node B M8, 2151 M10, foot M6) dropped head-up into their hex pockets, Kapton over the heads; 2151 M10 thin nut before the SB175)
     driver on screws_bay_top (5 screws): clear
     socket 23.5 mm on nut_2151_m10: clear
-[5b 2151 MRBF fuses (30 A, 50 A) onto their studs] 6 parts; sweep 150 mm: CLEAR
-[6 node-A nut + GND ring] 3 parts; sweep 120 mm: CLEAR
+[6 2151 MRBF fuses (30 A, 50 A) onto their studs] 6 parts; sweep 150 mm: CLEAR
+[7 node-A nut + GND ring] 3 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeA: clear
-[7 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut] 7 parts; sweep 200 mm: CLEAR
+[8 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut] 7 parts; sweep 200 mm: CLEAR
     socket 23.5 mm on nut_5191_m10: clear
     deflect (reviewed): deck2 passes flex_ccs (149.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
-    deflect (reviewed): deck2 passes w_p1a (1224.0 mm3): P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30
+    deflect (reviewed): deck2 passes w_p1a (1224.8 mm3): P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30
     deflect (reviewed): bms_pcb passes flex_ccs (8.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): bms_hdr_j1 passes flex_ccs (8.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): plug_relay_86 passes flex_ccs (10.3 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): plug_relay_85 passes flex_ccs (1.3 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1 until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
-[8 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board] 37 parts; sweep 360 mm: CLEAR  (fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides)
+[9 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board] 37 parts; sweep 360 mm: CLEAR  (fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides)
     driver on screws_d2_top (4 screws): clear
-[9 80 mm fan held against the rear wall; 4 fan screws from outside] 1 parts; sweep 120 mm: CLEAR
+[10 80 mm fan held against the rear wall; 4 fan screws from outside] 1 parts; sweep 120 mm: CLEAR
     nut driver 8 mm x 50 mm along -x on screws_fan: clear
-[9b rear PE bonds (before the charger/inverter leads): body A and B rear clinch nuts -> rear-plate flush nuts (18 AWG jumpers, ring each end); IMD chassis ring (H2b, BMS end already on H201) under the A link at the rear -y nut; internal-tooth washer + button head each (M4 x 5 / x 4, M3 x 4)] 17 parts; sweep 80 mm: CLEAR
-    nut driver 6 mm x 45 mm along +x on pe_nut_RA: clear
-    nut driver 6 mm x 45 mm along +x on pe_nut_RB: clear
-    nut driver 6 mm x 45 mm along -y on pe_nut_BR: clear
-    nut driver 6 mm x 45 mm along +y on pe_nut_AR: clear
-[11 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B] 6 parts; sweep 120 mm: CLEAR
+[10b rear PE bonds (before the charger/inverter leads): body A and B rear clinch nuts -> rear-plate clinch nuts (18 AWG jumpers, ring each end); IMD chassis ring (H2b, BMS end already on H201) under the A link at the rear -y nut; internal-tooth washer + ISO 7380 M3 button head each (x 5 under 2 rings, x 4 under 1), 0.4 N·m] 17 parts; sweep 80 mm: CLEAR
+    positive control: L-key with a 10 mm cube planted on its arm -> rejected (expected)
+    2 mm L-key on pe_nut_RA (20 mm arm along +x, 60 mm arm + hand swung -10/+20/+50 deg toward the centre): clear
+    2 mm L-key on pe_nut_RB (20 mm arm along +x, 60 mm arm + hand swung -10/+20/+50 deg toward the centre): clear
+    2 mm L-key on pe_nut_BR (20 mm arm along -y, 60 mm arm + hand swung -10/+20/+50 deg toward the centre): clear
+    2 mm L-key on pe_nut_AR (20 mm arm along +y, 60 mm arm + hand swung -10/+20/+50 deg toward the centre): clear
+[12 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B] 6 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_2151_chg: clear
-[12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
+[13 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeB: clear
     socket 18.0 mm on nut_2151_inv: clear
-    deflect (reviewed): plug_j2 passes w_p4 (7.8 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
-    deflect (reviewed): plug_j2 passes w_p4 (7.8 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
-[13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 22 parts; sweep 80 mm: CLEAR
-[14 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 7 parts; sweep 150 mm: CLEAR
+    deflect (reviewed): plug_j2 passes w_p4 (5.9 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
+    deflect (reviewed): plug_j2 passes w_p4 (5.9 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
+[14 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 22 parts; sweep 80 mm: CLEAR
+[15 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 7 parts; sweep 150 mm: CLEAR
     socket 15.0 mm on nut_foot: clear
     socket 18.0 mm on nut_strap_top: clear
-[15 front PE: PE ring (splice lead) + body-B jumper on the front-plate PE stud, jumper ring on the body B front stud; washer + nyloc each] 9 parts; sweep 80 mm: CLEAR
+[16 front PE: PE ring (splice lead) + body-B jumper on the front-plate PE stud, jumper ring on the body B front stud; washer + nyloc each] 9 parts; sweep 80 mm: CLEAR
     nut driver 10 mm x 60 mm along -x on pe_nut_F: clear
-    nut driver 6 mm x 45 mm along -y on pe_nut_BF: clear
-[16 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close] 16 parts; sweep 120 mm: CLEAR  (unplug J8 first if the lid has to leave the bench)
+    2 mm L-key on pe_nut_BF (20 mm arm along -y, 60 mm arm + hand swung -10/+20/+50 deg toward the centre): clear
+[17 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close] 16 parts; sweep 120 mm: CLEAR  (unplug J8 first if the lid has to leave the bench)
 [service] lid off (lid, its connectors and leads beside the pack): each MRBF fuse lifts 150 mm after only its own nut, lug and leads move
     bs5191_fuse_0 (moved: strap_main, nut_strap_top, nut_foot, ring_pos_bplus, w_ring_bplus, w_h2_bplus): CLEAR
     bs2151_fuse_0 (moved: nut_2151_chg, lug_pos_chg, w_p1b): CLEAR
@@ -64,4 +65,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(269 s)
+(294 s)

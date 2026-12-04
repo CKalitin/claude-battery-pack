@@ -3,10 +3,10 @@ along their insertion path through everything installed before them (screws, bol
 swept); every screw head and nut fitted in a step gets a straight tool path (driver or socket); then the service check:
 lid off, each MRBF fuse lifts out after only its own nut, lug and leads move, and the Z-strap comes out with every
 other lead in place. Run: ~/.venvs/cad/bin/python cad/assembly_v17.py  (writes versions/v17-option-d/assembly-check.txt)"""
-import os, sys, time
+import math, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from build123d import Vector, extrude, Pos, Cylinder, Rot, Solid, Plane
+from build123d import Vector, extrude, Pos, Cylinder, Rot, Solid, Plane, Box
 import tower17 as t
 
 TOL_V = 1.0
@@ -78,10 +78,11 @@ MATE = {"plug_c13": (Vector(1, 0, 0), 25.0), "plug_pp45": (Vector(-1, 0, 0), 15.
 for _k, _rs in __import__("harness17").BOND_R.items():
     _ax_ = t.bond_axes()[_k]
     for _r in _rs:
-        MATE[_r[0]] = (Vector(*_ax_[1]), 10.5 if _ax_[3] else 6.0)       # screwed bonds: ring comes in on its M3 x 4 / M4 x 4-5 screw (+ 1)
+        MATE[_r[0]] = (Vector(*_ax_[1]), 10.5 if _ax_[3] else 6.0)       # screwed bonds: ring comes in on its M3 x 4 / x 5 screw (+ 1)
 BENCH_MATED = ("plug_pp45", "plug_cn100", "plug_cn301", "plug_cn500")      # mated on the bench, ride in with their deck
 NOSWEEP = ("tie_", "screws_", "bolt_", "hw_ct_stud", "hw_sb_stud", "pem_", "w_", "nut", "flex_ccs", "pe_nut")
 
+# step numbers = the version README's (review-pebond M3)
 # (step, part prefixes, direction the parts LEAVE along (reverse of insertion), travel mm, note)
 STEPS = [
     ("0 shell: body halves, rear plate (film strip stuck on its inner face behind the flex, MB-16)", ("body_half", "side_pads", "plate_rear", "flex_strip", "screws_rear", "pem_body_lid", "pem_bond_clinch"), None, 0, "reference: open body"),
@@ -102,30 +103,30 @@ STEPS = [
         ("g10_bay", "shunt_", "sb175", "hw_sb", "contactor", "hw_ct", "nut_ct", "bus_mod", "bs2151_strap",
          "bs2151_body", "bs2151_stud", "bolt_2151", "nut_2151_m10", "bolt_nodeB", "bolt_foot", "screws_bay_top"), UP, 360.0,
         "on the bench: contactor and SB175 nuts under the plate; hex bolts (node B M8, 2151 M10, foot M6) dropped head-up into their hex pockets, Kapton over the heads; 2151 M10 thin nut before the SB175"),
-    ("5b 2151 MRBF fuses (30 A, 50 A) onto their studs", ("bs2151_fuse",), UP, 150.0, ""),
-    ("6 node-A nut + GND ring", ("ring_neg_gnd", "w_ring_gnd", "nut_nodeA"), UP, 120.0, ""),
-    ("7 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut", ("bs5191_", "nut_5191"), UP, 200.0, ""),
-    ("8 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board",
+    ("6 2151 MRBF fuses (30 A, 50 A) onto their studs", ("bs2151_fuse",), UP, 150.0, ""),
+    ("7 node-A nut + GND ring", ("ring_neg_gnd", "w_ring_gnd", "nut_nodeA"), UP, 120.0, ""),
+    ("8 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut", ("bs5191_", "nut_5191"), UP, 200.0, ""),
+    ("9 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board",
         ("deck2", "inverter_nts400p", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
          "plug_cn301", "plug_cn500", "bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "bms_f", "bms_r2512", "screws_bms", "ring_chassis_bms", "w_ring_chassis_bms",
          "plug_j7", "w_h3_cn301", "tie_w_h3_cn301", "fan_8015", "plug_relay_85", "plug_relay_86"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
-    ("9 80 mm fan held against the rear wall; 4 fan screws from outside", ("screws_fan",), UP, 120.0, ""),
-    ("9b rear PE bonds (before the charger/inverter leads): body A and B rear clinch nuts -> rear-plate flush nuts (18 AWG jumpers, ring each end); "
-        "IMD chassis ring (H2b, BMS end already on H201) under the A link at the rear -y nut; internal-tooth washer + button head each (M4 x 5 / x 4, M3 x 4)",
+    ("10 80 mm fan held against the rear wall; 4 fan screws from outside", ("screws_fan",), UP, 120.0, ""),
+    ("10b rear PE bonds (before the charger/inverter leads): body A and B rear clinch nuts -> rear-plate clinch nuts (18 AWG jumpers, ring each end); "
+        "IMD chassis ring (H2b, BMS end already on H201) under the A link at the rear -y nut; internal-tooth washer + ISO 7380 M3 button head each (x 5 under 2 rings, x 4 under 1), 0.4 N·m",
         ("pe_nut_RA", "pe_nut_RB", "pe_nut_BR", "pe_nut_AR", "pe_ring_RA", "pe_ring_RB", "pe_ring_BR", "pe_ring_AR", "w_pe_brl_RA", "w_pe_brl_RB",
          "w_pe_brl_BR", "w_pe_brl_AR", "w_pe_la", "w_pe_lb", "w_h2b"), UP, 80.0, ""),
-    ("11 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
+    ("12 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
-    ("12 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
+    ("13 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
         "lug_neg_inv", "ring_pos_load", "w_ring_load", "nut_2151_inv", "nut_nodeB"), UP, 120.0, ""),
-    ("13 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna", ("plug_j",
+    ("14 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna", ("plug_j",
         "plug_led", "w_h1", "w_h2_load", "w_h2_gnd", "w_h3", "w_h5", "fuseholder_acsense", "w_h4_led",
         "w_h6", "w_h7", "tie_shelf", "tie_w_p", "tie_w_h1", "tie_w_h2", "tie_w_h3", "tie_w_h4_led", "tie_w_h5", "tie_acsense"), UP, 80.0, ""),
-    ("14 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus",
+    ("15 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus",
         "w_h2_bplus", "tie_post_bplus"), UP, 150.0, ""),
-    ("15 front PE: PE ring (splice lead) + body-B jumper on the front-plate PE stud, jumper ring on the body B front stud; washer + nyloc each",
+    ("16 front PE: PE ring (splice lead) + body-B jumper on the front-plate PE stud, jumper ring on the body B front stud; washer + nyloc each",
         ("pe_", "w_pe_"), UP, 80.0, ""),
-    ("16 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close", ("lid", "panel_", "pem_lid_panel", "screws_panel",
+    ("17 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close", ("lid", "panel_", "pem_lid_panel", "screws_panel",
         "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "unplug J8 first if the lid has to leave the bench"),
 ]
 # screw groups / nuts that need a vertical tool at their step: name -> tool diameter [mm] (None = head diameter + 1)
@@ -133,9 +134,13 @@ TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "
 SOCKETS = {"nut_nodeA": 18.0, "nut_5191_m10": 23.5, "nut_2151_chg": 18.0, "nut_2151_inv": 18.0, "nut_nodeB": 18.0, "nut_strap_top": 18.0, "nut_foot": 15.0,
            "nut_2151_m10": 23.5}
 # horizontal tools: name -> (direction the tool leaves along, tool OD, straight length); 10 mm OD = 7 mm nut driver / deep socket
-HORIZ = {"screws_fan": (Vector(-1, 0, 0), 8.0, 50.0), "pe_nut_F": (Vector(-1, 0, 0), 10.0, 60.0), "pe_nut_RA": (Vector(1, 0, 0), 6.0, 45.0),
-         "pe_nut_RB": (Vector(1, 0, 0), 6.0, 45.0), "pe_nut_BF": (Vector(0, -1, 0), 6.0, 45.0), "pe_nut_BR": (Vector(0, -1, 0), 6.0, 45.0),
-         "pe_nut_AR": (Vector(0, 1, 0), 6.0, 45.0)}                     # wall bonds: 2.0 mm hex driver (ISO 7380 M3), 6 mm OD
+HORIZ = {"screws_fan": (Vector(-1, 0, 0), 8.0, 50.0), "pe_nut_F": (Vector(-1, 0, 0), 10.0, 60.0)}     # 10 mm OD = 7 mm nut driver on the front-stud nyloc
+# M3 button-head bond screws (walls, rear plate): a real 2.0 mm hex L-key (review-pebond MINOR 8), modelled Ø3 (2.0 hex + play): short arm 20 mm in the
+# socket along the screw axis, long arm 60 mm, and a Ø20 x 30 mm hand at its end. A 2 mm hex needs 60 degrees of turn per re-grip, in any window:
+# the long arm is swept at -10, +20, +50 degrees from vertical about the screw axis, leaning toward the pack centre (away from the nearest plate,
+# which a symmetric -30/+30 window hit for the wall bonds near the plates, run 2 of 2026-12-04); every position must be clear. The key leaves along the inward normal (toward the pack interior).
+# Positive control (printed once): the same key on the first bond screw with a 10 mm cube planted on its long arm must be BLOCKED. Ring + washer are held on the screw (magnetised ball end) to start it.
+LKEY = {k: Vector(*t.bond_axes()[k.split("_")[-1]][1]) for k in ("pe_nut_RA", "pe_nut_RB", "pe_nut_BF", "pe_nut_BR", "pe_nut_AR")}
 LID_OFF = ("lid", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn")
 SERVICE = (("bs5191_fuse_0", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus", "w_h2_bplus")),
            ("bs2151_fuse_0", ("nut_2151_chg", "lug_pos_chg", "w_p1b")),
@@ -227,6 +232,29 @@ def main(parts=None):
                 res = tool_check(sock, placed, skip)
                 ok &= not res
                 lines.append(f"    socket {od:.1f} mm on {k}: " + ("clear" if not res else "BLOCKED by " + ", ".join(f"{a} ({v} mm3)" for a, v in res)))
+            if k in LKEY:
+                dv = LKEY[k]; bb = mv[k].bounding_box(); res = []
+                c = Vector((bb.min.X + bb.max.X) / 2, (bb.min.Y + bb.max.Y) / 2, (bb.min.Z + bb.max.Z) / 2)
+                half = abs(dv.X) * (bb.max.X - bb.min.X) / 2 + abs(dv.Y) * (bb.max.Y - bb.min.Y) / 2 + abs(dv.Z) * (bb.max.Z - bb.min.Z) / 2
+                p0 = c + dv * (half - 1.0)                                    # 1 mm into the hex socket
+                tool = Solid.make_cylinder(1.5, 21.0, Plane(origin=p0, z_dir=dv))
+                p1 = p0 + dv * 20.0
+                side = dv.cross(Vector(0, 0, 1)).normalized()
+                if side.dot(Vector(-c.X, -c.Y, 0)) < 0:
+                    side = side * -1                                          # lean toward the pack centre
+                for ang in (-10.0, 20.0, 50.0):
+                    a_ = math.radians(ang); up = Vector(0, 0, 1) * math.cos(a_) + side * math.sin(a_)
+                    arm = Solid.make_cylinder(1.5, 60.0, Plane(origin=p1, z_dir=up)) + Solid.make_cylinder(10.0, 30.0, Plane(origin=p1 + up * 60.0, z_dir=up))
+                    res += tool_check(tool + arm, placed, (k,))
+                ok &= not res
+                if not globals().get("_LKEY_PC"):
+                    globals()["_LKEY_PC"] = 1
+                    q = p1 + Vector(0, 0, 30.0)
+                    pc = tool_check(tool + Solid.make_cylinder(1.5, 60.0, Plane(origin=p1, z_dir=Vector(0, 0, 1))), {"planted_cube": Pos(q.X, q.Y, q.Z) * Box(10, 10, 10)}, ())
+                    ok &= bool(pc)
+                    lines.append("    positive control: L-key with a 10 mm cube planted on its arm -> " + ("rejected (expected)" if pc else "accepted: CHECK BROKEN, FAIL"))
+                ax = "+x" if dv.X > 0.5 else "-x" if dv.X < -0.5 else "+y" if dv.Y > 0.5 else "-y"
+                lines.append(f"    2 mm L-key on {k} (20 mm arm along {ax}, 60 mm arm + hand swung -10/+20/+50 deg toward the centre): " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
             if k in HORIZ:
                 dv, od, L = HORIZ[k]; res = []
                 for s in mv[k].solids():

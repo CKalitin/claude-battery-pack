@@ -110,8 +110,9 @@ def main():
           f"- Sensitivity of the scaling method: area-only **${tot_a:,.0f}**, cut-length-only **${tot_c:,.0f}** (both ⚠️).",
           "- G10 .125 is in stock at SCS (2026-11-30; .063 and .187 are out): deck 1, deck 2 and the bay plate are live .125 prices.",
           "- ⚠️ Not priced: bends on the pack busbars and Z-strap, taps / clinch hardware changes on the shell, shipping to Canada.",
-          f"- SCS PEM hardware to add in the cart (PE bonds, hard rule 15, 2026-12-04): FH-M3-10 × 1 (lid), FH-M4-12 × 1 (front), F-M4-2 × 2 (rear plate), "
-          f"S-M3-0 × {len(t17.BOND_BODY)} (body B 2, body A 1, besides the 6 lid-screw clinch nuts) = {1 + len(t17.BOND_PLATE) + len(t17.BOND_BODY)} parts, all inserted before coat and capped. "
+          f"- SCS PEM hardware to add in the cart (PE bonds, hard rule 15, 2026-12-04; review-pebond M2): FH-M3-10 × 1 (lid, install face OUTSIDE: head flush on top), "
+          f"FH-M4-12 × 1 (front plate, install face OUTSIDE: head flush on the outer face), S-M3-0 × 2 (rear plate, install face INSIDE: head on the inner face), "
+          f"S-M3-0 × {len(t17.BOND_BODY)} (walls: body B 2, body A 1, install face INSIDE, as the 6 lid-screw clinch nuts) = {len(t17.BOND_SKU) + 1} parts, all inserted before coat and capped. "
           "⚠️ Not in the total: SCS's only public figure is 'as low as $0.40 per hole' (SCS blog 2025-09-03); price them in the live cart.", ""]
     open(os.path.join(VER, "bom.md"), "w").write("\n".join(L))
     json.dump(dict(rows=rows, total=tot, total_area=tot_a, total_cut=tot_c), open(os.path.join(VER, "bom.json"), "w"), indent=1)

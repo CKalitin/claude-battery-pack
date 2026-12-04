@@ -78,7 +78,7 @@ def bond_rings():
     out, ends = {}, {}
     for key, rings in BOND_R.items():
         for k, (nm, bn, u, L, rb_) in enumerate(rings):
-            m3 = key in t.BOND_BODY                                     # wall bonds: M3 ring on the clinch-nut screw ⚠️ TE drawing unread
+            m3 = t.BOND_SKU[key].startswith("S-M3")                    # wall + rear bonds: M3 ring on the clinch-nut screw ⚠️ TE drawing unread
             cu, bar, e, d = hring(key, k, u, L=L, r_ring=3.2 if m3 else 4.2, hole=1.7 if m3 else 2.15, r_barrel=rb_, gap=GAP.get(nm, 0.2))
             out[nm], out[bn] = cu, bar
             ends[nm] = (e, d)

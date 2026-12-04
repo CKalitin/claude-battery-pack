@@ -87,7 +87,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | **H1 new (Chris, 2026-11-28)** | Chris makes a new shunt harness: wires soldered to the shunt module PCB (replacing the Tesla pigtail) → 8-pin crimp housing that plugs into J2 | 8 wires, 22–24 AWG | **Mini-Fit Jr 2×4: cable 39-01-2080 (5557-08R) + tin crimps 39-00-0038; board J2 39-30-0080** (pcb) (Chris: "mini fits for everything", 2026-11-29). Pin map: Chris, 2026-11-30 (J2 row above). The board is lowered 2 mm for the 13.8 mm mated height; lid unchanged | Modelled route shunt solder exit (−107, −38, 263) → J2 plug face (−119, −0.5, 324): **132 mm**; **cut 200 mm** (route + 30 per end, rounded; Mini-Fit board 2026-11-29) (service slack to unplug with the BMS on its bridge) | — |
 | H1 options (superseded 2026-11-29 by H1 new) | If Chris's test-fit passes: J2 = Molex 39-30-1102 right-angle Mini-Fit Jr 2×5 and the Tesla pigtail plugs straight in (no harness). Needs 13.8 mm mated height (vs 12 limit) and 2.76 mm tails, so the lid goes up 2 mm (z 333 → 335) and the bridge standoffs to 4 mm. Otherwise: J2 Micro-Fit 2×4 plus a short Mini-Fit Jr ↔ Micro-Fit adapter harness (pcb audit, 2026-11-27) | — | — | — | — |
 | **H2 Power taps** | B+ (ring at the Z-strap top nut); LOAD+ (2151 inverter stud); GND (node-A nut) → J3 (x 82.5…97.4, −y edge) | 3 × 18 AWG | B+: **M8 ring** (strap-top nut, 5191 M8 stud; was M6); LOAD+: **M8 ring** (2151 inverter stud, Blue Sea: M8; was M10); GND: M8 ring. **No inline holder (Chris 2026-12-01); fuses F201 5 A and F202 2 A are on the BMS board** | B+ → J3-2; LOAD+ → J3-4; GND → J3-6 (rev B) | Model centreline **B+ 116, LOAD+ 67, GND 294 mm** (2026-12-01; unfused ≤ 178 mm ✓ W3 for B+ and LOAD+; order lengths are not set) |
-| **H2b IMD chassis reference** | **H201 plated hole (M3 ring)** → ring under the **rear-plate −y top screw** (star washer, ring, M4 nut). ⚠️ Not J3: J3-4 is LOAD+ (was listed here by mistake until 2026-12-01, pass 10 B1: built as written it bolts LOAD+ to the shell) | 1 × 22 AWG green/yellow | M3 ring / M4 ring | CHASSIS ↔ H201 | 93 → **150** mm |
+| **H2b IMD chassis reference** | **H201 plated hole (M3 ring)** → first ring on the **rear-plate −y S-M3-0 bond nut** (y −49, z 324; D58 / review-pebond M2: ring, DIN 6797 J M3, ISO 7380 M3 × 5, 0.4 N·m). Final length: "PE bond leads" table below. ⚠️ Not J3: J3-4 is LOAD+ (was listed here by mistake until 2026-12-01, pass 10 B1: built as written it bolts LOAD+ to the shell) | 1 × 22 AWG green/yellow | M3 ring / M3 ring | CHASSIS ↔ H201 | see the PE bond leads table |
 | **H3 Outputs** | J4 → GV14 coil; J6 → charger relay coil (+ AC sense); J7 → inverter CN301 | 4 × 20 AWG (J4, J6) + 2 × 22 AWG (J7: SXH-001T-P0.6 takes 22–28 AWG; pcb C06 REV B) | GV14: its own **38 cm flying leads**, red X1+ / black X2−, terminated by the vendor at full length (no cut; W1, R7). Relay: 2 × 6.3 mm FASTON receptacles + boots on pins 85/86 ⚠️ (coil tab size to check). CN301: **JST XHP-2 + SXH-001T** | J4: X1, X2 (plug tagged "GV14 COIL" in a distinct colour: the 2×1 group J4/J7–J9 is keyed only by labels, T6). J6 (2×3): 1 = 86, 3 = 85, 5 = AC_SENSE, 2/4/6 spare. J7: CN301-1, CN301-2 (*proposals*) | GV14 route 160 of its own 380 ✓ (≈ 220 mm slack to tie off ⚠️); J6 → relay 86 108 → **170**, 85 100 → **160**; CN301 78 → **140** mm |
 | **H4 Lid + front** | J8 → lid button; J5 → LED board; J9 → box-air NTC | 2 + 3 + 2 | Button: its own terminals (part TBD ⚠️); LED link: J5 Mini-Fit Jr 2×2 (5V, DATA, GND, GND); NTC: 10 k NTC on a 2-wire lead, sealed tip, near the inverter AC end | J5: 5V, DATA, GND. J8: BTN, GND. J9: NTC, GND (*proposals*) | button 209 + 150 → **420**; LED 149 → **210** (header on the LED board back, top, y −60); NTC 131 → **200** (tip at (96, 60, 316)) |
 | **H5 AC-present sense** | Charger side of the relay (pin 30) → BMS | 1 × 18 AWG + piggyback FASTON ⚠️ | No fuse on the wire (Chris 2026-12-01): 100 kΩ on the board at J6-5; behind the 30 A MRBF only from the pack side, not from the charger | → J6-5 AC_SENSE; no return wire (ground via J3) | Model centreline **119 mm** (✓ W3) |
@@ -109,7 +109,25 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 |---|---|---|---|---|
 | **A1 AC in** | Lid IEC C14 inlet (144, 0, 308) → NPB-360 C14 inlet (front, y 50) | Inlet side: Schurter 6162.0005 solder eyelets, leads stripped + tinned by the vendor, soldered and booted by Chris at lid assembly (C15 rev N+); charger side: **L-com ACPWRC-C13LR** right-angle C13 (field-term, screw terminals: the vendor terminates it) | L → L, N → N, PE → PE + PE jumper to chassis | 144 + 150 → **360** mm |
 | **A2 AC out** | NTS-400P CN500 (front, +y, (110, 62, 293)) → lid NEMA 5-15R (141, 49, 303) | CN500: **JST VHR-6N + SVH-21T-P1.1**; outlet: Qualtek 739W-X2/45 IDC, 14 AWG solid tails spliced to the stranded lead ⚠️ (outlet part TBD) | CN500-6 L → outlet brass (hot); CN500-4 N → outlet silver (neutral); CN500-1 FG → outlet ground → chassis; CN500-2, 3, 5 empty | 40 + 150 → **250** mm |
-| **A3 PE bonds** | Inlet PE, outlet ground (carries inverter FG via A2) → chassis lug on the **front +y top screw** (y 77.8, z 310.35; D44, 2 mm lower since review pass 11), star washer | M4 ring, one barrel, two tails | — | inlet 89 + 150 → **300**; outlet 38 + 150 → **250** mm |
+| **A3 PE bonds** | Inlet PE, outlet ground (carries inverter FG via A2) → PE splice = the M4 ring on the **front-plate FH-M4-12 PE stud** (y 75, z 324; D58, was the front +y top screw under D44), DIN 6797 J M4 + nyloc, 1.5 N·m; no star washer | M4 ring, one barrel, tails: inlet, outlet, charger PE, lid lead | — | see the PE bond leads table |
+
+### PE bond leads (D58 as amended by review-pebond, 2026-12-04): 18 AWG green/yellow, 105 ℃, insulated rings both ends, vendor-built (W1)
+Lengths from `cad/harness17_paths.json` (route of the modelled centre line); order = route + 50 mm service slack, rounded up to 10 (+150 mm loop on lid leads). Ring sizes are the stud thread: M3 ring = #4/#6 stud, M4 ring = #8 stud ⚠️ TE drawing (2-34108-2 family) not read.
+| ID | Lead | From → to | Ends | Route mm | Order mm |
+|---|---|---|---|---|---|
+| A3 | `w_a3_pe_in` | inlet PE flag → PE splice, which is the barrel of ring `pe_ring_F1` (M4 ring) on the front-plate FH-M4-12 stud (y 75, z 324) | inlet: PE FASTON flag; splice: M4 ring `pe_ring_F1`, one barrel, three tails (`w_a3_pe_in`, `w_a3_pe_out`, `w_a1_pe`) + `w_a3_pe_lid` | 47 + 150 | **250** |
+| A3 | `w_a3_pe_out` | outlet ground (= inverter FG via A2) → PE splice (`pe_ring_F1`) | outlet: IDC ground; splice | 100 + 150 | **310** |
+| A3 | `w_a3_pe_lid` | PE splice → lid FH-M3-10 stud (167.5, 60) | splice; M3 ring on the lid stud | 11 + 150 | **220** |
+| A1 | `w_a1_pe` | charger C13 PE (A1 bundle breakout) → PE splice | in the A1 bundle; splice | 56 | **110** |
+| H2b | `w_h2b_chassis` | BMS H201 (M3 ring) → rear plate −y S-M3-0 bond nut, first ring `pe_ring_RA1` (M3 ring) | M3 ring / M3 ring; 22 AWG green/yellow | 77 | **130** |
+| A3 | `w_pe_bf` | body B front wall S-M3-0 nut (x 132, z 304), ring `pe_ring_BF` (M3 ring) → front-plate FH-M4-12 stud, second ring `pe_ring_F2` (M4 ring) | M3 ring / M4 ring | 46 | **100** |
+| A3 | `w_pe_la` | body A rear wall S-M3-0 nut (x −120, z 304), ring `pe_ring_AR` (M3 ring) → rear plate −y S-M3-0 nut, second ring `pe_ring_RA2` (M3 ring) | M3 ring / M3 ring | 66 | **120** |
+| A3 | `w_pe_lb` | body B rear wall S-M3-0 nut (x −124, z 304), ring `pe_ring_BR` (M3 ring) → rear plate +y S-M3-0 nut, ring `pe_ring_RB` (M3 ring) | M3 ring / M3 ring | 69 | **120** |
+
+- Torques at the rings: docs/torque.md (S-M3-0 0.4 N·m, FH-M4-12 1.5 N·m total, FH-M3-10 0.5 N·m ⚠️).
+- **Bend radius exception (review-pebond MINOR 10):** the router gives `w_a3_pe_in` and `w_a3_pe_lid` bends under 3 × OD (2.9 mm OD) at the lid end. Both are lid leads: the model shows the lid-closed route without the 150 mm service loop, so the real bend is set when the loop is dressed at lid assembly. Rule for the build: dress both with ≥ 9 mm bend radius (3 × OD) and tie the loop; ⚠️ not modelled.
+- ⚠️ Conductor size not checked against the upstream protective device or a named standard (review note 12).
+<!-- /pe-bond-leads -->
 
 **Not harnesses (no cable):** SB175 (busbar contacts bolted to the bay copper), all bay copper, the sense flex.
 
@@ -142,7 +160,7 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 113 | **162 −0/+5 mating face to ring-hole centre** (pcb min-length check: route + terminal offsets + 10 slack = 160.6; W3 wire + 35.0 board copper = 174.7 at max ≤ 178) |
 | H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 71 | **120 −0/+5** (pcb min-length 115.6) |
 | H2 | GND: node-A ring -> J3-6 | 284 | **340** |
-| H2b | BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw) | 93 | **150** |
+| H2b | BMS plated hole H201 (M3 ring) -> rear −y S-M3-0 bond nut (M3 ring) | see PE bond leads | |
 | H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 221 | **275 of the GV14's own 380 mm** |
 | H3 | J6 -> relay pin 86 | 104 | **160** |
 | H3 | J6 -> relay pin 85 | 100 | **160** |
@@ -154,8 +172,7 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | H7 | ESP32 U.FL -> flex antenna | 174 | **≥ 250 mm bought pigtail, rest stowed** |
 | A1 | charger C13 -> lid C14 inlet | 150 + 150 | **350** |
 | A2 | inverter CN500 -> lid NEMA 5-15R | 45 + 150 | **255** (was exactly at the limit) |
-| A3 | PE: inlet -> chassis lug | 85 + 150 | **290** |
-| A3 | PE: outlet ground (= inverter FG via A2) -> chassis lug | 92 + 150 | **300** |
+| A3 | PE leads and bond jumpers | see the PE bond leads table (§3) | |
 
 P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/ties17.py`).
 

@@ -41,8 +41,8 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   body_half_B S-M3-0 stud at (132.0, 365.5): to cut edge 11.20 (K 6.35), to bend area 12.28 (N 6.35), same SKU 13.3 (M 8.53) OK
   body_half_B S-M3-0 stud at (-124.0, 365.5): to cut edge 9.53 (K 6.35), to bend area 12.28 (N 6.35), same SKU 11.7 (M 8.53) OK
   plate_front FH-M4 stud at (75.0, 324.0): to cut edge 11.19 (K 7.19), to bend area 97.77 (N 7.19), same SKU 99.0 (M 9.25) OK
-  plate_rear F-M4-2 stud at (49.0, 324.0): to cut edge 9.48 (K 7.19), to bend area 97.77 (N 7.19), same SKU 98.0 (M 10.87) OK
-  plate_rear F-M4-2 stud at (-49.0, 324.0): to cut edge 9.48 (K 7.19), to bend area 97.77 (N 7.19), same SKU 98.0 (M 10.87) OK
+  plate_rear S-M3-0 stud at (49.0, 324.0): to cut edge 9.48 (K 6.35), to bend area 97.77 (N 6.35), same SKU 98.0 (M 8.53) OK
+  plate_rear S-M3-0 stud at (-49.0, 324.0): to cut edge 9.48 (K 6.35), to bend area 97.77 (N 6.35), same SKU 98.0 (M 8.53) OK
   positive control: Ø3 hole planted 5 mm from the front PE stud -> rejected (expected)
   stud count 13 (expected 13: lid stud 1, A 1 + 3 lid nuts, B 2 + 3, front 1, rear 2) OK
   chg_bracket flat 38.97, bend line 20.74; holes to bend line 8.0 and 10.5 mm (SCS rule ⚠️ unread for .063)
