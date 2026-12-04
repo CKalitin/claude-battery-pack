@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: PCB-23 BMS C1+IMON in NextPCB cart (P-ASA16/T-AA11/B-AA11, ~$490), Chris final yes pending; LED REV C 617 px re-spin (helper pcb-led-617, ~3 pt budget)
-Blockers: none
+Blockers: Chris: final yes on PCB-23 (BMS order, ≤50 % lit LEDs); NextPCB: price B-AA11; Zep: sponsorship
 Next step: when NextPCB prices B-AA11 → ping Chris + Zep update card; LED 617 review → upload; flex payable
 
-Last result: 22:20 UTC: LED_IMON added (0521f8e7, review 0 blk/maj), re-uploaded (68604bc0); stray helper pcb-led-618 killed
+Last result: 22:55 UTC: no vendor mail; LED 617 helper routing (2 +5V items near rods to clear)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
