@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting: harness quotes (MB-18, NextPCB), PCB-21 (Christopher), PCBWay review + Liam, Zep
+Current task: PCB-21 reasked (A Canadian Circuits only / B all three / C none); harness quotes out (NextPCB rev T+U diff, PCBWay email sent with U); vendor replies
 Blockers: none
 Next step: check harness quotes against bundle rev T when posted; act on PCB-21 answer
 
-Last result: 17:25 UTC: cables rev U released 432942f (C17 w_pe_bf 110, P18-8R-C), reviewed PASS, main-battery told
+Last result: 18:21 UTC: PCB-21 answered (all over $1k at 5 boards); drafts: HVC role + ckalitin.com; quote README trimmed (3224f91)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
