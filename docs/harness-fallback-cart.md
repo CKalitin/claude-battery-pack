@@ -8,10 +8,10 @@ Fallback in case neither NextPCB (rev T) nor PCBWay (rev U) quotes in time for t
 |---|---|---|---|
 | Parts: housings, terminals, rings, splices, heat shrink, switch, fan, inlet | 112.84 | ≈ 170 | DigiKey |
 | Wire: 14 spools of Alpha Wire 100 ft + 1 CNC Tech 25 ft | 1,454.08 | ≈ 2,160 | DigiKey |
-| **DigiKey subtotal** (36 lines) | **1,566.92** | **2,361.62** (DigiKey.ca list total, live) | DigiKey |
+| **DigiKey subtotal** (36 lines) | **1,566.92** | **2,361.62** (DigiKey.ca list total, live). The Ext CAD column sums to 2,329.97: the list page prices each line a little above the API's CA price (e.g. SXH strip 31.65 vs 31.23). I read all 36 list lines and their quantities on the page, and they match the table | DigiKey |
 | L-com ACPWRC-C13LR right-angle C13 ×1 | 28.09 | – | l-com.com direct (DigiKey: 0 stock) |
 | **Parts total** | **≈ 1,595** | | |
-| Tools (optional, Amazon.ca) | – | 154.95 | see Tools |
+| Tools (optional, Amazon.ca) | – | 114.95 (159.94 with the Klein) | see Tools |
 | Shipping DigiKey.ca | 0 | 0 | banner: "FREE SHIPPING on Orders over $100 CAD" (read 2026-12-04) |
 
 - **DigiKey list (Chris's account, public read-only link):** https://www.digikey.ca/en/mylists/list/2YVH0A2J71. It holds all 36 DigiKey lines with the quantities below. To order: open it, click "Add to Cart", then pay. Nothing is in the cart and nothing was ordered.
@@ -72,18 +72,18 @@ Spares rule: at least +2 per small part, about 10 % or more on terminals, and th
 | 26 | 22 AWG orange (C08) (100 ft spool) | 3051 OR005 | [A2016A-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3051-OR005/204374) | 160 mm | 1 | 84.15 | 84.15 | 125 | 124.97 | 19 | one 100 ft spool covers 5 sets |
 | 27 | 22 AWG red (C04 C08) (100 ft spool) | 3051 RD005 | [A2016R-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3051-RD005/204372) | 290 mm | 1 | 89.2 | 89.20 | 132.5 | 132.47 | 1590 | one 100 ft spool covers 5 sets |
 | 28 | 22 AWG white (C06) (100 ft spool) | 3051 WH005 | [A2016W-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3051-WH005/204371) | 170 mm | 1 | 89.2 | 89.20 | 132.5 | 132.47 | 1239 | one 100 ft spool covers 5 sets |
-| 29 | 18 AWG black (C02 C15 C16) (100 ft spool) | 3075 BK005 | [A2103B-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-BK005/204492) | 930 mm | 1 | 141 | 141.04 | 209.4 | 209.45 | 186 | one 100 ft spool covers 5 sets |
-| 30 | 18 AWG green/yellow, mains PE (C16 C17) (100 ft spool) | 3075 GY005 | [A2103E-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-GY005/266612) | 1510 mm | 1 | 141 | 141.04 | 209.4 | 209.45 | 348 | one 100 ft spool covers 5 sets |
-| 31 | 18 AWG orange (C02) (100 ft spool) | 3075 OR005 | [A2103A-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-OR005/204496) | 120 mm | 1 | 141 | 141.04 | 209.4 | 209.45 | 22 | one 100 ft spool covers 5 sets |
-| 32 | 18 AWG red (C02) (100 ft spool) | 3075 RD005 | [A2103R-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-RD005/204494) | 162 mm | 1 | 141 | 141.04 | 209.4 | 209.45 | 180 | one 100 ft spool covers 5 sets |
-| 33 | 18 AWG white (C15 C16) (100 ft spool) | 3075 WH005 | [A2103W-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-WH005/204493) | 590 mm | 1 | 141 | 141.04 | 209.4 | 209.45 | 157 | one 100 ft spool covers 5 sets |
+| 29 | 18 AWG black (C02 C15 C16) (100 ft spool) | 3075 BK005 | [A2103B-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-BK005/204492) | 930 mm | 1 | 141.04 | 141.04 | 209.4 | 209.45 | 186 | one 100 ft spool covers 5 sets |
+| 30 | 18 AWG green/yellow, mains PE (C16 C17) (100 ft spool) | 3075 GY005 | [A2103E-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-GY005/266612) | 1510 mm | 1 | 141.04 | 141.04 | 209.4 | 209.45 | 348 | one 100 ft spool covers 5 sets |
+| 31 | 18 AWG orange (C02) (100 ft spool) | 3075 OR005 | [A2103A-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-OR005/204496) | 120 mm | 1 | 141.04 | 141.04 | 209.4 | 209.45 | 22 | one 100 ft spool covers 5 sets |
+| 32 | 18 AWG red (C02) (100 ft spool) | 3075 RD005 | [A2103R-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-RD005/204494) | 162 mm | 1 | 141.04 | 141.04 | 209.4 | 209.45 | 180 | one 100 ft spool covers 5 sets |
+| 33 | 18 AWG white (C15 C16) (100 ft spool) | 3075 WH005 | [A2103W-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/3075-WH005/204493) | 590 mm | 1 | 141.04 | 141.04 | 209.4 | 209.45 | 157 | one 100 ft spool covers 5 sets |
 | 34 | 14 AWG solid black (C16) (100 ft spool) | 541401 BK005 | [A541401B-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/541401-BK005/3712701) | 60 mm | 1 | 75.18 | 75.18 | 111.7 | 111.65 | 69 | one 100 ft spool covers 5 sets |
 | 35 | 14 AWG solid green (C16) (100 ft spool) | 541401 GR005 | [A541401G-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/541401-GR005/3712710) | 70 mm | 1 | 70.92 | 70.92 | 105.3 | 105.32 | 27 | one 100 ft spool covers 5 sets |
 | 36 | 14 AWG solid white (C16) (100 ft spool) | 541401 WH005 | [A541401W-100-ND](https://www.digikey.com/en/products/detail/alpha-wire/541401-WH005/3712725) | 60 mm | 1 | 75.18 | 75.18 | 111.7 | 111.65 | 31 | one 100 ft spool covers 5 sets |
 
-### Substitutions vs bom.csv (both are packaging or stock changes, not spec changes)
-1. **Molex 39-00-0038 → 39-00-0039.** It's the same Mini-Fit Jr 5556 socket (18–24 AWG, tin) in loose-piece packaging. DigiKey offers 39-00-0038 only on reel or cut tape (0 stock), or from a marketplace seller at USD 10 each (MOQ 50). 39-00-0039 is WM2501-ND, 600 k in stock, USD 0.17.
-2. **Alpha 3051 GY005 → CNC Tech 3132-22-1-0500-011-1-TS (green/yellow 22 AWG, 25 ft).** 3051 GY005 shows 0 stock at DigiKey (A2016E-100-ND). The CNC Tech wire is UL3132 silicone, 300 V, 150 °C, OD 1.60 mm, and is used only on C03 (the 140 mm low-voltage chassis-reference lead with M3 rings). ⚠️ DigiKey marks it "Discontinued at Digi-Key, Non-Stock, 7 in stock". If it's gone, the fallback is to wait for 3051 GY005.
+### Substitutions vs bom.csv (#1 is a packaging change; #2 is a small spec change)
+1. **Molex 39-00-0038 → 39-00-0039.** It's the same Mini-Fit Jr 5556 socket (18–24 AWG, tin) in loose-piece packaging. DigiKey offers 39-00-0038 only on reel or cut tape (0 stock), or from a marketplace seller at USD 10 each (MOQ 50). 39-00-0039 is WM2501-ND, 600 k in stock, USD 0.1312 at 25+.
+2. **Alpha 3051 GY005 → CNC Tech 3132-22-1-0500-011-1-TS (green/yellow 22 AWG, 25 ft).** 3051 GY005 shows 0 stock at DigiKey (A2016E-100-ND). The CNC Tech wire is UL3132 silicone, 300 V, 150 °C, OD 1.60 mm, and is used only on C03 (the 140 mm low-voltage chassis-reference lead with M3 rings). ⚠️ DigiKey marks it "Discontinued at Digi-Key, Non-Stock, 7 in stock". It is UL3132 silicone with a 17-strand conductor, not the BOM's UL1569 7/30 PVC. DigiKey also lists a marketplace variant of the BOM part, 3937-3051GY005-ND (26 in stock, no price shown), which is the way back to the exact part.
 
 ### Not stocked at DigiKey
 | Item | MPN | Source | Qty | Unit USD | Link |
@@ -93,11 +93,11 @@ Spares rule: at least +2 per small part, about 10 % or more on terminals, and th
 ## Tools (optional, Amazon.ca, CAD, read 2026-12-04)
 | Tool | For | ASIN | CAD |
 |---|---|---|---|
-| iCrimp IWS-3220M ratchet, 32–20 AWG open barrel | Mini-Fit Jr 39-00-0039 on 22 AWG; JST XH SXH-001T-P0.6 (22 AWG, fan 26 AWG) | B078WPT5M1 | 39.99 |
-| iCrimp IWS-1424A, 24–14 AWG open barrel | Mini-Fit Jr on 18 AWG (C02); JST VH SVH-21T-P1.1 on 18 AWG (C16) | B01M1YK5FM | 26.99 |
-| iCrimp ratchet set, 5 interchangeable jaws, insulated + non-insulated, AWG 20–2 | Panduit PN18 rings (red), P18-8R-C uninsulated ring, TE PIDG 35605 (yellow), Molex 19164 step-down, Panduit JN418 G joint | B0195VXA10 | 47.97 |
+| iCrimp IWS-3220M ratchet, 32–20 AWG open barrel | JST XH SXH-001T-P0.6 (22 AWG, fan 26 AWG) | B078WPT5M1 | 39.99 |
+| iCrimp IWS-1424A, 24–14 AWG open barrel | Mini-Fit Jr 39-00-0039 on 18 and 22 AWG (the 5556 barrel is too big for the 3220M dies ⚠️); JST VH SVH-21T-P1.1 on 18 AWG (C16) | B01M1YK5FM | 26.99 |
+| iCrimp ratchet set, 5 interchangeable jaws, insulated + non-insulated, AWG 20–2 | Panduit PN18 rings (red), P18-8R-C uninsulated ring, TE PIDG 35605 (yellow). ⚠️ Not proven for Molex 19164-0043: it is a Perma-Seal heat-shrink splice that ordinary insulated jaws can split; crimp gently, then shrink it with the heat gun. ⚠️ Not proven for Panduit JN418-212-DN, a Pan-Term closed-end splice; whether the set has a closed-end cavity wasn't checked | B0195VXA10 | 47.97 |
 | Klein 3005CR ratcheting insulated crimper 10–22 AWG (alternative to the jaw set for insulated only) | insulated rings and splices | B07WMB61J5 | 44.99 |
-| **Tools subtotal** (first three) | | | **114.95** (or 154.95 with the Klein) |
+| **Tools subtotal** (first three) | | | **114.95** (or 159.94 with the Klein) |
 
 - ⚠️ Hobby tools, not the makers' tools. Genuine Molex 63819-0900 costs USD 382 and JST WC-110 USD 537 at DigiKey. Do a pull test on each terminal type before building: 20 N for 18–22 AWG and 13 N for 26 AWG (README pull test).
 - ⚠️ Whether the IWS-1424A die profile suits VH terminals wasn't checked against JST's crimp spec.
@@ -106,4 +106,6 @@ Spares rule: at least +2 per small part, about 10 % or more on terminals, and th
 ## Open items
 - ⚠️ Shipping time to BC and duties were not quoted at checkout (nothing was added to the cart).
 - ⚠️ The economy wire swap needs pcb's sign-off (OD vs XH insulation range) and a check that digikey.ca will ship Marketplace items.
+- Labels: the README asks for heat-shrink labels with the text on each sheet. They aren't in the cart; for our own build, write the cable ID on the boots or print sleeve labels (optional).
+- TE 35605 is listed as a 10–12 AWG ring. That is correct: the BOM uses it as the PE splice for 4 × 18 AWG (6,496 CM, inside TE's 5,180–13,100 CMA range).
 - PN18-56R-C has only 26 in stock. 5 sets need 15, so buy soon.
