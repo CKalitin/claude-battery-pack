@@ -29,13 +29,13 @@ CHASSIS = ("body_half", "lid", "plate_front", "plate_rear", "screws_front", "scr
            "panel_pushbutton")
 # footprint exemptions (outside x ±156, y ±79 above the cells), each with its reason
 SHELL = ("side_pads", "body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "screws_lid", "pem_", "feet", "screws_hold")
-FRONT_ZONE = ("ledboard", "diffuser", "pipe_f", "antenna", "panel_standoffs", "panel_spacers", "screws_panelmount", "plug_led")
-FRONT_WIRES = ("w_h4_led", "w_h7_coax", "w_a3_pe", "w_a1_pe", "w_pe_barrel", "tie_w_a3")                     # end on front-zone parts / the front-plate PE screw
-REAR_WALL = ("flex_strip", "flex_ccs", "fan_8015", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b")                                              # rear-wall hardware behind x -156
+FRONT_ZONE = ("ledboard", "diffuser", "panel_standoffs", "panel_spacers", "screws_panelmount", "plug_led")
+FRONT_WIRES = ("w_h4_led", "w_a3_pe", "w_a1_pe", "w_pe_barrel", "tie_w_a3")                     # end on front-zone parts / the front-plate PE screw
+REAR_WALL = ("flex_strip", "flex_ccs", "fan_8015", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b", "ant_")                                              # rear-wall hardware behind x -156
 LID_TOP = ("panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
 MODULE = ("cell_", "g10_spacers", "module_endplates", "rods", "rodnuts", "tnuts", "g10_floor", "mylar_", "rail_neg", "rail_pos", "so_deck1", "so_rail_studs")
 MAINS = ("w_a1_ac", "w_a2", "plug_c13", "plug_cn500", "panel_inlet", "panel_outlet")      # live conductors only: the PE leads (w_a3_*, w_a1_pe) are at chassis potential, not mains-live (2026-12-03)      # lid review B1: the connector bodies carry live FASTONs
-LV = ("w_h", "w_ring", "w_shunt", "plug_j", "plug_shunt", "plug_cn100", "plug_cn301", "plug_led", "plug_relay", "fuseholder", "ntc", "bms_", "ledboard", "antenna", "panel_pushbutton", "relay_", "contactor_")      # + LED board, antenna, button, relay, GV14 (lid review 3)
+LV = ("w_h", "w_ring", "w_shunt", "plug_j", "plug_shunt", "plug_cn100", "plug_cn301", "plug_led", "plug_relay", "fuseholder", "ntc", "bms_", "ledboard", "ant_bulkhead", "ant_nut", "panel_pushbutton", "relay_", "contactor_")      # + LED board, antenna, button, relay, GV14 (lid review 3)
 
 def sel(p, pre):
     return [k for k in p if k.startswith(pre)]

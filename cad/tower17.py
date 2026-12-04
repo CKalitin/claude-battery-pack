@@ -45,7 +45,6 @@ G10_SPACER = 0.010 * IN   # 0.254  Mylar cell insulators
 G125 = 0.125 * IN         # 3.175  deck 1, deck 2, bay plate ⚠️ .125 out of stock at SCS Nov 2026
 CU = 0.125 * IN           # 3.175  every copper part
 ACR_DIFF = 0.118 * IN
-ACR_PIPE = 0.118 * IN
 
 K = 0.42
 RI = 0.035 * IN
@@ -125,7 +124,7 @@ W_IN = W - 2 * T
 # on the footprint (v17 finding): rear inner face = -156 - 7.95 (rod ends + nuts), front = LED zone. The fan screws flat onto it (D41a).
 FAN_SP = 9.75                                                    # rear plate inner face behind the footprint: stack 155.9 + all-metal lock nut 6.0 + 1.0 thread + 2.85 float
 XR = -(FX + FAN_SP)                                              # rear plate inner face -165.75
-LED_SO = 10.0                                                    # catalog M3 x 10 F-F; was 7: the rod front ends (7.0 past the plate) sat on the LED board (review pass 7)
+LED_SO = 10.0                                                    # Würth 971100324 M3 x 10 M-F (hardware-bom S7; male 6 mm into the end-plate taps); was 7: the rod front ends (7.0 past the plate) sat on the LED board (review pass 7)
 XL0 = STACK_L / 2 + LED_SO                                       # LED board back face 165.9
 PANEL_GAP = 2.0                                                  # diffuser to front plate (heads of the panel screws are 1.65 high)
 LED_GAP = 3.0                                                    # LED board front -> diffuser (spec/interface.md §5, tentative)
@@ -170,9 +169,9 @@ SCREW_CLR = 5.5                                                  # plate holes f
 def node(k, j):
     return GRID_Y0 + j * PITCH, ZB + k * PITCH
 MID_K = 19                                                       # z 187.8 (was k 15, z 156.7): the tab blocked the upper rear rods when the cells swell (review 2026-11-30)
-TOP_SCREW_K = 35                                                 # z 312.35: above the LED board and light pipe (PE lug)
+TOP_SCREW_K = 35                                                 # z 312.35: above the LED board and the charge slot
 SCREW_KJ = [(0, 0), (0, COLS - 1), (0, (COLS - 1) // 2), (MID_K, 0), (MID_K, COLS - 1), (TOP_SCREW_K, 0), (TOP_SCREW_K, COLS - 1)]
-TOP_DZ = -2.0                                                    # top screw row 2.0 mm below its grid node: top body tab relief 1.5 mm from the 30 deg lip bend (SCS 0.76; pass 11 M4); -3.6 hit the light pipe (tab 0.45 mm above it now)
+TOP_DZ = -2.0                                                    # top screw row 2.0 mm below its grid node: top body tab relief 1.5 mm from the 30 deg lip bend (SCS 0.76; pass 11 M4); -3.6 hit the old light pipe (deleted 2026-12-04, MB-34 option C)
 def _sn(k, j):
     y, z = node(k, j)
     return (y, z + (TOP_DZ if k == TOP_SCREW_K else 0.0))
@@ -182,7 +181,16 @@ FAN40 = (80.0, 15.0)                                             # 80 x 15 in li
 FAN_Y, FAN_Z = 0.0, 270.0                                          # centred on the back plate (Chris, MB-15 2026-12-01); z faces both charger and inverter
 FAN_SCREW_YZ = [(FAN_Y + sy * 35.75, FAN_Z + sz * 35.75) for sy in (-1, 1) for sz in (-1, 1)]   # 71.5 mm hole square
 FAN_R = 38.0                                                     # fan opening radius: grid holes inside it feed the fan
-PIPE_Z, PIPE_SLOT = ZB + (ROWS_F - 1) * PITCH + 6.6, 3.2         # 303.4
+ANT_KJ = (30, 3)                                                 # rear-plate grid node of the antenna bulkhead (ant_parts)
+ANT_YZ = node(*ANT_KJ)                                           # (-54.47, 273.44)
+ANT_HOLE = 8.3                                                   # Keystone 7687 shoulder Ø7.87 + coat + float
+ANT_THREAD, ANT_TAIL = 11.4, 15.0                                # CSI-RGFB drawing rev D: thread from the hex face; ferrule + heat shrink ⚠️ by scale
+# Charge bar (MB-34 option C, 2026-12-04): a 3.2 mm slot in the front plate centred on the TOP PIXEL ROW (k 33). Its 10 lit pixels (k + j even:
+# j 1, 3 .. 19 on pcb's LED board) shine through the white diffuser into the slot: a 10-segment charge bar. The old clear-acrylic light pipe
+# (pipe_f, slot at z 303.4) had no light source since tower17 (review-frontstack BLOCKER 1) and is deleted; no other part sits in the slot.
+CHG_K = ROWS_F - 1                                               # 33: top pixel row
+CHG_Z, CHG_SLOT = ZB + CHG_K * PITCH, 3.2                        # z 296.78, slot 295.18-298.38 (3.8 mm web to the row-32 holes)
+LED_TOP = ZB + (ROWS_F - 1) * PITCH + 6.6 - 0.118 * IN / 2 - 1.0  # 300.88: LED board / diffuser top edge, unchanged from pcb's released board (was tied to the pipe)
 TAB_H = 8.0                                                         # was 10: top tab 3.3 mm from the 30 deg lip bend (pass 11 M4); M4 tap edge 2.35 mm
 TAB_TAP = 3.41                                                    # SCS M4 tap drawn size
 TAB_END = abs(GRID_Y0) - 5.0
@@ -214,9 +222,19 @@ def text_mask():
 def near_screw(y, z, d):
     return any(math.hypot(y - sy, z - sz) < SCREW_CLR / 2 + d / 2 + 1.6 for (sy, sz) in SCREW_YZ)
 
-def front_holes():
+def pixel_kj():
+    """Grid nodes with an LED behind them on pcb's LED board: the (k + j) even checkerboard, less the text and the screw tabs (309; KiCad
+    led.kicad_pcb = cad/led_pixels17.json, 0 mismatches, checked by features17.py)."""
     skip = text_mask()
-    return [node(k, j) for k in range(ROWS_F) for j in range(COLS) if (k, j) not in skip and not near_screw(*node(k, j), HOLE_D)]
+    return [(k, j) for k in range(ROWS_F) for j in range(COLS) if (k + j) % 2 == 0 and (k, j) not in skip and not near_screw(*node(k, j), HOLE_D)]
+
+def front_holes():
+    """C2 (MB-34, Chris 2026-12-04: "I want all 600 LEDs"): every grid hole of master kept, an LED behind each (pcb re-spin). Row CHG_K is the
+    charge slot instead of holes (its 21 nodes are slot LEDs); node (32, 1) dropped: the LED board's J1 header pin is behind it.
+    = spec/c2_front_nodes.json "matrix" (596), checked by features17.py."""
+    skip = text_mask()
+    return [node(k, j) for k in range(ROWS_F) for j in range(COLS)
+            if k != CHG_K and (k, j) != (32, 1) and (k, j) not in skip and not near_screw(*node(k, j), HOLE_D)]
 
 PANEL_Y = 81.8                                                   # LED board / diffuser half-width (drops in past the lips)
 def air_holes():
@@ -250,6 +268,8 @@ def rear_holes():
             if near_screw(y, z, HOLE_D):
                 continue
             if any(math.hypot(y - fy, z - fz) < 2.75 + FAN_GRID_D / 2 + 1.7 for fy, fz in FAN_SCREW_YZ):
+                continue
+            if math.hypot(y - ANT_YZ[0], z - ANT_YZ[1]) < PITCH + 0.1:              # antenna bulkhead + its 4 neighbours (ant_parts)
                 continue
             out.append((y, z))
     return out
@@ -564,8 +584,11 @@ def plate(front):
             with Locations(*FAN_SCREW_YZ):
                 Circle(3.0, mode=Mode.SUBTRACT)                                 # fan screws from outside: M5 x 10 thread-former (McMaster 99461A977, S9) through a coated hole: Ø6.0 (was Ø5.5, carts review 2026-12-04)
         if front:
-            with Locations((0, PIPE_Z)):
-                SlotCenterToCenter(2 * abs(GRID_Y0) - PIPE_SLOT, PIPE_SLOT, mode=Mode.SUBTRACT)
+            with Locations((0, CHG_Z)):
+                SlotCenterToCenter(2 * abs(GRID_Y0) - CHG_SLOT, CHG_SLOT, mode=Mode.SUBTRACT)      # charge bar over the top pixel row
+        else:
+            with Locations(ANT_YZ):
+                Circle(ANT_HOLE / 2, mode=Mode.SUBTRACT)                                # antenna bulkhead in 2 nylon shoulder washers
     p = extrude(sk.sketch, amount=PT)
     return p.moved(Location((XF, 0, 0))) if front else p.mirror(Plane.YZ).moved(Location((XR, 0, 0)))
 
@@ -598,7 +621,7 @@ def feet():
 LED_HDR_Y = -72.96                                              # pcb LED board 2026-11-30: no pixels lost, one air hole dropped
 LEDB_Y = 80.0                                                    # LED board half-width (pcb, spec §5); only the diffuser is PANEL_Y wide
 def _front_panel(x0, x1, hw=PANEL_Y):
-    p = box(x0, x1, -hw, hw, ZB - 4.0, PIPE_Z - ACR_PIPE / 2 - 1.0)
+    p = box(x0, x1, -hw, hw, ZB - 4.0, LED_TOP)
     for (y, z) in SCREW_YZ:
         if abs(y) < 1e-6:
             p -= box(x0 - 1, x1 + 1, -5.4, 5.4, ZB - 5, z + TAB_H / 2 + 0.4)
@@ -606,7 +629,7 @@ def _front_panel(x0, x1, hw=PANEL_Y):
             p -= box(x0 - 1, x1 + 1, math.copysign(TAB_END - 0.4, y), math.copysign(PANEL_Y + 1, y), z - TAB_H / 2 - 0.4, z + TAB_H / 2 + 0.4)
     for (y, z) in air_holes():
         if abs(y) + 4.0 <= hw:
-            p -= cyl_x(x0 - 1, x1 + 1, y, z, 2.5 if abs(y) + 4.5 > hw or z - (ZB - 4.0) < 4.5 or (PIPE_Z - ACR_PIPE / 2 - 1.0) - z < 4.5 else 3.0)      # edge column Ø5: web 1.5 to the edge
+            p -= cyl_x(x0 - 1, x1 + 1, y, z, 2.5 if abs(y) + 4.5 > hw or z - (ZB - 4.0) < 4.5 or LED_TOP - z < 4.5 else 3.0)      # edge column Ø5: web 1.5 to the edge
     for (y, z) in panel_screw_yz():
         p -= cyl_x(x0 - 1, x1 + 1, y, z, 1.7)
     return p
@@ -632,15 +655,46 @@ def panel_mount():
     so, sc = [], []
     for (y, z) in panel_screw_yz():
         s = Pos(0, y, z) * Pos((xe + XL0) / 2, 0, 0) * Rot(0, 90, 0) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), (XL0 - xe) / 2, both=True)
-        so.append(s - cyl_x(xe - 1, XL0 + 1, y, z, 1.45))
-        sc.append(cyl_x(XD1, XD1 + 1.65, y, z, 2.85) + cyl_x(XD1 - 11.0, XD1, y, z, 1.45))
+        so.append(s - cyl_x(xe - 1, XL0 + 1, y, z, 1.45) + cyl_x(xe - 6.0, xe, y, z, 1.25))          # S7 male stud 6 mm into the end-plate tap (drawn at the Ø2.5 tap drill)
+        sc.append(cyl_x(XD1, XD1 + 1.65, y, z, 2.85) + cyl_x(XD1 - 12.0, XD1, y, z, 1.45))          # S6 ISO 7380 M3 x 12: diffuser 3.0 + spacer 3.0 + board 1.6 = 7.6, 4.4 into the S7 female (1.5 d) ⚠️ Würth female depth not read
     return Compound(so), Compound(sc)
 
-def antenna():
-    return box(XL0 + 0.6, XL0 + 1.2, -40.0, 0.0, PIPE_Z + ACR_PIPE / 2 + 0.2, PIPE_Z + 10.0)
-
-def light_pipe():
-    return box(XF - 5.8, XF + PT - 0.2, -(abs(GRID_Y0) - 0.5), abs(GRID_Y0) - 0.5, PIPE_Z - ACR_PIPE / 2, PIPE_Z + ACR_PIPE / 2)
+def ant_parts():
+    """External Wi-Fi antenna on the rear plate (MB-34; the shell is all aluminium, so the antenna must be outside it).
+    - Antenna: TE Linx ANT-2.4-LCW-RPS, 2.4 GHz dipole, RP-SMA plug (Linx data sheet rev 10/18/2018 p. 2: straight 83.1, bent 57.0 high, hinge
+      axis 5.5 above the whip end, base 30.6 from the coupling end to the far side of the whip, whip Ø9.4, coupling Ø10.0). Modelled bent 90 deg, up.
+    - Bulkhead pigtail: TE Linx CSI-RGFB-300-UFFR (drawing CSI-RGFB-ccc-UFFR-p rev D, 27-Oct-17): U.FL plug -> RP-SMA jack, 1.13 mm coax,
+      300 ± 4.5 mm; body hex 2.6 thick, 1/4-36 UNS thread 11.4 long from the hex face, nut 8.0 AF, washer Ø10.2; Linx recommended hole Ø6.5 with a
+      6.0 D-flat (NOT used, see below); nut torque 7-10 in-lb. Hex AF and nut thickness are not on the drawing ⚠️ (modelled 8.0 AF, nut 2.4).
+    - Insulated mount: the BMS ground is pack- (node A, lanes/pcb/bms/design/intent.md) and the coax shield is that ground, while the chassis
+      floats from the pack under the IMD (v14-design-notes §2, §4). A bulkhead clamped straight into the plate would bond pack- to the chassis
+      (IMD reads a hard fault; the first busbar-to-chassis fault is no longer harmless). So the jack sits in 2 x Keystone 7687 nylon shoulder
+      washers (1/4", ID 6.43, shoulder Ø7.87 x 0.81, flange Ø11.13, 1.63 overall; Keystone cat. p. 141, DigiKey 2026-12-04), one from each side,
+      in a round Ø8.3 hole (7.87 + 0.26 coat + 0.17 float). No D-flat: anti-rotation is the nut clamp on nylon ⚠️ bench check. The washer (item E)
+      is left off: the nylon flange is the washer, and the free thread for the antenna is then 4.2 mm (6 turns) ⚠️ RP-SMA engagement not on the drawing.
+    - Position: rear plate grid node (k 30, j 3) = (y -54.47, z 273.44); the 4 grid neighbours at 7.78 are dropped (the Ø11.13 flange would
+      half-cover them; web 1.2 < SCS 1.59). Outside: 11.5 mm clear of the fan exhaust circle (R 38), under the handle, whip top z 324.9.
+    Returns {name: solid}; insulators are ant_insul_in / ant_insul_out (nylon), everything else brass/plastic."""
+    y, z = ANT_YZ
+    xo = XR - PT                                                  # plate outer face
+    out = {}
+    fl, sh = 1.63 - 0.81, 0.81
+    out["ant_insul_in"] = (cyl_x(XR, XR + fl, y, z, 11.13 / 2) + cyl_x(XR - sh, XR, y, z, 7.87 / 2)) - cyl_x(XR - 5, XR + 5, y, z, 6.43 / 2)       # fitted from inside
+    out["ant_insul_out"] = (cyl_x(xo - fl, xo, y, z, 11.13 / 2) + cyl_x(xo, xo + sh, y, z, 7.87 / 2)) - cyl_x(xo - 5, xo + 5, y, z, 6.43 / 2)    # fitted from outside
+    xh = XR + fl                                                  # hex face on the inner nylon flange
+    hexb = Pos(xh + 1.3, y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(8.0 / math.sqrt(3), 6), 1.3, both=True)
+    thread = cyl_x(xh - ANT_THREAD, xh, y, z, 6.35 / 2)
+    tail = cyl_x(xh + 2.6, xh + 2.6 + ANT_TAIL, y, z, 1.5)       # crimp ferrule + heat shrink (drawing item F, ~15 mm by scale ⚠️)
+    out["ant_bulkhead"] = hexb + thread + tail
+    xn = xo - fl
+    out["ant_nut"] = Pos(xn - 1.2, y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(8.0 / math.sqrt(3), 6), 1.2, both=True) - cyl_x(xn - 3, xn + 1, y, z, 6.4 / 2)
+    xc = xn - 2.4 - 0.4                                           # antenna coupling face 0.4 off the nut
+    cpl = cyl_x(xc - 12.0, xc, y, z, 5.0) - cyl_x(xc - 4.3, xc + 1, y, z, 6.4 / 2)       # knurled coupling Ø10 over the free thread
+    base = cyl_x(xc - 30.6 + 9.4, xc - 12.0, y, z, 4.2)
+    xw = xc - 30.6 + 4.7                                          # whip axis
+    whip = cyl_z(xw, y, z - 5.5, z + 57.0 - 5.5 - 4.0, 4.7) + Pos(xw, y, z + 57.0 - 5.5 - 4.0) * Sphere(3.9)
+    out["ant_whip"] = cpl + base + whip
+    return out
 
 # ======================= module =======================
 NUT_W, NUT_H = 7.0, 2.2                                            # DIN 439 M4 thin nut + threadlocker (audit B1: ISO 10511 nyloc is 5.0 mm, not 2.9)
@@ -674,8 +728,8 @@ def module_endplates():
             c, n = tslot(x, y, Z_TRAY, +1); p -= c; nuts.append(n)
         for y in so_ys(x):
             c, n = tslot(x, y, EP_TOP, -1, 2.5); p -= c; nuts.append(n)
-        for (yy, zz) in CB_SO_YZ:
-            p -= cyl_x(x - EP_T / 2 - 1, x + EP_T / 2 + 1, yy if x > 0 else -yy, zz, 1.25)
+        for (yy, zz) in CB_SO_YZ:                                # M3 taps for the LED standoffs (S7). Used only on the FRONT end plate; the rear one
+            p -= cyl_x(x - EP_T / 2 - 1, x + EP_T / 2 + 1, yy if x > 0 else -yy, zz, 1.25)       # carries the same 4 taps unused: one part number for both (review-frontstack MINOR 2; SCS charges 4 taps x 2)
         for sy in (-1, 1):                                       # corner notches (profile cut): clear the 15 mm floor facets
             a, b = sorted((sy * EP_FOOT, sy * (EP_W / 2 + 1)))
             p -= box(x - EP_T, x + EP_T, a, b, Z_TRAY - 1, Z_TRAY + 8.5)
@@ -807,7 +861,7 @@ def mylar_cap():
     for x in cell_x:
         for y in (-TERM_OFF, TERM_OFF):
             t -= cyl_z(x, y, z0 - 1, z0 + LINER + 1, TERM_D / 2 + 0.3)
-        t -= box(x - 6, x + 6, -12, 12, z0 - 1, z0 + LINER + 1)
+        t -= box(x - 6, x + 6, -12, 12, z0 - 1, z0 + LINER + 1)            # window over the LF105 safety vent (top-face centre, between the poles): the sheet must not cover the vent ⚠️ vent outline from the EVE drawing not re-read
     for x in ep_x:
         t -= box(x - EP_T / 2 - 0.2, x + EP_T / 2 + 2, -80, 80, z0 - 1, z0 + LINER + 1)
     return t
@@ -982,8 +1036,6 @@ def deck2():
     t = Pos(0, 0, Z_DECK2) * extrude(face, G125)
     for (x, y) in D2_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 2.2)
-    for (x, y) in ((104.2, 68.5), (104.2, 75.4)):
-        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.6)                      # tie point for the lid leads (A2, PE), front +y corner
     for (x, y) in tie_holes():
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.9)
     for (x, y) in INV_SCREW_XY + BRIDGE_POST_XY:
@@ -1180,9 +1232,8 @@ def build(harness=True):
     p["ledboard_f"] = led_board()
     p["panel_spacers"] = led_spacers()
     p["ledboard_hdr"] = led_header()
-    p["pipe_f"] = light_pipe()
     p["panel_standoffs"], p["screws_panelmount"] = panel_mount()
-    p["antenna"] = antenna()
+    p.update(ant_parts())
     for i, c in enumerate(cells()):
         p[f"cell_{i+1}"] = c
     p["g10_spacers"] = spacers()

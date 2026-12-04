@@ -15,7 +15,7 @@ BRASS, STEEL, CU, POS, NEG, G10, NYLON, BLK = "#C9A94A", "#C9CCD1", "#C8693A", "
 MAT = {
     "body_half": (RED, 0.7, 1), "lid": (RED, 0.7, 1), "plate": (GRAPH, 0.35, 1), "screws": ("#121214", 0.6, 1), "screws_lid": (RED, 0.6, 1),
     "screws_term": (STEEL, 0.6, 1), "screws_tap": (STEEL, 0.6, 1), "feet": ("#0C0C0E", 0.1, 1), "pem": ("#B0B4BA", 0.6, 1),
-    "ledboard": ("#17181A", 0.2, 1), "pipe": ("#F3ECDD", 0.3, 1), "diffuser": ("#F4F1EA", 0.2, 0.85), "antenna": (BRASS, 0.4, 1),
+    "ledboard": ("#17181A", 0.2, 1), "diffuser": ("#F4F1EA", 0.2, 0.85), "ant_bulkhead": (BRASS, 0.4, 1), "ant_nut": (BRASS, 0.4, 1), "ant_insul": ("#EDEAE0", 0.3, 1), "ant_whip": ("#1C1C1E", 0.3, 1),
     "panel_standoffs": (BRASS, 0.5, 1), "panel_spacers": (NYLON, 0.2, 1), "cell_": ("#2B6FC4", 0.3, 1), "g10": (G10, 0.2, 1),
     "module_endplates": ("#9EA3AA", 0.5, 1), "rods": (STEEL, 0.7, 1), "rodnuts": (STEEL, 0.7, 1), "tnuts": (STEEL, 0.6, 1), "cell_tray": ("#B9BEC5", 0.5, 1), "rail_": ("#B9BEC5", 0.5, 1), "mylar_": ("#ECE9DE", 0.2, 0.8), "so_": (BRASS, 0.5, 1),
     "bus_": (CU, 0.5, 1), "bus_pack_pos": (POS, 0.5, 1), "bus_mod_pos": (POS, 0.5, 1), "bus_mod_in": (POS, 0.5, 1), "strap_main": ("#F06A3A", 0.5, 1),
@@ -222,7 +222,7 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
     im.save(f)
 
 LIDOFF = ("lid", "screws_lid", "pem_body_lid", "pem_lid_panel", "screws_panel", "panel_inlet", "panel_outlet", "panel_pushbutton")
-FRONT = ("plate_front", "screws_front", "diffuser", "pipe", "screws_panelmount", "antenna", "ledboard", "panel_", "pe_", "w_pe", "plug_led", "screws_pe")
+FRONT = ("plate_front", "screws_front", "diffuser", "screws_panelmount", "ledboard", "panel_", "pe_", "w_pe", "plug_led", "screws_pe")
 BAY = ("g10_bay", "bay_standoffs", "shunt", "sb175", "g10_sb", "contactor", "bs2151", "bs5191", "bus_", "strap_main", "bolt_", "nut", "hw_",
        "lug_", "ring_pos", "ring_neg", "screws_bay", "screws_sb")
 
@@ -261,8 +261,24 @@ if __name__ == "__main__":
              labels=("cell_4", "charger_npb360", "inverter_nts400p", "fan_8015", "bms_pcb", "g10_bms", "deck1", "deck2", "module_endplates",
                      "ledboard", "panel_inlet", "bus_B"))
         jpg("v17p_05_section.png")
+    if want("optc"):                                    # MB-34 option C: charge slot on the top pixel row, external antenna on the rear plate
+        shot("v17d_01_front.png", "C2 front: full hole grid (596), charge slot on row 33", M, view=(1.0, -0.42, 0.22),
+             focal=(60, 0, 175), dist=900, labels=False)
+        jpg("v17d_01_front.png")
+        shot("v17d_02_rear.png", "Option C rear: Wi-Fi antenna on an insulated RP-SMA bulkhead (grid node k 30, j 3)", M, view=(-1.0, -0.55, 0.3),
+             focal=(-150, -10, 200), dist=900, labels=False)
+        jpg("v17d_02_rear.png")
+    if want("optc") or want("band"):
+        shot("v17d_03_front_band.png", "C2 front top band: 3.2 mm charge slot on row 33 (21 slot LEDs), full hole grid below", M, view=(1.0, -0.38, 0.12),
+             focal=(177, -30, 296), dist=200, labels=False)
+        jpg("v17d_03_front_band.png")
+    if want("optc"):
+        keep = {k: v for k, v in M.items() if not k.startswith(LIDOFF + ("body_half_A",))}
+        shot("v17d_04_antenna_inside.png", "Inside, rear -y: bulkhead in nylon washers, coax S-loop up to the BMS U.FL", keep, view=(0.75, -0.9, 0.55),
+             focal=(-140, -45, 300), dist=300, labels=False)
+        jpg("v17d_04_antenna_inside.png")
     if want("harness"):
-        keep = {k: v for k, v in M.items() if not k.startswith(LIDOFF + ("plate_", "body_half", "screws_", "feet", "diffuser", "pipe"))}
+        keep = {k: v for k, v in M.items() if not k.startswith(LIDOFF + ("plate_", "body_half", "screws_", "feet", "diffuser"))}
         shot("v17p_06_harness.png", "Harnesses: signal, DC leads, mains (lid off, shell hidden)", keep, view=(-0.45, -0.7, 0.9),
              focal=(5, -5, 270), dist=680, edges=False,
              labels=("w_", "fuseholder", "bms_pcb", "relay_body", "shunt_bar", "sb175", "contactor"))

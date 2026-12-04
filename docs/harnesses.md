@@ -92,7 +92,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | **H4 Lid + front** | J8 → lid button; J5 → LED board; J9 → box-air NTC | 2 + 3 + 2 | Button: its own terminals (part TBD ⚠️); LED link: J5 Mini-Fit Jr 2×2 (5V, DATA, GND, GND); NTC: 10 k NTC on a 2-wire lead, sealed tip, near the inverter AC end | J5: 5V, DATA, GND. J8: BTN, GND. J9: NTC, GND (*proposals*) | button 209 + 150 → **420**; LED 149 → **210** (header on the LED board back, top, y −60); NTC 131 → **200** (tip at (96, 60, 316)) |
 | **H5 AC-present sense** | Charger side of the relay (pin 30) → BMS | 1 × 18 AWG + piggyback FASTON ⚠️ | No fuse on the wire (Chris 2026-12-01): 100 kΩ on the board at J6-5; behind the 30 A MRBF only from the pack side, not from the charger | → J6-5 AC_SENSE; no return wire (ground via J3) | Model centreline **119 mm** (✓ W3) |
 | **H6 Inverter fan** | Sunon MF40201VX-1000U-G99 leads → inverter CN100 | 2 or 3 × 26 AWG | **JST XHP-3 + SXH-001T** (1 +V, 2 −V, 3 PWM if the fan has a tach/PWM lead; the -G99 is 2-wire ⚠️) | fan red → CN100-1, black → CN100-2 | route 47 on the fan's own leads (length unread ⚠️) |
-| H7 Antenna | ESP32-S3-WROOM-1U U.FL → flex antenna behind the front plate's light-pipe slot | coax 1.13 mm | **catalog flex antenna with a U.FL pigtail** (e.g. Molex 146153 series, ⚠️ length to confirm); antenna at (163.5, y −40…0, z 309) | — | route 187 (U.FL at (−6.6, 12), pcb 2026-11-29) → pick a **≥ 250** mm pigtail |
+| H7 Antenna | ESP32-S3-WROOM-1U U.FL → **RP-SMA bulkhead jack in the rear plate** (MB-34, 2026-12-04), external antenna TE Linx ANT-2.4-LCW-RPS | coax 1.13 mm | **bought pigtail TE Linx CSI-RGFB-300-UFFR** (drawing CSI-RGFB-ccc-UFFR-p rev D: 300 ± 4.5 mm from the U.FL plug to the bulkhead hex; insertion loss 0.73 √f = 1.1 dB at 2.45 GHz) | jack at rear-plate grid node (y −54.47, z 273.44) in 2 Keystone 7687 nylon shoulder washers (coax shield = pack−; chassis floats) | route 285 + 15 rigid tail = 300 (harness17: off the U.FL toward −x, under the lid at y 14.5, over the H2b and button leads, S-loop down the rear −y column); bend R ≥ 5.9 mm (5.2 × OD) |
 | — Sense flex | Flex PCB tail → J1 FPC | — | made with the flex (pcb lane) | — | — |
 
 ### DC power (105 ℃ fine-strand, tinned lugs, adhesive heat shrink)
@@ -172,7 +172,7 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | H4 | lid button -> J8 | 103 + 150 | **310** |
 | H4 | J5 -> LED board header | 103 | **150** (pcb min-length 148.2) |
 | H6 | 80 mm fan -> inverter CN100 (fan's own leads, length unread ⚠️) | 59 | **110** |
-| H7 | ESP32 U.FL -> flex antenna | 174 | **≥ 250 mm bought pigtail, rest stowed** |
+| H7 | ESP32 U.FL -> rear-plate RP-SMA bulkhead | 285 | **300 mm bought pigtail (Linx CSI-RGFB-300-UFFR), not cut** |
 | A1 | charger C13 -> lid C14 inlet | 150 + 150 | **350** |
 | A2 | inverter CN500 -> lid NEMA 5-15R | 45 + 150 | **255** (was exactly at the limit) |
 | A3 | PE leads and bond jumpers | see the PE bond leads table (§3) | |
@@ -208,7 +208,7 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/t
 - ✓ Cable ties modelled (`cad/ties17.py`, 20): 3 loops through deck-2 hole pairs, the rest bundle ties. Single leads (H2b, H5, PE) carry none.
 - Chris: the existing shunt harness, its far-end connector and length (H1).
 - Chris: vendor. Loombotic ≈ $2,245 vs NextPCB ≈ $495 (estimate, or $0 if Zep sponsors) vs PCBWay (unquoted).
-- Lid parts chosen (2026-12-03): Schurter 6162.0005 inlet (soldered at lid assembly), Qualtek 739W-X2/45 outlet (IDC), E-Switch PV1F240SS button; PE: one splice by the lug (C17). ⚠️ Still to pick: NTC lead, U.FL antenna.
+- Lid parts chosen (2026-12-03): Schurter 6162.0005 inlet (soldered at lid assembly), Qualtek 739W-X2/45 outlet (IDC), E-Switch PV1F240SS button; PE: one splice by the lug (C17). ⚠️ Still to pick: NTC lead. Antenna picked 2026-12-04 (MB-34): Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR on the rear plate.
 - ⚠️ Confirm: Tesla J1 housing, relay coil tab size, fan lead wires and length, NPB-360 TB wire range for 10 AWG.
 
 ## LED / J6 / J3 mis-mate rule (pcb review 3, 2026-12-01)

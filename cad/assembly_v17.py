@@ -136,11 +136,11 @@ STEPS = [
         ("deck1", "charger_npb360", "term_chg", "screws_chg", "chg_brackets", "chg_pads", "relay_", "screws_relay", "nut_relay", "bay_standoffs", "screws_bay_bot", "posts_d2", "screws_d2_bot",
          "screws_deck1", "plug_relay_30", "w_p1a"), UP, 360.0, "flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides"),
     ("2b C13 into the charger (slides in along -x after the deck-1 screws)", ("plug_c13",), UP, 360.0, ""),
-    ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "antenna", "screws_panelmount"), UP, 360.0,
+    ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
-    ("4 front plate + light pipe (off its parking spacers, slides 32.55 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
+    ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
         "(Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)",
-        ("plate_front", "screws_front", "pipe_f", "pe_nut_F", "pe_ring_F", "w_pe_brl_F2", "w_pe_barrel"), Vector(1, 0, 0), 40.0, ""),
+        ("plate_front", "screws_front", "pe_nut_F", "pe_ring_F", "w_pe_brl_F2", "w_pe_barrel"), Vector(1, 0, 0), 40.0, ""),
     ("4b rubber edge trim pushed up onto the four legs", ("feet",), Vector(0, 0, -1), 30.0, ""),
     ("5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above",
         ("g10_bay", "shunt_", "sb175", "hw_sb", "contactor", "hw_ct", "nut_ct", "bus_mod", "bs2151_strap",
@@ -156,11 +156,15 @@ STEPS = [
     ("9b H2b BMS end (parked since 0b, untaped from the rear plate): ring under the H201 ISO 7380 M3 x 8, 0.5 N·m with the same Wiha driver, vertical",
         ("screws_h201", "ring_chassis_bms", "w_ring_chassis_bms"), UP, 80.0, ""),
     ("10 80 mm fan held against the rear wall; 4 fan screws from outside", ("screws_fan",), UP, 120.0, ""),
+    ("10b antenna pigtail (Linx CSI-RGFB-300-UFFR): from inside, thread out through the rear Ø8.3 hole in its 2 Keystone 7687 nylon shoulder washers, nut outside "
+        "(8 mm wrench, 7-10 in-lb); ohmmeter jack-to-plate OPEN (coax shield = pack-, chassis floats). Not at the bench step: its 18 mm inward tail sits in the "
+        "path of deck 1, the shunt bar and the deck-1 screw driver (run 2026-12-04). Inside: inner washer + jack", ("ant_insul_in", "ant_bulkhead"), Vector(1, 0, 0), 25.0, ""),
+    ("10c antenna jack, outside: outer nylon shoulder washer over the thread, nut, 8 mm wrench", ("ant_insul_out", "ant_nut"), Vector(-1, 0, 0), 30.0, ""),
     ("12 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
     ("13 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
         "lug_neg_inv", "ring_pos_load", "w_ring_load", "nut_2151_inv", "nut_nodeB"), UP, 120.0, ""),
-    ("14 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna", ("plug_j",
+    ("14 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna coax (untaped from the rear plate, routed under the lid, U.FL pressed onto the ESP32 once)", ("plug_j",
         "plug_led", "w_h1", "w_h2_load", "w_h2_gnd", "w_h3", "w_h5", "fuseholder_acsense", "w_h4_led",
         "w_h6", "w_h7", "tie_shelf", "tie_w_p", "tie_w_h1", "tie_w_h2", "tie_w_h3", "tie_w_h4_led", "tie_w_h5", "tie_acsense"), UP, 80.0, ""),
     ("15 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "ring_pos_bplus", "w_ring_bplus",
@@ -168,6 +172,7 @@ STEPS = [
     ("16 bench bond test (every PE joint was fitted at 0 / 0b / 4); any PE part left over lands here", ("pe_", "w_pe_"), UP, 80.0, ""),
     ("17 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close", ("lid", "panel_", "pem_lid_panel", "screws_panel",
         "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "unplug J8 first if the lid has to leave the bench"),
+    ("18 antenna (Linx ANT-2.4-LCW-RPS) screwed onto the rear RP-SMA jack by hand (7-10 in-lb), folded up", ("ant_whip",), Vector(-1, 0, 0), 40.0, ""),
 ]
 # screw groups / nuts that need a vertical tool at their step: name -> tool diameter [mm] (None = head diameter + 1)
 TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "screws_term": None}

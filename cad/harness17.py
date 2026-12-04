@@ -138,7 +138,7 @@ DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_h2_bplus_a": (NY, NY, 4), "w_h2_load_a": (PX, NY, 4),
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (NY, NX, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
-        "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
+        "w_h6_fan": (PX, NX, 5), "w_h7_coax": (NX, PX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
         "w_a3_pe_in": (NY, (0.811, 0.0, 0.585), 3), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (NY, NY, 3),
         "w_pe_bf": ((S2, 0, -S2), F2_U, 2.0), "w_pe_la": ((-S2, 0, -S2), NZ, 3), "w_pe_lb": ((-S2, 0, -S2), NZ, 3)}
 
@@ -316,9 +316,17 @@ def build(solids=True):
     # ------------------------------------------------ H6 fan -> CN100, H7 antenna
     pts = [(t.FAN_X0 + t.FAN40[1], 30.0, 306.0), (-128.0, 30.0, 300.0), (-108.0, 32.0, 294.0), (-94.0, 32.0, 292.0 + dz)]
     rec("H6", "80 mm fan -> inverter CN100", wire("w_h6_fan", pts, rb(2, "26")), note="fan's own leads (length unread ⚠️)")
+    # H7 (MB-34, 2026-12-04): TE Linx CSI-RGFB-300-UFFR, U.FL -> RP-SMA bulkhead on the rear plate (tower17.ant_parts), 1.13 mm coax, 300 ± 4.5
+    # from the U.FL plug to the bulkhead hex. Route: off the U.FL toward -x over the module shield, under the lid (z 334.8, y 14.5: between
+    # J8/K1101 (y <= 19.8, top 332.9) and J6/J7 (y >= 22.7)), over the H4 button lead and the H2b chassis lead, then an S-loop down the free
+    # rear -y column (x -150..-133) into the ferrule tail (x -147.3, z 273.4). Model 285 + 15 rigid tail = 300 (the loop takes the ± 4.5).
+    # Bend R >= 5.9 mm = 5.2 x OD (rule 3 x OD); r 0.6 modelled (OD 1.13 + margin).
     u = (t.ESP_UFL[0], t.ESP_UFL[1], t.ESP_UFL[2] + 0.9)
-    pts = [u, (26.0, 11.5, 327.5), (45.0, 11.4, 329.0), (78.0, 10.6, 329.5), (96.0, 11.9, 329.5), (106.0, 11.9, 330.5), (113.0, 8.0, 331.5), (118.0, -2.0, 332.0), (121.0, -16.0, 331.0), (127.0, -26.0, 327.0), (140.0, -36.0, 322.0), (155.0, -36.0, 316.0), (164.0, -28.0, 312.0), (t.XL0 + 0.8, -20.0, 310.0)]      # clear of the inlet L flag (-y)
-    rec("H7", "ESP32 U.FL -> flex antenna", wire("w_h7_coax", pts, 0.7))
+    xe = t.XR + 1.63 - 0.81 + 2.6 + t.ANT_TAIL; ya, za = t.ANT_YZ
+    pts = [u, (8.0, 12.5, 329.5), (-2.0, 14.0, 333.8), (-20.0, 14.5, 334.8), (-60.0, 14.5, 334.9), (-100.0, 14.5, 334.8), (-116.0, 13.5, 334.6),
+           (-127.0, 3.0, 334.2), (-134.0, -14.0, 333.6), (-139.0, -32.0, 333.2), (-143.5, -46.0, 331.5), (-149.0, -56.0, 320.0), (-141.0, -65.0, 306.0),
+           (-133.0, -59.0, 295.0), (-138.0, ya, 285.0), (xe + 6.0, ya, za + 2.2), (xe, ya, za)]
+    rec("H7", "ESP32 U.FL -> rear-plate RP-SMA bulkhead (Linx CSI-RGFB-300-UFFR)", wire("w_h7_coax", pts, 0.6), note="bought pigtail 300 mm; not cut")
 
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
     pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),

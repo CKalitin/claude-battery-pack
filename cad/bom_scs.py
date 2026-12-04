@@ -18,7 +18,7 @@ MAT = [("body_half", "5052 aluminum", .063, "bend, powder coat red"), ("lid", "5
        ("bus_pack_pos", "copper", .187, "cut + bend"), ("bus_pack_neg", "copper", .187, "cut + bend"),
        ("bus_mod_in", "copper", .125, "cut"), ("bus_mod_load", "copper", .125, "cut"), ("bus_mod_neg", "copper", .125, "cut"),
        ("strap_main", "copper", .125, "cut + 2 bends"),
-       ("diffuser_f", "white acrylic", .118, "cut"), ("pipe_f", "clear acrylic", .118, "cut")]
+       ("diffuser_f", "white acrylic", .118, "cut")]
 BAY = ("bus_pack_pos", "bus_pack_neg", "bus_link", "bus_neg_out", "bus_pos_out", "mrbf", "contactor", "shunt",
        "sb175", "g10_sb_bracket", "tray1_g10", "cable_", "keepout_")
 parts = {k: v for k, v in t5.build().items() if not k.startswith(BAY)}

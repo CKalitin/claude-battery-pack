@@ -9,7 +9,6 @@ from build123d import Compound, export_step, export_stl
 
 # (prefix A, prefix B, why the two solids are allowed to overlap)
 ALLOW = [
-    ("pipe_f", "plate_front", "light pipe press-fit in the 3.2 mm slot"),
     ("screws_term", "cell_", "M4 into the cell pole thread"),
     ("flex_ccs", "bms_hdr_j1", "flex tail seated in the J1 FPC connector"),
     ("bs2151_", "bs2151_", "purchased block: its own internal parts"),

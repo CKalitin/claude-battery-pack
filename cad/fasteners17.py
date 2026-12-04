@@ -8,12 +8,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)); DXF = os.path.join(HERE, ".."
 CLEAR = {"M3": (3.2, 3.4), "M4": (4.3, 4.5), "M5": (5.3, 5.5), "M6": (6.4, 6.6), "M8": (8.4, 9.0), "M10": (10.5, 11.0)}
 TAP = {"M3": (2.5, 2.6), "M4": (3.3, 3.41)}
 OTHER = {  # dia range: (part, why)
-    "vent": (4.8, 4.8), "fan screw clearance, coat allowance (S9 #10 AB tapper 4.80 max major; Ø6.0 kept from the #12, review-pebond6 M1)": (6.0, 6.0), "GV14 nut relief": (19.0, 19.0), "M3 inlet flange (Schurter 6100-3), coat allowance": (4.0, 4.0), "flush stud M3 (PEM FH-M3-10, SCS H .121 in)": (3.07, 3.08), "flush stud M4 (PEM FH-M4, SCS H .159 in)": (4.03, 4.05), "flush nut M4 (SCS F-M4-2, H .290 in)": (7.36, 7.38), "M4 float + washer (bent-tab tolerance)": (5.5, 5.5), "M3 float + washer (lid skirt)": (4.5, 4.5), "stud tip clearance": (8.0, 8.0), "edge vent": (5.0, 5.0), "SB175 knurl clearance": (10.5, 10.5), "fan grid": (6.1, 6.1), "tie": (3.8, 3.8), "air": (6.0, 6.0), "pole contact cap": (18.6, 18.6), "clinch nut M3 (SCS S-M3-0, H .168 in, catalog 2026-12-04)": (4.27, 4.34), "lid button (part not picked ⚠️)": (19.4, 19.4),
+    "vent": (4.8, 4.8), "fan screw clearance, coat allowance (S9 #10 AB tapper 4.80 max major; Ø6.0 kept from the #12, review-pebond6 M1)": (6.0, 6.0), "GV14 nut relief": (19.0, 19.0), "M3 inlet flange (Schurter 6100-3), coat allowance": (4.0, 4.0), "flush stud M3 (PEM FH-M3-10, SCS H .121 in)": (3.07, 3.08), "flush stud M4 (PEM FH-M4, SCS H .159 in)": (4.03, 4.05), "flush nut M4 (SCS F-M4-2, H .290 in)": (7.36, 7.38), "M4 float + washer (bent-tab tolerance)": (5.5, 5.5), "M3 float + washer (lid skirt)": (4.5, 4.5), "stud tip clearance": (8.0, 8.0), "edge vent": (5.0, 5.0), "SB175 knurl clearance": (10.5, 10.5), "fan grid": (6.1, 6.1), "tie": (3.8, 3.8), "air": (6.0, 6.0), "pole contact cap": (18.6, 18.6), "clinch nut M3 (SCS S-M3-0, H .168 in, catalog 2026-12-04)": (4.27, 4.34), "lid button (part not picked ⚠️)": (19.4, 19.4), "antenna bulkhead in 2 nylon shoulder washers (Keystone 7687 shoulder Ø7.87 + 2 x 0.13 coat + 0.17 float; tower17.ant_parts)": (8.3, 8.3),
     }
 PARTS = {
     "bus_A": ["M6", "tap M3"], "bus_B": ["M6", "tap M3"], "bus_C": ["M6", "tap M3"], "bus_mod_in": ["M8", "M6"], "bus_mod_neg": ["M8"], "bus_mod_pos": ["M8", "M10"],
     "bus_pack_neg": ["M8", "M6", "tap M3"], "bus_pack_pos": ["M10", "M6", "tap M3"], "strap_main": ["M8", "M6"], "g10_bay": ["M4", "M8", "SB175 knurl clearance", "hex pockets are polygons", "GV14 nut relief"],
-    "deck1": ["M4", "M3", "stud tip clearance"], "deck2": ["M4", "M3", "tie"], "plate_front": ["M4", "vent", "M4 float + washer (bent-tab tolerance)", "flush stud M4"], "plate_rear": ["M4", "vent", "fan grid", "fan screw clearance", "M4 float + washer (bent-tab tolerance)", "clinch nut M3"], "module_endplate": ["M6", "tap M3"],
+    "deck1": ["M4", "M3", "stud tip clearance"], "deck2": ["M4", "M3", "tie"], "plate_front": ["M4", "vent", "M4 float + washer (bent-tab tolerance)", "flush stud M4"], "plate_rear": ["M4", "vent", "fan grid", "fan screw clearance", "M4 float + washer (bent-tab tolerance)", "clinch nut M3", "antenna"], "module_endplate": ["M6", "tap M3"],
     "chg_bracket": ["M3"], "g10_floor": ["M4"], "diffuser_f": ["M3", "air", "edge vent"], "lid": ["M3", "clinch nut M3", "flush stud M3", "M3 inlet flange", "lid button", "M3 float + washer (lid skirt)"], "body_half_A": ["tap M4", "clinch nut M3", "M4"], "body_half_B": ["tap M4", "clinch nut M3", "M4"], "mylar_cap": ["pole"]}
 def rng(tag):
     if tag.startswith("tap "): return [TAP[tag[4:]]]
@@ -57,6 +57,7 @@ def EXPECT_POS():
     e = [("plate_rear", y, z, D_FAN, "fan screw") for (y, z) in t.FAN_SCREW_YZ]
     e += [("plate_rear", *t.BOND_PLATE[k], D_SM3, f"S-M3-0 {k}") for k in ("RA", "RB")]
     e += [("plate_front", *t.BOND_PLATE["F"], D_FHM4, "FH-M4-12 F")]
+    e += [("plate_rear", *t.ANT_YZ, 8.3, "antenna bulkhead (Keystone 7687 x 2)")]
     e += [("lid", t.LID_BOND[0], None, D_FHM3, "FH-M3-10 lid")]
     for part, side in (("body_half_A", -1), ("body_half_B", +1)):
         e += [(part, x, None, D_SM3, f"S-M3-0 lid nut x {x:.2f}") for x in t.LID_SCREW_X]
@@ -249,7 +250,7 @@ STALE = {"19073-0132": "TE 35605 (PE splice ring, pcb rev S: the Molex insulatio
          "DIN 985 M4": "DIN 6796 M4 + ISO 4035 M4 thin nut on the front PE stud (review-pebond3 M3, pebond4 M1, pebond5 M1)",
          "90045A111": "McMaster 90695A035 zinc steel ISO 4035 thin nut (an A2 nut galls on the stainless stud)",
          "93795A205": "McMaster 90695A035 ISO 4035 M4 thin nut + 91477A141 DIN 6796 M4 (review-pebond5 M1: no elastic element under the DIN 980V)",
-         "PN18-8R-C": "Panduit P18-8R-C uninsulated on pe_ring_F2 (the PN18's sleeve ends over the light pipe)"}
+         "PN18-8R-C": "Panduit P18-8R-C uninsulated on pe_ring_F2 (the PN18's sleeve ended over the old light pipe, deleted 2026-12-04)"}
 # Class rules (review-pebond4 MAJOR 2: the literal "DIN 985 M4" missed "DIN 985 nyloc" and "nyloc" alone): a superseded part pattern on any line that
 # names the joint's context. (pattern, context pattern, exclude pattern, use instead). review-pebond5 MINOR 4 widened the wall rule (star / external-tooth /
 # DIN 6798 / lock washer) and added the DIN 980 class on the front stud and the tooth washer on the lid stud.
