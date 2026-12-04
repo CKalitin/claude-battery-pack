@@ -42,8 +42,8 @@ So a bare MOSFET isn't assumed to be safe; an isolated contact is.
 ## 5. Circuit
 | Relay pin | Net |
 |---|---|
-| 1 (+) / 12 (−) **set** coil | 5 V / drain of Q_SET (DMN61D8L), gate ← GPIO `INV_SET`, 100 k to GND |
-| 6 (+) / 7 (−) **reset** coil | 5 V / drain of Q_RST (DMN61D8L), gate ← GPIO `INV_RST`, 100 k to GND |
+| 1 (+) / 12 (−) **set** coil | 5 V / drain of Q_SET (DMN61D8L), gate ← GPIO `INV_SET`; no external pull-down: the DMN61D8L internal 100 k G-S holds it off during ESP32 boot (corrected 2026-12-04, netlist) |
+| 6 (+) / 7 (−) **reset** coil | 5 V / drain of Q_RST (DMN61D8L), gate ← GPIO `INV_RST`; no external pull-down: the DMN61D8L internal 100 k G-S holds it off during ESP32 boot (corrected 2026-12-04, netlist) |
 | 4 (COM A), 5 (NO A) | J7 pins 1, 2 (CN301) |
 | 3 (NC A) | open |
 | 9 (COM B) | GND |
