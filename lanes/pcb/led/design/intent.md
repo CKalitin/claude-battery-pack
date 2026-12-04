@@ -42,3 +42,5 @@ Chris expected "only white or nothing"; the RGB part was chosen on the pcb side 
 **Rod ends (main-battery, 2026-12-01, provisional until its D53 run is clean):** steel rods end 3.0 mm from the board's back at y ±72, z 51.3 and 142.3 (were 51.2 / 154.2), chassis potential. Planned with the no-hole board (MB-13): no B.Cu copper within 7.0 mm and no via within 7.3 mm of the four points; pixel GND vias and two +5 V bridges move. Today 2-6 vias sit inside each.
 
 **Air holes removed (Chris, MB-13, 2026-12-01: "I want to delete perforated PCB"):** every "air hole" line above is history; the generator sets AIR = [].
+
+**REV C (617 px) interface, committed to main-battery 2026-12-04:** F1 moves to the BACK side (outside the rod-end zones, near J1); nothing on the front taller than a pixel / 0603 cap except J1 tails (as today), so the diffuser has no window. Pixel at node (31,0) replaces the old F1 window.
