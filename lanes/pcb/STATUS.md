@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: DEADLINE 22:00 MST: BMS rev C1 (TPS62933 buck) in fresh review re-check; then re-upload to NextPCB
+Current task: FRONT-PANEL STOP (Chris via ops): LED-side facts + option A (pixel row under the charge pipe) for main-battery by 22:30 UTC (helper pcb-frontpanel-led); PCB-22 LED order held. BMS rev C1 upload running (helper pcb-PCB-23-upload)
 Blockers: none
 Next step: after review PASS, helper uploads rev C1 to NextPCB (5 boards / 2 assembled, DNP list), reask PCB-23 with cart + total; 01:00 UTC report to ops
 
-Last result: 20:25 UTC: rev C1 c21c5779 release_check PASS, DRC 0/0; reviewer findings (1 major, minors) fixed, re-check running. Waiting: NextPCB support, Zep, PCBWay audit
+Last result: 20:33 UTC: rev C1 assembler files drop 13 hand-fit parts (041ec6d7, PASS); Chris chose A (5 W LED cap until bench); fw README updated
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
