@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: PE bond round 5 review running on 2336165 (CLEAN: steel DIN 980V lock nut, spring washers, w_pe_bf 110, uninsulated P18 ring); then SCS re-quote; pcb updating C17 to rev U
+Current task: PE bond round 6: review 5 NOT RELEASABLE (2 majors: no spring element over powder coat; front earth lead bend too tight); fix helper running; then fresh review, then SCS re-quote
 Blockers: Chris: MB-27 OK to send the PCBWay harness quote email
 Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
 Last result: ad4ebea CLEAN; helper re-running full check with w_pe_bf 110, real F2 ring length, steel lock nut
