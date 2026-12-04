@@ -102,7 +102,7 @@ I'm a UBC engineering student and was electrical lead on UBC Solar. I'm building
 I'd like to apply for your sponsorship program for assembly of two boards, turnkey:
 
 - BMS board: 4 layers, 213 × 65 mm, ENIG, black mask, 178 parts (TQFP-48 AFE, ESP32-S3 module with thermal vias in its pad), 2 to 5 assembled.
-- Front LED board: 2 layers, 160 × 265 mm, black mask, 623 parts (309 2020 RGB pixels, Inolux IN-PI20TAT5R5G5B), 2 to 5 assembled.
+- Front LED board: 2 layers, 160 × 265 mm, black mask, 623 parts (309 2020 RGB pixels), 2 to 5 assembled. I can supply the LED pixels if you can't source them.
 
 The key parts are in DigiKey stock, and Gerbers, BOMs and pick-and-place files are ready. I'm aiming to have the boards in Vancouver by about December 22. What turn time is realistic for you?
 
