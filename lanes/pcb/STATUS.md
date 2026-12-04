@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: DEADLINE 22:00 MST: BMS rev C1 respin (leaded buck; helper pcb-PCB-23-respin, re-upload ~03:00 UTC); NextPCB support re-quote + Zep sponsorship pending
+Current task: DEADLINE 22:00 MST: BMS rev C1 (TPS62933 buck) in fresh review re-check; then re-upload to NextPCB
 Blockers: none
-Next step: reask PCB-22/23 with the stock plan + Zep email (reviewed); flex when NextPCB clears review; 18:00 MST report to ops
+Next step: after review PASS, helper uploads rev C1 to NextPCB (5 boards / 2 assembled, DNP list), reask PCB-23 with cart + total; 01:00 UTC report to ops
 
-Last result: 19:42 UTC: NextPCB support emailed (Chris: Decision A) with BOM answers/DNP/U301 question; Zep emailed order numbers; LMR604205 2 A fallback reviewed PASS
+Last result: 20:25 UTC: rev C1 c21c5779 release_check PASS, DRC 0/0; reviewer findings (1 major, minors) fixed, re-check running. Waiting: NextPCB support, Zep, PCBWay audit
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
