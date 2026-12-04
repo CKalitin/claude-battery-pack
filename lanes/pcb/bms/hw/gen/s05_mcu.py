@@ -8,9 +8,9 @@ TITLE = "5. MCU"
 PAPER = "A3"
 
 # module pin number -> net, in the order the pins sit on the symbol (top to bottom)
-NC = ("15", "5", "33", "35")      # SNS_PRE, BOX_NTC_ADC, UART0 retired (simplification 2026-11-30)
+NC = ("15", "33", "35")      # SNS_PRE, UART0 retired (simplification 2026-11-30); pin 5 = LED_IMON (PCB-23)
 LEFT = [("3", "EN"), ("27", "IO0"), ("39", "IMD_ADC"), ("38", "SNS_RLY"), 
-        ("4", "SNS_GV14"), ("6", "FLEX_NTC4_ADC"),
+        ("4", "SNS_GV14"), ("5", "LED_IMON"), ("6", "FLEX_NTC4_ADC"),
         ("7", "FLEX_NTC5_ADC"), ("12", "BOARD_NTC_ADC"), ("17", "AC_SENSE_ADC"), ("18", "BQ_ALERT"),
         ("19", "BQ_MISO"), ("20", "BUTTON"), ("21", "INV_STATE"), ("22", "SH_OC"),
         ("8", "BQ_SCLK"), ("9", "BQ_RST_SHUT")]
@@ -24,7 +24,7 @@ BQ1K = ("BQ_SCLK", "BQ_MOSI", "BQ_CS", "BQ_RST_SHUT", "BQ_ALERT", "BQ_MISO")    
 
 _IN = ("IMD_ADC", "AC_SENSE_ADC", "FLEX_NTC4_ADC", "FLEX_NTC5_ADC",
        "BOARD_NTC_ADC", "SNS_GV14", "SNS_RLY", "BUTTON", "BQ_MISO", "BQ_ALERT", "SH_MISO",
-       "SH_OC", "INV_STATE", "LED_FLT")
+       "SH_OC", "INV_STATE", "LED_FLT", "LED_IMON")
 PORTS = {n: ("input" if n in _IN else "output")
          for _p, n in LEFT + RIGHT if n not in LOCAL}
 PORTS["USB_D_P"] = PORTS["USB_D_N"] = "bidirectional"

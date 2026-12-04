@@ -30,14 +30,14 @@ Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01:
 ## Assembly
 - Top side only, SMT first, then through-hole: J202-J208 (Mini-Fit Jr 5569, tin, pegs) and R911 (body 1-2 mm above the board). J601 and U501 are listed SMD; J601's shell legs are through-hole.
 - **K1101 is DNP** (Chris fits it by hand with **hot air only**, low airflow, ≤ 240 °C, Q1101/Q1102 shielded; never a hotplate: under a populated 213 mm 4-layer board it re-melts every joint, adversarial DFM B8; see PCB-19). **Its 10 pads keep their paste on purpose**: the reflowed domes pre-tin them for the hot-air fit (DFM review #4/#10). U501: MSL 3 (bake per J-STD-033 if its floor life is exceeded).
-- **180 placements, 67 BOM lines** (rev C1, 2026-12-04: +R303, +C307; R302 33k -> 52.3k is a new line), every line with an MPN. F201/F202 are one BOM line: **Keystone 3517 clips, 4 pcs, through-hole, soldered**; the glass fuses 0001.2511 (F201) and 0001.2507 (F202) are **not assembled**: supplied loose (`fab/bms-loose.csv`), Chris pushes them in. DNP: K1101 only. Not parts: TP*, H*, FID*, SG1301 (copper gap, no paste). **Assembler files (2026-12-04, PCB-23): J202–J208, F201/F202 clips and Q1001/Q1002/Q1101/Q1102 are left out of the NextPCB BOM/CPL (167 placements, 61 lines) and listed in `fab/bms-loose.csv` for Chris to hand-fit.**
+- **182 placements, 67 BOM lines** (rev C1, 2026-12-04: +R303, +C307; R302 33k -> 52.3k is a new line; +R1205 100k and +C1206 10n for LED current telemetry LED_IMON -> GPIO5, PCB-23, both on existing lines), every line with an MPN. F201/F202 are one BOM line: **Keystone 3517 clips, 4 pcs, through-hole, soldered**; the glass fuses 0001.2511 (F201) and 0001.2507 (F202) are **not assembled**: supplied loose (`fab/bms-loose.csv`), Chris pushes them in. DNP: K1101 only. Not parts: TP*, H*, FID*, SG1301 (copper gap, no paste). **Assembler files (2026-12-04, PCB-23): J202–J208, F201/F202 clips and Q1001/Q1002/Q1101/Q1102 are left out of the NextPCB BOM/CPL (169 placements, 61 lines) and listed in `fab/bms-loose.csv` for Chris to hand-fit.**
 - THT joints on solid pours: J202.5 (all 4 layers full), F201.1 and J203.2 (F.Cu + In2 full): **preheat** (or selective solder) for hole fill.
 - CPL origin: outer edge of the board's lower-left corner, same as Gerbers and drills, KiCad rotations.
 - Polarity to check against `bms-assembly.pdf`: D301, D302, D303, D902, D1201 (SMA); D401, D402, D404, D801, D1001 (SOT-23); D802, D1002 (SOD-123); U401 pin 1; U301 pin 1 (SOT-583, rev C1); J201 (contacts down).
 - U601 USBLC6-2SC6: HXY alternative accepted (PCB-23, 2026-12-04).
 
 ## Release claims (checked by `gen/release_check.py bms`)
-- Placements: 167 (assembler files; 13 hand-fit parts left off, PCB-23)
+- Placements: 169 (assembler files; 13 hand-fit parts left off, PCB-23; +R1205, +C1206 LED_IMON)
 - BOM lines: 61
 - DNP: K1101 (paste kept on its pads: pre-tin for the hot-air fit)
 - Vias in pads: U501 (12 Ø0.2 thermal vias in the EPAD, intentional, do not plug)

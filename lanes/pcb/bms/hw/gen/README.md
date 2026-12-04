@@ -45,7 +45,7 @@ def draw(sh, s): ...          # place(sh, s, ref, x, y, rot) / place_pin / serie
 | `BQ_REG1` | 4 → 3 | buck EN |
 | `BQ_DDSG` | 4 → 8 | lower GV14 FET's buffer |
 | `BQ_DCHG` | 4 → 10 | lower charger-relay FET's buffer |
-| ESP32 GPIO nets | 5 ↔ others | **exact names from `design/parts/esp32-pinmap.md`**: `IMD_ADC`, `AC_SENSE_ADC`, `BOX_NTC_ADC`, `FLEX_NTC4_ADC`, `FLEX_NTC5_ADC`, `BOARD_NTC_ADC`, `SNS_PRE`, `SNS_GV14`, `SNS_RLY`, `BUTTON`, `BQ_SCLK`, `BQ_MOSI`, `BQ_MISO`, `BQ_CS`, `BQ_ALERT`, `BQ_RST_SHUT`, `SH_SCK`, `SH_MOSI`, `SH_NSS`, `SH_MISO`, `SH_OC`, `GV14_EN`, `PRE_EN1`, `PRE_PUMP`, `INV_STATE`, `INV_SET`, `INV_RESET`, `CHG_RLY_EN`, `LED_EN`, `LED_DATA`, `LED_FLT` |
+| ESP32 GPIO nets | 5 ↔ others | **exact names from `design/parts/esp32-pinmap.md`**: `IMD_ADC`, `AC_SENSE_ADC`, `BOX_NTC_ADC`, `FLEX_NTC4_ADC`, `FLEX_NTC5_ADC`, `BOARD_NTC_ADC`, `SNS_PRE`, `SNS_GV14`, `SNS_RLY`, `BUTTON`, `BQ_SCLK`, `BQ_MOSI`, `BQ_MISO`, `BQ_CS`, `BQ_ALERT`, `BQ_RST_SHUT`, `SH_SCK`, `SH_MOSI`, `SH_NSS`, `SH_MISO`, `SH_OC`, `GV14_EN`, `PRE_EN1`, `PRE_PUMP`, `INV_STATE`, `INV_SET`, `INV_RESET`, `CHG_RLY_EN`, `LED_EN`, `LED_DATA`, `LED_FLT`, `LED_IMON` (rev C1: eFuse ILM via R1205 → GPIO5) |
 
 Where a pull-up, pull-down or buffer for a GPIO net lives: on the sheet of the circuit it serves (e.g. `GV14_EN`'s 100 k pull-down on sheet 8), except the ESP32's own strap resistors (sheet 5). `BQ_MISO`'s SN74LV1T34 is on sheet 4.
 

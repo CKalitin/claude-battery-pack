@@ -3,7 +3,7 @@
 Source: Espressif ESP32-S3-WROOM-1/1U datasheet **v1.8** (`datasheets/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf`): §3 pins (36 GPIOs), Table 4-1 strapping (GPIO0 weak pull-up, GPIO3 floating, GPIO45 and GPIO46 weak pull-down), Table 4-3 boot mode (download needs GPIO0 = 0 and GPIO46 = 0), Table 4-4 VDD_SPI (GPIO45 must be 0 at reset for 3.3 V flash).
 Only ADC1 (GPIO1–10) is usable while Wi-Fi runs.
 
-Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT pad only; GPIO35–37 free because N8 has no PSRAM). **Used: 29. Spare: 4** (GPIO3, 5, 40, 42; rev B after the simplification pass).
+Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT pad only; GPIO35–37 free because N8 has no PSRAM). **Used: 30. Spare: 3** (GPIO3, 40, 42; GPIO5 became LED_IMON in rev C1, PCB-23, 2026-12-04; rev B had 4 spare after the simplification pass).
 
 **Rev B (2026-11-30, B27): re-assigned by `hw/gen/mcu_swap.py` for the rev B (213.4 x 65) placement (straight-line crossings 115 -> 36). Rules kept: ADC nets on ADC1, power enables on GPIO21/35-48 except GPIO39, BQ_RST_SHUT on a pin with no high power-up glitch. Notes below are for the rev B pins.**
 
@@ -11,7 +11,7 @@ Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT p
 |---|---|---|---|
 | 1 | IMD_ADC | ADC1_CH0 | 200 k / 100 nF source; 0 dB atten, calibrated (review m13) |
 | 9 | AC_SENSE_ADC | ADC1_CH8 | divider from J6-3 |
-| 5 | (open) | - | was BOX_NTC_ADC (J209), retired 2026-11-30 |
+| 5 | LED_IMON | ADC1_CH4 | rev C1 (PCB-23): eFuse U1201 ILM through R1205 100 k, C1206 10 n at the pin (τ ≈ 1 ms). 0.43 V at 2 A, ≤ 0.67 V at the max limit → **ATTEN0 (0 dB, 0–850 mV, ±5 mV calibrated; chip DS v2.2 Table 5-6)**. Input only: never drive it (driven low it raises the limit ≤ 0.8 %; driven high it injects 33 µA and lowers the limit ≈ 4.6 %, safe side). Was BOX_NTC_ADC (J209), retired 2026-11-30 |
 | 6 | FLEX_NTC4_ADC | ADC1_CH5 | moved off the BQ (review B1: DCHG becomes the charge gate) |
 | 7 | FLEX_NTC5_ADC | ADC1_CH6 | |
 | 8 | BOARD_NTC_ADC | ADC1_CH7 | 33 k bias (ntc.md; review m8) |

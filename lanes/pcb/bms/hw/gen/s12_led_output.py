@@ -7,7 +7,7 @@ NUM = 12
 TITLE = "12. LED OUTPUT"
 PAPER = "A4"
 PORTS = {"LED_EN": "input", "LED_DATA": "input", "LED_FLT": "output",
-         "LED_5V_SW": "output", "LED_DATA_5V": "output"}
+         "LED_5V_SW": "output", "LED_DATA_5V": "output", "LED_IMON": "output"}
 PORT_SIDES = {"LED_FLT": "left"}
 
 SYMBOLS = {
@@ -59,6 +59,14 @@ def spec(sh):
     sh.conn("GND", (b, 3), (sh.r_pd, 2), (sh.c_vcc, 2))
     sh.nc_pins(b, 1)
 
+    # ---- ILM current telemetry (PCB-23): 100k isolates the limit node, 10n at the ESP32 GPIO5 pin
+    sh.r_imon = sh.R("100k")
+    sh.c_imon = sh.C("10n", "50V", "X7R", "0603")
+    sh.conn("ILM", (sh.r_imon, 1))
+    sh.conn("LED_IMON", (sh.r_imon, 2), (sh.c_imon, 1))
+    sh.conn("GND", (sh.c_imon, 2))
+    # (added last so R1201-R1204 / C1201-C1205 keep their designators: R1205, C1206)
+
 
 def draw(sh, s):
     # ===== eFUSE =====
@@ -105,6 +113,16 @@ def draw(sh, s):
         i = at(ilm, 7.62, 0)
         s.wire(ilm, i)
         down(sh, s, sh.r_ilm, i)
+        # ILM telemetry: 100k at the eFuse, 10n at ESP32 GPIO5 (layout), port LED_IMON
+        ra = at(i, 7.62, 0)
+        s.wire(i, ra)
+        far = series(sh, s, sh.r_imon, ra)
+        cp = at(far, 5.08, 0)
+        s.wire(far, cp)
+        down(sh, s, sh.c_imon, cp)
+        ie = at(cp, 10.16, 0)
+        s.wire(cp, ie)
+        s.hlabel("LED_IMON", *ie, angle=0, shape="output")
         s.note("I_LIM = 2000 / 787 + 0.04 = 2.58 A (+/-7.5 %: 2.39-2.78 A).\n"
                "Min 2.39 A > 2 A LED peak (firmware cap 10 W). Max 2.78 + 0.45 A board =\n"
                "3.23 A < buck valley limit 3.4 A min: a shorted cable keeps 5 V up.\n"
@@ -113,7 +131,9 @@ def draw(sh, s):
                "EN/UVLO threshold 1.13-1.27 V; 100k pull-down on sheet 5 (GPIO45 strap).\n"
                "Latch-off on a fault: FLT low; clear by toggling LED_EN. ESP32 pull-up.\n"
                "5.7 V output clamp. Loss 4 A^2 x 47 mR = 0.19 W at 2 A (+12 K).\n"
-               "ILM monitor (0.43 V at 2 A) not read: no spare ADC1 channel.\n"
+               "LED_IMON: V_ILM = I x 276 uA/A x 787R = 0.43 V at 2 A -> GPIO5 (ADC1_CH4,\n"
+               "0 dB, 0-850 mV). 100k keeps the limit node 787R || 100k = 781R (-0.8 %)\n"
+               "while C1206 charges; 10n sits at the ESP32 pin. tau = 1 ms. SLVSE57C 9.2.\n"
                "D1201 anode to GND absorbs the cable's negative spike on a short (10.1).\n"
                "Layout: C_OUT and the diode at J5; exposed pad on the GND plane.",
                vin[0] - 38.1, vin[1] + 33.02, 1.0)

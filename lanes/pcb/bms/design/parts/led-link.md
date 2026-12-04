@@ -37,10 +37,22 @@
 | C_dVdt | **47 nF** | SR = 42000/47000 = 0.89 V/ms → ≈ 5.6 ms to 5 V; inrush ≈ 0.45 A per 500 µF of LED-board capacitance ✓ R4 (datasheet Eq. 2–3; ≥ 3300 pF) |
 | R_EN | GPIO `LED_EN` with 100 kΩ to GND | off by default; thresholds 1.13–1.27 V ✓ |
 | FLT | GPIO with pull-up (open drain, low = fault) | self-test input; clear by toggling EN |
-| ILM sense | optional: V_ILM = I × 276 µA/A × 787 Ω = **0.43 V at 2 A** | LED current telemetry if an ADC channel is free; else leave unconnected to the ADC |
+| ILM sense | V_ILM = I × 276 µA/A × 787 Ω = **0.43 V at 2 A** (G_IMON 249–304 µA/A at 1 A, SLVSE57C §7.5) | **Rev C1 (PCB-23): read as `LED_IMON` on ESP32 GPIO5** (ADC1_CH4, ATTEN0 0–850 mV). See §4a |
 | C_IN | GRM31CZ71C226ME15L 22 µF + 100 nF | |
 | C_OUT | GRM31CZ71C226ME15L 22 µF at J5 | |
 | D_OUT | **SS14-E3/61T** Schottky, OUT → GND (cathode OUT), `Diode_SMD:D_SMA` | datasheet §10.1: absorbs the negative spike from cable inductance on a short |
+
+### 4a. LED current telemetry (rev C1, PCB-23, 2026-12-04)
+Chris: "Let's add it to the PCB."
+- Circuit: ILM (pin 7) → **R1205 100 kΩ** (at U1201) → net `LED_IMON` (≈ 39 mm, 5 vias) → **C1206 10 nF** to GND at U501 pin 5 (GPIO5). Both parts are existing BOM lines (CRCW0603100KFKEA, CC0603KRX7R9BB103).
+- Loading the ILM node is allowed: ILM is a dual-function analog pin, "the pin voltage can also be used to monitor the output load current" (SLVSE57C §6 Pin Functions, pin 7), and TI's own typical application (§9.2, Figure 58) wires ILM straight to an ADC. The limit is set by the voltage the ILM current builds on the pin (Eq. 4).
+  - DC: the ESP32 input takes no DC current, so R_ILM stays 787 Ω and the limit stays 2.58 A.
+  - Transient: while C1206 charges, the pin sees 787 Ω ∥ 100 kΩ = 781 Ω, so the limit can rise ≤ 0.8 % (2.58 → 2.60 A, max 2.80 A) for ≈ 1 ms. Inside the ±7.5 % tolerance, and 2.80 + 0.45 A = 3.25 A is still under U301's limit. **Why 100 kΩ, not 10 kΩ:** 10 kΩ gives 730 Ω, a +7.8 % limit for ≈ 0.1 ms (max 3.0 A + 0.45 A > the old 3.4 A budget), and a GPIO driven low by mistake would hold it there.
+  - A GPIO driven high by mistake injects 33 µA → +26 mV on ILM → the limit falls ≈ 5 % (safe side). No ILM abs-max row exists in §7.1; 3.3 V through 100 kΩ can't force the pin.
+  - Pin open/short detection (§8.3.5 table) is unaffected: R_ILM is still there.
+- ADC: V_ILM ≤ 0.67 V at the max limit (2.78 A × 304 µA/A × 787 Ω) → ATTEN0, 0–850 mV, ±5 mV after calibration (ESP32-S3 DS v2.2 Table 5-6) ≈ ±23 mA. Sampling charge from 10 nF: < 0.1 % droop at ≤ 1 kSPS.
+- Accuracy: G_IMON ±10 % (249–304 µA/A at 1 A) + R1201 1 %. Firmware caps on the reading must allow for a reading 10 % low: a 1.9 A reading is ≤ 2.11 A real, < 2.39 A minimum limit ✓.
+- Use: firmware power cap (led-power-617.md option D), fault telemetry (open cable reads ≈ 0, short reads at the limit before FLT latches).
 
 Loss at 2 A: 4 × 0.047 = 0.19 W; θJA 65.6 °C/W → +12 K ✓. ⚠️ 2026-12-01: the cable is now 140 mm (was 240) and LED_5V_SW on the board is about 25 mΩ over 121 mm of 3 mm copper (reviewer estimate, 70 mV at 2.8 A), so this budget is out of date by those two terms.
 

@@ -100,6 +100,26 @@ Consequence: the LED rail must be switched off when the display is dark (pixel i
 | TPS1H100-Q1 (switch) | LCSC stock 1 |
 | P-FET + fuse (DMP4065S) as the B+ switch | no current limit: a cable short is cleared only by F201, which takes the BMS down with it |
 
+### 3.5 Option D: 617 LEDs, ≤ 50 % lit (rev C1 as built + LED_IMON firmware cap, 2026-12-04)
+No supply change: rev C1's eFuse U1201 (2.58 A, min 2.39 A) and buck U301 stay; firmware keeps the frame at ≤ 50 % of pixels lit and caps the current it reads on `LED_IMON` (GPIO5, led-link.md §4a).
+| Quantity | Value | Working |
+|---|---|---|
+| Light, typical | 0.69 A | today's 5 W typical light (309 px × 2.23 mA), now spread over ≤ 309 of 617 px |
+| Pixel idle | 0.62 A | 617 × 1 mA (SK6805 IDD typ) |
+| BMS logic | 0.45 A | on +5V before the eFuse |
+| **U301 load, typical** | **1.76 A** | 0.69 + 0.62 + 0.45 (eFuse carries 1.31 A of it) |
+| Burst ceiling (hardware) | eFuse min **2.39 A** LED current | light ≤ 2.39 − 0.62 = 1.77 A before it can current-limit |
+| **Firmware cap, continuous** | **1.3 A on LED_IMON** | = typical LED load (0.69 + 0.62); U301 1.75 A |
+| **Firmware cap, bursts** | **1.9 A on LED_IMON** | a reading 10 % low (G_IMON 249 µA/A at 1 A) is ≤ 2.11 A real < 2.39 A ✓; U301 2.35 A |
+| Per-LED light, bursts | **0.76× today's peak** | (1.9 − 0.62) A / 308.5 px = 4.15 mA vs 5.47 mA (10 W cap today) |
+| Per-LED light, typical | 1.00× today's typical | 0.69 A / 308.5 px = 2.24 mA |
+| U301 loss and TJ at 1.76 A, 60 °C air | **≈ 0.53 W, TJ ≈ 92-120 °C** (EVM 60.2 … JEDEC 112.2 °C/W) | P = 0.156 + 0.1205 × I² fitted through the review points 0.33 W at 1.2 A and 0.88 W at 2.45 A (buck-5v.md §C1, pcb23-c1-buck-review M1); linear interpolation gives 95-125 °C ✓ < 150 °C |
+| U301 in a burst (2.35 A) | ≈ 0.82 W, TJ ≈ 109-152 °C at steady state ⚠️ | bursts must stay short (seconds) until the bench case-temperature test |
+
+- What it gives up: 0.76× per-LED light at peak (option 2 keeps 1.0×); bursts only.
+- Still open from §3.3: the power-up flash (617 × 6 mA = 3.7 A > 2.39 A) would latch U1201 off at every enable if SK6805 lights at power-up ⚠️ bench; firmware retries (toggle LED_EN).
+- LED_IMON has τ ≈ 1 ms: firmware averages it; the eFuse remains the fast protection.
+
 ## 4. Comparison
 | | Option 1: 5 A buck on BMS | **Option 2: buck on LED board** | Option 3: firmware only |
 |---|---|---|---|

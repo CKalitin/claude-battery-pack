@@ -1703,10 +1703,6 @@
 		(uuid "2a751a28-0e3f-5c7e-9333-21049c9a09ef")
 	)
 	(no_connect
-		(at 140.97 113.03)
-		(uuid "b5b7dfd4-c5eb-5fc3-9d5c-65dff9c1eaff")
-	)
-	(no_connect
 		(at 171.45 130.81)
 		(uuid "dceefa4a-2a5d-51ab-8473-dfc01eae8495")
 	)
@@ -1769,6 +1765,16 @@
 			(type solid)
 		)
 		(uuid "1908c56d-4fbd-5636-ac3a-b327bb1ef4b6")
+	)
+	(wire
+		(pts
+			(xy 140.97 113.03) (xy 135.89 113.03)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "203ccf99-f95b-5e67-998a-f64890f2c97e")
 	)
 	(wire
 		(pts
@@ -2602,6 +2608,17 @@
 			(justify right)
 		)
 		(uuid "73ae9a41-6c6e-5fa7-a7ab-6fbafa8d7ce9")
+	)
+	(hierarchical_label "LED_IMON"
+		(shape input)
+		(at 135.89 113.03 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7d479fc6-b8c5-5566-9474-74d7f1956db3")
 	)
 	(hierarchical_label "LED_EN"
 		(shape output)
