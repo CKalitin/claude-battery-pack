@@ -5,7 +5,7 @@ Blockers: none (all outside parties; tracked in issues)
 Next step: post vendor replies in PCB-7 / PCB-18 / PCB-19
 
 Idle-ok: waiting on vendor replies (Zep, PCBWay/Liam, NextPCB)
-Last result: 01:25 UTC: PCB-16 hero renders (lanes/pcb/renders/hero, 4b085b7) + value-adding chart posted; ops has paths for Chris's blog
+Last result: 02:25 UTC checkpoint: no vendor replies yet; PCB-16 renders + chart delivered
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
