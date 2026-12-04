@@ -40,14 +40,36 @@ PEM_LIMITS = {
     "F-M4-2": (0.58, None, "PEM F/F4 fdata p. F-5, M4 in 5052-H34: rec. 0.58 N·m, axial 1 kN (positive control only; not used)"),
     "FH-M3-10": (1.1, 1.7, "PEM FH-M3-10ZC product page, 1.6 mm aluminium: rec. nut torque 1.1, torque-out 1.7 N·m, pushout 600 N (read by review-pebond2, 2026-12-04)"),
 }
-# ISO 2320 first-assembly prevailing torque max for DIN 985 nylocs ⚠️ quoted from memory by review-pebond2 (standard not re-read): a nyloc joint's
-# Use torque (total, as read on the driver) must leave >= 0.3 N·m of clamping torque above it.
-NYLOC_PREV = {"M3": 0.43, "M4": 0.9}
+# ISO 2320:2015 first-assembly prevailing torque max, ALL-METAL nuts, property class 6 / 5 / 04 (fasteners.eu ISO 2320 tables, read 2026-12-04):
+# M3 0.43, M4 0.9 N·m; nylon-insert nuts max 50 % of these (footnote e). The all-metal values are used for both (conservative for the nylocs).
+# ⚠️ ISO 2320 covers steel nuts; the A2 nuts here are taken to the same limits: measure the run-down torque on the driver and reject a nut above it.
+# A prevailing-torque joint's Use torque (total, as read on the driver) must leave >= 0.3 N·m of clamping torque above it.
+PREV_MAX = {"M3": 0.43, "M4": 0.9}
+NYLOC_PREV = PREV_MAX
 NYLOC_MIN_CLAMP = 0.3
+TOOL_TOL = 0.06                   # Wiha TorqueVario-S ±6 % (wiha.com 36850 / 26463): Use x 1.06 must stay <= the PEM limit
 # Each PEM joint class has its own row in docs/torque.md, keyed by a tag `[joint:<key>]` (review-pebond2 MINOR 3: a shared "PEM S-M3-0" text let the
 # bond row go missing while the lid-screw row still matched). key -> (PEM SKU, thread, nyloc?)
-PEM_JOINTS = {"bond-clinch": ("S-M3-0", "M3", False), "bond-front-stud": ("FH-M4-12", "M4", False), "bond-lid-stud": ("FH-M3-10", "M3", True),
-              "lid-screws": ("S-M3-0", "M3", False)}
+PEM_JOINTS = {"bond-clinch": ("S-M3-0", "M3", False), "bond-front-stud": ("FH-M4-12", "M4", True), "bond-lid-stud": ("FH-M3-10", "M3", True),
+              "lid-screws": ("S-M3-0", "M3", False)}      # True: prevailing-torque nut (nyloc or all-metal) on the joint
+# ---- lock type of every PE / bond joint (review-pebond4 MAJOR 1): each must be a POSITIVE lock - a prevailing-torque nut (all-metal or nyloc) or a
+# conical spring washer that holds clamp through coat / ring creep. A tooth washer alone (with a plain nut or a screw) holds only while preload lasts.
+POSITIVE = ("prevailing", "nyloc", "spring")
+def bond_locks():
+    """joint -> (lock type, what). From the model's hardware constants (tower17), so a change there is seen here."""
+    import tower17 as t
+    out = {k: (t.FRONT_LOCK if t.BOND_SKU[k].startswith("FH-M4") else (t.BOND_LOCK, f"DIN 6796 M3 conical spring washer (h {t.TW3_T}) + ISO 7380 M3"))
+           for k in t.BOND_SKU}
+    out["lid"] = ("nyloc", "DIN 985 M3 nyloc on FH-M3-10")
+    return out
+def lock_check(locks=None):
+    """FAIL any bond joint whose lock is not in POSITIVE, and the torque.md bond rows must name the positive part. Positive controls (pem_checks):
+    the d16f770 front stud (ISO 4032 plain nut + DIN 6797 J: 'tooth') and the d16f770 wall screws (DIN 6797 J M3: 'tooth') must FAIL."""
+    locks = locks or bond_locks(); out, bad = [], 0
+    for k, (lt, what) in sorted(locks.items()):
+        ok = lt in POSITIVE; bad += not ok
+        out.append(f"  lock {k}: {lt} ({what}) {'OK' if ok else 'FAIL (tooth washer / plain nut alone: preload-only lock)'}")
+    return bad, out
 import re
 def pem_limit(sku):
     rec, to, _ = PEM_LIMITS[sku]
@@ -71,10 +93,10 @@ def pem_torque(lines=None):
             m = re.search(r"([0-9.]+)\s*N·m", c[3])
             use = float(m.group(1)) if m else None
             lim = pem_limit(sku); src = PEM_LIMITS[sku][2]
-            lo = NYLOC_PREV[th] + NYLOC_MIN_CLAMP if nyl else 0.0
-            ok = use is not None and lo - 1e-9 <= use <= lim + 1e-9 and not src.startswith("⚠️") and f"PEM {sku}" in l
+            lo = PREV_MAX[th] + NYLOC_MIN_CLAMP if nyl else 0.0
+            ok = use is not None and lo - 1e-9 <= use and use * (1 + TOOL_TOL) <= lim + 1e-9 and not src.startswith("⚠️") and f"PEM {sku}" in l
             bad += not ok
-            out.append(f"  torque [{key}] {sku}: use {use} N·m, allowed {lo:.2f}-{lim:.2f}" + (" (nyloc prevailing max + 0.3)" if nyl else "") + f" {'OK' if ok else 'FAIL'}")
+            out.append(f"  torque [{key}] {sku}: use {use} N·m (+{TOOL_TOL:.0%} tool {use * (1 + TOOL_TOL) if use else 0:.2f}), allowed {lo:.2f}-{lim:.2f}" + (" (prevailing max + 0.3)" if nyl else "") + f" {'OK' if ok else 'FAIL'}")
     for key in PEM_JOINTS:
         if seen[key] != 1:
             bad += 1; out.append(f"  torque [{key}]: {seen[key]} rows tagged [joint:{key}] (need exactly 1) FAIL")
@@ -127,9 +149,17 @@ def pe_harness_docs(text=None):
 # superseded part -> (what replaced it, docs that must not name it except in a struck-through / "was" / "replaces" context)
 STALE = {"19073-0132": "TE 35605 (PE splice ring, pcb rev S: the Molex insulation entry won't take 4 x 18 AWG)",
          "0190730132": "TE 35605 (Molex DigiKey number of the rejected splice ring)",
-         "DIN 985 M4": "ISO 4032 M4 plain nut on the front PE stud (review-pebond3 M3: 0.77 mm thread past the nyloc at the worst case)"}
+         "DIN 985 M4": "DIN 980 M4 all-metal lock nut on the front PE stud (review-pebond3 M3, pebond4 M1)"}
+# Class rules (review-pebond4 MAJOR 2: the literal "DIN 985 M4" missed "DIN 985 nyloc" and "nyloc" alone): a superseded part pattern on any line that
+# names the joint's context. (pattern, context pattern, exclude pattern, use instead)
+FRONT_CTX = r"FH-M4-12|front[ -]stud|front PE|front-plate PE"
+STALE_RX = [(r"nyloc|DIN 985|ISO 10511", FRONT_CTX, r"lid|FH-M3", "DIN 980 M4 all-metal lock nut (McMaster 90045A111) on the front PE stud"),
+            (r"ISO 4032|plain nut", FRONT_CTX, r"$^", "DIN 980 M4 all-metal lock nut (review-pebond4 M1: a plain nut holds only on preload)"),
+            (r"DIN 6797 J M4|internal-tooth washer \(DIN 6797 J M4", FRONT_CTX, r"$^", "no washer on the front stud (review-pebond4 M1)"),
+            (r"DIN 6797 J M3|internal-tooth|tooth washer", r"S-M3-0|wall (PE )?bond|bond screw|clinch-nut screw|wall clinch", r"lid|FH-M3|lid-screw",
+             "DIN 6796 M3 conical spring washer (McMaster 91477A121) under each S-M3-0 bond screw (review-pebond4 M1)")]
 STALE_DOCS = ("versions/v17-option-d/README.md", "docs/hardware-bom.md", "docs/torque.md", "docs/harnesses.md", "docs/v16-decisions.md", "docs/enclosure.md")
-HIST = ("~~", "was ", "replaces", "replaced", "superseded", "rejected", "instead of", "until review-pebond3", "not the ")
+HIST = ("~~", "was ", "were ", "replaces", "replaced", "superseded", "rejected", "instead of", "until review-pebond", "not the ", "history", "losing", "pattern", "positive control", "dropped", "old ")
 def stale_docs(texts=None):
     """Every line of STALE_DOCS that names a superseded part FAILS unless the line marks it as history (HIST words) - per D58 rows, only the
     D58 row is scanned in v16-decisions.md. Also the S17 BOM row must carry the TE 35605 DigiKey link. Positive controls (pem_checks): the old
@@ -146,21 +176,32 @@ def stale_docs(texts=None):
                     seg = l[max(0, l.index(pn) - 160): l.index(pn) + 40].lower()
                     if not any(h in seg for h in HIST):
                         bad += 1; out.append(f"  stale part {pn} in {d}:{i} (use {new}) FAIL")
+            for pat, ctx, exc, new in STALE_RX:
+                if not re.search(ctx, l, re.I):
+                    continue
+                for m in re.finditer(pat, l, re.I):
+                    seg = l[max(0, m.start() - 160): m.end() + 40]
+                    if not any(h in seg.lower() for h in HIST) and not re.search(exc, seg, re.I):
+                        bad += 1; out.append(f"  stale '{m.group(0)}' in {d}:{i} (use {new}) FAIL"); break
     s17 = [l for l in texts.get("docs/hardware-bom.md", "").split("\n") if l.startswith("| S17 ")]
     ok = len(s17) == 1 and "digikey" in s17[0].lower() and "35605" in s17[0].split("](")[-1] if s17 else False
     bad += not ok; out.append(f"  hardware-bom S17 buy link names TE 35605: {'OK' if ok else 'FAIL'}")
     out.append(f"  stale part numbers in {len(texts)} build / order docs: " + ("none" if bad == (not ok) else "see above"))
     return bad, out
 def stud_thread():
-    """Front PE stud, worst case (tower17.stud_past): >= 1.4 past the nut. Positive controls: DIN 985 nyloc + washer (review-pebond3 stack) and
-    DIN 985 with the washer dropped must both FAIL."""
+    """Front PE stud, worst case (tower17.stud_past at L - PEM_L_TOL): >= 1.4 past the nut, nut at DIN 980 h max. Positive controls: DIN 985 nyloc +
+    washer (review-pebond3), DIN 6796 M4 (h 1.3, McMaster 91477A141) under an ISO 4032 (the review's option a), and DIN 980 h max over the old DIN
+    6797 J must FAIL."""
     import tower17 as t
     rm = [t.RING_TMAX["pe_ring_F1"], t.RING_TMAX["pe_ring_F2"]]
-    now = t.stud_past(12.0, t.PT, rm, t.TW_T, t.BNUT_H)
-    pcs = [("DIN 985 nyloc + DIN 6797 J (review-pebond3)", t.stud_past(12.0, t.PT, rm, 0.5, 5.0)), ("DIN 985, washer dropped", t.stud_past(12.0, t.PT, rm, 0.0, 5.0))]
+    L = 12.0 - t.PEM_L_TOL
+    now = t.stud_past(L, t.PT, rm, t.TW_T, t.BNUT_H)
+    pcs = [("DIN 985 nyloc + DIN 6797 J (review-pebond3)", t.stud_past(L, t.PT, rm, 0.5, 5.0)), ("DIN 6796 M4 1.3 + ISO 4032 3.2", t.stud_past(L, t.PT, rm, 1.3, 3.2)),
+           ("DIN 980 h max 4.2 + DIN 6797 J 0.5", t.stud_past(L, t.PT, rm, 0.5, 4.2))]
     bad = now < t.THREAD_PAST_MIN
-    out = [f"  front stud FH-M4-12, worst case (sheet +{t.SHEET_TOL}, SCS raise {t.SCS_STUD_RAISE:.2f}, coat {t.COAT_MAX}, rings {rm}, washer {t.TW_T}, nut {t.BNUT_H}): "
-           f"{now:.2f} mm past the nut vs {t.THREAD_PAST_MIN} {'OK' if not bad else 'FAIL'}"]
+    out = [f"  front stud FH-M4-12, worst case (L {L} = 12 - {t.PEM_L_TOL}, sheet +{t.SHEET_TOL}, SCS raise {t.SCS_STUD_RAISE:.2f}, coat {t.COAT_MAX}, rings {rm}, "
+           f"washer {t.TW_T}, DIN 980 nut h max {t.BNUT_H}): {now:.2f} mm past the nut vs {t.THREAD_PAST_MIN} {'OK' if not bad else 'FAIL'} "
+           f"(as bought, McMaster 90045A111 Ht {t.BNUT_H_BUY}: {t.stud_past(L, t.PT, rm, t.TW_T, t.BNUT_H_BUY):.2f}; full nut engaged: stud end past the nut top)"]
     for nm, v in pcs:
         r = v < t.THREAD_PAST_MIN; bad += not r
         out.append(f"  positive control: {nm}: {v:.2f} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
@@ -188,16 +229,26 @@ def pem_checks():
         pcs.append((nm, r))
         o3.append(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     print("\n".join(o3))
+    b6, o6 = lock_check()
+    for nm, lk in (("d16f770 front stud: ISO 4032 + DIN 6797 J", dict(bond_locks(), F=("tooth", "ISO 4032 M4 + DIN 6797 J M4"))),
+                   ("d16f770 wall screw BF: DIN 6797 J M3 + M3", dict(bond_locks(), BF=("tooth", "DIN 6797 J M3 + ISO 7380 M3")))):
+        r = lock_check(lk)[0] > b6; pcs.append((nm, r))
+        o6.append(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
+    print("--- lock type of every PE / bond joint (review-pebond4 M1)")
+    print("\n".join(o6))
     b4, o4 = stale_docs(); b5, o5 = stud_thread()
     root = os.path.join(HERE, "..")
     base = {d: open(os.path.join(root, d)).read() for d in STALE_DOCS}
     sp = [("README step 0 naming the Molex splice ring", dict(base, **{STALE_DOCS[0]: base[STALE_DOCS[0]] + "\n0. on its stud the PE splice ring (Molex 19073-0132, 12-10 AWG M4)"})),
-          ("S17 linked to DigiKey 0190730132", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]].replace("/35605/", "/0190730132/")}))]
+          ("S17 linked to DigiKey 0190730132", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]].replace("/35605/", "/0190730132/")})),
+          ("hardware-bom.md:194 as at d16f770", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]] + "\n| Front PE bond stud (SCS FH-M4-12: rings + DIN 6797 J + DIN 985 nyloc) | stud = SCS; S3, S2 |"})),
+          ("harnesses.md:112 as at d16f770", dict(base, **{STALE_DOCS[3]: base[STALE_DOCS[3]] + "\n| A3 PE bonds | front stud FH-M4-12: DIN 6797 J M4 + nyloc, 1.5 N·m |"})),
+          ("wall bond with a tooth washer", dict(base, **{STALE_DOCS[0]: base[STALE_DOCS[0]] + "\n0. ring, internal-tooth washer, ISO 7380 M3 x 4 into each wall clinch nut (S-M3-0)"}))]
     for nm, tx in sp:
         r = stale_docs(tx)[0] > b4
         pcs.append((nm, r)); o4.append(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     print("\n".join(o4 + o5))
-    bad = b1 + b2 + b3 + b4 + b5 + sum(not r for _, r in pcs)
+    bad = b1 + b2 + b3 + b4 + b5 + b6 + sum(not r for _, r in pcs)
     print("PEM bond joints:", "PASS" if not bad else f"FAIL ({bad})")
     return bad
 

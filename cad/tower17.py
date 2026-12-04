@@ -363,9 +363,15 @@ BOND_SKU = {"F": "FH-M4-12", "RA": "S-M3-0", "RB": "S-M3-0", "BF": "S-M3-0", "BR
 # PEM's own thread data, independent of the sheet constants (review-pebond M2 / MINOR 4). S-M3-0: S/CLS datasheet metric table, T 1.5 (head) + A max 0.77 (shank)
 # = 2.27 mm of thread, flush on the install face's far side only in a 0.8 sheet (in thicker sheet the screw runs on into the clear Ø4.27-4.34 hole).
 PEM_THREAD = {"S-M3-0": 2.27, "F-M4-2": 2.30}                          # F-M4-2: F/F4 datasheet p. F-2, A max 2.3 (positive control only)
-RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 0.5, 3.2, 7.0                       # ring tongue ⚠️; DIN 6797 J M4 (8 x 0.5); ISO 4032 M4 plain nut (AF 7, m max 3.2) on the
-# front stud since review-pebond3 M3 (was a DIN 985 nyloc, m 5.0: 0.83 mm past it at the worst case; ISO 10511 M4 is also 5.0 (Würth 516201224,
-# McMaster 90453A112), so a "low" nyloc gains nothing and SCS has no FH-M4-15). Locked like every other PE joint: internal-tooth washer on bare metal.
+RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 0.0, 4.2, 7.0                       # ring tongue ⚠️; NO washer on the front stud since review-pebond4 M1;
+# front-stud nut: all-metal prevailing-torque (distorted-thread) lock nut DIN 980 / ISO 7042 M4, A2, bought as McMaster 90045A111 (Ht 3.2, Wd 7,
+# "Specifications met DIN 980, ISO 7042", page read 2026-12-04). Modelled at DIN 980's h max 4.2 (fasteners.eu DIN 980 table, M4: h 3.9-4.2, s 7) so a
+# substituted DIN 980 nut still leaves >= 1.4 past it. History: DIN 985 nyloc (m 5.0: 0.37 past at the true worst case) until review-pebond3 M3;
+# ISO 4032 plain nut + DIN 6797 J (preload-only lock in a creeping coat + copper stack) until review-pebond4 M1. The tooth washer is dropped: the nut
+# is the lock, and the washer only cost 0.5 mm of thread (best part is no part).
+FRONT_LOCK = ("prevailing", "DIN 980 / ISO 7042 M4 all-metal lock nut, McMaster 90045A111")
+BNUT_H_BUY = 3.2                  # McMaster 90045A111 Ht (nominal; tolerance not listed ⚠️): used only to report the as-bought margin
+PEM_L_TOL = 0.4                   # PEM FH-M4-12 product page: L ± 0.4 mm (review-pebond4 MINOR 3: stud_past used the nominal 12.0)
 # Worst-case stud projection (review-pebond3 M3): L - (t + sheet tol) - SCS flush-stud raise - coat under the first ring.
 SCS_STUD_RAISE = 0.015 * IN       # 0.38: SCS hardware guidelines "flush standoffs and studs ... may be raised .015" (copy read 2026-12-04, l. 247-254)
 COAT_MAX = 0.13                   # powder coat on the inner face under the first ring (enclosure.md: 0.05-0.13)
@@ -373,10 +379,14 @@ SHEET_TOL = 0.11                  # ASTM B209 .125 5052 thickness tolerance ⚠�
 THREAD_PAST_MIN = 1.4             # in-house: 2 pitches of M4 past the nut at the worst case
 RING_TMAX = {"pe_ring_F1": 1.07, "pe_ring_F2": 0.86}   # F1 TE 35605 1.02 ± 0.05 (TE C-35605 rev F); F2 Panduit PN18-8R-C 0.032 in (0.81) + 0.05 ⚠️ (distributor table, Panduit drawing unread)
 def stud_past(L, t_, rings_max, washer, nut_h):
-    """thread past the nut on a flush stud at the worst case. Positive control (fasteners17 stud_thread): the review-pebond3 stack (DIN 985 5.0 + washer
-    0.5, F1 1.07 + F2 0.86) gives 0.77 -> FAIL; dropping only the washer gives 1.27 -> FAIL."""
+    """thread past the nut on a flush stud at the worst case; pass L already reduced by PEM_L_TOL. Positive controls (fasteners17 stud_thread), at
+    L 11.6: the review-pebond3 stack (DIN 985 5.0 + washer 0.5, F1 1.07 + F2 0.86) gives 0.37 -> FAIL; DIN 6796 M4 (1.3) under an ISO 4032 (3.2) 1.37 -> FAIL;
+    DIN 980 at h max 4.2 over the old DIN 6797 J 1.17 -> FAIL."""
     return L - (t_ + SHEET_TOL) - SCS_STUD_RAISE - COAT_MAX - (sum(rings_max) + washer + nut_h)
-TW3_T, TW3_R, BH3_K, BH3_R = 0.4, 3.0, 1.65, 2.85                        # DIN 6797 J M3 (6.0 x 0.4); ISO 7380 M3 button head (dk 5.7, k 1.65)
+TW3_T, TW3_R, BH3_K, BH3_R = 0.9, 3.5, 1.65, 2.85                        # DIN 6796 M3 conical spring washer, 18-8 (McMaster 91477A121: ID 3.2, OD 7.0,
+# thk 0.6, overall ht 0.9, read 2026-12-04), modelled at its free height; was a DIN 6797 J M3 tooth washer (6.0 x 0.4) until review-pebond4 M1 (lock check).
+# ISO 7380 M3 button head (dk 5.7, k 1.65). With the washer flattened (0.6) the tip goes 0.3 deeper: engagement only grows; tip still >= 0.2 inside.
+BOND_LOCK = "spring"            # every S-M3-0 bond screw: DIN 6796 M3 under the head (holds clamp through ring creep)
 BS3_L = {1: 4.0, 2: 5.0}                                                 # ISO 7380 M3 length by ring count: 1 ring M3 x 4, 2 rings M3 x 5 (one pair of bond screws)
 # Ring tongue thickness by ring, where it differs from RING_T (review-pebond2 MINOR 5): the PE splice ring crimps 4 x 18 AWG (3.3 mm2) and is a
 # 12-10 AWG #8 (M4) ring, TE 35605 (pcb rev S): tongue 1.02 ± 0.05 (TE C-35605 rev F; max 1.07). Worst case past the nut: stud_past().
@@ -428,7 +438,7 @@ def bond_clinch():
     return Compound(out)
 
 def bond_nuts():
-    """front plate: internal-tooth washer + M4 nyloc on the stud, on its rings. Walls and rear plate: internal-tooth washer + M3 button head into the clinch nut."""
+    """front plate: DIN 980 M4 all-metal lock nut (modelled at h max 4.2) straight on its rings. Walls and rear plate: DIN 6796 M3 conical spring washer + M3 button head into the clinch nut."""
     out = {}
     for k, (c, n, t_, L, b) in bond_axes().items():
         a = b + ring_stack(k)
@@ -440,11 +450,10 @@ def bond_nuts():
             out[f"pe_nut_{k}"] = (_ax(c, n, a, a + TW3_T, TW3_R) - _ax(c, n, a - 1, a + TW3_T + 1, 1.6)) + _ax(c, n, a + TW3_T, a + TW3_T + BH3_K, BH3_R) + _ax(c, n, tip, a + TW3_T, 1.4)
             continue
         nm_ = {"F": ["pe_ring_F1", "pe_ring_F2"]}.get(k, [f"pe_ring_{k}"] * BOND_RINGS[k])
-        past = stud_past(L, t_, [RING_TMAX.get(x, ring_t(x)) for x in nm_], TW_T, BNUT_H)
+        past = stud_past(L - PEM_L_TOL, t_, [RING_TMAX.get(x, ring_t(x)) for x in nm_], TW_T, BNUT_H)
         assert past >= THREAD_PAST_MIN - 1e-6, f"bond stud {k}: worst-case thread past the nut {past:.2f} < {THREAD_PAST_MIN}"
-        w = _ax(c, n, a, a + TW_T, 4.0) - _ax(c, n, a - 1, a + TW_T + 1, 2.15)
         nut = Plane(origin=c, z_dir=n).location * Pos(0, 0, a + TW_T) * extrude(RegularPolygon(BNUT_AF / math.sqrt(3), 6), BNUT_H)
-        out[f"pe_nut_{k}"] = w + (nut - _ax(c, n, a, a + TW_T + BNUT_H + 1, 2.05))
+        out[f"pe_nut_{k}"] = nut - _ax(c, n, a, a + TW_T + BNUT_H + 1, 2.05)
     return out
 
 def lid():

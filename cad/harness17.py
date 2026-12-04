@@ -71,7 +71,10 @@ S2 = math.sqrt(0.5)
 # w_pe_bf front ring (F2) tongue: down and 40 deg toward -y (review-pebond3 M2). At the old 15 deg toward +y, (0, 0.26, -0.966), its barrel bottom sat
 # 0.5 mm below the body-B front top tab's top edge (z 314.35) and the barrel hit the tab as the pre-fitted front plate slid on (assembly_v17 plants it).
 F2_ANG = 40.0
-F2_U = (0.0, -math.sin(math.radians(F2_ANG)), -math.cos(math.radians(F2_ANG)))
+F2_RANGE = (35.0, 45.0)           # README / harnesses.md "40° (35-45°)": both ends swept in assembly_v17 step 4 (review-pebond4 MINOR 7)
+def f2_u(ang):
+    return (0.0, -math.sin(math.radians(ang)), -math.cos(math.radians(ang)))
+F2_U = f2_u(F2_ANG)
 F2_U_OLD = (0, 0.26, -0.966)
 # PE bond rings (tower17 BOND_*): stud -> [(part, barrel part, tongue direction, L, barrel r)] from the sheet outward
 BOND_R = {"F": [("pe_ring_F1", "w_pe_barrel", (0, -1, 0), 13.0, 2.4), ("pe_ring_F2", "w_pe_brl_F2", F2_U, 10.0, 2.0)],
