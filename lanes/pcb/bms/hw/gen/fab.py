@@ -103,9 +103,23 @@ def main():
     values = {}
     cpl = []
     loose = []          # fuses pushed into the clips by hand after assembly
+    # Rev C1 (PCB-23, Chris 2026-12-04): parts NextPCB can't stock within 7 days are left off the assembly
+    # and hand-fitted by Chris; they stay on the board and schematic, only the assembler files drop them.
+    HAND_FIT = {"J202", "J203", "J204", "J205", "J206", "J207", "J208", "F201", "F202",
+                "Q1001", "Q1002", "Q1101", "Q1102"}
+    hand = []
     for fp in board.GetFootprints():
         ref = fp.GetReference()
         if fp.IsDNP() or fp.IsExcludedFromBOM() or ref.startswith(("TP", "H", "SG", "FID")):
+            continue
+        if ref in HAND_FIT:
+            if fp.HasField("Clip"):
+                hand.append((ref, "Keystone", "3517", "5x20 fuse clip x2"))
+            else:
+                hand.append((ref, fp.GetFieldText("Manufacturer") if fp.HasField("Manufacturer") else "",
+                             fp.GetFieldText("MPN") if fp.HasField("MPN") else "", fp.GetValue()))
+            if fp.HasField("Clip"):
+                loose.append((ref, fp.GetFieldText("Manufacturer"), fp.GetFieldText("MPN"), fp.GetValue()))
             continue
         clip = fp.HasField("Clip")       # F201/F202: the fab solders two Keystone 3517 clips; the glass fuse is supplied loose
         mpn = fp.GetFieldText("MPN") if fp.HasField("MPN") else ""
@@ -136,6 +150,9 @@ def main():
         w.writerow(["Designator", "Manufacturer", "Manufacturer Part Number", "Value", "Note"])
         for r in sorted(loose, key=lambda x: natural(x[0])):
             w.writerow(list(r) + ["5x20 glass fuse, supplied loose, pushed into the 3517 clips by hand after assembly"])
+        for r in sorted(hand, key=lambda x: natural(x[0])):
+            n = "2 x Keystone 3517 clips per fuse" if r[0].startswith("F") else "1 pc"
+            w.writerow(list(r) + [f"NOT assembled by the fab (rev C1, PCB-23): Chris hand-fits ({n}); preheat J202.5, J203.2, F201.1 (solid copper)"])
         # hand-fitted, not a board part (commit 1d889f63; kept here so a regeneration doesn't drop it, rev C1)
         w.writerow(["R_BLEED", "Yageo", "RC2512FK-07100KL", "100k 1% 2512", "LOAD_P bleed (rev-d-backlog D2), hand-fitted flat across TP901 (LOAD_P) and TP304 (GND), ends on the 1.5 mm pads, staked with RTV; DigiKey 5921798 $0.35 (2026-12-03, 96k stock)"])
     with open(os.path.join(OUT, "bms-cpl.csv"), "w", newline="") as f:
