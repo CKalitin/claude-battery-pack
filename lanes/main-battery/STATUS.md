@@ -1,10 +1,9 @@
 # main-battery status
 
-Current task: URGENT front-panel stop (Chris via ops): unlit light-pipe slot; fresh integration review + orphan sweep running, pcb helper on LED option A; one issue for Chris before 18:00 MST
-Blockers: MB-31 (SCS) and PCB-22 held by the front-panel stop
-Next step: on a harness quote reply, compare with MB-33 fallback; merge pcb parts into MB-28 when boards ordered; after 22:00 write docs/fuses.md
+Current task: MB-34 front-panel fix: Chris to pick (C recommended); option C pre-built on branch optC-frontslot by helper
+Blockers: MB-31 (SCS) + PCB-22 held by the front-panel stop until Chris answers MB-34
+Next step: on Chris's pick: merge branch (C) or build B, fresh review, SCS re-quote, re-open MB-31 before 22:00
 Last result: orders ready: MB-31 SCS 1,918.11 (2 cart edits by Chris), MB-30 McMaster 69.69, MB-32 Bolt Depot ≈86; MB-29 fuses ORDERED; MB-28 DigiKey held for PCB parts; harness: NextPCB/PCBWay quotes pending, fallback cart ready
-Idle-ok: waiting on main-battery-review-frontstack (fresh reviewer) and pcb-frontpanel-led facts for the front-panel issue, due ≈ 14:45 MST
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
