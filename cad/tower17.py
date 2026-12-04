@@ -366,6 +366,16 @@ PEM_THREAD = {"S-M3-0": 2.27, "F-M4-2": 2.30}                          # F-M4-2:
 RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 0.5, 5.0, 7.0                       # ring tongue ⚠️ TE drawing unread; DIN 6797 J M4 (8 x 0.5); DIN 985 M4 nyloc (AF 7, m 5.0)
 TW3_T, TW3_R, BH3_K, BH3_R = 0.4, 3.0, 1.65, 2.85                        # DIN 6797 J M3 (6.0 x 0.4); ISO 7380 M3 button head (dk 5.7, k 1.65)
 BS3_L = {1: 4.0, 2: 5.0}                                                 # ISO 7380 M3 length by ring count: 1 ring M3 x 4, 2 rings M3 x 5 (one pair of bond screws)
+# Ring tongue thickness by ring, where it differs from RING_T (review-pebond2 MINOR 5): the PE splice ring crimps 4 x 18 AWG (3.3 mm2) and is a
+# 12-10 AWG #8 (M4) ring, Molex 19073-0132 (InsulKrimp, nylon, yellow): DigiKey 0190730132 lists 0.040 in = 1.02 mm ⚠️ Molex drawing not read.
+RING_TS = {"pe_ring_F1": 1.02}
+def ring_t(name):
+    return RING_TS.get(name, RING_T)
+def ring_stack(key):
+    """total ring-tongue thickness on bond stud / screw `key` (rings named in harness17.BOND_R order: F1, F2 on F; RA1, RA2 on RA; one elsewhere)."""
+    names = {"F": ["pe_ring_F1", "pe_ring_F2"], "RA": ["pe_ring_RA1", "pe_ring_RA2"]}.get(key, [f"pe_ring_{key}"] * BOND_RINGS[key])
+    assert len(names) == BOND_RINGS[key]
+    return sum(ring_t(n) for n in names)
 
 def bond_axes():
     """name -> (point on the sheet's inner face, inward unit normal, sheet thickness, stud length L or None for a clinch nut, ring base offset).
@@ -409,7 +419,7 @@ def bond_nuts():
     """front plate: internal-tooth washer + M4 nyloc on the stud, on its rings. Walls and rear plate: internal-tooth washer + M3 button head into the clinch nut."""
     out = {}
     for k, (c, n, t_, L, b) in bond_axes().items():
-        a = b + BOND_RINGS[k] * RING_T
+        a = b + ring_stack(k)
         if L is None:
             sl = BS3_L[BOND_RINGS[k]]
             tip = a + TW3_T - sl
@@ -1079,7 +1089,9 @@ def bms():
     p["bms_posts"] = Compound([hexz(x, y, Z_D2, Z_BMS, 5.0) - cyl_z(x, y, Z_D2 - 1, Z_BMS + 1, 1.45) for (x, y) in BMS_HOLE_XY])
     p["screws_bms_bot"] = Compound([cyl_z(x, y, Z_DECK2 - 2.0, Z_DECK2, 2.8) + cyl_z(x, y, Z_DECK2, Z_D2 + 6.0, 1.45) for (x, y) in BMS_HOLE_XY])
     lift = [0.8, 0.0, 0.0, 0.0]                                    # M3 chassis ring under the head at H201
-    p["screws_bms"] = Compound([cyl_z(x, y, Z_BMST + l, Z_BMST + 2.0 + l, 2.8) + cyl_z(x, y, Z_BMS - 6.0, Z_BMST + l, 1.45) for (x, y), l in zip(BMS_HOLE_XY, lift)])
+    _sc = [cyl_z(x, y, Z_BMST + l, Z_BMST + 2.0 + l, 2.8) + cyl_z(x, y, Z_BMS - 6.0, Z_BMST + l, 1.45) for (x, y), l in zip(BMS_HOLE_XY, lift)]
+    p["screws_bms"] = Compound(_sc[1:])                            # H202-H204 nylon, fitted on the bench with deck 2
+    p["screws_h201"] = _sc[0]                                       # H201 metal ISO 7380 M3 x 8 + the H2b chassis ring: fitted in the pack at step 9b (review-pebond2 M1)
     x0, x1, y0, y1 = BMS
     pcb = box(x0, x1, y0, y1, Z_BMS, Z_BMST)
     pcb = fillet(pcb.edges().filter_by(Axis.Z), 1.5)
@@ -1102,7 +1114,7 @@ def bms():
 
 # ======================= detail: sockets, hex nuts (cosmetic, no envelope change) =======================
 SOCKETS = {"screws_term": (1, 3.0, 1.8), "screws_tap": (1, 2.0, 1.2), "screws_deck1": (1, 2.5, 1.3), "screws_d2_top": (1, 2.5, 1.3), "screws_bay_top": (1, 2.5, 1.3),
-           "screws_bms": (1, 2.0, 1.2), "screws_hold": (-1, 2.5, 1.3), "screws_panel": (1, 1.5, 0.9), "screws_d2_bot": (-1, 2.5, 1.3), "screws_bay_bot": (-1, 2.5, 1.3)}
+           "screws_bms": (1, 2.0, 1.2), "screws_h201": (1, 2.0, 1.2), "screws_hold": (-1, 2.5, 1.3), "screws_panel": (1, 1.5, 0.9), "screws_d2_bot": (-1, 2.5, 1.3), "screws_bay_bot": (-1, 2.5, 1.3)}
 def socketize(comp, side, af, depth):
     """Hex socket + rounded rim on every vertical screw of a group."""
     out = []

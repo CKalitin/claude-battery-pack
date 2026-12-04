@@ -58,17 +58,19 @@ def hring(key, k, u, L=10.0, r_ring=4.2, hole=2.15, r_barrel=2.0, gap=0.2):
     c, n, _, _, b0 = t.bond_axes()[key]
     c, n, u = np.array(c, float), np.array(n, float), np.array(u, float) / np.linalg.norm(u)
     assert abs(float(u @ n)) < 1e-9
-    o = c + n * (b0 + k * t.RING_T)
+    nm_ = [r[0] for r in BOND_R[key]]
+    rt = t.ring_t(nm_[k])
+    o = c + n * (b0 + sum(t.ring_t(x) for x in nm_[:k]))
     loc = Plane(origin=tuple(o), x_dir=tuple(u), z_dir=tuple(n)).location
-    cu = cyl_z(0, 0, 0, t.RING_T, r_ring) + box(0, r_ring + 2.0, -2.5, 2.5, 0, t.RING_T) - cyl_z(0, 0, -1, t.RING_T + 1, hole)
-    zb = t.RING_T + r_barrel + gap
+    cu = cyl_z(0, 0, 0, rt, r_ring) + box(0, r_ring + 2.0, -2.5, 2.5, 0, rt) - cyl_z(0, 0, -1, rt + 1, hole)
+    zb = rt + r_barrel + gap
     bar = cyl_between((r_ring + 2.0, 0, zb), (L, 0, zb), r_barrel)
     return loc * cu, loc * bar, tuple(float(v) for v in (o + u * L + n * zb)), tuple(float(v) for v in u)
 
 S2 = math.sqrt(0.5)
 # PE bond rings (tower17 BOND_*): stud -> [(part, barrel part, tongue direction, L, barrel r)] from the sheet outward
 BOND_R = {"F": [("pe_ring_F1", "w_pe_barrel", (0, -1, 0), 13.0, 2.4), ("pe_ring_F2", "w_pe_brl_F2", (0, 0.26, -0.966), 10.0, 2.0)],
-          "RA": [("pe_ring_RA1", "w_pe_brl_RA1", (0, 1, 0), 11.0, 2.0), ("pe_ring_RA2", "w_pe_brl_RA2", (0, 0, -1), 10.0, 2.0)],
+          "RA": [("pe_ring_RA1", "w_pe_brl_RA1", (0, -1, 0), 11.0, 2.0), ("pe_ring_RA2", "w_pe_brl_RA2", (0, 0, -1), 10.0, 2.0)],
           "RB": [("pe_ring_RB", "w_pe_brl_RB", (0, 0, -1), 10.0, 2.0)],
           "BF": [("pe_ring_BF", "w_pe_brl_BF", (S2, 0, -S2), 10.0, 1.8)],
           "BR": [("pe_ring_BR", "w_pe_brl_BR", (-S2, 0, -S2), 10.0, 1.8)],
@@ -122,7 +124,7 @@ PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1)
 R2 = math.sqrt(0.5)
 DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
         "w_h2_bplus_a": (NY, NY, 4), "w_h2_load_a": (PX, NY, 4),
-        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, NY, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
+        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (NY, NY, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
         "w_a3_pe_in": (NY, PY, 4), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (PZ, PY, 3),

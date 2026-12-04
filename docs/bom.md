@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|
 | body_half_A (5052 .063, gloss red, 8 M4 taps) | 1 | 150.89 | 150.89 | v16.3 live quote + taps | ⚠️ |
 | body_half_B (5052 .063, gloss red, 6 M4 taps) | 1 | 141.45 | 141.45 | live SCS guest quote 2026-12-02 (D56 height): 10 bends, deburr, gloss red powder; 6 M4 taps NOT added ⚠️ | ✓ |
-| lid (5052 .063, 6 bends, gloss red, 4 clinch nuts) | 1 | 106.96 | 106.96 | v16.3 live quote + clinch nuts | ⚠️ |
+| lid (5052 .063, 6 bends, gloss red, 1 PEM FH-M3-10 PE stud; the 4 lid-screw clinch nuts are in the body walls, `pem_body_lid`) | 1 | 106.96 | 106.96 | v16.3 live quote + clinch nuts | ⚠️ |
 | plate_front (6061 .125, hole grid) | 1 | 211.58 | 211.58 | live SCS guest quote 2026-12-02 (D56 height), qty 1, no DFM warning seen | ✓ |
 | plate_rear (6061 .125, full grid) | 1 | 243.56 | 243.56 | live SCS guest quote 2026-12-02 (D56 height, 80 mm fan holes), qty 1; powder coat not added | ✓ |
 | module_endplate (6061 .313; feet, rail slots) | 2 | 54.83 | 109.66 | live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings | ✓ |

@@ -115,16 +115,17 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 Lengths from `cad/harness17_paths.json` (route of the modelled centre line); order = route + 50 mm service slack, rounded up to 10 (+150 mm loop on lid leads). Ring sizes are the stud thread: M3 ring = #4/#6 stud, M4 ring = #8 stud ⚠️ TE drawing (2-34108-2 family) not read.
 | ID | Lead | From → to | Ends | Route mm | Order mm |
 |---|---|---|---|---|---|
-| A3 | `w_a3_pe_in` | inlet PE flag → PE splice, which is the barrel of ring `pe_ring_F1` (M4 ring) on the front-plate FH-M4-12 stud (y 75, z 324) | inlet: PE FASTON flag; splice: M4 ring `pe_ring_F1`, one barrel, three tails (`w_a3_pe_in`, `w_a3_pe_out`, `w_a1_pe`) + `w_a3_pe_lid` | 47 + 150 | **250** |
+| A3 | `w_a3_pe_in` | inlet PE flag → PE splice, which is the barrel of ring `pe_ring_F1` (M4 ring) on the front-plate FH-M4-12 stud (y 75, z 324) | inlet: PE FASTON flag; splice: ring `pe_ring_F1` (M4 ring) = **Molex 19073-0132** (InsulKrimp nylon, yellow, 12–10 AWG, #8 / M4 stud, tongue 1.02 mm per DigiKey 0190730132 ⚠️ Molex drawing not read; 4 × 18 AWG = 3.3 mm² in the barrel, review-pebond2 MINOR 5), one barrel, three tails (`w_a3_pe_in`, `w_a3_pe_out`, `w_a1_pe`) + `w_a3_pe_lid` | 47 + 150 | **250** |
 | A3 | `w_a3_pe_out` | outlet ground (= inverter FG via A2) → PE splice (`pe_ring_F1`) | outlet: IDC ground; splice | 100 + 150 | **310** |
 | A3 | `w_a3_pe_lid` | PE splice → lid FH-M3-10 stud (167.5, 60) | splice; M3 ring on the lid stud | 11 + 150 | **220** |
 | A1 | `w_a1_pe` | charger C13 PE (A1 bundle breakout) → PE splice | in the A1 bundle; splice | 56 | **110** |
-| H2b | `w_h2b_chassis` | BMS H201 (M3 ring) → rear plate −y S-M3-0 bond nut, first ring `pe_ring_RA1` (M3 ring) | M3 ring / M3 ring; 22 AWG green/yellow | 77 | **130** |
+| H2b | `w_h2b_chassis` | BMS H201 (M3 ring) → rear plate −y S-M3-0 bond nut, first ring `pe_ring_RA1` (M3 ring), tongue toward −y (clear of the fan, review-pebond2) | M3 ring / M3 ring; 22 AWG green/yellow | 88 | **140** (was 130) |
 | A3 | `w_pe_bf` | body B front wall S-M3-0 nut (x 132, z 304), ring `pe_ring_BF` (M3 ring) → front-plate FH-M4-12 stud, second ring `pe_ring_F2` (M4 ring) | M3 ring / M4 ring | 46 | **100** |
 | A3 | `w_pe_la` | body A rear wall S-M3-0 nut (x −120, z 304), ring `pe_ring_AR` (M3 ring) → rear plate −y S-M3-0 nut, second ring `pe_ring_RA2` (M3 ring) | M3 ring / M3 ring | 66 | **120** |
 | A3 | `w_pe_lb` | body B rear wall S-M3-0 nut (x −124, z 304), ring `pe_ring_BR` (M3 ring) → rear plate +y S-M3-0 nut, ring `pe_ring_RB` (M3 ring) | M3 ring / M3 ring | 69 | **120** |
 
 - Torques at the rings: docs/torque.md (S-M3-0 0.4 N·m, FH-M4-12 1.5 N·m total, FH-M3-10 0.5 N·m ⚠️).
+- **Bend radius, H2b (review-pebond2, 2026-12-04):** with the RA1 ring tongue turned to −y the lead makes a U-turn at the ring; the routed centre line has R 1.8 mm (1.1 × OD). Build rule: dress the U-turn at ≥ 5.1 mm (3 × OD 1.7), using the 50 mm service slack ⚠️ not modelled.
 - **Bend radius exception (review-pebond MINOR 10):** the router gives `w_a3_pe_in` and `w_a3_pe_lid` bends under 3 × OD (2.9 mm OD) at the lid end. Both are lid leads: the model shows the lid-closed route without the 150 mm service loop, so the real bend is set when the loop is dressed at lid assembly. Rule for the build: dress both with ≥ 9 mm bend radius (3 × OD) and tie the loop; ⚠️ not modelled.
 - ⚠️ Conductor size not checked against the upstream protective device or a named standard (review note 12).
 <!-- /pe-bond-leads -->

@@ -38,33 +38,49 @@ PEM_LIMITS = {
     "S-M3-0": (None, 0.9, "PEM S/CLS datasheet, perf. table, 5052-H34, M2-M3 shank code 0: torque-out 0.9 N·m, pushout 280 N"),
     "FH-M4-12": (2.1, 2.9, "PEM FH-M4-12 product page, 1.6 mm aluminium: rec. nut torque 2.1, torque-out 2.9 N·m"),
     "F-M4-2": (0.58, None, "PEM F/F4 fdata p. F-5, M4 in 5052-H34: rec. 0.58 N·m, axial 1 kN (positive control only; not used)"),
-    "FH-M3-10": (None, 0.9, "⚠️ PEM FH-M3 page not read (pemnet refuses scripts): S-M3-0's torque-out taken as a floor until read"),
+    "FH-M3-10": (1.1, 1.7, "PEM FH-M3-10ZC product page, 1.6 mm aluminium: rec. nut torque 1.1, torque-out 1.7 N·m, pushout 600 N (read by review-pebond2, 2026-12-04)"),
 }
+# ISO 2320 first-assembly prevailing torque max for DIN 985 nylocs ⚠️ quoted from memory by review-pebond2 (standard not re-read): a nyloc joint's
+# Use torque (total, as read on the driver) must leave >= 0.3 N·m of clamping torque above it.
+NYLOC_PREV = {"M3": 0.43, "M4": 0.9}
+NYLOC_MIN_CLAMP = 0.3
+# Each PEM joint class has its own row in docs/torque.md, keyed by a tag `[joint:<key>]` (review-pebond2 MINOR 3: a shared "PEM S-M3-0" text let the
+# bond row go missing while the lid-screw row still matched). key -> (PEM SKU, thread, nyloc?)
+PEM_JOINTS = {"bond-clinch": ("S-M3-0", "M3", False), "bond-front-stud": ("FH-M4-12", "M4", True), "bond-lid-stud": ("FH-M3-10", "M3", True),
+              "lid-screws": ("S-M3-0", "M3", False)}
 import re
 def pem_limit(sku):
     rec, to, _ = PEM_LIMITS[sku]
     return min(x for x in (rec, 0.6 * to if to else None) if x is not None)
 def pem_torque(lines=None):
-    """Every torque.md table row tagged "PEM <SKU>": its Use torque (5th column, first N·m number) must be <= min(rec, 0.6 x torque-out); every bond SKU
-    in tower17.BOND_SKU plus the lid FH-M3-10 must have a row. Positive control: the old row 20 ("PE lug (rear plate) ... 1.2 N·m") tagged F-M4-2 must FAIL."""
+    """Every torque.md row tagged `[joint:<key>]` (PEM_JOINTS): its Use torque (4th column, first N·m number) must be <= min(rec, 0.6 x torque-out) of
+    the joint's own SKU, the SKU's PEM source must have been read (a ⚠️ source FAILS), and a nyloc joint must leave >= NYLOC_MIN_CLAMP above the
+    nyloc's prevailing torque. Every joint key is required once, and every bond SKU in tower17.BOND_SKU must belong to a required bond key.
+    Positive controls (pem_checks): the old row 20 (1.2 N·m on the bond clinch nuts) -> FAIL; the bond-clinch row deleted (review-pebond2 P2) -> FAIL;
+    lid stud at 0.5 N·m (nyloc clamp 0.07) -> FAIL."""
     import tower17 as t
     if lines is None:
         lines = open(os.path.join(HERE, "..", "docs", "torque.md")).read().split("\n")
-    bad, seen, out = 0, set(), []
+    bad, seen, out = 0, collections.Counter(), []
     for l in lines:
         if not l.startswith("|"): continue
         c = [x.strip() for x in l.strip().strip("|").split("|")]
-        for sku in PEM_LIMITS:
-            if f"PEM {sku}" in l and len(c) >= 4:
-                m = re.search(r"([0-9.]+)\s*N·m", c[3])
-                use = float(m.group(1)) if m else None
-                lim = pem_limit(sku); seen.add(sku)
-                ok = use is not None and use <= lim + 1e-9
-                bad += not ok
-                out.append(f"  torque {sku}: use {use} N·m vs PEM limit {lim:.2f} ({c[0][:50]}) {'OK' if ok else 'FAIL'}")
-    need = set(t.BOND_SKU.values()) | {"FH-M3-10"}
-    for sku in sorted(need - seen):
-        bad += 1; out.append(f"  torque {sku}: no torque.md row tagged 'PEM {sku}' FAIL")
+        for key, (sku, th, nyl) in PEM_JOINTS.items():
+            if f"[joint:{key}]" not in l or len(c) < 4: continue
+            seen[key] += 1
+            m = re.search(r"([0-9.]+)\s*N·m", c[3])
+            use = float(m.group(1)) if m else None
+            lim = pem_limit(sku); src = PEM_LIMITS[sku][2]
+            lo = NYLOC_PREV[th] + NYLOC_MIN_CLAMP if nyl else 0.0
+            ok = use is not None and lo - 1e-9 <= use <= lim + 1e-9 and not src.startswith("⚠️") and f"PEM {sku}" in l
+            bad += not ok
+            out.append(f"  torque [{key}] {sku}: use {use} N·m, allowed {lo:.2f}-{lim:.2f}" + (" (nyloc prevailing max + 0.3)" if nyl else "") + f" {'OK' if ok else 'FAIL'}")
+    for key in PEM_JOINTS:
+        if seen[key] != 1:
+            bad += 1; out.append(f"  torque [{key}]: {seen[key]} rows tagged [joint:{key}] (need exactly 1) FAIL")
+    for k, sku in t.BOND_SKU.items():
+        if not any(v[0] == sku and kk.startswith("bond") for kk, v in PEM_JOINTS.items()):
+            bad += 1; out.append(f"  torque: bond {k} ({sku}) has no bond joint key FAIL")
     return bad, out
 def pem_engagement():
     """Bond screw engagement from PEM thread length (tower17.bond_screw_ok); positive control = the old F-M4-2 rear joint."""
@@ -72,7 +88,7 @@ def pem_engagement():
     out, bad = [], 0
     for k, (c, n, t_, L, b) in t.bond_axes().items():
         if L is not None: continue
-        a = b + t.BOND_RINGS[k] * t.RING_T; sl = t.BS3_L[t.BOND_RINGS[k]]; tip = a + t.TW3_T - sl
+        a = b + t.ring_stack(k); sl = t.BS3_L[t.BOND_RINGS[k]]; tip = a + t.TW3_T - sl
         ok, eng = t.bond_screw_ok(t.BOND_SKU[k], 0.0, b - tip, tip, t_)
         # one length longer by mistake (M3 x 6 is in the kit, S4): how far the tip stands out of the outer face
         out.append(f"  engagement {k} ({t.BOND_SKU[k]}, M3 x {sl:.0f}): {eng:.2f} of {t.PEM_THREAD[t.BOND_SKU[k]]} mm, tip {tip + t_:.2f} inside the outer face; "
@@ -83,10 +99,12 @@ def pem_engagement():
     bad += okp
     return bad, out
 def pe_harness_docs(text=None):
-    """review-pebond M3: every PE / bond lead routed in harness17_paths.json (w_pe_*, w_a3_pe_*, w_a1_pe, w_h2b*) must be named in a docs/harnesses.md
-    table row, and every bond ring (harness17.BOND_R) must be named in a row that gives its stud size (M3 / M4). Positive control: the doc with
-    "w_pe_bf" removed must FAIL."""
-    import json, harness17 as h
+    """review-pebond M3 / pebond2 MINOR 3: every PE / bond lead routed in harness17_paths.json (w_pe_*, w_a3_pe_*, w_a1_pe, w_h2b*) must be named in a
+    docs/harnesses.md table row, and every bond ring (harness17.BOND_R) must be written "`<ring>` (M3 ring)" / "(M4 ring)" with the size taken from
+    the model's hardware on that joint (tower17.BOND_SKU: FH-M4 -> M4, S-M3 -> M3), never a different size anywhere. The splice ring pe_ring_F1 must
+    also name its part (Molex 19073-0132). Positive controls (pem_checks): w_pe_bf row removed; "(M3 ring)" after pe_ring_RB deleted (P8); pe_ring_RB
+    written "(M4 ring)" (P9); all must FAIL."""
+    import json, harness17 as h, tower17 as t
     if text is None:
         text = open(os.path.join(HERE, "..", "docs", "harnesses.md")).read()
     rows = [l for l in text.split("\n") if l.startswith("|")]
@@ -95,24 +113,40 @@ def pe_harness_docs(text=None):
     for k in leads:
         ok = any(f"`{k}`" in r for r in rows); bad += not ok
         out.append(f"  harness row for {k}: {'OK' if ok else 'FAIL (no harnesses.md row names it)'}")
-    for rings in h.BOND_R.values():
+    for key, rings in h.BOND_R.items():
+        size = "M4" if t.BOND_SKU[key].startswith("FH-M4") else "M3"
         for nm, *_ in rings:
-            ok = any(f"`{nm}`" in r and re.search(r"M[34] ring", r) for r in rows); bad += not ok
-            out.append(f"  ring size for {nm}: {'OK' if ok else 'FAIL (no row names it with an M3 / M4 ring)'}")
+            right = any(f"`{nm}` ({size} ring)" in r for r in rows)
+            wrong = [m for r in rows for m in re.findall(rf"`{nm}` \((M\d) ring\)", r) if m != size]
+            ok = right and not wrong; bad += not ok
+            out.append(f"  ring size for {nm}: model {t.BOND_SKU[key]} -> {size}; " + ("OK" if ok else f"FAIL ({'not written' if not right else 'also written as ' + ', '.join(wrong)})"))
+    ok = any("`pe_ring_F1`" in r and "19073-0132" in r for r in rows); bad += not ok
+    out.append(f"  splice ring part named (Molex 19073-0132, 12-10 AWG M4): {'OK' if ok else 'FAIL'}")
     return bad, out
 def pem_checks():
     b1, o1 = pem_torque(); b2, o2 = pem_engagement()
-    planted = ["| PE lug (rear plate, safety) (PEM F-M4-2) | M4 | – | **1.2 N·m** ⚠️ | old row 20 |"]
-    bp, _ = pem_torque(planted + open(os.path.join(HERE, "..", "docs", "torque.md")).read().split("\n"))
-    o1.append(f"  positive control: old row 20 (1.2 N·m on an F-M4-2) planted -> {'rejected (expected)' if bp > b1 else 'accepted: CHECK BROKEN, FAIL'}")
-    print("--- PEM bond joints: torque.md vs PEM ratings, engagement vs PEM thread length (review-pebond M1, M2)")
+    tq = open(os.path.join(HERE, "..", "docs", "torque.md")).read().split("\n")
+    pcs = []
+    planted = [l.replace("**0.4 N·m**", "**1.2 N·m**") if "[joint:bond-clinch]" in l else l for l in tq]
+    pcs.append(("bond clinch row at 1.2 N·m (old row 20)", pem_torque(planted)[0] > b1))
+    pcs.append(("bond clinch row deleted, lid-screw row kept (P2)", pem_torque([l for l in tq if "[joint:bond-clinch]" not in l])[0] > b1))
+    pcs.append(("lid stud at 0.5 N·m (nyloc clamp 0.07)", pem_torque([l.replace("**0.9 N·m total", "**0.5 N·m total") if "[joint:bond-lid-stud]" in l else l for l in tq])[0] > b1))
+    for nm, r in pcs:
+        o1.append(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
+    print("--- PEM bond joints: torque.md vs PEM ratings, engagement vs PEM thread length (review-pebond M1, M2; pebond2 MINOR 2, 3)")
     print("\n".join(o1 + o2))
     b3, o3 = pe_harness_docs()
     doc = open(os.path.join(HERE, "..", "docs", "harnesses.md")).read()
-    bpp, _ = pe_harness_docs(doc.replace("`w_pe_bf`", "w_pe_bf"))
-    o3.append(f"  positive control: harnesses.md without the w_pe_bf row -> {'rejected (expected)' if bpp > b3 else 'accepted: CHECK BROKEN, FAIL'}")
+    hp = [("harnesses.md without the w_pe_bf row", doc.replace("`w_pe_bf`", "w_pe_bf")),
+          ("P8: '(M3 ring)' after pe_ring_RB removed", doc.replace("`pe_ring_RB` (M3 ring)", "`pe_ring_RB`")),
+          ("P9: pe_ring_RB written as an M4 ring", doc.replace("`pe_ring_RB` (M3 ring)", "`pe_ring_RB` (M4 ring)")),
+          ("splice ring part number removed", doc.replace("19073-0132", "ring"))]
+    for nm, d in hp:
+        r = pe_harness_docs(d)[0] > b3
+        pcs.append((nm, r))
+        o3.append(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     print("\n".join(o3))
-    bad = b1 + b2 + b3 + (bp <= b1) + (bpp <= b3)
+    bad = b1 + b2 + b3 + sum(not r for _, r in pcs)
     print("PEM bond joints:", "PASS" if not bad else f"FAIL ({bad})")
     return bad
 
