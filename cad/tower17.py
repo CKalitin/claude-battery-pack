@@ -1064,7 +1064,7 @@ def fan():
     return f
 
 def fan_screws():
-    """4 thread-forming fan screws (M5 x 10 pan head ⚠️ exact part not chosen) from OUTSIDE through Ø5.5 plate holes into the fan's own Ø4.3 holes:
+    """4 thread-forming fan screws (McMaster 99461A977, M5 x 10 pan head for plastic; head Ø8.8 x 3.32, modelled Ø9.0 x 2.5) from OUTSIDE through Ø6.0 plate holes into the fan's own Ø4.5 holes:
     no taps, no nuts; from inside the charger is 24 mm away, so a driver cannot reach. Shank modelled at Ø4.2 (the thread forms into the fan's plastic)."""
     xo = XR - PT
     return Compound([cyl_x(xo - 2.5, xo, y, z, 4.5) + cyl_x(xo, XR + 7.0, y, z, 2.1) for (y, z) in FAN_SCREW_YZ])
