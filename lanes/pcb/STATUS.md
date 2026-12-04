@@ -3,6 +3,7 @@
 Current task: DEADLINE 22:00 MST: PCB-23 BMS stocked-parts plan (helper; U301 lead LMR604205 at LCSC); PCB-22 Zep emailed, waiting on him
 Blockers: none
 Next step: reask PCB-22/23 with the stock plan + Zep email (reviewed); flex when NextPCB clears review; 18:00 MST report to ops
+Idle-ok: waiting on helper pcb-PCB-23-stocked-parts (U301 sub check), Zep (sponsorship on orders), PCBWay audit; until the helper reports (~20:30 UTC) or 01:00 UTC ops report
 
 Last result: 19:24 UTC: Zep email sent (order numbers, Chris-approved text); flex ASA14 verified mail (Dec 3 21:31); Liam: will reply after PCBWay review
 
