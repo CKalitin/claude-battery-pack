@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: none active; hero render posted (MB-25)
-Blockers: Chris: place the TRC order for the NTS-400P-112 (MB-6, link in thread)
+Blockers: none (waiting: TRC tracking #WEB54563, Docan tracking)
 Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
 Last result: Blender hero render, Matte Black plates, posted MB-25
 
