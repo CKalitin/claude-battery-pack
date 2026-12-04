@@ -142,7 +142,7 @@ def shot(fname, title, rules, only=None, hide=(), view=(1.0, -1.2, 0.8), zoom=1.
 FULL = {
     "lid": {"t": (0, 0, 470)}, "pem_lid": {"t": (0, 0, 470)}, "screws_lid": {"s": (1, 0.35, 0), "t": (0, 0, 470)},
     "panel_": {"t": (0, 0, 580)}, "screws_panel": {"t": (0, 0, 630)},
-    "plate_front": {"t": (230, 0, 0)}, "screws_f": {"t": (290, 0, 0)}, "pipe_f": {"t": (230, 0, 0)}, "feet_f": {"t": (230, 0, 0)},
+    "plate_front": {"t": (230, 0, 0)}, "screws_f": {"t": (290, 0, 0)}, "feet_f": {"t": (230, 0, 0)},
     "diffuser_f": {"t": (175, 0, 0)}, "ledboard_f": {"t": (130, 0, 0)},
     "plate_rear": {"t": (-230, 0, 0)}, "screws_r": {"t": (-290, 0, 0)}, "screws_fan": {"t": (-290, 0, 0)},
     "feet_r": {"t": (-230, 0, 0)}, "fan_": {"t": (-140, 0, 0)},
@@ -166,13 +166,13 @@ shot("x01_full.png", "Full exploded view: every part", FULL, hide=("cable_",), v
 # ---------------------------------------------------------------- 2. enclosure
 ENC = {
     "lid": {"t": (0, 0, 170)}, "pem_lid": {"t": (0, 0, 120)}, "screws_lid": {"s": (1, 0.6, 0), "t": (0, 0, 120)},
-    "plate_front": {"t": (160, 0, 0)}, "screws_f": {"t": (215, 0, 0)}, "pipe_f": {"t": (190, 0, 0)}, "feet_f": {"t": (160, 0, -20)},
+    "plate_front": {"t": (160, 0, 0)}, "screws_f": {"t": (215, 0, 0)}, "feet_f": {"t": (160, 0, -20)},
     "plate_rear": {"t": (-160, 0, 0)}, "screws_r": {"t": (-215, 0, 0)}, "screws_fan": {"t": (-215, 0, 0)},
     "feet_r": {"t": (-160, 0, -20)}, "pem_tab_f": {"t": (-25, 0, 0)}, "pem_tab_r": {"t": (25, 0, 0)},
     "int_liner": {"t": (0, 0, 0)}, "screws_hold": {"t": (0, 0, -70)},
 }
 shot("x02_enclosure.png", "Enclosure: U body, lid, end plates, tabs, PEM nuts, every screw", ENC,
-     only=("u_body", "lid", "pem_", "screws_lid", "plate_", "screws_f", "screws_r", "screws_fan", "pipe_f", "feet_", "tabs_",
+     only=("u_body", "lid", "pem_", "screws_lid", "plate_", "screws_f", "screws_r", "screws_fan", "feet_", "tabs_",
            "screws_hold"), view=(1.0, -1.1, 0.7), zoom=1.15,
      labels={"lid": ("Lid, 1.6 mm 5052, joggle lip", 8, (0.3, 0, 1)), "pem_lid": ("4x M3 PEM nuts in lid lip", -6, (0.8, 0, 0)),
              "screws_lid": ("4x M3 red pan heads", 0, (0.2, 0, 0)), "plate_front": ("Front plate: LED matrix", 8, (1, 0, 1)),
@@ -182,14 +182,13 @@ shot("x02_enclosure.png", "Enclosure: U body, lid, end plates, tabs, PEM nuts, e
              "screws_hold": ("4x M4 module hold-down", -10, (0.5, 0, 0)), "feet_f": ("EPDM feet", -8, (0.5, 0, 0))})
 
 # ---------------------------------------------------------------- 3. front stack
-FR = {"plate_front": {"t": (90, 0, 0)}, "screws_f": {"t": (140, 0, 0)}, "pipe_f": {"t": (115, 0, 0)},
+FR = {"plate_front": {"t": (90, 0, 0)}, "screws_f": {"t": (140, 0, 0)},
       "diffuser_f": {"t": (55, 0, 0)}, "ledboard_f": {"t": (25, 0, 0)}, "pem_tab_f": {"t": (-14, 0, 0)},
       "feet_f": {"t": (90, 0, -12)}}
-shot("x03_front_stack.png", "Front stack: plate, charge pipe, diffuser, LED board, tabs", FR,
-     only=("plate_front", "screws_f", "pipe_f", "diffuser_f", "ledboard_f", "tabs_f", "pem_tab_f", "feet_f"),
+shot("x03_front_stack.png", "Front stack: plate (charge slot over the top pixel row), diffuser, LED board, tabs", FR,
+     only=("plate_front", "screws_f", "diffuser_f", "ledboard_f", "tabs_f", "pem_tab_f", "feet_f"),
      view=(1.0, -1.6, 0.5), zoom=1.05,
      labels={"plate_front": ("Front plate, 21x25 holes, 7.78 mm pitch", 8, (0.5, 0, 1)),
-             "pipe_f": ("10-seg charge light pipe", 6, (0.5, 0, 1)),
              "diffuser_f": ("2 mm opal diffuser", 0, (0.5, 0, 0.82)), "ledboard_f": ("LED board, 427 LEDs", 0, (0.5, 0, 0.6)),
              "tabs_f": ("U body tabs (bent)", 0, (0.5, 0, 0.38)), "pem_tab_f": ("M4 PEM nuts", 0, (0.5, 0, 0.15)),
              "screws_f": ("7x M4 button heads", -12, (0.5, 0, 0))})
@@ -276,5 +275,5 @@ shot("x09_wiring.png", "Wiring: every cable run to its terminal", WR,
 
 # ---------------------------------------------------------------- 10. module + electronics, shell removed, nothing exploded
 shot("x10_internals_assembled.png", "Internals assembled, shell removed", {},
-     hide=("u_body", "lid", "pem_", "screws_lid", "plate_", "screws_f", "screws_r", "pipe_f", "feet_", "tabs_", "int_liner",
+     hide=("u_body", "lid", "pem_", "screws_lid", "plate_", "screws_f", "screws_r", "feet_", "tabs_", "int_liner",
            "diffuser", "ledboard", "panel_", "screws_panel"), view=(-0.9, -1.1, 0.7), zoom=1.2)

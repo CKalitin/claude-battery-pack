@@ -16,7 +16,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on pe_nut_BR on the loose body_half_B: clear
     Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on pe_nut_AR on the loose body_half_A: clear
     parked lead w_h2b passed by bus_pack_neg, cell_1, g10_floor, g10_spacers, module_endplates, mylar_cap, rodnuts (484 mm3): H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b
-    parked lead w_pe_bf passed by g10_floor, module_endplates, rodnuts (84 mm3): w_pe_bf (18 AWG, cut 110): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 32.55 mm in front of the tab, until step 4; then it is dressed into its modelled final route: a wide loop down the wall band (lowest z ~271), under the outlet's footprint (z <= 298, the lid and outlet come later) and up the 4 mm gap between the outlet and the LED board to the barrel (min bend >= 3 x OD, review-pebond5 M2)
+    parked lead w_pe_bf passed by g10_floor, module_endplates, rodnuts (83 mm3): w_pe_bf (18 AWG, cut 110): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 32.55 mm in front of the tab, until step 4; then it is dressed into its modelled final route: a wide loop down the wall band (lowest z ~271), under the outlet's footprint (z <= 298, the lid and outlet come later) and up the 4 mm gap between the outlet and the LED board to the barrel (min bend >= 3 x OD, review-pebond5 M2)
     parked lead w_pe_la passed by bus_pack_neg, g10_floor, module_endplates (78 mm3): rear PE jumper -y (18 AWG, 120 mm): spans the 32.55 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10
     parked lead w_pe_lb passed by g10_floor, module_endplates, rodnuts (107 mm3): rear PE jumper +y (18 AWG, 120 mm): as w_pe_la, taped in the +y corner (slab tape_pe_lb) UNDER the flex tail until step 10, then pressed into its route
 [1 pack module (bench) lowered into the body] 28 parts; sweep 360 mm: CLEAR  (serrated-flange bolts (DIN 6921, M8 node A, M10 5191) up through the two strap flanges before the straps go on; epoxy bead in the hex pockets on the bench; the two flange bolts: Kapton until the nuts are on)
@@ -47,11 +47,11 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [2b C13 into the charger (slides in along -x after the deck-1 screws)] 1 parts; sweep 360 mm: CLEAR
     supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
     parked lead w_pe_bf passed by diffuser_f, ledboard_f (21 mm3): w_pe_bf (18 AWG, cut 110): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 32.55 mm in front of the tab, until step 4; then it is dressed into its modelled final route: a wide loop down the wall band (lowest z ~271), under the outlet's footprint (z <= 298, the lid and outlet come later) and up the 4 mm gap between the outlet and the LED board to the barrel (min bend >= 3 x OD, review-pebond5 M2)
-[3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front] 6 parts; sweep 360 mm: CLEAR  (front plate still off)
+[3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front] 5 parts; sweep 360 mm: CLEAR  (front plate still off)
     supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
     nut driver 6 mm x 30 mm along +x on screws_panelmount: clear
     deflect (reviewed): w_pe_brl_F2 passes w_pe_bf (0.08 mm3): the lead is crimped in this barrel and rides with it while the front plate slides on at step 4 (the routed centre line overlaps the barrel mouth by < 0.1 mm3)
-[4 front plate + light pipe (off its parking spacers, slides 32.55 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 (Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)] 9 parts; sweep 40 mm: CLEAR
+[4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 (Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)] 8 parts; sweep 40 mm: CLEAR
     positive control: w_pe_bf front-ring barrel at the old tongue angle swept with the plate -> rejected (expected: body_half_B 18.3 mm3)
     w_pe_bf F2 barrel at 35 deg (README range end) swept with the plate: clear
     w_pe_bf F2 barrel at 45 deg (README range end) swept with the plate: clear
@@ -71,7 +71,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [8 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut] 7 parts; sweep 200 mm: CLEAR
     socket 23.5 mm on nut_5191_m10: clear
     deflect (reviewed): deck2 passes flex_ccs (149.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
-    deflect (reviewed): deck2 passes w_p1a (1220.3 mm3): P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30
+    deflect (reviewed): deck2 passes w_p1a (1216.8 mm3): P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30
     deflect (reviewed): bms_pcb passes flex_ccs (8.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): bms_hdr_j1 passes flex_ccs (8.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): plug_relay_86 passes flex_ccs (10.3 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
@@ -83,19 +83,22 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on screws_h201 in place: clear
 [10 80 mm fan held against the rear wall; 4 fan screws from outside] 1 parts; sweep 120 mm: CLEAR
     nut driver 8 mm x 50 mm along -x on screws_fan: clear
+[10b antenna pigtail (Linx CSI-RGFB-300-UFFR): from inside, thread out through the rear Ø8.3 hole in its 2 Keystone 7687 nylon shoulder washers, nut outside (8 mm wrench, 7-10 in-lb); ohmmeter jack-to-plate OPEN (coax shield = pack-, chassis floats). Not at the bench step: its 18 mm inward tail sits in the path of deck 1, the shunt bar and the deck-1 screw driver (run 2026-12-04). Inside: inner washer + jack] 2 parts; sweep 25 mm: CLEAR
+[10c antenna jack, outside: outer nylon shoulder washer over the thread, nut, 8 mm wrench] 2 parts; sweep 30 mm: CLEAR
 [12 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B] 6 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_2151_chg: clear
 [13 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeB: clear
     socket 18.0 mm on nut_2151_inv: clear
-    deflect (reviewed): plug_j2 passes w_p4 (4.9 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
-    deflect (reviewed): plug_j2 passes w_p4 (4.9 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
-[14 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 22 parts; sweep 80 mm: CLEAR
+    deflect (reviewed): plug_j2 passes w_p4 (7.5 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
+    deflect (reviewed): plug_j2 passes w_p4 (7.5 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
+[14 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna coax (untaped from the rear plate, routed under the lid, U.FL pressed onto the ESP32 once)] 22 parts; sweep 80 mm: CLEAR
 [15 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 7 parts; sweep 150 mm: CLEAR
     socket 15.0 mm on nut_foot: clear
     socket 18.0 mm on nut_strap_top: clear
 [16 bench bond test (every PE joint was fitted at 0 / 0b / 4); any PE part left over lands here] 0 parts; sweep 80 mm: CLEAR
 [17 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close] 16 parts; sweep 120 mm: CLEAR  (unplug J8 first if the lid has to leave the bench)
+[18 antenna (Linx ANT-2.4-LCW-RPS) screwed onto the rear RP-SMA jack by hand (7-10 in-lb), folded up] 1 parts; sweep 40 mm: CLEAR
     positive control: Wiha on RB in the final state -> rejected (expected; bms_esp32, bms_hdr_j6, bms_hdr_j7, bms_pcb, bms_usbc, inverter_nts400p, plug_j6, plug_j7, tie_w_h3_cn301, tie_w_h3_relay); Wiha on BR in the joined shell -> rejected (expected)
 [service] lid off (lid, its connectors and leads beside the pack): each MRBF fuse lifts 150 mm after only its own nut, lug and leads move
     bs5191_fuse_0 (moved: strap_main, nut_strap_top, nut_foot, ring_pos_bplus, w_ring_bplus, w_h2_bplus): CLEAR
@@ -104,4 +107,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(391 s)
+(325 s)

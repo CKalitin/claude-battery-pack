@@ -104,10 +104,10 @@ def main(rounds=5):
     h.PATHS = {}                                       # waypoints, not old splines
     W = h.routes(); t0 = time.time()
     f = os.path.join(HERE, "out_tower17", "sdf.npy")
-    d = np.load(f) if os.environ.get('SDF_CACHE') and os.path.exists(f) else obstacle_field(("w_", "antenna", "tie_"))
+    d = np.load(f) if os.environ.get('SDF_CACHE') and os.path.exists(f) else obstacle_field(("w_", "tie_"))
     np.save(f, d); F = Field(d); print(f"field {d.shape} in {time.time() - t0:.0f} s", flush=True)
-    fk = f.replace('sdf', 'sdf_k'); dk = np.load(fk) if os.environ.get('SDF_CACHE') and os.path.exists(fk) else obstacle_field(("w_", "antenna", "tie_"), zones=KEEPOUT); np.save(fk, dk); FK = Field(dk)
-    f2 = f.replace('sdf', 'sdf_cu'); d2_ = np.load(f2) if os.environ.get('SDF_CACHE') and os.path.exists(f2) else obstacle_field(('w_', 'antenna', 'tie_'), COPPER); np.save(f2, d2_); F2 = Field(d2_)
+    fk = f.replace('sdf', 'sdf_k'); dk = np.load(fk) if os.environ.get('SDF_CACHE') and os.path.exists(fk) else obstacle_field(("w_", "tie_"), zones=KEEPOUT); np.save(fk, dk); FK = Field(dk)
+    f2 = f.replace('sdf', 'sdf_cu'); d2_ = np.load(f2) if os.environ.get('SDF_CACHE') and os.path.exists(f2) else obstacle_field(('w_', 'tie_'), COPPER); np.save(f2, d2_); F2 = Field(d2_)
     P, L0s = {}, {}
     for n, w in W.items():
         p = raw(w["pts"]) if n in RAW else resample(w["pts"]); P[n] = p

@@ -50,14 +50,14 @@
    "label": "plate_front (5052 .125, hole grid, black powder coat, 1 FH-M4-12 PE stud)",
    "qty": 1,
    "p16": 215.15,
-   "f": 1.03,
+   "f": 1.02,
    "each": 215.15,
    "total": 215.15,
    "note": "live SCS cart 2026-12-04 (v17b_plate_front): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning",
    "ok": "\u2713",
    "w": 190.0,
    "h": 420.6,
-   "cut": 11161.0,
+   "cut": 10829.0,
    "bends": 0
   },
   {
@@ -65,14 +65,14 @@
    "label": "plate_rear (5052 .125, full grid, black powder coat, 2 S-M3-0 clinch nuts)",
    "qty": 1,
    "p16": 241.93,
-   "f": 1.04,
+   "f": 1.03,
    "each": 241.93,
    "total": 241.93,
    "note": "live SCS cart 2026-12-04 (v17b_plate_rear): Matte Black (MB-22), 2 S-M3-0 install DOWN (head on the inner face), \u00d86.0 fan holes, no DFM warning",
    "ok": "\u2713",
    "w": 190.0,
    "h": 420.6,
-   "cut": 13040.0,
+   "cut": 12991.0,
    "bends": 0
   },
   {
@@ -140,14 +140,14 @@
    "label": "deck2 (G10 .125)",
    "qty": 1,
    "p16": 111.58,
-   "f": 1.09,
+   "f": 1.08,
    "each": 111.58,
    "total": 111.58,
    "note": "live SCS cart 2026-12-04, no DFM warning",
    "ok": "\u2713",
    "w": 269.5,
    "h": 113.0,
-   "cut": 1009.0,
+   "cut": 989.0,
    "bends": 0
   },
   {
@@ -314,24 +314,9 @@
    "h": 264.9,
    "cut": 979.0,
    "bends": 0
-  },
-  {
-   "key": "pipe_f",
-   "label": "pipe_f (clear acrylic .118)",
-   "qty": 1,
-   "p16": 2.0,
-   "f": 1.0,
-   "each": 2.0,
-   "total": 2.0,
-   "note": "live SCS cart 2026-12-04",
-   "ok": "\u2713",
-   "w": 8.8,
-   "h": 154.6,
-   "cut": 327.0,
-   "bends": 0
   }
  ],
- "total": 1918.1100000000001,
- "total_area": 1918.1100000000001,
- "total_cut": 1918.1100000000001
+ "total": 1916.1100000000001,
+ "total_area": 1916.1100000000001,
+ "total_cut": 1916.1100000000001
 }

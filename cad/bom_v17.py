@@ -44,7 +44,7 @@ def v16_flats():
     out["module_endplate"] = sec(t5.module_endplates()[0].solids()[0], "x")
     out["g10_floor"] = sec(t5.g10_floor(), "z"); out["g10_frame"] = sec(t5.g10_frame(), "z")
     out["tray1"] = sec(t5.tray1(), "z"); out["tray2"] = sec(t5.tray2(), "z")
-    out["diffuser_f"] = sec(t5.diffuser(), "x"); out["pipe_f"] = sec(t5.light_pipe(), "z")
+    out["diffuser_f"] = sec(t5.diffuser(), "x")
     out["mylar_top"] = sec(t5.g10_top(), "z"); out["mylar_spacer"] = sec(t5.spacers().solids()[0], "x")
     bars = t5.busbars()
     out["bus_ABC"] = sec(bars["A"], "z")
@@ -79,7 +79,6 @@ PARTS = [
     ("bus_mod_in", "bus_mod_in (Cu .125, in-bar)", 1, "bus_mod_in", 12.63, "live SCS cart 2026-12-04"),
     ("strap_main", "strap_main (Cu .125, 2 bends)", 1, "strap_main", 33.11, "live SCS cart 2026-12-04: bent Z (90 up at y 3.3, 90 down at y 28.6), deburr"),
     ("diffuser_f", "diffuser_f (white acrylic .118)", 1, "diffuser_f", 16.60, "live SCS cart 2026-12-04"),
-    ("pipe_f", "pipe_f (clear acrylic .118)", 1, "pipe_f", 2.00, "live SCS cart 2026-12-04"),
 ]
 FLOOR = 5.0
 UNCHANGED = tuple(p[0] for p in PARTS)   # live prices or identical to the v16.3 parts: quote stands

@@ -27,8 +27,7 @@
 | bus_mod_in (Cu .125, in-bar) | 1 | 12.63 | 12.63 | live SCS cart 2026-12-04 | ✓ |
 | strap_main (Cu .125, 2 bends) | 1 | 33.11 | 33.11 | live SCS cart 2026-12-04: bent Z (90 up at y 3.3, 90 down at y 28.6), deburr | ✓ |
 | diffuser_f (white acrylic .118) | 1 | 16.60 | 16.60 | live SCS cart 2026-12-04 | ✓ |
-| pipe_f (clear acrylic .118) | 1 | 2.00 | 2.00 | live SCS cart 2026-12-04 | ✓ |
-| **SCS subtotal** | | | **1,918.11** | cap 2,000; every line is the live cart of 2026-12-04 (bus_A qty 3 from the 3 Dec quote ⚠️); shipping and tax extra | |
+| **SCS subtotal** | | | **1,916.11** | cap 2,000; every line is the live cart of 2026-12-04 (bus_A qty 3 from the 3 Dec quote ⚠️); MB-34 option C: pipe_f (2.00) deleted; plate_front / plate_rear changed (C2: 596 holes + charge slot on row 33, node (32,1) dropped; rear: 1 antenna hole, 5 grid holes fewer) and **not re-quoted ⚠️**; shipping and tax extra | |
 
 ## 2. Bought parts (catalog)
 
@@ -49,7 +48,7 @@
 | P13 | Lid: Schurter 6100-3 3-144-633 C14 inlet (inside-mounted, solder terminals; supplied soldered in the vendor lid harness), Qualtek 739W-X2/45 NEMA 5-15R (IDC), E-Switch PV1F240SS button, PEM FH-M3-10 (SCS) | 1 | 16.46 | 16.46 | DigiKey 2026-12-03 (2.73 + 1.79 + 10.19 + 1.41 ⚠️ button est.) | ✓ |
 | P14 | L-com ACPWRC-C13LR right-angle C13 (charger lead) | 1 | 28.09 | 28.09 | l-com (2026-11-25) | ✓ |
 | P15 | Wall cord NEMA 5-15P to C13 (into the lid inlet), 18 AWG SJT ≥ 10 A, 2 m | 1 | 8.00 | 8.00 | any UL-listed cord ⚠️ MPN not chosen | ⚠️ |
-| P16 | Wi-Fi antenna (flex, behind the light pipe) + U.FL pigtail ≥ 250 mm | 1 | 10.00 | 10.00 | not chosen (docs/harnesses.md H7) | ⚠️ |
+| P16 | External Wi-Fi antenna (MB-34): TE Linx **ANT-2.4-LCW-RPS** (DigiKey ANT-2.4-LCW-RPS-ND, CAD 5.95) + bulkhead pigtail **CSI-RGFB-300-UFFR** (U.FL → RP-SMA jack, 300 mm; CSI-RGFB-300-UFFR-ND, CAD 9.56) + **2 × Keystone 7687** nylon shoulder washers (CAD 0.28 each; insulate the jack from the chassis) | 1 | 11.60 | 11.60 | DigiKey API 2026-12-04, CAD 16.07 ≈ USD 11.60 ⚠️ FX; not ordered (lanes/pcb/sourcing/antenna-digikey-draft.md) | ✓ |
 | P17 | Box-air NTC (10 k, 2-wire lead) | 1 | 3.00 | 3.00 | not chosen | ⚠️ |
 | P18 | Tesla shunt module 1016792-00-C | 1 | 0.00 | 0.00 | owned | ✓ |
 | P19 | M6 316 threaded rod (4 rods cut 326.3 mm from; 1,305 mm needed) | 2 m | 20.30 | 20.30 | Zoro G9463097 (audit 2026-12-03: 1 m was short) | ✓ |
