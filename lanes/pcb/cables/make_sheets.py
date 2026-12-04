@@ -108,15 +108,18 @@ TERMS = {
                            hole_src="E-Switch PV1 datasheet (8.27.2025) p.2 'Solder Termination' drawing: lug 2.80 [.110] wide, 0.50 [.020] thick, hole 1.15 [.045], lugs 11.30 apart"),
                src="E-Switch PV1 datasheet 8.27.2025 p.1 order code PV1F240SS = flat actuator, 2 solder, Off-(On), 2 A 36 V DC, silver; p.2 solder lug 2.80 x 0.50, hole 1.15; DigiKey API 2026-12-04: PV1F240SS Active, 964 stock, 'Solder, Quick Connect 0.110 in (2.8 mm)', 2 A DC 48 V",
                off=(0.0, 3.0), off_src="lug hole centre to the insulation end: hook + insulation gap <= 2 (IPC/WHMA-A-620)"),
- "R3_PN": dict(d="ring: Panduit PN18-6R-C, nylon, #6 (3.5 hole) on M3, 22-18 AWG", awg=(18, 22), od=(0, 3.7), a=None, datum="ring", hole="M3",
+ "R3_PN": dict(d="Panduit PN18-6R-C ring, #6 on M3", awg=(18, 22), od=(0, 3.7), a=None, datum="ring", hole="M3",
                src="Panduit PN18-6R-C product sheet: stud #6, stud hole 3.5 mm, 22-18 AWG (0.5-1.5 mm2), strip 5.6, insulation dia <= 3.7, 600 V, 105 C, nylon, grip sleeve, cULus E52164, length 20.1, width 6.4, tongue 0.8; DigiKey API 2026-12-04: PN18-6R-C Active, 1,316 stock, $1.52",
                off=(15.0, 18.0), off_src="Panduit: overall 20.1, tongue width 6.4 -> hole centre to the grip-sleeve end 20.1 - 3.2 = 16.9"),
- "R4_PN": dict(d="ring: Panduit PN18-8R-C, nylon, #8 (M4), 22-18 AWG", awg=(18, 22), od=(0, 3.7), a=None, datum="ring", hole="M4",
+ "R4_PN": dict(d="Panduit PN18-8R-C ring, #8 (M4)", awg=(18, 22), od=(0, 3.7), a=None, datum="ring", hole="M4",
                src="Panduit PN18-8R-C product sheet: stud #8, stud hole 4 mm (M4), 22-18 AWG (0.5-1.5 mm2), strip 5.6, insulation dia <= 3.7, 600 V, 105 C, nylon, grip sleeve, cULus E52164, length 21.6, width 7.9, tongue 0.8; DigiKey API 2026-12-04: PN18-8R-C Active, 16,487 stock, $1.52",
                off=(16.0, 19.0), off_src="Panduit: overall 21.6, width 7.9 -> hole centre to the grip-sleeve end 21.6 - 3.95 = 17.65"),
- "R4_TE35605": dict(d="TE 35605 PIDG M4 ring 12-10 AWG = PE splice (4 x 18 AWG)", awg=(10, 12), od=(0, 7.62), a=None, datum="ring", hole="M4", nwire=4, cma=(5180, 13100),
+ "R4_TE35605": dict(d="TE 35605 M4 ring = PE splice (4 x 18 AWG)", awg=(10, 12), od=(0, 7.62), a=None, datum="ring", hole="M4", nwire=4, cma=(5180, 13100),
                src="TE product page 35605 (te.com, read 2026-12-04; drawing ENG_CD_35605 rev F): PIDG ring, 12-10 AWG, 5180-13100 CMA (2.62-6.64 mm2), stud #8, hole 4.34 [.171], insulation dia 4.32-7.62, 300 V, 0-105 C, closed barrel, tin, length 29.77, tongue 1.02. TE 114-2157 rev G (03 May 11) s.1: PIDG terminals accept combinations of wire sizes and of solid and stranded wire. 4 x 18 AWG = 6,496 CM nominal (4 x 16/30 = 6,432 actual) inside 5,180-13,100; four 2.82 insulations bundle to 6.8 dia, inside the 7.62 sleeve (TE 35787, sleeve <= 5.84, rejected for that reason). DigiKey API 2026-12-04: 35605 Active, 3,429 stock, $1.65",
                off=(23.0, 26.0), off_src="TE: overall 29.77, width 9.53 -> hole centre to the sleeve end 29.77 - 4.77 = 25.0"),
+ "STRIP8": dict(d="strip 8, not tinned (C13 PE screw)", awg=(16, 20), od=(0, 9.9), a=None, datum="strip",
+               src="no solder under a clamp screw (IEC 60999-1 / IPC/WHMA-A-620 screw-terminal practice: tinned strands cold-flow and loosen); strip 8 covers a C13 field-wireable clamp, trimmed at fitting",
+               off=(7.5, 8.5), off_src="datum = stripped tip; strip 8"),
  "SS9002": dict(d="TE Raychem SolderSleeve CWT-9002 wire-to-wire splice (red rings), to the GV14 coil lead; Chris installs it at pack assembly", awg=None, od=None, a=None, datum="sleeve", cond="stranded",
                sleeve=dict(cma=(1250, 3500), ida=2.7, wire_t=85, mate="GV", mate_awg=(16, 22),
                            mate_src="⚠️ GV14 lead gauge not stated by Sensata (GV14 rev 28-Apr-2022); assumed 22-16 AWG (signal-wiring.md: 20 AWG silicone, from the GX14/MX14 sisters, unconfirmed). Chris reads the print on the lead before cutting: 24 AWG or finer -> CWT-9001 (450-1500 CMA)",
@@ -192,6 +195,8 @@ def C(id, name, status, a, b, wires, notes, label, sleeve, mains=False, loose=()
 TIE = "no sleeve; bundle tied, first tie <= 25 mm from each connector, then every 50 mm (harnesses.md 3b)"
 HIPOT = ("MAINS TEST (PROPOSED): HIPOT 1500 V AC 1 s, L and N joined to PE, trip <= 5 mA; earth continuity <= 0.1 ohm end to end; "
          "100 % of assemblies. Route and tie separate from all low-voltage wiring (W5).")
+HIPOT_REL = ("MAINS TEST, every assembly: HIPOT 1500 V AC 1 s, L and N joined to PE, trip <= 5 mA; earth continuity <= 0.1 ohm end to end. "
+             "Route and tie separate from all low-voltage wiring (W5).")
 EARTH = ("Earth rings land on bare-thread PEM hardware pressed and coat-capped by SCS (D58): ring, DIN 6797 J washer, nut or ISO 7380 screw; "
          "no masking, no external-tooth washer. Torques per docs/torque.md (S-M3-0 0.4 N m, FH-M4-12 1.5 N m total, FH-M3-10 0.5 N m). Bond test >= 10 A, <= 0.1 ohm after assembly.")
 CHG_TB = ("NPB-360-12TB terminal wire range is not stated in NPB-360-SPEC 2026-07-06 text: the 6 mm2 ferrule fit is unconfirmed "
@@ -209,16 +214,16 @@ C("C02", "Power taps, J3 (H2)", "PROVISIONAL", H(6, "J3"), "Three separate ring 
    "(wire = ordered max - housing face to crimp end 14.3 - ring hole to barrel end 13.0; LOAD+ board copper 31 to re-measure for layout A). "
    "Check the real M8 ring and 5557 housing before cutting.",
    "No inline fuse or holder on any wire (Chris 2026-12-01); fuses F201 5 A / F202 2 A are on the BMS board."], "POWER J3  -  red; each tail: B+ / LOAD+ / GND", TIE+"; adhesive-lined heat shrink over each ring barrel"),
-C("C03", "IMD chassis reference (H2b)", "PROVISIONAL", "M3 ring (to BMS plated hole H201)", "M3 ring (rear-plate -y S-M3-0 bond nut, first ring)",
-  [W("ring","CHASSIS","ring","S22","green/yellow",130,"R3_PN","R3_PN",0.1,stud=("BMS H201","rear-plate S-M3-0 nut"),route=77.4)],
-  ["One end is at H201, NOT at any J3 pin. J3-4 is LOAD+: building it there would put LOAD+ on the shell.", EARTH], "CHASSIS H201", "adhesive-lined heat shrink over both barrels"),
-C("C04", "GV14 coil adapter, J4 (H3)", "RELEASED", H(2, "J4"), "Two free ends, stripped 9.5 and pre-tinned, no terminal (Chris joins them to the GV14 coil leads at pack assembly)",
+C("C03", "IMD chassis reference (H2b)", "RELEASED", "M3 ring (to BMS plated hole H201)", "M3 ring (rear-plate -y S-M3-0 bond nut, first ring)",
+  [W("ring","CHASSIS","ring","A22","green/yellow (3051 GY005)",140,"R3_PN","R3_PN",0.1,stud=("BMS H201","rear-plate S-M3-0 nut"),route=87.6,prov=False)],
+  ["VENDOR SCOPE: Alpha Wire 3051 22 AWG green/yellow, 140 hole centre to hole centre, Panduit PN18-6R-C ring both ends (M3 screws). TEST: continuity ring to ring <= 0.1 ohm; 20 N pull per ring. BUILD NOTE: at the rear-plate ring the tongue points -y and the lead makes a U-turn there; dress it at >= 5.1 mm bend radius (main-battery f960fca, harnesses.md build rule). Length: route 87.6 (H201 to the rear -y S-M3-0 nut) + 50 -> 140.", "One end is at H201, NOT at any J3 pin. J3-4 is LOAD+: building it there would put LOAD+ on the shell.", EARTH], "CHASSIS H201", "adhesive-lined heat shrink over both barrels"),
+C("C04", "GV14 coil adapter, J4 (H3)", "RELEASED", H(2, "J4"), "Two free ends, stripped 9.5 and pre-tinned, no terminal (the customer joins them to the GV14 coil leads at pack assembly)",
   [W("1","X1 (+)","free end","A22","red (3051 RD005)",130,"MFJ","STRIP95",0.23,route=80,prov=False),
    W("2","X2 (-)","free end","A22","black (3051 BK005)",130,"MFJ","STRIP95",0.23,route=80,prov=False)],
   ["VENDOR SCOPE: Molex 39-01-2020 housing + 2 x Molex 39-00-0038 crimps on Alpha Wire 3051 22 AWG (red pin 1, black pin 2), 130 (Length column) from the housing mating face to the stripped tip; free ends stripped 9.5, strands twisted and pre-tinned; nothing else fitted. Twist the pair 1 turn per 25 mm. Test: continuity pin to tip, no short between the two.",
    "Coil circuit, not pack copper: hold 0.23 A, pick-up 3.9 A for 75 ms (Sensata GV14 coil B), well inside 22 AWG and the 9 A Mini-Fit Jr crimp.",
    "Length: H3 coil route w_h3_coil 221 (main-battery cad/harness17_paths.json); the splice sits 80 from J4 along it. 80 + Mini-Fit 17.6 + strip 10 + slack -> 130.",
-   "CUSTOMER STEP, NOT SUPPLIED: Chris cuts the GV14 coil leads and joins each to a free end with a TE CWT-9002 solder sleeve (TE RPIP-824-00 rev G) at pack assembly. The vendor does not supply or fit the sleeves or the contactor."], "GV14 COIL J4 (distinct colour)", TIE + "; free ends bare, stripped + tinned"),
+   "CUSTOMER STEP, NOT SUPPLIED: the customer cuts the GV14 coil leads and joins each to a free end with a TE CWT-9002 solder sleeve (TE RPIP-824-00 rev G) at pack assembly. The vendor does not supply or fit the sleeves or the contactor."], "GV14 COIL J4 (vendor's standard heat-shrink label)", TIE + "; free ends bare, stripped + tinned"),
 C("C05", "Charger relay coil + AC sense, J6 (H3, H5)", "PROVISIONAL", H(6, "J6"), "TE V23134-B1052-C642 tabs, 6.3 x 0.8 mm (TE Rev 0217 p.3)",
   [W("1","COIL + (B+)","86","S20","yellow",160,"MFJ","QC18",0.2,route=104,tab=(None,"TE V23134 relay 85/86/87/30")),
    W("3","COIL - (drive)","85","S20","yellow / black stripe",160,"MFJ","QC18",0.2,route=100,tab=(None,"TE V23134 relay 85/86/87/30")),
@@ -235,7 +240,7 @@ C("C07", "Lid button, J8 (H4)", "RELEASED", H(2, "J8"), "Switch: E-Switch PV1F24
    W("2","GND","lug 2","A22","black (3051 BK005)",300,"MFJ","LUG_PV1",0.01,extra="incl. 150 loop",route=93.7,prov=False)],
   ["VENDOR SCOPE: buy 1 x E-Switch PV1F240SS per set (DigiKey PV1F240SS, Active); Molex 39-01-2020 + 2 x 39-00-0038 at J8; Alpha Wire 3051 22 AWG blue to lug 1, black to lug 2 (dry contact, polarity free); slide a 12 mm Qualtek Q5-3X-3/16-01-QB48IN-25 boot on each lead, hook the stripped conductor (strip 4) through the 1.15 lug hole, solder per IPC/WHMA-A-620 class 2 (insulation gap <= 2), shrink the boot over lug + joint + >= 5 of insulation. Do not fit the switch into a panel; ship the nut loose on the switch.",
    "Length (rev N, v17 model): H4 button route 93.7 (harness17_paths.json w_h4_btn, lid closed) + 50 -> 150 + 150 lid service loop = 300, housing mating face to the lug hole.",
-   "TEST: continuity J8-1 to J8-2 open at rest, closed (< 1 ohm) with the button pressed; 5 N pull on each lead at the lug, joint must not move.",
+   "TEST: continuity J8-1 to J8-2 open at rest, closed (< 1 ohm) with the button pressed; 20 N pull for 10 s on each lead at the lug and at J8, joint must not move.",
    "Why solder lugs: keeps the button 30 mm deep under the lid (main-battery docs/lid-parts.md 2026-12-03). J8 passes about 0.15 mA when pressed, a dry circuit; silver contacts chosen (PV1F240SS final, main-battery 2026-12-03)."], "BUTTON J8", TIE+"; 150 mm service loop at the lid end; adhesive-lined boot over each soldered lug"),
 C("C08", "LED board, J5 (H4)", "PROVISIONAL", H(4, "BMS J5"), H(4, "LED board J1"),
   [W("1","5V switched","1","S22","red (orange tag)",150,"MFJ","MFJ",2.8,route=103),W("2","DATA","2","S22","orange",150,"MFJ","MFJ",0.01,route=103),
@@ -247,7 +252,7 @@ C("C09", "Inverter fan (H6)", "RELEASED", "Fan: SameSky CFM-8015CF-130-301 (VEND
   ["VENDOR SCOPE: buy 1 x SameSky CFM-8015CF-130-301 per set (DigiKey, Active, 278 stock 2026-12-04). Its leads end bare (datasheet p.5 drawing: 300 long, maker tolerance 10, no connector), so this assembly stays: trim both leads to 110 (Length column) from where they leave the fan frame, crimp JST SXH-001T-P0.6 (22-28 AWG) and insert in a JST XHP-3: red pin 1, black pin 2, pin 3 EMPTY.",
    "Mates: NTS-400P-SPEC 2026-03-26 'FAN Connector (CN100): JST B3B-XH-A', mating housing JST XHP, terminal JST SXH-001T; pin 1 fan +V, pin 2 fan -V, pin 3 PWM output (this fan has no PWM input, so pin 3 stays empty). CN100 gives 12 V / 0.4 A max.",
    "Length: fan D54 (main-battery 2026-12-03), 80 mm fan centred on the rear plate; modelled lead w_h6_fan 59.1 to CN100 + 50 -> 110.",
-   "TEST: continuity, pin 1 = red, pin 2 = black; fan spins on 12 V DC at pin 1 (+) / pin 2 (-)."], "FAN CN100", "none (fan's own leads)"),
+   "TEST: continuity, pin 1 = red, pin 2 = black; 13 N pull for 10 s on each 26 AWG crimp (IPC/WHMA-A-620 minimum for 26 AWG); fan spins on 12 V DC at pin 1 (+) / pin 2 (-)."], "FAN CN100", "none (fan's own leads)"),
 C("C10", "P1a charger + to relay", "BLOCKED", "Ferrule (NPB-360-12TB V+ screw terminal)", "Relay pin 30, 6.3 x 0.8 mm",
   [W("V+","CHG +","30","P10","red",210,"FER10","PB10",20,route=149,tab=(None,"TE V23134 relay 85/86/87/30"))],
   [CHG_TB, "Relay end: TE 62253-2 PIGGYBACK receptacle on pin 30; C05's AC_SENSE receptacle goes on its male tab. FASTON 0.250 rating at 20 A with 10 AWG not read.",
@@ -266,14 +271,13 @@ C("C13", "P3 inverter +", "PROVISIONAL", "Anderson 1327 red, PP45", "Flag ring (
 C("C14", "P4 inverter -", "PROVISIONAL", "Anderson 1327G6 black, PP45", "Ring (shunt node B, M8)",
   [W("TB1 black","INV -","node B","P10","black",230,"PP45","R8_10",41,stud=(None,"node B nut"),route=160)],
   ["TB1 not checked on the unit. 261G2-LPBK insulation OD <= 4.45 mm: hence UL3321."], "P4 INV-", "adhesive-lined heat shrink over the ring barrel"),
-C("C15", "A1 mains in, 120 V (lid harness with C17)", "PROVISIONAL", "Inlet: Schurter 3-144-633 (6100-3) IEC C14, rear-mount screw flange, solder lugs 3.5 x 0.8; VENDOR buys it, solders and boots L / N here and C17's inlet PE", "L-com ACPWRC-C13LR, right-angle C13, screw terminals",
-  [W("L","LINE","L","P18","black",320,"SLD6100","SCREW",5,extra="incl. 150 loop",route=117.8),W("N","NEUTRAL","N","P18","white",320,"SLD6100","SCREW",5,extra="incl. 150 loop",route=117.8),
-   W("PE","EARTH","PE","P18","green/yellow",110,"R4_TE35605","SCREW",5,stud=("front-plate FH-M4-12 PE stud",None),extra="in-pack, no loop",route=55.8,bom_skip=(True,False),alias=("w_a1_pe",))],
+C("C15", "A1 mains in, 120 V (lid harness with C17)", "PROVISIONAL", "Schurter 3-144-633 (6100-3) inlet (bought under C17, its PE lead already soldered), IEC C14, solder lugs 3.5 x 0.8: VENDOR solders and boots L / N here", "L-com ACPWRC-C13LR, right-angle C13, screw terminals",
+  [W("L","LINE","L","P18","black",320,"SLD6100","SCREW",5,extra="incl. 150 loop",route=117.8),W("N","NEUTRAL","N","P18","white",320,"SLD6100","SCREW",5,extra="incl. 150 loop",route=117.8)],
   ["MAINS. LID HARNESS: C15 + C17 are ONE vendor-built assembly joined at the inlet (and C16 at the outlet G splice). Inlet Schurter 3-144-633 = 6100-3, solder terminals 3.5 x 0.8 mm (typ_6100-3.pdf 01.10.2025 p.4), mounted from INSIDE the lid (Chris MB-23 option A, main-battery 93d893c), so the vendor fits it before shipping. Lug hole not dimensioned (drawn 1.8): hook through it, or wrap round the lug if it clears < 1.5.",
    "VENDOR (inlet joints): buy the inlet (DigiKey 486-3-144-633-ND); strip about 6 ⚠️ (Schurter gives no strip length), slide a 12 mm Qualtek Q5-3X-1/4 boot on, hook the stranded conductor (1.3 max) through the lug hole (or wrap round the lug if the hole is under 1.5), solder per IPC/WHMA-A-620, insulation gap to the lug <= 2, shrink the boot over lug + joint + >= 5 of insulation. L, N here; C17's inlet PE on the PE lug the same way. Tie the leads <= 30 from the inlet. Fit the C13 at the other end.",
    "TEST (PROPOSED), vendor, every assembly: HIPOT per the mains rule below on the whole lid harness (L+N joined, to PE; Schurter rates the 6100-3 > 2 kVAC L/N-PE, p.1); pull 20 N for 10 s on each inlet lead, joint must not move ⚠️ PROPOSED (no terminal pull rating from Schurter); continuity end to end; visual: wetted joints, no strands outside the boots.",
    "CHRIS AT LID ASSEMBLY (main-battery versions/v17-option-d/README.md 'Lid mains wiring order, superseded (Chris, MB-23)', 93d893c): (1) offer the inlet up from inside into the 28.5 x 21 cut-out; (2) 2 x ISO 7380 M3 x 10 button screws from outside, spring washer + nut inside, 0.4 N m; (3) press the C16 outlet's 14 AWG solid tails into its IDC slots; (4) bench check PE continuity, lid stud to PE lug < 0.1 ohm. No mains soldering by Chris.",
-   "Lengths (v17 model, harness17_paths.json; route + 50 up to 10, + 150 lid loop on L/N): A1 117.8 into the L/N joints: L 320, N 320 (route 117.8). PE (w_a1_pe): route 55.8 -> 110 to C17's TE 35605 PE splice ring on the front FH-M4-12 stud (D58), in-pack, no loop.",
+   "Lengths (v17 model, harness17_paths.json; route + 50 up to 10, + 150 lid loop on L/N): A1 117.8 into the L/N joints: L 320, N 320 (route 117.8). The charger PE lead (110) is C17's: land its stripped end in the C13 PE screw.",
    "C13 from harnesses.md, 18 AWG fit not checked. 5 A = NPB-360 input at 100 V (est)." + " " + HIPOT], "A1 AC IN 120V", "jacket or sleeve OPEN; separate from low-voltage wiring", mains=True),
 C("C16", "A2 mains out, 120 V", "RELEASED", "JST VHR-6N (to NTS-400P CN500)", "Lid outlet Qualtek 739W-X2/45 (NEMA 5-15R, IDC; Chris fits it): 14 AWG SOLID tails, spliced to 18 AWG stranded",
   [W("6","AC/L","L splice","A18","black (3075 BK005)",270,"VH","BSD_18",4,extra="incl. 150 loop",route=69.9,prov=False),W("4","AC/N","N splice","A18","white (3075 WH005)",270,"VH","BSD_18",4,extra="incl. 150 loop",route=69.9,prov=False),
@@ -282,19 +286,20 @@ C("C16", "A2 mains out, 120 V", "RELEASED", "JST VHR-6N (to NTS-400P CN500)", "L
    W("N splice","AC/N tail","WHT slot","A14S","white (541401 WH005)",60,"BSD_14","IDC739",4,tol="+0/-3",extra="solid tail",route=30,bom_skip=(True,False),prov=False),
    W("G splice","G tail","GN slot","A14S","green (541401 GR005)",70,"SPL_G","IDC739",4,tol="+0/-3",extra="solid tail",route=30,bom_skip=(True,False),prov=False)],
   ["MAINS. VENDOR SCOPE: JST VHR-6N + 3 x SVH-21T-P1.1 at CN500: pin 6 L black, pin 4 N white, pin 1 FG green/yellow; 2, 3, 5 empty (NTS-400P-SPEC p.6). L, N: Molex 19164-0043 step-down splice (lead in the 18-22 side, tail in the 14-16 side), shrunk. G: one Panduit JN418-212-DN wire joint = G tail (14 AWG solid) + FG (18 AWG) + C17's outlet PE (18 AWG), strip 12.7. Splices staggered >= 15 mm, tied each side.",
-   "Tails: Alpha Wire 541401 14 AWG solid, L and N 60, G 70 (Length column) from the splice centre / joint tip to the cut end, insulation left ON, cut square, not stripped, not tinned. Outlet not supplied: Chris presses the tails into the Qualtek 739W-X2/45 IDC slots (rear WHT = N, GN = G, BK = L) at lid assembly. Lengths: A2 47.7 to the outlet + 22.2 to the splices = route 69.9 -> 120 + 150 lid loop = 270. Tails: route 30 -> L/N 60; the G tail 70 (the JN418-212 joint takes 24 of it). 4 A = 400 W / 110 V.", HIPOT], "A2 AC OUT 120V", "PVC sleeve not used; bundle tied, separate from low-voltage wiring", mains=True),
-C("C17", "A3 PE bond leads + lid PE bond (lid harness with C15, D58)", "RELEASED", "PE splice = TE 35605 M4 ring (4 x 18 AWG in one barrel) on the front-plate FH-M4-12 PE stud; M3 rings on the wall and rear-plate S-M3-0 nuts", "Inlet PE soldered + booted on the 6100-3 PE lug by the VENDOR (C15); outlet G splice (C16); M3 ring on the lid FH-M3-10 stud; M4 / M3 rings on the bond nuts",
-  [W("splice","PE lid bond","lid stud","A18","green/yellow (3075 GY005)",220,"R4_TE35605","R3_PN",5,stud=("front-plate FH-M4-12 PE stud","lid PE flush stud"),extra="incl. 150 loop",route=11.3,bom_skip=(True,False),alias=("lid bond","w_a3_pe_lid"),prov=False),
-   W("splice","PE outlet","outlet G splice","A18","green/yellow (3075 GY005)",310,"R4_TE35605","SPL_G",4,stud=("front-plate FH-M4-12 PE stud",None),extra="incl. 150 loop",route=100.0,bom_skip=(True,True),alias=("outlet PE","w_a3_pe_out"),prov=False),
-   W("splice","PE inlet","inlet PE lug","A18","green/yellow (3075 GY005)",250,"R4_TE35605","SLD6100",5,stud=("front-plate FH-M4-12 PE stud",None),extra="incl. 150 loop",route=47.1,alias=("inlet PE","w_a3_pe_in"),prov=False),
-   W("BF ring","PE bond body B front","front stud ring 2","A18","green/yellow (3075 GY005)",100,"R3_PN","R4_PN",5,stud=("wall S-M3-0 nut","front-plate FH-M4-12 PE stud"),extra="in-pack, no loop",route=46.3,alias=("w_pe_bf",),prov=False),
+   "Tails: Alpha Wire 541401 14 AWG solid, L and N 60, G 70 (Length column) from the splice centre / joint tip to the cut end, insulation left ON, cut square, not stripped, not tinned. Outlet not supplied: the customer presses the tails into the Qualtek 739W-X2/45 IDC slots (rear WHT = N, GN = G, BK = L) at lid assembly. Lengths: A2 47.7 to the outlet + 22.2 to the splices = route 69.9 -> 120 + 150 lid loop = 270. Tails: route 30 -> L/N 60; the G tail 70 (the JN418-212 joint takes 24 of it). 4 A = 400 W / 110 V.", "Ships JOINED to C17 (C17's outlet PE is crimped in this G joint): build, HIPOT and test C16 + C17 as one assembly; 20 N pull for 10 s on every crimp.", HIPOT_REL], "A2 AC OUT 120V", "PVC sleeve not used; bundle tied, separate from low-voltage wiring", mains=True),
+C("C17", "A3 PE bond leads + lid PE bond + inlet (D58)", "RELEASED", "PE splice ring TE 35605 (front FH-M4-12 stud); M3 rings on the wall S-M3-0 nuts", "Inlet: Schurter 3-144-633 (6100-3) IEC C14, VENDOR buys it and solders + boots the PE lead on its PE lug; outlet G joint (C16); lid stud; bond nuts; C13 PE",
+  [W("splice","PE lid bond","lid stud","A18","green/yellow (3075 GY005)",220,"R4_TE35605","R3_PN",5,stud=("front-plate FH-M4-12 PE stud","lid PE flush stud"),extra="incl. 150 loop",route=11.1,bom_skip=(True,False),alias=("lid bond","w_a3_pe_lid"),prov=False),
+   W("splice","PE outlet","outlet G splice","A18","green/yellow (3075 GY005)",310,"R4_TE35605","SPL_G",4,stud=("front-plate FH-M4-12 PE stud",None),extra="incl. 150 loop",route=99.8,bom_skip=(True,True),alias=("outlet PE","w_a3_pe_out"),prov=False),
+   W("splice","PE inlet","inlet PE lug","A18","green/yellow (3075 GY005)",250,"R4_TE35605","SLD6100",5,stud=("front-plate FH-M4-12 PE stud",None),extra="incl. 150 loop",route=46.9,alias=("inlet PE","w_a3_pe_in"),prov=False),
+   W("BF ring","PE bond body B front","front stud ring 2","A18","green/yellow (3075 GY005)",100,"R3_PN","R4_PN",5,stud=("wall S-M3-0 nut","front-plate FH-M4-12 PE stud"),extra="in-pack, no loop",route=46.0,alias=("w_pe_bf",),prov=False),
    W("AR ring","PE bond body A rear","rear -y ring 2","A18","green/yellow (3075 GY005)",120,"R3_PN","R3_PN",5,stud=("wall S-M3-0 nut","rear-plate S-M3-0 nut"),extra="in-pack, no loop",route=66.0,alias=("w_pe_la",),prov=False),
-   W("BR ring","PE bond body B rear","rear +y ring","A18","green/yellow (3075 GY005)",120,"R3_PN","R3_PN",5,stud=("wall S-M3-0 nut","rear-plate S-M3-0 nut"),extra="in-pack, no loop",route=68.8,alias=("w_pe_lb",),prov=False)],
-  ["MAINS EARTH. VENDOR SCOPE: one TE 35605 PIDG M4 ring = the PE splice, crimped once on four 18 AWG green/yellow leads: inlet PE 250, outlet PE 310, lid bond 220 (this cable) + C15's charger PE (w_a1_pe) 110; strip 7, all four fully in the barrel, TE PIDG 12-10 die (TE 114-2157 rev G). Inlet PE end: soldered + booted on the 6100-3 PE lug with C15's L/N (C15 note 2). Outlet PE end: into C16's G wire joint. Lid bond end: Panduit PN18-6R-C.",
-   "Bond leads (D58, harnesses.md 'PE bond leads', 7a3ba00), ring both ends: w_pe_bf 100 (body B front S-M3-0, Panduit PN18-6R-C -> front FH-M4-12 stud, Panduit PN18-8R-C); w_pe_la 120 (body A rear S-M3-0 -> rear plate -y S-M3-0, PN18-6R-C both ends); w_pe_lb 120 (body B rear S-M3-0 -> rear plate +y S-M3-0, PN18-6R-C both ends). Ring to ring, hole centre to hole centre.",
-   "Lengths (harness17_paths.json, v17 model; route + 50 up to 10, + 150 loop on lid leads): lid bond 11.3 -> 220; outlet PE 100.0 -> 310 (main-battery table, 10 over the rule); inlet PE 47.1 -> 250; w_pe_bf 46.3 -> 100; w_pe_la 66.0 -> 120; w_pe_lb 68.8 -> 120. H2b (IMD chassis reference) is C03.",
-   "ONE lid harness with C15 + C16 (Chris MB-23 A): HIPOT, 20 N pull, continuity on the assembly (C15 note 3). This cable: continuity <= 0.1 ohm ring to ring on every lead; 40 N pull per lead on the splice ring.",
-   EARTH, HIPOT], "PE (green/yellow)", "no sleeve; bundle tied, separate from low-voltage wiring", mains=True),
+   W("BR ring","PE bond body B rear","rear +y ring","A18","green/yellow (3075 GY005)",120,"R3_PN","R3_PN",5,stud=("wall S-M3-0 nut","rear-plate S-M3-0 nut"),extra="in-pack, no loop",route=68.8,alias=("w_pe_lb",),prov=False),
+   W("splice","PE charger","C13 PE (loose)","A18","green/yellow (3075 GY005)",110,"R4_TE35605","STRIP8",5,stud=("front-plate FH-M4-12 PE stud",None),extra="in-pack, no loop",route=55.7,bom_skip=(True,False),alias=("w_a1_pe","charger PE"),prov=False)],
+  ["MAINS EARTH. VENDOR SCOPE: buy 1 x Schurter 3-144-633 inlet per set (DigiKey 486-3-144-633-ND). One TE 35605 PIDG M4 ring = the PE splice, crimped once on four 18 AWG green/yellow leads: inlet PE 250, outlet PE 310, lid bond 220, charger PE 110; strip 7, all four in the barrel, TE PIDG 12-10 die. Inlet PE end: strip 6, hook through the PE lug hole (or wrap round the 3.5 x 0.8 lug if the hole clears < 1.5), solder (IPC/WHMA-A-620 class 2), 12 mm Qualtek Q5-3X-1/4 boot. Leave the inlet's L and N lugs free (C15). Outlet PE end: into C16's G joint. Lid bond end: Panduit PN18-6R-C. Charger PE end: strip 8, not tinned, left loose for the C13 (C15).",
+   "Bond leads (D58, harnesses.md 'PE bond leads'): ring to ring, hole centre to hole centre; rings per the table.",
+   "Lengths (harness17_paths.json f960fca; route + 50 up to 10, + 150 loop on lid leads): lid bond 11.1 -> 220; outlet PE 99.8 -> 310 (main-battery table, 10 over the rule); inlet PE 46.9 -> 250; charger PE 55.7 -> 110; w_pe_bf 46.0 -> 100; w_pe_la 66.0 -> 120; w_pe_lb 68.8 -> 120.",
+   "Ships JOINED to C16 (outlet PE in its G joint). TEST: continuity <= 0.1 ohm splice ring to every end; 20 N pull for 10 s on every ring and the inlet joint, 40 N per lead on the splice ring; HIPOT on the joined C16 + C17.",
+   "Rings sit on bare-thread PEM hardware (D58): ring, DIN 6797 J washer, nut or screw; no masking or tooth washer.", HIPOT_REL], "PE (green/yellow)", "no sleeve; bundle tied, separate from low-voltage wiring", mains=True),
 ]
 
 # ---------------------------------------------------------------- checks (each returns a list of error strings)
@@ -666,7 +671,7 @@ def unready(c):
         if any(x in TAB_SRC and not TAB_SRC[x]["ok"] for x in w["tab"]): r.append(f"{w['net']}: tab fit unverified")
         if any((c["id"], k) in FLAG_CONFLICT for k in w["rte"] if k): r.append(f"{w['net']}: flag lead direction conflicts with the route")
     return sorted(set(r))
-REL_WORD = re.compile(r"\b(PROV(?:ISIONAL)?|BLOCKED|OPEN)\b")   # words a RELEASED cable may not carry anywhere (sheet text, its terminals, wires, BOM rows)
+REL_WORD = re.compile(r"\b(PROV(?:ISIONAL)?|PROPOSED|BLOCKED|OPEN)\b")   # words a RELEASED cable may not carry anywhere (sheet text, its terminals, wires, BOM rows)
 def rel_texts(c):
     """Every string a released cable's sheet or BOM rows show: cable fields, notes, wires, the terminals and wire classes it uses, its BOM rows."""
     out = [("name", c["name"]), ("end A", c["a"]), ("end B", c["b"]), ("label", c["label"]), ("sleeve", c["sleeve"])] + [(f"note {k + 1}", n) for k, n in enumerate(c["notes"])]
@@ -850,7 +855,7 @@ def sheet(c, stamp, gref):
     tx(13, 12, f"{c['id']}  {c['name']}", fontsize=16, weight="bold")
     tx(284, 13, c["status"], fontsize=13, weight="bold", color=COL[c["status"]], ha="right")
     if stamp: tx(148, 4, stamp, fontsize=10, weight="bold", color="#b00020", ha="center")
-    tx(13, 21, f"Battery pack, 12.8 V, qty 1. REV {REV}, {DATE}, src git {gref} / sha {SRC_HASH}. Not to scale. Lengths in mm between the datums below. PROV = provisional, not released for build.", fontsize=8)
+    tx(13, 21, f"Battery pack, 12.8 V, qty 1. REV {REV}, {DATE}, src git {gref} / sha {SRC_HASH}. Not to scale. Lengths in mm between the datums below." + ("" if c["status"] == "RELEASED" else " PROV = provisional, not released for build."), fontsize=8)
     ws = [w for w in c["wires"]]; n = len(ws); step = 8 if n < 6 else 5.2; y0 = 44
     for x, k, t in ((13, "a", "END A"), (214, "b", "END B")):
         ax.add_patch(Rectangle((x, 28), 70, 14 + step * n, fc="#f3f3f3", ec="k"))
@@ -862,7 +867,7 @@ def sheet(c, stamp, gref):
         ax.plot([83, 214], [y, y], color=WC.get(w["col"].split()[0].split("/")[0], "k"), lw=2.2)
         tx(148, y - .6, f"{w['net']}   {length_txt(w)}", ha="center", va="bottom", fontsize=8)
     y = 48 + step * n + 2
-    hdr = ["A pin", "Net", "B pin", "Wire (UL style)", "Colour", "Length", "A", "Terminal A", "Terminal B"]
+    hdr = ["A pin", "Net", "B pin", "Wire (UL style)", "Colour", "Length", "Amps", "Terminal A", "Terminal B"]
     wd = [.05, .11, .10, .17, .09, .10, .04, .17, .17]; wc = [8, 19, 17, 30, 15, 17, 5, 30, 30]
     rows = []
     for w in ws:
@@ -880,14 +885,14 @@ def sheet(c, stamp, gref):
     da = sorted({TERMS[w["ta"]]["datum"] for w in ws if w["net"] != "EMPTY"}); db = sorted({TERMS[w["tb"]]["datum"] for w in ws if w["net"] != "EMPTY"})
     datum = "End A: " + " / ".join(DATUM[d] for d in da) + ";  End B: " + " / ".join(DATUM[d] for d in db) + \
             ".  (Housings: mating face; rings: hole centre; ferrules: tip; FASTON: receptacle tip; flag FASTON: tab centreline; part leads: as supplied.)"
-    tiers = [(7.4, 3.6, 190), (6.4, 3.1, 220), (5.9, 2.85, 240)][0 if n < 7 else 1:]   # dense sheets get a smaller note font
+    tiers = [(7.4, 3.6, 190), (6.4, 3.1, 220), (5.9, 2.85, 240), (5.5, 2.65, 255)][0 if n < 7 else 1:]   # dense sheets get a smaller note font
     heads = [datum, "x" * 90, c["label"], c["sleeve"], "x" * 70]
     for fs, lh, ww in tiers:                                                            # smallest tier only if the notes would overflow
         yy = y + 1 + sum(lh * (1 + wrap(b_, ww * 140 // 190).count("\n")) for b_ in heads) + sum(lh * (1 + wrap("- " + k, ww).count("\n")) for k in c["notes"])
         if yy < 201: break
     for head, body in [("Length datum", datum), ("Length tolerance", "The Length column governs: each wire's tolerance is stated there and no other tolerance applies."),
-                       ("Label (heat-shrink, both ends)", c["label"]), ("Sleeve / strain relief (PROPOSED)", c["sleeve"]),
-                       ("Test", "100 % continuity and pin-to-pin; IPC/WHMA-A-620 class 2 (PROPOSED)")]:
+                       ("Label (heat-shrink, both ends)", c["label"]), ("Sleeve / strain relief" + ("" if c["status"] == "RELEASED" else " (PROPOSED)"), c["sleeve"]),
+                       ("Test", "100 % continuity and pin-to-pin; IPC/WHMA-A-620 class 2" + ("" if c["status"] == "RELEASED" else " (PROPOSED)"))]:
         s = wrap(body, ww * 140 // 190); tx(13, y, head + ":", fontsize=fs, weight="bold"); tx(72, y, s, fontsize=fs); y += lh * (1 + s.count("\n"))
     y += 1
     for k in c["notes"]:
