@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: MB-27 simplified PCBWay email (reviewer checking); PE leads re-route (helper); then fresh PE review, SCS re-quote
-Blockers: Chris: MB-27 OK to send the PCBWay harness quote email
+Blockers: none (PCBWay + NextPCB harness quotes awaited)
 Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
 Last result: 69f08e1 CLEAN: spring washers in every PE stack, w_pe_bf 4.06 × OD (cut stays 110); helper re-routing 5 more PE leads to ≥ 3 × OD
 
