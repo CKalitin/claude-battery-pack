@@ -136,6 +136,8 @@ def main():
         w.writerow(["Designator", "Manufacturer", "Manufacturer Part Number", "Value", "Note"])
         for r in sorted(loose, key=lambda x: natural(x[0])):
             w.writerow(list(r) + ["5x20 glass fuse, supplied loose, pushed into the 3517 clips by hand after assembly"])
+        # hand-fitted, not a board part (commit 1d889f63; kept here so a regeneration doesn't drop it, rev C1)
+        w.writerow(["R_BLEED", "Yageo", "RC2512FK-07100KL", "100k 1% 2512", "LOAD_P bleed (rev-d-backlog D2), hand-fitted flat across TP901 (LOAD_P) and TP304 (GND), ends on the 1.5 mm pads, staked with RTV; DigiKey 5921798 $0.35 (2026-12-03, 96k stock)"])
     with open(os.path.join(OUT, "bms-cpl.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Rotation", "Layer"])

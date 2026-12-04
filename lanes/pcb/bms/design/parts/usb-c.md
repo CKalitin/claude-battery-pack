@@ -39,7 +39,7 @@ Layout: D+/D− as a 90 Ω differential pair, receptacle → USBLC6 → resistor
 |---|---|
 | §6.1 abs max | SW to PGND ≤ **V_IN + 0.3 V** |
 | §8.3 | if the input falls below the output, "the output capacitors discharge through the device back to the input. This uncontrolled current flow can damage the device." |
-With no pack (V_IN = 0), a diode from VBUS into the 5 V rail drives SW through L1 to ≈ 4.6 V: the high-side body diode conducts into B+, past the abs max, and tries to power the whole B+ net from the laptop. **So VBUS must not reach the buck output** (the brief's "VBUS → diode → 5 V rail" needs a second blocking element in the buck path, or has to join downstream).
+With no pack (V_IN = 0), a diode from VBUS into the 5 V rail drives SW through L1 to ≈ 4.6 V: the high-side body diode conducts into B+, past the abs max, and tries to power the whole B+ net from the laptop. Rev C1 (TPS62933, SLUSEA4D §8.1: SW ≤ 32 V, BST−SW, no reverse-current claim) has the same high-side body diode, so the same rule holds and the Schottky OR into the LDO stays. **So VBUS must not reach the buck output** (the brief's "VBUS → diode → 5 V rail" needs a second blocking element in the buck path, or has to join downstream).
 
 | Option | Back-feed | Drop | Verdict |
 |---|---|---|---|

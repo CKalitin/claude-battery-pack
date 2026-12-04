@@ -501,7 +501,7 @@
       },
       {
         "netclass": "PWR_05A",
-        "pattern": "Net-(U301-BOOT)"
+        "pattern": "Net-(U301-BST)"
       }
     ]
   },

@@ -1,0 +1,28 @@
+D range 0.205..0.500; tON at 24.4 V, 1350 kHz = 152 ns (min 70 ns) -> OK
+tOFF at 10.0 V = 370 ns (min 140 ns) -> OK
+FB: R_top 52.3k, R_bot 10.0k -> 4.984 V nominal; worst 4.795..5.178 V (req 4.7..5.3, R5) -> OK
+   divider draw while on: 80 uA (off in sleep: buck disabled, +5V at 0 V)
+dIL at  10.0 V: 0.63 A p-p (K = 0.21; TI 0.2-0.6, 0.4 best)
+dIL at  12.8 V: 0.77 A p-p (K = 0.26; TI 0.2-0.6, 0.4 best)
+dIL at  14.6 V: 0.83 A p-p (K = 0.28; TI 0.2-0.6, 0.4 best)
+dIL at  24.4 V: 1.00 A p-p (K = 0.33; TI 0.2-0.6, 0.4 best)
+dIL worst (24.4 V, L -20 %, f 1.0 MHz): 1.51 A
+IL_PEAK at 3 A, 14.6 V: 3.42 A; IL_RMS 3.01 A (L Irms 5 A)
+Isat 8 A x 0.8 = 6.4 A >= IHS_LIMIT max 5.8 A -> OK (§10.2.2.7)
+Subharmonic floor: dIL min 0.47 A >= 10 % of 3 A = 0.30 A -> OK
+Max DC out before valley limit (ILS min 2.9 A): 3.22 A at 10 V (need 3.0)
+Table 10-2 (5 V, 1200 kHz): L 3.3 uH typ, COUT eff 20 uF typ / 10 uF min -> ours 28 uF
+VOUT ripple (C part) at 14.6 V: 3.1 mV
+Eq 21: COUT >= 15.1 uF for 1.5 A step, 250 mV -> ours 28 uF OK
+CIN RMS 1.50 A (2 x 1206 share); VIN ripple 95 mV at 3 A (TI example 222 mV)
+tSS = 5.8..8.4 ms (47 nF; >= 6.8 nF required)
+   COUT charge current 24 mA during SS
+EN on 3.02 V (>1.28 V, <= rec 5.5 V, abs 6.0 V) -> OK
+EN off 210 mV with Ip+Ih worst 2.1 uA (< 1.1 V) -> OK
+   EN abs max if REG1 failed to its 5 V max setting: 4.55 V < 6.0 V
+rated    3.00 A at 14.6 V: IC 0.87 W, L copper 0.34 W; TJ 112 C (EVM RθJA) / 158 C (JEDEC RθJA); limit 150, TSD 165
+peak     2.45 A at 14.6 V: IC 0.62 W, L copper 0.23 W; TJ 98 C (EVM RθJA) / 130 C (JEDEC RθJA); limit 150, TSD 165
+typical  1.20 A at 14.6 V: IC 0.21 W, L copper 0.05 W; TJ 73 C (EVM RθJA) / 84 C (JEDEC RθJA); limit 150, TSD 165
+Sleep: ISHDN 2 uA typ, no max (§8.5); Fig 8-2 vs TJ. Rev C part LMR604305: 0.7 typ / 1 max.
+   board typ budget 4.6 uA (rev C) -> 5.9 uA typ with TPS62933 (intent §4 <= 10 uA typ)
+   sum of 25 C maxima 10.6 uA (rev C) -> 9.6 uA + TPS62933 (no max given) ⚠️ bench-measure

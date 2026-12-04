@@ -8,7 +8,7 @@ U1 and U2 are audited by the pcb session; the rest by `pcb-bms-part-audits`. The
 | Cell monitor | BQ7695204PFBR (1) + externals: BAS116LT1G ×2, 100 Ω (ERJ-PA3F1000V, ERJ-P06F1000V), 1 µF ×2, 10 M, 22 nF, 2.2 µF, 4.7 µF, 20 Ω ERJ-PA3F20R0V ×5, 220 nF ×5, TS 1 k ×3 + 1 nF ×3, PACK 10 k | TQFP-48 | `Package_QFP:TQFP-48_7x7mm_P0.5mm` | REG1 on at 3.3 V by default; **OTP mandatory** | ⚠️ REG0 default, DDSG/DCHG bench | [bq76952.md](bq76952.md) |
 | BQ pre-regulator NPN | FCX491ATA (1) | SOT-89 | `Package_TO_SOT_SMD:SOT-89-3` | 40 V, h_FE ≥ 300 | ⚠️ pin numbering | same |
 | MCU | ESP32-S3-WROOM-1U-N8 (1) | module | `RF_Module:ESP32-S3-WROOM-1U` | in stock, U.FL | ✓ pin plan (GPIO39 resolved) | [esp32-s3.md](esp32-s3.md), [esp32-pinmap.md](esp32-pinmap.md) |
-| 5 V buck (3 A) | LMR604305SBRAKRQ1 (1) | WQFN-HR-9 | **custom** (TI RAK0009A) | ≤ 1 µA shutdown max, 3 A, in stock | ⚠️ footprint | [buck-5v.md](buck-5v.md) |
+| 5 V buck (3 A) | **TPS62933DRLR (1)** (rev C1; was LMR604305SBRAKRQ1) | SOT-583 (leaded) | `bms:SOT-583-8_HandSolder` (TI DRL0008A, pads +0.3 mm) | 2 µA shutdown typ (no max), 3 A, LCSC 21k | ✓ | [buck-5v.md](buck-5v.md) §C1 |
 | Buck L / Cin / Cout | SRP5030TA-3R3M (1) / C3216X7R1H475K160AE (2) / GRM31CZ71C226ME15L (6: buck 2, LDO 2, LED 2) / CC0603KRX7R9BB104 | 5030 / 1206 / 1206 / 0603 | `L_Bourns_SRP5030T`, `C_1206…`, `C_0603…` | bias-checked | ⚠️ L land | same |
 | 3.3 V LDO | TLV1117LV33DCYR (1) | SOT-223 | `SOT-223-3_TabPin2` (tab = OUT) | 113 °C at 500 mA | ✓ | [reg-3v3.md](reg-3v3.md) |
 | USB-C | USB4105-GF-A (1) | SMT R/A | `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` | maker drawing, 3.31 mm | ⚠️ footprint check | [usb-c.md](usb-c.md) |
@@ -44,7 +44,7 @@ U1 and U2 are audited by the pcb session; the rest by `pcb-bms-part-audits`. The
 | BQ76952 ([bq76952.md](bq76952.md)) | 1.0 | 3.1 |
 | BQ REG0 NPN I_CBO (BREG held by 10 MΩ; the resistor itself draws nothing from B+) | ≪ 0.1 | 0.1 |
 | IMD divider | 2.3 | 2.3 |
-| Buck LMR60430 | 0.7 | 1.0 |
+| Buck TPS62933 (rev C1) | 2.0 | ⚠️ none given (LMR60430 was 0.7 / 1.0) |
 | B+ TVS | ≪ 1 | 1.0 |
 | Precharge P-FETs (series) + NPNs | ≈ 0.1 | 1.1 |
 | GV14 FETs (series) | ≈ 0.1 | 1.0 |
@@ -53,14 +53,14 @@ U1 and U2 are audited by the pcb session; the rest by `pcb-bms-part-audits`. The
 | B+ MLCCs | ≈ 0.1 | 0.3 |
 | 2 × BSS138 self-test gates (I_GSS, gates at B+ through 47 k) | ≈ 0.01 | 0.2 |
 | TSD12C on the TS2 button path (leakage) | ≈ 0.005 | 0.01 |
-| **Total** | **≈ 4.7** | **≈ 10.9** |
-**≤ 10 µA is met typically; the summed 25 °C maxima are ≈ 10.9 µA** (rows added from the phase 3 schematic review m3), and leakage rises with temperature. Bench-measure it. USB, the LED eFuse, the latching relay, the 3V3 mux, the MISO buffer, AC_SENSE and the precharge pump draw nothing from B+ in sleep.
+| **Total** | **≈ 6.0** | **≈ 9.9 + buck (no max)** |
+**≤ 10 µA is met typically (≈ 6.0 µA since rev C1); the summed 25 °C maxima are ≈ 9.9 µA plus the buck, which TI gives only as 2 µA typ** (rows added from the phase 3 schematic review m3), and leakage rises with temperature. Bench-measure it. USB, the LED eFuse, the latching relay, the 3V3 mux, the MISO buffer, AC_SENSE and the precharge pump draw nothing from B+ in sleep.
 
 ## Single-source parts: spares plan (review m12; 5 boards)
 | Part | Per board | Buy | Fallback (not audited unless said) |
 |---|---|---|---|
 | BQ7695204PFBR | 1 | 5 + 2 | none (BQ7695201 needs the REG1 overdrive for first power-up) |
-| LMR604305SBRAKRQ1 | 1 | 5 + 2 | TPS62933 (buck-5v.md §6, new layout) |
+| TPS62933DRLR (rev C1) | 1 | 5 + 2 | TPS563300DRLR (same SOT-583 footprint ⚠️ pinout not checked); not single-source critical (LCSC 21k) |
 | TPS259530DSGR | 1 | 5 + 2 | TPS259531 (auto-retry, same package) |
 | TXU0304PWR | 1 | 5 + 2 | TXU0304RUTR (other footprint) |
 | EE2-5TNUH-L | 1 | 5 + 2 | TQ2SA-L2-5V (other footprint) |

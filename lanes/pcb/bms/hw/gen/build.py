@@ -38,7 +38,7 @@ SHEETS = [
 
 PROJECT = "bms"
 TITLE = "Claude battery pack BMS"
-REV = "B"
+REV = "C1"
 
 
 def load(names):

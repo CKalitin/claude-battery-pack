@@ -43,7 +43,7 @@ LANES = os.path.abspath(os.path.join(HERE, "..", "..", ".."))       # lanes/pcb
 # Per board: paths, CPL/Gerber origin, accepted exceptions (part, minimum, reason).
 BOARDS = {
     "bms": dict(hw=os.path.abspath(os.path.join(HERE, "..")), origin="board_ll",
-                exc_copper={"U301": (0.115, "TI RAK0009A land pattern (0.12-0.125 mm pad and pour gaps), accepted")},
+                exc_copper={},                      # U301 RAK0009A exception dropped in rev C1 (TPS62933 SOT-583, 0.22 mm pad gaps)
                 exc_hole={"J601": (0.19, "GCT USB4105 peg NPTH 0.196 mm from GND pads, maker land pattern, accepted")},
                 exc_mask={}),
     "led": dict(hw=os.path.join(LANES, "led", "hw"), origin="board_ll",      # plotted from the board's lower-left since 2026-12-03

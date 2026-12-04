@@ -3,10 +3,6 @@
 (rule "USB-C own pegs"
   (condition "A.Parent == 'J601' && B.Parent == 'J601'")
   (constraint hole_clearance (min 0.15mm)))
-# TI RAK0009A land pattern (SNAS875E): PGND to FB/MODE pads are 0.125 mm apart by design.
-(rule "LMR60430 own pads"
-  (condition "A.Parent == 'U301' && B.Parent == 'U301'")
-  (constraint clearance (min 0.12mm)))
 # High-voltage net classes keep their class clearance to other copper, but not between the
 # pads of one part: those gaps are the maker's land pattern (SOT-23, TSDSON-8 FL, Mini-Fit).
 (rule "HV pads inside own footprint"
@@ -24,11 +20,6 @@
 (rule "Q801 gate to source, clamped by D801"
   (condition "A.NetName == '/8. CONTACTOR/GV14_MID' && B.NetName == 'Net-(D801-K)'")
   (constraint clearance (min 0.2mm)))
-# U301's VOUT sense pad sits 0.14 mm from its own PGND pad (TI RAK0009A); the +5V sense track
-# leaving it inside the courtyard keeps the land pattern's own 0.12 mm.
-(rule "LMR60430 pin escape"
-  (condition "A.Parent == 'U301' && B.Type == 'Track' && B.NetName == '+5V' && B.intersectsCourtyard('U301')")
-  (constraint clearance (min 0.12mm)))
 # Chassis lead (IMD path): >= 1 mm from B+ and LOAD+ on every layer, planes included (ad-dividers.md 2).
 (rule "CHASSIS to pack copper"
   (condition "A.NetClass == 'CHASSIS' && (B.NetName == '+BATT' || B.NetName == '/LOAD_P')")

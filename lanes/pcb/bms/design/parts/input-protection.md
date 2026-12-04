@@ -33,7 +33,7 @@
 ## 4. Clamp vs downstream abs max (24.4 V worst)
 | Part on the rail | Abs max | |
 |---|---|---|
-| LMR60430 VIN | 42 V | ✓ |
+| TPS62933 VIN (rev C1; LMR60430 was 42 V) | 32 V | ✓ |
 | C 50 V X7R | 50 V | ✓ |
 | BQ76952 BAT / PACK (via R) | 85 V | ✓ |
 | SI2319DDS V_DS / V_GS | 40 / 20 V (19.9 V) | ✓ |

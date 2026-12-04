@@ -15,7 +15,8 @@ PORTS = {"INV_SET": "input", "INV_RESET": "input", "INV_STATE": "output",
 def spec(sh):
     k = sh.k = sh.part("K", "Relay:EE2-5TNUH", "EE2-5TNUH-L",
                        "Relay_SMD:Relay_DPDT_Kemet_EE2_NUH_DoubleCoil", "EE2-5TNUH-L",
-                       "KEMET", Description="5 V double-coil latching DPDT, 178 R per coil")
+                       "KEMET", dnp=True,                  # DNP: Chris fits it by hand, hot air (PCB-19)
+                       Description="5 V double-coil latching DPDT, 178 R per coil")
     sh.ch = []
     for sig, coil_pin, net in (("INV_SET", 12, "SET_COIL"), ("INV_RESET", 7, "RST_COIL")):
         q = sh.part("Q", "Transistor_FET:DMN61D8LQ", "DMN61D8L-7",

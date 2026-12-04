@@ -1,4 +1,6 @@
-# BMS board rev C: fab and assembly notes (PCBWay / NextPCB turnkey PCBA)
+# BMS board rev C1: fab and assembly notes (PCBWay / NextPCB turnkey PCBA)
+
+**Rev C1 (2026-12-04, PCB-23; Chris: "I wouldn't mind a respin to delete the WQFN"):** board md5 **BOARD_MD5** (see the release block below for the file md5s). Only the 5 V buck changed: **U301 LMR604305SBRAKRQ1 (WQFN-HR-9, 7-18 days at NextPCB) -> TI TPS62933DRLR (SOT-583, leaded, LCSC C3200405, in stock)**, on a hand-solderable land (`bms:SOT-583-8_HandSolder`: TI DRL0008A pads lengthened 0.3 mm outward, 0.28 wide, mask margin 0.03). New: **R303** 10k (FB bottom) and **C307** 47n (soft start); **R302** is now 52.3k (FB top, was the 33k RT resistor). RT is tied to GND (1.2 MHz). L301, C301-C306, R301, R307 unchanged parts; C301, C304, R301, R302 moved a little. Board text "BMS rev C1 2026-12". Design: `../design/parts/buck-5v.md` §C1, values by `../design/calc/buck_5v_tps62933.py`. **Every cart item holding rev C files (md5 d58df629) is superseded by this set.** Everything below is rev C text, updated where U301 matters.
 
 Board `bms.kicad_pcb` md5 **d58df629f6736d71e1016774b4d4643e** (2026-12-03 ~09:05 UTC, adversarial DFM fixes: U501 EPAD vias open on the bottom mask too (B_Mask +12 openings, B_Silkscreen clipped there); zip without drill-map PDFs (zip md5 3e4aad63); clip BOM line text "2 clips per fuse"; every other Gerber identical. Before that md5 1adaebb3 (2026-12-03, rigid DFM fixes: mask margin on U401/J201/J601, silk ≥ 0.15 mm; **copper, paste, drills and outline Gerbers identical to 0ddd1e54**; fuses loose, clips on the BOM; `gen/release_check.py` passes). Before that: md5 0ddd1e5450ad07381b7142bd4b829251 (2026-12-03: rev C plus PCB-19, K1101 DNP and R1309/R1310 Yageo; copper and Gerbers unchanged from 71ce37f2). Before that: md5 71ce37f2001a6b5575e4ba89a00e4802, rev C, 2026-12-01: layout A (J203, J204, J205 and R911 moved, LED and coil nets re-routed; reviewed on 881f18ce, which differs only in the rev C silk text), black mask, 0 errors; CPL differs from the previous set in those four parts only, BOM unchanged. **Every cart item (PCBWay, NextPCB, JLCPCB) holds the superseded rev B board: don't order those.** Rules added to the .dru and proven with planted faults (`gen/pass5`).
 
@@ -13,14 +15,14 @@ Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01:
 | Layers | 4: F.Cu / In1 GND plane / In2 GND (left) and +BATT (right, with a finger to the AFE) / B.Cu |
 | Copper | 1 oz outer, **1 oz inner: required** (pass 9 N2: at 0.5 oz the BATT_IN neck by J203.5 melts at about the same I2t as F201). State it on every quote |
 | Material | FR-4 TG150+ |
-| Min track / space | 0.20 / 0.20 mm (U301's land pattern has one 0.12 mm gap, USB pegs 0.15) |
+| Min track / space | 0.20 / 0.20 mm (USB pegs 0.15; rev C1 removed U301's 0.12 mm land-pattern gap) |
 | Drills | 0.3 mm vias (453), 0.4 (26). **0.2 mm: 2 vias (BQ_MOSI at R509, one other) and the 12 holes of the ESP32 pad**: check the price step |
 | Vias in pads | **U501 only: 12 Ø0.2 mm thermal vias in the ESP32 EPAD (pad 41)**, stock KiCad footprint, open on top inside the mask opening with a 3×3 paste grid between them, **and open on the bottom (B.Mask opening per via, 2026-12-03, adversarial DFM B5: a via open on top and tented below traps flux gas and blows out)**. Intentional: **do not plug, fill or tent them**. No other via in a pad (gate 0). Other vias tented both sides |
 | Finish, colours | ENIG; **plain black** mask, white silk (Chris 2026-11-30) |
-| Mask web | **≥ 0.127 mm everywhere (Gerber-measured 2026-12-03, rigid DFM fix).** U401, J201 mask margin 0.03 mm and J601 0.02 mm (was the board's 0.05), so their webs are 0.16 mm (were 0.12 and 0.10). Webs still under 0.152 mm, all ≥ 0.127 (NextPCB black minimum): Q401 SOT-89 0.1385 (2), U301 0.145 (2), U701 0.15 (12), U1201 0.15 (14). Order note: "keep mask webs as drawn" |
+| Mask web | **≥ 0.127 mm everywhere (Gerber-measured 2026-12-03, rigid DFM fix).** U401, J201 mask margin 0.03 mm and J601 0.02 mm (was the board's 0.05), so their webs are 0.16 mm (were 0.12 and 0.10); rev C1 U301 (SOT-583, 0.5 mm pitch) pads 0.28 wide with margin 0.03: web 0.16 mm. Webs still under 0.152 mm, all ≥ 0.127 (NextPCB black minimum): Q401 SOT-89 0.1385 (2), U701 0.15 (12), U1201 0.15 (14). Order note: "keep mask webs as drawn" |
 | Thermal spokes | outer GND pours, 0.5 mm (1.0 on plated-through), full on Q802, U301, U501, U303, U1201, TVS, J202.5 |
 | H201 | plated M3, CHASSIS, no mask on both pads; copper-free r 4.5. H202-H204 unplated |
-| Silk | "BMS rev C 2026-12", 178 references; **line and text width ≥ 0.15 mm** (2026-12-03), except 6 J205 outline strokes at 0.12 mm by the board edge (0.15 would break the silk-to-edge rule) |
+| Silk | "BMS rev C1 2026-12", 180 references; **line and text width ≥ 0.15 mm** (2026-12-03), except 6 J205 outline strokes at 0.12 mm by the board edge (0.15 would break the silk-to-edge rule) |
 | Fiducials | 3 global |
 | Impedance control | none |
 | Quantity | 5 assembled |
@@ -28,15 +30,15 @@ Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01:
 ## Assembly
 - Top side only, SMT first, then through-hole: J202-J208 (Mini-Fit Jr 5569, tin, pegs) and R911 (body 1-2 mm above the board). J601 and U501 are listed SMD; J601's shell legs are through-hole.
 - **K1101 is DNP** (Chris fits it by hand with **hot air only**, low airflow, ≤ 240 °C, Q1101/Q1102 shielded; never a hotplate: under a populated 213 mm 4-layer board it re-melts every joint, adversarial DFM B8; see PCB-19). **Its 10 pads keep their paste on purpose**: the reflowed domes pre-tin them for the hot-air fit (DFM review #4/#10). U501: MSL 3 (bake per J-STD-033 if its floor life is exceeded).
-- **178 placements, 66 BOM lines** (2026-12-03), every line with an MPN. F201/F202 are one BOM line: **Keystone 3517 clips, 4 pcs, through-hole, soldered**; the glass fuses 0001.2511 (F201) and 0001.2507 (F202) are **not assembled**: supplied loose (`fab/bms-loose.csv`), Chris pushes them in. DNP: K1101 only. Not parts: TP*, H*, FID*, SG1301 (copper gap, no paste).
+- **180 placements, 67 BOM lines** (rev C1, 2026-12-04: +R303, +C307; R302 33k -> 52.3k is a new line), every line with an MPN. F201/F202 are one BOM line: **Keystone 3517 clips, 4 pcs, through-hole, soldered**; the glass fuses 0001.2511 (F201) and 0001.2507 (F202) are **not assembled**: supplied loose (`fab/bms-loose.csv`), Chris pushes them in. DNP: K1101 only. Not parts: TP*, H*, FID*, SG1301 (copper gap, no paste).
 - THT joints on solid pours: J202.5 (all 4 layers full), F201.1 and J203.2 (F.Cu + In2 full): **preheat** (or selective solder) for hole fill.
 - CPL origin: outer edge of the board's lower-left corner, same as Gerbers and drills, KiCad rotations.
-- Polarity to check against `bms-assembly.pdf`: D301, D302, D303, D902, D1201 (SMA); D401, D402, D404, D801, D1001 (SOT-23); D802, D1002 (SOD-123); U401 pin 1; J201 (contacts down).
+- Polarity to check against `bms-assembly.pdf`: D301, D302, D303, D902, D1201 (SMA); D401, D402, D404, D801, D1001 (SOT-23); D802, D1002 (SOD-123); U401 pin 1; U301 pin 1 (SOT-583, rev C1); J201 (contacts down).
 - Ask for genuine ST USBLC6-2SC6 (U601).
 
 ## Release claims (checked by `gen/release_check.py bms`)
-- Placements: 178
-- BOM lines: 66
+- Placements: 180
+- BOM lines: 67
 - DNP: K1101 (paste kept on its pads: pre-tin for the hot-air fit)
 - Vias in pads: U501 (12 Ø0.2 thermal vias in the EPAD, intentional, do not plug)
 - Rails: 5 mm on both long edges (or the fab's own rails)
@@ -44,7 +46,7 @@ Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01:
 ## Order notes for the re-upload (2026-12-03, rigid DFM review; paste into the special-request box of the board and the assembly item)
 - Panel: add 5 mm breakaway rails on both long (213.4 mm) edges, with fiducials, or use your own rails: copper reaches 0.30 mm from the edge and J601's pads are 2.3 mm from it.
 - Solder mask: black. Keep the mask webs as drawn (smallest 0.1385 mm, all ≥ 0.127 mm); do not gang-open fine-pitch pads.
-- U301 (TI RAK0009A) has 0.12-0.125 mm copper gaps between pads and to the GND pour: TI's land pattern, keep as drawn.
+- U301 (TI TPS62933DRLR, SOT-583): pads are drawn 0.3 mm longer than TI's land pattern on purpose (hand rework); keep as drawn.
 - J601 (GCT USB4105-GF-A): shell-leg annular ring 0.20 mm and peg NPTH 0.196 mm from GND pads: GCT's land pattern, keep as drawn.
 - U501 EPAD: 12 Ø0.2 mm thermal vias in the pad are intentional and open on both sides (top and bottom solder mask open); do not plug, fill or tent them.
 - U501 (Espressif ESP32-S3-WROOM-1U) is MSL 3: keep it dry-packed until assembly and bake it per J-STD-033 if its floor life (168 h at ≤ 30 °C / 60 % RH) is exceeded.

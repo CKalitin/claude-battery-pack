@@ -1,6 +1,72 @@
-# 5 V buck (B+ → 5 V): TI LMR604305SBRAKRQ1
+# 5 V buck (B+ → 5 V): TI TPS62933DRLR (rev C1)
 
-**Pick:** LMR60430-Q1, 3 A, 5 V fixed, "B" variant, WQFN-HR-9 2.5 × 2 mm. It is the only candidate found that is **in stock, does 3 A and guarantees ≤ 2 µA in shutdown**. Fallback: TPS62933DRLR (§6), if drawing a new footprint isn't wanted and a typical-only 2 µA is accepted.
+**Pick (rev C1, 2026-12-04, PCB-23):** TI **TPS62933DRLR**, 3 A, 30 V, SOT-583 (DRL, leaded, 0.5 mm pitch), RT to GND (1.2 MHz), FB divider 52.3k / 10k, L 3.3 µH and all capacitors kept. Chris: "I wouldn't mind a respin to delete the WQFN, please remember my preference for hand solderable parts when it's easily swappable in place of the QFN version." The rev C part (LMR604305, WQFN-HR) quoted 7-18 days at NextPCB and is never hand-solderable. §C1 holds the new design; §1-9 below are the rev C (LMR60430) audit, kept for the record. **What it costs:** shutdown 2 µA typ with no maximum in the datasheet (R2 asks ≤ 2 µA guaranteed): sleep typ 4.6 → **5.9 µA** (intent §4 ≤ 10 µA typ: met); the max-sum budget loses its U301 term (⚠️ bench-measure).
+
+## C1. Rev C1 design: TPS62933DRLR
+### C1.1 Requirements (same R1-R5 as §1, plus)
+| # | Requirement | From |
+|---|---|---|
+| R6 | Hand-solderable (leaded) when it is an easy swap; no WQFN/QFN | Chris 2026-12-03 and 2026-12-04 (PCB-23) |
+| R7 | In stock at LCSC (NextPCB sources there; ≤ 7 days) | team lead, PCB-23 |
+
+### C1.2 Candidates (stock: LCSC product API and DigiKey API, 2026-12-04 ~19:45 UTC)
+| Part | Package (hand-solder) | VIN abs [V] | I [A] | Shutdown typ / max [µA] | LCSC stock | Datasheet | Verdict |
+|---|---|---|---|---|---|---|---|
+| **TPS62933DRLR** (TI) | SOT-583 leaded 0.5 mm ✓ | 32 | 3 | 2 / **none given** | **21,463** (C3200405); DigiKey 53,453 | SLUSEA4D, full −40…150 °C EC table, land pattern | **✓** (R2 typ only) |
+| SY8303AIC (Silergy) | TSOT-23-8, 0.65 mm ✓✓ | 40 | 3 | 1 / **2** (25 °C) | 91,839 (C97054) | "AN_SY8303 Rev 0.9A", 2015, "Confidential, prepared for customer use", 25 °C-only table, no land pattern, no thermal curves | ✗ datasheet quality (owner rule: no sketchy datasheets). Meets R2 on paper; runner-up |
+| LMR51430XDDCR (TI) | SOT-23-6 ✓✓ | 36 | 3 | 3 / **15** | 12,816 | TI (in repo: datasheets/LMR51430.pdf) | ✗ R2 (15 µA max alone breaks the 10 µA board budget) |
+| TPS563300DRLR (TI) | SOT-583 ✓ | 28 | 3 | 2 / none | 9,982 | TI (datasheets/TPS563300.pdf) | ✗ no gain over TPS62933, lower VIN abs |
+| MP2338GTL (MPS) | SOT-583 ✓ | — | 3 | not read | 1,929 | not read | not tried: no reason to leave TI |
+| AP63300QWU (Diodes) | TSOT-26 ✓✓ | 32 | 3 | 1 / ⚠️ not read | **1** | — | ✗ stock |
+| LMR51440/51450 (TI) | WSON-12 ✗ | | 4/5 | | 3,251 / 14,037 | | ✗ R6 |
+| AP63357 (Diodes) | V-DFN ✗ | | | 1 / 3 | 4,985 | | ✗ R6 |
+| LMR604305 (rev C) | WQFN-HR ✗ | 42 | 3 | 0.7 / 1 | NextPCB 7-18 days | SNAS875E | ✗ R6, R7 |
+
+### C1.3 Path taken
+- Rev C chose LMR604305 for its guaranteed 1 µA shutdown (§2); TPS62933 was the documented fallback (§6, then at 500 kHz / 6.8 µH).
+- Rev C1 keeps L301 (SRP5030TA-3R3M, Isat 8 A) and both cap banks by running at **1.2 MHz (RT = GND)**: TI Table 10-2 lists exactly 3.3 µH / 20 µF eff for 5 V at 1200 kHz. 500 kHz would need a 6.8 µH inductor with Isat ≥ 5.8 A, a bigger footprint and more layout change.
+- Hand-solderability: the KiCad SOT-583-8 land (= TI DRL0008A) is lengthened 0.3 mm outward (`bms:SOT-583-8_HandSolder`): iron access to each lead, inner pad edge unchanged; width 0.28 (TI 0.30, lead 0.17-0.27) with mask margin 0.03 → mask web 0.16 mm ≥ 0.127 (NextPCB black).
+
+### C1.4 Pins and externals (DRL, SLUSEA4D Table 7-1)
+| Pin | Name | Connect | Note |
+|---|---|---|---|
+| 1 | RT | GND (under the body to pin 4) | < 1 kΩ → 1.2 MHz (1.0-1.35) |
+| 2 | EN | REG1 via R307 10k; R301 100k to GND | floats high if open: pull-down mandatory |
+| 3 | VIN | +BATT; C301 100n at the pin, C302/C303 4.7 µF 50 V | abs 32 V vs 24.4 V clamp ✓ |
+| 4 | GND | GND pour (full), via | |
+| 5 | SW | L301, C304 | |
+| 6 | BST | C304 100 nF 50 V to SW | ≥ 16 V X5R/X7R (§10.2.2.5) |
+| 7 | SS | **C307 47 nF** to GND | ≥ 6.8 nF, never float |
+| 8 | FB | **R302 52.3k** to +5V, **R303 10k** to GND | |
+
+### C1.5 Calculations (`design/calc/buck_5v_tps62933.py`, output `buck_5v_tps62933.out`)
+| Item | Result | Source |
+|---|---|---|
+| VOUT | 0.8 × (1 + 52.3/10) = **4.984 V**; worst 4.795-5.178 V (VFB 784-816 mV, 1 % R, IFB) | Eq 14, §8.5 |
+| Duty limits | tON 152 ns at 24.4 V / 1.35 MHz (min 70); tOFF 370 ns at 10 V (min 140): no foldback | Eq 7-8 |
+| Ripple | ΔIL 0.83 A p-p at 14.6 V (K 0.28), 1.00 A at 24.4 V, worst 1.51 A (L −20 %, 1.0 MHz) | Eq 15 |
+| Inductor | IL_PEAK 3.42 A, RMS 3.01 A (Irms 5 A); Isat 8 × 0.8 = 6.4 A ≥ IHS_LIMIT max 5.8 A ✓ | Eq 17-18, §10.2.2.7 |
+| Valley limit | 2.9 A min + ripple/2 → 3.22 A DC at 10 V (≥ 3 A ✓, 7 % margin) | §8.5 ILS_LIMIT |
+| COUT | 28 µF eff ≥ Eq 21 15.1 µF (1.5 A step, 250 mV) and Table 10-2 min 10 µF; ripple 3.1 mV | Eq 20-21 |
+| CIN | ripple 95 mV at 3 A; RMS 1.5 A over two 1206 | Eq 22-23 |
+| Soft start | 47 nF → 5.8-8.4 ms; COUT charge 24 mA | Eq 6 |
+| EN | on 3.02 V (> 1.28, ≤ 5.5 rec, < 6 abs); off 0.21 V with Ip + Ih 2.1 µA × 100k (< 1.1 V) | §8.5 |
+| Thermal | IC loss ≈ 0.87 W at 3 A / 14.6 V → TJ 112 °C (EVM RθJA 60.2) to 158 °C (JEDEC 112.2, not for design); 2.45 A peak 0.62 W → 98-130 °C; 1.2 A typ 0.21 W → 73-84 °C. ⚠️ R_DS(on) ×1.4 hot and 10 ns edges assumed | §8.4, §10.2.2.11 |
+| Sleep | ISHDN 2 µA typ, **no max** (Fig 8-2 vs TJ): board 4.6 → 5.9 µA typ | §8.5 |
+
+### C1.6 Layout (§12.1)
+- C301 100 nF across VIN-GND (pins 3-4) at 1.0 mm; C302/C303 behind it; one +BATT via (235.75, 145.2) since C301 moved 0.4 mm left for the EN escape.
+- SW: 0.28 mm out of the pin, then 0.8 mm to C304 and into the L301 SW pour; BST 0.28 mm to C304 (C304 now vertical beside pins 5-6).
+- FB divider and SS cap on the right, away from SW; FB senses +5V at the via (245.2, 146.9) on the +5V feed to D302 (≈ 3 mV drop at the LDO's current).
+- RT to GND runs under the body between the pad rows (0.81 mm gap, 0.2 mm track, 0.30 mm clearance).
+- ⚠️ No thermal-via array under the IC (no exposed pad on SOT-583); heat leaves through pin 4 and the full-connect pour.
+
+### C1.7 Open
+- ⚠️ Shutdown has no datasheet maximum: bench-measure board sleep (bringup).
+- ⚠️ Case temperature at 2.5 A continuous in the closed box (bench); TI's "TPS62933 Thermal Performance with SOT583 Package" application report (cited in SLUSEA4D §10.2.2.8) not read.
+- Buy: LCSC C3200405 (USD 0.53 @1, 2026-12-04), DigiKey TPS62933DRLR (USD 1.70 @1). R302 RC0603FR-0752K3L: DigiKey 23,928 (LCSC equivalent UNI-ROYAL 0603WAF5232T5E C23198, 180,800).
+
+# Rev C record: LMR604305 (superseded by C1)
 
 ## 1. Requirements
 | # | Requirement | From |

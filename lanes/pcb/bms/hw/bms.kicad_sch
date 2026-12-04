@@ -6,8 +6,8 @@
 	(paper "A2")
 	(title_block
 		(title "1. Claude battery pack BMS: block diagram")
-		(date "2026-12-01")
-		(rev "B")
+		(date "2026-12-04")
+		(rev "C1")
 	)
 	(lib_symbols
 	)

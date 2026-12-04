@@ -60,8 +60,10 @@ def spec(sh):
     def crcw(value, mpn):
         return sh.R(value, size="0805", mpn=mpn, mfr="Vishay Dale", datasheet=DS_CRCW)
 
-    sh.r_p1 = crcw("2.2M", "CRCW08052M20FKEA")
-    sh.r_p2 = crcw("2.2M", "CRCW08052M20FKEA")
+    # R1309/R1310: Yageo RC0805FR-072M2L (PCB-19, 2026-12-03: stocked at the assembler; same 1 %, 150 V, 0805)
+    DS_RC = "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+    sh.r_p1 = sh.R("2.2M", size="0805", mpn="RC0805FR-072M2L", mfr="Yageo", datasheet=DS_RC)
+    sh.r_p2 = sh.R("2.2M", size="0805", mpn="RC0805FR-072M2L", mfr="Yageo", datasheet=DS_RC)
     sh.r_n = crcw("1.8M", "CRCW08051M80FKEA")
     sh.r_sense = crcw("200k", "CRCW0805200KFKEA")
     sh.c_imd = c100n()

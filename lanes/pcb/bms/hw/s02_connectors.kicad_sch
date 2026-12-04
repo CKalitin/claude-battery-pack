@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "2. CONNECTORS")
-		(date "2026-12-01")
-		(rev "B")
+		(date "2026-12-04")
+		(rev "C1")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"
