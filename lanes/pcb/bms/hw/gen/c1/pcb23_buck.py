@@ -2,6 +2,7 @@
 """Rev C1 (PCB-23): U301 LMR604305 (WQFN-HR) -> TPS62933DRLR (SOT-583, hand-solderable pads).
 Swaps the footprint in place, adds R303 (FB bottom) and C307 (SS), re-nets R302 (now FB top),
 removes the old U301 local copper and draws the new local copper. Only the buck area changes.
+Runs on the rev C board (git show c21c5779~1:lanes/pcb/bms/hw/bms.kicad_pcb), not on its own output.
 Usage: python3 pcb23_buck.py ../../bms.kicad_pcb"""
 import os, sys
 G = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, G)
@@ -92,10 +93,20 @@ trk('+BATT', [(235.9, 146.03), (235.75, 145.2)], 0.4)
 trk('GND', [(L, y4), (237.6, y4), c301g], 0.28)
 trk('GND', [c301g, (234.4, 148.97)], 0.6)
 trk('GND', [c301g, (237.0, 149.19)], 0.4)                       # existing GND via
-via('GND', 238.55, 148.75)
-trk('GND', [(L, y4), (L, y4 + 0.5), (238.55, 148.75)], 0.28)
-# RT pin 1 -> GND pin 4 under the body (centre gap 0.81 mm)
-trk('GND', [(L, y1), (CX, y1), (CX, y4), (L, y4)], 0.2)
+# review M1 (pcb23-c1-buck-review.md): no exposed pad, heat leaves through the pins -> GND via ring at pin 4,
+# a via in the pin-1 island, a second +BATT via at C301
+via('GND', 238.65, 148.85)
+trk('GND', [(L, y4), (L, y4 + 0.5), (238.65, 148.85)], 0.28)
+via('GND', 239.2, 148.2)
+trk('GND', [(CX - 0.5, y4), (239.2, 148.2)], 0.28)
+via('GND', 237.85, 148.95)
+trk('GND', [(237.6, y4), (237.85, 148.95)], 0.28)
+via('GND', 238.6, 145.45)
+trk('GND', [(L, y1), (238.6, 145.45)], 0.28)
+via('+BATT', 236.5, 145.5)
+trk('+BATT', [c301p, (236.5, 145.5)], 0.4)
+# RT pin 1 -> GND pin 4 under the body (centre gap 0.81 mm); 0.3 wide for heat (0.255 mm to the signal pads)
+trk('GND', [(L, y1), (CX, y1), (CX, y4), (L, y4)], 0.3)
 # R301 GND pad -> existing GND via
 trk('GND', [pad('R301', '2'), (238.32, 143.38)], 0.4)
 # EN pin 2: out the left end, up between C301 and the IC, to R301 / R307

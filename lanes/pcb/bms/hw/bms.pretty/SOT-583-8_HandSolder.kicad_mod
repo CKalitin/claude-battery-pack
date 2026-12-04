@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "TI DRL0008A SOT-5X3 (SLUSEA4D, 4224486/G) land pattern, pads lengthened 0.3 mm outward for iron soldering; pad width 0.28 (TI 0.30, lead 0.17-0.27) and mask margin 0.03 so the 0.5 mm pitch mask web is 0.16 mm (NextPCB black min 0.127). https://www.ti.com/lit/ds/symlink/tps62933.pdf")
+	(descr "TI DRL0008A SOT-5X3 (SLUSEA4D, 4224486/G) land pattern, pads lengthened 0.3 mm outward for iron soldering (paste only on the 0.67 mm TI stencil length, aperture pads); pad width 0.28 (TI 0.30, lead 0.17-0.27) and mask margin 0.03 so the 0.5 mm pitch mask web is 0.16 mm (NextPCB black min 0.127). https://www.ti.com/lit/ds/symlink/tps62933.pdf")
 	(tags "SOT-583-8 DRL hand solder")
 	(property "Reference" "REF**"
 		(at 0 -2.2 0)
@@ -194,7 +194,7 @@
 	(pad "1" smd roundrect
 		(at -0.89 -0.75)
 		(size 0.97 0.28)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.03)
 		(roundrect_rratio 0.1666666667)
 		(thermal_bridge_angle 45)
@@ -203,7 +203,7 @@
 	(pad "2" smd roundrect
 		(at -0.89 -0.25)
 		(size 0.97 0.28)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.03)
 		(roundrect_rratio 0.1666666667)
 		(thermal_bridge_angle 45)
@@ -212,7 +212,7 @@
 	(pad "3" smd roundrect
 		(at -0.89 0.25)
 		(size 0.97 0.28)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.03)
 		(roundrect_rratio 0.1666666667)
 		(thermal_bridge_angle 45)
@@ -221,7 +221,7 @@
 	(pad "4" smd roundrect
 		(at -0.89 0.75)
 		(size 0.97 0.28)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.03)
 		(roundrect_rratio 0.1666666667)
 		(thermal_bridge_angle 45)
@@ -230,7 +230,7 @@
 	(pad "5" smd roundrect
 		(at 0.89 0.75)
 		(size 0.97 0.28)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.03)
 		(roundrect_rratio 0.1666666667)
 		(thermal_bridge_angle 45)
@@ -239,7 +239,7 @@
 	(pad "6" smd roundrect
 		(at 0.89 0.25)
 		(size 0.97 0.28)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.03)
 		(roundrect_rratio 0.1666666667)
 		(thermal_bridge_angle 45)
@@ -248,7 +248,7 @@
 	(pad "7" smd roundrect
 		(at 0.89 -0.25)
 		(size 0.97 0.28)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.03)
 		(roundrect_rratio 0.1666666667)
 		(thermal_bridge_angle 45)
@@ -257,11 +257,59 @@
 	(pad "8" smd roundrect
 		(at 0.89 -0.75)
 		(size 0.97 0.28)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.03)
 		(roundrect_rratio 0.1666666667)
 		(thermal_bridge_angle 45)
 		(uuid "c44da805-c063-4a08-bb9b-74907d6e2e33")
+	)
+	(pad "" smd roundrect
+		(at -0.74 -0.75)
+		(size 0.67 0.28)
+		(layers "F.Paste")
+		(roundrect_rratio 0.178571)
+	)
+	(pad "" smd roundrect
+		(at -0.74 -0.25)
+		(size 0.67 0.28)
+		(layers "F.Paste")
+		(roundrect_rratio 0.178571)
+	)
+	(pad "" smd roundrect
+		(at -0.74 0.25)
+		(size 0.67 0.28)
+		(layers "F.Paste")
+		(roundrect_rratio 0.178571)
+	)
+	(pad "" smd roundrect
+		(at -0.74 0.75)
+		(size 0.67 0.28)
+		(layers "F.Paste")
+		(roundrect_rratio 0.178571)
+	)
+	(pad "" smd roundrect
+		(at 0.74 0.75)
+		(size 0.67 0.28)
+		(layers "F.Paste")
+		(roundrect_rratio 0.178571)
+	)
+	(pad "" smd roundrect
+		(at 0.74 0.25)
+		(size 0.67 0.28)
+		(layers "F.Paste")
+		(roundrect_rratio 0.178571)
+	)
+	(pad "" smd roundrect
+		(at 0.74 -0.25)
+		(size 0.67 0.28)
+		(layers "F.Paste")
+		(roundrect_rratio 0.178571)
+	)
+	(pad "" smd roundrect
+		(at 0.74 -0.75)
+		(size 0.67 0.28)
+		(layers "F.Paste")
+		(roundrect_rratio 0.178571)
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-583-8.step"

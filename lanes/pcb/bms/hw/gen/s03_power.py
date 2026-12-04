@@ -37,7 +37,10 @@ def spec(sh):
     sh.c_in1 = sh.C("4.7u", "50V", "X7R", "1206")
     sh.c_in2 = sh.C("4.7u", "50V", "X7R", "1206")
     sh.r_en = sh.R("100k")
-    sh.r_fbt = sh.R("52.3k")                           # was R_RT 33k (LMR60430); FB top, design/calc/buck_5v_tps62933.py
+    # FB top (was R_RT 33k for the LMR60430), design/calc/buck_5v_tps62933.py. UNI-ROYAL: LCSC C23198 stocked (180k,
+    # 2026-12-04), where NextPCB buys; Yageo RC0603FR-0752K3L only confirmed at DigiKey (review m1). 1 %, 100 ppm/K, 75 V.
+    sh.r_fbt = sh.R("52.3k", mpn="0603WAF5232T5E", mfr="UNI-ROYAL",
+                    datasheet="https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23198")
     sh.c_boot = sh.C("100n", "50V", "X7R", "0603")
     sh.l1 = sh.part("L", "Device:L", "3.3uH 5A", "Inductor_SMD:L_Bourns_SRP5030T",
                     "SRP5030TA-3R3M", "Bourns", Description="3.3 uH, Isat 8 A, DCR 38 mOhm")
@@ -144,7 +147,7 @@ def draw(sh, s):
         gnd(s, at(rt, -5.08, 0), 5.08)
         # SS: 47 nF to GND (must not float)
         ss = s.pin(u, 7)
-        sx = at(ss, -12.7, 0)
+        sx = at(ss, -17.78, 0)
         s.wire(ss, sx)
         down(sh, s, sh.c_ss, sx)
         # EN: 100k to GND, driven by BQ REG1 through 10k
@@ -166,7 +169,7 @@ def draw(sh, s):
         s.wire(boot, (xr + 2.54, boot[1]), (xr + 2.54, s.pin(sh.c_boot, 1)[1]), s.pin(sh.c_boot, 1))
         s.wire(sw, (xb, sw[1]))
         lend = series(sh, s, sh.l1, (xb, sw[1]))
-        out_nodes = [at(lend, 15.24 + 15.24 * i, 0) for i in range(2)]
+        out_nodes = [at(lend, 27.94 + 15.24 * i, 0) for i in range(2)]
         for c, node in zip((sh.c_out1, sh.c_out2), out_nodes):
             down(sh, s, c, node)
         o5 = at(out_nodes[-1], 7.62, 0)

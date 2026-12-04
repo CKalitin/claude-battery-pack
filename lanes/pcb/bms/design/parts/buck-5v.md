@@ -51,20 +51,22 @@
 | CIN | ripple 95 mV at 3 A; RMS 1.5 A over two 1206 | Eq 22-23 |
 | Soft start | 47 nF → 5.8-8.4 ms; COUT charge 24 mA | Eq 6 |
 | EN | on 3.02 V (> 1.28, ≤ 5.5 rec, < 6 abs); off 0.21 V with Ip + Ih 2.1 µA × 100k (< 1.1 V) | §8.5 |
-| Thermal | IC loss ≈ 0.87 W at 3 A / 14.6 V → TJ 112 °C (EVM RθJA 60.2) to 158 °C (JEDEC 112.2, not for design); 2.45 A peak 0.62 W → 98-130 °C; 1.2 A typ 0.21 W → 73-84 °C. ⚠️ R_DS(on) ×1.4 hot and 10 ns edges assumed | §8.4, §10.2.2.11 |
-| Sleep | ISHDN 2 µA typ, **no max** (Fig 8-2 vs TJ): board 4.6 → 5.9 µA typ | §8.5 |
+| Thermal (after review M1) | IC loss from TI's measured efficiency (Fig 8-19) and hot RDS(on) (Fig 8-3/8-4): **1.19 W at 3 A / 14.6 V → TJ 131 °C (EVM RθJA 60.2) … 193 °C (JEDEC 112.2)**; 0.88 W at 2.45 A → 113-159 °C; 0.33 W at 1.2 A typ → 80-97 °C (60 °C board air). **3 A continuous at 60 °C is not shown.** Real load: 1.2 A typ; 2.45 A only with the LEDs held at the 10 W cap. Copper added: 3 GND vias at pin 4, 1 in the pin-1 island, 0.3 mm under-body GND link, 2 +BATT vias at C301 | §8.4, Fig 8-19, review M1 |
+| +5V rail | ≈ 42 µF eff with C1202 (2 × TI typical): start-up and loop ⚠️ bench; 1.5 A step dip ≈ 90 mV → 4.705 V at the DC corner vs 4.7 V shunt min (LED steps are slow PWM ramps) | Eq 21, review m4/m5 |
+| Sleep | ISHDN 2 µA typ, **no max**; Fig 8-2 reads 2.2-2.35 µA at 25 °C: board 4.6 → **5.9-6.2 µA typ** | §8.5 |
 
 ### C1.6 Layout (§12.1)
 - C301 100 nF across VIN-GND (pins 3-4) at 1.0 mm; C302/C303 behind it; one +BATT via (235.75, 145.2) since C301 moved 0.4 mm left for the EN escape.
 - SW: 0.28 mm out of the pin, then 0.8 mm to C304 and into the L301 SW pour; BST 0.28 mm to C304 (C304 now vertical beside pins 5-6).
 - FB divider and SS cap on the right, away from SW; FB senses +5V at the via (245.2, 146.9) on the +5V feed to D302 (≈ 3 mV drop at the LDO's current).
 - RT to GND runs under the body between the pad rows (0.81 mm gap, 0.2 mm track, 0.30 mm clearance).
-- ⚠️ No thermal-via array under the IC (no exposed pad on SOT-583); heat leaves through pin 4 and the full-connect pour.
+- No exposed pad on SOT-583: heat leaves through the pins. After review M1: pin 4 full to the F.Cu pour with 3 GND vias within 1.5 mm, a GND via in the pin-1 island (238.6, 145.45), the under-body pin 1-4 link 0.3 mm, and two +BATT vias at C301.
+- Paste only on TI's 0.67 mm stencil length (aperture pads), copper 0.97 mm for the iron (review m3).
 
 ### C1.7 Open
 - ⚠️ Shutdown has no datasheet maximum: bench-measure board sleep (bringup).
-- ⚠️ Case temperature at 2.5 A continuous in the closed box (bench); TI's "TPS62933 Thermal Performance with SOT583 Package" application report (cited in SLUSEA4D §10.2.2.8) not read.
-- Buy: LCSC C3200405 (USD 0.53 @1, 2026-12-04), DigiKey TPS62933DRLR (USD 1.70 @1). R302 RC0603FR-0752K3L: DigiKey 23,928 (LCSC equivalent UNI-ROYAL 0603WAF5232T5E C23198, 180,800).
+- ⚠️ **Thermal:** case temperature at 2.5 A and 3 A continuous in the closed box (bench). Until that passes, firmware should hold the LED rail to its 5 W default for continuous use (10 W only in bursts) ⚠️ firmware owner; TI's "TPS62933 Thermal Performance with SOT583 Package" application report (cited in SLUSEA4D §10.2.2.8) not read.
+- Buy: LCSC C3200405 (USD 0.53 @1, 2026-12-04), DigiKey TPS62933DRLR (USD 1.70 @1). R302 is **UNI-ROYAL 0603WAF5232T5E** (LCSC C23198, 180,700, 2026-12-04; review m1: the Yageo part was only confirmed at DigiKey).
 
 # Rev C record: LMR604305 (superseded by C1)
 

@@ -83,17 +83,25 @@ v_off = I_EN_PU * R_EN_PD     # REG1 off: ~10 MΩ to VSS in SHUTDOWN (bq76952 §
 p(f"EN on {v_on:.2f} V (>{EN_RISE_MAX} V, <= rec {EN_REC_MAX} V, abs {EN_ABS_MAX} V) -> {'OK' if EN_RISE_MAX < v_on <= EN_REC_MAX else 'FAIL'}")
 p(f"EN off {v_off*1e3:.0f} mV with Ip+Ih worst {I_EN_PU*1e6:.1f} uA (< {EN_FALL_MIN} V) -> {'OK' if v_off < EN_FALL_MIN else 'FAIL'}")
 p(f"   EN abs max if REG1 failed to its 5 V max setting: {5.0*R_EN_PD/(R_EN_SER+R_EN_PD):.2f} V < {EN_ABS_MAX} V")
-# ---- losses / thermal -----------------------------------------------------------------------
+# ---- losses / thermal (review M1: the first model, 10 ns edges and x1.4 RDS, gave 0.87 W at 3 A and was low) ---
+# TI measured efficiency, SLUSEA4D Fig 8-19 (3.3 V out, 1.2 MHz, 12 V in, 3 A): ~89.5 % -> ~1.16 W total incl. inductor.
+# RDS(on) at TJ ~125 C from Fig 8-3/8-4: HS ~110 mΩ, LS ~42 mΩ. 5 V out from 14.6 V: conduction + switching/gate.
+HS_HOT, LS_HOT = 0.110, 0.042
+K_SW = 0.6 / (14.6 * 3.0)        # switching+gate share fitted to ~0.6 W at 14.6 V / 3 A (reviewer's reading of Fig 8-19) ⚠️
 def loss(i, vin):
     d = VOUT / vin
-    pc = i**2 * RDS_HOT * (d * RDS_HS + (1 - d) * RDS_LS)
-    ps = 0.5 * vin * i * T_SW_EDGE * F_SW      # ½·V·I·(tr+tf)·f, tr+tf = T_SW_EDGE ⚠️
-    pq = vin * 1e-3                            # ⚠️ ~1 mA gate/bias at 1.2 MHz assumed
-    return pc + ps + pq
-for name, i in (("rated", IOUT_RATED), ("peak", IOUT_PEAK), ("typical", IOUT_TYP)):
-    pw = loss(i, VIN_MAX); pl = i**2 * 0.038
-    p(f"{name:8s} {i:.2f} A at 14.6 V: IC {pw:.2f} W, L copper {pl:.2f} W; TJ {T_AMB+pw*TH_EVM:.0f} C (EVM RθJA) / {T_AMB+pw*TH_JEDEC:.0f} C (JEDEC RθJA); limit 150, TSD 165")
+    return i**2 * (d * HS_HOT + (1 - d) * LS_HOT) + K_SW * vin * i
+for name, i in (("rated", IOUT_RATED), ("LED cap", IOUT_PEAK), ("typical", IOUT_TYP)):
+    pw = loss(i, VIN_MAX)
+    p(f"{name:8s} {i:.2f} A at 14.6 V: IC {pw:.2f} W; TJ {T_AMB+pw*TH_EVM:.0f} C (EVM 60.2, 2-layer 2 oz) .. {T_AMB+pw*TH_JEDEC:.0f} C (JEDEC 112.2, pessimistic); limit 150, TSD 165")
+p("   -> 3 A continuous at 60 C board air is NOT shown (B38): bench case temperature at 2.5 A and 3 A in the closed box.")
+p("   board copper (rev C1 after review): pin 4 full pour + 3 GND vias, pin-1 island + 1 GND via, 0.3 mm GND link under the body, 2 +BATT vias at C301")
+# ---- whole +5V rail capacitance and load step (review m4, m5) ------------------------------------------
+C_RAIL = COUT_EFF + 14e-6        # + C1202 22 µF 1206 at the LED eFuse input, ~14 µF at 5 V
+dv_step = dI / (F_SW * C_RAIL * K) * ((1 - D) * (1 + K) + K**2 / 12 * (2 - D))
+p(f"+5V rail eff C ~{C_RAIL*1e6:.0f} uF (2x TI typical 20 uF: start-up and loop to be bench-checked ⚠️); 1.5 A step dip ~{dv_step*1e3:.0f} mV (Eq 21 inverted)")
+p(f"   worst DC low {vlo:.3f} V - {dv_step*1e3:.0f} mV = {vlo-dv_step:.3f} V vs 4.7 V shunt minimum ({'OK' if vlo-dv_step>=4.7 else 'MARGINAL'}); real steps are the LED PWM ramp (slow) ⚠️")
 # ---- sleep ----------------------------------------------------------------------------------
-p("Sleep: ISHDN 2 uA typ, no max (§8.5); Fig 8-2 vs TJ. Rev C part LMR604305: 0.7 typ / 1 max.")
-p(f"   board typ budget 4.6 uA (rev C) -> {4.6-0.7+2.0:.1f} uA typ with TPS62933 (intent §4 <= 10 uA typ)")
+p("Sleep: ISHDN 2 uA typ, no max (§8.5); Fig 8-2 reads ~2.2-2.35 uA at 25 C (review N). Rev C part LMR604305: 0.7 typ / 1 max.")
+p(f"   board typ budget 4.6 uA (rev C) -> {4.6-0.7+2.0:.1f}-{4.6-0.7+2.35:.1f} uA typ with TPS62933 (intent §4 <= 10 uA typ)")
 p(f"   sum of 25 C maxima 10.6 uA (rev C) -> {10.6-1.0:.1f} uA + TPS62933 (no max given) ⚠️ bench-measure")

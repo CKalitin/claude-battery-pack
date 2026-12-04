@@ -20,9 +20,13 @@ tSS = 5.8..8.4 ms (47 nF; >= 6.8 nF required)
 EN on 3.02 V (>1.28 V, <= rec 5.5 V, abs 6.0 V) -> OK
 EN off 210 mV with Ip+Ih worst 2.1 uA (< 1.1 V) -> OK
    EN abs max if REG1 failed to its 5 V max setting: 4.55 V < 6.0 V
-rated    3.00 A at 14.6 V: IC 0.87 W, L copper 0.34 W; TJ 112 C (EVM RθJA) / 158 C (JEDEC RθJA); limit 150, TSD 165
-peak     2.45 A at 14.6 V: IC 0.62 W, L copper 0.23 W; TJ 98 C (EVM RθJA) / 130 C (JEDEC RθJA); limit 150, TSD 165
-typical  1.20 A at 14.6 V: IC 0.21 W, L copper 0.05 W; TJ 73 C (EVM RθJA) / 84 C (JEDEC RθJA); limit 150, TSD 165
-Sleep: ISHDN 2 uA typ, no max (§8.5); Fig 8-2 vs TJ. Rev C part LMR604305: 0.7 typ / 1 max.
-   board typ budget 4.6 uA (rev C) -> 5.9 uA typ with TPS62933 (intent §4 <= 10 uA typ)
+rated    3.00 A at 14.6 V: IC 1.19 W; TJ 131 C (EVM 60.2, 2-layer 2 oz) .. 193 C (JEDEC 112.2, pessimistic); limit 150, TSD 165
+LED cap  2.45 A at 14.6 V: IC 0.88 W; TJ 113 C (EVM 60.2, 2-layer 2 oz) .. 159 C (JEDEC 112.2, pessimistic); limit 150, TSD 165
+typical  1.20 A at 14.6 V: IC 0.33 W; TJ 80 C (EVM 60.2, 2-layer 2 oz) .. 97 C (JEDEC 112.2, pessimistic); limit 150, TSD 165
+   -> 3 A continuous at 60 C board air is NOT shown (B38): bench case temperature at 2.5 A and 3 A in the closed box.
+   board copper (rev C1 after review): pin 4 full pour + 3 GND vias, pin-1 island + 1 GND via, 0.3 mm GND link under the body, 2 +BATT vias at C301
++5V rail eff C ~42 uF (2x TI typical 20 uF: start-up and loop to be bench-checked ⚠️); 1.5 A step dip ~90 mV (Eq 21 inverted)
+   worst DC low 4.795 V - 90 mV = 4.705 V vs 4.7 V shunt minimum (OK); real steps are the LED PWM ramp (slow) ⚠️
+Sleep: ISHDN 2 uA typ, no max (§8.5); Fig 8-2 reads ~2.2-2.35 uA at 25 C (review N). Rev C part LMR604305: 0.7 typ / 1 max.
+   board typ budget 4.6 uA (rev C) -> 5.9-6.2 uA typ with TPS62933 (intent §4 <= 10 uA typ)
    sum of 25 C maxima 10.6 uA (rev C) -> 9.6 uA + TPS62933 (no max given) ⚠️ bench-measure
