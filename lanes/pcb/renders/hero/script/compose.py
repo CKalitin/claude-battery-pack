@@ -8,11 +8,14 @@ fill = float(sys.argv[3]) if len(sys.argv) > 3 else 0.80
 W, H = 2400, 1500
 im = Image.open(src).convert('RGBA')
 a = im.getchannel('A')
+# v3: the floor shadow comes from a second render of the same view with KiCad's post-processing on
+# (argv[4]); the board itself comes from the clean render (post-processing off, no sawtooth).
+sa = Image.open(sys.argv[4]).getchannel('A') if len(sys.argv) > 4 else a
 # deepen KiCad's faint floor shadow (alpha < ~40) so it reads on a light floor
 # split into board (opaque) and shadow (faint); soften the shadow so it reads
 # as a studio contact shadow rather than a hard offset slab
 board_mask = a.point(lambda v: v if v > 60 else 0)
-shadow = a.point(lambda v: 0 if v > 60 else min(255, int(v * 3.2)))
+shadow = sa.point(lambda v: 0 if v > 60 else min(255, int(v * 3.2)))
 shadow = shadow.filter(ImageFilter.GaussianBlur(radius=max(4, im.size[0] // 300)))
 sh = Image.new('RGBA', im.size, (40, 42, 48, 0)); sh.putalpha(shadow)
 im.putalpha(board_mask)

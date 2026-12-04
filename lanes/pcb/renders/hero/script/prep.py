@@ -112,6 +112,10 @@ def minifit(ncol):
     # latch ramp on top: sunk 0.5 mm into the housing, set back from the mating face
     xm = (-2.7 + x1) / 2
     m.box(xm - 1.6, xm + 1.6, 8.5, 13.7, H - 0.5, H + 1.2, NYLON, spec=0.15)
+    # board-lock pegs (v3): the 3 mm NPTH at y -7.3 (footprint coords) is filled by the housing's
+    # nylon peg; without it the hole showed the lit housing through it as a pale disc (LED J1).
+    for xp in ({1: (0,), 2: (2.1,), 3: (0, 8.4), 4: (0, 12.6)}[ncol]):
+        m.cyl_z(xp, 7.3, -1.6 - 0.1, G + 0.2, 1.42, NYLON, spec=0.15, shin=0.2)
     # pins: see plug() (one per plated hole, added to every THT footprint)
     return m
 
@@ -125,8 +129,9 @@ def keystone3517():
             m.box(xa + 0.6, xb - 0.6, y0, y1, 0.4, 6.2, TIN, spec=0.7, shin=0.6)
     m.cyl_x(1.55, 6.3, 0, 5.0, 2.6, CAP, spec=0.8, shin=0.7)
     m.cyl_x(16.8, 21.55, 0, 5.0, 2.6, CAP, spec=0.8, shin=0.7)
-    m.cyl_x(6.0, 17.1, 0, 5.0, 2.45, GLASS, spec=0.9, shin=0.9, transp=0.35)   # ends hidden in the caps
-    m.cyl_x(5.8, 17.3, 0, 5.0, 0.15, hexc('8A6A3A'), n=16)                   # fuse wire
+    # v3: opaque frosted glass. The see-through tube refracted the silkscreen under it into
+    # mirrored text on the fuse body; a solid milky tube reads as a fuse and shows no text.
+    m.cyl_x(6.0, 17.1, 0, 5.0, 2.45, GLASS, spec=0.6, shin=0.7)                # ends hidden in the caps
     return m
 
 def wroom1u():
@@ -190,7 +195,7 @@ def fix_models(s):
     return ''.join(out), n
 
 
-def plug(pads, t):
+def plug(pads, t, bottom=False):
     """Solder-filled pins for every plated hole of a footprint (v2, 2026-12-04).
     KiCad's lower side lights (elevation -67 deg) shine up through any open
     or part-filled plated hole; the 0.64 mm square stubs of v1 sat in 1.8 mm
@@ -200,7 +205,8 @@ def plug(pads, t):
     with a solder fillet on both sides."""
     m = Mesh()
     for x, y, drill, pmin in pads:
-        y = -y                                   # footprint y down -> model y up
+        y = -y if not bottom else y              # footprint y down -> model y up (bottom-side
+                                                 # footprints store y already mirrored, v3)
         rp = drill / 2 + 0.05; rf = max(rp + 0.1, min(pmin / 2 - 0.1, rp + 0.45))
         m.cyl_z(x, y, -t - 0.9, 0.9, min(rp, 0.45), TIN, spec=0.6, shin=0.4)   # lead/tip
         m.cyl_z(x, y, -t - 0.25, 0.20, rp, TIN, spec=0.6, shin=0.4)            # hole fill
@@ -224,7 +230,8 @@ def add_plugs(s, tag):
         if pads and name and 'MountingHole' not in name:
             ref = re.search(r'\(property "Reference" "([^"]+)"', fp).group(1)
             fn = os.path.join(MOD, 'plug_%s_%s.wrl' % (tag, ref))
-            plug(pads, t).write(fn)
+            bottom = re.search(r'\(layer "([^"]+)"', fp).group(1) == 'B.Cu'
+            plug(pads, t, bottom).write(fn)
             d = 1; k = 0
             while d:
                 c = fp[k]; d += (c == '(') - (c == ')'); k += 1
