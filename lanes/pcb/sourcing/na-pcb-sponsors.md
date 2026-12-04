@@ -87,6 +87,8 @@ Aaron Holtzman suggested on X that I ask you. I'd rather have the boards made in
 
 Gerbers, BOMs with manufacturer part numbers, and pick-and-place files are ready; I can supply the LED pixels if you can't source them. I'd like them assembled by about December 22 if that's possible. What turn time could you do, and can you source the parts?
 
+Could you also quote 2 of each, in case full sponsorship isn't possible?
+
 In return, I'd write up the build with CCI credited and photos of the boards, on my blog, GitHub and X, as I did for my earlier analog BMS board, which PCBWay made free for a review (ckalitin.com/posts/analog-bms-project). I can pick the boards up.
 
 Thank you,
@@ -106,6 +108,8 @@ I'd like to apply for your sponsorship program for assembly of two boards, turnk
 
 The key parts are in DigiKey stock, and Gerbers, BOMs and pick-and-place files are ready. I'm aiming to have the boards in Vancouver by about December 22. What turn time is realistic for you?
 
+Could you also quote 2 of each, in case full sponsorship isn't possible?
+
 In return, Screaming Circuits would be credited in the build write-up on my blog, GitHub and X, with photos of the boards, as I did for my earlier analog BMS board, which PCBWay made free for a review (ckalitin.com/posts/analog-bms-project).
 
 Thank you,
@@ -122,6 +126,8 @@ I'm a UBC engineering student, and I built the high-voltage controller for UBC S
 - Front LED board: 2 layers, 160 × 265 mm, black mask, 623 parts (309 2020 RGB pixels), 2 to 5 assembled.
 
 Gerbers, BOMs with manufacturer part numbers, and pick-and-place files are ready; I can supply the LED pixels if you can't source them. I'd like them delivered to Vancouver by about December 22. What turn time could you offer?
+
+Could you also quote 2 of each, in case full sponsorship isn't possible?
 
 In return, Bittele would be credited in the build write-up on my blog, GitHub and X, with photos of the boards, as I did for my earlier analog BMS board, which PCBWay made free for a review (ckalitin.com/posts/analog-bms-project).
 
