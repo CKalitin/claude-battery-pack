@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: PE bonding of the coated plates and body halves on capped studs (helper main-battery-pe-bond, mech-design rule 15)
+Current task: PE bonding (D58) modelled, CLEAN (86a979a); fresh mech-review running; then SCS re-quote with the added PEM hardware
 Blockers: none (waiting: TRC tracking #WEB54563, Docan tracking)
 Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
-Last result: mech skills live + reviewed (MB-26); TRC inverter ordered (MB-6)
+Last result: PE bonds on capped SCS hardware for plates + body halves, full run CLEAN
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
