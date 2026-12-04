@@ -27,7 +27,7 @@
 | bus_mod_in (Cu .125, in-bar) | 1 | 12.63 | 12.63 | live SCS cart 2026-12-04 | ✓ |
 | strap_main (Cu .125, 2 bends) | 1 | 33.11 | 33.11 | live SCS cart 2026-12-04: bent Z (90 up at y 3.3, 90 down at y 28.6), deburr | ✓ |
 | diffuser_f (white acrylic .118) | 1 | 16.60 | 16.60 | live SCS cart 2026-12-04 | ✓ |
-| **SCS subtotal** | | | **1,903.55** | cap 2,000; every line is the live cart of 2026-12-04 (bus_A qty 3 from the 3 Dec quote ⚠️); MB-34 option C: pipe_f (2.00) deleted; plate_front / plate_rear changed (C2: 596 holes + charge slot on row 33, node (32,1) dropped; rear: 1 antenna hole, 5 grid holes fewer) and **not re-quoted ⚠️**; shipping and tax extra | |
+| **SCS subtotal** | | | **1,903.55** | cap 2,000; every line is the live cart of 2026-12-04 (bus_A qty 3 from the 3 Dec quote ⚠️); MB-34 option C: pipe_f (2.00) deleted; plate_front / plate_rear changed (C2: 596 holes + charge slot on row 33, node (32,1) dropped; rear: 1 antenna hole, 5 grid holes fewer) and re-quoted live 4 Dec (v17c lines; deck2 and diffuser too); shipping and tax extra | |
 
 ## 2. Bought parts (catalog)
 
