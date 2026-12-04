@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: waiting on vendor replies (Zep flex neck/tip, PCBWay audit T-1P18 + Liam, NextPCB BMS hand-priced parts)
+Current task: PCB-16: fixing jagged connector shading in hero renders (helper pcb-PCB-16-hero2), then fresh review + re-post; vendor replies pending (Zep, PCBWay/Liam, NextPCB); D58 earth re-cut after main-battery confirms
 Blockers: none (all outside parties; tracked in issues)
-Next step: post vendor replies in PCB-7 / PCB-18 / PCB-19
+Next step: review new renders and crops with a fresh reviewer, post in PCB-16, send paths to ops
 
-Idle-ok: waiting on vendor replies (Zep, PCBWay/Liam, NextPCB)
-Last result: 02:25 UTC checkpoint: no vendor replies yet; PCB-16 renders + chart delivered
+Last result: 02:55 UTC: Christopher flagged sawtooth shading on BMS connectors; cause = stand-in models
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
