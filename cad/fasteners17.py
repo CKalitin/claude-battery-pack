@@ -8,12 +8,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)); DXF = os.path.join(HERE, ".."
 CLEAR = {"M3": (3.2, 3.4), "M4": (4.3, 4.5), "M5": (5.3, 5.5), "M6": (6.4, 6.6), "M8": (8.4, 9.0), "M10": (10.5, 11.0)}
 TAP = {"M3": (2.5, 2.6), "M4": (3.3, 3.41)}
 OTHER = {  # dia range: (part, why)
-    "vent": (4.8, 4.8), "#12 tapping screw, coat allowance (fan screws: 5.49 mm major dia through a powder-coated hole, carts review 2026-12-04)": (6.0, 6.0), "GV14 nut relief": (19.0, 19.0), "M3 inlet flange (Schurter 6100-3), coat allowance": (4.0, 4.0), "flush stud M3 (PEM FH-M3-10, SCS H .121 in)": (3.07, 3.08), "flush stud M4 (PEM FH-M4, SCS H .159 in)": (4.03, 4.05), "flush nut M4 (SCS F-M4-2, H .290 in)": (7.36, 7.38), "M4 float + washer (bent-tab tolerance)": (5.5, 5.5), "M3 float + washer (lid skirt)": (4.5, 4.5), "stud tip clearance": (8.0, 8.0), "edge vent": (5.0, 5.0), "SB175 knurl clearance": (10.5, 10.5), "fan grid": (6.1, 6.1), "tie": (3.8, 3.8), "air": (6.0, 6.0), "pole contact cap": (18.6, 18.6), "clinch nut M3 (SCS S-M3-0, H .168 in, catalog 2026-12-04)": (4.27, 4.34), "lid button (part not picked ⚠️)": (19.4, 19.4),
+    "vent": (4.8, 4.8), "fan screw clearance, coat allowance (S9 #10 AB tapper 4.80 max major; Ø6.0 kept from the #12, review-pebond6 M1)": (6.0, 6.0), "GV14 nut relief": (19.0, 19.0), "M3 inlet flange (Schurter 6100-3), coat allowance": (4.0, 4.0), "flush stud M3 (PEM FH-M3-10, SCS H .121 in)": (3.07, 3.08), "flush stud M4 (PEM FH-M4, SCS H .159 in)": (4.03, 4.05), "flush nut M4 (SCS F-M4-2, H .290 in)": (7.36, 7.38), "M4 float + washer (bent-tab tolerance)": (5.5, 5.5), "M3 float + washer (lid skirt)": (4.5, 4.5), "stud tip clearance": (8.0, 8.0), "edge vent": (5.0, 5.0), "SB175 knurl clearance": (10.5, 10.5), "fan grid": (6.1, 6.1), "tie": (3.8, 3.8), "air": (6.0, 6.0), "pole contact cap": (18.6, 18.6), "clinch nut M3 (SCS S-M3-0, H .168 in, catalog 2026-12-04)": (4.27, 4.34), "lid button (part not picked ⚠️)": (19.4, 19.4),
     }
 PARTS = {
     "bus_A": ["M6", "tap M3"], "bus_B": ["M6", "tap M3"], "bus_C": ["M6", "tap M3"], "bus_mod_in": ["M8", "M6"], "bus_mod_neg": ["M8"], "bus_mod_pos": ["M8", "M10"],
     "bus_pack_neg": ["M8", "M6", "tap M3"], "bus_pack_pos": ["M10", "M6", "tap M3"], "strap_main": ["M8", "M6"], "g10_bay": ["M4", "M8", "SB175 knurl clearance", "hex pockets are polygons", "GV14 nut relief"],
-    "deck1": ["M4", "M3", "stud tip clearance"], "deck2": ["M4", "M3", "tie"], "plate_front": ["M4", "vent", "M4 float + washer (bent-tab tolerance)", "flush stud M4"], "plate_rear": ["M4", "vent", "fan grid", "#12 tapping screw", "M4 float + washer (bent-tab tolerance)", "clinch nut M3"], "module_endplate": ["M6", "tap M3"],
+    "deck1": ["M4", "M3", "stud tip clearance"], "deck2": ["M4", "M3", "tie"], "plate_front": ["M4", "vent", "M4 float + washer (bent-tab tolerance)", "flush stud M4"], "plate_rear": ["M4", "vent", "fan grid", "fan screw clearance", "M4 float + washer (bent-tab tolerance)", "clinch nut M3"], "module_endplate": ["M6", "tap M3"],
     "chg_bracket": ["M3"], "g10_floor": ["M4"], "diffuser_f": ["M3", "air", "edge vent"], "lid": ["M3", "clinch nut M3", "flush stud M3", "M3 inlet flange", "lid button", "M3 float + washer (lid skirt)"], "body_half_A": ["tap M4", "clinch nut M3", "M4"], "body_half_B": ["tap M4", "clinch nut M3", "M4"], "mylar_cap": ["pole"]}
 def rng(tag):
     if tag.startswith("tap "): return [TAP[tag[4:]]]
@@ -30,7 +30,65 @@ def main():
                 bad += 1
                 print(f"  {n}: {k} x Ø{d} matches no fastener row {rows}")
     print("holes vs fasteners:", "PASS" if not bad else f"FAIL ({bad} hole sizes)")
+    b2, o2 = hole_positions(); print("\n".join(o2))
+    pcs = [("rear fan holes back at Ø5.5 (review-mb24-carts M1 fault, review-pebond6 plant)", 0, 5.5),
+           ("rear S-M3-0 holes at Ø4.039 (FH-M4 size in the wrong part)", 1, 4.039)]
+    for nm, k, d in pcs:
+        planted = _circles(); key = ["plate_rear", "plate_rear"][k]
+        exp = [e for e in EXPECT_POS() if e[0] == key][[0, 4][k]]
+        planted[key] = [(d if (abs(x - exp[1]) < 0.05 and (exp[2] is None or abs(y - exp[2]) < 0.05)) else dd, x, y) for dd, x, y in planted[key]]
+        r = hole_positions(planted)[0] > b2; bad += not r
+        print(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
+    b3, o3 = bought_interface(); print("\n".join(o3)); bad += b2 + b3
+    for nm, row in (("S9 as #12 x 3/8 (Bolt Depot #9872, review-pebond6 M1)", ("#12 AB", 5.28, 5.46)), ("S9 as #8 AB (no bite)", ("#8 AB", 4.04, 4.22))):
+        r = bought_interface(row)[0] > 0; bad += not r
+        print(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     return bad
+
+# ---- hole size keyed by POSITION (review-pebond6 MAJOR 2): the per-part sets above pass a hole whose size is legal anywhere on the part
+# (Ø5.5 fan holes passed as M4 float holes). Positions from tower17 (where the feature is); diameters typed from the tables (SCS catalog
+# 2026-12-04: FH-M4 H .159 in = 4.039, FH-M3 H .121 in = 3.073, S-M3-0 H .168 +.003 -> 4.30 cut; fan screw Ø6.0, S9 row). Plates: DXF (x, y) =
+# model (y, z). Lid and body flats: DXF x = model x, y unfolded, so those are keyed by x alone (each x is unique among that part's holes).
+D_FAN, D_FHM4, D_FHM3, D_SM3 = 6.0, 4.039, 3.073, 4.30
+def EXPECT_POS():
+    import tower17 as t
+    e = [("plate_rear", y, z, D_FAN, "fan screw") for (y, z) in t.FAN_SCREW_YZ]
+    e += [("plate_rear", *t.BOND_PLATE[k], D_SM3, f"S-M3-0 {k}") for k in ("RA", "RB")]
+    e += [("plate_front", *t.BOND_PLATE["F"], D_FHM4, "FH-M4-12 F")]
+    e += [("lid", t.LID_BOND[0], None, D_FHM3, "FH-M3-10 lid")]
+    for part, side in (("body_half_A", -1), ("body_half_B", +1)):
+        e += [(part, x, None, D_SM3, f"S-M3-0 lid nut x {x:.2f}") for x in t.LID_SCREW_X]
+        e += [(part, x, None, D_SM3, f"S-M3-0 bond {k}") for k, (s_, x, z) in t.BOND_BODY.items() if s_ == side]
+    return e
+def _circles():
+    out = {}
+    for n in ("plate_rear", "plate_front", "lid", "body_half_A", "body_half_B"):
+        m = ezdxf.readfile(os.path.join(DXF, n + ".dxf")).modelspace()
+        out[n] = [(round(2 * c.dxf.radius, 3), c.dxf.center.x, c.dxf.center.y) for c in m if c.dxftype() == "CIRCLE"]
+    return out
+def hole_positions(circ=None):
+    circ = circ or _circles(); bad, out = 0, ["--- hole size at each special feature position (review-pebond6 MAJOR 2)"]
+    for part, x, y, d, what in EXPECT_POS():
+        hs = [dd for dd, cx, cy in circ[part] if abs(cx - x) < 0.05 and (y is None or abs(cy - y) < 0.05)]
+        ok = len(hs) >= 1 and all(abs(dd - d) <= 0.01 for dd in hs); bad += not ok
+        out.append(f"  {part} {what} at ({x:.2f}, {'-' if y is None else f'{y:.2f}'}): {hs or 'NO HOLE'} vs Ø{d} {'OK' if ok else 'FAIL'}")
+    return bad, out
+
+# ---- bought-part screw interfaces (review-pebond6 MAJOR 1): each screw's thread major range vs the maker's hole and screw size.
+# Fan: Same Sky CFM-80CF rev 1.04 (09/12/2024) p. 5, CFM-8015CF: self-tapping screw M5, JIS B1122 type 2, 7.5 kgf·cm; 4 x Ø4.50 ± 0.3; flange 3.00 ± 0.2
+# (re-read 2026-12-04, PDF from sameskydevices.com). p. 6: the CFM-8020CF frame takes M4.8 (= ISO ST4.8). Rule: major min >= 4.60 (an ST4.8-class
+# thread, which the maker itself uses on the sister frame) and major max <= 5.10 (M5 nominal + 0.1: no more radial interference in the PBT corner than
+# the specified M5). Plate side: coated Ø6.0 hole (6.0 - 2 x 0.13 coat) >= major max + 0.3.
+# Thread majors: ASME B18.6.3-2013 type AB table (copy on a seller's page, SttypeAB.pdf, read 2026-12-04 ⚠️ not the ASME original):
+# #8 .159-.166 in, #10 .182-.189, #12 .208-.215.
+FAN_SCREW = ("#10 AB", 0.182 * 25.4, 0.189 * 25.4)          # S9, Bolt Depot #9870 #10 x 3/8" 18-8 Phillips pan, type A/AB (read 2026-12-04)
+def bought_interface(row=None):
+    nm, dmin, dmax = row or FAN_SCREW; coated = D_FAN - 2 * 0.13
+    ok = dmin >= 4.60 and dmax <= 5.10 and coated >= dmax + 0.3
+    bite = ((dmin - 4.8) / 2, (dmax - 4.2) / 2)
+    o = [f"--- bought-part screw interface (review-pebond6 MAJOR 1)", f"  fan S9 {nm}: major {dmin:.2f}-{dmax:.2f} mm vs rule 4.60-5.10 (Same Sky M5 / M4.8 into Ø4.50 ± 0.3); "
+         f"radial bite {bite[0]:+.2f} (hole max, screw min) to {bite[1]:+.2f} (hole min, screw max); coated plate hole {coated:.2f} -> {'OK' if ok else 'FAIL'}"]
+    return (0 if ok else 1), o
 
 # ---- PEM bond joints (review-pebond M1, M2): torque in docs/torque.md vs PEM's own ratings, and screw engagement vs PEM thread length ----
 # (rec. tightening torque or None, torque-out, source). Limit = min(rec, 0.6 x torque-out). Typed from PEM sheets, not from the model.

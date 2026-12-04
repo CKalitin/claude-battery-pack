@@ -10,6 +10,8 @@ def rmin(p, r, h=4.0):
         a, b, c = q[i - k], q[i], q[i + k]; ab, bc, ca = np.linalg.norm(b - a), np.linalg.norm(c - b), np.linalg.norm(c - a); A = np.linalg.norm(np.cross(b - a, c - a)) / 2
         if A > 1e-6: best = min(best, (ab * bc * ca / (4 * A), u[i]))
     return best[0], best[1], s[-1]
+# Radius is the INSIDE of the bend (centre-line R minus the wire's own OD/2, or minus the bundle radius for the inner wire of a loose bundle), the
+# way IPC/WHMA-A-620 measures it (review-pebond6 MINOR 3; was the centre line until 2026-12-04 ⚠️ A-620 table not re-read).
 # PE / bond leads (review-pebond5 MAJOR 2): a broken strand bundle at a bare ring barrel opens the series PE chain with nothing to show it, so EVERY
 # PE lead FAILS below 3 x OD (in-house rule; IPC/WHMA-A-620 / NASA-STD-8739.4 use >= 3 x OD for single unshielded wire ⚠️ tables not re-read) unless
 # EXCEPT names the lead with a MODELLED dressed route that justifies it (none today). Since 2026-12-04 every PE lead is a dressed route
@@ -18,17 +20,23 @@ def rmin(p, r, h=4.0):
 PE = ("w_pe_", "w_a3_pe_", "w_a1_pe", "w_h2b")
 GATED = PE                  # all PE leads: bond jumpers, A1 / A3 PE leads and the H2b IMD chassis reference (was bond jumpers only until 2026-12-04)
 EXCEPT = {}
+# Floor for STATIC PE leads, measured to the INSIDE of the bend (review-pebond6 MINOR 3, team lead 2026-12-04): 2.5 x OD. The 3 x OD in-house target
+# is met on the centre line (3.11-3.44 x OD) but not on the inside (2.61-2.94): every dressed route already sits at its single-radius limit (shortest
+# run between two corners) and a per-corner radius search did not lift w_h2b_chassis past 2.90 within the time box. The leads are dressed once and
+# never flexed; the install mandrels (>= 9 / 6 mm, harnesses.md) give 3.1 / 3.5 x OD inside. IPC/WHMA-A-620 practice for static single wire is
+# quoted as >= 2-3 x OD ⚠️ (A-620 table not read: paywalled; the 620F TOC only). Inside figures per lead: harnesses.md.
+PE_FLOOR = 2.5
 def pe_gate(D):
     bad, out = 0, []
     for n, w in sorted(D.items()):
         if not n.startswith(PE): continue
-        rr, at, L = rmin(w["pts"], w["r"]); od = WIRE.get(n, 2 * w["r"]); ri = rr - (w["r"] - od / 2); ok = ri / od >= 3.0 or n in EXCEPT; g = n.startswith(GATED); bad += g and not ok
-        out.append(f"  PE lead {n}: min bend R {ri:.1f} mm = {ri / od:.2f} x OD at {at:.0f} of {L:.0f} mm " + ('OK' if ok else 'FAIL (< 3 x OD)' if g else 'not gated'))
+        rr, at, L = rmin(w["pts"], w["r"]); od = WIRE.get(n, 2 * w["r"]); ri = rr - w["r"]; ok = ri / od >= PE_FLOOR or n in EXCEPT; g = n.startswith(GATED); bad += g and not ok
+        out.append(f"  PE lead {n}: min bend R {ri:.1f} mm = {ri / od:.2f} x OD at {at:.0f} of {L:.0f} mm " + ('OK' if ok else f'FAIL (< {PE_FLOOR} x OD inside)' if g else 'not gated'))
     return bad, out
 if __name__ == "__main__":
     D = json.load(open(os.path.join(HERE, "harness17_paths.json"))); R = []
     for n, w in D.items():
-        rr, at, L = rmin(w["pts"], w["r"]); od = WIRE.get(n, 2 * w["r"]); ri = rr - (w["r"] - od / 2); R.append((ri / od, n, ri, at, L, od / 2))
+        rr, at, L = rmin(w["pts"], w["r"]); od = WIRE.get(n, 2 * w["r"]); ri = rr - w["r"]; R.append((ri / od, n, ri, at, L, od / 2))
     R.sort()
     print(f"{'lead':18s} {'R/OD':>6s} {'R mm':>6s} {'OD mm':>6s} {'at mm of':>9s} {'L mm':>6s}")
     for x, n, rr, at, L, r in R: print(f"{n:18s} {x:6.1f} {rr:6.1f} {2*r:6.1f} {at:9.0f} {L:6.0f}{'  <3' if x < 3 else ''}")
@@ -37,4 +45,7 @@ if __name__ == "__main__":
     for fx, what in (("pc_w_pe_bf_2336165.json", "w_pe_bf as routed at 2336165 (1.0 x OD at the barrel mouth)"), ("pc_w_a3_pe_lid_69f08e1.json", "w_a3_pe_lid as routed at 69f08e1 (0.87 x OD at the lid ring)")):
         pc = json.load(open(os.path.join(HERE, fx))); r = pe_gate(pc)[0] > 0; b += not r
         print(f"  positive control: {what} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
+    import harness17 as hz                      # review-pebond6 MINOR 3: a 3.1 x OD CENTRE-LINE arc (inside 2.6 x OD) must fail the inside-radius gate
+    od = 1.96; pc = {"w_pe_pc29": dict(pts=hz.fillet([(0, 0, 0), (40, 0, 0), (40, 40, 0)], 2.9 * od), r=od / 2)}; r = pe_gate(pc)[0] > 0; b += not r
+    print(f"  positive control: 2.9 x OD centre-line arc (inside 2.4 x OD; a centre-line gate at {PE_FLOOR} would pass it) -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     print("PE lead bends:", "PASS" if not b else f"FAIL ({b})")
