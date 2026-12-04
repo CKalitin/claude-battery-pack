@@ -2,17 +2,37 @@
 
 **What this is:** the orderable list of every small part the build needs that SendCutSend, the harness vendor, the board houses and the catalog lines in [bom.md](bom.md) §2 don't already cover. **Nothing here is bought. Quotes only.** Chris places every order.
 
-**Grand total: ≈ USD 253** (252.94, re-totalled 2026-12-04 for MB-24, CAD lines at 0.701 USD/CAD read 2026-12-04; tools and build stand listed separately, not counted; C1 solder sleeves optional and not counted): 66.24 of spare fuses + 186.70 of hardware and consumables. Only **8.60 was estimated at that re-total** (⚠️ "est.": S9 fan screws 0.60, now read 0.78; C9 bench supplies 8.00); every other price was read on 2026-12-03 or 2026-12-04. Shipping is not in the total (see **Ordering plan** below: 4 online carts built 2026-12-04 with shipping, + RobotShop, Amazon.ca, Home Depot and local buys). ⚠️ **Not yet re-totalled for the cart changes:** C8 epoxy 30.49 → ≈ 8 est. local; C1 + CAD 10.34; S9 read at 0.78; D7 × 10; tools F2–F4 bought.
+**Grand total, what Chris pays (MB-24 carts, 2026-12-04, CAD at 0.701 USD/CAD):**
+
+| Ship to | Orders incl. shipping and collected tax | Import / border GST + PST ⚠️ est. | **Total** | Not in it |
+|---|---|---|---|---|
+| **BC (V5H)** | **USD 333.78** | ≈ USD 22 (12 % on Bolt Depot + Fisheries incl. shipping) + Canada Post handling ≈ USD 7 | **≈ USD 363** | McMaster shipping ⚠️ unread; RobotShop shipping ⚠️ unread; tax on the Amazon / Home Depot / local buys ⚠️ |
+| **Blaine WA (98230)** for Bolt Depot + Fisheries | **USD 297.40** (incl. WA sales tax) | ≈ USD 18 at the border (≈ CAD 210 > CAD 200 exemption) | **≈ USD 315** | as above |
+
+| Order | To BC | To Blaine | |
+|---|---|---|---|
+| DigiKey.ca | CAD 113.86 = USD 79.82 (free shipping, GST + PST incl.) | same | [cart](https://digikey.ca/short/3v75f4jd) |
+| Bolt Depot | USD 87.08 (41.57 + 45.51 USPS Intl) | USD 63.07 (41.57 + 16.36 + 5.14 WA tax) | host Chromium guest cart |
+| Fisheries Supply | USD 98.02 (66.24 + 31.78) | USD 85.65 (66.24 + 12.85 + 6.56 WA tax) | host Chromium guest cart |
+| McMaster | USD 35.15 + **shipping ⚠️ unread** (shown only after payment details; "Get a quote" emails it) | same (ships to BC) | host Chromium guest order |
+| RobotShop (S14) | CAD 1.95 = USD 1.37 + shipping ⚠️ | same | not built |
+| Amazon.ca (C2) | CAD 17.95 = USD 12.58, free delivery | same | not built |
+| Home Depot (C7) | CAD 5.37 = USD 3.76, free delivery | same | not built |
+| Local (C8 epoxy, C9) | ≈ USD 16 est. ⚠️ | same | |
+
+**Parts at BOM prices (no shipping or tax): USD 238.13** (was 252.94). Tools T*/F* are not in it (the F2–F4 build-stand parts in the carts are USD 3.89).
 
 | Section | USD |
 |---|---|
 | Fuses (spares only) | 66.24 |
 | Power-joint hardware | 25.23 |
 | Module | 22.85 |
-| Decks, bay, BMS, converters | 31.26 |
-| Shell, lid, front | 25.52 |
-| Bench consumables | 81.84 |
-| **Total** | **252.94** |
+| Decks, bay, BMS, converters | 31.52 |
+| Shell, lid, front | 25.70 |
+| Bench consumables | 66.59 |
+| **Total** | **238.13** |
+
+**What changed in the cart re-total (2026-12-04), 252.94 → 238.13:** C8 epoxy 30.49 (DigiKey, not sold to Canada) → ≈ 8.00 est. local (−22.49); C1 solder sleeves bought, 10 × CAD 1.034 = USD 7.25 (+7.25; it clears DigiKey's free-shipping line and makes that order CAD 5.22 cheaper); C3 Kapton on hand and C1 were already out; S9 read 0.78 (was 0.60 est.); D7 10 not 9 (+0.26); the C5 / C9 / C10 values unchanged. Only C8 and C9 (16.00) are still estimated.
 
 **What changed in the MB-24 re-total (2026-12-04), from 257.36:** PE rows S2, S15, S17, S18, S19 (+0.59 and the review-pebond5 M1 swaps) now counted; S16 M3 × 5 from Aspen's 300-bag (45.14) to Bolt Depot #18787, the same part as D10 (0.12); C3 Kapton on hand (−13.95); C1 optional (−3.24, not counted); J12 dropped (Sensata ships the flanged nuts, −1.32); J5 now read (10.82, was 8.00 est.); M6 read (6.34, was 5.00 est.); C2 read on Amazon.ca (12.58, was 12.00 est.); C7 read at Home Depot Canada (3.76, was 10.00 est.).
 
@@ -23,7 +43,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 
 | Order | Cart | Lines | Subtotal | Shipping to BC | Tax / duty | Total to BC | To Blaine WA 98230 | Delivery |
 |---|---|---|---|---|---|---|---|---|
-| **Bolt Depot** | guest cart in the host Chromium (boltdepot.com/ShoppingCart, 36 items); "Save Cart" needs an account, so the paste list is below | 36 (34 BOM part numbers, D10 + S16 merged as #18787 × 18; + S9 #5176 M5 × 10 (swapped in for #9872 after review-mb24-carts M1); + tools F3 #6630 × 4, F4 merged into #4514 → 31) | **USD 41.57** | USD 45.51 (USPS International, 1.9 lb) | none collected; "Taxes and duty fees are the responsibility of the customer upon delivery" ⚠️ GST 5 % + PST 7 % ≈ CAD 7 plus a Canada Post handling fee likely | **USD 87.08** + import taxes | USD 16.36 Economy + 5.14 WA tax = **USD 63.07** (UPS Ground 17.96) | BC 6–12 days; WA 3–7 business days |
+| **Bolt Depot** | guest cart in the host Chromium (boltdepot.com/ShoppingCart, 36 items); "Save Cart" needs an account, so the paste list is below | 36 (34 BOM part numbers, D10 + S16 merged as #18787 × 18; + S9 #9872 #12 × 3/8" 18-8 pan tapper (plate holes opening to Ø6.0); + tools F3 #6630 × 4, F4 merged into #4514 → 31) | **USD 41.57** | USD 45.51 (USPS International, 1.9 lb) | none collected; "Taxes and duty fees are the responsibility of the customer upon delivery" ⚠️ GST 5 % + PST 7 % ≈ CAD 7 plus a Canada Post handling fee likely | **USD 87.08** + import taxes | USD 16.36 Economy + 5.14 WA tax = **USD 63.07** (UPS Ground 17.96) | BC 6–12 days; WA 3–7 business days |
 | **DigiKey** (digikey.ca, signed in, CAD) | **[digikey.ca/short/3v75f4jd](https://digikey.ca/short/3v75f4jd)** (share link: opens a copy of the cart) | 12: M5, D1, D4, D6, D7 (× **10**: cheaper than 9 at the 10 break), S7, S8, S17, S18, C5, F2 (Keystone 435 × 6, build stand), **C1 CWT-9002 × 10** | **CAD 101.66** | **free** (FedEx International Priority; free over CAD 100) | GST 5.08 + PST 7.12, collected at checkout | **CAD 113.86** | — | in stock, ships now, except **S8 Harwin R30-6700394: backorder, 5 expected 09-Dec-2026** (DigiKey ships what is in stock and the backorder later unless "ship complete" is chosen at checkout ⚠️ backorder shipping charge not read). Line totals CAD: M5 19.00, D1 12.06, D4 7.97, D6 13.01, D7 3.80, S7 4.90, S8 2.31, S17 4.96 (2.48 each live, was 2.45 in the API read), S18 2.04, C5 17.43, F2 3.84, C1 10.34 |
 | **McMaster** | guest order page in the host Chromium (mcmaster.com/order, 7 lines); paste list below | 7: J5, J13, J14, M6, S2, S15, S19 (all "Ships today") | **USD 35.15** (matches the BOM) | ⚠️ **not readable**: DHL Express prepaid, "for Canadian shipments, our standard delivery includes customs clearance", Canadian residential addresses accepted, no account needed; the charge appears only at Review Order, after payment details, so it was not read. "Get a quote" emails it within an hour but needs Chris's email and address | DHL clears customs; GST/PST billed by the carrier ⚠️ | USD 35.15 + shipping ⚠️ | — | 1–4 days international (McMaster page) |
 | **Fisheries Supply** | guest cart in the host Chromium (fisheriessupply.com/order/cart) | 3: Blue Sea 5189 (250 A), 5177 (50 A), 5175 (30 A), 1 each, all in stock; **USD 22.08 each, re-read 2026-12-04** | **USD 66.24** | USD 31.78 (estimate, postal code only) | none collected ⚠️ GST/PST on import ≈ CAD 11 | **USD 98.02** + import taxes | USD 12.85 + 6.56 WA tax = **USD 85.65** | ships immediately |
@@ -36,13 +56,13 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 - **C8 MG Chemicals 8332 epoxy cannot be bought on digikey.ca** ("Due to restrictions, we are unable to add this item to your order"; the CA API returns no such product). Any 5-minute epoxy from a local store works (C8 note). Moved to the local buy; −USD 30.49 from DigiKey.
 - **C1 solder sleeves bought after all (10, CAD 10.34):** without them the DigiKey cart was CAD 91.32, CAD 8.68 short of free shipping, so it cost CAD 15.00 FedEx (total CAD 119.08). With them the total is CAD 113.86: **CAD 5.22 less, and the sleeves come free in effect.** Remove them if Chris prefers; then re-add CAD 15 shipping.
 - **D7 bought as 10, not 9:** 10 × 0.38 = CAD 3.80 vs 9 × 0.41 = 3.69 at the 1-piece price; DigiKey refused 9 with "a lower unit price is available".
-- **S9 fan screw:** first #9872 (#12 × 3/8" 18-8 tapping); the review found a #12 (5.49 mm) won't pass the Ø5.5 coated plate hole, so the cart now has **#5176, M5 × 10 A2 Phillips pan**, USD 0.13 each (6 = 0.78; was 0.60 est.). Subtotal unchanged.
+- **S9 fan screw:** Bolt Depot #9872, #12 × 3/8" 18-8 pan self-tapper, USD 0.13 each (6 = 0.78; was 0.60 est.). The review found a #12 (5.49 mm) would bind in the Ø5.5 coated plate hole; main-battery chose to open the holes to Ø6.0 and keep the fan maker's screw type (an M5 × 10 machine screw was in the cart briefly, now removed).
 - **Tools F2–F4 put in the carts** (F2 DigiKey 36-435-ND × 6, CAD 3.84; F3 Bolt Depot #6630 M4 × 40 button head × 4, USD 1.00; F4 4 more #4514 M4 washers, USD 0.20).
 - **Bolt Depot shipping (USD 45.51) is more than its subtotal (41.57).** Moving its 36 lines elsewhere would mean re-specifying every fastener; not done. The fix is the delivery address: to Blaine WA it is USD 16.36.
 - **Blaine vs BC, for the two US carts that charge for shipping:** Bolt Depot + Fisheries to BC = USD 185.10 + import GST/PST and handling (⚠️ ≈ USD 20–30); to Blaine = USD 148.72 incl. WA sales tax. **Blaine saves ≈ USD 36 in shipping plus the Canada Post handling fee**; Canadian GST/PST still applies at the border, since ≈ USD 149 (≈ CAD 210) is over the CAD 200 personal exemption for trips of 48 h or less ⚠️ (and anything is taxable on a same-day trip). Only worth it if Chris has a US receiving address (his contact file has a slot for a Blaine address, empty as of 2026-12-04). DigiKey ships free to Canada either way.
 
 **Paste lists (if a cart is lost):**
-- Bolt Depot "Quick Add" (product #, qty): 17567 2, 17572 2, 5982 2, 5965 2, 4778 4, 4779 2, 13574 2, 4776 3, 4518 4, 4516 3, 2947 4, 2554 4, 4813 20, 4795 10, 6626 6, 13570 15, 6624 7, 21905 11, 21903 11, 4514 31, 7219 2, 18787 18, 7222 4, 4792 5, 4793 2, 7128 10, 6620 16, 7218 8, 4513 8, 7221 6, 7220 4, 4810 4, 4773 4, 18793 1, 5176 6, 6630 4.
+- Bolt Depot "Quick Add" (product #, qty): 17567 2, 17572 2, 5982 2, 5965 2, 4778 4, 4779 2, 13574 2, 4776 3, 4518 4, 4516 3, 2947 4, 2554 4, 4813 20, 4795 10, 6626 6, 13570 15, 6624 7, 21905 11, 21903 11, 4514 31, 7219 2, 18787 18, 7222 4, 4792 5, 4793 2, 7128 10, 6620 16, 7218 8, 4513 8, 7221 6, 7220 4, 4810 4, 4773 4, 18793 1, 9872 6, 6630 4.
 - McMaster (part qty; disc springs, shims, nuts and washers are packs, so J13 / J14 / M6 / S2 / S15 / S19 are 1 pack each): 93810A523 2, 91477A161 1, 91477A181 1, 98055A088 1, 90695A035 1, 91477A121 1, 91477A141 1.
 - DigiKey bulk add (qty, DigiKey #, ref): 5, 732-13158-ND, M5; 6, 36-25535-ND, D1; 5, 1722-1457-ND, D4; 5, RPC3623-ND, D6; 10, 732-13705-ND, D7; 5, 732-12919-ND, S7; 5, 952-1526-ND, S8; 2, A27279-ND, S17; 2, 298-15163-ND, S18; 50, 298-1020-ND, C5; 6, 36-435-ND, F2; 10, CWT-9002-ND, C1.
 - Fisheries Supply: Blue Sea 5189, 5177, 5175, 1 each (SKU 198566, 198554, 198555).
@@ -152,7 +172,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 | S6 | Button head M3 × 12 | ISO 7380, A2 | LED board through diffuser into the standoffs | 4 | 6 | 0.07 each | 0.42 | [Bolt Depot #7221](https://boltdepot.com/Product-Details?product=7221) |  |
 | S7 | Hex standoff M3 M-F 10 mm | Würth 971100324, brass Ni, 5.5 AF, male 6 mm (≤ 7.95 tap depth ✓) | LED standoffs into the end-plate M3 taps | 4 | 5 | 0.61 each | 3.05 | [DigiKey](https://www.digikey.com/en/products/detail/würth-elektronik/971100324/9488623) |  |
 | S8 | Round spacer M3 × 3 mm, nylon | Harwin R30-6700394, 3.2 ID × 5.0 OD | LED board → diffuser (led_spacers, in no BOM before) | 4 | 5 | 0.29 each (5+) | 1.44 | [DigiKey](https://www.digikey.com/en/products/detail/harwin-inc/R30-6700394/2264507) | ⚠️ DigiKey gives no stock figure (Active); fallback any 3.2 ID × 5–6 OD × 3 nylon spacer |
-| S9 | Fan screw **M5 × 10 Phillips pan head, A2** (ISO 7045 machine thread; forms its thread in the fan's Ø4.5 plastic holes) | was #12 × 3/8" tapping: **rejected by review-mb24-carts M1**: a #12 is 5.49 mm over the thread and the plate hole is Ø5.5 before powder coat (`tower17.py:565`), so it would thread into the plate. SameSky CFM-80CF datasheet (09/12/2024, rev 1.04, p. 5): CFM-8015CF takes an **M5 self-tapping pan head, JIS B1122 type 2, 7.5 kgf·cm (0.74 N·m)**, or M4 machine screw; holes 4 × Ø4.50 ± 0.3, flange 3.00 ± 0.2. Stack 3.175 plate + 3.0 flange = 6.2 → 3.3 mm past, into the hollow corner, clear of the blades | fan (bom.md P4), from outside through the Ø5.5 plate holes | 4 | 6 | 0.13 each | 0.78 | [Bolt Depot #5176](https://boltdepot.com/Product-Details?product=5176) (M5 × 0.8 × 10, Phillips pan, A2; read in the cart 2026-12-04) | M5 (5.0) in the coated Ø5.5 hole leaves ≈ 0.15 mm a side ⚠️ coat thickness not measured; a machine thread in Ø4.5 plastic is what SameSky's "self-tapping" means only approximately ⚠️: drive by hand, 0.74 N·m max; model hole Ø4.3 vs datasheet Ø4.5 (cosmetic). Not Mechatronics CS-1 (flat head) |
+| S9 | Fan screw **#12 × 3/8" pan head self-tapping, 18-8** (the fan maker's screw type) | Phillips pan sheet-metal screw, 18-8. SameSky CFM-80CF datasheet (09/12/2024, rev 1.04, p. 5): CFM-8015CF takes an **M5 self-tapping pan head, JIS B1122 type 2, 7.5 kgf·cm (0.74 N·m)**, or M4 machine screw; holes 4 × Ø4.50 ± 0.3, flange 3.00 ± 0.2. Stack 3.175 plate + 3.0 flange = 6.2 → 3.3 mm past, into the hollow corner, clear of the blades. **The rear-plate fan holes open to Ø6.0** (main-battery model change, 2026-12-04): a #12 is 5.49 mm over the thread, so the Ø5.5 hole would have bound it once coated (review-mb24-carts M1; an M5 × 10 machine screw was tried in the cart and reverted) | fan (bom.md P4), from outside through the Ø6.0 plate holes | 4 | 6 | 0.13 each | 0.78 | [Bolt Depot #9872](https://boltdepot.com/Product-Details?product=9872) (#12 × 3/8", self tapping, Phillips pan, 18-8; read in the cart 2026-12-04) | ⚠️ Ø6.0 holes must be in the DXF before the SCS order. Not Mechatronics CS-1 (flat head) |
 | S10 | Button head M3 × 10 | ISO 7380, A2 | Schurter 6100-3 inlet flange, inside mount (MB-23, README step 17): 1.6 lid + 2.5 flange + 0.8 washer + 2.4 nut = 7.3 → 2.7 past (5.4 pitches) | 2 | 4 | 0.06 each | 0.24 | [Bolt Depot #7220](https://boltdepot.com/Product-Details?product=7220) |  |
 | S11 | Split lock washer M3 | DIN 127, A2 | 6100-3 inlet nuts (Schurter's hardware stack, 0.4 N·m) | 2 | 4 | 0.07 each | 0.28 | [Bolt Depot #4810](https://boltdepot.com/Product-Details?product=4810) |  |
 | S12 | Hex nut M3 | DIN 934, A2, 5.5 AF | 6100-3 inlet | 2 | 4 | 0.07 each | 0.28 | [Bolt Depot #4773](https://boltdepot.com/Product-Details?product=4773) |  |
