@@ -20,4 +20,23 @@ Python: `~/.venvs/cad/bin/python`. Full runs: `heavy-run --alone bash cad/full_r
 
 Positive controls on record: run_summary flags the old deck-2 web FAIL; bendcheck17 fails the unrelieved bus_pack_pos of 2026-12-02 and passes the fixed one.
 
+## Where gate evidence lives
+- Run evidence: `~/renders/full_run.log` + `cad/run_summary.py` output, copied to `docs/reviews/` for a tagged release (e.g. `audit-2026-12-03-final-run.log`).
+- Reviews: `docs/reviews/<topic>-<date>.md`, one per pass.
+- Decisions and accepted deviations: `docs/v16-decisions.md` (decision table).
+- Assembly order and release contents: `versions/<version>/README.md`.
+- Anything involving Chris: the issue thread (`issue show MB-n`).
+- Loads and heat (phase 5a): `docs/structure.md`, `docs/cooling.md`, `docs/v16-calcs.txt`.
+
+## Project numbers (main-battery; the generic references use these only as examples)
+| Item | Value | Source |
+|---|---|---|
+| Envelope | everything above the cells inside x ±156, y ±79 mm | owner 2026-11-27 (LESSONS 20) |
+| Clearances | + to − ≥ 10 mm; pack copper to chassis ≥ 7; mains-live to LV ≥ 6 | CLAUDE.md working rules; clearance_v17 |
+| Unfused tap runs | ≤ 178 mm (W3) | ABYC E-11 via secondary sources ⚠️ |
+| Shock | 5 g forward/vertical | UBC Solar via Formula Student 2026 v1.1 8.4.B (MB-11) |
+| Fab cap | SendCutSend < $2,000 USD incl. shipping/tax to Canada; owner may accept ~$100–200 over (MB-22) | sponsorship |
+| Need-by | battery complete ≈ 22 Dec 2026 ("I want the battery complete in 3", 2026-12-01) | docs/requests.md, docs/schedule.md |
+| Open loads/heat | inverter at 400 W unproven (docs/cooling.md); end-plate stress at 30 kN not modelled; friction coefficient 0.2 unmeasured | CLAUDE.md open items |
+
 Docs: `docs/owner-requirements.md`, `docs/chris-taste.md` (reviewer taste), `docs/v16-decisions.md` (decision table + SCS limits), `docs/requests.md`, `docs/reviews/` (every review pass), `versions/v17-option-d/README.md` (assembly order).

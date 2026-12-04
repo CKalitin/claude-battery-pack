@@ -1,3 +1,5 @@
+> **Correction (2026-12-04, skills review M3):** M1 below says coat is "0.10–0.25 per side". SCS coat is .002–.005 in = 0.05–0.13 mm **per side**, so the hole closes 0.10–0.26 mm on its diameter: Ø3.5 finishes Ø3.24–3.40 (not Ø3.0–3.3), Ø4.0 finishes Ø3.74–3.90. The Ø4.0 fix still stands. The rest of this review is unchanged.
+
 # Review: rear-mount C14 inlet (Schurter 6100-3, 3-144-633), tag v17-rear-inlet
 
 Reviewer: independent (did not write it). 2026-12-03. Read only: no CAD build, no repo edits.

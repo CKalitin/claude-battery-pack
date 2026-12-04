@@ -1,6 +1,6 @@
 ---
 name: mech-design
-description: Design a mechanical assembly end to end (enclosure, sheet-metal and copper parts, bought parts, fasteners, harness routing, assembly order, fab quotes) to the standard of an experienced mechanical engineer, as gated phases whose exit checks must pass before the next phase starts. Covers requirements and owner rules, interface lock, modelling bought parts from makers' drawings, layout and clearance budgets, design for the fab process (SendCutSend sheet, bends, reliefs, coat, copper, G10), fasteners and joints, top-down assembly with tool sweeps, wiring length and routing, automated checks with positive controls, independent review, cost and live quotes, and release with decision issues. Use for any new enclosure, bracket, busbar or pack layout, any change to a part going to a fab, or any mechanical option put to the owner. For an independent review of mechanical work, use the mech-review skill.
+description: Design a mechanical assembly end to end (enclosure, sheet-metal and copper parts, bought parts, fasteners, harness routing, assembly order, fab quotes) to the standard of an experienced mechanical engineer, as gated phases whose exit checks must pass before the next phase starts. Covers requirements and owner rules, interface lock, modelling bought parts from makers' drawings, layout and clearance budgets, design for the fab process (SendCutSend sheet, bends, reliefs, coat, copper, G10), fasteners and joints, structural load cases and thermal derating, protective earth through coat, fits and tolerance stacks, top-down assembly with tool sweeps, wiring length and routing, automated checks with positive controls, independent review, cost and live quotes, and release with decision issues. Use for any new enclosure, bracket, busbar or pack layout, any change to a part going to a fab, or any mechanical option put to the owner. For an independent review of mechanical work, use the mech-review skill.
 ---
 
 # Mechanical design
@@ -23,9 +23,13 @@ Read **LESSONS.md** first. It lists every correction the owner has already had t
 11. **Independent review at every gate that needs judgement**, by a fresh-context reviewer (`mech-review`), fresh each pass. Nothing goes to the owner as clean, ready or for a decision without it.
 12. **Long jobs in the background** through the machine's heavy-job queue; one full build at a time; batch edits and re-route once per batch.
 13. **Report doubt with the result:** what was verified on the real part, what is estimated, and what no check covers.
+14. **Every load case is proven, not assumed.** Load cases come from the governing rule (cited); each is shown by hand calc or FE with its inputs and their sources. Friction counts only with a calc at the governing load (and a test where the rule asks for one). Heat sources are checked against the maker's derating.
+15. **Every coated metal part is earthed through bare metal.** A masked area or capped PEM at every bond, the path traced from the PE lug to every metal panel, and a bench bond test; never a star washer relied on to bite through coat.
+16. **Every mating pair has a stated fit**: the clearance it needs and the tolerance stack that delivers it (cut, sheet, coat, bought-part tolerance). Nothing locates on nominal.
+17. **After any caught error, audit all open work**, by a fresh reviewer, not only the same class (LESSONS 47).
 
 ## Gates
-Each phase has **entry** criteria, the **work**, and **exit checks**. A phase is done when its gate file (`docs/gates/<assembly>-phaseN.md`, or the version README section) holds the pasted outputs of its exit checks. Going back a phase is normal; skipping one is not. A change that moves an interface re-opens phase 1 for everything that touches it.
+Each phase has **entry** criteria, the **work**, and **exit checks**. A phase is done when its exit-check evidence is on record where the project keeps it: run logs and the summary verdict, review files, the version README and decision table, and the issue thread when the owner is involved (main-battery's locations: `references/tooling-main-battery.md`, "Where gate evidence lives"). No separate gate files. Going back a phase is normal; skipping one is not. A change that moves an interface re-opens phase 1 for everything that touches it.
 
 | # | Phase | Exit gate (all must hold) | Read |
 |---|---|---|---|
@@ -35,20 +39,27 @@ Each phase has **entry** criteria, the **work**, and **exit checks**. A phase is
 | 3 | Layout and clearance budget | clearance rules typed with sources; fast check CLEAN; no dead space; looks reviewed in a fast render | references/layout.md |
 | 4 | Part design for the fab | every made part has a flat with bend lines; bend/relief/hole-to-bend/edge/min-feature/coat checks PASS; one part uploaded to the fab's live tool | references/fab-rules.md |
 | 5 | Fasteners and joints | every hole matches a fastener row; stack, engagement, stock length, torque and tool access written per joint | references/fasteners.md |
+| 5a | Loads and heat | every load case from phase 0 (governing rule cited) proven by hand calc or FE with cited inputs; every heat source vs the maker's derating; margin ≥ 1 per case, or ⚠️ with the bench test named | references/loads.md |
 | 6 | Assembly sequence | written order; sweep of every rigid part (wires included as obstacles); every fastener has a tool path; service removals pass | references/assembly.md |
 | 7 | Wiring and harness | every lead routed, length from the route, bend R ≥ 3 × OD, unfused runs within limit, plugs reachable, harness drawings match the model | references/wiring.md |
 | 8 | Automated checks | full run CLEAN by the summary script; every check has a positive control; ALLOW/DEFLECT entries each justified and physically possible | references/checks.md |
 | 9 | Independent review | fresh `mech-review` pass: no BLOCKER, every MAJOR fixed or justified in the decision table, re-reviewed after fixes | mech-review skill |
-| 10 | Cost, BOM and live quotes | made-part cart priced live from the flats; hardware BOM complete; caps met or the owner told the overrun | references/cost.md |
-| 11 | Release | tag; STEP, flats, BOM, drawings, renders in the version folder; owner decisions as issues with only manufacturable, reviewed options | references/release.md |
+| 10 | Cost, BOM and live quotes | made-part cart priced live from the flats; hardware BOM complete; lead times vs the need-by date; caps met or the overrun in an issue; **any part changed for cost re-runs phases 4 and 8 and gets a fresh review before it goes to the owner** | references/cost.md |
+| 11 | Release | tag; STEP, flats, BOM, drawings, renders in the version folder; open structure/thermal/earth items closed or accepted by the owner in an issue; owner decisions as issues with only manufacturable, reviewed options | references/release.md |
 
-Sign-offs that belong to the owner: requirements (0), interface lock where it changes what he sees or uses (1), any option trade (9→11), release (11). Show him rendered images, numbers and tables in an issue, never file paths.
+**What the owner signs off, and only this:**
+- requirements he sets: look, envelope, cost cap, schedule, a new constraint (phase 0);
+- interface changes he will see or use (phase 1);
+- option trades (9→11);
+- accepting an open risk that blocks release (an unproven load case, an untested earth bond).
+
+Everything else takes the reasonable default, recorded with its reason in the decision table: don't ask permission for steps the task needs (owner rule: "Complete your tasks; don't ask permission"; LESSONS 39). Release goes to him as a `review` issue with the result, not as a question. Show him rendered images, numbers and tables in an issue, never file paths.
 
 ## Decision presentation (owner rules, summary)
 Full text: `references/decisions.md`. Every decision is one issue, `issue ask`, in this order: the issue (1–3 sentences) → question + options (each with cost, time, risk, what it changes, what is lost) → recommendation + why → context → extra (collapsed). A render or plot inline. A table when several numbers per option. Every option has passed phase 4 and phase 9. After his reply, update the card in the same step (`decided` with his exact words, `reask`, or `unask`).
 
 ## Project implementation (main-battery pack)
-The phases are generic; this repo's tools implement them. See `references/tooling-main-battery.md` for what each script does, what it covers and what it doesn't:
+The phases and references are generic; project numbers in them are marked as examples, and the main-battery values live in `references/tooling-main-battery.md`. this repo's tools implement them. See `references/tooling-main-battery.md` for what each script does, what it covers and what it doesn't:
 `cad/full_run.sh` (export → route → bends → plugs → run → flats → clearance → assembly, under `heavy-run --alone`), `cad/run_summary.py` (verdict), `cad/bendcheck17.py`, `cad/flats17.py` (DFM), `cad/fasteners17.py`, `cad/clearance_v17.py`, `cad/assembly_v17.py` (incl. `DEFLECT`), `cad/wire_router.py`, `cad/harness17.py`, `cad/ties17.py`, `cad/bends17.py`, `cad/plugaudit17.py`, `cad/bom_v17.py`, `cad/render_tower17_plain.py` (fast), `cad/render_blender.py` (beautiful).
 
 ## Owner standards this skill was built for

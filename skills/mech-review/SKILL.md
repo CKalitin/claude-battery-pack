@@ -21,6 +21,7 @@ The agent that did the work is never the one that says it is good enough. The ow
 7. **"Not verified" list** at the end: everything you could not measure or read (blocked datasheet, a mesh sweep that didn't finish, a fab rule not re-read), each with what would settle it.
 8. **The designer decides.** The author fixes or disputes each finding in the decision table; only the owner accepts a deviation from his rules. Re-review after any BLOCKER or MAJOR fix, by a fresh reviewer.
 9. **Write nothing** to the design. Output: `docs/reviews/<topic>-<date>.md` (the author saves it if the reviewer can't write).
+10. **Overall verdict on the first line of the report**, before anything else: `Verdict: RELEASABLE` or `Verdict: NOT RELEASABLE (n BLOCKER, n MAJOR open)`, with the scope and tag. The `--reviewed` gate and mech-design phase 11 read this line; never leave the verdict to be inferred from counts.
 
 ## How to run it
 - **Spawn** a subagent (Opus, high effort; never Sonnet or Haiku) named `<agent>-review-<topic>` (e.g. `main-battery-review-lid`) with the brief from `references/briefs.md`, the artifact paths, the tag, and this skill. Shut it down when the report is in.
@@ -29,7 +30,7 @@ The agent that did the work is never the one that says it is good enough. The ow
 - **Datasheets:** download the maker's PDF (not a reseller page) and cite page/rev; `pdftotext -layout` helps.
 
 ## What to check
-`references/checklist.md`, by area: Fab (sheet, copper, G10, coat), Bought parts, Clearance and envelope, Fasteners and joints, Assembly and service, Wiring and plugs, Checks and run log, Cost and BOM, Look and elegance (owner taste), Docs consistency, Decision readiness.
+`references/checklist.md`, by area: Fab (sheet, copper, G10, coat, earth through coat), Bought parts, Clearance, earth and envelope, Fits and tolerances, Fasteners and joints, Structure and thermal, Assembly and service, Wiring and plugs, Checks and run log, Cost and BOM, Look and elegance (owner taste), Docs consistency, Decision readiness.
 
 ## How reviews go wrong
 - **Trusting the log.** CLEAN means the stages found nothing they test for. Find what they don't test.
@@ -39,4 +40,5 @@ The agent that did the work is never the one that says it is good enough. The ow
 - **An unpublished value:** both bounds, verdict at the pessimistic one, ⚠️.
 - **Softening a verdict** because the effect is small. A rule not met is a FAIL; give the effect in the comment.
 - **Bringing back a choice the owner already decided**, unless new evidence makes it unbuildable (then BLOCKER, with the evidence).
-- **Missing the class.** When you find a fault, look for every other instance of the same class in the scope (pack − had the fault caught on pack +).
+- **Missing the class.** When you find a fault, look for every other instance of the same class in the scope (pack − had the fault caught on pack +). When the owner caught the fault, the audit covers all open work, not only that class (LESSONS 47).
+- **Taking friction or a load case on trust.** A load is held only if a calc at the governing load shows it; a heat source is fine only against the maker's derating.
