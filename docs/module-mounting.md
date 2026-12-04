@@ -1,7 +1,7 @@
 # Module mounting: how the cells are held, and why (D47, 2026-11-30)
 
 Brief (Chris, 2026-11-30): "extreme iteration on module mounting … the best part is no part … it must be beautiful … properly constrained … professional guidelines where they fit a hobby pack."
-Blog post: [It Must Be Beautiful](https://ckalitin.github.io/posts/must-be-beautiful/) (an elegant design gets the function with the least complexity; a loose wire ended UBC Solar's FSGP 2025).
+Blog post: [It Must Be Beautiful](https://ckalitin.com/posts/must-be-beautiful/) (an elegant design gets the function with the least complexity; a loose wire ended UBC Solar's FSGP 2025).
 
 **Result: the cassette.** One bent aluminium **cell tray** + two identical **top rails** + the two end plates and four rods we already had. It deletes the G10 floor ($97–105), the G10 frame ($96), 4 standoffs and 4 studs; it adds 3 mid standoffs with set screws and screws. Live SCS prices (guest quote 2026-11-30): tray $65.06, rails 2 × $33.26, end plates 2 × $54.83. **$132 of bent aluminium + a $16 liner replaces $193 of G10 (≈ −$45).** Every cell is held in all six directions by metal, not by friction (cells 2 and 7 have only 6 mm of rail flange on one side), and the module is fixed at the front and free to grow at the rear.
 
