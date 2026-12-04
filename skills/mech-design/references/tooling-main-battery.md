@@ -1,6 +1,6 @@
 # The pack's implementation of the phases (main-battery repo, v17, 2026-12-04)
 
-Python: `~/.venvs/cad/bin/python`. Full runs: `heavy-run --alone bash cad/full_run.sh` (log `~/renders/full_run.log`), in the background. Model outputs in `cad/out_tower17/` (gitignored); flats in `versions/v17-option-d/scs_dxf/`.
+Python: `~/.venvs/cad/bin/python`. Full runs: `heavy-run bash cad/full_run.sh` (log `~/renders/full_run.log`), in the background. Model outputs in `cad/out_tower17/` (gitignored); flats in `versions/v17-option-d/scs_dxf/`.
 
 | Phase | Script | What it checks | What it does NOT check |
 |---|---|---|---|

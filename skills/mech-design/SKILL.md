@@ -60,7 +60,7 @@ Full text: `references/decisions.md`. Every decision is one issue, `issue ask`, 
 
 ## Project implementation (main-battery pack)
 The phases and references are generic; project numbers in them are marked as examples, and the main-battery values live in `references/tooling-main-battery.md`. this repo's tools implement them. See `references/tooling-main-battery.md` for what each script does, what it covers and what it doesn't:
-`cad/full_run.sh` (export → route → bends → plugs → run → flats → clearance → assembly, under `heavy-run --alone`), `cad/run_summary.py` (verdict), `cad/bendcheck17.py`, `cad/flats17.py` (DFM), `cad/fasteners17.py`, `cad/clearance_v17.py`, `cad/assembly_v17.py` (incl. `DEFLECT`), `cad/wire_router.py`, `cad/harness17.py`, `cad/ties17.py`, `cad/bends17.py`, `cad/plugaudit17.py`, `cad/bom_v17.py`, `cad/render_tower17_plain.py` (fast), `cad/render_blender.py` (beautiful).
+`cad/full_run.sh` (export → route → bends → plugs → run → flats → clearance → assembly, under `heavy-run`), `cad/run_summary.py` (verdict), `cad/bendcheck17.py`, `cad/flats17.py` (DFM), `cad/fasteners17.py`, `cad/clearance_v17.py`, `cad/assembly_v17.py` (incl. `DEFLECT`), `cad/wire_router.py`, `cad/harness17.py`, `cad/ties17.py`, `cad/bends17.py`, `cad/plugaudit17.py`, `cad/bom_v17.py`, `cad/render_tower17_plain.py` (fast), `cad/render_blender.py` (beautiful).
 
 ## Owner standards this skill was built for
 Christopher Kalitin (ex-UBC Solar electrical lead). His taste file is `docs/chris-taste.md`; read it before a design decision and give it to every reviewer.

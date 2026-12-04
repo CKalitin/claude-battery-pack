@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: PE bonding D58: review NOT RELEASABLE (3 majors: PEM torques, rear F-M4-2 nut, stale harness docs); fix helper running
+Current task: PE bonding D58 review fixes (helper, run 3); full runs now in a normal heavy-run slot (ops)
 Blockers: none (waiting: TRC tracking #WEB54563, Docan tracking)
 Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
 Last result: PE bonds on capped SCS hardware for plates + body halves, full run CLEAN
