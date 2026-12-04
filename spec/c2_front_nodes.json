@@ -1,7 +1,7 @@
 {
-"source": "tower17.front_holes() at master; C2: row k33 becomes a 3.2 mm slot (centre z 296.7812), its 21 nodes are slot LEDs",
+"source": "tower17.front_holes() at master; C2: row k33 becomes a 3.2 mm slot (centre z 296.7812), its 21 nodes are slot LEDs; node (32,1) removed: LED-board J1 pin behind it (MB-34, 2026-12-04)",
 "pitch": 7.78125,
-"count": 618,
+"count": 617,
 "nodes": [
 {
 "k": 0,
@@ -4039,13 +4039,6 @@
 "k": 32,
 "j": 0,
 "y": -77.8125,
-"z": 289.0,
-"use": "matrix"
-},
-{
-"k": 32,
-"j": 1,
-"y": -70.0312,
 "z": 289.0,
 "use": "matrix"
 },
