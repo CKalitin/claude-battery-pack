@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-16: fixing jagged connector shading in hero renders (helper pcb-PCB-16-hero2), then fresh review + re-post; vendor replies pending (Zep, PCBWay/Liam, NextPCB); D58 earth re-cut after main-battery confirms
-Blockers: none (ops approved PCB-16 kicad-cli renders outside heavy-run while ≥ 4 GB free)
-Next step: review new renders and crops with a fresh reviewer, post in PCB-16, send paths to ops
+Current task: waiting on vendor replies (Zep flex neck/tip, PCBWay audit T-1P18 + Liam, NextPCB BMS hand-priced parts); D58 earth re-cut after main-battery confirms
+Blockers: none
+Next step: post vendor replies in PCB-7 / PCB-18 / PCB-19; re-cut C17/H2b when main-battery confirms D58
 
-Last result: 03:55 UTC: render helper continuing (reflections test, fix, 8 re-renders, crops)
+Last result: 04:14 UTC: PCB-16 renders v3 (7c4752b): connector sawtooth fixed, 8/8 pass fresh review, posted
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
