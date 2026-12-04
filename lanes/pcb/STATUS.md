@@ -5,7 +5,7 @@ Blockers: none
 Next step: morning: fix BMS fab-notes title rev B → rev C; post harness quotes when main-battery has them; act on PCB-21 answer
 
 Idle-ok: overnight, required work done (Chris 2026-12-03)
-Last result: 05:41 UTC: harness rev T released + bundle (0a973a8) → main-battery; NA sponsor survey → PCB-21
+Last result: 06:25 UTC checkpoint: no new vendor mail; harness quotes with main-battery (MB-18); PCB-21 with Christopher
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
