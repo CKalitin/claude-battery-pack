@@ -109,13 +109,13 @@ Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1
 ## 4. Totals (estimates)
 | | USD |
 |---|---|
-| SendCutSend, live cart 3 Dec (Matte Black plates, MB-22) | 1,908.70 + ≈ \$19 shipping + tax (≈ \$159 over the \$2,000 sponsorship; Chris covers it) |
+| SendCutSend, live cart re-quoted 4 Dec (PE-bond PEM hardware D58, Ø6.0 fan holes, GV14 Ø19 relief; Matte Black plates, MB-22) | **1,918.11** for the intended cart (+ \$9.41 vs 3 Dec) + ≈ \$19 shipping (3 Dec estimate, not re-read ⚠️) + tax (≈ \$170 over the \$2,000 sponsorship at 12 % tax; Chris covers it). SCS est. ship Sat 12 Dec, in hand Tue 15 Dec. ⚠️ The live cart still holds 11 superseded lines (subtotal \$3,501.27): remove v17_body_half_A, v17_body_half_B, v17_lid, v17_g10_bay, plate_front, plate_rear (3 Dec), v17_plate_front, v17_plate_rear, cell_tray, v17_bus_B, v17_bus_C, and set v17_bus_A to qty 3, before checkout |
 | Bought parts P1–P25 with known or estimated prices | ≈ 1,188 (sum of the priced lines) |
 | **Hardware: fuses (spares), fasteners, washers, nuts, standoffs, consumables** ([docs/hardware-bom.md](hardware-bom.md), MB-24, reviewed) | ≈ 256.77 + shipping (≈ 44 estimated; replaces P23 tape and the P25 cable ties) |
 | Boards | BMS ≈ 278 + parts; LED and flex not priced |
 | Shipping, duty, GST (cells, inverter, boards) | not estimated |
 
-**Out of pocket if SCS is sponsored and the boards are sponsored:** ≈ 1,200 bought parts + ≈ 257 hardware + ≈ 160 SCS overage + shipping/duty ≈ **1,620**. Biggest unknowns: inverter date, board sponsorship, the unpriced ⚠️ lines.
+**Out of pocket if SCS is sponsored and the boards are sponsored:** ≈ 1,200 bought parts + ≈ 257 hardware + ≈ 170 SCS overage + shipping/duty ≈ **1,630**. Biggest unknowns: inverter date, board sponsorship, the unpriced ⚠️ lines.
 
 
 > **Inverter dates (Chris, 3 Dec):** need it by **Sun 20 Dec**; order cut-off **Tue 15 Dec**, normal shipping ("Ok Dec 15 cutoff"). On 15 Dec, if no NTS-400P seller has confirmed delivery by 20 Dec in writing, the 250 W choice (NTS-250P-112, re-check DigiKey stock) goes to Chris in MB-6.

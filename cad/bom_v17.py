@@ -58,17 +58,17 @@ def v16_flats():
 
 # v17 part: (label, qty, v16 twin for scaling, v16.3 price each, note, quote status)
 PARTS = [
-    ("body_half_A", "body_half_A (5052 .063, gloss red, 8 M4 taps)", 1, "body_half_A", 165.85, "v16.3 live quote + taps"),
-    ("body_half_B", "body_half_B (5052 .063, gloss red, 6 M4 taps)", 1, "body_half_B", 141.45, "live SCS guest quote 2026-12-02 (D56 height): 10 bends, deburr, gloss red powder; 6 M4 taps NOT added ⚠️"),
-    ("lid", "lid (5052 .063, 6 bends, gloss red, 4 clinch nuts)", 1, "lid", 131.28, "v16.3 live quote + clinch nuts"),
-    ("plate_front", "plate_front (5052 .125, hole grid, black powder coat)", 1, "plate_front", 207.69, "live SCS guest cart 2026-12-03, Matte Black (Chris MB-22 Decision A), no DFM warning"),
-    ("plate_rear", "plate_rear (5052 .125, full grid, black powder coat)", 1, "plate_rear", 234.23, "live SCS guest cart 2026-12-03, Matte Black (Chris MB-22 Decision A), no DFM warning"),
+    ("body_half_A", "body_half_A (5052 .063, 12 bends, gloss red, 8 M4 taps, 4 S-M3-0 clinch nuts)", 1, "body_half_A", 174.25, "live SCS cart 2026-12-04 (v17b_body_half_A): 8 x 90 + 4 x 30 deg bends DOWN, 4 S-M3-0 install UP (head on the inner face), 8 M4 taps, Gloss Red, no DFM warning"),
+    ("body_half_B", "body_half_B (5052 .063, 10 bends, gloss red, 6 M4 taps, 5 S-M3-0 clinch nuts)", 1, "body_half_B", 156.76, "live SCS cart 2026-12-04 (v17b_body_half_B): 6 x 90 + 4 x 30 deg bends UP, 5 S-M3-0 install DOWN (head on the inner face), 6 M4 taps, Gloss Red, no DFM warning"),
+    ("lid", "lid (5052 .063, 6 bends, gloss red, 1 FH-M3-10 PE stud)", 1, "lid", 108.64, "live SCS cart 2026-12-04 (v17b_lid): 6 x 30 deg bends DOWN, FH-M3-10 install DOWN (head flush on the outer face), Gloss Red, no DFM warning"),
+    ("plate_front", "plate_front (5052 .125, hole grid, black powder coat, 1 FH-M4-12 PE stud)", 1, "plate_front", 215.15, "live SCS cart 2026-12-04 (v17b_plate_front): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning"),
+    ("plate_rear", "plate_rear (5052 .125, full grid, black powder coat, 2 S-M3-0 clinch nuts)", 1, "plate_rear", 241.93, "live SCS cart 2026-12-04 (v17b_plate_rear): Matte Black (MB-22), 2 S-M3-0 install DOWN (head on the inner face), Ø6.0 fan holes, no DFM warning"),
     ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 54.83, "live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings"),
     ("g10_floor", "g10_floor (G10 .125, flat)", 1, "g10_plate", 86.49, "live SCS guest quote 2026-12-01 (.125, qty 1)"),
     ("chg_bracket", "chg_bracket (5052 .063, 1 bend) for the charger side holes", 2, "body_half_A", 15.33, "live SCS guest quote 2026-12-01, qty-1 price, one 90 deg bend, flat 38.97 (38.1 min)"),
     ("deck1", "deck1 (G10 .250)", 1, "tray1", 192.44, "live SCS guest quote 2026-12-01 of the .125 DXF outline at .250; hole-to-edge review noted"),
     ("deck2", "deck2 (G10 .125)", 1, "tray2", 108.41, "live SCS guest quote 2026-11-30 (tie hole moved 6 mm after)"),
-    ("g10_bay", "g10_bay (G10 .125)", 1, "g10_plate", 84.58, "live SCS guest quote 2026-11-30, no DFM warning"),
+    ("g10_bay", "g10_bay (G10 .125)", 1, "g10_plate", 81.44, "live SCS cart 2026-12-04 (v17b_g10_bay, GV14 Ø19 relief), no DFM warning"),
     ("mylar_cap", "mylar_cap (Mylar .010, folded by hand)", 1, "mylar_top", 19.16, "scaled"),
     ("mylar_spacer", "mylar_spacers (Mylar .010)", 9, "mylar_spacer", 4.57, "v16.3 quote"),
     ("bus_A", "bus_A/B/C (Cu .125): one part, B and C are A turned over; order qty 3 of bus_A", 3, "bus_ABC", 24.98, "live SCS 2026-12-03, qty 3 = 74.94 (MB-22)"),
@@ -82,7 +82,7 @@ PARTS = [
     ("pipe_f", "pipe_f (clear acrylic .118)", 1, "pipe_f", 2.00, "v16.3 quote"),
 ]
 FLOOR = 5.0
-UNCHANGED = ("body_half_B", "plate_front", "g10_floor", "chg_bracket", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
+UNCHANGED = ("body_half_A", "body_half_B", "lid", "plate_front", "g10_floor", "chg_bracket", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
 
 def main():
     import tower17 as t17
