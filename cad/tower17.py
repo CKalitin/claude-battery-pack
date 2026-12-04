@@ -124,14 +124,14 @@ W_IN = W - 2 * T
 # The rod ends stand 6 mm past each end plate (x ±161.9) and the rear wall tabs are 1.6 thick, so the plates cannot sit
 # on the footprint (v17 finding): rear inner face = -156 - 7.95 (rod ends + nuts), front = LED zone. The fan screws flat onto it (D41a).
 FAN_SP = 9.75                                                    # rear plate inner face behind the footprint: stack 155.9 + all-metal lock nut 6.0 + 1.0 thread + 2.85 float
-XR = -(FX + FAN_SP)                                              # rear plate inner face -163.95
+XR = -(FX + FAN_SP)                                              # rear plate inner face -165.75
 LED_SO = 10.0                                                    # catalog M3 x 10 F-F; was 7: the rod front ends (7.0 past the plate) sat on the LED board (review pass 7)
 XL0 = STACK_L / 2 + LED_SO                                       # LED board back face 165.9
 PANEL_GAP = 2.0                                                  # diffuser to front plate (heads of the panel screws are 1.65 high)
 LED_GAP = 3.0                                                    # LED board front -> diffuser (spec/interface.md §5, tentative)
 XD0 = XL0 + 1.6 + LED_GAP
 XD1 = XD0 + ACR_DIFF
-XF = XD1 + PANEL_GAP                                             # front plate inner face 173.0
+XF = XD1 + PANEL_GAP                                             # front plate inner face 175.49
 L_IN = XF - XR
 XM = (XF + XR) / 2
 F = 15.0 if FACET in ("B", "D") else 8.0                     # facet length (v16: 15; D40: floor facets must clear the 158 end plates)
