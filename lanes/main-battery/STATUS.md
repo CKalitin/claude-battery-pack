@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: Chris (via ops): Blender hero renders of the current pack incl. insides (hero, rear, lid off, shell off, section); rendering via heavy-run
+Current task: none active; hero render posted (MB-25)
 Blockers: none (lid full run queued behind firmware mutate_core.py, ~30 min, per ops)
 Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
-Last result: GV14 nuts on copper (G10 relief) + fan holes Ø4.5: full run CLEAN; bom.md totals now include hardware BOM (MB-24)
+Last result: Blender hero render, Matte Black plates, posted MB-25
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
@@ -21,3 +21,4 @@ Last result: GV14 nuts on copper (G10 relief) + fan holes Ø4.5: full run CLEAN;
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
+Idle-ok: waiting on Chris (MB-24, MB-25 look), Docan tracking (cells Dec 9-11), inverter sellers until Dec 15
