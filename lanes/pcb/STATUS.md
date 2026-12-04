@@ -4,6 +4,7 @@ Current task: waiting on vendor replies (Zep flex neck/tip, PCBWay audit T-1P18 
 Blockers: none
 Next step: post vendor replies in PCB-7 / PCB-18 / PCB-19; re-cut C17/H2b when main-battery confirms D58
 
+Idle-ok: overnight, required work done (Chris 2026-12-03)
 Last result: 04:25 UTC: Liam acked T-1P18 (waits on PCBWay review); PCB-16 renders v3 delivered
 
 ## Notes
