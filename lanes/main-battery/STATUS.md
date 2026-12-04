@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: 22:00 orders: all main-battery orders ready (MB-30..33, MB-31 SCS re-quoted after MB-34 C2 at USD 1,903.55)
-Blockers: none for main-battery; Chris to pay (MB-30, 31, 32, 33); LED board waits on pcb 617 re-spin + PCB-23 power decision
+Blockers: Chris: pay the ready orders MB-30 (McMaster), MB-31 (SendCutSend: sign in or guest checkout), MB-32 (Bolt Depot), MB-33 (harness fallback); pcb: LED REV C (617)
 Next step: check pcb LED REV C (617) against plate holes (features17 PENDING) and F1/buck placement vs rod ends; after 22:00 write docs/fuses.md
 Last result: MB-34 C2 merged (6bcc1da), reviewed; SCS cart 21 lines USD 1,903.55; MB-31 back to review
 Idle-ok: orders ready; waiting on Chris to pay MB-30..33 and on pcb LED REV C (617) for the plate-hole check; usage budget: order-critical only until midnight
