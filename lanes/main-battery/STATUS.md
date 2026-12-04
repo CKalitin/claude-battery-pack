@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: PE bonding D58 review fixes (helper, run 3); full runs now in a normal heavy-run slot (ops)
+Current task: PE bonding D58 fixes CLEAN (7a3ba00); fresh re-review running; then pcb lengths + SCS re-quote
 Blockers: none (waiting: TRC tracking #WEB54563, Docan tracking)
 Next step: wait on Chris (MB-24 look, cells arrive Dec 9-11, inverter cut-off Dec 15); queue items in lanes/main-battery/audit-queue.md
 Last result: PE bonds on capped SCS hardware for plates + body halves, full run CLEAN
