@@ -27,7 +27,7 @@
 | bus_mod_in (Cu .125, in-bar) | 1 | 12.63 | 12.63 | live SCS cart 2026-12-04 | ✓ |
 | strap_main (Cu .125, 2 bends) | 1 | 33.11 | 33.11 | live SCS cart 2026-12-04: bent Z (90 up at y 3.3, 90 down at y 28.6), deburr | ✓ |
 | diffuser_f (white acrylic .118) | 1 | 16.60 | 16.60 | live SCS cart 2026-12-04 | ✓ |
-| **SCS subtotal** | | | **1,916.11** | cap 2,000; every line is the live cart of 2026-12-04 (bus_A qty 3 from the 3 Dec quote ⚠️); MB-34 option C: pipe_f (2.00) deleted; plate_front / plate_rear changed (C2: 596 holes + charge slot on row 33, node (32,1) dropped; rear: 1 antenna hole, 5 grid holes fewer) and **not re-quoted ⚠️**; shipping and tax extra | |
+| **SCS subtotal** | | | **1,903.55** | cap 2,000; every line is the live cart of 2026-12-04 (bus_A qty 3 from the 3 Dec quote ⚠️); MB-34 option C: pipe_f (2.00) deleted; plate_front / plate_rear changed (C2: 596 holes + charge slot on row 33, node (32,1) dropped; rear: 1 antenna hole, 5 grid holes fewer) and **not re-quoted ⚠️**; shipping and tax extra | |
 
 ## 2. Bought parts (catalog)
 
@@ -108,7 +108,7 @@ Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1
 ## 4. Totals (estimates)
 | | USD |
 |---|---|
-| SendCutSend, live cart re-quoted 4 Dec (PE-bond PEM hardware D58, Ø6.0 fan holes, GV14 Ø19 relief; Matte Black plates, MB-22) | **1,918.11** for the intended cart (+ \$9.41 vs 3 Dec) + ≈ \$19 shipping (3 Dec estimate, not re-read ⚠️) + tax (≈ \$170 over the \$2,000 sponsorship at 12 % tax; Chris covers it). SCS est. ship Sat 12 Dec, in hand Tue 15 Dec. ⚠️ The live cart still holds 11 superseded lines (subtotal \$3,501.27): remove v17_body_half_A, v17_body_half_B, v17_lid, v17_g10_bay, plate_front, plate_rear (3 Dec), v17_plate_front, v17_plate_rear, cell_tray, v17_bus_B, v17_bus_C, and set v17_bus_A to qty 3, before checkout |
+| SendCutSend, live cart re-quoted 4 Dec (PE-bond PEM hardware D58, Ø6.0 fan holes, GV14 Ø19 relief; Matte Black plates, MB-22) | **1,903.55** for the intended cart (+ \$9.41 vs 3 Dec) + ≈ \$19 shipping (3 Dec estimate, not re-read ⚠️) + tax (≈ \$170 over the \$2,000 sponsorship at 12 % tax; Chris covers it). SCS est. ship Sat 12 Dec, in hand Tue 15 Dec. ⚠️ The live cart still holds 11 superseded lines (subtotal \$3,501.27): remove v17_body_half_A, v17_body_half_B, v17_lid, v17_g10_bay, plate_front, plate_rear (3 Dec), v17_plate_front, v17_plate_rear, cell_tray, v17_bus_B, v17_bus_C, and set v17_bus_A to qty 3, before checkout |
 | Bought parts P1–P25 with known or estimated prices | ≈ 1,188 (sum of the priced lines) |
 | **Hardware: fuses (spares), fasteners, washers, nuts, standoffs, consumables** ([docs/hardware-bom.md](hardware-bom.md), MB-24, reviewed) | ≈ 256.77 + shipping (≈ 44 estimated; replaces P23 tape and the P25 cable ties) |
 | Boards | BMS ≈ 278 + parts; LED and flex not priced |
