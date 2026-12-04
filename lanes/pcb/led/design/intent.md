@@ -44,3 +44,34 @@ Chris expected "only white or nothing"; the RGB part was chosen on the pcb side 
 **Air holes removed (Chris, MB-13, 2026-12-01: "I want to delete perforated PCB"):** every "air hole" line above is history; the generator sets AIR = [].
 
 **REV C (617 px) interface, committed to main-battery 2026-12-04:** F1 moves to the BACK side (outside the rod-end zones, near J1); nothing on the front taller than a pixel / 0603 cap except J1 tails (as today), so the diffuser has no window. Pixel at node (31,0) replaces the old F1 window.
+
+## REV C, 617 pixels (2026-12-04; files in `revc/`, generator `revc/gen.py`)
+**What changed and why:** main-battery's C2 front (MB-34) doubles the pixel grid. It has 618 nodes; (32, 1) is dropped because J1 pin 1 sits 1.2 mm from it (agreed with main-battery), which leaves 617. Row k33 (21 px) is the charge bar.
+
+| Choice | Options looked at | Picked | Why |
+|---|---|---|---|
+| Pixel count | 309 (REV B) / 617 | 617 | C2 front node map (MB-34) |
+| Layers | 2 (REV B: F.Cu 5 V strips + 83 B.Cu bridges) / 4 | 4: F.Cu parts + data, In1 GND, In2 +5V, B.Cu J1/F1/GND_IN | At twice the density the 2-layer bridge scheme has no room between pixels. Planes give 7 mV (+5V) and 4 mV (GND) worst drop at 2.0 A (`revc/led_drop.py`; inner copper taken as 17.5 µm ⚠️ until NextPCB's stack-up is confirmed) |
+| 5 V supply | LED-board buck + B+ switch (`bms/design/parts/led-power-617.md`) / plain 5 V from the BMS, ≤ 50 % lit | Plain 5 V, no buck | Lead's spec, but **Chris hasn't confirmed it yet (PCB-23)**. A ~25 × 20 mm back-side area next to J1 is kept free for the buck |
+| Data chain | Two chains / one serpentine | One serpentine from J1, top row first, right to left | No BMS change. The charge bar is indices 0–20, one contiguous range (`revc/led_map.csv`: pixel, index, k, j, y, z, use) |
+| F1 | Front (REV B) / back | Back, centre y −72.96 z 277.9, 2.54 mm tall | Pixel (31, 0) needs the front spot. Nothing on the front taller than ~1.1 mm, so the diffuser needs no window |
+| Decoupling | As REV B | 100 nF 0603 per pixel + 2 × 22 µF 1206 (C618, C619) at J1 | Unchanged |
+
+**Power:** 617 px idle ≈ 0.62 A, 3.1 W (≈ 1 mA each, datasheet ⚠️). The 2.0 A design point is ≤ 50 % lit with the firmware cap. The BMS eFuse limit is 2.39–2.78 A.
+
+**Traps found while routing:**
+- At the four rod ends, In2 keeps 6.0 mm clear (main-battery: copper ≥ 6.0, outside the M6 nut corners); vias stay ≥ 6.3 mm from rod centres.
+- In the strips between the 6.0 mm keep-out and the board edge (lower corners), GND antipads cut the +5V plane into islands. Four groups (C558/C599, C579, C580) are therefore fed on F.Cu (hand links in `gen.py`, one 0.25 mm neck under a DRU exception, < 40 mA). Rule: DRC unconnected = 0 is the proof. The CORE plane-reach check alone was not enough.
+- The via placer and the B.Cu data fallback could drop vias into their own-net pads (6 found). Now no via drill may come within 0.05 mm of an SMD pad (`revc/vip.py` gate).
+
+**Gates (2026-12-04):**
+- DRC 0 errors / 0 unconnected, with only the J1/LED20 library-mismatch notes;
+- schematic parity 0 (`led_sch.py` → `led_names.py`, `led_sync.py`);
+- via-in-pad 0;
+- rod gate PASS (`revc/led_rods.py`);
+- `release_check led` PASS (`revc/fab_xlsx.py`).
+
+**Open:**
+- PCB-23 (buck or not);
+- the fab's inner copper weight;
+- pixel idle current measured on the bench.
