@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: DEADLINE 22:00 MST: PCB-23 BMS stocked-parts plan (helper; U301 lead LMR604205 at LCSC); PCB-22 Zep emailed, waiting on him
+Current task: DEADLINE 22:00 MST: PCB-23 BMS stocked-parts plan + NextPCB email awaiting Christopher; PCB-22 waiting on Zep
 Blockers: none
 Next step: reask PCB-22/23 with the stock plan + Zep email (reviewed); flex when NextPCB clears review; 18:00 MST report to ops
-Idle-ok: waiting on helper pcb-PCB-23-stocked-parts (U301 sub check), Zep (sponsorship on orders), PCBWay audit; until the helper reports (~20:30 UTC) or 01:00 UTC ops report
 
-Last result: 19:24 UTC: Zep email sent (order numbers, Chris-approved text); flex ASA14 verified mail (Dec 3 21:31); Liam: will reply after PCBWay review
+Last result: 19:38 UTC: U301 has no stocked sub (LMR604205 is 2 A < R4 3 A); plan /home/claude/pcb-work/orders/bms-stock-plan.md; TODO fix inverter-remote.md §5 "100 k to GND" (no external pull-down on Q1101/02)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
