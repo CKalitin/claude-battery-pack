@@ -3,7 +3,7 @@
 Current task: PE bond round 6: review 5 NOT RELEASABLE (2 majors: no spring element over powder coat; front earth lead bend too tight); fix helper running; then fresh review, then SCS re-quote
 Blockers: Chris: MB-27 OK to send the PCBWay harness quote email
 Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
-Last result: round-6 fix: w_pe_bf re-routed 84 mm at 3.9 × OD (bend gate passes); second full check running
+Last result: 69f08e1 CLEAN: spring washers in every PE stack, w_pe_bf 4.06 × OD (cut stays 110); helper re-routing 5 more PE leads to ≥ 3 × OD
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
