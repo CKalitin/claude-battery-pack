@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: waiting: Zep (flex neck/tip in writing; flex auto-verified 21:31, not paid), PCBWay audit T-1P18 + Liam, NextPCB BMS hand-priced parts, main-battery post-merge lid lengths
+Current task: PCB-16: polished hero renders of BMS/LED/flex (helper pcb-PCB-16-hero) + value-adding time breakdown (reviewed, cd473f5) for Chris's blog
 Blockers: none (all outside parties; tracked in issues)
-Next step: post Zep/PCBWay/NextPCB replies in their issues
+Next step: check the renders, post renders + chart in PCB-16, send paths to ops; vendor replies (Zep, PCBWay/Liam, NextPCB) still open
 
-Last result: 23:55 UTC checkpoint: no vendor replies yet (Zep, PCBWay/Liam, NextPCB); cables rev R current
-Idle-ok: waiting on vendor replies (Zep, PCBWay/Liam, NextPCB)
+Last result: 00:55 UTC: value-adding breakdown reviewed: BMS 1.5 %, LED 1.2 %, flex 2.4 % (lanes/pcb/blog/)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
