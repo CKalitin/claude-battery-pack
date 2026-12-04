@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: waiting on vendor replies (Zep flex neck/tip, PCBWay audit T-1P18 + Liam, NextPCB BMS hand-priced parts); D58 earth re-cut after main-battery confirms
+Current task: REQUIRED tonight (Chris via ops: "get another harness quote, see email"): release C04/C07/C09/C16/C17 with exact MPNs (helper pcb-harness-release) for NextPCB + PCBWay harness quotes
 Blockers: none
-Next step: post vendor replies in PCB-7 / PCB-18 / PCB-19; re-cut C17/H2b when main-battery confirms D58
+Next step: fresh review → quote bundle → path to main-battery (it uploads, quotes only)
 
-Idle-ok: overnight, required work done (Chris 2026-12-03)
-Last result: 04:25 UTC: Liam acked T-1P18 (waits on PCBWay review); PCB-16 renders v3 delivered
+Last result: 05:05 UTC: NextPCB asked for final drawings; main-battery decisions received (D58 PE lengths)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
