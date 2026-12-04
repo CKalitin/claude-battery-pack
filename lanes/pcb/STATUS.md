@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: DEADLINE 22:00 MST: PCB-23 helper finding NextPCB-stocked parts + package images (hand-fit plan, U301 sets 18 d); PCB-22 Zep email revised per Christopher
+Current task: DEADLINE 22:00 MST: PCB-23 BMS stocked-parts plan (helper; U301 lead LMR604205 at LCSC); PCB-22 Zep emailed, waiting on him
 Blockers: none
 Next step: reask PCB-22/23 with the stock plan + Zep email (reviewed); flex when NextPCB clears review; 18:00 MST report to ops
 
-Last result: 19:20 UTC: PCB-23 breakdown posted (14 no-stock lines, 18 d from U301 + 3517 clips); LED 18 d from J1/F1 (PCB-22)
+Last result: 19:24 UTC: Zep email sent (order numbers, Chris-approved text); flex ASA14 verified mail (Dec 3 21:31); Liam: will reply after PCBWay review
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
