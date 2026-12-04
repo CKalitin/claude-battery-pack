@@ -1,4 +1,4 @@
-# Harness quotation request, rev T (2026-12-04)
+# Harness quotation request, rev U (2026-12-04)
 
 Battery pack cable assemblies, released for quotation. Ten cables; every part has an exact maker part number.
 
