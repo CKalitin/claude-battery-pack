@@ -11,7 +11,7 @@ hard = [(p.GetBoundingBox(), 0) for q in b.GetFootprints() for p in q.Pads() if 
 hard += [(g.GetBoundingBox(), 0) for q in b.GetFootprints() for g in q.GraphicalItems() if g.GetLayer() == pcbnew.B_SilkS and g.GetClass() == "PCB_SHAPE" and q.GetReference() != "F1"]
 fb = [g.GetBoundingBox() for g in b.FindFootprintByReference("F1").GraphicalItems() if g.GetLayer() == pcbnew.B_SilkS]; hard += [(x, 0) for x in fb]
 def text(s, y, z, h, search=0):
-    t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetLayer(pcbnew.B_SilkS); t.SetMirrored(True); t.SetTextSize(pcbnew.VECTOR2I(MM(h), MM(h))); t.SetTextThickness(MM(h * .15)); t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
+    t = pcbnew.PCB_TEXT(b); t.SetText(s); t.SetLayer(pcbnew.B_SilkS); t.SetMirrored(True); t.SetTextSize(pcbnew.VECTOR2I(MM(h), MM(h))); t.SetTextThickness(MM(max(h * .15, .15))); t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER)
     for r in range(0, search + 1):
         for a in range(16 if r else 1):
             t.SetPosition(pcbnew.VECTOR2I(MM(y + 130 + r * math.cos(a * math.pi / 8)), MM(350.9 - z + r * math.sin(a * math.pi / 8)))); bb = t.GetBoundingBox(); bb.Inflate(MM(.25))

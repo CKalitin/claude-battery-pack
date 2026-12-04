@@ -52,12 +52,17 @@ Chris expected "only white or nothing"; the RGB part was chosen on the pcb side 
 |---|---|---|---|
 | Pixel count | 309 (REV B) / 617 | 617 | C2 front node map (MB-34) |
 | Layers | 2 (REV B: F.Cu 5 V strips + 83 B.Cu bridges) / 4 | 4: F.Cu parts + data, In1 GND, In2 +5V, B.Cu J1/F1/GND_IN | At twice the density the 2-layer bridge scheme has no room between pixels. Planes give 7 mV (+5V) and 4 mV (GND) worst drop at 2.0 A (`revc/led_drop.py`; inner copper taken as 17.5 µm ⚠️ until NextPCB's stack-up is confirmed) |
-| 5 V supply | LED-board buck + B+ switch (`bms/design/parts/led-power-617.md`) / plain 5 V from the BMS, ≤ 50 % lit | Plain 5 V, no buck | Lead's spec, but **Chris hasn't confirmed it yet (PCB-23)**. A ~25 × 20 mm back-side area next to J1 is kept free for the buck |
+| 5 V supply | LED-board buck + B+ switch (`bms/design/parts/led-power-617.md`) / plain 5 V from the BMS, ≤ 50 % lit | Plain 5 V, no buck | Lead's spec, but **Chris hasn't confirmed it yet (PCB-23)**. A back-side area y −70…−45, z 255…275, 4.0 mm tall (25 × 20 mm, below F1) is kept free for the buck; main-battery checked it clear (≥ 3 mm from every C2 part) and holds it in spec §5 |
 | Data chain | Two chains / one serpentine | One serpentine from J1, top row first, right to left | No BMS change. The charge bar is indices 0–20, one contiguous range (`revc/led_map.csv`: pixel, index, k, j, y, z, use) |
 | F1 | Front (REV B) / back | Back, centre y −72.96 z 277.9, 2.54 mm tall | Pixel (31, 0) needs the front spot. Nothing on the front taller than ~1.1 mm, so the diffuser needs no window |
 | Decoupling | As REV B | 100 nF 0603 per pixel + 2 × 22 µF 1206 (C618, C619) at J1 | Unchanged |
 
-**Power:** 617 px idle ≈ 0.62 A, 3.1 W (≈ 1 mA each, datasheet ⚠️). The 2.0 A design point is ≤ 50 % lit with the firmware cap. The BMS eFuse limit is 2.39–2.78 A.
+**Power:** 617 px idle ≈ 0.62 A, 3.1 W (≈ 1 mA each, datasheet ⚠️). The BMS eFuse limit is 2.39–2.78 A, and the board is designed for 2.0 A.
+- **The firmware cap must be a current budget, not a pixel count** (review REV C M1). Half the pixels at full white is ≈ 5.2 A, which would trip the eFuse.
+- The rule: 0.62 A + Σ over pixels (R + G + B duty) × 5 mA ≤ 2.0 A, so Σ duty ≤ 276 channel-equivalents.
+- That is ≈ 15 % of the pixels at full white, or ≈ 45 % lit in one colour.
+- "≤ 50 % lit" (PCB-23) only holds for single-colour frames.
+- The 21 vias in the buck reserve are plane stitching and move if the buck is chosen.
 
 **Traps found while routing:**
 - At the four rod ends, In2 keeps 6.0 mm clear (main-battery: copper ≥ 6.0, outside the M6 nut corners); vias stay ≥ 6.3 mm from rod centres.

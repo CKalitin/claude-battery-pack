@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); O = os.environ.get("FAB_OUT", os
 import pcbnew   # one origin for Gerbers, drill and CPL: the board's lower-left corner (aux origin), as on the BMS (2026-12-03, NextPCB parser: no negative page coordinates)
 b0 = pcbnew.LoadBoard(B); e = b0.GetBoardEdgesBoundingBox(); b0.GetDesignSettings().SetAuxOrigin(pcbnew.VECTOR2I(e.GetLeft(), e.GetBottom())); pcbnew.SaveBoard(B, b0)
 shutil.rmtree(O, ignore_errors=True); os.makedirs(O); g = os.path.join(O, "gerbers"); os.makedirs(g); run = lambda *a: subprocess.run(a, check=True, capture_output=True, text=True)
-run("kicad-cli", "pcb", "export", "gerbers", "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts", "--use-drill-file-origin", "-o", g + "/", B)
+run("kicad-cli", "pcb", "export", "gerbers", "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts", "--use-drill-file-origin", "-o", g + "/", B)
 run("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "--drill-origin", "plot", "-o", g + "/", B)
 run("kicad-cli", "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both", "--use-drill-file-origin", "-o", os.path.join(O, "pos.csv"), B)
 t = os.path.join(T, "n.xml"); run("kicad-cli", "sch", "export", "netlist", "--format", "kicadxml", "-o", t, os.path.join(H, "led.kicad_sch")); groups = {}

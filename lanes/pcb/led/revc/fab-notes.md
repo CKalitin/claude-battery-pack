@@ -7,6 +7,11 @@ Board 160 × 264.9 mm (outline, standoffs, rod-end keep-outs and corner origin a
 - No buck on this board: 5 V comes from the BMS through J1. A back-side area of about 25 × 20 mm next to J1 is kept free in case an LED-board buck is chosen (PCB-23 pending).
 - Front: nothing taller than a pixel or 0603 cap (~1.1 mm), so the diffuser has no window.
 
+## Order remarks (put in the NextPCB order; review REV C M2, m2, N1)
+- Stack-up: 4 layers, 1.6 mm, outer 1 oz, inner 0.5 oz or heavier (the drop calc assumes 0.5 oz inner), ENIG, black mask, white silk, 6/6 mil, 0.3 mm min drill. Inner layers: In1 = GND plane, In2 = +5V plane.
+- **Pixel rotation:** the SK6805-EC20 footprint (2020) has **pin 1 = VDD at the lower right** of the part at 0° (pads: 1 VDD, 2 DOUT, 3 GND, 4 DIN, counter-clockwise). CPL rotations are KiCad's, unchanged: 0° ×260 (e.g. LED23), 180° ×327 (e.g. LED1), −90° ×30 (e.g. LED22). **Approve the fab's placement preview for LED1, LED22 and LED23 against the reel's pin-1 mark before production.**
+- J1 (THT) and F1 (2410 SMD) are on the bottom. B.Paste is exported, so either NextPCB places both, or mark both "do not assemble" and they are hand-fitted (Chris hand-solders).
+
 ## Release claims (checked by `../bms/hw/gen/release_check.py led` with RC_HW = this folder)
 - Placements: 1239
 - BOM lines: 6

@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8-10.0.8~ubuntu26.04.1"
     },
-    "CreationDate": "2026-12-04T23:08:39+00:00"
+    "CreationDate": "2026-12-04T23:24:17+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -64,6 +64,11 @@
     {
       "Path": "led-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "led-B_Paste.gbp",
+      "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {

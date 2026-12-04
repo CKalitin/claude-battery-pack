@@ -148,7 +148,7 @@ for nt, pts in LINKS: trk(nt, .3, pts)
 hdr = lib(FP + "Connector_Molex.pretty", "Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal", "J1", "0039300040", HY, HZ, 0, {"1": V5, "2": net("DATA_IN"), "3": GIN, "4": GIN}, back=True)
 for p in hdr.Pads():
     if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH: p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(2.5, 2.5))
-    if p.GetNumber() == "1": p.SetThermalGap(MM(.3)); p.SetLocalThermalSpokeWidthOverride(MM(1.2))
+    if p.GetNumber() == "1": p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)   # J1.1 solid into the In2 +5V plane (review REV C m3: the whole 5 V feed)
 pk = {}
 for p in hdr.Pads(): pk.setdefault(p.GetNumber() or "peg", XY(p.GetPosition()))
 off = (HY - (pk["1"][0] + pk["2"][0]) / 2, HZ - pk["1"][1]); hdr.Move(V(off[0], -off[1]))
@@ -518,6 +518,7 @@ _holes = [p for f in b.GetFootprints() for p in f.Pads() if p.GetAttribute() == 
 for f in b.GetFootprints():
     for g in list(f.GraphicalItems()):
         if g.GetLayer() not in (pcbnew.F_SilkS, pcbnew.B_SilkS) or g.GetClass() == "PCB_TEXT": continue
+        if g.GetWidth() < MM(.15): g.SetWidth(MM(.15))                                    # silk >= 0.15 mm (review REV C m1)
         bb = g.GetBoundingBox(); c = [XY(pcbnew.VECTOR2I(x, y)) for x in (bb.GetLeft(), bb.GetRight()) for y in (bb.GetTop(), bb.GetBottom())]
         if not all(BRD.buffer(-.3).contains(Point(q)) for q in c) or any(box(min(q[0] for q in c), min(q[1] for q in c), max(q[0] for q in c), max(q[1] for q in c)).distance(Point(XY(h.GetPosition()))) < h.GetDrillSize().x / 2e6 + .3 for h in _holes): f.Remove(g); print("silk dropped", f.GetReference())
 # ---------------- every track and via must touch only pads of its own net
