@@ -2,9 +2,9 @@
 
 Current task: REQUIRED tonight: (1) harness release C04/C07/C09/C16/C17 for 2nd quote (helper pcb-harness-release); (2) North American PCB sponsor survey + 3 drafts (helper pcb-na-sponsor-survey) → new issue by morning
 Blockers: none
-Next step: fresh review → quote bundle → path to main-battery (it uploads, quotes only)
+Next step: harness bundle path → main-battery (NextPCB + PCBWay quotes); NA survey → new issue with 3 drafts, tell ops
 
-Last result: 05:05 UTC: NextPCB asked for final drawings; main-battery decisions received (D58 PE lengths)
+Last result: 05:25 UTC: harness release in fresh review (C03/H2b added, 19073-0132 splice ring); NA sponsor survey drafted, top-5 review running
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
