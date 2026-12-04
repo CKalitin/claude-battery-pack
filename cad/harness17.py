@@ -68,8 +68,13 @@ def hring(key, k, u, L=10.0, r_ring=4.2, hole=2.15, r_barrel=2.0, gap=0.2):
     return loc * cu, loc * bar, tuple(float(v) for v in (o + u * L + n * zb)), tuple(float(v) for v in u)
 
 S2 = math.sqrt(0.5)
+# w_pe_bf front ring (F2) tongue: down and 40 deg toward -y (review-pebond3 M2). At the old 15 deg toward +y, (0, 0.26, -0.966), its barrel bottom sat
+# 0.5 mm below the body-B front top tab's top edge (z 314.35) and the barrel hit the tab as the pre-fitted front plate slid on (assembly_v17 plants it).
+F2_ANG = 40.0
+F2_U = (0.0, -math.sin(math.radians(F2_ANG)), -math.cos(math.radians(F2_ANG)))
+F2_U_OLD = (0, 0.26, -0.966)
 # PE bond rings (tower17 BOND_*): stud -> [(part, barrel part, tongue direction, L, barrel r)] from the sheet outward
-BOND_R = {"F": [("pe_ring_F1", "w_pe_barrel", (0, -1, 0), 13.0, 2.4), ("pe_ring_F2", "w_pe_brl_F2", (0, 0.26, -0.966), 10.0, 2.0)],
+BOND_R = {"F": [("pe_ring_F1", "w_pe_barrel", (0, -1, 0), 13.0, 2.4), ("pe_ring_F2", "w_pe_brl_F2", F2_U, 10.0, 2.0)],
           "RA": [("pe_ring_RA1", "w_pe_brl_RA1", (0, -1, 0), 11.0, 2.0), ("pe_ring_RA2", "w_pe_brl_RA2", (0, 0, -1), 10.0, 2.0)],
           "RB": [("pe_ring_RB", "w_pe_brl_RB", (0, 0, -1), 10.0, 2.0)],
           "BF": [("pe_ring_BF", "w_pe_brl_BF", (S2, 0, -S2), 10.0, 1.8)],
@@ -128,7 +133,7 @@ DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_h5_acsense_a": (PY, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
         "w_a3_pe_in": (NY, PY, 4), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (PZ, PY, 3),
-        "w_pe_bf": ((S2, 0, -S2), (0, 0.26, -0.966), 3), "w_pe_la": ((-S2, 0, -S2), NZ, 3), "w_pe_lb": ((-S2, 0, -S2), NZ, 3)}
+        "w_pe_bf": ((S2, 0, -S2), F2_U, 3), "w_pe_la": ((-S2, 0, -S2), NZ, 3), "w_pe_lb": ((-S2, 0, -S2), NZ, 3)}
 
 def aimed(name, pts):
     """waypoints with true straight leads at both ends."""
@@ -298,7 +303,7 @@ def build(solids=True):
     rec("A1", "charger PE: A1 bundle breakout -> PE splice (in-pack, no loop)", wire("w_a1_pe", pts, 1.3))
     # PE bond jumpers, 18 AWG green/yellow, ring both ends (hard rule 15): body B front stud -> front PE stud; body A / B rear studs -> rear plate studs
     e0, e1 = BE["pe_ring_BF"][0], BE["pe_ring_F2"][0]
-    pts = [e0, (150.0, 82.2, 297.0), (165.5, 82.4, 298.0), (169.0, 82.4, 302.5), (171.2, 81.5, 306.5), (171.6, 79.0, 310.5), e1]   # along the wall band (y 79-85.4), under the lid nuts
+    pts = [e0, (150.0, 82.2, 297.0), (165.5, 82.4, 298.0), (169.0, 82.4, 302.5), (171.2, 81.5, 306.5), (171.0, 76.0, 308.5), (170.6, 68.0, 311.0), e1]   # F2 tongue 40 deg toward -y: in under the barrel   # along the wall band (y 79-85.4), under the lid nuts
     rec("A3", "PE bond: body B front clinch-nut screw -> front-plate PE stud", wire("w_pe_bf", pts, rb(1, "18")))
     for nm, sg, r0, r1 in (("w_pe_la", -1, "pe_ring_AR", "pe_ring_RA2"), ("w_pe_lb", 1, "pe_ring_BR", "pe_ring_RB")):
         e0, e1 = BE[r0][0], BE[r1][0]

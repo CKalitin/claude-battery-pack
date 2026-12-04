@@ -15,7 +15,8 @@ H, CLEAR, WCLEAR = 2.0, 0.9, 0.35
 LEADDEF = 6.0
 TW = 0.01
 # straight trunk lines the wires are pulled onto (tidy, parallel runs; cable ties every 50 mm)
-GUIDES = {"w_p1b": ((-104, -26.4, 286.2), (2, -26.4, 286.2)), "w_p3": ((-104, -26.4, 279.8), (2, -26.4, 279.8)), "w_h2_gnd": ((-104, -26.4, 290.4), (2, -26.4, 290.4))}
+GUIDES = {"w_pe_bf": ((138.0, 82.3, 296.0), (170.5, 82.0, 305.0)),    # review-pebond3 M2: F2 tongue turned to -y; keep the jumper in the wall band (y 79-85.4), outside every lowered part
+          "w_p1b": ((-104, -26.4, 286.2), (2, -26.4, 286.2)), "w_p3": ((-104, -26.4, 279.8), (2, -26.4, 279.8)), "w_h2_gnd": ((-104, -26.4, 290.4), (2, -26.4, 290.4))}
 SLACK = {'w_h7_coax': 1.02, 'w_p1a': 1.0, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.05, 'w_a2_ac_out': 1.0, 'w_a3_pe_out': 1.4, 'w_a3_pe_in': 1.0, 'w_h1_shunt': 1.2, 'w_h3_cn301': 1.18, 'w_h4_btn': 1.15, 'w_p2': 1.05, 'w_h2_load_a': 1.0, 'w_h3_coil': 1.08, 'w_h2_gnd': 0.94, 'w_h4_led': 1.2, 'w_h2_bplus_a': 1.0}
 
 KEEPOUT = [(-157.0, -147.0, 43.2, 52.8, 222.0, 334.0),            # driver to the rear +y deck-1 screw
@@ -90,7 +91,7 @@ def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None, guide=None
             dd_, ia = att[0].query(q); m_ = (dd_ < 25) * sw; g += (0.01 * m_)[:, None] * (q - att[1][ia])
         if guide is not None:
             a_, b_ = (np.array(x, float) for x in guide); d_ = b_ - a_; u_ = (q - a_) @ d_ / (d_ @ d_); in_ = ((u_ > 0) & (u_ < 1)) * sw
-            g += ((0.6 if n_ == 'w_h7_coax' else 0.12) * in_)[:, None] * (q - (a_ + u_[:, None] * d_))
+            g += ((0.6 if n_ in ('w_h7_coax', 'w_pe_bf') else 0.12) * in_)[:, None] * (q - (a_ + u_[:, None] * d_))
         if F2 is not None:
             v2, g2 = F2(q); o2 = np.maximum(0, r + 6.4 - v2) * sw; g -= (45 * w * o2)[:, None] * g2
         if box is not None:

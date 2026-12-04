@@ -46,7 +46,7 @@ NYLOC_PREV = {"M3": 0.43, "M4": 0.9}
 NYLOC_MIN_CLAMP = 0.3
 # Each PEM joint class has its own row in docs/torque.md, keyed by a tag `[joint:<key>]` (review-pebond2 MINOR 3: a shared "PEM S-M3-0" text let the
 # bond row go missing while the lid-screw row still matched). key -> (PEM SKU, thread, nyloc?)
-PEM_JOINTS = {"bond-clinch": ("S-M3-0", "M3", False), "bond-front-stud": ("FH-M4-12", "M4", True), "bond-lid-stud": ("FH-M3-10", "M3", True),
+PEM_JOINTS = {"bond-clinch": ("S-M3-0", "M3", False), "bond-front-stud": ("FH-M4-12", "M4", False), "bond-lid-stud": ("FH-M3-10", "M3", True),
               "lid-screws": ("S-M3-0", "M3", False)}
 import re
 def pem_limit(sku):
@@ -123,6 +123,48 @@ def pe_harness_docs(text=None):
     ok = any("`pe_ring_F1`" in r and "35605" in r for r in rows); bad += not ok
     out.append(f"  splice ring part named (TE 35605, 12-10 AWG M4): {'OK' if ok else 'FAIL'}")
     return bad, out
+# ---- stale part numbers (review-pebond3 MAJOR 4): a superseded part named in an ordering or build document would get bought or fitted.
+# superseded part -> (what replaced it, docs that must not name it except in a struck-through / "was" / "replaces" context)
+STALE = {"19073-0132": "TE 35605 (PE splice ring, pcb rev S: the Molex insulation entry won't take 4 x 18 AWG)",
+         "0190730132": "TE 35605 (Molex DigiKey number of the rejected splice ring)",
+         "DIN 985 M4": "ISO 4032 M4 plain nut on the front PE stud (review-pebond3 M3: 0.77 mm thread past the nyloc at the worst case)"}
+STALE_DOCS = ("versions/v17-option-d/README.md", "docs/hardware-bom.md", "docs/torque.md", "docs/harnesses.md", "docs/v16-decisions.md", "docs/enclosure.md")
+HIST = ("~~", "was ", "replaces", "replaced", "superseded", "rejected", "instead of", "until review-pebond3", "not the ")
+def stale_docs(texts=None):
+    """Every line of STALE_DOCS that names a superseded part FAILS unless the line marks it as history (HIST words) - per D58 rows, only the
+    D58 row is scanned in v16-decisions.md. Also the S17 BOM row must carry the TE 35605 DigiKey link. Positive controls (pem_checks): the old
+    README step 0 text ("the PE splice ring (Molex 19073-0132, ...") and the old S17 link must FAIL."""
+    out, bad = [], 0
+    root = os.path.join(HERE, "..")
+    texts = texts or {d: open(os.path.join(root, d)).read() for d in STALE_DOCS}
+    for d, txt in texts.items():
+        for i, l in enumerate(txt.split("\n"), 1):
+            if d.endswith("decisions.md") and "D58" not in l:
+                continue
+            for pn, new in STALE.items():
+                if pn in l:
+                    seg = l[max(0, l.index(pn) - 160): l.index(pn) + 40].lower()
+                    if not any(h in seg for h in HIST):
+                        bad += 1; out.append(f"  stale part {pn} in {d}:{i} (use {new}) FAIL")
+    s17 = [l for l in texts.get("docs/hardware-bom.md", "").split("\n") if l.startswith("| S17 ")]
+    ok = len(s17) == 1 and "digikey" in s17[0].lower() and "35605" in s17[0].split("](")[-1] if s17 else False
+    bad += not ok; out.append(f"  hardware-bom S17 buy link names TE 35605: {'OK' if ok else 'FAIL'}")
+    out.append(f"  stale part numbers in {len(texts)} build / order docs: " + ("none" if bad == (not ok) else "see above"))
+    return bad, out
+def stud_thread():
+    """Front PE stud, worst case (tower17.stud_past): >= 1.4 past the nut. Positive controls: DIN 985 nyloc + washer (review-pebond3 stack) and
+    DIN 985 with the washer dropped must both FAIL."""
+    import tower17 as t
+    rm = [t.RING_TMAX["pe_ring_F1"], t.RING_TMAX["pe_ring_F2"]]
+    now = t.stud_past(12.0, t.PT, rm, t.TW_T, t.BNUT_H)
+    pcs = [("DIN 985 nyloc + DIN 6797 J (review-pebond3)", t.stud_past(12.0, t.PT, rm, 0.5, 5.0)), ("DIN 985, washer dropped", t.stud_past(12.0, t.PT, rm, 0.0, 5.0))]
+    bad = now < t.THREAD_PAST_MIN
+    out = [f"  front stud FH-M4-12, worst case (sheet +{t.SHEET_TOL}, SCS raise {t.SCS_STUD_RAISE:.2f}, coat {t.COAT_MAX}, rings {rm}, washer {t.TW_T}, nut {t.BNUT_H}): "
+           f"{now:.2f} mm past the nut vs {t.THREAD_PAST_MIN} {'OK' if not bad else 'FAIL'}"]
+    for nm, v in pcs:
+        r = v < t.THREAD_PAST_MIN; bad += not r
+        out.append(f"  positive control: {nm}: {v:.2f} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
+    return bad, out
 def pem_checks():
     b1, o1 = pem_torque(); b2, o2 = pem_engagement()
     tq = open(os.path.join(HERE, "..", "docs", "torque.md")).read().split("\n")
@@ -146,7 +188,16 @@ def pem_checks():
         pcs.append((nm, r))
         o3.append(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     print("\n".join(o3))
-    bad = b1 + b2 + b3 + sum(not r for _, r in pcs)
+    b4, o4 = stale_docs(); b5, o5 = stud_thread()
+    root = os.path.join(HERE, "..")
+    base = {d: open(os.path.join(root, d)).read() for d in STALE_DOCS}
+    sp = [("README step 0 naming the Molex splice ring", dict(base, **{STALE_DOCS[0]: base[STALE_DOCS[0]] + "\n0. on its stud the PE splice ring (Molex 19073-0132, 12-10 AWG M4)"})),
+          ("S17 linked to DigiKey 0190730132", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]].replace("/35605/", "/0190730132/")}))]
+    for nm, tx in sp:
+        r = stale_docs(tx)[0] > b4
+        pcs.append((nm, r)); o4.append(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
+    print("\n".join(o4 + o5))
+    bad = b1 + b2 + b3 + b4 + b5 + sum(not r for _, r in pcs)
     print("PEM bond joints:", "PASS" if not bad else f"FAIL ({bad})")
     return bad
 

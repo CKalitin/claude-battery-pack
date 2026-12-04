@@ -1,17 +1,27 @@
 v17 top-down assembly check (cad/assembly_v17.py). Rigid parts swept out along their insertion path through
 everything installed before; screws/nuts get a driver or socket path (tool OD in mm).
 
-[0 shell: body halves joined (rear plate off until 1b; front plate off until 4)] 5 parts (reference: open body)
-[0b PE bonds on the bench (review-pebond2 M1): wall clinch nuts BF, BR (body B) and AR (body A) fitted and torqued on each LOOSE body half before the halves are joined; rear-plate nuts RA (H2b ring + body-A jumper) and RB (body-B jumper) on the LOOSE rear plate; front stud on the LOOSE front plate; Wiha TorqueVario-S. The plates wait beside the shell on their jumpers; H2b BMS end parked] 13 parts; sweep 80 mm: CLEAR
+[0 shell: body halves on the build stand (two 38 mm blocks under the floor), joined by the PARKED plates (each on 4 Keystone 435 spacers, 31.75 mm out)] 5 parts (reference: open body)
+[0b PE bonds on the bench (review-pebond2 M1): wall clinch nuts BF, BR (body B) and AR (body A) fitted and torqued on each LOOSE body half before the halves are joined; rear-plate nuts RA (H2b ring + body-A jumper) and RB (body-B jumper) on the LOOSE rear plate; front stud on the LOOSE front plate; Wiha TorqueVario-S. Each plate is then screwed 31.75 mm out on spacers (PARK_DX): it ties the halves and its stack stays clear of steps 1-3; H2b BMS end parked] 13 parts; sweep 80 mm: CLEAR
+    supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
+    positive control: step 0b without the stand and parked plates (review-pebond3 order) -> rejected (expected: body_half_A, body_half_B unsupported)
+    tether w_pe_bf: barrel ends 68.2 mm apart with the plate parked 31.75 mm out; cut 100.0 - 2 x 6 strip - 5 -> OK
+    tether w_pe_la: barrel ends 74.7 mm apart with the plate parked 31.75 mm out; cut 120.0 - 2 x 6 strip - 5 -> OK
+    tether w_pe_lb: barrel ends 71.9 mm apart with the plate parked 31.75 mm out; cut 120.0 - 2 x 6 strip - 5 -> OK
+    positive control: plates 'waiting on the bench' (300 mm out) -> rejected (expected)
     Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on pe_nut_BF on the loose body_half_B: clear
     Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on pe_nut_BR on the loose body_half_B: clear
     Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on pe_nut_AR on the loose body_half_A: clear
-    parked lead w_h2b passed by bus_pack_neg, cell_1, cell_2, g10_floor, module_endplates, mylar_cap, rodnuts (503 mm3): H2b lead (22 AWG, BMS end free; its ring is on the rear plate from 0b) parked upright, taped to the rear plate's inner face at y ≈ -57 (ring tongue toward -y, clear of the fan column |y| <= 48) until 9b, like the flex tail
-    parked lead w_pe_la passed by bus_pack_neg, g10_floor, module_endplates (78 mm3): rear PE jumper (18 AWG, 120 mm, ends 51 mm apart once the plate is on): out over the open rear while the plate waits on the bench (0b-1b), then the loop is folded up and taped to the rear plate's inner face in the -y rear corner (|y| 50-85) until step 10, then pressed into its route
-    parked lead w_pe_lb passed by g10_floor, module_endplates, rodnuts (107 mm3): rear PE jumper (18 AWG, 120 mm, ends 51 mm apart once the plate is on): out over the open rear while the plate waits on the bench (0b-1b), then folded up and taped to the rear plate's inner face in the +y rear corner (|y| 50-85, beside the taped flex tail) until step 10, then pressed into its route
+    parked lead w_h2b passed by bus_pack_neg, cell_1, cell_2, g10_floor, module_endplates, mylar_cap, rodnuts (503 mm3): H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b
+    parked lead w_pe_la passed by bus_pack_neg, g10_floor, module_endplates (78 mm3): rear PE jumper -y (18 AWG, 120 mm): spans the 31.75 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10
+    parked lead w_pe_lb passed by g10_floor, module_endplates, rodnuts (107 mm3): rear PE jumper +y (18 AWG, 120 mm): as w_pe_la, taped in the +y corner (slab tape_pe_lb) UNDER the flex tail until step 10, then pressed into its route
 [1 pack module (bench) lowered into the body] 28 parts; sweep 360 mm: CLEAR  (serrated-flange bolts (DIN 6921, M8 node A, M10 5191) up through the two strap flanges before the straps go on; epoxy bead in the hex pockets on the bench; the two flange bolts: Kapton until the nuts are on)
+    supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
+    positive control: shell on its plate legs only (18 mm, no blocks) -> rejected (expected: the key does not fit)
+    2.5 mm L-key from below on screws_hold (21 mm under each head; bench 38 mm below the floor): clear
     driver on screws_term (16 screws): clear
 [1b rear plate (film strip on its inner face, MB-16; RA / RB stacks and the rear jumper ends already torqued on it at 0b) slides on along +x; screws from outside. The stacks stand 5.2 mm off the plate: the G10 floor, which passes 2.35 mm from the plate, is already down] 11 parts; sweep 40 mm: CLEAR
+    supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
     Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on pe_nut_RA on the loose plate_rear: clear
     Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on pe_nut_RB on the loose plate_rear: clear
     deflect (reviewed): deck1 passes flex_ccs (237.6 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
@@ -23,20 +33,27 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     deflect (reviewed): relay_tab_86 passes flex_ccs (1.5 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): posts_d2 passes flex_ccs (3.7 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): plug_relay_30 passes flex_ccs (16.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
-    parked lead w_h2b passed by deck1 (138 mm3): H2b lead (22 AWG, BMS end free; its ring is on the rear plate from 0b) parked upright, taped to the rear plate's inner face at y ≈ -57 (ring tongue toward -y, clear of the fan column |y| <= 48) until 9b, like the flex tail
-    parked lead w_pe_la passed by deck1 (79 mm3): rear PE jumper (18 AWG, 120 mm, ends 51 mm apart once the plate is on): out over the open rear while the plate waits on the bench (0b-1b), then the loop is folded up and taped to the rear plate's inner face in the -y rear corner (|y| 50-85) until step 10, then pressed into its route
-    parked lead w_pe_lb passed by deck1, relay_body, relay_bracket (105 mm3): rear PE jumper (18 AWG, 120 mm, ends 51 mm apart once the plate is on): out over the open rear while the plate waits on the bench (0b-1b), then folded up and taped to the rear plate's inner face in the +y rear corner (|y| 50-85, beside the taped flex tail) until step 10, then pressed into its route
+    parked lead w_h2b passed by deck1 (138 mm3): H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b
+    parked lead w_pe_la passed by deck1 (79 mm3): rear PE jumper -y (18 AWG, 120 mm): spans the 31.75 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10
+    parked lead w_pe_lb passed by deck1, relay_body, relay_bracket (105 mm3): rear PE jumper +y (18 AWG, 120 mm): as w_pe_la, taped in the +y corner (slab tape_pe_lb) UNDER the flex tail until step 10, then pressed into its route
 [2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) lowered; 7 screws into the module standoffs] 22 parts; sweep 360 mm: CLEAR  (flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides)
+    supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
     driver on screws_deck1 (4 screws): clear
 [2b C13 into the charger (slides in along -x after the deck-1 screws)] 1 parts; sweep 360 mm: CLEAR
-    parked lead w_pe_bf passed by diffuser_f (21 mm3): w_pe_bf (18 AWG, 100 mm) runs from the body-B wall nut out over the open front of the shell to the front plate, which waits on the bench in front of the shell from step 0 until step 4
+    supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
+    parked lead w_pe_bf passed by diffuser_f, ledboard_f (36 mm3): w_pe_bf (18 AWG, 100 mm): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 31.75 mm in front of the tab, until step 4
 [3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front] 6 parts; sweep 360 mm: CLEAR  (front plate still off)
-[4 front plate + light pipe (slides in along -x); its PE stack (splice ring, w_pe_bf front ring, washer, nyloc) was torqued on the LOOSE plate on the bench at step 0 (Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm nutsetter, 1.5 N·m total): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)] 9 parts; sweep 40 mm: CLEAR
-    Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm nutsetter (Ø12 x 50, holder Ø10 x 60, hand Ø55 x 138) on pe_nut_F on the loose plate_front (bench, step 0): clear
+    supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
+    nut driver 6 mm x 30 mm along +x on screws_panelmount: clear
+[4 front plate + light pipe (off its parking spacers, slides 31.75 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg toward -y, DIN 6797 J washer, ISO 4032 nut) was torqued on the LOOSE plate on the bench at step 0 (Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm nutsetter, 1.5 N·m total): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)] 9 parts; sweep 40 mm: CLEAR
+    positive control: w_pe_bf front-ring barrel at the old tongue angle swept with the plate -> rejected (expected: body_half_B 0.8 mm3)
+    supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
+    Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm nutsetter (Ø12 x 50, Wiha 28581 holder Ø10 x 149, hand Ø55 x 138) on pe_nut_F on the loose plate_front (bench, step 0): clear
     positive control: CDI 501MRMH 1/4" click wrench + 7 mm socket (head Ø28) on pe_nut_F in place, handle 0/±20° -> rejected (expected: body_half_B)
 [4b rubber edge trim pushed up onto the four legs] 1 parts; sweep 30 mm: CLEAR
-    parked lead w_h2b passed by g10_bay, shunt_bar, shunt_pcb (210 mm3): H2b lead (22 AWG, BMS end free; its ring is on the rear plate from 0b) parked upright, taped to the rear plate's inner face at y ≈ -57 (ring tongue toward -y, clear of the fan column |y| <= 48) until 9b, like the flex tail
-    parked lead w_pe_la passed by g10_bay, shunt_bar (64 mm3): rear PE jumper (18 AWG, 120 mm, ends 51 mm apart once the plate is on): out over the open rear while the plate waits on the bench (0b-1b), then the loop is folded up and taped to the rear plate's inner face in the -y rear corner (|y| 50-85) until step 10, then pressed into its route
+    supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
+    parked lead w_h2b passed by g10_bay, shunt_bar, shunt_pcb (210 mm3): H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b
+    parked lead w_pe_la passed by g10_bay, shunt_bar (64 mm3): rear PE jumper -y (18 AWG, 120 mm): spans the 31.75 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10
 [5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above] 29 parts; sweep 360 mm: CLEAR  (on the bench: contactor and SB175 nuts under the plate; hex bolts (node B M8, 2151 M10, foot M6) dropped head-up into their hex pockets, Kapton over the heads; 2151 M10 thin nut before the SB175)
     driver on screws_bay_top (5 screws): clear
     socket 23.5 mm on nut_2151_m10: clear
@@ -46,31 +63,31 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [8 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut] 7 parts; sweep 200 mm: CLEAR
     socket 23.5 mm on nut_5191_m10: clear
     deflect (reviewed): deck2 passes flex_ccs (149.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
-    deflect (reviewed): deck2 passes w_p1a (1226.4 mm3): P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30
+    deflect (reviewed): deck2 passes w_p1a (1217.4 mm3): P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30
     deflect (reviewed): bms_pcb passes flex_ccs (8.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): bms_hdr_j1 passes flex_ccs (8.2 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): plug_relay_86 passes flex_ccs (10.3 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): plug_relay_85 passes flex_ccs (1.3 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
-    parked lead w_h2b passed by deck2 (15 mm3): H2b lead (22 AWG, BMS end free; its ring is on the rear plate from 0b) parked upright, taped to the rear plate's inner face at y ≈ -57 (ring tongue toward -y, clear of the fan column |y| <= 48) until 9b, like the flex tail
+    parked lead w_h2b passed by deck2 (15 mm3): H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b
 [9 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board] 35 parts; sweep 360 mm: CLEAR  (fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides)
     driver on screws_d2_top (4 screws): clear
-[10 80 mm fan held against the rear wall; 4 fan screws from outside] 1 parts; sweep 120 mm: CLEAR
-    nut driver 8 mm x 50 mm along -x on screws_fan: clear
 [9b H2b BMS end (parked since 0b, untaped from the rear plate): ring under the H201 ISO 7380 M3 x 8, 0.5 N·m with the same Wiha driver, vertical] 3 parts; sweep 80 mm: CLEAR
     Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on screws_h201 in place: clear
+[10 80 mm fan held against the rear wall; 4 fan screws from outside] 1 parts; sweep 120 mm: CLEAR
+    nut driver 8 mm x 50 mm along -x on screws_fan: clear
 [12 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B] 6 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_2151_chg: clear
 [13 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeB: clear
     socket 18.0 mm on nut_2151_inv: clear
-    deflect (reviewed): plug_j2 passes w_p4 (8.0 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
-    deflect (reviewed): plug_j2 passes w_p4 (8.0 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
+    deflect (reviewed): plug_j2 passes w_p4 (11.3 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
+    deflect (reviewed): plug_j2 passes w_p4 (11.3 mm3): P4 lead is pushed aside while J2 is plugged (loose lead)
 [14 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna] 22 parts; sweep 80 mm: CLEAR
 [15 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 7 parts; sweep 150 mm: CLEAR
     socket 15.0 mm on nut_foot: clear
     socket 18.0 mm on nut_strap_top: clear
 [16 bench bond test (every PE joint was fitted at 0 / 0b / 4); any PE part left over lands here] 0 parts; sweep 80 mm: CLEAR
-[17 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close] 17 parts; sweep 120 mm: CLEAR  (unplug J8 first if the lid has to leave the bench)
+[17 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close] 16 parts; sweep 120 mm: CLEAR  (unplug J8 first if the lid has to leave the bench)
     positive control: Wiha on RB in the final state -> rejected (expected; bms_esp32, bms_hdr_j6, bms_hdr_j7, bms_pcb, bms_usbc, inverter_nts400p, plug_j6, plug_j7, tie_w_h3_cn301, tie_w_h3_relay); Wiha on BR in the joined shell -> rejected (expected)
 [service] lid off (lid, its connectors and leads beside the pack): each MRBF fuse lifts 150 mm after only its own nut, lug and leads move
     bs5191_fuse_0 (moved: strap_main, nut_strap_top, nut_foot, ring_pos_bplus, w_ring_bplus, w_h2_bplus): CLEAR
@@ -79,4 +96,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(260 s)
+(267 s)

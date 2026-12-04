@@ -29,6 +29,32 @@ def sweep(shape, d, H):
                 pass
     return out
 
+def hits_sampled(moving, placed, d, H, allow=(), step=0.5, tol=0.05):
+    res = []
+    for mn, ms in moving.items():
+        bb = ms.bounding_box()
+        lo = Vector(min(bb.min.X, bb.min.X + d.X * H), min(bb.min.Y, bb.min.Y + d.Y * H), min(bb.min.Z, bb.min.Z + d.Z * H))
+        hi = Vector(max(bb.max.X, bb.max.X + d.X * H), max(bb.max.Y, bb.max.Y + d.Y * H), max(bb.max.Z, bb.max.Z + d.Z * H))
+        for pn, ps in placed.items():
+            if any(((mn.startswith(a) and pn.startswith(b)) or (b and mn.startswith(b) and pn.startswith(a))) and a != "w_" for a, b in allow):
+                continue
+            sols = [s for s in ps.solids() if not (s.bounding_box().min.X >= hi.X or s.bounding_box().max.X <= lo.X or s.bounding_box().min.Y >= hi.Y or
+                    s.bounding_box().max.Y <= lo.Y or s.bounding_box().min.Z >= hi.Z or s.bounding_box().max.Z <= lo.Z)]
+            if not sols:
+                continue
+            v = 0.0
+            for k in range(int(H / step) + 1):
+                m = ms.moved(Pos(d.X * step * k, d.Y * step * k, d.Z * step * k)); mb = m.bounding_box()
+                for q in sols:
+                    if overlap_bb(mb, q.bounding_box()):
+                        try:
+                            v = max(v, inter_v(m, q))
+                        except Exception:
+                            pass
+            if v > tol:
+                res.append((mn, pn, round(v, 2)))
+    return res
+
 def inter_v(a, b):
     x = a & b
     return x.volume if x is not None else 0.0
@@ -37,7 +63,10 @@ def overlap_bb(a, b):
     return not (a.min.X >= b.max.X or b.min.X >= a.max.X or a.min.Y >= b.max.Y or b.min.Y >= a.max.Y or a.min.Z >= b.max.Z or b.min.Z >= a.max.Z)
 
 def hits(moving, placed, d, H, allow=()):
-    res = []
+    """Swept-prism test; rigid ring barrels (SWEEP_RIGID, small round sleeves the prism method under-reads) are instead sampled every 0.5 mm, tol 0.05 mm3."""
+    rig = {k: v for k, v in moving.items() if k.startswith(SWEEP_RIGID)}
+    res = hits_sampled(rig, placed, d, H, allow) if rig else []
+    moving = {k: v for k, v in moving.items() if k not in rig}
     psol = {k: [(s, s.bounding_box()) for s in v.solids()] for k, v in placed.items()}
     for mn, ms in moving.items():
         for m in ms.solids():
@@ -46,7 +75,7 @@ def hits(moving, placed, d, H, allow=()):
             hi = Vector(max(bb.max.X, bb.max.X + d.X * H), max(bb.max.Y, bb.max.Y + d.Y * H), max(bb.max.Z, bb.max.Z + d.Z * H))
             pieces = None
             for pn, sols in psol.items():
-                if any((mn.startswith(a) and pn.startswith(b)) or (b and mn.startswith(b) and pn.startswith(a)) for a, b in allow):   # a wildcard ("w_", "") only exempts the FLEXIBLE part moving; a rigid part swept onto a placed wire/tie/flex is a hit (audit 2026-12-03 M12)
+                if any(((mn.startswith(a) and pn.startswith(b)) or (b and mn.startswith(b) and pn.startswith(a))) and not (a == "w_" and mn.startswith(SWEEP_RIGID)) for a, b in allow):   # a wildcard ("w_", "") only exempts the FLEXIBLE part moving; a rigid part swept onto a placed wire/tie/flex is a hit (audit 2026-12-03 M12)
                     continue
                 v = 0.0
                 for ps, b in sols:
@@ -78,17 +107,22 @@ MATE = {"plug_c13": (Vector(1, 0, 0), 25.0), "plug_pp45": (Vector(-1, 0, 0), 15.
 for _k, _rs in __import__("harness17").BOND_R.items():
     _ax_ = t.bond_axes()[_k]
     for _r in _rs:
-        MATE[_r[0]] = (Vector(*_ax_[1]), 10.5 if _ax_[3] else 6.0)       # screwed bonds: ring comes in on its M3 x 4 / x 5 screw (+ 1)
+        MATE[_r[0]] = MATE[_r[1]] = (Vector(*_ax_[1]), 10.5 if _ax_[3] else 6.0)       # screwed bonds: ring comes in on its M3 x 4 / x 5 screw (+ 1); its barrel with it
 BENCH_MATED = ("plug_pp45", "plug_cn100", "plug_cn301", "plug_cn500")      # mated on the bench, ride in with their deck
 NOSWEEP = ("tie_", "screws_", "bolt_", "hw_ct_stud", "hw_sb_stud", "pem_", "w_", "nut", "flex_ccs", "pe_nut")
+# ...except PE ring barrels: rigid crimp sleeves on a clamped ring (review-pebond3 M2: NOSWEEP's "w_" hid w_pe_brl_F2 hitting the body-B tab). The ("w_", "")
+# ALLOW wildcard does not exempt them either.
+SWEEP_RIGID = ("w_pe_brl_", "w_pe_barrel")
+# Bond hardware that rides on its plate (fitted and torqued on the loose plate): swept straight with the plate at 1b / 4, not with the ring's MATE stroke.
+RIDERS = ("pe_nut_R", "pe_nut_F", "pe_ring_R", "pe_ring_F", "w_pe_brl_R", "w_pe_brl_F", "w_pe_barrel")
 
 # step numbers = the version README's (review-pebond M3)
 # (step, part prefixes, direction the parts LEAVE along (reverse of insertion), travel mm, note)
 STEPS = [
-    ("0 shell: body halves joined (rear plate off until 1b; front plate off until 4)", ("body_half", "side_pads", "pem_body_lid", "pem_bond_clinch"), None, 0, "reference: open body"),
+    ("0 shell: body halves on the build stand (two 38 mm blocks under the floor), joined by the PARKED plates (each on 4 Keystone 435 spacers, 31.75 mm out)", ("body_half", "side_pads", "pem_body_lid", "pem_bond_clinch"), None, 0, "reference: open body"),
     ("0b PE bonds on the bench (review-pebond2 M1): wall clinch nuts BF, BR (body B) and AR (body A) fitted and torqued on each LOOSE body half before the "
         "halves are joined; rear-plate nuts RA (H2b ring + body-A jumper) and RB (body-B jumper) on the LOOSE rear plate; front stud on the LOOSE front plate; "
-        "Wiha TorqueVario-S. The plates wait beside the shell on their jumpers; H2b BMS end parked",
+        "Wiha TorqueVario-S. Each plate is then screwed 31.75 mm out on spacers (PARK_DX): it ties the halves and its stack stays clear of steps 1-3; H2b BMS end parked",
         ("pe_nut_BF", "pe_nut_BR", "pe_nut_AR", "pe_ring_BF", "pe_ring_BR", "pe_ring_AR", "w_pe_brl_BF", "w_pe_brl_BR", "w_pe_brl_AR", "w_pe_la", "w_pe_lb", "w_pe_bf", "w_h2b"), UP, 80.0, ""),
     ("1 pack module (bench) lowered into the body", ("cell_", "g10_spacers", "module_endplates", "tnuts", "rods", "rodnuts", "g10_floor", "mylar_liner", "mylar_cap", "rail_neg", "rail_pos",
         "so_deck1", "so_rail_studs", "screws_hold", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap", "flex_ccs",
@@ -104,7 +138,7 @@ STEPS = [
     ("2b C13 into the charger (slides in along -x after the deck-1 screws)", ("plug_c13",), UP, 360.0, ""),
     ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "antenna", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
-    ("4 front plate + light pipe (slides in along -x); its PE stack (splice ring, w_pe_bf front ring, washer, nyloc) was torqued on the LOOSE plate on the bench at step 0 "
+    ("4 front plate + light pipe (off its parking spacers, slides 31.75 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg toward -y, DIN 6797 J washer, ISO 4032 nut) was torqued on the LOOSE plate on the bench at step 0 "
         "(Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm nutsetter, 1.5 N·m total): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)",
         ("plate_front", "screws_front", "pipe_f", "pe_nut_F", "pe_ring_F", "w_pe_brl_F2", "w_pe_barrel"), Vector(1, 0, 0), 40.0, ""),
     ("4b rubber edge trim pushed up onto the four legs", ("feet",), Vector(0, 0, -1), 30.0, ""),
@@ -119,9 +153,9 @@ STEPS = [
         ("deck2", "inverter_nts400p", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
          "plug_cn301", "plug_cn500", "bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "bms_f", "bms_r2512", "screws_bms",
          "plug_j7", "w_h3_cn301", "tie_w_h3_cn301", "fan_8015", "plug_relay_85", "plug_relay_86"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
-    ("10 80 mm fan held against the rear wall; 4 fan screws from outside", ("screws_fan",), UP, 120.0, ""),
     ("9b H2b BMS end (parked since 0b, untaped from the rear plate): ring under the H201 ISO 7380 M3 x 8, 0.5 N·m with the same Wiha driver, vertical",
         ("screws_h201", "ring_chassis_bms", "w_ring_chassis_bms"), UP, 80.0, ""),
+    ("10 80 mm fan held against the rear wall; 4 fan screws from outside", ("screws_fan",), UP, 120.0, ""),
     ("12 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
     ("13 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
@@ -140,7 +174,8 @@ TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "
 SOCKETS = {"nut_nodeA": 18.0, "nut_5191_m10": 23.5, "nut_2151_chg": 18.0, "nut_2151_inv": 18.0, "nut_nodeB": 18.0, "nut_strap_top": 18.0, "nut_foot": 15.0,
            "nut_2151_m10": 23.5}
 # horizontal tools: name -> (direction the tool leaves along, tool OD, straight length); 10 mm OD = 7 mm nut driver / deep socket
-HORIZ = {"screws_fan": (Vector(-1, 0, 0), 8.0, 50.0)}
+HORIZ = {"screws_fan": (Vector(-1, 0, 0), 8.0, 50.0),
+         "screws_panelmount": (Vector(1, 0, 0), 6.0, 30.0)}   # step 3: 2 mm hex L-key (short leg 15 ⚠️ + head + fingers) in the 32 mm gap to the parked front plate
 # Torque tools on the PE bond joints (review-pebond2 MAJOR 1: an L-key can't hold 0.4 N·m against a 0.9 N·m torque-out). Envelopes from the makers' listings:
 # WIHA: Wiha TorqueVario-S 0.1-0.6 N·m (order no. 36850, ±6 %), handle Ø23 x 127 mm, 195 mm overall, 4 mm micro-bit drive (Wiha GB catalog table,
 #   Hoffmann 36850, read 2026-12-04) + Wiha micro-bit 2.0 mm hex. Modelled: bit Ø4 x 28, holder Ø10 x 40 ⚠️ (195 - 127 = 68 split assumed), handle +
@@ -150,29 +185,107 @@ HORIZ = {"screws_fan": (Vector(-1, 0, 0), 8.0, 50.0)}
 #   Ø30 x 258 perpendicular, tried straight up and leaning ±20° about the axis (ratchet head: any one position that clears is enough).
 WIHA_DRV = {"pe_nut_RA": "plate_rear", "pe_nut_RB": "plate_rear", "pe_nut_BF": "body_half_B", "pe_nut_BR": "body_half_B", "pe_nut_AR": "body_half_A", "screws_h201": None}  # None: against
 # everything placed; a part name: torqued on that LOOSE part on the bench (the tool is 195 mm; wall to wall is 170.8; the rear stacks would be hit by the G10 floor)
-WIHA5 = {"pe_nut_F": "plate_front"}      # Wiha TorqueVario-S 0.8-5.0 N·m (26463: handle Ø36 x 138, Wiha listing) + 1/4" bit holder Ø10 x 60 ⚠️ + Wera 869/4 M
+WIHA5 = {"pe_nut_F": "plate_front"}      # Wiha TorqueVario-S 0.8-5.0 N·m (26463: handle Ø36 x 138, Wiha listing) + Wiha 28581 1/4" bit-holder blade, 149 mm (Ø10 ⚠️) + Wera 869/4 M
 # 7.0 x 50 nutsetter (Ø12 ⚠️ OD not read), on the LOOSE front plate on the bench (obstacles: the plate only). Hand Ø55.
 # Leads parked (taped out of the way, flexible) from 0b until the step named: hits on them before that step are reported as deflections with the reason,
 # and they are not tool obstacles while parked. After that step they count like any other part.
-PARK = {"w_h2b": ("9b", "H2b lead (22 AWG, BMS end free; its ring is on the rear plate from 0b) parked upright, taped to the rear plate's inner face at y ≈ -57 (ring tongue toward -y, clear of the fan column |y| <= 48) until 9b, like the flex tail"),
-        "w_pe_la": ("10 ", "rear PE jumper (18 AWG, 120 mm, ends 51 mm apart once the plate is on): out over the open rear while the plate waits on the bench (0b-1b), then the loop is folded up and taped to the rear plate's inner face in the -y rear corner (|y| 50-85) until step 10, then pressed into its route"),
-        "w_pe_lb": ("10 ", "rear PE jumper (18 AWG, 120 mm, ends 51 mm apart once the plate is on): out over the open rear while the plate waits on the bench (0b-1b), then folded up and taped to the rear plate's inner face in the +y rear corner (|y| 50-85, beside the taped flex tail) until step 10, then pressed into its route"),
-        "w_pe_bf": ("4 ", "w_pe_bf (18 AWG, 100 mm) runs from the body-B wall nut out over the open front of the shell to the front plate, which waits on the bench in front of the shell from step 0 until step 4")}
-def parked(name, step):
-    """True while lead `name` is still parked at `step` (its release step comes later in STEPS)."""
-    for pre, (rel, _) in PARK.items():
+# Leads parked (flexible) from 0b until the step named. A hit on a parked lead's FINAL route before that step is only excused for the passing parts
+# listed with it (review-pebond3 MINOR 7: every hit used to be excused): the lead is then elsewhere, at a position named in the reason, and where that
+# position is inside the pack it is modelled as a TAPED slab (below) that every later part is swept against. Parked leads are not tool obstacles.
+MODULE = ("bus_pack_neg", "cell_", "g10_floor", "module_endplates", "mylar_cap", "rodnuts")
+PARK = {"w_h2b": ("9b", MODULE + ("deck1", "g10_bay", "shunt_", "deck2"),
+                  "H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b"),
+        "w_pe_la": ("10 ", MODULE + ("deck1", "g10_bay", "shunt_"),
+                    "rear PE jumper -y (18 AWG, 120 mm): spans the 31.75 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10"),
+        "w_pe_lb": ("10 ", MODULE + ("deck1", "relay_"),
+                    "rear PE jumper +y (18 AWG, 120 mm): as w_pe_la, taped in the +y corner (slab tape_pe_lb) UNDER the flex tail until step 10, then pressed into its route"),
+        "w_pe_bf": ("4 ", ("diffuser_f", "ledboard_f"),
+                    "w_pe_bf (18 AWG, 100 mm): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 31.75 mm in front of the tab, until step 4")}
+def parked(name, step, by=None):
+    """True while lead `name` is still parked at `step` (its release step comes later in STEPS) and, if `by` is given, `by` is one of its listed passers."""
+    for pre, (rel, ok_by, _) in PARK.items():
         if name.startswith(pre):
             labels = [st[0] for st in STEPS]
             i = next(j for j, l in enumerate(labels) if l.startswith(step.split(" ")[0] + " ") or l == step)
             r = next(j for j, l in enumerate(labels) if l.startswith(rel))
-            return i < r
+            return i < r and (by is None or by.startswith(ok_by))
     return False
+
+# ---- build stand and parked plates (review-pebond3 M1). The halves are two L-sections with a butt seam: until the module hold-downs are in (step 1)
+# nothing else ties them, and the plates (which carry the legs and are tethered by their pre-torqued PE jumpers) can't go home before 1b / 4.
+# The front plate can't go on early: the diffuser (|y| <= 81.8) is lowered at step 3 past the front stud stack (y 62-79.5, z 314-328, 7.3 mm inboard).
+PARK_DX = 1.25 * 25.4             # Keystone 435 round spacer, #8, aluminium, 1-1/4 in (DigiKey 435, CAD 0.63, 2026-12-04); OD 1/4 in ⚠️ (Keystone drawing unread)
+SPACER_R = 0.125 * 25.4
+BLOCK_H = 38.0                    # 2x4 offcut laid flat (1.5 in nominal ⚠️): 35.8 mm under the hold-down heads for a 2.5 mm L-key (short leg 18 ⚠️ ISO 2936 unread)
+PARK_SCREWS = {k: [t._sn(0, 0), t._sn(0, t.COLS - 1)] for k in ("F", "R")}
+# Bottom wall tabs only (z 40, y ±77.8; one per half per end: each half is held at 2 points + its floor on the blocks). Tried and failed in the sweep:
+# a screw tip (3.5 mm past the tab) in a front TOP tab stands in the diffuser's path at step 3; in a rear top or mid tab it meets the rod nuts at step 1;
+# in the y 0 floor tab it meets the G10 floor. Nothing is lowered past z 40 at |y| 77.8.
+PARK_GROUP = {"F": ("plate_front", "pe_nut_F", "pe_ring_F", "w_pe_brl_F", "w_pe_barrel"), "R": ("plate_rear", "flex_strip", "pe_nut_R", "pe_ring_R", "w_pe_brl_R")}
+PARK_UNTIL = {"F": "4 ", "R": "1b"}
+def fixtures(parts):
+    """Build-stand and parking solids (not pack parts): blocks under the floor, and for each plate 4 spacers + 4 ISO 7380 M4 x 40 screws through the
+    parked plate and spacer into the body tab taps (40 = 3.175 + 31.75 + 1.6 + 3.48 past the tab), plus the parked plate group moved by PARK_DX."""
+    bb = parts["body_half_A"].bounding_box(); zf = bb.min.Z
+    out = {"fix_block": Box(89.0, 250.0, BLOCK_H).moved(Pos(-90.0, 0, zf - BLOCK_H / 2)) + Box(89.0, 250.0, BLOCK_H).moved(Pos(90.0, 0, zf - BLOCK_H / 2))}
+    xin = {"F": parts["plate_front"].bounding_box().min.X, "R": parts["plate_rear"].bounding_box().max.X}
+    for k, sg in (("F", 1.0), ("R", -1.0)):
+        x0 = xin[k]; sp, sc = [], []
+        for (y, z) in PARK_SCREWS[k]:
+            pl = Plane(origin=(x0, y, z), z_dir=(sg, 0, 0))
+            sp.append(Solid.make_cylinder(SPACER_R, PARK_DX, pl) - Solid.make_cylinder(2.2, PARK_DX, pl))
+            sc.append(Solid.make_cylinder(2.0, 40.0, Plane(origin=(x0 - sg * (t.T + 3.48), y, z), z_dir=(sg, 0, 0))) +
+                      Solid.make_cylinder(3.8, 2.2, Plane(origin=(x0 + sg * (PARK_DX + t.PT), y, z), z_dir=(sg, 0, 0))))
+        out[f"fix_spacer_{k}"] = __import__("build123d").Compound(sp); out[f"fix_screw_{k}"] = __import__("build123d").Compound(sc)
+        for n, v in parts.items():
+            if n.startswith(PARK_GROUP[k]):
+                out[f"parked_{n}"] = v.moved(Pos(sg * PARK_DX, 0, 0))
+    return out
+# Taped positions of the parked rear leads (slabs on the rear plate's inner face, 3.15 thick = 18 AWG OD 2.9 + tape ⚠️), from 1b until release.
+XRI = -165.75
+TAPED = {"tape_h2b": ((XRI, XRI + 3.15, -60.0, -54.0, 150.0, 318.0), "1b", "9b"),
+         "tape_pe_la": ((XRI, XRI + 3.15, -84.0, -52.0, 255.0, 304.0), "1b", "10 "),
+         "tape_pe_lb": ((XRI, XRI + 3.15, 52.0, 84.0, 255.0, 304.0), "1b", "10 ")}
+# Supports: each loose sub-assembly, while it is loose, must touch every part of one alternative (bounding boxes within 0.6 mm; for a compound, any of its solids).
+SUPPORT = {"body_half_A": [("fix_block", "fix_screw_F", "fix_screw_R"), ("fix_block", "screws_hold"), ("feet",)],
+           "body_half_B": [("fix_block", "fix_screw_F", "fix_screw_R"), ("fix_block", "screws_hold"), ("feet",)],
+           "parked_plate_front": [("fix_spacer_F", "fix_screw_F")], "parked_plate_rear": [("fix_spacer_R", "fix_screw_R")]}
+def touches(a, b, g=0.6):
+    A = [x.bounding_box() for x in a.solids()]; B = [x.bounding_box() for x in b.solids()]
+    return any(not (p.min.X - g > q.max.X or q.min.X - g > p.max.X or p.min.Y - g > q.max.Y or q.min.Y - g > p.max.Y or p.min.Z - g > q.max.Z or q.min.Z - g > p.max.Z) for p in A for q in B)
+def support_check(placed):
+    bad = []
+    for part, alts in SUPPORT.items():
+        if part not in placed:
+            continue
+        if not any(all(n in placed and touches(placed[part], placed[n]) for n in alt) for alt in alts):
+            bad.append(part)
+    return bad
+# Tethers: a parked plate's jumper must reach (straight line between barrel ends <= cut - 2 x 6 mm crimp strip ⚠️ - 5 mm bend allowance).
+TETHER = {"w_pe_bf": ("pe_ring_BF", "pe_ring_F2", PARK_DX), "w_pe_la": ("pe_ring_AR", "pe_ring_RA2", -PARK_DX), "w_pe_lb": ("pe_ring_BR", "pe_ring_RB", -PARK_DX)}
+def cut_len(lead):
+    import re as _re
+    for l in open(os.path.join(HERE, "..", "docs", "harnesses.md")).read().split("\n"):
+        if l.startswith("|") and f"`{lead}`" in l:
+            m = _re.search(r"\*\*(\d+)\*\*\s*\|\s*$", l.strip())
+            if m:
+                return float(m.group(1))
+    return None
+def tether_check(dx_scale=1.0):
+    import harness17 as h
+    _, ends = h.bond_rings(); out, bad = [], 0
+    for lead, (r0, r1, dx) in TETHER.items():
+        a = Vector(*ends[r0][0]); b = Vector(*ends[r1][0]) + Vector(dx * dx_scale, 0, 0)
+        d = (b - a).length; c = cut_len(lead); ok = c is not None and d <= c - 2 * 6.0 - 5.0
+        bad += not ok; out.append((lead, round(d, 1), c, ok))
+    return bad, out
+
 def wiha(p0, dv):
     pl = lambda d0: Plane(origin=p0 + dv * d0, z_dir=dv)
     return Solid.make_cylinder(2.0, 29.0, pl(-1.0)) + Solid.make_cylinder(5.0, 40.0, pl(28.0)) + Solid.make_cylinder(25.0, 127.0, pl(68.0))
 def wiha5(p0, dv):
     pl = lambda d0: Plane(origin=p0 + dv * d0, z_dir=dv)
-    return Solid.make_cylinder(6.0, 50.0, pl(0.0)) + Solid.make_cylinder(5.0, 60.0, pl(50.0)) + Solid.make_cylinder(27.5, 138.0, pl(110.0))
+    return Solid.make_cylinder(6.0, 50.0, pl(0.0)) + Solid.make_cylinder(5.0, 149.0, pl(50.0)) + Solid.make_cylinder(27.5, 138.0, pl(199.0))
 def cdi(p0, dv, ang):
     pl = lambda d0: Plane(origin=p0 + dv * d0, z_dir=dv)
     side = dv.cross(Vector(0, 0, 1)).normalized()
@@ -189,7 +302,8 @@ SERVICE = (("bs5191_fuse_0", ("strap_main", "nut_strap_top", "nut_foot", "ring_p
            ("bs2151_fuse_0", ("nut_2151_chg", "lug_pos_chg", "w_p1b")),
            ("bs2151_fuse_1", ("nut_2151_inv", "lug_pos_inv", "w_p3", "ring_pos_load", "w_ring_load", "w_h2_load")))
 # mating contacts that a swept part legitimately starts in; the flex is flexible and fed through after (v16 rule)
-ALLOW = [("w_", ""), ("tie_", ""), ("flex_ccs", ""), ("bs2151_", "bs2151_"), ("bs5191_", "bs5191_"), ("relay_tab", "plug_relay"),
+ALLOW = [("pe_nut_R", "pem_bond_clinch"), ("pe_ring_R", "pem_bond_clinch"), ("w_pe_brl_R", "pem_bond_clinch"),   # the rear plate's own S-M3-0 nuts (in the shared PEM compound) ride with it at 1b
+         ("w_", ""), ("tie_", ""), ("flex_ccs", ""), ("bs2151_", "bs2151_"), ("bs5191_", "bs5191_"), ("relay_tab", "plug_relay"),
          ("plug_c13", "term_chg_c14"), ("plug_led", "ledboard_hdr")]
 
 # A rigid part swept past a placed FLEXIBLE part (wire, flex tail) is a hit unless listed here with how the flexible part is moved aside (audit 2026-12-03 M12).
@@ -223,17 +337,30 @@ def main(parts=None):
     t0 = time.time()
     parts = parts or t.build()
     placed, assigned, lines, ok = {}, set(), [], True
+    FIX = fixtures(parts)
+    taped = {k: Box(b[1] - b[0], b[3] - b[2], b[5] - b[4]).moved(Pos((b[0] + b[1]) / 2, (b[2] + b[3]) / 2, (b[4] + b[5]) / 2)) for k, (b, _, _) in TAPED.items()}
+    sup_done = False
     for step, pre, d, H, note in STEPS:
         mv = {k: v for k, v in parts.items() if k.startswith(pre) and k not in assigned}
         assigned |= set(mv)
         if d is None:
             placed.update(mv); lines.append(f"[{step}] {len(mv)} parts ({note})"); continue
-        movers = {k: v for k, v in mv.items() if not k.startswith(NOSWEEP)}
-        straight = {k: v for k, v in movers.items() if not k.startswith(tuple(MATE)) or k.startswith(BENCH_MATED)}
+        sid = step.split(" ")[0] + " "
+        for k_, rel in PARK_UNTIL.items():                                  # the parked plate comes off its spacers for this step
+            if sid.startswith(rel):
+                for n in [n for n in placed if n.startswith((f"fix_spacer_{k_}", f"fix_screw_{k_}", "parked_" + PARK_GROUP[k_][0])) or
+                          (n.startswith("parked_") and n[7:].startswith(PARK_GROUP[k_]))]:
+                    placed.pop(n)
+        for k_, (_, a_, rel) in TAPED.items():
+            if sid.startswith(rel):
+                placed.pop(k_, None)
+        plate_step = any(k.startswith("plate_") for k in mv)
+        movers = {k: v for k, v in mv.items() if not k.startswith(NOSWEEP) or k.startswith(SWEEP_RIGID) or (plate_step and k.startswith(RIDERS))}
+        straight = {k: v for k, v in movers.items() if not k.startswith(tuple(MATE)) or k.startswith(BENCH_MATED) or (plate_step and k.startswith(RIDERS))}
         h = hits(straight, placed, d, H, ALLOW)
         for k, v in movers.items():
             m = next((MATE[n] for n in MATE if k.startswith(n)), None)
-            if m is None or k.startswith(BENCH_MATED):
+            if m is None or k.startswith(BENCH_MATED) or k in straight:
                 continue
             md, ml = m
             h += hits({k: v}, placed, md, ml, ALLOW)                                   # unmate / mate stroke
@@ -245,19 +372,56 @@ def main(parts=None):
                 own = {a: b for a, b in mv.items() if a != k and not a.startswith(NOSWEEP + ("plug_",))}
                 h += hits({k: v}, own, md, ml, ALLOW)
         dfl = [x for x in h if any(x[0].startswith(r) and x[1].startswith(f) for r, f, _ in DEFLECT)]
-        pk = [x for x in h if x not in dfl and parked(x[1], step)]
+        pk = [x for x in h if x not in dfl and parked(x[1], step, by=x[0])]
         h = [x for x in h if x not in dfl and x not in pk]
         for x in dfl:
             why = next(w for r, f, w in DEFLECT if x[0].startswith(r) and x[1].startswith(f))
             lines.append(f"    deflect (reviewed): {x[0]} passes {x[1]} ({x[2]} mm3): {why}")
         for lead in sorted(set(next(p for p in PARK if x[1].startswith(p)) for x in pk)):
             xs = [x for x in pk if x[1].startswith(lead)]
-            lines.append(f"    parked lead {lead} passed by {', '.join(sorted(set(x[0] for x in xs)))} ({sum(x[2] for x in xs):.0f} mm3): {PARK[lead][1]}")
+            lines.append(f"    parked lead {lead} passed by {', '.join(sorted(set(x[0] for x in xs)))} ({sum(x[2] for x in xs):.0f} mm3): {PARK[lead][2]}")
         ok &= not h
         lines.append(f"[{step}] {len(mv)} parts; sweep {H:.0f} mm: " + ("CLEAR" if not h else f"{len(h)} HIT(S)") + (f"  ({note})" if note else ""))
         for x in h:
             lines.append(f"    hit: {x[0]} sweeps through {x[1]} ({x[2]} mm3)")
         placed.update(mv)
+        if sid.startswith("0b"):                                            # build stand + parked plates (review-pebond3 M1)
+            placed.update(FIX)
+        for k_, (_, a_, rel) in TAPED.items():
+            if sid.startswith(a_):
+                placed[k_] = taped[k_]
+        if sid.startswith("4 "):                                            # positive control (review-pebond3 M2): the F2 tongue as it was (15 deg toward +y)
+            import harness17 as h_
+            _, bar_old, _, _ = h_.hring("F", 1, h_.F2_U_OLD, L=10.0, r_ring=4.2, hole=2.15, r_barrel=2.0)
+            pc = hits({"w_pe_brl_F2_old": bar_old}, {a: b for a, b in placed.items() if a.startswith("body_half")}, d, H, ALLOW)
+            ok &= bool(pc)
+            lines.append("    positive control: w_pe_bf front-ring barrel at the old tongue angle swept with the plate -> " + ("rejected (expected: " + ", ".join(f"{b} {v} mm3" for _, b, v in pc) + ")" if pc else "accepted: CHECK BROKEN, FAIL"))
+        if not sup_done:                                                    # every loose sub-assembly has a named support (review-pebond3 M1)
+            bad = support_check(placed)
+            ok &= not bad
+            lines.append("    supports: " + ("every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)" if not bad else "UNSUPPORTED: " + ", ".join(bad)))
+            if sid.startswith("0b"):
+                pc = support_check({k: v for k, v in placed.items() if not k.startswith(("fix_", "parked_"))})
+                ok &= bool(pc)
+                lines.append("    positive control: step 0b without the stand and parked plates (review-pebond3 order) -> " + ("rejected (expected: " + ", ".join(pc) + " unsupported)" if pc else "accepted: CHECK BROKEN, FAIL"))
+                tb, tl = tether_check(); tbp, _ = tether_check(300.0 / PARK_DX)
+                ok &= not tb and bool(tbp)
+                for lead, dd, c, okk in tl:
+                    lines.append(f"    tether {lead}: barrel ends {dd} mm apart with the plate parked {PARK_DX:.2f} mm out; cut {c} - 2 x 6 strip - 5 -> {'OK' if okk else 'FAIL'}")
+                lines.append("    positive control: plates 'waiting on the bench' (300 mm out) -> " + ("rejected (expected)" if tbp else "accepted: CHECK BROKEN, FAIL"))
+            if sid.startswith("4b"):
+                sup_done = True
+        if sid.startswith("1 "):                                            # hold-down screws from below: 2.5 mm L-key, short leg 18 ⚠️ + 3 mm, vertical, on the blocks
+            res = []
+            for s_ in mv["screws_hold"].solids():
+                bb = s_.bounding_box(); key = Pos((bb.min.X + bb.max.X) / 2, (bb.min.Y + bb.max.Y) / 2, bb.min.Z - 10.5) * Cylinder(3.0, 21.0)
+                res += tool_check(key, {a: b for a, b in placed.items() if a.startswith("fix_")}, ())
+                if bb.min.Z - 21.0 < FIX["fix_block"].bounding_box().min.Z:
+                    res.append(("bench", 0))
+            pcb_ = any(b_.bounding_box().min.Z - 21.0 < FIX["fix_block"].bounding_box().max.Z - 18.0 for b_ in mv["screws_hold"].solids())
+            ok &= not res and pcb_
+            lines.append("    positive control: shell on its plate legs only (18 mm, no blocks) -> " + ("rejected (expected: the key does not fit)" if pcb_ else "accepted: CHECK BROKEN, FAIL"))
+            lines.append(f"    2.5 mm L-key from below on screws_hold (21 mm under each head; bench {BLOCK_H:.0f} mm below the floor): " + ("clear" if not res else "BLOCKED by " + ", ".join(f"{a}" for a, _ in res)))
         # tools (parked leads are taped out of the way: not tool obstacles until their release step)
         tplaced = {a: b for a, b in placed.items() if not parked(a, step)}
         for k in mv:
@@ -305,9 +469,9 @@ def main(parts=None):
                     where = f"on the loose {loose}" if loose else "in place"
                     lines.append(f"    Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on {k} {where}: " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
                 else:
-                    p0 = axis_start(mv[k], dv, 5.5)                            # nutsetter over the 5 mm nyloc
+                    p0 = axis_start(mv[k], dv, t.BNUT_H + 0.5)                # nutsetter over the 3.2 mm ISO 4032 nut
                     res = tool_check(wiha5(p0, dv), obst, own + ("plate_front_pem",))
-                    lines.append(f"    Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm nutsetter (Ø12 x 50, holder Ø10 x 60, hand Ø55 x 138) on {k} on the loose {loose} (bench, step 0): " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
+                    lines.append(f"    Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm nutsetter (Ø12 x 50, Wiha 28581 holder Ø10 x 149, hand Ø55 x 138) on {k} on the loose {loose} (bench, step 0): " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
                     # positive control: why the bench. Any torque wrench in place (CDI 501MRMH click wrench + socket, head Ø28) hits the body-B wall
                     tries = {ang: tool_check(cdi(p0, dv, ang), {a: b for a, b in placed.items()}, own + ("bs5191_stud", "plate_front_pem")) for ang in (0.0, -20.0, 20.0)}
                     blocked = all(tries.values())
