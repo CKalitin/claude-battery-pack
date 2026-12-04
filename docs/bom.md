@@ -2,33 +2,33 @@
 
 **This is the one current BOM.** It replaces `docs/budget.md` (2026-11-27) and `docs/v16-bom.md`. USD unless noted. ✓ = a dated live price; ⚠️ = estimate or not priced. **Nothing here is bought.** Chris places and pays every order.
 
-## 1. SendCutSend (sponsorship cap 2,000), from `cad/bom_v17.py` over the model's DXFs
+## 1. SendCutSend (sponsorship cap 2,000): live cart 2026-12-04, from `cad/bom_v17.py`
 
 | Part | Qty | Each | Total | Basis | |
 |---|---|---|---|---|---|
-| body_half_A (5052 .063, gloss red, 8 M4 taps) | 1 | 150.89 | 150.89 | v16.3 live quote + taps | ⚠️ |
-| body_half_B (5052 .063, gloss red, 6 M4 taps) | 1 | 141.45 | 141.45 | live SCS guest quote 2026-12-02 (D56 height): 10 bends, deburr, gloss red powder; 6 M4 taps NOT added ⚠️ | ✓ |
-| lid (5052 .063, 6 bends, gloss red, 1 PEM FH-M3-10 PE stud; the 4 lid-screw clinch nuts are in the body walls, `pem_body_lid`) | 1 | 106.96 | 106.96 | v16.3 live quote + clinch nuts | ⚠️ |
-| plate_front (6061 .125, hole grid) | 1 | 211.58 | 211.58 | live SCS guest quote 2026-12-02 (D56 height), qty 1, no DFM warning seen | ✓ |
-| plate_rear (6061 .125, full grid) | 1 | 243.56 | 243.56 | live SCS guest quote 2026-12-02 (D56 height, 80 mm fan holes), qty 1; powder coat not added | ✓ |
-| module_endplate (6061 .313; feet, rail slots) | 2 | 54.83 | 109.66 | live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings | ✓ |
-| g10_floor (G10 .125, flat) | 1 | 86.49 | 86.49 | live SCS guest quote 2026-12-01 (.125, qty 1) | ✓ |
-| chg_bracket (5052 .063, 1 bend) for the charger side holes | 2 | 15.33 | 30.66 | live SCS guest quote 2026-12-01, qty-1 price, one 90 deg bend, flat 38.97 (38.1 min) | ✓ |
-| deck1 (G10 .250) | 1 | 192.44 | 192.44 | live SCS guest quote 2026-12-01 of the .125 DXF outline at .250; hole-to-edge review noted | ✓ |
-| deck2 (G10 .125) | 1 | 108.41 | 108.41 | live SCS guest quote 2026-11-30 (tie hole moved 6 mm after) | ✓ |
-| g10_bay (G10 .125) | 1 | 84.58 | 84.58 | live SCS guest quote 2026-11-30, no DFM warning | ✓ |
-| mylar_cap (Mylar .010, folded by hand) | 1 | 17.28 | 17.28 | scaled | ⚠️ |
-| mylar_spacers (Mylar .010) | 9 | 4.57 | 41.13 | v16.3 quote | ✓ |
-| bus_A/B/C (Cu .125) | 3 | 25.47 | 76.41 | v16.3 quote | ✓ |
-| bus_pack_pos (Cu .125, 2 bends) | 1 | 57.80 | 57.80 | v16.3 flat price, re-quote bent | ⚠️ |
-| bus_pack_neg (Cu .125, 2 bends) | 1 | 49.15 | 49.15 | v16.3 flat price, re-quote bent | ⚠️ |
-| bus_mod_pos (Cu .125, + rail) | 1 | 45.29 | 45.29 | scaled from the C1 load bar | ⚠️ |
-| bus_mod_neg (Cu .125, - rail) | 1 | 15.72 | 15.72 | scaled | ⚠️ |
-| bus_mod_in (Cu .125, in-bar) | 1 | 13.79 | 13.79 | scaled | ⚠️ |
-| strap_main (Cu .125, 2 bends) | 1 | 25.41 | 25.41 | v16.3 flat price; bends not priced | ⚠️ |
-| diffuser_f (white acrylic .118) | 1 | 28.61 | 28.61 | v16.3 quote | ⚠️ |
-| pipe_f (clear acrylic .118) | 1 | 2.00 | 2.00 | v16.3 quote | ✓ |
-| **SCS subtotal** | | | **1,839** | cap 2,000; shell halves B/plates/floor/bracket/decks live, A/lid/copper scaled | |
+| body_half_A (5052 .063, 12 bends, gloss red, 8 M4 taps, 4 S-M3-0 clinch nuts) | 1 | 174.25 | 174.25 | live SCS cart 2026-12-04 (v17b_body_half_A): 8 x 90 + 4 x 30 deg bends DOWN, 4 S-M3-0 install UP (head on the inner face), 8 M4 taps, Gloss Red, no DFM warning | ✓ |
+| body_half_B (5052 .063, 10 bends, gloss red, 6 M4 taps, 5 S-M3-0 clinch nuts) | 1 | 156.76 | 156.76 | live SCS cart 2026-12-04 (v17b_body_half_B): 6 x 90 + 4 x 30 deg bends UP, 5 S-M3-0 install DOWN (head on the inner face), 6 M4 taps, Gloss Red, no DFM warning | ✓ |
+| lid (5052 .063, 6 bends, gloss red, 1 FH-M3-10 PE stud) | 1 | 108.64 | 108.64 | live SCS cart 2026-12-04 (v17b_lid): 6 x 30 deg bends DOWN, FH-M3-10 install DOWN (head flush on the outer face), Gloss Red, no DFM warning | ✓ |
+| plate_front (5052 .125, hole grid, Matte Black, 1 FH-M4-12) | 1 | 215.15 | 215.15 | live SCS cart 2026-12-04 (v17b_plate_front): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning | ✓ |
+| plate_rear (5052 .125, full grid, Matte Black, 2 S-M3-0) | 1 | 241.93 | 241.93 | live SCS cart 2026-12-04 (v17b_plate_rear): Matte Black (MB-22), 2 S-M3-0 install DOWN (head on the inner face), Ø6.0 fan holes, no DFM warning | ✓ |
+| module_endplate (6061 .313; feet, rail slots) | 2 | 61.97 | 123.94 | live SCS cart 2026-12-04: qty 2 = 123.94, deburr, 4 M3 taps, no DFM warning | ✓ |
+| g10_floor (G10 .125, flat) | 1 | 86.49 | 86.49 | live SCS cart 2026-12-04, no DFM warning | ✓ |
+| chg_bracket (5052 .063, 1 bend) for the charger side holes | 2 | 8.14 | 16.28 | live SCS cart 2026-12-04: qty 2 = 16.28, one 90 deg bend (part is symmetric, direction immaterial) | ✓ |
+| deck1 (G10 .250) | 1 | 236.25 | 236.25 | live SCS cart 2026-12-04 (G10 .250), no DFM warning | ✓ |
+| deck2 (G10 .125) | 1 | 111.58 | 111.58 | live SCS cart 2026-12-04, no DFM warning | ✓ |
+| g10_bay (G10 .125) | 1 | 81.44 | 81.44 | live SCS cart 2026-12-04 (v17b_g10_bay, GV14 Ø19 relief), no DFM warning | ✓ |
+| mylar_cap (Mylar .010, folded by hand) | 1 | 17.24 | 17.24 | live SCS cart 2026-12-04 | ✓ |
+| mylar_spacers (Mylar .010) | 9 | 4.57 | 41.13 | live SCS cart 2026-12-04: qty 9 = 41.13 | ✓ |
+| bus_A/B/C (Cu .125): one part, B and C are A turned over; order qty 3 of bus_A | 3 | 24.98 | 74.94 | SCS 2026-12-03 qty-3 price 74.94 (MB-22); cart line still qty 1 = 33.19 until changed ⚠️; M3 sense tap NOT possible at SCS (25.0 mm wide < 1 in tapping minimum): tap by hand ⚠️ | ⚠️ |
+| bus_pack_pos (Cu .125, 2 bends) | 1 | 56.23 | 56.23 | live SCS cart 2026-12-04: bent Z (90 up at y -19.2, 90 down at y 34.6), deburr, 1 M3 tap | ✓ |
+| bus_pack_neg (Cu .125, 2 bends) | 1 | 61.94 | 61.94 | live SCS cart 2026-12-04: bent Z (90 up at x -116.8, 90 down at x -170.6), deburr, 1 M3 tap | ✓ |
+| bus_mod_pos (Cu .125, + rail) | 1 | 34.62 | 34.62 | live SCS cart 2026-12-04, deburr | ✓ |
+| bus_mod_neg (Cu .125, - rail) | 1 | 14.96 | 14.96 | live SCS cart 2026-12-04 | ✓ |
+| bus_mod_in (Cu .125, in-bar) | 1 | 12.63 | 12.63 | live SCS cart 2026-12-04 | ✓ |
+| strap_main (Cu .125, 2 bends) | 1 | 33.11 | 33.11 | live SCS cart 2026-12-04: bent Z (90 up at y 3.3, 90 down at y 28.6), deburr | ✓ |
+| diffuser_f (white acrylic .118) | 1 | 16.60 | 16.60 | live SCS cart 2026-12-04 | ✓ |
+| pipe_f (clear acrylic .118) | 1 | 2.00 | 2.00 | live SCS cart 2026-12-04 | ✓ |
+| **SCS subtotal** | | | **1,918.11** | cap 2,000; every line is the live cart of 2026-12-04 (bus_A qty 3 from the 3 Dec quote ⚠️); shipping and tax extra | |
 
 ## 2. Bought parts (catalog)
 

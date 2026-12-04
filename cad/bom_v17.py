@@ -63,26 +63,26 @@ PARTS = [
     ("lid", "lid (5052 .063, 6 bends, gloss red, 1 FH-M3-10 PE stud)", 1, "lid", 108.64, "live SCS cart 2026-12-04 (v17b_lid): 6 x 30 deg bends DOWN, FH-M3-10 install DOWN (head flush on the outer face), Gloss Red, no DFM warning"),
     ("plate_front", "plate_front (5052 .125, hole grid, black powder coat, 1 FH-M4-12 PE stud)", 1, "plate_front", 215.15, "live SCS cart 2026-12-04 (v17b_plate_front): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning"),
     ("plate_rear", "plate_rear (5052 .125, full grid, black powder coat, 2 S-M3-0 clinch nuts)", 1, "plate_rear", 241.93, "live SCS cart 2026-12-04 (v17b_plate_rear): Matte Black (MB-22), 2 S-M3-0 install DOWN (head on the inner face), Ø6.0 fan holes, no DFM warning"),
-    ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 54.83, "live SCS guest quote 2026-11-30, qty-2 price, no DFM warnings"),
-    ("g10_floor", "g10_floor (G10 .125, flat)", 1, "g10_plate", 86.49, "live SCS guest quote 2026-12-01 (.125, qty 1)"),
-    ("chg_bracket", "chg_bracket (5052 .063, 1 bend) for the charger side holes", 2, "body_half_A", 15.33, "live SCS guest quote 2026-12-01, qty-1 price, one 90 deg bend, flat 38.97 (38.1 min)"),
-    ("deck1", "deck1 (G10 .250)", 1, "tray1", 192.44, "live SCS guest quote 2026-12-01 of the .125 DXF outline at .250; hole-to-edge review noted"),
-    ("deck2", "deck2 (G10 .125)", 1, "tray2", 108.41, "live SCS guest quote 2026-11-30 (tie hole moved 6 mm after)"),
+    ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 61.97, "live SCS cart 2026-12-04: qty 2 = 123.94, deburr, 4 M3 taps, no DFM warning"),
+    ("g10_floor", "g10_floor (G10 .125, flat)", 1, "g10_plate", 86.49, "live SCS cart 2026-12-04, no DFM warning"),
+    ("chg_bracket", "chg_bracket (5052 .063, 1 bend) for the charger side holes", 2, "body_half_A", 8.14, "live SCS cart 2026-12-04: qty 2 = 16.28, one 90 deg bend (part is symmetric, direction immaterial)"),
+    ("deck1", "deck1 (G10 .250)", 1, "tray1", 236.25, "live SCS cart 2026-12-04 (G10 .250), no DFM warning"),
+    ("deck2", "deck2 (G10 .125)", 1, "tray2", 111.58, "live SCS cart 2026-12-04, no DFM warning"),
     ("g10_bay", "g10_bay (G10 .125)", 1, "g10_plate", 81.44, "live SCS cart 2026-12-04 (v17b_g10_bay, GV14 Ø19 relief), no DFM warning"),
-    ("mylar_cap", "mylar_cap (Mylar .010, folded by hand)", 1, "mylar_top", 19.16, "scaled"),
-    ("mylar_spacer", "mylar_spacers (Mylar .010)", 9, "mylar_spacer", 4.57, "v16.3 quote"),
-    ("bus_A", "bus_A/B/C (Cu .125): one part, B and C are A turned over; order qty 3 of bus_A", 3, "bus_ABC", 24.98, "live SCS 2026-12-03, qty 3 = 74.94 (MB-22)"),
-    ("bus_pack_pos", "bus_pack_pos (Cu .125, 2 bends)", 1, "bus_pack_pos", 46.98, "v16.3 flat price, re-quote bent"),
-    ("bus_pack_neg", "bus_pack_neg (Cu .125, 2 bends)", 1, "bus_pack_neg", 89.47, "v16.3 flat price, re-quote bent"),
-    ("bus_mod_pos", "bus_mod_pos (Cu .125, + rail)", 1, "bus_mod_load", 34.29, "scaled from the C1 load bar"),
-    ("bus_mod_neg", "bus_mod_neg (Cu .125, - rail)", 1, "bus_mod_neg", 9.53, "scaled"),
-    ("bus_mod_in", "bus_mod_in (Cu .125, in-bar)", 1, "bus_mod_in", 8.95, "scaled"),
-    ("strap_main", "strap_main (Cu .125, 2 bends)", 1, "strap_main", 21.63, "v16.3 flat price; bends not priced"),
-    ("diffuser_f", "diffuser_f (white acrylic .118)", 1, "diffuser_f", 48.86, "v16.3 quote"),
-    ("pipe_f", "pipe_f (clear acrylic .118)", 1, "pipe_f", 2.00, "v16.3 quote"),
+    ("mylar_cap", "mylar_cap (Mylar .010, folded by hand)", 1, "mylar_top", 17.24, "live SCS cart 2026-12-04"),
+    ("mylar_spacer", "mylar_spacers (Mylar .010)", 9, "mylar_spacer", 4.57, "live SCS cart 2026-12-04: qty 9 = 41.13"),
+    ("bus_A", "bus_A/B/C (Cu .125): one part, B and C are A turned over; order qty 3 of bus_A", 3, "bus_ABC", 24.98, "SCS 2026-12-03 qty-3 price 74.94 (MB-22); cart line still qty 1 = 33.19 until changed ⚠️; M3 sense tap NOT possible at SCS (25.0 mm wide < 1 in tapping minimum): tap by hand ⚠️"),
+    ("bus_pack_pos", "bus_pack_pos (Cu .125, 2 bends)", 1, "bus_pack_pos", 56.23, "live SCS cart 2026-12-04: bent Z (90 up at y -19.2, 90 down at y 34.6), deburr, 1 M3 tap"),
+    ("bus_pack_neg", "bus_pack_neg (Cu .125, 2 bends)", 1, "bus_pack_neg", 61.94, "live SCS cart 2026-12-04: bent Z (90 up at x -116.8, 90 down at x -170.6), deburr, 1 M3 tap"),
+    ("bus_mod_pos", "bus_mod_pos (Cu .125, + rail)", 1, "bus_mod_load", 34.62, "live SCS cart 2026-12-04, deburr"),
+    ("bus_mod_neg", "bus_mod_neg (Cu .125, - rail)", 1, "bus_mod_neg", 14.96, "live SCS cart 2026-12-04"),
+    ("bus_mod_in", "bus_mod_in (Cu .125, in-bar)", 1, "bus_mod_in", 12.63, "live SCS cart 2026-12-04"),
+    ("strap_main", "strap_main (Cu .125, 2 bends)", 1, "strap_main", 33.11, "live SCS cart 2026-12-04: bent Z (90 up at y 3.3, 90 down at y 28.6), deburr"),
+    ("diffuser_f", "diffuser_f (white acrylic .118)", 1, "diffuser_f", 16.60, "live SCS cart 2026-12-04"),
+    ("pipe_f", "pipe_f (clear acrylic .118)", 1, "pipe_f", 2.00, "live SCS cart 2026-12-04"),
 ]
 FLOOR = 5.0
-UNCHANGED = ("body_half_A", "body_half_B", "lid", "plate_front", "g10_floor", "chg_bracket", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
+UNCHANGED = tuple(p[0] for p in PARTS)   # live prices or identical to the v16.3 parts: quote stands
 
 def main():
     import tower17 as t17
@@ -100,20 +100,18 @@ def main():
         tot_c += qty * (each if key in UNCHANGED else max(FLOOR, p16 * c17 / c16))
         rows.append(dict(key=key, label=label, qty=qty, p16=p16, f=round(f, 2), each=round(each, 2), total=round(qty * each, 2), note=note, ok=q,
                          w=st[key]["w"], h=st[key]["h"], cut=c17, bends=st[key]["bends"]))
-    L = ["# v17 option D: SendCutSend BOM estimate (USD, 2026-11-27)", "",
+    L = ["# v17 option D: SendCutSend BOM (USD, live cart 2026-12-04)", "",
          "Generated by `cad/bom_v17.py` from the model flats (`cad/flats17.py`, DXFs and `DFM_report.txt` in `scs_dxf/`). "
-         "Parts marked live are SCS guest quotes of 2026-11-30; every other price = v16.3 quote × (flat-area ratio + cut-length ratio) / 2. ⚠️ re-quote from the DXFs before ordering.", "",
+         "Every price is the live SendCutSend cart line of 2026-12-04 (bends, PEM hardware, taps, deburr and powder coat included), except bus_A at qty 3 (3 Dec quote ⚠️). The Factor column is kept for reference only.", "",
          "| Part | Qty | Flat w × h [mm] | Cut [mm] | v16.3 ea | Factor | Each | Total | Basis | |", "|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         L.append(f"| {r['label']} | {r['qty']} | {r['w']} × {r['h']} | {r['cut']:.0f} | {r['p16']:.2f} | {r['f']:.2f} | {r['each']:.2f} | {r['total']:.2f} | {r['note']} | {r['ok']} |")
     L += [f"| **SCS total** | | | | | | | **{tot:,.0f}** | under the $2,000 sponsorship cap by ${2000 - tot:,.0f} ⚠️ | |", "",
           f"- Sensitivity of the scaling method: area-only **${tot_a:,.0f}**, cut-length-only **${tot_c:,.0f}** (both ⚠️).",
           "- G10 .125 is in stock at SCS (2026-11-30; .063 and .187 are out): deck 1, deck 2 and the bay plate are live .125 prices.",
-          "- ⚠️ Not priced: bends on the pack busbars and Z-strap, taps / clinch hardware changes on the shell, shipping to Canada.",
-          f"- SCS PEM hardware to add in the cart (PE bonds, hard rule 15, 2026-12-04; review-pebond M2): FH-M3-10 × 1 (lid, install face OUTSIDE: head flush on top), "
-          f"FH-M4-12 × 1 (front plate, install face OUTSIDE: head flush on the outer face), S-M3-0 × 2 (rear plate, install face INSIDE: head on the inner face), "
-          f"S-M3-0 × {len(t17.BOND_BODY)} (walls: body B 2, body A 1, install face INSIDE, as the 6 lid-screw clinch nuts) = {len(t17.BOND_SKU) + 1} parts, all inserted before coat and capped. "
-          "⚠️ Not in the total: SCS's only public figure is 'as low as $0.40 per hole' (SCS blog 2025-09-03); price them in the live cart.", ""]
+          "- Not in the total: shipping and tax (SCS shows them only after an address; ≈ $19 shipping on 3 Dec ⚠️).",
+          "- SCS PEM hardware in the cart lines (D58): FH-M3-10 × 1 (lid, head flush outside), FH-M4-12 × 1 (front plate, head flush outside), S-M3-0 × 2 (rear plate, inside), S-M3-0 × 4 (body A, inside) + 5 (body B, inside) = 13; all in the prices above.",
+          "- ⚠️ bus_A's M3 sense-tap hole (Ø2.6) can't be tapped by SCS (part 25.0 mm wide, SCS tapping needs ≥ 1 in): tap M3 by hand (×3) or widen the bar.", ""]
     open(os.path.join(VER, "bom.md"), "w").write("\n".join(L))
     json.dump(dict(rows=rows, total=tot, total_area=tot_a, total_cut=tot_c), open(os.path.join(VER, "bom.json"), "w"), indent=1)
     print(f"SCS {tot:.0f}  area-only {tot_a:.0f}  cut-only {tot_c:.0f}")
