@@ -28,6 +28,8 @@ Battery pack cable assemblies, released for quotation. Ten cables; every part ha
 - C15 inlet joints: Schurter does not dimension the lug hole; hook the wire through it, or wrap ≥ 180° round the 3.5 × 0.8 lug if the hole clears < 1.5 mm. Tell us which you used.
 - C15 C13 clamp: 20 N pull on the three leads at the cord clamp (over the 40 mm heat-shrink jacket).
 
+- C15 C13 connector L-com ACPWRC-C13LR: please confirm availability at 5 pieces; if you propose an alternate right-angle rewireable C13 (14-18 AWG, 15 A 250 V, UL/CSA), name it for approval.
+
 ## Not in this quote (will follow in a later revision)
 | Cable | Why |
 |---|---|
