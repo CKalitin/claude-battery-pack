@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: MB-34 front-panel fix: C2 (slot on top LED row, all other holes kept) being pre-built on branch optC-frontslot; Chris choosing what goes behind the 309 air holes (diffuser perforation recommended)
-Blockers: MB-31 (SCS) + PCB-22 held by the front-panel stop until Chris answers MB-34
-Next step: on optC helper verdict: fresh opus release review of plate_front/plate_rear (+diffuser), merge branch, re-quote SCS, re-open MB-31; then check LED buck placement from pcb (PCB-23)
-Last result: MB-34 C2 built on branch optC-frontslot (7014b24): full run CLEAN, feature register PASS; plate_front, plate_rear (antenna Ø8.3), deck2, diffuser (no window) changed, pipe_f deleted; fresh release review running
+Current task: 22:00 orders: all main-battery orders ready (MB-30..33, MB-31 SCS re-quoted after MB-34 C2 at USD 1,903.55)
+Blockers: none for main-battery; Chris to pay (MB-30, 31, 32, 33); LED board waits on pcb 617 re-spin + PCB-23 power decision
+Next step: check pcb LED REV C (617) against plate holes (features17 PENDING) and F1/buck placement vs rod ends; after 22:00 write docs/fuses.md
+Last result: MB-34 C2 merged (6bcc1da), reviewed; SCS cart 21 lines USD 1,903.55; MB-31 back to review
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
