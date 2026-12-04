@@ -21,15 +21,30 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   lid segment 4: flat 13.67 mm (need >= 6.59) OK
   lid segment 5: flat 13.67 mm (need >= 6.59) OK
   lid segment 6: flat 20.84 mm (need >= 6.48) OK
-  lid closest hole edge to a bend centre line: 7.2 mm (need >= 6.0) OK
+  lid closest hole edge to a bend centre line: 7.1 mm (need >= 6.0) OK
   lid closest slot edge to a bend centre line: 6.3 mm OK
   lid U-channel 2:1: base 136 vs 2 x leg 84 OK
-  lid hardware (FH-M3 stud) at (167.5, 178.9): to cut-outs 7.60, edge 7.49, bend line 8.65 mm (SCS >= 6.35) OK
   copper pack+ 5191 hole: edge 8.0 mm from the bend centre (rule used >= 8) OK
   copper pack- node-A hole: edge 9.0 mm from the bend centre (rule used >= 8) OK
   copper strap: foot flange 18.2, top flange 33.9 mm (min .471in = 12.0) OK; joggle height 27.3 mm (SCS .506-3.75in = 12.9-95) OK
   copper strap foot hole: edge 10.1 mm from the lower bend centre (rule used >= 8)
   copper pack Z joggle height 59.0 mm OK; riser flange pos 27, neg 32 mm
+--- SCS PEM hardware placement (K edge / N bend / M pitch; PE bond studs and clinch nuts, hard rule 15)
+  lid FH-M3-10 stud at (167.5, 178.9): to cut edge 7.49 (K 6.35), to bend area 7.43 (N 6.35), same SKU 99.0 (M 7.92) OK
+  body_half_A S-M3-0 stud at (-135.1, 417.0): to cut edge 13.39 (K 6.35), to bend area 8.75 (N 6.35), same SKU 15.5 (M 8.53) OK
+  body_half_A S-M3-0 stud at (4.9, 417.0): to cut edge 17.42 (K 6.35), to bend area 8.75 (N 6.35), same SKU 99.0 (M 8.53) OK
+  body_half_A S-M3-0 stud at (144.9, 417.0): to cut edge 17.42 (K 6.35), to bend area 8.75 (N 6.35), same SKU 99.0 (M 8.53) OK
+  body_half_A S-M3-0 stud at (-120.0, 413.5): to cut edge 13.39 (K 6.35), to bend area 12.28 (N 6.35), same SKU 15.5 (M 8.53) OK
+  body_half_B S-M3-0 stud at (-135.1, 369.0): to cut edge 9.53 (K 6.35), to bend area 8.75 (N 6.35), same SKU 11.7 (M 8.53) OK
+  body_half_B S-M3-0 stud at (4.9, 369.0): to cut edge 17.42 (K 6.35), to bend area 8.75 (N 6.35), same SKU 99.0 (M 8.53) OK
+  body_half_B S-M3-0 stud at (144.9, 369.0): to cut edge 11.20 (K 6.35), to bend area 8.75 (N 6.35), same SKU 13.3 (M 8.53) OK
+  body_half_B S-M3-0 stud at (132.0, 365.5): to cut edge 11.20 (K 6.35), to bend area 12.28 (N 6.35), same SKU 13.3 (M 8.53) OK
+  body_half_B S-M3-0 stud at (-124.0, 365.5): to cut edge 9.53 (K 6.35), to bend area 12.28 (N 6.35), same SKU 11.7 (M 8.53) OK
+  plate_front FH-M4 stud at (75.0, 324.0): to cut edge 11.19 (K 7.19), to bend area 97.77 (N 7.19), same SKU 99.0 (M 9.25) OK
+  plate_rear F-M4-2 stud at (49.0, 324.0): to cut edge 9.48 (K 7.19), to bend area 97.77 (N 7.19), same SKU 98.0 (M 10.87) OK
+  plate_rear F-M4-2 stud at (-49.0, 324.0): to cut edge 9.48 (K 7.19), to bend area 97.77 (N 7.19), same SKU 98.0 (M 10.87) OK
+  positive control: Ø3 hole planted 5 mm from the front PE stud -> rejected (expected)
+  stud count 13 (expected 13: lid stud 1, A 1 + 3 lid nuts, B 2 + 3, front 1, rear 2) OK
   chg_bracket flat 38.97, bend line 20.74; holes to bend line 8.0 and 10.5 mm (SCS rule ⚠️ unread for .063)
 --- webs: least distance between any two cut loops, and holes that break out of the outline
   deck1: least web 1.93 mm (rule used 1.9) OK

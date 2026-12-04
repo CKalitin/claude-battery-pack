@@ -177,7 +177,7 @@ def _sn(k, j):
     y, z = node(k, j)
     return (y, z + (TOP_DZ if k == TOP_SCREW_K else 0.0))
 SCREW_YZ = [_sn(k, j) for (k, j) in SCREW_KJ]
-PE_YZ = _sn(TOP_SCREW_K, COLS - 1)                              # front plate, +y top screw = chassis PE lug
+PE_YZ = _sn(TOP_SCREW_K, COLS - 1)                              # front plate, +y top screw (was the PE lug until 2026-12-04: now BOND_PLATE["F"], a bare stud)
 FAN40 = (80.0, 15.0)                                             # 80 x 15 in line with charger and inverter (Chris, MB-15, 2026-12-01)
 FAN_Y, FAN_Z = 0.0, 270.0                                          # centred on the back plate (Chris, MB-15 2026-12-01); z faces both charger and inverter
 FAN_SCREW_YZ = [(FAN_Y + sy * 35.75, FAN_Z + sz * 35.75) for sy in (-1, 1) for sz in (-1, 1)]   # 71.5 mm hole square
@@ -317,6 +317,9 @@ def body_half(side):
             b -= slot_z(x0, x1, y, ZS - 1, Z_FLOOR + 1, 2.25)
     for x in LID_SCREW_X:
         b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), LID_SCREW_Z, 4.30 / 2)
+    for (s_, x, z) in BOND_BODY.values():                                    # PE bond clinch nuts (S-M3-0)
+        if s_ == side:
+            b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), z, S_M3_H / 2)
     return b
 
 SB_C = (-32.0, -47.0)                                            # SB175 centre (long axis along x)
@@ -339,6 +342,73 @@ def conn_holes(c):
 
 LID_BOND = (167.5, 60.0)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
 
+# ---- protective earth through powder coat (mech-design hard rule 15, LESSONS 50): every coated part is earthed through an
+# SCS-pressed PEM flush stud (installed before coat, capped during coat: bare threads) with a ring + internal-tooth washer + nyloc.
+# SCS hardware catalog popups, read 2026-12-04 (sendcutsend.com/guidelines/hardware/catalog/): FH-M3-10 H .121, FH-M4-10 / -12 H .159 in,
+# K (C/L to cut edge) = N (C/L to bend-allowance edge) .250 / .283 in, M (same SKU C/L-C/L) .312 / .364 in; aluminium .040-.250 in;
+# "Hardware is installed before powder coating, hardware will be capped/plugged before coating"; studs "may be raised .015".
+FH_M3_H, FH_M4_H = 0.121 * IN, 0.159 * IN                              # 3.07 / 4.04 hole in sheet
+FH_M3_K, FH_M4_K = 0.250 * IN, 0.283 * IN                              # 6.35 / 7.19
+S_M3_H, S_M3_K, S_M3_M, S_M3_T = 4.30, 0.250 * IN, 0.336 * IN, 0.059 * IN  # SCS S-M3-0 clinch nut: H .168 +.003 (4.27-4.34), K = N .250, M .336, head .059 above sheet (catalog 2026-12-04)
+F_M4_H, F_M4_K, F_M4_M = 0.290 * IN, 0.283 * IN, 0.428 * IN           # SCS F-M4-2 flush nut (.090-.500 in aluminium, flush both faces; catalog 2026-12-04)
+BOND_PLATE = {"F": (75.0, 324.0), "RA": (-49.0, 324.0), "RB": (49.0, 324.0)}   # (y, z) F = PE lug, FH-M4-12 stud (front plate goes on at step 4, along -x);
+                                                                    # RA = IMD ring + A link, RB = B link: F-M4-2 flush nuts + M4 button head. Nothing may project from the rear plate
+                                                                    # while the module goes in: the G10 floor reaches x -161.9 (3.85 from the plate) at |y| <= 65.9, rods / nuts |y| 66-78
+BOND_BODY = {"BF": (+1, 132.0, 304.0), "BR": (+1, -124.0, 304.0), "AR": (-1, -120.0, 304.0)}   # (side, x, z) S-M3-0 clinch nut + M3 x 4 button head in the .063 walls, under the lid skirt.
+                                                                    # A stud can't go in the walls: every lowered part reaches |y| 79 and the wall is at 85.4; this stack ends at 81.05.
+                                                                    # x: clear of the side pads (|x| 146.9-156.9, reach the wall) and >= M from the lid clinch nuts (x 144.87, -135.13)
+BOND_RINGS = {"F": 2, "RA": 2, "RB": 1, "BF": 1, "BR": 1, "AR": 1}     # rings stacked on each stud / screw
+RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 0.5, 5.0, 7.0                       # ring tongue ⚠️ TE drawing unread; DIN 6797 J M4 (8 x 0.5); DIN 985 M4 nyloc (AF 7, m 5.0)
+TW3_T, TW3_R, BH3_K, BH3_R, BS3_L = 0.4, 3.0, 1.65, 2.85, 4.0            # DIN 6797 J M3 (6.0 x 0.4); ISO 7380 M3 button head (dk 5.7, k 1.65); screw length 4 ⚠️ stock not read
+BH4_K, BH4_R, BS4_L = 2.2, 3.8, {"RA": 5.0, "RB": 4.0}                  # ISO 7380 M4 button head (dk 7.6, k 2.2) into the rear flush nuts; length by ring count
+
+def bond_axes():
+    """name -> (point on the sheet's inner face, inward unit normal, sheet thickness, stud length L or None for a clinch nut, ring base offset).
+    Plates: FH-M4-12 stud, projection used = L - t (conservative). Bodies: S-M3-0 nut head (1.5 inward), rings on the head."""
+    out = {}
+    for k, (y, z) in BOND_PLATE.items():
+        f = k == "F"
+        out[k] = ((XF if f else XR, y, z), (-1.0 if f else 1.0, 0.0, 0.0), PT, 12.0 if f else None, 0.0)
+    for k, (s_, x, z) in BOND_BODY.items():
+        out[k] = ((x, s_ * (W / 2 - T), z), (0.0, -float(s_), 0.0), T, None, S_M3_T)
+    return out
+
+def _ax(c, n, z0, z1, r):
+    """cylinder on the axis through c along n, from z0 to z1 (mm along n)."""
+    return Plane(origin=c, z_dir=n).location * Pos(0, 0, z0) * Cylinder(r, z1 - z0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+
+def bond_studs(keys):
+    """PEM FH-M4 flush studs (head flush on the outside face; modelled as the M4 shank through the sheet)."""
+    return Compound([_ax(c, n, -t_, L - t_, 2.0) for k, (c, n, t_, L, b) in bond_axes().items() if k in keys])
+
+def bond_clinch():
+    """SCS S-M3-0 clinch nuts in the body walls (head inward, 1.5 mm; flush outside), as pem_body_lid; F-M4-2 flush nuts in the rear plate (in the sheet)."""
+    out = []
+    for k, (c, n, t_, L, b) in bond_axes().items():
+        if k in BOND_BODY:
+            out.append(_ax(c, n, 0.0, b, 2.9) - _ax(c, n, -1, b + 1, 1.45))
+        elif L is None:
+            out.append(_ax(c, n, -t_, 0.0, F_M4_H / 2 - 0.05) - _ax(c, n, -t_ - 1, 1, 2.05))
+    return Compound(out)
+
+def bond_nuts():
+    """plates: internal-tooth washer + M4 nyloc on each stud, on its rings. Bodies: internal-tooth washer + M3 x 4 button head into the clinch nut."""
+    out = {}
+    for k, (c, n, t_, L, b) in bond_axes().items():
+        a = b + BOND_RINGS[k] * RING_T
+        if L is None:
+            m3 = k in BOND_BODY
+            tw, twr, hk, hr, sl, rs = (TW3_T, TW3_R, BH3_K, BH3_R, BS3_L, 1.4) if m3 else (TW_T, 4.0, BH4_K, BH4_R, BS4_L[k], 1.9)
+            tip = a + tw - sl
+            assert -t_ + 0.2 <= tip and b - tip >= 2.5, f"bond screw {k}: tip {tip:.2f} (outer face {-t_:.2f}), engagement {b - tip:.2f}"
+            out[f"pe_nut_{k}"] = (_ax(c, n, a, a + tw, twr) - _ax(c, n, a - 1, a + tw + 1, rs + 0.2)) + _ax(c, n, a + tw, a + tw + hk, hr) + _ax(c, n, tip, a + tw, rs)
+            continue
+        assert a + TW_T + BNUT_H + 2 * 0.7 <= L - t_ + 1e-6, f"bond stud {k}: stack {a + TW_T + BNUT_H:.1f} + 2 threads > projection {L - t_:.2f}"
+        w = _ax(c, n, a, a + TW_T, 4.0) - _ax(c, n, a - 1, a + TW_T + 1, 2.15)
+        nut = Plane(origin=c, z_dir=n).location * Pos(0, 0, a + TW_T) * extrude(RegularPolygon(BNUT_AF / math.sqrt(3), 6), BNUT_H)
+        out[f"pe_nut_{k}"] = w + (nut - _ax(c, n, a, a + TW_T + BNUT_H + 1, 2.05))
+    return out
+
 def lid():
     L = sheet_extrude(lid_oml(), XR + 0.5, XF - 0.5, inside_left=False)
     for cc in CONNS.values():
@@ -348,7 +418,7 @@ def lid():
             continue
         g = 0.15 if cc[5] in ("s", "r") else 0.5                    # snap-in: maker's cutout +0.2/-0 is the window; cut +0.3 so 0.10-0.25 of coat leaves >= nominal (lid review M1)
         L -= box(x - sx / 2 - g, x + sx / 2 + g, y - sy / 2 - g, y + sy / 2 + g, H - 8, H + 1)
-    L -= cyl_z(*LID_BOND, H - 8, H + 1, 1.5)                                                  # FH-M3 stud hole 3.0 ⚠️ PEM table from memory
+    L -= cyl_z(*LID_BOND, H - 8, H + 1, FH_M3_H / 2)                                          # FH-M3 stud hole H .121 in (SCS catalog 2026-12-04)
     L -= box(SB_C[0] - SB_HOUS[0] / 2 - 1.0, SB_C[0] + SB_HOUS[0] / 2 + 1.0, SB_C[1] - SB_HOUS[1] / 2 - 1.0, SB_C[1] + SB_HOUS[1] / 2 + 1.0, H - 8, H + 1)
     for cc in CONNS.values():
         for (xx, yy) in conn_holes(cc):
@@ -434,6 +504,8 @@ def plate(front):
                 Circle(FAN_GRID_D / 2, mode=Mode.SUBTRACT)
         with Locations(*SCREW_YZ):
             Circle(SCREW_CLR / 2, mode=Mode.SUBTRACT)
+        with Locations(*[yz for k, yz in BOND_PLATE.items() if (k == "F") == front]):
+            Circle((FH_M4_H if front else F_M4_H) / 2, mode=Mode.SUBTRACT)     # PE bond: front FH-M4-12 stud, rear F-M4-2 flush nuts
         if not front:
             with Locations(*FAN_SCREW_YZ):
                 Circle(2.75, mode=Mode.SUBTRACT)                                # fan screws from outside
@@ -452,31 +524,9 @@ def button_screw(y, z, front, shank):
     return head + cyl_x(xo, xo - s * shank, y, z, 1.65 if shank > 10 else TAB_TAP / 2)
 
 def plate_screws(front):
-    out = []
-    for (y, z) in SCREW_YZ:
-        if (front and (y, z) == PE_YZ) or (not front and (y, z) == IMD_YZ):
-            continue
-        out.append(button_screw(y, z, front, PT + T + 0.5))
-    return Compound(out)
+    return Compound([button_screw(y, z, front, PT + T + 0.5) for (y, z) in SCREW_YZ])      # all seven: the PE lug and IMD ring moved to bare studs (BOND_PLATE)
 
-def pe_stack():
-    """PE lug on the +y top front screw: longer M4, tab, star washer, ring (harness17), nut."""
-    y, z = PE_YZ
-    xi = XF - T                                                  # inner face of the wall tab
-    screw = button_screw(y, z, True, PT + T + 7.0)
-    star = cyl_x(xi - 1.0, xi, y, z, 4.5) - cyl_x(xi - 2, xi + 1, y, z, 1.7)
-    nut = cyl_x(xi - 5.0, xi - 1.8, y, z, 4.0) - cyl_x(xi - 6, xi, y, z, 1.65)
-    return screw, star, nut
-
-IMD_YZ = _sn(TOP_SCREW_K, 0)                                    # rear plate, -y top screw: BMS chassis reference (J3-4)
-
-def imd_stack():
-    y, z = IMD_YZ
-    xi = XR + T
-    screw = button_screw(y, z, False, PT + T + 7.0)
-    star = cyl_x(xi, xi + 1.0, y, z, 4.5) - cyl_x(xi - 1, xi + 2, y, z, 1.7)
-    nut = cyl_x(xi + 1.8, xi + 5.0, y, z, 4.0) - cyl_x(xi, xi + 6, y, z, 1.65)
-    return screw, star, nut
+IMD_YZ = _sn(TOP_SCREW_K, 0)                                    # rear plate, -y top screw (was the IMD ring until 2026-12-04: now BOND_PLATE["RA"])
 
 FOOT_YC, FOOT_LEN = 61.6, 12.0                                   # on the leg's flat sole (|y| 55..68.3); the corner beyond is rounded (review passes 5-7: no fangs)
 def feet():
@@ -1065,8 +1115,8 @@ def build(harness=True):
     p["plate_rear"] = plate(False)
     p["screws_front"] = plate_screws(True)
     p["screws_rear"] = plate_screws(False)
-    p["screws_pe"], p["pe_star"], p["pe_nut"] = pe_stack()
-    p["screws_imd"], p["imd_star"], p["imd_nut"] = imd_stack()
+    p["plate_front_pem"] = bond_studs(("F",)); p["pem_bond_clinch"] = bond_clinch()
+    p.update(bond_nuts())
     p["screws_lid"] = lid_screws()
     p["pem_body_lid"] = pem_body_lid()
     p["feet"] = feet()

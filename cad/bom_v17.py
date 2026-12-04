@@ -85,6 +85,7 @@ FLOOR = 5.0
 UNCHANGED = ("body_half_B", "plate_front", "g10_floor", "chg_bracket", "module_endplate", "mylar_spacer", "bus_A", "pipe_f", "deck1", "deck2", "g10_bay", "plate_rear")   # live prices or identical to the v16.3 parts: quote stands
 
 def main():
+    import tower17 as t17
     st = json.load(open(os.path.join(VER, "scs_dxf", "parts.json")))
     old = v16_flats()
     rows, tot, tot_a, tot_c = [], 0.0, 0.0, 0.0
@@ -108,7 +109,10 @@ def main():
     L += [f"| **SCS total** | | | | | | | **{tot:,.0f}** | under the $2,000 sponsorship cap by ${2000 - tot:,.0f} ⚠️ | |", "",
           f"- Sensitivity of the scaling method: area-only **${tot_a:,.0f}**, cut-length-only **${tot_c:,.0f}** (both ⚠️).",
           "- G10 .125 is in stock at SCS (2026-11-30; .063 and .187 are out): deck 1, deck 2 and the bay plate are live .125 prices.",
-          "- ⚠️ Not priced: bends on the pack busbars and Z-strap, taps / clinch hardware changes on the shell, shipping to Canada.", ""]
+          "- ⚠️ Not priced: bends on the pack busbars and Z-strap, taps / clinch hardware changes on the shell, shipping to Canada.",
+          f"- SCS PEM hardware to add in the cart (PE bonds, hard rule 15, 2026-12-04): FH-M3-10 × 1 (lid), FH-M4-12 × 1 (front), F-M4-2 × 2 (rear plate), "
+          f"S-M3-0 × {len(t17.BOND_BODY)} (body B 2, body A 1, besides the 6 lid-screw clinch nuts) = {1 + len(t17.BOND_PLATE) + len(t17.BOND_BODY)} parts, all inserted before coat and capped. "
+          "⚠️ Not in the total: SCS's only public figure is 'as low as $0.40 per hole' (SCS blog 2025-09-03); price them in the live cart.", ""]
     open(os.path.join(VER, "bom.md"), "w").write("\n".join(L))
     json.dump(dict(rows=rows, total=tot, total_area=tot_a, total_cut=tot_c), open(os.path.join(VER, "bom.json"), "w"), indent=1)
     print(f"SCS {tot:.0f}  area-only {tot_a:.0f}  cut-only {tot_c:.0f}")

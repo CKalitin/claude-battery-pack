@@ -10,7 +10,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "concepts", "contactor"))
 from lib import tube, cyl_between
-from build123d import Pos, Rot, Cylinder
+from build123d import Pos, Rot, Cylinder, Plane
 import tower17 as t
 import bay17 as b
 from tower17 import box, cyl_z, cyl_x, cyl_y, Z_P1, CU, Z_D1, Z_D2, LID_IN
@@ -50,6 +50,39 @@ def ring(x, y, z, ang, r_ring, hole, L=14.0, th=0.8, r_barrel=2.4):
     p0 = (x + d[0] * (r_ring + 2.0), y + d[1] * (r_ring + 2.0), zb)
     p1 = (x + d[0] * L, y + d[1] * L, zb)
     return cu, cyl_between(p0, p1, r_barrel), p1
+
+def hring(key, k, u, L=10.0, r_ring=4.2, hole=2.15, r_barrel=2.0, gap=0.2):
+    """Insulated ring on PE bond stud / screw `key` (tower17.bond_axes), k-th from the base (sheet, or the clinch-nut head); tongue along unit u
+    (perpendicular to the stud). Returns (bare metal, insulated barrel, barrel end point, exit unit vector). Ring OD, barrel ⚠️ envelope
+    (TE 2-34108-2 drawing unread)."""
+    c, n, _, _, b0 = t.bond_axes()[key]
+    c, n, u = np.array(c, float), np.array(n, float), np.array(u, float) / np.linalg.norm(u)
+    assert abs(float(u @ n)) < 1e-9
+    o = c + n * (b0 + k * t.RING_T)
+    loc = Plane(origin=tuple(o), x_dir=tuple(u), z_dir=tuple(n)).location
+    cu = cyl_z(0, 0, 0, t.RING_T, r_ring) + box(0, r_ring + 2.0, -2.5, 2.5, 0, t.RING_T) - cyl_z(0, 0, -1, t.RING_T + 1, hole)
+    zb = t.RING_T + r_barrel + gap
+    bar = cyl_between((r_ring + 2.0, 0, zb), (L, 0, zb), r_barrel)
+    return loc * cu, loc * bar, tuple(float(v) for v in (o + u * L + n * zb)), tuple(float(v) for v in u)
+
+S2 = math.sqrt(0.5)
+# PE bond rings (tower17 BOND_*): stud -> [(part, barrel part, tongue direction, L, barrel r)] from the sheet outward
+BOND_R = {"F": [("pe_ring_F1", "w_pe_barrel", (0, -1, 0), 13.0, 2.4), ("pe_ring_F2", "w_pe_brl_F2", (0, 0.26, -0.966), 10.0, 2.0)],
+          "RA": [("pe_ring_RA1", "w_pe_brl_RA1", (0, 1, 0), 11.0, 2.0), ("pe_ring_RA2", "w_pe_brl_RA2", (0, 0, -1), 10.0, 2.0)],
+          "RB": [("pe_ring_RB", "w_pe_brl_RB", (0, 0, -1), 10.0, 2.0)],
+          "BF": [("pe_ring_BF", "w_pe_brl_BF", (S2, 0, -S2), 10.0, 1.8)],
+          "BR": [("pe_ring_BR", "w_pe_brl_BR", (-S2, 0, -S2), 10.0, 1.8)],
+          "AR": [("pe_ring_AR", "w_pe_brl_AR", (-S2, 0, -S2), 10.0, 1.8)]}
+GAP = {"pe_ring_BF": 0.0, "pe_ring_BR": 0.0, "pe_ring_AR": 0.0}           # wall rings: barrel kept in the 79-85.4 band outside every lowered part
+def bond_rings():
+    out, ends = {}, {}
+    for key, rings in BOND_R.items():
+        for k, (nm, bn, u, L, rb_) in enumerate(rings):
+            m3 = key in t.BOND_BODY                                     # wall bonds: M3 ring on the clinch-nut screw ⚠️ TE drawing unread
+            cu, bar, e, d = hring(key, k, u, L=L, r_ring=3.2 if m3 else 4.2, hole=1.7 if m3 else 2.15, r_barrel=rb_, gap=GAP.get(nm, 0.2))
+            out[nm], out[bn] = cu, bar
+            ends[nm] = (e, d)
+    return out, ends
 
 PATHS_F = os.path.join(HERE, "harness17_paths.json")
 import json
@@ -92,7 +125,8 @@ DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, NY, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
         "w_h5_acsense_a": (PY, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": (PX, NX, 5), "w_h7_coax": (PX, NX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
-        "w_a3_pe_in": (NY, PY, 4), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (PZ, PY, 3)}
+        "w_a3_pe_in": (NY, PY, 4), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (PZ, PY, 3),
+        "w_pe_bf": ((S2, 0, -S2), (0, 0.26, -0.966), 3), "w_pe_la": ((-S2, 0, -S2), NZ, 3), "w_pe_lb": ((-S2, 0, -S2), NZ, 3)}
 
 def aimed(name, pts):
     """waypoints with true straight leads at both ends."""
@@ -203,17 +237,15 @@ def build(solids=True):
     a = [e_gnd, (-133.0, -42.0, 270.0), (-126.0, -34.0, 288.0), (-104.0, -26.4, 290.6), (0.0, -26.4, 290.6), (14.0, -26.0, 298.0), (40.0, -24.6, 312.0), (78.0, -23.6, 314.0), (90.0, -24.0, 314.0), (xg + 1.0, -31.0, 314.0), (xg + 1.5, -40.0, 316.0), (xg + 1.0, -46.0, 320.0), (xg, -45.0, 326.0), (xg, j3[1], j3[2])]
     rec("H2", "GND: node-A ring -> J3-6", wire("w_h2_gnd", a, rb(1, "18")))
 
-    # H2b: IMD chassis reference, J3-4 -> M4 ring under the rear -y top screw
-    y, z = t.IMD_YZ
-    xi = t.XR + t.T
-    m = cyl_x(xi + 1.0, xi + 1.8, y, z, 5.0) - cyl_x(xi, xi + 3, y, z, 2.1)
-    p["ring_chassis"] = m + box(xi + 1.0, xi + 1.8, y + 4.0, -68.0, z - 2.5, z + 2.5)
-    p["w_ring_chassis"] = cyl_y(xi + 1.9, -68.0, -62.0, z, 2.4)
+    # H2b: IMD chassis reference, J3-4 -> M4 ring on the rear plate's -y PE bond stud (bare thread, BOND_PLATE["RA"])
+    BR_, BE = bond_rings()
+    p.update(BR_)
+    e_rc = BE["pe_ring_RA1"][0]
     hx, hy = t.BMS_HOLE_XY[0]
     cu, bar, e_ch = ring(hx, hy, t.Z_BMST, -90.0, 3.6, 1.6, L=11.0, r_barrel=2.0)                  # M3 ring on the plated hole H201 (chassis)
     p["ring_chassis_bms"], p["w_ring_chassis_bms"] = cu, bar
-    a = [(xi + 2.2, -62.0, z), (-156.0, -54.0, 310.0), (-142.0, -64.0, 314.0), (-120.0, -68.0, 318.0), (-104.0, -62.0, 322.0), (-100.0, -44.0, 325.0), e_ch]
-    rec("H2b", "BMS plated hole H201 (M3 ring) -> chassis ring (rear -y top screw)", wire("w_h2b_chassis", a, rb(1, "22")))
+    a = [e_rc, (-150.0, -31.0, 326.0), (-125.0, -29.0, 326.5), (-102.0, -32.0, 326.0), (-100.0, -44.0, 325.0), e_ch]   # y >= -30: past the lid push-button (y -59..-35, down to z 307.7)
+    rec("H2b", "BMS plated hole H201 (M3 ring) -> chassis ring (rear plate -y PE stud)", wire("w_h2b_chassis", a, rb(1, "22")))
 
     # ------------------------------------------------ H3 outputs: GV14 flying leads -> J4; relay coil + AC sense -> J6; CN301 -> J7
     j4 = J["j4"]
@@ -252,20 +284,25 @@ def build(solids=True):
     rec("A1", "charger C13 -> lid C14 inlet", wire("w_a1_ac_in", pts, 3.3), lid=True)
     pts = [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (136.0, 58.0, 293.0), (145.0, 52.0, 295.5), (147.5, 56.5, LID_IN - t.CONNS["outlet_nema515"][4])]
     rec("A2", "inverter CN500 -> lid NEMA 5-15R", wire("w_a2_ac_out", pts, 3.3), lid=True)
-    y, z = t.PE_YZ
-    xi = t.XF - t.T
-    ring_m = cyl_x(xi - 1.8, xi - 1.0, y, z, 5.0) - cyl_x(xi - 3, xi, y, z, 2.1)
-    ring_m += box(xi - 1.8, xi - 1.0, 68.0, y - 4.0, z - 2.5, z + 2.5)
-    p["pe_ring"] = ring_m
-    p["w_pe_barrel"] = cyl_y(xi - 1.9, 62.0, 68.0, z, 2.4)
-    to_out = [(xi - 1.9, 62.0, z - 1.5), (165.0, 54.0, 305.0), (162.0, 50.0, 292.0), (154.0, 54.0, 285.0), (148.0, 58.0, 291.0), (153.0, 59.5, LID_IN - t.CONNS["outlet_nema515"][4])]
-    to_in = [(xi - 1.9, 62.0, z + 1.5), (163.0, 56.0, 311.0), (162.5, 40.0, 313.0), (160.0, 32.0, 313.0), (152.5, 26.0, LID_IN - 24.0)]      # to the PE lug behind the body (6100-3, pcb rev Q)      # to the PE joint (+y end)      # inlet PE flag: tab 10.9 mm +x of the L/N row ⚠️ scaled, exits +y beside the body      # PE flag FASTON, sideways
+    # PE: the splice barrel is the PE ring's barrel on the front plate's bare stud BOND_PLATE["F"] (was under the +y top screw until 2026-12-04)
+    (sx, sy, z), _ = BE["pe_ring_F1"]
+    to_out = [(sx, sy, z - 1.5), (166.0, 56.0, 314.0), (164.0, 52.0, 300.0), (162.0, 50.0, 292.0), (154.0, 54.0, 285.0), (148.0, 58.0, 291.0), (153.0, 59.5, LID_IN - t.CONNS["outlet_nema515"][4])]
+    to_in = [(sx, sy, z + 1.5), (167.0, 52.0, 322.0), (163.0, 40.0, 316.0), (160.0, 32.0, 313.0), (152.5, 26.0, LID_IN - 24.0)]      # to the PE lug behind the body (6100-3, pcb rev Q)      # to the PE joint (+y end)      # inlet PE flag: tab 10.9 mm +x of the L/N row ⚠️ scaled, exits +y beside the body      # PE flag FASTON, sideways
     rec("A3", "PE: inlet -> chassis lug", wire("w_a3_pe_in", to_in, 1.45), lid=True)
     rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True)
-    to_bond = [(xi - 1.9, 64.5, z + 4.0), (169.0, 66.0, 326.0), (t.LID_BOND[0], t.LID_BOND[1] + 3.5, LID_IN - 2.5)]   # short: stud beside the PE lug corner
+    to_bond = [(sx, sy + 2.5, z + 4.0), (170.0, 66.0, 333.0), (t.LID_BOND[0], t.LID_BOND[1] + 3.5, LID_IN - 2.5)]   # short: lid stud beside the PE stud
     rec("A3", "PE: lid bond (splice -> lid flush stud ring)", wire("w_a3_pe_lid", to_bond, 1.45), lid=True)
-    pts = [(151.0, 53.0, 285.0), (160.0, 58.0, 300.0), (164.0, 60.0, 311.0), (xi - 1.9, 62.0, z - 3.5)]      # into the splice's -y end, below pe_out      # above the light pipe (z 305), y 67 beside the other PE ends
+    pts = [(151.0, 53.0, 285.0), (160.0, 56.0, 300.0), (166.0, 57.0, 313.0), (sx, sy, z - 3.5)]      # into the splice's -y end, below pe_out      # above the light pipe (z 305), y 67 beside the other PE ends
     rec("A1", "charger PE: A1 bundle breakout -> PE splice (in-pack, no loop)", wire("w_a1_pe", pts, 1.3))
+    # PE bond jumpers, 18 AWG green/yellow, ring both ends (hard rule 15): body B front stud -> front PE stud; body A / B rear studs -> rear plate studs
+    e0, e1 = BE["pe_ring_BF"][0], BE["pe_ring_F2"][0]
+    pts = [e0, (150.0, 82.2, 297.0), (165.5, 82.4, 298.0), (169.0, 82.4, 302.5), (171.2, 81.5, 306.5), (171.6, 79.0, 310.5), e1]   # along the wall band (y 79-85.4), under the lid nuts
+    rec("A3", "PE bond: body B front clinch-nut screw -> front-plate PE stud", wire("w_pe_bf", pts, rb(1, "18")))
+    for nm, sg, r0, r1 in (("w_pe_la", -1, "pe_ring_AR", "pe_ring_RA2"), ("w_pe_lb", 1, "pe_ring_BR", "pe_ring_RB")):
+        e0, e1 = BE[r0][0], BE[r1][0]
+        pts = [e0, (-145.0, sg * 82.2, 296.5), (-157.0, sg * 82.2, 297.5), (-162.3, sg * 79.0, 300.0), (-162.4, sg * 70.0, 302.0), (-162.4, sg * 58.0, 307.0), e1]
+        # wall band, then behind the flex tail (x >= -159.1) along the rear plate face, under the top body tabs (|y| >= 72.8, z >= 306.3)
+        rec("A3", f"PE bond: body {'A' if sg < 0 else 'B'} rear clinch-nut screw -> rear-plate {'-y' if sg < 0 else '+y'} stud", wire(nm, pts, rb(1, "18")))
     if solids:
         import ties17
         p.update(ties17.solids())

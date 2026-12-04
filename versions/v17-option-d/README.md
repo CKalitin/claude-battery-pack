@@ -74,12 +74,13 @@ Shell first: body halves, rear plate. Then top-down:
 6. **2151 fuses** (30 A, 50 A). 7. **Node-A nut** with the GND ring. 8. **5191 + MRBF 250 A**, M10 nut.
 9. **Deck 2 module** (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7). Lower, feeding P1a's free FASTON up through the relay opening; 4 nylon M4 from above. Then P1a on relay 30, and the relay coil receptacles on 85 / 86 (they can't go on after the flex tail is down: it has 2.6 mm slack).
 10. **Fan**: 80 × 80 × 15, held against the rear wall; 4 thread-forming fan screws from OUTSIDE (the charger is 24 mm away inside).
+10b. **Rear PE bonds** (before the charger and inverter leads close the access): rear plate flush nuts (y ±49, z 324): ring(s), internal-tooth washer, M4 button head (−y: IMD chassis ring (H2b, its BMS end is already on H201) + body-A jumper, M4 × 5; +y: body-B jumper, M4 × 4), 2.5 mm hex driver. Other ends on the wall clinch nuts (body A x −120, body B x −124): ring, internal-tooth washer, M3 × 4 button head, 2 mm hex driver.
 11. Untape the flex tail, lay it down beside the fan and plug it into the BMS (J1). BMS board on its four 45 mm posts (fitted with deck 2): H201 metal with the chassis ring, all four on nylon posts; H202–H204 **nylon M3 × 8, no washer**, H201 ISO 7380 M3 × 8 with the chassis ring.
 12. **Charger leads:** P1b on relay 87 and its lug on the 2151 charger stud; P2 lug on node B (bottom).
 13. **Inverter leads:** P3 lug then the LOAD+ ring on the 2151 inverter stud, nut; P4 lug on node B (top), nut. P1b, P3 and GND lie on the deck-2 shelf: one tie every 50 mm through the hole pairs, heads up.
-14. **Signal harness:** J2–J8, shunt pair, relay coil, taps, chassis ring on the rear −y top screw, LED link, antenna; bundle ties.
+14. **Signal harness:** J2–J8, shunt pair, relay coil, taps, LED link, antenna; bundle ties (the chassis ring went on in 10b).
 15. **Z-strap** (service disconnect) with the B+ ring under its top nut.
-16. **PE lug** on the front +y top screw.
+16. **Front PE:** on the front-plate PE stud (y 75, z 324), the PE ring (single lead from the PE splice) then the body-B jumper's ring, internal-tooth washer, nyloc; the jumper's other ring on the body B front clinch nut (x 132) with an M3 × 4 button head. Bench bond test (docs/enclosure.md).
 17. **Lid:** wire inlet, outlet, PE and button beside the pack (150 mm loops), close.
 
 ## Before you plug anything
@@ -126,7 +127,7 @@ Single loads: inverting 400 W 10.6 K, charging 8.7 K. Chosen: Ø6.1 (web 1.68 mm
 - ⚠️ BMS board spans 205 mm on 4 posts: 39 Hz first mode (pcb, hand calc), 4 mm at mid-span for a 10 N press against an 8 mm gap.
 - ⚠️ Deck 2: rear posts moved in for the fan; FE 0.61 mm at 5 g, 55 Hz (docs/structure.md), assumed masses.
 - ⚠️ Fan: exact part not chosen; CN100 power and fan-lock behaviour unread. Flex: 2.6 mm slack can bow onto the rear plate (MB-16). LED 2×2 plug 1.3 mm from the unfused B+ header (D55). Side bumpers, fan screws, tape: parts not chosen.
-- Lid bond: SCS PEM FH-M3-10 flush stud at (167.5, 60) (capped during coating), star washer, ring, nyloc; green/yellow lead (with the 150 mm loop) to the single PE splice beside the PE lug; one 18 AWG lead from the splice to the lug ring (TE 2-34108-2). Bench bond test (docs/lid-parts.md, M2′).
+- **PE through powder coat (2026-12-04, hard rule 15):** every coated part has its own SCS PEM part, pressed before coat and capped: front plate FH-M4-12 stud (the PE lug), rear plate F-M4-2 flush nuts × 2, body B S-M3-0 clinch nuts × 2, body A S-M3-0 × 1, lid FH-M3-10 stud at (167.5, 60). Rings + internal-tooth washer + nyloc (stud) or button head (nuts) on bare threads; three short 18 AWG green/yellow jumpers (B front → front stud; A rear → rear −y; B rear → rear +y) make one bonded path to every panel; the rear plate links the halves. No screw through coat carries earth. Path, SCS rules and bench test: docs/enclosure.md.
 - ⚠️ Tight wires: many CAD runs bend below the 3 × OD rule (per-run numbers: `cad/wire_router.py` log). The LED, A2, LOAD+ and P2 leads are the worst. They are short leads between fixed connectors; add slack on the bench and check the bend by hand.
 - ⚠️ End plate yields locally at EVE's 30 kN; .375 plates not adopted (a cascade; the miss is 12 % peak).
 

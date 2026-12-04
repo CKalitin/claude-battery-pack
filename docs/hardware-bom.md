@@ -2,7 +2,7 @@
 
 **What this is:** the orderable list of every small part the build needs that SendCutSend, the harness vendor, the board houses and the catalog lines in [bom.md](bom.md) §2 don't already cover. **Nothing here is bought. Quotes only.** Chris places every order.
 
-**Grand total: ≈ USD 257** (256.77): 66.24 of spare fuses + 190.53 of hardware and consumables. Of that, 43.60 is estimated (⚠️ "est.": J5, M6, S9, C2, C7, C9); the rest are prices read on 2026-12-03. Shipping to Canada is not included: three main suppliers (Bolt Depot, DigiKey, McMaster) plus Fisheries Supply for the fuses.
+**Grand total: ≈ USD 257** (257.36; +0.59 for the PE bond hardware, 2026-12-04): 66.24 of spare fuses + 191.12 of hardware and consumables. Of that, 43.60 is estimated (⚠️ "est.": J5, M6, S9, C2, C7, C9); the rest are prices read on 2026-12-03. Shipping to Canada is not included: three main suppliers (Bolt Depot, DigiKey, McMaster) plus Fisheries Supply for the fuses.
 
 | Section | USD |
 |---|---|
@@ -10,9 +10,9 @@
 | Power-joint hardware | 23.73 |
 | Module | 21.51 |
 | Decks, bay, BMS, converters | 31.26 |
-| Shell, lid, front | 9.35 |
+| Shell, lid, front | 9.94 |
 | Bench consumables | 104.68 |
-| **Total** | **256.77** |
+| **Total** | **257.36** |
 
 **Review applied (`~/reviews/review-hwbom.md`, independent, 3 Dec):** 4 MAJOR, 9 MINOR, all taken.
 - **M1 inlet hardware (MB-23, inside-mount 6100-3):** added S10 ISO 7380 M3 × 10 (2, buy 4), S11 DIN 127 M3 split washer (2, buy 4), S12 DIN 934 M3 nut (2, buy 4). The old D9 (M3 × 10, "need 3 buy 5" in the brief) is split: the inlet's 2 are S10, and H201 became M3 × 8 under m10 (D9).
@@ -35,7 +35,7 @@
 **Already bought elsewhere, not counted here:**
 - bom.md §2: P7 Blue Sea 5191, P8 Blue Sea 2151, P9 the three in-pack MRBF fuses, P11 SB175 housing and contacts, P13 lid parts (snap-in), P19 M6 316 rod (2 m, Zoro), P20–P22 bumpers and edge trim.
 - Supplied with the cells or blocks: the Docan M6 terminal nuts (one per stud), and the Blue Sea stud nuts on the 5191 and 2151 (fuse tabs, strap-top nut, B+, LOAD+ and charger/inverter rings).
-- SCS parts: clinch nuts (S-M3-0) and the PEM FH-M3-10 flush stud.
+- SCS parts: clinch nuts (S-M3-0), the PEM FH-M3-10 lid stud, the FH-M4-12 front PE stud, two F-M4-2 flush nuts in the rear plate and three more S-M3-0 for the wall PE bonds (2026-12-04).
 - Harness vendor (harnesses.md W1): every ring, lug, ferrule, FASTON, boot and harness heat shrink, including the B+ / LOAD+ / GND / chassis rings.
 - BMS board fuses F201/F202: pcb's board BOM.
 
@@ -88,7 +88,7 @@
 | D2 | Pan head M4 × 12, nylon | nylon 6/6, Phillips | bay standoffs bottom 5 + deck-2 posts bottom 4 (nylon chosen, audit m3) | 9 | 11 | 0.22 each | 2.42 | [Bolt Depot #21905](https://boltdepot.com/Product-Details?product=21905) |  |
 | D3 | Pan head M4 × 10, nylon | nylon 6/6, Phillips | bay top 5 + deck-2 top 4 | 9 | 11 | 0.20 each | 2.20 | [Bolt Depot #21903](https://boltdepot.com/Product-Details?product=21903) |  |
 | D4 | Hex standoff M4 F-F 50 mm, nylon | Davies SH1003-J, nylon + brass insert, 8 AF | deck-2 posts | 4 | 5 | 0.99 each (5+) | 4.97 | [DigiKey](https://www.digikey.com/en/products/detail/davies-molding-llc/SH1003-J/9918923) |  |
-| D5 | Flat washer M4 | DIN 125, A2, 0.8 thick | deck-2 posts 2 each (8) + plate screws 12 + PE/IMD 2 | 22 | 27 | 0.05 each | 1.35 | [Bolt Depot #4514](https://boltdepot.com/Product-Details?product=4514) |  |
+| D5 | Flat washer M4 | DIN 125, A2, 0.8 thick | deck-2 posts 2 each (8) + plate screws 14 | 22 | 27 | 0.05 each | 1.35 | [Bolt Depot #4514](https://boltdepot.com/Product-Details?product=4514) |  |
 | D6 | Hex standoff M3 F-F 45 mm, nylon | Essentra CBTS150A, all nylon, 5.5 AF | BMS posts (H201–H204) | 4 | 5 | 1.62 each (5+) | 8.11 | [DigiKey](https://www.digikey.com/en/products/detail/essentra-components/CBTS150A/4104550) | stock 199 fine for 5 (closed); ⚠️ thread depth unread (audit m4): M3 × 8 tops (D7) need only 6.4 mm |
 | D7 | Pan head M3 × 8, nylon | Würth 97790803111 | BMS posts bottom 4 (into deck 2) + BMS top H202–H204 3 (×8 not ×10, review m10: 6.4 mm into the post; D8 merged here) | 7 | 9 | 0.26 each | 2.34 | [DigiKey](https://www.digikey.com/en/products/detail/würth-elektronik/97790803111/10056388) |  |
 | D9 | Button head M3 × 8 | ISO 7380, A2 | BMS H201 (metal, with the chassis ring; ×8 not ×10, review m10: 7.2 mm into the post) | 1 | 2 | 0.06 each | 0.12 | [Bolt Depot #7219](https://boltdepot.com/Product-Details?product=7219) |  |
@@ -102,9 +102,9 @@
 
 | # | Item | Spec | Used at | Need | Buy | Unit (USD) | Line (USD) | Supplier | |
 |---|---|---|---|---|---|---|---|---|---|
-| S1 | Button head M4 × 6 | ISO 7380, A2 | front + rear plates into the tapped body tabs (×6 not ×8: 3.175 + 0.8 + 1.6 = 5.6, so 0.4 past; ×8 poked 2.4 mm inside, review m9) | 12 | 14 | 0.08 each | 1.12 | [Bolt Depot #6620](https://boltdepot.com/Product-Details?product=6620) |  |
-| S2 | Hex nut M4 | DIN 934, A2 | PE stack + IMD stack | 2 | 4 | 0.07 each | 0.28 | [Bolt Depot #4774](https://boltdepot.com/Product-Details?product=4774) |  |
-| S3 | External-tooth lock washer M4 | DIN 6797 A, A2 | PE lug (front +y top) + IMD ring (rear −y top): one on the tab's inner face + one under each button head, so the coated plate bonds too (review M4) | 4 | 6 | 0.06 each | 0.36 | [Bolt Depot #7120](https://boltdepot.com/Product-Details?product=7120) |  |
+| S1 | Button head M4 × 6 | ISO 7380, A2 | front + rear plates into the tapped body tabs, all 14 (×6 not ×8: 3.175 + 0.8 + 1.6 = 5.6, so 0.4 past; ×8 poked 2.4 mm inside, review m9). The former PE / IMD screws are plain since the PE bond studs (2026-12-04) | 14 | 16 | 0.08 each | 1.28 | [Bolt Depot #6620](https://boltdepot.com/Product-Details?product=6620) |  |
+| S2 | Nylon-insert lock nut M4 | DIN 985, A2, AF 7, m 5.0 (as modelled) | the front-plate PE stud (SCS FH-M4-12), on the internal-tooth washer over the rings (2026-12-04) | 1 | 2 | 0.08 est. each | 0.16 | Bolt Depot, DIN 985 M4 A2 | ⚠️ price and item number not read |
+| S3 | Internal-tooth lock washer M4 | DIN 6797 J, A2, 8.0 OD × 0.5 | the front PE stud (under the nyloc) + the 2 rear-plate flush-nut screws (under the head): bites bare ring and nut / head, never powder coat (hard rule 15; the old external-tooth washers through coat are gone, 2026-12-04) | 3 | 5 | 0.06 est. each | 0.30 | Bolt Depot, DIN 6797 J M4 A2 | ⚠️ price and item number not read |
 | S4 | Button head M3 × 6 | ISO 7380, A2 | lid to body clinch nuts | 6 | 8 | 0.06 each | 0.48 | [Bolt Depot #7218](https://boltdepot.com/Product-Details?product=7218) |  |
 | S5 | Flat washer M3 | DIN 125, A2 | lid screws (Ø4.5 float holes) | 6 | 8 | 0.05 each | 0.40 | [Bolt Depot #4513](https://boltdepot.com/Product-Details?product=4513) |  |
 | S6 | Button head M3 × 12 | ISO 7380, A2 | LED board through diffuser into the standoffs | 4 | 6 | 0.07 each | 0.42 | [Bolt Depot #7221](https://boltdepot.com/Product-Details?product=7221) |  |
@@ -114,7 +114,10 @@
 | S10 | Button head M3 × 10 | ISO 7380, A2 | Schurter 6100-3 inlet flange, inside mount (MB-23, README step 17): 1.6 lid + 2.5 flange + 0.8 washer + 2.4 nut = 7.3 → 2.7 past (5.4 pitches) | 2 | 4 | 0.06 each | 0.24 | [Bolt Depot #7220](https://boltdepot.com/Product-Details?product=7220) |  |
 | S11 | Split lock washer M3 | DIN 127, A2 | 6100-3 inlet nuts (Schurter's hardware stack, 0.4 N·m) | 2 | 4 | 0.07 each | 0.28 | [Bolt Depot #4810](https://boltdepot.com/Product-Details?product=4810) |  |
 | S12 | Hex nut M3 | DIN 934, A2, 5.5 AF | 6100-3 inlet | 2 | 4 | 0.07 each | 0.28 | [Bolt Depot #4773](https://boltdepot.com/Product-Details?product=4773) |  |
-| S13 | Button head M4 × 14 | ISO 7380, A2 | PE stack + IMD stack (×14 not ×12: the second star washer, S3, adds 0.5–1.0 mm; ×12 left 0.9 mm past the nut) | 2 | 4 | 0.10 each | 0.40 | [Bolt Depot #18788](https://boltdepot.com/Product-Details?product=18788) |  |
+| ~~S13~~ | ~~Button head M4 × 14~~ | — | **dropped 2026-12-04:** the PE lug and IMD ring moved from plate screws to bare PE bond studs; those two screws are S1 now | 0 | 0 | — | 0.00 | — |  |
+| S14 | Button head M3 × 4 | ISO 7380, A2 (dk 5.7, k 1.65) | wall PE bonds: into the S-M3-0 clinch nuts (body B ×2, body A ×1) through internal-tooth washer + ring; tip 0.3 mm inside the outer face, 2.8 mm engagement | 3 | 5 | 0.08 est. each | 0.40 | McMaster / Bolt Depot ISO 7380 M3 × 4 | ⚠️ stock and price not read; ×5 pokes 0.7 mm into the 0.8 mm lid-skirt gap, don't substitute |
+| S16 | Button head M4 × 5 and M4 × 4 | ISO 7380, A2 (dk 7.6, k 2.2) | rear-plate PE bonds into the SCS F-M4-2 flush nuts: −y (2 rings) × 5, +y (1 ring) × 4; tips 0.3 / 0.5 inside the outer face | 1 + 1 | 2 + 2 | 0.09 est. each | 0.36 | Bolt Depot ISO 7380 M4 | ⚠️ stock and price not read; don't substitute longer (pokes out of the rear face) |
+| S15 | Internal-tooth lock washer M3 | DIN 6797 J, A2, 6.0 OD × 0.4 | wall PE bonds, under the M3 × 4 heads | 3 | 5 | 0.05 each | 0.25 | [Bolt Depot #7128](https://boltdepot.com/Product-Details?product=7128) | same part as D14 |
 
 ### Bench consumables
 
@@ -172,9 +175,11 @@
 | Charger feet (M3 × 14 + nyloc) | D11 (× 16, stock), D12 |
 | Charger side (M3 × 5, 2 in the model; §3a says 4) | D10 |
 | Relay bracket (M4 × 12 + nyloc) | M7, D13 |
-| PE / IMD stacks (now M4 × 14 + 2 stars + DIN 934, 2) | S13, S3, S2, D5 |
+| Front PE bond stud (SCS FH-M4-12: rings + DIN 6797 J + DIN 985 nyloc) | stud = SCS; S3, S2 |
+| Rear PE bond flush nuts (SCS F-M4-2, 2: rings + DIN 6797 J + M4 × 5 / × 4) | nut = SCS; S3, S16 |
+| PE bond wall nuts (SCS S-M3-0, 3: ring + DIN 6797 J M3 + M3 × 4) | nut = SCS; S14, S15 |
 | Lid to body (M3 × 6 + washer, 6) | S4, S5 |
-| Front / rear plates (now M4 × 6 + washer, 12) | S1, D5 |
+| Front / rear plates (now M4 × 6 + washer, 14) | S1, D5 |
 | Lid PE bond (FH-M3-10 + internal-tooth + nyloc) | stud = SCS; D14, D12 |
 | LED board (M3 × 12, 4) | S6, S8 (spacers) |
 | LED standoffs (M3 M-F 10, 4) | S7 |

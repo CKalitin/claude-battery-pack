@@ -181,3 +181,7 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 - Inlet: **Schurter 6100-3, 3-144-633**, rear (inside) mounted, solder terminals, UL/CSA 15 A / 250 VAC, $2.73 (DigiKey, 70 in stock). Cut-out 28.5 × 21 (+0.3), 2 × Ø4.0 holes at 40 mm pitch along y, Schurter M3 × 10 button + spring washer + nut, 0.4 N·m.
 - The harness vendor builds and hipots the whole C15 + C17 lid harness. The 6162.0005 snap-in and the "Chris solders" steps are superseded.
 - Review: docs/reviews/review-rearinlet-2026-12-03.md. Open minor: no drip seal round the inlet face (a silicone bead if used outdoors).
+
+## PE bonding of the whole shell (2026-12-04)
+- The lid stud stays at **(167.5, 60)**; its hole is now drawn at SCS's H for FH-M3-10, **.121″ (3.07 mm)**, read from SCS's hardware catalog popup on 2026-12-04 (was 3.0 ⚠️ from memory). K = N = .250″ (6.35) ✓ as the flats check used.
+- The PE splice is now the PE ring's barrel on the **front-plate PE stud (FH-M4-12 at y 75, z 324)**, no longer under the +y top screw. Plates have their own studs, the body halves clinch nuts, linked by jumpers: docs/enclosure.md, "Protective earth through powder coat: bonded design".

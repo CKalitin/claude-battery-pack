@@ -161,6 +161,9 @@ def body_flat(side):
                 holes.append((xb, s0(y), 4.5))
     for x in t.LID_SCREW_X:
         holes.append((x, u.s_of(len(oml) - 3, t.LID_SCREW_Z - t.ZS - t.CNR), 4.30))   # SCS S-M3-0 hole 4.27-4.34
+    for (s_, x, z) in t.BOND_BODY.values():                                   # PE bond clinch nuts S-M3-0 (SCS H .168)
+        if s_ == side:
+            holes.append((x, u.s_of(len(oml) - 3, z - t.ZS - t.CNR), t.S_M3_H))
     from shapely.geometry import Polygon as _P, box as _b
     s_lb = u.bends()[-1][0]                                          # lip bend (last)
     op = _P(outline)
@@ -187,7 +190,7 @@ def lid_flat():
         g = 0.15 if ax in ("s", "r") else 0.5
         slots.append(rect(x - sx / 2 - g, x + sx / 2 + g, s_top(y - sy / 2 - g), s_top(y + sy / 2 + g)))
         holes += [(hx, s_top(hy), 4.0 if ax == "r" else 4.30) for (hx, hy) in t.conn_holes(cc)]
-    holes.append((t.LID_BOND[0], s_top(t.LID_BOND[1]), 3.0))                       # FH-M3 flush stud ⚠️ hole per PEM
+    holes.append((t.LID_BOND[0], s_top(t.LID_BOND[1]), t.FH_M3_H))                 # FH-M3 flush stud, SCS H .121 in
     slots.append(rect(t.SB_C[0] - t.SB_HOUS[0] / 2 - 1, t.SB_C[0] + t.SB_HOUS[0] / 2 + 1, s_top(t.SB_C[1] - t.SB_HOUS[1] / 2 - 1), s_top(t.SB_C[1] + t.SB_HOUS[1] / 2 + 1)))
     for x in t.LID_SCREW_X:
         holes.append((x, u.s_of(0, t.LID_SCREW_Z - t.SEAM_Z), 4.5))
@@ -261,6 +264,58 @@ def copper_flats(lines):
     rise_out = t.Z_P1 - t.Z_BB
     lines.append(f"  copper pack Z joggle height {rise_out:.1f} mm {'OK' if 12.9 <= rise_out <= 95 else 'FAIL'}; riser flange pos {130 - 103:.0f}, neg {147.5 - 115:.0f} mm")
 
+# ---------------- SCS PEM hardware placement (hard rule 15 bonds; SCS hardware catalog popups read 2026-12-04) ----------------
+HW = {"FH-M3-10": (t.FH_M3_H, t.FH_M3_K, 0.312 * 25.4), "FH-M4": (t.FH_M4_H, t.FH_M4_K, 0.364 * 25.4), "S-M3-0": (t.S_M3_H, t.S_M3_K, t.S_M3_M), "F-M4-2": (t.F_M4_H, t.F_M4_K, t.F_M4_M)}   # H hole, K = N, M same-SKU pitch
+HW_PARTS = ("lid", "body_half_A", "body_half_B", "plate_front", "plate_rear")
+def _segs(msp, layer):
+    import numpy as np
+    out = []
+    for e in msp:
+        if e.dxf.layer.upper() != layer or e.dxftype() == "CIRCLE":
+            continue
+        try:
+            pts = [(v.x, v.y) for v in ezdxf.path.make_path(e).flattening(0.05)]
+        except Exception:
+            continue
+        out += list(zip(pts[:-1], pts[1:]))
+    return np.array(out, float).reshape(-1, 2, 2)
+def _dseg(p, S):
+    import numpy as np
+    if not len(S): return 99.0
+    a, b_ = S[:, 0], S[:, 1]; d = b_ - a; tt = np.clip(((p - a) * d).sum(1) / np.maximum((d * d).sum(1), 1e-12), 0, 1)
+    return float(np.linalg.norm(a + tt[:, None] * d - p, axis=1).min())
+def hw_check(name, plant=()):
+    """Every SCS PEM stud hole in a flat (identified by its SCS hole size H) vs SCS K (C/L to any cut edge: outline, cut-outs, other holes),
+    N (C/L to the edge of the bend-allowance area = bend line - BA90/2, conservative) and M (same SKU). Source: SCS hardware catalog popups
+    FH-M3-10 / FH-M4-10 / S-M3-0 / F-M4-2, read 2026-12-04 (S-M3-0 also covers the lid-screw clinch nuts in the walls). Positive control: hardware_rules() plants a Ø3 hole 5 mm from the first stud and must FAIL."""
+    import numpy as np
+    msp = ezdxf.readfile(os.path.join(OUT, name + ".dxf")).modelspace()
+    circ = [(np.array([e.dxf.center.x, e.dxf.center.y]), e.dxf.radius) for e in msp if e.dxftype() == "CIRCLE" and e.dxf.layer.upper() == "CUT"] + list(plant)
+    cut, bend = _segs(msp, "CUT"), _segs(msp, "BEND")
+    out, ok = [], True
+    for sku, (H, K, M) in HW.items():
+        studs = [(c, r) for c, r in circ if abs(2 * r - H) < 0.02]
+        for c, r in studs:
+            dc = min([np.linalg.norm(c - c2) - r2 for c2, r2 in circ if np.linalg.norm(c - c2) > 1e-6] + [_dseg(c, cut)])
+            db = _dseg(c, bend) - BA(math.pi / 2) / 2
+            dm = min([np.linalg.norm(c - c2) for c2, r2 in studs if np.linalg.norm(c - c2) > 1e-6] + [99.0])
+            good = dc >= K - 0.01 and db >= K - 0.01 and dm >= M - 0.01
+            ok &= good
+            out.append(f"  {name} {sku} stud at ({c[0]:.1f}, {c[1]:.1f}): to cut edge {dc:.2f} (K {K:.2f}), to bend area {db:.2f} (N {K:.2f}), same SKU {dm:.1f} (M {M:.2f}) {'OK' if good else 'FAIL'}")
+    return out, ok
+def hardware_rules():
+    import numpy as np
+    out, n = ["--- SCS PEM hardware placement (K edge / N bend / M pitch; PE bond studs and clinch nuts, hard rule 15)"], 0
+    for nm in HW_PARTS:
+        o, ok = hw_check(nm); out += o; n += len(o)
+    exp = {"lid": 1, "body_half_A": 1 + 3, "body_half_B": 2 + 3, "plate_front": 1, "plate_rear": 2}      # bodies: bond nuts + 3 lid-screw clinch nuts each
+    msp = ezdxf.readfile(os.path.join(OUT, "plate_front.dxf")).modelspace()
+    c0 = next(np.array([e.dxf.center.x, e.dxf.center.y]) for e in msp if e.dxftype() == "CIRCLE" and abs(2 * e.dxf.radius - t.FH_M4_H) < 0.02)
+    o, okp = hw_check("plate_front", plant=[(c0 + np.array([5.0, 0.0]), 1.5)])
+    out.append(f"  positive control: Ø3 hole planted 5 mm from the front PE stud -> {'rejected (expected)' if not okp else 'accepted: CHECK BROKEN, FAIL'}")
+    out.append(f"  stud count {n} (expected {sum(exp.values())}: lid stud 1, A 1 + 3 lid nuts, B 2 + 3, front 1, rear 2) {'OK' if n == sum(exp.values()) else 'FAIL'}")
+    return out
+
 # least web (hole to hole, hole to edge) and break-outs, measured on the 2D sections (review pass 2, N3: a hole broke out of deck 2 and no check saw it)
 WEB = {"g10x": 1.9, "g10": 1.6, "cu": 2.0, "al": 1.55, "acr": 1.5}
 KIND = {"deck1": "g10x", "deck2": "g10", "g10_bay": "g10", "g10_floor": "g10", "bus_mod_pos": "cu", "bus_mod_neg": "cu", "bus_mod_in": "cu", "bus_A": "cu", "bus_B": "cu", "bus_C": "cu",
@@ -292,25 +347,13 @@ def v17():
     u, holes, slots = lid_flat()
     check("lid", u, [(x, s, d) for x, s, d in holes], lines, slots)
     lines.append(f"  lid U-channel 2:1: base {u.flats[3]:.0f} vs 2 x leg {2 * t.LID_H:.0f} {'OK' if u.flats[3] >= 2 * t.LID_H else 'FAIL'}")
-    from shapely.geometry import Point as _Pt, Polygon as _Pg
-    _m = ezdxf.readfile(os.path.join(OUT, "lid.dxf")).modelspace()
-    from shapely.geometry import LineString as _Ls
-    _pl = [_Pg([(v[0], v[1]) for v in e.get_points("xy")]) for e in _m if e.dxftype() == "LWPOLYLINE" and e.dxf.layer == "CUT"]
-    _outline, _cuts = _pl[0], _pl[1:]
-    _hw = [(e.dxf.center.x, e.dxf.center.y) for e in _m if e.dxftype() == "CIRCLE" and abs(2 * e.dxf.radius - 3.0) < 0.05]
-    _cuts += [_Pt(e.dxf.center.x, e.dxf.center.y).buffer(e.dxf.radius) for e in _m if e.dxftype() == "CIRCLE" and abs(2 * e.dxf.radius - 3.0) >= 0.05]   # round holes too (lid review 3 m2)
-    _bl = [_Ls([(e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y)]) for e in _m if e.dxftype() == "LINE" and e.dxf.layer.upper() == "BEND"]
-    for _c in _hw:
-        _dc = min((_Pt(_c).distance(q) for q in _cuts), default=99); _de = _Pt(_c).distance(_outline.exterior); _db = min((_Pt(_c).distance(l) for l in _bl), default=99)
-        _ok = min(_dc, _de, _db) >= 6.35
-        lines.append(f"  lid hardware (FH-M3 stud) at ({_c[0]:.1f}, {_c[1]:.1f}): to cut-outs {_dc:.2f}, edge {_de:.2f}, bend line {_db:.2f} mm (SCS >= 6.35) {'OK' if _ok else 'FAIL'}")
-
     copper_flats(lines)
     p = t.build(harness=False)
     from_solid("plate_front", p["plate_front"], "x"); from_solid("plate_rear", p["plate_rear"], "x")
     from_solid("module_endplate", p["module_endplates"].solids()[0], "x", qty=2)
     from_solid("diffuser_f", p["diffuser_f"], "x")
     from_solid("pipe_f", p["pipe_f"], "z")
+    lines += hardware_rules()
     chg_bracket_flat(lines)
     for n in ("deck1", "deck2", "g10_bay", "g10_floor"):
         from_solid(n, p[n], "z")
