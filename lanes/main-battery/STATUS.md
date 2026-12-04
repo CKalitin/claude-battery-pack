@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: PE bonding D58: re-review 1 major (no torque tool reaches the bond screws) -> fit them on the empty shell at step 0; fix helper running
+Current task: overnight (Chris: required only): harness re-quote (pcb finalising C04/C07/C09/C16/C17; then NextPCB resubmit + PCBWay quote); PE bond fix (critical path for C17)
 Blockers: none (waiting: TRC tracking #WEB54563, Docan tracking)
 Next step: PE bond fix helper (review-pebond2: tool access at step 0, lid stud torque, check hardening, screws, splice ring) -> fresh review -> pcb lengths + SCS re-quote
 Last result: PE bonds on capped SCS hardware for plates + body halves, full run CLEAN
