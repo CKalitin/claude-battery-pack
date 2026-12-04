@@ -1,11 +1,12 @@
-# Cable assemblies for NextPCB (rev R, 2026-12-03)
+# Cable assemblies for NextPCB (rev S, 2026-12-04)
 
-**Budget quote only: no length is final.** Status: 0 ready, 14 provisional, 2 blocked (C10, C11), C01 not ordered.
+**Rev S: C04, C07, C09, C16, C17 RELEASED for quotation** (exact maker MPNs, `quote/harness-quote-S.zip`); the rest stay budget-only. Status: 5 ready, 9 provisional, 2 blocked (C10, C11), C01 not ordered.
 
 - `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
   - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
+  - `python make_sheets.py --budget --quote`: also writes `quote/harness-quote-<REV>.zip` (RELEASED cables only: sheets, their BOM, `quote/README-quote.md`); refused unless every RELEASED cable passes chk_release.
   - `python make_sheets.py`: release bundle; refused (exit 2) while any cable is PROV, OPEN, BLOCKED or unverified.
-  - Every run first plants one fault per check and proves it fires (selftest), then runs the checks; any failure stops the run (exit 1). Checks: terminal fit (AWG, insulation OD, solid vs stranded, mixed-gauge splices; both ends), current vs wire and terminal, one tolerance per wire (a note that disagrees with the Length column fails), W3 on the unfused taps, minimum length vs route, ring hole vs stud, FASTON receptacle size vs the part's tab (cited per tab), receptacle orientation (straight / 90° flag) vs what the model route demands (ROUTE_SRC, cited), flag receptacles on one part clear each other (TE C-520128 body + funnel + 25 mm of lead, both handednesses, ≥ 1 mm), summary text vs wire data (every length, flag direction and ring wire count stated in a cable's ends, notes or its row in the table below must match the wire data; superseded phrases and a README rev/status line that disagree with the code fail), mains wire >= 300 V + HIPOT note + LV separation, customer-solder ends (stripped+tinned: cited strip length, CHRIS AT … ASSEMBLY note, loose-parts lines, no vendor joint or pull test claimed), upload gate.
+  - Every run first plants one fault per check and proves it fires (selftest), then runs the checks; any failure stops the run (exit 1). Checks: terminal fit (AWG, insulation OD, solid vs stranded, mixed-gauge splices; both ends), current vs wire and terminal, one tolerance per wire (a note that disagrees with the Length column fails), W3 on the unfused taps, minimum length vs route, ring hole vs stud, FASTON receptacle size vs the part's tab (cited per tab), receptacle orientation (straight / 90° flag) vs what the model route demands (ROUTE_SRC, cited), flag receptacles on one part clear each other (TE C-520128 body + funnel + 25 mm of lead, both handednesses, ≥ 1 mm), summary text vs wire data (every length, flag direction and ring wire count stated in a cable's ends, notes or its row in the table below must match the wire data; superseded phrases and a README rev/status line that disagree with the code fail), mains wire >= 300 V + HIPOT note + LV separation, customer-solder ends (stripped+tinned: cited strip length, CHRIS AT … ASSEMBLY note, loose-parts lines, no vendor joint or pull test claimed), released cables (rev S, chk_release: a RELEASED cable must be release-ready, every wire an exact maker MPN, and no PROV / PROVISIONAL / BLOCKED / OPEN word on its sheet text, terminals, wire classes or BOM rows; planted faults: stray PROV note, PROV length, MPN-OPEN ring, class-spec wire), upload gate.
 - Every sheet carries REV, date, git short hash (+mod if uncommitted) and a hash of make_sheets.py. Bump `REV` on every change.
 - **Length datum** (on every sheet): housing mating face; ring hole centre; ferrule tip; FASTON receptacle tip; flag FASTON tab centreline; part leads as supplied (fan: where the lead leaves the body, vendor trims).
 - **Tolerance:** the Length column governs; default +10/-0. B+ 135 -0/+5, LOAD+ 110 +0/-5, AC_SENSE 150 +0/-5.
@@ -19,25 +20,37 @@
 
 main-battery tag v17-lid5 (986fb83, clean): A1 117.8 unchanged (C15 L/N 320); C17 inlet PE ends at the 6100-3 PE lug behind the body, route 47.9 → **250** (was 270 with an 11.3 straight-line gap ⚠️, now modelled). Other lid leads unchanged. Lug hole Ø ≈ 1.8 ⚠️: first-article measurement before release.
 
+## 2026-12-04 rev S: five cables released (NextPCB "Action Required", 4 Dec)
+
+NextPCB would not quote: "Supplied Parts: The specifications for the supplied parts (C04, C09) are currently incomplete" and "Drawings C07, C16, and C17 contain components that have not yet been selected". Decisions from main-battery (system owner), applied:
+- **C04**: no supplied part. J4 = Molex 39-01-2020 + 39-00-0038, Alpha Wire 3051 22 AWG red / black 130, free ends stripped 9.5 and pre-tinned. The CWT-9002 solder sleeves are Chris's step at pack assembly, not on the vendor BOM.
+- **C07**: vendor buys E-Switch PV1F240SS, hooks + solders Alpha 3051 blue / black (300) to its 2.80 × 0.50 lugs (hole 1.15, PV1 datasheet 8.27.2025 p.2), Qualtek Q5-3X-3/16-01-QB48IN-25 boot (4.75 → 1.52) 12 mm per lug.
+- **C09 kept**: the CFM-8015CF-130-301 leads end bare (CFM-80CF 09/12/2024 p.5: 300 ± 10, no connector), so it can't plug into CN100. Vendor buys the fan, trims to 110, crimps JST SXH-001T-P0.6 into XHP-3 (CN100 = JST B3B-XH-A, mating XHP + SXH-001T, NTS-400P-SPEC 2026-03-26).
+- **C16**: Alpha 3075 18 AWG (UL1015) black / white / green-yellow 270; Alpha 541401 14 AWG solid (THHN, 600 V) black / white / green tails 60; Molex 19164-0043 (L/N); G = Panduit JN418-212-DN wire joint (chart N41343BA/08: 1 × #14 + 2–6 × #18; 7,358 CM inside 1–4 mm²). Outlet stays Chris's (IDC press at lid assembly).
+- **C17 to D58 (amended, main-battery 7a3ba00)**: PE splice = **TE 35605** PIDG 12-10 M4 ring (5,180–13,100 CMA, sleeve ≤ 7.62) on the front FH-M4-12 stud, 4 × 18 AWG (inlet 250, outlet 310, lid 220, C15's w_a1_pe 110) = 6,496 CM. TE 35787 rejected: its 5.84 sleeve can't take four 2.82 insulations (6.8 bundle). Bond leads w_pe_bf 100 (M3 → M4), w_pe_la 120, w_pe_lb 120 (M3 → M3) with **Panduit PN18-6R-C** (#6, 3.5 hole, on M3) and **PN18-8R-C** (#8, M4). Rear plate rings are M3: review-pebond M2 replaced the F-M4-2 flush nuts with S-M3-0 clinch nuts. Old 5 × 18 closed-end PE splice and the jumper dropped (D58: the splice is the ring).
+- C03 (H2b) moved to D58 too: 130, M3 rings both ends (Panduit PN18-6R-C), still provisional (cable not in this release).
+- C15 PE is now w_a1_pe 110 into the TE 35605 ring; C15 stays provisional (L-com C13 wire range unread). **C15, C16 and C17 are one lid harness**: C17's splice ring also takes C15's PE lead, and its inlet-PE joint is on C15's inlet.
+- The Schurter 6100-3 lug is released for the hooked 18 AWG joint: the joint doesn't depend on the undimensioned hole (hook through ≥ 1.5, else wrap round the 3.5 × 0.8 lug).
+
 ## Decision per cable
 | ID | Cable | Decision | Status | What is missing |
 |---|---|---|---|---|
 | C01 | Shunt, J2 | **Not ordered: Chris already has the shunt harness (3 Dec, via ops)** | Dropped | - |
 | C02 | Power taps, J3 | Custom | Provisional | Lengths; M8 ring MPN |
-| C03 | Chassis, H201 | Custom (one wire, two rings) | Provisional | Length; ring MPNs |
-| C04 | GV14 coil, J4 | Adapter: J4 plug + 2 × 22 AWG, ends stripped 9.5 and tinned; Chris cuts the GV14 leads to 175 and joins them with TE CWT-9002 solder sleeves (heat gun) | Provisional | ⚠️ GV14 lead gauge (assumed 22-16 AWG); splice 80 from J4, 141 from the GV14 (v17-lid3) |
+| C03 | Chassis, H201 (H2b) | Custom (one wire, two M3 rings, Panduit PN18-6R-C), D58: H201 → rear plate −y S-M3-0 nut, 130 | Provisional | 22 AWG wire MPN; length 130 to confirm |
+| C04 | GV14 coil, J4 | Adapter: Molex 39-01-2020 + 2 × 39-00-0038, Alpha 3051 22 AWG red / black 130, ends stripped 9.5 + tinned; CWT-9002 sleeves are Chris's step (not supplied) | **Released** | - |
 | C05 | Relay + AC sense, J6 | Custom; AC_SENSE plain 22-18 AWG receptacle on C10's piggyback tab | Provisional | Lengths; fit beside 85/86; receptacle MPNs |
 | C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | Provisional | Length |
-| C07 | Lid button, J8 | Custom; leads soldered to the E-Switch PV1F240SS lugs (silver, final), heat shrink, no receptacles; switch vendor-bought or consigned | Provisional | Length; ⚠️ lug wire range unread |
+| C07 | Lid button, J8 | Vendor buys E-Switch PV1F240SS; Alpha 3051 blue / black 300 soldered to the lugs, Qualtek Q5-3X-3/16 boots | **Released** | - |
 | C08 | LED board, J5 | Custom (nearest to a standard cable: 2×2 Mini-Fit Jr both ends, 1:1) | Provisional | 140 mm (layout A) |
-| C09 | Inverter fan (80 mm, D54) | Vendor trims the fan's UL1007 26 AWG 300 mm leads to 110 and crimps XH | Provisional | Fan consigned or vendor-bought |
+| C09 | Inverter fan (80 mm, D54) | Vendor buys SameSky CFM-8015CF-130-301, trims its bare leads to 110, JST SXH-001T-P0.6 + XHP-3 | **Released** | - |
 | C10, C11 | P1a, P1b charger + | Custom; C10 carries TE 62253-2 piggyback (14-10 AWG) on relay 30 | Blocked | FASTON A rating at 20 A, relay position (review pass 10), charger terminal range |
 | C12 | P2 charger − | Custom | Provisional | Charger terminal wire range |
 | C13 | P3 inverter + | Custom, UL3321 10 AWG (OD <= 4.45 for PP45), M8 flag ring | Provisional | Length (review pass 10 wants about +25 mm) |
 | C14 | P4 inverter − | Custom | Provisional | TB1 check on the unit |
-| C15 | A1 mains in (lid harness with C17) | Custom, **one vendor-built lid harness with C17** (rev Q, Chris MB-23 A). Inlet **Schurter 3-144-633 (6100-3)**, rear-mount screw flange, solder lugs 3.5 × 0.8 (typ_6100-3.pdf 01.10.2025 p.4): **vendor buys it**, hooks, solders and boots L/N (Qualtek Q5-3X-1/4, 12 mm) and C17's inlet PE, fits the C13; hipot 1500 V AC, 20 N pull on the inlet joints ⚠️ proposed, continuity. Chris: inlet in from inside, 2 × M3 from outside, PE continuity check. All three leads in the A1 bundle: L 320 (route 117.8), N 320 (route 117.8), each incl. 150 lid loop; PE 180 in-pack, no loop (route 125.9) | Provisional | Lug hole not dimensioned (drawn 1.8, generic tab) ⚠️; wire range and strip not stated ⚠️; L-com C13 18 AWG fit; lengths pending main-battery post-merge confirmation ⚠️ |
-| C16 | A2 mains out | Custom: CN500 18 AWG stranded → Molex 19164-0043 step-down splices (L/N) / closed-end G splice (with C17 outlet PE) → 14 AWG SOLID tails 60 → Qualtek **739W-X2/45** IDC slots (Chris presses them in at lid assembly) | Provisional | Leads 270 (route 69.9, v17-lid3; last 22.2 to the −y-face splices ⚠️ not modelled); tail route 30 ⚠️; IDC insulation OD / strip unstated; Molex solid acceptance + adhesive (sales drawing unread); G splice MPN |
-| C17 | A3 earth bonds + lid PE bond (lid harness with C15) | Custom: closed-end PE splice (5 × 18 AWG) at the chassis PE lug: jumper 60 to the M4 ring on the front +y top screw; inlet PE 250 (route 47.9) **soldered and booted on the 6100-3 PE lug by the vendor** (ships with C15); outlet PE 310 (route 109.6) into C16's G splice; lid bond 230 (route 27.7) to an M3 ring on the lid flush stud (167.5, 60) | Provisional | ⚠️ jumper route ~10 est.; last 11.3 / 25.5 to the lug / G splice not modelled; splice MPN; 6100-3 PE lug ≈ 4 off the L/N row (scaled), joint envelope reused from the 1061 model |
+| C15 | A1 mains in (lid harness with C17) | Custom, **one vendor-built lid harness with C17** (rev Q, Chris MB-23 A). Inlet **Schurter 3-144-633 (6100-3)**, rear-mount screw flange, solder lugs 3.5 × 0.8 (typ_6100-3.pdf 01.10.2025 p.4): **vendor buys it**, hooks, solders and boots L/N (Qualtek Q5-3X-1/4, 12 mm) and C17's inlet PE, fits the C13; hipot 1500 V AC, 20 N pull on the inlet joints ⚠️ proposed, continuity. Chris: inlet in from inside, 2 × M3 from outside, PE continuity check. All three leads in the A1 bundle: L 320 (route 117.8), N 320 (route 117.8), each incl. 150 lid loop; PE (w_a1_pe) 110 into C17's TE 35605 splice ring, in-pack, no loop (route 55.8) | Provisional | L-com ACPWRC-C13LR wire range unread; inlet lug hole measured on first article |
+| C16 | A2 mains out | JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG 270 → Molex 19164-0043 (L/N) / Panduit JN418-212-DN (G, with C17 outlet PE) → Alpha 541401 14 AWG solid tails 60; Chris presses them into the Qualtek 739W-X2/45 | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond (lid harness with C15, D58) | TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, C15 w_a1_pe); w_pe_bf 100, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C / PN18-8R-C; Alpha 3075 green/yellow | **Released** | - |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what Zep means by "charger cables" | Not a design | — |
 | — | Antenna coax | **Buy** a U.FL pigtail ≥ 250 mm | Not a harness | — |
 | — | SB175, sense flex | Not cables | — | — |
@@ -156,16 +169,16 @@ Solder-terminal inlet 6162.0005 at (146.7, 9), outlet (147.5, 50), lid stud (167
 
 | Lead | Route (mm) | Rev M → N |
 |---|---|---|
-| C07 button (H4) | 93.8 | 300 → 300 |
+| C07 | Lid button, J8 | Vendor buys E-Switch PV1F240SS; Alpha 3051 blue / black 300 soldered to the lugs, Qualtek Q5-3X-3/16 boots | **Released** | - |
 | C15 N (A1 120.6 to the inlet +y face + 11.2 under the body ⚠️) | 131.8 | 330 → 340 |
 | C15 L (A1 120.6 + 25.2 under the body ⚠️; no breakout, no flag) | 145.8 | 380 → 350 |
 | C15 PE (bundle 76.7 + jump 6.8 ⚠️ + w_a1_pe 42.4, in-pack, no loop) | 125.9 | 170 → 180 |
-| C16 L/N/FG (A2 47.7 to the outlet underside + 22.2 to the −y-face splices ⚠️) | 69.9 | 250 → 270; solid tails 60 +0/−3 (route 30 ⚠️) |
-| C17 inlet PE (48.8 + 11.3 to the eyelet ⚠️) | 60.1 | 260 → 270 |
-| C17 outlet PE (84.1 + 25.5 to the G splice ⚠️) | 109.6 | 290 → 310 |
-| C17 lid bond, stud (167.5, 60) | 27.7 | 230 → 230 |
-| C17 splice → chassis ring | ≈ 10 ⚠️ | 60 → 60 |
-| C04 adapter (splice 80 from J4; GV14 → splice ≈ 141, cut 175 = 34 over) | 80 | 130 → 130 |
+| C16 | A2 mains out | JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG 270 → Molex 19164-0043 (L/N) / Panduit JN418-212-DN (G, with C17 outlet PE) → Alpha 541401 14 AWG solid tails 60; Chris presses them into the Qualtek 739W-X2/45 | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond (lid harness with C15, D58) | TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, C15 w_a1_pe); w_pe_bf 100, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C / PN18-8R-C; Alpha 3075 green/yellow | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond (lid harness with C15, D58) | TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, C15 w_a1_pe); w_pe_bf 100, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C / PN18-8R-C; Alpha 3075 green/yellow | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond (lid harness with C15, D58) | TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, C15 w_a1_pe); w_pe_bf 100, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C / PN18-8R-C; Alpha 3075 green/yellow | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond (lid harness with C15, D58) | TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, C15 w_a1_pe); w_pe_bf 100, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C / PN18-8R-C; Alpha 3075 green/yellow | **Released** | - |
+| C04 | GV14 coil, J4 | Adapter: Molex 39-01-2020 + 2 × 39-00-0038, Alpha 3051 22 AWG red / black 130, ends stripped 9.5 + tinned; CWT-9002 sleeves are Chris's step (not supplied) | **Released** | - |
 
 - The C15 flag and breakout data are gone from the live cables; the 6162.0010 flag fixtures stay for the selftest only.
 
@@ -174,15 +187,15 @@ Lengths from cad/harness17_paths.json, lid closed; route + 50, rounded up to 10,
 
 | Lead | Route (mm) | Rev I → J |
 |---|---|---|
-| C07 button (H4) | 93.7 | 300 → 300 |
+| C07 | Lid button, J8 | Vendor buys E-Switch PV1F240SS; Alpha 3051 blue / black 300 soldered to the lugs, Qualtek Q5-3X-3/16 boots | **Released** | - |
 | C15 N (A1 bundle, C13 → N flag +y) | 128.2 | 340 → 330 |
 | C15 L (bundle to breakout (150, 30, 294.5) 102.5 + w_a1_ac_L 76.7, flag −y) | 179.2 | 340 → 380 |
 | C15 PE (charger → splice, not modelled) | 113.1 ⚠️ | 170 → 170 |
-| C16 L/N/FG (A2 → outlet underside) | 49.0 | 250 → 250; solid tails 60 +0/−3 on the outlet's +y face |
-| C17 inlet PE (flag +y) | 59.8 | 270 → 260 |
-| C17 outlet PE | 87.1 | 290 → 290 |
-| C17 lid bond, stud (166, 60) | 26.9 | 230 → 230 |
-| C17 splice → chassis ring | ≈ 10 ⚠️ | 60 → 60 |
+| C16 | A2 mains out | JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG 270 → Molex 19164-0043 (L/N) / Panduit JN418-212-DN (G, with C17 outlet PE) → Alpha 541401 14 AWG solid tails 60; Chris presses them into the Qualtek 739W-X2/45 | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond (lid harness with C15, D58) | TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, C15 w_a1_pe); w_pe_bf 100, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C / PN18-8R-C; Alpha 3075 green/yellow | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond (lid harness with C15, D58) | TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, C15 w_a1_pe); w_pe_bf 100, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C / PN18-8R-C; Alpha 3075 green/yellow | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond (lid harness with C15, D58) | TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, C15 w_a1_pe); w_pe_bf 100, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C / PN18-8R-C; Alpha 3075 green/yellow | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond (lid harness with C15, D58) | TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, C15 w_a1_pe); w_pe_bf 100, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C / PN18-8R-C; Alpha 3075 green/yellow | **Released** | - |
 
 - Breakout arc length: computed from the w_a1_ac_in polyline (nearest bundle point 4.8 mm from the breakout, at s = 102.5 from the C13 end).
 - Inlet tabs: row along y, faces normal to x (TAB_SRC normal = x). Flags N +y, L −y, PE +y all lie in the tab plane, so chk_orient now passes the A3 inlet PE on data; FLAG_CONFLICT is empty. Planted fault p_flag (exit along x) still fires.
