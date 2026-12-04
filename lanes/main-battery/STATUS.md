@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: MB-34 front-panel fix: Chris to pick (C recommended); option C pre-built on branch optC-frontslot by helper
+Current task: MB-34 front-panel fix: C2 (slot on top LED row, all other holes kept) being pre-built on branch optC-frontslot; Chris choosing what goes behind the 309 air holes (diffuser perforation recommended)
 Blockers: MB-31 (SCS) + PCB-22 held by the front-panel stop until Chris answers MB-34
 Next step: on Chris's pick: merge branch (C) or build B, fresh review, SCS re-quote, re-open MB-31 before 22:00
 Last result: orders ready: MB-31 SCS 1,918.11 (2 cart edits by Chris), MB-30 McMaster 69.69, MB-32 Bolt Depot ≈86; MB-29 fuses ORDERED; MB-28 DigiKey held for PCB parts; harness: NextPCB/PCBWay quotes pending, fallback cart ready
