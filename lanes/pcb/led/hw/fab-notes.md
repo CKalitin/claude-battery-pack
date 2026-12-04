@@ -113,3 +113,22 @@ PCBWay CS (Taylor) 2026-12-02 02:49 UTC on W703793AS1P15: order notes ignored, b
 - Read back from the saved item: 2 layers, 170 x 264.9 panel (160 + 5 mm rails left & right, panel by NextPCB 1x1), 5 pcs, TG150, 1.6, **black / white**, 1 oz, 6/6 mil, 0.3 mm, tented, ENIG 1 u", data conflicts "Ask". Assembly: double-sided, PCBA 2.
 - Special requests stored: board (rails on the 264.9 edges, NPTH sizes and 0.25 mm to copper to confirm, one origin) and assembly (no substitutes, silk dot = VDD, reflow <= 240 C, 72 h / bake 60 C 24 h, J1 hand-soldered last with LED1/LED41/F1 shielded, rotations).
 - **Superseded, don't pay:** ASA11/AA7/B-AA7 and all older LED items.
+
+
+## REV C NextPCB upload (2026-12-04 PT; NextPCB time 12-05 07:42; cart only, no checkout, no payment, no message)
+**ASA13/AA9 (and B-AA9) superseded, don't pay**, like every older LED item. In the cart the ASA13 group's checkbox was seen ticked (not touched).
+Files from `../revc/fab/` at 48be3122: led-gerbers.zip (md5 d71b463e), led-bom-nextpcb.xlsx (3e345c12), led-cpl-nextpcb.xlsx (1d18e28d). Their Gerber parser **worked** this time (4 layers, 160 x 264.9).
+
+| Item | What | USD | Build | Status |
+|---|---|---|---|---|
+| **P-E115379ASA17** | boards, 5 | 129.68 | 4 days | Waiting for Payment |
+| **T-E115379AA12** | assembly, 2 | 356.67 list, 156.67 after 200 promo (setup 50, material 20, assembly 197.70, operation 88.97) | 3-5 days | Waiting for Payment |
+| **B-E115379AA12** | parts, 2 sets | 105.88 | 7 days | Waiting for Payment |
+| **Total** | calculator | **592.23 list, 392.23 promo, before shipping** | 11-16 working days | |
+
+- Board read back: FR-4, 4 layers, 170 x 264.9 panel (1x1 by NextPCB, rails left & right 5 mm), 5 pcs, TG150, 1.6 mm, black / white, outer 1 oz, inner 0.5 oz, 6/6 mil, 0.3 mm, tented, ENIG 1 u", hole density 1867, test points 3727, stack-up "No Requirement" (layer order is in the remark), cross-outs accept, 100 % FPT, IPC 2. "Data conflicts: Ask" set in the form, not listed on the detail page. DHL to Canada estimate on the bare-board form: 30.39 (before rails).
+- Assembly read back: turnkey, **top side**, 2 pcs, board breakout yes, no coating, no FCT, IPC 2, regular cleaning.
+- Parts 4/4 matched: SK6805-EC20 0.07485, 1245 pcs, 4-7 days; GRM31CZ71C226ME15L 0.48486, 9, 4-7 days; CC0603KRX7R8BB104 0.00612, 1266, in stock; RC1206FR-07820RL 0.00576, 100, in stock.
+- Board remark stored (read back): "LED REV C. NPTH: 4 x 3.4 mm and 1 x 3.0 mm (J1 peg); NPTH-to-copper 0.25 mm: please confirm. Add 5 mm breakaway rails on both 264.9 mm edges (0603 pads are 0.96 mm from them), mouse-bite tabs clear of the edge notches; 3 fiducials are on the board. Gerbers, drills and CPL share one origin: the lower-left board corner. Data conflicts: please ask before any change. 4-layer, 1.6 mm, outer copper 1 oz, inner copper 0.5 oz minimum (heavier is fine). Layer order: Top / In1 (GND plane) / In2 (+5V plane) / Bottom. ENIG, black solder mask, white silkscreen, 6/6 mil, 0.3 mm min drill. No via-in-pad."
+- Assembly remark stored (read back): the requested REV C text, unshortened (replaces ASA13/AA9/AA9, no substitutes, <= 240 C, bake, top only, J1/F1 not assembled, pin 1 = VDD, preview and wait for approval, check LED1/LED22/LED23).
+- Cart screenshot: /home/claude/pcb-work/orders/led-revc-cart.jpg.
