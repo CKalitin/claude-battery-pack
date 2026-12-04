@@ -23,7 +23,7 @@ Formula for calculated rows: T = K·F·d, K = 0.2 (dry ⚠️; plated or greased
 | Charger terminal block | screw type unread | – | **unknown** ⚠️ | MEAN WELL sheet to read before assembly |
 | C13 cord clamps, relay bracket screw | – | – | **unknown** ⚠️ | not read |
 | MEAN WELL case screws (charger, inverter) | M3 / M4 | – | **hand-snug, and max penetration unread** ⚠️ | a long screw can hit the electronics: read the sheet |
-| Fan: 4 × #12 × 3/8" (or M5 × 10) thread-forming pan head from outside into the fan's Ø4.5 holes (MB-24 S9) | M5 class | 0.74 N·m (SameSky CFM-80CF rev 1.04 p.5) | **0.7 N·m** | plastic frame: snug, don't strip |
+| Fan: 4 × #10 × 3/8" 18-8 pan self-tapper (Bolt Depot #9870, ASME B18.6.3 type A/AB, 4.62–4.80 mm major) from outside through the Ø6.0 plate holes into the fan's Ø4.5 holes (S9; S9b #12 only in a hole a 4.6 mm shank drops into, review-pebond6 M1) | M5 / M4.8 class | 0.74 N·m (SameSky CFM-80CF rev 1.04 p.5) | **0.7 N·m** | plastic frame: snug, don't strip |
 | LED standoffs, decks, posts | nylon M3 / M4 | – | **finger tight + ¼ turn** | nylon; no torque tool |
 | BMS H202–H204 | nylon M3 × 10 | – | **finger tight + ¼ turn** | H201 metal with the chassis ring: 0.5 N·m ⚠️ |
 | Lid screws (M3 into the wall clinch nuts, **PEM S-M3-0**, load pulls the nut into the wall) [joint:lid-screws] | M3 | torque-out 0.9 N·m (PEM S/CLS) | **0.4 N·m** | was 0.5 "generic"; same limit as the bond nuts. `fasteners17.py` checks this row |
