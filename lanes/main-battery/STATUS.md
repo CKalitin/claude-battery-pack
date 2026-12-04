@@ -3,7 +3,7 @@
 Current task: DEADLINE 22:00 MST Dec 4 (Chris): everything ready to order. Order: PE re-route (helper) → fresh review → SCS re-quote → hardware carts (MB-24) → harness quotes + fallback
 Blockers: none (PCBWay + NextPCB harness quotes awaited)
 Next step: when PE fix CLEAN → fresh review → SCS re-quote + issue; collect hardware carts (helper) and harness fallback cart (helper) → one issue per order; 18:00 MST not-ready list to ops
-Last result: order issues MB-28 DigiKey hw, MB-29 Fisheries, MB-30 McMaster; Bolt Depot after screw swap; SCS re-quote running; harness: NextPCB/PCBWay or fallback
+Last result: orders ready: MB-31 SCS 1,918.11 (2 cart edits by Chris), MB-30 McMaster 69.69, MB-32 Bolt Depot ≈86; MB-29 fuses ORDERED; MB-28 DigiKey held for PCB parts; harness: NextPCB/PCBWay quotes pending, fallback cart ready
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
