@@ -3,7 +3,7 @@
 Current task: DEADLINE 22:00 MST Dec 4 (Chris): everything ready to order. Order: PE re-route (helper) → fresh review → SCS re-quote → hardware carts (MB-24) → harness quotes + fallback
 Blockers: none (PCBWay + NextPCB harness quotes awaited)
 Next step: when PE fix CLEAN → fresh review → SCS re-quote + issue; collect hardware carts (helper) and harness fallback cart (helper) → one issue per order; 18:00 MST not-ready list to ops
-Last result: 69f08e1 CLEAN: spring washers in every PE stack, w_pe_bf 4.06 × OD (cut stays 110); helper re-routing 5 more PE leads to ≥ 3 × OD
+Last result: hardware carts final (≈ USD 363 to BC, 315 via Blaine); harness fallback cart ≈ USD 195–220 (DigiKey list); PE fix run in assembly stage
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
