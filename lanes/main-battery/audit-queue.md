@@ -34,3 +34,4 @@ copper: nothing yet.
 - Fan: SameSky CFM-80CF datasheet rev 1.04 p.5: holes Ø4.5±0.3 (model Ø4.3), flange 3.0 mm, M5 self-tapping pan head 0.74 N·m: update fan model + torque.md
 
 ## Status 2026-12-04: done since: LV set widened, bond loop documented, /04 text fixed, w_a1_pe modelled, GV14 relief, fan Ø4.5 + torque. Still open: A2/outlet-PE paths to the -y splices (pcb flags 22.2/25.5, 6.8), gold button (no stock; rev D wetting cap), tool checks for ~70 fasteners.
+- PE bond on the Matte Black plates (mech-design rule 15 / LESSONS 50: no star washer through coat): plates bond today only via star washers + chased tab threads. Fix: one SCS capped PEM flush stud (FH-M4) per plate + green/yellow jumper to the PE splice, bench bond test; re-quote SCS; full run; review
