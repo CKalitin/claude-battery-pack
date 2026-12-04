@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: morning: fresh mech-review of PE bond (f960fca + TE 35605) running; then SCS re-quote with the PEM hardware
+Current task: PE bond review 3: NOT RELEASABLE (4 majors: shell support during build, ring barrel hits a tab, stud thread worst case, stale docs); fix helper running; then fresh review, then SCS re-quote
 Blockers: Chris: MB-27 OK to send the PCBWay harness quote email
 Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
 Last result: overnight idle (checked 07:09 MST); harness rev T at NextPCB, PCBWay email in MB-27
