@@ -167,3 +167,6 @@ Consequence: the LED rail must be switched off when the display is dark (pixel i
 
 ## 10. Review
 Fresh reviewer pcb-led-power-review (2026-12-04): **0 BLOCKER, 4 MAJOR, 8 MINOR**; option 2 over option 1 confirmed; load, ILIM, inductor, AP64500 loss/TJ, option 1 drop, energy re-derived and correct. All fixed in the text above: M1 pixel OVP (5.5 V is abs max; comparator + SCR crowbar required, bench bring-up step), M2 DIAG_EN to EN + FLT pull-up and series R, M3 820 Ω at the LED-board buffer inputs, M4 single-GND pin → DATA2 only with 2×3; m1 ILIM margin 12 %, m2 F201 4.8 A, m3 TPS27S100 TJ 90 °C ⚠️, m4 FLT blanking 1 ms, m5 UVLO 8 V + input damping, m6 Isat ≥ 9.2 A (SRP1038A 17 A ✓), m7 energy wording, m8 R3 wording. Notes kept as open: 47 kΩ bleed on B+_SW at J1, GPIO42 glitch claim unverified, led_drop at 4 A.
+
+## Mechanical constraint for option A (main-battery, 2026-12-04)
+- LED board back faces the module end plate across a 10 mm gap; M6 rod ends stick 7.0 mm into it (about 3 mm left). Buck parts must sit outside the rod-end zones; anything over about 8 mm tall needs a check against tower17 rods and the J1 body. SRP1038A is about 3.8 mm tall ⚠️ (check the Bourns drawing). Send main-battery the placed position and height.
