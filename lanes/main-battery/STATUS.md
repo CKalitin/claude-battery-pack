@@ -3,7 +3,7 @@
 Current task: PE bond round 5: ad4ebea CLEAN (all-metal lock nut on front stud, spring washers on wall bonds); helper closing 3 leftovers (w_pe_bf cut 110, real F2 ring length, steel lock nut); then fresh review, then SCS re-quote
 Blockers: Chris: MB-27 OK to send the PCBWay harness quote email
 Next step: harness re-quote when pcb sends the bundle (NextPCB resubmit + PCBWay); morning: fresh mech-review of PE bond f960fca (assembly order changed: plates prepared loose, rear plate after the module), then SCS re-quote
-Last result: Docan confirmed payment, ships Fri Dec 4 (MB-5); PE bond fix 3 running
+Last result: ad4ebea CLEAN; helper re-running full check with w_pe_bf 110, real F2 ring length, steel lock nut
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
