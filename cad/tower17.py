@@ -636,8 +636,8 @@ def _front_panel(x0, x1, hw=PANEL_Y):
 
 LED_FUSE_WIN = (-79.95, -74.95, 275.9, 283.5)                      # window over the LED board's SMD fuse (pcb 2772da75, reviewed 2026-12-01; centre y -77.45, z 279.70)
 def diffuser():
-    y0, y1, z0, z1 = LED_FUSE_WIN
-    return _front_panel(XD0, XD1) - box(XD0 - 1, XD1 + 1, y0, y1, z0, z1)
+    """Plain: no fuse window since the 617-pixel LED REV C (pcb puts F1 on the board's back; MB-34, 2026-12-04). LED_FUSE_WIN kept for the record."""
+    return _front_panel(XD0, XD1)
 
 def led_board():
     return _front_panel(XL0, XL0 + 1.6, LEDB_Y)

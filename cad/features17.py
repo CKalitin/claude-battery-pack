@@ -202,7 +202,7 @@ def REGISTER():
      ("plate_rear", "c", (t.SLOT_L, t.SLOT_H), None, "carry handle hand hole", "clear: hand", None, "main-battery", "v14 handle"),
      # ---- diffuser
      ("diffuser_f", "h", (3.39, 3.41), None, "LED panel screw S6 through diffuser + spacer + board", ("screws_panelmount",), None, "main-battery", "spec §5"),
-     ("diffuser_f", "c", tuple(sorted((t.LED_FUSE_WIN[1] - t.LED_FUSE_WIN[0], t.LED_FUSE_WIN[3] - t.LED_FUSE_WIN[2]), reverse=True)), None, "window over the LED board's SMD fuse (pcb F1)", "clear: fuse body", None, "main-battery + pcb", "pcb 2772da75"),
+     # diffuser fuse window removed: LED REV C puts F1 on the back (pcb, MB-34 2026-12-04)
      # ---- body halves (bent: holes from the model, cut-outs from the DXF)
      *[(n, "h", (3.40, 3.42), None, "M4 tap for the end-plate shell screws (front + rear tabs)", ("screws_front", "screws_rear"), None, "main-battery", "D40 shell") for n in ("body_half_A", "body_half_B")],
      *[(n, "h", (4.49, 4.51), None, "front M4 hold-down: floor -> G10 floor -> end-plate T-nut", ("screws_hold",), None, "main-battery", "loads.md 5 g") for n in ("body_half_A", "body_half_B")],
