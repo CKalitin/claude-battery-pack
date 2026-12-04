@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: FRONT-PANEL STOP (Chris via ops): LED-side facts + option A (pixel row under the charge pipe) for main-battery by 22:30 UTC (helper pcb-frontpanel-led); PCB-22 LED order held. BMS rev C1 upload running (helper pcb-PCB-23-upload)
+Current task: DEADLINE 22:00 MST: BMS rev C1 in NextPCB review (P-ASA15/T-AA10/B-AA10, $488.21); LED PCB-22 held for the front-panel decision (main-battery issue); flex payable
 Blockers: none
-Next step: after review PASS, helper uploads rev C1 to NextPCB (5 boards / 2 assembled, DNP list), reask PCB-23 with cart + total; 01:00 UTC report to ops
+Next step: when NextPCB prices B-AA10, reask PCB-23 to pay + Zep update card; 01:00 UTC report to ops; antenna line once main-battery gives the length
 
-Last result: 20:33 UTC: rev C1 assembler files drop 13 hand-fit parts (041ec6d7, PASS); Chris chose A (5 W LED cap until bench); fw README updated
+Last result: 20:55 UTC: rev C1 uploaded (cb5fab91); front-panel LED facts to main-battery (c9d7d03f); antenna DigiKey draft (d333f1d1)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
