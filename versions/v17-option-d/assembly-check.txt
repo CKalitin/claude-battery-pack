@@ -5,7 +5,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [0b PE bonds on the bench (review-pebond2 M1): wall clinch nuts BF, BR (body B) and AR (body A) fitted and torqued on each LOOSE body half before the halves are joined; rear-plate nuts RA (H2b ring + body-A jumper) and RB (body-B jumper) on the LOOSE rear plate; front stud on the LOOSE front plate; Wiha TorqueVario-S. Each plate is then screwed 32.55 mm out on spacers + M4 washers (PARK_DX): it ties the halves and its stack stays clear of steps 1-3; H2b BMS end parked] 13 parts; sweep 80 mm: CLEAR
     supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
     positive control: step 0b without the stand and parked plates (review-pebond3 order) -> rejected (expected: body_half_A, body_half_B unsupported)
-    tether w_pe_bf: parked route 82.2 mm (wall band, over the tab, to the parked barrel) with the plate 32.55 mm out; cut 100.0 - 2 x 6 strip - 5 -> OK
+    tether w_pe_bf: parked route 83.7 mm (wall band, over the tab, to the parked barrel) with the plate 32.55 mm out; cut 110.0 - 2 x 6 strip - 5 -> OK
     tether w_pe_la: parked route 83.1 mm (wall band, to the parked barrel) with the plate 32.55 mm out; cut 120.0 - 2 x 6 strip - 5 -> OK
     tether w_pe_lb: parked route 79.7 mm (wall band, to the parked barrel) with the plate 32.55 mm out; cut 120.0 - 2 x 6 strip - 5 -> OK
     positive control: plates 'waiting on the bench' (300 mm out) -> rejected (expected)
@@ -44,12 +44,12 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     driver on screws_deck1 (4 screws): clear
 [2b C13 into the charger (slides in along -x after the deck-1 screws)] 1 parts; sweep 360 mm: CLEAR
     supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
-    parked lead w_pe_bf passed by diffuser_f, ledboard_f (36 mm3): w_pe_bf (18 AWG, 100 mm): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 32.55 mm in front of the tab, until step 4
+    parked lead w_pe_bf passed by diffuser_f, ledboard_f (29 mm3): w_pe_bf (18 AWG, 100 mm): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 32.55 mm in front of the tab, until step 4
 [3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front] 6 parts; sweep 360 mm: CLEAR  (front plate still off)
     supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
     nut driver 6 mm x 30 mm along +x on screws_panelmount: clear
 [4 front plate + light pipe (off its parking spacers, slides 32.55 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg (35-45) toward -y, DIN 980 all-metal lock nut, no washer) was torqued on the LOOSE plate on the bench at step 0 (Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm nutsetter, 1.5 N·m total): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)] 9 parts; sweep 40 mm: CLEAR
-    positive control: w_pe_bf front-ring barrel at the old tongue angle swept with the plate -> rejected (expected: body_half_B 0.8 mm3)
+    positive control: w_pe_bf front-ring barrel at the old tongue angle swept with the plate -> rejected (expected: body_half_B 18.3 mm3)
     w_pe_bf F2 barrel at 35 deg (README range end) swept with the plate: clear
     w_pe_bf F2 barrel at 45 deg (README range end) swept with the plate: clear
     supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
@@ -101,4 +101,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(266 s)
+(263 s)

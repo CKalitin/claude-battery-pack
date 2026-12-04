@@ -409,7 +409,7 @@ def main(parts=None):
                 placed[k_] = taped[k_]
         if sid.startswith("4 "):                                            # positive control (review-pebond3 M2): the F2 tongue as it was (15 deg toward +y)
             import harness17 as h_
-            _, bar_old, _, _ = h_.hring("F", 1, h_.F2_U_OLD, L=10.0, r_ring=4.2, hole=2.15, r_barrel=2.0)
+            _, bar_old, _, _ = h_.hring("F", 1, h_.F2_U_OLD, L=h_.F2_L, r_ring=4.2, hole=2.15, r_barrel=h_.F2_RB)
             pc = hits({"w_pe_brl_F2_old": bar_old}, {a: b for a, b in placed.items() if a.startswith("body_half")}, d, H, ALLOW)
             ok &= bool(pc)
             lines.append("    positive control: w_pe_bf front-ring barrel at the old tongue angle swept with the plate -> " + ("rejected (expected: " + ", ".join(f"{b} {v} mm3" for _, b, v in pc) + ")" if pc else "accepted: CHECK BROKEN, FAIL"))

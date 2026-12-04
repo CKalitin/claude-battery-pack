@@ -149,11 +149,13 @@ def pe_harness_docs(text=None):
 # superseded part -> (what replaced it, docs that must not name it except in a struck-through / "was" / "replaces" context)
 STALE = {"19073-0132": "TE 35605 (PE splice ring, pcb rev S: the Molex insulation entry won't take 4 x 18 AWG)",
          "0190730132": "TE 35605 (Molex DigiKey number of the rejected splice ring)",
-         "DIN 985 M4": "DIN 980 M4 all-metal lock nut on the front PE stud (review-pebond3 M3, pebond4 M1)"}
+         "DIN 985 M4": "DIN 980 M4 all-metal lock nut on the front PE stud (review-pebond3 M3, pebond4 M1)",
+         "90045A111": "McMaster 93795A205 zinc steel DIN 980V (an A2 lock nut galls on the stainless stud)",
+         "PN18-8R-C": "Panduit P18-8R-C uninsulated on pe_ring_F2 (the PN18's sleeve ends over the light pipe)"}
 # Class rules (review-pebond4 MAJOR 2: the literal "DIN 985 M4" missed "DIN 985 nyloc" and "nyloc" alone): a superseded part pattern on any line that
 # names the joint's context. (pattern, context pattern, exclude pattern, use instead)
 FRONT_CTX = r"FH-M4-12|front[ -]stud|front PE|front-plate PE"
-STALE_RX = [(r"nyloc|DIN 985|ISO 10511", FRONT_CTX, r"lid|FH-M3", "DIN 980 M4 all-metal lock nut (McMaster 90045A111) on the front PE stud"),
+STALE_RX = [(r"nyloc|DIN 985|ISO 10511", FRONT_CTX, r"lid|FH-M3", "DIN 980V M4 all-metal lock nut (McMaster 93795A205) on the front PE stud"),
             (r"ISO 4032|plain nut", FRONT_CTX, r"$^", "DIN 980 M4 all-metal lock nut (review-pebond4 M1: a plain nut holds only on preload)"),
             (r"DIN 6797 J M4|internal-tooth washer \(DIN 6797 J M4", FRONT_CTX, r"$^", "no washer on the front stud (review-pebond4 M1)"),
             (r"DIN 6797 J M3|internal-tooth|tooth washer", r"S-M3-0|wall (PE )?bond|bond screw|clinch-nut screw|wall clinch", r"lid|FH-M3|lid-screw",
@@ -201,7 +203,7 @@ def stud_thread():
     bad = now < t.THREAD_PAST_MIN
     out = [f"  front stud FH-M4-12, worst case (L {L} = 12 - {t.PEM_L_TOL}, sheet +{t.SHEET_TOL}, SCS raise {t.SCS_STUD_RAISE:.2f}, coat {t.COAT_MAX}, rings {rm}, "
            f"washer {t.TW_T}, DIN 980 nut h max {t.BNUT_H}): {now:.2f} mm past the nut vs {t.THREAD_PAST_MIN} {'OK' if not bad else 'FAIL'} "
-           f"(as bought, McMaster 90045A111 Ht {t.BNUT_H_BUY}: {t.stud_past(L, t.PT, rm, t.TW_T, t.BNUT_H_BUY):.2f}; full nut engaged: stud end past the nut top)"]
+           f"(as bought, McMaster 93795A205 Ht {t.BNUT_H_BUY}: {t.stud_past(L, t.PT, rm, t.TW_T, t.BNUT_H_BUY):.2f}; full nut engaged: stud end past the nut top)"]
     for nm, v in pcs:
         r = v < t.THREAD_PAST_MIN; bad += not r
         out.append(f"  positive control: {nm}: {v:.2f} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")

@@ -364,20 +364,21 @@ BOND_SKU = {"F": "FH-M4-12", "RA": "S-M3-0", "RB": "S-M3-0", "BF": "S-M3-0", "BR
 # = 2.27 mm of thread, flush on the install face's far side only in a 0.8 sheet (in thicker sheet the screw runs on into the clear Ø4.27-4.34 hole).
 PEM_THREAD = {"S-M3-0": 2.27, "F-M4-2": 2.30}                          # F-M4-2: F/F4 datasheet p. F-2, A max 2.3 (positive control only)
 RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 0.0, 4.2, 7.0                       # ring tongue ⚠️; NO washer on the front stud since review-pebond4 M1;
-# front-stud nut: all-metal prevailing-torque (distorted-thread) lock nut DIN 980 / ISO 7042 M4, A2, bought as McMaster 90045A111 (Ht 3.2, Wd 7,
-# "Specifications met DIN 980, ISO 7042", page read 2026-12-04). Modelled at DIN 980's h max 4.2 (fasteners.eu DIN 980 table, M4: h 3.9-4.2, s 7) so a
+# front-stud nut: all-metal prevailing-torque (distorted-thread) lock nut DIN 980V M4, zinc-plated steel class 8, bought as McMaster 93795A205 (Ht 4.2,
+# Wd 7, "Specifications met DIN 980V", page read 2026-12-04; steel on the stainless stud: no galling. The A2 90045A111 (Ht 3.2) was dropped for galling).
+# ISO 2320 class 8 M4 first-assembly prevailing max 0.9 N·m (fasteners.eu ISO 2320 class 8 table). Modelled at DIN 980's h max 4.2 (fasteners.eu DIN 980 table, M4: h 3.9-4.2, s 7) so a
 # substituted DIN 980 nut still leaves >= 1.4 past it. History: DIN 985 nyloc (m 5.0: 0.37 past at the true worst case) until review-pebond3 M3;
 # ISO 4032 plain nut + DIN 6797 J (preload-only lock in a creeping coat + copper stack) until review-pebond4 M1. The tooth washer is dropped: the nut
 # is the lock, and the washer only cost 0.5 mm of thread (best part is no part).
-FRONT_LOCK = ("prevailing", "DIN 980 / ISO 7042 M4 all-metal lock nut, McMaster 90045A111")
-BNUT_H_BUY = 3.2                  # McMaster 90045A111 Ht (nominal; tolerance not listed ⚠️): used only to report the as-bought margin
+FRONT_LOCK = ("prevailing", "DIN 980V M4 all-metal lock nut, zinc-plated steel class 8, McMaster 93795A205")
+BNUT_H_BUY = 4.2                  # McMaster 93795A205 Ht (= DIN 980 h max; tolerance not listed ⚠️): the as-bought margin
 PEM_L_TOL = 0.4                   # PEM FH-M4-12 product page: L ± 0.4 mm (review-pebond4 MINOR 3: stud_past used the nominal 12.0)
 # Worst-case stud projection (review-pebond3 M3): L - (t + sheet tol) - SCS flush-stud raise - coat under the first ring.
 SCS_STUD_RAISE = 0.015 * IN       # 0.38: SCS hardware guidelines "flush standoffs and studs ... may be raised .015" (copy read 2026-12-04, l. 247-254)
 COAT_MAX = 0.13                   # powder coat on the inner face under the first ring (enclosure.md: 0.05-0.13)
 SHEET_TOL = 0.11                  # ASTM B209 .125 5052 thickness tolerance ⚠️ (from memory, review-pebond3)
 THREAD_PAST_MIN = 1.4             # in-house: 2 pitches of M4 past the nut at the worst case
-RING_TMAX = {"pe_ring_F1": 1.07, "pe_ring_F2": 0.86}   # F1 TE 35605 1.02 ± 0.05 (TE C-35605 rev F); F2 Panduit PN18-8R-C 0.032 in (0.81) + 0.05 ⚠️ (distributor table, Panduit drawing unread)
+RING_TMAX = {"pe_ring_F1": 1.07, "pe_ring_F2": 0.85}   # F1 TE 35605 1.02 ± 0.05 (TE C-35605 rev F); F2 Panduit P18-8R-C (uninsulated) .03 in (0.8) stamping (Panduit drawing A41263 rev 07) + 0.05 ⚠️ tolerance not on the drawing (was the insulated PN18-8R-C, 0.81: its rigid sleeve ends 17.6 mm out, review-pebond4 follow-up)
 def stud_past(L, t_, rings_max, washer, nut_h):
     """thread past the nut on a flush stud at the worst case; pass L already reduced by PEM_L_TOL. Positive controls (fasteners17 stud_thread), at
     L 11.6: the review-pebond3 stack (DIN 985 5.0 + washer 0.5, F1 1.07 + F2 0.86) gives 0.37 -> FAIL; DIN 6796 M4 (1.3) under an ISO 4032 (3.2) 1.37 -> FAIL;
@@ -390,7 +391,7 @@ BOND_LOCK = "spring"            # every S-M3-0 bond screw: DIN 6796 M3 under the
 BS3_L = {1: 4.0, 2: 5.0}                                                 # ISO 7380 M3 length by ring count: 1 ring M3 x 4, 2 rings M3 x 5 (one pair of bond screws)
 # Ring tongue thickness by ring, where it differs from RING_T (review-pebond2 MINOR 5): the PE splice ring crimps 4 x 18 AWG (3.3 mm2) and is a
 # 12-10 AWG #8 (M4) ring, TE 35605 (pcb rev S): tongue 1.02 ± 0.05 (TE C-35605 rev F; max 1.07). Worst case past the nut: stud_past().
-RING_TS = {"pe_ring_F1": 1.02, "pe_ring_F2": 0.81}
+RING_TS = {"pe_ring_F1": 1.02, "pe_ring_F2": 0.80}
 def ring_t(name):
     return RING_TS.get(name, RING_T)
 def ring_stack(key):
