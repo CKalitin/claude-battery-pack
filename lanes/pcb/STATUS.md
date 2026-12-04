@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: REQUIRED tonight (Chris via ops: "get another harness quote, see email"): release C04/C07/C09/C16/C17 with exact MPNs (helper pcb-harness-release) for NextPCB + PCBWay harness quotes
+Current task: REQUIRED tonight: (1) harness release C04/C07/C09/C16/C17 for 2nd quote (helper pcb-harness-release); (2) North American PCB sponsor survey + 3 drafts (helper pcb-na-sponsor-survey) → new issue by morning
 Blockers: none
 Next step: fresh review → quote bundle → path to main-battery (it uploads, quotes only)
 
