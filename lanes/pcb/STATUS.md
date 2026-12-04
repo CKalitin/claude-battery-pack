@@ -4,7 +4,7 @@ Current task: harness quotes (main-battery, MB-18) as they arrive; PCB-21 with C
 Blockers: none
 Next step: check harness quotes against bundle rev T when posted; act on PCB-21 answer
 
-Last result: 14:55 UTC checkpoint: no new vendor mail; NextPCB harness quotes due ≤ 1 working day (MB-18)
+Last result: 15:55 UTC checkpoint: no new vendor mail
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
