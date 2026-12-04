@@ -1,4 +1,4 @@
-# Reference style: Chris Kalitin's HVC rev 1.0 schematic (UBC Solar, Altium)
+# Reference style: Christopher Kalitin's HVC rev 1.0 schematic (UBC Solar, Altium)
 
 Chris named his UBC Solar **HVC rev 1.0** schematic (Altium 365 project `E_BMS_HVC`, variant Rev1.0) as the reference for schematics made for him. It was read on 2026-11-27 through his logged-in browser. This file records **style only**. The design is UBC Solar's: don't copy its circuits, images or values into public repos.
 
