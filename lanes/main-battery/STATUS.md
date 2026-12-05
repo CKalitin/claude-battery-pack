@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: waiting: orders MB-30..33 for Chris to pay; LED REV C (pcb) for the plate-hole check
+Current task: all main-battery orders ready; waiting on Chris to pay (checked 21:39 MST)
 Blockers: Chris: pay MB-30 McMaster, MB-31 SendCutSend (sign in or guest checkout), MB-32 Bolt Depot, MB-33 harness fallback
 Next step: tidy Chris's SCS account cart if he signs in; otherwise nothing until he pays
 Last result: front plate holes = pcb LED REV C (617 LEDs, 0.000 mm, features17 PASS); MB-31 ready at USD 1,903.55
