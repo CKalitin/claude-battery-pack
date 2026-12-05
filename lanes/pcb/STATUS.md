@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: orders ready except BMS parts price: LED REV C cart PASS (independent check); BMS C1+IMON waits NextPCB B-AA11 price; then one Zep email (Chris OK) and pay
-Blockers: NextPCB: price BMS parts B-AA11
+Blockers: NextPCB: review BMS ASA16/AA11/B-AA11 (all Under Review, parts $?) and flex ASA14 (Under Review)
 Next step: on B-AA11 price: Zep email card (LED ASA17/AA12 + BMS ASA16/AA11) on PCB-22, ping Chris
 
-Last result: 01:55 UTC: no NextPCB mail; checking the cart directly for the B-AA11 price (read-only sonnet helper)
+Last result: 01:56 UTC: cart read: LED REV C Waiting for Payment ($392.23); BMS 3 items + flex Under Review, no substitution questions yet
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
