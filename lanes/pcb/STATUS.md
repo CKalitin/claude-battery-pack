@@ -5,7 +5,7 @@ Blockers: NextPCB: review BMS ASA16/AA11/B-AA11 + flex ASA14
 Next step: on B-AA11 price: Zep email card (LED ASA17/AA12 + BMS ASA16/AA11) on PCB-22, ping Chris
 Idle-ok: waiting on NextPCB review of BMS ASA16/AA11/B-AA11 and flex ASA14 (their working day, ~01:00-10:00 UTC)
 
-Last result: 17:55 UTC: hourly mail check, nothing new; BMS + flex Under Review at NextPCB (likely Mon)
+Last result: 18:55 UTC: Molex 10-84-4022 mating lookup sent to ops (plug 0050841020, split pins 0002082003/4); mail check nothing new
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
