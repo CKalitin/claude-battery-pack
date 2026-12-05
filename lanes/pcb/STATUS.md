@@ -5,7 +5,7 @@ Blockers: NextPCB: review BMS ASA16/AA11/B-AA11 + flex ASA14
 Next step: on B-AA11 price: Zep email card (LED ASA17/AA12 + BMS ASA16/AA11) on PCB-22, ping Chris
 Idle-ok: waiting on NextPCB review of BMS ASA16/AA11/B-AA11 and flex ASA14 (their working day, ~01:00-10:00 UTC)
 
-Last result: 04:25 UTC: PCB-24 Taylor reply sent (Chris: A), closed
+Last result: 06:25 UTC: hourly mail check, nothing new; usage cap 85% (lean, no helpers overnight)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
