@@ -2,9 +2,9 @@
 
 Current task: waiting: orders MB-30..33 for Chris to pay; LED REV C (pcb) for the plate-hole check
 Blockers: Chris: pay the ready orders MB-30 (McMaster), MB-31 (SendCutSend: sign in or guest checkout), MB-32 (Bolt Depot), MB-33 (harness fallback); pcb: LED REV C (617)
-Next step: check the LED REV C buck placement (PCB-23 A) against the rod ends and the reserve once pcb sends it; tidy Chris's SCS account cart if he signs in
+Next step: tidy Chris's SCS account cart if he signs in; otherwise nothing until he pays
 Last result: front plate holes = pcb LED REV C (617 LEDs, 0.000 mm, features17 PASS); MB-31 ready at USD 1,903.55
-Idle-ok: waiting on Chris to pay MB-30..33 and on pcb for the placed LED buck (PCB-23 A)
+Idle-ok: waiting on Chris to pay MB-30..33 (MB-31: sign in or guest checkout)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
