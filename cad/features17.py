@@ -18,7 +18,7 @@ import tower17 as t
 from build123d import GeomType, Plane, section
 
 STL = os.path.join(HERE, "out_tower17", "stl")
-KICAD = os.path.join(HERE, "..", "lanes", "pcb", "led", "hw", "led.kicad_pcb")
+KICAD = os.path.join(HERE, "..", "lanes", "pcb", "led", "revc", "led.kicad_pcb")   # LED REV C, 617 LEDs (MB-34)
 
 # SCS part -> model key (one solid of a multi-solid key where the cart buys one part number twice)
 SCS = {"body_half_A": "body_half_A", "body_half_B": "body_half_B", "lid": "lid", "plate_front": "plate_front", "plate_rear": "plate_rear",
@@ -139,6 +139,13 @@ def act_pixels(F):
         e = np.min(np.hypot(C2M[:, 0] - c[1], C2M[:, 1] - c[2]))
         if e > 0.3: bad.append(f"no LED behind hole at y {c[1]:.2f} z {c[2]:.2f} (nearest {e:.1f} mm)")
     if "ledboard_f" not in NAMES: bad.append("ledboard_f missing")
+    K = kicad_pixels()                                          # pcb's LED REV C, placed by its 4 mounting holes (independent of tower17's grid)
+    allN = np.vstack([C2M, np.array(C2S)])
+    if len(K) != len(allN): bad.append(f"KiCad REV C has {len(K)} LEDs vs {len(allN)} nodes (matrix + slot)")
+    for a, b in K:
+        if np.min(np.hypot(allN[:, 0] - a, allN[:, 1] - b)) > 0.3: bad.append(f"KiCad LED at y {a:.2f} z {b:.2f} has no plate hole or slot")
+    for (d, c, a) in F:
+        if np.min(np.hypot(K[:, 0] - c[1], K[:, 1] - c[2])) > 0.3: bad.append(f"no KiCad LED behind hole at y {c[1]:.2f} z {c[2]:.2f}")
     return bad
 def act_slot(F):
     """the charge slot has exactly the top-row LEDs under it (>= 8, all in one row) and the white diffuser between them and the slot."""
@@ -365,7 +372,7 @@ if __name__ == "__main__":
     f2, _ = check(G2, R)
     r2 = any("ORPHAN hole" in s or "no LED behind" in s or "pixel holes vs" in s for s in f2)
     print(f"  positive control: hole at node (32, 1) over the J1 header -> {'rejected (expected)' if r2 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r2
-    print("  PENDING: every plate hole vs an LED on pcb's re-spun led.kicad_pcb (C2, 617 LEDs): checked against spec/c2_front_nodes.json only")
+    print("  every plate hole vs an LED on pcb's LED REV C led.kicad_pcb (617 LEDs, anchored on H1-H4): checked in act_pixels")
     # 3. antenna bulkhead clamped straight onto the plate (no inner nylon flange)
     r3 = bool(isolation(plant=True))
     print(f"  positive control: un-insulated antenna bulkhead (hex on the plate) -> {'rejected (expected)' if r3 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r3
