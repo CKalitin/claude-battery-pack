@@ -3,7 +3,7 @@
 Current task: waiting: orders MB-30..33 for Chris to pay; LED REV C (pcb) for the plate-hole check
 Blockers: Chris: pay the ready orders MB-30 (McMaster), MB-31 (SendCutSend: sign in or guest checkout), MB-32 (Bolt Depot), MB-33 (harness fallback); pcb: LED REV C (617)
 Next step: check pcb LED REV C (617) against plate holes (features17 PENDING) and F1/buck placement vs rod ends; after 22:00 write docs/fuses.md
-Last result: docs/fuses.md written (MB-29 request: why MRBF, with losing options, sources, traps)
+Last result: front plate holes = pcb LED REV C (617 LEDs, 0.000 mm, features17 PASS); MB-31 ready at USD 1,903.55
 Idle-ok: waiting on Chris to pay MB-30..33 and on pcb LED REV C (617) for the plate-hole check
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
