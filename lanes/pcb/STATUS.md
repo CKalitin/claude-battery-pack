@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: orders: LED REV C payable ($392.23, PCB-22: Zep update for OK); BMS C1+IMON (PCB-23: final yes + NextPCB parts price); flex ASA14 payable
-Blockers: Chris: PCB-22 (Zep update / pay LED REV C); NextPCB: price BMS parts B-AA11
-Next step: when NextPCB prices B-AA11 → ping Chris + Zep update card; LED 617 review → upload; flex payable
+Current task: orders ready except BMS parts price: LED REV C cart PASS (independent check); BMS C1+IMON waits NextPCB B-AA11 price; then one Zep email (Chris OK) and pay
+Blockers: NextPCB: price BMS parts B-AA11
+Next step: on B-AA11 price: Zep email card (LED ASA17/AA12 + BMS ASA16/AA11) on PCB-22, ping Chris
 
-Last result: 00:21 UTC: Chris chose A on PCB-23 (617 LEDs, current-budget cap, BMS C1+IMON); RGB confirmed
+Last result: 00:55 UTC: LED REV C cart independent check PASS (md5s match)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
