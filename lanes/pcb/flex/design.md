@@ -42,7 +42,7 @@ Pitch 36.954 mm; taps (pack x, y): T1 (−110.9, −26.0), T2 (−73.9, +26.0), 
 | **Tail** | from (−135, 17): one jog, 19 mm over z 228...270 (24.3°), then the top jog 36 -> 24.5. Centreline **198.8 mm** to the tip (217.4 before). Straight after bend 1: 11.3 mm. The jog corner ends at z 272.2, 4.6 mm under the fan (276.8) |
 | **Taps** (M3, Ø2.5 tap, ring on top of the copper, z 208.59) | T1 CELL0 pack− (−110.86, −26); T2 CELL1 (−73.91, +26); T3 CELL2 (0, −26); T4 CELL3 (73.91, +26); T5 CELL4 pack+ (110.86, −26) ✓ matches J201 pins 5...1 |
 | Tabs | T1, T3, T5: 43 mm, crossing y 0 at cell boundaries, clear of the vents; T2, T4: 9 mm. Move ± 2 mm x, ± 1 y, ± 0.5 z: S-loop |
-| Ring | bore 3.4, OD ≤ 8, FR4 stiffener; **M3 × 5** (0.2 mm FR4 stiffener; pass 10), about 0.6 N·m ⚠️, **no threadlocker** (the thread is the only sense-current path): serrated or plated M3 or Nord-Lock, retorque at 24 h |
+| Ring | bore 3.4, OD ≤ 8, FR4 stiffener; **M3 × 5** (0.2 mm FR4 stiffener; pass 10), **ISO 7380 M3 × 5 A2 button head, bare** (dk 5.7, flat face on the ring pad; no washer; main-battery D10, cb71727), **0.6 N·m max**, dry, **no threadlocker** (the thread is the only sense-current path), retorque at 24 h. **No serrated head, tooth washer or Nord-Lock on the flex**: the teeth cut the 35 µm pad (layout-guidelines.md §15) |
 | Current | 0.1 A per tap; GND return only AFE current (real ground on J203) |
 | NTC | 0603 10 k beside each ring, on the tab |
 | Piece | one piece (spine + tail, about 255 + 199 mm flat); split only if a fab limit forces it, and tell main-battery first |
