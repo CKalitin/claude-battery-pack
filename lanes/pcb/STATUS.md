@@ -3,6 +3,7 @@
 Current task: orders: LED REV C payable; BMS + flex under NextPCB review; PCB-22 Zep email waits on Chris
 Blockers: Chris: PCB-22 (send Zep the numbers + review nudge?), NextPCB sign-in (CAPTCHA); NextPCB: review BMS + flex
 Next step: on Chris's PCB-22 answer send Zep; when B-AA11 priced, BMS payment card
+Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
 Last result: 04:58 UTC: PCB-25 Q/J/F maker rows (43033131): 0 blocker/major; release_check bms PASS incl. step L 36/36
 
