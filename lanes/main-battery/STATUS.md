@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: maker-rules OPEN-row queue (40 rows): Sonnet helper main-battery-maker-docs fetching maker PDFs, module-build rows first (cap 3 weekly points); orders wait on Chris to pay
-Blockers: Chris: pay MB-30 McMaster, MB-31 SendCutSend (sign in or guest checkout), MB-32 Bolt Depot, MB-33 harness fallback. Lead times quoted on 4 Dec (SCS in hand Dec 15) now slip day for day
-Next step: review the helper extracts (docs/reviews/maker-docs-extracts-2026-12-07.md), apply PASS/FAIL rows, re-run makers17.py, commit
-Last result: flex tap = bare ISO 7380 M3×5 head, no washer (pcb §15); D14 out of BOM and Bolt Depot cart (40.29), review-flextap PASS, posted MB-32 (d4dbd7d)
+Current task: GV14 flange mount FAIL (Sensata: 2 × M5 flange screws only; ours hangs from the studs) → fix may change one SCS part; MB-31 put on HOLD
+Blockers: Chris: pay MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback (MB-31 SCS on hold for the GV14 fix); ops: budget OK for the GV14 fix
+Next step: on ops OK (≈ 3–4 points asked 15:40 UTC), design the 2 × M5 flange retention (deck 2 or a bracket), full run, fresh Opus review, re-quote the SCS cart in MB-31
+Last result: maker-rules queue: 7 rows closed (GV14 stud 16.8 → 3.6 past nut PASS, coil leads, PEM ×2, EVE rev D values); 2 FAIL (GV14 support/flange); 34 OPEN (we-online/bluesea/Linx/Mouser block curl: need Chrome)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
