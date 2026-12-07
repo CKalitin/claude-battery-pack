@@ -1,11 +1,11 @@
 # pcb status
 
-Current task: NextPCB LED and BMS payable (USD 952.81, PI GE8218158); Zep sponsorship codes; flex finger gold decision
+Current task: NextPCB orders payable: flex gold → ENIG 3 µin when Edit Order unlocks (PCB-27); Zep sponsorship codes (PCB-22)
 Blockers: Zep: sponsorship codes (sent 7 Dec); NextPCB: flex ASA14 Edit Order (gold → ENIG 3 µin, then pay question PCB-27); PCBWay: T-1P18 final quote
-Next step: when ASA14 shows Edit Order: set ENIG 3 µin, post price; act on PCB-22 answer
+Next step: fresh session: read HANDOFF CURRENT STATE; recreate 23,53 cron; check ASA14 Edit Order and vendor mail
 Idle-ok: waiting on NextPCB to unlock Edit Order on flex ASA14 (Shenzhen working day ≈ 01:00–10:00 UTC), and PCBWay T-1P18 quote; Dec 7–8
 
-Last result: Dec 7 ~16:25 UTC checkpoint: flex ASA14 still "Under Review" in NextPCB cart (Awaiting Payment 9, unchanged) despite Gretchen's 15:33 "payable" mail; no new vendor mail
+Last result: 7 Dec ~16:45 UTC: Zep email sent (PCB-22); flex gold priced, max 3 µin +$41.97 (PCB-27); handoff written for fresh restart
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
