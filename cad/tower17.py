@@ -927,7 +927,7 @@ def tap_screws():
     out = []
     for (x, y) in tap_pts():
         zt = Z_COP + FLEX_STF + 0.3                                      # M3 x 5 on ring stiffener + flex: tip 1.3 below the bar
-        out.append(cyl_z(x, y, zt, zt + 2.0, 2.75) + cyl_z(x, y, zt - 5.0, zt, 1.25))
+        out.append(cyl_z(x, y, zt, zt + 1.65, 2.85) + cyl_z(x, y, zt - 5.0, zt, 1.25))   # ISO 7380-1 M3 head dk 5.7 x k 1.65 (review-flextap m4)
     return Compound(out)
 
 FLEX_STF = 0.2

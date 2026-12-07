@@ -263,9 +263,9 @@ STALE_RX = [(r"nyloc|DIN 985|ISO 10511", FRONT_CTX, r"lid|FH-M3", NEW_FRONT),
             (r"DIN 6797|internal-tooth|tooth washer|star washer|external[- ]tooth|DIN 6798|lock ?washer", r"S-M3-0|wall (PE )?bond|bond screw|clinch-nut screw|wall clinch", r"lid|FH-M3|lid-screw",
              "DIN 6796 M3 conical spring washer (McMaster 91477A121) under each S-M3-0 bond screw (review-pebond4 M1)"),
             (r"DIN 6797|internal-tooth|tooth washer|star washer|DIN 6798", r"FH-M3-10|lid PE (bond|stud)|lid stud|bond-lid", r"flex tap|sense", "DIN 6796 M3 under the lid-stud nyloc (review-pebond5 M1)"),
-            (r"DIN 6797|internal-tooth|tooth washer|star washer|DIN 6798|serrated|Nord-?Lock", r"flex tap|Tap screw|joint:flex-tap", r"$^",
+            (r"DIN 6797|internal-tooth|tooth washer|star washer|DIN 6798|serrated|Nord-?Lock", r"flex tap|Tap screw|joint:flex-tap|tap contact|fit check", r"$^",
              "bare ISO 7380 M3 x 5 head on the flex ring, no washer (pcb layout-guidelines §15, 2026-12-07)")]
-STALE_DOCS = ("versions/v17-option-d/README.md", "docs/hardware-bom.md", "docs/torque.md", "docs/harnesses.md", "docs/v16-decisions.md", "docs/enclosure.md")
+STALE_DOCS = ("versions/v17-option-d/README.md", "docs/hardware-bom.md", "docs/torque.md", "docs/harnesses.md", "docs/v16-decisions.md", "docs/enclosure.md", "docs/flex-and-connectors.md")
 HIST = ("~~", "was ", "were ", "replaces", "replaced", "superseded", "rejected", "instead of", "until review-pebond", "not the ", "history", "losing", "pattern", "positive control", "dropped", "old ")
 def is_hist(l, i):
     """review-pebond5 MINOR 4: the match at l[i] is history only if it sits inside a struck ~~...~~ span, or inside a parenthesis (or the line's
@@ -382,6 +382,8 @@ def pem_checks():
           ("S17 linked to DigiKey 0190730132", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]].replace("/35605/", "/0190730132/")})),
           ("hardware-bom.md:194 as at d16f770", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]] + "\n| Front PE bond stud (SCS FH-M4-12: rings + DIN 6797 J + DIN 985 nyloc) | stud = SCS; S3, S2 |"})),
           ("harnesses.md:112 as at d16f770", dict(base, **{STALE_DOCS[3]: base[STALE_DOCS[3]] + "\n| A3 PE bonds | front stud FH-M4-12: DIN 6797 J M4 + nyloc, 1.5 N·m |"})),
+          ("torque.md flex tap with a serrated head (old row 9)", dict(base, **{"docs/torque.md": base["docs/torque.md"] + "\n| Tap screw (5) [joint:flex-tap] | M3 × 6 | – | 0.6 N·m | use a serrated plated M3 or Nord-Lock |"})),
+          ("flex fit-check buy list with serrated M3 × 6", dict(base, **{"docs/flex-and-connectors.md": base["docs/flex-and-connectors.md"] + "\nOrder for the fit check: 10 × M3 × 6 plated/serrated"})),
           ("wall bond with a tooth washer", dict(base, **{STALE_DOCS[0]: base[STALE_DOCS[0]] + "\n0. ring, internal-tooth washer, ISO 7380 M3 x 4 into each wall clinch nut (S-M3-0)"})),
           ("wall bond with a star washer", dict(base, **{STALE_DOCS[0]: base[STALE_DOCS[0]] + "\n0. ring, star washer, ISO 7380 M3 × 4 into each wall clinch nut (S-M3-0), DIN 6796 spare"})),
           ("wall bond with DIN 6798 A M3", dict(base, **{STALE_DOCS[0]: base[STALE_DOCS[0]] + "\n0. ring, DIN 6798 A M3, ISO 7380 M3 × 4 into each wall clinch nut (S-M3-0), DIN 6796 spare"})),

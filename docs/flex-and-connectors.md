@@ -41,7 +41,7 @@ First count 18 of 26; now **12 of 26** under 3 × wire OD (loose bundles judged 
 
 ## 4a. Flex, pcb's design so far (lanes/pcb/flex/, 2026-11-30)
 - Spine moved to **y +17** (pcb's idea): one vertical jog of 19 mm instead of 51; developed length 198.8 mm to the tip (was 217.4); 11.3 mm straight after bend 1; jog ends 4.6 mm under the fan. Three taps on the −y side get 43 mm tabs that cross y 0 only at cell boundaries (clear of the vents by 1.0 mm).
-- Two copper layers, vias only in the stiffened spine, 0603 NTCs on the tap tabs, M3 screw as the tap contact (serrated or plated).
+- Two copper layers, vias only in the stiffened spine, 0603 NTCs on the tap tabs, M3 screw as the tap contact: bare ISO 7380 M3 × 5 A2 head on the ring, no washer, 0.6 N·m max (torque.md [joint:flex-tap], 2026-12-07).
 - **The old "fusible neck opens in milliseconds" rule is false** for a short at the connector: 0.3 mm × 18 µm traces limit it to ≈ 1–1.7 A. New: 0.50 mm tap traces, 0.10 × 3 mm neck, 31–83 ms on paper for every adjacent pair; ⚠️ coupon test before ordering; chip fuse per tap is the open fallback.
 - REG12 bug found by pcb in the BQ OTP list (0x0D → REG2 off, contactor dead): corrected to 0xFD.
 
@@ -52,7 +52,7 @@ First count 18 of 26; now **12 of 26** under 3 × wire OD (loose bundles judged 
 - Losing options: rigid FR4 tap board clamped at 5 taps (2.13 mm end to end; slots do not work once clamped); straight FFC at y 24.5 (fan fills the rear gap to y 27.8; needs J201 at y ≥ 32, a BMS connector move); ring-lug wires with fuses on the BMS (0.3–0.5 m unfused, over W3's 178 mm).
 
 ## 4b. Order for the fit check (with the parts order, not now)
-2 × FH12-12S-0.5SH(55), 1 × 0.5 mm 12-way FFC, 10 × M3 × 6 plated/serrated. Used to measure insertion depth, the connector's front face, and whether the ears clear the open lever.
+2 × FH12-12S-0.5SH(55), 1 × 0.5 mm 12-way FFC, 10 × ISO 7380 M3 × 5 A2 (D10, from the Bolt Depot order). Used to measure insertion depth, the connector's front face, and whether the ears clear the open lever.
 
 ## 5. Open
 - ⚠️ Flex outline, stack and stiffener: pcb. Insertion depth unmeasured (measure a real FH12).

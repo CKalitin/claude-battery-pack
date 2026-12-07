@@ -20,17 +20,17 @@
 | Home Depot (C7) | CAD 5.37 = USD 3.76, free delivery | same | not built |
 | Local (C8 epoxy, C9) | ≈ USD 16 est. ⚠️ | same | |
 
-**Parts at BOM prices (no shipping or tax): USD 249.25** (238.67 before S9 became the maker's M5 thread-former, McMaster 99461A977 pack of 25, 2026-12-04; 238.41 before S9b 4 → 6, review-pebond7 MINOR 1; 238.13 before the S9 swap to #10 + #12 fallback, review-pebond6 M1; 252.94 before the cart re-total). Tools T*/F* are not in it (the F2–F4 build-stand parts in the carts are USD 3.89).
+**Parts at BOM prices (no shipping or tax): USD 248.75** (249.25 before D14 was dropped, 2026-12-07; 238.67 before S9 became the maker's M5 thread-former, McMaster 99461A977 pack of 25, 2026-12-04; 238.41 before S9b 4 → 6, review-pebond7 MINOR 1; 238.13 before the S9 swap to #10 + #12 fallback, review-pebond6 M1; 252.94 before the cart re-total). Tools T*/F* are not in it (the F2–F4 build-stand parts in the carts are USD 3.89).
 
 | Section | USD |
 |---|---|
 | Fuses (spares only) | 66.24 |
 | Power-joint hardware | 25.23 |
 | Module | 22.85 |
-| Decks, bay, BMS, converters | 31.52 |
+| Decks, bay, BMS, converters | 31.02 |
 | Shell, lid, front | 36.82 |
 | Bench consumables | 66.59 |
-| **Total** | **249.25** |
+| **Total** | **248.75** |
 
 **What changed in the cart re-total (2026-12-04), 252.94 → 238.13:** C8 epoxy 30.49 (DigiKey, not sold to Canada) → ≈ 8.00 est. local (−22.49); C1 solder sleeves bought, 10 × CAD 1.034 = USD 7.25 (+7.25; it clears DigiKey's free-shipping line and makes that order CAD 5.22 cheaper); C3 Kapton on hand and C1 were already out; S9 read 0.78 (was 0.60 est.); D7 10 not 9 (+0.26); the C5 / C9 / C10 values unchanged. Only C8 and C9 (16.00) are still estimated.
 
@@ -43,7 +43,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 
 | Order | Cart | Lines | Subtotal | Shipping to BC | Tax / duty | Total to BC | To Blaine WA 98230 | Delivery |
 |---|---|---|---|---|---|---|---|---|
-| **Bolt Depot** | guest cart in the host Chromium (boltdepot.com/ShoppingCart, 34 items; #7128 (D14) removed 2026-12-07, subtotal re-read 40.29); "Save Cart" needs an account, so the paste list is below | 35 (34 BOM part numbers, D10 + S16 merged as #18787 × 18; + tools F3 #6630 × 4, F4 merged into #4514 → 31; the #9870 / #9872 fan screws removed 2026-12-04, S9 is now McMaster) | **USD 40.79** (cart re-read 2026-12-04 after removing #9870 × 6 and #9872 × 6; was 42.11) | USD 45.51 (USPS International, 1.9 lb) | none collected; "Taxes and duty fees are the responsibility of the customer upon delivery" ⚠️ GST 5 % + PST 7 % ≈ CAD 7 plus a Canada Post handling fee likely | **USD 86.30** + import taxes | USD 16.36 Economy + 5.07 WA tax = **USD 62.22** (UPS Ground 17.96) | BC 6–12 days; WA 3–7 business days |
+| **Bolt Depot** | guest cart in the host Chromium (boltdepot.com/ShoppingCart, 34 items; #7128 (D14) removed 2026-12-07, subtotal re-read 40.29); "Save Cart" needs an account, so the paste list is below | 34 (33 BOM part numbers after D14 left, D10 + S16 merged as #18787 × 18; + tools F3 #6630 × 4, F4 merged into #4514 → 31; the #9870 / #9872 fan screws removed 2026-12-04, S9 is now McMaster) | **USD 40.29** (cart re-read 2026-12-07 after removing #7128 × 10; 40.79 on 2026-12-04 after removing #9870 × 6 and #9872 × 6; was 42.11) | USD 45.51 (USPS International, 1.9 lb) | none collected; "Taxes and duty fees are the responsibility of the customer upon delivery" ⚠️ GST 5 % + PST 7 % ≈ CAD 7 plus a Canada Post handling fee likely | **USD 85.80** + import taxes | USD 16.36 Economy + 5.02 WA tax = **USD 61.67** (UPS Ground 17.96) | BC 6–12 days; WA 3–7 business days |
 | **DigiKey** (digikey.ca, signed in, CAD) | **[digikey.ca/short/3v75f4jd](https://digikey.ca/short/3v75f4jd)** (share link: opens a copy of the cart) | 12: M5, D1, D4, D6, D7 (× **10**: cheaper than 9 at the 10 break), S7, S8, S17, S18, C5, F2 (Keystone 435 × 6, build stand), **C1 CWT-9002 × 10** | **CAD 101.66** | **free** (FedEx International Priority; free over CAD 100) | GST 5.08 + PST 7.12, collected at checkout | **CAD 113.86** | — | in stock, ships now, except **S8 Harwin R30-6700394: backorder, 5 expected 09-Dec-2026** (DigiKey ships what is in stock and the backorder later unless "ship complete" is chosen at checkout ⚠️ backorder shipping charge not read). Line totals CAD: M5 19.00, D1 12.06, D4 7.97, D6 13.01, D7 3.80, S7 4.90, S8 2.31, S17 4.96 (2.48 each live, was 2.45 in the API read), S18 2.04, C5 17.43, F2 3.84, C1 10.34 |
 | **McMaster** | order page in the host Chromium (mcmaster.com/order, signed in, 8 lines); paste list below | 8: J5, J13, J14, M6, S2, S15, S19, S9 | **USD 47.05** (matches the BOM; was 35.15 before S9) | **USD 22.64** Standard (read on the order page 2026-12-04, signed in; earlier as a guest it showed only after payment details) | DHL clears customs; GST/PST billed by the carrier ⚠️ | **USD 69.69** | — | 1–4 days international (McMaster page) |
 | **Fisheries Supply** | guest cart in the host Chromium (fisheriessupply.com/order/cart) | 3: Blue Sea 5189 (250 A), 5177 (50 A), 5175 (30 A), 1 each, all in stock; **USD 22.08 each, re-read 2026-12-04** | **USD 66.24** | USD 31.78 (estimate, postal code only) | none collected ⚠️ GST/PST on import ≈ CAD 11 | **USD 98.02** + import taxes | USD 12.85 + 6.56 WA tax = **USD 85.65** | ships immediately |
