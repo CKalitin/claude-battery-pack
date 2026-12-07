@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: orders ready except BMS parts price: LED REV C cart PASS (independent check); BMS C1+IMON waits NextPCB B-AA11 price; then one Zep email (Chris OK) and pay
+Current task: PCB-25 per-IC datasheet layout audit (opus helper) before BMS payment; orders: LED REV C payable, BMS + flex under NextPCB review
 Blockers: NextPCB: review BMS ASA16/AA11/B-AA11 + flex ASA14
-Next step: on B-AA11 price: Zep email card (LED ASA17/AA12 + BMS ASA16/AA11) on PCB-22, ping Chris
-Idle-ok: waiting on NextPCB review of BMS ASA16/AA11/B-AA11 and flex ASA14 (China workday from ~01:00 UTC Mon Dec 7)
+Next step: check the audit result in PCB-25; fix any rev C1 finding before payment; then B-AA11 price → Zep email card
 
-Last result: 03:25 UTC: mail check nothing new; NextPCB cart unreadable until Chris signs in (CAPTCHA), ops told
+Last result: 04:05 UTC: decoupling sweep BMS rev C1 + LED REV C fine (PCB-25, c2aff3a4); skill gained per-IC layout checklist; NextPCB signed out (CAPTCHA), ops told
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
