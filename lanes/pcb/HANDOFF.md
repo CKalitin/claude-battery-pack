@@ -1,4 +1,4 @@
-# pcb handoff (written 2026-12-07 ~05:30 UTC, before a fresh restart)
+# pcb handoff (rewritten 2026-12-07 ~06:30 UTC, before a fresh restart; the session of 05:12–06:30 changed only the maker-rules section below)
 
 ## What I'm doing
 Getting the three NextPCB orders payable for Chris, and keeping the issues true. Nothing is paid. Never pay, order or check out. Never delete cart items.
@@ -12,7 +12,10 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
    - read the cart;
    - put the BMS payment card on PCB-23: pay P-E115379ASA16 $153.97 + T-E115379AA11 $218.87 + B-AA11 (price to come);
    - ping Chris with `notify-chris` only if the card is state `you`.
-3. **NextPCB signed Chris out of host Chromium (Dec 7).** The login needs a CAPTCHA, so agents can't read the cart until he signs in. Ops has been told. Until then, watch Gmail hourly:
+3. **Fallback work while waiting (maker rules, see the section below):**
+   - Before the flex is paid, a fresh reviewer must check §15 of layout-guidelines.md.
+   - Before the cable release, close the OPEN rows in cables/maker-rules.md.
+4. **NextPCB signed Chris out of host Chromium (Dec 7).** The login needs a CAPTCHA, so agents can't read the cart until he signs in. Ops has been told. Until then, watch Gmail hourly:
    `(from:nextpcb.com OR from:pcbway.com) newer_than:2h -from:gretchen@nextpcb.com`
    - Gretchen is a bot: never reply to her.
    - Do one lean command per hour, and nothing more.
@@ -41,7 +44,7 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 
 ## Jobs, helpers, crons
 - **No helpers running.** All were shut down: pcb-led-617, pcb-PCB-22-upload, the cart checks, pcb-PCB-25-layout-audit, qjf-sources, qjf-judge, and the email check.
-- **Session cron:** checkpoint `23,53 * * * *` (prompt in `lanes/pcb/requests.md` "checkpoint" section). Recreate it at every session start; it also covers the hourly Gmail watch. Recreated 2026-12-07 05:14 UTC.
+- **Session cron (dies with the session, so recreate it):** checkpoint `23,53 * * * *` (prompt in `lanes/pcb/requests.md` "checkpoint" section). Recreate it at every session start; it also covers the hourly Gmail watch. Recreated 2026-12-07 05:14 UTC.
 - **PCB-25 lint:** `issue lint` flags the Dec 6 21:58 post (689 chars unbroken). Posts can't be edited; a bulleted restatement was posted below it (Dec 7). Ignore that lint line.
 - **No background jobs.**
 
@@ -55,7 +58,13 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
   - TE 62253-2, TE 35605 CMA on C-35605;
   - housing mating rows.
   - Anderson DS-PP1545 REV 9 is already read: pp. 2 and 9.
-- **B3 flex rows are done:** `bms/design/layout-guidelines.md` §15, 6 PASS and 6 OPEN, measured on the ordered board md5 0f60b831.
+- **Flex tap screw, settled by main-battery (cb71727):**
+  - ISO 7380 M3 × 5 A2 button head, bare (dk 5.7), no washer;
+  - 0.6 N·m max, dry, no locker, retorque at 24 h;
+  - no serrated head, tooth washer or Nord-Lock on the flex.
+  - flex/design.md "Ring" row and §15 updated (67761a0f).
+  - main-battery's torque.md [joint:flex-tap] cites §15, and fasteners17 enforces it.
+- **B3 flex rows are done (now 13 rows: 7 PASS, 6 OPEN):** `bms/design/layout-guidelines.md` §15, 6 PASS and 6 OPEN, measured on the ordered board md5 0f60b831.
   - OPEN: tip thickness and stiffener (waits on NextPCB's written stack-up), the 0.5 ± 0.1 tip dimension, insertion depth (needs a real FH12), MFU/NCU18 lands, ring torque.
   - §15 was written by pcb itself, so a fresh reviewer must check it before the flex is paid.
   - Gotcha: `flex/gates.sh` regenerates flex.kicad_pcb (new UUIDs, different md5). Afterwards run `git checkout` on the board, or run `dfm_gates.py` alone.
