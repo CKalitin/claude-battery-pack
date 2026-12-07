@@ -27,6 +27,7 @@ Reviewer: independent, fresh context (pcb-review skill, checklist §5 "Every IC"
 - 3 items NOT CHECKED (listed at the end).
 - Every FAIL is a deviation from a recommendation, and its effect is small on this board.
 - None of them needs a rev C1 edit before the order. All are rev D backlog items. M1 and M2 are cheap enough to do in C1 if the board is reopened for another reason.
+- **Sections 12–14 (BMS Q/J/F, second reviewer, 2026-12-07): 0 BLOCKER, 0 MAJOR, 0 MINOR, 5 NOTE (N8–N12).** 41 rows: 33 PASS, 2 FAIL as written (Q801/802 test-condition copper, SOT-23 pad width; effect nil for both), 4 N-A (no maker rule), 2 NOT CHECKED (J201 stencil thickness, F201/202 dry fit). No rev C1 edit needed before payment.
 
 | IC | Part | PASS | FAIL | N-A | Not checked |
 |---|---|---|---|---|---|
@@ -160,6 +161,63 @@ Covers LED* (all 617 pixels: same footprint, same cap pattern). I sampled LED1, 
 | J1 Mini-Fit Jr: datasheet gives a hole pattern only | +5V pin straight into the In2 +5V plane; GND_IN through F1 | PASS |
 | Molex PCB layout (PS doc) hole/keep-out dims vs footprint | Not in scope (footprint, checked at release) | NOT CHECKED |
 
+## 12. BMS FETs/BJTs (Q401, Q801, Q802, Q803, Q901–Q904, Q1001–Q1003, Q1101, Q1102)
+Added 2026-12-07 by a second independent reviewer (fresh context; board md5 8f4619c8, unchanged). Sources: `layout-sources-qjf.md`. I re-read every ⚠️ value I rely on from the PDF (rendered page or `pdftotext -layout`). Board numbers measured with pcbnew (KiCad 10). Where the maker gives no land, the footprint is judged against IPC-7351 / the KiCad library footprint the maker's drawing matches, and the row says so.
+
+| Rule (quoted) | Source (doc rev page) | Board measurement | Verdict |
+|---|---|---|---|
+| **Q801/802** copper land: drain 2×1.145 = 2.29 wide × 1.9 + 0.46 = 2.36 tall; source pad (pins 1–3) and separate gate pad, 0.9 tall, 1.0 below centre; 0.65 pitch | Infineon PG-TSDSON-8 FL footprint drawing, 1 p. (no rev), "copper" | Drain pads 5–8 together 2.39 × 2.46; source pads 1–3 1.74 × 1.00; gate 0.44 × 1.00; each edge +0.05 mm vs the drawing, positions within 0.03 mm | PASS |
+| **Q801/802** solder-mask openings (hatched): drain 2.29 × 2.36, source 3 lead openings 0.34 wide, gate 0.34 × 0.9 | same drawing, "solder mask" | Custom mask pads 2.290 × 2.360 (drain) and 1.640 × 0.900 (source, with lead notches); gate mask 0.34 × 0.90: identical. Copper 0.05 mm under mask at each edge | PASS |
+| **Q801/802** stencil apertures: 4× 0.24 × 0.6, 2× 0.24 × 1.4, 1.09 × 1.4, 2× 0.668 × 0.35, 3× 0.24 × 0.3 ("0.3 3×"), gate 0.24 × 0.7 | same drawing, "stencil apertures" | F.Paste-only pads: 4× 0.24 × 0.6, 2× 0.24 × 1.4, 1.09 × 1.4, 2× 0.67 × 0.35, 3× 0.24 × 0.3, 0.24 × 0.7. Numbered copper pads carry no paste | PASS |
+| **Q801/802** pinout "Drain Pin 5-8, Gate Pin 4, Source Pin 1-3" | BSZ146N10LS5 DS Rev 2.3 p.1 | Q801 S = GV14_MID, G = Net-(D801-K), D = /GV14_X2; Q802 S = GND, G = Net-(Q802-G), D = GV14_MID | PASS |
+| **Q801/802** R_thJA 60 K/W is for "Device on 40 mm x 40 mm x 1.5 mm epoxy PCB FR4 with 6 cm2 (one layer, 70 µm thick) copper area for drain connection" | DS Rev 2.3 p.3, Table 3 fn 2 | Q801 drain (/GV14_X2): ≈ 6 mm² pad + 2.0 mm COIL tracks (2 vias 2.5 mm away). Q802 drain (GV14_MID): ≈ 6 mm² pad + 4.2 mm² F.Cu zone + 8.2 mm² track ≈ 0.18 cm², 1 oz. ≈ 3 % of the test condition: the board is the "minimal footprint" row, 62 K/W max | FAIL as written (it is a test condition, not a rule); thermal judged in the next row. NOTE N8 |
+| **Q801/802** at the real coil current: T_j max 150 °C (Table 2 p.3); R_DS(on) 20.8 mΩ max at V_GS 4.5 V (Table 4 p.4), × 1.5 hot = 31 mΩ | DS Rev 2.3 pp.3–4; coil current `parts/gv14-driver.md` (5.2 A worst pick-up, 75 ms; 0.23 A hold) | Pick-up: 5.2² × 0.031 = 0.84 W per FET for 75 ms; even with the steady-state 62 K/W, +52 K → T_j ≤ 112 °C at T_A 60 °C ⚠️ (enclosure ambient assumed). Hold: 1.6 mW, +0.1 K. Economizer failed (pick-up current continuous; at 60 °C the coil is +14 %, ≈ 4.0 A): 0.49 W → +30 K self + ≈ 15 K from the other FET 5.4 mm away ⚠️ → ≈ 105 °C | PASS |
+| **Q801/802** thermal vias, copper spreading, Kelvin source: no guidance | DS pp.1–11 and footprint drawing (searched) | Q802 source pads sit in the F.Cu GND pour with 6 GND vias to In1 at 1.1–2.5 mm | N-A (no maker rule) |
+| **Q801/802** source/gate routing: no maker rule | — | Q801 S to Q802 D through a 3.0 mm wide GV14_MID F.Cu zone, 1.5 mm long. Gates 0.2–0.25 mm, ≈ 10 mm (Q801, via 1 k and D801) and 9.2 mm (Q802), F.Cu. Hard switching only, no PWM (GV14 note 7), so gate-loop inductance has nothing to ring against that matters | N-A (no rule); routing adequate |
+| **Q901/902** land: the datasheet's pad page is "Recommended Minimum PADs for PowerPAK 8 x 8L Single" (wrong package); no SOT-23 land in the document | Vishay SI2319DDS 79400 S24-0965 Rev B p.8 | KiCad `SOT-23` (IPC-7351 nominal): 3× 1.475 × 0.60 at 1.875 row pitch, 0.95 lead pitch. Matches onsemi's case-318 land (row below) as a superset | N-A (no maker land; IPC-7351 PASS) |
+| **Q901/902** "Maximum under steady state conditions is 175 °C/W"; R_DS(on) 0.100 Ω max at V_GS 4.5 V | 79400 Rev B p.1, note d | Precharge ≤ 1.46 A for ≤ 0.5 s (`intent.md`): 0.21 W → ≤ +37 K even taken as steady state | PASS |
+| **Q1001/1002/1101/1102** Suggested Pad Layout SOT23: C 2.0, X 0.8, Y 0.9, Y1 2.9 (X pad width, Y pad length) | Diodes DMN61D8L DS37630 Rev 4-2 p.8 | KiCad `SOT-23`: 0.60 wide × 1.475 long at 1.875 row pitch. Lengthwise it covers the maker's pads (±0.55…±1.45 inside ±0.20…±1.675); it is 0.20 mm narrower | FAIL as written (width); effect nil, NOTE N9 |
+| **Q1001/1002/1101/1102** R_θJA 321 °C/W "with minimum recommended pad layout" (Note 5); R_DS(on) 2.4 Ω max at V_GS 3 V | DS37630 Rev 4-2 pp.2–3 | Q1001 and Q1002 are in series and carry the charger-relay coil, 162 mA continuous while charging (`intent.md`): 63 mW, +20 K each. Q1101/Q1102 see latching-relay pulses only | PASS |
+| **Q803/1003, Q903/904** "RECOMMENDED MOUNTING FOOTPRINT": 3× 0.56 × 0.95 pads, 2.90 overall, 0.95 pitch | onsemi 98ASB42226B (CASE 318, issue AU, 14 Aug 2024) p.7 of BSS138LT1/D Rev 15. MMBT3904LT1/D Rev 15 cites the same case number; I read the BSS138 copy | 3× 0.60 × 1.475, 3.35 overall, 0.95 pitch: copper is a superset of the maker's pads | PASS |
+| **Q803/1003, Q903/904** R_θJA 556 °C/W, P_D 225 mW | BSS138LT1/D and MMBT3904LT1/D Rev 15 p.1 | Q803/Q1003 are sense pull-downs (µA–mA); Q903/Q904 drive the precharge P-FET gates (mA): each ≪ 10 mW | PASS |
+| **Q401** Suggested Pad Layout SOT89: C 1.500, X 0.580, X2 1.933, Y 1.730, Y4 4.530 | Diodes FCX491A DS33055 Rev 6-2 p.6 | Pads 1/3 0.580 × 1.730 at 1.500 pitch; tab pad 2 (custom) 1.933 × 4.530. Tab inner shape (X1, Y1–Y3) not compared edge by edge, bounding box equal | PASS |
+| **Q401** pinout 1 B, 2 C (tab), 3 E | DS33055 p.1 | pad 1 BREG, pad 2 Net-(Q401-C), pad 3 REGIN | PASS |
+| **Q401** R_θJA 125 °C/W "on 15mm X 15mm FR4 PCB with high coverage of single sided 1 oz copper" | DS33055 p.2 Note 5 | ≈ 46 mW (`parts/bq76952.md`) → +6 K, though collector copper is only the tab + 1.1 mm² of track | PASS |
+
+## 13. BMS connectors (J201, J202, J203, J204, J205, J206, J207, J208, J601)
+
+| Rule (quoted) | Source (doc rev page) | Board measurement | Verdict |
+|---|---|---|---|
+| **J201** land width "0.3±0.03 (Land)", land length 1.3±0.1, A 5.5 (12 contacts) | Hirose FH12 catalog p.10, 0.5 mm bottom contact, Land/Metal Mask table | 12 pads 0.28 × 1.30 at 0.50 pitch, span 5.50 | PASS (0.28 within ±0.03) |
+| **J201** mounting tabs: B 11.1, C 7.5, tab 2.2±0.1, 1.5±0.1 from the signal land | same | MP 1.80 × 2.20 at 9.30 centre to centre → outer 11.10, inner 7.50; signal to MP centre 3.25 = 0.65 + 1.5 + 1.1 | PASS |
+| **J201** "Fully insert the FPC/FFC parallel to mounting surface, with the exposed conductive traces facing down"; "insert perpendicularly with respect to the connector" | FH12 catalog, bottom contact, Operation 2) and Precautions 5) | FPC enters the −x face; connector front (fab) at x 100.40, board edge 99.95: the tail comes straight and flat from off-board, nothing in between. Flex side: `flex/design.md` R1 "contacts down", tip 0.30 ± 0.05 with PI stiffener ≥ 0.188 (Hirose: FPC 0.3 ± 0.05, "stiffener thickness to 0.188 (7.5mil) min.") | PASS |
+| **J201** actuator: "Do not apply force in the direction of arrows A, B, or C while the lock lever is open"; no keep-out given | FH12 catalog, Precautions 3) | Courtyard 100.02–107.97 × 114.42–126.59 holds no other part (DRC courtyard clean) | PASS |
+| **J201** "Recommended metal mask thickness : 0.15mm" | FH12 catalog p.10 | Stencil thickness is an order parameter of the PCBA, not in the board file | NOT CHECKED (confirm on the NextPCB stencil line) |
+| **J202/203/204/205/206/207/208** circuit holes ".071±.002 (1.80±.05) DIA." | Molex 55690002-SD Rev A2 sheet 1, recommended hole layout | All 30 circuit holes 1.800 | PASS |
+| **J202/203/204/205/206/207/208** ".165±.004 (4.20±.10) NON-ACCUM." pitch; rows ".217±.004 (5.50±.10)" | same | 4.200 pitch, 5.500 rows on all | PASS |
+| **J202/203/204/205/206/207/208** peg holes ".118±.002 (3.00±.05) DIA." at ".287±.003 (7.30±.08)" from the ckt #1 row | same | 3.000 NPTH, 7.300 from the near row on all seven | PASS |
+| **J202/203/205** peg spacing: 6 ckt "B" 8.4, 8 ckt 12.6; 4 ckt one peg ".083±.003 (2.10±.08)" off the ckt column. **J204/207/208** (2 ckt): peg on the ckt column | same | J202 12.600; J203, J206 8.400; J205 2.100; J204, J207, J208 0.000 | PASS |
+| **J202/203/204/205/206/207/208** "RECOMMENDED HOLE LAYOUT FOR .070/(1.78) MAX. THICK P.C. BOARD" | same | Board 1.6 mm | PASS |
+| **J202/203/204/205/206/207/208** pad size: Molex gives holes only | — (IPC-2221 class 2) | 2.7 × 3.7 oval; J206.5 trimmed to 2.7 × 2.7 for the AC_SENSE clearance (B34a): annular ring ≥ 0.45 mm | PASS |
+| **J202/203/204/205/206/207/208** mating plug and finger clearance: no keep-out on the sheet; mated length "23.50 REF", latch on top; mates with 5557 receptacle | same, mating view | Housing fronts (KiCad fab) 0.45 mm inside the board edge on all seven, mating straight off the board (J202–J205 +y edge, J206/J207 −y edge, J208 −x edge): the plug and its latch are fully off-board and the latch is pressed from above. Tightest pair J203–J205: housings 1.2 mm apart | PASS; NOTE N11 |
+| **J202/203/204/205/206/207/208** "10) PARTS ARE NOT DESIGNED FOR CURRENT SHARING." | same, note 10 | J205 GND on pins 3 + 4 in parallel, but either pin alone carries the full 2.8 A LED current; J204 coil 5.2 A pulse on one pin; nothing relies on sharing | PASS |
+| **J202/203/204/205/206/207/208** "9) CONNECTORS ARE NOT TO BE MATED AND UNMATED WHILE CIRCUITS ARE LIVE." | same, note 9 | J203.2/.4, J204.1 and J206.1 are B+ whenever the pack is connected. `bringup.md`: "Do not plug or unplug any connector live." | PASS on the board; procedure item, NOTE N12 |
+| **J601** "8x 0.30", "4x 0.60" pads, "12x 1.15" long, 0.50 pitch, "Tolerance: ±0.05mm" | GCT USB4105 drawing B4 (rev 18/12/23) sheet 1, Recommended PCB Layout | 0.28 / 0.58 × 1.15, 0.50 pitch | PASS (−0.02 within ±0.05) |
+| **J601** shell slots: upper "2x 1.70" slot in "2x 2.10" pad, lower "2x 1.40" in "2x 1.80", "4x 0.60" slot width, "4x 1.00" pad width, 8.64 across | same | Upper 0.60 × 1.70 drill in 1.00 × 2.10; lower 0.60 × 1.40 in 1.00 × 1.80; 8.64 across | PASS |
+| **J601** "2x Ø0.65" holes at 5.78; lower slot to peg "3.68", to the signal land "4.18" | same | 0.65 NPTH at 5.78; 3.68; 4.18 (to the land's inner edge, which is the upper-slot centre line) | PASS |
+| **J601** "PCB Edge" at the shell front (front to lower tab 2.60); plug overmold "1.85 Min" | same, layout and Plug and Receptacle Mating View | Shell front ≈ 0.55 mm inside the board edge (lower slot 3.20 mm from the edge): overmold to board-edge clearance ≈ 1.3 mm ⚠️ (my reading of the 1.85 Min dimension) | PASS; NOTE N10 |
+
+## 14. BMS fuse clips (F201, F202)
+
+| Rule (quoted) | Source (doc rev page) | Board measurement | Verdict |
+|---|---|---|---|
+| **F201/202** 3517 mounting detail: four holes ".067 [1.70] DIA." | Keystone catalog 75 p.54, "Fuse Clip Layout & Mounting Details" | 4 × 1.700 PTH per fuse, 2.7 mm pads | PASS |
+| **F201/202** ".266 [6.8]" between the two legs of a clip | same | 6.76 | PASS (−0.04 mm; leg 0.51 mm thick in a 1.70 hole) |
+| **F201/202** "'L' DIM." for "5mm × 20mm" ".910 (23.1)", outer hole to outer hole (the drawing's arrow ends on the outer holes) | same | 23.11 (310.855 − 287.745) | PASS |
+| **F201/202** "ALL MOUNTING DIMENSIONS ARE FOR REFERENCE ONLY. PLEASE VERIFY YOUR FUSE LAYOUT PRIOR TO FABRICATION." | same, header note | No dry fit of a real 3517 pair and a 5 × 20 fuse has been done | NOT CHECKED (dry-fit at goods-in; the board is already in the order set) |
+| **F201/202** 3517 "UL rating 15 A", ".020 (.51) Brass, Tin Plate" | Keystone catalog 75 p.52 | F201 5 A T, F202 2 A T | PASS |
+| **F201/202** Schurter SPT 5×20: "ø 5.2 +0.1/-0.2 × 20 ±0.5 mm"; no PCB or clip rules | Schurter SPT 5×20 datasheet p.1 | Fits the 5 × 20 clip; F201 and F202 11.5 mm apart → 6.3 mm between fuse bodies for a puller | N-A (no rule) |
+
 ---
 
 ## Findings
@@ -198,10 +256,28 @@ Covers LED* (all 617 pixels: same footprint, same cap pattern). I sampled LED1, 
 - **N6.** RILM and CdVdT ground ends return through the pour and plane, not by trace to pin 8. The ILM loop carries µA and CdVdT is a ms-scale ramp. Nothing to do.
 - **N7.** SK6805: no series R between pixels. The datasheet's reason (hot-plug during test) doesn't apply on board, and every pixel re-shapes the data. Nothing to do.
 
+- **N8. Q801/Q802 drain copper is ≈ 0.06–0.18 cm², not the datasheet's 6 cm² test condition** (section 12).
+  - Effect: R_thJA is the "minimal footprint" 62 K/W, not 60 K/W. At the real duty (0.84 W for 75 ms, 1.6 mW hold) T_j ≤ 112 °C even as a steady-state bound; with the GV14 economizer failed, ≈ 105 °C at 60 °C ambient ⚠️. Under 150 °C in every case.
+  - Fix: none for C1. Rev D backlog: grow the GV14_MID and X2 pours on F.Cu/B.Cu (inside the COIL 2 mm clearance class) to ≥ 1 cm² each.
+- **N9. SOT-23 pads are KiCad's IPC-7351 0.60 mm, Diodes suggests 0.80 mm** (Q1001/1002/1101/1102; the same footprint on Q803/1003, Q901–Q904).
+  - Effect: none expected. The lead is ≤ 0.5 mm wide, so 0.05 mm side margin; length covers the maker's pad; onsemi's own land is 0.56 wide.
+  - Fix: none. Rev D only if the assembler reports SOT-23 defects.
+- **N10. J601 sits ≈ 0.55 mm behind the board edge; GCT puts the edge at the shell front.**
+  - Effect: the plug overmold still clears the board edge by ≈ 1.3 mm ⚠️ (reading of "1.85 Min"). What matters more is the enclosure wall thickness in front of it: main-battery's scope.
+  - Fix: none for C1. Tell main-battery the shell front is 0.55 mm inside the board edge.
+- **N11. Mini-Fit plugs: J203 and J205 housings are 1.2 mm apart.**
+  - Effect: both latches are pressed from above and pulled straight off the edge, so it works; gripping one plug beside the other is tight.
+  - Fix: none for C1. Rev D: ≥ 3 mm between neighbour housings if the edge allows.
+- **N12. Molex note 9, no live mating, applies to J203, J204 and J206 (B+ pins).**
+  - Effect: procedure only. bringup.md already says "Do not plug or unplug any connector live"; the pack assembly order must connect the BMS harnesses before the B+ tap (or with the pack disconnected) and disconnect in reverse.
+  - Fix: main-battery to state it in the version README's assembly order.
+
 ## Not checked
 1. ESP32 U.FL antenna and cable route inside the enclosure (HDG §1.4.7 housing clearance): mechanical, main-battery's scope.
 2. TSD12C (D403): its datasheet has no layout section and refers to TI's ESD Layout Guide, which I didn't read.
 3. Molex Mini-Fit Jr J1 footprint against the Molex PCB layout drawing: footprint scope, not datasheet placement.
+4. J201 stencil thickness (Hirose 0.15 mm): an order parameter, not in the board file.
+5. F201/F202 dry fit of a real Keystone 3517 pair with a 5 × 20 fuse (Keystone: "verify your fuse layout prior to fabrication").
 
 Not re-done here, because it was covered elsewhere:
 - buck pin, footprint and thermal (`reviews/pcb23-c1-buck-review.md`);
