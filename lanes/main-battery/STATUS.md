@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: all main-battery orders ready since 4 Dec, waiting on Chris to pay; handoff written (lanes/main-battery/HANDOFF.md)
+Current task: makers' installation rules (docs/maker-rules.md + cad/makers17.py, ops rule 2026-12-06): built, independent Opus review running; orders still wait on Chris to pay
 Blockers: Chris: pay MB-30 McMaster, MB-31 SendCutSend (sign in or guest checkout), MB-32 Bolt Depot, MB-33 harness fallback. Lead times quoted on 4 Dec (SCS in hand Dec 15) now slip day for day
-Next step: check issues for Chris's payments/replies; then makers-installation-rules check (makers17.py) + BMS USB-C plug reach, per HANDOFF.md; recreate the Dec 15 inverter one-shot cron
-Last result: front plate holes = pcb LED REV C (617 LEDs, 0.000 mm, features17 PASS); MB-31 ready at USD 1,903.55
+Next step: fix the review's findings in maker-rules.md, re-run makers17.py, close the ledger row; then idle until Chris pays (15 Dec inverter cron e81a74f4 set)
+Last result: makers17.py PASS (92 bought lines covered, 39 rows: 19 PASS, 20 OPEN; 3 controls rejected; --release fails on 23 OPEN), commit f4494cc; J601 USB-C plug reach 35.7 mm clear (1419dc3)
 Idle-ok: waiting on Chris to pay MB-30..33; nothing main-battery owns moves before he pays
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)

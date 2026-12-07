@@ -3,7 +3,15 @@
 ## What I'm doing
 Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec deadline. All of them are waiting on Chris to pay. Nothing main-battery owns can move before he pays, except the queued work below.
 
-## Exact next step
+## Session of 2026-12-07 (fresh restart)
+- Crons: one-shot **e81a74f4** (16 Dec 00:03 UTC = 15 Dec 17:03 MST) inverter cut-off check, replaces e805c32f. Session-only: recreate after a restart.
+- mb-optC worktree and branch removed (its one commit was already in master as 69e01ed).
+- J601 USB-C plug reach done (1419dc3): 35.7 mm clear path, lid off; README step note.
+- Makers' installation rules built (f4494cc): `docs/maker-rules.md` (Register covers all 92 bought lines; Rules 39 rows, 19 PASS / 20 OPEN), `cad/makers17.py` (in full_run.sh after features17; `--release` fails on OPEN/NOT-CHOSEN/NO-DOC, 23 now), mech-design hard rule 18 + gate 2, mech-review checklist row. Source PDFs copied to /home/claude/reviews/maker-rules-sources/.
+- Budget (ops 2026-12-07): weekly 83 %, resets Wed 9 Dec 10:00; ≤ 4 points for this work; stop, commit and report at 88 %. No helpers except the one Opus reviewer (main-battery-maker-rules-review → docs/reviews/maker-rules-2026-12-07.md).
+- Biggest OPEN rows (assembly blockers, from torque.md too): SB175 180BBS stud torque (DS-SB175 rev C6 gives none; drawing 1S6498 unread), MRBF fuse tab torque, Blue Sea M10 mount, cell terminal nut torque, PEM C/L-to-edge on the DXFs.
+
+## Exact next step (before this session)
 1. Check `issue list --agent main-battery` for Chris's replies or payments. Answer in the thread (`issue post`), and update the card with `issue decided`/`reask` if he answers a question.
 2. When budget allows (weekly usage was 82 % on 7 Dec; ops sets limits), build the **makers-installation-rules check**. This is the ops rule of 2026-12-06 (docs/requests.md, last row).
    - Every bought part gets cited rows for its maker's installation rules (torque, bend radii, cutouts, keep-outs, hole patterns, crimp/mating), checked at every gate.
