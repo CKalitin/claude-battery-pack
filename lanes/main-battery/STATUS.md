@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: all main-battery orders ready; waiting on Chris to pay (checked 21:39 MST)
-Blockers: Chris: pay MB-30 McMaster, MB-31 SendCutSend (sign in or guest checkout), MB-32 Bolt Depot, MB-33 harness fallback
+Current task: all main-battery orders ready since 4 Dec; waiting on Chris to pay (checked 7 Dec)
+Blockers: Chris: pay MB-30 McMaster, MB-31 SendCutSend (sign in or guest checkout), MB-32 Bolt Depot, MB-33 harness fallback. Lead times quoted on 4 Dec (SCS in hand Dec 15) now slip day for day
 Next step: tidy Chris's SCS account cart if he signs in; otherwise nothing until he pays
 Last result: front plate holes = pcb LED REV C (617 LEDs, 0.000 mm, features17 PASS); MB-31 ready at USD 1,903.55
-Idle-ok: usage budget (Chris: ≤ 85% by end of Dec 5); checkpoint cron stopped; waiting on Chris to pay MB-30..33; nothing main-battery owns moves before he pays
+Idle-ok: waiting on Chris to pay MB-30..33; nothing main-battery owns moves before he pays
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
