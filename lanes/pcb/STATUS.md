@@ -5,7 +5,7 @@ Blockers: Chris: PCB-26 (OK to answer PCBWay's 2 BOM questions?), PCB-22 (send Z
 Next step: read lanes/pcb/HANDOFF.md; recreate checkpoint cron; PCB-22 Zep email on Chris's answer; BMS payment card when B-AA11 priced; fresh review of flex §15 before flex payment
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
-Last result: 08:50 UTC Dec 7: PCBWay asked 2 BOM questions on BMS T-1P18; reviewed reply on PCB-26 for Chris's OK
+Last result: 09:44 UTC Dec 7: hourly check: no new vendor mail; PCB-26 and PCB-22 wait on Chris
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
