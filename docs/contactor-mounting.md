@@ -293,3 +293,19 @@ T12–T18 (strap-foot nut didn't fit, leads over nuts, harness across the servic
 - **Why keep it:** the plate has to hold the contactor (0.44 kg) and the bars; the GV14's stud length (15.7, scaled) leaves ≈ 1.4 mm past the nut, so a spring washer doesn't fit.
 - **Do (no parts):** torque to the datasheet, **re-torque after the first 24 h and after the first hot run**, and re-check at each service. ⚠️ First-run check: mV drop across A1–A2 studs at 100 A before and after 10 thermal cycles; a rise of more than ~20 % means the clamp has relaxed (est. criterion).
 - **If it relaxes:** open the plate at the nuts (Ø18) and let the nuts bear on the copper; then the plate needs its own clamp points for the contactor (a bay screw through its ears). Rejected for now: adds parts.
+
+## GV14 support: stud mount vs flange screws (2026-12-07, makers' rules FAIL)
+
+**Finding.** Sensata GV14 datasheet Rev 28-Apr-2022, p. 3: "Upright Mounting / M5 or No. 10 Screws / Torque 1.7-4 Nm [15-35 in-lb]" through the flange (Ø5.8 holes at 68.3, brass inserts, p. 1). The C1 bay carries the inverted GV141BAX on its two M8 power studs only; the flange is unused (audit 2026-12-03 assembly, item at line 117). docs/maker-rules.md: GV14 support and flange rows FAIL.
+
+**Maker precedent for terminal-only mounting.** The same datasheet offers the GV14 "PCB Mount" (ordering code 4: "PCB, M8"; 0.38 kg; p. 3 "PCB Mounting / Power Connection / M8x1.25 bolt / Torque 10 Nm"). It has no flange: the body is held only by two M8 bolts through the PCB into its power terminals, and the same shock (50 G closed / 25 G open, 11 ms half-sine) and vibration (25 G, 10–2000 Hz) ratings apply (p. 1). Our joint is the same arrangement: body on its terminal faces, clamped through the two power terminals to 3.175 mm copper on a G10 plate. The difference is male studs (GV141) vs female inserts (GV144) ⚠️: Sensata does not say the stud roots of the upright version take the same loads.
+
+**Load check (self-check, est.).**
+- Clamp: 2 × M8 at 8 N·m, K ≈ 0.2 → F ≈ 8 / (0.2 × 0.008) ≈ 5.0 kN per stud, 10 kN total (disc springs keep it).
+- Shock: 50 G × 0.44 kg × 9.81 ≈ 216 N.
+- Sliding: friction capacity μ 0.15 × 10 kN ≈ 1.5 kN ≥ 216 N (×7). Lateral shock is carried by friction at the terminal faces, not by stud bending.
+- Tipping: CG ≈ 28 mm above the copper → 216 × 0.028 ≈ 6 N·m. Along the stud axis (pitch 26.7): 6 / 0.0267 ≈ 230 N of unloading per stud ≪ 5 kN preload. Across it, the terminal faces resist with 10 kN × ≈ 0.01 m ≈ 100 N·m ≫ 6 N·m.
+
+**Why flange screws are not a one-part fix.** Ears at CT ± 24.15 mm on the A1–A2 axis: (149.45, −23.25) and (101.15, −71.55); ear underside z 296.0, 43.0 mm above the copper top. Ear 1 sits directly over `bus_mod_in` (+ line copper, 1.5 mm from the ear axis, STL probe 2026-12-07); ear 2 clears `bus_mod_pos` by 8.5 mm. A standoff under ear 1 needs a hole in `bus_mod_in` and an insulating sleeve, or a bridge bracket to the deck-2 post: at least two SCS parts change, with the full run and review again, and the stud seat and ear standoffs over-constrain the body (Sensata dims ±0.5, so shim at assembly).
+
+**Options.** A: keep the stud mount on the PCB-mount precedent and the load check; no cart change. B: add 2 × M5 flange screws (≥ 2 SCS parts, ≈ 1–2 days and a full re-review). C: GV144 PCB-mount (no flange by design, out of stock on 2026-11-24).
