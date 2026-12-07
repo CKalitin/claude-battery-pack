@@ -14,7 +14,7 @@ Run: ~/.venvs/cad/bin/python cad/makers17.py [--release]"""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 DOC = os.path.join(ROOT, "docs", "maker-rules.md")
-VERDICTS = {"PASS", "FAIL", "OPEN"}
+VERDICTS = {"PASS", "FAIL", "OPEN", "DEVIATION"}       # DEVIATION: maker rule not met, accepted by Chris in an issue (his quote + MB-/PCB- ID in our value)
 STATUSES = {"RULES", "EXEMPT", "DELEGATED", "NOT-CHOSEN", "NO-DOC"}
 
 def cells(line):
@@ -99,6 +99,8 @@ def check(reg, rules, bought):
             else:
                 f = os.path.join(HERE, m.group(1))
                 if not os.path.exists(f) or m.group(2) not in open(f).read(): fails.append(f"{tag}: check {chk}: token not in {m.group(1)} (dangling)")
+        if verdict == "DEVIATION" and not (re.search(r"\b(MB|PCB)-\d+\b", ours) and re.search(r"Chris[^\"“]*[\"“][^\"”]+[\"”]", ours)):
+            fails.append(f"{tag}: DEVIATION needs Chris's quoted words and the issue ID in our value")
         if verdict == "FAIL": fails.append(f"{tag}: maker rule not met: ours {ours[:60]}")
         if verdict == "OPEN": opens.append(f"{tag}")
     for part, (status, note, _) in entries.items():
@@ -114,7 +116,8 @@ def main():
     fails, opens = check(reg, rules, bought)
     n_rules = sum(1 for r in rules if len(r) >= 7)
     npass = sum(1 for r in rules if len(r) >= 7 and r[5] == "PASS")
-    print(f"maker rules: {len(bought)} bought lines, {len(reg)} register entries, {n_rules} rule rows ({npass} PASS, {sum(1 for r in rules if len(r) >= 7 and r[5] == 'OPEN')} OPEN)")
+    ndev = sum(1 for r in rules if len(r) >= 7 and r[5] == "DEVIATION")
+    print(f"maker rules: {len(bought)} bought lines, {len(reg)} register entries, {n_rules} rule rows ({npass} PASS, {sum(1 for r in rules if len(r) >= 7 and r[5] == 'OPEN')} OPEN, {ndev} DEVIATION accepted by Chris)")
     for f in fails: print("  FAIL", f)
     for o in opens: print("  OPEN", o)
     # positive controls: each must be rejected
@@ -131,6 +134,9 @@ def main():
     planted = ["GV14", "planted unconfirmed value", "words", "Sensata drawing Rev 28-Apr-2022, p. 3", "2.6 mm ⚠️ scaled", "PASS", ""]
     r4 = any("planted unconfirmed value" in f for f in check(reg, rules + [planted], bought)[0])
     print(f"  positive control: PASS row with a ⚠️ value -> {'rejected (expected)' if r4 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r4
+    planted = ["GV14", "planted unaccepted deviation", "words", "Sensata drawing Rev 28-Apr-2022, p. 3", "we decided it's fine", "DEVIATION", ""]
+    r6 = any("planted unaccepted deviation" in f for f in check(reg, rules + [planted], bought)[0])
+    print(f"  positive control: DEVIATION without Chris's quote and issue -> {'rejected (expected)' if r6 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r6
     # parser controls (review M2): planted BOM text must come out as orphans, so the BOM reader can't silently drop a line
     bom_t = open(os.path.join(ROOT, "docs", "bom.md")).read() + "\n| P99a | planted suffixed line | 1 | 0 | 0 | x | x |\n| E1 | planted other-letter line | 1 | 0 | 0 | x | x |\n"
     hw_t = open(os.path.join(ROOT, "docs", "hardware-bom.md")).read().replace("### Fuses", "### Fuses\n| Z9 | ~~old part~~ planted new part | x | x | 1 | 1 | 1 | 1 | x |", 1)
