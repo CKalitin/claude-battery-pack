@@ -41,7 +41,8 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 
 ## Jobs, helpers, crons
 - **No helpers running.** All were shut down: pcb-led-617, pcb-PCB-22-upload, the cart checks, pcb-PCB-25-layout-audit, qjf-sources, qjf-judge, and the email check.
-- **No session crons of mine.** Checkpoints come from ops/host prompts. If `lanes/pcb/requests.md` has a "checkpoint" row, recreate its cron at session start.
+- **Session cron:** checkpoint `23,53 * * * *` (prompt in `lanes/pcb/requests.md` "checkpoint" section). Recreate it at every session start; it also covers the hourly Gmail watch. Recreated 2026-12-07 05:14 UTC.
+- **PCB-25 lint:** `issue lint` flags the Dec 6 21:58 post (689 chars unbroken). Posts can't be edited; a bulleted restatement was posted below it (Dec 7). Ignore that lint line.
 - **No background jobs.**
 
 ## Only-in-conversation facts worth keeping
