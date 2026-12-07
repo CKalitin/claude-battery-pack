@@ -6,15 +6,16 @@ value, and PASS / FAIL. The rows are checked at every gate, and **the release ch
 datasheet does not count as checking how it is installed.
 
 Checked by `cad/makers17.py` (part of `cad/full_run.sh`):
-- Every bought line (`docs/bom.md` P-lines; `docs/hardware-bom.md` part lines, except struck-out and qty-0 lines; the PEM hardware in the SendCutSend cart in
+- Every bought line (`docs/bom.md` P- and B-lines; `docs/hardware-bom.md` part lines, except lines whose name is struck out whole; the PEM hardware in the SendCutSend cart in
   `cad/bom_v17.py`) must be covered by a **Register** entry. A line covered by no entry is a **FAIL** (orphan bought part).
-- An entry with status `RULES` needs at least one row in **Rules**. Each row needs the maker's words, a source, our value and a verdict. A row's `Check` names the automated check that verifies it (`file.py:TOKEN`): the token
-  must appear in that file, or the row FAILS (the check would be a dangling reference). A PASS or FAIL row's source must be complete (no ⚠️
+- An entry with status `RULES` needs at least one row in **Rules**. Each row needs the maker's words, a source, our value and a verdict. A row's `Check` names where our value is computed or compared (`file.py:TOKEN`; a geometry function counts only as "measured from"): the token
+  must appear in that file, or the row FAILS (a dangling reference). A PASS row may not carry ⚠️ in its quote, source or our value. A PASS or FAIL row's source must be complete (no ⚠️
   in place of the revision or page); an OPEN row names the document it still needs.
 - Verdicts: `PASS` (our value meets the maker's rule), `FAIL`, and `OPEN` (the maker's value hasn't been read or isn't published). An OPEN row is
-  printed as OPEN in the normal run and **fails the run with `--release`** (before any assembly or order step). Statuses `NOT-CHOSEN` and `NO-DOC` also fail `--release`.
-- Positive controls (each must FAIL, printed at the end): a planted bought line with no entry, a RULES row with no page, and a row naming a check
-  token that doesn't exist.
+  printed as OPEN in the normal run and **fails the run with `--release`** (before any assembly or order step). Statuses `NOT-CHOSEN`, `NO-DOC` and `DELEGATED` also fail `--release` (a delegated owner's rows are not checked here).
+- Positive controls (each must be rejected, printed at the end): a planted bought line with no entry; planted BOM text the parser must still read
+  (a partly struck hardware line, a suffixed P-ID, an SO- PEM number); a PASS row with no page; a PASS row with ⚠️ in our value; a dangling check token.
+- Review: docs/reviews/maker-rules-2026-12-07.md (fresh Opus, FAIL 6 MAJOR / 8 MINOR; all fixed in the table or turned into OPEN rows, 2026-12-07).
 
 Statuses: `RULES` (rows below) · `EXEMPT` (no installed geometry or not installed; reason given) · `DELEGATED` (rules kept in another owner's
 file, which must exist) · `NOT-CHOSEN` (no part picked yet, so no maker document) · `NO-DOC` (the maker publishes no installation document; what we use instead is named).
@@ -35,7 +36,7 @@ converters.md and fasteners17.py, plus the maker PDFs on the VM (MEAN WELL NPB-3
 | MRBF-FUSE | bom:P9, hw:F1, hw:F2, hw:F3 | RULES | MRBF 250 / 50 / 30 A + spares |
 | RELAY | bom:P10 | RULES | TE V23134-B1052-C642 + 6.3 mm receptacles |
 | SB175 | bom:P11, hw:J13, hw:J15, hw:J16 | RULES | Anderson 6810G1 housing + 2 × 180BBS busbar contacts, their stud hardware |
-| PP45 | bom:P12 | DELEGATED | lanes/pcb/cables |
+| PP45 | bom:P12 | RULES | Anderson PP45 1327 housing + contacts, inverter DC input (power path) |
 | INLET | bom:P13, hw:S10, hw:S11, hw:S12 | RULES | Schurter 6100-3 C14 inlet (the lid's Qualtek outlet and button are on pcb's lid harness sheets) |
 | CORDS | bom:P14, bom:P15 | EXEMPT | plug-in cords; no fixed installation. Plug clearances are swept by plugaudit17.py |
 | ANTENNA | bom:P16 | RULES | Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR pigtail + 2 × Keystone 7687 washers |
@@ -44,7 +45,8 @@ converters.md and fasteners17.py, plus the maker PDFs on the VM (MEAN WELL NPB-3
 | ROD | bom:P19, hw:M2 | RULES | M6 316 rod + DIN 985 nylocs, module tie rods |
 | BUMPERS | bom:P20, bom:P21, bom:P22 | NOT-CHOSEN | stick-on bumpers and edge trim not picked |
 | TAPE | bom:P23, hw:C3 | EXEMPT | tape and film: no fastening rule beyond clean surfaces (C9) |
-| HARNESS-PARTS | bom:P24, bom:P25, hw:C1, hw:C5, hw:S17, hw:S18 | DELEGATED | lanes/pcb/cables |
+| HARNESS-PARTS | bom:P24, bom:P25, hw:C1, hw:C5, hw:S17, hw:S18 | DELEGATED | lanes/pcb/cables (pcb keeps the crimp/mating rows; open at release until they are in this format) |
+| BOARDS | bom:B1, bom:B2, bom:B3 | DELEGATED | lanes/pcb (pcb-design per-IC datasheet layout checklist, Chris 2026-12-06) |
 | CELL-HW | hw:M1 | RULES | split lock washers on the cell terminal nuts |
 | MODULE-HW | hw:M3, hw:M4, hw:M5, hw:M6, hw:M7 | RULES | hold-down screws, captive thin nuts, Würth standoffs, shims |
 | BAY-STRAP | hw:J4, hw:J9, hw:J11 | RULES | Z-strap foot M6 |
@@ -54,34 +56,45 @@ converters.md and fasteners17.py, plus the maker PDFs on the VM (MEAN WELL NPB-3
 | LED-MOUNT | hw:S6, hw:S7, hw:S8 | RULES | LED board screws, Würth M-F standoffs, Harwin spacers |
 | PEM | scs:S-M3-0, scs:FH-M4-12, scs:FH-M3-10 | RULES | PEM hardware SendCutSend installs |
 | CONSUMABLES | hw:C2, hw:C7, hw:C8, hw:C9, hw:C10 | EXEMPT | no installed geometry; used per the label at assembly (where each goes: docs/torque.md) |
-| TOOLS | hw-section:Tools and build stand | EXEMPT | tools and the build stand are not installed in the pack |
+| TOOLS | hw:T1, hw:T2, hw:T3, hw:T5, hw:T6, hw:T7, hw:T8, hw:BS1, hw:BS2, hw:BS3, hw:BS4 | EXEMPT | tools and the build stand are not installed in the pack |
 
 ## Rules
 
 | Part | Rule | Maker's words | Source (doc, rev, page) | Our value | Verdict | Check |
 |---|---|---|---|---|---|---|
-| CELL | Terminal nut torque | none published by Docan for its welded M6 studs; EVE gives 8 N·m "anti-torsion" on the pole, not a tightening value | EVE 105 Ah spec (reseller copy), rev ⚠️, p. ⚠️ (search summary only) | 1.5 N·m dry (docs/torque.md, calc) | OPEN | |
-| CELL | EOL swelling force taken by the fixture | "EOL swelling force ≤ 30 kN in a rigid fixture" | EVE PBRI-LF105-D06-01 rev E (2023-05-31), Table 17 | 4 × M6 A4-70 rods, proof 36 kN (D36) ⚠️ end-plate local stress not modelled | PASS | |
+| CELL | Terminal nut torque | none published by Docan for its welded M6 studs; EVE gives 8 N·m "anti-torsion" on the pole, not a tightening value | EVE 105 Ah spec (reseller copy), rev ⚠️, p. ⚠️ (search summary only) | interim 4 N·m on the M6 studs (docs/torque.md; the 1.5 N·m was the old M4 pole screw) | OPEN | |
+| CELL | EOL swelling force taken by the fixture | "EOL swelling force ≤ 30 kN in a rigid fixture" | EVE PBRI-LF105-D06-01 rev E (2023-05-31), Table 17 | 4 × M6 A4-70 rods, proof 36 kN (D36); end plates at the nuts not modelled ⚠️ (review M1) | OPEN | |
 | CELL | Fixture preload / compression | not read | EVE PBRI-LF105-D06-01 rev E, section ⚠️ | module rods set by stack length, not torque | OPEN | |
-| CHARGER | Case side screws, M3, max length into the case | "4*M3 L=5" | MEAN WELL NPB-360-SPEC 2026-07-06, p. 6 (mechanical) | 3.0 mm into the case (tower17.charger_screws) ⚠️ reading L=5 as the tapped depth | PASS | tower17.py:charger_screws |
-| CHARGER | Base has no mounting holes | p. 6 base view shows none | MEAN WELL NPB-360-SPEC 2026-07-06, p. 6 | held by the side brackets + feet, no base screws | PASS | |
+| CHARGER | Case side screws, M3, max depth into the case | "4*M3 L=5" is the screw length for MEAN WELL's optional bracket PGG2MHS012D, not a maximum depth (review M1); no max depth found | MEAN WELL NPB-360-SPEC 2026-07-06, p. 6 (bracket) | 3.0 mm into the case (measured from tower17.charger_screws) | OPEN | tower17.py:charger_screws |
+| CHARGER | Base has no mounting holes | base view shows none | MEAN WELL NPB-360-SPEC 2026-07-06, p. 5 (Mechanical Specification) | held by the side brackets + feet, no base screws | PASS | |
 | CHARGER | Output terminal block screw torque | not read | MEAN WELL NPB-360-SPEC 2026-07-06, p. ⚠️ | unknown (torque.md) | OPEN | |
 | INVERTER | Base screws M3, max penetration | "φ3.5 (M3) … 2.5mm(Max.)" | MEAN WELL NTS-400P-SPEC 2026-03-26, p. 6 (mechanical) | M3 × 5 (D10) through 3.175 deck 2: 1.8 mm modelled, 1.825 by stack | PASS | tower17.py:inverter_screws |
 | INVERTER | Air-flow end: "5cm" marked on the drawing | "Air flow direction … 5cm" ⚠️ meaning not stated | MEAN WELL NTS-400P-SPEC 2026-03-26, p. 6 | fan end faces the rear grid; gap per docs/cooling.md ⚠️ not compared to 5 cm | OPEN | |
 | FAN | Screw type and torque | "Self-tapping Screw M5, JIS B1122 Type 2, 7.5 kgf-cm" (0.74 N·m) into Ø4.50 ± 0.3 holes | Same Sky CFM-80CF datasheet 09/12/2024 rev 1.04, p. 5 | M5 × 10 PT-type thread-former (S9), bite 0.18–0.25 mm, ≤ 0.74 N·m | PASS | fasteners17.py:BITE_BAND |
 | GV14 | Stud nut torque | stainless M8 × 1.25 flanged nut supplied, 10 N·m max | Sensata GV14 drawing Rev 28-Apr-2022, p. 3 ("Upright Mount Power Connection") | 8 N·m (torque.md) | PASS | |
-| GV14 | Stud thread past the nut | stud ≈ 15.9 mm above the terminal face (scaled; not dimensioned) | Sensata GV14 drawing Rev 28-Apr-2022, p. 3 | 2.5–2.7 mm past the nut (2 pitches) with Cu 3.175 + disc 2.0 + nut 8.0 | PASS | |
+| GV14 | Stud thread past the nut | stud ≈ 15.9 mm above the terminal face (scaled; not dimensioned) | Sensata GV14 drawing Rev 28-Apr-2022, p. 3 | 2.5–2.7 mm past the nut with Cu 3.175 + disc 2.0 + nut 8.0, on a stud length scaled off the drawing (not dimensioned) | OPEN | |
 | GV14 | Mounting position | upright / side / PCB, any position | Sensata GV14 drawing Rev 28-Apr-2022, p. 3 | upright, terminals down (contactor-mounting.md) | PASS | |
+| GV14 | Support: may the body hang from its power studs? | not read (review M4: the design hangs it from T1/T2 on the copper) | Sensata GV14 datasheet, rev ⚠️, p. ⚠️ | body carried by the studs on the bay copper; no flange screws | OPEN | |
+| GV14 | Flange / mounting screws | not read | Sensata GV14 drawing Rev 28-Apr-2022, p. ⚠️ | flange not screwed | OPEN | |
+| GV14 | Coil connector mating | not read | Sensata GV14 datasheet, rev ⚠️, p. ⚠️ | coil leads per C04 (pcb cable sheet) | OPEN | |
+| GV14 | Conductor at the studs (lug / bar contact face) | not read | Sensata GV14 datasheet, rev ⚠️, p. ⚠️ | 3.175 Cu bar flat on the terminal face | OPEN | |
 | MRBF-BLOCK | Terminal stud torque | "75 in-lb" (8.47 N·m), use the supplied nuts | bluesea.com 5191 and 2151 product pages, read ≈ 2026-11-25, section "Specifications" (search summary, page not opened) | 7.5 N·m | OPEN | |
+| MRBF-BLOCK | Stud size and mounting hole vs our M10 bolt | not read; the repo has two values for the hole (Ø10.3 fuse-optifuse.md, 12.0 scaled in contactor-mounting.md) | Blue Sea 5191 / 2151 instructions, rev ⚠️, p. ⚠️ | M10 bolt (J2 / J5) | OPEN | |
+| MRBF-BLOCK | Stack order on the stud (fuse, lugs, nut) and the insulating cover | not read | Blue Sea 5191 / 2151 instructions, rev ⚠️, p. ⚠️ | fuse on the block face, bar / ring above, supplied nut; cover not fitted ⚠️ | OPEN | |
 | MRBF-BLOCK | Mounting bolt torque (M10) | none published | Blue Sea 5191 / 2151 product pages, section "Specifications" | 8.47 N·m, not more ⚠️ | OPEN | |
 | MRBF-FUSE | Mount only on a terminal fuse block | "Requires the use of Terminal Fuse Blocks PN 5191 or PN 2151 — do not mount the fuse directly to the battery terminal" | bluesea.com 5178 FAQ page, read 2026-12-07, section FAQ | 250 A on the 5191, 50 / 30 A on the 2151 | PASS | |
 | MRBF-FUSE | Fuse tab torque | 12 N·m (Eaton, earlier notes, not re-read) | Eaton MRBF sheet, rev ⚠️, p. ⚠️ | 7.5 N·m (the Blue Sea stud governs) | OPEN | |
 | RELAY | Mounting bracket and 6.3 mm tab mating | not read | TE V23134 F4 datasheet, rev ⚠️, p. ⚠️ | M4 bracket screw (D13 nyloc); receptacles ≈ 6.3 ⚠️ | OPEN | |
-| SB175 | 180BBS stud nuts | "180BBS includes lock nuts" (¼-20) | Anderson DS-SB175 REV C6, p. 2 (ordering) | supplied nuts used; J16 nylocs are spares | PASS | |
-| SB175 | 180BBS stud torque | none in the datasheet ("see busbar contact drawing on website") | Anderson DS-SB175 REV C6, p. 2 | unknown (torque.md) | OPEN | |
+| SB175 | 180BBS stud nuts | "180BBS includes lock nuts" (¼-20) | Anderson DS-SB175 REV C6, p. 2 (ordering) | hardware-bom J16 fits 2 nylocs + J15 washers on the studs; the supplied ¼-20 lock nuts are the spares (same thread) | PASS | |
+| SB175 | 180BBS stud torque | none in the datasheet ("see busbar contact drawing on website") | Anderson DS-SB175 REV C6, p. 2; busbar contact drawing 1S6498 not read | unknown (torque.md) | OPEN | |
+| SB175 | Housing mounting (panel / bracket) | not read | Anderson DS-SB175 REV C6, p. ⚠️ / housing drawing | housing held by the two 180BBS studs on the bay ⚠️ | OPEN | |
+| SB175 | 180BBS contact insertion and retention in the 6810G1 housing | not read | Anderson DS-SB175 REV C6, p. ⚠️ | per housing drawing ⚠️ | OPEN | |
+| SB175 | Mating clearance in front of the housing | not read | Anderson DS-SB175 REV C6, p. ⚠️ | not swept by any check (plugaudit17 covers the board plugs, not the SB175) ⚠️ | OPEN | |
 | INLET | Panel thickness, screw mount | "Panel Thickness S: Screw: max 8 mm" | Schurter 6100-3 datasheet (typ_6100-3, 01.10.2025), p. 1, Technical Data | lid 1.6 mm | PASS | |
 | INLET | Mounting screw torque | "Mounting screw torque max 0.5 Nm" | Schurter 6100-3 datasheet (typ_6100-3, 01.10.2025), p. 1, Technical Data | 0.4 N·m (hardware-bom S11) | PASS | |
-| INLET | Cut-out for screw-on mounting from the rear side | cut-out drawing "mounting from rear-side" | Schurter 6100-3 datasheet (typ_6100-3, 01.10.2025), p. 3, Dimensions | Ø4.0 flange holes (coat allowance, LESSONS 5); cut-out per lid-parts.md | PASS | fasteners17.py:M3 inlet flange |
+| INLET | Cut-out for screw-on mounting from the rear side | cut-out 21 +0.2 × 28.5 +0.2, R ≤ 3, flange holes Ø3.5 (M3) at 40 ± 0.2 | Schurter 6100-3 datasheet (typ_6100-3, 01.10.2025), p. 3, Dimensions | lid DXF cut-out 21.3 × 28.8 bare, inside the window after coat (review re-measured); flange holes Ø4.0 bare = 3.74–3.90 coated, a deliberate deviation from Ø3.5 so M3 clears after coat (LESSONS 5), pitch 40 held | PASS | fasteners17.py:M3 inlet flange |
+| PP45 | Mating housing and terminal named by the inverter maker | "Anderson 1327 & 1327G6 or equivalent … Mating Housing 1327 or equivalent, Terminal 261G2-LPBK" | MEAN WELL NTS-400P-SPEC 2026-03-26, p. 6 | 1327 + 1327G6 housings (bom P12); contact part number not fixed ⚠️ | OPEN | |
+| PP45 | Contact crimp: wire range and tool | not read | Anderson PP45 / 261G2 contact sheet, rev ⚠️, p. ⚠️ | 8–10 AWG inverter lead (vendor harness) ⚠️ | OPEN | |
 | ANTENNA | Pigtail length and route | 300 ± 4.5 mm from the U.FL plug to the jack | Linx CSI-RGFB-ccc-UFFR drawing rev D, p. 1 | route 285 + 15 mm rigid tail (spec/interface.md) | PASS | features17.py:antenna |
 | ANTENNA | Coax minimum bend radius | not read | Linx CSI-RGFB-ccc-UFFR drawing rev D, p. ⚠️ | 4.7 mm in harness17_paths.json, 5.9 in docs ⚠️ (review-c2 MINOR) | OPEN | |
 | ANTENNA | Antenna-to-jack torque | 7–10 in-lb by hand, hold the jack hex | Linx ANT-2.4-LCW-RPS datasheet, rev ⚠️, p. ⚠️ | hand + 8 mm wrench on the jack (README step 18) | OPEN | |
@@ -91,11 +104,12 @@ converters.md and fasteners17.py, plus the maker PDFs on the VM (MEAN WELL NPB-3
 | BAY-STRAP | M6 foot joint torque | no maker value (generic M6) | none (in-house calc, docs/torque.md) | 8 N·m ⚠️ | OPEN | |
 | NYLON | Nylon standoff/screw torque | not published by Keystone / Davies / Essentra / Würth for these parts | Keystone 25535, Davies SH1003-J, Essentra CBTS150A sheets, rev ⚠️, p. ⚠️ | finger tight + ¼ turn | OPEN | |
 | NYLON | Essentra CBTS150A thread depth vs M3 × 8 | thread depth not read | Essentra CBTS150A drawing, rev ⚠️, p. ⚠️ | 6.4 mm screw engagement needed | OPEN | |
-| CONVERTER-HW | Nyloc prevailing torque at the relay bracket (M4) | ISO 2320 all-metal max M4 0.9 N·m; nylon-insert max 50 % | ISO 2320:2015 tables (fasteners.eu), read 2026-12-04, table 1 | per torque.md, ≥ 0.3 N·m clamp margin | PASS | fasteners17.py:PREV_MAX |
+| CONVERTER-HW | Nyloc prevailing torque at the relay bracket (M4) | ISO 2320 all-metal max M4 0.9 N·m; nylon-insert max 50 % | ISO 2320:2015 tables (fasteners.eu, secondary summary), read 2026-12-04, table 1 | relay bracket screw torque unknown (torque.md row "C13 cord clamps, relay bracket screw"), so no margin computed | OPEN | fasteners17.py:PREV_MAX |
 | SHELL-HW | PE bond screws into S-M3-0 | torque-out 0.9 N·m in 5052-H34; limit min(rec, 0.6 × torque-out) | PEM Bulletin CL (S/CLS, © 2026, PDF of 2026-11-12), perf. table (5052-H34), p. 13 | 0.4 N·m, Wiha ±6 % | PASS | fasteners17.py:PEM_LIMITS |
 | SHELL-HW | Front PE stud nut on FH-M4-12 | rec. nut torque 2.1, torque-out 2.9 N·m (1.6 mm aluminium) | PEM FH-M4-12 product page, read 2026-12-04, performance table | 1.6 N·m | PASS | fasteners17.py:FH-M4-12 |
 | SHELL-HW | Screws into PEM nuts: thread fit | "Screws … should be Class 3A/4h fit or no smaller than Class 2A/6g" | PEM Bulletin CL (S/CLS, © 2026, PDF of 2026-11-12), p. 2 (Installation) | ISO 7380 A2, 6g | PASS | |
 | LED-MOUNT | Würth M-F standoff male length vs end-plate tap | 971100324: male 6 mm | Würth 971100324 datasheet, rev ⚠️, p. 1 | 6 mm ≤ 7.95 mm tap depth | OPEN | |
-| PEM | S-M3 hole and minimum sheet | "M3 x 0.5 S … 1 … 0.97 … 4.22": shank code 1 row, min sheet 0.97, hole 4.22 (the code-0 row didn't extract ⚠️) | PEM Bulletin CL (S/CLS, © 2026, PDF of 2026-11-12), dimensions table, p. 5 | 5052 sheet 1.6 mm (body) and 3.175 (rear plate) ≥ 0.97; hole from SendCutSend's PEM table (live cart 2026-12-04, no DFM warning) | PASS | fasteners17.py:clinch nut M3 |
-| PEM | S-M3 hole centre to sheet edge | "Min. Dist. Hole C/L To Edge … 4.8" (code 1 row); near bends see PEM Tech Sheet C/L To Edge | PEM Bulletin CL (S/CLS, © 2026, PDF of 2026-11-12), dimensions table + note 4, p. 5 | measured on the release DXFs 2026-12-07 (`cad/pem_edge17.py`): C/L to cut edge ≥ 17.42 mm (body halves, 9 nuts), 29.64 (rear plate, 2); to the nearest bend line ≥ 9.97 mm (PEM's near-bend rule is in Tech Sheet C/L To Edge, not read ⚠️) | PASS | pem_edge17.py:S-M3-0 |
+| PEM | S-M3 hole and minimum sheet | "M3 x 0.5 S … 1 … 0.97 … 4.22": shank code 1 row, min sheet 0.97, hole 4.22 (the shank-0 row didn't extract; code 0 is the thinner-sheet size, so 0.97 is the stricter bound) | PEM Bulletin CL (S/CLS, © 2026, PDF of 2026-11-12), dimensions table, p. 5 | 5052 sheet 1.6 mm (body) and 3.175 (rear plate) ≥ 0.97; hole from SendCutSend's PEM table (live cart 2026-12-04, no DFM warning) | PASS | fasteners17.py:clinch nut M3 |
+| PEM | S-M3 hole centre to sheet edge | "Min. Dist. Hole C/L To Edge … 4.8" (code 1 row); near bends see PEM Tech Sheet C/L To Edge | PEM Bulletin CL (S/CLS, © 2026, PDF of 2026-11-12), dimensions table + note 4, p. 5 | measured on the release DXFs 2026-12-07 (`cad/pem_edge17.py`): C/L to cut edge ≥ 17.42 mm (body halves, 9 nuts), 29.64 (rear plate, 2) | PASS | pem_edge17.py:S-M3-0 |
+| PEM | S-M3 hole near a bend | "For more information on proximity to bends … see PEM Tech Sheet C/L To Edge" (note 4) | PEM Bulletin CL (S/CLS, © 2026, PDF of 2026-11-12), p. 5 note 4; Tech Sheet not read | ≥ 9.97 mm hole centre to the nearest bend line (`cad/pem_edge17.py`) | OPEN | pem_edge17.py:bend |
 | PEM | FH-M3-10 / FH-M4-12 in 1.6 mm 5052 | min sheet 1.0 mm (FH), hole per PEM table | PEM FH datasheet, rev ⚠️, p. ⚠️ | 1.6 mm lid (FH-M3-10), 3.175 front plate (FH-M4-12); C/L to cut edge 7.49 (lid, 8.65 to the bend line) and 20.00 (front plate), `cad/pem_edge17.py`; SCS cart no DFM warning | OPEN | |

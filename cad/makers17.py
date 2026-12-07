@@ -1,14 +1,15 @@
 """Makers' installation rules (Chris 2026-12-06, via pcb/ops): every bought part has cited rows for its maker's installation rules (torque, bend
 radius, cut-out, keep-out, hole pattern, panel thickness, screw penetration, crimp/mating) in docs/maker-rules.md, and this check fails when
   - a bought line has no Register entry (orphan bought part). Bought lines are read from the BOMs, not from the register:
-      docs/bom.md P-lines, docs/hardware-bom.md part lines (struck-out lines skipped), and the PEM hardware named in cad/bom_v17.py's SCS lines;
+      docs/bom.md P- and B-lines, docs/hardware-bom.md part lines (only wholly struck names skipped), and the PEM hardware named in cad/bom_v17.py's SCS lines;
   - a RULES entry has no rule row, or a DELEGATED entry's file/folder doesn't exist;
   - a rule row lacks the maker's words, our value, a verdict or a source; a PASS/FAIL row's source lacks a revision/date or a page/section/table,
     or cites either as ⚠️ (an unread source can't pass: make it OPEN);
   - a row's Check `file.py:TOKEN` names a file in cad/ that doesn't contain TOKEN (dangling check);
   - a row's verdict is FAIL.
-OPEN rows (maker value unread or unpublished), NOT-CHOSEN and NO-DOC entries are listed; with --release they fail the run.
-Positive controls (must be rejected, printed at the end): a planted bought line with no entry, a PASS row with no page, a dangling check token.
+OPEN rows (maker value unread or unpublished), NOT-CHOSEN, NO-DOC and DELEGATED entries are listed; with --release they fail the run.
+Positive controls (must be rejected, printed at the end): a planted bought line with no entry; parser controls (a suffixed P-ID, a partly struck
+hardware line, an SO- PEM number planted in the BOM texts must come out as orphans); a PASS row with no page; a PASS row with a ⚠️ value; a dangling check token.
 Run: ~/.venvs/cad/bin/python cad/makers17.py [--release]"""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
@@ -26,22 +27,30 @@ def table(text, heading):
     return rows[2:]
 
 # ---------------------------------------------------------------- bought lines, from the BOMs (independent of the register)
-def bought_lines():
+STRUCK = re.compile(r"~~[^~]*~~")
+def struck(name):
+    """A line is dropped only when its whole name is struck out (review M2: a partly struck name is still a bought line)."""
+    return name.strip().startswith("~~") and not STRUCK.sub("", name).strip()
+
+def bought_lines(bom_text=None, hw_text=None, scs_text=None):
+    bom_text = bom_text if bom_text is not None else open(os.path.join(ROOT, "docs", "bom.md")).read()
+    hw_text = hw_text if hw_text is not None else open(os.path.join(ROOT, "docs", "hardware-bom.md")).read()
+    scs_text = scs_text if scs_text is not None else open(os.path.join(HERE, "bom_v17.py")).read()
     out = {}
-    for l in open(os.path.join(ROOT, "docs", "bom.md")):
-        m = re.match(r"\|\s*(P\d+)\s*\|([^|]*)\|", l)
-        if m and "~~" not in m.group(2): out[f"bom:{m.group(1)}"] = m.group(2).strip()[:60]
+    for l in bom_text.splitlines():
+        m = re.match(r"\|\s*([PB]\d+[a-z]?)\s*\|([^|]*)\|", l)
+        if m and not struck(m.group(2)): out[f"bom:{m.group(1)}"] = m.group(2).strip()[:60]
     sect = ""
-    for l in open(os.path.join(ROOT, "docs", "hardware-bom.md")):
+    for l in hw_text.splitlines():
         if l.startswith("#"): sect = l.lstrip("#").strip()
         if sect.startswith("Findings"): break
-        m = re.match(r"\|\s*([A-Z]\d+)\s*\|([^|]*)\|", l)
-        if not m or "~~" in m.group(2): continue
-        key = f"hw-section:{sect.split(' (')[0]}" if sect.startswith("Tools and build stand") else f"hw:{m.group(1)}"
-        if key.startswith("hw:") and key in out and out[key] != m.group(2).strip()[:60]:
+        m = re.match(r"\|\s*([A-Z]{1,2}\d+[a-z]?)\s*\|([^|]*)\|", l)
+        if not m or struck(m.group(2)): continue
+        key = f"hw:{m.group(1)}"
+        if key in out and out[key] != m.group(2).strip()[:60]:
             out[f"DUPLICATE {key}"] = m.group(2).strip()[:60]
         out[key] = m.group(2).strip()[:60]
-    for pn in set(re.findall(r"\b((?:S|FH|F|CLS|SP)-M\d-\d+)\b", open(os.path.join(HERE, "bom_v17.py")).read())):
+    for pn in set(re.findall(r"\b([A-Z]{1,6}\d?-M\d+(?:\.\d+)?-\d+[A-Z]*)\b", scs_text)):   # any PEM-style number, not a fixed type list
         out[f"scs:{pn}"] = f"PEM {pn} (SendCutSend-installed)"
     return out
 
@@ -82,6 +91,7 @@ def check(reg, rules, bought):
         if verdict != "OPEN" and (not SRC_REV.search(src) or not SRC_PAGE.search(src)):
             fails.append(f"{tag}: a {verdict} row needs a source with a revision/date and a page/section/table ('{src[:60]}')")
         if verdict != "OPEN" and UNREAD.search(src): fails.append(f"{tag}: {verdict} on an unread source ('{src[:60]}'): make it OPEN")
+        if verdict == "PASS" and ("⚠️" in words or "⚠️" in ours or "⚠️" in src): fails.append(f"{tag}: PASS with an unconfirmed (⚠️) quote, source or value: make it OPEN")
         if chk:
             m = re.match(r"([\w.]+\.py):(.+)$", chk)
             if not m: fails.append(f"{tag}: check '{chk}' is not file.py:TOKEN")
@@ -93,7 +103,7 @@ def check(reg, rules, bought):
     for part, (status, note, _) in entries.items():
         if status == "RULES" and part not in rows_by: fails.append(f"{part}: status RULES but no rule rows")
         if status == "DELEGATED" and not os.path.exists(os.path.join(ROOT, note.split()[0])): fails.append(f"{part}: delegated to '{note.split()[0]}', which doesn't exist")
-        if status in ("NOT-CHOSEN", "NO-DOC"): opens.append(f"{part}: {status} ({note[:70]})")
+        if status in ("NOT-CHOSEN", "NO-DOC", "DELEGATED"): opens.append(f"{part}: {status} ({note[:70]})")
     return fails, opens
 
 def main():
@@ -117,6 +127,17 @@ def main():
     planted = ["GV14", "planted dangling check", "words", "Sensata drawing Rev 28-Apr-2022, p. 3", "ours", "PASS", "fasteners17.py:NO_SUCH_TOKEN_x9"]
     r3 = any("planted dangling check" in f for f in check(reg, rules + [planted], bought)[0])
     print(f"  positive control: dangling check token -> {'rejected (expected)' if r3 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r3
+    planted = ["GV14", "planted unconfirmed value", "words", "Sensata drawing Rev 28-Apr-2022, p. 3", "2.6 mm ⚠️ scaled", "PASS", ""]
+    r4 = any("planted unconfirmed value" in f for f in check(reg, rules + [planted], bought)[0])
+    print(f"  positive control: PASS row with a ⚠️ value -> {'rejected (expected)' if r4 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r4
+    # parser controls (review M2): planted BOM text must come out as orphans, so the BOM reader can't silently drop a line
+    bom_t = open(os.path.join(ROOT, "docs", "bom.md")).read() + "\n| P99a | planted suffixed line | 1 | 0 | 0 | x | x |\n"
+    hw_t = open(os.path.join(ROOT, "docs", "hardware-bom.md")).read().replace("### Fuses", "### Fuses\n| Z9 | ~~old part~~ planted new part | x | x | 1 | 1 | 1 | 1 | x |", 1)
+    scs_t = open(os.path.join(HERE, "bom_v17.py")).read() + "\n# planted: 2 SO-M3-6 standoffs\n"
+    f5 = check(reg, rules, bought_lines(bom_t, hw_t, scs_t))[0]
+    for tok, what in (("bom:P99a", "suffixed P-ID"), ("hw:Z9", "partly struck hardware line"), ("scs:SO-M3-6", "SO- PEM number")):
+        r = any(tok in f for f in f5)
+        print(f"  positive control: parser reads a {what} -> {'rejected as orphan (expected)' if r else 'missed: CHECK BROKEN, FAIL'}"); pc_bad += not r
     bad = len(fails) + pc_bad + (len(opens) if release else 0)
     print("maker rules:", "PASS" if not bad else f"FAIL ({len(fails)} failures, {pc_bad} broken controls" + (f", {len(opens)} OPEN at release)" if release else ")"),
           "" if release or not opens else f"[{len(opens)} OPEN: fail at --release]")
