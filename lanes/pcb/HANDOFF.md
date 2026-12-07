@@ -44,7 +44,7 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 
 ## Jobs, helpers, crons
 - **No helpers running.** All were shut down: pcb-led-617, pcb-PCB-22-upload, the cart checks, pcb-PCB-25-layout-audit, qjf-sources, qjf-judge, and the email check.
-- **Overnight budget mode (ops, Dec 7 ~05:45 UTC):** until 07:00 UTC the cron is hourly `23 * * * *`, and it checks only NextPCB/PCBWay mail and Chris on PCB-22. Do maker-rules rows only if a vendor replied. At 07:00 go back to `23,53`. The fresh §15 flex reviewer (pcb-flex-s15-review) was started and then stopped under this rule, so it still needs doing before the flex is paid.
+- **Overnight budget mode (ops, Dec 7 ~05:45 UTC):** until 07:00 MST (14:00 UTC) Dec 7 the cron is hourly `23 * * * *`, and it checks only NextPCB/PCBWay mail and Chris on PCB-22. Do maker-rules rows only if a vendor replied. At 14:00 UTC go back to `23,53`. The fresh §15 flex reviewer (pcb-flex-s15-review) was started and then stopped under this rule, so it still needs doing before the flex is paid. Ask ops first whether the day's allowance has room before restarting it.
 - **Session cron (dies with the session, so recreate it):** checkpoint `23,53 * * * *` (prompt in `lanes/pcb/requests.md` "checkpoint" section). Recreate it at every session start; it also covers the hourly Gmail watch. Recreated 2026-12-07 05:14 UTC.
 - **PCB-25 lint:** `issue lint` flags the Dec 6 21:58 post (689 chars unbroken). Posts can't be edited; a bulleted restatement was posted below it (Dec 7). Ignore that lint line.
 - **No background jobs.**
