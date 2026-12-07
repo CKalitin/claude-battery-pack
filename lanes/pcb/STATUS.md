@@ -5,7 +5,7 @@ Blockers: NextPCB: review BMS ASA16/AA11/B-AA11 + flex ASA14
 Next step: on B-AA11 price: Zep email card (LED ASA17/AA12 + BMS ASA16/AA11) on PCB-22, ping Chris
 Idle-ok: waiting on NextPCB review of BMS ASA16/AA11/B-AA11 and flex ASA14 (China workday from ~01:00 UTC Mon Dec 7)
 
-Last result: 02:26 UTC: NextPCB signed out in host Chromium (login needs CAPTCHA); cart unreadable until Chris signs in (told ops); watching email for BMS/flex review
+Last result: 03:25 UTC: mail check nothing new; NextPCB cart unreadable until Chris signs in (CAPTCHA), ops told
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
