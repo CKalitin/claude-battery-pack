@@ -37,6 +37,8 @@ Each area ends in a recorded output: a table or a number. An area without one is
 
 ## 5. Regulators and decoupling
 - Each hot loop against the datasheet layout example, item by item.
+- **Every IC, not only regulators:** each item of its datasheet "Layout Guidelines" / "Layout Example" section, quoted with page, judged PASS / FAIL / N-A from the board (filter components "close to the device", REG decoupling, Kelvin sense, keep-outs, thermal pads, antenna clearance). Missing per-IC table = the layout gate is not passed.
+- Run `pcb-design/scripts/decap_sweep.py`: every cap to the nearest IC pin on its net, so filter caps (ADC, cell inputs, sense lines) are judged too.
 - Switch-node area; FB and EN lines away from SW.
 - Inductor I_sat above the current limit.
 - MLCC effective capacitance at the working voltage.
