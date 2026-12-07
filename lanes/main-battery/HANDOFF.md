@@ -3,6 +3,9 @@
 ## What I'm doing
 Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec deadline. All of them are waiting on Chris to pay. Nothing main-battery owns can move before he pays, except the queued work below.
 
+## Session crons (fresh session 2026-12-07 05:30 UTC)
+- **bf91a732**: one-shot Dec 7 15:07 UTC (08:07 MST), starts the maker-docs queue. **db94408d**: one-shot 16 Dec 00:03 UTC, the inverter cut-off check. These replace c9bbb5c2, e81a74f4 and e805c32f. They're session-only, so recreate them after a restart if they haven't fired yet.
+
 ## Restart note (2026-12-07, before the next fresh restart)
 - Session crons die with this session. **Recreate both on boot:** (1) one-shot `7 15 7 12 *` (08:07 MST Dec 7) that starts the maker-docs queue, but only if it's still before then; if it's already past, start the queue right away after checking issues. (2) one-shot `3 0 16 12 *`: the 15 Dec inverter cut-off check (prompt: check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking; if delivery by 20 Dec isn't confirmed, post the 250 W choice in MB-6 after re-checking DigiKey).
 - No helpers running (maker-rules reviewer shut down). No watchers. No uncommitted work (untracked `.ops-*.txt` are ops' notes: leave them).
