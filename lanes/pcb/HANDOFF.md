@@ -45,6 +45,18 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - **PCB-25 lint:** `issue lint` flags the Dec 6 21:58 post (689 chars unbroken). Posts can't be edited; a bulleted restatement was posted below it (Dec 7). Ignore that lint line.
 - **No background jobs.**
 
+## Makers' rules for the harness (main-battery request, 2026-12-07)
+- main-battery's `docs/maker-rules.md` registers HARNESS-PARTS (P24, P25, C1, C5, S17, S18) and BOARDS (B1–B3) as DELEGATED to pcb. `cad/makers17.py --release` fails until our rows exist.
+- **Done:** `lanes/pcb/cables/maker_rules.py` generates `cables/maker-rules.md` from make_sheets.py, in the same columns. Result: 48 rows: 13 PASS, 0 FAIL, 35 OPEN. `--release` exits 1 while any row is OPEN.
+- **Backlog, before the cable release:** read the makers' PDFs for the OPEN rows, then move each into RULES with the doc, rev and page:
+  - Molex PS-5556-001 (39-00-0038), Molex 19164 PS;
+  - JST eXH / eVH: jst-mfg.com returns 403 to curl, so use Chrome;
+  - Panduit PN18-6R-C / PN18-56R-C / PLT1M-C;
+  - TE 62253-2, TE 35605 CMA on C-35605;
+  - housing mating rows.
+  - Anderson DS-PP1545 REV 9 is already read: pp. 2 and 9.
+- **B3 flex has no maker rows yet:** FH12 FPC thickness/stiffener, insertion depth, M3 ring torque, MFU0603 and NCU18 land patterns. Add them to layout-guidelines.md before the flex is paid.
+
 ## Only-in-conversation facts worth keeping
 - **NextPCB process:** people do the CAM review, and a buyer prices parts by hand (rev C parts took ~21 h). Payment is only possible at "Waiting for Payment". Shenzhen working day ≈ 01:00–10:00 UTC.
 - **DigiKey lookup sent to ops (Dec 5):** Molex 10-84-4022 has female sockets. It mates with plug housing 0050841020. Split pins: 0002082003/4 (14–20 AWG), 0365360001 (13–16), 0366630001/2 (10–12).
