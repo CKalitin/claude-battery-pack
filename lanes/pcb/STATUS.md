@@ -2,7 +2,7 @@
 
 Current task: orders: LED REV C payable; BMS + flex under NextPCB review; PCB-22 Zep email waits on Chris
 Blockers: Chris: PCB-22 (send Zep the order numbers and BOM answers; then LED and BMS payable, USD 952.81), PCB-27 (flex gold), PCB-26 (PCBWay answers), NextPCB sign-in; NextPCB: flex review
-Next step: on PCB-22 A, reply in Zep thread with /home/claude/pcb-work/tmp/zep6.txt (add the flex gold line if PCB-27 is A), then payment card; NCU18 land row via Chrome
+Next step: on PCB-22 A, reply in Zep thread with /home/claude/pcb-work/tmp/zep7.txt (order numbers only, per Chris); BOM acceptance goes in the order remark at payment, then payment card; NCU18 land row via Chrome
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
 Last result: 16:20 UTC Dec 7: PCB-22 reasked with the reviewed zep6 email (GE8218158 answers); quote on PCB-23
