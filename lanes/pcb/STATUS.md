@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-25 per-IC datasheet layout audit (opus helper) before BMS payment; orders: LED REV C payable, BMS + flex under NextPCB review
+Current task: orders: LED REV C payable; BMS + flex under NextPCB review (cart unreadable until Chris signs in to NextPCB)
 Blockers: NextPCB: review BMS ASA16/AA11/B-AA11 + flex ASA14
-Next step: check the audit result in PCB-25; fix any rev C1 finding before payment; then B-AA11 price → Zep email card
+Next step: B-AA11 price → Zep email card (PCB-22); re-read cart once Chris signs in to NextPCB
 
-Last result: 04:05 UTC: decoupling sweep BMS rev C1 + LED REV C fine (PCB-25, c2aff3a4); skill gained per-IC layout checklist; NextPCB signed out (CAPTCHA), ops told
+Last result: 04:15 UTC: PCB-25 per-IC datasheet layout audit: 0 blocker/major, 4 minors → rev D D9-D12; nothing changes the orders
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
