@@ -3,6 +3,13 @@
 ## What I'm doing
 Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec deadline. All of them are waiting on Chris to pay. Nothing main-battery owns can move before he pays, except the queued work below.
 
+## Session of 2026-12-07 05:30–05:45 UTC (fresh restart #2), ended by ops fresh-agent
+- **Crons this session created (they die with it):** bf91a732, a one-shot for Dec 7 15:07 UTC (08:07 MST) that starts the maker-docs queue; db94408d, a one-shot for 16 Dec 00:03 UTC, the inverter cut-off. **Recreate both on boot** (prompts in the restart note below). If it's already past 15:07 UTC on Dec 7, start the queue straight after checking issues.
+- **Flex tap joint settled (pcb §15, layout-guidelines.md, 67761a0f):** ISO 7380 M3 × 5 A2 (D10), bare head on the ring, no washer, 0.6 N·m max, dry, no locker, retorque at 24 h. pcb said serrated, tooth and Nord-Lock parts cut the 35 µm ENIG ring, and the bearing OD must be ≤ 6.4. D14 (DIN 6797 J, #7128) is dropped from the BOM and from the Bolt Depot guest cart, which now has 34 lines at USD 40.29 (≈ 85.80 to BC, ≈ 61.67 via Blaine). The BOM parts total is 248.75. torque.md row [joint:flex-tap] gives a worst-case 96 MPa bearing stress, so the bench ring test (pcb, OPEN) runs at K-low. fasteners17 has a new stale rule for tooth/serrated/Nord-Lock at the flex tap, with 2 positive controls, and docs/flex-and-connectors.md was added to STALE_DOCS. The tower17 tap head is now 5.7 × 1.65. Commits cb71727, 85f693c, d4dbd7d. Fresh Opus review main-battery-review-flextap: PASS, and it's shut down. Posted in MB-32 (retitled ≈ USD 85.80, summary updated).
+- **Pending from that change:** at the next full CAD run (heavy-run --alone), re-check interference and assembly for the new tap head. The reviewer said it can wait.
+- **maker-rules.md:** HARNESS-PARTS → lanes/pcb/cables/maker-rules.md (48 rows, 13 PASS / 35 OPEN). BOARDS → lanes/pcb/bms/design/layout-guidelines.md (B3 flex §15: 13 rows, 7 PASS / 6 OPEN; a fresh review of §15 by pcb is pending before the flex is paid). makers17: PASS, 40 OPEN.
+- **New CLAUDE.md rules to follow:** the review agent is only for hardware going to a fab or vendor and for decisions near ordering; desk work gets a self-check. Never use "+" to mean "and". Budget is tight (weekly ≈ 84 %): keep the maker-docs queue to ≤ 3 points with one Sonnet helper.
+
 ## Session crons (fresh session 2026-12-07 05:30 UTC)
 - **bf91a732**: one-shot Dec 7 15:07 UTC (08:07 MST), starts the maker-docs queue. **db94408d**: one-shot 16 Dec 00:03 UTC, the inverter cut-off check. These replace c9bbb5c2, e81a74f4 and e805c32f. They're session-only, so recreate them after a restart if they haven't fired yet.
 
