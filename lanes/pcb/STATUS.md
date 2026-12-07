@@ -5,7 +5,7 @@ Blockers: Chris: PCB-22 (send Zep the numbers + review nudge?), NextPCB sign-in 
 Next step: read lanes/pcb/HANDOFF.md; recreate checkpoint cron; PCB-22 Zep email on Chris's answer; BMS payment card when B-AA11 priced; fresh review of flex §15 before flex payment
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
-Last result: 06:44 UTC Dec 7: hourly check (overnight budget mode to 14:00 UTC): no NextPCB/PCBWay mail, no Chris reply on PCB-22
+Last result: 07:44 UTC Dec 7: hourly check: only a NextPCB marketing mail, no review update; no Chris reply on PCB-22
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
