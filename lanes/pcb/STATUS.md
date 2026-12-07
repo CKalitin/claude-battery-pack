@@ -2,10 +2,10 @@
 
 Current task: orders: LED REV C payable; BMS + flex under NextPCB review; PCB-22 Zep email waits on Chris
 Blockers: Chris: PCB-27 (thicker gold on flex fingers?), PCB-26 (OK to answer PCBWay?), PCB-22 (send Zep email?), NextPCB sign-in (CAPTCHA); NextPCB: review BMS + flex
-Next step: act on PCB-27/26/22 answers; BMS payment card when B-AA11 priced; before paying flex: NCU18 land row + NextPCB written tip stack-up
+Next step: reask PCB-22 with reviewed zep6.txt (order numbers and BOM answers); act on PCB-27/26 answers; NCU18 land row via Chrome
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
-Last result: 15:00 UTC Dec 7: no new vendor mail; PCB-27/26/22 wait on Chris; NCU18 land row: murata.com returns HTML to curl, needs Chrome (backlog)
+Last result: 16:10 UTC Dec 7: NextPCB quote PI GE8218158 USD 952.81 (LED and BMS) posted on PCB-23; BMS parts priced 107.72; new Zep draft (BOM answers) under fresh review for PCB-22
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.

@@ -17,7 +17,7 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
    - Before the flex is paid, a fresh reviewer must check §15 of layout-guidelines.md.
    - Before the cable release, close the OPEN rows in cables/maker-rules.md.
 4. **NextPCB signed Chris out of host Chromium (Dec 7).** The login needs a CAPTCHA, so agents can't read the cart until he signs in. Ops has been told. Until then, watch Gmail hourly:
-   `(from:nextpcb.com OR from:pcbway.com) newer_than:2h -from:gretchen@nextpcb.com`
+   `(from:nextpcb.com OR from:pcbway.com) newer_than:2h -from:news@mail.nextpcb.com` (read Gretchen's mail: she sends the real quotes, 7 Dec PI GE8218158; never reply to her)
    - Gretchen is a bot: never reply to her.
    - Do one lean command per hour, and nothing more.
 
