@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: NextPCB LED and BMS payable (USD 952.81, PI GE8218158); Zep sponsorship codes; flex finger gold decision
-Blockers: Chris: PCB-22 (send Zep the order numbers and ask for the sponsorship codes?); NextPCB: flex ASA14 review (then gold → ENIG 3 µin), BMS parts; PCBWay: T-1P18 final quote
+Blockers: NextPCB: flex ASA14 still Under Review in cart (then gold → ENIG 3 µin, then Zep email PCB-22, then pay question PCB-27); PCBWay: T-1P18 final quote
 Next step: when ASA14 shows Edit Order: set ENIG 3 µin, post price; act on PCB-22 answer
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
