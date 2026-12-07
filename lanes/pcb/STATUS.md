@@ -5,7 +5,7 @@ Blockers: Zep: sponsorship codes (sent 7 Dec); NextPCB: flex ASA14 Edit Order (g
 Next step: next checkpoint: vendor mail; check ASA14 Edit Order in the Shenzhen working day (≈ 01:00–10:00 UTC Dec 8)
 Idle-ok: waiting on NextPCB to unlock Edit Order on flex ASA14 (Shenzhen working day ≈ 01:00–10:00 UTC), and PCBWay T-1P18 quote; Dec 7–8
 
-Last result: 7 Dec 20:56 UTC checkpoint: no new NextPCB/PCBWay/Zep mail; all orders waiting on vendors
+Last result: 7 Dec 21:56 UTC checkpoint: no new NextPCB/PCBWay/Zep mail; all orders waiting on vendors
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
