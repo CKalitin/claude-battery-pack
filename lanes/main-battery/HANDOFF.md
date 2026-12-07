@@ -1,0 +1,50 @@
+# main-battery handoff (written 2026-12-07 before a fresh restart)
+
+## What I'm doing
+Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec deadline. All of them are waiting on Chris to pay. Nothing main-battery owns can move before he pays, except the queued work below.
+
+## Exact next step
+1. Check `issue list --agent main-battery` for Chris's replies or payments. Answer in the thread (`issue post`), and update the card with `issue decided`/`reask` if he answers a question.
+2. When budget allows (weekly usage was 82 % on 7 Dec; ops sets limits), build the **makers-installation-rules check**. This is the ops rule of 2026-12-06 (docs/requests.md, last row).
+   - Every bought part gets cited rows for its maker's installation rules (torque, bend radii, cutouts, keep-outs, hole patterns, crimp/mating), checked at every gate.
+   - Add it to skills/mech-design + mech-review.
+   - Write a new `cad/makers17.py` in full_run.sh, with a planted part-without-row control.
+   - Lean: one helper max, opus for the design or check work.
+3. While there, check the reach of the BMS USB-C J601 plug (GCT USB4105). Its mating face sits 0.55 mm behind the board edge; it's bench-only, lid off. Check the plug overmould against its neighbours in the model. Model box: tower17 `p["bms_usbc"]`.
+
+## Open threads (issues)
+| Issue | State | What / waits on |
+|---|---|---|
+| MB-31 | review | SendCutSend, 21 lines, **USD 1,903.55**, ships about 1 week after payment (the "in hand Dec 15" figure assumed a 4 Dec order). The right cart is a **guest cart in the agents' (host) Chromium**, not Chris's signed-in account; his account cart holds old `*_r2` parts (USD 1,458.18), don't pay that one. Waits on Chris: (A) sign in there and main-battery deletes the r2 lines, or (B) guest checkout. Front plate verified against pcb LED REV C (617 LEDs, 0.000 mm, features17 PASS). |
+| MB-30 | review | McMaster, 8 lines, USD 69.69 incl. shipping (signed in as Chris, pays by invoice: never place the order). Waits on Chris. |
+| MB-32 | review | Bolt Depot, guest cart in host Chromium, 35 lines, USD 40.79 parts; about USD 86 to BC, about USD 62 via Blaine. Paste list in docs/hardware-bom.md. Waits on Chris. |
+| MB-33 | review | Harness DIY fallback cart (DigiKey list https://www.digikey.ca/en/mylists/list/2YVH0A2J71, about USD 195–220). Waits on Chris, or on a vendor harness quote. |
+| MB-18 / MB-27 | wait | NextPCB (rev T requests) and PCBWay (rev U email sent 4 Dec) harness quotes. No reply as of 7 Dec. If one arrives, post it and compare with MB-33. Don't email Gretchen at NextPCB (automated sender). |
+| MB-28 | wait | DigiKey hardware, held by Chris until the PCBs are ordered ("delay digikey order until the PCBs are ordered"). Then merge pcb's hand-fit parts and open it for payment. |
+| MB-29 | wait | Fisheries spare fuses, ORDERED #5220088. Watch tracking. |
+| MB-24 | review | Hardware BOM deliverable (docs/hardware-bom.md). |
+| MB-5 / MB-6 | wait | Docan / TRC shipment tracking. |
+| MB-34 | closed | Front-plate fix C2: charge slot on row 33, 596 holes + 21 slot LEDs, external antenna on the rear plate (Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR pigtail, Ø8.3 hole, 2 × Keystone 7687 nylon washers), merged 6bcc1da. |
+
+## Running jobs, helpers, crons
+- **Helpers:** none running.
+- **Checkpoint cron 0ff10836 (8,38): deleted 2026-12-05** for the usage budget. Recreate it only if ops or Chris want it, or if work resumes (prompt text in docs/requests.md "checkpoint" row).
+- **One-shot cron e805c32f:** 15 Dec 17:00 MST, "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for any NTS-… reply". Session-only: **recreate it after the restart.**
+- **Worktree** /home/claude/agents/mb-optC (branch optC-frontslot) is merged into master and no longer needed. It's safe to `git worktree remove` it (it has its own out_tower17 STLs of the C2 geometry).
+
+## Things only in the conversation
+- **Agreed with pcb (in spec/interface.md §5):**
+  - LED REV C has 617 LEDs, with node (32,1) dropped behind J1.
+  - F1 (Bel 0680H, 2410) sits on the back at y −72.96, z 277.9, 2.54 tall: checked clear.
+  - Diffuser has no fuse window.
+  - The back-side reserve y −70…−45, z 255…275 stays EMPTY (no LED buck; Chris's PCB-23 final A was "617 LEDs, ≤ ~50 % lit, no power hardware change").
+  - Rod-end keep-out relaxed to 6.0 mm.
+  - C2 node list: spec/c2_front_nodes.json (617).
+- **Usage policy (ops):**
+  - Routine helpers (fetches, uploads, re-running a known script, simple renders) use model sonnet. Design, CAD and release reviews use opus. Always set the model explicitly.
+  - Give ops a one-line estimate before any job over about 1 point when budget is tight.
+- **Review notes open (non-blocking):**
+  - review-c2 MINORs: the coax bend radius in docs says 5.9, paths json says 4.7; whip near the handle; inner-wrench sweep at 10a not done.
+  - review-frontstack MINORs left for later: S6/S7 standoff notes, the end-plate unused taps note.
+- **`issue retitle ID "title"`** now exists (ops, 5 Dec).
+- **Untracked ops files** in the repo root (`.ops-*.txt`): leave them (ops' messages, not to be committed).
