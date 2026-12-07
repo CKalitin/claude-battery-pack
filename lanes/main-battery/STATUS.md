@@ -2,7 +2,7 @@
 
 Current task: all orders ready, waiting on Chris to pay; MB-35 decided A (contactor stays on its studs, accepted deviation)
 Blockers: Chris: pay MB-31 SendCutSend (released again), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: fresh session: recreate cron d50079fc (16 Dec inverter cut-off); after the Wed 9 Dec reset, read the 34 download-blocked maker rows via Chrome; Chris payments/replies first
+Next step: after the Wed 9 Dec reset, read the 34 download-blocked maker rows via Chrome; Chris payments/replies first
 Last result: MB-35 A done (d6bd2cc): DEVIATION verdict in makers17 with a positive control, README steps 5/15b, MB-31 back to review
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)

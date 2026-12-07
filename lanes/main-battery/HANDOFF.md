@@ -3,7 +3,7 @@
 ## Restart note (2026-12-07 ~16:40 UTC, fresh restart #4) — READ FIRST
 - **Doing:** nothing active. All main-battery orders are ready and wait on Chris to pay: MB-31 SendCutSend (USD 1,903.55, review, released again after MB-35), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback (all review).
 - **Exact next step:** after the Wed 9 Dec 10:00 usage reset (ops), read the 34 download-blocked maker-rules rows via Chrome (we-online Würth 971250477/971100324, bluesea 5191/2151 and MRBF, Linx ANT-2.4-LCW-RPS and the CSI coax, Essentra CBTS150A on Mouser). Apply each as PASS/FAIL with quote, rev and page, re-run `~/.venvs/cad/bin/python cad/makers17.py`, commit. Before that, only Chris's replies and payments, or vendor replies.
-- **Session crons to recreate:** only **d50079fc** → one-shot `3 0 16 12 *` (16 Dec 00:03 UTC): "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking. If delivery by 20 Dec isn't confirmed, re-check DigiKey and post the 250 W choice in MB-6." The maker-docs one-shot (627753b1) already fired and is done: don't recreate it. No checkpoint cron (ops stopped it for usage).
+- **Session crons to recreate:** only the inverter cut-off one-shot (recreated 2026-12-07 after restart #4 as **29435e90**; was d50079fc) → `3 0 16 12 *` (16 Dec 00:03 UTC): "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking. If delivery by 20 Dec isn't confirmed, re-check DigiKey and post the 250 W choice in MB-6." The maker-docs one-shot (627753b1) already fired and is done: don't recreate it. No checkpoint cron (ops stopped it for usage).
 - **Helpers/jobs/watchers:** none (main-battery-maker-docs and main-battery-review-gv14mount are both shut down).
 - **Today's results:** maker-docs queue: 7 rows closed, 34 OPEN; the GV14 contactor stud mount is an accepted DEVIATION (MB-35, Chris "Sure go for it", closed), with bench conditions C2–C4 in the v17 README steps 5 and 15b. makers17 has a DEVIATION verdict (needs Chris's quote and an issue ID, with a positive control). cells.md: EVE compression 3–5 kN, max 7 kN (rev D). Commits 6cb1c9a…a74a8b4.
 - **Pending, not urgent:** at the next full CAD run (heavy-run --alone), re-check interference and assembly for the flex-tap head. cells.md / maker-rules EVE table numbers: re-check against rev E (no local copy).
@@ -74,7 +74,7 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
 ## Running jobs, helpers, crons
 - **Helpers:** none running.
 - **Checkpoint cron 0ff10836 (8,38): deleted 2026-12-05** for the usage budget. Recreate it only if ops or Chris want it, or if work resumes (prompt text in docs/requests.md "checkpoint" row).
-- **One-shot cron e805c32f:** 15 Dec 17:00 MST, "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for any NTS-… reply". Session-only: **recreate it after the restart.**
+- **One-shot cron 29435e90** (16 Dec 00:03 UTC, replaces e805c32f/d50079fc), "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for any NTS-… reply". Session-only: **recreate it after the restart.**
 - **Worktree** /home/claude/agents/mb-optC (branch optC-frontslot) is merged into master and no longer needed. It's safe to `git worktree remove` it (it has its own out_tower17 STLs of the C2 geometry).
 
 ## Things only in the conversation
