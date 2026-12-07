@@ -11,6 +11,7 @@ Open threads:
 4. **PCB-23 `wait`:** LED + BMS PI GE8218158, USD 952.81 (see older notes). BMS BOM answers go in the order remark at payment.
 5. NextPCB: Chris signed in again 7 Dec. NCU18 land row DONE (FAIL, accepted: hand-soldered; the spec PDF is in bms/design/datasheets, which git ignores). Bench checks 19 (J201 contact resistance) and 20 (NTC fillets) added.
 
+Files sent to Chris in the last day: none (7 Dec fresh session, checkpoints only).
 Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com) newer_than:2h -from:news@mail.nextpcb.com`. Read Gretchen's mail (real quotes come from her), but never reply or draft to her.
 Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate it at session start. No helpers, background jobs or open browser tabs.
 Quote-form gotcha: nextpcb.com/pcb-quote?plate_type=Flex; 'PCB Cost' lags one click, so read it after each toggle. Typing into fields can land in the wrong box after the page scrolls: screenshot first.
