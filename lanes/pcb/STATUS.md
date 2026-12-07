@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-25 scope widened (ops): maker layout rows for BMS Q*/J*/F* before BMS payment (sonnet gathers sources, then opus judges); PCB-22 Zep email card waits on Chris
-Blockers: Chris: PCB-22 (send Zep the numbers + review nudge?), NextPCB sign-in; NextPCB: review BMS + flex
-Next step: opus judges QJF rows -> release_check step L PASS on BMS; then BMS payment card
+Current task: orders: LED REV C payable; BMS + flex under NextPCB review; PCB-22 Zep email waits on Chris
+Blockers: Chris: PCB-22 (send Zep the numbers + review nudge?), NextPCB sign-in (CAPTCHA); NextPCB: review BMS + flex
+Next step: on Chris's PCB-22 answer send Zep; when B-AA11 priced, BMS payment card
 
-Last result: 04:42 UTC: release_check step L widened to U/Q/J/F on BMS (FAIL 14 until rows added, by design); PCB-22 reasked with Zep nudge
+Last result: 04:58 UTC: PCB-25 Q/J/F maker rows (43033131): 0 blocker/major; release_check bms PASS incl. step L 36/36
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
