@@ -137,3 +137,44 @@ Counts: 10 PASS rows re-read against the maker PDF. 7 hold as written, 1 holds o
 - Fan Ø4.50 hole and NPB-360 base view: they are in drawing graphics I didn't measure.
 - PEM S-M3 shank-code-0 dimensions row (p. 5): only the code-1 row extracted. The PASS uses code 1, which is conservative.
 - fe0c6d6 PEM C/L-to-edge (`pem_edge17.py`): not re-measured. Note that PEM note 4 sends proximity to *bends* to the C/L To Edge tech sheet. The row measures to cut edges and to one bend line (lid); the body-half S-M3-0 distances to bends aren't stated.
+
+## Re-check 2026-12-07 (fix commit 8da9155)
+
+Verdict: PASS (0 BLOCKER, 0 MAJOR open; 2 MINOR open, not blocking)
+
+Scope: only the 6 MAJOR and 8 MINOR findings above; the rest of the table was not re-reviewed.
+
+Run: `makers17.py` → PASS: 105 bought lines, 30 entries, 51 rows (16 PASS, 35 OPEN). All 7 positive controls fire. `--release` fails on the 40 OPEN items, as designed.
+
+| Finding | Status | Evidence |
+|---|---|---|
+| M1: PASS on unconfirmed values | **Fixed** | CHARGER side screws, GV14 stud length and CELL EOL are now OPEN. The CHARGER row now reads "L=5" as the screw length with MEAN WELL's bracket. `check()` rejects ⚠️ in a PASS row's quote, source or our value, and a new control proves it. |
+| M2: parser blind spots | **Fixed** for the planted cases | B-lines are read: BOARDS is registered and covers bom:B1–B3. The parser takes suffixed IDs and skips a line only when its whole name is struck out. The PEM regex is generic. Three parser controls run `bought_lines()` on planted text. My own extra plants: `S9b` and `SOS-M3-10ZI` were caught; three others were missed (n1). |
+| M3: DELEGATED checked for existence only | **Fixed** (conservatively) | DELEGATED now fails `--release`. PP45 is promoted to RULES with 2 rows: NTS-400P p. 6 names the 1327 / 261G2-LPBK mate, and the crimp row is OPEN. |
+| M4: GV14 missing rows | **Fixed** | 4 OPEN rows added: support from the studs, flange screws, coil mating, conductor face. |
+| M5: Blue Sea missing rows | **Fixed** | 2 OPEN rows added: stud/hole vs M10 (it names the Ø10.3 / 12.0 conflict), and stack order + cover. |
+| M6: SB175 missing rows | **Fixed** | 3 OPEN rows added: housing mounting, contact insertion/retention, mating clearance. The torque row names drawing 1S6498. |
+| m1: inlet | **Fixed** | The row quotes 21 +0.2 × 28.5 +0.2, R ≤ 3, Ø3.5 at 40 ± 0.2, and records the Ø4.0 deviation with its reason. |
+| m2: SB175 J16 | **Fixed** | Consistent with hardware-bom J16: 2 nylocs + J15 washers fitted, the supplied lock nuts kept as spares. Note: the PASS row now says only that the maker supplies nuts, not how ours meet a maker rule. That's fine for now; the torque row is OPEN. |
+| m3: cell torque value | **Fixed** | Reads "interim 4 N·m (the 1.5 was the old M4 pole screw)". |
+| m4: Check column overclaims | **Fixed** | The header now says a geometry function counts only as "measured". |
+| m5: qty-0 text | **Fixed** | The qty-0 text was dropped. |
+| m6: Tools section | **Fixed** | Keyed per line, T1–T8 and BS1–BS4; the F-ID clash is gone. |
+| m7: CONVERTER-HW nyloc | **Fixed** | Now OPEN, with the source marked "secondary summary". |
+| m8: CHARGER base re-cite | **Open, MINOR** | I rendered NPB-360 p. 5 and read it: it shows only the top view and the two end views. There is **no base view**, so "base view shows none" is unsupported. Reword it to "MEAN WELL shows no base holes (p. 5 top/end views); its only mounting is the side bracket (p. 6 Installation Diagram)", or make it OPEN. |
+
+### New MINOR
+
+**n1. The parser still misses three BOM formats that a future edit could introduce.** I planted each in the text passed to `bought_lines()`; none of the three is in the BOMs today.
+- a unified-thread PEM number, `CLS-440-1`: the regex requires `-M`;
+- a bom.md row with any ID letter other than P or B, e.g. `E1`;
+- a hardware-bom row with a bold ID, `**S21**`.
+
+Fix:
+- in the bom.md and hardware-bom.md tables, treat any table row with a qty-like column and an ID-like first cell (`\**[A-Z]{1,3}\d+[a-z]?\**`) as bought, and fail on unrecognised ID prefixes;
+- widen the PEM regex to unified numbers: `[A-Z]{1,6}\d?-(?:M\d+(?:\.\d+)?|\d{3,4})-\d+[A-Z]*`;
+- add one control per format.
+
+### Still OPEN (by design, they fail `--release`)
+- The GV14, Blue Sea, SB175, PP45 and CELL rows. These are the maker documents to read before assembly or ordering.
+- The DELEGATED entries BOARDS and HARNESS-PARTS. They stay open until pcb's rows exist in this format, or until makers17 links to pcb's release check step L.

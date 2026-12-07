@@ -27,6 +27,7 @@ def table(text, heading):
     return rows[2:]
 
 # ---------------------------------------------------------------- bought lines, from the BOMs (independent of the register)
+ID_CELL = r"\|\s*(?:\*\*)?([A-Z]{1,3}\d+[a-z]?)(?:\*\*)?\s*\|([^|]*)\|"     # any table ID, bold or not (review n1)
 STRUCK = re.compile(r"~~[^~]*~~")
 def struck(name):
     """A line is dropped only when its whole name is struck out (review M2: a partly struck name is still a bought line)."""
@@ -38,19 +39,19 @@ def bought_lines(bom_text=None, hw_text=None, scs_text=None):
     scs_text = scs_text if scs_text is not None else open(os.path.join(HERE, "bom_v17.py")).read()
     out = {}
     for l in bom_text.splitlines():
-        m = re.match(r"\|\s*([PB]\d+[a-z]?)\s*\|([^|]*)\|", l)
+        m = re.match(ID_CELL, l)
         if m and not struck(m.group(2)): out[f"bom:{m.group(1)}"] = m.group(2).strip()[:60]
     sect = ""
     for l in hw_text.splitlines():
         if l.startswith("#"): sect = l.lstrip("#").strip()
         if sect.startswith("Findings"): break
-        m = re.match(r"\|\s*([A-Z]{1,2}\d+[a-z]?)\s*\|([^|]*)\|", l)
+        m = re.match(ID_CELL, l)
         if not m or struck(m.group(2)): continue
         key = f"hw:{m.group(1)}"
         if key in out and out[key] != m.group(2).strip()[:60]:
             out[f"DUPLICATE {key}"] = m.group(2).strip()[:60]
         out[key] = m.group(2).strip()[:60]
-    for pn in set(re.findall(r"\b([A-Z]{1,6}\d?-M\d+(?:\.\d+)?-\d+[A-Z]*)\b", scs_text)):   # any PEM-style number, not a fixed type list
+    for pn in set(re.findall(r"\b([A-Z]{1,6}\d?-(?:M\d+(?:\.\d+)?|\d{3,4})-\d+[A-Z]*)\b", scs_text)):   # any PEM-style number, metric or unified (CLS-440-1)
         out[f"scs:{pn}"] = f"PEM {pn} (SendCutSend-installed)"
     return out
 
@@ -131,11 +132,13 @@ def main():
     r4 = any("planted unconfirmed value" in f for f in check(reg, rules + [planted], bought)[0])
     print(f"  positive control: PASS row with a ⚠️ value -> {'rejected (expected)' if r4 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r4
     # parser controls (review M2): planted BOM text must come out as orphans, so the BOM reader can't silently drop a line
-    bom_t = open(os.path.join(ROOT, "docs", "bom.md")).read() + "\n| P99a | planted suffixed line | 1 | 0 | 0 | x | x |\n"
+    bom_t = open(os.path.join(ROOT, "docs", "bom.md")).read() + "\n| P99a | planted suffixed line | 1 | 0 | 0 | x | x |\n| E1 | planted other-letter line | 1 | 0 | 0 | x | x |\n"
     hw_t = open(os.path.join(ROOT, "docs", "hardware-bom.md")).read().replace("### Fuses", "### Fuses\n| Z9 | ~~old part~~ planted new part | x | x | 1 | 1 | 1 | 1 | x |", 1)
-    scs_t = open(os.path.join(HERE, "bom_v17.py")).read() + "\n# planted: 2 SO-M3-6 standoffs\n"
+    hw_t = hw_t.replace("### Fuses", "### Fuses\n| **S21** | planted bold ID | x | x | 1 | 1 | 1 | 1 | x |", 1)
+    scs_t = open(os.path.join(HERE, "bom_v17.py")).read() + "\n# planted: 2 SO-M3-6 standoffs, 1 CLS-440-1\n"
     f5 = check(reg, rules, bought_lines(bom_t, hw_t, scs_t))[0]
-    for tok, what in (("bom:P99a", "suffixed P-ID"), ("hw:Z9", "partly struck hardware line"), ("scs:SO-M3-6", "SO- PEM number")):
+    for tok, what in (("bom:P99a", "suffixed P-ID"), ("bom:E1", "non-P/B bom ID"), ("hw:Z9", "partly struck hardware line"), ("hw:S21", "bold hardware ID"),
+                      ("scs:SO-M3-6", "SO- PEM number"), ("scs:CLS-440-1", "unified-thread PEM number")):
         r = any(tok in f for f in f5)
         print(f"  positive control: parser reads a {what} -> {'rejected as orphan (expected)' if r else 'missed: CHECK BROKEN, FAIL'}"); pc_bad += not r
     bad = len(fails) + pc_bad + (len(opens) if release else 0)

@@ -14,7 +14,8 @@ Checked by `cad/makers17.py` (part of `cad/full_run.sh`):
 - Verdicts: `PASS` (our value meets the maker's rule), `FAIL`, and `OPEN` (the maker's value hasn't been read or isn't published). An OPEN row is
   printed as OPEN in the normal run and **fails the run with `--release`** (before any assembly or order step). Statuses `NOT-CHOSEN`, `NO-DOC` and `DELEGATED` also fail `--release` (a delegated owner's rows are not checked here).
 - Positive controls (each must be rejected, printed at the end): a planted bought line with no entry; planted BOM text the parser must still read
-  (a partly struck hardware line, a suffixed P-ID, an SO- PEM number); a PASS row with no page; a PASS row with ⚠️ in our value; a dangling check token.
+  (a partly struck hardware line, a suffixed P-ID, an SO- PEM number); a PASS row with no page; a PASS row with ⚠️ in our value; a dangling check token. Parser controls cover a suffixed ID, a non-P/B bom ID, a
+  bold ID, a partly struck line, SO- and unified-thread (CLS-440-1) PEM numbers (review re-check n1).
 - Review: docs/reviews/maker-rules-2026-12-07.md (fresh Opus, FAIL 6 MAJOR / 8 MINOR; all fixed in the table or turned into OPEN rows, 2026-12-07).
 
 Statuses: `RULES` (rows below) · `EXEMPT` (no installed geometry or not installed; reason given) · `DELEGATED` (rules kept in another owner's
@@ -66,7 +67,7 @@ converters.md and fasteners17.py, plus the maker PDFs on the VM (MEAN WELL NPB-3
 | CELL | EOL swelling force taken by the fixture | "EOL swelling force ≤ 30 kN in a rigid fixture" | EVE PBRI-LF105-D06-01 rev E (2023-05-31), Table 17 | 4 × M6 A4-70 rods, proof 36 kN (D36); end plates at the nuts not modelled ⚠️ (review M1) | OPEN | |
 | CELL | Fixture preload / compression | not read | EVE PBRI-LF105-D06-01 rev E, section ⚠️ | module rods set by stack length, not torque | OPEN | |
 | CHARGER | Case side screws, M3, max depth into the case | "4*M3 L=5" is the screw length for MEAN WELL's optional bracket PGG2MHS012D, not a maximum depth (review M1); no max depth found | MEAN WELL NPB-360-SPEC 2026-07-06, p. 6 (bracket) | 3.0 mm into the case (measured from tower17.charger_screws) | OPEN | tower17.py:charger_screws |
-| CHARGER | Base has no mounting holes | base view shows none | MEAN WELL NPB-360-SPEC 2026-07-06, p. 5 (Mechanical Specification) | held by the side brackets + feet, no base screws | PASS | |
+| CHARGER | No base mounting: the only mounting shown is the side bracket | p. 5 shows top and end views only (no base view); p. 6 shows the optional side bracket PGG2MHS012D with "4*M3 L=5" | MEAN WELL NPB-360-SPEC 2026-07-06, p. 5 and p. 6 | held by our side brackets + feet, no base screws | PASS | |
 | CHARGER | Output terminal block screw torque | not read | MEAN WELL NPB-360-SPEC 2026-07-06, p. ⚠️ | unknown (torque.md) | OPEN | |
 | INVERTER | Base screws M3, max penetration | "φ3.5 (M3) … 2.5mm(Max.)" | MEAN WELL NTS-400P-SPEC 2026-03-26, p. 6 (mechanical) | M3 × 5 (D10) through 3.175 deck 2: 1.8 mm modelled, 1.825 by stack | PASS | tower17.py:inverter_screws |
 | INVERTER | Air-flow end: "5cm" marked on the drawing | "Air flow direction … 5cm" ⚠️ meaning not stated | MEAN WELL NTS-400P-SPEC 2026-03-26, p. 6 | fan end faces the rear grid; gap per docs/cooling.md ⚠️ not compared to 5 cm | OPEN | |
