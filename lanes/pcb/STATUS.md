@@ -3,9 +3,9 @@
 Current task: NextPCB LED and BMS payable (USD 952.81, PI GE8218158); Zep sponsorship codes; flex finger gold decision
 Blockers: NextPCB: flex ASA14 still Under Review in cart (then gold → ENIG 3 µin, then Zep email PCB-22, then pay question PCB-27); PCBWay: T-1P18 final quote
 Next step: when ASA14 shows Edit Order: set ENIG 3 µin, post price; act on PCB-22 answer
-Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
+Idle-ok: waiting on NextPCB to unlock Edit Order on flex ASA14 (Shenzhen working day ≈ 01:00–10:00 UTC), and PCBWay T-1P18 quote; Dec 7–8
 
-Last result: Dec 7: PCB-27 decided A; NextPCB flex gold max 3 µin (+$41.97) posted, waits on review to edit; NCU18 land row closed (FAIL accepted); bench checks 19–20 added
+Last result: Dec 7 ~16:25 UTC checkpoint: flex ASA14 still "Under Review" in NextPCB cart (Awaiting Payment 9, unchanged) despite Gretchen's 15:33 "payable" mail; no new vendor mail
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
