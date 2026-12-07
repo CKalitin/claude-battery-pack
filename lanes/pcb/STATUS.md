@@ -2,10 +2,10 @@
 
 Current task: orders: LED REV C payable; BMS + flex under NextPCB review; PCB-22 Zep email waits on Chris
 Blockers: Chris: PCB-22 (send Zep the numbers + review nudge?), NextPCB sign-in (CAPTCHA); NextPCB: review BMS + flex
-Next step: on Chris's PCB-22 answer send Zep; when B-AA11 priced, BMS payment card
+Next step: read lanes/pcb/HANDOFF.md; on Chris's PCB-22 answer send Zep (zep5.txt); when B-AA11 priced, BMS payment card on PCB-23
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
-Last result: 04:58 UTC: PCB-25 Q/J/F maker rows (43033131): 0 blocker/major; release_check bms PASS incl. step L 36/36
+Last result: 05:12 UTC: HANDOFF.md written for fresh restart; PCB-25 done (0 blocker/major), PCB-22 Zep card with Chris
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.

@@ -1,0 +1,58 @@
+# pcb handoff (written 2026-12-07 ~05:30 UTC, before a fresh restart)
+
+## What I'm doing
+Getting the three NextPCB orders payable for Chris, and keeping the issues true. Nothing is paid. Never pay, order or check out. Never delete cart items.
+
+## Exact next step
+1. **PCB-22 (state `you`):** wait for Chris's answer on the reask card: "Should I send Zep the email below now, with the new numbers and a request to push the BMS and flex review?"
+   - The draft is word for word in `/home/claude/pcb-work/tmp/zep5.txt`. It was reviewed by a fresh Sonnet reviewer, and its fixes are applied.
+   - If **A**: run `issue decided PCB-22 --quote "<his exact words>"`. Then send it as a **reply in Zep's Gmail thread** (search `from:zep` or `nextpcb` in Chris's christopher.kalitin@gmail.com mail; this is the thread used for the Dec 4 PCB-22 email). Use the text exactly as in the file, then post "sent" in PCB-22.
+   - If **C**: keep waiting.
+2. **When NextPCB prices the BMS parts** (B-E115379AA11 shows "$?" until then):
+   - read the cart;
+   - put the BMS payment card on PCB-23: pay P-E115379ASA16 $153.97 + T-E115379AA11 $218.87 + B-AA11 (price to come);
+   - ping Chris with `notify-chris` only if the card is state `you`.
+3. **NextPCB signed Chris out of host Chromium (Dec 7).** The login needs a CAPTCHA, so agents can't read the cart until he signs in. Ops has been told. Until then, watch Gmail hourly:
+   `(from:nextpcb.com OR from:pcbway.com) newer_than:2h -from:gretchen@nextpcb.com`
+   - Gretchen is a bot: never reply to her.
+   - Do one lean command per hour, and nothing more.
+
+## Orders at NextPCB (cart read Dec 5; Dec 7 unreadable)
+| Board | Items | Status | Price |
+|---|---|---|---|
+| LED REV C (617 px, 4 layers, top-side assembly, J1/F1 hand-fit) | P-E115379ASA17 / T-E115379AA12 / B-E115379AA12 | Waiting for Payment; independent cart check PASS, md5s match | $129.68 + $156.67 + $105.88 = $392.23 before shipping |
+| BMS rev C1 + LED_IMON | P-E115379ASA16 / T-E115379AA11 / B-E115379AA11 | Under Review since Fri Dec 4 ~22:00 UTC | $153.97 + $218.87 + parts $? |
+| Flex | P-E115379ASA14 | Under Review | $208.94 |
+
+- Superseded, don't pay: LED ASA13/AA9, BMS ASA12/AA8 and ASA15/AA10. The old ASA13 group shows pre-ticked in the cart; tell Chris to untick it.
+- Chris on Zep: "Let’s only send an email when BMS board is also finalized". The PCB-22 reask asks him to override that because NextPCB itself is stalling.
+- Chris decided A on PCB-23: 617 LEDs, firmware current budget through LED_IMON, no power-hardware change; RGB confirmed.
+
+## Open issues (`issue list --agent pcb`)
+- **PCB-22** `you`: Zep email above.
+- **PCB-23** `wait`: NextPCB parts price for B-AA11.
+- **PCB-25** `review`: the decoupling sweep and per-IC/FET/connector maker-layout audit, done.
+  - Result: 0 blockers/majors; 4 minors moved to rev D backlog D9–D12 (`bms/design/rev-d-backlog.md`).
+  - `bms/design/layout-guidelines.md` §1–14.
+  - Release check step L (`bms/hw/gen/release_check.py`) now fails if any U/Q/J/F part (BMS) or LED/J/F part (LED) has no row. Ops adopted this as policy "Makers' installation rules are a gated checklist".
+- **PCB-21** `wait`: Chris to pick which North American sponsor emails to send (`lanes/pcb/sourcing/na-pcb-sponsors.md`).
+- **PCB-18, PCB-7, PCB-14** `wait`, PCB-16 `review`: older; check with `issue list` and `issue lint --agent pcb`.
+- PCB-24: closed. The Taylor reply was sent Dec 5: PCBWay should fit only the Keystone 3517 clips, and use T-1P18.
+
+## Jobs, helpers, crons
+- **No helpers running.** All were shut down: pcb-led-617, pcb-PCB-22-upload, the cart checks, pcb-PCB-25-layout-audit, qjf-sources, qjf-judge, and the email check.
+- **No session crons of mine.** Checkpoints come from ops/host prompts. If `lanes/pcb/requests.md` has a "checkpoint" row, recreate its cron at session start.
+- **No background jobs.**
+
+## Only-in-conversation facts worth keeping
+- **NextPCB process:** people do the CAM review, and a buyer prices parts by hand (rev C parts took ~21 h). Payment is only possible at "Waiting for Payment". Shenzhen working day ≈ 01:00–10:00 UTC.
+- **DigiKey lookup sent to ops (Dec 5):** Molex 10-84-4022 has female sockets. It mates with plug housing 0050841020. Split pins: 0002082003/4 (14–20 AWG), 0365360001 (13–16), 0366630001/2 (10–12).
+- **Usage:** keep turns lean.
+  - One helper at a time.
+  - Sonnet for routine work, Opus for judging.
+  - Give ops a one-line estimate before any job over ~1 point.
+  - The normal cap is 98 %; ops announces temporary caps.
+- **New skill tools:**
+  - `skills/pcb-design/scripts/decap_sweep.py`: every cap to the nearest IC pin on its net;
+  - `layout_guidelines_gate.py`: standalone version of step L.
+- **main-battery** has the J601 USB-C recess (bench-only, lid off) and the J203/J204/J206 B+ plug order in its v17 README.
