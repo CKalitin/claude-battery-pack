@@ -1,0 +1,126 @@
+"""Makers' installation rules (Chris 2026-12-06, via pcb/ops): every bought part has cited rows for its maker's installation rules (torque, bend
+radius, cut-out, keep-out, hole pattern, panel thickness, screw penetration, crimp/mating) in docs/maker-rules.md, and this check fails when
+  - a bought line has no Register entry (orphan bought part). Bought lines are read from the BOMs, not from the register:
+      docs/bom.md P-lines, docs/hardware-bom.md part lines (struck-out lines skipped), and the PEM hardware named in cad/bom_v17.py's SCS lines;
+  - a RULES entry has no rule row, or a DELEGATED entry's file/folder doesn't exist;
+  - a rule row lacks the maker's words, our value, a verdict or a source; a PASS/FAIL row's source lacks a revision/date or a page/section/table,
+    or cites either as ⚠️ (an unread source can't pass: make it OPEN);
+  - a row's Check `file.py:TOKEN` names a file in cad/ that doesn't contain TOKEN (dangling check);
+  - a row's verdict is FAIL.
+OPEN rows (maker value unread or unpublished), NOT-CHOSEN and NO-DOC entries are listed; with --release they fail the run.
+Positive controls (must be rejected, printed at the end): a planted bought line with no entry, a PASS row with no page, a dangling check token.
+Run: ~/.venvs/cad/bin/python cad/makers17.py [--release]"""
+import os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
+DOC = os.path.join(ROOT, "docs", "maker-rules.md")
+VERDICTS = {"PASS", "FAIL", "OPEN"}
+STATUSES = {"RULES", "EXEMPT", "DELEGATED", "NOT-CHOSEN", "NO-DOC"}
+
+def cells(line):
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+def table(text, heading):
+    """Rows of the first markdown table after `## heading` (header and rule lines dropped)."""
+    sec = text.split(f"## {heading}", 1)[1].split("\n## ", 1)[0]
+    rows = [cells(l) for l in sec.splitlines() if l.startswith("|")]
+    return rows[2:]
+
+# ---------------------------------------------------------------- bought lines, from the BOMs (independent of the register)
+def bought_lines():
+    out = {}
+    for l in open(os.path.join(ROOT, "docs", "bom.md")):
+        m = re.match(r"\|\s*(P\d+)\s*\|([^|]*)\|", l)
+        if m and "~~" not in m.group(2): out[f"bom:{m.group(1)}"] = m.group(2).strip()[:60]
+    sect = ""
+    for l in open(os.path.join(ROOT, "docs", "hardware-bom.md")):
+        if l.startswith("#"): sect = l.lstrip("#").strip()
+        if sect.startswith("Findings"): break
+        m = re.match(r"\|\s*([A-Z]\d+)\s*\|([^|]*)\|", l)
+        if not m or "~~" in m.group(2): continue
+        key = f"hw-section:{sect.split(' (')[0]}" if sect.startswith("Tools and build stand") else f"hw:{m.group(1)}"
+        if key.startswith("hw:") and key in out and out[key] != m.group(2).strip()[:60]:
+            out[f"DUPLICATE {key}"] = m.group(2).strip()[:60]
+        out[key] = m.group(2).strip()[:60]
+    for pn in set(re.findall(r"\b((?:S|FH|F|CLS|SP)-M\d-\d+)\b", open(os.path.join(HERE, "bom_v17.py")).read())):
+        out[f"scs:{pn}"] = f"PEM {pn} (SendCutSend-installed)"
+    return out
+
+# ---------------------------------------------------------------- the checks
+SRC_REV = re.compile(r"\brev\b|\bREV\b|\bRev\b|\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4}|\d{2}\.\d{2}\.\d{4}|:\d{4}\b")
+SRC_PAGE = re.compile(r"\bp\.\s*\d|\bpage\b|\bsection\b|\bTable\b|\btable\b|\bnote\b")
+UNREAD = re.compile(r"(rev|p\.|page|section)\s*⚠️", re.I)
+
+def check(reg, rules, bought):
+    fails, opens = [], []
+    entries = {}
+    for r in reg:
+        if len(r) < 4: fails.append(f"register row malformed: {r}"); continue
+        part, covers, status, note = r[:4]
+        if status not in STATUSES: fails.append(f"{part}: status '{status}' not one of {sorted(STATUSES)}")
+        entries[part] = (status, note, [c.strip() for c in covers.split(",") if c.strip()])
+    covered = {}
+    for part, (_, _, cov) in entries.items():
+        for c in cov:
+            if c in covered: fails.append(f"{c} covered twice ({covered[c]}, {part})")
+            covered[c] = part
+    for k, name in sorted(bought.items()):
+        if k.startswith("DUPLICATE"): fails.append(f"{k}: two hardware-bom lines share this ID ({name}); give one a new ID"); continue
+        if k not in covered: fails.append(f"orphan bought line {k} ({name}): no Register entry in docs/maker-rules.md")
+    for c, part in covered.items():
+        if c not in bought: fails.append(f"{part} covers {c}, which is in no BOM (stale register line)")
+    rows_by = {}
+    for r in rules:
+        if len(r) < 7: fails.append(f"rule row malformed: {r[:2]}"); continue
+        part, rule, words, src, ours, verdict, chk = r[:7]
+        tag = f"{part} / {rule}"
+        rows_by.setdefault(part, []).append(verdict)
+        if part not in entries: fails.append(f"{tag}: no Register entry '{part}'")
+        elif entries[part][0] != "RULES": fails.append(f"{tag}: entry status is {entries[part][0]}, not RULES")
+        if verdict not in VERDICTS: fails.append(f"{tag}: verdict '{verdict}'"); continue
+        if not words or not ours: fails.append(f"{tag}: maker's words or our value empty")
+        if not src: fails.append(f"{tag}: no source document named")
+        if verdict != "OPEN" and (not SRC_REV.search(src) or not SRC_PAGE.search(src)):
+            fails.append(f"{tag}: a {verdict} row needs a source with a revision/date and a page/section/table ('{src[:60]}')")
+        if verdict != "OPEN" and UNREAD.search(src): fails.append(f"{tag}: {verdict} on an unread source ('{src[:60]}'): make it OPEN")
+        if chk:
+            m = re.match(r"([\w.]+\.py):(.+)$", chk)
+            if not m: fails.append(f"{tag}: check '{chk}' is not file.py:TOKEN")
+            else:
+                f = os.path.join(HERE, m.group(1))
+                if not os.path.exists(f) or m.group(2) not in open(f).read(): fails.append(f"{tag}: check {chk}: token not in {m.group(1)} (dangling)")
+        if verdict == "FAIL": fails.append(f"{tag}: maker rule not met: ours {ours[:60]}")
+        if verdict == "OPEN": opens.append(f"{tag}")
+    for part, (status, note, _) in entries.items():
+        if status == "RULES" and part not in rows_by: fails.append(f"{part}: status RULES but no rule rows")
+        if status == "DELEGATED" and not os.path.exists(os.path.join(ROOT, note.split()[0])): fails.append(f"{part}: delegated to '{note.split()[0]}', which doesn't exist")
+        if status in ("NOT-CHOSEN", "NO-DOC"): opens.append(f"{part}: {status} ({note[:70]})")
+    return fails, opens
+
+def main():
+    release = "--release" in sys.argv
+    text = open(DOC).read()
+    reg, rules, bought = table(text, "Register"), table(text, "Rules"), bought_lines()
+    fails, opens = check(reg, rules, bought)
+    n_rules = sum(1 for r in rules if len(r) >= 7)
+    npass = sum(1 for r in rules if len(r) >= 7 and r[5] == "PASS")
+    print(f"maker rules: {len(bought)} bought lines, {len(reg)} register entries, {n_rules} rule rows ({npass} PASS, {sum(1 for r in rules if len(r) >= 7 and r[5] == 'OPEN')} OPEN)")
+    for f in fails: print("  FAIL", f)
+    for o in opens: print("  OPEN", o)
+    # positive controls: each must be rejected
+    pc_bad = 0
+    b2 = dict(bought); b2["bom:P999"] = "planted part with no register entry"
+    r1 = any("bom:P999" in f for f in check(reg, rules, b2)[0])
+    print(f"  positive control: planted bought line with no entry -> {'rejected (expected)' if r1 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r1
+    planted = ["GV14", "planted no-page row", "words", "Sensata drawing Rev 28-Apr-2022", "ours", "PASS", ""]
+    r2 = any("planted no-page row" in f for f in check(reg, rules + [planted], bought)[0])
+    print(f"  positive control: PASS row with no page -> {'rejected (expected)' if r2 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r2
+    planted = ["GV14", "planted dangling check", "words", "Sensata drawing Rev 28-Apr-2022, p. 3", "ours", "PASS", "fasteners17.py:NO_SUCH_TOKEN_x9"]
+    r3 = any("planted dangling check" in f for f in check(reg, rules + [planted], bought)[0])
+    print(f"  positive control: dangling check token -> {'rejected (expected)' if r3 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r3
+    bad = len(fails) + pc_bad + (len(opens) if release else 0)
+    print("maker rules:", "PASS" if not bad else f"FAIL ({len(fails)} failures, {pc_bad} broken controls" + (f", {len(opens)} OPEN at release)" if release else ")"),
+          "" if release or not opens else f"[{len(opens)} OPEN: fail at --release]")
+    sys.exit(1 if bad else 0)
+
+if __name__ == "__main__":
+    main()

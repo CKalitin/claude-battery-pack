@@ -16,6 +16,7 @@ Judge each line PASS / FAIL / NOT CHECKED for the parts in scope. Numbers in bra
 - [ ] Bent parts quoted from DXF flats, not STEP; at least one accepted by the fab's live tool.
 
 ## Bought parts
+- [ ] **Per-part maker-rules table complete** (Chris 2026-12-06): every bought part in the BOMs has a Register entry and cited rows in `docs/maker-rules.md` (maker's words, doc revision + page, our value, PASS/FAIL/OPEN); re-read at least three rows against the maker's PDF yourself; `makers17.py` PASS with its 3 controls rejected; list every OPEN row, and FAIL the item at release while any is OPEN.
 - [ ] Each modelled part matches the maker's drawing (page/rev cited) on every dimension something depends on; asserts come from a second source [7].
 - [ ] No bought part is modified (holes, cuts, bends) [35]; a fastener in every current-carrying factory hole.
 - [ ] Mating envelopes, cable exits, latch ranges, live terminal zones modelled; flag-receptacle exits clear of neighbouring tabs [12].

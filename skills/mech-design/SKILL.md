@@ -27,6 +27,7 @@ Read **LESSONS.md** first. It lists every correction the owner has already had t
 15. **Every coated metal part is earthed through bare metal.** A masked area or capped PEM at every bond, the path traced from the PE lug to every metal panel, and a bench bond test; never a star washer relied on to bite through coat.
 16. **Every mating pair has a stated fit**: the clearance it needs and the tolerance stack that delivers it (cut, sheet, coat, bought-part tolerance). Nothing locates on nominal.
 17. **After any caught error, audit all open work**, by a fresh reviewer, not only the same class (LESSONS 47).
+18. **Makers' installation rules are cited rows** (Chris, 2026-12-06): for every bought part, each maker rule on how it is installed (torque, bend radius, cut-out, keep-out, hole pattern, panel thickness, screw penetration, crimp/mating) is a row in `docs/maker-rules.md`: the maker's words, the document with its revision and page, our value, and PASS/FAIL/OPEN. A bought part with no row fails the check (`cad/makers17.py`, in the full run); OPEN rows fail `makers17.py --release`. Choosing a part from its datasheet is not checking how it is installed.
 
 ## Gates
 Each phase has **entry** criteria, the **work**, and **exit checks**. A phase is done when its exit-check evidence is on record where the project keeps it: run logs and the summary verdict, review files, the version README and decision table, and the issue thread when the owner is involved (main-battery's locations: `references/tooling-main-battery.md`, "Where gate evidence lives"). No separate gate files. Going back a phase is normal; skipping one is not. A change that moves an interface re-opens phase 1 for everything that touches it.
@@ -35,7 +36,7 @@ Each phase has **entry** criteria, the **work**, and **exit checks**. A phase is
 |---|---|---|---|
 | 0 | Requirements and owner rules | every requirement a number or "don't care", with its source; owner rules listed; request ledger rows with done-tests | references/requirements.md |
 | 1 | Interface lock | envelope, mounting, connector positions and wire-run lengths in one source file; owner-facing positions agreed | references/interfaces.md |
-| 2 | Bought-part models | each bought part modelled from the drawing, cited, with asserts from a second source | references/bought-parts.md |
+| 2 | Bought-part models | each bought part modelled from the drawing, cited, with asserts from a second source; its maker's installation rules entered as cited rows in docs/maker-rules.md (`makers17.py` PASS) | references/bought-parts.md |
 | 3 | Layout and clearance budget | clearance rules typed with sources; fast check CLEAN; no dead space; looks reviewed in a fast render | references/layout.md |
 | 4 | Part design for the fab | every made part has a flat with bend lines; bend/relief/hole-to-bend/edge/min-feature/coat checks PASS; one part uploaded to the fab's live tool | references/fab-rules.md |
 | 5 | Fasteners and joints | every hole matches a fastener row; stack, engagement, stock length, torque and tool access written per joint | references/fasteners.md |
