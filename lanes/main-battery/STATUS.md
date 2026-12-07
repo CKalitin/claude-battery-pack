@@ -3,7 +3,7 @@
 Current task: all main-battery orders ready since 4 Dec, waiting on Chris to pay; maker-rules check done (6207f5f)
 Blockers: Chris: pay MB-30 McMaster, MB-31 SendCutSend (sign in or guest checkout), MB-32 Bolt Depot, MB-33 harness fallback. Lead times quoted on 4 Dec (SCS in hand Dec 15) now slip day for day
 Next step: crons recreated (bf91a732, db94408d); 08:07 MST Dec 7 start the maker-rules OPEN-row queue (1 Sonnet helper, ≤ 3 weekly points); Chris's payments/replies first
-Last result: makers17.py PASS, 105 bought lines covered, 16 PASS / 35 OPEN rows, 10 controls; Opus re-check PASS; J601 USB-C plug reach 35.7 mm clear
+Last result: flex tap = bare ISO 7380 M3×5 head, no washer (pcb §15); D14 out of BOM and Bolt Depot cart (40.29), review-flextap PASS, posted MB-32 (d4dbd7d)
 Idle-ok: overnight per ops until 08:00 MST 7 Dec; orders wait on Chris to pay MB-30..33; maker-rules OPEN-row queue starts 08:07 (cron bf91a732)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
