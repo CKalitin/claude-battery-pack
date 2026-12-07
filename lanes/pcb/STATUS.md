@@ -5,7 +5,7 @@ Blockers: Chris: PCB-27 (thicker gold on flex fingers?), PCB-26 (OK to answer PC
 Next step: act on PCB-27/26/22 answers; BMS payment card when B-AA11 priced; before paying flex: NCU18 land row + NextPCB written tip stack-up
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
-Last result: 14:35 UTC Dec 7: flex §15 fresh review done: 0 blockers, 2 majors fixed and re-checked PASS (691763d4); plating decision put to Chris as PCB-27; reviewer shut down
+Last result: 15:00 UTC Dec 7: no new vendor mail; PCB-27/26/22 wait on Chris; NCU18 land row: murata.com returns HTML to curl, needs Chrome (backlog)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
