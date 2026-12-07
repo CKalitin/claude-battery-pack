@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: makers' installation rules (docs/maker-rules.md + cad/makers17.py, ops rule 2026-12-06): built, independent Opus review running; orders still wait on Chris to pay
+Current task: all main-battery orders ready since 4 Dec, waiting on Chris to pay; maker-rules check done (6207f5f)
 Blockers: Chris: pay MB-30 McMaster, MB-31 SendCutSend (sign in or guest checkout), MB-32 Bolt Depot, MB-33 harness fallback. Lead times quoted on 4 Dec (SCS in hand Dec 15) now slip day for day
-Next step: fix the review's findings in maker-rules.md, re-run makers17.py, close the ledger row; then idle until Chris pays (15 Dec inverter cron e81a74f4 set)
-Last result: makers17.py PASS (92 bought lines covered, 39 rows: 19 PASS, 20 OPEN; 3 controls rejected; --release fails on 23 OPEN), commit f4494cc; J601 USB-C plug reach 35.7 mm clear (1419dc3)
+Next step: idle until Chris pays MB-30..33 or a vendor replies; before assembly, close the 40 OPEN maker-rule rows (makers17.py --release); 15 Dec inverter cron e81a74f4
+Last result: makers17.py PASS, 105 bought lines covered, 16 PASS / 35 OPEN rows, 10 controls; Opus re-check PASS; J601 USB-C plug reach 35.7 mm clear
 Idle-ok: waiting on Chris to pay MB-30..33; nothing main-battery owns moves before he pays
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)

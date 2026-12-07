@@ -9,16 +9,17 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
 - J601 USB-C plug reach done (1419dc3): 35.7 mm clear path, lid off; README step note.
 - Makers' installation rules built (f4494cc): `docs/maker-rules.md` (Register covers all 92 bought lines; Rules 39 rows, 19 PASS / 20 OPEN), `cad/makers17.py` (in full_run.sh after features17; `--release` fails on OPEN/NOT-CHOSEN/NO-DOC, 23 now), mech-design hard rule 18 + gate 2, mech-review checklist row. Source PDFs copied to /home/claude/reviews/maker-rules-sources/.
 - Budget (ops 2026-12-07): weekly 83 %, resets Wed 9 Dec 10:00; ≤ 4 points for this work; stop, commit and report at 88 %. No helpers except the one Opus reviewer (main-battery-maker-rules-review → docs/reviews/maker-rules-2026-12-07.md).
+- **Maker rules DONE** (6207f5f): review FAIL 6 MAJOR → fixed (8da9155) → re-check PASS; reviewer shut down. Hardware-bom build-stand lines renumbered BS1–BS4. Harness parts + boards DELEGATED to pcb (told pcb 2026-12-07; it'll send the file path of its crimp/mating rows). `makers17.py --release` fails on 40 OPEN items: close them before assembly (needs GV14 Sensata PDF, Blue Sea instructions, SB175 drawing 1S6498, Eaton MRBF, EVE rev E, Linx, TE V23134, Würth/Essentra sheets). No issue opened (process work; nothing for Chris).
 - Biggest OPEN rows (assembly blockers, from torque.md too): SB175 180BBS stud torque (DS-SB175 rev C6 gives none; drawing 1S6498 unread), MRBF fuse tab torque, Blue Sea M10 mount, cell terminal nut torque, PEM C/L-to-edge on the DXFs.
 
 ## Exact next step (before this session)
 1. Check `issue list --agent main-battery` for Chris's replies or payments. Answer in the thread (`issue post`), and update the card with `issue decided`/`reask` if he answers a question.
-2. When budget allows (weekly usage was 82 % on 7 Dec; ops sets limits), build the **makers-installation-rules check**. This is the ops rule of 2026-12-06 (docs/requests.md, last row).
+2. ~~Build the makers-installation-rules check~~ done 2026-12-07 (see above). This is the ops rule of 2026-12-06 (docs/requests.md, last row).
    - Every bought part gets cited rows for its maker's installation rules (torque, bend radii, cutouts, keep-outs, hole patterns, crimp/mating), checked at every gate.
    - Add it to skills/mech-design + mech-review.
    - Write a new `cad/makers17.py` in full_run.sh, with a planted part-without-row control.
    - Lean: one helper max, opus for the design or check work.
-3. While there, check the reach of the BMS USB-C J601 plug (GCT USB4105). Its mating face sits 0.55 mm behind the board edge; it's bench-only, lid off. Check the plug overmould against its neighbours in the model. Model box: tower17 `p["bms_usbc"]`.
+3. ~~USB-C J601 plug reach~~ done 2026-12-07 (1419dc3). Was: check the reach of the BMS USB-C J601 plug (GCT USB4105). Its mating face sits 0.55 mm behind the board edge; it's bench-only, lid off. Check the plug overmould against its neighbours in the model. Model box: tower17 `p["bms_usbc"]`.
 
 ## Open threads (issues)
 | Issue | State | What / waits on |
