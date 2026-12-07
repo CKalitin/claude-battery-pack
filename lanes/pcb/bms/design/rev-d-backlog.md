@@ -12,3 +12,7 @@ Changes found after rev C was frozen for fab. None blocks building rev C; each i
 | D6 | Contact-state sense for the GV14 (e.g. LOAD+ comparator to an ESP GPIO, faster than the 189 ms BQ scan) | X2/SNS_GV14 shows coil drive, not contacts (fw safety review M1); LOAD+ only via BQ PACK | Firmware uses current and LOAD+ after a full scan | Bench timing of the close |
 | D7 | AC_SENSE ahead of the charger relay | Reads the battery while the relay is closed, so AC loss is invisible while charging (fw safety review M4) | Firmware: low charge current → open relay → re-read | None |
 | D8 | Lower J208 button wetting current only if a silver-contact button is ever used | ≈ 0.15 mA pressed; silver needs mA | Prototype uses the silver PV1F240SS (C07 final, cables rev M): watch for missed presses on the bench; gold-contact PV1 if it misbehaves | Bench: press reliability over the build |
+| D9 | U303 LDO output cap C311: direct F.Cu ground to the LDO GND pin (now via the plane, 9.5 mm) | PCB-25 audit m1 (TI LDO layout section, layout-guidelines.md) | Works through the In1 plane | None: cheap |
+| D10 | USB D+/D− as a 90 Ω pair, matched length, GND via beside each signal via, no B.Cu run over +BATT or a gap | PCB-25 m2 | Full speed (12 Mb/s) is insensitive at 15–21 mm | None |
+| D11 | eFuse U1201 power path ≥ 1.5 mm (TI: 2× full load) | PCB-25 m3 | 0.8 mm F.Cu fine at the 2 A budget | None |
+| D12 | Swap D1201 and C1204 so the output Schottky sits at U1201 OUT | PCB-25 m4 | 22 µF between them absorbs the cable energy | None |
