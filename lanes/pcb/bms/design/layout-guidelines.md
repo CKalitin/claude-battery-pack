@@ -27,7 +27,7 @@ Reviewer: independent, fresh context (pcb-review skill, checklist §5 "Every IC"
 - 3 items NOT CHECKED (listed at the end).
 - Every FAIL is a deviation from a recommendation, and its effect is small on this board.
 - None of them needs a rev C1 edit before the order. All are rev D backlog items. M1 and M2 are cheap enough to do in C1 if the board is reopened for another reason.
-- **Section 15 (B3 flex, pcb, 2026-12-07): 12 rows: 6 PASS, 6 OPEN; not independently reviewed yet.**
+- **Section 15 (B3 flex, pcb, 2026-12-07): 13 rows: 6 PASS, 6 OPEN, 1 pcb rule (ring bearing face); not independently reviewed yet.**
 - **Sections 12–14 (BMS Q/J/F, second reviewer, 2026-12-07): 0 BLOCKER, 0 MAJOR, 0 MINOR, 5 NOTE (N8–N12).** 41 rows: 33 PASS, 2 FAIL as written (Q801/802 test-condition copper, SOT-23 pad width; effect nil for both), 4 N-A (no maker rule), 2 NOT CHECKED (J201 stencil thickness, F201/202 dry fit). No rev C1 edit needed before payment.
 
 | IC | Part | PASS | FAIL | N-A | Not checked |
@@ -238,7 +238,8 @@ This section was written by the designer (pcb), not by an independent reviewer. 
 | Insertion depth / stop | not stated in the catalog | FH12 catalog, pp. 2–10 | 3.5 placeholder; 2.6 mm slack takes a deeper stop up to 5.0 | OPEN (measure a real FH12-12S-0.5SH) |
 | F1–F5 Vishay MFU0603 land pattern | not compared | Vishay MFU doc 28747 (`datasheets/MFU.pdf`) | pads present, parts not fitted (baseline: the necks are the fuse) | OPEN |
 | TH1–TH5 Murata NCU18XH103F6SRB land pattern | not read (NCU18 datasheet not on disk; NCU15 is) | Murata NCU18 datasheet | 0603 pads from KiCad R_0603_1608Metric | OPEN |
-| Ring screw M3 torque into the busbar | none (the ring is our part; the thread is main-battery's) | n/a | ≈ 0.6 N·m ⚠️ (design.md), no threadlocker | OPEN (main-battery torque.md) |
+| Ring clamp: M3 torque the ring stack takes | no fab number (NextPCB publishes none for flex under a screw); pcb's limit below | `docs/torque.md` "Tap screw (5)": 0.6 N·m, no threadlocker, retorque at 24 h | **max 0.6 N·m**. Preload 1.0 kN at K 0.20 (0.8–1.33 kN for K 0.15–0.25). Bearing stress on the Cu/PI/adhesive/FR4 0.2 stack: 52 MPa under an ISO 7092 M3 washer (OD 6.0, 42–69 MPa), 68 MPa under a bare DIN 912 head (OD 5.5). Estimate ⚠️: no through-thickness strength of this stack is published. The 24 h retorque takes up adhesive creep | OPEN (bench: one spare-flex ring at 0.6 N·m, retorque at 24 h, check for a cracked pad or a lifted barrel) |
+| Ring clamp: bearing face on the pad | pcb rule: ring pad 7.0 ENIG, 35 µm Cu; coverlay opening 6.9 (`flex/fab/README.md`) | flex design | **Smooth face, OD ≤ 6.4** (0.25 per side inside the 6.9 opening, so it doesn't ride on the 50 µm coverlay lip): ISO 7092 M3 washer (6.0) or a DIN 912 head (5.5) ✓. **No serrated head and no Nord-Lock against the flex**: their teeth are deeper than the 35 µm pad copper and cut it. ISO 7089 M3 (OD 7.0) ✗ | rule set by pcb (main-battery picks the part) |
 
 ## Findings
 
