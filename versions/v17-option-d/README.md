@@ -100,6 +100,8 @@ Then top-down:
 - **Lid off, pack isolated (Z-strap out): never plug or unplug live** (Molex note, pcb). GV14 COIL (J4) comes out first; J3/J4 sit 3 mm apart.
 - **Joint bolts** (pass 5 M1): three hang from their pockets on tape until the nuts are on. Put a bead of epoxy round each hex head in its pocket on the bench (foot M6, node B M8, 2151 M10) so the Z-strap's foot bolt can't drop when its nut comes off. Let it cure before the plate is flipped. The two flange bolts (node A, 5191): Kapton only, hold the thread end with pliers; they sit over the cell area, so lay a sheet of Mylar under the deck-1 window while working.
 - **Buy ISO 4017 bolts, M10 = 16 mm across flats** (DIN 933 M10 is 17 and won't enter the pocket).
+- **BMS B+ connectors J203, J204, J206 (Mini-Fit) are never mated or unmated live** (pcb PCB-25 audit, layout-guidelines.md §13): plug them before step 15 puts the B+ ring and Z-strap in; for service, take the Z-strap out and park the B+ ring first, then unplug.
+- **USB-C J601 is bench-only** (spec: no case opening): reached with the lid off; its mating face is 0.55 mm behind the BMS edge, so use a plug with a slim overmould ⚠️ (GCT USB4105; plug reach not yet checked in the model).
 - **Fuses and live parts:** with the Z-strap out the 5191 stud and the B+ ring stay live: park the ring in a boot or on a dead post; F201 is dead only with the ring off. LOAD+ and F202 can hold the inverter capacitor charge.
 - **Torque table:** `docs/torque.md` (first version, nothing measured). ⚠️ SB175 studs, Tesla shunt thread and the Eaton MRBF sheet are unresolved.
 
