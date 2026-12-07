@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: NextPCB LED and BMS payable (USD 952.81, PI GE8218158); Zep sponsorship codes; flex finger gold decision
-Blockers: Chris: PCB-22 (send Zep the order numbers and ask for the sponsorship codes?), PCB-27 (flex finger gold), NextPCB sign-in (CAPTCHA); NextPCB: flex review; PCBWay: T-1P18 final quote
-Next step: fresh session: read HANDOFF CURRENT STATE; recreate the 23,53 cron; act on PCB-22/27 answers
+Blockers: Chris: PCB-22 (send Zep the order numbers and ask for the sponsorship codes?); NextPCB: flex ASA14 review (then gold → ENIG 3 µin), BMS parts; PCBWay: T-1P18 final quote
+Next step: when ASA14 shows Edit Order: set ENIG 3 µin, post price; act on PCB-22 answer
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
-Last result: 17:20 UTC Dec 7: PCB-26 sent; PCB-22 and PCB-27 reasked per Chris (no technical asks to Zep); handoff written
+Last result: Dec 7: PCB-27 decided A; NextPCB flex gold max 3 µin (+$41.97) posted, waits on review to edit; NCU18 land row closed (FAIL accepted); bench checks 19–20 added
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
