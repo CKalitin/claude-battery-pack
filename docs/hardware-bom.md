@@ -6,13 +6,13 @@
 
 | Ship to | Orders incl. shipping and collected tax | Import / border GST + PST ⚠️ est. | **Total** | Not in it |
 |---|---|---|---|---|
-| **BC (V5H)** | **USD 367.54** | ≈ USD 22 (12 % on Bolt Depot + Fisheries incl. shipping) + ≈ USD 8 on McMaster (DHL bills GST + PST ⚠️) + Canada Post handling ≈ USD 7 | **≈ USD 405** | RobotShop shipping ⚠️ unread; tax on the Amazon / Home Depot / local buys ⚠️ |
-| **Blaine WA (98230)** for Bolt Depot + Fisheries | **USD 331.09** (incl. WA sales tax) | ≈ USD 18 at the border (≈ CAD 210 > CAD 200 exemption) + ≈ USD 8 on McMaster | **≈ USD 357** | as above |
+| **BC (V5H)** | **USD 367.04** | ≈ USD 22 (12 % on Bolt Depot + Fisheries incl. shipping) + ≈ USD 8 on McMaster (DHL bills GST + PST ⚠️) + Canada Post handling ≈ USD 7 | **≈ USD 405** | RobotShop shipping ⚠️ unread; tax on the Amazon / Home Depot / local buys ⚠️ |
+| **Blaine WA (98230)** for Bolt Depot + Fisheries | **USD 330.54** (incl. WA sales tax) | ≈ USD 18 at the border (≈ CAD 210 > CAD 200 exemption) + ≈ USD 8 on McMaster | **≈ USD 357** | as above |
 
 | Order | To BC | To Blaine | |
 |---|---|---|---|
 | DigiKey.ca | CAD 113.86 = USD 79.82 (free shipping, GST + PST incl.) | same | [cart](https://digikey.ca/short/3v75f4jd) |
-| Bolt Depot | USD 86.30 (40.79 + 45.51 USPS Intl ⚠️ shipping not re-read after the fan screws left the cart) | USD 62.22 (40.79 + 16.36 + 5.07 WA tax, recomputed at the cart's 8.87 %) | host Chromium guest cart |
+| Bolt Depot | USD 85.80 (40.29 + 45.51 USPS Intl ⚠️ shipping not re-read after the fan screws left the cart) | USD 61.67 (40.29 + 16.36 + 5.02 WA tax, recomputed at the cart's 8.87 %) | host Chromium guest cart |
 | Fisheries Supply | USD 98.02 (66.24 + 31.78) | USD 85.65 (66.24 + 12.85 + 6.56 WA tax) | host Chromium guest cart |
 | McMaster | USD 69.69 (47.05 + 22.64 Standard shipping, read on the order page 2026-12-04) | same (ships to BC) | host Chromium order page (signed in) |
 | RobotShop (S14) | CAD 1.95 = USD 1.37 + shipping ⚠️ | same | not built |
@@ -43,7 +43,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 
 | Order | Cart | Lines | Subtotal | Shipping to BC | Tax / duty | Total to BC | To Blaine WA 98230 | Delivery |
 |---|---|---|---|---|---|---|---|---|
-| **Bolt Depot** | guest cart in the host Chromium (boltdepot.com/ShoppingCart, 35 items); "Save Cart" needs an account, so the paste list is below | 35 (34 BOM part numbers, D10 + S16 merged as #18787 × 18; + tools F3 #6630 × 4, F4 merged into #4514 → 31; the #9870 / #9872 fan screws removed 2026-12-04, S9 is now McMaster) | **USD 40.79** (cart re-read 2026-12-04 after removing #9870 × 6 and #9872 × 6; was 42.11) | USD 45.51 (USPS International, 1.9 lb) | none collected; "Taxes and duty fees are the responsibility of the customer upon delivery" ⚠️ GST 5 % + PST 7 % ≈ CAD 7 plus a Canada Post handling fee likely | **USD 86.30** + import taxes | USD 16.36 Economy + 5.07 WA tax = **USD 62.22** (UPS Ground 17.96) | BC 6–12 days; WA 3–7 business days |
+| **Bolt Depot** | guest cart in the host Chromium (boltdepot.com/ShoppingCart, 34 items; #7128 (D14) removed 2026-12-07, subtotal re-read 40.29); "Save Cart" needs an account, so the paste list is below | 35 (34 BOM part numbers, D10 + S16 merged as #18787 × 18; + tools F3 #6630 × 4, F4 merged into #4514 → 31; the #9870 / #9872 fan screws removed 2026-12-04, S9 is now McMaster) | **USD 40.79** (cart re-read 2026-12-04 after removing #9870 × 6 and #9872 × 6; was 42.11) | USD 45.51 (USPS International, 1.9 lb) | none collected; "Taxes and duty fees are the responsibility of the customer upon delivery" ⚠️ GST 5 % + PST 7 % ≈ CAD 7 plus a Canada Post handling fee likely | **USD 86.30** + import taxes | USD 16.36 Economy + 5.07 WA tax = **USD 62.22** (UPS Ground 17.96) | BC 6–12 days; WA 3–7 business days |
 | **DigiKey** (digikey.ca, signed in, CAD) | **[digikey.ca/short/3v75f4jd](https://digikey.ca/short/3v75f4jd)** (share link: opens a copy of the cart) | 12: M5, D1, D4, D6, D7 (× **10**: cheaper than 9 at the 10 break), S7, S8, S17, S18, C5, F2 (Keystone 435 × 6, build stand), **C1 CWT-9002 × 10** | **CAD 101.66** | **free** (FedEx International Priority; free over CAD 100) | GST 5.08 + PST 7.12, collected at checkout | **CAD 113.86** | — | in stock, ships now, except **S8 Harwin R30-6700394: backorder, 5 expected 09-Dec-2026** (DigiKey ships what is in stock and the backorder later unless "ship complete" is chosen at checkout ⚠️ backorder shipping charge not read). Line totals CAD: M5 19.00, D1 12.06, D4 7.97, D6 13.01, D7 3.80, S7 4.90, S8 2.31, S17 4.96 (2.48 each live, was 2.45 in the API read), S18 2.04, C5 17.43, F2 3.84, C1 10.34 |
 | **McMaster** | order page in the host Chromium (mcmaster.com/order, signed in, 8 lines); paste list below | 8: J5, J13, J14, M6, S2, S15, S19, S9 | **USD 47.05** (matches the BOM; was 35.15 before S9) | **USD 22.64** Standard (read on the order page 2026-12-04, signed in; earlier as a guest it showed only after payment details) | DHL clears customs; GST/PST billed by the carrier ⚠️ | **USD 69.69** | — | 1–4 days international (McMaster page) |
 | **Fisheries Supply** | guest cart in the host Chromium (fisheriessupply.com/order/cart) | 3: Blue Sea 5189 (250 A), 5177 (50 A), 5175 (30 A), 1 each, all in stock; **USD 22.08 each, re-read 2026-12-04** | **USD 66.24** | USD 31.78 (estimate, postal code only) | none collected ⚠️ GST/PST on import ≈ CAD 11 | **USD 98.02** + import taxes | USD 12.85 + 6.56 WA tax = **USD 85.65** | ships immediately |
@@ -58,11 +58,11 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 - **D7 bought as 10, not 9:** 10 × 0.38 = CAD 3.80 vs 9 × 0.41 = 3.69 at the 1-piece price; DigiKey refused 9 with "a lower unit price is available".
 - **S9 fan screw:** the maker's own size, an **M5 × 10 thread-forming screw for plastic**, McMaster 99461A977 (18-8, Phillips pan, 2.24 mm pitch, pack of 25, USD 11.90, read 2026-12-04; team lead). Replaces Bolt Depot #9870 #10 × 3/8" (S9) and #9872 #12 × 3/8" (S9b) with their 4.4 mm gauge rule: neither imperial size matches the maker (the #10 under-bites, review-pebond7 MINOR 1; the #12 is ≈ 2 × the M5's bite, review-pebond6 M1). The Ø6.0 plate holes stay (coated 5.74 passes the M5's 5.00).
 - **Tools F2–F4 put in the carts** (F2 DigiKey 36-435-ND × 6, CAD 3.84; F3 Bolt Depot #6630 M4 × 40 button head × 4, USD 1.00; F4 4 more #4514 M4 washers, USD 0.20).
-- **Bolt Depot shipping (USD 45.51) is more than its subtotal (40.79).** Moving its 35 lines elsewhere would mean re-specifying every fastener; not done. The fix is the delivery address: to Blaine WA it is USD 16.36.
-- **Blaine vs BC, for the two US carts that charge for shipping:** Bolt Depot + Fisheries to BC = USD 185.38 + import GST/PST and handling (⚠️ ≈ USD 20–30); to Blaine = USD 149.02 incl. WA sales tax. **Blaine saves ≈ USD 36 in shipping plus the Canada Post handling fee**; Canadian GST/PST still applies at the border, since ≈ USD 149 (≈ CAD 210) is over the CAD 200 personal exemption for trips of 48 h or less ⚠️ (and anything is taxable on a same-day trip). Only worth it if Chris has a US receiving address (his contact file has a slot for a Blaine address, empty as of 2026-12-04). DigiKey ships free to Canada either way.
+- **Bolt Depot shipping (USD 45.51) is more than its subtotal (40.29).** Moving its 34 lines elsewhere would mean re-specifying every fastener; not done. The fix is the delivery address: to Blaine WA it is USD 16.36.
+- **Blaine vs BC, for the two US carts that charge for shipping:** Bolt Depot + Fisheries to BC = USD 184.88 + import GST/PST and handling (⚠️ ≈ USD 20–30); to Blaine = USD 148.47 incl. WA sales tax. **Blaine saves ≈ USD 36 in shipping plus the Canada Post handling fee**; Canadian GST/PST still applies at the border, since ≈ USD 149 (≈ CAD 210) is over the CAD 200 personal exemption for trips of 48 h or less ⚠️ (and anything is taxable on a same-day trip). Only worth it if Chris has a US receiving address (his contact file has a slot for a Blaine address, empty as of 2026-12-04). DigiKey ships free to Canada either way.
 
 **Paste lists (if a cart is lost):**
-- Bolt Depot "Quick Add" (product #, qty): 17567 2, 17572 2, 5982 2, 5965 2, 4778 4, 4779 2, 13574 2, 4776 3, 4518 4, 4516 3, 2947 4, 2554 4, 4813 20, 4795 10, 6626 6, 13570 15, 6624 7, 21905 11, 21903 11, 4514 31, 7219 2, 18787 18, 7222 4, 4792 5, 4793 2, 7128 10, 6620 16, 7218 8, 4513 8, 7221 6, 7220 4, 4810 4, 4773 4, 18793 1, 6630 4.
+- Bolt Depot "Quick Add" (product #, qty): 17567 2, 17572 2, 5982 2, 5965 2, 4778 4, 4779 2, 13574 2, 4776 3, 4518 4, 4516 3, 2947 4, 2554 4, 4813 20, 4795 10, 6626 6, 13570 15, 6624 7, 21905 11, 21903 11, 4514 31, 7219 2, 18787 18, 7222 4, 4792 5, 4793 2, 6620 16, 7218 8, 4513 8, 7221 6, 7220 4, 4810 4, 4773 4, 18793 1, 6630 4.
 - McMaster (part qty; disc springs, shims, nuts and washers are packs, so J13 / J14 / M6 / S2 / S15 / S19 are 1 pack each): 93810A523 2, 91477A161 1, 91477A181 1, 98055A088 1, 90695A035 1, 91477A121 1, 91477A141 1, 99461A977 1.
 - DigiKey bulk add (qty, DigiKey #, ref): 5, 732-13158-ND, M5; 6, 36-25535-ND, D1; 5, 1722-1457-ND, D4; 5, RPC3623-ND, D6; 10, 732-13705-ND, D7; 5, 732-12919-ND, S7; 5, 952-1526-ND, S8; 2, A27279-ND, S17; 2, 298-15163-ND, S18; 50, 298-1020-ND, C5; 6, 36-435-ND, F2; 10, CWT-9002-ND, C1.
 - Fisheries Supply: Blue Sea 5189, 5177, 5175, 1 each (SKU 198566, 198554, 198555).
@@ -157,7 +157,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 | D11 | Button head M3 × 16 | ISO 7380, A2 | charger feet (×14 not stocked; 16 gives ≈ 4 mm past the nyloc) | 2 | 4 | 0.07 each | 0.28 | [Bolt Depot #7222](https://boltdepot.com/Product-Details?product=7222) |  |
 | D12 | Nylon-insert lock nut M3 | DIN 985, A2 | charger feet 2 + lid PE bond 1 | 3 | 5 | 0.07 each | 0.35 | [Bolt Depot #4792](https://boltdepot.com/Product-Details?product=4792) |  |
 | D13 | Nylon-insert lock nut M4 | DIN 985, A2 | relay bracket | 1 | 2 | 0.08 each | 0.16 | [Bolt Depot #4793](https://boltdepot.com/Product-Details?product=4793) |  |
-| D14 | Internal-tooth lock washer M3 | DIN 6797 J, A2 | flex taps 5 (sense joint, torque.md); the lid bond moved to S15 in review-pebond5 M1 | 5 | 10 | 0.05 each | 0.50 | [Bolt Depot #7128](https://boltdepot.com/Product-Details?product=7128) |  |
+| ~~D14~~ | ~~Internal-tooth lock washer M3, DIN 6797 J~~ | dropped 2026-12-07 | teeth cut the flex ring's 35 µm ENIG pad (pcb, layout-guidelines §15): the flex taps use the bare ISO 7380 head (torque.md) | 0 | 0 | – | 0.00 | ~~Bolt Depot #7128~~ | removed from the cart |
 
 ### Shell, lid, front
 
@@ -232,7 +232,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 7. **SB175 ¼-20 lock nut:** 7.6–8.3 mm tall (Bolt Depot #2554, read), against 6.0 modelled. The stud tip is fixed by the stud and clears deck 1 by 5.95 whatever the nut height; the nut bottom stays 13 mm above deck 1 ✓. Model the real height at the next bay change.
 8. **§3a lists the PE / IMD stack twice** (as "PE / IMD stacks" and as "PE lug … IMD ring"). It is one stack each, 2 in total (`screws_pe`, `screws_imd`).
 9. **End-plate captive nuts:** the model has 8 pockets (`tnuts.stl`); §3a says 12 ("+ T-nuts 4"). M4 buys 15, which covers both.
-10. **Flex tap screws:** torque.md says M3 × 6, while the BOM and the model say M3 × 5. This list uses M3 × 5 with an internal-tooth washer (D14) and **no threadlocker** (it is a current path).
+10. **Flex tap screws:** M3 × 5 ISO 7380 (D10) everywhere now (torque.md, BOM, model; flex design.md to follow, pcb). Bare head on the ring, **no washer** (dropped 2026-12-07: the D14 tooth washer, whose teeth cut the ENIG pad) and **no threadlocker** (it is a current path).
 11. **Still open, not decidable from here:**
     - the inverter base screw head over the charger (audit M3: countersunk, or posts 3 mm longer);
     - MEAN WELL's maximum screw penetration for D10;
@@ -242,7 +242,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 | §3a joint | Lines |
 |---|---|
 | Cell terminals (M6 nuts Docan + lock washer, 16) | M1 (nuts are Docan's) |
-| Flex taps into copper (M3 × 5, 5) | D10, D14 |
+| Flex taps into copper (M3 × 5, 5, bare head) | D10 |
 | Module rods (2 m rod) | rod = bom.md P19; nuts M2; C10 (greased rod) |
 | Module hold-down (M4 × 20, 4) | M3 + M4 + C2 |
 | End-plate captive nuts DIN 439 M4 (12) | M4, C2, C3 (polyimide over the windows) |

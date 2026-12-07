@@ -52,7 +52,7 @@ converters.md and fasteners17.py, plus the maker PDFs on the VM (MEAN WELL NPB-3
 | MODULE-HW | hw:M3, hw:M4, hw:M5, hw:M6, hw:M7 | RULES | hold-down screws, captive thin nuts, Würth standoffs, shims |
 | BAY-STRAP | hw:J4, hw:J9, hw:J11 | RULES | Z-strap foot M6 |
 | NYLON | hw:D1, hw:D2, hw:D3, hw:D4, hw:D6, hw:D7 | RULES | nylon standoffs and screws (decks, bay, BMS posts) |
-| CONVERTER-HW | hw:D5, hw:D9, hw:D10, hw:D11, hw:D12, hw:D13, hw:D14 | RULES | M3/M4 screws, nuts and washers at the converters, relay, flex taps, H201 |
+| CONVERTER-HW | hw:D5, hw:D9, hw:D10, hw:D11, hw:D12, hw:D13 | RULES | M3/M4 screws, nuts and washers at the converters, relay, flex taps, H201 |
 | SHELL-HW | hw:S1, hw:S2, hw:S4, hw:S5, hw:S14, hw:S15, hw:S16, hw:S19 | RULES | plate, lid and PE bond screws, nuts, spring washers |
 | LED-MOUNT | hw:S6, hw:S7, hw:S8 | RULES | LED board screws, Würth M-F standoffs, Harwin spacers |
 | PEM | scs:S-M3-0, scs:FH-M4-12, scs:FH-M3-10 | RULES | PEM hardware SendCutSend installs |

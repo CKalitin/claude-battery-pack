@@ -262,7 +262,9 @@ STALE_RX = [(r"nyloc|DIN 985|ISO 10511", FRONT_CTX, r"lid|FH-M3", NEW_FRONT),
             (r"DIN 6797 J M4|internal-tooth washer \(DIN 6797 J M4", FRONT_CTX, r"$^", NEW_FRONT),
             (r"DIN 6797|internal-tooth|tooth washer|star washer|external[- ]tooth|DIN 6798|lock ?washer", r"S-M3-0|wall (PE )?bond|bond screw|clinch-nut screw|wall clinch", r"lid|FH-M3|lid-screw",
              "DIN 6796 M3 conical spring washer (McMaster 91477A121) under each S-M3-0 bond screw (review-pebond4 M1)"),
-            (r"DIN 6797|internal-tooth|tooth washer|star washer|DIN 6798", r"FH-M3-10|lid PE (bond|stud)|lid stud|bond-lid", r"flex tap|sense", "DIN 6796 M3 under the lid-stud nyloc (review-pebond5 M1)")]
+            (r"DIN 6797|internal-tooth|tooth washer|star washer|DIN 6798", r"FH-M3-10|lid PE (bond|stud)|lid stud|bond-lid", r"flex tap|sense", "DIN 6796 M3 under the lid-stud nyloc (review-pebond5 M1)"),
+            (r"DIN 6797|internal-tooth|tooth washer|star washer|DIN 6798|serrated|Nord-?Lock", r"flex tap|Tap screw|joint:flex-tap", r"$^",
+             "bare ISO 7380 M3 x 5 head on the flex ring, no washer (pcb layout-guidelines §15, 2026-12-07)")]
 STALE_DOCS = ("versions/v17-option-d/README.md", "docs/hardware-bom.md", "docs/torque.md", "docs/harnesses.md", "docs/v16-decisions.md", "docs/enclosure.md")
 HIST = ("~~", "was ", "were ", "replaces", "replaced", "superseded", "rejected", "instead of", "until review-pebond", "not the ", "history", "losing", "pattern", "positive control", "dropped", "old ")
 def is_hist(l, i):
