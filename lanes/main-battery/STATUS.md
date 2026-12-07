@@ -2,7 +2,7 @@
 
 Current task: all main-battery orders ready since 4 Dec; waiting on Chris to pay (checked 7 Dec)
 Blockers: Chris: pay MB-30 McMaster, MB-31 SendCutSend (sign in or guest checkout), MB-32 Bolt Depot, MB-33 harness fallback. Lead times quoted on 4 Dec (SCS in hand Dec 15) now slip day for day
-Next step: tidy Chris's SCS account cart if he signs in; otherwise nothing until he pays
+Next step: when Chris pays or budget allows: makers-installation-rules check (makers17.py + mech-design/mech-review), per docs/requests.md 2026-12-06
 Last result: front plate holes = pcb LED REV C (617 LEDs, 0.000 mm, features17 PASS); MB-31 ready at USD 1,903.55
 Idle-ok: waiting on Chris to pay MB-30..33; nothing main-battery owns moves before he pays
 
