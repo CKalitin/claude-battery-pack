@@ -1,6 +1,7 @@
 # main-battery handoff (written 2026-12-07 before a fresh restart)
 
 ## What I'm doing
+- 2026-12-07 15:10 UTC: maker-rules queue started; Sonnet helper main-battery-maker-docs writes docs/reviews/maker-docs-extracts-2026-12-07.md (repo files untouched). On its finish: check its quotes, apply rows to docs/maker-rules.md, re-run cad/makers17.py, commit, shut the helper down.
 Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec deadline. All of them are waiting on Chris to pay. Nothing main-battery owns can move before he pays, except the queued work below.
 
 ## Session of 2026-12-07 05:30–05:45 UTC (fresh restart #2), ended by ops fresh-agent
