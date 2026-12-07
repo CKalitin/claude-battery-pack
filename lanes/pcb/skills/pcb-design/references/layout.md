@@ -73,6 +73,8 @@ Widths from IPC-2152 at a stated temperature rise (inner layers run hotter). Via
 
 *(Values: studio-edul/pcb-layout-skill §4–5, MIT; rules of thumb ⚠️. The datasheet's own layout guidance wins.)*
 
+**Makers' layout rules are a gated checklist** (ops policy 2026-12-07, after PCB-25): `design/layout-guidelines.md` has one table per IC, connector and fuse: the maker's layout / land-pattern / keep-out items quoted with document, revision and page, the board measurement, PASS / FAIL / N-A. The release check fails if a part on the board has no row (`release_check.py` step L; `scripts/layout_guidelines_gate.py` standalone; `LED*` covers a family). Write it at placement, not after release.
+
 **Never** place passives in a row for tidiness: each belongs to a pin. Every "no copper under…" line in a part audit becomes a rule area that DRC enforces.
 
 Check: courtyards don't overlap; occupancy is in the area budget's band; render top and bottom (`kicad-cli pcb render`); a reviewer looks at it.

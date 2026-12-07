@@ -46,7 +46,7 @@ BOARDS = {
                 exc_copper={},                      # U301 RAK0009A exception dropped in rev C1 (TPS62933 SOT-583, 0.22 mm pad gaps)
                 exc_hole={"J601": (0.19, "GCT USB4105 peg NPTH 0.196 mm from GND pads, maker land pattern, accepted")},
                 exc_mask={}),
-    "led": dict(hw=os.path.join(LANES, "led", "hw"), origin="board_ll",      # plotted from the board's lower-left since 2026-12-03
+    "led": dict(hw=os.path.join(LANES, "led", "hw"), origin="board_ll", layout_prefixes=("LED", "J", "F"),      # plotted from the board's lower-left since 2026-12-03
                 exc_copper={}, exc_hole={}, exc_mask={}),
 }
 XLSX_OK = {("J601", "MPN"): ("USB4105-GF-A", "USB4105GFA", "NextPCB's matcher finds GCT's part under this spelling (PCB-19)")}
@@ -121,6 +121,24 @@ def main(name):
     tx = lambda x, y: (x - ox, oy - y)         # board mm -> CPL / Gerber mm (y up)
     fps = {f.GetReference(): f for f in b.GetFootprints()}
     dnp = sorted(r for r, f in fps.items() if f.IsDNP())
+
+    # ---- L. Makers' layout rules are a gated checklist (PCB-25, ops policy 2026-12-07): every IC / connector /
+    #      fuse on the board needs a row in the per-IC datasheet layout table. 'U801/802' covers U802; 'LED*' covers all LEDs.
+    lmd = os.environ.get("RC_LAYOUT_MD", os.path.join(LANES, "bms", "design", "layout-guidelines.md"))
+    lpre = tuple(cfg.get("layout_prefixes", ("U",)))
+    if not os.path.exists(lmd):
+        fail(f"layout-guidelines table missing: {lmd}")
+    else:
+        txt = open(lmd).read()
+        seen, wild = set(), set(re.findall(r"\b([A-Z]+)\*", txt))
+        for m in re.finditer(r"\b([A-Z]+)(\d+)((?:/\d+)*)", txt):
+            seen.add(m.group(1) + m.group(2))
+            seen.update(m.group(1) + n for n in m.group(3).split("/")[1:])
+        need = sorted(r for r in fps if re.fullmatch(r"[A-Z]+\d+", r) and r.rstrip("0123456789") in lpre)
+        miss = [r for r in need if r not in seen and r.rstrip("0123456789") not in wild]
+        print(f"   layout-guidelines: {len(need)} parts ({'/'.join(lpre)}), {len(miss)} without a datasheet-layout row")
+        for r in miss:
+            fail(f"{r} has no row in {os.path.basename(lmd)} (maker's layout rules not checked)")
 
     # ---- 0. Gerber reader self-test
     print("0. Gerber reader arc self-test")

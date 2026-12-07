@@ -142,7 +142,7 @@ I checked each datasheet for layout text: `grep layout|close to|place` on the ex
 - **TSD12C D403** (TI SLVSH42C, Oct 2024, §6.1 p.13): no layout section. It refers to TI's "ESD Packaging and Layout Guide", which I didn't read. → NOT CHECKED.
 
 ## 10. LED REV C: SK6805-EC20 (OPSCO spec SPC/SK68XX-EC20 Rev A2, §6 p.5, §16 p.9)
-I sampled LED1, LED22, LED23, LED360 and LED579 by hand; the cap check below covers all 617 pixels.
+Covers LED* (all 617 pixels: same footprint, same cap pattern). I sampled LED1, LED22, LED23, LED360 and LED579 by hand; the cap check below covers all 617 pixels.
 
 | Guideline (quoted, translated) | Board | Verdict |
 |---|---|---|
