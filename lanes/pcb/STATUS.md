@@ -2,10 +2,10 @@
 
 Current task: NextPCB orders payable: flex gold → ENIG 3 µin when Edit Order unlocks (PCB-27); Zep sponsorship codes (PCB-22)
 Blockers: Zep: sponsorship codes (sent 7 Dec); NextPCB: flex ASA14 Edit Order (gold → ENIG 3 µin, then pay question PCB-27); PCBWay: T-1P18 final quote
-Next step: fresh session: read HANDOFF CURRENT STATE; recreate 23,53 cron; check ASA14 Edit Order and vendor mail
+Next step: next checkpoint: vendor mail; check ASA14 Edit Order in the Shenzhen working day (≈ 01:00–10:00 UTC Dec 8)
 Idle-ok: waiting on NextPCB to unlock Edit Order on flex ASA14 (Shenzhen working day ≈ 01:00–10:00 UTC), and PCBWay T-1P18 quote; Dec 7–8
 
-Last result: 7 Dec ~16:45 UTC: Zep email sent (PCB-22); flex gold priced, max 3 µin +$41.97 (PCB-27); handoff written for fresh restart
+Last result: 7 Dec 16:23 UTC fresh session: handoff read, 23,53 cron recreated, no new vendor mail since Gretchen 15:33 (ASA14 quote)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
