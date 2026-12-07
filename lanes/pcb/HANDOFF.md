@@ -32,6 +32,7 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - Chris decided A on PCB-23: 617 LEDs, firmware current budget through LED_IMON, no power-hardware change; RGB confirmed.
 
 ## Open issues (`issue list --agent pcb`)
+- **PCB-26** `you` (Dec 7 08:50 UTC): PCBWay Taylor asked 2 BOM questions on BMS rev C T-1P18 (clip qty 4; J202 0039300080 = 5569-08A2-210). Reply draft word for word in `/home/claude/pcb-work/tmp/taylor-pcb26.txt`, reviewed. If A: `issue decided`, reply in her Gmail thread (christopher.kalitin@gmail.com, subject 'Quotation and questions for#T-1P18W703793A'), post 'sent'.
 - **PCB-22** `you`: Zep email above.
 - **PCB-23** `wait`: NextPCB parts price for B-AA11.
 - **PCB-25** `review`: the decoupling sweep and per-IC/FET/connector maker-layout audit, done.
