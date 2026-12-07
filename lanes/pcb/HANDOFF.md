@@ -1,9 +1,10 @@
-# pcb handoff (rewritten 2026-12-07 ~06:30 UTC, before a fresh restart; the session of 05:12–06:30 changed only the maker-rules section below)
+# pcb handoff (updated 2026-12-07 ~11:50 UTC before a fresh restart; the 05:40–11:50 session added PCB-26 and overnight budget mode, nothing else changed)
 
 ## What I'm doing
 Getting the three NextPCB orders payable for Chris, and keeping the issues true. Nothing is paid. Never pay, order or check out. Never delete cart items.
 
 ## Exact next step
+0. **PCB-26 (state `you`, opened 08:50 UTC Dec 7):** wait for Chris's answer on whether to send Taylor (PCBWay) the reviewed reply to her 2 BOM questions. If A: `issue decided PCB-26 --quote "<his words>"`, then reply in her Gmail thread (christopher.kalitin@gmail.com, subject 'PCBWay.com-Quotation and questions for#T-1P18W703793A (W703793AS1P17)', 07 Dec 08:34 UTC) with `/home/claude/pcb-work/tmp/taylor-pcb26.txt` word for word, then post 'sent'. When her final quote arrives, post it on PCB-26.
 1. **PCB-22 (state `you`):** wait for Chris's answer on the reask card: "Should I send Zep the email below now, with the new numbers and a request to push the BMS and flex review?"
    - The draft is word for word in `/home/claude/pcb-work/tmp/zep5.txt`. It was reviewed by a fresh Sonnet reviewer, and its fixes are applied.
    - If **A**: run `issue decided PCB-22 --quote "<his exact words>"`. Then send it as a **reply in Zep's Gmail thread** (search `from:zep` or `nextpcb` in Chris's christopher.kalitin@gmail.com mail; this is the thread used for the Dec 4 PCB-22 email). Use the text exactly as in the file, then post "sent" in PCB-22.
@@ -46,6 +47,7 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 ## Jobs, helpers, crons
 - **No helpers running.** All were shut down: pcb-led-617, pcb-PCB-22-upload, the cart checks, pcb-PCB-25-layout-audit, qjf-sources, qjf-judge, and the email check.
 - **Overnight budget mode (ops, Dec 7 ~05:45 UTC):** until 07:00 MST (14:00 UTC) Dec 7 the cron is hourly `23 * * * *`, and it checks only NextPCB/PCBWay mail and Chris on PCB-22. Do maker-rules rows only if a vendor replied. At 14:00 UTC go back to `23,53`. The fresh §15 flex reviewer (pcb-flex-s15-review) was started and then stopped under this rule, so it still needs doing before the flex is paid. Ask ops first whether the day's allowance has room before restarting it.
+- **Cron at restart:** if it is before 14:00 UTC Dec 7, recreate the hourly `23 * * * *` overnight cron (mail + PCB-22/PCB-26 only). If it is after, recreate the normal `23,53` checkpoint. Gmail filter: add `-from:news@mail.nextpcb.com`, which is marketing.
 - **Session cron (dies with the session, so recreate it):** checkpoint `23,53 * * * *` (prompt in `lanes/pcb/requests.md` "checkpoint" section). Recreate it at every session start; it also covers the hourly Gmail watch. Recreated 2026-12-07 05:14 UTC.
 - **PCB-25 lint:** `issue lint` flags the Dec 6 21:58 post (689 chars unbroken). Posts can't be edited; a bulleted restatement was posted below it (Dec 7). Ignore that lint line.
 - **No background jobs.**

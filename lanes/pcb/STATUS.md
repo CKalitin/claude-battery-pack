@@ -2,10 +2,10 @@
 
 Current task: orders: LED REV C payable; BMS + flex under NextPCB review; PCB-22 Zep email waits on Chris
 Blockers: Chris: PCB-26 (OK to answer PCBWay's 2 BOM questions?), PCB-22 (send Zep the numbers + review nudge?), NextPCB sign-in (CAPTCHA); NextPCB: review BMS + flex
-Next step: read lanes/pcb/HANDOFF.md; recreate checkpoint cron; PCB-22 Zep email on Chris's answer; BMS payment card when B-AA11 priced; fresh review of flex §15 before flex payment
+Next step: read HANDOFF.md; recreate cron (hourly until 14:00 UTC Dec 7, then 23,53); send PCB-26 / PCB-22 emails on Chris's answers; BMS payment card when B-AA11 priced; ask ops before restarting the flex §15 reviewer
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
-Last result: 11:44 UTC Dec 7: hourly check: no new vendor mail; PCB-26 and PCB-22 wait on Chris
+Last result: 11:50 UTC Dec 7: no new vendor mail since PCBWay's 08:34 questions (PCB-26); PCB-26 and PCB-22 wait on Chris
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
