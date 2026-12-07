@@ -52,7 +52,7 @@ First count 18 of 26; now **12 of 26** under 3 × wire OD (loose bundles judged 
 - Losing options: rigid FR4 tap board clamped at 5 taps (2.13 mm end to end; slots do not work once clamped); straight FFC at y 24.5 (fan fills the rear gap to y 27.8; needs J201 at y ≥ 32, a BMS connector move); ring-lug wires with fuses on the BMS (0.3–0.5 m unfused, over W3's 178 mm).
 
 ## 4b. Order for the fit check (with the parts order, not now)
-2 × FH12-12S-0.5SH(55), 1 × 0.5 mm 12-way FFC, 10 × ISO 7380 M3 × 5 A2 (D10, from the Bolt Depot order). Used to measure insertion depth, the connector's front face, and whether the ears clear the open lever.
+2 × FH12-12S-0.5SH(55), 1 × 0.5 mm 12-way FFC, 5 × ISO 7380 M3 × 5 A2 (the 5 D10 spares: buy 16, design uses 11; also the bench ring test). Used to measure insertion depth, the connector's front face, and whether the ears clear the open lever.
 
 ## 5. Open
 - ⚠️ Flex outline, stack and stiffener: pcb. Insertion depth unmeasured (measure a real FH12).
