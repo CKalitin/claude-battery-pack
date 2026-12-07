@@ -5,7 +5,7 @@ Blockers: Chris: PCB-22 (send Zep the numbers + review nudge?), NextPCB sign-in 
 Next step: read lanes/pcb/HANDOFF.md; on Chris's PCB-22 answer send Zep (zep5.txt); when B-AA11 priced, BMS payment card on PCB-23
 Idle-ok: waiting on Chris (PCB-22 Zep email, NextPCB sign-in) and NextPCB (BMS + flex review, BMS parts price); Mon Dec 7
 
-Last result: 05:50 UTC Dec 7: harness makers'-rules rows for main-battery (lanes/pcb/cables/maker-rules.md, 13 PASS 0 FAIL 35 OPEN); still waiting on Chris PCB-22 + NextPCB
+Last result: 06:10 UTC Dec 7: flex (B3) maker rows in layout-guidelines.md §15 (6 PASS, 6 OPEN; review due before flex payment); cable rows in cables/maker-rules.md
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.

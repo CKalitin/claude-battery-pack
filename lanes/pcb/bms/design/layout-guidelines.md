@@ -27,6 +27,7 @@ Reviewer: independent, fresh context (pcb-review skill, checklist §5 "Every IC"
 - 3 items NOT CHECKED (listed at the end).
 - Every FAIL is a deviation from a recommendation, and its effect is small on this board.
 - None of them needs a rev C1 edit before the order. All are rev D backlog items. M1 and M2 are cheap enough to do in C1 if the board is reopened for another reason.
+- **Section 15 (B3 flex, pcb, 2026-12-07): 12 rows: 6 PASS, 6 OPEN; not independently reviewed yet.**
 - **Sections 12–14 (BMS Q/J/F, second reviewer, 2026-12-07): 0 BLOCKER, 0 MAJOR, 0 MINOR, 5 NOTE (N8–N12).** 41 rows: 33 PASS, 2 FAIL as written (Q801/802 test-condition copper, SOT-23 pad width; effect nil for both), 4 N-A (no maker rule), 2 NOT CHECKED (J201 stencil thickness, F201/202 dry fit). No rev C1 edit needed before payment.
 
 | IC | Part | PASS | FAIL | N-A | Not checked |
@@ -219,6 +220,25 @@ Added 2026-12-07 by a second independent reviewer (fresh context; board md5 8f46
 | **F201/202** Schurter SPT 5×20: "ø 5.2 +0.1/-0.2 × 20 ±0.5 mm"; no PCB or clip rules | Schurter SPT 5×20 datasheet p.1 | Fits the 5 × 20 clip; F201 and F202 11.5 mm apart → 6.3 mm between fuse bodies for a puller | N-A (no rule) |
 
 ---
+
+## 15. Sense flex (B3): J201 tail into Hirose FH12, fuse and NTC pads (pcb, 2026-12-07)
+Board: `flex/flex.kicad_pcb` md5 0f60b831 (NextPCB P-E115379ASA14). Measured by `flex/dfm_gates.py` gate 5 ("J1 tip vs FH12": ok on this file, 2026-12-07) and the stack in `flex/fab/README.md` A2. Hirose FH12 catalog, Nov.1.2026 print (`datasheets/FH12-12S-0.5SH.pdf`); 12 contacts, bottom contact type.
+This section was written by the designer (pcb), not by an independent reviewer. A fresh review is still due before the flex is paid.
+
+| Rule | Maker's words | Source | Our value | Verdict |
+|---|---|---|---|---|
+| FPC thickness at the contacts | "Adaptive FPC/FFC contact specifications t=0.3±0.05 Gold plated" | FH12 catalog Nov.1.2026, p. 2 | ≈ 0.32 (stack 0.114 + PI 0.175 + adhesive ≈ 0.03), estimate; NextPCB asked to confirm in writing (ASA14 remark), no answer yet | OPEN |
+| Stiffener thickness | "*Set the stiffener thickness to 0.188 (7.5mil) min." | FH12 catalog, p. 10 | PI 0.175 + adhesive ≈ 0.03 = 0.205. PI alone is 0.175, under 0.188 as written; the total thickness (row above) is what the contact sees | OPEN (reading of "stiffener" to settle with NextPCB's stack-up) |
+| Stiffener length from the tip | "4.5MIN" | FH12 catalog, p. 10 | PI stiffener 10.5 from the tip | PASS |
+| Exposed conductor length | "3.5MIN" | FH12 catalog, p. 10 | coverlay edge 3.95 from the tip (gate 5: exposed ≥ 3.50) | PASS |
+| FPC width, 12 contacts | B = 6.5, "B±0.07" | FH12 catalog, p. 10, table | 6.50 ± 0.01 over the first 4.4 mm, ≤ 6.57 to 4.5 (gate 5) | PASS |
+| Conductor width and pitch | "0.35±0.03(FPC)", "0.5±0.05" | FH12 catalog, p. 10 | 12 fingers 0.35 at 0.50 (gate 5) | PASS |
+| Outer conductor span, 12 contacts | A = 5.5, "A±0.05" | FH12 catalog, p. 10, table | 11 × 0.50 = 5.50 | PASS |
+| Tip dimension "0.5±0.1" at the conductor end | "0.5±0.1" | FH12 catalog, p. 10 | fingers start ≤ 0.30 from the tip (gate 5); which feature 0.5 ± 0.1 dimensions is not settled from the drawing | OPEN |
+| Insertion depth / stop | not stated in the catalog | FH12 catalog, pp. 2–10 | 3.5 placeholder; 2.6 mm slack takes a deeper stop up to 5.0 | OPEN (measure a real FH12-12S-0.5SH) |
+| F1–F5 Vishay MFU0603 land pattern | not compared | Vishay MFU doc 28747 (`datasheets/MFU.pdf`) | pads present, parts not fitted (baseline: the necks are the fuse) | OPEN |
+| TH1–TH5 Murata NCU18XH103F6SRB land pattern | not read (NCU18 datasheet not on disk; NCU15 is) | Murata NCU18 datasheet | 0603 pads from KiCad R_0603_1608Metric | OPEN |
+| Ring screw M3 torque into the busbar | none (the ring is our part; the thread is main-battery's) | n/a | ≈ 0.6 N·m ⚠️ (design.md), no threadlocker | OPEN (main-battery torque.md) |
 
 ## Findings
 

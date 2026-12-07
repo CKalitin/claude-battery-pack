@@ -55,7 +55,10 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
   - TE 62253-2, TE 35605 CMA on C-35605;
   - housing mating rows.
   - Anderson DS-PP1545 REV 9 is already read: pp. 2 and 9.
-- **B3 flex has no maker rows yet:** FH12 FPC thickness/stiffener, insertion depth, M3 ring torque, MFU0603 and NCU18 land patterns. Add them to layout-guidelines.md before the flex is paid.
+- **B3 flex rows are done:** `bms/design/layout-guidelines.md` §15, 6 PASS and 6 OPEN, measured on the ordered board md5 0f60b831.
+  - OPEN: tip thickness and stiffener (waits on NextPCB's written stack-up), the 0.5 ± 0.1 tip dimension, insertion depth (needs a real FH12), MFU/NCU18 lands, ring torque.
+  - §15 was written by pcb itself, so a fresh reviewer must check it before the flex is paid.
+  - Gotcha: `flex/gates.sh` regenerates flex.kicad_pcb (new UUIDs, different md5). Afterwards run `git checkout` on the board, or run `dfm_gates.py` alone.
 
 ## Only-in-conversation facts worth keeping
 - **NextPCB process:** people do the CAM review, and a buyer prices parts by hand (rev C parts took ~21 h). Payment is only possible at "Waiting for Payment". Shenzhen working day ≈ 01:00–10:00 UTC.
