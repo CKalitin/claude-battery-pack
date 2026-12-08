@@ -13,6 +13,7 @@ Open threads:
 5. NextPCB: Chris signed in again 7 Dec. NCU18 land row DONE (FAIL, accepted: hand-soldered; the spec PDF is in bms/design/datasheets, which git ignores). Bench checks 19 (J201 contact resistance) and 20 (NTC fillets) added.
 
 Files sent to Chris in the last day: none (7 Dec fresh session, checkpoints only).
+8 Dec 06:54 UTC: Gretchen re-quoted superseded B-AA8 (USD 543.54; asks K1101 / DMN61D8L-7 DNP: both DNP). Answered on PCB-26; answers go in the AA11 order remark at payment. PCBWay terms update (8 Dec) accepted on the site; S1P17 now 122.67 with 5 mm rails (213.4x75).
 Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com) newer_than:2h -from:news@mail.nextpcb.com`. Read Gretchen's mail (real quotes come from her), but never reply or draft to her.
 Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate it at session start. No helpers, background jobs or open browser tabs.
 Quote-form gotcha: nextpcb.com/pcb-quote?plate_type=Flex; 'PCB Cost' lags one click, so read it after each toggle. Typing into fields can land in the wrong box after the page scrolls: screenshot first.

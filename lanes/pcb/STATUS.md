@@ -5,7 +5,7 @@ Blockers: Zep: sponsorship codes (sent 7 Dec); NextPCB: flex ASA14 Edit Order (g
 Next step: vendor mail each checkpoint; re-read the NextPCB cart for ASA14 Edit Order about every 2 h in the Shenzhen working day (next ~07:25 UTC)
 Idle-ok: waiting on NextPCB to unlock Edit Order on flex ASA14 (Shenzhen working day ≈ 01:00–10:00 UTC), and PCBWay T-1P18 quote; Dec 7–8
 
-Last result: 8 Dec 06:26 UTC checkpoint: no vendor mail; flex ASA14 still no Edit Order at 05:25
+Last result: 8 Dec 07:15 UTC: answered Chris on PCB-26: the response was NextPCB (Gretchen) re-quoting superseded B-AA8 at $543.54, not to pay; K1101 + DMN61D8L-7 DNP; PCBWay T-1P18 still Being reviewed
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
