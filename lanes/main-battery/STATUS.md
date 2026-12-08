@@ -3,7 +3,7 @@
 Current task: all orders ready; MB-31 locked for cutting (8 Dec), waiting on Chris to pay
 Blockers: Chris: pay MB-31 SendCutSend (released again), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: after the Wed 9 Dec reset, read the remaining 30 OPEN maker rows (torque, crimp, bend; Würth/Essentra) via Chrome; Chris payments and replies first
-Last result: MB-31 locked for cutting: Blue Sea and SB175 rows PASS, no cut change (52f19bd)
+Last result: MB-31 locked for cutting (52f19bd); NextPCB harness quote in progress (MB-18, answers held for the quote reply)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
