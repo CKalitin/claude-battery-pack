@@ -2,7 +2,7 @@
 
 Current task: NextPCB orders payable: flex gold → ENIG 3 µin when Edit Order unlocks (PCB-27); Zep sponsorship codes (PCB-22)
 Blockers: Zep: sponsorship codes (sent 7 Dec); NextPCB: flex ASA14 Edit Order (gold → ENIG 3 µin, then pay question PCB-27); PCBWay: T-1P18 final quote
-Next step: next checkpoint: vendor mail; check ASA14 Edit Order in the Shenzhen working day (≈ 01:00–10:00 UTC Dec 8)
+Next step: vendor mail each checkpoint; re-read the NextPCB cart for ASA14 Edit Order about every 2 h in the Shenzhen working day (next ~03:25 UTC)
 Idle-ok: waiting on NextPCB to unlock Edit Order on flex ASA14 (Shenzhen working day ≈ 01:00–10:00 UTC), and PCBWay T-1P18 quote; Dec 7–8
 
 Last result: 8 Dec 01:25 UTC cart read: LED (ASA17/AA12) and BMS (ASA16/AA11/B-AA11 $107.72) all Waiting for Payment; flex ASA14 still Under Review, no Edit Order; no vendor mail
