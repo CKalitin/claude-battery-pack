@@ -2,10 +2,10 @@
 
 Current task: NextPCB orders payable: flex gold → ENIG 3 µin when Edit Order unlocks (PCB-27); Zep sponsorship codes (PCB-22)
 Blockers: Zep: sponsorship codes (sent 7 Dec); NextPCB: flex ASA14 Edit Order (gold → ENIG 3 µin, then pay question PCB-27); PCBWay: T-1P18 final quote
-Next step: vendor mail each checkpoint; re-read the NextPCB cart for ASA14 Edit Order about every 2 h in the Shenzhen working day (next ~05:25 UTC)
+Next step: vendor mail each checkpoint; re-read the NextPCB cart for ASA14 Edit Order about every 2 h in the Shenzhen working day (next ~07:25 UTC)
 Idle-ok: waiting on NextPCB to unlock Edit Order on flex ASA14 (Shenzhen working day ≈ 01:00–10:00 UTC), and PCBWay T-1P18 quote; Dec 7–8
 
-Last result: 8 Dec 04:26 UTC checkpoint: no vendor mail; flex ASA14 still no Edit Order at 03:25
+Last result: 8 Dec 05:25 UTC cart read: flex ASA14 still no Edit Order (Under Review); no vendor mail
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
