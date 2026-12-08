@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: NextPCB orders payable: flex gold → ENIG 3 µin when Edit Order unlocks (PCB-27); Zep sponsorship codes (PCB-22)
-Blockers: Chris: cancel stray NextPCB order GE8236403 (old LED) and OK the Zep "Pay by Other" plan (PCB-22); NextPCB: flex ASA14 review; PCBWay: T-1P18 quote
+Blockers: Chris: cancel stray NextPCB order GE8236403 (old LED) and OK the Zep "Pay by Other" plan (PCB-22); NextPCB: flex ASA14 review
 Next step: on Chris's A (PCB-22): cancel GE8236403, check out LED+BMS, Pay By Others, send zep10 with the link; cart check for flex ASA14 at each checkpoint
-Idle-ok: waiting on Chris (PCB-22 Pay-by-Other plan, stray order GE8236403), NextPCB flex ASA14 review, PCBWay T-1P18 quote; 8 Dec
+Idle-ok: waiting on Chris (PCB-22 Pay-by-Other plan, stray order GE8236403), NextPCB flex ASA14 review; 8 Dec
 
-Last result: 8 Dec 10:27 UTC: Taylor confirmed she won't requote the old T-1P14 (expected; T-1P18 is current); Gretchen quoted old ASA13 (ignore); PCB-22 awaits Chris
+Last result: 8 Dec 11:30 UTC: PCBWay T-1P18 final: 467.35 USD, 22–25 days, holds old rev C (fallback only), posted PCB-26 (review)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.

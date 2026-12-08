@@ -8,7 +8,7 @@ Open threads:
    8 Dec 01:25 UTC: ASA14 still Under Review, no Edit Order; LED and BMS groups both Waiting for Payment.
    **Exact next step:** each checkpoint, check whether ASA14 shows Edit Order. When it does: set ENIG Gold Thickness to 3µ", keep every other option and the remark, read the new price, then `issue ask` on PCB-27 whether to pay, noting the check runs after payment (needs --reviewed). Estimate ≈ $289.55 ⚠️. If the order number changes, show Chris a one-line follow-up to Zep before sending (PCB-22).
 2. **PCB-22 `wait` on Zep:** zep8 SENT 7 Dec ~16:45 UTC (Gmail msg 1a2514c533a51f26, thread 1a20d2fd269afcf8), after Chris asked whether the gold change was small enough. Post his sponsorship codes on PCB-22 when they arrive, then the pay question (PCB-23 / PCB-27).
-3. **PCB-26 `wait` on PCBWay:** Taylor's final T-1P18 quote. Post it when it comes.
+3. **PCB-26 `review`:** PCBWay T-1P18 final quote in (8 Dec): 467.35 USD before shipping, 22–25 days, holds OLD rev C (WQFN buck). Fallback only; leave unpaid.
 4. **PCB-23 `wait`:** LED + BMS PI GE8218158, USD 952.81 (see older notes). BMS BOM answers go in the order remark at payment.
 5. NextPCB: Chris signed in again 7 Dec. NCU18 land row DONE (FAIL, accepted: hand-soldered; the spec PDF is in bms/design/datasheets, which git ignores). Bench checks 19 (J201 contact resistance) and 20 (NTC fillets) added.
 
