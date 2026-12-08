@@ -1,5 +1,7 @@
 # main-battery handoff (written 2026-12-07 before a fresh restart)
 
+- **2026-12-08:** Chris asked in MB-31 "Is the design fully locked?". Answered no: the cut parts are unchanged since the 4 Dec release, but these OPEN maker rows could change a cut part: Blue Sea hole (Ø10.3 vs 12.0), SB175 housing mounting and mating, Würth/Essentra thread lengths, plus the flex-tap head CAD re-check. Promised: read these first on Wed 9 Dec after 10:00 and post the lock verdict in MB-31 within about 1 h.
+
 ## Restart note (2026-12-07 ~16:40 UTC, fresh restart #4) — READ FIRST
 - **Doing:** nothing active. All main-battery orders are ready and wait on Chris to pay: MB-31 SendCutSend (USD 1,903.55, review, released again after MB-35), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback (all review).
 - **Exact next step:** after the Wed 9 Dec 10:00 usage reset (ops), read the 34 download-blocked maker-rules rows via Chrome (we-online Würth 971250477/971100324, bluesea 5191/2151 and MRBF, Linx ANT-2.4-LCW-RPS and the CSI coax, Essentra CBTS150A on Mouser). Apply each as PASS/FAIL with quote, rev and page, re-run `~/.venvs/cad/bin/python cad/makers17.py`, commit. Before that, only Chris's replies and payments, or vendor replies.

@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: all orders ready, waiting on Chris to pay; MB-35 decided A (contactor stays on its studs, accepted deviation)
+Current task: MB-31 answered (not fully locked: ~5 maker rows could touch a cut part); waiting on Wed 9 Dec reset to read them
 Blockers: Chris: pay MB-31 SendCutSend (released again), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: after the Wed 9 Dec reset, read the 34 download-blocked maker rows via Chrome; Chris payments/replies first
-Last result: MB-35 A done (d6bd2cc): DEVIATION verdict in makers17 with a positive control, README steps 5/15b, MB-31 back to review
+Next step: Wed 9 Dec after 10:00: read MRBF block hole, SB175 mounting/mating, Würth/Essentra thread rows first, post lock verdict in MB-31 within 1 h; then the rest of the 34 rows
+Last result: MB-31 answered Chris 'Is the design fully locked?' — no, list posted
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
