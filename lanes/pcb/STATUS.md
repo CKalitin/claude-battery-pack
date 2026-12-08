@@ -5,7 +5,7 @@ Blockers: Chris: OK to send Zep the follow-up asking for LED and BMS sponsorship
 Next step: vendor mail each checkpoint; re-read the NextPCB cart for ASA14 Edit Order about every 2 h in the Shenzhen working day (next ~09:25 UTC)
 Idle-ok: waiting on Chris (send Zep nudge, PCB-26), NextPCB flex ASA14 Edit Order, PCBWay T-1P18 quote; 8 Dec
 
-Last result: 8 Dec 07:27 UTC cart read: flex ASA14 still no Edit Order; old BMS AA8 group now also payable (superseded, do not pay); no new vendor mail
+Last result: 8 Dec 08:26 UTC checkpoint: no vendor mail; Zep nudge awaits Chris (PCB-26); flex ASA14 no Edit Order at 07:27
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
