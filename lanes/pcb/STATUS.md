@@ -3,7 +3,7 @@
 Current task: NextPCB orders payable: Zep Pay-by-Other (PCB-22), flex gold when Edit Order unlocks (PCB-27)
 Blockers: NextPCB: flex ASA14 review (Chris chose to wait for it, PCB-22 B)
 Next step: ~01:00 UTC 9 Dec: check flex ASA14 in NextPCB cart; when priced, set gold (PCB-27), then one Pay-by-Other package for all 3 to Chris
-Idle-ok: waiting on Chris (PCB-22 Zep Pay-by-Other answer) and NextPCB (flex ASA14 review; next cart check ~01:00 UTC 9 Dec); budget mode per ops: cap 98 %, stop at 97 %, until Wed 10 Dec 17:00 UTC
+Idle-ok: waiting on NextPCB flex ASA14 review (Chris chose to wait, PCB-22 B); next cart check ~01:00 UTC 9 Dec; budget cap 98 % until Wed 10 Dec 17:00 UTC
 
 Last result: 8 Dec 20:34 UTC checkpoint: no vendor mail, no reply from Chris on PCB-22; old revisions cleared at both vendors (8 Dec 19:40)
 
