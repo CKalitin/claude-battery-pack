@@ -4,7 +4,15 @@
 
 - **2026-12-08 NextPCB (MB-18):** Gretchen (bot) asked: quote only C2–C4, C6–C9, C15–C17 (yes, that's rev T) and skip the old batch X202612030206–0217 (yes). They're already pricing. No reply sent: Chris said to email Zep only once the BMS board is final (PCB-22), and Gretchen gets no replies. When the quote arrives, draft one message with these two yeses and the rev U C17 change (110 mm earth jumper, P18-8R-C ring), and show it to Chris word for word in MB-18 before sending.
 
-## Restart note (2026-12-07 ~16:40 UTC, fresh restart #4) — READ FIRST
+## Restart note (2026-12-08, before fresh restart #5) — READ FIRST
+- **Doing:** nothing active. On 8 Dec MB-31 was locked for cutting (52f19bd) and set back to review. All orders wait on Chris to pay: MB-31 SendCutSend USD 1,903.55, MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback.
+- **Exact next step:** after the Wed 9 Dec 10:00 usage reset, read the remaining 30 OPEN rows in docs/maker-rules.md via Chrome (Würth 971250477/971100324, Essentra CBTS150A, MRBF fuse torque, Linx, TE relay, PP45 crimp, etc.), PASS/FAIL each with quote, rev and page, re-run `~/.venvs/cad/bin/python cad/makers17.py`, commit. Until then, only Chris's replies, payments, or vendor replies.
+- **Session crons to recreate:** only the inverter cut-off one-shot, now **29435e90**, `3 0 16 12 *` (prompt below). No others (the MB-31 lock-check one-shots were done and cancelled; no checkpoint cron).
+- **Helpers:** none (main-battery-MB-31-makerreads shut down).
+- **MB-18 NextPCB:** pricing harnesses; their two questions held for one Chris-approved message when the quote arrives (entry below).
+- **Files sent to Chris in the last day:** none.
+
+## Earlier restart note (2026-12-07 ~16:40 UTC, fresh restart #4)
 - **Doing:** nothing active. All main-battery orders are ready and wait on Chris to pay: MB-31 SendCutSend (USD 1,903.55, review, released again after MB-35), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback (all review).
 - **Exact next step:** after the Wed 9 Dec 10:00 usage reset (ops), read the 34 download-blocked maker-rules rows via Chrome (we-online Würth 971250477/971100324, bluesea 5191/2151 and MRBF, Linx ANT-2.4-LCW-RPS and the CSI coax, Essentra CBTS150A on Mouser). Apply each as PASS/FAIL with quote, rev and page, re-run `~/.venvs/cad/bin/python cad/makers17.py`, commit. Before that, only Chris's replies and payments, or vendor replies.
 - **Session crons to recreate:** (the MB-31 lock-check one-shots were cancelled: done) only the inverter cut-off one-shot (recreated 2026-12-07 after restart #4 as **29435e90**; was d50079fc) → `3 0 16 12 *` (16 Dec 00:03 UTC): "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking. If delivery by 20 Dec isn't confirmed, re-check DigiKey and post the 250 W choice in MB-6." The maker-docs one-shot (627753b1) already fired and is done: don't recreate it. No checkpoint cron (ops stopped it for usage).
