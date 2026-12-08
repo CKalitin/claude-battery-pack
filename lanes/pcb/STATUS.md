@@ -5,7 +5,7 @@ Blockers: NextPCB: flex ASA14 review (Chris chose to wait for it, PCB-22 B)
 Next step: ~01:00 UTC 9 Dec: check flex ASA14 in NextPCB cart; when priced, set gold (PCB-27), then one Pay-by-Other package for all 3 to Chris
 Idle-ok: waiting on NextPCB flex ASA14 review (Chris chose to wait, PCB-22 B); next cart check ~01:00 UTC 9 Dec; budget cap 98 % until Wed 10 Dec 17:00 UTC
 
-Last result: 8 Dec 20:34 UTC checkpoint: no vendor mail, no reply from Chris on PCB-22; old revisions cleared at both vendors (8 Dec 19:40)
+Last result: 8 Dec 22:04 UTC checkpoint: no vendor mail; PCB-22 waits on flex ASA14 review (Chris: wait for flex)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
