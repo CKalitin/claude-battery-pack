@@ -5,6 +5,8 @@ What I'm doing: getting the NextPCB LED + BMS orders paid by Zep's sponsorship (
 
 **Budget mode (ops, 8 Dec ~12:10 UTC): weekly usage 94 %, cap 95 % until Wed 10 Dec 10:00 MST (17:00 UTC). Each 23,53 checkpoint: vendor mail check and log only; no cart checks, helpers or new work unless Chris asks directly.**
 
+**8 Dec ~18:30 UTC, Chris on PCB-22: "Cancel all old revisions" at PCBWay and NextPCB. PCBWay done (cart empty; 2 Completed untouched). NextPCB waits on Chris signing in (CAPTCHA): then cancel GE8236403 and remove all cart items except LED ASA17/AA12/B-AA12, BMS ASA16/AA11/B-AA11, flex ASA14.**
+
 Open threads:
 1. **PCB-22 `you` (Chris):** Zep replied 8 Dec 09:21 UTC (thread 1a20d2fd269afcf8; he'd been sick): confirm the 3 final orders, combine them into ONE order package and send him the "Pay by Other" link. Card asks: A (recommended) = cancel stray GE8236403, check out only LED ASA17/AA12/B-AA12 + BMS ASA16/AA11/B-AA11 (DHL to Chris's Canada address from ~/.config/chris/contact.env; remark: K1101 and Q1001/Q1002/Q1101/Q1102 DMN61D8L-7 hand-fit, not placed; C302/C303 Samsung CL31B475KBHNNNE or Murata GRM31CR71H475KA12L preferred, FH 1206B475K500NT OK), click 'Pay By Others', reply to Zep in his thread with `/home/claude/pcb-work/tmp/zep10.txt` word for word (fill <LINK>; reviewed by fresh Sonnet reviewer, fixes applied). B = wait for flex and do all three. C = Chris does checkout himself.
    **Exact next step:** when Chris answers, `issue decided PCB-22 --quote "<his words>"`, then act. NextPCB flow: select cart items → Checkout → order package 'Awaiting Payment' under My Orders > Unfinished Payment (/order/orderPacket) with Pay Now / Pay By Others / Cancel Order.
