@@ -7,7 +7,7 @@
 ## Restart note (2026-12-08, before fresh restart #5) — READ FIRST
 - **Doing:** nothing active. On 8 Dec MB-31 was locked for cutting (52f19bd) and set back to review. All orders wait on Chris to pay: MB-31 SendCutSend USD 1,903.55, MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback.
 - **Exact next step:** after the Wed 9 Dec 10:00 usage reset, read the remaining 30 OPEN rows in docs/maker-rules.md via Chrome (Würth 971250477/971100324, Essentra CBTS150A, MRBF fuse torque, Linx, TE relay, PP45 crimp, etc.), PASS/FAIL each with quote, rev and page, re-run `~/.venvs/cad/bin/python cad/makers17.py`, commit. Until then, only Chris's replies, payments, or vendor replies.
-- **Session crons to recreate:** only the inverter cut-off one-shot, now **29435e90**, `3 0 16 12 *` (prompt below). No others (the MB-31 lock-check one-shots were done and cancelled; no checkpoint cron).
+- **Session crons to recreate:** only the inverter cut-off one-shot, now **d6745497** (recreated 8 Dec 12:05 UTC, fresh restart #5; was 29435e90), `3 0 16 12 *` (prompt below). No others (the MB-31 lock-check one-shots were done and cancelled; no checkpoint cron).
 - **Helpers:** none (main-battery-MB-31-makerreads shut down).
 - **MB-18 NextPCB:** pricing harnesses; their two questions held for one Chris-approved message when the quote arrives (entry below).
 - **Files sent to Chris in the last day:** none.
