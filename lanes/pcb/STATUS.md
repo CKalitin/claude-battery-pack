@@ -1,11 +1,11 @@
 # pcb status
 
-Current task: PCB-22: cancel every old revision at NextPCB and PCBWay (Chris, 8 Dec); keep LED ASA17/AA12, BMS ASA16/AA11, flex ASA14
-Blockers: Chris: one click in the NextPCB Google sign-in popup on host Chromium (popups are out of my reach), then I cancel the old NextPCB revisions (PCB-22)
+Current task: NextPCB orders payable: Zep Pay-by-Other (PCB-22), flex gold when Edit Order unlocks (PCB-27)
+Blockers: Chris: Zep Pay-by-Other plan (PCB-22 card); NextPCB: flex ASA14 review
 Next step: budget mode to Wed 10 Dec 17:00 UTC (ops): mail check only per checkpoint; act on Chris's PCB-22 answer if he gives one
 Idle-ok: waiting on Chris (PCB-22 Pay-by-Other plan, stray order GE8236403), NextPCB flex ASA14 review; 8 Dec
 
-Last result: 8 Dec 17:37 UTC: PCBWay cart emptied of all 7 old groups (PCB-22, Chris's order); NextPCB signed out
+Last result: 8 Dec ~19:40 UTC: all old revisions deleted at NextPCB (14 groups) and PCBWay (7); only LED ASA17/AA12, BMS ASA16/AA11 (parts now $107.72), flex ASA14 remain (PCB-22)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
