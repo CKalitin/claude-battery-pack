@@ -2,7 +2,8 @@
 
 Current task: NextPCB orders payable: flex gold → ENIG 3 µin when Edit Order unlocks (PCB-27); Zep sponsorship codes (PCB-22)
 Blockers: Chris: cancel stray NextPCB order GE8236403 (old LED) and OK the Zep "Pay by Other" plan (PCB-22); NextPCB: flex ASA14 review; PCBWay: T-1P18 quote
-Next step: vendor mail each checkpoint; re-read the NextPCB cart for ASA14 Edit Order about every 2 h in the Shenzhen working day (next ~09:25 UTC)
+Next step: on Chris's A (PCB-22): cancel GE8236403, check out LED+BMS, Pay By Others, send zep10 with the link; cart check for flex ASA14 at each checkpoint
+Idle-ok: waiting on Chris (PCB-22 Pay-by-Other plan, stray order GE8236403), NextPCB flex ASA14 review, PCBWay T-1P18 quote; 8 Dec
 
 Last result: 8 Dec 09:30 UTC: Zep replied (wants one "Pay by Other" link for the final orders); stray order GE8236403 holds the OLD LED group, Chris warned on PCB-22; zep10 draft with reviewer
 
