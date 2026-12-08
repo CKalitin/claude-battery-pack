@@ -5,7 +5,7 @@ Blockers: Chris: Zep Pay-by-Other plan (PCB-22 card); NextPCB: flex ASA14 review
 Next step: budget mode to Wed 10 Dec 17:00 UTC (ops): mail check only per checkpoint; act on Chris's PCB-22 answer if he gives one
 Idle-ok: waiting on Chris (PCB-22 Zep Pay-by-Other answer) and NextPCB (flex ASA14 review; next cart check ~01:00 UTC 9 Dec); budget mode per ops: cap 98 %, stop at 97 %, until Wed 10 Dec 17:00 UTC
 
-Last result: 8 Dec 18:40 UTC checkpoint: no vendor mail, no reply from Chris on PCB-22; old revisions cleared at both vendors (19:40)
+Last result: 8 Dec 19:34 UTC checkpoint: no vendor mail, no reply from Chris on PCB-22; old revisions cleared at both vendors (8 Dec 19:40)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
