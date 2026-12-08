@@ -15,7 +15,7 @@ Open threads:
 Ignore: Gretchen re-quotes of superseded B-AA8 ($543.54), ASA15 ($527.58), ASA13. Taylor said she won't requote old T-1P14 (fine). PCBWay terms update (8 Dec) accepted on the site.
 Files sent to Chris in the last day: none (only issue posts).
 Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com OR from:zep) newer_than:1h -from:news@mail.nextpcb.com` (newer_than:30m doesn't work). Read Gretchen's mail but never reply or draft to her.
-Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate at session start. No helpers, background jobs or open browser tabs.
+Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate at session start. (Recreated 8 Dec 12:05 UTC, job ca781c11.) No helpers, background jobs or open browser tabs.
 Cart check: NextPCB cart about every 2 h in Shenzhen working day (01:00–10:00 UTC) via `find` "Edit Order in the P-E115379ASA14 row" (cheap).
 Quote-form gotcha: nextpcb.com/pcb-quote?plate_type=Flex; 'PCB Cost' lags one click. Gmail connector = christopher.kalitin@gmail.com. Issue timestamps display in MST (UTC−7).
 
