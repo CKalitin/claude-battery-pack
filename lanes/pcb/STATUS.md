@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: NextPCB orders payable: flex gold → ENIG 3 µin when Edit Order unlocks (PCB-27); Zep sponsorship codes (PCB-22)
+Current task: PCB-22: cancel every old revision at NextPCB and PCBWay (Chris, 8 Dec); keep LED ASA17/AA12, BMS ASA16/AA11, flex ASA14
 Blockers: Chris: cancel stray NextPCB order GE8236403 (old LED) and OK the Zep "Pay by Other" plan (PCB-22); NextPCB: flex ASA14 review
 Next step: budget mode to Wed 10 Dec 17:00 UTC (ops): mail check only per checkpoint; act on Chris's PCB-22 answer if he gives one
 Idle-ok: waiting on Chris (PCB-22 Pay-by-Other plan, stray order GE8236403), NextPCB flex ASA14 review; 8 Dec
