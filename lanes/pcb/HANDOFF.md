@@ -10,7 +10,7 @@ Open threads:
    **Exact next step:** when Chris answers, `issue decided PCB-22 --quote "<his words>"`, then act. NextPCB flow: select cart items → Checkout → order package 'Awaiting Payment' under My Orders > Unfinished Payment (/order/orderPacket) with Pay Now / Pay By Others / Cancel Order.
 2. **Stray order GE8236403** (created 8 Dec 09:26 UTC, $342.20): holds the OLD LED ASA13/AA9/B-AA9. Chris warned on PCB-22 + notify-chris. Don't send its link; cancel only as part of his A.
 3. **PCB-27 `wait` on NextPCB:** flex ASA14 still 'Under Review', no Edit Order (checked 07:27 UTC 8 Dec). When Edit Order appears: set ENIG gold 3 µin (form max, +$41.97, est. ≈ $289.55 ⚠️), keep the rest and the remark, read the price, then ask Chris to pay (needs --reviewed). Then send Zep the flex Pay-by-Other link (zep10 promises it).
-4. **PCB-26 `review`:** PCBWay T-1P18 final quote in (8 Dec 10:36 UTC): 122.67 + 88.00 + 256.68 = 467.35 USD before shipping, 22–25 days, holds OLD rev C (WQFN buck). Fallback only; leave unpaid. Nudge question withdrawn (superseded by PCB-22).
+4. **PCB-26 `review`:** PCBWay T-1P18 passed review 8 Dec 14:23 UTC (payable); final quote in (8 Dec 10:36 UTC): 122.67 + 88.00 + 256.68 = 467.35 USD before shipping, 22–25 days, holds OLD rev C (WQFN buck). Fallback only; leave unpaid. Nudge question withdrawn (superseded by PCB-22).
 5. **PCB-23 `wait`:** LED + BMS PI GE8218158 USD 952.81; all six items Waiting for Payment. Pays via PCB-22.
 6. NextPCB harness wire quote questions (Gretchen 8 Dec 08:34): main-battery owns (MB-18), will answer after its quote; nothing for pcb.
 
