@@ -19,6 +19,15 @@ Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "check
 Quote-form gotcha: nextpcb.com/pcb-quote?plate_type=Flex; 'PCB Cost' lags one click, so read it after each toggle. Typing into fields can land in the wrong box after the page scrolls: screenshot first.
 Gmail connector = christopher.kalitin@gmail.com.
 
+
+## 8 Dec 09:35 UTC update (wins over the block above)
+- Zep replied 8 Dec 09:21 UTC (thread 1a20d2fd269afcf8): confirm the 3 orders, combine into ONE order package and send him the "Pay by Other" link.
+- Stray order package GE8236403 (09:26 UTC, $342.20) holds the OLD LED ASA13/AA9/B-AA9. Chris warned on PCB-22 and by notify-chris. Don't send its link.
+- PCB-22 card (state you): A = cancel GE8236403, check out LED ASA17/AA12/B-AA12 + BMS ASA16/AA11/B-AA11 (DHL to Canada address from ~/.config/chris/contact.env, remark: K1101 and DMN61D8L-7 hand-fit, C302/C303 Samsung/Murata preferred), Pay By Others, reply to Zep with /home/claude/pcb-work/tmp/zep10.txt (fill <LINK>). Reviewed by a fresh Sonnet reviewer.
+- NextPCB flow: checkout creates an 'Awaiting Payment' order package with Pay Now / Pay By Others / Cancel Order (My Orders > Unfinished Payment, /order/orderPacket).
+- PCB-26 nudge card withdrawn (superseded by PCB-22); PCB-26 waits on Taylor.
+- Gretchen also quoted superseded ASA15 ($527.58) and AA8 ($543.54): ignore. NextPCB harness questions: main-battery owns (MB-18).
+
 ## Older notes (7 Dec morning)
 
 ## What I'm doing
