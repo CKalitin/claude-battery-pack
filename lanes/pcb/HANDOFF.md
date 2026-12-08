@@ -1,32 +1,23 @@
 # pcb handoff (updated 2026-12-07 ~17:20 UTC before a fresh restart)
 
-## CURRENT STATE (7 Dec ~16:55 UTC; this block wins over anything older below)
-What I'm doing: getting the NextPCB LED, BMS and flex orders payable. Nothing is paid. Never pay, order or check out.
+## CURRENT STATE (8 Dec ~12:00 UTC; this block wins over anything older below)
+What I'm doing: getting the NextPCB LED + BMS orders paid by Zep's sponsorship ("Pay by Other" link), and the flex ready. Never pay, order or check out without Chris's OK.
 
 Open threads:
-1. **PCB-27 `wait` on NextPCB** (Chris chose A: "Yes, and signed in now."). The thickest gold NextPCB's flex form offers is 3 µin (ENIG or electroplated, same price). ENIG 1→2 µin = +$22.38, 1→3 µin = +$41.97 (quoted on a 460×110.7 mm, 5 pcs form with no stiffeners). Pick **ENIG 3 µin**: electroplated gold needs a plating lead to every finger. Gretchen, 7 Dec 15:33 UTC ("Quotation Ready - Order P-E115379ASA14"): flex $247.58, payable; their engineering check (the written stack-up and neck confirmation our remark asks for) runs only AFTER payment; lead time 5 working days after the check. At 16:25 UTC the cart (nextpcb.com/order/cart/type/1) still showed ASA14 'Under Review' with no Edit Order (Awaiting Payment count 9).
-   8 Dec 01:25 UTC: ASA14 still Under Review, no Edit Order; LED and BMS groups both Waiting for Payment.
-   **Exact next step:** each checkpoint, check whether ASA14 shows Edit Order. When it does: set ENIG Gold Thickness to 3µ", keep every other option and the remark, read the new price, then `issue ask` on PCB-27 whether to pay, noting the check runs after payment (needs --reviewed). Estimate ≈ $289.55 ⚠️. If the order number changes, show Chris a one-line follow-up to Zep before sending (PCB-22).
-2. **PCB-22 `wait` on Zep:** zep8 SENT 7 Dec ~16:45 UTC (Gmail msg 1a2514c533a51f26, thread 1a20d2fd269afcf8), after Chris asked whether the gold change was small enough. Post his sponsorship codes on PCB-22 when they arrive, then the pay question (PCB-23 / PCB-27).
-3. **PCB-26 `review`:** PCBWay T-1P18 final quote in (8 Dec): 467.35 USD before shipping, 22–25 days, holds OLD rev C (WQFN buck). Fallback only; leave unpaid.
-4. **PCB-23 `wait`:** LED + BMS PI GE8218158, USD 952.81 (see older notes). BMS BOM answers go in the order remark at payment.
-5. NextPCB: Chris signed in again 7 Dec. NCU18 land row DONE (FAIL, accepted: hand-soldered; the spec PDF is in bms/design/datasheets, which git ignores). Bench checks 19 (J201 contact resistance) and 20 (NTC fillets) added.
+1. **PCB-22 `you` (Chris):** Zep replied 8 Dec 09:21 UTC (thread 1a20d2fd269afcf8; he'd been sick): confirm the 3 final orders, combine them into ONE order package and send him the "Pay by Other" link. Card asks: A (recommended) = cancel stray GE8236403, check out only LED ASA17/AA12/B-AA12 + BMS ASA16/AA11/B-AA11 (DHL to Chris's Canada address from ~/.config/chris/contact.env; remark: K1101 and Q1001/Q1002/Q1101/Q1102 DMN61D8L-7 hand-fit, not placed; C302/C303 Samsung CL31B475KBHNNNE or Murata GRM31CR71H475KA12L preferred, FH 1206B475K500NT OK), click 'Pay By Others', reply to Zep in his thread with `/home/claude/pcb-work/tmp/zep10.txt` word for word (fill <LINK>; reviewed by fresh Sonnet reviewer, fixes applied). B = wait for flex and do all three. C = Chris does checkout himself.
+   **Exact next step:** when Chris answers, `issue decided PCB-22 --quote "<his words>"`, then act. NextPCB flow: select cart items → Checkout → order package 'Awaiting Payment' under My Orders > Unfinished Payment (/order/orderPacket) with Pay Now / Pay By Others / Cancel Order.
+2. **Stray order GE8236403** (created 8 Dec 09:26 UTC, $342.20): holds the OLD LED ASA13/AA9/B-AA9. Chris warned on PCB-22 + notify-chris. Don't send its link; cancel only as part of his A.
+3. **PCB-27 `wait` on NextPCB:** flex ASA14 still 'Under Review', no Edit Order (checked 07:27 UTC 8 Dec). When Edit Order appears: set ENIG gold 3 µin (form max, +$41.97, est. ≈ $289.55 ⚠️), keep the rest and the remark, read the price, then ask Chris to pay (needs --reviewed). Then send Zep the flex Pay-by-Other link (zep10 promises it).
+4. **PCB-26 `review`:** PCBWay T-1P18 final quote in (8 Dec 10:36 UTC): 122.67 + 88.00 + 256.68 = 467.35 USD before shipping, 22–25 days, holds OLD rev C (WQFN buck). Fallback only; leave unpaid. Nudge question withdrawn (superseded by PCB-22).
+5. **PCB-23 `wait`:** LED + BMS PI GE8218158 USD 952.81; all six items Waiting for Payment. Pays via PCB-22.
+6. NextPCB harness wire quote questions (Gretchen 8 Dec 08:34): main-battery owns (MB-18), will answer after its quote; nothing for pcb.
 
-Files sent to Chris in the last day: none (7 Dec fresh session, checkpoints only).
-8 Dec 06:54 UTC: Gretchen re-quoted superseded B-AA8 (USD 543.54; asks K1101 / DMN61D8L-7 DNP: both DNP). Answered on PCB-26; answers go in the AA11 order remark at payment. PCBWay terms update (8 Dec) accepted on the site; S1P17 now 122.67 with 5 mm rails (213.4x75).
-Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com) newer_than:2h -from:news@mail.nextpcb.com`. Read Gretchen's mail (real quotes come from her), but never reply or draft to her.
-Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate it at session start. No helpers, background jobs or open browser tabs.
-Quote-form gotcha: nextpcb.com/pcb-quote?plate_type=Flex; 'PCB Cost' lags one click, so read it after each toggle. Typing into fields can land in the wrong box after the page scrolls: screenshot first.
-Gmail connector = christopher.kalitin@gmail.com.
-
-
-## 8 Dec 09:35 UTC update (wins over the block above)
-- Zep replied 8 Dec 09:21 UTC (thread 1a20d2fd269afcf8): confirm the 3 orders, combine into ONE order package and send him the "Pay by Other" link.
-- Stray order package GE8236403 (09:26 UTC, $342.20) holds the OLD LED ASA13/AA9/B-AA9. Chris warned on PCB-22 and by notify-chris. Don't send its link.
-- PCB-22 card (state you): A = cancel GE8236403, check out LED ASA17/AA12/B-AA12 + BMS ASA16/AA11/B-AA11 (DHL to Canada address from ~/.config/chris/contact.env, remark: K1101 and DMN61D8L-7 hand-fit, C302/C303 Samsung/Murata preferred), Pay By Others, reply to Zep with /home/claude/pcb-work/tmp/zep10.txt (fill <LINK>). Reviewed by a fresh Sonnet reviewer.
-- NextPCB flow: checkout creates an 'Awaiting Payment' order package with Pay Now / Pay By Others / Cancel Order (My Orders > Unfinished Payment, /order/orderPacket).
-- PCB-26 nudge card withdrawn (superseded by PCB-22); PCB-26 waits on Taylor.
-- Gretchen also quoted superseded ASA15 ($527.58) and AA8 ($543.54): ignore. NextPCB harness questions: main-battery owns (MB-18).
+Ignore: Gretchen re-quotes of superseded B-AA8 ($543.54), ASA15 ($527.58), ASA13. Taylor said she won't requote old T-1P14 (fine). PCBWay terms update (8 Dec) accepted on the site.
+Files sent to Chris in the last day: none (only issue posts).
+Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com OR from:zep) newer_than:1h -from:news@mail.nextpcb.com` (newer_than:30m doesn't work). Read Gretchen's mail but never reply or draft to her.
+Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate at session start. No helpers, background jobs or open browser tabs.
+Cart check: NextPCB cart about every 2 h in Shenzhen working day (01:00–10:00 UTC) via `find` "Edit Order in the P-E115379ASA14 row" (cheap).
+Quote-form gotcha: nextpcb.com/pcb-quote?plate_type=Flex; 'PCB Cost' lags one click. Gmail connector = christopher.kalitin@gmail.com. Issue timestamps display in MST (UTC−7).
 
 ## Older notes (7 Dec morning)
 

@@ -2,7 +2,7 @@
 
 Current task: NextPCB orders payable: flex gold → ENIG 3 µin when Edit Order unlocks (PCB-27); Zep sponsorship codes (PCB-22)
 Blockers: Chris: cancel stray NextPCB order GE8236403 (old LED) and OK the Zep "Pay by Other" plan (PCB-22); NextPCB: flex ASA14 review
-Next step: on Chris's A (PCB-22): cancel GE8236403, check out LED+BMS, Pay By Others, send zep10 with the link; cart check for flex ASA14 at each checkpoint
+Next step: fresh session: read HANDOFF CURRENT STATE; recreate 23,53 cron; act on Chris's PCB-22 answer; flex ASA14 Edit Order check
 Idle-ok: waiting on Chris (PCB-22 Pay-by-Other plan, stray order GE8236403), NextPCB flex ASA14 review; 8 Dec
 
 Last result: 8 Dec 11:30 UTC: PCBWay T-1P18 final: 467.35 USD, 22–25 days, holds old rev C (fallback only), posted PCB-26 (review)
