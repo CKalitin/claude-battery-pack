@@ -5,7 +5,7 @@ Blockers: Chris: cancel stray NextPCB order GE8236403 (old LED) and OK the Zep "
 Next step: budget mode to Wed 10 Dec 17:00 UTC (ops): mail check only per checkpoint; act on Chris's PCB-22 answer if he gives one
 Idle-ok: waiting on Chris (PCB-22 Pay-by-Other plan, stray order GE8236403), NextPCB flex ASA14 review; 8 Dec
 
-Last result: 8 Dec 14:23 UTC PCBWay: T-1P18 passed review (fallback, old rev C, unpaid); logged on PCB-26
+Last result: 8 Dec 15:34 UTC checkpoint: no new vendor mail; PCBWay T-1P18 passed review 14:23 (fallback, unpaid, PCB-26)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
