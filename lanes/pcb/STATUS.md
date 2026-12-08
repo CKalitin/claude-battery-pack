@@ -5,7 +5,7 @@ Blockers: Chris: cancel stray NextPCB order GE8236403 (old LED) and OK the Zep "
 Next step: on Chris's A (PCB-22): cancel GE8236403, check out LED+BMS, Pay By Others, send zep10 with the link; cart check for flex ASA14 at each checkpoint
 Idle-ok: waiting on Chris (PCB-22 Pay-by-Other plan, stray order GE8236403), NextPCB flex ASA14 review, PCBWay T-1P18 quote; 8 Dec
 
-Last result: 8 Dec 09:30 UTC: Zep replied (wants one "Pay by Other" link for the final orders); stray order GE8236403 holds the OLD LED group, Chris warned on PCB-22; zep10 draft with reviewer
+Last result: 8 Dec 10:27 UTC: Taylor confirmed she won't requote the old T-1P14 (expected; T-1P18 is current); Gretchen quoted old ASA13 (ignore); PCB-22 awaits Chris
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
