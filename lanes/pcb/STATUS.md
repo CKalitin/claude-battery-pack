@@ -1,11 +1,10 @@
 # pcb status
 
 Current task: NextPCB orders payable: flex gold → ENIG 3 µin when Edit Order unlocks (PCB-27); Zep sponsorship codes (PCB-22)
-Blockers: Chris: OK to send Zep the follow-up asking for LED and BMS sponsorship codes (PCB-26, draft in thread); NextPCB: flex ASA14 Edit Order (PCB-27); PCBWay: T-1P18 quote
+Blockers: Chris: cancel stray NextPCB order GE8236403 (old LED) and OK the Zep "Pay by Other" plan (PCB-22); NextPCB: flex ASA14 review; PCBWay: T-1P18 quote
 Next step: vendor mail each checkpoint; re-read the NextPCB cart for ASA14 Edit Order about every 2 h in the Shenzhen working day (next ~09:25 UTC)
-Idle-ok: waiting on Chris (send Zep nudge, PCB-26), NextPCB flex ASA14 Edit Order, PCBWay T-1P18 quote; 8 Dec
 
-Last result: 8 Dec 08:57 UTC: NextPCB harness-quote confirmation (C2–C4, C6–C9, C15–C17 only; skip old batch) passed to main-battery; Zep nudge awaits Chris (PCB-26)
+Last result: 8 Dec 09:30 UTC: Zep replied (wants one "Pay by Other" link for the final orders); stray order GE8236403 holds the OLD LED group, Chris warned on PCB-22; zep10 draft with reviewer
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
