@@ -1,33 +1,30 @@
 # pcb handoff (updated 2026-12-07 ~17:20 UTC before a fresh restart)
 
-## CURRENT STATE (8 Dec ~12:00 UTC; this block wins over anything older below)
-What I'm doing: getting the NextPCB LED + BMS orders paid by Zep's sponsorship ("Pay by Other" link), and the flex ready. Never pay, order or check out without Chris's OK.
+## CURRENT STATE (9 Dec 17:05 UTC; this block wins over anything older below)
+What I'm doing: getting the NextPCB LED + BMS + flex orders paid through Zep's sponsorship ("Pay by Other" link). Never pay, order or check out without Chris.
 
-**Budget mode (ops, 8 Dec ~12:10 UTC): weekly usage 94 %, cap 95 % until Wed 10 Dec 10:00 MST (17:00 UTC). Each 23,53 checkpoint: vendor mail check and log only; no cart checks, helpers or new work unless Chris asks directly.**
-
-**8 Dec ~19:40 UTC: Chris's "Cancel all old revisions" DONE. PCBWay cart empty. NextPCB cart = only BMS ASA16/AA11/B-AA11 ($153.97 + $418.87 + $107.72; parts now priced), LED ASA17/AA12/B-AA12 ($129.68 + $356.67 + $105.88), flex ASA14 (Under Review). GE8236403 was already gone. ⚠️ Assembly lines show list price; the $200 promo was earlier shown per line, so check it at checkout. NextPCB Google sign-in is popup-only: Chris clicks the popup; signed in 8 Dec ~19:35 UTC.**
-
-**8 Dec ~21:00 UTC: Chris on PCB-22 "lets wait until the flex quote is back" = option B, recorded with issue decided. PCB-22 is `wait`. If flex is still stuck on 10 Dec, propose a one-line Zep nudge on PCB-22 for his OK.**
-
-**9 Dec ~01:45 UTC: flex ASA14 Review Passed (01:19 UTC), Waiting for Payment, $180.06, ENIG 1 µin; verified flex rows have NO Edit Order (detail via the orange "2 Layers…" link opens Process Detail with modified vs your parameters). PCB-27 `you`: A re-upload 3 µin (recommended) / B pay as is / C split. PCB-22 `wait` on that. PCB-23 and PCB-26 closed.**
-
-**9 Dec: PCB-27 gold email SENT to support@nextpcb.com (Gmail thread 1a2587d04fc6bb7d, first person, Chris OK). Mail watch must include from:support@nextpcb.com. PCB-27 `wait`.**
+Done 8 Dec (Chris on PCB-22, "Cancel all old revisions"): the PCBWay cart is empty (all 7 old groups removed; 2 'Completed' orders untouched). 14 old groups were deleted at NextPCB. The NextPCB cart now holds ONLY:
+| Board | Items | Status | Price |
+|---|---|---|---|
+| BMS rev C1 | P-E115379ASA16 / T-E115379AA11 / B-E115379AA11 | Waiting for Payment | 153.97 + 418.87 + 107.72 |
+| LED REV C | P-E115379ASA17 / T-E115379AA12 / B-E115379AA12 | Waiting for Payment | 129.68 + 356.67 + 105.88 |
+| Flex | P-E115379ASA14 | Waiting for Payment (Review Passed 9 Dec 01:19 UTC) | 180.06 at ENIG 1 µin |
+⚠️ The assembly lines show list price. The $200 promo was shown earlier ($218.87 / $156.67); confirm it at checkout before any pay question.
 
 Open threads:
-1. **PCB-22 `you` (Chris):** Zep replied 8 Dec 09:21 UTC (thread 1a20d2fd269afcf8; he'd been sick): confirm the 3 final orders, combine them into ONE order package and send him the "Pay by Other" link. Card asks: A (recommended) = cancel stray GE8236403, check out only LED ASA17/AA12/B-AA12 + BMS ASA16/AA11/B-AA11 (DHL to Chris's Canada address from ~/.config/chris/contact.env; remark: K1101 and Q1001/Q1002/Q1101/Q1102 DMN61D8L-7 hand-fit, not placed; C302/C303 Samsung CL31B475KBHNNNE or Murata GRM31CR71H475KA12L preferred, FH 1206B475K500NT OK), click 'Pay By Others', reply to Zep in his thread with `/home/claude/pcb-work/tmp/zep10.txt` word for word (fill <LINK>; reviewed by fresh Sonnet reviewer, fixes applied). B = wait for flex and do all three. C = Chris does checkout himself.
-   **Exact next step:** when Chris answers, `issue decided PCB-22 --quote "<his words>"`, then act. NextPCB flow: select cart items → Checkout → order package 'Awaiting Payment' under My Orders > Unfinished Payment (/order/orderPacket) with Pay Now / Pay By Others / Cancel Order.
-2. **Stray order GE8236403** (created 8 Dec 09:26 UTC, $342.20): holds the OLD LED ASA13/AA9/B-AA9. Chris warned on PCB-22 + notify-chris. Don't send its link; cancel only as part of his A.
-3. **PCB-27 `wait` on NextPCB:** flex ASA14 still 'Under Review', no Edit Order (checked 07:27 UTC 8 Dec). When Edit Order appears: set ENIG gold 3 µin (form max, +$41.97, est. ≈ $289.55 ⚠️), keep the rest and the remark, read the price, then ask Chris to pay (needs --reviewed). Then send Zep the flex Pay-by-Other link (zep10 promises it).
-4. **PCB-26 `review`:** PCBWay T-1P18 passed review 8 Dec 14:23 UTC (payable); final quote in (8 Dec 10:36 UTC): 122.67 + 88.00 + 256.68 = 467.35 USD before shipping, 22–25 days, holds OLD rev C (WQFN buck). Fallback only; leave unpaid. Nudge question withdrawn (superseded by PCB-22).
-5. **PCB-23 `wait`:** LED + BMS PI GE8218158 USD 952.81; all six items Waiting for Payment. Pays via PCB-22.
-6. NextPCB harness wire quote questions (Gretchen 8 Dec 08:34): main-battery owns (MB-18), will answer after its quote; nothing for pcb.
+1. **PCB-27 `wait` on NextPCB support:** Chris OK'd, and I sent (9 Dec ~01:50 UTC, from christopher.kalitin@gmail.com, first person, Gmail thread 1a2587d04fc6bb7d) an email to support@nextpcb.com asking them to change ONLY the ASA14 ENIG gold from 1 µin to 3 µin without a full re-review, and to reply with the new price and order number. The exact text is on PCB-27. **Next:** when they reply, post the new price on PCB-27. Then bring the Zep Pay-by-Other package for all 3 boards to PCB-22.
+2. **PCB-22 `wait`:** Chris: "lets wait until the flex quote is back" (= option B, recorded). After the gold is settled: check out all 3 boards (DHL to Chris's Canada address from ~/.config/chris/contact.env; remark: K1101 and Q1001/Q1002/Q1101/Q1102 DMN61D8L-7 hand-fit, not placed; C302/C303 Samsung CL31B475KBHNNNE or Murata GRM31CR71H475KA12L preferred, FH 1206B475K500NT OK). Click 'Pay By Others', then show Chris a Zep reply draft based on /home/claude/pcb-work/tmp/zep10.txt (add the flex, fill <LINK>), fresh-reviewed, before sending. Zep's thread: 1a20d2fd269afcf8.
+3. PCB-23 and PCB-26 closed 9 Dec. Older `wait`/`review` issues: PCB-25, PCB-18, PCB-21, PCB-16, PCB-7, PCB-14 (unchanged).
 
-Ignore: Gretchen re-quotes of superseded B-AA8 ($543.54), ASA15 ($527.58), ASA13. Taylor said she won't requote old T-1P14 (fine). PCBWay terms update (8 Dec) accepted on the site.
-Files sent to Chris in the last day: none (only issue posts).
-Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com OR from:zep) newer_than:1h -from:news@mail.nextpcb.com` (newer_than:30m doesn't work). Read Gretchen's mail but never reply or draft to her.
-Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate at session start. (Recreated 8 Dec 12:05 UTC, job ca781c11.) No helpers, background jobs or open browser tabs.
-Cart check: NextPCB cart about every 2 h in Shenzhen working day (01:00–10:00 UTC) via `find` "Edit Order in the P-E115379ASA14 row" (cheap).
-Quote-form gotcha: nextpcb.com/pcb-quote?plate_type=Flex; 'PCB Cost' lags one click. Gmail connector = christopher.kalitin@gmail.com. Issue timestamps display in MST (UTC−7).
+Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com OR from:zep) newer_than:1h -from:news@mail.nextpcb.com`, plus the support thread 1a2587d04fc6bb7d. Read Gretchen's mail, but never reply or draft to her.
+Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate it at session start. No helpers, no background jobs, no open browser tabs.
+Files sent to Chris in the last day: none (issue posts only).
+
+NextPCB gotchas learned 8–9 Dec:
+- Sign-in: "Sign in with Google" opens a POPUP that Claude in Chrome can't reach. In-tab OAuth gets to Continue but fails at gsi/transform. So Chris clicks the popup himself. Password login needs a CAPTCHA (never solve it).
+- Cart: /order/cart/type/1. Delete opens an in-page "Delete Order?" modal (deleting a P item deletes its T and B).
+- Verified flex orders have NO Edit Order button. The parameters show in "Process Detail" (click the orange "2 Layers, 460x110.7mm…" link): modified vs your parameters.
+- PCBWay cart: member.pcbway.com/Order/CartList?t=1. Remove Order opens a modal with a reason; deleting the PCB removes its assembly too.
 
 ## Older notes (7 Dec morning)
 
