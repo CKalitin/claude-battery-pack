@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: Eight Amps quote packet and email draft (Chris, 9 Dec); NextPCB flex re-review (PCB-27)
-Blockers: NextPCB: flex ASA14 re-review after the gold change (PCB-27)
+Blockers: Chris: OK to send Luke (Eight Amps) the quote packet (PCB-29); NextPCB: flex re-review (PCB-27)
 Next step: ~01:00 UTC check cart; if ASA14 not cleared, post a one-line support follow-up on PCB-27 for Chris's OK; if cleared, verify Process Detail then Zep package (PCB-22)
 Idle-ok: waiting on NextPCB flex re-review (PCB-27)
 
-Last result: 9 Dec 20:04 UTC: no new vendor mail; flex ASA14 Under Review at $225.08 (3 µin); Chris answered on PCB-27
+Last result: 9 Dec 21:00 UTC: Eight Amps quote packet (/home/claude/pcb-work/eightamps/claude-battery-pack.zip) and email reviewed PASS, on PCB-29 for Chris
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
