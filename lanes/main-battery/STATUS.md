@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-36 decided A: deviation recorded, bench test step 17b; maker rows 16 OPEN (no maker docs online)
+Current task: last 16 OPEN maker rows via Chrome (ops 9 Dec), fallbacks for rows with no maker doc
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: remaining OPEN maker rows (low priority); Chris payments and replies first
+Next step: Sonnet helper fetches Blue Sea, Linx, TE, Würth, Essentra, Eaton PDFs via Chrome; then close rows, HANDOFF, idle
 Last result: makers17 PASS again (MB-36 deviation, Chris "Decision: A"); P11 SB175 housing → 940
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
