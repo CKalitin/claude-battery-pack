@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: NextPCB orders payable: Zep Pay-by-Other (PCB-22), flex gold when Edit Order unlocks (PCB-27)
-Blockers: NextPCB: flex ASA14 review (Chris chose to wait for it, PCB-22 B)
-Next step: recheck flex ASA14 ~03:00 UTC (Shenzhen day 01–10 UTC); when priced, set gold (PCB-27), then one Pay-by-Other package for all 3 to Chris
-Idle-ok: waiting on NextPCB flex ASA14 review (Chris chose to wait, PCB-22 B); next cart check ~01:00 UTC 9 Dec; budget cap 98 % until Wed 10 Dec 17:00 UTC
+Blockers: Chris: flex gold, re-upload at 3 µin or pay at 1 µin (PCB-27); then the Zep package (PCB-22)
+Next step: act on Chris's PCB-27 answer (A: re-upload flex 3 µin; B: Zep package for all 3; C: split)
+Idle-ok: waiting on Chris (PCB-27 flex gold), 9 Dec
 
-Last result: 9 Dec 01:05 UTC: NextPCB cart checked, flex ASA14 still Under Review (no Edit Order); no vendor mail
+Last result: 9 Dec 01:19 UTC NextPCB verified flex ASA14 at ENIG 1 µin, $180.06, no Edit Order; question on PCB-27; PCB-23 and PCB-26 closed
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
