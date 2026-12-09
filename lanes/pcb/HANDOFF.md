@@ -18,7 +18,7 @@ Open threads (issue list --agent pcb):
 4. Closed 9 Dec: PCB-23 and PCB-26. Older `wait`/`review` issues: PCB-25, PCB-18, PCB-21, PCB-16, PCB-7, PCB-14 (unchanged).
 
 Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com OR from:zep OR from:eightamps.com) newer_than:1h -from:news@mail.nextpcb.com`. Read Gretchen's mail, but never reply or draft to her. The PCBWay cable quote (service09, 9 Dec) belongs to main-battery (MB-18).
-Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate it at session start. No helpers, no background jobs, no open browser tabs.
+Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate it at session start (recreated 9 Dec 21:05 UTC). No helpers, no background jobs, no open browser tabs.
 Files sent to Chris in the last day: claude-battery-pack.zip on PCB-29.
 
 NextPCB gotchas learned 8–9 Dec:
