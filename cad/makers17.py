@@ -14,7 +14,10 @@ Run: ~/.venvs/cad/bin/python cad/makers17.py [--release]"""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..")
 DOC = os.path.join(ROOT, "docs", "maker-rules.md")
-VERDICTS = {"PASS", "FAIL", "OPEN", "DEVIATION"}       # DEVIATION: maker rule not met, accepted by Chris in an issue (his quote + MB-/PCB- ID in our value)
+VERDICTS = {"PASS", "FAIL", "OPEN", "DEVIATION", "BENCH"}       # DEVIATION: maker rule not met, accepted by Chris in an issue (his quote + MB-/PCB- ID in our value)
+# BENCH (ops 2026-12-09): the maker publishes no rule for this (the maker's-words cell says "not published" and the source lists what was searched,
+# with a date); our value names the v17 README assembly step that checks it on the real part ("README step 17b"), and that step must exist.
+README17 = os.path.join(ROOT, "versions", "v17-option-d", "README.md")
 STATUSES = {"RULES", "EXEMPT", "DELEGATED", "NOT-CHOSEN", "NO-DOC"}
 
 def cells(line):
@@ -89,9 +92,16 @@ def check(reg, rules, bought):
         if verdict not in VERDICTS: fails.append(f"{tag}: verdict '{verdict}'"); continue
         if not words or not ours: fails.append(f"{tag}: maker's words or our value empty")
         if not src: fails.append(f"{tag}: no source document named")
-        if verdict != "OPEN" and (not SRC_REV.search(src) or not SRC_PAGE.search(src)):
+        if verdict == "BENCH":
+            m = re.search(r"README step (\d+[a-z]?)", ours)
+            steps = set(re.findall(r"^(\d+[a-z]?)\. ", open(README17).read(), re.M)) if os.path.exists(README17) else set()
+            if "not published" not in words.lower(): fails.append(f"{tag}: BENCH needs 'not published' in the maker's words (else it is OPEN)")
+            if not re.search(r"20\d\d-\d\d-\d\d", src): fails.append(f"{tag}: BENCH source must list what was searched, with a date")
+            if not m: fails.append(f"{tag}: BENCH needs 'README step N' in our value")
+            elif m.group(1) not in steps: fails.append(f"{tag}: BENCH names README step {m.group(1)}, which isn't in the v17 README")
+        elif verdict != "OPEN" and (not SRC_REV.search(src) or not SRC_PAGE.search(src)):
             fails.append(f"{tag}: a {verdict} row needs a source with a revision/date and a page/section/table ('{src[:60]}')")
-        if verdict != "OPEN" and UNREAD.search(src): fails.append(f"{tag}: {verdict} on an unread source ('{src[:60]}'): make it OPEN")
+        if verdict not in ("OPEN", "BENCH") and UNREAD.search(src): fails.append(f"{tag}: {verdict} on an unread source ('{src[:60]}'): make it OPEN")
         if verdict == "PASS" and ("⚠️" in words or "⚠️" in ours or "⚠️" in src): fails.append(f"{tag}: PASS with an unconfirmed (⚠️) quote, source or value: make it OPEN")
         if chk:
             m = re.match(r"([\w.]+\.py):(.+)$", chk)
@@ -117,7 +127,8 @@ def main():
     n_rules = sum(1 for r in rules if len(r) >= 7)
     npass = sum(1 for r in rules if len(r) >= 7 and r[5] == "PASS")
     ndev = sum(1 for r in rules if len(r) >= 7 and r[5] == "DEVIATION")
-    print(f"maker rules: {len(bought)} bought lines, {len(reg)} register entries, {n_rules} rule rows ({npass} PASS, {sum(1 for r in rules if len(r) >= 7 and r[5] == 'OPEN')} OPEN, {ndev} DEVIATION accepted by Chris)")
+    nbench = sum(1 for r in rules if len(r) >= 7 and r[5] == "BENCH")
+    print(f"maker rules: {len(bought)} bought lines, {len(reg)} register entries, {n_rules} rule rows ({npass} PASS, {sum(1 for r in rules if len(r) >= 7 and r[5] == 'OPEN')} OPEN, {ndev} DEVIATION accepted by Chris, {nbench} BENCH: no maker rule, checked at assembly)")
     for f in fails: print("  FAIL", f)
     for o in opens: print("  OPEN", o)
     # positive controls: each must be rejected
@@ -137,6 +148,12 @@ def main():
     planted = ["GV14", "planted unaccepted deviation", "words", "Sensata drawing Rev 28-Apr-2022, p. 3", "we decided it's fine", "DEVIATION", ""]
     r6 = any("planted unaccepted deviation" in f for f in check(reg, rules + [planted], bought)[0])
     print(f"  positive control: DEVIATION without Chris's quote and issue -> {'rejected (expected)' if r6 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r6
+    planted = ["GV14", "planted bench no step", "not published (searched 2026-12-09)", "searched GV14 sheet 2026-12-09", "check by hand", "BENCH", ""]
+    r7 = any("planted bench no step" in f for f in check(reg, rules + [planted], bought)[0])
+    print(f"  positive control: BENCH without a README step -> {'rejected (expected)' if r7 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r7
+    planted = ["GV14", "planted bench bad step", "not published", "searched GV14 sheet 2026-12-09", "README step 99z", "BENCH", ""]
+    r8 = any("planted bench bad step" in f for f in check(reg, rules + [planted], bought)[0])
+    print(f"  positive control: BENCH naming a missing README step -> {'rejected (expected)' if r8 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r8
     # parser controls (review M2): planted BOM text must come out as orphans, so the BOM reader can't silently drop a line
     bom_t = open(os.path.join(ROOT, "docs", "bom.md")).read() + "\n| P99a | planted suffixed line | 1 | 0 | 0 | x | x |\n| E1 | planted other-letter line | 1 | 0 | 0 | x | x |\n"
     hw_t = open(os.path.join(ROOT, "docs", "hardware-bom.md")).read().replace("### Fuses", "### Fuses\n| Z9 | ~~old part~~ planted new part | x | x | 1 | 1 | 1 | 1 | x |", 1)
