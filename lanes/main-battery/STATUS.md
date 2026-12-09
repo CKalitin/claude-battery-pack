@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: 30 OPEN maker rows: Sonnet helper main-battery-maker-rows reading maker docs (Chrome), then PASS/FAIL and makers17
-Blockers: Chris: pay MB-31 SendCutSend (locked for cutting 8 Dec, USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: read the remaining 30 OPEN maker rows via Chrome and re-run makers17 (usage reset passed); Chris payments and replies first
-Last result: MB-31 locked for cutting (52f19bd); NextPCB harness quote in progress (MB-18, answers held for the quote reply)
+Current task: maker rows applied (33 PASS, 16 OPEN, 1 FAIL); inverter airflow deviation asked in MB-36
+Blockers: Chris: MB-36 inverter clearance decision; pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
+Next step: on MB-36 answer record the deviation or redraw; remaining 16 OPEN rows need maker docs not found online (low priority)
+Last result: a599ac04: 8 maker rows PASS; P11 SB175 housing corrected 6810G1 (SB120) → 940; EVE rev E compression 3–7 kN
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

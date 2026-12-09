@@ -4,11 +4,18 @@
 
 - **2026-12-08 NextPCB (MB-18):** Gretchen (bot) asked: quote only C2–C4, C6–C9, C15–C17 (yes, that's rev T) and skip the old batch X202612030206–0217 (yes). They're already pricing. No reply sent: Chris said to email Zep only once the BMS board is final (PCB-22), and Gretchen gets no replies. When the quote arrives, draft one message with these two yeses and the rev U C17 change (110 mm earth jumper, P18-8R-C ring), and show it to Chris word for word in MB-18 before sending.
 
+## 2026-12-09 ~18:00 UTC, maker rows applied — READ FIRST
+- Helper main-battery-maker-rows (Sonnet) finished and was shut down. Extracts: docs/reviews/maker-docs-extracts-2026-12-09.md.
+- Applied (a599ac04): 8 OPEN rows → PASS (cell nut torque, GV14 conductor, SB175 retention, PP45 ×2, ROD nyloc, the Würth M4 and M3 standoffs). makers17 now has 33 PASS, 16 OPEN, 2 DEVIATION and **1 FAIL: INVERTER 15 cm airflow** (MEAN WELL manual Ver 12). Asked Chris in **MB-36** (you): A accept the deviation and bench-test at 400 W, B make room for 15 cm. On A: write DEVIATION with his quote and MB-36, add the bench test to the v17 README steps, re-run makers17.
+- **P11 corrected:** 6810G1 is an SB120 housing (DigiKey). The SB175 gray housing is **940** (USD 12.56, in stock). It wasn't in any cart. When the MB-28 DigiKey order opens, put 940 in (not 6810G1).
+- EVE rev E (local copy now in ~/reviews/maker-rules-sources/) governs: compression 3–7 kN, max 10 kN (Table 16, p. 27). Our 2.94 kN design preload is just under 3 kN: the CELL preload row stays OPEN; the target should be 3.5–4.5 kN by closing length (cells.md updated).
+- Still OPEN (no maker doc found): charger terminal torque and M3 depth, Blue Sea stack/cover and M10, MRBF tab torque (Eaton page 403), TE relay bracket/tab, SB175 D-flat side, Linx bend radius and torque, DIN 127, M4 nyloc, nylon parts, BAY-STRAP. The Chrome PDF download click wasn't approved for the helper; reading in-tab PDFs with get_page_text works.
+
 ## Restart note (2026-12-09 17:05 UTC, before fresh restart #6) — READ FIRST
 - **Doing:** nothing active. Session #5 (from 8 Dec 12:03 UTC) only booted, recreated the cron and stayed idle under ops' usage hold. The weekly reset (Wed 9 Dec 10:00 MST) has now passed.
 - **Exact next step:** read the remaining 30 OPEN rows in docs/maker-rules.md via Chrome (Würth 971250477/971100324, Essentra CBTS150A, MRBF fuse torque, Linx, TE relay, PP45 crimp, etc.), PASS/FAIL each with quote, rev and page, re-run `~/.venvs/cad/bin/python cad/makers17.py`, commit. Chris's replies, payments and vendor replies come first. Keep it lean: one Sonnet helper at most.
 - **Session crons to recreate:** only the inverter cut-off one-shot (was **d6745497**), `3 0 16 12 *`, prompt: "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking. If delivery by 20 Dec isn't confirmed, re-check DigiKey and post the 250 W choice in MB-6." No checkpoint cron.
-- **Helpers, jobs, watchers:** main-battery-maker-rows (Sonnet, started 9 Dec ~17:10 UTC) writes docs/reviews/maker-docs-extracts-2026-12-09.md; on finish apply rows, re-run makers17, commit, shut it down.
+- **Helpers, jobs, watchers:** none (main-battery-maker-rows done and shut down).
 - **Issues (unchanged since 8 Dec, no new Chris replies seen):** MB-30/31/32/33 and MB-24 review (wait on Chris to pay); MB-18 and MB-27 wait (harness quotes; MB-18 answers held for one Chris-approved message); MB-28 wait (DigiKey, after the PCBs are ordered); MB-29 wait (fuse tracking).
 - **New in CLAUDE.md (8 Dec):** NextPCB is signed in on host Chromium (cart E115379, pcb's). Sign-in protocol: click Google or autofilled sign-in buttons yourself; never type passwords.
 - **Files sent to Chris in the last day:** none.
