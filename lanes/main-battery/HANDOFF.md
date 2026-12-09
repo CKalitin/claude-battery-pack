@@ -4,6 +4,15 @@
 
 - **2026-12-08 NextPCB (MB-18):** Gretchen (bot) asked: quote only C2–C4, C6–C9, C15–C17 (yes, that's rev T) and skip the old batch X202612030206–0217 (yes). They're already pricing. No reply sent: Chris said to email Zep only once the BMS board is final (PCB-22), and Gretchen gets no replies. When the quote arrives, draft one message with these two yeses and the rev U C17 change (110 mm earth jumper, P18-8R-C ring), and show it to Chris word for word in MB-18 before sending.
 
+## Restart note (2026-12-09 17:05 UTC, before fresh restart #6) — READ FIRST
+- **Doing:** nothing active. Session #5 (from 8 Dec 12:03 UTC) only booted, recreated the cron and stayed idle under ops' usage hold. The weekly reset (Wed 9 Dec 10:00 MST) has now passed.
+- **Exact next step:** read the remaining 30 OPEN rows in docs/maker-rules.md via Chrome (Würth 971250477/971100324, Essentra CBTS150A, MRBF fuse torque, Linx, TE relay, PP45 crimp, etc.), PASS/FAIL each with quote, rev and page, re-run `~/.venvs/cad/bin/python cad/makers17.py`, commit. Chris's replies, payments and vendor replies come first. Keep it lean: one Sonnet helper at most.
+- **Session crons to recreate:** only the inverter cut-off one-shot (was **d6745497**), `3 0 16 12 *`, prompt: "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking. If delivery by 20 Dec isn't confirmed, re-check DigiKey and post the 250 W choice in MB-6." No checkpoint cron.
+- **Helpers, jobs, watchers:** none.
+- **Issues (unchanged since 8 Dec, no new Chris replies seen):** MB-30/31/32/33 and MB-24 review (wait on Chris to pay); MB-18 and MB-27 wait (harness quotes; MB-18 answers held for one Chris-approved message); MB-28 wait (DigiKey, after the PCBs are ordered); MB-29 wait (fuse tracking).
+- **New in CLAUDE.md (8 Dec):** NextPCB is signed in on host Chromium (cart E115379, pcb's). Sign-in protocol: click Google or autofilled sign-in buttons yourself; never type passwords.
+- **Files sent to Chris in the last day:** none.
+
 ## Restart note (2026-12-08, before fresh restart #5) — READ FIRST
 - **Doing:** nothing active. On 8 Dec MB-31 was locked for cutting (52f19bd) and set back to review. All orders wait on Chris to pay: MB-31 SendCutSend USD 1,903.55, MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback.
 - **Exact next step:** after the Wed 9 Dec 10:00 usage reset, read the remaining 30 OPEN rows in docs/maker-rules.md via Chrome (Würth 971250477/971100324, Essentra CBTS150A, MRBF fuse torque, Linx, TE relay, PP45 crimp, etc.), PASS/FAIL each with quote, rev and page, re-run `~/.venvs/cad/bin/python cad/makers17.py`, commit. Until then, only Chris's replies, payments, or vendor replies.
