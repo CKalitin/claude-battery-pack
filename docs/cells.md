@@ -145,7 +145,7 @@ Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, 
 | T4 | Burst rating came from a reseller | The 500 A spec rested on "3C / 30 s" from a reseller page | ✓ Closed 2026-11-27: EVE rev E Table 2 and Table 13 (above). Rule: cite the EVE table, and derate by SOC and temperature in firmware |
 | T5 | "Grade A" can't be verified from a listing | Resellers relabel B-grade cells; the cell QR code gives the production date and line | Scan every QR code. Reject date codes older than about 12 months. Ask for the vendor's test report |
 | T6 | Parallel pairs hide a bad cell | The BQ76952 sees pairs, not cells. A 10 % IR mismatch at 630 A puts 3.14C on one cell | Same date code. Pair cells by 1 kHz AC IR. Voltage-match at 3.65 V before bolting (τ ≈ 36 min, 100 A inrush per 0.1 V) |
-| T7 | Clamping | EVE rates cycle life with a 300 kgf fixture | End plates + 4 × M5 rods at 736 N each; assemble at 30–40 % SOC |
+| T7 | Clamping | EVE rates cycle life with a 300 kgf fixture | End plates + 4 × M6 rods (D36) at 0.83–1.39 kN each (3.3–5.6 kN total, v17 README step 0c, 2026-12-09); assemble at 30–40 % SOC |
 | T8 | Cold charging | Charging is allowed only from 0 to 55 °C | ESP32 inhibits the NPB-450 over CAN below 0 °C (M3) |
 | T9 | Budget drift | $65 per cell entered once and never re-checked | Every price carries a date and a link |
 

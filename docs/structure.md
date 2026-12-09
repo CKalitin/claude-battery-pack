@@ -12,7 +12,7 @@ Model: `cad/analysis/structure_v16.py` (numbers in [`v16-structure.txt`](v16-str
 | S3 | The clamp survives end-of-life swelling (≤ 30 kN in a rigid fixture) | EVE rev E, Table 17 |
 
 ## 2. Load path (top-down)
-1. **Cells → end plates.** The 8 cells and 9 Mylar insulators are clamped between the two 6061 .313 module end plates by 4 M6 316 A4-70 rods (D36) at 2.94 kN (300 kgf, EVE's own fixture preload). The cells stand in the bent cell tray (D47).
+1. **Cells → end plates.** The 8 cells and 9 Mylar insulators are clamped between the two 6061 .313 module end plates by 4 M6 316 A4-70 rods (D36) at 3.3–5.6 kN (running torque + 1.0 N·m per rod, v17 README step 0c; EVE rev E Table 16 recommends 3000–7000 N, so the earlier 2.94 kN = EVE's 300 kgf fixture preload was just under it, 2026-12-09). The cells stand in the bent cell tray (D47).
 2. **Upper parts → end plates.** Tray 1 (charger), tray 2 (inverter) and the power bay sit on the upper M4 standoffs, which stand on the end plates.
 3. **End plates → body.** 4 × M4 screws come up through the body floor into captive M4 thin nylocs in the end-plate feet (x ±151.9, y ±46).
 4. **Body → front/rear plates.** The two L-shaped 5052 .063 body halves form a U section (walls 287 mm tall). They carry the load as a beam to the wall tabs, with 7 × M4 per end into the plates.
