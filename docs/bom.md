@@ -43,7 +43,7 @@
 | P8 | Blue Sea 2151 dual MRBF block | 1 | 46.99 | 46.99 | Defender (2026-11-24) | ✓ |
 | P9 | MRBF fuses 250 / 50 / 30 A (Blue Sea/Eaton, 10 kA at 14 V) | 3 | 22.08 | 66.24 | Fisheries Supply (2026-11-25). OptiFuse has no drop-in (docs/fuse-optifuse.md): buy retail | ✓ |
 | P10 | TE V23134-B1052-C642 charger relay + 4 × 6.3 mm receptacles and boots | 1 | 22.18 | 22.18 | relay Newark 18.18; receptacles ≈ 4 ⚠️ | ⚠️ |
-| P11 | Anderson SB175 housing **6810G1** ($7.89, 1,116 in stock) + 2 × **180BBS** contacts ($41.55 each, 0 at DigiKey US ⚠️ find stock) | 1 | 91.00 | 91.00 | DigiKey 2026-12-03 | ⚠️ contacts out of stock |
+| P11 | Anderson SB175 housing **940** (gray, [DigiKey](https://www.digikey.com/en/products/detail/anderson-power-products-inc/940/10650005) USD 12.56, 151 in stock, read 2026-12-09; was 6810G1 until 2026-12-09, which is an **SB120** housing and does not take the SB175 180BBS contacts) + 2 × **180BBS** contacts ($41.55 each, 0 at DigiKey US ⚠️ find stock) | 1 | 95.66 | 95.66 | DigiKey 2026-12-09 | ⚠️ contacts out of stock; the mating plug must be an SB175 gray (or black keyless) housing |
 | P12 | Anderson PP45 1327 + 1327G6 + contacts (inverter DC mate) | 1 | 6.00 | 6.00 | not priced | ⚠️ |
 | P13 | Lid: Schurter 6100-3 3-144-633 C14 inlet (inside-mounted, solder terminals; supplied soldered in the vendor lid harness), Qualtek 739W-X2/45 NEMA 5-15R (IDC), E-Switch PV1F240SS button, PEM FH-M3-10 (SCS) | 1 | 16.46 | 16.46 | DigiKey 2026-12-03 (2.73 + 1.79 + 10.19 + 1.41 ⚠️ button est.) | ✓ |
 | P14 | L-com ACPWRC-C13LR right-angle C13 (charger lead) | 1 | 28.09 | 28.09 | l-com (2026-11-25) | ✓ |

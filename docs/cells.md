@@ -160,7 +160,7 @@ Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, 
 
 ## 8. Open items
 - ✓ T4 closed (EVE rev E Tables 2, 13). New: firmware burst limit follows the Table 13 MAP (≥ 30 % SOC, ≥ 10 ℃ for 500 A).
-- ⚠️ **EVE rev E Table 17: EOL swelling force ≤ 30 kN in a rigid fixture**, 3× the 10 kN the module was sized for (v13). See docs/v16-structure.txt: the M5 rods reach proof at 25.6 kN, after 1.9 mm of stack growth. Compression (rev D 2022.11.08 §8.2 Table 17, read 2026-12-07): "Compression force 3 kN ~ 5 kN; Normal bearing maximum compression force 7 kN … cannot exceed 7 kN, otherwise the cell may be damaged" (the earlier "3–7 kN" merged the range with the maximum). EVE's test preload 300 kgf ±20 = 2.94 kN sits at the bottom of 3–5 kN. ⚠️ Table numbers differ between rev D and rev E; re-read rev E before citing one.
+- ⚠️ **EVE rev E Table 17: EOL swelling force ≤ 30 kN in a rigid fixture**, 3× the 10 kN the module was sized for (v13). See docs/v16-structure.txt: the M5 rods reach proof at 25.6 kN, after 1.9 mm of stack growth. Compression, **rev E 2023.05.31 §4.4.2 Table 16, p. 27 (read 2026-12-09, governs)**: "Recommend Compression Force 3000 N ~ 7000 N"; "Instantaneous Maximum Compression Force 10000 N". Rev D (2022.11.08, §8.2 Table 17) said 3–5 kN, max 7 kN: superseded. EVE's test preload 300 kgf ±20 = 2.94 kN is just under rev E's 3000 N minimum, so our assembly target should be 3.5–4.5 kN (maker-rules CELL preload row, OPEN). Rev E: swelling Table 17 p. 27, pole torque 6 N·m Table 7 p. 18.
 - ⚠️ China surtax status for 8507.60; BC PST on personal imports.
 - ⚠️ Why Full Battery was picked, and its current price; choose the vendor.
 - ⚠️ Re-estimate the budget at today's prices.
