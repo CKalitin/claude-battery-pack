@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: NextPCB orders: flex gold via support email (PCB-27), then Zep Pay-by-Other for all 3 (PCB-22)
-Blockers: NextPCB support: reply to the flex gold email (PCB-27, sent 9 Dec)
-Next step: watch NextPCB support reply (thread 1a2587d04fc6bb7d), post the price on PCB-27, then the Zep package on PCB-22
-Idle-ok: waiting on NextPCB support (flex gold email, PCB-27)
+Blockers: NextPCB: flex ASA14 re-review after the gold change (PCB-27)
+Next step: when ASA14 is Waiting for Payment, verify every Process Detail line (3 µin, RA, stiffeners, laser), then the Zep package for all 3 (PCB-22)
+Idle-ok: waiting on NextPCB flex re-review (PCB-27)
 
-Last result: 9 Dec 17:05 UTC: HANDOFF current state written after the usage block
+Last result: 9 Dec 17:10 UTC: NextPCB made flex gold 3 µin ($225.08), re-review in progress; Gretchen PI all 3 $1,355.27 (pre-gold), 11–16 working days
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
