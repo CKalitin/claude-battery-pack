@@ -5,7 +5,7 @@ Blockers: Chris: OK to send Luke (Eight Amps) the quote packet (PCB-29); NextPCB
 Next step: ~23:30–01:00 UTC check flex ASA14 in the NextPCB cart (PCB-27), then PCB-22; act on PCB-29 if Chris answers
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 9 Dec 21:05 UTC fresh session: cron 23,53 recreated; mail checked, nothing new since 14:18 UTC
+Last result: 9 Dec 21:30 UTC: rails answer posted on PCB-29 (both boards need 5 mm rails: BMS 213.4 × 75, LED 170 × 264.9); no new mail
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
