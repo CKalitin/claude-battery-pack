@@ -4,6 +4,16 @@
 
 - **2026-12-08 NextPCB (MB-18):** Gretchen (bot) asked: quote only C2–C4, C6–C9, C15–C17 (yes, that's rev T) and skip the old batch X202612030206–0217 (yes). They're already pricing. No reply sent: Chris said to email Zep only once the BMS board is final (PCB-22), and Gretchen gets no replies. When the quote arrives, draft one message with these two yeses and the rev U C17 change (110 mm earth jumper, P18-8R-C ring), and show it to Chris word for word in MB-18 before sending.
 
+## 2026-12-09 ~20:20 UTC, maker rows finished — READ FIRST
+- **Doing:** nothing active; idle. All rule rows closed: makers17 has 37 PASS, 0 OPEN, 3 DEVIATION (GV14 ×2 MB-35, inverter MB-36), 12 BENCH. Commits a599ac04 → 17b06e81 and the relay/SB175 close-out.
+- **New verdict BENCH** (ops 9 Dec): the maker publishes nothing, so the row names the v17 README step that checks it on the real part; makers17 rejects a BENCH with no step or a missing step (2 positive controls).
+- **README v17 changes:** new step **0c** (module clamp: rod nuts at running torque + 1.0 N·m with anti-seize → 3.3–5.6 kN, inside EVE rev E 3–7 kN; end-plate spacing logged; cell terminal DIN 127 washer + 4 N·m + stud-flush check); bench notes in steps 2 (charger terminals and side screws, relay bracket and tabs), 5 (Blue Sea stack, M10 ≤ 8.47 N·m, SB175 D-flats, Z-strap foot), 9 (nylon ¼ turn, CBTS150A 13-turn check), 10a (coax R ≥ 7.5 mm); step **17b** inverter 1 h at 400 W heat test (MB-36).
+- **Still failing `--release`** (5 entries, not rule rows): NTC lead and bumpers NOT-CHOSEN, shunt NO-DOC, HARNESS-PARTS and BOARDS DELEGATED to pcb.
+- **P11:** the SB175 housing is **940** (6810G1 was an SB120 part); put 940 in the MB-28 DigiKey cart when it opens.
+- **Requests ledger:** the stale fan and MB-22 rows were updated (87c80ff1).
+- **Helpers:** none (maker-rows and maker-rows2 shut down). **Cron:** inverter cut-off one-shot `3 0 16 12 *` (this session's ID d6745497; recreate after a restart).
+- **Next:** only Chris's replies and payments (MB-30/31/32/33), vendor replies (MB-18, MB-27). Optional low-priority work: pick the NTC lead and the bumpers.
+
 ## 2026-12-09 ~18:00 UTC, maker rows applied — READ FIRST
 - Helper main-battery-maker-rows (Sonnet) finished and was shut down. Extracts: docs/reviews/maker-docs-extracts-2026-12-09.md.
 - Applied (a599ac04): 8 OPEN rows → PASS (cell nut torque, GV14 conductor, SB175 retention, PP45 ×2, ROD nyloc, the Würth M4 and M3 standoffs). makers17 now has 33 PASS, 16 OPEN, 2 DEVIATION and **1 FAIL: INVERTER 15 cm airflow** (MEAN WELL manual Ver 12). MB-36 DECIDED A (Chris "Decision: A", 9 Dec): DEVIATION row written, v17 README step 17b bench test, makers17 PASS, MB-36 closed.

@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: last 16 OPEN maker rows via Chrome (ops 9 Dec), fallbacks for rows with no maker doc
+Current task: idle; maker rows closed (37 PASS, 3 DEVIATION, 12 BENCH, 0 OPEN); waiting on Chris to pay
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: Sonnet helper fetches Blue Sea, Linx, TE, Würth, Essentra, Eaton PDFs via Chrome; then close rows, HANDOFF, idle
-Last result: makers17 PASS again (MB-36 deviation, Chris "Decision: A"); P11 SB175 housing → 940
+Next step: Chris payments and replies, vendor harness quotes; optional: pick the NTC lead and bumpers (NOT-CHOSEN)
+Last result: makers17 rule rows all closed; README v17 step 0c (rod preload 3.3–5.6 kN) and bench checks in steps 2, 5, 9, 10a
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
@@ -22,3 +22,4 @@ Last result: makers17 PASS again (MB-36 deviation, Chris "Decision: A"); P11 SB1
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
 
+Idle-ok: waiting on Chris to pay (MB-30..33) and on vendor harness quotes (MB-18, MB-27)
