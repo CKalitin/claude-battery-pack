@@ -8,7 +8,7 @@
 - **Doing:** nothing active. Session #5 (from 8 Dec 12:03 UTC) only booted, recreated the cron and stayed idle under ops' usage hold. The weekly reset (Wed 9 Dec 10:00 MST) has now passed.
 - **Exact next step:** read the remaining 30 OPEN rows in docs/maker-rules.md via Chrome (Würth 971250477/971100324, Essentra CBTS150A, MRBF fuse torque, Linx, TE relay, PP45 crimp, etc.), PASS/FAIL each with quote, rev and page, re-run `~/.venvs/cad/bin/python cad/makers17.py`, commit. Chris's replies, payments and vendor replies come first. Keep it lean: one Sonnet helper at most.
 - **Session crons to recreate:** only the inverter cut-off one-shot (was **d6745497**), `3 0 16 12 *`, prompt: "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking. If delivery by 20 Dec isn't confirmed, re-check DigiKey and post the 250 W choice in MB-6." No checkpoint cron.
-- **Helpers, jobs, watchers:** none.
+- **Helpers, jobs, watchers:** main-battery-maker-rows (Sonnet, started 9 Dec ~17:10 UTC) writes docs/reviews/maker-docs-extracts-2026-12-09.md; on finish apply rows, re-run makers17, commit, shut it down.
 - **Issues (unchanged since 8 Dec, no new Chris replies seen):** MB-30/31/32/33 and MB-24 review (wait on Chris to pay); MB-18 and MB-27 wait (harness quotes; MB-18 answers held for one Chris-approved message); MB-28 wait (DigiKey, after the PCBs are ordered); MB-29 wait (fuse tracking).
 - **New in CLAUDE.md (8 Dec):** NextPCB is signed in on host Chromium (cart E115379, pcb's). Sign-in protocol: click Google or autofilled sign-in buttons yourself; never type passwords.
 - **Files sent to Chris in the last day:** none.

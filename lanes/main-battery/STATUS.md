@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: all orders ready; MB-31 locked for cutting (8 Dec), waiting on Chris to pay
+Current task: 30 OPEN maker rows: Sonnet helper main-battery-maker-rows reading maker docs (Chrome), then PASS/FAIL and makers17
 Blockers: Chris: pay MB-31 SendCutSend (locked for cutting 8 Dec, USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: read the remaining 30 OPEN maker rows via Chrome and re-run makers17 (usage reset passed); Chris payments and replies first
 Last result: MB-31 locked for cutting (52f19bd); NextPCB harness quote in progress (MB-18, answers held for the quote reply)
