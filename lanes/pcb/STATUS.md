@@ -2,10 +2,10 @@
 
 Current task: NextPCB orders (flex re-review PCB-27, then Zep Pay-by-Other PCB-22); Eight Amps packet waits for Chris (PCB-29)
 Blockers: Chris: OK to send Luke (Eight Amps) the quote packet (PCB-29); NextPCB: flex re-review (PCB-27)
-Next step: ~23:30–01:00 UTC check flex ASA14 in the NextPCB cart (PCB-27), then PCB-22; act on PCB-29 if Chris answers
+Next step: recheck flex ASA14 at 00:00 and 00:30 UTC; if not cleared by ~01:00 UTC, post a support follow-up draft on PCB-27 for Chris; act on PCB-29 if he answers
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 9 Dec 22:30 UTC checkpoint: no new mail or issue replies; rails answer on PCB-29 (both boards need 5 mm rails)
+Last result: 9 Dec 23:32 UTC: NextPCB cart checked: flex ASA14 still Under Review; BMS and LED 6 lines Waiting for Payment; no new mail
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
