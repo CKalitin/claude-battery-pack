@@ -11,6 +11,8 @@ What I'm doing: getting the NextPCB LED + BMS orders paid by Zep's sponsorship (
 
 **9 Dec ~01:45 UTC: flex ASA14 Review Passed (01:19 UTC), Waiting for Payment, $180.06, ENIG 1 µin; verified flex rows have NO Edit Order (detail via the orange "2 Layers…" link opens Process Detail with modified vs your parameters). PCB-27 `you`: A re-upload 3 µin (recommended) / B pay as is / C split. PCB-22 `wait` on that. PCB-23 and PCB-26 closed.**
 
+**9 Dec: PCB-27 gold email SENT to support@nextpcb.com (Gmail thread 1a2587d04fc6bb7d, first person, Chris OK). Mail watch must include from:support@nextpcb.com. PCB-27 `wait`.**
+
 Open threads:
 1. **PCB-22 `you` (Chris):** Zep replied 8 Dec 09:21 UTC (thread 1a20d2fd269afcf8; he'd been sick): confirm the 3 final orders, combine them into ONE order package and send him the "Pay by Other" link. Card asks: A (recommended) = cancel stray GE8236403, check out only LED ASA17/AA12/B-AA12 + BMS ASA16/AA11/B-AA11 (DHL to Chris's Canada address from ~/.config/chris/contact.env; remark: K1101 and Q1001/Q1002/Q1101/Q1102 DMN61D8L-7 hand-fit, not placed; C302/C303 Samsung CL31B475KBHNNNE or Murata GRM31CR71H475KA12L preferred, FH 1206B475K500NT OK), click 'Pay By Others', reply to Zep in his thread with `/home/claude/pcb-work/tmp/zep10.txt` word for word (fill <LINK>; reviewed by fresh Sonnet reviewer, fixes applied). B = wait for flex and do all three. C = Chris does checkout himself.
    **Exact next step:** when Chris answers, `issue decided PCB-22 --quote "<his words>"`, then act. NextPCB flow: select cart items → Checkout → order package 'Awaiting Payment' under My Orders > Unfinished Payment (/order/orderPacket) with Pay Now / Pay By Others / Cancel Order.
