@@ -1,32 +1,32 @@
 # pcb handoff (updated 2026-12-07 ~17:20 UTC before a fresh restart)
 
-## CURRENT STATE (9 Dec 17:05 UTC; this block wins over anything older below)
-What I'm doing: getting the NextPCB LED + BMS + flex orders paid through Zep's sponsorship ("Pay by Other" link). Never pay, order or check out without Chris.
+## CURRENT STATE (9 Dec ~21:10 UTC; this block wins over anything older below)
+What I'm doing: (1) getting the NextPCB LED + BMS + flex orders paid through Zep's sponsorship ("Pay by Other" link); (2) Eight Amps quote packet waiting for Chris's OK. Never pay, order or check out without Chris.
 
-Done 8 Dec (Chris on PCB-22, "Cancel all old revisions"): the PCBWay cart is empty (all 7 old groups removed; 2 'Completed' orders untouched). 14 old groups were deleted at NextPCB. The NextPCB cart now holds ONLY:
+NextPCB cart (only current items; all old revisions deleted at NextPCB and PCBWay on 8 Dec at Chris's request):
 | Board | Items | Status | Price |
 |---|---|---|---|
 | BMS rev C1 | P-E115379ASA16 / T-E115379AA11 / B-E115379AA11 | Waiting for Payment | 153.97 + 418.87 + 107.72 |
 | LED REV C | P-E115379ASA17 / T-E115379AA12 / B-E115379AA12 | Waiting for Payment | 129.68 + 356.67 + 105.88 |
-| Flex | P-E115379ASA14 | Waiting for Payment (Review Passed 9 Dec 01:19 UTC) | 180.06 at ENIG 1 µin |
-⚠️ The assembly lines show list price. The $200 promo was shown earlier ($218.87 / $156.67); confirm it at checkout before any pay question.
+| Flex | P-E115379ASA14 | Under Review again since 9 Dec 14:18 UTC (support changed ENIG 1 → 3 µin) | 225.08 |
+⚠️ The assembly lines show list price. The $200 promo was shown earlier ($218.87 / $156.67); confirm it at checkout. Gretchen PI (9 Dec 02:55 UTC, before the gold change): all 3 $1,355.27, 11–16 working days.
 
-**9 Dec: PCB-29 `you`: Eight Amps (Luke Bayes, X reply 4 Dec) quote packet /home/claude/pcb-work/eightamps/claude-battery-pack.zip + email.txt (to orders@eightamps.com), reviewed PASS. On "Send": send with the zip attached from christopher.kalitin@gmail.com. The packet CPLs have FID1–3 added (pcbnew transform); not in the repo fab files.**
+Open threads (issue list --agent pcb):
+1. **PCB-27 `wait` on NextPCB:** flex re-review after the gold change. At 17:10 UTC Process Detail was mid-edit (gold thickness, FPC, stiffener and forming lines missing). **Next:** at their start of day (~23:30–01:00 UTC) check the cart. When ASA14 is Waiting for Payment, open Process Detail (click the orange "… 460x110.7mm" text in the row; it's an iframe, read contentDocument) and verify ENIG 3 µin, adhesiveless RA, 0.2 mm, coverlay 2 sides, FR4 0.2 + PI 0.175 stiffeners, laser forming. Post on PCB-27, then go to PCB-22. If it hasn't cleared by ~01:00 UTC 10 Dec, post a one-line support follow-up draft on PCB-27 for Chris's OK (Chris: "I am not waiting days").
+2. **PCB-22 `wait`:** Chris: "lets wait until the flex quote is back". Then: check out all 3 (DHL to Chris's Canada address from ~/.config/chris/contact.env; remark: K1101 and Q1001/Q1002/Q1101/Q1102 DMN61D8L-7 hand-fit, not placed; C302/C303 Samsung CL31B475KBHNNNE or Murata GRM31CR71H475KA12L preferred, FH 1206B475K500NT OK). Click 'Pay By Others' and show Chris a Zep reply draft based on /home/claude/pcb-work/tmp/zep10.txt (add the flex, fill <LINK>), fresh-reviewed, before sending. Zep's thread: 1a20d2fd269afcf8.
+3. **PCB-29 `you` (Chris):** Eight Amps (Luke Bayes, X reply 4 Dec: "Email the packet in a zip with the project name"). Packet /home/claude/pcb-work/eightamps/claude-battery-pack.zip (7.4 MB; BMS and LED: IPC-2581, X2 Gerbers, BOM/CPL with FID1–3 added, assembly PDFs, kicad_pcb, vendor-clean hand-fit lists, README) and /home/claude/pcb-work/eightamps/email.txt (to orders@eightamps.com). Fresh Sonnet review: FAIL then PASS after fixes. **On "Send":** send the email word for word, from christopher.kalitin@gmail.com, with the zip attached (Gmail send_message; attachment as file reference sha256:<hash>:<path>). Then post "sent". PCB-28 was a duplicate (closed). Request row 114.
+4. Closed 9 Dec: PCB-23 and PCB-26. Older `wait`/`review` issues: PCB-25, PCB-18, PCB-21, PCB-16, PCB-7, PCB-14 (unchanged).
 
-Open threads:
-1. **PCB-27 `wait`: 9 Dec 14:18 UTC NextPCB changed ASA14 to ENIG 3 µin, $225.08, back Under Review; on 17:10 UTC Process Detail was incomplete (gold, FPC, stiffener, forming lines missing): verify all lines when it is Waiting for Payment. Gretchen PI 9 Dec 02:55 UTC: all 3 $1,355.27, 11–16 working days (pre-gold).** Earlier: Chris OK'd, and I sent (9 Dec ~01:50 UTC, from christopher.kalitin@gmail.com, first person, Gmail thread 1a2587d04fc6bb7d) an email to support@nextpcb.com asking them to change ONLY the ASA14 ENIG gold from 1 µin to 3 µin without a full re-review, and to reply with the new price and order number. The exact text is on PCB-27. **Next:** when they reply, post the new price on PCB-27. Then bring the Zep Pay-by-Other package for all 3 boards to PCB-22.
-2. **PCB-22 `wait`:** Chris: "lets wait until the flex quote is back" (= option B, recorded). After the gold is settled: check out all 3 boards (DHL to Chris's Canada address from ~/.config/chris/contact.env; remark: K1101 and Q1001/Q1002/Q1101/Q1102 DMN61D8L-7 hand-fit, not placed; C302/C303 Samsung CL31B475KBHNNNE or Murata GRM31CR71H475KA12L preferred, FH 1206B475K500NT OK). Click 'Pay By Others', then show Chris a Zep reply draft based on /home/claude/pcb-work/tmp/zep10.txt (add the flex, fill <LINK>), fresh-reviewed, before sending. Zep's thread: 1a20d2fd269afcf8.
-3. PCB-23 and PCB-26 closed 9 Dec. Older `wait`/`review` issues: PCB-25, PCB-18, PCB-21, PCB-16, PCB-7, PCB-14 (unchanged).
-
-Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com OR from:zep) newer_than:1h -from:news@mail.nextpcb.com`, plus the support thread 1a2587d04fc6bb7d. Read Gretchen's mail, but never reply or draft to her.
+Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com OR from:zep OR from:eightamps.com) newer_than:1h -from:news@mail.nextpcb.com`. Read Gretchen's mail, but never reply or draft to her. The PCBWay cable quote (service09, 9 Dec) belongs to main-battery (MB-18).
 Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate it at session start. No helpers, no background jobs, no open browser tabs.
-Files sent to Chris in the last day: none (issue posts only).
+Files sent to Chris in the last day: claude-battery-pack.zip on PCB-29.
 
 NextPCB gotchas learned 8–9 Dec:
-- Sign-in: "Sign in with Google" opens a POPUP that Claude in Chrome can't reach. In-tab OAuth gets to Continue but fails at gsi/transform. So Chris clicks the popup himself. Password login needs a CAPTCHA (never solve it).
+- Sign-in: "Sign in with Google" opens a POPUP that Claude in Chrome can't reach, so Chris clicks it himself. Password login needs a CAPTCHA (never solve it).
 - Cart: /order/cart/type/1. Delete opens an in-page "Delete Order?" modal (deleting a P item deletes its T and B).
-- Verified flex orders have NO Edit Order button. The parameters show in "Process Detail" (click the orange "2 Layers, 460x110.7mm…" link): modified vs your parameters.
-- PCBWay cart: member.pcbway.com/Order/CartList?t=1. Remove Order opens a modal with a reason; deleting the PCB removes its assembly too.
+- Verified flex orders have NO Edit Order button; changes go through support@nextpcb.com (they changed the gold within ~12 h and re-reviewed).
+- PCBWay cart: member.pcbway.com/Order/CartList?t=1. Remove Order opens a modal with a reason.
+- `issue ask` takes a TITLE (it creates a new issue); use `issue reask ID` for an existing one.
 
 ## Older notes (7 Dec morning)
 

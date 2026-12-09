@@ -1,9 +1,9 @@
 # pcb status
 
-Current task: Eight Amps quote packet and email draft (Chris, 9 Dec); NextPCB flex re-review (PCB-27)
+Current task: NextPCB orders (flex re-review PCB-27, then Zep Pay-by-Other PCB-22); Eight Amps packet waits for Chris (PCB-29)
 Blockers: Chris: OK to send Luke (Eight Amps) the quote packet (PCB-29); NextPCB: flex re-review (PCB-27)
-Next step: ~01:00 UTC check cart; if ASA14 not cleared, post a one-line support follow-up on PCB-27 for Chris's OK; if cleared, verify Process Detail then Zep package (PCB-22)
-Idle-ok: waiting on NextPCB flex re-review (PCB-27)
+Next step: fresh session: read HANDOFF CURRENT STATE; recreate 23,53 cron; ~23:30–01:00 UTC check flex ASA14; act on PCB-29 if Chris answers
+Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
 Last result: 9 Dec 21:00 UTC: Eight Amps quote packet (/home/claude/pcb-work/eightamps/claude-battery-pack.zip) and email reviewed PASS, on PCB-29 for Chris
 
