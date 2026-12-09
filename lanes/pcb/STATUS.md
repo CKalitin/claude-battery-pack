@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: NextPCB orders: flex gold via support email (PCB-27), then Zep Pay-by-Other for all 3 (PCB-22)
+Current task: Eight Amps quote packet and email draft (Chris, 9 Dec); NextPCB flex re-review (PCB-27)
 Blockers: NextPCB: flex ASA14 re-review after the gold change (PCB-27)
 Next step: ~01:00 UTC check cart; if ASA14 not cleared, post a one-line support follow-up on PCB-27 for Chris's OK; if cleared, verify Process Detail then Zep package (PCB-22)
 Idle-ok: waiting on NextPCB flex re-review (PCB-27)
