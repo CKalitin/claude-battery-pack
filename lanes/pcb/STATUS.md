@@ -3,7 +3,7 @@
 Current task: NextPCB orders payable: Zep Pay-by-Other (PCB-22), flex gold when Edit Order unlocks (PCB-27)
 Blockers: NextPCB support: reply to the flex gold email (PCB-27, sent 9 Dec)
 Next step: watch for NextPCB support reply (Gmail thread 1a2587d04fc6bb7d); post new flex price on PCB-27, then the Zep package for all 3 on PCB-22
-Idle-ok: waiting on NextPCB support (flex gold email, PCB-27), 9 Dec
+Idle-ok: waiting on NextPCB support (flex gold email, PCB-27); ops: usage 97 %, checkpoints read mail only, nothing new unless Chris asks, until Wed 10 Dec 17:00 UTC
 
 Last result: 9 Dec 01:19 UTC NextPCB verified flex ASA14 at ENIG 1 µin, $180.06, no Edit Order; question on PCB-27; PCB-23 and PCB-26 closed
 
