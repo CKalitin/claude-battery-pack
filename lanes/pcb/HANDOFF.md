@@ -3,7 +3,9 @@
 ## CURRENT STATE (10 Dec ~11:40 UTC; this block wins over anything older below)
 **Rule (Chris 10 Dec, PCB-27): never click Pay / Pay Now / Pay By Others / Place order / Checkout / Submit or any pay-type button, even at $0. Post exactly what Chris clicks.** Zep (NextPCB sponsor) pays the boards; Chris pays nothing.
 
-**What I'm doing:** waiting on Chris to approve two emails on PCB-22. Nothing else is actionable.
+**10 Dec ~19:10 UTC: PCB-22 SENT** (Chris: '"The total is US $1,533.49 …" Delete this line. Then, send.'): Zep reply Gmail msg 1a26154326769468 (thread 1a20d2fd269afcf8), total line removed, new link (expires ~15:24 UTC 11 Dec); support mail msg 1a261543cdde7404. PCB-22 = wait on Zep paying. Each checkpoint: watch for payment confirmation / Zep / support replies; post support's expedite answer on PCB-22. If unpaid near ~14:00 UTC 11 Dec, reload the link (chk.py); if it expires unpaid, ask support@nextpcb.com for a fresh Pay-by-Others link and send it to Zep (same thread, short note); tell Chris on PCB-22.
+
+**What I'm doing (older, superseded):** waiting on Chris to approve two emails on PCB-22.
 
 **Exact next step:** when Chris answers PCB-22:
 - "Send both": (1) Gmail reply to Zep msg 1a254f51fed0de89 (thread 1a20d2fd269afcf8) from christopher.kalitin@gmail.com, to zep@nextpcb.com, body = /home/claude/pcb-work/tmp/zep11.txt from "Hi Zep," on, word for word (it has the Pay-by-Others link; token, mode 600, never put it in git/STATUS). (2) New mail to support@nextpcb.com, subject + body from /home/claude/pcb-work/tmp/nextpcb-support-notes.txt word for word. Then `issue decided PCB-22 --quote "<his words>" ...`, post "sent", state wait (Zep pays), summary.

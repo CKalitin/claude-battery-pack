@@ -1,11 +1,11 @@
 # pcb status
 
-Current task: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30); fallback: harness maker-rules OPEN rows
-Blockers: Chris: Send both NextPCB emails (Zep's payment link expires ~15:24 UTC 11 Dec; support notes) (PCB-22); OK to send Eight Amps the packet (PCB-29)
-Next step: on Chris's answers send PCB-22 / PCB-29; next sheet rev (after the PCBWay quote): WAGO 221-412 on C16, crimp heights and strip lengths
+Current task: NextPCB GE8255116 sent to Zep for payment (PCB-22); Eight Amps packet (PCB-29); PCBWay harness quote (PCB-30)
+Blockers: Chris: OK to send Eight Amps the packet (PCB-29); Zep: pay GE8255116 (PCB-22, link expires ~15:24 UTC 11 Dec)
+Next step: watch for Zep payment and support's reply (PCB-22); refresh the link if it expires unpaid; on Chris's Send, Eight Amps packet (PCB-29); PCBWay quote (PCB-30)
 Idle-ok: waiting on Chris (PCB-22 Send, PCB-29 Send) and PCBWay's harness quote (PCB-30); fallback done 10 Dec
 
-Last result: 10 Dec 18:35 UTC checkpoint: no new mail or replies; Zep payment link valid to ~15:24 UTC 11 Dec (PCB-22)
+Last result: 10 Dec 19:00 UTC: PCB-22 sent per Chris: Zep has the payment link, support has the production notes; PCB-22 waits on Zep
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
