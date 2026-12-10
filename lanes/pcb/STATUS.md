@@ -5,7 +5,7 @@ Blockers: Chris: send NextPCB the note to restore 3 µin flex gold (PCB-27)? OK 
 Next step: on Send, reply in Gmail thread 1a2587d04fc6bb7d with pcb-work/tmp/nextpcb-flex-gold.txt; keep checking the flex each checkpoint
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 10 Dec 04:05 UTC: flex still 1 µin, $251.51; reviewed gold note on PCB-27 for Chris
+Last result: 10 Dec 04:30 UTC: flex unchanged (1 µin, $251.51, Under Review); gold note on PCB-27 waits for Chris
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
