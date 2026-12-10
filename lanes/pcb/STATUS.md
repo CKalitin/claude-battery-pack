@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: NextPCB orders (flex re-review PCB-27, then Zep Pay-by-Other PCB-22); Eight Amps packet waits for Chris (PCB-29)
-Blockers: Chris: OK to send Luke (Eight Amps) the quote packet (PCB-29); NextPCB: flex re-review (PCB-27)
-Next step: recheck flex ASA14 at 00:00 and 00:30 UTC; if not cleared by ~01:00 UTC, post a support follow-up draft on PCB-27 for Chris; act on PCB-29 if he answers
+Blockers: Chris: send the NextPCB flex follow-up (PCB-27)? OK to send Eight Amps the packet (PCB-29)?
+Next step: on Send, reply in the support thread; keep checking the cart each checkpoint; then PCB-22 checkout for Zep
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 10 Dec 00:30 UTC: flex ASA14 still Under Review; support follow-up drafted (pcb-work/tmp/nextpcb-flex-followup.txt), goes on PCB-27 at 01:00 if still pending
+Last result: 10 Dec 01:05 UTC: flex still Under Review; reviewed support follow-up put on PCB-27 for Chris
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
