@@ -21,7 +21,7 @@ Open threads (`issue list --agent pcb`):
 3. **PCB-29 `you`:** Eight Amps packet (/home/claude/pcb-work/eightamps/claude-battery-pack.zip, email.txt to orders@eightamps.com) waits for "Send". On Send: email.txt word for word with the zip, post "sent".
 4. Older `wait`/`review`: PCB-25 (lint flags a 6 Dec post; can't edit, ignore), PCB-18, PCB-21, PCB-16, PCB-7, PCB-14.
 
-Helpers: none (reviewer pcb-cables-taylor-review shut down). Background jobs: none. Browser tabs: none open by pcb (the old session's waitPayment tab 1981153901 may still be open; it's not ours to close). Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"); recreate at session start.
+Helpers: pcb-makerrules-fetch (sonnet, 10 Dec): reads maker PDFs for the 35 OPEN harness maker-rules rows into /home/claude/pcb-work/makers/reads.md; then pcb moves rows into cables/maker_rules.py RULES with doc/rev/page. Ends when reads.md is done. Background jobs: none. Browser tabs: none open by pcb (the old session's waitPayment tab 1981153901 may still be open; it's not ours to close). Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"); recreate at session start.
 Files sent to Chris in the last day: nextpcb-group-GE8255116.png (PCB-22); checkout-paynow.jpg (PCB-22); claude-battery-pack.zip (PCB-29).
 Gotchas learned 10 Dec: reloading NextPCB's waitPayment URL gives "Invalid params"; the Pay-by-Others link sits in a read-only textbox on nextpcb.com/order/payment?group_id=… that read_page/JS won't expose (JS output with query strings is blocked), so read it visually and verify by loading it plus a fake-key control.
 

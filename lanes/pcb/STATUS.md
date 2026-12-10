@@ -1,11 +1,10 @@
 # pcb status
 
-Current task: NextPCB package GE8255116: Zep and support emails await Chris (PCB-22); PCBWay harness quote (PCB-30); Eight Amps packet (PCB-29)
+Current task: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30); fallback: harness maker-rules OPEN rows (helper pcb-makerrules-fetch reading maker PDFs)
 Blockers: Chris: Send both NextPCB emails (Zep link; support production notes) (PCB-22); OK to send Eight Amps the packet (PCB-29)
 Next step: on Chris "Send both" (PCB-22) send zep11.txt and nextpcb-support-notes.txt; on "Send" (PCB-29) send Eight Amps packet; post PCBWay quote on PCB-30 and MB-27
-Idle-ok: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30)
 
-Last result: 10 Dec 13:35 UTC checkpoint: no new mail or issue replies; still waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30)
+Last result: 10 Dec 14:05 UTC: no new mail; started maker-rules backlog (35 OPEN rows), sonnet helper fetching maker docs to ~/pcb-work/makers/reads.md
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
