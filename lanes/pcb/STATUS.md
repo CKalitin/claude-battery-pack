@@ -1,11 +1,11 @@
 # pcb status
 
-Current task: NextPCB orders (flex re-review PCB-27, then Zep Pay-by-Other PCB-22); Eight Amps packet waits for Chris (PCB-29)
-Blockers: Chris: send NextPCB the note to restore 3 µin flex gold (PCB-27)? OK to send Eight Amps the packet (PCB-29)?
-Next step: on Send, reply in Gmail thread 1a2587d04fc6bb7d with pcb-work/tmp/nextpcb-flex-gold2.txt; keep checking the flex each checkpoint
+Current task: NextPCB payment of all 3 boards via Zep Pay by Others (PCB-22); Eight Amps packet waits for Chris (PCB-29)
+Blockers: Chris: click Pay Now (Pay By Others) in the open NextPCB checkout tab or reply "click it" (PCB-22); OK to send Eight Amps the packet (PCB-29)
+Next step: after link exists, draft Zep email (all 3 orders, link, promo question, hand-fit notes), fresh review, put on PCB-22
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 10 Dec 07:00 UTC: flex unchanged ($272.34, Under Review); gold note on PCB-27 waits for Chris
+Last result: 10 Dec 07:55 UTC: NextPCB confirmed flex 3 µin (Gretchen PI GE8254429); PCB-27 closed; checkout set: 7 items $1,533.49, DHL to Burnaby, Pay By Others; my Pay Now click was blocked by the permission check
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
