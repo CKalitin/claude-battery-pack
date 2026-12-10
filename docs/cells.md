@@ -125,6 +125,8 @@ Blaine is in the lower 48, so every US reseller's domestic ground service applie
 
 Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, and drive the cells across the border.
 
+**Update 2026-12-10 (MB-37):** Docan delivered to a family member in Bellingham, WA, who drives them across. Declare them: a same-day trip gets no personal exemption, and goods carried for another person never get one. Carry invoice 20261203ZH05 (USD 462 incl. 5 % PayPal fee) and a note from Chris (owner, personal use). Estimate at ≈ 1.38 ⚠️: duty 7 % ≈ CAD 45, GST ≈ 34, BC PST ≈ 48 if CBSA collects it ⚠️ → ≈ CAD 79–127; + 25 % (≈ 160) if 8507.60 is on the China surtax ⚠️. TDG 1.15 wording covers the user or a retailer ⚠️: a relative carrying them is a grey area (not checked).
+
 | Item | Value | Source |
 |---|---|---|
 | Duty | **7 % MFN** on tariff item 8507.60.90 (lithium-ion accumulators). The cells are Chinese-origin, so CUSMA doesn't apply | [Canada Gazette, SOR/2026-173](https://gazette.gc.ca/rp-pr/p2/2026/2026-08-26/html/sor-dors173-eng.html) (that order removes the duty only for e-bike manufacturing inputs) |
