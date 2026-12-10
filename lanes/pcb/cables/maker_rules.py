@@ -57,7 +57,7 @@ RULES = {
             "Panduit customer drawing JN418-212 (N41343BA/08), p. 1", "note", "PASS", "1 x 14 AWG solid + 2 x 18 AWG stranded")],
  "BSD_14": [("Wire size range, B end", "\"191640043 | SBA-631 | ... | 22-18 | 16-14\"", BSD, "awg", 14, 16),
             ("Max insulation OD", "\"MIWD .195 (4.95)\" (note 5: maximum wire insulation diameter)", BSD, "od", 0, 4.95),
-            ("Solid wire accepted", "not stated in SD-19164-029 rev B, PS-19902-011 or PS-19902-013, or on the part page", BSD, "note", "OPEN", "A14S is 14 AWG SOLID (C16 L and N tails): maker silent, so not approved; get it in writing from Molex/the vendor or move to a splice rated solid")],
+            ("Solid wire accepted", "not stated in SD-19164-029 rev B, PS-19902-011 or PS-19902-013, or on the part page", BSD, "note", "OPEN", "A14S is 14 AWG SOLID (C16 L and N tails): maker silent, so not approved. Replacement chosen: WAGO 221-412 (rows below); sheet C16 changes at the next sheet rev, held while the PCBWay rev U quote is open")],
  "BSD_18": [("Wire size range, A end", "\"191640043 | SBA-631 | ... | 22-18 | 16-14\"", BSD, "awg", 18, 22),
             ("Max insulation OD", "\"MIWD .195 (4.95)\"", BSD, "od", 0, 4.95)],
  "IDC739": [("Wire type", "\"USE 14AWG SOLID COPPER WIRE ONLY\"", "Qualtek drawing 739W-X2/45 (no revision printed, drawn 01-06-15), p. 1", "awg", 14, 14),
@@ -85,6 +85,9 @@ LOOSE = [
  ("P25 JST XHP-2 / XHP-3", "Mating half", "XHP-2/-3 housings and B2B/B3B-XH-A headers in one series table (no explicit mates-with sentence)", XHC + ", pp. 4-5", "XHP-2 to the BMS fan/aux header, XHP-3 to the fan (C06, C09)", "PASS", ""),
  ("P25 JST VHR-6N", "Mating half", "NTS-400P CN500 takes VHR + SVH-21T-P1.1; VH catalogue lists VHR-6N with B6P-VH", "MEAN WELL NTS-400P-SPEC 2026-03-26, p. ⚠️; " + VHC + ", pp. 2-3", "C16 to the inverter CN500", "OPEN", ""),
  ("P25 Anderson 1327 / 1327G6 (PP45)", "Mating and contact retention", "standard housings \"Will not mate with finger proof housings\"; \"Min. Contact / Spring Retention Force | 20 | 90\" (lbf | N); contact \"snaps over the end of the retaining spring ... Tug slightly\"", "Anderson DS-PP1545 rev 12 (2026-0059); assembly sheet 1S1072 REV 14, p. 2", "C13 red, C14 black: standard 1327/1327G6 both sides (not FP); tug test on each contact at the vendor", "PASS", ""),
+ ("C16 L/N joint WAGO 221-412 (replaces BSD_14/BSD_18 at next sheet rev)", "Conductor range, per clamp", "\"Solid conductor 0.2 … 4 mm² / 24 … 12 AWG\"; \"Stranded conductor 0.2 … 4 mm² / 24 … 12 AWG\"; \"Fine-stranded conductor 0.14 … 4 mm² / 24 … 12 AWG\"", "WAGO 221-412 data sheet, version 10.12.2026, p. 3", "A14S 14 AWG solid in one clamp, A18 18 AWG stranded in the other (one conductor per clamp, 2 clamps)", "PASS", ""),
+ ("C16 L/N joint WAGO 221-412", "Ratings", "UL: \"Rated voltage (UL) 600 V\", \"Rated current UL 20 A\"; IEC 450 V / 32 A; cULus UL 486C E69654; T85, 105 °C continuous", "WAGO 221-412 data sheet, version 10.12.2026, pp. 2-4", "120 VAC, 4 A (400 W / 110 V); lid ambient < 85 °C", "PASS", ""),
+ ("C16 L/N joint WAGO 221-412", "Strip length and fit", "\"Strip length 11 mm\"; 13.1 x 8.3 x 18.6 mm (w x h x d)", "WAGO 221-412 data sheet, version 10.12.2026, p. 3", "vendor strips 11 and closes the lever; size vs the 19164-0043 slot in the lid ⚠️ main-battery to confirm the lid envelope", "OPEN", ""),
  ("P24", "Vendor wire, lugs, heat shrink", "MPNs not chosen for C10-C14 (FER10, PB10, QC10, F8_10, R8_10)", None, "cables C10-C14 BLOCKED / PROVISIONAL", "OPEN", ""),
 ]
 NOT_CHOSEN = ("FER10", "QC10", "QC18", "F8_10", "R8_10")
