@@ -5,7 +5,7 @@ Blockers: Chris: click Pay Now (Pay By Others) in the open NextPCB checkout tab,
 Next step: fresh session: read HANDOFF CURRENT STATE; recreate 23,53 cron; on Chris's answer, finish the Zep email (zep11.txt) and ask him on PCB-22
 Idle-ok: waiting on Chris (PCB-22, PCB-29)
 
-Last result: 10 Dec ~08:00 UTC: flex 3 µin confirmed (PCB-27 closed); checkout set ($1,533.49, DHL to Burnaby, Pay By Others); reviewed Zep draft previewed on PCB-22; click instructions posted
+Last result: 10 Dec: answered Chris on PCB-22 (Zep asked for the Pay-by-Others link, not just order numbers); card reasked A click Pay Now / B Zep builds it
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
