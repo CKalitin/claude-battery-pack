@@ -2,10 +2,10 @@
 
 Current task: NextPCB orders (flex re-review PCB-27, then Zep Pay-by-Other PCB-22); Eight Amps packet waits for Chris (PCB-29)
 Blockers: Chris: send NextPCB the note to restore 3 µin flex gold (PCB-27)? OK to send Eight Amps the packet (PCB-29)?
-Next step: on Send, reply in Gmail thread 1a2587d04fc6bb7d with pcb-work/tmp/nextpcb-flex-gold.txt; keep checking the flex each checkpoint
+Next step: on Send, reply in Gmail thread 1a2587d04fc6bb7d with pcb-work/tmp/nextpcb-flex-gold2.txt; keep checking the flex each checkpoint
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 10 Dec 06:05 UTC: flex now $272.34, 6 d, mid-edit (gold row absent); corrected gold-note card in review
+Last result: 10 Dec 06:15 UTC: flex $272.34, gold row absent; corrected reviewed gold note on PCB-27 for Chris
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
