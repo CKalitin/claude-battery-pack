@@ -1,5 +1,10 @@
 # main-battery handoff (latest entry 2026-12-10)
 
+## 2026-12-10 12:05 UTC, fresh session #8
+- Cron recreated: inverter cut-off one-shot, ID **6720628f**, `3 0 16 12 *` (UTC), same prompt as below.
+- pcb sent the PCBWay reply on 10 Dec 01:01 (PCB-30). MB-27 waits on the quote. Gmail at 12:05 UTC: no harness quote from PCBWay or NextPCB. The NextPCB mails (P-E115379ASA14, ENIG change, file review) are pcb's board order, not mine.
+- Next step: unchanged (Chris's payments MB-30..33, harness quotes MB-18/MB-27).
+
 ## 2026-12-10, before fresh restart #7 — READ FIRST
 - **Doing:** nothing active; idle. The maker rows are finished (see the 9 Dec ~20:20 entry below).
 - **New 10 Dec:** PCBWay (Taylor, service09@pcbway.com) replied on 9 Dec 11:50 UTC in the thread "Re : Quote request: 8 cable assemblies, 5 sets". Two questions: cable assemblies only, with no PCBA (yes), and whether 1.57 mm is the strip length (no: it is the Alpha 3051 22 AWG wire OD). **pcb owns the reply** in a new pcb issue (Chris asked pcb on 10 Dec). Chris approves the draft word for word there. I posted a pointer in MB-27 and changed its summary. MB-27 stays on wait for the quote. pcb will post its issue ID in MB-27, or send it to me to post. No NextPCB harness quote yet (MB-18).
