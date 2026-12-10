@@ -125,7 +125,7 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - **main-battery** has the J601 USB-C recess (bench-only, lid off) and the J203/J204/J206 B+ plug order in its v17 README.
 
 ## Harness maker-rules pass (10 Dec, fresh session #2)
-- Helper pcb-makerrules-fetch (sonnet) read the makers' PDFs: notes in /home/claude/pcb-work/makers/reads.md, PDFs in dl/ (outside the repo). pcb moved them into cables/maker_rules.py RULES: 54 rows, 36 PASS, 0 FAIL, 18 OPEN (was 48 / 13 / 35).
+- Helper pcb-makerrules-fetch (sonnet) read the makers' PDFs: notes in /home/claude/pcb-work/makers/reads.md, PDFs in dl/ (outside the repo). pcb moved them into cables/maker_rules.py RULES: 54 rows, 35 PASS, 0 FAIL, 19 OPEN (was 48 / 13 / 35).
 - **Next sheet rev (hold until the PCBWay rev U quote, PCB-30, is in, so the quoted files don't change):** add to the sheets: Mini-Fit 39-00-0038 crimp height 1.00-1.10 (18 AWG) / 0.80-0.90 (22 AWG), strip 3.0-3.3 (Molex ATS 638190901 rev A) and "production applicator, not hand tool 63819-0901" (its class-2 OD is 1.70-2.30, outside A18/P18/A22); Panduit PN18 strip 5.6 +0.8/-0 (A41543 note 6); PV1 solder ≤ 30 W, ≤ 345 °C, 2-3 s (E-Switch guide).
 - **Real finding:** Molex 19164-0043 step-down (C16 L/N) doesn't say solid wire is OK, and the A14S tails are 14 AWG SOLID. Not approved by the maker. Options: Molex/vendor in writing, or a step-down splice rated solid or stranded. Decide before the cable release.
 - Other OPEN: part numbers for FER10/QC10/QC18/F8_10/R8_10 (C10-C14 relay layout), PP45 strand class, SLD6100 wire range, CWT-9002 gauge and heat tool, PLT1M bundle size and tool, VHR-6N vs NTS-400P page.
