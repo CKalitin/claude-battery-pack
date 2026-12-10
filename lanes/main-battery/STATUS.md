@@ -3,7 +3,7 @@
 Current task: idle; maker rows closed (37 PASS, 3 DEVIATION, 12 BENCH, 0 OPEN); waiting on Chris to pay
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: Chris payments and replies, vendor harness quotes; optional: pick the NTC lead and bumpers (NOT-CHOSEN)
-Last result: makers17 rule rows all closed; README v17 step 0c (rod preload 3.3–5.6 kN) and bench checks in steps 2, 5, 9, 10a
+Last result: 2026-12-10 PCBWay replied (MB-27) with two harness questions; pcb owns the reply in its own issue, pointer posted in MB-27
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
