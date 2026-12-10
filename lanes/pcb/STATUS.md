@@ -5,7 +5,7 @@ Blockers: Chris: click Pay Now (Pay By Others) in the open NextPCB checkout tab 
 Next step: after link exists, draft Zep email (all 3 orders, link, promo question, hand-fit notes), fresh review, put on PCB-22
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 10 Dec 07:55 UTC: NextPCB confirmed flex 3 µin (Gretchen PI GE8254429); PCB-27 closed; checkout set: 7 items $1,533.49, DHL to Burnaby, Pay By Others; my Pay Now click was blocked by the permission check
+Last result: 10 Dec 07:50 UTC: answered Chris on PCB-27 (Zep email after Pay Now click; parts all stocked, 13 BMS lines 4-7 d; arrival ~30 Dec-8 Jan; total should be $1,333.49 with the $200)
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
