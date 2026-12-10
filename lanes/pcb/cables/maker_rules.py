@@ -19,43 +19,56 @@ import make_sheets as m  # noqa: E402
 sys.argv = _argv
 
 PP = "Anderson DS-PP1545 REV 9 (2025-0032)"
+MX = "Molex SD 55560000-SD rev A3 (2021-04-14), sh. 2"
+MXA = "Molex ATS 638190901 rev A (2018-04-24) ⚠️ distributor-hosted copy"
+XHC = "JST XH catalogue (no rev printed, PDF 2025-07-30)"
+VHC = "JST VH catalogue (no rev printed, PDF 2026-01-09)"
+PN = "Panduit drawing A41543 rev 15A (06-15-26), sh. 1"
+BSD = "Molex SD-19164-029 rev B (2024-06-21), table"
 # key -> list of (rule, maker's words, source or None if not read, kind, lo, hi)
 #   kind: "awg" (thickest, thinnest AWG), "od" (min, max insulation OD mm), "cma" (min, max circular mils of all
 #   conductors in the barrel), "note" (no number: verdict given by hand in lo)
 RULES = {
- "MFJ": [("Wire size range", "18-24 AWG (distributor listing)", None, "awg", 18, 24),
-         ("Insulation OD range", "1.30-3.10 mm (distributor listing)", None, "od", 1.30, 3.10),
-         ("Crimp tooling / crimp height", "not read", None, "note", "OPEN", "Molex PS-5556-001 / application tooling spec for 39-00-0038")],
- "XH":  [("Wire size range", "#28-#22 AWG (distributor listing)", None, "awg", 22, 28),
-         ("Insulation OD range", "0.9-1.9 mm (distributor listing)", None, "od", 0.9, 1.9)],
- "VH":  [("Wire size range", "18-22 AWG (DigiKey parameter)", None, "awg", 18, 22),
-         ("Insulation OD range", "1.7-3.0 mm (distributor listing)", None, "od", 1.7, 3.0)],
+ "MFJ": [("Wire size range", "\"18-24\"", MX, "awg", 18, 24),
+         ("Insulation OD range", "\"INS. RANGE ⌀ (1.3-3.1)\"", MX, "od", 1.30, 3.10),
+         ("Crimp tooling / crimp height", "hand tool 63819-0901: crimp height 1.00-1.10 (18 AWG), 0.80-0.90 (22 AWG); strip 3.00-3.30; IPC-620 class 2 needs insulation OD 1.70-2.30 with this tool",
+          MXA + ", pp. 1, 3", "note", "OPEN", "sheets don't yet state crimp height or strip 3.0-3.3; A18 2.75-2.9, P18 2.6-2.95, A22 1.52-1.62 are outside the hand tool's 1.70-2.30, so the vendor must use a production applicator whose spec covers them (ask in the quote)")],
+ "XH":  [("Wire size range", "\"SXH-001T-P0.6 #28 to #22 (0.08 to 0.33) 0.9 to 1.9\"", XHC + ", p. 3", "awg", 22, 28),
+         ("Insulation OD range", "same row: 0.9 to 1.9 mm", XHC + ", p. 3", "od", 0.9, 1.9),
+         ("Contact variant", "SXH-001T-P0.6N is #26-#22, OD 1.3-1.9 (p. 3)", XHC + ", p. 3", "note", "PASS", "sheets name SXH-001T-P0.6 (not -P0.6N); F26 OD 1.2-1.4 would fail the -N variant")],
+ "VH":  [("Wire size range", "\"SVH-21T-P1.1 #22 to #18 (0.33 to 0.83) 1.7 to 3.0\"", VHC + ", p. 2", "awg", 18, 22),
+         ("Insulation OD range", "1.7 to 3.0; \"When using the retainer mountable type housing ... φ 1.7 to φ 2.2\"", VHC + ", p. 2", "od", 1.7, 3.0),
+         ("Housing type", "VHR-6N is the N type; retainer type is VHRR-nN (no 6-way)", VHC + ", p. 2 housing table", "note", "PASS", "VHR-6N, so the 1.7-3.0 range applies, not 1.7-2.2")],
  "PP45": [("Wire size range, 261G2-LPBK", "\"Open 14 to 10 K * 2.1 to 5.3 … 261G2-LPBK\"", PP + ", p. 2 (contact table)", "awg", 10, 14),
           ("Max wire insulation diameter", "\"Max. Wire Insulation Diameter 0.175 in 4.450 mm\"", PP + ", p. 9 (mechanical)", "od", 0, 4.45),
           ("Strand class", "\"K * - For #10 AWG class K stranded wire or smaller. For larger wires use superflex contacts.\"", PP + ", p. 2", "note", "OPEN", "UL3321 10 AWG strand count not chosen (cables C12-C14 PROVISIONAL)")],
  "R4_TE35605": [("Insulation diameter range", "insulation dia 4.32-7.62 (note 2)", "TE customer drawing C-35605 rev F, p. 1, note 2", "note", "PASS", "4 x 2.82 OD wires pack to 2.414 x 2.82 = 6.81 (calculated), inside 7.62"),
-                ("Wire range (total CMA in one barrel)", "12-10 AWG, 5,180-13,100 CMA (TE product page)", None, "cma", 5180, 13100),
+                ("Wire range (total CMA in one barrel)", "\"CIRCULAR MIL AREA: 2.63mm² -6.64mm² (5180-13100)\"", "TE customer drawing C-35605 rev F, sh. 1 title block", "cma", 5180, 13100),
                 ("Wire combinations in one PIDG barrel", "PIDG terminals accept combinations of wire sizes and of solid and stranded wire", "TE 114-2157 rev G (03 May 11), §1", "note", "PASS", "4 x 18 AWG stranded in one barrel")],
  "R4_PN": [("Wire size range", "22-18 AWG", "Panduit drawing A41263 rev 07, p. 1", "awg", 18, 22),
            ("Strip length", "strip 7.1", "Panduit drawing A41263 rev 07, p. 1", "note", "OPEN", "strip not stated on sheet C17 (vendor strips per the terminal)")],
- "R3_PN": [("Wire size range", "22-18 AWG (0.5-1.5 mm2)", None, "awg", 18, 22),
-           ("Insulation OD", "insulation dia <= 3.7", None, "od", 0, 3.7)],
- "R8_PN": [("Wire size range", "22-18 AWG", None, "awg", 18, 22),
-           ("Insulation OD", "max wire insulation 3.7", None, "od", 0, 3.7)],
+ "R3_PN": [("Wire size range", "\"#22-18 AWG [0,5-1,5 mm2] SOLID OR STRANDED COPPER WIRE.\" (note 5A)", PN, "awg", 18, 22),
+           ("Insulation entry", "\"Ø.160 [4,1] MIN REF.\" (no max-insulation line on the drawing; web page 4.1)", PN, "od", 0, 4.1),
+           ("Strip length", "\"WIRE STRIP LENGTH: 7/32\\\" +1/32 -0 [5,6mm +0,8 -0]\" (note 6)", PN, "note", "OPEN", "strip not stated on sheets C03 C17 (vendor strips per the terminal)")],
+ "R8_PN": [("Wire size range", "\"#22-18 AWG [0,5-1,5 mm2] SOLID OR STRANDED COPPER WIRE.\" (note 5A)", PN, "awg", 18, 22),
+           ("Insulation entry", "\"Ø.160 [4,1] MIN REF.\" (web page also lists 3.8 ⚠️; A18 max 2.9 fits both)", PN, "od", 0, 3.8),
+           ("Strip length", "5.6 +0.8/-0 (note 6)", PN, "note", "OPEN", "strip not stated on sheet C02 (vendor strips per the terminal)")],
  "SPL_G": [("Wire combination", "combination chart row '#14 AWG, 1 wire' takes 2-6 x #18 AWG; solid or stranded Cu #18-#12",
             "Panduit customer drawing JN418-212 (N41343BA/08), p. 1", "note", "PASS", "1 x 14 AWG solid + 2 x 18 AWG stranded")],
- "BSD_14": [("Wire size range, 14/16 side", "step down 14/16 to 18/22 AWG (part page)", None, "awg", 14, 16),
-            ("Solid wire accepted", "not read", None, "note", "OPEN", "Molex sales drawing / PS-19902-011-001 (14 AWG solid tail)")],
- "BSD_18": [("Wire size range, 18/22 side", "step down 14/16 to 18/22 AWG (part page)", None, "awg", 18, 22)],
+ "BSD_14": [("Wire size range, B end", "\"191640043 | SBA-631 | ... | 22-18 | 16-14\"", BSD, "awg", 14, 16),
+            ("Max insulation OD", "\"MIWD .195 (4.95)\" (note 5: maximum wire insulation diameter)", BSD, "od", 0, 4.95),
+            ("Solid wire accepted", "not stated in SD-19164-029 rev B, PS-19902-011 or PS-19902-013, or on the part page", BSD, "note", "OPEN", "A14S is 14 AWG SOLID (C16 L and N tails): maker silent, so not approved; get it in writing from Molex/the vendor or move to a splice rated solid")],
+ "BSD_18": [("Wire size range, A end", "\"191640043 | SBA-631 | ... | 22-18 | 16-14\"", BSD, "awg", 18, 22),
+            ("Max insulation OD", "\"MIWD .195 (4.95)\"", BSD, "od", 0, 4.95)],
  "IDC739": [("Wire type", "\"USE 14AWG SOLID COPPER WIRE ONLY\"", "Qualtek drawing 739W-X2/45 (no revision printed, drawn 01-06-15), p. 1", "awg", 14, 14),
             ("Solid conductor", "\"USE 14AWG SOLID COPPER WIRE ONLY\"", "Qualtek drawing 739W-X2/45 (no revision printed, drawn 01-06-15), p. 1", "note", "PASS", "Alpha 541401 14 AWG solid")],
  "SLD6100": [("Solder terminal size", "'Solder terminals 3.5 x 0.8 mm'", "Schurter typ_6100-3 (01.10.2025), p. 4", "note", "PASS", "vendor solders 18 AWG (conductor ~1.2) to a 3.5 x 0.8 lug"),
              ("Wire range", "not published by Schurter", None, "note", "OPEN", "16-20 AWG set by us from the lug and 15 A")],
  "SCREW": [("Wire size range", "\"3C x 14-18 AWG\" (notes 1-2)", "L-com drawing ACPWRC-C13LR_2D rev C (ECO-14374, 03/27/2025), p. 1", "awg", 14, 18)],
  "LUG_PV1": [("Solder lug", "solder lug 2.80 x 0.50, hole 1.15", "E-Switch PV1 datasheet 8.27.2025, p. 2", "note", "PASS", "22 AWG (conductor 0.76) through the 1.15 hole, vendor solders"),
-             ("Soldering conditions", "not read", None, "note", "OPEN", "E-Switch PV1 datasheet soldering section")],
- "PB10": [("Wire size range", "14-10 AWG (TE product page)", None, "awg", 10, 14),
-          ("Insulation range", "not read", None, "note", "OPEN", "TE 62253-2 customer drawing")],
+             ("Soldering conditions", "PV1 datasheet gives none; E-Switch guide: \"soldering irons of 30 watt maximum with a tip temperature of 345°C (650°F) for 2-3 seconds\"", "E-Switch Recommended Soldering Guidelines (PDF 2022-07-26), p. 1 ⚠️ company-wide, not PV1-specific", "note", "OPEN", "sheet C07 doesn't state it yet: add '≤ 30 W iron, ≤ 345 °C, 2-3 s' to LUG_PV1 at the next sheet rev (held while the PCBWay rev U quote is open)")],
+ "PB10": [("Wire size range", "\"WIRE SIZE IS #14-#10 AWG.\" (note 3)", "TE customer drawing C-62253 rev H (27NOV2012)", "awg", 10, 14),
+          ("Insulation range", "\"INSULATION RANGE IS 3.81-5.08 [.150-.200] DIA.\" (note 4)", "TE customer drawing C-62253 rev H (27NOV2012)", "od", 3.81, 5.08)],
  "STRIP95": [("Splice strip length (CWT-9002)", "wire-splice strip 9.5", "TE RPIP-824-00 rev G (26-Jun-18), §4.2.1", "note", "PASS", "strip 9.5 +/-0.5 on sheet C04")],
 }
 # delegated parts that are not a terminal in make_sheets (bought loose)
@@ -66,12 +79,12 @@ LOOSE = [
   "TE RPIP-824-00 rev G (26-Jun-18), p. 1", "Chris's step at pack assembly; tool to be bought or borrowed ⚠️", "OPEN", ""),
  ("C1 CWT-9002", "Strip, overlap, finished joint", "strip 9.5, overlap >= 6.0, solder ring gone and fillet >= 4.5 visible",
   "TE RPIP-824-00 rev G (26-Jun-18), §4.2", "C04 ends stripped 9.5 and tinned by the vendor; overlap and fillet are inspection steps at assembly", "PASS", "make_sheets.py:STRIP95"),
- ("C5 PLT1M-C", "Max bundle diameter", "0.87 in (22.1 mm) (DigiKey parameter)", None, "largest modelled bundle not measured ⚠️", "OPEN", ""),
- ("C5 PLT1M-C", "Installation tool and tension", "not read", None, "hand tightened, flush cut ⚠️", "OPEN", ""),
- ("P25 Mini-Fit Jr 39-01-2020/2040/2060", "Mating half, polarisation, latch", "not read", None, "mates the BMS Mini-Fit Jr headers (header side: bms/design/layout-guidelines.md §13)", "OPEN", ""),
- ("P25 JST XHP-2 / XHP-3", "Mating half", "not read", None, "XHP-2 to the BMS fan/aux header, XHP-3 to the fan (C06, C09)", "OPEN", ""),
- ("P25 JST VHR-6N", "Mating half", "NTS-400P CN500 takes VHR + SVH-21T-P1.1", "MEAN WELL NTS-400P-SPEC 2026-03-26, p. ⚠️", "C16 to the inverter CN500", "OPEN", ""),
- ("P25 Anderson 1327 / 1327G6 (PP45)", "Mating (genderless, same-colour pair) and contact retention", "not read", None, "C13 red, C14 black to the charger/inverter PP45 pair", "OPEN", ""),
+ ("C5 PLT1M-C", "Max bundle diameter", "\"PLT1M ... .87 (22)\"", "Panduit PLT series drawing W10001CA rev 36A (10.02.24)", "largest modelled bundle not measured ⚠️", "OPEN", ""),
+ ("C5 PLT1M-C", "Installation tool and tension", "tools GTS-E, GS2B-E, PTS, PPTS, STS2; GTS-E dial 1-3 for 2.5 mm-wide ties", "Panduit PLT1M-M datasheet; GTS-E instructions PA27725A01 rev 03 (9-2017), chart A-B", "hand tightened, flush cut: no tension control ⚠️ use GTS-E at 1-3 at pack assembly", "OPEN", ""),
+ ("P25 Mini-Fit Jr 39-01-2020/2040/2060", "Mating half, terminals, live mating", "\"PART MATES WITH MOLEX PLUG #5559,#172762-0*** AND HEADERS #5566, #5569.\" (note 5); \"FEMALE TERMINAL #5556\" (note 6); \"NOT TO BE MATED OR UNMATED WHILE CIRCUITS ARE LIVE\" (note 8)", "Molex SD-5557-003 rev K1 (2024-03-04)", "BMS J202-J208 are 5569 headers (Molex 55690002-SD, layout-guidelines.md); in the mates-with list; 39-00-0038 is a 5556 terminal; plugged with the pack off (assembly order)", "PASS", ""),
+ ("P25 JST XHP-2 / XHP-3", "Mating half", "XHP-2/-3 housings and B2B/B3B-XH-A headers in one series table (no explicit mates-with sentence)", XHC + ", pp. 4-5", "XHP-2 to the BMS fan/aux header, XHP-3 to the fan (C06, C09)", "PASS", ""),
+ ("P25 JST VHR-6N", "Mating half", "NTS-400P CN500 takes VHR + SVH-21T-P1.1; VH catalogue lists VHR-6N with B6P-VH", "MEAN WELL NTS-400P-SPEC 2026-03-26, p. ⚠️; " + VHC + ", pp. 2-3", "C16 to the inverter CN500", "OPEN", ""),
+ ("P25 Anderson 1327 / 1327G6 (PP45)", "Mating and contact retention", "standard housings \"Will not mate with finger proof housings\"; \"Min. Contact / Spring Retention Force | 20 | 90\" (lbf | N); contact \"snaps over the end of the retaining spring ... Tug slightly\"", "Anderson DS-PP1545 rev 12 (2026-0059); assembly sheet 1S1072 REV 14, p. 2", "C13 red, C14 black: standard 1327/1327G6 both sides (not FP); tug test on each contact at the vendor", "PASS", ""),
  ("P24", "Vendor wire, lugs, heat shrink", "MPNs not chosen for C10-C14 (FER10, PB10, QC10, F8_10, R8_10)", None, "cables C10-C14 BLOCKED / PROVISIONAL", "OPEN", ""),
 ]
 NOT_CHOSEN = ("FER10", "QC10", "QC18", "F8_10", "R8_10")

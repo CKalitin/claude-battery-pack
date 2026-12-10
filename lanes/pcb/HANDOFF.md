@@ -21,7 +21,7 @@ Open threads (`issue list --agent pcb`):
 3. **PCB-29 `you`:** Eight Amps packet (/home/claude/pcb-work/eightamps/claude-battery-pack.zip, email.txt to orders@eightamps.com) waits for "Send". On Send: email.txt word for word with the zip, post "sent".
 4. Older `wait`/`review`: PCB-25 (lint flags a 6 Dec post; can't edit, ignore), PCB-18, PCB-21, PCB-16, PCB-7, PCB-14.
 
-Helpers: pcb-makerrules-fetch (sonnet, 10 Dec): reads maker PDFs for the 35 OPEN harness maker-rules rows into /home/claude/pcb-work/makers/reads.md; then pcb moves rows into cables/maker_rules.py RULES with doc/rev/page. Ends when reads.md is done. Background jobs: none. Browser tabs: none open by pcb (the old session's waitPayment tab 1981153901 may still be open; it's not ours to close). Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"); recreate at session start.
+Helpers: none (pcb-makerrules-fetch finished 10 Dec).
 Files sent to Chris in the last day: nextpcb-group-GE8255116.png (PCB-22); checkout-paynow.jpg (PCB-22); claude-battery-pack.zip (PCB-29).
 Gotchas learned 10 Dec: reloading NextPCB's waitPayment URL gives "Invalid params"; the Pay-by-Others link sits in a read-only textbox on nextpcb.com/order/payment?group_id=… that read_page/JS won't expose (JS output with query strings is blocked), so read it visually and verify by loading it plus a fake-key control.
 
@@ -123,3 +123,9 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
   - `skills/pcb-design/scripts/decap_sweep.py`: every cap to the nearest IC pin on its net;
   - `layout_guidelines_gate.py`: standalone version of step L.
 - **main-battery** has the J601 USB-C recess (bench-only, lid off) and the J203/J204/J206 B+ plug order in its v17 README.
+
+## Harness maker-rules pass (10 Dec, fresh session #2)
+- Helper pcb-makerrules-fetch (sonnet) read the makers' PDFs: notes in /home/claude/pcb-work/makers/reads.md, PDFs in dl/ (outside the repo). pcb moved them into cables/maker_rules.py RULES: 54 rows, 36 PASS, 0 FAIL, 18 OPEN (was 48 / 13 / 35).
+- **Next sheet rev (hold until the PCBWay rev U quote, PCB-30, is in, so the quoted files don't change):** add to the sheets: Mini-Fit 39-00-0038 crimp height 1.00-1.10 (18 AWG) / 0.80-0.90 (22 AWG), strip 3.0-3.3 (Molex ATS 638190901 rev A) and "production applicator, not hand tool 63819-0901" (its class-2 OD is 1.70-2.30, outside A18/P18/A22); Panduit PN18 strip 5.6 +0.8/-0 (A41543 note 6); PV1 solder ≤ 30 W, ≤ 345 °C, 2-3 s (E-Switch guide).
+- **Real finding:** Molex 19164-0043 step-down (C16 L/N) doesn't say solid wire is OK, and the A14S tails are 14 AWG SOLID. Not approved by the maker. Options: Molex/vendor in writing, or a step-down splice rated solid or stranded. Decide before the cable release.
+- Other OPEN: part numbers for FER10/QC10/QC18/F8_10/R8_10 (C10-C14 relay layout), PP45 strand class, SLD6100 wire range, CWT-9002 gauge and heat tool, PLT1M bundle size and tool, VHR-6N vs NTS-400P page.
