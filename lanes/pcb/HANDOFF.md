@@ -26,7 +26,8 @@ Open threads (`issue list --agent pcb`):
 4. Older `wait`/`review`: PCB-25 (lint flags a 6 Dec post; can't edit, ignore), PCB-18, PCB-21, PCB-16, PCB-7, PCB-14.
 
 Helpers: none (pcb-makerrules-fetch finished 10 Dec).
-Files sent to Chris in the last day: nextpcb-group-GE8255116.png (PCB-22); checkout-paynow.jpg (PCB-22); claude-battery-pack.zip (PCB-29).
+Files sent to Chris 10 Dec ~20:06 UTC: renders/hero/led_revc_{hero,back,top}.jpg (LED REV C, black mask; run_led_revc.sh adds a render-only stack-up because REV C's board has none) on PCB-16.
+Files sent to Chris in the last day (older): nextpcb-group-GE8255116.png (PCB-22); checkout-paynow.jpg (PCB-22); claude-battery-pack.zip (PCB-29).
 Gotchas learned 10 Dec: reloading NextPCB's waitPayment URL gives "Invalid params"; the Pay-by-Others link sits in a read-only textbox on nextpcb.com/order/payment?group_id=… that read_page/JS won't expose (JS output with query strings is blocked), so read it visually and verify by loading it plus a fake-key control.
 
 Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com OR from:zep OR from:eightamps.com) newer_than:1h -from:news@mail.nextpcb.com`. Read Gretchen's mail, but never reply or draft to her. The PCBWay cable quote (service09, 9 Dec) belongs to main-battery (MB-18).
