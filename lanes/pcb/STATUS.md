@@ -5,7 +5,7 @@ Blockers: Chris: send the NextPCB flex follow-up (PCB-27)? OK to send Eight Amps
 Next step: on Send, reply in the support thread; keep checking the cart each checkpoint; then PCB-22 checkout for Zep
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 10 Dec 01:05 UTC: flex still Under Review; reviewed support follow-up put on PCB-27 for Chris
+Last result: 10 Dec 01:20 UTC: NextPCB 01:08 email (same hold notice) answered on PCB-27; reviewed reply draft on the card for Chris
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
