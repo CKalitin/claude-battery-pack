@@ -1,4 +1,12 @@
-# main-battery handoff (written 2026-12-07 before a fresh restart)
+# main-battery handoff (latest entry 2026-12-10)
+
+## 2026-12-10, before fresh restart #7 — READ FIRST
+- **Doing:** nothing active; idle. The maker rows are finished (see the 9 Dec ~20:20 entry below).
+- **New 10 Dec:** PCBWay (Taylor, service09@pcbway.com) replied on 9 Dec 11:50 UTC in the thread "Re : Quote request: 8 cable assemblies, 5 sets". Two questions: cable assemblies only, with no PCBA (yes), and whether 1.57 mm is the strip length (no: it is the Alpha 3051 22 AWG wire OD). **pcb owns the reply** in a new pcb issue (Chris asked pcb on 10 Dec). Chris approves the draft word for word there. I posted a pointer in MB-27 and changed its summary. MB-27 stays on wait for the quote. pcb will post its issue ID in MB-27, or send it to me to post. No NextPCB harness quote yet (MB-18).
+- **Exact next step:** none of my own. Answer Chris's replies and payments (MB-30, MB-31, MB-32, MB-33) and vendor quotes (MB-18, MB-27). Optional, low priority: pick the box-air NTC lead and the bumpers (both NOT-CHOSEN in makers17).
+- **Session crons to recreate:** only the inverter cut-off one-shot (this session's ID was d6745497), `3 0 16 12 *`, with this prompt: "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking. If delivery by 20 Dec isn't confirmed, re-check DigiKey and post the 250 W choice in MB-6."
+- **Helpers, jobs, watchers:** none.
+- **Files sent to Chris in the last day:** none.
 
 - **2026-12-08:** Chris asked in MB-31 "Is the design fully locked?". Answered no: the cut parts are unchanged since the 4 Dec release, but these OPEN maker rows could change a cut part: Blue Sea hole (Ø10.3 vs 12.0), SB175 housing mounting and mating, Würth/Essentra thread lengths, plus the flex-tap head CAD re-check. **Done the same day (ops said not to wait for Wednesday):** a Sonnet helper read the Blue Sea and Anderson 1S6498 sources. Rows PASS, no cut change (52f19bd). MB-31 was posted 'Locked for cutting' and set back to review. Extracts are in docs/reviews/maker-docs-extracts-2026-12-08.md. 30 OPEN rows remain (Würth/Essentra included; those pages blocked even in Chrome: 403/404).
 
