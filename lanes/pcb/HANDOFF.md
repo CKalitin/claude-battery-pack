@@ -11,6 +11,8 @@
 - "Edit": change, reask, send on OK.
 - After Zep pays: orders move to production; watch mail; lead 11-16 working days plus DHL 3-5 d, ≈ 30 Dec-8 Jan.
 
+**Payment link (10 Dec 15:24 UTC):** Gretchen mailed a NEW payment-sharing link for group 921616, 'valid for 24 hours only' (to ~15:24 UTC 11 Dec). zep11.txt now carries it; the old-link draft is zep11-oldlink.txt (both mode 600). Both loaded fine 10 Dec 15:35 (fake key = 'Operation failed'; check script /home/claude/pcb-work/tmp/chk.py). Before sending: reload; if expired, ask support@nextpcb.com for a fresh link first. Posted on PCB-22.
+
 **NextPCB package:** Group **GE8255116** (group_id 921616), all 7 items, US $1,533.49 (items $1,495.61 + DHL $37.88 to Chris's Burnaby address), payment method Pay By Others, Awaiting Payment. Chris clicked Pay Now and Pay By Others himself. Link verified live (opens GE8255116; a fake key gives "Operation failed"). Page: nextpcb.com/order/orderPacket?status=unfinished_payment. Items: flex P-E115379ASA14 $222.82; BMS P-ASA16/T-AA11/B-AA11 $680.56; LED P-ASA17/T-AA12/B-AA12 $592.23.
 - Chris 10 Dec on the Zep draft: "Zep is not the one to ask for assembly things, those final notes need to go elsewhere" and "Gretchen is someone else likely who doesn't know Zep". So zep11.txt is sponsorship only (no Gretchen, no -$200, no notes, no expedite); notes, 13 BOM answers and the expedite question went to the support mail draft. Old combined draft: zep11-full-backup.txt.
 - The hand-fit parts (BMS J202-J208, F201/F202 clips, K1101, Q1001/2, Q1101/2; LED J1, F1) are not in NextPCB's quoted BOMs.
