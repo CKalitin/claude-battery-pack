@@ -2,9 +2,9 @@
 
 Current task: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30); fallback: harness maker-rules OPEN rows
 Blockers: Chris: Send both NextPCB emails (Zep link; support production notes) (PCB-22); OK to send Eight Amps the packet (PCB-29)
-Next step: on Chris "Send both" (PCB-22) send zep11.txt and nextpcb-support-notes.txt; on "Send" (PCB-29) send Eight Amps packet; post PCBWay quote on PCB-30 and MB-27
+Next step: on Chris's answers send PCB-22 / PCB-29; fallback: pick a maker-rated joint for C16 L/N 14 AWG solid + 18 AWG (WAGO 221-412 first; HANDOFF)
 
-Last result: 10 Dec 14:14 UTC: harness maker-rules 54 rows, 35 PASS, 0 FAIL, 19 OPEN (was 35 OPEN); found the 19164-0043 step-down isn't rated for the 14 AWG solid tails (C16)
+Last result: 10 Dec 14:36 UTC: maker-rules 35 PASS, 0 FAIL, 19 OPEN; Panduit JN418/JN218 charts read: neither takes 1 x 14 solid + 1 x 18, so C16 L/N still need a rated joint
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
