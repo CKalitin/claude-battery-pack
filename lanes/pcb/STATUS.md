@@ -5,7 +5,7 @@ Blockers: Chris: OK to send Eight Amps the packet (PCB-29); NextPCB: finishing t
 Next step: check flex each checkpoint; when Waiting for Payment, verify every row (RA, 0.2 mm, yellow, 3 µin, FR4 0.2 and PI 0.175 stiffeners, laser) then PCB-22
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 10 Dec 02:30 UTC: flex ASA14 still Under Review at $173.23 (NextPCB mid-edit); no new mail
+Last result: 10 Dec 03:00 UTC: flex ASA14 now 0.2 mm, $251.51, still Under Review (NextPCB editing); posted on PCB-27
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
