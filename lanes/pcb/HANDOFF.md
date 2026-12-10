@@ -26,7 +26,7 @@ Files sent to Chris in the last day: nextpcb-group-GE8255116.png (PCB-22); check
 Gotchas learned 10 Dec: reloading NextPCB's waitPayment URL gives "Invalid params"; the Pay-by-Others link sits in a read-only textbox on nextpcb.com/order/payment?group_id=… that read_page/JS won't expose (JS output with query strings is blocked), so read it visually and verify by loading it plus a fake-key control.
 
 Mail watch (each checkpoint): `(from:nextpcb.com OR from:pcbway.com OR from:zep OR from:eightamps.com) newer_than:1h -from:news@mail.nextpcb.com`. Read Gretchen's mail, but never reply or draft to her. The PCBWay cable quote (service09, 9 Dec) belongs to main-battery (MB-18).
-Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate it at session start (recreated 9 Dec 21:05 UTC). No helpers, no background jobs, no open browser tabs.
+Session cron: `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"). Recreate it at session start (recreated 10 Dec ~12:10 UTC after fresh restart). No helpers, no background jobs, no open browser tabs.
 Files sent to Chris in the last day: claude-battery-pack.zip on PCB-29.
 
 NextPCB gotchas learned 8–9 Dec:
