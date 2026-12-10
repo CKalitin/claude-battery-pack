@@ -2,7 +2,7 @@
 
 Current task: NextPCB payment of all 3 boards via Zep Pay by Others (PCB-22); Eight Amps packet waits for Chris (PCB-29)
 Blockers: Chris: click Pay Now (Pay By Others) in the open NextPCB checkout tab or reply "click it" (PCB-22); OK to send Eight Amps the packet (PCB-29)
-Next step: after link exists, draft Zep email (all 3 orders, link, promo question, hand-fit notes), fresh review, put on PCB-22
+Next step: when Chris clicks Pay Now, read the link, fill zep11.txt, ask on PCB-22, send on OK
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
 Last result: 10 Dec 07:50 UTC: answered Chris on PCB-27 (Zep email after Pay Now click; parts all stocked, 13 BMS lines 4-7 d; arrival ~30 Dec-8 Jan; total should be $1,333.49 with the $200)
