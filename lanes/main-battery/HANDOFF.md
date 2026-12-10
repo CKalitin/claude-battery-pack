@@ -3,6 +3,7 @@
 ## 2026-12-10 12:05 UTC, fresh session #8
 - Cron recreated: inverter cut-off one-shot, ID **6720628f**, `3 0 16 12 *` (UTC), same prompt as below.
 - pcb sent the PCBWay reply on 10 Dec 01:01 (PCB-30). MB-27 waits on the quote. Gmail at 12:05 UTC: no harness quote from PCBWay or NextPCB. The NextPCB mails (P-E115379ASA14, ENIG change, file review) are pcb's board order, not mine.
+- pcb asked (12:10 UTC) whether WAGO 221-412s fit at the C16 L/N joints in place of the Molex 19164-0043 (14 AWG solid tails). OK sent, with the free envelope; recorded in docs/lid-parts.md. Update M3′ there when pcb's C16 sheet revision lands.
 - Next step: unchanged (Chris's payments MB-30..33, harness quotes MB-18/MB-27).
 
 ## 2026-12-10, before fresh restart #7 — READ FIRST
