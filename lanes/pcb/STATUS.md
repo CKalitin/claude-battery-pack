@@ -3,7 +3,7 @@
 Current task: NextPCB package GE8255116 to Zep (PCB-22), PCBWay harness quote (PCB-30), Eight Amps packet (PCB-29)
 Blockers: Chris: Send both NextPCB emails (Zep link; support production notes) (PCB-22); OK to send Eight Amps the packet (PCB-29)
 Next step: on Chris "Send both" (PCB-22): send zep11.txt as reply to Zep msg 1a254f51fed0de89 and nextpcb-support-notes.txt to support@nextpcb.com; post PCBWay harness quote on PCB-30 and MB-27 when it comes
-Idle-ok: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30); checked 10 Dec 09:07 UTC
+Idle-ok: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30); checked 10 Dec 10:07 UTC
 
 Last result: 10 Dec: PCBWay harness reply sent (PCB-30 wait); PCB-22 Zep email split per Chris (sponsorship only), support notes email drafted
 ## Notes
