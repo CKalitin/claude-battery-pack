@@ -5,7 +5,7 @@ Blockers: Chris: OK to send Luke (Eight Amps) the quote packet (PCB-29); NextPCB
 Next step: recheck flex ASA14 at 00:00 and 00:30 UTC; if not cleared by ~01:00 UTC, post a support follow-up draft on PCB-27 for Chris; act on PCB-29 if he answers
 Idle-ok: waiting on NextPCB flex re-review (PCB-27) and Chris (PCB-29)
 
-Last result: 10 Dec 00:00 UTC: flex ASA14 still Under Review at NextPCB; no new mail
+Last result: 10 Dec 00:30 UTC: flex ASA14 still Under Review; support follow-up drafted (pcb-work/tmp/nextpcb-flex-followup.txt), goes on PCB-27 at 01:00 if still pending
 
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
