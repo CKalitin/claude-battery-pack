@@ -1,4 +1,31 @@
-# pcb handoff (updated 2026-12-10 ~11:40 UTC before a fresh restart)
+# pcb handoff (updated 2026-12-11 ~08:55 UTC before a fresh restart)
+
+## NOW (11 Dec ~08:55 UTC; this block wins over everything below)
+**Rule (Chris 10 Dec, PCB-27): never click Pay / Pay Now / Pay By Others / Place order / Checkout or any pay-type button, even at $0. Post exactly what Chris clicks.** Zep (NextPCB sponsor) pays the boards. Never reply or draft to Gretchen (Chris's rule), but read her mail. Zep drafts are Chris-only sends (ops 11 Dec).
+
+**What I'm doing:** waiting on Chris for PCB-22 (`you`, reasked ~08:45 UTC, reviewed by pcb-PCB-22-review).
+- NextPCB re-issued the order as package **GE8266581, US $1,190.60** (subtotal 1,496.02, DHL 37.88, PayPal fee 56.70, −400 two assembly promos). Gretchen's mail 07:52 UTC (msg 1a2641712c54ecb9, thread 1a261543cdde7404 = our support-notes thread). PI and BOMs are in /home/claude/pcb-work/nextpcb/GE8266581/. Production notes applied; C302/C303 = Samsung CL31B475KBHNNNE; lead 12-17 wd ("can meet before 30 Dec"); free DFA pre-review offered (−1 day); SMT rush surcharge billed after payment. The new PI's ship-to is BLANK: Chris must pick the Burnaby address at checkout.
+- Zep holds the OLD GE8255116 link ($1,533.49, expires ~15:24 UTC 11 Dec), emailed 10 Dec 19:10 UTC (msg 1a26154326769468, thread 1a20d2fd269afcf8).
+- **Exact next step, on Chris's PCB-22 answer:**
+  - "Send": after Chris has clicked Pay Now → Burnaby address → Pay By Others on GE8266581, open nextpcb.com/order/payment?group_id=<new id>, read the Pay-by-Others link visually (read_page/JS won't expose it), check it with /home/claude/pcb-work/tmp/chk.py (real link vs fake key), put it into /home/claude/pcb-work/tmp/zep12.txt, and reply to Zep msg 1a26154326769468 word for word. Then `issue decided PCB-22 --quote …`, post "sent", state wait. Then draft a short support@nextpcb.com mail accepting the free DFA pre-review and show it to Chris first.
+  - "Hold note only": send zep12.txt now with the link sentence changed to "I'll send the new link shortly" (only on Chris's word).
+  - "Keep old" / "Edit": do as he says.
+  - If Zep paid the old package: ask NextPCB support to refund or credit the difference; tell Chris on PCB-22.
+- PCB-29 `you`: Eight Amps packet (/home/claude/pcb-work/eightamps/claude-battery-pack.zip; email.txt to orders@eightamps.com) waits for his "Send".
+- PCB-30 `wait`: PCBWay harness quote (Taylor, works 01:00-10:00 UTC weekdays). When it comes, post it on PCB-30 AND MB-27, set PCB-30 to review.
+- PCB-16 `review`: LED REV C renders (black mask) posted 10 Dec; LED count answered on 11 Dec (617 = 596 matrix + 21 charge slot; the gaps spell WE / WILL / WIN, plus screw tabs and J1).
+- Older wait/review: PCB-25, PCB-18, PCB-21, PCB-7, PCB-14 (unchanged).
+
+**Harness backlog (fallback work):** maker_rules.py is at 57 rows, 38 PASS, 0 FAIL, 19 OPEN. The C16 L/N joint is now WAGO 221-412; main-battery confirmed the lid fit (details below). **The next sheet rev in make_sheets.py waits until the PCBWay rev U quote (PCB-30) is in.** It brings: WAGO 221-412 on C16 in place of BSD_14/BSD_18 (stay out of y < 42; levers closed; tied to the A2 bundle); Mini-Fit crimp height 1.00-1.10 / 0.80-0.90 and strip 3.0-3.3, production applicator; Panduit PN18 strip 5.6; PV1 solder ≤ 345 °C 2-3 s. Then tell main-battery so it updates docs/lid-parts.md M3′.
+
+**Renders:** renders/hero/script/run_led_revc.sh renders LED REV C (it adds a render-only black stack-up, since REV C's board has none). New render rules (Chris 11 Dec, in ~/.claude/CLAUDE.md): no labels on hidden parts, no wireframe; short leader lines that don't cross; a per-pixel depth buffer, zoom-checked.
+
+**Crons/helpers/jobs:** session cron `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"): recreate at session start. Helpers: none (pcb-makerrules-fetch and pcb-PCB-22-review are shut down). Background jobs: none. Browser tabs opened by pcb: none.
+**Mail watch each checkpoint:** `(from:nextpcb.com OR from:pcbway.com OR from:zep OR from:eightamps.com OR from:canadiancircuits OR from:bittele) newer_than:1h -from:news@mail.nextpcb.com`.
+**Files sent to Chris in the last day:** renders/hero/led_revc_{hero,back,top}.jpg (PCB-16).
+**Gretchen WhatsApp (11 Dec ~01:00 UTC):** she has Chris's phone from the DHL ship-to on GE8255116 (pcb filled it from contact.env on 10 Dec). Explained to Chris; no reply to her.
+
+## OLDER (10 Dec and before)
 
 ## CURRENT STATE (10 Dec ~11:40 UTC; this block wins over anything older below)
 **Rule (Chris 10 Dec, PCB-27): never click Pay / Pay Now / Pay By Others / Place order / Checkout / Submit or any pay-type button, even at $0. Post exactly what Chris clicks.** Zep (NextPCB sponsor) pays the boards; Chris pays nothing.
