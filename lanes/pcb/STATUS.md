@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: NextPCB re-issued the board order as GE8266581 (US $1,190.60); Zep's link needs replacing (PCB-22); Eight Amps packet (PCB-29); PCBWay harness quote (PCB-30)
-Blockers: Chris: pick christopher.kalitin@gmail.com in NextPCB's Google sign-in popup on host Chromium (PCB-22; the email login needs a CAPTCHA); OK to send Eight Amps the packet (PCB-29)
-Next step: once signed in, click Pay Now → Burnaby address → Pay By Others on GE8266581 (Chris OK'd 11 Dec), read the link, show Chris zep12.txt with it, then send
+Blockers: Chris: say Send on PCB-22 (Zep email with the new GE8266581 link, posted word for word); OK to send Eight Amps the packet (PCB-29)
+Next step: on 'Send', reply to Zep msg 1a26154326769468 with /home/claude/pcb-work/tmp/zep12.txt word for word, then draft the DFA pre-review acceptance for support@nextpcb.com
 
-Last result: 11 Dec 19:31 UTC checkpoint: NextPCB still on the login page (no Google popup click yet); no vendor mail
+Last result: 11 Dec ~19:50 UTC: NextPCB signed in (Chris's popup click); Pay By Others link for GE8266581 made and tested (group_id 923026, \$1,133.90 before fee); old GE8255116 gone, unpaid; final Zep draft on PCB-22
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
