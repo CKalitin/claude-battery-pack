@@ -1,5 +1,11 @@
 # main-battery handoff (latest entry 2026-12-11)
 
+## 2026-12-11 12:05 UTC, fresh session #9
+- Cron recreated: inverter cut-off one-shot, ID **67810fb2**, `3 0 16 12 *` (UTC), same prompt as below.
+- MB-38 was closed by Chris (10 Dec 20:03). Open for him: MB-37, MB-31, MB-32, MB-30, MB-33, MB-24 (review); MB-18, MB-27, MB-28, MB-29 (wait).
+- Gmail 12:05 UTC: no harness quote from PCBWay or NextPCB. **Docan (Amy) wrote 11 Dec 01:00 UTC: cells delivered (Bellingham), asks Chris to confirm condition.** Not replied (speaking for Chris). Posted in MB-37.
+- Next step: unchanged (Chris payments MB-30..33, harness quotes MB-18/MB-27, pcb's C16 revision → M3′ in docs/lid-parts.md).
+
 ## 2026-12-11 ~11:40 UTC, before fresh restart #9 — READ FIRST
 - **Doing:** nothing active; idle-ok (ops: "Then you're idle-ok").
 - **Exact next step:** none of my own. Answer Chris on MB-37 / MB-38 (both review) and his payments MB-30, MB-31 (SCS USD 1,903.55), MB-32, MB-33; vendor harness quotes MB-18 (NextPCB) and MB-27 (PCBWay; pcb answered their questions in PCB-30).
