@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: NextPCB re-issued the board order as GE8266581 (US $1,190.60); Zep's link needs replacing (PCB-22); Eight Amps packet (PCB-29); PCBWay harness quote (PCB-30)
-Blockers: Chris: say Send on PCB-22 (Zep email with the new GE8266581 link, posted word for word); OK to send Eight Amps the packet (PCB-29)
-Next step: on 'Send', reply to Zep msg 1a26154326769468 with /home/claude/pcb-work/tmp/zep12.txt word for word, then draft the DFA pre-review acceptance for support@nextpcb.com
+Current task: boards at NextPCB (GE8266581): Zep has the new link (PCB-22); DFA pre-review email (PCB-31); Eight Amps packet (PCB-29); PCBWay harness quote (PCB-30)
+Blockers: Chris: Send/Skip the DFA pre-review email to NextPCB support (PCB-31); OK to send Eight Amps the packet (PCB-29)
+Next step: watch for Zep's payment of GE8266581 (link may expire ~19:45 UTC 12 Dec); on PCB-31 Send, email support-dfa.txt to support@nextpcb.com
 
-Last result: 11 Dec ~20:00 UTC: Zep draft reworded per Chris (expired link and sponsorship ask first), posted on PCB-22 for Send
+Last result: 11 Dec ~20:10 UTC: new GE8266581 link sent to Zep (Chris: Send); PCB-22 → wait; PCB-31 opened (DFA pre-review email)
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
