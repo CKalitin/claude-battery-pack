@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: idle; MB-37 border answer and MB-38 connector renders in review for Chris
+Current task: idle; MB-37 border answer in review for Chris (cells delivered to Bellingham 11 Dec)
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: Chris payments and replies, vendor harness quotes; inverter cut-off check 16 Dec 00:03 UTC; optional: NTC lead and bumpers
-Last result: 2026-12-11 MB-38 renders to the new label rules; J6 label "relay and AC sense" (5486be54); HANDOFF written for fresh restart
+Last result: 2026-12-11 12:05 fresh session #9; cron 67810fb2 set; Docan reports cells delivered (posted in MB-37)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
