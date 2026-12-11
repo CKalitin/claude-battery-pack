@@ -1,6 +1,8 @@
-# pcb handoff (updated 2026-12-11 ~08:55 UTC before a fresh restart)
+# pcb handoff (updated 2026-12-11 ~12:10 UTC before a fresh restart)
 
-## NOW (11 Dec ~08:55 UTC; this block wins over everything below)
+## NOW (11 Dec ~12:10 UTC; this block wins over everything below)
+**Session 11 Dec 08:13-12:05 UTC (checkpoints only, nothing changed):** no Chris reply on PCB-22 or PCB-29; no vendor mail after Gretchen 07:52 UTC; PCBWay (Taylor) ended her Friday day with no harness quote, so PCB-30 likely Mon 14 Dec. Zep's OLD GE8255116 link expires ~15:24 UTC 11 Dec: if Chris answers PCB-22 after that, the new GE8266581 Pay-by-Others link is the only one to send (old one dead). issue lint flags an old 6 Dec post on PCB-25 (unbroken text); left as is.
+
 **Rule (Chris 10 Dec, PCB-27): never click Pay / Pay Now / Pay By Others / Place order / Checkout or any pay-type button, even at $0. Post exactly what Chris clicks.** Zep (NextPCB sponsor) pays the boards. Never reply or draft to Gretchen (Chris's rule), but read her mail. Zep drafts are Chris-only sends (ops 11 Dec).
 
 **What I'm doing:** waiting on Chris for PCB-22 (`you`, reasked ~08:45 UTC, reviewed by pcb-PCB-22-review).
