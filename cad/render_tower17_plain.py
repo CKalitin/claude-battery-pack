@@ -50,13 +50,20 @@ LABELS = [
     ("module_endplates", "Module end plate"), ("fuseholder_bplus", "B+ 5 A inline fuse"), ("fuseholder_load", "LOAD+ 2 A inline fuse"),
     ("w_p3", "Inverter DC"), ("w_p1b", "Charger + (via relay)"), ("w_a1", "AC in (mains)"), ("w_h3_coil", "GV14 coil leads"),
     ("w_h1", "Shunt harness"), ("w_h4_led", "LED link"), ("w_h7", "Antenna coax"), ("w_a3_pe_in", "PE bond"),
+    # connectors (conn views, 2026-12-11)
+    ("bms_hdr_j1", "J1 flex FPC (Hirose FH12)"), ("plug_j2", "J2 shunt (Mini-Fit 2x4)"), ("plug_j3", "J3 B+ / LOAD+ / GND (2x3)"),
+    ("plug_j4", "J4 GV14 coil (2x1)"), ("plug_j5", "J5 LED link (2x2)"), ("plug_j6", "J6 relay + AC sense (2x3)"), ("plug_j7", "J7 inverter remote (CN301)"),
+    ("plug_j8", "J8 wake button (2x1)"), ("bms_usbc", "J10 USB-C (bench only)"), ("plug_c13", "C13 into charger AC inlet"),
+    ("plug_cn500", "Inverter CN500 (AC out)"), ("plug_cn100", "Inverter CN100 (fan)"), ("plug_cn301", "Inverter CN301 (remote)"),
+    ("plug_pp45", "Inverter DC (PP45)"), ("plug_relay", "Charger relay FASTONs"), ("plug_led", "LED board J1"),
+    ("shunt_pcb", "Tesla shunt connector"), ("term_chg_tb", "Charger DC terminals"), ("antenna", "Wi-Fi antenna"),
 ]
 
 def mat(n):
     k = max((k for k in MAT if n.startswith(k)), key=len, default=None)
     return MAT.get(k, ("#888888", 0.2, 1))
 
-def place_labels(im, d, anchors):
+def place_labels(im, d, anchors, split_centre=False, force_right=()):
     """Callouts in left/right margin columns, leader line to the part, no overlaps."""
     from PIL import ImageFont
     try:
@@ -65,9 +72,9 @@ def place_labels(im, d, anchors):
         ft = ImageFont.load_default()
     W, H = im.size
     top, bot, gap = 330, H - 40, 76
-    xs = sorted(a[1] for a in anchors); mid = xs[len(xs) // 2] if len(anchors) > 3 else W / 2
-    left = sorted([a for a in anchors if a[1] < mid], key=lambda a: a[2])
-    right = sorted([a for a in anchors if a[1] >= mid], key=lambda a: a[2])
+    xs = sorted(a[1] for a in anchors); mid = xs[len(xs) // 2] if len(anchors) > 3 and not split_centre else W / 2   # split_centre: each label on its own half (conn views)
+    left = sorted([a for a in anchors if a[1] < mid and a[0] not in force_right], key=lambda a: a[2])
+    right = sorted([a for a in anchors if a[1] >= mid or a[0] in force_right], key=lambda a: a[2])
     def column(items):
         n = len(items)
         if not n:
@@ -134,7 +141,7 @@ def load(folder="stl"):
     return {os.path.basename(f)[:-4]: pv.read(f) for f in glob.glob(os.path.join(OUT, folder, "*.stl"))}
 
 def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), size=(1920, 1440), zoom=1.0, clip=None,
-         focal=(-10, 0, 165), dist=750, edges=True, labels=True):
+         focal=(-10, 0, 165), dist=750, edges=True, labels=True, split_centre=False, force_right=()):
     p = pv.Plotter(off_screen=True, window_size=size)
     p.set_background("#141416", top="#3A3A40")
     p.enable_anti_aliasing("ssaa")
@@ -217,7 +224,7 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
         f1 = f2 = ImageFont.load_default()
     d.text((80, 60), title, fill="#EEEEEE", font=f1)
     if anchors:
-        place_labels(im, d, anchors)
+        place_labels(im, d, anchors, split_centre, force_right)
     d.text((80, 180), "Claude battery pack v17 option D (plain render)  |  4S2P EVE LF105, 12.8 V 210 Ah 2.69 kWh  |  175 A DC out", fill="#AAAAAA", font=f2)
     im.save(f)
 
@@ -277,6 +284,21 @@ if __name__ == "__main__":
         shot("v17d_04_antenna_inside.png", "Inside, rear -y: bulkhead in nylon washers, coax S-loop up to the BMS U.FL", keep, view=(0.75, -0.9, 0.55),
              focal=(-140, -45, 300), dist=300, labels=False)
         jpg("v17d_04_antenna_inside.png")
+    if want("conn"):                                    # Chris 2026-12-11: "i need rneders that show the connectors from the top"
+        shot("v17p_08_conn_lid.png", "Connectors from the top, lid on: AC in, AC out, wake button, DC out", M,
+             view=(0.0, -0.001, 1.0), focal=(3, 0, 290), dist=720, edges=True,
+             labels=("sb175", "panel_inlet", "panel_outlet", "panel_pushbutton"), split_centre=True,
+             force_right=("Anderson SB175 (DC out, 175 A)",))
+        jpg("v17p_08_conn_lid.png")
+        shot("v17p_09_conn_open.png", "Connectors from the top, lid off: BMS board J1-J10 and what they reach", M,
+             hide=LIDOFF, view=(0.0, -0.001, 1.0), focal=(3, 0, 290), dist=720, edges=False,
+             labels=("bms_hdr_j1", "plug_j", "bms_usbc", "sb175", "plug_led", "plug_cn500", "plug_c13", "antenna"), split_centre=True)
+        jpg("v17p_09_conn_open.png")
+        shot("v17p_10_conn_under_bms.png", "Connectors from the top, lid and BMS board off: charger, inverter, relay, shunt", M,
+             hide=LIDOFF + ("bms_", "plug_j", "screws_bms", "ring_chassis_bms"), view=(0.0, -0.001, 1.0), focal=(3, 0, 290), dist=720, edges=False,
+             labels=("plug_c13", "plug_cn500", "plug_cn100", "plug_cn301", "plug_pp45", "plug_relay", "shunt_pcb", "term_chg_tb", "sb175",
+                     "plug_led", "relay_body"), split_centre=True)
+        jpg("v17p_10_conn_under_bms.png")
     if want("harness"):
         keep = {k: v for k, v in M.items() if not k.startswith(LIDOFF + ("plate_", "body_half", "screws_", "feet", "diffuser"))}
         shot("v17p_06_harness.png", "Harnesses: signal, DC leads, mains (lid off, shell hidden)", keep, view=(-0.45, -0.7, 0.9),

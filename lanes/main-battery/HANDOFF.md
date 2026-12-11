@@ -1,5 +1,10 @@
 # main-battery handoff (latest entry 2026-12-10)
 
+## 2026-12-11 02:20 UTC
+- MB-37 (review): how to get the cells across the border (declare, invoice, note from Chris, ≈ CAD 79–127; a 48 h trip with CAD 800 exemption pays nothing). Also in docs/cells.md §5.
+- MB-38 (review): 3 top-view connector renders, `render_tower17_plain.py conn` (v17p_08..10; new split_centre/force_right label options). Full v17 rebuild 11 Dec: interferences none (covers the flex-tap head re-check; assembly_v17 not re-run).
+- Files sent to Chris: versions/v17-option-d/renders/v17p_08_conn_lid.jpg, v17p_09_conn_open.jpg, v17p_10_conn_under_bms.jpg (MB-38).
+
 ## 2026-12-10 12:05 UTC, fresh session #8
 - Cron recreated: inverter cut-off one-shot, ID **6720628f**, `3 0 16 12 *` (UTC), same prompt as below.
 - pcb sent the PCBWay reply on 10 Dec 01:01 (PCB-30). MB-27 waits on the quote. Gmail at 12:05 UTC: no harness quote from PCBWay or NextPCB. The NextPCB mails (P-E115379ASA14, ENIG change, file review) are pcb's board order, not mine.
