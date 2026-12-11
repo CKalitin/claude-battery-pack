@@ -3,9 +3,9 @@
 Current task: NextPCB re-issued the board order as GE8266581 (US $1,190.60); Zep's link needs replacing (PCB-22); Eight Amps packet (PCB-29); PCBWay harness quote (PCB-30)
 Blockers: Chris: click Pay Now → Pay By Others on NextPCB package GE8266581 ($1,190.60, choose the Burnaby address), then Send to Zep (PCB-22); OK to send Eight Amps the packet (PCB-29)
 Next step: fresh session: read HANDOFF "NOW", recreate the 23,53 cron; on Chris's PCB-22 answer, read the new Pay-by-Others link and send zep12.txt
-Idle-ok: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30)
+Idle-ok: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30, likely Mon 14 Dec)
 
-Last result: 11 Dec 09:33 UTC checkpoint: no Chris reply on PCB-22/29, no vendor mail; harness sheet rev held for PCB-30 quote
+Last result: 11 Dec 10:03 UTC checkpoint: no Chris reply on PCB-22/29; no vendor mail; PCBWay (Taylor) day ended, harness quote likely Mon 14 Dec
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
