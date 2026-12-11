@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: NextPCB GE8255116 sent to Zep for payment (PCB-22); Eight Amps packet (PCB-29); PCBWay harness quote (PCB-30)
-Blockers: Chris: click Pay Now → Pay By Others on NextPCB's new package GE8266581 ($1,190.60) so Zep gets the right link (PCB-22, being set up); OK to send Eight Amps the packet (PCB-29)
+Blockers: Chris: click Pay Now → Pay By Others on NextPCB package GE8266581 ($1,190.60), Send to Zep (PCB-22); OK to send Eight Amps the packet (PCB-29)
 Next step: watch for Zep payment and support's reply (PCB-22); refresh the link if it expires unpaid; on Chris's Send, Eight Amps packet (PCB-29); PCBWay quote (PCB-30)
-Idle-ok: waiting on Chris (PCB-22 Send, PCB-29 Send) and PCBWay's harness quote (PCB-30); fallback done 10 Dec
+Idle-ok: waiting on Chris (PCB-22 click and Send, PCB-29) and PCBWay (PCB-30)
 
-Last result: 11 Dec 08:06 UTC: NextPCB re-issued the order as GE8266581, US $1,190.60 (−$400 promos); comparison under independent review; ops asked about a hold note to Zep
+Last result: 11 Dec 08:07 UTC: PCB-22 reasked: new NextPCB package GE8266581 $1,190.60 (reviewed); Zep note drafted
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
