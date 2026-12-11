@@ -5,7 +5,7 @@ Blockers: Chris: click Pay Now → Pay By Others on NextPCB package GE8266581 ($
 Next step: on Chris's PCB-22 answer, read the new Pay-by-Others link and send zep12.txt; NextPCB is signed out (Google popup sign-in needs Chris)
 Idle-ok: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30, likely Mon 14 Dec)
 
-Last result: 11 Dec 16:01 UTC checkpoint: no vendor mail, no Chris reply; PCB-22 card current (old link dead), PCB-29 waits on Chris, PCB-30 on PCBWay
+Last result: 11 Dec 16:31 UTC checkpoint: no vendor mail, no Chris reply; PCB-22 and PCB-29 wait on Chris, PCB-30 on PCBWay
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
