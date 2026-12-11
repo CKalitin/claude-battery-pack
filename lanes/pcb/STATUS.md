@@ -5,7 +5,7 @@ Blockers: Chris: click Pay Now → Pay By Others on NextPCB package GE8266581 ($
 Next step: fresh session: read HANDOFF "NOW", recreate the 23,53 cron; on Chris's PCB-22 answer, read the new Pay-by-Others link and send zep12.txt
 Idle-ok: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30)
 
-Last result: 11 Dec 08:15 UTC: fresh session booted, 23,53 checkpoint cron recreated; no new vendor mail since Gretchen 07:52 UTC; no Chris reply on PCB-22 yet
+Last result: 11 Dec 08:33 UTC checkpoint: no Chris reply on PCB-22/29, no new vendor mail; harness sheet rev still held for PCB-30 quote
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
