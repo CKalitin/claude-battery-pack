@@ -13,6 +13,8 @@
 - "Edit": change, reask, send on OK.
 - After Zep pays: orders move to production; watch mail; lead 11-16 working days plus DHL 3-5 d, ≈ 30 Dec-8 Jan.
 
+**11 Dec 07:52 UTC: NextPCB RE-ISSUED the package as GE8266581, US $1,190.60** (subtotal 1,496.02 + DHL 37.88 + PayPal fee 56.70 - 400 promos). Gretchen's mail is msg 1a2641712c54ecb9 in the support-notes thread; PI and BOMs are in /home/claude/pcb-work/nextpcb/GE8266581/. BOM questions cleared, C302/C303 = Samsung CL31B475KBHNNNE; lead 12-17 wd ('can meet before 30 Dec'); free DFA pre-review offered (-1 day); SMT expedite surcharge is billed after payment. Zep holds the OLD GE8255116 link. Asked ops (08:25 UTC) for an OK to send Zep a hold note; reviewer pcb-PCB-22-review (sonnet) is checking the comparison; then reask PCB-22: Chris clicks Pay Now → Pay By Others on GE8266581, and I send Zep the new link.
+
 **11 Dec ~01:00 UTC:** Gretchen (NextPCB key account manager; same number as her email signature) messaged Chris on WhatsApp ('Hi Christoper, Hope you're doing well.'). She has his phone from the GE8255116 DHL ship-to, which pcb filled from contact.env on 10 Dec ~07:30 UTC. Explained to Chris in chat; no reply to her (his rule, and WhatsApp is read-only).
 
 **Payment link (10 Dec 15:24 UTC):** Gretchen mailed a NEW payment-sharing link for group 921616, 'valid for 24 hours only' (to ~15:24 UTC 11 Dec). zep11.txt now carries it; the old-link draft is zep11-oldlink.txt (both mode 600). Both loaded fine 10 Dec 15:35 (fake key = 'Operation failed'; check script /home/claude/pcb-work/tmp/chk.py). Before sending: reload; if expired, ask support@nextpcb.com for a fresh link first. Posted on PCB-22.
