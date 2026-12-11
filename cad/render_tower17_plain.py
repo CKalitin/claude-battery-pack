@@ -52,7 +52,7 @@ LABELS = [
     ("w_h1", "Shunt harness"), ("w_h4_led", "LED link"), ("w_h7", "Antenna coax"), ("w_a3_pe_in", "PE bond"),
     # connectors (conn views, 2026-12-11)
     ("bms_hdr_j1", "J1 flex FPC (Hirose FH12)"), ("plug_j2", "J2 shunt (Mini-Fit 2x4)"), ("plug_j3", "J3 B+ / LOAD+ / GND (2x3)"),
-    ("plug_j4", "J4 GV14 coil (2x1)"), ("plug_j5", "J5 LED link (2x2)"), ("plug_j6", "J6 relay + AC sense (2x3)"), ("plug_j7", "J7 inverter remote (CN301)"),
+    ("plug_j4", "J4 GV14 coil (2x1)"), ("plug_j5", "J5 LED link (2x2)"), ("plug_j6", "J6 relay and AC sense (2x3)"), ("plug_j7", "J7 inverter remote (CN301)"),
     ("plug_j8", "J8 wake button (2x1)"), ("bms_usbc", "J10 USB-C (bench only)"), ("plug_c13", "C13 into charger AC inlet"),
     ("plug_cn500", "Inverter CN500 (AC out)"), ("plug_cn100", "Inverter CN100 (fan)"), ("plug_cn301", "Inverter CN301 (remote)"),
     ("plug_pp45", "Inverter DC (PP45)"), ("plug_relay", "Charger relay FASTONs"), ("plug_led", "LED board J1"),
@@ -295,13 +295,13 @@ if __name__ == "__main__":
                      "fan_8015", "fuseholder", "ledboard", "w_a1", "w_p3", "w_p1b"))
         jpg("v17p_03_lid_off_top.png")
     if want("strip"):
-        shot("v17p_04_power_strip.png", "Power strip: shunt (rear) - SB175 - 2151 - GV14 - 5191 + Z-strap (front)", M,
+        shot("v17p_04_power_strip.png", "Power strip: shunt (rear) - SB175 - 2151 - GV14 - 5191 and Z-strap (front)", M,
              hide=LIDOFF + FRONT + ("body_half_A", "w_a", "plug_c13"), view=(0.25, -1.0, 0.85), focal=(10, -35, 268), dist=470,
              labels=("sb175", "contactor", "bs5191_fuse", "bs2151_fuse", "strap_main", "shunt_bar", "bus_mod_pos", "bus_mod_neg",
                      "bus_pack_neg", "fuseholder", "g10_bay"))
         jpg("v17p_04_power_strip.png")
     if want("section"):
-        shot("v17p_05_section.png", "Section at y = 10: cells, deck 1 charger, deck 2 inverter + fan, BMS under the lid", M,
+        shot("v17p_05_section.png", "Section at y = 10: cells, deck 1 charger, deck 2 inverter and fan, BMS under the lid", M,
              view=(0.02, -1.0, 0.03), clip=((0, -1, 0), (0, 10.0, 0), ""), focal=(3, 0, 185), dist=820,
              labels=("cell_4", "charger_npb360", "inverter_nts400p", "fan_8015", "bms_pcb", "g10_bms", "deck1", "deck2", "module_endplates",
                      "ledboard", "panel_inlet", "bus_B"))
