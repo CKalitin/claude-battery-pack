@@ -2,10 +2,10 @@
 
 Current task: NextPCB re-issued the board order as GE8266581 (US $1,190.60); Zep's link needs replacing (PCB-22); Eight Amps packet (PCB-29); PCBWay harness quote (PCB-30)
 Blockers: Chris: click Pay Now → Pay By Others on NextPCB package GE8266581 ($1,190.60, choose the Burnaby address), then Send to Zep (PCB-22); OK to send Eight Amps the packet (PCB-29)
-Next step: after 15:24 UTC, confirm the old GE8255116 link is expired and update the PCB-22 card (drop "Keep old"); on Chris's answer, read the new link and send zep12.txt
+Next step: on Chris's PCB-22 answer, read the new Pay-by-Others link and send zep12.txt; NextPCB is signed out (Google popup sign-in needs Chris)
 Idle-ok: waiting on Chris (PCB-22, PCB-29) and PCBWay (PCB-30, likely Mon 14 Dec)
 
-Last result: 11 Dec 15:01 UTC checkpoint: no vendor mail, no Chris reply on PCB-22/29; PCB-30 waits on PCBWay. After 15:24 UTC the old Zep link expires: drop "Keep old" from the PCB-22 card
+Last result: 11 Dec 15:35 UTC: old Zep link GE8255116 confirmed dead ("not exist or done payment"; no payment mail); PCB-22 card reasked without "Keep old"
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
