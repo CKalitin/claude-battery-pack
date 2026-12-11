@@ -1,4 +1,16 @@
-# main-battery handoff (latest entry 2026-12-10)
+# main-battery handoff (latest entry 2026-12-11)
+
+## 2026-12-11 ~11:40 UTC, before fresh restart #9 — READ FIRST
+- **Doing:** nothing active; idle-ok (ops: "Then you're idle-ok").
+- **Exact next step:** none of my own. Answer Chris on MB-37 / MB-38 (both review) and his payments MB-30, MB-31 (SCS USD 1,903.55), MB-32, MB-33; vendor harness quotes MB-18 (NextPCB) and MB-27 (PCBWay; pcb answered their questions in PCB-30).
+- **Session crons to recreate:** only the inverter cut-off one-shot (this session's ID 6720628f), `3 0 16 12 *` UTC, prompt: "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking. If delivery by 20 Dec isn't confirmed, re-check DigiKey and post the 250 W choice in MB-6."
+- **Helpers, jobs, watchers:** none.
+- **Render label rules (Chris 11 Dec, now in ~/.claude/CLAUDE.md):** `render_tower17_plain.py` `shot(..., badges=True)` places numbered yellow markers on a visible pixel of each part (depth buffer) with a key in the bottom band; a part with <8 % visible samples is skipped with a printed warning. No leader lines in the conn views. Zoom-check every render for z-fighting before sending. Old renders are not redone unless Chris asks. No "+" for "and" in labels or titles (B+ and LOAD+ are net names, fine).
+- **MB-38 final:** v17p_08_conn_lid, v17p_09_conn_open (J6 label now "relay and AC sense", commit 5486be54), v17p_10_conn_under_bms; all posted in MB-38. Camera: view (0, -0.001, 1), focal (3, 0, 290), dist 720. The STLs must be from a fresh full rebuild (`heavy-run --alone` on `cad/run_tower17.py`, ~190 s); the 4 Dec STLs predated the option C merge.
+- **Gotcha:** `heavy-run --status` is not a status query; it queues as a job and hangs.
+- **Pending when it lands:** pcb's C16 sheet revision (WAGO 221-412 at L and N) → update M3′ in docs/lid-parts.md.
+- **Optional, low priority:** box-air NTC lead and bumpers (NOT-CHOSEN in makers17); re-run `assembly_v17.py`; MB-18 lint item (old wall-of-text post, can't edit).
+- **Files sent to Chris in the last day:** versions/v17-option-d/renders/v17p_08_conn_lid.jpg, v17p_09_conn_open.jpg (revised), v17p_10_conn_under_bms.jpg (MB-38); MB-37 is text only.
 
 ## 2026-12-11 02:20 UTC
 - MB-37 (review): how to get the cells across the border (declare, invoice, note from Chris, ≈ CAD 79–127; a 48 h trip with CAD 800 exemption pays nothing). Also in docs/cells.md §5.
