@@ -13,6 +13,8 @@
 - "Edit": change, reask, send on OK.
 - After Zep pays: orders move to production; watch mail; lead 11-16 working days plus DHL 3-5 d, ≈ 30 Dec-8 Jan.
 
+**11 Dec ~01:00 UTC:** Gretchen (NextPCB key account manager; same number as her email signature) messaged Chris on WhatsApp ('Hi Christoper, Hope you're doing well.'). She has his phone from the GE8255116 DHL ship-to, which pcb filled from contact.env on 10 Dec ~07:30 UTC. Explained to Chris in chat; no reply to her (his rule, and WhatsApp is read-only).
+
 **Payment link (10 Dec 15:24 UTC):** Gretchen mailed a NEW payment-sharing link for group 921616, 'valid for 24 hours only' (to ~15:24 UTC 11 Dec). zep11.txt now carries it; the old-link draft is zep11-oldlink.txt (both mode 600). Both loaded fine 10 Dec 15:35 (fake key = 'Operation failed'; check script /home/claude/pcb-work/tmp/chk.py). Before sending: reload; if expired, ask support@nextpcb.com for a fresh link first. Posted on PCB-22.
 
 **NextPCB package:** Group **GE8255116** (group_id 921616), all 7 items, US $1,533.49 (items $1,495.61 + DHL $37.88 to Chris's Burnaby address), payment method Pay By Others, Awaiting Payment. Chris clicked Pay Now and Pay By Others himself. Link verified live (opens GE8255116; a fake key gives "Operation failed"). Page: nextpcb.com/order/orderPacket?status=unfinished_payment. Items: flex P-E115379ASA14 $222.82; BMS P-ASA16/T-AA11/B-AA11 $680.56; LED P-ASA17/T-AA12/B-AA12 $592.23.
