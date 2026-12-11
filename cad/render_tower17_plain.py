@@ -63,6 +63,41 @@ def mat(n):
     k = max((k for k in MAT if n.startswith(k)), key=len, default=None)
     return MAT.get(k, ("#888888", 0.2, 1))
 
+def place_badges(im, d, anchors):
+    """Numbered markers on a visible pixel of each part, key in the bottom band: no leader lines to cross or run over parts
+    (Chris 2026-12-11 label rules). Numbers run left to right, top to bottom, so each is easy to find."""
+    from PIL import ImageFont
+    import math
+    try:
+        fb = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 40)
+        fk = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 46)
+    except Exception:
+        fb = fk = ImageFont.load_default()
+    W, H = im.size
+    R = 30
+    items = sorted(anchors, key=lambda a: (round(a[2] / 160), a[1]))
+    pos = []
+    for text, x, y in items:                       # nudge apart so no two markers overlap
+        for _ in range(40):
+            clash = [(px, py) for px, py in pos if math.hypot(px - x, py - y) < 2 * R + 6]
+            if not clash:
+                break
+            px, py = clash[0]; dx, dy = x - px, y - py; n = math.hypot(dx, dy) or 1.0
+            x += 6 * dx / n if n > 1 else 6; y += 6 * dy / n if n > 1 else 0
+        pos.append((x, y))
+    for i, ((text, _, _), (x, y)) in enumerate(zip(items, pos), 1):
+        d.ellipse((x - R, y - R, x + R, y + R), fill="#FFD54A", outline="#111111", width=4)
+        t = str(i); tw = d.textlength(t, font=fb)
+        d.text((x - tw / 2, y - 23), t, fill="#111111", font=fb)
+    n = len(items); cols = 3 if n > 8 else (2 if n > 4 else 1)
+    rows = math.ceil(n / cols); colw = (W - 160) / cols; y0 = H - 60 - rows * 72
+    for i, (text, _, _) in enumerate(items):
+        c, r = divmod(i, rows); x = 80 + c * colw; y = y0 + r * 72
+        d.ellipse((x, y, x + 2 * R, y + 2 * R), fill="#FFD54A", outline="#111111", width=4)
+        t = str(i + 1); tw = d.textlength(t, font=fb)
+        d.text((x + R - tw / 2, y + R - 23), t, fill="#111111", font=fb)
+        d.text((x + 2 * R + 20, y + 4), text, fill="#EEEEEE", font=fk)
+
 def place_labels(im, d, anchors, split_centre=False, force_right=()):
     """Callouts in left/right margin columns, leader line to the part, no overlaps."""
     from PIL import ImageFont
@@ -141,7 +176,7 @@ def load(folder="stl"):
     return {os.path.basename(f)[:-4]: pv.read(f) for f in glob.glob(os.path.join(OUT, folder, "*.stl"))}
 
 def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), size=(1920, 1440), zoom=1.0, clip=None,
-         focal=(-10, 0, 165), dist=750, edges=True, labels=True, split_centre=False, force_right=()):
+         focal=(-10, 0, 165), dist=750, edges=True, labels=True, split_centre=False, force_right=(), badges=False):
     p = pv.Plotter(off_screen=True, window_size=size)
     p.set_background("#141416", top="#3A3A40")
     p.enable_anti_aliasing("ssaa")
@@ -210,6 +245,7 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
                 if np.isfinite(dz) and dq <= dz + 2.0:        # this sample is the front surface at that pixel
                     vis.append((x, y))
             if len(vis) < 0.08 * len(pts) or len(vis) < 150:   # less than 8 % of its surface in view: no label
+                print(f"label skipped, not visible in {fname}: {text}")   # no x-ray labels (Chris 2026-12-11)
                 continue
             vis = np.array(vis); c = vis.mean(0)
             x, y = vis[np.argmin(((vis - c) ** 2).sum(1))]     # visible sample nearest the visible centroid
@@ -223,7 +259,9 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
     except Exception:
         f1 = f2 = ImageFont.load_default()
     d.text((80, 60), title, fill="#EEEEEE", font=f1)
-    if anchors:
+    if anchors and badges:
+        place_badges(im, d, anchors)
+    elif anchors:
         place_labels(im, d, anchors, split_centre, force_right)
     d.text((80, 180), "Claude battery pack v17 option D (plain render)  |  4S2P EVE LF105, 12.8 V 210 Ah 2.69 kWh  |  175 A DC out", fill="#AAAAAA", font=f2)
     im.save(f)
@@ -287,17 +325,16 @@ if __name__ == "__main__":
     if want("conn"):                                    # Chris 2026-12-11: "i need rneders that show the connectors from the top"
         shot("v17p_08_conn_lid.png", "Connectors from the top, lid on: AC in, AC out, wake button, DC out", M,
              view=(0.0, -0.001, 1.0), focal=(3, 0, 290), dist=720, edges=True,
-             labels=("sb175", "panel_inlet", "panel_outlet", "panel_pushbutton"), split_centre=True,
-             force_right=("Anderson SB175 (DC out, 175 A)",))
+             labels=("sb175", "panel_inlet", "panel_outlet", "panel_pushbutton"), badges=True)
         jpg("v17p_08_conn_lid.png")
         shot("v17p_09_conn_open.png", "Connectors from the top, lid off: BMS board J1-J10 and what they reach", M,
              hide=LIDOFF, view=(0.0, -0.001, 1.0), focal=(3, 0, 290), dist=720, edges=False,
-             labels=("bms_hdr_j1", "plug_j", "bms_usbc", "sb175", "plug_led", "plug_cn500", "plug_c13", "antenna"), split_centre=True)
+             labels=("bms_hdr_j1", "plug_j", "bms_usbc", "sb175", "plug_led", "plug_cn500", "plug_c13", "antenna"), badges=True)
         jpg("v17p_09_conn_open.png")
         shot("v17p_10_conn_under_bms.png", "Connectors from the top, lid and BMS board off: charger, inverter, relay, shunt", M,
              hide=LIDOFF + ("bms_", "plug_j", "screws_bms", "ring_chassis_bms"), view=(0.0, -0.001, 1.0), focal=(3, 0, 290), dist=720, edges=False,
              labels=("plug_c13", "plug_cn500", "plug_cn100", "plug_cn301", "plug_pp45", "plug_relay", "shunt_pcb", "term_chg_tb", "sb175",
-                     "plug_led", "relay_body"), split_centre=True)
+                     "plug_led", "relay_body"), badges=True)
         jpg("v17p_10_conn_under_bms.png")
     if want("harness"):
         keep = {k: v for k, v in M.items() if not k.startswith(LIDOFF + ("plate_", "body_half", "screws_", "feet", "diffuser"))}
