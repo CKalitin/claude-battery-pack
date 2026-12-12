@@ -25,6 +25,10 @@ XHC = "JST XH catalogue (no rev printed, PDF 2025-07-30)"
 VHC = "JST VH catalogue (no rev printed, PDF 2026-01-09)"
 PN = "Panduit drawing A41543 rev 15A (06-15-26), sh. 1"
 BSD = "Molex SD-19164-029 rev B (2024-06-21), table"
+FSD = "Panduit FSD82-12-C: drawing A41667 (N41667BA/30), sh. 2"
+PN10 = "Panduit PN10-56R-D: drawing A41186 rev 14, sh. 1"
+DPF = "Panduit DPF10-250FIB-D: drawing A41462 rev 13 (09.21.12), sh. 1"
+DNF = "Panduit DNF18-250FIB-M: drawing A41196 rev 20 (10/17/2019), sh. 1"
 # key -> list of (rule, maker's words, source or None if not read, kind, lo, hi)
 #   kind: "awg" (thickest, thinnest AWG), "od" (min, max insulation OD mm), "cma" (min, max circular mils of all
 #   conductors in the barrel), "note" (no number: verdict given by hand in lo)
@@ -88,9 +92,32 @@ LOOSE = [
  ("C16 L/N joint WAGO 221-412 (replaces BSD_14/BSD_18 at next sheet rev)", "Conductor range, per clamp", "\"Solid conductor 0.2 … 4 mm² / 24 … 12 AWG\"; \"Stranded conductor 0.2 … 4 mm² / 24 … 12 AWG\"; \"Fine-stranded conductor 0.14 … 4 mm² / 24 … 12 AWG\"", "WAGO 221-412 data sheet, version 10.12.2026, p. 3", "A14S 14 AWG solid in one clamp, A18 18 AWG stranded in the other (one conductor per clamp, 2 clamps)", "PASS", ""),
  ("C16 L/N joint WAGO 221-412", "Ratings", "UL: \"Rated voltage (UL) 600 V\", \"Rated current UL 20 A\"; IEC 450 V / 32 A; cULus UL 486C E69654; T85, 105 °C continuous", "WAGO 221-412 data sheet, version 10.12.2026, pp. 2-4", "120 VAC, 4 A (400 W / 110 V); lid ambient < 85 °C", "PASS", ""),
  ("C16 L/N joint WAGO 221-412", "Strip length and fit", "\"Strip length 11 mm\"; 13.1 x 8.3 x 18.6 mm (w x h x d)", "WAGO 221-412 data sheet, version 10.12.2026, p. 3", "vendor strips 11 and closes the lever; lid fit confirmed by main-battery 10 Dec (v17 STL voxel check: 28 x 10 x 21 free side by side at ~(131, 56, 304.5); keep out of y < 42 over the 5191 lift-out and the strap-top nut; levers closed before the lid shuts; tied to the A2 bundle)", "PASS", ""),
- ("P24", "Vendor wire, lugs, heat shrink", "MPNs not chosen for C10-C14 (FER10, PB10, QC10, F8_10, R8_10)", None, "cables C10-C14 BLOCKED / PROVISIONAL", "OPEN", ""),
+ ("P24", "Vendor wire, lugs, heat shrink", "MPNs picked 2026-12-12: FER10 Panduit FSD82-12-C, R8_10 PN10-56R-D, QC10 DPF10-250FIB-D, QC18 DNF18-250FIB-M (PB10 TE 62253-2 earlier); F8_10 none", None, "cables C05, C10-C14 BLOCKED / PROVISIONAL; sheets take the MPNs at the next rev", "OPEN", ""),
+ ("F8_10 M8 flag ring, 12-10 AWG", "Part number exists", "no catalog M8 (5/16 in) flag terminal for 12-10 AWG found (DigiKey API: TE 36269-36274 stop at 1/4 in, JST FG5.5 to #10, ABB, Molex, Heyco; 2 web searches; maker catalogues not browsed)", None, "C11 C12 C13 drawn with a flag: re-route for the straight PN10-56R-D (M 24.1) or find a maker flag; tell main-battery (bay routing)", "OPEN", ""),
 ]
-NOT_CHOSEN = ("FER10", "QC10", "QC18", "F8_10", "R8_10")
+RULES.update({
+ # MPNs picked 2026-12-12 (helper pcb-terminal-mpns; key values re-read by pcb from the Panduit PDFs). C05 and C10-C14 are
+ # outside the rev U quote; make_sheets.py TERMS take these MPNs at the next sheet rev (held until the PCBWay quote, PCB-30).
+ "FER10": [("Wire size", "\"10 | [6,00] | YELLOW | G, H, I, K, M\" (wire classes)", FSD, "awg", 10, 10),
+           ("Insulation OD", "MAX. WIRE INSUL. DIA. \"0.24 [6,1]\"", FSD, "od", 0.0, 6.1),
+           ("Strip, pin, tool", "strip 5/8 [15,9] +1/32 -0; L 20.0, pin 12.0; tools CT-1002 etc., \"++TOOL/PART NOT A UL LISTED COMBINATION\" for CT-1003", FSD, "note", "OPEN",
+            "UL3321 10 AWG strand class vs G/H/I/K/M not checked ⚠️; NPB-360-12TB terminal pin length / strip not read ⚠️; sheet must say strip 15.9, tool CT-1002 (not CT-1003)")],
+ "R8_10": [("Wire size", "\"#12-10 AWG [4,0-6,0 mm2] STRANDED AND SOLID COPPER\"", PN10, "awg", 10, 12),
+           ("Insulation OD", "\"Ø .120 [3,05] MIN WIRE INSULATION\"; \"Ø .225 [5,72] MAX WIRE INSULATION\"", PN10, "od", 3.05, 5.72),
+           ("Hole, length, strip, tool", "5/16 in, H .33 [8,4]; L 30.7, W 13.2, M (hole centre to sleeve end) .95 [24,1]; \"WIRE STRIP LENGTH: 9/32\" [7,1 mm +0,8 -0]\"; tools CT-1550/1551 (\"NOT UL/CSA WITH #10AWG SOLID\"), CT-2500", PN10, "note", "OPEN",
+            "M8 stud fits; hole-to-barrel-rear 24.1 is past make_sheets' 16-22 estimate: C14 length to be re-run at the sheet rev ⚠️; strip 7.1 not yet on sheet C14")],
+ "QC10": [("Tab size", "\".250 X .032 [6,3 X 0,8]\"", DPF, "note", "PASS", "relay tabs 6.3 x 0.8 (TE V23134)"),
+          ("Wire size", "\"12-10 | 4,0-6,0 | YELLOW\"; \"STRANDED COPPER WIRE ONLY\"", DPF, "awg", 10, 12),
+          ("Insulation OD", "MAX \".22 [6,0]\", MIN \".14 [3,6]\"", DPF, "od", 3.6, 6.0),
+          ("Current, strip, tool", "no current rating stated; strip 3/8 [9,5] +1/32 -0; tools CT-1550 / CT-1551", DPF, "note", "OPEN",
+           "20 A through one 0.250 receptacle not rated by Panduit ⚠️ (C11 is BLOCKED on this and on the relay position anyway)")],
+ "QC18": [("Tab size", "\".250 X .032 [6,3 X 0,8]\"", DNF, "note", "PASS", "relay 85/86 tabs and the 62253-2 piggyback male tab, 6.3 x 0.8"),
+          ("Wire size", "\"22-18 | 0,5-1,0 | RED\"; \"STRANDED COPPER WIRE ONLY\"", DNF, "awg", 18, 22),
+          ("Insulation OD", "MAX. WIRE INSUL. DIA. \".14 [3,6]\" (no minimum given)", DNF, "od", 0.0, 3.6),
+          ("Strip and tool", "strip 9/32 [7,1] +1/32 -0; UL tools CT-1525, CT-2500", DNF, "note", "OPEN", "strip 7.1 and tool not yet on sheet C05")],
+})
+NOT_CHOSEN = ("F8_10",)
+MPN_PICK = {"FER10": "Panduit FSD82-12-C", "R8_10": "Panduit PN10-56R-D", "QC10": "Panduit DPF10-250FIB-D", "QC18": "Panduit DNF18-250FIB-M"}
 SKIP = ("NONE", "STRIP", "PARTT", "PART", "OPEN", "STRIP8", "SS9002")
 
 
@@ -112,7 +139,7 @@ def rows():
         if key in SKIP:
             continue
         T = m.TERMS.get(key, {})
-        part = f"{key} {T.get('d', key).split(',')[0][:40]}"
+        part = f"{key} {MPN_PICK[key]}" if key in MPN_PICK else f"{key} {T.get('d', key).split(',')[0][:40]}"
         cables = sorted({c for c, _ in uses})
         if key in NOT_CHOSEN:
             out.append((part, "Part number", "not chosen (class spec)", None, f"cables {' '.join(cables)}", "OPEN", ""))
