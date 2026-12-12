@@ -101,7 +101,7 @@
 | 97 | overnight manufacturability check of the whole pack (Chris via ops, 3 Dec): boards, flex, cables vs real fab rules; BOM/CPL vs stock and footprints; hand-fit parts; independent reviewers then adversarial pass; fix and automate; results to main-battery | ops, 2026-12-03 | three reviewers + adversarial pass, fixes, new automated checks, summary to main-battery | pcb | done: lanes/pcb/dfm-2026-12-03.md, summary sent |
 | 98 | firmware agent owns all firmware, software and web GUI; pcb keeps hardware, answers pin/AFE/relay/contactor/IMD/LED-link questions and reviews its safety logic against the hardware | Chris via ops, 2026-12-03 | fw moved to lanes/firmware/fw (firmware does the git mv); hand-off notes sent | pcb | done; review its safety logic on request |
 
-## checkpoint (session cron; recreate after any restart with CronCreate, "23,53 * * * *", recurring)
+## checkpoint (session cron; recreate after any restart with CronCreate, recurring: "17 */3 * * *" while everything waits on others (Chris, vendors, Zep); "23,53 * * * *" only while pcb has active work of its own, then back to 3 h; ops 12 Dec, usage: each idle tick costs 40-80k tokens)
 | Prompt |
 |---|
 | Checkpoint check-in: read lanes/pcb/STATUS.md and lanes/pcb/requests.md, check jobs and messages, work ≤ 45 min, commit, update STATUS, end; if all waiting, say who and what in one line; spend nothing, speak for nobody. |
