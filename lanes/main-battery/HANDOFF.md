@@ -5,6 +5,7 @@
 - **Inverter done:** TRC #WEB54563 (NTS-400P-112) out for delivery 11 Dec 17:12 UTC, estimated 12 Dec. The 15 Dec cut-off cron is **cancelled and not needed** (schedule.md, requests.md updated). **No session crons to recreate.**
 - **PCBWay (MB-27):** Taylor asked 12 Dec 03:15 UTC for reference images or 3D screenshots. pcb owns the reply in PCB-30 (images ready, waiting on Chris's OK). Pointer posted in MB-27.
 - **Still open, unchanged:** Docan's request to confirm the cells arrived in good condition (MB-37, not replied: it would speak for Chris); payments MB-30..33; NextPCB harness quote MB-18 (none yet); when pcb's C16 sheet revision lands (WAGO 221-412 at L and N), update M3′ in docs/lid-parts.md.
+- **pcb ring question (12 Dec):** answered. Straight PN10-56R-D is OK on the 2151 studs (C11, C13). Node B (C12, C14) needs a 90° upturned ring: no straight or flag ring fits at any angle (`cad/checks/nodeb_straight_ring_sweep.py`, docs/harnesses.md). pcb is searching for a catalog part; if none exists, I move a landing rather than bend a terminal.
 - **Helpers, jobs, watchers:** none. Lint: only the known MB-18 item.
 - **Files sent to Chris in the last day:** none.
 
