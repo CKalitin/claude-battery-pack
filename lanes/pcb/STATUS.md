@@ -2,9 +2,9 @@
 
 Current task: NextPCB boards GE8266581 (Zep to pay, PCB-22; DFA pre-review, PCB-31); PCBWay harness quote (PCB-30, reference images sent); Eight Amps packet (PCB-29)
 Blockers: Chris: OK to send Eight Amps the packet (PCB-29)
-Next step: wait for PCBWay's quote (Taylor, Mon 14 Dec), then post on PCB-30 and MB-27; if Zep hasn't paid by ~19:45 UTC 12 Dec, re-make the Pay-by-Others link (HANDOFF NOW); then the next sheet rev
+Next step: Mon 14 Dec ~00:30 UTC: re-test the GE8266581 link (chk.py) before Zep's day; PCBWay quote (Taylor, Mon); then the next sheet rev
 
-Last result: 12 Dec 19:37 UTC: checkpoint, no new vendor mail or Chris replies; Zep (PCB-22) works weekdays only, so nothing before Mon 01:00 UTC; at 20:07 test whether the GE8266581 link lapsed (chk.py)
+Last result: 12 Dec 20:05 UTC: the GE8266581 Pay-by-Others link still works after 24.5 h (tested against a fake); Zep hasn't paid (weekdays only); posted on PCB-22
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
