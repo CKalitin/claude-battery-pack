@@ -114,7 +114,12 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
     - 210–345°: the wall.
   - Losing option, flag ring: same failure, because the wire still leaves horizontally.
   - Script `cad/checks/nodeb_straight_ring_sweep.py`: bounding boxes from the 11 Dec STLs, sleeve OD 8.4 assumed ⚠️.
-  - ⚠️ No catalog 10 AWG M8 upturned ring found yet (pcb is searching). Fallback: move a landing rather than bend a bought terminal.
+  - **Candidate found: Klauke 41R8** (90° up-turned, M8, 10 AWG; pcb's search). Klauke's own STEP (2020-09-18) was placed in the full v17 build: P2 at 90°, P4 stacked at 47° (2 × 1.40 mm).
+    - Result PASS: no interference; + copper 40.0 mm (rule ≥ 10); chassis 16.3 mm (rule ≥ 7). Script: `cad/checks/nodeb_klauke_41R8.py`.
+    - P2 barrel to P4 tongue: 0.87 mm. Same − node, so touching is harmless.
+    - Barrel tops sit 7–8.5 mm lower than modelled (z 271.65 / 273.05). Re-model lug90 and re-route P2/P4 when pcb confirms the MPN.
+    - ⚠️ Open (pcb): class 2 stranding against UL3321 fine strand; cULus file number; buy only from Cablectrix UK.
+  - Fallback if the 41R8 falls through: move a landing rather than bend a bought terminal.
 
 ### Mains (UL 1015 / 105 ℃, 18 AWG, kept apart from LV, W5)
 | ID | From → to | Ends | Pinout | Length (route + loop → order) |
