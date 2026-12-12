@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: boards at NextPCB (GE8266581): Zep has the new link (PCB-22); DFA pre-review email (PCB-31); Eight Amps packet (PCB-29); PCBWay harness quote (PCB-30)
-Blockers: Chris: OK to send Eight Amps the packet (PCB-29)
-Next step: watch mail for Zep payment and NextPCB DFA confirmation; link may lapse ~19:45 UTC 12 Dec ⚠️
+Blockers: Chris: Send the PCBWay reference-image reply (PCB-30); OK to send Eight Amps the packet (PCB-29)
+Next step: on PCB-30 Send, reply to Taylor (thread 1a25aa3c9e6965b8, msg 1a2683f4e7cc95f0) with taylor-refimg.txt + harness-reference-images-U.pdf; watch Zep payment and NextPCB DFA confirmation
 
-Last result: 12 Dec 03:01 UTC checkpoint: no new mail; PCB-22 waits on Zep, PCB-31 on NextPCB, PCB-30 on PCBWay, PCB-29 on Chris
+Last result: 12 Dec 03:40 UTC: Taylor asked for cable reference images; made a 10-page PDF (rev U sheet plus DigiKey part photos per cable), reply drafted on PCB-30
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

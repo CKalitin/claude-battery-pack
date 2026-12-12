@@ -1,6 +1,7 @@
 # pcb handoff (updated 2026-12-11 ~12:10 UTC before a fresh restart)
 
-## NOW (11 Dec ~12:10 UTC; this block wins over everything below)
+## NOW (12 Dec ~03:40 UTC; this block wins over everything below)
+**12 Dec 03:15 UTC Taylor (PCBWay) asked for reference images or 3D screenshots of the cables. Made /home/claude/pcb-work/pcbway-refimg/harness-reference-images-U.pdf (compose.py: rev U sheet plus DigiKey photos per cable; TE 35605 and the Qualtek boot have no photo). Reply taylor-refimg.txt on PCB-30 (state you). On Send: reply in thread 1a25aa3c9e6965b8 to msg 1a2683f4e7cc95f0 with the PDF attached (sha256 file ref).**
 **Fresh session 11 Dec 12:05 UTC: booted, cron 23,53 recreated (job 8a330f23), nothing new.**
 **20:10 UTC: Zep email (zep12.txt, reworded per Chris) SENT, msg 1a266a5aa2198f11 in thread 1a20d2fd269afcf8. PCB-22 → wait on Zep. If the link lapses (~19:45 UTC 12 Dec ⚠️) before he pays: regenerate via Pay Now → Pay By Others (allowed), read the input value by JS, test with chk.py, show Chris a resend draft. PCB-31: DFA pre-review acceptance SENT 20:15 UTC to support@nextpcb.com (msg 1a266abf89075115), wait on NextPCB confirmation, then close.**
 **19:50 UTC: signed in (Chris clicked popup); Pay By Others link for GE8266581 made (group_id 923026, saved in /home/claude/pcb-work/tmp/newlink-GE8266581.txt; the JS input-value read DOES work: querySelectorAll input values), tested OK; final zep12.txt with the link posted on PCB-22 and the card reasked "Send this email to Zep now?". Old GE8255116 gone, never paid. Tab closed; ops told of the sign-in.**
