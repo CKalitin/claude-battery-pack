@@ -16,7 +16,7 @@
 
 **Rules active:** the pay rule is narrowed (Chris 11 Dec): Pay Now → Pay By Others is OK when it only makes a link; never spend, and never use Place order, Checkout or Confirm. Vendor and Zep emails go out only after Chris's OK, word for word.
 
-**Crons/helpers/jobs:** session cron `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"): recreate at session start. No helpers, no background jobs, and no open browser tabs.
+**Crons/helpers/jobs:** session cron `23,53 * * * *` checkpoint (prompt in lanes/pcb/requests.md "checkpoint"): recreate at session start. Helper pcb-terminal-mpns (sonnet, started 12 Dec 12:40 UTC): picks MPNs for FER10/R8_10/F8_10/QC10/QC18, writes only to /home/claude/pcb-work/makers/reads.md §12+; when done, move the rows into cables/maker_rules.py (C05, C10-C14 are outside the rev U quote, so their sheets may change) and shut it down. Previously no helpers, no background jobs, and no open browser tabs.
 **Mail watch each checkpoint:** `(from:nextpcb.com OR from:pcbway.com OR from:zep OR from:eightamps.com OR from:canadiancircuits OR from:bittele) newer_than:1h -from:news@mail.nextpcb.com`.
 **Files sent to Chris in the last day:** /home/claude/pcb-work/pcbway-refimg/harness-reference-images-U.pdf plus C16 and C07 reference JPGs (PCB-30).
 
