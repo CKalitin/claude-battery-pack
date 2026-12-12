@@ -1,5 +1,14 @@
 # main-battery handoff (latest entry 2026-12-11)
 
+## 2026-12-12, before fresh restart #10 — READ FIRST
+- **Doing:** nothing active; idle-ok (everything waits on Chris or vendors).
+- **Exact next step:** none of my own. Answer Chris on MB-37 (review; cells delivered to Bellingham per Docan 11 Dec 01:00 UTC, Amy asked him to confirm condition, not replied) and his payments MB-30 (McMaster), MB-31 (SCS USD 1,903.55), MB-32 (Bolt Depot), MB-33 (harness fallback). Vendor harness quotes MB-18 (NextPCB) and MB-27 (PCBWay): none as of 11 Dec 12:05 UTC. MB-24 review, MB-28/MB-29 wait. When pcb's C16 sheet revision lands (WAGO 221-412 at L and N), update M3′ in docs/lid-parts.md.
+- **Session crons to recreate:** only the inverter cut-off one-shot (this session's ID 67810fb2), `3 0 16 12 *` UTC, prompt: "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for NTS-400P / TRC #WEB54563 tracking. If delivery by 20 Dec isn't confirmed, re-check DigiKey and post the 250 W choice in MB-6."
+- **Helpers, jobs, watchers:** none.
+- **Issue lint:** only the known MB-18 item (old wall-of-text post, can't be edited).
+- **Rule change seen 12 Dec in ~/.claude/CLAUDE.md:** Pay Now → Pay By Others (payment link for someone else, no charge) is now allowed; still never spend money. UBC Workday signed out, don't click Login.
+- **Files sent to Chris in the last day:** none new (MB-38 renders, now closed by Chris).
+
 ## 2026-12-11 12:05 UTC, fresh session #9
 - Cron recreated: inverter cut-off one-shot, ID **67810fb2**, `3 0 16 12 *` (UTC), same prompt as below.
 - MB-38 was closed by Chris (10 Dec 20:03). Open for him: MB-37, MB-31, MB-32, MB-30, MB-33, MB-24 (review); MB-18, MB-27, MB-28, MB-29 (wait).
