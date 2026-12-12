@@ -206,8 +206,8 @@ def joints():
     zb = Z_SHT
     p["bolt_nodeA"] = flangebolt(*NODE_A, "M8", Z_P0, zb + 0.8 + 1.6 + 6.5 + 3.0)
     p["nut_nodeA"] = stud_stack(*NODE_A, zb + 0.8) - cyl_z(*NODE_A, zb, zb + 14, 4.0)
-    p["bolt_nodeB"] = hexbolt(*NODE_B, "M8", Z_P0, zb + 3.6 + 1.6 + 6.5 + 3.0)
-    p["nut_nodeB"] = stud_stack(*NODE_B, zb + 3.6) - cyl_z(*NODE_B, zb, zb + 16, 4.0)
+    p["bolt_nodeB"] = hexbolt(*NODE_B, "M8", Z_P0, zb + 3.6 + 1.6 + 6.5 + 3.0)        # length unchanged (bought bolt); the ring stack is now 2.8
+    p["nut_nodeB"] = stud_stack(*NODE_B, zb + 2.8) - cyl_z(*NODE_B, zb, zb + 16, 4.0)      # two Klauke 41R8 (1.40 each, 2026-12-12)
     zf = Z_P1 + CU
     p["bolt_foot"] = hexbolt(*FOOT, "M6", Z_P0, zf + 1.6 + 5.2 + 2.0)
     p["nut_foot"] = stud_stack(*FOOT, zf, r_w=6.0, r_n=5.75, h_n=5.2) - cyl_z(*FOOT, zf, zf + 14, 3.0)

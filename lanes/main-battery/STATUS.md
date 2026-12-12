@@ -3,7 +3,7 @@
 Current task: idle; waiting on Chris (MB-37 review, payments MB-30..33) and vendor harness quotes (MB-18, MB-27)
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: Chris payments and replies, vendor harness quotes (PCBWay images reply in PCB-30, pcb); optional: NTC lead and bumpers
-Last result: 2026-12-12 told pcb: straight M8 rings OK on the 2151 studs (C11/C13), node B (C12/C14) needs 90° upturned rings (sweep, docs/harnesses.md); inverter out for delivery
+Last result: 2026-12-12 Klauke 41R8 rings at node B modelled, P2/P4 re-routed; interference, clearance and assembly all PASS (docs/harnesses.md)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

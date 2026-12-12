@@ -101,6 +101,8 @@ def relax(p, r, rmin, F, others, att, lead, ends, iters=800, L0=None, guide=None
 
 def main(rounds=5):
     import harness17 as h
+    ONLY = set(filter(None, os.environ.get("ROUTE_ONLY", "").split(",")))      # e.g. ROUTE_ONLY=w_p2,w_p4: re-route these, keep every other wire's spline as it is
+    KEEP = {n: v for n, v in h.PATHS.items() if ONLY and n not in ONLY}
     h.PATHS = {}                                       # waypoints, not old splines
     W = h.routes(); t0 = time.time()
     f = os.path.join(HERE, "out_tower17", "sdf.npy")
@@ -110,12 +112,12 @@ def main(rounds=5):
     f2 = f.replace('sdf', 'sdf_cu'); d2_ = np.load(f2) if os.environ.get('SDF_CACHE') and os.path.exists(f2) else obstacle_field(('w_', 'tie_'), COPPER); np.save(f2, d2_); F2 = Field(d2_)
     P, L0s = {}, {}
     for n, w in W.items():
-        p = raw(w["pts"]) if n in RAW else resample(w["pts"]); P[n] = p
+        p = np.array(KEEP[n]["pts"]) if n in KEEP else (raw(w["pts"]) if n in RAW else resample(w["pts"])); P[n] = p
         L0s[n] = np.linalg.norm(np.diff(np.array(w['pts']), axis=0), axis=1).sum() * SLACK.get(n, 0.8)
     for it in range(rounds):
         mv = 0.
         for n, w in W.items():
-            if n in RAW or w.get("dressed"): continue          # dressed routes (harness17.fillet) are kept as built: true arcs, no relaxing
+            if n in RAW or w.get("dressed") or n in KEEP: continue          # dressed routes (harness17.fillet) are kept as built: true arcs, no relaxing
             oth = [(P[m], W[m]["r"]) for m in W if m != n and not h.same_group(n, m)]
             O = np.vstack([a for a, _ in oth]); R = np.concatenate([np.full(len(P[m]), W[m]['r'] + (6.0 if (m in MAINS) != (n in MAINS) else 0.0)) for m in W if m != n and not h.same_group(n, m)]); tr = cKDTree(O)
             old = P[n]; g_ = [P[m] for grp in h.BUNDLES if n in grp for m in grp if m != n]; att = (cKDTree(np.vstack(g_)), np.vstack(g_)) if g_ else None
@@ -132,6 +134,8 @@ def main(rounds=5):
         ext = f" copper {(F2(q[k:-k])[0].min() - w['r']):.1f}" if n in MAINS and len(q) > 2 * k else ""
         print(ext, end="")
         print(f"{n:20s} L {L:5.0f}  min bend R {rr:5.1f} ({rr / (2 * w['r']):4.1f} x OD)  clearance part {mid.min():5.2f}  wire {dd.min():5.2f}  at {np.round(q[i_]).astype(int).tolist()} node {i_}/{len(q)} cl at {np.round(q[k:-k][int(mid.argmin())]).astype(int).tolist() if len(q) > 2 * k else 0}", flush=True)
+        if n in KEEP:
+            out[n] = KEEP[n]; continue
         out[n] = dict(pts=[[round(float(a), 3) for a in x] for x in q], r=w["r"], length=round(float(L), 1), rbend=round(float(rr), 1))
     json.dump(out, open(os.path.join(HERE, "harness17_paths.json"), "w"), indent=0)
 if __name__ == "__main__":

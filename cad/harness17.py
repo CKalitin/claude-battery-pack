@@ -30,6 +30,20 @@ def lug90(x, y, z, ang, off, h, r_ring=8.5, r_barrel=5.0, th=1.8, hole=4.2):
     s -= cyl_z(x, y, z - 1, z + th + 1, hole)
     return s, (bx, by, z + h)
 
+KLAUKE_41R8 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "makers", "klauke_41R8.stp")
+K41R8_TH, K41R8_OFF, K41R8_TOP = 1.40, 16.25, 14.8      # measured on Klauke's STEP (2020-09-18, by pcb 2026-12-12): ring thickness, barrel axis from the hole, barrel top above the ring mid-plane
+_K41R8 = []
+def klauke41R8(x, y, z, ang):
+    """Klauke 41R8: 90 deg up-turned M8 ring for 10 AWG (6 mm2), from the maker's STEP. Ring bottom face at z, barrel at angle ang [deg]
+    about z, rising +z. STEP frame: hole at origin, ring in x-z (faces y = +-0.70), barrel rising +y, barrel axis at z = -16.25.
+    Returns (solid, barrel top point)."""
+    if not _K41R8:
+        from build123d import import_step
+        _K41R8.append(import_step(KLAUKE_41R8))
+    a = math.radians(ang)
+    s = Pos(x, y, z + K41R8_TH / 2) * Rot(0, 0, ang - 90.0) * Rot(90, 0, 0) * _K41R8[0]
+    return s, (x + K41R8_OFF * math.cos(a), y + K41R8_OFF * math.sin(a), z + K41R8_TH / 2 + K41R8_TOP)
+
 def lugS(x, y, z, ang, L=30.0, r_ring=8.5, r_barrel=4.0, th=1.8, hole=4.2):
     """Straight ring lug pointing along its lead (outline UNCONFIRMED): no bend at the lug. Returns (solid, wire point, outward unit vector)."""
     a = math.radians(ang); u = (math.cos(a), math.sin(a))
@@ -220,8 +234,9 @@ def build(solids=True):
     # ------------------------------------------------ lugs and rings on existing studs
     lc, topP1b, dP1b = lugS(*b.ST_CHG, zf, 154.0)
     li, topP3, dP3 = lugS(*b.ST_INV, zf, 240.0, L=24.0)           # short straight lug, clear of the next fuse's lift-out; the lead sweeps to -x along the wall
-    ln2, topP2 = lug90(*b.NODE_B, zb, 90.0, 17.0, 24.0)                # node B has no room for straight lugs (shunt board on the rear side): up, then a wide loop
-    ln4, topP4 = lug90(*b.NODE_B, zb + 1.8, 47.0, 17.5, 22.2)
+    # node B: no straight or flag ring fits at any angle (cad/checks/nodeb_straight_ring_sweep.py): Klauke 41R8 up-turned rings (pcb, 2026-12-12)
+    ln2, topP2 = klauke41R8(*b.NODE_B, zb, 90.0)
+    ln4, topP4 = klauke41R8(*b.NODE_B, zb + K41R8_TH, 47.0)
     for _n, _d in (("w_p1b", dP1b), ("w_p3", dP3)):
         DIRS[_n] = (DIRS[_n][0], _d, DIRS[_n][2])
     p["lug_pos_chg"], p["lug_pos_inv"], p["lug_neg_chg"], p["lug_neg_inv"] = lc, li, ln2, ln4

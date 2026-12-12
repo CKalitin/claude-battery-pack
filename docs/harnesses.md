@@ -117,7 +117,10 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
   - **Candidate found: Klauke 41R8** (90° up-turned, M8, 10 AWG; pcb's search). Klauke's own STEP (2020-09-18) was placed in the full v17 build: P2 at 90°, P4 stacked at 47° (2 × 1.40 mm).
     - Result PASS: no interference; + copper 40.0 mm (rule ≥ 10); chassis 16.3 mm (rule ≥ 7). Script: `cad/checks/nodeb_klauke_41R8.py`.
     - P2 barrel to P4 tongue: 0.87 mm. Same − node, so touching is harmless.
-    - Barrel tops sit 7–8.5 mm lower than modelled (z 271.65 / 273.05). Re-model lug90 and re-route P2/P4 when pcb confirms the MPN.
+    - **Adopted 2026-12-12** (pcb confirmed the MPN). `harness17.klauke41R8()` loads Klauke's STEP (`cad/makers/klauke_41R8.stp`); the node-B nut sits on a 2.8 mm stack.
+    - P2 and P4 re-routed alone (`ROUTE_ONLY=w_p2,w_p4 wire_router.py`; every other spline unchanged). Route P2 167.1 → 176.1 mm, P4 164.3 → 171.4 mm; order lengths 225 / 230 are unchanged.
+    - Tightest centre-line bend: P2 15.8 → 12.7 mm (2.2 × OD), P4 11.8 → 10.5 mm (1.8 × OD). That's tighter than before but not below P3 (8.3 mm, 1.4 × OD); DC leads have no bend gate ⚠️.
+    - run_tower17: no interferences. clearance_v17: PASS (+ to − 10.9, chassis 7.3). assembly_v17: PASS. The rear-plate PE barrels RA2 and RB now carry DEFLECT entries for their own jumpers, as F2 already did.
     - ⚠️ Open (pcb): class 2 stranding against UL3321 fine strand; cULus file number; buy only from Cablectrix UK.
   - Fallback if the 41R8 falls through: move a landing rather than bend a bought terminal.
 
