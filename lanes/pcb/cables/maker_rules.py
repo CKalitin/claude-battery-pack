@@ -93,7 +93,7 @@ LOOSE = [
  ("C16 L/N joint WAGO 221-412", "Ratings", "UL: \"Rated voltage (UL) 600 V\", \"Rated current UL 20 A\"; IEC 450 V / 32 A; cULus UL 486C E69654; T85, 105 °C continuous", "WAGO 221-412 data sheet, version 10.12.2026, pp. 2-4", "120 VAC, 4 A (400 W / 110 V); lid ambient < 85 °C", "PASS", ""),
  ("C16 L/N joint WAGO 221-412", "Strip length and fit", "\"Strip length 11 mm\"; 13.1 x 8.3 x 18.6 mm (w x h x d)", "WAGO 221-412 data sheet, version 10.12.2026, p. 3", "vendor strips 11 and closes the lever; lid fit confirmed by main-battery 10 Dec (v17 STL voxel check: 28 x 10 x 21 free side by side at ~(131, 56, 304.5); keep out of y < 42 over the 5191 lift-out and the strap-top nut; levers closed before the lid shuts; tied to the A2 bundle)", "PASS", ""),
  ("P24", "Vendor wire, lugs, heat shrink", "MPNs picked 2026-12-12: FER10 Panduit FSD82-12-C, R8_10 PN10-56R-D, QC10 DPF10-250FIB-D, QC18 DNF18-250FIB-M (PB10 TE 62253-2 earlier); F8_10 none", None, "cables C05, C10-C14 BLOCKED / PROVISIONAL; sheets take the MPNs at the next rev", "OPEN", ""),
- ("F8_10 M8 flag ring, 12-10 AWG", "Part number exists", "no catalog M8 (5/16 in) flag terminal for 12-10 AWG found (DigiKey API: TE 36269-36274 stop at 1/4 in, JST FG5.5 to #10, ABB, Molex, Heyco; 2 web searches; maker catalogues not browsed)", None, "C11 C12 C13 drawn with a flag: re-route for the straight PN10-56R-D (M 24.1) or find a maker flag; tell main-battery (bay routing)", "OPEN", ""),
+ ("F8_10 M8 flag ring, 12-10 AWG", "Part number exists", "no catalog M8 (5/16 in) flag terminal for 12-10 AWG found (DigiKey API: TE 36269-36274 stop at 1/4 in, JST FG5.5 to #10, ABB, Molex, Heyco; 2 web searches; maker catalogues not browsed)", None, "C11 and C13 (2151 studs): straight PN10-56R-D, main-battery OK 12 Dec. C12 and C14 (node B): CAD has 90 deg up-turned lugs (no room for straight, shunt board behind); main-battery is checking straight rings; else find a maker 90 deg ring for M8 and 10 AWG", "OPEN", ""),
 ]
 RULES.update({
  # MPNs picked 2026-12-12 (helper pcb-terminal-mpns; key values re-read by pcb from the Panduit PDFs). C05 and C10-C14 are
@@ -105,7 +105,7 @@ RULES.update({
  "R8_10": [("Wire size", "\"#12-10 AWG [4,0-6,0 mm2] STRANDED AND SOLID COPPER\"", PN10, "awg", 10, 12),
            ("Insulation OD", "\"Ø .120 [3,05] MIN WIRE INSULATION\"; \"Ø .225 [5,72] MAX WIRE INSULATION\"", PN10, "od", 3.05, 5.72),
            ("Hole, length, strip, tool", "5/16 in, H .33 [8,4]; L 30.7, W 13.2, M (hole centre to sleeve end) .95 [24,1]; \"WIRE STRIP LENGTH: 9/32\" [7,1 mm +0,8 -0]\"; tools CT-1550/1551 (\"NOT UL/CSA WITH #10AWG SOLID\"), CT-2500", PN10, "note", "OPEN",
-            "M8 stud fits; hole-to-barrel-rear 24.1 is past make_sheets' 16-22 estimate: C14 length to be re-run at the sheet rev ⚠️; strip 7.1 not yet on sheet C14")],
+            "M8 stud fits. 2151 studs (C11 P1b, C13 P3): main-battery 12 Dec says straight rings fit; harness17 models them straight (lugS, hole-to-wire 30 / 24, ring Ø17), so this replaces F8_10 there. Node B (C12, C14): HOLD, not committed; CAD uses 90 deg up-turned lugs, and main-battery is checking straight rings. Strip 7.1 not on the sheets yet")],
  "QC10": [("Tab size", "\".250 X .032 [6,3 X 0,8]\"", DPF, "note", "PASS", "relay tabs 6.3 x 0.8 (TE V23134)"),
           ("Wire size", "\"12-10 | 4,0-6,0 | YELLOW\"; \"STRANDED COPPER WIRE ONLY\"", DPF, "awg", 10, 12),
           ("Insulation OD", "MAX \".22 [6,0]\", MIN \".14 [3,6]\"", DPF, "od", 3.6, 6.0),
