@@ -5,6 +5,7 @@ Blockers: Chris: OK to send Eight Amps the packet (PCB-29)
 Next step: Mon 14 Dec ~00:30 UTC: re-test the GE8266581 link (chk.py) before Zep's day; PCBWay quote (Taylor, Mon); then the next sheet rev
 
 Last result: 12 Dec 21:47 UTC checkpoint: no new mail from PCBWay, NextPCB, Zep or Eight Amps; nothing from Chris; all waiting
+Idle-ok: all waiting on others (Chris PCB-29, PCBWay quote PCB-30, Zep payment PCB-22, NextPCB PCB-31) until Mon 14 Dec
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
