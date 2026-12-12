@@ -99,10 +99,22 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | ID | From → to | Wire | Ends | Current / fuse | Length (route → order) |
 |---|---|---|---|---|---|
 | **P1a Charger + to relay** | NPB-360 TB V+ (−124, 38, 240) → relay pin 30 (−141, 59, 286) | 10 AWG red | TB: bootlace ferrule ⚠️ (DT-66 screw terminal) → 6.3 mm FASTON receptacle for 10–12 AWG ⚠️ | 20 A | 83 → **150** mm |
-| **P1b Relay to fuse** | relay pin 87 (−141, 73, 286) → 2151 charger stud (45, −45, 282), 90° lug barrel up | 10 AWG red | FASTON → 5/16″ (M8) ring (2151 output stud is 5/16″, audit 2026-12-03) | 20 A; MRBF 30 A | 326 → **390** mm |
-| **P2 Charger −** | NPB-360 TB V− (−124, 18, 240) → shunt node B (−80.5, −59, 256), 90° lug | 10 AWG black | ferrule → M8 ring (node-B bolt M8 ✓) | 20 A | 129 → **190** mm |
-| **P3 Inverter +** | NTS-400P TB1 (red 1327) (−111, −9, 290) → 2151 inverter stud (71, −45, 282), 90° lug | 10 AWG red (max for 261G2) | **Anderson 1327 + 261G2-LPBK** → 5/16″ (M8) ring | 41 A at 400 W, 11 V; MRBF 50 A | 279 → **340** mm |
+| **P1b Relay to fuse** | relay pin 87 (−141, 73, 286) → 2151 charger stud (45, −45, 282), straight ring (harness17 lugS, 154°) | 10 AWG red | FASTON → 5/16″ (M8) ring (2151 output stud is 5/16″, audit 2026-12-03) | 20 A; MRBF 30 A | 326 → **390** mm |
+| **P2 Charger −** | NPB-360 TB V− (−124, 18, 240) → shunt node B (−80.5, −59, 256), 90° upturned lug | 10 AWG black | ferrule → M8 ring (node-B bolt M8 ✓) | 20 A | 129 → **190** mm |
+| **P3 Inverter +** | NTS-400P TB1 (red 1327) (−111, −9, 290) → 2151 inverter stud (71, −45, 282), straight ring (lugS, 240°, 24 mm hole to wire) | 10 AWG red (max for 261G2) | **Anderson 1327 + 261G2-LPBK** → 5/16″ (M8) ring | 41 A at 400 W, 11 V; MRBF 50 A | 279 → **340** mm |
 | **P4 Inverter −** | TB1 (black 1327G6) → node B | 10 AWG black | 1327G6 + 261G2-LPBK → M8 ring (node-B bolt M8 ✓) | 41 A | 90 → **150** mm |
+
+**Ring shape at the M8 landings (2026-12-12, pcb asked; main-battery self-check, not a review):**
+- **2151 studs (P1b = C11, P3 = C13): straight ring.** The CAD has always modelled a straight lug here (`harness17.py` `lugS`). pcb's pick: Panduit PN10-56R-D (12–10 AWG, 5/16″, hole 8.4, L 30.7, W 13.2, hole to sleeve end 24.1 mm; Panduit drawing A41186 rev 14). It sits inside the modelled envelope (ring Ø17, 24–30 mm hole to wire).
+- **Node B (P2 = C12, P4 = C14): 90° upturned ring** (ring flat on the stud, tongue 17–17.5 mm, barrel turned up out of the ring plane, ≤ 24 mm tall; `lug90`).
+  - Losing option, straight ring: swept 0–345° in 15° steps (PN10 body 30.7 mm, then a 10 AWG bend at R 17.4 = 3 × OD 5.8). Every angle collides:
+    - 0–45°: SB175 housing or its − contact;
+    - 60–150°: deck 2, only 17 mm above the bar;
+    - 120–240°: the shunt PCB, 14 mm from the hole;
+    - 210–345°: the wall.
+  - Losing option, flag ring: same failure, because the wire still leaves horizontally.
+  - Script `cad/checks/nodeb_straight_ring_sweep.py`: bounding boxes from the 11 Dec STLs, sleeve OD 8.4 assumed ⚠️.
+  - ⚠️ No catalog 10 AWG M8 upturned ring found yet (pcb is searching). Fallback: move a landing rather than bend a bought terminal.
 
 ### Mains (UL 1015 / 105 ℃, 18 AWG, kept apart from LV, W5)
 | ID | From → to | Ends | Pinout | Length (route + loop → order) |
