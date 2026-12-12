@@ -4,7 +4,7 @@ Current task: NextPCB boards GE8266581 (Zep to pay, PCB-22; DFA pre-review, PCB-
 Blockers: Chris: Send the PCBWay reference-image reply (PCB-30); OK to send Eight Amps the packet (PCB-29)
 Next step: on PCB-30 Send, reply to Taylor with the PDF; if Zep hasn't paid by ~19:45 UTC 12 Dec, re-make the Pay-by-Others link (HANDOFF NOW); fallback: OPEN maker-rules rows
 
-Last result: 12 Dec 13:05 UTC: node B lug = Klauke 41R8 (main-battery CAD fit: no interference, clearances pass); C11/C13 = Panduit PN10-56R-D; all harness terminal MPNs now picked (maker_rules.py)
+Last result: 12 Dec 13:45 UTC: Klauke 41R8 is in main-battery's model at node B, all checks pass; new routes C12 176.1, C14 171.4 queued for the next sheet rev (after the PCBWay quote)
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
