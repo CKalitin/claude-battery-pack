@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: NextPCB boards GE8266581 (Zep to pay, PCB-22; DFA pre-review, PCB-31); PCBWay harness reference images (PCB-30); Eight Amps packet (PCB-29)
-Blockers: Chris: Send the PCBWay reference-image reply (PCB-30); OK to send Eight Amps the packet (PCB-29)
-Next step: on PCB-30 Send, reply to Taylor with the PDF; if Zep hasn't paid by ~19:45 UTC 12 Dec, re-make the Pay-by-Others link (HANDOFF NOW); fallback: OPEN maker-rules rows
+Current task: NextPCB boards GE8266581 (Zep to pay, PCB-22; DFA pre-review, PCB-31); PCBWay harness quote (PCB-30, reference images sent); Eight Amps packet (PCB-29)
+Blockers: Chris: OK to send Eight Amps the packet (PCB-29)
+Next step: wait for PCBWay's quote (Taylor, Mon 14 Dec), then post on PCB-30 and MB-27; if Zep hasn't paid by ~19:45 UTC 12 Dec, re-make the Pay-by-Others link (HANDOFF NOW); then the next sheet rev
 
-Last result: 12 Dec 13:45 UTC: Klauke 41R8 is in main-battery's model at node B, all checks pass; new routes C12 176.1, C14 171.4 queued for the next sheet rev (after the PCBWay quote)
+Last result: 12 Dec 14:00 UTC: on Chris's Send, emailed Taylor (PCBWay) the reference-images PDF word for word (Gmail in Chrome; the connector can't carry 2.3 MB); PCB-30 now wait
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
