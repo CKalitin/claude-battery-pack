@@ -1,5 +1,13 @@
 # main-battery handoff (latest entry 2026-12-11)
 
+## 2026-12-12 12:10 UTC, fresh session #10 — READ FIRST
+- **Doing:** nothing active; idle-ok (everything waits on Chris or vendors).
+- **Inverter done:** TRC #WEB54563 (NTS-400P-112) out for delivery 11 Dec 17:12 UTC, estimated 12 Dec. The 15 Dec cut-off cron is **cancelled and not needed** (schedule.md, requests.md updated). **No session crons to recreate.**
+- **PCBWay (MB-27):** Taylor asked 12 Dec 03:15 UTC for reference images or 3D screenshots. pcb owns the reply in PCB-30 (images ready, waiting on Chris's OK). Pointer posted in MB-27.
+- **Still open, unchanged:** Docan's request to confirm the cells arrived in good condition (MB-37, not replied: it would speak for Chris); payments MB-30..33; NextPCB harness quote MB-18 (none yet); when pcb's C16 sheet revision lands (WAGO 221-412 at L and N), update M3′ in docs/lid-parts.md.
+- **Helpers, jobs, watchers:** none. Lint: only the known MB-18 item.
+- **Files sent to Chris in the last day:** none.
+
 ## 2026-12-12, before fresh restart #10 — READ FIRST
 - **Doing:** nothing active; idle-ok (everything waits on Chris or vendors).
 - **Exact next step:** none of my own. Answer Chris on MB-37 (review; cells delivered to Bellingham per Docan 11 Dec 01:00 UTC, Amy asked him to confirm condition, not replied) and his payments MB-30 (McMaster), MB-31 (SCS USD 1,903.55), MB-32 (Bolt Depot), MB-33 (harness fallback). Vendor harness quotes MB-18 (NextPCB) and MB-27 (PCBWay): none as of 11 Dec 12:05 UTC. MB-24 review, MB-28/MB-29 wait. When pcb's C16 sheet revision lands (WAGO 221-412 at L and N), update M3′ in docs/lid-parts.md.

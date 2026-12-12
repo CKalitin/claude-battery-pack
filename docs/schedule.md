@@ -25,4 +25,6 @@ Sources: [SCS lead times](https://sendcutsend.com/lead-times-new/), [SCS powder 
 Issues: MB-9 (schedule, replaces MB-4), MB-5 (cells question), MB-6 (inverter question).
 
 
+> **2026-12-12: inverter shipped.** TRC order #WEB54563 (NTS-400P-112) was out for delivery on 11 Dec 17:12 UTC, with estimated delivery 12 Dec (TRC email). The 15 Dec cut-off check is no longer needed; the 250 W fallback is dropped.
+>
 > **Inverter dates (Chris, 3 Dec):** need it by **Sun 20 Dec**; order cut-off **Tue 15 Dec**, normal shipping ("Ok Dec 15 cutoff"). On 15 Dec, if no NTS-400P seller has confirmed delivery by 20 Dec in writing, the 250 W choice (NTS-250P-112, re-check DigiKey stock) goes to Chris in MB-6.
