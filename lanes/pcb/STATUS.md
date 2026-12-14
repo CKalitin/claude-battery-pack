@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: split the NextPCB order: NextPCB $500 sponsorship (Zep, 14 Dec) for the boards it covers, PCBWay quotes and sponsorship (Liam) for the rest (Chris, 14 Dec)
-Blockers: Chris: click Google sign-in on the NextPCB login tab over RDP (christopher.kalitin@gmail.com) so I can make the LED-and-flex pay link (PCB-22); OK to send Eight Amps the packet (PCB-29)
-Next step: after sign-in: NextPCB package LED and flex, Pay by Others link; fill Zep draft zep17 and show Chris (not sent); Liam (BMS) email still to OK
+Blockers: Chris: OK the Gretchen and Zep emails on PCB-22 (all three boards at NextPCB with coupons); OK to send Eight Amps the packet (PCB-29)
+Next step: on OK send gretchen1 (reply to 1a2732deb7297bad) and zep18 (reply to 1a273471d51e9c20); watch for the new PI and Zep answer; PCBWay flex quote (helper) as fallback
 
-Last result: 14 Dec ~07:10 UTC: split plan on PCB-22 (LED and flex at NextPCB ~$476 under Zep $500; BMS to PCBWay ~$465, rev C1 uploaded W703793AS1P19/T-1P20); both emails reviewed and on the card
+Last result: 14 Dec ~07:30 UTC: old NextPCB group gone; 2 unused coupons ($500 Rev 0 SMT, 50% SMT); new PI GE8275616 with -400; BOMs confirmed; emails reviewed and on PCB-22
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
