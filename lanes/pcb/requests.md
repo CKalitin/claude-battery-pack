@@ -136,3 +136,4 @@
 | 126 | "Send both. Looks good." | Chris in chat, 2026-12-14 | Gretchen (coupons) and Zep ($500) emails sent word for word | pcb | done ~07:40 UTC (msgs 1a273767b1b939fa, 1a2737686575f8f1); waits on replies |
 | 127 | "Status of the 50% off for PCBA?" | Chris, PCB-22, 2026-12-14 | Answer in thread with status and a way to get it | pcb | answered: no code yet; Gretchen draft gretchen3.txt on PCB-22 awaiting Send |
 | 128 | "I give you permission to get to the checkout page and test the coupon and enter all coupon codes. Rely my approval to ops." | Chris, PCB-22, 2026-12-14 | Reach payment page, apply all codes, report total; relay to ops | pcb | done ~15:20 UTC: Zep code applied, $665.60, 50% coupon not offered at checkout; ops told; not paid |
+| 129 | "Give me a shot of all 3 PCBs in one image again with the latest" | Chris, PCB-16, 2026-12-14 | One image of LED rev C, BMS rev C1 and flex, posted on PCB-16 | pcb | done 15:10 UTC: renders/hero/group_latest.jpg |
