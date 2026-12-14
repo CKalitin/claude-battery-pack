@@ -4,7 +4,7 @@ Current task: PCB-22 NextPCB order (all three boards, Zep $500 code applied, $66
 Blockers: Chris: pay PCB-22 (US $665.60, payment page open in Chromium, Zep's code applied); OK to send Eight Amps the packet (PCB-29)
 Next step: after Chris pays: verify paid, close the payment tab, send Zep thank-you (zep19.txt) on his OK; publicity drafts in lanes/pcb/publicity-nextpcb.md
 
-Last result: 14 Dec ~15:30 UTC: group shot posted (PCB-16); Zep thank-you and publicity drafts on PCB-22; Liam email held (no PCBWay part left)
+Last result: 14 Dec 15:47 UTC checkpoint: no NextPCB payment yet; PCBWay flex quote W703793AS1P23 passed review (fallback only, not needed)
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
