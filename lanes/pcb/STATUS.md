@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: split the NextPCB order: NextPCB $500 sponsorship (Zep, 14 Dec) for the boards it covers, PCBWay quotes and sponsorship (Liam) for the rest (Chris, 14 Dec)
+Current task: PCB-22 NextPCB order (all three boards, Zep $500 code applied, $665.60): Chris pays; then Zep thank-you and publicity
 Blockers: Chris: pay PCB-22 (US $665.60, payment page open in Chromium, Zep's code applied); OK to send Eight Amps the packet (PCB-29)
-Next step: after Chris pays: confirm order shows paid, draft thank-you to Zep for his OK; publicity commitments (2 X posts, LinkedIn, GitHub, website logo)
+Next step: after Chris pays: verify paid, close the payment tab, send Zep thank-you (zep19.txt) on his OK; publicity drafts in lanes/pcb/publicity-nextpcb.md
 
-Last result: 14 Dec ~15:20 UTC: on Chris's OK, reached NextPCB payment page, Burnaby, Zep's code applied: total US $665.60; 50% coupon not offered at checkout; not paid
+Last result: 14 Dec ~15:30 UTC: group shot posted (PCB-16); Zep thank-you and publicity drafts on PCB-22; Liam email held (no PCBWay part left)
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
