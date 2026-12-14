@@ -1,6 +1,8 @@
 # pcb handoff (updated 2026-12-12 ~12:05 UTC before a fresh restart)
 
 ## NOW (12 Dec ~12:05 UTC; this block wins over everything below)
+
+**NOW (14 Dec ~07:10 UTC): board split for sponsorship (PCB-22, state you).** Zep 06:39 UTC (msg 1a273471d51e9c20): $500 max, asks 2+ X posts @NextPCB, LinkedIn mention, GitHub link, website logo. Chris (chat): 'They can only do $500 ... we get the rest from PCBWay. Perfect.' Plan: LED and flex stay at NextPCB (815.05 - 400 + 37.88, x1.05 fee = ~$476 < $500); BMS to PCBWay (rev C $465.24 for 5 assembled; rev C1 uploaded 14 Dec as W703793AS1P19 / T-1P20W703793A, $268.90 before parts, subject to audit; old T-1P18 gone from cart). Drafts (reviewed, on PCB-22 card): /home/claude/pcb-work/tmp/zep15.txt (reply to 1a273471d51e9c20) and liam15.txt (reply in thread 1a215767411a1e6a to 1a23ee6e480e5d75). On Send both: send both word for word, post sent; when Zep confirms the discount stays, re-make NextPCB package with LED and flex only (Pay Now -> Pay By Others, nothing charged), draft the link email for Chris. NextPCB 14 Dec PI is numbered GE8275616 (same lines). PCB-31 closed (DFA starts on payment). PCBWay quotes in /home/claude/pcb-work/pcbway-quotes/.
 **State:** all waiting. Checkpoints 04:01-12:01 UTC on 12 Dec found no new vendor mail and no Chris replies.
 
 **Open threads**
