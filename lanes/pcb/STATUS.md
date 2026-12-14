@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: split the NextPCB order: NextPCB $500 sponsorship (Zep, 14 Dec) for the boards it covers, PCBWay quotes and sponsorship (Liam) for the rest (Chris, 14 Dec)
-Blockers: Chris: OK the Zep and Liam emails for the board split (PCB-22); OK to send Eight Amps the packet (PCB-29)
-Next step: on Chris OK send Zep (zep15) and Liam (liam15); re-make the NextPCB package with LED and flex; PCBWay rev C1 BMS parts review (W703793AS1P19 / T-1P20)
+Blockers: Chris: click Google sign-in on the NextPCB login tab over RDP (christopher.kalitin@gmail.com) so I can make the LED-and-flex pay link (PCB-22); OK to send Eight Amps the packet (PCB-29)
+Next step: after sign-in: NextPCB package LED and flex, Pay by Others link; fill Zep draft zep17 and show Chris (not sent); Liam (BMS) email still to OK
 
 Last result: 14 Dec ~07:10 UTC: split plan on PCB-22 (LED and flex at NextPCB ~$476 under Zep $500; BMS to PCBWay ~$465, rev C1 uploaded W703793AS1P19/T-1P20); both emails reviewed and on the card
 ## Notes
