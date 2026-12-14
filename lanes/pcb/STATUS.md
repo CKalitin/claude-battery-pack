@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: NextPCB boards GE8266581 (Zep to pay, PCB-22; DFA pre-review, PCB-31); PCBWay harness quote (PCB-30, reference images sent); Eight Amps packet (PCB-29)
-Blockers: Chris: send or keep holding the Zep follow-up (PCB-22); OK to send Eight Amps the packet (PCB-29)
+Blockers: Chris: OK to send Eight Amps the packet (PCB-29)
 Next step: watch mail for Zep's payment or reply (Zep's Monday); PCBWay quote (Taylor, Mon); then the next harness sheet rev
 
-Last result: 14 Dec 03:47 UTC checkpoint (mail via helper): no new vendor mail; no Zep reply or payment; held follow-up on PCB-22 card (you)
+Last result: 14 Dec 05:01 UTC: short ping sent to Zep on Chris's 'Decision: Send' (msg 1a272ec947615c14; link re-tested OK first); PCB-22 waits on Zep
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
