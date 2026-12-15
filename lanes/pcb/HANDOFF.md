@@ -194,3 +194,5 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - 15 Dec 04:05 UTC: Chris decided BMS to PCBWay. Drafts (reviewed by pcb-PCB-22-draft-review2): gretchen5.txt (reply to her 02:16 UTC GE8285990 mail, keep cc), zep21.txt (reply in Zep code thread, AFTER gretchen5), liam17.txt (reply to Liam 1a23ee6e480e5d75, thread 1a215767411a1e6a). Superseded: gretchen4, liam16. zep20 thank-you stays for after payment. Awaiting "Send".
 
 - 15 Dec 04:20 UTC: re-drafted per Chris: gretchen6.txt (budget reason, no Zep line), liam18.txt (short), zep21.txt unchanged. Send order: Gretchen, Zep, Liam.
+
+- 15 Dec 04:40 UTC SENT on Chris "Send all.": Gretchen reply-all 1a277e94f30d759c (thread 1a2777d3a614d15c), Zep 1a277e964162ae90 (thread 1a20d2fd269afcf8), Liam 1a277e96b46d3699 (thread 1a215767411a1e6a). PCB-22 = wait. GE8285990 still open, do not pay. Payment tab 1981154028 on orderPacket page, still open (close once the new package is made).

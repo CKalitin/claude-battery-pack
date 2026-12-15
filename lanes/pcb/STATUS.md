@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-22: BMS moves to PCBWay (Chris decided); Gretchen, Zep, Liam emails drafted
-Blockers: Chris: Send the three PCB-22 drafts (Gretchen split and confirm $400; Zep replacement $500 code, his code ends today; Liam ~$500 BMS sponsor); OK Eight Amps packet (PCB-29)
-Next step: on Send: gretchen6 (reply to her 02:16 GE8285990 mail, keep cc), then zep21 (Zep code thread), then liam18 (Liam thread); then LED and flex pay page; zep20 after payment
+Current task: PCB-22: BMS to PCBWay; LED and flex at NextPCB; emails out, waiting on Gretchen, Zep, Liam
+Blockers: Gretchen: LED and flex package and $400 answer; Zep: replacement $500 code; Liam: BMS sponsorship; Chris: OK Eight Amps packet (PCB-29)
+Next step: mail watch; on Gretchen new package: verify contents and discounts, post total on PCB-22 for Chris to pay; zep20 thank-you after payment on Send
 
-Last result: 15 Dec 04:05 UTC: three drafts on PCB-22 (reviewed PASS); flagged $400 offer likely drops to $200 without BMS (~$700 sponsor total, LED and flex ≈ $161)
+Last result: 15 Dec 04:40 UTC: Gretchen, Zep, Liam emails sent on Chris "Send all."
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
