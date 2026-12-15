@@ -204,3 +204,4 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - Still waiting on Chris: pay GE8287098, Send Liam (liam19), then Send Zep (zep20). Tab 1981154028 still open on the NextPCB unfinished-payment page.
 - 15 Dec 13:40 UTC Gretchen nudge (msg 1a279eee8bb48270): 11–16 working days, delivery by 31 Dec if paid today; asks what holds Chris back. Not replied. PCBWay LED T-1P22 passed review 13:04 (moot). Posted on PCB-22.
 - 15 Dec 19:50 UTC: PCB-29 closed, Chris: "Don't send" (Eight Amps packet never sent).
+- 15 Dec ~20:00 UTC: Chris says paid GE8287098 on NextPCB. No confirmation mail yet at 19:42 UTC; check at next checkpoint and post on PCB-22. zep20 now names GE8287098; zep20 and liam19 posted, wait on Send.
