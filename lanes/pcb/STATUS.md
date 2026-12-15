@@ -2,7 +2,7 @@
 
 Current task: PCB-22: BMS moves to PCBWay (Chris decided); Gretchen, Zep, Liam emails drafted
 Blockers: Chris: Send the three PCB-22 drafts (Gretchen split and confirm $400; Zep replacement $500 code, his code ends today; Liam ~$500 BMS sponsor); OK Eight Amps packet (PCB-29)
-Next step: on Send: Gretchen (reply to her 02:16 GE8285990 mail, keep cc) then Zep (his code thread) then Liam (sponsorship thread); then pay page for LED and flex; zep20 thank-you after payment
+Next step: on Send: gretchen6 (reply to her 02:16 GE8285990 mail, keep cc), then zep21 (Zep code thread), then liam18 (Liam thread); then LED and flex pay page; zep20 after payment
 
 Last result: 15 Dec 04:05 UTC: three drafts on PCB-22 (reviewed PASS); flagged $400 offer likely drops to $200 without BMS (~$700 sponsor total, LED and flex ≈ $161)
 ## Notes
