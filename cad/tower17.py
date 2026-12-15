@@ -607,13 +607,13 @@ IMD_YZ = _sn(TOP_SCREW_K, 0)                                    # rear plate, -y
 
 FOOT_YC, FOOT_LEN = 61.6, 12.0                                   # on the leg's flat sole (|y| 55..68.3); the corner beyond is rounded (review passes 5-7: no fangs)
 def feet():
-    """4 x push-on rubber edge trim (catalog U profile for 3.2 mm): a straight 12 mm length on each leg's flat sole, rounded ends, 2 mm under the plate."""
+    """4 x McMaster 8507K43 neoprene U trim (inside 3.18 x 6.35, outside 6.35 x 7.94, wall 1.59; page read 2026-12-15): a straight 12 mm length on each leg's flat sole, 1.59 mm under the plate."""
     out = []
     for x in (XF + PT / 2, XR - PT / 2):
         for s in (-1, 1):
             y0, y1 = s * FOOT_YC - FOOT_LEN / 2, s * FOOT_YC + FOOT_LEN / 2
-            b_ = box(x - PT / 2 - 2.0, x + PT / 2 + 2.0, y0, y1, PZ0 - 2.0, PZ0 + 6.0)
-            b_ = fillet(b_.edges().filter_by(Axis.X), 1.5) - box(x - PT / 2, x + PT / 2, y0 - 3, y1 + 3, PZ0, PZ0 + 9.0)
+            b_ = box(x - PT / 2 - 1.59, x + PT / 2 + 1.59, y0, y1, PZ0 - 1.59, PZ0 + 6.35)
+            b_ = fillet(b_.edges().filter_by(Axis.X), 1.2) - box(x - PT / 2, x + PT / 2, y0 - 3, y1 + 3, PZ0, PZ0 + 9.0)
             out += list(b_.solids())
     return Compound(out)
 
@@ -996,7 +996,7 @@ D2_POST_XY = [(-132.0, -6.0), (-143.0, 28.0), (95.9, -26.0), (115.0, 74.0)]     
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
-SIDE_PAD = (151.92, 5.0, 5.9, 188.0)                                # D52 (Chris, MB-11 2026-12-01: end plates): 4 rubber bumpers Ø10 on the walls beside the end-plate edges (±79): 0.5 gap; part not chosen, 5.9 thick ⚠️
+SIDE_PAD = (151.92, 6.35, 5.95, 188.0)                               # D52 (Chris, MB-11 2026-12-01: end plates): 4 McMaster 95495K24 bumpers (tapered square 12.7 x 12.7 x 5.95, PU 65A, -18..82 °C; McMaster page read 2026-12-15) on the walls beside the end-plate edges (±79): 0.45 gap; modelled as the full 12.7 square (taper ignored, conservative)
 D1Y = FY                                                         # ±79; ±81.9 side stop tried 2026-11-30 and reverted: FE shows the floor alone is enough (fe_side*.py)
 def deck1():
     t = box(-FX, FX, -D1Y, D1Y, Z_DECK1, Z_D1)
@@ -1021,7 +1021,7 @@ SHELF = (-104.0, 10.0, -34.0)                                      # deck 2 reac
 def side_pads():
     """4 rubber bumpers stuck inside the walls at deck-1 height: side stops for the module (D52)."""
     x, r, h, z = SIDE_PAD
-    return Compound([cyl_y(sx * x, *sorted((sy * (W / 2 - T), sy * (W / 2 - T - h))), z, r) for sx in (-1, 1) for sy in (-1, 1)])
+    return Compound([box(sx * x - r, sx * x + r, *sorted((sy * (W / 2 - T), sy * (W / 2 - T - h))), z - r, z + r) for sx in (-1, 1) for sy in (-1, 1)])
 
 def tie_holes():
     """Pairs of Ø3.2 holes each side of the shelf wires."""
@@ -1074,8 +1074,8 @@ def chg_brackets():
     return Compound(out)
 
 def chg_pads():
-    """2 silicone bumpers on the charger's +y top, lightly pressed by deck 2 (modelled 0.2 short of it)."""
-    return Compound([cyl_z(x, CHG_Y1 - 8.0, Z_D1 + CHG[2], Z_DECK2 - 0.2, 4.0) for x in (CHG_X0 + 62.0, CHG_X0 + 130.0)])            # clear of the inverter screw heads (x -80, 94)
+    """2 McMaster 95495K65 dome bumpers (Ø7.9 x 1.98, PU 65A, -18..82 °C ⚠️ bench: charger top < 75 °C at full charge, else 5781T113 silicone 93 °C) on the charger's +y top; 0.32 under deck 2 (2.3 space)."""
+    return Compound([cyl_z(x, CHG_Y1 - 8.0, Z_D1 + CHG[2], Z_D1 + CHG[2] + 1.98, 3.95) for x in (CHG_X0 + 62.0, CHG_X0 + 130.0)])            # clear of the inverter screw heads (x -80, 94)
 
 CHG_VPOS = (CHG_X0 + 2.0, 38.0, 240.0)                           # V+ / V- screw terminals ⚠️ positions unread
 CHG_VNEG = (CHG_X0 + 2.0, 18.0, 240.0)

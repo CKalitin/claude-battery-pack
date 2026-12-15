@@ -77,7 +77,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 **BMS-connector facts:**
 - **Insulation OD:** Mini-Fit Jr 5556 crimps take a larger insulation OD than Micro-Fit (≤ 1.85 mm); check the 39-00-0038 drawing before choosing 18 AWG wire ⚠️. The modelled 18 AWG is thin-wall (1.85 mm).
 - Mated height **13.8 mm** (55690002-SD): the board was lowered 2 mm (1 mm standoffs) so plugs clear the lid by 2.1 mm.
-- **Box-air NTC = Vishay NTCLE413E2103F102L** (10 k, B 3435 K) with AWG30 leads, too thin for a Mini-Fit crimp. The vendor splices it to 22–24 AWG with heat shrink, or we pick a probe with thicker leads ⚠️.
+- **Box-air NTC = TEWA TT02-10KC8-T105-1500** (picked 2026-12-15; 10 k ±1 %, B25/85 3435 K ±1 %, Ø5 × 20 TPE tip, 2 × AWG24 TPE leads 1.5 m; TEWA Rev 00 24.09.2015 p. 1; DigiKey 1912-1041-ND, USD 4.75). AWG24 is in the Mini-Fit Jr 39-00-0038/0039 range (18–24 AWG, insulation Ø1.30–3.10, Molex part datasheet 09/14/2022), so no splice: cut to 200 mm, strip the jacket, crimp. ⚠️ Single-core insulation OD unpublished: measure ≥ 1.30 mm before crimping. Losing options: Vishay NTCLE413E2103F102L (AWG30, needs a splice), TE GA10K3435STM010 (AWG24 zipcord, USD 15.61, 1 m), TEWA TT0P (AWG26, needs 39-00-0047, bare copper cap inside the pack).
 - **GV14 coil:** Sensata forbids an external diode (internal TVS; X2 can reach B+ + 55 V at turn-off). The board uses 100 V FETs; the harness wire must be ≥ 100 V rated (any normal hook-up wire is).
 
 ### Signal (BMS side Molex Mini-Fit Jr 5557 housings, tin 39-00-0038 crimps; 22–24 AWG unless noted)
@@ -228,7 +228,7 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/t
 - ✓ Cable ties modelled (`cad/ties17.py`, 20): 3 loops through deck-2 hole pairs, the rest bundle ties. Single leads (H2b, H5, PE) carry none.
 - Chris: the existing shunt harness, its far-end connector and length (H1).
 - Chris: vendor. Loombotic ≈ $2,245 vs NextPCB ≈ $495 (estimate, or $0 if Zep sponsors) vs PCBWay (unquoted).
-- Lid parts chosen (2026-12-03): Schurter 6162.0005 inlet (soldered at lid assembly), Qualtek 739W-X2/45 outlet (IDC), E-Switch PV1F240SS button; PE: one splice by the lug (C17). ⚠️ Still to pick: NTC lead. Antenna picked 2026-12-04 (MB-34): Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR on the rear plate.
+- Lid parts chosen (2026-12-03): Schurter 6162.0005 inlet (soldered at lid assembly), Qualtek 739W-X2/45 outlet (IDC), E-Switch PV1F240SS button; PE: one splice by the lug (C17). NTC probe picked 2026-12-15: TEWA TT02-10KC8-T105-1500. Antenna picked 2026-12-04 (MB-34): Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR on the rear plate.
 - ⚠️ Confirm: Tesla J1 housing, relay coil tab size, fan lead wires and length, NPB-360 TB wire range for 10 AWG.
 
 ## LED / J6 / J3 mis-mate rule (pcb review 3, 2026-12-01)

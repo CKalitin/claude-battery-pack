@@ -49,12 +49,12 @@
 | P14 | L-com ACPWRC-C13LR right-angle C13 (charger lead) | 1 | 28.09 | 28.09 | l-com (2026-11-25) | ✓ |
 | P15 | Wall cord NEMA 5-15P to C13 (into the lid inlet), 18 AWG SJT ≥ 10 A, 2 m | 1 | 8.00 | 8.00 | any UL-listed cord ⚠️ MPN not chosen | ⚠️ |
 | P16 | External Wi-Fi antenna (MB-34): TE Linx **ANT-2.4-LCW-RPS** (DigiKey ANT-2.4-LCW-RPS-ND, CAD 5.95) + bulkhead pigtail **CSI-RGFB-300-UFFR** (U.FL → RP-SMA jack, 300 mm; CSI-RGFB-300-UFFR-ND, CAD 9.56) + **2 × Keystone 7687** nylon shoulder washers (CAD 0.28 each; insulate the jack from the chassis) | 1 | 11.60 | 11.60 | DigiKey API 2026-12-04, CAD 16.07 ≈ USD 11.60 ⚠️ FX; not ordered (lanes/pcb/sourcing/antenna-digikey-draft.md) | ✓ |
-| P17 | Box-air NTC (10 k, 2-wire lead) | 1 | 3.00 | 3.00 | not chosen | ⚠️ |
+| P17 | Box-air NTC probe: **TEWA TT02-10KC8-T105-1500** (10 k ±1 %, B25/85 3435 K ±1 %, Ø5 × 20 TPE tip, 2 × AWG24 TPE leads 1.5 m, cut to 200 mm), DigiKey 1912-1041-ND | 1 | 4.75 | 4.75 | DigiKey API 2026-12-15, 7,150 in stock; not ordered | ✓ |
 | P18 | Tesla shunt module 1016792-00-C | 1 | 0.00 | 0.00 | owned | ✓ |
 | P19 | M6 316 threaded rod (4 rods cut 326.3 mm from; 1,305 mm needed) | 2 m | 20.30 | 20.30 | Zoro G9463097 (audit 2026-12-03: 1 m was short) | ✓ |
-| P20 | Side bumpers, stick-on Ø10 × 5.9 (end-plate stops, D52) | 4 | — | 5.00 | not chosen | ⚠️ |
-| P21 | Silicone bumpers on the charger top | 2 | — | 2.00 | not chosen | ⚠️ |
-| P22 | Rubber edge trim feet (U profile for 3.2 mm, 12 mm pieces) | 4 | — | 5.00 | not chosen | ⚠️ |
+| P20 | Side bumpers (end-plate stops, D52): **McMaster 95495K24**, tapered square 12.7 × 12.7 × 5.95, PU 65A, adhesive back, −18…82 °C | 4 (pack of 50) | 6.20 | 6.20 | McMaster page 2026-12-15; not ordered | ✓ |
+| P21 | Charger-top bumpers: **McMaster 95495K65**, dome Ø7.9 × 1.98, PU 65A, −18…82 °C (bench: charger top < 75 °C at full charge, else 5781T113 silicone sheet $55.67) | 2 (pack of 144) | 7.67 | 7.67 | McMaster page 2026-12-15; not ordered | ⚠️ temp |
+| P22 | Edge-trim feet: **McMaster 8507K43** neoprene U trim for 1/8 in edges (inside 3.18 × 6.35, outside 6.35 × 7.94), non-marking, −29…66 °C; 4 × 12 mm cut | 10 ft min | 1.15/ft | 11.50 | McMaster page 2026-12-15; not ordered | ✓ |
 | P23 | Polyimide tape (bus_A edge under the flex) + black film strip on the rear plate (MB-16) | 1 | — | 10.00 | rolls, not chosen | ⚠️ |
 | P24 | Wire, lugs, heat shrink: 8/10 AWG power, 16–22 AWG signal, M8/M10/M6 rings | 1 | 65.00 | 65.00 | v16 estimate | ⚠️ |
 | P25 | Signal harness parts: Mini-Fit Jr housings and tin crimps, JST XHP-3 (fan), cable ties ≈ 25 | 1 | 40.00 | 40.00 | v16 estimate; cable drawings lanes/pcb/cables | ⚠️ |

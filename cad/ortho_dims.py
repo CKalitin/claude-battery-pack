@@ -3,7 +3,7 @@ import os, sys
 from PIL import Image, ImageDraw, ImageFont
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_tower17", "img_blender")
 import tower17 as t
-X0, X1 = t.XR - t.PT, t.XF + t.PT; Y = t.PW / 2; Z0, Z1 = t.PZ0 - 2, t.PZ1
+X0, X1 = t.XR - t.PT, t.XF + t.PT; Y = t.PW / 2; Z0, Z1 = t.PZ0 - 1.59, t.PZ1
 F = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", s) if os.path.exists("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") else ImageFont.load_default()
 def run(name, scale, fx, fz, a0, a1, b0, b1, la, lb, flipx=False):
     im = Image.open(os.path.join(D, f"v17c_{name}.png")).convert("RGB"); W, H = im.size; k = max(W, H) / scale; d = ImageDraw.Draw(im)
