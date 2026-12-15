@@ -152,3 +152,4 @@
 | 142 | "Decision: Don't send" | Chris, PCB-29, 2026-12-15 | Eight Amps packet not sent; issue closed | pcb | done ~19:50 UTC |
 | 143 | "paid on nextpcb, show me the email drafts you'll send" | Chris, PCB-22, 2026-12-15 | zep20 (with package no.) and liam19 posted word for word | pcb | posted ~20:00 UTC; waits on Send |
 | 144 | "Send both" | Chris, PCB-22, 2026-12-15 | zep20 and liam19 sent word for word | pcb | done ~20:45 UTC: msgs 1a27b8b945469125 (Zep), 1a27b8b9869de7f1 (Liam) |
+| 145 | "timelien for pcbway review?" | Chris, PCB-22, 2026-12-15 | BMS audit timeline with evidence | pcb | answered ~21:00 UTC: most likely 16 Dec 01:00-10:00 UTC; 17-18 Dec if BOM questions; offered Taylor nudge draft |
