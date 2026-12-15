@@ -151,3 +151,4 @@
 | 141 | "Send me the next PCB pay link" then "Send it here" | Chris, PCB-22, 2026-12-15 | GE8287098 pay link to Chris | pcb | done ~19:45 UTC: link posted on PCB-22 at his request |
 | 142 | "Decision: Don't send" | Chris, PCB-29, 2026-12-15 | Eight Amps packet not sent; issue closed | pcb | done ~19:50 UTC |
 | 143 | "paid on nextpcb, show me the email drafts you'll send" | Chris, PCB-22, 2026-12-15 | zep20 (with package no.) and liam19 posted word for word | pcb | posted ~20:00 UTC; waits on Send |
+| 144 | "Send both" | Chris, PCB-22, 2026-12-15 | zep20 and liam19 sent word for word | pcb | done ~20:45 UTC: msgs 1a27b8b945469125 (Zep), 1a27b8b9869de7f1 (Liam) |

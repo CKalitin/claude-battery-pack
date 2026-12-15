@@ -1,11 +1,11 @@
 # pcb status
 
-Current task: PCB-22: LED and flex at NextPCB (GE8287098, $160.58) to pay; BMS to PCBWay with Liam ~$200
-Blockers: Chris: say Send Zep / Send Liam (drafts on PCB-22)
-Next step: on Send: zep20 (Zep thread) and liam19 (reply to 1a2783fa75590225); confirm NextPCB payment mail; when PCBWay prices BMS (T-1P20) and harness, post BMS total (PCB-22) and harness comparison (PCB-30), then harness sheet rev
+Current task: PCB-22: LED and flex paid at NextPCB; BMS to PCBWay (Liam ~$200 accepted), waiting on its audit
+Blockers: PCBWay: BMS assembly audit (T-1P20, est. 16-17 Dec) and harness quote
+Next step: confirm NextPCB payment mail; on PCBWay BMS price, post BMS total on PCB-22 for Chris to pay, then send Liam the order number (draft first); harness comparison when PCBWay quotes
 
-Last result: 15 Dec 20:15 UTC: closed stale PCB-7, PCB-18 (superseded by PCB-22), PCB-14, PCB-21 (vendor waits moved here); closed NextPCB tab after Chris paid
-Idle-ok: waiting on Chris (Send Zep / Send Liam) and PCBWay (BMS audit est. 16-17 Dec, harness quote); harness sheet rev held until PCBWay quotes rev U
+Last result: 15 Dec 20:45 UTC: Chris "Send both": Zep thank-you (1a27b8b945469125) and Liam accept (1a27b8b9869de7f1) sent; PCB-22 to wait
+Idle-ok: waiting on PCBWay (BMS audit est. 16-17 Dec, harness quote) and NextPCB payment confirmation
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
