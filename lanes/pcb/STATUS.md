@@ -4,7 +4,7 @@ Current task: PCB-22: LED and flex paid at NextPCB; BMS to PCBWay (Liam ~$200 ac
 Blockers: PCBWay: BMS assembly audit (T-1P20, est. 16-17 Dec) and harness quote
 Next step: confirm NextPCB payment mail; on PCBWay BMS price, post BMS total on PCB-22 for Chris to pay, then send Liam the order number (draft first); harness comparison when PCBWay quotes
 
-Last result: 15 Dec 20:45 UTC: Chris "Send both": Zep thank-you (1a27b8b945469125) and Liam accept (1a27b8b9869de7f1) sent; PCB-22 to wait
+Last result: 15 Dec 21:50 UTC checkpoint: answered PCBWay timeline (most likely 16 Dec 01:00-10:00 UTC); mail check running
 Idle-ok: waiting on PCBWay (BMS audit est. 16-17 Dec, harness quote) and NextPCB payment confirmation
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
