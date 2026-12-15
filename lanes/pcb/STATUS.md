@@ -4,7 +4,7 @@ Current task: PCB-22: Chris wants LED and flex only at NextPCB (drop BMS to PCBW
 Blockers: Chris: PCB-22 pick A (I cancel package GE8285990, re-checkout LED and flex), Send (Gretchen split email) or C (pay all three, $665.60); OK Eight Amps packet (PCB-29)
 Next step: on A: Cancel Order on GE8285990, checkout LED and flex, Zep code, post total; on Send: send gretchen4.txt in her coupon thread; after payment: zep20.txt on "Send Zep"; liam16.txt on "Send Liam"
 
-Last result: 15 Dec ~03:10 UTC: PCB-22 card A/Send/C posted (reviewed); Zep thank-you (zep20) and Liam follow-up (liam16) drafted and reviewed, unsent
+Last result: 15 Dec 03:55 UTC: Gretchen made package GE8285990 herself (02:16 UTC, cc Zep, $665.60, link valid 24 h); posted on PCB-22, Send now clearly preferred over A
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
