@@ -202,3 +202,4 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 ## 15 Dec 09:55 UTC checkpoint
 - Mail: Zep 07:07 (msg 1a278870e7c36d5f) says code still valid on the new link, asks to be told when paid (zep20 covers it). Taylor 09:21 (msg 1a27901ada97573e) quoted LED assembly T-1P22 at PCBWay, 18–20 days: moot, LED is at NextPCB; leave unpaid, no reply. BMS T-1P20 still not priced.
 - Still waiting on Chris: pay GE8287098, Send Liam (liam19), then Send Zep (zep20). Tab 1981154028 still open on the NextPCB unfinished-payment page.
+- 15 Dec 13:40 UTC Gretchen nudge (msg 1a279eee8bb48270): 11–16 working days, delivery by 31 Dec if paid today; asks what holds Chris back. Not replied. PCBWay LED T-1P22 passed review 13:04 (moot). Posted on PCB-22.
