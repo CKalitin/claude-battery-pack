@@ -97,6 +97,13 @@ LOOSE = [
  ("Node B lug Klauke 41R8 (C12 P2, C14 P4)", "Fit at node B", "90 deg tubular lug, 6 mm2, M8, tinned Cu: b 14, c1 10.0, l3 13, d4 6.5, d2 8.4 (\"41R8 ... M8 ... 3,5 9 14 8,4 6,5 10,0 13\"); STEP: t 1.40, barrel axis 16.25, top 14.8", "Klauke main catalogue 2014, p. 36; Klauke STEP 41R8.stp (2020-09-18)", "main-battery 12 Dec, cad/checks/nodeb_klauke_41R8.py: full v17 build with both lugs, no interference; + copper 40.0 (>= 10), chassis 16.3 (>= 7); P2 barrel to P4 tongue 0.87 (same node); length change < 2", "PASS", ""),
  ("Node B lug Klauke 41R8", "Conductor class", "\"For multi-stranded round shaped conductors e.g. VDE 0295 Class 2\"", "Klauke main catalogue 2014, p. 36", "UL3321 10 AWG is finer stranded than class 2 ⚠️: ask Klauke, or the crimp die / first-article pull test must show it", "OPEN", ""),
  ("Node B lug Klauke 41R8", "Listing, tool, source", "cULus logo on the web page, no file number; catalogue die chart K05 hex or K5 indent for 6-50 mm2", "Klauke series page (read 2026-12-12); main catalogue 2014", "UL file and die not confirmed ⚠️; buy: Cablectrix UK GBP 20.42 / 50 (2026-12-12); no DigiKey part", "OPEN", ""),
+ # Box-air NTC picked by main-battery 15 Dec (bom P17, H4 lid/front harness to BMS J9); values as main-battery read them, not yet re-read by pcb
+ ("P17 TEWA TT02-10KC8-T105-1500 (H4 box-air NTC, to J9)", "Lead gauge in the Mini-Fit terminal", "2 x AWG24 TPE leads 1.5 m; Molex 39-00-0038/0039 \"18-24\" AWG",
+  "TEWA TT02 Rev 00 (24.09.2015), p. 1 (read by main-battery); " + MX, "AWG24, inside 18-24: crimp straight into J9, no splice; cut to 200 mm, strip the outer jacket", "PASS", ""),
+ ("P17 TEWA TT02-10KC8-T105-1500", "Single-core insulation OD in the insulation grip", "TEWA doesn't publish it; Molex \"INS. RANGE ⌀ (1.3-3.1)\"",
+  "TEWA TT02 Rev 00 (24.09.2015), p. 1: not stated; " + MX, "unknown ⚠️: the vendor measures it >= 1.30, or builds it up with heat shrink under the insulation grip (put on the sheet at the next rev)", "OPEN", ""),
+ ("P17 TEWA TT02-10KC8-T105-1500", "B value matches firmware", "10 k +/-1 %, B25/85 3435 K +/-1 %",
+  "TEWA TT02 Rev 00 (24.09.2015), p. 1 (read by main-battery)", "firmware lanes/firmware/fw/core/pc_temp.c B = 3435.0 (10 k, B 3435): matches", "PASS", ""),
 ]
 RULES.update({
  # MPNs picked 2026-12-12 (helper pcb-terminal-mpns; key values re-read by pcb from the Panduit PDFs). C05 and C10-C14 are

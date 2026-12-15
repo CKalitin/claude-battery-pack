@@ -206,3 +206,4 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - 15 Dec 19:50 UTC: PCB-29 closed, Chris: "Don't send" (Eight Amps packet never sent).
 - 15 Dec ~20:00 UTC: Chris says paid GE8287098 on NextPCB. No confirmation mail yet at 19:42 UTC; check at next checkpoint and post on PCB-22. zep20 now names GE8287098; zep20 and liam19 posted, wait on Send.
 - 15 Dec 20:15 UTC (ops rule: no delay without a reason): closed PCB-7, PCB-18 (superseded by PCB-22), PCB-14, PCB-21 (vendor waits now in STATUS 'Vendor waits'). NextPCB tab 1981154028 closed. Harness sheet rev still held until PCBWay quotes rev U (changing files mid-quote would void it).
+- 15 Dec ~20:30 UTC: main-battery picked box-air NTC TEWA TT02-10KC8-T105-1500 (J9, H4): 3 maker_rules.py LOOSE rows added (gauge PASS, insulation OD OPEN, B 3435 matches fw PASS). Sheet rev (held for PCBWay rev U quote) must add: vendor measures single-core OD >= 1.30 or heat-shrink build-up; 200 mm cut.
