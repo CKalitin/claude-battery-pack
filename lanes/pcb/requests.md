@@ -139,3 +139,4 @@
 | 129 | "Give me a shot of all 3 PCBs in one image again with the latest" | Chris, PCB-16, 2026-12-14 | One image of LED rev C, BMS rev C1 and flex, posted on PCB-16 | pcb | done 15:10 UTC: renders/hero/group_latest.jpg |
 | 130 | "I have to pay 665?" | Chris, PCB-22, 2026-12-15 | answer with the breakdown | pcb | answered 01:00 UTC (breakdown table on PCB-22) |
 | 131 | "is it possible to remove boards from this order and still have coupons applied manually?" | Chris, PCB-22, 2026-12-15 | answer with what carries over and estimated totals per subset | pcb | answered ~01:10 UTC; waits on which boards to drop |
+| 132 | "Would you recommedn dropping bms? then save that money outright and go with PCBWay for the BMS?" | Chris, PCB-22, 2026-12-15 | recommendation with outcomes | pcb | answered ~01:25 UTC: yes as a hedge; waits on "Drop BMS" |
