@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: idle; waiting on Chris (MB-37 review, payments MB-30..33) and the PCBWay harness quote (MB-27); NextPCB quoted 14 Dec (MB-18)
+Current task: deferred items now (no-delay rule): NTC lead and bumper picks, C16 WAGO solid fit check, render text size; Chris payments and PCBWay quote still pending
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: Chris payments and replies, vendor harness quotes (PCBWay images reply in PCB-30, pcb); optional: NTC lead and bumpers
+Next step: WAGO sweep result -> model the joints and full check run; book NTC and bumpers into bom.md and maker-rules.md
 Last result: 2026-12-14 NextPCB harness quote ($2,023.65 for 5 sets) posted in MB-18; 15 Dec checkpoint, nothing new.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
@@ -22,4 +22,3 @@ Last result: 2026-12-14 NextPCB harness quote ($2,023.65 for 5 sets) posted in M
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
 
-Idle-ok: waiting on Chris to pay (MB-30..33) and on vendor harness quotes (MB-18, MB-27)

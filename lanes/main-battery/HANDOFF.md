@@ -1,4 +1,8 @@
-# main-battery handoff (latest entry 2026-12-11)
+# main-battery handoff (latest entry 2026-12-15)
+
+## 2026-12-15 (same session #10, after compaction)
+- **NextPCB harness quote (MB-18), 14 Dec 20:00 UTC:** US $2,023.65 for 8 cables x 5 sets (≈ $405/set), 10-15 working days, on the old rev T sheets, shipping not included. Posted in MB-18 (wait). PCBWay (MB-27) not priced yet; pcb then asks Chris one comparison question in PCB-30 (NextPCB / PCBWay / DIY fallback MB-33 ≈ $195-220).
+- **No-delay rule (ops, 15 Dec):** do work now unless an outside gate holds it. Deferred items started 15 Dec: (1) box-air NTC lead and (2) bumpers and edge trim (bom P17, P20-P22; Sonnet helpers main-battery-ntc-probe and main-battery-bumpers searching, results to the scratchpad); (3) C16 WAGO 221-412 joints were only voxel-fitted on 10 Dec: new solid check `cad/checks/c16_wago_fit.py` (interference and the 6 mm mains rule against the current build); (4) `render_tower17_plain.py` fonts now scale to the 5.2 in viewing width (`pt_px`, 10-14 pt; were 40-56 px on a 2,400 px image = 6-9 pt, failing the rule).
 
 ## 2026-12-12 12:10 UTC, fresh session #10 — READ FIRST
 - **Doing:** nothing active; idle-ok (everything waits on Chris or vendors).

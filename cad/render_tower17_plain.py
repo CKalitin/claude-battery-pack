@@ -63,18 +63,23 @@ def mat(n):
     k = max((k for k in MAT if n.startswith(k)), key=len, default=None)
     return MAT.get(k, ("#888888", 0.2, 1))
 
+VIEW_IN = 5.2                                                    # viewing width, in (chat and md2pdf; Chris 2026-12-12/14 readable-text rule)
+BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+def pt_px(im, pt):
+    """font size in px for `pt` points when the image is shown VIEW_IN inches wide (rule: all text >= 10 pt, body 11 pt)."""
+    return max(1, round(pt * im.size[0] / VIEW_IN / 72.0))
+
 def place_badges(im, d, anchors):
     """Numbered markers on a visible pixel of each part, key in the bottom band: no leader lines to cross or run over parts
     (Chris 2026-12-11 label rules). Numbers run left to right, top to bottom, so each is easy to find."""
     from PIL import ImageFont
     import math
     try:
-        fb = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 40)
-        fk = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 46)
+        fb = ImageFont.truetype(BOLD, pt_px(im, 10)); fk = ImageFont.truetype(BOLD, pt_px(im, 10.5))
     except Exception:
         fb = fk = ImageFont.load_default()
     W, H = im.size
-    R = 30
+    R = round(0.72 * fb.size); pitch = 2 * R + 16
     items = sorted(anchors, key=lambda a: (round(a[2] / 160), a[1]))
     pos = []
     for text, x, y in items:                       # nudge apart so no two markers overlap
@@ -87,26 +92,27 @@ def place_badges(im, d, anchors):
         pos.append((x, y))
     for i, ((text, _, _), (x, y)) in enumerate(zip(items, pos), 1):
         d.ellipse((x - R, y - R, x + R, y + R), fill="#FFD54A", outline="#111111", width=4)
-        t = str(i); tw = d.textlength(t, font=fb)
-        d.text((x - tw / 2, y - 23), t, fill="#111111", font=fb)
+        d.text((x, y), str(i), fill="#111111", font=fb, anchor="mm")
     n = len(items); cols = 3 if n > 8 else (2 if n > 4 else 1)
-    rows = math.ceil(n / cols); colw = (W - 160) / cols; y0 = H - 60 - rows * 72
+    rows = math.ceil(n / cols); colw = (W - 160) / cols; y0 = H - 60 - rows * pitch
     for i, (text, _, _) in enumerate(items):
-        c, r = divmod(i, rows); x = 80 + c * colw; y = y0 + r * 72
+        c, r = divmod(i, rows); x = 80 + c * colw; y = y0 + r * pitch
         d.ellipse((x, y, x + 2 * R, y + 2 * R), fill="#FFD54A", outline="#111111", width=4)
-        t = str(i + 1); tw = d.textlength(t, font=fb)
-        d.text((x + R - tw / 2, y + R - 23), t, fill="#111111", font=fb)
-        d.text((x + 2 * R + 20, y + 4), text, fill="#EEEEEE", font=fk)
+        d.text((x + R, y + R), str(i + 1), fill="#111111", font=fb, anchor="mm")
+        d.text((x + 2 * R + 20, y + R), text, fill="#EEEEEE", font=fk, anchor="lm")
+        if d.textlength(text, font=fk) > colw - 2 * R - 40:
+            print(f"WARNING key text too wide for its column: {text!r}")
 
 def place_labels(im, d, anchors, split_centre=False, force_right=()):
     """Callouts in left/right margin columns, leader line to the part, no overlaps."""
     from PIL import ImageFont
     try:
-        ft = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", 44)
+        ft = ImageFont.truetype(BOLD, pt_px(im, 10.5))
     except Exception:
         ft = ImageFont.load_default()
     W, H = im.size
-    top, bot, gap = 330, H - 40, 76
+    hh = round(0.75 * ft.size)                     # label box half-height
+    top, bot, gap = 360, H - 40, 2 * hh + 12
     xs = sorted(a[1] for a in anchors); mid = xs[len(xs) // 2] if len(anchors) > 3 and not split_centre else W / 2   # split_centre: each label on its own half (conn views)
     left = sorted([a for a in anchors if a[1] < mid and a[0] not in force_right], key=lambda a: a[2])
     right = sorted([a for a in anchors if a[1] >= mid or a[0] in force_right], key=lambda a: a[2])
@@ -169,8 +175,8 @@ def place_labels(im, d, anchors, split_centre=False, force_right=()):
                 tx = W - 40 - tw; ex = tx - 14
             d.line([(ex, ly), (ax, ay)], fill="#FFFFFF", width=3)
             d.ellipse([ax - 7, ay - 7, ax + 7, ay + 7], fill="#FFD23F", outline="#000000", width=2)
-            d.rectangle([tx - 10, ly - 34, tx + tw + 10, ly + 30], fill="#000000C0", outline="#FFD23F", width=2)
-            d.text((tx, ly - 28), text, fill="#FFFFFF", font=ft)
+            d.rectangle([tx - 10, ly - hh, tx + tw + 10, ly + hh], fill="#000000C0", outline="#FFD23F", width=2)
+            d.text((tx, ly), text, fill="#FFFFFF", font=ft, anchor="lm")
 
 def load(folder="stl"):
     return {os.path.basename(f)[:-4]: pv.read(f) for f in glob.glob(os.path.join(OUT, folder, "*.stl"))}
@@ -255,7 +261,8 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
     from PIL import Image, ImageDraw, ImageFont
     im = Image.open(f); d = ImageDraw.Draw(im)
     try:
-        f1 = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", 90); f2 = ImageFont.truetype("/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf", 56)
+        REG_ = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+        f1 = ImageFont.truetype(REG_, pt_px(im, 14)); f2 = ImageFont.truetype(REG_, pt_px(im, 10.5))
     except Exception:
         f1 = f2 = ImageFont.load_default()
     d.text((80, 60), title, fill="#EEEEEE", font=f1)
@@ -263,7 +270,11 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
         place_badges(im, d, anchors)
     elif anchors:
         place_labels(im, d, anchors, split_centre, force_right)
-    d.text((80, 180), "Claude battery pack v17 option D (plain render)  |  4S2P EVE LF105, 12.8 V 210 Ah 2.69 kWh  |  175 A DC out", fill="#AAAAAA", font=f2)
+    sub = "Claude battery pack v17 option D  |  4S2P LF105, 12.8 V 210 Ah"
+    d.text((80, 60 + round(1.35 * f1.size)), sub, fill="#AAAAAA", font=f2)
+    for txt, fnt in ((title, f1), (sub, f2)):
+        if d.textlength(txt, font=fnt) > im.size[0] - 160:
+            print(f"WARNING title text wider than the image: {txt!r}")
     im.save(f)
 
 LIDOFF = ("lid", "screws_lid", "pem_body_lid", "pem_lid_panel", "screws_panel", "panel_inlet", "panel_outlet", "panel_pushbutton")
