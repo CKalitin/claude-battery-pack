@@ -4,7 +4,7 @@ Current task: PCB-22: LED and flex at NextPCB (GE8287098, $160.58) to pay; BMS t
 Blockers: Chris: pay NextPCB GE8287098 ($160.58, link valid to ~05:48 UTC 16 Dec); Send Liam (accept ~$200); then Send Zep; OK Eight Amps packet (PCB-29)
 Next step: after payment: verify paid, close tab, zep20 on Send Zep; liam19 on Send Liam; when PCBWay prices BMS parts, post BMS total for Chris
 
-Last result: 15 Dec 16:30 UTC: told Chris NextPCB is ready to pay via Gretchen email link; PCBWay BMS assembly still in audit; NextPCB and PCBWay sites signed out (ops told)
+Last result: 15 Dec 18:50 UTC checkpoint: nothing new from Chris; mail check running; PCB-22 waits on payment (link to ~05:48 UTC 16 Dec), Send Liam, Send Zep
 Idle-ok: waiting on Chris (PCB-22 payment, Send Liam/Zep; PCB-29) and PCBWay BMS audit (est. 16–17 Dec)
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
