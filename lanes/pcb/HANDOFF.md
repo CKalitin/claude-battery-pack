@@ -198,3 +198,7 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - 15 Dec 04:40 UTC SENT on Chris "Send all.": Gretchen reply-all 1a277e94f30d759c (thread 1a2777d3a614d15c), Zep 1a277e964162ae90 (thread 1a20d2fd269afcf8), Liam 1a277e96b46d3699 (thread 1a215767411a1e6a). PCB-22 = wait. GE8285990 still open, do not pay. Payment tab 1981154028 on orderPacket page, still open (close once the new package is made).
 
 - 15 Dec 07:00 UTC: Gretchen 05:48 UTC (msg 1a2783efde7ef6e9) made GE8287098 = flex ASA14 222.82, LED ASA17 129.68, B-AA12 105.88, T-AA12 156.67 (after $200), DHL 37.88, Zep -500, fee 5% = $160.58; old GE8285990 gone; link valid 24 h. LED PCB line shows 170x264.9 (gerber 160.0x264.9; likely 5 mm rails; price unchanged). Liam 05:49 UTC (msg 1a2783fa75590225): ~$200 not $500. Draft liam19.txt (accept $200, order after audit). Zep replacement-code mail moot. BMS orders P-ASA16/T-AA11/B-AA11 left unpackaged at NextPCB.
+
+## 15 Dec 09:55 UTC checkpoint
+- Mail: Zep 07:07 (msg 1a278870e7c36d5f) says code still valid on the new link, asks to be told when paid (zep20 covers it). Taylor 09:21 (msg 1a27901ada97573e) quoted LED assembly T-1P22 at PCBWay, 18–20 days: moot, LED is at NextPCB; leave unpaid, no reply. BMS T-1P20 still not priced.
+- Still waiting on Chris: pay GE8287098, Send Liam (liam19), then Send Zep (zep20). Tab 1981154028 still open on the NextPCB unfinished-payment page.

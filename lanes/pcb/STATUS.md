@@ -4,7 +4,7 @@ Current task: PCB-22: LED and flex at NextPCB (GE8287098, $160.58) to pay; BMS t
 Blockers: Chris: pay NextPCB GE8287098 ($160.58, link valid to ~05:48 UTC 16 Dec); Send Liam (accept ~$200); then Send Zep; OK Eight Amps packet (PCB-29)
 Next step: after payment: verify paid, close tab, zep20 on Send Zep; liam19 on Send Liam; when PCBWay prices BMS parts, post BMS total for Chris
 
-Last result: 15 Dec 07:00 UTC: Gretchen made GE8287098 (LED and flex, Zep code and $200 offer, $160.58, verified on site); Liam offers ~$200 (not $500); posted on PCB-22
+Last result: 15 Dec 09:55 UTC: Zep confirms code valid on new link; Taylor quoted LED assembly at PCBWay (moot, LED goes to NextPCB); BMS T-1P20 not priced yet; posted on PCB-22
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
