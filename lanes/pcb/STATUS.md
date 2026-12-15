@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-22: Chris wants LED and flex only at NextPCB (drop BMS to PCBWay); package GE8285990 must be cancelled or split first
-Blockers: Chris: PCB-22 pick A (I cancel package GE8285990, re-checkout LED and flex), Send (Gretchen split email) or C (pay all three, $665.60); OK Eight Amps packet (PCB-29)
-Next step: on A: Cancel Order on GE8285990, checkout LED and flex, Zep code, post total; on Send: send gretchen4.txt in her coupon thread; after payment: zep20.txt on "Send Zep"; liam16.txt on "Send Liam"
+Current task: PCB-22: BMS moves to PCBWay (Chris decided); Gretchen, Zep, Liam emails drafted
+Blockers: Chris: Send the three PCB-22 drafts (Gretchen split and confirm $400; Zep replacement $500 code, his code ends today; Liam ~$500 BMS sponsor); OK Eight Amps packet (PCB-29)
+Next step: on Send: Gretchen (reply to her 02:16 GE8285990 mail, keep cc) then Zep (his code thread) then Liam (sponsorship thread); then pay page for LED and flex; zep20 thank-you after payment
 
-Last result: 15 Dec 03:55 UTC: Gretchen made package GE8285990 herself (02:16 UTC, cc Zep, $665.60, link valid 24 h); posted on PCB-22, Send now clearly preferred over A
+Last result: 15 Dec 04:05 UTC: three drafts on PCB-22 (reviewed PASS); flagged $400 offer likely drops to $200 without BMS (~$700 sponsor total, LED and flex ≈ $161)
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.

@@ -190,3 +190,5 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - 15 Dec 03:10 UTC: PCB-22 reask posted (A cancel / Send gretchen4 / C keep). Drafts reviewed by pcb-PCB-22-draft-review: zep20.txt (LED and flex thank-you, after payment, "Send Zep"), liam16.txt (BMS C1 sponsorship follow-up, reply in Liam thread 1a215767411a1e6a to 1a23ee6e480e5d75, "Send Liam"). Nothing sent.
 
 - 15 Dec 03:55 UTC: Gretchen built GE8285990 herself, mail 02:16 UTC "Updated PI & Payment Link - GE8285990" (cc Zep, Audrey, support), $665.60 incl. Zep code, link valid 24 h (to ~02:17 UTC 16 Dec). So A (cancel) would undo her package in front of Zep; Send preferred. Reply to THAT mail for gretchen4 (latest in her thread).
+
+- 15 Dec 04:05 UTC: Chris decided BMS to PCBWay. Drafts (reviewed by pcb-PCB-22-draft-review2): gretchen5.txt (reply to her 02:16 UTC GE8285990 mail, keep cc), zep21.txt (reply in Zep code thread, AFTER gretchen5), liam17.txt (reply to Liam 1a23ee6e480e5d75, thread 1a215767411a1e6a). Superseded: gretchen4, liam16. zep20 thank-you stays for after payment. Awaiting "Send".
