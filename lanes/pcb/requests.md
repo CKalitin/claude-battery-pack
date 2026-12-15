@@ -147,3 +147,4 @@
 | 137 | "Send all." | Chris, PCB-22, 2026-12-15 | gretchen6, zep21, liam18 sent word for word | pcb | done ~04:40 UTC: msgs 1a277e94f30d759c, 1a277e964162ae90, 1a277e96b46d3699 |
 | 138 | (replies) | Gretchen and Liam, 2026-12-15 05:48 | LED and flex package $160.58 verified; Liam ~$200; Liam accept draft | pcb | posted ~07:00 UTC; waits on Chris pay and Send Liam |
 | 139 | "What’s our current total cost?" | Chris, PCB-22, 2026-12-15 | total for this round with firm vs estimated parts | pcb | answered ~16:20 UTC: ≈ $345–390 (160.58 firm, BMS ≈ 185 plus shipping); harness separate |
+| 140 | "Is everything ready to pay now? Next at least? PCBWay still waiting on review?" | Chris, PCB-22, 2026-12-15 | NextPCB pay-ready check; PCBWay BMS review status | pcb | answered ~16:30 UTC: NextPCB ready (email link); PCBWay BMS assembly audit still pending (no review-passed mail); both sites signed out |
