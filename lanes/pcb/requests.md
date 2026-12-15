@@ -150,3 +150,4 @@
 | 140 | "Is everything ready to pay now? Next at least? PCBWay still waiting on review?" | Chris, PCB-22, 2026-12-15 | NextPCB pay-ready check; PCBWay BMS review status | pcb | answered ~16:30 UTC: NextPCB ready (email link); PCBWay BMS assembly audit still pending (no review-passed mail); both sites signed out |
 | 141 | "Send me the next PCB pay link" then "Send it here" | Chris, PCB-22, 2026-12-15 | GE8287098 pay link to Chris | pcb | done ~19:45 UTC: link posted on PCB-22 at his request |
 | 142 | "Decision: Don't send" | Chris, PCB-29, 2026-12-15 | Eight Amps packet not sent; issue closed | pcb | done ~19:50 UTC |
+| 143 | "paid on nextpcb, show me the email drafts you'll send" | Chris, PCB-22, 2026-12-15 | zep20 (with package no.) and liam19 posted word for word | pcb | posted ~20:00 UTC; waits on Send |
