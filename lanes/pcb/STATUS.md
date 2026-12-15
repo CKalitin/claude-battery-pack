@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-22 NextPCB order (all three boards, Zep $500 code applied, $665.60): Chris pays; then Zep thank-you and publicity
-Blockers: Chris: pay PCB-22 (US $665.60, payment page open in Chromium, Zep's code applied); OK to send Eight Amps the packet (PCB-29)
-Next step: after Chris pays: verify paid, close the payment tab, send Zep thank-you (zep19.txt) on his OK; publicity drafts in lanes/pcb/publicity-nextpcb.md
+Current task: PCB-22: Chris wants LED and flex only at NextPCB (drop BMS to PCBWay); package GE8285990 must be cancelled or split first
+Blockers: Chris: PCB-22 pick A (I cancel package GE8285990, re-checkout LED and flex), Send (Gretchen split email) or C (pay all three, $665.60); OK Eight Amps packet (PCB-29)
+Next step: on A: Cancel Order on GE8285990, checkout LED (ASA17/AA12) and flex (ASA14), Zep code, post total; on Send: send gretchen4.txt in her coupon thread; then Liam follow-up draft and Zep thank-you reword
 
-Last result: 15 Dec 01:00 UTC: answered Chris on PCB-22: yes, US $665.60 (breakdown posted); still unpaid, no new vendor mail
+Last result: 15 Dec 02:30 UTC: cart empty, all three in payment package GE8285990 ($665.60, Awaiting Payment, made ~02:01 UTC), only Cancel Order; options posted on PCB-22
 ## Notes
 - Firmware is owned by the firmware agent since 2026-12-03 (lanes/firmware/fw); pcb answers its hardware questions and reviews its safety logic.
 - Project: `lanes/pcb/bms/` (design/intent.md, parts/, datasheets/, decisions.md). Size proof: `lanes/pcb/bms-area.md`. Skills: `lanes/pcb/skills/` (pcb-design, pcb-review), linked into `~/.claude/skills/`. kicad-happy v3.0.2 is the second reviewer.
