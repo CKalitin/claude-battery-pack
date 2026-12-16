@@ -3,14 +3,16 @@
 #define ST_OTA_H
 #include <stdbool.h>
 #include <stdint.h>
-#define OTA_MIN_SOC_PCT 20                       /* ⚠️ guess: an update reboots and the pack must come back; tie to measured boot current */
+#define OTA_MIN_CELL_MV 3200                     /* ⚠️ guess (LFP at rest, roughly 10-20 % left): an update reboots and the pack must come back; every build has cell voltages, not every build has SOC (review M6) */
 #define OTA_SLOT_BYTES  (3u * 1024u * 1024u)     /* ota_0 / ota_1 in partitions.csv */
-typedef enum { OTA_OK = 0, OTA_NOT_READY, OTA_CHG_RELAY, OTA_BUSY, OTA_LOW_SOC, OTA_TOO_BIG, OTA_NOT_AUTH } ota_refuse_t;
+typedef enum { OTA_OK = 0, OTA_NOT_READY, OTA_CHG_RELAY, OTA_BUSY, OTA_LOW_SOC, OTA_TOO_BIG, OTA_NOT_AUTH, OTA_OUTPUTS_ON, OTA_HARD_FAULT } ota_refuse_t;
 typedef struct {
-    bool core_ready;      /* safety core in READY: contactor open, no precharge, no fault */
+    bool core_ready;      /* safety core in READY or FAULT (bench builds); true in builds without the core, where nothing can close */
+    bool outputs_off;     /* nothing commanded (GV14, relay, Q901, pump) AND the coil and relay sense inputs read de-energised */
+    bool hard_fault;      /* E_X2 (coil energised uncommanded) or an active BQ discharge-side fault: a reboot doesn't clear these, so no update */
     bool chg_relay_on;    /* charger relay commanded or read back on */
     bool job_running;     /* self-test, bring-up output, log export or another OTA */
-    int  soc_pct;         /* -1 = unknown */
+    int  min_cell_mv;     /* lowest cell from the last good sample; -1 = no sample */
     uint32_t image_bytes; /* Content-Length */
     bool authed;          /* HTTP authentication passed */
 } ota_ctx_t;

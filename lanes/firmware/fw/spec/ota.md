@@ -15,7 +15,7 @@
 | Signature | **Signed apps without secure boot** (`CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT`, ECDSA or RSA-3072 key; the app checks each update's signature before switching slots). No eFuse is burned | Requirement 3 without anything irreversible. Full Secure Boot V2 (bootloader verified by the ROM, eFuse key digest) is stronger but **permanent**: it is a separate question for Chris before the pack build |
 | Key | Signing key in `~/.config/bms-signing/` on the server, mode 600, never in git; the public key is built into the app | Secrets rule |
 | Transport | `POST /api/ota` on the pack's soft-AP, image in the body, streamed into the idle slot; HTTP authentication (phase 8 item) required | WPA2 alone is shared by anyone who joins the AP |
-| Guard | Refused unless: core in READY (contactor open), charger relay off, no precharge or self-test running, battery ≥ 20 % ⚠️ (an update reboots; the pack must come back) | Requirement 4 |
+| Guard | Refused unless: core in READY (contactor open), charger relay off, no precharge or self-test running, lowest cell ≥ 3.20 V ⚠️ (an update reboots; the pack must come back; cell voltages exist in every build, SOC does not), no E_X2 or active BQ discharge fault, every output off and sensed off | Requirement 4 |
 | Reboot | After the slot is written and verified: all outputs already low (READY), log "OTA to <version>", restart | A reset holds every output low (hal_esp init) |
 
 ## Before `/api/ota` ships (review 1 blockers and majors)
@@ -31,4 +31,4 @@
 ## Open
 - ⚠️ Chris: Secure Boot V2 + flash encryption (irreversible eFuses) for the pack build, or signed apps only? To ask once the OTA path works on the bench.
 - ⚠️ HTTP authentication scheme (phase 8): token in NVS set over USB, or a password page. Decide with the OTA handler.
-- ⚠️ 20 % battery floor for an update: a guess, to tie to the measured boot current.
+- ⚠️ 3.20 V lowest-cell floor for an update: a guess, to tie to the measured boot current.

@@ -1,10 +1,12 @@
 #include "st_ota.h"
 ota_refuse_t ota_guard(const ota_ctx_t *c) {
     if (!c->authed) return OTA_NOT_AUTH;
+    if (c->hard_fault) return OTA_HARD_FAULT;
     if (!c->core_ready) return OTA_NOT_READY;
+    if (!c->outputs_off) return OTA_OUTPUTS_ON;
     if (c->chg_relay_on) return OTA_CHG_RELAY;
     if (c->job_running) return OTA_BUSY;
-    if (c->soc_pct < OTA_MIN_SOC_PCT) return OTA_LOW_SOC;          /* unknown SOC (-1) refuses too */
+    if (c->min_cell_mv < OTA_MIN_CELL_MV) return OTA_LOW_SOC;      /* no sample (-1) refuses too */
     if (c->image_bytes == 0 || c->image_bytes > OTA_SLOT_BYTES) return OTA_TOO_BIG;
     return OTA_OK;
 }
@@ -15,7 +17,9 @@ const char *ota_refuse_name(ota_refuse_t r) {
     case OTA_NOT_READY: return "pack not idle: open the contactor first";
     case OTA_CHG_RELAY: return "charger relay on";
     case OTA_BUSY: return "another job is running";
-    case OTA_LOW_SOC: return "battery under 20 % or unknown";
+    case OTA_LOW_SOC: return "lowest cell under 3.20 V, or no cell reading";
+    case OTA_OUTPUTS_ON: return "an output is commanded or the coil or relay reads energised";
+    case OTA_HARD_FAULT: return "coil fault (E_X2) or cell-monitor discharge fault active";
     case OTA_TOO_BIG: return "image empty or larger than the 3 MB slot";
     }
     return "?";
