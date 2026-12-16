@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: wound down for the usage limit (ops, 16 Dec); WAGO sweep crashed near the end, script fixed, rerun after the reset
+Current task: FINAL CAD REVIEW for Chris (ops 16 Dec): check chain running (no global re-route), fresh-eyes review subagent, report on MB-39
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: after the weekly reset: read the WAGO sweep log, model the joints, full check run (also covers the new bumper sizes), fresh renders with 10 pt labels into MB-39
+Next step: read check log and review findings, write the MB-39 report (writing format, md2pdf), send writing the path
 Last result: 2026-12-16 latest renders PDF sent (MB-39); fresh renders of the current model follow after the WAGO sweep and check run
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
@@ -22,4 +22,3 @@ Last result: 2026-12-16 latest renders PDF sent (MB-39); fresh renders of the cu
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
 
-Idle-ok: usage wind-down (ops 16 Dec) until the weekly reset
