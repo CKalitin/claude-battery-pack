@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: PCB-22: all boards paid (NextPCB LED and flex; PCBWay BMS $230.51 with Liam $200); tracking deliveries
-Blockers: Chris: Send NextPCB (LED rails Option 2 snap-off; LED board on hold; draft on PCB-22)
+Blockers: NextPCB: LED rails EQ answer acknowledgement and LED assembly DFA release
 Next step: watch mail for NextPCB DFA release and both shipping notices, post tracking on PCB-22; harness comparison when PCBWay quotes (PCB-30)
 
 Idle-ok: waiting on NextPCB DFA release and shipping notices; usage wind-down until weekly reset
-Last result: 16 Dec ~14:00 UTC: Chris signed PCBWay back in (ops told); waiting on Send NextPCB (LED rails)
+Last result: 16 Dec ~14:10 UTC: Chris "send nextpcb directly to eng": rails Option 2 sent to joycelin cc Gretchen (1a27f66f6fb745bf)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
