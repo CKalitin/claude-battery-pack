@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: PCB-30: 9 NextPCB rev V quote requests submitted 16 Dec (1 and 2 sets); waiting on Gretchen prices
-Blockers: Chris: Send both (Zep/Liam harness sponsorship asks, PCB-30); NextPCB: LED EQ release
-Next step: cable sheet rev (WAGO C16, maker crimp values, PV1 solder, TEWA NTC J9) in make_sheets.py, then 2-set quotes; Chris share <= $500
+Current task: PCB-30: NextPCB rev V quote (1 and 2 sets) pending; drafting Taylor rev V request; LED20 silk-dot fix for the next LED rev
+Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
+Next step: reviewed email drafts (Zep, Liam, Taylor) as one card on PCB-30; LED20 dot in LED source; post NextPCB prices when Gretchen replies
 
 Last result: 16 Dec: rev V quote zip lanes/pcb/cables/quote/harness-quote-V.zip (11 released cables, 15 checks pass), commit 4f361894
 ## Vendor waits (no issue)
