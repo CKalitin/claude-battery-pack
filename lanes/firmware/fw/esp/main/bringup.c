@@ -35,11 +35,15 @@ static void rise_check(void) {                             /* pcb 2026-12-16 (re
                                                                after it, a COV trip during the check proves a ~1 kΩ source. Latched until a BQ reset (POR). */
     static const uint8_t C[3] = {0x16, 0x18, 0x32}; int a[3], r[3] = {-1, -1, -1}; bool cov = false, base = true;
     for (int i = 0; i < 3; i++) base = hal_bu_i16(C[i], &a[i]) && base;
+    uint16_t al0 = 0, thr = 0; uint8_t ss0[3] = {0xFF, 0xFF, 0xFF};
+    const bool cov_usable = hal_bq_alarm_read(&al0, ss0) && !(ss0[0] & 0x08) && hal_bu_dm_read(0x9278, &thr) && (int)(thr & 0xFF) * 506 / 10 > BU_CELL_FIT_MV;
+        /* re-review M1: a COV trip proves a ~1 kΩ source only if COV was clear before balancing and its threshold is above the cells-fitted limit
+           (after OTP, COV is 72 × 50.6 = 3643 mV: resting real cells could trip it on their own). Otherwise only the rise counts. */
     if (base && hal_bu_sub_write2(0x0083, 0x0001)) {          /* CB_ACTIVE_CELLS: cell 1 (TRM p.85: up to ~1 s to act) */
         for (int k = 0; k < 20; k++) {
             vTaskDelay(pdMS_TO_TICKS(100)); bool all = true; uint16_t al; uint8_t ss[3] = {0};
             for (int i = 0; i < 3; i++) { int v; if (hal_bu_i16(C[i], &v)) r[i] = v - a[i]; if (r[i] < BU_SIM_RISE_MV) all = false; }
-            if (hal_bq_alarm_read(&al, ss) && (ss[0] & 0x08)) cov = true;   /* Safety Status A bit 3 = COV (TRM table 5-2) */
+            if (cov_usable && hal_bq_alarm_read(&al, ss) && (ss[0] & 0x08)) cov = true;   /* Safety Status A bit 3 = COV (TRM table 5-2) */
             if (all || cov) break;
         }
     }
@@ -97,10 +101,13 @@ static void cmd(const bu_line_t *l) {
         if (r != BU_OK || !hal_bu_cfg(true)) break;
         if (!ram_rows(false)) { printf("rows did not read back: no OTP\n"); hal_bu_cfg(false); break; }
         uint8_t d[1] = {0}; if (hal_bu_sub_read(0x00A0, d, 1)) c0 = d[0];
+        sample();                                                /* re-review m2: fresh B+ for the final gate */
         r = bu_otp_req(&s_b, &s_in, CONFIG_BMS_BRINGUP_OTP, wr ? l->otp_confirm : true, s_stack_mv, c0); printf("OTP_WR_CHECK byte 0 = 0x%02X: %s\n", c0 & 0xFF, bu_res_name(r));
         if (wr && r == BU_OK) { uint8_t res[1] = {0}; const bool ok = hal_bu_sub_read(0x00A1, res, 1); printf("OTP_WRITE: %s (0x%02X)\n", ok && (res[0] & 0x80) ? "OK" : "FAILED", res[0]); }
         hal_bu_cfg(false); if (wr) printf("power off >= 5 s, then bringup.md step 10\n"); break; }
-    case BU_C_REG2WRONG: { if (!gate() || !hal_bu_cfg(true)) break;   /* gate() also checks the halt */ const bool w = hal_bu_dm_write(0x9236, 0x0D, 1); hal_bu_cfg(false);
+    case BU_C_REG2WRONG: { if (!gate()) break; { const bu_res_t q = bu_out_req(&s_b, BU_PRE, &s_in, now_ms()); if (q != BU_OK) { printf("refused: %s (the boot test runs a precharge pulse)\n", bu_res_name(q)); break; } bu_off(&s_b, now_ms()); s_b.pre_used = false; }   /* re-review m1: check cooling before touching RAM */
+                           if (!hal_bu_cfg(true)) break;   /* gate() also checks the halt */
+                           const bool w = hal_bu_dm_write(0x9236, 0x0D, 1); hal_bu_cfg(false);
                            printf("REG12 Config 0x0D in RAM: %s; boot test (expect E_OTP_REG2, no pulse, no close):\n", w ? "written" : "FAILED"); }
         __attribute__((fallthrough));                        /* run the boot test */
     case BU_C_TEST: { static st_report_t r; static char j[2048];
