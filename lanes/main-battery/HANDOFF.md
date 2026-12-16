@@ -171,6 +171,7 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
 | MB-34 | closed | Front-plate fix C2: charge slot on row 33, 596 holes + 21 slot LEDs, external antenna on the rear plate (Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR pigtail, Ø8.3 hole, 2 × Keystone 7687 nylon washers), merged 6bcc1da. |
 
 ## Running jobs, helpers, crons
+- **Blender batches for MB-39 (16 Dec 18:3x, server time):** `scratchpad/blend_batches.sh` (5 heavy-run --alone batches of ≤ 8 views, 32 samples, 1600 px, 2-min gaps; log `scratchpad/blend_batches.log`, PNGs `cad/out_tower17/img_blender/v17b_*`). Ops stopped the one-shot 64-sample set (~9 min/view, held both slots ~5 h). hero, rear, open and harness already done at 64 samples, 2400 px. ETA ~21:00. When done: zoom-check, PNG → one PDF (md2pdf), post on MB-39 + SendUserFile, README rows; then the WAGO sweep (`heavy-run ~/.venvs/cad/bin/python -u cad/checks/c16_wago_fit.py 8`, not --alone).
 - **Helpers:** none running.
 - **Checkpoint cron 0ff10836 (8,38): deleted 2026-12-05** for the usage budget. Recreate it only if ops or Chris want it, or if work resumes (prompt text in docs/requests.md "checkpoint" row).
 - **One-shot cron 29435e90** (16 Dec 00:03 UTC, replaces e805c32f/d50079fc), "Inverter cut-off (Chris: 'Ok Dec 15 cutoff'): check MB-6 and Gmail for any NTS-… reply". Session-only: **recreate it after the restart.**
