@@ -1,4 +1,4 @@
-# Bring-up firmware: a console build for bringup.md steps 3–21 (draft 1, 2026-12-16)
+# Bring-up firmware: a console build for bringup.md steps 3–21 (draft 2, 2026-12-16: pcb's answers folded in)
 
 Plan phase 9: "one build per step, RAM trial before any OTP write, OTP writer gated behind a build flag". Instead of one image per step, a single **bring-up build** (`CONFIG_BMS_BRINGUP=y`, never the pack build) takes typed commands on the USB-JTAG console. The step order and pass values are pcb's (`lanes/pcb/bms/design/bringup.md`, draft 2026-11-30); this file only says what the firmware does for each step and what it refuses.
 
@@ -13,15 +13,18 @@ Plan phase 9: "one build per step, RAM trial before any OTP write, OTP writer ga
    | INV pulse | 20–50 ms per pulse | bringup 17 |
    | LED_EN | 10 s | 1 A test resistor (step 18) |
 3. **One output at a time**, except the pairs a step names (step 15: GV14_EN with DDSG; step 11: GV14_EN or CHG_RLY_EN with REG2 changes).
-4. **Not with cells.** Output, REG2 and OTP commands are refused when the BQ reads any cell above 3.7 V or a stack above 14.0 V ⚠️ (a pack on J1 instead of the 1 kΩ simulator), and whenever ALERT is low.
+4. **Not with cells.** Before every output, REG2 or OTP command the console balances cell 1 for about 1 s (CB_ACTIVE_CELLS) and measures how far cell 1 drops. Behind the 1 kΩ simulator it drops a lot; a real LFP cell moves < ~10 mV (pcb, 2026-12-16). A drop under 100 mV ⚠️, or no measurement, is refused. A voltage test alone can't tell them apart: the simulator reads 3.2 V per cell, the same as a resting LFP cell. Also refused: any cell > 3.7 V, stack > 14.0 V, ALERT low, no BQ sample. While an output runs, the voltage/ALERT checks repeat every 10 ms and drop it.
 5. **OTP write only in a separate build** (`CONFIG_BMS_BRINGUP_OTP=y`), and only after, in the same power-up:
    - the device number read 0x7695 ⚠️ (step 7),
    - a RAM trial wrote and read back every row of bq76952.md §7.3 (step 8),
    - the operator types `otp write 9236` (the REG0/REG12 address, so it can't be typed by habit),
-   - B+ reads 10.0–12.0 V and every "cell" ≤ 0.5 V (cells disconnected, §7.1),
+   - B+ reads 10.0–12.0 V (§7.1) and the same balancing drop shows no cells fitted (pcb; ALERT is not checked here, since with cells off the BQ reports under-voltage),
    - `OTP_WR_CHECK` byte 0 = 0x80.
    Any miss: refused with the reason. The write is irreversible (OTP bits only go 0 → 1).
 6. **Nothing runs on its own.** No command repeats, no auto-close, no Wi-Fi (radio off in this build).
+
+## Scripted steps (pcb, 2026-12-16)
+Each step command prints the raw values **and PASS/FAIL against bringup.md's window**, and a FAIL in a step marked "stop" (7, 14) ends the run. Windows (portable table `BU_WIN`): step 7 device number 0x7695; step 12 TH1301 0.77 ± 0.03 V, NTC4/5 0.77 ± 0.02 V, BQ 22.6 ± 2 °C; step 14 LOAD+ ≥ B+ − 1 V by 500 ms (else Q901 off at once, stop) and pump static LOAD+ < 0.1 V; step 16 AC_SENSE 1.02 V ± 5 % ⚠️ at 14.6 V (bringup.md gives no tolerance). A raw `rd` command stays for debugging.
 
 ## Commands, by bringup.md step
 | Step | Command | Firmware does | Prints |
@@ -51,6 +54,10 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 ## Portable part (host-tested)
 `selftest/st_bringup.{h,c}`: command parsing, the cap table, rule 3 (one output), rule 4 (cell/stack/ALERT refusal) and rule 5's gate sequence as a pure state machine. The ESP glue (`esp/main/bringup.c`) only calls the HAL. Host tests check every refusal and every cap; mutants as for the rest of selftest.
 
+## Status
+- Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **79 checks, 0 failures**; `mutate.py` 29 bring-up mutants, all killed.
+- ESP glue (`esp/main/bringup.c`, balancing drop, RAM-trial writer from the OTP table, console loop): next.
+
 ## Open
-- ⚠️ 0x7695 device number and the 14.0 V / 3.7 V "cells fitted" thresholds: pcb to confirm.
-- ⚠️ Whether pcb wants one command per step (this) or scripted step runs that print pass/fail against bringup.md's numbers. Draft 1 prints values; the operator judges.
+- ⚠️ 100 mV balancing-drop threshold: set from pcb's "drops a lot / < ~10 mV"; confirm on the first board.
+- ⚠️ 0x7695 on the -04: pcb believes every BQ76952 variant reads it (not re-read in the TRM). On a mismatch the console prints the value and refuses.

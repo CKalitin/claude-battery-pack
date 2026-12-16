@@ -52,4 +52,30 @@ MW = [("if (c.gv14 || c.pre || c.chg_rly)", "if (c.gv14 || c.pre)"), ("if (c.gv1
       ("if (!(in & IN_SNS_GV14)) return", "if (0) return"), ("if (!(in & IN_SNS_RLY)) return", "if (0) return"), ("sn[s], id >= 0 ?", "sn[0], id >= 0 ?"), ("w->shown_active ? st_code_name", "1 ? st_code_name"),
       ("k += st_json(r, n > k ? o + k : NULL, n > k ? n - k : 0);", "st_json(r, n > k ? o + k : NULL, n > k ? n - k : 0);"), ("i ? \",\" : \"\"", "\",\""), ("if (m > 0) *k += (size_t)m;", "if (m > 0 && *k + (size_t)m < n) *k += (size_t)m;")]
 nb = other("st_button.c", MB, "button: "); nw = other("st_web.c", MW, "web: ")
-print(len(M) + len(MA) + nb + nw, "mutants, survived:", surv)
+def bringup(muts):   # st_bringup.c against test_bringup.c (bring-up console gating, fw/spec/bringup-fw.md)
+    T = open(os.path.join(H, "st_bringup.c")).read()
+    for a, b in muts:
+        if a not in T: print("NOT FOUND", a); continue
+        d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in ("st_bringup.c", "st_bringup.h", "test_bringup.c")]; open(d + "/st_bringup.c", "w").write(T.replace(a, b, 1))
+        if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/st_bringup.c", d + "/test_bringup.c"]).returncode: print("NO BUILD", a); shutil.rmtree(d); continue
+        if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append("bringup: " + a)
+        shutil.rmtree(d)
+    return len(muts)
+MBU = [("in->stack_mv > BU_STACK_FIT_MV", "in->stack_mv > BU_STACK_FIT_MV + 1000"), ("in->cell_mv[i] > BU_CELL_FIT_MV", "in->cell_mv[i] > BU_CELL_FIT_MV + 300"),
+       ("for (int i = 0; i < 4; i++) if (in->cell_mv[i] > BU_CELL_FIT_MV)", "for (int i = 0; i < 3; i++) if (in->cell_mv[i] > BU_CELL_FIT_MV)"),
+       ("if (in->bal_drop_mv < BU_BAL_DROP_MV) return BU_REF_STIFF;          /* a stiff", "if (0) return BU_REF_STIFF;          /* a stiff"),
+       ("if (in->bal_drop_mv < BU_BAL_DROP_MV) return BU_REF_STIFF;          /* pcb", "if (0) return BU_REF_STIFF;          /* pcb"),
+       ("if (in->alert) return BU_REF_ALERT;", ""), ("if (!in->sample_ok) return BU_REF_NOSAMPLE;\n    if (in->alert)", "if (in->alert)"),
+       ("if (b->on != BU_NONE) return BU_REF_BUSY;                             /* rule 3: one output at a time */", ""),
+       ("now - b->pre_off_t < BU_COOL_PRE_MS", "now - b->pre_off_t < 1"), ("if (b->on == BU_PRE) { b->pre_used = true; b->pre_off_t = now; }", ""),
+       ("now - b->on_t >= bu_cap_ms(b->on)", "now - b->on_t > bu_cap_ms(b->on) + 100"), ("bu_safe(&t) != BU_OK ||", ""),
+       ("case BU_PRE: return BU_CAP_PRE_MS;", "case BU_PRE: return BU_CAP_GV14_MS;"), ("if (o <= BU_NONE || o >= BU_OUT_N) return BU_REF_BAD;", ""),
+       ("if (!otp_build) return BU_REF_BUILD;", ""), ("if (!b->id_ok) return BU_REF_NO_ID;", ""), ("if (!b->ram_ok) return BU_REF_NO_RAM;", ""), ("if (!confirmed) return BU_REF_CONFIRM;", ""),
+       ("bplus_mv < BU_OTP_BP_LO_MV || ", ""), (" || bplus_mv > BU_OTP_BP_HI_MV", ""), ("if (check0 != 0x80) return BU_REF_CHECK;", ""),
+       ("b->id_ok = device_no == BU_DEVICE_NO;", "b->id_ok = device_no != 0;"), ("b->id_ok = device_no == BU_DEVICE_NO;", "if (device_no == BU_DEVICE_NO) b->id_ok = true;"),
+       ("l->otp_confirm = eq(c, \"9236\");", "l->otp_confirm = true;"), ("if (*p && k == 3) return false;", ""),
+       ("{12, \"TH1301 mV\", 740, 800, false}", "{12, \"TH1301 mV\", 700, 840, false}"), ("{14, \"LOAD+ below B+ at 500 ms mV\", 0, 1000, true}", "{14, \"LOAD+ below B+ at 500 ms mV\", 0, 1000, false}"),
+       ("v >= w->lo && v <= w->hi", "v >= w->lo"), ("int bu_inv_n(int n) { return n < 1 ? 1 : n > 1000 ? 1000 : n; }", "int bu_inv_n(int n) { return n; }")]
+nbu = bringup(MBU)
+
+print(len(M) + len(MA) + nb + nw + nbu, "mutants, survived:", surv)
