@@ -95,6 +95,7 @@ body.stale .num,body.stale .node span,body.stale footer{color:var(--old)}
 body.stale .sub{visibility:hidden}body.stale .bar i,body.stale canvas{opacity:.25}
 footer{margin-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:12px}
 @media (max-width:560px){footer{flex-direction:column;gap:4px}}
+.ota{margin-top:14px;color:var(--faint);font-size:13px}.ota summary{cursor:pointer}.ota input,.ota button{font:inherit;margin:4px 6px 4px 0}#otas{display:block;margin-top:4px}
 </style>
 </head>
 <body>
@@ -145,6 +146,11 @@ footer{margin-top:22px;display:flex;justify-content:space-between;gap:16px;flex-
   </div>
 </div>
 <footer><span id="lim">&nbsp;</span><span id="st">&nbsp;</span></footer>
+<details class="ota"><summary>Firmware update</summary>
+  <p>Only with the contactor open and the charger unplugged. The file must be signed (esp/sign_fw.sh). The pack restarts, and goes back to the old firmware by itself if the new one can't serve this page within 5 minutes.</p>
+  <input type="file" id="otaf" accept=".bin"> <input type="password" id="otat" placeholder="update token" autocomplete="off" maxlength="64">
+  <button id="otab" type="button">Upload</button> <span id="otas"></span>
+</details>
 
 <script>
 "use strict";
@@ -306,6 +312,15 @@ async function backfill() {
   } catch (e) { /* no history: the chart fills from live data */ }
 }
 m.t = 0; (MOCK ? Promise.resolve() : backfill()).then(tick); addEventListener("resize", draw);
+$("otab").onclick = async () => {   /* POST /api/ota (fw/spec/ota.md): the token is sent once and never stored */
+  const f = $("otaf").files[0], tok = $("otat").value, st = $("otas");
+  if (!f || !tok) { st.textContent = "choose a file and enter the token"; return; }
+  $("otab").disabled = true; st.textContent = `uploading ${(f.size / 1048576).toFixed(2)} MB…`;
+  try { const r = await fetch("/api/ota", {method: "POST", headers: {"X-BMS-Token": tok, "Content-Type": "application/octet-stream"}, body: f});
+    const d = await r.json().catch(() => ({})); st.textContent = r.ok ? "accepted: the pack is restarting" : `refused: ${d.refused || "HTTP " + r.status}`;
+  } catch (e) { st.textContent = "upload failed: " + e.message; }
+  $("otat").value = ""; $("otab").disabled = false;
+};
 </script>
 </body>
 </html>
