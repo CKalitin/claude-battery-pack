@@ -161,3 +161,4 @@
 | 151 | "Paid! And thanked. Expected delivery time for both?" | Chris, PCB-22, 2026-12-16 | ETAs for both | pcb | answered ~06:15 UTC: LED/flex ~31 Dec-8 Jan; BMS ~11 Jan |
 | 152 | "Send Clara" | Chris, PCB-22, 2026-12-16 | clara1 sent word for word | pcb | done ~06:55 UTC: msg 1a27d9cb7310be39 |
 | 153 | "Do we have to go through Gretchen or is there a more direct path." / "why do you want the rails in the first place?" | Chris, PCB-22, 2026-12-16 | EQ page path explained; rails rationale | pcb | answered ~13:30 UTC |
+| 154 | "Take me to PCBWay sign in page, and why do we keep getting signed out? Can I say the rule that if signing in just requires autofilling a password you do it yourself? But typing I do" | Chris, PCB-22, 2026-12-16 | login tab open; sign-out reasons; rule to ops | pcb | done ~13:45 UTC: tab 1981154143 open (autofill hit Create Account); ops told |
