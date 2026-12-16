@@ -90,9 +90,6 @@ def place_badges(im, d, anchors):
             px, py = clash[0]; dx, dy = x - px, y - py; n = math.hypot(dx, dy) or 1.0
             x += 6 * dx / n if n > 1 else 6; y += 6 * dy / n if n > 1 else 0
         pos.append((x, y))
-    for i, ((text, _, _), (x, y)) in enumerate(zip(items, pos), 1):
-        d.ellipse((x - R, y - R, x + R, y + R), fill="#FFD54A", outline="#111111", width=4)
-        d.text((x, y), str(i), fill="#111111", font=fb, anchor="mm")
     n = len(items); cols = 3 if n > 8 else (2 if n > 4 else 1)
     rows = math.ceil(n / cols); colw = (W - 160) / cols; y0 = H - 60 - rows * pitch
     for i, (text, _, _) in enumerate(items):
@@ -102,6 +99,9 @@ def place_badges(im, d, anchors):
         d.text((x + 2 * R + 20, y + R), text, fill="#EEEEEE", font=fk, anchor="lm")
         if d.textlength(text, font=fk) > colw - 2 * R - 40:
             print(f"WARNING key text too wide for its column: {text!r}")
+    for i, ((text, _, _), (x, y)) in enumerate(zip(items, pos), 1):   # anchor markers last: above every overlay
+        d.ellipse((x - R, y - R, x + R, y + R), fill="#FFD54A", outline="#111111", width=4)
+        d.text((x, y), str(i), fill="#111111", font=fb, anchor="mm")
 
 def place_labels(im, d, anchors, split_centre=False, force_right=()):
     """Callouts in left/right margin columns, leader line to the part, no overlaps."""
@@ -165,6 +165,7 @@ def place_labels(im, d, anchors, split_centre=False, force_right=()):
                     best, bc = cur[:], cc
             T *= 0.999
         return [items[i] for i in best]
+    leaders = []
     for items, ys, side in ((left, column(left), "L"), (right, column(right), "R")):
         items = uncross(items, ys, side)
         for (text, ax, ay), ly in zip(items, ys):
@@ -173,10 +174,14 @@ def place_labels(im, d, anchors, split_centre=False, force_right=()):
                 tx = 40; ex = tx + tw + 14
             else:
                 tx = W - 40 - tw; ex = tx - 14
-            d.line([(ex, ly), (ax, ay)], fill="#FFFFFF", width=3)
-            d.ellipse([ax - 7, ay - 7, ax + 7, ay + 7], fill="#FFD23F", outline="#000000", width=2)
             d.rectangle([tx - 10, ly - hh, tx + tw + 10, ly + hh], fill="#000000C0", outline="#FFD23F", width=2)
             d.text((tx, ly), text, fill="#FFFFFF", font=ft, anchor="lm")
+            leaders.append(((ex, ly), (ax, ay)))
+    # Chris 2026-12-16: leader lines, then anchor dots, are drawn above everything else
+    for a, b in leaders:
+        d.line([a, b], fill="#FFFFFF", width=3)
+    for _, (ax, ay) in leaders:
+        d.ellipse([ax - 7, ay - 7, ax + 7, ay + 7], fill="#FFD23F", outline="#000000", width=2)
 
 def load(folder="stl"):
     return {os.path.basename(f)[:-4]: pv.read(f) for f in glob.glob(os.path.join(OUT, folder, "*.stl"))}
@@ -266,12 +271,12 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
     except Exception:
         f1 = f2 = ImageFont.load_default()
     d.text((80, 60), title, fill="#EEEEEE", font=f1)
-    if anchors and badges:
+    sub = "Claude battery pack v17 option D  |  4S2P LF105, 12.8 V 210 Ah"
+    d.text((80, 60 + round(1.35 * f1.size)), sub, fill="#AAAAAA", font=f2)
+    if anchors and badges:                        # labels last: their markers and leaders sit above every overlay
         place_badges(im, d, anchors)
     elif anchors:
         place_labels(im, d, anchors, split_centre, force_right)
-    sub = "Claude battery pack v17 option D  |  4S2P LF105, 12.8 V 210 Ah"
-    d.text((80, 60 + round(1.35 * f1.size)), sub, fill="#AAAAAA", font=f2)
     for txt, fnt in ((title, f1), (sub, f2)):
         if d.textlength(txt, font=fnt) > im.size[0] - 160:
             print(f"WARNING title text wider than the image: {txt!r}")
