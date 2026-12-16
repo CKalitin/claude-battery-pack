@@ -390,6 +390,12 @@ int main(void) {
     { pc_t p; pc_init(&p); p.state = PC_CLOSING; p.t_state = 0; p.t_hv = 0;   /* re-review m1: CLOSING time is not counted as over-voltage time */
       pc_in_t x = {.now_ms = 600, .sample_ok = true, .cell_mv = {3300, 3500, 3300, 3300}, .stack_mv = 13400, .load_mv = 13400, .shunt_ok = true, .selftest_ok = true, .x2_low = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1};
       pc_step(&p, &x); CHECK("CLOSING with every cell under 3.65 V keeps the B1 timer at now", p.t_hv == 600); }
+    { pc_t p; pc_init(&p); p.state = PC_PRECHARGE; p.t_state = 4500; p.t_pump = 4500; p.t_hv = 0;   /* mutation run 11: B1 timer restarts at CLOSING entry */
+      pc_in_t x = {.now_ms = 5000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13150, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1};
+      pc_step(&p, &x); const int closing = p.state == PC_CLOSING;
+      x.cell_mv[1] = 3660; x.stack_mv = 13560; x.load_mv = 13500; x.x2_low = true; int closed = 0, early = 0;
+      for (uint32_t t = 5010; t <= 6900; t += 10) { x.now_ms = t; pc_step(&p, &x); if (p.state == PC_CLOSED) closed = 1; if (p.state == PC_FAULT && t < 5000 + PC_HV_MS) early = 1; }
+      CHECK("a cell at 3.66 V from CLOSING entry: reaches CLOSED, no B1 trip before 2 s (timer restarted at CLOSING entry, not left stale)", closing && closed && !early); }
     /* 20. D2 LOAD_P bleed fitted (pcb, rev C hand-fit) */
     { pc_t p; pc_init(&p); pc_bus_charged(&p, 0);   /* mutation run 9 survivor: an off press that aborts a close must count as an open for the D2 1 s rule */
       pc_in_t x = {.now_ms = 10000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 0, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1, .loadp_bleed = true, .x2_low = false};
