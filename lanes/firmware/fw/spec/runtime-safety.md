@@ -182,7 +182,7 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 | Q-5 | IMD alarm: block close, open, or warn? | Chris |
 | Q-6 | D37 burst limit: with the cap now 300 A (below the 400 A rated break), firmware can open the GV14 itself on an over-current trip. Remaining question for Chris: open at the cap, or warn first? main-battery is bringing the 500 A → 300 A change to him | Chris (via main-battery's morning issue first) |
 | Q-7 | ~~Early LOAD+ measurement~~ pcb 2026-12-03: none on rev C. Replaced by the band method in §4 (bench values open) | closed |
-| Q-8 | ~~Thermostat limit~~ main-battery 2026-12-03: pause 45 °C, resume 40 °C ⚠️ | closed (provisional) |
+| Q-8 | ~~Thermostat limit~~ main-battery 2026-12-03: pause 45 °C, resume 40 °C ⚠️. Sensor: TH1301 on the board top edge (pcb 2026-12-16: the box-air probe P17/J9 is gone); a TH1301-to-box-air offset is to be set on the bench ⚠️ | closed (provisional) |
 
 ## 10. Randomised invariant test (`fw/sim/fuzz_core.c`, v2 2026-12-03 after the weld-fuzz review)
 Seeded random 60 s sequences, 10 ms steps, against `pc_step`. Healthy inputs with held fault **episodes** (0.5–6 s): high cell, hot or cold NTC, BQ discharge fault, lost sample or shunt, > 400 A, off press, BQ alarm, wrong coil or relay readback, LOAD+ jumps. Most sequences close and stay closed (CLOSED is about 60 % of steps). After every step:
