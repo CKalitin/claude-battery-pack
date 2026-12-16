@@ -5,7 +5,7 @@ Blockers: NextPCB: LED rails EQ answer acknowledgement and LED assembly DFA rele
 Next step: watch mail for NextPCB DFA release and both shipping notices, post tracking on PCB-22; harness comparison when PCBWay quotes (PCB-30)
 
 Idle-ok: waiting on NextPCB DFA release and shipping notices; usage wind-down until weekly reset
-Last result: 16 Dec ~14:10 UTC: Chris "send nextpcb directly to eng": rails Option 2 sent to joycelin cc Gretchen (1a27f66f6fb745bf)
+Last result: 16 Dec ~14:20 UTC: Chris signed NextPCB in; rails Option 2 posted on EQ page (EQP046321 My Response); assembly EQ not pending
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
