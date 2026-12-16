@@ -158,3 +158,4 @@
 | 148 | "Gretchen response" | Chris, chat, 2026-12-16 | read Gretchen 05:17 (REV.A1), verify footprint, draft reply | pcb | posted ~05:40 UTC: matches REV.A1, gretchen8 draft; waits on Send NextPCB |
 | 149 | "We got a Liam response. Can I order right now, please?" | Chris, chat, 2026-12-16 | yes; checkout steps for BMS with $200 credit | pcb | posted ~05:50 UTC on PCB-22 |
 | 150 | "Send Gretchen" | Chris, PCB-22, 2026-12-16 | gretchen8 sent word for word | pcb | done ~06:10 UTC: msg 1a27d6a576c7ded7 |
+| 151 | "Paid! And thanked. Expected delivery time for both?" | Chris, PCB-22, 2026-12-16 | ETAs for both | pcb | answered ~06:15 UTC: LED/flex ~31 Dec-8 Jan; BMS ~11 Jan |
