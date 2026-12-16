@@ -45,7 +45,7 @@
 - **No independent reviews exist** for any of the three harness services (Loombotic: directory listing only; NextPCB: own pages only; PCBWay: no harness-specific reviews). All three claim IPC/WHMA-A-620, which is the quality bar to hold them to. Loombotic and NextPCB claim 100 % electrical test.
 - **Price is per design, not per wire.** NextPCB's $99 minimum per harness design means **15 separate harnesses ≈ $1,400** vs ≈ $105 in docs/budget.md.
 - **So consolidate into 4 multi-branch assemblies:**
-  1. BMS low-voltage harness: J3–J9 branches to the taps, GV14, relay coil + AC sense, CN301, button, LED, NTC;
+  1. BMS low-voltage harness: J3–J8 branches to the taps, GV14, relay coil + AC sense, CN301, button, LED;
   2. charger DC set: P1a, P1b, P2 with the relay;
   3. inverter DC set: P3, P4 with PP45;
   4. mains set: A1, A2, A3.
@@ -72,12 +72,12 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | +y | J6 charger relay, **2×3 0039300060** (keyed vs the 2×2 J3/J5, pcb 2026-11-29); cable 39-01-2060 + tin 39-00-0038 | 1 coil 86 (B+), 2 spare, 3 coil 85 (kicks to ≈ 150 V; spare 2 separates it from B+), 4 spare, 5 AC_SENSE (relay pin 30, 1 A fused), 6 spare |
 | +y | J7 inverter CN301, 2×1 | 1, 2 dry contact (short = inverter off) |
 | +y | J8 lid button, 2×1 | 1 BTN, 2 GND |
-| +y | J9 box-air NTC, 2×1 | 1 NTC, 2 GND |
 
 **BMS-connector facts:**
 - **Insulation OD:** Mini-Fit Jr 5556 crimps take a larger insulation OD than Micro-Fit (≤ 1.85 mm); check the 39-00-0038 drawing before choosing 18 AWG wire ⚠️. The modelled 18 AWG is thin-wall (1.85 mm).
 - Mated height **13.8 mm** (55690002-SD): the board was lowered 2 mm (1 mm standoffs) so plugs clear the lid by 2.1 mm.
-- **Box-air NTC = TEWA TT02-10KC8-T105-1500** (picked 2026-12-15; 10 k ±1 %, B25/85 3435 K ±1 %, Ø5 × 20 TPE tip, 2 × AWG24 TPE leads 1.5 m; TEWA Rev 00 24.09.2015 p. 1; DigiKey 1912-1041-ND, USD 4.75). AWG24 is in the Mini-Fit Jr 39-00-0038/0039 range (18–24 AWG, insulation Ø1.30–3.10, Molex part datasheet 09/14/2022), so no splice: cut to 200 mm, strip the jacket, crimp. ⚠️ Single-core insulation OD unpublished: measure ≥ 1.30 mm before crimping. Losing options: Vishay NTCLE413E2103F102L (AWG30, needs a splice), TE GA10K3435STM010 (AWG24 zipcord, USD 15.61, 1 m), TEWA TT0P (AWG26, needs 39-00-0047, bare copper cap inside the pack).
+- **Box-air NTC: no separate probe** (dropped 2026-12-16 (pcb): the production BMS board (PCBWay YD1870679) has headers J1–J8 only; Chris, 30 Nov (pcb B31): "Sensor on board taking over is good", so box air is sensed by the on-board TH1301 at the board's top edge, under the lid; firmware's thermostat reads TH1301). The TEWA TT02-10KC8-T105-1500 probe (picked 2026-12-15, cable C18 in pcb rev V) is dropped with J9. Losing options as recorded 2026-12-15 kept below for reference:
+  **Box-air NTC = TEWA TT02-10KC8-T105-1500** (picked 2026-12-15; 10 k ±1 %, B25/85 3435 K ±1 %, Ø5 × 20 TPE tip, 2 × AWG24 TPE leads 1.5 m; TEWA Rev 00 24.09.2015 p. 1; DigiKey 1912-1041-ND, USD 4.75). AWG24 is in the Mini-Fit Jr 39-00-0038/0039 range (18–24 AWG, insulation Ø1.30–3.10, Molex part datasheet 09/14/2022), so no splice: cut to 200 mm, strip the jacket, crimp. ⚠️ Single-core insulation OD unpublished: measure ≥ 1.30 mm before crimping. Losing options: Vishay NTCLE413E2103F102L (AWG30, needs a splice), TE GA10K3435STM010 (AWG24 zipcord, USD 15.61, 1 m), TEWA TT0P (AWG26, needs 39-00-0047, bare copper cap inside the pack).
 - **GV14 coil:** Sensata forbids an external diode (internal TVS; X2 can reach B+ + 55 V at turn-off). The board uses 100 V FETs; the harness wire must be ≥ 100 V rated (any normal hook-up wire is).
 
 ### Signal (BMS side Molex Mini-Fit Jr 5557 housings, tin 39-00-0038 crimps; 22–24 AWG unless noted)
@@ -89,7 +89,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | **H2 Power taps** | B+ (ring at the Z-strap top nut); LOAD+ (2151 inverter stud); GND (node-A nut) → J3 (x 82.5…97.4, −y edge) | 3 × 18 AWG | B+: **M8 ring** (strap-top nut, 5191 M8 stud; was M6); LOAD+: **M8 ring** (2151 inverter stud, Blue Sea: M8; was M10); GND: M8 ring. **No inline holder (Chris 2026-12-01); fuses F201 5 A and F202 2 A are on the BMS board** | B+ → J3-2; LOAD+ → J3-4; GND → J3-6 (rev B) | Model centreline **B+ 116, LOAD+ 67, GND 294 mm** (2026-12-01; unfused ≤ 178 mm ✓ W3 for B+ and LOAD+; order lengths are not set) |
 | **H2b IMD chassis reference** | **H201 plated hole (M3 ring)** → first ring on the **rear-plate −y S-M3-0 bond nut** (y −49, z 324; D58 / review-pebond M2: ring, DIN 6796 M3 conical spring washer (review-pebond4 M1), ISO 7380 M3 × 5, 0.4 N·m). Final length: "PE bond leads" table below. ⚠️ Not J3: J3-4 is LOAD+ (was listed here by mistake until 2026-12-01, pass 10 B1: built as written it bolts LOAD+ to the shell) | 1 × 22 AWG green/yellow | M3 ring / M3 ring | CHASSIS ↔ H201 | see the PE bond leads table |
 | **H3 Outputs** | J4 → GV14 coil; J6 → charger relay coil (+ AC sense); J7 → inverter CN301 | 4 × 20 AWG (J4, J6) + 2 × 22 AWG (J7: SXH-001T-P0.6 takes 22–28 AWG; pcb C06 REV B) | GV14: its own **38 cm flying leads**, red X1+ / black X2−, terminated by the vendor at full length (no cut; W1, R7). Relay: 2 × 6.3 mm FASTON receptacles + boots on pins 85/86 ⚠️ (coil tab size to check). CN301: **JST XHP-2 + SXH-001T** | J4: X1, X2 (plug tagged "GV14 COIL" in a distinct colour: the 2×1 group J4/J7–J9 is keyed only by labels, T6). J6 (2×3): 1 = 86, 3 = 85, 5 = AC_SENSE, 2/4/6 spare. J7: CN301-1, CN301-2 (*proposals*) | GV14 route 160 of its own 380 ✓ (≈ 220 mm slack to tie off ⚠️); J6 → relay 86 108 → **170**, 85 100 → **160**; CN301 78 → **140** mm |
-| **H4 Lid + front** | J8 → lid button; J5 → LED board; J9 → box-air NTC | 2 + 3 + 2 | Button: its own terminals (part TBD ⚠️); LED link: J5 Mini-Fit Jr 2×2 (5V, DATA, GND, GND); NTC: 10 k NTC on a 2-wire lead, sealed tip, near the inverter AC end | J5: 5V, DATA, GND. J8: BTN, GND. J9: NTC, GND (*proposals*) | button 209 + 150 → **420**; LED 149 → **210** (header on the LED board back, top, y −60); NTC 131 → **200** (tip at (96, 60, 316)) |
+| **H4 Lid + front** | J8 → lid button; J5 → LED board | 2 + 3 | Button: its own terminals (part TBD ⚠️); LED link: J5 Mini-Fit Jr 2×2 (5V, DATA, GND, GND) | J5: 5V, DATA, GND. J8: BTN, GND (*proposals*) | button 209 + 150 → **420**; LED 149 → **210** (header on the LED board back, top, y −60) |
 | **H5 AC-present sense** | Charger side of the relay (pin 30) → BMS | 1 × 18 AWG + piggyback FASTON ⚠️ | No fuse on the wire (Chris 2026-12-01): 100 kΩ on the board at J6-5; behind the 30 A MRBF only from the pack side, not from the charger | → J6-5 AC_SENSE; no return wire (ground via J3) | Model centreline **119 mm** (✓ W3) |
 | **H6 Inverter fan** | Sunon MF40201VX-1000U-G99 leads → inverter CN100 | 2 or 3 × 26 AWG | **JST XHP-3 + SXH-001T** (1 +V, 2 −V, 3 PWM if the fan has a tach/PWM lead; the -G99 is 2-wire ⚠️) | fan red → CN100-1, black → CN100-2 | route 47 on the fan's own leads (length unread ⚠️) |
 | H7 Antenna | ESP32-S3-WROOM-1U U.FL → **RP-SMA bulkhead jack in the rear plate** (MB-34, 2026-12-04), external antenna TE Linx ANT-2.4-LCW-RPS | coax 1.13 mm | **bought pigtail TE Linx CSI-RGFB-300-UFFR** (drawing CSI-RGFB-ccc-UFFR-p rev D: 300 ± 4.5 mm from the U.FL plug to the bulkhead hex; insertion loss 0.73 √f = 1.1 dB at 2.45 GHz) | jack at rear-plate grid node (y −54.47, z 273.44) in 2 Keystone 7687 nylon shoulder washers (coax shield = pack−; chassis floats) | route 285 + 15 rigid tail = 300 (harness17: off the U.FL toward −x, under the lid at y 14.5, over the H2b and button leads, S-loop down the rear −y column); bend R ≥ 5.9 mm (5.2 × OD) |
@@ -161,7 +161,7 @@ Lengths from `cad/harness17_paths.json` (route of the modelled centre line); ord
 - Re-run: `~/.venvs/cad/bin/python cad/harness17.py` prints every route. The pre-CAD drawing set (`docs/harness-drawings/`) and its quotes used the old lengths ⚠️: regenerate before ordering.
 
 **CAD findings for the harness vendor and the pcb lane:**
-- J2, J4–J9 mate **horizontally** (right-angle Mini-Fit Jr into the plug room), not from above (W4); every one is reachable with the lid off ✓ (assembly check).
+- J2, J4–J8 mate **horizontally** (right-angle Mini-Fit Jr into the plug room), not from above (W4); every one is reachable with the lid off ✓ (assembly check).
 - J3 (1×4, 15.9 mm wide) sits at x −88.5: it ends 3 mm outside the claimed −y plug room (x −105…−84) to clear the BMS M3 screw at (−100, −10) ⚠️ pcb.
 - GV14 coil lead has ≈ 190 mm of slack and H1 none beyond its 60 mm.
 
@@ -200,7 +200,7 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/ties17.py`).
 
 ## 4. Findings for the pcb lane (sent 2026-11-27)
-- ✓ **Resolved:** one connector per destination, J1–J9 (Chris approved, 2026-11-27); every branch has its own GND.
+- ✓ **Resolved:** one connector per destination, J1–J9 (Chris approved, 2026-11-27; J9 box-air NTC later cut, pcb B31 30 Nov: J1–J8 on the production board); every branch has its own GND.
 - The G6S precharge relay is gone (two P-FETs), so the board no longer has a relay coil for precharge. **H3 still carries the charger-relay coil.**
 - **NTS-400P CN50** is a UART (GND/RX/TX, CHYAO SHIUNN JS-2001). The inverter could report its status to the ESP32 over it. Not in scope; noted as an option ⚠️ (protocol not published in the datasheet).
 
@@ -228,7 +228,7 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/t
 - ✓ Cable ties modelled (`cad/ties17.py`, 20): 3 loops through deck-2 hole pairs, the rest bundle ties. Single leads (H2b, H5, PE) carry none.
 - Chris: the existing shunt harness, its far-end connector and length (H1).
 - Chris: vendor. Loombotic ≈ $2,245 vs NextPCB ≈ $495 (estimate, or $0 if Zep sponsors) vs PCBWay (unquoted).
-- Lid parts chosen (2026-12-03, inlet changed to the Schurter 6100-3 screw-on in MB-23): Schurter 6100-3 inlet, Qualtek 739W-X2/45 outlet (IDC), E-Switch PV1F240SS button; PE: one splice by the lug (C17). NTC probe picked 2026-12-15: TEWA TT02-10KC8-T105-1500. Antenna picked 2026-12-04 (MB-34): Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR on the rear plate.
+- Lid parts chosen (2026-12-03, inlet changed to the Schurter 6100-3 screw-on in MB-23): Schurter 6100-3 inlet, Qualtek 739W-X2/45 outlet (IDC), E-Switch PV1F240SS button; PE: one splice by the lug (C17). NTC probe (TEWA TT02, picked 2026-12-15) dropped 2026-12-16: no J9 on the board, TH1301 senses box air. Antenna picked 2026-12-04 (MB-34): Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR on the rear plate.
 - ⚠️ Confirm: Tesla J1 housing, relay coil tab size, fan lead wires and length, NPB-360 TB wire range for 10 AWG.
 
 ## LED / J6 / J3 mis-mate rule (pcb review 3, 2026-12-01)

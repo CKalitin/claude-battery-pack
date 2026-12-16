@@ -1272,12 +1272,9 @@ def build(harness=True):
     # side by side along x, centre (131, 56, 304.5) (harness sheets rev V: keep out of y < 42, levers closed, tied to A2).
     # 16 Dec check run: this placement FAILS (panel_wago_b overlaps the NEMA outlet body, 929 mm3; mains gaps >= 12.3 mm were fine), so it is
     # moved to (118, 60, 312), the first clash-free placement of the 8 mm sweep with no LV or pack copper within 8 mm (tail reach 38 of 60 mm):
-    # check run 16 Dec PASS (interference none; mains to LV 8.5 mm (ntc_probe), 10.9 (bms_pcb); assembly and fuse lift-out PASS). ⚠️ A2 not yet re-routed to end in them.
+    # check run 16 Dec PASS (interference none; mains to LV 10.9 mm (bms_pcb) once the NTC probe was dropped; assembly and fuse lift-out PASS). ⚠️ A2 not yet re-routed to end in them.
     for k, xc in (() if WAGO_C is None else (("a", WAGO_C[0] - 6.95), ("b", WAGO_C[0] + 6.95))):
         p[f"panel_wago_{k}"] = box(xc - 6.55, xc + 6.55, WAGO_C[1] - 4.15, WAGO_C[1] + 4.15, WAGO_C[2] - 9.3, WAGO_C[2] + 9.3)
-    # P17 box-air NTC (TEWA TT02-10KC8-T105-1500, Ø5 x 20 TPE tip, TEWA Rev 00 p. 1), 16 Dec: tip at (96, 60, 316) near the inverter AC end
-    # (docs/harnesses.md H4), body along x toward the BMS. ⚠️ J9 is not on the modelled board yet, so its 200 mm lead is not modelled.
-    p["ntc_probe"] = cyl_x(76.0, 96.0, 60.0, 316.0, 2.5)
     p["screws_panel"] = panel_screws()
     p.update(bay17.build())
     for n, (side, af, dp) in SOCKETS.items():

@@ -157,7 +157,7 @@ So the strip is **≥ 59 mm**, which leaves **≤ 96 mm of width for the convert
   - "Front-only" counts only the air that leaves through the front. With the full rear grid, most of the fan's air leaks back out of the rear holes beside it, which is the same short circuit as v16.
 - **Single loads** (Ø6.5 fan holes, mixed): charging only ≈ 7 K; inverting at 400 W only ≈ 9 K. **Only the UPS case (both at full power) is marginal.**
 - **Decision needed:**
-  - **(a) No part (recommended):** Ø6.5 holes in front of the fan, plus a firmware thermostat. The NPB-360 can't be throttled, only switched, so above a set box-air temperature (e.g. 45 ℃) while inverting the BMS opens the charger relay, and closes it again when the air cools.
+  - **(a) No part (recommended):** Ø6.5 holes in front of the fan, plus a firmware thermostat. The NPB-360 can't be throttled, only switched, so above a set box-air temperature (e.g. 45 ℃) while inverting the BMS opens the charger relay, and closes it again when the air cools. The sensor is the BMS board's own TH1301 at its top edge, under the lid (no separate probe since pcb B31, 30 Nov; probe P17 dropped 2026-12-16); ⚠️ the board self-heats it, so the threshold needs a bench offset: log TH1301 against a thermometer in the box air at idle and at full inverter load, and set the thermostat from the measured offset.
   - **(b)** Blanking sheet behind the rear grid (cooling.md option B): front-only = mixed = 15 K, +1 SCS part.
   - **(c)** Re-layout for a second fan.
 
