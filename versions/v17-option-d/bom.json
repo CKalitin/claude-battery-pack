@@ -305,14 +305,14 @@
    "label": "diffuser_f (white acrylic .118)",
    "qty": 1,
    "p16": 16.47,
-   "f": 0.59,
+   "f": 0.58,
    "each": 16.47,
    "total": 16.47,
    "note": "live SCS cart 2026-12-04 (v17c_diffuser_f, no fuse window)",
    "ok": "\u2713",
    "w": 163.6,
    "h": 264.9,
-   "cut": 979.0,
+   "cut": 954.0,
    "bends": 0
   }
  ],
