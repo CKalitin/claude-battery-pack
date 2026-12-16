@@ -72,6 +72,7 @@ int main(void) {
     T(bu_pass(bu_win(12, "BQ TS1 0.1C"), 226) && !bu_pass(bu_win(12, "BQ TS3 0.1C"), 247) && !bu_pass(bu_win(12, "BQ DFETOFF 0.1C"), 205), "BQ 22.6 +- 2 C");
     T(bu_win(14, "LOAD+ below B+ at 500 ms mV")->stop && !bu_pass(bu_win(14, "LOAD+ below B+ at 500 ms mV"), 1001), "step 14 stops");
     T(bu_pass(bu_win(7, "device number"), 0x7695) && !bu_pass(bu_win(7, "device number"), 0x7694) && bu_win(7, "device number")->stop, "step 7");
-    T(!bu_win(12, "nothing") && !bu_pass(NULL, 0) && BU_WIN_N == 10, "unknown window");
+    T(bu_pass(bu_win(16, "AC_SENSE ADC mV at 14.6 V"), 1020) && !bu_pass(bu_win(16, "AC_SENSE ADC mV at 14.6 V"), 1072) && bu_pass(bu_win(16, "AC_SENSE ADC mV at 7.3 V"), 510) && !bu_pass(bu_win(16, "AC_SENSE ADC mV at 7.3 V"), 1020) && !bu_pass(bu_win(16, "AC_SENSE ADC mV at 0 V"), 51), "step 16 three points (pcb)");
+    T(!bu_win(12, "nothing") && !bu_pass(NULL, 0) && BU_WIN_N == 12, "unknown window");
     printf("bringup: %d checks, %d failures\n", n, fails); return fails != 0;
 }

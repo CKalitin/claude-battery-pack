@@ -84,7 +84,9 @@ const bu_win_t BU_WIN[] = {
     {12, "TH1301 mV", 740, 800, false}, {12, "NTC4 mV", 750, 790, false}, {12, "NTC5 mV", 750, 790, false},
     {12, "BQ TS1 0.1C", 206, 246, false}, {12, "BQ TS3 0.1C", 206, 246, false}, {12, "BQ DFETOFF 0.1C", 206, 246, false},
     {14, "LOAD+ below B+ at 500 ms mV", 0, 1000, true}, {14, "LOAD+ pump static mV", 0, 100, true},
-    {16, "AC_SENSE ADC mV at 14.6 V", 970, 1070, false},   /* ⚠️ window: 1.02 V ± 5 %, bringup.md gives no tolerance */
+    {16, "AC_SENSE ADC mV at 14.6 V", 969, 1071, false},   /* 1.02 V ± 5 % (pcb 2026-12-16: 2 × 1 % R ≈ 2 %, ADC 2-3 %, supply 0.5 %) */
+    {16, "AC_SENSE ADC mV at 7.3 V", 485, 536, false},     /* 0.51 V ± 5 %: a second point so a wrong resistor or attenuation can't pass on one reading (pcb) */
+    {16, "AC_SENSE ADC mV at 0 V", 0, 50, false},
 };
 const int BU_WIN_N = (int)(sizeof BU_WIN / sizeof *BU_WIN);
 const bu_win_t *bu_win(int step, const char *what) { for (int i = 0; i < BU_WIN_N; i++) if (BU_WIN[i].step == step && !strcmp(BU_WIN[i].what, what)) return &BU_WIN[i]; return NULL; }

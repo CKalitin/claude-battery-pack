@@ -24,7 +24,7 @@ Plan phase 9: "one build per step, RAM trial before any OTP write, OTP writer ga
 6. **Nothing runs on its own.** No command repeats, no auto-close, no Wi-Fi (radio off in this build).
 
 ## Scripted steps (pcb, 2026-12-16)
-Each step command prints the raw values **and PASS/FAIL against bringup.md's window**, and a FAIL in a step marked "stop" (7, 14) ends the run. Windows (portable table `BU_WIN`): step 7 device number 0x7695; step 12 TH1301 0.77 ± 0.03 V, NTC4/5 0.77 ± 0.02 V, BQ 22.6 ± 2 °C; step 14 LOAD+ ≥ B+ − 1 V by 500 ms (else Q901 off at once, stop) and pump static LOAD+ < 0.1 V; step 16 AC_SENSE 1.02 V ± 5 % ⚠️ at 14.6 V (bringup.md gives no tolerance). A raw `rd` command stays for debugging.
+Each step command prints the raw values **and PASS/FAIL against bringup.md's window**, and a FAIL in a step marked "stop" (7, 14) ends the run. Windows (portable table `BU_WIN`): step 7 device number 0x7695; step 12 TH1301 0.77 ± 0.03 V, NTC4/5 0.77 ± 0.02 V, BQ 22.6 ± 2 °C; step 14 LOAD+ ≥ B+ − 1 V by 500 ms (else Q901 off at once, stop) and pump static LOAD+ < 0.1 V; step 16 AC_SENSE 1.02 V ± 5 % at 14.6 V, 0.51 V ± 5 % at 7.3 V and ≤ 0.05 V at 0 V (pcb: two points so a wrong resistor or attenuation fails). A raw `rd` command stays for debugging.
 
 ## Commands, by bringup.md step
 | Step | Command | Firmware does | Prints |
@@ -55,7 +55,7 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 `selftest/st_bringup.{h,c}`: command parsing, the cap table, rule 3 (one output), rule 4 (cell/stack/ALERT refusal) and rule 5's gate sequence as a pure state machine. The ESP glue (`esp/main/bringup.c`) only calls the HAL. Host tests check every refusal and every cap; mutants as for the rest of selftest.
 
 ## Status
-- Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **79 checks, 0 failures**; `mutate.py` 29 bring-up mutants, all killed.
+- Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **80 checks, 0 failures**; `mutate.py` 29 bring-up mutants, all killed.
 - ESP glue (`esp/main/bringup.c`, balancing drop, RAM-trial writer from the OTP table, console loop): next.
 
 ## Open
