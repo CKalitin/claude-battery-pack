@@ -47,7 +47,7 @@ def main():
         ax.annotate(f"{frac*100:.1f} % value-adding ({h:.1f} h)",
                     xy=(va_days, y + 0.3), xytext=(1.5, y + 0.48),
                     fontsize=14, color=RED, fontweight="bold", va="bottom",
-                    arrowprops=dict(arrowstyle="-", color=RED, lw=1.2))
+                    arrowprops=dict(arrowstyle="-", color=RED, lw=1.2), zorder=50)
     ax.set_yticks(ys, [b[0] for b in BOARDS], fontsize=14)
     ax.set_xlim(0, 62)
     ax.set_ylim(-0.6, len(BOARDS) - 0.2)
