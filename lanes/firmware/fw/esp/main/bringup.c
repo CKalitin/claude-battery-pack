@@ -15,7 +15,7 @@
 st_hal_t hal_esp(void);
 bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]);
 bool hal_pump_ms(int ms); bool hal_bq_alert(void); bool hal_bq_alarm_clear(uint16_t bits);
-bool hal_bu_blind_spi(void); bool hal_bu_sub_read(uint16_t sub, uint8_t *d, int n); bool hal_bu_sub_write2(uint16_t sub, uint16_t v); bool hal_bu_cfg(bool enter);
+bool hal_bu_blind_spi(void); bool hal_bu_sub_read(uint16_t sub, uint8_t *d, int n); bool hal_bu_sub_write2(uint16_t sub, uint16_t v); bool hal_bu_cfg(bool enter); bool hal_bu_key(uint16_t k);
 bool hal_bu_dm_write(uint16_t a, uint16_t v, uint8_t n); bool hal_bu_dm_read(uint16_t a, uint16_t *v); size_t hal_bu_rows(void); void hal_bu_row(size_t i, uint16_t *a, uint16_t *v, uint8_t *n);
 bool hal_bu_i16(uint8_t a, int *v); void hal_bu_out(int which, bool on); void hal_bu_all_low(void); int hal_bu_adc(int ch); uint8_t hal_bu_inputs(void);
 #ifndef CONFIG_BMS_BRINGUP_OTP
@@ -86,8 +86,14 @@ static void cmd(const bu_line_t *l) {
                        s_stack_mv, s_load_mv, s_in.sample_ok ? "ok" : "no sample"); break;
     case BU_C_RD: { uint16_t v = 0; const bool ok = hal_bu_dm_read((uint16_t)l->n, &v); printf("0x%04X = 0x%04X %s\n", l->n, v, ok ? "" : "(read failed)"); break; }
     case BU_C_BQ_ID: { uint8_t d[2] = {0}; const bool sw = hal_bu_blind_spi(), ok = hal_bu_sub_read(0x0001, d, 2); const int dn = ok ? d[0] | d[1] << 8 : -1;
-                       printf("blind SPI setup %s; DEVICE_NUMBER %s\n", sw ? "sent" : "failed", ok ? "read" : "not read"); bu_mark_id(&s_b, dn); judge(7, "device number", dn); break; }
-    case BU_C_BQ_RAM: { if (!gate()) break; if (!hal_bu_cfg(true)) { printf("SET_CFGUPDATE failed\n"); break; }
+                       printf("blind SPI setup %s; DEVICE_NUMBER %s\n", sw ? "sent" : "failed", ok ? "read" : "not read"); bu_mark_id(&s_b, dn); judge(7, "device number", dn);
+                       int bs = 0, sec = -1;                                      /* Battery Status SEC1:0: 1 FULLACCESS, 2 UNSEALED, 3 SEALED, 0 not loaded */
+                       if (hal_bu_i16(0x12, &bs)) sec = (bs >> 8) & 3;
+                       if (sec != 1 && sec >= 0) { hal_bu_key(0x0414); hal_bu_key(0x3672); vTaskDelay(pdMS_TO_TICKS(10)); hal_bu_key(0xFFFF); hal_bu_key(0xFFFF); vTaskDelay(pdMS_TO_TICKS(10));   /* TRM defaults 0x9257-0x925D: unseal, then full access (pcb) */
+                                                   if (hal_bu_i16(0x12, &bs)) sec = (bs >> 8) & 3;
+                                                   printf("default keys sent\n"); }
+                       bu_mark_sec(&s_b, sec); printf("security %d (%s)\n", sec, sec == 1 ? "FULLACCESS" : "NOT FULLACCESS: data memory and OTP refused"); break; }
+    case BU_C_BQ_RAM: { if (!s_b.full_ok) { printf("refused: run `bq id` first (FULLACCESS needed)\n"); break; } if (!gate()) break; if (!hal_bu_cfg(true)) { printf("SET_CFGUPDATE failed\n"); break; }
                         const bool all = ram_rows(true); hal_bu_cfg(false); bu_mark_ram(&s_b, all);
                         printf("RAM trial: %s. Now check bringup.md step 8 with the meter (REG2, DDSG/DCHG, NTC open, tap low)\n", all ? "every row read back" : "FAILED (no OTP this power-up)"); break; }
     case BU_C_BQ_ST: { uint16_t al = 0; uint8_t ss[3] = {0}; const bool ok = hal_bq_alarm_read(&al, ss); int fet = -1; hal_bu_i16(0x7F, &fet);
@@ -108,7 +114,7 @@ static void cmd(const bu_line_t *l) {
         r = bu_otp_req(&s_b, &s_in, CONFIG_BMS_BRINGUP_OTP, wr ? l->otp_confirm : true, s_stack_mv, c0); printf("OTP_WR_CHECK byte 0 = 0x%02X: %s\n", c0 & 0xFF, bu_res_name(r));
         if (wr && r == BU_OK) { uint8_t res[1] = {0}; const bool ok = hal_bu_sub_read(0x00A1, res, 1); printf("OTP_WRITE: %s (0x%02X)\n", ok && (res[0] & 0x80) ? "OK" : "FAILED", res[0]); }
         hal_bu_cfg(false); if (wr) printf("power off >= 5 s, then bringup.md step 10\n"); break; }
-    case BU_C_REG2WRONG: { if (!gate()) break; { const bu_res_t q = bu_out_req(&s_b, BU_PRE, &s_in, now_ms()); if (q != BU_OK) { printf("refused: %s (the boot test runs a precharge pulse)\n", bu_res_name(q)); break; } bu_off(&s_b, now_ms()); s_b.pre_used = false; }   /* re-review m1: check cooling before touching RAM */
+    case BU_C_REG2WRONG: { if (!s_b.full_ok) { printf("refused: run `bq id` first (FULLACCESS needed)\n"); break; } if (!gate()) break; { const bu_res_t q = bu_out_req(&s_b, BU_PRE, &s_in, now_ms()); if (q != BU_OK) { printf("refused: %s (the boot test runs a precharge pulse)\n", bu_res_name(q)); break; } bu_off(&s_b, now_ms()); s_b.pre_used = false; }   /* re-review m1: check cooling before touching RAM */
                            if (!hal_bu_cfg(true)) break;   /* gate() also checks the halt */
                            const bool w = hal_bu_dm_write(0x9236, 0x0D, 1); hal_bu_cfg(false);
                            printf("REG12 Config 0x0D in RAM: %s; boot test (expect E_OTP_REG2, no pulse, no close):\n", w ? "written" : "FAILED"); }
@@ -131,7 +137,8 @@ static void cmd(const bu_line_t *l) {
     case BU_C_AC: { const int mv = hal_bu_adc(8); printf("AC_SENSE ADC %d mV; judge against the supply you set:\n", mv);
                     judge(16, "AC_SENSE ADC mV at 14.6 V", mv); judge(16, "AC_SENSE ADC mV at 7.3 V", mv); judge(16, "AC_SENSE ADC mV at 0 V", mv); break; }
     case BU_C_INV: { if (!s_h.inv_command) { printf("K1101 not fitted in this build (CONFIG_BMS_K1101_FITTED)\n"); break; } if (!gate()) break; int bad = 0;
-                     for (int i = 0; i < l->n; i++) { const bool on = !(i & 1); s_h.inv_command(s_h.ctx, on); vTaskDelay(pdMS_TO_TICKS(20)); if (!!(hal_bu_inputs() & IN_INV_STATE) != on) bad++; }
+                     s_h.inv_command(s_h.ctx, true); vTaskDelay(pdMS_TO_TICKS(50));   /* pcb: one RESET first, the relay may arrive flipped by shipping */
+                     for (int i = 0; i < l->n; i++) { const bool on = !(i & 1);   /* on = RESET = inverter on = INV_STATE high; off = SET = remote off = INV_STATE low (raw pin, pull-up) */ s_h.inv_command(s_h.ctx, on); vTaskDelay(pdMS_TO_TICKS(20)); if (!!(hal_bu_inputs() & IN_INV_STATE) != on) bad++; }
                      s_h.inv_command(s_h.ctx, false); printf("inverter remote: %d pulses, %d mismatches %s\n", l->n, bad, bad ? "FAIL" : "PASS"); break; }   /* ⚠️ INV_STATE polarity: pcb */
     case BU_C_SHUNT: for (int i = 0; i < 20; i++) { int ma = 0; bool oc = false; const bool ok = s_h.shunt(s_h.ctx, &ma, &oc); printf("  %s %d mA OC %d\n", ok ? "frame" : "no frame", ma, oc); vTaskDelay(pdMS_TO_TICKS(50)); } break;
     case BU_C_IMD: printf("IMD ADC %d mV (r0 not stored: no alarm in this build)\n", hal_bu_adc(0)); break;

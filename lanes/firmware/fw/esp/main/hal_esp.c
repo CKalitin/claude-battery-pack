@@ -185,7 +185,8 @@ static void h_delay(void *c, int ms) { (void)c; vTaskDelay(pdMS_TO_TICKS(ms)); }
 static bool h_reg2(void *c, bool on) { (void)c; return bq_sub(0x0098) && bq_wr(0x40, on ? 0xFD : 0x0D) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x98 + (on ? 0xFD : 0x0D))) && bq_wr(0x61, 5); }
 static bool h_button(void *c) { (void)c; return !gpio_get_level(P_BUTTON); }
 bool hal_button(void) { return h_button(NULL); }                                                     /* pressed = low: J208.1 to GND pulls TS2 (R418 1 k) and, through D404, BUTTON (R419 100 k up); netlist 2026-12-02, phase3 review row 9 */
-static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_SET : P_INV_RESET; gpio_set_level(p, 1); vTaskDelay(pdMS_TO_TICKS(30)); gpio_set_level(p, 0); return true; }   /* TODO: hardware timer; spec 20-50 ms, never both */
+static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_RESET : P_INV_SET;   /* on = inverter ON = RESET coil = CN301 1-2 open (INV_STATE high); off = SET coil = shorted = remote off (INV_STATE low). pcb inverter-remote.md; was swapped before 2026-12-16 */
+    gpio_set_level(p, 1); vTaskDelay(pdMS_TO_TICKS(30)); gpio_set_level(p, 0); return true; }   /* TODO: hardware timer; spec 20-50 ms, never both */
 /* LED chain: 309 pixels, G R B, 10 MHz ticks: 0 = 0.3/0.9 us, 1 = 0.7/0.5 us, period 1.2 us (OPSCO SK6805-EC20 A2 section 12: T >= 1.2, T0H 0.2-0.4, T0L >= 0.8, T1H 0.58-1.0, T1L >= 0.2), reset > 80 us low */
 #define NPIX 309
 static uint8_t s_px[NPIX * 3]; static rmt_channel_handle_t s_led; static rmt_encoder_handle_t s_bytes;
@@ -252,10 +253,10 @@ bool hal_pump_ms(int ms) {                                   /* one burst of ms 
 bool hal_bu_blind_spi(void) {                               /* bringup 7: MISO driven from REG1 needs SPI Configuration 0x923C = 0x60, written before MISO can be read back.
                                                                ⚠️ sequence from bringup.md step 7 (CONFIG_UPDATE, 0x923C = 0x60, exit, SWAP_TO_SPI 0x7C35): pcb to confirm against the TRM */
     uint8_t rx[3]; static const uint8_t W[][2] = {{0x3E, 0x90}, {0x3F, 0x00}, {0x3E, 0x3C}, {0x3F, 0x92}, {0x40, 0x60}, {0x60, (uint8_t)~(uint8_t)(0x3C + 0x92 + 0x60)}, {0x61, 5},
-                                                  {0x3E, 0x92}, {0x3F, 0x00}, {0x3E, 0x35}, {0x3F, 0x7C}};
+                                                  {0x3E, 0x92}, {0x3F, 0x00}, {0x3E, 0x35}, {0x3F, 0x7C}};   /* SWAP_TO_SPI last: >= 10 ms after it before any read-back (pcb) */
     for (size_t i = 0; i < sizeof W / sizeof *W; i++) {
         if (!xfer(0x80 | W[i][0], W[i][1], rx) || !xfer(0x80 | W[i][0], W[i][1], rx)) return false;
-        vTaskDelay(pdMS_TO_TICKS(i == 1 || i == 8 ? 10 : 2) ? pdMS_TO_TICKS(i == 1 || i == 8 ? 10 : 2) : 1);   /* SET/EXIT_CFGUPDATE need time */
+        const int ms = i == 1 || i == 8 || i == 10 ? 12 : 2; vTaskDelay(pdMS_TO_TICKS(ms) ? pdMS_TO_TICKS(ms) : 1);   /* SET/EXIT_CFGUPDATE and SWAP_TO_SPI need time (comms re-initialise) */
     }
     return true;
 }
@@ -271,6 +272,7 @@ bool hal_bu_sub_write2(uint16_t sub, uint16_t v) {          /* subcommand with 2
     return bq_sub(sub) && bq_wr(0x40, lo) && bq_wr(0x41, hi) && bq_wr(0x60, (uint8_t)~(uint8_t)((sub & 0xFF) + (sub >> 8) + lo + hi)) && bq_wr(0x61, 6);
 }
 bool hal_bu_cfg(bool enter) { return bq_cfg(enter); }
+bool hal_bu_key(uint16_t k) { return bq_sub(k); }          /* security key word, little endian to 0x3E/0x3F (TRM 7.x key access) */
 bool hal_bu_dm_write(uint16_t a, uint16_t v, uint8_t n) {   /* one §7.3 row, 1 or 2 bytes, inside CONFIG_UPDATE */
     if (n == 1) return bq_dm_write(a, (uint8_t)v);
     return hal_bu_sub_write2(a, v);                          /* same frame layout as a 2-byte subcommand write */

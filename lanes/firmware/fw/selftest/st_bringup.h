@@ -20,9 +20,9 @@ typedef enum { BU_NONE = 0, BU_PRE, BU_GV14, BU_RLY, BU_LED, BU_OUT_N } bu_out_t
 #define BU_OTP_BP_HI_MV 12000
 #define BU_DEVICE_NO    0x7695   /* ⚠️ bringup 7 */
 typedef struct { bool sample_ok, alert; int cell_mv[4], stack_mv; } bu_in_t;   /* alert = ALERT pin low */
-typedef struct { bu_out_t on; uint32_t on_t, pre_off_t; bool pre_used, id_ok, ram_ok, sim_ok; } bu_t;   /* sim_ok: latched until a BQ reset (bu_sim_clear) */
+typedef struct { bu_out_t on; uint32_t on_t, pre_off_t; bool pre_used, id_ok, ram_ok, sim_ok, full_ok; } bu_t;   /* sim_ok: latched until a BQ reset (bu_sim_clear) */
 typedef enum { BU_OK = 0, BU_REF_NOSAMPLE, BU_REF_ALERT, BU_REF_CELLS, BU_REF_BUSY, BU_REF_COOL, BU_REF_BAD,
-               BU_REF_BUILD, BU_REF_NO_ID, BU_REF_NO_RAM, BU_REF_CONFIRM, BU_REF_BPLUS, BU_REF_CHECK, BU_REF_STIFF, BU_RES_N } bu_res_t;
+               BU_REF_BUILD, BU_REF_NO_ID, BU_REF_NO_RAM, BU_REF_CONFIRM, BU_REF_BPLUS, BU_REF_CHECK, BU_REF_STIFF, BU_REF_SEC, BU_RES_N } bu_res_t;
 typedef enum { BU_C_BAD = 0, BU_C_IN, BU_C_ADC, BU_C_BQ_ID, BU_C_BQ_RAM, BU_C_BQ_ST, BU_C_OTP_CHECK, BU_C_OTP_WRITE, BU_C_REG2WRONG,
                BU_C_REG2_ON, BU_C_REG2_OFF, BU_C_OUT, BU_C_PRE, BU_C_LED_ON, BU_C_LED_OFF, BU_C_NTC, BU_C_TEST, BU_C_AC, BU_C_INV,
                BU_C_SHUNT, BU_C_IMD, BU_C_OFF, BU_C_STOP, BU_C_RD } bu_cmd_t;   /* rd <hex>: raw 16-bit BQ data-memory read (debug, pcb) */
@@ -40,7 +40,8 @@ uint32_t bu_cap_ms(bu_out_t o);
 int bu_inv_n(int n);                                                    /* step 17 pulse count, clamped to 1..1000 */
 bu_res_t bu_otp_req(const bu_t *b, const bu_in_t *in, bool otp_build, bool confirmed, int bplus_mv, int check_byte0);   /* rule 5, in order */
 void bu_mark_id(bu_t *b, int device_no);                               /* step 7 result: OTP needs 0x7695 this power-up */
-void bu_mark_ram(bu_t *b, bool all_rows_read_back);                    /* step 8 result: OTP needs a full RAM trial this power-up */
+void bu_mark_ram(bu_t *b, bool all_rows_read_back);
+void bu_mark_sec(bu_t *b, int sec);                                    /* Battery Status SEC1:0 (TRM 12.2.16): 1 = FULLACCESS; data memory and OTP need it (pcb) */                    /* step 8 result: OTP needs a full RAM trial this power-up */
 const char *bu_res_name(bu_res_t r);
 /* Scripted steps (pcb 2026-12-16): every measured value is judged against bringup.md's window; a FAIL in a "stop" step ends the run */
 typedef struct { int step; const char *what; int lo, hi; bool stop; } bu_win_t;

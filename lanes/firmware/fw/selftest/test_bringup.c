@@ -36,7 +36,7 @@ int main(void) {
       bu_sim_mark(&g, up, false); T(bu_gate(&g, &in) == BU_OK, "all three rose: simulator");
       { const int edge[3] = {500, 500, 500}; bu_sim_mark(&g, edge, false); T(bu_gate(&g, &in) == BU_OK, "0.5 V edge"); }
       { bu_in_t x = in; x.alert = true; T(bu_gate(&g, &x) == BU_REF_ALERT, "gate still checks ALERT"); }
-      g.id_ok = g.ram_ok = true; bu_sim_clear(&g); T(bu_gate(&g, &in) == BU_REF_STIFF && !g.id_ok && !g.ram_ok, "BQ reset clears the latch, id and RAM trial");
+      g.id_ok = g.ram_ok = g.full_ok = true; bu_sim_clear(&g); T(bu_gate(&g, &in) == BU_REF_STIFF && !g.id_ok && !g.ram_ok && !g.full_ok, "BQ reset clears the latch, id and RAM trial");
       T(bu_out_req(&g, BU_GV14, &in, 5) == BU_REF_STIFF, "output refused until the check passes"); }
     /* rules 2 and 3 */
     const int RISE[3] = {980, 980, 980};
@@ -61,7 +61,10 @@ int main(void) {
     T(bu_otp_req(&b, &off, false, true, 11300, 0x80) == BU_REF_BUILD, "not the OTP build");
     T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_NO_ID, "no id");
     bu_mark_id(&b, 0x7694); T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_NO_ID, "wrong id");
-    bu_mark_id(&b, 0x7695); T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_NO_RAM, "no RAM trial");
+    bu_mark_id(&b, 0x7695); T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_SEC, "not FULLACCESS");
+    bu_mark_sec(&b, 2); T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_SEC, "UNSEALED is not enough");
+    bu_mark_sec(&b, 0); T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_SEC, "not initialised");
+    bu_mark_sec(&b, 1); T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_NO_RAM, "no RAM trial");
     bu_mark_ram(&b, false); T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_NO_RAM, "RAM trial failed");
     bu_mark_ram(&b, true); T(bu_otp_req(&b, &off, true, false, 11300, 0x80) == BU_REF_CONFIRM, "not confirmed");
     T(bu_otp_req(&b, &off, true, true, 9999, 0x80) == BU_REF_BPLUS && bu_otp_req(&b, &off, true, true, 12001, 0x80) == BU_REF_BPLUS, "B+ range");

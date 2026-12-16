@@ -55,7 +55,7 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 `selftest/st_bringup.{h,c}`: command parsing, the cap table, rule 3 (one output), rule 4 (cell/stack/ALERT refusal) and rule 5's gate sequence as a pure state machine. The ESP glue (`esp/main/bringup.c`) only calls the HAL. Host tests check every refusal and every cap; mutants as for the rest of selftest.
 
 ## Status
-- Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **84 checks, 0 failures**; `mutate.py` bring-up mutants all killed (155 in all, the same 4 old survivors).
+- Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **88 checks, 0 failures**; `mutate.py` bring-up mutants all killed (155 in all, the same 4 old survivors).
 - ESP glue written (`esp/main/bringup.c` + bring-up HAL in `hal_esp.c`, Kconfig `BMS_BRINGUP`, `BMS_BRINGUP_OTP`): pio build SUCCESS with -Werror (bring-up + OTP 85.1 % flash; normal builds unchanged 83.5 / 85.2 %). Not run on hardware; independent review pending.
 
 ## Review 1 (fresh reviewer, 2026-12-16): 0 blockers, 5 majors
@@ -66,6 +66,11 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 - M3 fixed with pcb's method: the cells 2-4 rise check of rule 4, latched until POR; step 9 now runs on the simulator.
 - Re-review (2026-12-16): M1, M2, M4, M5 closed; one new MAJOR (COV trip accepted with OTP thresholds) fixed as above; two minors fixed (`bq reg2wrong` checks cooling before writing RAM; fresh B+ sample taken right before CONFIG_UPDATE, since the BQ stops measuring inside it, TRM §7.6). Third check: clean apart from that minor, now fixed.
 - Minors noted: no watchdog on GV14/relay/LED if the CPU hangs (pump stops by itself in ~100 ms ⚠️); `bq id`/RAM-trial flags survive a BQ reset while USB keeps the ESP32 up; `led on` doesn't send the black frame first.
+
+## pcb's answers on the ⚠️ items (2026-12-16)
+- Blind SPI: sequence confirmed (bq76952.md §8, B11, E3); now waits 12 ms after SWAP_TO_SPI, and `bq id` proves it by reading 0x7695 (FAIL and stop otherwise).
+- Security: `bq id` reads Battery Status SEC1:0 (TRM 12.2.16); if not FULLACCESS it sends TI's default keys (unseal 0x0414, 0x3672; full access 0xFFFF, 0xFFFF; TRM 0x9257-0x925D) and re-reads. RAM trial, `bq reg2wrong` and OTP are refused unless FULLACCESS (`bu_mark_sec`, 88 host checks).
+- **Inverter remote polarity: a bug in the shared HAL, fixed.** `h_inv(true)` pulsed the SET coil, i.e. remote OFF, while the self-test (V1) and the runtime core both mean `true` = inverter on. So the core's "inverter off before opening" would have pulsed RESET and left the inverter ON. Now `on` = RESET coil = CN301 1-2 open = INV_STATE high; `off` = SET = shorted = remote off = INV_STATE low (pcb inverter-remote.md). `inv` does one RESET first (the relay may ship flipped). Only built in with K1101 fitted (`CONFIG_BMS_K1101_FITTED`, default off), so no shipped default build drove it.
 
 ## Open
 - ⚠️ 0.5 V rise threshold and the 2 s window: pcb's numbers; confirm on the first board at step 8.
