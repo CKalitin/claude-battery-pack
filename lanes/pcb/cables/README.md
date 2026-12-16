@@ -1,6 +1,6 @@
-# Cable assemblies for NextPCB (rev V, 2026-12-16)
+# Cable assemblies for NextPCB (rev W, 2026-12-16)
 
-**Rev V: C02, C03, C04, C06, C07, C08, C09, C15, C16, C17, C18 RELEASED for quotation** (exact maker MPNs, `quote/harness-quote-V.zip`, 2 sets; V: WAGO 221-412 on C16 L/N, new C18 box-air NTC, maker crimp and strip values on the Mini-Fit, PN18 and PV1 sheets); C05 and C10–C14 are not in the quote (reasons below). Status: 11 ready, 4 provisional, 2 blocked (C10, C11), C01 not ordered.
+**Rev W: C02, C03, C04, C06, C07, C08, C09, C15, C16, C17 RELEASED for quotation** (exact maker MPNs, `quote/harness-quote-W.zip`, 1 and 2 sets; W: C16 WAGO pair moved clear of the outlet body by main-battery's solid fit, L/N tails 65; C18 removed because the BMS board has no J9; V: WAGO 221-412 on C16 L/N, maker crimp and strip values on the Mini-Fit, PN18 and PV1 sheets); C05 and C10–C14 are not in the quote (reasons below). Status: 10 ready, 4 provisional, 2 blocked (C10, C11), C01 not ordered.
 
 - `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
   - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
@@ -15,6 +15,11 @@
 - Lengths: main-battery's model centrelines + 50 mm, rounded up to 10 (harnesses.md 3b; + 150 mm loop on lid leads), except B+ 135, LOAD+ 110, AC sense 150. C04 is an adapter to a solder-sleeve splice; Chris cuts the GV14's own leads (rev M). "MPN OPEN" means the class is specified and the vendor proposes the part.
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
 
+
+## 2026-12-16 rev W: WAGO spot from the solid fit; C18 removed
+
+- C16: main-battery's solid fit (c16_wago_fit.py) failed the 10 Dec WAGO spot (the +x WAGO inside the outlet body). The pair now stands side by side, 0.8 apart, clear of the outlet body: no interference, mains to low voltage ≥ 8.5 mm, assembly and fuse lift-out PASS. Tail route 30 → 38, so the L/N tails go 60 → 65 (min-length check). Leads stay 270: the new spot is nearer the bundle and the extra goes into the 150 lid loop.
+- C18 removed. The BMS board in production (PCBWay YD1870679) has no J9: Chris decided on 30 Nov (B31, "Sensor on board taking over is good") that J209 stays out and the on-board TH1301 senses box air. Rev V added C18 for main-battery's P17 probe without checking the board. New check `chk_board`: every BMS end must name a header on `bms/hw/bms.kicad_pcb` with that pin count (selftest plants a J9 end and a wrong pin count).
 
 ## 2026-12-16 rev V: two-set re-quote (Chris PCB-30 "B")
 - C16 L/N joints: WAGO 221-412 lever connectors replace the Molex 19164-0043 step-down splices. Molex doesn't state that the splice takes solid wire; WAGO rates each clamp for 24-12 AWG solid, stranded and fine-stranded (UL 486C, 600 V 20 A). Kept out of y < 42 (5191 fuse lift-out), levers closed, tied to the A2 bundle; main-battery voxel fit 10 Dec; its solid fit check (c16_wago_fit.py) is pending and must pass before the order. Lengths unchanged.
@@ -68,9 +73,9 @@ NextPCB would not quote: "Supplied Parts: The specifications for the supplied pa
 | C13 | P3 inverter + | Custom, UL3321 10 AWG (OD <= 4.45 for PP45), M8 flag ring | Provisional | Length (review pass 10 wants about +25 mm) |
 | C14 | P4 inverter − | Custom | Provisional | TB1 check on the unit |
 | C15 | A1 mains in (lid harness with C17) | Custom: L/N only (C17 buys the Schurter 3-144-633 inlet and solders its PE). Vendor solders + boots L/N on the inlet lugs (Qualtek Q5-3X-1/4), fits the L-com C13: L 320, N 320 (route 117.8), each incl. 150 lid loop; lands C17's charger PE lead in the C13 PE screw | Provisional | L-com ACPWRC-C13LR wire range unread |
-| C16 | A2 mains out | JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG 270 → WAGO 221-412 (L/N; solid fit check pending) / Panduit JN418-212-DN (G, with C17 outlet PE) → Alpha 541401 14 AWG solid tails 60; Chris presses them into the Qualtek 739W-X2/45 | **Released** | - |
+| C16 | A2 mains out | JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG 270 → WAGO 221-412 (L/N; pair beside the outlet, solid fit PASS 16 Dec) / Panduit JN418-212-DN (G, with C17 outlet PE) → Alpha 541401 14 AWG solid tails L/N 65, G 70; Chris presses them into the Qualtek 739W-X2/45 | **Released** | - |
 | C17 | A3 PE bonds + lid PE bond + inlet (D58) | Vendor buys the Schurter 3-144-633 inlet, solders its PE; TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, charger PE 110 loose end); w_pe_bf 110, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C (M3) / P18-8R-C uninsulated (w_pe_bf front M4); Alpha 3075 green/yellow | **Released** | - |
-| C18 | Box-air NTC (J9, H4) | Vendor buys TEWA TT02-10KC8-T105-1500, cuts its AWG24 leads to 200, Mini-Fit 39-00-0038 into a 2-way housing; heat-shrink build-up under the grip if the single-core OD is under 1.70 | **Released** | - |
+| C18 | Box-air NTC (was J9) | **Removed in rev W:** the ordered BMS board has no J9 (Chris B31, 30 Nov: J209 cut, on-board TH1301 senses box air) | Dropped | - |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what Zep means by "charger cables" | Not a design | — |
 | — | Antenna coax | **Buy** a U.FL pigtail ≥ 250 mm | Not a harness | — |
 | — | SB175, sense flex | Not cables | — | — |
