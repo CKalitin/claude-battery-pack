@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-30: NextPCB rev V quote (1 and 2 sets) pending; drafting Taylor rev V request; LED20 silk-dot fix for the next LED rev
+Current task: harness-route report rebuilt to model.md 1.5, sent to writing for its check; then re-post on PCB-30
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
 Next step: reviewed email drafts (Zep, Liam, Taylor) as one card on PCB-30; LED20 dot in LED source; post NextPCB prices when Gretchen replies
 
