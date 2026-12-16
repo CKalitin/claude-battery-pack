@@ -154,3 +154,4 @@
 | 144 | "Send both" | Chris, PCB-22, 2026-12-15 | zep20 and liam19 sent word for word | pcb | done 21:11 UTC: msgs 1a27b8b945469125 (Zep), 1a27b8b9869de7f1 (Liam) |
 | 145 | "timelien for pcbway review?" | Chris, PCB-22, 2026-12-15 | BMS audit timeline with evidence | pcb | answered ~21:00 UTC: most likely 16 Dec 01:00-10:00 UTC; 17-18 Dec if BOM questions; offered Taylor nudge draft |
 | 146 | "got next and way emails." | Chris, chat, 2026-12-16 | read both; BMS price posted; NextPCB DFA reply drafted and reviewed; Liam order-number draft | pcb | posted ~04:00 UTC on PCB-22; waits on Send NextPCB / Send Liam |
+| 147 | "send both" | Chris, PCB-22, 2026-12-16 | gretchen7 (DFA EQ1-1) and liam20 (BMS order numbers) sent word for word | pcb | done ~04:00 UTC: msgs 1a27d07b2417bf44 (NextPCB), 1a27d07b81986eb8 (Liam) |

@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-22: LED assembly on hold at NextPCB (DFA pin-1 question); BMS priced at PCBWay $371.50 (≈ $171.50 after Liam)
-Blockers: Chris: say Send NextPCB (LED pin-1 DFA reply; order on hold) and Send Liam (BMS order numbers), drafts on PCB-22
-Next step: on Send NextPCB: reply to DFA msg 1a27ce50296b6fa6 to Gretchen cc linyilei with gretchen7.txt; on Send Liam: liam20.txt reply in thread 1a215767411a1e6a; then Chris pays BMS after Liam says how $200 applies
+Current task: PCB-22: LED and flex paid at NextPCB (DFA answer sent); BMS at PCBWay $371.50, waiting on Liam for how $200 applies
+Blockers: Liam (PCBWay): how the $200 applies; NextPCB: DFA acknowledgement
+Next step: on Liam reply, post exact BMS amount for Chris to pay; watch NextPCB for more DFA questions; harness comparison when PCBWay quotes
 
-Last result: 16 Dec ~04:00 UTC: Taylor BMS quote $371.50 (61/61 lines, 22-25 days); NextPCB DFA EQ1-1 pin-1 answer reviewed (PASS, LED20 no dot); both drafts on PCB-22
+Last result: 16 Dec ~04:00 UTC: Chris "send both": NextPCB DFA reply (1a27d07b2417bf44) and Liam order numbers (1a27d07b81986eb8) sent
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
