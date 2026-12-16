@@ -4,6 +4,7 @@ Current task: PCB-22: LED and flex paid at NextPCB (DFA answer sent); BMS at PCB
 Blockers: Liam (PCBWay): how the $200 applies; NextPCB: DFA acknowledgement
 Next step: on Liam reply, post exact BMS amount for Chris to pay; watch NextPCB for more DFA questions; harness comparison when PCBWay quotes
 
+Idle-ok: usage wind-down (ops, 16 Dec) until weekly reset ~16:00 UTC; waiting on Liam (PCBWay) and NextPCB replies
 Last result: 16 Dec ~04:00 UTC: Chris "send both": NextPCB DFA reply (1a27d07b2417bf44) and Liam order numbers (1a27d07b81986eb8) sent
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
