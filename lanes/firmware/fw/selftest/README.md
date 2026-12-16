@@ -23,7 +23,7 @@ Nothing here has run on hardware. "Tested" = the host model (`test_host.c`) and 
 | G0-G4, C0-C4 | host-tested + mutants | :33-47 (`path`) | |
 | P1, P2, P4, P3 | host-tested + mutants | :62-75 | |
 | L1, P4L | host-tested + mutants | :99-101, :56-60 | LED rail "off" not testable (spec says so) |
-| V1 | host-tested | :104 | `h_inv` uses a 30 ms task delay, not a hardware timer (`hal_esp.c` :156) |
+| V1 | host-tested | :110 | `h_inv` uses a 30 ms task delay, not a hardware timer (`hal_esp.c` :188). Polarity fixed 2026-12-16: true = RESET = inverter on = pin high = IN_INV_STATE clear |
 | S1 | host-tested (current with all open, both signs; OC flag) | :136, :141 | shunt scale and SH_OC polarity unknown (bench) |
 | R1 | host-tested + mutants | :137-139 | |
 | I1r | host-tested + mutants | :107-110 | |
