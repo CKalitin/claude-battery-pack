@@ -4,8 +4,8 @@ NEMA outlet's 14 AWG solid IDC tails (60 mm) and the A2 18 AWG leads. pcb picked
 current full v17 build: solid interference with every part (A2 itself allowed: it ends in them), mains clearance >= 6 mm to LV wiring
 and pack copper (clearance_v17 rule 7), and tail reach (straight-line distance from the outlet's -y tail exit <= 45 mm of the 60 mm).
 Each placement is a pair: side by side along x or along y, standing (18.6 along z) or lying (18.6 along x or y).
-Run: heavy-run --alone ~/.venvs/cad/bin/python cad/checks/c16_wago_fit.py"""
-import os, sys, math, itertools
+Run: heavy-run ~/.venvs/cad/bin/python -u cad/checks/c16_wago_fit.py [step_mm]   (not --alone: ~0.5 GB; the 4 mm grid of 14,784 placements ran > 5.7 h, 16 Dec)"""
+import os, sys, math, itertools, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import tower17 as t
 import clearance_v17 as C
@@ -14,7 +14,10 @@ from build123d import Compound
 
 W, Hh, D = 13.1, 8.3, 18.6                       # width, height, depth (wire-entry axis)
 GAP = 0.8
+STEP = int(sys.argv[1]) if len(sys.argv) > 1 else 8
+T0 = time.time()
 p = t.build()
+print(f"build done {time.time() - T0:.0f} s", flush=True)
 ox, oy, _, sy, dep, _ = t.CONNS["outlet_nema515"]
 TAIL = (ox, oy - sy / 2 - 1.5, t.LID_IN - 27.0)     # centre of the modelled tail block on the outlet's -y face
 bbs = {k: v.bounding_box() for k, v in p.items()}
@@ -64,10 +67,15 @@ def mains_gap(c, cut=8.0):
     return best
 
 res = []
-for cx, cy, cz, along, stand in itertools.product(range(110, 166, 4), range(-20, 76, 4), range(288, 330, 4), ("x", "y"), (True, False)):
+cands = [q for q in itertools.product(range(110, 166, STEP), range(-20, 76, STEP), range(288, 330, STEP), ("x", "y"), (True, False))
+         if math.dist(q[:3], TAIL) <= 45]
+print(f"{len(cands)} placements within tail reach, grid {STEP} mm", flush=True)
+for i, (cx, cy, cz, along, stand) in enumerate(cands):
+    if i % 100 == 0:
+        print(f"  {i}/{len(cands)}  {time.time() - T0:.0f} s  ok so far {sum(r[0] >= 6 for r in res)}", flush=True)
     c, (dx, dy, dz) = pair(cx, cy, cz, along, stand)
     reach = math.dist((cx, cy, cz), TAIL)
-    if reach > 45 or cz + dz / 2 > t.LID_IN - 0.5:
+    if cz + dz / 2 > t.LID_IN - 0.5:
         continue
     if clash(c):
         continue
