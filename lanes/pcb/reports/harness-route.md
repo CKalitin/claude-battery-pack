@@ -2,7 +2,7 @@
 
 One set from a vendor costs about $460–600 landed and two sets about $890–1,140, so two sets fit your $500 cap only if a sponsor covers $390–640.
 
-On 16 Dec you picked vendor-built sets on the updated drawings (option B) and said: "I want most of the cost sponsored, if i pay more than $500 I'm upset." Then you asked whether you could buy just one set. The boards arrive between 31 Dec and 11 Jan, so the harnesses should be ordered this week.
+On 16 Dec you picked vendor-built sets on the updated drawings (B in my first version of this report) and said: "I want most of the cost sponsored, if i pay more than $500 I'm upset." Then you asked whether you could buy just one set. The boards arrive between 31 Dec and 11 Jan, so the harnesses should be ordered this week.
 
 ![Landed cost of each harness route against the $500 cap](fig/harness_route.png)
 
@@ -22,9 +22,9 @@ Two sets at NextPCB's per-set rate come to $888 landed. Small runs usually cost 
 
 One set is $463 at the five-set rate and up to about $600 if NextPCB charges a small-run premium. Without a spare, a damaged low-voltage cable can be rebuilt from DigiKey parts for $100–130. A damaged lid harness means a re-order and another 10–15 working days.
 
-## The old five-set quote is $1,250 more for sets you don't need
+## The old five-set quote costs $1,275 more
 
-NextPCB's quote of 14 Dec is $2,023.65 before fees for five of each cable, on drawings a revision behind. That's $1,250 more than two sets, and the three extra sets would sit in a drawer. The updated drawings replace the lid splice with a WAGO 221-412 lever connector, because Molex doesn't say its splice takes solid wire. The lid harness carries 120 V, so that matters.
+NextPCB's quote of 14 Dec is $2,023.65 before fees for five of each cable, on drawings a revision behind. Landed, that's $1,275 more than two sets ($2,163 against $888), and the three extra sets would sit in a drawer. The updated drawings replace the lid splice with a WAGO 221-412 lever connector, because Molex doesn't say its splice takes solid wire. The lid harness carries 120 V, so that matters.
 
 ## Building cables yourself saves money but breaks your rule
 
@@ -42,11 +42,11 @@ These are estimates from one five-set quote; the small-run spread is my guess, n
 
 | Route | Calculation | US $ |
 |---|---|---|
-| A | 2,023.65 × 1.05 + 38 | 2,163 |
-| B | 2 × 404.73 × 1.05 + 38, up to +250 for a small run (estimate) | 888–1,138 |
-| B1 | 404.73 × 1.05 + 38, up to +140 for a small run (estimate) | 463–603 |
-| D | 2 × 196.47 × 1.05 + 38 + 100–130 parts + 82 tools, up to +100 small run | 633–763 |
-| C | 195–220 cart + 82 tools | 277–302 |
+| NextPCB quote, 5 sets | 2,023.65 × 1.05 + 38 | 2,163 |
+| Vendor, 2 sets | 2 × 404.73 × 1.05 + 38, up to +250 for a small run (estimate) | 888–1,138 |
+| Vendor, 1 set | 404.73 × 1.05 + 38, up to +140 for a small run (estimate) | 463–603 |
+| You build the low-voltage cables | 2 × 196.47 × 1.05 + 38 + 100–130 parts + 82 tools, up to +100 small run | 633–763 |
+| You build everything | 195–220 cart + 82 tools | 277–302 |
 
 - NextPCB cable quote, Gretchen, 14 Dec 2026, rev T drawings: /home/claude/pcb-work/nextpcb/cable-quote-1214/.
 - DIY cart: main-battery issue MB-33, 4 Dec 2026, DigiKey list plus the L-com C13 plug and 14 AWG wire; hobby crimp tools CAD 114.95.
