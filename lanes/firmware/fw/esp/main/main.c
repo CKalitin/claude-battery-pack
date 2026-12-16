@@ -32,6 +32,7 @@ bool web_default_password(void);
 static SemaphoreHandle_t s_mx;                                              /* guards everything below, shared with the httpd task */
 static st_report_t s_pub; static st_log_t s_lg; static st_web_info_t s_info, s_mine;   /* s_mine: main task only, copied to s_info under the lock */
 static st_cmd_t s_cmd; static uint8_t s_in; static bool s_req;
+static bool s_ota_pending;                                                 /* new image not yet verified: no close (OTA review B3) */
 static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #if CONFIG_BMS_CORE_BENCH
 /* Runtime safety core, BENCH ONLY (Kconfig BMS_CORE_BENCH, default off). Not run on hardware yet (2026-12-03). Spec: ../../spec/runtime-safety.md.
@@ -60,7 +61,6 @@ static pc_hist_t s_hist; static SemaphoreHandle_t s_hx; static uint32_t s_hist_l
 static pc_soc_t s_soc, s_soc_pub;   /* display-only charge estimate: the core never reads it (pc_soc.h) */
 static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs_pub;   /* copies for /api/live, under s_mx */                                               /* latest Safety Status class, from the loop below */
 #define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
-static bool s_ota_pending;                                                /* new image not yet verified: no close (OTA review B3) */
 static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
 static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     st_sample_t sm; memset(&sm, 0, sizeof sm); const bool ok = h->sample(h->ctx, &sm); int ma = 0; bool oc = false; const bool sh = h->shunt(h->ctx, &ma, &oc);
