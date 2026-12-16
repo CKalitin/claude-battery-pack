@@ -25,12 +25,12 @@ v17 clearance check (cad/clearance_v17.py)
 --- mains to LV wiring / pack copper: minimum 6.2 mm  (rule >= 6: PASS)
       panel_outlet_nema515   ledboard_f                  6.2 mm
       w_a1_ac_in             strap_main                  6.4 mm
+      panel_wago_a           ntc_probe                   8.5 mm
       panel_outlet_nema515   bs5191_stud_0              10.3 mm
+      panel_wago_a           bms_pcb                    10.9 mm
       panel_outlet_nema515   nut_strap_top              11.0 mm
       panel_inlet_iec_c14    ledboard_f                 11.3 mm
       plug_cn500             bms_posts                  11.5 mm
-      w_a1_ac_in             bs5191_strap               12.4 mm
-      panel_inlet_iec_c14    contactor_gv141bax         13.3 mm
 --- footprint above the cells (x ±156, y ±79): PASS
       exempt (front zone): diffuser_f (+17.49 mm: x 170.5..173.5, y -81.8..81.8); ledboard_f (+11.49 mm: x 165.9..167.5, y -80.0..80.0); ledboard_hdr (+9.89 mm: x 152.1..165.9, y -77.8..-68.2); plug_led (+6.89 mm: x 153.0..162.9, y -77.4..-68.6)
       exempt (rear wall): ant_insul_in (+10.56 mm: x -166.6..-164.9, y -60.0..-48.9); ant_insul_out (+13.75 mm: x -169.7..-168.1, y -60.0..-48.9); ant_bulkhead (+20.33 mm: x -176.3..-147.3, y -58.5..-50.5); ant_nut (+16.15 mm: x -172.1..-169.7, y -58.5..-50.5); ant_whip (+47.15 mm: x -203.1..-172.5, y -59.5..-49.5); flex_ccs (+3.15 mm: x -159.2..120.0, y -43.5..67.1); fan_8015 (+9.75 mm: x -165.8..-150.8, y -40.0..40.0); flex_strip (+9.75 mm: x -165.8..-165.7, y 56.5..68.5); screws_fan (+15.43 mm: x -171.4..-158.8, y -40.2..40.2); w_h2b_chassis (+6.11 mm: x -162.1..-111.0, y -71.9..-15.6)

@@ -90,12 +90,12 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 [13 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts] 8 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeB: clear
     socket 18.0 mm on nut_2151_inv: clear
-[14 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna coax (untaped from the rear plate, routed under the lid, U.FL pressed onto the ESP32 once)] 22 parts; sweep 80 mm: CLEAR
+[14 signal harness: BMS J2-J9 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna coax (untaped from the rear plate, routed under the lid, U.FL pressed onto the ESP32 once)] 23 parts; sweep 80 mm: CLEAR
 [15 Z-strap (service disconnect) on, B+ ring + lead, two nuts] 8 parts; sweep 150 mm: CLEAR
     socket 15.0 mm on nut_foot: clear
     socket 18.0 mm on nut_strap_top: clear
 [16 bench bond test (every PE joint was fitted at 0 / 0b / 4); any PE part left over lands here] 0 parts; sweep 80 mm: CLEAR
-[17 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close] 16 parts; sweep 120 mm: CLEAR  (unplug J8 first if the lid has to leave the bench)
+[17 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close] 18 parts; sweep 120 mm: CLEAR  (unplug J8 first if the lid has to leave the bench)
 [18 antenna (Linx ANT-2.4-LCW-RPS) screwed onto the rear RP-SMA jack by hand (7-10 in-lb), folded up] 1 parts; sweep 40 mm: CLEAR
     positive control: Wiha on RB in the final state -> rejected (expected; bms_esp32, bms_hdr_j6, bms_hdr_j7, bms_pcb, bms_usbc, inverter_nts400p, plug_j6, plug_j7, tie_w_h3_cn301, tie_w_h3_relay); Wiha on BR in the joined shell -> rejected (expected)
 [service] lid off (lid, its connectors and leads beside the pack): each MRBF fuse lifts 150 mm after only its own nut, lug and leads move
@@ -105,4 +105,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
 OVERALL: PASS
-(538 s)
+(349 s)
