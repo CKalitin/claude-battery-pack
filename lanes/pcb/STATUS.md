@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: PCB-30 waiting on Chris (which harness emails) and NextPCB (1- and 2-set price); leader-line zorder rule applied to pcb figure scripts
+Current task: PCB-30 waiting on Chris (which harness emails) and NextPCB (1- and 2-set price); lean mode until midnight (ops budget)
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
-Next step: reviewed email drafts (Zep, Liam, Taylor) as one card on PCB-30; LED20 dot in LED source; post NextPCB prices when Gretchen replies
+Next step: lean mode per ops (budget) until midnight: on Chris's PCB-30 answer send the chosen emails; post NextPCB 1/2-set prices when Gretchen replies; LED20 dot in next LED rev
 
 Last result: 16 Dec: rev V quote zip lanes/pcb/cables/quote/harness-quote-V.zip (11 released cables, 15 checks pass), commit 4f361894
 ## Vendor waits (no issue)
