@@ -19,7 +19,7 @@ typedef enum {
 typedef enum { E_NONE = 0, E_BOOT, E_OTP_REG2, E_OTP, E_RANGE, E_REG2, E_GV14, E_RLY, E_GPO, E_PRE, E_LED, E_INV, E_I1R, E_IMD, E_X2, E_WELD, E_BQ, E_SPI, E_PUMP, E_SHUNT, E_OC, E_PRE_OPEN, E_CLOSE, E_DROP, E_TEMP, E_CHG, E_COUNT } st_code_t;
 
 typedef enum { OUT_GV14_EN = 1, OUT_DDSG_HI = 2, OUT_CHG_RLY_EN = 4, OUT_DCHG_HI = 8, OUT_Q901 = 16, OUT_PUMP_RUN = 32, OUT_PUMP_STATIC = 64 } st_out_t;
-typedef enum { IN_SNS_GV14 = 1, IN_SNS_RLY = 2, IN_LED_FLT_N = 4, IN_INV_STATE = 8, IN_GV14_EN_RB = 16 } st_in_t;
+typedef enum { IN_SNS_GV14 = 1, IN_SNS_RLY = 2, IN_LED_FLT_N = 4, IN_INV_STATE = 8 /* set = INV_STATE pin LOW = K1101 SET = inverter remote OFF (inverter-remote.md) */, IN_GV14_EN_RB = 16 } st_in_t;
 
 typedef struct {
     int pack_mv, load_mv, cell_mv[4], reset_brownouts;                      /* brown-outs in the last 60 s */

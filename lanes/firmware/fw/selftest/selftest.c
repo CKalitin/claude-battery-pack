@@ -107,7 +107,7 @@ void st_boot(const st_hal_t *h, st_report_t *r) {
         put(r, ST_L1, f, f, E_LED); if (r->latched) return;
     }
     precharge(h, r); if (r->latched) return;
-    if (h->inv_command) { bool on = h->inv_command(h->ctx, true); h->delay_ms(h->ctx, 50); bool st = h->inputs(h->ctx) & IN_INV_STATE; bool off = h->inv_command(h->ctx, false); h->delay_ms(h->ctx, 50); bool st2 = h->inputs(h->ctx) & IN_INV_STATE; put(r, ST_V1, on && off && st && !st2, st + 2 * st2, E_INV); }
+    if (h->inv_command) { bool on = h->inv_command(h->ctx, true); h->delay_ms(h->ctx, 50); bool st = h->inputs(h->ctx) & IN_INV_STATE; bool off = h->inv_command(h->ctx, false); h->delay_ms(h->ctx, 50); bool st2 = h->inputs(h->ctx) & IN_INV_STATE; put(r, ST_V1, on && off && !st && st2, st + 2 * st2, E_INV); }   /* inverter on (RESET): pin high, bit clear; off (SET): pin low, bit set (fixed 2026-12-16, review) */
     if (r->latched) return;
     /* I1r: once per power cycle, before any close: with REG2 off, pulsing BOTH FET drives must leave X2 high. GV14_EN alone could never show a REG2-to-5V bridge */
     if (h->reg2(h->ctx, false)) {

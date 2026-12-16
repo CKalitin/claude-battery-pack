@@ -138,7 +138,7 @@ static void cmd(const bu_line_t *l) {
                     judge(16, "AC_SENSE ADC mV at 14.6 V", mv); judge(16, "AC_SENSE ADC mV at 7.3 V", mv); judge(16, "AC_SENSE ADC mV at 0 V", mv); break; }
     case BU_C_INV: { if (!s_h.inv_command) { printf("K1101 not fitted in this build (CONFIG_BMS_K1101_FITTED)\n"); break; } if (!gate()) break; int bad = 0;
                      s_h.inv_command(s_h.ctx, true); vTaskDelay(pdMS_TO_TICKS(50));   /* pcb: one RESET first, the relay may arrive flipped by shipping */
-                     for (int i = 0; i < l->n; i++) { const bool on = !(i & 1);   /* on = RESET = inverter on = INV_STATE high; off = SET = remote off = INV_STATE low (raw pin, pull-up) */ s_h.inv_command(s_h.ctx, on); vTaskDelay(pdMS_TO_TICKS(20)); if (!!(hal_bu_inputs() & IN_INV_STATE) != on) bad++; }
+                     for (int i = 0; i < l->n; i++) { const bool on = !(i & 1);   /* on = RESET = inverter on = INV_STATE high; off = SET = remote off = INV_STATE low; IN_INV_STATE bit set = pin low */ s_h.inv_command(s_h.ctx, on); vTaskDelay(pdMS_TO_TICKS(20)); if (!!(hal_bu_inputs() & IN_INV_STATE) != !on) bad++; }
                      s_h.inv_command(s_h.ctx, false); printf("inverter remote: %d pulses, %d mismatches %s\n", l->n, bad, bad ? "FAIL" : "PASS"); break; }   /* ⚠️ INV_STATE polarity: pcb */
     case BU_C_SHUNT: for (int i = 0; i < 20; i++) { int ma = 0; bool oc = false; const bool ok = s_h.shunt(s_h.ctx, &ma, &oc); printf("  %s %d mA OC %d\n", ok ? "frame" : "no frame", ma, oc); vTaskDelay(pdMS_TO_TICKS(50)); } break;
     case BU_C_IMD: printf("IMD ADC %d mV (r0 not stored: no alarm in this build)\n", hal_bu_adc(0)); break;

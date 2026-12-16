@@ -143,7 +143,7 @@ static uint8_t read_inputs(pack_sim_t *s, int x2_low) {
     if (!x2_low) r |= IN_SNS_GV14;
     int rup = conducts(s->qr1, !!(s->out & OUT_CHG_RLY_EN)), rlo = conducts(s->qr2, s->reg2_on && ((s->out & OUT_DCHG_HI) || (!s->gpo_mode && s->dchg_high)));
     if (!(rup && rlo && !s->rly_coil_open)) r |= IN_SNS_RLY;
-    if (s->inv_on) r |= IN_INV_STATE;
+    if (!s->inv_on) r |= IN_INV_STATE;   /* bit set = INV_STATE pin low = remote off, as st_inputs_from_pins on hardware (review 2026-12-16) */
     if (s->out & OUT_GV14_EN) r |= IN_GV14_EN_RB;
     return r;
 }
