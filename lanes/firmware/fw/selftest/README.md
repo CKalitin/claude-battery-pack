@@ -95,10 +95,10 @@ No HTTP route or button event can close anything: the only gate to GV14_EN is st
 | Press | Held | Action |
 |---|---|---|
 | ignored | < 30 ms | debounce |
-| short | 30 ms - 1.5 s | show last fault 5 s (spec 6) |
+| short | 30 ms - 1.5 s | ready: close; closed: open; in a fault: show the last fault 5 s (FW-2 B; spec 6) |
 | none | 1.5 - 3 s | gap, so a press is never taken as the wrong class |
-| long | 3 - 10 s | clear a latched fault + re-run the self-test (spec 1.5) |
-| off | 10 - 30 s | BQ SHUTDOWN (intent.md "long press = off"), on release so a held button can't re-wake the BQ through TS2 |
+| long | 3 - 10 s | in a fault: clear it + re-run the self-test (spec 1.5); otherwise nothing |
+| off | 10 - 30 s | FW-2 B: open the contactor first, then BQ SHUTDOWN once the core is idle (`st_off_step`; dropped, pack stays on, if not open within 12 s; no close press accepted meanwhile). On release so a held button can't re-wake the BQ through TS2 |
 | ignored | > 30 s | stuck button or shorted lead |
 The press that woke the board is ignored until released.
 
@@ -109,7 +109,7 @@ The press that woke the board is ignored until released.
 `make && ./test_host`: **167 checks, 0 failures** (was 134). `python3 mutate.py`: **103 mutants** (25 new: 14 button, 11 web), **all new ones killed**; the same 4 old survivors.
 
 ### Open
-- ⚠️ Button meaning conflict: intent.md says "long press = off", spec 1.5 says a long press clears a latched fault, and B31 once used a *held* button as the precharge override at close (removed from the button by Chris, FW-2 2026-12-03; it may go on the website). Implemented as three bands (above); the B31 hold, once close is ever wired, will also produce a long/off event on release. Chris to confirm.
+- ✓ Button meanings settled by Chris, FW-2 2026-12-03 "Decision: B" (wake, then press again). No override on the button. intent.md J8 (pcb) and v14 notes §9a (main-battery) updated to match.
 - LED code set (spec 7) still open: the short-press fault is shown on the console and in `/status`, not on the LED board.
 - USB console JSON once per second on request: not done.
 - Off: SHUTDOWN behaviour (REG1 drop, ESP32 brown-out) and whether TS2 re-wakes on release need bench I6.
