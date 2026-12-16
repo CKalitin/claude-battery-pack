@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: PCB-30 waiting on Chris (which harness emails) and NextPCB (1- and 2-set price); lean mode until midnight (ops budget)
+Current task: PCB-30 harness rev W done (main-battery fit PASS); waiting on Chris (which emails) and NextPCB (1/2-set price); lean mode until midnight
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
-Next step: lean mode per ops (budget) until midnight: on Chris's PCB-30 answer send the chosen emails; post NextPCB 1/2-set prices when Gretchen replies; LED20 dot in next LED rev
+Next step: on Chris's PCB-30 answer send the chosen emails (Taylor with harness-quote-W.zip); post NextPCB prices without the C18 line; LED20 dot in next LED rev
 
 Last result: 16 Dec: harness rev W (86fe01b0): C16 WAGO pair moved to main-battery's solid-fit spot, L/N tails 65; C18 removed (no J9 on the BMS board, B31); new chk_board; PCB-30 card reasked with rev W drafts
 ## Vendor waits (no issue)
