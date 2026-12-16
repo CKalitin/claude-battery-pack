@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: PCB-22: LED and flex paid at NextPCB (DFA answer sent); BMS at PCBWay $371.50, waiting on Liam for how $200 applies
-Blockers: Chris: pay BMS at PCBWay (W703793AS1P19 and T-1P20, $200 credit, ≈ $171.50 plus shipping); Send NextPCB (REV.A1 LED pin reply; LED assembly on hold)
+Blockers: Chris: pay BMS at PCBWay (W703793AS1P19 and T-1P20, $200 credit, ≈ $171.50 plus shipping)
 Next step: on Liam reply, post exact BMS amount for Chris to pay; watch NextPCB for more DFA questions; harness comparison when PCBWay quotes
 
 Idle-ok: usage wind-down (ops, 16 Dec) until weekly reset ~16:00 UTC; waiting on Liam (PCBWay) and NextPCB replies
-Last result: 16 Dec ~04:00 UTC: Chris "send both": NextPCB DFA reply (1a27d07b2417bf44) and Liam order numbers (1a27d07b81986eb8) sent
+Last result: 16 Dec ~06:10 UTC: Chris "Send Gretchen": REV.A1 pad map sent (1a27d6a576c7ded7); PCBWay cart link given
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
