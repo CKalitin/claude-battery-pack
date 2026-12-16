@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: FINAL CAD REVIEW for Chris (ops 16 Dec): check chain running (no global re-route), fresh-eyes review subagent, report on MB-39
+Current task: final CAD review done (MB-39 report); spare-fuse decision MB-40; usage wind-down until the reset
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: read check log and review findings, write the MB-39 report (writing format, md2pdf), send writing the path
-Last result: 2026-12-16 latest renders PDF sent (MB-39); fresh renders of the current model follow after the WAGO sweep and check run
+Next step: after the reset: WAGO solid sweep (cad/checks/c16_wago_fit.py, ~3 h CPU), delete stale bom.md §3a, fix old lid notes, then fresh renders (10 pt labels) to MB-39
+Last result: 2026-12-16 final check run all PASS (0 interferences, clearances 10.9/7.3/6.2 mm, assembly PASS); report MB-39; SB175 180BBS back in stock (DigiKey 40)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
