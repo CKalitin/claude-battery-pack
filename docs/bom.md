@@ -36,14 +36,14 @@
 | P1 | EVE LF105 105 Ah, Grade A, welded M6 studs (20 mm), nuts and a busbar per cell included | 8 | 55.00 | 440.00 | Docan (Amy), USA stock, delivered to Blaine WA; valid to 6 Dec; card/PayPal +5 % (= 462) (MB-5, decided, Chris orders) | ✓ |
 | P2 | MEAN WELL NPB-360-12TB charger | 1 | 87.80 | 87.80 | Sager via Octopart (2026-11-27) | ⚠️ re-check |
 | P3 | MEAN WELL NTS-400P-112 inverter | 1 | 133.27 | 133.27 | WI Automation, in stock, + DHL 40.34 (US) / 41.63 (CA); no firm date yet (MB-6) | ⚠️ |
-| P4 | 80 × 80 × 15 mm 12 V fan, SameSky CFM-8015CF-130-301 (2-wire, 0.26 A) | 1 | — | — | candidate (D54); not priced | ⚠️ |
-| P5 | Fan screws, thread-forming M5 × 10 (fan-screw type) | 4 | — | — | not chosen | ⚠️ |
+| P4 | 80 × 80 × 15 mm 12 V fan, SameSky CFM-8015CF-130-301 (2-wire, 0.26 A) | 1 | 8.81 | 8.81 | DigiKey API 2026-12-16: USD 8.81, 276 in stock; not in a cart yet (add to the DigiKey order, MB-28) | ✓ |
+| P5 | Fan screws, thread-forming M5 × 10 (fan-screw type) | 4 | — | — | chosen: docs/hardware-bom.md S9 (McMaster cart) | ✓ |
 | P6 | Gigavac GV141BAX contactor | 1 | 168.40 | 168.40 | DigiKey, 14 in stock (2026-12-03; was 111.07 ECCO 2026-11-24) | ✓ |
 | P7 | Blue Sea 5191 MRBF block | 1 | 31.99 | 31.99 | Defender (2026-11-25) | ✓ |
 | P8 | Blue Sea 2151 dual MRBF block | 1 | 46.99 | 46.99 | Defender (2026-11-24) | ✓ |
 | P9 | MRBF fuses 250 / 50 / 30 A (Blue Sea/Eaton, 10 kA at 14 V) | 3 | 22.08 | 66.24 | Fisheries Supply (2026-11-25). OptiFuse has no drop-in (docs/fuse-optifuse.md): buy retail | ✓ |
 | P10 | TE V23134-B1052-C642 charger relay + 4 × 6.3 mm receptacles and boots | 1 | 22.18 | 22.18 | relay Newark 18.18; receptacles ≈ 4 ⚠️ | ⚠️ |
-| P11 | Anderson SB175 housing **940** (gray, [DigiKey](https://www.digikey.com/en/products/detail/anderson-power-products-inc/940/10650005) USD 12.56, 151 in stock, read 2026-12-09; was 6810G1 until 2026-12-09, which is an **SB120** housing and does not take the SB175 180BBS contacts) + 2 × **180BBS** contacts ($41.55 each, 0 at DigiKey US ⚠️ find stock) | 1 | 95.66 | 95.66 | DigiKey 2026-12-09 | ⚠️ contacts out of stock; the mating plug must be an SB175 gray (or black keyless) housing |
+| P11 | Anderson SB175 housing **940** (gray, [DigiKey](https://www.digikey.com/en/products/detail/anderson-power-products-inc/940/10650005) USD 12.56, 151 in stock, read 2026-12-09; was 6810G1 until 2026-12-09, which is an **SB120** housing and does not take the SB175 180BBS contacts) + 2 × **180BBS** contacts ($41.55 each; DigiKey US 40 in stock on 2026-12-16 via its API, 0 on 12-09; factory lead 12 weeks: buy now) | 1 | 95.66 | 95.66 | DigiKey 2026-12-09 | contacts back in stock 16 Dec; the mating plug must be an SB175 gray (or black keyless) housing |
 | P12 | Anderson PP45 1327 + 1327G6 + contacts (inverter DC mate) | 1 | 6.00 | 6.00 | not priced | ⚠️ |
 | P13 | Lid: Schurter 6100-3 3-144-633 C14 inlet (inside-mounted, solder terminals; supplied soldered in the vendor lid harness), Qualtek 739W-X2/45 NEMA 5-15R (IDC), E-Switch PV1F240SS button, PEM FH-M3-10 (SCS) | 1 | 16.46 | 16.46 | DigiKey 2026-12-03 (2.73 + 1.79 + 10.19 + 1.41 ⚠️ button est.) | ✓ |
 | P14 | L-com ACPWRC-C13LR right-angle C13 (charger lead) | 1 | 28.09 | 28.09 | l-com (2026-11-25) | ✓ |
@@ -67,43 +67,13 @@
 | B3 | Sense flex, orange, bare + hand-fitted rings/NTCs | 5 | — | NextPCB re-upload (pcb) | ⚠️ |
 
 ## 3. Fasteners
-The old count table (tag v17-step-clean) is replaced by §3a below, the single buy list (adversarial review A4, 2026-12-03).
+The fastener buy list is `docs/hardware-bom.md` (§3a below).
 
 ### Bend direction for the three bent copper parts (audit copper M4)
 SCS takes 2D DXFs and the bend direction is chosen in their 3D preview at checkout; the wrong choice makes a mirror-image part. For bus_pack_pos, bus_pack_neg and strap_main, upload the per-part bent STEP from the model (export it from the assembly STEP, part by part) instead of the DXF, and check the preview against the render. ⚠️ per-part STEP export not yet scripted.
 
-### 3a. Fastener buy lengths (overnight audit 2026-12-03, independent reviewer; joint table in docs/reviews/audit-assembly.md)
-Lengths are stock catalog lengths chosen for ≥ 1.5 pitches past a nut or ≥ 1 d into a tapped part. ⚠️ = depends on an unread maker dimension.
-
-| Joint | Buy | Qty | Note |
-|---|---|---|---|
-| Cell terminals | M6 nuts (Docan supplied) + M6 lock washer | 16 | torque re-derived for M6 ⚠️ |
-| Flex taps into copper | M3 × 5 | 5 | |
-| Module rods | 2 m M6 316 rod, cut 4 × 326.3 | 1 | front 1.5 mm past the nyloc; rear 1 pitch past the ISO 7042 (swelling float to the rear plate limits it) |
-| Module hold-down | M4 × 20 button screws | 4 | into DIN 439 nuts below |
-| End-plate captive nuts (hold-down 4 + deck-1 standoffs 4 + T-nuts 4) | **DIN 439 M4 thin nut (2.2 mm)** + threadlocker; Kapton over the outer pocket windows (pockets are open in x) | 12 | ISO 10511 nyloc is 5 mm and doesn't fit |
-| Deck-1 standoffs | M4 M-F 25 mm + 0.5 mm shim, DIN 439 nut | 4 | 25.5 not stock |
-| Deck-1 / bay / deck-2 bottom screws | M4 × 12 | 4 + 4 + 4 | |
-| Bay / deck-2 top screws | nylon M4 × 10 | 4 + 4 | |
-| Deck-2 posts | nylon M4 F-F 50 + 2 × DIN 125 M4 washer | 4 | washers were in neither model nor BOM |
-| BMS posts | **M3 nylon hex F-F 45 mm** (all four; H202–H204 unplated holes with GND pour near the post, H201 bonds through its ring and lead, not the post) ⚠️ stock length to confirm | 4 | pcb PCB-16 review, 2026-12-03 |
-| BMS posts bottom | M3 × 8 (nylon) into deck 2 | 4 | |
-| Charger feet | M3 × 14 + M3 nyloc | 2 | 2 mm past the nut (model) |
-| Charger side | M3 × 5 (MEAN WELL max penetration ⚠️) | 4 | |
-| Relay bracket | M4 × 12 + M4 nyloc | 1 | had no nut |
-| PE / IMD stacks | M4 × 12 + star washer + DIN 934 nut | 2 | |
-| Lid to body | M3 × 6 + M3 washer into body clinch nuts (SCS S-M3-0) | 6 | lid skirt holes Ø4.5 float |
-| Front / rear plates | M4 × 8 button + M4 washer into the tapped body tabs (chase threads after powder coat, 1.0 N·m max) | 12 | plate holes Ø5.5 float |
-| PE lug (front +y top) and IMD ring (rear −y top) | M4 × 12 button + washer + star washer + DIN 934 nut, steel | 2 | |
-| Lid PE bond | SCS PEM FH-M3-10 flush stud (in the SCS quote) + M3 internal-tooth washer + M3 nyloc | 1 | lid parts snap in: no panel screws or lid clinch nuts |
-| LED board | M3 × 12 through the diffuser and board into the standoff's female end | 4 | |
-| LED standoffs | **M3 M-F 10 mm** standoff, male end into the end-plate M3 tap | 4 | the F-F had no fastener at the end plate (audit) |
-| Node A | DIN 6921 M8 × 20 + washer + DIN 934 | 1 | |
-| Node B | ISO 4017 M8 × 25 + washer + nut | 1 | |
-| Strap foot | ISO 4017 M6 × 16 + washer + nut | 1 | |
-| 5191 mount | DIN 6921 M10 × 20 + DIN 934 | 1 | |
-| 2151 mount | ISO 4017 M10 × 20 + DIN 439 | 1 | |
-| Fan | 4 × fan-maker thread-forming screw (#6-32 class ⚠️) | 4 | |
+### 3a. Fastener buy list: moved
+The buy list is `docs/hardware-bom.md` (the Bolt Depot, McMaster and DigiKey carts are built from it). The 3 Dec table that stood here was older than it in nine lines (final review, 16 Dec) and was deleted; it is in git history (tag v17-step-clean and later).
 
 ## 4. Totals (estimates)
 | | USD |

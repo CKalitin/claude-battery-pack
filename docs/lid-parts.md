@@ -5,6 +5,8 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 
 ## Summary
 
+**Superseded part numbers in this first table (final review, 16 Dec):** the inlet is now the **Schurter 6100-3** (screw-on, MB-23) and the outlet the **Qualtek 739W-X2/45** (IDC); see the review fixes below and docs/hardware-bom.md.
+
 | Lid part | Chosen | Panel cutout | Depth behind panel | Terminals → harness mate | DigiKey 2026-12-03 |
 |---|---|---|---|---|---|
 | IEC C14 inlet | **Schurter 6162.0156** (series 6010, snap-in, V-Lock, 1.5 mm panel) | 27.5 (+0.2) × 20.0 (+0.2) mm, R ≤ 3 | E = 24.8 mm | L, N, PE: 6.3 × 0.8 → **TE 2-520184-2** (18–22 AWG, fully insulated) | $3.58, 138 in stock |

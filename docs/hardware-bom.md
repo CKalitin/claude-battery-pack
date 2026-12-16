@@ -94,7 +94,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 - **Material:** A2 (18-8) stainless for the plain fasteners. Class 8.8 zinc for the two serrated flange bolts, because Bolt Depot stocks DIN 6921 only in 8.8. Nylon wherever the model calls for nylon.
 
 **Already bought elsewhere, not counted here:**
-- bom.md §2: P7 Blue Sea 5191, P8 Blue Sea 2151, P9 the three in-pack MRBF fuses, P11 SB175 housing and contacts, P13 lid parts (snap-in), P19 M6 316 rod (2 m, Zoro), P20–P22 bumpers and edge trim.
+- bom.md §2: P7 Blue Sea 5191, P8 Blue Sea 2151, P9 the three in-pack MRBF fuses, P11 SB175 housing and contacts, P13 lid parts (6100-3 inlet screwed on, S10), P19 M6 316 rod (2 m, Zoro), P20–P22 bumpers and edge trim.
 - Supplied with the cells or blocks: the Docan M6 terminal nuts (one per stud), and the Blue Sea stud nuts on the 5191 and 2151 (fuse tabs, strap-top nut, B+, LOAD+ and charger/inverter rings).
 - SCS parts: clinch nuts (S-M3-0), the PEM FH-M3-10 lid stud, the FH-M4-12 front PE stud, and five more S-M3-0 for the PE bonds: three in the walls, two in the rear plate (2026-12-04; rear plate was F-M4-2 flush nuts until review-pebond M2). Install face for every S-M3-0: **inside** (head on the inner face); FH studs: outside. Set it per hole in the SCS app.
 - Harness vendor (harnesses.md W1): every ring, lug, ferrule, FASTON, boot and harness heat shrink, including the B+ / LOAD+ / GND / chassis rings.
