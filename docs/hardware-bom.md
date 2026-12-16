@@ -20,17 +20,17 @@
 | Home Depot (C7) | CAD 5.37 = USD 3.76, free delivery | same | not built |
 | Local (C8 epoxy, C9) | ≈ USD 16 est. ⚠️ | same | |
 
-**Parts at BOM prices (no shipping or tax): USD 248.75** (249.25 before D14 was dropped, 2026-12-07; 238.67 before S9 became the maker's M5 thread-former, McMaster 99461A977 pack of 25, 2026-12-04; 238.41 before S9b 4 → 6, review-pebond7 MINOR 1; 238.13 before the S9 swap to #10 + #12 fallback, review-pebond6 M1; 252.94 before the cart re-total). Tools T*/F* are not in it (the F2–F4 build-stand parts in the carts are USD 3.89).
+**Parts at BOM prices (no shipping or tax): USD 182.51** (248.75 before the 3 Fisheries fuses were booked as the pack's own P9 fuses and the spares dropped, MB-40, 2026-12-16; 249.25 before D14 was dropped, 2026-12-07; 238.67 before S9 became the maker's M5 thread-former, McMaster 99461A977 pack of 25, 2026-12-04; 238.41 before S9b 4 → 6, review-pebond7 MINOR 1; 238.13 before the S9 swap to #10 + #12 fallback, review-pebond6 M1; 252.94 before the cart re-total). Tools T*/F* are not in it (the F2–F4 build-stand parts in the carts are USD 3.89).
 
 | Section | USD |
 |---|---|
-| Fuses (spares only) | 66.24 |
+| Fuses: none here (the Fisheries cart, MB-29, buys the pack's own 3 fuses, bom.md P9; spares dropped 16 Dec, MB-40) | 0.00 |
 | Power-joint hardware | 25.23 |
 | Module | 22.85 |
 | Decks, bay, BMS, converters | 31.02 |
 | Shell, lid, front | 36.82 |
 | Bench consumables | 66.59 |
-| **Total** | **248.75** |
+| **Total** | **182.51** (248.75 until 16 Dec: the 3 fuses moved to bom.md P9, same MB-29 order) |
 
 **What changed in the cart re-total (2026-12-04), 252.94 → 238.13:** C8 epoxy 30.49 (DigiKey, not sold to Canada) → ≈ 8.00 est. local (−22.49); C1 solder sleeves bought, 10 × CAD 1.034 = USD 7.25 (+7.25; it clears DigiKey's free-shipping line and makes that order CAD 5.22 cheaper); C3 Kapton on hand and C1 were already out; S9 read 0.78 (was 0.60 est.); D7 10 not 9 (+0.26); the C5 / C9 / C10 values unchanged. Only C8 and C9 (16.00) are still estimated.
 
@@ -104,9 +104,9 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 
 | # | Item | Spec | Used at | Need | Buy | Unit (USD) | Line (USD) | Supplier | |
 |---|---|---|---|---|---|---|---|---|---|
-| F1 | MRBF fuse 250 A, spare | Blue Sea 5189 MRBF 250 A, 10 kA at 14 V | spare for the 5191 main fuse (the 3 in-pack fuses are bom.md P9) | 0 | 1 | 22.08 each | 22.08 | [Fisheries Supply, Blue Sea 5185 family page, SKU 198566](https://www.fisheriessupply.com/blue-sea-systems-battery-terminal-fuses/5185) | price re-read 2026-12-04, 12 in stock; shipping in the Ordering plan |
-| F2 | MRBF fuse 50 A, spare | Blue Sea 5177, 50 A | spare for the 2151 inverter fuse | 0 | 1 | 22.08 each | 22.08 | Fisheries Supply SKU 198554 (as F1) | re-read 2026-12-04, 42 in stock |
-| F3 | MRBF fuse 30 A, spare | Blue Sea 5175, 30 A | spare for the 2151 charger fuse | 0 | 1 | 22.08 each | 22.08 | Fisheries Supply SKU 198555 (as F1) | re-read 2026-12-04, 59 in stock |
+| F1 | ~~MRBF fuse 250 A, spare~~ (dropped 2026-12-16, Chris MB-40: "shipping is like 2 days? I tihnk it's fine") | Blue Sea 5189 MRBF 250 A, 10 kA at 14 V | spare for the 5191 main fuse (the 3 in-pack fuses are bom.md P9) | 0 | 1 | 22.08 each | 22.08 | [Fisheries Supply, Blue Sea 5185 family page, SKU 198566](https://www.fisheriessupply.com/blue-sea-systems-battery-terminal-fuses/5185) | price re-read 2026-12-04, 12 in stock; shipping in the Ordering plan |
+| F2 | ~~MRBF fuse 50 A, spare~~ (dropped 2026-12-16, Chris MB-40: "shipping is like 2 days? I tihnk it's fine") | Blue Sea 5177, 50 A | spare for the 2151 inverter fuse | 0 | 1 | 22.08 each | 22.08 | Fisheries Supply SKU 198554 (as F1) | re-read 2026-12-04, 42 in stock |
+| F3 | ~~MRBF fuse 30 A, spare~~ (dropped 2026-12-16, Chris MB-40: "shipping is like 2 days? I tihnk it's fine") | Blue Sea 5175, 30 A | spare for the 2151 charger fuse | 0 | 1 | 22.08 each | 22.08 | Fisheries Supply SKU 198555 (as F1) | re-read 2026-12-04, 59 in stock |
 
 ### Power-joint hardware (bay and pack straps)
 
