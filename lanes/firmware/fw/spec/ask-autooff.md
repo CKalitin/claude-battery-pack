@@ -1,8 +1,8 @@
-# Draft issue (not yet posted): auto-off after idle (plan question 4)
-Draft 2, 2026-12-16 (review 1 fixes: shutdown draw per year, option D end state, READY timeout, default inverter mode, why vs router). Numbers flagged ⚠️ are datasheet or estimate, none measured.
+# Auto-off after idle (plan question 4): posted as FW-4, 2026-12-16
+Draft 3, 2026-12-16 (review 1 fixes: shutdown draw per year, option D end state, READY timeout, default inverter mode, why vs router). Numbers flagged ⚠️ are datasheet or estimate, none measured.
 
 ## --issue
-A pack left switched on with nothing plugged in keeps the contactor coil, the inverter and the board powered: about 9.7 W in the default setup, which empties a full pack in about 12 days. The firmware needs a rule for when an idle pack switches itself fully off, and the same rule decides when a small load the pack can't see (under about 6 W, such as a Wi-Fi router) gets cut off.
+A pack left switched on with nothing plugged in keeps the contactor coil, the inverter and the board powered: about 9.7 W in the default setup, which empties a full pack in about 11.5 days. The firmware needs a rule for when an idle pack switches itself fully off, and the same rule decides when a small load the pack can't see (under about 6 W, such as a Wi-Fi router) gets cut off.
 
 ## --question
 How long should the pack sit switched on and idle before it switches itself off?
@@ -11,7 +11,7 @@ How long should the pack sit switched on and idle before it switches itself off?
 A: 1 hour. A forgotten pack loses at most 10 Wh (0.4 %). A router or other load under about 6 W is cut after 1 h.
 B: 4 hours. A forgotten pack loses at most 39 Wh (1.4 %). A router is cut after 4 h, so one left on overnight goes off mid-night.
 C: 24 hours. A forgotten pack loses at most 233 Wh (8.7 %). A router runs a full day before being cut.
-D: Never. Nothing is cut by time. A forgotten pack runs down in about 12 days until the minimum-cell limit (2.90 V for 5 s) opens the contactor; then it switches itself off and must be charged before the next use.
+D: Never. Nothing is cut by time. A forgotten pack runs down in about 11.5 days until the minimum-cell limit (2.90 V for 5 s) opens the contactor; then it switches itself off and must be charged before the next use.
 
 ## --recommend
 B
@@ -20,14 +20,14 @@ B
 4 hours keeps a forgotten pack's loss under 2 % and covers an evening of use. It does cut a small load such as a router left on overnight: if overnight small loads matter, C is the better pick. Whichever you choose becomes the default for a dashboard setting (1 h, 4 h, 24 h, never), so it can be changed later without new firmware.
 
 ## --context
-What "idle" means
+### What "idle" means
 - Contactor closed, no charger plugged in (AC present counts as use), no button press or dashboard action, and pack current within 0.5 A ⚠️ of the pack's own idle draw for the whole period.
 - The pack's own idle draw (coil, board, inverter at no load) is measured in the first minute after a close, so only an added load counts. A load under about 0.5 A × 12.8 V = 6.4 W ⚠️ can't be told apart from no load: that is the router case.
 - For 5 minutes ⚠️ before switching off, the dashboard and the LED display warn; any button press or load restarts the timer.
 - Switching off uses the order of the 10 s button hold you chose in FW-2: charger relay, inverter, contactor, then the cell monitor's SHUTDOWN. One button press wakes it.
-- With the contactor open (pack on but not closed, about 0.4 W) the firmware switches off after 10 minutes ⚠️ whatever you pick here; that case costs almost nothing and isn't part of this question.
+- With the contactor open (pack on but not closed, about 0.4 W) the firmware switches off after 10 minutes (a proposed value ⚠️) whatever you pick here; that case costs almost nothing and isn't part of this question.
 
-Idle draw while switched on (pack 4S2P EVE LF105: 210 Ah × 12.8 V = 2,688 Wh)
+### Idle draw while switched on (pack 4S2P EVE LF105: 210 Ah × 12.8 V = 2,688 Wh)
 | Part | Draw | Source |
 |---|---|---|
 | Contactor coil hold (GV141BAX, economizer) | 2.8 W | docs/contactor-mounting.md ✓ |
@@ -36,9 +36,9 @@ Idle draw while switched on (pack 4S2P EVE LF105: 210 Ah × 12.8 V = 2,688 Wh)
 | LED display | up to 5 W typical | firmware plan phase 7 ⚠️ |
 | **Total** | **9.7 W** default (saving mode, LEDs on); 4.7 W with LEDs off; 18.2 W worst (normal mode, LEDs on) | |
 
-The older 7.7 W / 13.8 days figure in docs/handoff-converters.md was an earlier estimate; this table replaces it.
+- The older 7.7 W / 13.8 days figure in docs/handoff-converters.md was an earlier estimate with a 6 W coil, 1.3 W for the inverter and no LED display; the GV141BAX coil (2.8 W), the datasheet inverter figure (≤ 1.5 W) and the planned 5 W LED display give this table, which replaces it.
 
-What a forgotten pack loses, per option
+### What a forgotten pack loses, per option
 | Option | Idle time before off | Lost at 9.7 W (default) | Lost at 18.2 W (worst) |
 |---|---|---|---|
 | A | 1 h | 10 Wh (0.4 %) | 18 Wh (0.7 %) |
@@ -46,9 +46,9 @@ What a forgotten pack loses, per option
 | C | 24 h | 233 Wh (8.7 %) | 437 Wh (16 %) |
 | D | never | empty in 11.5 days | empty in 6.2 days |
 
-Once off, the pack draws 5.6 µA (cell monitor 1 µA plus insulation-monitor divider 4.6 µA, v14-design-notes §9a): 0.05 Ah a year, negligible.
+- Once off, the pack draws 5.6 µA (cell monitor 1 µA plus insulation-monitor divider 4.6 µA, v14-design-notes §9a): 0.05 Ah a year, negligible.
 
-What happens after your answer
+### What happens after your answer
 - I build the idle timer into the safety core with host tests and an independent review, as the default of the dashboard setting.
 - Bench: the bring-up measures the real board and coil draw; the 0.5 A band is set from the shunt's measured offset.
 

@@ -1,4 +1,4 @@
-Current task: auto-off question (plan Q4) draft 2 under fresh review; OTA spec draft 1 (fw/spec/ota.md)
+Current task: OTA (plan phase 8): host-testable guard st_ota and the partition table
 Blockers: none
-Next step: post the auto-off question as an issue once the review passes; then OTA host-testable guard (st_ota) and partition table
-Last result: mutation run 11: 78 core mutants all killed (1 survivor closed with a direct test, 199/0); bring-up `pre static` (step 14 pump-static), output backstop timer; 89/0, builds clean
+Next step: st_ota guard with host tests, 2-slot partition table and rollback config, build; FW-4 answer when Chris replies
+Last result: auto-off question posted as FW-4 after 2 fresh reviews (recommend 4 h, a dashboard setting); mutation run 11 all killed; bring-up pre static + backstop timer
