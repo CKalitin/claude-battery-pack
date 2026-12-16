@@ -16,9 +16,11 @@ typedef struct {
 } ota_ctx_t;
 ota_refuse_t ota_guard(const ota_ctx_t *c);                 /* OTA_OK or the first reason to refuse, checked in the order above */
 const char *ota_refuse_name(ota_refuse_t r);
-/* A newly booted image marks itself valid only when the boot self-test ran to the end with no fault and Wi-Fi is up.
-   Anything else within OTA_VERIFY_MS of boot: roll back (reboot into the previous slot). */
-#define OTA_VERIFY_MS 60000
+/* A newly booted image marks itself valid only once it has proved it can take the next update: Wi-Fi up and an HTTP
+   request served (the dashboard's /status poll), within OTA_VERIFY_MS of boot; otherwise it rolls back to the previous slot.
+   A pack fault does NOT roll back (review M5: a real E_BQ or UV latch says nothing about the image, and a fix for it must be able to install).
+   While pending, the contactor may not close (review B3), so a crash before verify never reboots with it closed. */
+#define OTA_VERIFY_MS 300000
 typedef enum { OTA_V_WAIT = 0, OTA_V_VALID, OTA_V_ROLLBACK } ota_verify_t;
-ota_verify_t ota_verify(bool pending, bool selftest_done, bool selftest_pass, bool wifi_up, uint32_t ms_since_boot);
+ota_verify_t ota_verify(bool pending, bool wifi_up, bool served, uint32_t ms_since_boot);
 #endif

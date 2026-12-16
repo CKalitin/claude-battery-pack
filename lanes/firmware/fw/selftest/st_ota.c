@@ -20,10 +20,9 @@ const char *ota_refuse_name(ota_refuse_t r) {
     }
     return "?";
 }
-ota_verify_t ota_verify(bool pending, bool selftest_done, bool selftest_pass, bool wifi_up, uint32_t ms) {
+ota_verify_t ota_verify(bool pending, bool wifi_up, bool served, uint32_t ms) {
     if (!pending) return OTA_V_WAIT;                                  /* already valid: nothing to do */
-    if (selftest_done && !selftest_pass) return OTA_V_ROLLBACK;       /* a new image that fails its self-test goes back at once */
-    if (selftest_done && selftest_pass && wifi_up) return OTA_V_VALID;
+    if (wifi_up && served) return OTA_V_VALID;
     if (ms >= OTA_VERIFY_MS) return OTA_V_ROLLBACK;
     return OTA_V_WAIT;
 }

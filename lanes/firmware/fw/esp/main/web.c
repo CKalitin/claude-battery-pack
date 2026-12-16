@@ -16,8 +16,9 @@ bool bms_history(uint32_t span_s, void (*emit)(void *, const char *, size_t), vo
 extern const char dash_start[] asm("_binary_index_html_start"), dash_end[] asm("_binary_index_html_end");   /* web/dashboard/index.html, EMBED_TXTFILES */
 int bms_request_selftest(const char **why);                                 /* 0 = queued */
 #define AP_PLACEHOLDER "CHANGE-ME-bms-pw"                                   /* sdkconfig.defaults; ⚠️ must be changed with menuconfig before the board leaves the bench */
-static bool s_up;
-bool web_up(void) { return s_up; }                                           /* AP and HTTP server both started (OTA verify, spec/ota.md) */
+static bool s_up; static volatile bool s_served;
+bool web_up(void) { return s_up; }
+bool web_served(void) { return s_served; }                                   /* an HTTP request answered since boot (OTA verify) */                                           /* AP and HTTP server both started (OTA verify, spec/ota.md) */
 bool web_default_password(void) { return strcmp(CONFIG_BMS_AP_PASSWORD, AP_PLACEHOLDER) == 0; }
 static char s_buf[4096];                                                    /* one httpd task: handlers never run at the same time */
 static esp_err_t send(httpd_req_t *q, size_t k) {
@@ -25,7 +26,7 @@ static esp_err_t send(httpd_req_t *q, size_t k) {
     if (k >= sizeof s_buf) { httpd_resp_set_status(q, "500 Internal Server Error"); return httpd_resp_sendstr(q, "{\"error\":\"too_long\"}"); }
     return httpd_resp_send(q, s_buf, (ssize_t)k);
 }
-static esp_err_t h_status(httpd_req_t *q) { return send(q, bms_status(s_buf, sizeof s_buf)); }
+static esp_err_t h_status(httpd_req_t *q) { esp_err_t e = send(q, bms_status(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }
 static esp_err_t h_log(httpd_req_t *q) { return send(q, bms_log(s_buf, sizeof s_buf)); }
 static esp_err_t h_live(httpd_req_t *q) { return send(q, bms_live(s_buf, sizeof s_buf)); }
 typedef struct { httpd_req_t *q; char b[1024]; size_t n; bool err; } chunk_t;    /* /api/history streams in 1 kB chunks */

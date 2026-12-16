@@ -26,6 +26,7 @@ static bool bq_latch_clear(void) { uint16_t a = 0; uint8_t ss[3]; if (hal_bq_ala
 bool hal_button(void);
 void web_start(void);
 bool web_up(void);
+bool web_served(void);
 bool web_default_password(void);
 
 static SemaphoreHandle_t s_mx;                                              /* guards everything below, shared with the httpd task */
@@ -59,6 +60,7 @@ static pc_hist_t s_hist; static SemaphoreHandle_t s_hx; static uint32_t s_hist_l
 static pc_soc_t s_soc, s_soc_pub;   /* display-only charge estimate: the core never reads it (pc_soc.h) */
 static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs_pub;   /* copies for /api/live, under s_mx */                                               /* latest Safety Status class, from the loop below */
 #define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
+static bool s_ota_pending;                                                /* new image not yet verified: no close (OTA review B3) */
 static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
 static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     st_sample_t sm; memset(&sm, 0, sizeof sm); const bool ok = h->sample(h->ctx, &sm); int ma = 0; bool oc = false; const bool sh = h->shunt(h->ctx, &ma, &oc);
@@ -142,9 +144,9 @@ void app_main(void) {
     s_mine.ap_default_pw = web_default_password();
     xSemaphoreTake(s_mx, portMAX_DELAY); s_pub = r; s_info = s_mine; xSemaphoreGive(s_mx);
     web_start();
-    bool ota_pending = false;                                                  /* spec/ota.md: a new image boots PENDING_VERIFY and must prove itself */
+    /* spec/ota.md: a new image boots PENDING_VERIFY and must prove itself */
     { const esp_partition_t *run = esp_ota_get_running_partition(); esp_ota_img_states_t os;
-      if (run && esp_ota_get_state_partition(run, &os) == ESP_OK && os == ESP_OTA_IMG_PENDING_VERIFY) { ota_pending = true; printf("ota: new image, verifying (self-test, Wi-Fi)\n"); } }                                                               /* after the boot test: radio current stays out of the test, and nothing can request a test before the first one ends */
+      if (run && esp_ota_get_state_partition(run, &os) == ESP_OK && os == ESP_OTA_IMG_PENDING_VERIFY) { s_ota_pending = true; printf("ota: new image, verifying (self-test, Wi-Fi)\n"); } }                                                               /* after the boot test: radio current stays out of the test, and nothing can request a test before the first one ends */
     for (;;) {
         bool early = false; st_btn_ev_t ev = BTN_NONE;
         for (int i = 0; i < 100 && !early; i++) {                              /* 10 ms button poll; 100 ms BQ ping and ALERT poll between the 1 Hz checks; reads are CRC checked */
@@ -152,19 +154,17 @@ void app_main(void) {
             st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e == BTN_OFF) st_off_arm(&off, now_ms());   /* review M1: arm at once, before core_tick can take a close */
             if (e != BTN_NONE && ev != BTN_OFF) ev = e;                       /* an off is never overwritten by a later press in the same second */
 #if CONFIG_BMS_CORE_BENCH
-            core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending, (e == BTN_SHORT || e == BTN_OFF) && core_active());   /* no close while an off is pending (FW-2 B) */
+            core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending && !s_ota_pending, (e == BTN_SHORT || e == BTN_OFF) && core_active());   /* no close while an off is pending (FW-2 B) */
 #endif
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
         }
-        if (ota_pending) {                                                     /* boot test has run (boot_test above): pass = nothing latched */
-            const ota_verify_t v = ota_verify(true, true, !r.latched, web_up(), now_ms());
-            bool idle = true;
-#if CONFIG_BMS_CORE_BENCH
-            idle = !core_active();                                             /* never reboot with the contactor closing or closed: roll back at the next idle second */
-#endif
-            if (v == OTA_V_VALID) { esp_ota_mark_app_valid_cancel_rollback(); ota_pending = false; printf("ota: image marked valid\n"); }
-            else if (v == OTA_V_ROLLBACK && idle) { printf("ota: verify failed (self-test %s, wifi %d): rolling back\n", r.latched ? "latched" : "ok", web_up());
-                h.set(h.ctx, OUT_GV14_EN | OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false); esp_ota_mark_app_invalid_rollback_and_reboot(); }
+        if (s_ota_pending) {
+            const ota_verify_t v = ota_verify(true, web_up(), web_served(), now_ms());
+            /* Close is blocked while pending (core_tick above), so the core stays READY or FAULT: nothing is closed when this reboots.
+               Without CONFIG_BMS_CORE_BENCH nothing here can close at all (outputs held off by the self-test build). Belt and braces: drop them anyway. */
+            if (v == OTA_V_VALID) { const esp_err_t e = esp_ota_mark_app_valid_cancel_rollback(); if (e == ESP_OK) { s_ota_pending = false; printf("ota: image marked valid\n"); } else printf("ota: mark valid failed: %s\n", esp_err_to_name(e)); }
+            else if (v == OTA_V_ROLLBACK) { static bool tried; if (!tried) { tried = true; printf("ota: no request served in 5 min (wifi %d): rolling back\n", web_up());
+                h.set(h.ctx, OUT_GV14_EN | OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false); const esp_err_t e = esp_ota_mark_app_invalid_rollback_and_reboot(); printf("ota: rollback failed: %s, staying on this image\n", esp_err_to_name(e)); } }
         }
         hal_bq_alarm_mask();                                                    /* re-assert 0xC000 every loop: a BQ reset reloads 0xF800 (pcb review M2) */
         uint32_t tt = 0, bb = 0; hal_spi_counts(&tt, &bb); st_rate_tick(&rate, tt, bb);

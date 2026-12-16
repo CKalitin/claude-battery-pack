@@ -16,14 +16,14 @@ int main(void) {
     c = ok; c.image_bytes = OTA_SLOT_BYTES; T(ota_guard(&c) == OTA_OK, "exactly the slot size: accepted");
     c = ok; c.image_bytes = OTA_SLOT_BYTES + 1; T(ota_guard(&c) == OTA_TOO_BIG, "slot + 1 byte: refused");
     for (int r = OTA_OK; r <= OTA_NOT_AUTH; r++) T(ota_refuse_name((ota_refuse_t)r)[0] != '?', "every reason named");
-    T(ota_verify(false, false, false, false, 999999) == OTA_V_WAIT, "already valid image: never rolls back");
-    T(ota_verify(true, false, false, false, 1000) == OTA_V_WAIT, "pending, self-test running: wait");
-    T(ota_verify(true, true, false, true, 1000) == OTA_V_ROLLBACK, "self-test failed: roll back at once");
-    T(ota_verify(true, true, true, false, 1000) == OTA_V_WAIT, "pass but Wi-Fi not up: wait");
-    T(ota_verify(true, true, true, true, 1000) == OTA_V_VALID, "pass and Wi-Fi up: mark valid");
-    T(ota_verify(true, true, true, false, OTA_VERIFY_MS - 1) == OTA_V_WAIT, "59.999 s: still waiting");
-    T(ota_verify(true, true, true, false, OTA_VERIFY_MS) == OTA_V_ROLLBACK, "60 s without Wi-Fi: roll back");
-    T(ota_verify(true, false, false, false, OTA_VERIFY_MS) == OTA_V_ROLLBACK, "60 s with the self-test unfinished: roll back");
+    T(ota_verify(false, false, false, 999999999) == OTA_V_WAIT, "already valid image: never rolls back");
+    T(ota_verify(true, false, false, 1000) == OTA_V_WAIT, "pending, nothing up yet: wait");
+    T(ota_verify(true, true, false, 1000) == OTA_V_WAIT, "Wi-Fi up, no request served: wait");
+    T(ota_verify(true, false, true, 1000) == OTA_V_WAIT, "served flag without Wi-Fi: wait");
+    T(ota_verify(true, true, true, 1000) == OTA_V_VALID, "Wi-Fi up and a request served: mark valid");
+    T(ota_verify(true, true, true, OTA_VERIFY_MS + 5) == OTA_V_VALID, "served late but before the check: valid wins over timeout");
+    T(ota_verify(true, true, false, OTA_VERIFY_MS - 1) == OTA_V_WAIT, "just under 5 min: still waiting");
+    T(ota_verify(true, true, false, OTA_VERIFY_MS) == OTA_V_ROLLBACK, "5 min with nothing served: roll back");
     printf("ota: %d checks, %d failures\n", n, f);
     return f != 0;
 }

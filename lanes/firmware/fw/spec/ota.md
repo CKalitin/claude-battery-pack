@@ -1,4 +1,4 @@
-# Firmware updates over Wi-Fi (plan phase 8), draft 1, 2026-12-16
+# Firmware updates over Wi-Fi (plan phase 8), draft 2, 2026-12-16 (review 1 folded)
 
 ## What it must do
 1. Load new firmware over the pack's own Wi-Fi without opening the lid (Chris will update often during bench work).
@@ -10,16 +10,23 @@
 ## Design
 | Part | Choice | Why |
 |---|---|---|
-| Flash layout | 8 MB (ESP32-S3-WROOM-1U-N8, pcb esp32-s3.md): nvs 24 kB, otadata 8 kB, phy 4 kB, **ota_0 3 MB, ota_1 3 MB**, log 64 kB (NVS fault log), spare | Two slots for A/B updates; today's app is 0.87 MB, so 3 MB leaves room for the dashboard and history |
-| Rollback | ESP-IDF app rollback (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`). A new image boots as "pending verify"; it marks itself valid only after the boot self-test runs to the end and Wi-Fi is up. A reset before that, or a crash, boots the old image | Requirement 2 |
+| Flash layout | 8 MB (ESP32-S3-WROOM-1U-N8, pcb esp32-s3.md): nvs 24 kB at 0x9000 (unchanged, so the fault log in NVS survives), otadata 8 kB, phy 4 kB, **ota_0 3 MB, ota_1 3 MB**, about 1.9 MB spare | Two slots for A/B updates; today's app is 0.87 MB, so 3 MB leaves room for the dashboard and history |
+| Rollback | ESP-IDF app rollback (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`). A new image boots as "pending verify" and marks itself valid once Wi-Fi is up and it has served an HTTP request (the dashboard's /status poll), within 5 min; otherwise it rolls back. A pack fault does not roll back (a fix for that fault must be able to install). While pending, the contactor may not close, so a crash before verify never reboots with it closed. A reset before verify boots the old image | Requirement 2 |
 | Signature | **Signed apps without secure boot** (`CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT`, ECDSA or RSA-3072 key; the app checks each update's signature before switching slots). No eFuse is burned | Requirement 3 without anything irreversible. Full Secure Boot V2 (bootloader verified by the ROM, eFuse key digest) is stronger but **permanent**: it is a separate question for Chris before the pack build |
 | Key | Signing key in `~/.config/bms-signing/` on the server, mode 600, never in git; the public key is built into the app | Secrets rule |
 | Transport | `POST /api/ota` on the pack's soft-AP, image in the body, streamed into the idle slot; HTTP authentication (phase 8 item) required | WPA2 alone is shared by anyone who joins the AP |
 | Guard | Refused unless: core in READY (contactor open), charger relay off, no precharge or self-test running, battery ≥ 20 % ⚠️ (an update reboots; the pack must come back) | Requirement 4 |
 | Reboot | After the slot is written and verified: all outputs already low (READY), log "OTA to <version>", restart | A reset holds every output low (hal_esp init) |
 
+## Before `/api/ota` ships (review 1 blockers and majors)
+- Re-check the guard just before `esp_ota_set_boot_partition` and `esp_restart`, and block closing for the whole upload (a press during the upload could otherwise close the contactor before the restart).
+- Signing on in the USB-flashed base image (`CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT`, key outside git), with negative tests: an unsigned and a wrong-key image are both rejected by `esp_ota_end`.
+- HTTP authentication; received bytes must equal Content-Length.
+- Guard inputs in every build: an explicit latched-fault, BQ DSG-fault and E_X2 refusal; `core_ready` and SOC set in non-bench builds too (today they would refuse every update).
+- USB flashing after an OTA: check that PlatformIO's upload rewrites otadata (`ota_data_initial.bin`), else the USB image in ota_0 doesn't run while otadata points to ota_1.
+
 ## Host-testable part
-`selftest/st_ota.{h,c}`: the guard (requirement 4) as a pure function of core state, relay, battery and job flags, and the "mark valid" rule (self-test finished + Wi-Fi up). The ESP glue only calls `esp_ota_*`.
+`selftest/st_ota.{h,c}`: the guard (requirement 4) as a pure function of core state, relay, battery and job flags, and the "mark valid" rule (Wi-Fi up and a request served, 5 min). The ESP glue only calls `esp_ota_*`.
 
 ## Open
 - ⚠️ Chris: Secure Boot V2 + flash encryption (irreversible eFuses) for the pack build, or signed apps only? To ask once the OTA path works on the bench.
