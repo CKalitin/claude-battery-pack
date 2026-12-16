@@ -12,7 +12,7 @@ typedef struct {
     bool hard_fault;      /* E_X2 (coil energised uncommanded) or an active BQ discharge-side fault: a reboot doesn't clear these, so no update */
     bool chg_relay_on;    /* charger relay commanded or read back on */
     bool job_running;     /* self-test, bring-up output, log export or another OTA */
-    int  min_cell_mv;     /* lowest cell from the last good sample; -1 = no sample */
+    int  min_cell_mv;     /* lowest cell from the last sample; 0 or -1 = none (refused) */
     uint32_t image_bytes; /* Content-Length */
     bool authed;          /* HTTP authentication passed */
 } ota_ctx_t;
@@ -20,6 +20,8 @@ ota_refuse_t ota_guard(const ota_ctx_t *c);                 /* OTA_OK or the fir
 const char *ota_refuse_name(ota_refuse_t r);
 /* HTTP auth for /api/ota: header X-BMS-Token must equal the build's token. A placeholder token disables OTA entirely.
    Compared in constant time over the expected length. */
+#define OTA_TOKEN_MIN 16                         /* shorter build tokens disable OTA */
+#define OTA_TOKEN_MAX 64                         /* the handler reads at most 64 characters */
 bool ota_token_ok(const char *given, const char *expected, const char *placeholder);
 /* A newly booted image marks itself valid only once it has proved it can take the next update: Wi-Fi up and an HTTP
    request served (the dashboard's /status poll), within OTA_VERIFY_MS of boot; otherwise it rolls back to the previous slot.

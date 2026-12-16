@@ -2,6 +2,7 @@
    The bodies come from ../selftest/st_web.c (host-tested); main.c owns the report and runs a requested self-test in its own task. Not run on hardware. */
 #include "st_ota.h"
 #include "esp_ota_ops.h"
+#include "esp_timer.h"
 #define OTA_TOKEN_PLACEHOLDER "CHANGE-ME-ota-token"
 #include <stdio.h>
 #include <string.h>
@@ -65,8 +66,9 @@ static esp_err_t h_ota(httpd_req_t *q) {                                    /* P
     if (bms_ota(0, authed, len, &why) != OTA_OK) return ota_fail(q, authed ? "409 Conflict" : "401 Unauthorized", why);
     const esp_partition_t *p = esp_ota_get_next_update_partition(NULL); esp_ota_handle_t oh = 0;
     if (!p || esp_ota_begin(p, len, &oh) != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "500 Internal Server Error", "no update slot"); }
-    uint32_t got = 0; int to = 0;
+    uint32_t got = 0; int to = 0; const int64_t t_end = esp_timer_get_time() + 120000000;   /* whole upload ≤ 120 s: a trickling client can't hold busy (review 2 M2) */
     while (got < len) {
+        if (esp_timer_get_time() > t_end) { esp_ota_abort(oh); bms_ota(2, true, 0, &why); return ota_fail(q, "408 Request Timeout", "upload took over 120 s"); }
         const int n = httpd_req_recv(q, s_buf, sizeof s_buf < len - got ? sizeof s_buf : len - got);
         if (n == HTTPD_SOCK_ERR_TIMEOUT && ++to < 5) continue;
         if (n <= 0 || esp_ota_write(oh, s_buf, (size_t)n) != ESP_OK) { esp_ota_abort(oh); bms_ota(2, true, 0, &why); return ota_fail(q, "400 Bad Request", "upload broken or short"); }
@@ -76,9 +78,9 @@ static esp_err_t h_ota(httpd_req_t *q) {                                    /* P
     if (e != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "400 Bad Request", e == ESP_ERR_OTA_VALIDATE_FAILED ? "image invalid or not signed with our key" : esp_err_to_name(e)); }
     if (bms_ota(1, true, len, &why) != OTA_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "409 Conflict", why); }   /* the pack changed during the upload: keep the old image */
     if ((e = esp_ota_set_boot_partition(p)) != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "500 Internal Server Error", esp_err_to_name(e)); }
+    /* busy is still set, so the main loop starts no job and no close from here to the restart (review 2 M1): reply only now (review 2 minor) */
     httpd_resp_set_type(q, "application/json"); httpd_resp_sendstr(q, "{\"ok\":true,\"note\":\"restarting; the new image must serve /status within 5 min or it rolls back\"}");
     printf("ota: %u bytes written to %s, restarting\n", (unsigned)len, p->label); vTaskDelay(pdMS_TO_TICKS(500));
-    if (bms_ota(1, true, len, &why) != OTA_OK) { esp_ota_set_boot_partition(esp_ota_get_running_partition()); bms_ota(2, true, 0, &why); printf("ota: refused at restart (%s), boot slot put back\n", why); return ESP_OK; }
     esp_restart(); return ESP_OK;
 }
 static esp_err_t h_selftest(httpd_req_t *q) {

@@ -9,10 +9,10 @@ config BMS_AP_PASSWORD
         Placeholder: change it (idf.py menuconfig / pio run -t menuconfig) and never commit the real one.
         The firmware prints a warning and reports ap_default_password=true in /status while the placeholder is in use.
 config BMS_OTA_TOKEN
-    string "Token for POST /api/ota (header X-BMS-Token), up to 64 characters"
+    string "Token for POST /api/ota (header X-BMS-Token), 16-64 characters"
     default "CHANGE-ME-ota-token"
     help
-        Placeholder disables firmware updates over Wi-Fi. Set a real one locally, never in git (spec/ota.md).
+        Placeholder, or a token shorter than 16 or longer than 64 characters, disables firmware updates over Wi-Fi. Set a real one locally, never in git (spec/ota.md).
 config BMS_AP_CHANNEL
     int "Soft-AP channel"
     range 1 13

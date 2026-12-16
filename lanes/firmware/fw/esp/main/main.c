@@ -33,7 +33,9 @@ static SemaphoreHandle_t s_mx;                                              /* g
 static st_report_t s_pub; static st_log_t s_lg; static st_web_info_t s_info, s_mine;   /* s_mine: main task only, copied to s_info under the lock */
 static st_cmd_t s_cmd; static uint8_t s_in; static bool s_req;
 static bool s_ota_pending;                                                 /* new image not yet verified: no close (OTA review B3) */
-static volatile bool s_ota_busy; static bool s_hard;                       /* upload running: no close, no self-test (review B1); s_hard: E_X2 or BQ DSG fault, under s_mx */
+static volatile bool s_ota_busy; static bool s_hard, s_job;                /* s_job: the main loop is driving outputs for a self-test or precharge retry (OTA review 2 M1) */
+static bool job_claim(void) { xSemaphoreTake(s_mx, portMAX_DELAY); const bool ok = !s_ota_busy; if (ok) s_job = true; xSemaphoreGive(s_mx); return ok; }   /* never starts while an upload runs; an upload never commits while it runs */
+static void job_release(void) { xSemaphoreTake(s_mx, portMAX_DELAY); s_job = false; xSemaphoreGive(s_mx); }                       /* upload running: no close, no self-test (review B1); s_hard: E_X2 or BQ DSG fault, under s_mx */
 static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #if CONFIG_BMS_CORE_BENCH
 /* Runtime safety core, BENCH ONLY (Kconfig BMS_CORE_BENCH, default off). Not run on hardware yet (2026-12-03). Spec: ../../spec/runtime-safety.md.
@@ -119,7 +121,7 @@ int bms_ota(int step, bool authed, uint32_t len, const char **why) {
     if (step == 2) { s_ota_busy = false; *why = "ok"; return 0; }
     xSemaphoreTake(s_mx, portMAX_DELAY);
     ota_ctx_t c = {.authed = authed, .core_ready = true, .outputs_off = st_selftest_allowed(s_in, s_cmd) == ST_REQ_OK, .hard_fault = s_hard,
-                   .chg_relay_on = s_cmd.chg_rly, .job_running = s_req || (step == 0 && s_ota_busy) || s_ota_pending, .min_cell_mv = s_pub.min_cell_mv, .image_bytes = len};
+                   .chg_relay_on = s_cmd.chg_rly, .job_running = s_req || s_job || (step == 0 && s_ota_busy) || s_ota_pending, .min_cell_mv = s_pub.min_cell_mv, .image_bytes = len};
 #if CONFIG_BMS_CORE_BENCH
     c.core_ready = s_core_pub.state == PC_READY || s_core_pub.state == PC_FAULT;
 #endif
@@ -229,7 +231,9 @@ void app_main(void) {
 #if CONFIG_BMS_CORE_BENCH
         if (core_active()) t_retry = esp_timer_get_time();                     /* the self-test precharge retry never runs while the core is using the contactor */
 #endif
-        if (esp_timer_get_time() - t_retry >= 60000000 && (t_retry = esp_timer_get_time(), st_retry_precharge(&h, &r))) { t0 = esp_timer_get_time();
+        bool retried = false;
+        if (esp_timer_get_time() - t_retry >= 60000000 && (t_retry = esp_timer_get_time(), job_claim())) { retried = st_retry_precharge(&h, &r); job_release(); }
+        if (retried) { t0 = esp_timer_get_time();
 #if CONFIG_BMS_CORE_BENCH
             pc_bus_charged(&s_core, now_ms());
 #endif
@@ -249,6 +253,7 @@ void app_main(void) {
 #endif
         bool rerun = req && !r.latched;                                       /* HTTP never clears a latch or re-runs over one (spec §7; fixes review M2) */
         if (req && r.latched) printf("/selftest refused: fault %s latched, long press needed\n", st_code_name(r.fault));
+        if (ev == BTN_LONG && s_ota_busy) { printf("button: long press ignored, firmware update running\n"); ev = BTN_NONE; }
         if (ev == BTN_LONG) {                                                  /* spec 1.5: a latched fault needs a long press; E_BQ only once every cell is >= 3.00 V. The log keeps it */
 #if CONFIG_BMS_CORE_BENCH
             if (!r.latched && s_core.state == PC_FAULT) { bq_latch_clear(); printf(pc_clear(&s_core) ? "button: core fault cleared\n" : "button: core fault E_X2 not clearable\n"); } else
@@ -264,7 +269,8 @@ void app_main(void) {
         }
         if (rerun) {                                                           /* /selftest or a cleared fault: only with the contactor open, checked again here */
             st_req_t q = st_selftest_allowed(in, k);
-            if (q == ST_REQ_OK) { boot_test(&h, &r, &logged); t0 = t_retry = esp_timer_get_time();
+            if (q == ST_REQ_OK && !job_claim()) printf("selftest refused: firmware update running\n");
+            else if (q == ST_REQ_OK) { boot_test(&h, &r, &logged); job_release(); t0 = t_retry = esp_timer_get_time();
 #if CONFIG_BMS_CORE_BENCH
                 pc_bus_charged(&s_core, now_ms());
 #endif

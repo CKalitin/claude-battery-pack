@@ -22,7 +22,8 @@
 - Re-check the guard just before `esp_ota_set_boot_partition` and `esp_restart`, and block closing for the whole upload (a press during the upload could otherwise close the contactor before the restart).
 - Signing: **done 2026-12-16 (host side).** `sdkconfig.defaults` turns on signed apps without secure boot (RSA-3072, verify on update only, no eFuse); the key is in `~/.config/bms-signing/` (mode 600). PlatformIO does not sign, so `esp/sign_fw.sh` signs each OTA image and refuses to finish unless the right key verifies and a wrong-key and an unsigned image are both rejected (run on the core-on build: PASS). ⚠️ Still to prove on the bench: the running app's `esp_ota_end` rejects the wrong-key and unsigned images.
 - HTTP authentication; received bytes must equal Content-Length.
-- Guard inputs in every build: an explicit latched-fault, BQ DSG-fault and E_X2 refusal; `core_ready` and SOC set in non-bench builds too (today they would refuse every update).
+- Guard inputs in every build: **done** (min cell 3.20 V instead of SOC; outputs commanded or sensed on; E_X2 or an active BQ discharge fault refuse). Other latched faults do NOT refuse, by decision (review 1 M5): a fix for a fault must be able to install, and with the contactor open a restart is safe.
+- Review 2 (2026-12-16): self-test reruns, precharge retries and long-press clears are blocked while an upload runs and an upload never commits while one runs (`s_job`); whole upload ≤ 120 s; the reply is sent after the final check; build token 16-64 characters or OTA is off. ⚠️ Flash erase in `esp_ota_begin` stalls non-IRAM code (the 10 ms loop, ALERT handling) for a moment: acceptable only because the contactor is open.
 - USB flashing after an OTA: check that PlatformIO's upload rewrites otadata (`ota_data_initial.bin`), else the USB image in ota_0 doesn't run while otadata points to ota_1.
 
 ## Host-testable part

@@ -1,9 +1,9 @@
 #include "st_ota.h"
 #include <string.h>
 bool ota_token_ok(const char *g, const char *e, const char *ph) {
-    if (!g || !e || !*e || (ph && strcmp(e, ph) == 0)) return false;
-    const size_t n = strlen(e); if (strlen(g) != n) return false;
-    unsigned char d = 0; for (size_t i = 0; i < n; i++) d |= (unsigned char)(g[i] ^ e[i]);
+    if (!g || !e || strlen(e) < OTA_TOKEN_MIN || strlen(e) > OTA_TOKEN_MAX || (ph && strcmp(e, ph) == 0)) return false;   /* too short or too long a build token disables OTA */
+    const size_t n = strlen(e), m = strlen(g); unsigned char d = (unsigned char)(n != m);
+    for (size_t i = 0; i < n; i++) d |= (unsigned char)(e[i] ^ (i < m ? g[i] : 0));   /* time depends only on the build token's length (review 2 minor) */
     return d == 0;
 }
 ota_refuse_t ota_guard(const ota_ctx_t *c) {
