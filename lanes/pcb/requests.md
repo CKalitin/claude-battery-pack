@@ -166,3 +166,4 @@
 | 156 | "signed in, we should have answered on teh eq page instead of this shouldn't we have?" | Chris, PCB-22, 2026-12-16 | yes; answer posted on EQ page | pcb | done ~14:20 UTC: EQP046321 My Response saved; T-AA12 EQ not pending |
 | 157 | "B / I want most of the cost sponsored, if i pay more than $500 I'm upset." | Chris, PCB-30, 2026-12-16 | 2 vendor sets on new sheets; Chris share <= $500 via sponsorship | pcb | sponsor drafts zep22/liam21 posted; sheet rev next |
 | 158 | "can i buy just one set from next?" | Chris, PCB-30, 2026-12-16 | answer + quote 1 and 2 sets on rev V via NextPCB tool | pcb | answered; quote after rev V |
+| 159 | "ok then we ask about that / temperatuer sensor cable? what is the wago splice?" | Chris, PCB-30, 2026-12-16 | quote 1 and 2 sets rev V on NextPCB tool after review; explain C18 + WAGO | pcb | explained; review then quote |

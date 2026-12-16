@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-30 harness route report posted (B: 2 vendor sets on new sheets ~$890); PCB-22 boards in production
-Blockers: Chris: Send both (Zep and Liam harness sponsorship asks, PCB-30); NextPCB: LED EQ release
+Current task: PCB-30 harnesses: rev V sheets built (WAGO C16, C18 NTC, maker values); fresh review running; then NextPCB 1- and 2-set quote via tool
+Blockers: Chris: Send both (Zep/Liam harness sponsorship asks, PCB-30); NextPCB: LED EQ release
 Next step: cable sheet rev (WAGO C16, maker crimp values, PV1 solder, TEWA NTC J9) in make_sheets.py, then 2-set quotes; Chris share <= $500
 
-Last result: 16 Dec ~15:00 UTC: harness route report (lanes/pcb/reports/harness-route.pdf) on PCB-30: A $2,163, B ~$888-1,138, D ~$633-763, C ~$277-302
+Last result: 16 Dec: rev V quote zip lanes/pcb/cables/quote/harness-quote-V.zip (11 released cables, 15 checks pass), commit 4f361894
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
