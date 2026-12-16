@@ -6,6 +6,8 @@
 #include "st_rate.h"
 #include "st_button.h"
 #include "st_web.h"
+#include "st_ota.h"
+#include "esp_ota_ops.h"
 #include <stdio.h>
 #include <string.h>
 #include "esp_timer.h"
@@ -23,6 +25,7 @@ bool hal_bq_alarm_mask(void);
 static bool bq_latch_clear(void) { uint16_t a = 0; uint8_t ss[3]; if (hal_bq_alarm_read(&a, ss)) hal_bq_alarm_clear(a); return true; }   /* every clear also clears Alarm Status 0x62 (spec guard 2); a lasting fault re-latches at once */
 bool hal_button(void);
 void web_start(void);
+bool web_up(void);
 bool web_default_password(void);
 
 static SemaphoreHandle_t s_mx;                                              /* guards everything below, shared with the httpd task */
@@ -138,7 +141,10 @@ void app_main(void) {
     st_btn_t btn; st_btn_init(&btn, hal_button(), now_ms()); st_off_t off = {0};                   /* the press that woke the BQ is still down: ignored until released */
     s_mine.ap_default_pw = web_default_password();
     xSemaphoreTake(s_mx, portMAX_DELAY); s_pub = r; s_info = s_mine; xSemaphoreGive(s_mx);
-    web_start();                                                               /* after the boot test: radio current stays out of the test, and nothing can request a test before the first one ends */
+    web_start();
+    bool ota_pending = false;                                                  /* spec/ota.md: a new image boots PENDING_VERIFY and must prove itself */
+    { const esp_partition_t *run = esp_ota_get_running_partition(); esp_ota_img_states_t os;
+      if (run && esp_ota_get_state_partition(run, &os) == ESP_OK && os == ESP_OTA_IMG_PENDING_VERIFY) { ota_pending = true; printf("ota: new image, verifying (self-test, Wi-Fi)\n"); } }                                                               /* after the boot test: radio current stays out of the test, and nothing can request a test before the first one ends */
     for (;;) {
         bool early = false; st_btn_ev_t ev = BTN_NONE;
         for (int i = 0; i < 100 && !early; i++) {                              /* 10 ms button poll; 100 ms BQ ping and ALERT poll between the 1 Hz checks; reads are CRC checked */
@@ -149,6 +155,16 @@ void app_main(void) {
             core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending, (e == BTN_SHORT || e == BTN_OFF) && core_active());   /* no close while an off is pending (FW-2 B) */
 #endif
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
+        }
+        if (ota_pending) {                                                     /* boot test has run (boot_test above): pass = nothing latched */
+            const ota_verify_t v = ota_verify(true, true, !r.latched, web_up(), now_ms());
+            bool idle = true;
+#if CONFIG_BMS_CORE_BENCH
+            idle = !core_active();                                             /* never reboot with the contactor closing or closed: roll back at the next idle second */
+#endif
+            if (v == OTA_V_VALID) { esp_ota_mark_app_valid_cancel_rollback(); ota_pending = false; printf("ota: image marked valid\n"); }
+            else if (v == OTA_V_ROLLBACK && idle) { printf("ota: verify failed (self-test %s, wifi %d): rolling back\n", r.latched ? "latched" : "ok", web_up());
+                h.set(h.ctx, OUT_GV14_EN | OUT_CHG_RLY_EN | OUT_Q901 | OUT_PUMP_RUN, false); esp_ota_mark_app_invalid_rollback_and_reboot(); }
         }
         hal_bq_alarm_mask();                                                    /* re-assert 0xC000 every loop: a BQ reset reloads 0xF800 (pcb review M2) */
         uint32_t tt = 0, bb = 0; hal_spi_counts(&tt, &bb); st_rate_tick(&rate, tt, bb);

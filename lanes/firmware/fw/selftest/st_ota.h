@@ -1,0 +1,24 @@
+/* Firmware update over Wi-Fi (spec/ota.md, plan phase 8): the pure rules. The ESP glue only calls esp_ota_*. */
+#ifndef ST_OTA_H
+#define ST_OTA_H
+#include <stdbool.h>
+#include <stdint.h>
+#define OTA_MIN_SOC_PCT 20                       /* ⚠️ guess: an update reboots and the pack must come back; tie to measured boot current */
+#define OTA_SLOT_BYTES  (3u * 1024u * 1024u)     /* ota_0 / ota_1 in partitions.csv */
+typedef enum { OTA_OK = 0, OTA_NOT_READY, OTA_CHG_RELAY, OTA_BUSY, OTA_LOW_SOC, OTA_TOO_BIG, OTA_NOT_AUTH } ota_refuse_t;
+typedef struct {
+    bool core_ready;      /* safety core in READY: contactor open, no precharge, no fault */
+    bool chg_relay_on;    /* charger relay commanded or read back on */
+    bool job_running;     /* self-test, bring-up output, log export or another OTA */
+    int  soc_pct;         /* -1 = unknown */
+    uint32_t image_bytes; /* Content-Length */
+    bool authed;          /* HTTP authentication passed */
+} ota_ctx_t;
+ota_refuse_t ota_guard(const ota_ctx_t *c);                 /* OTA_OK or the first reason to refuse, checked in the order above */
+const char *ota_refuse_name(ota_refuse_t r);
+/* A newly booted image marks itself valid only when the boot self-test ran to the end with no fault and Wi-Fi is up.
+   Anything else within OTA_VERIFY_MS of boot: roll back (reboot into the previous slot). */
+#define OTA_VERIFY_MS 60000
+typedef enum { OTA_V_WAIT = 0, OTA_V_VALID, OTA_V_ROLLBACK } ota_verify_t;
+ota_verify_t ota_verify(bool pending, bool selftest_done, bool selftest_pass, bool wifi_up, uint32_t ms_since_boot);
+#endif

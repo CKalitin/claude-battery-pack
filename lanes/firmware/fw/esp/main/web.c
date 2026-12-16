@@ -16,6 +16,8 @@ bool bms_history(uint32_t span_s, void (*emit)(void *, const char *, size_t), vo
 extern const char dash_start[] asm("_binary_index_html_start"), dash_end[] asm("_binary_index_html_end");   /* web/dashboard/index.html, EMBED_TXTFILES */
 int bms_request_selftest(const char **why);                                 /* 0 = queued */
 #define AP_PLACEHOLDER "CHANGE-ME-bms-pw"                                   /* sdkconfig.defaults; ⚠️ must be changed with menuconfig before the board leaves the bench */
+static bool s_up;
+bool web_up(void) { return s_up; }                                           /* AP and HTTP server both started (OTA verify, spec/ota.md) */
 bool web_default_password(void) { return strcmp(CONFIG_BMS_AP_PASSWORD, AP_PLACEHOLDER) == 0; }
 static char s_buf[4096];                                                    /* one httpd task: handlers never run at the same time */
 static esp_err_t send(httpd_req_t *q, size_t k) {
@@ -72,5 +74,6 @@ void web_start(void) {                                                       /* 
     const httpd_uri_t u[] = {{.uri = "/status", .method = HTTP_GET, .handler = h_status}, {.uri = "/log", .method = HTTP_GET, .handler = h_log}, {.uri = "/selftest", .method = HTTP_POST, .handler = h_selftest},
                             {.uri = "/api/live", .method = HTTP_GET, .handler = h_live}, {.uri = "/api/history", .method = HTTP_GET, .handler = h_hist}, {.uri = "/", .method = HTTP_GET, .handler = h_dash}};
     for (size_t i = 0; i < sizeof u / sizeof *u; i++) httpd_register_uri_handler(s, &u[i]);
+    s_up = true;
     printf("wifi: AP \"%s\" up, http://192.168.4.1/ (dashboard), /status\n", CONFIG_BMS_AP_SSID);
 }

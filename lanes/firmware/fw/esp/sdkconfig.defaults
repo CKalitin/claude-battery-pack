@@ -3,5 +3,8 @@ CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
 # Soft-AP (selftest-spec.md 6). PLACEHOLDER password, flagged at boot and in /status: set the real one locally (menuconfig), never in git.
 CONFIG_BMS_AP_SSID="bms-revB"
 CONFIG_BMS_AP_PASSWORD="CHANGE-ME-bms-pw"
-# Wi-Fi + HTTP server push the app past the 1 MB default partition
-CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+# Two 3 MB app slots for updates over Wi-Fi with rollback (spec/ota.md)
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
