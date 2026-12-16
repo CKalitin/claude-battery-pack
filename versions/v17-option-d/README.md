@@ -164,6 +164,7 @@ xvfb-run -a ~/.venvs/cad/bin/python cad/render_tower17_plain.py all
 - STEP: `claude_battery_pack_v17_assembly.step`.
 
 ## Renders
+- **Studio renders of every view, 16 Dec 2026** (Blender Cycles, the model that passed the 16 Dec checks; 39 views): [v17-blender-renders-2026-12-16.pdf](renders/v17-blender-renders-2026-12-16.pdf), source text [blender-renders-2026-12-16.md](renders/blender-renders-2026-12-16.md); PNGs in `cad/out_tower17/img_blender/v17b_*`, `v17c_*` (regenerate with `cad/render_blender.py`, ≤ 8 views per heavy-run, `--samples 32 --w 1600`, ≈ 2 min a view). Not in the model yet: the two lid WAGO 221-412s and the box-air NTC probe.
 ![hero](renders/v17p_01_hero.jpg)
 ![rear](renders/v17p_02_rear.jpg)
 ![power strip](renders/v17p_04_power_strip.jpg)
