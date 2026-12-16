@@ -39,6 +39,7 @@ int main(void) {
     T(!ota_token_ok("short-token", "short-token", "CHANGE-ME"), "build token under 16 characters: OTA disabled");
     T(!ota_token_ok("", "", "CHANGE-ME"), "empty build token: OTA disabled");
     { char big[80]; memset(big, 'a', 65); big[65] = 0; T(!ota_token_ok(big, big, "CHANGE-ME"), "build token over 64 characters: OTA disabled"); }
+    T(!ota_token_ok("CHANGE-ME-ota-token", "CHANGE-ME-ota-token", "CHANGE-ME-ota-token"), "the real 19-character placeholder disables OTA (mutation: not only by length)");
     printf("ota: %d checks, %d failures\n", n, f);
     return f != 0;
 }
