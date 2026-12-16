@@ -24,7 +24,7 @@
 - HTTP authentication; received bytes must equal Content-Length.
 - Guard inputs in every build: **done** (min cell 3.20 V instead of SOC; outputs commanded or sensed on; E_X2 or an active BQ discharge fault refuse). Other latched faults do NOT refuse, by decision (review 1 M5): a fix for a fault must be able to install, and with the contactor open a restart is safe.
 - Review 2 (2026-12-16): self-test reruns, precharge retries and long-press clears are blocked while an upload runs and an upload never commits while one runs (`s_job`); whole upload ≤ 120 s; the reply is sent after the final check; build token 16-64 characters or OTA is off. ⚠️ Flash erase in `esp_ota_begin` stalls non-IRAM code (the 10 ms loop, ALERT handling) for a moment: acceptable only because the contactor is open.
-- USB flashing after an OTA: check that PlatformIO's upload rewrites otadata (`ota_data_initial.bin`), else the USB image in ota_0 doesn't run while otadata points to ota_1.
+- USB flashing after an OTA: **closed 2026-12-16.** PlatformIO's espidf builder (platform espressif32, `builder/frameworks/espidf.py` "Process OTA partition and image") generates an empty `ota_data_initial.bin` and adds it to FLASH_EXTRA_IMAGES at the otadata offset, so every USB upload blanks otadata and the bootloader runs the freshly flashed ota_0.
 
 ## Host-testable part
 `selftest/st_ota.{h,c}`: the guard (requirement 4) as a pure function of core state, relay, battery and job flags, and the "mark valid" rule (Wi-Fi up and a request served, 5 min). The ESP glue only calls `esp_ota_*`.
