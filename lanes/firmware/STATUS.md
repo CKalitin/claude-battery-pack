@@ -1,4 +1,4 @@
-Current task: RESUMED by Chris 2026-12-16 ("firmware can start working!"): compile + review the FW-2 B off sequence, then mutation run 11
+Current task: mutation run 11 (running via heavy-run); then st_off_step mutants
 Blockers: none
-Next step: running now — ESP builds (core on/off), fresh review of the FW-2 B off sequence, mutation run 11 (heavy-run); then fold review findings, add st_off_step mutants
-Last result: 2026-12-16 FW-2 B started then stopped (ops: stay paused): st_off_step (open first, SHUTDOWN only with the core idle, dropped after 12 s) + main.c wiring; selftest host tests 183/0. ⚠️ NOT compiled on ESP, NOT reviewed: do both before calling it done.
+Next step: read mutation run 11; add st_off_step mutants to selftest/mutate.py; then bench-free items in plan.md
+Last result: FW-2 B built and closed 2026-12-16: open-then-off hold, 184/0 host tests, ESP builds clean (core off 83.5 %, on 85.2 % flash), review 1 MAJOR fixed, re-review clean
