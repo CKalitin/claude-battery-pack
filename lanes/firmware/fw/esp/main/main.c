@@ -129,7 +129,7 @@ void app_main(void) {
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
     int64_t t0 = esp_timer_get_time();                                         /* last precharge or contactor command: the E_WELD grace counts from here */
     int64_t t_retry = t0; uint32_t show_until = 0;
-    st_btn_t btn; st_btn_init(&btn, hal_button(), now_ms());                   /* the press that woke the BQ is still down: ignored until released */
+    st_btn_t btn; st_btn_init(&btn, hal_button(), now_ms()); st_off_t off = {0};                   /* the press that woke the BQ is still down: ignored until released */
     s_mine.ap_default_pw = web_default_password();
     xSemaphoreTake(s_mx, portMAX_DELAY); s_pub = r; s_info = s_mine; xSemaphoreGive(s_mx);
     web_start();                                                               /* after the boot test: radio current stays out of the test, and nothing can request a test before the first one ends */
@@ -139,7 +139,7 @@ void app_main(void) {
             vTaskDelay(pdMS_TO_TICKS(10) ? pdMS_TO_TICKS(10) : 1);
             st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e != BTN_NONE) ev = e;
 #if CONFIG_BMS_CORE_BENCH
-            core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY, (e == BTN_SHORT || e == BTN_OFF) && core_active());
+            core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending, (e == BTN_SHORT || e == BTN_OFF) && core_active());   /* no close while an off is pending (FW-2 B) */
 #endif
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
         }
@@ -199,13 +199,16 @@ void app_main(void) {
             st_summary(&r, buf, sizeof buf); printf("precharge retry: %s\n", buf); }   /* spec 4: about once a minute while P1..P3 are untested */
         const uint8_t in = h.inputs(h.ctx);
         xSemaphoreTake(s_mx, portMAX_DELAY); s_cmd = k; s_in = in; bool req = s_req; s_req = false; xSemaphoreGive(s_mx);
-        if (ev == BTN_SHORT) {                                                 /* spec 6: show the last fault for 5 s. ⚠️ LED code set still open (spec 7): console and /status only */
+        if (ev == BTN_SHORT
+#if CONFIG_BMS_CORE_BENCH
+            && (s_core.state == PC_FAULT || r.latched)                         /* FW-2 B: a short press shows the last fault only in a fault; otherwise it closes or opens */
+#endif
+            ) {                                                                /* spec 6: show the last fault for 5 s. ⚠️ LED code set still open (spec 7): console and /status only */
             static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int n = s_lg.ready ? st_log_list(&s_lg, e) : 0; xSemaphoreGive(s_mx);
             s_mine.shown = st_btn_fault(&r, n ? &e[n - 1] : NULL); show_until = (now_ms() + BTN_SHOW_MS) | 1; printf("button: last fault %s\n", st_code_name(s_mine.shown));
         }
 #if CONFIG_BMS_CORE_BENCH
         if (req && core_active()) { printf("/selftest refused: contactor in use (%s)\n", pc_state_name(s_core.state)); req = false; }
-        if (ev == BTN_OFF && core_active()) { printf("button: off, opening first; hold again to shut down\n"); ev = BTN_NONE; }
 #endif
         bool rerun = req && !r.latched;                                       /* HTTP never clears a latch or re-runs over one (spec §7; fixes review M2) */
         if (req && r.latched) printf("/selftest refused: fault %s latched, long press needed\n", st_code_name(r.fault));
@@ -231,7 +234,15 @@ void app_main(void) {
             }   /* P3 charges LOAD+: the E_WELD grace restarts */
             else printf("selftest refused: %s\n", st_req_name(q));
         }
-        if (ev == BTN_OFF) { printf("button: off (BQ SHUTDOWN)\n"); h.set(h.ctx, 0xFF, false); if (h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* intent.md: long press = off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */
+#if CONFIG_BMS_CORE_BENCH
+        const bool busy = core_active();                                       /* the off press already went to the core (core_tick): it is opening */
+#else
+        const bool busy = false;
+#endif
+        const st_off_act_t oa = st_off_step(&off, ev == BTN_OFF, busy, now_ms());   /* FW-2 B: one 10 s hold = open first, then off */
+        if (oa == OFF_WAIT && ev == BTN_OFF) printf("button: off, opening the contactor first\n");
+        if (oa == OFF_DROPPED) printf("button: off dropped, the contactor did not open in %d s; the pack stays on\n", BTN_OFF_WAIT_MS / 1000);
+        if (oa == OFF_NOW) { printf("button: off (BQ SHUTDOWN)\n"); h.set(h.ctx, 0xFF, false); if (h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* FW-2 B: hold 10 s = pack off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */
         s_mine.uptime_s = (uint32_t)(esp_timer_get_time() / 1000000); s_mine.shown_active = show_until && (int32_t)(show_until - now_ms()) > 0;
         xSemaphoreTake(s_mx, portMAX_DELAY); s_pub = r; s_info = s_mine; xSemaphoreGive(s_mx);
     }

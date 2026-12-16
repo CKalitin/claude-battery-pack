@@ -199,6 +199,18 @@ int main(void) {
       ev = BTN_NONE; st_btn_init(&b, false, 0xFFFFFF00u); RUN(true, 0xFFFFFF00u, 0xFFFFFF00u + 200, ev) bad += ev != BTN_NONE; for (uint32_t t = 0xFFFFFF00u + 200; t != 0xFFFFFF00u + 400; t += 10) { st_btn_ev_t e_ = st_btn_step(&b, false, t); if (e_) ev = e_; } bad += ev != BTN_SHORT;   /* clock wraps */
       #undef RUN
       if (bad) { fails++; printf("FAIL button: %d\n", bad); } }
+    { int bad = 0; n += 9; st_off_t o = {0};   /* FW-2 B: off = open first, then SHUTDOWN only with the core idle */
+      bad += st_off_step(&o, false, true, 0) != OFF_NONE;                                   /* no press: nothing, even while closed */
+      bad += st_off_step(&o, true, false, 100) != OFF_NOW;                                  /* already open: off at once */
+      bad += st_off_step(&o, false, false, 200) != OFF_NONE;                                /* one press, one off */
+      bad += st_off_step(&o, true, true, 1000) != OFF_WAIT;                                 /* closed: wait for the open */
+      bad += st_off_step(&o, false, true, 1000 + BTN_OFF_WAIT_MS - 10) != OFF_WAIT;         /* still opening (break wait) */
+      bad += st_off_step(&o, false, false, 1000 + BTN_OFF_WAIT_MS - 5) != OFF_NOW;          /* opened: off */
+      bad += st_off_step(&o, true, true, 50000) != OFF_WAIT;
+      bad += st_off_step(&o, false, true, 50000 + BTN_OFF_WAIT_MS) != OFF_DROPPED;          /* never opened: dropped, no SHUTDOWN */
+      bad += st_off_step(&o, false, false, 70000) != OFF_NONE;                              /* a later open does not shut down by itself */
+      { st_off_t w = {0}; bad += st_off_step(&w, true, true, 0xFFFFF000u) != OFF_WAIT || st_off_step(&w, false, false, 0x10u) != OFF_NOW; n++; }   /* ms wrap */
+      if (bad) { fails++; printf("FAIL off sequence: %d\n", bad); } }
     { int bad = 0; n += 4; st_report_t x; memset(&x, 0, sizeof x); log_entry_t e; memset(&e, 0, sizeof e); e.code = E_WELD;
       bad += st_btn_fault(&x, NULL) != E_NONE; bad += st_btn_fault(&x, &e) != E_WELD; x.latched = true; x.fault = E_X2; bad += st_btn_fault(&x, &e) != E_X2; e.code = 999; x.latched = false; bad += st_btn_fault(&x, &e) != E_NONE;
       if (bad) { fails++; printf("FAIL button fault shown: %d\n", bad); } }
