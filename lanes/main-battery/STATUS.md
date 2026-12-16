@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: lean until midnight (ops); C16 WAGOs and NTC tip modelled, all checks PASS; waiting on pcb for J9 position and the C16 sheet move
+Current task: lean until midnight (ops); C16 WAGOs modelled at (118, 60, 312), checks PASS; pcb rev W follows it (L/N tails 65 mm: PASS); NTC probe P17 dropped (no J9 on the board)
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: re-route A2 into the WAGOs and model the NTC lead once pcb gives J9 (next full run, with ops' OK); regenerate scs_dxf/DFM_report.txt
-Last result: 2026-12-16 WAGO pair at (118, 60, 312): no interference, mains to LV >= 8.5 mm, assembly PASS (posted PCB-30); 10 Dec spot overlapped the outlet
+Next step: next full run (with ops' OK): re-route A2 into the WAGOs, regenerate STEP/clearance outputs without the NTC tip, scs_dxf/DFM_report.txt
+Last result: 2026-12-16 P17 dropped from BOM, maker rules, harnesses, README, model (b9d230b0, makers PASS); PCB-30 corrected
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
