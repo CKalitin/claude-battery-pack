@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: Blender renders of every view for Chris (MB-39): set stopped at ops' request (held both slots), rerunning the 35 remaining views at 32 samples in 5 batches of <= 8, gaps between for other jobs
+Current task: Blender renders of every view for Chris (MB-39): all 39 rendered by 20:04, zoom-checked clean; building the PDF. WAGO fit sweep running (8 mm grid, not --alone)
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: batches done ~21:00, then zoom-check, renders PDF on MB-39, then WAGO sweep (8 mm, not --alone) and model
-Last result: 2026-12-16 bolt-length run PASS (0 interferences, clearance and assembly PASS); review report revised on MB-39; Blender views hero, rear, open, harness done at 64 samples
+Next step: renders PDF on MB-39, then WAGO sweep result, model the 2 WAGOs, clearance and assembly re-check; NTC probe model
+Last result: 2026-12-16 39 Blender views (cad/out_tower17/img_blender/v17b_*, v17c_*); README steps name the 15 Dec parts; plain renderer draws leaders and dots last
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
