@@ -24,6 +24,10 @@ bool hal_bu_i16(uint8_t a, int *v); void hal_bu_out(int which, bool on); void ha
 static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 static st_hal_t s_h; static bu_t s_b; static bu_in_t s_in; static int s_halt;   /* s_halt = step that stopped the run, 0 = none */
 static int s_stack_mv, s_load_mv;
+static esp_timer_handle_t s_wd;                              /* backstop (review minor): an esp_timer drops every output 50 ms past its cap even if this loop hangs */
+static void wd_fire(void *a) { (void)a; hal_bu_all_low(); }
+static void wd_arm(uint32_t cap_ms) { if (!s_wd) { const esp_timer_create_args_t c = {.callback = wd_fire, .name = "bu_wd"}; if (esp_timer_create(&c, &s_wd) != ESP_OK) return; }
+                                      esp_timer_stop(s_wd); esp_timer_start_once(s_wd, (uint64_t)(cap_ms + 50) * 1000); }
 static void sample(void) {                                   /* cells, stack (B+), LOAD+, ALERT: every 100 ms and before each gated command */
     st_sample_t s; s_in.sample_ok = s_h.sample(s_h.ctx, &s);
     if (s_in.sample_ok) { for (int i = 0; i < 4; i++) s_in.cell_mv[i] = s.cell_mv[i]; s_in.stack_mv = s_stack_mv = s.pack_mv; s_load_mv = s.load_mv; }
@@ -128,7 +132,7 @@ static void cmd(const bu_line_t *l) {
         if (!gate()) break;
         const bu_res_t r = bu_out_req(&s_b, l->out, &s_in, now_ms());
         printf("%s: %s (cap %lu ms)\n", l->out == BU_PRE ? "Q901 + pump" : l->out == BU_GV14 ? "GV14_EN" : l->out == BU_RLY ? "CHG_RLY_EN" : "LED_EN", bu_res_name(r), (unsigned long)bu_cap_ms(l->out));
-        if (r == BU_OK) hal_bu_out(l->out, true);
+        if (r == BU_OK) { wd_arm(bu_cap_ms(l->out)); hal_bu_out(l->out, true); }
         break; }
     case BU_C_LED_OFF: case BU_C_STOP: bu_off(&s_b, t); hal_bu_all_low(); printf("all outputs low\n"); break;
     case BU_C_NTC: { int v[3] = {0, 0, 0}; static const uint8_t TS[3] = {0x70, 0x74, 0x6C}; static const char *const N[3] = {"BQ TS1 0.1C", "BQ TS3 0.1C", "BQ DFETOFF 0.1C"};

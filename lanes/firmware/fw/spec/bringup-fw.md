@@ -65,7 +65,7 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 - M5 fixed: step 14 judges the smallest B+ − LOAD+ seen during the 500 ms (samples every 20 ms during the burst; BQ PACK pin refreshes every 189 ms), and only when the burst ended at its cap. The pump-static window (< 0.1 V) is not implemented yet.
 - M3 fixed with pcb's method: the cells 2-4 rise check of rule 4, latched until POR; step 9 now runs on the simulator.
 - Re-review (2026-12-16): M1, M2, M4, M5 closed; one new MAJOR (COV trip accepted with OTP thresholds) fixed as above; two minors fixed (`bq reg2wrong` checks cooling before writing RAM; fresh B+ sample taken right before CONFIG_UPDATE, since the BQ stops measuring inside it, TRM §7.6). Third check: clean apart from that minor, now fixed.
-- Minors noted: no watchdog on GV14/relay/LED if the CPU hangs (pump stops by itself in ~100 ms ⚠️); `bq id`/RAM-trial flags survive a BQ reset while USB keeps the ESP32 up; `led on` doesn't send the black frame first.
+- Minors noted: an esp_timer backstop now drops every output 50 ms past its cap even if the console loop hangs (added 2026-12-16; the pump also stops by itself in ~100 ms ⚠️); `bq id`/RAM-trial flags survive a BQ reset while USB keeps the ESP32 up; `led on` doesn't send the black frame first.
 
 ## pcb's answers on the ⚠️ items (2026-12-16)
 - Blind SPI: sequence confirmed (bq76952.md §8, B11, E3); now waits 12 ms after SWAP_TO_SPI, and `bq id` proves it by reading 0x7695 (FAIL and stop otherwise).
