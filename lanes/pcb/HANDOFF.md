@@ -220,3 +220,4 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - 16 Dec ~09:55 UTC: NextPCB EQP046321 (joycelin, msg 1a27dd0160054f60, cc Gretchen) on P-E115379ASA17: rails V-score (order) vs snap-off (our note). Draft gretchen9.txt Option 2; on Send NextPCB reply to 1a27dd0160054f60 to Gretchen cc joycelin. Clara 07:07 proceeding (BMS). Zep 06:54 'No problem'.
 - 16 Dec ~14:00 UTC: Chris signed PCBWay in (tab closed, ops told). NextPCB still signed out.
 - 16 Dec ~14:20 UTC: NextPCB signed in (Chris). EQ answers go on the EQ page (nextpcb.com/order/eqDetail from the EQ email's Reply link) with Chris-approved text; email only when signed out. EQP046321 answered on page; T-AA12 EQ shows no pending action.
+- 16 Dec ~15:00 UTC (ops WORK NOW): harness route report lanes/pcb/reports/harness-route.md/.pdf (model.md format), chart by reports/harness_route.py; posted on PCB-30, state you. Sent to Chris.
