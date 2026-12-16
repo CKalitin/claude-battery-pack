@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-30 harnesses: rev V sheets built (WAGO C16, C18 NTC, maker values); fresh review running; then NextPCB 1- and 2-set quote via tool
+Current task: PCB-30: rev V reviewed and fixed (085541c0); helper submitting NextPCB 1- and 2-set quote requests
 Blockers: Chris: Send both (Zep/Liam harness sponsorship asks, PCB-30); NextPCB: LED EQ release
 Next step: cable sheet rev (WAGO C16, maker crimp values, PV1 solder, TEWA NTC J9) in make_sheets.py, then 2-set quotes; Chris share <= $500
 
