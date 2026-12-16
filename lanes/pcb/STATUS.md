@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: PCB-22: LED and flex paid at NextPCB (DFA answer sent); BMS at PCBWay $371.50, waiting on Liam for how $200 applies
-Blockers: Liam (PCBWay): how the $200 applies; NextPCB: DFA acknowledgement
+Blockers: Chris: Send NextPCB (REV.A1 LED pin reply, draft on PCB-22; LED assembly on hold); Liam: how the $200 applies
 Next step: on Liam reply, post exact BMS amount for Chris to pay; watch NextPCB for more DFA questions; harness comparison when PCBWay quotes
 
 Idle-ok: usage wind-down (ops, 16 Dec) until weekly reset ~16:00 UTC; waiting on Liam (PCBWay) and NextPCB replies
