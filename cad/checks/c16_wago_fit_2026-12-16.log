@@ -1,0 +1,43 @@
+flex tail: riser needs 112.2 mm, outline has 114.8 mm, short by -2.6 OK (negative = slack)
+build done 43 s
+1468 placements within tail reach, grid 8 mm
+  0/1468  45 s  ok so far 0
+  100/1468  504 s  ok so far 0
+  200/1468  916 s  ok so far 0
+    OK (118, 60, 304) along x lying: mains gap inf to , reach 38
+    OK (118, 60, 304) along y standing: mains gap 7.0 to nut_strap_top, reach 38
+    OK (118, 60, 312) along x standing: mains gap inf to , reach 38
+    OK (118, 60, 312) along x lying: mains gap 7.7 to bms_pcb, reach 38
+    OK (118, 60, 312) along y standing: mains gap 6.1 to bms_pcb, reach 38
+    OK (118, 60, 320) along x standing: mains gap inf to , reach 39
+    OK (118, 60, 320) along y standing: mains gap 6.1 to bms_pcb, reach 39
+  300/1468  1388 s  ok so far 7
+    OK (118, 68, 304) along x lying: mains gap inf to , reach 44
+    OK (118, 68, 304) along y standing: mains gap inf to , reach 44
+    OK (118, 68, 304) along y lying: mains gap inf to , reach 44
+    OK (118, 68, 312) along x standing: mains gap inf to , reach 43
+    OK (118, 68, 312) along x lying: mains gap inf to , reach 43
+    OK (118, 68, 312) along y standing: mains gap inf to , reach 43
+    OK (118, 68, 312) along y lying: mains gap inf to , reach 43
+    OK (118, 68, 320) along x standing: mains gap inf to , reach 44
+    OK (118, 68, 320) along x lying: mains gap inf to , reach 44
+    OK (118, 68, 320) along y standing: mains gap inf to , reach 44
+    OK (118, 68, 320) along y lying: mains gap inf to , reach 44
+    OK (126, 4, 320) along y standing: mains gap 6.8 to w_h2_bplus_a, reach 40
+    OK (126, 12, 320) along y standing: mains gap 6.8 to w_h2_bplus_a, reach 34
+    OK (126, 20, 320) along y standing: mains gap 7.2 to w_h2_bplus_a, reach 29
+    OK (126, 20, 328) along y lying: mains gap 7.2 to w_h2_bplus_a, reach 32
+  400/1468  1714 s  ok so far 22
+    OK (126, 28, 320) along y standing: mains gap 12.2 to w_h2_bplus_a, reach 25
+    OK (126, 36, 320) along y standing: mains gap 19.2 to w_h2_bplus_a, reach 23
+    OK (126, 44, 320) along y standing: mains gap inf to , reach 25
+    OK (126, 52, 320) along y standing: mains gap inf to , reach 28
+    OK (126, 60, 288) along x standing: mains gap inf to , reach 39
+    OK (126, 60, 288) along x lying: mains gap inf to , reach 39
+    OK (126, 60, 296) along x lying: mains gap inf to , reach 35
+    OK (126, 60, 296) along y lying: mains gap 6.6 to nut_strap_top, reach 35
+    OK (126, 60, 304) along y standing: mains gap 7.0 to nut_strap_top, reach 33
+    OK (126, 60, 312) along y standing: mains gap inf to , reach 32
+  500/1468  2187 s  ok so far 32
+    OK (126, 60, 320) along y standing: mains gap inf to , reach 33
+    OK (126, 68, 288) along x standing: mains gap inf to , reach 45
