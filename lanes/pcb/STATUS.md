@@ -4,7 +4,7 @@ Current task: PCB-22: LED and flex paid at NextPCB; BMS to PCBWay (Liam ~$200 ac
 Blockers: PCBWay: BMS assembly audit (T-1P20, est. 16-17 Dec) and harness quote
 Next step: confirm NextPCB payment mail; on PCBWay BMS price, post BMS total on PCB-22 for Chris to pay, then send Liam the order number (draft first); harness comparison when PCBWay quotes
 
-Last result: 16 Dec 00:50 UTC checkpoint: nothing from Chris; mail checked 21:55 (nothing new); next mail check after Taylor shift starts (01:00 UTC)
+Last result: 16 Dec ~02:50 UTC: ListAgents shows no pcb helpers running (all mail checkers shut down); one-shot mail checks now use plain unnamed subagents
 Idle-ok: waiting on PCBWay (BMS audit est. 16-17 Dec, harness quote) and NextPCB payment confirmation
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
