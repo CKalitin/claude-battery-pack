@@ -18,8 +18,9 @@ st_code_t st_btn_fault(const st_report_t *r, const log_entry_t *e) {
     if (e && e->code < E_COUNT) return (st_code_t)e->code;
     return E_NONE;
 }
+void st_off_arm(st_off_t *o, uint32_t now) { if (!o->pending) { o->pending = true; o->t = now; } }
 st_off_act_t st_off_step(st_off_t *o, bool off_ev, bool active, uint32_t now) {
-    if (off_ev && !o->pending) { o->pending = true; o->t = now; }
+    if (off_ev) st_off_arm(o, now);
     if (!o->pending) return OFF_NONE;
     if (!active) { o->pending = false; return OFF_NOW; }                  /* core idle: every output off */
     if (now - o->t >= BTN_OFF_WAIT_MS) { o->pending = false; return OFF_DROPPED; }

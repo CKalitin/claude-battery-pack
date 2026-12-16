@@ -137,7 +137,8 @@ void app_main(void) {
         bool early = false; st_btn_ev_t ev = BTN_NONE;
         for (int i = 0; i < 100 && !early; i++) {                              /* 10 ms button poll; 100 ms BQ ping and ALERT poll between the 1 Hz checks; reads are CRC checked */
             vTaskDelay(pdMS_TO_TICKS(10) ? pdMS_TO_TICKS(10) : 1);
-            st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e != BTN_NONE) ev = e;
+            st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e == BTN_OFF) st_off_arm(&off, now_ms());   /* review M1: arm at once, before core_tick can take a close */
+            if (e != BTN_NONE && ev != BTN_OFF) ev = e;                       /* an off is never overwritten by a later press in the same second */
 #if CONFIG_BMS_CORE_BENCH
             core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending, (e == BTN_SHORT || e == BTN_OFF) && core_active());   /* no close while an off is pending (FW-2 B) */
 #endif

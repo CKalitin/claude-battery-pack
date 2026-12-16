@@ -23,6 +23,7 @@ st_btn_ev_t st_btn_step(st_btn_t *b, bool pressed, uint32_t now_ms);        /* e
 #define BTN_OFF_WAIT_MS 12000   /* > PC_BREAK_WAIT_MS 10 s (the core waits out > 400 A before opening) + 2 s for INV_OFF/OPENING */
 typedef struct { bool pending; uint32_t t; } st_off_t;
 typedef enum { OFF_NONE = 0, OFF_WAIT, OFF_NOW, OFF_DROPPED } st_off_act_t;
+void st_off_arm(st_off_t *o, uint32_t now_ms);   /* call the moment BTN_OFF fires (10 ms loop), so a close press in the same second is already blocked (review M1) */
 st_off_act_t st_off_step(st_off_t *o, bool off_ev, bool core_active, uint32_t now_ms);   /* call once per loop; OFF_NOW = do the SHUTDOWN now */
 st_code_t st_btn_fault(const st_report_t *r, const log_entry_t *newest);    /* what a short press shows: the latched fault, else the newest logged one, else E_NONE */
 #endif

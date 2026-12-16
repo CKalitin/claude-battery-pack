@@ -209,6 +209,7 @@ int main(void) {
       bad += st_off_step(&o, true, true, 50000) != OFF_WAIT;
       bad += st_off_step(&o, false, true, 50000 + BTN_OFF_WAIT_MS) != OFF_DROPPED;          /* never opened: dropped, no SHUTDOWN */
       bad += st_off_step(&o, false, false, 70000) != OFF_NONE;                              /* a later open does not shut down by itself */
+      { st_off_t a = {0}; st_off_arm(&a, 5); bad += !a.pending || st_off_step(&a, false, true, 100) != OFF_WAIT || st_off_step(&a, true, true, 5 + BTN_OFF_WAIT_MS) != OFF_DROPPED; n++; }   /* armed in the fast loop: a second off does not restart the 12 s */
       { st_off_t w = {0}; bad += st_off_step(&w, true, true, 0xFFFFF000u) != OFF_WAIT || st_off_step(&w, false, false, 0x10u) != OFF_NOW; n++; }   /* ms wrap */
       if (bad) { fails++; printf("FAIL off sequence: %d\n", bad); } }
     { int bad = 0; n += 4; st_report_t x; memset(&x, 0, sizeof x); log_entry_t e; memset(&e, 0, sizeof e); e.code = E_WELD;
