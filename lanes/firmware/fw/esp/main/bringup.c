@@ -98,10 +98,13 @@ static void cmd(const bu_line_t *l) {
         int c0 = -1;
         bu_res_t r = bu_otp_req(&s_b, &s_in, CONFIG_BMS_BRINGUP_OTP, wr ? l->otp_confirm : true, s_stack_mv, 0x80);   /* every gate except the check byte, before CONFIG_UPDATE */
         printf("B+ %d mV: %s\n", s_stack_mv, bu_res_name(r));
-        if (r != BU_OK || !hal_bu_cfg(true)) break;
+        if (r != BU_OK) break;
+        sample(); r = bu_otp_req(&s_b, &s_in, CONFIG_BMS_BRINGUP_OTP, wr ? l->otp_confirm : true, s_stack_mv, 0x80);   /* re-review m2: fresh B+ right before CONFIG_UPDATE */
+        if (r != BU_OK) { printf("B+ %d mV: %s\n", s_stack_mv, bu_res_name(r)); break; }
+        if (!hal_bu_cfg(true)) break;
         if (!ram_rows(false)) { printf("rows did not read back: no OTP\n"); hal_bu_cfg(false); break; }
         uint8_t d[1] = {0}; if (hal_bu_sub_read(0x00A0, d, 1)) c0 = d[0];
-        sample();                                                /* re-review m2: fresh B+ for the final gate */
+        /* B+ is the reading taken just before CONFIG_UPDATE: the BQ stops measuring inside it (TRM §7.6) */
         r = bu_otp_req(&s_b, &s_in, CONFIG_BMS_BRINGUP_OTP, wr ? l->otp_confirm : true, s_stack_mv, c0); printf("OTP_WR_CHECK byte 0 = 0x%02X: %s\n", c0 & 0xFF, bu_res_name(r));
         if (wr && r == BU_OK) { uint8_t res[1] = {0}; const bool ok = hal_bu_sub_read(0x00A1, res, 1); printf("OTP_WRITE: %s (0x%02X)\n", ok && (res[0] & 0x80) ? "OK" : "FAILED", res[0]); }
         hal_bu_cfg(false); if (wr) printf("power off >= 5 s, then bringup.md step 10\n"); break; }
