@@ -5,7 +5,7 @@ Blockers: Chris: Send NextPCB (LED rails Option 2 snap-off; LED board on hold; d
 Next step: watch mail for NextPCB DFA release and both shipping notices, post tracking on PCB-22; harness comparison when PCBWay quotes (PCB-30)
 
 Idle-ok: waiting on NextPCB DFA release and shipping notices; usage wind-down until weekly reset
-Last result: 16 Dec ~09:55 UTC: NextPCB EQ on LED rails (V-score vs snap-off, 07:45, msg 1a27dd0160054f60); draft gretchen9 (Option 2); Clara proceeding with BMS
+Last result: 16 Dec 12:50 UTC checkpoint: still waiting on Chris to Send NextPCB (LED rails); nothing else new
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
