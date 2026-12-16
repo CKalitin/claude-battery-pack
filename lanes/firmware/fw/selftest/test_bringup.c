@@ -11,7 +11,8 @@ int main(void) {
     T(bu_parse("in", &l) && l.c == BU_C_IN, "in"); T(bu_parse("  bq   id \r\n", &l) && l.c == BU_C_BQ_ID, "spaces");
     T(bu_parse("out gv14", &l) && l.c == BU_C_OUT && l.out == BU_GV14, "out gv14"); T(bu_parse("out rly", &l) && l.out == BU_RLY, "out rly");
     T(!bu_parse("out", &l) && !bu_parse("out q901", &l) && !bu_parse("", &l) && !bu_parse("in in", &l), "bad lines");
-    T(bu_parse("pre", &l) && l.out == BU_PRE, "pre"); T(!bu_parse("pre 5", &l), "pre takes no argument");
+    T(bu_parse("pre", &l) && l.out == BU_PRE && l.n == 0, "pre");
+    T(bu_parse("pre static", &l) && l.c == BU_C_PRE && l.out == BU_PRE && l.n == 1 && !bu_parse("pre stat", &l), "pre static"); T(!bu_parse("pre 5", &l), "pre takes no argument");
     T(bu_parse("otp write 9236", &l) && l.c == BU_C_OTP_WRITE && l.otp_confirm, "otp confirm");
     T(bu_parse("otp write yes", &l) && !l.otp_confirm, "otp wrong confirm"); T(!bu_parse("otp write", &l), "otp no confirm word");
     T(!bu_parse("otp write 9236 now", &l), "four words"); T(!bu_parse("averyveryverylongword", &l), "long word");

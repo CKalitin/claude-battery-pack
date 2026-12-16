@@ -23,6 +23,7 @@ bool bu_parse(const char *line, bu_line_t *l) {
     else if (one && eq(a, "test")) l->c = BU_C_TEST; else if (one && eq(a, "ac")) l->c = BU_C_AC; else if (one && eq(a, "shunt")) l->c = BU_C_SHUNT;
     else if (one && eq(a, "imd")) l->c = BU_C_IMD; else if (one && eq(a, "off")) l->c = BU_C_OFF; else if (one && eq(a, "stop")) l->c = BU_C_STOP;
     else if (one && eq(a, "pre")) { l->c = BU_C_PRE; l->out = BU_PRE; }
+    else if (two && eq(a, "pre") && eq(b, "static")) { l->c = BU_C_PRE; l->out = BU_PRE; l->n = 1; }   /* step 14: Q901 with the pump held static: LOAD+ must stay < 0.1 V */
     else if (two && eq(a, "bq") && eq(b, "id")) l->c = BU_C_BQ_ID; else if (two && eq(a, "bq") && eq(b, "ram")) l->c = BU_C_BQ_RAM;
     else if (two && eq(a, "bq") && eq(b, "st")) l->c = BU_C_BQ_ST; else if (two && eq(a, "bq") && eq(b, "reg2wrong")) l->c = BU_C_REG2WRONG;
     else if (two && eq(a, "otp") && eq(b, "check")) l->c = BU_C_OTP_CHECK;

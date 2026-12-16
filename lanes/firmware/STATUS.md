@@ -1,4 +1,4 @@
-Current task: bring-up console done; pcb's 3 answers folded (inverter-remote polarity bug fixed end to end, reviewed clean). Mutation run 11 (core) still running
+Current task: bench-free firmware: bring-up console complete (with pcb); next plan phase 8 (OTA with rollback, HTTP auth) and calcs for Chris's open firmware questions (auto-off time)
 Blockers: none
-Next step: read mutation run 11; tell pcb the polarity fix; bench-free items: step-14 pump-static window, bring-up output watchdog
-Last result: INV polarity: h_inv, V1, bring-up inv and the sim all match hardware (review clean; selftest 184/0, core 198/0, fuzz 6 M clean); FULLACCESS check in bq id (88/0); 3 builds clean
+Next step: auto-off calc (idle draw vs days) for plan question 4; then phase 8 OTA/rollback design
+Last result: mutation run 11: 78 core mutants all killed (1 survivor closed with a direct test, 199/0); bring-up `pre static` (step 14 pump-static), output backstop timer; 89/0, builds clean

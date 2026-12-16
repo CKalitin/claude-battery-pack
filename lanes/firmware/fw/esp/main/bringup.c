@@ -17,13 +17,14 @@ bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]);
 bool hal_pump_ms(int ms); bool hal_bq_alert(void); bool hal_bq_alarm_clear(uint16_t bits);
 bool hal_bu_blind_spi(void); bool hal_bu_sub_read(uint16_t sub, uint8_t *d, int n); bool hal_bu_sub_write2(uint16_t sub, uint16_t v); bool hal_bu_cfg(bool enter); bool hal_bu_key(uint16_t k);
 bool hal_bu_dm_write(uint16_t a, uint16_t v, uint8_t n); bool hal_bu_dm_read(uint16_t a, uint16_t *v); size_t hal_bu_rows(void); void hal_bu_row(size_t i, uint16_t *a, uint16_t *v, uint8_t *n);
-bool hal_bu_i16(uint8_t a, int *v); void hal_bu_out(int which, bool on); void hal_bu_all_low(void); int hal_bu_adc(int ch); uint8_t hal_bu_inputs(void);
+bool hal_bu_i16(uint8_t a, int *v); void hal_bu_out(int which, bool on); void hal_bu_all_low(void); void hal_bu_pre_static(void); int hal_bu_adc(int ch); uint8_t hal_bu_inputs(void);
 #ifndef CONFIG_BMS_BRINGUP_OTP
 #define CONFIG_BMS_BRINGUP_OTP 0
 #endif
 static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 static st_hal_t s_h; static bu_t s_b; static bu_in_t s_in; static int s_halt;   /* s_halt = step that stopped the run, 0 = none */
 static int s_stack_mv, s_load_mv;
+static int s_pre_gap = 1 << 30, s_pre_max = 0; static bool s_pre_static;   /* s_pre_max: highest LOAD+ seen in a static run */   /* s_pre_gap: smallest B+ - LOAD+ seen during the burst (review M5) */
 static esp_timer_handle_t s_wd;                              /* backstop (review minor): an esp_timer drops every output 50 ms past its cap even if this loop hangs */
 static void wd_fire(void *a) { (void)a; hal_bu_all_low(); }
 static void wd_arm(uint32_t cap_ms) { if (!s_wd) { const esp_timer_create_args_t c = {.callback = wd_fire, .name = "bu_wd"}; if (esp_timer_create(&c, &s_wd) != ESP_OK) return; }
@@ -132,7 +133,8 @@ static void cmd(const bu_line_t *l) {
         if (!gate()) break;
         const bu_res_t r = bu_out_req(&s_b, l->out, &s_in, now_ms());
         printf("%s: %s (cap %lu ms)\n", l->out == BU_PRE ? "Q901 + pump" : l->out == BU_GV14 ? "GV14_EN" : l->out == BU_RLY ? "CHG_RLY_EN" : "LED_EN", bu_res_name(r), (unsigned long)bu_cap_ms(l->out));
-        if (r == BU_OK) { wd_arm(bu_cap_ms(l->out)); hal_bu_out(l->out, true); }
+        if (r == BU_OK) { wd_arm(bu_cap_ms(l->out)); s_pre_static = l->c == BU_C_PRE && l->n == 1;
+                          if (s_pre_static) hal_bu_pre_static(); else hal_bu_out(l->out, true); }
         break; }
     case BU_C_LED_OFF: case BU_C_STOP: bu_off(&s_b, t); hal_bu_all_low(); printf("all outputs low\n"); break;
     case BU_C_NTC: { int v[3] = {0, 0, 0}; static const uint8_t TS[3] = {0x70, 0x74, 0x6C}; static const char *const N[3] = {"BQ TS1 0.1C", "BQ TS3 0.1C", "BQ DFETOFF 0.1C"};
@@ -150,8 +152,9 @@ static void cmd(const bu_line_t *l) {
     default: break;
     }
 }
-static int s_pre_gap = 1 << 30;                               /* smallest B+ - LOAD+ seen during the burst (review M5) */
+
 static void step_pre(uint32_t t0, uint32_t t) {               /* while Q901 runs: re-arm the pump every 40 ms; at the cap judge LOAD+ (step 14) */
+    if (s_pre_static) { if (s_in.sample_ok && s_load_mv > s_pre_max) s_pre_max = s_load_mv; return; }   /* static pump: no re-arm */
     static uint32_t last; if (t - last >= 40) { last = t; hal_pump_ms(45); }
     if (s_in.sample_ok && s_stack_mv - s_load_mv < s_pre_gap) s_pre_gap = s_stack_mv - s_load_mv;
     (void)t0;                                                /* ⚠️ LOAD+ is the BQ PACK-pin reading (189 ms refresh): the step-14 verdict uses the last 100 ms sample */
@@ -173,8 +176,8 @@ void bringup_main(void) {
         if (on == BU_PRE) step_pre(on_t, t);
         if (was != BU_NONE && on == BU_NONE) {
             hal_bu_all_low(); printf("%s off (%s)\n", was == BU_PRE ? "Q901 + pump" : "output", t - on_t >= bu_cap_ms(was) ? "cap" : "cells, ALERT or no sample");
-            if (was == BU_PRE && t - on_t >= bu_cap_ms(was)) judge(14, "LOAD+ below B+ at 500 ms mV", s_pre_gap);   /* reached B+ - 1 V at any 100 ms sample inside the 500 ms (BQ PACK pin: 189 ms refresh) */
-            if (was == BU_PRE) s_pre_gap = 1 << 30;
+            if (was == BU_PRE && t - on_t >= bu_cap_ms(was)) { if (s_pre_static) judge(14, "LOAD+ pump static mV", s_pre_max); else judge(14, "LOAD+ below B+ at 500 ms mV", s_pre_gap); }   /* reached B+ - 1 V at any 100 ms sample inside the 500 ms (BQ PACK pin: 189 ms refresh) */
+            if (was == BU_PRE) { s_pre_gap = 1 << 30; s_pre_max = 0; s_pre_static = false; }
         }
         was = on; vTaskDelay(1);
     }

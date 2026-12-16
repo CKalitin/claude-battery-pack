@@ -287,6 +287,10 @@ void hal_bu_out(int which, bool on) {                       /* 0 none, 1 PRE (Q9
     if (which == 3) gpio_set_level(P_CHG_RLY, on);
     if (which == 4) gpio_set_level(P_LED_EN, on);
 }
+void hal_bu_pre_static(void) {                              /* step 14: PRE_EN1 on, pump pin held high (no switching): Q901 must not conduct */
+    gpio_set_level(P_PRE_EN1, 1); const rmt_symbol_word_t s = {.level0 = 1, .duration0 = 10, .level1 = 1, .duration1 = 10}; const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.eot_level = 1}};
+    rmt_transmit(s_pump, s_copy, &s, sizeof s, &t);
+}
 void hal_bu_all_low(void) { const int p[] = {P_GV14_EN, P_CHG_RLY, P_PRE_EN1, P_LED_EN, P_INV_SET, P_INV_RESET}; for (size_t i = 0; i < sizeof p / sizeof *p; i++) gpio_set_level(p[i], 0);
                             rmt_disable(s_pump); rmt_enable(s_pump); gpio_set_level(P_PRE_PUMP, 0); }
 int hal_bu_adc(int ch) { return adc_mv(ch); }
