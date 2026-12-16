@@ -48,6 +48,7 @@ static void judge(int step, const char *what, int v) {
 }
 static bool ram_rows(bool print) {                           /* inside CONFIG_UPDATE: write every §7.3 row in order (Vcell Mode first), then read each back */
     bool all = true;
+    all = hal_bu_dm_write(0x9236, 0xED, 1) && all;                      /* review M4: bringup.md step 8 / bq76952.md §7.3: REG12 Config 0xED first, then 0xFD (the table row) */
     for (size_t i = 0; i < hal_bu_rows(); i++) { uint16_t a, v, r = 0; uint8_t n; hal_bu_row(i, &a, &v, &n); const bool w = hal_bu_dm_write(a, v, n); all = all && w; (void)r; }
     for (size_t i = 0; i < hal_bu_rows(); i++) {
         uint16_t a, v, r = 0; uint8_t n; hal_bu_row(i, &a, &v, &n); const bool ok = hal_bu_dm_read(a, &r) && r == v; all = all && ok;
@@ -55,8 +56,10 @@ static bool ram_rows(bool print) {                           /* inside CONFIG_UP
     }
     return all;
 }
+static bool quick(bu_cmd_t c) { return c == BU_C_STOP || c == BU_C_LED_OFF || c == BU_C_IN || c == BU_C_ADC || c == BU_C_RD || c == BU_C_BQ_ST || c == BU_C_AC || c == BU_C_IMD; }
 static void cmd(const bu_line_t *l) {
     const uint32_t t = now_ms();
+    if (s_b.on != BU_NONE && !quick(l->c)) { printf("refused: an output is on (cap %lu ms); `stop` first. Only in, adc, rd, bq st, ac, imd run meanwhile\n", (unsigned long)bu_cap_ms(s_b.on)); return; }   /* review M1: nothing that blocks may run while a cap is being enforced */
     switch (l->c) {
     case BU_C_IN: { const uint8_t i = hal_bu_inputs(); printf("SNS_GV14 %d SNS_RLY %d LED_FLT_N %d INV_STATE %d GV14_EN_RB %d button %d\n", !!(i & IN_SNS_GV14), !!(i & IN_SNS_RLY),
                      !!(i & IN_LED_FLT_N), !!(i & IN_INV_STATE), !!(i & IN_GV14_EN_RB), s_h.button_held(s_h.ctx)); break; }
@@ -81,10 +84,13 @@ static void cmd(const bu_line_t *l) {
         r = bu_otp_req(&s_b, &s_in, CONFIG_BMS_BRINGUP_OTP, wr ? l->otp_confirm : true, s_stack_mv, c0); printf("OTP_WR_CHECK byte 0 = 0x%02X: %s\n", c0 & 0xFF, bu_res_name(r));
         if (wr && r == BU_OK) { uint8_t res[1] = {0}; const bool ok = hal_bu_sub_read(0x00A1, res, 1); printf("OTP_WRITE: %s (0x%02X)\n", ok && (res[0] & 0x80) ? "OK" : "FAILED", res[0]); }
         hal_bu_cfg(false); if (wr) printf("power off >= 5 s, then bringup.md step 10\n"); break; }
-    case BU_C_REG2WRONG: { if (!gate() || !hal_bu_cfg(true)) break; const bool w = hal_bu_dm_write(0x9236, 0x0D, 1); hal_bu_cfg(false);
+    case BU_C_REG2WRONG: { if (!gate() || !hal_bu_cfg(true)) break;   /* gate() also checks the halt */ const bool w = hal_bu_dm_write(0x9236, 0x0D, 1); hal_bu_cfg(false);
                            printf("REG12 Config 0x0D in RAM: %s; boot test (expect E_OTP_REG2, no pulse, no close):\n", w ? "written" : "FAILED"); }
         __attribute__((fallthrough));                        /* run the boot test */
-    case BU_C_TEST: { static st_report_t r; static char j[2048]; hal_bu_all_low(); bu_off(&s_b, t); st_boot(&s_h, &r); st_json(&r, j, sizeof j); printf("%s\n", j); break; }
+    case BU_C_TEST: { static st_report_t r; static char j[2048];
+                      if (l->c == BU_C_TEST && !gate()) break;                 /* review M2: halt, cells and ALERT as for any gated command (reg2wrong gated above) */
+                      const bu_res_t q = bu_out_req(&s_b, BU_PRE, &s_in, now_ms()); if (q != BU_OK) { printf("boot test refused: %s (it runs a precharge pulse)\n", bu_res_name(q)); break; }
+                      bu_off(&s_b, now_ms()); hal_bu_all_low(); st_boot(&s_h, &r); bu_off(&s_b, now_ms());   /* the self-test's own P-steps count as a precharge: 10 s cooling from its end */ st_json(&r, j, sizeof j); printf("%s\n", j); break; }
     case BU_C_REG2_ON: case BU_C_REG2_OFF: if (gate()) printf("REG2 %s: %s\n", l->c == BU_C_REG2_ON ? "on" : "off", s_h.reg2(s_h.ctx, l->c == BU_C_REG2_ON) ? "sent" : "FAILED"); break;
     case BU_C_OUT: case BU_C_PRE: case BU_C_LED_ON: {
         if (!gate()) break;
@@ -107,8 +113,10 @@ static void cmd(const bu_line_t *l) {
     default: break;
     }
 }
+static int s_pre_gap = 1 << 30;                               /* smallest B+ - LOAD+ seen during the burst (review M5) */
 static void step_pre(uint32_t t0, uint32_t t) {               /* while Q901 runs: re-arm the pump every 40 ms; at the cap judge LOAD+ (step 14) */
     static uint32_t last; if (t - last >= 40) { last = t; hal_pump_ms(45); }
+    if (s_in.sample_ok && s_stack_mv - s_load_mv < s_pre_gap) s_pre_gap = s_stack_mv - s_load_mv;
     (void)t0;                                                /* ⚠️ LOAD+ is the BQ PACK-pin reading (189 ms refresh): the step-14 verdict uses the last 100 ms sample */
 }
 void bringup_main(void) {
@@ -123,12 +131,13 @@ void bringup_main(void) {
             else if (k < (int)sizeof line - 1) line[k++] = (char)c;
         }
         const uint32_t t = now_ms();
-        if (t - t_s >= 100) { t_s = t; sample(); }
+        if (t - t_s >= (s_b.on == BU_PRE ? 20u : 100u)) { t_s = t; sample(); }   /* faster during precharge so the LOAD+ rise is caught */
         const uint32_t on_t = s_b.on_t; const bu_out_t on = bu_tick(&s_b, &s_in, t);   /* the only thing that keeps an output on */
         if (on == BU_PRE) step_pre(on_t, t);
         if (was != BU_NONE && on == BU_NONE) {
             hal_bu_all_low(); printf("%s off (%s)\n", was == BU_PRE ? "Q901 + pump" : "output", t - on_t >= bu_cap_ms(was) ? "cap" : "cells, ALERT or no sample");
-            if (was == BU_PRE) { judge(14, "LOAD+ below B+ at 500 ms mV", s_stack_mv - s_load_mv); }
+            if (was == BU_PRE && t - on_t >= bu_cap_ms(was)) judge(14, "LOAD+ below B+ at 500 ms mV", s_pre_gap);   /* reached B+ - 1 V at any 100 ms sample inside the 500 ms (BQ PACK pin: 189 ms refresh) */
+            if (was == BU_PRE) s_pre_gap = 1 << 30;
         }
         was = on; vTaskDelay(1);
     }

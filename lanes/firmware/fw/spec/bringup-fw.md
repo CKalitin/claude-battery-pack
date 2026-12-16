@@ -55,8 +55,16 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 `selftest/st_bringup.{h,c}`: command parsing, the cap table, rule 3 (one output), rule 4 (cell/stack/ALERT refusal) and rule 5's gate sequence as a pure state machine. The ESP glue (`esp/main/bringup.c`) only calls the HAL. Host tests check every refusal and every cap; mutants as for the rest of selftest.
 
 ## Status
-- Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **80 checks, 0 failures**; `mutate.py` 29 bring-up mutants, all killed.
+- Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **81 checks, 0 failures**; `mutate.py` 29 bring-up mutants, all killed.
 - ESP glue written (`esp/main/bringup.c` + bring-up HAL in `hal_esp.c`, Kconfig `BMS_BRINGUP`, `BMS_BRINGUP_OTP`): pio build SUCCESS with -Werror (bring-up + OTP 85.1 % flash; normal builds unchanged 83.5 / 85.2 %). Not run on hardware; independent review pending.
+
+## Review 1 (fresh reviewer, 2026-12-16): 0 blockers, 5 majors
+- M1 fixed: while an output is on only `stop` and quick reads run (`in adc rd bq st ac imd`); nothing that blocks can hold an output past its cap, and `inv`, `bq ram`, balancing can't start beside one.
+- M2 fixed: `test` and `bq reg2wrong` obey the halt and the cell/ALERT gate, and count as a precharge (10 s cooling from the end of the self-test).
+- M4 fixed: the RAM trial writes REG12 Config 0xED, then the table's 0xFD (bringup.md step 8).
+- M5 fixed: step 14 judges the smallest B+ − LOAD+ seen during the 500 ms (samples every 20 ms during the burst; BQ PACK pin refreshes every 189 ms), and only when the burst ended at its cap. The pump-static window (< 0.1 V) is not implemented yet.
+- M3 open, with pcb: TRM SLUUBY2B §10.1 says the BQ pauses balancing on the cell it is measuring, so the cell-1 drop may never show; and with J1 unplugged for the OTP write, cells float. Until pcb picks a method, every gated command is refused (fails safe).
+- Minors noted: no watchdog on GV14/relay/LED if the CPU hangs (pump stops by itself in ~100 ms ⚠️); `bq id`/RAM-trial flags survive a BQ reset while USB keeps the ESP32 up; `led on` doesn't send the black frame first.
 
 ## Open
 - ⚠️ 100 mV balancing-drop threshold: set from pcb's "drops a lot / < ~10 mV"; confirm on the first board.
