@@ -30,6 +30,7 @@ bool bu_parse(const char *line, bu_line_t *l) {
     else if (two && eq(a, "reg2") && eq(b, "on")) l->c = BU_C_REG2_ON; else if (two && eq(a, "reg2") && eq(b, "off")) l->c = BU_C_REG2_OFF;
     else if (two && eq(a, "led") && eq(b, "on")) { l->c = BU_C_LED_ON; l->out = BU_LED; } else if (two && eq(a, "led") && eq(b, "off")) l->c = BU_C_LED_OFF;
     else if (two && eq(a, "out") && eq(b, "gv14")) { l->c = BU_C_OUT; l->out = BU_GV14; } else if (two && eq(a, "out") && eq(b, "rly")) { l->c = BU_C_OUT; l->out = BU_RLY; }
+    else if (two && eq(a, "rd")) { char *e; long v = strtol(b, &e, 16); if (*e || v < 0 || v > 0xFFFF) return false; l->c = BU_C_RD; l->n = (int)v; }
     else if (two && eq(a, "inv")) { char *e; long n = strtol(b, &e, 10); if (*e) return false; l->c = BU_C_INV; l->n = bu_inv_n(n > 100000 ? 100000 : n < -1 ? -1 : (int)n); }
     return l->c != BU_C_BAD;
 }

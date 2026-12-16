@@ -56,7 +56,7 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 
 ## Status
 - Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **80 checks, 0 failures**; `mutate.py` 29 bring-up mutants, all killed.
-- ESP glue (`esp/main/bringup.c`, balancing drop, RAM-trial writer from the OTP table, console loop): next.
+- ESP glue written (`esp/main/bringup.c` + bring-up HAL in `hal_esp.c`, Kconfig `BMS_BRINGUP`, `BMS_BRINGUP_OTP`): pio build SUCCESS with -Werror (bring-up + OTP 85.1 % flash; normal builds unchanged 83.5 / 85.2 %). Not run on hardware; independent review pending.
 
 ## Open
 - ⚠️ 100 mV balancing-drop threshold: set from pcb's "drops a lot / < ~10 mV"; confirm on the first board.

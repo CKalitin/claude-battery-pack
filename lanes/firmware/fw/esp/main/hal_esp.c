@@ -246,3 +246,47 @@ bool hal_pump_ms(int ms) {                                   /* one burst of ms 
     rmt_symbol_word_t s = {.level0 = 1, .duration0 = RMT_HZ / PUMP_HZ / 2, .level1 = 0, .duration1 = RMT_HZ / PUMP_HZ / 2}; rmt_transmit_config_t t = {.loop_count = (int)(ms * PUMP_HZ / 1000)};
     return rmt_transmit(s_pump, s_copy, &s, sizeof s, &t) == ESP_OK;
 }
+
+/* ---- bring-up console (CONFIG_BMS_BRINGUP, fw/spec/bringup-fw.md): thin, unguarded BQ access; every gate is in ../selftest/st_bringup.c ---- */
+#if CONFIG_BMS_BRINGUP
+bool hal_bu_blind_spi(void) {                               /* bringup 7: MISO driven from REG1 needs SPI Configuration 0x923C = 0x60, written before MISO can be read back.
+                                                               ⚠️ sequence from bringup.md step 7 (CONFIG_UPDATE, 0x923C = 0x60, exit, SWAP_TO_SPI 0x7C35): pcb to confirm against the TRM */
+    uint8_t rx[3]; static const uint8_t W[][2] = {{0x3E, 0x90}, {0x3F, 0x00}, {0x3E, 0x3C}, {0x3F, 0x92}, {0x40, 0x60}, {0x60, (uint8_t)~(uint8_t)(0x3C + 0x92 + 0x60)}, {0x61, 5},
+                                                  {0x3E, 0x92}, {0x3F, 0x00}, {0x3E, 0x35}, {0x3F, 0x7C}};
+    for (size_t i = 0; i < sizeof W / sizeof *W; i++) {
+        if (!xfer(0x80 | W[i][0], W[i][1], rx) || !xfer(0x80 | W[i][0], W[i][1], rx)) return false;
+        vTaskDelay(pdMS_TO_TICKS(i == 1 || i == 8 ? 10 : 2) ? pdMS_TO_TICKS(i == 1 || i == 8 ? 10 : 2) : 1);   /* SET/EXIT_CFGUPDATE need time */
+    }
+    return true;
+}
+bool hal_bu_sub_read(uint16_t sub, uint8_t *d, int n) {     /* subcommand with a data answer (e.g. DEVICE_NUMBER 0x0001, OTP_WR_CHECK 0x00A0, OTP_WRITE 0x00A1) */
+    uint8_t e, f; if (!bq_sub(sub)) return false;
+    vTaskDelay(pdMS_TO_TICKS(sub == 0x00A1 ? 200 : 2) ? pdMS_TO_TICKS(sub == 0x00A1 ? 200 : 2) : 1);   /* ⚠️ OTP_WRITE time: TRM to check; 200 ms margin */
+    if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != sub) return false;   /* still busy, or stale */
+    for (int i = 0; i < n; i++) if (!bq_rd((uint8_t)(0x40 + i), &d[i])) return false;
+    return true;
+}
+bool hal_bu_sub_write2(uint16_t sub, uint16_t v) {          /* subcommand with 2 data bytes, e.g. CB_ACTIVE_CELLS 0x0083 ⚠️ TRM page to cite */
+    const uint8_t lo = (uint8_t)v, hi = (uint8_t)(v >> 8);
+    return bq_sub(sub) && bq_wr(0x40, lo) && bq_wr(0x41, hi) && bq_wr(0x60, (uint8_t)~(uint8_t)((sub & 0xFF) + (sub >> 8) + lo + hi)) && bq_wr(0x61, 6);
+}
+bool hal_bu_cfg(bool enter) { return bq_cfg(enter); }
+bool hal_bu_dm_write(uint16_t a, uint16_t v, uint8_t n) {   /* one §7.3 row, 1 or 2 bytes, inside CONFIG_UPDATE */
+    if (n == 1) return bq_dm_write(a, (uint8_t)v);
+    return hal_bu_sub_write2(a, v);                          /* same frame layout as a 2-byte subcommand write */
+}
+bool hal_bu_dm_read(uint16_t a, uint16_t *v) { return bq_dm_read(a, v); }
+size_t hal_bu_rows(void) { return sizeof OTP / sizeof *OTP; }
+void hal_bu_row(size_t i, uint16_t *a, uint16_t *v, uint8_t *n) { *a = OTP[i].a; *v = OTP[i].v; *n = OTP[i].n; }
+bool hal_bu_i16(uint8_t a, int *v) { return bq_i16(a, v); }
+void hal_bu_out(int which, bool on) {                       /* 0 none, 1 PRE (Q901 + pump), 2 GV14_EN, 3 CHG_RLY_EN, 4 LED_EN: the console calls this only as st_bringup allows */
+    if (which == 1) { gpio_set_level(P_PRE_EN1, on); if (on) hal_pump_ms(45); else { rmt_disable(s_pump); rmt_enable(s_pump); gpio_set_level(P_PRE_PUMP, 0); } }
+    if (which == 2) gpio_set_level(P_GV14_EN, on);
+    if (which == 3) gpio_set_level(P_CHG_RLY, on);
+    if (which == 4) gpio_set_level(P_LED_EN, on);
+}
+void hal_bu_all_low(void) { const int p[] = {P_GV14_EN, P_CHG_RLY, P_PRE_EN1, P_LED_EN, P_INV_SET, P_INV_RESET}; for (size_t i = 0; i < sizeof p / sizeof *p; i++) gpio_set_level(p[i], 0);
+                            rmt_disable(s_pump); rmt_enable(s_pump); gpio_set_level(P_PRE_PUMP, 0); }
+int hal_bu_adc(int ch) { return adc_mv(ch); }
+uint8_t hal_bu_inputs(void) { return inputs_raw(); }
+#endif

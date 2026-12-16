@@ -17,6 +17,7 @@ int main(void) {
     T(!bu_parse("otp write 9236 now", &l), "four words"); T(!bu_parse("averyveryverylongword", &l), "long word");
     T(bu_parse("inv 20", &l) && l.n == 20 && bu_parse("inv 99999", &l) && l.n == 1000 && bu_parse("inv -5", &l) && l.n == 1 && !bu_parse("inv 2x", &l), "inv n");
     T(bu_parse("led on", &l) && l.out == BU_LED && bu_parse("led off", &l) && l.out == BU_NONE, "led");
+    T(bu_parse("rd 9236", &l) && l.c == BU_C_RD && l.n == 0x9236 && bu_parse("rd 0x923C", &l) && l.n == 0x923C && !bu_parse("rd 10000", &l) && !bu_parse("rd zz", &l) && !bu_parse("rd", &l), "rd hex");
     T(bu_parse("stop", &l) && l.c == BU_C_STOP && bu_parse("reg2 off", &l) && l.c == BU_C_REG2_OFF, "stop, reg2");
     /* rule 4 */
     T(bu_safe(&in) == BU_OK, "simulator ok");

@@ -24,7 +24,7 @@ typedef enum { BU_OK = 0, BU_REF_NOSAMPLE, BU_REF_ALERT, BU_REF_CELLS, BU_REF_BU
                BU_REF_BUILD, BU_REF_NO_ID, BU_REF_NO_RAM, BU_REF_CONFIRM, BU_REF_BPLUS, BU_REF_CHECK, BU_REF_STIFF, BU_RES_N } bu_res_t;
 typedef enum { BU_C_BAD = 0, BU_C_IN, BU_C_ADC, BU_C_BQ_ID, BU_C_BQ_RAM, BU_C_BQ_ST, BU_C_OTP_CHECK, BU_C_OTP_WRITE, BU_C_REG2WRONG,
                BU_C_REG2_ON, BU_C_REG2_OFF, BU_C_OUT, BU_C_PRE, BU_C_LED_ON, BU_C_LED_OFF, BU_C_NTC, BU_C_TEST, BU_C_AC, BU_C_INV,
-               BU_C_SHUNT, BU_C_IMD, BU_C_OFF, BU_C_STOP } bu_cmd_t;
+               BU_C_SHUNT, BU_C_IMD, BU_C_OFF, BU_C_STOP, BU_C_RD } bu_cmd_t;   /* rd <hex>: raw 16-bit BQ data-memory read (debug, pcb) */
 typedef struct { bu_cmd_t c; bu_out_t out; int n; bool otp_confirm; } bu_line_t;
 void bu_init(bu_t *b);
 bool bu_parse(const char *line, bu_line_t *l);                         /* false = unknown command (c = BU_C_BAD) */

@@ -119,7 +119,13 @@ static void boot_test(const st_hal_t *h, st_report_t *r, st_code_t *logged) {   
     s_mine.runs++;
 }
 
+#if CONFIG_BMS_BRINGUP
+void bringup_main(void);
+#endif
 void app_main(void) {
+#if CONFIG_BMS_BRINGUP
+    bringup_main();                                                            /* bring-up console build: never returns, no Wi-Fi, no core (fw/spec/bringup-fw.md) */
+#endif
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs();
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     st_code_t logged; boot_test(&h, &r, &logged);

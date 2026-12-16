@@ -18,6 +18,19 @@ config BMS_K1101_FITTED
     help
         Rev C boards ship with K1101 left off (PCB-19, Chris hand-fits it). With it off, the self-test must not drive
         INV_SET/RESET or run check V1, or V1 would latch E_INV and block the contactor. Turn this on after fitting K1101.
+config BMS_BRINGUP
+    bool "Bring-up console build (bringup.md steps 3-21; never the pack build)"
+    default n
+    help
+        Replaces the normal firmware with the USB-JTAG console of fw/spec/bringup-fw.md: typed commands per bringup.md step,
+        every output capped and refused when real cells are fitted. No Wi-Fi, no runtime core.
+config BMS_BRINGUP_OTP
+    bool "Bring-up build may write the BQ OTP (irreversible)"
+    depends on BMS_BRINGUP
+    default n
+    help
+        Only for bringup.md step 9. Even with this on, the write needs the device number, a full RAM trial, the typed
+        confirmation "otp write 9236", B+ 10-12 V, no cells fitted and OTP_WR_CHECK = 0x80, all in the same power-up.
 config BMS_CORE_BENCH
     bool "Runtime safety core drives the contactor (BENCH ONLY)"
     default n
