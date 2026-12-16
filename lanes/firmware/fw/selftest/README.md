@@ -106,7 +106,7 @@ The press that woke the board is ignored until released.
 `sdkconfig.defaults` carries the placeholder password `CHANGE-ME-bms-pw` ⚠️. Set the real one locally (`pio run -t menuconfig`, or edit the generated `sdkconfig.bms`, which is not in git); the firmware prints a warning at boot and `/status` reports `"ap_default_password":true` while the placeholder is in use. `/selftest` has no auth beyond WPA2.
 
 ### Counts
-`make && ./test_host`: **184 checks, 0 failures** (was 167; FW-2 B off sequence +17). `python3 mutate.py`: **118 mutants** (2026-12-16: +9 for the FW-2 B off sequence, all killed); the same 4 old survivors; one old mutant (`s.load_mv >= s.pack_mv - 2000`) no longer matches the code (NOT FOUND) ⚠️ re-point it.
+`make && ./test_host`: **184 checks, 0 failures** (was 167; FW-2 B off sequence +17). `python3 mutate.py`: **119 mutants** (2026-12-16: +9 for the FW-2 B off sequence, all killed; the stale 2 V LOAD+ mutant re-pointed to the 1 V P3 and weld thresholds, both killed); the same 4 old survivors.
 
 ### Open
 - ✓ Button meanings settled by Chris, FW-2 2026-12-03 "Decision: B" (wake, then press again). No override on the button. intent.md J8 (pcb) and v14 notes §9a (main-battery) updated to match.
