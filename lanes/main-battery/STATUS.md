@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: final CAD review follow-ups: WAGO sweep running, bought-bolt-length check run queued; docs fixed
+Current task: Chris MB-39: Blender renders of every view (queued after the bolt check run) and SCS order review (fresh subagent running)
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: read both runs; if clean, model the WAGOs at the best placement and re-check; post results on MB-39
+Next step: post SCS review answer on MB-39; renders PDF on MB-39 (~3-4 h of CPU); then the WAGO sweep again (stopped to free the slot)
 Last result: 2026-12-16 final check run all PASS (0 interferences, clearances 10.9/7.3/6.2 mm, assembly PASS); report MB-39; SB175 180BBS back in stock (DigiKey 40)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
