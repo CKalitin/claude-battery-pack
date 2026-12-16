@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: wound down for the usage limit (ops, 16 Dec); WAGO sweep job finishing on its own (CPU only)
+Current task: wound down for the usage limit (ops, 16 Dec); WAGO sweep crashed near the end, script fixed, rerun after the reset
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: after the weekly reset: read the WAGO sweep log, model the joints, full check run (also covers the new bumper sizes), fresh renders with 10 pt labels into MB-39
 Last result: 2026-12-16 latest renders PDF sent (MB-39); fresh renders of the current model follow after the WAGO sweep and check run

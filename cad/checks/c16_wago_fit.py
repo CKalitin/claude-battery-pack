@@ -48,8 +48,12 @@ def clash(c):
         sb = bbs[n]
         if cb.min.X >= sb.max.X or sb.min.X >= cb.max.X or cb.min.Y >= sb.max.Y or sb.min.Y >= cb.max.Y or cb.min.Z >= sb.max.Z or sb.min.Z >= cb.max.Z:
             continue
-        r = c & s
-        v = r.volume if r is not None else 0.0
+        try:
+            r = c & s
+            v = r.volume if r is not None else 0.0
+        except ValueError:                        # OCC null shape on a few spline wires (16 Dec crash at ~1,450/1,468): count as a clash
+            v = 1.0
+            print(f"    boolean failed with {n}: counted as clash", flush=True)
         if v > 0.01:
             hit.append(n)
     return hit
@@ -81,6 +85,8 @@ for i, (cx, cy, cz, along, stand) in enumerate(cands):
         continue
     d, n = mains_gap(c)
     res.append((d, cx, cy, cz, along, stand, reach, n))
+    if d >= 6.0:
+        print(f"    OK ({cx}, {cy}, {cz}) along {along} {'standing' if stand else 'lying'}: mains gap {d:.1f} to {n}, reach {reach:.0f}", flush=True)
 res.sort(key=lambda r: (-min(r[0], 12), r[6]))
 print(f"outlet tail exit {TAIL}; {len(res)} clash-free placements")
 for d, cx, cy, cz, along, stand, reach, n in res[:20]:
