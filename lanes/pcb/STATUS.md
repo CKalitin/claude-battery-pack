@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: PCB-30 harness route report posted (B: 2 vendor sets on new sheets ~$890); PCB-22 boards in production
-Blockers: Chris: pick harness route on PCB-30 (B recommended); NextPCB: LED EQ release
-Next step: on B or D: cable sheet rev (WAGO C16, maker crimp values, TEWA NTC on J9) then 2-set quotes from NextPCB and PCBWay; watch NextPCB EQ and shipping
+Blockers: Chris: Send both (Zep and Liam harness sponsorship asks, PCB-30); NextPCB: LED EQ release
+Next step: cable sheet rev (WAGO C16, maker crimp values, PV1 solder, TEWA NTC J9) in make_sheets.py, then 2-set quotes; Chris share <= $500
 
 Last result: 16 Dec ~15:00 UTC: harness route report (lanes/pcb/reports/harness-route.pdf) on PCB-30: A $2,163, B ~$888-1,138, D ~$633-763, C ~$277-302
 ## Vendor waits (no issue)
