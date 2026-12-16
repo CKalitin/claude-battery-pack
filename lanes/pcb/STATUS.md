@@ -4,7 +4,7 @@ Current task: PCB-30 waiting on Chris (which harness emails) and NextPCB (1- and
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
 Next step: lean mode per ops (budget) until midnight: on Chris's PCB-30 answer send the chosen emails; post NextPCB 1/2-set prices when Gretchen replies; LED20 dot in next LED rev
 
-Last result: 16 Dec: rev V quote zip lanes/pcb/cables/quote/harness-quote-V.zip (11 released cables, 15 checks pass), commit 4f361894
+Last result: 16 Dec: harness rev W (86fe01b0): C16 WAGO pair moved to main-battery's solid-fit spot, L/N tails 65; C18 removed (no J9 on the BMS board, B31); new chk_board; PCB-30 card reasked with rev W drafts
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).

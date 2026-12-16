@@ -229,3 +229,5 @@ Getting the three NextPCB orders payable for Chris, and keeping the issues true.
 - 17 Dec: firmware fixed INV_STATE polarity bug in shared HAL (h_inv true = RESET = inverter ON = pin high) after pcb's answer; bq id proves link (0x7695) and FULLACCESS with default keys; 12 ms after SWAP_TO_SPI. Bring-up console ready for hardware.
 - 17 Dec: PCB-30 reask: send Zep22/Liam21/Taylor3 (reviewed, fixed)? Taylor3 attaches harness-quote-V.zip (send via Gmail in Chrome if connector can't attach). LED20 dot: next LED rev must place a replacement pin-1 mark clear of the J1 peg (gen.py silk cleanup drops it).
 - 17 Dec (ops): harness-route report rebuilt to model 1.5 (one-set bar, $500 cap line), sent to writing for check; after its fixes re-post PDF on PCB-30.
+
+- 16 Dec evening: harness rev W (86fe01b0). C18 removed (BMS has no J9, Chris B31); NextPCB's rev V quote includes C18: leave that line out of the price table; any order uses rev W (C16 L/N tails 65). Drafts zep22/liam21 say eight assemblies; taylor3 attaches quote/harness-quote-W.zip. main-battery asked to drop P17 and re-check 65 mm tails; firmware confirmed the thermostat uses TH1301.
