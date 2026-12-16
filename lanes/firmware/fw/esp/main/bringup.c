@@ -14,7 +14,7 @@
 #include "st_bringup.h"
 st_hal_t hal_esp(void);
 bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]);
-bool hal_pump_ms(int ms); bool hal_bq_alert(void);
+bool hal_pump_ms(int ms); bool hal_bq_alert(void); bool hal_bq_alarm_clear(uint16_t bits);
 bool hal_bu_blind_spi(void); bool hal_bu_sub_read(uint16_t sub, uint8_t *d, int n); bool hal_bu_sub_write2(uint16_t sub, uint16_t v); bool hal_bu_cfg(bool enter);
 bool hal_bu_dm_write(uint16_t a, uint16_t v, uint8_t n); bool hal_bu_dm_read(uint16_t a, uint16_t *v); size_t hal_bu_rows(void); void hal_bu_row(size_t i, uint16_t *a, uint16_t *v, uint8_t *n);
 bool hal_bu_i16(uint8_t a, int *v); void hal_bu_out(int which, bool on); void hal_bu_all_low(void); int hal_bu_adc(int ch); uint8_t hal_bu_inputs(void);
@@ -28,17 +28,32 @@ static void sample(void) {                                   /* cells, stack (B+
     st_sample_t s; s_in.sample_ok = s_h.sample(s_h.ctx, &s);
     if (s_in.sample_ok) { for (int i = 0; i < 4; i++) s_in.cell_mv[i] = s.cell_mv[i]; s_in.stack_mv = s_stack_mv = s.pack_mv; s_load_mv = s.load_mv; }
     s_in.alert = hal_bq_alert();                               /* ALERT pin low */
+    int bs = 0; if (s_b.sim_ok && hal_bu_i16(0x12, &bs) && (bs & 0x08)) { bu_sim_clear(&s_b); printf("BQ reset seen (POR): simulator check, device number and RAM trial again\n"); }   /* Battery Status bit 3 POR */
 }
-static int bal_drop(void) {                                  /* pcb 2026-12-16: balance cell 1 ~1 s; the 1 kΩ simulator drops a lot, a real cell < ~10 mV */
-    int a = 0, b = 0;
-    if (!hal_bu_i16(0x14, &a) || !hal_bu_sub_write2(0x0083, 0x0001)) { hal_bu_sub_write2(0x0083, 0); return -1; }   /* CB_ACTIVE_CELLS ⚠️ TRM page */
-    vTaskDelay(pdMS_TO_TICKS(1000)); const bool ok = hal_bu_i16(0x14, &b); hal_bu_sub_write2(0x0083, 0);
-    return ok ? a - b : -1;                                  /* ⚠️ pcb: confirm the BQ does not pause balancing during the cell-1 conversion */
+static void rise_check(void) {                             /* pcb 2026-12-16 (review M3): balance cell 1, cells 2-4 must each rise >= 0.5 V within 2 s behind the
+                                                               4 × 1 kΩ simulator (real cells < 10 mV). Run before the RAM trial (BQ default COV 4.35 V, TRM 0x9278 = 86 × 50.6 mV);
+                                                               after it, a COV trip during the check proves a ~1 kΩ source. Latched until a BQ reset (POR). */
+    static const uint8_t C[3] = {0x16, 0x18, 0x32}; int a[3], r[3] = {-1, -1, -1}; bool cov = false, base = true;
+    for (int i = 0; i < 3; i++) base = hal_bu_i16(C[i], &a[i]) && base;
+    if (base && hal_bu_sub_write2(0x0083, 0x0001)) {          /* CB_ACTIVE_CELLS: cell 1 (TRM p.85: up to ~1 s to act) */
+        for (int k = 0; k < 20; k++) {
+            vTaskDelay(pdMS_TO_TICKS(100)); bool all = true; uint16_t al; uint8_t ss[3] = {0};
+            for (int i = 0; i < 3; i++) { int v; if (hal_bu_i16(C[i], &v)) r[i] = v - a[i]; if (r[i] < BU_SIM_RISE_MV) all = false; }
+            if (hal_bq_alarm_read(&al, ss) && (ss[0] & 0x08)) cov = true;   /* Safety Status A bit 3 = COV (TRM table 5-2) */
+            if (all || cov) break;
+        }
+    }
+    hal_bu_sub_write2(0x0083, 0x0000);                       /* balancing off whatever happened */
+    if (cov) hal_bq_alarm_clear(0xFFFF);                     /* pcb: count it as the simulator, clear and carry on (COV recovers once balancing stops) */
+    bu_sim_mark(&s_b, r, cov);
+    if (s_b.sim_ok) { hal_bu_cfg(true); hal_bu_cfg(false); }  /* clears Battery Status POR (TRM 12.2.16), so a later POR means the BQ reset */
+    printf("simulator check: cells 2-4 rose %d %d %d mV%s: %s\n", r[0], r[1], r[2], cov ? " (COV tripped)" : "", s_b.sim_ok ? "simulator, latched until a BQ reset" : "NOT proven: refused");
 }
 static bool gate(void) {                                     /* rule 4 with a fresh drop; prints the reason */
     if (s_halt) { printf("refused: halted after a FAIL in step %d; reset to continue\n", s_halt); return false; }
-    sample(); s_in.bal_drop_mv = bal_drop(); const bu_res_t r = bu_safe(&s_in);
-    printf("cells %d %d %d %d mV, stack %d mV, balancing drop %d mV: %s\n", s_in.cell_mv[0], s_in.cell_mv[1], s_in.cell_mv[2], s_in.cell_mv[3], s_in.stack_mv, s_in.bal_drop_mv, bu_res_name(r));
+    sample(); if (!s_b.sim_ok && bu_safe(&s_in) == BU_OK) rise_check();
+    sample(); const bu_res_t r = bu_gate(&s_b, &s_in);
+    printf("cells %d %d %d %d mV, stack %d mV: %s\n", s_in.cell_mv[0], s_in.cell_mv[1], s_in.cell_mv[2], s_in.cell_mv[3], s_in.stack_mv, bu_res_name(r));
     return r == BU_OK;
 }
 static void judge(int step, const char *what, int v) {
@@ -75,9 +90,10 @@ static void cmd(const bu_line_t *l) {
                        printf("%s alarm 0x%04X safety A 0x%02X B 0x%02X C 0x%02X FET status 0x%02X\n", ok ? "" : "(read failed)", al, ss[0], ss[1], ss[2], fet & 0xFF); break; }
     case BU_C_OTP_CHECK: case BU_C_OTP_WRITE: {
         const bool wr = l->c == BU_C_OTP_WRITE; if (s_halt) { printf("refused: halted\n"); break; }
-        sample(); s_in.bal_drop_mv = bal_drop(); int c0 = -1;
+        sample(); if (!s_b.sim_ok) rise_check();
+        int c0 = -1;
         bu_res_t r = bu_otp_req(&s_b, &s_in, CONFIG_BMS_BRINGUP_OTP, wr ? l->otp_confirm : true, s_stack_mv, 0x80);   /* every gate except the check byte, before CONFIG_UPDATE */
-        printf("B+ %d mV, balancing drop %d mV: %s\n", s_stack_mv, s_in.bal_drop_mv, bu_res_name(r));
+        printf("B+ %d mV: %s\n", s_stack_mv, bu_res_name(r));
         if (r != BU_OK || !hal_bu_cfg(true)) break;
         if (!ram_rows(false)) { printf("rows did not read back: no OTP\n"); hal_bu_cfg(false); break; }
         uint8_t d[1] = {0}; if (hal_bu_sub_read(0x00A0, d, 1)) c0 = d[0];

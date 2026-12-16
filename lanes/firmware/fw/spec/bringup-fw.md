@@ -13,12 +13,12 @@ Plan phase 9: "one build per step, RAM trial before any OTP write, OTP writer ga
    | INV pulse | 20–50 ms per pulse | bringup 17 |
    | LED_EN | 10 s | 1 A test resistor (step 18) |
 3. **One output at a time**, except the pairs a step names (step 15: GV14_EN with DDSG; step 11: GV14_EN or CHG_RLY_EN with REG2 changes).
-4. **Not with cells.** Before every output, REG2 or OTP command the console balances cell 1 for about 1 s (CB_ACTIVE_CELLS) and measures how far cell 1 drops. Behind the 1 kΩ simulator it drops a lot; a real LFP cell moves < ~10 mV (pcb, 2026-12-16). A drop under 100 mV ⚠️, or no measurement, is refused. A voltage test alone can't tell them apart: the simulator reads 3.2 V per cell, the same as a resting LFP cell. Also refused: any cell > 3.7 V, stack > 14.0 V, ALERT low, no BQ sample. While an output runs, the voltage/ALERT checks repeat every 10 ms and drop it.
+4. **Not with cells.** Before the first output, REG2, RAM-trial, test or OTP command the console balances cell 1 and requires cells 2, 3 and 4 each to rise ≥ 0.5 V within 2 s (pcb, 2026-12-16, review M3). Behind the 4 × 1 kΩ simulator they rise about 1 V (12.8 V: 3.2 → 4.18 V; 11.3 V: → 3.69 V); real cells move < 10 mV. Cell 1's own drop can't be used: the BQ pauses balancing on the cell it is measuring (TRM SLUUBY2B §10.1). Run it before the RAM trial: the BQ default COV is 4.35 V (TRM 0x9278 default 86 × 50.6 mV), above 4.18 V. If our thresholds are loaded and COV trips during the check, that proves a ~1 kΩ source: it counts as the simulator, and the alarm is cleared. The result is latched until a BQ reset (Battery Status POR, bit 3), which also clears the device-number and RAM-trial results. Also refused: any cell > 3.7 V, stack > 14.0 V, ALERT low, no BQ sample; these repeat every 10 ms while an output runs and drop it.
 5. **OTP write only in a separate build** (`CONFIG_BMS_BRINGUP_OTP=y`), and only after, in the same power-up:
    - the device number read 0x7695 ⚠️ (step 7),
    - a RAM trial wrote and read back every row of bq76952.md §7.3 (step 8),
    - the operator types `otp write 9236` (the REG0/REG12 address, so it can't be typed by habit),
-   - B+ reads 10.0–12.0 V (§7.1) and the same balancing drop shows no cells fitted (pcb; ALERT is not checked here, since with cells off the BQ reports under-voltage),
+   - B+ reads 10.0–12.0 V (§7.1) with the 4 × 1 kΩ simulator on J1 (pcb changed step 9 on 2026-12-16), and the rise check of rule 4 has passed (ALERT is not checked here),
    - `OTP_WR_CHECK` byte 0 = 0x80.
    Any miss: refused with the reason. The write is irreversible (OTP bits only go 0 → 1).
 6. **Nothing runs on its own.** No command repeats, no auto-close, no Wi-Fi (radio off in this build).
@@ -55,7 +55,7 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 `selftest/st_bringup.{h,c}`: command parsing, the cap table, rule 3 (one output), rule 4 (cell/stack/ALERT refusal) and rule 5's gate sequence as a pure state machine. The ESP glue (`esp/main/bringup.c`) only calls the HAL. Host tests check every refusal and every cap; mutants as for the rest of selftest.
 
 ## Status
-- Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **81 checks, 0 failures**; `mutate.py` 29 bring-up mutants, all killed.
+- Portable core done: `selftest/st_bringup.{h,c}`, `make test_bringup` **84 checks, 0 failures**; `mutate.py` bring-up mutants all killed (155 in all, the same 4 old survivors).
 - ESP glue written (`esp/main/bringup.c` + bring-up HAL in `hal_esp.c`, Kconfig `BMS_BRINGUP`, `BMS_BRINGUP_OTP`): pio build SUCCESS with -Werror (bring-up + OTP 85.1 % flash; normal builds unchanged 83.5 / 85.2 %). Not run on hardware; independent review pending.
 
 ## Review 1 (fresh reviewer, 2026-12-16): 0 blockers, 5 majors
@@ -63,9 +63,9 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 - M2 fixed: `test` and `bq reg2wrong` obey the halt and the cell/ALERT gate, and count as a precharge (10 s cooling from the end of the self-test).
 - M4 fixed: the RAM trial writes REG12 Config 0xED, then the table's 0xFD (bringup.md step 8).
 - M5 fixed: step 14 judges the smallest B+ − LOAD+ seen during the 500 ms (samples every 20 ms during the burst; BQ PACK pin refreshes every 189 ms), and only when the burst ended at its cap. The pump-static window (< 0.1 V) is not implemented yet.
-- M3 open, with pcb: TRM SLUUBY2B §10.1 says the BQ pauses balancing on the cell it is measuring, so the cell-1 drop may never show; and with J1 unplugged for the OTP write, cells float. Until pcb picks a method, every gated command is refused (fails safe).
+- M3 fixed with pcb's method: the cells 2-4 rise check of rule 4, latched until POR; step 9 now runs on the simulator.
 - Minors noted: no watchdog on GV14/relay/LED if the CPU hangs (pump stops by itself in ~100 ms ⚠️); `bq id`/RAM-trial flags survive a BQ reset while USB keeps the ESP32 up; `led on` doesn't send the black frame first.
 
 ## Open
-- ⚠️ 100 mV balancing-drop threshold: set from pcb's "drops a lot / < ~10 mV"; confirm on the first board.
+- ⚠️ 0.5 V rise threshold and the 2 s window: pcb's numbers; confirm on the first board at step 8.
 - ⚠️ 0x7695 on the -04: pcb believes every BQ76952 variant reads it (not re-read in the TRM). On a mismatch the console prints the value and refuses.

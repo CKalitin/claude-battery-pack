@@ -4,7 +4,7 @@
 #include "st_bringup.h"
 static int n, fails;
 #define T(cond, what) do { n++; if (!(cond)) { fails++; printf("FAIL %s (line %d)\n", what, __LINE__); } } while (0)
-static bu_in_t sim(void) { bu_in_t i = {.sample_ok = true, .alert = false, .cell_mv = {3200, 3200, 3200, 3200}, .stack_mv = 12800, .bal_drop_mv = 800}; return i; }
+static bu_in_t sim(void) { bu_in_t i = {.sample_ok = true, .alert = false, .cell_mv = {3200, 3200, 3200, 3200}, .stack_mv = 12800}; return i; }
 int main(void) {
     bu_line_t l; bu_t b; bu_in_t in = sim();
     /* parse */
@@ -27,19 +27,26 @@ int main(void) {
     { bu_in_t x = in; x.stack_mv = 14001; T(bu_safe(&x) == BU_REF_CELLS, "stack over 14 V"); }
     { bu_in_t x = in; x.alert = true; T(bu_safe(&x) == BU_REF_ALERT, "ALERT"); }
     { bu_in_t x = in; x.sample_ok = false; T(bu_safe(&x) == BU_REF_NOSAMPLE, "no sample"); }
-    { bu_in_t x = in; x.bal_drop_mv = 8; T(bu_safe(&x) == BU_REF_STIFF, "real cell at 3.2 V: stiff, refused (pcb)"); }
-    { bu_in_t x = in; x.bal_drop_mv = -1; T(bu_safe(&x) == BU_REF_STIFF, "drop not measured: refused"); }
-    { bu_in_t x = in; x.bal_drop_mv = BU_BAL_DROP_MV; T(bu_safe(&x) == BU_OK, "drop edge"); x.bal_drop_mv = BU_BAL_DROP_MV - 1; T(bu_safe(&x) == BU_REF_STIFF, "drop edge - 1"); }
-    { bu_in_t x = in; x.bal_drop_mv = 2; T(bu_out_req(&(bu_t){0}, BU_GV14, &x, 5) == BU_REF_STIFF, "output refused on real cells"); }
+    { const int up[3] = {980, 980, 980}, real[3] = {8, 9, 7}, one[3] = {980, 980, 499}, unk[3] = {-1, 980, 980}; bu_t g; bu_init(&g);
+      T(bu_gate(&g, &in) == BU_REF_STIFF, "no rise check yet: refused");
+      bu_sim_mark(&g, real, false); T(bu_gate(&g, &in) == BU_REF_STIFF, "real cells: refused (pcb)");
+      bu_sim_mark(&g, one, false); T(bu_gate(&g, &in) == BU_REF_STIFF, "one cell short of 0.5 V: refused");
+      bu_sim_mark(&g, unk, false); T(bu_gate(&g, &in) == BU_REF_STIFF, "a cell not read: refused");
+      bu_sim_mark(&g, unk, true); T(bu_gate(&g, &in) == BU_OK, "COV tripped during the check: simulator (pcb)");
+      bu_sim_mark(&g, up, false); T(bu_gate(&g, &in) == BU_OK, "all three rose: simulator");
+      { const int edge[3] = {500, 500, 500}; bu_sim_mark(&g, edge, false); T(bu_gate(&g, &in) == BU_OK, "0.5 V edge"); }
+      { bu_in_t x = in; x.alert = true; T(bu_gate(&g, &x) == BU_REF_ALERT, "gate still checks ALERT"); }
+      g.id_ok = g.ram_ok = true; bu_sim_clear(&g); T(bu_gate(&g, &in) == BU_REF_STIFF && !g.id_ok && !g.ram_ok, "BQ reset clears the latch, id and RAM trial");
+      T(bu_out_req(&g, BU_GV14, &in, 5) == BU_REF_STIFF, "output refused until the check passes"); }
     /* rules 2 and 3 */
-    bu_init(&b); T(bu_tick(&b, &in, 0) == BU_NONE, "starts low");
+    const int RISE[3] = {980, 980, 980};
+    bu_init(&b); T(bu_tick(&b, &in, 0) == BU_NONE, "starts low"); bu_sim_mark(&b, RISE, false);
     T(bu_out_req(&b, BU_GV14, &in, 1000) == BU_OK && bu_tick(&b, &in, 1010) == BU_GV14, "gv14 on");
     T(bu_out_req(&b, BU_RLY, &in, 1020) == BU_REF_BUSY && bu_tick(&b, &in, 1030) == BU_GV14, "one at a time");
     T(bu_tick(&b, &in, 1000 + BU_CAP_GV14_MS - 10) == BU_GV14 && bu_tick(&b, &in, 1000 + BU_CAP_GV14_MS) == BU_NONE, "gv14 cap 5 s");
     T(bu_out_req(&b, BU_RLY, &in, 9000) == BU_OK, "free after the cap");
     { bu_in_t x = in; x.alert = true; T(bu_tick(&b, &x, 9010) == BU_NONE && b.on == BU_NONE, "ALERT drops it at once"); }
     { bu_in_t x = in; x.cell_mv[0] = 3900; T(bu_out_req(&b, BU_LED, &in, 9100) == BU_OK && bu_tick(&b, &x, 9110) == BU_NONE, "cells appear: dropped"); }
-    { bu_in_t x = in; x.bal_drop_mv = -1; T(bu_out_req(&b, BU_LED, &in, 9200) == BU_OK && bu_tick(&b, &x, 9210) == BU_LED, "tick does not need a fresh drop"); bu_off(&b, 9220); }
     T(bu_out_req(&b, BU_PRE, &in, 20000) == BU_OK && bu_tick(&b, &in, 20000 + BU_CAP_PRE_MS - 10) == BU_PRE && bu_tick(&b, &in, 20000 + BU_CAP_PRE_MS) == BU_NONE, "pre cap 500 ms");
     T(bu_out_req(&b, BU_PRE, &in, 20000 + BU_CAP_PRE_MS + BU_COOL_PRE_MS - 10) == BU_REF_COOL, "pre cooling");
     T(bu_out_req(&b, BU_PRE, &in, 20000 + BU_CAP_PRE_MS + BU_COOL_PRE_MS) == BU_OK, "pre after 10 s");
@@ -47,10 +54,10 @@ int main(void) {
     T(bu_out_req(&b, BU_NONE, &in, 50000) == BU_REF_BAD && bu_out_req(&b, BU_OUT_N, &in, 50000) == BU_REF_BAD, "bad output");
     { bu_in_t x = in; x.stack_mv = 15000; T(bu_out_req(&b, BU_LED, &x, 60000) == BU_REF_CELLS && b.on == BU_NONE, "refused with cells"); }
     T(bu_cap_ms(BU_LED) == BU_CAP_LED_MS && bu_cap_ms(BU_RLY) == BU_CAP_RLY_MS && bu_cap_ms(BU_NONE) == 0, "caps");
-    { bu_t w; bu_init(&w); T(bu_out_req(&w, BU_RLY, &in, 0xFFFFF000u) == BU_OK && bu_tick(&w, &in, 0x00000300u) == BU_RLY && bu_tick(&w, &in, 0xFFFFF000u + BU_CAP_RLY_MS) == BU_NONE, "ms wrap"); }
+    { bu_t w; bu_init(&w); bu_sim_mark(&w, RISE, false); T(bu_out_req(&w, BU_RLY, &in, 0xFFFFF000u) == BU_OK && bu_tick(&w, &in, 0x00000300u) == BU_RLY && bu_tick(&w, &in, 0xFFFFF000u + BU_CAP_RLY_MS) == BU_NONE, "ms wrap"); }
     /* rule 5: in order */
-    bu_in_t off = {.sample_ok = true, .alert = true, .cell_mv = {0, 10, 0, 11300}, .stack_mv = 11300, .bal_drop_mv = 800};   /* cells out: CUV, ALERT low */
-    bu_init(&b);
+    bu_in_t off = {.sample_ok = true, .alert = true, .cell_mv = {2825, 2825, 2825, 2825}, .stack_mv = 11300};   /* step 9 on the simulator at 11.3 V (pcb); ALERT not checked here */
+    bu_init(&b); bu_sim_mark(&b, RISE, false);
     T(bu_otp_req(&b, &off, false, true, 11300, 0x80) == BU_REF_BUILD, "not the OTP build");
     T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_NO_ID, "no id");
     bu_mark_id(&b, 0x7694); T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_NO_ID, "wrong id");
@@ -59,10 +66,10 @@ int main(void) {
     bu_mark_ram(&b, true); T(bu_otp_req(&b, &off, true, false, 11300, 0x80) == BU_REF_CONFIRM, "not confirmed");
     T(bu_otp_req(&b, &off, true, true, 9999, 0x80) == BU_REF_BPLUS && bu_otp_req(&b, &off, true, true, 12001, 0x80) == BU_REF_BPLUS, "B+ range");
     T(bu_otp_req(&b, &off, true, true, 10000, 0x80) == BU_OK && bu_otp_req(&b, &off, true, true, 12000, 0x80) == BU_OK, "B+ edges");
-    { bu_in_t x = off; x.bal_drop_mv = 5; T(bu_otp_req(&b, &x, true, true, 11300, 0x80) == BU_REF_STIFF, "cells connected (stiff)"); x.bal_drop_mv = -1; T(bu_otp_req(&b, &x, true, true, 11300, 0x80) == BU_REF_STIFF, "drop not measured"); }
     { bu_in_t x = off; x.sample_ok = false; T(bu_otp_req(&b, &x, true, true, 11300, 0x80) == BU_REF_NOSAMPLE, "no sample"); }
     T(bu_otp_req(&b, &off, true, true, 11300, 0x81) == BU_REF_CHECK && bu_otp_req(&b, &off, true, true, 11300, 0x00) == BU_REF_CHECK, "check byte");
     T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_OK, "all gates pass");
+    { bu_t g = b; g.sim_ok = false; T(bu_otp_req(&g, &off, true, true, 11300, 0x80) == BU_REF_STIFF, "OTP needs the rise check (pcb)"); }
     b.on = BU_LED; T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_BUSY, "not with an output on"); b.on = BU_NONE;
     bu_mark_id(&b, 0); T(bu_otp_req(&b, &off, true, true, 11300, 0x80) == BU_REF_NO_ID, "a later bad id read clears it");
     for (int r = 0; r < BU_RES_N; r++) T(bu_res_name((bu_res_t)r) && strlen(bu_res_name((bu_res_t)r)) > 1, "names");

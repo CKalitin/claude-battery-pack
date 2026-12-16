@@ -39,12 +39,17 @@ bu_res_t bu_safe(const bu_in_t *in) {
     if (in->alert) return BU_REF_ALERT;
     if (in->stack_mv > BU_STACK_FIT_MV) return BU_REF_CELLS;
     for (int i = 0; i < 4; i++) if (in->cell_mv[i] > BU_CELL_FIT_MV) return BU_REF_CELLS;
-    if (in->bal_drop_mv < BU_BAL_DROP_MV) return BU_REF_STIFF;          /* a stiff source behind cell 1 = real cells (or not measured) */
     return BU_OK;
 }
+bu_res_t bu_gate(const bu_t *b, const bu_in_t *in) { const bu_res_t s = bu_safe(in); return s != BU_OK ? s : b->sim_ok ? BU_OK : BU_REF_STIFF; }
+void bu_sim_mark(bu_t *b, const int r[3], bool cov) {
+    bool all = true; for (int i = 0; i < 3; i++) if (r[i] < BU_SIM_RISE_MV) all = false;
+    b->sim_ok = cov || all;
+}
+void bu_sim_clear(bu_t *b) { b->sim_ok = false; b->id_ok = false; b->ram_ok = false; }   /* a BQ reset also loses the RAM trial and the SPI setup */
 bu_res_t bu_out_req(bu_t *b, bu_out_t o, const bu_in_t *in, uint32_t now) {
     if (o <= BU_NONE || o >= BU_OUT_N) return BU_REF_BAD;
-    const bu_res_t s = bu_safe(in); if (s != BU_OK) return s;
+    const bu_res_t s = bu_gate(b, in); if (s != BU_OK) return s;
     if (b->on != BU_NONE) return BU_REF_BUSY;                             /* rule 3: one output at a time */
     if (o == BU_PRE && b->pre_used && now - b->pre_off_t < BU_COOL_PRE_MS) return BU_REF_COOL;
     b->on = o; b->on_t = now; return BU_OK;
@@ -55,8 +60,7 @@ void bu_off(bu_t *b, uint32_t now) {
 }
 bu_out_t bu_tick(bu_t *b, const bu_in_t *in, uint32_t now) {
     if (b->on == BU_NONE) return BU_NONE;
-    bu_in_t t = *in; t.bal_drop_mv = BU_BAL_DROP_MV;                      /* the drop is checked at the request; balancing is off while an output runs */
-    if (bu_safe(&t) != BU_OK || now - b->on_t >= bu_cap_ms(b->on)) bu_off(b, now);   /* cap reached, or cells/ALERT/no sample: everything low */
+    if (bu_safe(in) != BU_OK || now - b->on_t >= bu_cap_ms(b->on)) bu_off(b, now);   /* cap reached, or cells/ALERT/no sample: everything low */
     return b->on;
 }
 void bu_mark_id(bu_t *b, int device_no) { b->id_ok = device_no == BU_DEVICE_NO; }
@@ -69,14 +73,14 @@ bu_res_t bu_otp_req(const bu_t *b, const bu_in_t *in, bool otp_build, bool confi
     if (b->on != BU_NONE) return BU_REF_BUSY;
     if (!in->sample_ok) return BU_REF_NOSAMPLE;                            /* ALERT is not checked: with cells off the BQ reports CUV */
     if (bplus_mv < BU_OTP_BP_LO_MV || bplus_mv > BU_OTP_BP_HI_MV) return BU_REF_BPLUS;
-    if (in->bal_drop_mv < BU_BAL_DROP_MV) return BU_REF_STIFF;          /* pcb: cells off = the same balancing drop */
+    if (!b->sim_ok) return BU_REF_STIFF;                                   /* pcb: step 9 now runs on the 4 × 1 kΩ simulator, same rise check */
     if (check0 != 0x80) return BU_REF_CHECK;
     return BU_OK;
 }
 const char *bu_res_name(bu_res_t r) {
     static const char *const N[BU_RES_N] = {"ok", "no BQ sample", "ALERT is low", "cells fitted (simulator only)", "another output is on",
         "precharge cooling (10 s)", "bad output", "not the OTP build", "device number not read as 0x7695 this power-up",
-        "no full RAM trial this power-up", "type: otp write 9236", "B+ not 10-12 V", "OTP_WR_CHECK byte 0 not 0x80", "cell 1 did not drop with balancing: cells fitted?"};
+        "no full RAM trial this power-up", "type: otp write 9236", "B+ not 10-12 V", "OTP_WR_CHECK byte 0 not 0x80", "simulator not proven (cells 2-4 did not rise with cell 1 balanced; cells fitted?)"};
     return r < BU_RES_N ? N[r] : "?";
 }
 /* bringup.md (pcb, draft 2026-11-30) windows. Units: mV unless named. */
