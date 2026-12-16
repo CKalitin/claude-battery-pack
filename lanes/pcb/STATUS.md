@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: PCB-22: all boards paid (NextPCB LED and flex; PCBWay BMS $230.51 with Liam $200); tracking deliveries
-Blockers: NextPCB: release LED assembly after REV.A1 pin answer; shipping notices
+Blockers: Chris: say Send Clara (PCBWay EQ on U301 pads, BMS build paused; draft on PCB-22); NextPCB: LED DFA release
 Next step: watch mail for NextPCB DFA release and both shipping notices, post tracking on PCB-22; harness comparison when PCBWay quotes (PCB-30)
 
 Idle-ok: waiting on NextPCB DFA release and shipping notices; usage wind-down until weekly reset
-Last result: 16 Dec ~06:10 UTC: Chris paid PCBWay BMS ($230.51, DDP, Liam credit applied) and thanked Liam; ETAs posted (LED/flex ~31 Dec-8 Jan, BMS ~11 Jan)
+Last result: 16 Dec ~06:50 UTC: PCBWay paid (YD1870679); Clara EQ on U301 long pads, reply draft clara1.txt on PCB-22
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
