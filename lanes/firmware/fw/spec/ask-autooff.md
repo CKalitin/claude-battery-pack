@@ -1,55 +1,58 @@
 # Draft issue (not yet posted): auto-off after idle (plan question 4)
-Draft 1, 2026-12-16. Calcs below; numbers flagged ⚠️ are datasheet or estimate, none measured.
+Draft 2, 2026-12-16 (review 1 fixes: shutdown draw per year, option D end state, READY timeout, default inverter mode, why vs router). Numbers flagged ⚠️ are datasheet or estimate, none measured.
 
 ## --issue
-A pack left switched on with nothing plugged in keeps the contactor coil, the inverter and the board powered: 4.7–18.2 W, which empties a full pack in 6–24 days. The firmware needs a rule for when an idle pack switches itself fully off (BQ SHUTDOWN, about 6 µA), and that rule also decides when a small load that the pack can't see gets cut off.
+A pack left switched on with nothing plugged in keeps the contactor coil, the inverter and the board powered: about 9.7 W in the default setup, which empties a full pack in about 12 days. The firmware needs a rule for when an idle pack switches itself fully off, and the same rule decides when a small load the pack can't see (under about 6 W, such as a Wi-Fi router) gets cut off.
 
 ## --question
-How long should the pack sit idle before it switches itself off?
+How long should the pack sit switched on and idle before it switches itself off?
 
 ## --option
-A: 1 hour. Forgetting it costs at most 18 Wh (0.7 % of the pack). A load the pack can't detect (under about 6 W, e.g. a Wi-Fi router) is cut after 1 h.
-B: 4 hours. Costs at most 73 Wh (2.7 %). Small undetectable loads are cut after 4 h.
-C: 24 hours. Costs at most 437 Wh (16 %). Small loads run a day before being cut.
-D: Never. Nothing is ever cut; a forgotten pack runs flat in 6–24 days, then the cell monitor's under-voltage shutdown (2.60 V per cell) turns it off and it must be charged before use.
+A: 1 hour. A forgotten pack loses at most 10 Wh (0.4 %). A router or other load under about 6 W is cut after 1 h.
+B: 4 hours. A forgotten pack loses at most 39 Wh (1.4 %). A router is cut after 4 h, so one left on overnight goes off mid-night.
+C: 24 hours. A forgotten pack loses at most 233 Wh (8.7 %). A router runs a full day before being cut.
+D: Never. Nothing is cut by time. A forgotten pack runs down in about 12 days until the minimum-cell limit (2.90 V for 5 s) opens the contactor; then it switches itself off and must be charged before the next use.
 
 ## --recommend
 B
 
 ## --why
-4 hours keeps a forgotten pack's loss under 3 %, while an evening of light use (lights, a router) is not cut mid-use. Whichever you pick becomes the default; I'd make it a setting on the dashboard (1 h, 4 h, 24 h, never), so the choice can be changed later without new firmware.
+4 hours keeps a forgotten pack's loss under 2 % and covers an evening of use. It does cut a small load such as a router left on overnight: if overnight small loads matter, C is the better pick. Whichever you choose becomes the default for a dashboard setting (1 h, 4 h, 24 h, never), so it can be changed later without new firmware.
 
 ## --context
 What "idle" means
 - Contactor closed, no charger plugged in (AC present counts as use), no button press or dashboard action, and pack current within 0.5 A ⚠️ of the pack's own idle draw for the whole period.
-- The pack's own idle draw (coil, board, inverter at no load) is measured in the first minute after a close, so only an added load counts. A load under about 0.5 A × 12.8 V ≈ 6 W ⚠️ cannot be told apart from no load: that is the router case in options A–C.
-- Before switching off, the dashboard and LED display warn for 5 minutes ⚠️; any button press or load resets the timer.
-- Switching off uses the same safe order as the 10 s button hold you chose in FW-2: charger relay, inverter, contactor, then BQ SHUTDOWN. One button press wakes it.
+- The pack's own idle draw (coil, board, inverter at no load) is measured in the first minute after a close, so only an added load counts. A load under about 0.5 A × 12.8 V = 6.4 W ⚠️ can't be told apart from no load: that is the router case.
+- For 5 minutes ⚠️ before switching off, the dashboard and the LED display warn; any button press or load restarts the timer.
+- Switching off uses the order of the 10 s button hold you chose in FW-2: charger relay, inverter, contactor, then the cell monitor's SHUTDOWN. One button press wakes it.
+- With the contactor open (pack on but not closed, about 0.4 W) the firmware switches off after 10 minutes ⚠️ whatever you pick here; that case costs almost nothing and isn't part of this question.
 
 Idle draw while switched on (pack 4S2P EVE LF105: 210 Ah × 12.8 V = 2,688 Wh)
 | Part | Draw | Source |
 |---|---|---|
 | Contactor coil hold (GV141BAX, economizer) | 2.8 W | docs/contactor-mounting.md ✓ |
-| Inverter NTS-400P at no load | 10 W normal; ≤ 1.5 W in saving mode | MEAN WELL spec, docs/converters.md ✓ |
-| Board (ESP32-S3 with Wi-Fi AP, BQ76952) | ≈ 0.4 W | estimate ⚠️ |
+| Inverter NTS-400P at no load | ≤ 1.5 W in power-saving mode (the setting chosen in the v14 review, DIP SW4); 10 W in normal mode | MEAN WELL spec, docs/converters.md ✓ |
+| Board (ESP32-S3 with Wi-Fi, cell monitor) | ≈ 0.4 W | estimate ⚠️ |
 | LED display | up to 5 W typical | firmware plan phase 7 ⚠️ |
-| **Total** | **4.7 W** (saving mode, LEDs off) to **18.2 W** (normal mode, LEDs on) | |
+| **Total** | **9.7 W** default (saving mode, LEDs on); 4.7 W with LEDs off; 18.2 W worst (normal mode, LEDs on) | |
+
+The older 7.7 W / 13.8 days figure in docs/handoff-converters.md was an earlier estimate; this table replaces it.
 
 What a forgotten pack loses, per option
-| Option | Idle time before off | Lost at 18.2 W | Lost at 4.7 W |
+| Option | Idle time before off | Lost at 9.7 W (default) | Lost at 18.2 W (worst) |
 |---|---|---|---|
-| A | 1 h | 18 Wh (0.7 %) | 5 Wh (0.2 %) |
-| B | 4 h | 73 Wh (2.7 %) | 19 Wh (0.7 %) |
-| C | 24 h | 437 Wh (16 %) | 113 Wh (4.2 %) |
-| D | never | full pack in 6.2 days | full pack in 24 days |
+| A | 1 h | 10 Wh (0.4 %) | 18 Wh (0.7 %) |
+| B | 4 h | 39 Wh (1.4 %) | 73 Wh (2.7 %) |
+| C | 24 h | 233 Wh (8.7 %) | 437 Wh (16 %) |
+| D | never | empty in 11.5 days | empty in 6.2 days |
 
-Once off, the pack draws about 6 µA ⚠️ (BQ SHUTDOWN plus the insulation-monitor divider): about 0.5 Ah a year, negligible.
+Once off, the pack draws 5.6 µA (cell monitor 1 µA plus insulation-monitor divider 4.6 µA, v14-design-notes §9a): 0.05 Ah a year, negligible.
 
 What happens after your answer
-- I build the idle timer into the safety core with host tests and an independent review, as the default for the dashboard setting.
-- Bench: pcb's bring-up measures the real board and coil draw; the 0.5 A band is set from the shunt's measured offset.
+- I build the idle timer into the safety core with host tests and an independent review, as the default of the dashboard setting.
+- Bench: the bring-up measures the real board and coil draw; the 0.5 A band is set from the shunt's measured offset.
 
 ## --extra
-- Why not detect small loads better: the pack shunt sees inverter idle current (0.8 A in normal mode) on top of any load, and its offset is not yet measured (⚠️ bench). The inverter's saving mode only wakes above its own load threshold (MEAN WELL spec), so in saving mode a very small load may not even run.
-- D's end state: the firmware opens the contactor at 2.90 V per cell for 5 s (U1), and the BQ shuts down at 2.60 V; both are latched and need the button (UV latch, runtime-safety.md).
-- Not considered: switching off only the inverter while keeping the BMS awake (saves 1.5–10 W, still loses 3.2 W); it could be a second step later.
+- Why small loads can't be detected better: the shunt sees the inverter's own idle current (0.8 A in normal mode, about 0.1 A in saving mode ⚠️) on top of any load, and its offset isn't measured yet (⚠️ bench). In saving mode the inverter only wakes above its own load threshold (MEAN WELL spec), so a very small load may not run at all.
+- D's end state: the firmware opens the contactor at 2.90 V per cell for 5 s (U1, not latched; a re-close needs every cell at 3.00 V or more), the pack drops to the contactor-open state and switches off after 10 minutes ⚠️. The cell monitor's own 2.60 V shutdown stays as a backstop.
+- Not considered: switching off only the inverter and keeping the contactor closed (saves 1.5–10 W, still loses 3.2 W plus LEDs); it could be a second step later.
