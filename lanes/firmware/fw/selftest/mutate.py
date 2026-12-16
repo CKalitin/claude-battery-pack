@@ -42,7 +42,12 @@ def other(fname, muts, tag):   # same run for another source file
 MB = [("now - b->raw_t < BTN_DEBOUNCE_MS", "now - b->raw_t < 1"), ("if (b->locked) { b->locked = false; return BTN_NONE; }", ""), ("b->stable = b->raw = b->locked = pressed;", "b->stable = b->raw = pressed; b->locked = false;"),
       ("if (held < BTN_SHORT_MAX_MS) return BTN_SHORT;", ""), ("if (held < BTN_LONG_MS) return BTN_NONE;", ""), ("if (held < BTN_OFF_MS) return BTN_LONG;", ""), ("if (held < BTN_STUCK_MS) return BTN_OFF;", ""), ("return BTN_NONE;\n}\nst_code_t", "return BTN_OFF;\n}\nst_code_t"),
       ("if (b->stable) { b->down_t = b->raw_t; return BTN_NONE; }", "if (b->stable) { b->down_t = now; return BTN_NONE; }"), ("b->raw = pressed; b->raw_t = now; }", "b->raw = pressed; }"), ("uint32_t held = b->raw_t - b->down_t;", "uint32_t held = now - b->down_t;"),
-      ("if (b->stable) { b->down_t", "if (!b->stable) { b->down_t"), ("if (r->latched) return r->fault;", ""), ("e && e->code < E_COUNT", "e")]
+      ("if (b->stable) { b->down_t", "if (!b->stable) { b->down_t"), ("if (r->latched) return r->fault;", ""), ("e && e->code < E_COUNT", "e"),
+      ("if (!o->pending) { o->pending = true; o->t = now; }", "{ o->pending = true; o->t = now; }"),   # FW-2 B off sequence (2026-12-16)
+      ("if (off_ev) st_off_arm(o, now);", ""), ("if (!o->pending) return OFF_NONE;", ""),
+      ("if (!active) { o->pending = false; return OFF_NOW; }", "if (!active) { return OFF_NOW; }"), ("if (!active) { o->pending = false; return OFF_NOW; }", "if (1) { o->pending = false; return OFF_NOW; }"),
+      ("now - o->t >= BTN_OFF_WAIT_MS", "now - o->t > BTN_OFF_WAIT_MS"), ("{ o->pending = false; return OFF_DROPPED; }", "{ return OFF_DROPPED; }"), ("{ o->pending = false; return OFF_DROPPED; }", "{ o->pending = false; return OFF_NOW; }"),
+      ("return OFF_WAIT;\n}", "return OFF_NOW;\n}")]
 MW = [("if (c.gv14 || c.pre || c.chg_rly)", "if (c.gv14 || c.pre)"), ("if (c.gv14 || c.pre || c.chg_rly)", "if (c.gv14 || c.chg_rly)"), ("if (c.gv14 || c.pre || c.chg_rly)", "if (c.pre || c.chg_rly)"), ("if (in & IN_GV14_EN_RB) return", "if (0) return"),
       ("if (!(in & IN_SNS_GV14)) return", "if (0) return"), ("if (!(in & IN_SNS_RLY)) return", "if (0) return"), ("sn[s], id >= 0 ?", "sn[0], id >= 0 ?"), ("w->shown_active ? st_code_name", "1 ? st_code_name"),
       ("k += st_json(r, n > k ? o + k : NULL, n > k ? n - k : 0);", "st_json(r, n > k ? o + k : NULL, n > k ? n - k : 0);"), ("i ? \",\" : \"\"", "\",\""), ("if (m > 0) *k += (size_t)m;", "if (m > 0 && *k + (size_t)m < n) *k += (size_t)m;")]
