@@ -24,7 +24,7 @@ Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator (4 
 | 13 | **Self-test** (selftest-spec.md) with a 12 Ω load on J4 instead of the GV14, 91 Ω on J6 | G0-G4, C0-C4, P1-P4 as tabled | no load connection until fixed |
 | 14 | **Precharge:** P1-P4; then Q901 + pump into a 4.7 mF ⚠️ + 1 kΩ load at LOAD+ | LOAD+ to ≥ B+ − 1 V in < 0.5 s, peak 1.4 ± 0.2 A, R911 < 60 °C; pump static leaves LOAD+ < 0.1 V | R911 is 21 W if driven steadily: stop on > 0.5 s |
 | 15 | **Contactor path:** 12 Ω load on J4, GV14_EN and DDSG | off with either low; on only with both; X2 ≤ B+ + 80 V (scope) with an inductive load | stop |
-| 16 | **Charger relay** with 91 Ω, AC_SENSE 0-14.6 V | off with either low; AC_SENSE ADC 1.02 V at 14.6 V (range 0-1.1 V) | |
+| 16 | **Charger relay** with 91 Ω, AC_SENSE 0, 7.3 and 14.6 V | off with either low; AC_SENSE ADC 1.02 V ± 5 % at 14.6 V, 0.51 V ± 5 % at 7.3 V, < 0.05 V at 0 V (range 0-1.1 V; ± 5 % = 1 % divider pair ± 2 %, calibrated ADC ± 2-3 %, supply ± 0.5 %) | |
 | 17 | Inverter remote: 20-50 ms pulses, 1000 cycles | INV_STATE matches every time | bench 8 |
 | 18 | LED: 1 A resistor on J5, rail on/off, short | rail 4.8-5.1 V; FLT low on a short, 3V3 does not dip; 2 A max | |
 | 19 | Shunt (J202) bench supply, 500 kHz, OC flag: polarity | valid frames; write the polarity down (unknown) | bench 11 |
