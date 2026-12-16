@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: final CAD review done (MB-39 report); spare-fuse decision MB-40; usage wind-down until the reset
+Current task: final CAD review follow-ups: WAGO sweep running, bought-bolt-length check run queued; docs fixed
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: after the reset: WAGO solid sweep (cad/checks/c16_wago_fit.py, ~3 h CPU), delete stale bom.md §3a, fix old lid notes, then fresh renders (10 pt labels) to MB-39
+Next step: read both runs; if clean, model the WAGOs at the best placement and re-check; post results on MB-39
 Last result: 2026-12-16 final check run all PASS (0 interferences, clearances 10.9/7.3/6.2 mm, assembly PASS); report MB-39; SB175 180BBS back in stock (DigiKey 40)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
