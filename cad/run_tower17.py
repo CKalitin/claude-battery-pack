@@ -16,6 +16,7 @@ ALLOW = [
     ("w_h3_coil", "contactor", "flying leads leave the contactor's notch"),
     ("w_h5_acsense", "w_p1a", "piggyback shares pin 30 with the charger + lead"),
     ("w_a1_ac_in", "panel_inlet", "A1 leads end in their solder joints behind the inlet"),
+    ("w_a2", "panel_wago", "A2 leads end in the C16 WAGO lever connectors (A2 route not yet re-run into them, 16 Dec)"),
     ("w_a1_pe", "w_a3_pe_out", "PE leads entering the same closed-end splice side by side (insulated, both earth)"),
     ("w_a3_pe_in", "w_a3_pe_lid", "PE leads entering the same splice barrel (exits 2.5 mm apart, OD 2.9): touch only within 4 mm of the barrel mouth, router wire clearance >= 0.1 beyond (2026-12-04)"),
 ]

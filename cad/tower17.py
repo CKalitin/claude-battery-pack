@@ -111,6 +111,7 @@ Z_DECK2 = Z_D2 - G125
 Z_INVT = Z_D2 + INV[2]                                           # 310.3
 Z_BMS = Z_D2 + 45.0                                              # board underside on 45 mm M3 posts (THT tails 8.2 mm above the inverter case, rule 7): the board is the bridge
 Z_BMST = Z_BMS + 1.6
+WAGO_C = None                                                    # C16 WAGO pair centre (x, y, z), standing, side by side along x; None = not modelled (build())
 LID_IN = 337.7                                                   # lid inside face (spec/interface.md §3)
 H = LID_IN + T                                                   # lid outer top 334.6
 # copper plane of the power bay (bay17): G10 bay plate on 25.0 mm nylon standoffs
@@ -1267,6 +1268,15 @@ def build(harness=True):
     for k, v in lid_connectors().items():
         p[f"panel_{k}"] = v
     p["pem_lid_panel"] = pem_lid_panel()
+    # C16 L/N joints, 16 Dec: 2 x WAGO 221-412 (13.1 x 8.3 x 18.6, WAGO sheet 10.12.2026 p. 3 per pcb) at pcb's 10 Dec placement, standing,
+    # side by side along x, centre (131, 56, 304.5) (harness sheets rev V: keep out of y < 42, levers closed, tied to A2).
+    # 16 Dec check run: this placement FAILS (panel_wago_b overlaps the NEMA outlet body, 929 mm3; mains gaps >= 12.3 mm were fine), so it is
+    # off until cad/checks/c16_wago_fit.py picks a clash-free one (set WAGO_C to its centre). A2 is not yet re-routed to end in them.
+    for k, xc in (() if WAGO_C is None else (("a", WAGO_C[0] - 6.95), ("b", WAGO_C[0] + 6.95))):
+        p[f"panel_wago_{k}"] = box(xc - 6.55, xc + 6.55, WAGO_C[1] - 4.15, WAGO_C[1] + 4.15, WAGO_C[2] - 9.3, WAGO_C[2] + 9.3)
+    # P17 box-air NTC (TEWA TT02-10KC8-T105-1500, Ø5 x 20 TPE tip, TEWA Rev 00 p. 1), 16 Dec: tip at (96, 60, 316) near the inverter AC end
+    # (docs/harnesses.md H4), body along x toward the BMS. ⚠️ J9 is not on the modelled board yet, so its 200 mm lead is not modelled.
+    p["ntc_probe"] = cyl_x(76.0, 96.0, 60.0, 316.0, 2.5)
     p["screws_panel"] = panel_screws()
     p.update(bay17.build())
     for n, (side, af, dp) in SOCKETS.items():
