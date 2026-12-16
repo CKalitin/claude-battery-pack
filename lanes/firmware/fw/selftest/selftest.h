@@ -52,6 +52,7 @@ typedef struct {
     st_code_t fault;
     bool latched, override_used;
     int value[ST_COUNT];
+    int min_cell_mv;                                                        /* lowest cell of the last good st_monitor sample; 0 = none yet (OTA guard) */
     int shunt_misses, link_misses;
 } st_report_t;
 

@@ -1,5 +1,8 @@
 /* Soft-AP and HTTP (selftest-spec.md 6): GET /status, GET /log, POST /selftest. No internet calls; no route can close anything.
    The bodies come from ../selftest/st_web.c (host-tested); main.c owns the report and runs a requested self-test in its own task. Not run on hardware. */
+#include "st_ota.h"
+#include "esp_ota_ops.h"
+#define OTA_TOKEN_PLACEHOLDER "CHANGE-ME-ota-token"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -49,6 +52,35 @@ static esp_err_t h_dash(httpd_req_t *q) {                                   /* t
     httpd_resp_set_type(q, "text/html; charset=utf-8"); httpd_resp_set_hdr(q, "Cache-Control", "no-cache");
     return httpd_resp_send(q, dash_start, (ssize_t)(dash_end - dash_start - 1));   /* EMBED_TXTFILES adds a 0 terminator */
 }
+int bms_ota(int step, bool authed, uint32_t len, const char **why);
+static esp_err_t ota_fail(httpd_req_t *q, const char *st, const char *why) {
+    httpd_resp_set_type(q, "application/json"); httpd_resp_set_status(q, st); snprintf(s_buf, sizeof s_buf, "{\"ok\":false,\"refused\":\"%s\"}", why); printf("ota: %s\n", why);
+    return httpd_resp_sendstr(q, s_buf);
+}
+static esp_err_t h_ota(httpd_req_t *q) {                                    /* POST /api/ota, body = a signed app image (esp/sign_fw.sh), header X-BMS-Token */
+    char tok[65] = ""; const char *why = "";
+    const bool authed = httpd_req_get_hdr_value_str(q, "X-BMS-Token", tok, sizeof tok) == ESP_OK && ota_token_ok(tok, CONFIG_BMS_OTA_TOKEN, OTA_TOKEN_PLACEHOLDER);
+    memset(tok, 0, sizeof tok);
+    const uint32_t len = (uint32_t)q->content_len;
+    if (bms_ota(0, authed, len, &why) != OTA_OK) return ota_fail(q, authed ? "409 Conflict" : "401 Unauthorized", why);
+    const esp_partition_t *p = esp_ota_get_next_update_partition(NULL); esp_ota_handle_t oh = 0;
+    if (!p || esp_ota_begin(p, len, &oh) != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "500 Internal Server Error", "no update slot"); }
+    uint32_t got = 0; int to = 0;
+    while (got < len) {
+        const int n = httpd_req_recv(q, s_buf, sizeof s_buf < len - got ? sizeof s_buf : len - got);
+        if (n == HTTPD_SOCK_ERR_TIMEOUT && ++to < 5) continue;
+        if (n <= 0 || esp_ota_write(oh, s_buf, (size_t)n) != ESP_OK) { esp_ota_abort(oh); bms_ota(2, true, 0, &why); return ota_fail(q, "400 Bad Request", "upload broken or short"); }
+        got += (uint32_t)n; to = 0;
+    }
+    esp_err_t e = esp_ota_end(oh);                                          /* image check and signature check (signed apps, spec/ota.md) */
+    if (e != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "400 Bad Request", e == ESP_ERR_OTA_VALIDATE_FAILED ? "image invalid or not signed with our key" : esp_err_to_name(e)); }
+    if (bms_ota(1, true, len, &why) != OTA_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "409 Conflict", why); }   /* the pack changed during the upload: keep the old image */
+    if ((e = esp_ota_set_boot_partition(p)) != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "500 Internal Server Error", esp_err_to_name(e)); }
+    httpd_resp_set_type(q, "application/json"); httpd_resp_sendstr(q, "{\"ok\":true,\"note\":\"restarting; the new image must serve /status within 5 min or it rolls back\"}");
+    printf("ota: %u bytes written to %s, restarting\n", (unsigned)len, p->label); vTaskDelay(pdMS_TO_TICKS(500));
+    if (bms_ota(1, true, len, &why) != OTA_OK) { esp_ota_set_boot_partition(esp_ota_get_running_partition()); bms_ota(2, true, 0, &why); printf("ota: refused at restart (%s), boot slot put back\n", why); return ESP_OK; }
+    esp_restart(); return ESP_OK;
+}
 static esp_err_t h_selftest(httpd_req_t *q) {
     const char *why = ""; int r = bms_request_selftest(&why);
     httpd_resp_set_type(q, "application/json");
@@ -70,10 +102,11 @@ void web_start(void) {                                                       /* 
     w.ap.channel = CONFIG_BMS_AP_CHANNEL; w.ap.max_connection = 2; w.ap.authmode = WIFI_AUTH_WPA2_PSK;
     if ((e = esp_wifi_set_mode(WIFI_MODE_AP)) != ESP_OK || (e = esp_wifi_set_config(WIFI_IF_AP, &w)) != ESP_OK || (e = esp_wifi_start()) != ESP_OK) { printf("wifi: start %s\n", esp_err_to_name(e)); return; }
     if (web_default_password()) printf("WARNING wifi: placeholder password in use, change CONFIG_BMS_AP_PASSWORD\n");
-    httpd_config_t c = HTTPD_DEFAULT_CONFIG(); c.stack_size = 6144; httpd_handle_t s = NULL;
+    httpd_config_t c = HTTPD_DEFAULT_CONFIG(); c.stack_size = 6144; c.max_uri_handlers = 10; httpd_handle_t s = NULL;
     if ((e = httpd_start(&s, &c)) != ESP_OK) { printf("http: %s\n", esp_err_to_name(e)); return; }
     const httpd_uri_t u[] = {{.uri = "/status", .method = HTTP_GET, .handler = h_status}, {.uri = "/log", .method = HTTP_GET, .handler = h_log}, {.uri = "/selftest", .method = HTTP_POST, .handler = h_selftest},
-                            {.uri = "/api/live", .method = HTTP_GET, .handler = h_live}, {.uri = "/api/history", .method = HTTP_GET, .handler = h_hist}, {.uri = "/", .method = HTTP_GET, .handler = h_dash}};
+                            {.uri = "/api/live", .method = HTTP_GET, .handler = h_live}, {.uri = "/api/history", .method = HTTP_GET, .handler = h_hist}, {.uri = "/", .method = HTTP_GET, .handler = h_dash},
+                            {.uri = "/api/ota", .method = HTTP_POST, .handler = h_ota}};
     for (size_t i = 0; i < sizeof u / sizeof *u; i++) httpd_register_uri_handler(s, &u[i]);
     s_up = true;
     printf("wifi: AP \"%s\" up, http://192.168.4.1/ (dashboard), /status\n", CONFIG_BMS_AP_SSID);

@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stddef.h>
 #include "st_ota.h"
 static int n, f;
 #define T(c, m) do { n++; if (!(c)) { f++; printf("FAIL %s (%s:%d)\n", m, __FILE__, __LINE__); } } while (0)
@@ -27,6 +28,13 @@ int main(void) {
     T(ota_verify(true, true, true, OTA_VERIFY_MS + 5) == OTA_V_VALID, "served late but before the check: valid wins over timeout");
     T(ota_verify(true, true, false, OTA_VERIFY_MS - 1) == OTA_V_WAIT, "just under 5 min: still waiting");
     T(ota_verify(true, true, false, OTA_VERIFY_MS) == OTA_V_ROLLBACK, "5 min with nothing served: roll back");
+    T(ota_token_ok("s3cret-token-1", "s3cret-token-1", "CHANGE-ME"), "right token: ok");
+    T(!ota_token_ok("s3cret-token-2", "s3cret-token-1", "CHANGE-ME"), "wrong token: refused");
+    T(!ota_token_ok("s3cret-token-1x", "s3cret-token-1", "CHANGE-ME"), "longer token: refused");
+    T(!ota_token_ok("s3cret", "s3cret-token-1", "CHANGE-ME"), "prefix: refused");
+    T(!ota_token_ok("", "s3cret-token-1", "CHANGE-ME"), "empty header: refused");
+    T(!ota_token_ok(NULL, "s3cret-token-1", "CHANGE-ME"), "no header: refused");
+    T(!ota_token_ok("CHANGE-ME", "CHANGE-ME", "CHANGE-ME"), "placeholder token: OTA disabled even when sent");
     printf("ota: %d checks, %d failures\n", n, f);
     return f != 0;
 }

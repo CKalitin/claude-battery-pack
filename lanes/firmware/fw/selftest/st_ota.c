@@ -1,4 +1,11 @@
 #include "st_ota.h"
+#include <string.h>
+bool ota_token_ok(const char *g, const char *e, const char *ph) {
+    if (!g || !e || !*e || (ph && strcmp(e, ph) == 0)) return false;
+    const size_t n = strlen(e); if (strlen(g) != n) return false;
+    unsigned char d = 0; for (size_t i = 0; i < n; i++) d |= (unsigned char)(g[i] ^ e[i]);
+    return d == 0;
+}
 ota_refuse_t ota_guard(const ota_ctx_t *c) {
     if (!c->authed) return OTA_NOT_AUTH;
     if (c->hard_fault) return OTA_HARD_FAULT;

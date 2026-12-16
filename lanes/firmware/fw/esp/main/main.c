@@ -33,6 +33,7 @@ static SemaphoreHandle_t s_mx;                                              /* g
 static st_report_t s_pub; static st_log_t s_lg; static st_web_info_t s_info, s_mine;   /* s_mine: main task only, copied to s_info under the lock */
 static st_cmd_t s_cmd; static uint8_t s_in; static bool s_req;
 static bool s_ota_pending;                                                 /* new image not yet verified: no close (OTA review B3) */
+static volatile bool s_ota_busy; static bool s_hard;                       /* upload running: no close, no self-test (review B1); s_hard: E_X2 or BQ DSG fault, under s_mx */
 static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #if CONFIG_BMS_CORE_BENCH
 /* Runtime safety core, BENCH ONLY (Kconfig BMS_CORE_BENCH, default off). Not run on hardware yet (2026-12-03). Spec: ../../spec/runtime-safety.md.
@@ -112,6 +113,19 @@ bool bms_history(uint32_t span_s, void (*emit)(void *, const char *, size_t), vo
 
 size_t bms_status(char *o, size_t n) { xSemaphoreTake(s_mx, portMAX_DELAY); size_t k = st_status_json(&s_pub, &s_info, o, n); xSemaphoreGive(s_mx); return k; }
 size_t bms_log(char *o, size_t n) { static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int c = s_lg.ready ? st_log_list(&s_lg, e) : 0; size_t k = st_log_json(e, c, o, n); xSemaphoreGive(s_mx); return k; }
+/* /api/ota (spec/ota.md). begin: guard, then mark busy (blocks close and self-test). commit: the same guard again, just before the
+   boot partition is switched and the chip restarts (review B1). end: clear busy after a failed or aborted upload. */
+int bms_ota(int step, bool authed, uint32_t len, const char **why) {
+    if (step == 2) { s_ota_busy = false; *why = "ok"; return 0; }
+    xSemaphoreTake(s_mx, portMAX_DELAY);
+    ota_ctx_t c = {.authed = authed, .core_ready = true, .outputs_off = st_selftest_allowed(s_in, s_cmd) == ST_REQ_OK, .hard_fault = s_hard,
+                   .chg_relay_on = s_cmd.chg_rly, .job_running = s_req || (step == 0 && s_ota_busy) || s_ota_pending, .min_cell_mv = s_pub.min_cell_mv, .image_bytes = len};
+#if CONFIG_BMS_CORE_BENCH
+    c.core_ready = s_core_pub.state == PC_READY || s_core_pub.state == PC_FAULT;
+#endif
+    const ota_refuse_t r = ota_guard(&c); if (r == OTA_OK && step == 0) s_ota_busy = true;
+    xSemaphoreGive(s_mx); *why = ota_refuse_name(r); return r;
+}
 int bms_request_selftest(const char **why) {                                /* a first check here gives the client its answer; main re-checks before running (the state can change in between) */
     xSemaphoreTake(s_mx, portMAX_DELAY); st_req_t q = st_selftest_allowed(s_in, s_cmd); if (q == ST_REQ_OK) s_req = true; xSemaphoreGive(s_mx); *why = st_req_name(q); return q != ST_REQ_OK;
 }
@@ -154,7 +168,7 @@ void app_main(void) {
             st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e == BTN_OFF) st_off_arm(&off, now_ms());   /* review M1: arm at once, before core_tick can take a close */
             if (e != BTN_NONE && ev != BTN_OFF) ev = e;                       /* an off is never overwritten by a later press in the same second */
 #if CONFIG_BMS_CORE_BENCH
-            core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending && !s_ota_pending, (e == BTN_SHORT || e == BTN_OFF) && core_active());   /* no close while an off is pending (FW-2 B) */
+            core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending && !s_ota_pending && !s_ota_busy, (e == BTN_SHORT || e == BTN_OFF) && core_active());   /* no close while an off is pending (FW-2 B) */
 #endif
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
         }
@@ -221,7 +235,7 @@ void app_main(void) {
 #endif
             st_summary(&r, buf, sizeof buf); printf("precharge retry: %s\n", buf); }   /* spec 4: about once a minute while P1..P3 are untested */
         const uint8_t in = h.inputs(h.ctx);
-        xSemaphoreTake(s_mx, portMAX_DELAY); s_cmd = k; s_in = in; bool req = s_req; s_req = false; xSemaphoreGive(s_mx);
+        xSemaphoreTake(s_mx, portMAX_DELAY); s_cmd = k; s_in = in; s_hard = x2 || dsg_fault; bool req = s_req && !s_ota_busy; s_req = false; xSemaphoreGive(s_mx);
         if (ev == BTN_SHORT
 #if CONFIG_BMS_CORE_BENCH
             && (s_core.state == PC_FAULT || r.latched)                         /* FW-2 B: a short press shows the last fault only in a fault; otherwise it closes or opens */

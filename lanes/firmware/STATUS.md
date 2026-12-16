@@ -1,4 +1,4 @@
-Current task: OTA (plan phase 8): guard, verify rule, 8 MB 2-slot layout and rollback in; both ESP builds pass
+Current task: OTA (plan phase 8): /api/ota handler written (token auth, guard at begin, commit and restart, close and self-test blocked during upload, length check); fresh review next
 Blockers: none
-Next step: /api/ota handler (guard recheck at commit, close blocked during upload, HTTP auth, length check); bring-up build to the new layout
-Last result: OTA signing: signed apps on (no eFuse), dev key in ~/.config/bms-signing, esp/sign_fw.sh signs and proves wrong-key and unsigned images are rejected (PASS); both ESP builds pass with the 8 MB 2-slot layout
+Next step: fresh review of the handler; fold; then bring-up build to the new layout, then mutation run on st_ota
+Last result: /api/ota handler, test_ota 38/0, selftest 184/0, both ESP builds pass (29 % of the 3 MB slot)

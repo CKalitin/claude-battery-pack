@@ -18,6 +18,9 @@ typedef struct {
 } ota_ctx_t;
 ota_refuse_t ota_guard(const ota_ctx_t *c);                 /* OTA_OK or the first reason to refuse, checked in the order above */
 const char *ota_refuse_name(ota_refuse_t r);
+/* HTTP auth for /api/ota: header X-BMS-Token must equal the build's token. A placeholder token disables OTA entirely.
+   Compared in constant time over the expected length. */
+bool ota_token_ok(const char *given, const char *expected, const char *placeholder);
 /* A newly booted image marks itself valid only once it has proved it can take the next update: Wi-Fi up and an HTTP
    request served (the dashboard's /status poll), within OTA_VERIFY_MS of boot; otherwise it rolls back to the previous slot.
    A pack fault does NOT roll back (review M5: a real E_BQ or UV latch says nothing about the image, and a fix for it must be able to install).
