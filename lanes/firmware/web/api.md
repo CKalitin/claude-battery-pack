@@ -31,6 +31,12 @@ Means over **10 s** for `s` ≤ 600 (the last 10 min, 60 points) or over **1 min
 ```
 `t` = start of each period, s since boot; `i` + = discharge; `temp_max` = hottest valid cell NTC, null when none was valid. The newest, unfinished period is not included. No SOC column until there is an estimator. The page backfills its 10-minute power chart from it on load.
 
+## `POST /api/ota` (fw/spec/ota.md), 2026-12-16
+- Body: a signed app image (`fw/esp/sign_fw.sh`), `Content-Length` 1 B to 3 MB. Header `X-BMS-Token`: the build's token (16-64 characters; the placeholder turns updates off).
+- Refused unless the contactor is open, every output is off and sensed off, the charger relay is off, no self-test or retry is running, no E_X2 or BQ discharge fault, lowest cell ≥ 3.20 V ⚠️. Checked at the start, after the image is written and verified, and before the restart.
+- Answers: `200 {"ok":true,...}` then a restart; `401` bad token; `409` pack not idle (`refused` says why); `400` broken upload or image not signed with our key; `408` upload over 120 s.
+- After the restart the new image must serve `/status` or `/api/live` within 5 min, or it rolls back to the old one. The dashboard's panel ("Firmware update", collapsed) posts here.
+
 ## Existing (fw/selftest/st_web.c)
 `/status` (self-test report), `/log` (NVS fault log), `POST /selftest`. `/api/live` will take the place of `/status` for the dashboard. `/status` stays for bring-up.
 

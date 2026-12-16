@@ -24,7 +24,7 @@ const char *ota_refuse_name(ota_refuse_t r);
 #define OTA_TOKEN_MAX 64                         /* the handler reads at most 64 characters */
 bool ota_token_ok(const char *given, const char *expected, const char *placeholder);
 /* A newly booted image marks itself valid only once it has proved it can take the next update: Wi-Fi up and an HTTP
-   request served (the dashboard's /status poll), within OTA_VERIFY_MS of boot; otherwise it rolls back to the previous slot.
+   request served (/status or the dashboard's /api/live poll), within OTA_VERIFY_MS of boot; otherwise it rolls back to the previous slot.
    A pack fault does NOT roll back (review M5: a real E_BQ or UV latch says nothing about the image, and a fix for it must be able to install).
    While pending, the contactor may not close (review B3), so a crash before verify never reboots with it closed. */
 #define OTA_VERIFY_MS 300000

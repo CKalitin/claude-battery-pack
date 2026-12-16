@@ -32,7 +32,7 @@ static esp_err_t send(httpd_req_t *q, size_t k) {
 }
 static esp_err_t h_status(httpd_req_t *q) { esp_err_t e = send(q, bms_status(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }
 static esp_err_t h_log(httpd_req_t *q) { return send(q, bms_log(s_buf, sizeof s_buf)); }
-static esp_err_t h_live(httpd_req_t *q) { return send(q, bms_live(s_buf, sizeof s_buf)); }
+static esp_err_t h_live(httpd_req_t *q) { esp_err_t e = send(q, bms_live(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }   /* the dashboard polls this, not /status: it must count for OTA verify too */
 typedef struct { httpd_req_t *q; char b[1024]; size_t n; bool err; } chunk_t;    /* /api/history streams in 1 kB chunks */
 static void chunk_emit(void *c, const char *s, size_t n) {
     chunk_t *k = c; if (k->err) return;
