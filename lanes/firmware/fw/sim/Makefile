@@ -3,7 +3,7 @@ SRC = test_sim.c pack_sim.c ../selftest/selftest.c ../selftest/st_boot_aux.c
 test_sim: $(SRC) pack_sim.h ../selftest/selftest.h
 	$(CC) $(CFLAGS) -o $@ $(SRC) -lm
 clean:
-	rm -f test_sim test_core test_temp test_live test_hist test_soc fuzz_core
+	rm -f test_sim test_core test_temp test_live test_hist test_soc fuzz_core test_bal
 test_temp: test_temp.c ../core/pc_temp.c ../core/pc_temp.h ../core/pack_core.h
 	$(CC) $(CFLAGS) -o $@ test_temp.c ../core/pc_temp.c -lm
 CORE = test_core.c pack_sim.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../selftest/st_cal.c
@@ -22,3 +22,5 @@ check: test_sim test_core test_temp test_live test_hist test_soc fuzz_core
 	./test_sim | tail -1 && ./test_core | tail -1 && ./test_temp | tail -1 && python3 test_live.py && python3 test_hist.py && ./test_soc | tail -1 && ./fuzz_core 1000 | tail -1
 test_led: test_led.c ../core/pc_led.c ../core/pc_led.h ../core/led_map.h
 	gcc -std=c99 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined -o $@ test_led.c ../core/pc_led.c
+test_bal: test_bal.c ../core/pc_bal.c ../core/pc_bal.h
+	$(CC) $(CFLAGS) -o $@ test_bal.c ../core/pc_bal.c
