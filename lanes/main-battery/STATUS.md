@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: lean until midnight (ops); C16 WAGOs modelled at (118, 60, 312), checks PASS; pcb rev W follows it (L/N tails 65 mm: PASS); NTC probe P17 dropped (no J9 on the board)
+Current task: lean until midnight (ops). WAGO pass done 16 Dec (4e99c423: interference none, clearance PASS, assembly PASS); sweep stopped after hits; results on PCB-30 and MB-39 (17 Dec 05:20 UTC)
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: next full run (with ops' OK): re-route A2 into the WAGOs, regenerate STEP/clearance outputs without the NTC tip, scs_dxf/DFM_report.txt
 Last result: 2026-12-16 P17 dropped from BOM, maker rules, harnesses, README, model (b9d230b0, makers PASS); PCB-30 corrected
