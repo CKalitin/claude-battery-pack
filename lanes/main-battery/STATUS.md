@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: full run (ops OK 17 Dec), pass 3: A2 is a dressed loop into the C16 WAGO pair (router kinked it; pass 2 sat 0.2 mm outside the cell footprint, moved in); all else PASS
+Current task: lean until midnight (ops); full run 17 Dec done and CLEAN (d96ec21c): A2 dressed loop into the C16 WAGO pair, STEP and reports without the NTC tip; posted on MB-39
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: read the run summary; commit STEP, clearance.txt, assembly-check.txt, DFM_report.txt (revert DXFs only if unchanged in content); A2 length into docs/harnesses.md; post results on MB-39
-Last result: 2026-12-16 P17 dropped from BOM, maker rules, harnesses, README, model (b9d230b0, makers PASS); PCB-30 corrected
+Next step: waits: Chris payments (MB-30/31/32/33, MB-37), PCBWay quote MB-27, pcb rev W harness quotes; nothing heavy queued
+Last result: 2026-12-17 full run CLEAN: interference none, clearance PASS (mains to LV 6.2), assembly PASS, footprint PASS, DFM PASS (report was stale since 4 Dec)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
