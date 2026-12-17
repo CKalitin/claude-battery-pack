@@ -27,7 +27,7 @@ bool hal_bq_alert(void);
 uint32_t hal_bq_alert_count(void);
 bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]);
 bool hal_bq_alarm_clear(uint16_t bits);
-bool hal_bq_alarm_mask(void); void hal_wdt_start(void); void hal_wdt_feed(void); bool hal_bq_balance(uint8_t m4); bool hal_bq_balance_read(uint8_t *m4);
+bool hal_bq_alarm_mask(void); void hal_wdt_start(void); void hal_wdt_feed(void); void hal_wdt_pause(bool p); bool hal_bq_balance(uint8_t m4); bool hal_bq_balance_read(uint8_t *m4);
 static bool bq_latch_clear(void) { uint16_t a = 0; uint8_t ss[3]; if (hal_bq_alarm_read(&a, ss)) hal_bq_alarm_clear(a); return true; }   /* every clear also clears Alarm Status 0x62 (spec guard 2); a lasting fault re-latches at once */
 bool hal_button(void);
 void web_start(void);
@@ -182,7 +182,7 @@ void app_main(void) {
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); s_mine.cal_rejected = !cal_nvs_load(&s_cal); s_mine.cal_mask = s_cal.set_mask;
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic → reset → every output pulled low) */
-    st_code_t logged; boot_test(&h, &r, &logged);
+    st_code_t logged; boot_test(&h, &r, &logged); hal_wdt_feed();
 #if CONFIG_BMS_CORE_BENCH
     pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); pc_hist_init(&s_hist); pc_soc_init(&s_soc); ledger_nvs_load(&s_led); s_hx = xSemaphoreCreateMutex();                          /* P3 charged LOAD+: not a weld (core guard 6) */
 #endif
@@ -192,7 +192,7 @@ void app_main(void) {
     st_btn_t btn; st_btn_init(&btn, hal_button(), now_ms()); st_off_t off = {0};                   /* the press that woke the BQ is still down: ignored until released */
     s_mine.ap_default_pw = web_default_password();
     xSemaphoreTake(s_mx, portMAX_DELAY); s_pub = r; s_info = s_mine; xSemaphoreGive(s_mx);
-    web_start();
+    hal_wdt_pause(true); web_start(); hal_wdt_pause(false);                  /* Wi-Fi init and PHY calibration can take over 1 s; nothing is commanded yet (core idle, outputs off) (WDT review M3) */
     /* spec/ota.md: a new image boots PENDING_VERIFY and must prove itself */
     { const esp_partition_t *run = esp_ota_get_running_partition(); esp_ota_img_states_t os;
       if (run && esp_ota_get_state_partition(run, &os) == ESP_OK && os == ESP_OTA_IMG_PENDING_VERIFY) { s_ota_pending = true; printf("ota: new image, verifying (self-test, Wi-Fi)\n"); } }                                                               /* after the boot test: radio current stays out of the test, and nothing can request a test before the first one ends */

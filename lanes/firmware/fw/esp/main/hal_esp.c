@@ -70,7 +70,9 @@ bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]) {    /* Alarm Status 0x62
 }
 bool hal_bq_alarm_clear(uint16_t bits) { return bq_wr(0x62, (uint8_t)bits) && bq_wr(0x63, (uint8_t)(bits >> 8)); }   /* only after the fault is logged */
 static uint8_t dm_len(uint16_t a) { for (size_t i = 0; i < sizeof OTP / sizeof *OTP; i++) if (OTP[i].a == a) return OTP[i].n; return 1; }
-static bool bq_dm_read(uint16_t a, uint16_t *v) {                                                    /* little endian, 1 or 2 bytes */
+void hal_wdt_feed(void);
+static bool bq_dm_read(uint16_t a, uint16_t *v) {
+    hal_wdt_feed();                                                        /* 42 of these in the boot OTP check, one tick each (WDT review M3) */                                                    /* little endian, 1 or 2 bytes */
     if (!bq_sub(a)) return false;
     vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1); uint8_t x, y = 0, e, f;
     if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != a || !bq_rd(0x40, &x)) return false;   /* address must read back, else data is stale */
@@ -158,7 +160,12 @@ static void cal_init(void) { for (int k = 0; k < 3; k++) { adc_cali_curve_fittin
 /* brown-out resets in the last 60 s (st_boot_aux.c): RTC memory, RTC clock. Unproven: that both survive a brown-out reset on the S3 */
 static RTC_NOINIT_ATTR st_br_t s_br;
 static int s_brown;
-static void brown_init(void) { const esp_reset_reason_t why = esp_reset_reason(); s_brown = st_br_boot(&s_br, why == ESP_RST_POWERON, why == ESP_RST_BROWNOUT, esp_rtc_get_time_us()); }
+static void brown_init(void) {                                             /* brown-outs AND watchdog or panic resets count: 3 in 60 s fail B0, so a reset loop stops pulsing the coils (WDT review M2) */
+    const esp_reset_reason_t why = esp_reset_reason();
+    const bool bad = why == ESP_RST_BROWNOUT || why == ESP_RST_TASK_WDT || why == ESP_RST_INT_WDT || why == ESP_RST_WDT || why == ESP_RST_PANIC;
+    if (why != ESP_RST_POWERON && why != ESP_RST_SW) printf("boot: reset reason %d (%s)\n", (int)why, why == ESP_RST_TASK_WDT ? "task watchdog" : why == ESP_RST_INT_WDT ? "interrupt watchdog" : why == ESP_RST_PANIC ? "panic" : why == ESP_RST_BROWNOUT ? "brown-out" : "other");
+    s_brown = st_br_boot(&s_br, why == ESP_RST_POWERON, bad, esp_rtc_get_time_us());
+}
 static bool bq_i16(uint8_t a, int *v) { uint8_t lo, hi; if (!bq_rd(a, &lo) || !bq_rd((uint8_t)(a + 1), &hi)) return false; *v = (int16_t)(lo | hi << 8); return true; }
 static int ntc_mv_of_bq(int dk) { return dk - 2231; }       /* BQ temperatures are 0.1 K: 25 C (2981) -> 750, -40 C -> 100, +275 C -> 3200, so the mV plausibility window of B2 fits */
 static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16 (Vcell Mode 0x8007): the BQ's cell inputs 1-3 and 16 */
@@ -185,6 +192,7 @@ static void h_set(void *c, uint8_t outs, bool on) {
 static uint8_t h_inputs(void *c) { (void)c; return inputs_raw(); }
 static TaskHandle_t s_wdt_task;                                           /* the safety task once subscribed to the task watchdog (runtime-safety R4) */
 void hal_wdt_start(void) { s_wdt_task = xTaskGetCurrentTaskHandle(); esp_task_wdt_add(NULL); }
+void hal_wdt_pause(bool p) { if (!s_wdt_task) return; if (p) esp_task_wdt_delete(NULL); else { esp_task_wdt_add(NULL); esp_task_wdt_reset(); } }   /* only around Wi-Fi start, with every output off */
 void hal_wdt_feed(void) { if (s_wdt_task && xTaskGetCurrentTaskHandle() == s_wdt_task) esp_task_wdt_reset(); }
 static void h_delay(void *c, int ms) {                                     /* self-test waits: fed in 100 ms pieces, so a long wait is not a hang but a stuck one still is */
     (void)c; while (ms > 0) { const int k = ms > 100 ? 100 : ms; hal_wdt_feed(); vTaskDelay(pdMS_TO_TICKS(k) ? pdMS_TO_TICKS(k) : 1); ms -= k; } hal_wdt_feed();
@@ -247,7 +255,7 @@ static bool h_shunt(void *c, int *ma, bool *oc) {
 }
 
 /* spec 5 (E_X2): RST_SHUT high > 1 s starts SHUTDOWN, which drops REG1 and REG2 (TRM SHUTDOWN section, bench-checks.md). ⚠️ bench I6: whether the 1 s completes while the ESP32 rail falls */
-static void h_shutdown(void *c) { (void)c; gpio_set_level(P_RST_SHUT, 1); vTaskDelay(pdMS_TO_TICKS(1200)); gpio_set_level(P_RST_SHUT, 0); }
+static void h_shutdown(void *c) { gpio_set_level(P_RST_SHUT, 1); h_delay(c, 1200); gpio_set_level(P_RST_SHUT, 0); }   /* fed: an unfed 1.2 s hold let the watchdog reset the ESP and release RST_SHUT early (WDT review B1) */
 st_hal_t hal_esp(void) {
     const uint64_t outs = 1ULL << P_GV14_EN | 1ULL << P_CHG_RLY | 1ULL << P_PRE_EN1 | 1ULL << P_LED_EN | 1ULL << P_INV_SET | 1ULL << P_INV_RESET | 1ULL << P_RST_SHUT | 1ULL << P_CS;
     const int off[] = {P_GV14_EN, P_CHG_RLY, P_PRE_EN1, P_LED_EN, P_INV_SET, P_INV_RESET, P_RST_SHUT}; for (size_t i = 0; i < sizeof off / sizeof *off; i++) gpio_set_level(off[i], 0); gpio_set_level(P_CS, 1);

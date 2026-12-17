@@ -53,6 +53,14 @@ Rules:
     - Run ≥ 1 h with no USB host on the console; the USB-Serial-JTAG writes must not stall the loop.
     - Hold the loop on purpose (a test build): the chip must reset with every output low.
     - Run the bring-up console's longest commands (RAM trial, OTP) without a reset.
+  - *Review 1 (2026-12-17, 1 blocker, 3 majors), fixed:*
+    - **B1:** the BQ SHUTDOWN hold (1.2 s) now feeds the watchdog. Unfed, the reset released RST_SHUT early, which could turn SHUTDOWN into a BQ reset and an E_X2 reboot loop.
+    - **M2:** watchdog, interrupt-watchdog and panic resets now count with brown-outs. 3 in 60 s fail B0 (E_BOOT) before any coil pulse, and the reset reason is printed at boot.
+    - **M3:** the 42 boot OTP reads feed the watchdog, it is fed after the boot test, and it is paused around Wi-Fi start (PHY calibration), when nothing is commanded.
+  - Open:
+    - **M4:** reset-time state of GPIO44 (PRE_PUMP, U0RXD pulled up by the ROM) and of INV_SET/INV_RESET (GPIO21/48, no stated pull). Asked pcb 2026-12-17.
+    - NVS garbage collection could reach a few hundred ms (bench).
+    - The console with no host is bounded (one 50 ms wait, then bytes drop; IDF 5.5).
 
 ## 3. Inputs and their freshness
 | Input | Source | Fresh if | Stale → |
