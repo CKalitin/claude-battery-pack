@@ -1,6 +1,6 @@
 import json, subprocess, sys
 out = subprocess.run(["./test_live"], capture_output=True, text=True, check=True).stdout.splitlines()
-F = ["cal", "group_res_uohm", "group_odd", "warnings","t","state","fault","soc","soc_known","v","i","cells","balancing","temps","contactor","charger_relay","ac","inverter","cell_low_mv","limit_a","imd","runtime_s","full_s","selftest"]
+F = ["energy", "cal", "group_res_uohm", "group_odd", "warnings","t","state","fault","soc","soc_known","v","i","cells","balancing","temps","contactor","charger_relay","ac","inverter","cell_low_mv","limit_a","imd","runtime_s","full_s","selftest"]
 n = fails = 0
 def check(what, ok):
     global n, fails; n += 1
@@ -12,6 +12,7 @@ check("NTC: -1.5 C and a bad NTC as null", d[0]["temps"]["cell"][1] == -1.5 and 
 check("box air: null until ntc_off is measured, then board + offset", d[0]["temps"]["box_air"] is None and d[1]["temps"]["box_air"] == 22.7 and d[0]["temps"]["board"] == 31.2)
 check("balancing mask: none, then cells 1 and 4", d[0]["balancing"] == [False] * 4 and d[1]["balancing"] == [True, False, False, True])
 check("group resistance: null before 8 steps, then values and the odd group (1-based)", d[0]["group_res_uohm"] is None and d[0]["group_odd"] is None and d[1]["group_res_uohm"] == [400, 820, 390, 410] and d[1]["group_odd"] == 2)
+check("energy: null without a record, then Wh, Ah and cycles", d[0]["energy"] is None and d[1]["energy"] == {"in_wh": 136, "out_wh": 1300, "in_ah": 10, "out_ah": 100, "cycles": 0.47})
 check("cal state: default and set", d[0]["cal"] == {"mask": 0, "rejected": False} and d[1]["cal"] == {"mask": 5, "rejected": True})
 check("fault text survives quotes, backslash, newline", d[1]["fault"]["text"].startswith('quote " backslash \\ newline \n') and d[1]["fault"]["code"] == "E_TEMP" and d[1]["fault"]["since"] == 9)
 check("no data: v, i, cells null; self-test latch shown", d[2]["v"] is None and d[2]["i"] is None and d[2]["cells"] is None and d[2]["state"] == "FAULT" and d[2]["selftest"] == {"state": "fail", "first": "B1a"})

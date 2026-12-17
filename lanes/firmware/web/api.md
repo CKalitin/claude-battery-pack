@@ -17,6 +17,7 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
   "cell_low_mv": 2950,         // the page marks a cell group red below this (firmware value, not hard-coded in the page)
   "limit_a": 300,              // present discharge cap, A: min(EVE Table 13, MRBF 300 A interim)
   "group_res_uohm": [400, 420, 390, 410], "group_odd": null,   // per-group resistance from load steps ≥ 30 A (µΩ), null until 8 steps; group_odd = 1-based group that stands out (open cell in a pair?), warning only
+  "energy": {"in_wh": 136, "out_wh": 1300, "in_ah": 10, "out_ah": 100, "cycles": 0.47},   // lifetime record in NVS (core/pc_ledger), saved every 10 min while the outputs are off and before SHUTDOWN; cycles = Ah out / 210 Ah; null in the core-off build
   "cal": {"mask": 0, "rejected": false},   // calibration store: bit per measured field (st_cal.h order), rejected = stored values failed their check at boot (the page warns)
   "imd": {"calibrated": false, "dev_ppm": null},
   "runtime_s": 41200,          // at present load, null when idle or SOC unknown

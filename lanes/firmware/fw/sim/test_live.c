@@ -4,6 +4,7 @@
 #include <string.h>
 #include "../core/pc_live.h"
 #include "../core/pc_res.h"
+#include "../core/pc_ledger.h"
 int main(void) {
     static char b[2048]; pc_t p; pc_init(&p);
     pc_in_t in = {.now_ms = 12345, .sample_ok = true, .stack_mv = 13205, .load_mv = 13205, .shunt_ok = true, .current_ma = -12400, .cell_mv = {3301, 3299, 3304, 3301},
@@ -12,7 +13,7 @@ int main(void) {
     pc_live_extra_t x = {.outs = OUT_GV14_EN | OUT_CHG_RLY_EN, .st_pass = true, .soc = &soc};
     p.state = PC_CLOSED; p.chg_on = true; pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
     p.state = PC_FAULT; p.fault = E_TEMP; p.why = "quote \" backslash \\ newline \n <img src=x onerror=alert(1)>"; p.t_state = 9000; x.outs = 0;
-    x.air_cal = true; x.air_off_dc = -85; x.cal_mask = 5; x.cal_rejected = true; x.bal_mask = 0x9; static pc_res_t rs; pc_res_init(&rs); rs.events = 9; rs.r_uohm[0] = 400; rs.r_uohm[1] = 820; rs.r_uohm[2] = 390; rs.r_uohm[3] = 410; x.res = &rs; pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
+    x.air_cal = true; x.air_off_dc = -85; x.cal_mask = 5; x.cal_rejected = true; x.bal_mask = 0x9; static pc_res_t rs; pc_res_init(&rs); rs.events = 9; rs.r_uohm[0] = 400; rs.r_uohm[1] = 820; rs.r_uohm[2] = 390; rs.r_uohm[3] = 410; x.res = &rs; static pc_ledger_blob_t lb = {.version = 1, .in_mwh = 136000, .out_mwh = 1300000, .in_mas = 36000000, .out_mas = 360000000}; x.ledger = &lb; pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
     pc_init(&p); in.sample_ok = false; in.shunt_ok = false; x.st_latched = true; x.st_fault = E_SPI; x.st_pass = false; x.st_first = "B1a";
     pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
     { pc_t q; pc_init(&q); q.ever_opened = true; q.t_last_open = 0; pc_in_t w = in; w.sample_ok = true; w.stack_mv = 13200; w.load_mv = 13100; pc_live_extra_t y = {0};
