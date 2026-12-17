@@ -22,3 +22,4 @@ Last result: fresh v17 renders (17 Dec model, numbered markers, key and title ou
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
 
+Idle-ok: MB-39 and MB-41 delivered (review); everything else waits on Chris payments MB-30..33, MB-37 or vendor harness quotes MB-18/MB-27 (pcb owns PCB-30); until Chris or a vendor replies
