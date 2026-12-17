@@ -22,6 +22,18 @@ int main(void) {
     memset(fr, 255, sizeof fr); for (uint32_t cap = 310; cap <= 2000; cap += 7) { memset(fr, 255, sizeof fr); if (led_limit(fr, LED_N, cap) > cap * 1000u) { T(0, "sweep: over the cap"); break; } }
     T(1, "sweep 310-2000 mA: never over the cap");
     memset(fr, 255, sizeof fr); T(led_limit(fr, 0, LED_CAP_TYP_MA) == 0, "zero pixels: 0");
+    { uint8_t g[LED_N * 3]; uint32_t prev = 0; int mono = 1, cap = 1;
+      for (int s = 0; s <= 100; s++) { uint32_t u = led_soc_frame(g, s, 255); if (u + 10000 < prev && s != 15) mono = 0; if (u > LED_CAP_TYP_MA * 1000u) cap = 0; prev = u; }
+      T(cap, "SOC frames 0-100 % at full level: never over the 1 A typical cap");
+      T(mono, "SOC frames: current never falls by more than 10 mA as SOC rises (rounding at the cap; amber-to-white step at 15 % excepted)");
+      T(led_soc_frame(g, -1, 255) == 309000, "unknown SOC: black frame");
+      T(led_soc_frame(g, 0, 255) == 309000, "0 %: nothing lit");
+      led_soc_frame(g, 50, 40); int lo = 0, hi = 0; for (int i = 0; i < LED_N; i++) { if (g[3 * i + 1]) { if (i < LED_N) lo += 1; } else hi++; }
+      T(lo > 140 && lo < 170 && hi > 140, "50 %: about half the pixels lit (bottom half)");
+      led_soc_frame(g, 10, 40); int amb = 0; for (int i = 0; i < LED_N; i++) if (g[3 * i + 1] && !g[3 * i + 2] && g[3 * i] < g[3 * i + 1]) amb++;
+      T(amb > 0, "10 %: amber (no blue, green under red)");
+      led_soc_frame(g, 100, 30); int all = 1; for (int i = 0; i < LED_N; i++) if (g[3 * i + 1] != 30) all = 0;
+      T(all, "100 % at level 30 (854 mA): every pixel lit, unscaled"); }
     printf("led: %d checks, %d failures\n", n_, f_);
     return f_ != 0;
 }

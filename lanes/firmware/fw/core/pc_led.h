@@ -16,4 +16,9 @@ uint32_t led_frame_ua(const uint8_t *rgb, int n);
 /* Scale every channel by one factor so the frame draws at most cap_ma (idle included). Returns the frame's µA after scaling.
    A cap below the idle draw scales to black. Never brightens; never changes a frame already under the cap. */
 uint32_t led_limit(uint8_t *rgb, int n, uint32_t cap_ma);
+/* Frames, written in the chain's byte order G, R, B (led.md: "order G R B"). Every renderer ends with led_limit(.., LED_CAP_TYP_MA). */
+#define LED_ROWS 34                                      /* k 0 (bottom) .. 33 (top), from core/led_map.h */
+/* Charge bar: rows from the bottom lit up to soc_pct (the top lit row partly, in proportion). White; amber under 15 %.
+   soc_pct < 0 (unknown) gives a black frame. level = brightness of a full row, 0-255. Returns the frame's µA. */
+uint32_t led_soc_frame(uint8_t *grb, int soc_pct, uint8_t level);
 #endif

@@ -20,5 +20,5 @@ fuzz_core: fuzz_core.c ../core/pack_core.c ../core/pack_core.h
 # every host test in one go: make check
 check: test_sim test_core test_temp test_live test_hist test_soc fuzz_core
 	./test_sim | tail -1 && ./test_core | tail -1 && ./test_temp | tail -1 && python3 test_live.py && python3 test_hist.py && ./test_soc | tail -1 && ./fuzz_core 1000 | tail -1
-test_led: test_led.c ../core/pc_led.c ../core/pc_led.h
+test_led: test_led.c ../core/pc_led.c ../core/pc_led.h ../core/led_map.h
 	gcc -std=c99 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined -o $@ test_led.c ../core/pc_led.c
