@@ -58,10 +58,14 @@ static esp_err_t ota_fail(httpd_req_t *q, const char *st, const char *why) {
     httpd_resp_set_type(q, "application/json"); httpd_resp_set_status(q, st); snprintf(s_buf, sizeof s_buf, "{\"ok\":false,\"refused\":\"%s\"}", why); printf("ota: %s\n", why);
     return httpd_resp_sendstr(q, s_buf);
 }
+static auth_lim_t s_auth;                                                   /* shared lockout: httpd runs one handler at a time */
+static bool authed_req(httpd_req_t *q) {                                    /* X-BMS-Token right and not locked out (st_ota.h auth_check) */
+    char tok[OTA_TOKEN_MAX + 1] = "";
+    const bool right = httpd_req_get_hdr_value_str(q, "X-BMS-Token", tok, sizeof tok) == ESP_OK && ota_token_ok(tok, CONFIG_BMS_OTA_TOKEN, OTA_TOKEN_PLACEHOLDER);
+    memset(tok, 0, sizeof tok); return auth_check(&s_auth, right, (uint32_t)(esp_timer_get_time() / 1000));
+}
 static esp_err_t h_ota(httpd_req_t *q) {                                    /* POST /api/ota, body = a signed app image (esp/sign_fw.sh), header X-BMS-Token */
-    char tok[65] = ""; const char *why = "";
-    const bool authed = httpd_req_get_hdr_value_str(q, "X-BMS-Token", tok, sizeof tok) == ESP_OK && ota_token_ok(tok, CONFIG_BMS_OTA_TOKEN, OTA_TOKEN_PLACEHOLDER);
-    memset(tok, 0, sizeof tok);
+    const char *why = ""; const bool authed = authed_req(q);
     const uint32_t len = (uint32_t)q->content_len;
     if (bms_ota(0, authed, len, &why) != OTA_OK) return ota_fail(q, authed ? "409 Conflict" : "401 Unauthorized", why);
     const esp_partition_t *p = esp_ota_get_next_update_partition(NULL); esp_ota_handle_t oh = 0;
@@ -83,9 +87,10 @@ static esp_err_t h_ota(httpd_req_t *q) {                                    /* P
     printf("ota: %u bytes written to %s, restarting\n", (unsigned)len, p->label); vTaskDelay(pdMS_TO_TICKS(500));
     esp_restart(); return ESP_OK;
 }
-static esp_err_t h_selftest(httpd_req_t *q) {
-    const char *why = ""; int r = bms_request_selftest(&why);
+static esp_err_t h_selftest(httpd_req_t *q) {                               /* POST /selftest, header X-BMS-Token (same token as OTA) */
     httpd_resp_set_type(q, "application/json");
+    if (!authed_req(q)) { httpd_resp_set_status(q, "401 Unauthorized"); return httpd_resp_sendstr(q, "{\"queued\":false,\"refused\":\"token missing, wrong or locked out (5 wrong: 60 s)\"}"); }
+    const char *why = ""; int r = bms_request_selftest(&why);
     if (r) { httpd_resp_set_status(q, "409 Conflict"); snprintf(s_buf, sizeof s_buf, "{\"queued\":false,\"refused\":\"%s\"}", why); }
     else { httpd_resp_set_status(q, "202 Accepted"); snprintf(s_buf, sizeof s_buf, "{\"queued\":true,\"note\":\"poll /status: runs goes up by one\"}"); }
     return httpd_resp_sendstr(q, s_buf);

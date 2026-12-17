@@ -23,6 +23,12 @@ const char *ota_refuse_name(ota_refuse_t r);
 #define OTA_TOKEN_MIN 16                         /* shorter build tokens disable OTA */
 #define OTA_TOKEN_MAX 64                         /* the handler reads at most 64 characters */
 bool ota_token_ok(const char *given, const char *expected, const char *placeholder);
+/* Wrong-token lockout for every token-guarded endpoint (POST /api/ota, POST /selftest): after AUTH_FAILS_MAX wrong tokens in a row,
+   every request is refused for AUTH_LOCK_MS, right token or not, so the token can't be guessed quickly. A right token resets the count. */
+#define AUTH_FAILS_MAX 5
+#define AUTH_LOCK_MS 60000u
+typedef struct { uint8_t fails; bool locked; uint32_t lock_ms; } auth_lim_t;
+bool auth_check(auth_lim_t *a, bool token_right, uint32_t now_ms);   /* true = let it through; counts failures (wraparound-safe time) */
 /* A newly booted image marks itself valid only once it has proved it can take the next update: Wi-Fi up and an HTTP
    request served (/status or the dashboard's /api/live poll), within OTA_VERIFY_MS of boot; otherwise it rolls back to the previous slot.
    A pack fault does NOT roll back (review M5: a real E_BQ or UV latch says nothing about the image, and a fix for it must be able to install).

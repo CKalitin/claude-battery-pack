@@ -37,3 +37,10 @@ ota_verify_t ota_verify(bool pending, bool wifi_up, bool served, uint32_t ms) {
     if (ms >= OTA_VERIFY_MS) return OTA_V_ROLLBACK;
     return OTA_V_WAIT;
 }
+
+bool auth_check(auth_lim_t *a, bool right, uint32_t now) {
+    if (a->locked) { if ((uint32_t)(now - a->lock_ms) < AUTH_LOCK_MS) return false; a->locked = false; a->fails = 0; }
+    if (right) { a->fails = 0; return true; }
+    if (++a->fails >= AUTH_FAILS_MAX) { a->locked = true; a->lock_ms = now; }
+    return false;
+}

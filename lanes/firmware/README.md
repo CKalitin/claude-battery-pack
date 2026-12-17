@@ -41,7 +41,7 @@ Pins: `lanes/pcb/bms/design/parts/esp32-pinmap.md`. The fw README audited all 29
 | Fault log, 32 entries in NVS | `selftest/st_log.c`, `esp/main/log_nvs.c` | logic host-tested; NVS untested |
 | SPI error rate (> 1 % over 10 s) | `selftest/st_rate.c` | host-tested |
 | Lid button state machine (short / long / off bands) | `selftest/st_button.c` | host-tested; the bands are defaults Chris hasn't confirmed ⚠️ |
-| `/status`, `/log`, `POST /selftest` JSON + guard | `selftest/st_web.c`, `esp/main/web.c` | JSON host-tested; HTTP and soft-AP only build |
+| `/status`, `/log`, `POST /selftest` JSON + guard (token and 5-wrong lockout since 2026-12-17, shared with OTA) | `selftest/st_web.c`, `esp/main/web.c` | JSON host-tested; HTTP and soft-AP only build |
 | Shunt frame parser | `selftest/shunt_proto.c` | from Chris's shunt repo; scale uncalibrated ⚠️ |
 | ESP32 HAL for the rev B pins | `esp/main/hal_esp.c` | builds with -Werror; never run |
 | BQ OTP table (42 registers) | `esp/main/otp_table.h`, made by `esp/gen_otp.py` from bq76952.md §7.3 | generated; **no OTP write code exists**, and none should run without the bench procedure |

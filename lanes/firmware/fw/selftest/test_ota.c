@@ -40,6 +40,15 @@ int main(void) {
     T(!ota_token_ok("", "", "CHANGE-ME"), "empty build token: OTA disabled");
     { char big[80]; memset(big, 'a', 65); big[65] = 0; T(!ota_token_ok(big, big, "CHANGE-ME"), "build token over 64 characters: OTA disabled"); }
     T(!ota_token_ok("CHANGE-ME-ota-token", "CHANGE-ME-ota-token", "CHANGE-ME-ota-token"), "the real 19-character placeholder disables OTA (mutation: not only by length)");
+    { auth_lim_t a = {0}; bool ok = true; for (int i = 0; i < 4; i++) ok &= !auth_check(&a, false, 1000);
+      T(ok && auth_check(&a, true, 1000), "4 wrong then right: through, count reset");
+      for (int i = 0; i < 5; i++) auth_check(&a, false, 2000);
+      T(!auth_check(&a, true, 2000) && !auth_check(&a, true, 2000 + AUTH_LOCK_MS - 1), "5 wrong: locked, even the right token, for 60 s");
+      T(auth_check(&a, true, 2000 + AUTH_LOCK_MS), "after 60 s the right token works");
+      for (int i = 0; i < 5; i++) auth_check(&a, false, 0xFFFFFF00u);
+      T(!auth_check(&a, true, 0x100u) && auth_check(&a, true, 0xFFFFFF00u + AUTH_LOCK_MS), "lockout survives the 49-day ms wrap");
+      auth_lim_t b = {0}; for (int i = 0; i < 5; i++) auth_check(&b, false, 0); auth_check(&b, true, AUTH_LOCK_MS);
+      T(b.fails == 0 && !b.locked, "lock expiry clears the count"); }
     printf("ota: %d checks, %d failures\n", n, f);
     return f != 0;
 }
