@@ -6,8 +6,8 @@ clean:
 	rm -f test_sim test_core test_temp test_live test_hist test_soc fuzz_core
 test_temp: test_temp.c ../core/pc_temp.c ../core/pc_temp.h
 	$(CC) $(CFLAGS) -o $@ test_temp.c ../core/pc_temp.c -lm
-CORE = test_core.c pack_sim.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c
-test_core: $(CORE) pack_sim.h ../core/pack_core.h ../selftest/selftest.h
+CORE = test_core.c pack_sim.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../selftest/st_cal.c
+test_core: $(CORE) pack_sim.h ../core/pack_core.h ../selftest/selftest.h ../selftest/st_cal.h
 	$(CC) $(CFLAGS) -o $@ $(CORE) -lm
 test_live: test_live.c ../core/pc_live.c ../core/pc_live.h ../core/pack_core.c ../core/pack_core.h ../core/pc_soc.c
 	$(CC) $(CFLAGS) -o $@ test_live.c ../core/pc_live.c ../core/pc_soc.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c -lm

@@ -1,4 +1,5 @@
 /* Phase 3 core against the pack simulator: close sequence, open, and the faults of increment 1. make core */
+#include "../selftest/st_cal.h"
 #include <stdio.h>
 #include <math.h>
 #include "pack_sim.h"
@@ -261,6 +262,19 @@ int main(void) {
       g.s.board_temp_c = 39; run(&g, 2000); CHECK("board 39 °C: charging again", g.s.rly_closed); }
     { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.qr1 = FET_SHORT; run(&g, 300);
       CHECK("charger relay closes uncommanded (upper FET short): E_RLY, everything opens", g.p.state == PC_FAULT && g.p.fault == E_RLY && !(g.s.out & OUT_GV14_EN)); }
+    /* Calibration at its worst allowed corner (st_cal.c: gain 0.97, offset ±300 mA) can only move each current limit by a bounded amount (cal review 1 M2) */
+    { cal_blob_t lo; cal_defaults(&lo); cal_set(&lo, "shunt_gain", CAL_FIELDS[CAL_SHUNT_GAIN_PPM].lo);   /* the table's own limits: widening a range fails this test */
+      static const int32_t L[] = {PC_IDLE_MA, PC_C2_MA, PC_CONT_A * 1000, PC_BURST_CAP_A * 1000, PC_BREAK_MAX_A * 1000}; bool ok = true;
+      for (int i = 0; i < 5; i++) for (int sgn = -1; sgn <= 1; sgn += 2) for (int k = 0; k < 2; k++) { const int32_t off = k ? CAL_FIELDS[CAL_SHUNT_OFFSET_MA].hi : CAL_FIELDS[CAL_SHUNT_OFFSET_MA].lo;
+          ok &= cal_set(&lo, "shunt_off", off); const int32_t real = sgn * (int32_t)((int64_t)L[i] * 1031 / 1000 + 301);   /* 3.1 % and 301 mA past the limit */
+          if (sgn * cal_shunt_ma(&lo, real) <= L[i]) { ok = false; printf("  cal hides %d mA: real %d reads %d (off %d)\n", (int)L[i], (int)real, (int)cal_shunt_ma(&lo, real), (int)off); } }
+      CHECK("worst calibration: every current limit still trips within 3.1 % + 0.3 A of it, both directions", ok); }
+    { cal_blob_t w; cal_defaults(&w); cal_set(&w, "shunt_gain", CAL_FIELDS[CAL_SHUNT_GAIN_PPM].lo); cal_set(&w, "shunt_off", CAL_FIELDS[CAL_SHUNT_OFFSET_MA].lo);   /* the corner that reads charge smallest */
+      pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3400, 3400, 3400}, .stack_mv = 13600, .load_mv = 13600, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80, .ac_sense = true};
+      pc_t p; pc_init(&p); p.state = PC_CLOSED; p.t_rly = 0; p.t_mis = 0; pc_out_t o;
+      for (x.now_ms = 1000; x.now_ms < 1500; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      x.current_ma = cal_shunt_ma(&w, -26200); for (; x.now_ms < 3600; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
+      CHECK("worst calibration: a real 26.2 A charge still latches C2 within 2 s", p.chg_latched && !p.chg_on); }
     { pc_in_t x = {.sample_ok = true, .cell_mv = {3400, 3400, 3400, 3400}, .stack_mv = 13600, .load_mv = 13600, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 80, .ac_sense = true};
       pc_t p; pc_init(&p); p.state = PC_CLOSED; p.t_rly = 0; p.t_mis = 0; pc_out_t o;
       for (x.now_ms = 1000; x.now_ms < 1500; x.now_ms += 10) { o = pc_step(&p, &x); x.rly_driven = (o.outs & OUT_CHG_RLY_EN) != 0; }
