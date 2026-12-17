@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: PCB-30 harness rev W done (main-battery fit PASS); waiting on Chris (which emails) and NextPCB (1/2-set price); lean mode until midnight
+Current task: waiting: Chris on PCB-30 (which harness emails), NextPCB (1/2-set harness price, LED EQ release); no vendor mail since 16 Dec 15:09 UTC
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
 Next step: on Chris's PCB-30 answer send the chosen emails (Taylor with harness-quote-W.zip); post NextPCB prices without the C18 line; LED20 dot in next LED rev
 
