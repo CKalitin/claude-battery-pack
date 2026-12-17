@@ -15,7 +15,7 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 |---|---|---|---|---|---|
 | B0 | boot | reset cause, 3V3 (ADC), USB present, LED rail off | within limits | brown-out loop (3 in 60 s = latch) | |
 | B1 | boot (the coil enables stay low until B1, B1a, B1b and G0-G4 have passed) | BQ: device number, CRC, every OTP register of bq76952.md 7.3 against a table, **REG12 Config = 0xFD** | all equal | wrong or lost OTP, REG2 off | REG2 actually 5 V: no ADC (I1) |
-| B2 | boot | PACK, 4 cells, 3 BQ NTC, 2 ESP NTC, TH1301, AC_SENSE, IMD, shunt | in range and plausible (cells 2.5-3.65 V, NTC 0.1-3.2 V, spread < 10 K at rest) | open or shorted wires | an NTC that reads a plausible wrong value |
+| B2 | boot | PACK, 4 cells, 3 BQ NTC, 2 ESP NTC, TH1301, AC_SENSE, IMD, shunt | in range and plausible (cells 2.5-3.65 V, NTC 0.1-3.2 V; cell-NTC spread: see B2 note) | open or shorted wires | an NTC that reads a plausible wrong value |
 | B1a | boot, before any G or C step | **Wrong-OTP trap:** read 0x9236 from data memory. 0xFD = go on. **0x0D (REG2 off) = `E_OTP_REG2`: no test pulses, no close, say "BQ programmed before 2026-11-30: top up OTP to 0xFD".** Anything else = `E_OTP` | 0xFD | a board written with the old list | a REG2 that is enabled but not 5 V |
 | B1b | boot, after B1a | **REG2 is proven by its effect:** G3 and C3 must pull X2 and the relay node low. With REG2 absent U802/U1002 are unpowered and both nodes stay high, so G3 and C3 fail together = `E_REG2` (a FET open on one path fails only its own) | both pass | REG2 missing, cut, or shorted low | exact voltage |
 | G0 | boot | X2 (SNS_GV14) high with both off | high | open coil, both FETs shorted | |
@@ -36,6 +36,15 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | I1r | once per power cycle, before close | BQ REG2 off (0x0098), pulse **GV14_EN and DDSG_HI together**: X2 stays high; REG2 on again, DDSG restored to 0xAA and read back. (GV14_EN alone, as written before 2026-12-01, could not detect anything: Q802 is off either way. Found by fw/selftest.) | high | REG2-to-+5V bridge | a bridge too weak to run U802 ⚠️ bench |
 | M1 | while charging | 60 Hz on IMD_ADC | present ⚠️ | open chassis lead | on battery only: no signal, report "unknown" |
 | M2 | 10 s | IMD r within ± 0.02 of the stored r0 | yes | insulation fault | uncalibrated board: alarm disabled, says so |
+
+**B2 cell-NTC spread (decided by pcb 2026-12-17, for firmware):**
+- Sensors: the 5 cell NTCs only: BQ TS1, TS3, DFETOFF and ESP NTC4, NTC5. Not TH1301 (board, runs warm).
+- Spread = max − min of those 5, computed only after each has passed its own 0.1-3.2 V open/short check.
+- Spread > 10 K: warning only, shown on /status and the dashboard; the close goes ahead.
+- Spread > 20 K: E_RANGE, a B2 fail, so no close. Re-checked at every boot, so it clears once the cells even out.
+- Why 20 K: the NTCs sit on large LF105 cells, and normal heat from use or charging (the inverter side) spreads them by a few K, maybe ~10 K. More than 20 K means a sensor off its cell, a wrong part, or a really hot cell, and any of those should block the close.
+- No "at rest" condition: the BQ's no-current time isn't known across a SHUTDOWN.
+- ⚠️ Bench: log the 5-NTC spread after a full-power inverter run and after a full charge. Change the thresholds only if the measured spread comes within 5 K of them.
 
 ## 3. Not testable on the board (say so in the report)
 Coil contact weld before the first close (only S1 and LOAD+ show it), **the REG2 voltage itself: nothing on rev B measures it.** main-battery asked that the coil stay off until REG2 measures 5 V: on rev B the board can only check the register (B1a) and the effect (B1b); 4.5-5.5 V is measured once by hand at bring-up (I1). Next rev: a 2-resistor divider from REG2 to the free GPIO5 (ADC1) would do it properly. The BQ's own comparators (a true OV/UV trip needs the bench), R911 health beyond P3, chassis lead on battery, both gate-source shorts at the same time.
