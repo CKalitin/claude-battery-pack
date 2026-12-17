@@ -4,7 +4,7 @@ Current task: waiting: Chris on PCB-30 (which harness emails), NextPCB (1/2-set 
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
 Next step: lean overnight (ops budget): only required work before 08:00; on Chris PCB-30 answer send chosen emails; post NextPCB prices without C18; Backplane trial (PCB-32) after the squeeze
 
-Last result: 17 Dec 09:47 UTC checkpoint: no vendor mail (NextPCB promo only), no messages; rev W unchanged
+Last result: 17 Dec 12:47 UTC checkpoint: no vendor mail, no messages; rev W unchanged
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
