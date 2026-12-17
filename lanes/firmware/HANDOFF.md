@@ -2,7 +2,7 @@
 
 ## What I'm doing
 Plan phase 8 (calibration, auth, sleep). Calibration store done and reviewed twice (st_cal, cal_nvs, bring-up `cal` commands, shunt correction, 3V3 rail for the ESP NTCs, box-air display). Token lockout on POST /selftest and /api/ota done and reviewed.
-**Exact next step:** calibration checklist done (spec/bringup-fw.md). Next: sim cases for the calibration extremes through the core trips; imd_r0 once the bench gives the ratio; idle timer when FW-4 is answered.
+**Exact next step:** balancing done and reviewed (spec/balancing.md; bench checks listed there). Next bench-independent work: none urgent; review plan phases 4–5 for gaps (SOH, energy ledger, per-group resistance). imd_r0 once the bench gives the ratio; idle timer when FW-4 is answered.
 
 ## Open threads
 | Item | Waits on |

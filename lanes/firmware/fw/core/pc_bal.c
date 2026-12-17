@@ -3,7 +3,7 @@
 #define PC_T_BAD (-32768)
 #endif
 uint8_t pc_bal_pick(const pc_bal_in_t *in, uint8_t prev) {
-    if (!in || !in->ok || !in->cell_mv || in->fault || in->current_ma > PC_BAL_MAX_DSG_MA) return 0;
+    if (!in || !in->ok || !in->cell_mv || in->fault || in->current_ma > PC_BAL_MAX_MA || in->current_ma < -PC_BAL_MAX_MA || in->n_dc <= 0 || !in->cell_dc) return 0;
     if (in->board_dc == PC_T_BAD || in->board_dc >= PC_BAL_HOT_BOARD_DC) return 0;
     for (int i = 0; i < in->n_dc; i++) if (!in->cell_dc || in->cell_dc[i] == PC_T_BAD || in->cell_dc[i] >= PC_BAL_HOT_CELL_DC) return 0;
     int lo = in->cell_mv[0], hi = in->cell_mv[0];

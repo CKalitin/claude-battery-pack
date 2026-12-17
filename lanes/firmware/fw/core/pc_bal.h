@@ -11,7 +11,8 @@
 #define PC_BAL_STOP_MV     5      /* and stops within this of the lowest */
 #define PC_BAL_HOT_CELL_DC 450    /* no balancing at or above 45 °C cells ⚠️ */
 #define PC_BAL_HOT_BOARD_DC 550   /* nor at or above 55 °C board: the BQ itself heats up to about 11 K (bq76952.md §3) ⚠️ */
-#define PC_BAL_MAX_DSG_MA  5000   /* only while charging or at rest: not under a discharge above 5 A */
-typedef struct { bool ok; const int *cell_mv; const int *cell_dc; int n_dc; int board_dc; int current_ma; bool fault; } pc_bal_in_t;   /* current: + = discharge */
+#define PC_BAL_MAX_MA      5000   /* only at rest or at the end of charge: not above 5 A either way (charge current through unequal group or busbar resistance shifts readings by mV, review m7) */
+#define PC_BAL_UNKNOWN     0xFF   /* read-back failed: shown as unknown */
+typedef struct { bool ok; const int *cell_mv; const int *cell_dc; int n_dc; int board_dc; int current_ma; bool fault; } pc_bal_in_t;   /* current: + = discharge; n_dc 0 = no temperatures = no balancing */
 uint8_t pc_bal_pick(const pc_bal_in_t *in, uint8_t prev);   /* bit i = cell i+1; prev = last mask, for the hysteresis. Never two adjacent bits, never more than 2 */
 #endif

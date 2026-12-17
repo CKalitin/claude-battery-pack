@@ -99,15 +99,15 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); const bool changed = own != s_core_outs;
     if (changed) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
     {   /* balancing (spec/balancing.md, core/pc_bal): decided once a second; any output change stops it at once and holds it off for that second */
-        static uint8_t want; static uint32_t next_ms;
-        if (changed) { if (want || s_bal_seen) hal_bq_balance(0); want = 0; s_bal_seen = 0; next_ms = x.now_ms + 1000; }
+        static uint8_t want; static uint32_t next_ms;                              /* want = the mask last written successfully */
+        if (changed) { if (hal_bq_balance(0)) want = 0; next_ms = x.now_ms + 1000; }   /* on a failed 0, want stays set, so next second writes 0 again (review M1) */
         else if ((int32_t)(x.now_ms - next_ms) >= 0) {
             next_ms = x.now_ms + 1000;
+            uint8_t seen = 0; s_bal_seen = hal_bq_balance_read(&seen) ? seen : PC_BAL_UNKNOWN;   /* read first: last second's write has had its up-to-1 s to act (review M2) */
             const pc_bal_in_t b = {.ok = ok, .cell_mv = x.cell_mv, .cell_dc = x.cell_dc, .n_dc = 5, .board_dc = x.board_dc, .current_ma = x.current_ma,
                                    .fault = s_core.state == PC_FAULT || !sh || alert || x.bq_any || r->latched || (s_core.state != PC_READY && s_core.state != PC_CLOSED)};   /* not during precharge, closing or opening */
             const uint8_t m = pc_bal_pick(&b, want);
-            if (m || want) hal_bq_balance(m);                                          /* re-sent every second while on (restarts the BQ's 20 s timer); one 0 when it ends */
-            want = m; uint8_t seen = 0; s_bal_seen = hal_bq_balance_read(&seen) ? seen : 0;   /* show what the BQ really does: it stops on its own on a protection alert */
+            if ((m || want || (s_bal_seen && s_bal_seen != PC_BAL_UNKNOWN)) && hal_bq_balance(m)) want = m;   /* re-sent every second while on (restarts the BQ's 20 s timer); 0 until it takes */
         }
     }
     { int mn = x.cell_mv[0]; for (int i = 1; i < 4; i++) if (x.cell_mv[i] < mn) mn = x.cell_mv[i];
@@ -295,7 +295,7 @@ void app_main(void) {
         if (rerun) {                                                           /* /selftest or a cleared fault: only with the contactor open, checked again here */
             st_req_t q = st_selftest_allowed(in, k);
             if (q == ST_REQ_OK && !job_claim()) printf("selftest refused: firmware update running\n");
-            else if (q == ST_REQ_OK) { boot_test(&h, &r, &logged); job_release(); ran = true; t0 = t_retry = esp_timer_get_time();
+            else if (q == ST_REQ_OK) { hal_bq_balance(0); boot_test(&h, &r, &logged);   /* no bleed during the test's cell checks (balancing review m5) */ job_release(); ran = true; t0 = t_retry = esp_timer_get_time();
 #if CONFIG_BMS_CORE_BENCH
                 pc_bus_charged(&s_core, now_ms());
 #endif

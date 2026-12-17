@@ -193,7 +193,7 @@ bool hal_bq_balance(uint8_t m4) {
     return bq_sub(0x0083) && bq_wr(0x40, lo) && bq_wr(0x41, hi) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x83 + 0x00 + lo + hi)) && bq_wr(0x61, 6);   /* checksum, length 6 (TRM p. 13) */
 }
 bool hal_bq_balance_read(uint8_t *m4) {                       /* what the BQ is really balancing: it stops on its own on a protection alert, CONFIG_UPDATE, PF, sleep */
-    uint8_t d[2], e, f; if (!bq_sub(0x0083)) return false; vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1);
+    uint8_t d[2], e, f; if (!bq_sub(0x0083)) return false; esp_rom_delay_us(2000);   /* 2 ms busy wait: a 1-tick vTaskDelay is 10 ms at 100 Hz (review m3) */
     if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != 0x0083 || !bq_rd(0x40, &d[0]) || !bq_rd(0x41, &d[1])) return false;   /* echo must match, else stale */
     const uint16_t v = (uint16_t)(d[0] | d[1] << 8); *m4 = (uint8_t)((v & 0x7) | ((v & 0x8000) ? 0x8 : 0)); return true;
 }

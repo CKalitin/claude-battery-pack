@@ -35,7 +35,8 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     if (in->sample_ok) ADD(",\"cells\":[%d.%03d,%d.%03d,%d.%03d,%d.%03d]", in->cell_mv[0] / 1000, in->cell_mv[0] % 1000, in->cell_mv[1] / 1000, in->cell_mv[1] % 1000,
                            in->cell_mv[2] / 1000, in->cell_mv[2] % 1000, in->cell_mv[3] / 1000, in->cell_mv[3] % 1000);
     else ADD(",\"cells\":null");
-    ADD(",\"balancing\":[%s,%s,%s,%s],\"temps\":{\"cell\":[", x->bal_mask & 1 ? "true" : "false", x->bal_mask & 2 ? "true" : "false", x->bal_mask & 4 ? "true" : "false", x->bal_mask & 8 ? "true" : "false");
+    if (x->bal_mask == 0xFF) ADD(",\"balancing\":null,\"temps\":{\"cell\":[");   /* read-back failed: unknown (PC_BAL_UNKNOWN) */
+    else ADD(",\"balancing\":[%s,%s,%s,%s],\"temps\":{\"cell\":[", x->bal_mask & 1 ? "true" : "false", x->bal_mask & 2 ? "true" : "false", x->bal_mask & 4 ? "true" : "false", x->bal_mask & 8 ? "true" : "false");
     for (int i = 0; i < 5; i++) { if (i) ADD(","); k = temp(o, n, k, in->cell_dc[i]); }
     ADD("],\"board\":"); k = temp(o, n, k, in->board_dc);
     ADD(",\"box_air\":"); k = temp(o, n, k, x->air_cal && in->board_dc != PC_T_BAD ? in->board_dc + x->air_off_dc : PC_T_BAD);   /* null until ntc_off is measured */
