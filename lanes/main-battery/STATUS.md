@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: full run (ops OK 17 Dec): A2 re-routed into the C16 WAGO pair, every check, STEP and reports regenerated without the NTC tip (heavy-run --alone, queued ~22:40 MST)
+Current task: full run (ops OK 17 Dec), pass 3: A2 is a dressed loop into the C16 WAGO pair (router kinked it; pass 2 sat 0.2 mm outside the cell footprint, moved in); all else PASS
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: read the run summary; commit STEP, clearance.txt, assembly-check.txt, DFM_report.txt (revert DXFs only if unchanged in content); A2 length into docs/harnesses.md; post results on MB-39
 Last result: 2026-12-16 P17 dropped from BOM, maker rules, harnesses, README, model (b9d230b0, makers PASS); PCB-30 corrected
