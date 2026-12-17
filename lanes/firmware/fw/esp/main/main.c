@@ -112,6 +112,7 @@ size_t bms_live(char *o, size_t n) {                                            
     x.st_latched = r.latched; x.st_fault = r.fault; bool untested = false;           /* "pass" only when every check passed (review m7); else fail or incomplete */
     for (int i = 0; i < ST_COUNT; i++) { if (r.r[i] == ST_FAIL && !x.st_first) x.st_first = st_name((st_id_t)i); if (r.r[i] == ST_NOT_TESTED) untested = true; }
     x.st_pass = !r.latched && !x.st_first && !untested;
+    x.air_off_dc = cal_get(&s_cal, CAL_BOARD_NTC_OFFSET_DC, &x.air_cal);
     return pc_live_json(&p, &in, &x, o, n);
 }
 #else

@@ -11,7 +11,7 @@ int main(void) {
     pc_live_extra_t x = {.outs = OUT_GV14_EN | OUT_CHG_RLY_EN, .st_pass = true, .soc = &soc};
     p.state = PC_CLOSED; p.chg_on = true; pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
     p.state = PC_FAULT; p.fault = E_TEMP; p.why = "quote \" backslash \\ newline \n <img src=x onerror=alert(1)>"; p.t_state = 9000; x.outs = 0;
-    pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
+    x.air_cal = true; x.air_off_dc = -85; pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
     pc_init(&p); in.sample_ok = false; in.shunt_ok = false; x.st_latched = true; x.st_fault = E_SPI; x.st_pass = false; x.st_first = "B1a";
     pc_live_json(&p, &in, &x, b, sizeof b); puts(b);
     { pc_t q; pc_init(&q); q.ever_opened = true; q.t_last_open = 0; pc_in_t w = in; w.sample_ok = true; w.stack_mv = 13200; w.load_mv = 13100; pc_live_extra_t y = {0};

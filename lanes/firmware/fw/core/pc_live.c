@@ -38,6 +38,7 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     ADD(",\"balancing\":[false,false,false,false],\"temps\":{\"cell\":[");      /* balancing control not written yet */
     for (int i = 0; i < 5; i++) { if (i) ADD(","); k = temp(o, n, k, in->cell_dc[i]); }
     ADD("],\"board\":"); k = temp(o, n, k, in->board_dc);
+    ADD(",\"box_air\":"); k = temp(o, n, k, x->air_cal && in->board_dc != PC_T_BAD ? in->board_dc + x->air_off_dc : PC_T_BAD);   /* null until ntc_off is measured */
     ADD("},\"contactor\":%s,\"charger_relay\":%s,\"ac\":%s,\"inverter\":null", (x->outs & OUT_GV14_EN) ? "true" : "false", (x->outs & OUT_CHG_RLY_EN) ? "true" : "false", in->ac_sense ? "true" : "false");
     int tmin = 32767; for (int i = 0; i < 5; i++) if (in->cell_dc[i] != PC_T_BAD && in->cell_dc[i] < tmin) tmin = in->cell_dc[i];
     ADD(",\"cell_low_mv\":%d,\"limit_a\":%d", PC_UV_MV, pc_burst_limit_a(tmin == 32767 ? PC_T_BAD : tmin, in->soc_pct));

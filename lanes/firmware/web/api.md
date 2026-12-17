@@ -12,7 +12,7 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
   "v": 13.21, "i": 12.4,      // pack V, A. + = discharge (out of the pack), − = charge. The page shows the size with "out"/"in"
   "cells": [3.301, 3.299, 3.304, 3.300],
   "balancing": [false, false, true, false],
-  "temps": {"cell": [24.1, 24.6, 23.9, 24.3, 24.0], "board": 31.2},
+  "temps": {"cell": [24.1, 24.6, 23.9, 24.3, 24.0], "board": 31.2, "box_air": 22.7},   // box_air = board sensor + bench offset (cal ntc_off), null until measured; display only
   "contactor": true, "charger_relay": false, "ac": false, "inverter": true,
   "cell_low_mv": 2950,         // the page marks a cell group red below this (firmware value, not hard-coded in the page)
   "limit_a": 300,              // present discharge cap, A: min(EVE Table 13, MRBF 300 A interim)
