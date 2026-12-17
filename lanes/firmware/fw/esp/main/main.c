@@ -27,7 +27,7 @@ bool hal_bq_alert(void);
 uint32_t hal_bq_alert_count(void);
 bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]);
 bool hal_bq_alarm_clear(uint16_t bits);
-bool hal_bq_alarm_mask(void);
+bool hal_bq_alarm_mask(void); bool hal_bq_balance(uint8_t m4); bool hal_bq_balance_read(uint8_t *m4);
 static bool bq_latch_clear(void) { uint16_t a = 0; uint8_t ss[3]; if (hal_bq_alarm_read(&a, ss)) hal_bq_alarm_clear(a); return true; }   /* every clear also clears Alarm Status 0x62 (spec guard 2); a lasting fault re-latches at once */
 bool hal_button(void);
 void web_start(void);
@@ -50,6 +50,7 @@ static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #include "pack_core.h"
 #include "pc_temp.h"
 #include "pc_live.h"
+#include "pc_bal.h"
 #include "pc_hist.h"
 #include "pc_soc.h"
 #ifdef CONFIG_BMS_LOADP_BLEED
@@ -71,6 +72,7 @@ static pc_hist_t s_hist; static SemaphoreHandle_t s_hx; static uint32_t s_hist_l
 static pc_soc_t s_soc, s_soc_pub;   /* display-only charge estimate: the core never reads it (pc_soc.h) */
 static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs_pub;   /* copies for /api/live, under s_mx */                                               /* latest Safety Status class, from the loop below */
 #define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
+static uint8_t s_bal_seen, s_bal_pub;                                             /* cells the BQ reports balancing (bit i = cell i+1); _pub under s_mx */
 static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
 static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     st_sample_t sm; memset(&sm, 0, sizeof sm); const bool ok = h->sample(h->ctx, &sm); int ma = 0; bool oc = false; const bool sh = h->shunt(h->ctx, &ma, &oc);
@@ -94,7 +96,20 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     if (s_pumping && !pre) h->set(h->ctx, OUT_PUMP_RUN, false);                         /* review m3: a queued burst stops when precharge ends */
     s_pumping = pre;
     if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
-    const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); if (own != s_core_outs) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
+    const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); const bool changed = own != s_core_outs;
+    if (changed) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
+    {   /* balancing (spec/balancing.md, core/pc_bal): decided once a second; any output change stops it at once and holds it off for that second */
+        static uint8_t want; static uint32_t next_ms;
+        if (changed) { if (want || s_bal_seen) hal_bq_balance(0); want = 0; s_bal_seen = 0; next_ms = x.now_ms + 1000; }
+        else if ((int32_t)(x.now_ms - next_ms) >= 0) {
+            next_ms = x.now_ms + 1000;
+            const pc_bal_in_t b = {.ok = ok, .cell_mv = x.cell_mv, .cell_dc = x.cell_dc, .n_dc = 5, .board_dc = x.board_dc, .current_ma = x.current_ma,
+                                   .fault = s_core.state == PC_FAULT || !sh || alert || x.bq_any || r->latched || (s_core.state != PC_READY && s_core.state != PC_CLOSED)};   /* not during precharge, closing or opening */
+            const uint8_t m = pc_bal_pick(&b, want);
+            if (m || want) hal_bq_balance(m);                                          /* re-sent every second while on (restarts the BQ's 20 s timer); one 0 when it ends */
+            want = m; uint8_t seen = 0; s_bal_seen = hal_bq_balance_read(&seen) ? seen : 0;   /* show what the BQ really does: it stops on its own on a protection alert */
+        }
+    }
     { int mn = x.cell_mv[0]; for (int i = 1; i < 4; i++) if (x.cell_mv[i] < mn) mn = x.cell_mv[i];
       pc_soc_step(&s_soc, x.now_ms, x.shunt_ok, x.current_ma, s_core.full_stops, x.sample_ok, mn); }
     if (ok && sh && now_ms() / 1000 != s_hist_last_s && s_hx && xSemaphoreTake(s_hx, 0) == pdTRUE) {   /* one sample a second; skipped while /api/history streams */
@@ -102,7 +117,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
         for (int i = 0; i < 5; i++) if (x.cell_dc[i] != PC_T_BAD && (tm == PC_HIST_NONE || x.cell_dc[i] > tm)) tm = x.cell_dc[i];
         s_hist_last_s = now_ms() / 1000; pc_hist_add(&s_hist, s_hist_last_s, x.stack_mv, x.current_ma, mn, mx, tm); xSemaphoreGive(s_hx);
     }
-    if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_soc_pub = s_soc; s_core_in_pub = x; s_core_outs_pub = own; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
+    if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_soc_pub = s_soc; s_core_in_pub = x; s_core_outs_pub = own; s_bal_pub = s_bal_seen; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
 }
 bool bms_history(uint32_t span_s, pc_emit_t emit, void *ctx) {                     /* httpd task: GET /api/history */
     if (!s_hx || xSemaphoreTake(s_hx, pdMS_TO_TICKS(500)) != pdTRUE) return false;
@@ -110,7 +125,7 @@ bool bms_history(uint32_t span_s, pc_emit_t emit, void *ctx) {                  
 }
 size_t bms_live(char *o, size_t n) {                                                   /* httpd task: GET /api/live (web/api.md) */
     static pc_t p; static pc_in_t in; pc_live_extra_t x = {0}; static st_report_t r; static pc_soc_t soc;
-    xSemaphoreTake(s_mx, portMAX_DELAY); soc = s_soc_pub; x.soc = &soc; p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; x.cal_rejected = s_info.cal_rejected; xSemaphoreGive(s_mx);
+    xSemaphoreTake(s_mx, portMAX_DELAY); soc = s_soc_pub; x.soc = &soc; p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; x.cal_rejected = s_info.cal_rejected; x.bal_mask = s_bal_pub; xSemaphoreGive(s_mx);
     x.st_latched = r.latched; x.st_fault = r.fault; bool untested = false;           /* "pass" only when every check passed (review m7); else fail or incomplete */
     for (int i = 0; i < ST_COUNT; i++) { if (r.r[i] == ST_FAIL && !x.st_first) x.st_first = st_name((st_id_t)i); if (r.r[i] == ST_NOT_TESTED) untested = true; }
     x.st_pass = !r.latched && !x.st_first && !untested;

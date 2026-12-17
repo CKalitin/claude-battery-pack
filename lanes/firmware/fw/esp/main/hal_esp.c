@@ -185,6 +185,18 @@ static uint8_t h_inputs(void *c) { (void)c; return inputs_raw(); }
 static void h_delay(void *c, int ms) { (void)c; vTaskDelay(pdMS_TO_TICKS(ms)); }
 static bool h_reg2(void *c, bool on) { (void)c; return bq_sub(0x0098) && bq_wr(0x40, on ? 0xFD : 0x0D) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x98 + (on ? 0xFD : 0x0D))) && bq_wr(0x61, 5); }
 static bool h_button(void *c) { (void)c; return !gpio_get_level(P_BUTTON); }
+/* Host balancing (spec/balancing.md; pcb fact check 2026-12-17, TRM SLUUBY2B p. 13, 85, 175): CB_ACTIVE_CELLS 0x0083, 16-bit mask, cell n = bit n-1,
+   our cell 4 is on VC16 = bit 15 ⚠️ bench (write 0x8000, read back, CBSTATUS3). Runs for Cell Balance Interval (20 s default) after each write; 0 stops at once. */
+static uint16_t bal16(uint8_t m4) { return (uint16_t)((m4 & 0x7) | ((m4 & 0x8) ? 0x8000 : 0)); }
+bool hal_bq_balance(uint8_t m4) {
+    const uint16_t v = bal16(m4); const uint8_t lo = (uint8_t)v, hi = (uint8_t)(v >> 8);
+    return bq_sub(0x0083) && bq_wr(0x40, lo) && bq_wr(0x41, hi) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x83 + 0x00 + lo + hi)) && bq_wr(0x61, 6);   /* checksum, length 6 (TRM p. 13) */
+}
+bool hal_bq_balance_read(uint8_t *m4) {                       /* what the BQ is really balancing: it stops on its own on a protection alert, CONFIG_UPDATE, PF, sleep */
+    uint8_t d[2], e, f; if (!bq_sub(0x0083)) return false; vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1);
+    if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != 0x0083 || !bq_rd(0x40, &d[0]) || !bq_rd(0x41, &d[1])) return false;   /* echo must match, else stale */
+    const uint16_t v = (uint16_t)(d[0] | d[1] << 8); *m4 = (uint8_t)((v & 0x7) | ((v & 0x8000) ? 0x8 : 0)); return true;
+}
 bool hal_button(void) { return h_button(NULL); }                                                     /* pressed = low: J208.1 to GND pulls TS2 (R418 1 k) and, through D404, BUTTON (R419 100 k up); netlist 2026-12-02, phase3 review row 9 */
 static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_RESET : P_INV_SET;   /* on = inverter ON = RESET coil = CN301 1-2 open (INV_STATE high); off = SET coil = shorted = remote off (INV_STATE low). pcb inverter-remote.md; was swapped before 2026-12-16 */
     gpio_set_level(p, 1); vTaskDelay(pdMS_TO_TICKS(30)); gpio_set_level(p, 0); return true; }   /* TODO: hardware timer; spec 20-50 ms, never both */
@@ -286,6 +298,7 @@ bool hal_bu_sub_write2(uint16_t sub, uint16_t v) {          /* subcommand with 2
     return bq_sub(sub) && bq_wr(0x40, lo) && bq_wr(0x41, hi) && bq_wr(0x60, (uint8_t)~(uint8_t)((sub & 0xFF) + (sub >> 8) + lo + hi)) && bq_wr(0x61, 6);
 }
 bool hal_bu_cfg(bool enter) { return bq_cfg(enter); }
+
 bool hal_bu_key(uint16_t k) { return bq_sub(k); }          /* security key word, little endian to 0x3E/0x3F (TRM 7.x key access) */
 bool hal_bu_dm_write(uint16_t a, uint16_t v, uint8_t n) {   /* one §7.3 row, 1 or 2 bytes, inside CONFIG_UPDATE */
     if (n == 1) return bq_dm_write(a, (uint8_t)v);

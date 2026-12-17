@@ -10,6 +10,7 @@ for k, x in enumerate(d): check(f"case {k}: every api.md field", all(f in x for 
 check("charging, current sign kept (- = charge)", d[0]["state"] == "CHARGING" and d[0]["i"] == -12.4 and d[0]["v"] == 13.205)
 check("NTC: -1.5 C and a bad NTC as null", d[0]["temps"]["cell"][1] == -1.5 and d[0]["temps"]["cell"][2] is None and d[0]["temps"]["cell"][3] == -0.5)
 check("box air: null until ntc_off is measured, then board + offset", d[0]["temps"]["box_air"] is None and d[1]["temps"]["box_air"] == 22.7 and d[0]["temps"]["board"] == 31.2)
+check("balancing mask: none, then cells 1 and 4", d[0]["balancing"] == [False] * 4 and d[1]["balancing"] == [True, False, False, True])
 check("cal state: default and set", d[0]["cal"] == {"mask": 0, "rejected": False} and d[1]["cal"] == {"mask": 5, "rejected": True})
 check("fault text survives quotes, backslash, newline", d[1]["fault"]["text"].startswith('quote " backslash \\ newline \n') and d[1]["fault"]["code"] == "E_TEMP" and d[1]["fault"]["since"] == 9)
 check("no data: v, i, cells null; self-test latch shown", d[2]["v"] is None and d[2]["i"] is None and d[2]["cells"] is None and d[2]["state"] == "FAULT" and d[2]["selftest"] == {"state": "fail", "first": "B1a"})

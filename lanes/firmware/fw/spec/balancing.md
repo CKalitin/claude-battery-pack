@@ -16,13 +16,23 @@ The pack is 4S2P LFP (LF105). The BQ76952 bleeds about 50 mA from one cell group
 | Not when hot | any cell NTC ≥ 45 °C ⚠️, board ≥ 55 °C ⚠️, or any NTC bad | the bleed heats the BQ; a missing temperature means no balancing |
 | Not when faulted | pack FAULT, no BQ sample, a cell reading ≤ 0 or above 4.0 V | |
 
-## Wiring into the firmware (not done yet)
-- **Command:** host balancing through the BQ subcommand `CB_ACTIVE_CELLS` with a 16-bit cell mask. Cell 4 sits on VC16, so cell n = bit 0, 1, 2 and 15 ⚠️. pcb is asked to confirm the subcommand, the bit mapping and any built-in timeout before the HAL drives it.
-- Re-sent every second with the new mask, and mask 0 on FAULT, sleep and any output change.
-- `/api/live` `"balancing"` (today always false) shows the real mask.
-- **Measurement:** while a cell bleeds, its reading drops by about 50 mA × the cell path resistance. The policy uses the readings as they are. With 5 mV hysteresis this is expected to be harmless ⚠️ (bench check).
+## Wiring (core build only, esp/main/main.c core_tick and hal_esp.c; not run on hardware)
+- **Command (pcb fact check 2026-12-17, TRM SLUUBY2B p. 13, 85, 175):**
+  - Subcommand `CB_ACTIVE_CELLS` 0x0083: mask little-endian at 0x40/0x41, then checksum and length 6. It works SEALED.
+  - Cell n = bit n−1. Our cell 4 is on VC16, so it is bit 15 ⚠️ (bench: write 0x8000, read it back, and check CBSTATUS3).
+  - Cell Balance Max Cells applies only to autonomous balancing, so host masks ignore it.
+- **Timing:**
+  - The policy runs once a second in the READY and CLOSED states, never during precharge, closing or opening.
+  - While on, the mask is re-sent every second. Each write restarts the BQ's Cell Balance Interval (20 s default), so if the ESP stops, balancing stops within 20 s.
+  - A 0 is written when balancing ends, and at once on any output change, which also holds balancing off for that second.
+- **The BQ stops by itself**, without telling us, on CONFIG_UPDATE, a Protections A alert or fault (except COV), PF, DEEPSLEEP and SHUTDOWN. It also stops above its own Max Internal Temp of 70 °C, and outside Min/Max Cell Temp (−20/60 °C, BQ thermistors).
+- **What the page shows:** the firmware reads 0x0083 back every second. `/api/live` `"balancing"` shows what the BQ reports, not what the firmware asked for.
+- **Off conditions on top of pc_bal:** no shunt reading, an unread ALERT, any BQ status bit, or a self-test latch.
+- **Heat (pcb):** 2 cells at a 55 °C board gives about 66 °C die typical, 81 °C at the bound. The BQ cuts out at 70 °C internal, under the 85 °C TOPR. ⚠️ 66 °C/W is JEDEC θJA: log the die temperature on the first balance run.
+- **Reading offset:** VC16 draws about 35 µA per balanced cell (p. 87), so cell 4 reads slightly low while balancing. The 5 mV hysteresis is expected to absorb this and the IR drop ⚠️ (bench).
+- **Optional, decided at bring-up:** Power Config CB_LOOP_SLOW (0x28A2) slows the scan while balancing, which raises the average current. The OTP table is unchanged.
 
 ## Open ⚠️
 - Thresholds (3.40 / 3.38 V, 15 / 5 mV, 45 / 55 °C) are first guesses, to be set from bench data.
-- pcb fact check: the subcommand, the bit mapping, the timeout, and whether 2 non-adjacent cells are fine for heat at 55 °C board.
+- Bench: the cell-4 bit, the die temperature on the first run, and whether a self-test rerun while balancing sees the bleed drop.
 - Fresh review before the HAL drives it.

@@ -1,4 +1,4 @@
-Current task: plan phase 4 balancing: policy spec + pure core done, waiting on pcb fact check before HAL wiring
+Current task: plan phase 4 balancing: wired in the core build, fresh review running
 Blockers: none
-Next step: pcb fact check (CB_ACTIVE_CELLS, cell-4 bit, timeout), then fresh review, then HAL wiring and /api/live balancing; imd_r0 waits for bench; idle timer when FW-4 is answered
-Last result: spec/balancing.md + core/pc_bal.c (≤2 non-adjacent cells, above 3.40 V, 15/5 mV hysteresis, off when hot, discharging, faulted or a reading is bad); test_bal 20/0, adjacency mutant caught
+Next step: fold the balancing review; imd_r0 waits for bench; idle timer when FW-4 is answered
+Last result: balancing wired (core build): pc_bal once a second in READY/CLOSED, CB_ACTIVE_CELLS re-sent while on (BQ 20 s timer is the backstop), 0 on any output change, read-back shown in /api/live; pcb fact check folded into spec/balancing.md; test_bal 20/0, test_live 17/0, 3 builds pass
