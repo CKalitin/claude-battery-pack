@@ -28,3 +28,30 @@ uint32_t led_soc_frame(uint8_t *p, int soc, uint8_t level) {
     }
     return led_limit(p, LED_N, LED_CAP_TYP_MA);
 }
+/* 3x5 glyphs, one byte per row (bit 2 = left), top row first */
+static const uint8_t GLYPH[11][5] = {
+    {7, 5, 5, 5, 7}, {2, 6, 2, 2, 7}, {7, 1, 7, 4, 7}, {7, 1, 7, 1, 7}, {5, 5, 7, 1, 1},
+    {7, 4, 7, 1, 7}, {7, 4, 7, 5, 7}, {7, 1, 1, 1, 1}, {7, 5, 7, 5, 7}, {7, 5, 7, 1, 7}, {7, 4, 6, 4, 7}};   /* 0-9, E */
+#define LED_COLS 21
+static int16_t s_at[LED_ROWS][LED_COLS]; static int s_at_ok;
+static void at_init(void) { if (s_at_ok) return; for (int k = 0; k < LED_ROWS; k++) for (int j = 0; j < LED_COLS; j++) s_at[k][j] = -1; for (int i = 0; i < LED_N; i++) s_at[LED_MAP[i][0]][LED_MAP[i][1]] = (int16_t)i; s_at_ok = 1; }
+/* glyph g with its top-left font cell at (cx, cy); cy counts font cells down from the top row */
+static void glyph(uint8_t *p, int g, int cx, int cy, uint8_t level) {
+    for (int r = 0; r < 5; r++) for (int col = 0; col < 3; col++) if (GLYPH[g][r] & (4 >> col))
+        for (int dk = 0; dk < 2; dk++) for (int dj = 0; dj < 2; dj++) {
+            const int k = LED_ROWS - 1 - 2 * (cy + r) - dk, j = 2 * (cx + col) + dj;
+            if (k < 0 || k >= LED_ROWS || j < 0 || j >= LED_COLS) continue;
+            const int i = s_at[k][j]; if (i >= 0) p[3 * i + 1] = level;   /* R only */
+        }
+}
+uint32_t led_fault_frame(uint8_t *p, int code, uint8_t level) {
+    /* The middle rows (k 8-24) have gaps for the panel's lettering, so the code goes in the clean top rows (k 24-33) and "E" in the
+       bottom rows (k 0-9); red alone already says "fault". Glyph rows: top cell cy = 0 is k 33/32. */
+    at_init(); memset(p, 0, 3 * LED_N);
+    if (code >= 0 && code <= 99) {
+        if (code >= 10) { glyph(p, code / 10, 1, 0, level); glyph(p, code % 10, 6, 0, level); }
+        else glyph(p, code, 4, 0, level);
+    }
+    glyph(p, 10, 4, 12, level);                                  /* E: rows k 9..0 */
+    return led_limit(p, LED_N, LED_CAP_TYP_MA);
+}

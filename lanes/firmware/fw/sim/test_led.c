@@ -34,6 +34,15 @@ int main(void) {
       T(amb > 0, "10 %: amber (no blue, green under red)");
       led_soc_frame(g, 100, 30); int all = 1; for (int i = 0; i < LED_N; i++) if (g[3 * i + 1] != 30) all = 0;
       T(all, "100 % at level 30 (854 mA): every pixel lit, unscaled"); }
+    { uint8_t g[LED_N * 3]; uint32_t u = led_fault_frame(g, 12, 255); int red = 0, other = 0;
+      for (int i = 0; i < LED_N; i++) { if (g[3 * i + 1]) red++; if (g[3 * i] || g[3 * i + 2]) other++; }
+      T(red > 20 && other == 0, "fault 12: red pixels only"); T(u <= LED_CAP_TYP_MA * 1000u, "fault frame under the cap");
+      uint8_t a[LED_N * 3], b[LED_N * 3]; led_fault_frame(a, 12, 255); led_fault_frame(b, 13, 255); T(memcmp(a, b, sizeof a) != 0, "12 and 13 differ");
+      led_fault_frame(a, 7, 255); led_fault_frame(b, 8, 255); T(memcmp(a, b, sizeof a) != 0, "7 and 8 differ");
+      led_fault_frame(a, -1, 255); led_fault_frame(b, 100, 255); T(memcmp(a, b, sizeof a) == 0, "out-of-range codes: E alone");
+      int all_distinct = 1; static uint8_t fr2[100][LED_N * 3]; for (int c = 0; c < 100; c++) led_fault_frame(fr2[c], c, 255);
+      for (int x = 0; x < 100; x++) for (int y = x + 1; y < 100; y++) if (!memcmp(fr2[x], fr2[y], LED_N * 3)) all_distinct = 0;
+      T(all_distinct, "codes 0-99 all give distinct frames on the checkerboard"); }
     printf("led: %d checks, %d failures\n", n_, f_);
     return f_ != 0;
 }

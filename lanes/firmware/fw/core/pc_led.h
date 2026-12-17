@@ -21,4 +21,8 @@ uint32_t led_limit(uint8_t *rgb, int n, uint32_t cap_ma);
 /* Charge bar: rows from the bottom lit up to soc_pct (the top lit row partly, in proportion). White; amber under 15 %.
    soc_pct < 0 (unknown) gives a black frame. level = brightness of a full row, 0-255. Returns the frame's µA. */
 uint32_t led_soc_frame(uint8_t *grb, int soc_pct, uint8_t level);
+/* Fault frame: the code number in the clean top rows, a red "E" at the bottom (0-99, 3x5 font, each font cell a 2x2 block of the grid = 2 pixels of the checkerboard).
+   Proposed format ⚠️ (ask-button.md: "red E + number"; LED code set still open). code outside 0-99 shows "E" alone.
+   ⚠️ Glyph columns assume j 0 (y = -77.8 mm) is the viewer's LEFT seen from the front: asked pcb 2026-12-17; if not, mirror j. */
+uint32_t led_fault_frame(uint8_t *grb, int code, uint8_t level);
 #endif
