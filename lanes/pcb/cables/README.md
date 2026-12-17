@@ -18,7 +18,7 @@
 
 ## 2026-12-16 rev W: WAGO spot from the solid fit; C18 removed
 
-- C16: main-battery's solid fit (c16_wago_fit.py) failed the 10 Dec WAGO spot (the +x WAGO inside the outlet body). The pair now stands side by side, 0.8 apart, clear of the outlet body: no interference, mains to low voltage ≥ 8.5 mm, assembly and fuse lift-out PASS. Tail route 30 → 38, so the L/N tails go 60 → 65 (min-length check). Leads stay 270: the new spot is nearer the bundle and the extra goes into the 150 lid loop.
+- C16: main-battery's solid fit (c16_wago_fit.py) failed the 10 Dec WAGO spot (the +x WAGO inside the outlet body). The pair now stands side by side, 0.8 apart, clear of the outlet body: no interference, mains to low voltage ≥ 8.5 mm, assembly and fuse lift-out PASS. Tail route 30 → 38, so the L/N tails go 60 → 65 (min-length check). Leads stay 270: the new spot is nearer the bundle and the extra goes into the 150 lid loop. Confirmed 17 Dec: main-battery routed A2 into the WAGO pair's bottom face (d96ec21c), route 65 + 50 = 115, so 120 + 150 loop = 270, the same cut. The sheet text still cites the 10 Dec route (69.9); this gets updated at the next sheet revision.
 - C18 removed. The BMS board in production (PCBWay YD1870679) has no J9: Chris decided on 30 Nov (B31, "Sensor on board taking over is good") that J209 stays out and the on-board TH1301 senses box air. Rev V added C18 for main-battery's P17 probe without checking the board. New check `chk_board`: every BMS end must name a header on `bms/hw/bms.kicad_pcb` with that pin count (selftest plants a J9 end and a wrong pin count).
 
 ## 2026-12-16 rev V: two-set re-quote (Chris PCB-30 "B")
