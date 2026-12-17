@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting: Chris on PCB-30 (which harness emails), NextPCB (1/2-set harness price, LED EQ release); PCB-32 backplane opinion posted for review
+Current task: NextPCB EQ2-1 (17 Dec): LED working Gerbers to approve, order on hold; my diff says they match (standard fab changes only); independent review running, then ask Chris on PCB-22
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
 Next step: lean overnight (ops budget): only required work before 08:00; on Chris PCB-30 answer send chosen emails; post NextPCB prices without C18; Backplane trial only on a next new board if Chris wants (no LED rev D)
 
-Last result: 17 Dec: Chris: no LED rev D; PCB-32 corrected, LED20 dot is a bring-up note only
+Last result: 17 Dec 16:xx UTC: EQ2-1 working Gerbers compared layer by layer (pcb-work/nextpcb/eq2-1217/findings.md): all holes present, no copper added inside board, inner NFP removal only, one +5V via 0.25 instead of 0.3
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
