@@ -1272,7 +1272,7 @@ def build(harness=True):
     # side by side along x, centre (131, 56, 304.5) (harness sheets rev V: keep out of y < 42, levers closed, tied to A2).
     # 16 Dec check run: this placement FAILS (panel_wago_b overlaps the NEMA outlet body, 929 mm3; mains gaps >= 12.3 mm were fine), so it is
     # moved to (118, 60, 312), the first clash-free placement of the 8 mm sweep with no LV or pack copper within 8 mm (tail reach 38 of 60 mm):
-    # check run 16 Dec PASS (interference none; mains to LV 10.9 mm (bms_pcb) once the NTC probe was dropped; assembly and fuse lift-out PASS). ⚠️ A2 not yet re-routed to end in them.
+    # check run 16 Dec PASS (interference none; mains to LV 10.9 mm (bms_pcb) once the NTC probe was dropped; assembly and fuse lift-out PASS). A2 ends in them since 17 Dec (dressed loop into the bottom entry face, harness17; full run PASS).
     for k, xc in (() if WAGO_C is None else (("a", WAGO_C[0] - 6.95), ("b", WAGO_C[0] + 6.95))):
         p[f"panel_wago_{k}"] = box(xc - 6.55, xc + 6.55, WAGO_C[1] - 4.15, WAGO_C[1] + 4.15, WAGO_C[2] - 9.3, WAGO_C[2] + 9.3)
     p["screws_panel"] = panel_screws()

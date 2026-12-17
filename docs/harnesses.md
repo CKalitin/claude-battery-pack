@@ -128,7 +128,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | ID | From → to | Ends | Pinout | Length (route + loop → order) |
 |---|---|---|---|---|
 | **A1 AC in** | Lid IEC C14 inlet (144, 0, 308) → NPB-360 C14 inlet (front, y 50) | Inlet side: Schurter 6162.0005 solder eyelets, leads stripped + tinned by the vendor, soldered and booted by Chris at lid assembly (C15 rev N+); charger side: **L-com ACPWRC-C13LR** right-angle C13 (field-term, screw terminals: the vendor terminates it) | L → L, N → N, PE → PE + PE jumper to chassis | 144 + 150 → **360** mm |
-| **A2 AC out** | NTS-400P CN500 (front, +y, (110, 62, 293)) → lid NEMA 5-15R (141, 49, 303) | CN500: **JST VHR-6N + SVH-21T-P1.1**; outlet: Qualtek 739W-X2/45 IDC, 14 AWG solid tails spliced to the stranded lead ⚠️ (outlet part TBD) | CN500-6 L → outlet brass (hot); CN500-4 N → outlet silver (neutral); CN500-1 FG → outlet ground → chassis; CN500-2, 3, 5 empty | 40 + 150 → **250** mm |
+| **A2 AC out** | NTS-400P CN500 (front, +y, (110, 62, 293)) → C16 WAGO 221-412 pair at (118, 60, 312) (L, N; bottom entry face z 302.7; 17 Dec) → lid NEMA 5-15R (141, 49, 303) via its 65 mm IDC tails (pcb rev W) | CN500: **JST VHR-6N + SVH-21T-P1.1**; outlet: Qualtek 739W-X2/45 IDC, 14 AWG solid tails spliced to the stranded lead ⚠️ (outlet part TBD) | CN500-6 L → outlet brass (hot); CN500-4 N → outlet silver (neutral); CN500-1 FG → outlet ground → chassis; CN500-2, 3, 5 empty | 40 + 150 → **250** mm |
 | **A3 PE bonds** | Inlet PE, outlet ground (carries inverter FG via A2) → PE splice = the M4 ring on the **front-plate FH-M4-12 PE stud** (y 75, z 324; D58, was the front +y top screw under D44), DIN 6796 M4 conical spring washer (McMaster 91477A141) + ISO 4035 M4 thin nut, zinc steel class 04 (McMaster 90695A035), 1.6 N·m (review-pebond5 M1: the spring washer keeps the clamp; history: a nyloc, a plain nut + tooth washer, then an all-metal lock nut with no elastic element); no star washer | M4 ring, one barrel, tails: inlet, outlet, charger PE, lid lead | — | see the PE bond leads table |
 
 ### PE bond leads (D58 as amended by review-pebond, 2026-12-04): 18 AWG green/yellow, 105 ℃, insulated rings both ends, vendor-built (W1)
@@ -194,7 +194,7 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | H6 | 80 mm fan -> inverter CN100 (fan's own leads, length unread ⚠️) | 59 | **110** |
 | H7 | ESP32 U.FL -> rear-plate RP-SMA bulkhead | 285 | **300 mm bought pigtail (Linx CSI-RGFB-300-UFFR), not cut** |
 | A1 | charger C13 -> lid C14 inlet | 150 + 150 | **350** |
-| A2 | inverter CN500 -> lid NEMA 5-15R | 45 + 150 | **255** (was exactly at the limit) |
+| A2 | inverter CN500 -> C16 WAGO pair (lid outlet tails) | 65 (dressed loop, 17 Dec; the shortest path is about 30) + 150 | **270** (pcb rev W; was 255 to the outlet terminal) |
 | A3 | PE leads and bond jumpers | see the PE bond leads table (§3) | |
 
 P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/ties17.py`).

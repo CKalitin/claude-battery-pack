@@ -348,11 +348,18 @@ def build(solids=True):
            (151.0, 52.0, 293.5), (151.0, 46.5, 294.5), (150.0, 40.0, 294.5), (149.0, 30.0, 294.5), (151.0, 30.5, 303.0), (148.0, 25.0, 306.0), (146.7, 19.0, LID_IN - 28.0)]      # into the L/N joints (lid review 4 M2)      # bundle starts at the body's +y face; L/N run under the body to their joints      # bundle meets the soldered joints on the inlet's +y face      # N flag exit (+y); L leaves on w_a1_ac_L      # x >= 142: clear of the 5191 fuse lift-out prism      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
     rec("A1", "charger C13 -> lid C14 inlet", wire("w_a1_ac_in", pts, 3.3), lid=True)
     # A2 ends in the C16 WAGO pair (17 Dec; was the outlet terminal): up into the pair's wire-entry face (bottom, z WAGO_C - 9.3); the outlet's
-    # 65 mm IDC tails enter the same face (pcb rev W). A short loop out +x/+y under the pair turns the lead up; the cut length (pcb: 270) keeps
-    # the lid's service loop, stowed closed-lid in the free volume x 114-138, y 64-80 under the outlet.
-    we = (t.WAGO_C[0], t.WAGO_C[1], t.WAGO_C[2] - 9.3) if t.WAGO_C else (147.5, 56.5, LID_IN - t.CONNS["outlet_nema515"][4])
-    pts = [(110.0, 62.0, 293.0 + dz), (128.0, 68.0, 290.0), (132.0, 62.0, 292.0), (126.0, 58.0, 293.0), we] if t.WAGO_C else \
-          [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (136.0, 58.0, 293.0), (145.0, 52.0, 295.5), we]
+    # 65 mm IDC tails enter the same face (pcb rev W). The pair sits almost over CN500 (exit +x at x 110), so the lead is a dressed loop
+    # (corner polyline, true arcs R 6, kept as built: the router shortened a waypoint loop to a 30 mm kink, 17 Dec): +x under the pair, +y, back -x,
+    # -y and up into the entry face, at z 290 in the free volume x 114-138, y 56-78.3 (inside the cell footprint y <= 79; clear of the PE lead w_pe_bf at x >= 138.4).
+    # R 6 = 2.1 x the 18 AWG UL1015 conductor OD (2.9) that actually bends; the modelled 3-wire bundle (OD 6.6) is 0.9 x ⚠️ (L/N/FG split here).
+    # This loop is part of the lid's service loop, stowed closed-lid; the cut (pcb: 270) keeps the rest for opening the lid.
+    if t.WAGO_C:
+        we = (t.WAGO_C[0], t.WAGO_C[1], t.WAGO_C[2] - 9.3)
+        DRESSED.add("w_a2_ac_out")
+        pts = fillet([(110.0, 62.0, 293.0 + dz), (132.0, 62.0, 290.0), (132.0, 75.0, 290.0), (120.0, 75.0, 290.0), (120.0, 60.0, 290.0), we], 6.0)
+    else:
+        we = (147.5, 56.5, LID_IN - t.CONNS["outlet_nema515"][4])
+        pts = [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (136.0, 58.0, 293.0), (145.0, 52.0, 295.5), we]
     rec("A2", "inverter CN500 -> C16 WAGO pair (L/N) under the lid NEMA 5-15R", wire("w_a2_ac_out", pts, 3.3), lid=True)
     # PE: the splice barrel is the PE ring's barrel on the front plate's bare stud BOND_PLATE["F"] (was under the +y top screw until 2026-12-04)
     (sx, sy, z), _ = BE["pe_ring_F1"]
