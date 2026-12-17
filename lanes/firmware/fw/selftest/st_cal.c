@@ -2,16 +2,15 @@
 #include <string.h>
 #include <stddef.h>
 const cal_field_t CAL_FIELDS[CAL_N] = {
-    {"shunt_off", 0, -2000, 2000, "mA"},          /* zero-current reading, subtracted (tesla-shunt.md: not measured ⚠️) */
-    {"shunt_gain", 1000000, 900000, 1100000, "ppm"},/* reading x gain / 1e6, from a known current; ±10 % */
-    {"shunt_sign", 1, -1, 1, ""},                       /* +1 or -1; 0 refused */
+    {"shunt_off", 0, -300, 300, "mA"},            /* zero-current reading, subtracted; ±300 mA keeps a real 2.3 A above PC_IDLE_MA (review 1 M2) ⚠️ not measured */
+    {"shunt_gain", 1000000, 970000, 1030000, "ppm"},/* reading x gain / 1e6, from a known current; ±3 %: the limits can't drift more than that (review 1 M2) */
     {"imd_r0", 0, -500000, 500000, "ppm"},          /* stored insulation-divider ratio at a known-good pack */
     {"ntc_off", 0, -150, 150, "0.1 C"},     /* TH1301 to box air (pcb 2026-12-16: P17 dropped) */
     {"rail_3v3", 3300, 3135, 3465, "mV"},            /* measured 3V3 for ADC scaling (pc_temp.h ⚠️ assumes 3300) */
 };
 static uint32_t crc32(const uint8_t *p, uint32_t n) { uint32_t c = 0xFFFFFFFFu; while (n--) { c ^= *p++; for (int k = 0; k < 8; k++) c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u))); } return ~c; }
 static uint32_t crc_of(const cal_blob_t *c) { return crc32((const uint8_t *)c, (uint32_t)offsetof(cal_blob_t, crc)); }
-static bool in_range(int i, int32_t v) { return v >= CAL_FIELDS[i].lo && v <= CAL_FIELDS[i].hi && !(i == CAL_SHUNT_SIGN && v == 0); }
+static bool in_range(int i, int32_t v) { return v >= CAL_FIELDS[i].lo && v <= CAL_FIELDS[i].hi; }
 void cal_defaults(cal_blob_t *c) { memset(c, 0, sizeof *c); c->version = CAL_VERSION; for (int i = 0; i < CAL_N; i++) c->v[i] = CAL_FIELDS[i].def; cal_seal(c); }
 void cal_seal(cal_blob_t *c) { c->crc = crc_of(c); }
 bool cal_valid(const cal_blob_t *c) {
@@ -27,11 +26,11 @@ int32_t cal_get(const cal_blob_t *c, cal_id_t id, bool *measured) {
     return id < CAL_N ? (m ? c->v[id] : CAL_FIELDS[id].def) : 0;
 }
 int32_t cal_shunt_ma(const cal_blob_t *c, int32_t raw) {
-    const int64_t x = ((int64_t)raw - cal_get(c, CAL_SHUNT_OFFSET_MA, NULL)) * cal_get(c, CAL_SHUNT_GAIN_PPM, NULL) * cal_get(c, CAL_SHUNT_SIGN, NULL);
+    const int64_t x = ((int64_t)raw - cal_get(c, CAL_SHUNT_OFFSET_MA, NULL)) * cal_get(c, CAL_SHUNT_GAIN_PPM, NULL);
     const int64_t r = x >= 0 ? (x + 500000) / 1000000 : -((-x + 500000) / 1000000);
-    return r > INT32_MAX ? INT32_MAX : r < INT32_MIN ? INT32_MIN : (int32_t)r;   /* saturate: a garbage raw reading must not wrap sign */
+    return r > INT32_MAX ? INT32_MAX : r < -INT32_MAX ? -INT32_MAX : (int32_t)r;   /* -INT32_MAX: the caller may negate it (Kconfig sign) */   /* saturate: a garbage raw reading must not wrap sign */
 }
-void cal_load(cal_blob_t *d, const void *raw, uint32_t len) {
-    if (raw && len == sizeof *d) { memcpy(d, raw, sizeof *d); if (cal_valid(d)) return; }
-    cal_defaults(d);
+bool cal_load(cal_blob_t *d, const void *raw, uint32_t len) {
+    if (raw && len == sizeof *d) { memcpy(d, raw, sizeof *d); if (cal_valid(d)) return true; }
+    cal_defaults(d); return raw == NULL;
 }

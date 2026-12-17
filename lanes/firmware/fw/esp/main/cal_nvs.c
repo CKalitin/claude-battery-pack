@@ -9,11 +9,14 @@ static bool open_cal(nvs_handle_t *h, nvs_open_mode_t m) {
     if (r != ESP_OK) { printf("cal: NVS init %s, uncalibrated\n", esp_err_to_name(r)); return false; }
     return nvs_open("cal", m, h) == ESP_OK;
 }
-void cal_nvs_load(cal_blob_t *c) {
+bool cal_nvs_load(cal_blob_t *c) {                                   /* false: a stored blob was rejected (CRC, version, range): running on defaults */
     nvs_handle_t h; cal_blob_t raw; size_t n = sizeof raw;
-    if (open_cal(&h, NVS_READONLY)) { const bool got = nvs_get_blob(h, "blob", &raw, &n) == ESP_OK; nvs_close(h); cal_load(c, got ? &raw : NULL, got ? (uint32_t)n : 0); }
+    bool ok = true;
+    if (open_cal(&h, NVS_READONLY)) { esp_err_t e = nvs_get_blob(h, "blob", &raw, &n); nvs_close(h);
+        if (e == ESP_OK) ok = cal_load(c, &raw, (uint32_t)n); else { ok = e == ESP_ERR_NVS_NOT_FOUND; cal_load(c, NULL, 0); } }   /* wrong size (old version) reads as rejected */
     else cal_load(c, NULL, 0);
-    if (!c->set_mask) printf("cal: uncalibrated (defaults)\n");
+    if (!ok) printf("WARNING cal: stored calibration REJECTED, running on defaults\n"); else if (!c->set_mask) printf("cal: uncalibrated (defaults)\n");
+    return ok;
 }
 bool cal_nvs_save(const cal_blob_t *c) {
     nvs_handle_t h; if (!cal_valid(c) || !open_cal(&h, NVS_READWRITE)) return false;

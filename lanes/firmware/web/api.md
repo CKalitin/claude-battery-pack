@@ -38,7 +38,7 @@ Means over **10 s** for `s` ≤ 600 (the last 10 min, 60 points) or over **1 min
 - After the restart the new image must serve `/status` or `/api/live` within 5 min, or it rolls back to the old one. The dashboard's panel ("Firmware update", collapsed) posts here.
 
 ## Existing (fw/selftest/st_web.c)
-`/status` (self-test report), `/log` (NVS fault log), `POST /selftest`. `/api/live` will take the place of `/status` for the dashboard. `/status` stays for bring-up.
+`/status` (self-test report; since 2026-12-17 also `"cal":{"mask":<measured fields bitmask>,"rejected":<stored calibration failed its check>}`), `/log` (NVS fault log), `POST /selftest`. `/api/live` will take the place of `/status` for the dashboard. `/status` stays for bring-up.
 
 ## Freshness
 `t` must change every frame. The page treats the data as stale (grey values, a full-width "No data since hh:mm:ss" banner, power path cleared) when no frame with a new `t` arrived for 3 s, and each request times out after 2 s.

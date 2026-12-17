@@ -17,8 +17,8 @@ const char *st_req_name(st_req_t q) {
 }
 size_t st_status_json(const st_report_t *r, const st_web_info_t *w, char *o, size_t n) {
     static const char *sn[] = {"pass", "incomplete", "fault"}; int id; st_led_t s = st_indicate(r, &id); size_t k = 0;
-    ap(o, n, &k, "{\"state\":\"%s\",\"first\":\"%s\",\"uptime_s\":%lu,\"runs\":%lu,\"shown\":\"%s\",\"ap_default_password\":%s,\"report\":", sn[s], id >= 0 ? st_name((st_id_t)id) : "",
-       (unsigned long)w->uptime_s, (unsigned long)w->runs, w->shown_active ? st_code_name(w->shown) : "", w->ap_default_pw ? "true" : "false");
+    ap(o, n, &k, "{\"state\":\"%s\",\"first\":\"%s\",\"uptime_s\":%lu,\"runs\":%lu,\"shown\":\"%s\",\"ap_default_password\":%s,\"cal\":{\"mask\":%u,\"rejected\":%s},\"report\":", sn[s], id >= 0 ? st_name((st_id_t)id) : "",
+       (unsigned long)w->uptime_s, (unsigned long)w->runs, w->shown_active ? st_code_name(w->shown) : "", w->ap_default_pw ? "true" : "false", (unsigned)w->cal_mask, w->cal_rejected ? "true" : "false");
     k += st_json(r, n > k ? o + k : NULL, n > k ? n - k : 0);
     ap(o, n, &k, "}"); return k;
 }

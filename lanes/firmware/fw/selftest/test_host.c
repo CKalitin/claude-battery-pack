@@ -220,9 +220,9 @@ int main(void) {
       st_cmd_t c = c0; c.gv14 = true; bad += st_selftest_allowed(open_, c) != ST_REQ_COMMANDED; c = c0; c.pre = true; bad += st_selftest_allowed(open_, c) != ST_REQ_COMMANDED; c = c0; c.chg_rly = true; bad += st_selftest_allowed(open_, c) != ST_REQ_COMMANDED;
       bad += st_selftest_allowed(open_ & ~IN_SNS_GV14, c0) != ST_REQ_COIL_LOW; bad += st_selftest_allowed(open_ | IN_GV14_EN_RB, c0) != ST_REQ_EN_HIGH; bad += st_selftest_allowed(open_ & ~IN_SNS_RLY, c0) != ST_REQ_RELAY_LOW;
       if (bad) { fails++; printf("FAIL selftest guard: %d\n", bad); } }
-    { int bad = 0; n += 6; char big[4096], t[24]; B q = good(); q.q802 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); st_web_info_t w = {12, 3, E_GV14, true, true};   /* /status */
+    { int bad = 0; n += 6; char big[4096], t[24]; B q = good(); q.q802 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); st_web_info_t w = {12, 3, E_GV14, true, true, true, 5};   /* /status */
       size_t m = st_status_json(&x, &w, big, sizeof big); bad += m >= sizeof big || big[m - 1] != '}' || big[m - 2] != '}';
-      bad += !strstr(big, "{\"state\":\"fault\",\"first\":\"G1\",\"uptime_s\":12,\"runs\":3,\"shown\":\"E_GV14\",\"ap_default_password\":true,\"report\":{\"fault\":\"E_GV14\"");
+      bad += !strstr(big, "{\"state\":\"fault\",\"first\":\"G1\",\"uptime_s\":12,\"runs\":3,\"shown\":\"E_GV14\",\"ap_default_password\":true,\"cal\":{\"mask\":5,\"rejected\":true},\"report\":{\"fault\":\"E_GV14\"");
       bad += !strstr(big, "\"G1\":[\"fail\"") || !strstr(big, "\"P1\":[\"not_tested\"");
       bad += st_status_json(&x, &w, t, sizeof t) != m || t[sizeof t - 1] != 0;
       q = good(); k = H(&q); st_boot(&k, &x); w.shown_active = false; w.ap_default_pw = false; st_status_json(&x, &w, big, sizeof big); bad += !strstr(big, "\"state\":\"incomplete\",\"first\":\"M1\"") || !strstr(big, "\"shown\":\"\",\"ap_default_password\":false");

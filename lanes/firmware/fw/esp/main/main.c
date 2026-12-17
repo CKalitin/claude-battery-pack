@@ -9,7 +9,7 @@
 #include "st_ota.h"
 #include "pc_led.h"
 #include "st_cal.h"
-void cal_nvs_load(cal_blob_t *c);
+bool cal_nvs_load(cal_blob_t *c);
 static cal_blob_t s_cal;                                                   /* bench calibration (st_cal.h), loaded once at boot */
 #include "esp_ota_ops.h"
 #include <stdio.h>
@@ -152,7 +152,7 @@ void app_main(void) {
 #if CONFIG_BMS_BRINGUP
     bringup_main();                                                            /* bring-up console build: never returns, no Wi-Fi, no core (fw/spec/bringup-fw.md) */
 #endif
-    static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); cal_nvs_load(&s_cal);
+    static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); s_mine.cal_rejected = !cal_nvs_load(&s_cal); s_mine.cal_mask = s_cal.set_mask;
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     st_code_t logged; boot_test(&h, &r, &logged);
 #if CONFIG_BMS_CORE_BENCH

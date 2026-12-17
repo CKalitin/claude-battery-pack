@@ -2,7 +2,7 @@
    Every output, REG2 and OTP command asks ../selftest/st_bringup.c first; bu_tick runs every 10 ms and is the only thing that keeps an output on.
    No Wi-Fi in this build. A FAIL in a "stop" step (7, 14) halts every gated command until reset. */
 #include "st_cal.h"
-void cal_nvs_load(cal_blob_t *c); bool cal_nvs_save(const cal_blob_t *c);
+bool cal_nvs_load(cal_blob_t *c); bool cal_nvs_save(const cal_blob_t *c);
 static cal_blob_t s_cal;
 #include "sdkconfig.h"
 #if CONFIG_BMS_BRINGUP
@@ -83,7 +83,7 @@ static bool ram_rows(bool print) {                           /* inside CONFIG_UP
     }
     return all;
 }
-static bool quick(bu_cmd_t c) { return c == BU_C_STOP || c == BU_C_LED_OFF || c == BU_C_IN || c == BU_C_ADC || c == BU_C_RD || c == BU_C_BQ_ST || c == BU_C_AC || c == BU_C_IMD; }
+static bool quick(bu_cmd_t c) { return c == BU_C_STOP || c == BU_C_LED_OFF || c == BU_C_IN || c == BU_C_ADC || c == BU_C_RD || c == BU_C_BQ_ST || c == BU_C_AC || c == BU_C_IMD || c == BU_C_CAL_SHOW; }
 static void cmd(const bu_line_t *l) {
     const uint32_t t = now_ms();
     if (s_b.on != BU_NONE && !quick(l->c)) { printf("refused: an output is on (cap %lu ms); `stop` first. Only in, adc, rd, bq st, ac, imd run meanwhile\n", (unsigned long)bu_cap_ms(s_b.on)); return; }   /* review M1: nothing that blocks may run while a cap is being enforced */
