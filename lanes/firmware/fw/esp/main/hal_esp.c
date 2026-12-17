@@ -1,5 +1,6 @@
 /* ESP-IDF 5 side of the self-test (rev B pins: ../../../../pcb/bms/design/parts/esp32-pinmap.md). NOT RUN ON HARDWARE. "TBD" needs the bench.
    BQ7695204 SPI: 24-bit frames (R/W + 7-bit address, data, CRC-8 poly 0x07 init 0), answer in the NEXT frame (TRM SLUUBY2B 8.3). */
+#include "esp_task_wdt.h"
 #include "selftest.h"
 #include <string.h>
 #include <limits.h>
@@ -182,7 +183,12 @@ static void h_set(void *c, uint8_t outs, bool on) {
     (void)s_ok;
 }
 static uint8_t h_inputs(void *c) { (void)c; return inputs_raw(); }
-static void h_delay(void *c, int ms) { (void)c; vTaskDelay(pdMS_TO_TICKS(ms)); }
+static TaskHandle_t s_wdt_task;                                           /* the safety task once subscribed to the task watchdog (runtime-safety R4) */
+void hal_wdt_start(void) { s_wdt_task = xTaskGetCurrentTaskHandle(); esp_task_wdt_add(NULL); }
+void hal_wdt_feed(void) { if (s_wdt_task && xTaskGetCurrentTaskHandle() == s_wdt_task) esp_task_wdt_reset(); }
+static void h_delay(void *c, int ms) {                                     /* self-test waits: fed in 100 ms pieces, so a long wait is not a hang but a stuck one still is */
+    (void)c; while (ms > 0) { const int k = ms > 100 ? 100 : ms; hal_wdt_feed(); vTaskDelay(pdMS_TO_TICKS(k) ? pdMS_TO_TICKS(k) : 1); ms -= k; } hal_wdt_feed();
+}
 static bool h_reg2(void *c, bool on) { (void)c; return bq_sub(0x0098) && bq_wr(0x40, on ? 0xFD : 0x0D) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x98 + (on ? 0xFD : 0x0D))) && bq_wr(0x61, 5); }
 static bool h_button(void *c) { (void)c; return !gpio_get_level(P_BUTTON); }
 /* Host balancing (spec/balancing.md; pcb fact check 2026-12-17, TRM SLUUBY2B p. 13, 85, 175): CB_ACTIVE_CELLS 0x0083, 16-bit mask, cell n = bit n-1,

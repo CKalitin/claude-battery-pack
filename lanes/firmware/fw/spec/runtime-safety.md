@@ -44,6 +44,15 @@ Rules:
 - **R2.** Every output is recomputed from the state each loop (no "set and forget"). An unknown state means everything low. **Internal pull-ups on GPIO2 (SNS_RLY), GPIO4 (SNS_GV14), GPIO10 (BQ_ALERT), GPIO13 (INV_STATE)** are set at init and re-asserted every loop: none has an external pull-up on rev C, so without them these inputs float [pcb M5].
 - **R3.** The safety loop runs **every 10 ms** (core review 2, 2026-12-03: the core's precharge timers count loop steps; at 100 ms the 40 ms pump re-arm and the 20 ms operate overlap stretch) in its own task with the highest app priority. Wi-Fi, web and LED tasks may never block it.
 - **R4.** Task watchdog 1 s ⚠️ on the safety task. On expiry: panic → reset → pull-downs open everything (§1). Panics are logged at the next boot (reset reason, B0).
+  - *Implemented 2026-12-17 (found missing while refreshing the README):*
+    - sdkconfig.defaults sets `CONFIG_ESP_TASK_WDT_PANIC=y` and `TIMEOUT_S=1`.
+    - `app_main` subscribes the main (safety) task just before the boot test (`hal_wdt_start`), and the loop feeds it every 10 ms.
+    - Self-test waits (`h_delay`) feed in 100 ms pieces, so a long planned wait is not a hang. A stuck SPI or BQ loop is not fed.
+    - The idle tasks of both CPUs are watched at 1 s too, in all builds, bring-up included.
+  - ⚠️ Bench checks:
+    - Run ≥ 1 h with no USB host on the console; the USB-Serial-JTAG writes must not stall the loop.
+    - Hold the loop on purpose (a test build): the chip must reset with every output low.
+    - Run the bring-up console's longest commands (RAM trial, OTP) without a reset.
 
 ## 3. Inputs and their freshness
 | Input | Source | Fresh if | Stale → |

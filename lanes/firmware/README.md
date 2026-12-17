@@ -1,4 +1,4 @@
-# Firmware lane: map of what exists (2026-12-03)
+# Firmware lane: map of what exists (2026-12-03, status refreshed 2026-12-17)
 
 Owner: **firmware** agent (Chris, 2026-12-03: owns all firmware, safety-critical firmware included, plus the software and web GUI).
 - `fw/`: ESP32-S3 firmware (moved from `lanes/pcb/bms/fw` on 2026-12-03, agreed with pcb).
@@ -7,6 +7,30 @@ Owner: **firmware** agent (Chris, 2026-12-03: owns all firmware, safety-critical
 - Plan: issue FW-1 (`plan.md`). Requests: `requests.md`. Status: `STATUS.md`.
 
 **Nothing below has run on hardware.** "Tested" means the host model (`fw/selftest/test_host.c`) and the mutation run, and both were written from the same spec as the code. Re-checked 2026-12-03: `make && ./test_host` gives 168 checks, 0 failures.
+
+## 0. Status on 2026-12-17 (sections 2a–4 below are the 2026-12-03 map, kept for history)
+**There is now firmware that runs the pack, in a bench-only build.** The safety core closes the contactor only with `CONFIG_BMS_CORE_BENCH`. The default build still closes nothing. **None of it has run on hardware:** every row below is host-tested and builds clean (ESP-IDF 5.5, -Werror). The bench is the next gate.
+
+| Area | Where | Checks | Review |
+|---|---|---|---|
+| Boot self-test (selftest-spec rev B), fault log, web `/status` `/log` | `selftest/` | test_host 184 | yes |
+| Runtime safety core: states, close sequence, cell and current limits, ALERT, faults, charge control | `core/pack_core.c`, spec/runtime-safety.md | test_core 201, whole-pack sim 79, fuzz | several passes |
+| Task watchdog (R4), 1 s, panic → reset → outputs low | `esp/main` | build only | pending |
+| SOC (coulomb count with OCV anchors) | `core/pc_soc.c` | test_soc 17 | yes |
+| Balancing (≤ 2 non-adjacent cells, read-back) | `core/pc_bal.c`, spec/balancing.md | test_bal 23 | yes, pcb fact check |
+| Per-group resistance (open cell in a pair: warning) | `core/pc_res.c`, spec/group-resistance.md | test_res 11 | self-check |
+| Energy record (Wh, Ah, cycles in NVS) | `core/pc_ledger.c` | test_ledger 11 | self-check |
+| Calibration store (shunt, 3V3 rail, box air; IMD pending) | `selftest/st_cal.c`, `esp/main/cal_nvs.c` | test_cal 28 | 2 passes |
+| NTC conversion with the measured rail | `core/pc_temp.c` | test_temp 21 | yes |
+| Telemetry `/api/live`, `/api/history`, dashboard | `core/pc_live.c`, `core/pc_hist.c`, `web/` | test_live 19 | yes (look: FW-3) |
+| LED display with the 1 A / 2 A power cap | `core/pc_led.c` | test_led 31 | yes |
+| OTA with rollback and signed images; token with lockout | `selftest/st_ota.c`, `esp/main/web.c` | test_ota 47 | 2 passes |
+| Bring-up console (bringup.md steps 3–21, OTP gated) | `selftest/st_bringup.c`, `esp/main/bringup.c` | test_bringup 94 | yes |
+
+**Still open:**
+- **Chris:** FW-4, the auto-off time. The idle timer and sleep are built after his answer.
+- **Bench:** IMD r0 (alarm off until then), the shunt offset and gain, the 3V3 rail, the cell-4 balancing bit, the watchdog checks, the LED orientation, OTA rejection of wrong-key images, precharge timing.
+- **Bench data:** SOH (measured capacity) and the open-cell thresholds.
 
 ## 1. The board the firmware runs on
 - BMS rev C. Gerbers are rev B copper with the layout A connector move. Cart only, not ordered.

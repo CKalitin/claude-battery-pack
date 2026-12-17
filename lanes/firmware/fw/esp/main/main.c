@@ -27,7 +27,7 @@ bool hal_bq_alert(void);
 uint32_t hal_bq_alert_count(void);
 bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]);
 bool hal_bq_alarm_clear(uint16_t bits);
-bool hal_bq_alarm_mask(void); bool hal_bq_balance(uint8_t m4); bool hal_bq_balance_read(uint8_t *m4);
+bool hal_bq_alarm_mask(void); void hal_wdt_start(void); void hal_wdt_feed(void); bool hal_bq_balance(uint8_t m4); bool hal_bq_balance_read(uint8_t *m4);
 static bool bq_latch_clear(void) { uint16_t a = 0; uint8_t ss[3]; if (hal_bq_alarm_read(&a, ss)) hal_bq_alarm_clear(a); return true; }   /* every clear also clears Alarm Status 0x62 (spec guard 2); a lasting fault re-latches at once */
 bool hal_button(void);
 void web_start(void);
@@ -181,6 +181,7 @@ void app_main(void) {
 #endif
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); s_mine.cal_rejected = !cal_nvs_load(&s_cal); s_mine.cal_mask = s_cal.set_mask;
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
+    hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic → reset → every output pulled low) */
     st_code_t logged; boot_test(&h, &r, &logged);
 #if CONFIG_BMS_CORE_BENCH
     pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); pc_hist_init(&s_hist); pc_soc_init(&s_soc); ledger_nvs_load(&s_led); s_hx = xSemaphoreCreateMutex();                          /* P3 charged LOAD+: not a weld (core guard 6) */
@@ -198,7 +199,7 @@ void app_main(void) {
     for (;;) {
         bool early = false; st_btn_ev_t ev = BTN_NONE;
         for (int i = 0; i < 100 && !early; i++) {                              /* 10 ms button poll; 100 ms BQ ping and ALERT poll between the 1 Hz checks; reads are CRC checked */
-            vTaskDelay(pdMS_TO_TICKS(10) ? pdMS_TO_TICKS(10) : 1);
+            hal_wdt_feed(); vTaskDelay(pdMS_TO_TICKS(10) ? pdMS_TO_TICKS(10) : 1);
             st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e == BTN_OFF) st_off_arm(&off, now_ms());   /* review M1: arm at once, before core_tick can take a close */
             if (e != BTN_NONE && ev != BTN_OFF) ev = e;                       /* an off is never overwritten by a later press in the same second */
 #if CONFIG_BMS_CORE_BENCH

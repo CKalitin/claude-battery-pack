@@ -1,4 +1,4 @@
-Current task: README status refresh found the spec R4 task watchdog (1 s, safety task) never implemented; implementing it
+Current task: task watchdog (spec R4) implemented, fresh review running; README status refreshed
 Blockers: none
-Next step: bench-independent work is thin now: review plan for gaps; SOH needs bench runs; imd_r0 waits for bench; idle timer when FW-4 is answered
-Last result: dashboard "Pack record" panel: lifetime kWh in/out, cycles, and cell group resistance in mΩ (the odd group shown hot; "needs 8 load steps" until known); checked on desktop and phone screenshots (mock)
+Next step: fold the watchdog review; bench items listed in README §0; idle timer when FW-4 is answered
+Last result: R4 task watchdog was never implemented: now 1 s with panic on the safety task (subscribed before the boot test, fed every 10 ms, self-test waits fed in 100 ms pieces), 3 builds pass with the settings checked; README §0 status table (2026-12-17); compiled test binaries untracked
