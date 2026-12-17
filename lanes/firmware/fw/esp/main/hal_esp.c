@@ -194,6 +194,10 @@ static void led_send(int times) {                                               
     rmt_transmit_config_t t = {.loop_count = 0}; rmt_transmit_config_t r = {.loop_count = 0}; static const rmt_symbol_word_t rst = {.level0 = 0, .duration0 = 1000, .level1 = 0, .duration1 = 1000};
     for (int k = 0; k < times; k++) { rmt_transmit(s_led, s_bytes, s_px, sizeof s_px, &t); rmt_transmit(s_led, s_copy, &rst, sizeof rst, &r); }
 }
+void hal_led_frame(const uint8_t *grb) {                                  /* one frame, already capped (core/pc_led led_limit); rail must be on (h_led) */
+    if (!s_led) return;
+    rmt_tx_wait_all_done(s_led, 20); memcpy(s_px, grb, sizeof s_px); led_send(1);
+}
 static void h_led(void *c, bool en, bool frames) {
     (void)c;
     if (!en) { if (s_led) { rmt_disable(s_led); rmt_enable(s_led); } gpio_set_level(P_LED_EN, 0); return; }

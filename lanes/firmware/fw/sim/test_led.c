@@ -43,6 +43,14 @@ int main(void) {
       int all_distinct = 1; static uint8_t fr2[100][LED_N * 3]; for (int c = 0; c < 100; c++) led_fault_frame(fr2[c], c, 255);
       for (int x = 0; x < 100; x++) for (int y = x + 1; y < 100; y++) if (!memcmp(fr2[x], fr2[y], LED_N * 3)) all_distinct = 0;
       T(all_distinct, "codes 0-99 all give distinct frames on the checkerboard"); }
+    { int c = -1; led_in_t x = {.now_ms = 1000, .woke_ms = 0, .soc_pct10 = 500};
+      T(led_pick(&x, &c) == LED_SHOW_SOC && c == 0, "awake, no fault, SOC known: charge bar");
+      x.soc_pct10 = -1; T(led_pick(&x, &c) == LED_OFF, "awake, SOC unknown: off");
+      x.fault_code = 15; T(led_pick(&x, &c) == LED_SHOW_FAULT && c == 15, "awake with a fault: fault code wins over the bar");
+      x.now_ms = LED_AWAKE_MS - 1; T(led_pick(&x, &c) == LED_SHOW_FAULT, "29.999 s: still awake");
+      x.now_ms = LED_AWAKE_MS; T(led_pick(&x, &c) == LED_OFF, "30 s after waking: rail off, even with a fault");
+      x.shown_active = true; x.shown_code = 9; T(led_pick(&x, &c) == LED_SHOW_FAULT && c == 9, "button show-last-fault: shown even asleep");
+      x.now_ms = 5; x.woke_ms = 4294967000u; x.shown_active = false; x.fault_code = 0; x.soc_pct10 = 10; T(led_pick(&x, &c) == LED_SHOW_SOC, "millisecond wrap: still awake"); }
     printf("led: %d checks, %d failures\n", n_, f_);
     return f_ != 0;
 }

@@ -6,6 +6,7 @@
 #ifndef PC_LED_H
 #define PC_LED_H
 #include <stdint.h>
+#include <stdbool.h>
 #define LED_N           309
 #define LED_IDLE_UA     1000
 #define LED_FULL_UA     5000      /* one colour channel at 255 */
@@ -26,4 +27,10 @@ uint32_t led_soc_frame(uint8_t *grb, int soc_pct, uint8_t level);
    Orientation (pcb 2026-12-17, from tower17 axes and the revC front view): j 0 (y -77.8 mm) is the viewer's LEFT seen from the front,
    k 33 the TOP row, so glyphs are drawn unmirrored. ⚠️ Not checked on hardware: on the first board, light k 0 j 0 and see it bottom left. */
 uint32_t led_fault_frame(uint8_t *grb, int code, uint8_t level);
+/* What the display shows (pure, host-tested). The rail alone draws 309 mA (1.5 W) before any light, so the display sleeps:
+   it wakes for LED_AWAKE_MS ⚠️ (a default, not a decision from Chris) after any button press, pack state change or new fault. */
+#define LED_AWAKE_MS 30000
+typedef enum { LED_OFF = 0, LED_SHOW_SOC, LED_SHOW_FAULT } led_mode_t;
+typedef struct { uint32_t now_ms, woke_ms; bool shown_active; int shown_code; int fault_code; int soc_pct10; } led_in_t;   /* fault_code 0 = none; soc -1 = unknown */
+led_mode_t led_pick(const led_in_t *in, int *code);
 #endif

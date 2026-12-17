@@ -1,4 +1,4 @@
 Current task: phase 7 LED display: frame power limiter (core/pc_led) done; next the SOC bar and fault-code frames
 Blockers: none
-Next step: drive the LED frames from main.c (RMT) behind the cap; bench: light k 0 j 0 and see it bottom left
-Last result: LED fault-code frame (code in the clean top rows, E at the bottom, all 100 codes distinct), charge bar; test_led 24/0; preview rendered (scratchpad led_preview.png)
+Next step: fresh review of the LED path (pc_led, main.c display block, hal_led_frame); bench: k 0 j 0 shows bottom left
+Last result: LED display driven from main.c: wakes 30 s on a press, state change or fault, then rail off (1.5 W idle saved); fault code or charge bar, capped at 1 A; test_led 31/0, 3 builds pass; FW-4 updated with the lower idle draw (4.7 W)

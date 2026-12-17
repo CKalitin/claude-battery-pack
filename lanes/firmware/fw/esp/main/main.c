@@ -7,6 +7,7 @@
 #include "st_button.h"
 #include "st_web.h"
 #include "st_ota.h"
+#include "pc_led.h"
 #include "esp_ota_ops.h"
 #include <stdio.h>
 #include <string.h>
@@ -25,6 +26,7 @@ bool hal_bq_alarm_mask(void);
 static bool bq_latch_clear(void) { uint16_t a = 0; uint8_t ss[3]; if (hal_bq_alarm_read(&a, ss)) hal_bq_alarm_clear(a); return true; }   /* every clear also clears Alarm Status 0x62 (spec guard 2); a lasting fault re-latches at once */
 bool hal_button(void);
 void web_start(void);
+void hal_led_frame(const uint8_t *grb);
 bool web_up(void);
 bool web_served(void);
 bool web_default_password(void);
@@ -287,6 +289,25 @@ void app_main(void) {
         if (oa == OFF_DROPPED) printf("button: off dropped, the contactor did not open in %d s; the pack stays on\n", BTN_OFF_WAIT_MS / 1000);
         if (oa == OFF_NOW) { printf("button: off (BQ SHUTDOWN)\n"); h.set(h.ctx, 0xFF, false); if (h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* FW-2 B: hold 10 s = pack off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */
         s_mine.uptime_s = (uint32_t)(esp_timer_get_time() / 1000000); s_mine.shown_active = show_until && (int32_t)(show_until - now_ms()) > 0;
+        {   /* front display (plan phase 7, core/pc_led): wakes 30 s on a press, a state change or a new fault; capped at 1 A by led_limit */
+            static uint8_t fr[LED_N * 3]; static bool rail; static uint32_t woke; static int prev_fault = -1, prev_state = -1, soc10 = -1;
+            int fc = r.latched ? (int)r.fault : 0, stn = 0;
+#if CONFIG_BMS_CORE_BENCH
+            if (!fc && s_core.state == PC_FAULT) fc = (int)s_core.fault;
+            stn = (int)s_core.state; soc10 = pc_soc_pct10(&s_soc);
+#endif
+            if (ev != BTN_NONE || fc != prev_fault || stn != prev_state || prev_fault < 0) woke = now_ms();
+            if (rerun) rail = false;                                           /* a self-test drives the LED rail itself and ends with it off */
+            prev_fault = fc; prev_state = stn;
+            const led_in_t li = {.now_ms = now_ms(), .woke_ms = woke, .shown_active = s_mine.shown_active, .shown_code = (int)s_mine.shown, .fault_code = fc, .soc_pct10 = soc10};
+            int code = 0; const led_mode_t md = led_pick(&li, &code);
+            if (md == LED_OFF) { if (rail) h.led(h.ctx, false, false); rail = false; }
+            else {
+                if (!rail) { h.led(h.ctx, true, false); rail = true; }      /* rail on sends one black frame first */
+                if (md == LED_SHOW_FAULT) led_fault_frame(fr, code, 120); else led_soc_frame(fr, (soc10 + 5) / 10, 60);   /* levels ⚠️ until the diffuser is seen */
+                hal_led_frame(fr);
+            }
+        }
         xSemaphoreTake(s_mx, portMAX_DELAY); s_pub = r; s_info = s_mine; xSemaphoreGive(s_mx);
     }
 }

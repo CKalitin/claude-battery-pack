@@ -55,3 +55,10 @@ uint32_t led_fault_frame(uint8_t *p, int code, uint8_t level) {
     glyph(p, 10, 4, 12, level);                                  /* E: rows k 9..0 */
     return led_limit(p, LED_N, LED_CAP_TYP_MA);
 }
+led_mode_t led_pick(const led_in_t *in, int *code) {
+    *code = 0;
+    if (in->shown_active) { *code = in->shown_code; return LED_SHOW_FAULT; }   /* FW-2 B: a short press in a fault shows the last fault for 5 s */
+    if (in->now_ms - in->woke_ms >= LED_AWAKE_MS) return LED_OFF;
+    if (in->fault_code) { *code = in->fault_code; return LED_SHOW_FAULT; }
+    return in->soc_pct10 >= 0 ? LED_SHOW_SOC : LED_OFF;
+}
