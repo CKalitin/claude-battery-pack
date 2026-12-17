@@ -19,9 +19,11 @@ for v in "${vs[@]}"; do
   cp "$FW"/esp/main/*.c "$FW"/esp/main/*.h "$FW"/esp/main/CMakeLists.txt "$FW"/esp/main/Kconfig.projbuild "$d/src/"
   find "$FW/selftest" "$FW/core" -maxdepth 1 \( -name '*.c' -o -name '*.h' \) ! -name 'test_*' -exec cp {} "$d/src/" \;
   cp "$FW/../web/dashboard/index.html" "$d/src/index.html"
-  # a changed sdkconfig.defaults only takes effect without the generated sdkconfig.<env>
-  if [ -f "$d/sdkconfig.bms" ] && ! cmp -s "$d/sdkconfig.defaults" "$d/.defaults.last"; then rm -f "$d/sdkconfig.bms"; fi
-  cp "$d/sdkconfig.defaults" "$d/.defaults.last"
+  # a changed sdkconfig.defaults only takes effect without the generated sdkconfig.<env>,
+  # and a changed Kconfig default too (an existing sdkconfig keeps the old value otherwise)
+  cat "$d/sdkconfig.defaults" "$d/src/Kconfig.projbuild" > "$d/.defaults.now"
+  if [ -f "$d/sdkconfig.bms" ] && ! cmp -s "$d/.defaults.now" "$d/.defaults.last"; then rm -f "$d/sdkconfig.bms"; fi
+  mv "$d/.defaults.now" "$d/.defaults.last"
   if (cd "$d" && "$PIO" run > "$d/build.log" 2>&1); then echo "$v=ok $(grep -h 'Flash:' "$d/build.log" | tail -1)"; else echo "$v=FAIL (see $d/build.log)"; grep -h " error:" "$d/build.log" | head -3; rc=1; fi
 done
 exit $rc
