@@ -4,7 +4,7 @@ Current task: waiting on Chris: PCB-22 (send NextPCB EQ2-1 approval, LED order o
 Blockers: Chris: OK the NextPCB approval reply on PCB-22 (LED order on hold) and pick harness emails on PCB-30; NextPCB: harness price
 Next step: on Chris PCB-22 OK send pcb-work/tmp/nextpcb-eq2.txt in the EQ thread (1a28497a15ea5cd1) or EQ page; on PCB-30 answer send chosen emails; post NextPCB harness prices without C18
 
-Last result: 17 Dec: answered firmware BQ76952 host-balancing fact-check from TRM SLUUBY2B (parts/bq76952.md §3, 0e6b2b35); all 5 points confirmed, 2 bench checks flagged
+Last result: answered firmware: reset-time pin states (coil gates GPIO21/48 held off by DMN61D8L internal 100 k; PRE_PUMP high harmless, AC-coupled); no board change (inverter-remote.md, 9d811f20)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
