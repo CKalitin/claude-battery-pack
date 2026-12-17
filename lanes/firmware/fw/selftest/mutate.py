@@ -14,7 +14,7 @@ M += [("if (r->fault == E_BQ) {", "if (0) {"), ("s.cell_mv[i] < REQUAL_MV", "s.c
       ("if (r->r[p] != ST_NOT_TESTED) return false;\n    if (r->r[ST_P4L]", "\n    if (r->r[ST_P4L]"), ("precharge(h, r); return r->r[ST_P1] != ST_NOT_TESTED;", "precharge(h, r); return true;"), ("return c == E_X2;", "return c == E_X2 || c == E_WELD;"),
       ("if (r->latched) { *id = -1; return ST_LED_RED; }", ""), ("if (r->r[i] == ST_NOT_TESTED) { *id = i; return ST_LED_AMBER; }", ""), ("if (r->r[i] == ST_FAIL) { *id = i; return ST_LED_RED; }", ""), ("u++ ? \",\" : \" not_tested=\"", "\" not_tested=\""), ("if (c == ST_LED_RED && id >= 0)", "if (id >= 0)")]
 surv = []
-M += [("if (r->ntc_spread_dc > ST_NTC_SPREAD_FAIL_DC) ok = false;", ""), ("for (int i = 0; i < 5; i++) { if (!between(s.ntc_mv[i], 100, 3200)) continue;", "for (int i = 0; i < 6; i++) { if (!between(s.ntc_mv[i], 100, 3200)) continue;"), ("r->ntc_spread_dc = hi >= lo ? hi - lo : -1;", "r->ntc_spread_dc = 0;")]   # B2 cell-NTC spread (2026-12-17)
+M += [("if (r->ntc_spread_dc > ST_NTC_SPREAD_FAIL_DC) ok = false;", ""), ("for (int i = 0; i < 5; i++) { if (!between(s.ntc_mv[i], 100, 3200)) continue;", "for (int i = 0; i < 6; i++) { if (!between(s.ntc_mv[i], 100, 3200)) continue;"), ("r->ntc_spread_dc = hi >= lo ? hi - lo : -1;", "r->ntc_spread_dc = 0;"), ("if (t == PC_T_BAD) { ok = false; continue; }", "if (t == PC_T_BAD) continue;")]   # B2 cell-NTC spread (2026-12-17)
 M += [("if (!r->latched || c == E_X2) r->fault = c;", "if (!r->latched) r->fault = c;"), ("if (!long_press || r->fault == E_X2) return false;", "if (!long_press) return false;")]
 for a, b in M:
     if a not in S: print("NOT FOUND", a); continue

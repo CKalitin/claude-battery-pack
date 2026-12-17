@@ -236,11 +236,13 @@ int main(void) {
       for (int i = 0; i < LOG_N; i++) { e[i].seq = 4000000000u; e[i].time_s = 4000000000u; e[i].code = E_PUMP; for (int j = 0; j < 4; j++) e[i].v[j] = -2147483647 - 1; }
       bad += st_log_json(e, LOG_N, big, sizeof big) >= sizeof big;   /* the ESP buffer (4096) holds a full worst-case log */
       if (bad) { fails++; printf("FAIL log json: %d\n", bad); } }
-    { int bad = 0; n += 4; B q = good(); st_hal_t k = H(&q); st_report_t x;            /* B2 cell-NTC spread (selftest-spec B2 note, pcb 2026-12-17) */
+    { int bad = 0; n += 6; B q = good(); st_hal_t k = H(&q); st_report_t x;            /* B2 cell-NTC spread (selftest-spec B2 note, pcb 2026-12-17) */
       st_boot(&k, &x); bad += x.r[ST_B2] != ST_PASS || x.ntc_spread_dc < 0 || x.ntc_spread_dc > 50;
       if (bad) printf("  even: spread %d\n", x.ntc_spread_dc);
       q = good(); q.ntc_dk[0] = 90; k = H(&q); st_boot(&k, &x); if (x.r[ST_B2] != ST_PASS || x.ntc_spread_dc <= ST_NTC_SPREAD_WARN_DC) printf("  15K: B2 %d spread %d\n", x.r[ST_B2], x.ntc_spread_dc); bad += x.r[ST_B2] != ST_PASS || x.ntc_spread_dc <= ST_NTC_SPREAD_WARN_DC;   /* about 12-15 K after the 1 kΩ correction: warns, passes */
       q = good(); q.ntc_dk[1] = 250; k = H(&q); st_boot(&k, &x); if (x.r[ST_B2] != ST_FAIL || x.fault != E_RANGE) printf("  25K: B2 %d spread %d fault %d\n", x.r[ST_B2], x.ntc_spread_dc, x.fault); bad += x.r[ST_B2] != ST_FAIL || x.fault != E_RANGE;                       /* 25 K: B2 fails */
+      q = good(); q.ntc_dk[0] = 1495 - 750; k = H(&q); st_boot(&k, &x); bad += x.r[ST_B2] != ST_FAIL;                                       /* shorted BQ NTC (~99 °C, inside the window): B2 fails */
+      q = good(); q.ntc_dk[3] = 3100 - 767; k = H(&q); st_boot(&k, &x); bad += x.r[ST_B2] != ST_FAIL;                                       /* open ESP NTC (3.1 V): B2 fails */
       q = good(); q.ntc_dk[5] = -400; k = H(&q); st_boot(&k, &x); bad += x.r[ST_B2] != ST_PASS;                                            /* TH1301 far off: not in the spread */
       if (bad) { fails++; printf("FAIL B2 NTC spread: %d (last: B2 %d spread %d)\n", bad, x.r[ST_B2], x.ntc_spread_dc); } }
     printf("%d checks, %d failures\n", n, fails); return fails != 0;

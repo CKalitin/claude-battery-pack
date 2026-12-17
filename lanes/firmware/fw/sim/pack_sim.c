@@ -140,7 +140,7 @@ static bool h_sample(void *c, st_sample_t *o) {
     pack_sim_t *s = c; memset(o, 0, sizeof *o); if (s->bq_silent || s->shutdown) return false;
     o->pack_mv = (int)lround(s->pack_v * 1000); o->load_mv = (int)lround(s->bq_pack_scan_v * 1000);
     for (int i = 0; i < 4; i++) o->cell_mv[i] = (int)lround(sim_cell_v(s, i) * 1000);
-    for (int i = 0; i < 6; i++) o->ntc_mv[i] = s->ntc_open[i] ? 3300 : i < 3 ? ntc_bq(s->cell_temp_c[i]) : ntc_mv(i < 5 ? s->cell_temp_c[3] : s->board_temp_c);   /* 0-2 BQ, 3-4 ESP cell NTCs, 5 TH1301 */
+    for (int i = 0; i < 6; i++) o->ntc_mv[i] = s->ntc_open[i] ? (i < 3 ? 50 : 3300) : i < 3 ? ntc_bq(s->cell_temp_c[i]) : ntc_mv(i < 5 ? s->cell_temp_c[3] : s->board_temp_c);   /* 0-2 BQ, 3-4 ESP cell NTCs, 5 TH1301; an open BQ NTC reads very cold (stored < 100), an open ESP one 3.3 V */
     o->imd_ppm_from_r0 = 2147483647; o->rail_3v3_ok = true; o->on_charger = s->ac_present; o->ac_hum_60hz = s->ac_present;
     return true;
 }

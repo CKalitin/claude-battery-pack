@@ -167,7 +167,7 @@ static void brown_init(void) {                                             /* br
     s_brown = st_br_boot(&s_br, why == ESP_RST_POWERON, bad, esp_rtc_get_time_us());
 }
 static bool bq_i16(uint8_t a, int *v) { uint8_t lo, hi; if (!bq_rd(a, &lo) || !bq_rd((uint8_t)(a + 1), &hi)) return false; *v = (int16_t)(lo | hi << 8); return true; }
-static int ntc_mv_of_bq(int dk) { return dk - 2231; }       /* BQ temperatures are 0.1 K: 25 C (2981) -> 750, -40 C -> 100, +275 C -> 3200, so the mV plausibility window of B2 fits */
+static int ntc_mv_of_bq(int dk) { return dk - 2231; }       /* BQ temperatures are 0.1 K: 25 C (2981) -> 750, -40 C -> 100. The B2 window alone is not enough: a shorted NTC reads ~99 °C (1495) inside it, so B2 also fails any channel pc_temp can't convert */
 static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16 (Vcell Mode 0x8007): the BQ's cell inputs 1-3 and 16 */
     (void)c; memset(s, 0, sizeof *s); static const uint8_t CELL[4] = {0x14, 0x16, 0x18, 0x32}, TS[3] = {0x70, 0x74, 0x6C}; int v;
     for (int i = 0; i < 4; i++) { if (!bq_i16(CELL[i], &v)) return false; s->cell_mv[i] = v; }

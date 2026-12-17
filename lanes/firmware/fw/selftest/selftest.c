@@ -93,7 +93,7 @@ void st_boot(const st_hal_t *h, st_report_t *r) {
     for (int i = 0; i < 6; i++) ok = ok && between(s.ntc_mv[i], 100, 3200);
     {   int lo = 32767, hi = -32768;                                        /* cell-NTC spread: BQ TS1, TS3, DFETOFF (0.1 K - 2231) and ESP NTC4, NTC5 (mV); TH1301 left out */
         for (int i = 0; i < 5; i++) { if (!between(s.ntc_mv[i], 100, 3200)) continue;
-            const int t = i < 3 ? pc_dc_from_bq_dk(s.ntc_mv[i] + 2231) : pc_dc_from_esp_mv(s.ntc_mv[i]); if (t == PC_T_BAD) continue;
+            const int t = i < 3 ? pc_dc_from_bq_dk(s.ntc_mv[i] + 2231) : pc_dc_from_esp_mv(s.ntc_mv[i]); if (t == PC_T_BAD) { ok = false; continue; }   /* in the window but no temperature: a shorted BQ NTC reads ~99 °C, an open ESP one ~3.1 V (B2 review M1) */
             lo = t < lo ? t : lo; hi = t > hi ? t : hi; }
         r->ntc_spread_dc = hi >= lo ? hi - lo : -1;
         if (r->ntc_spread_dc > ST_NTC_SPREAD_FAIL_DC) ok = false; }
@@ -169,7 +169,7 @@ st_code_t st_link(const st_hal_t *h, st_report_t *r, bool ok) {
     if (r->link_misses < LINK_MISS) return E_NONE;
     h->set(h->ctx, 0xFF, false); latch(r, E_SPI); return E_SPI;
 }
-bool st_clear(st_report_t *r, bool long_press) { if (!long_press || r->fault == E_X2) return false; memset(r, 0, sizeof *r); return true; }  /* caller must run st_boot again; results are "not tested" until then */
+bool st_clear(st_report_t *r, bool long_press) { if (!long_press || r->fault == E_X2) return false; memset(r, 0, sizeof *r); r->ntc_spread_dc = -1; return true; }  /* caller must run st_boot again; results are "not tested" until then */
 size_t st_json(const st_report_t *r, char *o, size_t n) {
     static const char *rn[] = {"not_tested", "pass", "fail"}; size_t k = 0;
     k += (size_t)snprintf(o + k, n > k ? n - k : 0, "{\"fault\":\"%s\",\"latched\":%s,\"override\":%s", st_code_name(r->fault), r->latched ? "true" : "false", r->override_used ? "true" : "false");

@@ -63,7 +63,7 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     if (x->st_first) k = str(o, n, k, x->st_first); else ADD("null");
     ADD("},\"warnings\":[");
     const char *w = pc_weld_suspect(p, in); if (w) k = str(o, n, k, w);
-    if (x->ntc_spread_dc > 100) { char t[96]; snprintf(t, sizeof t, "cell temperatures %d.%d K apart at boot: check the NTCs (B2 fails above 20 K)", x->ntc_spread_dc / 10, x->ntc_spread_dc % 10);
+    if (x->ntc_spread_dc > ST_NTC_SPREAD_WARN_DC) { char t[96]; snprintf(t, sizeof t, "cell temperatures %d.%d K apart at boot: check the NTCs (B2 fails above 20 K)", x->ntc_spread_dc / 10, x->ntc_spread_dc % 10);
         if (w) { ADD(","); } k = str(o, n, k, t); }
     ADD("]}");
     if (n && k >= n) o[n - 1] = 0;
