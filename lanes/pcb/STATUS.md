@@ -4,7 +4,7 @@ Current task: waiting on Chris: PCB-22 (send NextPCB EQ2-1 approval, LED order o
 Blockers: Chris: OK the NextPCB approval reply on PCB-22 (LED order on hold) and pick harness emails on PCB-30; NextPCB: harness price
 Next step: on Chris PCB-22 OK send pcb-work/tmp/nextpcb-eq2.txt in the EQ thread (1a28497a15ea5cd1) or EQ page; on PCB-30 answer send chosen emails; post NextPCB harness prices without C18
 
-Last result: 17 Dec: EQ2-1 working Gerbers match ours (my diff and opus review PASS); reply drafted with cut-not-snap tabs, 5 good boards, 0.25 via OK (pcb-work/nextpcb/eq2-1217/findings.md)
+Last result: 17 Dec 18:47 UTC checkpoint: no new vendor mail or messages; EQ2-1 approval draft waits on Chris (PCB-22)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
