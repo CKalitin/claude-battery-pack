@@ -15,7 +15,12 @@ int main(void) {
     T(bu_parse("pre static", &l) && l.c == BU_C_PRE && l.out == BU_PRE && l.n == 1 && !bu_parse("pre stat", &l), "pre static"); T(!bu_parse("pre 5", &l), "pre takes no argument");
     T(bu_parse("otp write 9236", &l) && l.c == BU_C_OTP_WRITE && l.otp_confirm, "otp confirm");
     T(bu_parse("otp write yes", &l) && !l.otp_confirm, "otp wrong confirm"); T(!bu_parse("otp write", &l), "otp no confirm word");
-    T(!bu_parse("otp write 9236 now", &l), "four words"); T(!bu_parse("averyveryverylongword", &l), "long word");
+    T(!bu_parse("otp write 9236 now", &l), "four words"); T(!bu_parse("averyveryverylongwordthatgoesonandonandon", &l), "long word");
+    T(bu_parse("cal show", &l) && l.c == BU_C_CAL_SHOW, "cal show");
+    T(bu_parse("cal shunt_off=-37", &l) && l.c == BU_C_CAL_SET && l.val == -37 && !strcmp(l.name, "shunt_off"), "cal set");
+    T(bu_parse("cal ntc_off=clear", &l) && l.c == BU_C_CAL_CLEAR && !strcmp(l.name, "ntc_off"), "cal clear");
+    T(!bu_parse("cal shunt_off=12x", &l) && !bu_parse("cal shunt_off=", &l) && !bu_parse("cal =5", &l) && !bu_parse("cal shunt_off=9999999999", &l), "cal: bad numbers refused");
+    T(!bu_parse("cal averyveryverylongname=1", &l), "cal: name too long refused");
     T(bu_parse("inv 20", &l) && l.n == 20 && bu_parse("inv 99999", &l) && l.n == 1000 && bu_parse("inv -5", &l) && l.n == 1 && !bu_parse("inv 2x", &l), "inv n");
     T(bu_parse("led on", &l) && l.out == BU_LED && bu_parse("led off", &l) && l.out == BU_NONE, "led");
     T(bu_parse("rd 9236", &l) && l.c == BU_C_RD && l.n == 0x9236 && bu_parse("rd 0x923C", &l) && l.n == 0x923C && !bu_parse("rd 10000", &l) && !bu_parse("rd zz", &l) && !bu_parse("rd", &l), "rd hex");

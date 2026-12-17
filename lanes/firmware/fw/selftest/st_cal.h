@@ -13,8 +13,9 @@ extern const cal_field_t CAL_FIELDS[CAL_N];
 void cal_defaults(cal_blob_t *c);                                   /* every field at its default, set_mask 0 */
 bool cal_valid(const cal_blob_t *c);                                /* version, CRC and every set field in range */
 void cal_seal(cal_blob_t *c);                                       /* recompute the CRC after a change */
-bool cal_set(cal_blob_t *c, const char *name, int32_t v);           /* by name; false (unchanged) if unknown or out of range */
+bool cal_set(cal_blob_t *c, const char *name, int32_t v);           /* by name (CAL_FIELDS[].name, ≤ 10 characters); false (unchanged) if unknown or out of range */
 bool cal_clear(cal_blob_t *c, const char *name);                    /* back to default, unmeasured */
 int32_t cal_get(const cal_blob_t *c, cal_id_t id, bool *measured);  /* the value, or the default if unmeasured */
-void cal_load(cal_blob_t *dst, const void *raw, uint32_t len);      /* from NVS bytes: anything invalid gives cal_defaults */
+void cal_load(cal_blob_t *dst, const void *raw, uint32_t len);
+int32_t cal_shunt_ma(const cal_blob_t *c, int32_t raw_ma);         /* (raw - offset) x gain / 1e6 x sign, rounded to nearest; uncalibrated fields use defaults */      /* from NVS bytes: anything invalid gives cal_defaults */
 #endif

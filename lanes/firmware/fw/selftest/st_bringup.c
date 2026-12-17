@@ -8,7 +8,7 @@ uint32_t bu_cap_ms(bu_out_t o) {
 int bu_inv_n(int n) { return n < 1 ? 1 : n > 1000 ? 1000 : n; }
 static bool eq(const char *a, const char *b) { return strcmp(a, b) == 0; }
 bool bu_parse(const char *line, bu_line_t *l) {
-    char w[3][16] = {{0}}; int k = 0; memset(l, 0, sizeof *l);
+    char w[3][32] = {{0}}; int k = 0; memset(l, 0, sizeof *l);
     for (const char *p = line; *p && k < 3;) {                            /* up to three words; anything longer is not a command */
         while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n') p++;
         if (!*p) break;
@@ -22,6 +22,14 @@ bool bu_parse(const char *line, bu_line_t *l) {
     if (one && eq(a, "in")) l->c = BU_C_IN; else if (one && eq(a, "adc")) l->c = BU_C_ADC; else if (one && eq(a, "ntc")) l->c = BU_C_NTC;
     else if (one && eq(a, "test")) l->c = BU_C_TEST; else if (one && eq(a, "ac")) l->c = BU_C_AC; else if (one && eq(a, "shunt")) l->c = BU_C_SHUNT;
     else if (one && eq(a, "imd")) l->c = BU_C_IMD; else if (one && eq(a, "off")) l->c = BU_C_OFF; else if (one && eq(a, "stop")) l->c = BU_C_STOP;
+    else if (two && eq(a, "cal") && eq(b, "show")) l->c = BU_C_CAL_SHOW;
+    else if (two && eq(a, "cal") && strchr(b, '=')) {                     /* cal <name>=<integer> | cal <name>=clear (NVS calibration store, st_cal.h) */
+        const char *e = strchr(b, '='); const size_t n = (size_t)(e - b); char *end = NULL;
+        if (n == 0 || n >= sizeof l->name) return false;
+        memcpy(l->name, b, n); l->name[n] = 0;
+        if (eq(e + 1, "clear")) l->c = BU_C_CAL_CLEAR;
+        else { const long v = strtol(e + 1, &end, 10); if (!e[1] || *end || v < -2000000000L || v > 2000000000L) { memset(l, 0, sizeof *l); return false; } l->val = v; l->c = BU_C_CAL_SET; }
+    }
     else if (one && eq(a, "pre")) { l->c = BU_C_PRE; l->out = BU_PRE; }
     else if (two && eq(a, "pre") && eq(b, "static")) { l->c = BU_C_PRE; l->out = BU_PRE; l->n = 1; }   /* step 14: Q901 with the pump held static: LOAD+ must stay < 0.1 V */
     else if (two && eq(a, "bq") && eq(b, "id")) l->c = BU_C_BQ_ID; else if (two && eq(a, "bq") && eq(b, "ram")) l->c = BU_C_BQ_RAM;
