@@ -1,4 +1,5 @@
 #include "pc_live.h"
+#include "pc_res.h"
 #include <stdio.h>
 #define ADD(...) do { int w_ = snprintf(k < n ? o + k : NULL, k < n ? n - k : 0, __VA_ARGS__); if (w_ > 0) k += (size_t)w_; } while (0)
 static size_t str(char *o, size_t n, size_t k, const char *s) {        /* JSON string, escaped; the page inserts it as text anyway */
@@ -46,6 +47,10 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     const long rt = x->soc && in->shunt_ok ? pc_soc_runtime_s(x->soc, in->current_ma) : -1; char rs[24] = "null", fs[24] = "null";
     if (rt >= 0) snprintf(in->current_ma > 0 ? rs : fs, sizeof rs, "%ld", rt);
     ADD(",\"cal\":{\"mask\":%u,\"rejected\":%s}", x->cal_mask, x->cal_rejected ? "true" : "false");   /* calibration store state (st_cal.h), as /status */
+    if (x->res && x->res->events >= PC_RES_MIN_EVENTS) { const int od = pc_res_odd(x->res);   /* per-group resistance (core/pc_res), null until 8 load steps */
+        ADD(",\"group_res_uohm\":[%ld,%ld,%ld,%ld],\"group_odd\":", (long)x->res->r_uohm[0], (long)x->res->r_uohm[1], (long)x->res->r_uohm[2], (long)x->res->r_uohm[3]);
+        if (od < 0) ADD("null"); else ADD("%d", od + 1); }
+    else ADD(",\"group_res_uohm\":null,\"group_odd\":null");
     ADD(",\"imd\":{\"calibrated\":false,\"dev_ppm\":null},\"runtime_s\":%s,\"full_s\":%s,\"selftest\":{\"state\":\"%s\",\"first\":", rs, fs, x->st_pass ? "pass" : (x->st_latched || x->st_first) ? "fail" : "incomplete");
     if (x->st_first) k = str(o, n, k, x->st_first); else ADD("null");
     ADD("},\"warnings\":[");
