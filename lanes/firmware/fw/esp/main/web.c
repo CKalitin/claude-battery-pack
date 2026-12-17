@@ -55,12 +55,13 @@ static esp_err_t h_dash(httpd_req_t *q) {                                   /* t
 }
 int bms_ota(int step, bool authed, uint32_t len, const char **why);
 static esp_err_t ota_fail(httpd_req_t *q, const char *st, const char *why) {
-    httpd_resp_set_type(q, "application/json"); httpd_resp_set_status(q, st); snprintf(s_buf, sizeof s_buf, "{\"ok\":false,\"refused\":\"%s\"}", why); printf("ota: %s\n", why);
+    httpd_resp_set_type(q, "application/json"); httpd_resp_set_status(q, st); httpd_resp_set_hdr(q, "Connection", "close"); snprintf(s_buf, sizeof s_buf, "{\"ok\":false,\"refused\":\"%s\"}", why); printf("ota: %s\n", why);
     return httpd_resp_sendstr(q, s_buf);
 }
 static auth_lim_t s_auth;                                                   /* shared lockout: httpd runs one handler at a time */
 static bool authed_req(httpd_req_t *q) {                                    /* X-BMS-Token right and not locked out (st_ota.h auth_check) */
     char tok[OTA_TOKEN_MAX + 1] = "";
+    if (httpd_req_get_hdr_value_len(q, "X-BMS-Token") == 0) return false;        /* no header: refused but not counted, so a header-less (e.g. cross-origin no-cors) POST can't hold the lockout (review M1) */
     const bool right = httpd_req_get_hdr_value_str(q, "X-BMS-Token", tok, sizeof tok) == ESP_OK && ota_token_ok(tok, CONFIG_BMS_OTA_TOKEN, OTA_TOKEN_PLACEHOLDER);
     memset(tok, 0, sizeof tok); return auth_check(&s_auth, right, (uint32_t)(esp_timer_get_time() / 1000));
 }

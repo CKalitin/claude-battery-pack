@@ -103,7 +103,7 @@ No HTTP route or button event can close anything: the only gate to GV14_EN is st
 The press that woke the board is ignored until released.
 
 ### Secrets
-`sdkconfig.defaults` carries the placeholder password `CHANGE-ME-bms-pw` ⚠️. Set the real one locally (`pio run -t menuconfig`, or edit the generated `sdkconfig.bms`, which is not in git); the firmware prints a warning at boot and `/status` reports `"ap_default_password":true` while the placeholder is in use. `/selftest` has no auth beyond WPA2.
+`sdkconfig.defaults` carries the placeholder password `CHANGE-ME-bms-pw` ⚠️. Set the real one locally (`pio run -t menuconfig`, or edit the generated `sdkconfig.bms`, which is not in git); the firmware prints a warning at boot and `/status` reports `"ap_default_password":true` while the placeholder is in use. `POST /selftest` and `POST /api/ota` need header `X-BMS-Token` (CONFIG_BMS_OTA_TOKEN, 16–64 characters; the placeholder disables both). 5 wrong tokens lock both for 60 s; a request with no header is refused without counting (web/api.md).
 
 ### Counts
 `make && ./test_host`: **184 checks, 0 failures** (was 167; FW-2 B off sequence +17). `python3 mutate.py`: **119 mutants** (2026-12-16: +9 for the FW-2 B off sequence, all killed; the stale 2 V LOAD+ mutant re-pointed to the 1 V P3 and weld thresholds, both killed); the same 4 old survivors.

@@ -1,6 +1,6 @@
 # Telemetry API (draft 0, 2026-12-03)
 
-Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST /selftest` and `POST /api/ota`. Both need header `X-BMS-Token` (the build's service token, CONFIG_BMS_OTA_TOKEN; the placeholder disables both) and share a lockout: 5 wrong tokens in a row lock both for 60 s, right token or not (401). `/selftest` is also refused unless everything is commanded off (409). Nothing over HTTP can close the contactor (plan principle 5).
+Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST /selftest` and `POST /api/ota`. Both need header `X-BMS-Token` (the build's service token, CONFIG_BMS_OTA_TOKEN; the placeholder disables both) and share a lockout: 5 wrong tokens in a row lock both for 60 s, right token or not (401); a request with no header is refused without counting. Security assumption: that allows about 7,200 guesses a day, so the token must be random and at least 16 characters (shorter disables both); anyone already on the pack's Wi-Fi can still hold the lockout with wrong tokens, which blocks only updates and self-test reruns, never protection. `/selftest` is also refused unless everything is commanded off (409). Nothing over HTTP can close the contactor (plan principle 5).
 
 ## `GET /api/live` (polled once a second)
 ```json
