@@ -77,11 +77,16 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 
 | Field | When (pcb bringup.md) | How | Enter |
 |---|---|---|---|
-| `rail_3v3` (mV) | step 6, B+ 12 V | Measure +3V3 with a DMM to 1 mV. | The reading, if it is 3300–3465 mV. Below 3300 mV, store nothing: the 3300 default then reads the NTCs slightly hot, which is safe. |
-| `shunt_off` (mA) | after shunt step 16, no load and no charge (contactor open) | Run `shunt` 3 times and average the **raw** mA (20 frames each). | The average, rounded. Range ±300 mA. A bigger offset means a fault: check the shunt wiring and the Kconfig sign. |
-| `shunt_gain` (ppm) | after `shunt_off`, with a known DC current I_ref ≥ 10 A (DMM clamp ⚠️ or a reference shunt) | Average the raw reading; `cal_mA` = raw − shunt_off. | 1,000,000 × I_ref / \|cal_mA\|, rounded. Range 970,000–1,030,000 (±3 %). Outside that, the shunt model or I_ref is wrong. |
+| `rail_3v3` (mV) | step 6, B+ 12 V | Measure +3V3 (not REG1, which sits on the same line of step 6) with a DMM to 1 mV. | The reading, if it is 3300–3350 mV (step 6 band). Below 3300 mV, store nothing: the 3300 default then reads the NTCs slightly hot, which is safe. Above 3350 mV, step 6 has failed: stop. |
+| `shunt_off` (mA) | after shunt step 19 (frames and polarity checked), no current through the shunt | Run `shunt` 3 times and average the **raw** mA (20 frames each). | The average, rounded. Range ±300 mA. A bigger offset means a fault: check the shunt wiring and the Kconfig sign. |
+| `shunt_gain` (ppm) | after `shunt_off`, **on the bench, not in the pack**: `shunt` is refused while any output is on, so the GV14 can't carry the current | Put the Tesla shunt module in its own loop: a current-limited bench supply in constant-current mode at ≥ 10 A, a load, and a **reference shunt of 0.5 % or better** in series (a DMM clamp is ±2–3 % ⚠️, most of the ±3 % window, so it is not good enough). Average the raw reading; `cal_mA` = raw − shunt_off. | 1,000,000 × I_ref / \|cal_mA\|, rounded. Range 970,000–1,030,000 (±3 %). Outside that, the shunt model or I_ref is wrong. |
 | `ntc_off` (0.1 °C) | pack assembled, lid on, at rest ≥ 1 h | Put a reference thermometer in the box air near the board. Run `adc` and read TH1301 in 0.1 °C. | (air − TH1301) in 0.1 °C. Range ±15 °C. Display only (dashboard "BOX AIR"), never used by protection. |
-| `imd_r0` (ppm) | step 20, known-good pack, chassis lead on | Not defined yet: the ratio and its unit come from bench 10/10a. | Pending ⚠️. Until it is stored, the IMD alarm stays off. |
+| `imd_r0` (ppm) | step 20, known-good pack, chassis lead on | Not defined yet: the ratio and its unit come from bench 10/10a. Until then the store accepts only 0. | Pending ⚠️. Until it is stored, the IMD alarm stays off. |
+
+**What a calibration at its limits costs** (sim/test_core.c, sim/test_temp.c):
+- Every current limit (idle, C2, 175 A, 300 A, 400 A) still trips within 3.1 % + 0.3 A of its value.
+- Time-based limits stretch by the same factor. At gain 0.97, a real 300 A burst runs about 33 s instead of 30 s, and up to 180 A continuous is allowed against the SB175's 175 A.
+- The 3V3 rail error at the board's 70 °C trip is ≤ 0.5 K uncalibrated and ≤ 0.1 K calibrated. ADC error (about 1–2 K ⚠️) comes on top and is not modelled.
 
 `adc` now also prints NTC4, NTC5 and TH1301 in 0.1 °C, using the stored rail. It also prints the box-air estimate once `ntc_off` is stored.
 

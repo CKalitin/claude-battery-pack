@@ -14,7 +14,7 @@ int pc_dc_from_bq_dk(int dk) {
     return dc_of_r(r_of_k(dk / 10.0) - 1000.0);                  /* the BQ saw NTC + 1 kΩ (ntc.md §4a) */
 }
 int pc_dc_from_esp_mv_rail(int mv, int rail) {
-    if (rail < 3300 || rail > 3465) rail = 3300;                  /* never below nominal: a rail stored too low reads cold (review: 60 °C read 56.5 °C), so cal can only make readings hotter; 3465 = cal_set max */
+    if (rail < 3300 || rail > 3350) rail = 3300;                  /* never below nominal: a rail stored too low reads cold (review: 60 °C read 56.5 °C), so cal can only make readings hotter; 3350 = cal_set max */
     if (mv <= 20 || mv >= rail - 50) return PC_T_BAD;             /* short reads 0 V; open reads the rail, but the S3 ADC tops out near 3.1 V ⚠️, so an open wire is caught by the -40 °C range check instead (test_temp) */
     return dc_of_r(33000.0 * mv / ((double)rail - mv));
 }

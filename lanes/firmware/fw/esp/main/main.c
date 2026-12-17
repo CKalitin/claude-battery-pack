@@ -10,6 +10,8 @@
 #include "pc_led.h"
 #include "st_cal.h"
 bool cal_nvs_load(cal_blob_t *c);
+#include "sdkconfig.h"
+_Static_assert(CONFIG_BMS_SHUNT_SIGN == 1 || CONFIG_BMS_SHUNT_SIGN == -1, "BMS_SHUNT_SIGN must be +1 or -1: 0 blinds every current trip (cal review 2 M3)");
 static cal_blob_t s_cal;                                                   /* bench calibration (st_cal.h), loaded once at boot */
 #include "esp_ota_ops.h"
 #include <stdio.h>
