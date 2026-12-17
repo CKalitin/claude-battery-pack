@@ -95,6 +95,7 @@ static bool drive_lower(uint8_t outs, bool on) {           /* false = a command 
     if (outs & OUT_DCHG_HI) ok = bq_sub(on ? 0x2817 : 0x2807) && ok;
     return ok;
 }
+static void h_led(void *c, bool en, bool frames);
 static rmt_channel_handle_t chan(int gpio) {
     rmt_tx_channel_config_t c = {.gpio_num = gpio, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = RMT_HZ, .mem_block_symbols = 48, .trans_queue_depth = 16}; rmt_channel_handle_t h = NULL; ESP_ERROR_CHECK(rmt_new_tx_channel(&c, &h)); ESP_ERROR_CHECK(rmt_enable(h)); return h;
 }
@@ -196,15 +197,24 @@ static void led_send(int times) {                                               
 }
 void hal_led_frame(const uint8_t *grb) {                                  /* one frame, already capped (core/pc_led led_limit); rail must be on (h_led) */
     if (!s_led) return;
-    rmt_tx_wait_all_done(s_led, 20); memcpy(s_px, grb, sizeof s_px); led_send(1);
+    if (rmt_tx_wait_all_done(s_led, 20) != ESP_OK) return;              /* still sending: never overwrite s_px mid-frame (LED review minor) */
+    memcpy(s_px, grb, sizeof s_px); led_send(1);
 }
+static bool s_led_on;
 static void h_led(void *c, bool en, bool frames) {
     (void)c;
-    if (!en) { if (s_led) { rmt_disable(s_led); rmt_enable(s_led); } gpio_set_level(P_LED_EN, 0); return; }
+    if (!en) { if (s_led) { rmt_disable(s_led); rmt_enable(s_led); } gpio_set_level(P_LED_EN, 0); s_led_on = false; return; }
     if (!s_led) {
-        s_led = chan(P_LED_DATA); rmt_bytes_encoder_config_t bc = {.bit0 = {.level0 = 1, .duration0 = 3, .level1 = 0, .duration1 = 9}, .bit1 = {.level0 = 1, .duration0 = 7, .level1 = 0, .duration1 = 5}, .flags = {.msb_first = 1}}; ESP_ERROR_CHECK(rmt_new_bytes_encoder(&bc, &s_bytes));
+        /* DMA (LED review M3): without it the 48-symbol ping-pong refill can starve during flash writes or Wi-Fi interrupts and tear a frame,
+           which bypasses led_limit until the next frame. ⚠️ S3: only one TX channel has DMA; the coil and pump channels don't need it. */
+        rmt_tx_channel_config_t lc = {.gpio_num = P_LED_DATA, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = RMT_HZ, .mem_block_symbols = 1024, .trans_queue_depth = 4, .flags = {.with_dma = 1}};
+        ESP_ERROR_CHECK(rmt_new_tx_channel(&lc, &s_led)); ESP_ERROR_CHECK(rmt_enable(s_led)); rmt_bytes_encoder_config_t bc = {.bit0 = {.level0 = 1, .duration0 = 3, .level1 = 0, .duration1 = 9}, .bit1 = {.level0 = 1, .duration0 = 7, .level1 = 0, .duration1 = 5}, .flags = {.msb_first = 1}}; ESP_ERROR_CHECK(rmt_new_bytes_encoder(&bc, &s_bytes));
     }
-    gpio_set_level(P_LED_EN, 1); vTaskDelay(pdMS_TO_TICKS(12)); memset(s_px, 0, sizeof s_px); led_send(frames ? 6 : 1);   /* black at once: every pixel lights blue until the first frame (1.85 A) */
+    if (s_led_on) {                                                     /* already on (LED review M2: the self-test calls this every 40 ms): no 12 ms wait, */
+        if (frames && rmt_tx_wait_all_done(s_led, 0) == ESP_OK) { memset(s_px, 0, sizeof s_px); led_send(1); }   /* and a black frame only when nothing is queued */
+        return;
+    }
+    gpio_set_level(P_LED_EN, 1); vTaskDelay(pdMS_TO_TICKS(12)); memset(s_px, 0, sizeof s_px); led_send(1); s_led_on = true;   /* black at once: pixels may light blue until the first frame (1.85 A ⚠️ assumed) */
 }
 /* shunt: SPI mode 0, 500 kHz, CS manual with 10 us each side (shunt.c); replies come one frame late, so a first reply is discarded. "ma" is the module's own number before calibration */
 static spi_device_handle_t s_sh; static bool s_sh_ok;
@@ -289,7 +299,7 @@ void hal_bu_out(int which, bool on) {                       /* 0 none, 1 PRE (Q9
     if (which == 1) { gpio_set_level(P_PRE_EN1, on); if (on) hal_pump_ms(45); else { rmt_disable(s_pump); rmt_enable(s_pump); gpio_set_level(P_PRE_PUMP, 0); } }
     if (which == 2) gpio_set_level(P_GV14_EN, on);
     if (which == 3) gpio_set_level(P_CHG_RLY, on);
-    if (which == 4) gpio_set_level(P_LED_EN, on);
+    if (which == 4) h_led(NULL, on, false);                                /* rail with a black frame first (LED review minor: was rail alone, ⚠️ 1.85 A blue for 10 s) */
 }
 void hal_bu_pre_static(void) {                              /* step 14: PRE_EN1 on, pump pin held high (no switching): Q901 must not conduct */
     gpio_set_level(P_PRE_EN1, 1); const rmt_symbol_word_t s = {.level0 = 1, .duration0 = 10, .level1 = 1, .duration1 = 10}; const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.eot_level = 1}};

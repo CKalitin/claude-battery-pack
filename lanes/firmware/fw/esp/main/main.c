@@ -269,10 +269,11 @@ void app_main(void) {
             }
             else printf("button: clear refused (E_BQ: a cell is below 3.00 V, or no sample)\n");
         }
+        bool ran = false;
         if (rerun) {                                                           /* /selftest or a cleared fault: only with the contactor open, checked again here */
             st_req_t q = st_selftest_allowed(in, k);
             if (q == ST_REQ_OK && !job_claim()) printf("selftest refused: firmware update running\n");
-            else if (q == ST_REQ_OK) { boot_test(&h, &r, &logged); job_release(); t0 = t_retry = esp_timer_get_time();
+            else if (q == ST_REQ_OK) { boot_test(&h, &r, &logged); job_release(); ran = true; t0 = t_retry = esp_timer_get_time();
 #if CONFIG_BMS_CORE_BENCH
                 pc_bus_charged(&s_core, now_ms());
 #endif
@@ -297,9 +298,10 @@ void app_main(void) {
             stn = (int)s_core.state; soc10 = pc_soc_pct10(&s_soc);
 #endif
             if (ev != BTN_NONE || fc != prev_fault || stn != prev_state || prev_fault < 0) woke = now_ms();
-            if (rerun) rail = false;                                           /* a self-test drives the LED rail itself and ends with it off */
+            if (ran || retried) rail = false;                      /* a self-test or precharge retry drives the LED rail itself and ends with it off (LED review M1) */
+            if (now_ms() - woke > 2u * LED_AWAKE_MS) woke = now_ms() - 2u * LED_AWAKE_MS;   /* keep the gap small: no false wake when ms wraps after 49.7 days */
             prev_fault = fc; prev_state = stn;
-            const led_in_t li = {.now_ms = now_ms(), .woke_ms = woke, .shown_active = s_mine.shown_active, .shown_code = (int)s_mine.shown, .fault_code = fc, .soc_pct10 = soc10};
+            const led_in_t li = {.now_ms = now_ms(), .woke_ms = woke, .shown_active = s_mine.shown_active && s_mine.shown != E_NONE, .shown_code = (int)s_mine.shown, .fault_code = fc, .soc_pct10 = soc10};
             int code = 0; const led_mode_t md = led_pick(&li, &code);
             if (md == LED_OFF) { if (rail) h.led(h.ctx, false, false); rail = false; }
             else {
