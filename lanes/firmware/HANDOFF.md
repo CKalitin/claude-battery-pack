@@ -2,7 +2,7 @@
 
 ## What I'm doing
 Plan phase 8 (calibration, auth, sleep). Calibration store done and reviewed twice (st_cal, cal_nvs, bring-up `cal` commands, shunt correction, 3V3 rail for the ESP NTCs, box-air display). Token lockout on POST /selftest and /api/ota done and reviewed.
-**Exact next step:** a bench checklist for each calibration field (how to measure shunt_off, shunt_gain, imd_r0, ntc_off, rail_3v3 with the bring-up console), in fw/spec/bringup-fw.md. Then imd_r0 into the IMD check once the bench gives the ratio; idle timer when FW-4 is answered.
+**Exact next step:** calibration checklist done (spec/bringup-fw.md). Next: sim cases for the calibration extremes through the core trips; imd_r0 once the bench gives the ratio; idle timer when FW-4 is answered.
 
 ## Open threads
 | Item | Waits on |

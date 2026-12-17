@@ -2,6 +2,7 @@
    Every output, REG2 and OTP command asks ../selftest/st_bringup.c first; bu_tick runs every 10 ms and is the only thing that keeps an output on.
    No Wi-Fi in this build. A FAIL in a "stop" step (7, 14) halts every gated command until reset. */
 #include "st_cal.h"
+#include "pc_temp.h"
 bool cal_nvs_load(cal_blob_t *c); bool cal_nvs_save(const cal_blob_t *c);
 static cal_blob_t s_cal;
 #include "sdkconfig.h"
@@ -91,7 +92,11 @@ static void cmd(const bu_line_t *l) {
     case BU_C_IN: { const uint8_t i = hal_bu_inputs(); printf("SNS_GV14 %d SNS_RLY %d LED_FLT_N %d INV_STATE %d GV14_EN_RB %d button %d\n", !!(i & IN_SNS_GV14), !!(i & IN_SNS_RLY),
                      !!(i & IN_LED_FLT_N), !!(i & IN_INV_STATE), !!(i & IN_GV14_EN_RB), s_h.button_held(s_h.ctx)); break; }
     case BU_C_ADC: sample(); printf("IMD %d NTC4 %d NTC5 %d TH1301 %d AC %d mV; stack %d LOAD+ %d mV (BQ, %s)\n", hal_bu_adc(0), hal_bu_adc(5), hal_bu_adc(6), hal_bu_adc(7), hal_bu_adc(8),
-                       s_stack_mv, s_load_mv, s_in.sample_ok ? "ok" : "no sample"); break;
+                       s_stack_mv, s_load_mv, s_in.sample_ok ? "ok" : "no sample");
+                   { const int rail = cal_get(&s_cal, CAL_RAIL_3V3_MV, NULL); bool m; const int off = cal_get(&s_cal, CAL_BOARD_NTC_OFFSET_DC, &m);   /* for the cal checklist (bringup-fw.md) */
+                     const int t[3] = {pc_dc_from_esp_mv_rail(hal_bu_adc(5), rail), pc_dc_from_esp_mv_rail(hal_bu_adc(6), rail), pc_dc_from_esp_mv_rail(hal_bu_adc(7), rail)};
+                     printf("  NTC4 %d NTC5 %d TH1301 %d (0.1 C, rail %d mV, -32768 = bad); box air %d%s\n", t[0], t[1], t[2], rail, t[2] == PC_T_BAD || !m ? PC_T_BAD : t[2] + off, m ? "" : " (ntc_off not measured)"); }
+                   break;
     case BU_C_RD: { uint16_t v = 0; const bool ok = hal_bu_dm_read((uint16_t)l->n, &v); printf("0x%04X = 0x%04X %s\n", l->n, v, ok ? "" : "(read failed)"); break; }
     case BU_C_BQ_ID: { uint8_t d[2] = {0}; const bool sw = hal_bu_blind_spi(), ok = hal_bu_sub_read(0x0001, d, 2); const int dn = ok ? d[0] | d[1] << 8 : -1;
                        printf("blind SPI setup %s; DEVICE_NUMBER %s\n", sw ? "sent" : "failed", ok ? "read" : "not read"); bu_mark_id(&s_b, dn); judge(7, "device number", dn);

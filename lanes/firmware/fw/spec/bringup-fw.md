@@ -72,6 +72,19 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 - Security: `bq id` reads Battery Status SEC1:0 (TRM 12.2.16); if not FULLACCESS it sends TI's default keys (unseal 0x0414, 0x3672; full access 0xFFFF, 0xFFFF; TRM 0x9257-0x925D) and re-reads. RAM trial, `bq reg2wrong` and OTP are refused unless FULLACCESS (`bu_mark_sec`, 88 host checks).
 - **Inverter remote polarity: a bug in the shared HAL, fixed.** `h_inv(true)` pulsed the SET coil, i.e. remote OFF, while the self-test (V1) and the runtime core both mean `true` = inverter on. So the core's "inverter off before opening" would have pulsed RESET and left the inverter ON. Now `on` = RESET coil = CN301 1-2 open = INV_STATE high; `off` = SET = shorted = remote off = INV_STATE low (pcb inverter-remote.md). `inv` does one RESET first (the relay may ship flipped). Second review: the input bit `IN_INV_STATE` is set when the pin is LOW (st_inputs_from_pins), so self-test V1, `inv` and the simulator read it backwards; all three now treat a set bit as "remote off" (selftest 184/0, core 198/0, fuzz 6 M steps clean). Only built in with K1101 fitted (`CONFIG_BMS_K1101_FITTED`, default off), so no shipped default build drove it.
 
+## Calibration checklist (bench; console build, outputs off)
+`cal show` lists every field, its value and whether it was measured. `cal <name>=<int>` saves one field, and `cal <name>=clear` returns it to its default. A value is kept only if the flash write succeeds. Both are refused while any output is on, so run them with everything off. An out-of-range value is refused: then find the cause, never work around it. The pack build reads the stored values at boot. `/status` shows `"cal":{"mask":…,"rejected":…}`, and a rejected store is logged at boot as `WARNING cal`.
+
+| Field | When (pcb bringup.md) | How | Enter |
+|---|---|---|---|
+| `rail_3v3` (mV) | step 6, B+ 12 V | Measure +3V3 with a DMM to 1 mV. | The reading, if it is 3300–3465 mV. Below 3300 mV, store nothing: the 3300 default then reads the NTCs slightly hot, which is safe. |
+| `shunt_off` (mA) | after shunt step 16, no load and no charge (contactor open) | Run `shunt` 3 times and average the **raw** mA (20 frames each). | The average, rounded. Range ±300 mA. A bigger offset means a fault: check the shunt wiring and the Kconfig sign. |
+| `shunt_gain` (ppm) | after `shunt_off`, with a known DC current I_ref ≥ 10 A (DMM clamp ⚠️ or a reference shunt) | Average the raw reading; `cal_mA` = raw − shunt_off. | 1,000,000 × I_ref / \|cal_mA\|, rounded. Range 970,000–1,030,000 (±3 %). Outside that, the shunt model or I_ref is wrong. |
+| `ntc_off` (0.1 °C) | pack assembled, lid on, at rest ≥ 1 h | Put a reference thermometer in the box air near the board. Run `adc` and read TH1301 in 0.1 °C. | (air − TH1301) in 0.1 °C. Range ±15 °C. Display only (dashboard "BOX AIR"), never used by protection. |
+| `imd_r0` (ppm) | step 20, known-good pack, chassis lead on | Not defined yet: the ratio and its unit come from bench 10/10a. | Pending ⚠️. Until it is stored, the IMD alarm stays off. |
+
+`adc` now also prints NTC4, NTC5 and TH1301 in 0.1 °C, using the stored rail. It also prints the box-air estimate once `ntc_off` is stored.
+
 ## Open
 - ⚠️ 0.5 V rise threshold and the 2 s window: pcb's numbers; confirm on the first board at step 8.
 - ⚠️ 0x7695 on the -04: pcb believes every BQ76952 variant reads it (not re-read in the TRM). On a mismatch the console prints the value and refuses.
