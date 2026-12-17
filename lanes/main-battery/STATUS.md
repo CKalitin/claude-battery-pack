@@ -22,3 +22,4 @@ Last result: docs/control-board/control-board.pdf (20 pp, 15 netlist-checked fig
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
 
+Idle-ok: ops lean-budget order 17 Dec; MB-41 in review, rest waits on Chris payments (MB-30..33, MB-37) and PCBWay (MB-27); until 08:00 or Chris replies
