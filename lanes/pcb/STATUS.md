@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: waiting: Chris on PCB-30 (which harness emails), NextPCB (1/2-set harness price, LED EQ release); no vendor reply since 16 Dec (17 Dec check: promo only)
+Current task: waiting: Chris on PCB-30 (which harness emails), NextPCB (1/2-set harness price, LED EQ release); PCB-32 backplane opinion posted for review
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
 Next step: on Chris's PCB-30 answer send the chosen emails (Taylor with harness-quote-W.zip); post NextPCB prices without the C18 line; LED20 dot in next LED rev
 
