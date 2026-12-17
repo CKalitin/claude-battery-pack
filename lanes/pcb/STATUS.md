@@ -4,7 +4,7 @@ Current task: waiting: Chris on PCB-30 (which harness emails), NextPCB (1/2-set 
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
 Next step: on Chris's PCB-30 answer send the chosen emails (Taylor with harness-quote-W.zip); post NextPCB prices without the C18 line; LED20 dot in next LED rev
 
-Last result: 16 Dec: harness rev W (86fe01b0): C16 WAGO pair moved to main-battery's solid-fit spot, L/N tails 65; C18 removed (no J9 on the BMS board, B31); new chk_board; PCB-30 card reasked with rev W drafts
+Last result: 17 Dec: main-battery routed A2 into the WAGO pair (d96ec21c): route 65 confirms the C16 270 cut; rev W unchanged
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
