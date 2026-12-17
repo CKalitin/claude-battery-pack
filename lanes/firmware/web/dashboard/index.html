@@ -244,6 +244,7 @@ function render(d) {
   const warn = (Array.isArray(d.warnings) ? d.warnings : []).map(String), tv = tc.filter(num);   /* the pack's own warnings first (e.g. weld suspect) */
   if (cells) cells.forEach((c, k) => { if (c * 1000 < lowMv) warn.push(`cell group ${k + 1} at ${(c * 1000).toFixed(0)} mV, under the ${lowMv} mV limit`); });
   if (tv.some(t => t >= W_HOT)) warn.push(`cell temperature ${Math.max(...tv).toFixed(1)} °C (pack stops at 60 °C)`);
+  if (d.cal && d.cal.rejected) warn.push("stored calibration was rejected at boot: running on defaults (re-measure with the bring-up console)");
   if (num(T.board) && T.board >= W_BOARD) warn.push(`board ${T.board.toFixed(1)} °C (pack stops at 70 °C)`);
   if (tv.some(t => t <= W_COLD)) warn.push(`cell temperature ${Math.min(...tv).toFixed(1)} °C (pack stops at -20 °C)`);
   if (d.state === "CHARGING" && tv.some(t => t < CHG_LO || t > CHG_HI)) warn.push(`charging outside ${CHG_LO}-${CHG_HI} °C`);

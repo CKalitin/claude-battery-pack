@@ -44,6 +44,7 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     ADD(",\"cell_low_mv\":%d,\"limit_a\":%d", PC_UV_MV, pc_burst_limit_a(tmin == 32767 ? PC_T_BAD : tmin, in->soc_pct));
     const long rt = x->soc && in->shunt_ok ? pc_soc_runtime_s(x->soc, in->current_ma) : -1; char rs[24] = "null", fs[24] = "null";
     if (rt >= 0) snprintf(in->current_ma > 0 ? rs : fs, sizeof rs, "%ld", rt);
+    ADD(",\"cal\":{\"mask\":%u,\"rejected\":%s}", x->cal_mask, x->cal_rejected ? "true" : "false");   /* calibration store state (st_cal.h), as /status */
     ADD(",\"imd\":{\"calibrated\":false,\"dev_ppm\":null},\"runtime_s\":%s,\"full_s\":%s,\"selftest\":{\"state\":\"%s\",\"first\":", rs, fs, x->st_pass ? "pass" : (x->st_latched || x->st_first) ? "fail" : "incomplete");
     if (x->st_first) k = str(o, n, k, x->st_first); else ADD("null");
     ADD("},\"warnings\":[");

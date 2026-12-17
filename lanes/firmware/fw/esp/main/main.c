@@ -108,11 +108,11 @@ bool bms_history(uint32_t span_s, pc_emit_t emit, void *ctx) {                  
 }
 size_t bms_live(char *o, size_t n) {                                                   /* httpd task: GET /api/live (web/api.md) */
     static pc_t p; static pc_in_t in; pc_live_extra_t x = {0}; static st_report_t r; static pc_soc_t soc;
-    xSemaphoreTake(s_mx, portMAX_DELAY); soc = s_soc_pub; x.soc = &soc; p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; xSemaphoreGive(s_mx);
+    xSemaphoreTake(s_mx, portMAX_DELAY); soc = s_soc_pub; x.soc = &soc; p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; x.cal_rejected = s_info.cal_rejected; xSemaphoreGive(s_mx);
     x.st_latched = r.latched; x.st_fault = r.fault; bool untested = false;           /* "pass" only when every check passed (review m7); else fail or incomplete */
     for (int i = 0; i < ST_COUNT; i++) { if (r.r[i] == ST_FAIL && !x.st_first) x.st_first = st_name((st_id_t)i); if (r.r[i] == ST_NOT_TESTED) untested = true; }
     x.st_pass = !r.latched && !x.st_first && !untested;
-    x.air_off_dc = cal_get(&s_cal, CAL_BOARD_NTC_OFFSET_DC, &x.air_cal);
+    x.air_off_dc = cal_get(&s_cal, CAL_BOARD_NTC_OFFSET_DC, &x.air_cal); x.cal_mask = s_cal.set_mask;   /* s_cal is written only at boot, before web_start */
     return pc_live_json(&p, &in, &x, o, n);
 }
 #else

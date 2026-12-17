@@ -16,6 +16,7 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
   "contactor": true, "charger_relay": false, "ac": false, "inverter": true,
   "cell_low_mv": 2950,         // the page marks a cell group red below this (firmware value, not hard-coded in the page)
   "limit_a": 300,              // present discharge cap, A: min(EVE Table 13, MRBF 300 A interim)
+  "cal": {"mask": 0, "rejected": false},   // calibration store: bit per measured field (st_cal.h order), rejected = stored values failed their check at boot (the page warns)
   "imd": {"calibrated": false, "dev_ppm": null},
   "runtime_s": 41200,          // at present load, null when idle or SOC unknown
   "full_s": null,              // time to full at the measured charge current, null unless charging with SOC known

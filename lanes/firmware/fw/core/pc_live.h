@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "pack_core.h"
 #include "pc_soc.h"
-typedef struct { uint8_t outs; bool st_latched; st_code_t st_fault; const char *st_first; bool st_pass; const pc_soc_t *soc; bool air_cal; int air_off_dc; } pc_live_extra_t;   /* air_*: cal ntc_off (TH1301 to box air), display only */   /* soc may be NULL */   /* outs = last pc_apply outputs; self-test summary */
+typedef struct { uint8_t outs; bool st_latched; st_code_t st_fault; const char *st_first; bool st_pass; const pc_soc_t *soc; bool air_cal; int air_off_dc; unsigned cal_mask; bool cal_rejected; } pc_live_extra_t;   /* air_*: cal ntc_off (TH1301 to box air), display only */   /* soc may be NULL */   /* outs = last pc_apply outputs; self-test summary */
 #define PC_WELD_SUSPECT_MS (15UL * 60 * 1000)   /* ⚠️ > 1.9 x the 470 s bus decay with no bleed (pcb); bench 16a sets it */
 #define PC_WELD_SUSPECT_MV 1000     /* one-sided: LOAD+ >= B+ - 1 V (two different BQ measurements; their combined error is unverified ⚠️). Healthy decay is ~2 V by 15 min */
 const char *pc_weld_suspect(const pc_t *p, const pc_in_t *in);   /* display-only warning (spec §4 guard 6 gap), or NULL */
