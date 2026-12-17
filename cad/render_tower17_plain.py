@@ -39,10 +39,10 @@ MAT = {
     "w_h4": ("#2A6FD0", 0.3, 1), "w_h6": ("#9B59B6", 0.3, 1), "w_h7": ("#00B8D4", 0.3, 1),
 }
 LABELS = [
-    ("sb175_housing", "Anderson SB175 (DC out, 175 A)"),
+    ("sb175_housing", "SB175 DC out (175 A)"),
     ("panel_inlet", "IEC C14 AC inlet"), ("panel_outlet", "NEMA 5-15R outlet"), ("panel_pushbutton", "Wake button"),
-    ("contactor", "Gigavac GV141BAX (inverted)"), ("bs5191_fuse_0_body", "MRBF 250 A main (5191)"), ("bs2151_fuse_0_body", "MRBF 30 A (charger)"),
-    ("bs2151_fuse_1_body", "MRBF 50 A (inverter)"), ("strap_main", "Z-strap = service disconnect"), ("shunt_bar", "Tesla shunt"),
+    ("contactor", "GV141BAX contactor"), ("bs5191_fuse_0_body", "MRBF 250 A main (5191)"), ("bs2151_fuse_0_body", "MRBF 30 A (charger)"),
+    ("bs2151_fuse_1_body", "MRBF 50 A (inverter)"), ("strap_main", "Z-strap (service off)"), ("shunt_bar", "Tesla shunt"),
     ("charger_npb360", "MEAN WELL NPB-360-12TB"), ("inverter_nts400p", "MEAN WELL NTS-400P-112"), ("fan_8015", "80 mm fan (intake)"),
     ("relay_body", "Charger relay (TE F4)"), ("bms_pcb", "BMS board 213 x 65"), ("deck2", "Deck 2 (G10)"),
     ("deck1", "Deck 1 (G10)"), ("g10_bay", "G10 bay plate"), ("bus_mod_pos", "+ rail"), ("bus_mod_neg", "- rail"), ("bus_pack_pos", "Pack + riser"),
@@ -70,9 +70,10 @@ def pt_px(im, pt):
     return max(1, round(pt * im.size[0] / VIEW_IN / 72.0))
 
 def place_badges(im, d, anchors):
-    """Numbered markers on a visible pixel of each part, key in the bottom band: no leader lines to cross or run over parts
-    (Chris 2026-12-11 label rules). Numbers run left to right, top to bottom, so each is easy to find."""
-    from PIL import ImageFont
+    """Numbered markers on a visible pixel of each part; the key sits in a band appended BELOW the render, so key text
+    never covers the model (Chris 2026-12-11 label rules; 2026-12-17: text at 10.5 pt for a 5.2 in view). Numbers run
+    left to right, top to bottom. Returns the extended image."""
+    from PIL import Image, ImageDraw, ImageFont
     import math
     try:
         fb = ImageFont.truetype(BOLD, pt_px(im, 10)); fk = ImageFont.truetype(BOLD, pt_px(im, 10.5))
@@ -83,25 +84,32 @@ def place_badges(im, d, anchors):
     items = sorted(anchors, key=lambda a: (round(a[2] / 160), a[1]))
     pos = []
     for text, x, y in items:                       # nudge apart so no two markers overlap
-        for _ in range(40):
-            clash = [(px, py) for px, py in pos if math.hypot(px - x, py - y) < 2 * R + 6]
+        for _ in range(60):
+            clash = [(px, py) for px, py in pos if math.hypot(px - x, py - y) < 2 * R + 8]
             if not clash:
                 break
             px, py = clash[0]; dx, dy = x - px, y - py; n = math.hypot(dx, dy) or 1.0
-            x += 6 * dx / n if n > 1 else 6; y += 6 * dy / n if n > 1 else 0
+            x += 8 * dx / n if n > 1 else 8; y += 8 * dy / n if n > 1 else 0
         pos.append((x, y))
-    n = len(items); cols = 3 if n > 8 else (2 if n > 4 else 1)
-    rows = math.ceil(n / cols); colw = (W - 160) / cols; y0 = H - 60 - rows * pitch
-    for i, (text, _, _) in enumerate(items):
-        c, r = divmod(i, rows); x = 80 + c * colw; y = y0 + r * pitch
-        d.ellipse((x, y, x + 2 * R, y + 2 * R), fill="#FFD54A", outline="#111111", width=4)
-        d.text((x + R, y + R), str(i + 1), fill="#111111", font=fb, anchor="mm")
-        d.text((x + 2 * R + 20, y + R), text, fill="#EEEEEE", font=fk, anchor="lm")
-        if d.textlength(text, font=fk) > colw - 2 * R - 40:
-            print(f"WARNING key text too wide for its column: {text!r}")
-    for i, ((text, _, _), (x, y)) in enumerate(zip(items, pos), 1):   # anchor markers last: above every overlay
+    for i, (x, y) in enumerate(pos, 1):            # markers on the render, drawn last on it: above every overlay
         d.ellipse((x - R, y - R, x + R, y + R), fill="#FFD54A", outline="#111111", width=4)
         d.text((x, y), str(i), fill="#111111", font=fb, anchor="mm")
+    n = len(items); widest = max(d.textlength(t, font=fk) for t, _, _ in items)
+    cols = 3
+    while cols > 1 and widest > (W - 160) / cols - 2 * R - 40:
+        cols -= 1
+    rows = math.ceil(n / cols); colw = (W - 160) / cols
+    band = rows * pitch + 80
+    out = Image.new("RGB", (W, H + band), im.getpixel((5, H - 5))[:3])
+    out.paste(im, (0, 0)); d2 = ImageDraw.Draw(out)
+    for i, (text, _, _) in enumerate(items):
+        c, r = divmod(i, rows); x = 80 + c * colw; y = H + 30 + r * pitch
+        d2.ellipse((x, y, x + 2 * R, y + 2 * R), fill="#FFD54A", outline="#111111", width=4)
+        d2.text((x + R, y + R), str(i + 1), fill="#111111", font=fb, anchor="mm")
+        d2.text((x + 2 * R + 20, y + R), text, fill="#EEEEEE", font=fk, anchor="lm")
+        if d2.textlength(text, font=fk) > colw - 2 * R - 40:
+            print(f"WARNING key text too wide for its column: {text!r}")
+    return out
 
 def place_labels(im, d, anchors, split_centre=False, force_right=()):
     """Callouts in left/right margin columns, leader line to the part, no overlaps."""
@@ -264,22 +272,40 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
     p.screenshot(f, scale=2)
     p.close()
     from PIL import Image, ImageDraw, ImageFont
-    im = Image.open(f); d = ImageDraw.Draw(im)
+    im = Image.open(f).convert("RGB")
+    import numpy as _np                            # trim empty background rows above and below the model (gradient-aware)
+    a = _np.asarray(im).astype(int); bg = a[:, :8].mean(1, keepdims=True)
+    rows = _np.where((_np.abs(a - bg).max(2) > 18).mean(1) > 0.002)[0]
+    if len(rows):
+        y0 = max(0, rows[0] - 80); y1 = min(im.size[1], rows[-1] + 80)
+        im = im.crop((0, y0, im.size[0], y1)); anchors = [(t, x, y - y0) for t, x, y in anchors]
+    d = ImageDraw.Draw(im)
     try:
         REG_ = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
         f1 = ImageFont.truetype(REG_, pt_px(im, 14)); f2 = ImageFont.truetype(REG_, pt_px(im, 10.5))
     except Exception:
         f1 = f2 = ImageFont.load_default()
-    d.text((80, 60), title, fill="#EEEEEE", font=f1)
+    if anchors:                                   # markers and key (key below the render, never over it)
+        im = place_badges(im, d, anchors); d = ImageDraw.Draw(im)
+    lines, cur = [], ""                            # wrap the title to the image width (text size is fixed by the viewing-width rule)
+    for w in title.split():
+        t = (cur + " " + w).strip()
+        if cur and d.textlength(t, font=f1) > im.size[0] - 160:
+            lines.append(cur); cur = w
+        else:
+            cur = t
+    lines.append(cur)
     sub = "Claude battery pack v17 option D  |  4S2P LF105, 12.8 V 210 Ah"
-    d.text((80, 60 + round(1.35 * f1.size)), sub, fill="#AAAAAA", font=f2)
-    if anchors and badges:                        # labels last: their markers and leaders sit above every overlay
-        place_badges(im, d, anchors)
-    elif anchors:
-        place_labels(im, d, anchors, split_centre, force_right)
-    for txt, fnt in ((title, f1), (sub, f2)):
-        if d.textlength(txt, font=fnt) > im.size[0] - 160:
+    lh = round(1.2 * f1.size); top = 50 + len(lines) * lh + round(1.3 * f2.size) + 30
+    out = Image.new("RGB", (im.size[0], im.size[1] + top), im.getpixel((5, 5))[:3])
+    out.paste(im, (0, top)); d = ImageDraw.Draw(out)
+    for i, ln in enumerate(lines):
+        d.text((80, 50 + i * lh), ln, fill="#EEEEEE", font=f1)
+    d.text((80, 50 + len(lines) * lh + 10), sub, fill="#AAAAAA", font=f2)
+    for txt, fnt in [(ln, f1) for ln in lines] + [(sub, f2)]:
+        if d.textlength(txt, font=fnt) > out.size[0] - 160:
             print(f"WARNING title text wider than the image: {txt!r}")
+    im = out
     im.save(f)
 
 LIDOFF = ("lid", "screws_lid", "pem_body_lid", "pem_lid_panel", "screws_panel", "panel_inlet", "panel_outlet", "panel_pushbutton")
@@ -289,7 +315,8 @@ BAY = ("g10_bay", "bay_standoffs", "shunt", "sb175", "g10_sb", "contactor", "bs2
 
 def jpg(name):
     from PIL import Image
-    Image.open(os.path.join(IMG, name)).convert("RGB").resize((2400, 1800)).save(os.path.join(JPG, name.replace(".png", (f"_facet{_V}" if _V else "") + ".jpg")), quality=88)
+    im = Image.open(os.path.join(IMG, name)).convert("RGB")
+    im.resize((2400, round(2400 * im.size[1] / im.size[0]))).save(os.path.join(JPG, name.replace(".png", (f"_facet{_V}" if _V else "") + ".jpg")), quality=88)
 
 if __name__ == "__main__":
     M = load()
