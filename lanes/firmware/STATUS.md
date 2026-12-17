@@ -1,4 +1,4 @@
 Current task: NVS calibration store (plan phase 8): pure part done (st_cal), next the NVS glue and the bring-up console commands
 Blockers: none
-Next step: apply rail_3v3 and ntc_off (pc_temp), imd_r0 to the IMD check; then the idle timer when FW-4 is answered
-Last result: calibration review 1 folded: one shunt-sign source (Kconfig; cal field dropped, blob v2), shunt gain ±3 % and offset ±300 mA so limits can't be hidden, a rejected blob warns at boot and shows in /status cal.rejected, saturation safe to negate, cal show quick; test_cal 28/0, selftest 184/0, bringup 94/0, 3 builds pass
+Next step: imd_r0 needs the IMD ratio measurement first (bench); show ntc_off box-air estimate on the dashboard; idle timer when FW-4 is answered
+Last result: measured 3V3 (cal rail_3v3) applied to the ESP NTC conversions (cells 4/5, TH1301); ntc_off kept display-only so it can never shift the board's 70 °C protection; test_temp 17/0, core 199/0, 3 builds pass

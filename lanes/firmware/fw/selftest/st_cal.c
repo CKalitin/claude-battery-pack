@@ -5,7 +5,7 @@ const cal_field_t CAL_FIELDS[CAL_N] = {
     {"shunt_off", 0, -300, 300, "mA"},            /* zero-current reading, subtracted; ±300 mA keeps a real 2.3 A above PC_IDLE_MA (review 1 M2) ⚠️ not measured */
     {"shunt_gain", 1000000, 970000, 1030000, "ppm"},/* reading x gain / 1e6, from a known current; ±3 %: the limits can't drift more than that (review 1 M2) */
     {"imd_r0", 0, -500000, 500000, "ppm"},          /* stored insulation-divider ratio at a known-good pack */
-    {"ntc_off", 0, -150, 150, "0.1 C"},     /* TH1301 to box air (pcb 2026-12-16: P17 dropped) */
+    {"ntc_off", 0, -150, 150, "0.1 C"},     /* TH1301 to box air (pcb 2026-12-16: P17 dropped); display only, never fed to the safety core */
     {"rail_3v3", 3300, 3135, 3465, "mV"},            /* measured 3V3 for ADC scaling (pc_temp.h ⚠️ assumes 3300) */
 };
 static uint32_t crc32(const uint8_t *p, uint32_t n) { uint32_t c = 0xFFFFFFFFu; while (n--) { c ^= *p++; for (int k = 0; k < 8; k++) c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u))); } return ~c; }

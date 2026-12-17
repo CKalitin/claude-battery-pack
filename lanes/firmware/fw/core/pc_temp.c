@@ -13,7 +13,9 @@ int pc_dc_from_bq_dk(int dk) {
     if (dk < 2000 || dk > 4500) return PC_T_BAD;                 /* -70 .. +177 °C reported: not a sensor */
     return dc_of_r(r_of_k(dk / 10.0) - 1000.0);                  /* the BQ saw NTC + 1 kΩ (ntc.md §4a) */
 }
-int pc_dc_from_esp_mv(int mv) {
-    if (mv <= 20 || mv >= 3250) return PC_T_BAD;                 /* short reads 0 V, open reads 3.3 V (ntc.md §4) */
-    return dc_of_r(33000.0 * mv / (3300.0 - mv));
+int pc_dc_from_esp_mv_rail(int mv, int rail) {
+    if (rail < 3000 || rail > 3600) rail = 3300;                  /* nonsense rail: fall back to nominal */
+    if (mv <= 20 || mv >= rail - 50) return PC_T_BAD;             /* short reads 0 V, open reads the rail (ntc.md §4) */
+    return dc_of_r(33000.0 * mv / ((double)rail - mv));
 }
+int pc_dc_from_esp_mv(int mv) { return pc_dc_from_esp_mv_rail(mv, 3300); }

@@ -8,5 +8,6 @@
 #define PC_T_BAD (-32768)
 #endif
 int pc_dc_from_bq_dk(int dk);      /* BQ temperature register (0.1 K) -> true cell temperature, 1 kΩ removed */
-int pc_dc_from_esp_mv(int mv);     /* calibrated ESP32 ADC mV on a 33 k divider -> temperature. ⚠️ assumes 3V3 = 3300 mV exactly */
+int pc_dc_from_esp_mv(int mv);     /* calibrated ESP32 ADC mV on a 33 k divider -> temperature, 3V3 taken as 3300 mV */
+int pc_dc_from_esp_mv_rail(int mv, int rail_mv);   /* the same with the measured 3V3 (cal rail_3v3, 3135-3465 mV); open = within 50 mV of the rail */
 #endif

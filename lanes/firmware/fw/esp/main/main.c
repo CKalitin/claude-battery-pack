@@ -79,8 +79,9 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
                  .rly_driven = !(in & IN_SNS_RLY), .k1101_fitted = K1101, .loadp_bleed = LOADP_BLEED};
     for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i];
     for (int i = 0; i < 3; i++) x.cell_dc[i] = sm.ntc_mv[i] < 0 ? PC_T_BAD : pc_dc_from_bq_dk(sm.ntc_mv[i] + 2231);   /* hal stores BQ 0.1 K as dk - 2231 (ntc_mv_of_bq) */
-    for (int i = 3; i < 5; i++) x.cell_dc[i] = sm.ntc_mv[i] < 0 ? PC_T_BAD : pc_dc_from_esp_mv(sm.ntc_mv[i]);
-    x.board_dc = sm.ntc_mv[5] < 0 ? PC_T_BAD : pc_dc_from_esp_mv(sm.ntc_mv[5]);
+    const int rail = cal_get(&s_cal, CAL_RAIL_3V3_MV, NULL);                        /* measured 3V3 (cal), 3300 until measured */
+    for (int i = 3; i < 5; i++) x.cell_dc[i] = sm.ntc_mv[i] < 0 ? PC_T_BAD : pc_dc_from_esp_mv_rail(sm.ntc_mv[i], rail);
+    x.board_dc = sm.ntc_mv[5] < 0 ? PC_T_BAD : pc_dc_from_esp_mv_rail(sm.ntc_mv[5], rail);   /* ntc_off (TH1301 to box air) is NOT applied here: it would shift the board's own 70 °C protection; display only */
     if (r->latched && core_active()) x.selftest_ok = false;                             /* any self-test latch opens the core too (E_BOOT) */
     const bool alert = hal_bq_alert() || hal_bq_alert_count() != s_alert_read;            /* wiring review M3: an ALERT not yet classified */
     if (alert) x.bq_any = true;                                                         /* blocks a close or a charge start */
