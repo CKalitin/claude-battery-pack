@@ -53,8 +53,11 @@ typedef struct {
     bool latched, override_used;
     int value[ST_COUNT];
     int min_cell_mv;                                                        /* lowest cell of the last good st_monitor sample; 0 = none yet (OTA guard) */
+    int ntc_spread_dc;                                                      /* B2: max - min of the 5 cell NTCs at boot, 0.1 K; -1 = not measured. > 10 K warns, > 20 K fails B2 (selftest-spec B2 note, pcb 2026-12-17) */
     int shunt_misses, link_misses;
 } st_report_t;
+#define ST_NTC_SPREAD_WARN_DC 100   /* B2 note: over 10 K warns (/status, dashboard), the close goes ahead */
+#define ST_NTC_SPREAD_FAIL_DC 200   /* over 20 K: E_RANGE, B2 fails; re-checked at every boot */
 
 void st_boot(const st_hal_t *h, st_report_t *rep);                          /* B0 ... P3, contactor open throughout */
 bool st_close_allowed(const st_hal_t *h, st_report_t *rep);                 /* the only gate to GV14_EN */

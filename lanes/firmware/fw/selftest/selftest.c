@@ -1,4 +1,5 @@
 #include "selftest.h"
+#include "pc_temp.h"
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
@@ -77,7 +78,7 @@ static void precharge(const st_hal_t *h, st_report_t *r) {
 }
 
 void st_boot(const st_hal_t *h, st_report_t *r) {
-    memset(r, 0, sizeof *r);
+    memset(r, 0, sizeof *r); r->ntc_spread_dc = -1;
     h->set(h->ctx, 0xFF, false);                                            /* everything off first */
     st_sample_t s; bool got = h->sample(h->ctx, &s);
     if (!put(r, ST_B0, got && s.rail_3v3_ok && s.reset_brownouts < 3, got ? s.reset_brownouts : -1, E_BOOT)) return;
@@ -90,6 +91,12 @@ void st_boot(const st_hal_t *h, st_report_t *r) {
     ok = between(s.pack_mv, 9000, 15000);                                   /* TBD: limits */
     for (int i = 0; i < 4; i++) ok = ok && between(s.cell_mv[i], 2500, 3650);
     for (int i = 0; i < 6; i++) ok = ok && between(s.ntc_mv[i], 100, 3200);
+    {   int lo = 32767, hi = -32768;                                        /* cell-NTC spread: BQ TS1, TS3, DFETOFF (0.1 K - 2231) and ESP NTC4, NTC5 (mV); TH1301 left out */
+        for (int i = 0; i < 5; i++) { if (!between(s.ntc_mv[i], 100, 3200)) continue;
+            const int t = i < 3 ? pc_dc_from_bq_dk(s.ntc_mv[i] + 2231) : pc_dc_from_esp_mv(s.ntc_mv[i]); if (t == PC_T_BAD) continue;
+            lo = t < lo ? t : lo; hi = t > hi ? t : hi; }
+        r->ntc_spread_dc = hi >= lo ? hi - lo : -1;
+        if (r->ntc_spread_dc > ST_NTC_SPREAD_FAIL_DC) ok = false; }
     if (!put(r, ST_B2, ok, s.pack_mv, E_RANGE)) return;
     path(h, r, ST_G0, OUT_GV14_EN, OUT_DDSG_HI, IN_SNS_GV14, E_GV14);
     /* G0b (2026-12-03, firmware; runtime-safety.md §5): X2 low with nothing commanded (G0 fail) but high once the BQ FET is forced off (G1 pass) means the coil was

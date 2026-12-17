@@ -1,22 +1,22 @@
-CFLAGS = -std=c99 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I../selftest
-SRC = test_sim.c pack_sim.c ../selftest/selftest.c ../selftest/st_boot_aux.c
+CFLAGS = -std=c99 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -I../selftest -I../core
+SRC = test_sim.c pack_sim.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../core/pc_temp.c
 test_sim: $(SRC) pack_sim.h ../selftest/selftest.h
 	$(CC) $(CFLAGS) -o $@ $(SRC) -lm
 clean:
 	rm -f test_sim test_core test_temp test_live test_hist test_soc fuzz_core test_bal test_res test_ledger test_idle
 test_temp: test_temp.c ../core/pc_temp.c ../core/pc_temp.h ../core/pack_core.h
 	$(CC) $(CFLAGS) -o $@ test_temp.c ../core/pc_temp.c -lm
-CORE = test_core.c pack_sim.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../selftest/st_cal.c
+CORE = test_core.c pack_sim.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../selftest/st_cal.c ../core/pc_temp.c
 test_core: $(CORE) pack_sim.h ../core/pack_core.h ../selftest/selftest.h ../selftest/st_cal.h
 	$(CC) $(CFLAGS) -o $@ $(CORE) -lm
 test_live: test_live.c ../core/pc_live.c ../core/pc_live.h ../core/pack_core.c ../core/pack_core.h ../core/pc_soc.c ../core/pc_res.c ../core/pc_res.h ../core/pc_ledger.h
-	$(CC) $(CFLAGS) -o $@ test_live.c ../core/pc_live.c ../core/pc_soc.c ../core/pc_res.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c -lm
+	$(CC) $(CFLAGS) -o $@ test_live.c ../core/pc_live.c ../core/pc_soc.c ../core/pc_res.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../core/pc_temp.c -lm
 test_hist: test_hist.c ../core/pc_hist.c ../core/pc_hist.h
 	$(CC) $(CFLAGS) -o $@ test_hist.c ../core/pc_hist.c
 test_soc: test_soc.c ../core/pc_soc.c ../core/pc_soc.h
 	$(CC) $(CFLAGS) -o $@ test_soc.c ../core/pc_soc.c
 fuzz_core: fuzz_core.c ../core/pack_core.c ../core/pack_core.h
-	$(CC) $(CFLAGS) -o $@ fuzz_core.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c -lm
+	$(CC) $(CFLAGS) -o $@ fuzz_core.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../core/pc_temp.c -lm
 # every host test in one go: make check
 check: test_sim test_core test_temp test_live test_hist test_soc fuzz_core
 	./test_sim | tail -1 && ./test_core | tail -1 && ./test_temp | tail -1 && python3 test_live.py && python3 test_hist.py && ./test_soc | tail -1 && ./fuzz_core 1000 | tail -1

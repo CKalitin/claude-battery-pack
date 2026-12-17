@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
-typedef struct { int q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond, late, scan_at, scan_mv, hold_load, kept, shut; } B;   /* 0 ok, 1 open, 2 short */
+typedef struct { int q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond, late, scan_at, scan_mv, hold_load, kept, shut; int ntc_dk[6]; } B;   /* 0 ok, 1 open, 2 short */
 static int on(int f, int cmd) { return f == 2 ? 1 : f == 1 ? 0 : cmd; }
 static int x2_high(const B *b, int up, int lo) { if (b->x2stuck) return 0; int l = (b->reg2 || b->bridge) ? on(b->q802, lo) : (b->q802 == 2); if (b->coil) return !!0; return !(on(b->q801, up) && l); }
 static int r_high(const B *b, int up, int lo) { int l = b->reg2 ? on(b->qr2, lo) : (b->qr2 == 2); if (b->rcoil) return 0; return !(on(b->qr1, up) && l); }
@@ -20,7 +20,7 @@ static int load(B *b) {                                                     /* t
     if (q1 && q2 && b->cond >= b->slow) b->kept = 1;
     return b->kept ? 13000 : b->load_mv;
 }
-static bool sample(void *c, st_sample_t *s) { B *b = c; memset(s, 0, sizeof *s); s->pack_mv = 13200; s->load_mv = b->weld ? 13200 : b->scan_mv; for (int i = 0; i < 4; i++) s->cell_mv[i] = 3300; s->cell_mv[0] = b->cell0 ? b->cell0 : 3300; for (int i = 0; i < 6; i++) s->ntc_mv[i] = 1600; s->reset_brownouts = b->brownouts; s->rail_3v3_ok = true; s->imd_ppm_from_r0 = b->cal ? b->cal : INT_MAX; s->ac_hum_60hz = !b->hum; s->on_charger = b->charger; return true; }
+static bool sample(void *c, st_sample_t *s) { B *b = c; memset(s, 0, sizeof *s); s->pack_mv = 13200; s->load_mv = b->weld ? 13200 : b->scan_mv; for (int i = 0; i < 4; i++) s->cell_mv[i] = 3300; s->cell_mv[0] = b->cell0 ? b->cell0 : 3300; for (int i = 0; i < 6; i++) s->ntc_mv[i] = i < 3 ? 750 + b->ntc_dk[i] : 767 + b->ntc_dk[i];   /* about 25 °C: BQ 0.1 K - 2231, ESP mV on the 33 k divider; ntc_dk shifts one (B2 spread) */ s->reset_brownouts = b->brownouts; s->rail_3v3_ok = true; s->imd_ppm_from_r0 = b->cal ? b->cal : INT_MAX; s->ac_hum_60hz = !b->hum; s->on_charger = b->charger; return true; }
 static int pulse(void *c, uint8_t o, int us, int at) { B *b = c; (void)us; (void)at; b->pulses++; if (b->late && b->pulses == b->late) return -1; uint8_t r = IN_LED_FLT_N; if (x2_high(b, o & OUT_GV14_EN, o & OUT_DDSG_HI)) r |= IN_SNS_GV14; if (r_high(b, o & OUT_CHG_RLY_EN, o & OUT_DCHG_HI)) r |= IN_SNS_RLY; return r; }
 static uint8_t inputs(void *c) { B *b = c; uint8_t r = b->led_flt ? 0 : IN_LED_FLT_N; if (b->gv14_on && !b->nopull ? 0 : x2_high(b, 0, 0)) r |= IN_SNS_GV14; if (b->rb_bad ? !b->gv14_on : b->gv14_on) r |= IN_GV14_EN_RB; if (r_high(b, 0, 0)) r |= IN_SNS_RLY; if (!(b->out & 128) && !b->inv_stuck) r |= IN_INV_STATE;   /* bit set = remote off, as on hardware */ return r; }
 static bool restore(void *c) { B *b = c; b->restores++; return !(b->restore_bad == 1 || b->restore_bad == b->restores + 1); }   /* 1 = always bad; n = only the (n-1)th call */
@@ -222,7 +222,7 @@ int main(void) {
       if (bad) { fails++; printf("FAIL selftest guard: %d\n", bad); } }
     { int bad = 0; n += 6; char big[4096], t[24]; B q = good(); q.q802 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); st_web_info_t w = {12, 3, E_GV14, true, true, true, 5};   /* /status */
       size_t m = st_status_json(&x, &w, big, sizeof big); bad += m >= sizeof big || big[m - 1] != '}' || big[m - 2] != '}';
-      bad += !strstr(big, "{\"state\":\"fault\",\"first\":\"G1\",\"uptime_s\":12,\"runs\":3,\"shown\":\"E_GV14\",\"ap_default_password\":true,\"cal\":{\"mask\":5,\"rejected\":true},\"report\":{\"fault\":\"E_GV14\"");
+      bad += !strstr(big, "{\"state\":\"fault\",\"first\":\"G1\",\"uptime_s\":12,\"runs\":3,\"shown\":\"E_GV14\",\"ap_default_password\":true,\"ntc_spread_k\":2.7,\"cal\":{\"mask\":5,\"rejected\":true},\"report\":{\"fault\":\"E_GV14\"");
       bad += !strstr(big, "\"G1\":[\"fail\"") || !strstr(big, "\"P1\":[\"not_tested\"");
       bad += st_status_json(&x, &w, t, sizeof t) != m || t[sizeof t - 1] != 0;
       q = good(); k = H(&q); st_boot(&k, &x); w.shown_active = false; w.ap_default_pw = false; st_status_json(&x, &w, big, sizeof big); bad += !strstr(big, "\"state\":\"incomplete\",\"first\":\"M1\"") || !strstr(big, "\"shown\":\"\",\"ap_default_password\":false");
@@ -236,5 +236,12 @@ int main(void) {
       for (int i = 0; i < LOG_N; i++) { e[i].seq = 4000000000u; e[i].time_s = 4000000000u; e[i].code = E_PUMP; for (int j = 0; j < 4; j++) e[i].v[j] = -2147483647 - 1; }
       bad += st_log_json(e, LOG_N, big, sizeof big) >= sizeof big;   /* the ESP buffer (4096) holds a full worst-case log */
       if (bad) { fails++; printf("FAIL log json: %d\n", bad); } }
+    { int bad = 0; n += 4; B q = good(); st_hal_t k = H(&q); st_report_t x;            /* B2 cell-NTC spread (selftest-spec B2 note, pcb 2026-12-17) */
+      st_boot(&k, &x); bad += x.r[ST_B2] != ST_PASS || x.ntc_spread_dc < 0 || x.ntc_spread_dc > 50;
+      if (bad) printf("  even: spread %d\n", x.ntc_spread_dc);
+      q = good(); q.ntc_dk[0] = 90; k = H(&q); st_boot(&k, &x); if (x.r[ST_B2] != ST_PASS || x.ntc_spread_dc <= ST_NTC_SPREAD_WARN_DC) printf("  15K: B2 %d spread %d\n", x.r[ST_B2], x.ntc_spread_dc); bad += x.r[ST_B2] != ST_PASS || x.ntc_spread_dc <= ST_NTC_SPREAD_WARN_DC;   /* about 12-15 K after the 1 kΩ correction: warns, passes */
+      q = good(); q.ntc_dk[1] = 250; k = H(&q); st_boot(&k, &x); if (x.r[ST_B2] != ST_FAIL || x.fault != E_RANGE) printf("  25K: B2 %d spread %d fault %d\n", x.r[ST_B2], x.ntc_spread_dc, x.fault); bad += x.r[ST_B2] != ST_FAIL || x.fault != E_RANGE;                       /* 25 K: B2 fails */
+      q = good(); q.ntc_dk[5] = -400; k = H(&q); st_boot(&k, &x); bad += x.r[ST_B2] != ST_PASS;                                            /* TH1301 far off: not in the spread */
+      if (bad) { fails++; printf("FAIL B2 NTC spread: %d (last: B2 %d spread %d)\n", bad, x.r[ST_B2], x.ntc_spread_dc); } }
     printf("%d checks, %d failures\n", n, fails); return fails != 0;
 }

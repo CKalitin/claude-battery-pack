@@ -1,5 +1,6 @@
 /* Whole-pack simulator, see pack_sim.h. Readable on purpose: this is the model reviewers check the safety code against.
  * Sources for each constant are in comments; SIM-TBD = guess to replace with bench data. */
+#include "pc_temp.h"
 #include "pack_sim.h"
 #include <math.h>
 #include <string.h>
@@ -127,14 +128,19 @@ static bool h_otp_read(void *c, uint16_t a, uint16_t *v) {
     *v = 0; return true;
 }
 static uint16_t h_otp_expect(void *c, size_t i, uint16_t *a) { (void)c; if (i >= sizeof OTP / sizeof *OTP) { *a = 0; return 0; } *a = OTP[i].a; return OTP[i].v; }
-static int ntc_mv(double t_c) {                 /* 10 k NTC B 3435 with the ESP-side bias (SIM-TBD: same curve for BQ and ESP channels) */
+static int ntc_mv(double t_c) {                 /* ESP channels: 10 k NTC B 3435 on the 33 k divider from 3V3 */
     double r = 10000 * exp(3435 * (1 / (t_c + 273.15) - 1 / 298.15)); return (int)lround(3300 * r / (r + 33000));
+}
+static int ntc_bq(double t_c) {                  /* BQ channels as the HAL stores them: the BQ's 0.1 K reading - 2231, whose true temperature is t_c */
+    const int want = (int)lround(t_c * 10); int lo = 2000, hi = 4200;   /* pc_dc_from_bq_dk rises with dk: bisect */
+    while (lo < hi) { const int m = (lo + hi) / 2; const int d = pc_dc_from_bq_dk(m); if (d != PC_T_BAD && d >= want) hi = m; else lo = m + 1; }
+    return lo - 2231;
 }
 static bool h_sample(void *c, st_sample_t *o) {
     pack_sim_t *s = c; memset(o, 0, sizeof *o); if (s->bq_silent || s->shutdown) return false;
     o->pack_mv = (int)lround(s->pack_v * 1000); o->load_mv = (int)lround(s->bq_pack_scan_v * 1000);
     for (int i = 0; i < 4; i++) o->cell_mv[i] = (int)lround(sim_cell_v(s, i) * 1000);
-    for (int i = 0; i < 6; i++) o->ntc_mv[i] = s->ntc_open[i] ? 3300 : ntc_mv(i < 4 ? s->cell_temp_c[i < 3 ? i : 3] : s->board_temp_c);
+    for (int i = 0; i < 6; i++) o->ntc_mv[i] = s->ntc_open[i] ? 3300 : i < 3 ? ntc_bq(s->cell_temp_c[i]) : ntc_mv(i < 5 ? s->cell_temp_c[3] : s->board_temp_c);   /* 0-2 BQ, 3-4 ESP cell NTCs, 5 TH1301 */
     o->imd_ppm_from_r0 = 2147483647; o->rail_3v3_ok = true; o->on_charger = s->ac_present; o->ac_hum_60hz = s->ac_present;
     return true;
 }

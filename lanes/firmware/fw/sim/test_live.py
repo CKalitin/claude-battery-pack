@@ -14,6 +14,7 @@ check("balancing mask: none, then cells 1 and 4", d[0]["balancing"] == [False] *
 check("group resistance: null before 8 steps, then values and the odd group (1-based)", d[0]["group_res_uohm"] is None and d[0]["group_odd"] is None and d[1]["group_res_uohm"] == [400, 820, 390, 410] and d[1]["group_odd"] == 2)
 check("energy: null without a record, then Wh, Ah and cycles", d[0]["energy"] is None and d[1]["energy"] == {"in_wh": 136, "out_wh": 1300, "in_ah": 10, "out_ah": 100, "cycles": 0.47})
 check("auto-off: null without a countdown, then seconds and the warning", d[0]["auto_off_s"] is None and d[0]["auto_off_warn"] is False and d[1]["auto_off_s"] == 240 and d[1]["auto_off_warn"] is True)
+check("B2 spread over 10 K: a warning", any("13.4 K apart" in w for w in d[1]["warnings"]) and not any("apart" in w for w in d[0]["warnings"]))
 check("cal state: default and set", d[0]["cal"] == {"mask": 0, "rejected": False} and d[1]["cal"] == {"mask": 5, "rejected": True})
 check("fault text survives quotes, backslash, newline", d[1]["fault"]["text"].startswith('quote " backslash \\ newline \n') and d[1]["fault"]["code"] == "E_TEMP" and d[1]["fault"]["since"] == 9)
 check("no data: v, i, cells null; self-test latch shown", d[2]["v"] is None and d[2]["i"] is None and d[2]["cells"] is None and d[2]["state"] == "FAULT" and d[2]["selftest"] == {"state": "fail", "first": "B1a"})

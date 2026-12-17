@@ -105,7 +105,7 @@ Build: PlatformIO 6, espressif32 6.13, ESP-IDF 5.5, **Python 3.12** (`~/.venvs/p
 | SH_OC polarity unknown | S1 OC flag meaning unknown | pcb / bench 11 |
 | 3V3 check | always "ok" (rev B has no 3V3 ADC) | hardware: none on rev C |
 | BQ device number and data-memory CRC | not checked | read once at bring-up, then pin it |
-| B2 NTC spread < 10 K | not implemented | common °C scale |
+| ~~B2 NTC spread < 10 K~~ **done 2026-12-17 (pcb rule):** 5 cell NTCs, > 10 K warns, > 20 K fails B2 | done | bench: log the spread after full power and a full charge |
 | LED code set (spec §7) | faults shown on console and `/status` only | LED-board protocol and font |
 | Button bands | defaults | Chris (three meanings: intent "long = off", spec 1.5 "long = clear fault", B31 "held = precharge override") |
 | Wi-Fi password | placeholder `CHANGE-ME-bms-pw` | real one in local `sdkconfig`, never in git |

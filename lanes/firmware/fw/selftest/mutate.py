@@ -14,19 +14,20 @@ M += [("if (r->fault == E_BQ) {", "if (0) {"), ("s.cell_mv[i] < REQUAL_MV", "s.c
       ("if (r->r[p] != ST_NOT_TESTED) return false;\n    if (r->r[ST_P4L]", "\n    if (r->r[ST_P4L]"), ("precharge(h, r); return r->r[ST_P1] != ST_NOT_TESTED;", "precharge(h, r); return true;"), ("return c == E_X2;", "return c == E_X2 || c == E_WELD;"),
       ("if (r->latched) { *id = -1; return ST_LED_RED; }", ""), ("if (r->r[i] == ST_NOT_TESTED) { *id = i; return ST_LED_AMBER; }", ""), ("if (r->r[i] == ST_FAIL) { *id = i; return ST_LED_RED; }", ""), ("u++ ? \",\" : \" not_tested=\"", "\" not_tested=\""), ("if (c == ST_LED_RED && id >= 0)", "if (id >= 0)")]
 surv = []
+M += [("if (r->ntc_spread_dc > ST_NTC_SPREAD_FAIL_DC) ok = false;", ""), ("for (int i = 0; i < 5; i++) { if (!between(s.ntc_mv[i], 100, 3200)) continue;", "for (int i = 0; i < 6; i++) { if (!between(s.ntc_mv[i], 100, 3200)) continue;"), ("r->ntc_spread_dc = hi >= lo ? hi - lo : -1;", "r->ntc_spread_dc = 0;")]   # B2 cell-NTC spread (2026-12-17)
 M += [("if (!r->latched || c == E_X2) r->fault = c;", "if (!r->latched) r->fault = c;"), ("if (!long_press || r->fault == E_X2) return false;", "if (!long_press) return false;")]
 for a, b in M:
     if a not in S: print("NOT FOUND", a); continue
-    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; open(d + "/selftest.c", "w").write(S.replace(a, b, 1))
-    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c", d + "/st_button.c", d + "/st_web.c"]).returncode: print("NO BUILD", a); continue
+    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; [shutil.copy(os.path.join(H, "..", "core", f), d) for f in ("pc_temp.c", "pc_temp.h")]; open(d + "/selftest.c", "w").write(S.replace(a, b, 1))
+    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c", d + "/st_button.c", d + "/st_web.c", d + "/pc_temp.c", "-lm"]).returncode: print("NO BUILD", a); continue
     if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append(a)
     shutil.rmtree(d)
 A = open(os.path.join(H, "st_boot_aux.c")).read()
 MA = [("power_on || ", ""), (" || s->sum != sum(s)", ""), ("if (s->t[i] > now_us) s->t[i] = 0;", ""), ("now_us - s->t[i] < BR_WINDOW_US", "now_us - s->t[i] <= BR_WINDOW_US"), ("if (!now_us) now_us = 1;", ""), ("a < 1500 ? a", "a < 1501 ? a"), ("a < 1500 ? a", "a < 1400 ? a"), ("rd(c, 2)", "a"), ("s->t[i] = s->t[i - 1]", "s->t[i] = 0"), ("s->magic != BR_MAGIC || ", ""), ("!sns_gv14 ? IN_SNS_GV14", "sns_gv14 ? IN_SNS_GV14"), ("!sns_rly ? IN_SNS_RLY", "sns_rly ? IN_SNS_RLY"), ("!inv_state ? IN_INV_STATE", "inv_state ? IN_INV_STATE"), ("led_flt ? IN_LED_FLT_N", "!led_flt ? IN_LED_FLT_N")]
 for a, b in MA:
     if a not in A: print("NOT FOUND", a); continue
-    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; open(d + "/st_boot_aux.c", "w").write(A.replace(a, b, 1))
-    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c", d + "/st_button.c", d + "/st_web.c"]).returncode: print("NO BUILD", a); continue
+    d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; [shutil.copy(os.path.join(H, "..", "core", f), d) for f in ("pc_temp.c", "pc_temp.h")]; open(d + "/st_boot_aux.c", "w").write(A.replace(a, b, 1))
+    if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t", d + "/selftest.c", d + "/test_host.c", d + "/shunt_proto.c", d + "/st_log.c", d + "/st_rate.c", d + "/st_boot_aux.c", d + "/st_button.c", d + "/st_web.c", d + "/pc_temp.c", "-lm"]).returncode: print("NO BUILD", a); continue
     if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append("aux: " + a)
     shutil.rmtree(d)
 
@@ -34,8 +35,8 @@ def other(fname, muts, tag):   # same run for another source file
     T = open(os.path.join(H, fname)).read()
     for a, b in muts:
         if a not in T: print("NOT FOUND", a); continue
-        d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; open(d + "/" + fname, "w").write(T.replace(a, b, 1))
-        if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t"] + [d + "/" + f for f in ("selftest.c", "test_host.c", "shunt_proto.c", "st_log.c", "st_rate.c", "st_boot_aux.c", "st_button.c", "st_web.c")]).returncode: print("NO BUILD", a); continue
+        d = tempfile.mkdtemp(); [shutil.copy(os.path.join(H, f), d) for f in os.listdir(H) if f.endswith((".c", ".h"))]; [shutil.copy(os.path.join(H, "..", "core", f), d) for f in ("pc_temp.c", "pc_temp.h")]; open(d + "/" + fname, "w").write(T.replace(a, b, 1))
+        if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-o", d + "/t"] + [d + "/" + f for f in ("selftest.c", "test_host.c", "shunt_proto.c", "st_log.c", "st_rate.c", "st_boot_aux.c", "st_button.c", "st_web.c", "pc_temp.c")] + ["-lm"]).returncode: print("NO BUILD", a); continue
         if subprocess.run([d + "/t"], capture_output=True).returncode == 0: surv.append(tag + a)
         shutil.rmtree(d)
     return len(muts)
