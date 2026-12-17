@@ -1,4 +1,4 @@
-Current task: holding (ops lean budget until midnight); OTA phase 8 complete on the host side, bench proof pending
+Current task: holding until midnight MST (ops lean budget, checked 19:50); OTA host side complete
 Blockers: none
 Next step: after midnight MST: phase 7 LED display (frame power cap host tests); idle timer once FW-4 is answered
 Last result: fixed: OTA verify counted only /status, but the dashboard polls /api/live (a good update would have rolled back); /api/ota in api.md; all 3 builds pass with the new page embedded
