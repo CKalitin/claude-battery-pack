@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: MB-41 control-board circuit diagram: 10 of ~15 netlist-checked figures drawn (power, BQ76952 x3, contactor, ESP32, USB-C, shunt); next precharge, charger relay, inverter remote, LED, analog sense, overview
+Current task: MB-41 done (control-board circuit diagram PDF + WAGO renders, set to review); waiting on Chris payments MB-30..33, MB-37; PCBWay MB-27
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: draw f11-f15 and the overview, write the report per writing model, build PDF, post on MB-41
-Last result: 2026-12-17 full run CLEAN: interference none, clearance PASS (mains to LV 6.2), assembly PASS, footprint PASS, DFM PASS (report was stale since 4 Dec)
+Next step: answer Chris on MB-41 if he comments; otherwise vendor/payment waits per HANDOFF
+Last result: docs/control-board/control-board.pdf (20 pp, 15 netlist-checked figures, PASS on 197 parts), posted on MB-41, commit 586b85fc
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

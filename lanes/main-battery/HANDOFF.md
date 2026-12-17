@@ -194,3 +194,9 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
   - review-frontstack MINORs left for later: S6/S7 standoff notes, the end-plate unused taps note.
 - **`issue retitle ID "title"`** now exists (ops, 5 Dec).
 - **Untracked ops files** in the repo root (`.ops-*.txt`): leave them (ops' messages, not to be committed).
+
+## 2026-12-17: MB-41 control-board diagram (done, in review)
+- Deliverable: docs/control-board/control-board.pdf (+ .md), figures in docs/control-board/fig, sources in docs/control-board/src (cdraw.py = schemdraw helpers + geometric netlist check + label placer; figs.py = f01-f15; overview.py = f00). Needs a venv with schemdraw 0.23 + matplotlib; bms.json is the parsed KiCad netlist (rev C1, schematic commit 0521f8e7).
+- Rebuild: python figs.py (prints NETLIST CHECK: PASS), python overview.py, then ~/bin/md2pdf control-board.pdf control-board.md.
+- Sent to Chris 17 Dec (SendUserFile) and posted on MB-41; MB-41 state review.
+- Known cosmetic leftovers: page 1 short (overview is a full-page portrait figure); spark-gap symbol in f15 is a plain gap.
