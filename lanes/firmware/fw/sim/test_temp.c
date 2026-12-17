@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "../core/pc_temp.h"
+#include "../core/pack_core.h"
+#include <math.h>
 static int n, fails;
 #define NEAR(what, got, want, tol) do { n++; if (abs((got) - (want)) > (tol)) { fails++; printf("FAIL %s: got %d want %d\n", what, got, want); } } while (0)
 int main(void) {
@@ -16,6 +18,16 @@ int main(void) {
     { const int mv = 3400 * 9000 / (33000 + 9000), dflt = pc_dc_from_esp_mv(mv), low = pc_dc_from_esp_mv_rail(mv, 3135); n++; if (low != dflt) { fails++; printf("FAIL rail: a rail stored low (3135) reads exactly as uncalibrated, never colder (%d vs %d)\n", low, dflt); } }
     n++; if (pc_dc_from_esp_mv_rail(3100, 3465) != PC_T_BAD) { fails++; printf("FAIL rail: open wire at the ADC ceiling (3.1 V) on a 3465 rail reads BAD\n"); }
     n++; if (pc_dc_from_esp_mv_rail(3360, 3400) != PC_T_BAD || pc_dc_from_esp_mv_rail(1000, 9999) != pc_dc_from_esp_mv(1000)) { fails++; printf("FAIL rail: open near the rail, nonsense rail falls back\n"); }
+    /* Board 70 °C trip across the 3V3 rail corners (pcb bringup.md step 6: +3V3 3.28-3.35 V): an ideal NTC (10 k, B 3435) on a 33 k divider */
+    { double worst_cold = 0, worst_cal = 0; const double t = PC_HOT_BOARD_DC / 10.0, r = 10000.0 * exp(3435.0 * (1.0 / (t + 273.15) - 1.0 / 298.15));
+      for (int real = 3280; real <= 3350; real += 5) { const int mv = (int)lround(real * r / (33000.0 + r));
+          const double uncal = PC_HOT_BOARD_DC - pc_dc_from_esp_mv(mv), cal = PC_HOT_BOARD_DC - pc_dc_from_esp_mv_rail(mv, real);   /* cal: the bench stores the measured rail (refused below 3300) */
+          if (uncal > worst_cold) worst_cold = uncal;
+          if (real >= 3300 && fabs(cal) > worst_cal) worst_cal = fabs(cal);
+          if (real < 3300 && cal > 1) worst_cal = 99; }
+      n++; if (worst_cold > 10) { fails++; printf("FAIL rail corners: uncalibrated, a real 70 °C reads %.1f K cold (limit 1.0 K)\n", worst_cold / 10); }
+      n++; if (worst_cal > 2) { fails++; printf("FAIL rail corners: calibrated, 70 °C off by %.1f K (limit 0.2 K), or a rail below 3300 reads cold\n", worst_cal / 10); }
+      printf("rail corners at 70 °C: uncalibrated worst %.1f K cold, calibrated worst %.1f K\n", worst_cold / 10, worst_cal / 10); }
     n++; if (pc_dc_from_esp_mv(3300) != PC_T_BAD || pc_dc_from_esp_mv(0) != PC_T_BAD || pc_dc_from_bq_dk(0) != PC_T_BAD) { fails++; printf("FAIL open/short not BAD\n"); }
     printf("%d checks, %d failures\n", n, fails); return fails != 0;
 }

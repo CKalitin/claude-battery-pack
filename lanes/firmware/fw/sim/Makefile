@@ -4,7 +4,7 @@ test_sim: $(SRC) pack_sim.h ../selftest/selftest.h
 	$(CC) $(CFLAGS) -o $@ $(SRC) -lm
 clean:
 	rm -f test_sim test_core test_temp test_live test_hist test_soc fuzz_core
-test_temp: test_temp.c ../core/pc_temp.c ../core/pc_temp.h
+test_temp: test_temp.c ../core/pc_temp.c ../core/pc_temp.h ../core/pack_core.h
 	$(CC) $(CFLAGS) -o $@ test_temp.c ../core/pc_temp.c -lm
 CORE = test_core.c pack_sim.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../selftest/st_cal.c
 test_core: $(CORE) pack_sim.h ../core/pack_core.h ../selftest/selftest.h ../selftest/st_cal.h
