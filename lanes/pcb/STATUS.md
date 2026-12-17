@@ -2,7 +2,7 @@
 
 Current task: waiting: Chris on PCB-30 (which harness emails), NextPCB (1/2-set harness price, LED EQ release); PCB-32 backplane opinion posted for review
 Blockers: Chris: pick which harness emails to send on PCB-30 (Zep, Liam, Taylor); NextPCB: harness price, LED EQ release
-Next step: on Chris's PCB-30 answer send the chosen emails (Taylor with harness-quote-W.zip); post NextPCB prices without the C18 line; LED20 dot in next LED rev
+Next step: lean overnight (ops budget): only required work before 08:00; on Chris PCB-30 answer send chosen emails; post NextPCB prices without C18; Backplane trial (PCB-32) after the squeeze
 
 Last result: 17 Dec: main-battery routed A2 into the WAGO pair (d96ec21c): route 65 confirms the C16 270 cut; rev W unchanged
 ## Vendor waits (no issue)
