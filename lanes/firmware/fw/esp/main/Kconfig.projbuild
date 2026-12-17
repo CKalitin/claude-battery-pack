@@ -53,6 +53,19 @@ config BMS_LOADP_BLEED
         is a real bus and the close may skip the open-fuse gate. Without it, a held-up LOAD+ is never trusted: the close waits
         until LOAD+ falls under B+ - 2 V (minutes on a pack with no bus bleed). Saying "fitted" when it isn't brings back the
         open-F202 inrush hazard (weld-rule review, 2026-12-03).
+config BMS_IDLE_OFF_MIN
+    int "Auto-off: minutes idle with the contactor closed before the pack switches off (0 = never; FW-4)"
+    range 0 1440
+    default 0
+    help
+        Chris's answer to FW-4 sets this (options: 60, 240, 1440 or never). Until then 0: a closed pack never switches itself off.
+        "Idle" = no AC, no button press, current within 0.5 A of the pack's own draw (spec/ask-autooff.md). The last 5 minutes warn.
+config BMS_IDLE_OPEN_MIN
+    int "Auto-off: minutes with the contactor open before the pack switches off (0 = never)"
+    range 0 1440
+    default 0
+    help
+        10 is proposed in FW-4's context (about 0.4 W at stake). It stays 0 (never) until Chris has answered FW-4, so nothing switches itself off on the bench.
 config BMS_SHUNT_SIGN
     int "Shunt sign: +1 if the module reports discharge as positive, -1 otherwise"
     range -1 1

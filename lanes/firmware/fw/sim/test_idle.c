@@ -1,0 +1,36 @@
+/* pc_idle: auto-off after idle (spec/ask-autooff.md). */
+#include <stdio.h>
+#include "../core/pc_idle.h"
+static int n, f;
+#define T(c, msg) do { n++; if (!(c)) { f++; printf("FAIL %s (%s:%d)\n", msg, __FILE__, __LINE__); } } while (0)
+#define H 3600000u
+static pc_idle_out_t run(pc_idle_t *s, pc_idle_in_t *x, uint32_t until) { pc_idle_out_t o = {0}; for (; x->now_ms < until; x->now_ms += 1000) { o = pc_idle_step(s, x); if (o.off) break; } return o; }
+int main(void) {
+    { pc_idle_t s; pc_idle_init(&s, 4 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450};   /* own draw 0.45 A */
+      pc_idle_out_t o = run(&s, &x, 4 * H); T(!o.off && s.base_ok && s.base_ma == 450, "closed, own draw only: not off before 4 h, baseline learned");
+      o = run(&s, &x, 4 * H + 61000); T(o.off, "closed, idle 4 h after the 1-minute baseline: off"); }
+    { pc_idle_t s; pc_idle_init(&s, 4 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450};
+      run(&s, &x, 3 * H); x.current_ma = 5450; pc_idle_step(&s, &x); x.current_ma = 450; pc_idle_out_t o = run(&s, &x, 6 * H); T(!o.off, "a 5 A load at 3 h restarts the 4 h");
+      o = run(&s, &x, 7 * H + 1000); T(o.off, "then off 4 h after the load"); }
+    { pc_idle_t s; pc_idle_init(&s, 4 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450};
+      pc_idle_out_t o = run(&s, &x, 4 * H + 60000 - 300000 + 1000); T(o.warn && !o.off && o.left_s <= 300, "last 5 min: warning");
+      x.activity = true; o = pc_idle_step(&s, &x); x.activity = false; T(!o.warn && o.left_s == 4 * 3600, "a button press clears the warning and restarts the timer"); }
+    { pc_idle_t s; pc_idle_init(&s, 4 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450, .ac = true};
+      pc_idle_out_t o = run(&s, &x, 10 * H); T(!o.off, "AC present (charging or charger plugged): never off"); }
+    { pc_idle_t s; pc_idle_init(&s, 4 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = false};
+      pc_idle_out_t o = run(&s, &x, 10 * H); T(!o.off, "no current reading: never off blind"); }
+    { pc_idle_t s; pc_idle_init(&s, 4 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450};
+      run(&s, &x, 30000); x.current_ma = 850; pc_idle_out_t o = run(&s, &x, 4 * H + 61000); T(o.off && s.base_ma > 450 && s.base_ma < 850, "a 0.4 A router from the first minute on: inside the band, off (the router case)"); }
+    { pc_idle_t s; pc_idle_init(&s, 0, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450};
+      pc_idle_out_t o = run(&s, &x, 100 * H); T(!o.off && o.left_s == 0, "closed limit 0 (never, until FW-4): never off"); }
+    { pc_idle_t s; pc_idle_init(&s, 4 * H, 600000, 0); pc_idle_in_t x = {.closed = false, .shunt_ok = true};
+      pc_idle_out_t o = run(&s, &x, 599000); T(!o.off, "open: not off before 10 min"); o = run(&s, &x, 601000); T(o.off, "open: off at 10 min"); }
+    { pc_idle_t s; pc_idle_init(&s, 4 * H, 600000, 0); pc_idle_in_t x = {.closed = false, .shunt_ok = true};
+      run(&s, &x, 500000); x.closed = true; x.current_ma = 450; pc_idle_out_t o = pc_idle_step(&s, &x); T(!o.off && o.left_s == 4 * 3600, "a close restarts the timer on the closed limit"); }
+    { pc_idle_t s; pc_idle_init(&s, 4 * H, 600000, 0xFFFF0000u); pc_idle_in_t x = {.now_ms = 0xFFFF0000u, .closed = false, .shunt_ok = true};
+      pc_idle_out_t o = {0}; uint32_t k = 0;
+      for (; k < 700; k++, x.now_ms += 1000) { o = pc_idle_step(&s, &x); if (o.off) break; }
+      T(o.off && k == 600, "ms counter wraps 65 s in: off at exactly 10 min, not early or never"); }
+    printf("idle: %d checks, %d failures\n", n, f);
+    return f != 0;
+}

@@ -257,6 +257,7 @@ function render(d) {
   const warn = (Array.isArray(d.warnings) ? d.warnings : []).map(String), tv = tc.filter(num);   /* the pack's own warnings first (e.g. weld suspect) */
   if (cells) cells.forEach((c, k) => { if (c * 1000 < lowMv) warn.push(`cell group ${k + 1} at ${(c * 1000).toFixed(0)} mV, under the ${lowMv} mV limit`); });
   if (tv.some(t => t >= W_HOT)) warn.push(`cell temperature ${Math.max(...tv).toFixed(1)} °C (pack stops at 60 °C)`);
+  if (d.auto_off_warn && num(d.auto_off_s)) warn.push(`idle: the pack switches itself off in ${Math.ceil(d.auto_off_s / 60)} min (a load or the charger keeps it on)`);
   if (Number.isInteger(d.group_odd)) warn.push(`cell group ${d.group_odd} resistance stands out (${(d.group_res_uohm[d.group_odd - 1] / 1000).toFixed(2)} mΩ): check for an open cell in that pair`);
   if (d.cal && d.cal.rejected) warn.push("stored calibration was rejected at boot: running on defaults (re-measure with the bring-up console)");
   if (num(T.board) && T.board >= W_BOARD) warn.push(`board ${T.board.toFixed(1)} °C (pack stops at 70 °C)`);

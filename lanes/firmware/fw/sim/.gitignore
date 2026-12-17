@@ -9,3 +9,4 @@ test_bal
 test_res
 test_ledger
 fuzz_core
+test_idle

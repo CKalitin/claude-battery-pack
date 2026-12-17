@@ -53,6 +53,7 @@ static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #include "pc_bal.h"
 #include "pc_res.h"
 #include "pc_ledger.h"
+#include "pc_idle.h"
 void ledger_nvs_load(pc_ledger_t *l); bool ledger_nvs_save(pc_ledger_t *l, uint32_t now_ms);
 #include "pc_hist.h"
 #include "pc_soc.h"
@@ -75,6 +76,7 @@ static pc_hist_t s_hist; static SemaphoreHandle_t s_hx; static uint32_t s_hist_l
 static pc_soc_t s_soc, s_soc_pub;   /* display-only charge estimate: the core never reads it (pc_soc.h) */
 static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs_pub;   /* copies for /api/live, under s_mx */                                               /* latest Safety Status class, from the loop below */
 #define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
+static pc_idle_t s_idle; static pc_idle_out_t s_idle_o, s_idle_pub; static bool s_idle_fire, s_btn_any;   /* auto-off (core/pc_idle, FW-4) */
 static pc_ledger_t s_led; static pc_ledger_blob_t s_led_pub;                         /* energy record (core/pc_ledger), _pub under s_mx */
 static pc_res_t s_res, s_res_pub;                                                  /* per-group resistance (core/pc_res), _pub under s_mx */
 static uint8_t s_bal_seen, s_bal_pub;                                             /* cells the BQ reports balancing (bit i = cell i+1); _pub under s_mx */
@@ -115,6 +117,8 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
             if ((m || want || (s_bal_seen && s_bal_seen != PC_BAL_UNKNOWN)) && hal_bq_balance(m)) want = m;   /* re-sent every second while on (restarts the BQ's 20 s timer); 0 until it takes */
         }
     }
+    {   const pc_idle_in_t ii = {.now_ms = x.now_ms, .closed = s_core.state == PC_CLOSED, .ac = x.ac_sense, .activity = s_btn_any, .shunt_ok = sh, .current_ma = x.current_ma};
+        const pc_idle_out_t io = pc_idle_step(&s_idle, &ii); if (io.off && !s_idle_o.off) s_idle_fire = true; s_idle_o = io; s_btn_any = false; }   /* fires once per expiry */
     pc_ledger_step(&s_led, x.now_ms, ok && sh, x.stack_mv, x.current_ma);
     if (s_core.state == PC_READY && !own && pc_ledger_due(&s_led, x.now_ms)) ledger_nvs_save(&s_led, x.now_ms);   /* outputs off only: a flash write stalls both cores */
     if (x.now_ms / 1000 != s_res.t / 1000 || !s_res.have) pc_res_step(&s_res, x.now_ms, ok && sh, x.current_ma, x.cell_mv);   /* one pair per second, as the BQ scan */
@@ -125,7 +129,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
         for (int i = 0; i < 5; i++) if (x.cell_dc[i] != PC_T_BAD && (tm == PC_HIST_NONE || x.cell_dc[i] > tm)) tm = x.cell_dc[i];
         s_hist_last_s = now_ms() / 1000; pc_hist_add(&s_hist, s_hist_last_s, x.stack_mv, x.current_ma, mn, mx, tm); xSemaphoreGive(s_hx);
     }
-    if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_soc_pub = s_soc; s_core_in_pub = x; s_core_outs_pub = own; s_bal_pub = s_bal_seen; s_res_pub = s_res; s_led_pub = s_led.b; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
+    if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_soc_pub = s_soc; s_core_in_pub = x; s_core_outs_pub = own; s_bal_pub = s_bal_seen; s_res_pub = s_res; s_led_pub = s_led.b; s_idle_pub = s_idle_o; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
 }
 bool bms_history(uint32_t span_s, pc_emit_t emit, void *ctx) {                     /* httpd task: GET /api/history */
     if (!s_hx || xSemaphoreTake(s_hx, pdMS_TO_TICKS(500)) != pdTRUE) return false;
@@ -133,7 +137,7 @@ bool bms_history(uint32_t span_s, pc_emit_t emit, void *ctx) {                  
 }
 size_t bms_live(char *o, size_t n) {                                                   /* httpd task: GET /api/live (web/api.md) */
     static pc_t p; static pc_in_t in; pc_live_extra_t x = {0}; static st_report_t r; static pc_soc_t soc;
-    xSemaphoreTake(s_mx, portMAX_DELAY); soc = s_soc_pub; x.soc = &soc; p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; x.cal_rejected = s_info.cal_rejected; x.bal_mask = s_bal_pub; static pc_res_t res; res = s_res_pub; x.res = &res; static pc_ledger_blob_t lb; lb = s_led_pub; x.ledger = &lb; xSemaphoreGive(s_mx);
+    xSemaphoreTake(s_mx, portMAX_DELAY); soc = s_soc_pub; x.soc = &soc; p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; x.cal_rejected = s_info.cal_rejected; x.bal_mask = s_bal_pub; static pc_res_t res; res = s_res_pub; x.res = &res; static pc_ledger_blob_t lb; lb = s_led_pub; x.ledger = &lb; x.idle_left_s = s_idle_pub.off || !s_idle_pub.left_s ? -1 : (long)s_idle_pub.left_s; x.idle_warn = s_idle_pub.warn; xSemaphoreGive(s_mx);
     x.st_latched = r.latched; x.st_fault = r.fault; bool untested = false;           /* "pass" only when every check passed (review m7); else fail or incomplete */
     for (int i = 0; i < ST_COUNT; i++) { if (r.r[i] == ST_FAIL && !x.st_first) x.st_first = st_name((st_id_t)i); if (r.r[i] == ST_NOT_TESTED) untested = true; }
     x.st_pass = !r.latched && !x.st_first && !untested;
@@ -184,7 +188,7 @@ void app_main(void) {
     hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic → reset → every output pulled low) */
     st_code_t logged; boot_test(&h, &r, &logged); hal_wdt_feed();
 #if CONFIG_BMS_CORE_BENCH
-    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); pc_hist_init(&s_hist); pc_soc_init(&s_soc); ledger_nvs_load(&s_led); s_hx = xSemaphoreCreateMutex();                          /* P3 charged LOAD+: not a weld (core guard 6) */
+    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); pc_hist_init(&s_hist); pc_soc_init(&s_soc); ledger_nvs_load(&s_led); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_hx = xSemaphoreCreateMutex();                          /* P3 charged LOAD+: not a weld (core guard 6) */
 #endif
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
     int64_t t0 = esp_timer_get_time();                                         /* last precharge or contactor command: the E_WELD grace counts from here */
@@ -203,7 +207,10 @@ void app_main(void) {
             st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e == BTN_OFF) st_off_arm(&off, now_ms());   /* review M1: arm at once, before core_tick can take a close */
             if (e != BTN_NONE && ev != BTN_OFF) ev = e;                       /* an off is never overwritten by a later press in the same second */
 #if CONFIG_BMS_CORE_BENCH
-            core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending && !s_ota_pending && !s_ota_busy, (e == BTN_SHORT || e == BTN_OFF) && core_active());   /* no close while an off is pending (FW-2 B) */
+            if (e != BTN_NONE) s_btn_any = true;                                /* any press restarts the idle timer */
+            bool idle_off = false;
+            if (s_idle_fire) { s_idle_fire = false; if (!off.pending && !s_ota_pending && !s_ota_busy) { idle_off = true; st_off_arm(&off, now_ms()); printf("auto-off: idle time reached, switching the pack off (FW-2 B order)\n"); } }
+            core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending && !s_ota_pending && !s_ota_busy, (e == BTN_SHORT || e == BTN_OFF || idle_off) && core_active());   /* no close while an off is pending (FW-2 B) */
 #endif
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
         }

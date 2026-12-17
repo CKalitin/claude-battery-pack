@@ -56,3 +56,10 @@ B
 - Why small loads can't be detected better: the shunt sees the inverter's own idle current (0.8 A in normal mode, about 0.1 A in saving mode ⚠️) on top of any load, and its offset isn't measured yet (⚠️ bench). In saving mode the inverter only wakes above its own load threshold (MEAN WELL spec), so a very small load may not run at all.
 - D's end state: the firmware opens the contactor at 2.90 V per cell for 5 s (U1, not latched; a re-close needs every cell at 3.00 V or more), the pack drops to the contactor-open state and switches off after 10 minutes ⚠️. The cell monitor's own 2.60 V shutdown stays as a backstop.
 - Not considered: switching off only the inverter and keeping the contactor closed (saves 1.5–10 W, still loses 3.2 W plus LEDs); it could be a second step later.
+
+## Built ahead (2026-12-17), switched off until FW-4 is answered
+- `core/pc_idle.c` (sim/test_idle.c, 14 checks) does the timing. It learns the pack's own draw in the first minute after a close, treats anything within 0.5 A of it as idle, and AC, a button press or an unknown current as use. It warns for the last 5 minutes and asks once for the FW-2 B off sequence.
+- Kconfig `BMS_IDLE_OFF_MIN` (closed) and `BMS_IDLE_OPEN_MIN` (open) both default to 0 = never. Chris's answer sets the first (60, 240, 1440 or 0). The second is proposed at 10.
+- `/api/live` `auto_off_s` / `auto_off_warn`; the dashboard warns "a load or the charger keeps it on".
+- **Correction to the context above:** "any button press restarts the timer" does not fit FW-2 B. With the contactor closed, a short press **opens** it, so the press can't be the keep-alive. A load or the charger keeps the pack on. The press still restarts the timer (open case).
+- Still to do after the answer: set the value, then a fresh review.

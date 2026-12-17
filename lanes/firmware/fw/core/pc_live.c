@@ -53,6 +53,8 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
         ADD(",\"group_res_uohm\":[%ld,%ld,%ld,%ld],\"group_odd\":", (long)x->res->r_uohm[0], (long)x->res->r_uohm[1], (long)x->res->r_uohm[2], (long)x->res->r_uohm[3]);
         if (od < 0) ADD("null"); else ADD("%d", od + 1); }
     else ADD(",\"group_res_uohm\":null,\"group_odd\":null");
+    if (x->idle_left_s > 0) ADD(",\"auto_off_s\":%ld,\"auto_off_warn\":%s", x->idle_left_s, x->idle_warn ? "true" : "false");   /* auto-off countdown (core/pc_idle) */
+    else ADD(",\"auto_off_s\":null,\"auto_off_warn\":false");
     if (x->ledger) { const pc_ledger_blob_t *b = x->ledger;              /* energy record: lifetime, kept in NVS */
         ADD(",\"energy\":{\"in_wh\":%llu,\"out_wh\":%llu,\"in_ah\":%llu,\"out_ah\":%llu,\"cycles\":%lu.%02lu}", (unsigned long long)(b->in_mwh / 1000), (unsigned long long)(b->out_mwh / 1000),
             (unsigned long long)(b->in_mas / 3600000), (unsigned long long)(b->out_mas / 3600000), (unsigned long)(b->out_mas / 36 / PC_SOC_CAP_MAH / 100), (unsigned long)(b->out_mas / 36 / PC_SOC_CAP_MAH % 100)); }

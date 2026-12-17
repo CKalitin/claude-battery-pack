@@ -1,4 +1,4 @@
-Current task: auto-off idle timer (FW-4) built ahead with the closed limit off (0 = never) until Chris answers; wiring and builds
+Current task: auto-off built ahead, both limits off (0) until Chris answers FW-4
 Blockers: none
-Next step: bench items in README §0 (watchdog forced-hang test with coil gates scoped); idle timer when FW-4 is answered
-Last result: K1101 coil pulse ended by an esp_timer one-shot (30 ms, spec 20–50 ms) instead of a task delay; second pulse refused while one runs; 3 builds pass; pcb closed the reset-pin question
+Next step: when Chris answers FW-4: issue decided, set BMS_IDLE_OFF_MIN (and OPEN 10), fresh review; meanwhile bench items in README §0
+Last result: auto-off idle timer (core/pc_idle, test_idle 14/0) wired into the core build: learns own draw in the first minute, 0.5 A band, AC/button/unknown current = use, 5 min warning, one FW-2 B off request; Kconfig BMS_IDLE_OFF_MIN and BMS_IDLE_OPEN_MIN default 0 until FW-4; /api/live auto_off_s and dashboard warning; test_live 20/0, 3 builds pass
