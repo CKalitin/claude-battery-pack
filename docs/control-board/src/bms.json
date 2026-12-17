@@ -1,0 +1,6335 @@
+{
+"comps": {
+"F201": {
+"value": "5A T 5x20",
+"fp": "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal",
+"sheet": "/2. CONNECTORS/",
+"desc": "5x20 ceramic time-lag fuse in two Keystone 3517 clips",
+"lib": "Fuse",
+"props": {
+"MPN": "0001.2511",
+"Manufacturer": "Schurter",
+"Clip": "3517",
+"ClipQty": "2",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "fuse",
+"ki_fp_filters": "*Fuse*"
+}
+},
+"F202": {
+"value": "2A T 5x20",
+"fp": "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal",
+"sheet": "/2. CONNECTORS/",
+"desc": "5x20 ceramic time-lag fuse in two Keystone 3517 clips",
+"lib": "Fuse",
+"props": {
+"MPN": "0001.2507",
+"Manufacturer": "Schurter",
+"Clip": "3517",
+"ClipQty": "2",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "fuse",
+"ki_fp_filters": "*Fuse*"
+}
+},
+"H201": {
+"value": "M3",
+"fp": "MountingHole:MountingHole_3.2mm_M3_Pad",
+"sheet": "/2. CONNECTORS/",
+"desc": "",
+"lib": "MountingHole_Pad",
+"props": {
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "mounting hole",
+"ki_fp_filters": "MountingHole*Pad*"
+}
+},
+"H202": {
+"value": "M3",
+"fp": "MountingHole:MountingHole_3.2mm_M3",
+"sheet": "/2. CONNECTORS/",
+"desc": "",
+"lib": "MountingHole",
+"props": {
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "mounting hole",
+"ki_fp_filters": "MountingHole*"
+}
+},
+"H203": {
+"value": "M3",
+"fp": "MountingHole:MountingHole_3.2mm_M3",
+"sheet": "/2. CONNECTORS/",
+"desc": "",
+"lib": "MountingHole",
+"props": {
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "mounting hole",
+"ki_fp_filters": "MountingHole*"
+}
+},
+"H204": {
+"value": "M3",
+"fp": "MountingHole:MountingHole_3.2mm_M3",
+"sheet": "/2. CONNECTORS/",
+"desc": "",
+"lib": "MountingHole",
+"props": {
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "mounting hole",
+"ki_fp_filters": "MountingHole*"
+}
+},
+"J201": {
+"value": "FH12-12S-0.5SH(55)",
+"fp": "bms:Hirose_FH12-12S-0.5SH_1x12-1MP_P0.50mm_Horizontal_BlackMask",
+"sheet": "/2. CONNECTORS/",
+"desc": "SENSE FLEX (cell taps + NTCs)",
+"lib": "Conn_01x12_MountingPin",
+"props": {
+"MPN": "FH12-12S-0.5SH(55)",
+"Manufacturer": "Hirose",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "connector",
+"ki_fp_filters": "Connector*:*_1x??-1MP*"
+}
+},
+"J202": {
+"value": "0039300080",
+"fp": "Connector_Molex:Molex_Mini-Fit_Jr_5569-08A2_2x04_P4.20mm_Horizontal",
+"sheet": "/2. CONNECTORS/",
+"desc": "TESLA SHUNT 1016792-00-C (Chris's 8-pin harness)",
+"lib": "Conn_02x04_Top_Bottom",
+"props": {
+"MPN": "0039300080",
+"Manufacturer": "Molex",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "connector",
+"ki_fp_filters": "Connector*:*_2x??_*"
+}
+},
+"J203": {
+"value": "0039300060",
+"fp": "Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal",
+"sheet": "/2. CONNECTORS/",
+"desc": "POWER TAPS (B+, LOAD+, GND node A)",
+"lib": "Conn_02x03_Top_Bottom",
+"props": {
+"MPN": "0039300060",
+"Manufacturer": "Molex",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "connector",
+"ki_fp_filters": "Connector*:*_2x??_*"
+}
+},
+"J204": {
+"value": "0039300020",
+"fp": "Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal",
+"sheet": "/2. CONNECTORS/",
+"desc": "GV14 CONTACTOR COIL",
+"lib": "Conn_01x02",
+"props": {
+"MPN": "0039300020",
+"Manufacturer": "Molex",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "connector",
+"ki_fp_filters": "Connector*:*_1x??_*"
+}
+},
+"J205": {
+"value": "0039300040",
+"fp": "Connector_Molex:Molex_Mini-Fit_Jr_5569-04A2_2x02_P4.20mm_Horizontal",
+"sheet": "/2. CONNECTORS/",
+"desc": "LED BOARD (front panel)",
+"lib": "Conn_02x02_Top_Bottom",
+"props": {
+"MPN": "0039300040",
+"Manufacturer": "Molex",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "connector",
+"ki_fp_filters": "Connector*:*_2x??_*"
+}
+},
+"J206": {
+"value": "0039300060",
+"fp": "Connector_Molex:Molex_Mini-Fit_Jr_5569-06A2_2x03_P4.20mm_Horizontal",
+"sheet": "/2. CONNECTORS/",
+"desc": "CHARGER RELAY + AC PRESENT",
+"lib": "Conn_02x03_Top_Bottom",
+"props": {
+"MPN": "0039300060",
+"Manufacturer": "Molex",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "connector",
+"ki_fp_filters": "Connector*:*_2x??_*"
+}
+},
+"J207": {
+"value": "0039300020",
+"fp": "Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal",
+"sheet": "/2. CONNECTORS/",
+"desc": "INVERTER REMOTE (NTS-400P CN301)",
+"lib": "Conn_01x02",
+"props": {
+"MPN": "0039300020",
+"Manufacturer": "Molex",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "connector",
+"ki_fp_filters": "Connector*:*_1x??_*"
+}
+},
+"J208": {
+"value": "0039300020",
+"fp": "Connector_Molex:Molex_Mini-Fit_Jr_5569-02A2_2x01_P4.20mm_Horizontal",
+"sheet": "/2. CONNECTORS/",
+"desc": "LID BUTTON",
+"lib": "Conn_01x02",
+"props": {
+"MPN": "0039300020",
+"Manufacturer": "Molex",
+"Sheetname": "2. CONNECTORS",
+"Sheetfile": "s02_connectors.kicad_sch",
+"ki_keywords": "connector",
+"ki_fp_filters": "Connector*:*_1x??_*"
+}
+},
+"C301": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C302": {
+"value": "4.7u 50V",
+"fp": "Capacitor_SMD:C_1206_3216Metric",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "C3216X7R1H475K160AE",
+"Manufacturer": "TDK",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C303": {
+"value": "4.7u 50V",
+"fp": "Capacitor_SMD:C_1206_3216Metric",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "C3216X7R1H475K160AE",
+"Manufacturer": "TDK",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C304": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C305": {
+"value": "22u 16V",
+"fp": "Capacitor_SMD:C_1206_3216Metric",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "GRM31CZ71C226ME15L",
+"Manufacturer": "Murata",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C306": {
+"value": "22u 16V",
+"fp": "Capacitor_SMD:C_1206_3216Metric",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "GRM31CZ71C226ME15L",
+"Manufacturer": "Murata",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C307": {
+"value": "47n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB473",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C308": {
+"value": "22u 16V",
+"fp": "Capacitor_SMD:C_1206_3216Metric",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "GRM31CZ71C226ME15L",
+"Manufacturer": "Murata",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C310": {
+"value": "1u 50V",
+"fp": "bms:C_0805_2012Metric_NoBody",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0805KKX7R9BB105",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C311": {
+"value": "22u 16V",
+"fp": "Capacitor_SMD:C_1206_3216Metric",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "GRM31CZ71C226ME15L",
+"Manufacturer": "Murata",
+"Dielectric": "X7R",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"D301": {
+"value": "SMAJ15A",
+"fp": "Diode_SMD:D_SMA",
+"sheet": "/3. POWER/",
+"desc": "400 W TVS, 15 V standoff",
+"lib": "D_Zener",
+"props": {
+"MPN": "SMAJ15A-E3/61",
+"Manufacturer": "Vishay",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "diode",
+"ki_fp_filters": "TO-???* *_Diode_* *SingleDiode* D_*"
+}
+},
+"D302": {
+"value": "SS14-E3/61T",
+"fp": "Diode_SMD:D_SMA",
+"sheet": "/3. POWER/",
+"desc": "1 A 40 V Schottky: source OR into the LDO",
+"lib": "SS14",
+"props": {
+"MPN": "SS14-E3/61T",
+"Manufacturer": "Vishay",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "diode Schottky",
+"ki_fp_filters": "D*SMA*"
+}
+},
+"D303": {
+"value": "SS14-E3/61T",
+"fp": "Diode_SMD:D_SMA",
+"sheet": "/3. POWER/",
+"desc": "1 A 40 V Schottky: source OR into the LDO",
+"lib": "SS14",
+"props": {
+"MPN": "SS14-E3/61T",
+"Manufacturer": "Vishay",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "diode Schottky",
+"ki_fp_filters": "D*SMA*"
+}
+},
+"L301": {
+"value": "3.3uH 5A",
+"fp": "Inductor_SMD:L_Bourns_SRP5030T",
+"sheet": "/3. POWER/",
+"desc": "3.3 uH, Isat 8 A, DCR 38 mOhm",
+"lib": "L",
+"props": {
+"MPN": "SRP5030TA-3R3M",
+"Manufacturer": "Bourns",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "inductor choke coil reactor magnetic",
+"ki_fp_filters": "Choke_* *Coil* Inductor_* L_*"
+}
+},
+"R301": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R302": {
+"value": "52.3k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "0603WAF5232T5E",
+"Manufacturer": "UNI-ROYAL",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R303": {
+"value": "10k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0710KL",
+"Manufacturer": "Yageo",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R306": {
+"value": "1R",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW08051R00FKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R307": {
+"value": "10k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0710KL",
+"Manufacturer": "Yageo",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"TP301": {
+"value": "TP_B+",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"TP302": {
+"value": "TP_5V",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"TP303": {
+"value": "TP_3V3",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"TP304": {
+"value": "TP_GND",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"U301": {
+"value": "TPS62933DRLR",
+"fp": "bms:SOT-583-8_HandSolder",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "TPS62933",
+"props": {
+"MPN": "TPS62933DRLR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch"
+}
+},
+"U303": {
+"value": "TLV1117LV33",
+"fp": "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
+"sheet": "/3. POWER/",
+"desc": "",
+"lib": "AMS1117-3.3",
+"props": {
+"MPN": "TLV1117LV33DCYR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "3. POWER",
+"Sheetfile": "s03_power.kicad_sch",
+"ki_keywords": "linear regulator ldo fixed positive",
+"ki_fp_filters": "SOT?223*TabPin2*"
+}
+},
+"C401": {
+"value": "220n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL10B224KB8NNNC",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C402": {
+"value": "220n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL10B224KB8NNNC",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C403": {
+"value": "220n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL10B224KB8NNNC",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C404": {
+"value": "220n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL10B224KB8NNNC",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C405": {
+"value": "220n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL10B224KB8NNNC",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C406": {
+"value": "1u 50V",
+"fp": "bms:C_0805_2012Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0805KKX7R9BB105",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C407": {
+"value": "100p 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603JRNPO9BN101",
+"Manufacturer": "Yageo",
+"Dielectric": "C0G",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C408": {
+"value": "4.7u 16V",
+"fp": "bms:C_0805_2012Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL21B475KOFNNNE",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C409": {
+"value": "2.2u 10V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL10B225KP8NNNC",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C410": {
+"value": "1u 50V",
+"fp": "bms:C_0805_2012Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0805KKX7R9BB105",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C411": {
+"value": "22n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL10B223KB8NNNC",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C412": {
+"value": "1n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB102",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C413": {
+"value": "1n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB102",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C414": {
+"value": "1n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB102",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C415": {
+"value": "2.2u 10V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL10B225KP8NNNC",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"D401": {
+"value": "BAS116LT1G",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/4. CELL MONITOR/",
+"desc": "low-leakage diode, 75 V, <= 5 nA",
+"lib": "BAS21",
+"props": {
+"MPN": "BAS116LT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "diode",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"D402": {
+"value": "BAS116LT1G",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/4. CELL MONITOR/",
+"desc": "low-leakage diode, 75 V, <= 5 nA",
+"lib": "BAS21",
+"props": {
+"MPN": "BAS116LT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "diode",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"D403": {
+"value": "TSD12CDYFR",
+"fp": "bms:TI_DYF0002A_SOD-323",
+"sheet": "/4. CELL MONITOR/",
+"desc": "ESD, bidirectional, 12 V, <= 10 nA",
+"lib": "D_TVS",
+"props": {
+"MPN": "TSD12CDYFR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "diode TVS thyrector",
+"ki_fp_filters": "TO-???* *_Diode_* *SingleDiode* D_*"
+}
+},
+"D404": {
+"value": "BAS116LT1G",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/4. CELL MONITOR/",
+"desc": "low-leakage diode, 75 V, <= 5 nA",
+"lib": "BAS21",
+"props": {
+"MPN": "BAS116LT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "diode",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"Q401": {
+"value": "FCX491ATA",
+"fp": "bms:Diodes_SOT89-3",
+"sheet": "/4. CELL MONITOR/",
+"desc": "NPN 40 V 1 A, SOT-89: 1 = B, 2 = C (tab), 3 = E",
+"lib": "Q_NPN_BCE",
+"props": {
+"MPN": "FCX491ATA",
+"Manufacturer": "Diodes Incorporated",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "BJT"
+}
+},
+"R401": {
+"value": "20R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F20R0V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R402": {
+"value": "20R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F20R0V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R403": {
+"value": "20R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F20R0V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R404": {
+"value": "20R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F20R0V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R405": {
+"value": "20R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F20R0V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R406": {
+"value": "100R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F1000V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R407": {
+"value": "100R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F1000V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R408": {
+"value": "10k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0710KL",
+"Manufacturer": "Yageo",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R409": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R410": {
+"value": "100R",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-P06F1000V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R411": {
+"value": "10M",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0710ML",
+"Manufacturer": "Yageo",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R412": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F1001V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R413": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F1001V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R414": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-PA3F1001V",
+"Manufacturer": "Panasonic",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R415": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R416": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R418": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-071KL",
+"Manufacturer": "Yageo",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R419": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"TP401": {
+"value": "TP_BAT",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"TP402": {
+"value": "TP_VC16",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"TP403": {
+"value": "TP_REG1",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"TP404": {
+"value": "TP_REGIN",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"U401": {
+"value": "BQ7695204PFBR",
+"fp": "bms:TQFP-48_7x7mm_P0.5mm_BlackMask",
+"sheet": "/4. CELL MONITOR/",
+"desc": "",
+"lib": "BQ7695204PFB",
+"props": {
+"MPN": "BQ7695204PFBR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "4. CELL MONITOR",
+"Sheetfile": "s04_cell_monitor.kicad_sch",
+"ki_keywords": "Texas-Instruments BMS Battery-Management-System lithium Li-ion Li-Polymer LiPo LiFePO4 SPI HDQ",
+"ki_fp_filters": "*QFP*7x7mm*P0.5mm*"
+}
+},
+"C501": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C502": {
+"value": "10u 16V",
+"fp": "bms:C_0805_2012Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CL21B106KOQNNNE",
+"Manufacturer": "Samsung",
+"Dielectric": "X7R",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C503": {
+"value": "1u 50V",
+"fp": "bms:C_0805_2012Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0805KKX7R9BB105",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"R502": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R503": {
+"value": "10k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0710KL",
+"Manufacturer": "Yageo",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R508": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-071KL",
+"Manufacturer": "Yageo",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R509": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-071KL",
+"Manufacturer": "Yageo",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R510": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-071KL",
+"Manufacturer": "Yageo",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R511": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-071KL",
+"Manufacturer": "Yageo",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R512": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-071KL",
+"Manufacturer": "Yageo",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R513": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-071KL",
+"Manufacturer": "Yageo",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"TP501": {
+"value": "TP_EN",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"TP502": {
+"value": "TP_IO0",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"TP503": {
+"value": "TP_GND",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/5. MCU/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"U501": {
+"value": "ESP32-S3-WROOM-1U-N8",
+"fp": "RF_Module:ESP32-S3-WROOM-1U",
+"sheet": "/5. MCU/",
+"desc": "Wi-Fi/BLE module, 8 MB flash, no PSRAM, U.FL antenna",
+"lib": "ESP32-S3-WROOM-1",
+"props": {
+"MPN": "ESP32-S3-WROOM-1U-N8",
+"Manufacturer": "Espressif",
+"Sheetname": "5. MCU",
+"Sheetfile": "s05_mcu.kicad_sch",
+"ki_keywords": "RF Radio BT ESP ESP32-S3 Espressif onboard PCB antenna",
+"ki_fp_filters": "ESP32?S3?WROOM?1*"
+}
+},
+"C603": {
+"value": "10n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/6. USB-C/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB103",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "6. USB-C",
+"Sheetfile": "s06_usb.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"J601": {
+"value": "USB4105-GF-A",
+"fp": "bms:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal_BlackMask",
+"sheet": "/6. USB-C/",
+"desc": "J10: USB-C receptacle, USB 2.0, top mount, +y edge",
+"lib": "USB_C_Receptacle_USB2.0_16P",
+"props": {
+"MPN": "USB4105-GF-A",
+"Manufacturer": "GCT",
+"Sheetname": "6. USB-C",
+"Sheetfile": "s06_usb.kicad_sch",
+"ki_keywords": "usb universal serial bus type-C USB2.0",
+"ki_fp_filters": "USB*C*Receptacle*"
+}
+},
+"R601": {
+"value": "5.1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/6. USB-C/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-075K1L",
+"Manufacturer": "Yageo",
+"Sheetname": "6. USB-C",
+"Sheetfile": "s06_usb.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R602": {
+"value": "5.1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/6. USB-C/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-075K1L",
+"Manufacturer": "Yageo",
+"Sheetname": "6. USB-C",
+"Sheetfile": "s06_usb.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R603": {
+"value": "22R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/6. USB-C/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0722RL",
+"Manufacturer": "Yageo",
+"Sheetname": "6. USB-C",
+"Sheetfile": "s06_usb.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R604": {
+"value": "22R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/6. USB-C/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0722RL",
+"Manufacturer": "Yageo",
+"Sheetname": "6. USB-C",
+"Sheetfile": "s06_usb.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"U601": {
+"value": "USBLC6-2SC6",
+"fp": "Package_TO_SOT_SMD:SOT-23-6",
+"sheet": "/6. USB-C/",
+"desc": "USB ESD array, 3.5 pF max; buy ST only",
+"lib": "USBLC6-2SC6",
+"props": {
+"MPN": "USBLC6-2SC6",
+"Manufacturer": "STMicroelectronics",
+"Sheetname": "6. USB-C",
+"Sheetfile": "s06_usb.kicad_sch",
+"ki_keywords": "usb ethernet video",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"C701": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/7. SHUNT INTERFACE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "7. SHUNT INTERFACE",
+"Sheetfile": "s07_shunt.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C702": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/7. SHUNT INTERFACE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "7. SHUNT INTERFACE",
+"Sheetfile": "s07_shunt.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"R703": {
+"value": "100R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/7. SHUNT INTERFACE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-07100RL",
+"Manufacturer": "Yageo",
+"Sheetname": "7. SHUNT INTERFACE",
+"Sheetfile": "s07_shunt.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R704": {
+"value": "100R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/7. SHUNT INTERFACE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-07100RL",
+"Manufacturer": "Yageo",
+"Sheetname": "7. SHUNT INTERFACE",
+"Sheetfile": "s07_shunt.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R705": {
+"value": "100R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/7. SHUNT INTERFACE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-07100RL",
+"Manufacturer": "Yageo",
+"Sheetname": "7. SHUNT INTERFACE",
+"Sheetfile": "s07_shunt.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R706": {
+"value": "100R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/7. SHUNT INTERFACE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-07100RL",
+"Manufacturer": "Yageo",
+"Sheetname": "7. SHUNT INTERFACE",
+"Sheetfile": "s07_shunt.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R707": {
+"value": "10k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/7. SHUNT INTERFACE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0710KL",
+"Manufacturer": "Yageo",
+"Sheetname": "7. SHUNT INTERFACE",
+"Sheetfile": "s07_shunt.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R708": {
+"value": "18k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/7. SHUNT INTERFACE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0718KL",
+"Manufacturer": "Yageo",
+"Sheetname": "7. SHUNT INTERFACE",
+"Sheetfile": "s07_shunt.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"U701": {
+"value": "TXU0304PWR",
+"fp": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+"sheet": "/7. SHUNT INTERFACE/",
+"desc": "4-channel level translator, 3 out + 1 in",
+"lib": "TXU0304PW",
+"props": {
+"MPN": "TXU0304PWR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "7. SHUNT INTERFACE",
+"Sheetfile": "s07_shunt.kicad_sch",
+"ki_keywords": "Level-Shifter CMOS-TTL-Translation",
+"ki_fp_filters": "TSSOP*14*5mm*P0.65mm*"
+}
+},
+"C801": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C802": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"D801": {
+"value": "BAS116LT1G",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/8. CONTACTOR/",
+"desc": "low-leakage diode, 75 V",
+"lib": "BAS21",
+"props": {
+"MPN": "BAS116LT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "diode",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"D802": {
+"value": "MMSZ5248B 18V",
+"fp": "Diode_SMD:D_SOD-123",
+"sheet": "/8. CONTACTOR/",
+"desc": "18 V zener, gate clamp",
+"lib": "D_Zener",
+"props": {
+"MPN": "MMSZ5248B-7-F",
+"Manufacturer": "Diodes Inc.",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "diode",
+"ki_fp_filters": "TO-???* *_Diode_* *SingleDiode* D_*"
+}
+},
+"Q801": {
+"value": "BSZ146N10LS5",
+"fp": "bms:Infineon_PG-TSDSON-8_FL",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "Si4162DY",
+"props": {
+"MPN": "BSZ146N10LS5ATMA1",
+"Manufacturer": "Infineon",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "N-Channel MOSFET",
+"ki_fp_filters": "SOIC*3.9x4.9mm*P1.27mm*"
+}
+},
+"Q802": {
+"value": "BSZ146N10LS5",
+"fp": "bms:Infineon_PG-TSDSON-8_FL",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "Si4162DY",
+"props": {
+"MPN": "BSZ146N10LS5ATMA1",
+"Manufacturer": "Infineon",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "N-Channel MOSFET",
+"ki_fp_filters": "SOIC*3.9x4.9mm*P1.27mm*"
+}
+},
+"Q803": {
+"value": "BSS138LT1G",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "BSS138",
+"props": {
+"MPN": "BSS138LT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "N-Channel MOSFET",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"R801": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R802": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-071KL",
+"Manufacturer": "Yageo",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R803": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R804": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R805": {
+"value": "100R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-07100RL",
+"Manufacturer": "Yageo",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R806": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R807": {
+"value": "47k",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0805FR-0747KL",
+"Manufacturer": "Yageo",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"U801": {
+"value": "SN74LV1T34DBVR",
+"fp": "Package_TO_SOT_SMD:SOT-23-5",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "SN74LV1T34DBV",
+"props": {
+"MPN": "SN74LV1T34DBVR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "single buffer level shift",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"U802": {
+"value": "SN74LV1T34DBVR",
+"fp": "Package_TO_SOT_SMD:SOT-23-5",
+"sheet": "/8. CONTACTOR/",
+"desc": "",
+"lib": "SN74LV1T34DBV",
+"props": {
+"MPN": "SN74LV1T34DBVR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "8. CONTACTOR",
+"Sheetfile": "s08_contactor.kicad_sch",
+"ki_keywords": "single buffer level shift",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"C901": {
+"value": "1n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB102",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C902": {
+"value": "1n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB102",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C903": {
+"value": "10n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB103",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C904": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"D901": {
+"value": "BAT54S",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "BAT54S",
+"props": {
+"MPN": "BAT54SLT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "schottky diode",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"D902": {
+"value": "SMAJ15A",
+"fp": "Diode_SMD:D_SMA",
+"sheet": "/9. PRECHARGE/",
+"desc": "400 W TVS, 15 V standoff",
+"lib": "D_Zener",
+"props": {
+"MPN": "SMAJ15A-E3/61",
+"Manufacturer": "Vishay",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "diode",
+"ki_fp_filters": "TO-???* *_Diode_* *SingleDiode* D_*"
+}
+},
+"Q901": {
+"value": "SI2319DDS",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "Si2319CDS",
+"props": {
+"MPN": "SI2319DDS-T1-GE3",
+"Manufacturer": "Vishay",
+"Alternate": "Panjit PJA3441 (same footprint, no SOA chart)",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "P-Channel MOSFET",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"Q902": {
+"value": "SI2319DDS",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "Si2319CDS",
+"props": {
+"MPN": "SI2319DDS-T1-GE3",
+"Manufacturer": "Vishay",
+"Alternate": "Panjit PJA3441 (same footprint, no SOA chart)",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "P-Channel MOSFET",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"Q903": {
+"value": "MMBT3904LT1G",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "MMBT3904",
+"props": {
+"MPN": "MMBT3904LT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "NPN Transistor",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"Q904": {
+"value": "MMBT3904LT1G",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "MMBT3904",
+"props": {
+"MPN": "MMBT3904LT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "NPN Transistor",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"R901": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R902": {
+"value": "27k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW060327K0FKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R903": {
+"value": "10k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0710KL",
+"Manufacturer": "Yageo",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R904": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R905": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R906": {
+"value": "27k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW060327K0FKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R907": {
+"value": "33k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0733KL",
+"Manufacturer": "Yageo",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R908": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R909": {
+"value": "1k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-071KL",
+"Manufacturer": "Yageo",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R910": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R911": {
+"value": "10R 5W",
+"fp": "Resistor_THT:R_Axial_DIN0918_L18.0mm_D9.0mm_P22.86mm_Horizontal",
+"sheet": "/9. PRECHARGE/",
+"desc": "AC05 cemented wirewound, 5 W, 5 %, axial, flat",
+"lib": "R",
+"props": {
+"MPN": "AC05000001009JAC00",
+"Manufacturer": "Vishay",
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"TP901": {
+"value": "TP_LOAD+",
+"fp": "TestPoint:TestPoint_Pad_D1.5mm",
+"sheet": "/9. PRECHARGE/",
+"desc": "",
+"lib": "TestPoint",
+"props": {
+"Sheetname": "9. PRECHARGE",
+"Sheetfile": "s09_precharge.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "test point tp",
+"ki_fp_filters": "Pin* Test*"
+}
+},
+"C1001": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1002": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1003": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"D1001": {
+"value": "BAS116LT1G",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "low-leakage diode, 75 V",
+"lib": "BAS21",
+"props": {
+"MPN": "BAS116LT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "diode",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"D1002": {
+"value": "MMSZ5248B 18V",
+"fp": "Diode_SMD:D_SOD-123",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "18 V zener, gate clamp",
+"lib": "D_Zener",
+"props": {
+"MPN": "MMSZ5248B-7-F",
+"Manufacturer": "Diodes Inc.",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "diode",
+"ki_fp_filters": "TO-???* *_Diode_* *SingleDiode* D_*"
+}
+},
+"Q1001": {
+"value": "DMN61D8L-7",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "DMN61D8LQ",
+"props": {
+"MPN": "DMN61D8L-7",
+"Manufacturer": "Diodes Inc.",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "N-Channel MOSFET relay logic-level",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"Q1002": {
+"value": "DMN61D8L-7",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "DMN61D8LQ",
+"props": {
+"MPN": "DMN61D8L-7",
+"Manufacturer": "Diodes Inc.",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "N-Channel MOSFET relay logic-level",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"Q1003": {
+"value": "BSS138LT1G",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "BSS138",
+"props": {
+"MPN": "BSS138LT1G",
+"Manufacturer": "onsemi",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "N-Channel MOSFET",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"R1001": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1002": {
+"value": "10k",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0805FR-0710KL",
+"Manufacturer": "Yageo",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1003": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1004": {
+"value": "100R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-07100RL",
+"Manufacturer": "Yageo",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1005": {
+"value": "47k",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0805FR-0747KL",
+"Manufacturer": "Yageo",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1006": {
+"value": "100k",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0805FR-07100KL",
+"Manufacturer": "Yageo",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1007": {
+"value": "100k",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0805FR-07100KL",
+"Manufacturer": "Yageo",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1008": {
+"value": "15k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "ERJ-3EKF1502V",
+"Manufacturer": "Panasonic",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"U1001": {
+"value": "SN74LV1T34DBVR",
+"fp": "Package_TO_SOT_SMD:SOT-23-5",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "SN74LV1T34DBV",
+"props": {
+"MPN": "SN74LV1T34DBVR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "single buffer level shift",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"U1002": {
+"value": "SN74LV1T34DBVR",
+"fp": "Package_TO_SOT_SMD:SOT-23-5",
+"sheet": "/10. CHARGER RELAY/",
+"desc": "",
+"lib": "SN74LV1T34DBV",
+"props": {
+"MPN": "SN74LV1T34DBVR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "10. CHARGER RELAY",
+"Sheetfile": "s10_charger_relay.kicad_sch",
+"ki_keywords": "single buffer level shift",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"K1101": {
+"value": "EE2-5TNUH-L",
+"fp": "Relay_SMD:Relay_DPDT_Kemet_EE2_NUH_DoubleCoil",
+"sheet": "/11. INVERTER REMOTE/",
+"desc": "5 V double-coil latching DPDT, 178 R per coil",
+"lib": "EE2-5TNUH",
+"props": {
+"MPN": "EE2-5TNUH-L",
+"Manufacturer": "KEMET",
+"Sheetname": "11. INVERTER REMOTE",
+"Sheetfile": "s11_inverter_remote.kicad_sch",
+"dnp": "",
+"ki_keywords": "signal relay double pole double throw DPDT DC coil double dual coil latching",
+"ki_fp_filters": "Relay*DPDT*Kemet*EE2*NUH*DoubleCoil*"
+}
+},
+"Q1101": {
+"value": "DMN61D8L-7",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/11. INVERTER REMOTE/",
+"desc": "",
+"lib": "DMN61D8LQ",
+"props": {
+"MPN": "DMN61D8L-7",
+"Manufacturer": "Diodes Inc.",
+"Sheetname": "11. INVERTER REMOTE",
+"Sheetfile": "s11_inverter_remote.kicad_sch",
+"ki_keywords": "N-Channel MOSFET relay logic-level",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"Q1102": {
+"value": "DMN61D8L-7",
+"fp": "Package_TO_SOT_SMD:SOT-23",
+"sheet": "/11. INVERTER REMOTE/",
+"desc": "",
+"lib": "DMN61D8LQ",
+"props": {
+"MPN": "DMN61D8L-7",
+"Manufacturer": "Diodes Inc.",
+"Sheetname": "11. INVERTER REMOTE",
+"Sheetfile": "s11_inverter_remote.kicad_sch",
+"ki_keywords": "N-Channel MOSFET relay logic-level",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"C1201": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1202": {
+"value": "22u 16V",
+"fp": "Capacitor_SMD:C_1206_3216Metric",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "GRM31CZ71C226ME15L",
+"Manufacturer": "Murata",
+"Dielectric": "X7R",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1203": {
+"value": "47n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB473",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1204": {
+"value": "22u 16V",
+"fp": "Capacitor_SMD:C_1206_3216Metric",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "GRM31CZ71C226ME15L",
+"Manufacturer": "Murata",
+"Dielectric": "X7R",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1205": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1206": {
+"value": "10n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB103",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"D1201": {
+"value": "SS14-E3/61T",
+"fp": "Diode_SMD:D_SMA",
+"sheet": "/12. LED OUTPUT/",
+"desc": "1 A 40 V Schottky: catches the cable's negative spike",
+"lib": "SS14",
+"props": {
+"MPN": "SS14-E3/61T",
+"Manufacturer": "Vishay",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "diode Schottky",
+"ki_fp_filters": "D*SMA*"
+}
+},
+"R1201": {
+"value": "787R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-07787RL",
+"Manufacturer": "Yageo",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1203": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1204": {
+"value": "100R",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-07100RL",
+"Manufacturer": "Yageo",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1205": {
+"value": "100k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0603100KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"U1201": {
+"value": "TPS259530DSGR",
+"fp": "bms:TI_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "TPS259530",
+"props": {
+"MPN": "TPS259530DSGR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch"
+}
+},
+"U1202": {
+"value": "SN74LV1T34DBVR",
+"fp": "Package_TO_SOT_SMD:SOT-23-5",
+"sheet": "/12. LED OUTPUT/",
+"desc": "",
+"lib": "SN74LV1T34DBV",
+"props": {
+"MPN": "SN74LV1T34DBVR",
+"Manufacturer": "Texas Instruments",
+"Sheetname": "12. LED OUTPUT",
+"Sheetfile": "s12_led_output.kicad_sch",
+"ki_keywords": "single buffer level shift",
+"ki_fp_filters": "SOT?23*"
+}
+},
+"C1301": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1302": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1303": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"C1305": {
+"value": "100n 50V",
+"fp": "bms:C_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "C",
+"props": {
+"MPN": "CC0603KRX7R9BB104",
+"Manufacturer": "Yageo",
+"Dielectric": "X7R",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "cap capacitor",
+"ki_fp_filters": "C_*"
+}
+},
+"R1301": {
+"value": "33k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0733KL",
+"Manufacturer": "Yageo",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1303": {
+"value": "33k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0733KL",
+"Manufacturer": "Yageo",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1304": {
+"value": "10k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0710KL",
+"Manufacturer": "Yageo",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1305": {
+"value": "33k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0733KL",
+"Manufacturer": "Yageo",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1306": {
+"value": "10k",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0603FR-0710KL",
+"Manufacturer": "Yageo",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1309": {
+"value": "2.2M",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0805FR-072M2L",
+"Manufacturer": "Yageo",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1310": {
+"value": "2.2M",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "RC0805FR-072M2L",
+"Manufacturer": "Yageo",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1311": {
+"value": "1.8M",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW08051M80FKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"R1312": {
+"value": "200k",
+"fp": "bms:R_0805_2012Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "",
+"lib": "R",
+"props": {
+"MPN": "CRCW0805200KFKEA",
+"Manufacturer": "Vishay Dale",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "R res resistor",
+"ki_fp_filters": "R_*"
+}
+},
+"SG1301": {
+"value": "0.3mm gap",
+"fp": "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "copper spark gap (two bare pads, 0.3 mm); no part, never bridge",
+"lib": "SparkGap",
+"props": {
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"exclude_from_bom": "",
+"ki_keywords": "spark gap ESD electrostatic suppression",
+"ki_fp_filters": "SG*"
+}
+},
+"TH1301": {
+"value": "NCU18XH103F6SRB",
+"fp": "bms:R_0603_1608Metric_NoBody",
+"sheet": "/13. ANALOG SENSE/",
+"desc": "NTC 10 k 1 %, B25/85 3434 K",
+"lib": "Thermistor_NTC",
+"props": {
+"MPN": "NCU18XH103F6SRB",
+"Manufacturer": "Murata",
+"Sheetname": "13. ANALOG SENSE",
+"Sheetfile": "s13_analog_sense.kicad_sch",
+"ki_keywords": "thermistor NTC resistor sensor RTD",
+"ki_fp_filters": "R_* RV_*"
+}
+}
+},
+"nets": {
+"+3V3": [
+[
+"C311",
+"1",
+""
+],
+[
+"C501",
+"1",
+""
+],
+[
+"C502",
+"1",
+""
+],
+[
+"C701",
+"1",
+""
+],
+[
+"R1301",
+"1",
+""
+],
+[
+"R1303",
+"1",
+""
+],
+[
+"R1305",
+"1",
+""
+],
+[
+"R416",
+"1",
+""
+],
+[
+"R419",
+"1",
+""
+],
+[
+"R503",
+"1",
+""
+],
+[
+"TP303",
+"1",
+"1_1"
+],
+[
+"U303",
+"2",
+"VO_2"
+],
+[
+"U501",
+"2",
+"3V3_2"
+],
+[
+"U701",
+"1",
+"V_{CCA}_1"
+],
+[
+"U701",
+"8",
+"OE_8"
+]
+],
+"+5V": [
+[
+"C1001",
+"1",
+""
+],
+[
+"C1201",
+"1",
+""
+],
+[
+"C1202",
+"1",
+""
+],
+[
+"C305",
+"1",
+""
+],
+[
+"C306",
+"1",
+""
+],
+[
+"C702",
+"1",
+""
+],
+[
+"C801",
+"1",
+""
+],
+[
+"D302",
+"2",
+"A_2"
+],
+[
+"J202",
+"1",
+"Pin_1_1"
+],
+[
+"K1101",
+"1",
+""
+],
+[
+"K1101",
+"6",
+""
+],
+[
+"L301",
+"2",
+"2_2"
+],
+[
+"R302",
+"1",
+""
+],
+[
+"TP302",
+"1",
+"1_1"
+],
+[
+"U1001",
+"5",
+"VCC_5"
+],
+[
+"U1201",
+"3",
+"IN_3"
+],
+[
+"U1201",
+"4",
+"IN_4"
+],
+[
+"U701",
+"14",
+"V_{CCB}_14"
+],
+[
+"U801",
+"5",
+"VCC_5"
+]
+],
+"+BATT": [
+[
+"C301",
+"1",
+""
+],
+[
+"C302",
+"1",
+""
+],
+[
+"C303",
+"1",
+""
+],
+[
+"C901",
+"1",
+""
+],
+[
+"D301",
+"1",
+"K_1"
+],
+[
+"D401",
+"1",
+"A_1"
+],
+[
+"D402",
+"1",
+"A_1"
+],
+[
+"F201",
+"2",
+""
+],
+[
+"J204",
+"1",
+"Pin_1_1"
+],
+[
+"J206",
+"1",
+"Pin_1_1"
+],
+[
+"Q901",
+"2",
+"S_2"
+],
+[
+"R1309",
+"1",
+""
+],
+[
+"R901",
+"1",
+""
+],
+[
+"TP301",
+"1",
+"1_1"
+],
+[
+"U301",
+"3",
+"VIN_3"
+]
+],
+"/3. POWER/V_LDO": [
+[
+"C310",
+"1",
+""
+],
+[
+"D302",
+"1",
+"K_1"
+],
+[
+"D303",
+"1",
+"K_1"
+],
+[
+"U303",
+"3",
+"VI_3"
+]
+],
+"/4. CELL MONITOR/BREG": [
+[
+"Q401",
+"1",
+"B_1"
+],
+[
+"R411",
+"1",
+""
+],
+[
+"U401",
+"37",
+"BREG_37"
+]
+],
+"/4. CELL MONITOR/DFETOFF": [
+[
+"C414",
+"1",
+""
+],
+[
+"R414",
+"2",
+""
+],
+[
+"U401",
+"30",
+"DFETOFF/BOTHOFF_30"
+]
+],
+"/4. CELL MONITOR/REGIN": [
+[
+"C411",
+"1",
+""
+],
+[
+"Q401",
+"3",
+"E_3"
+],
+[
+"TP404",
+"1",
+"1_1"
+],
+[
+"U401",
+"36",
+"REGIN_36"
+]
+],
+"/4. CELL MONITOR/TS1": [
+[
+"C412",
+"1",
+""
+],
+[
+"R412",
+"2",
+""
+],
+[
+"U401",
+"21",
+"TS1_21"
+]
+],
+"/4. CELL MONITOR/TS2_WAKE": [
+[
+"D404",
+"3",
+"K_3"
+],
+[
+"R418",
+"2",
+""
+],
+[
+"U401",
+"22",
+"TS2/WAKE_22"
+]
+],
+"/4. CELL MONITOR/TS3": [
+[
+"C413",
+"1",
+""
+],
+[
+"R413",
+"2",
+""
+],
+[
+"U401",
+"23",
+"TS3_23"
+]
+],
+"/5. MCU/BQ_ALERT_U": [
+[
+"R512",
+"1",
+""
+],
+[
+"U501",
+"18",
+"IO10_18"
+]
+],
+"/5. MCU/BQ_CS_U": [
+[
+"R510",
+"1",
+""
+],
+[
+"U501",
+"11",
+"IO18_11"
+]
+],
+"/5. MCU/BQ_MISO_U": [
+[
+"R513",
+"1",
+""
+],
+[
+"U501",
+"19",
+"IO11_19"
+]
+],
+"/5. MCU/BQ_MOSI_U": [
+[
+"R509",
+"1",
+""
+],
+[
+"U501",
+"10",
+"IO17_10"
+]
+],
+"/5. MCU/BQ_RST_SHUT_U": [
+[
+"R511",
+"1",
+""
+],
+[
+"U501",
+"9",
+"IO16_9"
+]
+],
+"/5. MCU/BQ_SCLK_U": [
+[
+"R508",
+"1",
+""
+],
+[
+"U501",
+"8",
+"IO15_8"
+]
+],
+"/5. MCU/EN": [
+[
+"C503",
+"1",
+""
+],
+[
+"R503",
+"2",
+""
+],
+[
+"TP501",
+"1",
+"1_1"
+],
+[
+"U501",
+"3",
+"EN_3"
+]
+],
+"/5. MCU/IO0": [
+[
+"TP502",
+"1",
+"1_1"
+],
+[
+"U501",
+"27",
+"IO0_27"
+]
+],
+"/6. USB-C/USB_CONN_D_N": [
+[
+"J601",
+"A7",
+"D-_A7"
+],
+[
+"J601",
+"B7",
+"D-_B7"
+],
+[
+"U601",
+"3",
+"I/O2_3"
+]
+],
+"/6. USB-C/USB_CONN_D_P": [
+[
+"J601",
+"A6",
+"D+_A6"
+],
+[
+"J601",
+"B6",
+"D+_B6"
+],
+[
+"U601",
+"1",
+"I/O1_1"
+]
+],
+"/6. USB-C/USB_ESD_D_N": [
+[
+"R603",
+"1",
+""
+],
+[
+"U601",
+"4",
+"I/O2_4"
+]
+],
+"/6. USB-C/USB_ESD_D_P": [
+[
+"R604",
+"1",
+""
+],
+[
+"U601",
+"6",
+"I/O1_6"
+]
+],
+"/8. CONTACTOR/GV14_MID": [
+[
+"D801",
+"1",
+"A_1"
+],
+[
+"Q801",
+"1",
+"S_1"
+],
+[
+"Q801",
+"2",
+"S_2"
+],
+[
+"Q801",
+"3",
+"S_3"
+],
+[
+"Q802",
+"5",
+"D_5"
+],
+[
+"Q802",
+"6",
+"D_6"
+],
+[
+"Q802",
+"7",
+"D_7"
+],
+[
+"Q802",
+"8",
+"D_8"
+]
+],
+"/9. PRECHARGE/PRE_MID": [
+[
+"C902",
+"1",
+""
+],
+[
+"Q901",
+"3",
+"D_3"
+],
+[
+"Q902",
+"2",
+"S_2"
+],
+[
+"R905",
+"1",
+""
+]
+],
+"/10. CHARGER RELAY/CHG_MID": [
+[
+"D1001",
+"1",
+"A_1"
+],
+[
+"Q1001",
+"2",
+"S_2"
+],
+[
+"Q1002",
+"3",
+"D_3"
+]
+],
+"/AC_SENSE": [
+[
+"J206",
+"5",
+"Pin_5_5"
+],
+[
+"R1006",
+"1",
+""
+]
+],
+"/AC_SENSE_ADC": [
+[
+"C1003",
+"1",
+""
+],
+[
+"R1007",
+"2",
+""
+],
+[
+"R1008",
+"1",
+""
+],
+[
+"U501",
+"17",
+"IO9_17"
+]
+],
+"/BOARD_NTC_ADC": [
+[
+"C1301",
+"1",
+""
+],
+[
+"R1301",
+"2",
+""
+],
+[
+"TH1301",
+"1",
+""
+],
+[
+"U501",
+"12",
+"IO8_12"
+]
+],
+"/BQ_ALERT": [
+[
+"R512",
+"2",
+""
+],
+[
+"U401",
+"25",
+"HDQ_IO/ALERT_25"
+]
+],
+"/BQ_CS": [
+[
+"R416",
+"2",
+""
+],
+[
+"R510",
+"2",
+""
+],
+[
+"U401",
+"29",
+"CFETOFF/SPI_CS_29"
+]
+],
+"/BQ_DCHG": [
+[
+"R1003",
+"1",
+""
+],
+[
+"U1002",
+"2",
+"A_2"
+],
+[
+"U401",
+"31",
+"DCHG_31"
+]
+],
+"/BQ_DDSG": [
+[
+"R804",
+"1",
+""
+],
+[
+"U401",
+"32",
+"DDSG_32"
+],
+[
+"U802",
+"2",
+"A_2"
+]
+],
+"/BQ_MISO": [
+[
+"R415",
+"1",
+""
+],
+[
+"R513",
+"2",
+""
+],
+[
+"U401",
+"27",
+"SDA/SPI_MISO_27"
+]
+],
+"/BQ_MOSI": [
+[
+"R509",
+"2",
+""
+],
+[
+"U401",
+"28",
+"HDQ_IO/SPI_MOSI_28"
+]
+],
+"/BQ_REG1": [
+[
+"C409",
+"1",
+""
+],
+[
+"R307",
+"1",
+""
+],
+[
+"TP403",
+"1",
+"1_1"
+],
+[
+"U401",
+"35",
+"REG1_35"
+]
+],
+"/BQ_REG2": [
+[
+"C1002",
+"1",
+""
+],
+[
+"C415",
+"1",
+""
+],
+[
+"C802",
+"1",
+""
+],
+[
+"U1002",
+"5",
+"VCC_5"
+],
+[
+"U401",
+"34",
+"REG2_34"
+],
+[
+"U802",
+"5",
+"VCC_5"
+]
+],
+"/BQ_RST_SHUT": [
+[
+"R409",
+"1",
+""
+],
+[
+"R511",
+"2",
+""
+],
+[
+"U401",
+"33",
+"RST_SHUT_33"
+]
+],
+"/BQ_SCLK": [
+[
+"R508",
+"2",
+""
+],
+[
+"U401",
+"26",
+"SCL/SPI_CLK_26"
+]
+],
+"/BTN_IN": [
+[
+"D403",
+"1",
+"A1_1"
+],
+[
+"J208",
+"1",
+"Pin_1_1"
+],
+[
+"R418",
+"1",
+""
+]
+],
+"/BUTTON": [
+[
+"D404",
+"1",
+"A_1"
+],
+[
+"R419",
+"2",
+""
+],
+[
+"U501",
+"20",
+"IO12_20"
+]
+],
+"/CELL0_TAP": [
+[
+"J201",
+"5",
+"Pin_5_5"
+],
+[
+"R405",
+"1",
+""
+],
+[
+"R406",
+"1",
+""
+]
+],
+"/CELL1_TAP": [
+[
+"J201",
+"4",
+"Pin_4_4"
+],
+[
+"R404",
+"1",
+""
+]
+],
+"/CELL2_TAP": [
+[
+"J201",
+"3",
+"Pin_3_3"
+],
+[
+"R403",
+"1",
+""
+]
+],
+"/CELL3_TAP": [
+[
+"J201",
+"2",
+"Pin_2_2"
+],
+[
+"R402",
+"1",
+""
+]
+],
+"/CELL4_TAP": [
+[
+"J201",
+"1",
+"Pin_1_1"
+],
+[
+"R401",
+"1",
+""
+],
+[
+"TP402",
+"1",
+"1_1"
+]
+],
+"/CHASSIS": [
+[
+"H201",
+"1",
+"1_1"
+],
+[
+"R1310",
+"2",
+""
+],
+[
+"R1311",
+"1",
+""
+],
+[
+"SG1301",
+"1",
+""
+]
+],
+"/CHG_RLY_EN": [
+[
+"R1001",
+"1",
+""
+],
+[
+"U1001",
+"2",
+"A_2"
+],
+[
+"U501",
+"24",
+"IO47_24"
+]
+],
+"/CHG_RLY_X": [
+[
+"J206",
+"3",
+"Pin_3_3"
+],
+[
+"Q1001",
+"3",
+"D_3"
+],
+[
+"R1005",
+"1",
+""
+]
+],
+"/FLEX_NTC1": [
+[
+"J201",
+"7",
+"Pin_7_7"
+],
+[
+"R412",
+"1",
+""
+]
+],
+"/FLEX_NTC2": [
+[
+"J201",
+"8",
+"Pin_8_8"
+],
+[
+"R413",
+"1",
+""
+]
+],
+"/FLEX_NTC3": [
+[
+"J201",
+"9",
+"Pin_9_9"
+],
+[
+"R414",
+"1",
+""
+]
+],
+"/FLEX_NTC4": [
+[
+"J201",
+"10",
+"Pin_10_10"
+],
+[
+"R1303",
+"2",
+""
+],
+[
+"R1304",
+"1",
+""
+]
+],
+"/FLEX_NTC4_ADC": [
+[
+"C1302",
+"1",
+""
+],
+[
+"R1304",
+"2",
+""
+],
+[
+"U501",
+"6",
+"IO6_6"
+]
+],
+"/FLEX_NTC5": [
+[
+"J201",
+"11",
+"Pin_11_11"
+],
+[
+"R1305",
+"2",
+""
+],
+[
+"R1306",
+"1",
+""
+]
+],
+"/FLEX_NTC5_ADC": [
+[
+"C1303",
+"1",
+""
+],
+[
+"R1306",
+"2",
+""
+],
+[
+"U501",
+"7",
+"IO7_7"
+]
+],
+"/GV14_EN": [
+[
+"R801",
+"1",
+""
+],
+[
+"U501",
+"34",
+"IO41_34"
+],
+[
+"U801",
+"2",
+"A_2"
+]
+],
+"/GV14_X2": [
+[
+"J204",
+"2",
+"Pin_2_2"
+],
+[
+"Q801",
+"5",
+"D_5"
+],
+[
+"Q801",
+"6",
+"D_6"
+],
+[
+"Q801",
+"7",
+"D_7"
+],
+[
+"Q801",
+"8",
+"D_8"
+],
+[
+"R807",
+"1",
+""
+]
+],
+"/IMD_ADC": [
+[
+"C1305",
+"1",
+""
+],
+[
+"R1311",
+"2",
+""
+],
+[
+"R1312",
+"1",
+""
+],
+[
+"U501",
+"39",
+"IO1_39"
+]
+],
+"/INV_CN301_A": [
+[
+"J207",
+"1",
+"Pin_1_1"
+],
+[
+"K1101",
+"4",
+""
+]
+],
+"/INV_CN301_B": [
+[
+"J207",
+"2",
+"Pin_2_2"
+],
+[
+"K1101",
+"5",
+""
+]
+],
+"/INV_RESET": [
+[
+"Q1102",
+"1",
+"G_1"
+],
+[
+"U501",
+"25",
+"IO48_25"
+]
+],
+"/INV_SET": [
+[
+"Q1101",
+"1",
+"G_1"
+],
+[
+"U501",
+"23",
+"IO21_23"
+]
+],
+"/INV_STATE": [
+[
+"K1101",
+"8",
+""
+],
+[
+"U501",
+"21",
+"IO13_21"
+]
+],
+"/LED_5V_SW": [
+[
+"C1204",
+"1",
+""
+],
+[
+"C1205",
+"1",
+""
+],
+[
+"D1201",
+"1",
+"K_1"
+],
+[
+"J205",
+"1",
+"Pin_1_1"
+],
+[
+"U1201",
+"5",
+"OUT_5"
+],
+[
+"U1202",
+"5",
+"VCC_5"
+]
+],
+"/LED_DATA": [
+[
+"R1203",
+"1",
+""
+],
+[
+"U1202",
+"2",
+"A_2"
+],
+[
+"U501",
+"37",
+"TXD0_37"
+]
+],
+"/LED_DATA_5V": [
+[
+"J205",
+"2",
+"Pin_2_2"
+],
+[
+"R1204",
+"2",
+""
+]
+],
+"/LED_EN": [
+[
+"R502",
+"1",
+""
+],
+[
+"U1201",
+"2",
+"EN/UVLO_2"
+],
+[
+"U501",
+"26",
+"IO45_26"
+]
+],
+"/LED_FLT": [
+[
+"U1201",
+"6",
+"~{FLT}_6"
+],
+[
+"U501",
+"32",
+"IO39_32"
+]
+],
+"/LED_IMON": [
+[
+"C1206",
+"1",
+""
+],
+[
+"R1205",
+"2",
+""
+],
+[
+"U501",
+"5",
+"IO5_5"
+]
+],
+"/LOAD_P": [
+[
+"D902",
+"1",
+"K_1"
+],
+[
+"F202",
+"2",
+""
+],
+[
+"R408",
+"1",
+""
+],
+[
+"R911",
+"2",
+""
+],
+[
+"TP901",
+"1",
+"1_1"
+]
+],
+"/PRE_EN1": [
+[
+"R903",
+"1",
+""
+],
+[
+"U501",
+"16",
+"IO46_16"
+]
+],
+"/PRE_PUMP": [
+[
+"R909",
+"1",
+""
+],
+[
+"U501",
+"36",
+"RXD0_36"
+]
+],
+"/SH_MISO": [
+[
+"U501",
+"28",
+"IO35_28"
+],
+[
+"U701",
+"5",
+"A4Y_5"
+]
+],
+"/SH_MISO_5V": [
+[
+"J202",
+"3",
+"Pin_3_3"
+],
+[
+"R706",
+"2",
+""
+]
+],
+"/SH_MOSI": [
+[
+"U501",
+"29",
+"IO36_29"
+],
+[
+"U701",
+"4",
+"A3_4"
+]
+],
+"/SH_MOSI_5V": [
+[
+"J202",
+"7",
+"Pin_7_7"
+],
+[
+"R705",
+"2",
+""
+]
+],
+"/SH_NSS": [
+[
+"U501",
+"31",
+"IO38_31"
+],
+[
+"U701",
+"2",
+"A1_2"
+]
+],
+"/SH_NSS_5V": [
+[
+"J202",
+"6",
+"Pin_6_6"
+],
+[
+"R703",
+"2",
+""
+]
+],
+"/SH_OC": [
+[
+"R707",
+"2",
+""
+],
+[
+"R708",
+"1",
+""
+],
+[
+"U501",
+"22",
+"IO14_22"
+]
+],
+"/SH_OC_5V": [
+[
+"J202",
+"8",
+"Pin_8_8"
+],
+[
+"R707",
+"1",
+""
+]
+],
+"/SH_SCK": [
+[
+"U501",
+"30",
+"IO37_30"
+],
+[
+"U701",
+"3",
+"A2_3"
+]
+],
+"/SH_SCK_5V": [
+[
+"J202",
+"4",
+"Pin_4_4"
+],
+[
+"R704",
+"2",
+""
+]
+],
+"/SNS_GV14": [
+[
+"Q803",
+"3",
+"D_3"
+],
+[
+"U501",
+"4",
+"IO4_4"
+]
+],
+"/SNS_RLY": [
+[
+"Q1003",
+"3",
+"D_3"
+],
+[
+"U501",
+"38",
+"IO2_38"
+]
+],
+"/USB_D_N": [
+[
+"R603",
+"2",
+""
+],
+[
+"U501",
+"13",
+"USB_D-_13"
+]
+],
+"/USB_D_P": [
+[
+"R604",
+"2",
+""
+],
+[
+"U501",
+"14",
+"USB_D+_14"
+]
+],
+"GND": [
+[
+"C1001",
+"2",
+""
+],
+[
+"C1002",
+"2",
+""
+],
+[
+"C1003",
+"2",
+""
+],
+[
+"C1201",
+"2",
+""
+],
+[
+"C1202",
+"2",
+""
+],
+[
+"C1203",
+"2",
+""
+],
+[
+"C1204",
+"2",
+""
+],
+[
+"C1205",
+"2",
+""
+],
+[
+"C1206",
+"2",
+""
+],
+[
+"C1301",
+"2",
+""
+],
+[
+"C1302",
+"2",
+""
+],
+[
+"C1303",
+"2",
+""
+],
+[
+"C1305",
+"2",
+""
+],
+[
+"C301",
+"2",
+""
+],
+[
+"C302",
+"2",
+""
+],
+[
+"C303",
+"2",
+""
+],
+[
+"C305",
+"2",
+""
+],
+[
+"C306",
+"2",
+""
+],
+[
+"C307",
+"2",
+""
+],
+[
+"C308",
+"2",
+""
+],
+[
+"C310",
+"2",
+""
+],
+[
+"C311",
+"2",
+""
+],
+[
+"C404",
+"2",
+""
+],
+[
+"C405",
+"2",
+""
+],
+[
+"C406",
+"2",
+""
+],
+[
+"C407",
+"2",
+""
+],
+[
+"C408",
+"2",
+""
+],
+[
+"C409",
+"2",
+""
+],
+[
+"C410",
+"2",
+""
+],
+[
+"C411",
+"2",
+""
+],
+[
+"C412",
+"2",
+""
+],
+[
+"C413",
+"2",
+""
+],
+[
+"C414",
+"2",
+""
+],
+[
+"C415",
+"2",
+""
+],
+[
+"C501",
+"2",
+""
+],
+[
+"C502",
+"2",
+""
+],
+[
+"C503",
+"2",
+""
+],
+[
+"C603",
+"2",
+""
+],
+[
+"C701",
+"2",
+""
+],
+[
+"C702",
+"2",
+""
+],
+[
+"C801",
+"2",
+""
+],
+[
+"C802",
+"2",
+""
+],
+[
+"C904",
+"2",
+""
+],
+[
+"D1002",
+"2",
+"A_2"
+],
+[
+"D1201",
+"2",
+"A_2"
+],
+[
+"D301",
+"2",
+"A_2"
+],
+[
+"D403",
+"2",
+"A2_2"
+],
+[
+"D802",
+"2",
+"A_2"
+],
+[
+"D901",
+"1",
+"A_1"
+],
+[
+"D902",
+"2",
+"A_2"
+],
+[
+"J201",
+"12",
+"Pin_12_12"
+],
+[
+"J201",
+"6",
+"Pin_6_6"
+],
+[
+"J201",
+"MP",
+"MountPin_MP"
+],
+[
+"J202",
+"5",
+"Pin_5_5"
+],
+[
+"J203",
+"6",
+"Pin_6_6"
+],
+[
+"J205",
+"3",
+"Pin_3_3"
+],
+[
+"J205",
+"4",
+"Pin_4_4"
+],
+[
+"J208",
+"2",
+"Pin_2_2"
+],
+[
+"J601",
+"A1",
+"GND_A1"
+],
+[
+"J601",
+"A12",
+"GND_A12"
+],
+[
+"J601",
+"B1",
+"GND_B1"
+],
+[
+"J601",
+"B12",
+"GND_B12"
+],
+[
+"J601",
+"SH",
+"SHIELD_SH"
+],
+[
+"K1101",
+"9",
+""
+],
+[
+"Q1002",
+"2",
+"S_2"
+],
+[
+"Q1003",
+"2",
+"S_2"
+],
+[
+"Q1101",
+"2",
+"S_2"
+],
+[
+"Q1102",
+"2",
+"S_2"
+],
+[
+"Q802",
+"1",
+"S_1"
+],
+[
+"Q802",
+"2",
+"S_2"
+],
+[
+"Q802",
+"3",
+"S_3"
+],
+[
+"Q803",
+"2",
+"S_2"
+],
+[
+"Q903",
+"2",
+"E_2"
+],
+[
+"Q904",
+"2",
+"E_2"
+],
+[
+"R1001",
+"2",
+""
+],
+[
+"R1003",
+"2",
+""
+],
+[
+"R1008",
+"2",
+""
+],
+[
+"R1201",
+"2",
+""
+],
+[
+"R1203",
+"2",
+""
+],
+[
+"R1312",
+"2",
+""
+],
+[
+"R301",
+"2",
+""
+],
+[
+"R303",
+"2",
+""
+],
+[
+"R406",
+"2",
+""
+],
+[
+"R409",
+"2",
+""
+],
+[
+"R411",
+"2",
+""
+],
+[
+"R415",
+"2",
+""
+],
+[
+"R502",
+"2",
+""
+],
+[
+"R601",
+"2",
+""
+],
+[
+"R602",
+"2",
+""
+],
+[
+"R708",
+"2",
+""
+],
+[
+"R801",
+"2",
+""
+],
+[
+"R803",
+"2",
+""
+],
+[
+"R804",
+"2",
+""
+],
+[
+"R806",
+"2",
+""
+],
+[
+"R904",
+"2",
+""
+],
+[
+"R908",
+"2",
+""
+],
+[
+"R910",
+"2",
+""
+],
+[
+"SG1301",
+"2",
+""
+],
+[
+"TH1301",
+"2",
+""
+],
+[
+"TP304",
+"1",
+"1_1"
+],
+[
+"TP503",
+"1",
+"1_1"
+],
+[
+"U1001",
+"3",
+"GND_3"
+],
+[
+"U1002",
+"3",
+"GND_3"
+],
+[
+"U1201",
+"8",
+"GND_8"
+],
+[
+"U1201",
+"9",
+"GND_9"
+],
+[
+"U1202",
+"3",
+"GND_3"
+],
+[
+"U301",
+"1",
+"RT_1"
+],
+[
+"U301",
+"4",
+"GND_4"
+],
+[
+"U303",
+"1",
+"GND_1"
+],
+[
+"U401",
+"17",
+"VSS_17"
+],
+[
+"U401",
+"18",
+"SRP_18"
+],
+[
+"U401",
+"20",
+"SRN_20"
+],
+[
+"U401",
+"38",
+"FUSE_38"
+],
+[
+"U401",
+"41",
+"LD_41"
+],
+[
+"U501",
+"1",
+"GND_1"
+],
+[
+"U501",
+"40",
+"GND_40"
+],
+[
+"U501",
+"41",
+"GND_41"
+],
+[
+"U601",
+"2",
+"GND_2"
+],
+[
+"U701",
+"7",
+"GND_7"
+],
+[
+"U801",
+"3",
+"GND_3"
+],
+[
+"U802",
+"3",
+"GND_3"
+]
+],
+"Net-(C308-Pad1)": [
+[
+"C308",
+"1",
+""
+],
+[
+"R306",
+"2",
+""
+]
+],
+"Net-(C903-Pad1)": [
+[
+"C903",
+"1",
+""
+],
+[
+"R909",
+"2",
+""
+]
+],
+"Net-(D401-K)": [
+[
+"D401",
+"3",
+"K_3"
+],
+[
+"R407",
+"1",
+""
+]
+],
+"Net-(D402-K)": [
+[
+"D402",
+"3",
+"K_3"
+],
+[
+"R410",
+"1",
+""
+]
+],
+"Net-(D801-K)": [
+[
+"D801",
+"3",
+"K_3"
+],
+[
+"Q801",
+"4",
+"G_4"
+],
+[
+"R802",
+"2",
+""
+],
+[
+"R803",
+"1",
+""
+]
+],
+"Net-(D802-K)": [
+[
+"D802",
+"1",
+"K_1"
+],
+[
+"Q803",
+"1",
+"G_1"
+],
+[
+"R807",
+"2",
+""
+]
+],
+"Net-(D901-COM)": [
+[
+"C903",
+"2",
+""
+],
+[
+"D901",
+"3",
+"COM_3"
+]
+],
+"Net-(D901-K)": [
+[
+"C904",
+"1",
+""
+],
+[
+"D901",
+"2",
+"K_2"
+],
+[
+"R907",
+"1",
+""
+],
+[
+"R910",
+"1",
+""
+]
+],
+"Net-(D1001-K)": [
+[
+"D1001",
+"3",
+"K_3"
+],
+[
+"Q1001",
+"1",
+"G_1"
+],
+[
+"R1002",
+"2",
+""
+]
+],
+"Net-(D1002-K)": [
+[
+"D1002",
+"1",
+"K_1"
+],
+[
+"Q1003",
+"1",
+"G_1"
+],
+[
+"R1005",
+"2",
+""
+]
+],
+"Net-(J203-Pin_2)": [
+[
+"F201",
+"1",
+""
+],
+[
+"J203",
+"2",
+"Pin_2_2"
+]
+],
+"Net-(J203-Pin_4)": [
+[
+"F202",
+"1",
+""
+],
+[
+"J203",
+"4",
+"Pin_4_4"
+]
+],
+"Net-(J601-CC1)": [
+[
+"J601",
+"A5",
+"CC1_A5"
+],
+[
+"R601",
+"1",
+""
+]
+],
+"Net-(J601-CC2)": [
+[
+"J601",
+"B5",
+"CC2_B5"
+],
+[
+"R602",
+"1",
+""
+]
+],
+"Net-(Q401-C)": [
+[
+"C410",
+"1",
+""
+],
+[
+"Q401",
+"2",
+"C_2"
+],
+[
+"R410",
+"2",
+""
+]
+],
+"Net-(Q802-G)": [
+[
+"Q802",
+"4",
+"G_4"
+],
+[
+"R805",
+"2",
+""
+],
+[
+"R806",
+"1",
+""
+]
+],
+"Net-(Q901-G)": [
+[
+"C901",
+"2",
+""
+],
+[
+"Q901",
+"1",
+"G_1"
+],
+[
+"R901",
+"2",
+""
+],
+[
+"R902",
+"1",
+""
+]
+],
+"Net-(Q902-D)": [
+[
+"Q902",
+"3",
+"D_3"
+],
+[
+"R911",
+"1",
+""
+]
+],
+"Net-(Q902-G)": [
+[
+"C902",
+"2",
+""
+],
+[
+"Q902",
+"1",
+"G_1"
+],
+[
+"R905",
+"2",
+""
+],
+[
+"R906",
+"1",
+""
+]
+],
+"Net-(Q903-B)": [
+[
+"Q903",
+"1",
+"B_1"
+],
+[
+"R903",
+"2",
+""
+],
+[
+"R904",
+"1",
+""
+]
+],
+"Net-(Q903-C)": [
+[
+"Q903",
+"3",
+"C_3"
+],
+[
+"R902",
+"2",
+""
+]
+],
+"Net-(Q904-B)": [
+[
+"Q904",
+"1",
+"B_1"
+],
+[
+"R907",
+"2",
+""
+],
+[
+"R908",
+"1",
+""
+]
+],
+"Net-(Q904-C)": [
+[
+"Q904",
+"3",
+"C_3"
+],
+[
+"R906",
+"2",
+""
+]
+],
+"Net-(Q1002-G)": [
+[
+"Q1002",
+"1",
+"G_1"
+],
+[
+"R1004",
+"2",
+""
+]
+],
+"Net-(Q1101-D)": [
+[
+"K1101",
+"12",
+""
+],
+[
+"Q1101",
+"3",
+"D_3"
+]
+],
+"Net-(Q1102-D)": [
+[
+"K1101",
+"7",
+""
+],
+[
+"Q1102",
+"3",
+"D_3"
+]
+],
+"Net-(R1006-Pad2)": [
+[
+"R1006",
+"2",
+""
+],
+[
+"R1007",
+"1",
+""
+]
+],
+"Net-(R1309-Pad2)": [
+[
+"R1309",
+"2",
+""
+],
+[
+"R1310",
+"1",
+""
+]
+],
+"Net-(U301-BST)": [
+[
+"C304",
+"1",
+""
+],
+[
+"U301",
+"6",
+"BST_6"
+]
+],
+"Net-(U301-EN)": [
+[
+"R301",
+"1",
+""
+],
+[
+"R307",
+"2",
+""
+],
+[
+"U301",
+"2",
+"EN_2"
+]
+],
+"Net-(U301-FB)": [
+[
+"R302",
+"2",
+""
+],
+[
+"R303",
+"1",
+""
+],
+[
+"U301",
+"8",
+"FB_8"
+]
+],
+"Net-(U301-SS)": [
+[
+"C307",
+"1",
+""
+],
+[
+"U301",
+"7",
+"SS_7"
+]
+],
+"Net-(U301-SW)": [
+[
+"C304",
+"2",
+""
+],
+[
+"L301",
+"1",
+"1_1"
+],
+[
+"U301",
+"5",
+"SW_5"
+]
+],
+"Net-(U401-BAT)": [
+[
+"C406",
+"1",
+""
+],
+[
+"C407",
+"1",
+""
+],
+[
+"R407",
+"2",
+""
+],
+[
+"TP401",
+"1",
+"1_1"
+],
+[
+"U401",
+"46",
+"CP1_46"
+],
+[
+"U401",
+"47",
+"BAT_47"
+]
+],
+"Net-(U401-PACK)": [
+[
+"R408",
+"2",
+""
+],
+[
+"U401",
+"42",
+"PACK_42"
+]
+],
+"Net-(U401-REG18)": [
+[
+"C408",
+"1",
+""
+],
+[
+"U401",
+"24",
+"REG18_24"
+]
+],
+"Net-(U401-VC0)": [
+[
+"C405",
+"1",
+""
+],
+[
+"R405",
+"2",
+""
+],
+[
+"U401",
+"16",
+"VC0_16"
+]
+],
+"Net-(U401-VC1)": [
+[
+"C403",
+"2",
+""
+],
+[
+"C404",
+"1",
+""
+],
+[
+"R404",
+"2",
+""
+],
+[
+"U401",
+"15",
+"VC1_15"
+]
+],
+"Net-(U401-VC2)": [
+[
+"C402",
+"2",
+""
+],
+[
+"C403",
+"1",
+""
+],
+[
+"R403",
+"2",
+""
+],
+[
+"U401",
+"14",
+"VC2_14"
+]
+],
+"Net-(U401-VC10)": [
+[
+"C401",
+"2",
+""
+],
+[
+"C402",
+"1",
+""
+],
+[
+"R402",
+"2",
+""
+],
+[
+"U401",
+"1",
+"VC15_1"
+],
+[
+"U401",
+"10",
+"VC6_10"
+],
+[
+"U401",
+"11",
+"VC5_11"
+],
+[
+"U401",
+"12",
+"VC4_12"
+],
+[
+"U401",
+"13",
+"VC3_13"
+],
+[
+"U401",
+"2",
+"VC14_2"
+],
+[
+"U401",
+"3",
+"VC13_3"
+],
+[
+"U401",
+"4",
+"VC12_4"
+],
+[
+"U401",
+"5",
+"VC11_5"
+],
+[
+"U401",
+"6",
+"VC10_6"
+],
+[
+"U401",
+"7",
+"VC9_7"
+],
+[
+"U401",
+"8",
+"VC8_8"
+],
+[
+"U401",
+"9",
+"VC7_9"
+]
+],
+"Net-(U401-VC16)": [
+[
+"C401",
+"1",
+""
+],
+[
+"R401",
+"2",
+""
+],
+[
+"U401",
+"48",
+"VC16_48"
+]
+],
+"Net-(U701-B1Y)": [
+[
+"R703",
+"1",
+""
+],
+[
+"U701",
+"13",
+"B1Y_13"
+]
+],
+"Net-(U701-B2Y)": [
+[
+"R704",
+"1",
+""
+],
+[
+"U701",
+"12",
+"B2Y_12"
+]
+],
+"Net-(U701-B3Y)": [
+[
+"R705",
+"1",
+""
+],
+[
+"U701",
+"11",
+"B3Y_11"
+]
+],
+"Net-(U701-B4)": [
+[
+"R706",
+"1",
+""
+],
+[
+"U701",
+"10",
+"B4_10"
+]
+],
+"Net-(U801-Y)": [
+[
+"R802",
+"1",
+""
+],
+[
+"U801",
+"4",
+"Y_4"
+]
+],
+"Net-(U802-Y)": [
+[
+"R805",
+"1",
+""
+],
+[
+"U802",
+"4",
+"Y_4"
+]
+],
+"Net-(U1001-Y)": [
+[
+"R1002",
+"1",
+""
+],
+[
+"U1001",
+"4",
+"Y_4"
+]
+],
+"Net-(U1002-Y)": [
+[
+"R1004",
+"1",
+""
+],
+[
+"U1002",
+"4",
+"Y_4"
+]
+],
+"Net-(U1201-ILM)": [
+[
+"R1201",
+"1",
+""
+],
+[
+"R1205",
+"1",
+""
+],
+[
+"U1201",
+"7",
+"ILM_7"
+]
+],
+"Net-(U1201-dVdt)": [
+[
+"C1203",
+"1",
+""
+],
+[
+"U1201",
+"1",
+"dVdt_1"
+]
+],
+"Net-(U1202-Y)": [
+[
+"R1204",
+"1",
+""
+],
+[
+"U1202",
+"4",
+"Y_4"
+]
+],
+"VBUS": [
+[
+"C603",
+"1",
+""
+],
+[
+"D303",
+"2",
+"A_2"
+],
+[
+"J601",
+"A4",
+"VBUS_A4"
+],
+[
+"J601",
+"A9",
+"VBUS_A9"
+],
+[
+"J601",
+"B4",
+"VBUS_B4"
+],
+[
+"J601",
+"B9",
+"VBUS_B9"
+],
+[
+"R306",
+"1",
+""
+],
+[
+"U601",
+"5",
+"VBUS_5"
+]
+],
+"unconnected-(D401-NC-Pad2)": [
+[
+"D401",
+"2",
+"NC_2"
+]
+],
+"unconnected-(D402-NC-Pad2)": [
+[
+"D402",
+"2",
+"NC_2"
+]
+],
+"unconnected-(D404-NC-Pad2)": [
+[
+"D404",
+"2",
+"NC_2"
+]
+],
+"unconnected-(D801-NC-Pad2)": [
+[
+"D801",
+"2",
+"NC_2"
+]
+],
+"unconnected-(D1001-NC-Pad2)": [
+[
+"D1001",
+"2",
+"NC_2"
+]
+],
+"unconnected-(J202-Pin_2-Pad2)": [
+[
+"J202",
+"2",
+"Pin_2_2"
+]
+],
+"unconnected-(J203-Pin_1-Pad1)": [
+[
+"J203",
+"1",
+"Pin_1_1"
+]
+],
+"unconnected-(J203-Pin_3-Pad3)": [
+[
+"J203",
+"3",
+"Pin_3_3"
+]
+],
+"unconnected-(J203-Pin_5-Pad5)": [
+[
+"J203",
+"5",
+"Pin_5_5"
+]
+],
+"unconnected-(J206-Pin_2-Pad2)": [
+[
+"J206",
+"2",
+"Pin_2_2"
+]
+],
+"unconnected-(J206-Pin_4-Pad4)": [
+[
+"J206",
+"4",
+"Pin_4_4"
+]
+],
+"unconnected-(J206-Pin_6-Pad6)": [
+[
+"J206",
+"6",
+"Pin_6_6"
+]
+],
+"unconnected-(J601-SBU1-PadA8)": [
+[
+"J601",
+"A8",
+"SBU1_A8"
+]
+],
+"unconnected-(J601-SBU2-PadB8)": [
+[
+"J601",
+"B8",
+"SBU2_B8"
+]
+],
+"unconnected-(K1101-Pad3)": [
+[
+"K1101",
+"3",
+""
+]
+],
+"unconnected-(K1101-Pad10)": [
+[
+"K1101",
+"10",
+""
+]
+],
+"unconnected-(U401-CHG-Pad45)": [
+[
+"U401",
+"45",
+"CHG_45"
+]
+],
+"unconnected-(U401-DSG-Pad43)": [
+[
+"U401",
+"43",
+"DSG_43"
+]
+],
+"unconnected-(U401-NC-Pad19)": [
+[
+"U401",
+"19",
+"NC_19"
+]
+],
+"unconnected-(U401-NC-Pad44)": [
+[
+"U401",
+"44",
+"NC_44"
+]
+],
+"unconnected-(U401-PCHG-Pad40)": [
+[
+"U401",
+"40",
+"PCHG_40"
+]
+],
+"unconnected-(U401-PDSG-Pad39)": [
+[
+"U401",
+"39",
+"PDSG_39"
+]
+],
+"unconnected-(U501-IO3-Pad15)": [
+[
+"U501",
+"15",
+"IO3_15"
+]
+],
+"unconnected-(U501-IO40-Pad33)": [
+[
+"U501",
+"33",
+"IO40_33"
+]
+],
+"unconnected-(U501-IO42-Pad35)": [
+[
+"U501",
+"35",
+"IO42_35"
+]
+],
+"unconnected-(U701-NC-Pad6)": [
+[
+"U701",
+"6",
+"NC_6"
+]
+],
+"unconnected-(U701-NC-Pad9)": [
+[
+"U701",
+"9",
+"NC_9"
+]
+],
+"unconnected-(U801-NC-Pad1)": [
+[
+"U801",
+"1",
+"NC_1"
+]
+],
+"unconnected-(U802-NC-Pad1)": [
+[
+"U802",
+"1",
+"NC_1"
+]
+],
+"unconnected-(U1001-NC-Pad1)": [
+[
+"U1001",
+"1",
+"NC_1"
+]
+],
+"unconnected-(U1002-NC-Pad1)": [
+[
+"U1002",
+"1",
+"NC_1"
+]
+],
+"unconnected-(U1202-NC-Pad1)": [
+[
+"U1202",
+"1",
+"NC_1"
+]
+]
+}
+}
