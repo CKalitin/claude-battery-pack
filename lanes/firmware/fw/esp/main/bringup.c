@@ -1,6 +1,9 @@
 /* Bring-up console (CONFIG_BMS_BRINGUP; spec ../../spec/bringup-fw.md; steps from pcb's bringup.md). NOT RUN ON HARDWARE.
    Every output, REG2 and OTP command asks ../selftest/st_bringup.c first; bu_tick runs every 10 ms and is the only thing that keeps an output on.
    No Wi-Fi in this build. A FAIL in a "stop" step (7, 14) halts every gated command until reset. */
+#include "st_cal.h"
+void cal_nvs_load(cal_blob_t *c); bool cal_nvs_save(const cal_blob_t *c);
+static cal_blob_t s_cal;
 #include "sdkconfig.h"
 #if CONFIG_BMS_BRINGUP
 #include <stdio.h>
@@ -146,7 +149,13 @@ static void cmd(const bu_line_t *l) {
                      s_h.inv_command(s_h.ctx, true); vTaskDelay(pdMS_TO_TICKS(50));   /* pcb: one RESET first, the relay may arrive flipped by shipping */
                      for (int i = 0; i < l->n; i++) { const bool on = !(i & 1);   /* on = RESET = inverter on = INV_STATE high; off = SET = remote off = INV_STATE low; IN_INV_STATE bit set = pin low */ s_h.inv_command(s_h.ctx, on); vTaskDelay(pdMS_TO_TICKS(20)); if (!!(hal_bu_inputs() & IN_INV_STATE) != !on) bad++; }
                      s_h.inv_command(s_h.ctx, false); printf("inverter remote: %d pulses, %d mismatches %s\n", l->n, bad, bad ? "FAIL" : "PASS"); break; }   /* ⚠️ INV_STATE polarity: pcb */
-    case BU_C_SHUNT: for (int i = 0; i < 20; i++) { int ma = 0; bool oc = false; const bool ok = s_h.shunt(s_h.ctx, &ma, &oc); printf("  %s %d mA OC %d\n", ok ? "frame" : "no frame", ma, oc); vTaskDelay(pdMS_TO_TICKS(50)); } break;
+    case BU_C_SHUNT: for (int i = 0; i < 20; i++) { int ma = 0; bool oc = false; const bool ok = s_h.shunt(s_h.ctx, &ma, &oc); printf("  %s raw %d mA, calibrated %ld mA, OC %d\n", ok ? "frame" : "no frame", ma, (long)cal_shunt_ma(&s_cal, ma), oc);   /* raw is what cal shunt_off/shunt_gain are worked out from */ vTaskDelay(pdMS_TO_TICKS(50)); } break;
+    case BU_C_CAL_SHOW: { bool m; for (int i = 0; i < CAL_N; i++) { const int32_t v = cal_get(&s_cal, (cal_id_t)i, &m); printf("%-11s %ld %s%s\n", CAL_FIELDS[i].name, (long)v, CAL_FIELDS[i].unit, m ? "" : " (default, not measured)"); } break; }
+    case BU_C_CAL_SET: case BU_C_CAL_CLEAR: {                                /* not quick: an NVS write stalls the flash, so never while an output is on */
+        cal_blob_t t = s_cal; const bool ok = l->c == BU_C_CAL_SET ? cal_set(&t, l->name, (int32_t)l->val) : cal_clear(&t, l->name);
+        if (!ok) { printf("cal: refused (unknown name or out of range; cal show lists them)\n"); break; }
+        if (!cal_nvs_save(&t)) { printf("cal: NVS write failed, nothing changed\n"); break; }
+        s_cal = t; printf("cal: %s saved\n", l->name); break; }
     case BU_C_IMD: printf("IMD ADC %d mV (r0 not stored: no alarm in this build)\n", hal_bu_adc(0)); break;
     case BU_C_OFF: printf("BQ SHUTDOWN: the board goes dark (bringup.md step 21: measure B+ current)\n"); hal_bu_all_low(); vTaskDelay(pdMS_TO_TICKS(50)); s_h.bq_shutdown(s_h.ctx); break;
     default: break;
@@ -160,6 +169,7 @@ static void step_pre(uint32_t t0, uint32_t t) {               /* while Q901 runs
     (void)t0;                                                /* ⚠️ LOAD+ is the BQ PACK-pin reading (189 ms refresh): the step-14 verdict uses the last 100 ms sample */
 }
 void bringup_main(void) {
+    cal_nvs_load(&s_cal);
     s_h = hal_esp(); hal_bu_all_low(); bu_init(&s_b);
     usb_serial_jtag_driver_config_t uc = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT(); usb_serial_jtag_driver_install(&uc);
     printf("\nbringup console (fw/spec/bringup-fw.md), reset reason %d, OTP build %d. Commands: in adc rd bq-id bq-ram bq-st otp-check otp-write ntc test reg2 out pre led ac inv shunt imd off stop\n",

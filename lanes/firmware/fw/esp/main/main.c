@@ -8,6 +8,9 @@
 #include "st_web.h"
 #include "st_ota.h"
 #include "pc_led.h"
+#include "st_cal.h"
+void cal_nvs_load(cal_blob_t *c);
+static cal_blob_t s_cal;                                                   /* bench calibration (st_cal.h), loaded once at boot */
 #include "esp_ota_ops.h"
 #include <stdio.h>
 #include <string.h>
@@ -70,7 +73,7 @@ static bool core_active(void) { return s_core.state != PC_READY && s_core.state 
 static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     st_sample_t sm; memset(&sm, 0, sizeof sm); const bool ok = h->sample(h->ctx, &sm); int ma = 0; bool oc = false; const bool sh = h->shunt(h->ctx, &ma, &oc);
     const uint8_t in = h->inputs(h->ctx); const int ac = hal_ac_mv();
-    pc_in_t x = {.now_ms = now_ms(), .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = ma * CONFIG_BMS_SHUNT_SIGN,
+    pc_in_t x = {.now_ms = now_ms(), .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = cal_shunt_ma(&s_cal, ma) * CONFIG_BMS_SHUNT_SIGN,   /* cal: offset, gain, sign (× the Kconfig sign) */
                  .x2_low = !(in & IN_SNS_GV14), .bq_dsg_fault = s_bq_dsg, .bq_any = s_bq_any, .bq_chg_stop = s_bq_chg, .soc_pct = -1 /* no SOC estimator yet: 0.75C limit */,
                  .selftest_ok = !r->latched, .close_press = close && st_close_allowed(h, r), .off_press = off, .ac_sense = ac >= AC_PRESENT_MV,
                  .rly_driven = !(in & IN_SNS_RLY), .k1101_fitted = K1101, .loadp_bleed = LOADP_BLEED};
@@ -149,7 +152,7 @@ void app_main(void) {
 #if CONFIG_BMS_BRINGUP
     bringup_main();                                                            /* bring-up console build: never returns, no Wi-Fi, no core (fw/spec/bringup-fw.md) */
 #endif
-    static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs();
+    static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); cal_nvs_load(&s_cal);
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     st_code_t logged; boot_test(&h, &r, &logged);
 #if CONFIG_BMS_CORE_BENCH
@@ -218,7 +221,7 @@ void app_main(void) {
         const st_code_t c = st_monitor(&h, &r, k);
         if (c != E_NONE && c != logged) {
             int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc);
-            int32_t v[4] = {ma, oc, r.shunt_misses, 0};
+            int32_t v[4] = {ma, oc, r.shunt_misses, 0};                        /* raw shunt mA in the log (before calibration), so a bad cal can be seen afterwards */
             if (c == E_BQ) { if (al_ok) { v[0] = al; v[1] = ss[0]; v[2] = ss[1]; v[3] = ss[2]; } else { v[0] = -1; v[1] = v[2] = v[3] = -1; } }   /* -1 = alarm read failed */
             xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); xSemaphoreGive(s_mx); logged = c; printf("fault %s\n", st_code_name(c));
             if (c == E_BQ && al_ok) hal_bq_alarm_clear(al);                    /* BQ latch cleared after the log; firmware latch E_BQ stays until re-qualified */
