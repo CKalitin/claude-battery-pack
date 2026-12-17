@@ -1,4 +1,4 @@
-Current task: NVS calibration store (plan phase 8), starting 08:00 MST after the overnight hold; LED display done and reviewed
+Current task: NVS calibration store (plan phase 8): pure part done (st_cal), next the NVS glue and the bring-up console commands
 Blockers: none
-Next step: (lean overnight per ops, until 08:00 MST) then NVS calibration store (phase 8); bench-gated LED items
-Last result: LED review 1 folded (3 majors: rail flag after a precharge retry, no 12 ms wait or frame flood when the self-test re-arms every 40 ms, DMA on the LED channel against torn frames; minors: no overwrite mid-frame, bring-up `led on` sends black first, no "0 E" for E_NONE, no false wake at the 49.7-day wrap); test_led 31/0, 3 builds pass
+Next step: cal_nvs.c (namespace "cal"), bring-up "cal set/clear/show", apply shunt offset/gain/sign and 3V3 in the HAL; then a fresh review
+Last result: st_cal: 6 bench values (shunt offset, gain, sign; IMD r0; TH1301 offset; 3V3), versioned blob with CRC, ranges; anything torn or foreign loads as uncalibrated; test_cal 23/0
