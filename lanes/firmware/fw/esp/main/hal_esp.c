@@ -212,8 +212,16 @@ bool hal_bq_balance_read(uint8_t *m4) {                       /* what the BQ is 
     const uint16_t v = (uint16_t)(d[0] | d[1] << 8); *m4 = (uint8_t)((v & 0x7) | ((v & 0x8000) ? 0x8 : 0)); return true;
 }
 bool hal_button(void) { return h_button(NULL); }                                                     /* pressed = low: J208.1 to GND pulls TS2 (R418 1 k) and, through D404, BUTTON (R419 100 k up); netlist 2026-12-02, phase3 review row 9 */
+static void inv_end(void *arg) { (void)arg; gpio_set_level(P_INV_SET, 0); gpio_set_level(P_INV_RESET, 0); }   /* esp_timer task: ends the coil pulse on time whatever the main task is doing */
+static esp_timer_handle_t s_inv_t;
 static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_RESET : P_INV_SET;   /* on = inverter ON = RESET coil = CN301 1-2 open (INV_STATE high); off = SET coil = shorted = remote off (INV_STATE low). pcb inverter-remote.md; was swapped before 2026-12-16 */
-    gpio_set_level(p, 1); vTaskDelay(pdMS_TO_TICKS(30)); gpio_set_level(p, 0); return true; }   /* TODO: hardware timer; spec 20-50 ms, never both */
+    if (!s_inv_t) { const esp_timer_create_args_t a = {.callback = inv_end, .name = "inv"}; if (esp_timer_create(&a, &s_inv_t) != ESP_OK) return false; }
+    if (esp_timer_is_active(s_inv_t)) return false;                         /* a pulse is still running: never both coils */
+    gpio_set_level(P_INV_SET, 0); gpio_set_level(P_INV_RESET, 0);
+    gpio_set_level(p, 1);
+    if (esp_timer_start_once(s_inv_t, 30000) != ESP_OK) { gpio_set_level(p, 0); return false; }   /* 30 ms, spec 20-50 ms: ended by the timer, not by a task delay */
+    vTaskDelay(pdMS_TO_TICKS(40) ? pdMS_TO_TICKS(40) : 1); if (esp_timer_is_active(s_inv_t)) return false;   /* returns once the pulse is over */
+    gpio_set_level(p, 0); return true; }
 /* LED chain: 309 pixels, G R B, 10 MHz ticks: 0 = 0.3/0.9 us, 1 = 0.7/0.5 us, period 1.2 us (OPSCO SK6805-EC20 A2 section 12: T >= 1.2, T0H 0.2-0.4, T0L >= 0.8, T1H 0.58-1.0, T1L >= 0.2), reset > 80 us low */
 #define NPIX 309
 static uint8_t s_px[NPIX * 3]; static rmt_channel_handle_t s_led; static rmt_encoder_handle_t s_bytes;

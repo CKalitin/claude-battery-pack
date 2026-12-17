@@ -101,7 +101,7 @@ Build: PlatformIO 6, espressif32 6.13, ESP-IDF 5.5, **Python 3.12** (`~/.venvs/p
 | ~~ALERT polled at 1 Hz, never cleared~~ **ALERT interrupt written 2026-12-03:** the ISR drops GV14_EN, CHG_RLY_EN and PRE_EN1; the main loop logs Alarm Status + Safety Status A/B/C, then clears the BQ latch (TRM 12.2.17). Builds; **not run on hardware, independent review pending** | the build still has no close path at all | review; bench (MSK_SFALERT nuisance?) |
 | IMD (M2): no stored r0, ADC not read | check stays not_tested | calibration store; bench 10a |
 | M1 60 Hz chassis check | not_tested | `on_charger` / AC sense wiring |
-| Inverter coil pulse uses a 30 ms task delay, not a hardware timer | timing unbounded | one-shot timer |
+| ~~Inverter coil pulse uses a 30 ms task delay~~ **esp_timer one-shot since 2026-12-17:** the timer ends the 30 ms pulse, and a second pulse is refused while one runs | done (only built with K1101 fitted) | bench: scope the pulse |
 | SH_OC polarity unknown | S1 OC flag meaning unknown | pcb / bench 11 |
 | 3V3 check | always "ok" (rev B has no 3V3 ADC) | hardware: none on rev C |
 | BQ device number and data-memory CRC | not checked | read once at bring-up, then pin it |
