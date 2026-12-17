@@ -1,2 +1,11 @@
 test_sim
 test_core
+test_temp
+test_live
+test_hist
+test_soc
+test_led
+test_bal
+test_res
+test_ledger
+fuzz_core
