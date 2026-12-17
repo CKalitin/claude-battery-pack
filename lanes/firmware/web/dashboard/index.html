@@ -140,6 +140,12 @@ footer{margin-top:22px;display:flex;justify-content:space-between;gap:16px;flex-
       <div class="temps" id="temps"></div>
     </section>
     <section class="panel">
+      <div class="label">Pack record · lifetime</div>
+      <div class="temps" id="rec"></div>
+      <div class="label" style="margin-top:14px">Cell group resistance · mΩ</div>
+      <div class="temps" id="gres"></div>
+    </section>
+    <section class="panel">
       <div class="label">Last 10 minutes · power</div>
       <canvas id="hist"></canvas>
     </section>
@@ -177,6 +183,7 @@ function mock() {
     v: cells.reduce((a, b) => a + b), i: fault ? 0 : m.i, cells, balancing: [false, false, charging, false],
     temps: {cell: [24.1, 24.6, 23.9, 24.3, 24.0].map(x => x + m.t / 200), board: 31.2 + m.t / 150, box_air: 22.7 + m.t / 300},
     contactor: !fault, charger_relay: charging && !fault, ac: charging, inverter: !charging && !fault, limit_a: 300,
+    energy: {in_wh: 41230 + Math.round(m.t / 10), out_wh: 38870, in_ah: 3160, out_ah: 2975, cycles: 14.17}, group_res_uohm: [402, 418, 395, 409], group_odd: null,
     imd: {calibrated: false}, runtime_s: !fault && m.i > 1 ? m.soc * 210 / m.i * 3600 : null, full_s: charging ? (1 - m.soc) * 210 / 19.6 * 3600 : null, selftest: {state: "pass"}};
 }
 
@@ -241,6 +248,12 @@ function render(d) {
   $("temps").innerHTML = tc.map((t, k) => `<div class="t${tcl(t)}"><div class="v num">${fx(t, 1)}</div><div class="k">NTC ${k + 1}</div></div>`).join("")
     + `<div class="t${num(T.board) && T.board >= W_BOARD ? " hot" : ""}"><div class="v num">${fx(T.board, 1)}</div><div class="k">BOARD</div></div>`
     + `<div class="t"><div class="v num">${num(T.box_air) ? fx(T.box_air, 1) : "–"}</div><div class="k">BOX AIR</div></div>`;
+  { const E = d.energy || {}, kwh = w => num(w) ? (w / 1000).toFixed(w < 10000 ? 2 : 1) : "–";   /* lifetime record (api.md "energy"): kWh in and out, cycles */
+    $("rec").innerHTML = [[kwh(E.in_wh), "KWH IN"], [kwh(E.out_wh), "KWH OUT"], [num(E.cycles) ? E.cycles.toFixed(1) : "–", "CYCLES"]]
+      .map(([v, k]) => `<div class="t"><div class="v num">${v}</div><div class="k">${k}</div></div>`).join("");
+    const G = Array.isArray(d.group_res_uohm) ? d.group_res_uohm : null;   /* null until 8 load steps of 30 A or more */
+    $("gres").innerHTML = G ? G.map((r, k) => `<div class="t${d.group_odd === k + 1 ? " hot" : ""}"><div class="v num">${num(r) ? (r / 1000).toFixed(2) : "–"}</div><div class="k">GROUP ${k + 1}</div></div>`).join("")
+      : `<div class="t"><div class="k">needs 8 load steps of 30 A or more</div></div>`; }
   const warn = (Array.isArray(d.warnings) ? d.warnings : []).map(String), tv = tc.filter(num);   /* the pack's own warnings first (e.g. weld suspect) */
   if (cells) cells.forEach((c, k) => { if (c * 1000 < lowMv) warn.push(`cell group ${k + 1} at ${(c * 1000).toFixed(0)} mV, under the ${lowMv} mV limit`); });
   if (tv.some(t => t >= W_HOT)) warn.push(`cell temperature ${Math.max(...tv).toFixed(1)} °C (pack stops at 60 °C)`);
