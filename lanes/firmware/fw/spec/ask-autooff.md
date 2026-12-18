@@ -67,3 +67,10 @@ B
 ## Decided (2026-12-18)
 - Chris, FW-4: "1 hour" (option A). `BMS_IDLE_OFF_MIN` = 60, `BMS_IDLE_OPEN_MIN` = 10.
 - He asked whether a 100 mA load counts as use. With the 0.5 A band it doesn't. The band is now Kconfig `BMS_IDLE_BAND_MA` (500). Bench: log no-load current for 1 h after a close; if it stays within ±50 mA, lower it to 100–200 and post the log on FW-4.
+
+## Review 1 folded (2026-12-18)
+- B1/M1: the own-draw baseline is learned only from 1 min of samples with no AC and |I| ≤ 1.5 A (own draw is at most ~1.4 A). A load or charging at the close keeps the pack "in use" until it stops; a current that drops more than the band below the baseline (a small load learned at the close and then removed) restarts the learning.
+- M2/M3: while the timer is due, the off request is repeated every 60 s, so an off that an OTA blocked or that was dropped is retried. A stale request is cleared if the pack is used again first.
+- Minor: reading the dashboard counts as use with the contactor open only (an open tab doesn't keep a closed pack on).
+- Not done: the LED warning in the last 5 min waits for the LED display (plan phase 7). The core-off bench build has no auto-off (it never closes the contactor).
+- Known limit: a small load (under ~1 A) already running at the close is learned as own draw and gets cut after 1 h. Narrowing the band at the bench (FW-4) doesn't change that.

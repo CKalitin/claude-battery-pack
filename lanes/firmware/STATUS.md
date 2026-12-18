@@ -1,4 +1,4 @@
-Current task: FW-4 decided (1 h): auto-off set, fresh review running
+Current task: auto-off review folded; second review running
 Blockers: none
 Next step: fold the auto-off review; bench items in README §0 (incl. 1 h no-load shunt log for the idle band)
-Last result: FW-4 "1 hour": BMS_IDLE_OFF_MIN 60, OPEN 10, idle band now Kconfig BMS_IDLE_BAND_MA (500, bench may narrow to 100-200 for small loads); test_idle 16/0, core 201, live 21, 3 builds pass
+Last result: auto-off review 1 (1 blocker, 3 majors) folded: baseline learned only with no AC and |I| <= 1.5 A, relearn when current drops below it, off request retried every 60 s and dropped if used again, dashboard counts as use when open; test_idle 25/0, core 201, 3 builds pass

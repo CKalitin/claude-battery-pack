@@ -34,6 +34,20 @@ int main(void) {
     { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450};   /* FW-4: 1 h */
       pc_idle_out_t o = run(&s, &x, 30 * 60000); x.current_ma = 550; o = run(&s, &x, 2 * H); T(o.off, "default 0.5 A band: a 100 mA load counts as idle, off after 1 h");
       pc_idle_init(&s, 1 * H, 600000, 0); s.band_ma = 150; x.current_ma = 450; run(&s, &x, 30 * 60000); x.current_ma = 650; o = run(&s, &x, 2 * H); T(!o.off, "band narrowed to 0.15 A: a 200 mA load keeps the pack on"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 5450};   /* review B1: a 60 W load already running at the close */
+      pc_idle_out_t o = run(&s, &x, 3 * H); T(!o.off && !s.base_ok, "load running from the close: never learned as own draw, never off");
+      x.current_ma = 450; o = run(&s, &x, 3 * H + 60000 + 1000); T(!o.off && s.base_ok && s.base_ma == 450, "load removed: own draw learned 1 min later");
+      o = run(&s, &x, 4 * H + 62000); T(o.off, "then off 1 h later"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .ac = true, .current_ma = -25000};   /* review M1: closed while charging */
+      run(&s, &x, 2 * H); T(!s.base_ok, "charging from the close: nothing learned");
+      x.ac = false; x.current_ma = 450; pc_idle_out_t o = run(&s, &x, 3 * H + 62000); T(o.off, "charger unplugged: learns own draw, off 1 h later"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 1250};   /* router (0.8 A) running at the close: learned as own draw */
+      run(&s, &x, 30 * 60000); x.current_ma = 450; pc_idle_out_t o = run(&s, &x, 30 * 60000 + 2000); T(!o.off && !s.base_ok, "router unplugged (0.8 A below the baseline): learns again");
+      o = run(&s, &x, 30 * 60000 + H + 63000); T(o.off, "then off 1 h after learning"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = false, .shunt_ok = true, .web = true};
+      pc_idle_out_t o = run(&s, &x, H); T(!o.off, "contactor open, dashboard being read: stays on");
+      pc_idle_init(&s, 1 * H, 600000, 0); x = (pc_idle_in_t){.closed = true, .shunt_ok = true, .current_ma = 450, .web = true};
+      o = run(&s, &x, 2 * H); T(o.off, "contactor closed: an open dashboard tab does not hold off auto-off"); }
     printf("idle: %d checks, %d failures\n", n, f);
     return f != 0;
 }
