@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: none active; MB-44 split done (pcb rev X 5bedfe85: vendor C02, C04, C06-C09, C16; Chris C03, C10-C15, C17).
+Current task: close the C10/C11 relay side-pull blocker (review pass 10 P1a/P1b, m9) so every harness can be ordered; helper main-battery-relay-faston (opus) on it.
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: answer Chris on MB-44 (which harnesses he builds; then tell pcb, adjust the quote and the build docs); MB-39/41/43 review; payments MB-30..33.
 Last result: 18 Dec: harnesses.md home-build section and README insulation/continuity tests; 41R8 only from Rapid UK.
@@ -21,4 +21,3 @@ Last result: 18 Dec: harnesses.md home-build section and README insulation/conti
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
-Idle-ok: MB-39, MB-41, MB-43, MB-44 in review; rest waits on Chris (payments MB-30..33, MB-37; C03/C15 builder if he changes it) or vendor harness quotes (pcb PCB-30).
