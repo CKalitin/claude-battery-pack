@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: C10/C11 relay placement: only the front (under deck 2) fits; decision MB-45 with Chris. Relay helper stopped (Chris: too long).
-Blockers: Chris: MB-45, charger relay: B slide the charger 4 mm forward (my pick), A front spot without the sense wire, or C front spot with a long sense wire?
-Next step: answer Chris on MB-44 (which harnesses he builds; then tell pcb, adjust the quote and the build docs); MB-39/41/43 review; payments MB-30..33.
+Current task: MB-45 option B (Chris chose it): relay upright beside the charger terminal, charger slid back; CAD model next
+Blockers: none (paused for 5h usage reset ~17:50 MST)
+Next step: model B in tower17.py, reroute C05/C10/C11/sense wire, run clearance and assembly checks
 Last result: 18 Dec: relay model found wrong against TE V23134 Rev 0217 (pitch, 87 rotated, ear mount); flag receptacles fix the side pull; 41R8 unobtainable (Rapid back-order 8 Jan).
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
