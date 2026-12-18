@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: PCB-30 rev X vendor emails (taylor5, gretchen24) waiting on Chris; PCB-34 waiting on NextPCB release
+Current task: home-build buy list for C03, C12-C15, C17 and the C16 outlet joints (main-battery ask for Chris); PCB-30 drafts waiting on Chris
 Blockers: Chris: OK the two rev X vendor emails on PCB-30 (Taylor, Gretchen); NextPCB: release flex order ASA14; Zep: sponsorship reply
-Next step: on Send, reply taylor5 (attach revX xlsx + harness-quote-X.zip) and gretchen24 (attach zip); Liam redo after PCBWay rev X price
+Next step: helper pricing parts and tools; then write the buy list (md + PDF), post on MB-44; PCB-30 sends on his OK
 
 Last result: 18 Dec checkpoint: no vendor mail; PCB-33 updated with the rev X build split
 ## Vendor waits (no issue)
