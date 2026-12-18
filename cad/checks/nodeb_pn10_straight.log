@@ -1,0 +1,53 @@
+flex tail: riser needs 112.2 mm, outline has 114.8 mm, short by -2.6 OK (negative = slack)
+parts near node B: ['bms_posts', 'body_half_A', 'bolt_nodeA', 'bolt_nodeB', 'bus_mod_neg', 'bus_mod_pos', 'bus_pack_neg', 'charger_npb360', 'deck2', 'flex_ccs', 'g10_bay', 'hw_sb_stud_neg', 'hw_sb_stud_pos', 'inverter_nts400p', 'lug_neg_chg', 'lug_neg_inv', 'nut_nodeA', 'nut_nodeB', 'plug_pp45_neg', 'plug_pp45_pos', 'posts_d2', 'ring_neg_gnd', 'sb175_contact_neg', 'sb175_contact_pos', 'sb175_housing', 'screws_bay_top', 'screws_bms_bot', 'screws_d2_top', 'screws_inv', 'shunt_bar', 'shunt_pcb', 'tie_shelf', 'tie_w_h1_shunt', 'w_h1_shunt', 'w_h2_gnd', 'w_h7_coax', 'w_p1b', 'w_p2', 'w_p3', 'w_p4', 'w_pe_la', 'w_ring_gnd']
+R  9.0 P2 bottom   0 deg: sb175_housing
+R  9.0 P2 bottom  15 deg: sb175_housing, sb175_contact_neg
+R  9.0 P2 bottom  30 deg: sb175_housing, sb175_contact_neg
+R  9.0 P2 bottom  45 deg: deck2, sb175_housing
+R  9.0 P2 bottom  60 deg: deck2, w_p1b, w_p3
+R  9.0 P2 bottom  75 deg: deck2, w_p1b, w_p3
+R  9.0 P2 bottom  90 deg: deck2, w_p1b, w_p3
+R  9.0 P2 bottom 105 deg: deck2, w_p1b, w_p3, tie_shelf
+R  9.0 P2 bottom 120 deg: deck2, shunt_pcb, w_p1b
+R  9.0 P2 bottom 135 deg: deck2, shunt_pcb, w_h1_shunt
+R  9.0 P2 bottom 150 deg: shunt_pcb, w_h1_shunt
+R  9.0 P2 bottom 165 deg: shunt_pcb
+R  9.0 P2 bottom 180 deg: shunt_pcb
+R  9.0 P2 bottom 195 deg: shunt_pcb
+R  9.0 P2 bottom 210 deg: shunt_pcb
+R  9.0 P2 bottom 225 deg: shunt_pcb
+R  9.0 P2 bottom 240 deg: body_half_A, shunt_pcb
+R  9.0 P2 bottom 255 deg: body_half_A
+R  9.0 P2 bottom 270 deg: body_half_A
+R  9.0 P2 bottom 285 deg: body_half_A
+R  9.0 P2 bottom 300 deg: body_half_A
+R  9.0 P2 bottom 315 deg: CLEAR
+R  9.0 P2 bottom 330 deg: CLEAR
+R  9.0 P2 bottom 345 deg: CLEAR
+R  9.0 P4 top      0 deg: sb175_housing
+R  9.0 P4 top     15 deg: sb175_housing, sb175_contact_neg
+R  9.0 P4 top     30 deg: sb175_housing
+R  9.0 P4 top     45 deg: deck2, sb175_housing
+R  9.0 P4 top     60 deg: deck2, w_p1b, w_p3
+R  9.0 P4 top     75 deg: deck2, w_p1b, w_p3
+R  9.0 P4 top     90 deg: deck2, w_p1b, w_p3
+R  9.0 P4 top    105 deg: deck2, w_p1b, w_p3, tie_shelf
+R  9.0 P4 top    120 deg: deck2, shunt_pcb, w_p1b
+R  9.0 P4 top    135 deg: deck2, shunt_pcb, w_h1_shunt
+R  9.0 P4 top    150 deg: shunt_pcb, w_h1_shunt
+R  9.0 P4 top    165 deg: shunt_pcb
+R  9.0 P4 top    180 deg: shunt_pcb
+R  9.0 P4 top    195 deg: shunt_pcb
+R  9.0 P4 top    210 deg: shunt_pcb
+R  9.0 P4 top    225 deg: shunt_pcb
+R  9.0 P4 top    240 deg: body_half_A, shunt_pcb
+R  9.0 P4 top    255 deg: body_half_A
+R  9.0 P4 top    270 deg: body_half_A
+R  9.0 P4 top    285 deg: body_half_A
+R  9.0 P4 top    300 deg: body_half_A
+R  9.0 P4 top    315 deg: CLEAR
+R  9.0 P4 top    330 deg: CLEAR
+R  9.0 P4 top    345 deg: CLEAR
+R 9.0: clear pairs (P2, P4): NONE
+R 13.4 P2 bottom   0 deg: sb175_housing
+R 13.4 P2 bottom  15 deg: sb175_housing, sb175_contact_neg
