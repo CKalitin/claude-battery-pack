@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: close the C10/C11 relay side-pull blocker (review pass 10 P1a/P1b, m9) so every harness can be ordered; helper main-battery-relay-faston (opus) on it.
-Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
+Current task: make every harness orderable (MB-44): relay fix for C10/C11 (helper main-battery-relay-faston: TE 42563-2 flags; AC_SENSE placement asked of pcb), then design out the Klauke 41R8 (move C14 off node B).
+Blockers: pcb: AC_SENSE decision (drop it or flag piggyback 151321-4).
 Next step: answer Chris on MB-44 (which harnesses he builds; then tell pcb, adjust the quote and the build docs); MB-39/41/43 review; payments MB-30..33. Parked: rename main-battery-relay-faston → when claude.ai is signed in (ops 18 Dec: only Chris signs it in).
-Last result: 18 Dec: harnesses.md home-build section and README insulation/continuity tests; 41R8 only from Rapid UK.
+Last result: 18 Dec: relay model found wrong against TE V23134 Rev 0217 (pitch, 87 rotated, ear mount); flag receptacles fix the side pull; 41R8 unobtainable (Rapid back-order 8 Jan).
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
