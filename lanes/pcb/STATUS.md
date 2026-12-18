@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: side job for ops: review tapboard PCB when ready (due ~08:00 MST); vendors pending
-Blockers: tapboard: board ready for review; Taylor (PCBWay): rev W harness quote; Zep: sponsorship reply; NextPCB: LED release, harness price
+Current task: waiting on vendors; tapboard re-check only if it sends a new hash
+Blockers: Taylor (PCBWay): rev W harness quote; Zep: sponsorship reply; NextPCB: LED release, harness price
 Next step: review tapboard's board into ~/agents/tapboard/docs/review-pcb.md; on Taylor's quote, post on PCB-30 and re-show the Liam email
 
-Last result: PCB-33 harness guide posted (lanes/pcb/reports/harness-guide.pdf, 8 cables, 11 main-battery renders), state review
+Last result: tapboard rev A (f1c8969) reviewed: OK to order, 0 blockers, 3 minors (~/agents/tapboard/docs/review-pcb.md); PCB-33 harness guide posted
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
