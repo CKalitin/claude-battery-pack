@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: waiting on Chris for PCB-30 (send Taylor reply and Liam email); vendors pending
-Blockers: Chris: OK the Taylor reply and Liam email on PCB-30 (PCBWay quoted about $386 for one set); Zep: sponsorship reply; NextPCB: LED release, harness price
-Next step: on Chris's answer, send taylor4 (attach revW xlsx via Gmail in Chrome) and/or liam22 word for word; post on PCB-30
+Current task: PCB-30 harness quotes: Gretchen (NextPCB) asks to confirm 9 orders on rev V; correcting to rev W, 8 orders; draft under review
+Blockers: Chris: OK the Taylor reply and Liam email on PCB-30 (Gretchen reply joins the card after review); Zep: sponsorship reply; NextPCB: LED release
+Next step: put gretchen23 on the PCB-30 card with taylor4/liam22; send each word for word on Chris's OK
 
 Last result: Taylor quote \$385.82 one set (rev U); drafts taylor4/liam22 reviewed (opus, 3 majors fixed) and on PCB-30 card
 ## Vendor waits (no issue)
