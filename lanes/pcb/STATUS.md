@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting on Chris for PCB-22 (NextPCB EQ2-1 approval reply, LED order on hold); PCB-30 emails sent
-Blockers: Chris: OK the NextPCB approval reply on PCB-22 (LED order on hold); Taylor (PCBWay): rev W harness quote; Zep: harness sponsorship reply; NextPCB: harness price
-Next step: on Taylor's quote, post it on PCB-30 and re-show the Liam email; on Chris's OK send EQ2-1 reply (PCB-22). Fallback done 18 Dec: firmware coil-pulse commit checked (30 ms vs relay > 10 ms, OK); bench rows 9, 21, 22 added. fallback: none left that is not gated
+Current task: waiting on vendors (LED production at NextPCB, harness quotes, Zep sponsorship reply)
+Blockers: Taylor (PCBWay): rev W harness quote; Zep: harness sponsorship reply; NextPCB: resume LED order after EQ2-1 approval, harness price
+Next step: on Taylor's quote, post on PCB-30 and re-show the Liam email; watch NextPCB for LED release/shipping (PCB-22). fallback: none left that is not gated
 
-Last result: Gretchen reminder 18 Dec 01:14 UTC (msg 1a286b73acd07040) posted on PCB-22; EQ2-1 reply still waits on Chris; will send as reply to her mail
+Last result: 18 Dec ~02:50 UTC EQ2-1 approval sent to Gretchen on Chris's OK (msg 1a28710bc34e7f98); PCB-22 wait
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
