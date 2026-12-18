@@ -204,3 +204,4 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
 - **Files sent to Chris 17 Dec:** docs/control-board/control-board.pdf (MB-41, SendUserFile); renders-17dec.pdf (MB-39 post).
 
 - 18 Dec: PCB-33 harness renders for pcb (11 PNGs, versions/v17-option-d/renders/harness/, script cad/render_harness17.py, commit 5e2357f0). pcb folds them into its PCB-33 write-up; nothing open on my side.
+- 18 Dec: MB-43 harness pinout report (docs/harness-pinouts/, rebuild: ~/.venvs/cad/bin/python docs/harness-pinouts/src/build.py; reads pcb make_sheets.py live and asserts the board end against bms.json). Sent to Chris (SendUserFile and MB-43). OPS-3 was the same issue filed under ops by mistake: closed, ops told.
