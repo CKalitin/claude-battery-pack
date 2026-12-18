@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: flex order ASA14 on hold for NextPCB EQ EQP046468 (behind login); PCB-30 three drafts waiting
-Blockers: Chris: sign NextPCB back in (Google popup) so I can read the flex order's question (PCB-34); OK the three emails on PCB-30; Zep: sponsorship reply
-Next step: after sign-in, download EQ zip from eqDetail id=217410, check vs flex files, draft answer, review, card on PCB-34
+Blockers: Chris: OK the three emails on PCB-30; flex EQ answers come to PCB-34 after review; Zep: sponsorship reply
+Next step: on reviewer PASS, reask PCB-34 with eq-asa14.txt (reply to msg 1a2883661e920f72, to joycelin cc Gretchen) for Chris's OK
 
 Last result: 09:47 UTC: NextPCB EQ on flex ASA14 (order on hold); NextPCB signed out (CAPTCHA or Google popup) -> PCB-34
 ## Vendor waits (no issue)
