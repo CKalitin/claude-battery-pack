@@ -2,7 +2,7 @@
 
 Current task: waiting on Chris: PCB-22 (send NextPCB EQ2-1 approval, LED order on hold) and PCB-30 (which harness emails)
 Blockers: Chris: OK the NextPCB approval reply on PCB-22 (LED order on hold) and pick harness emails on PCB-30; NextPCB: harness price
-Next step: on Chris PCB-22 OK send pcb-work/tmp/nextpcb-eq2.txt in the EQ thread (1a28497a15ea5cd1) or EQ page; on PCB-30 answer send chosen emails; post NextPCB harness prices without C18
+Next step: on Chris's OK send the EQ2-1 reply (PCB-22) and the chosen harness emails (PCB-30); checkpoint 2026-12-18 00:47 UTC: no new vendor mail
 
 Last result: firmware answers: reset pins safe (9d811f20); B2 NTC spread rule = warn 10 K, fail 20 K on the 5 cell NTCs (selftest-spec.md, fb691120)
 ## Vendor waits (no issue)
