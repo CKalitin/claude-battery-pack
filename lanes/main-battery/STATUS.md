@@ -2,7 +2,7 @@
 
 Current task: close the C10/C11 relay side-pull blocker (review pass 10 P1a/P1b, m9) so every harness can be ordered; helper main-battery-relay-faston (opus) on it.
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
-Next step: answer Chris on MB-44 (which harnesses he builds; then tell pcb, adjust the quote and the build docs); MB-39/41/43 review; payments MB-30..33.
+Next step: answer Chris on MB-44 (which harnesses he builds; then tell pcb, adjust the quote and the build docs); MB-39/41/43 review; payments MB-30..33. Parked: rename main-battery-relay-faston → when claude.ai is signed in (ops 18 Dec: only Chris signs it in).
 Last result: 18 Dec: harnesses.md home-build section and README insulation/continuity tests; 41R8 only from Rapid UK.
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
