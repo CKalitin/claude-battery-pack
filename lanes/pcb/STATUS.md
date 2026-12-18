@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: PCB-30 harness quotes: Gretchen (NextPCB) asks to confirm 9 orders on rev V; correcting to rev W, 8 orders; draft under review
-Blockers: Chris: OK the Taylor reply and Liam email on PCB-30 (Gretchen reply joins the card after review); Zep: sponsorship reply; NextPCB: LED release
-Next step: put gretchen23 on the PCB-30 card with taylor4/liam22; send each word for word on Chris's OK
+Blockers: Chris: OK the three emails on PCB-30 (Taylor, Gretchen, Liam); Zep: sponsorship reply; NextPCB: LED release
+Next step: on Chris's answer send taylor4 (+revW xlsx), gretchen23 (+harness-quote-W.zip), liam22 word for word; post on PCB-30
 
 Last result: Taylor quote \$385.82 one set (rev U); drafts taylor4/liam22 reviewed (opus, 3 majors fixed) and on PCB-30 card
 ## Vendor waits (no issue)
