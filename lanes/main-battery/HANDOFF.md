@@ -205,3 +205,4 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
 
 - 18 Dec: PCB-33 harness renders for pcb (11 PNGs, versions/v17-option-d/renders/harness/, script cad/render_harness17.py, commit 5e2357f0). pcb folds them into its PCB-33 write-up; nothing open on my side.
 - 18 Dec: MB-43 harness pinout report (docs/harness-pinouts/, rebuild: ~/.venvs/cad/bin/python docs/harness-pinouts/src/build.py; reads pcb make_sheets.py live and asserts the board end against bms.json). Sent to Chris (SendUserFile and MB-43). OPS-3 was the same issue filed under ops by mistake: closed, ops told.
+- 18 Dec: MB-44 crimp rundown (docs/harness-crimps/, build: ~/.venvs/cad/bin/python docs/harness-crimps/src/build.py; photos and tools.json from a sonnet helper, 18 Dec prices). Pick: Chris builds C02-C04, C06-C09, the vendor keeps C15-C17. Open: no stocked 10 AWG M8 flag ring (C11-C13), told pcb. Sent to Chris (SendUserFile and MB-44).
