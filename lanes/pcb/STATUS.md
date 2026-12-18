@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: home-build buy list for C03, C12-C15, C17 and the C16 outlet joints (main-battery ask for Chris); PCB-30 drafts waiting on Chris
+Current task: PCB-30 rev X vendor emails waiting on Chris; home-build buy list posted on MB-44
 Blockers: Chris: OK the two rev X vendor emails on PCB-30 (Taylor, Gretchen); NextPCB: release flex order ASA14; Zep: sponsorship reply
-Next step: helper pricing parts and tools; then write the buy list (md + PDF), post on MB-44; PCB-30 sends on his OK
+Next step: on Send, reply taylor5 (revX xlsx + zip) and gretchen24 (zip); rev Y when main-battery sends the relay result (C05, C10, C11; add them to the buy list)
 
-Last result: 18 Dec checkpoint: no vendor mail; PCB-33 updated with the rev X build split
+Last result: home-build buy list (parts ~CAD 197, tools CAD 257-602; 41R8 and K05 back order to 8 Jan) on MB-44; C12-C14 wire now CNC Tech 1332-10 FEP (07c224b5)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
