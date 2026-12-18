@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-30 harness quotes: Gretchen (NextPCB) asks to confirm 9 orders on rev V; correcting to rev W, 8 orders; draft under review
-Blockers: Chris: OK the three emails on PCB-30 (Taylor, Gretchen, Liam); Zep: sponsorship reply; NextPCB: LED release
-Next step: on Chris's answer send taylor4 (+revW xlsx), gretchen23 (+harness-quote-W.zip), liam22 word for word; post on PCB-30
+Current task: flex order ASA14 on hold for NextPCB EQ EQP046468 (behind login); PCB-30 three drafts waiting
+Blockers: Chris: sign NextPCB back in (Google popup) so I can read the flex order's question (PCB-34); OK the three emails on PCB-30; Zep: sponsorship reply
+Next step: after sign-in, download EQ zip from eqDetail id=217410, check vs flex files, draft answer, review, card on PCB-34
 
-Last result: 06:47 UTC checkpoint: no new vendor mail; PCB-30 card (3 drafts) waiting on Chris
+Last result: 09:47 UTC: NextPCB EQ on flex ASA14 (order on hold); NextPCB signed out (CAPTCHA or Google popup) -> PCB-34
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
