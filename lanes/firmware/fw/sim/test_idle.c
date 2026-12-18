@@ -31,6 +31,9 @@ int main(void) {
       pc_idle_out_t o = {0}; uint32_t k = 0;
       for (; k < 700; k++, x.now_ms += 1000) { o = pc_idle_step(&s, &x); if (o.off) break; }
       T(o.off && k == 600, "ms counter wraps 65 s in: off at exactly 10 min, not early or never"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450};   /* FW-4: 1 h */
+      pc_idle_out_t o = run(&s, &x, 30 * 60000); x.current_ma = 550; o = run(&s, &x, 2 * H); T(o.off, "default 0.5 A band: a 100 mA load counts as idle, off after 1 h");
+      pc_idle_init(&s, 1 * H, 600000, 0); s.band_ma = 150; x.current_ma = 450; run(&s, &x, 30 * 60000); x.current_ma = 650; o = run(&s, &x, 2 * H); T(!o.off, "band narrowed to 0.15 A: a 200 mA load keeps the pack on"); }
     printf("idle: %d checks, %d failures\n", n, f);
     return f != 0;
 }

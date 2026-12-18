@@ -1,5 +1,4 @@
-Current task: waiting: FW-4 (Chris) sets auto-off; rest needs the bench (checked 2026-12-18 01:20 UTC)
+Current task: FW-4 decided (1 h): auto-off set, fresh review running
 Blockers: none
-Idle-ok: all bench-independent firmware work is done and reviewed; waiting on Chris (FW-4) and the bench
-Next step: FW-4 answer sets the auto-off limits (then fresh review); everything else needs the bench (README §0)
-Last result: B2 review folded: a cell NTC inside the window but not convertible (shorted BQ ~99 °C, open ESP ~3.1 V) now fails B2 (it used to drop out of the spread), st_clear keeps spread "not measured", sim models an open BQ NTC as very cold; test_host 190/0, mutate 163 (same 4 survive), sims green, 3 builds pass
+Next step: fold the auto-off review; bench items in README §0 (incl. 1 h no-load shunt log for the idle band)
+Last result: FW-4 "1 hour": BMS_IDLE_OFF_MIN 60, OPEN 10, idle band now Kconfig BMS_IDLE_BAND_MA (500, bench may narrow to 100-200 for small loads); test_idle 16/0, core 201, live 21, 3 builds pass

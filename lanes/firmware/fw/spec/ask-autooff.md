@@ -63,3 +63,7 @@ B
 - `/api/live` `auto_off_s` / `auto_off_warn`; the dashboard warns "a load or the charger keeps it on".
 - **Correction to the context above:** "any button press restarts the timer" does not fit FW-2 B. With the contactor closed, a short press **opens** it, so the press can't be the keep-alive. A load or the charger keeps the pack on. The press still restarts the timer (open case).
 - Still to do after the answer: set the value, then a fresh review.
+
+## Decided (2026-12-18)
+- Chris, FW-4: "1 hour" (option A). `BMS_IDLE_OFF_MIN` = 60, `BMS_IDLE_OPEN_MIN` = 10.
+- He asked whether a 100 mA load counts as use. With the 0.5 A band it doesn't. The band is now Kconfig `BMS_IDLE_BAND_MA` (500). Bench: log no-load current for 1 h after a close; if it stays within ±50 mA, lower it to 100–200 and post the log on FW-4.

@@ -15,6 +15,7 @@ typedef struct {
 typedef struct {
     uint32_t closed_limit_ms, open_limit_ms;   /* 0 = never (closed: FW-4's answer; open: 10 min proposed) */
     bool was_closed; uint32_t t_closed, t_idle; int64_t base_sum; uint32_t base_n; int base_ma; bool base_ok;
+    int band_ma;                               /* PC_IDLE_BAND_MA after init; the ESP sets it from Kconfig BMS_IDLE_BAND_MA */
 } pc_idle_t;
 typedef struct { bool off; bool warn; uint32_t left_s; } pc_idle_out_t;   /* left_s: until off, valid when a limit applies */
 void pc_idle_init(pc_idle_t *s, uint32_t closed_limit_ms, uint32_t open_limit_ms, uint32_t now_ms);
