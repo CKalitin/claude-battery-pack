@@ -1,4 +1,4 @@
-Current task: all bench-independent work done (B2 spread, 1 h auto-off reviewed); waiting for the bench (checked 2026-12-18 14:20 UTC)
+Current task: all bench-independent work done (B2 spread, 1 h auto-off reviewed); waiting for the bench (checked 2026-12-18 15:20 UTC)
 Blockers: none
 Idle-ok: all bench-independent firmware work is done and reviewed (FW-4 built); rest needs the bench
 Next step: bench items in README §0 (incl. idle band log, inverter burst period); nothing else bench-independent
