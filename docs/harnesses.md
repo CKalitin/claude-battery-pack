@@ -167,6 +167,7 @@ Chris, 18 Dec: "crimping JSDs and minifits, I'm not going to do that … I'm com
 - **C13 length** is 340 mm in rev X (was 335): the PN10-56R-D's 24.1 mm from hole to sleeve end failed pcb's minimum-length check at 335.
 - **Klauke 41R8** (C12, C14): no North American stockist or 10 AWG equivalent (18 Dec search; the 90° lugs stocked here are 8 AWG with barrels too big). Buy from Rapid Online UK, 10 pieces.
 - Build order and tests: versions/v17-option-d/README.md, "Lid mains wiring, Chris-built".
+- **Charger DC terminals (C10, C12), read 18 Dec:** MEAN WELL NPB-360-SPEC (file 2026-07-06, Plug Assignment) names the block only: "DT-66-B11W-02 or equivalent", 300 V 40 A. It gives no wire range, strip length or torque. From Dinkle's sheet for the sibling DT-66-C11W (v1.1, 2025-03-08, pp. 2–3): 18–8 AWG solid or stranded (UL), 0.75–6 mm² (VDE), strip 12–13 mm, M4 screw, 1.2–1.7 N·m. ⚠️ B11W assumed the same as C11W. ⚠️ Ferrules aren't mentioned by either maker, so the FSD82-12-C (6 mm², 12 mm pin) fit is unconfirmed: test-fit one on the real block. Fallback: bare 10 AWG stranded, which is inside the rated range (never tinned under a screw clamp).
 
 ## 3a. How the lengths were measured (tower17, 2026-11-27)
 > **2026-11-30:** lengths in §3 and §3a are superseded by §3b.
