@@ -100,7 +100,7 @@ def place_badges(im, d, anchors):
         cols -= 1
     rows = math.ceil(n / cols); colw = (W - 160) / cols
     band = rows * pitch + 80
-    out = Image.new("RGB", (W, H + band), im.getpixel((5, H - 5))[:3])
+    out = Image.new("RGB", (W, H + band), "#141416")   # dark band even when the model reaches the bottom edge (white key text)
     out.paste(im, (0, 0)); d2 = ImageDraw.Draw(out)
     for i, (text, _, _) in enumerate(items):
         c, r = divmod(i, rows); x = 80 + c * colw; y = H + 30 + r * pitch
@@ -195,7 +195,7 @@ def load(folder="stl"):
     return {os.path.basename(f)[:-4]: pv.read(f) for f in glob.glob(os.path.join(OUT, folder, "*.stl"))}
 
 def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), size=(1920, 1440), zoom=1.0, clip=None,
-         focal=(-10, 0, 165), dist=750, edges=True, labels=True, split_centre=False, force_right=(), badges=False):
+         focal=(-10, 0, 165), dist=750, edges=True, labels=True, split_centre=False, force_right=(), badges=False, sub=None):
     p = pv.Plotter(off_screen=True, window_size=size)
     p.set_background("#141416", top="#3A3A40")
     p.enable_anti_aliasing("ssaa")
@@ -295,7 +295,7 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
         else:
             cur = t
     lines.append(cur)
-    sub = "Claude battery pack v17 option D  |  4S2P LF105, 12.8 V 210 Ah"
+    sub = sub or "Claude battery pack v17 option D  |  4S2P LF105, 12.8 V 210 Ah"
     lh = round(1.2 * f1.size); top = 50 + len(lines) * lh + round(1.3 * f2.size) + 30
     out = Image.new("RGB", (im.size[0], im.size[1] + top), im.getpixel((5, 5))[:3])
     out.paste(im, (0, top)); d = ImageDraw.Draw(out)

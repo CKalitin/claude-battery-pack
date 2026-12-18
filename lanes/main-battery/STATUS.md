@@ -3,7 +3,7 @@
 Current task: MB-41 and MB-39 in review; waiting on Chris payments MB-30..33, MB-37; harness quotes MB-18, MB-27
 Blockers: Chris: pay MB-31 SendCutSend (USD 1,903.55), MB-30 McMaster, MB-32 Bolt Depot, MB-33 harness fallback
 Next step: answer Chris on MB-39/MB-41; otherwise wait on payments and vendor quotes
-Last result: fresh v17 renders (17 Dec model, numbered markers, key and title outside the picture) posted on MB-39 as a 12-page PDF; renderer updated
+Last result: PCB-33 harness renders for pcb (18 Dec): 11 PNGs, C02-C09 and C15-C17 (C17 front and rear), in versions/v17-option-d/renders/harness/, from model d96ec21c (cad/render_harness17.py).
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
