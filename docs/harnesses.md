@@ -7,7 +7,7 @@
 ## 1. Requirements
 | # | Requirement | Source |
 |---|---|---|
-| W1 | Chris builds no harness: no crimping, no soldering, no cutting | Chris 2026-11-27 |
+| W1 | ~~Chris builds no harness~~ (27 Nov). **Narrowed 18 Dec:** cables with Mini-Fit Jr or JST terminals are vendor-built (C02, C04–C09, C16); Chris builds C03, C10–C15 and C17 (rings, splices, 10 AWG, mains solder) | Chris 2026-11-27, 2026-12-18 (MB-44) |
 | W2 | Ordered online from a vendor with a configurator or instant quote; no emailing to get a part | owner-req §2 |
 | W3 | Every wire tapped off pack copper is fused within 178 mm (7 in) of the tap, **measured as ordered lead + board copper to the fuse clip** (since 2026-12-01 the fuse is on the BMS board: B+, LOAD+; AC sense sits behind the 30 A MRBF and the board's 100 kΩ) | signal-wiring R6 (ABYC E-11 ⚠️ from memory) |
 | W4 | Connectors mate from above; no new holes in purchased parts. **Exception (recorded 2026-11-27):** the BMS board's right-angle Mini-Fit Jr headers (Micro-Fit until 2026-11-29) mate horizontally. The plugs drop in from above with the lid off and slide sideways; vertical headers plus a mated plug and wire bend won't fit under the lid (pcb) | CLAUDE.md, signal-wiring R2, R7 |
