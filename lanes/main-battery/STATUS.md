@@ -2,7 +2,7 @@
 
 Current task: C10/C11 relay placement: only the front (under deck 2) fits; decision MB-45 with Chris. Relay helper stopped (Chris: too long).
 Blockers: Chris: MB-45, charger relay at the front of the pack and drop the charger-sense wire (A), or keep it (B/C)?
-Next step: answer Chris on MB-44 (which harnesses he builds; then tell pcb, adjust the quote and the build docs); MB-39/41/43 review; payments MB-30..33. Parked: rename main-battery-relay-faston → when claude.ai is signed in (ops 18 Dec: only Chris signs it in).
+Next step: answer Chris on MB-44 (which harnesses he builds; then tell pcb, adjust the quote and the build docs); MB-39/41/43 review; payments MB-30..33.
 Last result: 18 Dec: relay model found wrong against TE V23134 Rev 0217 (pitch, 87 rotated, ear mount); flag receptacles fix the side pull; 41R8 unobtainable (Rapid back-order 8 Jan).
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
