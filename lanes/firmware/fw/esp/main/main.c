@@ -118,7 +118,8 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
         }
     }
     {   const bool web = __atomic_exchange_n(&s_web_any, false, __ATOMIC_RELAXED);   /* set by the httpd task (bms_live) */
-        const pc_idle_in_t ii = {.now_ms = x.now_ms, .closed = s_core.state == PC_CLOSED, .hold = s_core.state == PC_FAULT || s_job, .ac = x.ac_sense, .activity = s_btn_any, .web = web, .shunt_ok = sh, .current_ma = x.current_ma};
+        const pc_idle_in_t ii = {.now_ms = x.now_ms, .closed = s_core.state == PC_CLOSED, .hold = s_core.weld_on || (s_core.state == PC_FAULT && (s_core.fault == E_WELD || s_core.fault == E_X2)) || s_job,   /* review 3 M1: other faults may sleep (a forgotten pack must not run down to the BQ cutoff) */
+                                   .ac = x.ac_sense, .activity = s_btn_any, .web = web, .shunt_ok = sh, .current_ma = x.current_ma};
         const pc_idle_out_t io = pc_idle_step(&s_idle, &ii); if (io.ask) s_idle_fire = true; if (!io.off) s_idle_fire = false; s_idle_o = io; s_btn_any = false; }   /* ask: once when due, again every 60 s; a stale request is dropped once used again (review 1 M2, M3) */
     pc_ledger_step(&s_led, x.now_ms, ok && sh, x.stack_mv, x.current_ma);
     if (s_core.state == PC_READY && !own && pc_ledger_due(&s_led, x.now_ms)) ledger_nvs_save(&s_led, x.now_ms);   /* outputs off only: a flash write stalls both cores */
@@ -209,7 +210,7 @@ void app_main(void) {
             st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e == BTN_OFF) st_off_arm(&off, now_ms());   /* review M1: arm at once, before core_tick can take a close */
             if (e != BTN_NONE && ev != BTN_OFF) ev = e;                       /* an off is never overwritten by a later press in the same second */
 #if CONFIG_BMS_CORE_BENCH
-            if (e != BTN_NONE) s_btn_any = true;                                /* any press restarts the idle timer */
+            if (e != BTN_NONE) { s_btn_any = true; s_idle_fire = false; }      /* any press restarts the idle timer and cancels a not-yet-armed auto-off (review 3) */
             bool idle_off = false;
             if (s_idle_fire && !off.pending && !s_ota_pending && !s_ota_busy) { s_idle_fire = false; { idle_off = true; st_off_arm(&off, now_ms()); printf("auto-off: idle time reached, switching the pack off (FW-2 B order)\n"); } }
             core_tick(&h, &r, e == BTN_SHORT && s_core.state == PC_READY && !off.pending && !s_ota_pending && !s_ota_busy, (e == BTN_SHORT || e == BTN_OFF || idle_off) && core_active());   /* no close while an off is pending (FW-2 B) */

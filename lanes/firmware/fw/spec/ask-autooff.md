@@ -82,3 +82,8 @@ B
 - M3: the 60 s re-ask moved into pc_idle (`ask` output) so it is host-tested; main.c only acts on it.
 - Minor: the dashboard flag uses atomics. Tests renamed and extended; `sim/mutate_idle.py`: 17 mutants, all killed.
 - Left as is: an off can begin while an OTA upload starts (the old image survives a cut upload); an open dashboard tab keeps an open pack (0.4 W) on.
+
+## Review 3 folded (2026-12-18): no blocker
+- M1: `hold` now only for a weld (weld_on, E_WELD) or E_X2, and jobs. Any other latched fault lets a forgotten pack sleep instead of running down to the BQ's 2.60 V cutoff.
+- Own-draw cap 1.5 A → 2 A (18.2 W at 12.0 V is 1.52 A). A press in the same 10 ms tick as an auto-off cancels it.
+- Bench checks added: inverter saving-mode burst period (bursts slower than 1 s could keep the timer restarting); LED display wake during the learning minute (may lift the baseline ~0.2 A); a weld drawing < 0.5 A with the contactor open is below the shunt's reach (same gap as the 10 s button off).

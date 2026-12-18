@@ -1,4 +1,5 @@
-Current task: auto-off review 2 folded; third review running
+Current task: auto-off done: 3 reviews folded (last: no blocker); bench checks listed in spec/ask-autooff.md
 Blockers: none
-Next step: fold the auto-off review; bench items in README §0 (incl. 1 h no-load shunt log for the idle band)
-Last result: auto-off review 2 (weld, bad frames, bursts, untested retry) folded: hold in fault/jobs, open current = use, 1 s averages, 10 s relearn, 5 s blind, ask output; test_idle 39/0, mutate_idle 17/17 killed, core 201, 3 builds pass
+Idle-ok: all bench-independent firmware work is done and reviewed (FW-4 built); rest needs the bench
+Next step: bench items in README §0 (incl. idle band log, inverter burst period); nothing else bench-independent
+Last result: auto-off review 3 folded: hold only for weld/X2 and jobs, own-draw cap 2 A, same-tick press cancels; test_idle 39/0, 17 mutants killed, 3 builds pass

@@ -15,7 +15,7 @@ pc_idle_out_t pc_idle_step(pc_idle_t *s, const pc_idle_in_t *in) {
         if (s->acc_n) {
             const int a = (int)(s->acc_sum / (int64_t)s->acc_n); s->acc_sum = 0; s->acc_n = 0;
             if (!in->closed) { if (a > s->band_ma || a < -s->band_ma) busy = true; }   /* open but current flows (a weld, review 2 B1): use */
-            else if (!s->base_ok) {                                              /* learn the own draw from 1 min of quiet seconds: no AC, |I| <= 1.5 A (review 1 B1, M1) */
+            else if (!s->base_ok) {                                              /* learn the own draw from 1 min of quiet seconds: no AC, |I| <= 2 A (review 1 B1, M1; review 3) */
                 if (in->ac || a > PC_IDLE_OWN_MAX_MA || a < -PC_IDLE_OWN_MAX_MA) learn_restart(s, now);
                 else { s->base_sum += a; s->base_n++;
                     if ((uint32_t)(now - s->t_closed) >= PC_IDLE_BASE_MS) { s->base_ma = (int)(s->base_sum / (int64_t)s->base_n); s->base_ok = true; s->t_idle = now; } }

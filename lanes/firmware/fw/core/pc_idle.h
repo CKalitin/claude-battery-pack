@@ -6,7 +6,7 @@
 #include <stdint.h>
 #define PC_IDLE_BAND_MA     500      /* within 0.5 A of the pack's own draw = no load ⚠️ (set from the shunt offset at bring-up) */
 #define PC_IDLE_BASE_MS     60000u   /* the pack's own draw is measured over the first minute after a close */
-#define PC_IDLE_OWN_MAX_MA  1500     /* the pack's own draw is at most ~1.4 A (18.2 W worst, FW-4): a larger current while learning is a load, not own draw */
+#define PC_IDLE_OWN_MAX_MA  2000     /* the pack's own draw is at most ~1.5 A (18.2 W worst at 12.0 V, FW-4; review 3: 2 A margin): a larger current while learning is a load, not own draw */
 #define PC_IDLE_WARN_MS     300000u  /* the dashboard and LEDs warn for the last 5 min ⚠️ */
 #define PC_IDLE_AVG_MS      1000u    /* the current is judged as 1 s averages (100 samples), so inverter bursts and single noisy samples don't decide anything */
 #define PC_IDLE_LOW_MS      10000u   /* below the baseline for 10 s: a small load learned at the close has gone; learn again */
@@ -14,7 +14,7 @@
 #define PC_IDLE_ASK_MS      60000u   /* while due, the off is asked again every 60 s (an off that OTA blocked or that was dropped) */
 typedef struct {
     uint32_t now_ms; bool closed;          /* contactor closed (CLOSED, charging included) */
-    bool hold;                             /* never switch off now: fault latched (e.g. a weld), self-test or precharge job running */
+    bool hold;                             /* never switch off now: a weld or X2 (current may flow with everything open), self-test or precharge job running */
     bool ac, activity, shunt_ok;           /* AC present, a button press this tick, current valid this sample */
     bool web;                              /* the dashboard was read this tick: counts as use only with the contactor open (Wi-Fi is the point there; closed, loads decide) */
     int current_ma;                        /* + = discharge */
