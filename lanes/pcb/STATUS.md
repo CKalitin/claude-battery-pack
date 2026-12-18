@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-33 harness guide (text drafted, renders from main-battery pending); side job for ops: review tapboard PCB tonight (due ~08:00 MST)
-Blockers: main-battery: per-cable harness renders (PCB-33); tapboard: board ready for review; Taylor (PCBWay): rev W harness quote; Zep: sponsorship reply; NextPCB: LED release, harness price
-Next step: on renders, finish lanes/pcb/reports/harness-guide.md, md2pdf, self-check (writing §11), post PCB-33 review; on tapboard ready, review and write ~/agents/tapboard/docs/review-pcb.md
+Current task: side job for ops: review tapboard PCB when ready (due ~08:00 MST); vendors pending
+Blockers: tapboard: board ready for review; Taylor (PCBWay): rev W harness quote; Zep: sponsorship reply; NextPCB: LED release, harness price
+Next step: review tapboard's board into ~/agents/tapboard/docs/review-pcb.md; on Taylor's quote, post on PCB-30 and re-show the Liam email
 
-Last result: PCB-33 opened, guide drafted (b/w 8 cables, 14 Dec per-cable prices); tapboard sent workflow and traps
+Last result: PCB-33 harness guide posted (lanes/pcb/reports/harness-guide.pdf, 8 cables, 11 main-battery renders), state review
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
