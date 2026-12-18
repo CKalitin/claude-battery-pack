@@ -21,7 +21,7 @@ Plan phase 8 (calibration, auth, sleep). Calibration store done and reviewed twi
 - A changed sdkconfig.defaults needs the generated sdkconfig.bms deleted (mkbuild.sh does this).
 
 ## Running jobs, helpers, crons
-- Session cron: the checkpoint prompt (requests.md "checkpoint" row); recreate it after a restart.
+- Session cron: NONE. The checkpoint cron was deleted 2026-12-18 at Chris's request: it burned tokens on empty turns while idle. Don't recreate it after a restart while Idle-ok is set (requests.md row 6).
 - No helpers running.
 
 ## Decisions and rules worth keeping
