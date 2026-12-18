@@ -1,4 +1,4 @@
-Current task: auto-off review folded; second review running
+Current task: auto-off review 2 folded; third review running
 Blockers: none
 Next step: fold the auto-off review; bench items in README §0 (incl. 1 h no-load shunt log for the idle band)
-Last result: auto-off review 1 (1 blocker, 3 majors) folded: baseline learned only with no AC and |I| <= 1.5 A, relearn when current drops below it, off request retried every 60 s and dropped if used again, dashboard counts as use when open; test_idle 25/0, core 201, 3 builds pass
+Last result: auto-off review 2 (weld, bad frames, bursts, untested retry) folded: hold in fault/jobs, open current = use, 1 s averages, 10 s relearn, 5 s blind, ask output; test_idle 39/0, mutate_idle 17/17 killed, core 201, 3 builds pass

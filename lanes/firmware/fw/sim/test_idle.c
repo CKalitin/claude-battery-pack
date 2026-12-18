@@ -36,18 +36,43 @@ int main(void) {
       pc_idle_init(&s, 1 * H, 600000, 0); s.band_ma = 150; x.current_ma = 450; run(&s, &x, 30 * 60000); x.current_ma = 650; o = run(&s, &x, 2 * H); T(!o.off, "band narrowed to 0.15 A: a 200 mA load keeps the pack on"); }
     { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 5450};   /* review B1: a 60 W load already running at the close */
       pc_idle_out_t o = run(&s, &x, 3 * H); T(!o.off && !s.base_ok, "load running from the close: never learned as own draw, never off");
-      x.current_ma = 450; o = run(&s, &x, 3 * H + 60000 + 1000); T(!o.off && s.base_ok && s.base_ma == 450, "load removed: own draw learned 1 min later");
+      x.current_ma = 450; o = run(&s, &x, 3 * H + 30000); T(!o.off && !s.base_ok, "load removed: still learning 30 s later (window restarted by the load)");
+      o = run(&s, &x, 3 * H + 60000 + 1000); T(!o.off && s.base_ok && s.base_ma == 450, "own draw learned 1 min after the load stopped");
       o = run(&s, &x, 4 * H + 62000); T(o.off, "then off 1 h later"); }
     { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .ac = true, .current_ma = -25000};   /* review M1: closed while charging */
       run(&s, &x, 2 * H); T(!s.base_ok, "charging from the close: nothing learned");
       x.ac = false; x.current_ma = 450; pc_idle_out_t o = run(&s, &x, 3 * H + 62000); T(o.off, "charger unplugged: learns own draw, off 1 h later"); }
     { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 1250};   /* router (0.8 A) running at the close: learned as own draw */
-      run(&s, &x, 30 * 60000); x.current_ma = 450; pc_idle_out_t o = run(&s, &x, 30 * 60000 + 2000); T(!o.off && !s.base_ok, "router unplugged (0.8 A below the baseline): learns again");
-      o = run(&s, &x, 30 * 60000 + H + 63000); T(o.off, "then off 1 h after learning"); }
+      run(&s, &x, 30 * 60000); x.current_ma = 450; pc_idle_out_t o = run(&s, &x, 30 * 60000 + 5000); T(!o.off && s.base_ok, "router unplugged: a few seconds below the baseline don't relearn yet");
+      o = run(&s, &x, 30 * 60000 + 12000); T(!o.off && !s.base_ok, "router unplugged 10 s: learns again");
+      o = run(&s, &x, 30 * 60000 + H + 75000); T(o.off, "then off 1 h after learning"); }
     { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = false, .shunt_ok = true, .web = true};
       pc_idle_out_t o = run(&s, &x, H); T(!o.off, "contactor open, dashboard being read: stays on");
       pc_idle_init(&s, 1 * H, 600000, 0); x = (pc_idle_in_t){.closed = true, .shunt_ok = true, .current_ma = 450, .web = true};
       o = run(&s, &x, 2 * H); T(o.off, "contactor closed: an open dashboard tab does not hold off auto-off"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .ac = true, .current_ma = 450};   /* AC present, quiet current (charger idle) */
+      run(&s, &x, 2 * H); T(!s.base_ok, "AC present: nothing learned even at a quiet current"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = false, .shunt_ok = true, .hold = true};   /* review 2 B1 */
+      pc_idle_out_t o = run(&s, &x, 3 * H); T(!o.off, "fault latched (hold): never off");
+      x.hold = false; x.current_ma = 8000; o = run(&s, &x, 4 * H); T(!o.off, "open but 8 A flowing (a weld): never off");
+      x.current_ma = 30; o = run(&s, &x, 4 * H + 601000); T(o.off, "open, board draw only: off 10 min later"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .current_ma = 450}; pc_idle_out_t o = {0};   /* review 2 M1, M2: 100 Hz with one bad frame a minute and bursts */
+      for (uint32_t k = 0; x.now_ms < 2 * H && !o.off; k++, x.now_ms += 10) {
+          x.shunt_ok = k % 6000 != 0;                                                      /* one bad SPI frame a minute */
+          x.current_ma = k % 50 < 5 ? 2950 : 200;                                          /* saving-mode bursts: 2.95 A for 50 ms in every 0.5 s, 0.45 A average */
+          o = pc_idle_step(&s, &x); }
+      T(o.off && x.now_ms < H + 70000 + 2000, "one bad frame a minute and inverter bursts: learns and switches off on time"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450};   /* review 2 M3: the repeat */
+      pc_idle_out_t o = run(&s, &x, H + 61000); T(o.off && o.ask, "due: asks");
+      x.now_ms += 1000; o = pc_idle_step(&s, &x); T(o.off && !o.ask, "asks once, not every tick");
+      for (; x.now_ms < H + 61000 + 61000 && !o.ask; x.now_ms += 1000) { o = pc_idle_step(&s, &x); }
+      T(o.ask && x.now_ms >= H + 61000 + 60000, "asks again 60 s later");
+      x.activity = true; o = pc_idle_step(&s, &x); T(!o.off && !o.ask, "used again: not due, no ask"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = 450};   /* after learning: AC, lost reading */
+      run(&s, &x, 2 * 60000); x.ac = true; pc_idle_out_t o = run(&s, &x, 3 * H); T(!o.off && s.base_ok, "learned, then AC plugged at a quiet current: never off");
+      x.ac = false; x.shunt_ok = false; o = run(&s, &x, 6 * H); T(!o.off, "learned, then no current reading for hours: never off blind"); }
+    { pc_idle_t s; pc_idle_init(&s, 1 * H, 600000, 0); pc_idle_in_t x = {.closed = true, .shunt_ok = true, .current_ma = -3000};   /* charging from DC (no AC sensed) at the close */
+      run(&s, &x, 2 * H); T(!s.base_ok, "3 A into the pack: not learned as own draw"); }
     printf("idle: %d checks, %d failures\n", n, f);
     return f != 0;
 }

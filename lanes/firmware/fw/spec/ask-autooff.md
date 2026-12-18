@@ -74,3 +74,11 @@ B
 - Minor: reading the dashboard counts as use with the contactor open only (an open tab doesn't keep a closed pack on).
 - Not done: the LED warning in the last 5 min waits for the LED display (plan phase 7). The core-off bench build has no auto-off (it never closes the contactor).
 - Known limit: a small load (under ~1 A) already running at the close is learned as own draw and gets cut after 1 h. Narrowing the band at the bench (FW-4) doesn't change that.
+
+## Review 2 folded (2026-12-18)
+- B1: never off while a fault is latched or a self-test or precharge job runs (`hold`), and with the contactor open a current beyond the band (a weld) counts as use. Before, a welded contactor could reach BQ SHUTDOWN with a load still drawing.
+- M1: single bad shunt frames are skipped; only 5 s with no valid current counts as use.
+- M2: the current is judged as 1 s averages (inverter saving-mode bursts average out), and the relearn needs 10 s below the baseline.
+- M3: the 60 s re-ask moved into pc_idle (`ask` output) so it is host-tested; main.c only acts on it.
+- Minor: the dashboard flag uses atomics. Tests renamed and extended; `sim/mutate_idle.py`: 17 mutants, all killed.
+- Left as is: an off can begin while an OTA upload starts (the old image survives a cut upload); an open dashboard tab keeps an open pack (0.4 W) on.

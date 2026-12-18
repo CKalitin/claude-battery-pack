@@ -76,7 +76,7 @@ static pc_hist_t s_hist; static SemaphoreHandle_t s_hx; static uint32_t s_hist_l
 static pc_soc_t s_soc, s_soc_pub;   /* display-only charge estimate: the core never reads it (pc_soc.h) */
 static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs_pub;   /* copies for /api/live, under s_mx */                                               /* latest Safety Status class, from the loop below */
 #define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
-static pc_idle_t s_idle; static pc_idle_out_t s_idle_o, s_idle_pub; static bool s_idle_fire, s_btn_any; static volatile bool s_web_any; static uint32_t s_idle_t_fire;   /* auto-off (core/pc_idle, FW-4) */
+static pc_idle_t s_idle; static pc_idle_out_t s_idle_o, s_idle_pub; static bool s_idle_fire, s_btn_any; static bool s_web_any;   /* auto-off (core/pc_idle, FW-4) */
 static pc_ledger_t s_led; static pc_ledger_blob_t s_led_pub;                         /* energy record (core/pc_ledger), _pub under s_mx */
 static pc_res_t s_res, s_res_pub;                                                  /* per-group resistance (core/pc_res), _pub under s_mx */
 static uint8_t s_bal_seen, s_bal_pub;                                             /* cells the BQ reports balancing (bit i = cell i+1); _pub under s_mx */
@@ -117,8 +117,9 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
             if ((m || want || (s_bal_seen && s_bal_seen != PC_BAL_UNKNOWN)) && hal_bq_balance(m)) want = m;   /* re-sent every second while on (restarts the BQ's 20 s timer); 0 until it takes */
         }
     }
-    {   const pc_idle_in_t ii = {.now_ms = x.now_ms, .closed = s_core.state == PC_CLOSED, .ac = x.ac_sense, .activity = s_btn_any, .web = s_web_any, .shunt_ok = sh, .current_ma = x.current_ma}; s_web_any = false;
-        const pc_idle_out_t io = pc_idle_step(&s_idle, &ii); if (io.off && (!s_idle_o.off || x.now_ms - s_idle_t_fire >= 60000u)) { s_idle_fire = true; s_idle_t_fire = x.now_ms; } if (!io.off) s_idle_fire = false;   /* used again before the off could be armed: drop the stale request */   /* re-asks every 60 s while still due: an off that OTA blocked or that was dropped (st_off OFF_DROPPED) is retried (review M2, M3) */ s_idle_o = io; s_btn_any = false; }   /* fires once per expiry */
+    {   const bool web = __atomic_exchange_n(&s_web_any, false, __ATOMIC_RELAXED);   /* set by the httpd task (bms_live) */
+        const pc_idle_in_t ii = {.now_ms = x.now_ms, .closed = s_core.state == PC_CLOSED, .hold = s_core.state == PC_FAULT || s_job, .ac = x.ac_sense, .activity = s_btn_any, .web = web, .shunt_ok = sh, .current_ma = x.current_ma};
+        const pc_idle_out_t io = pc_idle_step(&s_idle, &ii); if (io.ask) s_idle_fire = true; if (!io.off) s_idle_fire = false; s_idle_o = io; s_btn_any = false; }   /* ask: once when due, again every 60 s; a stale request is dropped once used again (review 1 M2, M3) */
     pc_ledger_step(&s_led, x.now_ms, ok && sh, x.stack_mv, x.current_ma);
     if (s_core.state == PC_READY && !own && pc_ledger_due(&s_led, x.now_ms)) ledger_nvs_save(&s_led, x.now_ms);   /* outputs off only: a flash write stalls both cores */
     if (x.now_ms / 1000 != s_res.t / 1000 || !s_res.have) pc_res_step(&s_res, x.now_ms, ok && sh, x.current_ma, x.cell_mv);   /* one pair per second, as the BQ scan */
@@ -137,7 +138,7 @@ bool bms_history(uint32_t span_s, pc_emit_t emit, void *ctx) {                  
 }
 size_t bms_live(char *o, size_t n) {                                                   /* httpd task: GET /api/live (web/api.md) */
     static pc_t p; static pc_in_t in; pc_live_extra_t x = {0}; static st_report_t r; static pc_soc_t soc;
-    s_web_any = true;                                                  /* the dashboard is open: counts as use while the contactor is open (pc_idle) */
+    __atomic_store_n(&s_web_any, true, __ATOMIC_RELAXED);                                                  /* the dashboard is open: counts as use while the contactor is open (pc_idle) */
     xSemaphoreTake(s_mx, portMAX_DELAY); soc = s_soc_pub; x.soc = &soc; p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; x.cal_rejected = s_info.cal_rejected; x.bal_mask = s_bal_pub; static pc_res_t res; res = s_res_pub; x.res = &res; static pc_ledger_blob_t lb; lb = s_led_pub; x.ledger = &lb; x.idle_left_s = s_idle_pub.off || !s_idle_pub.left_s ? -1 : (long)s_idle_pub.left_s; x.idle_warn = s_idle_pub.warn; x.ntc_spread_dc = r.ntc_spread_dc; xSemaphoreGive(s_mx);
     x.st_latched = r.latched; x.st_fault = r.fault; bool untested = false;           /* "pass" only when every check passed (review m7); else fail or incomplete */
     for (int i = 0; i < ST_COUNT; i++) { if (r.r[i] == ST_FAIL && !x.st_first) x.st_first = st_name((st_id_t)i); if (r.r[i] == ST_NOT_TESTED) untested = true; }
