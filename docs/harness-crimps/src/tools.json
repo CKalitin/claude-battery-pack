@@ -1,0 +1,304 @@
+[
+ {
+  "key": "MFJ",
+  "mpn": "0039000038",
+  "photo": "photos/MFJ.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/1244/0039000038.jpg",
+  "maker_tool": {
+   "mpn": "63819-0900 (Molex part 0638190900)",
+   "name": "Hand crimper 16-24 AWG side-entry",
+   "price_usd": 252.13,
+   "source_url": "https://www.digikey.com/en/search?keywords=0638190900"
+  },
+  "generic_tool": {
+   "name": "iCrimp IWS-1424A open-barrel crimper 24-14 AWG (B01M1YK5FM)",
+   "price": 26.99,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B01M1YK5FM",
+   "fits_note": "Cheap open-barrel crimper; may not make a proper Molex F-crimp, fit not verified by me."
+  },
+  "notes": "DigiKey 0638190900 price 252.13 but QuantityAvailable none (not stocked). Molex terminal listed 18-24 AWG. Tool-to-terminal pairing taken from the brief, not confirmed from a Molex document."
+ },
+ {
+  "key": "XH",
+  "mpn": "SXH-001T-P0.6",
+  "photo": "photos/XH.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/821/sxh-001t-p0.6.JPG",
+  "maker_tool": {
+   "mpn": "WC-110",
+   "name": "JST hand crimper 22-28 AWG",
+   "price_usd": 536.51,
+   "source_url": "https://www.digikey.com/en/search?keywords=WC-110"
+  },
+  "generic_tool": {
+   "name": "iCrimp IWS-3220M micro connector pin crimper 32-20 AWG (B078WPT5M1)",
+   "price": 39.99,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B078WPT5M1",
+   "fits_note": "Sized for 0.03-0.52 mm2 pins; XH contact is 22-28 AWG. Fit not verified by me beyond the AWG range."
+  },
+  "notes": "JST XH catalog lists only machine/applicator tooling (AP-K2N, MKS-L). WC-110 as the hand crimper for SXH-001T-P0.6 comes from an RS Components listing (hken.rs-online.com 6880912), loose-piece contacts, 22-28 AWG. Contact is 22-28 AWG, not 18."
+ },
+ {
+  "key": "VH",
+  "mpn": "SVH-21T-P1.1",
+  "photo": "photos/VH.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/2576/SVH-21T-P1.1%2C%20SVH-41T-P1.1.jpg",
+  "maker_tool": null,
+  "generic_tool": {
+   "name": "iCrimp IWS-1424A open-barrel crimper 24-14 AWG (B01M1YK5FM)",
+   "price": 26.99,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B01M1YK5FM",
+   "fits_note": "Contact is 18-22 AWG; fit not verified by me."
+  },
+  "notes": "Could not confirm JST's hand tool for SVH-21T-P1.1: JST VH catalog lists only applicators (AP-K2N, MKS-L). An RS page links a 'JST WC crimp tool for SVH contacts' but gave no part number. DigiKey shows JST YC-160R 'hand crimper for loose contacts' at 702.51 (not verified as the VH tool)."
+ },
+ {
+  "key": "PN18_RING",
+  "mpn": "PN18-56R-C",
+  "photo": "photos/PN18_RING.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/2287/MFG_PN18_R.jpg",
+  "maker_tool": {
+   "mpn": "CT-1551",
+   "name": "Panduit hand crimper 10-22 AWG side-entry",
+   "price_usd": 419.91,
+   "source_url": "https://www.digikey.com/en/search?keywords=CT-1551"
+  },
+  "generic_tool": {
+   "name": "iCrimp 5-jaw ratchet crimping set, insulated and non-insulated terminals AWG 20-2 (B0195VXA10)",
+   "price": 47.97,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B0195VXA10",
+   "fits_note": "Use the insulated-terminal jaw. 18-22 AWG ring."
+  },
+  "notes": "Panduit PN18-56R-C datasheet 'For Use With': CT-100, CT-1550, CT-1551, CT-2300/ST, CT-2500/L. CT-100B (Pan-Term plier) is 83.79 on DigiKey, listed as CT-100 variant; not confirmed identical to CT-100. NOTE: PN18-56R-C is a 5/16 in stud ring (DigiKey), tongue width 0.25 in, ID 0.165 in per datasheet; the brief said #10/M8, which does not match. PN18-6R-C is #6 stud (DigiKey), same family."
+ },
+ {
+  "key": "P18_UNINS",
+  "mpn": "P18-8R-C",
+  "photo": "photos/P18_UNINS.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/572/MFG_PXX-XXR-X.jpg",
+  "maker_tool": {
+   "mpn": "CT-1551",
+   "name": "Panduit hand crimper 10-22 AWG side-entry",
+   "price_usd": 419.91,
+   "source_url": "https://www.digikey.com/en/search?keywords=CT-1551"
+  },
+  "generic_tool": {
+   "name": "iCrimp 5-jaw ratchet crimping set, insulated and non-insulated terminals AWG 20-2 (B0195VXA10)",
+   "price": 47.97,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B0195VXA10",
+   "fits_note": "Use the non-insulated jaw. Brazed-seam #8 stud ring, 18-22 AWG."
+  },
+  "notes": "Panduit 'for use with' not read for P18 (PDF text lacked it); CT-1551 is the generic Panduit 10-22 AWG tool. P18-8R-C is a #8 stud ring."
+ },
+ {
+  "key": "PIDG35605",
+  "mpn": "35605",
+  "photo": "photos/PIDG35605.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/828/35605.JPG",
+  "maker_tool": {
+   "mpn": "59287-2 (HHHT PIDG 12-10)",
+   "name": "TE heavy hand tool 10-12/14-16 AWG",
+   "price_usd": 1921.07,
+   "source_url": "https://www.digikey.com/en/search?keywords=59287-2"
+  },
+  "generic_tool": {
+   "name": "Klein Tools 3005CR ratcheting insulated terminal crimper 10-22 AWG (B07WMB61J5)",
+   "price": 46.9,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
+   "fits_note": "PIDG is insulated with insulation-grip; 12-10 yellow barrel. Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
+  },
+  "notes": "TE sites blocked my download of the instruction sheet. 59287-2 and 59239-4 (1743.09, not stocked) are named for 35605 by distributor listings, not confirmed from TE. 35605 is a #8 stud ring (DigiKey), not #10."
+ },
+ {
+  "key": "QC250_INS",
+  "mpn": "2-520184-2",
+  "photo": "photos/QC250_INS.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/407/2-52018.jpg",
+  "maker_tool": {
+   "mpn": "(not looked up)",
+   "name": "TE tool not confirmed",
+   "price_usd": null,
+   "source_url": ""
+  },
+  "generic_tool": {
+   "name": "Klein Tools 3005CR ratcheting insulated terminal crimper 10-22 AWG (B07WMB61J5)",
+   "price": 46.9,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
+   "fits_note": "Fully insulated .250 FASTON, 18-22 AWG (22-18). Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
+  },
+  "notes": "Used TE 2-520184-2 (DigiKey: QC RCPT 18-22AWG .250, 128k stock, 0.34 USD). Panduit DNF18-250FIB-M (0.67, 75k stock) is the alternative. Maker hand tool not confirmed: for the Panduit DNF part use CT-1551 if its datasheet lists it (not checked)."
+ },
+ {
+  "key": "PIGGY",
+  "mpn": "62253-2",
+  "photo": "photos/PIGGY.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/416/62253-2.jpg",
+  "maker_tool": {
+   "mpn": "(not confirmed)",
+   "name": "No TE hand tool for 14-10 AWG found",
+   "price_usd": null,
+   "source_url": ""
+  },
+  "generic_tool": {
+   "name": "iCrimp 5-jaw ratchet set incl. non-insulated jaw (B0195VXA10)",
+   "price": 47.97,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B0195VXA10",
+   "fits_note": "Open-barrel F-crimp, not a closed butt barrel; fit of a generic jaw is not verified."
+  },
+  "notes": "TE drawing download blocked. RS listing notes a 22-14 AWG tool only; none found for 14-10. Part is non-insulated, 14-10 AWG, DigiKey 0.37 USD."
+ },
+ {
+  "key": "QC250_10",
+  "mpn": "DNF10-250FIB-2K",
+  "photo": "photos/QC250_10.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/1290/MFG_DNF10-250FIB-2K.jpg",
+  "maker_tool": {
+   "mpn": "CT-1551",
+   "name": "Panduit hand crimper 10-22 AWG side-entry",
+   "price_usd": 419.91,
+   "source_url": "https://www.digikey.com/en/search?keywords=CT-1551"
+  },
+  "generic_tool": {
+   "name": "Klein Tools 3005CR ratcheting insulated terminal crimper 10-22 AWG (B07WMB61J5)",
+   "price": 46.9,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
+   "fits_note": "12-10 AWG insulated .250 receptacle (Panduit DNF10-250FIB-2K, 0.74 USD, 22k stock, used here). Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
+  },
+  "notes": "Panduit tool for DNF10 not read from its datasheet; CT-1551 covers 10-22 AWG range."
+ },
+ {
+  "key": "FERRULE10",
+  "mpn": "3200548",
+  "photo": "photos/FERRULE10.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/581/3200548.JPG",
+  "maker_tool": {
+   "mpn": "(Phoenix CRIMPFOX, not looked up)",
+   "name": "",
+   "price_usd": null,
+   "source_url": ""
+  },
+  "generic_tool": {
+   "name": "Klein Tools 34055 ferrule crimper square, 10-22 AWG (B0D98N52HS)",
+   "price": 34.99,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B0D98N52HS",
+   "fits_note": "Square crimp for bootlace ferrules, covers 10 AWG / 6 mm2 per its title."
+  },
+  "notes": "Used Phoenix Contact 3200548 (DigiKey: ferrule DIN 10 AWG yellow, 0.44 USD, 49k stock). Panduit CT-1002 (10-26 AWG) 459.97 is a Panduit ferrule-type tool on DigiKey, not verified as the specified tool."
+ },
+ {
+  "key": "FLAG10",
+  "mpn": "(not found)",
+  "photo": "photos/FLAG10.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/574/MFG_PV10-XXR-X.jpg",
+  "maker_tool": {
+   "mpn": "(n/a)",
+   "name": "",
+   "price_usd": null,
+   "source_url": ""
+  },
+  "generic_tool": {
+   "name": "Klein Tools 3005CR ratcheting insulated terminal crimper 10-22 AWG (B07WMB61J5)",
+   "price": 46.9,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
+   "fits_note": "Would suit a 12-10 AWG insulated terminal. Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
+  },
+  "notes": "Could not find a stocked flag-style (right angle) 12-10 AWG 5/16 ring on DigiKey API or by web search. Photo is Panduit PV10-56R-L, a STRAIGHT ring, not a flag; do not treat as the flag part."
+ },
+ {
+  "key": "RING10",
+  "mpn": "PV10-56R-L",
+  "photo": "photos/RING10.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/574/MFG_PV10-XXR-X.jpg",
+  "maker_tool": {
+   "mpn": "(Panduit CT-1551 likely, not confirmed)",
+   "name": "Panduit hand crimper 10-22 AWG side-entry",
+   "price_usd": 419.91,
+   "source_url": "https://www.digikey.com/en/search?keywords=CT-1551"
+  },
+  "generic_tool": {
+   "name": "Klein Tools 3005CR ratcheting insulated terminal crimper 10-22 AWG (B07WMB61J5)",
+   "price": 46.9,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
+   "fits_note": "12-10 AWG vinyl insulated ring. Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
+  },
+  "notes": "DigiKey PV10-56R-L 1.59 USD, only 37 in stock. Alternatives with stock: TE 35111 (1.04, 3.7k, PIDG-type 10-12 AWG 5/16 ring)."
+ },
+ {
+  "key": "PP45",
+  "mpn": "261G2-LPBK",
+  "photo": "photos/PP45.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/201/MFG_261G2.jpg",
+  "maker_tool": {
+   "mpn": "1309G3",
+   "name": "Anderson Powerpole 45 crimp tool: frame, die and locator for #10/14",
+   "price_usd": 376.83,
+   "source_url": "https://www.digikey.com/en/search?keywords=1309G3"
+  },
+  "generic_tool": {
+   "name": "iCrimp ratcheting crimper for 15/30/45 A Powerpole contacts (B01MSQPTDS)",
+   "price": 34.99,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B01MSQPTDS",
+   "fits_note": "Made for Powerpole 15/30/45; title does not state the AWG range, check listing before buying for 10 AWG."
+  },
+  "notes": "Anderson 1309G3 is the official 45 A tool per web search (andersonpower.com), DigiKey 376.83 USD, 26 in stock. 1368 is a 11,319.90 USD industrial tool; 1309G6 shows 0.00 (not sold alone). Contact 261G2-LPBK 1.13 USD. Housings: 1327 red 0.73 and 1327G6 black 0.73, both photos in photos/ (PP45_HSG_*)."
+ },
+ {
+  "key": "GJOINT",
+  "mpn": "JN418-212-DN",
+  "photo": "photos/GJOINT.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/6358/MFG_JN418-212-DN.jpg",
+  "maker_tool": {
+   "mpn": "CT-100B",
+   "name": "Panduit Pan-Term crimp tool plier",
+   "price_usd": 83.79,
+   "source_url": "https://www.digikey.com/en/search?keywords=CT-100B"
+  },
+  "generic_tool": {
+   "name": "Klein Tools 3005CR ratcheting insulated terminal crimper 10-22 AWG (B07WMB61J5)",
+   "price": 46.9,
+   "currency": "CAD",
+   "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
+   "fits_note": "Insulated butt splice 12-18 AWG. Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
+  },
+  "notes": "JN418-212-DN is a nylon, fully insulated, closed-end butt splice (single opening), 12-18 AWG, natural, 'Pan-Term', 0.67 USD, 1000 stock. Panduit datasheet 'For Use With': CT-100, CT-1550, CT-1551, CT-2500/L. CT-100B listed as 'Crimp tool plier Pan-Term'; whether B equals CT-100 not confirmed."
+ },
+ {
+  "key": "WAGO",
+  "mpn": "221-412",
+  "photo": "photos/WAGO.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/4121/MFG_221-412.jpg",
+  "maker_tool": null,
+  "generic_tool": null,
+  "notes": "Photo only. DigiKey: 2-conductor lever splice, 24-12 AWG, 0.62 USD. No tool."
+ },
+ {
+  "key": "SOLDERSLEEVE",
+  "mpn": "CWT-9002",
+  "photo": "photos/SOLDERSLEEVE.jpg",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/906/470037-000.jpg",
+  "maker_tool": null,
+  "generic_tool": null,
+  "notes": "Photo only. TE solder sleeve, red polyolefin, 42 mm, max 2.7 mm cable (DigiKey 0.81 USD). Heat tool: TE IR-550 infrared tool is its SolderSleeve tool per search; I did NOT confirm that TE names it for CWT-9002; a heat gun is the usual alternative. Check TE's installation instruction."
+ },
+ {
+  "key": "PP45_HSG_RED_1327",
+  "mpn": "1327 red / 1327G6 black housing",
+  "photo": "photos/PP45_HSG_RED_1327.jpg (red), photos/PP45_HSG_BLK_1327G6.jpg (black)",
+  "photo_source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/images/4848/MFG_2243_1327.jpg",
+  "maker_tool": null,
+  "generic_tool": null,
+  "notes": "Extra photos for PP45 housings. DigiKey 1327 (red) and 1327G6 (black), 0.73 USD each."
+ }
+]
