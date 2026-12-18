@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting on vendors; tapboard re-check only if it sends a new hash
-Blockers: Taylor (PCBWay): rev W harness quote; Zep: sponsorship reply; NextPCB: LED release, harness price
-Next step: review tapboard's board into ~/agents/tapboard/docs/review-pcb.md; on Taylor's quote, post on PCB-30 and re-show the Liam email
+Current task: waiting on Chris for PCB-30 (send Taylor reply and Liam email); vendors pending
+Blockers: Chris: OK the Taylor reply and Liam email on PCB-30 (PCBWay quoted about $386 for one set); Zep: sponsorship reply; NextPCB: LED release, harness price
+Next step: on Chris's answer, send taylor4 (attach revW xlsx via Gmail in Chrome) and/or liam22 word for word; post on PCB-30
 
-Last result: tapboard 7e01610 diff check: confirmed OK to order (M2, M4 closed; appended to ~/agents/tapboard/docs/review-pcb.md)
+Last result: Taylor quote \$385.82 one set (rev U); drafts taylor4/liam22 reviewed (opus, 3 majors fixed) and on PCB-30 card
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
