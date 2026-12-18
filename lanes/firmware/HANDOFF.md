@@ -2,12 +2,12 @@
 
 ## What I'm doing
 Plan phase 8 (calibration, auth, sleep). Calibration store done and reviewed twice (st_cal, cal_nvs, bring-up `cal` commands, shunt correction, 3V3 rail for the ESP NTCs, box-air display). Token lockout on POST /selftest and /api/ota done and reviewed.
-**Exact next step:** nothing bench-independent left. Done 2026-12-17: auto-off idle timer built and host-tested but off (core/pc_idle, Kconfig BMS_IDLE_OFF_MIN and BMS_IDLE_OPEN_MIN both 0); B2 cell-NTC spread per pcb rule (warn 10 K, fail 20 K) built and reviewed. mkbuild.sh now regenerates sdkconfig when a Kconfig default changes.
+**Exact next step:** nothing bench-independent left (B2 spread and the 1 h auto-off both done and reviewed 2026-12-18). Next work is the bench list in README §0.
 
 ## Open threads
 | Item | Waits on |
 |---|---|
-| FW-4 auto-off time (state `you`; recommendation B, 4 h) | Chris. On his answer: `issue decided FW-4 --quote …`, set BMS_IDLE_OFF_MIN to his pick and BMS_IDLE_OPEN_MIN to 10, rebuild all 3, then a fresh opus review of pc_idle and its main.c wiring (never reviewed yet). Note posted on FW-4: a short press opens a closed contactor (FW-2 B), so a load or the charger is the keep-alive |
+| FW-4 auto-off: closed 2026-12-18 (Chris: "1 hour") | Built: BMS_IDLE_OFF_MIN 60, OPEN 10, BAND_MA 500; 3 fresh reviews folded (spec/ask-autooff.md); bench: 1 h no-load shunt log (may narrow band to 100-200 mA, Chris asked about 100 mA loads), inverter burst period, LED wake in the learning minute |
 | FW-1, FW-3 (state `review`) | Chris reading them; nothing to do |
 | OTA: esp_ota_end must reject wrong-key and unsigned images | bench (spec/ota.md "Before /api/ota ships") |
 | LED orientation (k0 j0 bottom-left), power-up blue current, brightness | bench |
