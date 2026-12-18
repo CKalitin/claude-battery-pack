@@ -45,10 +45,10 @@ TERMS = {
  "VH":   dict(d="JST SVH-21T-P1.1", awg=(18, 22), od=(1.7, 3.0), a=10, datum="housing", src="Buerklin, JLCPCB, Farnell (OD); DigiKey API 2026-12-04: JST VH system (B6P-VH header) 10 A, 250 V; SVH-21T-P1.1 18-22 AWG, VHR-6N Active (40,258 stock); NTS-400P-SPEC 2026-03-26 names VHR + SVH-21T-P1.1 for CN500", off=(13.0, 19.0), off_src="⚠️ estimate (SVH-21T-P1.1 / VHR drawings not read)"),
  "PP45": dict(d="Anderson 261G2-LPBK", awg=(10, 14), od=(0, 4.45), a=45, datum="housing", src="Anderson PP15-45 data via search", off=(22.0, 33.0), off_src="⚠️ estimate: 1327 housing 24.6 long (model), 261G2 contact position not read"),
  "R8_18": dict(d="ring: insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="ring", hole="M8", src="class spec, vendor proposes MPN", off=(13.0, 17.0), off_src="⚠️ estimate: hole centre to rear of the conductor barrel; DFM review 13-16, CAD ring L = 17 (harness17.py); MPN open"),
- "R8_10": dict(d="Panduit PN10-56R-D ring, 5/16 (M8), 12-10 AWG", awg=(10, 12), od=(3.05, 5.72), a=None, datum="ring", hole="M8", src="Panduit PN10-56R-D drawing A41186 rev 14 sh. 1: #12-10 AWG stranded and solid Cu; insulation 3.05-5.72; hole H 8.4; L 30.7, W 13.2; strip 7.1 +0.8/-0; tools CT-1550/1551 (not UL/CSA with #10 solid), CT-2500", off=(23.3, 24.9), off_src="Panduit A41186 rev 14: M (hole centre to sleeve end) 24.1"),
- "KL41R8": dict(d="Klauke 41R8 90 deg up-turned tubular lug, 6 mm2, M8, tinned Cu (tube-lug crimper)", awg=(10, 10), od=(0, 9.9), a=None, datum="ring", hole="M8", src="Klauke main catalogue 2014 p.36 row '41R8 ... M8 ... 3,5 9 14 8,4 6,5 10,0 13' (bore 3.5, depth 9, b 14, hole 8.4, barrel OD 6.5, c1 10.0, l3 13); Klauke STEP 41R8.stp (2020-09-18): t 1.40, barrel axis 16.25 from the hole, barrel top 14.8 above the ring centre plane. ⚠️ maker states class 2 stranding; UL3321 is finer: first-article pull. Source Cablectrix UK (no DigiKey part)", off=(14.1, 15.5), off_src="Klauke STEP: the wire leaves the barrel top 14.1-15.5 above the ring faces (90 deg up-turned)"),
- "STRIP11": dict(d="strip 11, not tinned (the customer fits a WAGO 221-412 at lid assembly)", awg=(12, 24), od=(0, 9.9), a=None, datum="strip", src="WAGO 221-412 data sheet 10.12.2026: strip 11; no solder under a clamp (IPC/WHMA-A-620)", off=(10.5, 11.5), off_src="datum = stripped tip; strip 11"),
- "STRIP13": dict(d="strip 12.7, not tinned (the customer fits a Panduit JN418-212-DN G joint at lid assembly)", awg=(12, 18), od=(0, 4.19), a=None, datum="strip", src="Panduit customer drawing JN418-212 (N41343BA/08): strip 12.7 +0.8/-0", off=(12.2, 13.5), off_src="datum = stripped tip; strip 12.7"),
+ "R8_10": dict(d="Panduit PN10-56R-D ring, 5/16 (M8), 12-10 AWG; strip 7.1 +0.8/-0, Panduit CT-1550 tool", awg=(10, 12), od=(3.05, 5.72), a=None, datum="ring", hole="M8", src="Panduit PN10-56R-D drawing A41186 rev 14 sh. 1: #12-10 AWG stranded and solid Cu; insulation 3.05-5.72; hole H 8.4; L 30.7, W 13.2; strip 7.1 +0.8/-0; tools CT-1550/1551 (not UL/CSA with #10 solid), CT-2500", off=(23.3, 24.9), off_src="Panduit A41186 rev 14: M (hole centre to sleeve end) 24.1"),
+ "KL41R8": dict(d="Klauke 41R8 90 deg up-turned tubular lug, 6 mm2, M8, tinned Cu; strip 9 (barrel depth), Klauke K05 hex die", awg=(10, 10), od=(0, 9.9), a=None, datum="ring", hole="M8", src="Klauke main catalogue 2014 p.36 row '41R8 ... M8 ... 3,5 9 14 8,4 6,5 10,0 13' (bore 3.5, depth 9, b 14, hole 8.4, barrel OD 6.5, c1 10.0, l3 13); Klauke STEP 41R8.stp (2020-09-18): t 1.40, barrel axis 16.25 from the hole, barrel top 14.8 above the ring centre plane. ⚠️ maker states class 2 stranding; UL3321 is finer: first-article pull. Source Cablectrix UK (no DigiKey part)", off=(14.1, 15.5), off_src="Klauke STEP: the wire leaves the barrel top 14.1-15.5 above the ring faces (90 deg up-turned)"),
+ "STRIP11": dict(d="strip 11, not tinned, no terminal", awg=(12, 24), od=(0, 9.9), a=None, datum="strip", src="for the WAGO 221-412 the customer fits (data sheet 10.12.2026: strip 11); no solder under a clamp (IPC/WHMA-A-620)", off=(10.5, 11.5), off_src="datum = stripped tip; strip 11"),
+ "STRIP13": dict(d="strip 12.7, not tinned, no terminal", awg=(12, 18), od=(0, 4.19), a=None, datum="strip", src="for the Panduit JN418-212-DN joint the customer makes (drawing N41343BA/08: strip 12.7 +0.8/-0)", off=(12.2, 13.5), off_src="datum = stripped tip; strip 12.7"),
  "F8_10": dict(d="FLAG ring (tongue at 90 deg to barrel, wire leaves upward): insulated nylon, tinned Cu, closed barrel, 5/16 in (M8) hole, 12-10 AWG, MPN OPEN", awg=(10, 12), od=(0, 6.4), a=None, datum="ring", hole="M8", src="class spec, vendor proposes MPN", off=(10.0, 22.0), off_src="⚠️ estimate: flag ring, hole centre to barrel end along the wire, MPN open"),
  "R3_22": dict(d="ring: insulated nylon, tinned Cu, closed barrel, M3 hole, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="ring", hole="M3", src="class spec", off=(8.0, 14.0), off_src="⚠️ estimate: M3 ring 22-18 AWG, MPN open"),
  "R4_22": dict(d="ring: insulated nylon, tinned Cu, closed barrel, M4 hole, 22-18 AWG, MPN OPEN", awg=(18, 22), od=(0, 3.4), a=None, datum="ring", hole="M4", src="class spec", off=(9.0, 15.0), off_src="⚠️ estimate: M4 ring 22-18 AWG, MPN open"),
@@ -202,16 +202,16 @@ def W(ap, net, bp, wire, col, L, ta, tb, amps, tol=DEF, prov=True, stud=(None, N
                 unfused=unfused, board_cu=board_cu, route=route, tab=tab, bom_skip=bom_skip, rte=rte, flag=flag, alias=tuple(alias))
 E = lambda pins: dict(ap=pins, net="EMPTY", bp="-", wire=None, col="-", L=None, tol=None, ta="NONE", tb="NONE", amps=0, prov=False, stud=(None, None), extra="",
                      unfused=None, board_cu=None, route=None, tab=(None, None), bom_skip=(False, False), rte=(None, None), flag=None, alias=())
-def C(id, name, status, a, b, wires, notes, label, sleeve, mains=False, loose=(), fit=()):
+def C(id, name, status, a, b, wires, notes, label, sleeve, mains=False, loose=(), fit=(), mains_test="vendor"):
     """loose = [(item, qty, how)]: parts that travel with the cable but are not fitted by the vendor (qty 0 = counted on another cable)."""
-    return dict(id=id, name=name, status=status, a=a, b=b, wires=wires, notes=notes, label=label, sleeve=sleeve, mains=mains, loose=list(loose), fit=list(fit))
+    return dict(id=id, name=name, status=status, a=a, b=b, wires=wires, notes=notes, label=label, sleeve=sleeve, mains=mains, loose=list(loose), fit=list(fit), mains_test=mains_test)
 TIE = "no sleeve; bundle tied, first tie <= 25 mm from each connector, then every 50 mm (harnesses.md 3b)"
 HIPOT = ("MAINS TEST (PROPOSED): HIPOT 1500 V AC 1 s, L and N joined to PE, trip <= 5 mA; earth continuity <= 0.1 ohm end to end; "
          "100 % of assemblies. Route and tie separate from all low-voltage wiring (W5).")
 HIPOT_REL = ("MAINS TEST, every assembly: HIPOT 1500 V AC 1 s, L and N joined to PE, trip <= 5 mA; earth continuity <= 0.1 ohm end to end. "
              "Route and tie separate from all low-voltage wiring (W5).")
-HOME_MAINS = ("MAINS TEST after lid assembly (Christopher, main-battery build steps): INSULATION TEST with L and N joined, to PE; earth continuity <= 0.1 ohm end to end. "
-              "Route and tie separate from all low-voltage wiring (W5).")
+HOME_MAINS = ("MAINS TEST after lid assembly (Christopher, main-battery harnesses.md 'Home build of the lid mains'): first unplug C15's C13 from the charger and C16 from CN500 (their surge parts conduct near 500 V); "
+              "INSULATION TEST L and N tied together to PE, 500 V DC, >= 100 Mohm; earth continuity <= 0.1 ohm at 1 A end to end. Route and tie separate from all low-voltage wiring (W5).")
 EARTH = ("Earth rings land on bare-thread PEM hardware pressed and coat-capped by SCS (D58): ring, DIN 6797 J washer, nut or ISO 7380 screw; "
          "no masking, no external-tooth washer. Torques per docs/torque.md (S-M3-0 0.4 N m, FH-M4-12 1.5 N m total, FH-M3-10 0.5 N m). Bond test >= 10 A, <= 0.1 ohm after assembly.")
 CHG_TB = ("NPB-360-12TB terminal wire range is not stated in NPB-360-SPEC 2026-07-06 text: the 6 mm2 ferrule fit is unconfirmed "
@@ -283,21 +283,21 @@ C("C13", "P3 inverter +, Christopher builds", "PROVISIONAL", "Anderson 1327 red,
   ["Mates per NTS-400P-SPEC; TB1 not checked on the unit. 41 A, 50 A MRBF. 261G2-LPBK takes 14-10 AWG with insulation OD <= 4.45 mm: hence UL3321, not UL1015.",
    "Pass 10 bend: 1.4 x OD, listed, not fixed."], "P3 INV+", "adhesive-lined heat shrink over the ring barrel"),
 C("C14", "P4 inverter -, Christopher builds", "PROVISIONAL", "Anderson 1327G6 black, PP45", "Klauke 41R8 90 deg up-turned ring (shunt node B, M8)",
-  [W("TB1 black","INV -","node B","P10","black",230,"PP45","KL41R8",41,stud=(None,"node B nut"),route=171.4)],
+  [W("TB1 black","INV -","node B","P10","black",235,"PP45","KL41R8",41,stud=(None,"node B nut"),route=171.4)],
   ["TB1 not checked on the unit. 261G2-LPBK insulation OD <= 4.45 mm: hence UL3321."], "P4 INV-", "adhesive-lined heat shrink over the ring barrel"),
 C("C15", "A1 mains in, 120 V, Christopher builds (with C17)", "HOME BUILD", "Schurter 3-144-633 (6100-3) inlet bought under C17 (its PE lead soldered there): L / N soldered and booted on its 3.5 x 0.8 lugs", "L-com ACPWRC-C13LR right-angle C13 (buy it), screw clamps 14-18 AWG",
   [W("L","LINE","L","A18","black (3075 BK005)",320,"SLD6100","SCREW",5,extra="incl. 150 loop",route=117.7,prov=False),W("N","NEUTRAL","N","A18","white (3075 WH005)",320,"SLD6100","SCREW",5,extra="incl. 150 loop",route=117.7,prov=False)],
-  ["MAINS. BUILD (Christopher, at lid assembly, MB-44), with C17: on C17's inlet, strip L and N 6, slide a 12 mm Qualtek Q5-3X-1/4 boot on, hook the conductor through the lug hole (wrap >= 180 deg round the 3.5 x 0.8 lug if the hole clears < 1.5: the hole is not dimensioned by Schurter, check it on the first article), solder IPC/WHMA-A-620 class 2, insulation gap <= 2, shrink the boot over lug + joint + >= 5 of insulation.",
+  ["MAINS. BUILD (Christopher, at lid assembly, MB-44), with C17: on C17's inlet, strip L and N 6, slide a 12 mm Qualtek Q5-3X-1/4 boot on, hook the conductor through the lug hole (wrap >= 180 deg round the 3.5 x 0.8 lug if the hole clears < 1.5: the hole is not dimensioned by Schurter, check it before soldering), solder IPC/WHMA-A-620 class 2, insulation gap <= 2, shrink the boot over lug + joint + >= 5 of insulation.",
    "C13 end: buy 1 x L-com ACPWRC-C13LR; L to L, N to N, and C17's charger PE lead to the PE screw; no tinning under the screws. Slide 40 mm of Qualtek Q5-3X-3/8-01-QB48IN-25 over the three leads where the C13 cord clamp closes and shrink it, so the clamp grips a round jacket; then 20 N pull on the jacket at the clamp.",
    "Length: A1 route 117.7 + 50 -> 170 + 150 lid loop = 320, inlet lug hole to the C13 face. TEST: 20 N pull 10 s on each inlet joint, continuity L, N, PE end to end, then the mains test below.",
    "At lid assembly: fit the inlet from inside (2 x M3), check PE continuity lid stud to PE lug < 0.1 ohm. 5 A = charger input at 100 V.", HOME_MAINS], "A1 AC IN 120V", "40 mm Qualtek Q5-3X-3/8 jacket at the C13 clamp; tied, separate from low-voltage wiring", mains=True, fit=[("Qualtek Q5-3X-3/8-01-QB48IN-25 heat shrink, 9.0 / 3.0 mm, black (jacket over the 3 leads at the C13 cord clamp)", 40)]),
 C("C16", "A2 mains out, 120 V", "RELEASED", "JST VHR-6N (to NTS-400P CN500)", "Three free ends, stripped, not tinned, no terminal (the customer makes the outlet joints at lid assembly)",
   [W("6","AC/L","L end","A18","black (3075 BK005)",270,"VH","STRIP11",4,extra="incl. 150 loop",route=65,prov=False),W("4","AC/N","N end","A18","white (3075 WH005)",270,"VH","STRIP11",4,extra="incl. 150 loop",route=65,prov=False),
    W("1","FG","FG end","A18","green/yellow (3075 GY005)",270,"VH","STRIP13",4,extra="incl. 150 loop",route=65,prov=False),E("2, 3, 5")],
-  ["MAINS. VENDOR SCOPE: JST VHR-6N + 3 x SVH-21T-P1.1 at CN500: pin 6 L black, pin 4 N white, pin 1 FG green/yellow; 2, 3, 5 empty (NTS-400P-SPEC p.6). Other end: three free ends, cut square, no terminal, not tinned: strip 11 on the black and white leads, strip 12.7 on the green/yellow lead. Tie the three leads together every 50.",
-   "Length: A2 route 65 (CN500 to the joint spot beside the outlet, main-battery d96ec21c, 17 Dec) + 50 -> 120 + 150 lid loop = 270, housing mating face to the stripped tip. 4 A = 400 W / 110 V.",
-   "At lid assembly, not the vendor (MB-44): Christopher joins the black and white leads to 14 AWG solid outlet tails (Alpha Wire 541401, 65) with WAGO 221-412 lever connectors, and the green/yellow lead with C17's outlet PE and a 14 AWG solid G tail (70) in a Panduit JN418-212-DN joint; then the mains INSULATION TEST and PE continuity per the main-battery build steps.",
-   "TEST (vendor): 100 % continuity and pin-to-pin, no shorts; 20 N pull for 10 s on every crimp. Route and tie separate from all low-voltage wiring (W5)."], "A2 AC OUT 120V", "PVC sleeve not used; bundle tied, separate from low-voltage wiring", mains=True),
+  ["MAINS. VENDOR SCOPE: JST VHR-6N + 3 x SVH-21T-P1.1 at CN500: pin 6 L black, pin 4 N white, pin 1 FG green/yellow; 2, 3, 5 empty (NTS-400P-SPEC p.6). Other end: three free ends, cut square, no terminal, not tinned: strip 11 on the black and white leads, strip 12.7 on the green/yellow lead. Tie the three leads together every 50, last tie at least 60 from the stripped ends.",
+   "Length: A2 route 65 (CN500 to the joint spot beside the outlet) + 50 = 115, rounded up to 120, + 150 lid loop = 270, housing mating face to the stripped tip. 4 A = 400 W / 110 V.",
+   "The customer makes the outlet joints and the mains tests at lid assembly.",
+   "TEST (vendor): 100 % continuity and pin-to-pin, no shorts; 20 N pull for 10 s on every crimp. Route and tie separate from all low-voltage wiring (W5)."], "A2 AC OUT 120V", "PVC sleeve not used; bundle tied, separate from low-voltage wiring", mains=True, mains_test="customer"),
 C("C17", "A3 PE bond leads + lid PE bond + inlet (D58), Christopher builds", "HOME BUILD", "PE splice ring TE 35605 (front FH-M4-12 stud); M3 rings on the wall S-M3-0 nuts", "Inlet: Schurter 3-144-633 (6100-3) IEC C14, bought with C17, PE lead soldered + booted on its PE lug; outlet G joint (C16); lid stud; bond nuts; C13 PE",
   [W("splice","PE lid bond","lid stud","A18","green/yellow (3075 GY005)",220,"R4_TE35605","R3_PN",5,stud=("front-plate FH-M4-12 PE stud","lid PE flush stud"),extra="incl. 150 loop",route=11.1,bom_skip=(True,False),alias=("lid bond","w_a3_pe_lid"),prov=False),
    W("splice","PE outlet","outlet G splice","A18","green/yellow (3075 GY005)",310,"R4_TE35605","SPL_G",4,stud=("front-plate FH-M4-12 PE stud",None),extra="incl. 150 loop",route=99.8,bom_skip=(True,True),alias=("outlet PE","w_a3_pe_out"),prov=False),
@@ -455,7 +455,9 @@ def chk_mains(cs):
         if not c["mains"]: continue
         for w in c["wires"]:
             if w["net"] != "EMPTY" and (WIRES[w["wire"]]["v"] or 0) < 300: e.append(f"{c['id']} {w['net']}: mains wire rated < 300 V")
-        if not any("HIPOT" in n or "INSULATION TEST" in n for n in c["notes"]): e.append(f"{c['id']}: mains cable without HIPOT or INSULATION TEST note")
+        if c.get("mains_test") == "customer":   # vendor-built lead whose joints and mains test the customer makes (rev X C16)
+            if not any("customer makes" in n and "mains test" in n for n in c["notes"]): e.append(f"{c['id']}: customer-tested mains lead without a 'customer makes ... mains tests' note")
+        elif not any("HIPOT" in n or "INSULATION TEST" in n for n in c["notes"]): e.append(f"{c['id']}: mains cable without HIPOT or INSULATION TEST note")
         if "separate from low-voltage" not in c["sleeve"]: e.append(f"{c['id']}: mains cable sleeve does not keep it separate from LV (W5)")
     return e
 def chk_tab(cs):
@@ -810,7 +812,8 @@ def selftest():
     def p_spl(cs): g(cs, "C17")["wires"][0]["ta"] = "SPL_PE5"; TERMS["SPL_PE5"] = dict(TERMS["SPL_PE"], nwire=7)  # 7 x 18 AWG in the PE splice
     def p_brd(cs): g(cs, "C06")["a"] = H(2, "J9")                                                          # header cut from the board (the C18 trap)
     def p_brd2(cs): g(cs, "C06")["a"] = H(4, "J7")                                                         # plug pin count vs board header
-    def p_mains(cs): g(cs, "C16")["notes"] = [n for n in g(cs, "C16")["notes"] if "HIPOT" not in n and "INSULATION TEST" not in n]
+    def p_mains(cs): g(cs, "C17")["notes"] = [n for n in g(cs, "C17")["notes"] if "HIPOT" not in n and "INSULATION TEST" not in n]
+    def p_mains3(cs): g(cs, "C16")["notes"] = [n for n in g(cs, "C16")["notes"] if "customer makes" not in n]
     def p_mains2(cs): g(cs, "C15")["wires"][0]["wire"] = "LV"; WIRES["LV"] = dict(WIRES["P18"], v=60)
     def p_fl_pe(cs): TAB_SRC["Schurter 6162.0010 L/N/PE"]["pins"]["PE"] = (4.5, 0.0)                 # main-battery's mid-row reading: PE flag hits L's
     def p_fl_dir(cs): g(cs, "C17")["wires"][2]["flag"] = ("PE", "+y"); TAB_SRC["Schurter 6162.0010 L/N/PE"]["pins"]["PE"] = (5.0, 0.0)   # PE +y into N's body
@@ -860,7 +863,7 @@ def selftest():
               (chk_tab, p_tab), (chk_tab, p_tab_t), (chk_tab, p_tab_t2), (chk_orient, p_flag), (chk_tab, p_tab2), (chk_tab, p_tab_none), (chk_tab, p_tab_src), (chk_orient, p_or), (chk_orient, p_or2), (chk_orient, p_or3), (chk_orient, p_or4),
               (chk_orient, p_or_src), (chk_fit, p_spl), (chk_fit, p_ring165),
               (chk_fit, p_idc), (chk_fit, p_idc2), (chk_fit, p_bsd), (chk_fit, p_bsd2), (chk_fit, p_mix), (chk_fit, p_flagsol),
-              (chk_mains, p_mains), (chk_mains, p_mains2),
+              (chk_mains, p_mains), (chk_mains, p_mains2), (chk_mains, p_mains3),
               (chk_release, p_rel_word), (chk_release, p_rel_prov), (chk_release, p_rel_term), (chk_release, p_rel_prop), (chk_release, p_rel_bom)]
     cs = copy.deepcopy(CABLES); sleeveify(cs); assert not chk_sleeve(cs), f"SELFTEST: solder-sleeve fixture not clean: {chk_sleeve(cs)[:2]}"
     cs = copy.deepcopy(CABLES); jointify(cs); assert not chk_fit(cs), f"SELFTEST: rev W C16 joint fixture not clean: {chk_fit(cs)[:2]}"
@@ -975,7 +978,7 @@ def bom(cs):
                 if TERMS[tk].get("customer"): continue                                   # stripped + tinned: boots and the part are loose lines
                 if tk in TERMS and TERMS[tk].get("eyelet"):
                     b = BOOTS[TERMS[tk]["eyelet"]["boot"]]; add("boot (mm of tube)", b["d"], b["cut"], c["id"]); continue
-                if tk in ("PART", "PARTT", "PARTN", "NONE", "STRIP", "STRIP95", "SCREW", "SOLDER", "IDC739") or w["bom_skip"][i]: continue   # shared barrel: counted once
+                if tk in ("PART", "PARTT", "PARTN", "NONE", "STRIP", "STRIP95", "STRIP8", "STRIP11", "STRIP13", "SCREW", "SOLDER", "IDC739") or w["bom_skip"][i]: continue   # shared barrel: counted once
                 if tk == "R4_14" and w is not c["wires"][0]: continue            # C17: one shared barrel
                 item = f"unselected, lid part OPEN ({c['id']} {w['net']})" if tk == "OPEN" else TERMS[tk]["d"]
                 add("terminal", item, 1, c["id"])
