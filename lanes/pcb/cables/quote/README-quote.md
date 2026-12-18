@@ -23,19 +23,6 @@ Battery pack cable assemblies, released for quotation: 7 cable assemblies, each 
 - **26 AWG crimps (C09 fan):** destructive pull on 2 sample crimps per setup, ≥ 13 N (IPC/WHMA-A-620); no proof pull above 10 N on production leads.
 - Workmanship: IPC/WHMA-A-620 class 2.
 
-## Priced extras: C12, C13, C14 (budget only, folder `extras/`)
-Please price these three separately, **per set at 1, 2 and 5 sets**. Their sheets are stamped budget quote only: a few details are still being confirmed, so we would order them later on released drawings.
-
-| Cable | What it is | Parts |
-|---|---|---|
-| C12 | Charger negative: 10 AWG black, 225 mm, ferrule to a 90° M8 tube lug | Panduit FSD82-12-C ferrule; Klauke 41R8 lug |
-| C13 | Inverter positive: 10 AWG red, 340 mm, Anderson Powerpole to an M8 ring | Anderson 1327 housing (red) and 261G2-LPBK contact; Panduit PN10-56R-D ring |
-| C14 | Inverter negative: 10 AWG black, 235 mm, Anderson Powerpole to a 90° M8 tube lug | Anderson 1327G6 housing (black) and 261G2-LPBK contact; Klauke 41R8 lug |
-
-- Wire: UL3321 10 AWG, 600 V, 150 °C, insulation OD ≤ 4.45 mm (the Powerpole contact limit). Please name the wire you would use.
-- Klauke 41R8 (90° angled tube lug, 6 mm², M8): please tell us whether you can source it, or whether we should supply it.
-- Parts list per set: `extras/bom-extras.csv`.
-
 ## Notes
 - Labels: heat-shrink labels with the text on each sheet.
 - Please quote the unit price per set at 1 set and at 2 sets and the lead time. No substitution without approval: name any part you propose to substitute.
