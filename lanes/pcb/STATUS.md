@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: flex EQ answers sent to NextPCB (PCB-34), waiting for release; PCB-30 three drafts waiting
-Blockers: Chris: OK the three emails on PCB-30 (Taylor, Gretchen, Liam); NextPCB: release flex order ASA14; Zep: sponsorship reply
+Blockers: Chris: OK the two vendor emails on PCB-30 (Liam held until MB-44 settles scope); NextPCB: release flex order ASA14; Zep: sponsorship reply
 Next step: watch NextPCB for the ASA14 release and neck widths; PCB-30 sends on his OK
 
-Last result: 18 Dec ~20 UTC: flex EQ answers sent word for word on Chris's Send (PCB-34), to joycelin cc Gretchen
+Last result: PCB-34 EQ answers sent; PCB-30 reasked: MB-44 may move C02-C09 to Chris, so vendors-only recommended, Liam held
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
