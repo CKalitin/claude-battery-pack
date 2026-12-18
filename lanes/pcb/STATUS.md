@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting on Chris: PCB-22 (send NextPCB EQ2-1 approval, LED order on hold) and PCB-30 (which harness emails)
-Blockers: Chris: OK the NextPCB approval reply on PCB-22 (LED order on hold) and pick harness emails on PCB-30; NextPCB: harness price
-Next step: on Chris's OK send the EQ2-1 reply (PCB-22) and the chosen harness emails (PCB-30); checkpoint 2026-12-18 00:47 UTC: no new vendor mail
+Current task: waiting on Chris for PCB-22 (NextPCB EQ2-1 approval reply, LED order on hold); PCB-30 emails sent
+Blockers: Chris: OK the NextPCB approval reply on PCB-22 (LED order on hold); Taylor (PCBWay): rev W harness quote; Zep: harness sponsorship reply; NextPCB: harness price
+Next step: on Taylor's quote, post it on PCB-30 and re-show the Liam email (held per Chris); on Chris's OK send EQ2-1 reply (PCB-22)
 
-Last result: answered Chris on PCB-22: NextPCB asked only to approve the Gerbers; tab cracking is a moderate real risk, ask to cut not snap
+Last result: 18 Dec ~00:20 UTC sent Zep (msg 1a286bd7b835ee20) and Taylor (rev W zip, thread 1a25aa3c9e6965b8) on Chris's PCB-30 OK; Liam held
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
