@@ -4,7 +4,7 @@ Current task: PCB-30 harness quotes: Gretchen (NextPCB) asks to confirm 9 orders
 Blockers: Chris: OK the three emails on PCB-30 (Taylor, Gretchen, Liam); Zep: sponsorship reply; NextPCB: LED release
 Next step: on Chris's answer send taylor4 (+revW xlsx), gretchen23 (+harness-quote-W.zip), liam22 word for word; post on PCB-30
 
-Last result: Taylor quote \$385.82 one set (rev U); drafts taylor4/liam22 reviewed (opus, 3 majors fixed) and on PCB-30 card
+Last result: 06:47 UTC checkpoint: no new vendor mail; PCB-30 card (3 drafts) waiting on Chris
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
