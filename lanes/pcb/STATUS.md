@@ -2,7 +2,7 @@
 
 Current task: waiting on Chris for PCB-22 (NextPCB EQ2-1 approval reply, LED order on hold); PCB-30 emails sent
 Blockers: Chris: OK the NextPCB approval reply on PCB-22 (LED order on hold); Taylor (PCBWay): rev W harness quote; Zep: harness sponsorship reply; NextPCB: harness price
-Next step: on Taylor's quote, post it on PCB-30 and re-show the Liam email (held per Chris); on Chris's OK send EQ2-1 reply (PCB-22)
+Next step: on Taylor's quote, post it on PCB-30 and re-show the Liam email; on Chris's OK send EQ2-1 reply (PCB-22). Fallback done 18 Dec: firmware coil-pulse commit checked (30 ms vs relay > 10 ms, OK); bench rows 9, 21, 22 added. fallback: none left that is not gated
 
 Last result: 18 Dec ~00:20 UTC sent Zep (msg 1a286bd7b835ee20) and Taylor (rev W zip, thread 1a25aa3c9e6965b8) on Chris's PCB-30 OK; Liam held
 ## Vendor waits (no issue)
