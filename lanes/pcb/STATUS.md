@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: waiting on vendors (LED production at NextPCB, harness quotes, Zep sponsorship reply)
-Blockers: Taylor (PCBWay): rev W harness quote; Zep: harness sponsorship reply; NextPCB: resume LED order after EQ2-1 approval, harness price
-Next step: on Taylor's quote, post on PCB-30 and re-show the Liam email; watch NextPCB for LED release/shipping (PCB-22). fallback: none left that is not gated
+Current task: PCB-33 harness guide (text drafted, renders from main-battery pending); side job for ops: review tapboard PCB tonight (due ~08:00 MST)
+Blockers: main-battery: per-cable harness renders (PCB-33); tapboard: board ready for review; Taylor (PCBWay): rev W harness quote; Zep: sponsorship reply; NextPCB: LED release, harness price
+Next step: on renders, finish lanes/pcb/reports/harness-guide.md, md2pdf, self-check (writing §11), post PCB-33 review; on tapboard ready, review and write ~/agents/tapboard/docs/review-pcb.md
 
-Last result: 18 Dec ~02:50 UTC EQ2-1 approval sent to Gretchen on Chris's OK (msg 1a28710bc34e7f98); PCB-22 wait
+Last result: PCB-33 opened, guide drafted (b/w 8 cables, 14 Dec per-cable prices); tapboard sent workflow and traps
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
