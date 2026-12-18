@@ -66,6 +66,39 @@ CABLES = {
          [("pe_ring_AR", "Body A rear wall nut (M3 ring)"), ("pe_ring_RA2", "Rear plate -y nut (M3 ring)"),
           ("pe_ring_BR", "Body B rear wall nut (M3 ring)"), ("pe_ring_RB", "Rear plate +y nut (M3 ring)")],
          SHELL, (0.9, 0.0, 1.0), (-140, 0, 300), 420),
+ "C01": ("C01_shunt", "C01 shunt cable: eight 22 AWG wires from BMS J2 to the Tesla shunt's connector (you already have it)",
+         "Magenta", "#FF3DD8", ("w_h1_shunt", "tie_w_h1_shunt", "plug_j2"),
+         [("plug_j2", "BMS J2 (Mini-Fit 2x4)"), ("shunt_pcb", "Tesla shunt connector")],
+         SHELL + WALLA + REARP, (0.35, -0.9, 0.8), (-90, -45, 295), 320),
+ "C05": ("C05_relay_coil", "C05 charger relay: coil leads from BMS J6 to relay pins 86 and 85, and the AC-sense wire to pin 30",
+         "Cyan", "#22D8FF", ("w_h3_relay", "w_h5_acsense", "plug_j6", "tie_w_h3_relay", "plug_relay_85", "plug_relay_86"),
+         [("plug_j6", "BMS J6 (Mini-Fit 2x3)"), ("plug_relay_86", "Relay pin 86 (coil +)"), ("plug_relay_85", "Relay pin 85 (coil -)"),
+          ("plug_relay_30", "Relay pin 30 (AC sense, on C10's tab)")],
+         SHELL + REARP + ("fan_8015", "ant_") + WALLB, (-0.7, 0.9, 0.75), (-110, 60, 290), 340),
+ "C10": ("C10_charger_pos_relay", "C10 charger +: 10 AWG from the charger's V+ terminal to relay pin 30",
+         "Orange", "#FF7A1A", ("w_p1a", "plug_relay_30"),
+         [("term_chg_tb", "NPB-360 V+ terminal (ferrule)"), ("plug_relay_30", "Relay pin 30 (piggyback FASTON)")],
+         SHELL + REARP + ("fan_8015", "ant_") + WALLB + ("relay_bracket",), (-0.9, 0.6, 0.45), (-125, 45, 262), 300),
+ "C11_relay": ("C11a_relay_end", "C11 charger + after the relay, relay end: 10 AWG leaves relay pin 87 and climbs over the inverter deck",
+         "Orange", "#FF7A1A", ("w_p1b", "plug_relay_87", "lug_pos_chg"),
+         [("plug_relay_87", "Relay pin 87 (FASTON)")],
+         SHELL + REARP + ("fan_8015", "ant_") + WALLB + ("bms_", "plug_j", "screws_bms", "ring_chassis_bms"), (-0.75, 0.55, 0.75), (-55, 5, 280), 520),
+ "C11_stud": ("C11b_stud_end", "C11 charger + after the relay, stud end: the lead crosses the pack to the 2151 charger stud",
+         "Orange", "#FF7A1A", ("w_p1b", "plug_relay_87", "lug_pos_chg"),
+         [("lug_pos_chg", "2151 charger stud (M8 flag ring)")],
+         SHELL + REARP + ("fan_8015", "ant_") + WALLB + ("bms_", "plug_j", "screws_bms", "ring_chassis_bms"), (-0.15, -0.1, 1.0), (-55, 10, 285), 480),
+ "C12": ("C12_charger_neg", "C12 charger -: 10 AWG from the charger's V- terminal to shunt node B",
+         "Cyan", "#22D8FF", ("w_p2", "lug_neg_chg"),
+         [("term_chg_tb", "NPB-360 V- terminal (ferrule)"), ("lug_neg_chg", "Shunt node B (M8 flag ring)")],
+         SHELL + REARP + ("fan_8015", "ant_") + WALLA, (-1.0, -0.7, 0.55), (-115, -15, 265), 380),
+ "C13": ("C13_inverter_pos", "C13 inverter +: 10 AWG from the inverter's Anderson PP45 to the 2151 inverter stud",
+         "Orange", "#FF7A1A", ("w_p3", "plug_pp45_pos", "lug_pos_inv"),
+         [("plug_pp45_pos", "Inverter + (Anderson PP45, red)"), ("lug_pos_inv", "2151 inverter stud (M8 flag ring)")],
+         SHELL + REARP + ("fan_8015", "ant_") + WALLA + ("bms_", "plug_j", "screws_bms", "ring_chassis_bms"), (-0.35, -0.8, 1.0), (-40, -40, 285), 460),
+ "C14": ("C14_inverter_neg", "C14 inverter -: 10 AWG from the inverter's Anderson PP45 to shunt node B",
+         "Cyan", "#22D8FF", ("w_p4", "plug_pp45_neg", "lug_neg_inv"),
+         [("plug_pp45_neg", "Inverter - (Anderson PP45, black)"), ("lug_neg_inv", "Shunt node B (M8 ring)")],
+         SHELL + REARP + ("fan_8015", "ant_") + WALLA + ("bms_", "plug_j", "screws_bms", "ring_chassis_bms"), (-0.6, -0.8, 1.0), (-100, -30, 285), 360),
 }
 NOT_C17 = ("pe_ring_RA1", "w_pe_brl_RA1")          # first ring on the rear -y nut is C03's
 
@@ -79,7 +112,8 @@ def run(cid):
         return ("#5E6166", 0.15, 1) if n.startswith(("cell_", "body_half", "plate_", "g10", "deck", "module_end", "mylar")) else ("#8A8D92", 0.2, 1)
     R.mat = mat
     R.LABELS = labels
-    sub = f"{cname}: cable {cid.split('_')[0]} as quoted (pcb rev W). Grey: rest of the pack."
+    q = "as quoted (pcb rev W)" if cid.split("_")[0] not in ("C01", "C05", "C10", "C11", "C12", "C13", "C14") else "(pcb rev W, not in the quote)"
+    sub = f"{cname}: cable {cid.split('_')[0]} {q}. Grey: rest of the pack."
     png = fname + ".png"
     others = {n: m for n, m in M.items() if mine(n) or not n.startswith(("w_", "tie_w", "pe_ring", "ring_", "fuseholder"))}
     R.shot(png, title, others, hide=hide, view=view, focal=focal, dist=dist, edges=False,
