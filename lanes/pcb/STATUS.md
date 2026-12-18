@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: flex EQ answers sent to NextPCB (PCB-34), waiting for release; PCB-30 three drafts waiting
+Current task: PCB-30 rev X harness package (MB-44: vendor builds only Mini-Fit/JST cables); drafts in review
 Blockers: Chris: OK the two vendor emails on PCB-30 (Liam held until MB-44 settles scope); NextPCB: release flex order ASA14; Zep: sponsorship reply
-Next step: watch NextPCB for the ASA14 release and neck widths; PCB-30 sends on his OK
+Next step: on review PASS, reask PCB-30 with taylor5 + gretchen24 (rev X); Liam after PCBWay rev X price
 
-Last result: PCB-34 EQ answers sent; PCB-30 reasked: MB-44 may move C02-C09 to Chris, so vendors-only recommended, Liam held
+Last result: sheets rev X committed 5bedfe85 (vendor set C02,C04,C06-C09,C16; C16 stripped ends; C11-C14 rings PN10-56R-D / Klauke 41R8; C13 340)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
