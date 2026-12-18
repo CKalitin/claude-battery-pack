@@ -4,7 +4,7 @@ Current task: waiting on Chris: PCB-22 (send NextPCB EQ2-1 approval, LED order o
 Blockers: Chris: OK the NextPCB approval reply on PCB-22 (LED order on hold) and pick harness emails on PCB-30; NextPCB: harness price
 Next step: on Chris's OK send the EQ2-1 reply (PCB-22) and the chosen harness emails (PCB-30); checkpoint 2026-12-18 00:47 UTC: no new vendor mail
 
-Last result: firmware answers: reset pins safe (9d811f20); B2 NTC spread rule = warn 10 K, fail 20 K on the 5 cell NTCs (selftest-spec.md, fb691120)
+Last result: answered Chris on PCB-22: NextPCB asked only to approve the Gerbers; tab cracking is a moderate real risk, ask to cut not snap
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
