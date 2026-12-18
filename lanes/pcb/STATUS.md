@@ -4,7 +4,7 @@ Current task: PCB-30 rev X vendor emails (taylor5, gretchen24) waiting on Chris;
 Blockers: Chris: OK the two rev X vendor emails on PCB-30 (Taylor, Gretchen); NextPCB: release flex order ASA14; Zep: sponsorship reply
 Next step: on Send, reply taylor5 (attach revX xlsx + harness-quote-X.zip) and gretchen24 (attach zip); Liam redo after PCBWay rev X price
 
-Last result: harness rev X reviewed (opus: 2 MAJOR, 6 MINOR fixed) and committed bd973027; PCB-30 reasked with the rev X drafts
+Last result: 18 Dec checkpoint: no vendor mail; PCB-33 updated with the rev X build split
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
