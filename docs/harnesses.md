@@ -131,7 +131,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | **A2 AC out** | NTS-400P CN500 (front, +y, (110, 62, 293)) → C16 WAGO 221-412 pair at (118, 60, 312) (L, N; bottom entry face z 302.7; 17 Dec) → lid NEMA 5-15R (141, 49, 303) via its 65 mm IDC tails (pcb rev W) | CN500: **JST VHR-6N + SVH-21T-P1.1**; outlet: Qualtek 739W-X2/45 IDC, 14 AWG solid tails spliced to the stranded lead ⚠️ (outlet part TBD) | CN500-6 L → outlet brass (hot); CN500-4 N → outlet silver (neutral); CN500-1 FG → outlet ground → chassis; CN500-2, 3, 5 empty | 40 + 150 → **250** mm |
 | **A3 PE bonds** | Inlet PE, outlet ground (carries inverter FG via A2) → PE splice = the M4 ring on the **front-plate FH-M4-12 PE stud** (y 75, z 324; D58, was the front +y top screw under D44), DIN 6796 M4 conical spring washer (McMaster 91477A141) + ISO 4035 M4 thin nut, zinc steel class 04 (McMaster 90695A035), 1.6 N·m (review-pebond5 M1: the spring washer keeps the clamp; history: a nyloc, a plain nut + tooth washer, then an all-metal lock nut with no elastic element); no star washer | M4 ring, one barrel, tails: inlet, outlet, charger PE, lid lead | — | see the PE bond leads table |
 
-### PE bond leads (D58 as amended by review-pebond, 2026-12-04): 18 AWG green/yellow, 105 ℃, insulated rings both ends, vendor-built (W1)
+### PE bond leads (D58 as amended by review-pebond, 2026-12-04): 18 AWG green/yellow, 105 ℃, insulated rings both ends; home-built by Chris since 18 Dec (MB-44, C17 HOME BUILD)
 Lengths from `cad/harness17_paths.json` (route of the modelled centre line); order = route + 50 mm service slack, rounded up to 10 (+150 mm loop on lid leads). Ring sizes are the stud thread: M3 ring = #4/#6 stud, M4 ring = #8 stud ⚠️ TE drawing (2-34108-2 family) not read.
 | ID | Lead | From → to | Ends | Route mm | Order mm |
 |---|---|---|---|---|---|
@@ -153,6 +153,20 @@ Lengths from `cad/harness17_paths.json` (route of the modelled centre line); ord
 <!-- /pe-bond-leads -->
 
 **Not harnesses (no cable):** SB175 (busbar contacts bolted to the bay copper), all bay copper, the sense flex.
+
+### Home build of the lid mains (MB-44, 18 Dec; pcb rev X, 5bedfe85)
+Chris, 18 Dec: "crimping JSDs and minifits, I'm not going to do that … I'm completely fine with doing high voltage harnesses myself." Where the rows above say "vendor-soldered" or "vendor-built" for C15 and C17, Chris now does it; the vendor's 1500 V hipot is gone.
+- **Who builds:** the vendor builds C02, C04, C06, C07, C08, C09 and C16 (C05 when the relay layout is set). Chris builds C03, C15 and C17 now, and C10–C14 later. C03 and C15 go to Chris by default; he hasn't named them.
+- **C16 as shipped:** a JST VHR-6N lead, 270 mm, to three stripped ends: L and N 11 mm (for the WAGOs), FG 12.7 mm (for the JN418).
+- **Outlet tails** (Qualtek 739W-X2/45 takes 14 AWG solid only): Alpha Wire 541401, L and N 65 mm, G 70 mm; Chris cuts them and presses them into the IDC slots.
+- **L and N joints:** one WAGO 221-412 each (C16 lead with 14 AWG tail), strip 11 mm, side by side 0.8 mm apart at (118, 60, 312).
+- **Earth joint:** one Panduit JN418-212-DN closed-end splice holds C16 FG, C17's outlet PE lead and the 14 AWG G tail.
+- **Pull test:** 20 N on every crimp and solder joint Chris makes (inlet lugs, rings, the TE 35605 splice ring, the JN418).
+- **Earth continuity:** inlet PE pin to the lid stud, both body walls, the rear plate, the front stud, the outlet ground and the charger C13 earth, < 0.1 Ω each, read as < 100 mV at 1 A from a bench supply.
+- **Insulation test:** C13 unplugged from the charger and C16 unplugged from inverter CN500; L and N tied together against PE, 500 V DC, ≥ 100 MΩ (MEAN WELL's isolation figure, v14-design-notes.md). The devices stay unplugged: their input surge parts conduct near 500 V. ⚠️ Insulation tester not yet bought.
+- **C13 length** is 340 mm in rev X (was 335): the PN10-56R-D's 24.1 mm from hole to sleeve end failed pcb's minimum-length check at 335.
+- **Klauke 41R8** (C12, C14): no North American stockist or 10 AWG equivalent (18 Dec search; the 90° lugs stocked here are 8 AWG with barrels too big). Buy from Rapid Online UK, 10 pieces.
+- Build order and tests: versions/v17-option-d/README.md, "Lid mains wiring, Chris-built".
 
 ## 3a. How the lengths were measured (tower17, 2026-11-27)
 > **2026-11-30:** lengths in §3 and §3a are superseded by §3b.
