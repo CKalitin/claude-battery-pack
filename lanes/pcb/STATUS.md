@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: flex order ASA14 on hold for NextPCB EQ EQP046468 (behind login); PCB-30 three drafts waiting
-Blockers: Chris: OK the three emails on PCB-30; flex EQ answers come to PCB-34 after review; Zep: sponsorship reply
-Next step: on reviewer PASS, reask PCB-34 with eq-asa14.txt (reply to msg 1a2883661e920f72, to joycelin cc Gretchen) for Chris's OK
+Blockers: Chris: OK the flex EQ answers on PCB-34 (order on hold) and the three emails on PCB-30; Zep: sponsorship reply
+Next step: on Chris's Send, reply eq-asa14.txt to msg 1a2883661e920f72 (to joycelin, cc Gretchen); PCB-30 sends on his OK
 
-Last result: 09:47 UTC: NextPCB EQ on flex ASA14 (order on hold); NextPCB signed out (CAPTCHA or Google popup) -> PCB-34
+Last result: flex EQ answers reviewed (opus: neck 0.15 drawn, 7.35 pads, back openings found; fixed) and on PCB-34
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
