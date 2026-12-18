@@ -1,4 +1,4 @@
-Current task: B2 spread done and reviewed; waiting on FW-4 and the bench
+Current task: waiting: FW-4 (Chris) sets auto-off; rest needs the bench (checked 2026-12-18)
 Blockers: none
 Idle-ok: all bench-independent firmware work is done and reviewed; waiting on Chris (FW-4) and the bench
 Next step: FW-4 answer sets the auto-off limits (then fresh review); everything else needs the bench (README §0)
