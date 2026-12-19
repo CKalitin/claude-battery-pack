@@ -5,7 +5,7 @@ Blockers: Chris: pick the Wi-Fi antenna on PCB-36; NextPCB: release flex order A
 Next step: PCB-36 short-antenna pick to main-battery for the D build and renders; then rev Y (MB-47 C15/C16/C17 changes, relay fix C05/C10/C11), C16 vendor follow-up email for Chris, buy-list update
 
 Last result: PCB-36: D blocked (antenna cable too short; U.FL fixed on the in-production BMS; flip rejected); A (28 mm stub) recommended, waiting on Chris
-Idle-ok: waiting on PCBWay and NextPCB (rev X prices), NextPCB (ASA14 release), Zep, main-battery (rev Y)
+Idle-ok: daily usage allowance reached (ops); waiting on Chris (PCB-36 pick), PCBWay and NextPCB prices, NextPCB ASA14, main-battery rev Y inputs; resume after midnight
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
