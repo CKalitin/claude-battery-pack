@@ -20,7 +20,7 @@
 | Home Depot (C7) | CAD 5.37 = USD 3.76, free delivery | same | not built |
 | Local (C8 epoxy, C9) | ≈ USD 16 est. ⚠️ | same | |
 
-**Parts at BOM prices (no shipping or tax): USD 186.31** (182.51 before MB-47, 2026-12-19: +1.36 S18, +2.44 C11; the DigiKey cart above is not rebuilt for it ⚠️; 248.75 before the 3 Fisheries fuses were booked as the pack's own P9 fuses and the spares dropped, MB-40, 2026-12-16; 249.25 before D14 was dropped, 2026-12-07; 238.67 before S9 became the maker's M5 thread-former, McMaster 99461A977 pack of 25, 2026-12-04; 238.41 before S9b 4 → 6, review-pebond7 MINOR 1; 238.13 before the S9 swap to #10 + #12 fallback, review-pebond6 M1; 252.94 before the cart re-total). Tools T*/F* are not in it (the F2–F4 build-stand parts in the carts are USD 3.89).
+**Parts at BOM prices (no shipping or tax): USD 186.04** (182.51 before MB-47, 2026-12-19: +1.36 S18, +2.44 C11; the DigiKey cart above is not rebuilt for it ⚠️; 248.75 before the 3 Fisheries fuses were booked as the pack's own P9 fuses and the spares dropped, MB-40, 2026-12-16; 249.25 before D14 was dropped, 2026-12-07; 238.67 before S9 became the maker's M5 thread-former, McMaster 99461A977 pack of 25, 2026-12-04; 238.41 before S9b 4 → 6, review-pebond7 MINOR 1; 238.13 before the S9 swap to #10 + #12 fallback, review-pebond6 M1; 252.94 before the cart re-total). Tools T*/F* are not in it (the F2–F4 build-stand parts in the carts are USD 3.89).
 
 | Section | USD |
 |---|---|
@@ -30,7 +30,7 @@
 | Decks, bay, BMS, converters | 31.02 |
 | Shell, lid, front | 38.18 |
 | Bench consumables | 69.03 |
-| **Total** | **186.31** (182.51 before MB-47, 19 Dec: S18 need 1 → 2 (+1.36), C11 heat-shrink (+2.44); 248.75 until 16 Dec: the 3 fuses moved to bom.md P9, same MB-29 order) |
+| **Total** | **186.04** (186.31 before MB-48, 19 Dec: M7 −0.09, D13 −0.16, D3 −0.20, new D15 +0.18 ⚠️ price assumed; 182.51 before MB-47, 19 Dec: S18 need 1 → 2 (+1.36), C11 heat-shrink (+2.44); 248.75 until 16 Dec: the 3 fuses moved to bom.md P9, same MB-29 order) |
 
 **What changed in the cart re-total (2026-12-04), 252.94 → 238.13:** C8 epoxy 30.49 (DigiKey, not sold to Canada) → ≈ 8.00 est. local (−22.49); C1 solder sleeves bought, 10 × CAD 1.034 = USD 7.25 (+7.25; it clears DigiKey's free-shipping line and makes that order CAD 5.22 cheaper); C3 Kapton on hand and C1 were already out; S9 read 0.78 (was 0.60 est.); D7 10 not 9 (+0.26); the C5 / C9 / C10 values unchanged. Only C8 and C9 (16.00) are still estimated.
 
@@ -139,7 +139,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 | M4 | Thin (jam) nut M4 | DIN 439 / ISO 4035, A2, 7 AF, **2.2 high (read: 1.95–2.20)** | end-plate captive pockets: hold-down 4 + deck-1 standoffs 4 (model) [+ 4 T-nuts in §3a] | 8 | 15 | 0.05 each | 0.75 | [Bolt Depot #13570](https://boltdepot.com/Product-Details?product=13570) | model has 8 pockets (tnuts.stl), §3a says 12: covered either way |
 | M5 | Hex standoff M4 M-F 25 mm | Würth 971250477, stainless, 7 AF, male 8 mm | deck-1 standoffs into the end-plate nuts | 4 | 5 | 2.37 each | 11.85 | [DigiKey](https://www.digikey.com/en/products/detail/würth-elektronik/971250477/9488862) |  |
 | M6 | Shim washer 4 × 8 × 0.5 | DIN 988, spring steel, ID 4 (+0.03/+0.4), OD 8, 0.5 −0.05/0 | under the 25 mm deck-1 standoffs (model is 25.5) | 4 | 50 (pack) | 6.34 / 50 | 6.34 | [McMaster 98055A088](https://www.mcmaster.com/98055A088/) (read 2026-12-04) |  |
-| M7 | Button head M4 × 12 | ISO 7380, A2 | deck-1 screws 4 + relay 1 (PE / IMD moved to S13, M4 × 14) | 5 | 7 | 0.09 each | 0.63 | [Bolt Depot #6624](https://boltdepot.com/Product-Details?product=6624) |  |
+| M7 | Button head M4 × 12 | ISO 7380, A2 | deck-1 screws 4 (the relay bracket screw is gone, MB-48; PE / IMD moved to S13, M4 × 14) | 4 | 6 | 0.09 each | 0.54 | [Bolt Depot #6624](https://boltdepot.com/Product-Details?product=6624) |  |
 
 ### Decks, bay, BMS, converters
 
@@ -147,7 +147,7 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 |---|---|---|---|---|---|---|---|---|---|
 | D1 | Hex standoff M4 F-F 25 mm, nylon | Keystone 25535, nylon 6/6, 6 AF | deck 1 → bay plate (model has **5**, §3a says 4) | 5 | 6 | 1.25 each | 7.50 | [DigiKey](https://www.digikey.com/en/products/detail/keystone-electronics/25535/1532207) |  |
 | D2 | Pan head M4 × 12, nylon | nylon 6/6, Phillips | bay standoffs bottom 5 + deck-2 posts bottom 4 (nylon chosen, audit m3) | 9 | 11 | 0.22 each | 2.42 | [Bolt Depot #21905](https://boltdepot.com/Product-Details?product=21905) |  |
-| D3 | Pan head M4 × 10, nylon | nylon 6/6, Phillips | bay top 5 + deck-2 top 4 | 9 | 11 | 0.20 each | 2.20 | [Bolt Depot #21903](https://boltdepot.com/Product-Details?product=21903) |  |
+| D3 | Pan head M4 × 10, nylon | nylon 6/6, Phillips | bay top 5 + deck-2 top **3** (the 4th post screw is stainless, D15, MB-48) | 8 | 10 | 0.20 each | 2.00 | [Bolt Depot #21903](https://boltdepot.com/Product-Details?product=21903) |  |
 | D4 | Hex standoff M4 F-F 50 mm, nylon | Davies SH1003-J, nylon + brass insert, 8 AF | deck-2 posts | 4 | 5 | 0.99 each (5+) | 4.97 | [DigiKey](https://www.digikey.com/en/products/detail/davies-molding-llc/SH1003-J/9918923) |  |
 | D5 | Flat washer M4 | DIN 125, A2, 0.8 thick | deck-2 posts 2 each (8) + plate screws 14 | 22 | 27 | 0.05 each | 1.35 | [Bolt Depot #4514](https://boltdepot.com/Product-Details?product=4514) |  |
 | D6 | Hex standoff M3 F-F 45 mm, nylon | Essentra CBTS150A, all nylon, 5.5 AF | BMS posts (H201–H204) | 4 | 5 | 1.62 each (5+) | 8.11 | [DigiKey](https://www.digikey.com/en/products/detail/essentra-components/CBTS150A/4104550) | stock 199 fine for 5 (closed); ⚠️ thread depth unread (audit m4): M3 × 8 tops (D7) need only 6.4 mm |
@@ -156,7 +156,8 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 | D10 | Button head M3 × 5 | ISO 7380, A2 | flex taps 5 + charger side 2 (−y brackets only; review m1) + inverter base 4 | 11 | 16 | 0.06 each | 0.96 | [Bolt Depot #18787](https://boltdepot.com/Product-Details?product=18787) | ⚠️ MEAN WELL max screw penetration unread; inverter-base head gap over the charger (audit M3) still open |
 | D11 | Button head M3 × 16 | ISO 7380, A2 | charger feet (×14 not stocked; 16 gives ≈ 4 mm past the nyloc) | 2 | 4 | 0.07 each | 0.28 | [Bolt Depot #7222](https://boltdepot.com/Product-Details?product=7222) |  |
 | D12 | Nylon-insert lock nut M3 | DIN 985, A2 | charger feet 2 | 2 | 5 | 0.07 each | 0.35 | [Bolt Depot #4792](https://boltdepot.com/Product-Details?product=4792) |  |
-| D13 | Nylon-insert lock nut M4 | DIN 985, A2 | relay bracket | 1 | 2 | 0.08 each | 0.16 | [Bolt Depot #4793](https://boltdepot.com/Product-Details?product=4793) |  |
+| ~~D13~~ | ~~Nylon-insert lock nut M4~~ | — | **dropped 2026-12-19 (MB-48):** the relay wall mount (nylon spacer, wing nut, bracket nyloc) is deleted | 0 | 0 | — | 0.00 | — |  |
+| D15 | Pan head M4 × 12, stainless | ISO 7045 / DIN 7985, A2, Phillips ⚠️ (D15: first free number after the dropped D14) | **charger relay ear** (MB-48): clamps the relay ear to the deck-2 post at (−132, −6), into the post's brass insert; replaces the nylon D3 screw there (README step 9a) | 1 | 2 | 0.09 each ⚠️ (price assumed = M7; not read at Bolt Depot) | 0.18 | Bolt Depot, M4 × 12 A2 pan head ⚠️ (item not looked up) |  |
 | ~~D14~~ | ~~Internal-tooth lock washer M3, DIN 6797 J~~ | dropped 2026-12-07 | teeth cut the flex ring's 35 µm ENIG pad (pcb, layout-guidelines §15): the flex taps use the bare ISO 7380 head (torque.md) | 0 | 0 | – | 0.00 | ~~Bolt Depot #7128~~ | removed from the cart |
 
 ### Shell, lid, front
@@ -249,14 +250,14 @@ Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative
 | End-plate captive nuts DIN 439 M4 (12) | M4, C2, C3 (polyimide over the windows) |
 | Deck-1 standoffs (M4 M-F 25 + 0.5 shim, 4) | M5, M6, M4 |
 | Deck-1 / bay / deck-2 bottom screws (M4 × 12) | deck 1: M7 (steel, into the M-F standoff); bay + deck 2: D2 (nylon) |
-| Bay / deck-2 top screws (nylon M4 × 10) | D3 |
+| Bay / deck-2 top screws (nylon M4 × 10; 3 on deck 2) | D3 |
 | Deck-2 posts (nylon F-F 50 + 2 × DIN 125) | D4, D5 |
 | BMS posts (M3 nylon F-F 45, 4) | D6 |
 | BMS posts bottom (M3 × 8 nylon) | D7 |
 | BMS top (README step 11; now M3 × 8) | D7 (H202–H204, nylon), D9 (H201, ISO 7380) |
 | Charger feet (M3 × 14 + nyloc) | D11 (× 16, stock), D12 |
 | Charger side (M3 × 5, 2 in the model; §3a says 4) | D10 |
-| Relay bracket (M4 × 12 + nyloc) | M7, D13 |
+| Relay ear screw (M4 × 12 stainless pan head, into the deck-2 post at (−132, −6)) | D15 |
 | Front and lid PE studs (SCS FH-M4-12 × 2: rings + DIN 6796 M4 + ISO 4035 M4 thin nut) | stud = SCS; S19, S2 |
 | Rear PE bond clinch nuts (SCS S-M3-0, 2, head inward: rings + DIN 6796 M3 spring washer + M3 × 5 (−y, 2 rings) / M3 × 4 (+y)) | nut = SCS; S15, S16, S14 |
 | PE bond wall nuts (SCS S-M3-0, 3: ring + DIN 6796 M3 spring washer + M3 × 4, 0.4 N·m) | nut = SCS; S14, S15 |

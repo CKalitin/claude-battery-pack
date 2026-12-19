@@ -98,8 +98,8 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 ### DC power (105 ℃ fine-strand, tinned lugs, adhesive heat shrink)
 | ID | From → to | Wire | Ends | Current / fuse | Length (route → order) |
 |---|---|---|---|---|---|
-| **P1a Charger + to relay** | NPB-360 TB V+ (−124, 38, 240) → relay pin 30 (−141, 59, 286) | 10 AWG red | TB: bootlace ferrule ⚠️ (DT-66 screw terminal) → 6.3 mm FASTON receptacle for 10–12 AWG ⚠️ | 20 A | 83 → **150** mm |
-| **P1b Relay to fuse** | relay pin 87 (−141, 73, 286) → 2151 charger stud (45, −45, 282), straight ring (harness17 lugS, 154°) | 10 AWG red | FASTON → 5/16″ (M8) ring (2151 output stud is 5/16″, audit 2026-12-03) | 20 A; MRBF 30 A | 326 → **390** mm |
+| **P1a Charger + to relay** | NPB-360 TB V+ (−124, 38, 240) → relay pin 30 (−141, 59, 286) | 10 AWG red | TB: bootlace ferrule ⚠️ (DT-66 screw terminal) → 6.3 mm FASTON receptacle for 10–12 AWG ⚠️, **horizontal along +y onto relay pin 30** (MB-48: the relay lies on its side on deck 2) | 20 A | 80.7 → **140** mm (route + 50, rounded up to 10; `harness17_paths.json` w_p1a) ⚠️ re-check after the bend fix |
+| **P1b Relay to fuse** | relay pin 87 (−141, 73, 286) → 2151 charger stud (45, −45, 282), straight ring (harness17 lugS, 154°) | 10 AWG red | FASTON → 5/16″ (M8) ring (2151 output stud is 5/16″, audit 2026-12-03) | 20 A; MRBF 30 A; **leaves relay pin 87** (MB-48: relay on its side) | 251.1 → **310** mm (route + 50, rounded up to 10; `harness17_paths.json` w_p1b) ⚠️ re-check after the bend fix |
 | **P2 Charger −** | NPB-360 TB V− (−124, 18, 240) → shunt node B (−80.5, −59, 256), 90° upturned lug | 10 AWG black | ferrule → M8 ring (node-B bolt M8 ✓) | 20 A | 129 → **190** mm |
 | **P3 Inverter +** | NTS-400P TB1 (red 1327) (−111, −9, 290) → 2151 inverter stud (71, −45, 282), straight ring (lugS, 240°, 24 mm hole to wire) | 10 AWG red (max for 261G2) | **Anderson 1327 + 261G2-LPBK** → 5/16″ (M8) ring | 41 A at 400 W, 11 V; MRBF 50 A | 279 → **340** mm |
 | **P4 Inverter −** | TB1 (black 1327G6) → node B | 10 AWG black | 1327G6 + 261G2-LPBK → M8 ring (node-B bolt M8 ✓) | 41 A | 90 → **150** mm |
@@ -189,8 +189,8 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 
 | ID | Run | Model mm | Order mm |
 |---|---|---|---|
-| P1a | charger TB V+ -> relay pin 30 | 149 | **210** |
-| P1b | relay pin 87 -> 2151 charger stud | 269 | **335** |
+| P1a | charger TB V+ -> relay pin 30 (horizontal receptacle along +y, MB-48) | 80.7 | **140** ⚠️ re-check after the bend fix |
+| P1b | relay pin 87 -> 2151 charger stud (leaves pin 87, MB-48) | 251.1 | **310** ⚠️ re-check after the bend fix |
 | P2 | charger TB V- -> shunt node B | 167 | **225** |
 | P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 268 | **335** |
 | P4 | inverter TB1 (PP45 black) -> shunt node B | 160 | **230** |
@@ -200,9 +200,9 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | H2 | GND: node-A ring -> J3-6 | 284 | **340** |
 | H2b | BMS plated hole H201 (M3 ring) -> rear −y S-M3-0 bond nut (M3 ring) | see PE bond leads | |
 | H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 221 | **275 of the GV14's own 380 mm** |
-| H3 | J6 -> relay pin 86 | 104 | **160** |
-| H3 | J6 -> relay pin 85 | 100 | **160** |
-| H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 119 | **175** (pcb min-length 172.6) |
+| H3 | J6 -> relay pin 86 | 82.5 | **140** (route + 50; relay on its side, MB-48) |
+| H3 | J6 -> relay pin 85 | 106.7 | **160** (route + 50; relay on its side, MB-48) |
+| H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 107.7 | **170** (route + 50 = 160; pcb min-length was 172.6 at 119 mm, so re-derived as 107.7 + 43.6 + 10 = 161.3 → 170 ⚠️ pcb to re-check; MB-48) |
 | H3 | J7 -> inverter CN301 | 111 | **170** |
 | H4 | lid button -> J8 | 103 + 150 | **310** |
 | H4 | J5 -> LED board header | 103 | **150** (pcb min-length 148.2) |
