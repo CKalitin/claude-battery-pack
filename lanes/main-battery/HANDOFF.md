@@ -230,3 +230,11 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
 
 - PCB-36 option D: geometry kept in cad/pcb36_option_d.py (variant, not in the main model). Stopped 19 Dec: only the 93.5 mm antenna cable is stocked and no stocked U.FL jack-to-plug extension exists (pcb). A stays recommended.
 - Label study (Chris, 19 Dec: boxed labels and numbered balloons both rejected): helper main-battery-label-study is mocking up ~6 styles and will post an issue. render_tower17_plain.shot now defaults to place_labels with a pad option; change it to the chosen style when he picks.
+
+## Charger lead bends at the relay (MB-48, open, 19 Dec evening)
+- Run h (full19h.log): no interferences; clearance, assembly and makers PASS. Bends: P1a 1.0 x OD inside (at 13 mm from pin 30), P1b 1.2 (6 mm from pin 87), A2 trunk 0.8; Chris's rule is 3 x OD centre line (bends17 gates only PE).
+- Cause: relay tabs face +y toward the side wall; the receptacle back is at y 54.9 and the wall about y 77, so 22 mm of room.
+- Flag receptacle found: Molex 0190060019 (10-12 AWG, insulated, DigiKey 7,365 at $0.90, drawing SD-19006-001 rev B: wire axis 12.98 from the tab mouth, barrel to 17.2 overall, exit in the plane of the tab width ⚠️ by view). Checked against the model; it doesn't fix this cleanly:
+  - pin 30's tab is wide along z: the exit -z runs into deck 2 (pin 8.5 above it), so exit +z, then P1a needs a 180 deg turn of about R 12 (2 x OD CL);
+  - pin 87's tab is wide along x: an exit +x hits pin 86's receptacle (x -126.8..-120.3, z 294-302.5), and an exit -x points at the fan.
+- Next: re-think the relay orientation, or which tabs carry the 10 AWG leads (pins 30/87 are fixed by the relay; coil pins 85/86 carry 22 AWG). Start from deletion: can the relay sit where P1a or P1b runs straight?

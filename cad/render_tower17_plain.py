@@ -261,7 +261,7 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
                 if not (0 <= col < size[0] and 0 <= row < size[1]):
                     continue
                 dz = abs(depth[row, col]); dq = float(np.dot(q - cam, vdir))
-                if np.isfinite(dz) and dq <= dz + 2.0:        # this sample is the front surface at that pixel
+                if np.isfinite(dz) and dq <= dz + 0.3:        # this sample is the front surface at that pixel (was 2.0: let a rim 2 mm behind the plate face through, label study 19 Dec)
                     vis.append((x, y))
             if len(vis) < 0.08 * len(pts) or len(vis) < 150:   # less than 8 % of its surface in view: no label
                 print(f"label skipped, not visible in {fname}: {text}")   # no x-ray labels (Chris 2026-12-11)
