@@ -140,14 +140,14 @@
    "label": "deck2 (G10 .125)",
    "qty": 1,
    "p16": 104.39,
-   "f": 1.07,
+   "f": 1.09,
    "each": 104.39,
    "total": 104.39,
    "note": "live SCS cart 2026-12-04 (v17c_deck2, tie holes removed), no DFM warning",
    "ok": "\u2713",
    "w": 269.5,
    "h": 113.0,
-   "cut": 977.0,
+   "cut": 1014.0,
    "bends": 0
   },
   {
