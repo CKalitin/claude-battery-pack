@@ -255,10 +255,13 @@ def build(solids=True):
     # ------------------------------------------------ lugs and rings on existing studs
     lc, topP1b, dP1b = lugS(*b.ST_CHG, zf, 154.0)
     li, topP3, dP3 = lugS(*b.ST_INV, zf, 240.0, L=24.0)           # short straight lug, clear of the next fuse's lift-out; the lead sweeps to -x along the wall
-    # node B: no straight or flag ring fits at any angle (cad/checks/nodeb_straight_ring_sweep.py): Klauke 41R8 up-turned rings (pcb, 2026-12-12)
-    ln2, topP2 = klauke41R8(*b.NODE_B, zb, 90.0)
-    ln4, topP4 = klauke41R8(*b.NODE_B, zb + K41R8_TH, 47.0)
-    for _n, _d in (("w_p1b", dP1b), ("w_p3", dP3)):
+    # node B: two straight Panduit PN10-56R-D (drawing A41186 rev 14: hole to sleeve end 24.1, width 13.2; thickness 1.3, sleeve OD 8.4 ⚠️ assumed).
+    # The Klauke 41R8 up-turned rings are designed out (19 Dec: no stockist). C12 points at the front corner (345 deg); C14 at 103 deg rises
+    # through an open notch in deck 2's shelf (cad/checks/nodeb_pn10_notch.py: both clear at R 13.4, pair clear).
+    PN10 = dict(L=24.1, r_ring=6.6, r_barrel=4.2, th=1.3, hole=4.2)
+    ln2, topP2, dP2 = lugS(*b.NODE_B, zb, 345.0, **PN10)
+    ln4, topP4, dP4 = lugS(*b.NODE_B, zb + 1.3, 103.0, **PN10)
+    for _n, _d in (("w_p1b", dP1b), ("w_p3", dP3), ("w_p2", dP2), ("w_p4", dP4)):
         DIRS[_n] = (DIRS[_n][0], _d, DIRS[_n][2])
     p["lug_pos_chg"], p["lug_pos_inv"], p["lug_neg_chg"], p["lug_neg_inv"] = lc, li, ln2, ln4
     cu, bar, e_gnd = ring(*b.NODE_A, zb, 90.0, 7.0, 4.2)
@@ -290,14 +293,19 @@ def build(solids=True):
            (x30, yb + 4.0, z30), (x30, yb, z30)]       # up the gap between deck 2's +y edge and the wall (y 44-79), then -y into pin 30's receptacle
     rec("P1a", "charger TB V+ -> relay pin 30", wire("w_p1a", pts, R10))
     pts = [(x87, yb, z87), (x87, yb + 5.0, z87 - 1.0), (-131.0, 70.0, 297.0), (-122.0, 73.0, 293.0), (-112.0, 68.0, 291.0), (-108.0, 56.0, 292.0), (-110.0, 40.0, 297.0), (-112.0, 10.0, 300.0),
-           (-110.0, -14.0, 298.0), (-104.0, -24.0, 290.0), (-98.0, -26.4, 286.4), (0.0, -26.4, 286.2), (10.0, -28.0, 285.0), topP1b]      # P1b passes over the inverter DC plugs (top z 294), clear of the relay (x <= -119)
+           (-112.0, -14.0, 298.0), (-118.0, -25.0, 290.0), (-108.0, -28.5, 287.0), (-98.0, -27.5, 286.4), (0.0, -26.4, 286.2), (10.0, -28.0, 285.0), topP1b]      # P1b passes over the inverter DC plugs (top z 294), clear of the relay (x <= -119)
     rec("P1b", "relay pin 87 -> 2151 charger stud", wire("w_p1b", pts, R10))
-    pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -33.0, 285.0), (-112.0, -37.0, 304.0), (-92.0, -40.0, 308.0), (topP2[0], topP2[1], 299.0), topP2]
+    def up(top, d, R=17.4, n=3):                                   # 3 x OD bend from the ring's sleeve up to vertical
+        return [(top[0] + d[0] * R * math.sin(a), top[1] + d[1] * R * math.sin(a), top[2] + R * (1 - math.cos(a))) for a in [math.pi / 2 * k / n for k in range(n, 0, -1)]]
+    pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -33.0, 285.0), (-112.0, -37.0, 304.0), (-101.0, -63.0, 305.0), (-82.0, -76.0, 303.0), (-60.0, -75.0, 300.0),     # along the front wall: clear of node B's socket (r 15)
+           (topP2[0] + dP2[0] * 17.4, topP2[1] + dP2[1] * 17.4, 292.0)] + up(topP2, dP2) + [topP2]
     rec("P2", "charger TB V- -> shunt node B", wire("w_p2", pts, R10))
     pts = [(-111.0, -9.0, 290.0 + dz), (-124.0, -7.5, 290.5), (-136.0, -9.0, 290.5), (-141.0, -18.0, 287.5), (-136.0, -28.0, 283.5), (-123.0, -31.0, 280.5), (-104.0, -27.0, 279.8), (0.0, -26.4, 279.8),
            (8.0, -32.0, 280.5), (16.0, -52.0, 282.0), (28.0, -68.0, 283.0), (44.0, -74.5, 284.0), topP3]
     rec("P3", "inverter TB1 (PP45 red) -> 2151 inverter stud", wire("w_p3", pts, R10))
-    pts = [(-111.0, -1.0, 290.0 + dz), (-124.0, -1.0, 290.0), (-136.0, -5.0, 288.0), (-138.0, -16.0, 285.0), (-128.0, -25.0, 283.0), (-130.0, -32.0, 290.0), (-108.0, -39.0, 308.0), (-88.0, -42.0, 310.0), (-76.0, -44.0, 312.0), (topP4[0], topP4[1], 300.0), topP4]
+    rx, ry, rz = topP4[0] + dP4[0] * 17.4, topP4[1] + dP4[1] * 17.4, topP4[2] + 17.4      # riser: 3 x OD arc up from the sleeve, then 3 x OD arc over to -x
+    pts = [(-111.0, -1.0, 290.0 + dz), (-124.0, -1.0, 294.0), (-136.0, -7.0, 297.0), (-136.0, -19.0, 297.0), (-122.0, -22.5, rz + 17.4), (rx - 17.4, -22.0, rz + 17.4),
+           (rx - 5.1, ry - 1.0, rz + 12.3), (rx, ry, rz)] + up(topP4, dP4)[1:] + [topP4]
     rec("P4", "inverter TB1 (PP45 black) -> shunt node B", wire("w_p4", pts, R10))
 
     # ------------------------------------------------ H1 shunt: Chris's new 8-wire harness, soldered to the module PCB -> J2 (Mini-Fit Jr 2x4)

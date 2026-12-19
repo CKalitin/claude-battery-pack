@@ -238,3 +238,12 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
   - pin 30's tab is wide along z: the exit -z runs into deck 2 (pin 8.5 above it), so exit +z, then P1a needs a 180 deg turn of about R 12 (2 x OD CL);
   - pin 87's tab is wide along x: an exit +x hits pin 86's receptacle (x -126.8..-120.3, z 294-302.5), and an exit -x points at the fan.
 - Next: re-think the relay orientation, or which tabs carry the 10 AWG leads (pins 30/87 are fixed by the relay; coil pins 85/86 carry 22 AWG). Start from deletion: can the relay sit where P1a or P1b runs straight?
+
+## Klauke 41R8 design-out (Chris 19 Dec: "design out the crimp"), in progress
+- Node B now takes two straight Panduit PN10-56R-D: C12 (P2) at 345 deg (bottom), C14 (P4) at 103 deg (top, +1.3). harness17 lugS(**PN10); bay17 nut_nodeB stack zb + 2.6.
+- Deck 2: open notch P4_NOTCH (x -94..-86.5, from the shelf edge y -34 to -15.5) in deck2_outline; shelf tie TIE_X -88 -> -80.
+- Check: cad/checks/nodeb_pn10_notch.py (+ .log): P2 330/345 and P4 60/105 clear at R 13.4; every pair clear.
+- Run i: no interferences, clearance PASS; assembly FAIL (P2 over node B blocked P4's ring and the socket); P4 bend 0.5 x OD. Rerouted P2 along the front wall, P4 with two 3 x OD arcs, P1b's drop moved to x -118. Run j (scratchpad full19j.log) checks it.
+- Still to do: read run j; harnesses.md node-B section (lines ~110-125, 168), harness-crimps src (lines 9, 129-130, 159, 166), hardware BOM (41R8 out, PN10 qty +2); post on MB-44; tell pcb C12/C14 sheet change (PN10-56R-D, new lengths). export_web17 labels done.
+- Lid question (Chris 19 Dec): no lip; gaps 1.6 (wall nuts, flush), 3.9 (wall rings), 2.4 (lid leads), 4.1 (front ring). README step 15a added.
+- ops 19 Dec evening: daily usage allowance reached; start nothing new until midnight.

@@ -182,7 +182,7 @@ for n, t in (("screws_term", "Cell terminal studs and nuts (welded M6, x16)"), (
              ("bolt_2151", "M10 x 25 hex bolt (2151)"), ("bolt_nodeA", "M8 serrated-flange bolt, DIN 6921 (shunt node A)"), ("bolt_nodeB", "M8 x 25 hex bolt (shunt node B)"),
              ("bolt_foot", "M6 x 20 hex bolt (foot)"), ("hw_foot_disc", "DIN 6796 M6 disc spring (foot)"), ("nut_foot", "Nut stack (foot)"),
              ("nut_5191_m10", "M10 nut (5191)"), ("nut_2151_m10", "Thin M10 nut, DIN 439 (2151)"), ("nut_nodeA", "Nut stack, shunt node A"),
-             ("nut_nodeB", "Nut stack, shunt node B (two Klauke 41R8)"), ("nut_strap_top", "Nut stack, Z-strap top (5191 stud)"),
+             ("nut_nodeB", "Nut stack, shunt node B (two straight Panduit PN10-56R-D rings)"), ("nut_strap_top", "Nut stack, Z-strap top (5191 stud)"),
              ("nut_2151_chg", "Nut stack, 2151 charger stud"), ("nut_2151_inv", "Nut stack, 2151 inverter stud")):
     part(n, "fasteners", "fastener", t)
 for k in ("AR", "BF", "BR", "F", "RA", "RB"):
@@ -200,7 +200,7 @@ PLUGS = {"plug_j2": "J2 cable plug, Molex 39-01-2080 (C01)", "plug_j3": "J3 cabl
 for n, t in PLUGS.items():
     part(n, "harnesses", "plastic", t)
 LUGS = {"lug_pos_chg": "M8 ring, Panduit PN10-56R-D, on the 2151 charger stud (C11)", "lug_pos_inv": "M8 ring, Panduit PN10-56R-D, on the 2151 inverter stud (C13)",
-        "lug_neg_chg": "Klauke 41R8 90 deg M8 ring on shunt node B (C12)", "lug_neg_inv": "Klauke 41R8 90 deg M8 ring on shunt node B (C14)",
+        "lug_neg_chg": "Panduit PN10-56R-D straight M8 ring on shunt node B (C12)", "lug_neg_inv": "Panduit PN10-56R-D straight M8 ring on shunt node B (C14, stacked on C12's)",
         "ring_pos_bplus": "M8 ring, Panduit PN18-56R-C, B+ on the Z-strap top stud (C02)", "ring_pos_load": "M8 ring, Panduit PN18-56R-C, LOAD+ on the 2151 inverter stud (C02)",
         "ring_neg_gnd": "M8 ring, Panduit PN18-56R-C, GND on shunt node A (C02)", "ring_chassis_bms": "M3 ring on BMS hole H201 (C03)",
         "pe_ring_F1": "M4 ring, Panduit P18-8R-C uninsulated (front stud, chassis lead from the lid; C17)", "pe_ring_F2": "M4 ring, Panduit P18-8R-C uninsulated (front stud, body B bond; C17)",
@@ -321,7 +321,7 @@ def standin(n, group, func):
     if n in SA_WIRE:
         return SA_WIRE[n]
     if n.startswith("lug_neg"):
-        return None                                                    # Klauke 41R8: the maker's STEP (cad/makers/klauke_41R8.stp)
+        return None                                                    # PN10-56R-D modelled from the Panduit drawing envelope (harness17.lugS)
     if n.startswith("cell_"):
         return SA["cell"]
     k = max((k for k in SA if n == k or n.startswith(k)), key=len, default=None)
@@ -455,7 +455,7 @@ REAL = {
     "plug_c13": (BLACK, "L-com ACPWRC-C13LR: maker's standard black", True),
     "plug_relay": (TIN, "6.3 mm FASTON receptacles: tin-plated (boot colour not chosen)", True),
     "lug_pos": (TIN, "Panduit PN10-56R-D: Pan-Term tin-plated copper ring", True),
-    "lug_neg": (TIN, "Klauke 41R8: tin-plated copper", True),
+    "lug_neg": (TIN, "Panduit PN10-56R-D: tin-plated copper", True),
     "ring_": (TIN, "Panduit PN18-56R-C / M3 ring: tin-plated copper", True),
     "pe_ring_F": (TIN, HW + " S18: Panduit P18-8R-C, tin-plated copper", False),
     "lid_pe_ring": (TIN, HW + " S17: TE 35605, tin-plated copper", False),
@@ -518,9 +518,9 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_h6_fan": ("C09", None, "80 mm fan SameSky CFM-8015CF-130-301, its own 26 AWG leads", "fan_8015", "Inverter CN100 fan header (JST XHP-3; position ⚠️)", "plug_cn100"),
     "w_p1a": ("C10", None, "Charger NPB-360-12TB V+ screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Charger relay pin 30 (6.3 mm piggyback FASTON)", "plug_relay_30"),
     "w_p1b": ("C11", None, "Charger relay pin 87 (6.3 mm FASTON)", "plug_relay_87", "Blue Sea 2151 charger stud, M8 ring Panduit PN10-56R-D", "lug_pos_chg"),
-    "w_p2": ("C12", None, "Charger NPB-360-12TB V- screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Shunt node B, Klauke 41R8 90 deg up-turned M8 ring", "lug_neg_chg"),
+    "w_p2": ("C12", None, "Charger NPB-360-12TB V- screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Shunt node B, Panduit PN10-56R-D straight M8 ring, pointing to the front corner", "lug_neg_chg"),
     "w_p3": ("C13", None, "Inverter NTS-400P DC + (Anderson PP45 1327 red)", "plug_pp45_pos", "Blue Sea 2151 inverter stud, M8 ring Panduit PN10-56R-D", "lug_pos_inv"),
-    "w_p4": ("C14", None, "Inverter NTS-400P DC - (Anderson PP45 1327G6 black)", "plug_pp45_neg", "Shunt node B, Klauke 41R8 90 deg up-turned M8 ring (stacked on C12's)", "lug_neg_inv"),
+    "w_p4": ("C14", None, "Inverter NTS-400P DC - (Anderson PP45 1327G6 black)", "plug_pp45_neg", "Shunt node B, Panduit PN10-56R-D straight M8 ring (stacked on C12's), lead up through the deck-2 notch", "lug_neg_inv"),
     "w_a1_ac_in": ("C15", None, "Lid IEC C14 inlet Schurter 6100-3 (3-144-633), L and N soldered and booted (150 mm service loop)", "panel_inlet_iec_c14", "Right-angle C13 L-com ACPWRC-C13LR plugged into the charger's AC inlet", "plug_c13"),
     "w_a2_ac_out": ("C16", None, "Inverter NTS-400P CN500 AC output (JST VHR-6N; position ⚠️)", "plug_cn500", "Lid NEMA 5-15R outlet (Qualtek 738W-X2/35): L, N and FG soldered straight onto its lugs, L and N under heat-shrink", "panel_outlet_nema515"),
     "w_a3_pe_in": ("C17", ["splice:PE inlet"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Lid inlet PE lug (Schurter 6100-3), soldered and booted", "panel_inlet_iec_c14"),

@@ -206,7 +206,7 @@ def joints():
     p["bolt_nodeA"] = flangebolt(*NODE_A, "M8", Z_P0, zb + 0.8 + 1.6 + 6.5 + 3.0)
     p["nut_nodeA"] = stud_stack(*NODE_A, zb + 0.8) - cyl_z(*NODE_A, zb, zb + 14, 4.0)
     p["bolt_nodeB"] = hexbolt(*NODE_B, "M8", Z_P0, Z_P0 + 25.0)        # the bought M8 x 25 (hardware-bom J3); was modelled 21.05 long until the 16 Dec final review
-    p["nut_nodeB"] = stud_stack(*NODE_B, zb + 2.8) - cyl_z(*NODE_B, zb, zb + 16, 4.0)      # two Klauke 41R8 (1.40 each, 2026-12-12)
+    p["nut_nodeB"] = stud_stack(*NODE_B, zb + 2.6) - cyl_z(*NODE_B, zb, zb + 16, 4.0)      # two straight Panduit PN10-56R-D (1.3 each ⚠️ assumed); Klauke 41R8 designed out 19 Dec
     zf = Z_P1 + CU
     p["bolt_foot"] = hexbolt(*FOOT, "M6", Z_P0, Z_P0 + 20.0)            # the bought M6 x 20 (hardware-bom J4); was 15.15 long and without the disc spring until the 16 Dec final review
     p["hw_foot_disc"] = cyl_z(*FOOT, zf, zf + 2.0, 7.0) - cyl_z(*FOOT, zf - 1, zf + 3, 3.2)       # DIN 6796 M6 disc spring, 14 OD, h 2.0 (hardware-bom J13)

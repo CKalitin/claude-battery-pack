@@ -1047,7 +1047,8 @@ def deck1():
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     return t
 
-TIE_X = (-88.0, -47.0, -10.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up)
+TIE_X = (-80.0, -47.0, -10.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up); -88 -> -80 (19 Dec): clear of the P4 notch
+P4_NOTCH = (-94.0, -86.5, -15.5)                                    # x0 x1 y1: open slot from the shelf edge for P4 (C14) rising from its straight PN10 ring on node B (41R8 design-out, 19 Dec)
 SHELF = (-104.0, 10.0, -34.0)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
 def side_pads():
     """4 rubber bumpers stuck inside the walls at deck-1 height: side stops for the module (D52)."""
@@ -1059,7 +1060,7 @@ def tie_holes():
     return [(x, y) for x in TIE_X for y in (-23.0, -30.2)]                  # Ø3.8: the 2.5 mm strap clears the hole wall at its corners (2026-12-02)
 
 def deck2_outline():
-    return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (106.9, -21.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (CHG_X0 + 1.5, FY),
+    return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (P4_NOTCH[0], SHELF[2]), (P4_NOTCH[0], P4_NOTCH[2]), (P4_NOTCH[1], P4_NOTCH[2]), (P4_NOTCH[1], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (106.9, -21.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (CHG_X0 + 1.5, FY),
             (CHG_X0 + 1.5, 44.0), (D2_X0, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():

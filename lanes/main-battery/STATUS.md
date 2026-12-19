@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: MB-47/48 review fixes (README, steel relay screw, P1a/P1b bend reroute, passage Ø11.4, docs); full run h going; MB-50 label options with Chris
+Current task: Klauke 41R8 design-out (straight PN10 rings on node B, deck-2 notch); run j running
 Blockers: Chris: stud height (MB-49, ~21 Dec); label style (MB-50)
-Next step: read run h, check bends ≥ 2.5 x OD, publish, re-review; then switch render labels to the style Chris picks on MB-50
-Last result: full run CLEAN (e6a18e52): relay wall mount passes assembly (deck-2 post to y 16), P1a R 1.0 x OD; 3D page republished from this build
+Next step: after midnight (ops usage stop): read run j, docs (harnesses, crimps, BOM), post MB-44, tell pcb
+Last result: 41R8 design-out run i: no interferences, clearance PASS; assembly FAIL (P2 over node B blocks the socket), P4 bend 0.5 x OD; rerouted, run j going
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
