@@ -16,9 +16,9 @@ ALLOW = [
     ("w_h3_coil", "contactor", "flying leads leave the contactor's notch"),
     ("w_h5_acsense", "w_p1a", "piggyback shares pin 30 with the charger + lead"),
     ("w_a1_ac_in", "panel_inlet", "A1 leads end in their solder joints behind the inlet"),
-    ("w_a2", "panel_wago", "A2 leads end in the C16 WAGO lever connectors (routed into the pair's entry face, 17 Dec)"),
-    ("w_a1_pe", "w_a3_pe_out", "PE leads entering the same closed-end splice side by side (insulated, both earth)"),
-    ("w_a3_pe_in", "w_a3_pe_lid", "PE leads entering the same splice barrel (exits 2.5 mm apart, OD 2.9): touch only within 4 mm of the barrel mouth, router wire clearance >= 0.1 beyond (2026-12-04)"),
+    ("w_a2", "w_a2", "C16's L / N / FG leave the A2 bundle together under the outlet (one cable splitting at the lug tie, MB-47)"),
+    ("w_a2_", "panel_outlet_hs", "C16 L / N soldered along their outlet lugs, inside the lugs' heat-shrink (MB-47)"),
+    ("w_a1_ac_in", "w_a1_pe", "A1's own PE conductor leaving the A1 bundle by the inlet (MB-47)"),
 ]
 
 def allowed(a, b):

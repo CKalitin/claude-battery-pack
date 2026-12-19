@@ -111,7 +111,7 @@ Z_DECK2 = Z_D2 - G125
 Z_INVT = Z_D2 + INV[2]                                           # 310.3
 Z_BMS = Z_D2 + 45.0                                              # board underside on 45 mm M3 posts (THT tails 8.2 mm above the inverter case, rule 7): the board is the bridge
 Z_BMST = Z_BMS + 1.6
-WAGO_C = (118.0, 60.0, 312.0)                                                    # C16 WAGO pair centre (x, y, z), standing, side by side along x; None = not modelled (build())
+# C16 WAGO pair deleted 19 Dec (MB-47, Chris: "Delete the fucking part"): C16 L / N / FG are soldered straight onto the Qualtek 738W-X2/35 lugs.
 LID_IN = 337.7                                                   # lid inside face (spec/interface.md §3)
 H = LID_IN + T                                                   # lid outer top 334.6
 # copper plane of the power bay (bay17): G10 bay plate on 25.0 mm nylon standoffs
@@ -351,7 +351,7 @@ SB_HOUS = (55.6, 25.4)
 CONN_HOLE = 7.5
 CONNS = {
     "inlet_iec_c14": (146.7, 9.0, 21.0, 28.5, 23.0, "r"),     # Schurter 6100-3 3-144-633: screw flange, solder terminals, mounted from INSIDE (vendor-built C15); cut-out 28.5 x 21, 2 x M3 at 40 mm pitch along y     # Schurter 1061 6162.0005, solder terminals (~20.7 behind the panel + hooked joints): all three leads leave +y     # (143, 6): L flag >= 6 mm from the GV14 top, body clear of the 5191 fuse lift-out (lid review 3 B1)       # Schurter 1061 6162.0010 snap-in, panel 1.6-2.0 (coated lid 1.70-1.85), cutout 29.6 x 19.4, E 28.9 + flag FASTONs; tab row along y, flags exit outward: N +y into the A1 bundle, L -y on its own lead round the +x side (lid re-review B1')
-    "outlet_nema515": (147.5, 50.0, 24.5, 24.5, 36.0, "s"),   # y 50: cut-out >= 6 mm from the lid facet bend   # Qualtek 739W-X2/45 (IDC, panel 0.8-2.0, 15 A): body ~30 + 14 AWG solid tails;   # x 147.5: >= 6 mm from the 5191 output stud tip and the strap-top nut (lid review B1; was 1.76 mm at x 141)     # Qualtek 739W-X2/04 snap-in, cutout 24.5 x 24.5, ~30 deep + 4.8 FASTONs; panel 0.8-1.8 mm ⚠️ coated lid at the top of that range
+    "outlet_nema515": (147.5, 50.0, 24.5, 24.5, 16.2, "s"),   # Qualtek 738W-X2/35 (MB-47, 19 Dec): snap-in, panel 0.8-2.0 (coated lid 1.70-1.97: 0.03 margin), cut-out 24.5 x 24.5 +0.2, 15 A 125 VAC, UL/cUL, tamper-resistant; body 24.0 from the cover top, cover 6.2 above the panel (drawing 738W-X2/35, R. Nuti 11-03-16) -> 24.0 - 6.2 - 1.6 = 16.2 below the lid inside face; solder lugs below (OUTLET_LUGS). y 50: cut-out >= 6 mm from the lid facet bend; x 147.5: >= 6 mm from the 5191 output stud tip and the strap-top nut (lid review B1). Was the 739W-X2/45 IDC with 14 AWG tails and WAGOs (17 Dec), the /04 before that (panel 0.8-1.8 and 0.4 tabs: out)
     "pushbutton": (-120.0, -47.0, 19.0, 19.0, 30.0, "n"),       # E-Switch PV1F240SS, leads soldered (no receptacles: keeps 30 mm)
 }
 
@@ -363,7 +363,16 @@ def conn_holes(c):
         return [(x, y + s * 20.0) for s in (-1, 1)]
     return [(x + s * (sx / 2 + CONN_HOLE), y) for s in (-1, 1)]
 
-LID_BOND = (167.5, 60.0)                                                # PEM FH-M3 flush stud in the lid (SCS hardware, pressed before coat): lid PE bond (audit F4)
+LID_BOND = (167.5, 60.0)                                                # PEM FH-M4-12 flush stud in the lid (SCS hardware, pressed before coat): the PE splice point (MB-47, 19 Dec; was an FH-M3-10 bond stud).
+# 1.6 lid >= PEM FH-M4 min sheet 1.0 (Bulletin FH p. FH-5); C/L to the lid front edge 7.49 >= K .283 in (7.19, SCS) and PEM 7.2; ~8.65 to the facet bend line;
+# 7.75 to the outlet cut-out (x 159.75 + 0.15 cut allowance).
+# Qualtek 738W-X2/35 solder lugs (brass t 0.6, tin-plated; drawing 738W-X2/35 p. 1), modelled below the body: name -> (x, y, thickness axis, lug top z offset
+# from the body bottom = 0, length). name -> (x, y, thin axis, length below the body). Rear view: L / N lugs 10.0 apart (front-view dim), 5.4 off the
+# centre (scaled ⚠️), broad faces normal to the L-N line; G lug on the centre line 7.4 off the centre on the other side (scaled ⚠️), broad face across.
+# Lengths below the body 8.5 (L/N) and 7.6 (G) scaled from the 24.0 body ⚠️. Turned so L / N face +y, where C16 arrives from CN500 (y 54-75), and G faces
+# -y, toward the PE splice ring's mouth (y 35). Which lug is L and which N is not dimensioned ⚠️ (BK = L, W = N by marking).
+OUTLET_LUG_W, OUTLET_LUG_T = 4.8, 0.6
+OUTLET_LUGS = {"l": (142.5, 55.4, "x", 8.5), "n": (152.5, 55.4, "x", 8.5), "g": (147.5, 42.6, "y", 7.6)}
 
 # ---- protective earth through powder coat (mech-design hard rule 15, LESSONS 50): every coated part is earthed through an
 # SCS-pressed PEM flush stud (installed before coat, capped during coat: bare threads) with a ring + internal-tooth washer + nyloc.
@@ -395,8 +404,10 @@ RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 1.3, 2.2, 7.0                       # ring 
 # DIN 980V all-metal lock nut (McMaster 93795A205, 4.2) until review-pebond5 M1 (DIN 6796 under it leaves 0.38 mm: fails).
 FRONT_LOCK = ("spring", "DIN 6796 M4 conical spring washer (McMaster 91477A141) under an ISO 4035 M4 thin nut (McMaster 90695A035)", "DIN 6796 M4")
 # Lid PE stud stack (review-pebond5 MAJOR 1 / MINOR 5, 6): ring on the coated lid, DIN 6796 M3 (S15) concave to the ring, DIN 985 M3 nyloc (D12, h 4.0).
-LID_LOCK = ("spring", "DIN 6796 M3 conical spring washer (McMaster 91477A121) under a DIN 985 M3 nyloc", "DIN 6796 M3")
-LID_RING_TMAX, LID_NUT_H, LID_STUD_L = 0.85, 4.0, 10.0      # lid ring tongue 0.8 + 0.05 ⚠️ (same class as F2); DIN 985 M3 h max 4.0; PEM FH-M3-10 L 10
+# MB-47 (19 Dec): the lid stud is the PE splice point, PEM FH-M4-12 (as the front stud): TE 35605 splice ring (4 x 18 AWG), DIN 6796 M4 concave to the
+# ring, ISO 4035 M4 thin nut (the front stud's lock), 1.6 N·m on the bench. Was FH-M3-10 + DIN 6796 M3 + DIN 985 M3 nyloc.
+LID_LOCK = ("spring", "DIN 6796 M4 conical spring washer (McMaster 91477A141) under an ISO 4035 M4 thin nut (McMaster 90695A035)", "DIN 6796 M4")
+LID_RING_TMAX, LID_NUT_H, LID_STUD_L = 1.07, 2.2, 12.0      # TE 35605 tongue 1.02 ± 0.05 (TE C-35605 rev F); ISO 4035 M4 m max 2.2; PEM FH-M4-12 L 12
 BOND_COAT = {"F": True, "lid": True}   # stacks whose clamp path includes powder coat (ring on a coated face; flush studs). Every bond stack clamps copper tongues.
 BNUT_H_BUY = 2.2                  # McMaster 90695A035 height 2.2 (= ISO 4035 m max)
 PEM_L_TOL = 0.4                   # PEM FH-M4-12 product page: L ± 0.4 mm (review-pebond4 MINOR 3: stud_past used the nominal 12.0)
@@ -405,7 +416,7 @@ SCS_STUD_RAISE = 0.015 * IN       # 0.38: SCS hardware guidelines "flush standof
 COAT_MAX = 0.13                   # powder coat on the inner face under the first ring (enclosure.md: 0.05-0.13)
 SHEET_TOL = 0.11                  # ASTM B209 .125 5052 thickness tolerance ⚠️ (from memory, review-pebond3)
 THREAD_PAST_MIN = 1.4             # in-house: 2 pitches of M4 past the nut at the worst case
-RING_TMAX = {"pe_ring_F1": 1.07, "pe_ring_F2": 0.85}   # F1 TE 35605 1.02 ± 0.05 (TE C-35605 rev F); F2 Panduit P18-8R-C (uninsulated) .03 in (0.8) stamping (Panduit drawing A41263 rev 07) + 0.05 ⚠️ tolerance not on the drawing (was the insulated PN18-8R-C, 0.81: its rigid sleeve ends 17.6 mm out, review-pebond4 follow-up)
+RING_TMAX = {"pe_ring_F1": 0.85, "pe_ring_F2": 0.85}   # F1 (MB-47: the chassis lead only, was the TE 35605 splice) and F2 Panduit P18-8R-C (uninsulated) .03 in (0.8) stamping (Panduit drawing A41263 rev 07) + 0.05 ⚠️ tolerance not on the drawing (was the insulated PN18-8R-C, 0.81: its rigid sleeve ends 17.6 mm out, review-pebond4 follow-up)
 def stud_past(L, t_, rings_max, washer, nut_h):
     """thread past the nut on a flush stud at the worst case; pass L already reduced by PEM_L_TOL. Positive controls (fasteners17 stud_thread), at
     L 11.6: the review-pebond3 stack (DIN 985 5.0 + washer 0.5, F1 1.07 + F2 0.86) gives 0.37 -> FAIL; DIN 6796 M4 (1.3) under an ISO 4032 (3.2) 1.37 -> FAIL;
@@ -418,7 +429,7 @@ BOND_LOCK = "spring"            # every S-M3-0 bond screw: DIN 6796 M3 under the
 BS3_L = {1: 4.0, 2: 5.0}                                                 # ISO 7380 M3 length by ring count: 1 ring M3 x 4, 2 rings M3 x 5 (one pair of bond screws)
 # Ring tongue thickness by ring, where it differs from RING_T (review-pebond2 MINOR 5): the PE splice ring crimps 4 x 18 AWG (3.3 mm2) and is a
 # 12-10 AWG #8 (M4) ring, TE 35605 (pcb rev S): tongue 1.02 ± 0.05 (TE C-35605 rev F; max 1.07). Worst case past the nut: stud_past().
-RING_TS = {"pe_ring_F1": 1.02, "pe_ring_F2": 0.80}
+RING_TS = {"pe_ring_F1": 0.80, "pe_ring_F2": 0.80}            # MB-47: F1 is a Panduit P18-8R-C (as F2); the TE 35605 splice ring moved to the lid stud
 def ring_t(name):
     return RING_TS.get(name, RING_T)
 def ring_stack(key):
@@ -494,7 +505,7 @@ def lid():
             continue
         g = 0.15 if cc[5] in ("s", "r") else 0.5                    # snap-in: maker's cutout +0.2/-0 is the window; cut +0.3 so 0.10-0.25 of coat leaves >= nominal (lid review M1)
         L -= box(x - sx / 2 - g, x + sx / 2 + g, y - sy / 2 - g, y + sy / 2 + g, H - 8, H + 1)
-    L -= cyl_z(*LID_BOND, H - 8, H + 1, FH_M3_H / 2)                                          # FH-M3 stud hole H .121 in (SCS catalog 2026-12-04)
+    L -= cyl_z(*LID_BOND, H - 8, H + 1, FH_M4_H / 2)                                          # FH-M4 stud hole H .159 in (SCS catalog 2026-12-04)
     L -= box(SB_C[0] - SB_HOUS[0] / 2 - 1.0, SB_C[0] + SB_HOUS[0] / 2 + 1.0, SB_C[1] - SB_HOUS[1] / 2 - 1.0, SB_C[1] + SB_HOUS[1] / 2 + 1.0, H - 8, H + 1)
     for cc in CONNS.values():
         for (xx, yy) in conn_holes(cc):
@@ -531,9 +542,13 @@ def lid_connectors():
             if ax == "r":                                        # rear mount: face 0.7 proud of the lid, flange inside under the lid
                 out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H + 0.7) + box(x - 11.5, x + 11.5, y - 24.0, y + 24.0, LID_IN - 2.5, LID_IN) - cyl_z(x, y - 20.0, LID_IN - 4, LID_IN + 1, 1.75) - cyl_z(x, y + 20.0, LID_IN - 4, LID_IN + 1, 1.75)   # flange 48 x 23 x 2.5 (Schurter 6100-3 datasheet 2025-10-01)
             else:
-                out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H) + box(x - sx / 2 - 3, x + sx / 2 + 3, y - sy / 2 - 3, y + sy / 2 + 3, H, H + 3.0)   # body incl. FASTONs + front flange ⚠️ 3 mm
-            if n.startswith("outlet"):
-                out[n] = out[n] + box(x - 7.5, x + 7.5, y - sy / 2 - 3.0, y - sy / 2, LID_IN - 31.0, LID_IN - 23.0)     # on the -y face (the +y side is under the lid facet)
+                out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, LID_IN - d, H) + box(x - sx / 2 - 3, x + sx / 2 + 3, y - sy / 2 - 3, y + sy / 2 + 3, H, H + 3.0)   # body + front flange ⚠️ 3 mm
+            if n.startswith("outlet"):                           # 738W-X2/35: body 24 x 24 (modelled at the 24.5 cut-out), cover 28 x 28 x 6.2 above the panel, solder lugs below
+                zb = LID_IN - d
+                out[n] = box(x - sx / 2, x + sx / 2, y - sy / 2, y + sy / 2, zb, H) + box(x - 14.0, x + 14.0, y - 14.0, y + 14.0, H, H + 6.2)
+                for k_, (lx, ly, ax_, ln) in OUTLET_LUGS.items():         # own parts: L / N lugs are live metal, the G lug is PE metal (clearance_v17)
+                    hw, ht = OUTLET_LUG_W / 2, OUTLET_LUG_T / 2
+                    out[f"outlet_lug_{k_}"] = box(lx - hw, lx + hw, ly - ht, ly + ht, zb - ln, zb) if ax_ == "y" else box(lx - ht, lx + ht, ly - hw, ly + hw, zb - ln, zb)
             if n.startswith("inlet"):
                 out[n] = out[n] + box(x - 6.0, x + 8.0, y - 9.8, y + 9.8, LID_IN - 35.0, LID_IN - 18.0)      # 6100-3 L/N/PE joints + boots (PE lug ~4 mm off the row, lugs ~2.3 deeper than the 1061; pcb rev Q): counted as mains-live (conservative)     # L / N axial sleeved solder joints + their bend, down to z ~305 (lid review 4 M1)
             continue
@@ -546,19 +561,20 @@ def lid_connectors():
     return out
 
 def pem_lid_panel():
-    """Lid PE bond stud: PEM FH-M3-10 flush stud, head flush in the lid top, 10 mm stud inside (⚠️ SCS catalog spec unread)."""
+    """Lid PE splice stud: PEM FH-M4-12 flush stud (SCS hardware), head flush in the lid top, 12 mm long from the outside face (MB-47; was FH-M3-10)."""
     x, y = LID_BOND
-    return cyl_z(x, y, H - T - 10.0, H, 1.5)
+    return cyl_z(x, y, H - LID_STUD_L, H, 2.0)
 
 def panel_screws():
-    """Lid bond stack on the flush stud, inside: ring (green/yellow jumper to the PE lug) on the lid, DIN 6796 M3 conical spring washer (h 0.9), DIN 985 M3
-    nyloc (4.0) (review-pebond5 M1; was ring + DIN 6797 J + nyloc). No panel screws: all lid parts snap in."""
+    """Lid PE splice stack on the FH-M4-12 stud, inside, below the TE 35605 splice ring (harness17 lid_pe_ring): DIN 6796 M4 conical spring washer (free
+    height 1.3, OD 9.0), ISO 4035 M4 thin nut (7 AF, 2.2), 1.6 N·m (MB-47; was ring + DIN 6796 M3 + DIN 985 M3 nyloc on an FH-M3-10)."""
     x, y = LID_BOND
-    z = H - T
-    st = (cyl_z(x, y, z - 0.8, z, 3.5) + cyl_z(x, y, z - 0.8 - TW3_T, z - 0.8, 3.5) + Pos(x, y, z - 0.8 - TW3_T - LID_NUT_H) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), LID_NUT_H)) - cyl_z(x, y, z - 7, z + 1, 1.6)
+    a = LID_IN - 1.02                                                    # under the TE 35605 tongue (1.02 nominal)
+    lid_stack = (cyl_z(x, y, a - TW_T, a, 4.5) + Pos(x, y, a - TW_T - LID_NUT_H) * extrude(RegularPolygon(BNUT_AF / math.sqrt(3), 6), LID_NUT_H)) - cyl_z(x, y, a - 8, a + 1, 2.05)
+    st = None
     for (xx, yy) in conn_holes(CONNS["inlet_iec_c14"]):                  # rear-mount inlet: ISO 7380 M3 x 10 button from outside, spring washer + nut under the flange (Schurter hardware), 0.4 N·m
-        st = st + cyl_z(xx, yy, H, H + 1.65, 2.85) + cyl_z(xx, yy, H - 10.0, H, 1.45) + (Pos(xx, yy, LID_IN - 2.5 - 3.2) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 2.4) - cyl_z(xx, yy, LID_IN - 8, LID_IN, 1.6))
-    return st
+        st = (cyl_z(xx, yy, H, H + 1.65, 2.85) if st is None else st + cyl_z(xx, yy, H, H + 1.65, 2.85)) + cyl_z(xx, yy, H - 10.0, H, 1.45) + (Pos(xx, yy, LID_IN - 2.5 - 3.2) * extrude(RegularPolygon(5.5 / math.sqrt(3), 6), 2.4) - cyl_z(xx, yy, LID_IN - 8, LID_IN, 1.6))
+    return lid_stack, st
 
 # ======================= front / rear plates =======================
 def plate(front):
@@ -1292,14 +1308,14 @@ def build(harness=True):
     for k, v in lid_connectors().items():
         p[f"panel_{k}"] = v
     p["pem_lid_panel"] = pem_lid_panel()
-    # C16 L/N joints, 16 Dec: 2 x WAGO 221-412 (13.1 x 8.3 x 18.6, WAGO sheet 10.12.2026 p. 3 per pcb) at pcb's 10 Dec placement, standing,
-    # side by side along x, centre (131, 56, 304.5) (harness sheets rev V: keep out of y < 42, levers closed, tied to A2).
-    # 16 Dec check run: this placement FAILS (panel_wago_b overlaps the NEMA outlet body, 929 mm3; mains gaps >= 12.3 mm were fine), so it is
-    # moved to (118, 60, 312), the first clash-free placement of the 8 mm sweep with no LV or pack copper within 8 mm (tail reach 38 of 60 mm):
-    # check run 16 Dec PASS (interference none; mains to LV 10.9 mm (bms_pcb) once the NTC probe was dropped; assembly and fuse lift-out PASS). A2 ends in them since 17 Dec (dressed loop into the bottom entry face, harness17; full run PASS).
-    for k, xc in (() if WAGO_C is None else (("a", WAGO_C[0] - 6.95), ("b", WAGO_C[0] + 6.95))):
-        p[f"panel_wago_{k}"] = box(xc - 6.55, xc + 6.55, WAGO_C[1] - 4.15, WAGO_C[1] + 4.15, WAGO_C[2] - 9.3, WAGO_C[2] + 9.3)
-    p["screws_panel"] = panel_screws()
+    # C16 L / N joints (WAGO 221-412 pair, 16-19 Dec) deleted (MB-47): C16 is soldered onto the 738W-X2/35 lugs. Heat-shrink over the L and N lugs
+    # and the first 10 mm of their leads: Qualtek Q2-F3X-1/4 (3:1, expanded ID >= 6.4, recovered <= 2.0, wall >= 0.65, 600 V, 135 °C; Qualtek Q2-F3X
+    # sheet p. 1, undated ⚠️), 18 mm long, modelled recovered on the lug (4.8 x 0.6) and the lead alongside it: an envelope r 3.3 ⚠️.
+    zb = LID_IN - CONNS["outlet_nema515"][4]
+    for k in ("l", "n"):
+        lx, ly, _, ln = OUTLET_LUGS[k]
+        p[f"panel_outlet_hs_{k}"] = cyl_z(lx + (1.75 if k == "l" else -1.75) / 2, ly, zb - ln - 9.5, zb - 0.5, 3.3) - box(lx - 0.35, lx + 0.35, ly - 2.5, ly + 2.5, zb - ln - 0.1, zb)   # lead on the lug's inner face
+    p["lid_pe_nut"], p["screws_panel"] = panel_screws()                  # lid PE splice stack (MB-47) / inlet flange screws
     p.update(bay17.build())
     for n, (side, af, dp) in SOCKETS.items():
         if n in p:
