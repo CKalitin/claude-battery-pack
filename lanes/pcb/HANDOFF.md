@@ -28,3 +28,4 @@
 - Skills: `skills/pcb-design`, `skills/pcb-review`. Reports: `reports/`.
 - No running jobs. No crons.
 - **This repo is PUBLIC.** No quotes, invoices, order pages, emails, drafts, makers' files or contact details in it. Those live in ~/pcb-work (never delete it). History is not rewritten: workflow is asking Chris.
+- His spending limit and other private decisions: `~/pcb-work/private-decisions.md`.
