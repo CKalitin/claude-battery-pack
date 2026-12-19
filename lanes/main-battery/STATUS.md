@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: Klauke 41R8 design-out (straight PN10 rings on node B, deck-2 notch); run j running
+Current task: 41R8 design-out done (run j CLEAN); waiting for the ops restart
 Blockers: Chris: stud height (MB-49, ~21 Dec); label style (MB-50)
-Next step: after midnight (ops usage stop): read run j, docs (harnesses, crimps, BOM), post MB-44, tell pcb
-Last result: 41R8 design-out run i: no interferences, clearance PASS; assembly FAIL (P2 over node B blocks the socket), P4 bend 0.5 x OD; rerouted, run j going
+Next step: after the restart: ring-end bends (C14 1.1, C12 2.3 x OD), then docs (harnesses, crimps, BOM), then MB-48 relay bends
+Last result: run j CLEAN: straight PN10-56R-D rings on node B, deck-2 notch; C12 cut 310, C14 180 (MB-44, pcb told)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
