@@ -2,6 +2,9 @@
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger, `docs/requests.md`, is retired: its rows that still matter are below, and the rest are done or superseded.
 
 ## 2026-12-19
+- **Wi-Fi antenna: the stub** (PCB-36, relayed by pcb): "Okay, let's do the stub".
+  - Abracon PRO-EX-348 (Ø12 × 28 mm, RP-SMA plug) on today's CSI-RGFB-300-UFFR bulkhead jack. The cable, the Ø8.3 hole and the two Keystone 7687 nylon washers stay.
+  - The P16 model and the rear render are to update after the restart. Signal check at first power-up, lid closed, against today's whip.
 - **Design out the UK crimp** (chat): "Sorry, I meant design out the crimp."
   - The Klauke 41R8 (C12, C14), with no North American stockist, is replaced by two straight Panduit PN10-56R-D rings on shunt node B. C14 rises through an open notch in deck 2. No new part.
   - Status: in progress, MB-44.
