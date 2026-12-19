@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: MB-45 B: model the real relay upright in the rear corner beside the charger terminal, reroute C05/C10/C11/sense wire
+Current task: MB-45 B: modelling the real relay upright beside the charger (charger slid 4 mm), rerouting C05/C10/C11/sense wire
 Blockers: none
-Next step: model B in tower17.py, reroute C05/C10/C11/sense wire, run clearance and assembly checks
-Last result: 18 Dec: relay model found wrong against TE V23134 Rev 0217 (pitch, 87 rotated, ear mount); flag receptacles fix the side pull; 41R8 unobtainable (Rapid back-order 8 Jan).
+Next step: fix assembly order (relay now its own step after deck 1, screwed to the +y wall) and the clearance FAIL, then render and post on MB-45
+Last result: MB-45 B modelled: relay upright on the +y wall, charger -122; no interferences; checks re-running after the 4 mm x shift (pin 30 to charger 7 mm)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
