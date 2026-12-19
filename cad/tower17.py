@@ -1176,7 +1176,7 @@ def relay():
         p[f"relay_tab_{n}"] = (box(x - 0.4, x + 0.4, y, y + RELAY_TAB_L, z - 3.15, z + 3.15) if n in RELAY_TAB_ALONG_A
                                else box(x - 3.15, x + 3.15, y, y + RELAY_TAB_L, z - 0.4, z + 0.4))
     ze = Z_D2 + 1.0                                                # ear top
-    p["screws_relay"] = cyl_z(sx, sy, ze, ze + 2.4, 3.8) + cyl_z(sx, sy, Z_D2 - 10.0, ze, 1.95)   # the deck-2 post's nylon M4, 1 mm longer: clamps ear + deck 2
+    p["screws_relay"] = cyl_z(sx, sy, ze, ze + 2.4, 3.8) + cyl_z(sx, sy, Z_D2 - 10.0, ze, 1.95)   # the deck-2 post's screw, 1 mm longer, clamps ear and deck 2: stainless A2 M4 x 12 pan head (review 19 Dec: a nylon screw held the relay against yaw by friction alone)
     return p
 
 # ---- BMS bridge + board envelope (pcb lane; connectors J1-J9, spec/interface.md §4) ----

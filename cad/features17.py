@@ -234,7 +234,7 @@ def REGISTER():
      ("deck1", "c", (36.5, 30.5), None, "pack + riser passage", ("bus_pack_pos",), None, "main-battery", "D28 busbars"),
      ("deck2", "h", (3.79, 3.81), None, "cable-tie anchors for the P1b / P3 trunk", ("w_p1b", "w_p3"), None, "main-battery", "harnesses.md"),
      ("deck2", "h", (4.39, 4.41), None, "deck-2 M4 screws on its 4 posts (the (-132, -6) one also clamps the charger-relay ear, MB-48)", ("screws_d2_top", "screws_relay"), None, "main-battery", "decks"),
-     ("g10_bay", "h", (10.59, 10.61), None, "deck-2 post passage through the bay plate (post at (-37, -28), MB-48)", ("posts_d2",), None, "main-battery", "bay17"),
+     ("g10_bay", "h", (11.39, 11.41), None, "deck-2 post passage through the bay plate (post at (-37, -28), MB-48)", ("posts_d2",), None, "main-battery", "bay17"),
      ("deck2", "h", (3.39, 3.41), None, "inverter M3 screws + BMS post screws", ("screws_inv", "screws_bms_bot"), None, "main-battery", "decks"),
      ("g10_bay", "h", (4.39, 4.41), None, "bay plate M4 screws on the bay standoffs", ("screws_bay_top",), None, "main-battery", "bay17"),
      ("g10_bay", "h", (10.49, 10.51), None, "SB175 contact stud knurl clearance", ("hw_sb_stud",), None, "main-battery", "bay17"),

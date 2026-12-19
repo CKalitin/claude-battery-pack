@@ -101,7 +101,7 @@ def bay_plate():
     pl -= box(147.8, 153.0, -80.0, -66.5, Z_PL - 1, Z_P0 + 1)                      # LED board header (x 149.1, y -77.9..-68.2): the plate is lowered past it
     pl -= box(-151.0, -111.0, -73.0, -46.0, Z_PL - 1, Z_P0 + 1)                      # pack- riser / flange / node A head
     pl -= box(PP_X0 - 2.0, PP_X1 + 2.0, PP_YE - 1.5, -19.0, Z_PL - 1, Z_P0 + 1)        # notch for the rotated pack+ step (MB-17)
-    pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.3)                               # passage for the deck-2 post
+    pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.7)                               # passage for the deck-2 post
     holes = [(T1, 9.5), (T2, 9.5)]                                 # Ø19 relief: the GV14 nut + DIN 6796 disc bear on the copper, no G10 in the clamp (hwbom review J14, 2026-12-03)
     for (x, y) in (SBN, SBP):
         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, 5.25)                 # plain Ø10.5: the G10 only has to clear the knurl (waterjet ±0.23); the D is in the copper

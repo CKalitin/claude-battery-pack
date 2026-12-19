@@ -378,7 +378,7 @@ REAL = {
     "screws_panelmount": (SS, HW + " S6: ISO 7380 A2", False),
     "screws_panel": (SS, HW + " S10-S12: ISO 7380 A2", False),
     "lid_pe_nut": (TIN, HW + " S19, S2: DIN 6796 18-8, ISO 4035 zinc steel", False),
-    "screws_relay": (NYLON, "tower17.py: nylon M4 pan head (deck-2 post screw)", False),
+    "screws_relay": (SS, "tower17.py: stainless A2 M4 x 12 pan head (deck-2 post screw, clamps the relay ear)", False),
     "nut_relay": (NYLON, "tower17.py: nylon M4 wing nut", False),
     "spacer_relay": (NYLON, "tower17.py: nylon spacer", False),
     "bolt_nodeA": (ZINC, HW + " J1: DIN 6921 class 8.8 zinc", False),

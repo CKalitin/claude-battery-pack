@@ -286,10 +286,10 @@ def build(solids=True):
     dz = t.Z_D2 - 276.3002                                       # deck-2 devices: positions were read at z_d2 276.3
     vp, vn = t.CHG_VPOS, t.CHG_VNEG
     (x30, y30, z30), (x87, y87, z87) = t.RELAY_PINS["30"], t.RELAY_PINS["87"]; yb = y30 + 20.0          # receptacle back ends (wires leave +y)
-    pts = [vp, (vp[0] - 5.0, 41.0, 246.0), (-126.0, 48.0, 256.0), (-128.0, 60.0, 266.0), (-131.0, 68.0, 277.0), (-132.0, 66.0, z30 - 0.5),
+    pts = [vp, (vp[0] - 5.0, 41.0, 246.0), (-126.0, 52.0, 254.0), (-129.0, 66.0, 261.0), (-131.0, 72.3, 268.0), (-132.0, 72.3, z30 - 15.0), (-132.0, 70.3, z30 - 7.5), (-132.0, 64.8, z30 - 2.0),   # review 19 Dec: up the wall side, then one R 15 arc (2.6 x OD) into pin 30 (was 0.7 x OD)
            (x30, yb + 4.0, z30), (x30, yb, z30)]       # up the gap between deck 2's +y edge and the wall (y 44-79), then -y into pin 30's receptacle
     rec("P1a", "charger TB V+ -> relay pin 30", wire("w_p1a", pts, R10))
-    pts = [(x87, yb, z87), (x87, yb + 5.0, z87 - 1.0), (-129.0, 67.0, 296.0), (-118.0, 63.0, 291.0), (-113.0, 40.0, 297.0), (-112.0, 10.0, 300.0),
+    pts = [(x87, yb, z87), (x87, yb + 5.0, z87 - 1.0), (-131.0, 70.0, 297.0), (-122.0, 73.0, 293.0), (-112.0, 68.0, 291.0), (-108.0, 56.0, 292.0), (-110.0, 40.0, 297.0), (-112.0, 10.0, 300.0),
            (-110.0, -14.0, 298.0), (-104.0, -24.0, 290.0), (-98.0, -26.4, 286.4), (0.0, -26.4, 286.2), (10.0, -28.0, 285.0), topP1b]      # P1b passes over the inverter DC plugs (top z 294), clear of the relay (x <= -119)
     rec("P1b", "relay pin 87 -> 2151 charger stud", wire("w_p1b", pts, R10))
     pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -33.0, 285.0), (-112.0, -37.0, 304.0), (-92.0, -40.0, 308.0), (topP2[0], topP2[1], 299.0), topP2]
