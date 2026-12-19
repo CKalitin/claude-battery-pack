@@ -1,7 +1,7 @@
 # main-battery status
 
-Current task: MB-45 option B (Chris chose it): relay upright beside the charger terminal, charger slid back; CAD model next
-Blockers: none (paused for 5h usage reset ~17:50 MST)
+Current task: MB-45 B: model the real relay upright in the rear corner beside the charger terminal, reroute C05/C10/C11/sense wire
+Blockers: none
 Next step: model B in tower17.py, reroute C05/C10/C11/sense wire, run clearance and assembly checks
 Last result: 18 Dec: relay model found wrong against TE V23134 Rev 0217 (pitch, 87 rotated, ear mount); flag receptacles fix the side pull; 41R8 unobtainable (Rapid back-order 8 Jan).
 
