@@ -21,3 +21,4 @@ Last result: MB-45 B modelled: relay upright on the +y wall, charger -122; no in
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
+Idle-ok: waiting on the MB-45 independent review subagent (notifies on finish)
