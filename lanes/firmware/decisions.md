@@ -1,0 +1,19 @@
+# Firmware decisions
+
+Chris's decisions and the standing rules for the firmware lane. Each one is quoted from Chris and dated. They were moved here from requests.md on 2026-12-19 for the battery switch; requests.md is kept unchanged.
+
+| # | Decision | Chris's words | Where / when | Done in firmware |
+|---|---|---|---|---|
+| D1 | Firmware owns all firmware (safety-critical included), the software and the web GUI, in lanes/firmware/fw and lanes/firmware/web | "you own all firmware, safety-critical firmware included, which you must be very careful with. You also own the software and web GUI." | brief, 2026-12-03 | in place |
+| D2 | Safety logic needs a written spec, host tests and an independent fresh reviewer before it is called done | "Safety logic (contactor close/open, faults, cell limits) gets a written spec, host tests, and an independent reviewer subagent before it is called done." | brief, 2026-12-03 | standing rule; every safety module so far has all three |
+| D3 | Lid button B: press to wake, then press again. A press never does anything risky; risky actions go on the web page | "Decision: B"; "Don't make clicking the button do anything potentially dangerous … That can be implemented on the site." | FW-2, 2026-12-03 | done 2026-12-16: a 10 s hold opens the contactor and switches off in one hold; there is no button override for B31 |
+| D4 | Auto-off after 1 hour with no use | "1 hour" | FW-4, 2026-12-18 | done: BMS_IDLE_OFF_MIN 60 (10 min with the contactor open), band 500 mA; 3 fresh reviews (spec/ask-autooff.md) |
+| D5 | No checkpoint cron while idle | "it seems you're getting pinged over and over again and wasting tokens, consult ops" | chat, 2026-12-18 | cron deleted; recreate only when real work resumes |
+| D6 | Wake is button-only: plugging in the charger does nothing until the button is pressed | D33 (main-battery's decision log) | 2026-11-27 | firmware follows it |
+
+## Decided by teammates, not by Chris
+- B2 cell-temperature spread (pcb, selftest-spec commit fb691120): 5 cell sensors; warn above 10 K, fail above 20 K. There is no at-rest condition. Done and reviewed 2026-12-18.
+
+## Not decided (⚠️)
+- Q-2: should only the button close the contactor, never Wi-Fi? Proposed in FW-1.
+- Q-3: should the web page be able to clear a latched fault? Today only the button can.

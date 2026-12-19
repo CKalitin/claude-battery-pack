@@ -1,4 +1,6 @@
-# Firmware handoff (updated 2026-12-17)
+# Firmware handoff (updated 2026-12-19, battery switch)
+
+State: idle. Everything that can be done without the bench is finished and reviewed. Decisions are in decisions.md; requests.md is kept as it was. Open items for Chris are in FW-1 (plan, including the undecided Q-2 and Q-3) and FW-3 (dashboard), both in review. Bench work is not an issue; it is listed in README §0.
 
 ## What I'm doing
 Plan phase 8 (calibration, auth, sleep). Calibration store done and reviewed twice (st_cal, cal_nvs, bring-up `cal` commands, shunt correction, 3V3 rail for the ESP NTCs, box-air display). Token lockout on POST /selftest and /api/ota done and reviewed.
