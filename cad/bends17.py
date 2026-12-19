@@ -2,7 +2,7 @@
 import json, os, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 # loose bundles bend wire by wire (no jacket): insulation OD of one wire [mm], est. ⚠️ (18 AWG UL1015 2.8, 20 AWG 2.0, 22 AWG 1.7); a single conductor uses its own OD
-WIRE = {"w_a1_ac_in": 2.8, "w_a2_ac_out": 2.8, "w_h1_shunt": 1.7, "w_h4_led": 1.7, "w_h4_btn": 1.7, "w_h3_cn301": 1.7, "w_h3_coil": 2.0}
+WIRE = {"w_a1_ac_in": 2.8, "w_a2_ac_out": 2.8, "w_a2_l": 2.9, "w_a2_n": 2.9, "w_a2_fg": 2.9, "w_h1_shunt": 1.7, "w_h4_led": 1.7, "w_h4_btn": 1.7, "w_h3_cn301": 1.7, "w_h3_coil": 2.0}
 def rmin(p, r, h=4.0):
     p = np.array(p, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; n = max(4, int(s[-1] / 1.0)); u = np.linspace(0, s[-1], n); q = np.stack([np.interp(u, s, p[:, k]) for k in range(3)], 1)
     k = max(1, int(h / (u[1] - u[0]))); best = (1e9, 0)
@@ -17,8 +17,9 @@ def rmin(p, r, h=4.0):
 # LESSONS.md 15; D59) or below 2.5 x OD on the INSIDE (review floor, below) unless
 # EXCEPT names the lead with a MODELLED dressed route that justifies it (none today). Since 2026-12-04 every PE lead is a dressed route
 # (harness17.fillet, lid leads with their 150 mm service loops modelled). Positive controls, both must FAIL: the 2336165 w_pe_bf route (1.0 x OD at
-# the P18-8R-C barrel mouth, pc_w_pe_bf_2336165.json) and the 69f08e1 w_a3_pe_lid route (0.87 x OD at the lid ring, pc_w_a3_pe_lid_69f08e1.json).
-PE = ("w_pe_", "w_a3_pe_", "w_a1_pe", "w_h2b")
+# the P18-8R-C barrel mouth, pc_w_pe_bf_2336165.json) and the 69f08e1 w_a3_pe_lid route (0.87 x OD at the lid ring, pc_w_a3_pe_lid_69f08e1.json; that
+# lead was deleted by MB-47, its saved route stays as a control).
+PE = ("w_pe_", "w_a3_pe_", "w_a1_pe", "w_h2b", "w_a2_fg")      # w_a2_fg: the inverter FG, an earth conductor soldered on the outlet G lug (MB-47)
 GATED = PE                  # all PE leads: bond jumpers, A1 / A3 PE leads and the H2b IMD chassis reference (was bond jumpers only until 2026-12-04)
 EXCEPT = {}
 # Second floor for STATIC PE leads, measured to the INSIDE of the bend (review-pebond6 MINOR 3, team lead 2026-12-04): 2.5 x OD. Chris's 3 x OD is

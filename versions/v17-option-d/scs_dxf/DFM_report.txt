@@ -21,7 +21,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   lid segment 4: flat 13.67 mm (need >= 6.59) OK
   lid segment 5: flat 13.67 mm (need >= 6.59) OK
   lid segment 6: flat 20.84 mm (need >= 6.48) OK
-  lid closest hole edge to a bend centre line: 7.1 mm (need >= 6.0) OK
+  lid closest hole edge to a bend centre line: 6.6 mm (need >= 6.0) OK
   lid closest slot edge to a bend centre line: 6.3 mm OK
   lid U-channel 2:1: base 136 vs 2 x leg 84 OK
   copper pack+ 5191 hole: edge 8.0 mm from the bend centre (rule used >= 8) OK
@@ -30,7 +30,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   copper strap foot hole: edge 10.1 mm from the lower bend centre (rule used >= 8)
   copper pack Z joggle height 59.0 mm OK; riser flange pos 27, neg 32 mm
 --- SCS PEM hardware placement (K edge / N bend / M pitch; PE bond studs and clinch nuts, hard rule 15)
-  lid FH-M3-10 stud at (167.5, 178.9): to cut edge 7.49 (K 6.35), to bend area 7.43 (N 6.35), same SKU 99.0 (M 7.92) OK
+  lid FH-M4 stud at (167.5, 178.9): to cut edge 7.49 (K 7.19), to bend area 7.43 (N 7.19), same SKU 99.0 (M 9.25) OK
   body_half_A S-M3-0 stud at (-135.1, 417.0): to cut edge 13.39 (K 6.35), to bend area 8.75 (N 6.35), same SKU 15.5 (M 8.53) OK
   body_half_A S-M3-0 stud at (4.9, 417.0): to cut edge 17.42 (K 6.35), to bend area 8.75 (N 6.35), same SKU 99.0 (M 8.53) OK
   body_half_A S-M3-0 stud at (144.9, 417.0): to cut edge 17.42 (K 6.35), to bend area 8.75 (N 6.35), same SKU 99.0 (M 8.53) OK

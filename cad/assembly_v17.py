@@ -112,9 +112,9 @@ BENCH_MATED = ("plug_pp45", "plug_cn100", "plug_cn301", "plug_cn500")      # mat
 NOSWEEP = ("tie_", "screws_", "bolt_", "hw_ct_stud", "hw_sb_stud", "pem_", "w_", "nut", "flex_ccs", "pe_nut")
 # ...except PE ring barrels: rigid crimp sleeves on a clamped ring (review-pebond3 M2: NOSWEEP's "w_" hid w_pe_brl_F2 hitting the body-B tab). The ("w_", "")
 # ALLOW wildcard does not exempt them either.
-SWEEP_RIGID = ("w_pe_brl_", "w_pe_barrel")
+SWEEP_RIGID = ("w_pe_brl_",)
 # Bond hardware that rides on its plate (fitted and torqued on the loose plate): swept straight with the plate at 1b / 4, not with the ring's MATE stroke.
-RIDERS = ("pe_nut_R", "pe_nut_F", "pe_ring_R", "pe_ring_F", "w_pe_brl_R", "w_pe_brl_F", "w_pe_barrel")
+RIDERS = ("pe_nut_R", "pe_nut_F", "pe_ring_R", "pe_ring_F", "w_pe_brl_R", "w_pe_brl_F")
 
 # step numbers = the version README's (review-pebond M3)
 # (step, part prefixes, direction the parts LEAVE along (reverse of insertion), travel mm, note)
@@ -138,9 +138,9 @@ STEPS = [
     ("2b C13 into the charger (slides in along -x after the deck-1 screws)", ("plug_c13",), UP, 360.0, ""),
     ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
-    ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
+    ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (F1 = the PE chassis lead's Panduit P18-8R-C, tongue -y, its lid end coiled and taped to the plate until step 17 (MB-47; was the TE 35605 splice ring); w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
         "(Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)",
-        ("plate_front", "screws_front", "pe_nut_F", "pe_ring_F", "w_pe_brl_F2", "w_pe_barrel"), Vector(1, 0, 0), 40.0, ""),
+        ("plate_front", "screws_front", "pe_nut_F", "pe_ring_F", "w_pe_brl_F"), Vector(1, 0, 0), 40.0, ""),
     ("4b rubber edge trim pushed up onto the four legs", ("feet",), Vector(0, 0, -1), 30.0, ""),
     ("5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above",
         ("g10_bay", "shunt_", "sb175", "hw_sb", "contactor", "hw_ct", "nut_ct", "bus_mod", "bs2151_strap",
@@ -174,8 +174,10 @@ STEPS = [
     ("15 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "hw_foot_disc", "ring_pos_bplus", "w_ring_bplus",
         "w_h2_bplus", "tie_post_bplus"), UP, 150.0, ""),
     ("16 bench bond test (every PE joint was fitted at 0 / 0b / 4); any PE part left over lands here", ("pe_", "w_pe_"), UP, 80.0, ""),
-    ("17 lid: wire inlet, outlet, PE and button beside the pack (150 mm loops), then close", ("lid", "panel_", "pem_lid_panel", "screws_panel",
-        "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "unplug J8 first if the lid has to leave the bench"),
+    ("17 lid (MB-47): on the bench beside the pack, outlet pressed in first (it must latch in the coated lid); solder C16 L / N / FG onto the outlet lugs "
+     "(heat-shrink over L and N), tie the three 20 mm below the lugs; crimp the TE 35605 splice ring on the inlet PE, outlet G, A1 PE and chassis leads, "
+     "fit it on the lid FH-M4-12 stud (DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; then close", ("lid", "panel_", "pem_lid_panel", "screws_panel",
+        "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "the lid comes away from the pack by unplugging CN500 (A2), C13 (A1) and J8 (button); the chassis lead (front stud F1) keeps it tethered"),
     ("18 antenna (Linx ANT-2.4-LCW-RPS) screwed onto the rear RP-SMA jack by hand (7-10 in-lb), folded up", ("ant_whip",), Vector(-1, 0, 0), 40.0, ""),
 ]
 # screw groups / nuts that need a vertical tool at their step: name -> tool diameter [mm] (None = head diameter + 1)
@@ -236,7 +238,7 @@ PARK_SCREWS = {k: [t._sn(0, 0), t._sn(0, t.COLS - 1)] for k in ("F", "R")}
 # Bottom wall tabs only (z 40, y ±77.8; one per half per end: each half is held at 2 points + its floor on the blocks). Tried and failed in the sweep:
 # a screw tip (3.5 mm past the tab) in a front TOP tab stands in the diffuser's path at step 3; in a rear top or mid tab it meets the rod nuts at step 1;
 # in the y 0 floor tab it meets the G10 floor. Nothing is lowered past z 40 at |y| 77.8.
-PARK_GROUP = {"F": ("plate_front", "pe_nut_F", "pe_ring_F", "w_pe_brl_F", "w_pe_barrel"), "R": ("plate_rear", "flex_strip", "pe_nut_R", "pe_ring_R", "w_pe_brl_R")}
+PARK_GROUP = {"F": ("plate_front", "pe_nut_F", "pe_ring_F", "w_pe_brl_F"), "R": ("plate_rear", "flex_strip", "pe_nut_R", "pe_ring_R", "w_pe_brl_R")}
 PARK_UNTIL = {"F": "4 ", "R": "1b"}
 def fixtures(parts):
     """Build-stand and parking solids (not pack parts): blocks under the floor, and for each plate 2 spacers + 2 ISO 7089 M4 washers + 2 ISO 7380
@@ -436,9 +438,9 @@ def main(parts=None):
                 L2, r2 = h_.BOND_R["F"][1][3], h_.BOND_R["F"][1][4]
                 _, bar_a, _, _ = h_.hring("F", 1, h_.f2_u(ang), L=L2, r_ring=4.2, hole=2.15, r_barrel=r2)
                 pa = hits({f"w_pe_brl_F2_{ang:.0f}": bar_a}, obs, d, H, ALLOW)          # swept against the body halves; the F1 splice barrel moves with
-                v1 = inter_v(bar_a, parts["w_pe_barrel"])                                          # the plate, so it is checked at home
+                v1 = inter_v(bar_a, parts["w_pe_brl_F1"])                                          # the plate, so it is checked at home
                 if v1 > 0.05:
-                    pa.append((f"w_pe_brl_F2_{ang:.0f}", "w_pe_barrel (F1, at home)", round(v1, 2)))
+                    pa.append((f"w_pe_brl_F2_{ang:.0f}", "w_pe_brl_F1 (F1, at home)", round(v1, 2)))
                 ok &= not pa
                 lines.append(f"    w_pe_bf F2 barrel at {ang:.0f} deg (README range end) swept with the plate: " + ("clear" if not pa else "HIT " + ", ".join(f"{b} {v} mm3" for _, b, v in pa)))
         if not sup_done:                                                    # every loose sub-assembly has a named support (review-pebond3 M1)
@@ -500,7 +502,7 @@ def main(parts=None):
                 dv = Vector(*t.bond_axes()[key][1]) if k.startswith("pe_nut") else Vector(0, 0, 1)
                 own = (k, f"pe_ring_{key}", f"w_pe_brl_{key}", "ring_chassis_bms", "w_ring_chassis_bms") if k.startswith("pe_nut") or k == "screws_h201" else (k,)
                 if k == "pe_nut_F":
-                    own += ("w_pe_barrel",)
+                    own += ("w_pe_brl_F1", "w_pe_brl_F2")
                 loose = WIHA_DRV.get(k) or WIHA5.get(k)
                 if loose:                                                  # the loose half / plate alone: its sheet and its own PEM parts
                     obst = {loose: placed[loose]}

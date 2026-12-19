@@ -218,7 +218,7 @@ def REGISTER():
       # ---- lid
      ("lid", "h", (4.49, 4.51), None, "lid skirt M3 screws into the body clinch nuts", ("screws_lid",), None, "main-battery", "lid"),
      ("lid", "h", (3.99, 4.01), None, "IEC C14 inlet flange M3 screws", ("screws_panel",), None, "main-battery", "lid / A1"),
-     ("lid", "h", (3.06, 3.08), None, "PE bond flush stud PEM FH-M3-10", ("pem_lid_panel",), None, "main-battery", "hard rule 15"),
+     ("lid", "h", (4.03, 4.05), None, "PE splice flush stud PEM FH-M4-12 (MB-47)", ("pem_lid_panel",), None, "main-battery", "hard rule 15"),
      ("lid", "h", (19.39, 19.41), None, "push button E-Switch PV1F240SS", ("panel_pushbutton",), None, "main-battery", "D33 wake"),
      ("lid", "d", (28.8, 21.3), None, "IEC C14 inlet cut-out", ("panel_inlet",), None, "main-battery", "lid / A1"),
      ("lid", "d", (24.8, 24.8), None, "NEMA 5-15R outlet cut-out", ("panel_outlet",), None, "main-battery", "lid / A2"),

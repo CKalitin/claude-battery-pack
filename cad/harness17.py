@@ -95,7 +95,8 @@ F2_U_OLD = (0, 0.26, -0.966)
 # W 7.9, stamping 0.8). Modelled to M max 14.8, Ø3.8. No sleeve: the barrel is at PE potential inside the earthed shell (the insulated PN18-8R-C's rigid
 # sleeve ended ≈ 17.6 mm out, 21.6 overall per Panduit's sheet, and forced the lead into a U-turn over the light pipe, review-pebond4 follow-up).
 F2_L, F2_RB = 14.8, 1.9
-BOND_R = {"F": [("pe_ring_F1", "w_pe_barrel", (0, -1, 0), 13.0, 2.4), ("pe_ring_F2", "w_pe_brl_F2", F2_U, F2_L, F2_RB)],
+# F1 (MB-47, 19 Dec): the chassis lead's Panduit P18-8R-C, same part as F2, tongue -y (was the TE 35605 PE splice ring, now on the lid stud: lid_ring()).
+BOND_R = {"F": [("pe_ring_F1", "w_pe_brl_F1", (0, -1, 0), F2_L, F2_RB), ("pe_ring_F2", "w_pe_brl_F2", F2_U, F2_L, F2_RB)],
           "RA": [("pe_ring_RA1", "w_pe_brl_RA1", (0, -1, 0), 11.0, 2.0), ("pe_ring_RA2", "w_pe_brl_RA2", (0, 0, -1), 10.0, 2.0)],
           "RB": [("pe_ring_RB", "w_pe_brl_RB", (0, 0, -1), 10.0, 2.0)],
           "BF": [("pe_ring_BF", "w_pe_brl_BF", (S2, 0, -S2), 10.0, 1.8)],
@@ -111,6 +112,25 @@ def bond_rings():
             out[nm], out[bn] = cu, bar
             ends[nm] = (e, d)
     return out, ends
+
+# A1 as routed at 0c8d3c58 (wire_router, rdp 0.15 mm), frozen 19 Dec (MB-47): the A1 PE breakout and the PE chassis lead tie to it.
+PE_EXTRA = 20.0          # MB-47: the chassis lead's slack over the mains loop it rides with (PE is never the first lead to go taut)
+STRIP, SLACK = 6.0, 10.0  # MB-47 lid PE leads: cut = route + 6 mm strip per crimped / soldered end + 10 mm slack (no loop: lid to lid)
+A1_FROZEN = [(96.7, 50.0, 246.0), (100.7, 50.0, 246.0), (102.6, 50.2, 245.9), (106.2, 51.2, 245.3), (109.5, 52.8, 244.8), (111.2, 53.8, 244.8), (114.5, 55.7, 245.5), (116.1, 56.6, 246.1), (119.2, 58.3, 247.8), (123.6, 60.4, 251.5), (126.3, 61.5, 254.4), (128.8, 62.2, 257.7), (131.2, 62.5, 261.1), (133.3, 62.5, 264.6), (136.3, 61.6, 270.1), (138.8, 59.9, 275.5), (140.9, 57.1, 280.8), (142.7, 53.4, 285.7), (143.6, 50.5, 288.6), (144.4, 47.2, 291.1), (144.8, 45.4, 292.1), (145.6, 39.9, 294.9), (146.0, 36.6, 297.1), (146.3, 33.9, 299.8), (146.6, 30.1, 306.0), (146.7, 27.7, 308.2), (146.7, 24.7, 309.4), (146.7, 23.0, 309.7), (146.7, 19.0, 309.7)]
+
+# Lid PE splice ring (MB-47): TE 35605 (customer drawing C-35605 rev F: #8 stud hole Ø4.34 ± 0.08, tongue 1.02 ± 0.05, width 9.53, stud centre to
+# sleeve end 24.94 max, insulation range Ø4.32-7.62, 12-10 AWG = 2.63-6.64 mm2 PIDG; 4 x 18 AWG = 3.29 mm2) on the lid's FH-M4-12 stud,
+# tongue -y. Sleeve OD not dimensioned: Ø8.2 scaled from the 4:1 drawing ⚠️. Same convention as hring(): barrel axis = tongue + r + 0.2 off the face.
+LID_RING = dict(r_ring=9.53 / 2, hole=4.34 / 2, t=1.02, r_barrel=4.1, L=24.94, start=6.8)
+def lid_ring():
+    x, y = t.LID_BOND
+    c, n, u = np.array((x, y, t.LID_IN)), np.array((0.0, 0.0, -1.0)), np.array((0.0, -1.0, 0.0))
+    g = LID_RING
+    loc = Plane(origin=tuple(c), x_dir=tuple(u), z_dir=tuple(n)).location
+    cu = cyl_z(0, 0, 0, g["t"], g["r_ring"]) + box(0, g["start"], -g["r_ring"], g["r_ring"], 0, g["t"]) - cyl_z(0, 0, -1, g["t"] + 1, g["hole"])
+    zb = g["t"] + g["r_barrel"] + 0.2
+    bar = cyl_between((g["start"], 0, zb), (g["L"], 0, zb), g["r_barrel"])
+    return loc * cu, loc * bar, tuple(float(v) for v in (c + u * g["L"] + n * zb))
 
 PATHS_F = os.path.join(HERE, "harness17_paths.json")
 import json
@@ -153,7 +173,8 @@ DIRS = {"w_p1a": (NX, PY, 6), "w_p1b": (PY, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (NY, NX, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PY, 5), "w_h3_relay_85": (PY, PY, 5),
         "w_h5_acsense_a": (PY, PY, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": (PZ, NX, 5), "w_h7_coax": (NX, PX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
-        "w_a3_pe_in": (NY, (0.811, 0.0, 0.585), 3), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (NY, NY, 3),
+        "w_a2_l": (PZ, NZ, 2), "w_a2_n": (PZ, NZ, 2), "w_a2_fg": (PZ, NZ, 2),
+        "w_a3_pe_in": (NY, (0.811, 0.0, 0.585), 3), "w_a3_pe_out": (NZ, NY, 3), "w_a3_pe_ch": (NY, NY, 3),
         "w_pe_bf": ((S2, 0, -S2), F2_U, 2.0), "w_pe_la": ((-S2, 0, -S2), NZ, 3), "w_pe_lb": ((-S2, 0, -S2), NZ, 3)}
 
 DRESSED = set()          # leads with a modelled dressed route (corner polyline + true arcs): the router keeps them as built
@@ -190,7 +211,7 @@ def aimed(name, pts):
     mid = [q for q in pts[1:-1] if math.dist(q, pts[0]) > 1.6 * L and math.dist(q, pts[-1]) > 1.6 * L]
     return [pts[0], a] + mid + [b_, pts[-1]]
 
-BUNDLES = [("w_p1b", "w_p3"), ("w_h3_relay_86", "w_h3_relay_85"), ("w_a3_pe_in", "w_a3_pe_out"), ("w_a1_pe", "w_a3_pe_out")]      # PE leads meet in one splice
+BUNDLES = [("w_p1b", "w_p3"), ("w_h3_relay_86", "w_h3_relay_85"), ("w_a3_pe_in", "w_a3_pe_out", "w_a1_pe", "w_a3_pe_ch"), ("w_a2_ac_out", "w_a2_l", "w_a2_n", "w_a2_fg")]      # PE leads meet in the lid splice ring; A2 splits at its lug tie
 
 def same_group(a, b):
     """wires that touch by design (splices, a cable splitting, shared terminal)."""
@@ -223,8 +244,8 @@ def build(solids=True):
         if solids:
             p[name] = spline_tube(pts, r) if name in DRESSED else tube(pts, r)      # dressed routes: swept (a cylinder+sphere union of the arcs goes invalid)
         return length(pts)
-    def rec(hid, run, L, lid=False, note="", loop=False):
-        H.append(dict(id=hid, run=run, model=L, lid=lid, note=note, loop=loop))
+    def rec(hid, run, L, lid=False, note="", loop=False, extra=0.0):
+        H.append(dict(id=hid, run=run, model=L, lid=lid, note=note, loop=loop, extra=extra))
     zb = b.Z_SHT                                   # shunt bar top
     zf = b.ZF                                      # MRBF top face
     J = {n: t.jgeom(n)[2] for n in t.BMS_J}
@@ -349,45 +370,51 @@ def build(solids=True):
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
     pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),
            (151.0, 52.0, 293.5), (151.0, 46.5, 294.5), (150.0, 40.0, 294.5), (149.0, 30.0, 294.5), (151.0, 30.5, 303.0), (148.0, 25.0, 306.0), (146.7, 19.0, LID_IN - 28.0)]      # into the L/N joints (lid review 4 M2)      # bundle starts at the body's +y face; L/N run under the body to their joints      # bundle meets the soldered joints on the inlet's +y face      # N flag exit (+y); L leaves on w_a1_ac_L      # x >= 142: clear of the 5191 fuse lift-out prism      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
-    rec("A1", "charger C13 -> lid C14 inlet", wire("w_a1_ac_in", pts, 3.3), lid=True)
-    # A2 ends in the C16 WAGO pair (17 Dec; was the outlet terminal): up into the pair's wire-entry face (bottom, z WAGO_C - 9.3); the outlet's
-    # 65 mm IDC tails enter the same face (pcb rev W). The pair sits almost over CN500 (exit +x at x 110), so the lead is a dressed loop
-    # (corner polyline, true arcs R 6, kept as built: the router shortened a waypoint loop to a 30 mm kink, 17 Dec): +x under the pair, +y, back -x,
-    # -y and up into the entry face, at z 290 in the free volume x 114-138, y 56-78.3 (inside the cell footprint y <= 79; clear of the PE lead w_pe_bf at x >= 138.4).
-    # R 6 = 2.1 x the 18 AWG UL1015 conductor OD (2.9) that actually bends; the modelled 3-wire bundle (OD 6.6) is 0.9 x ⚠️ (L/N/FG split here).
-    # This loop is part of the lid's service loop, stowed closed-lid; the cut (pcb: 270) keeps the rest for opening the lid.
-    if t.WAGO_C:
-        we = (t.WAGO_C[0], t.WAGO_C[1], t.WAGO_C[2] - 9.3)
-        DRESSED.add("w_a2_ac_out")
-        pts = fillet([(110.0, 62.0, 293.0 + dz), (132.0, 62.0, 290.0), (132.0, 75.0, 290.0), (120.0, 75.0, 290.0), (120.0, 60.0, 290.0), we], 6.0)
-    else:
-        we = (147.5, 56.5, LID_IN - t.CONNS["outlet_nema515"][4])
-        pts = [(110.0, 62.0, 293.0 + dz), (124.0, 60.5, 292.0), (136.0, 58.0, 293.0), (145.0, 52.0, 295.5), we]
-    rec("A2", "inverter CN500 -> C16 WAGO pair (L/N) under the lid NEMA 5-15R", wire("w_a2_ac_out", pts, 3.3), lid=True)
-    # PE: the splice barrel is the PE ring's barrel on the front plate's bare stud BOND_PLATE["F"] (was under the +y top screw until 2026-12-04)
+    # MB-47 (19 Dec): A1 is frozen as routed at 0c8d3c58 (rdp 0.15 of the router's path, bends >= 3 x its 6.6 bundle OD): the A1 PE conductor
+    # breaks out of it and the PE chassis lead is tied to it, so the router must not move it under them.
+    DRESSED.add("w_a1_ac_in")
+    pts = A1_FROZEN
+    rec("A1", "charger C13 -> lid C14 inlet (L / N / PE; PE leaves the bundle by the inlet for the lid splice ring)", wire("w_a1_ac_in", pts, 3.3), lid=True)
+    # A2 (MB-47, 19 Dec): C16's L / N / FG are SOLDERED straight onto the Qualtek 738W-X2/35 lugs (no WAGO, no splice, no tails; Chris: "Delete the
+    # fucking part"). The 3-wire bundle leaves CN500 (+x), runs over A1 at z 293.5 (A1 >= 2.5 below) and turns up under the outlet centre (x 148.5, y 57.5);
+    # the three leads leave it at z 295.5-300 and are tied together at z 300.8 (ties17 "w_a2_lugs": <= 14-18 mm of lead to each lug tip, Chris
+    # via the lead: "within 20 mm"), then S-bend (R 9.2 = 3.2 x OD) onto the lugs' inner faces: L / N lugs face +y (x 142.5 / 152.5, y 55.4),
+    # the G lug -y (x 147.5, y 42.6). L and N lugs and their first 10 mm of lead are under Qualtek Q2-F3X-1/4 heat-shrink (tower17 panel_outlet_hs_*).
+    # Bundle R 6 = 2.1 x the conductor OD that bends (as before; the 6.6 envelope is 0.9 x ⚠️). +150 service loop (lid) not modelled.
+    DRESSED.update(("w_a2_ac_out", "w_a2_l", "w_a2_n", "w_a2_fg"))
+    pts = fillet([(110.0, 62.0, 293.0 + dz), (128.0, 62.0, 293.5), (148.5, 57.5, 293.5), (148.5, 57.5, 300.0)], 6.0)
+    rec("A2", "inverter CN500 -> under the lid NEMA 5-15R (3 conductors to the lug tie)", wire("w_a2_ac_out", pts, 3.3), lid=True)
+    zl = LID_IN - t.CONNS["outlet_nema515"][4]                      # outlet body bottom (lug roots)
+    lg = t.OUTLET_LUGS
+    for nm, p0, end in (("w_a2_l", (147.3, 58.0, 299.5), (lg["l"][0] + 1.75, lg["l"][1], zl - 6.0)),
+                        ("w_a2_n", (149.7, 58.0, 299.5), (lg["n"][0] - 1.75, lg["n"][1], zl - 6.0)),
+                        ("w_a2_fg", (148.5, 56.5, 295.5), (lg["g"][0], lg["g"][1] + 1.75, zl - 5.5))):
+        a_ = (p0[0], p0[1], p0[2] + (2.5 if nm != "w_a2_fg" else 6.5))   # FG rises straight past the lug tie (z 300.9) before it turns to the G lug
+        b_ = (end[0], end[1], end[2] - (5.5 if nm != "w_a2_fg" else 6.0))
+        rec("A2", f"C16 {nm[-1].upper() if nm != 'w_a2_fg' else 'FG'}: lug tie -> outlet {'L' if nm == 'w_a2_l' else 'N' if nm == 'w_a2_n' else 'G'} lug (soldered)",
+            wire(nm, fillet([p0, a_, b_, end], 9.2), 1.45), note="part of C16; its lid loop is on A2")
+    # PE (MB-47, 19 Dec): the splice is the TE 35605 ring on the lid's FH-M4-12 stud (lid_ring(): tongue -y, sleeve mouth at y 35.06, axis z 332.38).
+    # Four 18 AWG leads, no loops on the lid ones (Chris: "I don't think you need that much wire"), all dressed, every bend R 10.5 (3.6 x OD design; bends17 measures the router-stored path lower, so 9.2 read 2.9 x OD and failed the gate):
+    #   inlet PE lug -> ring (out of the lug +x / up, one rise to the mouth);
+    #   outlet G lug (-y face) -> down, +x / -y under the inlet-outlet pocket, rise at x 168.95 -> ring;
+    #   A1's PE conductor leaves the A1 bundle by the inlet (146.6, 30.1, 306) -> ring (in-pack, rides with A1);
+    #   chassis lead: front stud ring F1 (barrel end, -y) -> down the front corridor, along A1's +x side (touching; tied to A1, ties17
+    #   "w_a3_pe_ch") -> ring. The only lid-to-body earth lead; it leaves the pack with A1, and its cut carries the 150 mm lid loop + 20 so its
+    #   slack exceeds A1's (PE is never the first lead to go taut).
+    # The 4 leads enter the 12-10 AWG barrel 2 x 2 (bundle 7.0 OD in the sleeve's 4.32-7.62 insulation range, TE C-35605 rev F).
+    p["lid_pe_ring"], p["lid_pe_barrel"], (mx, my, mz) = lid_ring()
+    o = 1.45
+    mo = lambda dx, dz: (mx + dx, my, mz + dz)
+    e_in = np.array((152.5, 26.0, LID_IN - 24.0)); u_in = np.array((0.811, 0.0, 0.585))
     (sx, sy, z), _ = BE["pe_ring_F1"]
-    # Dressed routes (PE bend gate, 2026-12-04): every PE lead is a corner polyline with true arcs, kept as built by the router, every bend
-    # >= 3.1 x OD (bends17). The three lid leads carry their 150 mm service loops IN the model (closed-lid position), so their cut is the model length +
-    # strips (table: "loop"). Layout, front corridor x 162-172 (between the NEMA outlet / LED board and the front plate):
-    #   lid lead: x 171.9 -> low leg (171, z 312) to y -17, vertical U (R 10.5), high leg (171, z 333) back, onto the lid ring (167.5, 56.5);
-    #   inlet + outlet leads: out along x 167.5 (z 325 / 320) to the free zone y -20..-55 (x 146-168, z 318-332), a horizontal U each
-    #   (z 327.5 / 322.5, R 9.75 / 10), back along x 163.3 (z 321.5 / 316); the inlet lead then turns -x to the inlet PE lug, which it leaves
-    #   toward +x and up (the old +y exit had 6 mm to the outlet body: no 3 x OD turn fits); the outlet lead drops at y 42 under the
-    #   outlet (z 291) and rises into its ground terminal. Splice exits: lid z+4, in z+1.5, out z-1.5, charger PE z-3.5, all toward -y.
-    e_lid = (t.LID_BOND[0], t.LID_BOND[1] - 3.5, LID_IN - 2.5); e_in = (152.5, 26.0, LID_IN - 24.0); e_out = (153.0, 59.5, LID_IN - t.CONNS["outlet_nema515"][4])
-    DRESSED.update(("w_a3_pe_in", "w_a3_pe_out", "w_a3_pe_lid", "w_a1_pe"))
-    to_in = fillet([(sx, sy, z + 1.5), (sx, sy - 4.0, z + 1.5), (167.5, 46.0, 325.0), (167.5, -14.0, 325.0), (167.0, -28.0, 327.5), (167.0, -42.0, 327.5),
-                    (147.5, -42.0, 327.5), (147.5, -22.0, 327.5), (163.3, -4.0, 321.5), (163.3, 26.0, 321.5), e_in], 9.75)
-    to_out = fillet([(sx, sy, z - 1.5), (sx, sy - 5.0, z - 1.5), (167.5, 46.0, 320.0), (167.5, -14.0, 320.0), (167.0, -28.0, 322.5), (167.0, -42.0, 322.5),
-                     (146.5, -42.0, 322.5), (146.5, -22.0, 322.5), (163.3, -4.0, 316.0), (163.3, 42.0, 316.0), (163.3, 42.0, 291.0), (153.0, 59.5, 291.0), e_out], 10.0)
-    to_bond = fillet([(sx, sy, z + 4.0), (sx, sy - 4.0, z + 4.0), (sx, sy - 16.0, z + 4.0), (171.0, 22.0, 312.0), (171.0, -17.0, 312.0), (171.0, -17.0, 333.0),
-                      (171.0, 40.0, 333.0), (167.5, 48.0, e_lid[2]), e_lid], 10.5)       # lid ring tongue toward -y (review-pebond5 follow-up)
-    rec("A3", "PE: inlet -> chassis lug", wire("w_a3_pe_in", to_in, 1.45), lid=True, loop=True)
-    rec("A3", "PE: outlet ground (= inverter FG via A2) -> chassis lug", wire("w_a3_pe_out", to_out, 1.45), lid=True, loop=True)
-    rec("A3", "PE: lid bond (splice -> lid flush stud ring)", wire("w_a3_pe_lid", to_bond, 1.45), lid=True, loop=True)
-    pts = fillet([(151.0, 53.0, 285.0), (154.0, 53.0, 285.0), (163.4, 54.0, 285.0), (163.8, 52.0, 311.0), (sx, 53.0, z - 3.5), (sx, sy, z - 3.5)], 9.0)
-    # breakout +x under the outlet, up the gap between the outlet body and the LED board (x ~163.6), into the splice's -y end below pe_out
-    rec("A1", "charger PE: A1 bundle breakout -> PE splice (in-pack, no loop)", wire("w_a1_pe", pts, 1.3))
+    a1d = np.array((0.092, -0.799, 0.594)); a1p = np.array((145.4, 41.7, 294.0)); on_a1 = lambda s_: tuple(a1p + s_ * a1d + np.array((4.75, 0.0, 0.0)))
+    DRESSED.update(("w_a3_pe_in", "w_a3_pe_out", "w_a3_pe_ch", "w_a1_pe"))
+    gp = (lg["g"][0], lg["g"][1] - 1.75, zl - 5.5)
+    R_PE = 10.5
+    rec("A3", "PE: inlet PE lug -> lid splice ring", wire("w_a3_pe_in", fillet([tuple(e_in), tuple(e_in + 5.0 * u_in), (mx - o, 20.0, mz - o), mo(-o, -o)], R_PE), 1.45), extra=2 * STRIP + SLACK, note="lid to lid, no loop: route + 2 x 6 strip + 10")
+    rec("A3", "PE: outlet G lug (soldered, with C16 FG) -> lid splice ring", wire("w_a3_pe_out", fillet([gp, (gp[0], gp[1], 305.0), (159.0, 29.0, 305.0), (mx + o, 19.0, 313.0), (mx + o, 19.0, mz - o), mo(o, -o)], R_PE), 1.45), extra=2 * STRIP + SLACK, note="lid to lid, no loop: route + 2 x 6 strip + 10")
+    rec("A1", "charger PE: leaves the A1 bundle by the inlet -> lid splice ring (rides with A1)", wire("w_a1_pe", fillet([(146.6, 30.1, 306.0), (152.0, 28.5, 309.0), (161.0, 25.0, 312.0), (mx - o, 18.5, mz + o), mo(-o, o)], R_PE), 1.45), extra=STRIP + SLACK, note="tail of A1's PE conductor past the bundle: route + 6 strip + 10")
+    rec("A3", "PE chassis lead: front stud F1 -> along A1 (tied) -> lid splice ring (+150 lid loop + 20)", wire("w_a3_pe_ch", fillet([(sx, sy, z), (sx, 47.0, z), on_a1(-14.0), on_a1(17.0), (166.5, 14.5, 311.0), (mx + o, 14.5, mz + o), mo(o, o)], R_PE), 1.45), lid=True, extra=PE_EXTRA + 2 * STRIP, note=f"+150 lid loop + {PE_EXTRA:.0f} over A1's + 2 x 6 strip")
     # PE bond jumpers, 18 AWG green/yellow, ring both ends (hard rule 15): body B front stud -> front PE stud; body A / B rear studs -> rear plate studs
     e0, e1 = BE["pe_ring_BF"][0], BE["pe_ring_F2"][0]
     # Dressed final route (review-pebond5 MAJOR 2 + MINOR 1). The barrel exit points down and toward -y into a pocket bounded by the NEMA outlet body
@@ -413,7 +440,7 @@ def build(solids=True):
 def table(H):
     rows = []
     for h in H:
-        L = h["model"] + (LOOP if h["lid"] and not h["loop"] else 0.0)          # loop=True: the 150 mm service loop is in the modelled route
+        L = h["model"] + (LOOP if h["lid"] and not h["loop"] else 0.0) + h.get("extra", 0.0)          # loop=True: the 150 mm service loop is in the modelled route; extra: PE slack over the mains it rides with (MB-47)
         rows.append((h["id"], h["run"], round(h["model"]), ("loop" if h["loop"] else "+150") if h["lid"] else "", int(math.ceil(L / 10.0) * 10), h["note"]))
     return rows
 

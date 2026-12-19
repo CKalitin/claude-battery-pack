@@ -190,7 +190,7 @@ def lid_flat():
         g = 0.15 if ax in ("s", "r") else 0.5
         slots.append(rect(x - sx / 2 - g, x + sx / 2 + g, s_top(y - sy / 2 - g), s_top(y + sy / 2 + g)))
         holes += [(hx, s_top(hy), 4.0 if ax == "r" else 4.30) for (hx, hy) in t.conn_holes(cc)]
-    holes.append((t.LID_BOND[0], s_top(t.LID_BOND[1]), t.FH_M3_H))                 # FH-M3 flush stud, SCS H .121 in
+    holes.append((t.LID_BOND[0], s_top(t.LID_BOND[1]), t.FH_M4_H))                 # FH-M4-12 flush stud (lid PE splice, MB-47), SCS H .159 in
     slots.append(rect(t.SB_C[0] - t.SB_HOUS[0] / 2 - 1, t.SB_C[0] + t.SB_HOUS[0] / 2 + 1, s_top(t.SB_C[1] - t.SB_HOUS[1] / 2 - 1), s_top(t.SB_C[1] + t.SB_HOUS[1] / 2 + 1)))
     for x in t.LID_SCREW_X:
         holes.append((x, u.s_of(0, t.LID_SCREW_Z - t.SEAM_Z), 4.5))

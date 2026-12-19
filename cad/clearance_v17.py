@@ -30,12 +30,12 @@ CHASSIS = ("body_half", "lid", "plate_front", "plate_rear", "screws_front", "scr
 # footprint exemptions (outside x ±156, y ±79 above the cells), each with its reason
 SHELL = ("side_pads", "body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "screws_lid", "pem_", "feet", "screws_hold")
 FRONT_ZONE = ("ledboard", "diffuser", "panel_standoffs", "panel_spacers", "screws_panelmount", "plug_led")
-FRONT_WIRES = ("w_h4_led", "w_a3_pe", "w_a1_pe", "w_pe_barrel", "tie_w_a3")                     # end on front-zone parts / the front-plate PE screw
+FRONT_WIRES = ("w_h4_led", "w_a3_pe", "w_a1_pe", "tie_w_a3", "tie_w_a2")                     # end on front-zone parts / the front-plate PE screw
 SIDE_WALL = ()   # was the MB-45 B wall-mounted relay hardware; the relay lies on deck 2 since 19 Dec (MB-48)      # MB-45 B: relay ear on a nylon spacer on the +y wall: only the spacer, screw and nut sit past y 79 (wall hardware, like the PE nuts)
 REAR_WALL = ("flex_strip", "flex_ccs", "fan_8015", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b", "ant_")                                              # rear-wall hardware behind x -156
 LID_TOP = ("panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
 MODULE = ("cell_", "g10_spacers", "module_endplates", "rods", "rodnuts", "tnuts", "g10_floor", "mylar_", "rail_neg", "rail_pos", "so_deck1", "so_rail_studs")
-MAINS = ("w_a1_ac", "w_a2", "plug_c13", "plug_cn500", "panel_inlet", "panel_outlet", "panel_wago")      # live conductors only: the PE leads (w_a3_*, w_a1_pe) are at chassis potential, not mains-live (2026-12-03)      # lid review B1: the connector bodies carry live FASTONs
+MAINS = ("w_a1_ac", "w_a2", "plug_c13", "plug_cn500", "panel_inlet", "panel_outlet")      # live conductors only: the PE leads (w_a3_*, w_a1_pe) are at chassis potential, not mains-live (2026-12-03)      # lid review B1: the connector bodies carry live FASTONs
 LV = ("w_h", "w_ring", "w_shunt", "plug_j", "plug_shunt", "plug_cn100", "plug_cn301", "plug_led", "plug_relay", "fuseholder", "ntc", "bms_", "ledboard", "ant_bulkhead", "ant_nut", "panel_pushbutton", "relay_", "contactor_")      # + LED board, antenna, button, relay, GV14 (lid review 3)
 
 def sel(p, pre):
@@ -76,7 +76,14 @@ def main(parts=None):
     pos, neg = sel(p, POS), sel(p, NEG)
     for name, A, B, rule, cut in (("+ to -", pos, neg, 10.0, 60), ("pack copper to chassis", pos + neg + sel(p, COIL), sel(p, CHASSIS), 7.0, 25),
                                   ("pack copper to series bars", pos + neg, sel(p, MID), None, 30),
-                                  ("mains to LV wiring / pack copper", sel(p, MAINS), sel(p, LV) + pos + neg, 6.0, 25)):
+                                  ("mains to LV wiring / pack copper", sel(p, MAINS), sel(p, LV) + pos + neg, 6.0, 25),
+                                  # MB-47: the PE splice moved onto the lid next to the inlet and outlet. No creepage figure exists in the docs (the 6 mm rule is
+                                  # live to LV / pack copper; PE is chassis potential). In-house: bare PE metal (splice ring, barrel, stack, studs, F rings, outlet
+                                  # G lug) >= 2.5 mm from live mains metal and live leads: the L / N lugs and their heat-shrink, A1 / A2 leads, the C14 inlet with its
+                                  # live joint block (IEC 62368-1 basic insulation at 250 V order of magnitude ⚠️ clause not read). The outlet's moulded body is not
+                                  # counted: it is the listed insulation round its own contacts (Qualtek 738W-X2/35, UL / cUL); the inlet flange screws are earthed lid hardware.
+                                  ("bare PE splice metal to live mains", sel(p, ("w_a1_ac", "w_a2_ac", "w_a2_l", "w_a2_n", "panel_inlet", "panel_outlet_lug_l", "panel_outlet_lug_n", "panel_outlet_hs")),
+                                   sel(p, ("lid_pe_", "pe_ring_F", "pe_nut_F", "pem_lid_panel", "panel_outlet_lug_g")), 2.5, 25)):
         r = mind(p, bbs, A, B, cut)
         m = r[0][0] if r else float("inf")
         good = rule is None or m >= rule - 0.05
