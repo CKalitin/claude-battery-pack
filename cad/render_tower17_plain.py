@@ -195,7 +195,7 @@ def load(folder="stl"):
     return {os.path.basename(f)[:-4]: pv.read(f) for f in glob.glob(os.path.join(OUT, folder, "*.stl"))}
 
 def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), size=(1920, 1440), zoom=1.0, clip=None,
-         focal=(-10, 0, 165), dist=750, edges=True, labels=True, split_centre=False, force_right=(), badges=False, sub=None):
+         focal=(-10, 0, 165), dist=750, edges=True, labels=True, split_centre=False, force_right=(), badges=False, sub=None, pad=0):
     p = pv.Plotter(off_screen=True, window_size=size)
     p.set_background("#141416", top="#3A3A40")
     p.enable_anti_aliasing("ssaa")
@@ -286,7 +286,13 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
     except Exception:
         f1 = f2 = ImageFont.load_default()
     if anchors:                                   # markers and key (key below the render, never over it)
-        im = place_badges(im, d, anchors); d = ImageDraw.Draw(im)
+        if badges:                                # numbered markers only on request: Chris 2026-12-19 (PCB-36), "have lines pointing to things", a circle on the part covers it
+            im = place_badges(im, d, anchors); d = ImageDraw.Draw(im)
+        else:                                     # pad: empty side bands so callout boxes never sit on the model (Chris 2026-12-19: labels off the part)
+            if pad:
+                bgc = im.getpixel((2, 2))[:3]; wide = Image.new("RGB", (im.size[0] + 2 * pad, im.size[1]), bgc); wide.paste(im, (pad, 0))
+                im = wide; d = ImageDraw.Draw(im); anchors = [(t_, x + pad, y) for t_, x, y in anchors]
+            place_labels(im, d, anchors, split_centre=split_centre, force_right=force_right)
     lines, cur = [], ""                            # wrap the title to the image width (text size is fixed by the viewing-width rule)
     for w in title.split():
         t = (cur + " " + w).strip()

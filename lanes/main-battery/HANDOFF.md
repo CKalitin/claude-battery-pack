@@ -227,3 +227,6 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
 - 19 Dec: MB-45 B modelled b0bb1862 (relay T (-141,68.45,273.9) tabs up, ear on +y wall M4 outside+nyloc, step 2c in assembly; charger -122). Checks all PASS, SCS 1904. Render versions/v17-option-d/renders/relay/relay_b_side.png (cad/render_relay_b.py). Open: footprint exemption SIDE_WALL in clearance_v17 (relay 2.4 mm past y 79) needs Chris; review subagent running; then pcb rev Y (P1a 117, P1b 245, H5 98, coils 90/108 routed).
 
 - PCB-36 (pcb, antenna): if Chris picks D, main-battery adds a 59.3 mm rear-plate slot (8 grid holes joined in one row near the old jack node) and deletes the Ø8.3 hole, the Keystone 7687 washers, the bulkhead and the whip; pcb sends the antenna part and its keep-outs. Spacer questioned (best part is no part).
+
+- PCB-36 option D: geometry kept in cad/pcb36_option_d.py (variant, not in the main model). Stopped 19 Dec: only the 93.5 mm antenna cable is stocked and no stocked U.FL jack-to-plug extension exists (pcb). A stays recommended.
+- Label study (Chris, 19 Dec: boxed labels and numbered balloons both rejected): helper main-battery-label-study is mocking up ~6 styles and will post an issue. render_tower17_plain.shot now defaults to place_labels with a pad option; change it to the chosen style when he picks.
