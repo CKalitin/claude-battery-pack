@@ -161,6 +161,8 @@ def body_flat(side):
                 holes.append((xb, s0(y), 4.5))
     for x in t.LID_SCREW_X:
         holes.append((x, u.s_of(len(oml) - 3, t.LID_SCREW_Z - t.ZS - t.CNR), 4.30))   # SCS S-M3-0 hole 4.27-4.34
+    if side > 0:                                                             # charger-relay ear screw (MB-45 B), same as tower17.body_half
+        holes.append((t.RELAY_SCREW[0], u.s_of(len(oml) - 3, t.RELAY_SCREW[2] - t.ZS - t.CNR), 4.40))
     for (s_, x, z) in t.BOND_BODY.values():                                   # PE bond clinch nuts S-M3-0 (SCS H .168)
         if s_ == side:
             holes.append((x, u.s_of(len(oml) - 3, z - t.ZS - t.CNR), t.S_M3_H))

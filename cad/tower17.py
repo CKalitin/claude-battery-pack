@@ -991,19 +991,22 @@ INV_X0, INV_X1 = -86.0, 100.0
 INV_Y0, INV_Y1 = FY - INV[1], FY
 INV_YC = (INV_Y0 + INV_Y1) / 2
 INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1) / 2 + 87.3) for y in (INV_YC - 44.3, INV_YC + 44.3)]
-# charger relay TE V23134-B1052-C642 standing upright, tabs up, bracket ear flat on the +y wall (MB-45 B, 2026-12-19).
-# Relay frame (TE 1-1414165 Rev 0217 p.3, read by the relay helper 2026-12-18): a = across the ear side, b = across, c = tab axis.
-RELAY_T = (-141.0, 68.45, 273.9)                                  # c = 0 (tab root) at z 273.9; ear plate outer face at y 85.4, on the wall's inner face
+# charger relay TE V23134-B1052-C642 standing upright, tabs up, bracket ear on a 7 mm nylon spacer on the +y wall (MB-45 B, 2026-12-19).
+# Relay frame (TE Power Relay F4, Rev 0217 p.3): a = across, negative toward the bracket ear; b = across; c = tab axis (0 at the tab face).
+# Cover code 1 of B1052 = "Bracket at terminal 30 ISO" (p.5 ordering key): the ear is on pin 30's side. The ear is metal and pin 30 sits ~4.4 mm from it,
+# so the ear must not touch chassis: nylon M4 screw, nylon spacer, nylon nut (review MB-45 B, 2026-12-19). The spacer also brings pin 30 out from under the lid lip.
+RELAY_SPACER = 7.0                                               # nylon unthreaded spacer, M4 clearance, OD 8 ⚠️ MPN in docs/harnesses.md
+RELAY_T = (-143.0, (W / 2 - T) - RELAY_SPACER - 16.95, 276.9)    # y 61.45; ear end 8.4 above deck 1: room for fingers on the wing nut
 RELAY_ENV = {"body": ((-12.95, 12.95), (-12.95, 12.95), (-24.9, 0.0)), "ear": ((-16.95, -15.95), (-7.5, 7.5), (-46.9, -12.9)),
-             "web": ((-15.95, -12.95), (-7.5, 7.5), (-24.9, -12.9))}            # ⚠️ envelope, not a full model
+             "web": ((-15.95, -12.95), (-7.5, 7.5), (-24.9, -12.9))}            # ⚠️ envelope from p.3, not a full model
 def relay_w(a, b, c):
     """relay frame -> world: a = -y, b = +x, c = +z"""
     return (RELAY_T[0] + b, RELAY_T[1] - a, RELAY_T[2] + c)
-RELAY_SCREW = relay_w(-16.45, 0.0, -40.9)                       # ear hole: M4 along y through the +y wall (x -141, z 233); pin 30 at 7.0 mm from the charger case (copper-to-chassis rule)
+RELAY_SCREW = relay_w(-16.45, 0.0, -40.9)                       # ear hole (p.3: 6 from the ear end): nylon M4 along y through the +y wall
 RELAY = (RELAY_T[0] - 12.95, RELAY_T[0] + 12.95, RELAY_T[1] - 12.95, RELAY_T[1] + 12.95)
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (86.0, -25.0)]
 D2_X0 = -148.5                                                   # deck 2 rear edge (was -156): clear of the 80 mm fan
-D2_POST_XY = [(-132.0, -6.0), (-143.0, 28.0), (95.9, -26.0), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above
+D2_POST_XY = [(-132.0, -6.0), (-143.0, 16.0), (95.9, -26.0), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above; (-143, 16) was y 28 until 19 Dec: the hand reaching the MB-45 relay wing nut rises there
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
@@ -1134,10 +1137,12 @@ def fan_screws():
 
 
 # ---- charger stop relay: TE V23134-B1052-C642 (Mini ISO, bracket) ----
-# pins ⚠️: TE p.3 bottom view rows "85 87" / "86 30", 85-86 16.9, 87-30 17.9; column pitch 8.4 ⚠️ scaled. Power column toward -y (away from the wall).
-RELAY_PIN_AB = {"30": (4.2, 8.95), "87": (4.2, -8.95), "86": (-4.2, 8.45), "85": (-4.2, -8.45)}
+# pins, TE p.3 bottom view (QC): 30 4.5 from the bracket-side edge, 87 17.9 from 30 (both on the a axis); 86/85 16.9 apart along b, 8.0 / 8.4 from the edges.
+# Tab wide axis: 30 and 86 along a, 87 and 85 along b. ⚠️ the b sign (86 toward +x) is not fixed by the drawing (bottom view may be mirrored).
+RELAY_PIN_AB = {"30": (-8.45, 0.0), "87": (9.45, 0.0), "86": (4.95, 8.45), "85": (-4.55, -8.45)}
+RELAY_TAB_ALONG_A = ("30", "86")
 RELAY_PINS = {n: relay_w(a, b, 0.0)[:2] for n, (a, b) in RELAY_PIN_AB.items()}
-RELAY_TAB_TOP = RELAY_T[2] + 8.0                                 # 6.3 QC tab 8 mm long ⚠️
+RELAY_TAB_TOP = RELAY_T[2] + 8.0                                 # 6.3 QC tab: 8 MIN (p.3)
 def relay():
     p = {}
     def bx(r):
@@ -1151,11 +1156,12 @@ def relay():
     p["relay_bracket"] = brk
     p["relay_body"] = body
     for n, (x, y) in RELAY_PINS.items():
-        p[f"relay_tab_{n}"] = (box(x - 0.4, x + 0.4, y - 3.15, y + 3.15, RELAY_T[2], RELAY_TAB_TOP) if n == "87"
-                               else box(x - 3.15, x + 3.15, y - 0.4, y + 0.4, RELAY_T[2], RELAY_TAB_TOP))      # 87 turned 90 deg (TE p.3)
-    yw = W / 2                                                    # wall outer face
-    p["screws_relay"] = cyl_y(sx, yw, yw + 2.4, sz, 3.8) + cyl_y(sx, yw - 12.0, yw, sz, 1.95)      # M4 x 12 button head from outside the +y wall
-    p["nut_relay"] = Pos(sx, sy - 0.5 - 2.5, sz) * Rot(90, 0, 0) * extrude(RegularPolygon(7.0 / math.sqrt(3), 6), 2.5, both=True) - cyl_y(sx, sy - 10, sy, sz, 2.0)   # M4 nyloc on the ear, inside
+        p[f"relay_tab_{n}"] = (box(x - 0.4, x + 0.4, y - 3.15, y + 3.15, RELAY_T[2], RELAY_TAB_TOP) if n in RELAY_TAB_ALONG_A
+                               else box(x - 3.15, x + 3.15, y - 0.4, y + 0.4, RELAY_T[2], RELAY_TAB_TOP))
+    yw, ye = W / 2, sy - 0.5                                       # wall outer face; ear inner face
+    p["spacer_relay"] = cyl_y(sx, ye + 1.0, W / 2 - T, sz, 4.0) - cyl_y(sx, ye, W / 2, sz, 2.2)      # nylon spacer OD 8 x 7, between the ear and the wall
+    p["screws_relay"] = cyl_y(sx, yw, yw + 2.7, sz, 3.5) + cyl_y(sx, yw - 16.0, yw, sz, 1.95)      # nylon M4 x 16 pan head from outside the +y wall
+    p["nut_relay"] = (cyl_y(sx, ye - 10.0, ye, sz, 4.5) + box(sx - 10.0, sx + 10.0, ye - 7.0, ye - 4.0, sz - 4.5, sz + 4.5)) - cyl_y(sx, ye - 11, ye + 1, sz, 2.0)   # nylon M4 wing nut ⚠️ envelope (hub Ø9 x 10, wings 20): finger-tight, no tool
     return p
 
 # ---- BMS bridge + board envelope (pcb lane; connectors J1-J9, spec/interface.md §4) ----

@@ -215,7 +215,7 @@ def REGISTER():
      *[(n, "h", (4.49, 4.51), None, "front M4 hold-down: floor -> G10 floor -> end-plate T-nut", ("screws_hold",), None, "main-battery", "loads.md 5 g") for n in ("body_half_A", "body_half_B")],
      *[(n, "h", (4.27, 4.34), None, "PEM S-M3-0 clinch nuts: 3 lid screws + 1 PE bond", ("pem_body_lid", "pem_bond_clinch"), None, "main-battery", "D58 / lid") for n in ("body_half_A", "body_half_B")],
      *[(n, "d", (7.5, 4.5), None, "rear M4 hold-down, open fork (the stud moves out as the cells swell)", ("screws_hold",), None, "main-battery", "D36 swelling") for n in ("body_half_A", "body_half_B")],
-     ("body_half_B", "h", (4.39, 4.41), None, "charger-relay bracket ear: M4 button head from outside, nyloc inside (MB-45 B)", ("screws_relay",), None, "main-battery", "D46 relay"),
+     ("body_half_B", "h", (4.39, 4.41), None, "charger-relay bracket ear: nylon M4 from outside, 7 mm nylon spacer, nylon wing nut inside (MB-45 B)", ("screws_relay",), None, "main-battery", "D46 relay"),
      # ---- lid
      ("lid", "h", (4.49, 4.51), None, "lid skirt M3 screws into the body clinch nuts", ("screws_lid",), None, "main-battery", "lid"),
      ("lid", "h", (3.99, 4.01), None, "IEC C14 inlet flange M3 screws", ("screws_panel",), None, "main-battery", "lid / A1"),

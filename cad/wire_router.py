@@ -21,7 +21,8 @@ SLACK = {'w_pe_bf': 1.0, 'w_h7_coax': 1.02, 'w_p1a': 1.0, 'w_p1b': 1.0, 'w_p3': 
 KEEPOUT = [(-157.0, -147.0, 43.2, 52.8, 222.0, 334.0),            # driver to the rear +y deck-1 screw
            (59.0, 83.9, -61.5, -32.5, 306.0, 341.0),                    # 2151 inverter-fuse lift-out (owner rule; 2026-12-01)
            (112.5, 153.0, -19.4, 42.0, 283.0, 341.0),                   # Z-strap lift-out (service disconnect)
-           (-147.0, -135.0, 44.0, 80.0, 222.0, 246.0)]                  # socket to the charger-relay ear nut, along +y under the relay (MB-45 B)
+           (-153.0, -133.0, 44.0, 78.0, 222.0, 252.0)]                  # fingers to the charger-relay wing nut, under the relay from -y (MB-45 B)
+                                                                        # (no zone for the hand above them: only P1a could cross it, and its relay end is still free then)
 def obstacle_field(skip, only=None, zones=()):
     dims = np.ceil((HI - LO) / VX).astype(int) + 1; occ = np.zeros(dims, bool); rng = np.random.default_rng(0)
     for f in sorted(glob.glob(os.path.join(STL, "*.stl"))):

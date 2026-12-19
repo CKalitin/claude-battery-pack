@@ -258,7 +258,7 @@ def build(solids=True):
     p["plug_led"] = box(t.XL0 - 12.9, t.XL0 - 3.0, -77.4, -68.6, 303.85, 318.0)
     zr = t.RELAY_T[2]                                            # tab root; receptacles 6.3 straight, entered from above (MB-45 B)
     for n, (x, y) in t.RELAY_PINS.items():
-        hx, hy = (3.25, 4.25) if n == "87" else (4.25, 3.25)       # 87 is turned 90 deg
+        hx, hy = (3.25, 4.25) if n in t.RELAY_TAB_ALONG_A else (4.25, 3.25)
         p[f"plug_relay_{n}"] = box(x - hx, x + hx, y - hy, y + hy, zr + 0.5, zr + 20.0) - box(x - hx + 1.05, x + hx - 1.05, y - hy + 1.05, y + hy - 1.05, zr, zr + 8.5)
 
     # ------------------------------------------------ DC power (10 AWG fine strand, r 2.9)
@@ -266,10 +266,11 @@ def build(solids=True):
     dz = t.Z_D2 - 276.3002                                       # deck-2 devices: positions were read at z_d2 276.3
     vp, vn = t.CHG_VPOS, t.CHG_VNEG
     x30, y30 = t.RELAY_PINS["30"]; x87, y87 = t.RELAY_PINS["87"]; zp = t.RELAY_T[2] + 20.0      # receptacle tops
-    pts = [vp, (vp[0] - 8.0, 40.0, 246.0), (-132.0, 47.0, 260.0), (-132.0, 48.0, 276.0), (-131.0, 42.0, 292.0), (-130.0, 41.0, 303.0), (-129.0, 45.0, 311.5),
-           (-128.5, 52.0, 315.0), (-128.2, 59.5, 311.5), (x30, y30 - 0.8, 303.0), (x30, y30, zp)]       # U-turn over the relay, R ~12
+    pts = [vp, (vp[0] - 5.0, 41.0, 246.0), (-126.0, 46.0, 262.0), (-126.0, 48.0, 280.0), (-128.0, 52.0, 298.0), (-132.0, 58.0, 308.0), (-137.0, 64.0, 314.0),
+           (x30 - 0.6, y30 - 0.6, 312.0), (x30, y30, 304.0), (x30, y30, zp)]       # up the gap between the relay and the charger (x -130..-122), over to pin 30 and down
+           # onto it from z 314 (19 Dec: turning down from z 308 gave R 4.9 = 0.8 x OD; centre y <= 69.9 keeps it under the lid lip, y >= 72.8 at z >= 302)
     rec("P1a", "charger TB V+ -> relay pin 30", wire("w_p1a", pts, R10))
-    pts = [(x87, y87, zp), (x87, y87 - 0.3, 300.0), (-143.0, 58.0, 305.0), (-139.0, 46.0, 305.0), (-135.0, 30.0, 303.0), (-131.0, 4.0, 301.0),
+    pts = [(x87, y87, zp), (x87, y87 - 0.3, 302.0), (-142.0, 46.0, 306.0), (-137.0, 30.0, 303.0), (-131.0, 4.0, 301.0),
            (-128.0, -14.0, 296.0), (-116.0, -24.5, 289.5), (-98.0, -26.4, 286.4), (0.0, -26.4, 286.2), (10.0, -28.0, 285.0), topP1b]
     rec("P1b", "relay pin 87 -> 2151 charger stud", wire("w_p1b", pts, R10))
     pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -33.0, 285.0), (-112.0, -37.0, 304.0), (-92.0, -40.0, 308.0), (topP2[0], topP2[1], 299.0), topP2]
@@ -317,7 +318,7 @@ def build(solids=True):
     zp = t.RELAY_T[2] + 20.0
     for n, dx in (("86", -4.2), ("85", 0.0)):
         xp, yp = t.RELAY_PINS[n]
-        pts = [(j6[0] + dx, j6[1], j6[2]), (-88.0, 63.0, 320.6), (-115.0, 66.0, 318.0), (xp, 68.0, 312.0), (xp, yp - 2.2, 300.0), (xp, yp, zp)]   # turn off the lid lip (y >= 72.8 above z 302)
+        pts = [(j6[0] + dx, j6[1], j6[2]), (-88.0, 63.0, 320.6), (-115.0, 66.0, 318.0), (xp, yp + 1.0, 312.0), (xp, yp, 303.0), (xp, yp, zp)]
         rec("H3", f"J6 -> relay pin {n}", wire(f"w_h3_relay_{n}", pts, rb(1, "22")))
     # H5: relay pin 30 is pack + whenever the relay is closed -> fused at the source (W3), 1 A ATM in an ATM-FHID (2026-11-29)
     a = [(j6[0] + 4.2, j6[1], j6[2]), (j6[0] + 4.0, 66.0, 321.0), (-78.0, 72.0, 319.5), (-110.0, 72.0, 318.0), (-118.0, 70.0, 314.0), (x30 + 2.0, y30 + 0.2, 304.0), (x30 + 2.0, y30, zp)]

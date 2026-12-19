@@ -7,3 +7,5 @@ echo "=== bends"; $P bends17.py; echo "=== plugs"; $P plugaudit17.py; echo "=== 
 echo "=== flats"; $P flats17.py; $P bendcheck17.py; $P bom_v17.py; $P fasteners17.py; $P features17.py; $P makers17.py; export V17_WIRES=poly
 echo "=== clearance"; $P clearance_v17.py; echo "=== assembly"; $P assembly_v17.py; echo ALLDONE; } > $LOG 2>&1
 $P run_summary.py $LOG
+# 3D page (MB-46): export this build's solids and publish to the project site (Chris: "the latest CAD", 19 Dec)
+{ echo "=== web3d"; $P export_web17.py && project model battery "$D/../versions/v17-option-d/web3d/pack3d.json"; } >> $LOG 2>&1

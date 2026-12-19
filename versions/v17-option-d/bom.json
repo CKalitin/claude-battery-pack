@@ -20,14 +20,14 @@
    "label": "body_half_B (5052 .063, 10 bends, gloss red, 6 M4 taps, 5 S-M3-0 clinch nuts)",
    "qty": 1,
    "p16": 156.76,
-   "f": 0.87,
+   "f": 0.88,
    "each": 156.76,
    "total": 156.76,
    "note": "live SCS cart 2026-12-04 (v17b_body_half_B): 6 x 90 + 4 x 30 deg bends UP, 5 S-M3-0 install DOWN (head on the inner face), 6 M4 taps, Gloss Red, no DFM warning",
    "ok": "\u2713",
    "w": 362.1,
    "h": 386.4,
-   "cut": 1863.0,
+   "cut": 1877.0,
    "bends": 10
   },
   {
