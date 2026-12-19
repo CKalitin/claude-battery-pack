@@ -57,6 +57,21 @@ Newest first. Each entry gives the date, his words, and what was done. Ellipses 
   - main-battery picks every part with a recorded reason, and Chris only pays.
 
 ## 2026-11-27 to 2026-12-02 (still in force)
+- **Busbar step** (chat, 2 Dec): "Can we change this bus bar? We can eliminate some of the metal if the plane of the vertical step up is rotatated 90 degress". Then, on MB-17: "Decision: Build it."
+  - Built in v17: the pack + bar rises straight off the cell strip.
+- **Fan and air holes** (MB-13, 1 Dec): "Can we reopen the issue of airflow with the new fan? … I want to delete perforated PCB and potentially increase fan size". On size: "Only so this if I doesn't negatively impact control board design."
+  - In chat: "You don't have to move the orange fan off to the side. Keep it in line with charger and inverter". A bigger case for a 120 mm fan: "Oh we have to make the case bigger? Bad".
+  - Built: an 80 × 80 × 15 fan on the rear centre line, with no holes in the LED board or diffuser (D54).
+- **LED board connector** (chat, 1 Dec): "Can we move the LED board connector to a better location? Right now it's quite far away".
+  - On MB-14: "Lets lock cnonectors first, then do the rest of component placement (by PCB! Not you). Your job is to insist on proper component placement, PCB is to route it and push back when required". Connector positions are locked in `spec/interface.md`.
+- **Module mounting, v16-lite** (MB-11, 1 Dec): "I hate that you're adding complexity. Can we relax the requirement… Would the v16 design have worked?" Then: "Decision: v16-lite".
+  - The cell tray, top rails and corner brackets are deleted. The module stands on a flat G10 floor (D53).
+- **Holding the module sideways** (chat, 1 Dec): "How do you know the battery module itself will be constrained well to the casing? We don't have screws on the sides and only two on the bottom … is it that tight a fit (bad)?"
+  - MB-10: "Decision: Yes, corner stops". MB-11, where they press: "Decision: End plates". Four rubber bumpers inside the walls bear on the module end plates (D52).
+  - Earlier (30 Nov): "if I laid the battery on its side, would it be fine or not?" Yes at 1 g, by calculation only. Drops are not analysed ⚠️.
+- **Review of each iteration** (30 Nov): "Have a review agent that is optimized to think like me… go through each iteration".
+  - Now the `mech-review` skill, with his taste in `docs/chris-taste.md`.
+- **Shunt harness** (via ops, 3 Dec): "I already have shunt harness." C01 is never bought or quoted.
 - The SendCutSend order stays under USD 2,000 (sponsorship). Every fabricated part comes from SendCutSend or a catalog. Bought parts are never modified. Busbars on top.
 - "All PCBs black btw" (MB-12, 1 Dec).
 - "I don't want anything on the wire, can we integrate into PCB? PCBs are easier to make than wire harnesses" (1 Dec): no inline fuse holders.
