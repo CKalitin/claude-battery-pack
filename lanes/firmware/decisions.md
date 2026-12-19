@@ -1,6 +1,6 @@
 # Firmware decisions
 
-Chris's decisions and the standing rules for the firmware lane. Each one is quoted from Chris and dated. They were moved here from requests.md on 2026-12-19 for the battery switch; requests.md is kept unchanged.
+Chris's decisions and the standing rules for the firmware lane. Each one is quoted from Chris and dated.
 
 | # | Decision | Chris's words | Where / when | Done in firmware |
 |---|---|---|---|---|
@@ -10,6 +10,11 @@ Chris's decisions and the standing rules for the firmware lane. Each one is quot
 | D4 | Auto-off after 1 hour with no use | "1 hour" | FW-4, 2026-12-18 | done: BMS_IDLE_OFF_MIN 60 (10 min with the contactor open), band 500 mA; 3 fresh reviews (spec/ask-autooff.md) |
 | D5 | No checkpoint cron while idle | "it seems you're getting pinged over and over again and wasting tokens, consult ops" | chat, 2026-12-18 | cron deleted; recreate only when real work resumes |
 | D6 | Wake is button-only: plugging in the charger does nothing until the button is pressed | D33 (main-battery's decision log) | 2026-11-27 | firmware follows it |
+
+## First brief, all done (2026-12-03)
+- "Move the existing drafts in lanes/pcb/bms/fw (esp/, selftest/) there with git mv, in agreement with pcb." Done 2026-12-03; pcb agreed.
+- "find ALL the prior work … Write lanes/firmware/README.md mapping what exists, what is stub, and what is missing." Done: README.md.
+- "Start with the doc map, then a plan as an issue for Chris to look at in the morning (state review, with --reviewed)." Done: FW-1, in review.
 
 ## Decided by teammates, not by Chris
 - B2 cell-temperature spread (pcb, selftest-spec commit fb691120): 5 cell sensors; warn above 10 K, fail above 20 K. There is no at-rest condition. Done and reviewed 2026-12-18.
