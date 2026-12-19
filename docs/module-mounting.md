@@ -3,7 +3,7 @@
 Brief (Chris, 2026-11-30): "extreme iteration on module mounting … the best part is no part … it must be beautiful … properly constrained … professional guidelines where they fit a hobby pack."
 Blog post: [It Must Be Beautiful](https://ckalitin.com/posts/must-be-beautiful/) (an elegant design gets the function with the least complexity; a loose wire ended UBC Solar's FSGP 2025).
 
-**Result: the cassette.** One bent aluminium **cell tray** + two identical **top rails** + the two end plates and four rods we already had. It deletes the G10 floor ($97–105), the G10 frame ($96), 4 standoffs and 4 studs; it adds 3 mid standoffs with set screws and screws. Live SCS prices (guest quote 2026-11-30): tray $65.06, rails 2 × $33.26, end plates 2 × $54.83. **$132 of bent aluminium + a $16 liner replaces $193 of G10 (≈ −$45).** Every cell is held in all six directions by metal, not by friction (cells 2 and 7 have only 6 mm of rail flange on one side), and the module is fixed at the front and free to grow at the rear.
+**Result: the cassette.** One bent aluminium **cell tray** + two identical **top rails** + the two end plates and four rods we already had. It deletes the G10 floor ([SCS price]–105), the G10 frame ([SCS price]), 4 standoffs and 4 studs; it adds 3 mid standoffs with set screws and screws. Live SCS prices (guest quote 2026-11-30): tray [SCS price], rails 2 × [SCS price], end plates 2 × [SCS price]. **[SCS price] of bent aluminium + a [SCS price] liner replaces [SCS price] of G10 (≈ −[SCS price]).** Every cell is held in all six directions by metal, not by friction (cells 2 and 7 have only 6 mm of rail flange on one side), and the module is fixed at the front and free to grow at the rear.
 
 | ![module](../versions/v17-option-d/renders/v17b_06_module.jpg) | ![exploded](../versions/v17-option-d/renders/v17b_07_exploded.jpg) |
 |---|---|
@@ -26,7 +26,7 @@ Load cases: 1 g and 5 g handling (v14 rule); 10 g, 11 ms; 0.10 m drop (≈ 37 g,
 ## 2. What was wrong before (calculated; nothing here is a physical test)
 | Part (D46) | Finding | Where |
 |---|---|---|
-| G10 frame ($96) | As a sideways beam it sags **36 mm at 5 g**. All sideways support was friction | `screening.py` |
+| G10 frame ([SCS price]) | As a sideways beam it sags **36 mm at 5 g**. All sideways support was friction | `screening.py` |
 | M6 rods as side stops | 5.3 mm at 5 g, 339 MPa | `screening.py` |
 | Nothing on the cell tops | Up = friction only (7.6 g of clamp friction at μ 0.2 ⚠️). 0.10 m drop: cells move **10.5 mm** | `shock.py` |
 | Deck 1 on 4 corners | 0.69 mm sag, first mode **24 Hz** (my beam estimate of 2.6 mm was wrong; the plate FE is right) | `fe_parts.py` |
@@ -65,7 +65,7 @@ Load cases: 1 g and 5 g handling (v14 rule); 10 g, 11 ms; 0.10 m drop (≈ 37 g,
 | Added for the cell mount: tray, 2 rails, Mylar liner | +4 |
 | **Cell mount** | **−6** |
 | Added for deck 1 (bounce, rail tie): 3 standoffs, 3 set screws, 3 screws | +9 |
-| **Net** | **+3 pieces, ≈ −$45 of SCS parts** (−$61 before the $16.34 liner) |
+| **Net** | **+3 pieces, ≈ −[SCS price] of SCS parts** (−[SCS price] before the [SCS price] liner) |
 
 The mids are optional for the cells and earn their place on deck 1 (24 → 81 Hz) and on the rails sideways (3.6 → 12 g). Cheapest cut if Chris wants fewer: drop (−70, −57.5) → 48 Hz (−3 pieces). Not simulated: the rail's sideways strength without that tie; it is the one nearest the notch.
 
@@ -108,7 +108,7 @@ Elastic limit of both rails upwards: ≈ 1.6 kN. The 10 g pulse stays elastic (0
 ## 7. Open
 - ⚠️ Friction μ 0.2, G10 modulus, LF105 edge radius, EOL growth and the UN formula are assumptions.
 - ⚠️ Mylar on metal needs a hipot check after assembly (FS wants rigid insulation). Pack is floating with insulation monitoring.
-- Matte black powder coat on tray and rails: tray $98.35 (+$33). Not chosen: bare + Mylar. Adds a second insulation layer if wanted.
+- Matte black powder coat on tray and rails: adds cost. Not chosen: bare + Mylar. Adds a second insulation layer if wanted.
 - ⚠️ End plate at EOL force: log stack length at service.
 
 ## 8. Regulations, read 2026-12-01 (not binding on this pack; Chris asked)

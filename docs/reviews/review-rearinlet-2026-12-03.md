@@ -93,7 +93,7 @@ Changes needed:
 | Interference (vtk, mesh-to-mesh, box x 130–165, y −22…40, z 300–345) | Inlet to non-own parts: outlet 2.43, w_a3_pe_in 8.0, GV14 15.2, coax 22.3 (lid, own PE joint and w_a1_ac_in leads touch by design). Inlet screws and nuts: outlet 2.90, w_a3_pe_in 14.4, GV14 19.3. No contact ✓ |
 | Mains ≥ 6 mm to LV / pack copper | clearance.txt on the tag: inlet to antenna **9.4**, coax 12.3; overall minimum 6.2 (outlet–LED board, unchanged); PASS ✓ |
 | Assembly | From inside, nothing has to pass through the cut-out, so a vendor-finished C15 (inlet + C13) fits. The flange zone holds only the inlet. Step 16 (lid beside the pack, 150 mm loops) CLEAR ✓ |
-| Model and run | Full-run log CLEAN; assembly OVERALL PASS; SCS total $1,822 (+$1 cut length) ✓ |
+| Model and run | Full-run log CLEAN; assembly OVERALL PASS; SCS total [SCS price] (+[SCS price] cut length) ✓ |
 
 ## Item 6: better than Chris soldering the 6162.0005?
 **Yes, on every axis.**

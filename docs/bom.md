@@ -1,33 +1,33 @@
 # Bill of materials, v17 as built (tag `v17-step-clean`, 2026-12-03)
 
-**This is the one current BOM.** It replaces `docs/budget.md` (2026-11-27) and `docs/v16-bom.md`. USD unless noted. ✓ = a dated live price; ⚠️ = estimate or not priced. **Nothing here is bought.** Chris places and pays every order.
+**This is the one current BOM.** SendCutSend prices are vendor quotes and are kept in the private repo (`private/scs-prices/`). USD unless noted. ✓ = a dated live price; ⚠️ = estimate or not priced. **Nothing here is bought.** Chris places and pays every order.
 
 ## 1. SendCutSend (sponsorship cap 2,000): live cart 2026-12-04, from `cad/bom_v17.py`
 
-| Part | Qty | Each | Total | Basis | |
-|---|---|---|---|---|---|
-| body_half_A (5052 .063, 12 bends, gloss red, 8 M4 taps, 4 S-M3-0 clinch nuts) | 1 | 174.25 | 174.25 | live SCS cart 2026-12-04 (v17b_body_half_A): 8 x 90 + 4 x 30 deg bends DOWN, 4 S-M3-0 install UP (head on the inner face), 8 M4 taps, Gloss Red, no DFM warning | ✓ |
-| body_half_B (5052 .063, 10 bends, gloss red, 6 M4 taps, 5 S-M3-0 clinch nuts) | 1 | 156.76 | 156.76 | live SCS cart 2026-12-04 (v17b_body_half_B): 6 x 90 + 4 x 30 deg bends UP, 5 S-M3-0 install DOWN (head on the inner face), 6 M4 taps, Gloss Red, no DFM warning | ✓ |
-| lid (5052 .063, 6 bends, gloss red, 1 FH-M4-12 PE splice stud; MB-47, was an FH-M3-10) | 1 | 108.64 | 108.64 | live SCS cart 2026-12-04 (v17b_lid): 6 x 30 deg bends DOWN, stud install DOWN (head flush on the outer face; re-quote with the FH-M4-12 ⚠️), Gloss Red, no DFM warning | ✓ |
-| plate_front (5052 .125, hole grid, Matte Black, 1 FH-M4-12) | 1 | 210.66 | 210.66 | live SCS cart 2026-12-04 (v17b_plate_front): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning | ✓ |
-| plate_rear (5052 .125, full grid, Matte Black, 2 S-M3-0) | 1 | 241.18 | 241.18 | live SCS cart 2026-12-04 (v17b_plate_rear): Matte Black (MB-22), 2 S-M3-0 install DOWN (head on the inner face), Ø6.0 fan holes, no DFM warning | ✓ |
-| module_endplate (6061 .313; feet, rail slots) | 2 | 61.97 | 123.94 | live SCS cart 2026-12-04: qty 2 = 123.94, deburr, 4 M3 taps, no DFM warning | ✓ |
-| g10_floor (G10 .125, flat) | 1 | 86.49 | 86.49 | live SCS cart 2026-12-04, no DFM warning | ✓ |
-| chg_bracket (5052 .063, 1 bend) for the charger side holes | 2 | 8.14 | 16.28 | live SCS cart 2026-12-04: qty 2 = 16.28, one 90 deg bend (part is symmetric, direction immaterial) | ✓ |
-| deck1 (G10 .250) | 1 | 236.25 | 236.25 | live SCS cart 2026-12-04 (G10 .250), no DFM warning | ✓ |
-| deck2 (G10 .125) | 1 | 104.39 | 104.39 | live SCS cart 2026-12-04, no DFM warning | ✓ |
-| g10_bay (G10 .125) | 1 | 81.44 | 81.44 | live SCS cart 2026-12-04 (v17b_g10_bay, GV14 Ø19 relief), no DFM warning | ✓ |
-| mylar_cap (Mylar .010, folded by hand) | 1 | 17.24 | 17.24 | live SCS cart 2026-12-04 | ✓ |
-| mylar_spacers (Mylar .010) | 9 | 4.57 | 41.13 | live SCS cart 2026-12-04: qty 9 = 41.13 | ✓ |
-| bus_A/B/C (Cu .125): one part, B and C are A turned over; order qty 3 of bus_A | 3 | 24.98 | 74.94 | SCS 2026-12-03 qty-3 price 74.94 (MB-22); cart line still qty 1 = 33.19 until changed ⚠️; M3 sense tap NOT possible at SCS (25.0 mm wide < 1 in tapping minimum): tap by hand ⚠️ | ⚠️ |
-| bus_pack_pos (Cu .125, 2 bends) | 1 | 56.23 | 56.23 | live SCS cart 2026-12-04: bent Z (90 up at y -19.2, 90 down at y 34.6), deburr, 1 M3 tap | ✓ |
-| bus_pack_neg (Cu .125, 2 bends) | 1 | 61.94 | 61.94 | live SCS cart 2026-12-04: bent Z (90 up at x -116.8, 90 down at x -170.6), deburr, 1 M3 tap | ✓ |
-| bus_mod_pos (Cu .125, + rail) | 1 | 34.62 | 34.62 | live SCS cart 2026-12-04, deburr | ✓ |
-| bus_mod_neg (Cu .125, - rail) | 1 | 14.96 | 14.96 | live SCS cart 2026-12-04 | ✓ |
-| bus_mod_in (Cu .125, in-bar) | 1 | 12.63 | 12.63 | live SCS cart 2026-12-04 | ✓ |
-| strap_main (Cu .125, 2 bends) | 1 | 33.11 | 33.11 | live SCS cart 2026-12-04: bent Z (90 up at y 3.3, 90 down at y 28.6), deburr | ✓ |
-| diffuser_f (white acrylic .118) | 1 | 16.47 | 16.47 | live SCS cart 2026-12-04 | ✓ |
-| **SCS subtotal** | | | **1,903.55** | cap 2,000; every line is the live cart of 2026-12-04 (bus_A qty 3 from the 3 Dec quote ⚠️); MB-34 option C: pipe_f (2.00) deleted; plate_front / plate_rear changed (C2: 596 holes + charge slot on row 33, node (32,1) dropped; rear: 1 antenna hole, 5 grid holes fewer) and re-quoted live 4 Dec (v17c lines; deck2 and diffuser too); shipping and tax extra | |
+| Part | Qty | Basis | |
+|---|---|---|---|
+| body_half_A (5052 .063, 12 bends, gloss red, 8 M4 taps, 4 S-M3-0 clinch nuts) | 1 | live SCS cart 2026-12-04 (v17b_body_half_A): 8 x 90 + 4 x 30 deg bends DOWN, 4 S-M3-0 install UP (head on the inner face), 8 M4 taps, Gloss Red, no DFM warning | ✓ |
+| body_half_B (5052 .063, 10 bends, gloss red, 6 M4 taps, 5 S-M3-0 clinch nuts) | 1 | live SCS cart 2026-12-04 (v17b_body_half_B): 6 x 90 + 4 x 30 deg bends UP, 5 S-M3-0 install DOWN (head on the inner face), 6 M4 taps, Gloss Red, no DFM warning | ✓ |
+| lid (5052 .063, 6 bends, gloss red, 1 FH-M4-12 PE splice stud; MB-47, was an FH-M3-10) | 1 | live SCS cart 2026-12-04 (v17b_lid): 6 x 30 deg bends DOWN, stud install DOWN (head flush on the outer face; re-quote with the FH-M4-12 ⚠️), Gloss Red, no DFM warning | ✓ |
+| plate_front (5052 .125, hole grid, Matte Black, 1 FH-M4-12) | 1 | live SCS cart 2026-12-04 (v17b_plate_front): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning | ✓ |
+| plate_rear (5052 .125, full grid, Matte Black, 2 S-M3-0) | 1 | live SCS cart 2026-12-04 (v17b_plate_rear): Matte Black (MB-22), 2 S-M3-0 install DOWN (head on the inner face), Ø6.0 fan holes, no DFM warning | ✓ |
+| module_endplate (6061 .313; feet, rail slots) | 2 | live SCS cart 2026-12-04: qty 2, deburr, 4 M3 taps, no DFM warning | ✓ |
+| g10_floor (G10 .125, flat) | 1 | live SCS cart 2026-12-04, no DFM warning | ✓ |
+| chg_bracket (5052 .063, 1 bend) for the charger side holes | 2 | live SCS cart 2026-12-04: qty 2, one 90 deg bend (part is symmetric, direction immaterial) | ✓ |
+| deck1 (G10 .250) | 1 | live SCS cart 2026-12-04 (G10 .250), no DFM warning | ✓ |
+| deck2 (G10 .125) | 1 | live SCS cart 2026-12-04, no DFM warning | ✓ |
+| g10_bay (G10 .125) | 1 | live SCS cart 2026-12-04 (v17b_g10_bay, GV14 Ø19 relief), no DFM warning | ✓ |
+| mylar_cap (Mylar .010, folded by hand) | 1 | live SCS cart 2026-12-04 | ✓ |
+| mylar_spacers (Mylar .010) | 9 | live SCS cart 2026-12-04: qty 9 | ✓ |
+| bus_A/B/C (Cu .125): one part, B and C are A turned over; order qty 3 of bus_A | 3 | SCS 2026-12-03 qty-3 price (MB-22); cart line still qty 1 until changed ⚠️; M3 sense tap NOT possible at SCS (25.0 mm wide < 1 in tapping minimum): tap by hand ⚠️ | ⚠️ |
+| bus_pack_pos (Cu .125, 2 bends) | 1 | live SCS cart 2026-12-04: bent Z (90 up at y -19.2, 90 down at y 34.6), deburr, 1 M3 tap | ✓ |
+| bus_pack_neg (Cu .125, 2 bends) | 1 | live SCS cart 2026-12-04: bent Z (90 up at x -116.8, 90 down at x -170.6), deburr, 1 M3 tap | ✓ |
+| bus_mod_pos (Cu .125, + rail) | 1 | live SCS cart 2026-12-04, deburr | ✓ |
+| bus_mod_neg (Cu .125, - rail) | 1 | live SCS cart 2026-12-04 | ✓ |
+| bus_mod_in (Cu .125, in-bar) | 1 | live SCS cart 2026-12-04 | ✓ |
+| strap_main (Cu .125, 2 bends) | 1 | live SCS cart 2026-12-04: bent Z (90 up at y 3.3, 90 down at y 28.6), deburr | ✓ |
+| diffuser_f (white acrylic .118) | 1 | live SCS cart 2026-12-04 | ✓ |
+| **SCS subtotal** | | cap 2,000; every line is the live cart of 2026-12-04 (bus_A qty 3 from the 3 Dec quote ⚠️); MB-34 option C: pipe_f (2.00) deleted; plate_front / plate_rear changed (C2: 596 holes + charge slot on row 33, node (32,1) dropped; rear: 1 antenna hole, 5 grid holes fewer) and re-quoted live 4 Dec (v17c lines; deck2 and diffuser too); shipping and tax extra | |
 
 ## 2. Bought parts (catalog)
 
@@ -78,13 +78,13 @@ The buy list is `docs/hardware-bom.md` (the Bolt Depot, McMaster and DigiKey car
 ## 4. Totals (estimates)
 | | USD |
 |---|---|
-| SendCutSend, live cart re-quoted 4 Dec (PE-bond PEM hardware D58, Ø6.0 fan holes, GV14 Ø19 relief; Matte Black plates, MB-22) | **1,903.55** for the intended cart (+ \$9.41 vs 3 Dec) + ≈ \$19 shipping (3 Dec estimate, not re-read ⚠️) + tax (≈ \$170 over the \$2,000 sponsorship at 12 % tax; Chris covers it). SCS est. ship Sat 12 Dec, in hand Tue 15 Dec if paid 4 Dec (stale: SCS 8–16 business days, so paid 16 Dec means about 29 Dec – 8 Jan, review 16 Dec). ⚠️ The live cart still holds 11 superseded lines (subtotal \$3,501.27): remove v17_body_half_A, v17_body_half_B, v17_lid, v17_g10_bay, plate_front, plate_rear (3 Dec), v17_plate_front, v17_plate_rear, cell_tray, v17_bus_B, v17_bus_C, and set v17_bus_A to qty 3, before checkout |
+| SendCutSend, live cart re-quoted 4 Dec (PE-bond PEM hardware D58, Ø6.0 fan holes, GV14 Ø19 relief; Matte Black plates, MB-22) | **[SCS price]** for the intended cart + ≈ \$19 shipping (3 Dec estimate, not re-read ⚠️) + tax (slightly over the \$2,000 sponsorship with tax; Chris covers it). SCS est. ship Sat 12 Dec, in hand Tue 15 Dec if paid 4 Dec (stale: SCS 8–16 business days, so paid 16 Dec means about 29 Dec – 8 Jan, review 16 Dec). ⚠️ The live cart still holds 11 superseded lines (subtotal [SCS price]): remove v17_body_half_A, v17_body_half_B, v17_lid, v17_g10_bay, plate_front, plate_rear (3 Dec), v17_plate_front, v17_plate_rear, cell_tray, v17_bus_B, v17_bus_C, and set v17_bus_A to qty 3, before checkout |
 | Bought parts P1–P25 with known or estimated prices | ≈ 1,188 (sum of the priced lines) |
 | **Hardware: fuses (spares), fasteners, washers, nuts, standoffs, consumables** ([docs/hardware-bom.md](hardware-bom.md), MB-24, reviewed) | ≈ 256.77 + shipping (≈ 44 estimated; replaces P23 tape and the P25 cable ties) |
 | Boards | BMS ≈ 278 + parts; LED and flex not priced |
 | Shipping, duty, GST (cells, inverter, boards) | not estimated |
 
-**Out of pocket if SCS is sponsored and the boards are sponsored:** ≈ 1,200 bought parts + ≈ 257 hardware + ≈ 170 SCS overage + shipping/duty ≈ **1,630**. Biggest unknowns: inverter date, board sponsorship, the unpriced ⚠️ lines.
+**Out of pocket if SCS is sponsored and the boards are sponsored:** ≈ 1,200 bought parts + ≈ 257 hardware + the SCS overage + shipping and duty. Biggest unknowns: inverter date, board sponsorship, the unpriced ⚠️ lines.
 
 
 > **Inverter dates (Chris, 3 Dec):** need it by **Sun 20 Dec**; order cut-off **Tue 15 Dec**, normal shipping ("Ok Dec 15 cutoff"). On 15 Dec, if no NTS-400P seller has confirmed delivery by 20 Dec in writing, the 250 W choice (NTS-250P-112, re-check DigiKey stock) goes to Chris in MB-6.

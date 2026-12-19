@@ -1,6 +1,6 @@
 # Handoff for the next Claude
 
-Owner: Christopher Kalitin. Goal: Claude designs a complete, beautiful ~1 kWh+ battery pack end to end. Current version **v16.3** (C1 power module, Blue Sea 5191/2151 fuse blocks, pack 424 mm inside with AC at the rear; v16.1 adds the modelled signal wiring, the top-down assembly proof and the cooling re-run; v16.2 makes the pack busbars bend-legal Zs, D28; v16.3: Mylar insulators, SCS ≈ $1,825 under the $2,000 sponsorship cap, coil leads, structure check — docs/structure.md). See `versions/v16-c1-power-module/README.md`, `docs/v16-decisions.md` (D1–D35), `docs/v16-calcs.txt`, `docs/signal-wiring.md`, `docs/cooling.md`, `docs/v16-assembly-check.txt`, `docs/contactor-mounting.md`.
+Owner: Christopher Kalitin. Goal: Claude designs a complete, beautiful ~1 kWh+ battery pack end to end. Current version **v16.3** (C1 power module, Blue Sea 5191/2151 fuse blocks, pack 424 mm inside with AC at the rear; v16.1 adds the modelled signal wiring, the top-down assembly proof and the cooling re-run; v16.2 makes the pack busbars bend-legal Zs, D28; v16.3: Mylar insulators, SCS ≈ [SCS price] under the $2,000 sponsorship cap, coil leads, structure check — docs/structure.md). See `versions/v16-c1-power-module/README.md`, `docs/v16-decisions.md` (D1–D35), `docs/v16-calcs.txt`, `docs/signal-wiring.md`, `docs/cooling.md`, `docs/v16-assembly-check.txt`, `docs/contactor-mounting.md`.
 
 ## Read first
 **START HERE (2026-11-27): `docs/handoff-converters.md`. Current task: replace the charger and inverter so everything fits within the cells' top-face footprint. Option B / W 204 is paused.**
@@ -14,7 +14,7 @@ Owner: Christopher Kalitin. Goal: Claude designs a complete, beautiful ~1 kWh+ b
 5. `cad/tower15.py` (shell, converters, terminals) + `cad/concepts/contactor/c1_power_module.py` (power bay, its own checks incl. fuse lift-out) + `cad/run_v16.py` (merged STEP); `cad/run_tower15.py` + `cad/clearance_v15.py`: the model, interference check and clearance check. `versions/v15-concept-d/`: renders and STEP. (`tower14.py` is the previous version.)
 
 ## Working rules (from the owner)
-- **SendCutSend order must stay under $2,000 USD** (sponsorship). Re-total `cad/bom_v16.py` after any SCS part change.
+- **SendCutSend order must stay under $2,000 USD** (sponsorship). Re-total with `cad/bom_v17.py` (prices are in `private/scs-prices/`, never in this public repo) after any SCS part change.
 - Bent SCS parts are quoted from DXF flats with bend lines (`cad/flats15.py`), never from unioned-box STEPs.
 - Never add a part without need. The best part is no part.
 - Every fabricated part comes from SendCutSend or a catalog. No parts that need emailing a vendor. No sketchy datasheets. Give buy links.
@@ -71,7 +71,7 @@ Where it goes: a subsystem gets its own `docs/<topic>.md` (as `cells.md` and `te
 - ~~**BQ76952:** no recorded comparison~~ → `docs/afe.md` (2026-11-27).
 - ~~**Enclosure material and powder coat**~~ → `docs/enclosure.md` (2026-11-27; SCS calls it Gloss Red).
 - **Service bays (`v14-design-notes.md` §12):** only option 2, the chosen one, is written up. Options 1 and 3, and the diagrams of them, aren't in the repo.
-- ~~**Budget (README):** undated~~ → `docs/budget.md` (option D, dated, 2026-11-27).
+- ~~**Budget (README):** undated~~ → closed; the priced budget is in the private repo.
 - **Full Battery:** named as the vendor in v07–v13 with no reason given.
 
 ## Rendering: two renderers

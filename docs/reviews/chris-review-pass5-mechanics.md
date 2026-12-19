@@ -142,7 +142,7 @@ Basis caveat: open, harness, top predate the 20:10 label/tie commit. Chris has a
 | README deviations | deck-2 posts (−150, −15), (104.5, −20) | (−150, −17), (104.6, −18.4) |
 | README step 15 | B+ ring under the **foot** nut | strap-top nut |
 | README images | current | 12:51–13:12, before iterations 3 and 4 |
-| budget.md header | "current SCS $1,792"; table $1,823 | $1,828; table lists deleted fan spacer, floor, frame, cheeks, bridge |
+| budget.md header | "current SCS [SCS price]"; table [SCS price] | [SCS price]; table lists deleted fan spacer, floor, frame, cheeks, bridge |
 | budget.md | fasteners, 3 holders | 2 holders priced; no bolt lines |
 | harnesses.md §3 | J3 x −73, J210, J9, NTC, B+ ring under the foot, coax 187 / ≥ 250 | J3 at +x, J9/J210 gone, strap-top, 169 |
 | harnesses.md §3b | coil 108, B+ holder starts 100 mm, P2 148, LED 177, coax order **180**, J9 row | 159, 59, 167, 196, ≥ 250 pigtail |

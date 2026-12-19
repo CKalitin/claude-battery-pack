@@ -14,7 +14,7 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 80 mm fan centred on the rear pl
 | Inside L × W × lid [mm] | 424 × 186.8 × 318 (25.2 L) | **341.2 × 170.8 × 337.7 (19.7 L, −22 %)** |
 | Outer L × W × H incl. feet [mm] | 437.9 × 206 × 391.7 | **352.3 × 190 × 422.6** (D56: Docan studs) |
 | Above the cells | converters 135 wide, rear void | inside x ±156, y ±79 (exceptions below) |
-| SCS parts (estimate) | $1,825 | **$1,826** ⚠️ (floor, charger bracket, deck 1 live 2026-12-01; end plates, deck 2, bay plate, rear plate live 2026-11-30; rest scaled) |
+| SCS parts (estimate) | [SCS price] | **[SCS price]** ⚠️ (floor, charger bracket, deck 1 live 2026-12-01; end plates, deck 2, bay plate, rear plate live 2026-11-30; rest scaled) |
 | Heat, UPS case | 77 W | **100 W** (400 W inverter + 20 A charge + 5 W LEDs) |
 
 **Past the footprint (listed by `clearance_v17.py`):** the front zone (LED board, spacers, diffuser, the LED lead and the PE lug), the rear-wall hardware (fan screws, chassis-reference lug, the antenna bulkhead and, outside the rear plate, the Wi-Fi antenna) and the lid-mounted parts. No converter, copper, fan or board is outside.
@@ -158,7 +158,7 @@ Single loads: inverting 400 W 10.6 K, charging 8.7 K. Chosen: Ø6.1 (web 1.68 mm
 ~/.venvs/cad/bin/python cad/run_tower17.py            # build, interference, STL + STEP
 ~/.venvs/cad/bin/python cad/clearance_v17.py
 ~/.venvs/cad/bin/python cad/assembly_v17.py
-~/.venvs/cad/bin/python cad/flats17.py && ~/.venvs/cad/bin/python cad/bom_v17.py && ~/.venvs/cad/bin/python cad/analysis/budget_D.py
+~/.venvs/cad/bin/python cad/flats17.py && ~/.venvs/cad/bin/python cad/bom_v17.py
 ~/.venvs/cad/bin/python cad/analysis/cooling_D.py
 xvfb-run -a ~/.venvs/cad/bin/python cad/render_tower17_plain.py all
 ```

@@ -9,7 +9,7 @@ Units mm. x = length (front +x), y = width, z = up. Module centred at x = 0. Bod
 SendCutSend rules this file is built to (sendcutsend.com bending guidelines + calculator, Nov 2026):
   5052 .063: K .42, Ri .035", die .472", min formed flange .303", min flat between bends die/2 + 0.6
   copper .125: die .63", min flange .471", joggle .506"-3.75" (docs/contactor-mounting.md)
-  G10 .125 designed; SCS stock out of .125 in Nov 2026 (docs/v16-bom.md) ⚠️
+  G10 .125 designed; SCS stock out of .125 in Nov 2026 ⚠️
 """
 import math, os
 from build123d import *

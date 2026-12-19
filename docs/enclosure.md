@@ -16,7 +16,7 @@ Closes the CLAUDE.md documentation gap "enclosure material and Roadster-red powd
 | Option | Bends (E2) | Mass of the option D shell, ≈ 0.36 m² of sheet | Notes | Verdict |
 |---|---|---|---|---|
 | **5052-H32 aluminium .063 (shell)** | ✓ the standard bendable aluminium at SCS; tight radii | 0.36 m² × 1.6 mm × 2.68 g/cm³ ≈ **1.5 kg** | Conducts and bonds; corrosion-resistant | **✓ shell and lid** |
-| **6061-T6 aluminium (flat plates: .125 front/rear, .313 module end plates)** | ✗ T6 cracks on tight bends, but these parts are flat | — | Stiffer and stronger (yield ≈ 276 vs 193 MPa ⚠️ handbook values) where the plates carry the rods and the handle load | **✓ plates** (D31: .187 → .125 saved ≈ $128) |
+| **6061-T6 aluminium (flat plates: .125 front/rear, .313 module end plates)** | ✗ T6 cracks on tight bends, but these parts are flat | — | Stiffer and stronger (yield ≈ 276 vs 193 MPa ⚠️ handbook values) where the plates carry the rods and the handle load | **✓ plates** (D31: .187 → .125 saved ≈ [SCS price]) |
 | Mild steel (.060) | ✓ | ≈ **4.3 kg** (7.85 g/cm³) | Heavier for no structural need; rusts at every chip in the coat | ✗ +2.8 kg |
 | 304 stainless | ✓ | ≈ 4.4 kg | No coat needed, but the look is not red | ✗ mass, look |
 | 7075-T6 | ✗ poor bending | — | — | ✗ |
@@ -39,7 +39,7 @@ SCS offers **15 colours:**
 - ⚠️ **Not checked:** SCS's exact RAL or Pantone for Gloss Red, and whether masking is offered for grounding pads. ~~The PE bond lands under an existing front-plate screw, which scrapes through the coat; a star washer would be a better guarantee.~~ Superseded by D58 (bonded design, below): every bond is on bare PEM thread.
 
 ## 4. Open items
-- ⚠️ Re-quote the shell from the tower17 flats (docs/budget.md scaled it).
+- ⚠️ Re-quote the shell from the tower17 flats (the budget scaled it).
 - ~~PE bond through the powder coat: star washer, or a masked pad if SCS offers masking.~~ Closed by D58 (bonded design below).
 
 ## Earthing of powder-coated parts (overnight audit 2026-12-03, F4) ⚠️ open

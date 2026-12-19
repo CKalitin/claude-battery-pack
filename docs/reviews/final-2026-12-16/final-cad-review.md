@@ -5,7 +5,7 @@ You asked for a final CAD review of the battery pack before the orders go in. On
 ![Every clearance meets its rule, with 0.2–0.9 mm to spare](fig/clearances.png)
 
 - **The model is clean.** No two parts overlap. Every electrical clearance meets its rule, with 0.2–0.9 mm to spare (chart). Every part goes in top-down in the written order, with tool room for every nut.
-- **The SendCutSend order is ready to pay after three checks.** The 23 cut files have not changed since they were locked on 4 Dec. Before paying: open the guest cart and confirm 21 lines at USD 1,903.55 and the bend previews. Know that parts arrive about 29 Dec to 8 Jan. With shipping and tax it comes to about USD 2,153, inside your USD 100–200 over the cap.
+- **The SendCutSend order is ready to pay after three checks.** The 23 cut files have not changed since they were locked on 4 Dec. Before paying: open the guest cart and confirm 21 lines at [SCS price] and the bend previews. Know that parts arrive about 29 Dec to 8 Jan. With shipping and tax it comes to about [SCS price], inside your USD 100–200 over the cap.
 - **Three cart lines to add, about USD 94.** Two SB175 contacts USD 83.10 (back in stock), the fan USD 8.81, and two WAGO lever connectors (about USD 2, price not confirmed). You chose no spare fuses (MB-40).
 - **Two checks are still open.** One is the solid fit check of the WAGO connectors in the lid. The other is 22 harness installation rules that pcb is closing with the harness vendors. Neither changes a cut part.
 
@@ -26,9 +26,9 @@ The spare fuses were the one decision. You chose none (MB-40: "shipping is like 
 A second reviewer went through the SendCutSend order on 16 Dec.
 
 - **What passes:** the 23 cut files match the model and are unchanged since the 4 Dec cart. Quantities, finishes (Gloss Red body and lid, Matte Black plates), bend rules, bend directions, the 13 pressed-in fasteners and the powder-coat masking all pass. No change since 4 Dec touches a cut part.
-- **Check the live cart.** The right cart is the guest cart in the server's Chromium, and nobody has opened it since 7 Dec. It should hold 21 lines totalling USD 1,903.55. Your signed-in account still holds 17 old lines (USD 1,458.18), and those must not be paid. I'll open the cart and check every line and bend preview when you say.
+- **Check the live cart.** The right cart is the guest cart in the server's Chromium, and nobody has opened it since 7 Dec. It should hold 21 lines totalling [SCS price]. Your signed-in account still holds 17 old lines ([SCS price]), and those must not be paid. I'll open the cart and check every line and bend preview when you say.
 - **Delivery.** SendCutSend takes 8–16 business days, so parts arrive about 29 Dec to 8 Jan, after the 22 Dec target.
-- **Cost.** USD 1,903.55 plus about USD 19 shipping plus 12 % tax comes to about USD 2,153. A re-quote more than about USD 45 higher, or brokerage at the border, would take it past your USD 200.
+- **Cost.** [SCS price] plus about USD 19 shipping plus 12 % tax comes to about [SCS price]. A re-quote more than about USD 45 higher, or brokerage at the border, would take it past your USD 200.
 - **Small extras.** Add deburring on the five flat copper bars, or deburr them by hand. Drill bus_A's M3 holes at 2.5 mm before tapping by hand.
 
 ## Stale paperwork changes no part or order
@@ -64,7 +64,7 @@ The model checks prove fit and clearance in nominal geometry. They don't cover p
   - holes against fasteners PASS;
   - PEM bond joints PASS;
   - feature register PASS;
-  - SendCutSend estimate USD 1,904, under the USD 2,000 sponsorship cap.
+  - SendCutSend estimate [SCS price], under the USD 2,000 sponsorship cap.
 - Makers' installation rules (makers17.py): 60 rows. 43 PASS, 12 bench, 3 deviations you accepted, and 2 OPEN bench rows.
 - Lead bends (bends17.py): the PE lead gate PASS. Plug access (plugaudit17.py): every plug 93–100 % visible from above.
 - The run skipped the global wire re-route on purpose: a re-route moves every wire and breaks the cable ties. Wire paths are those checked on 12 Dec.

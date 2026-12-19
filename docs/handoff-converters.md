@@ -188,7 +188,7 @@ Think as long as needed. Chris asked for the whole search to be reopened, not a 
 6. Commit and push often.
 
 ## 5. State at handoff
-- **Done and pushed:** v16.3 (Mylar, SCS ≈ $1,825, M6 rods, structure check, firmware-rating baseline), the architecture study (`architecture.md`) and the spine packing check (§4a).
+- **Done and pushed:** v16.3 (Mylar, SCS ≈ [SCS price] M6 rods, structure check, firmware-rating baseline), the architecture study (`architecture.md`) and the spine packing check (§4a).
 - **Paused by this handoff:**
   - option B / W 204 (D38);
   - the B1 vs B2 question;

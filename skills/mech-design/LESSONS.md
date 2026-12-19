@@ -91,7 +91,7 @@ Sources: `decisions.md`, `docs/owner-requirements.md`, `docs/chris-taste.md`, `d
 25. **2026-12-03, MB-22** — "Rear plate must be as beautiful as the front! show me the renders for what your idea would look like"; "I'll be shipping to Canada btw, so this is your only option, decost without compromising the pack"; chat: "Black on both plates, go ahead".
     - Wrong: "leave the rear plate bare" was offered as a free saving; the cart had the front bare and the rear red while the renders showed both dark.
     - Rule: decost never compromises the look or the function; the quoted finish must match the renders; both plates identical.
-    - Check: `references/cost.md` item 2; `docs/reviews/decost-MB-22-2026-12-03.md` ("Compromises → rejected" column); mech-review §Cost.
+    - Check: `references/cost.md` item 2; `decost-MB-22-2026-12-03.md` (private repo) ("Compromises → rejected" column); mech-review §Cost.
 26. **2026-12-01, MB-12** — "All PCBs black btw"; "Ah also it looks like in the KiCAD renders they're green"; "These are still green?"
     - Rule: rigid boards black solder mask, flex orange, in every render set and every order.
     - Check: `render_blender.py` materials; mech-review §Look.
