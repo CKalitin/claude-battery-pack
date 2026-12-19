@@ -1,8 +1,9 @@
 # main-battery status
 
-Current task: 41R8 design-out done (run j CLEAN); waiting for the ops restart
+Current task: none tonight; restarted on the new rules, 41R8 design-out done (run j CLEAN)
 Blockers: Chris: stud height (MB-49, ~21 Dec); label style (MB-50)
-Next step: after the restart: ring-end bends (C14 1.1, C12 2.3 x OD), then docs (harnesses, crimps, BOM), then MB-48 relay bends
+Next step: 20 Dec: ring-end bends (C14 1.1, C12 2.3 x OD) and the antenna stub swap (PCB-36) in one run, then docs (harnesses, crimps, BOM), then MB-48 relay bends
+Idle-ok: ops paused long runs until tomorrow (usage near the limit)
 Last result: run j CLEAN: straight PN10-56R-D rings on node B, deck-2 notch; C12 cut 310, C14 180 (MB-44, pcb told)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
