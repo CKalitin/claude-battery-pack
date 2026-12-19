@@ -215,6 +215,7 @@ def REGISTER():
      *[(n, "h", (4.49, 4.51), None, "front M4 hold-down: floor -> G10 floor -> end-plate T-nut", ("screws_hold",), None, "main-battery", "loads.md 5 g") for n in ("body_half_A", "body_half_B")],
      *[(n, "h", (4.27, 4.34), None, "PEM S-M3-0 clinch nuts: 3 lid screws + 1 PE bond", ("pem_body_lid", "pem_bond_clinch"), None, "main-battery", "D58 / lid") for n in ("body_half_A", "body_half_B")],
      *[(n, "d", (7.5, 4.5), None, "rear M4 hold-down, open fork (the stud moves out as the cells swell)", ("screws_hold",), None, "main-battery", "D36 swelling") for n in ("body_half_A", "body_half_B")],
+     ("body_half_B", "h", (4.39, 4.41), None, "charger-relay bracket ear: M4 button head from outside, nyloc inside (MB-45 B)", ("screws_relay",), None, "main-battery", "D46 relay"),
      # ---- lid
      ("lid", "h", (4.49, 4.51), None, "lid skirt M3 screws into the body clinch nuts", ("screws_lid",), None, "main-battery", "lid"),
      ("lid", "h", (3.99, 4.01), None, "IEC C14 inlet flange M3 screws", ("screws_panel",), None, "main-battery", "lid / A1"),
@@ -227,7 +228,6 @@ def REGISTER():
      ("module_endplate", "h", (6.49, 6.51), None, "M6 compression rod (D36)", ("rods",), None, "main-battery", "D36 swelling"),
      ("module_endplate", "h", (2.49, 2.51), None, "M3 taps for the LED standoffs S7 (rear end plate: same part, taps unused)", ("panel_standoffs",), None, "main-battery", "spec §5"),
      # ---- decks and G10
-     ("deck1", "h", (4.39, 4.41), lambda c, a: abs(c[0] - t.RELAY_SCREW_XY[0]) < 0.1 and abs(c[1] - t.RELAY_SCREW_XY[1]) < 0.1, "charger-relay bracket M4 screw + nyloc", ("screws_relay",), None, "main-battery", "D46 relay"),
      ("deck1", "h", (4.29, 4.41), None, "M4: deck-1 screws on the module standoffs, bay standoffs and deck-2 posts from below", ("screws_deck1", "screws_bay_bot", "screws_d2_bot"), None, "main-battery", "decks"),
      ("deck1", "h", (7.99, 8.01), None, "relief over the cell-terminal screw tips under deck 1", ("screws_term",), None, "main-battery", "MB-5"),
      ("deck1", "h", (3.39, 3.41), None, "charger bracket M3 screws", ("screws_chg",), None, "main-battery", "charger mount"),

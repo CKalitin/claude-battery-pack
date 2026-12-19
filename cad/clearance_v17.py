@@ -31,6 +31,7 @@ CHASSIS = ("body_half", "lid", "plate_front", "plate_rear", "screws_front", "scr
 SHELL = ("side_pads", "body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "screws_lid", "pem_", "feet", "screws_hold")
 FRONT_ZONE = ("ledboard", "diffuser", "panel_standoffs", "panel_spacers", "screws_panelmount", "plug_led")
 FRONT_WIRES = ("w_h4_led", "w_a3_pe", "w_a1_pe", "w_pe_barrel", "tie_w_a3")                     # end on front-zone parts / the front-plate PE screw
+SIDE_WALL = ("relay_", "screws_relay", "nut_relay")      # MB-45 B: charger relay bracket bolted to the +y wall; body 2.4 mm past y 79 ⚠️ exception put to Chris on MB-45
 REAR_WALL = ("flex_strip", "flex_ccs", "fan_8015", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b", "ant_")                                              # rear-wall hardware behind x -156
 LID_TOP = ("panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
 MODULE = ("cell_", "g10_spacers", "module_endplates", "rods", "rodnuts", "tnuts", "g10_floor", "mylar_", "rail_neg", "rail_pos", "so_deck1", "so_rail_studs")
@@ -90,7 +91,7 @@ def main(parts=None):
             continue
         over = max(bb.max.X - t.FX, -t.FX - bb.min.X, bb.max.Y - t.FY, -t.FY - bb.min.Y)
         if over > 0.05:
-            tag = next((n for n, pre in (("front zone", FRONT_ZONE), ("wire to front zone", FRONT_WIRES), ("rear wall", REAR_WALL), ("lid", LID_TOP), ("PE bond lead between shell studs", ("w_pe_",))) if k.startswith(pre)), None)
+            tag = next((n for n, pre in (("front zone", FRONT_ZONE), ("wire to front zone", FRONT_WIRES), ("rear wall", REAR_WALL), ("relay on the +y wall, MB-45", SIDE_WALL), ("lid", LID_TOP), ("PE bond lead between shell studs", ("w_pe_",))) if k.startswith(pre)), None)
             (notes.setdefault(tag, []) if tag else viol).append(f"{k} (+{over:.2f} mm: x {bb.min.X:.1f}..{bb.max.X:.1f}, y {bb.min.Y:.1f}..{bb.max.Y:.1f})")
     ok &= not viol
     out.append(f"--- footprint above the cells (x ±{t.FX:.0f}, y ±{t.FY:.0f}): {'PASS' if not viol else 'FAIL'}")

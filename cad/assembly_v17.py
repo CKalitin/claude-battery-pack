@@ -131,11 +131,14 @@ STEPS = [
     ("1b rear plate (film strip on its inner face, MB-16; RA / RB stacks and the rear jumper ends already torqued on it at 0b) slides on along +x; screws from outside. "
         "The stacks stand 5.2 mm off the plate: the G10 floor, which passes 2.35 mm from the plate, is already down",
         ("plate_rear", "flex_strip", "screws_rear", "pe_nut_RA", "pe_nut_RB", "pe_ring_RA", "pe_ring_RB", "w_pe_brl_RA", "w_pe_brl_RB"), Vector(-1, 0, 0), 40.0, ""),
-    ("2 deck 1 (bench: charger, relay, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a on relay 30) "
+    ("2 deck 1 (bench: charger, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a's relay end parked) "
         "lowered; 7 screws into the module standoffs",
-        ("deck1", "charger_npb360", "term_chg", "screws_chg", "chg_brackets", "chg_pads", "relay_", "screws_relay", "nut_relay", "bay_standoffs", "screws_bay_bot", "posts_d2", "screws_d2_bot",
-         "screws_deck1", "plug_relay_30", "w_p1a"), UP, 360.0, "flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides"),
+        ("deck1", "charger_npb360", "term_chg", "screws_chg", "chg_brackets", "chg_pads", "bay_standoffs", "screws_bay_bot", "posts_d2", "screws_d2_bot",
+         "screws_deck1", "w_p1a"), UP, 360.0, "flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides"),
     ("2b C13 into the charger (slides in along -x after the deck-1 screws)", ("plug_c13",), UP, 360.0, ""),
+    ("2c charger relay (MB-45 B): lowered into the +y rear corner on a slant, 8 mm off the wall at the top, pushed onto the +y wall; M4 button head from outside, "
+     "nyloc inside held with a 7 mm socket from -y under the relay; then P1a's free end is pushed onto pin 30", ("relay_", "screws_relay", "nut_relay", "plug_relay_30"),
+     Vector(0, -0.26, 0.966), 200.0, ""),
     ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
     ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (splice ring TE 35605, w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
@@ -180,7 +183,9 @@ SOCKETS = {"nut_nodeA": 18.0, "nut_5191_m10": 23.5, "nut_2151_chg": 18.0, "nut_2
            "nut_2151_m10": 23.5}
 # horizontal tools: name -> (direction the tool leaves along, tool OD, straight length); 10 mm OD = 7 mm nut driver / deep socket
 HORIZ = {"screws_fan": (Vector(-1, 0, 0), 8.0, 50.0),
-         "screws_panelmount": (Vector(1, 0, 0), 6.0, 30.0)}   # step 3: 2 mm hex L-key (short leg 15 ⚠️ + head + fingers) in the 32 mm gap to the parked front plate
+         "screws_panelmount": (Vector(1, 0, 0), 6.0, 30.0),   # step 3: 2 mm hex L-key (short leg 15 ⚠️ + head + fingers) in the 32 mm gap to the parked front plate
+         "nut_relay": (Vector(0, -1, 0), 11.0, 36.0),          # step 2c (MB-45 B): 7 mm socket (OD 11) under the relay to the open +y chimney (y 44-55), ratchet handle up the chimney
+         "screws_relay": (Vector(0, 1, 0), 8.0, 50.0)}         # step 2c: #2 hex/Phillips driver from outside the +y wall
 # Torque tools on the PE bond joints (review-pebond2 MAJOR 1: an L-key can't hold 0.4 N·m against a 0.9 N·m torque-out). Envelopes from the makers' listings:
 # WIHA: Wiha TorqueVario-S 0.1-0.6 N·m (order no. 36850, ±6 %), handle Ø23 x 127 mm, 195 mm overall, 4 mm micro-bit drive (Wiha GB catalog table,
 #   Hoffmann 36850, read 2026-12-04) + Wiha micro-bit 2.0 mm hex. Modelled: bit Ø4 x 28, holder Ø10 x 40 ⚠️ (195 - 127 = 68 split assumed), handle +
@@ -341,6 +346,7 @@ DEFLECT = [("w_pe_brl_F2", "w_pe_bf", "the lead is crimped in this barrel and ri
            ("posts_d2", "flex_ccs", FLEX_TAIL), ("plug_relay", "flex_ccs", FLEX_TAIL), ("deck2", "flex_ccs", FLEX_TAIL), ("bms_", "flex_ccs", FLEX_TAIL),
            ("deck2", "w_p1a", "P1a is screwed to the charger TB first; its free relay-end FASTON is fed up through the deck-2 relay opening as deck 2 is lowered, then plugged on pin 30"),
            ("plug_relay", "w_p1", "relay leads are pushed aside by hand while the next receptacle is pushed on (loose 10 AWG ends)"),
+           ("relay_", "w_p1a", "MB-45 B: P1a's relay end is held aside while the relay goes into the corner, then pushed onto pin 30"),
            ("plug_j2", "w_p4", "P4 lead is pushed aside while J2 is plugged (loose lead)")]
 
 def tool_check(cyl, placed, skip):
@@ -529,7 +535,7 @@ def main(parts=None):
                     half = abs(dv.X) * (bb.max.X - bb.min.X) / 2 + abs(dv.Y) * (bb.max.Y - bb.min.Y) / 2 + abs(dv.Z) * (bb.max.Z - bb.min.Z) / 2
                     p0 = c + dv * (half + 0.05)
                     cyl = Solid.make_cylinder(od / 2, L, Plane(origin=p0, z_dir=dv))
-                    res += tool_check(cyl, tplaced, (k, "screws_fan", "plate_front_pem"))
+                    res += tool_check(cyl, tplaced, (k, "screws_fan", "plate_front_pem") + (("screws_relay",) if k == "nut_relay" else ()))      # the M4 tip (4.5 mm past the nyloc) sits inside the deep socket
                 ok &= not res
                 ax = "+x" if dv.X > 0.5 else "-x" if dv.X < -0.5 else "+y" if dv.Y > 0.5 else "-y"
                 lines.append(f"    nut driver {od:.0f} mm x {L:.0f} mm along {ax} on {k}: " + ("clear" if not res else "BLOCKED by " + ", ".join(f"{a} ({v} mm3)" for a, v in res)))

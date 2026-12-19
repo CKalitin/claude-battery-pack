@@ -338,6 +338,8 @@ def body_half(side):
             b -= slot_z(x0, x1, y, ZS - 1, Z_FLOOR + 1, 2.25)
     for x in LID_SCREW_X:
         b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), LID_SCREW_Z, 4.30 / 2)
+    if side > 0:                                                      # charger-relay ear screw (MB-45 B)
+        b -= cyl_y(RELAY_SCREW[0], W / 2 + 1, W / 2 - T - 1, RELAY_SCREW[2], 4.40 / 2)
     for (s_, x, z) in BOND_BODY.values():                                    # PE bond clinch nuts (S-M3-0)
         if s_ == side:
             b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), z, S_M3_H / 2)
@@ -979,7 +981,7 @@ def sense_flex():
 # ======================= decks =======================
 NEG_CUT = (-147.6, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
 POS_CUT = (105.0, 135.5, -26.5, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
-CHG_X0, CHG_X1 = -126.0, -126.0 + CHG[0]
+CHG_X0, CHG_X1 = -122.0, -122.0 + CHG[0]                          # MB-45 B (Chris 2026-12-18): slid 4 mm forward (was -126) so the real relay fits beside the charger's DC terminal
 CHG_Y0, CHG_Y1 = FY - CHG[1], FY
 CHG_BRX = (CHG_X0 + 44.65, CHG_X0 + 44.65 + 106.4)                  # NPB-360-SPEC 2026-07-06 p.6: 4 x M3 (L 5) in the SIDES only, none in the base; from the TB end
 CHG_BRZ = 13.5                                                     # side-hole height above the base ⚠️ scaled from MEAN WELL's photo
@@ -989,8 +991,16 @@ INV_X0, INV_X1 = -86.0, 100.0
 INV_Y0, INV_Y1 = FY - INV[1], FY
 INV_YC = (INV_Y0 + INV_Y1) / 2
 INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1) / 2 + 87.3) for y in (INV_YC - 44.3, INV_YC + 44.3)]
-RELAY = (-156.0, -126.2, 53.2, 79.0)
-RELAY_SCREW_XY = (-141.0, 66.0)
+# charger relay TE V23134-B1052-C642 standing upright, tabs up, bracket ear flat on the +y wall (MB-45 B, 2026-12-19).
+# Relay frame (TE 1-1414165 Rev 0217 p.3, read by the relay helper 2026-12-18): a = across the ear side, b = across, c = tab axis.
+RELAY_T = (-141.0, 68.45, 273.9)                                  # c = 0 (tab root) at z 273.9; ear plate outer face at y 85.4, on the wall's inner face
+RELAY_ENV = {"body": ((-12.95, 12.95), (-12.95, 12.95), (-24.9, 0.0)), "ear": ((-16.95, -15.95), (-7.5, 7.5), (-46.9, -12.9)),
+             "web": ((-15.95, -12.95), (-7.5, 7.5), (-24.9, -12.9))}            # ⚠️ envelope, not a full model
+def relay_w(a, b, c):
+    """relay frame -> world: a = -y, b = +x, c = +z"""
+    return (RELAY_T[0] + b, RELAY_T[1] - a, RELAY_T[2] + c)
+RELAY_SCREW = relay_w(-16.45, 0.0, -40.9)                       # ear hole: M4 along y through the +y wall (x -141, z 233); pin 30 at 7.0 mm from the charger case (copper-to-chassis rule)
+RELAY = (RELAY_T[0] - 12.95, RELAY_T[0] + 12.95, RELAY_T[1] - 12.95, RELAY_T[1] + 12.95)
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (86.0, -25.0)]
 D2_X0 = -148.5                                                   # deck 2 rear edge (was -156): clear of the 80 mm fan
 D2_POST_XY = [(-132.0, -6.0), (-143.0, 28.0), (95.9, -26.0), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above
@@ -1013,7 +1023,7 @@ def deck1():
             t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 4.0)              # Ø8 over each Docan M6 stud tip (1 mm radial; Ø10 left a 1.08 mm web to the standoff hole): no reliance on the 1.25 mm nominal gap (pass 11 M6)
     for (x, y) in CHG_SCREW_XY:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 1.7)
-    for (x, y) in BAY_SO_XY + D2_POST_XY + [RELAY_SCREW_XY]:
+    for (x, y) in BAY_SO_XY + D2_POST_XY:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     return t
 
@@ -1029,8 +1039,8 @@ def tie_holes():
     return [(x, y) for x in TIE_X for y in (-23.0, -30.2)]                  # Ø3.8: the 2.5 mm strap clears the hole wall at its corners (2026-12-02)
 
 def deck2_outline():
-    return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -30.0), (100.4, -30.0), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (-126.0, FY),
-            (-126.0, 44.0), (D2_X0, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
+    return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -30.0), (100.4, -30.0), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (CHG_X0 + 1.5, FY),
+            (CHG_X0 + 1.5, 44.0), (D2_X0, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():
     face = Polygon(*deck2_outline(), align=None)
@@ -1124,20 +1134,28 @@ def fan_screws():
 
 
 # ---- charger stop relay: TE V23134-B1052-C642 (Mini ISO, bracket) ----
-RELAY_PINS = {"30": (-141.0, 59.0), "87": (-141.0, 73.0), "86": (-146.0, 66.0), "85": (-136.5, 66.0)}   # ⚠️ pin map from ISO 7588 layout, not read
+# pins ⚠️: TE p.3 bottom view rows "85 87" / "86 30", 85-86 16.9, 87-30 17.9; column pitch 8.4 ⚠️ scaled. Power column toward -y (away from the wall).
+RELAY_PIN_AB = {"30": (4.2, 8.95), "87": (4.2, -8.95), "86": (-4.2, 8.45), "85": (-4.2, -8.45)}
+RELAY_PINS = {n: relay_w(a, b, 0.0)[:2] for n, (a, b) in RELAY_PIN_AB.items()}
+RELAY_TAB_TOP = RELAY_T[2] + 8.0                                 # 6.3 QC tab 8 mm long ⚠️
 def relay():
-    x0, x1, y0, y1 = RELAY
     p = {}
-    brk = box(x0, x1, y0, y1, Z_D1, Z_D1 + 0.8)
-    brk -= cyl_z(*RELAY_SCREW_XY, Z_D1 - 1, Z_D1 + 2, 2.2)
-    body = box(x0, x1, y0, y1, Z_D1 + 0.8, 262.0)
-    body -= cyl_z(*RELAY_SCREW_XY, Z_D1 - 1, Z_D1 + 6.2, 4.6)          # bracket ear: nut + socket room (the real bracket tab is outside the body ⚠️ TE drawing)
+    def bx(r):
+        c = [relay_w(a, b, cc) for a in r[0] for b in r[1] for cc in r[2]]
+        lo = [min(v[k] for v in c) for k in range(3)]; hi = [max(v[k] for v in c) for k in range(3)]
+        return box(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])
+    body = bx(RELAY_ENV["body"])
+    brk = bx(RELAY_ENV["ear"]) + bx(RELAY_ENV["web"])
+    sx, sy, sz = RELAY_SCREW
+    brk -= cyl_y(sx, sy - 5, sy + 5, sz, 2.2)
     p["relay_bracket"] = brk
     p["relay_body"] = body
     for n, (x, y) in RELAY_PINS.items():
-        p[f"relay_tab_{n}"] = box(x - 3.15, x + 3.15, y - 0.4, y + 0.4, 262.0, 273.5)
-    p["screws_relay"] = cyl_z(*RELAY_SCREW_XY, Z_DECK1 - 2.4, Z_DECK1, 3.8) + cyl_z(*RELAY_SCREW_XY, Z_DECK1, Z_DECK1 + 12.0, 1.95)     # M4 x 12
-    p["nut_relay"] = Pos(RELAY_SCREW_XY[0], RELAY_SCREW_XY[1], Z_D1 + 0.8) * extrude(RegularPolygon(7.0 / math.sqrt(3), 6), 4.0) - cyl_z(*RELAY_SCREW_XY, Z_D1, Z_D1 + 6, 2.0)   # M4 nyloc on the bracket (audit M7: joint had no nut)
+        p[f"relay_tab_{n}"] = (box(x - 0.4, x + 0.4, y - 3.15, y + 3.15, RELAY_T[2], RELAY_TAB_TOP) if n == "87"
+                               else box(x - 3.15, x + 3.15, y - 0.4, y + 0.4, RELAY_T[2], RELAY_TAB_TOP))      # 87 turned 90 deg (TE p.3)
+    yw = W / 2                                                    # wall outer face
+    p["screws_relay"] = cyl_y(sx, yw, yw + 2.4, sz, 3.8) + cyl_y(sx, yw - 12.0, yw, sz, 1.95)      # M4 x 12 button head from outside the +y wall
+    p["nut_relay"] = Pos(sx, sy - 0.5 - 2.5, sz) * Rot(90, 0, 0) * extrude(RegularPolygon(7.0 / math.sqrt(3), 6), 2.5, both=True) - cyl_y(sx, sy - 10, sy, sz, 2.0)   # M4 nyloc on the ear, inside
     return p
 
 # ---- BMS bridge + board envelope (pcb lane; connectors J1-J9, spec/interface.md §4) ----
