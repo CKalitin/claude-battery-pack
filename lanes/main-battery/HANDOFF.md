@@ -31,7 +31,7 @@
 - **CAD:** `cad/tower17.py`, `bay17.py`, `harness17.py`, `run_tower17.py`, `clearance_v17.py`, `assembly_v17.py`, `export_web17.py`.
 - **Checks:** `cad/checks/`.
 - **Skills:** `skills/mech-design`, `skills/mech-review`.
-- **Private:** `private/` (git-ignored, this machine only) has the unredacted vendor mail, order details, SCS quote CSV and Klauke STEP. This repo is PUBLIC.
+- **Private:** `private` (a link into `~/private-info/battery/main-battery`, the private repo CKalitin/private-info; git-ignored here) has the unredacted vendor mail, order details, SCS quote CSV and Klauke STEP. This repo is PUBLIC.
 - **Lane files:** STATUS here. `audit-queue.md` is old.
 
 ## Rules that bite
