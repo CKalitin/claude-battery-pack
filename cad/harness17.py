@@ -148,11 +148,11 @@ def spline_tube(pts, r):
 # exit directions: (from the start terminal, from the end terminal), both pointing away from the terminal; straight lead [mm]
 PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
 R2 = math.sqrt(0.5)
-DIRS = {"w_p1a": (NX, PZ, 6), "w_p1b": (PZ, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
+DIRS = {"w_p1a": (NX, PY, 6), "w_p1b": (PY, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
         "w_h2_bplus_a": (NY, NY, 4), "w_h2_load_a": (PX, NY, 4),
-        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (NY, NX, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PZ, 5), "w_h3_relay_85": (PY, PZ, 5),
-        "w_h5_acsense_a": (PY, PZ, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
-        "w_h6_fan": (PX, NX, 5), "w_h7_coax": (NX, PX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
+        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (NY, NX, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PY, 5), "w_h3_relay_85": (PY, PY, 5),
+        "w_h5_acsense_a": (PY, PY, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
+        "w_h6_fan": (PZ, NX, 5), "w_h7_coax": (NX, PX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
         "w_a3_pe_in": (NY, (0.811, 0.0, 0.585), 3), "w_a3_pe_out": (NY, NZ, 5), "w_a3_pe_lid": (NY, NY, 3),
         "w_pe_bf": ((S2, 0, -S2), F2_U, 2.0), "w_pe_la": ((-S2, 0, -S2), NZ, 3), "w_pe_lb": ((-S2, 0, -S2), NZ, 3)}
 
@@ -256,22 +256,20 @@ def build(solids=True):
     p["plug_cn500"] = box(100.0, 110.0, 54.0, 75.0, 288.0 + dz, 298.0 + dz)                       # JST VHR-6N (position ⚠️)
     p["plug_c13"] = box(t.CHG_X1, t.CHG_X1 + 36.0, 37.0, 63.0, 235.0, 257.0)            # L-com ACPWRC-C13LR right angle (depth 35.6-37.9)
     p["plug_led"] = box(t.XL0 - 12.9, t.XL0 - 3.0, -77.4, -68.6, 303.85, 318.0)
-    zr = t.RELAY_T[2]                                            # tab root; receptacles 6.3 straight, entered from above (MB-45 B)
-    for n, (x, y) in t.RELAY_PINS.items():
-        hx, hy = (3.25, 4.25) if n in t.RELAY_TAB_ALONG_A else (4.25, 3.25)
-        p[f"plug_relay_{n}"] = box(x - hx, x + hx, y - hy, y + hy, zr + 0.5, zr + 20.0) - box(x - hx + 1.05, x + hx - 1.05, y - hy + 1.05, y + hy - 1.05, zr, zr + 8.5)
+    for n, (x, yr, z) in t.RELAY_PINS.items():                  # relay on its side on deck 2 (19 Dec): tabs point +y; 6.3 straight receptacles pushed on along -y
+        hx, hz = (3.25, 4.25) if n in t.RELAY_TAB_ALONG_A else (4.25, 3.25)
+        p[f"plug_relay_{n}"] = box(x - hx, x + hx, yr + 0.5, yr + 20.0, z - hz, z + hz) - box(x - hx + 1.05, x + hx - 1.05, yr, yr + 8.5, z - hz + 1.05, z + hz - 1.05)
 
     # ------------------------------------------------ DC power (10 AWG fine strand, r 2.9)
     R10 = 2.9
     dz = t.Z_D2 - 276.3002                                       # deck-2 devices: positions were read at z_d2 276.3
     vp, vn = t.CHG_VPOS, t.CHG_VNEG
-    x30, y30 = t.RELAY_PINS["30"]; x87, y87 = t.RELAY_PINS["87"]; zp = t.RELAY_T[2] + 20.0      # receptacle tops
-    pts = [vp, (vp[0] - 5.0, 41.0, 246.0), (-126.0, 46.0, 262.0), (-126.0, 48.0, 280.0), (-128.0, 52.0, 298.0), (-132.0, 58.0, 308.0), (-137.0, 64.0, 314.0),
-           (x30 - 0.6, y30 - 0.6, 312.0), (x30, y30, 304.0), (x30, y30, zp)]       # up the gap between the relay and the charger (x -130..-122), over to pin 30 and down
-           # onto it from z 314 (19 Dec: turning down from z 308 gave R 4.9 = 0.8 x OD; centre y <= 69.9 keeps it under the lid lip, y >= 72.8 at z >= 302)
+    (x30, y30, z30), (x87, y87, z87) = t.RELAY_PINS["30"], t.RELAY_PINS["87"]; yb = y30 + 20.0          # receptacle back ends (wires leave +y)
+    pts = [vp, (vp[0] - 5.0, 41.0, 246.0), (-126.0, 48.0, 256.0), (-128.0, 60.0, 266.0), (-131.0, 68.0, 277.0), (-132.0, 66.0, z30 - 0.5),
+           (x30, yb + 4.0, z30), (x30, yb, z30)]       # up the gap between deck 2's +y edge and the wall (y 44-79), then -y into pin 30's receptacle
     rec("P1a", "charger TB V+ -> relay pin 30", wire("w_p1a", pts, R10))
-    pts = [(x87, y87, zp), (x87, y87 - 0.3, 302.0), (-142.0, 46.0, 306.0), (-137.0, 30.0, 303.0), (-131.0, 4.0, 301.0),
-           (-128.0, -14.0, 296.0), (-116.0, -24.5, 289.5), (-98.0, -26.4, 286.4), (0.0, -26.4, 286.2), (10.0, -28.0, 285.0), topP1b]
+    pts = [(x87, yb, z87), (x87, yb + 5.0, z87 - 1.0), (-129.0, 67.0, 296.0), (-118.0, 63.0, 291.0), (-113.0, 40.0, 297.0), (-112.0, 10.0, 300.0),
+           (-110.0, -14.0, 298.0), (-104.0, -24.0, 290.0), (-98.0, -26.4, 286.4), (0.0, -26.4, 286.2), (10.0, -28.0, 285.0), topP1b]      # P1b passes over the inverter DC plugs (top z 294), clear of the relay (x <= -119)
     rec("P1b", "relay pin 87 -> 2151 charger stud", wire("w_p1b", pts, R10))
     pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -33.0, 285.0), (-112.0, -37.0, 304.0), (-92.0, -40.0, 308.0), (topP2[0], topP2[1], 299.0), topP2]
     rec("P2", "charger TB V- -> shunt node B", wire("w_p2", pts, R10))
@@ -315,13 +313,12 @@ def build(solids=True):
     pts = [(b.CT[0] + 29.95 * 0.7071, b.CT[1] - 29.95 * 0.7071, Z_P1 + 5.0), (145.0, -75.5, 264.0), (144.0, -76.5, 292.0), (136.0, -76.5, 314.0), (116.0, -74.5, 326.0), (98.0, -72.0, 327.0), (60.0, -71.0, 325.0), (28.0, -60.0, 328.0), (18.0, -46.0, 330.0), j4]
     rec("H3", "GV14 flying leads (38 cm) -> J4", wire("w_h3_coil", pts, rb(2, "20")), note="GV14 lead 380 mm: not cut")
     j6 = J["j6"]
-    zp = t.RELAY_T[2] + 20.0
     for n, dx in (("86", -4.2), ("85", 0.0)):
-        xp, yp = t.RELAY_PINS[n]
-        pts = [(j6[0] + dx, j6[1], j6[2]), (-88.0, 63.0, 320.6), (-115.0, 66.0, 318.0), (xp, yp + 1.0, 312.0), (xp, yp, 303.0), (xp, yp, zp)]
+        xp, yp, zq = t.RELAY_PINS[n]; yq = yp + 20.0
+        pts = [(j6[0] + dx, j6[1], j6[2]), (-88.0, 63.0, 320.6), (-112.0, 66.0, 314.0), (xp, yq + 9.0, zq + 7.0), (xp, yq + 4.0, zq), (xp, yq, zq)]
         rec("H3", f"J6 -> relay pin {n}", wire(f"w_h3_relay_{n}", pts, rb(1, "22")))
     # H5: relay pin 30 is pack + whenever the relay is closed -> fused at the source (W3), 1 A ATM in an ATM-FHID (2026-11-29)
-    a = [(j6[0] + 4.2, j6[1], j6[2]), (j6[0] + 4.0, 66.0, 321.0), (-78.0, 72.0, 319.5), (-110.0, 72.0, 318.0), (-118.0, 70.0, 314.0), (x30 + 2.0, y30 + 0.2, 304.0), (x30 + 2.0, y30, zp)]
+    a = [(j6[0] + 4.2, j6[1], j6[2]), (j6[0] + 4.0, 66.0, 321.0), (-78.0, 72.0, 319.5), (-110.0, 69.0, 314.0), (-120.0, 66.0, 304.0), (x30 + 2.0, yb + 9.0, z30 + 6.0), (x30 + 2.0, yb + 4.0, z30 + 0.2), (x30 + 2.0, yb, z30 + 0.2)]
     rec("H5", "J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF)", wire("w_h5_acsense_a", a, rb(1, "18")))
     j7 = J["j7"]
     pts = [j7, (j7[0] - 2.0, 62.0, 321.0), (-87.0, 60.0, 316.0), (-100.0, 50.0, 308.0), (-101.0, 48.75, 292.0), (-94.0, 48.75, 292.0 + dz)]
@@ -335,7 +332,7 @@ def build(solids=True):
     rec("H4", "J5 -> LED board header", wire("w_h4_led", pts, rb(3, "22")))
 
     # ------------------------------------------------ H6 fan -> CN100, H7 antenna
-    pts = [(t.FAN_X0 + t.FAN40[1], 30.0, 306.0), (-128.0, 30.0, 300.0), (-108.0, 32.0, 294.0), (-94.0, 32.0, 292.0 + dz)]
+    pts = [(t.FAN_X0 + t.FAN40[1], 30.0, 306.0), (-147.5, 30.0, 309.0), (-142.0, 30.0, 311.0), (-122.0, 32.0, 311.0), (-108.0, 32.0, 296.0), (-94.0, 32.0, 292.0 + dz)]      # over the charger relay (top z 306.2, MB-48)
     rec("H6", "80 mm fan -> inverter CN100", wire("w_h6_fan", pts, rb(2, "26")), note="fan's own leads (length unread ⚠️)")
     # H7 (MB-34, 2026-12-04): TE Linx CSI-RGFB-300-UFFR, U.FL -> RP-SMA bulkhead on the rear plate (tower17.ant_parts), 1.13 mm coax, 300 ± 4.5
     # from the U.FL plug to the bulkhead hex. Route: off the U.FL toward -x over the module shield, under the lid (z 334.8, y 14.5: between

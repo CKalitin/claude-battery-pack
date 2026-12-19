@@ -225,3 +225,5 @@ Nothing active. Every main-battery order was made ready by Chris's 22:00 4 Dec d
   - Then run_tower17, clearance_v17, assembly_v17, flats17 (wall hole), and tell pcb rev Y lengths.
   - Scratchpad tools: /tmp/claude-1001/s/865490562701/scratchpad/candB*.py and occB.npz. These scans clip at the grid edge (X0 -166), so T_x < -152.8 is not checked.
 - 19 Dec: MB-45 B modelled b0bb1862 (relay T (-141,68.45,273.9) tabs up, ear on +y wall M4 outside+nyloc, step 2c in assembly; charger -122). Checks all PASS, SCS 1904. Render versions/v17-option-d/renders/relay/relay_b_side.png (cad/render_relay_b.py). Open: footprint exemption SIDE_WALL in clearance_v17 (relay 2.4 mm past y 79) needs Chris; review subagent running; then pcb rev Y (P1a 117, P1b 245, H5 98, coils 90/108 routed).
+
+- PCB-36 (pcb, antenna): if Chris picks D, main-battery adds a 59.3 mm rear-plate slot (8 grid holes joined in one row near the old jack node) and deletes the Ø8.3 hole, the Keystone 7687 washers, the bulkhead and the whip; pcb sends the antenna part and its keep-outs. Spacer questioned (best part is no part).

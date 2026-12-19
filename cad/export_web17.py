@@ -118,9 +118,7 @@ part("relay_bracket", "charger", "structure", "Charger relay bracket", None)
 part(["relay_tab_30", "relay_tab_85", "relay_tab_86", "relay_tab_87"], "charger", "current", "Relay 6.3 mm tab", None)
 for k in ("30", "85", "86", "87"):
     P[f"relay_tab_{k}"] = ("charger", "current", f"Relay tab {k} (6.3 mm)", None)
-part("spacer_relay", "charger", "plastic", "Relay nylon spacer (OD 8)")
-part("nut_relay", "fasteners", "fastener", "Nylon M4 wing nut (relay; envelope ⚠️)")
-part("screws_relay", "fasteners", "fastener", "Nylon M4 x 16 pan head (relay, from outside the +y wall)")
+part("screws_relay", "fasteners", "fastener", "Nylon M4 through the relay ear and deck 2 into the (-132, -6) post")
 
 part("inverter_nts400p", "inverter", "device", "Inverter, MEAN WELL NTS-400P-112", "400 W, 120 V AC inverter flat on deck 2; DC in on the Anderson PP45 pair, AC out to the lid outlet.")
 part("fan_8015", "inverter", "device", "80 mm fan, SameSky CFM-8015CF-130-301", "12 V intake fan centred on the rear plate, run from the inverter's CN100 header (C09).")
@@ -253,7 +251,7 @@ SA = {
     "relay_tab": "Flat 6.3 x 0.8 tab, 8 mm (TE minimum); the side of pins 86 / 85 is not fixed by the drawing ⚠️",
     "spacer_relay": "Plain nylon tube OD 8 x 7 (MPN not chosen ⚠️)",
     "nut_relay": "Envelope of a nylon M4 wing nut (hub 9 x 10, wings 20) ⚠️",
-    "screws_relay": "Plain cylinders (nylon M4 x 16 pan head)",
+    "screws_relay": "Plain cylinders (nylon M4 pan head)",
     "term_chg_tb": "Box marking the charger's DC screw terminals; positions unread ⚠️",
     "term_chg_c14": "Box marking the charger's C14 inlet; position ⚠️",
     "chg_pads": "Dome bumpers drawn as flat cylinders (McMaster 95495K65, 7.9 x 1.98)",
@@ -378,7 +376,7 @@ REAL = {
     "screws_lid": (SS, HW + " S4, S5: ISO 7380 A2", False),
     "screws_panelmount": (SS, HW + " S6: ISO 7380 A2", False),
     "screws_panel": (SS, HW + " S15, D12: DIN 6796 18-8, DIN 985 A2", False),
-    "screws_relay": (NYLON, "tower17.py: nylon M4 x 16 pan head", False),
+    "screws_relay": (NYLON, "tower17.py: nylon M4 pan head (deck-2 post screw)", False),
     "nut_relay": (NYLON, "tower17.py: nylon M4 wing nut", False),
     "spacer_relay": (NYLON, "tower17.py: nylon spacer", False),
     "bolt_nodeA": (ZINC, HW + " J1: DIN 6921 class 8.8 zinc", False),
@@ -1039,3 +1037,4 @@ def render_check(meshes, man, image):
 
 if __name__ == "__main__":
     main()
+

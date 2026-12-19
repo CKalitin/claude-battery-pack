@@ -338,8 +338,6 @@ def body_half(side):
             b -= slot_z(x0, x1, y, ZS - 1, Z_FLOOR + 1, 2.25)
     for x in LID_SCREW_X:
         b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), LID_SCREW_Z, 4.30 / 2)
-    if side > 0:                                                      # charger-relay ear screw (MB-45 B)
-        b -= cyl_y(RELAY_SCREW[0], W / 2 + 1, W / 2 - T - 1, RELAY_SCREW[2], 4.40 / 2)
     for (s_, x, z) in BOND_BODY.values():                                    # PE bond clinch nuts (S-M3-0)
         if s_ == side:
             b -= cyl_y(x, side * (W / 2 + 1), side * (W / 2 - T - 1), z, S_M3_H / 2)
@@ -994,19 +992,22 @@ INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1)
 # charger relay TE V23134-B1052-C642 standing upright, tabs up, bracket ear on a 7 mm nylon spacer on the +y wall (MB-45 B, 2026-12-19).
 # Relay frame (TE Power Relay F4, Rev 0217 p.3): a = across, negative toward the bracket ear; b = across; c = tab axis (0 at the tab face).
 # Cover code 1 of B1052 = "Bracket at terminal 30 ISO" (p.5 ordering key): the ear is on pin 30's side. The ear is metal and pin 30 sits ~4.4 mm from it,
-# so the ear must not touch chassis: nylon M4 screw, nylon spacer, nylon nut (review MB-45 B, 2026-12-19). The spacer also brings pin 30 out from under the lid lip.
-RELAY_SPACER = 7.0                                               # nylon unthreaded spacer, M4 clearance, OD 8 ⚠️ MPN in docs/harnesses.md
-RELAY_T = (-143.0, (W / 2 - T) - RELAY_SPACER - 16.95, 276.9)    # y 61.45; ear end 8.4 above deck 1: room for fingers on the wing nut
+# Placement (Chris, 19 Dec, MB-45/MB-48: "Can't you just put it down on the bottom surface?"): the relay LIES ON ITS SIDE on deck 2 (G10), ear flat on the
+# deck, tabs toward +y over the open area above deck 1 (deck 2 ends at y 44 there). The ear hole sits over the deck-2 post at RELAY_POST, so that post's
+# nylon M4 (1 mm longer) clamps the ear: no wall hole, spacer, wing nut or extra screw. The ear touches only G10 and nylon, so it needs no isolation.
+# Frame: a = +z (ear at the bottom), b = +x, c = +y. Pin 30 is the low pin (z ~284.8), 87 the high one.
+RELAY_POST = (-132.0, -6.0)
+RELAY_T = (RELAY_POST[0], RELAY_POST[1] + 40.9, Z_D2 + 16.95)      # ear hole (a -16.45, b 0, c -40.9) over the post; ear underside on deck 2
 RELAY_ENV = {"body": ((-12.95, 12.95), (-12.95, 12.95), (-24.9, 0.0)), "ear": ((-16.95, -15.95), (-7.5, 7.5), (-46.9, -12.9)),
              "web": ((-15.95, -12.95), (-7.5, 7.5), (-24.9, -12.9))}            # ⚠️ envelope from p.3, not a full model
 def relay_w(a, b, c):
-    """relay frame -> world: a = -y, b = +x, c = +z"""
-    return (RELAY_T[0] + b, RELAY_T[1] - a, RELAY_T[2] + c)
-RELAY_SCREW = relay_w(-16.45, 0.0, -40.9)                       # ear hole (p.3: 6 from the ear end): nylon M4 along y through the +y wall
-RELAY = (RELAY_T[0] - 12.95, RELAY_T[0] + 12.95, RELAY_T[1] - 12.95, RELAY_T[1] + 12.95)
+    """relay frame -> world: a = +z, b = +x, c = +y"""
+    return (RELAY_T[0] + b, RELAY_T[1] + c, RELAY_T[2] + a)
+RELAY_SCREW = relay_w(-16.45, 0.0, -40.9)                       # ear hole (p.3: 6 from the ear end) over RELAY_POST
+RELAY = (RELAY_T[0] - 12.95, RELAY_T[0] + 12.95, RELAY_T[1] - 24.9, RELAY_T[1])
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (86.0, -25.0)]
 D2_X0 = -148.5                                                   # deck 2 rear edge (was -156): clear of the 80 mm fan
-D2_POST_XY = [(-132.0, -6.0), (-143.0, 16.0), (95.9, -26.0), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above; (-143, 16) was y 28 until 19 Dec: the hand reaching the MB-45 relay wing nut rises there
+D2_POST_XY = [(-132.0, -6.0), (-143.0, 28.0), (-37.0, -28.0), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above; 19 Dec (Chris, MB-48): the +x post moved from (95.9, -26) (2.3 mm from the GV14, on a tab sticking out of deck 2) to the shelf at (-37, -28), midway between two cell-stud rows: no tab, no contactor nearby; (-132, -6) also clamps the charger-relay ear (screws_relay); (-143, 28) sits under the relay body, driven before the relay goes on
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
@@ -1042,7 +1043,7 @@ def tie_holes():
     return [(x, y) for x in TIE_X for y in (-23.0, -30.2)]                  # Ø3.8: the 2.5 mm strap clears the hole wall at its corners (2026-12-02)
 
 def deck2_outline():
-    return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (91.0, -21.5), (91.0, -30.0), (100.4, -30.0), (103.8, -24.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (CHG_X0 + 1.5, FY),
+    return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (106.9, -21.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (CHG_X0 + 1.5, FY),
             (CHG_X0 + 1.5, 44.0), (D2_X0, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():
@@ -1065,7 +1066,7 @@ def d2_screws_bottom():
     return Compound([cyl_z(x, y, Z_DECK1 - 2.4, Z_DECK1, 3.8) + cyl_z(x, y, Z_DECK1, Z_D1 + 8.0, 1.95) for (x, y) in D2_POST_XY])
 
 def d2_screws_top():
-    return Compound([cyl_z(x, y, Z_D2, Z_D2 + 2.4, 3.8) + cyl_z(x, y, Z_D2 - 10.0, Z_D2, 1.95) for (x, y) in D2_POST_XY])
+    return Compound([cyl_z(x, y, Z_D2, Z_D2 + 2.4, 3.8) + cyl_z(x, y, Z_D2 - 10.0, Z_D2, 1.95) for (x, y) in D2_POST_XY if (x, y) != RELAY_POST])
 
 def deck1_screws():
     return Compound([cyl_z(x, y, Z_D1, Z_D1 + 2.2, 3.8) + cyl_z(x, y, Z_DECK1 - 8, Z_D1, 1.95) for (x, y) in [(x, y) for x in ep_x for y in so_ys(x)] + MID_SO])
@@ -1141,8 +1142,8 @@ def fan_screws():
 # Tab wide axis: 30 and 86 along a, 87 and 85 along b. ⚠️ the b sign (86 toward +x) is not fixed by the drawing (bottom view may be mirrored).
 RELAY_PIN_AB = {"30": (-8.45, 0.0), "87": (9.45, 0.0), "86": (4.95, 8.45), "85": (-4.55, -8.45)}
 RELAY_TAB_ALONG_A = ("30", "86")
-RELAY_PINS = {n: relay_w(a, b, 0.0)[:2] for n, (a, b) in RELAY_PIN_AB.items()}
-RELAY_TAB_TOP = RELAY_T[2] + 8.0                                 # 6.3 QC tab: 8 MIN (p.3)
+RELAY_PINS = {n: relay_w(a, b, 0.0) for n, (a, b) in RELAY_PIN_AB.items()}      # (x, tab root y, z); tabs point +y
+RELAY_TAB_L = 8.0                                                 # 6.3 QC tab: 8 MIN (p.3)
 def relay():
     p = {}
     def bx(r):
@@ -1152,16 +1153,14 @@ def relay():
     body = bx(RELAY_ENV["body"])
     brk = bx(RELAY_ENV["ear"]) + bx(RELAY_ENV["web"])
     sx, sy, sz = RELAY_SCREW
-    brk -= cyl_y(sx, sy - 5, sy + 5, sz, 2.2)
+    brk -= cyl_z(sx, sy, sz - 5, sz + 5, 2.2)
     p["relay_bracket"] = brk
     p["relay_body"] = body
-    for n, (x, y) in RELAY_PINS.items():
-        p[f"relay_tab_{n}"] = (box(x - 0.4, x + 0.4, y - 3.15, y + 3.15, RELAY_T[2], RELAY_TAB_TOP) if n in RELAY_TAB_ALONG_A
-                               else box(x - 3.15, x + 3.15, y - 0.4, y + 0.4, RELAY_T[2], RELAY_TAB_TOP))
-    yw, ye = W / 2, sy - 0.5                                       # wall outer face; ear inner face
-    p["spacer_relay"] = cyl_y(sx, ye + 1.0, W / 2 - T, sz, 4.0) - cyl_y(sx, ye, W / 2, sz, 2.2)      # nylon spacer OD 8 x 7, between the ear and the wall
-    p["screws_relay"] = cyl_y(sx, yw, yw + 2.7, sz, 3.5) + cyl_y(sx, yw - 16.0, yw, sz, 1.95)      # nylon M4 x 16 pan head from outside the +y wall
-    p["nut_relay"] = (cyl_y(sx, ye - 10.0, ye, sz, 4.5) + box(sx - 10.0, sx + 10.0, ye - 7.0, ye - 4.0, sz - 4.5, sz + 4.5)) - cyl_y(sx, ye - 11, ye + 1, sz, 2.0)   # nylon M4 wing nut ⚠️ envelope (hub Ø9 x 10, wings 20): finger-tight, no tool
+    for n, (x, y, z) in RELAY_PINS.items():
+        p[f"relay_tab_{n}"] = (box(x - 0.4, x + 0.4, y, y + RELAY_TAB_L, z - 3.15, z + 3.15) if n in RELAY_TAB_ALONG_A
+                               else box(x - 3.15, x + 3.15, y, y + RELAY_TAB_L, z - 0.4, z + 0.4))
+    ze = Z_D2 + 1.0                                                # ear top
+    p["screws_relay"] = cyl_z(sx, sy, ze, ze + 2.4, 3.8) + cyl_z(sx, sy, Z_D2 - 10.0, ze, 1.95)   # the deck-2 post's nylon M4, 1 mm longer: clamps ear + deck 2
     return p
 
 # ---- BMS bridge + board envelope (pcb lane; connectors J1-J9, spec/interface.md §4) ----
