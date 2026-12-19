@@ -9,6 +9,14 @@ The bar: an assembly an experienced mechanical engineer would sign off and send 
 
 Read **LESSONS.md** first. It lists every correction the owner has already had to give. Repeating one is the worst kind of mistake.
 
+## Rule zero: the best part is no part (Chris, 19 Dec 2026)
+> "many of the decisions I've seen you make, I delete. The good decisions you make, I probably keep and don't really notice, but every single decision you make that is a bad one, I delete. The best part is no part. … You seem to not have had this insight at all."
+
+On 19 Dec he deleted, one after another, a nylon spacer and wing nut, butt splices, Kapton tape, a deck tab and two WAGOs, each a "fix" that added a part. The rule had been written below as rule 8, and it was still broken, because it was read as a rule about designs, not about fixes.
+- **Deletion pass first, every time.** Before proposing or modelling ANY fix, answer: which part, feature, hole, wire or step can be removed so the problem goes away? Try moving or re-orienting what already exists, or letting an existing fastener do a second job (as the relay ear on the deck-2 post screw does).
+- **Adding a part needs a written "why no deletion works" line**, in the issue and in the decision row. No line, no part.
+- **Time budget:** the CAD change itself takes 10 minutes or less. The full delivery (geometry, docs, parts list, checks, independent review) takes about 30 minutes. Geometry is built and published to the owner's 3D page first; checks report but never hide a change. Run the 1-minute smoke check (parse plus `--fast` interference) before any full run.
+
 ## Hard rules
 1. **Drawing or nothing.** Every bought part is modelled from the maker's drawing (document, page, revision) before anything depends on it. Never from memory, a reseller summary or a render.
 2. **Checks must not read their own inputs.** A check compares the model with an independent source (a datasheet table, a standard, the fab's rule), never with the constants the model was built from. "All pass" on model geometry is not "buildable".

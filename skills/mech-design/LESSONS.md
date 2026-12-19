@@ -163,3 +163,10 @@ Sources: `docs/requests.md`, `docs/owner-requirements.md`, `docs/chris-taste.md`
 50. **2026-12-03, lid review 1 (found by reviewer) / D44** — the lid's earth path relied on SCS capping hardware before coat, and D44 still carries "⚠️ star washer through powder coat". Coat is an insulator; a mains-safety bond can't depend on a washer biting through it.
     - Rule: every PE bond on bare metal (masked area or capped PEM), path traced lug → every metal panel, bench bond test before mains.
     - Check: mech-design hard rule 15, `references/fab-rules.md` "Earth through coat", `references/checks.md` item 9; mech-review §Fab and §Clearance, earth.
+
+## 19 Dec 2026: three hours of CAD work, nothing visible (Chris: "It looks like you've been spinning")
+- The 3D page was gated on a CLEAN full build, and each 25 min full run surfaced one small failure (a syntax slip, a register row, a 0.8 mm fan-lead graze), so four serial runs published nothing. Rule: publish every build; checks report, they never gate visibility.
+- Run the 1 min smoke check (parse + `run_tower17.py --fast`) before every full run; a syntax slip cost a whole run.
+- Fixes reached for a new part each time (nylon spacer and wing nut, butt splices, Kapton tape); Chris deleted each. Rule: before proposing any fix, first ask which part can be deleted.
+- Helper briefs bundled geometry, docs, checks and review into one delivery in a worktree, so nothing landed for hours. Rule: helpers land the geometry change first (merged, built, published), docs and review after.
+- Too many threads at once (viewer, five review points, two helpers, issue writing). Rule: take one change end to end to the published model before starting the next.

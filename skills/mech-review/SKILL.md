@@ -30,6 +30,7 @@ The agent that did the work is never the one that says it is good enough. The ow
 - **Datasheets:** download the maker's PDF (not a reseller page) and cite page/rev; `pdftotext -layout` helps.
 
 ## What to check
+- **Gate 0, the best part is no part (Chris, 19 Dec 2026):** list every part, hole, wire and step the change ADDS. For each, look for a "why no deletion works" line and try to delete it yourself: move or re-orient an existing part, or give an existing fastener a second job. A part added without that line, or one you can delete, is a MAJOR finding. The owner deletes these himself if the review doesn't.
 `references/checklist.md`, by area: Fab (sheet, copper, G10, coat, earth through coat), Bought parts, Clearance, earth and envelope, Fits and tolerances, Fasteners and joints, Structure and thermal, Assembly and service, Wiring and plugs, Checks and run log, Cost and BOM, Look and elegance (owner taste), Docs consistency, Decision readiness.
 
 ## How reviews go wrong
