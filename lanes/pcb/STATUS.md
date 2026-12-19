@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: none active (lane wrapped up for the battery switch, ops step 2)
-Blockers: Chris: pick the Wi-Fi antenna on PCB-36; NextPCB: release flex order ASA14; PCBWay and NextPCB: rev X cable prices (PCB-30); Zep: sponsorship reply
+Blockers: Chris: OK to send the C16 follow-ups on PCB-30; NextPCB: release flex order ASA14; PCBWay and NextPCB: rev X cable prices (PCB-30); Zep: sponsorship reply
 Next step: on Chris's Send for PCB-30, send taylor6 + gretchen25 (sources/pcb-work/tmp-drafts) with C16 rev Y (+ rev Y Excel for Taylor); C12/C14 when main-battery sends 41R8 lengths, then rewrite the home-build buy list once (WAGO, JN418, 14 AWG solid, 41R8 and K05 go; Q2-F3X-1/4 and PN10-56R-D added); relay fix C05/C10/C11
 
 Last result: PCB-36 decided (stub, Abracon PRO-EX-348; main-battery to model). Cables rev Y: 41R8 out, C12 330 / C14 200 on PN10-56R-D (HOLD for bend pass), C11 340; checks 16/16

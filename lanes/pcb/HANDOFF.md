@@ -10,7 +10,7 @@
   - Vendors build C02, C04, C06–C09 and C16; Chris builds the rest (MB-44).
 - **PCB-30:** rev X sent to PCBWay (Taylor) and NextPCB (Gretchen) 19 Dec; waiting on their prices.
   - Follow-up drafts for C16 rev Y: `sources/pcb-work/tmp-drafts/taylor6.txt` (attach C16 rev Y and `sources/pcb-work/pcbway-quotes/harness-1218/W703793A-wire-assembly-quotation-revY.xlsx`), `gretchen25.txt` (attach C16 rev Y).
-  - Opus review: FAIL then all fixes applied (Excel I10 remark, wording, sheet length note, quote README). Next: post on PCB-30 as a send question.
+  - Opus review: FAIL then all fixes applied (Excel I10 remark, wording, sheet length note, quote README). Asked on PCB-30 (19 Dec); send word for word only on his OK.
 - **PCB-36 (decided: A):** Wi-Fi antenna. Recommended: A, Abracon PRO-EX-348 28 mm stub on today's RP-SMA bulkhead.
   - D (hidden slot) is blocked: its 93.5 mm built-in cable can't reach the U.FL, which is on the in-production BMS.
   - Drafts and figures: `sources/antenna/` (copy of /home/claude/issues-drafts/ant/).
@@ -18,7 +18,7 @@
 
 ## Next steps
 1. When PCBWay and NextPCB prices arrive, post them on PCB-30 and MB-44, then redo the Liam sponsorship draft.
-2. When main-battery sends the 41R8 design-out lengths for C12 and C14 (PN10-56R-D on node B), run make_sheets, then rewrite `reports/home-build-buy-list.md` once.
+2. C12 (330) and C14 (200) are on the sheets but on HOLD: when main-battery sends the final routes after its bend pass, update make_sheets (C11 has 0.1 mm margin), then rewrite `reports/home-build-buy-list.md` once.
    - Remove WAGO, JN418, 14 AWG solid, 41R8 and K05.
    - Add Q2-F3X-1/4 and PN10-56R-D.
 3. Relay fix on C05, C10 and C11 (rev Y open item).
