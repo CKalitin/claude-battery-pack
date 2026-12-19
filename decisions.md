@@ -1,5 +1,5 @@
 # Decisions: Chris's requests and decisions that still matter
-Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger, `docs/requests.md`, is retired: its rows that still matter are below, and the rest are done or superseded.
+Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
 ## 2026-12-19
 - **Wi-Fi antenna: the stub** (PCB-36, relayed by pcb): "Okay, let's do the stub".
@@ -47,7 +47,7 @@ Newest first. Each entry gives the date, his words, and what was done. Ellipses 
 - **Maker installation rules** (via pcb and ops, 6 Dec): every bought part gets cited rows for the maker's installation rules (torque, bend radii, cutouts, keep-outs, crimp and mating), checked at every gate.
   - Lives in `docs/maker-rules.md`, checked by `cad/makers17.py`.
 - **Inverter** (MB-6, 4 Dec): "Decision: Buy now."
-  - NTS-400P-112 ordered by Chris at TRC (#WEB54563, USD 143.69).
+  - NTS-400P-112 ordered by Chris at TRC; delivered about 12 Dec.
 - **Mech skills** (4 Dec): main-battery writes a mech-design and mech-review skill pair. Done: `skills/mech-design`, `skills/mech-review`.
 - **Fuse choice recorded** (MB-29, 4 Dec): "Why'd we choose those? … Is this answer recorded somewhere?" Done: `docs/fuses.md`.
 - **Lid inlet** (MB-23, 3 Dec): "Decision: A. The part is 3 dollars? Yea option a." Schurter 6100-3 inlet, mounted from inside.

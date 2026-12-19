@@ -8,3 +8,6 @@ outbox/
 
 # vendor quotes, invoices and drafts stay out of this public repo
 lanes/pcb/sources/pcb-work/
+
+# vendor mail, quotes, order details and makers files (public repo): stay on this machine
+private/

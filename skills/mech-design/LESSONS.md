@@ -3,7 +3,7 @@
 Every correction the owner (Chris) has made on mechanical work, and the review findings that showed the same class of mistake. Read at the start of every session; the mech-review checklist is built from it. **Add a row in the same turn as any correction**, and fix the check that missed it, not only the part.
 
 Format: **date, where** — his words (verbatim) — what went wrong — the rule — where the check lives now.
-Sources: `docs/requests.md`, `docs/owner-requirements.md`, `docs/chris-taste.md`, `docs/v16-decisions.md`, `docs/v14-design-review.md`, `~/.claude/CLAUDE.md`, issues MB-1…MB-25, `docs/reviews/`. "No verbatim kept" means the rule is on record but his exact words were not saved.
+Sources: `decisions.md`, `docs/owner-requirements.md`, `docs/chris-taste.md`, `docs/v16-decisions.md`, `docs/v14-design-review.md`, `~/.claude/CLAUDE.md`, issues MB-1…MB-25, `docs/reviews/`. "No verbatim kept" means the rule is on record but his exact words were not saved.
 
 ## A. Manufacturability and review (the owner must never be the one who catches it)
 
@@ -154,7 +154,7 @@ Sources: `docs/requests.md`, `docs/owner-requirements.md`, `docs/chris-taste.md`
 47. **2026-12-02 22:15, MB-17** — "Now, do a review of all your other work to see if you’ve done any other careless mistakes. Spin up a subagent, not you, obv we can’t judge our own work, to do this."
     - Rule: when the owner catches one error, a fresh reviewer audits **all** open work, not only the same class (that is 3's rule, and it isn't enough).
     - Check: mech-design hard rule 17; mech-review briefs "Audit of all open work", checklist §Docs consistency.
-48. **2026-12-01, chat (docs/requests.md row)** — "How do you know the battery module itself will be constrained well to the casing? … is it that tight a fit (bad)?"
+48. **2026-12-01, chat (request ledger, retired)** — "How do you know the battery module itself will be constrained well to the casing? … is it that tight a fit (bad)?"
     - Rule: every mating pair has a stated fit and a worst-case clearance from the tolerance stack; a hold that relies on a tight fit at nominal is a defect.
     - Check: mech-design hard rule 16, `references/layout.md` item 4, `references/fasteners.md` item 4; mech-review §Fits and tolerances.
 49. **2026-12-01 (relayed by pcb)** — "2 weeks is super expensive, I want the battery complete in 3. Reevaluate."; **MB-6** — "If not definitive date, we don't buy from there".

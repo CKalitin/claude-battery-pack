@@ -36,7 +36,7 @@ Positive controls on record: run_summary flags the old deck-2 web FAIL; bendchec
 | Unfused tap runs | ≤ 178 mm (W3) | ABYC E-11 via secondary sources ⚠️ |
 | Shock | 5 g forward/vertical | UBC Solar via Formula Student 2026 v1.1 8.4.B (MB-11) |
 | Fab cap | SendCutSend < $2,000 USD incl. shipping/tax to Canada; owner may accept ~$100–200 over (MB-22) | sponsorship |
-| Need-by | battery complete ≈ 22 Dec 2026 ("I want the battery complete in 3", 2026-12-01) | docs/requests.md, docs/schedule.md |
+| Need-by | battery complete ≈ 22 Dec 2026 ("I want the battery complete in 3", 2026-12-01) | decisions.md, docs/schedule.md |
 | Open loads/heat | inverter at 400 W unproven (docs/cooling.md); end-plate stress at 30 kN not modelled; friction coefficient 0.2 unmeasured | CLAUDE.md open items |
 
-Docs: `docs/owner-requirements.md`, `docs/chris-taste.md` (reviewer taste), `docs/v16-decisions.md` (decision table + SCS limits), `docs/requests.md`, `docs/reviews/` (every review pass), `versions/v17-option-d/README.md` (assembly order).
+Docs: `docs/owner-requirements.md`, `docs/chris-taste.md` (reviewer taste), `docs/v16-decisions.md` (decision table + SCS limits), `decisions.md`, `docs/reviews/` (every review pass), `versions/v17-option-d/README.md` (assembly order).

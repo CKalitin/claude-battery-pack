@@ -33,7 +33,7 @@ Written 2026-12-05 for Chris's question on MB-29 ("Why'd we choose those? small 
 - **v14 branches:** first ATO on the PCB (M1), then MRBF on the load bus (inverter 50 A, charger 30 A), since MRBF is rated 10 kA at 14 V and the branch side was argued at the lower voltage.
 - **v15–v16 (4S2P, 12.8 V nominal, ≤ 14.6 V): MRBF main.** Dropping to 4S brought the pack voltage inside MRBF's 14 V rating. The "500 A DC out" was re-asked (power-train.md): at ≤ 215 A total, an MRBF 250 A main, 1/0 cable and one Anderson SB175 cover it, and the Class T + EV200 + risers stack went away.
 - **C1 power module (v16):** main MRBF 250 in a Blue Sea 5191 on the + riser flange; 50 A and 30 A in a Blue Sea 2151 dual block on the load bar. Real block geometry modelled (contactor-mounting.md §11).
-- **2026-11-30 sponsorship (OptiFuse):** no OptiFuse part drops in; their Class T F3T-250A + BLT3-400 is "slightly larger than your available space" and the block "considerably larger" (fuse-optifuse.md). Kept MRBF, bought retail.
+- **2026-11-30 sponsorship (OptiFuse):** no OptiFuse part drops in; their Class T F3T-250A + BLT3-400 and its block are both larger than the bay allows (fuse-optifuse.md). Kept MRBF, bought retail.
 - **2026-12-04:** spares ordered (MB-29, Fisheries Supply #5220088).
 
 ## 4. Sources

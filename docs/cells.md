@@ -98,7 +98,7 @@ Blaine is in the lower 48, so every US reseller's domestic ground service applie
 
 **Result:** no reseller has 8 in stock and ready to ship today. Fastest realistic options: Docan's Houston stock (quote for 8, about 1 week door to door), or Full Battery's 3 now plus 5 from fresh production (≈ 60 days; buying all 8 as one matched batch is better).
 
-**Full Battery quote request sent 2026-11-29** (info@fullbattery.com, from Chris's Gmail; per ops, not read here): 8 + 1 spare LF105 from one matched batch; Burnaby BC direct or Blaine WA, carrier and duty, ship date, QR/production date, test report, matching, busbars, payment. Backup to the Docan request (2026-11-28, no reply as of 2026-11-29).
+**Also asked:** Full Battery, as the backup reseller (2026-11-29).
 
 ### 4b. Canadian sellers (searched 2026-11-30, in Chrome + web search)
 **Result: no seller found holding 8 × LF105 in Canada.** Every listing that ships to Canada is either from China or doesn't prove where its stock is. Prices as shown to a Canadian visitor; none of these vendors was contacted.
@@ -114,18 +114,18 @@ Blaine is in the lower 48, so every US reseller's domestic ground service applie
 
 **Checked and ruled out:** eBay.ca, Canada-only: 0 LF105 (Windsor ON seller has EVE 314 Ah, wrong size). Kijiji Canada and BC: none. batteryfinds (US stock "cannot be shipped to Canada"). Canbat (Vancouver), Volts, M-Oceans: packs; no raw 105 Ah cell found (site search for Volts and M-Oceans; search results for Canbat). 18650batterystore: sold out. tewaycell: page didn't show a price or stock. diysolarforum Canada threads (older) name no Canadian raw-cell seller. **Not checked:** AliExpress, Facebook Marketplace, Reddit (blocked), phone-only shops.
 
-**Vendor replies (Gmail, read 2026-11-30):**
-- **Docan (Amy):** USD 55 × 8 = **USD 440 delivered** from Houston, one copper busbar + 2 nuts per cell; valid 1 week (≈ Dec 6); card/PayPal +5 % (USD 462). Her line says "EVE **314Ah** cell with welded M6 studs". Chris's reply asking for LF105, batch/QR, test report, thread and ship time was sent 2026-11-30 04:06 UTC. ⚠️ Welded M6 studs would replace the M4 screws in the model (busbar holes are 6.6 mm, so they pass; stud height vs the deck above not checked).
-- **Docan (Amy), second reply 2026-11-30 06:45 UTC (read 2026-12-01; missed before):** "8 X EVE 105Ah cells", the 314 Ah line was a typo; ready stock; about 1 week to the door after shipping; nuts and bolts included; test report attached (5,760-cell shipment 2026-4, average about 114.8 Ah; not our 8 by serial). Not said: one batch for all 8. Welded M6 studs: height unknown, 9.8 mm from bar top to deck underside. Quote lapses about 6 Dec (1 week from 02:18 UTC 30 Nov). Question to Chris: issue MB-5.
-- **Full Battery (Kevin):** sold out; ≈ 500 arriving in ≈ 3 weeks (≈ Dec 20). Says there "will be a reseller in Canada" but names none.
+**What the resellers confirmed (30 Nov to 2 Dec):**
+- **Docan (Houston stock):** EVE 105 Ah cells with welded M6 studs, one copper busbar and nuts per cell, ready stock, about a week to the door. Welded M6 studs replace the M4 screws in the model (the 6.6 mm busbar holes pass them).
+- They don't confirm one batch for all 8, or give serials. The test report covers a production shipment, not our cells.
+- **Full Battery:** sold out; next stock expected about 20 Dec.
 
-**Recommendation:** Docan USD 440–462 to Blaine if Amy confirms LF105 and the batch/test report; Full Battery's ≈ Dec 20 shipment is the backup. The Canadian listings cost about the same, and none gives any Grade A evidence.
+**Recommendation:** Docan; Full Battery's ≈ Dec 20 shipment is the backup. The Canadian listings cost about the same, and none gives any Grade A evidence.
 
 ## 5. Getting cells into Canada
 
 Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, and drive the cells across the border.
 
-**Update 2026-12-10 (MB-37):** Docan delivered to a family member in Bellingham, WA, who drives them across. Declare them: a same-day trip gets no personal exemption, and goods carried for another person never get one. Carry invoice 20261203ZH05 (USD 462 incl. 5 % PayPal fee) and a note from Chris (owner, personal use). Estimate at ≈ 1.38 ⚠️: duty 7 % ≈ CAD 45, GST ≈ 34, BC PST ≈ 48 if CBSA collects it ⚠️ → ≈ CAD 79–127; + 25 % (≈ 160) if 8507.60 is on the China surtax ⚠️. TDG 1.15 wording covers the user or a retailer ⚠️: a relative carrying them is a grey area (not checked).
+**Update 2026-12-10 (MB-37):** the cells were delivered in Washington state and are driven across. Declare them: a same-day trip gets no personal exemption, and goods carried for another person never get one. Estimate on the purchase: duty 7 %, 5 % GST, BC PST if CBSA collects it ⚠️; a further 25 % if 8507.60 is on the China surtax ⚠️. TDG 1.15 wording covers the user or a retailer ⚠️: someone else carrying them is a grey area (not checked).
 
 | Item | Value | Source |
 |---|---|---|
@@ -173,6 +173,6 @@ Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, 
 - ⚠️ Absence of a rule isn't permission. A vent facing down would vent toward the floor and wet with electrolyte; keep upright when possible, lying on a narrow side at rest is fine as far as the spec says, never upside down.
 
 
-- **Docan (Amy), third reply 2026-12-01 09:44 UTC:** won't give serials or confirm one batch (stock packed), no stud dimensions (photo only, welded M6 studs), ready stock 2–7 days, USD 440 holds to 6 Dec ("Yes, confirmed"). Stud height estimated 12–18 mm from the photo ⚠️ against 13.0 mm from terminal top to deck 1's underside: likely a 5 mm taller case. Question MB-5 reasked.
+- **Studs (1 Dec):** the reseller has no stud drawing, only a photo. 13.0 mm from terminal top to deck 1's underside was too little for the estimate below: a taller case (MB-5).
 - **Stud height estimated from Docan's photo (2026-12-01, `cad/analysis/docan_stud_fit.py`):** camera fitted to the can's 36.7 × 130.3 mm top face (four corners and the vent; residual 0.3–0.9 px; principal point and focal length varied), stud tips 17.3–19.7 mm above the can top, so **≈ 14 mm (12–15) above the pole face** (pole taken as 5.0 mm above the can). Checks: − stud base reads 5.1–5.7 mm (expected 5.0); + base reads 2.7–3.0 (expected 5.0, partly hidden); M6 diameter predicted 17.4 px vs 16.7 (−), 22.8 vs 19.3 (+). ⚠️ ± 2 mm. Deck 1's underside is 13.0 mm above the pole face: studs would touch or exceed it; 18.0 mm in the h5 copy clears by ≈ 4 (2–6) mm.
-- **Docan (Amy), fourth reply 2026-12-02 03:50 UTC:** FedEx, door delivery, no signature; **no shipping to Canada**; "Stud is 20mm" (reference point not stated ⚠️; my photo estimate was 12–15); 8 cells per box, damage: contact her; order by invoice (address + phone) or on docanpower.com. Not answered: UN3480, nut torque, corrected quote. She objected to repeated questions ("Don't use AI to ask repeat or stupid questions again!"). Chris: no reply without his approval (2026-12-02). Effect: deck 1 must rise ≈ 5.5 mm for 20 mm studs (MB-5).
+- **Stud length (2 Dec):** the reseller states 20 mm (reference point not stated ⚠️; the photo estimate was 12–15). Nut torque not given ⚠️. Effect: deck 1 must rise about 5.5 mm for 20 mm studs (MB-5).

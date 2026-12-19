@@ -73,7 +73,7 @@ A one-piece U is 222 mm across with 213 mm legs. SendCutSend's rule requires bas
 | Diffuser, light pipe, mylar, spacers | acrylic, mylar | 50.61 |
 | **Cart total** | | **1,458.18** |
 
-Full CSV: [`SCS_quote_2026-11-22.csv`](SCS_quote_2026-11-22.csv). DXFs and the DFM report are in [`scs_dxf/`](scs_dxf/).
+DXFs and the DFM report are in [`scs_dxf/`](scs_dxf/).
 
 The two perforated end plates are 38 % of the cost. Switching them to 5052 .125 would save about $150.
 

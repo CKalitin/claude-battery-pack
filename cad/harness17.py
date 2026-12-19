@@ -30,7 +30,7 @@ def lug90(x, y, z, ang, off, h, r_ring=8.5, r_barrel=5.0, th=1.8, hole=4.2):
     s -= cyl_z(x, y, z - 1, z + th + 1, hole)
     return s, (bx, by, z + h)
 
-KLAUKE_41R8 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "makers", "klauke_41R8.stp")
+KLAUKE_41R8 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "private", "cad", "makers", "klauke_41R8.stp")   # Klauke's file, not redistributed here; only the superseded check cad/checks/nodeb_klauke_41R8.py loads it
 K41R8_TH, K41R8_OFF, K41R8_TOP = 1.40, 16.25, 14.8      # measured on Klauke's STEP (2020-09-18, by pcb 2026-12-12): ring thickness, barrel axis from the hole, barrel top above the ring mid-plane
 _K41R8 = []
 def klauke41R8(x, y, z, ang):
