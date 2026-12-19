@@ -5,3 +5,6 @@ cad/dist*/
 cad/concepts/*/ctx/
 cad/concepts/*/out/
 outbox/
+
+# vendor quotes, invoices and drafts stay out of this public repo
+lanes/pcb/sources/pcb-work/
