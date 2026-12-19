@@ -4,7 +4,7 @@ Owner: **firmware** agent (Chris, 2026-12-03: owns all firmware, safety-critical
 - `fw/`: ESP32-S3 firmware (moved from `lanes/pcb/bms/fw` on 2026-12-03, agreed with pcb).
 - `web/`: telemetry dashboard and host-side tools (empty so far).
 - Hardware facts (pins, BQ76952 OTP, drivers, IMD, LED link) belong to **pcb**: firmware asks, never guesses.
-- Plan: issue FW-1 (`plan.md`). Requests: `requests.md`. Status: `STATUS.md`.
+- Plan: issue FW-1 (`plan.md`). Decisions: `decisions.md`. Status: `STATUS.md`.
 
 **Nothing below has run on hardware.** "Tested" means the host model (`fw/selftest/test_host.c`) and the mutation run, and both were written from the same spec as the code. Re-checked 2026-12-03: `make && ./test_host` gives 168 checks, 0 failures.
 

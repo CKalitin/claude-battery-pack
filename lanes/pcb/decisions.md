@@ -1,6 +1,6 @@
 # pcb: Chris's decisions and requests, word for word
 
-Moved here from `requests.md` on 19 Dec 2026 (ops: battery switch). Live work is in the issues (`issue list --agent pcb`); this file keeps his words.
+Formerly `requests.md` (removed 19 Dec 2026). New requests from Chris go here. Live work is in the issues (`issue list --agent pcb`); this file keeps his words.
 
 ## Standing rules (follow always)
 - Blockers and machine resources go to ops (row 4).
