@@ -1,10 +1,11 @@
 # pcb status
 
-Current task: PCB-30 rev X vendor emails waiting on Chris; home-build buy list posted on MB-44
+Current task: none active; all waiting
 Blockers: Chris: OK the two rev X vendor emails on PCB-30 (Taylor, Gretchen); NextPCB: release flex order ASA14; Zep: sponsorship reply
-Next step: on Send, reply taylor5 (revX xlsx + zip) and gretchen24 (zip); rev Y when main-battery sends the relay result (C05, C10, C11; add them to the buy list)
+Next step: on Chris's Send on PCB-30, reply taylor5 (revX xlsx + zip) and gretchen24 (zip); rev Y when main-battery sends the relay fix and the C14 move off node B (designs out the 41R8; C05, C10, C11; update the buy list)
 
 Last result: home-build buy list (parts ~CAD 197, tools CAD 257-602; 41R8 and K05 back order to 8 Jan) on MB-44; C12-C14 wire now CNC Tech 1332-10 FEP (07c224b5)
+Idle-ok: waiting on Chris (PCB-30 Send), NextPCB (ASA14 release), Zep, main-battery (rev Y relay fix); checkpoint cron deleted
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
