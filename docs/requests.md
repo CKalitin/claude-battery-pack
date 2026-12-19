@@ -1,4 +1,4 @@
-# Request ledger (Chris's words; re-read at every checkpoint)
+# Request ledger (RETIRED 19 Dec 2026: see ../decisions.md and the MB issues; kept as history)
 | Date | Chris's words | What done means (measurable) | Status |
 |---|---|---|---|
 | 2026-11-30 | "the control board is also under your purview. Ensure that all routing and placement is as optimal as possible… min metal and fasteners etc for a given function" | BOM-per-function table; parts, unique parts, connectors, area vs rev A; placement and routed layout independently reviewed; no function a pin or firmware can replace | **Done except fab:** rev B board 7a54acfe, 177 parts / 66 unique / 9 connectors (rev A 200 / 78 / 11), 7 of the 177 are safety resistors; routed; layout + interlock reviewed (passes 4, 6), F1–F3 fixed, DRC refilled 0 / parity 0 (I re-ran it). Quotes: NextPCB 678.19 (promo unconfirmed), PCBWay under file review; fab = PCBWay once its price is back (Chris, relayed by ops). Not ordered. |

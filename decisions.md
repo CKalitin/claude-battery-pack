@@ -1,0 +1,60 @@
+# Decisions: Chris's requests and decisions that still matter
+Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger, `docs/requests.md`, is retired: its rows that still matter are below, and the rest are done or superseded.
+
+## 2026-12-19
+- **Design out the UK crimp** (chat): "Sorry, I meant design out the crimp."
+  - The Klauke 41R8 (C12, C14), with no North American stockist, is replaced by two straight Panduit PN10-56R-D rings on shunt node B. C14 rises through an open notch in deck 2. No new part.
+  - Status: in progress, MB-44.
+- **Clean lid fit** (chat): "I want to have a very clean fit with the lid."
+  - Measured: no part sits proud of the wall or the lid seat. The closest gaps are 1.6 mm (wall bond nuts, flush), 3.9 mm (wall rings) and 2.4 mm (the lid's own leads).
+  - README step 15a: every earth lead points inward and down, and is tied, before the lid goes on.
+- **Labels** (chat): "Yellow edge on black background for white text … the least data ink thing you could possibly come up with … I want like half a dozen different options."
+  - Six options are on MB-50, waiting for his pick.
+  - Earlier, relayed by pcb: no numbered circles placed on the part ("it covers up the fucking slot").
+- **Wi-Fi antenna** (PCB-36, pcb's issue): "Give me a nicer CAD of this with the new labeling rules."
+  - Renders of option A (28 mm stub on today's socket) are posted.
+  - Option D is blocked: its antenna cable is 93.5 mm, and the BMS module's U.FL can't move on the board already in production.
+- **The best part is no part** (chat, recorded by ops in every agent's rules): "every single decision you make that is a bad one, I delete … Earthwires shouldn't take 3 hours … it should take [no] more than 10 just to do the CAD."
+  - Rule zero in `skills/mech-design` and `mech-review`: a deletion pass before any fix, and a "why no deletion" line for every added part.
+  - Geometry is published first, marked "not checked yet".
+- **Renders on small changes** (chat): "Why are renders gonna take an hour? … I asked for a tiny fucking change."
+  - Renders now come straight from the current model. They no longer queue behind the full run.
+- **Every build visible** (chat): hours of fixes were invisible because only clean builds were published.
+  - `cad/full_run.sh` now publishes the 3D page on every run, with the verdict in the log.
+- **Cell studs** (MB-49): "I'll have the cells in my hands in 2 days. Is this a suitable solution for you?"
+  - Yes. Deck 1 is made solid once he gives the stud height, about 21 Dec. The SCS order (MB-31) waits for it.
+- **Charger relay** (MB-48): "Why is the charger relay lifted up… Can't you just put it down on the bottom surface?"
+  - The relay lies on its side on deck 2, its ear clamped by the deck-2 post screw (stainless M4 × 12). The wall bracket and tab are deleted (D61).
+- **Parts** (chat): "delete the fucking part … Delete the part, delete the part."
+  - The WAGOs are deleted: C16 L, N and FG are soldered onto the Qualtek 738W-X2/35 outlet lugs. No Kapton.
+- **Lid earth** (MB-47): "I will never be able to take the lid off… so much wire… why 2 connections to the lid."
+  - The PE splice moved onto a lid stud (TE 35605, four leads), with one chassis lead to the front stud. Earth wire went from 890 to 530 mm (D60).
+- **3D viewer** (MB-46): "I'd like a 3D spinner on the project website for all of this … toggle on and off sub-assemblies … a section view … highlight wiring harnesses … toggle labels for everything."
+  - Live at https://projects.ckalitin.com/p/battery/3d, from `cad/export_web17.py`.
+
+## 2026-12-18
+- **Who builds the harnesses** (MB-44): "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff, C17 … C10 and C11, C12, C13, C14 … I'm completely fine with doing high voltage harnesses myself."
+  - The vendor builds C02, C04–C09 and C16. Chris builds C03, C10–C15 and C17 (harnesses.md W1).
+- **Harness pricing** (chat): "You didn't price the harnesses that we actually need … The power pole crimper, do I actually need to get the power pole crimper?"
+  - Chris builds C12–C14. The tool list is on MB-44.
+- **Reports** (chat): "make an issue with an explanation of all the wiring harnesses and pinouts for all of them with the report pdf". Done: MB-43.
+  - Also: "I need a basic render / rundown of the crimps on both sides of each harness". Done: MB-44.
+
+## 2026-12-03 to 2026-12-06
+- **Maker installation rules** (via pcb and ops, 6 Dec): every bought part gets cited rows for the maker's installation rules (torque, bend radii, cutouts, keep-outs, crimp and mating), checked at every gate.
+  - Lives in `docs/maker-rules.md`, checked by `cad/makers17.py`.
+- **Inverter** (MB-6, 4 Dec): "Decision: Buy now."
+  - NTS-400P-112 ordered by Chris at TRC (#WEB54563, USD 143.69).
+- **Mech skills** (4 Dec): main-battery writes a mech-design and mech-review skill pair. Done: `skills/mech-design`, `skills/mech-review`.
+- **Fuse choice recorded** (MB-29, 4 Dec): "Why'd we choose those? … Is this answer recorded somewhere?" Done: `docs/fuses.md`.
+- **Lid inlet** (MB-23, 3 Dec): "Decision: A. The part is 3 dollars? Yea option a." Schurter 6100-3 inlet, mounted from inside.
+- **Burst rating** (MB-21, 3 Dec): "Decision: A." A burst of 300 A for 30 s, keeping the 250 A main fuse. The firmware caps at 300 A (D37).
+- **Shipping and finish** (MB-22, 3 Dec): "I'll be shipping to Canada…decost without compromising the pack"; "Rear plate must be as beautiful as the front!"
+- **Parts sourcing** (MB-18, 3 Dec): "You source all parts! Why are you waiting? Just choose!"
+  - main-battery picks every part with a recorded reason, and Chris only pays.
+
+## 2026-11-27 to 2026-12-02 (still in force)
+- The SendCutSend order stays under USD 2,000 (sponsorship). Every fabricated part comes from SendCutSend or a catalog. Bought parts are never modified. Busbars on top.
+- "All PCBs black btw" (MB-12, 1 Dec).
+- "I don't want anything on the wire, can we integrate into PCB? PCBs are easier to make than wire harnesses" (1 Dec): no inline fuse holders.
+- The full list, with dates, is in [`docs/owner-requirements.md`](docs/owner-requirements.md).
