@@ -23,7 +23,8 @@
 - **PE splice moves to the lid:** the TE 35605 ring now sits on the lid's PEM FH-M4-12 stud (167.5, 60). Four leads in its barrel: inlet PE, outlet G, C15's own PE conductor and the one chassis lead to the front-plate stud.
 - **C15:** A1 now carries its own PE conductor from the C13 PE screw into the lid (main-battery's cut 410; 430 on the sheet, ring hole centre datum). C17's separate charger PE lead is gone.
 - **C17:** lid bond lead (220) and charger PE lead (110) gone. Inlet PE 80, outlet PE 120 (G lug, soldered with C16's FG, no boot: earth lug), chassis lead 310 to the front stud on a Panduit P18-8R-C. Body bonds BF / AR / BR unchanged. ⚠️ main-battery's cuts are 60 / 90 measured from the barrel mouth; this sheet measures from the ring hole (about 18 more); main-battery accepted the outlet lead 12 longer (wider arc, 19 Dec, not yet re-modelled ⚠️). Outlet L / N: 15 mm Qualtek Q2-F3X-1/4 heat-shrink over lug and joint (main-battery step 17c); G bare.
-- Still open for rev Y: the 41R8 design-out on C12 / C14 (main-battery, straight PN10-56R-D on node B) and the relay fix on C05, C10 and C11.
+- **41R8 designed out** (main-battery run j, 19 Dec): C12 and C14 end on straight Panduit PN10-56R-D rings at node B (C12 bottom, 330 along the front wall; C14 on top, 200 through a deck-2 notch). The Klauke 41R8 and the K05 crimper are no longer needed. ⚠️ HOLD C12 / C14 until main-battery's ring-end bend pass. C11 (P1b) route 275, length 340.
+- Still open for rev Y: the relay fix on C05, C10 and C11.
 
 ## 2026-12-18 rev X: the vendor builds only the crimped-connector cables (MB-44)
 

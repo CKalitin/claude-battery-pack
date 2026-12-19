@@ -11,10 +11,10 @@
 - **PCB-30:** rev X sent to PCBWay (Taylor) and NextPCB (Gretchen) 19 Dec; waiting on their prices.
   - Follow-up drafts for C16 rev Y: `sources/pcb-work/tmp-drafts/taylor6.txt` (attach C16 rev Y and `sources/pcb-work/pcbway-quotes/harness-1218/W703793A-wire-assembly-quotation-revY.xlsx`), `gretchen25.txt` (attach C16 rev Y).
   - Opus review: FAIL then all fixes applied (Excel I10 remark, wording, sheet length note, quote README). Next: post on PCB-30 as a send question.
-- **PCB-36 (Chris to pick):** Wi-Fi antenna. Recommended: A, Abracon PRO-EX-348 28 mm stub on today's RP-SMA bulkhead.
+- **PCB-36 (decided: A):** Wi-Fi antenna. Recommended: A, Abracon PRO-EX-348 28 mm stub on today's RP-SMA bulkhead.
   - D (hidden slot) is blocked: its 93.5 mm built-in cable can't reach the U.FL, which is on the in-production BMS.
   - Drafts and figures: `sources/antenna/` (copy of /home/claude/issues-drafts/ant/).
-  - On A: tell main-battery to change P16 and the whip model.
+  - Decided A ("Okay, let's do the stub"), 19 Dec; main-battery told to change P16 and the model.
 
 ## Next steps
 1. When PCBWay and NextPCB prices arrive, post them on PCB-30 and MB-44, then redo the Liam sponsorship draft.
