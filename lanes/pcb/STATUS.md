@@ -2,7 +2,7 @@
 
 Current task: cables rev Y (MB-47 done; C12/C14 41R8 design-out and relay fix C05/C10/C11 pending); C16 vendor follow-up drafts in review
 Blockers: Chris: pick the Wi-Fi antenna on PCB-36; NextPCB: release flex order ASA14; PCBWay and NextPCB: rev X cable prices (PCB-30); Zep: sponsorship reply
-Next step: post the C16 follow-up drafts (taylor6, gretchen25) on PCB-30 for Chris after review; C12/C14 when main-battery sends 41R8 lengths; relay fix; buy-list update (WAGO, JN418 lines go; Q2-F3X added)
+Next step: post the C16 follow-up drafts (taylor6, gretchen25) on PCB-30 for Chris after review; C12/C14 when main-battery sends 41R8 lengths, then rewrite the home-build buy list once (WAGO, JN418, 14 AWG solid, 41R8 and K05 go; Q2-F3X-1/4 and PN10-56R-D added); relay fix C05/C10/C11
 
 Last result: cables rev Y pushed (e297e7e9): C16 strip 6 tinned, PE splice on lid stud, C15 PE 430, C17 80/120/310; 16 checks pass. PCB-36: answered the taped-wire question, card re-asked (A recommended)
 ## Vendor waits (no issue)
