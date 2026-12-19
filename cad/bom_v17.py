@@ -60,7 +60,7 @@ def v16_flats():
 PARTS = [
     ("body_half_A", "body_half_A (5052 .063, 12 bends, gloss red, 8 M4 taps, 4 S-M3-0 clinch nuts)", 1, "body_half_A", 174.25, "live SCS cart 2026-12-04 (v17b_body_half_A): 8 x 90 + 4 x 30 deg bends DOWN, 4 S-M3-0 install UP (head on the inner face), 8 M4 taps, Gloss Red, no DFM warning"),
     ("body_half_B", "body_half_B (5052 .063, 10 bends, gloss red, 6 M4 taps, 5 S-M3-0 clinch nuts)", 1, "body_half_B", 156.76, "live SCS cart 2026-12-04 (v17b_body_half_B): 6 x 90 + 4 x 30 deg bends UP, 5 S-M3-0 install DOWN (head on the inner face), 6 M4 taps, Gloss Red, no DFM warning"),
-    ("lid", "lid (5052 .063, 6 bends, gloss red, 1 FH-M3-10 PE stud)", 1, "lid", 108.64, "live SCS cart 2026-12-04 (v17b_lid): 6 x 30 deg bends DOWN, FH-M3-10 install DOWN (head flush on the outer face), Gloss Red, no DFM warning"),
+    ("lid", "lid (5052 .063, 6 bends, gloss red, 1 FH-M4-12 PE splice stud)", 1, "lid", 108.64, "live SCS cart 2026-12-04 (v17b_lid) with the old M3 lid stud ⚠️ MB-47 made it an FH-M4-12 (same SCS flush-stud family; re-quote: price change not yet read): 6 x 30 deg bends DOWN, install DOWN (head flush on the outer face), Gloss Red"),
     ("plate_front", "plate_front (5052 .125, hole grid, black powder coat, 1 FH-M4-12 PE stud)", 1, "plate_front", 210.66, "live SCS cart 2026-12-04 (v17c_plate_front, MB-34 C2): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning"),
     ("plate_rear", "plate_rear (5052 .125, full grid, black powder coat, 2 S-M3-0 clinch nuts)", 1, "plate_rear", 241.18, "live SCS cart 2026-12-04 (v17c_plate_rear, MB-34 C2, Ø8.3 antenna hole bare): Matte Black (MB-22), 2 S-M3-0 install DOWN (head on the inner face), Ø6.0 fan holes, no DFM warning"),
     ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 61.97, "live SCS cart 2026-12-04: qty 2 = 123.94, deburr, 4 M3 taps, no DFM warning"),
@@ -109,7 +109,7 @@ def main():
           f"- Sensitivity of the scaling method: area-only **${tot_a:,.0f}**, cut-length-only **${tot_c:,.0f}** (both ⚠️).",
           "- G10 .125 is in stock at SCS (2026-11-30; .063 and .187 are out): deck 1, deck 2 and the bay plate are live .125 prices.",
           "- Not in the total: shipping and tax (SCS shows them only after an address; ≈ $19 shipping on 3 Dec ⚠️).",
-          "- SCS PEM hardware in the cart lines (D58): FH-M3-10 × 1 (lid, head flush outside), FH-M4-12 × 1 (front plate, head flush outside), S-M3-0 × 2 (rear plate, inside), S-M3-0 × 4 (body A, inside) + 5 (body B, inside) = 13; all in the prices above.",
+          "- SCS PEM hardware in the cart lines (D58): FH-M4-12 × 2 (lid PE splice stud and front plate, heads flush outside; MB-47: the lid one was an M3 flush stud), S-M3-0 × 2 (rear plate, inside), S-M3-0 × 4 (body A, inside) + 5 (body B, inside) = 13; all in the prices above.",
           "- ⚠️ bus_A's M3 sense-tap hole (Ø2.6) can't be tapped by SCS (part 25.0 mm wide, SCS tapping needs ≥ 1 in): tap M3 by hand (×3) or widen the bar.", ""]
     open(os.path.join(VER, "bom.md"), "w").write("\n".join(L))
     json.dump(dict(rows=rows, total=tot, total_area=tot_a, total_cut=tot_c), open(os.path.join(VER, "bom.json"), "w"), indent=1)

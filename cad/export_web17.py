@@ -46,7 +46,7 @@ GROUPS = [  # id, name, description, default
     ("body", "Enclosure body", "Two 5052 body halves (Gloss Red), feet and side bumpers", "transparent"),
     ("end_plates", "Front and rear plates", "5052 .125 vented plates (Matte Black) closing the body ends", "transparent"),
     ("lid", "Lid", "5052 .063 lid (Gloss Red) and its PE stud", "transparent"),
-    ("lid_parts", "Lid mains parts and wake button", "IEC C14 inlet, NEMA 5-15R outlet, WAGO joints and the wake button, all hung from the lid", "solid"),
+    ("lid_parts", "Lid mains parts and wake button", "IEC C14 inlet, NEMA 5-15R outlet (solder lugs), the PE splice ring and the wake button, all hung from the lid", "solid"),
     ("front_panel", "Front LED panel", "LED board, diffuser and their spacers and standoffs at the front", "solid"),
     ("harnesses", "Wiring harnesses", "Every wire, plug, lug, ring and cable tie (C01-C17 and the antenna coax)", "solid"),
     ("fasteners", "Fasteners", "Screws, bolts, nuts, studs, washers and PEM hardware", "solid"),
@@ -155,16 +155,16 @@ part("body_half_B", "body", "enclosure", "Body half B (5052 .063, Gloss Red)", "
 part("feet", "body", "foam", "Feet, McMaster 8507K43 neoprene U trim (x4)", None)
 part("side_pads", "body", "foam", "Side bumpers, McMaster 95495K24 (x4)", "Rubber stops inside the walls at deck-1 height: locate the module sideways (D52).")
 part("lid", "lid", "enclosure", "Lid (5052 .063, Gloss Red)", "Carries the AC inlet, the AC outlet and the wake button; the SB175 face pokes through it.")
-part("pem_lid_panel", "lid", "fastener", "Lid PE stud, PEM FH-M3-10")
-part("plate_front", "end_plates", "enclosure", "Front plate (5052 .125, Matte Black, hole grid)", "Vented front end of the shell; the PE splice stud is on it.")
+part("pem_lid_panel", "lid", "fastener", "Lid PE splice stud, PEM FH-M4-12")
+part("plate_front", "end_plates", "enclosure", "Front plate (5052 .125, Matte Black, hole grid)", "Vented front end of the shell; the chassis earth lead from the lid lands on its PE stud.")
 part("plate_rear", "end_plates", "enclosure", "Rear plate (5052 .125, Matte Black, full hole grid)", "Vented rear end; carries the fan, the antenna and two PE bond nuts.")
 part("plate_front_pem", "fasteners", "fastener", "Front-plate PE stud, PEM FH-M4-12")
-part("panel_inlet_iec_c14", "lid_parts", "plastic", "AC inlet, Schurter 6100-3 (3-144-633) IEC C14", "Mains in to the charger (C15); its PE lug goes to the PE splice (C17).")
-part("panel_outlet_nema515", "lid_parts", "plastic", "AC outlet, Qualtek 739W-X2/45 NEMA 5-15R", "120 V out from the inverter (C16).")
+part("panel_inlet_iec_c14", "lid_parts", "plastic", "AC inlet, Schurter 6100-3 (3-144-633) IEC C14", "Mains in to the charger (C15); its PE lug goes to the PE splice ring on the lid stud (C17).")
+part("panel_outlet_nema515", "lid_parts", "plastic", "AC outlet, Qualtek 738W-X2/35 NEMA 5-15R", "120 V out from the inverter (C16): L, N and FG soldered straight onto its lugs.")
 part("panel_pushbutton", "lid_parts", "plastic", "Wake button, E-Switch PV1F240SS", "The only user control: wakes the BMS (C07).")
-part(["panel_wago_a", "panel_wago_b"], "lid_parts", "plastic", "WAGO 221-412 lever connector", None)
-P["panel_wago_a"] = ("lid_parts", "plastic", "WAGO 221-412, L joint", "Joins the C16 L lead to the outlet's 14 AWG solid tail.")
-P["panel_wago_b"] = ("lid_parts", "plastic", "WAGO 221-412, N joint", None)
+part(["panel_outlet_hs_l", "panel_outlet_hs_n"], "lid_parts", "plastic", "Heat-shrink over an outlet solder lug, Qualtek Q2-F3X-1/4", None)
+part("lid_pe_ring", "lid_parts", "current", "PE splice ring TE 35605 on the lid stud", "One barrel for four earth leads: inlet, outlet, charger (in A1) and the chassis lead to the front stud.")
+part("lid_pe_barrel", "lid_parts", "plastic", "PE splice ring barrel (TE 35605, yellow)")
 part("ledboard_f", "front_panel", "pcb", "Front LED board", "LEDs only, lit through the diffuser; fed from BMS J5 (C08).")
 part("ledboard_hdr", "front_panel", "plastic", "LED board J1, Mini-Fit Jr 2x2 header")
 part("diffuser_f", "front_panel", "plastic", "Front diffuser (white acrylic .118)")
@@ -178,7 +178,7 @@ for n, t in (("screws_term", "Cell terminal studs and nuts (welded M6, x16)"), (
              ("screws_bms", "BMS screws, nylon M3 (H202-H204)"), ("screws_h201", "BMS H201 screw, ISO 7380 M3 x 8 (chassis reference)"),
              ("screws_bms_bot", "BMS post screws, bottom"), ("screws_chg", "Charger screws"), ("screws_inv", "Inverter screws"),
              ("screws_fan", "Fan screws, thread-forming M5 x 10 (McMaster 99461A977)"), ("screws_front", "Front plate screws"), ("screws_rear", "Rear plate screws"),
-             ("screws_lid", "Lid screws"), ("screws_panel", "Lid PE stack: DIN 6796 M3 washer and DIN 985 M3 nyloc"), ("screws_panelmount", "Front panel screws"),
+             ("screws_lid", "Lid screws"), ("screws_panel", "Inlet flange screws, ISO 7380 M3 x 10 with nuts"), ("lid_pe_nut", "Lid PE stack: DIN 6796 M4 washer and ISO 4035 M4 thin nut"), ("screws_panelmount", "Front panel screws"),
              ("pem_body_lid", "PEM nuts for the lid screws (body)"), ("pem_bond_clinch", "PE bond clinch nuts, SCS S-M3-0"),
              ("rodnuts", "Tie-rod nuts, DIN 985 M6 nyloc"), ("bolt_5191", "M10 serrated-flange bolt, DIN 6921 (5191 / pack +)"),
              ("bolt_2151", "M10 x 25 hex bolt (2151)"), ("bolt_nodeA", "M8 serrated-flange bolt, DIN 6921 (shunt node A)"), ("bolt_nodeB", "M8 x 25 hex bolt (shunt node B)"),
@@ -205,7 +205,7 @@ LUGS = {"lug_pos_chg": "M8 ring, Panduit PN10-56R-D, on the 2151 charger stud (C
         "lug_neg_chg": "Klauke 41R8 90 deg M8 ring on shunt node B (C12)", "lug_neg_inv": "Klauke 41R8 90 deg M8 ring on shunt node B (C14)",
         "ring_pos_bplus": "M8 ring, Panduit PN18-56R-C, B+ on the Z-strap top stud (C02)", "ring_pos_load": "M8 ring, Panduit PN18-56R-C, LOAD+ on the 2151 inverter stud (C02)",
         "ring_neg_gnd": "M8 ring, Panduit PN18-56R-C, GND on shunt node A (C02)", "ring_chassis_bms": "M3 ring on BMS hole H201 (C03)",
-        "pe_ring_F1": "PE splice ring, TE 35605 (M4, front-plate stud; C17)", "pe_ring_F2": "M4 ring, Panduit P18-8R-C uninsulated (front stud, body B bond; C17)",
+        "pe_ring_F1": "M4 ring, Panduit P18-8R-C uninsulated (front stud, chassis lead from the lid; C17)", "pe_ring_F2": "M4 ring, Panduit P18-8R-C uninsulated (front stud, body B bond; C17)",
         "pe_ring_RA1": "M3 ring, rear plate -y nut, first (C03; TE drawing unread ⚠️)", "pe_ring_RA2": "M3 ring, rear plate -y nut, second (C17; TE drawing unread ⚠️)",
         "pe_ring_RB": "M3 ring, rear plate +y nut (C17; TE drawing unread ⚠️)", "pe_ring_BF": "M3 ring, body B front wall nut (C17; TE drawing unread ⚠️)",
         "pe_ring_BR": "M3 ring, body B rear wall nut (C17; TE drawing unread ⚠️)", "pe_ring_AR": "M3 ring, body A rear wall nut (C17; TE drawing unread ⚠️)"}
@@ -216,7 +216,7 @@ for n in ("w_ring_bplus", "w_ring_load", "w_ring_gnd", "w_ring_chassis_bms"):
 for k in ("AR", "BF", "BR", "RA1", "RA2", "RB"):
     part(f"w_pe_brl_{k}", "harnesses", "plastic", f"Insulated ring barrel (PE {k})")
 part("w_pe_brl_F2", "harnesses", "current", "Ring barrel, uninsulated (PE F2)")
-part("w_pe_barrel", "harnesses", "plastic", "PE splice ring barrel (TE 35605)")
+part("w_pe_brl_F1", "harnesses", "current", "Ring barrel, uninsulated (PE F1, chassis lead)")
 part("tie_post_bplus", "harnesses", "plastic", "Cable tie to BMS post (B+ lead)")
 part("tie_shelf", "harnesses", "plastic", "Cable ties through deck 2")
 for n in ("tie_w_a1_ac_in", "tie_w_h1_shunt", "tie_w_h3_cn301", "tie_w_h3_coil", "tie_w_h3_relay_86", "tie_w_h4_btn", "tie_w_h4_led"):
@@ -281,9 +281,9 @@ SA = {
     "bay_standoffs": "Plain hex standoffs, no thread",
     "rods": "Plain cylinders, no thread",
     "panel_inlet_iec_c14": NOMAKER + "box body, flange and joint block envelope (Schurter 6100-3)",
-    "panel_outlet_nema515": NOMAKER + "box body including FASTONs and a 3 mm front flange ⚠️ (Qualtek 739W-X2/45)",
+    "panel_outlet_nema515": NOMAKER + "box body, 28 x 28 cover and three solder lugs scaled from the drawing ⚠️ (Qualtek 738W-X2/35)",
     "panel_pushbutton": NOMAKER + "cylinder envelope 19 x 30 (E-Switch PV1F240SS)",
-    "panel_wago": "Box envelope of a WAGO 221-412",
+    "panel_outlet_hs": "Heat-shrink as a plain tube",
     "ant_whip": NOMAKER + "simplified antenna shape; not watertight",
     "ant_bulkhead": "From TE Linx drawing rev D; hex AF and tail length (~15 mm by scale) not on the drawing ⚠️",
     "ant_nut": "Hex AF and thickness not on the drawing ⚠️ (modelled 8.0 AF, 2.4)",
@@ -299,13 +299,14 @@ SA = {
     "ring_neg": "Simple ring: flat ring, tongue and round barrel (outline not from Panduit's drawing)",
     "ring_chassis": "Simple ring: flat ring, tongue and round barrel ⚠️",
     "pe_ring": "Ring OD and tongue envelope; TE 2-34108-2 drawing not read ⚠️",
-    "pe_ring_F1": "TE 35605 as flat ring and tongue (tongue 1.02 from TE C-35605 rev F); barrel drawn as w_pe_barrel",
+    "lid_pe_ring": "TE 35605 as flat ring and tongue (tongue 1.02 from TE C-35605 rev F); barrel drawn as lid_pe_barrel",
+    "pe_ring_F1": "Panduit P18-8R-C modelled like pe_ring_F2 (drawing A41263 rev 07)",
     "pe_ring_F2": "Panduit P18-8R-C modelled to M max 14.8 and barrel 3.8 (drawing A41263 rev 07)",
     "w_ring": "Insulated barrel drawn as a plain cylinder",
     "w_pe_brl": "Barrel drawn as a plain cylinder; TE drawing not read ⚠️",
-    "w_pe_barrel": "Splice barrel drawn as a plain cylinder",
+    "lid_pe_barrel": "Splice barrel drawn as a plain cylinder",
     "tie_": "Cable tie band around the bundle outline with a block head (2.5 x 1.0)",
-    "pem_lid_panel": "PEM FH-M3-10 as a plain stud; SCS catalog spec not read ⚠️",
+    "pem_lid_panel": "PEM FH-M4-12 as a plain stud",
     "pem_": "PEM hardware as plain cylinders",
     "plate_front_pem": "PEM FH-M4-12 as the shank only",
     "tnuts": FASTENER,
@@ -377,7 +378,8 @@ REAL = {
     "screws_rear": (SS, HW + " S1: ISO 7380 A2", False),
     "screws_lid": (SS, HW + " S4, S5: ISO 7380 A2", False),
     "screws_panelmount": (SS, HW + " S6: ISO 7380 A2", False),
-    "screws_panel": (SS, HW + " S15, D12: DIN 6796 18-8, DIN 985 A2", False),
+    "screws_panel": (SS, HW + " S10-S12: ISO 7380 A2", False),
+    "lid_pe_nut": (TIN, HW + " S19, S2: DIN 6796 18-8, ISO 4035 zinc steel", False),
     "screws_relay": (NYLON, "tower17.py: nylon M4 x 16 pan head", False),
     "nut_relay": (NYLON, "tower17.py: nylon M4 wing nut", False),
     "spacer_relay": (NYLON, "tower17.py: nylon spacer", False),
@@ -393,7 +395,7 @@ REAL = {
     "hw_sb_nut": (SS, HW + " J15, J16: 18-8", False),
     "pe_nut_F": (ZINC, HW + " S2: zinc-plated steel thin nut over an 18-8 S19 spring washer", False),
     "pe_nut": (SS, HW + " S14, S15, S16: ISO 7380 A2 and DIN 6796 18-8", False),
-    "pem_lid_panel": (SS, "PEM FH-M3-10 stud: maker's standard stainless", True),
+    "pem_lid_panel": (SS, "PEM FH-M4-12 stud: maker's standard stainless", True),
     "pem_": (SS, "PEM clinch hardware: maker's standard finish", True),
     "so_deck1": (SS, HW + " M5: Würth 971250477 stainless", False),
     "posts_d2": (NYLON, HW + " D4: Davies SH1003-J nylon", False),
@@ -444,9 +446,9 @@ REAL = {
     "ant_nut": ("#c9a94a", "RP-SMA nut: maker's standard plated brass", True),
     "ant_insul": (NYLON, "docs/bom.md P16: Keystone 7687 nylon shoulder washer", False),
     "panel_inlet": (BLACK, "Schurter 6100-3: maker's standard black", True),
-    "panel_outlet": (BLACK, "Qualtek 739W-X2/45: colour not read", True),
+    "panel_outlet_hs": (BLACK, "Qualtek Q2-F3X-1/4 heat-shrink, black", False),
+    "panel_outlet": (BLACK, "Qualtek 738W-X2/35: colour not read", True),
     "panel_pushbutton": (SS, "E-Switch PV1F240SS: stainless anti-vandal body (the SS in the MPN)", True),
-    "panel_wago": ("#f28c28", "WAGO 221-412: maker's transparent housing with orange levers", True),
     "plug_pp45_pos": ("#c0282e", "docs/bom.md P12: Anderson 1327, red", False),
     "plug_pp45_neg": (BLACK, "docs/bom.md P12: Anderson 1327G6, black", False),
     "plug_j": (NYLON, "Molex 39-01-20x0: maker's natural nylon (the black version is 39-01-3105, docs/tesla-shunt.md)", True),
@@ -457,11 +459,12 @@ REAL = {
     "lug_pos": (TIN, "Panduit PN10-56R-D: Pan-Term tin-plated copper ring", True),
     "lug_neg": (TIN, "Klauke 41R8: tin-plated copper", True),
     "ring_": (TIN, "Panduit PN18-56R-C / M3 ring: tin-plated copper", True),
-    "pe_ring_F2": (TIN, HW + " S18: Panduit P18-8R-C, tin-plated copper", False),
+    "pe_ring_F": (TIN, HW + " S18: Panduit P18-8R-C, tin-plated copper", False),
+    "lid_pe_ring": (TIN, HW + " S17: TE 35605, tin-plated copper", False),
     "pe_ring": (TIN, "ring terminals: tin-plated copper", True),
     "w_ring": (BLACK, "docs/harnesses.md: adhesive heat shrink over the DC ring barrels; colour not chosen", True),
-    "w_pe_barrel": ("#f2c80f", "docs/harnesses.md: TE 35605, yellow (12-10 AWG)", False),
-    "w_pe_brl_F2": (TIN, HW + " S18: uninsulated barrel, tin-plated copper", False),
+    "lid_pe_barrel": ("#f2c80f", "docs/harnesses.md: TE 35605, yellow (12-10 AWG)", False),
+    "w_pe_brl_F": (TIN, HW + " S18: uninsulated barrel, tin-plated copper", False),
     "w_pe_brl": ("#c8102e", "18 AWG insulated ring (TE 2-34108-2 family): PIDG red for 22-18 AWG", True),
     "tie_": (NYLON, HW + " C5: Panduit PLT1M-C natural nylon 6/6", False),
 }
@@ -496,8 +499,8 @@ CABLE_INFO = {  # id: (what it does, colour, other parts of the cable (prefixes)
     "C13": ("Inverter + from the 2151 inverter stud (50 A MRBF)", "#D0222A", ("plug_pp45_pos", "lug_pos_inv")),
     "C14": ("Inverter - to shunt node B", "#151517", ("plug_pp45_neg", "lug_neg_inv")),
     "C15": ("Mains in: lid IEC C14 inlet to the charger's AC inlet", "#EDEDED", ("plug_c13", "tie_w_a1_ac_in")),
-    "C16": ("Mains out: inverter CN500 to the lid NEMA 5-15R outlet through WAGO joints", "#EDEDED", ("plug_cn500", "panel_wago_a", "panel_wago_b")),
-    "C17": ("PE (earth) bonds: inlet, outlet, charger, lid and shell to one splice ring", "#3AA655", ("pe_ring_F1", "pe_ring_F2", "pe_ring_RA2", "pe_ring_RB", "pe_ring_BF", "pe_ring_BR", "pe_ring_AR", "w_pe_barrel", "w_pe_brl_F2", "w_pe_brl_RA2", "w_pe_brl_RB", "w_pe_brl_BF", "w_pe_brl_BR", "w_pe_brl_AR")),
+    "C16": ("Mains out: inverter CN500 soldered onto the lid NEMA 5-15R outlet's lugs", "#EDEDED", ("plug_cn500", "panel_outlet_hs_l", "panel_outlet_hs_n", "tie_w_a2_lugs")),
+    "C17": ("PE (earth) bonds: inlet, outlet and charger to the lid splice ring, one chassis lead to the front stud, shell jumpers", "#3AA655", ("lid_pe_ring", "lid_pe_barrel", "tie_w_a3_pe_ch", "pe_ring_F1", "pe_ring_F2", "pe_ring_RA2", "pe_ring_RB", "pe_ring_BF", "pe_ring_BR", "pe_ring_AR", "w_pe_brl_F1", "w_pe_brl_F2", "w_pe_brl_RA2", "w_pe_brl_RB", "w_pe_brl_BF", "w_pe_brl_BR", "w_pe_brl_AR")),
     "H7": ("Wi-Fi antenna coax: ESP32 U.FL to the rear-plate RP-SMA bulkhead (bought pigtail, not a cable sheet)", "#00B8D4", ()),
 }
 J = "BMS {j} ({h} header; cable plug Molex {p})"
@@ -521,11 +524,11 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_p3": ("C13", None, "Inverter NTS-400P DC + (Anderson PP45 1327 red)", "plug_pp45_pos", "Blue Sea 2151 inverter stud, M8 ring Panduit PN10-56R-D", "lug_pos_inv"),
     "w_p4": ("C14", None, "Inverter NTS-400P DC - (Anderson PP45 1327G6 black)", "plug_pp45_neg", "Shunt node B, Klauke 41R8 90 deg up-turned M8 ring (stacked on C12's)", "lug_neg_inv"),
     "w_a1_ac_in": ("C15", None, "Lid IEC C14 inlet Schurter 6100-3 (3-144-633), L and N soldered and booted (150 mm service loop)", "panel_inlet_iec_c14", "Right-angle C13 L-com ACPWRC-C13LR plugged into the charger's AC inlet", "plug_c13"),
-    "w_a2_ac_out": ("C16", None, "Inverter NTS-400P CN500 AC output (JST VHR-6N; position ⚠️)", "plug_cn500", "WAGO 221-412 pair (L, N) and the earth joint, then 14 AWG solid tails into the lid NEMA 5-15R outlet (Qualtek 739W-X2/45)", "panel_wago_a"),
-    "w_a3_pe_in": ("C17", ["splice:PE inlet"], "PE splice ring TE 35605 on the front-plate FH-M4-12 stud", "pe_ring_F1", "Lid inlet PE lug (Schurter 6100-3), soldered and booted (service loop in the model)", "panel_inlet_iec_c14"),
-    "w_a3_pe_out": ("C17", ["splice:PE outlet"], "PE splice ring TE 35605 on the front-plate FH-M4-12 stud", "pe_ring_F1", "Outlet earth: G joint (Panduit JN418 closed-end splice with C16 FG and the outlet's G tail)", "panel_outlet_nema515"),
-    "w_a3_pe_lid": ("C17", ["splice:PE lid bond"], "PE splice ring TE 35605 on the front-plate FH-M4-12 stud", "pe_ring_F1", "Lid PE flush stud (PEM FH-M3-10), M3 ring", "pem_lid_panel"),
-    "w_a1_pe": ("C17", ["splice:PE charger"], "PE splice ring TE 35605 on the front-plate FH-M4-12 stud", "pe_ring_F1", "Charger C13 PE screw; the model ends where the lead joins the C15 mains bundle under the outlet and runs inside it to the C13 (that stretch is not drawn separately)", "plug_c13"),
+    "w_a2_ac_out": ("C16", None, "Inverter NTS-400P CN500 AC output (JST VHR-6N; position ⚠️)", "plug_cn500", "Lid NEMA 5-15R outlet (Qualtek 738W-X2/35): L, N and FG soldered straight onto its lugs, L and N under heat-shrink", "panel_outlet_nema515"),
+    "w_a3_pe_in": ("C17", ["splice:PE inlet"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Lid inlet PE lug (Schurter 6100-3), soldered and booted", "panel_inlet_iec_c14"),
+    "w_a3_pe_out": ("C17", ["splice:PE outlet"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Outlet G lug, soldered together with C16 FG", "panel_outlet_nema515"),
+    "w_a3_pe_ch": ("C17", ["splice:PE chassis"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Front-plate FH-M4-12 PE stud, first ring F1 (Panduit P18-8R-C), tied along A1", "pe_ring_F1"),
+    "w_a1_pe": ("C15", ["splice:PE charger"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Charger C13 PE screw; the model shows the tail from where A1's own PE conductor leaves the A1 bundle by the inlet (the rest runs inside A1)", "plug_c13"),
     "w_pe_bf": ("C17", ["BF ring"], "Body B front wall S-M3-0 nut, M3 ring", "pe_ring_BF", "Front-plate FH-M4-12 PE stud, second ring (Panduit P18-8R-C, uninsulated)", "pe_ring_F2"),
     "w_pe_la": ("C17", ["AR ring"], "Body A rear wall S-M3-0 nut, M3 ring", "pe_ring_AR", "Rear plate -y S-M3-0 nut, second M3 ring", "pe_ring_RA2"),
     "w_pe_lb": ("C17", ["BR ring"], "Body B rear wall S-M3-0 nut, M3 ring", "pe_ring_BR", "Rear plate +y S-M3-0 nut, M3 ring", "pe_ring_RB"),
@@ -553,11 +556,11 @@ RUN_META = {
     "w_p3": ("Inverter +", ("Inverter DC +", "inv_dc_pos"), ("2151 inverter stud", "inv_stud_ring")),
     "w_p4": ("Inverter -", ("Inverter DC -", "inv_dc_neg"), ("Shunt node B, ring 2", "node_b_ring2")),
     "w_a1_ac_in": ("Mains in (L, N)", ("Lid inlet L / N", "inlet_ln"), ("Charger C13 plug", "c13_plug")),
-    "w_a2_ac_out": ("Mains out (L, N, earth)", ("Inverter CN500", "inv_cn500"), ("WAGO joints, lid outlet", "outlet_joints")),
-    "w_a3_pe_in": ("Inlet earth lead", ("Earth point (front stud)", "earth_point"), ("Inlet PE lug", "inlet_pe")),
-    "w_a3_pe_out": ("Outlet earth lead", ("Earth point (front stud)", "earth_point"), ("Outlet earth joint", "outlet_earth")),
-    "w_a3_pe_lid": ("Lid earth lead", ("Earth point (front stud)", "earth_point"), ("Lid stud", "lid_stud")),
-    "w_a1_pe": ("Charger earth lead", ("Earth point (front stud)", "earth_point"), ("Charger C13 earth", "c13_pe")),
+    "w_a2_ac_out": ("Mains out (L, N, earth)", ("Inverter CN500", "inv_cn500"), ("Lid outlet lugs", "outlet_lugs")),
+    "w_a3_pe_in": ("Inlet earth lead", ("Earth point (lid stud)", "earth_point"), ("Inlet PE lug", "inlet_pe")),
+    "w_a3_pe_out": ("Outlet earth lead", ("Earth point (lid stud)", "earth_point"), ("Outlet G lug", "outlet_earth")),
+    "w_a3_pe_ch": ("Chassis earth lead", ("Earth point (lid stud)", "earth_point"), ("Front stud, ring 1", "front_stud_ring1")),
+    "w_a1_pe": ("Charger earth (in A1)", ("Earth point (lid stud)", "earth_point"), ("Charger C13 earth", "c13_pe")),
     "w_pe_bf": ("Jumper: front plate to body B", ("Body B front wall", "body_b_front"), ("Front stud, ring 2", "front_stud_ring2")),
     "w_pe_la": ("Jumper: rear plate to body A", ("Body A rear wall", "body_a_rear"), ("Rear plate -y nut, ring 2", "rear_a_ring2")),
     "w_pe_lb": ("Jumper: body B to rear plate", ("Body B rear wall", "body_b_rear"), ("Rear plate +y nut", "rear_b_ring")),
@@ -567,7 +570,7 @@ RUN_META = {
 # real OD [mm] where the tube is one conductor (cable sheet wire type, mid of its OD range); bundles keep the modelled bundle radius
 SINGLE_WT = {"w_p1a": "P10", "w_p1b": "P10", "w_p2": "F10", "w_p3": "F10", "w_p4": "F10", "w_h2_bplus_a": "A18", "w_h2_load_a": "A18", "w_h2_gnd": "A18",
              "w_h2b_chassis": "A22", "w_h3_relay_86": "S20", "w_h3_relay_85": "S20", "w_h5_acsense_a": "P18", "w_a3_pe_in": "A18", "w_a3_pe_out": "A18",
-             "w_a3_pe_lid": "A18", "w_a1_pe": "A18", "w_pe_bf": "A18", "w_pe_la": "A18", "w_pe_lb": "A18"}
+             "w_a3_pe_ch": "A18", "w_a1_pe": "A18", "w_pe_bf": "A18", "w_pe_la": "A18", "w_pe_lb": "A18"}
 COAX_OD = 1.13          # TE Linx CSI-RGFB-300-UFFR, 1.13 mm coax (docs/harnesses.md H7)
 
 def load_sheets(path):

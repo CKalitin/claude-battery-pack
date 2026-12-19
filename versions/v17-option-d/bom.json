@@ -32,17 +32,17 @@
   },
   {
    "key": "lid",
-   "label": "lid (5052 .063, 6 bends, gloss red, 1 FH-M3-10 PE stud)",
+   "label": "lid (5052 .063, 6 bends, gloss red, 1 FH-M4-12 PE splice stud)",
    "qty": 1,
    "p16": 108.64,
    "f": 0.81,
    "each": 108.64,
    "total": 108.64,
-   "note": "live SCS cart 2026-12-04 (v17b_lid): 6 x 30 deg bends DOWN, FH-M3-10 install DOWN (head flush on the outer face), Gloss Red, no DFM warning",
+   "note": "live SCS cart 2026-12-04 (v17b_lid) with the old M3 lid stud \u26a0\ufe0f MB-47 made it an FH-M4-12 (same SCS flush-stud family; re-quote: price change not yet read): 6 x 30 deg bends DOWN, install DOWN (head flush on the outer face), Gloss Red",
    "ok": "\u2713",
    "w": 340.2,
    "h": 237.7,
-   "cut": 1706.0,
+   "cut": 1709.0,
    "bends": 6
   },
   {
