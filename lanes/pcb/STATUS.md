@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: none active; all waiting
-Blockers: NextPCB: release flex order ASA14; PCBWay and NextPCB: rev X cable prices (PCB-30); Zep: sponsorship reply
-Next step: post rev X prices on PCB-30 and MB-44 when they arrive, then redo the Liam sponsorship draft; rev Y when main-battery sends the relay fix and the C14 move off node B (C05, C10, C11; update the buy list)
+Blockers: Chris: pick the Wi-Fi antenna on PCB-36; NextPCB: release flex order ASA14; PCBWay and NextPCB: rev X cable prices (PCB-30); Zep: sponsorship reply
+Next step: PCB-36 short-antenna pick to main-battery for the D build and renders; then rev Y (MB-47 C15/C16/C17 changes, relay fix C05/C10/C11), C16 vendor follow-up email for Chris, buy-list update
 
-Last result: PCB-30 rev X quote emails sent to Taylor (PCBWay, Excel + zip) and Gretchen (NextPCB, zip) at 18:35 UTC 19 Dec, on Chris's "Send both"
+Last result: PCB-36: main-battery posted option D renders (centred slot, Abracon AANI-FB-0154-1 inside, not checked yet); my read posted; A still recommended
 Idle-ok: waiting on PCBWay and NextPCB (rev X prices), NextPCB (ASA14 release), Zep, main-battery (rev Y)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
