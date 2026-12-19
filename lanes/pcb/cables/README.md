@@ -1,4 +1,4 @@
-# Cable assemblies for NextPCB (rev X, 2026-12-18)
+# Cable assemblies for NextPCB (rev Y, 2026-12-19)
 
 **Rev X: the vendor builds only the cables with Mini-Fit Jr or JST crimps: C02, C04, C06, C07, C08, C09 and C16 RELEASED for quotation** (`quote/harness-quote-X.zip`, 1 and 2 sets). Christopher builds C03, C15 and C17 himself (HOME BUILD), and C10–C14 once the relay layout is settled (Chris, MB-44, 18 Dec: "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff ... I'm completely fine with doing high voltage harnesses myself"). C16 now ships with stripped ends; the WAGO and G joints and the mains insulation test happen at lid assembly. C05 joins the vendor set when the relay layout is settled. Status: 7 ready for the vendor, 3 home build, 4 provisional, 2 blocked (C10, C11), C01 not ordered.
 
@@ -15,6 +15,15 @@
 - Lengths: main-battery's model centrelines + 50 mm, rounded up to 10 (harnesses.md 3b; + 150 mm loop on lid leads), except B+ 135, LOAD+ 110, AC sense 150. C04 is an adapter to a solder-sleeve splice; Chris cuts the GV14's own leads (rev M). "MPN OPEN" means the class is specified and the vendor proposes the part.
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
 
+
+## 2026-12-19 rev Y: lid outlet with solder lugs (MB-47)
+
+- main-battery MB-47 (19 Dec), from Chris: "Why do you need Wagos or butt splices in the first place? Delete the fucking part". The lid outlet is now the Qualtek 738W-X2/35 with solder lugs. The WAGO 221-412 pair, the Panduit JN418-212-DN G joint, the 14 AWG solid tails and the IDC outlet 739W-X2/45 are gone.
+- **C16 (vendor):** still 270, three equal leads (FG's longer reach past the tie comes from where the tie sits). The ends are now **stripped 6 and tinned**: Christopher solders them onto the outlet's L, N and G lugs. Tinning is right for a solder joint; it is banned only under screws and clamps. ⚠️ Taylor (PCBWay) and Gretchen (NextPCB) are quoting rev X (strip 11 / 11 / 12.7, not tinned): a follow-up email goes to Chris for his OK.
+- **PE splice moves to the lid:** the TE 35605 ring now sits on the lid's PEM FH-M4-12 stud (167.5, 60). Four leads in its barrel: inlet PE, outlet G, C15's own PE conductor and the one chassis lead to the front-plate stud.
+- **C15:** A1 now carries its own PE conductor from the C13 PE screw into the lid (main-battery's cut 410; 430 on the sheet, ring hole centre datum). C17's separate charger PE lead is gone.
+- **C17:** lid bond lead (220) and charger PE lead (110) gone. Inlet PE 80, outlet PE 120 (G lug, soldered with C16's FG, no boot: earth lug), chassis lead 310 to the front stud on a Panduit P18-8R-C. Body bonds BF / AR / BR unchanged. ⚠️ main-battery's cuts are 60 / 90 measured from the barrel mouth; this sheet measures from the ring hole (about 18 more); the outlet lead here is 12 longer than main-battery's cut, to confirm in the dressed route.
+- Still open for rev Y: the 41R8 design-out on C12 / C14 (main-battery, straight PN10-56R-D on node B) and the relay fix on C05, C10 and C11.
 
 ## 2026-12-18 rev X: the vendor builds only the crimped-connector cables (MB-44)
 
@@ -80,9 +89,9 @@ NextPCB would not quote: "Supplied Parts: The specifications for the supplied pa
 | C12 | P2 charger − | Home build (rev X). Klauke 41R8 90° up-turned M8 tube lug at node B (route 176.1) | Provisional | Ferrule test-fit in the charger block (Dinkle sibling data on the sheet; fallback bare 10 AWG) |
 | C13 | P3 inverter + | Home build (rev X). UL3321 10 AWG (OD <= 4.45 for PP45), Panduit PN10-56R-D M8 ring; 340 (the ring is longer than the old estimate) | Provisional | Length (review pass 10 wants about +25 mm) |
 | C14 | P4 inverter − | Home build (rev X). Klauke 41R8 90° up-turned M8 tube lug at node B (route 171.4), 235 | Provisional | TB1 check on the unit |
-| C15 | A1 mains in | Home build (rev X), with C17: L/N soldered + booted on the Schurter 3-144-633 inlet lugs (Qualtek Q5-3X-1/4), L-com C13 at the other end: L 320, N 320 (route 117.7), each incl. 150 lid loop; C17's charger PE lead in the C13 PE screw | **Home build** | - |
-| C16 | A2 mains out | Vendor: JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG, 270 to three stripped ends (black and white strip 11, green/yellow strip 12.7), no terminal. At lid assembly Christopher fits the WAGO 221-412 pair and the Panduit JN418-212-DN G joint, the 14 AWG solid tails and the Qualtek 739W-X2/45, then runs the mains insulation test | **Released** | - |
-| C17 | A3 PE bonds + lid PE bond + inlet (D58) | Home build (rev X): Schurter 3-144-633 inlet, PE soldered; TE 35605 M4 splice ring on the front FH-M4-12 stud (4 × 18 AWG: inlet PE 250, outlet PE 310, lid bond 220, charger PE 110); w_pe_bf 110, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C (M3) / P18-8R-C uninsulated (w_pe_bf front M4); Alpha 3075 green/yellow | **Home build** | - |
+| C15 | A1 mains in | Home build (rev Y), with C17: L/N soldered + booted on the Schurter 3-144-633 inlet lugs (Qualtek Q5-3X-1/4), L-com C13 at the other end: L 320, N 320 (route 117.7), each incl. 150 lid loop; PE 430 from the C13 PE screw to C17's lid splice ring (MB-47) | **Home build** | - |
+| C16 | A2 mains out | Vendor: JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG, 270 to three ends stripped 6 and tinned, no terminal (rev Y). At lid assembly Christopher solders them onto the Qualtek 738W-X2/35 lugs, then runs the mains insulation test | **Released** | - |
+| C17 | A3 PE bonds + lid PE bond + inlet (D58) | Home build (rev Y): Schurter 3-144-633 inlet, PE soldered; TE 35605 M4 splice ring on the lid FH-M4-12 stud (4 × 18 AWG: inlet PE 80, outlet PE 120, chassis lead 310 to the front stud on a P18-8R-C, and C15's PE); w_pe_bf 110, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C (M3) / P18-8R-C uninsulated (w_pe_bf front M4); Alpha 3075 green/yellow | **Home build** | - |
 | C18 | Box-air NTC (was J9) | **Removed in rev W:** the ordered BMS board has no J9 (Chris B31, 30 Nov: J209 cut, on-board TH1301 senses box air) | Dropped | - |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what Zep means by "charger cables" | Not a design | — |
 | — | Antenna coax | **Buy** a U.FL pigtail ≥ 250 mm | Not a harness | — |
