@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: MB-45 B modelled (commit b0bb1862), all checks pass; independent review running
+Current task: MB-46 3D viewer of the pack (export helper building GLB and manifest; projects builds the viewer) and MB-45 relay rework (post-review fixes rebuilding)
 Blockers: none
-Next step: fix review findings, tell pcb rev Y lengths, one issue to Chris (footprint exception for the wall-mounted relay)
-Last result: MB-45 B modelled: relay upright on the +y wall, charger -122; no interferences; checks re-running after the 4 mm x shift (pin 30 to charger 7 mm)
+Next step: check rebuild logs (deck-2 post moved to y 16, P1a raised approach); re-run export_web17 on the new model; publish with project model battery; one MB-45 issue to Chris
+Last result: nylon-hardware relay mount built; assembly FAIL (hand to wing nut hit deck-2 post) and P1a R 0.8 x OD, both being fixed
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
@@ -21,4 +21,3 @@ Last result: MB-45 B modelled: relay upright on the +y wall, charger -122; no in
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
-Idle-ok: waiting on the MB-45 independent review subagent (notifies on finish)
