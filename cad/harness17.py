@@ -172,7 +172,7 @@ DIRS = {"w_p1a": (NX, PY, 6), "w_p1b": (PY, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_h2_bplus_a": (NY, NY, 4), "w_h2_load_a": (PX, NY, 4),
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (NY, NX, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PY, 5), "w_h3_relay_85": (PY, PY, 5),
         "w_h5_acsense_a": (PY, PY, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
-        "w_h6_fan": (PZ, NX, 5), "w_h7_coax": (NX, PX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
+        "w_h6_fan": ((0.6, 0.0, 0.8), NX, 5), "w_h7_coax": (NX, PX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PX, NZ, 5),
         "w_a2_l": (PZ, NZ, 2), "w_a2_n": (PZ, NZ, 2), "w_a2_fg": (PZ, NZ, 2),
         "w_a3_pe_in": (NY, (0.811, 0.0, 0.585), 3), "w_a3_pe_out": (NZ, NY, 3), "w_a3_pe_ch": (NY, NY, 3),
         "w_pe_bf": ((S2, 0, -S2), F2_U, 2.0), "w_pe_la": ((-S2, 0, -S2), NZ, 3), "w_pe_lb": ((-S2, 0, -S2), NZ, 3)}

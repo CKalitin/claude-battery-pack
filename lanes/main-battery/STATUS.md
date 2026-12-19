@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-48: relay on deck 2 + post move nearly clean (last: fan lead 0.8 mm into the relay top; lead now leaves the fan upward); helper main-battery-pe-lid on lid earth + soldered outlet 738W-X2/35 (WAGOs out). Lean mode (ops) until midnight
+Current task: MB-48 + MB-47 merged on master (relay on deck 2, post moved, tab gone, lid earth point, soldered outlet, WAGOs deleted); full run g going, publishes to the 3D page regardless of verdict
 Blockers: Chris: stud height for a solid deck 1 (MB-49)
-Next step: safe stop at ~15:15 MST (full run f ends ~15:00, then commit and push; PE-lid helper commits its branch at its own stop, merged after restart)
+Next step: read run g, fix, push; PCB-36 option D build waits for pcb's short antenna outline; then one review and renders in MB-48 / MB-47
 Last result: full run CLEAN (e6a18e52): relay wall mount passes assembly (deck-2 post to y 16), P1a R 1.0 x OD; 3D page republished from this build
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)

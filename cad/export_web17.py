@@ -732,6 +732,8 @@ def main():
     CAB, WIRES, REV = load_sheets(a.sheets)
 
     names = [os.path.basename(s)[:-4] for s in stls]
+    for leg, what in (("l", "live (L), under heat-shrink"), ("n", "neutral (N), under heat-shrink"), ("fg", "earth (FG)")):   # MB-47: C16's three ends at the outlet
+        P.setdefault(f"w_a2_{leg}", ("harnesses", "wire", f"C16 {what} lead soldered onto the outlet lug", "C16 leg from the tie to the Qualtek 738W-X2/35 lug."))
     unknown = [n for n in names if n not in P and n not in RUNS]
     for n in unknown:                                  # new part in a later model: keep it, flag it
         print(f"WARNING no label for {n}: put in group 'harnesses' if w_*, else 'fasteners'")
@@ -828,7 +830,7 @@ def main():
             e["decimated"] = round(info[n]["red"], 3)
         parts.append(e)
     for e in parts:                                     # wire notes: the two ends
-        if e["function"] == "wire":
+        if e["function"] == "wire" and e["node"] in RUNS:
             e["note"] = f"From {RUNS[e['node']][2]}; to {RUNS[e['node']][4]}."
 
     # ---- harnesses

@@ -50,6 +50,14 @@ def bbd(a, b):
     dx = max(b.min.X - a.max.X, a.min.X - b.max.X, 0); dy = max(b.min.Y - a.max.Y, a.min.Y - b.max.Y, 0); dz = max(b.min.Z - a.max.Z, a.min.Z - b.max.Z, 0)
     return (dx * dx + dy * dy + dz * dz) ** 0.5
 
+def mesh_gap(a, b):
+    import os, trimesh
+    f = lambda n: os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_tower17", "stl", n + ".stl")
+    if not (os.path.exists(f(a)) and os.path.exists(f(b))):
+        return None
+    ma, mb = trimesh.load(f(a)), trimesh.load(f(b))
+    return float(min(trimesh.proximity.closest_point(mb, ma.sample(20000))[1].min(), trimesh.proximity.closest_point(ma, mb.sample(20000))[1].min()))
+
 def mind(p, bbs, A, B, cutoff):
     """sorted list of (distance, a, b) for pairs closer than cutoff by bounding box."""
     rows = []
@@ -65,6 +73,11 @@ def mind(p, bbs, A, B, cutoff):
             if lb > min(d, cutoff):
                 break
             d = min(d, SA[i].distance_to(SB[j]))
+        if d < 0.05:                                             # OCC gave ~0: cross-check on the meshes (a malformed swept wire solid read 0.0 against strap_main
+            md = mesh_gap(a, b)                                  # while its STL was 22.3 mm away, 19 Dec); a real contact also reads ~0 on the meshes
+            if md is not None and md > 0.5:
+                print(f"WARNING {a} vs {b}: OCC distance {d:.2f} but meshes {md:.2f} mm apart; using the mesh value (check that solid)")
+                d = md
         if d < float("inf"):
             rows.append((d, a, b))
     return sorted(rows)
