@@ -35,6 +35,8 @@ The agent that did the work is never the one that says it is good enough. A revi
 - **Reviewer subagents** (approved by Chris, 2026-11-27): name each `pcb-review-<gate>` (e.g. `pcb-review-schematic`) in plain words; Opus at high effort (never Sonnet or Haiku); give it only the artifacts and the brief; shut it down when its report is in.
 
 ## What to check
+**First check, before the areas below** (Chris, 2026-12-19: "The best part is no part."): list everything the change adds. An addition without a 'why not delete' line, or one you can delete yourself, is a MAJOR finding. Also list existing parts that could go.
+
 `references/checklist.md`, by area:
 - power entry and protection;
 - start-up and transients;

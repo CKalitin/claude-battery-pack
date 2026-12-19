@@ -10,6 +10,7 @@ The bar: a board an experienced designer would sign off without redrawing anythi
 Read **LESSONS.md** first. It lists the corrections owners have already had to give. Repeating one is the worst kind of mistake.
 
 ## Hard rules
+0. **The best part is no part. Delete first** (Chris, 2026-12-19: "every single decision you make that is a bad one, I delete. The best part is no part."): before proposing any part, net, feature or fix, ask what can be removed, moved, or made to do the job so the problem disappears. Add a part only if none of that works, with a 'why not delete: …' line in the issue and in decisions.md.
 1. **Datasheet or nothing.** Download every IC's datasheet and read the parts you use before choosing values. Never fill a pin, limit or required external part from memory or a search snippet. If a PDF won't download, run `pdftotext -layout`, then try a browser. Only then stop and ask.
 2. **Numbers come from scripts or written calculations**, never mental arithmetic: widths, via counts, dividers, inductor ripple and I_sat, MLCC derating, power, temperatures. Record each formula with its inputs and datasheet page.
 3. **Size a board from real footprints, never from guessed areas** (`references/area-budget.md`). The first guess is usually 2–3× too big.
@@ -17,7 +18,6 @@ Read **LESSONS.md** first. It lists the corrections owners have already had to g
 5. **The schematic is the source of truth** for values, footprints and MPNs. Change the schematic, update the PCB, run the sync check. Never edit those in the PCB.
 6. **Prove, then claim.** ERC/DRC with real severities, the netlist compared with the written spec, renders looked at. "Done" means the gate file exists with pasted outputs (`references/workflow.md`).
 7. **Never silence a check.** Every waiver goes in `design/decisions.md` with its reason.
-8. **The best part is no part.** For every part, ask what fails without it. Remove what can't answer.
 9. **Flag every unconfirmed value with ⚠️.** Cite the manufacturer's document and revision, never a reseller page.
 10. **Write down every exploration,** losing options included: requirements, candidates with numbers, path taken, sources, traps, buy links with dated prices, open items.
 11. **Independent review at every gate** that needs judgement, by a fresh-context reviewer (`pcb-review` skill).
