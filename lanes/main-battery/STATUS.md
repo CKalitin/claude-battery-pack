@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-45 B: modelling the real relay upright beside the charger (charger slid 4 mm), rerouting C05/C10/C11/sense wire
+Current task: MB-45 B modelled (commit b0bb1862), all checks pass; independent review running
 Blockers: none
-Next step: fix assembly order (relay now its own step after deck 1, screwed to the +y wall) and the clearance FAIL, then render and post on MB-45
+Next step: fix review findings, tell pcb rev Y lengths, one issue to Chris (footprint exception for the wall-mounted relay)
 Last result: MB-45 B modelled: relay upright on the +y wall, charger -122; no interferences; checks re-running after the 4 mm x shift (pin 30 to charger 7 mm)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
