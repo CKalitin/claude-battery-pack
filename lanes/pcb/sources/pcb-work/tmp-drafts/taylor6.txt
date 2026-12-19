@@ -1,0 +1,8 @@
+Hi Taylor,
+
+One change to C16 since the rev X drawings I sent. The three free ends are now stripped 6 mm and tinned, instead of stripped 11 mm and 12.7 mm and not tinned, because we will solder them straight onto the outlet. Nothing else on C16 changes: same connector, wire, colours, 270 mm length and tests. The attached C16 rev Y drawing replaces the rev X one, and the attached Excel has the C16 remark updated to match. The other six drawings are unchanged.
+
+Please quote C16 to this drawing, together with the other six cables at 1 set and at 2 sets as in my last email.
+
+Thanks,
+Christopher Kalitin
