@@ -4,7 +4,7 @@ Current task: none active; all waiting
 Blockers: Chris: pick the Wi-Fi antenna on PCB-36; NextPCB: release flex order ASA14; PCBWay and NextPCB: rev X cable prices (PCB-30); Zep: sponsorship reply
 Next step: PCB-36 short-antenna pick to main-battery for the D build and renders; then rev Y (MB-47 C15/C16/C17 changes, relay fix C05/C10/C11), C16 vendor follow-up email for Chris, buy-list update
 
-Last result: PCB-36: main-battery posted option D renders (centred slot, Abracon AANI-FB-0154-1 inside, not checked yet); my read posted; A still recommended
+Last result: PCB-36: D blocked (antenna cable too short; U.FL fixed on the in-production BMS; flip rejected); A (28 mm stub) recommended, waiting on Chris
 Idle-ok: waiting on PCBWay and NextPCB (rev X prices), NextPCB (ASA14 release), Zep, main-battery (rev Y)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
