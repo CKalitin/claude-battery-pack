@@ -14,8 +14,10 @@
 
 ## Next steps
 1. When PCBWay and NextPCB prices arrive, post them on PCB-30 and MB-44, then redo [PCBWay sponsor contact] sponsorship draft.
-2. Rev Z and `reports/home-build-buy-list.md` (about CAD 217 parts, 180 tools) are pushed, with an independent review running. Fix its findings, rerun the checks, then post the buy list on MB-44. Until then Chris should not order from it or build C10/C11.
-3. ⚠️ Open: no maker current rating for the relay push-ons at 20 A (C10, C11).
+2. Rev Z is reviewed and fixed; the buy list (CAD 217 parts, 180 tools) is on MB-44. C12-C14 are HOME BUILD.
+3. C05, C10, C11 stay PROVISIONAL. The Molex piggyback does NOT fit (overlaps pin 85's push-on by 0.40 to 0.65 mm, main-battery message 259) and is deleted. Pin 30 gets a plain DNF10-250FIB-D (clears by 0.70).
+   - My proposal (sent 20 Dec): crimp C10 and a 22 AWG AC_SENSE wire together in that DNF10. Not maker-approved: pull-test each wire on samples. Tapping at charger V+ instead risks the 178 mm unfused limit.
+   - When main-battery sends routes: update the sheets, take line 6 off the buy list, 8 pcs of line 7, repost on MB-44. Chris has been told to hold the order. The PDF's website link wasn't up yet on 20 Dec: retry `project link`.
 
 ## Where things are
 - Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.
