@@ -9,8 +9,7 @@
   - Run `python make_sheets.py --budget --quote`: 16 checks pass on 17 cables. Lengths use the ring hole-centre datum, about 18 mm more than main-battery's barrel-mouth cuts (agreed).
   - Vendors build C02, C04, C06–C09 and C16; Chris builds the rest (MB-44).
 - **PCB-30:** rev X sent to PCBWay ([PCBWay quote contact]) and NextPCB ([NextPCB support contact]) 19 Dec; waiting on their prices.
-  - Follow-up drafts for C16 rev Y: PCBWay draft 6 (attach the C16 rev Y sheet and the rev Y Excel) and NextPCB draft 25 (attach the sheet). Files: `~/private-info/battery/pcb/order-refs.md` names them.
-  - Opus review: FAIL then all fixes applied (Excel I10 remark, wording, sheet length note, quote README). Asked on PCB-30 (19 Dec); send word for word only on his OK.
+  - C16 rev Y follow-ups sent to both on his "Send both" (20 Dec 00:11 UTC). Waiting on prices at 1 and 2 sets.
 - **PCB-36 (decided: A):** Wi-Fi antenna. Abracon PRO-EX-348 28 mm stub on today's RP-SMA bulkhead.
   - D (hidden slot) is blocked: its 93.5 mm built-in cable can't reach the U.FL, which is on the in-production BMS.
   - "Okay, let's do the stub", 19 Dec; main-battery changes P16 and the model.
