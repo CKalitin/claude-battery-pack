@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: none active; cable sheets rev Z reviewed, findings fixed
-Blockers: main-battery: side clearance at the relay push-ons (C05, C10, C11; message 258); NextPCB: release flex order NX-board14 (PCB-34); PCBWay and NextPCB: cable prices (PCB-30); [NextPCB sponsor contact]: sponsorship reply
-Next step: when main-battery confirms the clearance: release C10/C11 as HOME BUILD, send C05 for quote (Chris OKs the email), update the buy list on MB-44
+Blockers: main-battery: new relay routes for C05, C10, C11 without the piggyback (later session); NextPCB: release flex order NX-board14 (PCB-34); PCBWay and NextPCB: cable prices (PCB-30); [NextPCB sponsor contact]: sponsorship reply
+Next step: when the routes arrive: update C05/C10/C11, rerun checks, take line 6 off the buy list (line 7 becomes 8 pcs), repost on MB-44, get C05 quoted (Chris OKs the email)
 
 Last result: cables rev Z: independent review 20 Dec, 0 blockers, 5 majors and the minors fixed, checks 16/16 on 17 cables; buy list posted on MB-44. C12-C14 are HOME BUILD
 ## Vendor waits (no issue)
@@ -23,4 +23,4 @@ Last result: cables rev Z: independent review 20 Dec, 0 blockers, 5 majors and t
   - BMS fab PCBWay, or possibly NextPCB;
   - HVC rev 1.0 is the schematic style reference.
 
-Idle-ok: waiting on main-battery (relay clearance) and vendors (PCB-34, PCB-30)
+Idle-ok: waiting on main-battery (relay routes) and vendors (PCB-34, PCB-30)
