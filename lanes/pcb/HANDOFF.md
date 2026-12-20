@@ -16,7 +16,7 @@
   - "Okay, let's do the stub", 19 Dec; main-battery changes P16 and the model.
 
 ## Next steps
-0. First on 20 Dec (ops): recover the cut ledger rows 100-162 (`git show 06928071:lanes/pcb/requests.md`). One pass is done: 8 kept, rest judged finished. Recheck that judgement, then push the local commits once ops allows.
+0. First on 20 Dec (ops): recover the cut ledger rows 100-162 (`git show 06928071:lanes/pcb/requests.md`). One pass is done: 8 kept, rest judged finished. Recheck that judgement.
 1. When PCBWay and NextPCB prices arrive, post them on PCB-30 and MB-44, then redo the Liam sponsorship draft.
 2. C12 (330) and C14 (200) are on the sheets but on HOLD: when main-battery sends the final routes after its bend pass, update make_sheets (C11 has 0.1 mm margin), then rewrite `reports/home-build-buy-list.md` once.
    - Remove WAGO, JN418, 14 AWG solid, 41R8 and K05.
