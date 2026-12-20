@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: full CAD run p (run n: only the charger-fuse lift-out failed; inverter ring turned to 237 deg), log ~/renders/run_p.log
+Current task: none; Chris's 3 CAD tasks are done
 Blockers: Chris: stud height (MB-49, ~21 Dec), label style (MB-50)
-Next step: when Chris restarts work: ring-end bends (C14 1.1, C12 2.3 x OD) and antenna stub (PCB-36) in one run, then docs, then MB-48 relay bends
-Idle-ok: waiting on full run p
-Last result: SCS prices restored, total 1,903.55; run j CLEAN (41R8 out, MB-44)
+Next step: deck 1 solid when Chris gives the stud height (MB-49), then the SCS order (MB-31)
+Idle-ok: waiting on Chris (MB-49, orders)
+Last result: full run p CLEAN (~/renders/run_p.log): 3 x OD power leads, stub antenna; renders in MB-48 and PCB-36
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

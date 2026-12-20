@@ -113,7 +113,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 - **2151 studs (P1b = C11, P3 = C13): straight ring.** The CAD has always modelled a straight lug here (`harness17.py` `lugS`). pcb's pick: Panduit PN10-56R-D (12–10 AWG, 5/16″, hole 8.4, L 30.7, W 13.2, hole to sleeve end 24.1 mm; Panduit drawing A41186 rev 14). It sits inside the modelled envelope (ring Ø17, 24–30 mm hole to wire).
 - **Node B (P2 = C12, P4 = C14): two straight Panduit PN10-56R-D rings** (19 Dec, MB-44). C12 points at 345°, C14 lies on top at 103°, runs level under deck 2's shelf and rises round the shelf's rear end.
   - Why: the Klauke 41R8 upturned ring (adopted 12 Dec) had no North American stockist, was rated for coarser strand and needed its own crimper. Straight rings deleted all three problems; no part was added. A notch cut in deck 2 for C14 on 19 Dec was deleted again on 20 Dec.
-  - Checks: full run k, 20 Dec.
+  - Checks: full run p, 20 Dec: no interference, clearance and assembly PASS.
   - Earlier sweep (`cad/checks/nodeb_straight_ring_sweep.py`) found every angle blocked: SB175 (0–45°), deck 2 (60–150°), shunt PCB (120–240°), wall (210–345°). It assumed an uncut deck 2 and a bend straight after the sleeve.
   - Losing option, flag ring: the wire still leaves horizontally.
   - ⚠️ PN10 thickness 1.3 and sleeve OD 8.4 are assumed, not on the drawing.
