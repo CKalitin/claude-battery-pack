@@ -4,7 +4,7 @@
 
 ## Where things stand
 - **BMS:** paid at PCBWay 16 Dec (PW-board19 / PW-asm20), ships about 8 Jan. It can't change without a re-spin (~USD 370, 3–4 weeks).
-- **LED board:** NextPCB, waiting on [NextPCB sponsor contact] (PCB-22). **Flex:** NX-board14 still on hold; approved answers were emailed 18 Dec, reminder came 20 Dec. PCB-34 asks Chris to sign in (CAPTCHA) so they go on the EQ page word for word, or to OK a short email.
+- **LED board:** NextPCB, waiting on [NextPCB sponsor contact] (PCB-22). **Flex:** NX-board14 on hold; approved answers posted on the EQ page 20 Dec 05:30 UTC (PCB-34), waiting for release.
 - **Cables:** `cables/make_sheets.py` is the single source, rev Y (MB-47 lid outlet with solder lugs).
   - Run `python make_sheets.py --budget --quote`: 16 checks pass on 17 cables. Lengths use the ring hole-centre datum, about 18 mm more than main-battery's barrel-mouth cuts (agreed).
   - Vendors build C02, C04, C06–C09 and C16; Chris builds the rest (MB-44).
