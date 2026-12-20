@@ -2,7 +2,7 @@
 
 Current task: none tonight; restarted on the new rules, 41R8 design-out done (run j CLEAN)
 Blockers: Chris: erase old versions from the public history (MB-51), stud height (MB-49, ~21 Dec), label style (MB-50)
-Next step: 20 Dec: ring-end bends (C14 1.1, C12 2.3 x OD) and the antenna stub swap (PCB-36) in one run, then docs (harnesses, crimps, BOM), then MB-48 relay bends
+Next step: 20 Dec: put the SCS prices back (HANDOFF), then ring-end bends (C14 1.1, C12 2.3 x OD) and the antenna stub swap (PCB-36) in one run, then docs (harnesses, crimps, BOM), then MB-48 relay bends
 Idle-ok: ops stopped work for the night (usage); resume in the morning of 20 Dec
 Last result: vendor mail, order details and SCS prices out of the current public files (MB-51); before that, run j CLEAN (41R8 out, MB-44)
 
