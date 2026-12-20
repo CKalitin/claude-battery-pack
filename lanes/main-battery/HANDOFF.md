@@ -4,7 +4,7 @@
 **Current answer:** the CAD is published (https://projects.ckalitin.com/p/battery/3d). Orders wait on Chris (MB-28 to MB-33). The SCS order (MB-31) waits on deck 1 (MB-49).
 
 ## Exact next step
-Nothing is open on our side. Chris's 3 CAD tasks (19 Dec) are done: full run p CLEAN, renders in MB-48 and PCB-36, lengths sent to pcb (C10 140, C11 330, C12 280, C13 320, C14 160 mm). Next work starts when Chris gives the cell stud height (MB-49).
+Nothing is open on our side. Chris's 3 CAD tasks (19 Dec) are done: full run p CLEAN, renders in MB-48 and PCB-36, pcb's sheet lengths are C10 160, C11 350, C12 300, C13 340, C14 180 mm (rev Z). Next work starts when Chris gives the cell stud height (MB-49).
 
 ## How the power leads work now
 - C10 to C14 are straight runs and true arcs at 3 x OD (R 17.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py` (compiled; about 5 to 10 min a wire). `harness17.DRESSED` keeps `wire_router.py` from moving them.

@@ -96,13 +96,15 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | — Sense flex | Flex PCB tail → J1 FPC | — | made with the flex (pcb lane) | — | — |
 
 ### DC power (105 ℃ fine-strand, tinned lugs, adhesive heat shrink)
-| ID | From → to | Wire | Ends | Current / fuse | Length (route → order) |
+| ID | From → to | Wire | Ends | Current / fuse | Length (route → barrel-mouth cut; sheet length) |
 |---|---|---|---|---|---|
-| **P1a Charger + to relay** | NPB-360 TB V+ (−124, 38, 240) → relay pin 30 (−141, 59, 286) | 10 AWG red | TB: bootlace ferrule ⚠️ (DT-66 screw terminal) → 6.3 mm FASTON receptacle for 10–12 AWG ⚠️, **horizontal along +y onto relay pin 30** (MB-48: the relay lies on its side on deck 2) | 20 A | 87 → **140** mm (route + 50, rounded up to 10) |
-| **P1b Relay to fuse** | relay pin 87 (−141, 73, 286) → 2151 charger stud (45, −45, 282), straight ring (harness17 lugS, 154°) | 10 AWG red | FASTON → 5/16″ (M8) ring (2151 output stud is 5/16″, audit 2026-12-03) | 20 A; MRBF 30 A; **leaves relay pin 87** (MB-48: relay on its side) | 273 → **330** mm |
-| **P2 Charger −** | NPB-360 TB V− (−124, 18, 240) → shunt node B (−80.5, −59, 256), straight ring at 345° | 10 AWG black | ferrule → M8 ring (node-B bolt M8 ✓) | 20 A | 222 → **280** mm |
-| **P3 Inverter +** | NTS-400P TB1 (red 1327) (−111, −9, 290) → 2151 inverter stud (71, −45, 282), straight ring (lugS, 237°, 24 mm hole to wire) | 10 AWG red (max for 261G2) | **Anderson 1327 + 261G2-LPBK** → 5/16″ (M8) ring | 41 A at 400 W, 11 V; MRBF 50 A | 261 → **320** mm |
-| **P4 Inverter −** | TB1 (black 1327G6) → node B | 10 AWG black | 1327G6 + 261G2-LPBK → M8 ring (node-B bolt M8 ✓) | 41 A | 104 → **160** mm |
+| **P1a Charger + to relay** | NPB-360 TB V+ (−124, 38, 240) → relay pin 30 (−132, 35, 285) | 10 AWG red | TB: bootlace ferrule ⚠️ (DT-66 screw terminal) → 6.3 mm FASTON receptacle for 10–12 AWG ⚠️, **horizontal along +y onto relay pin 30** (MB-48: the relay lies on its side on deck 2) | 20 A | 87 → **140** mm barrel-mouth cut (route + 50, rounded up to 10); sheet 160 |
+| **P1b Relay to fuse** | relay pin 87 (−132, 35, 303) → 2151 charger stud (45, −45, 282), straight ring (harness17 lugS, 154°) | 10 AWG red | FASTON → 5/16″ (M8) ring (2151 output stud is 5/16″, audit 2026-12-03) | 20 A; MRBF 30 A; **leaves relay pin 87** (MB-48: relay on its side) | 273 → **330** mm barrel-mouth cut; sheet 350 |
+| **P2 Charger −** | NPB-360 TB V− (−124, 18, 240) → shunt node B (−80.5, −59, 256), straight ring at 345° | 10 AWG black | ferrule → M8 ring (node-B bolt M8 ✓) | 20 A | 222 → **280** mm barrel-mouth cut; sheet 300 |
+| **P3 Inverter +** | NTS-400P TB1 (red 1327) (−111, −9, 290) → 2151 inverter stud (71, −45, 282), straight ring (lugS, 237°, 24 mm hole to wire) | 10 AWG red (max for 261G2) | **Anderson 1327 + 261G2-LPBK** → 5/16″ (M8) ring | 41 A at 400 W, 11 V; MRBF 50 A | 261 → **320** mm barrel-mouth cut; sheet 340 |
+| **P4 Inverter −** | TB1 (black 1327G6) → node B | 10 AWG black | 1327G6 + 261G2-LPBK → M8 ring (node-B bolt M8 ✓) | 41 A | 104 → **160** mm barrel-mouth cut; sheet 180 |
+
+**Which length to build to:** pcb's cable sheets (rev Z), measured from ring hole or terminal tip. The bold lengths above are bare cuts between barrel mouths, so they read shorter.
 
 **Bends (20 Dec):** all five leads are straight runs joined by true arcs at 3 × OD on the centre line (R 17.4 mm). `cad/route_arcs.py` searches the corner points against the clearance map; the corners are in `cad/harness17_arcs.json`.
 - Before, the elastic router left bends of 1.4 to 2.9 × OD, because it could trade radius against clearance.
@@ -194,8 +196,8 @@ Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = mode
 | H2 | GND: node-A ring -> J3-6 | 284 | **340** |
 | H2b | BMS plated hole H201 (M3 ring) -> rear −y S-M3-0 bond nut (M3 ring) | see PE bond leads | |
 | H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 221 | **275 of the GV14's own 380 mm** |
-| H3 | J6 -> relay pin 86 | 82.5 | **140** (route + 50; relay on its side, MB-48) |
-| H3 | J6 -> relay pin 85 | 106.7 | **160** (route + 50; relay on its side, MB-48) |
+| H3 | J6 -> relay pin 86 | 84.4 | **140** (route + 50; relay on its side, MB-48) |
+| H3 | J6 -> relay pin 85 | 108.8 | **170** (pcb's sheet length; relay on its side, MB-48) |
 | H5 | J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF) | 107.7 | **170** (route + 50 = 160; pcb min-length was 172.6 at 119 mm, so re-derived as 107.7 + 43.6 + 10 = 161.3 → 170 ⚠️ pcb to re-check; MB-48) |
 | H3 | J7 -> inverter CN301 | 111 | **170** |
 | H4 | lid button -> J8 | 103 + 150 | **310** |
