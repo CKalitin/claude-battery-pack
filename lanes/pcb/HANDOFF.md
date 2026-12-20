@@ -1,4 +1,4 @@
-# pcb handoff (19 Dec 2026, 23:40 UTC)
+# pcb handoff (20 Dec 2026, stopped for the night)
 
 **Goal:** the pack's PCBs (BMS, front LED board, flex sense harness) and its wiring harness drawings, plus vendor orders and quotes. Chris's words: `decisions.md`. Status: `STATUS.md`. History: `~/private-info/battery/pcb/from-repo-20261219/lane-private/` (not in git: this repo is public).
 
@@ -11,12 +11,12 @@
 - **PCB-30:** rev X sent to PCBWay (Taylor) and NextPCB (Gretchen) 19 Dec; waiting on their prices.
   - Follow-up drafts for C16 rev Y: `~/private-info/battery/pcb/from-repo-20261219/tmp-drafts/taylor6.txt` (attach C16 rev Y and `~/private-info/battery/pcb/from-repo-20261219/pcbway-quotes/harness-1218/W703793A-wire-assembly-quotation-revY.xlsx`), `gretchen25.txt` (attach C16 rev Y).
   - Opus review: FAIL then all fixes applied (Excel I10 remark, wording, sheet length note, quote README). Asked on PCB-30 (19 Dec); send word for word only on his OK.
-- **PCB-36 (decided: A):** Wi-Fi antenna. Recommended: A, Abracon PRO-EX-348 28 mm stub on today's RP-SMA bulkhead.
+- **PCB-36 (decided: A):** Wi-Fi antenna. Abracon PRO-EX-348 28 mm stub on today's RP-SMA bulkhead.
   - D (hidden slot) is blocked: its 93.5 mm built-in cable can't reach the U.FL, which is on the in-production BMS.
-  - Drafts and figures: `sources/antenna/` (copy of /home/claude/issues-drafts/ant/).
-  - Decided A ("Okay, let's do the stub"), 19 Dec; main-battery told to change P16 and the model.
+  - "Okay, let's do the stub", 19 Dec; main-battery changes P16 and the model.
 
 ## Next steps
+0. First on 20 Dec (ops): recover the cut ledger rows 100-162 (`git show 06928071:lanes/pcb/requests.md`). One pass is done: 8 kept, rest judged finished. Recheck that judgement, then push the local commits once ops allows.
 1. When PCBWay and NextPCB prices arrive, post them on PCB-30 and MB-44, then redo the Liam sponsorship draft.
 2. C12 (330) and C14 (200) are on the sheets but on HOLD: when main-battery sends the final routes after its bend pass, update make_sheets (C11 has 0.1 mm margin), then rewrite `reports/home-build-buy-list.md` once.
    - Remove WAGO, JN418, 14 AWG solid, 41R8 and K05.
@@ -27,5 +27,5 @@
 - Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.
 - Skills: `skills/pcb-design`, `skills/pcb-review`. Reports: `reports/`.
 - No running jobs. No crons.
-- **This repo is PUBLIC.** No quotes, invoices, order pages, emails, drafts, makers' files or contact details in it. Those live in ~/pcb-work (never delete it). History is not rewritten: workflow is asking Chris.
+- **This repo is PUBLIC.** No quotes, invoices, order pages, emails, drafts, makers' files or contact details in it. Those go in `~/private-info/battery/pcb/`; never delete ~/pcb-work. Chris: old versions stay, no history rewrite (MB-51).
 - His spending limit and other private decisions: `~/private-info/battery/pcb/private-decisions.md`.
