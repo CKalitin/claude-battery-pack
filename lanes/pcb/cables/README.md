@@ -1,6 +1,6 @@
-# Cable assemblies for NextPCB (rev Y, 2026-12-19)
+# Cable assemblies for NextPCB (rev Z, 2026-12-20)
 
-**Rev X: the vendor builds only the cables with Mini-Fit Jr or JST crimps: C02, C04, C06, C07, C08, C09 and C16 RELEASED for quotation** (`quote/harness-quote-X.zip`, 1 and 2 sets). Christopher builds C03, C15 and C17 himself (HOME BUILD), and C10–C14 once the relay layout is settled (Chris, MB-44, 18 Dec: "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff ... I'm completely fine with doing high voltage harnesses myself"). C16 now ships with stripped ends; the WAGO and G joints and the mains insulation test happen at lid assembly. C05 joins the vendor set when the relay layout is settled. Status: 7 ready for the vendor, 3 home build, 4 provisional, 2 blocked (C10, C11), C01 not ordered.
+**Rev X: the vendor builds only the cables with Mini-Fit Jr or JST crimps: C02, C04, C06, C07, C08, C09 and C16 RELEASED for quotation** (`quote/harness-quote-X.zip`, 1 and 2 sets). Christopher builds C03, C15 and C17 himself (HOME BUILD), and C10–C14, whose routes are final since rev Z (Chris, MB-44, 18 Dec: "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff ... I'm completely fine with doing high voltage harnesses myself"). C16 now ships with stripped ends; the WAGO and G joints and the mains insulation test happen at lid assembly. C05 joins the vendor set when the relay layout is settled. Status: 7 ready for the vendor, 3 home build, 6 provisional, 0 blocked (C10, C11), C01 not ordered.
 
 - `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
   - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
@@ -16,6 +16,26 @@
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
 
 
+## 2026-12-20 rev Z: final 10 AWG routes, relay not moved
+
+- main-battery's full CAD run is clean with all five 10 AWG leads on true 3 × OD bends, and the relay stays where it is. The hold on C12 and C14 is off.
+- Lengths on these sheets run terminal datum to terminal datum; main-battery's order lengths are conductor cuts (barrel mouth to barrel mouth), so ours read longer.
+
+| Cable | Route (mm) | main-battery's cut (mm) | Sheet length (mm) | Was, rev Y (mm) |
+|---|---|---|---|---|
+| C10 | 87.4 | 140 | 160 | 210 |
+| C11 | 273.1 | 330 | 350 | 340 |
+| C12 | P2 charger − | Home build (rev Z), 10 AWG 1332 FEP, 300. Panduit PN10-56R-D M8 ring at node B, bottom of the stack | Provisional | Ferrule test-fit in the charger block (Dinkle sibling data on the sheet; fallback bare 10 AWG) |
+| C13 | P3 inverter + | Home build (rev Z), 10 AWG 1332 FEP, 340. Panduit PN10-56R-D M8 ring | Provisional | TB1 check on the unit |
+| C14 | P4 inverter − | Home build (rev Z), 10 AWG 1332 FEP, 180. Panduit PN10-56R-D M8 ring at node B, on top of C12 | Provisional | TB1 check on the unit |
+
+- **C05:** the coil − lead goes 160 → 170, because its route grew to 108.8 mm; 160 passed the length check by only 1.5 mm. Coil + stays 160, AC sense 175.
+- **C10 and C11 wire:** now the same CNC Tech 1332 FEP 10 AWG as C12 to C14. The UL3321 class they named has no buyable wire that fits.
+- **Relay push-ons, now exact parts:** C10 on pin 30 is the Molex 19013-0033 insulated piggyback. It replaces the TE 62253-2, which is bare and grips insulation from 3.81 mm (the wire is 3.68). C11 on pin 87 is the Panduit DNF10-250FIB-D, and C05 uses three DNF18-250FIB-M. ⚠️ No maker gives a current rating: feel-check at 20 A on the first charge.
+- **Outlet L / N sleeves:** Qualtek Q2-F3X-1/4 is thin wall with no adhesive (maker's datasheet); C17's note said adhesive-lined. The size is right, and the 1/4 in adhesive type (Q5-3X, 6.0 supplied) is too small for that joint.
+- **C17 front bond (PE BF):** stays 110. main-battery's 84 mm route draws its slack as a loop inside that length (93 usable), so the sheet keeps the taut route, 50.8.
+- **Vendor cables:** no change to any cable being quoted (C02, C04, C06 to C09, C16). C16 is the same as rev Y.
+
 ## 2026-12-19 rev Y: lid outlet with solder lugs (MB-47)
 
 - main-battery MB-47 (19 Dec), from Chris: "Why do you need Wagos or butt splices in the first place? Delete the fucking part". The lid outlet is now the Qualtek 738W-X2/35 with solder lugs. The WAGO 221-412 pair, the Panduit JN418-212-DN G joint, the 14 AWG solid tails and the IDC outlet 739W-X2/45 are gone.
@@ -24,7 +44,7 @@
 - **C15:** A1 now carries its own PE conductor from the C13 PE screw into the lid (main-battery's cut 410; 430 on the sheet, ring hole centre datum). C17's separate charger PE lead is gone.
 - **C17:** lid bond lead (220) and charger PE lead (110) gone. Inlet PE 80, outlet PE 120 (G lug, soldered with C16's FG, no boot: earth lug), chassis lead 310 to the front stud on a Panduit P18-8R-C. Body bonds BF / AR / BR unchanged. ⚠️ main-battery's cuts are 60 / 90 measured from the barrel mouth; this sheet measures from the ring hole (about 18 more); main-battery accepted the outlet lead 12 longer (wider arc, 19 Dec, not yet re-modelled ⚠️). Outlet L / N: 15 mm Qualtek Q2-F3X-1/4 heat-shrink over lug and joint (main-battery step 17c); G bare.
 - **41R8 designed out** (main-battery run j, 19 Dec): C12 and C14 end on straight Panduit PN10-56R-D rings at node B (C12 bottom, 330 along the front wall; C14 on top, 200 through a deck-2 notch). The Klauke 41R8 and the K05 crimper are no longer needed. ⚠️ HOLD C12 / C14 until main-battery's ring-end bend pass. C11 (P1b) route 275, length 340.
-- Still open for rev Y: the relay fix on C05, C10 and C11.
+- Relay fix on C05, C10 and C11: closed in rev Z.
 
 ## 2026-12-18 rev X: the vendor builds only the crimped-connector cables (MB-44)
 
@@ -79,17 +99,17 @@ NextPCB would not quote: "Supplied Parts: The specifications for the supplied pa
 |---|---|---|---|---|
 | C01 | Shunt, J2 | **Not ordered: Chris already has the shunt harness (3 Dec, via ops)** | Dropped | - |
 | C02 | Power taps, J3 | Custom | Provisional | Lengths; M8 ring MPN |
-| C03 | Chassis, H201 (H2b) | Alpha 3051 22 AWG green/yellow, Panduit PN18-6R-C M3 ring both ends, D58: H201 → rear plate −y S-M3-0 nut, 140 (route 87.6, f960fca; U-turn at the rear ring dressed ≥ 5.1 mm radius) | **Home build** (rev X) | - |
+| C03 | Chassis, H201 (H2b) | Alpha 3051 22 AWG green/yellow, Panduit PN18-6R-C M3 ring both ends, D58: H201 → rear plate −y S-M3-0 nut, 140 (route 92.7; U-turn at the rear ring dressed ≥ 5.1 mm radius) | **Home build** (rev X) | - |
 | C04 | GV14 coil, J4 | Adapter: Molex 39-01-2020 + 2 × 39-00-0038, Alpha 3051 22 AWG red / black 130, ends stripped 9.5 + tinned; CWT-9002 sleeves are Chris's step (not supplied) | **Released** | - |
-| C05 | Relay + AC sense, J6 | Custom; AC_SENSE plain 22-18 AWG receptacle on C10's piggyback tab | Provisional | Lengths; fit beside 85/86; receptacle MPNs |
+| C05 | Relay + AC sense, J6 | Custom: 3 × Panduit DNF18-250FIB-M; AC_SENSE goes on C10's piggyback tab | Provisional | Trial fit beside 85/86; vendor or Chris builds it |
 | C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | Provisional | Length |
 | C07 | Lid button, J8 | Vendor buys E-Switch PV1F240SS; Alpha 3051 blue / black 300 soldered to the lugs, Qualtek Q5-3X-3/16 boots | **Released** | - |
 | C08 | LED board, J5 | Custom (nearest to a standard cable: 2×2 Mini-Fit Jr both ends, 1:1) | Provisional | 140 mm (layout A) |
 | C09 | Inverter fan (80 mm, D54) | Vendor buys SameSky CFM-8015CF-130-301, trims its bare leads to 110, JST SXH-001T-P0.6 + XHP-3 | **Released** | - |
-| C10, C11 | P1a, P1b charger + | Home build (rev X). C10 carries TE 62253-2 piggyback (14-10 AWG) on relay 30; C11 ends on a Panduit PN10-56R-D M8 ring at the 2151 stud | Blocked | FASTON A rating at 20 A, relay position (review pass 10), ferrule test-fit in the charger block |
-| C12 | P2 charger − | Home build (rev X). Klauke 41R8 90° up-turned M8 tube lug at node B (route 176.1) | Provisional | Ferrule test-fit in the charger block (Dinkle sibling data on the sheet; fallback bare 10 AWG) |
-| C13 | P3 inverter + | Home build (rev X). UL3321 10 AWG (OD <= 4.45 for PP45), Panduit PN10-56R-D M8 ring; 340 (the ring is longer than the old estimate) | Provisional | Length (review pass 10 wants about +25 mm) |
-| C14 | P4 inverter − | Home build (rev X). Klauke 41R8 90° up-turned M8 tube lug at node B (route 171.4), 235 | Provisional | TB1 check on the unit |
+| C10, C11 | P1a, P1b charger + | Home build (rev Z), 10 AWG 1332 FEP. C10 160 carries the piggyback receptacle on relay 30; C11 350 ends on a Panduit PN10-56R-D M8 ring at the 2151 stud | Provisional | Push-on receptacle rating at 20 A, ferrule test-fit in the charger block |
+| C12 | P2 charger − | Home build (rev Z), 10 AWG 1332 FEP, 300. Panduit PN10-56R-D M8 ring at node B, bottom of the stack | Provisional | Ferrule test-fit in the charger block (Dinkle sibling data on the sheet; fallback bare 10 AWG) |
+| C13 | P3 inverter + | Home build (rev Z), 10 AWG 1332 FEP, 340. Panduit PN10-56R-D M8 ring | Provisional | TB1 check on the unit |
+| C14 | P4 inverter − | Home build (rev Z), 10 AWG 1332 FEP, 180. Panduit PN10-56R-D M8 ring at node B, on top of C12 | Provisional | TB1 check on the unit |
 | C15 | A1 mains in | Home build (rev Y), with C17: L/N soldered + booted on the Schurter 3-144-633 inlet lugs (Qualtek Q5-3X-1/4), L-com C13 at the other end: L 320, N 320 (route 117.7), each incl. 150 lid loop; PE 430 from the C13 PE screw to C17's lid splice ring (MB-47) | **Home build** | - |
 | C16 | A2 mains out | Vendor: JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG, 270 to three ends stripped 6 and tinned, no terminal (rev Y). At lid assembly Christopher solders them onto the Qualtek 738W-X2/35 lugs, then runs the mains insulation test | **Released** | - |
 | C17 | A3 PE bonds + lid PE bond + inlet (D58) | Home build (rev Y): Schurter 3-144-633 inlet, PE soldered; TE 35605 M4 splice ring on the lid FH-M4-12 stud (4 × 18 AWG: inlet PE 80, outlet PE 120, chassis lead 310 to the front stud on a P18-8R-C, and C15's PE); w_pe_bf 110, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C (M3) / P18-8R-C uninsulated (w_pe_bf front M4); Alpha 3075 green/yellow | **Home build** | - |
