@@ -17,6 +17,7 @@
 
 ## Next steps
 0. First on 20 Dec (ops): recover the cut ledger rows 100-162 (`git show 06928071:lanes/pcb/requests.md`). One pass is done: 8 kept, rest judged finished. Recheck that judgement.
+0b. Then (ops, private-info policy): move order numbers and sales contacts' names out of the current files into `~/private-info/battery/pcb/`, leaving a pointer. Prices stay; history untouched. Files: HANDOFF, STATUS, decisions.md, both `hw/fab-notes.md`, flex/design.md, flex/fab/README, flex/fan-study/README, bms layout-guidelines, cables/README, publicity-nextpcb.md, reports/harness-route + harness_route.py, blog/pcb-value-adding-time.md. Grep again first.
 1. When PCBWay and NextPCB prices arrive, post them on PCB-30 and MB-44, then redo the Liam sponsorship draft.
 2. C12 (330) and C14 (200) are on the sheets but on HOLD: when main-battery sends the final routes after its bend pass, update make_sheets (C11 has 0.1 mm margin), then rewrite `reports/home-build-buy-list.md` once.
    - Remove WAGO, JN418, 14 AWG solid, 41R8 and K05.
