@@ -14,8 +14,9 @@
 
 ## Next steps
 1. When PCBWay and NextPCB prices arrive, post them on PCB-30 and MB-44, then redo [PCBWay sponsor contact] sponsorship draft.
-2. Rev Z and `reports/home-build-buy-list.md` (about CAD 217 parts, 180 tools) are pushed, with an independent review running. Fix its findings, rerun the checks, then post the buy list on MB-44. Until then Chris should not order from it or build C10/C11.
-3. ⚠️ Open: no maker current rating for the relay push-ons at 20 A (C10, C11).
+2. Rev Z is reviewed and fixed; the buy list (CAD 217 parts, 180 tools) is on MB-44. C12-C14 are HOME BUILD.
+3. C05, C10, C11 stay PROVISIONAL until main-battery confirms side clearance at the relay (message 258): push-ons are 8.9 to 9.65 mm wide, its model 8.5, and the Molex second tab is bare metal. Fallback, unchecked: take AC_SENSE from the charger V+ terminal and delete the piggyback.
+   - Confirmed: set C10/C11 to HOME BUILD, get C05 quoted, drop the hold from the buy list and tell Chris on MB-44.
 
 ## Where things are
 - Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.

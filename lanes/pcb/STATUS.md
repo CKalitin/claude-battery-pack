@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: cable sheets rev Z and home-build buy list: independent review running
-Blockers: NextPCB: release flex order NX-board14 (answers posted on the EQ page 20 Dec 05:30 UTC, PCB-34); PCBWay and NextPCB: cable prices, C16 to rev Y (PCB-30); [NextPCB sponsor contact]: sponsorship reply
-Next step: fix review findings, rerun the 16 checks, then post the new buy list on MB-44; post cable prices on PCB-30 and MB-44 when they arrive
+Current task: none active; cable sheets rev Z reviewed, findings fixed
+Blockers: main-battery: side clearance at the relay push-ons (C05, C10, C11; message 258); NextPCB: release flex order NX-board14 (PCB-34); PCBWay and NextPCB: cable prices (PCB-30); [NextPCB sponsor contact]: sponsorship reply
+Next step: when main-battery confirms the clearance: release C10/C11 as HOME BUILD, send C05 for quote (Chris OKs the email), update the buy list on MB-44
 
-Last result: cables rev Z (e8d6f3d2): final 10 AWG routes, exact relay push-ons (Molex 19013-0033, Panduit DNF10/DNF18-250FIB), checks 16/16 on 17 cables; buy list rewritten (reports/home-build-buy-list.md), not yet reviewed. PCB-36 closed (stub antenna)
+Last result: cables rev Z: independent review 20 Dec, 0 blockers, 5 majors and the minors fixed, checks 16/16 on 17 cables; buy list posted on MB-44. C12-C14 are HOME BUILD
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
@@ -23,4 +23,4 @@ Last result: cables rev Z (e8d6f3d2): final 10 AWG routes, exact relay push-ons 
   - BMS fab PCBWay, or possibly NextPCB;
   - HVC rev 1.0 is the schematic style reference.
 
-Idle-ok: waiting on the review of rev Z; then NextPCB's flex release (PCB-34) and vendor prices (PCB-30)
+Idle-ok: waiting on main-battery (relay clearance) and vendors (PCB-34, PCB-30)
