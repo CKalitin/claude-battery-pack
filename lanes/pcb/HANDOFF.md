@@ -1,6 +1,6 @@
 # pcb handoff (19 Dec 2026, 23:40 UTC)
 
-**Goal:** the pack's PCBs (BMS, front LED board, flex sense harness) and its wiring harness drawings, plus vendor orders and quotes. Chris's words: `decisions.md`. Status: `STATUS.md`. History: `~/pcb-work/from-repo-20261219/lane-private/` (not in git: this repo is public).
+**Goal:** the pack's PCBs (BMS, front LED board, flex sense harness) and its wiring harness drawings, plus vendor orders and quotes. Chris's words: `decisions.md`. Status: `STATUS.md`. History: `~/private-info/battery/pcb/from-repo-20261219/lane-private/` (not in git: this repo is public).
 
 ## Where things stand
 - **BMS:** paid at PCBWay 16 Dec (W703793AS1P19 / T-1P20), ships about 8 Jan. It can't change without a re-spin (~USD 370, 3–4 weeks).
@@ -9,7 +9,7 @@
   - Run `python make_sheets.py --budget --quote`: 16 checks pass on 17 cables. Lengths use the ring hole-centre datum, about 18 mm more than main-battery's barrel-mouth cuts (agreed).
   - Vendors build C02, C04, C06–C09 and C16; Chris builds the rest (MB-44).
 - **PCB-30:** rev X sent to PCBWay (Taylor) and NextPCB (Gretchen) 19 Dec; waiting on their prices.
-  - Follow-up drafts for C16 rev Y: `~/pcb-work/from-repo-20261219/tmp-drafts/taylor6.txt` (attach C16 rev Y and `~/pcb-work/from-repo-20261219/pcbway-quotes/harness-1218/W703793A-wire-assembly-quotation-revY.xlsx`), `gretchen25.txt` (attach C16 rev Y).
+  - Follow-up drafts for C16 rev Y: `~/private-info/battery/pcb/from-repo-20261219/tmp-drafts/taylor6.txt` (attach C16 rev Y and `~/private-info/battery/pcb/from-repo-20261219/pcbway-quotes/harness-1218/W703793A-wire-assembly-quotation-revY.xlsx`), `gretchen25.txt` (attach C16 rev Y).
   - Opus review: FAIL then all fixes applied (Excel I10 remark, wording, sheet length note, quote README). Asked on PCB-30 (19 Dec); send word for word only on his OK.
 - **PCB-36 (decided: A):** Wi-Fi antenna. Recommended: A, Abracon PRO-EX-348 28 mm stub on today's RP-SMA bulkhead.
   - D (hidden slot) is blocked: its 93.5 mm built-in cable can't reach the U.FL, which is on the in-production BMS.
@@ -24,8 +24,8 @@
 3. Relay fix on C05, C10 and C11 (rev Y open item).
 
 ## Where things are
-- Sources copied from ~/pcb-work: `~/pcb-work/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.
+- Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.
 - Skills: `skills/pcb-design`, `skills/pcb-review`. Reports: `reports/`.
 - No running jobs. No crons.
 - **This repo is PUBLIC.** No quotes, invoices, order pages, emails, drafts, makers' files or contact details in it. Those live in ~/pcb-work (never delete it). History is not rewritten: workflow is asking Chris.
-- His spending limit and other private decisions: `~/pcb-work/private-decisions.md`.
+- His spending limit and other private decisions: `~/private-info/battery/pcb/private-decisions.md`.

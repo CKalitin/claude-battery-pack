@@ -17,7 +17,11 @@ Formerly `requests.md` (removed 19 Dec 2026). New requests from Chris go here. L
 - PCB-30: "Decision: Send both" (taylor5 to PCBWay, gretchen24 to NextPCB): sent 19 Dec.
 - MB-44 (18 Dec, via main-battery): "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff ... I'm completely fine with doing high voltage harnesses myself" → vendor builds C02, C04, C06–C09, C16; he builds the rest.
 - MB-47 (19 Dec, via main-battery): "Why do you need Wagos or butt splices in the first place? Delete the fucking part" → outlet with solder lugs, cables rev Y.
-- PCB-36 (open): antenna too big; his questions so far are in the issue thread.
+- PCB-36 (19 Dec): "Okay, let's do the stub": Abracon PRO-EX-348 on the rear bulkhead.
+
+## Public repo (19 Dec)
+- 19 Dec (via ops): "Keep the battery pack repo public. Just any sensitive information, take it out of the repo and store it somewhere in a private repo." Mine is in `~/private-info/battery/pcb/`.
+- 19 Dec (MB-51, in chat to main-battery): "Don't erase them. Keep those in the public repo." No history rewrite.
 
 ## Decisions and preferences restored from the old ledger (19 Dec)
 The old ledger ran to row 162; rows 99–162 were cut on 18–19 Dec. These are the ones that still matter, in his words. The rest were finished one-off asks (full rows: `git show 06928071:lanes/pcb/requests.md`).
@@ -28,7 +32,7 @@ The old ledger ran to row 162; rows 99–162 were cut on 18–19 Dec. These are 
 - 15 Dec (PCB-22, on an email draft): "Email a lot more to the point". Keep vendor emails short.
 - 16 Dec (PCB-22): "signed in, we should have answered on teh eq page instead of this shouldn't we have?" Answer a fab's engineering question on its EQ page, not by email.
 - 17 Dec (chat): "LED rev D? I ordered the board, there is no next revision". Propose no LED rev D.
-- 16 Dec (PCB-30): his spending limit for the boards and cables is a decision too, kept out of this public repo: `~/pcb-work/private-decisions.md`.
+- 16 Dec (PCB-30): his spending limit for the boards and cables is a decision too, kept out of this public repo: `~/private-info/battery/pcb/private-decisions.md`.
 
 ## Ledger (rows 1–99; the Status column is as of the last update, the issues are live)
 
