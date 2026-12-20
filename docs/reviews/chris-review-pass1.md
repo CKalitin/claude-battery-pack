@@ -37,7 +37,7 @@ The cassette module and the red shell could be shown at Tesla today. The lid-off
 - Bottom head underside z 310.4 vs inverter top 310.3: 0.1 mm clearance.
 - `assembly_v17.py` passes it: it checks access, not thread engagement.
 - **Change:** the PCB becomes its own bridge. Extend the outline to the existing posts (x −109…105, y −19…40), with a notch in the +x edge so J204/J205 plugs still mate. Bare 1.6 mm FR4 over 214 mm: first mode ≈ 38 Hz est. → use 2.4 mm FR4 or one adhesive bumper on the inverter top.
-- Saves: bridge + 4 one-mm spacers + 8 screws = **−13 pieces, ≈ −88 g, −[SCS price]** est., ≈ 1.9 mm of height, and the ".125 only, out of stock at SCS" trap.
+- Saves: bridge + 4 one-mm spacers + 8 screws = **−13 pieces, ≈ −88 g, −$56** est., ≈ 1.9 mm of height, and the ".125 only, out of stock at SCS" trap.
 - Risk: PCB re-outline; B26 limited +x for harness room, so the tongues must be bare board. Interim fix if not done: M3 through-screw with a thin nut, or M3 tapped G10.
 
 ### 4. Nothing ties any wire to the structure. REDESIGN (verified)
@@ -57,20 +57,20 @@ The cassette module and the red shell could be shown at Tesla today. The lid-off
 - Saves ≈ 45 mm of 175 A copper, ≈ 20 g, a few $. Cheaper alternative: a fillet or wider overlap at the corner (no path gain). Risk: coil-lead exit side, diagonal flange ears against deck 2's bump, SB175 alignment, A1 nut access under the plate. **Not checked:** GV14 main-contact polarity (rotation by 90° keeps A1/A2 roles, so it shouldn't matter).
 
 ### 6. Three decks to hold two converters and one PCB. MERGE (counts verified, masses est.)
-- Deck 1 290 g, deck 2 153, bay plate 105, bridge 88, cheeks 29 = **≈ 665 g; [SCS prices]** of G10. 64 fastener pieces (72 with the fan).
+- Deck 1 290 g, deck 2 153, bay plate 105, bridge 88, cheeks 29 = **≈ 665 g; $78.91 + 88.30 + 64.01 + 56.40 + 20.61 = $308** of G10. 64 fastener pieces (72 with the fan).
 - The bay plate floats 25 mm over deck 1: dead space in `v17b_04`.
 - Deck-2 posts are 51.5 mm = "50 + 1.5 washer". Post positions share no rows: deck-2 posts (−150, −15), (−150, 38), (104.5, −20), (115, 74); bay (−135, −27), (−55, −72), (40, −72), (90, −73), (95, −25); bridge (−109, −19), (−109, 40), (105, −12), (105, 40); mids (−70, −57.5), (45, −57.5), (70, 57.5). README already says deck 2 has ≈ 90 mm unsupported at the rear +y corner.
 - **Changes:**
   - (a) Make the gap exactly 50 mm (charger clearance 2.5 → 1.0 mm; check heat): −4 washers, −1.5 mm of lid.
-  - (b) Cut deck 1 away under the strip; stand the bay plate on long standoffs from end plates and rails: ≈ −100 g, ≈ −10 pieces, ≈ −[SCS price] (all est.). Needs FE of deck 1's free −y edge, and something must still shield the −y cell terminals from a dropped nut (the bay plate would).
-  - (c) Study, not a proposal yet: BMS off the top of the stack → lid ≈ 22 mm lower → the SB175 copper plane drops close to deck 1 and the bay plate goes (−16 pieces, [SCS price] −105 g). No place for the 160 × 65 board was found in this review.
+  - (b) Cut deck 1 away under the strip; stand the bay plate on long standoffs from end plates and rails: ≈ −100 g, ≈ −10 pieces, ≈ −$30 (all est.). Needs FE of deck 1's free −y edge, and something must still shield the −y cell terminals from a dropped nut (the bay plate would).
+  - (c) Study, not a proposal yet: BMS off the top of the stack → lid ≈ 22 mm lower → the SB175 copper plane drops close to deck 1 and the bay plate goes (−16 pieces, $64, −105 g). No place for the 160 × 65 board was found in this review.
   - (d) Put all posts on two or three shared rows.
 - Risk: (a) low, (b) medium, (c) high.
 
 ### 7. The end plates miss the EVE rule they cite. Thicken (verified numbers, est. scaling)
 - M3: splints ≥ 8 mm and ≤ 0.1 mm. Plates are 7.950 mm (.313") and bow 0.112 mm. At 30 kN, 399 MPa vs 276.
 - .375" (9.525 mm): bow ≈ 0.065 mm (t³), EOL ≈ 278 MPa (t²; still just over 276).
-- Cost: +≈ 133 g each, +3.15 mm length, ≈ +[SCS price]. ⚠️ SCS stock not checked. Risk: length chain, rod lengths, T-slot geometry.
+- Cost: +≈ 133 g each, +3.15 mm length, ≈ +$20. ⚠️ SCS stock not checked. Risk: length chain, rod lengths, T-slot geometry.
 - Otherwise say plainly that the EVE splint numbers are missed by 0.6 % and 12 % and why that is acceptable.
 
 ### 8. The harness starts from the wrong board edges. REDESIGN (routes verified, proposals est.)
@@ -91,7 +91,7 @@ The cassette module and the red shell could be shown at Tesla today. The lid-off
 
 ### 10. The SB175 cheeks are attached to nothing. DELETE or make real (verified)
 - `bay17.bay_plate()`: no slot, tab or hole for them. They stand on the plate and are bolted only to the housing. They carry push-in; pull-out still goes through the two ¼-20 studs, so "plug load path through G10 cheeks" is half true.
-- **Change:** if the studs and standoffs take plug force both ways, delete: −2 cheeks, −2 bolts, −2 nuts (6 pieces), ≈ −29 g, −[SCS price]. Otherwise tabs through slots in the bay plate. Plug force and nylon standoff strength are unproven either way (README lists the latter).
+- **Change:** if the studs and standoffs take plug force both ways, delete: −2 cheeks, −2 bolts, −2 nuts (6 pieces), ≈ −29 g, −$21. Otherwise tabs through slots in the bay plate. Plug force and nylon standoff strength are unproven either way (README lists the latter).
 
 ### 11. Redundant sense parts. DELETE (needs Chris: he approved both functions)
 - **H5 AC sense:** third ATM holder + 1 A fuse protects a µA divider. Put the first 100 k at relay pin 30 (vendor splice); resistor limits the fault to ≈ 0.15 mA. −2 pieces, ≈ −$9.

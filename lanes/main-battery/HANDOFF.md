@@ -13,10 +13,7 @@
 4. **MB-48 charger-lead bends at the relay** (P1a 1.0, P1b 1.2 × OD). The relay's tabs face the side wall with 22 mm of room. A flag receptacle (Molex 0190060019) doesn't fix it. Next: re-think the relay orientation, deleting before adding.
 
 ## Open threads
-- **FIRST on 20 Dec, put the SCS prices back** (vendor prices may be public), in this order:
-  1. In `~/private-info`, delete `battery/main-battery/scs-prices` and the v05 SCS CSV; commit, push. The pre-push check refuses a public file that is also there.
-  2. Here: `git revert 7e9f7eef`, `git checkout f98aa359^ -- versions/v05-scs-lf100/SCS_quote_2026-11-22.csv`, run `bom_v17.py` (total must be 1,903.55), push.
-  3. Don't bring back emails, names, order numbers or the postal code. Never rewrite the public history (Chris, MB-51).
+- **Public repo:** vendor prices are public; emails, names, order numbers and addresses go in `private/`. Never rewrite the public history (Chris, MB-51).
 - **PCB-36 decided (Chris: "Okay, let's do the stub"):** make P16 / `ant_whip` the Abracon PRO-EX-348 in `tower17.ant_parts`. Ø12 × 28 straight along the bulkhead axis; read the coupling-nut length on Abracon's drawing ⚠️. About CAD 17.43 DigiKey. Keep the 7687 washers. BOM, then re-render the rear view in the MB-50 style (`cad/pcb36_option_a.py` already has it).
 - **pcb rev Y:** C12 330, C14 200 (HOLD until the bend pass), C11 340 with 0.1 mm margin: tell pcb if P1b grows.
 - **MB-50 labels:** waiting on Chris's pick (recommended: columns, with near text for close-ups). Then replace `place_labels` / `place_badges` in `cad/render_tower17_plain.py` with `cad/label_study/styles.py`. The anchor tolerance is already 0.3 mm.

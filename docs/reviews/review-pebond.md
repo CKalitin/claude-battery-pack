@@ -39,7 +39,7 @@ Reviewer: main-battery-review-pebond (fresh context, artifacts only). Nothing in
 - **Rule:** PEM datasheet limits, cited above.
 - **F-M4-2:**
   - PEM recommends 0.58 N·m, giving about 700 N preload, 70 % of its 1 kN axial strength.
-  - At 1.2 N·m (k 0.2, d 4 mm) the preload is F = T/(k·d) = **1.5 kN, 1.5× the nut's axial strength**. The thread strips or the nut bends (PEM footnote 3), and a coated [SCS price] rear plate is scrap.
+  - At 1.2 N·m (k 0.2, d 4 mm) the preload is F = T/(k·d) = **1.5 kN, 1.5× the nut's axial strength**. The thread strips or the nut bends (PEM footnote 3), and a coated $234 rear plate is scrap.
 - **S-M3-0 (walls):**
   - The screw goes in from the **head** side, and the ring and washer bear on the nut's own head. All of the tightening torque (thread friction plus under-head friction) is therefore reacted by the knurl.
   - Torque-out in 5052 is **0.9 N·m**. 0.5 N·m from row 27 leaves a 1.8× margin, which is OK only with a torque driver.
@@ -168,7 +168,7 @@ Reviewer: main-battery-review-pebond (fresh context, artifacts only). Nothing in
 ### NOTES
 - **11. PE ring and jumper ring under one nut:** removing the jumper disturbs PE. Many standards want the PE conductor secured on its own ⚠️ not read. Fix 5 (a thin nut under the PE ring, jumper on top) would also solve this.
 - **12. Conductor size:** 18 AWG jumpers and the PE lead have no sizing against the upstream protective device (15 A / 20 A NA branch circuit, the inverter's AC output) or against a standard. NOT CHECKED.
-- **13. SCS cart:** the 7 PEM parts are not in the live cart (bom.md line 34 ⚠️). Price them, and set the install face per hole: walls inside; front stud head outside; rear per MAJOR 2. Cost is negligible against the ≈ [SCS price] headroom under the $2,000 cap ⚠️.
+- **13. SCS cart:** the 7 PEM parts are not in the live cart (bom.md line 34 ⚠️). Price them, and set the install face per hole: walls inside; front stud head outside; rear per MAJOR 2. Cost is negligible against the ≈ $175 headroom under the $2,000 cap ⚠️.
 - **14. FH studs:** "may sit raised .015 in" on the front plate exterior: cosmetic.
 
 ## Measured by the reviewer

@@ -13,7 +13,7 @@
 | Power train | GV141BAX contactor, Tesla Model S shunt on the low side, Blue Sea 5191 (250 A MRBF main) and 2151 (30 A charger, 50 A inverter) ([fuses](docs/fuses.md), [power train](docs/power-train.md)) |
 | Control | BMS board (BQ76952 and ESP32-S3) over the inverter, built by PCBWay, arriving ≈ 8 Jan; cell-sense flex (lane `pcb`) |
 | Size | 352 × 190 × 423 mm outside, including feet and handles |
-| Enclosure | SendCutSend sheet, powder-coated red; the SCS order is [SCS price], under the $2,000 sponsorship cap (MB-31) ([enclosure](docs/enclosure.md)) |
+| Enclosure | SendCutSend sheet, powder-coated red; the SCS order is USD 1,903.55, under the $2,000 sponsorship cap (MB-31) ([enclosure](docs/enclosure.md)) |
 
 ## Branches, by importance
 1. **The model and its checks:** [`versions/v17-option-d/README.md`](versions/v17-option-d/README.md): the assembly order, check results, renders, STEP, BOM and SCS DXFs.

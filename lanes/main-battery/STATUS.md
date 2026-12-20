@@ -2,9 +2,9 @@
 
 Current task: none tonight; restarted on the new rules, 41R8 design-out done (run j CLEAN)
 Blockers: Chris: stud height (MB-49, ~21 Dec), label style (MB-50)
-Next step: 20 Dec: put the SCS prices back (HANDOFF), then ring-end bends (C14 1.1, C12 2.3 x OD) and the antenna stub swap (PCB-36) in one run, then docs (harnesses, crimps, BOM), then MB-48 relay bends
-Idle-ok: ops stopped work for the night (usage); resume in the morning of 20 Dec
-Last result: vendor mail, order details and SCS prices out of the current public files (MB-51); before that, run j CLEAN (41R8 out, MB-44)
+Next step: when Chris restarts work: ring-end bends (C14 1.1, C12 2.3 x OD) and antenna stub (PCB-36) in one run, then docs, then MB-48 relay bends
+Idle-ok: Chris shut work down for the night, 19 Dec
+Last result: SCS prices restored, total 1,903.55; run j CLEAN (41R8 out, MB-44)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

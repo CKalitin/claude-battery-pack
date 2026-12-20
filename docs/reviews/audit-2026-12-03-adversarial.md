@@ -11,8 +11,8 @@ Counts: **0 BLOCKER, 6 MAJOR, 9 MINOR.**
 
 ## MAJOR
 
-**A1. The SCS order is not shown to be under $2,000. Headroom is [SCS price] and at least five cost items are left out.**
-- `bom_v17.py` prints [SCS price]–[SCS price].
+**A1. The SCS order is not shown to be under $2,000. Headroom is $161, and at least five cost items are left out.**
+- `bom_v17.py` prints $1,838–1,839.
 - Its own notes say these are not priced:
   - copper bends (bus_pack_pos, bus_pack_neg, strap_main: 6 bends);
   - 14 M4 taps in the body halves (B: "6 M4 taps NOT added");
@@ -22,7 +22,7 @@ Counts: **0 BLOCKER, 6 MAJOR, 9 MINOR.**
   - powder coat on plate_rear ("powder coat not added", bom_v17.py:63);
   - shipping to Canada.
 - Five more lines are price × geometry-ratio scalings (⚠️): A, lid, bus_mod_*, mylar_cap, diffuser.
-- With ~27 taps, 10 hardware inserts, 6 copper bends and one powder-coated plate, the extras alone can plausibly use up the [SCS price].
+- With ~27 taps, 10 hardware inserts, 6 copper bends and one powder-coated plate, the extras alone can plausibly use up the $161.
 - **Fix:** put every part into one SCS cart tonight with taps, hardware, bends and finishes selected, and record the cart total as ✓. If it's over, drop plate_rear powder or move the copper to another vendor.
 
 **A2. The "flex tail bent up and back over the rear plate top edge" can't be done.** It is the stated reason for 13 of the 15 deflect exemptions in `assembly_v17.py:137-138` and README step 2 (line 70).

@@ -9,7 +9,7 @@
 | Cells | 8 × EVE LF105, 8S1P, 25.6 V · 105 Ah · 2.69 kWh |
 | Envelope | **379** × 206 × 389 mm (body 317 tall, 365 inside) |
 | Mass | **26.2 kg** |
-| Estimated cost | ≈ $3,100 USD (±10 %); SendCutSend parts ≈ [SCS price], covered by a $2,000 SendCutSend sponsorship |
+| Estimated cost | ≈ $3,100 USD (±10 %); SendCutSend parts ≈ $1,700, covered by a $2,000 SendCutSend sponsorship |
 | STEP | [`tower_a_v12_assembly.step`](tower_a_v12_assembly.step) |
 | CAD | `cad/tower12.py`; studio renders `cad/render_v12_nice.py` |
 

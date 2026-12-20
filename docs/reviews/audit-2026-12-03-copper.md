@@ -179,7 +179,7 @@ None found against SendCutSend's published copper rules.
   - bent copper (pack±, strap) is still priced flat ("re-quote bent") and taps are not priced;
   - `bom.md` lists the M3 flex taps as 5 in one table and 6 in the other (`tap_pts()` has 5).
 
-  The SCS subtotal ([SCS price] vs $2,000) has unknown copper bend and tap fees in it.
+  The SCS subtotal ($1,839 vs $2,000) has unknown copper bend and tap fees in it.
 - **m7.** SB175 D-hole flat orientation (+y) is unconfirmed (bay17 note). Check on a real 180BBS before cutting bus_mod_pos/neg.
 
 ## 4. Not verified

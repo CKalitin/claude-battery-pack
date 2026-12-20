@@ -104,10 +104,10 @@ Iteration 2 fastener pieces ≈ **189** (209 − 12 BMS − 4 cheek − 4 fan nu
 | 5 | Mid support (−70, −57.5) | 3 | 81 → 48 Hz (your sim) |
 | 6 | Bay standoff (95, −25) if the plate is stiff enough | 3 | after SB175 load check |
 | 7 | Deck-2 washers: real 52 mm stack or shifted inverter screws | 4 | heads foul the charger at 50 |
-| 8 | Deck 1 cut away under the strip | ≈ 100 g, ≈ [SCS price] (est.) | FE of the free edge; nut shield |
+| 8 | Deck 1 cut away under the strip | ≈ 100 g, ≈ $30 (est.) | FE of the free edge; nut shield |
 | 9 | Tray floor windows | ≈ 130 g (est.) | Mylar over a seam |
 | 10 | Riser inboard → no rail notch | 0 parts, stiffer rails | shunt, bay standoff |
-| 11 | Bay plate (lid ≈ 22 mm down) | 16, [SCS price] | needs a new place for the BMS |
+| 11 | Bay plate (lid ≈ 22 mm down) | 16, $64 | needs a new place for the BMS |
 
 **Show at Tesla:** the cassette (one tray doing three jobs, FE checked against a cantilever), the exact-constraint story now that it is true, the top-down assembly and fuse lift-out scripts, the losing-options record, SOC pixels that match the render.
 **Would embarrass:** a contactor that can't seat (N1), "flange screws" that don't exist (N4), a priced thickness that hits the lid (N2), holes through an edge (N3), the un-run − strap FE, 4.0 mm board deflection at 10 N, 27 kg on trim that misses the flat.
@@ -140,7 +140,7 @@ Everything in pass-1 §6, plus: the 2.8 mm float check, ties in CAD and in the i
 | module-mounting §5 | bow 0.112 mm | rods moved to ±51.5: ≈ 0.13 (same doc §5 sweep) |
 | module-mounting / taste dossier | rods at 0.207 h | 51.5 / 195.5 → 0.237 h from the cell ends |
 | tower17 comments | `H` "334.6", ROD/`Z_P1 + 89.8`, TIE_SLOTS_D1, G10_FLOOR/FRAME | stale or dead |
-| budget.md | SCS table, header | pre-cassette, pre-D48; total adds [SCS price], "now [SCS price]" in brackets |
+| budget.md | SCS table, header | pre-cassette, pre-D48; total adds 1,823, "now 1,715" in brackets |
 | budget.md | BMS $787.70 | rev A price for a +34 % rev B; flagged |
 | bom.md | .187 "check before ordering" | hits the lid (N2); say so |
 | spec/interface.md §3 | box: z 333, 348.1 × 190 × 405.8 | z 337.7, 347.7 × 190 × 410.5 |

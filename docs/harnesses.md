@@ -43,7 +43,7 @@
 
 **Price and quality (searched 2026-11-27):**
 - **No independent reviews exist** for any of the three harness services (Loombotic: directory listing only; NextPCB: own pages only; PCBWay: no harness-specific reviews). All three claim IPC/WHMA-A-620, which is the quality bar to hold them to. Loombotic and NextPCB claim 100 % electrical test.
-- **Price is per design, not per wire.** NextPCB's $99 minimum per harness design means **15 separate harnesses ≈ $1,400** vs ≈ $105 in the v17 budget.
+- **Price is per design, not per wire.** NextPCB's $99 minimum per harness design means **15 separate harnesses ≈ $1,400** vs ≈ $105 in docs/budget.md.
 - **So consolidate into 4 multi-branch assemblies:**
   1. BMS low-voltage harness: J3–J8 branches to the taps, GV14, relay coil + AC sense, CN301, button, LED;
   2. charger DC set: P1a, P1b, P2 with the relay;

@@ -5,7 +5,7 @@ Newest first. Each entry gives the date, his words, and what was done. Ellipses 
 - **Public history stays** (MB-51, chat): "Don't erase them. Keep those in the public repo."
   - No history rewrite or force-push. New sensitive files still go in the private repo.
 - **Vendor prices may stay public** (relayed by ops): "Are vendor prices actually that sensitive? Can't they just stay in the main battery repo?"
-  - SendCutSend prices go back in on 20 Dec. Still private: invoices, bank details, order numbers, contact names and emails, personal and family details.
+  - SendCutSend prices are back in. Still private: invoices, bank details, order numbers, contact names and emails, personal and family details.
 - **Wi-Fi antenna: the stub** (PCB-36, relayed by pcb): "Okay, let's do the stub".
   - Abracon PRO-EX-348 (Ø12 × 28 mm, RP-SMA plug) on today's CSI-RGFB-300-UFFR bulkhead jack. The cable, the Ø8.3 hole and the two Keystone 7687 nylon washers stay.
   - The P16 model and the rear render are to update after the restart. Signal check at first power-up, lid closed, against today's whip.

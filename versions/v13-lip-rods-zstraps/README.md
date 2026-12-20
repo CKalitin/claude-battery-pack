@@ -13,7 +13,7 @@
 | DC | Anderson output; optional 1S8P kit for 2.5 kA bursts (see `docs/control-board-electrical.md`) |
 | Envelope | 379 × 206 × 389 mm overall (body 365 inside × 190 × 317 tall) |
 | Mass | **26.2 kg** |
-| Cost | ≈ $3,100 USD (±10 %), of which SendCutSend parts ≈ [SCS price], covered by a $2,000 SendCutSend sponsorship |
+| Cost | ≈ $3,100 USD (±10 %), of which SendCutSend parts ≈ $1,700, covered by a $2,000 SendCutSend sponsorship |
 | Parts | 83 CAD bodies, interference check clean |
 | Files | [`tower_a_v13_assembly.step`](tower_a_v13_assembly.step) · `cad/tower13.py` · `analysis/endplate_fe.py` |
 
@@ -284,7 +284,7 @@ The total is above the 23 kg recommended limit for a two-handed lift (NIOSH). Th
 
 | Cost item (USD) | Estimate |
 |---|---|
-| SendCutSend parts (sponsored, $2,000 credit) | [SCS price] |
+| SendCutSend parts (sponsored, $2,000 credit) | 1,700 |
 | 8 × LF105 at $65, plus duty and GST | 590 |
 | Charger and inverter | 240 |
 | PCB, contactor, fuse, shunt, flex | 370 |

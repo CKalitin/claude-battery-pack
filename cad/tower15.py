@@ -35,12 +35,12 @@ def cyl_y(x, y0, y1, z, r):
 
 # ======================= materials (SCS stock thicknesses) =======================
 T = 0.063 * IN            # 1.600  5052 sheet: body halves, lid, trays
-PT = 0.125 * IN           # 3.175  6061 front/rear plates (v16.3: was .187; SCS rear [SCS price] -> [SCS price], docs/v16-structure.txt: 1 g handle load is 136 N)
+PT = 0.125 * IN           # 3.175  6061 front/rear plates (v16.3: was .187; SCS rear $300.24 -> $232.39, docs/v16-structure.txt: 1 g handle load is 136 N)
 EP_T = 0.313 * IN         # 7.950  6061 module end plates
 G10_FLOOR = 0.187 * IN    # 4.750
 G10_FRAME = 0.187 * IN   # 4.750  (.125 G10 out of stock at SCS, Nov 2026)
 # v16.3 (2026-11-27): Mylar .010 replaces G10 .063 for the cell-top sheet and the 9 cell insulators (v5 did the same):
-# G10 .063 is out of stock at SCS, and the .187 that is in stock would cost [SCS price] and 1.3 kg more. docs/v16-decisions.md D29.
+# G10 .063 is out of stock at SCS, and the .187 that is in stock would cost $470 and 1.3 kg more. docs/v16-decisions.md D29.
 G10_TOP = 0.010 * IN      # 0.254  Mylar cell-top sheet (LF105 terminals stand 2.8 mm proud of the can)
 G10_SPACER = 0.010 * IN   # 0.254  Mylar cell-to-cell / end insulators
 CU = 0.125 * IN           # 3.175  copper busbars (series bars)
@@ -414,7 +414,7 @@ def module_endplates():
         for y in (-SO_Y, SO_Y):
             c, n = tslot(x, y, EP_TOP, -1); p -= c; nuts.append(n)
         for (yy, zz) in CB_SO_YZ:                           # SCS-tapped M3 (board standoffs on the front plate). v16.3: cut in BOTH
-            p -= cyl_x(x - EP_T / 2 - 1, x + EP_T / 2 + 1, yy, zz, 1.25)   # plates, through, so they are one part at qty 2 ([SCS price] vs [SCS price] ea)
+            p -= cyl_x(x - EP_T / 2 - 1, x + EP_T / 2 + 1, yy, zz, 1.25)   # plates, through, so they are one part at qty 2 ($53.43 vs $81.35 ea)
         eps.append(p)
     return Compound(eps), Compound(nuts)
 

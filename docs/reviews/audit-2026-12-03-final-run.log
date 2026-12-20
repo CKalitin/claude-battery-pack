@@ -205,7 +205,7 @@ bus_mod_pos      {'w': 151.0, 'h': 37.5, 'cut': 451.0, 'qty': 1, 'bends': 0}
 bus_mod_neg      {'w': 53.6, 'h': 34.0, 'cut': 231.0, 'qty': 1, 'bends': 0}
 bus_mod_in       {'w': 26.0, 'h': 52.0, 'cut': 197.0, 'qty': 1, 'bends': 0}
 --- bend DFM (ends, reliefs, features near bends): PASS (24 flats)
-SCS [SCS price]
+SCS 1839  area-only 1816  cut-only 1862
   body_half_A      x1 f 0.90 each 148.89
   body_half_B      x1 f 0.87 each 141.45
   lid              x1 f 0.82 each 108.01

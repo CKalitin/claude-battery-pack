@@ -115,7 +115,7 @@ Where I disagree:
 | harnesses §3a | "regenerate drawings" | `harness-drawings/` are still preCAD |
 | harnesses §3b | two identical "Regenerated" lines; LOAD+ holder moved 14 mm | – |
 | README | box **336.9** × 170.8 (result table: 341.2); rear plate 9.75 **and** 7.95 (interface)  | fix 336.9, 7.95 |
-| budget.md | header table [SCS price], fan_spacer, g10_floor/frame/bridge, flex $40 | bom [SCS price]; flex quoted 101–282 |
+| budget.md | header table 1,823, fan_spacer, g10_floor/frame/bridge, flex $40 | bom 1,830; flex quoted 101–282 |
 | flex doc §2 | "taped to the rear end plate" (Assembly) vs rear plate (table) | one |
 | flex doc §4, requests row | 12 of 26 | 8 of 23 |
 | assembly-check | step 13 "J2–J9" | no J9 |

@@ -1,6 +1,6 @@
 # v05 · Every part SendCutSend-manufacturable
 
-> **The fabrication reset.** The enclosure is redesigned around SendCutSend's published bending and cutting rules, the flat patterns are generated, and a real cart is priced: **[SCS price]**.
+> **The fabrication reset.** The enclosure is redesigned around SendCutSend's published bending and cutting rules, the flat patterns are generated, and a real cart is priced: **$1,458.18**.
 
 ![hero](renders/v5_01_hero.jpg)
 
@@ -71,11 +71,11 @@ A one-piece U is 222 mm across with 213 mm legs. SendCutSend's rule requires bas
 | Module end plates ×2 | 6061 .313 | 78.58 |
 | Copper links ×3, pack− / pack+ straps | Cu .125 | 45.18 + 55.22 + 27.42 |
 | Diffuser, light pipe, mylar, spacers | acrylic, mylar | 50.61 |
-| **Cart total** | | **[SCS price]** |
+| **Cart total** | | **1,458.18** |
 
 DXFs and the DFM report are in [`scs_dxf/`](scs_dxf/).
 
-The two perforated end plates are 38 % of the cost. Switching them to 5052 .125 would save about [SCS price].
+The two perforated end plates are 38 % of the cost. Switching them to 5052 .125 would save about $150.
 
 ## Gallery
 

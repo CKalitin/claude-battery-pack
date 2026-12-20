@@ -143,7 +143,7 @@ None found that makes a part impossible. The five MAJORs below would each produc
 - deck1's "live quote" was of the old .125 outline at .250, not today's DXF (POS_CUT widened in D57).
 - Tapping on the copper bars (5 M3 taps) isn't stated in the copper lines.
 - "Out of pocket ≈ 1,200" leaves out the inverter's DHL (40.34) and Docan's 5 % card fee (22).
-- The SCS sum [SCS price] and the bought sum 1,187.78 check out ✓.
+- The SCS sum 1,839.27 and the bought sum 1,187.78 check out ✓.
 
 **m6. Web rules are self-chosen.**
 - flats17 `WEB = {g10x 1.9, g10 1.6, cu 2.0, al 1.55, acr 1.5}` aren't SCS figures; the per-material panel wasn't read.

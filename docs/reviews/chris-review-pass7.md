@@ -155,7 +155,7 @@ Audit items I'd do next: **#8 (GV14), #7 (lid tie point), #4 LOAD+, #5 spacers**
 | flex-and-connectors §2 | path "spine y −17", tail 216/221, "taped to the rear end plate"; tabs cross "only at cell boundaries" | y +17, 198.8; taping doesn't hold it; 7 mm off, 1.0 to vents |
 | flex-and-connectors §4 | 18 of 26, "new numbers when the run is done" | 12 of 26 (new rule) |
 | assembly-audit §1 #2, #4, §3 | third post (95.9, −24.6); "16 of 26" | (95.9, −26); 12 |
-| budget.md | SCS [SCS price] / [SCS price]; deleted parts listed; flex $40; 2 holders; no bolts | [SCS price]; flex 182–282 quoted; 3 holders |
+| budget.md | SCS 1,792 / 1,823; deleted parts listed; flex $40; 2 holders; no bolts | 1,828; flex 182–282 quoted; 3 holders |
 | harnesses.md §3–3b | J9, J210, B+ under foot; GV14 108, P2 148, LED 177; 20 ties; coax order 180 | gone, strap-top; 155, 167, 228; 21; ≥ 250 |
 | structure.md §4 | M6 "⚠️ Not done" and the M5 table as the design | Done (D36) |
 | contactor-mounting l. 229 | M10 hole Ø9.525 ✓ | model 10.3 (Eaton) |

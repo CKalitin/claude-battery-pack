@@ -6,10 +6,10 @@
 
 ## v16.3 (2026-11-27): Mylar insulators, SCS under $2,000, coil leads, structure
 - **Mylar .010** for the cell-top sheet and the 9 cell insulators (D29). The stack is 12.1 mm shorter; the shell is unchanged. The end plates grow 1.6 mm so the standoffs meet hex-to-hex and tray 1 stays at z 218.45. The collectors now follow the cell pitch, and the + Z and 5191 moved with them (5191 stud at x 128.8). The board standoffs become 14 mm ⚠️.
-- **SCS order ≈ [SCS price]** (was ≈ [SCS price]; sponsorship cap $2,000):
+- **SCS order ≈ $1,825** (was ≈ $2,361; sponsorship cap $2,000):
   - Mylar: $470 → $60.
-  - Identical end plates at qty 2: [SCS price] → [SCS price].
-  - .125 front/rear plates: rear [SCS price] → [SCS price] live.
+  - Identical end plates at qty 2: $163 → $107.
+  - .125 front/rear plates: rear $300 → $232 live.
   - The body halves and lid are now quoted live from DXF flats with bend lines (D35). SCS's importer had refused the bent STEPs, not the parts.
   - Still unpriced: shell taps/PEM (estimated in), bends on the pack busbars and Z-strap ⚠️.
 - **Coil leads** follow the real GV14 exit (cap rim, +y face, under the 2151 MRBFs), D32 / signal-wiring T19.
