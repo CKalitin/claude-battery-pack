@@ -33,12 +33,12 @@ Phases are in series. NextPCB builds its own total that way: "19-29 = 4 + 12-20 
 
 | Phase | Calendar days | Source (✓) | Value-adding h (⚠️) | What adds value |
 |---|---|---|---|---|
-| File review / quote | 1–3 | PCBWay "review 1-2 days"; actual item T-1P18 uploaded 3 Dec, still "Subject to audit" on 4 Dec (`bms/hw/fab-notes.md` l. 82, 232) | 0 | none |
+| File review / quote | 1–3 | PCBWay "review 1-2 days"; actual item PW-asm18 uploaded 3 Dec, still "Subject to audit" on 4 Dec (`bms/hw/fab-notes.md` l. 82, 232) | 0 | none |
 | Component sourcing | 10–25 | NextPCB slowest lines 7–18 working days after stocked swaps (l. 236), was 12–20 (l. 89); PCBWay slowest 7–10 workdays (l. 217) | 0 | none (parts in transit to the factory) |
 | Board fab | 4–5 | PCBWay boards 4–5 d (l. 82); NextPCB 4 d (l. 235) | 7.1–13.6 | see the fab step table below |
 | Assembly + QC | 4–7 | NextPCB assembly 3–5 working days (l. 235) | 1.0–2.6 | stencil, print, place, reflow, THT, AOI/X-ray |
 | Shipping + customs | 2–7 | DHL to Canada 2–4 / 2–5 business days (l. 117; flex README); customs not read ⚠️ | 0 | none |
-| **Total** | **21–47** | Cross-checks: NextPCB "14-27 working days" + DHL (l. 236); PCBWay "22-25 days" + DHL (l. 217); Liam (PCBWay), email 2026-12-01: "around one month is a more realistic lead time for an assembled order" | **8.1–16.2** | **0.7–3.2 %** |
+| **Total** | **21–47** | Cross-checks: NextPCB "14-27 working days" + DHL (l. 236); PCBWay "22-25 days" + DHL (l. 217); [PCBWay sponsor contact] (PCBWay), email 2026-12-01: "around one month is a more realistic lead time for an assembled order" | **8.1–16.2** | **0.7–3.2 %** |
 
 ### Front LED (2-layer, both sides, assembled)
 
@@ -57,7 +57,7 @@ Phases are in series. NextPCB builds its own total that way: "19-29 = 4 + 12-20 
 |---|---|---|---|
 | File review | 0–1 | NextPCB "verified your files" the same day (`flex/fab/README.md`, 2026-12-01 and 12-02); the latest item went straight to "Waiting for Payment" | 0 |
 | Component sourcing | 0 | bare board; laminate from the fab's stock ⚠️ assumed | 0 |
-| Board fab | 7–10 | NextPCB "7-day build" (README, items ASA5–ASA14) | 5.1–10.5 |
+| Board fab | 7–10 | NextPCB "7-day build" (README, items NX-board5–NX-board14) | 5.1–10.5 |
 | Shipping + customs | 2–7 | NextPCB "DHL estimate 25.45 (2-5 business days)" (README) | 0 |
 | **Total** | **9–18** | `schedule.md`: NextPCB build 6 d + 2–5 business days | **5.1–10.5** → **1.2–4.9 %** |
 
@@ -115,7 +115,7 @@ Our quotes (✓, all 2026-11-30 to 2026-12-03, nothing ordered):
 - `lanes/pcb/led/hw/fab-notes.md`: LED quotes, including the 65–78 working-day Inolux pixel quote.
 - `lanes/pcb/flex/fab/README.md`: NextPCB flex items, 7-day build, DHL 2–5 business days.
 - `lanes/pcb/schedule.md`: lead-time comparison of 2026-12-01.
-- Liam (PCBWay), email 2026-12-01: "international sourcing can take more than 10 days" and "around one month is a more realistic lead time for an assembled order".
+- [PCBWay sponsor contact] (PCBWay), email 2026-12-01: "international sourcing can take more than 10 days" and "around one month is a more realistic lead time for an assembled order".
 
 Process figures (published):
 - Yamaha YSM20R datasheet: 95,000 CPH (best case), 66,000 CPH (IPC-9850). https://yamaha-motor-im.de/smt-sub/wp-content/uploads/PDF/Mounters/Yamaha_Datasheet_YSM20R_EN.pdf

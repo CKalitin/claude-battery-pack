@@ -12,7 +12,7 @@ On 16 Dec you picked vendor-built sets on the updated drawings (B in my first ve
 - **Building the low-voltage cables yourself: about $630–760** for two sets, with the lid harness still vendor-built. That breaks your rule that you build no harness.
 - **Building everything: about $280–300**, but then the 120 V lid harness gets no high-voltage test.
 - **New since my first version of this report:** you capped your share at $500, so I added the one-set bar. The updated drawings (rev V) also add a temperature-probe cable, which I expect to add $15–25 per set.
-- **What would change the answer:** NextPCB's real one- and two-set prices (asked 16 Dec), PCBWay's price, and whether Zep or Liam will sponsor.
+- **What would change the answer:** NextPCB's real one- and two-set prices (asked 16 Dec), PCBWay's price, and whether [NextPCB sponsor contact] or [PCBWay sponsor contact] will sponsor.
 
 ## Two sets need $390–640 from a sponsor
 
@@ -33,7 +33,7 @@ The seven low-voltage cables are $208 of NextPCB's $405 per set, and their parts
 ## Next: prices at one and two sets
 
 - NextPCB has the updated drawings at one and two sets (asked 16 Dec through its quote tool). Its price comes by email, usually within a working day.
-- PCBWay still has the old drawings; the email asking it to quote the new ones, and the sponsor asks to Zep and Liam, wait on your OK.
+- PCBWay still has the old drawings; the email asking it to quote the new ones, and the sponsor asks to [NextPCB sponsor contact] and [PCBWay sponsor contact], wait on your OK.
 - When the prices come in, I'll put a table of your share at one and two sets from each vendor next to this chart.
 
 These are estimates from one five-set quote; the small-run spread is my guess, not a vendor's number.
@@ -48,9 +48,9 @@ These are estimates from one five-set quote; the small-run spread is my guess, n
 | You build the low-voltage cables | 2 × 196.47 × 1.05 + 38 + 100–130 parts + 82 tools, up to +100 small run | 633–763 |
 | You build everything | 195–220 cart + 82 tools | 277–302 |
 
-- NextPCB cable quote, Gretchen, 14 Dec 2026, rev T drawings: /home/claude/pcb-work/nextpcb/cable-quote-1214/.
+- NextPCB cable quote, [NextPCB support contact], 14 Dec 2026, rev T drawings: /home/claude/pcb-work/nextpcb/cable-quote-1214/.
 - DIY cart: main-battery issue MB-33, 4 Dec 2026, DigiKey list plus the L-com C13 plug and 14 AWG wire; hobby crimp tools CAD 114.95.
-- Fee and shipping: 5 % NextPCB payment fee and $37.88 DHL, as on package GE8287098 (15 Dec).
+- Fee and shipping: 5 % NextPCB payment fee and $37.88 DHL, as on package order-4 (15 Dec).
 - Estimates: the small-run spread and the low-voltage parts split; the temperature-probe cable's cost. None has been quoted.
 - Rev V drawings: lanes/pcb/cables/quote/harness-quote-V.zip; code for the chart: lanes/pcb/reports/harness_route.py.
 - Changelog: 16 Dec first version (B recommended); 17 Dec rebuilt to the report model, one-set bar and the $500 cap added after your answer.

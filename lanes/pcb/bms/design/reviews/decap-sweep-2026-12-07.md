@@ -1,6 +1,6 @@
 # Decoupling and filter-cap placement sweep, 2026-12-07 (Chris: "Are all decoupling capacitors placed close to their corresponding pins? Do a sweep check.")
 
-Boards: BMS rev C1 + IMON (`bms/hw/bms.kicad_pcb`, commit 0521f8e7, the NextPCB ASA16 set), LED REV C (`led/revc/led.kicad_pcb`, 48be3122, NextPCB ASA17), flex (`flex/flex.kicad_pcb`: no capacitors or ICs, nothing to check).
+Boards: BMS rev C1 + IMON (`bms/hw/bms.kicad_pcb`, commit 0521f8e7, the NextPCB NX-board16 set), LED REV C (`led/revc/led.kicad_pcb`, 48be3122, NextPCB NX-board17), flex (`flex/flex.kicad_pcb`: no capacitors or ICs, nothing to check).
 
 Method:
 - `skills/pcb-design/scripts/decap_sweep.py`: for every 2-pad capacitor with one pad on GND, the nearest IC pin on its other net. Pad centre to pad centre, so edge to edge is ≈ 0.5–1 mm less.

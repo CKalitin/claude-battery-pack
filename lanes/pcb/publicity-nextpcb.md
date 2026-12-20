@@ -1,6 +1,6 @@
 # NextPCB sponsorship: publicity drafts (PCB-22)
 
-What Chris agreed with Zep (14 Dec, his email): at least two X posts about the project mentioning @NextPCB and acknowledging their support, a LinkedIn post mentioning NextPCB, NextPCB's link in the GitHub repo, and NextPCB's logo with a link on ckalitin.com.
+What Chris agreed with [NextPCB sponsor contact] (14 Dec, his email): at least two X posts about the project mentioning @NextPCB and acknowledging their support, a LinkedIn post mentioning NextPCB, NextPCB's link in the GitHub repo, and NextPCB's logo with a link on ckalitin.com.
 NextPCB's $500 covered part of one order: LED board rev C, BMS rev C1, flex (5 bare boards each, 2 of each rigid board assembled).
 All drafts below are for Chris to edit and post himself. Nothing has been posted.
 
@@ -11,7 +11,7 @@ All drafts below are for Chris to edit and post himself. Nothing has been posted
 | X post 2 | first power-up of the pack or the LED board lit | photo or short video |
 | LinkedIn | with X post 2 | same media |
 | GitHub | now (any time) | README edit |
-| Website | with the build post on ckalitin.com | logo file from NextPCB's press page, or ask Zep |
+| Website | with the build post on ckalitin.com | logo file from NextPCB's press page, or ask [NextPCB sponsor contact] |
 
 ## X post 1 (boards arrive)
 > The boards for my battery pack are here: a 617-LED front panel, the BMS, and the flex that senses each cell. Thanks to @NextPCB for sponsoring this run.
@@ -22,7 +22,7 @@ All drafts below are for Chris to edit and post himself. Nothing has been posted
 > [video]
 
 ## LinkedIn
-> I'm building a ~1 kWh LiFePO4 battery pack, designed end to end with Claude. The electronics are three boards: a 617-LED front panel, a battery management board, and a flex circuit that senses each cell. NextPCB sponsored the fabrication and assembly of this first round, thank you to Zep and the NextPCB team.
+> I'm building a ~1 kWh LiFePO4 battery pack, designed end to end with Claude. The electronics are three boards: a 617-LED front panel, a battery management board, and a flex circuit that senses each cell. NextPCB sponsored the fabrication and assembly of this first round, thank you to [NextPCB sponsor contact] and the NextPCB team.
 > [photos]
 
 ## GitHub (README, under the intro)

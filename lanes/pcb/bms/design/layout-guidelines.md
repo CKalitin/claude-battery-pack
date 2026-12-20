@@ -5,7 +5,7 @@ Chris asked (PCB-25): "Were manufacturer data sheet placement guidelines followe
 Reviewer: independent, fresh context (pcb-review skill, checklist §5 "Every IC"). I did not design these boards and wrote nothing to them.
 
 ## Scope
-- **BMS rev C1** `bms/hw/bms.kicad_pcb` at commit 0521f8e7 (md5 8f4619c8…), the NextPCB ASA16 set.
+- **BMS rev C1** `bms/hw/bms.kicad_pcb` at commit 0521f8e7 (md5 8f4619c8…), the NextPCB NX-board16 set.
   - 4 layers, 1 oz: F.Cu / In1 GND / In2 (+BATT, +5V and GND islands) / B.Cu.
 - **LED REV C** `led/revc/led.kicad_pcb` at commit c68bef1f (md5 056d331a…).
   - 4 layers: F.Cu / In1 GND / In2 +5V / B.Cu.
@@ -222,12 +222,12 @@ Added 2026-12-07 by a second independent reviewer (fresh context; board md5 8f46
 ---
 
 ## 15. Sense flex (B3): J201 tail into Hirose FH12, fuse and NTC pads (pcb, 2026-12-07)
-Board: `flex/flex.kicad_pcb` md5 0f60b831 (NextPCB P-E115379ASA14). Measured by `flex/dfm_gates.py` gate 5 ("J1 tip vs FH12": ok on this file, 2026-12-07) and the stack in `flex/fab/README.md` A2. Hirose FH12 catalog, Nov.1.2026 print (`datasheets/FH12-12S-0.5SH.pdf`); 12 contacts, bottom contact type.
+Board: `flex/flex.kicad_pcb` md5 0f60b831 (NextPCB NX-board14). Measured by `flex/dfm_gates.py` gate 5 ("J1 tip vs FH12": ok on this file, 2026-12-07) and the stack in `flex/fab/README.md` A2. Hirose FH12 catalog, Nov.1.2026 print (`datasheets/FH12-12S-0.5SH.pdf`); 12 contacts, bottom contact type.
 Written by pcb; fresh independent review (Sonnet pcb-flex-s15-review, 2026-12-07 14:26 UTC): no blockers, 2 majors (missing plating row; stiffener and 0.5 ± 0.1 rows mis-read), fixed below.
 
 | Rule | Maker's words | Source | Our value | Verdict |
 |---|---|---|---|---|
-| FPC thickness at the contacts | "Adaptive FPC/FFC contact specifications t=0.3±0.05 Gold plated" | FH12 catalog Nov.1.2026, p. 2 | ≈ 0.32 (stack 0.114 + PI 0.175 + adhesive ≈ 0.03), estimate; NextPCB asked to confirm in writing (ASA14 remark), no answer yet | OPEN |
+| FPC thickness at the contacts | "Adaptive FPC/FFC contact specifications t=0.3±0.05 Gold plated" | FH12 catalog Nov.1.2026, p. 2 | ≈ 0.32 (stack 0.114 + PI 0.175 + adhesive ≈ 0.03), estimate; NextPCB asked to confirm in writing (NX-board14 remark), no answer yet | OPEN |
 | Stiffener thickness | "*Set the stiffener thickness to 0.188 (7.5mil) min." | FH12 catalog, p. 10; p. 14 "FH12 Series FPC/FFC Construction (Recommended Specifications)": "Stiffener Polyimide 7 mil 175" plus "Reinforcement material adhesive 30" | PI 0.175 + adhesive ≈ 0.03 = 0.205, the same build as Hirose's own recommended construction (p. 14) | PASS |
 | Stiffener length from the tip | "4.5MIN" | FH12 catalog, p. 10 | PI stiffener 10.5 from the tip | PASS |
 | Exposed conductor length | "3.5MIN" | FH12 catalog, p. 10 | coverlay edge 3.95 from the tip; fingers start 0.29 from the tip (Hirose draws them to the edge), so exposed = 3.66 ≥ 3.5 | PASS |
@@ -235,7 +235,7 @@ Written by pcb; fresh independent review (Sonnet pcb-flex-s15-review, 2026-12-07
 | Conductor width and pitch | "0.35±0.03(FPC)", "0.5±0.05" | FH12 catalog, p. 10 | 12 fingers 0.35 at 0.50 (gate 5) | PASS |
 | Outer conductor span, 12 contacts | A = 5.5, "A±0.05" | FH12 catalog, p. 10, table | 11 × 0.50 = 5.50 | PASS |
 | FPC edge to outer conductor centreline (B − A)/2, "0.5±0.1" | "0.5±0.1" | FH12 catalog, p. 10 | Both 0.5 ± 0.1 callouts on p. 10 are horizontal: FPC edge to the outer conductor centreline, (B − A)/2. Ours (6.50 − 5.50)/2 = 0.50 (re-measured by the reviewer) | PASS |
-| Contact plating on the J201 fingers | "Nickel under plated 1 to 5 µm / Gold plated 0.2 µm" | FH12 catalog Nov.1.2026, p. 14 (Recommended Specifications) | ENIG as ordered (ASA14 read-back: 1 µ" ≈ 0.025 µm gold), ≈ 8× thinner than Hirose recommends | FAIL, open decision for Chris: ask NextPCB for ≥ 0.2 µm gold on the fingers before paying, or accept ENIG (one mating cycle, ZIF) with a bench contact-resistance check |
+| Contact plating on the J201 fingers | "Nickel under plated 1 to 5 µm / Gold plated 0.2 µm" | FH12 catalog Nov.1.2026, p. 14 (Recommended Specifications) | ENIG as ordered (NX-board14 read-back: 1 µ" ≈ 0.025 µm gold), ≈ 8× thinner than Hirose recommends | FAIL, open decision for Chris: ask NextPCB for ≥ 0.2 µm gold on the fingers before paying, or accept ENIG (one mating cycle, ZIF) with a bench contact-resistance check |
 | FH12 handling precautions (actuator open/close, no load or bend at the connector mouth) | not yet quoted | FH12 catalog precautions | assembly note to write | OPEN (reviewer m5) |
 | Bottom-contact face vs BMS J201 | FH12-12S-0.5SH is bottom contact | FH12 catalog | fingers on F.Cu, PI stiffener on B; mating face vs the BMS board J201 orientation not checked | OPEN (reviewer m5) |
 | Insertion depth / stop | not stated in the catalog | FH12 catalog, pp. 2–10 | 3.5 placeholder; 2.6 mm slack takes a deeper stop up to 5.0 | OPEN (measure a real FH12-12S-0.5SH) |

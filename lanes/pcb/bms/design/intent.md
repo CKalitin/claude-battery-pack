@@ -74,7 +74,7 @@ Coil currents (GV14, charger relay) come straight from B+ through their drivers,
 **140 × 65 × 1.6 mm** (B14; was 95 × 55 before Mini-Fit), 4 layers; 4 × M3 at 5 mm from the edges on **1 mm** standoffs on the G10 bridge (board lowered 2 mm, main-battery 2026-11-29); top-side parts only, ≤ 13.8 mm including mated Mini-Fit plugs (2.1 mm under the lid); THT tails up to 2.76 mm into relief slots in the bridge; plug room 25 mm beyond −x, +x, +y and the −y strip at x −105…−84.
 
 ## 7. Manufacturing
-- Fab: **PCBWay full PCBA** (or NextPCB if Zep sponsors both boards; owner-req §6). Design to rules both meet (0.15/0.15 mm, 0.3/0.6 mm vias).
+- Fab: **PCBWay full PCBA** (or NextPCB if [NextPCB sponsor contact] sponsors both boards; owner-req §6). Design to rules both meet (0.15/0.15 mm, 0.3/0.6 mm vias).
 - Quantity: **5** assembled (PCBWay minimum; Chris 2026-11-27).
 - Single-sided assembly. THT parts: the AC05 resistor and the Mini-Fit Jr headers.
 - 4-layer standard 1.6 mm stack-up, ENIG ⚠️ (TQFP-48 0.5 mm pitch and the 0.5 mm FPC prefer ENIG).
