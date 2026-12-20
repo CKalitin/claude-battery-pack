@@ -71,16 +71,16 @@ if __name__ == "__main__":
     sub = "PCB-36 option D, not checked yet"
     LO = ("lid", "screws_lid", "pem_body_lid", "pem_lid_panel", "screws_panel", "panel_")
     R.shot("pcb36_D_1_rear.png", "Option D from the rear: one 59 mm slot above the hole grid, centred; no antenna outside", M,
-           view=(-1.0, -0.45, 0.28), focal=(-10, -95, 215), dist=900, labels=("ant_D_slotrim",), force_right=("Antenna slot 59.3 x 4.8",), sub=sub)
+           view=(-1.0, -0.45, 0.28), focal=(-10, -95, 215), dist=900, labels=("ant_D_slotrim",), sub=sub)
     lid_gap = t.LID_IN - ANT_ZC - ANT[0] / 2
     R.shot("pcb36_D_2_section.png", f"Section through the slot centre (y 0): antenna 10 mm in, lid {lid_gap:.1f} mm above its top, fan below", M,
            view=(0.0, -1.0, 0.05), clip=((0, -1, 0), (0, 0.0, 0), ""), focal=(t.XR + 8, 0, 312), dist=300, edges=True,
-           labels=("ant_D_flex", "ant_D_spacer", "ant_D_vhb", "lid", "fan_8015", "relay_body", "ant_D_coax"), sub=sub, pad=900)
+           labels=("ant_D_flex", "ant_D_spacer", "ant_D_vhb", "lid", "fan_8015", "relay_body", "ant_D_coax"), sub=sub)
     R.shot("pcb36_D_3_inside.png", "From inside, looking back at the slot: antenna on its spacer, coax tied at the joint", M,
            view=(1.0, 0.25, 0.3), clip=((1, 0, 0), (t.XR + 45, 0, 0), ""), focal=(t.XR + 5, 0, 316), dist=230, hide=LO,
-           labels=("ant_D_flex", "ant_D_spacer", "ant_D_coax", "ant_D_joint", "tie_ant_D", "fan_8015", "relay_body"), sub=sub, pad=900)
+           labels=("ant_D_flex", "ant_D_spacer", "ant_D_coax", "ant_D_joint", "tie_ant_D", "fan_8015", "relay_body"), sub=sub)
     R.shot("pcb36_D_4_mount.png", "How it's mounted: plate, VHB tape, plastic spacer, flex antenna on its own adhesive", M,
            view=(0.55, 0.8, 0.25), clip=((1, 0, 0), (t.XR + 30, 0, 0), ""), focal=(t.XR + 6, 0, 318), dist=95, hide=LO,
-           labels=("ant_D_flex", "ant_D_spacer", "ant_D_vhb", "ant_D_slotrim", "ant_D_coax", "fan_8015"), sub=sub, pad=900)
+           labels=("ant_D_flex", "ant_D_spacer", "ant_D_vhb", "ant_D_slotrim", "ant_D_coax", "fan_8015"), sub=sub)
     for n in ("pcb36_D_1_rear.png", "pcb36_D_2_section.png", "pcb36_D_3_inside.png", "pcb36_D_4_mount.png"):
         R.jpg(n)

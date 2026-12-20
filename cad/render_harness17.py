@@ -117,7 +117,7 @@ def run(cid):
     png = fname + ".png"
     others = {n: m for n, m in M.items() if mine(n) or not n.startswith(("w_", "tie_w", "pe_ring", "ring_", "fuseholder"))}
     R.shot(png, title, others, hide=hide, view=view, focal=focal, dist=dist, edges=False,
-           labels=tuple(k for k, _ in labels), badges=True, sub=sub)
+           labels=tuple(k for k, _ in labels), sub=sub)
     im = Image.open(os.path.join(R.IMG, png)).convert("RGB")
     im.resize((2400, round(2400 * im.size[1] / im.size[0])), Image.LANCZOS).save(os.path.join(OUTD, png), optimize=True)
     print("wrote", os.path.join(OUTD, png))

@@ -38,7 +38,7 @@ def _cands(dots, tw, th, g, em):
     for box, a in C:
         dd = np.hypot(dots[:, 0] - a[0], dots[:, 1] - a[1]); k = int(dd.argmin())
         out.append((box, a, tuple(dots[k]), float(dd[k])))
-    return sorted(out, key=lambda c: c[3])[:160]
+    return sorted(out, key=lambda c: c[3])[:110]
 
 
 def _clash(A, B, em):
@@ -88,7 +88,10 @@ def add_labels(im, geo, items):
         em = math.ceil(PT * Wf / VIEW_IN / 72); f = ImageFont.truetype(REG, em); lh = round(1.15 * em)
         T = [wrap(t, f, 7 * em) for t, _ in items]
         C = [_cands(np.asarray(p, float), max(map(f.getlength, l)), len(l) * lh, g, em) for l, (_, p) in zip(T, items)]
-        n = len(C); K = [[None if i == j else _clash(C[i], C[j], em) for j in range(n)] for i in range(n)]
+        n = len(C); K = [[None] * n for _ in range(n)]
+        for i in range(n):
+            for j in range(i):
+                K[i][j] = _clash(C[i], C[j], em); K[j][i] = K[i][j].T
         pick, (bad, L) = _solve(C, K)
         S = [C[i][pick[i]] for i in range(n)]; m = 0.6 * em
         x0 = math.floor(min([g[0]] + [s[0][0] for s in S]) - m); x1 = math.ceil(max([g[2]] + [s[0][2] for s in S]) + m)

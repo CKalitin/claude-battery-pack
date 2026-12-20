@@ -4,6 +4,8 @@ Writes JPGs to versions/v17-option-d/renders/v17p_*.jpg. Label placement and sho
 import os, glob, sys
 os.environ.setdefault("DISPLAY", ":99")
 import pyvista as pv
+from scipy.spatial import cKDTree
+from labels import add_labels
 
 D = os.path.dirname(os.path.abspath(__file__))
 _V = os.environ.get("V17_FACET", "")
@@ -39,16 +41,16 @@ MAT = {
     "w_h4": ("#2A6FD0", 0.3, 1), "w_h6": ("#9B59B6", 0.3, 1), "w_h7": ("#00B8D4", 0.3, 1),
 }
 LABELS = [
-    ("sb175_housing", "SB175 DC out (175 A)"),
+    ("sb175_housing", "SB175 DC out"),
     ("panel_inlet", "IEC C14 AC inlet"), ("panel_outlet", "NEMA 5-15R outlet"), ("panel_pushbutton", "Wake button"),
-    ("contactor", "GV141BAX contactor"), ("bs5191_fuse_0_body", "MRBF 250 A main (5191)"), ("bs2151_fuse_0_body", "MRBF 30 A (charger)"),
-    ("bs2151_fuse_1_body", "MRBF 50 A (inverter)"), ("strap_main", "Z-strap (service off)"), ("shunt_bar", "Tesla shunt"),
-    ("charger_npb360", "MEAN WELL NPB-360-12TB"), ("inverter_nts400p", "MEAN WELL NTS-400P-112"), ("fan_8015", "80 mm fan (intake)"),
-    ("relay_body", "Charger relay (TE F4)"), ("bms_pcb", "BMS board 213 x 65"), ("deck2", "Deck 2 (G10)"),
+    ("contactor", "Contactor"), ("bs5191_fuse_0_body", "250 A main fuse"), ("bs2151_fuse_0_body", "30 A charger fuse"),
+    ("bs2151_fuse_1_body", "50 A inverter fuse"), ("strap_main", "Z-strap"), ("shunt_bar", "Shunt"),
+    ("charger_npb360", "MEAN WELL NPB-360-12TB"), ("inverter_nts400p", "Inverter"), ("fan_8015", "80 mm fan"),
+    ("relay_body", "Charger relay"), ("bms_pcb", "BMS board"), ("deck2", "Deck 2 (G10)"),
     ("deck1", "Deck 1 (G10)"), ("g10_bay", "G10 bay plate"), ("bus_mod_pos", "+ rail"), ("bus_mod_neg", "- rail"), ("bus_pack_pos", "Pack + riser"),
-    ("bus_pack_neg", "Pack - riser"), ("bus_B", "Series busbars"), ("cell_4", "EVE LF105 cells (4S2P)"), ("ledboard", "LED board (front)"),
+    ("bus_pack_neg", "Pack - riser"), ("bus_B", "Series busbars"), ("cell_4", "EVE LF105 cells (4S2P)"), ("ledboard", "LED board"),
     ("module_endplates", "Module end plate"), ("fuseholder_bplus", "B+ 5 A inline fuse"), ("fuseholder_load", "LOAD+ 2 A inline fuse"),
-    ("w_p3", "Inverter DC"), ("w_p1b", "Charger + (via relay)"), ("w_a1", "AC in (mains)"), ("w_h3_coil", "GV14 coil leads"),
+    ("w_p3", "Inverter DC"), ("w_p1b", "Charger +"), ("w_a1", "AC in"), ("w_h3_coil", "GV14 coil leads"),
     ("w_h1", "Shunt harness"), ("w_h4_led", "LED link"), ("w_h7", "Antenna coax"), ("w_a3_pe_in", "PE bond"),
     # connectors (conn views, 2026-12-11)
     ("bms_hdr_j1", "J1 flex FPC (Hirose FH12)"), ("plug_j2", "J2 shunt (Mini-Fit 2x4)"), ("plug_j3", "J3 B+ / LOAD+ / GND (2x3)"),
@@ -64,138 +66,15 @@ def mat(n):
     return MAT.get(k, ("#888888", 0.2, 1))
 
 VIEW_IN = 5.2                                                    # viewing width, in (chat and md2pdf; Chris 2026-12-12/14 readable-text rule)
-BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 def pt_px(im, pt):
     """font size in px for `pt` points when the image is shown VIEW_IN inches wide (rule: all text >= 10 pt, body 11 pt)."""
     return max(1, round(pt * im.size[0] / VIEW_IN / 72.0))
-
-def place_badges(im, d, anchors):
-    """Numbered markers on a visible pixel of each part; the key sits in a band appended BELOW the render, so key text
-    never covers the model (Chris 2026-12-11 label rules; 2026-12-17: text at 10.5 pt for a 5.2 in view). Numbers run
-    left to right, top to bottom. Returns the extended image."""
-    from PIL import Image, ImageDraw, ImageFont
-    import math
-    try:
-        fb = ImageFont.truetype(BOLD, pt_px(im, 10)); fk = ImageFont.truetype(BOLD, pt_px(im, 10.5))
-    except Exception:
-        fb = fk = ImageFont.load_default()
-    W, H = im.size
-    R = round(0.72 * fb.size); pitch = 2 * R + 16
-    items = sorted(anchors, key=lambda a: (round(a[2] / 160), a[1]))
-    pos = []
-    for text, x, y in items:                       # nudge apart so no two markers overlap
-        for _ in range(60):
-            clash = [(px, py) for px, py in pos if math.hypot(px - x, py - y) < 2 * R + 8]
-            if not clash:
-                break
-            px, py = clash[0]; dx, dy = x - px, y - py; n = math.hypot(dx, dy) or 1.0
-            x += 8 * dx / n if n > 1 else 8; y += 8 * dy / n if n > 1 else 0
-        pos.append((x, y))
-    for i, (x, y) in enumerate(pos, 1):            # markers on the render, drawn last on it: above every overlay
-        d.ellipse((x - R, y - R, x + R, y + R), fill="#FFD54A", outline="#111111", width=4)
-        d.text((x, y), str(i), fill="#111111", font=fb, anchor="mm")
-    n = len(items); widest = max(d.textlength(t, font=fk) for t, _, _ in items)
-    cols = 3
-    while cols > 1 and widest > (W - 160) / cols - 2 * R - 40:
-        cols -= 1
-    rows = math.ceil(n / cols); colw = (W - 160) / cols
-    band = rows * pitch + 80
-    out = Image.new("RGB", (W, H + band), "#141416")   # dark band even when the model reaches the bottom edge (white key text)
-    out.paste(im, (0, 0)); d2 = ImageDraw.Draw(out)
-    for i, (text, _, _) in enumerate(items):
-        c, r = divmod(i, rows); x = 80 + c * colw; y = H + 30 + r * pitch
-        d2.ellipse((x, y, x + 2 * R, y + 2 * R), fill="#FFD54A", outline="#111111", width=4)
-        d2.text((x + R, y + R), str(i + 1), fill="#111111", font=fb, anchor="mm")
-        d2.text((x + 2 * R + 20, y + R), text, fill="#EEEEEE", font=fk, anchor="lm")
-        if d2.textlength(text, font=fk) > colw - 2 * R - 40:
-            print(f"WARNING key text too wide for its column: {text!r}")
-    return out
-
-def place_labels(im, d, anchors, split_centre=False, force_right=()):
-    """Callouts in left/right margin columns, leader line to the part, no overlaps."""
-    from PIL import ImageFont
-    try:
-        ft = ImageFont.truetype(BOLD, pt_px(im, 10.5))
-    except Exception:
-        ft = ImageFont.load_default()
-    W, H = im.size
-    hh = round(0.75 * ft.size)                     # label box half-height
-    top, bot, gap = 360, H - 40, 2 * hh + 12
-    xs = sorted(a[1] for a in anchors); mid = xs[len(xs) // 2] if len(anchors) > 3 and not split_centre else W / 2   # split_centre: each label on its own half (conn views)
-    left = sorted([a for a in anchors if a[1] < mid and a[0] not in force_right], key=lambda a: a[2])
-    right = sorted([a for a in anchors if a[1] >= mid or a[0] in force_right], key=lambda a: a[2])
-    def column(items):
-        n = len(items)
-        if not n:
-            return []
-        ys = [min(max(a[2], top), bot) for a in items]
-        for i in range(1, n):                      # push down
-            ys[i] = max(ys[i], ys[i - 1] + gap)
-        over = ys[-1] - bot
-        if over > 0:                               # shift up, keep spacing
-            ys = [y - over for y in ys]
-            for i in range(n - 2, -1, -1):
-                ys[i] = min(ys[i], ys[i + 1] - gap)
-        return ys
-    def cross(p1, p2, p3, p4):
-        def o(a, b, c):
-            return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-        return o(p1, p2, p3) * o(p1, p2, p4) < 0 and o(p3, p4, p1) * o(p3, p4, p2) < 0
-    def uncross(items, ys, side):
-        """Order labels in their slots to minimise leader-line crossings, then total length (annealing)."""
-        import math, random
-        rnd = random.Random(0)
-        items = list(items); n = len(items)
-        if n < 2:
-            return items
-        def edge(a):
-            tw = d.textlength(a[0], font=ft)
-            return 40 + tw + 14 if side == "L" else W - 40 - tw - 14
-        E = [edge(a) for a in items]
-        def cost(perm):
-            segs = [((E[i], ys[k]), (items[i][1], items[i][2])) for k, i in enumerate(perm)]
-            c = sum(cross(*segs[i], *segs[j]) for i in range(n) for j in range(i + 1, n))
-            L = sum(math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]) for s in segs)
-            return c * 5000 + L
-        cur = list(range(n)); cc = cost(cur); best, bc = cur[:], cc
-        T = 3000.0
-        for it in range(6000):
-            nxt = cur[:]
-            i, j = rnd.sample(range(n), 2)
-            if rnd.random() < 0.5:
-                nxt[i], nxt[j] = nxt[j], nxt[i]
-            else:
-                nxt.insert(j, nxt.pop(i))
-            nc = cost(nxt)
-            if nc < cc or rnd.random() < math.exp((cc - nc) / T):
-                cur, cc = nxt, nc
-                if cc < bc:
-                    best, bc = cur[:], cc
-            T *= 0.999
-        return [items[i] for i in best]
-    leaders = []
-    for items, ys, side in ((left, column(left), "L"), (right, column(right), "R")):
-        items = uncross(items, ys, side)
-        for (text, ax, ay), ly in zip(items, ys):
-            tw = d.textlength(text, font=ft)
-            if side == "L":
-                tx = 40; ex = tx + tw + 14
-            else:
-                tx = W - 40 - tw; ex = tx - 14
-            d.rectangle([tx - 10, ly - hh, tx + tw + 10, ly + hh], fill="#000000C0", outline="#FFD23F", width=2)
-            d.text((tx, ly), text, fill="#FFFFFF", font=ft, anchor="lm")
-            leaders.append(((ex, ly), (ax, ay)))
-    # Chris 2026-12-16: leader lines, then anchor dots, are drawn above everything else
-    for a, b in leaders:
-        d.line([a, b], fill="#FFFFFF", width=3)
-    for _, (ax, ay) in leaders:
-        d.ellipse([ax - 7, ay - 7, ax + 7, ay + 7], fill="#FFD23F", outline="#000000", width=2)
 
 def load(folder="stl"):
     return {os.path.basename(f)[:-4]: pv.read(f) for f in glob.glob(os.path.join(OUT, folder, "*.stl"))}
 
 def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), size=(1920, 1440), zoom=1.0, clip=None,
-         focal=(-10, 0, 165), dist=750, edges=True, labels=True, split_centre=False, force_right=(), badges=False, sub=None, pad=0):
+         focal=(-10, 0, 165), dist=750, edges=True, labels=True, sub=None):
     p = pv.Plotter(off_screen=True, window_size=size)
     p.set_background("#141416", top="#3A3A40")
     p.enable_anti_aliasing("ssaa")
@@ -222,10 +101,11 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
     p.camera.zoom(zoom)
     f = os.path.join(IMG, fname)
     p.show(auto_close=False)
-    anchors = []
+    anchors = []; geo = None
     if labels:
         import numpy as np
         depth = p.get_image_depth(fill_value=np.inf)          # (H, W) camera distance, row 0 = top
+        geo = np.isfinite(depth).repeat(2, 0).repeat(2, 1)
         cam = np.array(p.camera.position); fp = np.array(p.camera.focal_point)
         vdir = (fp - cam) / np.linalg.norm(fp - cam)
         ren = p.renderer
@@ -266,33 +146,27 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
             if len(vis) < 0.08 * len(pts) or len(vis) < 150:   # less than 8 % of its surface in view: no label
                 print(f"label skipped, not visible in {fname}: {text}")   # no x-ray labels (Chris 2026-12-11)
                 continue
-            vis = np.array(vis); c = vis.mean(0)
-            x, y = vis[np.argmin(((vis - c) ** 2).sum(1))]     # visible sample nearest the visible centroid
-            anchors.append((text, 2 * x, 2 * (size[1] - y)))
+            vis = np.array(vis); nb = cKDTree(vis).query(vis, k=min(40, len(vis) - 1))[0][:, -1]   # drop the sparsest third: edges and slivers
+            vis = vis[nb <= np.percentile(nb, 67)]
+            anchors.append((text, np.c_[2 * vis[:, 0], 2 * (size[1] - vis[:, 1])]))
     p.screenshot(f, scale=2)
     p.close()
     from PIL import Image, ImageDraw, ImageFont
     im = Image.open(f).convert("RGB")
-    import numpy as _np                            # trim empty background rows above and below the model (gradient-aware)
-    a = _np.asarray(im).astype(int); bg = a[:, :8].mean(1, keepdims=True)
-    rows = _np.where((_np.abs(a - bg).max(2) > 18).mean(1) > 0.002)[0]
-    if len(rows):
-        y0 = max(0, rows[0] - 80); y1 = min(im.size[1], rows[-1] + 80)
-        im = im.crop((0, y0, im.size[0], y1)); anchors = [(t, x, y - y0) for t, x, y in anchors]
+    if anchors:                                   # the one label style: cad/labels.py (Chris, MB-50)
+        im = add_labels(im, geo, anchors)
+    else:
+        import numpy as _np                        # trim empty background rows above and below the model (gradient-aware)
+        a = _np.asarray(im).astype(int); bg = a[:, :8].mean(1, keepdims=True)
+        rows = _np.where((_np.abs(a - bg).max(2) > 18).mean(1) > 0.002)[0]
+        if len(rows):
+            im = im.crop((0, max(0, rows[0] - 80), im.size[0], min(im.size[1], rows[-1] + 80)))
     d = ImageDraw.Draw(im)
     try:
         REG_ = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
         f1 = ImageFont.truetype(REG_, pt_px(im, 14)); f2 = ImageFont.truetype(REG_, pt_px(im, 10.5))
     except Exception:
         f1 = f2 = ImageFont.load_default()
-    if anchors:                                   # markers and key (key below the render, never over it)
-        if badges:                                # numbered markers only on request: Chris 2026-12-19 (PCB-36), "have lines pointing to things", a circle on the part covers it
-            im = place_badges(im, d, anchors); d = ImageDraw.Draw(im)
-        else:                                     # pad: empty side bands so callout boxes never sit on the model (Chris 2026-12-19: labels off the part)
-            if pad:
-                bgc = im.getpixel((2, 2))[:3]; wide = Image.new("RGB", (im.size[0] + 2 * pad, im.size[1]), bgc); wide.paste(im, (pad, 0))
-                im = wide; d = ImageDraw.Draw(im); anchors = [(t_, x + pad, y) for t_, x, y in anchors]
-            place_labels(im, d, anchors, split_centre=split_centre, force_right=force_right)
     lines, cur = [], ""                            # wrap the title to the image width (text size is fixed by the viewing-width rule)
     for w in title.split():
         t = (cur + " " + w).strip()
@@ -374,16 +248,16 @@ if __name__ == "__main__":
     if want("conn"):                                    # Chris 2026-12-11: "i need rneders that show the connectors from the top"
         shot("v17p_08_conn_lid.png", "Connectors from the top, lid on: AC in, AC out, wake button, DC out", M,
              view=(0.0, -0.001, 1.0), focal=(3, 0, 290), dist=720, edges=True,
-             labels=("sb175", "panel_inlet", "panel_outlet", "panel_pushbutton"), badges=True)
+             labels=("sb175", "panel_inlet", "panel_outlet", "panel_pushbutton"))
         jpg("v17p_08_conn_lid.png")
         shot("v17p_09_conn_open.png", "Connectors from the top, lid off: BMS board J1-J10 and what they reach", M,
              hide=LIDOFF, view=(0.0, -0.001, 1.0), focal=(3, 0, 290), dist=720, edges=False,
-             labels=("bms_hdr_j1", "plug_j", "bms_usbc", "sb175", "plug_led", "plug_cn500", "plug_c13", "antenna"), badges=True)
+             labels=("bms_hdr_j1", "plug_j", "bms_usbc", "sb175", "plug_led", "plug_cn500", "plug_c13", "antenna"))
         jpg("v17p_09_conn_open.png")
         shot("v17p_10_conn_under_bms.png", "Connectors from the top, lid and BMS board off: charger, inverter, relay, shunt", M,
              hide=LIDOFF + ("bms_", "plug_j", "screws_bms", "ring_chassis_bms"), view=(0.0, -0.001, 1.0), focal=(3, 0, 290), dist=720, edges=False,
              labels=("plug_c13", "plug_cn500", "plug_cn100", "plug_cn301", "plug_pp45", "plug_relay", "shunt_pcb", "term_chg_tb", "sb175",
-                     "plug_led", "relay_body"), badges=True)
+                     "plug_led", "relay_body"))
         jpg("v17p_10_conn_under_bms.png")
     if want("harness"):
         keep = {k: v for k, v in M.items() if not k.startswith(LIDOFF + ("plate_", "body_half", "screws_", "feet", "diffuser"))}

@@ -54,7 +54,7 @@ for fname, view, focal, dist, labels in (
         ("relay_front_top", (0.0001, 0.0001, 1.0), (-10, 0, 240), 520, ("relay_new_body", "relay_new_bolt", "term_chg_tb", "bs2151_body", "fan_8015", "charger_npb360", "contactor")),
         ("relay_front_side", (0.45, 1.0, 0.35), (60, 0, 238), 420, ("relay_new_body", "relay_new_bolt", "charger_npb360", "bs2151_body", "contactor"))):
     R.shot(fname + ".png", "Charger relay: proposed spot at the front, under deck 2", M, hide=HIDE, view=view, focal=focal, dist=dist,
-           edges=False, labels=labels, badges=True, sub="Orange: relay. Hidden: lid, deck 2, inverter, BMS, wires.")
+           edges=False, labels=labels, sub="Orange: relay. Hidden: lid, deck 2, inverter, BMS, wires.")
     im = Image.open(os.path.join(R.IMG, fname + ".png")).convert("RGB")
     im.resize((2400, round(2400 * im.size[1] / im.size[0])), Image.LANCZOS).save(os.path.join(OUT, fname + ".png"), optimize=True)
     print("wrote", os.path.join(OUT, fname + ".png"))

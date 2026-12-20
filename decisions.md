@@ -2,6 +2,8 @@
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
 ## 2026-12-19
+- **Render labels** (MB-50): "I like columns and rows, those options. The text style should be like the columns where it's just like white text. It's not blown up with... I like outline, just simple text. The principle that needs to be followed is that path length from label to what it's going to is shortest. columns seems to do that slightly better than rows but rows has a better font style so combine the two and then make that a rule"
+  - `cad/labels.py` is the only label style: plain white text, off the model, on the side that gives the shortest lines in total. Numbered circles removed.
 - **Public history stays** (MB-51, chat): "Don't erase them. Keep those in the public repo."
   - No history rewrite or force-push. New sensitive files still go in the private repo.
 - **Vendor prices may stay public** (relayed by ops): "Are vendor prices actually that sensitive? Can't they just stay in the main battery repo?"
