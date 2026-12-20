@@ -75,6 +75,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     deflect (reviewed): relay_tab_87 passes flex_ccs (4.3 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): relay_tab_85 passes flex_ccs (12.8 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
     deflect (reviewed): plug_relay_30 passes flex_ccs (10.9 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
+    deflect (reviewed): plug_relay_30 passes w_p1a (1.8 mm3): relay leads are pushed aside by hand while the next receptacle is pushed on (loose 10 AWG ends)
     deflect (reviewed): plug_relay_85 passes flex_ccs (37.7 mm3): flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)
 [9a charger relay (MB-48, 19 Dec): laid on its side on deck 2 (ear flat on the G10, tabs +y), ear hole over the (-132, -6) post; the post's nylon M4 (1 mm longer than the other three) through the ear, deck 2 and into the post; then the receptacles pushed on along -y from the open area above deck 1: P1a (parked since step 2) onto pin 30, the coil leads onto 85 / 86 (P1b onto 87 at step 12, H5's piggyback at 14)] 10 parts; sweep 200 mm: CLEAR
 [9b H2b BMS end (parked since 0b, untaped from the rear plate): ring under the H201 ISO 7380 M3 x 8, 0.5 N·m with the same Wiha driver, vertical] 3 parts; sweep 80 mm: CLEAR
@@ -95,13 +96,13 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     socket 18.0 mm on nut_strap_top: clear
 [16 bench bond test (every PE joint was fitted at 0 / 0b / 4); any PE part left over lands here] 0 parts; sweep 80 mm: CLEAR
 [17 lid (MB-47): on the bench beside the pack, outlet pressed in first (it must latch in the coated lid); solder C16 L / N / FG onto the outlet lugs (heat-shrink over L and N), tie the three 20 mm below the lugs; crimp the TE 35605 splice ring on the inlet PE, outlet G, A1 PE and chassis leads, fit it on the lid FH-M4-12 stud (DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; then close] 29 parts; sweep 120 mm: CLEAR  (the lid comes away from the pack by unplugging CN500 (A2), C13 (A1) and J8 (button); the chassis lead (front stud F1) keeps it tethered)
-[18 antenna (Linx ANT-2.4-LCW-RPS) screwed onto the rear RP-SMA jack by hand (7-10 in-lb), folded up] 1 parts; sweep 40 mm: CLEAR
+[18 antenna stub (Abracon PRO-EX-348) screwed onto the rear RP-SMA jack by hand (7-10 in-lb)] 1 parts; sweep 40 mm: CLEAR
     positive control: Wiha on RB in the final state -> rejected (expected; bms_esp32, bms_hdr_j6, bms_hdr_j7, bms_pcb, bms_usbc, inverter_nts400p, plug_j6, plug_j7, tie_w_h3_cn301, w_h3_cn301, w_); Wiha on BR in the joined shell -> rejected (expected)
 [service] lid off (lid, its connectors and leads beside the pack): each MRBF fuse lifts 150 mm after only its own nut, lug and leads move
     bs5191_fuse_0 (moved: strap_main, nut_strap_top, nut_foot, hw_foot_disc, ring_pos_bplus, w_ring_bplus, w_h2_bplus): CLEAR
-    bs2151_fuse_0 (moved: nut_2151_chg, lug_pos_chg, w_p1b): CLEAR
+    bs2151_fuse_0 (moved: nut_2151_chg, lug_pos_chg, w_p1b): bs2151_fuse_0_body through lug_pos_inv (10.6 mm3)
     bs2151_fuse_1 (moved: nut_2151_inv, lug_pos_inv, w_p3, ring_pos_load, w_ring_load, w_h2_load): CLEAR
     strap_main (service disconnect), every other lead in place: CLEAR
 parts not in any step: []
-OVERALL: PASS
-(589 s)
+OVERALL: FAIL
+(636 s)

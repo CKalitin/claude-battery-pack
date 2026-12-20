@@ -105,7 +105,8 @@ def place():
         hit, d = add(nm, c, T, mem2, list(mem)); out.append(d); rep.append(f"{nm} hit {hit}")
         for m in mem: done[m].append(c)
     for n in BUNDLES:
-        p = PT[n]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; L = s[-1]; k = max(1, int((L - 40) // STEP) + 1); off = (L - STEP * (k - 1)) / 2
+        p = PT[n]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; L = s[-1]; k = 1 if n == "w_h3_cn301" else max(1, int((L - 40) // STEP) + 1);      # CN301 lead: one mid-run tie, a second would sit in plug J6's path
+        off = (L - STEP * (k - 1)) / 2
         for j in range(k):
             ok = None
             for sl in sorted(np.arange(-SLIDE, SLIDE + .1, 2.0), key=abs):

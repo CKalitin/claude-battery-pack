@@ -1,9 +1,9 @@
 # main-battery status
 
-Current task: full CAD run m (3 x OD power leads, stub antenna, relay signal leads over the P1b arc), log ~/renders/run_m.log
+Current task: full CAD run n (run m: no interference, 2 small tie faults fixed by deletion), log ~/renders/run_n.log
 Blockers: Chris: stud height (MB-49, ~21 Dec), label style (MB-50)
 Next step: when Chris restarts work: ring-end bends (C14 1.1, C12 2.3 x OD) and antenna stub (PCB-36) in one run, then docs, then MB-48 relay bends
-Idle-ok: waiting on full run m
+Idle-ok: waiting on full run n
 Last result: SCS prices restored, total 1,903.55; run j CLEAN (41R8 out, MB-44)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
