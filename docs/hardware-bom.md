@@ -39,7 +39,7 @@
 ## Ordering plan (MB-24, 2026-12-04): fewest orders, cheapest exact parts
 Chris (MB-24): "I have a way to get from mcmaster, though I'd prefer altnerative cheaper local suppliers." Every McMaster line was checked against a cheaper or more local exact source; McMaster stays only where it is the cheapest exact source once shipping is counted.
 
-**Carts built 2026-12-04 (MB-24), read live in the host Chromium, nothing paid or ordered.** Shipping to a Canadian address was estimated with postal code V5H 4M1 (Burnaby, BC). Blaine WA (98230) is shown as well because US-domestic shipping is far cheaper; it needs a US receiving address, and none is on file yet.
+**Carts built 2026-12-04 (MB-24), read live in the host Chromium, nothing paid or ordered.** Canadian shipping was estimated to Burnaby, BC. Blaine WA (98230) is shown as well because US-domestic shipping is far cheaper; it needs a US receiving address, and none is on file yet.
 
 | Order | Cart | Lines | Subtotal | Shipping to BC | Tax / duty | Total to BC | To Blaine WA 98230 | Delivery |
 |---|---|---|---|---|---|---|---|---|
