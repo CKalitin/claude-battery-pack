@@ -108,7 +108,12 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 
 **Bends (20 Dec):** all five leads are straight runs joined by true arcs at 3 × OD on the centre line (R 17.4 mm). `cad/route_arcs.py` searches the corner points against the clearance map; the corners are in `cad/harness17_arcs.json`.
 - Before, the elastic router left bends of 1.4 to 2.9 × OD, because it could trade radius against clearance.
-- The relay stays where it is: 22 mm behind its push-ons is enough for a 3 × OD quarter turn (20.3 mm).
+- The relay stays where it is: the modelled 20 mm push-ons leave room for a 3 × OD quarter turn of the modelled 5.8 mm wire.
+- **Real parts (pcb rev Z, checked 20 Dec by calculation, not in the CAD):** the push-ons are longer and the wire is thinner (CNC Tech 1332-10, OD 3.68 mm ⚠️ DigiKey parameter, measure on arrival).
+  - Pin 30, Molex 19013-0033, 26.16 mm max: a 3 × OD turn ends 4.3 mm inside the footprint limit and 11.0 mm from the wall.
+  - Pin 87, Panduit DNF10-250FIB-D, 25.2 mm max: 5.2 mm and 11.9 mm.
+  - The extra length hits no part. With a 4.45 mm wire the margins to the footprint limit are 1.6 and 2.5 mm.
+  - ⚠️ Not checked: the push-ons' real width and height (modelled 6.5 × 8.5 mm; pins 30 / 85 and 87 / 86 are 0.95 mm apart) and the AC-sense push-on on the piggyback's second tab.
 - Losing option, right-angle push-on (Molex 0190060019): its wire leaves in the plane of the tab, into deck 2 or the next pin.
 
 **Ring shape at the M8 landings (2026-12-12, pcb asked; main-battery self-check, not a review):**

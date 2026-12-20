@@ -133,7 +133,7 @@ None of these is quoted yet. Building them yourself removes the wait on a vendor
 ![](fig/s_C05.png)
 
 - **BMS end:** Mini-Fit Jr 2x3, pins in positions 1, 3 and 5.
-- **Relay end:** three insulated 6.3 mm FASTONs for 18 to 22 AWG (for example TE 2-520184-2). The AC-sense lead's FASTON plugs onto C10's piggyback.
+- **Relay end:** three insulated 6.3 mm FASTONs for 18 to 22 AWG (Panduit DNF18-250FIB-M). The AC-sense lead's FASTON plugs onto C10's piggyback.
 
 ### C10 and C11: charger current through the relay
 
@@ -141,8 +141,8 @@ None of these is quoted yet. Building them yourself removes the wait on a vendor
 
 ![](fig/s_C11.png)
 
-- **C10:** a 10 AWG ferrule (Phoenix 3200548) in the charger's V+ screw terminal, then a bare piggyback FASTON (TE 62253-2) on relay pin 30. No hand tool is listed for the piggyback at 10 AWG; the bare jaw of the 5-jaw set is untested on it.
-- **C11:** an insulated 10 AWG FASTON (Panduit DNF10-250FIB) on relay pin 87, then a straight M8 ring (Panduit PN10-56R-D) on the 2151 charger stud.
+- **C10:** a 10 AWG ferrule (Phoenix 3200548) in the charger's V+ screw terminal, then an insulated piggyback FASTON (Molex 19013-0033) on relay pin 30. The 5-jaw set is untested on it; trial-fit the wire in the insulator first. The photo shows the earlier bare TE part.
+- **C11:** an insulated 10 AWG FASTON (Panduit DNF10-250FIB-D) on relay pin 87, then a straight M8 ring (Panduit PN10-56R-D) on the 2151 charger stud.
 
 ### C12: ferrule at the charger, straight ring at node B
 
