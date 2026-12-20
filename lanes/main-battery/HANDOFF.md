@@ -1,33 +1,29 @@
-# main-battery handoff (19 Dec 2026, rewritten)
+# main-battery handoff (20 Dec 2026, rewritten)
 **Goal:** the Claude battery pack, v17 option D. See `README.md` for the current answer, `decisions.md` for Chris's decisions and `versions/v17-option-d/README.md` for the model, assembly order and checks.
 
-**Current answer:** the CAD is complete and published (https://projects.ckalitin.com/p/battery/3d). Orders wait on Chris (MB-28 to MB-33). The SCS order (MB-31) waits on deck 1 (MB-49).
+**Current answer:** the CAD is published (https://projects.ckalitin.com/p/battery/3d). Orders wait on Chris (MB-28 to MB-33). The SCS order (MB-31) waits on deck 1 (MB-49).
 
 ## Exact next step
-1. **41R8 design-out: done** (run j CLEAN, MB-44; `harness17.py` `PN10`, `up()`).
-2. **Tight bends:** P4 1.1 × OD and P2 2.3 × OD, both right at the ring. Add arc points: `up(..., n=6)`. Rule: centre line ≥ 3 × OD.
-3. **Docs:**
-   - `docs/harnesses.md`: node-B section lines ~110–125, and line 168 (41R8 buying);
-   - `docs/harness-crimps/src/harness-crimps.src.md` lines 9, 129–130, 159, 166, then rebuild;
-   - `docs/hardware-bom.md`: 41R8 out, PN10 count +2.
-4. **MB-48 charger-lead bends at the relay** (P1a 1.0, P1b 1.2 × OD). The relay's tabs face the side wall with 22 mm of room. A flag receptacle (Molex 0190060019) doesn't fix it. Next: re-think the relay orientation, deleting before adding.
+Chris, 19 Dec: "Do your 3 CAD tasks too." (wire bends at the shunt, antenna stub, charger wire bends at the relay). All three are in the model:
+1. **Full run m** (`~/renders/run_m.log`, verdict in `.summary`): `heavy-run --alone bash cad/full_run.sh ~/agents/main-battery/cad ~/renders/run_m.log`. Fix what fails, commit the regenerated files.
+2. Render the rear and top views with `cad/render_tower17_plain.py` (MB-50 label style). Post the stub to PCB-36 and the relay bends to MB-48.
+3. Send pcb the order lengths: C10 140, C11 330, C12 280, C13 310, C14 160 mm (sheets rev Y have C11 340, C12 330, C14 200).
+
+## How the power leads work now
+- C10 to C14 are straight runs and true arcs at 3 x OD (R 17.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py` (compiled; about 5 to 10 min a wire). `harness17.DRESSED` keeps `wire_router.py` from moving them.
+- If an end moves by more than 0.1 mm, `harness17.py` prints "ends moved, re-run route_arcs.py".
+- C14 goes round deck 2's rear end, so the 19 Dec deck-2 notch is deleted. The relay didn't move.
 
 ## Open threads
+- **MB-49:** stud height from Chris about 21 Dec, then deck 1 solid, then the SCS order.
 - **Public repo:** vendor prices are public; emails, names, order numbers and addresses go in `private/`. Never rewrite the public history (Chris, MB-51).
-- **PCB-36 decided (Chris: "Okay, let's do the stub"):** make P16 / `ant_whip` the Abracon PRO-EX-348 in `tower17.ant_parts`. Ø12 × 28 straight along the bulkhead axis; read the coupling-nut length on Abracon's drawing ⚠️. About CAD 17.43 DigiKey. Keep the 7687 washers. BOM, then re-render the rear view in the MB-50 style (`cad/pcb36_option_a.py` already has it).
-- **pcb rev Y:** C12 330, C14 200 (HOLD until the bend pass), C11 340 with 0.1 mm margin: tell pcb if P1b grows.
-- **MB-50 labels:** waiting on Chris's pick (recommended: columns, with near text for close-ups). Then replace `place_labels` / `place_badges` in `cad/render_tower17_plain.py` with `cad/label_study/styles.py`. The anchor tolerance is already 0.3 mm.
-- **MB-49:** stud height from Chris about 21 Dec, then deck 1 solid.
-- **Review leftovers (MB-47/48):**
-  relay twist test; outlet lead anchoring ⚠️; clearance WARNING must fail, with a positive control; PE rule prints 2, not 2.5; A2 trunk bend 0.8 × OD; SCS lid re-quote (FH-M4-12); DigiKey cart rebuild.
+- **Antenna stub:** Abracon PRO-EX-348. Thread depth 5.8 mm is read by scale ⚠️; signal check at first power-up, lid closed.
+- **Review leftovers (MB-47/48):** relay twist test; outlet lead anchoring ⚠️; clearance WARNING must fail, with a positive control; PE rule prints 2, not 2.5; A2 trunk bend 0.8 x OD; SCS lid re-quote (FH-M4-12); DigiKey cart rebuild.
 
 ## Where things are
-- **CAD:** `cad/tower17.py`, `bay17.py`, `harness17.py`, `run_tower17.py`, `clearance_v17.py`, `assembly_v17.py`, `export_web17.py`.
-- **Checks:** `cad/checks/`.
+- **CAD:** `cad/tower17.py`, `bay17.py`, `harness17.py`, `run_tower17.py`, `clearance_v17.py`, `assembly_v17.py`, `export_web17.py`. Labels: `cad/labels.py`.
 - **Skills:** `skills/mech-design`, `skills/mech-review`.
-- **Private:** `private` (link into the private repo CKalitin/private-info) has the unredacted vendor mail, order details, SCS quote CSV and Klauke STEP. This repo is PUBLIC.
+- **Private:** `private` (link into CKalitin/private-info): vendor mail, order details, SCS quote CSV. This repo is PUBLIC.
 
 ## Rules that bite
-- Every build publishes.
-- `git pull --no-rebase --no-edit`.
-- Heavy jobs go through `heavy-run --alone`.
+- Every build publishes. `git pull --no-rebase --no-edit`. Full runs: `heavy-run --alone`.
