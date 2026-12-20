@@ -29,13 +29,11 @@ def crimps(cid):
 QUOTED = ["C02", "C03", "C04", "C06", "C07", "C08", "C09", "C15", "C16", "C17"]
 LATER = ["C05", "C10", "C11", "C12", "C13", "C14"]
 q = sum((crimps(c) for c in QUOTED), Counter()); l = sum((crimps(c) for c in LATER), Counter())
-q["SPL_G"] = 1                                         # the G joint is shared by C16 and C17: one part
-EXPECT_Q = {"MFJ": 17, "XH": 4, "VH": 3, "R8_PN": 3, "R3_PN": 8, "R4_PN": 1, "R4_TE35605": 1, "SPL_G": 1}
-EXPECT_L = {"MFJ": 3, "QC18": 3, "FER10": 2, "PB10": 1, "QC10": 1, "F8_10": 3, "R8_10": 1, "PP45": 2}
+q["R4_TE35605"] = 1                                    # the splice ring is shared by C15 and C17: one part
+EXPECT_Q = {"MFJ": 17, "XH": 4, "VH": 3, "R8_PN": 3, "R3_PN": 7, "R4_PN": 2, "R4_TE35605": 1}
+EXPECT_L = {"MFJ": 3, "QC18": 3, "FER10": 2, "PB10": 1, "QC10": 1, "R8_10": 4, "PP45": 2}
 assert dict(q) == EXPECT_Q, dict(q)
 assert dict(l) == EXPECT_L, dict(l)
-# 19 Dec decision (MB-44): C11 to C14 all end in a straight PN10-56R-D
-l["RING10S"] = 4; del l["F8_10"]; del l["R8_10"]
 NQ, NL = sum(q.values()), sum(l.values())
 print(f"crimps: {NQ} in the quoted cables, {NL} in the six not quoted")
 
@@ -44,9 +42,9 @@ TOOLS = {"open": ("#B8860B", "Open-barrel crimper (iCrimp IWS-1424A)"), "micro":
          "ins": ("#1B7F7A", "Ratchet jaw set (iCrimp 5-jaw)"), "fer": ("#C2185B", "Ferrule crimper (Klein 34055)"),
          "pp": ("#8E44AD", "Powerpole crimper (iCrimp)")}
 ROWS = [("Mini-Fit Jr pins", ["MFJ"], "open"), ("JST VH pins", ["VH"], "open"), ("JST XH pins", ["XH"], "micro"),
-        ("Insulated rings, 18-22 AWG", ["R8_PN", "R3_PN"], "ins"), ("Bare ring, splice ring", ["R4_PN", "R4_TE35605"], "ins"),
-        ("G joint (3 wires)", ["SPL_G"], "ins"), ("FASTONs, 18-22 AWG", ["QC18"], "ins"),
-        ("10 AWG rings and FASTONs", ["RING10S", "QC10", "PB10"], "ins"), ("10 AWG ferrules", ["FER10"], "fer"), ("Anderson PP45 contacts", ["PP45"], "pp")]
+        ("Insulated rings, 18-22 AWG", ["R8_PN", "R3_PN"], "ins"), ("Bare rings, splice ring", ["R4_PN", "R4_TE35605"], "ins"),
+        ("FASTONs, 18-22 AWG", ["QC18"], "ins"),
+        ("10 AWG rings and FASTONs", ["R8_10", "QC10", "PB10"], "ins"), ("10 AWG ferrules", ["FER10"], "fer"), ("Anderson PP45 contacts", ["PP45"], "pp")]
 fig = plt.figure(figsize=(5.2, 6.0), dpi=200); ax = fig.add_axes([0.42, 0.36, 0.52, 0.62])
 ys = list(range(len(ROWS)))[::-1]
 for y, (lab, keys, tool) in zip(ys, ROWS):
@@ -81,19 +79,19 @@ S("s_C06.png", [("MFJ", "BMS J7: Mini-Fit Jr 2x1, 2 pins", "crimp")], [("XH", "I
 S("s_C07.png", [("MFJ", "BMS J8: Mini-Fit Jr 2x1, 2 pins", "crimp")], [(None, "Soldered and booted on the button's lugs", "solder")], "2 x 22 AWG, 300 mm")
 S("s_C08.png", [("MFJ", "BMS J5: Mini-Fit Jr 2x2, 4 pins", "crimp")], [("MFJ", "LED board J1: Mini-Fit Jr 2x2, 4 pins", "crimp")], "4 x 22 AWG, 160 mm")
 S("s_C09.png", [(None, "Fan's own leads, cut to length", "none", "cut")], [("XH", "Inverter CN100: JST XHP-3, 2 pins", "crimp")], "2 x 26 AWG fan leads, 110 mm")
-S("s_C10.png", [("FERRULE10", "Charger V+: 10 AWG ferrule", "crimp")], [("PIGGY", "Relay pin 30: piggyback FASTON", "crimp")], "1 x 10 AWG, 210 mm")
-S("s_C11.png", [("QC250_10", "Relay pin 87: 10 AWG FASTON", "crimp")], [("RING10", "2151 stud: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 335 mm")
-S("s_C12.png", [("FERRULE10", "Charger V-: 10 AWG ferrule", "crimp")], [("RING10", "Node B: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 176 mm")
-S("s_C13.png", [("PP45", "Inverter +: Anderson PP45 contact, red housing", "crimp")], [("RING10", "2151 stud: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 335 mm")
-S("s_C14.png", [("PP45", "Inverter -: Anderson PP45 contact, black housing", "crimp")], [("RING10", "Node B: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 171 mm")
+S("s_C10.png", [("FERRULE10", "Charger V+: 10 AWG ferrule", "crimp")], [("PIGGY", "Relay pin 30: piggyback FASTON", "crimp")], "1 x 10 AWG, 140 mm")
+S("s_C11.png", [("QC250_10", "Relay pin 87: 10 AWG FASTON", "crimp")], [("RING10", "2151 stud: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 330 mm")
+S("s_C12.png", [("FERRULE10", "Charger V-: 10 AWG ferrule", "crimp")], [("RING10", "Node B: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 280 mm")
+S("s_C13.png", [("PP45", "Inverter +: Anderson PP45 contact, red housing", "crimp")], [("RING10", "2151 stud: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 310 mm")
+S("s_C14.png", [("PP45", "Inverter -: Anderson PP45 contact, black housing", "crimp")], [("RING10", "Node B: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 160 mm")
 S("s_C15.png", [(None, "Soldered and booted on the inlet's L and N lugs", "solder")], [(None, "Screw clamps in the right-angle C13", "none", "screw")], "2 x 18 AWG, 320 mm")
 S("s_C16.png", [("VH", "Inverter CN500: JST VHR-6N, 3 pins", "crimp")],
-  [("WAGO", "2 WAGO 221-412 (L, N)", "none"), ("GJOINT", "G joint (3 wires)", "crimp"), (None, "3 solid tails into the outlet", "none", "press")],
+  [(None, "3 tinned tips soldered to the outlet's L, N and G lugs", "solder")],
   "3 x 18 AWG, 270 mm")
 S("s_C17a.png", [("PIDG35605", "Splice: 4 wires in one M4 ring (TE 35605)", "crimp")],
-  [("PN18_RING", "Lid stud: M3 ring", "crimp"), ("GJOINT", "Outlet: the C16 G joint", "crimp")], "2 leads, 220 and 310 mm")
+  [("P18_UNINS", "Lid stud: bare M4 ring", "crimp"), (None, "Outlet G lug, soldered with C16's earth", "solder")], "2 leads, 310 and 120 mm")
 S("s_C17b.png", [("PIDG35605", "Same splice ring", "crimp")],
-  [(None, "Inlet PE lug, soldered", "solder"), (None, "Charger C13 earth screw", "none", "screw")], "2 leads, 250 and 110 mm")
+  [(None, "Inlet PE lug, soldered", "solder"), (None, "Charger C13 earth screw", "none", "screw")], "2 leads, 80 and 430 mm")
 S("s_C17c.png", [("PN18_RING", "3 M3 rings on the body walls' bond nuts", "crimp")],
   [("PN18_RING", "2 M3 rings on the rear plate", "crimp"), ("P18_UNINS", "1 bare M4 ring on the front stud", "crimp")], "3 bonds, 110 to 120 mm")
 figs.key_fig()

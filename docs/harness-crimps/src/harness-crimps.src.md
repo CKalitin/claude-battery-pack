@@ -1,17 +1,17 @@
 # You can crimp the low-voltage harnesses with three hobby tools
 
-*Every termination on both ends of every cable: what the part is, what it looks like, how many there are and what makes it. From the cable sheets (rev W), the 18 Dec tool prices and maker photos.*
+*Every termination on both ends of every cable: what the part is, what it looks like, how many there are and what makes it. From the cable sheets (rev Y), the 18 Dec tool prices and maker photos.*
 
 You asked for a rundown of the crimps on both sides of each harness, to judge which you could make yourself. The ten quoted cables need {{NQ}} crimps per set, all with ordinary terminals. Three hobby crimpers costing CAD 114.95 together cover every one of them; the makers' own tools would cost over USD 1,500.
 
 - **Build the seven low-voltage cables yourself** (C02, C03, C04, C06, C07, C08, C09). They are 26 crimps, 2 solder joints and 2 tinned tips. The vendor charges USD 208.26 a set for them at the 5-set rate.
-- **Leave the lid harness with the vendor** (C15, C16, C17, USD 196.47 a set). Its crimps are just as easy, but it carries 120 V and the vendor hipot-tests it at 1500 V before shipping. You lose that test if you build it, unless you add an insulation tester.
+- **Decided 18 Dec (MB-44):** the vendor builds every cable with Mini-Fit Jr or JST pins (C02, C04 to C09, C16). You build C03, C15 and C17 now, and C10 to C14 later. C15 and C17 carry mains or earth and miss the vendor's 1500 V hipot, so check them for continuity and shorts before power.
 - **The six cables outside the quote** (C05, C10 to C14) add {{NL}} crimps and two more priced tools (CAD 69.98).
 - **The weak point is the Mini-Fit Jr pin.** There are 17 of them, and the cheap open-barrel crimper isn't proven on that terminal. Crimp three spares and pull-test them before building.
 
 ![Mini-Fit Jr pins are almost half of the crimps, and one tool makes them](fig/crimps_by_tool.png)
 
-This would reverse your 27 Nov rule that every harness arrives built and tested ("I want to make none myself"). The rest of this report gives you what you need to decide.
+This narrowed your 27 Nov rule that every harness arrives built and tested. The rest of this report covers every cable, whoever builds it.
 
 ## Three hobby tools cover the quoted cables
 
@@ -21,7 +21,7 @@ The makers specify tools that cost hundreds of dollars each. The hobby versions 
 |---|---|---|---|---|
 | iCrimp IWS-1424A open-barrel, 24 to 14 AWG | Mini-Fit Jr and JST VH pins | 20 (+3) | CAD 26.99 | Molex 63819-0900, USD 252.13 (not stocked) |
 | iCrimp IWS-3220M micro open-barrel, 32 to 20 AWG | JST XH pins | 4 | CAD 39.99 | JST WC-110, USD 536.51 |
-| iCrimp 5-jaw ratchet set (insulated and bare jaws) | Every ring, FASTON, the splice ring and the G joint | 14 (+9) | CAD 47.97 | Panduit CT-1551, USD 419.91 |
+| iCrimp 5-jaw ratchet set (insulated and bare jaws) | Every ring, FASTON, and the splice ring | 13 (+9) | CAD 47.97 | Panduit CT-1551, USD 419.91 |
 | Klein 34055 ferrule crimper | 10 AWG ferrules | (+2) | CAD 34.99 | not looked up |
 | iCrimp Powerpole crimper | Anderson PP45 contacts | (+2) | CAD 34.99 | Anderson 1309G3, USD 376.83 |
 
@@ -93,7 +93,7 @@ Each strip below shows the two ends of one cable: the maker's photo of the termi
 
 ## The lid harness crimps are easy, but its hipot test isn't
 
-The lid harness is 12 crimps (3 JST VH pins, 6 insulated M3 rings, the bare M4 ring, the splice ring and the G joint shared by C16 and C17), 3 solder joints on the inlet, 2 WAGO connectors and 3 screw clamps. None of that is harder than the low-voltage cables. What the vendor adds is a 1500 V AC hipot of the whole assembly, a pull test on the inlet's solder joints and an earth continuity check under 0.1 ohm. You can do the continuity check with a multimeter, but not the hipot.
+The lid harness is 11 crimps (3 JST VH pins, 5 insulated M3 rings, 2 bare M4 rings and the splice ring), 3 solder joints on the inlet, 3 on the outlet's lugs and 3 screw clamps. None of that is harder than the low-voltage cables. What the vendor adds is a 1500 V AC hipot of the whole assembly, a pull test on the inlet's solder joints and an earth continuity check under 0.1 ohm. You can do the continuity check with a multimeter, but not the hipot.
 
 ### C15: solder at the inlet, screw clamps at the C13
 
@@ -102,12 +102,12 @@ The lid harness is 12 crimps (3 JST VH pins, 6 insulated M3 rings, the bare M4 r
 - **Inlet end:** L and N soldered to the Schurter 6100-3's lugs and booted (Qualtek Q5-3X-1/4).
 - **Charger end:** screw clamps inside the right-angle L-com C13: strip and tighten, no crimp.
 
-### C16: three JST VH pins, then WAGOs and a G joint
+### C16: three JST VH pins, then solder at the outlet
 
 ![](fig/s_C16.png)
 
 - **Inverter end:** JST VHR-6N, SVH-21T-P1.1 pins in positions 6 (L), 4 (N) and 1 (earth). The IWS-1424A covers 18 AWG; fit to JST's VH spec is unverified.
-- **Outlet end:** L and N each meet a 14 AWG solid tail in a WAGO 221-412 (strip 11 mm, close the lever). Earth meets the green tail and C17's outlet lead in a Panduit JN418-212-DN closed-end splice. You press the three tails into the outlet when you fit it either way.
+- **Outlet end:** three tinned tips soldered straight to the Qualtek 738W-X2/35 outlet's L, N and G lugs (MB-47). C17's outlet lead shares the G lug. No WAGO connectors and no G joint.
 
 ### C17: one splice ring holds four earth leads
 
@@ -118,8 +118,8 @@ The lid harness is 12 crimps (3 JST VH pins, 6 insulated M3 rings, the bare M4 r
 ![](fig/s_C17c.png)
 
 - **Splice ring:** TE 35605, a 12 to 10 AWG ring, takes four 18 AWG leads in one barrel. Twist them together, crimp once and tug each lead.
-- **Wall bonds:** five insulated M3 rings and one bare M4 ring (Panduit P18-8R-C) on the front stud.
-- **Other ends:** the inlet's earth lug (soldered), the C13's earth screw and the G joint shared with C16.
+- **Wall bonds:** five insulated M3 rings and one bare M4 ring (Panduit P18-8R-C) on the front stud. The same M4 ring ends the splice's lead to the lid stud.
+- **Other ends:** the inlet's earth lug (soldered), the C13's earth screw and the outlet's G lug (soldered, shared with C16).
 
 ## Six more cables wait on the relay layout and need two more tools
 
@@ -159,7 +159,7 @@ None of these is quoted yet. Building them yourself removes the wait on a vendor
 
 ## Appendix A. Method and sources
 
-- **Counts:** recounted by script from pcb's cable sheets (lanes/pcb/cables/make_sheets.py, rev W). A splice or connector that holds several wires counts as one crimp; the build stops if the counts change. C01 is left out: you already have it.
+- **Counts:** recounted by script from pcb's cable sheets (lanes/pcb/cables/make_sheets.py, rev Y). A splice or connector that holds several wires counts as one crimp; the build stops if the counts change. C01 is left out: you already have it.
 - **Vendor prices:** NextPCB quotation of 14 Dec, five sets of each, from pcb's harness guide (PCB-33). Prices for one or two sets on rev W are still due.
 - **Tool prices:** read from Amazon.ca and the DigiKey API on 18 Dec. Klein's 3005CR (CAD 46.90) is an alternative to the jaw set for insulated terminals only. The makers' tool pairings for XH, PIDG and the piggyback come from distributor listings, not the makers' documents.
 - **Photos:** from DigiKey's product pages. The 10 AWG straight ring is shown by the similar Panduit PV10-56R-L.

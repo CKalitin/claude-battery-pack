@@ -98,17 +98,22 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 ### DC power (105 ℃ fine-strand, tinned lugs, adhesive heat shrink)
 | ID | From → to | Wire | Ends | Current / fuse | Length (route → order) |
 |---|---|---|---|---|---|
-| **P1a Charger + to relay** | NPB-360 TB V+ (−124, 38, 240) → relay pin 30 (−141, 59, 286) | 10 AWG red | TB: bootlace ferrule ⚠️ (DT-66 screw terminal) → 6.3 mm FASTON receptacle for 10–12 AWG ⚠️, **horizontal along +y onto relay pin 30** (MB-48: the relay lies on its side on deck 2) | 20 A | 80.7 → **140** mm (route + 50, rounded up to 10; `harness17_paths.json` w_p1a) ⚠️ re-check after the bend fix |
-| **P1b Relay to fuse** | relay pin 87 (−141, 73, 286) → 2151 charger stud (45, −45, 282), straight ring (harness17 lugS, 154°) | 10 AWG red | FASTON → 5/16″ (M8) ring (2151 output stud is 5/16″, audit 2026-12-03) | 20 A; MRBF 30 A; **leaves relay pin 87** (MB-48: relay on its side) | 251.1 → **310** mm (route + 50, rounded up to 10; `harness17_paths.json` w_p1b) ⚠️ re-check after the bend fix |
-| **P2 Charger −** | NPB-360 TB V− (−124, 18, 240) → shunt node B (−80.5, −59, 256), 90° upturned lug | 10 AWG black | ferrule → M8 ring (node-B bolt M8 ✓) | 20 A | 129 → **190** mm |
-| **P3 Inverter +** | NTS-400P TB1 (red 1327) (−111, −9, 290) → 2151 inverter stud (71, −45, 282), straight ring (lugS, 240°, 24 mm hole to wire) | 10 AWG red (max for 261G2) | **Anderson 1327 + 261G2-LPBK** → 5/16″ (M8) ring | 41 A at 400 W, 11 V; MRBF 50 A | 279 → **340** mm |
-| **P4 Inverter −** | TB1 (black 1327G6) → node B | 10 AWG black | 1327G6 + 261G2-LPBK → M8 ring (node-B bolt M8 ✓) | 41 A | 90 → **150** mm |
+| **P1a Charger + to relay** | NPB-360 TB V+ (−124, 38, 240) → relay pin 30 (−141, 59, 286) | 10 AWG red | TB: bootlace ferrule ⚠️ (DT-66 screw terminal) → 6.3 mm FASTON receptacle for 10–12 AWG ⚠️, **horizontal along +y onto relay pin 30** (MB-48: the relay lies on its side on deck 2) | 20 A | 87 → **140** mm (route + 50, rounded up to 10) |
+| **P1b Relay to fuse** | relay pin 87 (−141, 73, 286) → 2151 charger stud (45, −45, 282), straight ring (harness17 lugS, 154°) | 10 AWG red | FASTON → 5/16″ (M8) ring (2151 output stud is 5/16″, audit 2026-12-03) | 20 A; MRBF 30 A; **leaves relay pin 87** (MB-48: relay on its side) | 273 → **330** mm |
+| **P2 Charger −** | NPB-360 TB V− (−124, 18, 240) → shunt node B (−80.5, −59, 256), straight ring at 345° | 10 AWG black | ferrule → M8 ring (node-B bolt M8 ✓) | 20 A | 222 → **280** mm |
+| **P3 Inverter +** | NTS-400P TB1 (red 1327) (−111, −9, 290) → 2151 inverter stud (71, −45, 282), straight ring (lugS, 230°, 24 mm hole to wire) | 10 AWG red (max for 261G2) | **Anderson 1327 + 261G2-LPBK** → 5/16″ (M8) ring | 41 A at 400 W, 11 V; MRBF 50 A | 259 → **310** mm |
+| **P4 Inverter −** | TB1 (black 1327G6) → node B | 10 AWG black | 1327G6 + 261G2-LPBK → M8 ring (node-B bolt M8 ✓) | 41 A | 104 → **160** mm |
+
+**Bends (20 Dec):** all five leads are straight runs joined by true arcs at 3 × OD on the centre line (R 17.4 mm). `cad/route_arcs.py` searches the corner points against the clearance map; the corners are in `cad/harness17_arcs.json`.
+- Before, the elastic router left bends of 1.4 to 2.9 × OD, because it could trade radius against clearance.
+- The relay stays where it is: 22 mm behind its push-ons is enough for a 3 × OD quarter turn (20.3 mm).
+- Losing option, right-angle push-on (Molex 0190060019): its wire leaves in the plane of the tab, into deck 2 or the next pin.
 
 **Ring shape at the M8 landings (2026-12-12, pcb asked; main-battery self-check, not a review):**
 - **2151 studs (P1b = C11, P3 = C13): straight ring.** The CAD has always modelled a straight lug here (`harness17.py` `lugS`). pcb's pick: Panduit PN10-56R-D (12–10 AWG, 5/16″, hole 8.4, L 30.7, W 13.2, hole to sleeve end 24.1 mm; Panduit drawing A41186 rev 14). It sits inside the modelled envelope (ring Ø17, 24–30 mm hole to wire).
-- **Node B (P2 = C12, P4 = C14): two straight Panduit PN10-56R-D rings** (19 Dec, MB-44). C12 points at 345°, C14 lies on top at 103° and rises through an open notch in deck 2's shelf. Each wire then bends up at 3 × OD (R 17.4 mm).
-  - Why: the Klauke 41R8 upturned ring (adopted 12 Dec) had no North American stockist, was rated for coarser strand and needed its own crimper. Cutting a notch deleted all three problems; no part was added.
-  - Checks: `cad/checks/nodeb_pn10_notch.py`, then the full run (no interference, clearance and assembly PASS).
+- **Node B (P2 = C12, P4 = C14): two straight Panduit PN10-56R-D rings** (19 Dec, MB-44). C12 points at 345°, C14 lies on top at 103°, runs level under deck 2's shelf and rises round the shelf's rear end.
+  - Why: the Klauke 41R8 upturned ring (adopted 12 Dec) had no North American stockist, was rated for coarser strand and needed its own crimper. Straight rings deleted all three problems; no part was added. A notch cut in deck 2 for C14 on 19 Dec was deleted again on 20 Dec.
+  - Checks: full run k, 20 Dec.
   - Earlier sweep (`cad/checks/nodeb_straight_ring_sweep.py`) found every angle blocked: SB175 (0–45°), deck 2 (60–150°), shunt PCB (120–240°), wall (210–345°). It assumed an uncut deck 2 and a bend straight after the sleeve.
   - Losing option, flag ring: the wire still leaves horizontally.
   - ⚠️ PN10 thickness 1.3 and sleeve OD 8.4 are assumed, not on the drawing.

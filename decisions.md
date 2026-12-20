@@ -12,8 +12,8 @@ Newest first. Each entry gives the date, his words, and what was done. Ellipses 
   - Abracon PRO-EX-348 (Ø12 × 28 mm, RP-SMA plug) on today's CSI-RGFB-300-UFFR bulkhead jack. The cable, the Ø8.3 hole and the two Keystone 7687 nylon washers stay.
   - The P16 model and the rear render are to update after the restart. Signal check at first power-up, lid closed, against today's whip.
 - **Design out the UK crimp** (chat): "Sorry, I meant design out the crimp."
-  - The Klauke 41R8 (C12, C14), with no North American stockist, is replaced by two straight Panduit PN10-56R-D rings on shunt node B. C14 rises through an open notch in deck 2. No new part.
-  - Status: in progress, MB-44.
+  - The Klauke 41R8 (C12, C14), with no North American stockist, is replaced by two straight Panduit PN10-56R-D rings on shunt node B. No new part. The deck-2 notch for C14 was deleted on 20 Dec: at 3 × OD bends the wire goes round the shelf's rear end.
+  - Status: done, MB-44.
 - **Clean lid fit** (chat): "I want to have a very clean fit with the lid."
   - Measured: no part sits proud of the wall or the lid seat. The closest gaps are 1.6 mm (wall bond nuts, flush), 3.9 mm (wall rings) and 2.4 mm (the lid's own leads).
   - README step 15a: every earth lead points inward and down, and is tied, before the lid goes on.
