@@ -4,7 +4,7 @@
 **Current answer:** the CAD is complete and published (https://projects.ckalitin.com/p/battery/3d). Orders wait on Chris (MB-28 to MB-33). The SCS order (MB-31) waits on deck 1 (MB-49).
 
 ## Exact next step
-1. **41R8 design-out: done.** Run j was CLEAN: two straight PN10-56R-D rings on node B (C12 345°, C14 103°, `harness17.py` `PN10`, `up()`) and the deck-2 notch `tower17.P4_NOTCH`. Posted on MB-44; pcb told.
+1. **41R8 design-out: done** (run j CLEAN, MB-44; `harness17.py` `PN10`, `up()`).
 2. **Tight bends:** P4 1.1 × OD and P2 2.3 × OD, both right at the ring. Add arc points: `up(..., n=6)`. Rule: centre line ≥ 3 × OD.
 3. **Docs:**
    - `docs/harnesses.md`: node-B section lines ~110–125, and line 168 (41R8 buying);
@@ -15,7 +15,7 @@
 ## Open threads
 - **FIRST on 20 Dec, put the SCS prices back** (vendor prices may be public), in this order:
   1. In `~/private-info`, delete `battery/main-battery/scs-prices` and the v05 SCS CSV; commit, push. The pre-push check refuses a public file that is also there.
-  2. Here: `git revert 7e9f7eef`, `git checkout c5140408^ -- versions/v05-scs-lf100/SCS_quote_2026-11-22.csv`, run `bom_v17.py` (total must be 1,903.55), push.
+  2. Here: `git revert 7e9f7eef`, `git checkout f98aa359^ -- versions/v05-scs-lf100/SCS_quote_2026-11-22.csv`, run `bom_v17.py` (total must be 1,903.55), push.
   3. Don't bring back emails, names, order numbers or the postal code. Never rewrite the public history (Chris, MB-51).
 - **PCB-36 decided (Chris: "Okay, let's do the stub"):** make P16 / `ant_whip` the Abracon PRO-EX-348 in `tower17.ant_parts`. Ø12 × 28 straight along the bulkhead axis; read the coupling-nut length on Abracon's drawing ⚠️. About CAD 17.43 DigiKey. Keep the 7687 washers. BOM, then re-render the rear view in the MB-50 style (`cad/pcb36_option_a.py` already has it).
 - **pcb rev Y:** C12 330, C14 200 (HOLD until the bend pass), C11 340 with 0.1 mm margin: tell pcb if P1b grows.
