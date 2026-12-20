@@ -240,10 +240,10 @@ def build(solids=True):
 
     # ------------------------------------------------ lugs and rings on existing studs
     lc, topP1b, dP1b = lugS(*b.ST_CHG, zf, 154.0)
-    li, topP3, dP3 = lugS(*b.ST_INV, zf, 230.0, L=24.0)           # short straight lug, clear of the next fuse's lift-out; the lead sweeps to -x along the wall
+    li, topP3, dP3 = lugS(*b.ST_INV, zf, 237.0, L=24.0)           # 237 deg: 0.8 mm clear of the charger fuse lift-out, and the lead still fits 3 x OD arcs; short straight lug, clear of the next fuse's lift-out; the lead sweeps to -x along the wall
     # node B: two straight Panduit PN10-56R-D (drawing A41186 rev 14: hole to sleeve end 24.1, width 13.2; thickness 1.3, sleeve OD 8.4 ⚠️ assumed).
     # The Klauke 41R8 up-turned rings are designed out (19 Dec: no stockist). C12 points at the front corner (345 deg); C14 at 103 deg rises
-    # through an open notch in deck 2's shelf (cad/checks/nodeb_pn10_notch.py: both clear at R 13.4, pair clear).
+    # round the rear end of deck 2 (notch deleted 20 Dec).
     PN10 = dict(L=24.1, r_ring=6.6, r_barrel=4.2, th=1.3, hole=4.2)
     ln2, topP2, dP2 = lugS(*b.NODE_B, zb, 345.0, **PN10)
     ln4, topP4, dP4 = lugS(*b.NODE_B, zb + 1.3, 103.0, **PN10)

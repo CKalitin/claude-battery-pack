@@ -82,7 +82,7 @@ S("s_C09.png", [(None, "Fan's own leads, cut to length", "none", "cut")], [("XH"
 S("s_C10.png", [("FERRULE10", "Charger V+: 10 AWG ferrule", "crimp")], [("PIGGY", "Relay pin 30: piggyback FASTON", "crimp")], "1 x 10 AWG, 140 mm")
 S("s_C11.png", [("QC250_10", "Relay pin 87: 10 AWG FASTON", "crimp")], [("RING10", "2151 stud: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 330 mm")
 S("s_C12.png", [("FERRULE10", "Charger V-: 10 AWG ferrule", "crimp")], [("RING10", "Node B: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 280 mm")
-S("s_C13.png", [("PP45", "Inverter +: Anderson PP45 contact, red housing", "crimp")], [("RING10", "2151 stud: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 310 mm")
+S("s_C13.png", [("PP45", "Inverter +: Anderson PP45 contact, red housing", "crimp")], [("RING10", "2151 stud: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 320 mm")
 S("s_C14.png", [("PP45", "Inverter -: Anderson PP45 contact, black housing", "crimp")], [("RING10", "Node B: M8 ring, Panduit PN10-56R-D", "crimp")], "1 x 10 AWG, 160 mm")
 S("s_C15.png", [(None, "Soldered and booted on the inlet's L and N lugs", "solder")], [(None, "Screw clamps in the right-angle C13", "none", "screw")], "2 x 18 AWG, 320 mm")
 S("s_C16.png", [("VH", "Inverter CN500: JST VHR-6N, 3 pins", "crimp")],

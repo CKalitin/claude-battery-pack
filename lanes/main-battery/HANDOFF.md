@@ -5,9 +5,9 @@
 
 ## Exact next step
 Chris, 19 Dec: "Do your 3 CAD tasks too." (wire bends at the shunt, antenna stub, charger wire bends at the relay). All three are in the model:
-1. **Full run m** (`~/renders/run_m.log`, verdict in `.summary`): `heavy-run --alone bash cad/full_run.sh ~/agents/main-battery/cad ~/renders/run_m.log`. Fix what fails, commit the regenerated files.
-2. Render the rear and top views with `cad/render_tower17_plain.py` (MB-50 label style). Post the stub to PCB-36 and the relay bends to MB-48.
-3. Send pcb the order lengths: C10 140, C11 330, C12 280, C13 310, C14 160 mm (sheets rev Y have C11 340, C12 330, C14 200).
+1. **Full run p** (`~/renders/run_p.log`, verdict in `.summary`): `heavy-run --alone bash cad/full_run.sh ~/agents/main-battery/cad ~/renders/run_p.log`. Run n failed only because the inverter ring blocked the charger fuse; the ring is now at 237 deg. Fix what fails, commit the regenerated files.
+2. Render with `xvfb-run -a ~/.venvs/cad/bin/python cad/render_bends_stub.py`. Post the stub to PCB-36 and the relay bends to MB-48.
+3. Send pcb the order lengths: C10 140, C11 330, C12 280, C13 320, C14 160 mm (sheets rev Y have C11 340, C12 330, C14 200).
 
 ## How the power leads work now
 - C10 to C14 are straight runs and true arcs at 3 x OD (R 17.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py` (compiled; about 5 to 10 min a wire). `harness17.DRESSED` keeps `wire_router.py` from moving them.
