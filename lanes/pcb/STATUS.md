@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: none active
+Current task: cable sheets rev Z and home-build buy list: independent review running
 Blockers: NextPCB: release flex order NX-board14 (answers posted on the EQ page 20 Dec 05:30 UTC, PCB-34); PCBWay and NextPCB: cable prices, C16 to rev Y (PCB-30); [NextPCB sponsor contact]: sponsorship reply
-Next step: post cable prices on PCB-30 and MB-44 when they arrive; C12/C14 when main-battery sends 41R8 lengths, then rewrite the home-build buy list once (WAGO, JN418, 14 AWG solid, 41R8 and K05 go; Q2-F3X-1/4 and PN10-56R-D added); relay fix C05/C10/C11
+Next step: fix review findings, rerun the 16 checks, then post the new buy list on MB-44; post cable prices on PCB-30 and MB-44 when they arrive
 
-Last result: C16 rev Y follow-ups sent to both vendors. ledger recheck and order-number/contact cleanup done 20 Dec. PCB-36 decided (stub, Abracon PRO-EX-348; main-battery to model). Cables rev Y: 41R8 out, C12 330 / C14 200 on PN10-56R-D (HOLD for bend pass), C11 340; checks 16/16
+Last result: cables rev Z (e8d6f3d2): final 10 AWG routes, exact relay push-ons (Molex 19013-0033, Panduit DNF10/DNF18-250FIB), checks 16/16 on 17 cables; buy list rewritten (reports/home-build-buy-list.md), not yet reviewed. PCB-36 closed (stub antenna)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
@@ -23,4 +23,4 @@ Last result: C16 rev Y follow-ups sent to both vendors. ledger recheck and order
   - BMS fab PCBWay, or possibly NextPCB;
   - HVC rev 1.0 is the schematic style reference.
 
-Idle-ok: waiting on NextPCB's flex release (PCB-34), vendor prices (PCB-30), main-battery bend pass for C12/C14; buy-list rewrite next when active
+Idle-ok: waiting on the review of rev Z; then NextPCB's flex release (PCB-34) and vendor prices (PCB-30)
