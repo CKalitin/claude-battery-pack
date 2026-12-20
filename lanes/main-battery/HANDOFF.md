@@ -4,7 +4,11 @@
 **Current answer:** the CAD is published (https://projects.ckalitin.com/p/battery/3d). Orders wait on Chris (MB-28 to MB-33). The SCS order (MB-31) waits on deck 1 (MB-49).
 
 ## Exact next step
-Nothing is open on our side. Chris's 3 CAD tasks (19 Dec) are done: full run p CLEAN, renders in MB-48 and PCB-36, pcb's sheet lengths are C10 160, C11 350, C12 300, C13 340, C14 180 mm (rev Z). Next work starts when Chris gives the cell stud height (MB-49).
+Chris's 3 CAD tasks (19 Dec) are done: full run p CLEAN, renders in MB-48 and PCB-36. One follow-up, not started (ops usage limit, 20 Dec): **relay push-ons with real sizes** (docs/harnesses.md, "Real parts").
+1. `cad/harness17.py` line ~271: boxes to W 9.2 (along the tab width), H 6.3 (pins 30, 87) / 6.1 (85, 86), back end 25.7 / 22.6 mm from the tab root. Wire ends (`yb`, `yq`) move with them.
+2. Power-wire OD to the real part (1332-10: 3.68, allow 4.45), bends 3 x OD; re-solve w_p1a and w_p1b with `route_arcs.py` (its `r` and `R` are fixed at 2.9 / 17.5 today).
+3. `w_h5_acsense_a`: J6-5 to the charger V+ terminal, tied to C10, once pcb confirms the joint. Then a full run, and C05 / C10 / C11 lengths to pcb.
+After that: cell stud height from Chris (MB-49).
 
 ## How the power leads work now
 - C10 to C14 are straight runs and true arcs at 3 x OD (R 17.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py` (compiled; about 5 to 10 min a wire). `harness17.DRESSED` keeps `wire_router.py` from moving them.

@@ -2,8 +2,8 @@
 
 Current task: none; Chris's 3 CAD tasks are done
 Blockers: Chris: stud height (MB-49, ~21 Dec), orders (MB-28 to MB-33)
-Next step: deck 1 solid when Chris gives the stud height (MB-49), then the SCS order (MB-31)
-Idle-ok: waiting on Chris (MB-49, orders)
+Next step: real push-on sizes and AC sense to the charger terminal (HANDOFF), when usage allows; then deck 1 solid when Chris gives the stud height (MB-49), then the SCS order (MB-31)
+Idle-ok: ops usage limit for new work tonight; also waiting on pcb (sense-wire joint) and Chris (MB-49, orders)
 Last result: full run p CLEAN (~/renders/run_p.log): 3 x OD power leads, stub antenna; renders in MB-48 and PCB-36
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)

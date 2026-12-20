@@ -113,7 +113,12 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
   - Pin 30, Molex 19013-0033, 26.16 mm max: a 3 × OD turn ends 4.3 mm inside the footprint limit and 11.0 mm from the wall.
   - Pin 87, Panduit DNF10-250FIB-D, 25.2 mm max: 5.2 mm and 11.9 mm.
   - The extra length hits no part. With a 4.45 mm wire the margins to the footprint limit are 1.6 and 2.5 mm.
-  - ⚠️ Not checked: the push-ons' real width and height (modelled 6.5 × 8.5 mm; pins 30 / 85 and 87 / 86 are 0.95 mm apart) and the AC-sense push-on on the piggyback's second tab.
+  - **Side clearance (20 Dec, by calculation, makers' maximum sizes from pcb message 258):** the Molex piggyback does not fit. It overlaps the pin 85 push-on by 0.40 mm (height 8.5) to 0.65 mm (height 9.0; the maker gives no height ⚠️ pcb's estimate).
+  - A plain Panduit DNF10-250FIB-D on pin 30 clears pin 85 by 0.70 mm; pins 87 / 86 clear by 0.80 mm.
+  - **Decision: delete the piggyback.** The AC-sense wire moves to the charger's V+ terminal, the same node, which also removes the bare second tab and bridge at charger +.
+  - ⚠️ Open: how the sense wire joins C10 there. Dinkle's sheet doesn't cover two wires under one clamp. Candidate: both in C10's 6 mm² ferrule with a 22 AWG sense wire (5.25 + 0.33 = 5.58 mm²; insulation 3.68 + 1.62 = 5.30 of 6.1 mm). 18 AWG doesn't fit (6.07 mm², 6.6 mm). pcb to check the ferrule, the crimp and the unfused 22 AWG lead.
+  - Losing options: keep the piggyback (clash); swap pins 30 and 87 so the piggyback sits on 87 (fits by 0.58 mm, but keeps the bare tab and re-routes both 10 AWG wires).
+  - ⚠️ The CAD still has 20 mm push-ons, 5.8 mm wire and the sense wire on pin 30.
 - Losing option, right-angle push-on (Molex 0190060019): its wire leaves in the plane of the tab, into deck 2 or the next pin.
 
 **Ring shape at the M8 landings (2026-12-12, pcb asked; main-battery self-check, not a review):**
