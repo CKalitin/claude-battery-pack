@@ -1,5 +1,5 @@
 """Harness route costs for PCB-30. Numbers: NextPCB quote 14 Dec (rev T), MB-33 DIY cart (4 Dec), 5 % NextPCB card fee and
-~$38 DHL as on GE8287098. Output: fig/harness_route.png and printed table."""
+~$38 DHL as on order-4. Output: fig/harness_route.png and printed table."""
 import sys, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

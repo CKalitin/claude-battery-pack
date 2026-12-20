@@ -117,7 +117,7 @@ Lane, fan and shelf boxes: main-battery, 2026-12-01 (bounding-box scan, not a fu
 - `tail3.*`, `flex3.kicad_pcb`: same outline except the straight riser, which is 5.5 mm longer. Bend 1 end 28.08 → bend 2 start 142.88 = 114.8 mm (needed 112.2 + slack 2.6). Box 460 × 110.7, area 6106 mm²; DRC 0 / 0.
 - M6 nuts (10 AF, corners r 5.77) at cell x, y ±33.5: nearest flex edge 3.7 mm in plan; rings 19.9 mm from the nearest stud (`stud_check.py`). The M3 ring and its tapped hole in the bar are unchanged (main-battery keeps them in tower17).
 - Electrically: 5.5 mm more of each 0.85 mm tap lane is about 3 mΩ, so the neck times barely change (estimate).
-- Not live: re-plot after main-battery's clean run. The NextPCB cart flex (P-E115379ASA5) is now the wrong length too.
+- Not live: re-plot after main-battery's clean run. The NextPCB cart flex (NX-board5) is now the wrong length too.
 
 ## Update 4 (2026-12-03): T5 ring moved for the 90° pack+ bar step (Chris on MB-17, "Decision: Build it")
 - T5 (CELL4, pack+) ring from (110.86, −26) to (110.86, −31.0), on main-battery's request; ring, stiffener, M3 tap and everything else unchanged. Copy `flex3-t5.kicad_pcb`, outline for CAD `flex_outline_t5.json` (pack coords, outline + holes as cad/flex_outline17.json). DRC 0 / 0.
