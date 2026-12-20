@@ -115,10 +115,11 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
   - The extra length hits no part. With a 4.45 mm wire the margins to the footprint limit are 1.6 and 2.5 mm.
   - **Side clearance (20 Dec, by calculation, makers' maximum sizes from pcb message 258):** the Molex piggyback does not fit. It overlaps the pin 85 push-on by 0.40 mm (height 8.5) to 0.65 mm (height 9.0; the maker gives no height ⚠️ pcb's estimate).
   - A plain Panduit DNF10-250FIB-D on pin 30 clears pin 85 by 0.70 mm; pins 87 / 86 clear by 0.80 mm.
-  - **Decision: delete the piggyback.** The AC-sense wire moves to the charger's V+ terminal, the same node, which also removes the bare second tab and bridge at charger +.
-  - ⚠️ Open: how the sense wire joins C10 there. Dinkle's sheet doesn't cover two wires under one clamp. Candidate: both in C10's 6 mm² ferrule with a 22 AWG sense wire (5.25 + 0.33 = 5.58 mm²; insulation 3.68 + 1.62 = 5.30 of 6.1 mm). 18 AWG doesn't fit (6.07 mm², 6.6 mm). pcb to check the ferrule, the crimp and the unfused 22 AWG lead.
-  - Losing options: keep the piggyback (clash); swap pins 30 and 87 so the piggyback sits on 87 (fits by 0.58 mm, but keeps the bare tab and re-routes both 10 AWG wires).
-  - ⚠️ The CAD still has 20 mm push-ons, 5.8 mm wire and the sense wire on pin 30.
+  - **Decision (with pcb, 20 Dec): delete the piggyback.** C10 and a 22 AWG AC-sense wire are crimped together in the plain DNF10-250FIB-D on pin 30. By size they fit: 5.25 + 0.33 = 5.58 mm² in a 4.0 to 6.0 mm² barrel; insulation 3.68 + 1.62 = 5.30 of 6.0 mm. No bare tab, no new part, and the sense wire keeps its short route (107.9 mm today).
+  - ⚠️ Panduit approves only pairs of 14, 16 or 18 AWG in this part (A41196 note 6), so it needs sample crimps with a pull test on each wire (pcb puts it on the sheet).
+  - Limit for the unfused sense wire (W3): at most 172.8 mm crimp to crimp at maximum tolerance, because 5.2 mm of board copper counts towards the 178 mm.
+  - Losing options: join at the charger V+ terminal (about 195 mm of unfused wire, over the W3 limit; two wires in the FSD82-12-C ferrule not approved either); keep the piggyback (clash); swap pins 30 and 87 so the piggyback sits on 87 (fits by 0.58 mm, but keeps the bare tab and re-routes both 10 AWG wires).
+  - ⚠️ The CAD still has 20 mm push-ons, 5.8 mm wire and an 18 AWG sense wire.
 - Losing option, right-angle push-on (Molex 0190060019): its wire leaves in the plane of the tab, into deck 2 or the next pin.
 
 **Ring shape at the M8 landings (2026-12-12, pcb asked; main-battery self-check, not a review):**
