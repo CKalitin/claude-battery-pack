@@ -2,6 +2,8 @@
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
 ## 2026-12-19
+- **Public history stays** (MB-51, chat): "Don't erase them. Keep those in the public repo."
+  - No history rewrite or force-push. New sensitive files still go in the private repo.
 - **Vendor prices may stay public** (relayed by ops): "Are vendor prices actually that sensitive? Can't they just stay in the main battery repo?"
   - SendCutSend prices go back in on 20 Dec. Still private: invoices, bank details, order numbers, contact names and emails, personal and family details.
 - **Wi-Fi antenna: the stub** (PCB-36, relayed by pcb): "Okay, let's do the stub".
