@@ -178,7 +178,7 @@ STEPS = [
      "(heat-shrink over L and N), tie the three 20 mm below the lugs; crimp the TE 35605 splice ring on the inlet PE, outlet G, A1 PE and chassis leads, "
      "fit it on the lid FH-M4-12 stud (DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; then close", ("lid", "panel_", "pem_lid_panel", "screws_panel",
         "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "the lid comes away from the pack by unplugging CN500 (A2), C13 (A1) and J8 (button); the chassis lead (front stud F1) keeps it tethered"),
-    ("18 antenna (Linx ANT-2.4-LCW-RPS) screwed onto the rear RP-SMA jack by hand (7-10 in-lb), folded up", ("ant_whip",), Vector(-1, 0, 0), 40.0, ""),
+    ("18 antenna stub (Abracon PRO-EX-348) screwed onto the rear RP-SMA jack by hand (7-10 in-lb)", ("ant_whip",), Vector(-1, 0, 0), 40.0, ""),
 ]
 # screw groups / nuts that need a vertical tool at their step: name -> tool diameter [mm] (None = head diameter + 1)
 TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "screws_term": None}

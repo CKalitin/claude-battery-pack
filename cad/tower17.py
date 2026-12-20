@@ -678,8 +678,8 @@ def panel_mount():
 
 def ant_parts():
     """External Wi-Fi antenna on the rear plate (MB-34; the shell is all aluminium, so the antenna must be outside it).
-    - Antenna: TE Linx ANT-2.4-LCW-RPS, 2.4 GHz dipole, RP-SMA plug (Linx data sheet rev 10/18/2018 p. 2: straight 83.1, bent 57.0 high, hinge
-      axis 5.5 above the whip end, base 30.6 from the coupling end to the far side of the whip, whip Ø9.4, coupling Ø10.0). Modelled bent 90 deg, up.
+    - Antenna: Abracon PRO-EX-348 stub (Chris 2026-12-19, PCB-36: "Okay, let's do the stub"), 2.4 GHz, RP-SMA plug. Datasheet rev 06-03-25 p. 4:
+      one body 28 ± 0.5 long, Ø12 ± 0.3, tip R5, no separate coupling nut; 1/4-36 thread about 5.8 deep by scale ⚠️. It stands straight out of the plate.
     - Bulkhead pigtail: TE Linx CSI-RGFB-300-UFFR (drawing CSI-RGFB-ccc-UFFR-p rev D, 27-Oct-17): U.FL plug -> RP-SMA jack, 1.13 mm coax,
       300 ± 4.5 mm; body hex 2.6 thick, 1/4-36 UNS thread 11.4 long from the hex face, nut 8.0 AF, washer Ø10.2; Linx recommended hole Ø6.5 with a
       6.0 D-flat (NOT used, see below); nut torque 7-10 in-lb. Hex AF and nut thickness are not on the drawing ⚠️ (modelled 8.0 AF, nut 2.4).
@@ -690,7 +690,7 @@ def ant_parts():
       in a round Ø8.3 hole (7.87 + 0.26 coat + 0.17 float). No D-flat: anti-rotation is the nut clamp on nylon ⚠️ bench check. The washer (item E)
       is left off: the nylon flange is the washer, and the free thread for the antenna is then 4.2 mm (6 turns) ⚠️ RP-SMA engagement not on the drawing.
     - Position: rear plate grid node (k 30, j 3) = (y -54.47, z 273.44); the 4 grid neighbours at 7.78 are dropped (the Ø11.13 flange would
-      half-cover them; web 1.2 < SCS 1.59). Outside: 11.5 mm clear of the fan exhaust circle (R 38), under the handle, whip top z 324.9.
+      half-cover them; web 1.2 < SCS 1.59). Outside: 11.5 mm clear of the fan exhaust circle (R 38), under the handle.
     Returns {name: solid}; insulators are ant_insul_in / ant_insul_out (nylon), everything else brass/plastic."""
     y, z = ANT_YZ
     xo = XR - PT                                                  # plate outer face
@@ -705,12 +705,9 @@ def ant_parts():
     out["ant_bulkhead"] = hexb + thread + tail
     xn = xo - fl
     out["ant_nut"] = Pos(xn - 1.2, y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(8.0 / math.sqrt(3), 6), 1.2, both=True) - cyl_x(xn - 3, xn + 1, y, z, 6.4 / 2)
-    xc = xn - 2.4 - 0.4                                           # antenna coupling face 0.4 off the nut
-    cpl = cyl_x(xc - 12.0, xc, y, z, 5.0) - cyl_x(xc - 4.3, xc + 1, y, z, 6.4 / 2)       # knurled coupling Ø10 over the free thread
-    base = cyl_x(xc - 30.6 + 9.4, xc - 12.0, y, z, 4.2)
-    xw = xc - 30.6 + 4.7                                          # whip axis
-    whip = cyl_z(xw, y, z - 5.5, z + 57.0 - 5.5 - 4.0, 4.7) + Pos(xw, y, z + 57.0 - 5.5 - 4.0) * Sphere(3.9)
-    out["ant_whip"] = cpl + base + whip
+    xc = xn - 2.4 - 0.4                                           # stub face 0.4 off the nut
+    stub = cyl_x(xc - 7.0, xc, y, z, 6.0) + Pos(xc - 15.0, y, z) * Rot(0, -90, 0) * Cone(6.0, 5.0, 16.0) + Pos(xc - 23.0, y, z) * Sphere(5.0)
+    out["ant_whip"] = stub - cyl_x(xc - 5.8, xc + 1, y, z, 6.4 / 2)
     return out
 
 # ======================= module =======================
@@ -1047,8 +1044,7 @@ def deck1():
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     return t
 
-TIE_X = (-80.0, -47.0, -10.0)                                       # every 50 mm on the wire shelf (cable ties, nibs up); -88 -> -80 (19 Dec): clear of the P4 notch
-P4_NOTCH = (-94.0, -86.5, -15.5)                                    # x0 x1 y1: open slot from the shelf edge for P4 (C14) rising from its straight PN10 ring on node B (41R8 design-out, 19 Dec)
+TIE_X = (-80.0, -47.0, -10.0)                                       # every ~35 mm on the wire shelf (cable ties, nibs up)
 SHELF = (-104.0, 10.0, -34.0)                                      # deck 2 reaches under the DC leads: tied every 50 mm, no bracket
 def side_pads():
     """4 rubber bumpers stuck inside the walls at deck-1 height: side stops for the module (D52)."""
@@ -1060,7 +1056,7 @@ def tie_holes():
     return [(x, y) for x in TIE_X for y in (-23.0, -30.2)]                  # Ø3.8: the 2.5 mm strap clears the hole wall at its corners (2026-12-02)
 
 def deck2_outline():
-    return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (P4_NOTCH[0], SHELF[2]), (P4_NOTCH[0], P4_NOTCH[2]), (P4_NOTCH[1], P4_NOTCH[2]), (P4_NOTCH[1], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (106.9, -21.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (CHG_X0 + 1.5, FY),
+    return [(D2_X0, -21.5), (SHELF[0], -21.5), (SHELF[0], SHELF[2]), (SHELF[1], SHELF[2]), (SHELF[1], -21.5), (106.9, -21.5), (108.4, -20.1), (108.4, 68.0), (121.0, 68.0), (121.0, FY), (CHG_X0 + 1.5, FY),
             (CHG_X0 + 1.5, 44.0), (D2_X0, 44.0)]             # y 44 (was 53): room for the charger lead to rise to the relay in one clean bend
 
 def deck2():

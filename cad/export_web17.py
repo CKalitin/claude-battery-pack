@@ -138,7 +138,7 @@ part("bms_f202", "bms", "pcb", "BMS fuse F202, 2 A, Schurter SPT 5x20 in Keyston
 part("bms_r2512", "bms", "pcb", "BMS hand-fitted 2512 resistor (RTV-staked)")
 part("bms_posts", "bms", "plastic", "BMS posts, nylon 45 mm (x4)")
 part("flex_ccs", "bms", "pcb", "Cell sense flex (orange flex PCB; envelope)", "Taps the 5 cell nodes and 5 temperature sensors into BMS J1.")
-part("ant_whip", "bms", "device", "Wi-Fi antenna, TE Linx ANT-2.4-LCW-RPS", "External 2.4 GHz antenna on the rear plate.")
+part("ant_whip", "bms", "device", "Wi-Fi antenna, Abracon PRO-EX-348", "External 2.4 GHz stub antenna, 28 mm long, on the rear plate.")
 part("ant_bulkhead", "bms", "current", "RP-SMA bulkhead jack (TE Linx CSI-RGFB-300-UFFR pigtail)", None)
 part(["ant_insul_in", "ant_insul_out"], "bms", "plastic", "Nylon shoulder washer, Keystone 7687", None)
 part("ant_nut", "fasteners", "fastener", "RP-SMA bulkhead nut")
@@ -439,7 +439,7 @@ REAL = {
     "bms_esp32": ("#c0c2c4", "ESP32-S3-WROOM-1U: maker's standard metal shield", True),
     "bms_f20": ("#c9c9c2", "Schurter SPT 5x20 glass fuse in Keystone 3517 clips: tin-plated clips", True),
     "bms_": (BLACK, "board parts: maker's standard black body", True),
-    "ant_whip": (BLACK, "TE Linx ANT-2.4-LCW-RPS: maker's standard black", True),
+    "ant_whip": (BLACK, "Abracon PRO-EX-348: black", True),
     "ant_bulkhead": ("#c9a94a", "TE Linx CSI-RGFB-300-UFFR RP-SMA jack: maker's standard gold-plated brass", True),
     "ant_nut": ("#c9a94a", "RP-SMA nut: maker's standard plated brass", True),
     "ant_insul": (NYLON, "docs/bom.md P16: Keystone 7687 nylon shoulder washer", False),
@@ -530,7 +530,7 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_pe_bf": ("C17", ["BF ring"], "Body B front wall S-M3-0 nut, M3 ring", "pe_ring_BF", "Front-plate FH-M4-12 PE stud, second ring (Panduit P18-8R-C, uninsulated)", "pe_ring_F2"),
     "w_pe_la": ("C17", ["AR ring"], "Body A rear wall S-M3-0 nut, M3 ring", "pe_ring_AR", "Rear plate -y S-M3-0 nut, second M3 ring", "pe_ring_RA2"),
     "w_pe_lb": ("C17", ["BR ring"], "Body B rear wall S-M3-0 nut, M3 ring", "pe_ring_BR", "Rear plate +y S-M3-0 nut, M3 ring", "pe_ring_RB"),
-    "w_h7_coax": ("H7", None, "ESP32-S3-WROOM-1U U.FL on the BMS board", "bms_esp32", "Rear-plate RP-SMA bulkhead jack (to the TE Linx ANT-2.4-LCW-RPS antenna)", "ant_bulkhead"),
+    "w_h7_coax": ("H7", None, "ESP32-S3-WROOM-1U U.FL on the BMS board", "bms_esp32", "Rear-plate RP-SMA bulkhead jack (to the Abracon PRO-EX-348 antenna)", "ant_bulkhead"),
 }
 # per run: short title (<= 32), and per end a short label (<= 28) and a stable id shared by every run ending at the same physical point
 # (same terminal; a second ring stacked on the same stud is its own point). node: (name, (from short, from id), (to short, to id))

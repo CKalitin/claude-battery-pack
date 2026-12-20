@@ -40,7 +40,7 @@ converters.md and fasteners17.py, plus the maker PDFs on the VM (MEAN WELL NPB-3
 | PP45 | bom:P12 | RULES | Anderson PP45 1327 housing + contacts, inverter DC input (power path) |
 | INLET | bom:P13, hw:S10, hw:S11, hw:S12 | RULES | Schurter 6100-3 C14 inlet and, since MB-47, the Qualtek 738W-X2/35 solder-lug outlet (rows below); the button is on pcb's lid harness sheets |
 | CORDS | bom:P14, bom:P15 | EXEMPT | plug-in cords; no fixed installation. Plug clearances are swept by plugaudit17.py |
-| ANTENNA | bom:P16 | RULES | Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR pigtail + 2 × Keystone 7687 washers |
+| ANTENNA | bom:P16 | RULES | Abracon PRO-EX-348 stub + CSI-RGFB-300-UFFR pigtail + 2 × Keystone 7687 washers |
 | SHUNT | bom:P18, hw:J1, hw:J3, hw:J6, hw:J10 | NO-DOC | Tesla 1016792-00-C is a service part with no published drawing: dims and joints come from our own measurements (docs/tesla-shunt.md, all ⚠️) |
 | ROD | bom:P19, hw:M2 | RULES | M6 316 rod + DIN 985 nylocs, module tie rods |
 | BUMPERS | bom:P20, bom:P21, bom:P22 | RULES | McMaster 95495K24 side bumpers, 95495K65 charger-top domes, 8507K43 edge-trim feet (picked 2026-12-15) |

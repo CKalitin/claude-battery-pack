@@ -6,7 +6,7 @@ You asked for a rundown of the crimps on both sides of each harness, to judge wh
 
 - **Build the seven low-voltage cables yourself** (C02, C03, C04, C06, C07, C08, C09). They are 26 crimps, 2 solder joints and 2 tinned tips. The vendor charges USD 208.26 a set for them at the 5-set rate.
 - **Leave the lid harness with the vendor** (C15, C16, C17, USD 196.47 a set). Its crimps are just as easy, but it carries 120 V and the vendor hipot-tests it at 1500 V before shipping. You lose that test if you build it, unless you add an insulation tester.
-- **The six cables outside the quote** (C05, C10 to C14) add {{NL}} crimps, two more priced tools (CAD 69.98) and a tube-lug crimper. They still wait on the relay layout. Two of them end in a Klauke 41R8 tube lug, which needs a tube-lug crimper I haven't priced.
+- **The six cables outside the quote** (C05, C10 to C14) add {{NL}} crimps and two more priced tools (CAD 69.98).
 - **The weak point is the Mini-Fit Jr pin.** There are 17 of them, and the cheap open-barrel crimper isn't proven on that terminal. Crimp three spares and pull-test them before building.
 
 ![Mini-Fit Jr pins are almost half of the crimps, and one tool makes them](fig/crimps_by_tool.png)
@@ -121,13 +121,12 @@ The lid harness is 12 crimps (3 JST VH pins, 6 insulated M3 rings, the bare M4 r
 - **Wall bonds:** five insulated M3 rings and one bare M4 ring (Panduit P18-8R-C) on the front stud.
 - **Other ends:** the inlet's earth lug (soldered), the C13's earth screw and the G joint shared with C16.
 
-## Six more cables wait on the relay layout and need three more tools
+## Six more cables wait on the relay layout and need two more tools
 
 None of these is quoted yet. Building them yourself removes the wait on a vendor, but not these:
 
 - **The relay layout** holds C05, C10 and C11. A review refused the FASTON pull on the 10 AWG relay leads, and the relay may move.
-- **The 10 AWG rings were settled on 12 Dec** and go into the next sheet revision: a straight Panduit PN10-56R-D on the two 2151 studs (C11, C13), and a Klauke 41R8 at shunt node B (C12, C14). The 41R8 is a bare tube lug whose barrel turns up 90 degrees; its fit at node B passed the clearance check.
-- **The 41R8 needs its own tool:** a hex or indent crimper for 6 mm2 tube lugs. The jaw set doesn't crimp tube lugs. I haven't priced one, and Klauke rates the lug for class 2 strand, coarser than the 10 AWG wire (⚠️ check with the first crimp).
+- **The 10 AWG rings were settled on 19 Dec:** a straight Panduit PN10-56R-D on all four pack ends (C11 to C14). The ratchet jaw set crimps it, so no extra tool is needed.
 
 ### C05: Mini-Fit at the board, FASTONs at the relay
 
@@ -145,7 +144,7 @@ None of these is quoted yet. Building them yourself removes the wait on a vendor
 - **C10:** a 10 AWG ferrule (Phoenix 3200548) in the charger's V+ screw terminal, then a bare piggyback FASTON (TE 62253-2) on relay pin 30. No hand tool is listed for the piggyback at 10 AWG; the bare jaw of the 5-jaw set is untested on it.
 - **C11:** an insulated 10 AWG FASTON (Panduit DNF10-250FIB) on relay pin 87, then a straight M8 ring (Panduit PN10-56R-D) on the 2151 charger stud.
 
-### C12: ferrule at the charger, Klauke tube lug at node B
+### C12: ferrule at the charger, straight ring at node B
 
 ![](fig/s_C12.png)
 
@@ -156,13 +155,13 @@ None of these is quoted yet. Building them yourself removes the wait on a vendor
 ![](fig/s_C14.png)
 
 - **Inverter end:** Anderson 261G2-LPBK contacts in red (1327) and black (1327G6) PP45 housings. The Powerpole crimper makes them, and they click into the housing.
-- **Pack end:** C13 takes a straight M8 ring (Panduit PN10-56R-D) on the 2151 stud, and C14 a Klauke 41R8 tube lug at node B.
+- **Pack end:** C13 takes a straight M8 ring (Panduit PN10-56R-D) on the 2151 stud, and C14 the same ring at node B.
 
 ## Appendix A. Method and sources
 
 - **Counts:** recounted by script from pcb's cable sheets (lanes/pcb/cables/make_sheets.py, rev W). A splice or connector that holds several wires counts as one crimp; the build stops if the counts change. C01 is left out: you already have it.
 - **Vendor prices:** NextPCB quotation of 14 Dec, five sets of each, from pcb's harness guide (PCB-33). Prices for one or two sets on rev W are still due.
 - **Tool prices:** read from Amazon.ca and the DigiKey API on 18 Dec. Klein's 3005CR (CAD 46.90) is an alternative to the jaw set for insulated terminals only. The makers' tool pairings for XH, PIDG and the piggyback come from distributor listings, not the makers' documents.
-- **Photos:** from DigiKey's product pages. The 10 AWG straight ring is shown by the similar Panduit PV10-56R-L; the Klauke 41R8 is rendered from Klauke's own STEP model.
+- **Photos:** from DigiKey's product pages. The 10 AWG straight ring is shown by the similar Panduit PV10-56R-L.
 - **Corrected 18 Dec:** the first version said no 10 AWG M8 flag ring was stocked. That part was replaced on 12 Dec (pcb's maker_rules.py), and this version shows the parts chosen then.
 - **Rebuild:** ~/.venvs/cad/bin/python docs/harness-crimps/src/build.py.

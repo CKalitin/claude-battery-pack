@@ -5,7 +5,7 @@ metal, fuseholder_*, ntc_probe, pe_ring.
 Lengths: centre line of the modelled route from connector exit to connector exit (ring: from the ring barrel). Lid-mounted
 ends get +150 mm service loop (W6). Connector dimensions are envelopes (UNCONFIRMED unless a datasheet is named).
 Bundle radius r = 0.6 * d_wire * sqrt(n) + 0.3 (v16 rule); 10 AWG single r 2.9; mains 3 x 18 AWG UL1015 r 3.3."""
-import math, os, sys
+import json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "concepts", "contactor"))
@@ -29,20 +29,6 @@ def lug90(x, y, z, ang, off, h, r_ring=8.5, r_barrel=5.0, th=1.8, hole=4.2):
     s = cyl_z(x, y, z, z + th, r_ring) + tongue + cyl_z(bx, by, z, z + h, r_barrel)
     s -= cyl_z(x, y, z - 1, z + th + 1, hole)
     return s, (bx, by, z + h)
-
-KLAUKE_41R8 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "private", "cad", "makers", "klauke_41R8.stp")   # Klauke's file, not redistributed here; only the superseded check cad/checks/nodeb_klauke_41R8.py loads it
-K41R8_TH, K41R8_OFF, K41R8_TOP = 1.40, 16.25, 14.8      # measured on Klauke's STEP (2020-09-18, by pcb 2026-12-12): ring thickness, barrel axis from the hole, barrel top above the ring mid-plane
-_K41R8 = []
-def klauke41R8(x, y, z, ang):
-    """Klauke 41R8: 90 deg up-turned M8 ring for 10 AWG (6 mm2), from the maker's STEP. Ring bottom face at z, barrel at angle ang [deg]
-    about z, rising +z. STEP frame: hole at origin, ring in x-z (faces y = +-0.70), barrel rising +y, barrel axis at z = -16.25.
-    Returns (solid, barrel top point)."""
-    if not _K41R8:
-        from build123d import import_step
-        _K41R8.append(import_step(KLAUKE_41R8))
-    a = math.radians(ang)
-    s = Pos(x, y, z + K41R8_TH / 2) * Rot(0, 0, ang - 90.0) * Rot(90, 0, 0) * _K41R8[0]
-    return s, (x + K41R8_OFF * math.cos(a), y + K41R8_OFF * math.sin(a), z + K41R8_TH / 2 + K41R8_TOP)
 
 def lugS(x, y, z, ang, L=30.0, r_ring=8.5, r_barrel=4.0, th=1.8, hole=4.2):
     """Straight ring lug pointing along its lead (outline UNCONFIRMED): no bend at the lug. Returns (solid, wire point, outward unit vector)."""
@@ -133,7 +119,6 @@ def lid_ring():
     return loc * cu, loc * bar, tuple(float(v) for v in (c + u * g["L"] + n * zb))
 
 PATHS_F = os.path.join(HERE, "harness17_paths.json")
-import json
 PATHS = json.load(open(PATHS_F)) if os.path.exists(PATHS_F) else {}
 
 def rdp(pts, tol):
@@ -177,6 +162,7 @@ DIRS = {"w_p1a": (NX, PY, 6), "w_p1b": (PY, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_a3_pe_in": (NY, (0.811, 0.0, 0.585), 3), "w_a3_pe_out": (NZ, NY, 3), "w_a3_pe_ch": (NY, NY, 3),
         "w_pe_bf": ((S2, 0, -S2), F2_U, 2.0), "w_pe_la": ((-S2, 0, -S2), NZ, 3), "w_pe_lb": ((-S2, 0, -S2), NZ, 3)}
 
+ARCS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "harness17_arcs.json")))      # corner points of the 10 AWG power leads (route_arcs.py)
 DRESSED = set()          # leads with a modelled dressed route (corner polyline + true arcs): the router keeps them as built
 def fillet(P, R, h=1.0):
     """Dressed route: straight runs between the corner points P, every interior corner replaced by an arc of radius R [mm] (the bend
@@ -254,7 +240,7 @@ def build(solids=True):
 
     # ------------------------------------------------ lugs and rings on existing studs
     lc, topP1b, dP1b = lugS(*b.ST_CHG, zf, 154.0)
-    li, topP3, dP3 = lugS(*b.ST_INV, zf, 240.0, L=24.0)           # short straight lug, clear of the next fuse's lift-out; the lead sweeps to -x along the wall
+    li, topP3, dP3 = lugS(*b.ST_INV, zf, 230.0, L=24.0)           # short straight lug, clear of the next fuse's lift-out; the lead sweeps to -x along the wall
     # node B: two straight Panduit PN10-56R-D (drawing A41186 rev 14: hole to sleeve end 24.1, width 13.2; thickness 1.3, sleeve OD 8.4 ⚠️ assumed).
     # The Klauke 41R8 up-turned rings are designed out (19 Dec: no stockist). C12 points at the front corner (345 deg); C14 at 103 deg rises
     # through an open notch in deck 2's shelf (cad/checks/nodeb_pn10_notch.py: both clear at R 13.4, pair clear).
@@ -285,28 +271,20 @@ def build(solids=True):
         p[f"plug_relay_{n}"] = box(x - hx, x + hx, yr + 0.5, yr + 20.0, z - hz, z + hz) - box(x - hx + 1.05, x + hx - 1.05, yr, yr + 8.5, z - hz + 1.05, z + hz - 1.05)
 
     # ------------------------------------------------ DC power (10 AWG fine strand, r 2.9)
+    # Dressed routes (20 Dec): straight runs and true arcs, centre line R 17.4 = 3 x OD everywhere. Corner points from route_arcs.py.
     R10 = 2.9
     dz = t.Z_D2 - 276.3002                                       # deck-2 devices: positions were read at z_d2 276.3
-    vp, vn = t.CHG_VPOS, t.CHG_VNEG
     (x30, y30, z30), (x87, y87, z87) = t.RELAY_PINS["30"], t.RELAY_PINS["87"]; yb = y30 + 20.0          # receptacle back ends (wires leave +y)
-    pts = [vp, (vp[0] - 5.0, 41.0, 246.0), (-126.0, 52.0, 254.0), (-129.0, 66.0, 261.0), (-131.0, 72.3, 268.0), (-132.0, 72.3, z30 - 15.0), (-132.0, 70.3, z30 - 7.5), (-132.0, 64.8, z30 - 2.0),   # review 19 Dec: up the wall side, then one R 15 arc (2.6 x OD) into pin 30 (was 0.7 x OD)
-           (x30, yb + 4.0, z30), (x30, yb, z30)]       # up the gap between deck 2's +y edge and the wall (y 44-79), then -y into pin 30's receptacle
-    rec("P1a", "charger TB V+ -> relay pin 30", wire("w_p1a", pts, R10))
-    pts = [(x87, yb, z87), (x87, yb + 5.0, z87 - 1.0), (-131.0, 70.0, 297.0), (-122.0, 73.0, 293.0), (-112.0, 68.0, 291.0), (-108.0, 56.0, 292.0), (-110.0, 40.0, 297.0), (-112.0, 10.0, 300.0),
-           (-112.0, -14.0, 298.0), (-118.0, -25.0, 290.0), (-108.0, -28.5, 287.0), (-98.0, -27.5, 286.4), (0.0, -26.4, 286.2), (10.0, -28.0, 285.0), topP1b]      # P1b passes over the inverter DC plugs (top z 294), clear of the relay (x <= -119)
-    rec("P1b", "relay pin 87 -> 2151 charger stud", wire("w_p1b", pts, R10))
-    def up(top, d, R=17.4, n=3):                                   # 3 x OD bend from the ring's sleeve up to vertical
-        return [(top[0] + d[0] * R * math.sin(a), top[1] + d[1] * R * math.sin(a), top[2] + R * (1 - math.cos(a))) for a in [math.pi / 2 * k / n for k in range(n, 0, -1)]]
-    pts = [vn, (-132.0, 18.0, 241.0), (-136.0, 6.0, 248.0), (-138.0, -18.0, 262.0), (-132.0, -33.0, 285.0), (-112.0, -37.0, 304.0), (-101.0, -63.0, 305.0), (-82.0, -76.0, 303.0), (-60.0, -75.0, 300.0),     # along the front wall: clear of node B's socket (r 15)
-           (topP2[0] + dP2[0] * 17.4, topP2[1] + dP2[1] * 17.4, 292.0)] + up(topP2, dP2) + [topP2]
-    rec("P2", "charger TB V- -> shunt node B", wire("w_p2", pts, R10))
-    pts = [(-111.0, -9.0, 290.0 + dz), (-124.0, -7.5, 290.5), (-136.0, -9.0, 290.5), (-141.0, -18.0, 287.5), (-136.0, -28.0, 283.5), (-123.0, -31.0, 280.5), (-104.0, -27.0, 279.8), (0.0, -26.4, 279.8),
-           (8.0, -32.0, 280.5), (16.0, -52.0, 282.0), (28.0, -68.0, 283.0), (44.0, -74.5, 284.0), topP3]
-    rec("P3", "inverter TB1 (PP45 red) -> 2151 inverter stud", wire("w_p3", pts, R10))
-    rx, ry, rz = topP4[0] + dP4[0] * 17.4, topP4[1] + dP4[1] * 17.4, topP4[2] + 17.4      # riser: 3 x OD arc up from the sleeve, then 3 x OD arc over to -x
-    pts = [(-111.0, -1.0, 290.0 + dz), (-124.0, -1.0, 294.0), (-136.0, -7.0, 297.0), (-136.0, -19.0, 297.0), (-122.0, -22.5, rz + 17.4), (rx - 17.4, -22.0, rz + 17.4),
-           (rx - 5.1, ry - 1.0, rz + 12.3), (rx, ry, rz)] + up(topP4, dP4)[1:] + [topP4]
-    rec("P4", "inverter TB1 (PP45 black) -> shunt node B", wire("w_p4", pts, R10))
+    E = {"w_p1a": (t.CHG_VPOS, (x30, yb, z30)), "w_p1b": ((x87, yb, z87), topP1b), "w_p2": (t.CHG_VNEG, topP2),
+         "w_p3": ((-111.0, -9.0, 290.0 + dz), topP3), "w_p4": ((-111.0, -1.0, 290.0 + dz), topP4)}
+    for hid, n, run in (("P1a", "w_p1a", "charger TB V+ -> relay pin 30"), ("P1b", "w_p1b", "relay pin 87 -> 2151 charger stud"), ("P2", "w_p2", "charger TB V- -> shunt node B"),
+                        ("P3", "w_p3", "inverter TB1 (PP45 red) -> 2151 inverter stud"), ("P4", "w_p4", "inverter TB1 (PP45 black) -> shunt node B")):
+        a_, b_ = E[n]
+        if n in ARCS and max(math.dist(ARCS[n][0], a_), math.dist(ARCS[n][-1], b_)) < 0.1:
+            DRESSED.add(n); pts = fillet([a_] + ARCS[n][1:-1] + [b_], 3 * 2 * R10)
+        else:
+            print(f"harness17: {n} ends moved, re-run route_arcs.py"); DRESSED.discard(n); pts = [a_, b_]
+        rec(hid, run, wire(n, pts, R10))
 
     # ------------------------------------------------ H1 shunt: Chris's new 8-wire harness, soldered to the module PCB -> J2 (Mini-Fit Jr 2x4)
     pts = [(-107.25, -37.5, zb + 7.0), (-106.0, -39.0, 285.0), (-98.0, -46.0, 310.0), (-84.0, -50.0, 325.0), (J["j2"][0], -47.0, J["j2"][2]), J["j2"]]

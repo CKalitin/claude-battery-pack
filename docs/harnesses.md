@@ -92,7 +92,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 | **H4 Lid + front** | J8 → lid button; J5 → LED board | 2 + 3 | Button: its own terminals (part TBD ⚠️); LED link: J5 Mini-Fit Jr 2×2 (5V, DATA, GND, GND) | J5: 5V, DATA, GND. J8: BTN, GND (*proposals*) | button 209 + 150 → **420**; LED 149 → **210** (header on the LED board back, top, y −60) |
 | **H5 AC-present sense** | Charger side of the relay (pin 30) → BMS | 1 × 18 AWG + piggyback FASTON ⚠️ | No fuse on the wire (Chris 2026-12-01): 100 kΩ on the board at J6-5; behind the 30 A MRBF only from the pack side, not from the charger | → J6-5 AC_SENSE; no return wire (ground via J3) | Model centreline **119 mm** (✓ W3) |
 | **H6 Inverter fan** | Sunon MF40201VX-1000U-G99 leads → inverter CN100 | 2 or 3 × 26 AWG | **JST XHP-3 + SXH-001T** (1 +V, 2 −V, 3 PWM if the fan has a tach/PWM lead; the -G99 is 2-wire ⚠️) | fan red → CN100-1, black → CN100-2 | route 47 on the fan's own leads (length unread ⚠️) |
-| H7 Antenna | ESP32-S3-WROOM-1U U.FL → **RP-SMA bulkhead jack in the rear plate** (MB-34, 2026-12-04), external antenna TE Linx ANT-2.4-LCW-RPS | coax 1.13 mm | **bought pigtail TE Linx CSI-RGFB-300-UFFR** (drawing CSI-RGFB-ccc-UFFR-p rev D: 300 ± 4.5 mm from the U.FL plug to the bulkhead hex; insertion loss 0.73 √f = 1.1 dB at 2.45 GHz) | jack at rear-plate grid node (y −54.47, z 273.44) in 2 Keystone 7687 nylon shoulder washers (coax shield = pack−; chassis floats) | route 285 + 15 rigid tail = 300 (harness17: off the U.FL toward −x, under the lid at y 14.5, over the H2b and button leads, S-loop down the rear −y column); bend R ≥ 5.9 mm (5.2 × OD) |
+| H7 Antenna | ESP32-S3-WROOM-1U U.FL → **RP-SMA bulkhead jack in the rear plate** (MB-34, 2026-12-04), external antenna Abracon PRO-EX-348 stub (PCB-36, 19 Dec) | coax 1.13 mm | **bought pigtail TE Linx CSI-RGFB-300-UFFR** (drawing CSI-RGFB-ccc-UFFR-p rev D: 300 ± 4.5 mm from the U.FL plug to the bulkhead hex; insertion loss 0.73 √f = 1.1 dB at 2.45 GHz) | jack at rear-plate grid node (y −54.47, z 273.44) in 2 Keystone 7687 nylon shoulder washers (coax shield = pack−; chassis floats) | route 285 + 15 rigid tail = 300 (harness17: off the U.FL toward −x, under the lid at y 14.5, over the H2b and button leads, S-loop down the rear −y column); bend R ≥ 5.9 mm (5.2 × OD) |
 | — Sense flex | Flex PCB tail → J1 FPC | — | made with the flex (pcb lane) | — | — |
 
 ### DC power (105 ℃ fine-strand, tinned lugs, adhesive heat shrink)
@@ -106,23 +106,12 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 
 **Ring shape at the M8 landings (2026-12-12, pcb asked; main-battery self-check, not a review):**
 - **2151 studs (P1b = C11, P3 = C13): straight ring.** The CAD has always modelled a straight lug here (`harness17.py` `lugS`). pcb's pick: Panduit PN10-56R-D (12–10 AWG, 5/16″, hole 8.4, L 30.7, W 13.2, hole to sleeve end 24.1 mm; Panduit drawing A41186 rev 14). It sits inside the modelled envelope (ring Ø17, 24–30 mm hole to wire).
-- **Node B (P2 = C12, P4 = C14): 90° upturned ring** (ring flat on the stud, tongue 17–17.5 mm, barrel turned up out of the ring plane, ≤ 24 mm tall; `lug90`).
-  - Losing option, straight ring: swept 0–345° in 15° steps (PN10 body 30.7 mm, then a 10 AWG bend at R 17.4 = 3 × OD 5.8). Every angle collides:
-    - 0–45°: SB175 housing or its − contact;
-    - 60–150°: deck 2, only 17 mm above the bar;
-    - 120–240°: the shunt PCB, 14 mm from the hole;
-    - 210–345°: the wall.
-  - Losing option, flag ring: same failure, because the wire still leaves horizontally.
-  - Script `cad/checks/nodeb_straight_ring_sweep.py`: bounding boxes from the 11 Dec STLs, sleeve OD 8.4 assumed ⚠️.
-  - **Candidate found: Klauke 41R8** (90° up-turned, M8, 10 AWG; pcb's search). Klauke's own STEP (2020-09-18) was placed in the full v17 build: P2 at 90°, P4 stacked at 47° (2 × 1.40 mm).
-    - Result PASS: no interference; + copper 40.0 mm (rule ≥ 10); chassis 16.3 mm (rule ≥ 7). Script: `cad/checks/nodeb_klauke_41R8.py`.
-    - P2 barrel to P4 tongue: 0.87 mm. Same − node, so touching is harmless.
-    - **Adopted 2026-12-12** (pcb confirmed the MPN). `harness17.klauke41R8()` loads Klauke's STEP (`cad/makers/klauke_41R8.stp`); the node-B nut sits on a 2.8 mm stack.
-    - P2 and P4 re-routed alone (`ROUTE_ONLY=w_p2,w_p4 wire_router.py`; every other spline unchanged). Route P2 167.1 → 176.1 mm, P4 164.3 → 171.4 mm; order lengths 225 / 230 are unchanged.
-    - Tightest centre-line bend: P2 15.8 → 12.7 mm (2.2 × OD), P4 11.8 → 10.5 mm (1.8 × OD). That's tighter than before but not below P3 (8.3 mm, 1.4 × OD); DC leads have no bend gate ⚠️.
-    - run_tower17: no interferences. clearance_v17: PASS (+ to − 10.9, chassis 7.3). assembly_v17: PASS. The rear-plate PE barrels RA2 and RB now carry DEFLECT entries for their own jumpers, as F2 already did.
-    - ⚠️ Open (pcb): class 2 stranding against UL3321 fine strand; cULus file number; buy only from Cablectrix UK.
-  - Fallback if the 41R8 falls through: move a landing rather than bend a bought terminal.
+- **Node B (P2 = C12, P4 = C14): two straight Panduit PN10-56R-D rings** (19 Dec, MB-44). C12 points at 345°, C14 lies on top at 103° and rises through an open notch in deck 2's shelf. Each wire then bends up at 3 × OD (R 17.4 mm).
+  - Why: the Klauke 41R8 upturned ring (adopted 12 Dec) had no North American stockist, was rated for coarser strand and needed its own crimper. Cutting a notch deleted all three problems; no part was added.
+  - Checks: `cad/checks/nodeb_pn10_notch.py`, then the full run (no interference, clearance and assembly PASS).
+  - Earlier sweep (`cad/checks/nodeb_straight_ring_sweep.py`) found every angle blocked: SB175 (0–45°), deck 2 (60–150°), shunt PCB (120–240°), wall (210–345°). It assumed an uncut deck 2 and a bend straight after the sleeve.
+  - Losing option, flag ring: the wire still leaves horizontally.
+  - ⚠️ PN10 thickness 1.3 and sleeve OD 8.4 are assumed, not on the drawing.
 
 ### Mains (UL 1015 / 105 ℃, 18 AWG, kept apart from LV, W5)
 | ID | From → to | Ends | Pinout | Length (route + loop → order) |
@@ -165,7 +154,7 @@ Chris, 18 Dec: "crimping JSDs and minifits, I'm not going to do that … I'm com
 - **Earth continuity:** inlet PE pin to the lid stud, the outlet G contact, both body walls, the rear plate, the front stud, the outlet ground and the charger C13 earth, < 0.1 Ω each, read as < 100 mV at 1 A from a bench supply.
 - **Insulation test:** C13 unplugged from the charger and C16 unplugged from inverter CN500; L and N tied together against PE, 500 V DC, ≥ 100 MΩ (MEAN WELL's isolation figure, v14-design-notes.md). The devices stay unplugged: their input surge parts conduct near 500 V. ⚠️ Insulation tester not yet bought.
 - **C13 length** is 340 mm in rev X (was 335): the PN10-56R-D's 24.1 mm from hole to sleeve end failed pcb's minimum-length check at 335.
-- **Klauke 41R8** (C12, C14): no North American stockist or 10 AWG equivalent (18 Dec search; the 90° lugs stocked here are 8 AWG with barrels too big). Buy from Rapid Online UK, 10 pieces.
+- **Panduit PN10-56R-D** ends all four 10 AWG pack leads (C11 to C14): one part number, one tool.
 - Build order and tests: versions/v17-option-d/README.md, "Lid mains wiring, Chris-built".
 - **Charger DC terminals (C10, C12), read 18 Dec:** MEAN WELL NPB-360-SPEC (file 2026-07-06, Plug Assignment) names the block only: "DT-66-B11W-02 or equivalent", 300 V 40 A. It gives no wire range, strip length or torque. From Dinkle's sheet for the sibling DT-66-C11W (v1.1, 2025-03-08, pp. 2–3): 18–8 AWG solid or stranded (UL), 0.75–6 mm² (VDE), strip 12–13 mm, M4 screw, 1.2–1.7 N·m. ⚠️ B11W assumed the same as C11W. ⚠️ Ferrules aren't mentioned by either maker, so the FSD82-12-C (6 mm², 12 mm pin) fit is unconfirmed: test-fit one on the real block. Fallback: bare 10 AWG stranded, which is inside the rated range (never tinned under a screw clamp).
 
