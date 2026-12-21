@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: none active; cable sheets rev Z reviewed, findings fixed
-Blockers: main-battery: new relay routes for C05, C10, C11 without the piggyback (later session); NextPCB: release flex order NX-board14 (PCB-34); PCBWay and NextPCB: cable prices (PCB-30); [NextPCB sponsor contact]: sponsorship reply
+Blockers: main-battery: new relay routes for C05, C10, C11 without the piggyback (later session); NextPCB: release flex order NX-board14 (PCB-34); PCBWay: cable price; NextPCB: C16 price (PCB-30); [NextPCB sponsor contact]: sponsorship reply
 Next step: when the routes arrive: update C05/C10/C11, rerun checks, take line 6 off the buy list (line 7 becomes 8 pcs), repost on MB-44, get C05 quoted (Chris OKs the email)
 
-Last result: NextPCB weekly update 21 Dec: LED board (NX-asm12) at electrical test, parts in inspection, ship est. 28 Dec (posted PCB-22); flex NX-board14 still "EQ in Progress" (posted PCB-34). Cables rev Z reviewed and pushed
+Last result: NextPCB cable price 21 Dec (C02-C09, rev X): USD 462.82 for 1 set, 913.04 for 2, 5-7 working days; C16 due 22 Dec (posted PCB-30, MB-44). LED board at electrical test, ship est. 28 Dec (PCB-22)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
