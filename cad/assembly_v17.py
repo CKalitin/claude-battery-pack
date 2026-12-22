@@ -206,7 +206,7 @@ WIHA5 = {"pe_nut_F": "plate_front"}      # Wiha TorqueVario-S 0.8-5.0 N·m (2646
 # listed with it (review-pebond3 MINOR 7: every hit used to be excused): the lead is then elsewhere, at a position named in the reason, and where that
 # position is inside the pack it is modelled as a TAPED slab (below) that every later part is swept against. Parked leads are not tool obstacles.
 MODULE = ("bus_pack_neg", "cell_", "g10_floor", "module_endplates", "mylar_cap", "rodnuts")
-PARK = {"w_h2b": ("9b", MODULE + ("deck1", "g10_bay", "shunt_", "deck2", "g10_spacers", "charger_npb360", "bay_standoffs"),      # the last three pass only its FINAL route (dressed 2026-12-04, z 324-326 over the -y rear corner), which it takes at 9b
+PARK = {"w_h2b": ("9b", MODULE + ("deck1", "g10_bay", "shunt_", "deck2", "g10_spacers", "charger_npb360", "bay_standoffs", "relay_"),      # the last three pass only its FINAL route (dressed 2026-12-04, z 324-326 over the -y rear corner), which it takes at 9b
                   "H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b"),
         "w_pe_la": ("10 ", MODULE + ("deck1", "g10_bay", "shunt_"),
                     "rear PE jumper -y (18 AWG, 120 mm): spans the 32.55 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10"),

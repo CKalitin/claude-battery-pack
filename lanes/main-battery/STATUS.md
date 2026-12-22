@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: relay moved -y (run u); stud from photos ~15.2 mm above the terminal face (MB-49: A, no raise)
+Current task: relay -y 11.5 mm (both 10 AWG leads now route); run v re-solves w_p1b, w_p2, w_p4; stud 15.2 mm in the model
 Blockers: none
 Next step: run u verdict; DOCAN_STUD 20 -> 15.2 on the next run; lengths of C05/C10/C11 to pcb and MB-48
 
-Last result: run t: w_p1b (pin 87) has no room to U-turn before the +y wall; relay must be re-oriented
+Last result: run u: 4 wire interferences (p1b, p2, p4 vs moved relay/post) + relay sweep vs parked H2b (allowed: parked until 9b)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
