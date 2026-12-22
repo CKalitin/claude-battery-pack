@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: real 10 AWG (1332-10, bend R 13.4) for all power leads; relay back at post -6; run w re-solves all 5 leads
+Current task: run w PASS except 1 wire clash (w_p2 vs H1 shunt, 1.7 mm); run x re-solves w_p2 only
 Blockers: none
-Next step: run w verdict; then C05/C10/C11 lengths to pcb and MB-48
+Next step: run x verdict; then C05/C10/C11 lengths to pcb and MB-48
 
 Last result: run v: relay at -17.5 sits in front of the PP45 plugs (w_p4 hits it); root cause was the 5.8 mm wire model
 
