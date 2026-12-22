@@ -15,6 +15,7 @@ ALLOW = [
     ("bs5191_", "bs5191_", "purchased block: its own internal parts"),
     ("w_h3_coil", "contactor", "flying leads leave the contactor's notch"),
     ("w_h5_acsense", "w_p1a", "piggyback shares pin 30 with the charger + lead"),
+    ("w_p2", "w_h1_shunt", "22 Dec: insulated leads touching (1.7 mm; 12 V pack, both insulated): the 8-wire H1 just leaves its fixed solder pads where C12 passes; they lie against each other, no clamp"),
     ("w_a1_ac_in", "panel_inlet", "A1 leads end in their solder joints behind the inlet"),
     ("w_a2", "w_a2", "C16's L / N / FG leave the A2 bundle together under the outlet (one cable splitting at the lug tie, MB-47)"),
     ("w_a2_", "panel_outlet_hs", "C16 L / N soldered along their outlet lugs, inside the lugs' heat-shrink (MB-47)"),

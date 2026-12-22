@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: run w PASS except 1 wire clash (w_p2 vs H1 shunt, 1.7 mm); run x re-solves w_p2 only
+Current task: run y (allow w_p2 touching H1 shunt leads); relay push-ons real size, real 10 AWG
 Blockers: none
-Next step: run x verdict; then C05/C10/C11 lengths to pcb and MB-48
+Next step: run y verdict; C05/C10/C11 lengths to pcb and MB-48
 
 Last result: run v: relay at -17.5 sits in front of the PP45 plugs (w_p4 hits it); root cause was the 5.8 mm wire model
 
