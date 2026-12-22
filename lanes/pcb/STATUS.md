@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: none active; cable sheets rev Z reviewed, findings fixed
-Blockers: main-battery: new relay routes for C05, C10, C11 without the piggyback (later session); NextPCB: release flex order NX-board14 (PCB-34); PCBWay: cable price; NextPCB: C16 price (PCB-30); [NextPCB sponsor contact]: sponsorship reply
-Next step: when the routes arrive: update C05/C10/C11, rerun checks, take line 6 off the buy list (line 7 becomes 8 pcs), repost on MB-44, get C05 quoted (Chris OKs the email)
+Current task: none active
+Blockers: PCBWay: cable price; NextPCB: C16 price (PCB-30); NextPCB: flex release (PCB-34); [NextPCB sponsor contact]: sponsorship reply
+Next step: C05 push-on current rating (Panduit DNF18 has none; TE 108-2043 blocked 403), then C05 quote to the vendors with Chris OK; cable prices to Chris on PCB-30 when PCBWay and C16 arrive (NextPCB coupon expires about 31 Dec)
 
-Last result: NextPCB cable price 21 Dec (C02-C09, rev X): USD 462.82 for 1 set, 913.04 for 2, 5-7 working days; C16 due 22 Dec (posted PCB-30, MB-44). LED board at electrical test, ship est. 28 Dec (PCB-22)
+Last result: cables rev AA (22 Dec): main-battery run y routes, piggyback deleted, C10 and AC_SENSE crimped in one DNF10 on pin 30; independent review 0 blockers, 2 majors fixed; checks 16/16; C10-C14 HOME BUILD; buy list CAD 212 posted on MB-44, cleared to order
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
@@ -23,4 +23,4 @@ Last result: NextPCB cable price 21 Dec (C02-C09, rev X): USD 462.82 for 1 set, 
   - BMS fab PCBWay, or possibly NextPCB;
   - HVC rev 1.0 is the schematic style reference.
 
-Idle-ok: waiting on main-battery (relay routes) and vendors (PCB-34, PCB-30)
+Idle-ok: waiting on vendors (PCB-30, PCB-34)
