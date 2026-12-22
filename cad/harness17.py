@@ -274,7 +274,7 @@ def build(solids=True):
 
     # ------------------------------------------------ DC power (10 AWG fine strand, r 2.9)
     # Dressed routes (20 Dec): straight runs and true arcs, centre line R 17.4 = 3 x OD everywhere. Corner points from route_arcs.py.
-    R10 = 2.9
+    R10 = 2.23                                                     # CNC Tech 1332-10, OD 3.68 ⚠️ (4.45 allowed for tolerance), 22 Dec
     dz = t.Z_D2 - 276.3002                                       # deck-2 devices: positions were read at z_d2 276.3
     (x30, y30, z30), (x87, y87, z87) = t.RELAY_PINS["30"], t.RELAY_PINS["87"]; yb = y30 + 25.7          # receptacle back ends (wires leave +y)
     E = {"w_p1a": (t.CHG_VPOS, (x30, yb, z30)), "w_p1b": ((x87, yb, z87), topP1b), "w_p2": (t.CHG_VNEG, topP2),

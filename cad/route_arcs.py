@@ -12,7 +12,7 @@ from scipy.spatial import cKDTree
 from numba import njit
 import wire_router as wr, harness17 as h
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "harness17_arcs.json")
-R, r = 17.5, 2.9
+R, r = 13.4, 2.23                    # 22 Dec: real wire CNC Tech 1332-10, OD 3.68 (allow 4.45), bend 3 x 4.45
 TRUNK = {"w_p1b": (-28.0, 290.2), "w_p3": (-28.0, 283.8)}        # straight tied run beside the BMS: y, z (over the deck-2 post screw head at (-37, -28))
 FREE = {"w_p4": (3, 0), "w_p2": (4, 0), "w_p1a": (1, 0), "w_p3": (3, 2), "w_p1b": (3, 1)}      # free corners before / after the trunk
 LEAD = {"w_p1a": 1.0, "w_p1b": 1.0}                              # straight run before the first arc [mm]
