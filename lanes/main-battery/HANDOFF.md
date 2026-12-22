@@ -1,7 +1,7 @@
 # main-battery handoff (22 Dec 2026, rewritten)
 **Goal:** the Claude battery pack, v17 option D. See `README.md`, `decisions.md`, `versions/v17-option-d/README.md`.
 
-**Current answer:** CAD published (https://projects.ckalitin.com/p/battery/3d). Orders wait on Chris (MB-28 to MB-33); SCS (MB-31) waits on MB-49.
+**Current answer:** CAD published (https://projects.ckalitin.com/p/battery/3d). Orders wait on Chris (MB-28–33, MB-49).
 
 ## Exact next step
 **The build is broken (real data):** relay push-ons are now real size (`harness17.py` RELAY_BACK 25.7/22.6; sense wire 22 AWG crimped with C10), and the relay moved 3.5 mm toward −y (`tower17.RELAY_POST` −9.5, deck-2 post follows). `route_arcs.py 3 w_p1a,w_p1b` still can't fit w_p1b: its tabs point +y, the receptacle back ends at y ≈ 57, and a 10 AWG lead at R 17.4 has no room to U-turn before the +y wall (y 79): arcs land at y 89 (run t). Next: re-orient the relay (tabs −y or up, or the relay turned 90°) so both 10 AWG leads leave without a U-turn; then route_arcs, full run (export, wire_router 8, route_arcs, full_run.sh), lengths of C05/C10/C11 to pcb and MB-48. Chris told not to cut C05/C10/C11 or order push-ons until then.
