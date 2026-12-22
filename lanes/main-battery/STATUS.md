@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-49 solid deck 1 over 20 mm studs (Chris, 22 Dec)
+Current task: MB-49 solid deck 1 (holes deleted, +4.5 mm, SO_H 30) — full run q
 Blockers: Chris: stud height once he has the cells (MB-49, 21 Dec), orders (MB-28 to MB-33)
-Next step: find ~7 mm in the stack above deck 1 (posts 51.5, lid gap) before growing the pack; then full run, renders to MB-49
+Next step: read ~/renders/run_q.log verdict; if clean, render deck 1 view to MB-49; then relay push-ons (MB-48)
 
 Last result: border pack posted to MB-37; before it, full run p CLEAN, renders in MB-48 and PCB-36
 
