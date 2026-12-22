@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: relay moved -y (run u); stud measured from Chris photos ~15.2 mm above the terminal face (MB-49 needs no raise)
+Current task: relay moved -y (run u); stud from photos ~15.2 mm above the terminal face (MB-49: A, no raise)
 Blockers: none
-Next step: run u verdict; DOCAN_STUD 20 -> 15.2 with the next run; lengths of C05/C10/C11 to pcb and MB-48
+Next step: run u verdict; DOCAN_STUD 20 -> 15.2 on the next run; lengths of C05/C10/C11 to pcb and MB-48
 
 Last result: run t: w_p1b (pin 87) has no room to U-turn before the +y wall; relay must be re-oriented
 
