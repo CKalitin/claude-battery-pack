@@ -2,9 +2,9 @@
 
 Current task: relay push-ons real size (MB-48); relay moved -3.5 mm in y so the pin-30 lead can turn; run t
 Blockers: Chris: stud height once he has the cells (MB-49, 21 Dec), orders (MB-28 to MB-33)
-Next step: run s verdict; lengths of C05, C10, C11 to pcb and MB-48
+Next step: re-orient the relay so both 10 AWG leads leave without a U-turn; route_arcs; full run; lengths to pcb and MB-48
 
-Last result: run s NOT CLEAN: w_p1a had no room (18.4 mm, needs ~20.3) for its R 17.4 turn before the +y wall
+Last result: run t: w_p1b (pin 87) has no room to U-turn before the +y wall; relay must be re-oriented
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
