@@ -4,10 +4,10 @@
 **Current answer:** CAD published (https://projects.ckalitin.com/p/battery/3d). Orders wait on Chris (MB-28–33, MB-49).
 
 ## Exact next step
-**The build is broken (real data):** relay push-ons are now real size (`harness17.py` RELAY_BACK 25.7/22.6; sense wire 22 AWG crimped with C10), and the relay moved 3.5 mm toward −y (`tower17.RELAY_POST` −9.5, deck-2 post follows). `route_arcs.py 3 w_p1a,w_p1b` still can't fit w_p1b: its tabs point +y, the receptacle back ends at y ≈ 57, and a 10 AWG lead at R 17.4 has no room to U-turn before the +y wall (y 79): arcs land at y 89 (run t). Next: re-orient the relay (tabs −y or up, or the relay turned 90°) so both 10 AWG leads leave without a U-turn; then route_arcs, full run (export, wire_router 8, route_arcs, full_run.sh), lengths of C05/C10/C11 to pcb and MB-48. Chris told not to cut C05/C10/C11 or order push-ons until then.
+Run y CLEAN (22 Dec): solid deck 1 (no stud holes), stud 15.2 mm (Chris photos), relay push-ons real size, all 10 AWG at 1332-10 (OD 4.45 allow, bend R 13.4 in route_arcs and harness17.R10), relay at post (-132, -6). Lengths sent to pcb and MB-48 (C10 81, C11 253, C05 109/85/107). Waiting: pcb cut lengths; Chris picks A on MB-49. Then SCS order (MB-31). Full run from scratch: run_tower17 --export, wire_router 8, route_arcs 3 w_p1a,...,w_p4, then SKIP_ROUTE=1 full_run.sh. Allowed: w_p2 touching H1 leads (1.7 mm).
 
-## MB-49 (with Chris, state you)
-Studs measured ~20 mm (Chris 21 Dec). Deck 1 solid at its old height (holes deleted), 1.26 mm over the tips; run r PASS. Raising it 4.5 mm failed (run q: BMS headers into the lid, flex 1.9 short). Asked: keep (stud ≤ 20.5 on caliper) vs raise.
+## MB-49 (Chris: pick A)
+Studs ~19 mm above the can (caliper), boss 3.4, so 15.2 above the face; deck 1 at 21.3: ~6 mm clear. Raising +4.5 failed (run q).
 
 ## Answered 22 Dec
 Docan's 7 free busbars (~1 mm Al): not used, keep SCS copper. Inverter photos match (PP45 pairs, 40 A blade fuse, CN500 AC end); ⚠️ the M-screw by the PP45 not checked against our earth wiring. MB-37 border closed (paid nothing).
