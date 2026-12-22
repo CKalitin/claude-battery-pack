@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-49 solid deck 1 (holes deleted, +4.5 mm, SO_H 30) — full run q
+Current task: MB-49 solid deck 1 at original height (1.26 mm over 20 mm studs); run r
 Blockers: Chris: stud height once he has the cells (MB-49, 21 Dec), orders (MB-28 to MB-33)
-Next step: read ~/renders/run_q.log verdict; if clean, render deck 1 view to MB-49; then relay push-ons (MB-48)
+Next step: run r verdict, then reask MB-49: keep 1.3 mm (check stud ≤ 20.5) vs raise 4.5 (run q: BMS into lid, flex short, re-route)
 
 Last result: border pack posted to MB-37; before it, full run p CLEAN, renders in MB-48 and PCB-36
 

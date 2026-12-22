@@ -228,7 +228,6 @@ def REGISTER():
      ("module_endplate", "h", (2.49, 2.51), None, "M3 taps for the LED standoffs S7 (rear end plate: same part, taps unused)", ("panel_standoffs",), None, "main-battery", "spec §5"),
      # ---- decks and G10
      ("deck1", "h", (4.29, 4.41), None, "M4: deck-1 screws on the module standoffs, bay standoffs and deck-2 posts from below", ("screws_deck1", "screws_bay_bot", "screws_d2_bot"), None, "main-battery", "decks"),
-     ("deck1", "h", (7.99, 8.01), None, "relief over the cell-terminal screw tips under deck 1", ("screws_term",), None, "main-battery", "MB-5"),
      ("deck1", "h", (3.39, 3.41), None, "charger bracket M3 screws", ("screws_chg",), None, "main-battery", "charger mount"),
      ("deck1", "c", (33.6, 26.0), None, "pack - riser passage", ("bus_pack_neg",), None, "main-battery", "D28 busbars"),
      ("deck1", "c", (36.5, 30.5), None, "pack + riser passage", ("bus_pack_pos",), None, "main-battery", "D28 busbars"),

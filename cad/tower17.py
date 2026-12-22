@@ -88,9 +88,9 @@ ROD_Y, ROD_D = 72.0, 6.0
 #   D: F 15, module end-plate bottom corners notched 14 x 6, G10 frame narrowed to ±73, G10 floor to ±65.9
 FACET = os.environ.get("V17_FACET", "D")                         # D is the default (Chris 2026-11-30); "A" = old F 8, "B" = 8 mm deeper
 VARIANT = "" if FACET == "D" else FACET                          # output-folder suffix: only D writes the committed files
-SO_H = 30.0                                                        # deck-1 standoffs, M4 F-F hex 30 mm (stock length ⚠️ part no. to pick); 30 since 22 Dec: solid deck 1 clears measured ~20 mm studs by 5.8 (MB-49)
+SO_H = 25.5                                                        # deck-1 standoffs, M4 F-F hex (catalog ⚠️ 25.5 not a stock length: 25 + washer, or 25.4 = 1 in); 25.5 for Docan 20 mm studs (MB-5, Chris "Yes grow."). 30 tried 22 Dec (run q): BMS headers 3.5 mm into the lid, flex tail 1.9 short, 5 power leads re-route
 CAP_GAP = 0.5                                                      # cell top (with cap) -> rail flange, nominal
-Z_DECK1 = 221.6252 - G250 + 4.5                                                # deck 1 underside: the fixed frame everything above hangs on
+Z_DECK1 = 221.6252 - G250                                                      # deck 1 underside: the fixed frame everything above hangs on
 EP_TOP = Z_DECK1 - SO_H                                   # end-plate top = rail flange underside
 Z_CBODY = EP_TOP - CAP_GAP - LINER                                 # cell shoulder
 Z_CELL = Z_CBODY - CELL_BODY                                       # cell bottom
@@ -1035,7 +1035,7 @@ def deck1():
             t -= slot_z(x - (10.0 if x < 0 else 0.0), x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2 if x < 0 else 2.15)     # front round holes Ø4.3 (M4 close fit): 1.93 mm web to the edge (SCS ≥ 1.9 on .250 G10)
     for (x, y) in MID_SO:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
-    # 16 stud holes deleted 22 Dec (MB-49, Chris: "short risk"; studs measured ~20 mm): deck 1 is solid, raised 4.5 mm (SO_H 30) for 5.8 mm over the stud tips
+    # 16 stud holes deleted 22 Dec (MB-49, Chris: "short risk"; studs measured ~20 mm): deck 1 is solid, kept at its height: 1.26 mm nominal over a 20.0 mm stud tip (MB-49)
     for (x, y) in CHG_SCREW_XY:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 1.7)
     for (x, y) in BAY_SO_XY + D2_POST_XY:
