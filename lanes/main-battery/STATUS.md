@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: relay push-ons at real sizes + 22 AWG sense with C10 (MB-48): arcs re-solve + full run s
+Current task: relay push-ons real size (MB-48); relay moved -3.5 mm in y so the pin-30 lead can turn; run t
 Blockers: Chris: stud height once he has the cells (MB-49, 21 Dec), orders (MB-28 to MB-33)
 Next step: run s verdict; lengths of C05, C10, C11 to pcb and MB-48
 
-Last result: border pack posted to MB-37; before it, full run p CLEAN, renders in MB-48 and PCB-36
+Last result: run s NOT CLEAN: w_p1a had no room (18.4 mm, needs ~20.3) for its R 17.4 turn before the +y wall
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

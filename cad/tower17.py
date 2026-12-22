@@ -1009,7 +1009,7 @@ INV_SCREW_XY = [(x, y) for x in ((INV_X0 + INV_X1) / 2 - 87.3, (INV_X0 + INV_X1)
 # deck, tabs toward +y over the open area above deck 1 (deck 2 ends at y 44 there). The ear hole sits over the deck-2 post at RELAY_POST, so that post's
 # nylon M4 (1 mm longer) clamps the ear: no wall hole, spacer, wing nut or extra screw. The ear touches only G10 and nylon, so it needs no isolation.
 # Frame: a = +z (ear at the bottom), b = +x, c = +y. Pin 30 is the low pin (z ~284.8), 87 the high one.
-RELAY_POST = (-132.0, -6.0)
+RELAY_POST = (-132.0, -9.5)        # 22 Dec: -3.5 mm so the pin-30 lead (back end now 25.7 from the tab root) has room for its R 17.4 turn before the +y wall
 RELAY_T = (RELAY_POST[0], RELAY_POST[1] + 40.9, Z_D2 + 16.95)      # ear hole (a -16.45, b 0, c -40.9) over the post; ear underside on deck 2
 RELAY_ENV = {"body": ((-12.95, 12.95), (-12.95, 12.95), (-24.9, 0.0)), "ear": ((-16.95, -15.95), (-7.5, 7.5), (-46.9, -12.9)),
              "web": ((-15.95, -12.95), (-7.5, 7.5), (-24.9, -12.9))}            # ⚠️ envelope from p.3, not a full model
@@ -1020,7 +1020,7 @@ RELAY_SCREW = relay_w(-16.45, 0.0, -40.9)                       # ear hole (p.3:
 RELAY = (RELAY_T[0] - 12.95, RELAY_T[0] + 12.95, RELAY_T[1] - 24.9, RELAY_T[1])
 BAY_SO_XY = [(-135.0, -27.0), (-55.0, -72.0), (40.0, -72.0), (90.0, -73.0), (86.0, -25.0)]
 D2_X0 = -148.5                                                   # deck 2 rear edge (was -156): clear of the 80 mm fan
-D2_POST_XY = [(-132.0, -6.0), (-143.0, 28.0), (-37.0, -28.0), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above; 19 Dec (Chris, MB-48): the +x post moved from (95.9, -26) (2.3 mm from the GV14, on a tab sticking out of deck 2) to the shelf at (-37, -28), midway between two cell-stud rows: no tab, no contactor nearby; (-132, -6) also clamps the charger-relay ear (screws_relay); (-143, 28) sits under the relay body, driven before the relay goes on
+D2_POST_XY = [RELAY_POST, (-143.0, 28.0), (-37.0, -28.0), (115.0, 74.0)]            # third post outside the BMS board (y < -20): deck 2 + inverter + BMS go in as one module, screwed from above; 19 Dec (Chris, MB-48): the +x post moved from (95.9, -26) (2.3 mm from the GV14, on a tab sticking out of deck 2) to the shelf at (-37, -28), midway between two cell-stud rows: no tab, no contactor nearby; (-132, -6) also clamps the charger-relay ear (screws_relay); (-143, 28) sits under the relay body, driven before the relay goes on
 BRIDGE_POST_XY = BMS_HOLE_XY = [(-100.0, -16.5), (105.0, 7.0), (-100.0, 40.0), (105.0, 40.0)]      # board on posts straight from deck 2
 TIE_SLOTS_D1 = []
 
