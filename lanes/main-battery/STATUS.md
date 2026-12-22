@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-49 solid deck 1 at original height (1.26 mm over 20 mm studs); run r
+Current task: MB-49 asked (keep 1.3 mm vs raise); run r PASS
 Blockers: Chris: stud height once he has the cells (MB-49, 21 Dec), orders (MB-28 to MB-33)
-Next step: run r verdict, then reask MB-49: keep 1.3 mm (check stud ≤ 20.5) vs raise 4.5 (run q: BMS into lid, flex short, re-route)
+Next step: relay push-ons at real sizes (MB-48), full run, lengths to pcb and MB-48
 
 Last result: border pack posted to MB-37; before it, full run p CLEAN, renders in MB-48 and PCB-36
 
