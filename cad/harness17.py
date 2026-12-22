@@ -266,15 +266,17 @@ def build(solids=True):
     p["plug_cn500"] = box(100.0, 110.0, 54.0, 75.0, 288.0 + dz, 298.0 + dz)                       # JST VHR-6N (position ⚠️)
     p["plug_c13"] = box(t.CHG_X1, t.CHG_X1 + 36.0, 37.0, 63.0, 235.0, 257.0)            # L-com ACPWRC-C13LR right angle (depth 35.6-37.9)
     p["plug_led"] = box(t.XL0 - 12.9, t.XL0 - 3.0, -77.4, -68.6, 303.85, 318.0)
+    RELAY_BACK = {"30": 25.7, "87": 25.7, "85": 22.6, "86": 22.6}      # receptacle back end from the tab root (10 AWG / 22 AWG barrels)
     for n, (x, yr, z) in t.RELAY_PINS.items():                  # relay on its side on deck 2 (19 Dec): tabs point +y; 6.3 straight receptacles pushed on along -y
-        hx, hz = (3.25, 4.25) if n in t.RELAY_TAB_ALONG_A else (4.25, 3.25)
-        p[f"plug_relay_{n}"] = box(x - hx, x + hx, yr + 0.5, yr + 20.0, z - hz, z + hz) - box(x - hx + 1.05, x + hx - 1.05, yr, yr + 8.5, z - hz + 1.05, z + hz - 1.05)
+        nar = 3.15 if n in ("30", "87") else 3.05                                              # 22 Dec, real sizes: W 9.2, H 6.3 (DNF10-250, pins 30/87) / 6.1 (22 AWG, 85/86)
+        hx, hz = (nar, 4.6) if n in t.RELAY_TAB_ALONG_A else (4.6, nar)
+        p[f"plug_relay_{n}"] = box(x - hx, x + hx, yr + 0.5, yr + RELAY_BACK[n], z - hz, z + hz) - box(x - hx + 1.05, x + hx - 1.05, yr, yr + 8.5, z - hz + 1.05, z + hz - 1.05)
 
     # ------------------------------------------------ DC power (10 AWG fine strand, r 2.9)
     # Dressed routes (20 Dec): straight runs and true arcs, centre line R 17.4 = 3 x OD everywhere. Corner points from route_arcs.py.
     R10 = 2.9
     dz = t.Z_D2 - 276.3002                                       # deck-2 devices: positions were read at z_d2 276.3
-    (x30, y30, z30), (x87, y87, z87) = t.RELAY_PINS["30"], t.RELAY_PINS["87"]; yb = y30 + 20.0          # receptacle back ends (wires leave +y)
+    (x30, y30, z30), (x87, y87, z87) = t.RELAY_PINS["30"], t.RELAY_PINS["87"]; yb = y30 + 25.7          # receptacle back ends (wires leave +y)
     E = {"w_p1a": (t.CHG_VPOS, (x30, yb, z30)), "w_p1b": ((x87, yb, z87), topP1b), "w_p2": (t.CHG_VNEG, topP2),
          "w_p3": ((-111.0, -9.0, 290.0 + dz), topP3), "w_p4": ((-111.0, -1.0, 290.0 + dz), topP4)}
     for hid, n, run in (("P1a", "w_p1a", "charger TB V+ -> relay pin 30"), ("P1b", "w_p1b", "relay pin 87 -> 2151 charger stud"), ("P2", "w_p2", "charger TB V- -> shunt node B"),
@@ -321,12 +323,12 @@ def build(solids=True):
     rec("H3", "GV14 flying leads (38 cm) -> J4", wire("w_h3_coil", pts, rb(2, "20")), note="GV14 lead 380 mm: not cut")
     j6 = J["j6"]
     for n, dx in (("86", -4.2), ("85", 0.0)):
-        xp, yp, zq = t.RELAY_PINS[n]; yq = yp + 20.0
+        xp, yp, zq = t.RELAY_PINS[n]; yq = yp + 22.6
         pts = [(j6[0] + dx, j6[1], j6[2]), (-88.0, 63.0, 322.0), (-106.0, 66.0, 320.5), (-118.0, 64.0, 315.0), (xp, yq + 9.0, zq + 7.0), (xp, yq + 4.0, zq), (xp, yq, zq)]      # crosses above the P1b arc
         rec("H3", f"J6 -> relay pin {n}", wire(f"w_h3_relay_{n}", pts, rb(1, "22")))
     # H5: relay pin 30 is pack + whenever the relay is closed -> fused at the source (W3), 1 A ATM in an ATM-FHID (2026-11-29)
     a = [(j6[0] + 4.2, j6[1], j6[2]), (j6[0] + 4.0, 66.0, 321.0), (-78.0, 70.0, 322.0), (-100.0, 69.0, 321.0), (-112.0, 66.0, 317.0), (-121.0, 62.0, 303.0), (x30 + 2.0, yb + 9.0, z30 + 6.0), (x30 + 2.0, yb + 4.0, z30 + 0.2), (x30 + 2.0, yb, z30 + 0.2)]
-    rec("H5", "J6-5 -> relay pin 30 piggyback (AC sense; 100 k on the board, behind the 30 A MRBF)", wire("w_h5_acsense_a", a, rb(1, "18")))
+    rec("H5", "J6-5 -> relay pin 30, crimped with C10 in one DNF10-250 (AC sense; 100 k on the board, behind the 30 A MRBF)", wire("w_h5_acsense_a", a, rb(1, "22")))
     j7 = J["j7"]
     pts = [j7, (j7[0] - 2.0, 62.0, 321.0), (-87.0, 60.0, 316.0), (-100.0, 50.0, 308.0), (-101.0, 48.75, 292.0), (-94.0, 48.75, 292.0 + dz)]
     rec("H3", "J7 -> inverter CN301", wire("w_h3_cn301", pts, rb(2, "22")))

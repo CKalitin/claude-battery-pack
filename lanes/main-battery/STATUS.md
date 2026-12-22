@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-49 asked (keep 1.3 mm vs raise); run r PASS
+Current task: relay push-ons at real sizes + 22 AWG sense with C10 (MB-48): arcs re-solve + full run s
 Blockers: Chris: stud height once he has the cells (MB-49, 21 Dec), orders (MB-28 to MB-33)
-Next step: relay push-ons at real sizes (MB-48), full run, lengths to pcb and MB-48
+Next step: run s verdict; lengths of C05, C10, C11 to pcb and MB-48
 
 Last result: border pack posted to MB-37; before it, full run p CLEAN, renders in MB-48 and PCB-36
 
