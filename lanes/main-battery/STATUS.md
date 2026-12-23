@@ -1,7 +1,7 @@
 # main-battery status
 
 Current task: SCS cart update (MB-31): 4 changed parts (deck1, deck2, g10_bay, lid); Sonnet helper uploading
-Blockers: Chris: SendCutSend is signed out in Chrome (signin-needed raised)
+Blockers: Chris: SendCutSend is signed out in Chrome (Chris told)
 Next step: once signed in, re-run the cart helper (4 parts) and post to MB-31
 
 Last result: run y CLEAN; relay lengths to pcb and MB-48
@@ -22,3 +22,4 @@ Last result: run y CLEAN; relay lengths to pcb and MB-48
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
+Idle-ok: waiting for Chris to sign in to SendCutSend (ops will say)
