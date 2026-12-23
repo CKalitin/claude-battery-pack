@@ -1,6 +1,13 @@
 # Decisions: Chris's requests and decisions that still matter
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
+## 2026-12-23
+- **Deck 1 solid at its current height** (MB-49): "Decision: A". Studs measured from his photos (21 Dec, "I measured ~19 mm stud length"): about 15.2 mm above the terminal face.
+  - 16 stud holes deleted; deck 1 is about 6 mm over the stud tips; run y CLEAN. Raising it 4.5 mm was tried and failed (run q).
+
+## 2026-12-22
+- **Docan busbars** (chat): "are you sure the bus bars are unsuitable?" Answered: about 15 × 1 mm, roughly 55–75 A, against 210 A continuous and 500 A for 30 s; SCS copper kept.
+
 ## 2026-12-19
 - **Render labels** (MB-50): "I like columns and rows, those options. The text style should be like the columns where it's just like white text. It's not blown up with... I like outline, just simple text. The principle that needs to be followed is that path length from label to what it's going to is shortest. columns seems to do that slightly better than rows but rows has a better font style so combine the two and then make that a rule"
   - `cad/labels.py` is the only label style: plain white text, off the model, on the side that gives the shortest lines in total. Numbered circles removed.
