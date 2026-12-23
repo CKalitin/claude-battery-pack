@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: none active
+Current task: LED first article (PCB-37) awaiting Chris; cable vendor choice waits on PCBWay
 Blockers: PCBWay: cable price (PCB-30); NextPCB: flex release (PCB-34); [NextPCB sponsor contact]: sponsorship reply. NextPCB cables complete: USD 484.86 (1 set), 956.52 (2)
 Next step: C05 push-on current rating (Panduit DNF18 has none; TE 108-2043 blocked 403), then C05 quote to the vendors with Chris OK; cable prices to Chris on PCB-30 when PCBWay and C16 arrive (NextPCB coupon expires about 31 Dec)
 
