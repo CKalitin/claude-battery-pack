@@ -1,8 +1,8 @@
 # main-battery status
 
 Current task: SCS cart update (MB-31): 4 changed parts (deck1, deck2, g10_bay, lid); Sonnet helper uploading
-Blockers: none
-Next step: helper result, then post new total and changed prices to MB-31
+Blockers: Chris: SendCutSend is signed out in Chrome (signin-needed raised)
+Next step: once signed in, re-run the cart helper (4 parts) and post to MB-31
 
 Last result: run y CLEAN; relay lengths to pcb and MB-48
 
