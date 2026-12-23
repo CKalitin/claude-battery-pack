@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: LED first article (PCB-37) awaiting Chris; cable vendor choice waits on PCBWay
-Blockers: PCBWay: cable price (PCB-30); NextPCB: flex release (PCB-34); [NextPCB sponsor contact]: sponsorship reply. NextPCB cables complete: USD 484.86 (1 set), 956.52 (2)
+Blockers: Chrome down (host reboot needed, ops) blocks posting the PCB-37 approval on NextPCB; PCBWay cable price (PCB-30); flex release (PCB-34)
 Next step: C05 push-on current rating (Panduit DNF18 has none; TE 108-2043 blocked 403), then C05 quote to the vendors with Chris OK; cable prices to Chris on PCB-30 when PCBWay and C16 arrive (NextPCB coupon expires about 31 Dec)
 
 Last result: cables rev AA (22 Dec): main-battery run y routes, piggyback deleted, C10 and AC_SENSE crimped in one DNF10 on pin 30; independent review 0 blockers, 2 majors fixed; checks 16/16; C10-C14 HOME BUILD; buy list CAD 212 posted on MB-44, cleared to order
