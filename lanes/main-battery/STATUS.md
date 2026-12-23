@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: none running
+Current task: MB-49 closed (A); SCS cart (MB-31) is from 7 Dec, 22 DXF changes since: needs a rebuild
 Blockers: none
-Next step: wait for pcb cut lengths; MB-49 Chris picks A; then SCS order (MB-31)
+Next step: rebuild the SCS cart from versions/v17-option-d/scs_dxf (ops asked about usage first)
 
 Last result: run y CLEAN; relay lengths to pcb and MB-48
 
@@ -22,4 +22,3 @@ Last result: run y CLEAN; relay lengths to pcb and MB-48
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
-Idle-ok: waiting on pcb cut lengths and Chris (MB-49)
