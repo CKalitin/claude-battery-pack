@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-49 closed (A); SCS cart (MB-31) is from 7 Dec, 22 DXF changes since: needs a rebuild
+Current task: SCS cart update (MB-31): 4 changed parts (deck1, deck2, g10_bay, lid); Sonnet helper uploading
 Blockers: none
-Next step: rebuild the SCS cart from versions/v17-option-d/scs_dxf (ops asked about usage first)
+Next step: helper result, then post new total and changed prices to MB-31
 
 Last result: run y CLEAN; relay lengths to pcb and MB-48
 
