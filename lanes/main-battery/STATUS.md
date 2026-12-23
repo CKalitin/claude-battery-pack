@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: SCS cart update (MB-31), Sonnet helper uploading 4 parts
+Current task: none running
 Blockers: none
-Next step: once signed in, re-run the cart helper (4 parts) and post to MB-31
+Next step: Chris deletes 17 old Nov lines and pays (MB-31)
 
-Last result: run y CLEAN; relay lengths to pcb and MB-48
+Last result: SCS cart rebuilt, 21 v17 lines $1,835.90 live (MB-31)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
@@ -22,3 +22,4 @@ Last result: run y CLEAN; relay lengths to pcb and MB-48
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
+Idle-ok: waiting on Chris to pay MB-31
