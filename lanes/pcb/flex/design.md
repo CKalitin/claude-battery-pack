@@ -183,3 +183,17 @@ The flex (in production) is drawn for 36.7 mm cells + 0.254 mm insulators, pitch
 - **Limit: fit as is if the 8 bare cells total ≥ 290.7 mm.** Below that, move the busbars' M3 tap holes to the flex pattern (x ±110.86, ±73.91, 0 about T3); no flex change, no added part.
 - The tail has 2.6 mm slack; T3 to J201 must stay within it, so the end that is fixed matters (main-battery).
 - Open: Chris's clamped-stack measurement, then recheck against the new tap positions before the busbars are ordered.
+
+### First real cells (2026-12-24, Chris's caliper photos, unclamped, film on, table in docs/cells.md)
+Sum 291.4 mm, so it passes the 290.7 total by 0.7 mm. **The total alone is not enough: the taps sit 2 and 3 cells from T3, so the order of the cells matters** (`stack_check.py`; two tap models agree within 0.1 mm):
+
+| Order, rear to front or reversed | Largest T2/T4 offset | Largest T1/T5 offset | Extra shrink per cell before 0.72 / 1.06 mm |
+|---|---|---|---|
+| C00 to C07 as numbered | 0.70 mm | 1.05 mm | none left |
+| The two thinnest (C00, C02) at the two ends, best order | 0.50 mm | 0.75 mm | about 0.10 mm |
+| Worst order | 0.80 mm | 1.15 mm | over by about 0.04 mm |
+
+- The end cells don't count towards any tap offset, so the thinnest belong there. No added part.
+- Pairing the cells by resistance (docs/cells.md step 4) comes first; this only chooses between orders that pass it.
+- 0.72 / 1.06 mm is what was accepted before, not a break point. Tail: T3 moves 0.75 to 1.45 mm with one end fixed, inside the 2.6 mm slack.
+- ⚠️ Open: caliper reading with the jaws closed, clamped length. Recheck with `stack_check.py`.
