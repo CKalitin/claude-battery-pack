@@ -145,16 +145,15 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 **Tools:** ruler, sharp knife, clean gloves
 
 1. Put bar A1 in front of you with the tiny hole's edge toward you **and the cut end to your left**. That hole is 5 mm from this edge and 67 mm from the cut end. <!-- src: bus_A.dxf hole at 67.05 / 5.0 -->
-2. Cut a 21 mm strip. Stick it over the edge toward you, from 57 to 78 mm from the cut end: 3 mm covers the edge itself, the rest lies on the top face. <!-- src: flex overlap 57.7 to 75.7 mm, geometry check 2026-12-24 -->
-3. The strip now covers the tiny hole. Cut out a round of at least 9 mm centred on it and lift it off. The sense ring is 7.6 mm across and must sit on bare copper. <!-- src: flex ring Ø7.6, geometry; pcb layout guidelines -->
-4. Leave nothing on the underside. That face lies on the cell terminals.
-5. Cover the cut end the same way: over the end edge and at most 6 mm onto the top. The nut's washer starts 6.5 mm from the end. <!-- src: bus_A.dxf round hole at 12.5 mm, washer OD 12 -->
-6. Bar A2: tiny hole toward you, **cut end to your right**, then the same strips. A1 and A2 lie with opposite faces up in the pack, so tape on the wrong face would end up on the cell terminals.
-7. On bar B, tape only the edge near its tiny hole, from 57 to 78 mm from the end, and cut out the same round. <!-- src: flex over bus_B at 58 to 76 mm; hole at 67.4 from either end -->
+2. Cut a 21 mm strip. Put its middle on the edge toward you, from 57 to 78 mm from the cut end, and fold it over: 3 mm covers the edge itself, and about 4.7 mm lies on **each** face. Both A bars are then the same, whichever face ends up on top. <!-- src: flex overlap 57.7 to 75.7 mm, geometry check 2026-12-24 -->
+3. The strip now reaches the tiny hole on both faces. On **each** face cut out a round of at least 9 mm centred on it and lift it off. The sense ring is 7.6 mm across and must sit on bare copper. <!-- src: flex ring Ø7.6, geometry; pcb layout guidelines -->
+4. Tape nowhere else. The strip's corners end about 2 mm short of the cell discs, so don't let it creep further onto the face. <!-- calc 24 Dec: disc dia 18 (tower17 TERM_D, model value) at 49.1 and 85.7 mm from the cut end; tape corner 57 mm, 4.7 mm in: 11.1 - 9 = 2.1 mm --> ⚠️ (the disc size is the model's; look at it on the real cells)
+5. Bar A2: exactly the same.
+6. On bar B, tape only the edge near its tiny hole, from 57 to 78 mm from the end, and cut out the same round. <!-- src: flex over bus_B at 58 to 76 mm; hole at 67.4 from either end -->
 
 ![Bar A with both strips, the bare round at the sense hole, and the washer areas](fig/09-bar-tape.png)
 
-**Check:** nothing sticky inside the 9 mm round, on the underside, or within 6 mm of any stud hole's centre.
+**Check:** nothing sticky inside the 9 mm round on either face, or where a cell disc or a nut's washer will sit.
 **If it's wrong:** peel, wipe with isopropyl, start again.
 
 ### 9.6 End plates: eight captive nuts
@@ -398,7 +397,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 - [J5] ×1 Hex bolt M10 x 25, 16 mm head (McMaster)
 - 5-minute epoxy (local store)
 
-**Right way round for all three bars:** compare hole by hole with the plate below. A wrong way round usually leaves a hole covered, **but not on the in-bar:** flipped over, both its holes still line up, and it then bypasses the main fuse. Its long straight edge must be flush with the plate's front edge; flipped, it sticks out about 8 mm.
+**Right way round for all three bars:** compare hole by hole with the plate below. A wrong way round usually leaves a hole covered, **but not on the in-bar:** flipped over, both its holes still line up, and it then bypasses the main fuse. Its long straight edge faces the front of the pack, and the small ear at its strip-side end points toward the contactor's place but clears it. Flipped, the ear lies under the contactor, which then can't sit down flat. <!-- src: bay17 24 Dec; bp/flip2.py: flipped bar overlaps the contactor's barrier by 25 mm2 -->
 
 **Tools:** toothpick, card for mixing, masking tape, isopropyl, two blocks about 40 mm high, caliper
 
@@ -410,7 +409,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 |---|---|---|
 | − rail | rear | M8 × 25 at 69.5 / 20 mm, called node B |
 | + rail | middle to front, tab toward the converter side | M10 × 25 at 161 / 32 mm |
-| In-bar | front, across the plate | M6 × 20 at 293 / 69 mm, the Z-strap's foot |
+| In-bar | front, across the plate | M6 × 20 at 296.5 / 70 mm, the Z-strap's foot |
 <!-- src: g10_bay DXF and bay17, 2026-12-24 -->
 
 4. Push each bolt up through its pocket and the copper. The head sits in the pocket and presses on the copper, not on the plate.

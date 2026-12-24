@@ -1,0 +1,2 @@
+pdf:  /home/claude/.cache/fetch-pdf/2237cfb8cfc352aa.pdf
+text: /home/claude/.cache/fetch-pdf/2237cfb8cfc352aa.txt (1030 words, 4 pages)

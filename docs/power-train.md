@@ -299,3 +299,29 @@ The rear had 18 mm to the fan, which is too little for a right-angle C13 (~30 mm
 - The charger relay closes only after the GV14 is closed (D39).
 
 Source: Vishay Draloric "AC.. Series, Cemented Wirewound Resistors", doc 28730 rev 13-Jan-14 (pp. 1, 2, 6) ✓. Figures: `docs/img/precharge/`.
+
+## Heat in the main fuse path over time (24 Dec 2026, model)
+
+**Answer: the narrowed copper is fine. The fuse (about 8 W) and the contactor (about 13 W) make the heat, not the bars: the in-bar itself makes 0.4 W at 175 A.** Going from 18.7 to 15.5 mm costs under 1 K. Scripts: `cad/analysis/heat_path/`.
+
+**How long each current can last.** The shunt reads the net pack current, so the inverter counts inside the 175 A. The firmware opens after 114 s at 215 A, 56 s at 250 A, 30 s at 300 A. Today it still caps at 157 A with no burst, because the charge state is passed as unknown.
+
+Temperatures in °C at the end of a full discharge (71 min at 175 A). Bay air: 38 °C in a 25 °C room, 53 °C in a 40 °C room (8 K box rise and 5 K local ⚠️ assumed).
+
+| Piece | 175 A, room 25 / 40 | then 300 A for 30 s, room 25 / 40 | 215 A steady, room 25 (firmware prevents it) | Limit |
+|---|---|---|---|---|
+| Fuse, top | 87 / 103 | 111 / 128 | 117 | none published ⚠️ |
+| Strap, 15 mm | 87 / 103 | 107 / 124 | 115 | heat-shrink 125, so Kapton |
+| In-bar, 15.5 mm | 86 / 102 | 92 / 108 | 110 | G10 glass transition 130 to 140 |
+| GV14 stud A1 | 87 / 103 | 93 / 109 | 111 | 85 K rise, ours 49 K |
+| 5191 block | 74 / 90 | 88 / 105 | 97 | none published ⚠️ |
+| SB175 | 65 / 81 | 74 / 89 | 73 | 105 |
+| Cells | 45 / 61 | 46 / 61 | 51 | EVE 65; firmware opens at 60 |
+
+- 250 A for 56 s from hot: strap 104, in-bar 93. Fan failed, 175 A, 25 °C room: strap 108, in-bar 110.
+- **Candidates for more copper, 175 A, room 25:** strap 18 mm wide 85 °C, strap doubled 83 °C, against 87 °C. Not worth the 2 mm gap across the fuse.
+- **Fuse derating:** no Eaton or Blue Sea temperature curve found. Littelfuse's CF8, the same style, allows 0.8 × rating at 23 °C (200 A). Littelfuse's 250 A MEGA allows 175 A at 65 °C and 158 A at 85 °C. By those, 175 A is fine with the fan running and has no margin with it failed ⚠️.
+- **Traps found:** a burst budget that resets when the contactor closes would let 300 A repeat with 5 s pauses, about 200 °C at the fuse (firmware). C02's red ring sits on the fuse's top nut, and its PVC wire is rated 105 °C (harness). 5-minute epoxy at the foot bolt is rated 93 °C; the hex pocket holds the head if it softens.
+- **What moves the answer:** joint resistance (5 to 30 µΩ each, strap 84 to 98 °C), cooling on the air side (82 to 92), contactor resistance (0.13 to 0.4 mΩ, 81 to 91). All good to all bad: 70 to 113 °C.
+- **To prove on the bench:** thermocouples on the strap's fuse end and on A1 during the 175 A run.
+- Sources: [Blue Sea 5189 with its curve](https://www.bluesea.com/products/5189) ✓, [Littelfuse CF8](https://static.rapidonline.com/pdf/10-3178_v1.pdf) ✓, [Littelfuse MEGA 32 V](https://static6.arrow.com/aropdfconversion/4bf988a6de07e0fc52b65bd4ac67039124e3e126/littelfusedatasheet298mega32vr40.pdf), [GV14](https://assets.rs-online.com/v1678788940/Datasheets/4a0bae0e7fd498f7fa40bdf0da3a02c0.pdf), [5-minute epoxy](https://itwperformancepolymers.com/wp-content/uploads/5-Minute-Epoxy-TDS-v3-.pdf).

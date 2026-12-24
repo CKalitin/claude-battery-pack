@@ -70,6 +70,7 @@ part("g10_floor", "insulators", "insulator", "G10 floor (.125)", "Flat G10 floor
 part("g10_spacers", "insulators", "insulator", "Mylar cell insulators (.010, x9)", "Mylar sheets between and outside the cells.")
 part("mylar_cap", "insulators", "insulator", "Cell-top Mylar sheet (.010)", "One flat Mylar sheet over the cell tops (D53).")
 part("flex_strip", "insulators", "insulator", "Kapton strip on the rear plate", "Film behind the flex riser on the rear plate (MB-16).")
+part("g10_key", "insulators", "insulator", "G10 key beside the main fuse block (.125)", "Keeps the 5191 fuse block from turning and stands between it and the fused copper.")
 part("g10_bay", "insulators", "insulator", "G10 bay plate (.125)", "Carries the power-bay copper on 5 nylon standoffs; hex pockets hold the bolt heads.")
 
 part(["bus_A", "bus_B", "bus_C"], "busbars", "current", "Series busbar (Cu .125)", None)
@@ -354,6 +355,7 @@ REAL = {
     "strap_main": (CU_BARE, "docs/enclosure.md: copper bare (SCS Cu .125)", False),
     "deck": (G10_NAT, "docs/enclosure.md: G10 natural (hex approximate)", False),
     "g10_floor": (G10_NAT, "docs/enclosure.md: G10 natural (hex approximate)", False),
+    "g10_key": (G10_NAT, "docs/enclosure.md: G10 natural (hex approximate)", False),
     "g10_bay": (G10_NAT, "docs/enclosure.md: G10 natural (hex approximate)", False),
     "g10_spacers": (MYLAR, "Mylar .010 (SCS), clear film", True),
     "mylar_cap": (MYLAR, "Mylar .010 (SCS), clear film", True),
