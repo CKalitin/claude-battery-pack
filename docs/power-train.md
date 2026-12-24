@@ -353,3 +353,33 @@ Temperatures in °C at the end of a full discharge (71 min at 175 A). Bay air: 3
 | 300 A 30 s, 174 A 58 s: more than the budget allows | 140 / 144 °C | 157 / 161 °C |
 
 With every joint bad, the first repeated pattern reaches 141 / 147 °C in a 25 °C room. The fuse's own ageing under repeated 120 % pulses isn't covered: no maker data.
+
+### How fast the burst's heat leaves, and the budget rule (24 Dec 2026, asked by firmware and ops)
+
+**Keep today's rule: the budget changes by (I² − 175²) × time, up and down.** It holds the rms current at 175 A, so repeats can't pile up heat. A rule that recovers at the metal's own cooling rate would allow more, not less. Scripts: `recover.py`, `recover2.py`. Model, not measured.
+
+A 300 A, 30 s burst adds 23 K at the fuse's top, 20 K at the strap and 39 K inside the fuse (room 25 °C; 1 to 2 K more at 40 °C). Seconds until only a part of that is left above the steady 175 A temperature, room 25 °C:
+
+| Load after the burst | Fuse top: 50 / 25 / 10 % | Strap: 50 / 25 / 10 % |
+|---|---|---|
+| 0 A | 21 / 34 / 44 | 25 / 38 / 49 |
+| 40 A | 22 / 35 / 46 | 26 / 40 / 51 |
+| 100 A | 26 / 44 / 58 | 31 / 49 / 63 |
+| 175 A | 67 / 170 / 420 | 84 / 195 / 542 |
+
+The burst's own share, against the same load without a burst, fades about equally at every load. Fuse top: 41 s and 200 s, about half each (error 2 % of the rise). Strap: 95 s (92 %) and 680 s (13 %), error 3 %. One time constant is off by 6 %: 105 s fuse top, 135 s strap.
+
+One hour of repeated bursts, fan running, room 40 °C:
+
+| Budget rule and pattern | Starts after | Peak, fuse top / strap |
+|---|---|---|
+| Steady 175 A, no bursts | full discharge | 110 / 109 °C |
+| Today's, 300 A 30 s and 0 A 58 s | full discharge (not possible: the pack is empty) | 132 / 128 °C |
+| Today's, same | 30 min at 175 A | **128 / 124 °C** |
+| Today's, 100 A between, at half budget | 30 min at 175 A | 122 / 118 °C |
+| Today's plus a 300 s decay, 0 A between | 30 min at 175 A | 134 / 130 °C |
+| Decay only, 60 s, a new burst as soon as a tenth of the budget is back | full discharge | 176 / 173 °C |
+
+- **Accepted short peak: 130 °C at the fuse's top and the strap** ⚠️ ours. The lowest limit known beside them is the G10's glass transition, 130 °C. It fits the temperature run: 100 °C steady plus 24 K is 124 °C. The fuse and the 5191 plastic have no published limit (MB-59).
+- It isn't met with bad joints (145 / 139 °C in a 25 °C room; the temperature run finds those), nor from a steady 175 A without airflow in a 40 °C room (about 145 °C).
+- C02's ring sits on the fuse's top nut: its wire must be rated above 130 °C, not 105.
