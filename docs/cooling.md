@@ -59,11 +59,11 @@ From the vector data of MEAN WELL's derating curve (NTS-400P-SPEC 2026-03-26, pa
 - **What the model can't say:** how much of the 18 CFM reaches the inverter's DC end (it faces the charger and the inverter, and 61 of the inverter's 100 mm width); recirculation with no front exhaust. ⚠️ Bench test at 400 W.
 - **Losing options** (all in MB-13): 50 × 15 (10.8 CFM), 60 × 15 (14.7 CFM, moves the flex connector), 120 × 15 (28.7 CFM, case 14 mm longer), 80 × 25 (does not fit), 80 off-centre.
 
-## Fan fed from the pack instead of the inverter (24 Dec 2026, asked by ops; proposal, not in the design)
+## Fan fed from the pack instead of the inverter (24 Dec 2026, asked by ops; in review with pcb and firmware, not in the design)
 
 **Why:** the inverter's CN100 stops the fan in its power saving mode, so a DC-only load probably gets no airflow. At 175 A in a 25 °C room that is 112 °C at the hottest joint against 87 °C with the fan (docs/power-train.md).
 
-**Proposal:** the fan across the contactor's coil. Its red lead, with two 1N4007 diodes in series, goes into the red solder sleeve of C04's coil splice, its black lead into the black sleeve. It runs whenever the contactor is closed.
+**Proposal:** the fan across the contactor's coil. Its red lead, with a 1 A inline fuse (ops: a shorted fan must not blow F201, which would open the contactor under load) and two 1N4007 diodes in series, goes into the red solder sleeve of C04's coil splice, its black lead into the black sleeve. It runs whenever the contactor is closed.
 
 | Check | Result |
 |---|---|
@@ -74,6 +74,6 @@ From the vector data of MEAN WELL's derating curve (NTS-400P-SPEC 2026-03-26, pa
 | Sleeve | CWT-9002 takes 1250 to 3500 CMA; 22 AWG twice plus the fan's 26 AWG is about 1540 |
 | Draw | 0.17 A typical, 0.26 A max, about 2.2 W, only while the contactor is closed; the coil holds at 0.23 A |
 
-**Alternatives, not chosen:** a ring and fuse holder on the 2151 (more parts, a joint on the live bar); a thermal switch at the strap (one more part, whose failure is silent; saves only the 2.2 W).
+**Alternatives, not chosen:** a tap behind the contactor with its own fuse (probably blocks precharge: 0.17 to 0.26 A through R911, 10 Ω, is 1.7 to 2.6 V, and `pack_core.c` wants LOAD+ within 1.0 V in 600 ms ⚠️ firmware to confirm; also two more rings on the power studs); a spare board output (none found); a thermal switch at the strap (one more part, whose failure is silent; saves only the 2.2 W).
 
-**Open:** ⚠️ the fan's leads (300 ± 10 mm) probably need about 100 mm more, which the diode piece can give, route not drawn; ⚠️ the fan is then spliced to the bay and no longer unplugs; ⚠️ 26 AWG behind a 5 A slow fuse; ⚠️ an open coil could look healthy to the board's coil sense, because the fan also pulls that line up; ⚠️ a failed fan is still silent, so 175 A must stay survivable without airflow.
+**Open:** ⚠️ the fan's leads (300 ± 10 mm) probably need about 100 mm more, which the diode piece can give, route not drawn; ⚠️ the fan is then spliced to the bay and no longer unplugs; ⚠️ release time with a diode shorted; ⚠️ an open coil could look healthy to the board's coil sense, because the fan also pulls that line up; ⚠️ a failed fan is still silent, so 175 A must stay survivable without airflow.
