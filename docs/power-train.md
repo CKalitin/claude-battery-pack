@@ -398,6 +398,20 @@ The first pack release caps the continuous current at 140 A, with at most 157 A 
 - The single burst starts at the end of the discharge, not an hour later, so it reads 1 °C below steady.
 - The bursts add 1 °C. **The budget must count against 140 A.** Counted against 175 A, 157 A never uses any budget and runs non-stop.
 
+### Before any release allows 300 A bursts (24 Dec 2026, asked by ops)
+
+Rule (ops): the budget's reference current is the approved continuous limit, not 175 A, and the peak stays under the 100 °C stop in a 40 °C room. Hottest metal part at the end of one 300 A, 30 s burst after a full discharge (`cad/analysis/heat_path/burst300.py`, calculated, nominal joints):
+
+| Current before | 25 °C, fan | 25 °C, no airflow | 40 °C, fan | 40 °C, no airflow |
+|---|---|---|---|---|
+| 20 A | 56 °C | 56 °C | 72 °C | 72 °C |
+| 100 A | 74 °C | 80 °C | 90 °C | 96 °C |
+| 140 A | 91 °C | 103 °C | 107 °C | 120 °C |
+| 175 A | 111 °C | 130 °C | 128 °C | 147 °C |
+| Highest current that keeps the peak at 100 °C | 157 A | 135 A | 124 A | 107 A |
+
+**A 140 A reference doesn't meet the rule at 40 °C.** One burst needs about 107 A without airflow or 124 A with it; repeated bursts and bad joints need less. Size it from the temperature run's measurements.
+
 ### One limit that holds without airflow (24 Dec 2026, asked by ops)
 
 **Recommended: 140 A continuous until the temperature run, then the highest step that passed, 175 A at most** (question to Chris: MB-60). Script: `limit.py`. Limits used: 100 °C on fuse top, strap, in-bar, GV14 stud and SB175, 85 °C on the 5191's plastic ⚠️ (all ours), 60 °C on a cell.
