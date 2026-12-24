@@ -1,4 +1,4 @@
-Current task: website control: close, open and clear a fault over Wi-Fi (Chris, 2026-12-24)
-Blockers: none
-Next step: fresh independent review of website control, fold findings, then post new dashboard screenshots on FW-3; bench list in README §0 after
-Last result: website control built (160 new host checks, 85 mutants killed, 3 builds pass); NOT yet independently reviewed, never run on hardware
+Current task: website control review 2 re-check running (helper); dashboard round 2 is up on FW-6 for Chris (2026-12-24)
+Blockers: Chris says on FW-6 whether to build dashboard round 2 (Chris told)
+Next step: fix anything the re-check finds, commit website control; then record all four cell pairs and five sensors in the history, which the dashboard needs
+Last result: round 2 sketches fit six screen sizes with no overflow or script errors; zero labelled, current follows the real busbars

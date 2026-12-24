@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard ideas</title>
+<meta name="claude:search" content="Sketch sheet of design ideas for a battery pack dashboard that uses as little ink as possible. Working sketches on white paper: a line drawing of the pack with live values, time series, dot and line plots. Pick a state or time range and drag across the charts to read values.">
+<style>
+:root{color-scheme:light;--ink:#161616;--mid:#6b6b6b;--faint:#c9c9c9;--red:#c8102e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 80px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin:0 0 16px}
+h2{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+p{margin:0 0 12px;max-width:64ch}section{margin-top:72px}.note{color:var(--mid);font-size:15px}
+svg{display:block;width:100%;overflow:visible;touch-action:pan-y}text{font-size:13px;fill:var(--ink)}.m{fill:var(--mid)}.h{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.r{fill:var(--red)}
+.pick{display:flex;flex-wrap:wrap;gap:4px 20px;margin:4px 0 12px}.pick button{font:inherit;font-size:16px;min-height:44px;padding:0;border:0;background:none;color:var(--mid);cursor:pointer}
+.pick button[aria-pressed=true]{color:var(--ink);font-weight:600}.pick button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.say{font-size:clamp(24px,4.6vw,38px);line-height:1.2;letter-spacing:-.01em;margin:0 0 4px;max-width:16ch}
+#first{margin:0;display:grid;gap:0 32px}@media(orientation:landscape){#first{grid-template-columns:auto auto;justify-content:center;align-items:center}#first svg{width:auto}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:72px 56px;margin-top:72px}.two section{margin:0}
+li{margin-bottom:8px;max-width:64ch}ul{padding-left:1.1em;margin:0}
+</style></head><body><main>
+<section id="first"><div><div class="say" id="say"></div><div class="pick" id="st"></div></div><svg id="pack"></svg></section>
+<section><h1>Round two</h1>
+<p>Rule for this round: beautiful first, but you can always find zero. The screen above is the whole first page of the real dashboard, sized to fit your display. Everything else is a scroll away. The data is made up; the pack is the real CAD.</p>
+<ul><li><b>The copper is the current.</b> No drawn-on line: the real busbars turn red as current rises, and the dots follow the metal through all eight cells, the fuse, the contactor, the output and the shunt.</li>
+<li><b>Volts on the cells.</b> Two cells in parallel share one voltage, so each pair is one block with its number and its voltage.</li></ul></section>
+
+<section><h2>One sheet of time</h2>
+<p>Power and current now stand on zero, and the grey area is energy. Voltage and temperature would go flat on a zero scale, so they keep their own range, and the cut at the foot of the scale says so. Drag across: each value appears where the line is crossed.</p>
+<div class="pick" id="rg"></div><div class="pick" id="cm"></div><svg id="time"></svg></section>
+
+<div class="two">
+<section><h2>Are the cells balanced?</h2>
+<p>This replaces the box plot. Zero is the average of the four pairs. The dot is where each pair is now, and the line is everywhere it has been in the last 24 hours. Healthy means all four dots close to zero.</p><svg id="grp"></svg></section>
+<section><h2>Sag against current</h2>
+<p>Both zero lines are now drawn and labelled. The slope is the pack's resistance: if it steepens over the months, the pack is ageing.</p><svg id="iv"></svg></section>
+<section><h2>Two weeks as a landscape</h2>
+<p>The text is out of the picture. Drag up and down to pick a day; it turns red and is described above.</p><div id="ridt" style="min-height:1.5em"></div><svg id="rid"></svg></section>
+<section><h2>Energy by the hour</h2>
+<p>This replaces the numbers that plotted themselves: plain bars standing on zero, with the grid cut out of the bars in white. Above is energy out, below is charging.</p><svg id="hrs"></svg></section>
+</div>
+<section><h2>New: when will it be empty?</h2>
+<p>The one question everyone asks a battery. Charge so far, then two futures: carry on at the present load, or at the average of the last 24 hours. The clock times are where they reach zero.</p><svg id="run"></svg></section>
+</main>
+<script>{
+"use strict";
+const PACK=/*PACK*/;
+const $=i=>document.getElementById(i),W=e=>e.clientWidth,f=(v,n=0)=>v.toFixed(n).replace("-","\u2212");
+const tx=(x,y,s,a="",c="")=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${c}" ${a}>${s}</text>`,END='text-anchor="end"',MID='text-anchor="middle"';
+const ln=(x1,y1,x2,y2,c="var(--ink)",w=1)=>`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="${w}"/>`;
+const poly=(p,c="var(--ink)",w=1.3)=>`<polyline points="${p.map(q=>q[0].toFixed(1)+","+q[1].toFixed(1)).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const size=(e,h)=>{e.setAttribute("height",h);e.setAttribute("viewBox",`0 0 ${W(e)} ${h}`)};
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647-.5;
+/* made-up day, one point a minute, ending 18:30 */
+const N=1441,T0=18.5*60-1440,D=[],EV=[[420,"load on"],[555,""],[690,"charging"],[905,"full stop"],[1010,"load on"]].map(([m])=>m);
+{let t=22;const cur=m=>m>=420&&m<555?16+3*Math.sin(m/9)+rnd()*3:m>=690&&m<905?-19.6*Math.min(1,(907-m)/30)+rnd()*.3:m>=1090&&m<=1110?22.4+rnd()*.5:m>=1010?(m%47<9?39:7)+rnd()*2:.3,A=[...Array(N)].map((_,k)=>cur((T0+k+1440)%1440));let soc=.62+A.reduce((s,i)=>s+i,0)/60/210;for(let k=0;k<N;k++){const m=(T0+k+1440)%1440,i=A[k];
+soc-=i/60/210;t+=(22+Math.abs(i)*.18-t)/90;const o=3.262+soc*.07,c=[0,-.0021,.0032,-.0011].map((d,g)=>o+d-i*.00042*(1+g*.06)+rnd()*.0006);
+D.push({m,i,c,soc,o:o*4,v:c.reduce((a,b)=>a+b),T:[.2,.7,-.1,.5,0].map((d,g)=>t+d+[0,.2,.5,.3,.1][g]*(t-22)*.4+rnd()*.08)});D[k].p=D[k].v*i}}
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(Math.round(m)%60).padStart(2,"0");
+const pick=(id,o,cur,cb)=>{$(id).innerHTML=o.map(([k,l])=>`<button type="button" id="${id}-${k}" aria-pressed="${k===cur}">${l}</button>`).join("");for(const [k] of o)$(id+"-"+k).onclick=()=>{for(const b of $(id).children)b.setAttribute("aria-pressed",b.id===id+"-"+k);cb(k)}};
+const nudge=(a,g)=>{a.sort((p,q)=>p.y-q.y);for(let k=1;k<a.length;k++)a[k].y=Math.max(a[k].y,a[k-1].y+g);return a};
+/* 1 the pack */
+const ST={out:{i:22.4,soc:62,s:"62% full. 296 W out, about 5 h 50 min left.",ct:"closed",ch:"off",inv:"on"},chg:{i:-19.6,soc:71,s:"71% full. Charging at 262 W, about 3 h 5 min to go.",ct:"closed",ch:"on",inv:"on"},off:{i:0,soc:62,s:"62% full. Switched off.",ct:"open",ch:"off",inv:"off"},hot:{i:22.4,soc:62,s:"56 \u00b0C above cell 6. The pack stops at 60.",ct:"closed",ch:"off",inv:"on",hot:1}};
+let st="out";const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const round=(a,r)=>{let d=`M${a[0][0].toFixed(1)} ${a[0][1].toFixed(1)}`;for(let k=1;k<a.length-1;k++){const [p,q,n]=[a[k-1],a[k],a[k+1]],l=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])||1,t=(u,m)=>{const z=Math.min(r,m/2)/m;return[(q[0]+(u[0]-q[0])*z).toFixed(1),(q[1]+(u[1]-q[1])*z).toFixed(1)]};d+=`L${t(p,l(p,q))}Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${t(n,l(n,q))}`}const e=a[a.length-1];return d+`L${e[0].toFixed(1)} ${e[1].toFixed(1)}`};
+function pack(){const q=ST[st];$("say").textContent=q.s;$("say").style.color=q.hot?"var(--red)":"";const e=$("pack"),land=innerWidth>innerHeight,GW=PACK.box[2]-PACK.box[0]+104,GH=PACK.box[3]-PACK.box[1]+74,availW=land?document.querySelector("main").clientWidth-40-182:document.querySelector("main").clientWidth-40,availH=innerHeight-(land?32:$("st").parentElement.offsetHeight+28),s=Math.min(1.7,availW/GW,Math.max(.5,availH/GH)),fs=s<.7?11:13,w=land?GW*s:availW,h=GH*s;
+e.setAttribute("width",w);e.style.width=w+"px";e.setAttribute("height",h);e.setAttribute("viewBox",`0 0 ${w} ${h}`);
+const X=x=>(w-GW*s)/2+(x-PACK.box[0]+62)*s,Y=y=>(y-PACK.box[1]+34)*s,P=PACK.pts,I=Math.abs(q.i),R=[];
+const T=(x,y,t,a="",c="")=>tx(x,y,t,a+` style="font-size:${fs}px"`,c),tint=I?`rgba(200,16,46,${(.10+.55*Math.min(1,I/60)).toFixed(2)})`:"#fff";
+const g=(l,ok=()=>1)=>`<g transform="translate(${X(0).toFixed(1)} ${Y(0).toFixed(1)}) scale(${s.toFixed(3)})">${PACK.parts.filter(o=>o.l===l&&ok(o)).map(o=>`<path d="${o.f}" fill="#fff" stroke="#161616" stroke-width="${(1/s).toFixed(2)}" stroke-linejoin="round"/>${o.c?`<path d="${o.f}" fill="${tint}"/>`:""}<path d="${o.e}" fill="none" stroke="#b5b5b5" stroke-width="${(.8/s).toFixed(2)}"/>`).join("")}</g>`;
+const gap=13*Math.max(.7,s),flow=k=>{if(!I)return;const d=round(P[k].map(([x,y])=>[X(x),Y(y)]),7*s);R.push(`<path d="${d}" fill="none" stroke="var(--red)" stroke-width=".8"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="${(3.6*Math.max(.75,Math.min(1.2,s))).toFixed(1)}" stroke-linecap="round" stroke-dasharray="0 ${gap.toFixed(1)}">${calm?"":`<animate attributeName="stroke-dashoffset" from="${q.i>0?gap.toFixed(1):0}" to="${q.i>0?0:gap.toFixed(1)}" dur="${(18/I).toFixed(2)}s" repeatCount="indefinite"/>`}</path>`)};
+const over=/contactor|sb175/;R.push(g("cells"));flow("cells");R.push(g("bay",o=>!over.test(o.n)));["down","ret","out","up"].forEach(flow);R.push(g("bay",o=>over.test(o.n)),g("top"),g("front"));
+const inl=s>=.86,vf=inl?Math.min(20,13.4*s):Math.min(12,16*s);[3.306,3.304,3.309,3.305].forEach((v,k)=>{const [x,y]=P.face[k];R.push(`<g transform="matrix(1 .419 0 1 ${X(x).toFixed(1)} ${Y(y).toFixed(1)})"><text ${MID} class="h" style="font-size:${vf}px">${v.toFixed(3)}${inl?" V":""}</text>${inl?"":`<text y="${fs+2}" ${MID} class="h m" style="font-size:${fs}px">V</text>`}<text y="${(-vf*1.5).toFixed(1)}" ${MID} class="h m" style="font-size:${fs}px">${k+1}</text></g>`)});
+const tt=D[N-1].T.map((t,k)=>q.hot&&k===3?56.2:t),off=[[-6,-5,END],[-4,-8,MID],[-7,12,END],[8,-3,""],[8,9,""]];P.ntc.forEach(([x,y],k)=>{const hot=q.hot&&k===3;R.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="${hot?5:2.4}" fill="${hot?"var(--red)":"var(--ink)"}"/>`,T(X(x)+off[k][0],Y(y)+off[k][1],tt[k].toFixed(1)+"\u00b0",off[k][2],"h"+(hot?" r":"")))});
+const lab=(k,dx,dy,a,l1,l2)=>{const x=X(P[k][0])+dx,y=Y(P[k][1])+dy;R.push(T(x,y,l1,a,"h"),T(x,y+fs+2,l2,a,"h m"))};
+lab("shunt",-6,2,END,I?f(I,1)+" A":"0 A","shunt");lab("contactor",8,0,"",q.ct,"contactor");lab("sb175",-6,0,END,q.ct==="closed"?"13.22 V":"0 V","output");lab("inverter",8,4,"",q.inv,s<1?"inverter":"inverter, commanded");lab("charger",-6,4,END,q.ch,"charger");lab("board",-4,-fs-8,MID,"31.2\u00b0","board");
+const lit=q.ct==="open"?0:q.soc/100*34;for(const [x,y,k] of PACK.led)R.push(`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${((k<lit?1.9:.8)*Math.max(.6,Math.min(1.2,s))).toFixed(2)}" fill="${k<lit?"#161616":"#bbb"}"/>`);
+{const x=X(P.led[0]),y=Y(P.led[1])+fs+14;R.push(T(x,y,q.ct==="open"?"asleep":q.soc+"%",MID,"h"),T(x,y+fs+2,"front LEDs",MID,"h m"))}e.innerHTML=R.join("")}
+/* 2 time */
+{const l=D[N-1],G=[3.306,3.304,3.309,3.305],dv=(13.224-l.v)/4;for(const d of D){d.v+=dv*4;d.o+=dv*4;d.c=d.c.map(c=>c+dv)}l.i=22.4;l.v=13.224;l.p=296;l.c=G;l.soc=.62}   // "now" is the same everywhere
+let rg=1440,cur=null,cm="v";const NAMES={420:"load on",555:"load off",690:"charging",905:"unplugged",1010:"load on"};
+const ROWS=()=>[["Charge","%",d=>[d.soc*100],0,56,1],["Power","W",d=>[d.p],0,120,1],["Current","A",d=>[d.i],1,84,1],["Voltage","V",d=>[d.v],2,80],cm==="v"?["Cell pairs","V",d=>d.c,3,110]:["Cell pairs, from their average","mV",d=>d.c.map(c=>(c-d.v/4)*1e3),1,110,1],["Temperature","\u00b0C",d=>d.T,1,90]];
+function time(){const e=$("time"),w=W(e),L=50,Rr=w-62,a=D.slice(-rg-1),n1=a.length-1,x=k=>L+k/n1*(Rr-L),O=[],BG=[],TOPS=[];let y=26;const at=cur==null?n1:Math.max(0,Math.min(n1,Math.round((cur-L)/(Rr-L)*n1))),left=x(at)>w*.6;
+for(const [n,u,fn,dp,h,z] of ROWS()){const y0=y,S=a.map(fn),all=S.flat(),lo=Math.min(...all),hi=Math.max(...all),b0=z?Math.min(0,lo):lo,b1=z?Math.max(0,hi):hi,yy=v=>y0+h-(v-b0)/(b1-b0||1)*h,m=S[0].length;
+O.push(tx(0,y-11,`${n}, ${u}`,'style="font-weight:600"'));
+if(z){O.push(ln(L-8,yy(hi),L-8,yy(lo)));if(m===1)O.push(`<path d="M${x(0).toFixed(1)} ${yy(0).toFixed(1)}L${S.map((v,k)=>x(k).toFixed(1)+" "+yy(v[0]).toFixed(1)).join("L")}L${x(n1).toFixed(1)} ${yy(0).toFixed(1)}Z" fill="#ececec"/>`);O.push(ln(L-8,yy(0),Rr,yy(0),"#8a8a8a",.8))}else O.push(ln(L-8,y,L-8,y+h-9),ln(L-12,y+h-5,L-4,y+h-9),ln(L-12,y+h-1,L-4,y+h-5));
+const ax=[{y:yy(hi)+5,t:f(hi,dp)},{y:yy(lo)+4,t:f(lo,dp)}];if(z&&!(lo===0||hi===0))ax.push({y:yy(0)+4,t:"0",o:1});const zs=z?yy(0)+4:null;for(const l of ax)if(l.o||zs==null||Math.abs(l.y-zs)>12)O.push(tx(L-13,l.y,l.t,END,l.o?"":"m"));
+for(let g=0;g<m;g++)O.push(poly(S.map((v,k)=>[x(k),yy(v[g])]),m>1?["#161616","#7a7a7a","#a9a9a9","#4a4a4a","#c4c4c4"][g]:"var(--ink)",m>1?1:1.3));
+const v=S[at];TOPS.push(()=>{if(m===1){const Y=yy(v[0]);O.push(`<circle cx="${x(at)}" cy="${Y}" r="3.2" fill="var(--red)"/>`,cur==null?tx(x(at)+8,Y+5,f(v[0],dp),'style="font-weight:600"'):tx(x(at)+(left?-9:9),Math.max(y0+4,Y-8),f(v[0],dp)+" "+u,(left?END:"")+' style="font-weight:600;font-size:15px"',"h"));return}
+const l=v.map(q=>Math.abs(q)<.05?0:q).map((q,g)=>({y:yy(q),q,g,p:yy(q)}));nudge(l,14);const over=(l[0].y+l[l.length-1].y)/2-l.reduce((s,o)=>s+o.p,0)/l.length;for(const o of l){o.y-=over;const dx=cur==null?8:left?-18:18;if(cur!=null)O.push(ln(x(at),o.p,x(at)+dx*.8,o.y,"var(--mid)",.7));O.push(`<circle cx="${x(at)}" cy="${o.p}" r="2" fill="var(--red)"/>`,tx(x(at)+dx,o.y+4,`<tspan style="font-weight:600">${o.g+1}</tspan> ${f(o.q,dp)}`,left&&cur!=null?END:"","h"))}});
+y+=h+44}
+const by=y-26;let last=-99;O.push(ln(x(0),by,x(n1),by),ln(x(0),by,x(0),by+5),tx(x(0),by+20,hm(a[0].m)));
+a.forEach((d,k)=>{if(k&&NAMES[d.m]&&d.m!==a[k-1].m&&x(k)-x(0)>44&&x(k)<Rr-46){BG.push(ln(x(k),8,x(k),by,"#e2e2e2",.8));if(x(k)-last>58&&(cur==null||Math.abs(x(k)-x(at))>52)){last=x(k);O.push(ln(x(k),by,x(k),by+5),tx(x(k),by+20,hm(d.m),MID),tx(x(k),by+36,NAMES[d.m],MID,"m"))}}});O.push(ln(Rr,by,Rr,by+5));
+if(cur==null)O.push(tx(Rr,by+20,"now",MID));else O.push(ln(x(at),8,x(at),by,"var(--red)",.8),`<rect x="${x(at)-26}" y="${by+6}" width="52" height="18" fill="#fff"/>`,tx(x(at),by+20,hm(a[at].m),MID+' style="font-weight:600"',"r"));TOPS.forEach(z=>z());size(e,by+42);e.innerHTML=BG.join("")+O.join("")}
+$("time").addEventListener("pointermove",v=>{cur=v.clientX-$("time").getBoundingClientRect().left;time()});$("time").addEventListener("pointerdown",v=>{cur=v.clientX-$("time").getBoundingClientRect().left;time()});$("time").addEventListener("pointerleave",()=>{cur=null;time()});
+/* balance */
+function grp(){const e=$("grp"),w=W(e),L=30,Rr=w-58,rh=44,h=30+4*rh;size(e,h+34);const dv=D.map(d=>d.c.map(c=>(c-d.v/4)*1e3)),lo=Math.min(...dv.flat()),hi=Math.max(...dv.flat()),x=v=>L+(v-lo)/(hi-lo)*(Rr-L),O=[ln(x(0),14,x(0),h,"#8a8a8a",.8),tx(x(0),h+16,"0",MID),tx(x(0),h+31,"average",MID,"m"),tx(x(lo),h+16,f(lo,1)+" mV","","m"),tx(x(hi),h+16,"+"+f(hi,1)+" mV",END,"m")],now=dv.slice(-10).reduce((a,b)=>a.map((q,k)=>q+b[k]/10),[0,0,0,0]);
+for(let g=0;g<4;g++){const y=38+g*rh,s=dv.map(d=>d[g]),a=Math.min(...s),b=Math.max(...s);O.push(tx(0,y+5,g+1,'style="font-size:18px;font-weight:600"'),ln(x(a),y,x(b),y,"#8a8a8a",1.2),`<circle cx="${x(now[g])}" cy="${y}" r="5"/>`,tx(w,y+5,(now[g]>0?"+":"")+f(now[g],1),END+' style="font-weight:600;font-size:15px"'));if(!g)O.push(tx(x(now[g]),y-12,"now",MID,"h m"),tx(x(b)+6,y+4,"24 h range","","h m"))}O.push(tx(w,14,"mV",END,"m"));e.innerHTML=O.join("")}
+/* hours */
+function hrs(){const e=$("hrs"),w=W(e),h=230,L=44;size(e,h+44);const H=Array(24).fill(0);D.slice(1).forEach(d=>H[Math.floor(d.m/60)]+=d.p/60);const hi=Math.max(...H),lo=Math.min(...H),y=v=>8+(hi-v)/(hi-lo)*(h-16),bw=(w-L)/24,O=[];H.forEach((v,k)=>{if(Math.abs(v)>1)O.push(`<rect x="${(L+k*bw+bw*.18).toFixed(1)}" y="${y(Math.max(v,0)).toFixed(1)}" width="${(bw*.64).toFixed(1)}" height="${Math.abs(y(v)-y(0)).toFixed(1)}" fill="${v>0?"#4a4a4a":"#a9a9a9"}"/>`)});
+for(const v of [200,100,-100,-200])if(v<hi&&v>lo)O.push(ln(L,y(v),w,y(v),"#fff",1.2),tx(L-8,y(v)+4,f(v),END,"m"));O.push(ln(L,y(0),w,y(0),"#161616",.8),tx(L-8,y(0)+4,"0",END),tx(0,h+32,"Wh","","m"));for(const k of [0,6,12,18,23])O.push(tx(L+(k+.5)*bw,h+32,String(k).padStart(2,"0"),MID,"m"));
+const im=H.indexOf(hi),il=H.indexOf(lo);O.push(tx(L+(im+.5)*bw,y(hi)-5,f(hi),MID+' style="font-weight:600"'),tx(L+(il+.5)*bw,y(lo)+15,f(lo),MID+' style="font-weight:600"'));e.innerHTML=O.join("")}
+/* sag */
+function iv(){const e=$("iv"),w=W(e),h=260,L=50;size(e,h+44);const a=D.filter((d,k)=>k%5===0&&k>200),I=a.map(d=>d.i),V=a.map(d=>(d.v-d.o)*1e3),x0=Math.min(...I),x1=Math.max(...I),v0=Math.min(...V),v1=Math.max(...V),x=v=>L+(v-x0)/(x1-x0)*(w-L-14),y=v=>8+(v1-v)/(v1-v0)*(h-16),O=[];
+const mi=I.reduce((p,q)=>p+q)/I.length,mv=V.reduce((p,q)=>p+q)/V.length,b=I.reduce((s,q,k)=>s+(q-mi)*(V[k]-mv),0)/I.reduce((s,q)=>s+(q-mi)**2,0);
+O.push(ln(L-12,y(0),w,y(0),"#8a8a8a",.8),ln(x(0),0,x(0),h+11,"#8a8a8a",.8));a.forEach((d,k)=>O.push(ln(L-12,y(V[k]),L-5,y(V[k]),"#1616164d",.8),ln(x(d.i),h+4,x(d.i),h+11,"#1616164d",.8)));
+O.push(ln(x(x0),y(mv+b*(x0-mi)),x(x1),y(mv+b*(x1-mi)),"var(--red)",1));a.forEach((d,k)=>O.push(`<circle cx="${x(d.i).toFixed(1)}" cy="${y(V[k]).toFixed(1)}" r="1.7" fill="#161616" fill-opacity=".6"/>`));
+O.push(tx(x(x1),y(0)+30,f(-b,1)+" m\u03a9",END+' style="font-size:20px;font-weight:600"'),tx(x(x1),y(0)-8,"discharging",END,"m"),tx(x(0)-6,h-6,"charging",END,"m"));
+for(const v of [v1,0,-20,-40,-60,v0])if(v===0||v===v0||v===v1||(v>v0+9))O.push(tx(L-17,y(v)+4,f(v),END,v===0?"":"m"));O.push(tx(L-17,h+26,"mV",END,"m"));for(const v of [x0,0,10,20,30,x1])if(v<x1-6||v===x1)O.push(tx(x(v),h+26,f(v)+(v===x1?" A":""),v===x1?END:MID,v===0?"":"m"));e.innerHTML=O.join("")}
+/* runway */
+function run(){const e=$("run"),w=W(e),h=230,L=44;size(e,h+(w<560?80:44));const now=D[N-1],avg=D.slice(-1440).filter(d=>d.p>0).reduce((s,d)=>s+d.i,0)/1440,cur=D.slice(-10).reduce((s,d)=>s+d.i,0)/10,ta=now.soc*210/avg*60,tc=now.soc*210/cur*60,t0=-1440,t1=Math.max(ta,tc)*1.04,x=t=>L+(t-t0)/(t1-t0)*(w-L-8),y=v=>10+(1-v)*(h-20),O=[ln(L,y(0),w,y(0),"#8a8a8a",.8),tx(L-8,y(0)+4,"0",END),tx(L-8,y(1)+4,"100%",END,"m")];
+O.push(poly(D.filter((d,k)=>k%6===0||k===N-1).map((d,k,A)=>[x(k===A.length-1?0:t0+k*6),y(d.soc)]),"var(--ink)",1.6));const day=t=>{const m=T0+1440+t,n=Math.floor(m/1440);return hm(m%1440)+(n===0?"":n===1?" tomorrow":" in "+n+" days")};
+for(const [t,c,n] of [[tc,"var(--red)","at this load"],[ta,"var(--mid)","at the day's average"]]){O.push(`<line x1="${x(0)}" y1="${y(now.soc)}" x2="${x(t)}" y2="${y(0)}" stroke="${c}" stroke-width="1.3" stroke-dasharray="1 5" stroke-linecap="round"/>`,`<circle cx="${x(t)}" cy="${y(0)}" r="3.5" fill="${c}"/>`);const far=t===Math.max(ta,tc),a=far?END:MID,dy=far&&w<560?38:0;O.push(tx(x(t),y(0)+20+dy,day(t),a+' style="font-weight:600"'),tx(x(t),y(0)+36+dy,n,a,"m"))}
+O.push(`<circle cx="${x(0)}" cy="${y(now.soc)}" r="3.5" fill="var(--ink)"/>`,tx(x(0)+9,y(now.soc)-6,f(now.soc*100)+"% now",""+' style="font-weight:600"',"h"),tx(L,y(0)+20,"24 h ago","","m"));e.innerHTML=O.join("")}
+/* 6 days */
+const DAYS=[...Array(14)].map((_,d)=>[...Array(145)].map((_,k)=>{const h=k/6,b=(c,w,a)=>a*Math.exp(-(((h-c)/w)**2)),r=Math.sin(d*2.3)*.8;return (d%7>4?b(11+r,2.6,250)+b(16,1.4,170):b(8+r*.6,.9,290)+b(19.5+r,1.5,360))+(d===9?b(2.2,.7,520):0)+Math.abs(rnd())*26*(h>6.5&&h<23?1:.2)}));
+let day=9;function rid(){const e=$("rid"),w=W(e),L=48,g=16,h=70+13*g;size(e,h+24);const x=k=>L+k/144*(w-L-4),O=[],nm=n=>n===13?"today":`${11+n} Dec`;let red="";DAYS.forEach((d,n)=>{const b=68+n*g,p=d.map((v,k)=>[x(k),b-v/9]);O.push(`<polygon points="${x(0)},${b+1} ${p.map(q=>q.map(z=>z.toFixed(1)).join(",")).join(" ")} ${x(144)},${b+1}" fill="#fff"/>`,poly(p,n===day?"var(--red)":"var(--ink)",n===day?1.8:1),tx(L-8,b+4,n===13||n===0||n===day?nm(n):"",END+' style="font-size:12px"',n===day?"r":"m"))});
+const d=DAYS[day],mx=Math.max(...d),k=d.indexOf(mx);$("ridt").innerHTML=`<b>${nm(day)[0].toUpperCase()+nm(day).slice(1)}</b>: ${(d.reduce((a,b)=>a+b)/6/1000).toFixed(1)} kWh, peak ${f(mx)} W at ${hm(k*10)}`;O.push(tx(x(0),h+18,"00:00","","m"),tx(x(72),h+18,"12:00",MID,"m"),tx(x(144),h+18,"24:00",END,"m"));e.innerHTML=O.join("")}
+{const go=v=>{const n=Math.max(0,Math.min(13,Math.round((v.clientY-$("rid").getBoundingClientRect().top-62)/16)));if(n!==day){day=n;rid()}};$("rid").addEventListener("pointermove",go);$("rid").addEventListener("pointerdown",go)}
+pick("st",[["out","Running a load"],["chg","Charging"],["off","Off"],["hot","Hot cell"]],st,k=>{st=k;pack()});
+pick("cm",[["v","Cell pairs in volts"],["d","in mV from average"]],cm,k=>{cm=k;time()});
+pick("rg",[[10,"10 min"],[60,"1 h"],[360,"6 h"],[1440,"24 h"]],rg,k=>{rg=k;cur=null;time()});
+const all=()=>{pack();time();grp();hrs();iv();rid();run()};let lw=0;const ro=new ResizeObserver(()=>{const n=document.body.clientWidth;if(n!==lw){lw=n;all()}});ro.observe(document.body);addEventListener("resize",pack);
+}</script></body></html>

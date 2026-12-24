@@ -1,4 +1,5 @@
 #include "pc_webctl.h"
+#include <stdio.h>
 #include <string.h>
 wc_cls_t wc_class(pc_state_t s) {
     switch (s) {
@@ -46,11 +47,13 @@ const char *wc_ref_name(wc_ref_t r) {
     case WC_R_CHANGED: return "the pack's state changed or the lid button was pressed, look again";
     case WC_R_LATE: return "the pack did not get to it in time, so nothing was done";
     case WC_R_BAD: return "request not understood";
+    case WC_R_HELD: return "the lid button is being pressed";
+    case WC_R_ACTIVE: return "the contactor must be open first";
     case WC_R_COUNT: break;
     }
     return "?";
 }
-st_code_t wc_fault(const wc_view_t *v) { return v->cls == WC_S_FAULT ? v->core_fault : v->st_latched ? v->st_fault : E_NONE; }
+void wc_seen(const wc_view_t *v, char out[WC_SEEN_LEN]) { snprintf(out, WC_SEEN_LEN, "%s-%s", v->cls == WC_S_FAULT ? st_code_name(v->core_fault) : "none", v->st_latched ? st_code_name(v->st_fault) : "none"); }
 bool wc_requal(bool ok, const int mv[4]) { for (int i = 0; i < 4; i++) if (mv[i] < WC_REQUAL_MV) return false; return ok; }
 wc_ref_t wc_check(const wc_view_t *v, wc_cmd_t c) {
     if (c != WC_CLOSE && c != WC_OPEN && c != WC_CLEAR) return WC_R_BAD;
@@ -59,8 +62,9 @@ wc_ref_t wc_check(const wc_view_t *v, wc_cmd_t c) {
     if (v->job) return WC_R_JOB;
     if (c == WC_OPEN) return v->cls == WC_S_CLOSED || v->cls == WC_S_CLOSING ? WC_OK : WC_R_NOT_CLOSED;
     const bool faulted = v->cls == WC_S_FAULT || v->st_latched;
-    if (c == WC_CLOSE) return faulted ? WC_R_FAULT : v->cls != WC_S_READY ? WC_R_NOT_READY : v->ota_unverified ? WC_R_UNVERIFIED : !v->close_ok ? WC_R_SELFTEST : WC_OK;
+    if (c == WC_CLOSE) return v->btn_down ? WC_R_HELD : faulted ? WC_R_FAULT : v->cls != WC_S_READY ? WC_R_NOT_READY : v->ota_unverified ? WC_R_UNVERIFIED : !v->close_ok ? WC_R_SELFTEST : WC_OK;
     if (!faulted) return WC_R_NO_FAULT;
+    if (v->cls != WC_S_READY && v->cls != WC_S_FAULT) return WC_R_ACTIVE;   /* a self-test latch while the contactor is still in use */
     if (v->core_fault == E_X2 || v->st_fault == E_X2) return WC_R_X2;
     if ((v->core_fault == E_BQ || v->st_fault == E_BQ) && v->min_cell_mv < WC_REQUAL_MV) return WC_R_CELLS;
     return WC_OK;
@@ -68,7 +72,7 @@ wc_ref_t wc_check(const wc_view_t *v, wc_cmd_t c) {
 
 void wc_update(wc_view_t *v, wc_view_t n, bool btn) {
     const bool same = v->cls == n.cls && v->core_fault == n.core_fault && v->st_fault == n.st_fault && v->st_latched == n.st_latched && v->ota_busy == n.ota_busy
-                      && v->ota_unverified == n.ota_unverified && v->off_pending == n.off_pending && v->job == n.job && v->jobs == n.jobs;
+                      && v->ota_unverified == n.ota_unverified && v->off_pending == n.off_pending && v->job == n.job && v->btn_down == n.btn_down && v->jobs == n.jobs;
     n.epoch = v->epoch + (same && !btn ? 0u : 1u); *v = n;
 }
 static void finish(wc_t *w, bool ok, const char *why) { w->phase = WC_DONE; w->ok = ok; w->why = why; }
@@ -96,8 +100,8 @@ static wc_ref_t fresh(const wc_t *w, uint32_t now) { return !w->have || (uint32_
 wc_ref_t wc_arm(wc_t *w, wc_cmd_t c, const char *seen, uint64_t rnd, uint32_t now) {
     wc_ref_t r = fresh(w, now); if (r != WC_OK) return r;
     if ((r = wc_check(&w->v, c)) != WC_OK) return r;
-    const char *must = c == WC_CLOSE ? "READY" : c == WC_CLEAR ? st_code_name(wc_fault(&w->v)) : NULL;
-    if (must && (!seen || strcmp(seen, must) != 0)) return WC_R_SEEN;
+    char must[WC_SEEN_LEN] = "READY"; if (c == WC_CLEAR) wc_seen(&w->v, must);
+    if (c != WC_OPEN && (!seen || strcmp(seen, must) != 0)) return WC_R_SEEN;
     w->armed = c; w->code = rnd; w->arm_ms = now; w->arm_epoch = w->v.epoch; return WC_OK;
 }
 wc_ref_t wc_confirm(wc_t *w, wc_cmd_t c, uint64_t code, uint32_t now) {

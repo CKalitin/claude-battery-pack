@@ -1,7 +1,7 @@
 /* core/pc_webctl.c (spec/web-control.md): rules, one-time codes, timing, replays, and web requests into the real core. */
 #include <stdio.h>
 #include <string.h>
-#include "../core/pc_webctl.h"
+#include "../core/pc_ctl.h"
 static int n, f;
 #define T(c, m) do { n++; if (!(c)) { f++; printf("FAIL %s (%s:%d)\n", m, __FILE__, __LINE__); } } while (0)
 #define K 0x0123456789abcdefULL
@@ -39,8 +39,12 @@ static void rules(void) {
     }
     v = ready(); T(wc_check(&v, WC_NONE) == WC_R_BAD && wc_check(&v, (wc_cmd_t)9) == WC_R_BAD, "unknown command");
     for (int r = 0; r < WC_R_COUNT; r++) { const char *s = wc_ref_name((wc_ref_t)r); T(s[0] != '?' && !strchr(s, '"') && !strchr(s, '\\'), "every reason named, safe inside JSON"); }
-    v = faulted(E_PRE); v.st_latched = true; v.st_fault = E_SPI; T(wc_fault(&v) == E_PRE, "shown fault: the core's first");
-    v = latched(E_SPI); T(wc_fault(&v) == E_SPI, "then the self-test latch"); v = ready(); T(wc_fault(&v) == E_NONE, "none");
+    v = faulted(E_PRE); v.st_latched = true; v.st_fault = E_SPI; { char s[WC_SEEN_LEN]; wc_seen(&v, s); T(!strcmp(s, "E_PRE-E_SPI"), "both latches named, the core's first"); }
+    { char s[WC_SEEN_LEN]; v = latched(E_SPI); wc_seen(&v, s); T(!strcmp(s, "none-E_SPI"), "the self-test latch alone"); v = faulted(E_PRE); wc_seen(&v, s); T(!strcmp(s, "E_PRE-none"), "the core's alone"); v = ready(); wc_seen(&v, s); T(!strcmp(s, "none-none"), "none");
+      size_t mx = 0; for (int i = 0; i < E_COUNT; i++) if (strlen(st_code_name((st_code_t)i)) > mx) mx = strlen(st_code_name((st_code_t)i));
+      T(2 * mx + 2 <= WC_SEEN_LEN, "two of the longest codes fit"); }
+    v = closed(); v.st_latched = true; v.st_fault = E_SPI; T(wc_check(&v, WC_CLEAR) == WC_R_ACTIVE, "closed with a new latch: no clear until it is open"); v.cls = WC_S_CLOSING; T(wc_check(&v, WC_CLEAR) == WC_R_ACTIVE, "nor while closing"); v.cls = WC_S_OPENING; T(wc_check(&v, WC_CLEAR) == WC_R_ACTIVE, "nor while opening");
+    v = ready(); v.btn_down = true; T(wc_check(&v, WC_CLOSE) == WC_R_HELD, "lid button pressed: no close"); v = closed(); v.btn_down = true; T(wc_check(&v, WC_OPEN) == WC_OK, "lid button pressed: open still allowed");
     const wc_cls_t cl[] = {WC_S_READY, WC_S_CLOSING, WC_S_CLOSING, WC_S_CLOSING, WC_S_CLOSING, WC_S_CLOSED, WC_S_OPENING, WC_S_OPENING, WC_S_FAULT}; bool ok = true;
     for (int s = PC_READY; s <= PC_FAULT; s++) ok &= wc_class((pc_state_t)s) == cl[s];
     T(ok && wc_class((pc_state_t)99) == WC_S_FAULT, "every core state has its class; unknown = fault");
@@ -59,9 +63,9 @@ static void counter(void) {
     const wc_view_t b = ready(); wc_view_t v; memset(&v, 0, sizeof v); wc_update(&v, b, false); const uint32_t e = v.epoch;
     wc_update(&v, b, false); T(v.epoch == e, "nothing changed: the counter stands");
     wc_update(&v, b, true); T(v.epoch == e + 1, "a lid-button event moves it");
-    wc_view_t x[9]; for (int i = 0; i < 9; i++) x[i] = b;
-    x[0].cls = WC_S_CLOSED; x[1].core_fault = E_PRE; x[2].st_fault = E_SPI; x[3].st_latched = true; x[4].ota_busy = true; x[5].ota_unverified = true; x[6].off_pending = true; x[7].job = true; x[8].jobs = 1;
-    for (int i = 0; i < 9; i++) { wc_view_t q = v; wc_update(&q, x[i], false); const uint32_t e1 = q.epoch; wc_update(&q, b, false); T(e1 == v.epoch + 1 && q.epoch == v.epoch + 2, "each state field moves it, there and back"); }
+    wc_view_t x[10]; for (int i = 0; i < 10; i++) x[i] = b;
+    x[0].cls = WC_S_CLOSED; x[1].core_fault = E_PRE; x[2].st_fault = E_SPI; x[3].st_latched = true; x[4].ota_busy = true; x[5].ota_unverified = true; x[6].off_pending = true; x[7].job = true; x[8].jobs = 1; x[9].btn_down = true;
+    for (int i = 0; i < 10; i++) { wc_view_t q = v; wc_update(&q, x[i], false); const uint32_t e1 = q.epoch; wc_update(&q, b, false); T(e1 == v.epoch + 1 && q.epoch == v.epoch + 2, "each state field moves it, there and back"); }
     wc_view_t y = b; y.min_cell_mv = 3100; y.close_ok = false; wc_view_t q = v; wc_update(&q, y, false); T(q.epoch == v.epoch && q.min_cell_mv == 3100 && !q.close_ok, "cell voltage is passed on but is not a state change");
 }
 static void codes(void) {
@@ -71,8 +75,10 @@ static void codes(void) {
     T(wc_arm(&w, WC_CLOSE, "CLOSED", K, 1000) == WC_R_SEEN && wc_arm(&w, WC_CLOSE, NULL, K, 1000) == WC_R_SEEN && w.armed == WC_NONE, "close: the page must have shown READY");
     T(wc_arm(&w, WC_OPEN, "READY", K, 1000) == WC_R_NOT_CLOSED && w.armed == WC_NONE, "arm meets the rules too");
     T(wc_arm(&w, WC_CLOSE, "READY", K, 1000 + WC_VIEW_MS) == WC_R_BUSY && wc_arm(&w, WC_CLOSE, "READY", K, 1000 + WC_VIEW_MS - 1) == WC_OK, "a view 500 ms old is too old");
-    wc_view_t p = faulted(E_PRE); w = armed(&p, WC_CLEAR, "E_PRE", 0); T(w.armed == WC_CLEAR, "clear: the exact fault code");
-    T(wc_arm(&w, WC_CLEAR, "E_SPI", K, 0) == WC_R_SEEN, "clear: another code is refused");
+    wc_view_t p = faulted(E_PRE); w = armed(&p, WC_CLEAR, "E_PRE-none", 0); T(w.armed == WC_CLEAR, "clear: the exact fault codes");
+    T(wc_arm(&w, WC_CLEAR, "E_SPI-none", K, 0) == WC_R_SEEN && wc_arm(&w, WC_CLEAR, "E_PRE", K, 0) == WC_R_SEEN && wc_arm(&w, WC_CLEAR, NULL, K, 0) == WC_R_SEEN, "clear: another code, half of it or none is refused");
+    { wc_view_t b = faulted(E_OC); b.st_latched = true; b.st_fault = E_BOOT; memset(&w, 0, sizeof w); wc_step(&w, &b, 0); T(wc_arm(&w, WC_CLEAR, "E_OC-none", K, 0) == WC_R_SEEN && wc_arm(&w, WC_CLEAR, "E_BOOT-none", K, 0) == WC_R_SEEN && wc_arm(&w, WC_CLEAR, "E_OC-E_BOOT", K, 0) == WC_OK, "two latches: both must be named"); }
+    { wc_view_t a = ready(), b; wc_update(&a, faulted(E_OC), false); w = armed(&a, WC_CLEAR, "E_OC-none", 0); b = a; wc_view_t t = faulted(E_OC); t.st_latched = true; t.st_fault = E_BOOT; wc_update(&b, t, false); wc_step(&w, &b, 10); T(wc_confirm(&w, WC_CLEAR, K, 10) == WC_R_CHANGED, "a second latch after the question kills the code"); }
     wc_view_t cl = closed(); w = armed(&cl, WC_OPEN, "CHARGING", 0); T(w.armed == WC_OPEN, "open: seen is not compared");
     /* confirm */
     T(wc_confirm(&w, WC_OPEN, K + 1, 0) == WC_R_CODE && w.armed == WC_OPEN && w.phase == WC_IDLE, "wrong code: refused, the armed one stays");
@@ -89,6 +95,11 @@ static void codes(void) {
     w = armed(&v, WC_CLOSE, "READY", 0); wc_step(&w, &v, WC_ARM_MS); wc_step(&w, &v, 5); T(wc_confirm(&w, WC_CLOSE, K, 5) == WC_R_CODE, "an old code does not return when the ms counter wraps");
     w = armed(&v, WC_CLOSE, "READY", 0xFFFFFF00u); wc_step(&w, &v, 0x100u); T(wc_confirm(&w, WC_CLOSE, K, 0x100u) == WC_OK && wc_step(&w, &v, 0x10au) == WC_CLOSE, "works across the wrap");
     w = armed(&v, WC_CLOSE, "READY", 0); T(wc_arm(&w, WC_CLOSE, "READY", K + 7, 10) == WC_OK && wc_confirm(&w, WC_CLOSE, K, 10) == WC_R_CODE && wc_confirm(&w, WC_CLOSE, K + 7, 10) == WC_OK, "a new arm replaces the old code");
+    /* lid button held (review 1 m1) */
+    { wc_view_t a = v, d = v; d.btn_down = true; wc_update(&a, d, false); memset(&w, 0, sizeof w); wc_step(&w, &a, 0); T(wc_arm(&w, WC_CLOSE, "READY", K, 0) == WC_R_HELD, "held at arm: refused");
+      w = armed(&v, WC_CLOSE, "READY", 0); w.v.btn_down = true; T(wc_confirm(&w, WC_CLOSE, K, 5) == WC_R_HELD, "held at confirm: refused");
+      w = pending(&v, WC_CLOSE, "READY", 0); wc_view_t h = v; h.btn_down = true; T(wc_step(&w, &h, 10) == WC_NONE && !strcmp(w.why, wc_ref_name(WC_R_HELD)), "held when the tick takes it: refused");
+      w = armed(&v, WC_CLOSE, "READY", 0); wc_update(&a, v, false); wc_step(&w, &a, 10); T(wc_confirm(&w, WC_CLOSE, K, 10) == WC_R_CHANGED, "pressed and let go between the steps: the code is dead"); }
     /* state changes */
     w = armed(&v, WC_CLOSE, "READY", 0); wc_view_t v2 = v; wc_update(&v2, faulted(E_PRE), false); wc_update(&v2, ready(), false); wc_step(&w, &v2, 10);
     T(wc_confirm(&w, WC_CLOSE, K, 10) == WC_R_CHANGED && wc_step(&w, &v2, 20) == WC_NONE, "READY, FAULT, READY again: the code is dead");
@@ -132,15 +143,18 @@ static void merge(void) {
     T(!RQ(WC_CLOSE, BTN_NONE, true, PC_READY, false, false, false).close && !RQ(WC_NONE, BTN_SHORT, true, PC_READY, false, false, false).close, "an auto-off starting in this tick blocks a close on its own");
     T(bad == 0, "requests: button unchanged, web equal to a press, clear moves nothing, button wins");
 }
-/* the loop of main.c in small: view, step, requests, the real core */
-static pc_t core; static wc_view_t view; static wc_t ex; static pc_in_t in; static wc_cmd_t took;
+/* the real 10 ms order (core/pc_ctl.c ctl_tick, as main.c calls it) and the real core */
+static pc_t core; static wc_t ex; static pc_in_t in; static wc_cmd_t took; static pc_out_t out; static ctl_t ct; static st_report_t rep; static const st_hal_t hal0;
+static bool lk(void *c, bool w) { (void)c; (void)w; return true; } static void ul(void *c) { (void)c; }
+static void corefn(void *c, bool cl, bool off, bool web) { (void)c; (void)web; in.close_press = cl; in.off_press = off; out = pc_step(&core, &in); in.x2_low = out.outs & OUT_GV14_EN; }
+static const ctl_io_t IO = {.lock = lk, .unlock = ul, .core = corefn};
 static pc_out_t tick(st_btn_ev_t e) {
-    in.now_ms += 10; wc_view_t nv = ready(); nv.cls = wc_class(core.state); nv.core_fault = core.state == PC_FAULT ? core.fault : E_NONE; wc_update(&view, nv, e != BTN_NONE);
-    took = wc_step(&ex, &view, in.now_ms); const wc_req_t q = wc_requests(took, e, false, core.state, false, false, false); in.close_press = q.close; in.off_press = q.off;
-    const pc_out_t o = pc_step(&core, &in); in.x2_low = o.outs & OUT_GV14_EN; return o;
+    in.now_ms += 10; ctl_in_t ci = {.now_ms = in.now_ms, .ev = e, .sample_ok = true, .cell_mv = {in.cell_mv[0], in.cell_mv[1], in.cell_mv[2], in.cell_mv[3]}};
+    took = ctl_tick(&ct, &ci, &IO).web; return out;
 }
 static void reset(void) {
-    pc_init(&core); memset(&view, 0, sizeof view); memset(&ex, 0, sizeof ex);
+    pc_init(&core); memset(&ex, 0, sizeof ex); memset(&rep, 0, sizeof rep); for (int i = 0; i < ST_COUNT; i++) rep.r[i] = ST_PASS;
+    ct = (ctl_t){.h = &hal0, .r = &rep, .core = &core, .wc = &ex};
     in = (pc_in_t){.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 0, .shunt_ok = true, .cell_dc = {250, 250, 250, 250, 250}, .board_dc = 300, .soc_pct = -1, .selftest_ok = true, .k1101_fitted = false};
     tick(BTN_NONE);
 }
@@ -148,27 +162,27 @@ static bool ask(wc_cmd_t c, const char *seen) { return wc_arm(&ex, c, seen, K, i
 static void with_core(void) {
     const char *why = "";
     reset(); T(ask(WC_CLOSE, "READY"), "core: close asked"); pc_out_t o = tick(BTN_NONE); T(took == WC_CLOSE && core.state == PC_PRE_GATE && o.outs == OUT_Q901 && !(o.outs & OUT_GV14_EN), "web close starts the normal precharge, not the contactor");
-    wc_done(&ex, true, "closing"); wc_poll(&ex, in.now_ms, &why);
+    tick(BTN_NONE); T(wc_poll(&ex, in.now_ms, &why) == WC_ACCEPTED && strstr(why, "precharge started"), "answer: closing");
     for (int i = 0; i < 400 && core.state != PC_CLOSED; i++) { if (core.state == PC_PRE_WAIT) in.load_mv = 8000; if (core.state == PC_PRECHARGE) in.load_mv = 13000; tick(BTN_NONE); }
     T(core.state == PC_CLOSED, "and reaches CLOSED");
     for (int i = 0; i < 3000; i++) tick(BTN_NONE);
     T(core.state == PC_CLOSED, "30 s with no web traffic at all: stays closed (Wi-Fi lost)");
     T(ask(WC_OPEN, "CLOSED"), "core: open asked"); tick(BTN_NONE); T(took == WC_OPEN && core.state == PC_OPENING, "web open opens"); tick(BTN_NONE); T(core.state == PC_READY, "back in READY");
-    wc_done(&ex, true, "opening"); wc_poll(&ex, in.now_ms, &why); for (int i = 0; i < 500; i++) { o = tick(BTN_NONE); if (o.outs) break; }
+    T(wc_poll(&ex, in.now_ms, &why) == WC_ACCEPTED && !strcmp(why, "opening"), "answer: opening"); for (int i = 0; i < 500; i++) { o = tick(BTN_NONE); if (o.outs) break; }
     T(core.state == PC_READY && !o.outs, "and stays open");
-    reset(); in.cell_mv[2] = 2990; T(ask(WC_CLOSE, "READY"), "asked with a low cell"); tick(BTN_NONE); T(core.state == PC_READY && strstr(core.why, "3.00"), "the core's guard refuses, with its reason");
+    reset(); in.cell_mv[2] = 2990; T(ask(WC_CLOSE, "READY"), "asked with a low cell"); tick(BTN_NONE); T(core.state == PC_READY && strstr(core.why, "3.00"), "the core's guard refuses, with its reason"); tick(BTN_NONE); T(wc_poll(&ex, in.now_ms, &why) == WC_REFUSED && strstr(why, "3.00"), "and the website gets that reason");
     in.cell_mv[2] = 3300; for (int i = 0; i < 500; i++) tick(BTN_NONE);
     T(core.state == PC_READY, "and nothing closes later when the cell recovers");
     reset(); in.selftest_ok = false; ask(WC_CLOSE, "READY"); tick(BTN_NONE); T(core.state == PC_READY, "self-test not passed: the core refuses a web close too");
     reset(); T(ask(WC_CLOSE, "READY"), "asked"); tick(BTN_LONG); T(took == WC_NONE && core.state == PC_READY, "any lid-button event in the same tick drops the web close");
-    reset(); core.state = PC_FAULT; core.fault = E_PRE; tick(BTN_NONE); T(!ask(WC_CLOSE, "READY"), "faulted: no close"); T(ask(WC_CLEAR, "E_PRE"), "clear asked"); o = tick(BTN_NONE);
+    reset(); core.state = PC_FAULT; core.fault = E_PRE; tick(BTN_NONE); T(!ask(WC_CLOSE, "READY"), "faulted: no close"); T(ask(WC_CLEAR, "E_PRE-none"), "clear asked"); o = tick(BTN_NONE);
     T(took == WC_CLEAR && core.state == PC_FAULT && !o.outs, "a clear is handed to main.c and moves no output"); T(pc_clear(&core), "cleared"); for (int i = 0; i < 500; i++) { o = tick(BTN_NONE); if (o.outs) break; }
     T(core.state == PC_READY && !o.outs, "a clear never closes by itself");
 }
 static bool held(void *c) { (void)c; return true; }
-static void no_override(void) {   /* main.c close_allowed(): B31 can't be switched on by a held lid button during a web close */
+static void no_override(void) {   /* ctl_close_allowed(): B31 can't be switched on by a held lid button during a web close */
     st_report_t r; memset(&r, 0, sizeof r); for (int i = 0; i < ST_COUNT; i++) r.r[i] = ST_PASS;
     r.r[ST_P1] = r.r[ST_P2] = r.r[ST_P3] = r.r[ST_P4] = ST_NOT_TESTED; st_hal_t h; memset(&h, 0, sizeof h); h.button_held = held;
-    T(st_close_allowed(&h, &r), "with a held button the B31 override would apply"); h.button_held = NULL; T(!st_close_allowed(&h, &r) && !r.override_used, "with the button hidden it does not");
+    T(st_close_allowed(&h, &r), "with a held button the B31 override would apply"); T(!ctl_close_allowed(&h, &r) && !r.override_used, "the shared gate hides the button");
 }
 int main(void) { rules(); text(); counter(); codes(); pend(); merge(); with_core(); no_override(); printf("webctl: %d checks, %d failures\n", n, f); return f != 0; }

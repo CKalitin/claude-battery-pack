@@ -1,0 +1,92 @@
+<style>
+:root{color-scheme:light}
+.demo{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:16px 18px;margin-bottom:20px;font-size:15px;line-height:1.45}
+.demo h1{font-size:18px;font-weight:600;margin-bottom:4px}.demo p{color:var(--dim);max-width:75ch}
+.demo .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.demo .row>b{flex:0 0 92px;font-weight:600;font-size:14px}
+.demo button{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.demo button[aria-pressed=true]{background:var(--text);color:var(--panel);border-color:var(--text)}
+.demo button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.demo #dsay{margin-top:12px;min-height:1.45em;color:var(--text)}
+@media(max-width:600px){.demo .row>b{flex-basis:100%}}
+</style>
+<section class="demo" aria-label="Demo controls">
+  <h1>Demo: this is a pretend pack</h1>
+  <p>The dashboard below is the real page. The pack behind it is simulated in your browser, so nothing here can touch hardware. The website password is <b>demo</b>.</p>
+  <div class="row"><b>Lid button</b><button type="button" data-a="short">Short press</button><button type="button" data-a="long">Hold 3 s (clear fault)</button><button type="button" data-t="held" aria-pressed="false">Keep it held down</button></div>
+  <div class="row"><b>Plugged in</b><button type="button" data-t="load" aria-pressed="false">300 W load</button><button type="button" data-t="ac" aria-pressed="false">Charger</button></div>
+  <div class="row"><b>Cause a fault</b><button type="button" data-a="E_OC">Over-current</button><button type="button" data-a="two">Two faults at once</button><button type="button" data-a="E_BQ">Cell too low</button><button type="button" data-a="E_X2">Coil powered by itself</button></div>
+  <div class="row"><b>Other</b><button type="button" data-t="wifi" aria-pressed="false">Lose Wi-Fi</button><button type="button" data-t="hot" aria-pressed="false">Hot cell</button><button type="button" data-t="idle" aria-pressed="false">About to auto-off</button><button type="button" data-a="reset">Start over</button></div>
+  <div id="dsay" role="status">Try it: type the password under Control, then press Close contactor.</div>
+</section>
+<script>
+{
+"use strict";
+/* A pretend pack for trying the dashboard. It copies the firmware's rules in simple form (fw/spec/web-control.md); it is not the firmware. Precharge is slowed down so it can be seen. */
+const TEXT = {E_OC: "over 300 A for 30 s", E_BOOT: "a boot check failed", E_BQ: "cell group 2 under 2.80 V", E_X2: "the contactor coil is powered with nothing commanding it"};
+const q = s => document.querySelectorAll(".demo " + s), tell = t => { document.getElementById("dsay").textContent = t; };
+let p, epoch = 0;
+const fresh = () => ({t0: Date.now() - 2400e3, last: Date.now(), state: "READY", core: null, self: null, since: 0, soc: .62, low: false, code: null, wrong: 0, lockTill: 0, testTill: 0, inWh: 41230, outWh: 38870, at: 0, sw: {held: false, load: false, ac: false, wifi: false, hot: false, idle: false}});
+p = fresh();
+const now = () => (Date.now() - p.t0) / 1000, isFault = () => !!(p.core || p.self), closed = () => p.state === "CLOSED" || p.state === "CHARGING";
+const go = s => { if (s !== p.state) { p.state = s; p.at = Date.now(); if (!(s === "CHARGING" || s === "CLOSED" && p.was === "CHARGING")) epoch++; p.was = s; } };
+function step() {
+  const dt = Math.min(5, (Date.now() - p.last) / 1000), age = Date.now() - p.at; p.last = Date.now();
+  if (p.state === "PRECHARGE" && age > 2500) go("CLOSING"); else if (p.state === "CLOSING" && age > 1000) go("CLOSED");
+  else if (p.state === "OPENING" && age > 1000) go("READY"); else if (p.state === "BOOT_TEST" && age > 3000) go("READY");
+  if (p.state === "CLOSED" && p.sw.ac && p.soc < 1) go("CHARGING"); else if (p.state === "CHARGING" && !p.sw.ac) go("CLOSED");
+  const i = amps(), w = i * 13.2 * dt / 3600; p.soc = Math.min(1, Math.max(0, p.soc - i * dt / 3600 / 210)); if (w > 0) p.outWh += w; else p.inWh -= w;
+}
+const amps = () => p.state === "CHARGING" ? -19.6 + (p.sw.load ? 22.7 : 0) : p.state === "CLOSED" ? .3 + (p.sw.load ? 22.4 + Math.sin(now() / 5) * .6 : 0) : 0;
+function whyNot(cmd) {   /* null = allowed */
+  if (cmd === "open") return ["PRECHARGE", "CLOSING", "CLOSED", "CHARGING"].includes(p.state) ? null : "the contactor is not closed";
+  if (cmd === "clear") return !isFault() ? "there is no fault to clear" : p.core === "E_X2" || p.self === "E_X2" ? "this fault clears only by switching the pack's power off and on" : p.core === "E_BQ" && p.low ? "a cell is still under 3.00 V, charge it first" : null;
+  if (isFault()) return "a fault is latched"; if (p.sw.held) return "the lid button is being pressed";
+  return p.state === "READY" ? null : p.state === "BOOT_TEST" ? "the self-test is running" : "the contactor is not open and ready";
+}
+function live() {
+  step(); const i = amps(), ocv = 3.25 + p.soc * .09, f = p.core || p.self;
+  const cells = [0, -.002, .003, -.001].map((d, k) => p.low && k === 1 ? 2.79 : ocv - i * .0005 + d), cl = closed(), t = now(), hot = p.sw.hot;
+  const c = {close: !whyNot("close"), open: !whyNot("open"), clear: isFault() && p.core !== "E_X2" && p.self !== "E_X2", why: null};
+  if (!c.close && !c.open && !c.clear) c.why = whyNot("close");
+  return {t, state: f ? "FAULT" : p.state, fault: f ? {code: f, id: null, since: p.since, latched: true, text: TEXT[f]} : null, faults: {core: p.core, selftest: p.self}, soc: p.soc, soc_known: true, v: cells.reduce((a, b) => a + b), i, cells, balancing: [false, false, p.state === "CHARGING", false],
+    temps: {cell: [24.1, 24.6, hot ? 56.2 : 23.9, 24.3, 24.0], board: 31.2, box_air: 27.4}, contactor: cl, charger_relay: p.state === "CHARGING", ac: p.sw.ac, inverter: cl, cell_low_mv: 2950, limit_a: 300,
+    energy: {in_wh: p.inWh, out_wh: p.outWh, cycles: 14.2}, group_res_uohm: [402, 418, 395, 409], group_odd: null, cal: {mask: 0, rejected: false}, imd: {calibrated: true}, control: c,
+    runtime_s: cl && i > 1 ? p.soc * 210 / i * 3600 : null, full_s: p.state === "CHARGING" && i < -1 ? (1 - p.soc) * 210 / -i * 3600 : null, auto_off_s: p.sw.idle ? 240 : null, auto_off_warn: p.sw.idle, warnings: [], selftest: {state: p.state === "BOOT_TEST" ? "running" : p.self ? "fail" : "pass", first: null}};
+}
+function doClose() { go("PRECHARGE"); return "closing: precharge started"; }
+function doOpen() { go("OPENING"); return "opening"; }
+function doClear() { p.core = p.self = null; p.state = ""; go("BOOT_TEST"); return "fault cleared, self-test running"; }
+function fault(core, self) { p.core = core; p.self = self || null; p.since = now(); p.low = core === "E_BQ"; p.state = "READY"; epoch++; }
+const reply = (status, o) => new Response(JSON.stringify(o), {status, headers: {"Content-Type": "application/json"}}), no = (s, why) => reply(s, {ok: false, refused: why});
+window.fetch = async (url, o = {}) => {
+  await new Promise(r => setTimeout(r, 80)); if (p.sw.wifi) throw new TypeError("no Wi-Fi");
+  if (url.startsWith("/api/live")) return reply(200, live());
+  if (url.startsWith("/api/history")) { const t = [], v = [], i = [], n = now(); for (let k = 59; k > 0; k--) { t.push(n - k * 10 - 5); v.push(13.2); i.push(k > 40 ? 0 : k > 14 ? 22 + Math.sin(k) : 0); } return reply(200, {period_s: 10, t, v, i}); }
+  if (Date.now() < p.lockTill) return no(401, "5 wrong passwords: locked for " + Math.ceil((p.lockTill - Date.now()) / 1000) + " s more");
+  if (o.headers["X-BMS-Token"] !== "demo") { if (++p.wrong >= 5) { p.wrong = 0; p.lockTill = Date.now() + 60000; } return no(401, "wrong password (in this demo it is demo; 5 wrong locks it for 60 s)"); }
+  p.wrong = 0; if (url === "/api/ota") return reply(409, {refused: "this is a demo, there is no firmware to update"});
+  step(); const b = Object.fromEntries(new URLSearchParams(o.body)), cmd = b.cmd;
+  if (url.endsWith("arm")) {
+    const why = whyNot(cmd); if (why) return no(409, why);
+    if (cmd !== "open" && b.seen !== (cmd === "clear" ? `${p.core || "none"}-${p.self || "none"}` : p.state)) return no(409, "the pack is not in the state the page showed, look again");
+    const code = [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, "0")).join(""); p.code = {code, cmd, epoch, till: Date.now() + 12000}; return reply(200, {ok: true, code, valid_s: 12});
+  }
+  const c = p.code; p.code = null;
+  if (!c || c.code !== b.code || c.cmd !== cmd || Date.now() > c.till) return no(409, "that confirmation was already used or is too old");
+  if (cmd !== "open" && c.epoch !== epoch) return no(409, "the pack's state changed"); const why = whyNot(cmd); if (why) return no(409, why);
+  return reply(200, {ok: true, note: {close: doClose, open: doOpen, clear: doClear}[cmd]()});
+};
+const ACT = {
+  short() { step(); epoch++; if (isFault()) return "Short press during a fault: the front display would show the fault code. Nothing else happens."; if (!whyNot("open")) { doOpen(); return "Short press: opening the contactor."; } if (p.sw.held) return "The button is already held down. Let go first."; const w = whyNot("close"); if (w) return "Short press: refused, " + w + "."; doClose(); return "Short press: closing, precharge first."; },
+  long() { step(); epoch++; const w = whyNot("clear"); if (w) return "Hold 3 s: refused, " + w + "."; doClear(); return "Hold 3 s: fault cleared, the self-test is running."; },
+  E_OC() { fault("E_OC"); return "Over-current: the contactor opened and the fault is latched. Clear it under Control."; },
+  two() { fault("E_OC", "E_BOOT"); return "Two faults: the page names both, and asks about both before clearing."; },
+  E_BQ() { fault("E_BQ"); return "Cell too low: clearing is refused until the cell is back at 3.00 V. Press Charger to bring it up."; },
+  E_X2() { fault("E_X2"); return "This fault can't be cleared from the website or the button, only by a power cycle. Press Start over for that."; },
+  reset() { p = fresh(); epoch++; q("[data-t]").forEach(b => b.setAttribute("aria-pressed", "false")); return "Fresh pack: contactor open, no faults."; }};
+const TOG = {held: ["The lid button is held down: the website now refuses to close.", "Lid button let go."], load: ["300 W load plugged in. It draws power once the contactor is closed.", "Load unplugged."], ac: ["Charger plugged in. It charges once the contactor is closed.", "Charger unplugged."], wifi: ["Wi-Fi lost: after 3 s the page says its values are old. The contactor stays as it was.", "Wi-Fi is back."], hot: ["One cell at 56 °C: a warning before the pack stops by itself at 60 °C.", "Cell temperature back to normal."], idle: ["Nothing used for almost an hour: the page warns before the pack switches off.", "Auto-off warning gone."]};
+q("[data-a]").forEach(b => b.addEventListener("click", () => tell(ACT[b.dataset.a]())));
+q("[data-t]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.t, on = p.sw[k] = !p.sw[k]; b.setAttribute("aria-pressed", on); if (k === "held") epoch++;
+  let t = TOG[k][on ? 0 : 1]; if (k === "ac" && on && p.low) { p.low = false; t = "Charger plugged in: the low cell is back above 3.00 V in this demo. Now clear the fault."; } tell(t); }));
+}
+</script>

@@ -14,13 +14,14 @@
 #define WC_VIEW_MS  500u     /* a view older than this (main loop busy with a self-test) refuses everything */
 #define WC_REQUAL_MV 3000    /* E_BQ clears only with every cell at or above this (runtime-safety.md §7) */
 #define WC_CODE_LEN 16       /* hex digits */
+#define WC_SEEN_LEN 32       /* room for two fault codes, "-" and the 0 */
 typedef enum { WC_NONE = 0, WC_CLOSE, WC_OPEN, WC_CLEAR } wc_cmd_t;
 typedef enum { WC_S_READY = 0, WC_S_CLOSING, WC_S_CLOSED, WC_S_OPENING, WC_S_FAULT } wc_cls_t;
 typedef enum { WC_OK = 0, WC_R_BUSY, WC_R_OTA, WC_R_OFF, WC_R_JOB, WC_R_UNVERIFIED, WC_R_FAULT, WC_R_NOT_READY, WC_R_SELFTEST, WC_R_NOT_CLOSED, WC_R_NO_FAULT, WC_R_X2, WC_R_CELLS,
-               WC_R_SEEN, WC_R_CODE, WC_R_CHANGED, WC_R_LATE, WC_R_BAD, WC_R_COUNT } wc_ref_t;
+               WC_R_SEEN, WC_R_CODE, WC_R_CHANGED, WC_R_LATE, WC_R_BAD, WC_R_HELD, WC_R_ACTIVE, WC_R_COUNT } wc_ref_t;
 typedef struct {
     wc_cls_t cls; st_code_t core_fault, st_fault; bool st_latched;   /* core_fault: E_NONE unless the core is in FAULT; st_fault: E_NONE unless latched */
-    bool ota_busy, ota_unverified, off_pending, job; uint32_t jobs;  /* jobs: how many self-tests and precharge retries have started */
+    bool ota_busy, ota_unverified, off_pending, job, btn_down; uint32_t jobs;   /* btn_down: the lid button reads pressed, raw or debounced */  /* jobs: how many self-tests and precharge retries have started */
     bool close_ok; int min_cell_mv;                                  /* st_close_allowed without the B31 button override; lowest cell, 0 = no sample. Not counted as state changes */
     uint32_t epoch;                                                  /* the state counter, set by wc_update */
 } wc_view_t;
@@ -38,11 +39,11 @@ wc_cmd_t wc_cmd_parse(const char *s);                                /* "close",
 bool wc_code_parse(const char *s, uint64_t *code);                   /* exactly 16 lower-case hex digits */
 void wc_code_str(uint64_t code, char out[WC_CODE_LEN + 1]);
 const char *wc_ref_name(wc_ref_t r);
-st_code_t wc_fault(const wc_view_t *v);                              /* the fault /api/live shows: the core's first, then the self-test latch */
+void wc_seen(const wc_view_t *v, char out[WC_SEEN_LEN]);             /* both latches as a clear must name them: "<core>-<self-test>", "none" for an empty one, e.g. E_OC-E_BOOT */
 wc_ref_t wc_check(const wc_view_t *v, wc_cmd_t c);                   /* may this command be asked for now? The core's own guard still decides a close */
 bool wc_requal(bool sample_ok, const int cell_mv[4]);                /* E_BQ re-qualified: a good sample and every cell >= 3.00 V */
 /* main task */
-void wc_update(wc_view_t *v, wc_view_t now, bool button_event);      /* every tick, lock or not: moves the state counter on any change or lid-button event */
+void wc_update(wc_view_t *v, wc_view_t now, bool button_event);      /* every tick, lock or not: moves the state counter on any change (a lid-button press edge too) or lid-button event */
 wc_cmd_t wc_step(wc_t *w, const wc_view_t *v, uint32_t now_ms);      /* every tick that gets the lock: publishes the view; returns a command to act on in this tick, or WC_NONE */
 wc_ref_t wc_still(const wc_view_t *v, uint32_t epoch, wc_cmd_t c, uint32_t t_taken, uint32_t now_ms);   /* a taken clear, checked again where it runs */
 void wc_done(wc_t *w, bool ok, const char *why);                     /* result of the taken command; why = a string constant */
