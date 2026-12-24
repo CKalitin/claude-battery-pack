@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: Blender render set; draft job waiting for the graphics card
+Current task: Blender set: 7 of 31 final pictures done, the rest rendering in jobs until 07:40
 Blockers: none
-Next step: look at the drafts, fix, render finals at 2400 px, post to MB-52, MB-53, MB-39
+Next step: fix the views, final renders at 2400 px in 20-minute jobs before 07:40, post to MB-52, MB-53, MB-39
 
-Last result: 24 Dec before 05:00 Vancouver: all six orders released (MB-28, 30, 31, 32, 54, 55); SendCutSend cart 22 lines, USD 1,874.49
+Last result: first seven studio renders of the ordered model finished and looked at (hero, rear, open, harness, top, module, exploded)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

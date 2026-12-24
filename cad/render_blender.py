@@ -8,7 +8,7 @@ A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def opt(k, d):
     return type(d)(A[A.index(k) + 1]) if k in A else d
 SAMPLES, RW = opt("--samples", 96), opt("--w", 2400)
-VIEWS = [a for a in A if not a.startswith("--") and not a.replace(".", "").isdigit()]
+VIEWS = [a for i, a in enumerate(A) if not a.startswith("--") and not (i and A[i - 1] in ("--samples", "--w", "--look", "--nexp", "--threads", "--glow", "--frames"))]
 HERE = os.path.dirname(os.path.abspath(__file__)); STL = os.path.join(HERE, "out_tower17", "stl")
 OUT = os.path.join(HERE, "out_tower17", "img_blender"); os.makedirs(OUT, exist_ok=True)
 S = 0.01                                                    # mm -> scene units
@@ -20,7 +20,10 @@ except Exception as e: print("no OIDN", e)
 sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.02
 sc.cycles.max_bounces = 8; sc.cycles.transparent_max_bounces = 8; sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
 sc.render.threads_mode = "FIXED"; sc.render.threads = opt("--threads", 6)
-sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
+LOOKS = {"agx": ("AgX", "AgX - Medium High Contrast", 0.0), "neutral": ("Khronos PBR Neutral", "None", opt("--nexp", 0.0))}
+LOOK = opt("--look", "neutral")
+def look(k, base=0.0):
+    a, b, e = LOOKS[k]; sc.view_settings.view_transform = a; sc.view_settings.look = b; sc.view_settings.exposure = base + e
 
 # ------------------------------------------------------------------ materials
 MATS = {}
@@ -58,7 +61,7 @@ def mat(name, color, metal=0.0, rough=0.5, coat=0.0, bump=None, bevel=0.25, emit
         nt.links.new(tc.outputs["Object"], ck.inputs["Vector"]); nt.links.new(ck.outputs["Color"], I["Base Color"])
     if nrm: nt.links.new(nrm, I["Normal"])
     MATS[name] = m; return m
-RED = lambda: mat("powder_red", "#A80C12", 0, 0.26, 0.55, (900, 0.06), 0.6)
+RED = lambda: mat("powder_red", "#A80C12", 0, 0.30, 0.18, (900, 0.06), 0.6, spec=0.3)
 GRA = lambda: mat("powder_matte_black", "#1A1B1D", 0.15, 0.62, 0.0, (1100, 0.10), 0.35)      # SCS Matte Black powder, both plates (Chris MB-22 Decision A)
 ALU = lambda: mat("alu_brushed", "#C9CDD2", 1, 0.32, 0, None, 0.35, brushed=(1, 40, 1))
 ALF = lambda: mat("alu_formed", "#D4D7DB", 1, 0.28, 0, None, 0.4, brushed=(1, 30, 30))
@@ -66,7 +69,7 @@ STE = lambda: mat("steel", "#C6C8CC", 1, 0.22, 0, None, 0.15)
 BLKS = lambda: mat("black_screw", "#0E0E10", 0.7, 0.35, 0, None, 0.2)
 BRA = lambda: mat("brass", "#C79B3B", 1, 0.25, 0, None, 0.2)
 COP = lambda: mat("copper", "#C8693A", 1, 0.24, 0, None, 0.3, brushed=(30, 1, 1))
-G10 = lambda: mat("g10", "#C6BC7E", 0, 0.42, 0.15, None, 0.2, weave=150)
+G10 = lambda: mat("g10", "#232528", 0, 0.42, 0.15, None, 0.2, weave=150)      # ordered in black G10
 PET = lambda: mat("pet_blue", "#0F4FA8", 0, 0.28, 0.4, (40, 0.03), 0.9)
 BLK = lambda: mat("black_plastic", "#101012", 0, 0.45, 0, (700, 0.06), 0.4)
 GRY = lambda: mat("grey_plastic", "#6E7177", 0, 0.45, 0, (700, 0.06), 0.5)
@@ -153,9 +156,9 @@ def wires():
             curve(f"{n}#{j}", q, rs, sil(c))
 def pixels():
     """309 lit spots on the diffuser front face (LED 4.6 mm behind it; spot radius is a guess for 3 mm opal acrylic)."""
-    d = json.load(open(os.path.join(HERE, "led_pixels17.json"))); v, f = [], []
+    d = json.load(open(os.path.join(HERE, "led_pixels17.json"))); v, f = [], []; xf = max((OBJ["diffuser_f"].matrix_world @ Vector(c)).x for c in OBJ["diffuser_f"].bound_box) + 0.05 * S
     for y, z in d["px"]:
-        n0 = len(v); v += [((d["x"] + 0.05) * S, (y + 2.9 * math.cos(a)) * S, (z + 2.9 * math.sin(a)) * S) for a in np.linspace(0, 2 * math.pi, 25)[:-1]]; f.append(tuple(range(n0, n0 + 24)))
+        n0 = len(v); v += [(xf, (y + 2.9 * math.cos(a)) * S, (z + 2.9 * math.sin(a)) * S) for a in np.linspace(0, 2 * math.pi, 25)[:-1]]; f.append(tuple(range(n0, n0 + 24)))
     me = bpy.data.meshes.new("diffuser_px"); me.from_pydata(v, [], f); me.update(); o = bpy.data.objects.new("diffuser_px", me); sc.collection.objects.link(o); me.materials.append(LED()); OBJ["diffuser_px"] = o
 def bms_glb():
     f = next((f_ for f_ in (os.path.join(HERE, "bms.glb"), os.path.expanduser("~/.cache/bms/bms.glb")) if os.path.exists(f_)), "")
@@ -189,7 +192,8 @@ def bms_fuses():
         z = BMSZ[1]
         def add(kind, n, loc, m, **k):
             getattr(bpy.ops.mesh, "primitive_" + kind)(location=[v * S for v in loc], **k); o = bpy.context.object; o.name = n; o.data.materials.append(m); OBJ[n] = o; return o
-        g = add("cylinder_add", nm + "_glass", (94.3, yf, z + 4.6), mat("glass", "#E8EDF0", 0, 0.05, 0, None, 0, trans=0.9), radius=2.4 * S, depth=13.0 * S, rotation=(0, math.pi / 2, 0))
+        g = add("cylinder_add", nm + "_glass", (94.3, yf, z + 4.6), mat("glass", "#DDE6EA", 0, 0.05, 0, None, 0, alpha=0.28), radius=2.4 * S, depth=13.0 * S, rotation=(0, math.pi / 2, 0))
+        add("cylinder_add", nm + "_wire", (94.3, yf, z + 4.6), STE(), radius=0.25 * S, depth=13.0 * S, rotation=(0, math.pi / 2, 0))
         for sx in (-1, 1):
             add("cylinder_add", f"{nm}_cap{sx}", (94.3 + sx * 8.2, yf, z + 4.6), STE(), radius=2.6 * S, depth=3.4 * S, rotation=(0, math.pi / 2, 0))
             o = add("cube_add", f"{nm}_clip{sx}", (94.3 + sx * 8.4, yf, z + 3.4), STE(), size=1.0); o.scale = (5.0 * S, 6.2 * S, 6.8 * S)
@@ -215,7 +219,7 @@ def stage():
     nt.links.new(tc.outputs["Generated"], sp.inputs[0]); nt.links.new(sp.outputs["Z"], cr.inputs[0]); e = cr.color_ramp.elements
     e[0].position, e[0].color = 0.0, hexc("#3A3B3F"); e[1].position, e[1].color = 1.0, hexc("#F4F6FA"); m = e.new(0.35); m.color = hexc("#8E9298")
     nt.links.new(cr.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 0.75
-    bg2 = nt.nodes.new("ShaderNodeBackground"); bg2.inputs[0].default_value = hexc(BACK); bg2.inputs[1].default_value = 1.0
+    bg2 = nt.nodes.new("ShaderNodeBackground"); bg2.name = "backdrop"; bg2.inputs[0].default_value = hexc(BACK); bg2.inputs[1].default_value = 1.0
     lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); nt.links.new(bg.outputs[0], mx.inputs[1]); nt.links.new(bg2.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
 DARK = "--dark" in A
 BACK, FLOOR = ("#33363B", "#3B3E44") if DARK else ("#E9EBEE", "#DADDE1")
@@ -230,15 +234,16 @@ def set_scene(zfloor, focal, view, floor=None):
     nt = fm.node_tree                                             # fade the floor into the backdrop: no hard horizon
     if "fade" not in nt.nodes:
         out = nt.nodes["Material Output"]; tc = nt.nodes.new("ShaderNodeTexCoord"); ln = nt.nodes.new("ShaderNodeVectorMath"); ln.operation = "LENGTH"; mr = nt.nodes.new("ShaderNodeMapRange"); mr.name = "fade"
-        mr.interpolation_type = "SMOOTHSTEP"; mr.inputs["From Min"].default_value = 6; mr.inputs["From Max"].default_value = 26; em = nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value = hexc(BACK); mx = nt.nodes.new("ShaderNodeMixShader")
+        mr.interpolation_type = "SMOOTHSTEP"; mr.inputs["From Min"].default_value = 2.6; mr.inputs["From Max"].default_value = 8.5; em = nt.nodes.new("ShaderNodeEmission"); em.name = "fade_em"; em.inputs[0].default_value = hexc(BACK); mx = nt.nodes.new("ShaderNodeMixShader")
         nt.links.new(tc.outputs["Object"], ln.inputs[0]); nt.links.new(ln.outputs["Value"], mr.inputs[0]); nt.links.new(mr.outputs[0], mx.inputs[0]); nt.links.new(nt.nodes["Principled BSDF"].outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
     v = Vector(view).normalized(); rt = v.cross(Vector((0, 0, 1))).normalized(); ft = Vector(focal) * S
     area(ft + v * 5 - rt * 6.5 + Vector((0, 0, 7)), ft, 4.5, 900, "#FFF6EC")                # key
-    area(ft + v * 4 + rt * 8 + Vector((0, 0, 3)), ft, 5.0, 260, "#E6EEFF")                  # fill
+    fl = area(ft + v * 4 + rt * 8 + Vector((0, 0, 3)), ft, 5.0, 260, "#E6EEFF"); fl.visible_glossy = False                  # fill
     area(ft - v * 6 - rt * 4 + Vector((0, 0, 6)), ft, 3.0, 700, "#FFFFFF", 6)               # rim
     area(ft - v * 5 + rt * 6 + Vector((0, 0, 4)), ft, 2.5, 420, "#FFEBDD", 6)               # rim 2
     area(ft + Vector((0, 0, 9)), ft, 7.0, 600)                                                # top softbox
-    area(ft + v * 10 + Vector((0, 0, 1.5)), ft, 7.0, 650)                                     # front: fills the faces the camera sees
+    fr = area(ft + v * 10 + Vector((0, 0, 1.5)), ft, 7.0, 650); fr.visible_glossy = False      # no white sheen on the red paint
+                                        # front: fills the faces the camera sees
 def cam(focal, view, dist, lens=70, dof=None, up=None):
     c = bpy.data.cameras.new("c"); c.lens = lens; o = bpy.data.objects.new("c", c); sc.collection.objects.link(o); v = Vector(view).normalized(); ft = Vector(focal) * S
     o.location = ft + v * dist * S; d = ft - o.location; o.rotation_euler = d.to_track_quat("-Z", "Y").to_euler(); c.clip_end = 1000
@@ -256,7 +261,7 @@ def move(off):
         k = max((p for p in off if n.startswith(p)), key=len, default=None)
         o.delta_location = Vector(off[k]) * S if k else Vector((0, 0, 0))
 LIDOFF = ("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn")
-SHELL_ = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "pem_", "feet", "screws_pe", "pe_", "screws_imd", "imd_", "diffuser", "pipe", "panel_", "screws_panel")
+SHELL_ = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "pem_", "feet", "screws_pe", "pe_", "w_pe_", "w_h2b", "ring_chassis", "w_ring_chassis", "screws_imd", "imd_", "diffuser", "pipe", "panel_", "screws_panel")
 # name: (keep, hide, focal, view direction, distance, lens, floor z, aspect, exposure)
 CLOSE = {
     "bms": (None, LIDOFF + SHELL_ + ("side_pads",), (0, 15, 322), (0.35, -0.75, 1.0), 620, 85, 200, 0.62, -0.7),
@@ -265,23 +270,23 @@ CLOSE = {
     "powerbay": (None, LIDOFF + SHELL_ + ("side_pads", "bms", "inverter", "deck2", "posts_d2", "w_", "tie_", "plug_j", "bmsglb", "fan", "screws_bms"), (60, -40, 265), (0.4, -0.9, 0.9), 480, 85, 200, 0.7, -0.5),
     "contactor_sb": (None, LIDOFF + SHELL_ + ("side_pads",), (70, -55, 275), (0.7, -0.9, 0.7), 420, 85, 200, 0.75, -0.6),
     "mrbf": (None, LIDOFF + SHELL_ + ("side_pads",), (60, -40, 280), (0.5, -1.0, 0.55), 300, 85, 200, 0.72, -0.5),
-    "fuse5191": (None, LIDOFF + SHELL_ + ("side_pads",), (118, 25, 285), (0.9, 0.5, 0.75), 240, 85, 200, 0.78, -0.5),
+    "fuse5191": (None, LIDOFF + SHELL_ + ("side_pads", "ledboard", "panel_", "plug_led", "w_h4_led", "tie_w_h4_led"), (118, 22, 275), (1.0, 0.25, 0.8), 270, 85, 200, 0.75, -0.3),
     "shunt": (None, LIDOFF + SHELL_ + ("side_pads",), (-105, -45, 262), (-0.8, -0.8, 0.8), 260, 85, 200, 0.75, -0.5),
-    "relay": (None, LIDOFF + SHELL_ + ("side_pads",), (-140, 65, 262), (-0.7, 1.0, 0.8), 260, 85, 200, 0.75, -0.5),
-    "charger_mount": (("deck1", "charger", "chg_", "screws_chg", "term_chg", "screws_deck1", "relay", "posts_d2", "bay_standoffs"), (), (-30, -15, 235), (0.2, -1.0, 0.55), 420, 85, 200, 0.6, -0.4),
+    "relay": (None, LIDOFF + SHELL_ + ("side_pads", "flex_", "fan", "screws_fan", "w_h6_fan", "bms", "bmsglb", "screws_bms", "posts_bms", "plug_j", "w_h5", "w_h1"), (-128, 28, 283), (-0.8, 0.75, 0.8), 290, 85, 200, 0.75, -0.1),
+    "charger_mount": (("deck1", "charger", "chg_", "screws_chg", "term_chg", "screws_deck1"), (), (-24, -25, 236), (0.35, -1.0, 0.7), 420, 85, 200, 0.6, 0.0),
     "decks": (("deck1", "deck2", "charger", "inverter", "chg_", "screws_chg", "posts_d2", "screws_d2", "screws_deck1", "relay", "bay_standoffs", "bms", "bmsglb", "fan", "screws_inv"), (), (0, 10, 270), (0.7, -1.0, 0.55), 900, 85, 200, 0.75, -0.5),
-    "flex": (("cell_", "bus_", "rail_", "module_endplates", "mylar", "screws_t", "flex_ccs", "g10_floor"), (), (-30, 10, 212), (-0.35, -0.5, 1.0), 620, 85, 0.5, 0.6, -0.4),
+    "flex": (("cell_", "bus_pack", "bus_A", "bus_B", "bus_C", "rail_", "module_endplates", "mylar", "screws_t", "flex_", "g10_floor"), (), (-20, 6, 212), (-0.35, -0.55, 1.0), 800, 85, 0.5, 0.65, -0.4),
     "flex_tap": (("cell_", "bus_", "mylar", "screws_t", "flex_ccs"), (), (-74, 24, 211), (-0.5, -0.4, 0.8), 130, 85, 100, 0.78, -0.4),
     "flex_bend": (None, LIDOFF + SHELL_ + ("side_pads",), (-150, 36, 270), (-1.0, 0.55, 0.4), 360, 85, 150, 0.9, -0.4),
-    "led": (("ledboard", "panel_spacers", "panel_standoffs", "screws_panelmount", "plug_led", "w_h4_led", "module_endplates", "rods", "rodnuts"), (), (165, 0, 160), (1.0, -0.35, 0.2), 620, 85, 0, 1.1, -0.2),
+    "led": (None, (), (178, 0, 170), (1.0, -0.38, 0.10), 900, 85, -19.5, 1.15, -0.7),
     "led_back": (("ledboard", "panel_spacers", "panel_standoffs", "plug_led", "w_h4_led"), (), (160, -60, 290), (-1.0, -0.6, 0.35), 260, 85, 100, 0.78, -0.3),
-    "busbars": (("bus_", "cell_", "screws_term", "screws_tap", "mylar", "rail_", "module_endplates", "g10_floor", "so_deck1"), (), (0, 0, 205), (0.5, -0.9, 0.8), 760, 85, 0.5, 0.7, -0.4),
-    "bus_joint": (("bus_", "cell_", "screws_term", "screws_tap", "mylar"), (), (110, -26, 211), (0.5, -0.8, 0.8), 150, 85, 100, 0.75, -0.4),
-    "endplate": (("module_endplates", "cell_", "rail_", "g10_floor", "rods", "rodnuts", "tnuts", "so_deck1", "mylar"), (), (152, -50, 120), (1.0, -0.8, 0.5), 420, 85, 0.5, 0.9, -0.4),
+    "busbars": (("bus_pack", "bus_A", "bus_B", "bus_C", "cell_", "screws_term", "screws_tap", "mylar", "rail_", "module_endplates", "g10_floor", "so_deck1"), (), (0, 0, 205), (0.5, -0.9, 0.8), 860, 85, 0.5, 0.7, -0.4),
+    "bus_joint": (("bus_pack", "bus_A", "bus_B", "bus_C", "cell_", "screws_term", "screws_tap", "mylar"), (), (104, -26, 214), (0.5, -0.8, 0.8), 210, 85, 100, 0.75, -0.4),
+    "endplate": (("module_endplates", "cell_", "rail_", "g10_floor", "rods", "rodnuts", "tnuts", "so_deck1", "mylar"), (), (130, -20, 105), (1.0, -0.8, 0.5), 800, 85, 0.5, 0.9, -0.3),
     "sidestop": (("body_half_B", "side_pads", "module_endplates", "cell_", "rail_", "g10_floor", "rods", "rodnuts"), (), (150, 72, 190), (0.9, -0.8, 0.9), 260, 85, 100, 0.75, -0.3),
-    "harness_front": (None, LIDOFF + SHELL_ + ("side_pads",), (120, -20, 310), (1.0, -0.5, 0.75), 360, 85, 200, 0.75, -0.5),
+    "harness_front": (None, LIDOFF + SHELL_ + ("side_pads", "ledboard", "panel_", "plug_led", "w_h4_led", "tie_w_h4_led"), (105, -10, 295), (1.0, -0.55, 0.75), 470, 85, 200, 0.75, -0.4),
     "harness_rear": (None, LIDOFF + SHELL_ + ("side_pads",), (-120, 20, 300), (-1.0, -0.5, 0.75), 380, 85, 200, 0.75, -0.5),
-    "lid": (("lid", "ant_", "screws_lid", "panel_", "screws_panel", "pem_lid", "pem_body"), (), (30, 20, 380), (0.5, -0.8, 0.9), 800, 85, 330, 0.65, -0.2),
+    "lid": (("lid", "ant_", "screws_lid", "panel_inlet", "panel_outlet", "panel_push", "screws_panel", "sb175", "pem_lid"), (), (5, 0, 330), (0.5, -0.8, 0.9), 1200, 85, 255, 0.62, -0.2),
     "antenna": (None, (), (56, -47, 392), (0.75, -0.9, 0.55), 330, 85, -20, 0.75, -0.2),
     "antenna_top": (None, (), (30, 0, 380), (0.55, -0.8, 0.75), 900, 85, -20, 0.7, -0.2),
     "fan_rear": (None, ("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid"), (-150, 8, 290), (-1.0, -0.25, 0.25), 520, 85, -20, 0.85, 0.7),
@@ -304,13 +309,24 @@ def section(y, keep_parts=None):
             if q[:, 1].mean() < y: o.hide_render = True
 def shot(name, ar=0.75):
     sc.render.resolution_x = RW; sc.render.resolution_y = int(RW * ar); sc.render.image_settings.file_format = "PNG"; sc.render.filepath = os.path.join(OUT, name + ".png")
-    import time; t = time.time(); bpy.ops.render.render(write_still=True); print(f"RENDERED {name} {time.time() - t:.0f} s", flush=True)
+    import time; t = time.time(); e0 = sc.view_settings.exposure; look(LOOK, e0); bs = 1.02 * 2 ** -sc.view_settings.exposure   # same light backdrop in every view
+    sc.world.node_tree.nodes["backdrop"].inputs[1].default_value = bs
+    for m_ in bpy.data.materials:
+        if m_.name.startswith("floor") and "fade_em" in m_.node_tree.nodes: m_.node_tree.nodes["fade_em"].inputs[1].default_value = bs
+    bpy.ops.render.render(write_still=True)
+    if "--both" in A:                                          # same render saved in the other colour settings too
+        for k, de in (("agx", 0.0), ("neutral", -0.7), ("neutral", -1.4)):
+            look(k, e0); sc.view_settings.exposure += de; bpy.data.images["Render Result"].save_render(os.path.join(OUT, f"{name}__{k}{de:+.1f}.png"), scene=sc)
+    print(f"RENDERED {name} {time.time() - t:.0f} s", flush=True)
 
-SHELL = ("body_half", "lid", "ant_", "w_h7_coax", "tie_w_h7", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "w_pe_barrel", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
+SHELL = ("body_half", "lid", "ant_", "w_h7_coax", "tie_w_h7", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "w_pe_", "w_h2b", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
 MODULE = ("cell_", "g10_floor", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_pack", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
 if __name__ == "__main__":
     load(); wires(); pixels(); bms_glb(); bms_fuses(); decals(); stage(); print("objects", len(OBJ), flush=True)
     for v in VIEWS:
+        for o in list(OBJ.values()):                             # a section must not leave its cut in the views after it
+            for m_ in [m_ for m_ in o.modifiers if m_.name.startswith("cut")]: o.modifiers.remove(m_)
+        for o in [o for o in bpy.data.objects if o.name.startswith("cutter")]: bpy.data.objects.remove(o, do_unlink=True)
         move({}); vis(); glow(0.8); sc.view_settings.exposure = 0.0
         if v == "hero":
             glow(7.0); set_scene(-19.5, (0, 0, 190), (1.0, -0.72, 0.34)); cam((0, 0, 182), (1.0, -0.62, 0.27), 1800, 85); shot("v17b_01_hero")
@@ -320,9 +336,9 @@ if __name__ == "__main__":
             vis(hide=("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn"))
             set_scene(-19.5, (0, 0, 250), (0.62, -1.0, 0.95)); cam((8, 0, 300), (0.42, -0.8, 1.25), 1150, 85); shot("v17b_03_open")
         elif v == "harness":
-            vis(hide=SHELL + ("screws_hold",)); set_scene(0.5, (0, 0, 230), (-0.55, -1.0, 0.7)); cam((0, 0, 172), (-0.55, -1.0, 0.55), 1620, 85); shot("v17b_04_harness")
+            vis(hide=SHELL + LIDOFF + ("screws_hold",)); set_scene(0.5, (0, 0, 230), (-0.55, -1.0, 0.7)); cam((0, 0, 172), (-0.55, -1.0, 0.55), 1620, 85); shot("v17b_04_harness")
         elif v == "top":
-            sc.view_settings.exposure = -0.9; vis(hide=SHELL + ("screws_hold",)); set_scene(-2, (0, 0, 300), (0, -0.25, 1)); cam((0, 0, 290), (0.0, -0.14, 1), 1150, 85); shot("v17b_05_top", 0.6)
+            sc.view_settings.exposure = -0.7; vis(hide=SHELL + LIDOFF + ("screws_hold",)); set_scene(-2, (0, 0, 300), (0, -0.25, 1)); cam((0, 0, 290), (0.0, -0.14, 1), 1150, 85); shot("v17b_05_top", 0.6)
         elif v in ("current", "current_code", "conv", "conv_code"):                         # high-current path only (run alone: the cells are cut down to their poles)
             import bmesh
             P_ = ("bus_pack_pos", "bolt_5191", "nut_5191_m10", "bs5191_", "strap_main", "nut_strap_top", "nut_foot", "bolt_foot", "bus_mod_in", "hw_ct_stud", "nut_ct", "bus_mod_pos", "bs2151_", "bolt_2151", "nut_2151",
@@ -351,7 +367,7 @@ if __name__ == "__main__":
             cam((2, -8, 250), (0.42, -1.0, 0.78), 1010, 85); shot("v17b_11_" + v, 0.6)
         elif v in CLOSE:
             keep, hide, foc, view, dist, lens, zf, ar, expo = CLOSE[v]
-            vis(keep=keep, hide=hide or ()); set_scene(zf, foc, view); sc.view_settings.exposure = expo
+            vis(keep=keep, hide=hide or ()); glow(7.0 if v == "led" else 0.8); set_scene(zf, foc, view); sc.view_settings.exposure = min(expo + 0.2, 0.3)
             cam(foc, view, dist, lens); shot("v17c_" + v, ar)
         elif v in ORTHO:
             foc, view, sca, ex = ORTHO[v]; vis(); set_scene(-20, foc, view); sc.view_settings.exposure = ex
@@ -363,8 +379,7 @@ if __name__ == "__main__":
             # end plates apart
             set_scene(-115, (0, 0, 150), (1.0, -1.0, 0.5)); cam((0, 0, 195), (0.9, -1.0, 0.40), 2000, 85); shot("v17b_07_exploded", 1.1)
         elif v == "feet":
-            vis(keep=("module_endplates", "g10_floor", "body_half", "screws_hold", "rods", "rodnuts", "tnuts", "cell_", "rail_", "so_deck1", "so_studs", "mylar"), hide=())
-            set_scene(-400, (150, -50, 20), (1, -0.8, -0.6)); area((2, -3, -3), (1.4, -0.4, 0), 4, 350); cam((140, -30, 12), (0.75, -0.9, -0.6), 520, 60); shot("v17b_08_feet")
+            set_scene(-4000, (110, -40, 20), (1, -0.8, -0.6)); area((2, -3, -3), (1.4, -0.4, 0), 4, 350); cam((60, 0, 40), (0.8, -0.9, -0.5), 1100, 70); shot("v17b_08_feet")
         elif v == "section":
             vis(hide=("w_", "tie_")); set_scene(-20, (0, 0, 180), (0.15, -1.0, 0.2)); section(10.0); cam((0, 0, 184), (0.12, -1.0, 0.16), 1320, 85); shot("v17b_09_section", 0.95)
         elif v in ("turntable", "explode"):
