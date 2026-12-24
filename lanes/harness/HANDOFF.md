@@ -27,7 +27,7 @@ Mail watches: `WAITING.md`, sponsorship mail included.
 - **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
 
 ## Waiting for
-- **Chris:** PCB-30; [MB-52](https://projects.ckalitin.com/i/MB-52) continuity test (CN500-1 to DC minus beeps: delete C16's FG wire).
+- **Chris:** PCB-30. C16 keeps its FG wire (24 Dec test: CN500-1 beeps to the shell, not to DC); ohms still to read (over 1 MΩ). Fix the C16 sheet's "may be deleted" note.
 - **main-battery:** routes for the five void cables with datums, yes or no on C02, after a clean full run with the inverter lift and doubled C13 and C14.
 - Then edit `make_sheets.py`, bump REV, `--budget --quote`, fresh review, final drawings out on his OK.
 

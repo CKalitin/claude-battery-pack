@@ -148,7 +148,7 @@ That adds about CAD 29 at the list's prices.
 
 - **C13 and C14 are BLOCKED: don't build or buy for them.** The inverter's DC input has 2 red and 2 black PP45 contacts with two internal 40 A fuses. Rev AA mates only one of each. Plan ⚠️ (not modelled yet): two 10 AWG wires per pole, so 2 more housings and 2 more contacts, and a pack-end ring still to choose.
 - **C05 and C10 to C12: don't cut or build until main-battery's next CAD run is clean.** No change is known.
-- **C16, C06 and C09: quotation only, lengths void since rev AC.** The inverter goes up 3.0 mm and its sockets were drawn in the wrong place. C16 may also lose its FG wire (CN500-1), depending on a continuity test on the inverter. No vendor may start these three before new drawings are released.
+- **C16, C06 and C09: quotation only, lengths void since rev AC.** The inverter goes up 3.0 mm and its sockets were drawn in the wrong place. C16 keeps its FG wire (CN500-1): Chris's continuity test on 24 Dec found pin 1 joined to the inverter's shell, with no beep to DC plus or minus. ⚠️ Ohms not read yet; the review wants more than 1 MΩ. The C16 sheet still says the wire may be deleted; that changes with its new length. No vendor may start these three before new drawings are released.
 - **C02:** no change expected, to be confirmed after the run. C04, C07 and C08: none known.
 - **New check, chk_positions:** counts the positions on the device's own connector against our mated contacts. It covers the inverter's DC input, CN500, CN301 and CN100. ⚠️ The charger's output block isn't covered: its position count hasn't been read.
 
