@@ -123,7 +123,7 @@ def main():
           ("pem_lid_panel", None, "lid M3 bond stud")]
     LA = [("lid_pe_ring", None, "PE splice ring on the lid FH-M4-12 stud (TE 35605)"),
           ("w_a3_pe_ch", (152.0, 30.0, 300.0), "chassis lead, tied to A1: the one lid-to-body earth"),
-          ("pe_ring_F1", None, "front-plate stud ring F1 (Panduit P18-8R-C)"),
+          ("pe_ring_F1", None, "front-plate stud ring F1 (Panduit PN18-8R-C)"),
           ("w_a3_pe_in", None, "inlet earth lead, 28 mm"),
           ("w_a3_pe_out", None, "outlet earth lead, 67 mm"),
           ("panel_outlet_hs", None, "heat-shrink over the soldered L and N lugs"),

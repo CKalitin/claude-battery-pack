@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: correcting the charger in the model (maker's drawing: output terminals, mains inlet and plug sit elsewhere than modelled; no cut part changes) and rewriting the build order after the second build review
+Current task: full check round 1 of the finished model (started 02:31 Vancouver), wiring reviewer running beside it
 Blockers: none for Chris tonight. Do NOT pay any cart yet (MB-28, MB-30, MB-31, MB-32 are on hold until the clean check)
-Next step: export and routing (one heavy slot), full --alone check round, commit, last reviewers, lift the holds, Blender set last
+Next step: read the verdict; fix and repeat until clean; then post the orders (drafts done), then the Blender set
 
-Last result: second review of the SendCutSend files: releasable, no blocker; build review: 1 blocker and 12 majors, all in the build text, being fixed now
+Last result: posts reviewed (2 blockers and 5 majors applied), DigiKey cart read back: 58 lines, CAD 964.43
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

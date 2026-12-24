@@ -252,7 +252,7 @@ STALE = {"19073-0132": "TE 35605 (PE splice ring, pcb rev S: the Molex insulatio
          "DIN 985 M4": "DIN 6796 M4 + ISO 4035 M4 thin nut on the front PE stud (review-pebond3 M3, pebond4 M1, pebond5 M1)",
          "90045A111": "McMaster 90695A035 zinc steel ISO 4035 thin nut (an A2 nut galls on the stainless stud)",
          "93795A205": "McMaster 90695A035 ISO 4035 M4 thin nut + 91477A141 DIN 6796 M4 (review-pebond5 M1: no elastic element under the DIN 980V)",
-         "PN18-8R-C": "Panduit P18-8R-C uninsulated on pe_ring_F2 (the PN18's sleeve ended over the old light pipe, deleted 2026-12-04)",
+         "P18-8R-C": "Panduit PN18-8R-C insulated (24 Dec: the bare ring needs its own crimper; the light pipe that ruled the insulated one out is gone)",
          "FH-M3-10": "PEM FH-M4-12 lid PE splice stud (MB-47, 19 Dec)",
          "221-412": "nothing: C16 is soldered onto the Qualtek 738W-X2/35 lugs (MB-47, Chris: 'Delete the fucking part')",
          "739W-X2/45": "Qualtek 738W-X2/35 solder-lug outlet (MB-47)",
@@ -335,7 +335,7 @@ def stud_thread():
     now = t.stud_past(L, t.PT, rm, t.TW_T, t.BNUT_H)
     Ll = t.LID_STUD_L - t.PEM_L_TOL
     lid = t.stud_past(Ll, t.T, [t.LID_RING_TMAX], t.TW_T, t.LID_NUT_H)
-    pcs = [("DIN 985 nyloc + DIN 6797 J (review-pebond3)", t.stud_past(L, t.PT, rm, 0.5, 5.0)), ("DIN 6796 M4 1.3 + ISO 4032 3.2 under the pre-MB-47 rings (1.07 splice tongue + 0.85; with two P18-8R-C it reaches 1.60, but ISO 4032 stays out on lock_check)", t.stud_past(L, t.PT, [1.07, rm[1]], 1.3, 3.2)),
+    pcs = [("DIN 985 nyloc + DIN 6797 J (review-pebond3)", t.stud_past(L, t.PT, rm, 0.5, 5.0)), ("DIN 6796 M4 1.3 + ISO 4032 3.2 under the pre-MB-47 rings (1.07 splice tongue + 0.85; with two rings it reaches 1.60, but ISO 4032 stays out on lock_check)", t.stud_past(L, t.PT, [1.07, rm[1]], 1.3, 3.2)),
            ("DIN 6796 M4 1.3 + DIN 980V 4.2", t.stud_past(L, t.PT, rm, 1.3, 4.2)),
            ("lid: the same stack on an FH-M4-8", t.stud_past(8.0 - t.PEM_L_TOL, t.T, [t.LID_RING_TMAX], t.TW_T, t.LID_NUT_H)),
            ("lid: DIN 6796 M4 under a DIN 980V (4.2) on an FH-M4-10", t.stud_past(10.0 - t.PEM_L_TOL, t.T, [t.LID_RING_TMAX], t.TW_T, 4.2))]

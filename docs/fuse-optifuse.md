@@ -1,5 +1,7 @@
 # OptiFuse parts against the MRBF fuses (2026-11-30)
 
+> Fault currents here (6.9 kA) are the 4 Dec figure. Current estimate: [fuses.md](fuses.md) §7.
+
 **Need:** interrupt ≥ 6.9 kA at 14.6 VDC (cells.md; MRBF is 10 kA at 14 VDC, Eaton), 250 A main (Blue Sea 5191 block, MRBF tab: 23 wide, 27.8 × 16.3 body, 3/8 in (M10) stud, Ø10.3 hole), 50 A inverter and 30 A charger (Blue Sea 2151 dual block).
 
 | Role | Now | OptiFuse nearest | Interrupt | Fit against our geometry |

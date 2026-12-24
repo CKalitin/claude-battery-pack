@@ -206,7 +206,7 @@ LUGS = {"lug_pos_chg": "M8 ring, Panduit PN10-56R-D, on the 2151 charger stud (C
         "lug_pos_inv_b": "M8 ring, Panduit PN10-56R-D, second wire on the 2151 inverter stud (C13)", "lug_neg_inv_b": "M4 ring, Panduit PN10-8R-L, second wire on the - rail (C14)",
         "ring_pos_bplus": "M8 ring, Panduit PN18-56R-C, B+ on the Z-strap top stud (C02)", "ring_pos_load": "M8 ring, Panduit PN18-56R-C, LOAD+ on the 2151 inverter stud (C02)",
         "ring_neg_gnd": "M8 ring, Panduit PN18-56R-C, GND on shunt node A (C02)", "ring_chassis_bms": "M3 ring on BMS hole H201 (C03)",
-        "pe_ring_F1": "M4 ring, Panduit P18-8R-C uninsulated (front stud, chassis lead from the lid; C17)", "pe_ring_F2": "M4 ring, Panduit P18-8R-C uninsulated (front stud, body B bond; C17)",
+        "pe_ring_F1": "M4 ring, Panduit PN18-8R-C (front stud, chassis lead from the lid; C17)", "pe_ring_F2": "M4 ring, Panduit PN18-8R-C (front stud, body B bond; C17)",
         "pe_ring_RA1": "M3 ring, rear plate -y nut, first (C03; TE drawing unread ⚠️)", "pe_ring_RA2": "M3 ring, rear plate -y nut, second (C17; TE drawing unread ⚠️)",
         "pe_ring_RB": "M3 ring, rear plate +y nut (C17; TE drawing unread ⚠️)", "pe_ring_BF": "M3 ring, body B front wall nut (C17; TE drawing unread ⚠️)",
         "pe_ring_BR": "M3 ring, body B rear wall nut (C17; TE drawing unread ⚠️)", "pe_ring_AR": "M3 ring, body A rear wall nut (C17; TE drawing unread ⚠️)"}
@@ -216,8 +216,8 @@ for n in ("w_ring_bplus", "w_ring_load", "w_ring_gnd", "w_ring_chassis_bms"):
     part(n, "harnesses", "plastic", f"Insulated ring barrel ({n[7:]})")
 for k in ("AR", "BF", "BR", "RA1", "RA2", "RB"):
     part(f"w_pe_brl_{k}", "harnesses", "plastic", f"Insulated ring barrel (PE {k})")
-part("w_pe_brl_F2", "harnesses", "current", "Ring barrel, uninsulated (PE F2)")
-part("w_pe_brl_F1", "harnesses", "current", "Ring barrel, uninsulated (PE F1, chassis lead)")
+part("w_pe_brl_F2", "harnesses", "plastic", "Insulated ring barrel (PE F2)")
+part("w_pe_brl_F1", "harnesses", "plastic", "Insulated ring barrel (PE F1, chassis lead)")
 part("tie_post_bplus", "harnesses", "plastic", "Cable tie to BMS post (B+ lead)")
 part("tie_shelf", "harnesses", "plastic", "Cable ties through deck 2")
 for n in ("tie_w_a1_ac_in", "tie_w_h1_shunt", "tie_w_h3_cn301", "tie_w_h3_coil", "tie_w_h3_relay_86", "tie_w_h4_btn", "tie_w_h4_led"):
@@ -300,12 +300,12 @@ SA = {
     "ring_pos": "Simple ring: flat ring, tongue and round barrel (outline not from Panduit's drawing)",
     "ring_neg": "Simple ring: flat ring, tongue and round barrel (outline not from Panduit's drawing)",
     "ring_chassis": "Simple ring: flat ring, tongue and round barrel ⚠️",
-    "pe_ring": "Ring OD and tongue envelope; TE 2-34108-2 drawing not read ⚠️",
+    "pe_ring": "Panduit PN18 ring, drawing A41543 rev 15A",
     "lid_pe_ring": "TE 35605 as flat ring and tongue (tongue 1.02 from TE C-35605 rev F); barrel drawn as lid_pe_barrel",
-    "pe_ring_F1": "Panduit P18-8R-C modelled like pe_ring_F2 (drawing A41263 rev 07)",
-    "pe_ring_F2": "Panduit P18-8R-C modelled to M max 14.8 and barrel 3.8 (drawing A41263 rev 07)",
+    "pe_ring_F1": "Panduit PN18-8R-C modelled like pe_ring_F2 (drawing A41543 rev 15A)",
+    "pe_ring_F2": "Panduit PN18-8R-C modelled at M max 19.3, housing scaled (drawing A41543 rev 15A)",
     "w_ring": "Insulated barrel drawn as a plain cylinder",
-    "w_pe_brl": "Barrel drawn as a plain cylinder; TE drawing not read ⚠️",
+    "w_pe_brl": "Sleeve length from Panduit drawing A41543 rev 15A at its longest; its diameter is scaled from the drawing ⚠️",
     "lid_pe_barrel": "Splice barrel drawn as a plain cylinder",
     "tie_": "Cable tie band around the bundle outline with a block head (2.5 x 1.0)",
     "pem_lid_panel": "PEM FH-M4-12 as a plain stud",
@@ -464,13 +464,12 @@ REAL = {
     "lug_pos": (TIN, "Panduit PN10-56R-D: Pan-Term tin-plated copper ring", True),
     "lug_neg": (TIN, "Panduit PN10-56R-D: tin-plated copper", True),
     "ring_": (TIN, "Panduit PN18-56R-C / M3 ring: tin-plated copper", True),
-    "pe_ring_F": (TIN, HW + " S18: Panduit P18-8R-C, tin-plated copper", False),
+    "pe_ring_F": (TIN, HW + " S18: Panduit PN18-8R-C, tin-plated copper", False),
     "lid_pe_ring": (TIN, HW + " S17: TE 35605, tin-plated copper", False),
     "pe_ring": (TIN, "ring terminals: tin-plated copper", True),
     "w_ring": (BLACK, "docs/harnesses.md: adhesive heat shrink over the DC ring barrels; colour not chosen", True),
     "lid_pe_barrel": ("#f2c80f", "docs/harnesses.md: TE 35605, yellow (12-10 AWG)", False),
-    "w_pe_brl_F": (TIN, HW + " S18: uninsulated barrel, tin-plated copper", False),
-    "w_pe_brl": ("#c8102e", "18 AWG insulated ring (TE 2-34108-2 family): PIDG red for 22-18 AWG", True),
+    "w_pe_brl": ("#c8102e", "Panduit PN18 insulated ring, red for 22-18 AWG", True),
     "tie_": (NYLON, HW + " C5: Panduit PLT1M-C natural nylon 6/6", False),
 }
 COLOR_NAMES = {"red": "#c8102e", "black": "#1a1a1a", "white": "#f2f2f2", "orange": "#f28c28", "yellow": "#f2c80f", "blue": "#1f5fbf",
@@ -534,9 +533,9 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_a2_ac_out": ("C16", None, "Inverter NTS-400P CN500 AC output (JST VHR-6N)", "plug_cn500", "Lid NEMA 5-15R outlet (Qualtek 738W-X2/35): L, N and FG soldered straight onto its lugs, L and N under heat-shrink", "panel_outlet_nema515"),
     "w_a3_pe_in": ("C17", ["splice:PE inlet"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Lid inlet PE lug (Schurter 6100-3), soldered and booted", "panel_inlet_iec_c14"),
     "w_a3_pe_out": ("C17", ["splice:PE outlet"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Outlet G lug, soldered together with C16 FG", "panel_outlet_nema515"),
-    "w_a3_pe_ch": ("C17", ["splice:PE chassis"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Front-plate FH-M4-12 PE stud, first ring F1 (Panduit P18-8R-C), tied along A1", "pe_ring_F1"),
+    "w_a3_pe_ch": ("C17", ["splice:PE chassis"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Front-plate FH-M4-12 PE stud, first ring F1 (Panduit PN18-8R-C), tied along A1", "pe_ring_F1"),
     "w_a1_pe": ("C15", ["splice:PE charger"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Charger C13 PE screw; the model shows the tail from where A1's own PE conductor leaves the A1 bundle by the inlet (the rest runs inside A1)", "plug_c13"),
-    "w_pe_bf": ("C17", ["BF ring"], "Body B front wall S-M3-0 nut, M3 ring", "pe_ring_BF", "Front-plate FH-M4-12 PE stud, second ring (Panduit P18-8R-C, uninsulated)", "pe_ring_F2"),
+    "w_pe_bf": ("C17", ["BF ring"], "Body B front wall S-M3-0 nut, M3 ring", "pe_ring_BF", "Front-plate FH-M4-12 PE stud, second ring (Panduit PN18-8R-C)", "pe_ring_F2"),
     "w_pe_la": ("C17", ["AR ring"], "Body A rear wall S-M3-0 nut, M3 ring", "pe_ring_AR", "Rear plate -y S-M3-0 nut, second M3 ring", "pe_ring_RA2"),
     "w_pe_lb": ("C17", ["BR ring"], "Body B rear wall S-M3-0 nut, M3 ring", "pe_ring_BR", "Rear plate +y S-M3-0 nut, M3 ring", "pe_ring_RB"),
     "w_h7_coax": ("H7", None, "ESP32-S3-WROOM-1U U.FL on the BMS board", "bms_esp32", "RP-SMA bulkhead jack in the lid (to the Abracon PRO-EX-348 antenna)", "ant_bulkhead"),

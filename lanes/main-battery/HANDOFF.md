@@ -1,19 +1,18 @@
-# Handoff: main-battery (24 Dec 2026, 02:05 Vancouver)
+# Handoff: main-battery (24 Dec 2026, 02:37 Vancouver)
 
 **Goal.** Claude battery pack v17 option D, ready to order. Chris, 24 Dec: "completely orderable and will have no issues nothing missed"; then "really beautiful set of blender renders … only after you finish everything else". He sleeps; morning = one list: what to pay, what changed, what is open. He pays nothing until I lift the holds.
 
 **Current answer.** Design final. SendCutSend files: two independent reviews, second one "releasable" (total USD 1,875.74). Tonight's last correction: charger terminals, inlet and C13 plug moved to the maker's drawing (no cut part changes); build order rewritten.
 
-**Exact next step**
-1. Export and routing: `heavy-run <scratchpad>/export_route.sh` (runs `run_tower17.py --export`, then `cad/tools17/finish.sh`). LOAD+ route ≤ 128.7 mm; wpairs and toolpaths17 must pass.
-2. `SKIP_ROUTE=1 heavy-run --alone bash cad/full_run.sh` (15 to 27 min). Repeat until clean. Commit with the STEP, bom.md, DFM_report.txt.
-3. Tell ops, firmware (it holds its jobs for this), tapboard-helium (go-ahead), platform.
-4. Send harness one wire table (centre-line lengths, ring angles) for C02, C06, C09 to C16.
-5. Reviewer "wires2"; act on safety2 and orders2 (`<scratchpad>/rev2/`).
-6. Update and lift MB-31, MB-28, MB-30, MB-32; new issue for the remaining shops (`docs/orders-2026-12-24/`), one for tools he may own; MB-52; morning list.
-7. Blender set (`gpu-render`, job folder `<scratchpad>/blend`, light background), antenna views on MB-53.
+**Ring correction: done and committed.** PN18 rings and 18 AWG wire at real size, all leads re-routed; routes in `docs/harnesses.md` §3b, sent to harness (it releases sheets only when I confirm the clean round).
 
-**Running.** Reviewers main-battery-review-safety, main-battery-review-orders; helper buy-digikey (cart read-back).
+**Exact next step**
+1. Round 1 of `SKIP_ROUTE=1 heavy-run --alone bash cad/full_run.sh` started 02:31; verdict `~/renders/full_run.log.summary`. Fix, repeat until clean. Then commit the STEP, bom.md, DFM_report.txt, ties; README checks table.
+2. Tell ops, firmware, tapboard-helium, platform (round over) and harness (release).
+3. Apply `rev2/wires2.md` (reviewer main-battery-review-wires); reviews to `docs/reviews/`.
+4. Post the orders from `<scratchpad>/post/`: mb31 (with mb31_table), mb28, mb30, mb32 on their issues; new issues main_parts, local_shops, tools_ask.sh (needs --reviewed), mb52. Lift holds, retitle, summaries. Close MB-33 (old fallback cart) and MB-24.
+5. Blender set: `<scratchpad>/blend` already holds the new model; `gpu-render -- -P scene.py -- VIEWS`, not under heavy-run; antenna views on MB-53.
+6. Morning list: pay, changed, open (incl. did the three fuses of MB-29 arrive; vendor cables on PCB-30 not ordered).
 
 **Waiting on others.** pcb: flex ships about 28 Dec, BMS about 8 Jan. harness: holds its revision for my table. Chris: Docan's arrival mail unanswered, his call.
 

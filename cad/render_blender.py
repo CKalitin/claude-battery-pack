@@ -89,7 +89,7 @@ TAB = [("side_pads", BLK), ("chg_pads", BLK), ("chg_brackets", ALF), ("body_half
        ("panel_", BLK), ("panel_standoffs", BRA), ("panel_spacers", NYL), ("shunt_bar", COP), ("shunt_pcb", GRN), ("sb175_housing", GRY), ("sb175_contact", STE), ("contactor", BLK),
        ("bs2151_body", REDP), ("bs5191_body", REDP), ("bs2151_fuse", CER), ("bs5191_fuse", CER), ("bs2151_", COP), ("bs5191_", COP), ("bolt_", STE), ("hw_", STE),
        ("lug_", STE), ("ring_", STE), ("pe_", STE), ("imd_", STE), ("plug_", BLK), ("plug_j", NYL), ("plug_pp45_pos", REDP), ("fuseholder", BLK), ("ntc", BLK),
-       ("ledboard", PCB), ("diffuser", DIF), ("pipe", PIPE), ("ant_", BLK), ("ant_bulkhead", BRA), ("ant_nut", BRA), ("ant_insul", NYL), ("screw_nodeC", STE), ("washer_nodeC", STE), ("w_pe_brl", STE), ("w_a1_ac_rib", lambda: sil("#131315")), ("w_ring", lambda: sil("#555555"))]
+       ("ledboard", PCB), ("diffuser", DIF), ("pipe", PIPE), ("ant_", BLK), ("ant_bulkhead", BRA), ("ant_nut", BRA), ("ant_insul", NYL), ("screw_nodeC", STE), ("washer_nodeC", STE), ("w_pe_brl", REDP), ("w_a1_ac_rib", lambda: sil("#131315")), ("w_ring", REDP)]
 def mat_of(n):
     b = max((t for t in TAB if n.startswith(t[0])), key=lambda t: len(t[0]), default=None)
     return (b[1] if b else NYL)()
@@ -255,7 +255,7 @@ def move(off):
     for n, o in OBJ.items():
         k = max((p for p in off if n.startswith(p)), key=len, default=None)
         o.delta_location = Vector(off[k]) * S if k else Vector((0, 0, 0))
-LIDOFF = ("lid", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn")
+LIDOFF = ("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn")
 SHELL_ = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "pem_", "feet", "screws_pe", "pe_", "screws_imd", "imd_", "diffuser", "pipe", "panel_", "screws_panel")
 # name: (keep, hide, focal, view direction, distance, lens, floor z, aspect, exposure)
 CLOSE = {
@@ -281,8 +281,10 @@ CLOSE = {
     "sidestop": (("body_half_B", "side_pads", "module_endplates", "cell_", "rail_", "g10_floor", "rods", "rodnuts"), (), (150, 72, 190), (0.9, -0.8, 0.9), 260, 85, 100, 0.75, -0.3),
     "harness_front": (None, LIDOFF + SHELL_ + ("side_pads",), (120, -20, 310), (1.0, -0.5, 0.75), 360, 85, 200, 0.75, -0.5),
     "harness_rear": (None, LIDOFF + SHELL_ + ("side_pads",), (-120, 20, 300), (-1.0, -0.5, 0.75), 380, 85, 200, 0.75, -0.5),
-    "lid": (("lid", "screws_lid", "panel_", "screws_panel", "pem_lid", "pem_body"), (), (30, 20, 380), (0.5, -0.8, 0.9), 800, 85, 330, 0.65, -0.2),
-    "fan_rear": (None, ("lid", "screws_lid"), (-150, 8, 290), (-1.0, -0.25, 0.25), 520, 85, -20, 0.85, 0.7),
+    "lid": (("lid", "ant_", "screws_lid", "panel_", "screws_panel", "pem_lid", "pem_body"), (), (30, 20, 380), (0.5, -0.8, 0.9), 800, 85, 330, 0.65, -0.2),
+    "antenna": (None, (), (56, -47, 392), (0.75, -0.9, 0.55), 330, 85, -20, 0.75, -0.2),
+    "antenna_top": (None, (), (30, 0, 380), (0.55, -0.8, 0.75), 900, 85, -20, 0.7, -0.2),
+    "fan_rear": (None, ("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid"), (-150, 8, 290), (-1.0, -0.25, 0.25), 520, 85, -20, 0.85, 0.7),
     "feet_bot": (("body_half", "feet", "screws_hold", "module_endplates", "plate_"), (), (0, 0, 0), (0.4, -0.8, -0.55), 900, 85, -3000, 0.8, -0.1),
 }
 ORTHO = {"ortho_front": ((0, 0, 187), (1, 0, 0), 470, 0.1), "ortho_side": ((4, 0, 187), (0, -1, 0), 520, -0.9), "ortho_top": ((4, 0, 187), (0, 0, 1), 470, -2.0)}
@@ -304,7 +306,7 @@ def shot(name, ar=0.75):
     sc.render.resolution_x = RW; sc.render.resolution_y = int(RW * ar); sc.render.image_settings.file_format = "PNG"; sc.render.filepath = os.path.join(OUT, name + ".png")
     import time; t = time.time(); bpy.ops.render.render(write_still=True); print(f"RENDERED {name} {time.time() - t:.0f} s", flush=True)
 
-SHELL = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "w_pe_barrel", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
+SHELL = ("body_half", "lid", "ant_", "w_h7_coax", "tie_w_h7", "plate_", "screws_front", "screws_rear", "screws_lid", "screws_pe", "screws_imd", "pem_body", "pem_lid", "feet", "panel_in", "panel_out", "panel_push", "screws_panel", "pipe", "w_a3", "tie_w_a3", "w_pe_barrel", "pe_", "imd_", "ring_chassis", "w_ring_chassis")
 MODULE = ("cell_", "g10_floor", "module_endplates", "rods", "rodnuts", "tnuts", "rail_", "mylar", "g10_spacers", "so_", "bus_pack", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap")
 if __name__ == "__main__":
     load(); wires(); pixels(); bms_glb(); bms_fuses(); decals(); stage(); print("objects", len(OBJ), flush=True)
@@ -315,7 +317,7 @@ if __name__ == "__main__":
         elif v == "rear":
             set_scene(-20, (0, 0, 190), (-1.0, -0.75, 0.4)); cam((0, 0, 182), (-1.0, -0.75, 0.36), 1800, 85); shot("v17b_02_rear")
         elif v == "open":
-            vis(hide=("lid", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn"))
+            vis(hide=("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn"))
             set_scene(-19.5, (0, 0, 250), (0.62, -1.0, 0.95)); cam((8, 0, 300), (0.42, -0.8, 1.25), 1150, 85); shot("v17b_03_open")
         elif v == "harness":
             vis(hide=SHELL + ("screws_hold",)); set_scene(0.5, (0, 0, 230), (-0.55, -1.0, 0.7)); cam((0, 0, 172), (-0.55, -1.0, 0.55), 1620, 85); shot("v17b_04_harness")
@@ -376,7 +378,7 @@ if __name__ == "__main__":
                     sc.camera.location = ft + vw * 1800 * S; sc.camera.rotation_euler = (ft - sc.camera.location).to_track_quat("-Z", "Y").to_euler(); sc.render.filepath = f; bpy.ops.render.render(write_still=True)
             else:
                 vis(hide=("screws_hold", "tie_w_a", "w_a1", "w_a2", "w_a3")); set_scene(-19.5, (0, 0, 190), (0.9, -1.0, 0.4)); cam((0, 0, 330), (0.9, -1.0, 0.33), 2700, 85)
-                G = {"lid": 420, "screws_lid": 430, "panel_": 420, "pem_lid": 420, "screws_panel": 430, "plate_front": (170, 0, 0), "screws_front": (230, 0, 0), "pipe": (170, 0, 0), "screws_pe": (230, 0, 0), "plate_rear": (-170, 0, 0), "screws_rear": (-230, 0, 0), "screws_imd": (-230, 0, 0),
+                G = {"lid": 420, "ant_": 420, "w_h7_coax": 420, "tie_w_h7": 420, "screws_lid": 430, "panel_": 420, "pem_lid": 420, "screws_panel": 430, "plate_front": (170, 0, 0), "screws_front": (230, 0, 0), "pipe": (170, 0, 0), "screws_pe": (230, 0, 0), "plate_rear": (-170, 0, 0), "screws_rear": (-230, 0, 0), "screws_imd": (-230, 0, 0),
                      "body_half_A": (0, -230, 0), "body_half_B": (0, 230, 0), "pem_body": 0, "diffuser": (110, 0, 0), "ledboard": (70, 0, 0), "panel_standoffs": (45, 0, 0), "panel_spacers": (90, 0, 0), "screws_panelmount": (130, 0, 0), "antenna": (70, 0, 0), "feet": (0, 0, 0)}
                 for i in range(N):
                     f = os.path.join(d_, f"{i:04d}.png")

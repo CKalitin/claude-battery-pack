@@ -1,10 +1,10 @@
 """A pretend pack for dashboard/next.html: /api/live, the binary /api/history and the control calls, in the formats of web/api.md.
 Its currents are made up, second by second, and packed into rows the way the firmware does (two levels, never a mean of a switching load).
-By hand: python3 next_server.py [scenario] [port], then open http://127.0.0.1:8099/ . Scenarios: normal, charging, gaps, sensors, fresh, nohist, open, noclock.
+By hand: python3 next_server.py [scenario] [port], then open http://127.0.0.1:8099/ . Scenarios: normal, charging, gaps, sensors, partial, half, fresh, nohist, open, noclock.
 The website password of this pretend pack is the test-only text below; it is no real pack's."""
-import json, os, secrets, struct, sys, threading, time, urllib.parse
+import json, math, os, secrets, struct, sys, threading, time, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-HERE=os.path.dirname(os.path.abspath(__file__)); PAGE=os.path.join(HERE,"../dashboard/next.html"); PW="test-only-password-1"; NO=-32768; UP0=7200; DAY=86400
+HERE=os.path.dirname(os.path.abspath(__file__)); PAGE=os.environ.get("NEXT_PAGE") or os.path.join(HERE,"../dashboard/next.html"); PW="test-only-password-1"; NO=-32768; UP0=7200; DAY=86400
 OFFS=(0.0,-1.5,2.0,0.5); RES=(0.95,1.0,1.02,0.98)   # mV and mΩ of the four pairs
 def amps(t,scn):   # t: seconds after the start of the pretend day; history is 0 to 86400
     h=t/3600
@@ -20,10 +20,13 @@ def amps(t,scn):   # t: seconds after the start of the pretend day; history is 0
 class Pack:
     def __init__(p,scn="normal"): p.set(scn)
     def set(p,scn="normal",state=None,fault=None,ctl=True,why=None):
-        p.scn=scn; p.t0=time.time(); p.I=[]; p.C=[]; p.soc=58.0; p.state=state or ("READY" if scn=="open" else "CHARGING" if scn=="charging" else "CLOSED")
-        p.fault=fault; p.st=None; p.ctl=ctl; p.why=why; p.code=None; p.log=[]; p.drop=False; p.dead=False; p.evil=None; p.freeze=None; p.live_extra={}; p.lock=threading.RLock(); p.sim()
+        with p.lock:
+            p.scn=scn; p.t0=time.time(); p.I=[]; p.C=[]; p.soc=58.0; p.state=state or ("READY" if scn=="open" else "CHARGING" if scn=="charging" else "CLOSED")
+            p.fault=fault; p.st=None; p.ctl=ctl; p.why=why; p.code=None; p.log=[]; p.drop=False; p.dead=False; p.evil=None; p.freeze=None; p.live_extra={}; p.boot=3; p.born=(20,DAY) if scn=="fresh" else None; p.sim()
     def now(p): return DAY+time.time()-p.t0            # on the pretend day's clock
-    def up(p): return UP0+p.now() if p.scn!="fresh" else 20+time.time()-p.t0
+    def up(p): return UP0+p.now() if not p.born else p.born[0]+p.now()-p.born[1]
+    def restart(p,up=5,state="READY"): p.boot+=1; p.born=(up,p.now()); p.state=state; p.code=None   # uptime and the history in memory start again; a one-time code is gone
+    lock=threading.RLock()                             # one for good: a request that is still running never sees half of a new scenario
     def sim(p):
         with p.lock:
             for t in range(len(p.I),int(p.now())+1):
@@ -36,30 +39,42 @@ class Pack:
         two=hi-lo>2; m=(lo+hi)/2; H=[v for v in s if two and v>m]; L=[v for v in s if not(two and v>m)]; il=sum(L)/len(L); ih=sum(H)/len(H) if H else il
         sw=sum((x>m)!=(y>m) for x,y in zip(s,s[1:])) if two else 0; soc=p.C[a]; r=[round(lo*10),round(hi*10),round(il*10),round(ih*10),round(len(H)/len(s)*10000),sw]+p.mv(il,soc)+p.mv(ih,soc)
         if p.scn=="sensors": r[7]=r[11]=NO                         # one sense wire is off: no voltage of pair 2, so none of the pack
+        if p.scn=="partial" and full and 3*3600<=a<5*3600: r[7]=r[11]=NO   # two hours without a voltage
         if full: r+=[round(soc*10) if p.scn!="sensors" else NO]+[NO if p.scn=="sensors" and k in(1,3) else round(10*(21+3*a/DAY+.4*k)) for k in range(5)]
         return r
     def rows(p,s):
-        p.sim(); full=s>600; n=60 if full else 1; k1=len(p.I)//n; k0=max(0,k1-min(1440 if full else 600,s//n))
-        if p.scn=="fresh": k0=k1
-        return UP0+k0*n,[p.row(k*n,n,full) for k in range(k0,k1)],n
+      with p.lock:
+        p.sim(); full=s>600; n=60 if full else 1; k1=len(p.I)//n; first=0 if not p.born else math.ceil(p.born[1]/n); k0=min(k1,max(first,k1-min(1440 if full else 600,s//n)))
+        return round(UP0+k0*n if not p.born else p.born[0]+k0*n-p.born[1]),[p.row(k*n,n,full) for k in range(k0,k1)],n
     def history(p,q):
         s=int(q.get("s",600)); un=int(q.get("now",0))
-        if "days" in q: return struct.pack("<4sIIIIHH",b"PCD1",600,0,int(p.up()),un,48,3)+b"".join(p.records(un))
-        up0,R,n=p.rows(s); w=20 if n==60 else 14; return struct.pack("<4sIIIIHH",b"PCH1",n,up0,int(p.up()),un,w*2,3)+b"".join(struct.pack(f"<{w}h",*r) for r in R)
+        if "days" in q: return struct.pack("<4sIIIIHH",b"PCD1",600,0,int(p.up()),un,48,p.boot)+b"".join(p.records(un))
+        up0,R,n=p.rows(s); w=20 if n==60 else 14; return struct.pack("<4sIIIIHH",b"PCH1",n,up0,int(p.up()),un,w*2,p.boot)+b"".join(struct.pack(f"<{w}h",*r) for r in R)
     def records(p,un):
         out=[]; un=un or int(time.time())
         if p.scn=="fresh": return out
-        for k in range(14*144):
-            age=(14*144-k)*600; u=un-age; h=(u%DAY)/3600; d=k//144
-            if d in(3,4) or (d==8 and h<9): continue               # the pack was off
+        up=int(p.up())
+        for k in range(14*144+1):   # the last one is still being written
+            age=(14*144-k)*600+240; u=un-age; bt=p.boot if up>=age else p.boot-1; first=up-age if up>=age else k*600; cov=600 if k<14*144 else 239; full=cov; h=(u%DAY)/3600; d=k//144
+            if d in(3,4) or (d==8 and h<9 and p.scn!="partial"): continue               # the pack was off
             run=17<=h<21; chg=7<=h<9+(d%3); sw=14 if run or h<6 else 0; hi=(12+(d*7)%23) if run else 5.0; lo=1.5; share=.5 if sw else 0; i=lo+(hi-lo)*share if sw else .4; pk=int(hi*13.2 if sw else 40)
             if run and k%31==0: pk=700+d*20
             o=0 if chg else i*13.2/6; inn=25*13.4/6*.9 if chg else 0; bins=[0]*10
             if sw:
                 b=min(10,int(hi*13.2/50));  
                 if b: bins[b-1]=230
+            q,s0=(65535 if chg else pk),round(10*(55+25*((h-13)/24))); o*=full/600; inn*=full/600
+            if p.scn in("partial","half"):   # current or voltage missing for part of the time: the energy is only what was measured
+                if d in(8,9) and p.scn=="partial": o=inn=0; q=0; sw=0; bins=[0]*10        # two days with truly no load, so one is a whole date
+                if p.scn=="partial" and k==7*144+20: cov=300; o/=2; inn/=2                # 5 of 10 min
+                if p.scn=="partial" and k==7*144+40: cov=0                                # a whole record
+                if p.scn=="partial" and d==7 and k%144==60: cov=598                       # 2 s: complete
+                if p.scn=="partial" and d==10 and k%144<72: cov=0                         # half a day
+                if p.scn=="partial" and d in(11,12): cov=0                                # two days, so one is a whole date
+                if p.scn=="half": cov//=2; o/=2; inn/=2                                   # every record half measured
+                if not cov: o=inn=0; q=65535; s0=65535; sw=0; bins=[0]*10
             v=lambda a:round(13200-3.95*a)
-            out.append(struct.pack("<IIHHHHHHHhhhHHHH10BH",k*600,0 if p.scn=="noclock" and k%3 else u,3,600,round(o*50),round(inn*50),pk,120,round(10*(55+25*((h-13)/24))),round(10*(20+h/8)),round(lo*10) if sw else NO,round(hi*10) if sw else NO,v(lo) if sw else 65535,v(hi) if sw else 65535,round(share*10000),sw,*bins,0))
+            out.append(struct.pack("<IIHHHHHHHhhhHHHH10BH",first,0 if p.scn=="noclock" and k%3 else u,bt,cov,round(o*50),round(inn*50),q,120,s0,round(10*(20+h/8)),round(lo*10) if sw else NO,round(hi*10) if sw else NO,v(lo) if sw else 65535,v(hi) if sw else 65535,round(share*10000),sw,*bins,0))
         return out
     def live(p):
         p.sim(); t=p.now(); f=p.fault; cl=p.state in("CLOSED","CHARGING"); i=p.I[-1] if cl else 0.0; c=[round(v/1000,3) for v in p.mv(i,p.soc)]; soc=p.soc/100; miss=p.scn=="sensors"
