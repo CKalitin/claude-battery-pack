@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: the in-depth build plan Chris asked for on 24 Dec (docs/build-plan/); outline first, to ops
+Current task: build plan (docs/build-plan/): seven section writers and a picture helper running; ops reviews it before Chris
 Blockers: Chris: pay the six orders on MB-52; tools question MB-56
 Next step: outline to ops, then sections by helpers, then a first-time-builder walk-through, then ops reviews
 

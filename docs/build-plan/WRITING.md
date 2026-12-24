@@ -32,3 +32,13 @@ Reader: Chris, an engineering student who solders and crimps well, alone at a be
 - Public repo: no addresses, order numbers, vendor people. No distributor stock counts.
 - Section starts with 2 to 4 sentences: what you have at the end, what must be finished before, total time, where you can safely stop.
 - Don't write what other sections cover; refer by section number ("section 6, C15").
+
+## Added 24 Dec 14:40 (from the review of the outline)
+- **Why line.** Every step whose reason isn't obvious gets one line after the title line: `**Why:** …` (why it's done, or what fails if it's skipped). Same for a surprising number or order. He wants to be able to defend every line.
+- **Gates.** At a point of no easy return write a gate step, titled `Gate: …`, with a table: check, how, limit, `reading ____`, and one line "Any box outside its limit: stop, and …". Gates: before the cells are joined (10), before the module goes into the shell (11, first step), before the main fuse goes in (12), before the first contactor close (12), before mains (12).
+- **Second person.** Mark a step that needs one: `**Second person:** in the room, because …` or `holds …`.
+- **One-shot parts.** Where a failed try uses something up (crimp, Kapton, tapped thread, adhesive, fuse, nylon screw, threadlocker cure), say so in "If it's wrong": how many spares the orders give, and what running out costs in days, if a source supports it.
+- **Orientation.** Anything that can be fitted the wrong way round (cell, pin 1, flex, bar, strap, disc spring, relay, fan, diode, connector) gets a sentence "right way round: …", a check that catches the wrong way, and a picture request.
+- **Dry run.** Section 10 starts with a rehearsal of the live steps with every stud covered or with stand-ins, tools taped, before any bar touches a cell.
+- **Waits.** For each 24 h wait give what requires it (maker's text, our own rule, or an estimate) in the text, so that he can see which are firm. Never shorten one.
+- **Spec limits for mains tests, bench supply, insulation tester, hot air, Powerpole crimper:** the tools aren't in an order yet. Name the tool, what it must be able to do, and mark it "not ordered yet".
