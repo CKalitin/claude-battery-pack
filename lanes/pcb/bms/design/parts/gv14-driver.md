@@ -129,7 +129,7 @@ Power loop J3 → J4 → Q_BQ → Q_ESP → GND: size for 5.5 A (≥ 2 mm traces
 - ⚠️ Bench: upper-FET V_GS during the kick (§5).
 - ⚠️ Intent §4 says "coil kick clamped": met by the GV14's internal TVS; update wording.
 
-## 12. A fan across the coil line (24 Dec 2026, asked by `main-battery`; proposal, not in the design)
+## 12. A fan across the coil line (24 Dec 2026, asked by `main-battery`; dropped the same day because it hides an open coil)
 Fan CFM-8015CF-130-301 between J4 pin 1 (+BATT, behind F201) and pin 2 (GV14_X2), 1 A fuse and 2 × 1N4007 in its red lead. From the netlist, datasheets and arithmetic; nothing measured.
 
 | Question | Answer |
