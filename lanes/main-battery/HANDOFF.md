@@ -2,7 +2,7 @@
 
 **Goal.** Claude battery pack v17 option D, ready to order. Chris, 24 Dec: "completely orderable and will have no issues nothing missed"; then "really beautiful set of blender renders … only after you finish everything else". Morning = one list: what to pay, what changed, what is open.
 
-**Current answer.** Design final, full check CLEAN 04:26, every review passed (24 Dec). ALL SIX ORDERS RELEASED for Chris to pay: MB-28 DigiKey, MB-30 McMaster, MB-31 SendCutSend (22 lines, USD 1,874.49, cart read back 04:39), MB-32 Bolt Depot, MB-54 four small shops, MB-55 local shops. Review result and morning list are on MB-52. Tools question: MB-56 (needs a thermometer with two wire probes, on no order).
+**Current answer.** Design final, full check CLEAN 04:26, every review passed (24 Dec). MB-31 SendCutSend ON HOLD since 24 Dec 10:51 until Chris picks the front plate's top row on MB-57 (dots or bar; candidate file cad/candidates/v17g_plate_front.dxf). The other orders are released for Chris to pay: MB-28 DigiKey, MB-30 McMaster, MB-31 SendCutSend (22 lines, USD 1,874.49, cart read back 04:39), MB-32 Bolt Depot, MB-54 four small shops, MB-55 local shops. Review result and morning list are on MB-52. Tools question: MB-56 (needs a thermometer with two wire probes, on no order).
 
 **Blender set: DONE 08:06** (five redone: a loose tie in the lid-off views). 33 pictures at 2400 px, all looked at: `versions/v17-option-d/renders/` (`v17b_01..09`, `v17c_*`), booklet `v17-studio-pictures-2026-12-24.pdf` on MB-39, main ones on MB-52, antenna on MB-53. Script `cad/render_blender.py`; full-size PNGs in `<scratchpad>/final`, booklet rebuilt by `<scratchpad>/booklet.sh`.
 
