@@ -81,7 +81,11 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 - Alternates: ring Panduit P18-56R-C (150 °C ✓ drawing A41263, DigiKey out of stock, 10 weeks); wire CNC Tech 3135-18 red silicone (150 °C, OD 2.72).
 - **The other M8 rings stay nylon, 105 °C** (main-battery's model, 40 °C room, not measured): 50 A stud 84 / 90 °C, 30 A stud 75, node A 74, node B 78. If Chris picks 175 A with the fan stopped (MB-60), three of them pass 90 °C: look at C11 to C14 again.
 - Insulation: the Kapton already wrapped over the ring at README step 15. No sleeve added.
-- Ring from TE's drawing ✓: hole centre to barrel end 15.70 max (was 21.8 to the sleeve end), width 11.91, hole 8.33, barrel OD 3.58 max and bore 1.55 min, tongue 0.79. The insulation (1.85) stops at the barrel mouth. Length 162 stays until main-battery sends the new route.
+- Ring from TE's drawing ✓: hole centre to barrel end 15.70 max (was 21.8 to the sleeve end), width 11.91, hole 8.33, barrel OD 3.58 max and bore 1.55 min, tongue 0.79. The insulation (1.85) stops at the barrel mouth. 
+- **Length stays 162 -0/+5** (24 Dec, ⚠️ provisional until main-battery's full check). Its new route is 116.0 from the barrel mouth (modelled 16.8 from the hole) to the back of the J3 plug.
+  - Minimum: 116.0 + 16.8 ring + 17.6 plug + 10 slack = 160.4, so 162 leaves 11.6 of slack at the worst offsets.
+  - Unfused limit (W3): with the new ring's barrel start (11.1 from the hole, worst case) the wire is at most 167 - 14.3 - 11.1 = 141.6; with 35 of board copper 176.6, under 178. The length can't pass 163.
+  - For `make_sheets.py`: new ring `off=(11.1, 16.8)`, route 116, and the W3 sum above.
 
 **Rev AG (24 Dec):** C14's note names the PN10-8R-L ring and the M4 screw; no length changed.
 
