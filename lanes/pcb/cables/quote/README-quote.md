@@ -1,8 +1,10 @@
-# Harness quotation request, rev AB (2026-12-24)
+# Harness quotation request, rev AC (2026-12-24)
+
+> **Not to be sent.** The lengths of C06, C09 and C16 below are void until new drawings exist, and `make_sheets.py --quote` is refused until then.
 
 Battery pack cable assemblies, released for quotation: 8 cable assemblies, each separate. Every part has an exact maker part number.
 
-**Quotation only. Please do not start production.** C06, C09 and C16 may get one more drawing revision (length; C16 may also lose its FG wire). Final drawings follow with the order.
+**Quotation only. Please do not start production.** The lengths of C06, C09 and C16 are not final, and C16 may lose its FG wire. Final drawings follow with the order.
 
 ## Scope
 | Cable | What it is | Vendor buys |
@@ -10,14 +12,14 @@ Battery pack cable assemblies, released for quotation: 8 cable assemblies, each 
 | C02 | Power taps: Mini-Fit Jr 6-pin (3 used), 3 × 18 AWG tails 162 / 120 / 340 mm, Panduit 5/16 ring each | – |
 | C04 | Coil adapter: Mini-Fit Jr 2-pin plug, 2 × 22 AWG 130 mm, free ends stripped 9.5 + tinned | – |
 | C05 | Relay lead: Mini-Fit Jr 6-pin (3 used), 3 × 22 AWG 140 / 170 / 150 mm; two ends with Panduit DNF18-250FIB-M push-ons, one end stripped 9.5, not solder-dipped | – |
-| C06 | Inverter remote: Mini-Fit Jr 2-pin to JST XHP-2, 2 × 22 AWG 170 mm | – |
+| C06 | Inverter remote: Mini-Fit Jr 2-pin to JST XHP-2, 2 × 22 AWG 170 mm (void) | – |
 | C07 | Push button with leads: Mini-Fit Jr 2-pin, 2 × 22 AWG 300 mm soldered to the switch lugs, booted | E-Switch PV1F240SS |
 | C08 | LED board: Mini-Fit Jr 4-pin to 4-pin, 1:1, 4 × 22 AWG 160 mm | – |
-| C09 | Fan with plug: fan leads trimmed to 110 mm, JST XHP-3 crimped | SameSky CFM-8015CF-130-301 |
-| C16 | 120 V AC output lead: JST VHR-6N (3 pins used), 3 × 18 AWG 270 mm to three stripped ends, no terminal, stripped 6 and tinned (rev Y; was strip 11 / 11 / 12.7, not tinned) | – |
+| C09 | Fan with plug: fan leads trimmed to 110 mm (void), JST XHP-3 crimped | SameSky CFM-8015CF-130-301 |
+| C16 | 120 V AC output lead: JST VHR-6N (3 pins used), 3 × 18 AWG 270 mm (void) to three stripped ends, no terminal, stripped 6 and tinned (rev Y; was strip 11 / 11 / 12.7, not tinned) | – |
 
 - **Quantity: please price 1 set and 2 sets** (one set = one of each cable above).
-- Parts list with quantities **per set**: `bom.csv`. Drawings: `harness-sheets-AB.pdf` (one page per cable; also as `Cxx.pdf`).
+- Parts list with quantities **per set**: `bom.csv`. Drawings: `harness-sheets-AC.pdf` (one page per cable; also as `Cxx.pdf`).
 - Lengths in mm between the datums printed on each sheet; the Length column on each sheet sets the tolerance.
 
 ## Tests (every assembly)
