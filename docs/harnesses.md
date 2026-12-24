@@ -251,6 +251,13 @@ P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/t
 - ✓ Cable ties modelled (`cad/ties17.py`, 20): 3 loops through deck-2 hole pairs, the rest bundle ties. Single leads (H2b, H5, PE) carry none.
 - Chris: the existing shunt harness, its far-end connector and length (H1).
 - Chris: vendor. Loombotic ≈ $2,245 vs NextPCB ≈ $495 (estimate, or $0 if Zep sponsors) vs PCBWay (unquoted).
+- **H7 antenna moves to the lid** (Chris, 24 Dec, MB-53; not in the CAD yet): jack at (x 56, y -47). Conditions, agreed with pcb:
+  - The coax shield is pack-. Tie the slack so no loop can reach pack+ metal (2151, contactor) or the hot fuse body, lid on or off. Coil R 7.5 mm or more.
+  - Tie point on the board side near the ESP32, so a pull never reaches the U.FL (about 30 matings ⚠️). Tie to jack: long enough to lay the lid beside the pack or stand it on edge; if 300 mm is not enough, take the outer nut off and leave the jack on its cable.
+  - Heat shrink over the jack's hex and ferrule tail, flange face left bare: a loose jack is bare pack- metal over pack+.
+  - Coat stays round the hole (no masking): the two Keystone 7687 shoulders total 1.62 mm, the coated lid is 1.70 to 1.97, a bare one 1.60.
+  - Free thread for the stub about 5.5 mm (was 4.2): check it seats before it bottoms (thread 5.8 deep by scale ⚠️).
+  - After fitting: jack to lid must measure open-circuit.
 - Lid parts chosen (2026-12-03, inlet changed to the Schurter 6100-3 screw-on in MB-23): Schurter 6100-3 inlet, Qualtek outlet (since MB-47 the 738W-X2/35 with solder lugs; was the 739W-X2/45 IDC), E-Switch PV1F240SS button; PE: one splice by the lug (C17; on the lid stud since MB-47). NTC probe (TEWA TT02, picked 2026-12-15) dropped 2026-12-16: no J9 on the board, TH1301 senses box air. Antenna picked 2026-12-04 (MB-34): Linx ANT-2.4-LCW-RPS + CSI-RGFB-300-UFFR on the rear plate.
 - ⚠️ Confirm: Tesla J1 housing, relay coil tab size, fan lead wires and length, NPB-360 TB wire range for 10 AWG.
 
