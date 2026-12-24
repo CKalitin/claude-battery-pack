@@ -41,7 +41,7 @@ This section is for later: opening and closing the finished pack, changing a fus
 
 **Why this order:** the contactor may break a load current, a plug never should. And a mains cord left in is the one thing here that can kill you.
 
-**Have ready:** a box or books as high as the pack, about 420 mm, on the side of the front plate; dry cardboard; Kapton; snips; two 8 mm spanners; 2 mm hex bit.
+**Have ready:** a box or stack of books **about 370 mm** high beside the converter-side wall, with two strips 10 mm thick on it, as in 12.10; dry cardboard; Kapton; snips; two 8 mm spanners; 2 mm hex bit.
 
 1. **Wall cord out of the wall, then out of the inlet.** Put it in another room. Switch every load off at its own switch.
 2. One press: the contactor opens, one clack. No clack: 14.11. Then hold the button 10 s and let go: the board is off.
@@ -51,7 +51,7 @@ This section is for later: opening and closing the finished pack, changing a fus
 6. Take out the six lid screws. Keep the washers.
 7. Lift the lid's antenna side about 80 mm. Snip the cable tie on the antenna coil and let the coil out.
 8. Hold the jack from inside, take its nut off, and leave the jack on its cable. Wrap it in Kapton at once: its metal is pack minus. Keep the two nylon washers.
-9. Lift the whole lid 100 to 150 mm, level. Unplug C16 from the inverter and J8, by their housings. Then turn the lid forward onto the box, its front edge against the front plate. It stays on two leads, the mains lead and the chassis lead. **Never down onto the bench.**
+9. Lift the whole lid 100 to 150 mm, level. Unplug C16 from the inverter and J8, by their housings. Then turn it over sideways, like an opened book cover, upside down onto the box beside the converter-side wall, about 5 mm off it. Lay Kapton on that wall's top edge first. It stays on two leads, the mains lead and the chassis lead. **Never down onto the bench.** <!-- src: README 17 (b), the same position as in 12.13 -->
 10. Strap foot nut off, then the top nut. One at a time, taped socket. Lift the B+ ring off and wrap it in Kapton at once. Lift the strap out. Two layers of Kapton over the main fuse.
 11. J1 straight out. Kapton over its fingers.
 12. Only now any of J2 to J7, if you need to. **J4, the contactor's coil, comes out first.** It sits about 70 mm from J3. J3's close neighbour is J5, only 1.2 mm away: read the label twice. <!-- src: pin-check-AH; 11.20 -->

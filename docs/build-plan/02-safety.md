@@ -87,7 +87,7 @@ Someone who knows where the breaker is, can call 911 and has read the emergency 
 
 - the first busbars and the flex on the cells (10.8 to 10.10): in the room,
 - lifting and lowering the cell module into the case (they also lift),
-- soldering and crimping beside the main fuse block (6.26 to 6.28): in the room,
+- laying the open lid beside the pack and bolting its earth rings, with the main fuse block live under cardboard (12.13 and 12.14): in the room,
 - the first closing of the contactor,
 - the first time the wall cord goes in,
 - the first charge, at least for its first hour,

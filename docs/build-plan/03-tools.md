@@ -279,7 +279,7 @@ The Korad ends at exactly 10 A, so there is no margin. 9.9 A is fine: divide by 
 3. **Dirty table:** vise, tapping, filing, sawing. Another table, 2 m away or in another room. Copper chips in the module are a short.
 4. **Electrical corner:** supply, soldering iron, meter.
 5. **Cells:** on the floor against a wall in their box, studs covered, not under the table you file on. Nothing that burns above or beside them.
-6. **Support for the open lid:** find a box about 420 mm high that stands firmly. The lid rests on it in section 12, because its leads don't reach the bench. <!-- src: README step 17 -->
+6. **Support for the open lid:** find a box or a stack of books **about 370 mm** high that stands firmly, and two strips 10 mm thick to lay on it. The open lid rests on it beside the converter-side wall in section 12, because its leads don't reach the bench. Not higher: on 420 mm the mains lead is nearly taut. <!-- src: README step 17 -->
 7. Light from two sides, so that you see into the pack without your own shadow.
 8. This plan, the record sheet and a pen on a stand, not on the build table.
 

@@ -410,6 +410,15 @@ Rule (ops): the budget's reference current is the approved continuous limit, not
 | 175 A | 111 °C | 130 °C | 128 °C | 147 °C |
 | Highest current that keeps the peak at 100 °C | 157 A | 135 A | 124 A | 107 A |
 
+One hour of the fastest repeats a 140 A budget allows, after a full 140 A discharge (`hour140.py`), highest joint:
+
+| Pattern | 25 °C, fan / no airflow | 40 °C, fan / no airflow | 40 °C, bad joints, fan / no airflow |
+|---|---|---|---|
+| 157 A 30 s, 0 A 8 s (first release) | 70 / 83 °C | 86 / 99 °C | 93 / 105 °C |
+| 300 A 30 s, 0 A 108 s | 91 / 103 °C | 107 / 120 °C | 119 / 131 °C |
+
+The peaks don't climb from one burst to the next, so the budget's refill rate is right at 140 A; the first peak decides.
+
 **A 140 A reference doesn't meet the rule at 40 °C.** One burst needs about 107 A without airflow or 124 A with it; repeated bursts and bad joints need less. Size it from the temperature run's measurements.
 
 ### One limit that holds without airflow (24 Dec 2026, asked by ops)
