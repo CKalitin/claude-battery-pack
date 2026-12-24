@@ -8,7 +8,7 @@
 | | v17 |
 |---|---|
 | Cells | 8 × EVE LF105 LiFePO4, 4S2P: 12.8 V, 210 Ah, 2.69 kWh ([cells](docs/cells.md)) |
-| DC out | Anderson SB175. Designed for 175 A continuous, 300 A for 30 s (MB-21); plan on about **140 A** continuous until the temperature run has measured more (calculated: the fan may stand still when the inverter sleeps) |
+| DC out | Anderson SB175. Designed for 175 A continuous, 300 A for 30 s (MB-21; the first firmware release doesn't allow this burst); plan on about **140 A** continuous until the temperature run has measured more (calculated: the fan may stand still when the inverter sleeps) |
 | Charger / inverter | MEAN WELL NPB-360-12TB (≈ 20 A) / NTS-400P-112 (400 W, 120 V outlet) ([converters](docs/converters.md)) |
 | Power train | GV141BAX contactor, Tesla Model S shunt on the low side, Blue Sea 5191 (250 A MRBF main) and 2151 (30 A charger, 50 A inverter) ([fuses](docs/fuses.md), [power train](docs/power-train.md)) |
 | Control | BMS board (BQ76952 and ESP32-S3) over the inverter, built by PCBWay, arriving ≈ 8 Jan; cell-sense flex (lane `pcb`) |
