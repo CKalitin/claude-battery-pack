@@ -5,8 +5,8 @@
 
 ## Exact next step: Chris's answer on [PCB-30](https://projects.ckalitin.com/i/PCB-30)
 Drafts, thread IDs and the C05 drawing to attach: `~/private-info/battery/pcb/harness-order-20261224/README.md`.
-- **Send both:** record it with `issue decided`, reply in both threads word for word with the C05 PDF, set PCB-30 to `wait`, start `watch-for mail` on both vendors. By 29 Dec, `issue reask` PCB-30 with prices side by side, even if PCBWay is silent.
-- **NextPCB now:** send only `gretchen25-chosen.txt`, then show him the total when she answers.
+- **Send both:** record it with `issue decided`, reply in both threads word for word (`pcbway-confirm.txt`, `nextpcb-wait.txt`) with the C05 PDF, set PCB-30 to `wait`, start `watch-for mail` on both vendors. By 29 Dec, `issue reask` PCB-30 with prices side by side, even if PCBWay is silent.
+- **NextPCB now:** send only `nextpcb-chosen.txt`, then show him the total when she answers.
 - **Edit or Discuss:** change the drafts, `issue reask`, wait again.
 
 ## Prices (USD)
