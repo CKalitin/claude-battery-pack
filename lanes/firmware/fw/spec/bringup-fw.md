@@ -114,3 +114,4 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
    - First-use limit: opens above 40 A after 2 s (proposed), shunt reading, on by default and when the stored setting is missing or unreadable, cleared only by a two-step command on the page with the outputs off.
    - Charge timer: stops the charger after 8 h of charging. Open: the exact wording of EVE rev E 4.3.2, and what allows the next charge.
    - Not promised: per-pair resistance as proof of a tight joint. 0.1 mΩ on one cell's joint raises its pair by only about 0.02 mΩ, about 1 mV at 40 A.
+10. Calibration in the assembled pack (pcb message 1737, 2026-12-24): the console build must never be connected to real cells, so `ntc_off` can't be measured with its `adc` command there. The pack build needs its own way to show the uncalibrated reading of every ADC sensor. Change the calibration table with it.
