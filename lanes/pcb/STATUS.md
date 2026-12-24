@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: none active; waiting on vendors
+Current task: teammate pcb-harness (made 24 Dec UTC at Chris's request) owns the harness: cable sheets, vendor quotes (PCB-30), buy list. First job: 1 or 2 sets from NextPCB, reply drafted for his OK. main-battery asked for its input
 Blockers: PCBWay cable price (PCB-30); NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); [NextPCB sponsor contact] reply
 Next step: cable vendor choice to Chris on PCB-30 when PCBWay prices, by about 29 Dec at the latest (NextPCB coupon expires about 31 Dec); C05 push-on current rating, then its quote
 

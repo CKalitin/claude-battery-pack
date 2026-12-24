@@ -13,6 +13,7 @@
 - **PCB-36 closed:** stub antenna PRO-EX-348 is in the model. Wi-Fi check with the lid closed is step 24 of `bms/design/bringup.md`.
 
 ## Next steps
+0. Harness work belongs to teammate `pcb-harness` (Chris asked for it, 24 Dec UTC): forward it cable mail (W-7, W-8). If it is gone after a restart, respawn it from PCB-30 and this file.
 1. When PCBWay and NextPCB prices arrive, post them on PCB-30 and MB-44, then redo [PCBWay sponsor contact] sponsorship draft.
 2. Cables rev AA (22 Dec) reviewed and pushed: C10-C14 HOME BUILD, buy list (CAD 212 parts, 180 tools) on MB-44, cleared to order.
    - C10 and C05's 22 AWG AC_SENSE share one DNF10 on relay pin 30: sample crimps, 356 N / 36 N pull, Q5-3X-3/8 strain relief.
