@@ -49,7 +49,7 @@ Rear, front, near side and far side are as in section 5: rear end at your left, 
 9. Rehearse the bad moment: a tool falls on the module. Hands off, face away, wooden stick. Know where the stick lies.
 
 **Check:** you have done step 5 of this list once from start to end without looking anything up and without laying a tool on the cardboard.
-**If it's wrong:** A bar only fits when its tapped hole points outwards: it is turned round, or bar A and bar B are swapped. Bar B is the one with four square corners.
+**If it's wrong:** Every series bar fits any four neighbouring studs, so fitting proves nothing. Look for the tapped hole pointing outwards. If it doesn't: it is turned round, or bar A and bar B are swapped. Bar B is the one with four square corners.
 **If it's wrong:** The tape peels or the socket is too fat for it: wrap it again now, not above the cells.
 
 ### 10.2 Cut the four rods and fit their front nuts
@@ -251,7 +251,7 @@ Rear, front, near side and far side are as in section 5: rear end at your left, 
 ### 10.7 Gate: before the cells are joined
 *README 0c · 20 min · live: each cell, 3.2 V between its own two studs*
 
-**Why:** up to here a mistake costs an hour. From the first bar on, a turned cell is a dead short with no fuse. The marks on the tape don't count here, only the meter.
+**Why:** up to here a mistake costs an hour. A turned cell becomes a dead short with no fuse when the second or a later bar goes on. The first bar alone closes no loop, so a quiet first bar proves nothing. The marks on the tape don't count here, only the meter.
 
 **Have ready**
 - The clamped module with its film, all bars off

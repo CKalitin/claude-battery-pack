@@ -10,7 +10,7 @@
 | C | LED board and flex: solder, then bench test | LED board and flex, about 28 Dec |
 | D | Metal and copper: tap, chase, clean, dry fit; earth joints; power bay on the bench; start of its 24 h wait | SendCutSend, from 5 Jan |
 | E | Charger, inverter, relay and contactor alone on the bench | their parcels |
-| F | BMS board: hand soldering, firmware, bring-up steps 0 to 21 | BMS, about 8 Jan; scope and hot air |
+| F | BMS board: hand soldering, firmware, bring-up steps 0a to 21b | BMS, about 8 Jan; scope and hot air |
 | G | Cell module: clamp, bars, 24 h wait. Live from here | D |
 | H | Module into the shell, decks, power bay, leads, boards | F, G, vendor cables |
 | I | Fuse, strap, polarity, earth test, lid, mains tests | H |
