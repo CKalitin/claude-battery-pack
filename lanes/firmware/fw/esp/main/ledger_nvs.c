@@ -9,9 +9,9 @@ void ledger_nvs_load(pc_ledger_t *l) {
     pc_ledger_init(l, got ? &raw : NULL, got ? n : 0);
 }
 bool ledger_nvs_save(pc_ledger_t *l, uint32_t now_ms) {                 /* main task, outputs off only (a flash write stalls both cores) */
-    nvs_handle_t h; if (nvs_open("ledger", NVS_READWRITE, &h) != ESP_OK) return false;
-    const pc_ledger_blob_t *b = pc_ledger_seal(l, now_ms);
+    const pc_ledger_blob_t *b = pc_ledger_seal(l, now_ms);                /* first: it also starts the 10 min to the next try, or a failed open is retried every tick and the history never gets its turn */
+    nvs_handle_t h; if (nvs_open("ledger", NVS_READWRITE, &h) != ESP_OK) { l->dirty = true; return false; }
     const bool ok = nvs_set_blob(h, "blob", b, sizeof *b) == ESP_OK && nvs_commit(h) == ESP_OK; nvs_close(h);
-    if (!ok) l->dirty = true;                                             /* try again at the next chance */
+    if (!ok) l->dirty = true;                                             /* try again in 10 min, or at switch-off */
     return ok;
 }

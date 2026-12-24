@@ -69,7 +69,7 @@ One 48 B record every 10 min of time since boot; layout in `core/pc_days.h`. Eve
 - **Lost at a sudden power loss:** everything since the outputs were last off. At a crash: the unfinished record, up to 10 min. At a normal switch-off: nothing. The 24 h rows are RAM only and start empty at each boot; the page can fill older time from the 10 min records.
 
 ## Slow phones
-One web task serves everyone, also a website open. A history answer or the dashboard page (`index.html`) that isn't out after 15 s is cut off (`SEND_S` in `web.c`), and the browser sees a failed load, not a short one. The chunk being sent at that moment can add up to 5 s without progress (the server's send timeout).
+One web task serves everyone, also a website open. A history answer or the dashboard page (`index.html`) that isn't out after 15 s is cut off (`SEND_S` in `web.c`), and the browser sees a failed load, not a short one. **Known limit: the 15 s are not strict.** They are checked between chunks. The server's 5 s send timeout starts again after every bit of progress, so a phone that takes a few bytes every few seconds can stretch the 1 kB chunk being sent well past that.
 Calculated: two dated weeks are 97 kB and need 6.5 kB/s. The most the pack can send is 144 kB (the whole log and queue, all undated) and needs 9.6 kB/s. TCP sends at most 5,760 B per round trip here, so 144 kB fits up to a round trip of 0.6 s. Phones saving power answer in about 0.1 to 0.3 s: 2.5 to 7.5 s. ⚠️ bench.
 **Why 15 s for the page too:** it is 80 kB, 14 round trips. At 0.3 s each it takes 4.2 s, which leaves about 11 s for lost packets; the limit is reached at 5.3 kB/s or a round trip of 1.1 s. That is less than the two weeks need, so a phone that can read the history can load the page. A longer limit would only help phones that can't use the page afterwards, and would keep a website open waiting longer.
 
@@ -108,6 +108,6 @@ The firmware knows only the time since boot: it is its own Wi-Fi network without
 
 ## Open
 - ⚠️ The new partition needs one flash over USB. An update over Wi-Fi doesn't change the partition table; without the partition the history works from RAM only and says so on the console.
-- ⚠️ Bench: longest gap between two 10 ms ticks while two phones load history; minimum free heap, and the stack margin of the main task and of the web task, with Wi-Fi, two pages open and an update; time of one record write, of an erase and of one two-week answer over weak Wi-Fi; shunt noise against the 2 A band; delay of the pair voltages against 0.3 s; RAM and clock through a watchdog reset.
+- ⚠️ Bench: longest gap between two 10 ms ticks while two phones load history; minimum free heap, and the stack margin of the main task and of the web task, with Wi-Fi, two pages open and an update; time of one record write, one erase, one NVS save and one two-week answer over weak Wi-Fi; switch-off with a full queue after 2 days closed (how long it takes, and no watchdog reset); shunt noise against the 2 A band; delay of the pair voltages against 0.3 s; RAM and clock through a watchdog reset.
 - Delete the old JSON format (`pc_hist_json`, about 45 lines) once the new page is in.
 - For Chris: is losing records beyond 2 days of uninterrupted closed contactor acceptable? More costs 6.9 kB of RAM a day.
