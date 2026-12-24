@@ -1,11 +1,11 @@
 # pcb status
 
-Current task: none active; handover to harness waits on Chris (PCB-38)
-Blockers: Chris on PCB-30 (send the two cable emails?); main-battery's new lengths for C06, C09, C13, C14, C16 (sockets were modelled wrong, inverter up 3 mm); cell-stack measurement (MB-52) for the flex; NextPCB shipping of LED and flex, est. 28 Dec (PCB-22)
-Next step: when ops says harness is up: `issue owner PCB-30 harness`, narrow W-7 and W-8, shut the helper down, close PCB-38
+Current task: second source for DMN61D8L-7 (SZNUD3124LT1G at Q1101/Q1102 only), with a fresh reviewer
+Blockers: cell-stack measurement (MB-52) for the flex; NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
+Next step: send the review result to main-battery for the DigiKey order (MB-28), then record it in charger-relay-driver.md, inverter-remote.md and sourcing/hand-fit-digikey.md
 
-Last result: 24 Dec: PCB-30 emails corrected (lengths not final); BMS tails cut to 0.7 mm in the hand-solder notes; C13 and C14 get two PN10-56R-D rings per stud (cables rev AD), routes and lengths pending from main-battery
-Idle-ok: waiting on Chris (PCB-38, PCB-30, MB-52) and vendors (PCB-22)
+Last result: 24 Dec: cables, PCB-30 and cable mail handed to harness (PCB-38 closed, helper shut down); hand-solder parts list priced for MB-28
+Idle-ok: waiting on the part review, Chris (MB-52) and vendors (PCB-22)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
