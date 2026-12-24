@@ -26,7 +26,7 @@ Routes: `docs/harnesses.md` section 3b, "Current routes, 24 Dec 2026". A length 
 |---|---|---|---|
 | C02 LOAD+ | 120 | 150 | stud moved; unfused wire and board copper 156.7, limit 178 |
 | C02 GND | 340 | 380 | new lane along the -y side |
-| C03 | 140 | 110 | ring turned to +y, shorter route |
+| C03 | 140 | same | rear ring stays at -y: at +y its sleeve blocks the fan |
 | C05 AC_SENSE | 150 | 160 | bare end 19 instead of 9.5, folded double so C10's push-on grips it |
 | C06, C09 | 170, 110 | same | the corrected sockets still fit these lengths |
 | C10, C11, C12 | 140, 320, 260 | 130, 390, 280 | new routes; bare strands in the charger's clamp, no ferrule |
@@ -279,7 +279,7 @@ NextPCB would not quote: "Supplied Parts: The specifications for the supplied pa
 |---|---|---|---|---|
 | C01 | Shunt, J2 | **Not ordered: Chris already has the shunt harness (3 Dec, via ops)** | Dropped | - |
 | C02 | Power taps, J3 | Custom: Alpha 3075 18 AWG, 3 × Panduit PN18-56R-C M8 rings; B+ 162, LOAD+ 150 | **Released** | **On hold (rev AH)** |
-| C03 | Chassis, H201 (H2b) | Alpha 3051 22 AWG green/yellow, Panduit PN18-6R-C M3 ring both ends, D58: H201 → rear plate −y S-M3-0 nut, 110 (route 54) | **Home build** | **On hold (rev AH)** |
+| C03 | Chassis, H201 (H2b) | Alpha 3051 22 AWG green/yellow, Panduit PN18-6R-C M3 ring both ends, D58: H201 → rear plate −y S-M3-0 nut, 140 (route 90) | **Home build** | **On hold (rev AH)** |
 | C04 | GV14 coil, J4 | Adapter: Molex 39-01-2020 + 2 × 39-00-0038, Alpha 3051 22 AWG red / black 130, ends stripped 9.5 + tinned; CWT-9002 sleeves are Chris's step (not supplied) | **Released** | - |
 | C05 | Relay + AC sense, J6 | Custom: 2 × Panduit DNF18-250FIB-M (86, 85); AC_SENSE 22 AWG free end, crimped with C10 on pin 30 | **Released** | - |
 | C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | **Released** | **On hold (rev AH)** |
