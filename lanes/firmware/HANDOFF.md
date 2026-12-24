@@ -1,20 +1,19 @@
-# Handoff, firmware (2026-12-24)
-**Goal:** firmware and website of the pack. The dashboard Chris approved ("alright I love it", D11) is built and on master.
-**State (all on master, nothing has ever run on hardware)**
-- Website control (close, open, clear fault), rules in `fw/spec/web-control.md`.
-- Stored history, `fw/spec/history.md`: 1 s rows 10 min, 1 min rows 24 h, 10 min records at least 18 days in flash partition `hist`. The first install needs one USB flash (new partition). Over 2 days on without a break loses the oldest records (accepted).
-- Page `web/dashboard/index.html`; tests `web/test/dash_test.py`, `dash_server.py`, `dash_mutate.py`. Design source: `web/ideas/`.
-- Demo `web/demo/` (README there): https://claude.ai/artifact/Uj47B8k7M88qJhY68otdBy
-- X1b names the blown 50 A inverter fuse (main-battery, 1334), simulated in `test_core.c`. The fault is kept in RAM only.
-- Independent review cleared 8cddc74d; the later changes are its small fixes, the page's 15 s limit and the "Recording stopped" sentence, checked by tests and by me, not by the reviewer.
-**Open threads**
-1. FW-6 (dashboard) is in review with Chris: act on what he says. FW-3: website control.
-2. Front display runs on the REV C board (617 LEDs, top row = 21 round holes since MB-57). FW-7 asks Chris: fill (today) or digits (drawn only in `fw/sim/led_preview.py`). Then a front-LED warning before auto-off. An LED eFuse fault (E_LED) still blocks closing: kept, a short on that rail is a reason.
-3. A client on the pack's Wi-Fi that sends a few bytes every 4 s can hold the web task without limit (ESP-IDF reads the header). Lid button and protection don't depend on it.
-4. Delete the old JSON history format, nothing on the page needs it any more (check first).
-5. Better drawing of the shunt (Chris: "later problem").
-6. Last fault after a restart: done, on master (`fw/core/pc_last`; known limits in `runtime-safety.md` §5). One page check ("over 5 min without use: forgotten") failed once in 14 runs, cause unknown; it now shows which half fails.
-**Before the first live output (bench):** longest gap between ticks with two phones loading history; switch-off with a full queue; time of one record write, erase and NVS save; free heap and stack margins; blown-fuse test with the DC output unloaded; pump scope traces and LED rail current; chattering lid contact. Lists in `history.md`, `web-control.md`, `runtime-safety.md`.
-**Rules:** the repo is public; the Tufte book stays out of every repo, page and artifact; the reviewer of safety logic is always fresh.
-8. Before the boards arrive (about 11 Jan), after the safety hunt: six items in `fw/spec/bringup-fw.md`, last section (pack build settings and passwords from a private file, plain bring-up build, ALERT after the simulator check, hang test, LOAD+ per gate pulse, insulation monitor). Tell main-battery and pcb when the build step changes.
-9. Promised ops (message 1641), after the safety hunt: flashing from the host. Send chip, USB type and ID; files, offsets, flash settings and read-back check per build; bootloader by hand; checklist for "pack image released"; whether a bare dev board with this chip exists.
+# Handoff: firmware agent (rewritten 2026-12-24, 16:20 Vancouver)
+**Goal:** safe pack firmware (`fw/`) and dashboard (`web/`). Nothing has run on hardware. No pack image is released.
+
+**Now: safety hunt, issue FW-8** (ordered by ops, message 1618). Hunt 1 (Fable, 21:26-21:47 UTC) and hunt 2 (Opus) are done: 0 critical, 2 high, 8 medium, 13 low. Notes: `~/.cache/bms-hunt/`.
+- Uncommitted in the checkout: fixes for both hunts (crash path, shunt echo, CONFIG_UPDATE, torn reads, relay wait, shutdown edges, burst budget; bring-up console, auto-off, /status, page) and `fw/hosttest/` (real ESP files on the host, mutants).
+- Next: read the helpers' reports, fresh Opus review of the pack files (bring-up review is running), all tests, builds off/on/bu/rt, commit, push. Then:
+  - ops: findings by severity, tests, fixes, unproven, Fable times.
+  - pcb: confirm the console change is in (they then add the 1 kΩ lead B+ to LOAD+ in steps 11, 11b, 15); time limit for the three pins after a crash; `crash` commands.
+  - main-battery: steps for the opening-time test (command, pin, limit with spec line, build).
+- Open findings from the host tests: self-test start fails in about 2-4 % (1-tick delay in bq_dm_read), K1101 build never turns the inverter on, C1 trips after 20 ms with SOC unknown.
+
+**Waiting for Chris:** FW-9 (BQ host watchdog; OTP waits for it), FW-10 (timers that restart on one good sample; not built), MB-60 (continuous limit), FW-7 (front lights: fill or digits), FW-6 and FW-3 (review).
+
+**If MB-60 = 140 A:** PC_CONT_A itself becomes 140 (no second cap). Tests: 157 A held opens after about 30 s, also after 140 A; one-hour burst pattern after main-battery's rerun. 150/175 A steps only by a two-step setting on the page, RAM only. 175 A also needs the charge level passed to the core (today unknown, so 157 A). Optional first-use steps 40/80/120/150 A.
+**8 h charge stop** (EVE rev E 4.3.2): not built, needs Chris's yes; main-battery asks.
+
+**Before the boards (about 11 Jan 2027):** list and release conditions at the end of `fw/spec/bringup-fw.md`; for ops (message 1641): chip and USB ID, files and offsets, manual bootloader, release checklist.
+
+**Where:** specs `fw/spec/`, host tests `fw/sim`, `fw/selftest`, `fw/hosttest`; builds `heavy-run bash fw/esp/mkbuild.sh off|on|bu|rt`; page tests `web/test`; demo artifact slug e085e586-88b0-4eff-b305-b945c39ab084.
