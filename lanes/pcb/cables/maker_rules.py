@@ -27,7 +27,7 @@ PN = "Panduit drawing A41543 rev 15A (06-15-26), sh. 1"
 BSD = "Molex SD-19164-029 rev B (2024-06-21), table"
 FSD = "Panduit FSD82-12-C: drawing A41667 (N41667BA/30), sh. 2"
 PN10 = "Panduit PN10-56R-D: drawing A41186 rev 14, sh. 1"
-DPF = "Panduit DPF10-250FIB-D: drawing A41462 rev 13 (09.21.12), sh. 1"
+DNF10 = "Panduit DNF10-250FIB-D: drawing A41196 rev 20 (10/17/2019), sh. 1"
 DNF = "Panduit DNF18-250FIB-M: drawing A41196 rev 20 (10/17/2019), sh. 1"
 # key -> list of (rule, maker's words, source or None if not read, kind, lo, hi)
 #   kind: "awg" (thickest, thinnest AWG), "od" (min, max insulation OD mm), "cma" (min, max circular mils of all
@@ -92,7 +92,7 @@ LOOSE = [
  ("C16 L/N joint WAGO 221-412 (replaces BSD_14/BSD_18 at next sheet rev)", "Conductor range, per clamp", "\"Solid conductor 0.2 … 4 mm² / 24 … 12 AWG\"; \"Stranded conductor 0.2 … 4 mm² / 24 … 12 AWG\"; \"Fine-stranded conductor 0.14 … 4 mm² / 24 … 12 AWG\"", "WAGO 221-412 data sheet, version 10.12.2026, p. 3", "A14S 14 AWG solid in one clamp, A18 18 AWG stranded in the other (one conductor per clamp, 2 clamps)", "PASS", ""),
  ("C16 L/N joint WAGO 221-412", "Ratings", "UL: \"Rated voltage (UL) 600 V\", \"Rated current UL 20 A\"; IEC 450 V / 32 A; cULus UL 486C E69654; T85, 105 °C continuous", "WAGO 221-412 data sheet, version 10.12.2026, pp. 2-4", "120 VAC, 4 A (400 W / 110 V); lid ambient < 85 °C", "PASS", ""),
  ("C16 L/N joint WAGO 221-412", "Strip length and fit", "\"Strip length 11 mm\"; 13.1 x 8.3 x 18.6 mm (w x h x d)", "WAGO 221-412 data sheet, version 10.12.2026, p. 3", "vendor strips 11 and closes the lever; lid fit confirmed by main-battery 10 Dec (v17 STL voxel check: 28 x 10 x 21 free side by side at ~(131, 56, 304.5); keep out of y < 42 over the 5191 lift-out and the strap-top nut; levers closed before the lid shuts; tied to the A2 bundle)", "PASS", ""),
- ("P24", "Vendor wire, lugs, heat shrink", "MPNs picked 2026-12-12: FER10 Panduit FSD82-12-C, R8_10 PN10-56R-D, QC10 DPF10-250FIB-D, QC18 DNF18-250FIB-M (PB10 TE 62253-2 earlier); F8_10 none", None, "cables C05, C10-C14 BLOCKED / PROVISIONAL; sheets take the MPNs at the next rev", "OPEN", ""),
+ ("P24", "Vendor wire, lugs, heat shrink", "MPNs picked 2026-12-12: FER10 Panduit FSD82-12-C, R8_10 PN10-56R-D, QC10 DNF10-250FIB-D, QC18 DNF18-250FIB-M (PB10 TE 62253-2 earlier); F8_10 none", None, "cables C05, C10-C14 BLOCKED / PROVISIONAL; sheets take the MPNs at the next rev", "OPEN", ""),
  ("F8_10 M8 flag ring, 12-10 AWG", "Part number exists", "no catalog M8 (5/16 in) flag for 12-10 AWG (DigiKey API, TE 36269-36274 stop at 1/4 in, JST FG5.5 to #10; 2 web searches); none needed now", None, "C11, C13 (2151 studs): straight Panduit PN10-56R-D (main-battery OK 12 Dec). C12, C14 (node B): Klauke 41R8 (below). F8_10 leaves the sheets at the next rev", "PASS", ""),
  ("Node B lug Klauke 41R8 (C12 P2, C14 P4)", "Fit at node B", "90 deg tubular lug, 6 mm2, M8, tinned Cu: b 14, c1 10.0, l3 13, d4 6.5, d2 8.4 (\"41R8 ... M8 ... 3,5 9 14 8,4 6,5 10,0 13\"); STEP: t 1.40, barrel axis 16.25, top 14.8", "Klauke main catalogue 2014, p. 36; Klauke STEP 41R8.stp (2020-09-18)", "main-battery 12 Dec, cad/checks/nodeb_klauke_41R8.py: full v17 build with both lugs, no interference; + copper 40.0 (>= 10), chassis 16.3 (>= 7); P2 barrel to P4 tongue 0.87 (same node); length change < 2", "PASS", ""),
  ("Node B lug Klauke 41R8", "Conductor class", "\"For multi-stranded round shaped conductors e.g. VDE 0295 Class 2\"", "Klauke main catalogue 2014, p. 36", "UL3321 10 AWG is finer stranded than class 2 ⚠️: ask Klauke, or the crimp die / first-article pull test must show it", "OPEN", ""),
@@ -116,10 +116,10 @@ RULES.update({
            ("Insulation OD", "\"Ø .120 [3,05] MIN WIRE INSULATION\"; \"Ø .225 [5,72] MAX WIRE INSULATION\"", PN10, "od", 3.05, 5.72),
            ("Hole, length, strip, tool", "5/16 in, H .33 [8,4]; L 30.7, W 13.2, M (hole centre to sleeve end) .95 [24,1]; \"WIRE STRIP LENGTH: 9/32\" [7,1 mm +0,8 -0]\"; tools CT-1550/1551 (\"NOT UL/CSA WITH #10AWG SOLID\"), CT-2500", PN10, "note", "OPEN",
             "M8 stud fits. 2151 studs (C11 P1b, C13 P3): main-battery 12 Dec says straight rings fit; harness17 models them straight (lugS, hole-to-wire 30 / 24, ring Ø17), so this replaces F8_10 there. Node B (C12, C14): NOT this part (main-battery 12 Dec sweep: a straight or flag ring hits the SB175, deck 2, the shunt PCB or the wall at every exit angle); C14 needs a 90 deg up-turned ring, MPN open. Strip 7.1 not on the sheets yet")],
- "QC10": [("Tab size", "\".250 X .032 [6,3 X 0,8]\"", DPF, "note", "PASS", "relay tabs 6.3 x 0.8 (TE V23134)"),
-          ("Wire size", "\"12-10 | 4,0-6,0 | YELLOW\"; \"STRANDED COPPER WIRE ONLY\"", DPF, "awg", 10, 12),
-          ("Insulation OD", "MAX \".22 [6,0]\", MIN \".14 [3,6]\"", DPF, "od", 3.6, 6.0),
-          ("Current, strip, tool", "no current rating stated; strip 3/8 [9,5] +1/32 -0; tools CT-1550 / CT-1551", DPF, "note", "OPEN",
+ "QC10": [("Tab size", "\".250 X .032 [6,3 X 0,8]\"", DNF10, "note", "PASS", "relay tabs 6.3 x 0.8 (TE V23134)"),
+          ("Wire size", "\"12-10 | 4,0-6,0 | YELLOW\"; \"STRANDED COPPER WIRE ONLY\"", DNF10, "awg", 10, 12),
+          ("Insulation OD", "INSUL. DIA. \".22 [6,0]\" (no minimum given)", DNF10, "od", 0, 6.0),
+          ("Current, strip, tool", "no current rating stated; strip 3/8 [9,5] +1/32 -0; tools CT-1550 / CT-1551", DNF10, "note", "OPEN",
            "20 A through one 0.250 receptacle not rated by Panduit ⚠️ (C11 is BLOCKED on this and on the relay position anyway)")],
  "QC18": [("Tab size", "\".250 X .032 [6,3 X 0,8]\"", DNF, "note", "PASS", "relay 85/86 tabs and the 62253-2 piggyback male tab, 6.3 x 0.8"),
           ("Wire size", "\"22-18 | 0,5-1,0 | RED\"; \"STRANDED COPPER WIRE ONLY\"", DNF, "awg", 18, 22),
@@ -127,8 +127,8 @@ RULES.update({
           ("Strip and tool", "strip 9/32 [7,1] +1/32 -0; UL tools CT-1525, CT-2500", DNF, "note", "OPEN", "strip 7.1 and tool not yet on sheet C05")],
 })
 NOT_CHOSEN = ("F8_10",)
-MPN_PICK = {"FER10": "Panduit FSD82-12-C", "R8_10": "Panduit PN10-56R-D", "QC10": "Panduit DPF10-250FIB-D", "QC18": "Panduit DNF18-250FIB-M"}
-SKIP = ("NONE", "STRIP", "PARTT", "PART", "OPEN", "STRIP8", "SS9002")
+MPN_PICK = {"FER10": "Panduit FSD82-12-C", "R8_10": "Panduit PN10-56R-D", "QC10": "Panduit DNF10-250FIB-D", "QC18": "Panduit DNF18-250FIB-M"}
+SKIP = ("NONE", "STRIP", "PARTT", "PART", "OPEN", "STRIP8", "STRIP6T", "STRIP_C10", "SS9002")
 
 
 def landing():
@@ -168,7 +168,7 @@ def rows():
                 if kind == "awg":
                     v = W.get("awg"); ours.append(f"{wk} {v} AWG"); ok = v is not None and lo <= v <= hi
                 elif kind == "od":
-                    v = W.get("od"); ours.append(f"{wk} OD {v[0]}-{v[1]}" if v else f"{wk} OD ?"); ok = bool(v) and lo <= v[0] and v[1] <= hi
+                    v = W.get("od"); ours.append((f"{wk} OD {v[0]}-{v[1]}" + (f" ({W['od_flag']})" if W.get("od_flag") else "")) if v else f"{wk} OD ?"); ok = bool(v) and lo <= v[0] and v[1] <= hi
                 else:  # cma: the TE 35605 PE splice takes 4 x 18 AWG
                     v = 4 * 1624; ours.append(f"4 x {wk} = {v} CMA (18 AWG 1,624 CMA nominal)"); ok = lo <= v <= hi
                 if not ok:
