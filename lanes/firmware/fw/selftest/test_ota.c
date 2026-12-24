@@ -9,6 +9,7 @@ int main(void) {
     T(ota_guard(&ok) == OTA_OK, "all clear: accepted");
     ota_ctx_t c = ok; c.authed = false; c.core_ready = false; T(ota_guard(&c) == OTA_NOT_AUTH, "auth checked first");
     c = ok; c.core_ready = false; T(ota_guard(&c) == OTA_NOT_READY, "contactor not open: refused");
+    c = ok; c.close_starting = true; T(ota_guard(&c) == OTA_NOT_READY, "a close just started, core state still old: refused");
     c = ok; c.chg_relay_on = true; T(ota_guard(&c) == OTA_CHG_RELAY, "charger relay on: refused");
     c = ok; c.job_running = true; T(ota_guard(&c) == OTA_BUSY, "job running: refused");
     c = ok; c.min_cell_mv = 3199; T(ota_guard(&c) == OTA_LOW_SOC, "3.199 V: refused");

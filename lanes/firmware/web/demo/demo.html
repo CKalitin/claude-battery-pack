@@ -12,7 +12,7 @@
 <section class="demo" aria-label="Demo controls">
   <h1>Demo: this is a pretend pack</h1>
   <p>The dashboard below is the real page. The pack behind it is simulated in your browser, so nothing here can touch hardware. The website password is <b>demo</b>.</p>
-  <div class="row"><b>Lid button</b><button type="button" data-a="short">Short press</button><button type="button" data-a="long">Hold 3 s (clear fault)</button><button type="button" data-t="held" aria-pressed="false">Keep it held down</button></div>
+  <div class="row"><b>Lid button</b><button type="button" data-a="short">Short press</button><button type="button" data-a="long">Hold 3 s (open, or clear fault)</button><button type="button" data-t="held" aria-pressed="false">Keep it held down</button></div>
   <div class="row"><b>Plugged in</b><button type="button" data-t="load" aria-pressed="false">300 W load</button><button type="button" data-t="ac" aria-pressed="false">Charger</button></div>
   <div class="row"><b>Cause a fault</b><button type="button" data-a="E_OC">Over-current</button><button type="button" data-a="two">Two faults at once</button><button type="button" data-a="E_BQ">Cell too low</button><button type="button" data-a="E_X2">Coil powered by itself</button></div>
   <div class="row"><b>Other</b><button type="button" data-t="wifi" aria-pressed="false">Lose Wi-Fi</button><button type="button" data-t="hot" aria-pressed="false">Hot cell</button><button type="button" data-t="idle" aria-pressed="false">About to auto-off</button><button type="button" data-a="reset">Start over</button></div>
@@ -78,7 +78,7 @@ window.fetch = async (url, o = {}) => {
 };
 const ACT = {
   short() { step(); epoch++; if (isFault()) return "Short press during a fault: the front display would show the fault code. Nothing else happens."; if (!whyNot("open")) { doOpen(); return "Short press: opening the contactor."; } if (p.sw.held) return "The button is already held down. Let go first."; const w = whyNot("close"); if (w) return "Short press: refused, " + w + "."; doClose(); return "Short press: closing, precharge first."; },
-  long() { step(); epoch++; const w = whyNot("clear"); if (w) return "Hold 3 s: refused, " + w + "."; doClear(); return "Hold 3 s: fault cleared, the self-test is running."; },
+  long() { step(); epoch++; if (!whyNot("open")) { doOpen(); return "Hold 3 s: the contactor opens as soon as the button goes down."; } const w = whyNot("clear"); if (w) return "Hold 3 s: refused, " + w + "."; doClear(); return "Hold 3 s: fault cleared, the self-test is running."; },
   E_OC() { fault("E_OC"); return "Over-current: the contactor opened and the fault is latched. Clear it under Control."; },
   two() { fault("E_OC", "E_BOOT"); return "Two faults: the page names both, and asks about both before clearing."; },
   E_BQ() { fault("E_BQ"); return "Cell too low: clearing is refused until the cell is back at 3.00 V. Press Charger to bring it up."; },
@@ -86,7 +86,8 @@ const ACT = {
   reset() { p = fresh(); epoch++; q("[data-t]").forEach(b => b.setAttribute("aria-pressed", "false")); return "Fresh pack: contactor open, no faults."; }};
 const TOG = {held: ["The lid button is held down: the website now refuses to close.", "Lid button let go."], load: ["300 W load plugged in. It draws power once the contactor is closed.", "Load unplugged."], ac: ["Charger plugged in. It charges once the contactor is closed.", "Charger unplugged."], wifi: ["Wi-Fi lost: after 3 s the page says its values are old. The contactor stays as it was.", "Wi-Fi is back."], hot: ["One cell at 56 °C: a warning before the pack stops by itself at 60 °C.", "Cell temperature back to normal."], idle: ["Nothing used for almost an hour: the page warns before the pack switches off.", "Auto-off warning gone."]};
 q("[data-a]").forEach(b => b.addEventListener("click", () => tell(ACT[b.dataset.a]())));
-q("[data-t]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.t, on = p.sw[k] = !p.sw[k]; b.setAttribute("aria-pressed", on); if (k === "held") epoch++;
-  let t = TOG[k][on ? 0 : 1]; if (k === "ac" && on && p.low) { p.low = false; t = "Charger plugged in: the low cell is back above 3.00 V in this demo. Now clear the fault."; } tell(t); }));
+q("[data-t]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.t, on = p.sw[k] = !p.sw[k]; b.setAttribute("aria-pressed", on); let t = TOG[k][on ? 0 : 1];
+  if (k === "held") { step(); epoch++; if (on && !whyNot("open")) { doOpen(); t = "The lid button is held down: the contactor opens at once, and the website refuses to close."; } }
+  if (k === "ac" && on && p.low) { p.low = false; t = "Charger plugged in: the low cell is back above 3.00 V in this demo. Now clear the fault."; } tell(t); }));
 }
 </script>

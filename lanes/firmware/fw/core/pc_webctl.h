@@ -13,6 +13,7 @@
 #define WC_RES_MS   3000u    /* the HTTP task waits this long for the result of a taken command */
 #define WC_VIEW_MS  500u     /* a view older than this (main loop busy with a self-test) refuses everything */
 #define WC_REQUAL_MV 3000    /* E_BQ clears only with every cell at or above this (runtime-safety.md §7) */
+#define WC_SKEW_MS  500u     /* the tick reads the clock before it gets the lock, so a code or request can look this much younger than now: that is age 0 */
 #define WC_CODE_LEN 16       /* hex digits */
 #define WC_SEEN_LEN 32       /* room for two fault codes, "-" and the 0 */
 typedef enum { WC_NONE = 0, WC_CLOSE, WC_OPEN, WC_CLEAR } wc_cmd_t;
@@ -47,7 +48,7 @@ void wc_update(wc_view_t *v, wc_view_t now, bool button_event);      /* every ti
 wc_cmd_t wc_step(wc_t *w, const wc_view_t *v, uint32_t now_ms);      /* every tick that gets the lock: publishes the view; returns a command to act on in this tick, or WC_NONE */
 wc_ref_t wc_still(const wc_view_t *v, uint32_t epoch, wc_cmd_t c, uint32_t t_taken, uint32_t now_ms);   /* a taken clear, checked again where it runs */
 void wc_done(wc_t *w, bool ok, const char *why);                     /* result of the taken command; why = a string constant */
-wc_req_t wc_requests(wc_cmd_t web, st_btn_ev_t btn, bool idle_off, pc_state_t s, bool off_pending, bool ota_unverified, bool ota_busy);   /* button and web into the core's two inputs */
+wc_req_t wc_requests(wc_cmd_t web, st_btn_ev_t btn, bool held, bool idle_off, pc_state_t s, bool off_pending, bool ota_unverified, bool ota_busy);   /* button and web into the core's two inputs */
 /* HTTP task */
 wc_ref_t wc_arm(wc_t *w, wc_cmd_t c, const char *seen, uint64_t rnd, uint32_t now_ms);
 wc_ref_t wc_confirm(wc_t *w, wc_cmd_t c, uint64_t code, uint32_t now_ms);

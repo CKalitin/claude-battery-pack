@@ -182,10 +182,14 @@ bool st_clear_checked(const st_hal_t *h, st_report_t *r, bool long_press) {
     if (r->fault == E_BQ) { st_sample_t s; if (!h->sample(h->ctx, &s)) return false; for (int i = 0; i < 4; i++) if (s.cell_mv[i] < REQUAL_MV) return false; }
     return st_clear(r, true);
 }
-bool st_retry_precharge(const st_hal_t *h, st_report_t *r) {                 /* only the case spec 4 names: boot passed except an untested precharge pair */
+bool st_retry_needed(const st_report_t *r) {                                  /* only the case spec 4 names: boot passed except an untested precharge pair */
     if (r->latched || !required_ok(r, false)) return false;
     for (st_id_t p = ST_P1; p <= ST_P3; p++) if (r->r[p] != ST_NOT_TESTED) return false;
     if (r->r[ST_P4L] != ST_NOT_TESTED) return false;
+    return true;
+}
+bool st_retry_precharge(const st_hal_t *h, st_report_t *r) {
+    if (!st_retry_needed(r)) return false;
     precharge(h, r); return r->r[ST_P1] != ST_NOT_TESTED;
 }
 bool st_needs_bq_shutdown(st_code_t c) { return c == E_X2; }
