@@ -5,7 +5,7 @@ Prices and stock come from the DigiKey ProductInformation V4 API, read 2026-12-0
 
 ## Conclusion
 
-**Mount the inlet from inside the lid.** Use a screw-flange C14 that the maker approves for rear-side mounting: **Schurter 6100-3, 3-144-633** (solder terminals, $2.73, 70 in stock). The backup is **Qualtek 703W-00/06** ($1.08, 3,027 in stock).
+**Mount the inlet from inside the lid.** Use a screw-flange C14 that the maker approves for rear-side mounting: **Schurter 6100-3, 3-144-633** (solder terminals, $2.73, in stock). The backup is **Qualtek 703W-00/06** ($1.08, in stock).
 - Nothing has to pass through the lid cut-out, so the vendor can build C15 complete: inlet soldered and booted, the C13 terminated, and hipot plus pull test on the finished assembly.
 - Chris fits two M3 screws and plugs the C13 in. He makes no mains termination on the inlet.
 - From outside, the inlet face sits almost flush in a plain rectangular hole, with two small M3 button heads 40 mm apart.
@@ -31,11 +31,11 @@ Prices and stock come from the DigiKey ProductInformation V4 API, read 2026-12-0
 ### Candidates (DigiKey parametric sweep, IEC 320-C14, unfiltered, "Front or Rear Side Mount")
 | Part | Maker doc | Terminals | UL/CSA | Price / stock 2026-12-03 | Verdict |
 |---|---|---|---|---|---|
-| **Schurter 3-144-633** (6100-3) | typ_6100-3.pdf, dated 01.10.2025 ✓ | solder 3.5 × 0.8 | 15 A / 250 VAC; UR E96454, VDE 40015595, CCC ✓ | **$2.73, 70** (DigiKey 486-3-144-633-ND) | **Chosen.** Same maker and UL file as the 1061 already vetted. Current datasheet. Rated for IEC 60335-1 unattended use (glow wire) |
-| **Qualtek 703W-00/06** | drawing 703w0006 rev C, 08-28-2008 ✓ | solder eyelet | UL/CSA 15 A / 250 VAC, VDE 10 A ✓ | **$1.08, 3,027** (Q334-ND) | **Backup.** Tighter rear cut-out fit (0.15 mm gap) and ≈ 3.5 mm shallower, but an older drawing with no UL file number on it |
-| Adam Tech IEC-A-3 | not read | solder eyelet | DigiKey: not checked | $0.95, 3,724 | Not tried further: datasheet not read |
-| Switchcraft EAC309X | not read | solder eyelet | — | $4.36, 1,167 | Not tried: no advantage |
-| Bulgin PX0580/28 | not read | solder | — | $4.42, 194 | Not tried: no advantage |
+| **Schurter 3-144-633** (6100-3) | typ_6100-3.pdf, dated 01.10.2025 ✓ | solder 3.5 × 0.8 | 15 A / 250 VAC; UR E96454, VDE 40015595, CCC ✓ | **$2.73, in stock** (DigiKey 486-3-144-633-ND) | **Chosen.** Same maker and UL file as the 1061 already vetted. Current datasheet. Rated for IEC 60335-1 unattended use (glow wire) |
+| **Qualtek 703W-00/06** | drawing 703w0006 rev C, 08-28-2008 ✓ | solder eyelet | UL/CSA 15 A / 250 VAC, VDE 10 A ✓ | **$1.08, in stock** (Q334-ND) | **Backup.** Tighter rear cut-out fit (0.15 mm gap) and ≈ 3.5 mm shallower, but an older drawing with no UL file number on it |
+| Adam Tech IEC-A-3 | not read | solder eyelet | DigiKey: not checked | $0.95, in stock | Not tried further: datasheet not read |
+| Switchcraft EAC309X | not read | solder eyelet | — | $4.36, in stock | Not tried: no advantage |
+| Bulgin PX0580/28 | not read | solder | — | $4.42, in stock | Not tried: no advantage |
 | Schurter 3-144-632 / Qualtek 703W-00/04 (6.3 QC) | as above | 6.3 QC | 15 A | $2.73 / $1.14 | Lost. The vendor can solder now, and a straight FASTON adds ≈ 22 mm of depth (23.5 + 21.7 → z ≈ 292) |
 | Schurter 6200.22, Qualtek 719W (fused) | — | — | — | — | Lost: a fuse the charger doesn't need ("best part is no part") |
 
@@ -102,8 +102,8 @@ No unfiltered C14 that snaps in **from the rear** turned up in the sweep. Every 
 ## (c) Inline connector, vendor builds both halves: RANK 2
 - **Idea:** keep the snap-in 6162.0005. The vendor builds (1) a short inlet pigtail, soldered, booted and hipot-tested, ending in a connector small enough to pass the 19.7 × 29.9 cut-out, and (2) the C13 lead ending in the mate. Chris threads the pigtail out through the cut-out from outside, snaps the inlet in, then mates one latching connector inside.
 - **Candidate:** TE **Universal Mate-N-Lok 3-pos**, both halves free-hanging.
-  - Plug housing 1-480700-0, $0.33, 86,807 in stock. Cap housing 1-480701-0, $0.37, 61,204 in stock.
-  - Sockets 350550-1 (14–20 AWG), $0.18, 199,600 in stock. Pins: matching 350547-type ⚠️ not looked up.
+  - Plug housing 1-480700-0, $0.33, in stock. Cap housing 1-480701-0, $0.37, in stock.
+  - Sockets 350550-1 (14–20 AWG), $0.18, in stock. Pins: matching 350547-type ⚠️ not looked up.
   - Ratings are from memory and must be read from TE 108-1057 ⚠️: UL/CSA 600 V, ≈ 7–9 A per circuit with 18 AWG.
   - The live (inlet) side takes the **sockets**, so no live pin is exposed when unmated with the cord plugged in.
   - Alternative: Molex Mini-Fit Jr 5557/5559 (600 V UL ⚠️). Terminals 39-00-0039 / 39-00-0041 are in stock ($0.17). Housing part numbers not resolved on the DigiKey API.

@@ -36,22 +36,22 @@ Source: Blue Sea 5189 (MRBF 250 A) product page, "Trip Delay Curve", one curve f
 | # | Part | MPN | Source, date, price | Stock | Fit check | Result | Evidence |
 |---|---|---|---|---|---|---|---|
 | P1 | Cells | EVE LF105, Grade A, welded M6 studs | Docan quote $55 each, valid to **6 Dec** | Docan "USA stock" (not re-checked) | M6 stud thread and nut torque unknown (torque.md) | ⚠️ | bom.md; quote expires in 3 days |
-| P2 | Charger | MEAN WELL NPB-360-12TB | DigiKey $87.80, 2026-12-03 | **DigiKey 0** (17 wk per a search snippet); TRC Electronics 161 and element14 36 (search snapshots ⚠️) | 20 A max, TB output ✓; 30 A MRBF branch ✓ | ⚠️ | DigiKey API; TRC/element14 listings |
-| P3 | Inverter | MEAN WELL NTS-400P-112 | DigiKey $128.09; BOM WI Automation $133.27 + DHL | **DigiKey 0** | 400 W cont., 800 W surge; 50 A MRBF; ≈ 42 A at 10.5 V on 45 A PP45 contacts (93 %) | ⚠️ | DigiKey API. Fallback NTS-250P-112: **43 in stock, $121.92** |
-| P4 | Fan | Same Sky CFM-8015CF-130-301 | DigiKey $8.81 | 278 | 12 V, 3.12 W = 0.26 A ≤ CN100 0.4 A ✓; 2-wire; 15.4 mm thick (BOM says 15) | PASS | DigiKey parameters |
+| P2 | Charger | MEAN WELL NPB-360-12TB | DigiKey $87.80, 2026-12-03 | **DigiKey: not in stock** (17 wk per a search snippet); TRC Electronics 161 and element14 36 (search snapshots ⚠️) | 20 A max, TB output ✓; 30 A MRBF branch ✓ | ⚠️ | DigiKey API; TRC/element14 listings |
+| P3 | Inverter | MEAN WELL NTS-400P-112 | DigiKey $128.09; BOM WI Automation $133.27 + DHL | **DigiKey: not in stock** | 400 W cont., 800 W surge; 50 A MRBF; ≈ 42 A at 10.5 V on 45 A PP45 contacts (93 %) | ⚠️ | DigiKey API. Fallback NTS-250P-112: **in stock, $121.92** |
+| P4 | Fan | Same Sky CFM-8015CF-130-301 | DigiKey $8.81 | in stock | 12 V, 3.12 W = 0.26 A ≤ CN100 0.4 A ✓; 2-wire; 15.4 mm thick (BOM says 15) | PASS | DigiKey parameters |
 | P5 | Fan screws | **none** ("thread-forming M5 × 10") | – | – | Standard 80 mm fan screws are #6-32 thread-forming, not "M5"; rear-plate holes are typed "M5" (5.3–5.5) in fasteners17 | **FAIL** (generic) | bom.md P5 |
-| P6 | Contactor | Sensata GV141BAX (upright, 12 V dual coil, 38 cm leads, no aux) ✓ decoded from ordering table | **DigiKey $168.40**, 2026-12-03 (BOM: ECCO $111.07, 2026-11-24, not re-checked) | 14 | M8 × 1.25 studs, 10 N·m max ✓; 400 A, 100 V | PASS, re-price | GV14 DS Rev 28-Apr-2022 |
+| P6 | Contactor | Sensata GV141BAX (upright, 12 V dual coil, 38 cm leads, no aux) ✓ decoded from ordering table | **DigiKey $168.40**, 2026-12-03 (BOM: ECCO $111.07, 2026-11-24, not re-checked) | in stock | M8 × 1.25 studs, 10 N·m max ✓; 400 A, 100 V | PASS, re-price | GV14 DS Rev 28-Apr-2022 |
 | P7 | 5191 block | Blue Sea 5191 | Defender $31.99 (2026-11-25) | not re-checked | Mounts on 3/8" (M10) ✓ (bay: M10 bolt); output stud "M8 (5/16"-18)" per a retailer, which is contradictory (M8 × 1.25 ≠ 5/16-18) ⚠️; 75 in-lb max ✓ | ⚠️ | Blue Sea page via search |
 | P8 | 2151 block | Blue Sea 2151 | Defender $46.99 (2026-11-24) | not re-checked | Same stud question; takes 5/16" rings | ⚠️ | same |
-| P9 | Fuses | Eaton/Blue Sea MRBF 250 / 50 / 30 (Blue Sea 5189 / 5177 / 5175) | Fisheries $22.08 (2026-11-25) | not re-checked. DigiKey has no Eaton MRBF; Egis 3603-250B is MRBF-format, $16, 95 in stock (interrupt rating unread ⚠️) | 10 kA at 14 V ✓ ≥ 6.9 kA; **250 A fails 500 A for 30 s (Q-a)**; 50 A inverter runs at 41–42 A = 82–84 % of rating in a warm box ⚠️ | **FAIL** (rating) | Blue Sea 5189 page |
-| P10 | Charger relay | TE V23134-B1052-C642 = **TE 3-1393303-4** (DigiKey alias) | **DigiKey $16.74** | 52 | 60 A (85 °C), 12 V coil, 6.3 mm QC tabs ✓ vs 20 A | PASS | DigiKey API |
+| P9 | Fuses | Eaton/Blue Sea MRBF 250 / 50 / 30 (Blue Sea 5189 / 5177 / 5175) | Fisheries $22.08 (2026-11-25) | not re-checked. DigiKey has no Eaton MRBF; Egis 3603-250B is MRBF-format, $16, in stock (interrupt rating unread ⚠️) | 10 kA at 14 V ✓ ≥ 6.9 kA; **250 A fails 500 A for 30 s (Q-a)**; 50 A inverter runs at 41–42 A = 82–84 % of rating in a warm box ⚠️ | **FAIL** (rating) | Blue Sea 5189 page |
+| P10 | Charger relay | TE V23134-B1052-C642 = **TE 3-1393303-4** (DigiKey alias) | **DigiKey $16.74** | in stock | 60 A (85 °C), 12 V coil, 6.3 mm QC tabs ✓ vs 20 A | PASS | DigiKey API |
 | P10b | Relay receptacles | **not named** ("4 × 6.3 mm and boots") | – | – | P1a/P1b need a **10 AWG** 6.3 mm receptacle (exists, e.g. TE PIDG .250 12-10 AWG ⚠️ not looked up); coil 85/86 tab size unconfirmed | **FAIL** (generic) | harnesses.md P1a |
-| P11 | SB175 | housing **not named**; 180BBS contacts | **6810G1 (grey) $7.89, 1,116 in stock; 180BBS $41.55 each, DigiKey US 0** (e-sonic snapshot 78 at $33.22 ⚠️) | 180BBS **0 at DigiKey US** | 180BBS ¼-20 studs, lock nuts included (Anderson) ✓ | **FAIL** (price, stock, MPN) | BOM $26 vs real ≈ $91 |
-| P12 | PP45 | Anderson 1327, 1327G6, 261G2-LPBK | $0.73 / $0.73 / $1.13 | 56,034 / 66,199 / 26,873 | 261G2: 10–14 AWG ✓ (P3/P4 10 AWG), 45 A | PASS | DigiKey API |
+| P11 | SB175 | housing **not named**; 180BBS contacts | **6810G1 (grey) $7.89, in stock; 180BBS $41.55 each, DigiKey US none in stock** (e-sonic snapshot 78 at $33.22 ⚠️) | 180BBS **not in stock at DigiKey US** | 180BBS ¼-20 studs, lock nuts included (Anderson) ✓ | **FAIL** (price, stock, MPN) | BOM $26 vs real ≈ $91 |
+| P12 | PP45 | Anderson 1327, 1327G6, 261G2-LPBK | $0.73 / $0.73 / $1.13 | all in stock | 261G2: 10–14 AWG ✓ (P3/P4 10 AWG), 45 A | PASS | DigiKey API |
 | P13a | Inlet | Schurter 6162.0156 | $3.58 | 138 | **For a 1.5 mm panel; lid is 1.6 mm + powder coat ≈ 1.7–1.8 mm** | **FAIL** until masked or swapped to 6162.0025 (2 mm, 28 mm deep) | lid-parts.md trap 3 |
-| P13b | Outlet | Qualtek 739W-X2/04 | $2.27 | 43,545 | 0.8–1.8 mm panel (marginal with coat); rated 10 A on a 15 A NEMA face (load 3.3 A ✓) | ⚠️ | DigiKey; lid-parts.md |
-| P13c | Wake button | E-Switch PV1F240SS | $10.19 | 964 | Silver contacts at 1 mA (no wetting current yet); 2.8 mm tab thickness unknown | ⚠️ | DigiKey; lid-parts.md |
-| – | FASTONs and PE ring | TE 2-520184-2, 2-520194-2, 7-520366-2, 165297 | $0.34 / 0.35 / 0.44 / 0.55 | 144,771 / 60,705 / 26,509 / 3,259 | 18 AWG UL1015 mains wire is ≈ 2.9 mm OD: insulation range of the 18–22 AWG insulated FASTONs not checked ⚠️ | PASS ⚠️ | DigiKey API |
+| P13b | Outlet | Qualtek 739W-X2/04 | $2.27 | in stock | 0.8–1.8 mm panel (marginal with coat); rated 10 A on a 15 A NEMA face (load 3.3 A ✓) | ⚠️ | DigiKey; lid-parts.md |
+| P13c | Wake button | E-Switch PV1F240SS | $10.19 | in stock | Silver contacts at 1 mA (no wetting current yet); 2.8 mm tab thickness unknown | ⚠️ | DigiKey; lid-parts.md |
+| – | FASTONs and PE ring | TE 2-520184-2, 2-520194-2, 7-520366-2, 165297 | $0.34 / 0.35 / 0.44 / 0.55 | all in stock | 18 AWG UL1015 mains wire is ≈ 2.9 mm OD: insulation range of the 18–22 AWG insulated FASTONs not checked ⚠️ | PASS ⚠️ | DigiKey API |
 | — | **bom.md still says P13 "parts not chosen, $30"** | | | | lid-parts.md chose them on 2026-12-03 | MINOR (doc) | |
 | P14 | C13 right-angle lead end | L-com ACPWRC-C13LR | DigiKey $35.82 (BOM: l-com $28.09) | DigiKey none shown; l-com not checked | Field-wired, screw terminals, made for a **jacketed cord**: its cord clamp won't grip 3 loose 18 AWG wires (A1) ⚠️ | ⚠️ | DigiKey parameters |
 | P15 | Wall cord 5-15P to C13 | **none** | – | – | – | **FAIL** (generic) | |
@@ -89,12 +89,12 @@ Source: Blue Sea 5189 (MRBF 250 A) product page, "Trip Delay Curve", one curve f
   - H2 LOAD+ and Blue Sea say those studs are 5/16″/M8.
   - A 3/8″ ring on a 5/16″ stud sits off-centre and has less bearing area under the nut. The vendor drawings must say 5/16″ (M8) rings.
 - **M4. SB175 line is under-priced and partly out of stock.**
-  - Housing not named. Recommend 6810G1, grey, $7.89, 1,116 in stock.
-  - 180BBS is **0 at DigiKey US** at $41.55 each; another seller's snapshot shows 78 at $33.22 ⚠️.
+  - Housing not named. Recommend 6810G1, grey, $7.89, in stock.
+  - 180BBS is **not in stock at DigiKey US** at $41.55 each; another seller's snapshot shows 78 at $33.22 ⚠️.
   - Real line ≈ $75–91 vs the BOM's $26. Re-quote, and check the lead time now.
-- **M5. Both MEAN WELL converters are 0 at DigiKey.**
+- **M5. Both MEAN WELL converters are not in stock at DigiKey.**
   - The charger is stocked elsewhere (TRC 161 / element14 36, search snapshots ⚠️).
-  - The inverter is already gated by the 15 Dec cut-off (MB-6). The NTS-250P-112 fallback is **in stock, 43**.
+  - The inverter is already gated by the 15 Dec cut-off (MB-6). The NTS-250P-112 fallback is **in stock**.
 - **M6. The lid inlet can't latch on the coated lid.** The 6162.0156 latches a 1.5 mm panel; the coated 1.6 mm lid is ≈ 1.7–1.8 mm. Either mask the cutout edges and confirm the bare thickness, or switch to 6162.0025 (2 mm panel, 28 mm deep, which fails the 25 mm envelope). Pick one before the SCS order: the cutout and masking go on the lid drawing.
 - **M7. CN301 lead gauge doesn't match the crimp.** H3 lists 20 AWG for J7 → CN301, but the XH crimp (SXH-001T-P0.6) takes 22–28 AWG. Use 22 AWG for that branch, and write full crimp part numbers (SXH-001T-P0.6) on the harness drawings.
 - **M8. Price drift on the contactor.** GV141BAX is now $168.40 at DigiKey vs $111.07 in the BOM (ECCO, 9 days old). Re-check ECCO before ordering.

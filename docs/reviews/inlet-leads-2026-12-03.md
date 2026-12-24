@@ -9,7 +9,7 @@ Stock and prices: DigiKey ProductInformation V4 API, read 2026-12-03, USD, qty 1
 **Use the solder-terminal twin of the inlet already chosen: Schurter 1061, 6162.0005 (short solder terminals).** Solder 18 AWG stranded leads to the three terminals and sleeve each joint. Each lead can leave the terminal eyelet sideways, so no receptacle hangs below the tab.
 - It has the same body, cutout and snap-in latch as 6162.0010, so nothing changes in the lid DXF.
 - It is 5.2 mm shallower than the 6.3 QC version.
-- It costs $3.07, with 96 in stock.
+- It costs $3.07 and is in stock.
 
 A C14 inlet with factory flying leads that fits does **not** exist at DigiKey:
 - Every stocked "Wire Leads" C14 there is an EMI filter, such as TE/Schaffner FN9222 or Corcom.

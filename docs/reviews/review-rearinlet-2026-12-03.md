@@ -88,7 +88,7 @@ Changes needed:
 | Face proud of the lid | Front 2.5 beyond the flange front face; flange 2.5 (p.3 side view) → 2.5 − (1.6 + 2 × 0.1–0.25 coat) = **0.4–0.7 mm proud** (model 0.7) ✓ |
 | Depth | E = 20.5 (solder) from the flange rear face + 2.5 flange = **23.0** below the lid inside face = model `d` ✓ |
 | Terminals and ratings | 3-144-633 = screw, **solder 3.5 × 0.8**, IP40, class I (p.4). IEC 10 A / UL-CSA 15 A, 250 VAC; > 2 kVAC L–N and L/N–PE; UL94 V-0; UR E96454, VDE 40015595 (p.1–2). The charger draw is far below this ✓ |
-| Stock and price | DigiKey API 2026-12-03: 3-144-633 **$2.73, 70 in stock, Active**; backup Qualtek 703W-00/06 **$1.08, 3,027, Active** ✓ |
+| Stock and price | DigiKey API 2026-12-03: 3-144-633 **$2.73, in stock, Active**; backup Qualtek 703W-00/06 **$1.08, in stock, Active** ✓ |
 | Webs and bends | Hole to inlet cut-out **3.85 mm**, to outlet cut-out **6.85 mm** (DXF). Nearest bend line (s 50.22 / 187.52) ≥ 55 mm away ✓. Lid stud hole (167.5, s 178.87) ≥ 37 mm from the y +29 hole; its own run-log check is unchanged (7.60 / 7.49 / 8.65) ✓ |
 | Interference (vtk, mesh-to-mesh, box x 130–165, y −22…40, z 300–345) | Inlet to non-own parts: outlet 2.43, w_a3_pe_in 8.0, GV14 15.2, coax 22.3 (lid, own PE joint and w_a1_ac_in leads touch by design). Inlet screws and nuts: outlet 2.90, w_a3_pe_in 14.4, GV14 19.3. No contact ✓ |
 | Mains ≥ 6 mm to LV / pack copper | clearance.txt on the tag: inlet to antenna **9.4**, coax 12.3; overall minimum 6.2 (outlet–LED board, unchanged); PASS ✓ |

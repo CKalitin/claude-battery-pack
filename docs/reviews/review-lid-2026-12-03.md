@@ -50,7 +50,7 @@ The batch is not ready to order. I found 1 blocker-class gap and 5 majors; all c
   - Class I; QC 6.3 × 0.8 on L/N/PE; panel range **1.6–2.0 mm** (typ_1061 p. 1, p. 3).
   - Cutout **29.6 +0.2 × 19.4 +0.2**; E (6.3 QC) **28.9 mm**.
   - UL/CSA 15 A 250 VAC.
-  - DigiKey 2026-12-03: **$3.11, 2,136 in stock**, https://www.digikey.com/en/products/detail/schurter-inc/6162-001/2646922
+  - DigiKey 2026-12-03: **$3.11, in stock**, https://www.digikey.com/en/products/detail/schurter-inc/6162-001/2646922
   - The latch range covers the coated lid with margin. The cutout grows 2.1 mm in y. At (141, 0):
     - web to the outlet ≈ 14.8 mm;
     - flush stud at (124, 22) still ≥ 6.35 mm from the cut edge (≈ 7.2 mm in x).
@@ -66,7 +66,7 @@ The batch is not ready to order. I found 1 blocker-class gap and 5 majors; all c
   - Then remodel the N lead route around the inlet. The −y side sits toward the 5191 fuse lift-out prism, so re-check it.
   - PE (offset in x) can exit either way.
 - **Real part, 18 AWG, 6.3 × 0.8:** **TE 2299280-1**, POD-LOK 250 flag receptacle, 22–18 AWG, tab 0.79 mm, 90° flag, brass/tin, mating end insulated.
-  - DigiKey 2026-12-03: **$0.38, 6,715 in stock**, https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2299280-1/9565520
+  - DigiKey 2026-12-03: **$0.38, in stock**, https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2299280-1/9565520
   - Only the mating end is insulated, so the crimp barrel needs heat-shrink. Flag dimensions are ⚠️ (TE QRG blocked to automated fetch).
   - TE also lists LH/RH flag variants (e.g. 2384863-3, "FASTON 250 STD REC LHFLG 22-18", no stock shown).
 - **Docs out of step:**
@@ -93,12 +93,12 @@ The batch is not ready to order. I found 1 blocker-class gap and 5 majors; all c
   - DigiKey: productdetails returns **404 for PV1F240SSG**, so it isn't carried.
   - Mouser: could not verify (automated fetch blocked).
   - Web search found no distributor listing.
-- **Nearest gold-contact variants listed at DigiKey, both 0 stock (non-stock):**
+- **Nearest gold-contact variants listed at DigiKey, both not in stock (non-stock):**
   - **PV1F240BBG** (brushed stainless, flat): $8.18 unit, https://www.digikey.com/en/products/detail/e-switch/PV1F240BBG/4028674
   - **PV1H240SSG** (high actuator, polished): $7.75. Heilind lists it too.
 - PV1F640GG is a gold-*finish* actuator with screw terminals, not gold contacts. Don't confuse them.
 - The PV1 drawing note confirms the stock part's contacts: "contact material: silver plated copper".
-- **Recommendation:** keep the stocked PV1F240SS ($10.19, 964 at DigiKey) and have pcb give J8 a wetting current. One way: about 1 µF across the switch, discharged through the contacts on each press (a short pulse of tens of mA cleans silver film), plus a ≥ 1 mA pull-up while pressed. The other way is a factory order of PV1F240SSG direct from E-Switch (lead time and MOQ unknown ⚠️).
+- **Recommendation:** keep the stocked PV1F240SS ($10.19, in stock at DigiKey) and have pcb give J8 a wetting current. One way: about 1 µF across the switch, discharged through the contacts on each press (a short pulse of tens of mA cleans silver film), plus a ≥ 1 mA pull-up while pressed. The other way is a factory order of PV1F240SSG direct from E-Switch (lead time and MOQ unknown ⚠️).
 - Also note: DigiKey and the PV1 wire-lead drawing say −20…55 °C, while the datasheet spec table says −40…85 °C ⚠️.
 
 ## MINOR
@@ -124,8 +124,8 @@ The batch is not ready to order. I found 1 blocker-class gap and 5 majors; all c
   - The stud's nearest cut edge is the outlet corner at **8.95 mm** ✓, the inlet corner at 10.7 mm ✓ (with the 1061 cutout ≈ 7.2 mm ✓), and the nearest bend line 46.6 mm ✓.
   - PEM FHS-M3-8: hole 3.0 +0.08, min sheet 1.0 mm, C/L to edge 5.6 mm ✓, consistent.
 - The SCS powder-coat build-up of .002–.005 in per side, used in the code comment, is correct.
-- **Inlet:** 6010 UL/CSA 15 A 250 VAC, cURus E96454, QC 6.3 × 0.8 on L/N/PE for 6162.0025 ✓. DigiKey 6162.0025: $3.20, 98 in stock, panel 2.00 mm ✓.
-- **Outlet:** 739W-X2/04 rev C, 10 A 125 VAC, UL/cUL/CSA, flange 27 × 27, 30 mm overall ✓. DigiKey $2.27, 43,545 ✓.
+- **Inlet:** 6010 UL/CSA 15 A 250 VAC, cURus E96454, QC 6.3 × 0.8 on L/N/PE for 6162.0025 ✓. DigiKey 6162.0025: $3.20, in stock, panel 2.00 mm ✓.
+- **Outlet:** 739W-X2/04 rev C, 10 A 125 VAC, UL/cUL/CSA, flange 27 × 27, 30 mm overall ✓. DigiKey $2.27, in stock ✓.
 - The modelled inlet flange (26 × 33.5 × 3) envelopes the real 24 × 31.2 × 3 ✓.
 - The coax at the inlet is 5.3 mm away and is LV-to-mains insulated wire; the earlier −40 reading was a sign artefact ✓.
 - Mains wire to pack copper is 6.3 mm min (clearance.txt), PASS as reported, but see B1 for the bodies.

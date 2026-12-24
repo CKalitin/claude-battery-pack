@@ -132,7 +132,7 @@
    "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
    "fits_note": "Fully insulated .250 FASTON, 18-22 AWG (22-18). Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
   },
-  "notes": "Used TE 2-520184-2 (DigiKey: QC RCPT 18-22AWG .250, 128k stock, 0.34 USD). Panduit DNF18-250FIB-M (0.67, 75k stock) is the alternative. Maker hand tool not confirmed: for the Panduit DNF part use CT-1551 if its datasheet lists it (not checked)."
+  "notes": "Used TE 2-520184-2 (DigiKey: QC RCPT 18-22AWG .250, in stock, 0.34 USD). Panduit DNF18-250FIB-M (0.67, in stock) is the alternative. Maker hand tool not confirmed: for the Panduit DNF part use CT-1551 if its datasheet lists it (not checked)."
  },
  {
   "key": "PIGGY",
@@ -170,7 +170,7 @@
    "price": 46.9,
    "currency": "CAD",
    "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
-   "fits_note": "12-10 AWG insulated .250 receptacle (Panduit DNF10-250FIB-2K, 0.74 USD, 22k stock, used here). Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
+   "fits_note": "12-10 AWG insulated .250 receptacle (Panduit DNF10-250FIB-2K, 0.74 USD, in stock, used here). Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
   },
   "notes": "Panduit tool for DNF10 not read from its datasheet; CT-1551 covers 10-22 AWG range."
  },
@@ -192,7 +192,7 @@
    "source_url": "https://www.amazon.ca/dp/B0D98N52HS",
    "fits_note": "Square crimp for bootlace ferrules, covers 10 AWG / 6 mm2 per its title."
   },
-  "notes": "Used Phoenix Contact 3200548 (DigiKey: ferrule DIN 10 AWG yellow, 0.44 USD, 49k stock). Panduit CT-1002 (10-26 AWG) 459.97 is a Panduit ferrule-type tool on DigiKey, not verified as the specified tool."
+  "notes": "Used Phoenix Contact 3200548 (DigiKey: ferrule DIN 10 AWG yellow, 0.44 USD, in stock). Panduit CT-1002 (10-26 AWG) 459.97 is a Panduit ferrule-type tool on DigiKey, not verified as the specified tool."
  },
  {
   "key": "FLAG10",
@@ -232,7 +232,7 @@
    "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
    "fits_note": "12-10 AWG vinyl insulated ring. Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
   },
-  "notes": "DigiKey PV10-56R-L 1.59 USD, only 37 in stock. Alternatives with stock: TE 35111 (1.04, 3.7k, PIDG-type 10-12 AWG 5/16 ring)."
+  "notes": "DigiKey PV10-56R-L 1.59 USD, in stock. Alternatives with stock: TE 35111 (1.04, PIDG-type 10-12 AWG 5/16 ring)."
  },
  {
   "key": "PP45",
@@ -252,7 +252,7 @@
    "source_url": "https://www.amazon.ca/dp/B01MSQPTDS",
    "fits_note": "Made for Powerpole 15/30/45; title does not state the AWG range, check listing before buying for 10 AWG."
   },
-  "notes": "Anderson 1309G3 is the official 45 A tool per web search (andersonpower.com), DigiKey 376.83 USD, 26 in stock. 1368 is a 11,319.90 USD industrial tool; 1309G6 shows 0.00 (not sold alone). Contact 261G2-LPBK 1.13 USD. Housings: 1327 red 0.73 and 1327G6 black 0.73, both photos in photos/ (PP45_HSG_*)."
+  "notes": "Anderson 1309G3 is the official 45 A tool per web search (andersonpower.com), DigiKey 376.83 USD, in stock. 1368 is a 11,319.90 USD industrial tool; 1309G6 shows 0.00 (not sold alone). Contact 261G2-LPBK 1.13 USD. Housings: 1327 red 0.73 and 1327G6 black 0.73, both photos in photos/ (PP45_HSG_*)."
  },
  {
   "key": "GJOINT",
@@ -272,7 +272,7 @@
    "source_url": "https://www.amazon.ca/dp/B07WMB61J5",
    "fits_note": "Insulated butt splice 12-18 AWG. Price is the first price on the live page (a variant list shows up to 61.75); earlier note said 44.99."
   },
-  "notes": "JN418-212-DN is a nylon, fully insulated, closed-end butt splice (single opening), 12-18 AWG, natural, 'Pan-Term', 0.67 USD, 1000 stock. Panduit datasheet 'For Use With': CT-100, CT-1550, CT-1551, CT-2500/L. CT-100B listed as 'Crimp tool plier Pan-Term'; whether B equals CT-100 not confirmed."
+  "notes": "JN418-212-DN is a nylon, fully insulated, closed-end butt splice (single opening), 12-18 AWG, natural, 'Pan-Term', 0.67 USD, in stock. Panduit datasheet 'For Use With': CT-100, CT-1550, CT-1551, CT-2500/L. CT-100B listed as 'Crimp tool plier Pan-Term'; whether B equals CT-100 not confirmed."
  },
  {
   "key": "WAGO",
