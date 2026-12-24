@@ -15,8 +15,8 @@ The new information compared with the 4 Dec release: the shunt's negative leads 
 
 | Item | What is wrong | Fix | Cost |
 |---|---|---|---|
-| SB175 contacts (180BBS) | DigiKey US had none on 9 Dec. On 16 Dec it shows 40 in stock at USD 41.55, with a 12-week factory lead time if they sell out. | Add 2 to the DigiKey order now (MB-28). | USD 83.10 |
-| Fan (Same Sky CFM-8015CF-130-301) | It was never priced or put in a cart, though its screws are already in the McMaster cart. | Add 1 to the DigiKey order (USD 8.81, 276 in stock on 16 Dec). | USD 8.81 |
+| SB175 contacts (180BBS) | DigiKey US had none on 9 Dec. On 16 Dec it shows in stock at USD 41.55, with a 12-week factory lead time if they sell out. | Add 2 to the DigiKey order now (MB-28). | USD 83.10 |
+| Fan (Same Sky CFM-8015CF-130-301) | It was never priced or put in a cart, though its screws are already in the McMaster cart. | Add 1 to the DigiKey order (USD 8.81, in stock on 16 Dec). | USD 8.81 |
 | WAGO 221-412 lever connectors | They replaced the outlet-lead splices on 10 Dec but are in neither the BOM nor the CAD. | Add 2 to the harness BOM (pcb's next harness drawing revision), and to the CAD after the fit check. | ≈ USD 2 (price not confirmed) |
 
 The spare fuses were the one decision. You chose none (MB-40: "shipping is like 2 days? I tihnk it's fine"), so the Fisheries order (MB-29) is the pack's own three fuses.
@@ -73,7 +73,7 @@ The model checks prove fit and clearance in nominal geometry. They don't cover p
 
 - Independent review, 16 Dec: one blocker (SB175 contacts out of stock, now resolved), five major findings, eight minor. All are folded into the sections above.
 - Stock and prices, 16 Dec:
-  - DigiKey API: 180BBS 40 in stock at USD 41.55; CFM-8015CF-130-301 276 in stock at USD 8.81.
+  - DigiKey API: 180BBS in stock at USD 41.55; CFM-8015CF-130-301 in stock at USD 8.81.
   - Fisheries Supply: MRBF fuses USD 22.08 each (cart read 4 Dec).
 - Files:
   - versions/v17-option-d/clearance.txt

@@ -8,12 +8,12 @@
 - **Cables:** agent `harness` owns them since 24 Dec: `cables/`, `reports/home-build-buy-list.md`, PCB-30, cable and sponsorship mail. Don't edit those files.
 - **Hand-solder parts:** `sourcing/hand-fit-digikey.md`, for main-battery's DigiKey order (MB-28). DMN61D8L-7 is nearly sold out; SZNUD3124LT1G goes in Q1101/Q1102 only (reviewed 24 Dec, `bms/design/parts/inverter-remote.md`); never in Q1001/Q1002.
 - **LED board J1 and F1** aren't assembled by NextPCB: Chris solders them (PCB-37).
-- **PCB-36 closed:** stub antenna PRO-EX-348 is in the model. Wi-Fi check with the lid closed is step 24 of `bms/design/bringup.md`.
+- **PCB-36 closed:** stub antenna PRO-EX-348. It moves from the rear plate to the lid (MB-53, same antenna and cable; ⚠️ main-battery's CAD and spec not pushed yet). Wi-Fi check with the lid closed is step 24 of `bms/design/bringup.md`.
 
 ## Next steps
 0. LED and flex shipping, est. 28 Dec: post on PCB-22.
 1. Bringup step 24 (Wi-Fi check): update when main-battery puts the antenna on the lid in the CAD.
-2. Flex against thinner cells: last section of flex/design.md. Recheck when main-battery sends the measured stack.
+2. Flex against thinner cells: no more measurements are coming. Taps go halfway to the flex pattern (last section of flex/design.md, `flex/tap_move.py`); check the busbar DXFs when main-battery has moved them.
 
 ## Where things are
 - Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.

@@ -1,11 +1,11 @@
 # pcb status
 
 Current task: none active
-Blockers: cell-stack measurement (MB-52) for the flex; NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
-Next step: follow LED and flex shipping (est. 28 Dec, PCB-22); recheck the flex when MB-52 is measured; add the lid antenna to bringup step 24 when it is in the CAD
+Blockers: NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
+Next step: follow LED and flex shipping (PCB-22); recheck the flex when main-battery has cut the new busbar taps in the CAD
 
-Last result: 24 Dec: SZNUD3124LT1G approved for Q1101/Q1102 only (fresh review), added to the DigiKey list for MB-28; cables handed to harness
-Idle-ok: waiting on Chris (MB-52) and vendors (PCB-22)
+Last result: 24 Dec: busbar M3 taps should move halfway to the flex pattern (±110.34, ±73.56 mm about T3), not fully: swelling needs the rest (flex/design.md, tap_move.py)
+Idle-ok: waiting on vendors (PCB-22) and main-battery (tap positions)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
