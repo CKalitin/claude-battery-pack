@@ -485,7 +485,7 @@ Two of the board's settings can only be measured in the finished pack. Neither c
 Say this to anyone who asks, and don't use the pack as if it weren't true.
 
 - The firmware has never run in a pack. Its limits come from data sheets and simulation.
-- 175 A continuous: designed for and calculated, never run, until 13.11 has passed. A 300 A burst: likely but not guaranteed by the main fuse, which could open early. <!-- src: docs/power-train.md; MB-21 -->
+- 175 A continuous: designed for and calculated, never run, until 13.11 has passed. A 300 A burst: the first pack program doesn't allow it, whatever is chosen on MB-60. Later, likely but not guaranteed by the main fuse, which could open early. <!-- src: docs/power-train.md; MB-21 -->
 - A real short circuit. The contactor may weld before the fuse has cleared it, and close to the main fuse the current may be more than the fuse can break. <!-- src: docs/fuses.md section 7; README GV141 note -->
 - 60 °C, frost, rain, dust, vibration in a car. It isn't waterproof: the grills are open.
 - A drop. The design holds 5 g, about a hard set-down. <!-- src: README "A dropped pack is out of service" -->

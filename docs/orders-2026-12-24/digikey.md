@@ -1,13 +1,8 @@
 # DigiKey.ca list, 24 December 2026
 
-**⚠️ Cart not yet changed.** Decided 24 Dec after the cart was read: the lid's earth joint is four single rings instead of one splice ring. To change in the cart before it is paid:
+**Cart changed and read back after a reload, 24 Dec 16:35 Vancouver: 61 lines, subtotal CAD 875.16, total CAD 978.17 with tax, shipping free (over CAD 100).** Every part number, quantity and line price matches this list, and every line says "Immediate". A limit on shipping to Canada could still show at checkout ⚠️.
 
-- PN18-8R-C (298-15509-ND): from 4 to **10** (6 fitted, 1 for the trial crimp, 3 spare).
-- TE 35605 (A27279-ND, 4 pcs): **take out**.
-
-The list below already shows the new state: 61 lines, subtotal CAD 876.81 (872.99 - 9.92 + 13.74), still over the CAD 100 free-shipping line. Tax and total weren't worked out again: read them in the cart after the change.
-
-**Cart as it still is, 62 lines. Read back 24 Dec 14:42 Vancouver: subtotal CAD 872.99, total CAD 975.74 with tax, shipping free (over CAD 100),** no added fees, every line "Immediate". Added at 14:41 for the board tests: a 470 µF capacitor and 100 k, 10 k and 100 Ω resistors, CAD 1.59. The green/yellow 18 AWG went from 6 to 9 ft on 24 Dec, so the longest earth lead can be made a second time. A limit on shipping to Canada could still show at checkout ⚠️.
+What changed: the lid's earth joint is four single rings instead of one splice ring, so PN18-8R-C (298-15509-ND) went from 4 to **10** (6 fitted, 1 for the trial crimp, 3 spare) and TE 35605 (A27279-ND) came out.
 
 
 ## Hand-fit parts and hardware (MB-28 lines, fan removed)
@@ -63,7 +58,7 @@ The list below already shows the new state: 61 lines, subtotal CAD 876.81 (872.9
 | Ref | Part | DigiKey no. | Qty | Unit CAD | Line CAD | Min. qty | Stock | For | Check |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Panduit Corp PN18-6R-C | 298-15501-ND | 11 | 2.1250 | 23.38 | 1 | in stock, 24 Dec | Ring PN18-6R-C | Exact number from the buy list |
-| 2 | Panduit Corp PN18-8R-C | 298-15509-ND | 10 | 2.2900 | 22.90 | 1 | in stock, 24 Dec | Ring PN18-8R-C, insulated | Replaces bare P18-8R-C. 18-22 AWG, #8 stud, red, copper, tin; bulk, no reel fee. **Cart still holds 4.** 6 fitted, 1 for the trial crimp, 3 spare; price for 1, the price break at 10 not read ⚠️ |
+| 2 | Panduit Corp PN18-8R-C | 298-15509-ND | 10 | 2.1250 | 21.25 | 1 | in stock, 24 Dec | Ring PN18-8R-C, insulated | Replaces bare P18-8R-C. 18-22 AWG, #8 stud, red, copper, tin; bulk, no reel fee. 6 fitted, 1 for the trial crimp, 3 spare |
 | 4 | Panduit Corp PN10-56R-D | 298-11952-ND | 9 | 1.4000 | 12.60 | 1 | in stock, 24 Dec | Ring PN10-56R-D | Exact number from the buy list |
 | 6 | Panduit Corp DNF10-250FIB-D | 298-10541-ND | 8 | 1.4300 | 11.44 | 1 | in stock, 24 Dec | Tab DNF10-250FIB-D | Exact number from the buy list |
 | 7 | Anderson Power Products, Inc. 1327 | 2243-1327-ND | 3 | 1.1700 | 3.51 | 1 | in stock, 24 Dec | Powerpole housing 1327 | Exact number from the buy list |
@@ -112,7 +107,7 @@ The list below already shows the new state: 61 lines, subtotal CAD 876.81 (872.9
 
 ## Removed
 
-- TE Connectivity 35605 (A27279-ND, 4 pcs, CAD 9.92), the lid's four-wire earth splice: replaced by four PN18-8R-C. **Still in the live cart.**
+- TE Connectivity 35605 (A27279-ND, 4 pcs, CAD 9.92), the lid's four-wire earth splice: replaced by four PN18-8R-C. Out of the cart since 24 Dec.
 - Fan CFM-8015CF-130-301: the cable vendor supplies it with C09.
 - 10 k bench resistors, 12-way flat cable and breakout: a spare flex is the bench simulator.
 - Decided against: Wiha 28418, Bertech PPTB-1/4, 940-BK, Harwin R30-6700394, stainless 22 mm standoffs.
