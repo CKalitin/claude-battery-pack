@@ -1,4 +1,4 @@
-# Home-build harness buy list: about CAD 280 of parts, plus about CAD 130 of tools and a scale
+# Home-build harness buy list: about CAD 280 of parts, plus about CAD 153 of tools
 
 24 Dec 2026, from cable sheets rev AH. It covers every cable you build yourself: C03, C10 to C15 and C17, and the outlet joints at the end of the vendor's C16. C05, the relay coil cable, is not here: the vendor makes it, because it has a Mini-Fit plug. Its thin sense wire comes with a bare end that you crimp into C10's push-on. Prices are DigiKey Canada, before tax and shipping. Counts include spares for trial crimps and pull tests.
 
@@ -58,8 +58,8 @@ You already have the red, blue and yellow insulated-terminal crimper. It fits li
 |---|---|---|---|
 | Powerpole crimper, 15/30/45 A | line 9 | iCrimp, Amazon.ca (⚠️ price not rechecked) | 34.99 |
 | **500 V insulation tester (needed, or borrow one)** | the mains tests on C15 and C17, build steps 0a and 17 | [Multicomp 72-9400A, Newark 88AK1228](https://canada.newark.com/multicomp-pro/72-9400a/insulation-resistance-tester-100v/dp/88AK1228) | 93.58 |
-| **Hanging scale, 50 kg, that also reads 2 to 10 kg** | pull tests: 356 N is 36 kg, 40 N is 4 kg, 20 N is 2 kg | any luggage or fishing scale with peak hold | ⚠️ not priced |
-| | | **Tools total, without the scale** | **about 130** |
+| **Digital bow scale, peak hold, up to 41 kg (90 lb)** | pull tests: 356 N is 36 kg. For the light pulls hang water for 10 s: 20 N is 2.1 kg (a full 2 L bottle plus a little); 36 N and 40 N are 4.1 kg (a full 4 L jug, weighed with the jug) | Princess Auto (price from main-battery, 24 Dec) | 22.99 |
+| | | **Tools total, with the scale** | **about 153** |
 
 **Check you have these** (⚠️ not in any cart, and I have no record either way):
 
