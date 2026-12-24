@@ -28,7 +28,7 @@
 1. **C02 plug:** pin 4 (orange) to the 2151 inverter stud, pin 6 (black) to the node-A nut, pin 2 (red) to its own loose ring: each under 1 Ω. No other pair connected. **This is the one that matters:** it catches red and orange swapped.
 2. **C05 plug:** pin 1 (red) to pin 3 (blue): about 90 Ω, the relay's coil ✓ TE. Pin 5 (white) to either: open. Anything else means a push-on is on the wrong relay tab.
 
-**Then, before step 15:** all six plugs in, no header but J208 and J201 empty, and each label read against the name printed at its header.
+**Then, before step 15:** all six plugs in, no header but J208 and J201 empty, and each label read against the name printed at its header. Counting full headers isn't enough: the inverter and coil plugs swapped with each other also fill every header. Red and black go to GV14 COIL, white and brown to INVERTER.
 
 **On the bench (step 0a):** the same rule. C04 or its test load goes into J204 before C07 comes near the board, and the bench supply has its current limit set.
 
