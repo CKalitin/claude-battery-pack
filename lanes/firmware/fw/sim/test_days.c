@@ -7,10 +7,10 @@
 static int n, f; static void ck(const char *w, bool ok) { n++; if (!ok) f++; if (!ok || getenv("V")) printf("%s %s\n", ok ? "ok  " : "FAIL", w); }
 #define NS 32
 static uint8_t fl[NS * PC_DAYS_SECTOR]; static int erases[NS], writes, wfail; static pc_days_q_t q; static pc_days_t d;
-static uint8_t out[400000]; static size_t olen; static int held; static bool bad_lock; static void (*hook)(void);
+static uint8_t out[400000]; static size_t olen; static int held; static bool bad_lock; static void (*hook)(void); static int stop_at, sends;   /* stop_at: the reader is gone at that send */
 static void lk(void *c) { (void)c; if (held++) bad_lock = true; }
 static void ul(void *c) { (void)c; if (--held) bad_lock = true; }
-static void emit(void *c, const char *s, size_t k) { (void)c; if (held) bad_lock = true; memcpy(out + olen, s, k); olen += k; if (hook) hook(); }
+static bool emit(void *c, const char *s, size_t k) { (void)c; if (held) bad_lock = true; if (++sends == stop_at) return false; memcpy(out + olen, s, k); olen += k; if (hook) hook(); return true; }
 static const pc_io_t IO = {lk, ul, emit, NULL};
 static bool one(int torn) {   /* one flash job; torn >= 0: power fails after that many bytes */
     pc_days_op_t op; if (!pc_days_op(&d, &op)) return false;
@@ -25,8 +25,8 @@ static void boot(void) { pc_days_init(&d, &q, fl, sizeof fl); }
 static void power_cut(void) { memset(&q, 0xA5, sizeof q); boot(); }
 static pc_sample_t smp(uint32_t s, int ma) { pc_sample_t x = {.up_s = s, .ms = s * 1000u, .i_ok = true, .c_ok = true, .ma = ma, .cell_mv = {3300, 3300, 3300, 3300}, .cell_dc = {240, 251, 239, PC_HIST_NONE, 240}, .soc10 = 621, .settled = true}; return x; }
 static void run(uint32_t from, uint32_t to, int ma) { for (uint32_t t = from; t < to; t++) { pc_sample_t s = smp(t, ma); pc_days_add(&d, &s); } }
-static pc_day_t R[8000]; static int nr; static uint32_t hdr_now;
-static void rdall(uint32_t up, uint32_t days) { olen = 0; pc_days_bin(&d, up, days, &IO); memcpy(&hdr_now, out + 16, 4); nr = (int)((olen - PC_HDR) / 48); ck("header and whole records", !memcmp(out, "PCD1", 4) && (olen - PC_HDR) % 48 == 0 && out[20] == 48); memcpy(R, out + PC_HDR, (size_t)nr * 48); }
+static pc_day_t R[8000]; static int nr; static uint32_t hdr_now, hdr_ram;
+static void rdall(uint32_t up, uint32_t days) { olen = 0; pc_days_bin(&d, up, days, &IO); memcpy(&hdr_now, out + 16, 4); memcpy(&hdr_ram, out + 8, 4); nr = (int)((olen - PC_HDR) / 48); ck("header and whole records", !memcmp(out, "PCD1", 4) && (olen - PC_HDR) % 48 == 0 && out[20] == 48); memcpy(R, out + PC_HDR, (size_t)nr * 48); }
 static bool order(void) { for (int k = 1; k < nr; k++) { const int16_t b = (int16_t)(R[k].boot - R[k - 1].boot); if (b < 0 || (b == 0 && R[k].up_s <= R[k - 1].up_s)) return false; } return true; }
 static void fresh(void) { memset(fl, 0xFF, sizeof fl); memset(erases, 0, sizeof erases); writes = 0; power_cut(); }
 static uint32_t h_up, h_by = 1; static int h_n; static void h_busy(void) { if (h_n++ >= 60) return; run(h_up, h_up + 600 * h_by, 1000); h_up += 600 * h_by; flush(); }   /* the main task works on between two sends */
@@ -70,7 +70,7 @@ int main(void) {
     fresh(); run(0, 100, 0); run(50, 60, 90000); run(100, 101, 0); pc_days_seal(&d); rdall(200, 14); ck("time running back is ignored", nr == 1 && R[0].out == 0 && R[0].cov_s == 100);
 
     /* the log: wrap, wear, reboot */
-    fresh(); run(0, 600 * 100 + 1, 1000); ck("100 records wait while nothing may be written", q.n == 100 && writes == 0); flush(); ck("then 20 writes of 5, no erase of blank sectors", q.n == 0 && writes == 20 && erases[0] == 0 && erases[1] == 0);
+    fresh(); run(0, 600 * 100 + 1, 1000); ck("100 records wait while nothing may be written", q.n == 100 && writes == 0); flush(); ck("then 100 writes of one record, no erase of blank sectors", q.n == 0 && writes == 100 && erases[0] == 0 && erases[1] == 0);
     uint32_t t = 600 * 100 + 1; for (int k = 0; k < 144 * 40; k++) { run(t, t + 600, 1000); t += 600; flush(); }
     rdall(t, 99); { int mx = 0, mn = 99; for (int k = 0; k < NS; k++) { if (erases[k] > mx) mx = erases[k]; if (erases[k] < mn) mn = erases[k]; } ck("40 days: the ring holds more than 14 days, in order", nr >= 14 * 144 && nr <= (int)(NS * PC_DAYS_PER_SEC) + 1 && order() && R[nr - 1].up_s >= t - 601); ck("... and wears every sector alike", mx - mn <= 1 && mx <= 3); }
     boot(); ck("reboot: next boot number", d.boot == 2); rdall(10, 99); const int full = nr; ck("... nothing lost that was written", full >= 14 * 144 && order() && R[full - 1].boot == 1);
@@ -82,15 +82,19 @@ int main(void) {
     fresh(); run(0, 600 * 83 + 1, 1000); flush(); run(600 * 83 + 1, 600 * 88 + 1, 1000); ck("83 records written, 5 wait: two fit in the sector", q.n == 5 && d.pos == 83); flush(); power_cut(); rdall(5, 14); ck("... the rest goes to the next one, all 88 there", nr == 88 && order() && d.sec == 1 && d.pos == 3);
 
     /* spoilt flash */
-    bool ok = true; for (int cut = 0; cut <= 240 && ok; cut += 7) { fresh(); run(0, 600, 1000); pc_days_seal(&d); flush(); run(600, 3600, 1000); pc_days_seal(&d); one(cut); power_cut(); const int whole = 1 + cut / 48; rdall(5, 14); if (nr < whole || nr > whole + (cut % 48 >= 47)) ok = false; run(0, 600, 2000); pc_days_seal(&d); flush(); rdall(700, 14); if (R[nr - 1].boot != 2 || R[nr - 1].lo_da != 20 || nr < whole + 1) ok = false; }
-    ck("half-written, 35 places to cut: whole records stay, the torn one is skipped, writing goes on behind it", ok);
+    bool ok = true; for (int cut = 0; cut <= 48 && ok; cut++) { fresh(); run(0, 600, 1000); pc_days_seal(&d); flush(); run(600, 3600, 1000); pc_days_seal(&d); one(-1); one(-1); one(cut); power_cut(); const int whole = 3 + (cut == 48); rdall(5, 14); if (nr < whole || nr > whole + (cut == 47)) ok = false; run(0, 600, 2000); pc_days_seal(&d); flush(); rdall(700, 14); if (R[nr - 1].boot != 2 || R[nr - 1].lo_da != 20 || nr < whole + 1) ok = false; }
+    ck("half-written, cut after 0 to 48 bytes: whole records stay, the torn one is skipped, writing goes on behind it", ok);
     fresh(); for (uint32_t k = 0; k < sizeof fl; k++) fl[k] = (uint8_t)rand(); power_cut(); rdall(5, 14); ck("a log of rubbish reads as empty", nr == 0 && d.boot == 1); memset(fl, 0, sizeof fl); power_cut(); rdall(5, 14); ck("... so does one of zeros", nr == 0 && d.boot == 1); run(0, 601, 1000); flush(); power_cut(); rdall(5, 14); ck("... is erased before use", nr == 1 && erases[0] == 1);
     fresh(); run(0, 600 * 90 + 1, 1000); flush(); power_cut(); fl[48 * 10 + 5] ^= 4; rdall(5, 14); ck("one flipped bit costs one record", nr == 89);
     fresh(); run(0, 600 * 85 + 1, 1000); flush(); memset(fl + PC_DAYS_SECTOR, 0, PC_DAYS_SECTOR); power_cut(); run(0, 601, 1000); one(1000); power_cut(); run(0, 601, 1000); flush(); rdall(700, 14); ck("erase cut short: erased again and used", erases[1] == 2 && nr == 87);
     fresh(); wfail = 1; run(0, 601, 1000); flush(); rdall(601, 14); ck("a write that reads back wrong is done again further on", nr == 2 && writes == 2 && q.n == 0);
-    fresh(); wfail = 99; run(0, 601, 1000); flush(); ck("flash that never works: 4 tries, then left alone, record kept in RAM", writes == 4 && q.n == 1 && d.nsec == 0); wfail = 0; rdall(601, 14); ck("... and still shown", nr == 2);
-    fresh(); wfail = 1; run(0, 3001, 1000); flush(); rdall(3001, 14); ck("five records written twice because the first read back wrong: none shown twice", nr >= 5 && order() && R[nr - 1].up_s == 3000);
-    pc_days_init(&d, &q, NULL, 0); { pc_days_op_t op; run(0, 601, 1000); ck("no log partition: RAM only, nothing to write", !pc_days_op(&d, &op) && q.n >= 1); }
+    fresh(); wfail = 99; run(0, 601, 1000); flush(); ck("flash that never works: 4 tries, then left alone, record kept in RAM", writes == 4 && q.n == 1 && d.stopped); wfail = 0; rdall(601, 14); ck("... and still shown", nr == 2);
+    fresh(); run(0, 600 * 200 + 1, 1000); flush(); rdall(600 * 200 + 1, 14); ck("flash works: the answer says so", nr == 201 && hdr_ram == 0); wfail = 99; run(600 * 200 + 1, 600 * 206 + 1, 1000); flush(); wfail = 0; rdall(600 * 206 + 1, 14); ck("flash fails after 200 records: all 200 still shown, and the 6 from RAM; the answer says recording stopped", writes == 204 && nr == 207 && order() && hdr_ram == 1);
+    run(600 * 206 + 1, 600 * 210 + 1, 1000); flush(); ck("... no more writes in this boot", writes == 204 && q.n == 10); boot(); flush(); rdall(5, 14); ck("... the next boot tries again, nothing lost", nr == 210 && q.n == 0 && order() && hdr_ram == 0);
+    fresh(); run(0, 600 * 100 + 1, 1000); for (int k = 0; k < 100; k++) { wfail = k % 4 != 3; one(-1); } wfail = 0; flush(); ck("three bad writes in a row, again and again: not stopped, all there", !d.stopped); rdall(600 * 100 + 1, 14); ck("... in order", nr == 101 && order());
+    for (int bad = 0; bad < 5; bad++) { fresh(); run(0, 3001, 1000); for (int k = 0; k < bad; k++) one(-1); wfail = 1; flush(); rdall(3001, 14); ck("one of five records reads back wrong: written again, each shown once, none lost", nr == 6 && writes == 6 && order()); }
+    pc_days_init(&d, &q, NULL, 0); { pc_days_op_t op; run(0, 601, 1000); ck("no log partition: RAM only, nothing to write", !pc_days_op(&d, &op) && q.n >= 1); rdall(601, 14); ck("... and the answer says so", hdr_ram == 1); }
+    fresh(); run(0, 600 * 50 + 1, 1000); { bool ok2 = true; for (int k = 1; k < 5; k++) { sends = 0; stop_at = k; olen = 0; pc_days_bin(&d, 600 * 50 + 1, 14, &IO); if (sends != k) ok2 = false; } stop_at = 0; ck("the reader is gone: nothing more is sent, from the header on", ok2 && !held); }
 
     /* clock */
     const uint32_t U = 1800000000u;

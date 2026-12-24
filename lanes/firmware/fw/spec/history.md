@@ -61,11 +61,16 @@ One 48 B record every 10 min of time since boot; layout in `core/pc_days.h`. Eve
 - **Log:** new partition `hist`, 128 kB, 32 sectors of 85 records, written in a ring. It always holds at least 18 days. A record with a wrong checksum (half written, worn) is skipped. If the log wraps into its oldest sector while an answer is being sent, only the rest of that sector is missing from the answer.
 - **Wear:** 144 records a day are 6.9 kB and 1.7 sector erases a day over 32 sectors: one erase per sector every 19 days, 100,000 cycles after about 5,200 years. Switching the pack off adds one record each time.
 - **When it writes:** only in READY with every output off and no firmware update running, the rule of the energy record, never in the same tick as the energy record, and only after the lid button has been up and untouched for 1 s. One job per 10 ms tick:
-  - a write of up to 5 records (240 B, two flash pages at most, a few ms ⚠️ bench). It fits in a tick; a contact change in it is seen in the next one.
+  - a write of one record (48 B, two flash pages at most, about 1 ms ⚠️ bench). A full queue takes 288 ticks, about 3 s. One at a time, because a record that reads back wrong is written again further on: with several in one write, the good second copy would come after newer records and be skipped.
   - an erase, typ. 70 ms, max 500 ms, about every 14 h of records. The main loop sees nothing meanwhile, so it counts as activity, like a self-test (`s_jobs`, web-control.md rule 6): a press that begins in it or within 1 s after it doesn't close the pack, and a website code that was open then is refused.
-- **What runs in every 10 ms tick:** adding one sample to three sums, no flash, no wait: if the web task holds the lock, the sample is skipped. Once a minute one row, every 10 min one record with its checksum; copies are 40 to 48 B. After a stop of the loop, one empty row per missed second (28 B) or minute. ⚠️ Times are read from the code, not measured.
+- **If the flash fails** four times in a row, nothing more is written until the next boot. What is in flash can still be read, new records stay in RAM, and the answer says so (`web/api.md`).
+- **What runs in every 10 ms tick:** adding one sample to three sums, no flash, no wait: if the web task holds the lock, the sample is skipped. The main task runs at priority 6, above the web server (5), so making an answer (thousands of checksums, about 60 ms at a stretch, estimate) can't hold up the tick. Once a minute one row, every 10 min one record with its checksum; copies are 40 to 48 B. After a stop of the loop, one empty row per missed second (28 B) or minute. ⚠️ Times are read from the code, not measured.
 - **While the contactor is closed or the pack charges** records wait in RAM, 2 days at most; after that the oldest are lost and show as a gap. They survive a watchdog or crash reset (RAM that isn't cleared, checked by checksum ⚠️ bench), not a power loss.
 - **Lost at a sudden power loss:** everything since the outputs were last off. At a crash: the unfinished record, up to 10 min. At a normal switch-off: nothing. The 24 h rows are RAM only and start empty at each boot; the page can fill older time from the 10 min records.
+
+## Slow phones
+One web task serves everyone, also a website open. An answer that isn't out after 15 s is cut off, and the page sees a failed fetch, not a short history. The chunk being sent at that moment can add up to 5 s without progress (the server's send timeout).
+Calculated: two dated weeks are 97 kB and need 6.5 kB/s. The most the pack can send is 144 kB (the whole log and queue, all undated) and needs 9.6 kB/s. TCP sends at most 5,760 B per round trip here, so 144 kB fits up to a round trip of 0.6 s. Phones saving power answer in about 0.1 to 0.3 s: 2.5 to 7.5 s. ⚠️ bench.
 
 ## Time
 The firmware knows only the time since boot: it is its own Wi-Fi network without internet, so no NTP, and the board has no clock chip.
@@ -74,6 +79,7 @@ The firmware knows only the time since boot: it is its own Wi-Fi network without
 - A boot no browser visited stays undated (`unix_s` 0), in its place between its neighbours: usable for the level and temperature charts, not for the calendar.
 - If a boot would end after a later one began, one clock was wrong. The later one is believed and the earlier boot loses its date.
 - A reset without power loss should keep the chip's clock running ⚠️ bench.
+- **Known limit: the boot number can repeat.** It comes from the newest stored record. If the power is lost before a boot stored its first one, the next boot gets the same number. No stored record is affected, because that boot left none. A page left open across both boots sees the same number with a smaller time since boot, and should take that as a reboot too.
 - Anyone on the pack's Wi-Fi can send a wrong time. It changes dates on the page, nothing else, and causes no extra flash write.
 
 ## Other options that lost
@@ -92,6 +98,6 @@ The firmware knows only the time since boot: it is its own Wi-Fi network without
 
 ## Open
 - ⚠️ The new partition needs one flash over USB. An update over Wi-Fi doesn't change the partition table; without the partition the history works from RAM only and says so on the console.
-- ⚠️ Bench: free heap, main-task stack, shunt noise against the 2 A band, delay of the pair voltages against 0.3 s, RAM and clock through a watchdog reset, time for one 24 h answer.
+- ⚠️ Bench: longest gap between two 10 ms ticks while two phones load history; minimum free heap, and the stack margin of the main task and of the web task, with Wi-Fi, two pages open and an update; time of one record write, of an erase and of one two-week answer over weak Wi-Fi; shunt noise against the 2 A band; delay of the pair voltages against 0.3 s; RAM and clock through a watchdog reset.
 - Delete the old JSON format (`pc_hist_json`, about 45 lines) once the new page is in.
 - For Chris: is losing records beyond 2 days of uninterrupted closed contactor acceptable? More costs 6.9 kB of RAM a day.

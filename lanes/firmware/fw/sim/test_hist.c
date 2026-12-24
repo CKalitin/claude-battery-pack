@@ -5,10 +5,10 @@
 #include <string.h>
 #include "../core/pc_hist.h"
 static int n, f; static void ck(const char *w, bool ok) { n++; if (!ok) f++; if (!ok || getenv("V")) printf("%s %s\n", ok ? "ok  " : "FAIL", w); }
-static uint8_t out[400000]; static size_t olen; static int held, locks; static bool bad_lock; static void (*hook)(void);
+static uint8_t out[400000]; static size_t olen; static int held, locks; static bool bad_lock; static void (*hook)(void); static int stop_at, sends;   /* stop_at: the reader is gone at that send */
 static void lk(void *c) { (void)c; if (held++) bad_lock = true; locks++; }
 static void ul(void *c) { (void)c; if (--held) bad_lock = true; }
-static void emit(void *c, const char *s, size_t k) { (void)c; if (held) bad_lock = true; memcpy(out + olen, s, k); olen += k; out[olen] = 0; if (hook) hook(); }
+static bool emit(void *c, const char *s, size_t k) { (void)c; if (held) bad_lock = true; if (++sends == stop_at) return false; memcpy(out + olen, s, k); olen += k; out[olen] = 0; if (hook) hook(); return true; }
 static const pc_io_t IO = {lk, ul, emit, NULL};
 static pc_hist_t h;
 static pc_sample_t smp(uint32_t ms, int ma) {   /* four pairs with 0.4 to 0.55 mΩ, five temperatures */
@@ -96,8 +96,14 @@ int main(void) {
     pc_hist_init(&h); for (uint32_t t = 0; t <= 60000; t += 10) { pc_sample_t s = smp(t, 10000); if (t >= 20000 && t < 30000) { s.i_ok = false; s.ma = 0; } pc_hist_add(&h, &s); } bin(60, 86400);
     ck("shunt missing for 10 s: no switch, no 0 A made up", col(0, PH_SW) == 0 && col(0, PH_MIN) == 100 && col(0, PH_LO) == 100 && col(0, PH_HI) == 100 && col(0, PH_MAX) == 100);
     pc_hist_init(&h); for (uint32_t t = 0; t <= 60000; t += 10) { pc_sample_t s = smp(t, t % 10000 < 5000 ? 10000 : 11600); pc_hist_add(&h, &s); } bin(60, 86400); ck("10.0 and 11.6 A are one level, 10.8 A", col(0, PH_LO) == 108 && col(0, PH_HI) == 108 && col(0, PH_SHARE) == 0 && col(0, PH_MIN) == 100 && col(0, PH_MAX) == 116);
-    pc_hist_init(&h); for (uint32_t t = 0; t < 86400 + 600; t++) { pc_sample_t s = smp(t * 1000, 10000); pc_hist_add(&h, &s); } h_up = 86400 + 600; hook = h_minutes; bin(h_up, 86400);
+    pc_hist_init(&h); for (uint32_t t = 0; t <= 86400 + 600; t++) { pc_sample_t s = smp(t * 1000, 10000); pc_hist_add(&h, &s); } h_up = 86400 + 600; hook = h_minutes; bin(h_up, 86400);
     ck("a row overwritten while the answer is sent comes as empty, not as new data at an old time", col(0, PH_LO) == PC_HIST_NONE && col(1, PH_LO) == PC_HIST_NONE && col(2, PH_LO) == 100 && col(1439, PH_LO) == 100);
+    pc_hist_init(&h); for (uint32_t t = 0; t < 700000; t += 10) { pc_sample_t s = smp(t, 10000); pc_hist_add(&h, &s); }   /* 700 s are over, the sample at 700.000 s has not come yet */
+    bin(700, 600); ck("asked in the first 10 ms of a second: the last 1 s row is a full one, no empty row", (olen - PC_HDR) / 28 == 600 && u32(out + 8) == 99 && col(599, PH_LO) == 100 && col(0, PH_LO) == 100);
+    { pc_sample_t s = smp(700000, 10000); pc_hist_add(&h, &s); } bin(700, 600); ck("... after that sample: up to 699 s", u32(out + 8) == 100 && col(599, PH_LO) == 100);
+    bin(705, 600); ck("no samples for 5 s: those rows are empty", u32(out + 8) == 105 && col(594, PH_LO) == 100 && col(595, PH_LO) == PC_HIST_NONE && col(599, PH_LO) == PC_HIST_NONE);
+    { bool ok = true; int all[3]; for (int w = 0; w < 3; w++) for (int k = 0; k < 400; k += k < 5 ? 1 : 61) { sends = 0; stop_at = k; olen = 0; if (w) pc_hist_json(&h, 700, w == 1 ? 600 : 86400, &IO); else pc_hist_bin(&h, 700, 0, 600, 7, &IO); if (!k) all[w] = sends; else if (sends != (k < all[w] ? k : all[w])) ok = false; }
+      stop_at = 0; ck("the reader is gone: nothing more is sent, from the first piece on, in every format", ok && all[0] == 601 && all[1] > 300 && all[2] > 50 && !held); }
     ck("lock taken and given in pairs, never held while sending", locks && !held && !bad_lock);
     printf("%d checks, %d failures\n", n, f); return f != 0;
 }

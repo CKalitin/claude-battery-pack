@@ -16,7 +16,7 @@ static pc_day_t *q_at(pc_days_q_t *q, uint32_t k) { return &q->r[(q->head + k) %
 /* flash log: a ring of sectors, each filled in order. A record that fails its CRC (half written, worn) is skipped. */
 static const uint8_t *at(const pc_days_t *d, uint32_t sec, uint32_t pos) { return d->log + sec * PC_DAYS_SECTOR + pos * REC; }
 static bool blank(const uint8_t *p, uint32_t n) { while (n--) if (*p++ != 0xFF) return false; return true; }
-static bool rd(const pc_days_t *d, uint32_t sec, uint32_t pos, pc_day_t *r) { memcpy(r, at(d, sec, pos), REC); return r->crc == crc_of(r); }
+static bool rd(const pc_days_t *d, uint32_t sec, uint32_t pos, pc_day_t *r) { memcpy(r, at(d, sec, pos), REC); return r->up_s != UINT32_MAX && r->crc == crc_of(r); }   /* an erased place needs no checksum: 2,600 of them took 60 ms with the lock held */
 static void log_find(pc_days_t *d, pc_day_t *last, bool *any) {
     pc_day_t r; *any = false; d->sec = d->nsec - 1; d->pos = PC_DAYS_PER_SEC;   /* empty log: the first job moves on to sector 0 */
     for (uint32_t s = 0; s < d->nsec; s++) for (uint32_t k = PC_DAYS_PER_SEC; k-- > 0;) if (rd(d, s, k, &r)) { if (!*any || after(&r, last)) { *last = r; *any = true; d->sec = s; } break; }
@@ -34,18 +34,17 @@ void pc_days_init(pc_days_t *d, pc_days_q_t *q, const uint8_t *log, uint32_t byt
     d->boot = (uint16_t)(any ? last.boot + 1 : 1);
 }
 bool pc_days_op(pc_days_t *d, pc_days_op_t *op) {
-    if (!d->nsec || !d->q->n) return false;
+    if (!d->nsec || d->stopped || !d->q->n) return false;
     if (d->pos >= PC_DAYS_PER_SEC) { d->sec = (d->sec + 1) % d->nsec; d->pos = 0; }
     const uint32_t off = d->sec * PC_DAYS_SECTOR;
     if (!d->pos && !blank(d->log + off, PC_DAYS_SECTOR)) { *op = (pc_days_op_t){.erase = true, .off = off, .len = PC_DAYS_SECTOR}; return true; }
-    uint32_t n = d->q->n < PC_DAYS_BATCH ? d->q->n : PC_DAYS_BATCH; if (n > PC_DAYS_PER_SEC - d->pos) n = PC_DAYS_PER_SEC - d->pos; if (n > PC_DAYS_QUEUE - d->q->head) n = PC_DAYS_QUEUE - d->q->head;
-    *op = (pc_days_op_t){.off = off + d->pos * REC, .src = &d->q->r[d->q->head], .len = n * REC}; return true;
+    *op = (pc_days_op_t){.off = off + d->pos * REC, .src = q_at(d->q, 0), .len = REC}; return true;   /* one record: after a bad write the next one still comes later in the log, so the reader never meets them out of order */
 }
 void pc_days_done(pc_days_t *d, const pc_days_op_t *op, bool ok) {
     ok = ok && (op->erase ? blank(d->log + op->off, op->len) : !memcmp(d->log + op->off, op->src, op->len));
-    if (!op->erase) { const uint32_t n = op->len / REC; d->pos += n; if (ok) q_set(d->q, (d->q->head + n) % PC_DAYS_QUEUE, d->q->n - n); }   /* not read back right: written again further on */
+    if (!op->erase) { d->pos++; if (ok) q_set(d->q, (d->q->head + 1) % PC_DAYS_QUEUE, d->q->n - 1); }   /* not read back right: written again further on */
     else if (!ok) d->pos = PC_DAYS_PER_SEC;                                /* a sector that won't erase is passed over */
-    if (ok) d->fails = 0; else if (++d->fails >= 4) d->nsec = 0;            /* the flash doesn't work: leave it alone until the next boot */
+    if (ok) d->fails = 0; else if (++d->fails >= 4) d->stopped = true;      /* the flash doesn't work: write nothing until the next boot */
 }
 
 static uint16_t u16(int64_t v) { return (uint16_t)(v < 0 ? 0 : v > 65534 ? 65534 : v); }   /* never the "none" value */
@@ -121,8 +120,8 @@ static run_t run_of(const pc_days_t *d, cur_t *c, pc_day_t *r, bool *more, const
     return u;
 }
 void pc_days_bin(const pc_days_t *d, uint32_t up_now, uint32_t days, const pc_io_t *io) {
-    uint8_t h[PC_HDR]; io->lock(io->ctx); const uint32_t now = pc_days_unix(d, up_now); io->unlock(io->ctx);
-    pc_hdr(h, "PCD1", PC_DAYS_SLOT_S, 0, up_now, now, (uint16_t)REC, d->boot); io->emit(io->ctx, (const char *)h, PC_HDR);
+    uint8_t h[PC_HDR]; io->lock(io->ctx); const uint32_t now = pc_days_unix(d, up_now), ram_only = d->stopped || !d->nsec; io->unlock(io->ctx);
+    pc_hdr(h, "PCD1", PC_DAYS_SLOT_S, ram_only, up_now, now, (uint16_t)REC, d->boot); if (!io->emit(io->ctx, (const char *)h, PC_HDR)) return;
     cur_t c = {0}, a = {0}; pc_day_t r, ra; run_t u = {0}, nd = {0}; bool more = next(d, &c, &r, io), amore = false, dated = false;
     for (; more; more = next(d, &c, &r, io)) {
         if (!u.any || r.boot != u.boot) {
@@ -132,6 +131,6 @@ void pc_days_bin(const pc_days_t *d, uint32_t up_now, uint32_t days, const pc_io
         }
         r.unix_s = dated ? (uint32_t)(u.unix0 + r.up_s) : 0; r.crc = crc_of(&r);
         if (now && r.unix_s && (int64_t)r.unix_s + (int64_t)days * 86400 < now) continue;
-        io->emit(io->ctx, (const char *)&r, REC);
+        if (!io->emit(io->ctx, (const char *)&r, REC)) return;
     }
 }

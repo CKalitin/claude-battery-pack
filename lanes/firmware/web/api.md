@@ -38,7 +38,11 @@ Display only. Add `&now=<unix seconds>` to every request: the pack has no clock 
 | `?days=14` | binary, 48 B records of 10 min, 1 to 14 days, kept through a reboot | 97 kB |
 | `?s=600` | the old JSON, until the new page replaces the old one | 2 to 46 kB |
 
-**Header, 24 B:** magic `PCH1` (rows) or `PCD1` (records), period s u32, time of the first row u32 (s since boot; 0 for records), time now u32 (s since boot), now as unix time u32 (0 = unknown), row bytes u16, boot number u16.
+**Header, 24 B:** magic `PCH1` (rows) or `PCD1` (records), period s u32, for rows the time of the first one u32 (s since boot), for records a flag u32 (below), time now u32 (s since boot), now as unix time u32 (0 = unknown), row bytes u16, boot number u16.
+
+**Flag in the `PCD1` header:** 0 = normal. 1 = recording has stopped: the flash failed (or the partition is missing), so new records are only in RAM, 2 days at most, and are gone when the power goes. Records already stored are still sent. The page should say it in one short sentence.
+
+**A failed fetch** can also mean that the answer took over 15 s and was cut off.
 
 **Rows**, oldest first, one per period, no time in them; −32768 = no reading, and a period without data is a row of those (draw a gap):
 | Column | Meaning |

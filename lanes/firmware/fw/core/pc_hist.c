@@ -100,9 +100,10 @@ void pc_hdr(uint8_t b[PC_HDR], const char *magic, uint32_t period_s, uint32_t up
 }
 void pc_hist_bin(const pc_hist_t *h, uint32_t up_now, uint32_t unix_now, uint32_t span_s, uint16_t boot, const pc_io_t *io) {
     const pc_ring_t *r = span_s <= 600 ? &h->sec : &h->min; uint8_t b[2 * PH_N]; const uint16_t bytes = (uint16_t)(2 * r->cols);
-    const uint32_t end = up_now / r->period_s, want = span_s / r->period_s, m = want < r->cap ? want : r->cap, n = end < m ? end : m;
-    pc_hdr(b, "PCH1", r->period_s, (end - n) * r->period_s, up_now, unix_now, bytes, boot); io->emit(io->ctx, (const char *)b, PC_HDR);
-    for (uint32_t s = end - n; s < end; s++) { const pc_row_t w = get(r, s, io); for (uint32_t c = 0; c < r->cols; c++) le(b + 2 * c, (uint16_t)w.v[c], 2); io->emit(io->ctx, (const char *)b, bytes); }
+    io->lock(io->ctx); const bool late = r->open && r->slot + 1 == up_now / r->period_s; io->unlock(io->ctx);   /* that period is over, but no sample has come yet to finish its row */
+    const uint32_t end = up_now / r->period_s - late, want = span_s / r->period_s, m = want < r->cap ? want : r->cap, n = end < m ? end : m;
+    pc_hdr(b, "PCH1", r->period_s, (end - n) * r->period_s, up_now, unix_now, bytes, boot); if (!io->emit(io->ctx, (const char *)b, PC_HDR)) return;
+    for (uint32_t s = end - n; s < end; s++) { const pc_row_t w = get(r, s, io); for (uint32_t c = 0; c < r->cols; c++) le(b + 2 * c, (uint16_t)w.v[c], 2); if (!io->emit(io->ctx, (const char *)b, bytes)) return; }
 }
 
 /* old JSON: one point from m rows; false when nothing was measured */
@@ -129,10 +130,10 @@ void pc_hist_json(const pc_hist_t *h, uint32_t up_now, uint32_t span_s, const pc
     const bool fine = span_s <= 600; const pc_ring_t *r = fine ? &h->sec : &h->min; const uint32_t p = fine ? 10 : 60, m = p / r->period_s, end = up_now / p, want = span_s / p < 1440 ? span_s / p : 1440, n = end < want ? end : want, s0 = end - n;
     static const char *const col[] = {"v", "i", "cell_min_mv", "cell_max_mv", "temp_max"}; static const int div[] = {100, 10, 1, 1, 10};
     uint8_t has[180] = {0}; char b[64]; int o[5];                           /* which points exist is fixed first: a row overwritten meanwhile becomes null, so the columns stay the same length */
-    int len = snprintf(b, sizeof b, "{\"period_s\":%lu,\"t\":[", (unsigned long)p); io->emit(io->ctx, b, (size_t)len);
+    int len = snprintf(b, sizeof b, "{\"period_s\":%lu,\"t\":[", (unsigned long)p); if (!io->emit(io->ctx, b, (size_t)len)) return;
     for (int c = -1; c < 5; c++) {
         bool first = true;
-        if (c >= 0) { len = snprintf(b, sizeof b, "],\"%s\":[", col[c]); io->emit(io->ctx, b, (size_t)len); }
+        if (c >= 0) { len = snprintf(b, sizeof b, "],\"%s\":[", col[c]); if (!io->emit(io->ctx, b, (size_t)len)) return; }
         for (uint32_t k = 0; k < n; k++) {
             if (c < 0) { if (point(r, (s0 + k) * m, m, io, o)) has[k / 8] |= (uint8_t)(1u << k % 8); }
             if (!(has[k / 8] >> k % 8 & 1)) continue;
@@ -145,7 +146,7 @@ void pc_hist_json(const pc_hist_t *h, uint32_t up_now, uint32_t span_s, const pc
                 else if (div[c] == 1) len = snprintf(b, sizeof b, "%s%d", sep, v);
                 else len = snprintf(b, sizeof b, "%s%s%d.%0*d", sep, v < 0 ? "-" : "", a / div[c], div[c] == 100 ? 2 : 1, a % div[c]);
             }
-            io->emit(io->ctx, b, (size_t)len);
+            if (!io->emit(io->ctx, b, (size_t)len)) return;
         }
     }
     io->emit(io->ctx, "]}", 2);

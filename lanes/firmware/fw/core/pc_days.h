@@ -8,7 +8,6 @@
 #define PC_DAYS_QUEUE    288                                               /* 2 days in RAM (13.8 kB): a contactor closed for longer loses the oldest, which shows as a gap */
 #define PC_DAYS_SECTOR   4096u
 #define PC_DAYS_PER_SEC  (PC_DAYS_SECTOR / 48u)                            /* 85 records in a sector, 16 bytes unused */
-#define PC_DAYS_BATCH    5u                                                 /* records in one write: 240 B, two flash pages at most, so that it fits in a 10 ms tick */
 #define PC_DAYS_U16_NONE 0xFFFFu
 #define PC_DAYS_WH       50                                                /* records per Wh: 20 mWh each */
 #define PC_DAYS_BIN_W    50                                                /* power levels of 50 W: 0-50 ... 450-500, over 500 */
@@ -30,7 +29,7 @@ typedef struct {                                                           /* li
 _Static_assert(sizeof(pc_day_t) == 48 && offsetof(pc_day_t, crc) == 46, "fixed layout");
 typedef struct { uint32_t magic, head, n, check; pc_day_t r[PC_DAYS_QUEUE]; } pc_days_q_t;   /* in RAM that a reset without power loss keeps; head = oldest */
 typedef struct {
-    pc_days_q_t *q; const uint8_t *log; uint32_t nsec, sec, pos; int fails;   /* log: the flash as memory; sec, pos: next free record; nsec 0 = no log */
+    pc_days_q_t *q; const uint8_t *log; uint32_t nsec, sec, pos; int fails; bool stopped;   /* log: the flash as memory; sec, pos: next free record; nsec 0 = no log; stopped: no more writing until the next boot, reading goes on */
     uint16_t boot; uint32_t unix0;                                         /* unix time at boot, 0 = unknown */
     bool open, have; uint32_t slot, up0, up_last, cov, t_ms; pc_acc_t acc; int tmax;
     int64_t out, in, bin[PC_DAYS_BINS];                                    /* µW·ms (mA x mV x ms) */
@@ -42,9 +41,9 @@ void pc_days_add(pc_days_t *d, const pc_sample_t *s);                      /* ev
 void pc_days_seal(pc_days_t *d);                                           /* end the record now (before SHUTDOWN) */
 bool pc_days_clock(pc_days_t *d, uint32_t up_s, uint32_t unix_s);          /* the browser's time; the last one wins, for this whole boot. false: not plausible */
 uint32_t pc_days_unix(const pc_days_t *d, uint32_t up_s);                  /* 0 = unknown */
-/* One flash job at a time, only while every output is off. After it, pc_days_done(d, no error); the log is read back there. */
+/* One flash job at a time (an erase, or a write of one record), only while every output is off. After it, pc_days_done(d, no error); the log is read back there. */
 bool pc_days_op(pc_days_t *d, pc_days_op_t *op);
 void pc_days_done(pc_days_t *d, const pc_days_op_t *op, bool ok);
-/* header "PCD1", then records, oldest first, with unix_s filled in for every record whose boot had a clock at some time. Older than `days` left out (when dated). */
+/* header "PCD1" (its third field: 1 = new records are not saved to flash), then records, oldest first, with unix_s filled in for every record whose boot had a clock at some time. Older than `days` left out (when dated). */
 void pc_days_bin(const pc_days_t *d, uint32_t up_now, uint32_t days, const pc_io_t *io);
 #endif

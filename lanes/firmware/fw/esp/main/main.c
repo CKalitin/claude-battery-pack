@@ -44,7 +44,7 @@ static st_cmd_t s_cmd; static uint8_t s_in; static bool s_req;
 static bool s_ota_pending;                                                 /* new image not yet verified: no close (OTA review B3) */
 static volatile bool s_ota_busy; static bool s_hard, s_job;                /* s_job: the main loop is driving outputs for a self-test or precharge retry (OTA review 2 M1) */
 static bool s_close_start;                                                 /* a close was marked and s_core_pub may not show it yet; under s_mx (web-control.md review 2 m3) */
-static uint32_t s_jobs;                                                    /* how many jobs have started, and history erases done (main task only): a change of state for the website's codes, and time nobody watched the button (pc_ctl.c) */
+static uint32_t s_jobs;                                                    /* how many jobs have started, and flash erases done (main task only): a change of state for the website's codes, and time nobody watched the button (pc_ctl.c) */
 #include "pc_ctl.h"
 static ctl_t s_ctl;                                                        /* main task only */
 #if CONFIG_BMS_CORE_BENCH
@@ -136,14 +136,16 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
                                    .ac = x.ac_sense, .activity = s_btn_any, .web = web, .shunt_ok = sh, .current_ma = x.current_ma};
         const pc_idle_out_t io = pc_idle_step(&s_idle, &ii); if (io.ask) s_idle_fire = true; if (!io.off) s_idle_fire = false; s_idle_o = io; s_btn_any = false; }   /* ask: once when due, again every 60 s; a stale request is dropped once used again (review 1 M2, M3) */
     pc_ledger_step(&s_led, x.now_ms, ok && sh, x.stack_mv, x.current_ma);
-    const bool saved = s_core.state == PC_READY && !own && pc_ledger_due(&s_led, x.now_ms); if (saved) ledger_nvs_save(&s_led, x.now_ms);   /* outputs off only: a flash write stalls both cores */
+    const bool rest = s_core.state == PC_READY && !own && !s_ctl.busy && s_ctl.up;      /* only now may flash be written, it stalls both cores: outputs off, button up and at rest */
+    const bool saved = rest && pc_ledger_due(&s_led, x.now_ms);
+    if (saved) { const uint32_t t = now_ms(); ledger_nvs_save(&s_led, x.now_ms); if (now_ms() - t > 30) s_jobs++; }   /* NVS erased a sector (up to 500 ms): counts as activity, a touch in it was not seen */
     if (x.now_ms / 1000 != s_res.t / 1000 || !s_res.have) pc_res_step(&s_res, x.now_ms, ok && sh, x.current_ma, x.cell_mv);   /* one pair per second, as the BQ scan */
     { int mn = x.cell_mv[0]; for (int i = 1; i < 4; i++) if (x.cell_mv[i] < mn) mn = x.cell_mv[i];
       pc_soc_step(&s_soc, x.now_ms, x.shunt_ok, x.current_ma, s_core.full_stops, x.sample_ok, mn); }
     {   pc_sample_t hs = {.ms = x.now_ms, .i_ok = sh, .c_ok = ok, .ma = x.current_ma, .soc10 = pc_soc_pct10(&s_soc)};   /* history (spec/history.md): never waits */
         for (int i = 0; i < 4; i++) hs.cell_mv[i] = x.cell_mv[i];
         for (int i = 0; i < 5; i++) hs.cell_dc[i] = x.cell_dc[i];
-        hist_esp_tick(&hs); if (s_core.state == PC_READY && !own && !saved && !s_ota_busy && !s_ctl.busy && s_ctl.up && hist_esp_write()) s_jobs++; }   /* outputs off, never with the energy record, only with the button up and at rest. An erase (up to 500 ms) counts as activity: a touch in it was not seen */
+        hist_esp_tick(&hs); if (rest && !saved && !s_ota_busy && hist_esp_write()) s_jobs++; }   /* never with the energy record. An erase counts as activity too */
     if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_close_start = false; s_soc_pub = s_soc; s_core_in_pub = x; s_core_outs_pub = own; s_bal_pub = s_bal_seen; s_res_pub = s_res; s_led_pub = s_led.b; s_idle_pub = s_idle_o; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
 }
 /* website control (spec/web-control.md). Main task: ctl_tick and ctl_clears (core/pc_ctl.c). HTTP task: bms_ctl_* below, only through s_wc under s_mx. */
@@ -239,6 +241,7 @@ void app_main(void) {
 #if CONFIG_BMS_BRINGUP
     bringup_main();                                                            /* bring-up console build: never returns, no Wi-Fi, no core (fw/spec/bringup-fw.md) */
 #endif
+    vTaskPrioritySet(NULL, 6);                                                 /* R3: above the web server (5), whose work would otherwise hold up the 10 ms tick. Every pass of the loop below blocks at least once (vTaskDelay), so the lower tasks still run */
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); s_mine.cal_rejected = !cal_nvs_load(&s_cal); s_mine.cal_mask = s_cal.set_mask;
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic → reset → every output pulled low) */

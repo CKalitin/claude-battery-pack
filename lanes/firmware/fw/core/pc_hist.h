@@ -30,7 +30,7 @@ void pc_acc_add(pc_acc_t *a, const pc_sample_t *s);
 bool pc_acc_levels(const pc_acc_t *a, pc_lv_t *l);                         /* false: no current reading */
 typedef struct { int16_t *buf; uint32_t cap, cols, period_s, slot, newest; bool open, any; pc_acc_t acc; } pc_ring_t;   /* slot: being filled (open); newest: last finished (any) */
 typedef struct { int16_t sec_buf[600 * PH_NE], min_buf[1440 * PH_N]; pc_ring_t sec, min; pc_mark_t mark; } pc_hist_t;
-typedef void (*pc_emit_t)(void *ctx, const char *s, size_t n);
+typedef bool (*pc_emit_t)(void *ctx, const char *s, size_t n);               /* false: the reader is gone or too slow, stop here */
 typedef struct { void (*lock)(void *), (*unlock)(void *); pc_emit_t emit; void *ctx; } pc_io_t;   /* the lock is held only while a row is copied, never during emit */
 void pc_hist_init(pc_hist_t *h);
 void pc_hist_add(pc_hist_t *h, pc_sample_t *s);                            /* every core tick */

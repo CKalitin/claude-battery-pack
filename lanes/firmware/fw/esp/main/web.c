@@ -36,12 +36,13 @@ static esp_err_t send_json(httpd_req_t *q, size_t k) {
 static esp_err_t h_status(httpd_req_t *q) { esp_err_t e = send_json(q, bms_status(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }
 static esp_err_t h_log(httpd_req_t *q) { return send_json(q, bms_log(s_buf, sizeof s_buf)); }
 static esp_err_t h_live(httpd_req_t *q) { esp_err_t e = send_json(q, bms_live(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }   /* the dashboard polls this, not /status: it must count for OTA verify too */
-typedef struct { httpd_req_t *q; char b[1024]; size_t n; bool err; } chunk_t;    /* /api/history streams in 1 kB chunks */
-static void chunk_emit(void *c, const char *s, size_t n) {
-    chunk_t *k = c; if (k->err) return;
+#define HIST_SEND_S 15                                                      /* one web task for everyone: a slow phone may hold it this long, not for minutes (spec/history.md) */
+typedef struct { httpd_req_t *q; char b[1024]; size_t n; bool err; int64_t end; } chunk_t;    /* /api/history streams in 1 kB chunks */
+static bool chunk_emit(void *c, const char *s, size_t n) {                  /* false: stop, the answer is lost */
+    chunk_t *k = c; if (k->err || esp_timer_get_time() > k->end) { k->err = true; return false; }
     if (k->n + n > sizeof k->b) { k->err = httpd_resp_send_chunk(k->q, k->b, (ssize_t)k->n) != ESP_OK; k->n = 0; }
-    if (n > sizeof k->b) { k->err = k->err || httpd_resp_send_chunk(k->q, s, (ssize_t)n) != ESP_OK; return; }
-    memcpy(k->b + k->n, s, n); k->n += n;
+    if (n > sizeof k->b) { k->err = k->err || httpd_resp_send_chunk(k->q, s, (ssize_t)n) != ESP_OK; return !k->err; }
+    memcpy(k->b + k->n, s, n); k->n += n; return !k->err;
 }
 static esp_err_t h_hist(httpd_req_t *q) {
     char qs[64] = "", v[12] = ""; hist_req_t r = {.span_s = 600};           /* s, f=b, days, now: web/api.md */
@@ -52,7 +53,7 @@ static esp_err_t h_hist(httpd_req_t *q) {
         r.bin = httpd_query_key_value(qs, "f", v, sizeof v) == ESP_OK && !strcmp(v, "b");
     }
     httpd_resp_set_type(q, r.bin || r.days ? "application/octet-stream" : "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
-    static chunk_t k; k.q = q; k.n = 0; k.err = false;                       /* one httpd task: never two at once */
+    static chunk_t k; k.q = q; k.n = 0; k.err = false; k.end = esp_timer_get_time() + HIST_SEND_S * 1000000LL;                       /* one httpd task: never two at once */
     if (!bms_history(&r, chunk_emit, &k)) { httpd_resp_set_type(q, "application/json"); httpd_resp_set_status(q, "503 Service Unavailable"); return httpd_resp_sendstr(q, "{\"error\":\"no history in this build\"}"); }
     if (k.n && !k.err) k.err = httpd_resp_send_chunk(q, k.b, (ssize_t)k.n) != ESP_OK;
     return k.err ? ESP_FAIL : httpd_resp_send_chunk(q, NULL, 0);             /* a broken send closes the connection, so the page sees a cut answer as an error, not as a short history */
