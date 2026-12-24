@@ -2,7 +2,7 @@
 
 - Blender renders of the v17 pack, option D: eight EVE LF105 cells, 12.8 V, 210 Ah, with the charger and inverter inside.
 - This is the design that went into the order carts on 24 December. It passed every check that day: no part overlaps another, and every electrical clearance meets its rule.
-- Some close-ups leave parts out so the subject is visible. The captions say which.
+- Some close-ups leave parts out so the subject is visible.
 
 ## The outside: red housing, black end plates, everything you use on the lid
 

@@ -1,10 +1,11 @@
 # main-battery status
 
-Current task: Blender set: 21 of 33 final pictures done, two jobs left, then the booklet goes to MB-39
-Blockers: none
-Next step: fix the views, final renders at 2400 px in 20-minute jobs before 07:40, post to MB-52, MB-53, MB-39
+Current task: none running: orders released, all 33 studio pictures posted (MB-39, MB-52, MB-53)
+Blockers: Chris: pay the six orders on MB-52 (Bolt Depot by 10:00, DigiKey by 11:00 today); tools question MB-56
+Next step: redo two pictures when ops gives a graphics slot; then the one-evening build plan when Chris asks
 
-Last result: first seven studio renders of the ordered model finished and looked at (hero, rear, open, harness, top, module, exploded)
+Last result: 24 Dec 07:32, full set of 33 studio pictures of the ordered design finished and checked
+Idle-ok: waiting on Chris (orders, MB-56) and on a graphics slot from ops
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

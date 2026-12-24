@@ -186,13 +186,11 @@ xvfb-run -a ~/.venvs/cad/bin/python cad/render_tower17_plain.py all
 - STEP: `claude_battery_pack_v17_assembly.step`.
 
 ## Renders
-- **Studio renders of every view, 16 Dec 2026** (Blender Cycles, the model that passed the 16 Dec checks; 39 views): [v17-blender-renders-2026-12-16.pdf](renders/v17-blender-renders-2026-12-16.pdf), source text [blender-renders-2026-12-16.md](renders/blender-renders-2026-12-16.md); PNGs in `cad/out_tower17/img_blender/v17b_*`, `v17c_*` (regenerate with `cad/render_blender.py`, ≤ 8 views per heavy-run, `--samples 32 --w 1600`, ≈ 2 min a view). Not in those renders: the box-air NTC probe (the lid WAGOs they lacked were dropped in MB-47).
-![hero](renders/v17p_01_hero.jpg)
-![rear](renders/v17p_02_rear.jpg)
-![power strip](renders/v17p_04_power_strip.jpg)
-![section](renders/v17p_05_section.jpg)
-![harness](renders/v17p_06_harness.jpg)
-![harness plan](renders/v17p_07_harness_top.jpg)
+- **Studio pictures of the ordered design, 24 Dec 2026** (Blender Cycles, 33 views, the model that passed the 24 Dec check): [v17-studio-pictures-2026-12-24.pdf](renders/v17-studio-pictures-2026-12-24.pdf), listed in [blender-renders-2026-12-24.md](renders/blender-renders-2026-12-24.md). Made with `cad/render_blender.py` (`--samples 96 --w 2400`), 2 to 4 minutes a picture on the server's graphics card. Known flaw: in `v17c_harness_front` and `v17c_fuse5191` an empty cable tie seems to float, because its cable is hidden; the script is fixed, the two pictures not yet redone. The 16 Dec set: [v17-blender-renders-2026-12-16.pdf](renders/v17-blender-renders-2026-12-16.pdf).
+![rear](renders/v17b_02_rear.jpg)
+![lid off](renders/v17b_03_open.jpg)
+![section](renders/v17b_09_section.jpg)
+![power path](renders/v17c_mrbf.jpg)
 
 - Assembly sweeps (audit 2026-12-03): rigid parts are now swept against placed wires and the flex too. Each pass of a rigid part past a flexible one is either fixed or listed in `cad/assembly_v17.py` DEFLECT with how the lead is moved aside (flex tail taped upright against the rear plate, P1a fed through the relay opening).
 - Module hold-down: 4 M4 × 20 button screws up from under the shell into DIN 439 thin nuts in the end-plate pockets (threadlocker), driven from below at step 1 with the 2.5 mm L-key.
