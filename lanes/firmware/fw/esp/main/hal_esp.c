@@ -171,8 +171,9 @@ static void brown_init(void) {                                             /* br
 }
 static bool bq_i16(uint8_t a, int *v) { uint8_t lo, hi; if (!bq_rd(a, &lo) || !bq_rd((uint8_t)(a + 1), &hi)) return false; *v = (int16_t)(lo | hi << 8); return true; }
 static int ntc_mv_of_bq(int dk) { return dk - 2231; }       /* BQ temperatures are 0.1 K: 25 C (2981) -> 750, -40 C -> 100. The B2 window alone is not enough: a shorted NTC reads ~99 °C (1495) inside it, so B2 also fails any channel pc_temp can't convert */
+static bool s_high_bad;                                     /* the static level was refused: no valid sample until the pump is stopped, so P4 can't pass on a pin that was never high */
 static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16 (Vcell Mode 0x8007): the BQ's cell inputs 1-3 and 16 */
-    (void)c; memset(s, 0, sizeof *s); static const uint8_t CELL[4] = {0x14, 0x16, 0x18, 0x32}, TS[3] = {0x70, 0x74, 0x6C}; int v;
+    (void)c; memset(s, 0, sizeof *s); if (s_high_bad) return false; static const uint8_t CELL[4] = {0x14, 0x16, 0x18, 0x32}, TS[3] = {0x70, 0x74, 0x6C}; int v;
     for (int i = 0; i < 4; i++) { if (!bq_i16(CELL[i], &v)) return false; s->cell_mv[i] = v; }
     if (!bq_i16(0x34, &v)) return false;
     s->pack_mv = v * 10;                                    /* userV = 10 mV by default (DA Configuration: TO CHECK against OTP) */
@@ -187,9 +188,9 @@ static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16
    Called by the main task, and in the bring-up build also by wd_fire (esp_timer task, same CPU, higher priority) at any point of the calls below. Harmless (rmt_tx.c, IDF 5.5):
    PRE_EN1 is low before wd_fire gets here, so Q901 is off whatever the pump does. The driver's state is atomic: a call that finds it changed returns an error and does nothing.
    The worst left over is the one burst the main task was starting; the hardware counts its loops and ends it within 45 ms. Nothing stays queued. */
-static void pump_stop(void) { rmt_disable(s_pump); rmt_enable(s_pump); }
+static void pump_stop(void) { rmt_disable(s_pump); rmt_enable(s_pump); s_high_bad = false; }
 static bool pump_burst(int loops) { const rmt_transmit_config_t t = {.loop_count = loops, .flags = {.queue_nonblocking = 1}}; pump_stop(); return rmt_transmit(s_pump, s_copy, &s_sym_run, sizeof s_sym_run, &t) == ESP_OK; }
-static void pump_high(void) { const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.eot_level = 1, .queue_nonblocking = 1}}; pump_stop(); rmt_transmit(s_pump, s_copy, &s_sym_high, sizeof s_sym_high, &t); }   /* stays high after the burst, no edges to couple */
+static void pump_high(void) { const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.eot_level = 1, .queue_nonblocking = 1}}; pump_stop(); s_high_bad = rmt_transmit(s_pump, s_copy, &s_sym_high, sizeof s_sym_high, &t) != ESP_OK; if (s_high_bad) printf("pump: static level refused\n"); }   /* stays high after the burst, no edges to couple */
 static void h_set(void *c, uint8_t outs, bool on) {
     (void)c; if (outs & OUT_GV14_EN) gpio_set_level(P_GV14_EN, on); if (outs & OUT_CHG_RLY_EN) gpio_set_level(P_CHG_RLY, on); if (outs & OUT_Q901) gpio_set_level(P_PRE_EN1, on);
     if (!on && (outs & (OUT_PUMP_RUN | OUT_PUMP_STATIC))) { pump_stop(); gpio_set_level(P_PRE_PUMP, 0); }
@@ -239,6 +240,7 @@ static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_RESET :
 #define LED_ON_US    12000                                  /* rail soft start 5.6 ms (led-link.md: data >= 10 ms after LED_EN) */
 #define LED_FRAME_US (LED_N * 24 * 12 / 10 + 300 + 930)     /* 17.8 ms of data, reset, margin: 19 ms */
 static uint8_t s_px[LED_N * 3]; static rmt_channel_handle_t s_led; static rmt_encoder_handle_t s_bytes, s_low;   /* s_low: its own copy encoder, s_copy belongs to the precharge pump */
+static bool s_led_ok;                                       /* led_open worked. If not, the LED functions do nothing and the rail stays off */
 static bool s_led_on; static int64_t s_led_free;            /* no new frame before this time (us) */
 static void led_send(void) {                                /* queue s_px and the reset; never blocks: only called when nothing is queued */
     const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.queue_nonblocking = 1}}; static const DRAM_ATTR rmt_symbol_word_t rst = {.level0 = 0, .duration0 = 1500, .level1 = 0, .duration1 = 1500};
@@ -250,25 +252,28 @@ static bool led_ready(void) {                               /* the clock first: 
     rmt_disable(s_led); rmt_enable(s_led); s_led_free = esp_timer_get_time() + 2000; return false;   /* a frame that never ended (DMA starved by a flash write): restart the channel, try again in 2 ms.
        ⚠️ bench: what the LEDs show and draw then. Whole pixels of two capped frames mixed stay under the 2 A peak (617 + 2 x 383 mA), but a stream that stalls inside a byte could show other levels; the eFuse is the limit then */
 }
-static void led_open(void) {                                /* once, from hal_esp(): a failure resets the chip at boot, not in the 10 ms tick */
+static bool led_open(void) {                                /* once, from hal_esp(). false: no display, but the pack runs (a display fault must never disable it) */
     /* DMA (LED review M3): without it the 48-symbol ping-pong refill can starve during flash writes or Wi-Fi interrupts and tear a frame,
        which bypasses led_limit until the next frame. The 1024 symbols are two halves of 0.6 ms each, refilled by interrupt, whatever the chain length.
        ⚠️ S3: only one TX channel has DMA; the coil and pump channels don't need it. */
     rmt_tx_channel_config_t lc = {.gpio_num = P_LED_DATA, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = RMT_HZ, .mem_block_symbols = 1024, .trans_queue_depth = 4, .flags = {.with_dma = 1}};
-    ESP_ERROR_CHECK(rmt_new_tx_channel(&lc, &s_led)); ESP_ERROR_CHECK(rmt_enable(s_led));
-    rmt_bytes_encoder_config_t bc = {.bit0 = {.level0 = 1, .duration0 = 3, .level1 = 0, .duration1 = 9}, .bit1 = {.level0 = 1, .duration0 = 9, .level1 = 0, .duration1 = 3}, .flags = {.msb_first = 1}}; ESP_ERROR_CHECK(rmt_new_bytes_encoder(&bc, &s_bytes));
-    rmt_copy_encoder_config_t cc = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&cc, &s_low));
+    rmt_bytes_encoder_config_t bc = {.bit0 = {.level0 = 1, .duration0 = 3, .level1 = 0, .duration1 = 9}, .bit1 = {.level0 = 1, .duration0 = 9, .level1 = 0, .duration1 = 3}, .flags = {.msb_first = 1}};
+    rmt_copy_encoder_config_t cc = {};
+    s_led_ok = rmt_new_tx_channel(&lc, &s_led) == ESP_OK && rmt_new_bytes_encoder(&bc, &s_bytes) == ESP_OK && rmt_new_copy_encoder(&cc, &s_low) == ESP_OK && rmt_enable(s_led) == ESP_OK;
+    if (!s_led_ok) printf("LED driver failed to open: display off\n");
+    return s_led_ok;
 }
 /* Display: one frame, already capped (core/pc_led). NEVER waits (it runs in the 10 ms tick): the first call switches the rail on, later ones return false
    until it is up and the previous frame is out, then the frame is queued (true). The driver sends it in the background. */
 bool hal_led_show(const uint8_t *grb) {
+    if (!s_led_ok) return false;
     if (!s_led_on) { gpio_set_level(P_LED_EN, 1); s_led_on = true; s_led_free = esp_timer_get_time() + LED_ON_US; return false; }
     if (!led_ready()) return false;
     memcpy(s_px, grb, sizeof s_px); led_send(); return true;
 }
 bool hal_led_sending(void) { return esp_timer_get_time() < s_led_free; }   /* rail coming up or a frame on its way (19 ms at most): no flash write now, it stalls the refill */
 static void h_led(void *c, bool en, bool frames) {                      /* self-test and bring-up console: may wait. Rail with black frames only */
-    (void)c;
+    (void)c; if (!s_led_ok) return;
     if (!en) { rmt_disable(s_led); rmt_enable(s_led); gpio_set_level(P_LED_EN, 0); s_led_on = false; return; }
     if (s_led_on) {                                                     /* already on (LED review M2: the self-test calls this every 20 ms): no wait, */
         if (frames && led_ready()) { memset(s_px, 0, sizeof s_px); led_send(); }   /* and a black frame only when nothing is queued */
@@ -303,7 +308,7 @@ st_hal_t hal_esp(void) {
     gpio_set_level(P_SH_NSS, 1); gpio_set_direction(P_SH_NSS, GPIO_MODE_OUTPUT);
     spi_bus_config_t b2 = {.mosi_io_num = P_SH_MOSI, .miso_io_num = P_SH_MISO, .sclk_io_num = P_SH_SCK, .quadwp_io_num = -1, .quadhd_io_num = -1}; spi_device_interface_config_t d2 = {.clock_speed_hz = 500000, .mode = 0, .spics_io_num = -1, .queue_size = 2};
     ESP_ERROR_CHECK(spi_bus_initialize(SPI3_HOST, &b2, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI3_HOST, &d2, &s_sh));
-    s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy)); led_open();
+    s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy)); const bool led = led_open();
     adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1}; ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &s_adc)); cal_init(); brown_init();
     st_hal_t h = {NULL, h_otp, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button,
 #if CONFIG_BMS_K1101_FITTED
@@ -311,7 +316,8 @@ st_hal_t hal_esp(void) {
 #else
                   NULL,                                                  /* K1101 not fitted (PCB-19): V1 stays not_tested, nothing latches */
 #endif
-                  h_led, h_shunt, h_shutdown}; return h;
+                  led ? h_led : NULL,                                    /* no LED driver: L1 and P4L stay not_tested, nothing latches */
+                  h_shunt, h_shutdown}; return h;
 }
 
 /* ---- runtime safety core (CONFIG_BMS_CORE_BENCH) ---- */

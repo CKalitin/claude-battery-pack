@@ -75,7 +75,7 @@ int main(void) {
     /* physics sanity, for the runtime core (phase 3) */
     sim_init(&s); { st_hal_t h = sim_hal(&s); int t = 0;
       h.set(h.ctx, OUT_Q901, true);
-      while (s.load_v < s.pack_v - 1.0 && t < 1000) { if (t % 20 == 0) h.set(h.ctx, OUT_PUMP_RUN, true); sim_step(&s, 1); t++; }
+      while (s.load_v < s.pack_v - 1.0 && t < 1000) { if (t % ST_PUMP_REARM_MS == 0) h.set(h.ctx, OUT_PUMP_RUN, true); sim_step(&s, 1); t++; }
       h.set(h.ctx, OUT_Q901 | OUT_PUMP_RUN, false);
       printf("  precharge 4.7 mF to B+ - 1 V: %d ms (power-train.md expects < 500 ms)\n", t);
       CHECK("precharge completes < 500 ms", t < 500);

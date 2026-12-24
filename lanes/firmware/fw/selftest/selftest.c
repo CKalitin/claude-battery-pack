@@ -12,7 +12,6 @@
 #define SHUNT_MISS 3
 #define WELD_GRACE_MS 60000                                                 /* TBD bench: LOAD+ stays charged after precharge or the contactor opens until its capacitors bleed */
 #define FRESH_MS 300                                                        /* the BQ measures PACK once per 3 loops = 189 ms (TRM 4.1.1): wait one whole period plus a margin before believing LOAD+ */
-#define REARM_MS 20                                                         /* the pump burst is 45 ms and nothing is queued behind it: 20 survives two late 10 ms ticks (PC_PUMP_REARM_MS) */
 static const char *NAMES[] = {
 #define X(n) #n,
     ST_CHECKS(X)
@@ -51,7 +50,7 @@ static void path(const st_hal_t *h, st_report_t *r, st_id_t base, uint8_t upper,
 
 /* drive for ms, re-arming the pump; the caller turns things off */
 static void hold(const st_hal_t *h, uint8_t outs, int ms, bool led_frames) {
-    for (int t = 0; t < ms; t += 10) { if (t % REARM_MS == 0) { h->set(h->ctx, outs, true); if (led_frames) h->led(h->ctx, true, true); } h->delay_ms(h->ctx, 10); }
+    for (int t = 0; t < ms; t += 10) { if (t % ST_PUMP_REARM_MS == 0) { h->set(h->ctx, outs, true); if (led_frames) h->led(h->ctx, true, true); } h->delay_ms(h->ctx, 10); }
 }
 static bool low_while(const st_hal_t *h, uint8_t outs, int *mv, bool led_frames) {                    /* LOAD+ must still read low, from a fresh scan, while outs are driven */
     st_sample_t s; hold(h, outs, FRESH_MS, led_frames); bool ok = h->sample(h->ctx, &s); *mv = ok ? s.load_mv : -1; h->set(h->ctx, outs, false); return ok && s.load_mv < LOAD_IDLE_MV;

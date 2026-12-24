@@ -9,10 +9,10 @@
 - Independent review cleared 8cddc74d; the later changes are its small fixes, the page's 15 s limit and the "Recording stopped" sentence, checked by tests and by me, not by the reviewer.
 **Open threads**
 1. FW-6 (dashboard) is in review with Chris: act on what he says. FW-3: website control.
-2. LED map in firmware is the old 309-pixel board; REV C has 596 matrix and 21 slot LEDs. A helper is adapting it (started 10:35 on 24 Dec, works in this checkout, uncommitted). Then a front-LED warning before auto-off.
+2. Front display runs on the REV C board (617 LEDs, top row = 21 round holes since MB-57). FW-7 asks Chris: fill (today) or digits (drawn only in `fw/sim/led_preview.py`). Then a front-LED warning before auto-off. An LED eFuse fault (E_LED) still blocks closing: kept, a short on that rail is a reason.
 3. A client on the pack's Wi-Fi that sends a few bytes every 4 s can hold the web task without limit (ESP-IDF reads the header). Lid button and protection don't depend on it.
 4. Delete the old JSON history format, nothing on the page needs it any more (check first).
 5. Better drawing of the shunt (Chris: "later problem").
-6. After LEDs: show the last trip on the page after a restart (main-battery, 1512), because a latched fault is lost with power. The NVS fault log (`/log`, `st_log`) already keeps the code across a power cycle; `/api/live` needs a `last_trip` field with the code, and it must say whether the fault was cleared on purpose. Display only, no change to the close logic.
-**Before the first live output (bench):** longest gap between ticks with two phones loading history; switch-off with a full queue; time of one record write, erase and NVS save; free heap and stack margins; blown-fuse test with the DC output unloaded; chattering lid contact. Lists in `history.md`, `web-control.md`, `runtime-safety.md`.
+6. Being built by a helper (12:00, 24 Dec): show the last trip on the page after a restart (main-battery, 1512), because a latched fault is lost with power. The NVS fault log (`/log`, `st_log`) already keeps the code across a power cycle; `/api/live` needs a `last_trip` field with the code, and it must say whether the fault was cleared on purpose. Display only, no change to the close logic.
+**Before the first live output (bench):** longest gap between ticks with two phones loading history; switch-off with a full queue; time of one record write, erase and NVS save; free heap and stack margins; blown-fuse test with the DC output unloaded; pump scope traces and LED rail current; chattering lid contact. Lists in `history.md`, `web-control.md`, `runtime-safety.md`.
 **Rules:** the repo is public; the Tufte book stays out of every repo, page and artifact; the reviewer of safety logic is always fresh.

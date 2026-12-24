@@ -97,6 +97,9 @@ M += [("pc_out_t o = step(p, in);", "pc_out_t o = step(p, in); if (p->state == P
       ("if (!in->x2_low) { fault(p, E_DROP, \"coil drive released while opening (X1)\"", "if (0) { fault(p, E_DROP, \"coil drive released while opening (X1)\""),
       ("if (in->bq_dsg_fault) { fault(p, E_BQ, \"BQ discharge-side fault (B1)\", now); o.outs = 0; return o; }\n        if (!in->sample_ok || !in->shunt_ok", "if (in->bq_dsg_fault && 0) { }\n        if (!in->sample_ok || !in->shunt_ok"),
       ("if (p->state == PC_CLOSING) { go(p, PC_OPENING, now); }", "if (p->state == PC_CLOSING) { go(p, PC_READY, now); }")]
+M += [("o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }", "o.outs = OUT_GV14_EN | OUT_Q901; p->t_pump = now; break; }"),   # CLOSING without its burst at entry
+      ("if (now - p->t_pump >= PC_PUMP_REARM_MS) {", "if (now - p->t_pump >= 2 * PC_PUMP_REARM_MS) {"),
+      ("if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901;", "if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true;")]
 surv = []
 d0 = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d0 + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
 assert subprocess.run("make -s test_core >/dev/null 2>&1 && ./test_core >/dev/null 2>&1", shell=True, cwd=d0 + "/fw/sim").returncode == 0, "baseline must pass"; shutil.rmtree(d0)

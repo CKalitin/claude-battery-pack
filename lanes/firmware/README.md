@@ -59,7 +59,7 @@ Pins: `lanes/pcb/bms/design/parts/esp32-pinmap.md`. The fw README audited all 29
 ### 2a. Code in `fw/` (C99 and ESP-IDF 5.5; about 850 lines of code, 1,080 with the host test)
 | Part | Files | State |
 |---|---|---|
-| Boot self-test (selftest-spec rev B: B0-B2, G0-G4, C0-C4, P1-P4, L1, P4L, V1, I1r, R1, S1, M1, M2) | `selftest/selftest.[ch]` | **host-tested**: 195 checks, 163 mutants, 1 survives (equivalent: a pulse error is -1, which has every bit set) |
+| Boot self-test (selftest-spec rev B: B0-B2, G0-G4, C0-C4, P1-P4, L1, P4L, V1, I1r, R1, S1, M1, M2) | `selftest/selftest.[ch]` | **host-tested**: 196 checks, 163 mutants, 1 survives (equivalent: a pulse error is -1, which has every bit set) |
 | Close pre-condition check `st_close_allowed()` (a yes/no check; GV14_EN itself is written by the self-test pulses and the HAL's `h_set`/RMT) | selftest.c, hal_esp.c | host-tested. **No code path ever holds the contactor closed for use** |
 | Brown-out counter, pin polarity, two-range NTC ADC | `selftest/st_boot_aux.c` | host-tested |
 | Fault log, 32 entries in NVS | `selftest/st_log.c`, `esp/main/log_nvs.c` | logic host-tested; NVS untested |

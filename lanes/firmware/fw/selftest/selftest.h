@@ -5,6 +5,8 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#define ST_PUMP_REARM_MS 20   /* precharge pump re-arm, for the self-test and the core (PC_PUMP_REARM_MS, asserts in pack_core.h). A burst lasts 45 ms and nothing is queued behind it:
+                                 at 40 (until 2026-12-24) one late 10 ms tick left a gap in the pump, at 30 two did. A multiple of 10: the self-test counts 10 ms steps */
 
 typedef enum { ST_NOT_TESTED = 0, ST_PASS, ST_FAIL } st_result_t;           /* zero value is "not tested": never a pass by accident */
 #define ST_CHECKS(X) X(B0) X(B1a) X(B1) X(B2) X(G0) X(G1) X(G2) X(G3) X(G4) X(C0) X(C1) X(C2) X(C3) X(C4) X(B1b) X(P1) X(P2) X(P4) X(P3) X(L1) X(P4L) X(V1) X(I1r) X(M1) X(M2)

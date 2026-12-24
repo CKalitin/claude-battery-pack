@@ -407,7 +407,7 @@ void app_main(void) {
             prev_fault = fc; prev_state = stn;
             const led_in_t li = {.now_ms = now_ms(), .woke_ms = woke, .shown_active = s_mine.shown_active && s_mine.shown != E_NONE, .shown_code = (int)s_mine.shown, .fault_code = fc, .soc_pct10 = soc10};
             int code = 0; const led_mode_t md = led_pick(&li, &code);
-            if (md == LED_OFF) { s_fr_due = false; if (rail) h.led(h.ctx, false, false); rail = false; }
+            if (md == LED_OFF) { s_fr_due = false; if (rail && h.led) h.led(h.ctx, false, false); rail = false; }
             else {                                                     /* only drawn here; the 10 ms loop above switches the rail on and sends it */
                 const int pct = soc10 < 0 ? -1 : (soc10 + 5) / 10;
                 if (md == LED_SHOW_FAULT) led_fault_frame(s_fr, code, pct, 120); else led_soc_frame(s_fr, pct, 60);   /* levels ⚠️ until the diffuser is seen */

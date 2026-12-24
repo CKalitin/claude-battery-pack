@@ -194,7 +194,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
     case PC_CLOSING:                                           /* §4 step 4: pump on ≥ 20 ms after GV14_EN, then off */
         if (in->sample_ok) { int mx = 0; for (int i = 0; i < 4; i++) if (in->cell_mv[i] > mx) mx = in->cell_mv[i]; if (mx < PC_HV_MV) p->t_hv = now; }   /* B1 counts real time at >= 3.65 V only (re-review m1) */
         if (dt >= PC_X2_DRIVE_MS && !in->x2_low) { fault(p, E_CLOSE, "coil not driven after GV14_EN", now); return o; }
-        if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; } break; }
+        if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; break; }   /* on the burst started at entry */
         o.outs = OUT_GV14_EN;
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close, or inverter fuse blown. Before clearing or switching on again, unplug the DC load and check the 50 A inverter fuse", now); return o; }
         if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->bus_good = true; p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_ext = now;   /* t_hv is NOT reset here: it starts at CLOSING entry, when the coil is first driven (fuzz v2) */ p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
