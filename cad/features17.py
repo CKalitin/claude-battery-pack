@@ -22,7 +22,7 @@ KICAD = os.path.join(HERE, "..", "lanes", "pcb", "led", "revc", "led.kicad_pcb")
 
 # SCS part -> model key (one solid of a multi-solid key where the cart buys one part number twice)
 SCS = {"body_half_A": "body_half_A", "body_half_B": "body_half_B", "lid": "lid", "plate_front": "plate_front", "plate_rear": "plate_rear",
-       "module_endplate": "module_endplates", "deck1": "deck1", "deck2": "deck2", "g10_bay": "g10_bay", "g10_floor": "g10_floor",
+       "module_endplate": "module_endplates", "deck1": "deck1", "deck2": "deck2", "g10_bay": "g10_bay", "g10_key": "g10_key", "g10_floor": "g10_floor",
        "chg_bracket": "chg_brackets", "diffuser_f": "diffuser_f", "mylar_cap": "mylar_cap", "mylar_spacer": "g10_spacers",
        "bus_A": "bus_A", "bus_B": "bus_B", "bus_C": "bus_C", "bus_mod_in": "bus_mod_in", "bus_mod_neg": "bus_mod_neg", "bus_mod_pos": "bus_mod_pos",
        "bus_pack_neg": "bus_pack_neg", "bus_pack_pos": "bus_pack_pos", "strap_main": "strap_main"}
@@ -241,6 +241,7 @@ def REGISTER():
      ("g10_bay", "c", (19.1, 16.5), None, "2151 M10 bolt hex pocket", ("bolt_2151",), None, "main-battery", "bay17"),
      ("g10_bay", "c", (37.9, 37.9), None, "GV14 contactor body through the bay plate, with its 2 stud-nut reliefs (Ø19 arcs in this loop)", ("contactor_",), None, "main-battery", "contactor-mounting.md"),
      ("g10_bay", "c", (12.1, 10.5), None, "M6 foot bolt hex pocket", ("bolt_foot",), None, "main-battery", "bay17"),
+     ("g10_bay", "c", (9.7, 3.9), None, "slot for the tab of the 5191 key", ("g10_key",), None, "main-battery", "bay17"),
      ("g10_floor", "h", (4.49, 4.51), None, "front M4 hold-down", ("screws_hold",), None, "main-battery", "loads.md"),
      ("g10_floor", "c", (11.5, 4.5), None, "rear M4 hold-down, open fork", ("screws_hold",), None, "main-battery", "D36"),
      ("g10_floor", "c", (17.5, 10.7), None, "T-nut / end-plate foot key", ("module_endplates", "tnuts"), None, "main-battery", "D53"),
@@ -276,8 +277,8 @@ def gather():
         s = p[k]
         if len(s.solids()) > 1:                                   # one part number bought twice: check the one that carries the mates (front end plate)
             s = max(s.solids(), key=lambda q: q.bounding_box().max.X) if n == "module_endplate" else s.solids()[0]
-        nor = {"plate_front": "x", "plate_rear": "x", "module_endplate": "x", "diffuser_f": "x", "mylar_spacer": "x"}.get(n, "z")
-        flat = n in ("plate_front", "plate_rear", "module_endplate", "diffuser_f", "deck1", "deck2", "g10_bay", "g10_floor", "mylar_cap", "mylar_spacer",
+        nor = {"plate_front": "x", "plate_rear": "x", "module_endplate": "x", "diffuser_f": "x", "mylar_spacer": "x", "g10_key": "x"}.get(n, "z")
+        flat = n in ("plate_front", "plate_rear", "module_endplate", "diffuser_f", "deck1", "deck2", "g10_bay", "g10_key", "g10_floor", "mylar_cap", "mylar_spacer",
                      "bus_A", "bus_B", "bus_C", "bus_mod_in", "bus_mod_neg", "bus_mod_pos")
         out[n] = {"h": holes(s), "c": cutouts(s, nor) if flat else [], "d": dxf_loops(n) if not flat else [], "solid": s}
     return out

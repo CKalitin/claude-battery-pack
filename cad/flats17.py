@@ -322,7 +322,7 @@ def hardware_rules():
 
 # least web (hole to hole, hole to edge) and break-outs, measured on the 2D sections (review pass 2, N3: a hole broke out of deck 2 and no check saw it)
 WEB = {"g10x": 1.9, "g10": 1.6, "cu": 2.0, "al": 1.55, "acr": 1.5}
-KIND = {"deck1": "g10x", "deck2": "g10", "g10_bay": "g10", "g10_floor": "g10", "bus_mod_pos": "cu", "bus_mod_neg": "cu", "bus_mod_in": "cu", "bus_A": "cu", "bus_B": "cu", "bus_C": "cu",
+KIND = {"deck1": "g10x", "deck2": "g10", "g10_bay": "g10", "g10_key": "g10", "g10_floor": "g10", "bus_mod_pos": "cu", "bus_mod_neg": "cu", "bus_mod_in": "cu", "bus_A": "cu", "bus_B": "cu", "bus_C": "cu",
         "diffuser_f": "acr", "plate_front": "al", "plate_rear": "al", "module_endplate": "al"}
 FACES = {}
 def edge_rules():
@@ -360,6 +360,7 @@ def v17():
     chg_bracket_flat(lines)
     for n in ("deck1", "deck2", "g10_bay", "g10_floor"):
         from_solid(n, p[n], "z")
+    from_solid("g10_key", p["g10_key"], "x")
     pl = Plane.XY.offset(t.Z_CBODY + t.LINER / 2)
     cf = [pl.to_local_coords(f) for f in section(p["mylar_cap"], section_by=pl).faces()]
     face_dxf("mylar_cap", cf[0].faces())

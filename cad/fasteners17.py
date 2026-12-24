@@ -14,7 +14,7 @@ PARTS = {
     "bus_A": ["M6", "tap M3"], "bus_B": ["M6", "tap M3"], "bus_C": ["M6", "tap M3"], "bus_mod_in": ["M8", "M6"], "bus_mod_neg": ["M8", "tap M4"], "bus_mod_pos": ["M8", "M10"],
     "bus_pack_neg": ["M8", "M6", "tap M3"], "bus_pack_pos": ["M10", "M6", "tap M3"], "strap_main": ["M8", "M6"], "g10_bay": ["M4", "M8", "SB175 knurl clearance", "hex pockets are polygons", "M4 screw tip room", "GV14 nut relief", "deck-2 post passage (hex 8 AF across corners 9.24 + 2.2 mm)"],
     "deck1": ["M4", "M3", "stud tip clearance"], "deck2": ["M4", "M3", "tap M3", "tie"], "plate_front": ["M4", "vent", "M4 float + washer (bent-tab tolerance)", "flush stud M4"], "plate_rear": ["M4", "vent", "fan grid", "fan screw clearance", "M4 float + washer (bent-tab tolerance)", "clinch nut M3"], "module_endplate": ["M6", "tap M3"],
-    "chg_bracket": ["M3"], "g10_floor": ["M4"], "diffuser_f": ["M3", "air", "edge vent"], "lid": ["antenna", "M3", "clinch nut M3", "flush stud M4", "M3 inlet flange", "lid button", "M3 float + washer (lid skirt)"], "body_half_A": ["tap M4", "clinch nut M3", "M4"], "body_half_B": ["tap M4", "clinch nut M3", "M4"], "mylar_cap": ["pole"]}
+    "chg_bracket": ["M3"], "g10_floor": ["M4"], "g10_key": [], "diffuser_f": ["M3", "air", "edge vent"], "lid": ["antenna", "M3", "clinch nut M3", "flush stud M4", "M3 inlet flange", "lid button", "M3 float + washer (lid skirt)"], "body_half_A": ["tap M4", "clinch nut M3", "M4"], "body_half_B": ["tap M4", "clinch nut M3", "M4"], "mylar_cap": ["pole"]}
 def rng(tag):
     if tag.startswith("tap "): return [TAP[tag[4:]]]
     if tag in CLEAR: return [CLEAR[tag]]

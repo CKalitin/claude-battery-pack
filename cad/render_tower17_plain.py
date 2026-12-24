@@ -47,7 +47,7 @@ LABELS = [
     ("bs2151_fuse_0_body", "50 A inverter fuse"), ("strap_main", "Z-strap"), ("shunt_bar", "Shunt"),
     ("charger_npb360", "MEAN WELL NPB-360-12TB"), ("inverter_nts400p", "Inverter"), ("fan_8015", "80 mm fan"),
     ("relay_body", "Charger relay"), ("bms_pcb", "BMS board"), ("deck2", "Deck 2 (G10)"),
-    ("deck1", "Deck 1 (G10)"), ("g10_bay", "G10 bay plate"), ("bus_mod_pos", "+ rail"), ("bus_mod_neg", "- rail"), ("bus_pack_pos", "Pack + riser"),
+    ("deck1", "Deck 1 (G10)"), ("g10_bay", "G10 bay plate"), ("g10_key", "G10 key"), ("bus_mod_pos", "+ rail"), ("bus_mod_neg", "- rail"), ("bus_pack_pos", "Pack + riser"),
     ("bus_pack_neg", "Pack - riser"), ("bus_B", "Series busbars"), ("cell_4", "EVE LF105 cells (4S2P)"), ("ledboard", "LED board"),
     ("module_endplates", "Module end plate"), ("fuseholder_bplus", "B+ 5 A inline fuse"), ("fuseholder_load", "LOAD+ 2 A inline fuse"),
     ("w_p3", "Inverter DC"), ("w_p1b", "Charger +"), ("w_a1", "AC in"), ("w_h3_coil", "GV14 coil leads"),
@@ -190,7 +190,7 @@ def shot(fname, title, meshes, hide=(), explode=None, view=(1.0, -1.15, 0.62), s
 
 LIDOFF = ("lid", "screws_lid", "pem_body_lid", "pem_lid_panel", "screws_panel", "panel_inlet", "panel_outlet", "panel_pushbutton")
 FRONT = ("plate_front", "screws_front", "diffuser", "screws_panelmount", "ledboard", "panel_", "pe_", "w_pe", "plug_led", "screws_pe")
-BAY = ("g10_bay", "bay_standoffs", "shunt", "sb175", "g10_sb", "contactor", "bs2151", "bs5191", "bus_", "strap_main", "bolt_", "nut", "hw_",
+BAY = ("g10_bay", "g10_key", "bay_standoffs", "shunt", "sb175", "g10_sb", "contactor", "bs2151", "bs5191", "bus_", "strap_main", "bolt_", "nut", "hw_",
        "lug_", "ring_pos", "ring_neg", "screws_bay", "screws_sb")
 
 def jpg(name):

@@ -21,6 +21,7 @@ X19|- rail|bus_mod_neg|SendCutSend|1|1
 X20|In-bar|bus_mod_in|SendCutSend|1|1
 X21|Z-strap|strap_main|SendCutSend|1|1
 X22|Diffuser, white acrylic|diffuser_f|SendCutSend|1|1
+X23|G10 key beside the main fuse block, 3.2 mm|g10_key|SendCutSend|1|1
 CELL|EVE LF105 cell with welded M6 studs and M6 nuts|LF105|Docan (in hand)|8|8
 INV|Inverter, MEAN WELL|NTS-400P-112|TRC (in hand)|1|1
 CHG|Charger, MEAN WELL|NPB-360-12TB|TRC Electronics|1|1

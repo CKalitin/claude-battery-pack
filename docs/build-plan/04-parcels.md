@@ -354,7 +354,8 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 | [X7] ×1 | Floor under the cells | 323.3 × 131.8 | 3.2 | 2 holes 4.5, slots, open forks at the ends | longest glass-fibre board |
 | [X9] ×1 | Deck 1 | 312.0 × 158.0 | **6.35** | two large windows, 13 round holes | the only thick glass-fibre board |
 | [X10] ×1 | Deck 2 | 269.5 × 113.0 | 3.2 | 4 pilot holes 2.5 for the inverter, 12 others | |
-| [X11] ×1 | Bay plate | 302.0 × 86.0 | 3.2 | three hexagon pockets, a cut-out with two round bays | narrowest board |
+| [X11] ×1 | Bay plate | 305.5 × 104.0 | 3.2 | three hexagon pockets, a cut-out with two round bays, a 9.7 × 3.9 slot in a tongue at the front | long board with one big corner missing |
+| [X23] ×1 | G10 key | 51.5 × 25.9 | 3.2 | none | small stepped piece with one tab: goes beside the main fuse block |
 | [X12] ×1 | Film over the cell tops | 290.9 × 130.4 | 0.25 | 16 round windows, 8 rectangular ones | clear film with holes |
 | [X13] ×13 | Films between the cells | 130.3 × 195.5 | 0.25 | none | plain rectangles; 9 used, 4 spare |
 | [X22] ×1 | Diffuser, white acrylic | 163.6 × 264.9 | 3 | 4 holes 3.4 | white, in paper or film |

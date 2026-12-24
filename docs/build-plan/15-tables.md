@@ -117,6 +117,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | X20 | In-bar | bus_mod_in | 1 | 9.14 (×1) |
 | X21 | Z-strap | strap_main | 1 | 12.2 (×1) |
 | X22 | Diffuser, white acrylic | diffuser_f | 1 | 11.5 (×1) |
+| X23 | G10 key beside the main fuse block, 3.2 mm | g10_key | 1 | 11.10 (×1) |
 
 **Docan (in hand)**
 

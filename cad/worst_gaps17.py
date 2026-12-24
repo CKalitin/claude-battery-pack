@@ -16,6 +16,7 @@ import bay17 as b
 P = dict(T1=b.T1, T2=b.T2, FOOT=b.FOOT, M10=(123., -2.), TOP=b.ST_MAIN, M2151=(b.X2151, b.Y2151), NB=b.NODE_B, NA=(-134., -59.), NC=(-45.5, -66.5), SBN=(-45.4, -47.), SBP=(-18.6, -47.),
          S1=b.ST_INV, S2=b.ST_CHG)
 CX = [155.9 - 7.95 - .254 - 18.175 - (7 - k) * 36.604 for k in range(8)]
+KEY = (b.KEY_X[0], b.KEY_Y0, b.KEY_Y1, b.KEY_FIT)
 SO = [(-135., -27.), (-55., -72.), (40., -72.), (90., -73.), (86., -25.)]
 
 def joints(strap=True, swell=0.0, pslot=2.5, stop=b.PL_STOP, aim=3.0):
@@ -49,6 +50,8 @@ def joints(strap=True, swell=0.0, pslot=2.5, stop=b.PL_STOP, aim=3.0):
     for q in ("BFOOT", "B2151", "BNB", "BNA", "BM10", "SB", "CONT"): J.append(("TH", q, "EP", .05 if q != "BM10" else .3))      # hex heads in pockets; round parts
     if stop:                                                    # G10 edge that catches the pack + riser: (x of edge, y)
         J.append(("STOPX", "BM10", "PLATE", (133.9, -2.), stop - 133.9 + G + G10_E))      # the M10 flange head (O21.8, z 246.8 to 249.8) meets the bay plate's strip edge
+    if stop:                                                    # the G10 key beside the 5191 (bay17.g10_key): block side x 133.0 against the key's face; key play in its slot, cut edges of key and plate, block outline
+        for y in KEY[1:3]: J.append(("STOPX", "BLK5", "PLATE", (133.0, y), KEY[0] - 133.0 + KEY[3] + 2 * G10_E + G))
     for n, a, b, c, play in (("L_pi", "BLK2", None, "S1", .2), ("L_pc", "BLK2", None, "S2", .2), ("L_nb", "BNB", None, "NB", .2), ("L_nc", "NRAIL", None, "NC", .25), ("L_na", "BNA", None, "NA", .2)):
         r(n, a, P[c], play); J.append(("TH", n, "PLATE", math.radians(aim)))
     return J

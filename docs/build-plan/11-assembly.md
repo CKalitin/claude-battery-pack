@@ -305,17 +305,19 @@ Only this one thin black ring is on the bolt.
 **Have ready**
 - [P7] ×1 Main fuse block, Blue Sea 5191 (Defender)
 - [J7] ×1 Nut M10, 8 mm high (Bolt Depot 4779)
+- [X23] ×1 G10 key: a small wall, 52 mm long, high at one end, with a tab under it
 
 **Tools:** torque wrench, 17 mm deep socket, taped to the tip; multimeter; Kapton
 
 1. Cover the whole copper strip and the contactor with cardboard. From here you work on bare pack +.
 2. Fold the Mylar back at the front and take the cap off the + raised end and its M10 bolt. They are 52 mm from the front plate, in the middle of the pack.
 3. Right way round: the block's small M8 stud points up and lies on the converter side of the M10 bolt.
-4. Lower the block over the bolt. The raised end of the + bar lies under the block's fuse strap, flat, with no gap. Turn the nut on by hand.
-5. Hold the block square to the pack while you tighten: turned by 5° its foot comes within 2 mm of the in-bar, and touching it would go round the main fuse. Tighten to **8.1 N·m** (72 in-lb) ⚠️, never above 8.47 N·m. The wrench is ±4 %, so 8.1 can't pass the maximum. That maximum is Blue Sea's only published figure, and it is given for the small studs. Paint a stripe. <!-- src: docs/torque.md row 5191 / 2151 mounting; README step 8 -->
-6. Take the wrench away before you do anything else. Look down between the block's metal foot and the in-bar: **at least 5 mm of air** (the model has 7). Less: loosen, turn it square, tighten again. <!-- src: worst_gaps17.py 24 Dec: 7.0 nominal, 2.2 worst case -->
-7. Meter black on the shunt, red on the M10 nut, then red on the block's top stud. Write both down.
-8. Lay one strip of Kapton over the fuse seat and the M10 nut. It stays until section 12.
+4. Drop the G10 key into the slot in front of the bolt, high end toward the converter side, until it stands on the bay plate. It keeps the block from turning and stands between it and the in-bar. **No key, no block:** turned far enough, the block's foot touches the in-bar and goes round the main fuse. <!-- src: bay17.g10_key, 24 Dec: stops the block at about 3.5 degrees -->
+5. Lower the block over the bolt, beside the key. The raised end of the + bar lies under the block's fuse strap, flat, with no gap. Turn the nut on by hand.
+6. Tighten to **8.1 N·m** (72 in-lb) ⚠️, never above 8.47 N·m. The block may turn a little until it leans on the key. The wrench is ±4 %, so 8.1 can't pass the maximum. That maximum is Blue Sea's only published figure, and it is given for the small studs. Paint a stripe. <!-- src: docs/torque.md row 5191 / 2151 mounting; README step 8 -->
+7. Take the wrench away before you do anything else. Look down: the key stands upright between the block and the in-bar over the block's whole length, and there are **at least 5 mm** from the block's foot to the in-bar (the model has 7). Less: loosen, turn it back, tighten again. <!-- src: worst_gaps17.py 24 Dec: 7.0 nominal, 2.5 worst case -->
+8. Meter black on the shunt, red on the M10 nut, then red on the block's top stud. Write both down.
+9. Lay one strip of Kapton over the fuse seat and the M10 nut. It stays until section 12.
 
 **Check:** about 13 V at the M10 nut; 0 V at the top stud, or a small reading that sinks. The strip hides all bare metal but the top stud.
 **Only three things ever go on the top stud,** all in section 12: the main fuse, the Z-strap and C02's thin **red** ring. C02's **black** ring there is a fire: it joins pack + to pack − through thin wire, with only the 250 A fuse to limit it. C11 or C13 there goes round the contactor, so the board couldn't switch it off. <!-- src: pin-check-AH section 4 -->
