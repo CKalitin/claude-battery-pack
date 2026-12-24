@@ -22,6 +22,7 @@ Mail watches: `WAITING.md`, sponsorship mail included.
 - main-battery's full pack check is clean, two independent reviews are done and their fixes are in. 17 checks pass. Package: `lanes/pcb/cables/quote/harness-quote-AH.zip` (not in git: run `make_sheets.py --budget --quote`, then `maker_rules.py`, from committed sources).
 - **Vendors still hold older drawings** (rev X, older C05, C16 rev Y). Rev AH goes out only on Chris's OK. Changed for them: C02 LOAD+ 150, GND 380, one tie only; C05 AC_SENSE 160, strip 19 to 20, one tie only; C16 L and N 280, FG 300.
 - **Pin and mis-plug check done (24 Dec, ops 1619):** `lanes/pcb/cables/pin-check-AH.md`, no sheet error; worst mistake is C02's rings. C01 joins the shunt by signal, not by number.
+- **Rev AI also changes C02's red wire and ring** to 200 °C FEP and a bare TE 34114 (main-battery 1772; `cables/README.md`). Rev AH's red wire is only 105 °C: don't order it.
 - **Home build:** cut only to rev AH. C10's two sample crimps must pass their pull tests first. C17 is built in three stages (before step 0, bench, step 17).
 
 **To do:** charger output block position count for `chk_positions`.
