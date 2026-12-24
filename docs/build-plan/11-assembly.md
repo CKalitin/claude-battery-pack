@@ -559,6 +559,8 @@ Right way round, for every plug: latch side **up**, straight in, level with the 
 
 The order is J2, J3, J5, J6, J4, so that a wrong header is already full or a cable is left without a home. J7 went in on the bench, J1 follows after the Z-strap, and J8 comes last of all with the lid. <!-- src: pin-check-AH section 1 -->
 
+**Before anything of the pack touches the board** (this includes a ring to the case): supply off, simulator off, USB unplugged for at least 10 s, and the **pack program** on the board, not the bench program. Its name and the date it was loaded: `____`. If you aren't sure which program is on it, stop and load the pack program again (step 7.38a). <!-- src: bringup.md a3f7ae3a step 22 -->
+
 1. **J2**, strip-side edge near the rear, 8-way: C01 from the shunt. Its table in step 6.23 must be filled in first: it goes by signal, because the shunt's old plug numbers its last four pins differently. Its eight wires rise from the shunt between the main − joint and node B.
 2. **J3**, strip-side edge near the front, 6-way: C02. Only if every box of the gate in 11.19 is inside its limit, and no ring has been touched since. The black wire runs from the main − joint along the strip side, over node B and past the contactor.
 3. C08, label "LED ONLY", LED board end first: straight **down** into the header on the back of the LED board, at the front corner on the strip side. With that end in, the other can't reach a wrong header that would harm the LEDs.
