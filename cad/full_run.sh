@@ -1,8 +1,9 @@
 #!/bin/bash
 # Full check run; unfiltered stage output; verdict by run_summary.py. heavy-run bash cad/full_run.sh [cad_dir] [log]
 D=${1:-$HOME/agents/main-battery/cad}; LOG=${2:-$HOME/renders/full_run.log}; mkdir -p "$(dirname $LOG)"; export TMPDIR=$HOME/.cache/heavy-tmp; mkdir -p $TMPDIR
-cd "$D"; P=~/.venvs/cad/bin/python; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2; rm -f harness17_ties.json
+cd "$D"; P=~/.venvs/cad/bin/python; export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2; cp -f harness17_ties.json $TMPDIR/ties_before.json 2>/dev/null
 { echo "=== export"; $P run_tower17.py --export || { echo "FAIL: export crashed, run stopped (24 Dec: the later stages went on with old STLs)"; exit 1; }; echo "=== route"; [ -n "$SKIP_ROUTE" ] && echo "router skipped: paths unchanged" || timeout 900 $P wire_router.py 8; $P ties17.py
+cmp -s harness17_ties.json $TMPDIR/ties_before.json || { echo "ties moved: export again with the new ones"; $P run_tower17.py --export || { echo "FAIL: export crashed, run stopped"; exit 1; }; }
 echo "=== bends"; $P bends17.py; echo "=== plugs"; $P plugaudit17.py; $P toolpaths17.py
 } > $LOG 2>&1
 # The last four groups (24 Dec: interference too, --fast = read-only: the export above wrote the same STLs and STEP) only read the model, the paths and the STLs written above, and write separate files: run them side by side (20 Dec).
