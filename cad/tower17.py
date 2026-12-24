@@ -422,7 +422,7 @@ SCS_STUD_RAISE = 0.015 * IN       # 0.38: SCS hardware guidelines "flush standof
 COAT_MAX = 0.13                   # powder coat on the inner face under the first ring (enclosure.md: 0.05-0.13)
 SHEET_TOL = 0.11                  # ASTM B209 .125 5052 thickness tolerance ⚠️ (from memory, review-pebond3)
 THREAD_PAST_MIN = 1.4             # in-house: 2 pitches of M4 past the nut at the worst case
-RING_TMAX = {"pe_ring_F1": 0.85, "pe_ring_F2": 0.85}   # F1 (MB-47: the chassis lead only, was the TE 35605 splice) and F2 Panduit P18-8R-C (uninsulated) .03 in (0.8) stamping (Panduit drawing A41263 rev 07) + 0.05 ⚠️ tolerance not on the drawing (was the insulated PN18-8R-C, 0.81: its rigid sleeve ends 17.6 mm out, review-pebond4 follow-up)
+RING_TMAX = {"pe_ring_F1": 0.85, "pe_ring_F2": 0.85}   # F1 (MB-47: the chassis lead only, was the TE 35605 splice) and F2 Panduit PN18-8R-C .03 in (0.8) stamping (Panduit drawing A41543 rev 15A) + 0.05 ⚠️ tolerance not on the drawing
 def stud_past(L, t_, rings_max, washer, nut_h):
     """thread past the nut on a flush stud at the worst case; pass L already reduced by PEM_L_TOL. Positive controls (fasteners17 stud_thread), at
     L 11.6: the review-pebond3 stack (DIN 985 5.0 + washer 0.5, F1 1.07 + F2 0.86) gives 0.37 -> FAIL; DIN 6796 M4 (1.3) under an ISO 4032 (3.2) 1.37 -> FAIL;
@@ -435,7 +435,7 @@ BOND_LOCK = "spring"            # every S-M3-0 bond screw: DIN 6796 M3 under the
 BS3_L = {1: 4.0, 2: 5.0}                                                 # ISO 7380 M3 length by ring count: 1 ring M3 x 4, 2 rings M3 x 5 (one pair of bond screws)
 # Ring tongue thickness by ring, where it differs from RING_T (review-pebond2 MINOR 5): the PE splice ring crimps 4 x 18 AWG (3.3 mm2) and is a
 # 12-10 AWG #8 (M4) ring, TE 35605 (pcb rev S): tongue 1.02 ± 0.05 (TE C-35605 rev F; max 1.07). Worst case past the nut: stud_past().
-RING_TS = {"pe_ring_F1": 0.80, "pe_ring_F2": 0.80}            # MB-47: F1 is a Panduit P18-8R-C (as F2); the TE 35605 splice ring moved to the lid stud
+RING_TS = {"pe_ring_F1": 0.80, "pe_ring_F2": 0.80}            # MB-47: F1 is a Panduit PN18-8R-C (as F2); the TE 35605 splice ring moved to the lid stud
 def ring_t(name):
     return RING_TS.get(name, RING_T)
 def ring_stack(key):

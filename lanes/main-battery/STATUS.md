@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: correcting the charger in the model (maker's drawing: output terminals, mains inlet and plug sit elsewhere than modelled; no cut part changes) and rewriting the build order after the second build review
+Current task: routing after correcting the earth and C02 rings to the maker's length (they were drawn 9 mm short; no cut part changes)
 Blockers: none for Chris tonight. Do NOT pay any cart yet (MB-28, MB-30, MB-31, MB-32 are on hold until the clean check)
 Next step: export and routing (one heavy slot), full --alone check round, commit, last reviewers, lift the holds, Blender set last
 
-Last result: second review of the SendCutSend files: releasable, no blocker; build review: 1 blocker and 12 majors, all in the build text, being fixed now
+Last result: 02:24, second-round reviews all in: cut parts releasable; build, order and safety points applied to the text
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

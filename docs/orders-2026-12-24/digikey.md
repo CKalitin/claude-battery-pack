@@ -1,6 +1,6 @@
 # DigiKey.ca list, 24 December 2026
 
-**56 lines: subtotal CAD 852.12, GST 42.61, PST 59.65, shipping free (over CAD 100), total CAD 954.38.** Computed from DigiKey's API prices; not yet a cart. Surcharges, wire cutting fees and Canada shipping limits only show in the cart: not checked.
+**58 lines: subtotal CAD 862.89, GST 43.14, PST 60.40, shipping free (over CAD 100), total CAD 966.43.** Computed from DigiKey's API prices; not yet a cart. Surcharges, wire cutting fees and Canada shipping limits only show in the cart: not checked.
 
 
 ## Hand-fit parts and hardware (MB-28 lines, fan removed)
@@ -8,7 +8,7 @@
 | Ref | Part | DigiKey no. | Qty | Unit CAD | Line CAD | Min. qty | Stock | For | Check |
 |---|---|---|---|---|---|---|---|---|---|
 | M5 | RAF Electronic Hardware M2159-4007-S-28 | 1772-4204-ND | 5 | 1.7900 | 8.95 | 1 | in stock, 24 Dec | Deck-1 standoff M4 24 mm steel | In the 24-line cart; read there today |
-| M5b | RAF Electronic Hardware M2157-4007-AL | 1772-1635-ND | 4 | 1.7000 | 6.80 | 1 | in stock, 24 Dec | Fallback deck-1 standoff M4 22 mm, only if the cell poles are about 3.4 mm high | Aluminium, chosen: 1.0 N·m maximum. Same RAF series, M4x0.7, 6 mm hex and 9.5 mm stud as the 24 mm ones |
+| M5b | RAF Electronic Hardware M2157-4007-AL | 1772-1635-ND | 4 | 1.7000 | 6.80 | 1 | in stock, 24 Dec | Fallback deck-1 standoff M4 22 mm, only if the cell poles are about 3.4 mm high | Aluminium, chosen by the lead: 1.0 N·m maximum. Same RAF series, M4x0.7, 6 mm hex and 9.5 mm stud as the 24 mm ones |
 | D1 | Keystone Electronics 25535 | 36-25535-ND | 6 | 2.0100 | 12.06 | 1 | in stock, 24 Dec | Standoff M4 25 mm nylon | In the 24-line cart; read there today |
 | D4 | Davies Molding, LLC SH1003-J | 1722-1457-ND | 5 | 1.5940 | 7.97 | 1 | in stock, 24 Dec | Standoff M4 50 mm nylon | In the 24-line cart; read there today |
 | D6 | Essentra Components CBTS150A | RPC3623-ND | 5 | 2.6020 | 13.01 | 1 | in stock, 24 Dec | Standoff M3 45 mm nylon | In the 24-line cart; read there today |
@@ -28,7 +28,7 @@
 | F202 | SCHURTER Inc. 0001.2507 | 486-1768-ND | 3 | 1.5700 | 4.71 | 1 | in stock, 24 Dec | 2 A fuse (was 1) | 1 fitted + 2 spares |
 | Q1001, Q1002 | Diodes Incorporated DMN61D8L-7 | DMN61D8L-7DICT-ND | 4 | 1.2900 | 5.16 | 1 | in stock, 24 Dec | MOSFET | Cut tape, no reel fee. ⚠️ Low availability: could sell out before he pays |
 | Q1101, Q1102 | onsemi SZNUD3124LT1G | SZNUD3124LT1GOSCT-ND | 4 | 0.8200 | 3.28 | 1 | in stock, 24 Dec | Relay driver | Cut tape, no reel fee |
-| K1101 | KEMET EE2-5TNUH-L | 399-11020-1-ND | 1 | 4.7300 | 4.73 | 1 | in stock, 24 Dec | Signal relay | Cut tape, no reel fee |
+| K1101 | KEMET EE2-5TNUH-L | 399-11020-1-ND | 2 | 4.7300 | 9.46 | 1 | in stock, 24 Dec | Signal relay | Cut tape, no reel fee |
 | R_BLEED | YAGEO RC2512FK-07100KL | 13-RC2512FK-07100KLCT-ND | 1 | 0.5900 | 0.59 | 1 | in stock, 24 Dec | 100 k bleed resistor | Cut tape, no reel fee |
 | LED F1 | Bel Fuse Inc. 0680H5000-05 | 5923-0680H5000-05CT-ND | 1 | 1.2300 | 1.23 | 1 | in stock, 24 Dec | LED board fuse | Cut tape, no reel fee |
 
@@ -56,10 +56,9 @@
 | Ref | Part | DigiKey no. | Qty | Unit CAD | Line CAD | Min. qty | Stock | For | Check |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Panduit Corp PN18-6R-C | 298-15501-ND | 11 | 2.1250 | 23.38 | 1 | in stock, 24 Dec | Ring PN18-6R-C | Exact number from the buy list |
-| 2 | Panduit Corp P18-8R-C | 298-15163-ND | 4 | 1.0200 | 4.08 | 1 | in stock, 24 Dec | Ring P18-8R-C | Exact number from the buy list |
+| 2 | Panduit Corp PN18-8R-C | 298-15509-ND | 4 | 2.2900 | 9.16 | 1 | in stock, 24 Dec | Ring PN18-8R-C, insulated | Replaces bare P18-8R-C. 18-22 AWG, #8 stud, red, copper, tin; bulk, no reel fee |
 | 3 | TE Connectivity AMP Connectors 35605 | A27279-ND | 4 | 2.4800 | 9.92 | 1 | in stock, 24 Dec | Ring TE 35605 | Exact number from the buy list |
 | 4 | Panduit Corp PN10-56R-D | 298-11952-ND | 9 | 1.4000 | 12.60 | 1 | in stock, 24 Dec | Ring PN10-56R-D | Exact number from the buy list |
-| 5 | Panduit Corp FSD82-12-C | 298-10290-ND | 5 | 1.0500 | 5.25 | 1 | in stock, 24 Dec | Splice FSD82-12-C | Exact number from the buy list |
 | 6 | Panduit Corp DNF10-250FIB-D | 298-10541-ND | 8 | 1.4300 | 11.44 | 1 | in stock, 24 Dec | Tab DNF10-250FIB-D | Exact number from the buy list |
 | 7 | Anderson Power Products, Inc. 1327 | 2243-1327-ND | 3 | 1.1700 | 3.51 | 1 | in stock, 24 Dec | Powerpole housing 1327 | Exact number from the buy list |
 | 8 | Anderson Power Products, Inc. 1327G6 | 2243-1327G6-ND | 3 | 1.1700 | 3.51 | 1 | in stock, 24 Dec | Powerpole housing 1327G6 | Exact number from the buy list |
@@ -83,12 +82,15 @@
 | 1 k | YAGEO MFR-25FRF52-1K | 13-MFR-25FRF52-1KCT-ND | 10 | 0.0630 | 0.63 | 1 | in stock, 24 Dec | Bench: 4 for the simulator, 1 for the precharge load | 1 %, 0.25 W; simulator about 0.01 W each, precharge load at most 0.21 W at 14.6 V; 5 spares |
 | 12 ohm | Ohmite HS50 12R J | HS5012RJ-ND | 1 | 10.9300 | 10.93 | 1 | in stock, 24 Dec | Bench load | 17.8 W at 14.6 V; rated 50 W on a heatsink, 14 W in free air: bolt it to metal |
 | 91 ohm | TE Connectivity Passive Product RR03J91RTB | A138503CT-ND | 2 | 0.5700 | 1.14 | 1 | in stock, 24 Dec | Bench load | 2.34 W at 14.6 V; rated 3 W; 1 spare |
+| 4.7 mF | Rubycon 25PK4700MEFC16X25 | 1189-1732-ND | 1 | 3.1900 | 3.19 | 1 | in stock, 24 Dec | Bench, bringup.md step 14: precharge load capacitor | 4,700 µF, 25 V, 85 °C, radial through-hole; seen up to 14.6 V. Polarised |
+| 4.7 ohm | Ohmite TUW10J4R7E | TUW10J4R7E-ND | 1 | 2.6800 | 2.68 | 1 | in stock, 24 Dec | Bench, step 18: LED output load of about 1 A | 1.06 A and 5.3 W at 5 V, 5.5 W at 5.1 V; rated 10 W. Runs hot: keep it off the bench surface |
+| 2.2 M | YAGEO MFR-25FRF52-2M2 | 13-MFR-25FRF52-2M2CT-ND | 2 | 0.1700 | 0.34 | 1 | in stock, 24 Dec | Bench, step 20: insulation fault test | 1 %, 0.25 W, axial; cut tape, no reel fee |
 
 ## Not in the cart
 
 | Ref | Part | DigiKey no. | Qty | Unit CAD | Line CAD | Min. qty | Stock | For | Check |
 |---|---|---|---|---|---|---|---|---|---|
-| 10 | SCHURTER Inc. 3-144-633 | 486-3-144-633-ND | 1 | 3.8700 | 3.87 | 1 | OUT OF STOCK, lead 8 weeks | C14 inlet Schurter 3-144-633 | OUT OF STOCK at DigiKey, maker lead time 8 weeks. other-shops.md found it at Newark Canada (80AK6874, CAD 3.71); bought there |
+| 10 | SCHURTER Inc. 3-144-633 | 486-3-144-633-ND | 1 | 3.8700 | 3.87 | 1 | OUT OF STOCK, lead 8 weeks | C14 inlet Schurter 3-144-633 | OUT OF STOCK at DigiKey, maker lead time 8 weeks. buy-others found it at Newark Canada (80AK6874, CAD 3.71); bought there |
 | tool | Panduit Corp CT-200 | 298-10366-ND | 1 | 125.3700 | 125.37 | 1 | in stock, 24 Dec | Panduit CT-200 crimper | Optional tool |
 
 ## DigiKey cannot supply
@@ -96,7 +98,7 @@
 - MEAN WELL NPB-360-12TB: no search result.
 - Blue Sea 5191 and 2151: 5191 gives no search result; neither is carried.
 - TE V23134-B1052-C642 (3-1393303-4, A122266-ND, CAD 25.20): out of stock, maker lead time 24 weeks.
-- M6b thin shims 4 x 8 x 0.2 mm (0.1 to 0.25), 12 wanted: none found for an M4 stud. other-shops.md takes them (McMaster 98055A086). The only thin shim ring found, TE 519035-6 (0.1 mm), shows no size, is not kept in stock and has a 500 minimum.
+- M6b thin shims 4 x 8 x 0.2 mm (0.1 to 0.25), 12 wanted: none found for an M4 stud. buy-others takes them (McMaster 98055A086). The only thin shim ring found, TE 519035-6 (0.1 mm), shows no size, is not kept in stock and has a 500 minimum.
 
 ## Removed
 
