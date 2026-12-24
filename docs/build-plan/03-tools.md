@@ -115,7 +115,7 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | Grounded mat and wrist strap | | small transistors in 7 | any | not known yet: ____ |
 | Oscilloscope, ×10 probe | 1 MHz, 100 V at the probe | one session in 7 | borrow | not known yet: ____ |
 | USB-C **data** cable | data, not only charging; **slim plug**; long enough to reach from the server's own USB port to the bench | loading the program in 7 | measure the distance first: ____ m | not known yet: ____ |
-| Thermometer with two wire probes | insulated tips, 100 °C | 12, 13 | no model chosen ⚠️ | not known yet: ____ |
+| Thermometer with four wire probes | insulated tips, 150 °C. Two probes do for everything but 13.11 | 12, 13 | no model chosen ⚠️ | not known yet: ____ |
 | Resistive load | about 400 W at 120 V, plain element or bulbs, no motor, no electronics | load test in 13 | no model chosen ⚠️ | not known yet: ____ |
 | Phillips bits PH1, PH2 | 1/4 in hex shank, 50 mm | 9, 11 | CAD 9.98 and 6.48 | not known yet: ____ |
 | Paint marker | oil-based | 9 to 13 | CAD 6.48 | not known yet: ____ |
