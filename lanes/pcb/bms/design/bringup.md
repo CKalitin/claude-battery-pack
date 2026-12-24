@@ -12,10 +12,11 @@ Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator on 
 
 | # | Do | Pass | If not |
 |---|---|---|---|
+| 0a | **Fit relay K1101 (EE2-5TNUH-L) first of all the hand-soldered parts**, before Q1101, Q1102 and the plugs: PCBWay leaves it off and its pads already carry solder. Hot air, not an iron: the leads end under the body, only 0.40 mm of pad shows. Flux; pin 1 to the board's pin 1; low airflow; Kapton over the small parts around it. KEMET's limits, measured **on the board at the leads** (not the dial): 240 °C maximum, 70 s maximum above 220 °C. Practise on one of the spare boards. Then fit Q1101, Q1102 (JW6) and the rest. ⚠️ Not yet tried | before Q1101/Q1102 go on: 178 Ω ± 10 % from pad 1 to 12 and from 6 to 7; no short from 4 to 5 to anything else; all ten joints wetted, body flat | without K1101 the inverter counts as "on" and precharge can't finish: keep the inverter unplugged until it is fitted |
 | 0 | Underside: every conducting tail cut to 0.7 mm maximum, solder included, checked with a gauge (steps in `../hw/fab-notes.md`, "Hand-soldering at home"). Inspect: polarity (D301, D302, D303, D902, D1201, U401 pin 1, J201 lever), no bridges at U401, U501, U301; DMM ohms: B+ to GND, +5V, +3V3, LOAD+ to GND, REG2 (C415) to GND, CHASSIS to each | no short: > 1 kΩ on every rail (B+ reads through the IMD divider, MΩ) | find it |
 | 1 | B+ 12.0 V, limit 50 mA, nothing else. Button not pressed | draw < 1 mA; +5V 0 V, REG1 0 V (SHUTDOWN) ⚠️ | BQ or TVS |
 | 2 | USB only, no B+ | +3V3 3.20-3.40 V; V_LDO ≥ 3.9 V at a 4.40 V source; +5V < 0.3 V; B+ < 0.1 V; LED rail off; both gates < 0.1 V (bench 4, 5b) | back-feed: stop |
-| 3 | USB only: flash the ESP32, console on USB-JTAG, UART0 log off | enumerates; IDF "hello"; boot from flash after a reset | IO0/EN pads |
+| 3 | USB only: flash the ESP32, console on USB-JTAG, UART0 log off. Build with `CONFIG_BMS_K1101_FITTED` on once K1101, Q1101 and Q1102 are fitted (default off: the relay is then neither driven nor tested); same for the pack build | enumerates; IDF "hello"; boot from flash after a reset | IO0/EN pads |
 | 4 | USB only: read SH, BQ SPI idle, GPIO33/40/42 (open) levels | firmware sees the BQ silent and holds every output low | |
 | 5 | Plug in: USB 4.75 V low, hot-plug short and long cables | LDO VIN peak < 6 V (sim 5.17 V) | bench 5 |
 | 6 | B+ 12.0 V (J3 pin 2, GND 6), press the button | REG1 3.30-3.45 V, +5V 4.9-5.1 V, +3V3 3.28-3.35 V; BAT pad ≈ 11.3 V; V_LDO ≈ 4.6 V; draw < 150 mA with Wi-Fi off | |

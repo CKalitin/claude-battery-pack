@@ -186,7 +186,7 @@ So the strip is **≥ 59 mm**, which leaves **≤ 96 mm of width for the convert
 | NTS-400P TB1 / CN500 | TB1 at +y (v16); CN500 position unknown | TB1 near one long edge of the DC end; **CN500 near the opposite long edge of the AC end**; the "10 CFM fan" is drawn blowing into the DC end, 5 cm away. Turned end-for-end in option D, so TB1 faces the strip (−y) and CN500 is at +y, beside the lid outlet | NTS-400P-SPEC 2026-03-26 p.6 ✓ |
 | Blue Sea 5191 | 60.9 | 61.9 long (Eaton CF bar drawing, v16 note); 1 mm, packing unaffected | v16-decisions notes ✓ |
 | SB175 busbar contact depth (89.8 below the mating face) | ⚠️ | **Still ⚠️.** The SB175 datasheet points to a separate "busbar contact drawing on website", which Anderson's site search did not return. The datasheet confirms 180BBS: 1/4-20 stud, lock nut 110G56, **200 A wire-to-busbar** (≥ 175 ✓) | Anderson SB175 datasheet (RS copy) |
-| NPB-360 C14 position | ⚠️ | Inlet on the right half of the input face (viewed from outside), I/O switch on the left; no dimensions on MEAN WELL's drawing ⚠️ | NPB-360-SPEC 2026-07-06 p.5 |
+| NPB-360 C14 position | scaled, ±1 mm | Inlet centre y 50, z 240.7 in the pack, earth pin up; mains switch beside it at y −5 to 10. Output screws V+ y 50.8, V− y 39.8. Scaled from the case drawing, NPB-360-SPEC 2026-07-06 p. 5 |
 
 ## 5. Path taken (this session)
 1. **The rule.** The footprint is fixed (312 × 158) and height is free. So the question became which converters, packed with the bay, fit that plan.

@@ -18,7 +18,8 @@ TRUNK = {"w_p3": (-27.0, 283.8), "w_p3b": (-27.0, 288.9), "w_p1b": (-27.0, 294.0
 FREE = {"w_p4": (3, 0), "w_p4b": (4, 0), "w_p3b": (3, 2), "w_p2": (4, 0), "w_p1a": (1, 0), "w_p3": (3, 2), "w_p1b": (3, 2)}      # free corners before / after the trunk
 for q in filter(None, os.environ.get("ROUTE_FREE", "").split(",")):      # try a lead without its straight run: ROUTE_FREE=w_p3b:5 (five free corners)
     TRUNK.pop(q.split(":")[0], None); FREE[q.split(":")[0]] = (int(q.split(":")[1]), 0)
-LEAD = {"w_p1a": 1.0, "w_p1b": 1.0}                              # straight run before the first arc [mm]
+LEAD = {"w_p1a": 1.0, "w_p1b": 1.0}; LEAD0 = {"w_p1a": 10.8, "w_p2": 10.8}      # LEAD0: straight between the charger block's barriers
+#                             # straight run before the first arc [mm]
 LO, HI = np.array([-151.0, -75.0, 226.0]), np.array([151.0, 75.0, 333.0])
 W = h.routes(); D = json.load(open(os.path.join(HERE, "harness17_paths.json")))
 _d = np.load(os.path.join(HERE, "out_tower17", "sdf_k.npy"))
@@ -74,14 +75,14 @@ def tri(d, x, y, z):
            ((d[i, j, k + 1] * (1 - a) + d[i + 1, j, k + 1] * a) * (1 - b) + (d[i, j + 1, k + 1] * (1 - a) + d[i + 1, j + 1, k + 1] * a) * b) * c
 
 @njit(cache=True, fastmath=True)
-def fast(P, fp, fw, v0, v1, ld):
+def fast(P, fp, fw, v0, v1, ld, l0):
     """cost() on the two distance fields, compiled"""
     n = len(P); U = np.zeros((n - 1, 3)); L = np.zeros(n - 1); T = np.zeros(n); TH = np.zeros(n); c_ = 0.0
     for i in range(n - 1):
         e = P[i + 1] - P[i]; L[i] = np.sqrt((e * e).sum()) + 1e-9; U[i] = e / L[i]
     for i in range(1, n - 1):
         TH[i] = math.acos(max(-1.0, min(1.0, (U[i - 1] * U[i]).sum()))); T[i] = R * math.tan(min(TH[i], 2.9) / 2)
-    sh = max(0.0, T[1] + ld - v0) + max(0.0, T[n - 2] + ld - v1); tot = 0.0
+    sh = max(0.0, T[1] + l0 - v0) + max(0.0, T[n - 2] + ld - v1); tot = 0.0
     for i in range(n - 1):
         sh += max(0.0, T[i] + T[i + 1] - L[i]); tot += L[i]
     for i in range(1, n - 1): tot += R * TH[i] - 2 * T[i]
@@ -102,10 +103,10 @@ def fast(P, fp, fw, v0, v1, ld):
                 g = max(0.0, 1.2 - (tri(fp, q[0], q[1], q[2]) - r)); c_ += 2 * g * w * (3 if g > 0.3 else 1)
                 g = max(0.0, 0.6 - (tri(fw, q[0], q[1], q[2]) - r)); c_ += 2 * g * w * (3 if g > 0.25 else 1)
         s += l + arc
-    return c_ + 10 * sh + 0.03 * tot
+    return c_ + 60 * sh + 0.03 * tot
 
 def fcost(v, n):
-    return fast(np.array(corners(n, v)), F.d, G["w"], v[0], v[1], LEAD.get(n, 3.0))
+    return fast(np.array(corners(n, v)), F.d, G["w"], v[0], v[1], LEAD.get(n, 3.0), LEAD0.get(n, LEAD.get(n, 3.0)))
 
 def wire_field(others):
     """distance from every voxel to the nearest other wire's surface [mm]"""
