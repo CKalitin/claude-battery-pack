@@ -12,7 +12,7 @@
 #define SHUNT_MISS 3
 #define WELD_GRACE_MS 60000                                                 /* TBD bench: LOAD+ stays charged after precharge or the contactor opens until its capacitors bleed */
 #define FRESH_MS 300                                                        /* the BQ measures PACK once per 3 loops = 189 ms (TRM 4.1.1): wait one whole period plus a margin before believing LOAD+ */
-#define REARM_MS 40                                                         /* the pump burst is 45 ms */
+#define REARM_MS 20                                                         /* the pump burst is 45 ms and nothing is queued behind it: 20 survives two late 10 ms ticks (PC_PUMP_REARM_MS) */
 static const char *NAMES[] = {
 #define X(n) #n,
     ST_CHECKS(X)

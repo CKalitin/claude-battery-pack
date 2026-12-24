@@ -26,7 +26,10 @@ fuzz_core: fuzz_core.c ../core/pack_core.c ../core/pack_core.h
 check: test_sim test_core test_temp test_live test_hist test_soc fuzz_core
 	./test_sim | tail -1 && ./test_core | tail -1 && ./test_temp | tail -1 && python3 test_live.py && python3 test_hist.py && ./test_soc | tail -1 && ./fuzz_core 1000 | tail -1 && python3 check_glue.py
 test_led: test_led.c ../core/pc_led.c ../core/pc_led.h ../core/led_map.h
-	gcc -std=c99 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined -o $@ test_led.c ../core/pc_led.c
+	gcc -std=c99 -Wall -Wextra -Werror -O1 -fsanitize=address,undefined -fno-sanitize-recover=all -o $@ test_led.c ../core/pc_led.c
+check: check-led
+check-led: test_led
+	./test_led && python3 test_led_map.py && python3 ../tools/gen_led_map.py --check
 test_bal: test_bal.c ../core/pc_bal.c ../core/pc_bal.h
 	$(CC) $(CFLAGS) -o $@ test_bal.c ../core/pc_bal.c
 test_res: test_res.c ../core/pc_res.c ../core/pc_res.h

@@ -14,7 +14,7 @@ Owner: **firmware** agent (Chris, 2026-12-03: owns all firmware, safety-critical
 | Area | Where | Checks | Review |
 |---|---|---|---|
 | Boot self-test (selftest-spec rev B), fault log, web `/status` `/log` | `selftest/` | test_host 184 | yes |
-| Runtime safety core: states, close sequence, cell and current limits, ALERT, faults, charge control | `core/pack_core.c`, spec/runtime-safety.md | test_core 201, whole-pack sim 79, fuzz | several passes |
+| Runtime safety core: states, close sequence, cell and current limits, ALERT, faults, charge control | `core/pack_core.c`, spec/runtime-safety.md | test_core 280, whole-pack sim 79, fuzz | several passes |
 | Task watchdog (R4), 1 s, panic → reset → outputs low | `esp/main` | build only | pending |
 | SOC (coulomb count with OCV anchors) | `core/pc_soc.c` | test_soc 17 | yes |
 | Balancing (≤ 2 non-adjacent cells, read-back) | `core/pc_bal.c`, spec/balancing.md | test_bal 23 | yes, pcb fact check |
@@ -23,7 +23,7 @@ Owner: **firmware** agent (Chris, 2026-12-03: owns all firmware, safety-critical
 | Calibration store (shunt, 3V3 rail, box air; IMD pending) | `selftest/st_cal.c`, `esp/main/cal_nvs.c` | test_cal 28 | 2 passes |
 | NTC conversion with the measured rail | `core/pc_temp.c` | test_temp 21 | yes |
 | Telemetry `/api/live`, `/api/history`, dashboard | `core/pc_live.c`, `core/pc_hist.c`, `web/` | test_live 19 | yes (look: FW-3) |
-| LED display with the 1 A / 2 A power cap | `core/pc_led.c` | test_led 31 | yes |
+| LED display with the 1 A / 2 A power cap | `core/pc_led.c` | test_led 42, test_led_map | yes |
 | OTA with rollback and signed images; token with lockout | `selftest/st_ota.c`, `esp/main/web.c` | test_ota 47 | 2 passes |
 | Bring-up console (bringup.md steps 3–21, OTP gated) | `selftest/st_bringup.c`, `esp/main/bringup.c` | test_bringup 94 | yes |
 
@@ -48,7 +48,7 @@ Owner: **firmware** agent (Chris, 2026-12-03: owns all firmware, safety-critical
 | Current | Tesla shunt SPI frames + OC flag (GPIO14) | coulomb count, current limits | docs/tesla-shunt.md, parts/shunt-spi-translator.md |
 | IMD | divider to GPIO1, r0 0.3125 nominal | insulation alarm after calibration | ad-dividers.md, bench 10/10a |
 | AC present | divider to GPIO9 | charger logic | interface §2 |
-| LED board | eFuse LED_EN GPIO45, FLT GPIO39, data GPIO43 (RMT); 309 pixels | SOC display; **5 W typical / 10 W peak cap** | parts/led-link.md, lanes/pcb/led/design |
+| LED board | eFuse LED_EN GPIO45, FLT GPIO39, data GPIO43 (RMT); REV C: 617 SK6805-EC20 (21 in the top row, 596 matrix) | SOC display; **5 W typical / 10 W peak cap** | parts/led-link.md, lanes/pcb/led/design |
 | Button | GPIO12 (wakes the BQ through TS2) | short / long / off presses | intent.md §3 J8 |
 | Wake / off | BQ_RST_SHUT GPIO16: held high ≥ 1 s = SHUTDOWN | sleep, UV latch | bench-checks I6 |
 
@@ -59,7 +59,7 @@ Pins: `lanes/pcb/bms/design/parts/esp32-pinmap.md`. The fw README audited all 29
 ### 2a. Code in `fw/` (C99 and ESP-IDF 5.5; about 850 lines of code, 1,080 with the host test)
 | Part | Files | State |
 |---|---|---|
-| Boot self-test (selftest-spec rev B: B0-B2, G0-G4, C0-C4, P1-P4, L1, P4L, V1, I1r, R1, S1, M1, M2) | `selftest/selftest.[ch]` | **host-tested**: 168 checks, 103 mutants, 4 survive (judged redundant or equivalent) |
+| Boot self-test (selftest-spec rev B: B0-B2, G0-G4, C0-C4, P1-P4, L1, P4L, V1, I1r, R1, S1, M1, M2) | `selftest/selftest.[ch]` | **host-tested**: 195 checks, 163 mutants, 1 survives (equivalent: a pulse error is -1, which has every bit set) |
 | Close pre-condition check `st_close_allowed()` (a yes/no check; GV14_EN itself is written by the self-test pulses and the HAL's `h_set`/RMT) | selftest.c, hal_esp.c | host-tested. **No code path ever holds the contactor closed for use** |
 | Brown-out counter, pin polarity, two-range NTC ADC | `selftest/st_boot_aux.c` | host-tested |
 | Fault log, 32 entries in NVS | `selftest/st_log.c`, `esp/main/log_nvs.c` | logic host-tested; NVS untested |
@@ -81,7 +81,7 @@ Build: PlatformIO 6, espressif32 6.13, ESP-IDF 5.5, **Python 3.12** (`~/.venvs/p
 | `lanes/pcb/bms/design/bringup.md`, `bench-checks.md` | bringup steps 3, 4, 7-9a, 13-21; bench-checks I1-I6 interlock checks and **bench-checks row 16: refuse to close with F202 open** |
 | `lanes/pcb/bms/design/parts/esp32-pinmap.md`, `esp32-s3.md` | pins, straps, power-up glitches, ADC1 only with Wi-Fi |
 | `lanes/pcb/bms/design/parts/bq76952.md` | OTP list §7.3, RAM trial §7.2 |
-| `lanes/pcb/bms/design/parts/led-link.md`, `lanes/pcb/led/design/intent.md` | eFuse limit 2.58 A, 309 pixels, 2 A firmware cap |
+| `lanes/pcb/bms/design/parts/led-link.md`, `lanes/pcb/led/design/intent.md` | eFuse limit 2.58 A, 2 A firmware cap (written for 309 pixels; for the 617 of REV C see `led-power-617.md` there and `lanes/pcb/led/revc/fab-notes.md`) |
 | `lanes/pcb/bms/design/decisions.md` | B8 (hardware charge stop), B9 (OTP), B10 (precharge time), B31 (button override) |
 | `docs/telemetry-ideas.md` | dashboard wish list. Chris: **"extremely beautiful"**, dark theme, red accent |
 | `docs/owner-requirements.md` | D37: **burst rating is a firmware rating** (500 A ≤ 30 s only at ≥ 30 % SOC and ≥ 10 °C) |
@@ -125,7 +125,7 @@ The boot self-test is all that exists. **There is no firmware that runs the pack
 | M8 | SOC: coulomb count + OCV correction at the curve ends; SOH; energy ledger | no (feeds D37 limits) | needs shunt calibration |
 | M9 | Balancing policy (BQ internal, about 50 mA) | low | |
 | M10 | Sleep / auto-off: SHUTDOWN after idle; wake by button only (D33) | yes (UV latch) | ≤ 10 µA budget |
-| M11 | LED display: SOC digits + fill bar, fault codes, power cap enforced in code | yes for the cap (eFuse 2.58 A backs it) | 309 pixels, 2 A |
+| M11 | LED display: SOC digits + fill bar, fault codes, power cap enforced in code | yes for the cap (eFuse 2.58 A backs it) | 617 pixels, idle 617 mA of the 1 A ⚠️, 2 A peak |
 | M12 | Telemetry API (stable JSON, history ring buffer) | no | |
 | M13 | **Web dashboard** in `web/`: "extremely beautiful", dark, red accent, served from flash | no | telemetry-ideas.md |
 | M14 | OTA update with rollback; flash layout (two app slots + web assets) | yes (a bad image must not close anything) | 8 MB |

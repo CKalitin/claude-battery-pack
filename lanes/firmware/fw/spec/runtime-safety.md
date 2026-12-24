@@ -42,7 +42,7 @@ Rules:
 - **R1d. Rev C without K1101 cannot close with the inverter connected** (pcb 2026-12-03): CN301 open = inverter ON, so the NTS-400P starts on LOAD+ during precharge and idles at about 0.8 A; R911 10 Ω gives about 0.1 A near B+, so precharge times out (E_PRE, safe, contactor stays open). The fault text says "fit K1101 or disconnect the inverter" (PCB-19). With K1101 fitted (remote held off through precharge and close), the remote-off draw is **unknown** ⚠️: MEAN WELL NTS-400P-SPEC 2026-03-26 p.1 gives no figure for remote off; its "< 1 mA" off-mode current is with the DC input disconnected, and no-load (non-saving, default) is 10 W ≈ 0.8 A (main-battery read the table 2026-12-03). The precharge budget is about 6 mA (P3) / 0.1 A (done level): bench row 16b measures LOAD+ current with CN301 shorted. Until then E_PRE is the expected safe outcome if the draw is too high.
 - **R1b.** Opening order for the current trip C1 and the UV trip U1 only: charger relay → inverter remote → GV14. Every other trip (X1, X2, B1, T1, B2) drops GV14_EN and CHG_RLY_EN at once; the inverter-off step must not delay them (sim review m5) (the GV14 breaks A1→A2 only, signal-wiring.md T19 ⚠️ numeric rating not in the repo).
 - **R2.** Every output is recomputed from the state each loop (no "set and forget"). An unknown state means everything low. **Internal pull-ups on GPIO2 (SNS_RLY), GPIO4 (SNS_GV14), GPIO10 (BQ_ALERT), GPIO13 (INV_STATE)** are set at init and re-asserted every loop: none has an external pull-up on rev C, so without them these inputs float [pcb M5].
-- **R3.** The safety loop runs **every 10 ms** (core review 2, 2026-12-03: the core's precharge timers count loop steps; at 100 ms the 40 ms pump re-arm and the 20 ms operate overlap stretch) in its own task with the highest app priority (main task, 6, set at the start of `app_main`; web server 5; only ESP-IDF's own Wi-Fi, TCP, timer and system tasks are higher). Wi-Fi, web and LED tasks may never block it.
+- **R3.** The safety loop runs **every 10 ms** (core review 2, 2026-12-03: the core's precharge timers count loop steps; at 100 ms the pump re-arm (20 ms; 40 until 2026-12-24) and the 20 ms operate overlap stretch) in its own task with the highest app priority (main task, 6, set at the start of `app_main`; web server 5; only ESP-IDF's own Wi-Fi, TCP, timer and system tasks are higher). Wi-Fi, web and LED tasks may never block it.
 - **R4.** Task watchdog 1 s ⚠️ on the safety task. On expiry: panic → reset → pull-downs open everything (§1). Panics are logged at the next boot (reset reason, B0).
   - *Implemented 2026-12-17 (found missing while refreshing the README):*
     - sdkconfig.defaults sets `CONFIG_ESP_TASK_WDT_PANIC=y` and `TIMEOUT_S=1`.
@@ -106,7 +106,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
 7. **The request is a short lid-button press after 1 s with the pack not active and the button up and untouched (web-control.md rule 6), or a confirmed request from the website** (Q-2 decided by Chris 2026-12-24, decisions.md D7; web-control.md: password, one-time code, same guards. Built and host-tested 2026-12-24, independent review passed 2026-12-24, ⚠️ never run on hardware).
 
 Sequence:
-1. PRECHARGE: PRE_EN1 high, pump bursts re-queued every 40 ms only while the state is PRECHARGE.
+1. PRECHARGE: PRE_EN1 high, the pump burst (45 ms) restarted every 20 ms only while the state is PRECHARGE or CLOSING (40 ms until 2026-12-24: a late tick then left a gap of 5 to 16 ms in up to 4 of 10 re-arms, calculated). A restart ends the running burst first, so nothing is ever queued in the RMT driver (fixed 2026-12-24: a queued burst started by itself when the pump was stopped, and could outlive a hung CPU).
 2. **Open-fuse gate (bench-checks row 16), band method.** pcb 2026-12-03: LOAD+ reaches only the BQ PACK pin (through R408), with no ESP32 ADC on it and no faster path. A healthy 4.7 mF bus charges in about 127 ms, which is less than one 189 ms PACK scan, so "still low at the first scan" can't work. Instead:
    - (Rewritten 2026-12-03, gate-button review; supersedes the single 10 ms pulse and 1.0 V band.) Pulse precharge for **PC_GATE_PULSE_MS = pump turn-on delay (PC_PUMP_DELAY_MS, 5 ms ⚠️ until bench 16a) + 5 ms effective on-time**, timed by the pump's RMT burst, not by the loop; then stop (Q901 off, pump idle);
    - wait until one complete PACK scan has started after the pulse ended (400 ms, ≥ 2 × 189 ms ⚠️);
@@ -120,6 +120,12 @@ Sequence:
 3. Done when PACK ≥ B+ − 1 V **in a PACK scan that started after precharge began (≥ 400 ms in)**: an older value can show a bus the load has since drained (core review BLOCKER 1). Time-out **0.6 s** (R911 at a dead bus: 17.4 W × 0.6 s = 10.5 J) → stop. At most one retry per button press, then FAULT(E_PRE), latched (R911 energy ≤ 2 × 10.7 J, power-train.md §9).
 4. CLOSING: GV14_EN high with the pump still running for ≥ 20 ms (GV14 operate time); coil drive X2 low within 5 ms (proves only that the coil is driven); then pump off, PRE_EN1 low. **Contact state is PACK and current, never X2** [pcb M1].
 5. CLOSED: within 1 s, current and X2 consistent (S1, R1).
+
+**Bench ⚠️, precharge pump and LED rail (review of 2026-12-24, nothing of it measured yet):**
+- PRE_PUMP and the Q902 gate on the scope across several re-arms: how long the pump rests at a re-arm, and that the gate holds through it.
+- PRE_PUMP after a stop at 42 ms and at 500 ms: no further edge.
+- CPU halted in mid-burst: PRE_PUMP quiet within 45 ms.
+- LED rail current at power-up (the data sheets say the LEDs stay dark), and during a flash erase in mid-frame. The history and the routine energy save wait until a frame is out; a fault log entry, the energy save right after the outputs drop, a firmware upload and Wi-Fi's own flash writes don't.
 
 ## 5. Trips while closed (open = GV14_EN low, precharge off, charger relay low)
 | ID | Condition | Delay | Action | Latched | Source |

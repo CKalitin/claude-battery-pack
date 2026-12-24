@@ -67,6 +67,7 @@ static void aux_tests(int *n, int *fails) {
     bad += st_br_boot(&b, false, false, 89 * S) != 2;                       /* 20 is out (69 s), 30 and 31 in */
     bad += st_br_boot(&b, false, false, 91 * S) != 0;                       /* exactly 60 s old is out; 31 s stamp is 60 s */
     bad += st_br_boot(&b, false, true, 100 * S) != 1; b.t[0] ^= 1; bad += st_br_boot(&b, false, false, 101 * S) != 0;   /* corrupted record is empty */
+    { st_br_t z; memset(&z, 0, sizeof z); st_br_boot(&z, false, true, 100 * S); z.magic ^= 1; bad += st_br_boot(&z, false, false, 101 * S) != 0; }   /* wrong magic, sum still right: empty too */
     bad += st_br_boot(&b, false, true, 200 * S) != 1; bad += st_br_boot(&b, true, false, 201 * S) != 0;                 /* power-on clears it */
     bad += st_br_boot(&b, false, true, 300 * S) != 1; bad += st_br_boot(&b, false, true, 5 * S) != 1;                   /* clock restarted: the 300 s stamp is in the future, dropped */
     { st_br_t z; memset(&z, 0, sizeof z); bad += st_br_boot(&z, false, true, 0) != 1; bad += st_br_boot(&z, false, false, 1) != 1; }   /* a stamp at t = 0 still counts */
@@ -125,6 +126,9 @@ int main(void) {
       memset(&q, 0, sizeof q); q.latched = true; q.fault = E_X2; n++; if (st_clear(&q, true) || q.fault != E_X2) { fails++; puts("FAIL clear: E_X2 must never clear while running (review M2)"); }
       B bx = good(); st_hal_t hx = H(&bx); st_report_t rx; st_boot(&hx, &rx); rx.latched = true; rx.fault = E_SPI; bx.x2stuck = 1; bx.ma = 5000;
       n++; if (st_monitor(&hx, &rx, idle) != E_X2 || rx.fault != E_X2 || !st_needs_bq_shutdown(rx.fault)) { fails++; puts("FAIL latch: E_X2 must override an earlier latch (review M1)"); } }
+    {   /* a failed check blocks the close by itself, even with no latch (today every failure also latches), and the button doesn't override it */
+      const st_id_t f[] = {ST_M1, ST_M2, ST_P1, ST_P2, ST_P3};
+      for (int i = 0; i < 5; i++) { B q = good(); q.held = 1; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); const bool was = st_close_allowed(&k, &x); x.r[f[i]] = ST_FAIL; n++; if (!was || x.latched || st_close_allowed(&k, &x)) { fails++; puts("FAIL a failed check without a latch allowed close"); } } }
     st_report_t z; memset(&z, 0, sizeof z); n++; if (st_close_allowed(&h, &z)) { fails++; puts("FAIL zero report allowed close"); }
     { n += 3; int bad = !sh_frame_ok(SH_READ); for (int i = 0; i < 7; i++) bad += !sh_frame_ok(SH_INIT[i]); if (bad) { fails++; puts("FAIL shunt: the repo's own frames must satisfy the CRC rule"); }
       uint8_t f[8] = {0x41, 0, 0, 0x10, 0x27, 0, 0, 0}; int32_t ma = -1; f[7] = sh_crc8(f, 7); if (!sh_parse(f, &ma) || ma != 10000) { fails++; puts("FAIL shunt parse 10 A"); }

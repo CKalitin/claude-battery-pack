@@ -6,54 +6,61 @@ uint32_t led_limit(uint8_t *p, int n, uint32_t cap_ma) {
     uint64_t lit = lit_ua(p, n);
     if (idle + lit <= cap || lit == 0) return (uint32_t)(idle + lit);   /* a black frame can only draw idle: nothing to scale (and no divide by 0) */
     const uint64_t budget = cap > idle ? cap - idle : 0;
-    for (int i = 0; i < 3 * n; i++) p[i] = (uint8_t)((uint64_t)p[i] * budget / lit);   /* floor: never above the budget */
+    const uint32_t f = (uint32_t)((budget << 16) / lit);                 /* < 1 in 1/65536: one 64-bit division, not one per colour (1851 of them) */
+    for (int i = 0; i < 3 * n; i++) p[i] = (uint8_t)(p[i] * f >> 16);    /* floor: never above the budget */
     return led_frame_ua(p, n);
 }
 #include "led_map.h"
 #include <string.h>
 _Static_assert(LED_MAP_N == LED_N, "led_map.h and LED_N disagree");
+_Static_assert(LED_MATRIX_FIRST + LED_MATRIX_N == LED_N && LED_SLOT_FIRST + LED_SLOT_N == LED_MATRIX_FIRST, "top row, then matrix");
+static void charge_px(uint8_t *p, int i, int on, bool amber, uint8_t level) {   /* on = this LED's share, in 1/256 */
+    if (on <= 0) return;
+    const uint8_t v = (uint8_t)(on >= 256 ? level : level * on / 256);
+    p[3 * i + 0] = amber ? (uint8_t)(v / 2) : v;               /* G */
+    p[3 * i + 1] = v;                                          /* R */
+    p[3 * i + 2] = amber ? 0 : v;                              /* B */
+}
+static void slot_bar(uint8_t *p, int soc) {                    /* the top row */
+    if (soc > 100) soc = 100;
+    for (int i = 0; i < LED_SLOT_N; i++) charge_px(p, LED_SLOT_FIRST + i, soc * LED_SLOT_N * 256 / 100 - LED_SLOT[i] * 256, soc < 15, LED_SLOT_LEVEL);
+}
+static uint32_t cap_frame(uint8_t *p) {                        /* the top row keeps its brightness at any charge; the matrix gets the rest of the cap */
+    const uint32_t slot_ma = led_frame_ua(p + 3 * LED_SLOT_FIRST, LED_SLOT_N) / 1000u + 1u;
+    led_limit(p + 3 * LED_MATRIX_FIRST, LED_MATRIX_N, LED_CAP_TYP_MA - slot_ma);
+    return led_limit(p, LED_N, LED_CAP_TYP_MA);                /* the whole frame, whatever happened above */
+}
 uint32_t led_soc_frame(uint8_t *p, int soc, uint8_t level) {
     memset(p, 0, 3 * LED_N);
     if (soc < 0) return led_frame_ua(p, LED_N);
     if (soc > 100) soc = 100;
-    const int fill = soc * LED_ROWS * 256 / 100;           /* rows lit, 8-bit fraction */
-    const int amber = soc < 15;
-    for (int i = 0; i < LED_N; i++) {
-        const int k = LED_MAP[i][0], on = fill - k * 256;     /* this row's share, in 1/256 */
-        if (on <= 0) continue;
-        const uint8_t v = (uint8_t)(on >= 256 ? level : level * on / 256);
-        p[3 * i + 0] = amber ? (uint8_t)(v / 2) : v;           /* G */
-        p[3 * i + 1] = v;                                      /* R */
-        p[3 * i + 2] = amber ? 0 : v;                          /* B */
-    }
-    return led_limit(p, LED_N, LED_CAP_TYP_MA);
+    slot_bar(p, soc);
+    for (int i = 0; i < LED_MATRIX_N; i++) charge_px(p, LED_MATRIX_FIRST + i, soc * LED_ROWS * 256 / 100 - LED_MATRIX[i][0] * 256, soc < 15, level);
+    return cap_frame(p);
 }
 /* 3x5 glyphs, one byte per row (bit 2 = left), top row first */
 static const uint8_t GLYPH[11][5] = {
     {7, 5, 5, 5, 7}, {2, 6, 2, 2, 7}, {7, 1, 7, 4, 7}, {7, 1, 7, 1, 7}, {5, 5, 7, 1, 1},
     {7, 4, 7, 1, 7}, {7, 4, 7, 5, 7}, {7, 1, 1, 1, 1}, {7, 5, 7, 5, 7}, {7, 5, 7, 1, 7}, {7, 4, 6, 4, 7}};   /* 0-9, E */
 #define LED_COLS 21
-static int16_t s_at[LED_ROWS][LED_COLS]; static int s_at_ok;
-static void at_init(void) { if (s_at_ok) return; for (int k = 0; k < LED_ROWS; k++) for (int j = 0; j < LED_COLS; j++) s_at[k][j] = -1; for (int i = 0; i < LED_N; i++) s_at[LED_MAP[i][0]][LED_MAP[i][1]] = (int16_t)i; s_at_ok = 1; }
-/* glyph g with its top-left font cell at (cx, cy); cy counts font cells down from the top row */
-static void glyph(uint8_t *p, int g, int cx, int cy, uint8_t level) {
-    for (int r = 0; r < 5; r++) for (int col = 0; col < 3; col++) if (GLYPH[g][r] & (4 >> col))
-        for (int dk = 0; dk < 2; dk++) for (int dj = 0; dj < 2; dj++) {
-            const int k = LED_ROWS - 1 - 2 * (cy + r) - dk, j = 2 * (cx + col) + dj;
-            if (k < 0 || k >= LED_ROWS || j < 0 || j >= LED_COLS) continue;
-            const int i = s_at[k][j]; if (i >= 0) p[3 * i + 1] = level;   /* R only */
-        }
-}
-uint32_t led_fault_frame(uint8_t *p, int code, uint8_t level) {
-    /* The middle rows (k 8-24) have gaps for the panel's lettering, so the code goes in the clean top rows (k 24-33) and "E" in the
-       bottom rows (k 0-9); red alone already says "fault". Glyph rows: top cell cy = 0 is k 33/32. */
-    at_init(); memset(p, 0, 3 * LED_N);
-    if (code >= 0 && code <= 99) {
-        if (code >= 10) { glyph(p, code / 10, 1, 0, level); glyph(p, code % 10, 6, 0, level); }
-        else glyph(p, code, 4, 0, level);
+static int16_t s_at[LED_ROWS][LED_COLS]; static int s_at_ok;   /* chain index of a node, -1 = no LED */
+static void at_init(void) { if (s_at_ok) return; for (int k = 0; k < LED_ROWS; k++) for (int j = 0; j < LED_COLS; j++) s_at[k][j] = -1; for (int i = 0; i < LED_MATRIX_N; i++) s_at[LED_MATRIX[i][0]][LED_MATRIX[i][1]] = (int16_t)(LED_MATRIX_FIRST + i); s_at_ok = 1; }
+/* Glyph rows are 2 or 1 LEDs high, so a digit fits the 8 rows and the "E" the 7 rows that have no gap for the panel's lettering
+   (k 25-32 and 1-7; the test checks that every stroke has its LED). */
+static const uint8_t H_DIGIT[5] = {2, 1, 2, 1, 2}, H_E[5] = {2, 1, 1, 1, 2};
+static void glyph(uint8_t *p, int g, int j0, int top, const uint8_t h[5], uint8_t level) {   /* top left corner at column j0, row top */
+    for (int r = 0, k = top; r < 5; k -= h[r++]) for (int d = 0; d < h[r]; d++) for (int x = 0; x < 6; x++) if (GLYPH[g][r] & (4 >> x / 2)) {
+        const int kk = k - d, j = j0 + x; if (kk < 0 || kk >= LED_ROWS || j < 0 || j >= LED_COLS) continue;
+        const int i = s_at[kk][j]; if (i >= 0) p[3 * i + 1] = level;   /* R only */
     }
-    glyph(p, 10, 4, 12, level);                                  /* E: rows k 9..0 */
-    return led_limit(p, LED_N, LED_CAP_TYP_MA);
+}
+uint32_t led_fault_frame(uint8_t *p, int code, int soc, uint8_t level) {
+    at_init(); memset(p, 0, 3 * LED_N);
+    if (soc >= 0) slot_bar(p, soc);
+    if (code >= 10 && code <= 99) { glyph(p, code / 10, 3, 32, H_DIGIT, level); glyph(p, code % 10, 12, 32, H_DIGIT, level); }
+    else if (code >= 0 && code <= 9) glyph(p, code, 8, 32, H_DIGIT, level);
+    glyph(p, 10, 8, 7, H_E, level);
+    return cap_frame(p);
 }
 led_mode_t led_pick(const led_in_t *in, int *code) {
     *code = 0;

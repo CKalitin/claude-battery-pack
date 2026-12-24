@@ -14,6 +14,7 @@ static cal_blob_t s_cal;
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "pack_core.h"
 #include "selftest.h"
 #include "st_bringup.h"
 st_hal_t hal_esp(void);
@@ -30,7 +31,7 @@ static st_hal_t s_h; static bu_t s_b; static bu_in_t s_in; static int s_halt;   
 static int s_stack_mv, s_load_mv;
 static int s_pre_gap = 1 << 30, s_pre_max = 0; static bool s_pre_static;   /* s_pre_max: highest LOAD+ seen in a static run */   /* s_pre_gap: smallest B+ - LOAD+ seen during the burst (review M5) */
 static esp_timer_handle_t s_wd;                              /* backstop (review minor): an esp_timer drops every output 50 ms past its cap even if this loop hangs */
-static void wd_fire(void *a) { (void)a; hal_bu_all_low(); }
+static void wd_fire(void *a) { (void)a; hal_bu_all_low(); }   /* esp_timer task: may land in the middle of the loop's own pump calls, see pump_stop in hal_esp.c */
 static void wd_arm(uint32_t cap_ms) { if (!s_wd) { const esp_timer_create_args_t c = {.callback = wd_fire, .name = "bu_wd"}; if (esp_timer_create(&c, &s_wd) != ESP_OK) return; }
                                       esp_timer_stop(s_wd); esp_timer_start_once(s_wd, (uint64_t)(cap_ms + 50) * 1000); }
 static void sample(void) {                                   /* cells, stack (B+), LOAD+, ALERT: every 100 ms and before each gated command */
@@ -167,9 +168,9 @@ static void cmd(const bu_line_t *l) {
     }
 }
 
-static void step_pre(uint32_t t0, uint32_t t) {               /* while Q901 runs: re-arm the pump every 40 ms; at the cap judge LOAD+ (step 14) */
+static void step_pre(uint32_t t0, uint32_t t) {               /* while Q901 runs: re-arm the pump every 20 ms (the burst is 45 ms, so two late passes leave no gap); at the cap judge LOAD+ (step 14) */
     if (s_pre_static) { if (s_in.sample_ok && s_load_mv > s_pre_max) s_pre_max = s_load_mv; return; }   /* static pump: no re-arm */
-    static uint32_t last; if (t - last >= 40) { last = t; hal_pump_ms(45); }
+    static uint32_t last; if (t - last >= PC_PUMP_REARM_MS) { last = t; hal_pump_ms(45); }
     if (s_in.sample_ok && s_stack_mv - s_load_mv < s_pre_gap) s_pre_gap = s_stack_mv - s_load_mv;
     (void)t0;                                                /* ⚠️ LOAD+ is the BQ PACK-pin reading (189 ms refresh): the step-14 verdict uses the last 100 ms sample */
 }

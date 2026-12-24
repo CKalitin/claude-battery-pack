@@ -19,6 +19,7 @@
 #include "freertos/task.h"
 #include "nvs_flash.h"
 #include "otp_table.h"
+#include "pc_led.h"
 #include "shunt_proto.h"
 #include "st_boot_aux.h"
 
@@ -99,6 +100,8 @@ static bool drive_lower(uint8_t outs, bool on) {           /* false = a command 
     return ok;
 }
 static void h_led(void *c, bool en, bool frames);
+/* Precharge pump symbols: static, the driver may read them after the caller has returned */
+static const DRAM_ATTR rmt_symbol_word_t s_sym_run = {.level0 = 1, .duration0 = RMT_HZ / PUMP_HZ / 2, .level1 = 0, .duration1 = RMT_HZ / PUMP_HZ / 2}, s_sym_high = {.level0 = 1, .duration0 = 10, .level1 = 1, .duration1 = 10};
 static rmt_channel_handle_t chan(int gpio) {
     rmt_tx_channel_config_t c = {.gpio_num = gpio, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = RMT_HZ, .mem_block_symbols = 48, .trans_queue_depth = 16}; rmt_channel_handle_t h = NULL; ESP_ERROR_CHECK(rmt_new_tx_channel(&c, &h)); ESP_ERROR_CHECK(rmt_enable(h)); return h;
 }
@@ -179,14 +182,21 @@ static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16
     for (int i = 0; i < 2; i++) s->ntc_mv[3 + i] = adc_mv(5 + i);                                   /* FLEX_NTC4/5 on ADC1_CH5/6 */
     s->ntc_mv[5] = adc_mv(7); s->imd_ppm_from_r0 = INT_MAX; s->rail_3v3_ok = true; s->reset_brownouts = s_brown; return true;   /* IMD needs the stored r0 (bench); no 3V3 ADC exists on rev B */
 }
+/* At most one burst exists at a time. A second one in the driver's queue would start by itself at rmt_enable, that is right after a stop, and would outlive a hung CPU:
+   so a re-arm ends the running burst and starts a new one (a gap of some microseconds in 10 kHz).
+   Called by the main task, and in the bring-up build also by wd_fire (esp_timer task, same CPU, higher priority) at any point of the calls below. Harmless (rmt_tx.c, IDF 5.5):
+   PRE_EN1 is low before wd_fire gets here, so Q901 is off whatever the pump does. The driver's state is atomic: a call that finds it changed returns an error and does nothing.
+   The worst left over is the one burst the main task was starting; the hardware counts its loops and ends it within 45 ms. Nothing stays queued. */
+static void pump_stop(void) { rmt_disable(s_pump); rmt_enable(s_pump); }
+static bool pump_burst(int loops) { const rmt_transmit_config_t t = {.loop_count = loops, .flags = {.queue_nonblocking = 1}}; pump_stop(); return rmt_transmit(s_pump, s_copy, &s_sym_run, sizeof s_sym_run, &t) == ESP_OK; }
+static void pump_high(void) { const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.eot_level = 1, .queue_nonblocking = 1}}; pump_stop(); rmt_transmit(s_pump, s_copy, &s_sym_high, sizeof s_sym_high, &t); }   /* stays high after the burst, no edges to couple */
 static void h_set(void *c, uint8_t outs, bool on) {
     (void)c; if (outs & OUT_GV14_EN) gpio_set_level(P_GV14_EN, on); if (outs & OUT_CHG_RLY_EN) gpio_set_level(P_CHG_RLY, on); if (outs & OUT_Q901) gpio_set_level(P_PRE_EN1, on);
-    if (!on && (outs & (OUT_PUMP_RUN | OUT_PUMP_STATIC))) { rmt_disable(s_pump); rmt_enable(s_pump); gpio_set_level(P_PRE_PUMP, 0); }
-    if (on && (outs & OUT_PUMP_RUN)) {                      /* one 45 ms burst; the caller re-arms every 40 ms, so a hung CPU stops the pump within 45 ms */
-        rmt_symbol_word_t s = {.level0 = 1, .duration0 = RMT_HZ / PUMP_HZ / 2, .level1 = 0, .duration1 = RMT_HZ / PUMP_HZ / 2}; rmt_transmit_config_t t = {.loop_count = 450};
-        rmt_transmit(s_pump, s_copy, &s, sizeof s, &t);
+    if (!on && (outs & (OUT_PUMP_RUN | OUT_PUMP_STATIC))) { pump_stop(); gpio_set_level(P_PRE_PUMP, 0); }
+    if (on && (outs & OUT_PUMP_RUN)) {                      /* one 45 ms burst; the caller re-arms every 20 ms; with a hung CPU the pump stops within 45 ms */
+        pump_burst(450);
     }
-    if (on && (outs & OUT_PUMP_STATIC)) { const rmt_symbol_word_t s = {.level0 = 1, .duration0 = 10, .level1 = 1, .duration1 = 10}; const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.eot_level = 1}}; rmt_transmit(s_pump, s_copy, &s, sizeof s, &t); }   /* stays high after the burst, no edges to couple */
+    if (on && (outs & OUT_PUMP_STATIC)) pump_high();
     (void)s_ok;
 }
 static uint8_t h_inputs(void *c) { (void)c; return inputs_raw(); }
@@ -222,33 +232,49 @@ static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_RESET :
     if (esp_timer_start_once(s_inv_t, 30000) != ESP_OK) { gpio_set_level(p, 0); return false; }   /* 30 ms, spec 20-50 ms: ended by the timer, not by a task delay */
     vTaskDelay(pdMS_TO_TICKS(40) ? pdMS_TO_TICKS(40) : 1); if (esp_timer_is_active(s_inv_t)) return false;   /* returns once the pulse is over */
     gpio_set_level(p, 0); return true; }
-/* LED chain: 309 pixels, G R B, 10 MHz ticks: 0 = 0.3/0.9 us, 1 = 0.7/0.5 us, period 1.2 us (OPSCO SK6805-EC20 A2 section 12: T >= 1.2, T0H 0.2-0.4, T0L >= 0.8, T1H 0.58-1.0, T1L >= 0.2), reset > 80 us low */
-#define NPIX 309
-static uint8_t s_px[NPIX * 3]; static rmt_channel_handle_t s_led; static rmt_encoder_handle_t s_bytes;
-static void led_send(int times) {                                                                    /* queue whole black frames: 9.3 ms + reset each */
-    rmt_transmit_config_t t = {.loop_count = 0}; rmt_transmit_config_t r = {.loop_count = 0}; static const rmt_symbol_word_t rst = {.level0 = 0, .duration0 = 1000, .level1 = 0, .duration1 = 1000};
-    for (int k = 0; k < times; k++) { rmt_transmit(s_led, s_bytes, s_px, sizeof s_px, &t); rmt_transmit(s_led, s_copy, &rst, sizeof rst, &r); }
+/* LED chain: 617 x OPSCO SK6805-EC20 (front board REV C), G R B, high bit first, 10 MHz ticks: 0 = 0.3/0.9 us, 1 = 0.9/0.3 us, period 1.2 us, then 300 us low.
+   Two datasheets, both must be met: SPC/SK68XX-EC20 A2 (2021) §12: T >= 1.2, T0H 0.2-0.4, T0L >= 0.8, T1H 0.58-1.0, T1L >= 0.2, reset > 80 us;
+   SK6805-EC20-001 A1 (2025, the copy NextPCB sent) §10: T 0.9-20, T0H 0.2-0.4, T0L >= 0.7, T1H >= 0.7, T1L >= 0.2, reset >= 200 us. (Was 0.7/0.5 and 200 us: on the limits of A1.)
+   Both say the LEDs stay dark at power-up (built-in reset) ⚠️ bench: if they flashed like the Inolux part, 617 x 6 mA = 3.7 A would trip the eFuse (2.39-2.78 A). */
+#define LED_ON_US    12000                                  /* rail soft start 5.6 ms (led-link.md: data >= 10 ms after LED_EN) */
+#define LED_FRAME_US (LED_N * 24 * 12 / 10 + 300 + 930)     /* 17.8 ms of data, reset, margin: 19 ms */
+static uint8_t s_px[LED_N * 3]; static rmt_channel_handle_t s_led; static rmt_encoder_handle_t s_bytes, s_low;   /* s_low: its own copy encoder, s_copy belongs to the precharge pump */
+static bool s_led_on; static int64_t s_led_free;            /* no new frame before this time (us) */
+static void led_send(void) {                                /* queue s_px and the reset; never blocks: only called when nothing is queued */
+    const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.queue_nonblocking = 1}}; static const DRAM_ATTR rmt_symbol_word_t rst = {.level0 = 0, .duration0 = 1500, .level1 = 0, .duration1 = 1500};
+    rmt_transmit(s_led, s_bytes, s_px, sizeof s_px, &t); rmt_transmit(s_led, s_low, &rst, sizeof rst, &t); s_led_free = esp_timer_get_time() + LED_FRAME_US;
 }
-void hal_led_frame(const uint8_t *grb) {                                  /* one frame, already capped (core/pc_led led_limit); rail must be on (h_led) */
-    if (!s_led) return;
-    if (rmt_tx_wait_all_done(s_led, 20) != ESP_OK) return;              /* still sending: never overwrite s_px mid-frame (LED review minor) */
-    memcpy(s_px, grb, sizeof s_px); led_send(1);
+static bool led_ready(void) {                               /* the clock first: the driver logs an error for every early look */
+    if (esp_timer_get_time() < s_led_free) return false;
+    if (rmt_tx_wait_all_done(s_led, 0) == ESP_OK) return true;
+    rmt_disable(s_led); rmt_enable(s_led); s_led_free = esp_timer_get_time() + 2000; return false;   /* a frame that never ended (DMA starved by a flash write): restart the channel, try again in 2 ms.
+       ⚠️ bench: what the LEDs show and draw then. Whole pixels of two capped frames mixed stay under the 2 A peak (617 + 2 x 383 mA), but a stream that stalls inside a byte could show other levels; the eFuse is the limit then */
 }
-static bool s_led_on;
-static void h_led(void *c, bool en, bool frames) {
+static void led_open(void) {                                /* once, from hal_esp(): a failure resets the chip at boot, not in the 10 ms tick */
+    /* DMA (LED review M3): without it the 48-symbol ping-pong refill can starve during flash writes or Wi-Fi interrupts and tear a frame,
+       which bypasses led_limit until the next frame. The 1024 symbols are two halves of 0.6 ms each, refilled by interrupt, whatever the chain length.
+       ⚠️ S3: only one TX channel has DMA; the coil and pump channels don't need it. */
+    rmt_tx_channel_config_t lc = {.gpio_num = P_LED_DATA, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = RMT_HZ, .mem_block_symbols = 1024, .trans_queue_depth = 4, .flags = {.with_dma = 1}};
+    ESP_ERROR_CHECK(rmt_new_tx_channel(&lc, &s_led)); ESP_ERROR_CHECK(rmt_enable(s_led));
+    rmt_bytes_encoder_config_t bc = {.bit0 = {.level0 = 1, .duration0 = 3, .level1 = 0, .duration1 = 9}, .bit1 = {.level0 = 1, .duration0 = 9, .level1 = 0, .duration1 = 3}, .flags = {.msb_first = 1}}; ESP_ERROR_CHECK(rmt_new_bytes_encoder(&bc, &s_bytes));
+    rmt_copy_encoder_config_t cc = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&cc, &s_low));
+}
+/* Display: one frame, already capped (core/pc_led). NEVER waits (it runs in the 10 ms tick): the first call switches the rail on, later ones return false
+   until it is up and the previous frame is out, then the frame is queued (true). The driver sends it in the background. */
+bool hal_led_show(const uint8_t *grb) {
+    if (!s_led_on) { gpio_set_level(P_LED_EN, 1); s_led_on = true; s_led_free = esp_timer_get_time() + LED_ON_US; return false; }
+    if (!led_ready()) return false;
+    memcpy(s_px, grb, sizeof s_px); led_send(); return true;
+}
+bool hal_led_sending(void) { return esp_timer_get_time() < s_led_free; }   /* rail coming up or a frame on its way (19 ms at most): no flash write now, it stalls the refill */
+static void h_led(void *c, bool en, bool frames) {                      /* self-test and bring-up console: may wait. Rail with black frames only */
     (void)c;
-    if (!en) { if (s_led) { rmt_disable(s_led); rmt_enable(s_led); } gpio_set_level(P_LED_EN, 0); s_led_on = false; return; }
-    if (!s_led) {
-        /* DMA (LED review M3): without it the 48-symbol ping-pong refill can starve during flash writes or Wi-Fi interrupts and tear a frame,
-           which bypasses led_limit until the next frame. ⚠️ S3: only one TX channel has DMA; the coil and pump channels don't need it. */
-        rmt_tx_channel_config_t lc = {.gpio_num = P_LED_DATA, .clk_src = RMT_CLK_SRC_DEFAULT, .resolution_hz = RMT_HZ, .mem_block_symbols = 1024, .trans_queue_depth = 4, .flags = {.with_dma = 1}};
-        ESP_ERROR_CHECK(rmt_new_tx_channel(&lc, &s_led)); ESP_ERROR_CHECK(rmt_enable(s_led)); rmt_bytes_encoder_config_t bc = {.bit0 = {.level0 = 1, .duration0 = 3, .level1 = 0, .duration1 = 9}, .bit1 = {.level0 = 1, .duration0 = 7, .level1 = 0, .duration1 = 5}, .flags = {.msb_first = 1}}; ESP_ERROR_CHECK(rmt_new_bytes_encoder(&bc, &s_bytes));
-    }
-    if (s_led_on) {                                                     /* already on (LED review M2: the self-test calls this every 40 ms): no 12 ms wait, */
-        if (frames && rmt_tx_wait_all_done(s_led, 0) == ESP_OK) { memset(s_px, 0, sizeof s_px); led_send(1); }   /* and a black frame only when nothing is queued */
+    if (!en) { rmt_disable(s_led); rmt_enable(s_led); gpio_set_level(P_LED_EN, 0); s_led_on = false; return; }
+    if (s_led_on) {                                                     /* already on (LED review M2: the self-test calls this every 20 ms): no wait, */
+        if (frames && led_ready()) { memset(s_px, 0, sizeof s_px); led_send(); }   /* and a black frame only when nothing is queued */
         return;
     }
-    gpio_set_level(P_LED_EN, 1); vTaskDelay(pdMS_TO_TICKS(12)); memset(s_px, 0, sizeof s_px); led_send(1); s_led_on = true;   /* black at once: pixels may light blue until the first frame (1.85 A ⚠️ assumed) */
+    gpio_set_level(P_LED_EN, 1); vTaskDelay(pdMS_TO_TICKS(LED_ON_US / 1000) + 1); memset(s_px, 0, sizeof s_px); led_send(); s_led_on = true;   /* 2 ticks = 10-20 ms; 1 tick could be 0 */
 }
 /* shunt: SPI mode 0, 500 kHz, CS manual with 10 us each side (shunt.c); replies come one frame late, so a first reply is discarded. "ma" is the module's own number before calibration */
 static spi_device_handle_t s_sh; static bool s_sh_ok;
@@ -277,7 +303,7 @@ st_hal_t hal_esp(void) {
     gpio_set_level(P_SH_NSS, 1); gpio_set_direction(P_SH_NSS, GPIO_MODE_OUTPUT);
     spi_bus_config_t b2 = {.mosi_io_num = P_SH_MOSI, .miso_io_num = P_SH_MISO, .sclk_io_num = P_SH_SCK, .quadwp_io_num = -1, .quadhd_io_num = -1}; spi_device_interface_config_t d2 = {.clock_speed_hz = 500000, .mode = 0, .spics_io_num = -1, .queue_size = 2};
     ESP_ERROR_CHECK(spi_bus_initialize(SPI3_HOST, &b2, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI3_HOST, &d2, &s_sh));
-    s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy));
+    s_pump = chan(P_PRE_PUMP); rmt_copy_encoder_config_t e = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&e, &s_copy)); led_open();
     adc_oneshot_unit_init_cfg_t u = {.unit_id = ADC_UNIT_1}; ESP_ERROR_CHECK(adc_oneshot_new_unit(&u, &s_adc)); cal_init(); brown_init();
     st_hal_t h = {NULL, h_otp, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button,
 #if CONFIG_BMS_K1101_FITTED
@@ -292,8 +318,7 @@ st_hal_t hal_esp(void) {
 int hal_ac_mv(void) { const int mv = adc_mv(8); return mv < 0 ? -1 : mv * 215 / 15; }   /* AC_SENSE: 100 k + 100 k over 15 k (ad-dividers.md §1): volts at J6-3; -1 = no reading */
 bool hal_pump_ms(int ms) {                                   /* one burst of ms (<= 45) at PUMP_HZ: the core's gate pulse (PC_GATE_PULSE_MS, spec §4) */
     if (ms <= 0 || ms > 45) return false;
-    rmt_symbol_word_t s = {.level0 = 1, .duration0 = RMT_HZ / PUMP_HZ / 2, .level1 = 0, .duration1 = RMT_HZ / PUMP_HZ / 2}; rmt_transmit_config_t t = {.loop_count = (int)(ms * PUMP_HZ / 1000)};
-    return rmt_transmit(s_pump, s_copy, &s, sizeof s, &t) == ESP_OK;
+    return pump_burst((int)(ms * PUMP_HZ / 1000));
 }
 
 /* ---- bring-up console (CONFIG_BMS_BRINGUP, fw/spec/bringup-fw.md): thin, unguarded BQ access; every gate is in ../selftest/st_bringup.c ---- */
@@ -331,17 +356,16 @@ size_t hal_bu_rows(void) { return sizeof OTP / sizeof *OTP; }
 void hal_bu_row(size_t i, uint16_t *a, uint16_t *v, uint8_t *n) { *a = OTP[i].a; *v = OTP[i].v; *n = OTP[i].n; }
 bool hal_bu_i16(uint8_t a, int *v) { return bq_i16(a, v); }
 void hal_bu_out(int which, bool on) {                       /* 0 none, 1 PRE (Q901 + pump), 2 GV14_EN, 3 CHG_RLY_EN, 4 LED_EN: the console calls this only as st_bringup allows */
-    if (which == 1) { gpio_set_level(P_PRE_EN1, on); if (on) hal_pump_ms(45); else { rmt_disable(s_pump); rmt_enable(s_pump); gpio_set_level(P_PRE_PUMP, 0); } }
+    if (which == 1) { gpio_set_level(P_PRE_EN1, on); if (on) hal_pump_ms(45); else { pump_stop(); gpio_set_level(P_PRE_PUMP, 0); } }
     if (which == 2) gpio_set_level(P_GV14_EN, on);
     if (which == 3) gpio_set_level(P_CHG_RLY, on);
-    if (which == 4) h_led(NULL, on, false);                                /* rail with a black frame first (LED review minor: was rail alone, ⚠️ 1.85 A blue for 10 s) */
+    if (which == 4) h_led(NULL, on, false);                                /* rail with a black frame first (LED review minor: was rail alone) */
 }
 void hal_bu_pre_static(void) {                              /* step 14: PRE_EN1 on, pump pin held high (no switching): Q901 must not conduct */
-    gpio_set_level(P_PRE_EN1, 1); const rmt_symbol_word_t s = {.level0 = 1, .duration0 = 10, .level1 = 1, .duration1 = 10}; const rmt_transmit_config_t t = {.loop_count = 0, .flags = {.eot_level = 1}};
-    rmt_transmit(s_pump, s_copy, &s, sizeof s, &t);
+    gpio_set_level(P_PRE_EN1, 1); pump_high();
 }
 void hal_bu_all_low(void) { const int p[] = {P_GV14_EN, P_CHG_RLY, P_PRE_EN1, P_LED_EN, P_INV_SET, P_INV_RESET}; for (size_t i = 0; i < sizeof p / sizeof *p; i++) gpio_set_level(p[i], 0);
-                            rmt_disable(s_pump); rmt_enable(s_pump); gpio_set_level(P_PRE_PUMP, 0); }
+                            s_led_on = false; pump_stop(); gpio_set_level(P_PRE_PUMP, 0); }   /* s_led_on: or the next `led on` would find the rail "already on" and leave it off */
 int hal_bu_adc(int ch) { return adc_mv(ch); }
 uint8_t hal_bu_inputs(void) { return inputs_raw(); }
 #endif

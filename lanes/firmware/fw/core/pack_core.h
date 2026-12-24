@@ -70,8 +70,10 @@ _Static_assert(PC_GATE_PULSE_MS <= 45, "gate burst longer than hal_pump_ms allow
 #define PC_GATE_HI_GAP_MV  2000
 #define PC_PRE_DONE_GAP_MV 1000
 #define PC_PRE_TIMEOUT_MS  600      /* > PC_GATE_WAIT_MS so a fresh scan can call it done; R911 at a dead bus 17.4 W × 0.6 s = 10.5 J ≤ 10.7 J (power-train.md §9) */
-#define PC_PUMP_REARM_MS   40
+#define PC_PUMP_REARM_MS   20       /* a burst lasts 45 ms and nothing is queued behind it: at 40 (until 2026-12-24) one late 10 ms tick left a gap in the pump, at 30 two did */
+_Static_assert(PC_PUMP_REARM_MS + 20 < 45, "the re-arm must survive two late 10 ms ticks");
 #define PC_OPERATE_MS      20
+_Static_assert(PC_PUMP_REARM_MS >= PC_OPERATE_MS, "CLOSING starts one burst at entry; a shorter re-arm would start another just before the pump is due off");
 #define PC_CONFIRM_MS      600      /* ≥ 3 PACK scans after the pump stops */
 #define PC_REOPEN_MS       60000
 #define PC_LOAD_OVER_MV    300      /* LOAD+ above B+ by more than this: an outside source on the output, refuse ⚠️ PACK vs stack offset on the bench */

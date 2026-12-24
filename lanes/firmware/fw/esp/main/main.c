@@ -32,7 +32,7 @@ bool hal_bq_alarm_mask(void); void hal_wdt_start(void); void hal_wdt_feed(void);
 static bool bq_latch_clear(void) { uint16_t a = 0; uint8_t ss[3]; if (hal_bq_alarm_read(&a, ss)) hal_bq_alarm_clear(a); return true; }   /* every clear also clears Alarm Status 0x62 (spec guard 2); a lasting fault re-latches at once */
 bool hal_button(void);
 void web_start(void);
-void hal_led_frame(const uint8_t *grb);
+bool hal_led_show(const uint8_t *grb); bool hal_led_sending(void);
 bool web_up(void);
 bool web_served(void);
 bool web_default_password(void);
@@ -114,7 +114,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     if (alert) o.outs &= (uint8_t)~(OUT_Q901 | OUT_CHG_RLY_EN);                          /* don't undo the ISR's drop before the loop reads why */
     pc_apply(h, o);
     const bool pre = s_core.state == PC_PRE_GATE || s_core.state == PC_PRE_WAIT || s_core.state == PC_PRECHARGE || s_core.state == PC_CLOSING;
-    if (s_pumping && !pre) h->set(h->ctx, OUT_PUMP_RUN, false);                         /* review m3: a queued burst stops when precharge ends */
+    if (s_pumping && !pre) h->set(h->ctx, OUT_PUMP_RUN, false);                         /* review m3: the running burst (up to 45 ms) stops when precharge ends */
     s_pumping = pre;
     if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
     const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); const bool changed = own != s_core_outs;
@@ -136,7 +136,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
                                    .ac = x.ac_sense, .activity = s_btn_any, .web = web, .shunt_ok = sh, .current_ma = x.current_ma};
         const pc_idle_out_t io = pc_idle_step(&s_idle, &ii); if (io.ask) s_idle_fire = true; if (!io.off) s_idle_fire = false; s_idle_o = io; s_btn_any = false; }   /* ask: once when due, again every 60 s; a stale request is dropped once used again (review 1 M2, M3) */
     pc_ledger_step(&s_led, x.now_ms, ok && sh, x.stack_mv, x.current_ma);
-    const bool rest = s_core.state == PC_READY && !own && !s_ctl.busy && s_ctl.up;      /* only now may flash be written, it stalls both cores: outputs off, button up and at rest */
+    const bool rest = s_core.state == PC_READY && !own && !s_ctl.busy && s_ctl.up && !hal_led_sending();      /* only now may flash be written, it stalls both cores: outputs off, button up and at rest, no LED frame on its way (2 ticks of 100 while the display is on) */
     const bool saved = rest && pc_ledger_due(&s_led, x.now_ms);
     if (saved) { const uint32_t t = now_ms(); ledger_nvs_save(&s_led, x.now_ms); if (now_ms() - t > 30) s_jobs++; }   /* NVS erased a sector (up to 500 ms): counts as activity, a touch in it was not seen */
     if (x.now_ms / 1000 != s_res.t / 1000 || !s_res.have) pc_res_step(&s_res, x.now_ms, ok && sh, x.current_ma, x.cell_mv);   /* one pair per second, as the BQ scan */
@@ -237,6 +237,7 @@ static void boot_test(const st_hal_t *h, st_report_t *r, st_code_t *logged) {   
 #if CONFIG_BMS_BRINGUP
 void bringup_main(void);
 #endif
+static uint8_t s_fr[LED_N * 3]; static bool s_fr_due;                                 /* front display: the frame to send next (main task only) */
 void app_main(void) {
 #if CONFIG_BMS_BRINGUP
     bringup_main();                                                            /* bring-up console build: never returns, no Wi-Fi, no core (fw/spec/bringup-fw.md) */
@@ -281,6 +282,7 @@ void app_main(void) {
 #else
             { const ctl_in_t ci = ctl_in(e, down, btn.stable, false, off.pending); ctl_button(&s_ctl, &ci); }   /* for the long press only */
 #endif
+            if (s_fr_due && hal_led_show(s_fr)) s_fr_due = false;              /* front display: never waits; tried again every tick until the rail is up and the last frame is out */
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
         }
         if (s_ota_pending) {
@@ -393,23 +395,23 @@ void app_main(void) {
             if (h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* FW-2 B: hold 10 s = pack off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */
         s_mine.uptime_s = (uint32_t)(esp_timer_get_time() / 1000000); s_mine.shown_active = show_until && (int32_t)(show_until - now_ms()) > 0;
         {   /* front display (plan phase 7, core/pc_led): wakes 30 s on a press, a state change or a new fault; capped at 1 A by led_limit */
-            static uint8_t fr[LED_N * 3]; static bool rail; static uint32_t woke; static int prev_fault = -1, prev_state = -1, soc10 = -1;
+            static bool rail = true; static uint32_t woke; static int prev_fault = -1, prev_state = -1, soc10 = -1;
             int fc = r.latched ? (int)r.fault : 0, stn = 0;
 #if CONFIG_BMS_CORE_BENCH
             if (!fc && s_core.state == PC_FAULT) fc = (int)s_core.fault;
             stn = (int)s_core.state; soc10 = pc_soc_pct10(&s_soc);
 #endif
             if (ev != BTN_NONE || fc != prev_fault || stn != prev_state || prev_fault < 0) woke = now_ms();
-            if (ran || retried) rail = false;                      /* a self-test or precharge retry drives the LED rail itself and ends with it off (LED review M1) */
+            if (ran || retried) rail = true;                       /* rail = may be on. A self-test drives it itself, also at boot: the next LED_OFF switches it off whatever a failed test left */
             if (now_ms() - woke > 2u * LED_AWAKE_MS) woke = now_ms() - 2u * LED_AWAKE_MS;   /* keep the gap small: no false wake when ms wraps after 49.7 days */
             prev_fault = fc; prev_state = stn;
             const led_in_t li = {.now_ms = now_ms(), .woke_ms = woke, .shown_active = s_mine.shown_active && s_mine.shown != E_NONE, .shown_code = (int)s_mine.shown, .fault_code = fc, .soc_pct10 = soc10};
             int code = 0; const led_mode_t md = led_pick(&li, &code);
-            if (md == LED_OFF) { if (rail) h.led(h.ctx, false, false); rail = false; }
-            else {
-                if (!rail) { h.led(h.ctx, true, false); rail = true; }      /* rail on sends one black frame first */
-                if (md == LED_SHOW_FAULT) led_fault_frame(fr, code, 120); else led_soc_frame(fr, (soc10 + 5) / 10, 60);   /* levels ⚠️ until the diffuser is seen */
-                hal_led_frame(fr);
+            if (md == LED_OFF) { s_fr_due = false; if (rail) h.led(h.ctx, false, false); rail = false; }
+            else {                                                     /* only drawn here; the 10 ms loop above switches the rail on and sends it */
+                const int pct = soc10 < 0 ? -1 : (soc10 + 5) / 10;
+                if (md == LED_SHOW_FAULT) led_fault_frame(s_fr, code, pct, 120); else led_soc_frame(s_fr, pct, 60);   /* levels ⚠️ until the diffuser is seen */
+                s_fr_due = rail = true;
             }
         }
         xSemaphoreTake(s_mx, portMAX_DELAY); s_pub = r; s_info = s_mine; xSemaphoreGive(s_mx);

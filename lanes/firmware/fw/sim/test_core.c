@@ -440,6 +440,25 @@ int main(void) {
       x.cell_mv[1] = 3660; x.stack_mv = 13560; x.load_mv = 13500; x.x2_low = true; int closed = 0, early = 0;
       for (uint32_t t = 5010; t <= 6900; t += 10) { x.now_ms = t; pc_step(&p, &x); if (p.state == PC_CLOSED) closed = 1; if (p.state == PC_FAULT && t < 5000 + PC_HV_MS) early = 1; }
       CHECK("a cell at 3.66 V from CLOSING entry: reaches CLOSED, no B1 trip before 2 s (timer restarted at CLOSING entry, not left stale)", closing && closed && !early); }
+    /* 19b. pump re-arm (PC_PUMP_REARM_MS 40 -> 20, 2026-12-24): it never cuts a gate pulse short, and CLOSING starts one burst, at its entry; also with irregular ticks */
+    for (int late = 0; late < 4; late++) for (int skip = 0; skip < 2; skip++) {
+      pc_t p; pc_init(&p); p.bus_good = skip;
+      pc_in_t x = {.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = skip ? 13100 : 0, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1};
+      uint32_t kick = 0; int pulse = 0, gate = 0, cut = 0, closing = 0, inside = 0, gap = 0, pre = 0;
+      for (int i = 0; i < 400 && p.state != PC_CLOSED && p.state != PC_FAULT; i++) {
+          x.close_press = i == 0; const pc_state_t was = p.state; const pc_out_t o = pc_step(&p, &x);
+          if (o.pump_kick) {
+              if (kick && pulse && x.now_ms - kick < (uint32_t)pulse) cut++;
+              if (was == PC_PRECHARGE && kick && !pulse && x.now_ms - kick > 45) gap++;
+              if (p.state == PC_PRE_GATE) { gate++; if (o.pump_ms != PC_GATE_PULSE_MS) cut++; } else if (p.state == PC_PRECHARGE) pre++;
+              if (p.state == PC_CLOSING) { closing++; if (was == PC_CLOSING) inside++; }
+              kick = x.now_ms; pulse = o.pump_ms; }
+          if (p.state == PC_PRE_WAIT) x.load_mv = 6000;
+          if (p.state == PC_PRECHARGE) x.load_mv = 13150;
+          x.x2_low = (o.outs & OUT_GV14_EN) != 0; x.now_ms += late == 0 ? 10 : late == 1 ? 9 + i % 3 : late == 2 ? (i % 10 ? 10 : 20) : (i % 3 ? 5 : 20); }
+      CHECK("pump: gate pulses are never cut short or re-armed", p.state == PC_CLOSED && cut == 0 && gate == (skip ? 0 : 1));
+      CHECK("pump: CLOSING starts exactly one burst, at its entry", closing == 1 && inside == 0);
+      CHECK("pump: re-armed all through PRECHARGE, never later than the 45 ms burst", pre >= 10 && gap == 0); }
     /* 20. D2 LOAD_P bleed fitted (pcb, rev C hand-fit) */
     { pc_t p; pc_init(&p); pc_bus_charged(&p, 0);   /* mutation run 9 survivor: an off press that aborts a close must count as an open for the D2 1 s rule */
       pc_in_t x = {.now_ms = 10000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 0, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1, .loadp_bleed = true, .x2_low = false};
