@@ -100,3 +100,59 @@ I read these after my own findings were fixed in writing.
 - **MAJOR 1:** fixed in the plates. Bare rings need another crimper (Panduit CT-200 / CAD 125), so the insulated PN18-6R-C stay. Deck 1 loses 2 mm at three edge corners, the bay plate loses the 6 mm strip beside the AR ring. New check in `cad/assembly_v17.py`: at least 0.5 mm between every ring sleeve and every part lowered past it, with a positive control (the old deck must fail).
 - **MAJOR 2:** fixed, not waived. `bus_A` has a 4 mm corner cut (8.1 mm to the standoff, was 6.2); the charger bracket's foot has a 3.4 × 9.4 mm cross slot and the front foot screw sits 3 mm forward (7.7 mm to a 20 mm stud, was 5.0). Studs are drawn 20 mm long, and `clearance_v17.py` tests series bars and studs to chassis at 7 mm.
 - **MINOR 1, 2, 3:** README step 0c and `docs/cells.md`. **MINOR 4:** no action. **MINOR 5:** cable sheet C17 already says 125 −0/+5.
+
+---
+# Re-check of the four changed cut files, 24 December, 04:35 Vancouver (master at cb1cccc8, change in eb503a17)
+
+**Verdict: PASS for all four. Swap `deck1`, `g10_bay`, `bus_A` and `chg_bracket` in the cart. Both MAJOR findings are closed in the model. No new BLOCKER or MAJOR; 2 new MINOR. This section replaces the verdict, rows 5, 10 and 24, and both MAJOR findings above.**
+
+Measured from the DXFs and STLs with my own scripts.
+
+| Part | DXF against STL | What changed | Judgement |
+|---|---|---|---|
+| `deck1` | area difference 0.16 mm², 15 of 15 holes | 2 mm off three edges: −y for x −156 to −119, +y for x −156 to −123 and 131 to 156; front foot hole from x 29.05 to 32.05 | PASS, MINOR A |
+| `g10_bay` | 0.75 mm², 13 of 13 | the strip x −150 to −111, y −79 to −73 is gone; the edge now runs up x −111 to y −46. The strip was fixed at one end only, so it carried nothing. Smallest strip still 1.75 mm, as before | PASS |
+| `bus_A` | 0.12 mm², 5 of 5 | 4 × 4 mm corner off at the rear, +y side. The cut is 11.5 mm from the edge of the round hole; the smallest web is still 3.70 mm at the tap | PASS |
+| `chg_bracket` | my fold: 0.001 mm | foot hole is now a 3.4 × 9.4 mm slot, centred, so both brackets stay the same part. 2.30 mm left at each end, same as the upright slot; 8.0 mm to the bend line. Screw and nut 3 mm off centre stay on the foot | PASS |
+
+- **Other files:** 23 old, 23 new. 18 are identical entity by entity to 0.001 mm. The fifth changed file is `bus_C`, which isn't ordered; its cut corner is where the turned-over `bus_A` puts it.
+- **SendCutSend minimums:** the parts are above the published minimum sizes (G10 1 × 2 in; copper .125 and 5052 .063 0.25 × 0.375 in; read today). I couldn't read the per-material web figures; the G10 ones below come from the earlier review in the repo.
+
+## MAJOR 1: CLOSED
+Gap in plan between ring sleeve and lowered part, centred. Subtract up to 0.45 mm for the module off to one side:
+
+| Part lowered | Gap |
+|---|---|
+| Deck 1 past AR, BR, BF | 2.02 mm |
+| Bay plate past AR | no longer near it |
+| Shunt bar and board past AR | 2.52 mm |
+| Front end plate past BF | 1.63 mm; 1.36 mm with the module 0.45 mm toward the ring |
+
+**The 0.67 mm in the log is pessimistic:** that check puts a square box round a sleeve that lies at 45°. The gap depends on the ring's angle, though (MINOR B).
+
+## MAJOR 2: CLOSED
+| Pair | Now | Rule |
+|---|---|---|
+| `bus_A` to the rear deck-1 standoff | 8.1 mm | ≥ 7 mm |
+| `bus_A`, `bus_C` to the end plates (smallest) | 7.3 mm | ≥ 7 mm |
+| 20 mm cell stud to the front foot screw | 7.7 mm | ≥ 7 mm |
+| 20 mm cell stud to the charger case and bracket, straight up | 7.6 mm | ≥ 7 mm |
+| Pack + and − to chassis (`bus_pack_pos` to standoff) | 7.6 mm | ≥ 7 mm |
+| + to − | 10.8 mm | ≥ 10 mm |
+
+The 7.7 mm needs the front foot screw at the forward end of its slot. The deck hole sets that, and README step 2 says it.
+
+## New findings
+**MINOR A. `deck1` now has a 4.0 mm wide strip, about 26 mm long, beside the pack − cut-out. Width CONFIRMED; effect on the order PLAUSIBLE.** It is at x −144.6 to −119, y −77 to −73, and was 6.0 mm. The earlier review quotes SendCutSend's minimum bridge for .250 G10 as 6.35 mm and hole to edge as 1.905 mm, and doesn't know which applies here. The old strip was also under 6.35 mm, and 1.92 mm strips were already in this part. Strength is fine: 75 N on it gives about 70 MPa by hand calculation. Fix: none needed in the file. When the new `deck1` is uploaded, look for a bridge warning.
+
+**MINOR B. The front end plate's gap past the BF ring depends on the angle the ring is fitted at. CONFIRMED by geometry.** The model has the sleeve pointing down and forward at 45°. With the module 0.45 mm toward the ring and the longest sleeve in Panduit's tolerance, the gap is 1.4 mm at 45°, 0.6 mm at 40° and 2.3 mm at 50°. If the sleeve's mouth were also 0.7 mm larger in radius than scaled: 0.8, 0.03 and 1.7 mm. I found no angle for this ring in the README. Fix, two phrases and no part: step 0, "BF sleeve down and forward, 45° or a little steeper"; step 1, "keep the module toward the −y wall while lowering". The −y side has no ring in the end plates' path.
+
+## Anything the changes broke
+Nothing found. I measured the changed parts, the foot screws and the 20 mm studs against every part within 2 mm: no overlap. Stud tips clear deck 1 by 1.25 mm. The front foot nut is tightened on the bench before the bay plate covers it. The README's text on the cut corner, the turned bar and the foot screw matches the files.
+
+**Not checked:** the STEP file's contents, the new files as uploaded to the cart, and the real sleeve size.
+
+## What was done with the re-check (main-battery, 24 Dec)
+- **All four files PASS:** the old four came out of the SendCutSend cart; read back after a reload: 22 lines, USD 1,874.49, no warnings.
+- **MINOR A** (4.0 mm strip on `deck1`): SendCutSend showed no bridge warning for the uploaded file. Its public pages give no bridge figure for .250 G10 that I could read, so ⚠️ it could still ask at its own file check.
+- **MINOR B** (BF ring angle): README step 0 now gives the sleeve angle for all three wall rings (45° or a little steeper), and the lowering step says to keep the module toward the −y wall.

@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: SendCutSend cart: four new files uploaded and priced beside the old ones; reviewer measures them
+Current task: morning list on MB-52, then the Blender set
 Blockers: none
-Next step: on PASS remove the four old lines, read back 22 lines and USD 1,874.49, release MB-31; morning list on MB-52; then the Blender set
+Next step: post mb52.md and morning.md on MB-52; add the thermometer to MB-56; copy the new STLs and check the draft renders
 
-Last result: 04:26 Vancouver 24 Dec: full CAD check CLEAN on the trimmed parts; five of six orders released 04:27
+Last result: 24 Dec before 05:00 Vancouver: all six orders released (MB-28, 30, 31, 32, 54, 55); SendCutSend cart 22 lines, USD 1,874.49
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
