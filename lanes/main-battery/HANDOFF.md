@@ -2,14 +2,14 @@
 
 **Goal.** Claude battery pack v17 option D, ready to order. Chris, 24 Dec: "completely orderable and will have no issues nothing missed"; then "really beautiful set of blender renders … only after you finish everything else". Morning = one list: what to pay, what changed, what is open.
 
-**Current answer.** Design final; full check CLEAN 04:26 (commit cb1cccc8) after the last model review made me trim four cut files: deck1, g10_bay, bus_A, chg_bracket. RELEASED 04:27: MB-28 DigiKey CAD 973.96, MB-30 McMaster USD 134.65, MB-32 Bolt Depot USD 41.79, MB-54 four small shops, MB-55 local shops. STILL ON HOLD: MB-31 SendCutSend and the summary MB-52.
+**Current answer.** Design final, full check CLEAN 04:26, every review passed (24 Dec). ALL SIX ORDERS RELEASED for Chris to pay: MB-28 DigiKey, MB-30 McMaster, MB-31 SendCutSend (22 lines, USD 1,874.49, cart read back 04:39), MB-32 Bolt Depot, MB-54 four small shops, MB-55 local shops. Review result and morning list are on MB-52. Tools question: MB-56 (needs a thermometer with two wire probes, on no order).
 
-**Exact next step**
-1. final-mech re-measures the four files (its message, and the end of `<scratchpad>/rev2/final_mech.md`). The new v17f files are in the SendCutSend cart beside the old ones (26 lines, 2,199.04). On PASS remove exactly v17e_chg_bracket, v17d_g10_bay, v17d_deck1, v17d_bus_A; read back 22 lines and USD 1,874.49; never check out.
-2. Then post `<scratchpad>/post/mb31_final.md` on MB-31 with title, summary and state review, tell ops, and shut final-mech down.
-3. Post `mb52.md` and `morning.md` (same folder) on MB-52: pay, changed, open (did MB-29's three fuses arrive; factory cables on PCB-30 not ordered, prices by 29 Dec; optional plug 6325G1; cutoffs Bolt Depot 10:00, DigiKey 11:00; Docan's arrival mail). Add to MB-56: thermometer with two wire probes.
-4. Blender set in `<scratchpad>/blend`: copy the NEW STLs in (deck 1, bay plate, bars, brackets, studs changed), look at the drafts (`<scratchpad>/draft.log`), fix, then 2400 px and 96 samples with `gpu-render --timeout 55 -- -P scene.py -- VIEWS`, not under heavy-run. Post to MB-52, antenna views to MB-53, and MB-39.
-If anything is late at 08:30, message ops.
+**Exact next step: the Blender set** (Chris asked for it last night, after everything else)
+1. Folder `<scratchpad>/blend`, already holding the FINAL STLs. The draft job (sent 03:44, 36 views, older model, fine for composition) logs to `<scratchpad>/draft.log`; pictures land in `<scratchpad>/blend/out_tower17/img_blender`.
+2. Look at every draft: cable colours (w_a1_ac_rib, w_a2_fg/l/n, outlet lugs, new ties), framing, hidden parts. Fix `scene.py`, and copy it back to `cad/render_blender.py`.
+3. Finals: `cd <scratchpad>/blend && gpu-render --timeout 55 -- -P scene.py -- VIEWS --samples 96 --w 2400`, in the background, not under heavy-run, about 2:40 a picture, so at most 18 views a job. Look at each one.
+4. Post to MB-52, antenna views to MB-53, the full set to MB-39.
+If an order turns out wrong, tell Chris on its issue at once.
 
 **Waiting on others.** pcb: flex ships about 28 Dec, BMS about 8 Jan. harness: rev AH released, no cable changes from the last review (told 04:28). ops: closes OPS-4 (duplicate of MB-55).
 

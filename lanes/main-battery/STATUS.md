@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: morning list on MB-52, then the Blender set
+Current task: Blender render set; draft job waiting for the graphics card
 Blockers: none
-Next step: post mb52.md and morning.md on MB-52; add the thermometer to MB-56; copy the new STLs and check the draft renders
+Next step: look at the drafts, fix, render finals at 2400 px, post to MB-52, MB-53, MB-39
 
 Last result: 24 Dec before 05:00 Vancouver: all six orders released (MB-28, 30, 31, 32, 54, 55); SendCutSend cart 22 lines, USD 1,874.49
 
