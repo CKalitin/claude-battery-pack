@@ -2,7 +2,7 @@
 
 Current task: MB-52 redesign after two final reviews (both NOT RELEASABLE): inverter mount, C13/C14 doubled, cell thickness 36.35 (EVE rev E) vs 36.7, Mylar cap holes, G10 floor slots
 Blockers: Chris: cell stack measurement and inverter continuity checks (MB-52); SCS, MB-44 and MB-48 on hold
-Next step: read the C13/C14 first-wire routes (running), add the second wires (second PN10-56R-D at 280 to 310 deg on the 2151 stud, 60 deg on node B), tie holes; then full run, routes to pcb, new cart
+Next step: read the routes of all four C13/C14 wires (running; 2151 rings at 237 and 305 deg, node B at 110 and 57 deg), then tie holes, lists for the spacers and second wires, full run, routes and five lengths to pcb, new cart
 
 Last result: 24 Dec cells re-spaced: interference none, clearance PASS (pushed, not released). Found: inverter sockets drawn wrong (red/black swapped in position, CN301 and CN500 7 to 8 mm out; SPEC p. 6 and photo), corrected in harness17.py, cables not re-routed yet
 
