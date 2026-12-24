@@ -2,7 +2,9 @@
 
 Written by `watch-for` from the live list; don't edit. Each line can be set up again with the command below it. Times are Mountain.
 
-- **W-7** PCBWay cable prices or other reply (PCB-30), until 2027-01-09
-  - `watch-for mail 'PCBWay cable prices or other reply (PCB-30)' --from pcbway.com`
-- **W-8** NextPCB cable prices, flex release or sponsorship reply (PCB-30, PCB-34, PCB-22), until 2027-01-09
-  - `watch-for mail 'NextPCB cable prices, flex release or sponsorship reply (PCB-30, PCB-34, PCB-22)' --from nextpcb.com`
+- **W-28** PCBWay about the BMS order, until 2027-01-22
+  - `watch-for mail 'PCBWay about the BMS order' --from pcbway.com --subject order`
+- **W-29** PCBWay question about a board, until 2027-01-22
+  - `watch-for mail 'PCBWay question about a board' --from pcbway.com --subject question`
+- **W-30** NextPCB about the LED or flex order, until 2027-01-22
+  - `watch-for mail 'NextPCB about the LED or flex order' --from nextpcb.com --subject order`

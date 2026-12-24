@@ -1,4 +1,4 @@
-# Cable assemblies for NextPCB (rev AD, 2026-12-24)
+# Cable assemblies for NextPCB (rev AE, 2026-12-24)
 
 > **The lengths of C06, C09, C13, C14 and C16 are VOID (24 Dec). Don't cut, order or produce to them**, whether from this page, the sheets, `bom.csv`, any quote package or the home-build buy list. See "rev AC" below.
 
@@ -36,15 +36,16 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 | CN301 (remote) | 63.5 | 63.3 |
 | CN500 (AC out) | 78 | 77.6 |
 
-## 2026-12-24 rev AD: pack-end rings for C13 and C14
+## 2026-12-24 rev AE: pack-end rings for C13 and C14
 
-**Choice (main-battery, 24 Dec): two Panduit PN10-56R-D per stud, one 10 AWG wire in each, both barrel-up, tongues stacked, leaving at different angles. No single-barrel ring. Open, waits on main-battery's routes;** C13 and C14 stay blocked. Nothing is ordered.
+**Choice (main-battery, 24 Dec): every 10 AWG wire gets its own ring.** C13: two Panduit PN10-56R-D on the 2151 stud, both barrel-up, at different angles. C14: one PN10-56R-D at shunt node B, and an M5 ring on its own bolt on the negative busbar. **Open, waits on main-battery's routes;** C13 and C14 stay blocked. Nothing is ordered.
 
-**Need:** the inverter's DC input has two contacts per pole, so each pole gets two 10 AWG wires (41 A together) that must share one M8 stud: the 2151 inverter stud for C13, shunt node B for C14.
+**Need:** the inverter's DC input has two contacts per pole, so each pole gets two 10 AWG wires (41 A together). C13 lands on the 2151 inverter stud. C14 lands on the load side of the shunt.
 
 | Way | Numbers | Result |
 |---|---|---|
-| **Two PN10-56R-D, both barrel-up, at different angles** | 2151: 237° and 305°. Node B: C12 at 345°, C14 at 110° and 57° | **Chosen.** Each ring keeps its listed use, one 10 AWG wire. No new part or tool |
+| **Two PN10-56R-D, both barrel-up, at different angles** | 2151: 237° and 315°. Node B: C12 at 345°, C14 at 110° and 57° | **Chosen for C13.** Each ring keeps its listed use, one 10 AWG wire. **Lost for C14:** no bend fits at 57° |
+| **C14: one PN10-56R-D at node B, second wire on its own M5 bolt** | Bolt on an ear of the negative busbar | **Chosen for C14.** Adds one M5 ring, bolt, washer and nut |
 | Two PN10-56R-D back to back, lower one turned over | Same rings, same direction | Lost: main-battery's model fails at both studs |
 | One TE 31808 (8 AWG, M8) for both wires | 20,730 CMA in a 13,100 to 20,800 barrel; bundle about 4.2 to 4.4 mm ⚠️ in a 4.37 mm minimum ID; tool USD 1,553.70 | Lost: 0.3 % area margin, the bundle may not go in, and the tool costs too much for two crimps |
 | One TE 33462 (8 AWG, M8) | Same barrel as 31808; 15.09 wide, 29.67 long | Lost: same barrel problem, and larger |
@@ -54,7 +55,7 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 
 **What the makers say about two rings on one stud**
 - **Blue Sea 2151 ✓:** "Isolated stud design uses standard M8 hardware and permits stacking of terminals" ([product page](https://www.bluesea.com/products/2151)). It gives no count or thickness limit. Maximum torque is 8.47 N·m.
-- **Number of terminals ⚠️:** Blue Sea's FAQ for its [PowerPost 2003](https://www.bluesea.com/products/2003/PowerPost_-_3_8in-16_Stud/FAQ) says "The ABYC recommends no more than 4 terminals per stud." That is another product, and ABYC itself was not read. Each of our studs has 3: on the 2151, C13's two and C02's LOAD+; on node B, C12's and C14's two.
+- **Number of terminals ⚠️:** Blue Sea's FAQ for its [PowerPost 2003](https://www.bluesea.com/products/2003/PowerPost_-_3_8in-16_Stud/FAQ) says "The ABYC recommends no more than 4 terminals per stud." That is another product, and ABYC itself was not read. The 2151 inverter stud has 3 (C13's two and C02's LOAD+), node B has 2 (C12 and C14's first), the M5 bolt has 1.
 - **Panduit: nothing found, for or against.** Checked: drawing A41186 rev 14; keyword searches of the [termination catalogue](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2435/Catalog%20Termination.pdf) (124 pages) and the [Pan-Term selection guide](https://www.panduit.com/content/dam/panduit/en/products/media/3/73/673/9673/111089673.pdf); two web searches.
 
 **Dimensions (mm)**
@@ -68,31 +69,50 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 | 2151 stud tip above the tab's underside; body top | 44.5; 11.0 | ✓ [Blue Sea drawing](https://d2pyqm2yd3fw2i.cloudfront.net/files/resources/dimensioned_drawing/5191.jpg). Usable thread length isn't given |
 | Stud above the fuse | 17.2 | with a 16.3 fuse ⚠️ (reseller drawings) |
 | Thread left past the nut, 2151 | about 6.3 | 17.2 less two tongues (2.04), C02's ring (0.8, Panduit A41543), washer (1.6), nut (6.5). main-battery agrees, subject to the fuse height ⚠️ |
-| Thread left past the nut, node B | about 6.6 | main-battery, M8 × 25 bolt; not rechecked here |
+| Thread left past the nut, node B | about 7.6 | main-battery's 6.6 with three rings (M8 × 25 bolt; not rechecked here), plus the 1.02 tongue that left |
 
-**Angles (main-battery, 24 Dec):** the sleeve OD and where the sleeve starts have no source, so it allows for sleeves up to 9.5 mm OD starting 9.5 mm from the hole centre. That needs about 60° between two rings; node B has only 53°, so its limit is tighter (open item below).
-- **2151 inverter stud:** 237° and 305°, 2.9 mm between the sleeves. 320° hits the contactor.
-- **Node B:** C12 at 345°, C14's two rings at 110° and 57°. From about 115° the sleeve hits the Tesla shunt's PCB; below about 55° it hits the SB175 housing.
+**Angles and positions (main-battery, 24 Dec; routes not final)**
+- **2151 inverter stud:** C13's two rings at 237° and 315° (was 305°). 320° hits the contactor.
+- **Node B:** C12 at 345° and C14's first ring at 110°. From about 115° the sleeve hits the Tesla shunt's PCB. **57° is withdrawn:** two routing runs failed there, 4.7 and 5.7 mm short of the bend.
+- **C14's second wire:** its own M5 bolt at (−45.5, −66.5) on an ear of the negative busbar, in front of the SB175, on the load side of the shunt like node B. One part at a time, main-battery's 193 mm route clears parts by 1.12 mm (target 1.2) and other wires by 0.58 mm (target 0.6), so it isn't a cut length.
+
+**Ring for the M5 bolt: Panduit PMV6-5R-L proposed, main-battery to confirm.** Its plan names PN10-10R-D, a #10 ring that may not take an M5 bolt.
+
+| (mm) | PN10-10R-D | PMV6-5R-L |
+|---|---|---|
+| Stud size on the drawing | #10 | M5 |
+| Hole | 5.1 ±0.3, so 4.8 at the smallest | 5.3 ±0.3, so 5.0 at the smallest |
+| M5 bolt, largest thread OD (ISO 6g ⚠️ standard not opened) | 4.98: may not fit | 4.98: fits |
+| Tongue width; thickness | 9.7 ±0.3; 1.02 | 9.5 ±0.3; 1.0 |
+| Hole centre to sleeve end; overall length | 22.3 ±1.0; 26.9 ±1.0 | 22.6 ±0.8; 27.1 ±0.8 |
+| Wire; insulation OD | 12 to 10 AWG; 3.05 to 5.72 | 12 to 10 AWG; 5.8 maximum |
+| Strip length | 7.1 +0.8/−0 | 7.9 +0.8/−0 |
+| Tools on both drawings | CT-1550, CT-1551, CT-2500 | same |
+| Insulation | nylon, with a metal grip on the wire's insulation | vinyl, no metal grip: tie the wire close to the ring |
+| [DigiKey Canada](https://www.digikey.ca/en/products/detail/panduit-corp/PMV6-5R-L/4568450), 24 Dec | CAD 1.19, 40 in stock | CAD 2.39, 2,253 in stock |
+
+Sources: Panduit [A41186 rev 14](https://www.panduit.com/PanProductResource/en/PN10-10R-D/PartDrawings.pdf) and [A41187 rev 10A](https://www.panduit.com/PanProductResource/en/PMV6-5R-L/PartDrawings.pdf), one sheet each. Neither gives a sleeve OD. Also possible: PN10-10R-D on a #10-32 bolt, the size it's made for. PN10-14R-D (M6 or 1/4 in) is 13.2 wide on a 12 mm ear.
 
 **Open**
-- **Measure the first PN10-56R-D in hand before cutting any C13 or C14 wire:** sleeve OD, distance from the hole centre to the sleeve start, and barrel height against the tongue.
-  - **Pass for node B:** sleeve OD 9.2 mm or less, with the sleeve starting at least 9.2 mm from the hole centre. Otherwise stop and tell main-battery: node B needs another answer.
-  - **How the limit moves:** at 53° apart the two sleeves touch when the OD equals the start distance (OD = 2 × start × tan 26.5°, so 0.997 × start). Starts of 8.7, 9.2, 9.7 and 10.2 mm give limits of 8.7, 9.2, 9.7 and 10.2 mm. ⚠️ That is contact with no gap left, so a ring at the limit only just fits.
-  - **2151 stud:** at 68° apart the limit is 12.4 mm with a 9.2 mm start, so node B decides.
+- **Measure the first PN10-56R-D in hand before cutting any C13 or C14 wire:** sleeve OD, distance from the hole centre to the sleeve start, and barrel height against the tongue. Do the same with the first M5 ring, and try the bolt in its hole.
+  - **The 9.2 mm sleeve limit no longer applies.** It came only from C14's two rings sitting 53° apart at node B. The closest rings are now 125° apart there and 78° apart on the 2151, where sleeves starting 9.2 mm from the hole would touch at 35.3 and 14.9 mm OD.
+  - **What to check instead:** main-battery's model allows for sleeves up to 9.5 mm OD, starting 9.5 mm from the hole centre. If a ring is fatter or its sleeve starts closer in, tell main-battery before cutting.
 - **main-battery still has to prove:** routes at 13.4 mm bend radius, lifting the fuses out, the assembly order.
 
 **Buy list: on hold, waits on routes; no quantity changed.** It covers one wire per pole today:
 
 | Line | Part | On the list | Needed with two wires per pole | To keep today's spares |
 |---|---|---|---|---|
-| 4 | PN10-56R-D ring | 8 | 6 | 10 |
+| 4 | PN10-56R-D ring | 8 | 5 | 9 |
+| new | M5 ring (PMV6-5R-L proposed) | 0 | 1 | not set |
+| new | M5 × 16 hex bolt, washer, nut | 0 | 1 each | not set |
 | 7 | 1327 red housing | 2 | 2 | 3 |
 | 8 | 1327G6 black housing | 2 | 2 | 3 |
 | 9 | 261G2-LPBK contact | 5 | 4 | 7 |
 | 18 | Red 10 AWG | 4 ft | about 3.5 ft ⚠️ | 5 ft |
-| 19 | Black 10 AWG | 2 ft | about 1.9 ft ⚠️ | 3 ft |
+| 19 | Black 10 AWG | 2 ft | about 2.3 ft ⚠️ | 3 ft |
 
-So the list already covers the bare count, but with fewer spares, and the black wire has only about 30 mm over. The wire figures use the void lengths, so redo them with the new ones. Keeping today's spares adds about CAD 21 at the list's prices.
+The M5 bolt, washer and nut aren't in `docs/hardware-bom.md` either (24 Dec); main-battery owns that file. For the other lines, the list covers the bare count with fewer spares, **except the black wire, which is probably about 0.3 ft short**: C14's second wire has a 193 mm route against 86.1 for the first. The wire figures use the void lengths and that unfinished route, so redo them with the new ones. Keeping today's spares adds about CAD 20 at the list's prices, plus CAD 2.39 for each M5 ring and the bolt hardware (no price yet).
 
 ### Data behind the single-ring options
 
