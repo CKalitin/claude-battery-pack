@@ -2,10 +2,10 @@
 
 Current task: none active
 Blockers: NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
-Next step: follow LED and flex shipping (PCB-22); recheck the flex when main-battery has cut the new busbar taps in the CAD
+Next step: follow LED and flex shipping (PCB-22)
 
-Last result: 24 Dec: busbar M3 taps should move halfway to the flex pattern (±110.34, ±73.56 mm about T3), not fully: swelling needs the rest (flex/design.md, tap_move.py)
-Idle-ok: waiting on vendors (PCB-22) and main-battery (tap positions)
+Last result: 24 Dec: busbar taps against the flex: about 0.5 mm, Chris says it does not matter; nothing waits for it
+Idle-ok: waiting on vendors (PCB-22)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).

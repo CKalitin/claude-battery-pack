@@ -199,6 +199,8 @@ Sum 291.4 mm, so it passes the 290.7 total by 0.7 mm. **The total alone is not e
 - **No more measurements are coming** (Chris on MB-52, 23 Dec: "stay with the slots ... You have all the information you need"). So the design below covers 0 to 0.2 mm of loss per cell (caliper zero error, film and clamping together, ⚠️ assumed range).
 
 ### Move the taps halfway (2026-12-24, `tap_move.py`, calculated, not measured)
+**Optional.** Chris, 24 Dec: "it's like half a millimeter, right? It doesn't matter". Done only if the busbar files are exported again anyway; nothing waits for it.
+
 **Recommended to main-battery: busbar M3 taps at ±110.34 and ±73.56 mm about T3** (were ±109.81 and ±73.21; the flex holes are at ±110.86 and ±73.91). No flex change, no added part.
 
 Why not the full move: thin cells pull the taps in, and swelling pushes them out by up to 0.71 mm (T2/T4) and 1.07 mm (T1/T5) at the 2.85 mm rod stop. The full move spends all of that room.
