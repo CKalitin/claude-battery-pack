@@ -6,7 +6,7 @@
 2. History storage: a helper works in its own git worktree, spec will be `fw/spec/history.md`. Review it, merge after thread 1.
 3. Then build the page into `web/dashboard/index.html`; tests `web/test/web_test.py`.
 4. LED map in firmware is the old 309-pixel board; REV C has 596 matrix and 21 slot LEDs.
-5. FW-6: answered in chat, but `issue decided` can't read pasted messages; platform asked to fix it (message 1232). Then: `issue decided FW-6 --quote "alright I love it" --source chat`.
+5. FW-6: decision recorded 2026-12-24 (build it, with his four changes); post results there.
 **Later:** a better drawing of the shunt (Chris).
 **Waits for hardware:** the bench list. Nothing has run on hardware.
 **Rules:** the repo is public; the Tufte book (`~/library/tufte-visual-display/`) stays out of every repo; the reviewer of safety logic is always fresh.
