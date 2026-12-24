@@ -30,7 +30,7 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 80 mm fan centred on the rear pl
 | Under the lid | same | highest internal part: see clearance.txt (under 1 mm) (inside z 337.7) |
 | Fuse lift-out prisms (wiring, structure) | same | clear |
 | Top-down assembly, tool access | `cad/assembly_v17.py` → [assembly-check.txt](assembly-check.txt) | every step's sweep clear; every driver / socket path clear |
-| Service, lid off | same | each MRBF lifts 150 mm after only its own nut, lug and leads; the Z-strap comes out with every other lead in place |
+| Service, lid off | same | each MRBF lifts 150 mm after only its own nut, lug and leads; first move the flexible wires that cross above it to the side (over the 50 A fuse the output positive `w_p3` and the antenna coax; the LOAD+ wire passes beside the 30 A one); the Z-strap comes out with every other lead in place |
 | SCS bend rules | `cad/flats17.py` → [scs_dxf/DFM_report.txt](scs_dxf/DFM_report.txt) | all OK; facet flats 13.67 mm vs 6.59 minimum; lid holes 6.4 mm, slots 6.6 mm from a bend vs 6.0 |
 
 The checks prove geometry only: rigid sweeps, with leads treated as flexible. Wires are splines routed by `cad/wire_router.py` (bend radius and clearance in its log); the assembly sweep uses their straight-segment approximation.

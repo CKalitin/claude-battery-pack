@@ -216,8 +216,8 @@ for n in ("w_ring_bplus", "w_ring_load", "w_ring_gnd", "w_ring_chassis_bms"):
     part(n, "harnesses", "plastic", f"Insulated ring barrel ({n[7:]})")
 for k in ("AR", "BF", "BR", "RA1", "RA2", "RB"):
     part(f"w_pe_brl_{k}", "harnesses", "plastic", f"Insulated ring barrel (PE {k})")
-part("w_pe_brl_F2", "harnesses", "current", "Ring barrel, uninsulated (PE F2)")
-part("w_pe_brl_F1", "harnesses", "current", "Ring barrel, uninsulated (PE F1, chassis lead)")
+part("w_pe_brl_F2", "harnesses", "plastic", "Insulated ring barrel (PE F2)")
+part("w_pe_brl_F1", "harnesses", "plastic", "Insulated ring barrel (PE F1, chassis lead)")
 part("tie_post_bplus", "harnesses", "plastic", "Cable tie to BMS post (B+ lead)")
 part("tie_shelf", "harnesses", "plastic", "Cable ties through deck 2")
 for n in ("tie_w_a1_ac_in", "tie_w_h1_shunt", "tie_w_h3_cn301", "tie_w_h3_coil", "tie_w_h3_relay_86", "tie_w_h4_btn", "tie_w_h4_led"):
@@ -300,12 +300,12 @@ SA = {
     "ring_pos": "Simple ring: flat ring, tongue and round barrel (outline not from Panduit's drawing)",
     "ring_neg": "Simple ring: flat ring, tongue and round barrel (outline not from Panduit's drawing)",
     "ring_chassis": "Simple ring: flat ring, tongue and round barrel ⚠️",
-    "pe_ring": "Ring OD and tongue envelope; TE 2-34108-2 drawing not read ⚠️",
+    "pe_ring": "Panduit PN18 ring, drawing A41543 rev 15A",
     "lid_pe_ring": "TE 35605 as flat ring and tongue (tongue 1.02 from TE C-35605 rev F); barrel drawn as lid_pe_barrel",
     "pe_ring_F1": "Panduit PN18-8R-C modelled like pe_ring_F2 (drawing A41543 rev 15A)",
     "pe_ring_F2": "Panduit PN18-8R-C modelled at M max 19.3, housing scaled (drawing A41543 rev 15A)",
     "w_ring": "Insulated barrel drawn as a plain cylinder",
-    "w_pe_brl": "Barrel drawn as a plain cylinder; TE drawing not read ⚠️",
+    "w_pe_brl": "Sleeve length from Panduit drawing A41543 rev 15A at its longest; its diameter is scaled from the drawing ⚠️",
     "lid_pe_barrel": "Splice barrel drawn as a plain cylinder",
     "tie_": "Cable tie band around the bundle outline with a block head (2.5 x 1.0)",
     "pem_lid_panel": "PEM FH-M4-12 as a plain stud",
@@ -469,8 +469,7 @@ REAL = {
     "pe_ring": (TIN, "ring terminals: tin-plated copper", True),
     "w_ring": (BLACK, "docs/harnesses.md: adhesive heat shrink over the DC ring barrels; colour not chosen", True),
     "lid_pe_barrel": ("#f2c80f", "docs/harnesses.md: TE 35605, yellow (12-10 AWG)", False),
-    "w_pe_brl_F": (TIN, HW + " S18: uninsulated barrel, tin-plated copper", False),
-    "w_pe_brl": ("#c8102e", "18 AWG insulated ring (TE 2-34108-2 family): PIDG red for 22-18 AWG", True),
+    "w_pe_brl": ("#c8102e", "Panduit PN18 insulated ring, red for 22-18 AWG", True),
     "tie_": (NYLON, HW + " C5: Panduit PLT1M-C natural nylon 6/6", False),
 }
 COLOR_NAMES = {"red": "#c8102e", "black": "#1a1a1a", "white": "#f2f2f2", "orange": "#f28c28", "yellow": "#f2c80f", "blue": "#1f5fbf",

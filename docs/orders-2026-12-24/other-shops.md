@@ -204,12 +204,20 @@ Measure first (README step 9). Then: [Southwire plug-in GFCI adapter, manual res
 - 10 A is the Korad's maximum, so it meets the need with no margin.
 - Cheaper 30 V 10 A supplies exist on Amazon.ca, about CAD 80 to 100 in search results. I cannot open those pages. Lee's Electronic showed a bot check, so I left it.
 
-## Special test tools (not in the totals)
+## Small tools he may already own (for the same issue, not in the totals)
 
-| Tool | Best option found | Status |
-|---|---|---|
-| Powerpole crimper (needed) | iCrimp, Amazon.ca, CAD 34.99 | Price from the harness buy list, not rechecked |
-| Label printer (optional) | Tape and a marker | README names none |
+Prices read on the sellers' pages, 24 Dec 2026.
+
+| Tool | Used for | Best option | CAD |
+|---|---|---|---|
+| Phillips bit PH2, 1/4" hex, 2" | Charger terminals at 1.5 N·m, nylon M4 screws, fan screws | [Milwaukee 48-32-4962CAN, 2-pack](https://www.homedepot.ca/product/milwaukee-tool-shockwave-impact-duty-2-in-phillips-2-alloy-steel-screw-driver-bit-2-pack/1001647939), Home Depot | 6.48 |
+| Paint marker | Stripe across every nut that has been torqued | [Milwaukee Inkzall, white](https://www.homedepot.ca/product/milwaukee-tool-inkzall-paint-marker-in-white/1001099367), Home Depot | 6.48 |
+| Flush cutter | Wires and cable ties | [Titan 12445](https://www.kmstools.com/titan-5-mini-flush-cutter.html), KMS | 7.95 |
+| Flux pen, no-clean | Fitting relay K1101 and the hand soldering | [Chip Quik CQ4LF-B-R](https://www.digikey.ca/en/products/detail/chip-quik-inc/CQ4LF-B-R/15195088), DigiKey | 23.99 |
+| Powerpole crimper | DC output contacts | iCrimp, Amazon.ca (harness's price, not rechecked), or [Powerwerx TRIcrimp](https://www.modernoutpost.com/product/tricrimp-anderson-powerpole-crimping-tool/), Modern Outpost, 74.99 | 34.99 |
+| Hot-air soldering station | Relay K1101 only (an iron can't reach its pads); needed when the BMS board arrives, about 11 Jan | [LRT 858D](https://handyskook.ca/products/lrt-858d-digital-hot-air-rework-station-for-smd-soldering-700w-precise-temperature-air-control), Handyskook; its control at 240 °C is not verified ⚠️. Or [Adafruit 1869](https://www.digikey.ca/en/products/detail/adafruit-industries-llc/1869/7794983), DigiKey, 248.40. Borrowing one is enough | 109.86 |
+
+**Not needed:** a crimper for bare rings (since 24 Dec both front earth rings are insulated, and he has the red insulated-terminal crimper), silicone sealant and a PH3 bit (no step uses them).
 
 Amazon.ca is blocked for the browser tool, so no Amazon price here was read on its page. The 10 A bond tests use the bench supply.
 
@@ -219,7 +227,7 @@ Amazon.ca is blocked for the browser tool, so no Amazon price here was read on i
 
 ## Open doubts
 
-1. **Tool fit:** both drivers are Ø36 mm; the assembly check used Ø23. Run it before buying. The torque wrench's reach is unchecked too.
+1. **Tool fit:** the assembly check uses the real Ø36 handles with a Ø55 hand around them (24 Dec). The torque wrench's reach is still to be confirmed ⚠️.
 2. **SB175 studs, 1/4-20, 7.9 N·m:** 7/16" is the likely nut size, not confirmed.
 3. **Cell nuts:** 4 N·m is an interim figure; docs/torque.md says the maker has published none, and 1.5 was for the old M4 screws.
 4. **Shipping** for the charger, rods, Newark and Bolt Depot shows only at checkout.
