@@ -101,20 +101,19 @@ Sources: Panduit [A41186 rev 14](https://www.panduit.com/PanProductResource/en/P
   - **What to check instead:** main-battery's model allows for sleeves up to 9.5 mm OD, starting 9.5 mm from the hole centre. If a ring is fatter or its sleeve starts closer in, tell main-battery before cutting.
 - **main-battery still has to prove:** routes at 13.4 mm bend radius, lifting the fuses out, the assembly order.
 
-**Buy list: on hold, waits on routes; no quantity changed.** It covers one wire per pole today:
+**Buy list: on hold; quantities updated on 24 Dec for two wires per pole, same spares as before.** The wire lines are estimates: they use the void lengths and C14's unfinished 193 mm second route, so redo them with the new lengths.
 
-| Line | Part | On the list | Needed with two wires per pole | To keep today's spares |
-|---|---|---|---|---|
-| 4 | PN10-56R-D ring | 8 | 5 | 9 |
-| new | M5 ring (PMV6-5R-L proposed) | 0 | 1 | not set |
-| new | M5 × 16 hex bolt, washer, nut | 0 | 1 each | not set |
-| 7 | 1327 red housing | 2 | 2 | 3 |
-| 8 | 1327G6 black housing | 2 | 2 | 3 |
-| 9 | 261G2-LPBK contact | 5 | 4 | 7 |
-| 18 | Red 10 AWG | 4 ft | about 3.5 ft ⚠️ | 5 ft |
-| 19 | Black 10 AWG | 2 ft | about 2.3 ft ⚠️ | 3 ft |
+| Line | Part | Needed | On the list (was) |
+|---|---|---|---|
+| 4 | PN10-56R-D ring | 5 | 9 (8) |
+| 20 | M5 ring, PMV6-5R-L ⚠️ main-battery to confirm | 1 | 3 (0) |
+| 7 | 1327 red housing | 2 | 3 (2) |
+| 8 | 1327G6 black housing | 2 | 3 (2) |
+| 9 | 261G2-LPBK contact | 4 | 7 (5) |
+| 18 | Red 10 AWG | about 3.5 ft ⚠️ | 5 ft (4) |
+| 19 | Black 10 AWG | about 2.3 ft ⚠️ | 3 ft (2) |
 
-The M5 bolt, washer and nut aren't in `docs/hardware-bom.md` either (24 Dec); main-battery owns that file. For the other lines, the list covers the bare count with fewer spares, **except the black wire, which is probably about 0.3 ft short**: C14's second wire has a 193 mm route against 86.1 for the first. The wire figures use the void lengths and that unfinished route, so redo them with the new ones. Keeping today's spares adds about CAD 20 at the list's prices, plus CAD 2.39 for each M5 ring and the bolt hardware (no price yet).
+That adds about CAD 27 at the list's prices. The M5 × 16 bolt, washer and nut aren't in `docs/hardware-bom.md` yet (24 Dec); main-battery owns that file.
 
 ### Data behind the single-ring options
 
