@@ -2,6 +2,9 @@
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
 ## 2026-12-24
+- **Wi-Fi antenna on the top** (chat): "Can we put the Wi Fi nub on the top instead of out of the side put it in a convenient location on the top? I think this would look much nicer"
+  - Planned: same stub, jack, 300 mm cable and nylon washers, on the lid at (x 56, y -47): in line with the wake button (x -120) and the SB175 (x -32), at the same 88 mm pitch. Stub top z 370.9, 20.4 mm below the handle tops. Rear-plate hole goes, its full grid returns.
+  - Fit-tested: nothing within 16 mm of the axis down to 38 mm below the lid (jack and cable bend need about 27 mm). Not in the CAD yet; coax route, lid opening and Wi-Fi signal not checked.
 - **Final review before ordering** (chat): "I need you to do a final design review to ensure that there are no mechanical issues ... Give me a list of the risks. Give me a list of the things that we've already addressed." Two independent Opus reviews, then a report.
 - **One-evening build plan, later** (chat): "a Build plan that will last one night and ensure that you are under the one night. One evening builds time limit. This includes all work, including crimping and everything ... instructions for every single part, every single procedure ... We'll do that later".
 
