@@ -62,6 +62,15 @@ def pring(x, y, z, ang, L=M8_L, r_ring=5.9, hole=4.2, r0=10.7):
     loc = Pos(x, y, z) * Rot(0, 0, ang); a = math.radians(ang)
     cu = cyl_z(0, 0, 0, 0.8, r_ring) + box(0, r0 + 0.2, -2.5, 2.5, 0, 0.8) - cyl_z(0, 0, -1, 2, hole)
     return loc * cu, loc * housing(L, r0, PN_RM), (x + L * math.cos(a), y + L * math.sin(a), z + PN_RM)
+BARE_L, BARE_R, WRAP = 16.8, 2.0, 0.2
+def bare_ring(x, y, z, ang, r_ring=5.95, hole=4.2):
+    """C02's red B+ ring since 24 Dec (harness 1786): TE 34114, M8, no sleeve (170 C). Stiff part 15.8 from the hole centre (calculated from DigiKey's length and width)
+    plus 1.0 ⚠️ until TE's drawing is read; barrel O4 ⚠️. Barrel in with the ring as bare metal; second part: two layers of Kapton round it. Returns (metal, Kapton, barrel mouth)."""
+    loc = Pos(x, y, z) * Rot(0, 0, ang); a = math.radians(ang)
+    cu = cyl_z(0, 0, 0, 0.8, r_ring) + box(0, 8.2, -2.5, 2.5, 0, 0.8) - cyl_z(0, 0, -1, 2, hole)
+    bar = cyl_between((8.0, 0, BARE_R), (BARE_L, 0, BARE_R), BARE_R)
+    tape = cyl_between((8.5, 0, BARE_R), (BARE_L, 0, BARE_R), BARE_R + WRAP) - cyl_between((8.0, 0, BARE_R), (BARE_L + 1, 0, BARE_R), BARE_R) - box(0, 30, -5, 5, -1, 0.0) - cu
+    return loc * (cu + bar), loc * tape, (x + BARE_L * math.cos(a), y + BARE_L * math.sin(a), z + BARE_R)
 def hring(key, k, u, L=M3_L, r_ring=3.2, hole=1.9):
     """PN18 ring on PE bond stud / screw `key` (tower17.bond_axes), k-th from the base (sheet, or the clinch-nut head); tongue along unit u
     (perpendicular to the stud). The housing never sinks into the sheet: on a flat plate the tongue bends up. Returns (bare metal, insulated housing,
@@ -302,7 +311,7 @@ def build(solids=True):
     cu, bar, e_load = pring(*b.ST_INV, zf + 2.04, LOAD_ANG)                  # M8 (5/16 in) ring: Blue Sea 2151 terminal stud is M8
     DIRS["w_h2_load_a"] = ((math.cos(math.radians(LOAD_ANG)), math.sin(math.radians(LOAD_ANG)), 0.0), NY, 3)
     p["ring_pos_load"], p["w_ring_load"] = cu, bar
-    cu, bar, e_bp = pring(*b.ST_MAIN, b.ZF + CU, -90.0)                # M8 ring under the strap-top nut (same node as the foot, clear of the contactor ear)
+    cu, bar, e_bp = bare_ring(*b.ST_MAIN, b.ZF + CU, -90.0)                # M8 ring under the strap-top nut (same node as the foot, clear of the contactor ear)
     p["ring_pos_bplus"], p["w_ring_bplus"] = cu, bar
 
     # ------------------------------------------------ device-end connectors

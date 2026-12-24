@@ -163,6 +163,8 @@ part("plate_front_pem", "fasteners", "fastener", "Front-plate PE stud, PEM FH-M4
 part("panel_inlet_iec_c14", "lid_parts", "plastic", "AC inlet, Schurter 6100-3 (3-144-633) IEC C14", "Mains in to the charger (C15); its PE lug goes to its own ring on the lid's earth stud (C17).")
 part("panel_outlet_nema515", "lid_parts", "plastic", "AC outlet, Qualtek 738W-X2/35 NEMA 5-15R", "120 V out from the inverter (C16): L, N and FG soldered straight onto its lugs.")
 part("panel_pushbutton", "lid_parts", "plastic", "Wake button, E-Switch PV1F240SS", "The only user control: wakes the BMS (C07).")
+part(["panel_outlet_lug_l", "panel_outlet_lug_n", "panel_outlet_lug_g"], "lid_parts", "current", "Outlet solder lug, Qualtek 738W-X2/35", None)
+part("w_a1_ac_rib", "harnesses", "wire", "C15 ribbon part of the mains-in lead", "The two mains wires side by side where they pass the wall lip.")
 part(["panel_outlet_hs_l", "panel_outlet_hs_n"], "lid_parts", "plastic", "Heat-shrink over an outlet solder lug, Qualtek Q2-F3X-1/4", None)
 for n, t in (("out", "outlet earth lead (C17)"), ("in", "inlet earth lead (C17)"), ("chg", "charger earth lead (C15)"), ("ch", "chassis lead to the front stud (C17)")):
     part(f"lid_pe_ring_{n}", "harnesses", "current", f"M4 ring, Panduit PN18-8R-C, on the lid's earth stud: {t}")
@@ -206,7 +208,7 @@ for n, t in PLUGS.items():
 LUGS = {"lug_pos_chg": "M8 ring, Panduit PN10-56R-D, on the 2151 charger stud (C11)", "lug_pos_inv": "M8 ring, Panduit PN10-56R-D, on the 2151 inverter stud (C13)",
         "lug_neg_chg": "Panduit PN10-56R-D straight M8 ring on shunt node B (C12)", "lug_neg_inv": "Panduit PN10-56R-D straight M8 ring on shunt node B (C14, stacked on C12's)",
         "lug_pos_inv_b": "M8 ring, Panduit PN10-56R-D, second wire on the 2151 inverter stud (C13)", "lug_neg_inv_b": "M4 ring, Panduit PN10-8R-L, second wire on the - rail (C14)",
-        "ring_pos_bplus": "M8 ring, Panduit PN18-56R-C, B+ on the Z-strap top stud (C02)", "ring_pos_load": "M8 ring, Panduit PN18-56R-C, LOAD+ on the 2151 inverter stud (C02)",
+        "ring_pos_bplus": "M8 ring, TE 34114, bare, B+ on the Z-strap top stud (C02)", "ring_pos_load": "M8 ring, Panduit PN18-56R-C, LOAD+ on the 2151 inverter stud (C02)",
         "ring_neg_gnd": "M8 ring, Panduit PN18-56R-C, GND on shunt node A (C02)", "ring_chassis_bms": "M3 ring on BMS hole H201 (C03)",
         "pe_ring_F1": "M4 ring, Panduit PN18-8R-C (front stud, chassis lead from the lid; C17)", "pe_ring_F2": "M4 ring, Panduit PN18-8R-C (front stud, body B bond; C17)",
         "pe_ring_RA1": "M3 ring, rear plate -y nut, first (C03; TE drawing unread ⚠️)", "pe_ring_RA2": "M3 ring, rear plate -y nut, second (C17; TE drawing unread ⚠️)",
@@ -214,10 +216,11 @@ LUGS = {"lug_pos_chg": "M8 ring, Panduit PN10-56R-D, on the 2151 charger stud (C
         "pe_ring_BR": "M3 ring, body B rear wall nut (C17; TE drawing unread ⚠️)", "pe_ring_AR": "M3 ring, body A rear wall nut (C17; TE drawing unread ⚠️)"}
 for n, t in LUGS.items():
     part(n, "harnesses", "current", t)
-for n in ("w_ring_bplus", "w_ring_load", "w_ring_gnd", "w_ring_chassis_bms"):
+for n in ("w_ring_load", "w_ring_gnd", "w_ring_chassis_bms"):
     part(n, "harnesses", "plastic", f"Insulated ring barrel ({n[7:]})")
 for k in ("AR", "BF", "BR", "RA1", "RA2", "RB"):
     part(f"w_pe_brl_{k}", "harnesses", "plastic", f"Insulated ring barrel (PE {k})")
+part("w_ring_bplus", "harnesses", "insulator", "Kapton round the bare B+ ring barrel")
 part("w_pe_brl_F2", "harnesses", "plastic", "Insulated ring barrel (PE F2)")
 part("w_pe_brl_F1", "harnesses", "plastic", "Insulated ring barrel (PE F1, chassis lead)")
 part("tie_post_bplus", "harnesses", "plastic", "Cable tie to BMS post (B+ lead)")
@@ -513,7 +516,7 @@ CABLE_INFO = {  # id: (what it does, colour, other parts of the cable (prefixes)
 J = "BMS {j} ({h} header; cable plug Molex {p})"
 RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to part)
     "w_h1_shunt": ("C01", None, J.format(j="J2", h="Mini-Fit Jr 2x4", p="39-01-2080"), "plug_j2", "Tesla shunt module PCB, wires soldered to the board (stripped and tinned ends)", "shunt_pcb"),
-    "w_h2_bplus_a": ("C02", ["2"], "BMS J3 pin 2 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j3", "B+: M8 ring (Panduit PN18-56R-C) on the 5191 strap-top stud, under the Z-strap top nut", "ring_pos_bplus"),
+    "w_h2_bplus_a": ("C02", ["2"], "BMS J3 pin 2 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j3", "B+: M8 ring (TE 34114, bare, barrel wrapped in Kapton) on the 5191 strap-top stud, under the Z-strap top nut", "ring_pos_bplus"),
     "w_h2_load_a": ("C02", ["4"], "BMS J3 pin 4 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j3", "LOAD+: M8 ring (Panduit PN18-56R-C) on the Blue Sea 2151 inverter stud", "ring_pos_load"),
     "w_h2_gnd": ("C02", ["6"], "BMS J3 pin 6 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j3", "GND: M8 ring (Panduit PN18-56R-C) on the shunt node-A nut (pack negative)", "ring_neg_gnd"),
     "w_h2b_chassis": ("C03", None, "BMS plated hole H201 (chassis), M3 ring", "ring_chassis_bms", "Rear plate -y S-M3-0 bond nut, first M3 ring", "pe_ring_RA1"),
