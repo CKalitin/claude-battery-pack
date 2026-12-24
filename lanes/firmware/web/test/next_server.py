@@ -20,11 +20,13 @@ def amps(t,scn):   # t: seconds after the start of the pretend day; history is 0
 class Pack:
     def __init__(p,scn="normal"): p.set(scn)
     def set(p,scn="normal",state=None,fault=None,ctl=True,why=None):
-        p.scn=scn; p.t0=time.time(); p.I=[]; p.C=[]; p.soc=58.0; p.state=state or ("READY" if scn=="open" else "CHARGING" if scn=="charging" else "CLOSED")
-        p.fault=fault; p.st=None; p.ctl=ctl; p.why=why; p.code=None; p.log=[]; p.drop=False; p.dead=False; p.evil=None; p.freeze=None; p.live_extra={}; p.boot=3; p.born=(20,DAY) if scn=="fresh" else None; p.lock=threading.RLock(); p.sim()
+        with p.lock:
+            p.scn=scn; p.t0=time.time(); p.I=[]; p.C=[]; p.soc=58.0; p.state=state or ("READY" if scn=="open" else "CHARGING" if scn=="charging" else "CLOSED")
+            p.fault=fault; p.st=None; p.ctl=ctl; p.why=why; p.code=None; p.log=[]; p.drop=False; p.dead=False; p.evil=None; p.freeze=None; p.live_extra={}; p.boot=3; p.born=(20,DAY) if scn=="fresh" else None; p.sim()
     def now(p): return DAY+time.time()-p.t0            # on the pretend day's clock
     def up(p): return UP0+p.now() if not p.born else p.born[0]+p.now()-p.born[1]
     def restart(p,up=5,state="READY"): p.boot+=1; p.born=(up,p.now()); p.state=state; p.code=None   # uptime and the history in memory start again; a one-time code is gone
+    lock=threading.RLock()                             # one for good: a request that is still running never sees half of a new scenario
     def sim(p):
         with p.lock:
             for t in range(len(p.I),int(p.now())+1):
@@ -41,6 +43,7 @@ class Pack:
         if full: r+=[round(soc*10) if p.scn!="sensors" else NO]+[NO if p.scn=="sensors" and k in(1,3) else round(10*(21+3*a/DAY+.4*k)) for k in range(5)]
         return r
     def rows(p,s):
+      with p.lock:
         p.sim(); full=s>600; n=60 if full else 1; k1=len(p.I)//n; first=0 if not p.born else math.ceil(p.born[1]/n); k0=min(k1,max(first,k1-min(1440 if full else 600,s//n)))
         return round(UP0+k0*n if not p.born else p.born[0]+k0*n-p.born[1]),[p.row(k*n,n,full) for k in range(k0,k1)],n
     def history(p,q):
