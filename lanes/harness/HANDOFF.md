@@ -30,7 +30,7 @@ watch-for mail "NextPCB cable quote (PCB-30)" --from nextpcb.com --subject "quot
 
 ## Waiting for
 - **Chris:** PCB-30; [MB-52](https://projects.ckalitin.com/i/MB-52) continuity test (CN500-1 to DC minus beeps: delete C16's FG wire).
-- **main-battery:** C06, C09, C16 routes; does C02 hold; C13 / C14 routes and ring; AGENTS.md ownership line.
+- **main-battery** (sends to `harness`): C06, C09, C16, C13, C14 routes with datums, pack-end ring, yes or no on C02. Only after a clean full run with the inverter lift and doubled C13 / C14; neither is modelled yet. Take no lengths from its current checks (cells and rear slots only).
 - Then edit `make_sheets.py`, bump REV, run `--budget --quote`, fresh review, final drawings out on his OK.
 
 ## Limits
