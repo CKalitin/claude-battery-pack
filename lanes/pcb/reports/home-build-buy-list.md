@@ -1,10 +1,10 @@
-# Home-build harness buy list (on hold): about CAD 239 of parts, plus about CAD 180 of tools
+# Home-build harness buy list (on hold): about CAD 240 of parts, plus about CAD 180 of tools
 
-24 Dec 2026, from cable sheets rev AE. It covers every cable you build yourself: C03, C10 to C15 and C17, and the outlet joints at the end of the vendor's C16. C05, the relay coil cable, is not here: the vendor makes it, because it has a Mini-Fit plug. Its thin sense wire comes with a bare end that you crimp into C10's push-on. Prices are DigiKey Canada, before tax and shipping. Counts include spares for trial crimps and pull tests.
+24 Dec 2026, from cable sheets rev AG. It covers every cable you build yourself: C03, C10 to C15 and C17, and the outlet joints at the end of the vendor's C16. C05, the relay coil cable, is not here: the vendor makes it, because it has a Mini-Fit plug. Its thin sense wire comes with a bare end that you crimp into C10's push-on. Prices are DigiKey Canada, before tax and shipping. Counts include spares for trial crimps and pull tests.
 
 ## On hold (24 Dec): don't order from this list yet
 
-- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M5 bolt, so it needs a different ring: one Panduit PMV6-5R-L proposed, main-battery to confirm. The M5 × 16 bolt, washer and nut aren't on any list yet. The quantities below now cover two wires per pole, with the same spares as before. Still open: main-battery's yes on the M5 ring (line 20), and the wire on lines 18 and 19, which is an estimate until the new cable lengths are in.
+- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M4 screw in the negative busbar, with a smaller ring (line 20); the screw and washer are on the pack's main parts list. The quantities below now cover two wires per pole, with the same spares as before. Still open: the wire on lines 18 and 19, which is an estimate until the new cable lengths are in.
 - **Don't cut C10, C11 or C12 yet either.** Their lengths wait for the next CAD run.
 
 ## What changed since the 18 December list
@@ -37,11 +37,11 @@
 | 17 | [18 AWG green/yellow silicone, CNC Tech 3135-18](https://www.digikey.ca/en/products/detail/cnc-tech/3135-18-1-0500-011-1-TS/) | C15, C17 | 6 ft | 2.26 | 13.56 |
 | 18 | [10 AWG FEP, CNC Tech 1332-10, red -004](https://www.digikey.ca/en/products/result?keywords=1332-10-1-0100-004-1-TS) | C10, C11, C13 | 5 ft ⚠️ | 6.46 | 32.30 |
 | 19 | [10 AWG FEP, CNC Tech 1332-10, black -001](https://www.digikey.ca/en/products/detail/cnc-tech/1332-10-1-0100-001-1-TS/22492528) | C12, C14 | 3 ft ⚠️ | 6.46 | 19.38 |
-| 20 | [Panduit PMV6-5R-L ring, M5, 12-10 AWG (⚠️ proposed, not confirmed)](https://www.digikey.ca/en/products/detail/panduit-corp/PMV6-5R-L/4568450) | C14, second wire | 3 | 2.39 | 7.17 |
-| | **Parts total** | | | | **about 239** |
+| 20 | [Panduit PN10-8R-L ring, M4, 12-10 AWG (yellow)](https://www.digikey.ca/en/products/result?keywords=PN10-8R-L) | C14, second wire | 3 | 2.89 | 8.67 |
+| | **Parts total** | | | | **about 240** |
 
 - Each part name links to its DigiKey page (lines 14 and 18: a search for the exact part number).
-- Lines 4, 6 and 14 were priced on 20 December and were in stock. The other prices and stock are from 18 December.
+- Lines 4, 6 and 14 were priced on 20 December and were in stock. Line 20 was priced on 24 December. The other prices and stock are from 18 December.
 - Lines 15 to 17 replace the Alpha wire numbers on the sheets: same gauge, 600 V.
 - Cable ties and labels are not on this list.
 - ⚠️ Lines 15 to 19 are cut to length by DigiKey, which may add a spooling fee per wire; I have not checked it.
@@ -64,5 +64,6 @@ You already have the red, blue and yellow insulated-terminal crimper. It fits li
 - **Measure the 10 AWG wire when it arrives.** It must be 3.05 to 4.45 mm over the insulation; the listing says 3.68.
 - **C10's push-on holds two wires:** C10 and C05's thin sense wire. ⚠️ Panduit doesn't list that pair, so crimp 2 samples first and pull each wire on its own: the 10 AWG must hold 356 N and the thin one 36 N. Build C10 only if both hold. Then shrink 20 mm of the 3/8 heat shrink (line 13) over both wires behind the push-on, so the thin wire isn't bent at the crimp.
 - **C10 and C12 ferrules:** test-fit one in the charger's output block. If it doesn't fit, use bare 10 AWG, stripped 12 to 13 mm, not tinned.
+- **C14's small ring (line 20):** before cutting the wire, try the M4 screw in the first ring, then measure the sleeve's diameter and how far it starts from the hole centre.
 - **C13 and C14:** check the plugs against the inverter's own connector.
 - **First charge:** after 30 minutes at 20 A, switch off, then check the two relay push-ons for heat. Panduit gives no current rating, but 20 A is normal for this size on 10 AWG wire.
