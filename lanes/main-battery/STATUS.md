@@ -1,4 +1,4 @@
-Current task: full CAD check in its last stage, assembly (~/renders/full_run.log.c); an opus reviewer measures the worst gaps (docs/reviews/worst-gaps-2026-12-24.md)
+Current task: corrected ring model and lift-out exemption being checked in a copy (~/.cache/ringfix, logs ~/renders/ringfix.*), then the same edits go into cad/; SendCutSend price from the new DXFs
 Blockers: none
-Next step: when the check ends: cad/harness17.py bare_ring() barrel starts at 11.1 mm from the stud, not 8.0 (TE catalogue 65505 p. 13, dimension C min), export, interference and assembly again; then DXFs and the live SendCutSend price
-Last result: 16:42: check found one clash, nut_strap_top / ring_pos_bplus 2.6 mm3: only my model, the real ring's barrel clears the washer by 2.2 mm at least; worst-case gaps PASS (my run). Fan-on-coil dropped. DigiKey cart 61 lines, CAD 978.17
+Next step: if the copy is clean: apply both edits in cad/, commit outputs, paths and ties, confirm lid lengths and C02 route to harness, live SendCutSend price, lift MB-31, tell ops
+Last result: 16:58: independent gap measurement: every gap with a floor passes (docs/reviews/worst-gaps-2026-12-24.md), smallest margin 2.4 mm against 2 across the main fuse. Full check: 1 model clash (ring) and 1 missing exemption (two lid earth leads), assembly PASS
