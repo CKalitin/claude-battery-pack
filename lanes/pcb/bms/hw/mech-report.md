@@ -20,7 +20,7 @@ Mounting holes (M3, 3.2 mm; H201 plated = CHASSIS ring lug, copper-free r 4.5; t
 | J208 | LID BUTTON | 0039300020 | -105.0...-82.66 | 4.25...10.75 | -x |
 | J601 | J10: USB-C receptacle, USB 2.0, top mount, +y edge | USB4105-GF-A | -0.37...10.37 | 35.97...45.0 | +y |
 
-THT tail rectangles (all plated holes and pegs of each part, pack x/y; tails <= 2.76 mm below the board):
+THT tail rectangles (all plated holes and pegs of each part, pack x/y; tails <= 2.76 mm below the board as delivered, cut to <= 0.7 mm by hand since 2026-12-24, see fab-notes.md):
 
 | Ref | x | y |
 |---|---|---|

@@ -55,6 +55,15 @@ Earlier: Board `bms.kicad_pcb` md5 38a4150200f851b8edc59ca34a09aced (2026-12-01:
 - F201/F202: solder the Keystone 3517 clips, 2 clips per fuse (4 pcs for the 2 designators; the CPL gives one centroid per fuse, the clip pair sits on its two pads), end stops outward. The 5×20 glass fuses are not part of this assembly; we fit them ourselves.
 - No substitutes.
 
+## Hand-soldering at home: cut every tail to 0.7 mm (2026-12-24, agreed with main-battery)
+Do this after J202-J208 and the F201/F202 clips are soldered, and **before the board goes on its posts** (it can't be reached afterwards).
+1. Cut every conducting tail on the underside, R911's two wires included (PCBWay solders R911; its cut length isn't specified).
+2. Touch each cut joint again with the iron, so the cut doesn't leave a cracked joint.
+3. Check with a gauge: **0.7 mm maximum below the board, solder cone included**, on every pin.
+- Why: the inverter goes up 3.0 mm on spacers, so its earthed cover is 8.0 mm under the board. 0.7 mm leaves 7.3 mm against the 7 mm copper-to-chassis rule. Uncut tails (Mini-Fit 2.0 nominal, 2.76 worst; 3517 clips 2.0) would leave 5.2 mm.
+- The Mini-Fit pegs are nylon and stay. J601's stakes (0.95 mm) don't come through the 1.6 mm board. No parts on the underside.
+- No change to the PCBWay order. ⚠️ Not yet tried on a real board; the spacers aren't modelled yet, so main-battery may still change the height.
+
 ## Before ordering
 - DRC (refilled, all severities, parity) 0 errors, 0 unconnected, 0 parity, **3 known warnings (lib_footprint_mismatch on J203, J206 and U501; U501 from its local via-mask edit)**: J203 and J206 Mini-Fit 5569-06A2 footprints differ from KiCad's current library copy (board copy kept on purpose; present before the 2026-12-03 changes). `gen/release_check.py bms` passes (BOM/CPL/xlsx, CPL vs board, DNP and paste, Gerber mask webs and copper gaps, hole to copper, the claims below); ERC 0 errors, 1 pin_to_pin warning (U401.38); netlist diff against e08fe8f2: only the X2 and REG1 edits.
 - **Not bounded or bench-only:** design/bench-checks.md (interlock first; OTP is mandatory before the coil can close; IMD calibration).
