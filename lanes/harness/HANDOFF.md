@@ -22,7 +22,7 @@ Mail watches: `WAITING.md`, sponsorship mail included.
 - **Fine for quoting:** C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
 - **C13, C14 blocked** (routes not proven): two 10 AWG wires per pole, a ring each. C13: two PN10-56R-D on the 2151. C14: one at node B, one PN10-8R-L on its own M4 screw in the negative busbar. Measure the first rings and try the screw before cutting.
 - **Don't cut yet:** C10 to C12. Buy list goes in main-battery's MB-28 cart.
-- **Next rev also:** C17 front-body lead 110 to 120; vendor keeps C09's fan.
+- **Next rev:** every waiting change is in `next-revision.md`. Vendor keeps C09's fan.
 - **Never write distributor stock counts here** (DigiKey API terms, public repo); prices are fine.
 - **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
 
