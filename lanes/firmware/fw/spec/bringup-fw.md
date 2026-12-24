@@ -93,3 +93,12 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 ## Open
 - ⚠️ 0.5 V rise threshold and the 2 s window: pcb's numbers; confirm on the first board at step 8.
 - ⚠️ 0x7695 on the -04: pcb believes every BQ76952 variant reads it (not re-read in the TRM). On a mismatch the console prints the value and refuses.
+
+## To do before the boards arrive (about 11 Jan 2027; pcb's review of the bring-up, 2026-12-24; after the safety hunt)
+1. `mkbuild.sh`: a pack build that takes `BMS_CORE_BENCH`, `BMS_K1101_FITTED`, `BMS_LOADP_BLEED`, `BMS_SHUNT_SIGN` and the two passwords from a private file outside the repo, and prints the settings at boot (for the passwords only "set" or "placeholder"). Bring-up steps 21a to 23 wait for it.
+2. `mkbuild.sh`: `bu` without the OTP writer, and a separate `otp` build for steps 8 to 9 (one power-up). Today `bu` always contains the writer.
+3. Simulator check after OTP: COV is then 3643 mV and cells 2 to 4 rise to about 4.18 V. If COV trips (about 250 ms) before balancing stops, the alarm is not cleared, because `cov_usable` is false: ALERT stays low and every gated command is refused. From reading the code; no test yet. Clear the alarm whenever COV was clear before the check and is clear again after it; it still doesn't count as proof of the simulator.
+4. A test build that hangs the safety loop on command, to scope a forced watchdog reset (bench 9). None exists.
+5. LOAD+ after each gate pulse: neither the serial log nor `/status` shows it. Collect the up to 8 values in the core tick and print them after the gate has ended.
+6. Insulation monitor: read the ADC in the pack build, store `imd_r0`, raise the alarm (bring-up step 25, blocked until then). pcb's nominal ratio 0.3125, band 0.02.
+
