@@ -89,9 +89,9 @@ F2_U_OLD = (0, 0.26, -0.966)
 # PE bond rings (tower17 BOND_*): stud -> [(part, barrel part, tongue direction, L, barrel r)] from the sheet outward
 # All eight are Panduit PN18 insulated rings, one crimper for all (24 Dec 2026): M3 PN18-6R-C (W 6.4, hole 3.8), front stud PN18-8R-C (W 7.9, hole 4.3).
 # Until then the M3 rings were 10-11 mm stubs from an unread TE part, and the front pair was the bare P18-8R-C (a CAD 125 tool for two crimps).
-# RA1 points toward the middle (+y): toward -y the lead would have to turn inside the top body tab.
+# RA1 points straight at the -y side wall (24 Dec): its 18.5 mm insulated sleeve pointing at the middle (+y) reached 10 mm into the fan's way down with deck 2 (assembly_v17 step 9).
 BOND_R = {"F": [("pe_ring_F1", "w_pe_brl_F1", (0, -1, 0), M4_L), ("pe_ring_F2", "w_pe_brl_F2", F2_U, M4_L)],
-          "RA": [("pe_ring_RA1", "w_pe_brl_RA1", (0, 1, 0), M3_L), ("pe_ring_RA2", "w_pe_brl_RA2", (0, 0, -1), M3_L)],
+          "RA": [("pe_ring_RA1", "w_pe_brl_RA1", (0, -1, 0), M3_L), ("pe_ring_RA2", "w_pe_brl_RA2", (0, 0, -1), M3_L)],
           "RB": [("pe_ring_RB", "w_pe_brl_RB", (0, 0, -1), M3_L)],
           "BF": [("pe_ring_BF", "w_pe_brl_BF", (S2, 0, -S2), M3_L)],
           "BR": [("pe_ring_BR", "w_pe_brl_BR", (-S2, 0, -S2), M3_L)],
@@ -139,33 +139,48 @@ def rdp(pts, tol):
     return [tuple(map(float, p[k])) for k in [0] + go(0, len(p) - 1) + [len(p) - 1]]
 
 def spline_tube(pts, r):
-    """Smooth cable: a circle swept along one interpolated spline (control point every ~4 mm of the routed path).
-    The swept volume must match r, length within 3 % (OCC pipe sweeps can fold); otherwise the next spacing is tried."""
-    from build123d import Spline, Circle, Compound, Vector, Plane, sweep
-    p = np.array(pts); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
-    t0 = (Vector(*pts[1]) - Vector(*pts[0])).normalized()
-    for st, fr, tol in [(st, fr, tol) for tol in (0.03, 0.08) for st in (4.0, 4.5, 3.5, 5.0, 6.0, 3.0, 2.5, 7.0, 9.0) for fr in (False, True)]:
-            N = max(4, int(round(s[-1] / st)) + 1)
-            q = [Vector(*[float(np.interp(t_, s, p[:, i])) for i in range(3)]) for t_ in np.linspace(0, s[-1], N)]
-            path = Spline(*q)
-            try:
-                so = sweep(Plane(origin=q[0], z_dir=t0) * Circle(r), path=path, is_frenet=fr)
-            except Exception:
-                continue
-            if so.is_valid and abs(so.volume / (math.pi * r * r * path.length) - 1) < tol:
-                return so
-    if s[-1] > 60.0:                                       # a long lead with several turns folds in one sweep: sweep it in ~40 mm pieces, end to end (24 Dec, w_p1b)
-        n = int(math.ceil(s[-1] / 40.0)); ks = [int(np.searchsorted(s, s[-1] * i / n)) for i in range(n)] + [len(pts) - 1]
-        return Compound([x for i, j in zip(ks, ks[1:]) for x in spline_tube(pts[i:j + 1], r).solids()])
-    print("spline_tube: fallback to short cylinders", len(pts))
-    return tube([tuple(map(float, x)) for x in pts], r)
+    """Smooth cable: one surface lofted through circles set square to the routed path, the seam carried along without twist (24 Dec 2026).
+    Before, OCC swept one circle along a spline: the start circle sat up to 15 deg off square, some cables came out torn (open meshes, 109,000 triangles)
+    and one boolean on them could take minutes. Every loft is checked: valid, closed mesh, volume within 5 %, and no surface point further than 0.25 mm
+    outside the true radius; station spacings are tried until one passes, else the truest is used and named in the log."""
+    from scipy.interpolate import CubicSpline
+    from scipy.spatial import cKDTree
+    import trimesh
+    from build123d import Solid
+    from OCP.BRepOffsetAPI import BRepOffsetAPI_ThruSections
+    from OCP.gp import gp_Ax2, gp_Pnt, gp_Dir, gp_Circ
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeEdge, BRepBuilderAPI_MakeWire
+    p = np.array(pts, float); p = p[np.r_[True, np.linalg.norm(np.diff(p, axis=0), axis=1) > 1e-6]]
+    s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; cs = CubicSpline(s, p); L = s[-1]
+    axis = cKDTree(cs(np.linspace(0, L, max(200, int(L / 0.15))))); best = None
+    for st, ruled in ((3.0, False), (2.0, False), (1.5, False), (4.0, False), (1.0, False), (1.0, True)):
+        u = np.linspace(0, L, max(4, int(round(L / st)) + 1)); c = cs(u); T = cs(u, 1); T /= np.linalg.norm(T, axis=1)[:, None]
+        x = np.cross(T[0], np.eye(3)[np.abs(T[0]).argmin()]); b = BRepOffsetAPI_ThruSections(True, ruled, 1e-4); b.CheckCompatibility(False)
+        for ci, ti in zip(c, T):
+            x = x - (x @ ti) * ti; x /= np.linalg.norm(x)
+            b.AddWire(BRepBuilderAPI_MakeWire(BRepBuilderAPI_MakeEdge(gp_Circ(gp_Ax2(gp_Pnt(*map(float, ci)), gp_Dir(*map(float, ti)), gp_Dir(*map(float, x))), r)).Edge()).Wire())
+        try:
+            b.Build(); so = Solid(b.Shape())
+            if not so.is_valid: continue
+            v, f = so.tessellate(0.05, 0.2)
+        except Exception:
+            continue
+        m = trimesh.Trimesh([[q.X, q.Y, q.Z] for q in v], f); m.merge_vertices()
+        out = float(axis.query(m.vertices)[0].max()) - r; dv = abs(m.volume / (math.pi * r * r * L) - 0.988)          # 0.988: the facets' share of a true circle
+        if not m.is_watertight: continue
+        if best is None or out + 10 * dv < best[0]: best = (out + 10 * dv, so, out, dv)
+        if out < 0.25 and dv < 0.05: return so
+    if best is None:
+        raise RuntimeError(f"spline_tube: no valid cable for the path from {pts[0]} to {pts[-1]}")
+    print(f"spline_tube: cable from {[round(float(q)) for q in pts[0]]}, r {r}: drawn up to {best[2]:.2f} mm too thick, volume {100 * best[3]:.0f} % off")
+    return best[1]
 
 # exit directions: (from the start terminal, from the end terminal), both pointing away from the terminal; straight lead [mm]
 PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
 R2 = math.sqrt(0.5)
 DIRS = {"w_p1a": (PZ, PY, 11), "w_p1b": (PY, PZ, 4), "w_p2": (PZ, PZ, 11), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_p3b": (NX, PZ, 4), "w_p4b": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
         "w_h2_bplus_a": (NY, NY, 4), "w_h2_load_a": (PX, NY, 3),
-        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (PY, NX, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PY, 5), "w_h3_relay_85": (PY, PY, 5),
+        "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (NY, NX, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PY, 5), "w_h3_relay_85": (PY, PY, 5),
         "w_h5_acsense_a": (PY, PY, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
         "w_h6_fan": ((0.6, 0.0, 0.8), PZ, 3), "w_h7_coax": (NX, PX, 3), "w_a1_ac_in": (PX, PY, 3), "w_a1_pe": (PX, NY, 3), "w_a2_ac_out": (PZ, NZ, 5),
         "w_a2_l": (PZ, NZ, 2), "w_a2_n": (PZ, NZ, 2), "w_a2_fg": (PZ, NZ, 2),
@@ -355,9 +370,9 @@ def build(solids=True):
     hx, hy = t.BMS_HOLE_XY[0]
     cu, bar, e_ch = pring(hx, hy, t.Z_BMST, 180.0, M3_L, 3.2, 1.9, 6.6)                  # M3 ring on the plated hole H201 (chassis); tongue toward -x
     p["ring_chassis_bms"], p["w_ring_chassis_bms"] = cu, bar                                       # (was -y until 2026-12-04: that end needed a hairpin, 1.8 x OD)
-    # Dressed route (24 Dec): out of the RA1 ring toward +y, one turn (R 6 = 3.5 x OD 1.7), straight into the H201 ring along +x.
+    # Dressed route (24 Dec): out of the RA1 ring toward the -y wall, back round toward the middle and into the H201 ring along +x; R 6.0 = 3.5 x OD, 2.5 mm to every part.
     DRESSED.add("w_h2b_chassis")
-    a = fillet([e_rc, (e_rc[0], -20.0, e_rc[2]), (-150.0, e_ch[1], e_ch[2]), e_ch], 6.0)
+    a = spl([e_rc, (e_rc[0], e_rc[1] - 2.0, e_rc[2]), (-156.1, -76.8, 325.0), (-140.6, -63.0, 327.4), (-130.4, -30.5, 326.1), (e_ch[0] - 4.0, e_ch[1], e_ch[2]), e_ch], 140)
     rec("H2b", "BMS plated hole H201 (M3 ring) -> chassis ring (rear plate -y PE stud)", wire("w_h2b_chassis", a, rb(1, "22")))
 
     # ------------------------------------------------ H3 outputs: GV14 flying leads -> J4; relay coil + AC sense -> J6; CN301 -> J7
@@ -403,7 +418,7 @@ def build(solids=True):
     if solids:
         from build123d import Compound
         p["w_a1_ac_rib"] = Compound([spline_tube(fillet([(t.CHG_X1 + 29.1, yc + 22.9, zc + dz_), (t.CHG_X1 + 29.1, ry, zc + dz_), (rx, ry, zc + dz_)], 7.8), 1.45) for dz_ in (-2.95, 0.0, 2.95)])
-    pts = fillet([(rx + 0.1, ry - 0.6, zc), (138.0, ry - 0.6, zc)] + [q for q in A1_FROZEN if q[2] > 280.0][:1], 13.2)[:-1] + [q for q in A1_FROZEN if q[2] > 280.0]
+    pts = fillet([(rx + 0.1, ry - 0.6, zc), (138.0, ry - 0.6, zc)] + [q for q in A1_FROZEN if q[2] > 280.0][:2], 13.2)[:-1] + [q for q in A1_FROZEN if q[2] > 280.0][1:]          # the joint is rounded too (24 Dec: a 12 deg corner there tore the swept cable's mesh)
     rec("A1", "charger C13 -> lid C14 inlet (L / N / PE; PE leaves the bundle by the inlet for the lid splice ring)", wire("w_a1_ac_in", pts, 3.3) + 41.0, lid=True, note="41 mm of it side by side past the post")
     # A2 (MB-47, 19 Dec): C16's L / N / FG are SOLDERED straight onto the Qualtek 738W-X2/35 lugs (no WAGO, no splice, no tails; Chris: "Delete the
     # fucking part"). The 3-wire bundle leaves CN500 upward, turns out under the inverter cover's edge (+x), runs over A1 at z 293.5 (A1 >= 2.5 below) and turns up under the outlet centre (x 148.5, y 57.5);
