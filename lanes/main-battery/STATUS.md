@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: MB-52 final review: build review back (B1 inverter has no base: mount redesign; M1 inverter DC 2x2 PP45, only 1 pair mated); fab review running
-Blockers: none
-Next step: fab review; then redesign inverter mount (spacers, screws from above into hand-tapped deck 2) and C13/C14 doubled; full run; post to MB-52
+Current task: MB-52 redesign after two final reviews (both NOT RELEASABLE): inverter mount, C13/C14 doubled, cell thickness 36.35 (EVE rev E) vs 36.7, Mylar cap holes, G10 floor slots
+Blockers: Chris: cell stack measurement and inverter continuity checks (MB-52); SCS, MB-44 and MB-48 on hold
+Next step: verify fab findings M1-M3, model the fixes with slots for the stack spread, full run, new cart; reports in out/review_final (not committed)
 
 Last result: SCS cart rebuilt, 21 v17 lines $1,835.90 live (MB-31)
 
