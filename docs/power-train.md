@@ -419,7 +419,16 @@ One hour of the fastest repeats a 140 A budget allows, after a full 140 A discha
 
 The peaks don't climb from one burst to the next, so the budget's refill rate is right at 140 A; the first peak decides.
 
-**A 140 A reference doesn't meet the rule at 40 °C.** One burst needs about 107 A without airflow or 124 A with it; repeated bursts and bad joints need less. Size it from the temperature run's measurements.
+**With a 140 A reference, a full 300 A, 30 s burst doesn't meet the rule at 40 °C.** A lower reference isn't the way out (firmware, 24 Dec): with 107 A against a 140 A cap, a steady 140 A would use up the budget in about 5 min, so 107 A would become the continuous limit. **Better: one constant, reference = cap, and a smaller burst.** Largest burst straight after a full 140 A discharge that stays at 100 °C (`burst_size.py`, calculated, nominal joints):
+
+| Room | Air | 30 s burst up to | 300 A for up to |
+|---|---|---|---|
+| 25 °C | fan | 339 A (the main fuse and MB-21 end it at 300 A) | 44 s (MB-21: 30 s) |
+| 25 °C | no airflow | 290 A | 26 s |
+| 40 °C | fan | 271 A | 20 s |
+| 40 °C | no airflow | **207 A** | **8 s** |
+
+From rest, 300 A for 30 s passes everywhere (72 °C at most). 300 A for 30 s is Chris's choice (MB-21), so a change goes to Chris, with the temperature run's numbers.
 
 ### One limit that holds without airflow (24 Dec 2026, asked by ops)
 
