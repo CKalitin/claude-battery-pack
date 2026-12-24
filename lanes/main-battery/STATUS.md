@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: routing after correcting the earth and C02 rings to the maker's length (they were drawn 9 mm short; no cut part changes)
+Current task: full check of the finished model (--alone), first round, after the ring and wire correction
 Blockers: none for Chris tonight. Do NOT pay any cart yet (MB-28, MB-30, MB-31, MB-32 are on hold until the clean check)
-Next step: export and routing (one heavy slot), full --alone check round, commit, last reviewers, lift the holds, Blender set last
+Next step: fix what the check finds, repeat until clean, commit; then the wire table to harness, last reviewer, order posts, Blender set
 
-Last result: 02:24, second-round reviews all in: cut parts releasable; build, order and safety points applied to the text
+Last result: 02:32, all leads routed with real ring and wire sizes; tool paths, fuse lift-outs and earth bends pass
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

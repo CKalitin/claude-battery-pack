@@ -146,7 +146,7 @@ Lengths from `cad/harness17_paths.json` (route of the modelled centre line); ord
 | A3 | `w_a3_pe_out` | outlet G lug (soldered together with C16 FG) → lid splice ring `lid_pe_ring` | down under the inlet–outlet pocket, up at x 169 into the barrel | 67 | **90** |
 | A1 | `w_a1_pe` | tail of A1's own PE conductor (C15): leaves the A1 bundle by the inlet (146.6, 30.1, 306) → lid splice ring `lid_pe_ring` | A1 carries it from the charger C13 all the way into the lid (MB-47: the separate in-pack breakout is gone) | 47 | **70** past the bundle |
 | A3 | `w_a3_pe_ch` | **chassis lead, the only lid-to-body earth lead** (MB-47): lid splice ring `lid_pe_ring` → front-plate FH-M4-12 stud, first ring `pe_ring_F1` (M4 ring) = **Panduit PN18-8R-C**, insulated (drawing A41543 rev 15A), tongue −y | tied to A1 (tie `w_a3_pe_ch`, 10 mm of contact) and leaves the pack with it; its cut carries A1's 150 mm lid loop **plus 20**, so PE is never the first lead to go taut when the lid comes off | 120 + 150 + 20 | **310** |
-| H2b | `w_h2b_chassis` | BMS H201 (M3 ring, tongue toward −x since 2026-12-04, was −y) → rear plate −y S-M3-0 bond nut, first ring `pe_ring_RA1` (M3 ring), tongue toward −y (clear of the fan, review-pebond2) | M3 ring / M3 ring; 22 AWG green/yellow | 93 | **140** (was 130) |
+| H2b | `w_h2b_chassis` | BMS H201 (M3 ring, tongue toward −x since 2026-12-04, was −y) → rear plate −y S-M3-0 bond nut, first ring `pe_ring_RA1` (M3 ring), tongue toward +y since 24 Dec 2026 (was −y) | M3 ring / M3 ring; 22 AWG green/yellow | 54 | **140** (was 130) |
 | A3 | `w_pe_bf` | body B front wall S-M3-0 nut (x 132, z 304), ring `pe_ring_BF` (M3 ring) → front-plate FH-M4-12 stud, second ring `pe_ring_F2` (M4 ring) = **Panduit PN18-8R-C**, insulated (drawing A41543 rev 15A: sleeve ends 17.8 ± 1.5 from the stud), tongue down and **54° (48–60°)** toward −y; dressed route (24 Dec 2026): down along the wall, under the NEMA outlet, toward the middle and up to the ring in one curve, R 9.5 = 3.4 × OD (`bends17.py` fails a PE lead under 3 × OD). Never bend at the sleeve's mouth. **Cut length: harness, from the route after the check round of 24 Dec** ⚠️ (was 110) | M3 ring / M4 ring | 66 | ⚠️ |
 | A3 | `w_pe_la` | body A rear wall S-M3-0 nut (x −120, z 304), ring `pe_ring_AR` (M3 ring) → rear plate −y S-M3-0 nut, second ring `pe_ring_RA2` (M3 ring) | M3 ring / M3 ring | 66 | **120** |
 | A3 | `w_pe_lb` | body B rear wall S-M3-0 nut (x −124, z 304), ring `pe_ring_BR` (M3 ring) → rear plate +y S-M3-0 nut, ring `pe_ring_RB` (M3 ring) | M3 ring / M3 ring | 69 | **120** |
@@ -200,36 +200,42 @@ Chris, 18 Dec: "crimping JSDs and minifits, I'm not going to do that … I'm com
 ## 3b. Spline-routed lengths (D47, 2026-11-30): these replace the model lengths above
 Routes are now true splines (`cad/wire_router.py`: minimum bending energy, straight leads at every connector, ≥ 0.9 mm to parts, mains ≥ 6 mm to copper and LV). Order length = model + 50 mm service slack, rounded up to 10 (lid ends + 150 mm loop as well). ⚠️ The LOAD+ holder moved 14 mm toward +x and the BMS connectors moved (160 × 65 board, final rev A 2026-11-30): lengths below are final for that board. Tie every 50 mm, nibs up, first tie ≤ 25 mm from a connector.
 
-Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = model + 50 mm (+150 mm loop on lid leads), rounded up.
+**Current routes, 24 Dec 2026** (real ring sleeves from Panduit A41543 rev 15A, 18 AWG drawn at 2.8 mm). Each length is the centre line from sleeve or push-on mouth to connector housing or the next mouth; add the ring, the crimp and the slack. **Order lengths are on harness's cable sheets, not here.** Older lengths elsewhere in this document are history.
 
-Regenerated 2026-11-30 for iteration 2 (D48, BMS rev B connectors). Order = model + 50 mm (+150 mm loop on lid leads), rounded up.
+| Cable | ID | Run | Route mm | Note |
+|---|---|---|---|---|
+| C10 | P1a | charger V+ terminal → relay pin 30 (push-on mouth) | 78 |  |
+| C11 | P1b | relay pin 87 (push-on mouth) → 2151 charger stud ring, 240° | 321 |  |
+| C12 | P2 | charger V− terminal → node B ring, 345° | 227 | passes 1.0 mm outside the 18 mm socket on the node B nut |
+| C13 | P3 | inverter red, lower → 2151 inverter stud ring, 147° | 272 |  |
+| C13 | P3b | inverter red, upper → same stud, 203° | 211 |  |
+| C14 | P4 | inverter black, lower → node B ring, 110° | 95 |  |
+| C14 | P4b | inverter black, upper → − rail M4 screw (ring PN10-8R-L), −16° | 218 |  |
+| C01 | H1 | shunt board → J2 | 110 |  |
+| C02 | B+ | Z-strap top nut ring, −90° → J3-2 | 110 | M8 ring: hole centre to sleeve mouth 23.3 mm at most, so 133 from the hole. Unfused, limit 178 mm with the board copper |
+| C02 | LOAD+ | 2151 inverter stud ring, **52°** (was 90°) → J3-4 | 95 | 118 from the hole. Unfused, limit 178 mm: with the 10 mm slack and +5 tolerance the route may be at most 119 mm |
+| C02 | GND | node A ring, 90° → J3-6 | 321 | 344 from the hole. New lane along the −y side, over node B and beside the contactor coil wires (was beside the inverter, no room for 2.8 mm wire there) |
+| C03 | H2b | BMS H201 ring, 180° → rear plate −y nut, ring RA1, tongue toward **+y** (was −y) | 54 | both rings M3, 18.5 mm at most from the hole |
+| C04 | H3 coil | GV14 leads → J4 | 221 | of the GV14's own 380 mm, not cut |
+| C05 | H3 86 | J6 → relay pin 86 | 85 |  |
+| C05 | H3 85 | J6 → relay pin 85 | 112 |  |
+| C05 | H5 | J6-5 → relay pin 30, crimped with C10 | 101 | unfused, limit 172.8 mm crimp to crimp |
+| C06 | H3 CN301 | J7 → inverter CN301 | 123 |  |
+| C07 | H4 button | J8 → lid button | 93 | plus the 150 mm lid loop |
+| C08 | H4 LED | J5 → LED board | 103 |  |
+| C09 | H6 | fan → inverter CN100 | 84 |  |
+|  | H7 | antenna pigtail, bought at 300 mm | 285 |  |
+| C15 | A1 | C13 plug on the charger → lid inlet | 106 | plus the 150 mm lid loop |
+| C16 | A2 | inverter CN500 → outlet lugs | 65 | plus 17 (L), 16 (N) and 25 (FG) at the lugs, plus the 150 mm lid loop |
+| C17 | PE in | inlet earth lug → lid ring | 29 |  |
+| C17 | PE out | outlet G lug → lid ring | 67 |  |
+| C15 | PE A1 | A1's own earth tail → lid ring | 47 | past the bundle |
+| C17 | PE chassis | lid ring → front plate stud, ring F1, −y | 112 | plus the lid loop and 20 mm |
+| C17 | PE BF | body B front nut, 315° → front plate stud, ring F2, **54°** (was 40°) | 66 | M3 ring 18.5, M4 ring 19.3 mm at most from the hole |
+| C17 | PE LA | body A rear nut, 225° → rear plate −y nut, ring RA2, down | 63 | both rings M3 |
+| C17 | PE LB | body B rear nut, 225° → rear plate +y nut, ring RB, down | 63 | both rings M3 |
 
-| ID | Run | Model mm | Order mm |
-|---|---|---|---|
-| P1a | charger TB V+ -> relay pin 30 (horizontal receptacle along +y, MB-48) | 80.7 | **140** ⚠️ re-check after the bend fix |
-| P1b | relay pin 87 -> 2151 charger stud (leaves pin 87, MB-48) | 251.1 | **310** ⚠️ re-check after the bend fix |
-| P2 | charger TB V- -> shunt node B | 167 | **225** |
-| P3 | inverter TB1 (PP45 red) -> 2151 inverter stud | 268 | **335** |
-| P4 | inverter TB1 (PP45 black) -> shunt node B | 160 | **230** |
-| H1 | shunt module PCB (solder) -> J2 | 111 | **170** |
-| H2 | B+: strap-top ring -> J3-2 (5 A fuse on the board) | 113 | **162 −0/+5 mating face to ring-hole centre** (pcb min-length check: route + terminal offsets + 10 slack = 160.6; W3 wire + 35.0 board copper = 174.7 at max ≤ 178) |
-| H2 | LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board) | 71 | **120 −0/+5** (pcb min-length 115.6) |
-| H2 | GND: node-A ring -> J3-6 | 284 | **340** |
-| H2b | BMS plated hole H201 (M3 ring) -> rear −y S-M3-0 bond nut (M3 ring) | see PE bond leads | |
-| H3 | GV14 flying leads (38 cm) -> J4 (GV14 lead 380 mm: not cut) | 221 | **275 of the GV14's own 380 mm** |
-| H3 | J6 -> relay pin 86 | 85 | **140** (route + 50; relay on its side, MB-48) |
-| H3 | J6 -> relay pin 85 | 109 | **170** (pcb's sheet length; relay on its side, MB-48) |
-| H5 | J6-5 -> relay pin 30, crimped with C10 (AC sense; 100 k on the board, behind the 30 A MRBF) | 107 | **150** terminal datum to terminal datum (pcb rev AA, 22 Dec): 22 AWG Alpha 3051, free end crimped by Chris with C10 in the pin-30 DNF10; unfused 131.7 + 5.2 = 136.9 of 178 (W3) |
-| H3 | J7 -> inverter CN301 | 111 | **170** |
-| H4 | lid button -> J8 | 103 + 150 | **310** |
-| H4 | J5 -> LED board header | 103 | **150** (pcb min-length 148.2) |
-| H6 | 80 mm fan -> inverter CN100 (fan's own leads, length unread ⚠️) | 59 | **110** |
-| H7 | ESP32 U.FL -> rear-plate RP-SMA bulkhead | 285 | **300 mm bought pigtail (Linx CSI-RGFB-300-UFFR), not cut** |
-| A1 | charger C13 -> lid C14 inlet | 150 + 150 | **350** |
-| A2 | inverter CN500 -> outlet solder lugs (L, N, FG soldered on, MB-47) | 43 + 17 / 16 / 25 to the lugs + 150 | **270** (unchanged from pcb rev W/X) |
-| A3 | PE leads and bond jumpers | see the PE bond leads table (§3) | |
-
-P1b, P3 and GND run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/ties17.py`).
+P1b and P3 run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/ties17.py`).
 
 ## 4. Findings for the pcb lane (sent 2026-11-27)
 - ✓ **Resolved:** one connector per destination, J1–J9 (Chris approved, 2026-11-27; J9 box-air NTC later cut, pcb B31 30 Nov: J1–J8 on the production board); every branch has its own GND.
