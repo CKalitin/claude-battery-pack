@@ -18,14 +18,14 @@ The cells can't be switched off. About 13 V stands between pack + and pack − w
 
 | From step | Joins pack + | Joins pack − | Cover |
 |---|---|---|---|
-| 11.1 | + pack bar, its flange and M10 bolt | − pack bar, its flange and M8 bolt | Kapton cap on each bolt and flange; Mylar over the module |
+| 11.1 | + pack bar, its raised end and M10 bolt | − pack bar, its raised end and M8 bolt | Kapton cap on each bolt and raised end; Mylar over the module |
 | 11.1 | series bars and cell nuts, at 3 to 10 V in between | the same | Mylar over the module, then deck 1 |
 | 11.1 | flex tail fingers (up to 13 V) | flex tail fingers | Kapton round the end, both faces, until section 12 |
 | 11.7 | nothing new | shunt, − rail, SB175 contact marked −, node B | cardboard over the strip when you are not working on it |
 | 11.10 | main fuse block: M10 nut, base, fuse seat | nothing new | one strip of Kapton over seat and nut, until section 12 |
 | 11.16 | nothing new | inverter − and its case-side electronics | none needed |
 | 11.17 | nothing new | charger − | none needed |
-| 11.19 | nothing new | board ground, and the metal of the antenna jack | Kapton all round the jack |
+| 11.20 | nothing new | board ground, and the metal of the antenna jack | Kapton all round the jack |
 
 Dead until section 12: the main fuse block's top stud, the contactor, the + rail, the SB175 contact marked +, the double fuse block and the B+ ring. The inverter side can still hold charge in its capacitors after a bench test, so step 11.11 measures it. <!-- src: README v17 steps 8, 15 and "Fuses and live parts" -->
 
@@ -74,7 +74,7 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 ![Empty shell from above with everything parked: plates, sleeves, pads, leads](fig/11_gate.png)
 
 ### 11.2 Lower the module into the shell
-*README 1 · 40 min · live: + pack bar and flange against − pack bar and flange, about 13 V, no fuse*
+*README 1 · 40 min · live: + pack bar and raised end against − pack bar and raised end, about 13 V, no fuse*
 
 **Second person:** carries one end for the whole lift. The module is about 22 kg, live, and must come down level. Don't start alone. <!-- src: README v17 step 1 -->
 
@@ -87,8 +87,8 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 
 **Tools:** 2.5 mm hex L-key, torch
 
-1. Cover the whole module top with the two clear covers from section 10 (called the Mylar from here on) and tape them down. The upright flanges stay under it.
-2. Turn the module the right way round: the end with the flex tail goes to the rear. The − flange is then at the rear on the strip side, the + flange at the front. If they are the other way, set the module down again and turn it: the flex couldn't reach the board.
+1. Cover the whole module top with the two clear covers from section 10 (called the Mylar from here on) and tape them down. The raised bar ends stay under it.
+2. Turn the module the right way round: the end with the flex tail goes to the rear. The − raised end is then at the rear on the strip side, the + raised end at the front. If they are the other way, set the module down again and turn it: the flex couldn't reach the board.
 3. Stand the flex tail straight up and tape it to itself so it can't swing. Don't crease it.
 4. Lay the thin green/yellow lead of the rear plate (cable C03) out over the top of the rear plate, away from the opening.
 5. Pass one strap under each end plate. Never lift by the bars or the rods.
@@ -135,7 +135,7 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 ![Rear corner from above: flex tail, two earth loops and C03 taped flat](fig/11_rear_plate.png)
 
 ### 11.4 Deck 1 with the charger
-*README 2 · 35 min · live: every bar on the module while the Mylar is off, then the + and − flanges in the deck window, about 13 V, no fuse*
+*README 2 · 35 min · live: every bar on the module while the Mylar is off, then the + and − raised ends in the deck window, about 13 V, no fuse*
 
 **Second person:** useful, because one can guide the leads while the other lowers.
 
@@ -147,30 +147,30 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 - Deck 1 with charger, C15's plug, C10 (carrying C05), C12, five short and four long nylon posts (from section 9)
 - The shim count found in the dry fit (from section 10)
 
-**Tools:** torque screwdriver, 2.5 mm bit, tape, Mylar sheet
+**Tools:** multimeter, torque screwdriver, 2.5 mm bit, tape, Mylar sheet
 
-1. On the bench, last look at the charger, because nothing reaches it later: rocker on **I** and taped, setting written down as 14.2 V, red lock of the plug slid home. Pull C10 and C12 lightly at the charger. <!-- src: README 0a and 2 -->
+1. On the bench, last look at the charger, because nothing reaches it later: rocker on **I** and taped, setting written down as 14.2 V, red lock of the plug slid home. Red C10 is in the screw marked V+, black C12 in V−; swapped, the charger dies. Prove it on ohms: C10's push-on to the V+ screw under 1 Ω, C12's ring to the V− screw under 1 Ω: readings ____ and ____. Pull both lightly. <!-- src: README 0a and 2 -->
 2. Tape C10 with its yellow push-on, and all of C05 hanging on it, in a loose bundle standing up at the rear corner on the converter side. That is under the cut-away corner of deck 2.
 3. Tape C12's ring end up at the rear, on the strip side of the charger. Wrap the ring in Kapton.
 4. Tape the three bare ends of C15 one by one, then coil the bundle and hold it above the charger.
 5. Check that the shims lie under the four steel standoffs on the module, the same number under each.
-6. Take off the big Mylar sheet. Leave the Kapton caps on both flanges and bolts.
+6. Take off the big Mylar sheet. Leave the Kapton caps on both raised ends and bolts.
 7. Press the earth lead near the front corner on the converter side flat against the wall.
-8. Right way round: charger on the converter side, C15's plug toward the front, the charger's two thick leads toward the rear. Hold deck 1 level. Lower it straight down over the two flanges.
+8. Right way round: charger on the converter side, C15's plug toward the front, the charger's two thick leads toward the rear. Hold deck 1 level. Lower it straight down over the two raised ends.
 9. The flex lies flat in an S on the bars. Deck 1 comes to rest above it. Look from the rear that it isn't pinched.
 10. Deck 1 must sit on all four standoffs without being pushed. Start four M4 x 12, one in each corner, and tighten to **1.2 N·m**. With the 22 mm aluminium standoffs use **1.0 N·m**. <!-- src: README step 2; docs/hardware-bom.md M5b -->
-11. Lay the Mylar over the deck window at once. The two flanges stand in it, bare under their caps.
+11. Lay the Mylar over the deck window at once. The two raised ends stand in it, bare copper under their caps.
 12. Lead C15 forward beside the front long post, on the wall side of it, its three wires one above the other. Bend no tighter than 8 mm. <!-- src: README step 2 --> 
 13. Tie the three wires in two places. The first tie is 36 mm from the front plate's place and 15 mm from the converter-side wall, 61 mm below the wall top. The second is 33 mm and 31 mm, 33 mm below the wall top. Turn the heads up and cut them flush. <!-- src: cad/harness17_ties.json w_a1_ac_in (139.2,70.8,257.0), (142.3,54.3,284.5) -->
 14. Hang the coil over the wall on the converter side, behind the earth screw, and tape it outside. It must not hang where the front plate slides on.
 
-**Check:** a paper strip can't be pushed under any corner of deck 1. The flex slides a little when touched. Meter from the + flange cap (lift one corner of the tape) to any of the four screws: no steady voltage. Close the tape again.
+**Check:** a paper strip can't be pushed under any corner of deck 1. The flex slides a little when touched. Meter from the + raised end cap (lift one corner of the tape) to any of the four screws: no steady voltage. Close the tape again.
 **If it's wrong:** One corner is high: the shims differ, or the flex or a lead is under the deck. Four screws out, lift straight up, look. Bars pushed up or down: go back to the shim count of the dry fit.
 
 ![Deck 1 coming down: where C10 with C05, C12 and C15 are parked](fig/11_deck1.png)
 
 ### 11.5 LED board and diffuser
-*README 3 · 25 min · live: under covers only: + and − flanges, about 13 V*
+*README 3 · 25 min · live: under covers only: + and − raised ends, about 13 V*
 
 **Why:** the board needs the 32 mm gap in front of it, so it goes in before the front plate slides home.
 
@@ -196,7 +196,7 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 ![LED board and diffuser in the gap behind the parked front plate](fig/11_led.png)
 
 ### 11.6 Front plate home, feet on, blocks out
-*README 4 · 35 min · live: under covers only: + and − flanges, about 13 V*
+*README 4 · 35 min · live: under covers only: + and − raised ends, about 13 V*
 
 **Second person:** holds the pack while you slide each block out. One end weighs about 12 kg (estimate ⚠️). <!-- src: README "What holds it" -->
 
@@ -226,9 +226,9 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 You can stop here. Mylar on, cardboard over the top.
 
 ### 11.7 Lower the power bay
-*README 5 · 25 min · live: + flange (under its cap) against − flange and M8 bolt; from the moment the shunt touches the − flange, the shunt, − rail and SB175 contact marked − are pack −*
+*README 5 · 25 min · live: + raised end (under its cap) against − raised end and M8 bolt; from the moment the shunt touches the − raised end, the shunt, − rail and SB175 contact marked − are pack −*
 
-**Why:** the − flange has to be open here, so the + flange must stay covered. A bay edge or a screw across the two would be an unfused short.
+**Why:** the − raised end has to be open here, so the + raised end must stay covered. A bay edge or a screw across the two would be an unfused short.
 
 **Have ready**
 - [D3] ×5 Nylon pan head M4 x 10 (Bolt Depot 21903)
@@ -238,19 +238,19 @@ You can stop here. Mylar on, cardboard over the top.
 
 1. Check on the bench: stripes unbroken on both contactor nuts, Kapton on the contactor's A1 nut, SB175 marked + and −.
 2. Tape the shunt cable C01 up in a loop. It is soldered to the shunt and rides with it. Tape the contactor's cable C04 on top of the contactor.
-3. Fold the Mylar back from the strip side only. The + flange near the front keeps its Kapton cap and a second layer of Mylar.
-4. Take the cap off the − flange and its M8 bolt, near the rear on the strip side.
+3. Fold the Mylar back from the strip side only. The + raised end near the front keeps its Kapton cap and a second layer of Mylar.
+4. Take the cap off the − raised end and its M8 bolt, near the rear on the strip side.
 5. Hold C03 and the rear earth lead against the rear plate.
 6. Right way round: contactor to the front, shunt to the rear, copper up. Hold the bay level. Lower it so that the free hole in the shunt goes over the M8 bolt.
 7. The bay comes to rest on five short nylon posts. Start five nylon screws from above, then finger tight plus a quarter turn. <!-- src: docs/torque.md line 28 -->
 8. Look at the front corner on the strip side: the LED header must stand free in the notch.
 9. Lay cardboard over the copper strip.
 
-**Check:** meter black on the − pack bar flange, red on the SB175 contact marked −: 0.0 V. Red on the contact marked +: no steady voltage. Shunt lies flat on the flange with no gap.
-**If it's wrong:** The shunt stands off the flange: don't pull it down with the nut. Bay up again, count the shims under deck 1. A nylon screw snaps: turn the stub out with a small flat screwdriver. There are 2 spares for this and step 11.11 together.
+**Check:** meter black on the − pack bar raised end, red on the SB175 contact marked −: 0.0 V. Red on the contact marked +: no steady voltage. The raised end of the − bar lies under the shunt, flat, with no gap.
+**If it's wrong:** The shunt stands off the raised end: don't pull it down with the nut. The deck is too high: bay and deck 1 up again, and take the same shim out from under all four standoffs. A nylon screw snaps: turn the stub out with a small flat screwdriver. There are 2 spares for this and step 11.11 together.
 **Stop if:** you see a spark. Lift the bay straight up and find what touched.
 
-![Power bay going down: − bolt open, + flange covered](fig/11_bay.png)
+![Power bay going down: − bolt open, + raised end covered](fig/11_bay.png)
 
 ### 11.8 Two fuses on the double fuse block
 *README 6 · 5 min · live: strip beside you at pack −; the fuse block itself is dead*
@@ -274,7 +274,7 @@ You can stop here. Mylar on, cardboard over the top.
 ![Double fuse block: 50 A beside the SB175, 30 A beside the contactor](fig/11_fuses.png)
 
 ### 11.9 Main − joint and the board's ground ring
-*README 7 · 15 min · live: this joint is pack −; pack + is the covered flange at the front*
+*README 7 · 15 min · live: this joint is pack −; pack + is the covered raised end at the front*
 
 **Why:** all pack current returns through this joint, and the board takes its zero from it.
 
@@ -293,6 +293,8 @@ You can stop here. Mylar on, cardboard over the top.
 6. Tape the rest of C02 along the outside of the strip-side wall. Its plug points forward.
 
 **Check:** the ring can't be turned by finger. Meter on millivolts, one probe on the bolt tip, one on the shunt copper beside the nut: 0 mV.
+Only this one thin black ring is on the bolt.
+**Never here:** C12 or C14. Their current would go round the shunt, and the board could neither see it nor trip on it. <!-- src: pin-check-AH section 4 -->
 **If it's wrong:** The bolt turns with the nut: its serrated head has lost its grip. Hold the thread end with pliers and start again. <!-- src: README "Joint bolts" --> If it still turns, the bay and deck 1 must come off.
 
 ### 11.10 Main fuse block, without its fuse
@@ -307,17 +309,16 @@ You can stop here. Mylar on, cardboard over the top.
 **Tools:** torque wrench, 17 mm deep socket, taped to the tip; multimeter; Kapton
 
 1. Cover the whole copper strip and the contactor with cardboard. From here you work on bare pack +.
-2. Fold the Mylar back at the front and take the cap off the + flange and its M10 bolt. They are 52 mm from the front plate, in the middle of the pack.
+2. Fold the Mylar back at the front and take the cap off the + raised end and its M10 bolt. They are 52 mm from the front plate, in the middle of the pack.
 3. Right way round: the block's small M8 stud points up and lies on the converter side of the M10 bolt.
-4. Lower the block over the bolt, flat on the copper. Turn the nut on by hand.
+4. Lower the block over the bolt. The raised end of the + bar lies under the block's fuse strap, flat, with no gap. Turn the nut on by hand.
 5. Hold the block square and tighten to **8.1 N·m** (72 in-lb) ⚠️, never above 8.47 N·m. The wrench is ±4 %, so 8.1 can't pass the maximum. That maximum is Blue Sea's only published figure, and it is given for the small studs. Paint a stripe. <!-- src: docs/torque.md row 5191 / 2151 mounting; README step 8 -->
 6. Take the wrench away before you do anything else.
-
 7. Meter black on the shunt, red on the M10 nut, then red on the block's top stud. Write both down.
 8. Lay one strip of Kapton over the fuse seat and the M10 nut. It stays until section 12.
 
 **Check:** about 13 V at the M10 nut; 0 V at the top stud, or a small reading that sinks. The strip hides all bare metal but the top stud.
-
+**Only three things ever go on the top stud,** all in section 12: the main fuse, the Z-strap and C02's thin **red** ring. C02's **black** ring there is a fire: it joins pack + to pack − through thin wire, with only the 250 A fuse to limit it. C11 or C13 there goes round the contactor, so the board couldn't switch it off. <!-- src: pin-check-AH section 4 -->
 **If it's wrong:** The top stud reads 13 V: the block bridges its two sides. Take it off and don't use it. The orders hold no spare block.
 
 You can stop here. Cardboard over the whole top.
@@ -369,7 +370,7 @@ You can stop here. Cardboard over the whole top.
 2. Right way round: relay on its side, metal ear flat on deck 2, the four tabs toward the converter side (9 o'clock). Read the pin numbers beside the tabs. Pin **87** is then on top in the middle, **30** below it in the middle, **85** low toward the rear, **86** high toward the front. <!-- src: model tab positions: 30 (-132, z285), 85 (-140.5, z288.7), 86 (-123.5, z298), 87 (-132, z302.7) -->
 3. Bend the red leads C10 and C11 to shape before plugging: C10 comes up in a bow from below; C11 leaves the tab, turns up and back over the relay toward the strip side. No bend tighter than 13 mm radius. <!-- src: R 13.4 modelled = 3 x 4.46 -->
 4. Hold the relay just above its place. Push C10 (yellow push-on with the white sense wire) onto **30**.
-5. Push C05's blue wire, marked 85, onto **85**. Push its red wire, marked 86, onto **86**. <!-- src: C05 sheet -->
+5. Take care with the blue one: all four tabs are the same size, and blue on 30 or 87 destroys the board's relay driver. Push C05's blue wire, marked 85, onto **85**. <!-- src: pin-check-AH section 4 --> Push its red wire, marked 86, onto **86**. <!-- src: C05 sheet -->
 6. Push C11 onto **87** last. Lay its ring end along the strip side, wrapped in Kapton.
 7. Pull each push-on lightly: none moves.
 8. Lay the relay down. The hole in its ear goes over the empty post, 34 mm from the rear plate and 79 mm from the strip-side wall.
@@ -475,11 +476,11 @@ You can stop here. Cardboard over the top.
 4. Lead C12 from the charger up at the rear, past the end of deck 2 to the strip-side wall, forward along that wall, then in to node B. That is the bolt at the front end of the shunt, 85 mm from the rear plate and 26 mm from the strip-side wall.
 5. Put C12's ring on node B, sleeve at half past twelve. **No nut yet:** another ring comes on top.
 
-**Check:** C12 runs in the gap between bay and wall without being squeezed. Pull C11's ring: it doesn't turn.
+**Check:** C12 runs in the gap between bay and wall without being squeezed. Pull C11's ring: it doesn't turn. C11 is on the outer stud of the double fuse block, not on the main fuse block. C12 is on node B, not on the main − joint.
 **If it's wrong:** C11 is too short to reach: it runs on the wrong side of the SB175.
 
 ### 11.18 Inverter leads
-*README 13 · 30 min · live: node B is pack −, and with it the inverter − once step 5 is done; the fuse block is dead*
+*README 13 · 35 min · live: node B is pack −, and with it the inverter − once step 5 is done; the fuse block is dead*
 
 **Why:** the rings are stacked in one order and at fixed hours, so that no sleeve lies on another and none comes near the inverter's case.
 
@@ -498,16 +499,53 @@ You can stop here. Cardboard over the top.
 5. C14's **lower** wire, 170 mm: ring on node B on top of C12's ring, sleeve just past 8 o'clock.
 6. Then washer and nut on node B, **8 N·m** ⚠️, both sleeves held. Paint a stripe. The socket passes 1.0 mm from C12's wire: press the wire toward the wall. <!-- src: docs/torque.md line 19; C12 sheet -->
 7. Now bend the wire from 11.16 back over its screw toward the rear. Plug its black housing into the **upper black** place on the inverter until it clicks.
-8. Tie C11 and C13's lower wire together to the shelf in two places, through the pairs of small holes in deck 2: 119 mm and 156 mm from the rear plate. Heads up, snug, not biting into the wire. <!-- src: harness17_ties.json shelf (-47), (-10) -->
+8. **Third meter reading.** It finds a red and a black plug swapped at the inverter. It can't be taken before those plugs go in, because the fault only exists with both in and all rings on. This is the first moment, and nothing can feed this copper until section 12. Meter on DC volts first, red on the inner stud (50 A), black on node B's nut: below 1 V. Then ohms, same places, for 10 s: reading ____. It may start low and climb while the inverter's capacitors charge. It must not stay at 0 Ω. <!-- src: pin-check-AH section 1 reading 3; 1 V and 10 s are ours -->
+9. Tie C11 and C13's lower wire together to the shelf in two places, through the pairs of small holes in deck 2: 119 mm and 156 mm from the rear plate. Heads up, snug, not biting into the wire. <!-- src: harness17_ties.json shelf (-47), (-10) -->
 
-**Check:** three rings under the 50 A nut, one under the 30 A nut, two under node B's. At least one full thread shows above each nut. Ohms from C13's ring to C14's ring: not a short; it climbs as the inverter's capacitors charge from the meter. Red sits with red and black with black at the inverter. Pull each of the four plugs lightly.
-**If it's wrong:** A ring rode up on another: loosen the nut, lay the sleeves at their hours, tighten again. No thread above the nut: stop, and check that nothing but one fuse and three rings is under it. A steady short, C13 to C14: find it before section 12, because the main fuse would feed it.
-**Stop if:** red and black are swapped at the inverter. That destroys it at the first switch-on.
+**Check:** three rings under the 50 A nut, one under the 30 A nut, two under node B's. At least one full thread shows above each nut. The third reading climbs, or is high from the start. Inner stud: two thick red rings and the thin orange one. Outer stud: one thick red ring. Red sits with red and black with black at the inverter. Pull each of the four plugs lightly.
+**If it's wrong:** A ring rode up on another: loosen the nut, lay the sleeves at their hours, tighten again. No thread above the nut: stop, and check that nothing but one fuse and three rings is under it. The third reading stays at 0 Ω: a red and a black plug are swapped at the inverter, or a red ring is on node B. Follow each wire by hand from its plug to its ring.
+**Stop if:** the third reading is a steady 0 Ω, or a red and a black plug are swapped at the inverter. Switched on like that, the 50 A fuse or the inverter's own fuses blow and the inverter is dead.
 
 ![Copper strip from above: every ring with its clock direction and order](fig/11_rings.png)
 
-### 11.19 Signal plugs J2 to J7
-*README 14 · 40 min · live: C02's black wire is pack −; every B+ and LOAD+ wire is dead*
+### 11.19 Gate: the board's supply cable C02, before its plug J3 goes in
+*README 14 · 15 min · live: shunt, − rail and node B at pack −; main fuse block base at pack + under Kapton; all three C02 rings should be dead or at pack −*
+
+**Why:** C02 has three rings that fit the same studs. Its **black** ring on the main fuse block's top stud is a **fire**: thin wire from pack + to pack − through the board, and only the 250 A fuse limits it. **Red and orange swapped** is a fire risk too: pack + feeds the inverter side through the board, a small resistor and two diodes run beyond their ratings, and no fuse opens. The board can't warn you of either. These readings can. <!-- src: pin-check-AH sections 1 and 4 -->
+
+**Have ready**
+- C02, its black ring on the main − joint (from 11.9), its orange ring on the 50 A stud (from 11.18), its red ring loose in Kapton
+
+**Tools:** multimeter with thin probe tips, torch
+
+Hold the plug with the wires toward you and the latch on top. Then pin 2 is bottom middle, pin 4 top right and pin 6 top left. Seen from the front, where the probe goes in, left and right change places: pin 4 is top left and pin 6 top right. Go by the wire colour as well. Touch each contact from the front of the plug, without forcing the probe in. Volts first, because the ohm range doesn't belong on a live point.
+
+| Check | How | Limit | Reading |
+|---|---|---|---|
+| Main fuse block's top stud | look | bare: no ring on it, no 250 A fuse, no strap | reading ____ |
+| Pin 6, black, volts | DC volts, pin 6 to the nut of the main − joint | 0 V | reading ____ |
+| Pin 4, orange, volts | DC volts, pin 4 to the nut of the main − joint | below 1 V | reading ____ |
+| Pin 2, red, volts | DC volts, pin 2 to the nut of the main − joint | below 1 V | reading ____ |
+| **Black is on pack −** | ohms, pin 6 to the nut of the main − joint | under 1 Ω | reading ____ |
+| **Black is not on the fuse block** | ohms, pin 6 to the main fuse block's top stud | open | reading ____ |
+| **Orange is on the inverter's stud** | ohms, pin 4 to the inner stud (50 A) of the double fuse block | under 1 Ω | reading ____ |
+| **Red is the loose ring** | ohms, pin 2 to the loose ring, through a lifted corner of its Kapton | under 1 Ω | reading ____ |
+| Red to orange | ohms, pin 2 to pin 4 | no steady short | reading ____ |
+| Red to black | ohms, pin 2 to pin 6 | no steady short | reading ____ |
+| Orange to black | ohms, pin 4 to pin 6 | may start low and climb slowly, as the inverter's capacitors charge; no steady short | reading ____ |
+
+<!-- src: sheet C02 rev AH: 2 = B+ red, 4 = LOAD+ orange, 6 = GND black, 1/3/5 empty; pin positions: section 6 plug table (6, 5, 4 over 3, 2, 1); pin-check-AH section 1 reading 1; 1 V limit is ours -->
+
+Any box outside its limit: stop, and don't plug J3 in, now or later, until all eleven boxes are right.
+
+**Check:** eleven boxes filled in, all inside their limits. Close the Kapton on the red ring. From now until section 12 no ring of C02 is moved. If one is, do this gate again.
+**If it's wrong:** Pin 6 isn't on the main − joint: follow the black wire by hand from plug to ring, and move the ring. That nut then needs its **8 N·m** and a new stripe. Pin 4 reads open and pin 2 reads the inner stud: red and orange are swapped on the studs or in the plug. Move the rings if the colours at the studs are wrong. If the colours are right, the plug is wired wrongly, and the cable goes back to the vendor. There is no spare C02. Orange to black stays near 0 Ω: go back to the third reading's faults in 11.18.
+**Stop if:** pin 6 shows any steady voltage. Hands off, and find out where the black ring sits before you touch the plug again.
+
+![C02's plug from the wire side, with pins 2, 4 and 6 and where each ring belongs](fig/11_c02_gate.png)
+
+### 11.20 Signal plugs J2 to J7
+*README 14 · 35 min · live: C02's black wire is pack −; every B+ and LOAD+ wire is dead*
 
 **Why:** all these go in with the Z-strap out and the B+ ring wrapped. The plugs with a B+ pin must never be pushed in or pulled out live. <!-- src: README "Before you plug anything" -->
 
@@ -519,23 +557,13 @@ You can stop here. Cardboard over the top.
 
 Right way round, for every plug: latch side **up**, straight in, level with the board, until it clicks. Then pull lightly. <!-- src: layout-guidelines J202-J208: latch on top --> Read the label on the cable against the marking on the board first. J4, J7 and J8 are the same size, and only the label tells them apart.
 
-The order is J2, J3, J5, J6, J4. J7 went in on the bench, J1 follows after the Z-strap, and J8 comes last of all with the lid. <!-- src: harness agent 24 Dec; README step 14 gives no order -->
+The order is J2, J3, J5, J6, J4, so that a wrong header is already full or a cable is left without a home. J7 went in on the bench, J1 follows after the Z-strap, and J8 comes last of all with the lid. <!-- src: pin-check-AH section 1 -->
 
-1. **J2**, strip-side edge near the rear, 8-way: C01 from the shunt. Its eight wires rise from the shunt between the main − joint and node B.
-2. **Measure C02 at its plug before it goes in.** Meter on ohms. Go by the wire colour. With the wires toward you and the latch on top, the pins are numbered as in section 6. Touch each contact from the front of the plug, without forcing the probe in.
-
-| C02 plug | Wire | Other probe on | Limit | Reading |
-|---|---|---|---|---|
-| pin 2 | red | its own loose ring, through a lifted corner of the Kapton | under 1 Ω | reading ____ |
-| pin 4 | orange | inner stud of the double fuse block | under 1 Ω | reading ____ |
-| pin 6 | black | nut of the main − joint | under 1 Ω | reading ____ |
-
-<!-- src: sheet C02 rev AH: 2 = B+ red, 4 = LOAD+ orange, 6 = GND black, 1/3/5 empty; 1 ohm limit from harness agent -->
-
-3. Close the Kapton on the B+ ring. Then **J3**, strip-side edge near the front, 6-way: C02. The black wire runs from the main − joint along the strip side, over node B and past the contactor.
-4. **J5**, beside J3 at the front corner, 4-way: C08, label "LED ONLY". The two housings are only 1.2 mm apart in the model. That is why each latch is pressed from above.
-5. Other end of C08: straight **down** into the header on the back of the LED board, at the front corner on the strip side.
-6. **Measure C05 at its plug before it goes in.**
+1. **J2**, strip-side edge near the rear, 8-way: C01 from the shunt. Its table in step 6.23 must be filled in first: it goes by signal, because the shunt's old plug numbers its last four pins differently. Its eight wires rise from the shunt between the main − joint and node B.
+2. **J3**, strip-side edge near the front, 6-way: C02. Only if every box of the gate in 11.19 is inside its limit, and no ring has been touched since. The black wire runs from the main − joint along the strip side, over node B and past the contactor.
+3. C08, label "LED ONLY", LED board end first: straight **down** into the header on the back of the LED board, at the front corner on the strip side. With that end in, the other can't reach a wrong header that would harm the LEDs.
+4. **J5**, the near neighbour of J3 at the front corner, 4-way: the other end of C08. The two housings are only 1.2 mm apart in the model, so press the latch from above.
+5. **Second meter reading: C05 at its plug, before it goes in.** It finds a push-on on the wrong relay tab. Blue on 30 or 87 would destroy the board's relay driver. Meter on DC volts first, pin 1 and pin 3 to the main − joint: below 1 V. Then on ohms.
 
 | C05 plug | Wires | Limit | Reading |
 |---|---|---|---|
@@ -545,13 +573,13 @@ The order is J2, J3, J5, J6, J4. J7 went in on the bench, J1 follows after the Z
 
 <!-- src: sheet C05 rev AH: 1 = coil 86 red, 3 = coil 85 blue, 5 = AC_SENSE white, 2/4/6 empty; coil 90 ohm: spec/interface.md charger stop, docs/converters.md -->
 
-7. **J6**, converter-side edge near the rear, 6-way, yellow label "RELAY J6": C05. Then look at **J7** beside it, 2-way, "INV REMOTE": C06, plugged on the bench, is still home.
-8. **J4**, middle of the strip-side edge, 2-way, "GV14 COIL": C04 from the contactor. In any later service it comes out first.
-9. Leave the 2-way header J8 at the rear edge empty. It is for the lid button, in section 12.
-10. Leave the wrapped B+ ring lying toward the main fuse block, not on it.
-11. Set the meter back to **DC volts** now, before anything else is touched.
-12. **Count the empty headers.** J2 to J7 are all full. Only J1 (CELLS) and J8 (BUTTON) are empty.
-13. **Read each cable's label against the name printed on the board at its header.** Read, don't remember:
+6. **J6**, converter-side edge near the rear, 6-way, yellow label "RELAY J6": C05. Then look at **J7** beside it, 2-way, "INV REMOTE": C06, plugged on the bench, is still home.
+7. **J4**, middle of the strip-side edge, about 70 mm behind J3, 2-way, "GV14 COIL": C04 from the contactor. **Before it goes in, check by eye:** the wires in your hand are **red and black**, and J7 already holds **white and brown**. No meter reading can do this, because no maker's value exists for the coil through its electronics. J6 must be full too: the white and brown plug would also enter it. <!-- src: pin-check-AH sections 3 and 5 --> In any later service it comes out first.
+8. Leave the 2-way header J8 at the rear edge empty. It is for the lid button, in section 12.
+9. Leave the wrapped B+ ring lying toward the main fuse block, not on it.
+10. Set the meter back to **DC volts** now, before anything else is touched.
+11. **Count the empty headers.** J2 to J7 are all full. Only J1 (CELLS) and J8 (BUTTON) are empty.
+12. **Read each cable's label against the name printed on the board at its header.** Read, don't remember:
 
 | Header | Printed on the board | Label on the cable | Wires at the plug | Same? |
 |---|---|---|---|---|
@@ -564,14 +592,14 @@ The order is J2, J3, J5, J6, J4. J7 went in on the bench, J1 follows after the Z
 
 <!-- src: names: bms.kicad_pcb F.SilkS texts beside J202 to J207; labels: cable sheets C01, C02, C04, C05, C06, C08 rev AH; check asked for by the harness and board agents, 24 Dec -->
 
-Counting alone misses one mistake: J4 and J7 swapped. Every header is then full, but up to 14.6 V lands on the inverter's remote pins. The quick tell: red and black go to GV14 COIL, white and brown go to INVERTER. <!-- src: harness agent 24 Dec, 14.6 V -->
+Counting alone misses one mistake: J4 and J7 swapped. Every header is then full, but up to 14.6 V lands on the inverter's remote pins. The quick tell: red and black go to GV14 COIL, white and brown go to INVERTER. Blue and black is the button, for section 12. <!-- src: pin-check-AH sections 1 and 3 -->
 
-**Check:** six plugs home, six latches caught, only J1 and J8 empty, six readings inside their limits, six labels matching. Do this before the B+ ring and the Z-strap go on in section 12.
-**If it's wrong:** J4 and J7 are swapped: pull both now, while everything is dead, and put each where its label says. C02 pin 4 reads the main − joint, or pin 6 the fuse block: two wires are swapped in the housing or two rings are on the wrong studs. Don't plug it in. C05 pin 1 to 3 reads open: the red or blue push-on is off, or on the wrong tab. Pin 5 reads about 90 Ω or less to pin 1 or 3: the white wire is on a coil tab. A plug won't go in: it is upside down or it is the wrong one. Don't force it. A wire slides out of a housing: its contact didn't latch. Push it in from behind until it clicks; if it won't hold, bend the contact's small tongue out a little.
+**Check:** six plugs home, six latches caught, only J1 and J8 empty, three C05 readings inside their limits, six labels matching. Do this before the B+ ring and the Z-strap go on in section 12.
+**If it's wrong:** J4 and J7 are swapped: pull both now, while everything is dead, and put each where its label says. C05 pin 1 to 3 doesn't read about 90 Ω: the red or blue push-on is off, or on the wrong tab. Put it right before J6 goes in; blue on 30 or 87 destroys the board's relay driver. Pin 5 reads about 90 Ω or less to pin 1 or 3: the white wire is on a coil tab. A plug won't go in: it is upside down or it is the wrong one. Don't force it. A wire slides out of a housing: its contact didn't latch. Push it in from behind until it clicks; if it won't hold, bend the contact's small tongue out a little.
 
 ![Board from above: J1 to J8 with label, wire colours and latch side](fig/11_plugs.png)
 
-### 11.20 Antenna cable on the board
+### 11.21 Antenna cable on the board
 *README 14 · 10 min · live: board ground is pack −; the antenna cable's outer metal becomes pack − as soon as it is plugged*
 
 **Why:** the plug on the board is tiny, so the tape takes every pull.
@@ -592,7 +620,7 @@ Counting alone misses one mistake: J4 and J7 swapped. Every header is then full,
 
 ![Antenna cable over the board, tape strip and wrapped jack; the chassis wire at the rear corner](fig/11_antenna.png)
 
-### 11.21 Ties
+### 11.22 Ties
 *README 14 · 20 min · live: strip at pack −, main fuse block base at pack + under Kapton: cover both*
 
 **Why:** a loose lead can reach the fan or rub through on an edge.
@@ -618,16 +646,16 @@ Counting alone misses one mistake: J4 and J7 swapped. Every header is then full,
 | 2 | 11.4 | C15 | 33 mm from the front plate, 31 mm from the converter-side wall, 33 mm below the wall top |
 | 3 | 11.18 | C11 with C13 lower | shelf of deck 2, first hole pair, 119 mm from the rear plate |
 | 4 | 11.18 | C11 with C13 lower | shelf of deck 2, second hole pair, 156 mm from the rear plate |
-| 5 | 11.21 | C02 red (B+) | round the front board post nearest the strip, 68 mm from the front plate, 6 mm below the wall top |
-| 6 | 11.21 | C01 | 61 mm from the rear plate, 53 mm from the strip-side wall, 25 mm below the wall top |
-| 7 | 11.21 | C01 | 79 mm from the rear plate, 27 mm from the strip-side wall, 9 mm above the wall top |
-| 8 | 11.21 | C04 | 26 mm from the front plate, 10 mm from the strip-side wall, 37 mm below the wall top |
-| 9 | 11.21 | C04 | 46 mm from the front plate, 12 mm from the strip-side wall, 11 mm above the wall top |
-| 10 | 11.21 | C04 | 101 mm from the front plate, 13 mm from the strip-side wall, 7 mm above the wall top |
-| 11 | 11.21 | C04 | 148 mm from the front plate, 19 mm from the strip-side wall, 10 mm above the wall top |
-| 12 | 11.21 | C08 | 65 mm from the front plate, 32 mm from the strip-side wall, level with the wall top |
-| 13 | 11.21 | C08 | 25 mm from the front plate, 27 mm from the strip-side wall, 13 mm above the wall top |
-| 14 | 11.21 | C06 | 73 mm from the rear plate, 25 mm from the converter-side wall, 6 mm above the wall top |
+| 5 | 11.22 | C02 red (B+) | round the front board post nearest the strip, 68 mm from the front plate, 6 mm below the wall top |
+| 6 | 11.22 | C01 | 61 mm from the rear plate, 53 mm from the strip-side wall, 25 mm below the wall top |
+| 7 | 11.22 | C01 | 79 mm from the rear plate, 27 mm from the strip-side wall, 9 mm above the wall top |
+| 8 | 11.22 | C04 | 26 mm from the front plate, 10 mm from the strip-side wall, 37 mm below the wall top |
+| 9 | 11.22 | C04 | 46 mm from the front plate, 12 mm from the strip-side wall, 11 mm above the wall top |
+| 10 | 11.22 | C04 | 101 mm from the front plate, 13 mm from the strip-side wall, 7 mm above the wall top |
+| 11 | 11.22 | C04 | 148 mm from the front plate, 19 mm from the strip-side wall, 10 mm above the wall top |
+| 12 | 11.22 | C08 | 65 mm from the front plate, 32 mm from the strip-side wall, level with the wall top |
+| 13 | 11.22 | C08 | 25 mm from the front plate, 27 mm from the strip-side wall, 13 mm above the wall top |
+| 14 | 11.22 | C06 | 73 mm from the rear plate, 25 mm from the converter-side wall, 6 mm above the wall top |
 | 15, 16 | section 12 | C07, lid button | 40 mm and 30 mm from the rear plate, 48 mm and 87 mm from the strip-side wall |
 | 17 | section 12 | C15 with the long earth lead | 27 mm from the front plate, 50 mm from the converter-side wall |
 | 18 | section 12 | C16, three leads | within 20 mm of the outlet's lugs |
@@ -672,7 +700,7 @@ Lengths are the finished cable lengths. "Past" is the order in which the lead me
 
 <!-- src: lanes/pcb/cables/sheets REV AH lengths; routes from cad/harness17_paths.json and docs/harnesses.md 3b -->
 
-### 11.22 Inspection before closing
+### 11.23 Inspection before closing
 *README 14, before 15 · 30 min · live: shunt, − rail, node B, main − joint and board ground at pack −; main fuse block base at pack + under Kapton*
 
 **Why:** this is the last look with the main fuse out. In section 12 everything here comes behind 250 A.

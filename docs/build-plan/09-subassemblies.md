@@ -1,12 +1,12 @@
 ## 9. Metalwork and sub-assemblies
 
-At the end of this section the shell stands on two wooden blocks with both plates parked and every earth joint tested, the power bay is a finished module, and both decks carry their converters, deck 2 with the control board. No cell is connected to anything, so nothing here is live except where a step says so. Before you start: the SendCutSend parcel counted (section 4), the earth leads, C10, C12 and C15 made (section 6), and the charger set and the inverter checked (section 8). Steps 9.22 and 9.24 also need the control board, finished and tested (section 7), and can wait for it. It takes about 10.5 hours of work (an estimate) plus one 24 h wait, and you can stop after any step except 9.10, 9.14 and 9.16.
+At the end of this section the shell stands on two wooden blocks with both plates parked and every earth joint tested, the power bay is a finished module, and both decks carry their converters, deck 2 with the control board. No cell is connected to anything, so nothing here is live except where a step says so. Before you start: the SendCutSend parcel counted (section 4), the earth leads, C10, C12 and C15 made (section 6), and the charger set and the inverter checked (section 8). Step 9.22 also needs the finished control board (section 7) and can wait for it. It takes about 10.5 hours of work (an estimate) plus one 24 h wait, and you can stop after any step except 9.10, 9.14 and 9.16.
 
 **Order that saves a day:** do 9.14 to 9.19 first if the contactor and the SB175 parts are there. The bay's 24 h wait then runs while you do the rest. The cell module's dry fit in section 10 needs the finished bay. <!-- src: README v17 step 0c (dry fit), step 5 -->
 
-**Sides, used from here on.** The front is the end with the LED board. Stand behind the pack and look toward the front: side A is on your right, side B on your left. Body half A is the wider one: its half of the floor is 110.75 mm wide, half B's is 62.75 mm. <!-- src: STL body_half_A/B floor y -87..23.75 and 24.25..87 --> Side A is the strip side of section 11, where the power bay goes; side B is the converter side, with charger and inverter. "Up" on a loose part means up in the finished pack.
+**Sides, used from here on.** The front is the end with the LED board. Stand behind the pack and look toward the front: the **strip side**, where the power bay goes, is on your right. The **converter side**, with charger and inverter, is on your left. <!-- src: STL g10_bay y -79..7, charger y -17..79; +x front --> Body half A is the strip side. It is the wider one: its half of the floor is 110.75 mm wide. Body half B is the converter side, 62.75 mm. <!-- src: STL body_half_A/B floor y -87..23.75 and 24.25..87 --> "Up" on a loose part means up in the finished pack.
 
-![The pack from behind, with front, rear, side A and side B named](fig/09-sides.png)
+![The pack from behind, with front, rear, the strip side and the converter side named](fig/09-sides.png)
 
 **Torque tools.** Three tools do all the tightening here. <!-- src: docs/hardware-bom.md T1, T3; docs/orders tool list -->
 
@@ -80,7 +80,7 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 2. A good thread gets stiffer evenly, up to a clear stop. A failing one goes soft: the key turns on and the resistance stays the same or drops. In copper, bright hairs then hang on the screw.
 3. Throw that standoff and that screw away.
 4. **M3 taps.** Take a new M3 × 5 screw and the M3 washer, which stands in for the flex ring. Set the driver to 0.55 N·m, tighten slowly, stop at the first click: **0.55 N·m**. <!-- src: docs/torque.md flex-tap --> Do all three bars, once each.
-5. **M4 thread.** It is in the narrow ear of the − rail, 46.5 mm from the rear edge and 6.5 mm from the side A edge. <!-- src: bus_mod_neg DXF --> Put the M4 × 6 screw through the spring washer and then the flat washer, which stands in for the ring. **Right way round:** the hollow side of the spring washer faces the flat washer.
+5. **M4 thread.** It is in the narrow ear of the − rail, 46.5 mm from the rear edge and 6.5 mm from the strip-side edge. <!-- src: bus_mod_neg DXF --> Put the M4 × 6 screw through the spring washer and then the flat washer, which stands in for the ring. **Right way round:** the hollow side of the spring washer faces the flat washer.
 6. Start the screw by hand. Tighten in three stages, slowly: 0.6, then 0.9, then **1.2 N·m**, stopping at each first click. The first two stages are only there to feel the thread. Go to 1.2 once and not again: each tightening wears soft copper a little.
 7. Undo every screw with a plain key and look at the threads through the magnifier.
 
@@ -286,7 +286,7 @@ From the plate up, the stack is: plate, F1, F2, spring washer, nut. <!-- src: RE
 
 1. Half B still lies on its outer wall on the blocks, inside up. The blocks matter: the plate reaches 8 mm past the wall. <!-- src: plate 190 wide, shell 174 -->
 2. Stand the front plate at the front end, inner face toward the half, top to top.
-3. Find the plate's hole 17.2 mm from its side B edge and 69.25 mm above its bottom edge. Push the M4 × 40 screw through it from outside, then put the M4 washer and the spacer on it. <!-- src: README stand; plate_front DXF -->
+3. Find the plate's hole 17.2 mm from its converter-side edge and 69.25 mm above its bottom edge. Push the M4 × 40 screw through it from outside, then put the M4 washer and the spacer on it. <!-- src: README stand; plate_front DXF -->
 4. Turn the screw into the lowest tab of half B, **1.0 N·m**. The plate now stands 32.55 mm out. <!-- src: README stand; docs/torque.md plate screws -->
 5. Bring the free ring of the front jumper to the earth nut near the front of the wall: 43.5 mm from the front edge, 13.8 mm below the bend. <!-- src: STL body_half_B -->
 6. Screw, spring washer and ring as in 9.9. **Right way round:** hollow side of the washer toward the ring, the sleeve pointing down and toward the front at 45° or a little steeper. At 40° it stands almost in the way of the end plate. <!-- src: README 0 -->
@@ -315,7 +315,7 @@ From the screw head in, the parking stack is: head, plate, washer, spacer, tab. 
 
 **Second person:** to hold half B with its plate while you bring half A in. Alone: stand half A first, because its floor is wide enough to stand by itself.
 
-1. On the rear plate's inner face, lay one Kapton strip 125 mm long: 26 to 39 mm from the side B edge, from 66 to 191 mm below the top edge. It lies behind the flex later. <!-- src: README 1b film strip; tower17 geometry, 2026-12-24 -->
+1. On the rear plate's inner face, lay one Kapton strip 125 mm long: 26 to 39 mm from the converter-side edge, from 66 to 191 mm below the top edge. It lies behind the flex later. <!-- src: README 1b film strip; tower17 geometry, 2026-12-24 -->
 2. Lay the two blocks flat and parallel across the bench. The front one's centre goes 85 mm behind the shell's front edge, the rear one's 76 mm in front of the rear edge. <!-- src: README stand (x ±90); shell x -165.75..175.5 -->
 3. Stand half A on the blocks, floor down.
 4. Lift half B and the front plate together, one hand under each. Set them down beside half A, floors butted, ends flush.
@@ -344,22 +344,22 @@ From the screw head in, the parking stack is: head, plate, washer, spacer, tab. 
 **Tools:** small torque driver, 2 mm hex bit
 
 1. Hold the driver with its bit inside the shell and check that it has room to stand level with the nuts. They sit 46 mm in from each side edge and 67.3 mm below the plate's top edge. <!-- src: plate_rear DXF -->
-2. Side A nut: put a spring washer on the M3 × 5 screw. **Right way round:** hollow side toward the rings, raised middle toward the screw head. Then the ring from half A. Then the H2b ring. The H2b ring ends up against the plate. <!-- src: README 0b (H2b first) -->
-3. Start the screw by hand. H2b's sleeve points straight at the side A wall, level. If it points to the middle, it sits in the fan's way. <!-- src: README 0b -->
+2. Strip-side nut: put a spring washer on the M3 × 5 screw. **Right way round:** hollow side toward the rings, raised middle toward the screw head. Then the ring from half A. Then the H2b ring. The H2b ring ends up against the plate. <!-- src: README 0b (H2b first) -->
+3. Start the screw by hand. H2b's sleeve points straight at the strip-side wall, level. If it points to the middle, it sits in the fan's way. <!-- src: README 0b -->
 4. The half A sleeve points straight down.
 5. Hold both and tighten: **0.4 N·m**, then a stripe. <!-- src: docs/torque.md -->
-6. Side B nut: the M3 × 4 screw, a spring washer the same way round, the ring from half B, sleeve straight down. **0.4 N·m**, then a stripe.
+6. Converter-side nut: the M3 × 4 screw, a spring washer the same way round, the ring from half B, sleeve straight down. **0.4 N·m**, then a stripe.
 7. Coil the loose end of H2b and tape it to the plate. It is plugged in when the control board goes in.
 
 | Place | From the plate inward |
 |---|---|
-| Side A | H2b ring, ring from half A, spring washer, M3 × 5 |
-| Side B | ring from half B, spring washer, M3 × 4 |
+| Strip side | H2b ring, ring from half A, spring washer, M3 × 5 |
+| Converter side | ring from half B, spring washer, M3 × 4 |
 
 ![Rear plate from the inside with both stacks and the three sleeve directions](fig/09-rear-stack.png)
 
-**Check:** the jumpers hang slack, and the longer screw is on side A, where there are two rings.
-**If it's wrong:** lengths swapped: an M3 × 4 on side A grips too few turns. Undo both with a plain key and change them.
+**Check:** the jumpers hang slack, and the longer screw is on the strip side, where there are two rings.
+**If it's wrong:** lengths swapped: an M3 × 4 on the strip side grips too few turns. Undo both with a plain key and change them.
 **Stop if:** a screw turns without the driver clicking: the nut spins in the plate, as in 9.9.
 
 ### 9.13 First earth test, 10 A
@@ -374,11 +374,11 @@ From the screw head in, the parking stack is: head, plate, washer, spacer, tab. 
 3. Clip its − lead on the front stud's thread, its + lead on half A's test screw.
 4. Switch on. The supply must show 10 A. Keep it on for 60 s.
 5. Measure volts with the meter's own tips on the stud thread and on the screw, not on the clips.
-6. Repeat with the + clip on half B's test screw. Then move the + clip to the side B screw on the rear plate, and last to the head of a front parking screw for the front plate, and measure at the same place each time.
+6. Repeat with the + clip on half B's test screw. Then move the + clip to the converter-side screw on the rear plate, and last to the head of a front parking screw for the front plate, and measure at the same place each time.
 7. Write the four values into the test record (section 15).
 
 **Check:** at 10 A, **1.0 V or less** at each point. That is 0.1 Ω. <!-- src: docs/enclosure.md bench bond test --> The limit is ours, not from a standard we have read ⚠️. A good joint reads far lower; expect mostly the wire: a value many times your other ones is a bad joint even if it passes.
-**If it's wrong:** half A alone is high: the joints on the rear plate's side A or half A's wall. Both halves high: the front stud or half B's front wall joint. Undo that joint, clean the ring and the nut's face, use a new spring washer, tighten, test again.
+**If it's wrong:** half A alone is high: the joints on the rear plate's strip side or half A's wall. Both halves high: the front stud or half B's front wall joint. Undo that joint, clean the ring and the nut's face, use a new spring washer, tighten, test again.
 **What this test can't show:** the four parking screws also touch both parts and can carry some of the current. The final earth test in section 12 is the one that counts.
 
 Take the test screws out. Repeat this test after 24 h: painted joints settle, and it shows as a higher reading. The wait is our own rule. There is no second tightening of these joints. <!-- src: docs/torque.md Order -->
@@ -403,13 +403,13 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 **Tools:** toothpick, card for mixing, masking tape, isopropyl, two blocks about 40 mm high, caliper
 
 1. Measure the M10 bolt's head: 16 mm across the flats. A 17 mm head won't go into its 16.5 mm pocket. <!-- src: README "Buy ISO 4017"; bay17 pocket 16.5 -->
-2. Lay the bay plate as it sits in the pack, front to your right, side A toward you. The big missing corner is at the rear, side A: near you on the left.
+2. Lay the bay plate as it sits in the pack, front to your right, the strip side toward you. The big missing corner is at the rear, the strip side: near you on the left.
 3. Lay the copper on it dry and learn the places:
 
-| Copper | Where on the plate | Bolt, and its place from the plate's rear edge and side A edge |
+| Copper | Where on the plate | Bolt, and its place from the plate's rear edge and strip-side edge |
 |---|---|---|
 | − rail | rear | M8 × 25 at 69.5 / 20 mm, called node B |
-| + rail | middle to front, tab toward side B | M10 × 25 at 161 / 32 mm |
+| + rail | middle to front, tab toward the converter side | M10 × 25 at 161 / 32 mm |
 | In-bar | front, across the plate | M6 × 20 at 293 / 69 mm, the Z-strap's foot |
 <!-- src: g10_bay DXF and bay17, 2026-12-24 -->
 
@@ -442,7 +442,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 1. Turn the bay right side up. Set the block's tab over the M10 bolt, on the + rail. **Right way round:** the tab with the hole points to the rear, the two fuse studs to the front, 34 mm and 60 mm from the bolt. <!-- src: bay17 2151 -->
 2. Thin nut on by hand. No washer.
 3. Hold the block straight along the rail and tighten: **8.1 N·m** (72 in-lb). The block's only published limit is 8.47 N·m, and at 72 in-lb the wrench stays below it even at its worst reading. <!-- src: docs/torque.md 5191/2151 mounting; wrench ±4 %, 72 x 0.11298 x 1.04 = 8.46 --> Paint a stripe.
-4. Lay the shunt over the M8 bolt, on top of the − rail. **Right way round:** the front hole goes on the bolt, the circuit board's edge toward side B, the cable upward. <!-- src: docs/tesla-shunt.md; bay17 -->
+4. Lay the shunt over the M8 bolt, on top of the − rail. **Right way round:** the front hole goes on the bolt, the circuit board's edge toward the converter side, the cable upward. <!-- src: docs/tesla-shunt.md; bay17 -->
 5. Put the borrowed M8 nut on finger tight. It only keeps the shunt from falling off on the bench.
 6. Coil the shunt's cable and tape it so it can't swing.
 
@@ -470,7 +470,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 
 1. Hold the straightedge across both terminal faces of the contactor. It must touch both, and nothing between them may stand higher. <!-- src: README 5 (C4) -->
 2. Measure the flange of a supplied nut: at most 18.5 mm, so that it fits in the plate's 19 mm hole. We expect 17 mm ⚠️. <!-- src: bay17 relief 19; flange est. -->
-3. Find A1 and A2 on the contactor. A1 goes to the in-bar, toward the front and side B. A2 goes to the + rail, toward the rear and side A. The body therefore sits at 45°. <!-- src: bay17 GV14; docs/contactor-mounting.md -->
+3. Find A1 and A2 on the contactor. A1 goes to the in-bar, toward the front and the converter side. A2 goes to the + rail, toward the rear and the strip side. The body therefore sits at 45°. <!-- src: bay17 GV14; docs/contactor-mounting.md -->
 4. Hold the bay on its long edge and push both studs through the copper from above.
 5. From below, a disc spring on each stud. **Right way round:** hollow side toward the copper, raised middle toward the nut. It must lie free inside the big hole and touch copper, not the plate.
 6. Both nuts on by hand, flange toward the spring. Turn them until they touch, one after the other, so the contactor pulls down evenly.
@@ -502,7 +502,7 @@ From the contactor down: terminal face, copper, disc spring, nut. <!-- src: READ
 
 **Tools:** torque wrench, deep 7/16 in socket (McMaster 5543A76, 36 mm deep inside; a shallow one bottoms on the stud), multimeter, paint marker
 
-1. Put a contact through the D-shaped hole of each rail, stud down, 104.6 mm and 131.4 mm from the plate's rear edge. <!-- src: g10_bay DXF --> **Right way round:** both flats toward side B. The hole lets it in only one way. <!-- src: README 5 -->
+1. Put a contact through the D-shaped hole of each rail, stud down, 104.6 mm and 131.4 mm from the plate's rear edge. <!-- src: g10_bay DXF --> **Right way round:** both flats toward the converter side. The hole lets it in only one way. <!-- src: README 5 -->
 2. A thin smear of anti-seize on both threads. Stainless nuts seize without it. Keep it off the copper.
 3. From below, on each: flat washer, disc spring, lock nut. **Right way round:** the spring's hollow side faces the washer, its raised middle the nut.
 4. **7.9 N·m** (70 in-lb) on each. <!-- src: docs/torque.md SB175 studs; Anderson 70 in-lb --> The D-hole holds the contact. Never grip its nose with pliers: that's the plug's contact face.
@@ -567,19 +567,19 @@ From the contact down: contact, copper, plate, flat washer, disc spring, lock nu
 **Tools:** large torque driver with PH2 bit, 2 mm key, 5.5 mm spanner, ruler, luggage scale, isopropyl
 
 1. Look at the charger's settings once more: rocker on I and taped, 2-stage, 14.2 V written on it. Nothing can reach them later. <!-- src: README 0a, 2 -->
-2. Lay deck 1 with its top up. The front edge is the one with two round holes close to it; the rear edge has two open slots. The two windows are near side A. <!-- src: deck1 DXF -->
-3. Fit the 5 bay standoffs, screws from below. From the rear edge / side A edge: 21/52, 101/7, 196/7, 242/54, 246/6 mm. <!-- src: deck1 DXF, 2026-12-24 --> Finger tight, then a quarter turn. <!-- src: docs/torque.md nylon -->
-4. Push each M3 × 5 screw through a bracket and turn it into the charger's side by hand. Use the two side holes on side A, 44.7 and 151.1 mm from the terminal end ⚠️ (scaled from a photo; the bracket's slot gives 2 mm each way). The head must seat before the screw feels stiff. The maker gives no greatest depth. <!-- src: README 2; bay17/tower17 charger -->
+2. Lay deck 1 with its top up. The front edge is the one with two round holes close to it; the rear edge has two open slots. The two windows are near the strip side. <!-- src: deck1 DXF -->
+3. Fit the 5 bay standoffs, screws from below. From the rear edge / strip-side edge: 21/52, 101/7, 196/7, 242/54, 246/6 mm. <!-- src: deck1 DXF, 2026-12-24 --> Finger tight, then a quarter turn. <!-- src: docs/torque.md nylon -->
+4. Push each M3 × 5 screw through a bracket and turn it into the charger's side by hand. Use the two side holes on the strip side, 44.7 and 151.1 mm from the terminal end ⚠️ (scaled from a photo; the bracket's slot gives 2 mm each way). The head must seat before the screw feels stiff. The maker gives no greatest depth. <!-- src: README 2; bay17/tower17 charger -->
 5. Snug both brackets, feet pointing outward, bottoms level with the charger's bottom.
-6. Terminals: C10's bare end (red) into V+, C12's (black) into V−. The strands are 12–13 mm bare and not tinned, and go in from above. **1.5 N·m** each. <!-- src: README 2; docs/torque.md charger block --> V+ is the one nearer side B. Trust the print on the case, not the position.
+6. Terminals: C10's bare end (red) into V+, C12's (black) into V−. The strands are 12–13 mm bare and not tinned, and go in from above. **1.5 N·m** each. <!-- src: README 2; docs/torque.md charger block --> V+ is the one nearer the converter side. Trust the print on the case, not the position.
 7. Pull each lead with 20 N (about 2 kg on the scale). Nothing moves. <!-- src: README 2 -->
 8. Push C15's plug into the charger's inlet and slide its red lock home. This comes before the post in line 11: the plug needs 18.5 mm to come out and later has 10. <!-- src: README 2 -->
-9. Set the charger on deck 1, terminals to the rear, 34 mm in from the rear edge, its long side flush with the side B edge. <!-- src: tower17 charger vs deck1 -->
+9. Set the charger on deck 1, terminals to the rear, 34 mm in from the rear edge, its long side flush with the converter-side edge. <!-- src: tower17 charger vs deck1 -->
 10. Two M3 × 16 screws up from below through deck and bracket foot, lock nuts on top. The front screw sits at the forward end of its slot. This keeps it clear of a cell stud. <!-- src: README 2 --> Tighten until the bracket no longer shifts, no further: no torque figure exists for this joint ⚠️.
-11. Fit the four 50 mm posts, screws from below, **one M4 washer under each post**. From the rear edge / side A edge: 24/73, 13/107, 119/51, 271/153 mm. <!-- src: deck1 DXF; README 2 --> Finger tight, then a quarter turn.
-12. Bring C15's three wires forward, one above the other, outside the front post on side B. No bend tighter than 8 mm. <!-- src: README 2 --> Tape over each bare end separately, coil them and tape the coil to the front edge.
+11. Fit the four 50 mm posts, screws from below, **one M4 washer under each post**. From the rear edge / strip-side edge: 24/73, 13/107, 119/51, 271/153 mm. <!-- src: deck1 DXF; README 2 --> Finger tight, then a quarter turn.
+12. Bring C15's three wires forward, one above the other, outside the front post on the converter side. No bend tighter than 8 mm. <!-- src: README 2 --> Tape over each bare end separately, coil them and tape the coil to the front edge.
 13. Coil C10's free end with its push-on and C12's ring separately. Tape them so they can't touch.
-14. Wipe the charger's top. Stick on the two domes, 8 mm in from its side B edge, 62 and 130 mm from its terminal end. <!-- src: README 2 -->
+14. Wipe the charger's top. Stick on the two domes, 8 mm in from its converter-side edge, 62 and 130 mm from its terminal end. <!-- src: README 2 -->
 
 ![Deck 1 finished, from above: posts, standoffs, charger, brackets, domes, wire paths](fig/09-deck1.png)
 
@@ -610,7 +610,7 @@ Lowering deck 1 onto the cells belongs to section 11.
 2. Lay deck 2 with its top up and set the inverter on it, DC end to the rear. All four corner holes must line up with the four 2.5 mm holes, 174.6 mm apart along the deck and 88.6 mm across. <!-- src: README 9; deck2 DXF -->
 3. Take the inverter off. Tap the four holes M3 by hand, straight through. G10 dust itches and hurts the lungs: glasses on, wipe it up damp, don't blow. There is no oil in this one.
 4. Try a D7 screw (nylon M3 × 8) in both ends of each 45 mm post: at least 13 turns by hand without touching the bottom. <!-- src: README 9 -->
-5. Fit the four posts on top, screws from below. From the rear edge / side A edge: 48.5/17.5, 48.5/74, 253.5/41, 253.5/74 mm. <!-- src: deck2 DXF --> Finger tight, then a quarter turn.
+5. Fit the four posts on top, screws from below. From the rear edge / strip-side edge: 48.5/17.5, 48.5/74, 253.5/41, 253.5/74 mm. <!-- src: deck2 DXF --> Finger tight, then a quarter turn.
 6. Put a 3 mm spacer over each tapped hole and lay the inverter on them. **Right way round:** DC end to the rear, the end with the mains strip to the front.
 7. Find its earth corner, the one with the larger hole (5.5 mm; the others are 3.5). <!-- src: inverter drawing, tower17 --> One M3 washer goes on that spacer under the board, the other under the screw head.
 8. Four M3 × 8 screws by hand, then snug with the key's short end. No torque figure exists for tapped G10 ⚠️.
@@ -646,9 +646,9 @@ The plugs and the control board follow in 9.22.
 4. Push three of the four power plugs in from the side: red lower (the 340 mm wire), red upper (280 mm), black lower (170 mm). Each must click. <!-- src: README 9; sheets C13, C14 -->
 5. The black upper wire (290 mm) stays out. It is plugged in section 11. Keep it with the bay. <!-- src: README 9, 13 -->
 6. Wrap each of the three rings in Kapton and tape the wires to the deck.
-7. Set the control board on its four posts. **Right way round:** the flex connector J1 to the rear, the row with the shunt connector J2 on side A, the LED connector J5 to the front. <!-- src: spec/interface.md connector positions -->
-8. Fit three nylon screws. The fourth hole, marked CHASSIS, at the rear on side A, stays empty: it gets a steel screw and the earth reference wire in section 11. <!-- src: README 9b; docs/torque.md BMS row --> Finger tight, then a quarter turn.
-9. Plug C06's other end into J7, on side B. <!-- src: spec/interface.md J7; harnesses.md -->
+7. Set the control board on its four posts. **Right way round:** the flex connector J1 to the rear, the row with the shunt connector J2 on the strip side, the LED connector J5 to the front. <!-- src: spec/interface.md connector positions -->
+8. Fit three nylon screws. The fourth hole, marked CHASSIS, at the rear on the strip side, stays empty: it gets a steel screw and the earth reference wire in section 11. <!-- src: README 9b; docs/torque.md BMS row --> Finger tight, then a quarter turn.
+9. Plug C06's other end into J7, on the converter side. <!-- src: spec/interface.md J7; harnesses.md -->
 
 ![Deck 2 with the control board on, the plugs at the inverter's rear, and the empty CHASSIS hole](fig/09-deck2-board.png)
 
@@ -671,33 +671,11 @@ The plugs and the control board follow in 9.22.
 4. Two layers of Kapton over the nut on A1, the contactor stud nearest the front. Cover the thread's end and the copper you can see round it. A short there would skip the main fuse's limit: about 12 kA (an estimate) against the 10 kA the fuse can break. <!-- src: README 5; docs/fuses.md section 7 -->
 5. Repeat the earth test of 9.13, at least 24 h after the joints were made. Write the values beside the first ones.
 
-**Check:** the nuts moved less than a quarter turn. The earth readings are at 0.1 Ω or less and close to yesterday's.
+**Check:** the nuts moved less than a quarter turn (our own limit ⚠️, no maker gives one). The earth readings are at 0.1 Ω or less and close to yesterday's.
 **If it's wrong:** a nut turned further than a quarter turn: wait another day and repeat. If it moves that much again, take the joint apart and look for a spring that is upside down or caught on the plate.
 
-**For the dry fit in section 10:** take the borrowed M8 nut off the shunt and put it back in its bag. Set the bay on deck 1's five standoffs and hold it with five nylon M4 × 10 screws, borrowed from section 11. The dry fit doesn't need the coil's plug lead, so it can come before 9.24. <!-- src: README 0c; hardware-bom D3 -->
+**For the dry fit in section 10:** take the borrowed M8 nut off the shunt and put it back in its bag. Set the bay on deck 1's five standoffs and hold it with five nylon M4 × 10 screws, borrowed from section 11. <!-- src: README 0c; hardware-bom D3 -->
 
-**You can stop here.** The bay waits in a clean plastic bag for the control board's tests.
-
-### 9.24 Bay: join the plug lead to the contactor
-*README 5 · 25 min, already counted in section 6 · live: nothing*
-
-**Why:** this comes last on the bench, after the control board's tests (section 7) and just before the bay goes into the pack. In the pack no heat gun gets near the joints.
-
-**Have ready**
-- [V04] ×1 Cable C04 contactor coil (cable vendor)
-- the bay, after its second tightening (from 9.23)
-- the two solder sleeves counted in step 6.25
-
-**Tools:** those of step 6.25
-
-1. Take the coil of leads off the contactor's body.
-2. Do step 6.25 on the bay. Keep the hot air off the Kapton and the contactor.
-3. Tape the finished lead and its plug on top of the contactor.
-4. Look at the paint stripes on the contactor and SB175 nuts once more.
-
-**Right way round:** red joins red, black joins black.
-
-**Check:** the plug's two positions show the coil, neither open nor short. No stripe is broken.
-**If it's wrong:** step 6.25 says how to redo a joint, and how much lead that uses up.
+The contactor's plug lead goes on later, after the board tests: step 6.25.
 
 **You can stop here.** The shell, the bay and both decks can wait as long as you like; none of them holds a cell. Next is the cell module, section 10.

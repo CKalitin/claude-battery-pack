@@ -1,6 +1,6 @@
 ## 12. Closing: fuse, first close, earth test, lid
 
-At the end of this section the pack is shut, its mains wiring is tested, and nothing has been plugged into a wall yet. Before you start, sections 5 to 11 must be finished: module in the case, decks and power bay in, every lead and J2 to J7 plugged, and the board through its bench tests (section 7). Hands-on it is about 13 h, so two or three evenings, plus one wait of 24 h. You can stop safely in two places: after 12.7 (board off, strap may stay in), and after 12.18 (strap out, which is where the 24 h wait falls).
+At the end of this section the pack is shut, its mains wiring is tested, and nothing has been plugged into a wall yet. Before you start, sections 5 to 11 must be finished: module in the case, decks and power bay in, every lead and J2 to J7 plugged, and the board through its bench tests (section 7). Hands-on it is about 11 h 30 min, plus 1 h 30 min for the soldering in 6.26 to 6.28 that falls in the middle of it. That's three or four evenings, plus one wait of 24 h. You can stop safely in two places: after 12.7 (board off, strap may stay in), and after 12.18 (strap out, which is where the 24 h wait falls).
 
 <!-- src: whole section: versions/v17-option-d/README.md steps 15, 15-J1, 15-P, 15a, 16, 17 (a) to (k), 18; bringup.md steps 22 and 23. Times are the writer's estimates -->
 
@@ -33,7 +33,7 @@ J8 is in from 12.4 to 12.7, out from 12.7 to 12.25, then in for good. In 12.16 t
 **The rule for J1:** J1 is out whenever the strap or the B+ ring goes on, and goes in after them. The first touch of B+ can pull the board's cell inputs to about −1.3 V, and their limit is −0.3 V. ⚠️ That is a simulation with an estimated wire inductance. <!-- src: README 15-J1; bringup.md step 22 --> Taking the strap out with J1 in is safe, with the contactor open and the board off. J1 is rated for 20 matings. This section uses two. Keep a tally on the record sheet.
 
 ### 12.1 Gate: before the main fuse goes in
-*README 15 · 15 min · live: both pack bars, and the main fuse block's base with its M10 nut, about 13 V, no fuse*
+*README 15 · 25 min · live: both pack bars, and the main fuse block's base with its M10 nut, about 13 V, no fuse*
 
 **Why:** after 12.3 there is energy behind every joint made in sections 9 and 11. This is the last moment to find a wrong one for free.
 
@@ -43,22 +43,31 @@ Red lead in the V socket for the voltage lines. For the resistance lines, measur
 
 | Check | How | Limit | Reading |
 |---|---|---|---|
-| Module voltage | red on the main fuse block's M10 nut (lift the Kapton's edge), black on pack minus | 12.0 to 13.6 V ⚠️ my window for resting cells | `reading ____ V` |
+| Module voltage, + pack bar to − pack bar | red on the main fuse block's M10 nut (lift the Kapton's edge), black on pack minus | 12.0 to 13.6 V ⚠️ my window for resting cells | `reading ____ V` |
 | Fuse seat stud is dead | red on the 5191 stud, black on pack minus | 0 V <!-- src: README 8: "isolated stud design" --> | `reading ____ V` |
 | DC outlet is dead | red on the SB175 contact marked +, black on the one marked − | under 1 V <!-- src: selftest.c P1, LOAD+ under 1.0 V --> | `reading ____ V` |
 | Strap foot is not joined to the SB175 | ohms, strap foot bolt to the SB175 contact marked + | no beep: the contactor is open | `reading ____ Ω` |
 | 5191 stud is not joined to minus | ohms, 5191 stud to pack minus | no beep | `reading ____ Ω` |
-| Case is not joined to plus | volts, M10 nut to the front stud | drifts toward 0 V, not a steady 13 V | `reading ____ V` |
-| Case is not joined to minus | volts, front stud to pack minus | drifts toward 0 V, not steady | `reading ____ V` |
+| **+ pack bar against the shell** | volts, M10 nut to the front stud | wanders; not a steady full pack voltage <!-- src: 11.23: insulation monitor and LED ground pull the shell weakly toward pack minus --> | `reading ____ V` |
+| **− pack bar against the shell** | volts, front stud to pack minus | wanders; not a steady full pack voltage | `reading ____ V` |
+| **Inverter's DC polarity, by eye** | follow both red leads from the inverter to the 50 A stud, both black ones to pack minus's side. At the inverter: red housings on its red (+) contacts, black on its black (−) | red to red, black to black, all four | `done ____` |
+| **Inverter's DC polarity, by meter** | volts range first: 0 V. Then ohms: 50 A stud to a red inverter housing's metal, from the wire side; pack minus to a black one | beep, beep; red to black: no steady beep | `____ / ____ / ____` |
+| **Charger's DC polarity** | nothing reaches its screws any more. Read your record from section 9: red in V+, black in V− | written down as seen <!-- src: 9 (C10 red into V+, C12 black into V−) --> | `done ____` |
+| Charger's leads not swapped at the far end | ohms: the red wire's push-on at relay pin 30 to pack minus; the black ring is on node B | not a steady beep | `reading ____ Ω` |
 | J2 to J7 plugged and latched | tug each housing | all six hold | `done ____` |
+| **Label against the board's print** | read each: SHUNT, PACK, GV14 COIL, LED BOARD, CHG RELAY, INVERTER. Red and black go to GV14 COIL, **white and brown go to INVERTER** | six matches, only J1 and J8 empty | `done ____` |
+| Supply plug and relay plug, by meter | your tables in 11.19 and 11.20 | all inside | `done ____` |
 | J1 out, Kapton on its fingers | look | yes | `done ____` |
 | B+ ring wrapped in Kapton | look | yes | `done ____` |
 | Stripes on every nut below | contactor, node A, node B, 2151, 5191 | none missing, none broken | `done ____` |
 
 **Any box outside its limit: stop, and leave the fuse in its box.** Nothing has to come off to stop here.
 
+**Why polarity gets three lines:** the inverter's red and black plugs have the same shape, so a swap fits. Turned round, the fuses inside the inverter blow and it goes back to the maker. The charger blows its internal fuse too. <!-- src: NTS-400P manual reverse polarity; NPB-360-SPEC protection "By internal fuse open"; pin-check-AH section 4 --> Counting full plugs isn't enough either: the coil's plug and the inverter's remote plug fit each other's place, and that puts up to 14.6 V on the inverter's remote input. <!-- src: pin-check-AH sections 1 and 3 -->
+
 **If it's wrong:**
 - 5191 stud reads pack voltage: something bridges the fuse seat, or the block is stacked wrongly. Look under the Kapton.
+- Red and black swapped at the inverter: swap them now, all is dead there. Then measure again.
 - SB175 beeps to the strap foot: the contactor is closed or welded. Pull J4, the coil plug, and measure again.
 - Case reads a steady 13 V to one side: a bare spot touches metal. Find it before going on. The insulation tester doesn't go on the pack for this.
 
@@ -90,7 +99,7 @@ The heat-shrink in the orders is too narrow for this strap: 3/8 inch goes round 
 ### 12.3 Main fuse, strap and B+ ring
 *README 15 · 35 min · live: the fuse block's M10 nut and both pack bars from the start; the strap, in-bar and B+ ring as soon as the fuse touches; about 13 V, all against pack minus and against the case*
 
-**Second person:** in the house, knows the emergency page.
+**Second person:** in the room, knows the emergency page, because this puts 250 A behind the open pack.
 
 **Have ready**
 - [P9a] ×1 Main fuse, 250 A, Blue Sea 5189 (Fisheries Supply)
@@ -157,42 +166,72 @@ From here the strap is live, all the way to the contactor.
 ![J1 plugged level, and CN500 under Kapton](fig/12-j1-and-cn500.png)
 
 ### 12.5 Gate: before the first contactor close
-*bring-up 22 · 30 min · live: as in 12.4; for a moment also the DC outlet, during the self-test*
+*bring-up 17a, 22 and bench checks 16a (b), 16b · 60 min · live: as in 12.4; during and after the self-test also the DC outlet, up to pack voltage*
 
-**Why:** the board checks the cells, the coil and the precharge circuit before it may close the contactor. You check the same things with your own meter.
+**Why:** the board checks the cells, the coil and the precharge circuit before it may close the contactor. You check the same things with your own meter. And the precharge now meets the real inverter for the first time: with a blown precharge fuse, or an inverter that draws current, the contactor would close onto empty capacitors.
 
-**Have ready:** phone or laptop; the Wi-Fi password and the website password you set when you built the firmware (section 7).
+**Second person:** in the room from line 1 on.
 
-**Know this first:** the self-test itself puts pack voltage on the DC outlet for a moment, through a 10 Ω resistor. It proves the precharge works. <!-- src: selftest.c P3, 500 ms; R911 10 ohm --> Nothing may be plugged into the SB175.
+**Have ready:** phone or laptop; the Wi-Fi password and the website password you set when you built the firmware (section 7); a 1 kΩ resistor (from section 7) with two clip leads.
 
-1. Hands off the copper. Press the button once, short, and let go. This press only wakes the board. <!-- src: pc_ctl.c: the waking press is ignored until released -->
-2. The self-test starts by itself. The front display stays black or shows only faults, because the pack doesn't know its charge yet. A dark display is not a failure here.
-3. On the phone, join the pack's Wi-Fi. Its name is `bms-revB` unless you changed it. Open `http://192.168.4.1/`.
-4. The page says "testing itself", then "contactor open". Under the charge it says "charge not known yet".
-5. Fill in the table. Work quickly: after 10 min with the contactor open and no page open, the board switches itself off. <!-- src: pc_idle.h open_limit 10 min; an open page counts as use while open -->
+**First, your records from section 7.** No press on the button before this table is full.
+
+| Must be done on the bench | Where | Reading |
+|---|---|---|
+| Chip's settings written once and read back | 7.26, 7.27 | `done ____` |
+| 3.3 V supply in its limits | 7.20 | `____ V` |
+| Precharge into the test capacitor | 7.31 | `done ____` |
+| Coil's kick seen on a scope, real contactor | 7.32 | `____ V` |
+| Inverter's remote relay switches every time, and the pack image knows that it's fitted | 7.34, 7.39 | `done ____` |
+| Current sensor: sign, zero and scale stored | 7.36, 7.38 | `done ____` |
+| **Precharge fuse out, then a loose clip: the board refused to close, both times** | 7.39 | `____ / ____` |
+| **Bleed numbers:** one pulse leaves 2.5 V or more with the fuse in, 1.5 V or less with it out | 7.39 | `____ V, ____ V` |
+| Pack image on the board, released | 7.40 | `____` |
+
+<!-- src: firmware answers 24 Dec item 4; bringup.md 17a; bench-checks.md 16, 16a, 16c, 16d -->
+
+⚠️ No firmware prints the bleed numbers yet, and no pack image has been released. **As long as those two boxes are empty, the contactor stays open with the inverter connected.** That's the rule of the bring-up list, not caution on top of it. <!-- src: bringup.md 17a "If not": no close with the inverter connected -->
+
+**Now wake it**
+
+The self-test itself puts pack voltage on the DC outlet, through a 10 Ω resistor, for half a second. The inverter's capacitors keep it there afterwards. <!-- src: selftest.c P3, 500 ms; R911 10 ohm --> Nothing may be plugged into the SB175.
+
+1. Meter on the SB175, clipped on, DC volts. Under 1 V: `____ V`. Hands off the copper.
+2. Press the button once, short, and let go. This press only wakes the board. <!-- src: pc_ctl.c: the waking press is ignored until released -->
+3. The self-test starts by itself. The front stays black, because the pack doesn't know its charge yet. That's not a failure.
+4. On the phone, join the pack's Wi-Fi, `bms-revB`. Open `http://192.168.4.1/`. The page says "testing itself", then "contactor open". Under the charge: "charge not known yet".
+5. Read the meter as soon as the page says "contactor open": `____ V`. This is the voltage the precharge reached.
+6. **Does the inverter draw current?** Time how long the meter takes to fall by 2 V: `____ s`. Stop after 2 min and write the voltage: `____ V`.
+7. **How big are its capacitors?** Film the meter with the phone. Clip the 1 kΩ across the SB175's two contacts. Take the time until the voltage has halved: `____ s`. Resistor off.
+8. Millifarads: that time × 1.44. `____ mF` <!-- calc: t = R C ln 2; C[mF] = t[s] / (1 kohm x 0.693) -->
+9. Milliamps the inverter draws: millifarads × 2, divided by the seconds from line 6. `____ mA` <!-- calc: I = C dV/dt -->
+10. Fill in the table. After 10 min with the contactor open and no page open, the board switches itself off. <!-- src: pc_idle.h open_limit 10 min; an open page counts as use while open -->
 
 | Check | How | Limit | Reading |
 |---|---|---|---|
-| Pair 1 | web page | 3.00 to 3.60 V <!-- src: pack_core.h PC_CELL_LO_MV 3000, PC_CELL_HI_MV 3600 --> | `reading ____ V` |
-| Pair 2 | web page | same | `reading ____ V` |
-| Pair 3 | web page | same | `reading ____ V` |
-| Pair 4 | web page | same | `reading ____ V` |
+| Pairs 1 to 4 | web page | each 3.00 to 3.60 V <!-- src: pack_core.h PC_CELL_LO_MV 3000, PC_CELL_HI_MV 3600 --> | `____ / ____ / ____ / ____ V` |
 | Page against meter, each pair | meter on the two bars of that pair | within 10 mV ⚠️ my limit; the board's own meter is good to 5 mV <!-- src: dashboard text "the meter is only good to 5 mV" --> | `worst ____ mV` |
-| Pack voltage | web page and meter, B+ ring to pack minus | over 10.5 V <!-- src: PC_MIN_STACK_MV 10500 -->, both the same within 0.1 V ⚠️ my limit | `reading ____ V` |
-| Cell temperatures | web page | all near room temperature, not more than 10 °C apart <!-- src: selftest.c B2: over 10 K warns, over 20 K fails --> | `reading ____ °C` |
-| Current | web page | 0 A, within 2 A <!-- src: PC_IDLE_MA 2000 --> | `reading ____ A` |
-| DC outlet | meter, SB175 + to − | under 1 V, 5 min after the self-test | `reading ____ V` |
-| Self-test | web page: no fault; the page `http://192.168.4.1/status` for the details | passed, or incomplete with only M1 and M2 not tested: that is normal without mains <!-- src: section 7.40 --> | `____` |
-| Precharge with the real inverter | the status page: step P3 of the self-test. It lifts the DC side to within 1 V of the pack in half a second, now for the first time with the inverter on it <!-- src: selftest.c P3; bench-checks.md 16b --> | P3 passed, no fault 9 or 21 | `____` |
+| Pack voltage | web page and meter, B+ ring to pack minus | over 10.5 V <!-- src: PC_MIN_STACK_MV 10500 -->, both the same within 0.1 V ⚠️ my limit | `____ V` |
+| Cell temperatures | web page | all near room temperature, not more than 10 °C apart <!-- src: selftest.c B2: over 10 K warns, over 20 K fails --> | `____ °C` |
+| Current | web page | 0 A, within 2 A <!-- src: PC_IDLE_MA 2000 --> | `____ A` |
+| Self-test | web page: no fault; `http://192.168.4.1/status` for the details | passed, or incomplete with only M1 and M2 not tested: normal without mains <!-- src: section 7.40 --> | `____` |
+| **Precharge reaches the pack** | line 5, and step P3 on the status page | within 1 V of the pack, P3 passed <!-- src: selftest.c P3; bench-checks.md 16b --> | `____ V` |
+| **Inverter held off** | line 9 | 6 mA or less <!-- src: bench-checks.md 16b --> | `____ mA` |
+| **Capacitors on the DC side** | line 8 | 0.5 to 4.7 mF, the range the firmware was simulated for <!-- src: runtime-safety.md section 4; bench-checks.md 16a (b) --> | `____ mF` |
 | Fault number on the front | look at the display | none | `____` |
+
+Lines 6 to 9 are my way of taking two bench checks with a meter instead of a log. ⚠️ Not tried yet.
 
 **Any box outside its limit: stop, and don't close the contactor.** Hold the button 10 s and let go, board off.
 
+**Normal, though it looks alarming:** black front, "charge not known yet", no time left, empty history, "Insulation monitor not calibrated". <!-- src: firmware answers 24 Dec item 3 --> That monitor should get its zero at this point, in the healthy pack, but the firmware doesn't take a value yet. So the two shell lines in 12.1 are the only insulation check you have here. <!-- src: bringup.md 22a -->
+
 **If it's wrong:**
 - A fault number on the front, above a red E: look it up in 14.9, the fault table.
-- "Incomplete" with P checks not tested, and the DC outlet still reads over 1 V: the outlet is holding charge. The board tries again every 60 s by itself. Wait 5 min. <!-- src: selftest.c: P checks not tested when LOAD+ is 1.0 V or more, retry 60 s -->
+- "Incomplete" with P checks not tested: the outlet was still over 1 V when the test ran. Hold the 1 kΩ across it for 30 s. The board tries again every 60 s by itself. <!-- src: selftest.c: P checks not tested when LOAD+ is 1.0 V or more, retry 60 s -->
 - One pair differs from your meter by more: J1 isn't level, or a tap screw is loose. Board off, then J1 out, and look.
-- P3 fails, or fault 9: something on the DC side draws current. Most likely the inverter isn't held off by its remote relay. Don't close. Section 7, inverter's remote relay.
+- P3 fails, fault 9, or more than 6 mA: the inverter isn't held off by its remote relay. Don't close. 7.34.
+- Under 0.5 or over 4.7 mF: the firmware's check of the precharge fuse isn't proven for that value. Write it down, leave it open, and ask.
 - No Wi-Fi: go close, 1 m. The jack has no antenna yet. Still nothing: the board isn't awake, or it runs a bring-up build. Section 7.
 
 ### 12.6 First close of the contactor
@@ -201,6 +240,8 @@ From here the strap is live, all the way to the contactor.
 **Second person:** in the room, because this is the first time the whole power path is live.
 
 **Why unloaded:** a mistake shows itself with the least energy behind it.
+
+**The inverter stays connected,** held off by its remote relay. The firmware needs its capacitors: with nothing at all on the DC side it takes the outlet's quick jump for a blown fuse and refuses with fault 21. That is why the gate in 12.5 comes first. <!-- src: pack_core.c PC_PRE_GATE, E_PRE_OPEN; bench-checks.md line 6; bringup.md 17a -->
 
 1. Look once more: nothing in the SB175, nothing in the outlet's place, no tool on the pack, cardboard over the cells, CN500 taped.
 2. Face away from the copper, glasses on. Press the button short, once, and let go. A press shorter than 1.5 s closes. <!-- src: st_button.h short 30 ms to 1.5 s -->
@@ -221,7 +262,7 @@ From here the strap is live, all the way to the contactor.
 - Fault 9 (precharge timed out): something loads the DC side. Look for a load, or an inverter that's switched on.
 - Fault 22 (contacts didn't close): **before you press again,** measure the 50 A inverter fuse.
 
-**Stop if:** you hear crackling, see a flash, or smell something. Press the button. If the contactor doesn't open, hands off and go to 14.8.
+**Stop if:** you hear crackling, see a flash, or smell something. Press the button. If the contactor doesn't open, hands off and go to 14.11. Smoke, sparks or hissing: 14.8.
 
 The design wants the contactor to release within 25 ms. ⚠️ You can't see that here. It was a scope reading on the bench in section 7. <!-- src: bringup.md step 23, step 15 -->
 
@@ -232,12 +273,13 @@ The design wants the contactor to release within 25 ms. ⚠️ You can't see tha
 
 1. Contactor closed. Meter red on the SB175 contact you marked +, black on the other. Expect about **+13 V**. `reading ____ V`
 2. Press the button once. One clack. The contactor is open.
-3. Meter again, same place. It falls toward 0 V. The inverter's capacitor can hold it up for a while.
+3. Meter again, same place. It falls slowly. **"Contactor open" doesn't mean the terminals are dead:** the inverter's capacitors can hold them near pack voltage for minutes. With 4.7 mF and only the board's own bleed resistor it takes about 20 min to get under 1 V. ⚠️ Calculated. Always measure. <!-- calc: 100 k x 4.7 mF = 470 s; ln(13.2/1) = 2.58; 1213 s -->
+   To be quicker, hold a 1 kΩ resistor across the two contacts with clip leads: about 15 s. <!-- calc: 4.7 s x 2.58 = 12 s; 14.6 V: 0.21 W, under its 0.25 W -->
 4. Hold the button 10 s and let go. The board switches off. The page stops answering.
 5. Unplug J8 by its housing. Put the button away.
 6. Make the label for the outside, beside the SB175: "12 V LiFePO4, 14.6 V max. Never connect another battery here." Stick it on in 12.27.
 
-**Check:** no page, no display, SB175 under 1 V. `reading ____ V`
+**Check:** no page, no display, SB175 under 1 V before you go on. `reading ____ V`
 **If it's wrong:** reads **−13 V**: open the contactor and swap the marks on the housing, not the bars. Then check that the housing's + and − match the plug you'll use.
 
 **You can stop here for the night.** The strap may stay in: contactor open, board off, cardboard over everything, lid resting loosely on top as a cover. Nobody else touches it.
@@ -327,106 +369,65 @@ Compare with 9.13 and 9.23: `____`. A joint that got worse since then is moving.
 
 ![Outlet from inside: L, N and G lugs, latches](fig/12-outlet-inside.png)
 
-### 12.12 Inlet into the lid, and its two solder joints
-*README 17 (b) · 60 min · live: nothing at the lid. The mains lead's other end is in the charger, which isn't connected to a wall*
+### 12.12 Inlet into the lid, then do 6.26
+*README 17 (b) · 15 min, plus 6.26 · live: pack plus at the main fuse block, under the cardboard. The mains lead's other end is in the charger, which isn't connected to a wall*
 
-The lengths and sleeves are the same as in 6.26. Work from this page.
-
-**Second person:** in the house, as in 6.26. You solder beside the open pack.
+**Second person:** in the room from here to the end of 12.14, because you solder and crimp beside the live main fuse block.
 
 **Have ready**
-- [P13a] ×1 Mains inlet, Schurter 6100-3, 3-144-633 (Newark), its 80 mm green/yellow lead already soldered on (section 6, C17)
+- [P13a] ×1 Mains inlet, Schurter 6100-3, 3-144-633 (Newark), its 80 mm earth lead already soldered on (from 6.10)
 - [S10] ×2 Button head M3 × 10 (Bolt Depot)
 - [S11] ×2 Split washer M3 (Bolt Depot)
 - [S12] ×2 Nut M3 (Bolt Depot)
-- Glue-lined heat-shrink 1/4 inch (Qualtek Q5-3X-1/4), two pieces of 12 mm
-- The mains lead's black (L) and white (N) ends: the lug's hole comes 350 mm from the tip in the charger's plug, up to 10 mm more, at the pen mark from 6.9; then 6 mm stripped <!-- src: C15 sheet: L and N 350 +10/-0, strip 6 -->
 
-**Tools:** small torque driver (0.1 to 1.2 N·m) with the 2 mm hex bit, 5.5 mm spanner, soldering iron with a wide tip, solder, flux, tweezers, heat gun, small crocodile clip as heat sink.
+**Tools:** small torque driver (0.1 to 1.2 N·m) with the 2 mm hex bit, 5.5 mm spanner.
 
-**Mount it**
 1. The inlet goes in from the **inside**. Its three pins look out through the lid's face. The flange lies against the inside of the lid.
 2. **Right way round:** the earth pin is the one alone in the middle row. Its green/yellow lead must point toward the lid stud.
 3. Screws from outside, heads outside. Inside: split washer, then nut.
 4. Tighten each to **0.4 N·m**, holding the nut with the spanner. <!-- src: README 17 (b) -->
+5. **Now do 6.26:** black to L, white to N, boots on. Then come back here.
 
-**Solder L, then N**
-5. On the inlet, find L and N. They are moulded beside the lugs. Black goes to L, white goes to N. Say it aloud, then look again.
-6. **Slide a 12 mm boot onto the wire now** and push it 50 mm back. Forgetting it is the classic mistake here.
-7. Clean the lug with alcohol. Put a touch of flux on it.
-8. The stripped end is 6 mm. Hook it through the hole in the lug and fold it back flat against the lug. The lug is 3.5 mm wide and 0.8 mm thick. <!-- src: README lid wiring; hole not dimensioned by Schurter --> ⚠️ Schurter doesn't give the hole's size. If the strands don't go through, wrap them at least half way round the lug instead. No loose strand.
-9. The insulation ends within 2 mm of the lug. Hold the wire with the clip so that it can't move.
-10. Heat lug and wire together. Touch the solder to the **lug**, not the iron. Take the solder away when it has run through, then the iron. Aim for about 3 s, at most 5 s. The lug sits in plastic. ⚠️ My figures.
-11. Don't move it until it's dull-set. Blow on nothing.
-12. Look with a magnifier: solder has run up both sides, the edges thin out to nothing, you can still see the shape of the strands. No ball, no grey crust, no spike.
-13. Let it cool. **Pull 20 N for 10 s**, straight along the wire. That's a 2 kg weight. <!-- src: README lid wiring / C15 sheet: 20 N, 10 s -->
-14. Slide the boot over the lug, the joint and at least 5 mm of the insulation. Shrink it from the lug outward until glue shows at both ends. Keep the hot air off the inlet's body.
-15. Repeat with N.
-16. The mains lead's green/yellow wire is longer, 460 mm. It isn't soldered here. It goes on to the earth splice in 12.14. <!-- src: C15 sheet: PE 460 -->
+**Check:** the inlet doesn't move in the lid. Black on L, white on N, no bare metal on either.
+**If it's wrong:** the plastic round a lug went soft or a lug moved while soldering: the inlet is scrap. There is one in the order.
 
-**Check:** black on L, white on N, green/yellow on earth. No bare metal visible on L or N, tug holds, boots don't slide.
-**If it's wrong:**
-- The joint moved, looks grey or breaks at 20 N: cut the boot off, wick the solder away, cut the wire back, strip again. Each wire can lose about 10 mm, so there is one second try. <!-- src: C15 sheet 350 +10/-0; section 6.26 -->
-- Plastic round the lug is soft or has moved: the inlet is scrap. There is one in the order.
+### 12.13 Outlet: do 6.27
+*README 17 (c) · 5 min, plus 6.27 · live: as in 12.12*
 
-![Inlet from inside: which lug is L, N and earth; the boot over a finished joint](fig/12-inlet-lugs.png)
-
-### 12.13 Outlet: solder the inverter's mains lead
-*README 17 (c) · 60 min · live: nothing at the lid*
-
-This is 6.27, with the solder work in full. Do it once, from this page.
+**Second person:** in the room, as in 12.12.
 
 **Have ready**
-- [V16] ×1 Cable C16, inverter mains output (cable vendor): black and white 280 mm, green/yellow 300 mm, free ends stripped 6 mm and tinned <!-- src: C16 sheet -->
-- Thin-wall heat-shrink 1/4 inch, Qualtek Q2-F3X-1/4 (from 6.1), two pieces of 15 mm
-- One cable tie 100 mm (counted in 6.27)
-- Outlet earth lead, green/yellow 18 AWG, cut 130 mm and stripped 6 mm at one end (6.27). It is trimmed to 120 mm at the splice
+- [V16] ×1 Cable C16, inverter mains output (from 6.22)
+- The outlet's earth wire and sleeves (from 6.1)
 
-**Tools:** as in 12.12.
+1. Do 6.27: black to L, white to N, both earth wires to G, and the tie.
+2. The other end of C16, the 6-way plug, stays unplugged. Lay it on the towel.
 
-1. On the outlet, find L, N and G. **Right way round:** seen on the face, the **narrow** slot is L and the wide slot is N. G is the round one. Black on L, white on N.
-2. Try both green/yellow wires together in the hole of the G lug: C16's and the outlet earth lead. ⚠️ Two 18 AWG wires in one lug: nobody has tried it. If they don't both go in, put one through the hole and lay the other flat against the lug from the other side, bound with one loose strand.
-3. **Slide a 15 mm sleeve onto C16's black and another onto its white now.** None on the green/yellow.
-4. Solder L, then N, then G, exactly as in 12.12, lines 7 to 13. The outlet's lugs are thin brass, 0.6 mm: they heat faster than the inlet's. <!-- src: lid-parts.md: 738W-X2/35 lugs t 0.6 -->
-5. On G, solder both wires in one go. Pull each by itself.
-6. Slide the sleeves over the L and N lugs and shrink them. This sleeve has no glue. It must reach over the insulation by several mm.
-7. One cable tie round all three C16 leads, 20 mm below the lugs. Head away from the lugs.
-8. The other end of C16, the 6-way plug, stays unplugged. Lay it on the towel.
+**Check:** seen on the outlet's face, the **narrow** slot is the one with the black wire, the wide slot has the white one, the round one has two green/yellow.
+**If it's wrong:** 6.27. There is one outlet and one C16 in the orders.
 
-**Check:** L black, N white, G two green/yellow. No strand sticks out. Each wire held 20 N for 10 s.
-**If it's wrong:** as in 12.12. C16 has little spare length: every cut costs 6 mm, and it must still reach the inverter. Ask before a third try.
+### 12.14 Earth splice: do 6.28, then fit it on the lid stud
+*README 17 (d) · 10 min, plus 6.28 · live: as in 12.12*
 
-![Outlet lugs soldered: L black, N white, two earth wires on G, tie 20 mm below](fig/12-outlet-soldered.png)
+**Second person:** in the room, as in 12.12.
 
-### 12.14 Earth splice on the lid stud
-*README 17 (d) · 35 min · live: nothing at the lid*
-
-The crimp is 6.28, the same splice you practised in 6.3. Do it once, from this page.
-
-**Why:** four earth wires meet in one ring here. Every earth in the pack hangs on this crimp and this nut.
+**Why:** four earth wires meet in one ring here. The inlet, the outlet and the lid all hang on this crimp and this nut.
 
 **Have ready**
-- One yellow M4 ring, TE 35605 (counted in 6.28)
+- The four earth wires in their yellow ring (from 6.28)
 - [S19] ×1 Conical spring washer M4 (McMaster)
 - [S2] ×1 Thin nut M4, zinc-plated steel (McMaster)
-- Four green/yellow 18 AWG wires: from the inlet (80 mm), from the outlet (120 mm), from the mains lead (460 mm), and the chassis lead (370 mm, its other end on the front stud) <!-- src: README 17 (d) and PE splice note -->
 
-**Tools:** crimper with TE PIDG 12-10 yellow die (section 6), stripper, large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm **deep** socket.
+**Tools:** large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm **deep** socket, paint pen.
 
-1. Trim each to its length, measured to the middle of the ring's hole: 80, 120, 460 and 370 mm, up to 10 mm more. Strip each 7 mm. Don't nick a strand. <!-- src: sheets C15, C17 -->
-2. Lay them two over two and push all four into the ring's barrel together. Every strand goes in. The insulation goes into the yellow sleeve.
-3. **Right way round:** the wires leave the ring toward the inlet. The ring's tongue points the other way, toward the side with the small antenna hole. Look before you squeeze.
-4. Crimp in the yellow nest, until the tool releases by itself.
-5. **Pull each wire by itself with 40 N**, a 4 kg weight. <!-- src: README 17 (d) -->
-6. Ring onto the lid stud, flat on the lid.
-7. Spring washer. **Hollow side toward the ring.** Then the thin nut, by hand.
-8. **1.6 N·m.** Hold the ring so that it doesn't turn. Paint a stripe. Write down the date and time: `____`. The 24 h wait of 12.19 starts here. <!-- src: README 17 (d) -->
-9. Press the four wires down toward the lid's plate. None may stand up by more than the ring's sleeve, because the inverter's parts come close under the lid.
+1. Do 6.28. Come back when each wire has held its pull.
+2. Ring onto the lid stud, flat on the lid. **Right way round:** the wires leave the ring toward the inlet, its tongue points the other way.
+3. Spring washer. **Hollow side toward the ring.** Then the thin nut, by hand.
+4. **1.6 N·m.** Hold the ring so that it doesn't turn. Paint a stripe. Write down the date and time: `____`. The 24 h wait of 12.19 starts here. <!-- src: README 17 (d) -->
+5. Press the four wires down toward the lid's plate. None may stand up by more than the ring's sleeve, because the inverter's parts come close under the lid.
 
-**Check:** continuity from the lid stud to the inlet's earth pin and to the outlet's G lug: both beep. None of the four wires turns or slides in the barrel.
-**If it's wrong:** one wire pulls out: cut the ring off, cut and strip all four again. A new crimp costs each wire about 10 mm, which is all the tolerance there is: one second try. The order has 4 rings, and the trial crimps in section 6 used some.
-
-![The splice on the lid stud: ring, washer hollow side down, nut; which way the tongue points](fig/12-earth-splice.png)
+**Check:** continuity from the lid stud to the inlet's earth pin and to the outlet's G lug: both beep.
+**If it's wrong:** the washer is upside down when its raised centre touches the ring. Undo, turn it, tighten again. A crimp that lets go: 6.28 says what a second try costs.
 
 ### 12.15 Button into the lid
 *README 17 (e) · 10 min · live: nothing*
@@ -472,7 +473,7 @@ The crimp is 6.28, the same splice you practised in 6.3. Do it once, from this p
 
 L and N at the **inlet** may show some resistance to each other: the charger is connected to them. That's normal. Write it down: `____ Ω`. A dead short, under 1 Ω, isn't.
 
-**If it's wrong:** L and N swapped: undo both joints and solder them again. The boots are used up. Q5-3X comes as 1.2 m, so there is plenty.
+**If it's wrong:** L and N swapped: undo both joints and solder them again, as in 6.26 or 6.27. The boots are used up. Q5-3X comes as 1.2 m, so there is plenty.
 
 ### 12.17 Mains test 2: earth, 10 A through every path
 *README 17 (h) · 60 min · live: nothing in the test path; the pack's plus is live under the cardboard*
@@ -507,7 +508,7 @@ The inverter's case isn't in this list. Its earth arrives with C16's plug, so it
 
 **Why:** continuity finds a wrong wire. Only high voltage finds a wire that nearly touches: a strand, a nick, a melted boot.
 
-**Second person:** in the house. The tester's current is small, but it bites.
+**Second person:** in the room. The tester's current is small, but it bites.
 
 **Tools:** insulation tester, 500 V DC, reads at least to 1000 MΩ (Multicomp Pro 72-9400A, not ordered yet). <!-- src: hardware-bom.md T10: 500 V, to 5 Gohm -->
 
@@ -645,7 +646,7 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 | Insulation, outlet side | 12.18 | 100 MΩ or more | `____ MΩ` |
 | Insulation, inlet side | 12.18 | 20 MΩ or more | `____ MΩ` |
 | Antenna jack to lid | 12.23 | open | `____` |
-| Boots on all four mains joints | look | no bare metal | `____` |
+| Sleeves on all four mains joints | look | no bare metal | `____` |
 | Charger's switch and setting | written on the record sheet in section 8 | on, taped; 2-stage; 14.2 V, within 0.05 V <!-- src: README 0a --> | `____ V` |
 | Inverter's earth and neutral test | record sheet, section 8 | both legs near 60 V to earth, or a GFCI adaptor is on the outlet | `____ V, ____ V` |
 | Wall cord | look | in another room | `____` |

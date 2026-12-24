@@ -1,14 +1,32 @@
 ## 1. Start here
 
-This plan takes the pack from closed parcels to its first full charge and discharge. You need nothing else beside it: no other document, no drawing. Every step says what to pick up, which way round it goes, how tight, what proves it's right, and what to do if it isn't.
+This plan takes the pack from closed parcels to its first full charge and discharge. You need no other document.
 
-**In an emergency turn to the next page.** Read it once now, before you need it.
+**In an emergency: next page.** Read it once now, before you need it.
 
 ### Can it be built in one night?
 
-**No.** The hands-on work adds up to about **{total} hours**, by my estimate for one person doing each step for the first time. Nobody has timed any of it. ⚠️ On top come waits that no extra hands can shorten.
+**No.** The hands-on work adds up to about **{total} hours**, by my estimate for one person doing each step for the first time. Nobody has timed any of it. ⚠️ About half is building, half is checks and tests (page 3). On top come waits that no extra hands can shorten.
 
-**What can be one night is the assembly itself.** If everything before it is finished, section 11 puts the pack together in about {h:11} hours: module into the case, decks, power bay, inverter, board, leads. Better in two evenings: {h:11.1-11.10} hours to the end of step 11.10, and {h:11.11-11.22} hours for the rest. After that night the pack is built but not proven. Closing it, testing its mains wiring and the first charge take another {h:12} and {h:13} hours.
+**What can be one night is putting it together.** If everything before it is finished, the module, decks, power bay, inverter, board and leads go into the case in about {h:J+K} hours. Two evenings are better: {h:J} hours for sitting J, {h:K} for sitting K. That builds the pack but doesn't prove it: closing it with its mains tests takes another {h:L} hours, and first power and charge {h:M}.
+
+{contents}
+
+{emergency}
+
+### Where the {total} hours go
+
+{hours}
+
+"Building" can't be left out. "Checks" are the inspections, meter readings, trial crimps and tests that find a fault before it burns something or strands the build; I don't recommend skipping any. "Can wait" is for after the pack is in use.
+
+**What would save time** (my estimates ⚠️):
+
+- **A second person** has to be there for {person} steps anyway, and can count parcels while you crimp or tap. That saves you up to about {h:B} hours, but none of the waits.
+- **Ready-made power leads and earth leads** would remove most of sitting D, about 8 of its {h:D} hours. No price has been asked, and the vendor would need drawings for them.
+- **Building the firmware images** (7.13 and 7.14, {h:=7.13-7.14} hours) can be done for you on the server.
+
+### The waits
 
 | Wait | How long | Who requires it | Can other work go on? |
 |---|---|---|---|
@@ -32,34 +50,20 @@ The eight vendor cables are the fourth unknown: they aren't ordered yet, so they
 
 ### The sittings
 
-| | Work | Section | Hours | Waits for |
-|---|---|---|---|---|
-| **A** | Tools, work area, safety | 2, 3 | {h:2+3} | nothing |
-| **B** | Open and count each parcel | 4 | {h:4} | each parcel |
-| **C** | Sort and mark the cells | 5 | {h:5} | nothing, they're here |
-| **D** | Trial crimps, then your own cables | 6.1 to 6.24 | {h:6.1-6.24} | DigiKey, Powerpole crimper; C10 also the vendor's C05 |
-| **E** | Test the bought parts alone | 8 | {h:8} | each part, a bench supply |
-| **F** | Flex and LED board | 7.1 to 7.5 | {h:7.1-7.5} | those boards, about 31 December to 8 January |
-| **G** | Metal, earth joints, power bay, decks | 9.1 to 9.21 | {h:9.1-9.21} | SendCutSend, from 5 January |
-| **H** | Cell module, then its 24 h | 10 | {h:10} | F and G |
-| **I** | Control board: solder, flash, test | 7.6 to 7.40 | {h:7.6-7.40} | the board, five vendor cables |
-| **J** | Assembly, first half | 11.1 to 11.10 | {h:11.1-11.10} | G and H, a second person |
-| **K** | Board onto deck 2, contactor lead, assembly, second half | 9.22 to 9.25, 11.11 to 11.22 | {h:9.22-9.25+11.11-11.22} | I |
-| **L** | Fuse, strap, first close, lid, mains tests | 6.25 to 6.28, 12 | {h:6.25-6.28+12} | K |
-| **M** | First power, first charge, load test | 13 | {h:13} | L, a released pack image |
+{sittings}
 
 Every sitting ends in a state you can leave alone overnight. From the middle of H on, that means covered, labelled and out of reach: the module is live and has no switch.
 
-**The earliest finish.** Everything up to J can be done before the control board arrives. After it, about {h:7.6-7.40+9.22-9.25+11.11-11.22+6.25-6.28+12+13} hours are left. At 4 hours an evening that is about {e:7.6-7.40+9.22-9.25+11.11-11.22+6.25-6.28+12+13} evenings from the day the board and its cables are here. ⚠️ It assumes that nothing fails and nothing is missing.
+**The earliest finish.** Everything up to J can be done before the control board arrives. After it, about {h:I+K+L+M} hours are left. At 4 hours an evening that is about {e:I+K+L+M} evenings from the day the board and its cables are here. ⚠️ It assumes that nothing fails and nothing is missing.
 
 ### What you can do now, to the end of December
 
 In this order. None of it needs a parcel that hasn't come.
 
-1. Read sections 2 and the emergency page. ({h:2} h)
+1. Read sections 2 and the emergency page. ({h:=2} h)
 2. Go through the tool list in 3.2 and mark each tool "have it", "borrow" or "buy". Three of them block whole sittings: the 10 A bench supply, the Powerpole crimper and the insulation tester.
 3. Set up the work area (3.7).
-4. Check, order and mark the cells (section 5), then store them again. ({h:5} h)
+4. Check, order and mark the cells (section 5), then store them again. ({h:C} h)
 5. Count what is already here: cells, inverter, shunt (4.2).
 6. With a bench supply: the inverter alone (8.3, 8.4) and the shunt (8.8).
 7. Look at the plug on the shunt's own cable and note how many ways it has, 8 or 10 (6.23).

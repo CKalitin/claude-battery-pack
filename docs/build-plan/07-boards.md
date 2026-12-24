@@ -353,7 +353,7 @@ R_BLEED, the 100 kΩ resistor across TP304 and TP901, isn't fitted yet. It goes 
 ### 7.13 Set up the laptop
 *bring-up step 3 · 20 min · live: nothing*
 
-**Why:** the images are built on your server, where the tools already are. The laptop only copies them onto the board and shows the console.
+**Why:** the images are built and signed on your server. Do lines 1 to 4 there too: the signing in 7.39 uses the same tool. The laptop only copies them onto the board and shows the console.
 
 **Tools:** laptop with Python 3, a USB-C **data** cable (many only charge; not ordered yet).
 
@@ -419,7 +419,7 @@ grep BRINGUP_OTP ~/bms-build/*/bu/sdkconfig.bms
 
 The pack image is built in 7.39, when the shunt's sign is known.
 
-**Check:** both builds end with `SUCCESS`. Step 4 shows `is not set` for `bringup` and `=y` for `otp`. BUILDRESULT
+**Check:** both builds end with `SUCCESS`. Step 4 shows `is not set` for `bringup` and `=y` for `otp`. Both images are 993,376 bytes; a build takes 5 to 7 minutes. <!-- built on the server 24 Dec 2026, all three images SUCCESS; never flashed to a board -->
 **If it's wrong:** you changed a switch after a build: delete the file `sdkconfig.bms` in that folder and build again, or the old value stays.
 
 ---
@@ -976,15 +976,15 @@ echo CONFIG_BMS_K1101_FITTED=y >> sdkconfig.defaults
 echo CONFIG_BMS_LOADP_BLEED=y >> sdkconfig.defaults
 echo CONFIG_BMS_SHUNT_SIGN=1 >> sdkconfig.defaults
 rm -f sdkconfig.bms
-heavy-run ~/.venvs/pio312/bin/pio run -t menuconfig
+~/.venvs/pio312/bin/pio run -t menuconfig
 ```
 
 4. In the menu type your own **Wi-Fi password** (8 to 63 characters) and **website password** (16 to 64 characters). Save and leave. Don't put either in a file that gets shared.
-5. Build and sign:
+5. Build and sign. The build ends with `SUCCESS`, the signing with `right key PASS, wrong key rejected, unsigned rejected`:
 
 ```
 heavy-run ~/.venvs/pio312/bin/pio run
-export PATH=$HOME/.platformio/packages/tool-esptoolpy:$PATH
+source ~/bms-tools/bin/activate
 bash ~/agents/main-battery/lanes/firmware/fw/esp/sign_fw.sh .pio/build/bms/firmware.bin
 ```
 

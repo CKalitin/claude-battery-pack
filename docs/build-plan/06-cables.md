@@ -1,6 +1,6 @@
 # 6 Cables
 
-At the end of this section every cable, C01 to C17, is made or checked, except the joints that can only be made at the lid (6.26 to 6.28). Before you start, count the DigiKey and Newark parcels (section 4) and have the tools of section 3 out. The work takes about 10 h 40 min: 3 h 30 min before README step 0, 5 h 40 min at the bench and 1 h 30 min at the lid. Nothing here is connected to a cell, so you can stop safely after any step except between crimping and pull testing.
+At the end of this section every cable, C01 to C17, is made or checked, except the joints that can only be made at the lid (6.26 to 6.28). Before you start, count the DigiKey and Newark parcels (section 4) and have the tools of section 3 out. The work takes about 10 h 45 min: 3 h 30 min before README step 0, 5 h 45 min at the bench and 1 h 30 min at the lid. Nothing here is connected to a cell, so you can stop safely after any step except between crimping and pull testing.
 
 **README n** in each step says when it has to be ready. The trial crimps come first because a bad crimp on a real cable costs a wire and a terminal, and some spares are down to one.
 
@@ -483,7 +483,7 @@ When you fit them: bend no tighter than 9 mm radius and never inside a sleeve. A
 4. Hang 2.1 kg on each end for 10 s, then shrink the sleeve over the ring's barrel.
 5. Label both ends **P1b RELAY 87**.
 
-**Right way round:** push-on to relay tab 87, ring to the outer stud of the double fuse block.
+**Right way round:** push-on to relay tab 87, ring to the outer stud of the double fuse block 2151. **Never on the main fuse block 5191:** there the board can't switch the charger wire off, and only 250 A protects a 10 AWG wire. <!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 4 -->
 
 **Check:** 390 to 400 mm. Tip to ring 0.1 Ω or less. The push-on grips a relay tab and comes off by hand with a firm pull. <!-- src: README step 9a -->
 **If it's wrong:** loose on the tab: compare with your readings in 6.1a. Three spare push-ons are left after the trials, one spare ring.
@@ -503,8 +503,21 @@ The vendor builds to drawings, so check each cable when it arrives, before any o
 
 ![Pin numbers of the four plugs, seen from the wire side, latch on top](fig/06_minifit_pins.png)
 
+Pin 1 is **bottom right**. The numbers run right to left, bottom row first. Go by position and colour, not by numbers moulded on the plug: Molex says those can vary. <!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 2 -->
+
+| Cable, plug | Top row, left to right | Bottom row, left to right |
+|---|---|---|
+| C02, J3 | black, empty, orange | empty, red, empty |
+| C04, J4 | black | red |
+| C05, J6 | empty, white, empty | blue, empty, red |
+| C06, J7 | brown | white |
+| C07, J8 | black | blue |
+| C08, J5 and LED board | black, black | orange, red |
+
+<!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 2 pin table, placed with the pin positions above. C09 and C16 have JST plugs: see 6.21 and 6.22 -->
+
 **On every cable:**
-- Compare the colours with the table, then measure each wire end to end: under 1 Ω to its own pin, open to all others. Touch the pin at the front of the plug, don't push the probe in.
+- Compare the colours by position with the table above, then measure each wire end to end: under 1 Ω to its own pin, open to all others. Touch the pin at the front of the plug, don't push the probe in.
 - From the front, all metal pins sit at the same depth. Tug each wire by hand: it must not move back.
 - At the crimp no strand sticks out and the insulation is gripped.
 - J3 and J6 are both 6-way. J4, J7 and J8 are all 2-way. **Only the label tells them apart**, so a cable without its label gets one now. The list of what goes wrong is in 6.23b.
@@ -512,12 +525,12 @@ The vendor builds to drawings, so check each cable when it arrives, before any o
 ### 6.15 C02: board supply and pack taps
 *README 7 · 10 min · live: nothing*
 
-**Why:** red and orange have no fuse until the board. That is why they are short and why their length has an upper limit. <!-- src: sheet C02 -->
+**Why:** a ring on the wrong stud can start a fire, so each ring gets its stud's name here. Red and orange also have no fuse small enough for their wire until the board, only the 250 A and the 50 A. That is why their length has an upper limit. <!-- src: sheet C02 -->
 
 **Have ready**
 - cable C02 (cable vendor)
 
-**Tools:** meter, rule
+**Tools:** meter, rule, paper labels, tape, pen
 
 | Pin | Seen from the wires | Colour | Length, mm | Ring goes to |
 |---|---|---|---|---|
@@ -529,14 +542,19 @@ The vendor builds to drawings, so check each cable when it arrives, before any o
 <!-- src: sheet C02 rev AH: 162 -0/+5, 150 -0/+5, 380 +10/-0 -->
 
 1. Check colours, pins and lengths against the table.
-2. Check that each tail has its own label: B+, LOAD+, GND. The plug says POWER J3.
+2. The plug says POWER J3. The three tails say B+, LOAD+ and GND. Add a label with the stud's name 30 mm behind each ring:
+   - red: **B+: MAIN FUSE BLOCK 5191, TOP STUD. LAST**
+   - orange: **LOAD+: DOUBLE FUSE BLOCK 2151, INNER STUD**
+   - black: **GND: SHUNT NODE A. NEVER ON A FUSE BLOCK: FIRE**
 3. Put an M8 bolt through each ring.
 4. Count the ties: one, within 25 mm of the plug, and no other. <!-- src: sheet C02 -->
 5. Wrap the B+ ring in Kapton.
 
-**Check:** black is top left, orange top right, red bottom middle. Each ring reads under 1 Ω to its pin and open to the others.
+**The mistake that burns:** the black ring on the 5191 stud. It fits and it reaches. Pack + then runs through C02's black wire, the board and C01's thin black wire to pack -, about 200 to 300 A ⚠️ (an estimate). The wires burn before the 250 A fuse is sure to open. Red and orange swapped is the next worst: the board can overheat. The measurement of this plug in section 11 catches both. <!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 4 -->
+
+**Check:** black is top left, orange top right, red bottom middle. Each label names the stud in the table. Each ring reads under 1 Ω to its pin and open to the others.
 **If it's wrong:** don't move pins yourself, send it back. Black and red swapped puts the pack on the board backwards.
-**Stop if:** red is longer than 167 mm or orange longer than 155 mm. These two have no fuse until the board, so extra length is not allowed. <!-- src: sheet C02 note -->
+**Stop if:** red is longer than 167 mm or orange longer than 155 mm. Up to the board, only the 250 A and the 50 A fuse stand before them, far too big for this wire. Extra length is not allowed. <!-- src: sheet C02 note -->
 
 ### 6.16 C04: contactor coil
 *README 0a · 5 min · live: nothing*
@@ -584,7 +602,7 @@ The vendor builds to drawings, so check each cable when it arrives, before any o
 3. Push red on relay tab 86 and blue on tab 85. Take the reading under Check, then pull them off by hand.
 4. Count the ties: one, within 25 mm of the plug.
 
-**Check:** the three wires on pins 1, 3 and 5 in the colours above. Both push-ons grip. With both on the relay: pin 1 to pin 3 about 90 Ω, and white open to both. <!-- src: lanes/pcb/cables/pin-check-AH.md section 1, reading 2 -->
+**Check:** the three wires on pins 1, 3 and 5 in the colours above. Both push-ons grip. With both on the relay: pin 1 to pin 3 about 90 Ω, and white open to both. <!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 1, reading 2 -->
 **If it's wrong:** the white end is tinned: don't crimp it. Cutting it back makes the wire too short, so ask the vendor for a new cable.
 **Stop if:** white is longer than 165 mm. <!-- src: sheet C05 -->
 
@@ -709,14 +727,15 @@ The vendor builds to drawings, so check each cable when it arrives, before any o
 
 **Check:** earth reads open to L and N, and L open to N.
 **If it's wrong:** L or N on pin 1 puts 120 V on the lid and the case. Send it back, don't move the pins.
-**Stop if:** any wire is in position 2, 3 or 5.
+**Right way round:** ribs and a lock let the plug in only one way. Never force it: backwards, it puts 120 V on the inverter's case and the pack. <!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 4 -->
+**Stop if:** any wire is in position 2, 3 or 5, or the plug needs force.
 
 The plug stays off the inverter until the last mains test at the lid is done. The inverter's surge parts would conduct at 500 V. <!-- src: sheets C15, C17 -->
 
 ### 6.23 C01: the shunt cable you already have
-*README 14 · 10 min · live: nothing*
+*README 14 · 15 min · live: nothing*
 
-**Why:** our notes disagree about its plug. Look at it now, because the second case needs parts that are not ordered.
+**Why:** our notes disagree about its plug. Look at it now, because the second case needs parts that are not ordered. The car's plug also numbers its last four pins differently from ours, so number to number is wrong.
 
 **Have ready**
 - your shunt harness, on the shunt
@@ -724,27 +743,33 @@ The plug stays off the inverter until the last mains test at the lid is done. Th
 **Tools:** meter, rule
 
 1. Count the positions in the plug. **2 × 4** means 8 positions. **2 × 5** means 10 positions, 8 with metal in them.
-2. Follow each wire from the plug to the shunt board with the meter. Go by the signal at the shunt, not by colour: yours may differ from the drawing.
-3. Measure from the plug's front face to where the wires leave the shunt board.
+2. Measure from the plug's front face to where the wires leave the shunt board: ____ mm.
+3. Write your wire colours in the table. They may differ from the drawing.
 
-**If it ends in a 2 × 4:** it should fit J2. Compare it with this table, wires toward you, latch on top.
+**The map goes by signal.** Both plugs are seen with the **wires toward you and the latch on top**.
 
-| Pin | Seen from the wires | Signal | Colour on the drawing | Yours |
-|---|---|---|---|---|
-| 1 | bottom right | +5 V | red | ____ |
-| 2 | bottom, second from right | PIN8, not used by the board | violet | ____ |
-| 3 | bottom, third from right | MISO | blue | ____ |
-| 4 | bottom left | SCK | yellow | ____ |
-| 5 | top right | GND | black | ____ |
-| 6 | top, second from right | NSS | white | ____ |
-| 7 | top, third from right | MOSI | green | ____ |
-| 8 | top left | overcurrent, PIN7 | grey | ____ |
+| Signal | Our plug, 2 × 4, J2 | Colour on the drawing | The car's plug, 2 × 5 | Your colour | Beeps |
+|---|---|---|---|---|---|
+| +5 V | 1, bottom right | red | 1, bottom right | ____ | ☐ |
+| PIN8, not used | 2, bottom, second from right | violet | 2, bottom, second from right | ____ | ☐ |
+| MISO | 3, bottom, third from right | blue | 3, bottom, third from right | ____ | ☐ |
+| SCK | 4, bottom left | yellow | 4, bottom, fourth from right | ____ | ☐ |
+| **GND** | **5**, top right | black | **6**, top right | ____ | ☐ |
+| **NSS** | **6**, top, second from right | white | **7**, top, second from right | ____ | ☐ |
+| **MOSI** | **7**, top, third from right | green | **8**, top, third from right | ____ | ☐ |
+| **Overcurrent, PIN7** | **8**, top left | grey | **5**, bottom left | ____ | ☐ |
 
-<!-- src: sheet C01 rev AH; docs/owner-requirements.md J2 pinout (Chris, 30 Nov), the same map seen from the front; pin 2 has no net: connector-pinout-check.md section 2 -->
+Positions 9 and 10 of the car's plug are empty. On its front, a moulded bridge joins the GND and NSS positions. ⚠️ It is not a catalog plug, so the meter decides, not the number. Joined number to number, the shunt gives no data. <!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 2; docs/tesla-shunt.md section 3a pin map (Chris's own probing), checked row by row; wire view mirrored from its front view; sheet C01 rev AH; docs/owner-requirements.md J2 pinout -->
+
+4. **Continuity, all eight.** One probe in the plug, the other on the same signal at the far end of the lead. Tick a row only if it beeps there and at none of the other seven.
+   - Lead with the car's plug at one end: use the positions in the table.
+   - Wires soldered to the shunt board: GND beeps to the shunt's copper bar. ⚠️ Our notes don't record which of the other seven solder points is which signal. If you didn't note it when you made the lead, stop and ask before it goes on the board.
+
+**If it ends in a 2 × 4:** it should fit J2. All eight rows must agree with the "Our plug" column.
 
 **If it ends in a 2 × 5:** that is the car's own plug. It doesn't fit J2, and no catalog part is known to mate with it. Don't cut anything yet. Do 6.23a. <!-- src: docs/tesla-shunt.md section 3a -->
 
-**Check:** 2 × 4: each pin reaches its own signal and no other, pin 1 is open to pin 5, and the length is about 170 to 180 mm ⚠️ (provisional on the drawing). Label it **SHUNT J2**. <!-- src: sheet C01, 170 +10/-0 PROV -->
+**Check:** 2 × 4: eight ticks, pin 1 is open to pin 5, and the length is about 170 to 180 mm ⚠️ (provisional on the drawing). Label it **SHUNT J2**. <!-- src: sheet C01, 170 +10/-0 PROV -->
 **If it's wrong:** a wire on the wrong pin has to be moved in the plug, with a Mini-Fit extraction tool (not ordered yet). A cable that is longer is fine if the extra can be tied down.
 **Stop if:** pin 1 and pin 5 are swapped or shorted. That is the supply of the shunt's chip.
 
@@ -770,7 +795,7 @@ The plug stays off the inverter until the last mains test at the lid is done. Th
 <!-- src: docs/tesla-shunt.md section 3a pin map (cavity labels from Chris's probing; Molex circuit numbers ⚠️); new plug: docs/owner-requirements.md J2 pinout, sheet C01 -->
 
    In this view only the overcurrent wire changes place: from bottom right to top right.
-2. Tag every wire with its new pin number: +5 V 1, PIN8 2, MISO 3, SCK 4, GND 5, NSS 6, MOSI 7, overcurrent 8.
+2. Tag every wire with its **new** pin number, by signal and never by the old number: +5 V 1, PIN8 2, MISO 3, SCK 4, GND 5, NSS 6, MOSI 7, overcurrent 8.
 3. Lay the cable along its way to J2. Mark the cut for about 170 mm from the shunt board to the front of the new plug. ⚠️ Longer is safe, shorter is not.
 4. Cut one wire at a time, close to the old plug, so that each keeps its tag. Keep the old plug.
 5. Measure one wire: insulation 1.30 to 3.10 mm, size 24 to 18 AWG. ⚠️ The size of the shunt's own wires isn't known. <!-- src: make_sheets.py MFJ limits; docs/harnesses.md box-air NTC row -->
@@ -780,7 +805,7 @@ The plug stays off the inverter until the last mains test at the lid is done. Th
 
 **Right way round:** wires toward you, latch on top, +5 V is bottom right and GND is top right.
 
-**Check:** repeat the measurement of 6.23 on the new plug: all eight signals on their own pins, pin 1 open to pin 5.
+**Check:** before cutting, all eight wires are measured and tagged. Afterwards, all eight tags sit in the "Our plug" positions of 6.23, and each pin beeps to its own wire and no other. Pin 1 is open to pin 5.
 **If it's wrong:** a bad crimp: cut it off and use a spare contact. Each try costs about 5 mm of wire.
 **Stop if:** the wire is thinner than 24 AWG or its insulation is under 1.30 mm. The contact won't hold it.
 
@@ -797,13 +822,13 @@ The plug stays off the inverter until the last mains test at the lid is done. Th
 1. Write the header number big on both faces of each plug: **J2** on C01, **J3** on C02, **J4** on C04, **J5** on C08, **J6** on C05, **J7** on C06, **J8** on C07. <!-- src: bringup.md step 00 -->
 2. Colour the edge of each plug and its header with the same pen.
    The board and section 7 print these as J202 to J208: J2 is J202, and so on.
-3. Plug in this order in the pack, so that a wrong header is already full: **J7** (on the bench, inverter end first), **J2**, **J3**, **J5** (LED board end first), **J6**, **J4**. **J8** goes last, with the lid. In the board tests, J4 also goes in before J8 comes near the board. Read plug and header aloud each time. <!-- src: lanes/pcb/cables/pin-check-AH.md section 1 -->
+3. Plug in this order in the pack, so that a wrong header is already full: **J7** (on the bench, inverter end first), **J2**, **J3**, **J5** (LED board end first), **J6**, **J4**. **J8** goes last, with the lid. In the board tests, J4 also goes in before J8 comes near the board. Read plug and header aloud each time. <!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 1 -->
    Then read every label again. Counting full headers isn't enough: J4 and J7 swapped also fill both. Red and black belong to J4, white and brown to J7.
-   In section 11 you measure the J3 and J6 plugs before they go in.
+   In section 11 you measure the J3 and J6 plugs before they go in. A third reading there, inverter + to inverter -, catches swapped Powerpoles.
    Never plug with the pack connected, except J8 with the contactor open. <!-- src: connector-pinout-check.md section 4; bringup.md -->
 4. A plug that goes in but doesn't click is in the wrong header. Take it out.
 
-In the pack, some of these can't happen because the cable is too short: J3 in J2 or J6, J6 in J3, and J5 in J2 or J6 once its LED end is plugged. On the bench, with loose cables, all of them can. <!-- src: lanes/pcb/cables/pin-check-AH.md section 3, reach -->
+In the pack, some of these can't happen because the cable is too short: J3 in J2 or J6, J6 in J3, and J5 in J2 or J6 once its LED end is plugged. On the bench, with loose cables, all of them can. <!-- src: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 3, reach -->
 
 A smaller Mini-Fit plug can also enter a bigger header at the pin 1 end, without locking. That is read from Molex's drawings and tried with the real parts, without power, in section 7. ⚠️
 
@@ -812,7 +837,7 @@ A smaller Mini-Fit plug can also enter a bigger header at the pin 1 end, without
 | J8 button | J4 | with the coil driver on, pressing the button shorts pack + through the 5 A board fuse and the coil drivers | **board damage** |
 | J7 inverter remote | J4 | up to 14.6 V on the inverter's remote pins, no limit known ⚠️ | **possible inverter damage** |
 | J7 | J6, pin 1 end | pack + on one remote pin ⚠️ | **possible inverter damage** |
-| J7 | J8, or pin 1 end of J5 or J2 | up to 5 V on the remote pins ⚠️ | not known |
+| J7 | J8, or pin 1 end of J5 or J2 | up to 5 V on the remote pins ⚠️. With J7 and J8 swapped, the button no longer does its own job. White and brown is J7, blue and black is J8 | not known |
 | J6 relay and sense | J2, pin 1 end | the charger's 14.2 V reaches the shunt interface chip | **board damage** |
 | J3 board supply | J2, pin 1 end | pack - and LOAD+ land on the shunt pins. Harmless while the load side is dead, not when it is live | **board damage** |
 | J5 LED board | J6, pin 1 end | pack + on the LED board's 5 V. Little current while the LED board has no other path to pack - ⚠️ | **avoid**, LEDs at risk |
@@ -836,22 +861,27 @@ A smaller Mini-Fit plug can also enter a bigger header at the pin 1 end, without
 
 | Part | Fits by mistake | What happens | How bad |
 |---|---|---|---|
-| Red Powerpole (C13) | black inverter contact, and black (C14) on red | the inverter is reversed: its internal fuses open, and its manual says reverse polarity damages it | **inverter damage** |
+| Both red Powerpoles (C13) with both black (C14) | each other's inverter contacts | the inverter is reversed: its internal fuses open, and its manual says reverse polarity damages it | **inverter damage** |
+| **One** red Powerpole with **one** black, or a C13 ring on node B | each other's place | a dead short through the inverter's joined contacts. The 50 A fuse or the inverter's fuses open. A steady 0 Ω from inverter + to inverter - shows it | **inverter damage** |
 | LOWER and UPPER of the same colour | each other's contact | same circuit, but the wire lengths no longer suit | low |
 | C10's yellow push-on | relay 87, and C11's on 30 | nothing: it is the same contact the other way round, and the sense wire moves with C10 | none |
 | C05 red push-on | relay 85, and blue on 86 | nothing: this relay has no diode in the coil | none |
 | C05 blue push-on | relay 30 or 87 | charger or pack + lands on the relay driver, which dies when the relay is switched on. The 90 Ω reading in 6.17 and section 11 catches it | **board damage** |
 | C06 at the inverter, 2-way | fan header CN100, 3-way | should not fit. If it did, the board's contact would short the inverter's 12 V fan supply ⚠️ not tried | low |
 | Fan plug C09, 3-way | remote header CN301, 2-way | should not fit ⚠️ not tried | low |
-| C02's red and orange rings | each other's stud. **Both reach** | with the contactor open, pack + flows through the board to the inverter side: up to 1.3 A, 16 W in a 5 W resistor. No fuse opens. The inverter side is live though the pack looks off. The J3 plug reading in section 11 catches it | **fire risk** |
-| C02's black ring | the 5191 stud | pack + on the board's ground: the supply is reversed and current runs through C01's thin black wire | **wire burns** |
+| C02's red and orange rings | each other's stud. **Both reach** | with the contactor open, pack + flows through the board to the inverter side: up to 1.3 A, 16 W in a 5 W resistor. No fuse opens and the board can overheat. The inverter side is live though the pack looks off. The J3 plug reading in section 11 catches it | **fire risk** |
+| **C02's black ring** | **the 5191 stud. It reaches** | pack + to pack - through C02's black wire, the board and C01's thin black wire, behind only the 250 A fuse. The J3 plug reading catches it | **FIRE** |
+| C02's black ring | the 2151 inverter stud | the board's ground sits on the load side's +. If the contactor closes, a thin wire may burn before the 50 A fuse opens ⚠️ | **fire risk** |
+| C11's or C13's M8 ring | the 5191 stud | goes round the contactor and the small fuse: the board can't switch it off, and only 250 A protects a 10 AWG wire. On the 5191 go only the main fuse, the strap and C02's red ring | **fire risk** |
+| C12's or C14's ring | shunt node A | that current isn't measured, so the board has no overcurrent trip for it. Of the cables, only C02's black ring goes on node A | **no trip** |
 | C10 and C12 at the charger | each other's screw | the charger sits backwards on the pack through the relay. If the relay closes, fuses open and the charger is dead. Red goes in V+, black in V- | **charger damage** |
 | C15 or C16, live and earth | each other's screw, lug or pin | 120 V on the pack's metal case. The meter tests in section 12 come before the wall cord | **electric shock** |
 | C15 or C16, live and neutral | each other's place | it works, but the live side is on the wrong blade | wrong, fix it |
+| C16's plug | CN500 backwards, by force | 120 V on the inverter's case and the pack. Ribs and a lock block it | **electric shock** |
 | C11's and C13's M8 rings | each other's stud on the double fuse block | the inverter hangs on the 30 A fuse, which opens under load. The charger wire sits behind 50 A | wrong protection |
 | Battery socket SB175 | any other grey SB175 | another battery or charger connects straight to the pack | **never** |
 
-<!-- src: MEAN WELL NTS-400P-SPEC 2026-03-26 (battery polarity: internal fuse open; CN301 S2B-XH-A, CN100 B3B-XH-A) and NTS/NTU manual ver 12; TE F4 Rev 0217 p. 3 (NO version, coil without diode) and p. 4 (B1052-C642 = NO); C02, C05, C10, C12, C15, C16 rows: lanes/pcb/cables/pin-check-AH.md section 4; fuses README step 6; SB175 README step 15-P -->
+<!-- src: MEAN WELL NTS-400P-SPEC 2026-03-26 (battery polarity: internal fuse open; CN301 S2B-XH-A, CN100 B3B-XH-A) and NTS/NTU manual ver 12; TE F4 Rev 0217 p. 3 (NO version, coil without diode) and p. 4 (B1052-C642 = NO); C02, C05, C10 to C16 rows: lanes/pcb/cables/pin-check-AH.md (58e7699e) section 4; fuses README step 6; SB175 README step 15-P -->
 
 **Check:** every plug has its number on both faces, and each number matches the cable's label.
 **If it's wrong:** a label that doesn't match: go back to the cable's own step and identify it by colours and pins.
