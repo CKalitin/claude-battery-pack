@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: final pre-order mechanical review for Chris (2 Opus reviewers: fab + build), then a risks report issue
+Current task: MB-52 final review: build review back (B1 inverter has no base: mount redesign; M1 inverter DC 2x2 PP45, only 1 pair mated); fab review running
 Blockers: none
-Next step: merge reviews into a report (risks, addressed, worries); later: one-evening build plan with step-by-step instructions (Chris asked 24 Dec, "We will do that later")
+Next step: fab review; then redesign inverter mount (spacers, screws from above into hand-tapped deck 2) and C13/C14 doubled; full run; post to MB-52
 
 Last result: SCS cart rebuilt, 21 v17 lines $1,835.90 live (MB-31)
 
