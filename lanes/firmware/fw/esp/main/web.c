@@ -19,7 +19,7 @@
 size_t bms_status(char *o, size_t n);
 size_t bms_log(char *o, size_t n);
 size_t bms_live(char *o, size_t n);
-bool bms_history(uint32_t span_s, void (*emit)(void *, const char *, size_t), void *ctx);
+#include "hist_esp.h"
 extern const char dash_start[] asm("_binary_index_html_start"), dash_end[] asm("_binary_index_html_end");   /* web/dashboard/index.html, EMBED_TXTFILES */
 int bms_request_selftest(const char **why);                                 /* 0 = queued */
 #define AP_PLACEHOLDER "CHANGE-ME-bms-pw"                                   /* sdkconfig.defaults; ⚠️ must be changed with menuconfig before the board leaves the bench */
@@ -44,13 +44,18 @@ static void chunk_emit(void *c, const char *s, size_t n) {
     memcpy(k->b + k->n, s, n); k->n += n;
 }
 static esp_err_t h_hist(httpd_req_t *q) {
-    char qs[32] = "", v[12] = ""; uint32_t span = 600;
-    if (httpd_req_get_url_query_str(q, qs, sizeof qs) == ESP_OK && httpd_query_key_value(qs, "s", v, sizeof v) == ESP_OK) { long s = strtol(v, NULL, 10); span = s < 10 ? 10 : s > 86400 ? 86400 : (uint32_t)s; }
-    httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
+    char qs[64] = "", v[12] = ""; hist_req_t r = {.span_s = 600};           /* s, f=b, days, now: web/api.md */
+    if (httpd_req_get_url_query_str(q, qs, sizeof qs) == ESP_OK) {
+        if (httpd_query_key_value(qs, "s", v, sizeof v) == ESP_OK) { const long s = strtol(v, NULL, 10); r.span_s = s < 10 ? 10 : s > 86400 ? 86400 : (uint32_t)s; }
+        if (httpd_query_key_value(qs, "days", v, sizeof v) == ESP_OK) { const long s = strtol(v, NULL, 10); r.days = s < 1 ? 1 : s > 14 ? 14 : (uint32_t)s; }
+        if (httpd_query_key_value(qs, "now", v, sizeof v) == ESP_OK) r.now = (uint32_t)strtoul(v, NULL, 10);
+        r.bin = httpd_query_key_value(qs, "f", v, sizeof v) == ESP_OK && !strcmp(v, "b");
+    }
+    httpd_resp_set_type(q, r.bin || r.days ? "application/octet-stream" : "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
     static chunk_t k; k.q = q; k.n = 0; k.err = false;                       /* one httpd task: never two at once */
-    if (!bms_history(span, chunk_emit, &k)) { httpd_resp_set_status(q, "503 Service Unavailable"); return httpd_resp_sendstr(q, "{\"error\":\"busy\"}"); }
+    if (!bms_history(&r, chunk_emit, &k)) { httpd_resp_set_type(q, "application/json"); httpd_resp_set_status(q, "503 Service Unavailable"); return httpd_resp_sendstr(q, "{\"error\":\"no history in this build\"}"); }
     if (k.n && !k.err) k.err = httpd_resp_send_chunk(q, k.b, (ssize_t)k.n) != ESP_OK;
-    return httpd_resp_send_chunk(q, NULL, 0);
+    return k.err ? ESP_FAIL : httpd_resp_send_chunk(q, NULL, 0);             /* a broken send closes the connection, so the page sees a cut answer as an error, not as a short history */
 }
 static esp_err_t h_dash(httpd_req_t *q) {                                   /* the dashboard page: self-contained, no outside requests */
     httpd_resp_set_type(q, "text/html; charset=utf-8"); httpd_resp_set_hdr(q, "Cache-Control", "no-cache");

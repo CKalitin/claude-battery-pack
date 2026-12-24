@@ -28,13 +28,44 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
 }
 ```
 
-## `GET /api/history?s=600`
-Means over **10 s** for `s` ≤ 600 (the last 10 min, 60 points) or over **1 min** otherwise (up to 24 h, 1440 points); `s` is clamped to 10 … 86400. Columnar, oldest first, streamed in chunks. Display only: no safety decision reads it. RAM 18 kB (`fw/core/pc_hist.c`, host test `sim/test_hist` 6/0).
+## `GET /api/history` (fw/spec/history.md), 2026-12-24
+Display only. Add `&now=<unix seconds>` to every request: the pack has no clock and takes the browser's. All numbers little endian, streamed in chunks; a broken answer fails the fetch.
+
+| Request | Answer | Size |
+|---|---|---|
+| `?s=600&f=b` | binary, 1 s rows of 14 int16, the last 10 min | 17 kB |
+| `?s=86400&f=b` | binary, 1 min rows of 20 int16, up to 24 h (any `s` over 600) | 58 kB |
+| `?days=14` | binary, 48 B records of 10 min, 1 to 14 days, kept through a reboot | 97 kB |
+| `?s=600` | the old JSON, until the new page replaces the old one | 2 to 46 kB |
+
+**Header, 24 B:** magic `PCH1` (rows) or `PCD1` (records), period s u32, time of the first row u32 (s since boot; 0 for records), time now u32 (s since boot), now as unix time u32 (0 = unknown), row bytes u16, boot number u16.
+
+**Rows**, oldest first, one per period, no time in them; −32768 = no reading, and a period without data is a row of those (draw a gap):
+| Column | Meaning |
+|---|---|
+| 0, 1 | lowest and highest current, 0.1 A, + = discharge |
+| 2, 3 | current at the low and at the high level, 0.1 A (equal: one level) |
+| 4 | time at the high level, 0.01 % |
+| 5 | switches seen |
+| 6-9, 10-13 | the four pairs, mV, at the low and at the high level |
+| 14 | charge, 0.1 % (1 min rows only) |
+| 15-19 | cell temperatures, 0.1 °C (1 min rows only) |
+
+Mean current = `lo + (hi - lo) * share / 10000`. **Column 5 over 0: draw the two levels, never the mean.** 0: steady or a slow ramp, draw the mean, with columns 0 and 1 as its range. Pack voltage = sum of the pairs.
+```js
+const b = await (await fetch(`/api/history?s=86400&f=b&now=${Math.floor(Date.now() / 1000)}`)).arrayBuffer(), h = new DataView(b);
+const n = h.getUint16(20, true) / 2, a = new Int16Array(b, 24), period = h.getUint32(4, true);
+const t0 = h.getUint32(16, true) - h.getUint32(12, true) + h.getUint32(8, true);   // unix time of row 0; row k: t0 + k * period, a.subarray(k * n, k * n + n)
+```
+
+**Records**, oldest first, the unfinished one last (offset, type): 0 u32 first second, since boot; 4 u32 the same as unix time, 0 = not known; 8 u16 boot number; 10 u16 seconds with data; 12, 14 u16 energy out, in, 20 mWh; 16 u16 peak power out over 0.5 s, W; 18 u16 when, s after the first second; 20 u16 mean charge, 0.1 %; 22 i16 hottest cell, 0.1 °C; 24, 26 i16 current at the low and high level, 0.1 A; 28, 30 u16 pack voltage there, mV; 32 u16 time at the high level, 0.01 %; 34 u16 switches; 36-45 u8 share of the energy out at 50-100, 100-150 … 450-500 and over 500 W, 1/255 (the rest to 255 is 0-50 W); 46 u16 checksum. No reading: 65535 for u16, −32768 for i16. Time between records is time without data.
+
+**Old JSON**, unchanged fields: means over 10 s (`s` ≤ 600) or 1 min, `s` clamped to 10 … 86400.
 ```json
 {"period_s": 10, "t": [107280, 107290], "v": [13.70, 13.71], "i": [18.0, 17.9],
  "cell_min_mv": [3290, 3290], "cell_max_mv": [3310, 3310], "temp_max": [24.1, null]}
 ```
-`t` = start of each period, s since boot; `i` + = discharge; `temp_max` = hottest valid cell NTC, null when none was valid. The newest, unfinished period is not included. No SOC column until there is an estimator. The page backfills its 10-minute power chart from it on load.
+What changed in it: `v` is the sum of the pairs, no longer the separate pack reading; in the 10 s form `temp_max` is the minute's value and null in the unfinished minute; a build without the core answers 503 instead of empty columns.
 
 ## `POST /api/ota` (fw/spec/ota.md), 2026-12-16
 - Body: a signed app image (`fw/esp/sign_fw.sh`), `Content-Length` 1 B to 3 MB. Header `X-BMS-Token`: the build's token (16-64 characters; the placeholder turns updates off).
