@@ -1,4 +1,4 @@
-Current task: lid earth stud merged; exporting the CAD and rerouting C02's red wire for its new bare ring
+Current task: full CAD check running on the merged lid stud, new B+ ring and rerouted wires (~/renders/route2.log, then full_run.log)
 Blockers: none
-Next step: fresh opus reviewer on the final STLs (worst gaps), one full CAD check, new SendCutSend price to ops
-Last result: 16:13: lid stud at (123, 39) with four single rings merged (full check not run yet); build-plan text for it is with a helper; harness has the lead data
+Next step: independent opus reviewer on the new STLs, then new DXFs and the live SendCutSend price to ops
+Last result: 16:22: merged model has no interferences; C02 red rerouted (116 mm to the bundle); 140 A cap with 157 A for 30 s checked in the heat model
