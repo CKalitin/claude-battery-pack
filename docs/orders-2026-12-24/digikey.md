@@ -1,6 +1,6 @@
 # DigiKey.ca list, 24 December 2026
 
-**58 lines: subtotal CAD 862.89, GST 43.14, PST 60.40, shipping free (over CAD 100), total CAD 966.43.** Computed from DigiKey's API prices; not yet a cart. Surcharges, wire cutting fees and Canada shipping limits only show in the cart: not checked.
+**58 lines: subtotal CAD 862.89, GST 43.14, PST 60.40, shipping free (over CAD 100), total CAD 966.43.** Computed from DigiKey's API prices. **The live cart, read back 24 Dec: the same 58 lines and subtotal, total CAD 964.43** (DigiKey taxes slightly less), no added fees, every line "Immediate". A limit on shipping to Canada could still show at checkout ⚠️.
 
 
 ## Hand-fit parts and hardware (MB-28 lines, fan removed)

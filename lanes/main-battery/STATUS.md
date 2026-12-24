@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: full check of the finished model (--alone), first round, after the ring and wire correction
+Current task: full check round 1 of the finished model (started 02:31 Vancouver), wiring reviewer running beside it
 Blockers: none for Chris tonight. Do NOT pay any cart yet (MB-28, MB-30, MB-31, MB-32 are on hold until the clean check)
-Next step: fix what the check finds, repeat until clean, commit; then the wire table to harness, last reviewer, order posts, Blender set
+Next step: read the verdict; fix and repeat until clean; then post the orders (drafts done), then the Blender set
 
-Last result: 02:32, all leads routed with real ring and wire sizes; tool paths, fuse lift-outs and earth bends pass
+Last result: posts reviewed (2 blockers and 5 majors applied), DigiKey cart read back: 58 lines, CAD 964.43
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

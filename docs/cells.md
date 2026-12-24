@@ -61,7 +61,7 @@ These weren't compared at the time. That is a documentation gap, recorded here s
 | 1.98 kg | Mass (15.84 kg of cells) | EVE spec F | ✓ |
 | 130.3 × 36.7 × 200.5 mm | CAD until 24 Dec 2026 | EVE spec F, NKON listing | superseded: thickness |
 | Thickness **36.35 ±0.50 mm** | working model from 24 Dec 2026; the enclosure stays sized for 36.7 | EVE PBRI-LF105-D06-01 rev E | ✓ document, ✓ our 8 cells average 36.43 (below) |
-| ≤ 0.5 mΩ AC IR (0.32 mΩ measured on new cells) | Short-circuit current (5.0–6.9 kA), fuse AIC | EVE spec F, NKON reviews | ✓ |
+| ≤ 0.5 mΩ AC IR (0.32 mΩ measured on new cells) | Short-circuit current (4S2P: about 7.4 kA at the SB175, 11.9 kA behind the main fuse, [fuses.md](fuses.md) §7; 5.0–6.9 kA was the old 8S pack), fuse AIC | EVE spec F, NKON reviews | ✓ |
 | 1C continuous | 210 A continuous (4S2P) | EVE spec F, resellers | ✓ |
 | **3C for 30 s** | **The whole 500 A / 30 s rating** | **EVE PBRI-LF105-D06-01 rev E (2023-05-31), Table 2:** "Maximum Instantaneous Discharging Current 3C 30 s, ≥ 30 % SOC, 25 ℃"; **Table 13** (30 s pulse MAP): 3C at 25–60 ℃ from 30 % SOC, 2.82C at 20 ℃, 2.18C at 0 ℃, 1.5C at 20 % SOC, 0.75C at 10 % SOC. Spec F (LF105-73103) agrees: "Pulse charge/discharge 1C/3C (30 s)". Copies read 2026-11-27 at static.ticimax.cloud (rev E) and microcharge.de (rev F) ✓ | ✓ for 2 × 315 A = 630 A ≥ 500 A at ≥ 30 % SOC and ≥ 20 ℃. **Firmware must derate the burst by the Table 13 MAP:** 500 A needs ≥ 2.38C per cell, so ≥ 30 % SOC and ≥ 10 ℃ (2.43C). Below that, cap at 2 × 105 × C_MAP(T, SOC) |
 | Charge 0–55 °C | Low-temperature charge inhibit (M3) | EVE spec F | ✓ |
