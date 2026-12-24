@@ -28,7 +28,7 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | P2 | | pump only, 300 ms, burst re-armed every 40 ms | LOAD+ stays low | Q901 shorted | |
 | P4 | | Q901 on, pump static high, 300 ms | LOAD+ stays low | AC coupling broken | needs P1 |
 | P3 | | Q901 + pump 0.5 s, then both off and wait 300 ms | LOAD+ ≥ B+ − 1 V (PACK and stack are each ±0.5 V, so this is the margin) | open path | |
-| L1 | boot and on change | LED_EN on: LED_FLT high after 10 ms (black frame sent within 10 ms: every pixel lights blue until then, 1.85 A) | as tabled | short, overcurrent | dead LED; **the LED rail being off: no pin reads it (the "off: rail low" step written before 2026-12-01 is not testable on rev B)** |
+| L1 | boot and on change | LED_EN on: LED_FLT high after 10 ms (black frame sent first; the SK6805 pixels are dark at power-up by both datasheets ⚠️ bench) | as tabled | short, overcurrent | dead LED; **the LED rail being off: no pin reads it (the "off: rail low" step written before 2026-12-01 is not testable on rev B)** |
 | P4L | boot, after L1 | P4 with LED frames streaming (GPIO43 data beside GPIO44 pump) | LOAD+ stays low | LED data coupling into the pump | |
 | V1 | after each pulse | INV_STATE matches the last command within 50 ms | equal | stuck relay, driver | |
 | S1 | 1 Hz, 200 ms after a command ⚠️ | shunt SPI frame and OC flag, current vs commanded state (e.g. charging with the relay "open") | consistent | **relay or contactor welded**, missing current | |
