@@ -1,6 +1,6 @@
 # BMS rev B bring-up, in order (draft 2026-11-30)
 
-Board only until step 9: **no pack, no GV14, no relay** before it. Read bench-checks.md first (it holds the assumptions and the destructive test). Every step: stop on a failure, write the value and the date. ⚠️ = number from a datasheet or estimate, not yet seen on a board. Do not plug or unplug any connector live.
+Board only until step 9: **no pack, no GV14, no relay** before it. Read bench-checks.md first (it holds the assumptions and the destructive test). Every step: stop on a failure, write the value and the date. ⚠️ = number from a datasheet or estimate, not yet seen on a board. Do not plug or unplug any connector live. One exception: J208 (button), a dry contact carrying under 0.2 mA.
 
 Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator on a **spare flex** (below), 12 V resistor loads for GV14 (12 Ω 20 W) and relay (91 Ω), sacrificial board for I3.
 
@@ -36,7 +36,7 @@ Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator on 
 | 19 | Shunt (J202) bench supply, 500 kHz, OC flag: polarity | valid frames; write the polarity down (unknown) | bench 11 |
 | 20 | IMD: calibrate r0, chassis lead on/off, 2.2 MΩ faults | bench 10, 10a, 10b | alarm stays off until stored |
 | 21 | Sleep: SHUTDOWN current from B+ 12.8 V at 25 °C | ≤ 10 µA typ ⚠️ (11 µA datasheet-max sum) | find the leak |
-| 22 | Pack: J201 (flex) plugged **last**, after J202-J208 and with B+ live on J203; its live fingers stay under Kapton until then; button not pressed before it is in. Taking apart: J201 out **first**. Cells in range, then repeat 8 read-only, then 13 | all pass with LOAD+ < 1 V | do not close the contactor |
+| 22 | Pack: J202-J207 first, B+ live on J203, then J201 (flex); its live fingers stay under Kapton until then. **J208 (button) goes in after J201**, button not pressed while plugging; J208 may be plugged and unplugged with J201 in, B+ live, asleep or awake, contactor open. The board can only be woken by the button, so for steps 22 and 23 plug C07 in loose (button not yet in the lid), then unplug it and plug it again with the lid. Taking apart: hold the button 10 s (contactor open, board off), J208 out with the lid, Z-strap out, then J201 out before J202-J207. Cells in range, then repeat 8 read-only, then 13 | all pass with LOAD+ < 1 V | do not close the contactor |
 | 23 | First close of the GV14, unloaded, precharge first | self-test G-steps pass; LOAD+ = B+; no arc sound; release ≤ 25 ms ⚠️ | open by button |
 | 24 | Wi-Fi, lid closed, stub antenna PRO-EX-348 on the lid (moved from the rear plate, MB-53): signal at the place the pack will sit, against the old whip if it is at hand | page loads and stays connected ⚠️ no dBm limit set | fallback: 31 mm wire straight out of one grill hole (PCB-36, option C) |
 
