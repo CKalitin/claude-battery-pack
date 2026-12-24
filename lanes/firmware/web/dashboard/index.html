@@ -205,7 +205,7 @@ function mock() {
     temps: {cell: [24.1, 24.6, 23.9, 24.3, 24.0].map(x => x + m.t / 200), board: 31.2 + m.t / 150, box_air: 22.7 + m.t / 300},
     contactor: !fault, charger_relay: charging && !fault, ac: charging, inverter: !charging && !fault, limit_a: 300,
     energy: {in_wh: 41230 + Math.round(m.t / 10), out_wh: 38870, in_ah: 3160, out_ah: 2975, cycles: 14.17}, group_res_uohm: [402, 418, 395, 409], group_odd: null,
-    control: {close: false, open: !fault, clear: !!fault, why: null},
+    faults: {core: fault ? fault.code : null, selftest: null}, control: {close: false, open: !fault, clear: !!fault, why: null},
     imd: {calibrated: false}, runtime_s: !fault && m.i > 1 ? m.soc * 210 / m.i * 3600 : null, full_s: charging ? (1 - m.soc) * 210 / 19.6 * 3600 : null, selftest: {state: "pass"}};
 }
 
@@ -288,8 +288,9 @@ function render(d) {
 
   if (fault) {
     const since = num(fault.since) ? ` \u00b7 since ${fault.since <= (num(d.t) ? d.t : 0) ? (d.t - fault.since < 60 ? Math.round(d.t - fault.since) + " s" : dur(d.t - fault.since)) : "just now"}${fault.since <= (num(d.t) ? d.t : 0) ? " ago" : ""}` : "";
-    banner("fault", String(fault.code || "FAULT"), String(fault.text || ""),
-      (fault.id ? `rule ${fault.id}` : "") + since + (fault.latched ? (fault.code === "E_X2" ? " \u00b7 latched: clears only by switching the pack's power off and on" : " \u00b7 latched: after the cause is fixed, clear it with a 3 s press on the lid button" + (d.control ? " or under Control" : "")) : " \u00b7 clears by itself when the cause goes"));
+    const both = codes(d, fault);
+    banner("fault", both.list.join(" and ") || "FAULT", String(fault.text || "") + (both.list.length > 1 ? ` (${both.list[0]}); ${both.list[1]}: see /status` : ""),
+      (fault.id ? `rule ${fault.id}` : "") + since + (fault.latched ? (both.list.includes("E_X2") ? " \u00b7 latched: clears only by switching the pack's power off and on" : " \u00b7 latched: after the cause is fixed, clear it with a 3 s press on the lid button" + (d.control ? " or under Control" : "")) : " \u00b7 clears by itself when the cause goes"));
   } else if (d.selftest && d.selftest.state === "fail") {   /* a failed self-test that has not latched still blocks a close: say so (review 2 M4) */
     banner("warn", "SELF-TEST FAILED", d.selftest.first ? `first failed check: ${d.selftest.first}` : "a boot check failed",
       "the contactor will not close until it passes \u00b7 details at /status");
@@ -301,12 +302,17 @@ function render(d) {
   if (I != null && V != null && num(d.t)) { hist.push({t: d.t, p: V * I}); while (hist.length && hist[0].t < d.t - 600) hist.shift(); if (hist.length > 1200) hist.shift(); draw(); }   /* points carry the pack's own time (review 3 minor 6) */
 }
 
-// ---- control: arm, "are you sure", confirm. The password stays in its input field (memory only) and goes out only in the X-BMS-Token header ----
+// ---- control: arm, "are you sure", confirm. The password stays in its input field (memory only, forgotten after 5 min without use or 5 min hidden) and goes out only in the X-BMS-Token header ----
 const CTL_MS = 5000, ASK_MS = 10000;   /* ASK_MS: under the pack's 12 s, so a last-moment tap still arrives in time */
 const ASK = {
   close: ["Close the contactor?", () => "The output terminals become live. Make sure nobody is touching them and nothing is shorting them. The contactor stays closed if this page or the Wi-Fi goes away.", "Yes, close it"],
   open: ["Open the contactor?", () => "The output terminals lose power: everything running from the pack stops, and so does charging.", "Yes, open it"],
   clear: ["Clear the fault?", c => `Clears ${c} and runs the self-test again (a few seconds, the values on this page pause). The test briefly puts voltage on the output terminals. The contactor stays open. Fix the cause first.`, "Yes, clear it"]};
+/* two latches can hold different faults (the running pack's and the self-test's): name both, and tell the pack exactly which two were shown */
+function codes(d, fault) {
+  const f = d.faults && typeof d.faults === "object" ? d.faults : {core: fault && fault.code, selftest: null}, a = f.core ? String(f.core) : "", b = f.selftest ? String(f.selftest) : "";
+  return {list: [...new Set([a, b])].filter(Boolean), seen: `${a || "none"}-${b || "none"}`};
+}
 let shown = null, ask = null, ctlBusy = false, whyShown = false;   /* shown = what the pack last reported; ask = the open question */
 const say = (t, why) => { whyShown = !!why; $("cmsg").textContent = t || "\u00a0"; };
 function endAsk(msg) { if (ask) clearTimeout(ask.timer); ask = null; $("ask").hidden = true; if (msg !== undefined) say(msg); buttons(); }
@@ -316,11 +322,11 @@ function buttons() {
   $("b-clear").hidden = !(c && c.clear === true); $("b-clear").disabled = !free;
 }
 function control(d, fault) {
-  const c = d.control && typeof d.control === "object" ? d.control : null, code = fault ? String(fault.code || "") : "", first = !shown;
+  const c = d.control && typeof d.control === "object" ? d.control : null, fc = codes(d, fault), code = fc.list.join(" and "), first = !shown;
   /* a question belongs to the state it was asked in; CHARGING is still a closed contactor */
-  const key = (d.state === "CHARGING" ? "CLOSED" : String(d.state || "")) + "/" + code;
+  const key = (d.state === "CHARGING" ? "CLOSED" : String(d.state || "")) + "/" + fc.seen;
   if (ask && shown && key !== shown.key) endAsk("The pack's state changed, so nothing was sent. Look again.");
-  const was = shown; shown = {c, key, code, state: String(d.state || "")};
+  const was = shown; shown = {c, key, code, seen: fc.seen, state: String(d.state || "")};
   if (!c) { if (first || was.c) say("Website control is off in this firmware. Use the lid button."); }
   else if (!ask && !ctlBusy && (first || !was.c || was.c.why !== c.why)) { if (c.why) say("Not now: " + String(c.why) + ".", true); else if (first || whyShown || !was.c) say(""); }   /* an answer to a command stays until the next one */
   buttons();
@@ -331,12 +337,24 @@ async function post(path, body) {
     const d = await r.json().catch(() => ({})); return {ok: r.ok && d.ok === true, d, why: String(d.refused || "HTTP " + r.status)};
   } finally { clearTimeout(to); }
 }
+const FORGET_MS = 300000;   /* a phone left on the table must not keep the password ready */
+let pwUsed = Date.now(), hiddenAt = document.hidden ? Date.now() : 0;
+function forget() {   /* checked by the clock, not one long timer: a sleeping phone stops timers */
+  const now = Date.now(), old = now - pwUsed >= FORGET_MS || (hiddenAt && now - hiddenAt >= FORGET_MS);
+  if (!old || !($("cpw").value || $("otat").value) || $("otab").disabled) return;   /* not during a firmware upload */
+  $("cpw").value = $("otat").value = ""; if (ask) endAsk(); say("Password forgotten after 5 minutes. Enter it again to use the buttons.");
+}
+setInterval(forget, 5000);
+document.addEventListener("visibilitychange", () => { forget(); hiddenAt = document.hidden ? Date.now() : 0; });
+for (const i of ["cpw", "otat"]) $(i).addEventListener("input", () => { pwUsed = Date.now(); });
 async function start(cmd) {
+  forget();
   if (ctlBusy || ask || !shown || MOCK) { if (MOCK) say("Simulated data: there is no pack to control."); return; }
   if (!$("cpw").value) { say("Enter the website password first."); $("cpw").focus(); return; }
+  pwUsed = Date.now();
   const key = shown.key, code = shown.code; ctlBusy = true; buttons(); say("Asking the pack\u2026");
   try {
-    const r = await post("/api/control/arm", {cmd, seen: cmd === "clear" ? code : shown.state});
+    const r = await post("/api/control/arm", {cmd, seen: cmd === "clear" ? shown.seen : shown.state});
     if (!r.ok || typeof r.d.code !== "string") say("Refused: " + r.why + ".");
     else if (!shown || shown.key !== key) say("The pack's state changed. Look again.");
     else {
@@ -349,7 +367,7 @@ async function start(cmd) {
 }
 async function confirmed() {
   if (!ask || ctlBusy) return;
-  const {cmd, code} = ask; ctlBusy = true; endAsk("Sending\u2026");   /* the code is used once: no retry */
+  const {cmd, code} = ask; pwUsed = Date.now(); ctlBusy = true; endAsk("Sending\u2026");   /* the code is used once: no retry */
   try { const r = await post("/api/control/confirm", {cmd, code}); say(r.ok ? "The pack answered: " + String(r.d.note || "ok") + ". Its state is shown above." : "Refused: " + r.why + "."); }
   catch (e) { say("No answer, so it is not known whether the pack did it. Look at its state above."); }
   ctlBusy = false; buttons();
@@ -413,11 +431,11 @@ async function backfill() {
 m.t = 0; (MOCK ? Promise.resolve() : backfill()).then(tick); addEventListener("resize", draw);
 $("otab").onclick = async () => {   /* POST /api/ota (fw/spec/ota.md): the token is sent once and never stored */
   const f = $("otaf").files[0], tok = $("otat").value, st = $("otas");
-  if (!f || !tok) { st.textContent = "choose a file and enter the token"; return; }
+  if (!f || !tok) { st.textContent = "choose a file and enter the website password"; return; }
   $("otab").disabled = true; st.textContent = `uploading ${(f.size / 1048576).toFixed(2)} MB…`;
   try { const r = await fetch("/api/ota", {method: "POST", headers: {"X-BMS-Token": tok, "Content-Type": "application/octet-stream"}, body: f});
     const d = await r.json().catch(() => ({})); st.textContent = r.ok ? "accepted: the pack is restarting" : `refused: ${d.refused || "HTTP " + r.status}`;
-  } catch (e) { st.textContent = "upload failed: " + e.message; }
+  } catch (e) { st.textContent = "upload failed: " + e.message + " (a wrong password can also end it this way)"; }
   $("otat").value = ""; $("otab").disabled = false;
 };
 </script>

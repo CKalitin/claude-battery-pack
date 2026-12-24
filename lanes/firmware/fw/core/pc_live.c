@@ -31,6 +31,9 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     } else if (x->st_latched) {
         ADD("{\"code\":\"%s\",\"id\":null,\"since\":null,\"latched\":true,\"text\":", st_code_name(x->st_fault)); k = str(o, n, k, "self-test fault: see /status"); ADD("}");
     } else ADD("null");
+    ADD(",\"faults\":{\"core\":"); if (p->state == PC_FAULT) ADD("\"%s\"", st_code_name(p->fault)); else ADD("null");   /* both latches: "fault" shows only the first, and a clear clears both */
+    ADD(",\"selftest\":"); if (x->st_latched) ADD("\"%s\"", st_code_name(x->st_fault)); else ADD("null");
+    ADD("}");
     const int s10 = x->soc ? pc_soc_pct10(x->soc) : -1;                        /* display-only estimate (pc_soc.h) */
     if (s10 >= 0) ADD(",\"soc\":%d.%03d,\"soc_known\":true", s10 / 1000, s10 % 1000); else ADD(",\"soc\":null,\"soc_known\":false");
     if (in->sample_ok) ADD(",\"v\":%d.%03d", in->stack_mv / 1000, in->stack_mv % 1000); else ADD(",\"v\":null");

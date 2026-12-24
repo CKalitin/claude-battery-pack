@@ -19,6 +19,7 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
   "group_res_uohm": [400, 420, 390, 410], "group_odd": null,   // per-group resistance from load steps ≥ 30 A (µΩ), null until 8 steps; group_odd = 1-based group that stands out (open cell in a pair?), warning only
   "energy": {"in_wh": 136, "out_wh": 1300, "in_ah": 10, "out_ah": 100, "cycles": 0.47},   // lifetime record in NVS (core/pc_ledger), saved every 10 min while the outputs are off and before SHUTDOWN; cycles = Ah out / 210 Ah; null in the core-off build
   "cal": {"mask": 0, "rejected": false},   // calibration store: bit per measured field (st_cal.h order), rejected = stored values failed their check at boot (the page warns)
+  "faults": {"core": null, "selftest": null},   // both latches, code or null; "fault" shows only the first. A clear clears both
   "control": {"close": false, "open": true, "clear": false, "why": null},   // what may be asked for now; why = the reason when nothing can. null = website control off (no password in this build)
   "imd": {"calibrated": false, "dev_ppm": null},
   "runtime_s": 41200,          // at present load, null when idle or SOC unknown
@@ -43,9 +44,10 @@ Means over **10 s** for `s` ≤ 600 (the last 10 min, 60 points) or over **1 min
 
 ## `POST /api/control/arm`, `POST /api/control/confirm` (fw/spec/web-control.md), 2026-12-24
 Header `X-BMS-Token`, form-encoded body under 97 bytes.
-1. arm: `cmd=close|open|clear&seen=<READY, or the fault code shown>` → `200 {"ok":true,"code":"<16 hex>","valid_s":12}`. For an open, `seen` must be there but isn't compared.
+1. arm: `cmd=close|open|clear&seen=<what the page showed>` (`READY` for a close; for a clear both latches as `core-selftest`, e.g. `E_OC-E_BOOT` or `E_PRE-none`) → `200 {"ok":true,"code":"<16 hex>","valid_s":12}`. For an open, `seen` must be there but isn't compared.
 2. confirm: `cmd=<same>&code=<code>` → `200 {"ok":true,"note":"closing: precharge started"}`. The code works once and dies on any state change.
 - Refusals: `{"ok":false,"refused":"<reason>"}` with `401` (password missing, wrong or locked out), `403` (website control off), `400` (request not understood), `409` (the pack refuses). `202` = taken, but the result isn't known.
+- After 400, 401 and 403 the pack closes the connection.
 - A 200 means the pack acted on it, not that the contactor has closed. Read the state from `/api/live`.
 
 ## Existing (fw/selftest/st_web.c)

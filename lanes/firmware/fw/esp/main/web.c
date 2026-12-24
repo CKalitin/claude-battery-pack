@@ -2,7 +2,7 @@
    close, open and clear (POST /api/control/arm and /confirm, spec/web-control.md) leave a request that main.c treats like a lid-button press.
    The bodies come from ../selftest/st_web.c (host-tested); main.c owns the report and runs a requested self-test in its own task. Not run on hardware. */
 #include "st_ota.h"
-#include "pc_webctl.h"
+#include "pc_ctl.h"
 #include "esp_ota_ops.h"
 #include "esp_timer.h"
 #define OTA_TOKEN_PLACEHOLDER "CHANGE-ME-ota-token"
@@ -14,6 +14,7 @@
 #include "esp_http_server.h"
 #include "esp_netif.h"
 #include "esp_wifi.h"
+#include "lwip/sockets.h"
 #include "sdkconfig.h"
 size_t bms_status(char *o, size_t n);
 size_t bms_log(char *o, size_t n);
@@ -27,14 +28,14 @@ bool web_up(void) { return s_up; }
 bool web_served(void) { return s_served; }                                   /* an HTTP request answered since boot (OTA verify) */                                           /* AP and HTTP server both started (OTA verify, spec/ota.md) */
 bool web_default_password(void) { return strcmp(CONFIG_BMS_AP_PASSWORD, AP_PLACEHOLDER) == 0; }
 static char s_buf[4096];                                                    /* one httpd task: handlers never run at the same time */
-static esp_err_t send(httpd_req_t *q, size_t k) {
+static esp_err_t send_json(httpd_req_t *q, size_t k) {
     httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
     if (k >= sizeof s_buf) { httpd_resp_set_status(q, "500 Internal Server Error"); return httpd_resp_sendstr(q, "{\"error\":\"too_long\"}"); }
     return httpd_resp_send(q, s_buf, (ssize_t)k);
 }
-static esp_err_t h_status(httpd_req_t *q) { esp_err_t e = send(q, bms_status(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }
-static esp_err_t h_log(httpd_req_t *q) { return send(q, bms_log(s_buf, sizeof s_buf)); }
-static esp_err_t h_live(httpd_req_t *q) { esp_err_t e = send(q, bms_live(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }   /* the dashboard polls this, not /status: it must count for OTA verify too */
+static esp_err_t h_status(httpd_req_t *q) { esp_err_t e = send_json(q, bms_status(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }
+static esp_err_t h_log(httpd_req_t *q) { return send_json(q, bms_log(s_buf, sizeof s_buf)); }
+static esp_err_t h_live(httpd_req_t *q) { esp_err_t e = send_json(q, bms_live(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }   /* the dashboard polls this, not /status: it must count for OTA verify too */
 typedef struct { httpd_req_t *q; char b[1024]; size_t n; bool err; } chunk_t;    /* /api/history streams in 1 kB chunks */
 static void chunk_emit(void *c, const char *s, size_t n) {
     chunk_t *k = c; if (k->err) return;
@@ -55,10 +56,20 @@ static esp_err_t h_dash(httpd_req_t *q) {                                   /* t
     httpd_resp_set_type(q, "text/html; charset=utf-8"); httpd_resp_set_hdr(q, "Cache-Control", "no-cache");
     return httpd_resp_send(q, dash_start, (ssize_t)(dash_end - dash_start - 1));   /* EMBED_TXTFILES adds a 0 terminator */
 }
+/* End a refused request by closing the socket. Returning ESP_OK instead makes esp_http_server read the whole declared body (httpd_req_delete), 5 s per read and with no
+   limit on the total, and there is one HTTP task for everyone. What has already arrived is read first, for at most ms: closing with unread data resets the connection and can lose the answer. */
+#define DROP_MS 300
+#define DROP_AUTHED_MS 10000                                               /* right password: long enough for a refused firmware upload to finish sending, so the browser shows the reason */
+static esp_err_t drop_rest(httpd_req_t *q, int ms) {
+    const struct timeval tv = {.tv_usec = 100000}; setsockopt(httpd_req_to_sockfd(q), SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+    for (const int64_t end = esp_timer_get_time() + (int64_t)ms * 1000; esp_timer_get_time() < end;) { const int n = httpd_req_recv(q, s_buf, sizeof s_buf); if (n == 0 || (n < 0 && n != HTTPD_SOCK_ERR_TIMEOUT)) break; }
+    return ESP_FAIL;                                                        /* httpd_sess_process then deletes the session without httpd_req_delete */
+}
+static esp_err_t h_get(httpd_req_t *q) { const esp_err_t e = ((esp_err_t (*)(httpd_req_t *))q->user_ctx)(q); return q->content_len ? ESP_FAIL : e; }   /* a GET with a body: answered, then closed, for the same reason */
 int bms_ota(int step, bool authed, uint32_t len, const char **why);
-static esp_err_t ota_fail(httpd_req_t *q, const char *st, const char *why) {
+static esp_err_t ota_fail(httpd_req_t *q, bool authed, const char *st, const char *why) {
     httpd_resp_set_type(q, "application/json"); httpd_resp_set_status(q, st); httpd_resp_set_hdr(q, "Connection", "close"); snprintf(s_buf, sizeof s_buf, "{\"ok\":false,\"refused\":\"%s\"}", why); printf("ota: %s\n", why);
-    return httpd_resp_sendstr(q, s_buf);
+    httpd_resp_sendstr(q, s_buf); return drop_rest(q, authed ? DROP_AUTHED_MS : DROP_MS);
 }
 static auth_lim_t s_auth;                                                   /* shared lockout: httpd runs one handler at a time */
 static bool authed_req(httpd_req_t *q) {                                    /* X-BMS-Token right and not locked out (st_ota.h auth_check) */
@@ -70,21 +81,21 @@ static bool authed_req(httpd_req_t *q) {                                    /* X
 static esp_err_t h_ota(httpd_req_t *q) {                                    /* POST /api/ota, body = a signed app image (esp/sign_fw.sh), header X-BMS-Token */
     const char *why = ""; const bool authed = authed_req(q);
     const uint32_t len = (uint32_t)q->content_len;
-    if (bms_ota(0, authed, len, &why) != OTA_OK) return ota_fail(q, authed ? "409 Conflict" : "401 Unauthorized", why);
+    if (bms_ota(0, authed, len, &why) != OTA_OK) return ota_fail(q, authed, authed ? "409 Conflict" : "401 Unauthorized", why);
     const esp_partition_t *p = esp_ota_get_next_update_partition(NULL); esp_ota_handle_t oh = 0;
-    if (!p || esp_ota_begin(p, len, &oh) != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "500 Internal Server Error", "no update slot"); }
+    if (!p || esp_ota_begin(p, len, &oh) != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, true, "500 Internal Server Error", "no update slot"); }
     uint32_t got = 0; int to = 0; const int64_t t_end = esp_timer_get_time() + 120000000;   /* whole upload ≤ 120 s: a trickling client can't hold busy (review 2 M2) */
     while (got < len) {
-        if (esp_timer_get_time() > t_end) { esp_ota_abort(oh); bms_ota(2, true, 0, &why); return ota_fail(q, "408 Request Timeout", "upload took over 120 s"); }
+        if (esp_timer_get_time() > t_end) { esp_ota_abort(oh); bms_ota(2, true, 0, &why); return ota_fail(q, true, "408 Request Timeout", "upload took over 120 s"); }
         const int n = httpd_req_recv(q, s_buf, sizeof s_buf < len - got ? sizeof s_buf : len - got);
         if (n == HTTPD_SOCK_ERR_TIMEOUT && ++to < 5) continue;
-        if (n <= 0 || esp_ota_write(oh, s_buf, (size_t)n) != ESP_OK) { esp_ota_abort(oh); bms_ota(2, true, 0, &why); return ota_fail(q, "400 Bad Request", "upload broken or short"); }
+        if (n <= 0 || esp_ota_write(oh, s_buf, (size_t)n) != ESP_OK) { esp_ota_abort(oh); bms_ota(2, true, 0, &why); return ota_fail(q, true, "400 Bad Request", "upload broken or short"); }
         got += (uint32_t)n; to = 0;
     }
     esp_err_t e = esp_ota_end(oh);                                          /* image check and signature check (signed apps, spec/ota.md) */
-    if (e != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "400 Bad Request", e == ESP_ERR_OTA_VALIDATE_FAILED ? "image invalid or not signed with our key" : esp_err_to_name(e)); }
-    if (bms_ota(1, true, len, &why) != OTA_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "409 Conflict", why); }   /* the pack changed during the upload: keep the old image */
-    if ((e = esp_ota_set_boot_partition(p)) != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, "500 Internal Server Error", esp_err_to_name(e)); }
+    if (e != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, true, "400 Bad Request", e == ESP_ERR_OTA_VALIDATE_FAILED ? "image invalid or not signed with our key" : esp_err_to_name(e)); }
+    if (bms_ota(1, true, len, &why) != OTA_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, true, "409 Conflict", why); }   /* the pack changed during the upload: keep the old image */
+    if ((e = esp_ota_set_boot_partition(p)) != ESP_OK) { bms_ota(2, true, 0, &why); return ota_fail(q, true, "500 Internal Server Error", esp_err_to_name(e)); }
     /* busy is still set, so the main loop starts no job and no close from here to the restart (review 2 M1): reply only now (review 2 minor) */
     httpd_resp_set_type(q, "application/json"); httpd_resp_sendstr(q, "{\"ok\":true,\"note\":\"restarting; the new image must serve /status within 5 min or it rolls back\"}");
     printf("ota: %u bytes written to %s, restarting\n", (unsigned)len, p->label); vTaskDelay(pdMS_TO_TICKS(500));
@@ -93,32 +104,23 @@ static esp_err_t h_ota(httpd_req_t *q) {                                    /* P
 bool web_control_on(void) { return ota_token_ok(CONFIG_BMS_OTA_TOKEN, CONFIG_BMS_OTA_TOKEN, OTA_TOKEN_PLACEHOLDER); }   /* a placeholder or short token switches website control off */
 int bms_ctl_arm(const char *cmd, const char *seen, char code[17], const char **why);
 int bms_ctl_confirm(const char *cmd, const char *code, const char **why);
-static esp_err_t ctl_reply(httpd_req_t *q, const char *st, const char *key, const char *text) {   /* text: a constant from main.c or pc_webctl.c, no quotes in it */
-    httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store"); httpd_resp_set_status(q, st);
-    snprintf(s_buf, sizeof s_buf, "{\"ok\":%s,\"%s\":\"%s\"}", st[0] == '2' ? "true" : "false", key, text); return httpd_resp_sendstr(q, s_buf);
-}
-static esp_err_t h_ctl(httpd_req_t *q) {                                    /* POST /api/control/arm: cmd, seen. POST /api/control/confirm: cmd, code. Form-encoded body, header X-BMS-Token */
-    const bool confirm = q->user_ctx != NULL; char body[97] = "", cmd[8] = "", arg[24] = "", code[17] = ""; const char *why = ""; size_t got = 0;
-    if (!web_control_on()) return ctl_reply(q, "403 Forbidden", "refused", "website control is off: this build has no website password");
-    if (!authed_req(q)) return ctl_reply(q, "401 Unauthorized", "refused", "password missing, wrong or locked out (5 wrong: 60 s)");
-    if (q->content_len == 0 || q->content_len >= sizeof body) return ctl_reply(q, "400 Bad Request", "refused", "request not understood");
-    while (got < q->content_len) { const int n = httpd_req_recv(q, body + got, q->content_len - got); if (n <= 0) return ESP_FAIL; got += (size_t)n; }   /* a stalled body closes the connection */
-    if (httpd_query_key_value(body, "cmd", cmd, sizeof cmd) != ESP_OK || httpd_query_key_value(body, confirm ? "code" : "seen", arg, sizeof arg) != ESP_OK) return ctl_reply(q, "400 Bad Request", "refused", "request not understood");
-    if (!confirm) {
-        if (bms_ctl_arm(cmd, arg, code, &why)) return ctl_reply(q, "409 Conflict", "refused", why);
-        httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
-        snprintf(s_buf, sizeof s_buf, "{\"ok\":true,\"code\":\"%s\",\"valid_s\":%u}", code, (unsigned)(WC_ARM_MS / 1000)); return httpd_resp_sendstr(q, s_buf);
-    }
-    const int r = bms_ctl_confirm(cmd, arg, &why);
-    return ctl_reply(q, r == 0 ? "200 OK" : r == 2 ? "202 Accepted" : "409 Conflict", r == 1 ? "refused" : "note", why);
+static bool ctl_authed(void *c) { return authed_req(c); }
+static int ctl_recv(void *c, char *b, size_t n) { return httpd_req_recv(c, b, n); }
+static esp_err_t h_ctl(httpd_req_t *q) {                                    /* POST /api/control/arm: cmd, seen. POST /api/control/confirm: cmd, code. All decisions in core/pc_ctl.c ctl_http */
+    const ctl_http_t io = {.ctx = q, .on = web_control_on(), .authed = ctl_authed, .recv = ctl_recv, .arm = bms_ctl_arm, .confirm = bms_ctl_confirm};
+    const int st = ctl_http(&io, q->user_ctx != NULL, q->content_len, s_buf, sizeof s_buf); if (st == 0) return ESP_FAIL;   /* the body never came: close */
+    const bool bye = st == 400 || st == 401 || st == 403;                   /* refused, the body perhaps unread */
+    httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store"); if (bye) httpd_resp_set_hdr(q, "Connection", "close");
+    httpd_resp_set_status(q, st == 200 ? "200 OK" : st == 202 ? "202 Accepted" : st == 400 ? "400 Bad Request" : st == 401 ? "401 Unauthorized" : st == 403 ? "403 Forbidden" : "409 Conflict");
+    const esp_err_t e = httpd_resp_sendstr(q, s_buf); return bye ? drop_rest(q, DROP_MS) : e;
 }
 static esp_err_t h_selftest(httpd_req_t *q) {                               /* POST /selftest, header X-BMS-Token (same token as OTA) */
     httpd_resp_set_type(q, "application/json");
-    if (!authed_req(q)) { httpd_resp_set_status(q, "401 Unauthorized"); return httpd_resp_sendstr(q, "{\"queued\":false,\"refused\":\"token missing, wrong or locked out (5 wrong: 60 s)\"}"); }
+    if (!authed_req(q)) { httpd_resp_set_status(q, "401 Unauthorized"); httpd_resp_sendstr(q, "{\"queued\":false,\"refused\":\"token missing, wrong or locked out (5 wrong: 60 s)\"}"); return q->content_len ? drop_rest(q, DROP_MS) : ESP_OK; }
     const char *why = ""; int r = bms_request_selftest(&why);
     if (r) { httpd_resp_set_status(q, "409 Conflict"); snprintf(s_buf, sizeof s_buf, "{\"queued\":false,\"refused\":\"%s\"}", why); }
     else { httpd_resp_set_status(q, "202 Accepted"); snprintf(s_buf, sizeof s_buf, "{\"queued\":true,\"note\":\"poll /status: runs goes up by one\"}"); }
-    return httpd_resp_sendstr(q, s_buf);
+    const esp_err_t e = httpd_resp_sendstr(q, s_buf); return q->content_len ? drop_rest(q, DROP_MS) : e;   /* it has no body to read */
 }
 void web_start(void) {                                                       /* errors are printed, never fatal: the BMS runs without Wi-Fi */
     esp_err_t e;
@@ -136,8 +138,8 @@ void web_start(void) {                                                       /* 
     if (web_default_password()) printf("WARNING wifi: placeholder password in use, change CONFIG_BMS_AP_PASSWORD\n");
     httpd_config_t c = HTTPD_DEFAULT_CONFIG(); c.stack_size = 6144; c.max_uri_handlers = 10; httpd_handle_t s = NULL;
     if ((e = httpd_start(&s, &c)) != ESP_OK) { printf("http: %s\n", esp_err_to_name(e)); return; }
-    const httpd_uri_t u[] = {{.uri = "/status", .method = HTTP_GET, .handler = h_status}, {.uri = "/log", .method = HTTP_GET, .handler = h_log}, {.uri = "/selftest", .method = HTTP_POST, .handler = h_selftest},
-                            {.uri = "/api/live", .method = HTTP_GET, .handler = h_live}, {.uri = "/api/history", .method = HTTP_GET, .handler = h_hist}, {.uri = "/", .method = HTTP_GET, .handler = h_dash},
+    const httpd_uri_t u[] = {{.uri = "/status", .method = HTTP_GET, .handler = h_get, .user_ctx = (void *)h_status}, {.uri = "/log", .method = HTTP_GET, .handler = h_get, .user_ctx = (void *)h_log}, {.uri = "/selftest", .method = HTTP_POST, .handler = h_selftest},
+                            {.uri = "/api/live", .method = HTTP_GET, .handler = h_get, .user_ctx = (void *)h_live}, {.uri = "/api/history", .method = HTTP_GET, .handler = h_get, .user_ctx = (void *)h_hist}, {.uri = "/", .method = HTTP_GET, .handler = h_get, .user_ctx = (void *)h_dash},
                             {.uri = "/api/ota", .method = HTTP_POST, .handler = h_ota},
                             {.uri = "/api/control/arm", .method = HTTP_POST, .handler = h_ctl}, {.uri = "/api/control/confirm", .method = HTTP_POST, .handler = h_ctl, .user_ctx = (void *)1}};
     for (size_t i = 0; i < sizeof u / sizeof *u; i++) httpd_register_uri_handler(s, &u[i]);
