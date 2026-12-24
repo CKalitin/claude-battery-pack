@@ -110,3 +110,7 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
    - Bench check 16 (open fuse): boot with F202 in, pull it after the self-test, wait 2 s, ask for a close, expect E_PRE_OPEN. Booted with F202 out, P3 fails first and the gate is never reached.
    - Add steps 21a, 21b, 22a and 25 to this file.
    - Only if Chris says yes on FW-9: a console command that writes 0x9263 = 0x02 and 0x92B2 = 2 (two bytes) in RAM for bench check 23. At start-up wait up to 3 s (pcb's suggestion; the manual gives no time) until HWDF is gone from Safety Status C, then clear bit 15 of Alarm Status (0x62), then check ALERT.
+9. From main-battery's one-night build plan (message 1713, 2026-12-24). New limits: build only after Chris's yes, which main-battery asks for:
+   - First-use limit: opens above 40 A after 2 s (proposed), shunt reading, on by default and when the stored setting is missing or unreadable, cleared only by a two-step command on the page with the outputs off.
+   - Charge timer: stops the charger after 8 h of charging. Open: the exact wording of EVE rev E 4.3.2, and what allows the next charge.
+   - Not promised: per-pair resistance as proof of a tight joint. 0.1 mΩ on one cell's joint raises its pair by only about 0.02 mΩ, about 1 mV at 40 A.

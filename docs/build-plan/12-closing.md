@@ -178,7 +178,7 @@ From here the strap is live, all the way to the contactor.
 **Have ready:** the button on its cable C07 (from section 7); the antenna cable, already on the board (from section 11), its jack loose.
 
 1. Peel the Kapton off J1's fingers, without letting them touch metal.
-2. **Right way round:** the flex lies flat with no twist, as it was folded. Slide it in with two fingers, straight, until it stops.
+2. **Right way round:** lift the lever of J201. The side marked "THIS SIDE FACES THE BOARD" goes down, the flex lies flat with no twist. Slide it in with two fingers, straight, until it stops, then close the lever.
 3. Look along it from the side: level, not tilted, the same depth left and right. Add one to the J1 tally.
 4. Cover the inverter's open 6-pin mains plug, CN500, with two layers of Kapton. It is near the front, on the inverter's board, facing up. If the inverter runs, two of its pins carry 120 V AC. The tape stays on until 12.22. <!-- src: README 15-J1: pins 4 and 6 -->
 5. Wrap the loose antenna jack in Kapton. Its metal is pack minus.
@@ -192,7 +192,7 @@ From here the strap is live, all the way to the contactor.
 ![J1 plugged level, and CN500 under Kapton](fig/12-j1-and-cn500.png)
 
 ### 12.5 Gate: before the first contactor close
-*bring-up 22 and 22a, bench checks 16a (b) and 16b · 60 min · live: as in 12.4; during and after the self-test also the DC outlet, up to pack voltage*
+*bring-up 22 and 22a, bench check 16b · 60 min · live: as in 12.4; during and after the self-test also the DC outlet, up to pack voltage*
 
 **Why:** the board checks the cells, the coil and the precharge circuit before it may close the contactor. You check the same things with your own meter. And the precharge now meets the real inverter for the first time: with a blown precharge fuse, or an inverter that draws current, the contactor would close onto empty capacitors.
 
@@ -212,7 +212,7 @@ From here the strap is live, all the way to the contactor.
 | Inverter's remote relay switches every time, and the pack image knows that it's fitted | 7.34, 7.39 | `done ____` |
 | Current sensor: sign, zero and scale stored | 7.36, 7.38 | `done ____` |
 | **Precharge fuse out, then a loose clip: the board refused to close, both times** | 7.39 | `____ / ____` |
-| **Bleed numbers:** one pulse leaves 2.5 V or more with the fuse in, 1.5 V or less with it out | 7.39 | `____ V, ____ V` |
+| **Bleed numbers:** with the fuse in, about 1.3 V after the first pulse and over 3.0 V within 8 pulses; with it out, 1.5 V or less | 7.39 | `____ V, ____ V` |
 | Pack image on the board, released, and its settings read back at the start | 7.39, 7.40 | `____` |
 | **Opening time after a crash:** inside its limit, for a forced crash, a hung program and a restart. ⚠️ No limit in numbers yet | section 7 | `____ s` |
 | **Section 7's last gate passed** | the end of section 7 | `yes ____` |
@@ -369,7 +369,7 @@ Compare with 9.13 and 9.23: `____`. A joint that got worse since then is moving.
 3. Lift the B+ ring off. Wrap it in Kapton at once and tuck it away from metal.
 4. Lift the strap out, foot end first. Leave the fuse on its stud. Its top is live.
 5. Kapton over the fuse and the stud. Two layers.
-6. J1: pull it straight out. Kapton over its fingers. Lay it beside the board.
+6. J1: lift the lever, then pull the flex straight out. Kapton over its fingers. Lay it beside the board.
 7. Lay a dry sheet of cardboard over the whole open top. Tape its edges to the case.
 8. Stack boxes or books in front of the pack to the pack's own height, about 420 mm above the bench. It must not wobble. <!-- src: README 17: about 420 mm; pack 422.6 mm high -->
 9. Put a folded towel on it. Lay the lid on it **upside down, its front edge against the front plate**, as if you had opened the pack forward.
