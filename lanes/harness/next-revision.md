@@ -12,7 +12,7 @@
 | C17 | Front-body lead 110 to 120 | main-battery's connector review |
 
 ## C02 LOAD+ sum
-Unfused length = cut - 14.3 (housing end) - 15.0 (ring end) + 31 (board copper), and must be 178 or less. Cut is at least route + 32.6 (17.6 + 15.0), plus slack, and may come out 5 over. So the route may be at most 138.7 mm with no slack, or **128.7 mm with the project's 10 mm of slack**. main-battery agrees (1374): its 147 mm was the wire's unfused length (178 - 31), and it holds the route at 128.7 mm or less, expecting about 100.
+Unfused length = cut + 5 (tolerance) - 14.3 (housing end) - 15.0 (ring end) + 31 (board copper), and must be 178 or less, so the cut may be at most 171.3 mm. The cut must be at least route + 17.6 + 23.3 (ring sleeve) + 10 slack, so the route may be at most about 119 to 120 mm. It is 95; the cut is 150 and the sum 156.7.
 
 ## Settled with main-battery (1374)
 - The splice crimp and the inlet soldering happen at step 17 with the lid upside down on the bench beside the pack's front end, on the 150 mm loops. Before that the Z-strap comes out and dry cardboard covers the open top. main-battery writes this into step 17.

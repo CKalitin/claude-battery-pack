@@ -36,7 +36,7 @@
 | 13 | [Qualtek Q5-3X-3/8-01-QB48IN-25 heat shrink, 4 ft (C13 plug jacket, 10 AWG ring barrels)](https://www.digikey.ca/en/products/detail/qualtek/Q5-3X-3-8-01-QB48IN-25/754974) | C11 to C15 | 1 | 6.72 | 6.72 |
 | 14 | [Qualtek Q2-F3X-1/4-01-QB48IN-25 heat shrink, 4 ft (outlet L and N joints)](https://www.digikey.ca/en/products/result?keywords=Q2-F3X-1%2F4-01-QB48IN-25) | C16 ends | 1 | 3.92 | 3.92 |
 | 15 | [22 AWG green/yellow, CNC Tech 11047-22 (replaces the Alpha wire on the sheet)](https://www.digikey.ca/en/products/detail/cnc-tech/11047-22-1-0500-011-1-TS/) | C03, and the thin wire for C10's trial crimps | 3 ft | 1.29 | 3.87 |
-| 16 | [18 AWG black and white, CNC Tech 1015-18](https://www.digikey.ca/en/products/detail/cnc-tech/1015-18-1-2000-001-1-TS/17799167) | C15 | 2 ft each | 1.22 | 4.88 |
+| 16 | [18 AWG black and white, CNC Tech 1015-18](https://www.digikey.ca/en/products/detail/cnc-tech/1015-18-1-2000-001-1-TS/17799167) | C15 (3 ft leaves enough for a second try) | 3 ft each | 1.22 | 7.32 |
 | 17 | [18 AWG green/yellow silicone, CNC Tech 3135-18](https://www.digikey.ca/en/products/detail/cnc-tech/3135-18-1-0500-011-1-TS/) | C15, C17 | 6 ft | 2.26 | 13.56 |
 | 18 | [10 AWG FEP, CNC Tech 1332-10, red -004](https://www.digikey.ca/en/products/result?keywords=1332-10-1-0100-004-1-TS) | C10, C11, C13 | 7 ft | 6.46 | 45.22 |
 | 19 | [10 AWG FEP, CNC Tech 1332-10, black -001](https://www.digikey.ca/en/products/detail/cnc-tech/1332-10-1-0100-001-1-TS/22492528) | C12, C14 | 5 ft | 6.46 | 32.30 |
