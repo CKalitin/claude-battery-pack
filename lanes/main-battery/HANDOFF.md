@@ -13,7 +13,7 @@ Reviews: `docs/reviews/2026-12-24-final-fab.md`, `-build.md`.
 Waiting on Chris (MB-52): stack, terminal and collar measurements; inverter continuity (CN500-1 to DC minus beeps = delete C16's FG). Flex (pcb): fine as is if the 8 bare cells measure >= 290.7 mm; below that, move the busbar M3 taps to x -110.86, -73.91, 0, 73.91, 110.86 about T3 and keep T3 to J201 within +0/-2.6 mm. Send pcb the number. Later: one-evening build plan (decisions.md, 24 Dec).
 
 ## How the power leads work now
-- C10 to C14 are straight runs and true arcs at 3 x OD (R 13.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py` (compiled; about 5 to 10 min a wire). `harness17.DRESSED` keeps `wire_router.py` from moving them.
+- C10 to C14 are straight runs and true arcs at 3 x OD (R 13.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py`. `harness17.DRESSED` keeps `wire_router.py` from moving them.
 - If an end moves by more than 0.1 mm, `harness17.py` prints "ends moved, re-run route_arcs.py".
 - C14 goes round deck 2's rear end, so the 19 Dec deck-2 notch is deleted. The relay didn't move.
 
