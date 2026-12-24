@@ -581,6 +581,18 @@ The order is J2, J3, J5, J6, J4, so that a wrong header is already full or a cab
 
 6. **J6**, converter-side edge near the rear, 6-way, yellow label "RELAY J6": C05. Then look at **J7** beside it, 2-way, "INV REMOTE": C06, plugged on the bench, is still home.
 7. **J4**, middle of the strip-side edge, about 70 mm behind J3, 2-way, "GV14 COIL": C04 from the contactor. **Before it goes in, check by eye:** the wires in your hand are **red and black**, and J7 already holds **white and brown**. No meter reading can do this, because no maker's value exists for the coil through its electronics. J6 must be full too: the white and brown plug would also enter it. <!-- src: pin-check-AH sections 3 and 5 --> In any later service it comes out first.
+   - **First measure the plug, still loose in your hand.** Why: its black wire is the one the board pulls to minus to close the contactor. Pinched against pack − or the case, it holds the contactor closed, and neither the board nor the button can open it. Meter on DC volts first: below 1 V everywhere. Then on ohms:
+
+| C04 plug, not plugged in | Limit | Reading |
+|---|---|---|
+| pin 2 (black) to the main − joint | open | reading ____ |
+| pin 2 (black) to bare metal of the case | open | reading ____ |
+| pin 1 (red) to the main − joint | open | reading ____ |
+| pin 1 (red) to bare metal of the case | open | reading ____ |
+
+   - Any reading that isn't open: don't plug it in. Find the pinched spot first. Look along both wires from the contactor to the board: no sharp edge, no screw head, nothing pressing on them.
+<!-- src: pcb agent, 24 Dec, message 1844 point 6 (X2 to pack minus closes the contactor, Q801 and Q802 can't open it); sheet C04: 1 = X1 red, 2 = X2 black; the coil is separate from the contacts, so an unplugged C04 floats -->
+
 8. Leave the 2-way header J8 at the rear edge empty. It is for the lid button, in section 12.
 9. Leave the wrapped B+ ring lying toward the main fuse block, not on it.
 10. Set the meter back to **DC volts** now, before anything else is touched.
