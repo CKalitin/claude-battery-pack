@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Sync and build the three ESP32 firmware variants outside /tmp (RAM-backed, shared): off (core off), on (CORE_BENCH), bu (bring-up + OTP).
-# Usage: esp/mkbuild.sh [off|on|bu ...]   (default: all three). Build folders: ${BMS_BUILD:-~/.cache/bms-fw-build}/<variant>. Run through heavy-run.
+# rt = bench reset test (spec/runtime-safety.md §11), only built when named.
+# Usage: esp/mkbuild.sh [off|on|bu|rt ...]   (default: off, on, bu). Build folders: ${BMS_BUILD:-~/.cache/bms-fw-build}/<variant>. Run through heavy-run.
 set -euo pipefail
 FW="$(cd "$(dirname "$0")/.." && pwd)"; B="${BMS_BUILD:-$HOME/.cache/bms-fw-build}"; PIO="${PIO:-$HOME/.venvs/pio312/bin/pio}"
 vs=("$@"); [ ${#vs[@]} -eq 0 ] && vs=(off on bu)
@@ -13,6 +14,7 @@ for v in "${vs[@]}"; do
     off) ;;
     on)  echo "CONFIG_BMS_CORE_BENCH=y" >> "$d/sdkconfig.defaults" ;;
     bu)  printf 'CONFIG_BMS_BRINGUP=y\nCONFIG_BMS_BRINGUP_OTP=y\n' >> "$d/sdkconfig.defaults" ;;
+    rt)  printf 'CONFIG_BMS_BRINGUP=y\nCONFIG_BMS_RESET_TEST=y\n' >> "$d/sdkconfig.defaults" ;;
     *) echo "unknown variant $v"; exit 2 ;;
   esac
   printf 'cmake_minimum_required(VERSION 3.16.0)\ninclude($ENV{IDF_PATH}/tools/cmake/project.cmake)\nproject(bms)\n' > "$d/CMakeLists.txt"

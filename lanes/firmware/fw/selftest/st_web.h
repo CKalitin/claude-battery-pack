@@ -12,5 +12,7 @@ st_req_t st_selftest_allowed(uint8_t in, st_cmd_t cmd);
 const char *st_req_name(st_req_t q);
 typedef struct { uint32_t uptime_s, runs; st_code_t shown; bool shown_active, ap_default_pw, cal_rejected; uint16_t cal_mask; } st_web_info_t;   /* cal_*: calibration store state (review 1 M3) */
 size_t st_status_json(const st_report_t *r, const st_web_info_t *w, char *out, size_t n);   /* {"state":..,"first":..,...,"report":<st_json>}; returns the full length like snprintf */
+typedef struct { bool on, faulted; st_code_t fault; } st_web_core_t;                         /* the runtime core: on = this build runs it, faulted = it stands in FAULT */
+size_t st_status_core_json(const st_report_t *r, const st_web_info_t *w, const st_web_core_t *c, char *out, size_t n);   /* the same body; "state" is "fault" while the core is in FAULT. then also, at the end, "core":{"fault": its code or null,"selftest": the self-test's own state}. c NULL or not on: exactly st_status_json */
 size_t st_log_json(const log_entry_t *e, int count, char *out, size_t n);                    /* [{"seq":..,"t_s":..,"code":"E_..","v":[4]}...], oldest first */
 #endif

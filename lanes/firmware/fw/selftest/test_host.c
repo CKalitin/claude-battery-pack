@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <limits.h>
-typedef struct { int q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond, late, scan_at, scan_mv, hold_load, kept, shut; int ntc_dk[6]; } B;   /* 0 ok, 1 open, 2 short */
+typedef struct { int cfgu, frozen, q801, q802, qr1, qr2, coil, rcoil, q901, q902, accouple, otp_reg12, otp_bad, reg2, restore_bad, load_mv, inv_stuck, brownouts, held, cell0, cal, hum, charger, weld, x2stuck, bridge; uint8_t out; int set_calls, pulses, restores, reg2_back_bad, reg2_off_bad, reg2_ms, reg2_pulse_ms, led_flt, ma, oc, miss, ledcouple, rb_bad, gv14_on, led_on, frames, blacks, nopull, now, armed, slow, cond, late, late_low, scan_at, scan_mv, hold_load, kept, shut; int ntc_dk[6]; } B;   /* 0 ok, 1 open, 2 short */
 static int on(int f, int cmd) { return f == 2 ? 1 : f == 1 ? 0 : cmd; }
 static int x2_high(const B *b, int up, int lo) { if (b->x2stuck) return 0; int l = (b->reg2 || b->bridge) ? on(b->q802, lo) : (b->q802 == 2); if (b->coil) return !!0; return !(on(b->q801, up) && l); }
 static int r_high(const B *b, int up, int lo) { int l = b->reg2 ? on(b->qr2, lo) : (b->qr2 == 2); if (b->rcoil) return 0; return !(on(b->qr1, up) && l); }
@@ -20,19 +20,20 @@ static int load(B *b) {                                                     /* t
     if (q1 && q2 && b->cond >= b->slow) b->kept = 1;
     return b->kept ? 13000 : b->load_mv;
 }
-static bool sample(void *c, st_sample_t *s) { B *b = c; memset(s, 0, sizeof *s); s->pack_mv = 13200; s->load_mv = b->weld ? 13200 : b->scan_mv; for (int i = 0; i < 4; i++) s->cell_mv[i] = 3300; s->cell_mv[0] = b->cell0 ? b->cell0 : 3300; for (int i = 0; i < 6; i++) s->ntc_mv[i] = i < 3 ? 750 + b->ntc_dk[i] : 767 + b->ntc_dk[i];   /* about 25 °C: BQ 0.1 K - 2231, ESP mV on the 33 k divider; ntc_dk shifts one (B2 spread) */ s->reset_brownouts = b->brownouts; s->rail_3v3_ok = true; s->imd_ppm_from_r0 = b->cal ? b->cal : INT_MAX; s->ac_hum_60hz = !b->hum; s->on_charger = b->charger; return true; }
-static int pulse(void *c, uint8_t o, int us, int at) { B *b = c; (void)us; (void)at; b->pulses++; if (b->late && b->pulses == b->late) return -1; uint8_t r = IN_LED_FLT_N; if (x2_high(b, o & OUT_GV14_EN, o & OUT_DDSG_HI)) r |= IN_SNS_GV14; if (r_high(b, o & OUT_CHG_RLY_EN, o & OUT_DCHG_HI)) r |= IN_SNS_RLY; return r; }
+static bool sample(void *c, st_sample_t *s) { B *b = c; memset(s, 0, sizeof *s); if (b->cfgu) b->frozen++; s->pack_mv = 13200; s->load_mv = b->weld ? 13200 : b->scan_mv; for (int i = 0; i < 4; i++) s->cell_mv[i] = 3300; s->cell_mv[0] = b->cell0 ? b->cell0 : 3300; for (int i = 0; i < 6; i++) s->ntc_mv[i] = i < 3 ? 750 + b->ntc_dk[i] : 767 + b->ntc_dk[i];   /* about 25 °C: BQ 0.1 K - 2231, ESP mV on the 33 k divider; ntc_dk shifts one (B2 spread) */ s->reset_brownouts = b->brownouts; s->rail_3v3_ok = true; s->imd_ppm_from_r0 = b->cal ? b->cal : INT_MAX; s->ac_hum_60hz = !b->hum; s->on_charger = b->charger; return true; }
+static bool cfgmode(void *c) { return ((B *)c)->cfgu; }
+static int pulse(void *c, uint8_t o, int us, int at) { B *b = c; (void)us; (void)at; b->pulses++; if (!b->reg2) b->reg2_pulse_ms = b->now - b->reg2_ms; if (b->late && b->pulses == b->late) return b->late_low ? -256 : -1;   /* any value < 0 is "no usable sample" (selftest.h): with every input bit set, or none */ uint8_t r = IN_LED_FLT_N; if (x2_high(b, o & OUT_GV14_EN, o & OUT_DDSG_HI)) r |= IN_SNS_GV14; if (r_high(b, o & OUT_CHG_RLY_EN, o & OUT_DCHG_HI)) r |= IN_SNS_RLY; return r; }
 static uint8_t inputs(void *c) { B *b = c; uint8_t r = b->led_flt ? 0 : IN_LED_FLT_N; if (b->gv14_on && !b->nopull ? 0 : x2_high(b, 0, 0)) r |= IN_SNS_GV14; if (b->rb_bad ? !b->gv14_on : b->gv14_on) r |= IN_GV14_EN_RB; if (r_high(b, 0, 0)) r |= IN_SNS_RLY; if (!(b->out & 128) && !b->inv_stuck) r |= IN_INV_STATE;   /* bit set = remote off, as on hardware */ return r; }
-static bool restore(void *c) { B *b = c; b->restores++; return !(b->restore_bad == 1 || b->restore_bad == b->restores + 1); }   /* 1 = always bad; n = only the (n-1)th call */
+static bool restore(void *c) { B *b = c; b->restores++; if (b->restore_bad != 1) b->cfgu = 0; return !(b->restore_bad == 1 || b->restore_bad == b->restores + 1); }   /* 1 = always bad; n = only the (n-1)th call */
 static void setf(void *c, uint8_t o, bool s) { B *b = c; b->set_calls++; if (s && (o & OUT_PUMP_RUN)) b->armed = b->now + 45; if (s) b->out |= o; else b->out &= (uint8_t)~o; }
 static void dly(void *c, int m) { B *b = c; int p0 = b->now / 189; b->now += m; if (b->now / 189 != p0) b->scan_mv = load(b);   /* PACK is measured once per 189 ms */ if (on(b->q901, b->out & OUT_Q901) && (b->out & OUT_PUMP_RUN)) b->cond += m; (void)load(b); if (b->armed && b->now >= b->armed) { b->out &= (uint8_t)~OUT_PUMP_RUN; b->armed = 0; } }   /* an un-re-armed burst ends after 45 ms */
-static bool reg2f(void *c, bool s) { B *b = c; if (s && b->reg2_back_bad) return false; b->reg2 = s; return true; }
+static bool reg2f(void *c, bool s) { B *b = c; if (s ? b->reg2_back_bad : b->reg2_off_bad) return false; if (!s) b->reg2_ms = b->now; b->reg2 = s; return true; }
 static bool held(void *c) { return ((B *)c)->held; }
 static void ledf(void *c, bool e, bool f) { B *b = c; b->led_on = e; b->frames = e && f; }
 static bool shuntf(void *c, int *m, bool *o) { B *b = c; *m = b->ma; *o = b->oc; return !b->miss; }
 static bool inv(void *c, bool s) { B *b = c; if (s) b->out |= 128; else b->out &= 127; return true; }
 static void shutf(void *c) { ((B *)c)->shut++; }
-static st_hal_t H(B *b) { st_hal_t h = {b, otp_read, otp_expect, sample, pulse, restore, setf, inputs, dly, reg2f, held, inv, ledf, shuntf, shutf}; return h; }
+static st_hal_t H(B *b) { st_hal_t h = {b, otp_read, otp_expect, sample, pulse, restore, setf, inputs, dly, reg2f, held, inv, ledf, shuntf, shutf, cfgmode}; return h; }
 static B good(void) { B b; memset(&b, 0, sizeof b); b.otp_reg12 = 0xFD; b.reg2 = 1; b.load_mv = 0; b.hold_load = 1; return b; }
 static int fails = 0, n = 0;
 static void expect(const char *name, B b, st_code_t code, int close_ok, int must_not_pulse) {
@@ -56,6 +57,23 @@ static void log_tests(void) {
     if (bad) { fails++; printf("FAIL log: %d\n", bad); }
 }
 #define T(name, code, close, np, ...) do { B b = good(); __VA_ARGS__; expect(name, b, code, close, np); } while (0)
+static int bq_old, bq_new, bq_at, bq_n, bq_bad;   /* a BQ that writes a new value between two byte reads: old before read number bq_at, new from it on */
+static bool rd_byte(uint8_t a, uint8_t *v) { const int k = bq_n++, x = bq_at < 0 ? k * 256 : k < bq_at ? bq_old : bq_new; if (k == bq_bad) return false; *v = (uint8_t)((a & 1) ? (x >> 8) & 0xFF : x & 0xFF); return true; }
+/* BQ with TS2: normal -> RST_SHUT high 1 s, looked at every 250 ms -> off, or soft shutdown while TS2 is low; a rising edge there wakes it (0.25 s). ESP-side FET shorted: coil = DDSG */
+typedef struct { int edges, on_ms, late_ms, end; } shut_res_t;             /* on_ms: coil on in all; late_ms: coil on after it had been off once; end: 0 normal, 1 soft shutdown, 2 off */
+static shut_res_t shut_run(int ts2_ms, bool spi, bool shorted, bool stuck_coil, bool e_x2) {   /* ts2_ms: how long the button stays down */
+    enum { NORMAL, SOFT, OFF, WAKE } q = NORMAL; shut_res_t r = {0, 0, 0, 0}; st_shut_t s = {0}; int high = 0, hold = 0, wake = 0, next = 0, off_at = 0; bool was_off = false;
+    for (int t = 0; t < 180000 && q != OFF; t += 10) {
+        const bool ts2 = t < ts2_ms, coil = stuck_coil || (shorted && q == NORMAL);
+        if (coil) { r.on_ms += 10; if (was_off) r.late_ms += 10; } else was_off = true;
+        if (!hold && t >= next) { next = t + 1000; const bool want = e_x2 || t >= off_at; if (t >= off_at) off_at += 60000;   /* E_X2: every pass; auto-off: every 60 s */
+            if (st_shut_edge(&s, want, spi && q == NORMAL, coil, ts2, 0xFFFFF000u + (uint32_t)t)) { r.edges++; hold = 1200; high = 0; if (q == SOFT) { q = WAKE; wake = 250; } } }
+        if (hold) { hold -= 10; high += 10; if (!hold) next = t + 1000; } else high = 0;
+        if (q == WAKE && (wake -= 10) <= 0) q = NORMAL; else if (q == NORMAL && high >= 1000 && t % 250 == 0) q = SOFT;
+        if (q == SOFT && !ts2) q = OFF;
+    }
+    r.end = q == OFF ? 2 : q == SOFT; return r;
+}
 static int rd_mv; static int rd_calls; static int rd_bad;
 static int rd2(void *c, int range) { (void)c; rd_calls++; if (rd_bad == range) return -1; return range == 1 ? (rd_mv > 1600 ? 1600 : rd_mv) : rd_mv; }
 static void aux_tests(int *n, int *fails) {
@@ -89,7 +107,9 @@ int main(void) {
     T("GPO restore mismatch", E_GPO, 0, 0, b.restore_bad = 1);
     T("GPO restore bad, GV14 path only", E_GPO, 0, 0, b.restore_bad = 2); T("GPO restore bad, relay path only", E_GPO, 0, 0, b.restore_bad = 3); T("GPO restore bad, I1r only", E_GPO, 0, 0, b.restore_bad = 4);
     T("Q902 shorted", E_PRE, 0, 0, b.q902 = 2); T("Q901 shorted", E_PRE, 0, 0, b.q901 = 2); T("precharge path open", E_PRE, 0, 0, b.q901 = 1); T("AC coupling broken", E_PUMP, 0, 0, b.accouple = 1);
-    T("REG2 will not come back", E_I1R, 0, 0, b.reg2_back_bad = 1);
+    T("REG2 will not come back", E_I1R, 0, 0, b.reg2_back_bad = 1); T("REG2 can neither be switched off nor on", E_I1R, 0, 0, b.reg2_off_bad = b.reg2_back_bad = 1);
+    { B q = good(); q.reg2_off_bad = 1; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (x.r[ST_I1r] != ST_NOT_TESTED || x.latched || !q.reg2 || st_close_allowed(&k, &x)) { fails++; puts("FAIL REG2 off refused: I1r must stay untested, without a latch, and refuse the close"); } }
+    { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (q.reg2_pulse_ms < 30 || !q.reg2) { fails++; printf("FAIL I1r pulse %d ms after REG2 off (30 wanted), REG2 on again: %d\n", q.reg2_pulse_ms, q.reg2); } }
     T("inverter stuck", E_INV, 0, 0, b.inv_stuck = 1); T("IMD out of band", E_IMD, 0, 0, b.cal = 50000); T("IMD hum missing on charger", E_IMD, 0, 0, b.charger = 1; b.hum = 1);
     T("IMD uncalibrated", E_NONE, 1, 0, (void)b); T("IMD in band", E_NONE, 1, 0, b.cal = 1000);
     T("LOAD+ high: untested precharge", E_NONE, 0, 0, b.load_mv = 5000); T("same, button held (B31)", E_NONE, 1, 0, b.load_mv = 5000; b.held = 1);
@@ -98,7 +118,7 @@ int main(void) {
     { B q = good(); q.q902 = 2; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (x.r[ST_P1] != ST_FAIL || x.r[ST_P2] != ST_NOT_TESTED) { fails++; puts("FAIL Q902 short must stop at P1"); } }
     { B q = good(); q.coil = 1; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (x.r[ST_G0] != ST_FAIL || x.r[ST_G4] != ST_FAIL) { fails++; puts("FAIL coil open must show at G0 and G4"); } }
     T("precharge slow, needs re-arm", E_NONE, 1, 0, b.slow = 300); T("precharge slower than 0.5 s", E_PRE, 0, 0, b.slow = 700);
-    T("G1 sample unusable", E_GV14, 0, 0, b.late = 1); T("G2 sample unusable", E_GV14, 0, 0, b.late = 2); T("G3 sample unusable (expects a low)", E_GV14, 0, 0, b.late = 3); T("C3 sample unusable", E_RLY, 0, 0, b.late = 6); T("I1r sample unusable", E_I1R, 0, 0, b.late = 7);
+    T("G1 sample unusable", E_GV14, 0, 0, b.late = 1); T("G2 sample unusable", E_GV14, 0, 0, b.late = 2); T("G3 sample unusable (expects a low)", E_GV14, 0, 0, b.late = 3); T("C3 sample unusable", E_RLY, 0, 0, b.late = 6); T("I1r: the pins could not be taken", E_I1R, 0, 0, b.late = 7); T("I1r sample unusable", E_I1R, 0, 0, b.late = 8); T("G3 sample unusable, no bit set", E_GV14, 0, 0, b.late = 3; b.late_low = 1); T("C3 sample unusable, no bit set", E_RLY, 0, 0, b.late = 6; b.late_low = 1);
     T("LED eFuse fault", E_LED, 0, 0, b.led_flt = 1); T("LED data couples into the pump (P4L)", E_PUMP, 0, 0, b.ledcouple = 1);
     { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (q.led_on || q.frames || q.out) { fails++; puts("FAIL something left on after boot"); } }
     /* monitor: field overrides, then one or more 1 Hz passes */
@@ -250,5 +270,43 @@ int main(void) {
       q = good(); q.ntc_dk[3] = 3100 - 767; k = H(&q); st_boot(&k, &x); bad += x.r[ST_B2] != ST_FAIL;                                       /* open ESP NTC (3.1 V): B2 fails */
       q = good(); q.ntc_dk[5] = -400; k = H(&q); st_boot(&k, &x); bad += x.r[ST_B2] != ST_PASS;                                            /* TH1301 far off: not in the spread */
       if (bad) { fails++; printf("FAIL B2 NTC spread: %d (last: B2 %d spread %d)\n", bad, x.r[ST_B2], x.ntc_spread_dc); } }
+    { const struct { const char *what; int ts2; bool spi, shorted, stuck, x2; int edges, late, end; } C[] = {   /* safety hunt H2-6, 2026-12-24 */
+        {"E_X2, button free: one edge, off", 0, true, true, false, true, 1, 0, 2}, {"E_X2, button lead shorted: one edge, then left alone", 1 << 30, true, true, false, true, 1, 0, 1},
+        {"E_X2, wake press held 5 s: off once released", 5000, true, true, false, true, 1, 0, 2}, {"E_X2, no SPI, lead shorted", 1 << 30, false, true, false, true, 1, 0, 1},
+        {"E_X2, coil already off, lead shorted: no edge", 1 << 30, true, false, false, true, 0, 0, 0}, {"E_X2, coil already off, released after 5 s: then one edge", 5000, true, false, false, true, 1, 0, 2},
+        {"auto-off, lead shorted, coil on: one edge", 1 << 30, true, true, false, false, 1, 0, 1}, {"auto-off, lead shorted, coil off: no edge", 1 << 30, true, false, false, false, 0, 0, 0}, {"off, button free", 0, true, false, false, false, 1, 0, 2}, {"off with a dead SPI, button free", 0, false, false, false, false, 1, 0, 2}};
+      for (unsigned i = 0; i < sizeof C / sizeof *C; i++) { n++; const shut_res_t g = shut_run(C[i].ts2, C[i].spi, C[i].shorted, C[i].stuck, C[i].x2);
+        if (g.edges != C[i].edges || g.late_ms != C[i].late || g.end != C[i].end) { fails++; printf("FAIL shutdown, %s: %d edges in 180 s, coil on %d ms (%d ms after it had been off), end %d\n", C[i].what, g.edges, g.on_ms, g.late_ms, g.end); } }
+      n++; int k = 0; st_shut_t s = {0}; for (int t = 0; t < 60000; t += 1000) k += st_shut_edge(&s, true, true, true, true, (uint32_t)t); if (k != 20) { fails++; printf("FAIL shutdown: the coil stays on: %d edges in 60 s, expected 20 (every pass, 2.2 s apart at least)\n", k); }   /* today's retry */
+      n += 3; memset(&s, 0, sizeof s); if (!st_shut_edge(&s, true, true, false, false, 0) || st_shut_edge(&s, true, true, false, false, 60000)) { fails++; printf("FAIL shutdown: one edge per request\n"); }
+      st_shut_edge(&s, false, false, false, false, 61000); if (st_shut_edge(&s, true, false, false, false, 62000)) { fails++; printf("FAIL shutdown: silent since our edge, coil off: another edge\n"); }
+      st_shut_edge(&s, false, true, false, false, 63000); if (!st_shut_edge(&s, true, true, false, false, 64000)) { fails++; printf("FAIL shutdown: a new request with the BQ answering again needs an edge\n"); } }
+    { int bad = 0; n += 6; int32_t ma = 5; uint8_t f[SH_LEN]; sh_echo_t e = {0};   /* our own command as the answer (safety hunt M2, 2026-12-24) */
+      memcpy(f, SH_READ, SH_LEN); bad += !sh_parse(f, &ma) || ma != 0;                                         /* one frame can't be told from a real 0 mA */
+      int t = 0; for (; t <= 1000 && !sh_echo(&e, f, 0xFFFFFFC0u + (uint32_t)t); t += 10) { } if (t != SH_STALE_MS) { bad++; printf("  the echo every 10 ms: refused after %d ms (over 1000 = never)\n", t); }
+      bad += !sh_echo(&e, f, 0xFFFFFFC0u + 5000);                                                               /* and it stays refused */
+      f[1] = 1; f[7] = sh_crc8(f, 7); bad += !sh_parse(f, &ma) || sh_echo(&e, f, 6000); memcpy(f, SH_READ, SH_LEN); bad += sh_echo(&e, f, 6010) || sh_echo(&e, f, 6200);   /* one real frame clears it, the time starts again */
+      memset(&e, 0, sizeof e); int hit = 0; for (int i = 0; i < 2000; i++) { memset(f, 0, sizeof f); f[0] = 0x41; f[1] = (uint8_t)(i / 3 % 16); f[7] = sh_crc8(f, 7); hit += sh_echo(&e, f, (uint32_t)i * 10); } bad += hit;   /* a dead quiet real shunt at exactly 0 mA whose counter moves every 30 ms: never refused */
+      if (bad) { fails++; printf("FAIL shunt echo: %d\n", bad); } }
+    { int bad = 0; n += 4; st_report_t x; st_cmd_t c; memset(&c, 0, sizeof c); c.gv14 = true; c.ms_since_cmd = 1000;   /* BQ left in CONFIG_UPDATE: valid CRC, frozen values (safety hunt M3, 2026-12-24) */
+      B q = good(); st_hal_t k = H(&q); st_boot(&k, &x); q.gv14_on = 1; if (x.latched || st_monitor(&k, &x, c) != E_NONE) { bad++; printf("  healthy, closed: %s\n", st_code_name(x.fault)); }
+      q.cfgu = 1; const st_code_t m = st_monitor(&k, &x, c); if (m != E_SPI || !x.latched || q.out) { bad++; printf("  closed, then CONFIG_UPDATE: %s, latched %d\n", st_code_name(m), x.latched); }
+      q = good(); q.cfgu = 1; k = H(&q); st_boot(&k, &x); if (q.frozen || x.latched || !st_close_allowed(&k, &x)) { bad++; printf("  started in CONFIG_UPDATE: %d samples taken in it, fault %s\n", q.frozen, st_code_name(x.fault)); }
+      q = good(); q.cfgu = 1; q.restore_bad = 1; k = H(&q); st_boot(&k, &x); if (x.fault != E_GPO || q.pulses || q.frozen || st_close_allowed(&k, &x)) { bad++; printf("  can't leave CONFIG_UPDATE: fault %s, %d pulses, %d samples\n", st_code_name(x.fault), q.pulses, q.frozen); }
+      if (bad) { fails++; printf("FAIL CONFIG_UPDATE: %d\n", bad); } }
+    { int bad = 0; const int P[][2] = {{0x0500, 0x04FF}, {0x04FF, 0x0500}, {3328, 3327}, {3327, 3328}, {-1, 0}, {0, -256}, {3300, 3301}};   /* a value that changes between its two byte reads: old or new, never a mix (safety hunt L2, 2026-12-24) */
+      for (unsigned i = 0; i < sizeof P / sizeof *P; i++) for (int at = 0; at < 7; at++) { n++; int v = 99999; bq_old = P[i][0]; bq_new = P[i][1]; bq_at = at; bq_n = 0; bq_bad = -1;
+        if (!st_read16(rd_byte, 0x34, &v) || (v != bq_old && v != bq_new)) { bad++; printf("  %d -> %d, change before byte read %d: got %d\n", bq_old, bq_new, at, v); } }
+      int v = 7; n += 5; bq_at = 0; bq_new = 3300; for (bq_bad = 0; bq_bad < 3; bq_bad++) { bq_n = 0; bad += st_read16(rd_byte, 0x34, &v); } bq_bad = -1;   /* any failed byte read: no value */
+      bq_n = 0; bad += !st_read16(rd_byte, 0x34, &v) || bq_n != 3;                                             /* three byte reads when nothing changes */
+      bq_at = -1; bq_n = 0; bad += st_read16(rd_byte, 0x34, &v) || bq_n > 10;                                    /* never still: no value, and it ends */
+      if (bad) { fails++; printf("FAIL torn 16-bit read: %d\n", bad); } }
+    { int bad = 0; n += 6; const int64_t day = 86400000000LL;   /* no output change for weeks: the settled checks must stay on (safety hunt M1, 2026-12-24) */
+      const double d[] = {1, 24.8, 24.9, 30, 49.6, 4000};
+      for (int i = 0; i < 6; i++) { const int ms = st_ms_since(5000000 + (int64_t)(d[i] * (double)day), 5000000); st_report_t x; memset(&x, 0, sizeof x); B q = good(); q.x2stuck = 1; q.ma = 30000; st_hal_t k = H(&q); st_cmd_t c; memset(&c, 0, sizeof c); c.ms_since_cmd = ms;
+        const st_code_t a = st_monitor(&k, &x, c); memset(&x, 0, sizeof x); q = good(); q.ma = 30000; k = H(&q); const st_code_t w = st_monitor(&k, &x, c);
+        if (ms < 86400000 || a != E_X2 || w != E_WELD) { bad++; printf("  %.1f days: ms_since_cmd %d, coil on + 30 A: %s, all open + 30 A: %s\n", d[i], ms, st_code_name(a), st_code_name(w)); } }
+      n++; bad += st_ms_since(1234567, 0) != 1234 || st_ms_since(2147483646999LL, 0) != INT_MAX - 1 || st_ms_since(2147483648000LL, 0) != INT_MAX;
+      if (bad) { fails++; printf("FAIL time since the last command: %d\n", bad); } }
     printf("%d checks, %d failures\n", n, fails); return fails != 0;
 }

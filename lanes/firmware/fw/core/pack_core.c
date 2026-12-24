@@ -5,7 +5,7 @@
 static const char *SN[] = {"READY", "PRE_GATE", "PRE_WAIT", "PRECHARGE", "CLOSING", "CLOSED", "INV_OFF", "OPENING", "FAULT"};
 const char *pc_state_name(pc_state_t s) { return s <= PC_FAULT ? SN[s] : "?"; }
 
-void pc_init(pc_t *p) { memset(p, 0, sizeof *p); p->state = PC_READY; p->why = "boot"; }
+void pc_init(pc_t *p) { memset(p, 0, sizeof *p); p->state = PC_READY; p->why = "boot"; p->burst_as2 = PC_BURST_FULL_AS2; }   /* what flowed before a restart is not known: count the burst as used */
 
 static void go(pc_t *p, pc_state_t s, uint32_t now) { p->state = s; p->t_state = now; }
 static void opened(pc_t *p, uint32_t now) { p->t_last_open = now; p->ever_opened = true; }
@@ -22,8 +22,8 @@ void pc_bus_charged(pc_t *p, uint32_t now) { opened(p, now); }
    until it passes, selftest_ok is false and guard 1 refuses every close (core review M4). Timers and the retry/pending state start fresh. */
 bool pc_clear(pc_t *p) {
     if (p->state != PC_FAULT || p->fault == E_X2) return false;
-    uint32_t lo = p->t_last_open; bool eo = p->ever_opened;
-    pc_init(p); p->t_last_open = lo; p->ever_opened = eo; p->why = "cleared"; return true;
+    const uint32_t lo = p->t_last_open, tp = p->t_prev; const bool eo = p->ever_opened; const double used = p->burst_as2;
+    pc_init(p); p->t_last_open = lo; p->ever_opened = eo; p->t_prev = tp; p->burst_as2 = used; p->why = "cleared"; return true;
 }
 
 /* EVE PBRI-LF105-D06-01 rev E Table 13 (30 s pulse MAP), points quoted in docs/cells.md: 3C at 25-60 °C from 30 % SOC, 2.82C at 20 °C, 2.18C at 0 °C, 1.5C at 20 % SOC.
@@ -48,10 +48,19 @@ static bool temps_window(const pc_in_t *in, const char **why) {
 }
 static int t_min(const pc_in_t *in) { int m = in->cell_dc[0]; for (int i = 1; i < 5; i++) if (in->cell_dc[i] < m) m = in->cell_dc[i]; return m; }
 
-/* R1b: C1 and U1 open in order (inverter off first when K1101 is fitted); never break more than 400 A (Q-6 proposal) */
+/* C1's limits now: *ib = burst, returns the continuous one */
+static double limits(const pc_in_t *in, double *ib) { *ib = pc_burst_limit_a(t_min(in), in->soc_pct); return *ib < PC_CONT_A ? *ib : PC_CONT_A; }
+/* C1's budget: A²·s above the continuous limit, in EVERY state and in real time (the fuse cools no faster because the contactor opened; main-battery's heat study, 2026-12-24).
+   No current reading: it stays where it is. A step counts as 1 s at most (the task watchdog's time), so a gap is neither a long rest nor a long burst. */
+static void burst_step(pc_t *p, const pc_in_t *in, uint32_t ms) {
+    double ib; const double ic = limits(in, &ib), i = in->current_ma > 0 ? in->current_ma / 1000.0 : 0;
+    if (in->shunt_ok) p->burst_as2 += (i * i - ic * ic) * (ms < 1000 ? ms : 1000) / 1000.0;
+    if (p->burst_as2 < 0) p->burst_as2 = 0;
+}
+
+/* R1b: C1 and U1 open in order (with K1101 the inverter goes off first: pc_step sends it on leaving CLOSED); never break more than 400 A (Q-6 proposal) */
 static pc_out_t begin_open(pc_t *p, const pc_in_t *in, st_code_t code, bool latch, const char *why) {
-    pc_out_t o = {OUT_GV14_EN, false, false, 0}; p->pending = code; p->pending_latch = latch; p->why = why;
-    if (in->k1101_fitted) o.inv_off = true;
+    pc_out_t o = {.outs = OUT_GV14_EN}; p->pending = code; p->pending_latch = latch; p->why = why;
     p->rly_hold = p->rly_was_on && p->state == PC_CLOSED;      /* M4: relay drops now (INV_OFF masks it); GV14 waits PC_RLY_RELEASE_MS */
     p->chg_on = false;
     if (in->k1101_fitted || p->rly_hold || in->current_ma > PC_BREAK_MAX_A * 1000 || in->current_ma < -PC_BREAK_MAX_A * 1000) go(p, PC_INV_OFF, in->now_ms);
@@ -67,7 +76,9 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
     if (in->board_dc == PC_T_BAD || in->board_dc >= PC_CHG_BOARD_DC) p->chg_hot = true; else if (in->board_dc < PC_CHG_RESUME_DC) p->chg_hot = false;
     const bool settled = now - p->t_rly >= PC_RLY_SETTLE_MS;
     /* relay readback (§6): a CHG-side BQ stop drops DCHG, which is not a mismatch (pcb M6) */
-    bool mismatch = settled && ((p->chg_on && !in->rly_driven && !in->bq_chg_stop) || (!p->chg_on && in->rly_driven));
+    /* ... and an ALERT main.c has not read yet explains it too, for PC_RLY_ALERT_MS from the drop at most (safety hunt L1, 2026-12-24) */
+    const bool lost = p->chg_on && !in->rly_driven && !in->bq_chg_stop; if (!lost || !settled) p->t_lost = now;
+    bool mismatch = settled && ((lost && !(in->bq_any && now - p->t_lost < PC_RLY_ALERT_MS)) || (!p->chg_on && in->rly_driven));
     if (!mismatch) p->t_mis = now; else if (now - p->t_mis >= PC_RLY_SETTLE_MS) { p->chg_why = "charger relay readback mismatch (unexplained by the BQ)"; return E_RLY; }
     /* O2 escalation: after a BQ COV stop the max cell must stop rising */
     if (p->cov_watch && now - p->t_cov >= PC_COV_WATCH_MS) { p->cov_watch = false; if (mx > p->cov_mv + PC_COV_RISE_MV) { p->chg_why = "max cell still rising 5 s after a BQ COV stop (O2): something else is charging"; return E_CHG; } }
@@ -130,9 +141,10 @@ static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool
 }
 
 static pc_out_t step(pc_t *p, const pc_in_t *in) {
-    pc_out_t o = {0, false, false, 0}; const uint32_t now = in->now_ms, dt = now - p->t_state;
+    pc_out_t o = {.outs = 0}; const uint32_t now = in->now_ms, dt = now - p->t_state;
     const bool active = p->state != PC_READY && p->state != PC_FAULT;
-    const double step_s = p->t_prev && now > p->t_prev ? (now - p->t_prev) / 1000.0 : 0; p->t_prev = now;
+    if (p->t_prev) burst_step(p, in, now - p->t_prev);
+    p->t_prev = now;
 
     /* trips common to every active state: everything low at once (R1b: no ordering for these) */
     if (active && p->state != PC_OPENING && p->state != PC_INV_OFF) {
@@ -197,7 +209,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; break; }   /* on the burst started at entry */
         o.outs = OUT_GV14_EN;
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close, or inverter fuse blown. Before clearing or switching on again, unplug the DC load and check the 50 A inverter fuse", now); return o; }
-        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->bus_good = true; p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_ext = now;   /* t_hv is NOT reset here: it starts at CLOSING entry, when the coil is first driven (fuzz v2) */ p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
+        if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->bus_good = true; p->drop_scans = 0; p->why = "closed"; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_ext = now;   /* t_hv is NOT reset here: it starts at CLOSING entry, when the coil is first driven (fuzz v2) */ p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
         break;
     case PC_CLOSED:
         o.outs = OUT_GV14_EN;
@@ -222,13 +234,11 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
             if (mn < PC_UV_MV && !p->uv_on) { p->uv_on = true; p->t_uv = now; } else if (mn >= PC_UV_MV) p->uv_on = false;
             if (p->uv_on && now - p->t_uv >= PC_UV_MS) return begin_open(p, in, E_NONE, false, "min cell under 2.90 V for 5 s (U1)");
         }
-        {   /* C1: discharge over the limit. Budget of A²·s above the continuous limit: 30 s at the burst limit, recovering below the continuous limit */
-            const double ib = pc_burst_limit_a(t_min(in), in->soc_pct), ic = ib < PC_CONT_A ? ib : PC_CONT_A, i = in->current_ma / 1000.0;
-            const double i2 = i > 0 ? i * i : 0;
-            p->burst_as2 += (i2 - ic * ic) * step_s; if (p->burst_as2 < 0) p->burst_as2 = 0;
+        {   /* C1: discharge over the limit. Budget (burst_step): 30 s at the burst limit, recovering below the continuous limit. It never opens a pack that is within the continuous limit */
+            double ib; const double ic = limits(in, &ib), i = in->current_ma / 1000.0;
             bool over = i > ib;
             if (over && !p->over_on) { p->over_on = true; p->t_over = now; } else if (!over) p->over_on = false;
-            if (p->burst_as2 > (ib * ib - ic * ic) * PC_BURST_S || (p->over_on && now - p->t_over >= PC_OVER_MS))
+            if ((i > ic && p->burst_as2 > (ib * ib - ic * ic) * PC_BURST_S) || (p->over_on && now - p->t_over >= PC_OVER_MS))
                 return begin_open(p, in, E_NONE, false, "discharge current over the limit (C1)");
         }
         { st_code_t q = charge(p, in, &o); if (q != E_NONE) { fault(p, q, p->chg_why, now); o.outs = 0; return o; } }
@@ -241,7 +251,8 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (!in->x2_low) { fault(p, E_DROP, "coil drive released while opening (X1)", now); o.outs = 0; return o; }
         if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); o.outs = 0; return o; }
         bool low = in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000;
-        if ((in->k1101_fitted ? dt >= PC_INV_OFF_MS : (!p->rly_hold || (dt >= PC_RLY_RELEASE_MS && !in->rly_driven))) && low) { go(p, PC_OPENING, now); o.outs = 0; }
+        if ((in->k1101_fitted ? dt >= PC_INV_OFF_MS : (!p->rly_hold || (dt >= PC_RLY_RELEASE_MS && !in->rly_driven) || dt >= PC_RLY_RELEASE_MS + PC_RLY_SETTLE_MS)) && low)   /* a relay node stuck low must not hold the GV14 (safety hunt H2-4): the 10 s below are for > 400 A only */
+            { go(p, PC_OPENING, now); o.outs = 0; }
         else if (dt >= PC_BREAK_WAIT_MS) { go(p, PC_OPENING, now); o.outs = 0; p->why = "over 400 A for 10 s: opening anyway (the MRBF opens 500 A in about 10 s) ⚠️"; }
         break; }
     case PC_OPENING:                                           /* coil drive must release within 50 ms */
@@ -259,7 +270,8 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
 /* Outputs follow the state, whatever path set them (R2; core review fix 2026-12-03: a fault found in CLOSING once returned GV14_EN high for that loop).
    READY, OPENING and FAULT drive nothing; only the closing states may hold GV14_EN; precharge only before CLOSED. */
 pc_out_t pc_step(pc_t *p, const pc_in_t *in) {
-    pc_out_t o = step(p, in);
+    const pc_state_t was = p->state; pc_out_t o = step(p, in);
+    if (in->k1101_fitted && p->state != was) { if (p->state == PC_CLOSED) o.inv_on = true; else if (was == PC_CLOSED) o.inv_off = true; }   /* §2: inverter on only in CLOSED (the close guard wants every cell >= 3.00 V), off on every way out. A trip drops GV14_EN in the same step, the pulse delays nothing */
     switch (p->state) {
     case PC_READY: case PC_OPENING: case PC_FAULT: o.outs = 0; o.pump_kick = false; break;
     case PC_PRE_GATE: case PC_PRE_WAIT: case PC_PRECHARGE: o.outs &= OUT_Q901; break;
@@ -274,5 +286,5 @@ void pc_apply(const st_hal_t *h, pc_out_t o) {
     const uint8_t own = OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN, off = (uint8_t)(own & ~o.outs), on = (uint8_t)(own & o.outs);
     if (off) h->set(h->ctx, off, false);
     if (on) h->set(h->ctx, on, true);
-    if (o.inv_off && h->inv_command) h->inv_command(h->ctx, false);
+    if ((o.inv_off || o.inv_on) && h->inv_command) h->inv_command(h->ctx, !o.inv_off);
 }

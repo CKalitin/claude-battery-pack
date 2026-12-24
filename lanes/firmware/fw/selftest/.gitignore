@@ -2,3 +2,6 @@ test_host
 test_ota
 test_cal
 test_bringup
+test_safe_off
+test_bringup_glue
+test_status
