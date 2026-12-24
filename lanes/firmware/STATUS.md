@@ -1,4 +1,4 @@
 Current task: building the dashboard Chris approved. Helpers: real page (web/dashboard/next.html), history storage (own worktree, code done), fresh safety review of website control
 Blockers: none (firmware goes first tonight, both heavy-run slots; ops and main-battery wait for the message after the last heavy run)
-Next step: commit website control after the two added test timings, the ESP builds, mutate_core and the review; merge the history branch after its mutants and ESP build; port the last page tests and swap next.html in; tell ops and main-battery after the last heavy run
-Last result: website control: 203 of 203 planted bugs caught, builds off/on/bu OK; history: 48 of 60 caught, 12 test gaps being closed; real page built, 122 checks 0 failures
+Next step: after the fixes rerun the tests, mutate_ctl, mutate_webctl and the ESP builds, have the fixes re-reviewed, then commit website control; merge the history branch; port the last page tests and swap next.html in; tell ops and main-battery after the last heavy run
+Last result: fresh review of website control: no blocker, 2 major button findings (a press just after the pack opened can close it; some long holds do not open it) and 3 minor, all being fixed; real page built, 122 checks 0 failures
