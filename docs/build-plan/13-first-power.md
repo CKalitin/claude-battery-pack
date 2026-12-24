@@ -309,7 +309,7 @@ Print more lines: 7 h makes 28.
 
 **What the cells' maker says:** charge to 3.65 V at most, end the charge when the current has fallen to 0.05C, which is 10.5 A for a pair. Set a time limit, and end any charge after **8 h**. It says nothing for or against holding 3.55 V. <!-- src: EVE LF105 rev E: table 8 (max 3.65 V); 0.05C cut-off in section 3; 4.3.2 "Long Charging Time Protection" 8 h; 5.4 reasonable charging time limit; 0.05 x 105 x 2 = 10.5 A -->
 
-**The firmware has no such time limit. You are the time limit:** 8 h after the start, cord out, full or not. Go on the next day. From empty, 210 Ah at 20 A takes over 10 h, so an empty pack always needs two goes. <!-- calc: 210/20 = 10.5 h; src: no charge timer in pack_core.c charge() -->
+**The firmware has no such time limit yet (question to Chris: MB-61). Until it has, you are the time limit:** 8 h after the start, cord out, full or not. Go on the next day. From empty, 210 Ah at 20 A takes over 10 h, so an empty pack always needs two goes. <!-- calc: 210/20 = 10.5 h; src: no charge timer in pack_core.c charge() -->
 
 If it stopped on one pair and the other three were far behind, the pack is unbalanced. That isn't dangerous. But it doesn't fix itself fast: 1 % of a pair takes about 42 h of bleeding, and it only happens near full. <!-- src: balancing.md: 2.1 Ah at 50 mA = 42 h -->
 
