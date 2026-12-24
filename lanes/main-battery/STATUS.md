@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: fresh 3D export and wire check running, then all CAD checks side by side; independent review of the SendCutSend parts running alongside
-Blockers: none for the CAD. Chris withdrew the measurement requests on 24 Dec ("You have all the information you need")
-Next step: fix what the checks and the review list, commit and push, cable lengths to harness, new SCS cart
+Current task: all power-lead routes found (every fuse and tool fits); routing them into the model, then the full check round (start by 08:50 UTC, else 09:50). Build steps and documents corrected from the five reviews of 24 Dec. Helpers buy-digikey and buy-others are completing the shopping lists.
+Blockers: none for the work. Chris: do NOT pay any cart yet (MB-28, MB-30, MB-31, MB-32 are on hold: four sheet parts change and lines are missing)
+Next step: carts and documents now (no CPU: Chris put firmware and brass-cylinder first tonight); replace body_half_A, body_half_B, mylar_cap, chg_bracket in the SendCutSend cart. When firmware and ops say both are done: finish.sh routing, full --alone round, commit, second round of reviewers, Blender set last
 
-Last result: the 04:42 UTC export had crashed on the P1b lead and the run went on with old 3D files; fixed, runs now stop on that. Busbar DXFs with the halfway taps exported (24 Dec, 05:05 UTC)
+Last result: new check cad/foldcheck17.py folds every flat file and compares it with the model; it found both body halves wrong (fixed); all 23 flats pass
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

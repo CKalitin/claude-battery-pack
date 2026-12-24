@@ -1,5 +1,7 @@
 # Seventeen cables wire the pack, and every board pin matches the netlist
 
+> **Out of date since 23 Dec 2026** (pack leads are now 10 AWG, fuses and rings moved, C09 comes with its fan). Build from the cable sheets in `lanes/pcb/cables/`, not from this page.
+
 *Every cable assembly in the pack, what it does, where it goes and what is on each pin: from the cable sheets (rev {{REV}}) and the 17 Dec model.*
 
 You asked for an explanation of every wiring harness and its pinout. Here is all of it in one place: each cable's job, a render of it in the pack, and a pin table with both ends, the wire, the length and the current.

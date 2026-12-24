@@ -2,7 +2,7 @@
 Usage: run_summary.py LOG. Exit 0 only if clean. (2026-12-01: a hand-written grep hid a deck-2 web FAIL.)"""
 import re, sys
 L = open(sys.argv[1], errors="replace").read().split("\n")
-BAD = re.compile(r"\bFAIL\b|OUTSIDE|Traceback|Error\b|matches no fastener|hit:|BLOCK|break-out|<-- FAIL")
+BAD = re.compile(r"\bFAIL\b|OUTSIDE|Traceback|Error\b|matches no fastener|hit:|BLOCK|break-out|<-- FAIL|^\s*(bs\d+_fuse_\d|strap_main) .* through ")
 OK = re.compile(r"hit None|holes vs fasteners: PASS")
 stages = [l[4:].strip() for l in L if l.startswith("=== ")]
 need = ["export", "route", "bends", "plugs", "run", "flats", "clearance", "assembly"]

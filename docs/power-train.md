@@ -19,7 +19,7 @@
 | # | Requirement | Source |
 |---|---|---|
 | P1 | Main fuse as close to the cell as possible: unfused copper is an unprotected fault zone | First principles |
-| P2 | Fuse interrupt rating ≥ prospective short-circuit current (5.0–6.9 kA) | Review C2 |
+| P2 | Fuse interrupt rating ≥ prospective short-circuit current (about 7.0 kA at the SB175, 11.6 kA right behind the fuse; docs/fuses.md R1, 24 Dec) | Review C2 |
 | P3 | Disconnect opens on loss of control power (fail-safe) and on BQ76952 fault independent of firmware | Review M4 |
 | P4 | Disconnect hold power small vs. pack self-discharge | EV200 1.66 W = 40 Wh/day = 1.5 %/day |
 | P5 | A service disconnect: one part removed = output dead. Install it last, remove it first | Assembly safety |
@@ -130,7 +130,7 @@ Note on arcing: at ≤ 14.6 V a 1 mm air gap cannot break down (Paschen minimum 
 |---|---|---|
 | Price at 200–250 A | JLLN-200 $40 (Zoro), JJN-200 $88–145 | fuse ≈ $22 + block ≈ $27–32 |
 | Price at 500 A | JJN-500 $185 (Zoro) to $445 | not available (max 300 A) |
-| Interrupt rating | 20 kA at 160 VDC | 10 kA at 14 VDC (5 kA at 32 V) vs 6.5–6.9 kA prospective: 1.45× margin ⚠️ pack max 14.6 V is just above the 14 V rating point |
+| Interrupt rating | 20 kA at 160 VDC | 10 kA at 14 VDC (5 kA at 32 V) vs about 7.0 kA at the SB175 (1.4×); right behind the fuse about 11.6 kA, above the rating, so that stretch is insulated (docs/fuses.md) ⚠️ pack max 14.6 V is just above the 14 V rating point |
 | Current limiting | Yes: clears in under ½ cycle, low let-through I²t (protects contactor contacts from welding) | Not marketed as current-limiting ⚠️ |
 | Mounting | Bolted blades: needs 2 bars + 2 joints | Stacks on a 3/8" stud; ring ≥ 3/8"; must use the terminal block |
 | Size | JJN-200: 0.88" × 2.44" | ≈ 25 × 25 × 13 mm |

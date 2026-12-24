@@ -69,7 +69,7 @@ part("tnuts", "module", "fastener", "T-nuts in the end plates")
 part("g10_floor", "insulators", "insulator", "G10 floor (.125)", "Flat G10 floor the cell module stands on (D53).")
 part("g10_spacers", "insulators", "insulator", "Mylar cell insulators (.010, x9)", "Mylar sheets between and outside the cells.")
 part("mylar_cap", "insulators", "insulator", "Cell-top Mylar sheet (.010)", "One flat Mylar sheet over the cell tops (D53).")
-part("flex_strip", "insulators", "insulator", "Black film strip on the rear plate (part not chosen ⚠️)", "Film behind the flex riser on the rear plate (MB-16).")
+part("flex_strip", "insulators", "insulator", "Kapton strip on the rear plate", "Film behind the flex riser on the rear plate (MB-16).")
 part("g10_bay", "insulators", "insulator", "G10 bay plate (.125)", "Carries the power-bay copper on 5 nylon standoffs; hex pockets hold the bolt heads.")
 
 part(["bus_A", "bus_B", "bus_C"], "busbars", "current", "Series busbar (Cu .125)", None)
@@ -93,13 +93,13 @@ part(["bs5191_fuse_0_top", "bs5191_fuse_0_bot"], "power_bay", "current", "MRBF 2
 part("bs5191_strap", "power_bay", "current", "Blue Sea 5191 strap", None)
 part("bs5191_stud_0", "power_bay", "current", "Blue Sea 5191 M8 stud", None)
 part("bs2151_body", "power_bay", "plastic", "Blue Sea 2151 dual MRBF fuse block", "Feeds the charger (30 A MRBF) and the inverter (50 A MRBF).")
-part("bs2151_fuse_0_body", "power_bay", "current", "MRBF fuse 30 A (charger)", None)
-part(["bs2151_fuse_0_top", "bs2151_fuse_0_bot"], "power_bay", "current", "MRBF 30 A fuse terminal", None)
-part("bs2151_fuse_1_body", "power_bay", "current", "MRBF fuse 50 A (inverter)", None)
-part(["bs2151_fuse_1_top", "bs2151_fuse_1_bot"], "power_bay", "current", "MRBF 50 A fuse terminal", None)
+part("bs2151_fuse_0_body", "power_bay", "current", "MRBF fuse 50 A (inverter)", None)
+part(["bs2151_fuse_0_top", "bs2151_fuse_0_bot"], "power_bay", "current", "MRBF 50 A fuse terminal", None)
+part("bs2151_fuse_1_body", "power_bay", "current", "MRBF fuse 30 A (charger)", None)
+part(["bs2151_fuse_1_top", "bs2151_fuse_1_bot"], "power_bay", "current", "MRBF 30 A fuse terminal", None)
 part("bs2151_strap", "power_bay", "current", "Blue Sea 2151 strap", None)
-part("bs2151_stud_0", "power_bay", "current", "Blue Sea 2151 charger stud (M8)", None)
-part("bs2151_stud_1", "power_bay", "current", "Blue Sea 2151 inverter stud (M8)", None)
+part("bs2151_stud_0", "power_bay", "current", "Blue Sea 2151 inverter stud (M8)", None)
+part("bs2151_stud_1", "power_bay", "current", "Blue Sea 2151 charger stud (M8)", None)
 part("shunt_bar", "power_bay", "current", "Tesla shunt bar (module 1016792-00-C)", "Measures pack current: node A on the cell side, node B on the load side (docs/tesla-shunt.md, dims ⚠️).")
 part("shunt_pcb", "power_bay", "pcb", "Tesla shunt module PCB", "The shunt's measuring board; the BMS reads it over SPI through C01.")
 part("sb175_housing", "power_bay", "plastic", "DC output, Anderson SB175 housing (940)", "175 A DC output; its mating face stands just above the lid.")
@@ -193,8 +193,8 @@ for k in ("AR", "BF", "BR", "F", "RA", "RB"):
 PLUGS = {"plug_j2": "J2 cable plug, Molex 39-01-2080 (C01)", "plug_j3": "J3 cable plug, Molex 39-01-2060 (C02)", "plug_j4": "J4 cable plug, Molex 39-01-2020 (C04)",
          "plug_j5": "J5 cable plug, Molex 39-01-2040 (C08)", "plug_j6": "J6 cable plug, Molex 39-01-2060 (C05)", "plug_j7": "J7 cable plug, Molex 39-01-2020 (C06)",
          "plug_j8": "J8 cable plug, Molex 39-01-2020 (C07)", "plug_led": "LED board plug, Molex 39-01-2040 (C08)",
-         "plug_cn100": "Inverter CN100 plug, JST XHP-3 (C09; position ⚠️)", "plug_cn301": "Inverter CN301 plug, JST XHP-2 (C06; position ⚠️)",
-         "plug_cn500": "Inverter CN500 plug, JST VHR-6N (C16; position ⚠️)", "plug_c13": "Right-angle C13, L-com ACPWRC-C13LR (C15)",
+         "plug_cn100": "Inverter CN100 plug, JST XHP-3 (C09), plugs in from above", "plug_cn301": "Inverter CN301 plug, JST XHP-2 (C06), plugs in from the side",
+         "plug_cn500": "Inverter CN500 plug, JST VHR-6N (C16), plugs in from above", "plug_c13": "Right-angle C13, L-com ACPWRC-C13LR (C15)",
          "plug_pp45_pos": "Inverter DC +, Anderson PP45 1327 red (C13)", "plug_pp45_neg": "Inverter DC -, Anderson PP45 1327G6 black (C14)",
          "plug_relay_30": "Relay pin 30 receptacle, 6.3 mm (C10, C05 piggyback)", "plug_relay_85": "Relay pin 85 receptacle, 6.3 mm (C05)",
          "plug_relay_86": "Relay pin 86 receptacle, 6.3 mm (C05)", "plug_relay_87": "Relay pin 87 receptacle, 6.3 mm (C11)"}
@@ -271,7 +271,7 @@ SA = {
     "bms_r2512": "Box envelope of the 2512 resistor",
     "bms_posts": "Plain hex posts, no thread",
     "flex_ccs": "Planar part from pcb's flex outline; the tail up to J1 is an envelope (8 wide, 0.3 thick), not designed yet",
-    "flex_strip": "Film strip 0.06 thick; part not chosen ⚠️",
+    "flex_strip": "Kapton tape, 12.7 mm wide, 0.06 thick",
     "ledboard_f": "Bare board outline with holes; LEDs and parts not modelled",
     "ledboard_hdr": "Box envelope of a Mini-Fit Jr 2x2 header (depth from the BMS figure, not re-read from Molex)",
     "panel_standoffs": "Plain hex standoffs; female thread depth not read ⚠️",
@@ -518,10 +518,10 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_h3_relay_86": ("C05", ["1"], "BMS J6 pin 1 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j6", "Charger relay pin 86, coil + (6.3 mm FASTON receptacle)", "plug_relay_86"),
     "w_h3_relay_85": ("C05", ["3"], "BMS J6 pin 3 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j6", "Charger relay pin 85, coil - drive (6.3 mm FASTON receptacle)", "plug_relay_85"),
     "w_h5_acsense_a": ("C05", ["5"], "BMS J6 pin 5, AC sense (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j6", "Charger relay pin 30, piggyback FASTON on C10's tab", "plug_relay_30"),
-    "w_h3_cn301": ("C06", None, "BMS J7 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)", "plug_j7", "Inverter NTS-400P CN301 remote input (JST XHP-2; position ⚠️)", "plug_cn301"),
+    "w_h3_cn301": ("C06", None, "BMS J7 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)", "plug_j7", "Inverter NTS-400P CN301 remote input (JST XHP-2)", "plug_cn301"),
     "w_h4_btn": ("C07", None, "BMS J8 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)", "plug_j8", "Lid wake button E-Switch PV1F240SS, leads soldered and booted (150 mm service loop)", "panel_pushbutton"),
     "w_h4_led": ("C08", None, "BMS J5 (Mini-Fit Jr 2x2; plug Molex 39-01-2040)", "plug_j5", "LED board J1 (Mini-Fit Jr 2x2; plug Molex 39-01-2040)", "plug_led"),
-    "w_h6_fan": ("C09", None, "80 mm fan SameSky CFM-8015CF-130-301, its own 26 AWG leads", "fan_8015", "Inverter CN100 fan header (JST XHP-3; position ⚠️)", "plug_cn100"),
+    "w_h6_fan": ("C09", None, "80 mm fan SameSky CFM-8015CF-130-301, its own 26 AWG leads", "fan_8015", "Inverter CN100 fan header (JST XHP-3)", "plug_cn100"),
     "w_p1a": ("C10", None, "Charger NPB-360-12TB V+ screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Charger relay pin 30 (6.3 mm piggyback FASTON)", "plug_relay_30"),
     "w_p1b": ("C11", None, "Charger relay pin 87 (6.3 mm FASTON)", "plug_relay_87", "Blue Sea 2151 charger stud, M8 ring Panduit PN10-56R-D", "lug_pos_chg"),
     "w_p2": ("C12", None, "Charger NPB-360-12TB V- screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Shunt node B, Panduit PN10-56R-D straight M8 ring, pointing to the front corner", "lug_neg_chg"),
@@ -530,7 +530,7 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_p3": ("C13", None, "Inverter NTS-400P DC + (Anderson PP45 1327 red)", "plug_pp45_pos", "Blue Sea 2151 inverter stud, M8 ring Panduit PN10-56R-D", "lug_pos_inv"),
     "w_p4": ("C14", None, "Inverter NTS-400P DC - (Anderson PP45 1327G6 black)", "plug_pp45_neg", "Shunt node B, Panduit PN10-56R-D straight M8 ring (stacked on C12's), lead up through the deck-2 notch", "lug_neg_inv"),
     "w_a1_ac_in": ("C15", None, "Lid IEC C14 inlet Schurter 6100-3 (3-144-633), L and N soldered and booted (150 mm service loop)", "panel_inlet_iec_c14", "Right-angle C13 L-com ACPWRC-C13LR plugged into the charger's AC inlet", "plug_c13"),
-    "w_a2_ac_out": ("C16", None, "Inverter NTS-400P CN500 AC output (JST VHR-6N; position ⚠️)", "plug_cn500", "Lid NEMA 5-15R outlet (Qualtek 738W-X2/35): L, N and FG soldered straight onto its lugs, L and N under heat-shrink", "panel_outlet_nema515"),
+    "w_a2_ac_out": ("C16", None, "Inverter NTS-400P CN500 AC output (JST VHR-6N)", "plug_cn500", "Lid NEMA 5-15R outlet (Qualtek 738W-X2/35): L, N and FG soldered straight onto its lugs, L and N under heat-shrink", "panel_outlet_nema515"),
     "w_a3_pe_in": ("C17", ["splice:PE inlet"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Lid inlet PE lug (Schurter 6100-3), soldered and booted", "panel_inlet_iec_c14"),
     "w_a3_pe_out": ("C17", ["splice:PE outlet"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Outlet G lug, soldered together with C16 FG", "panel_outlet_nema515"),
     "w_a3_pe_ch": ("C17", ["splice:PE chassis"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Front-plate FH-M4-12 PE stud, first ring F1 (Panduit P18-8R-C), tied along A1", "pe_ring_F1"),

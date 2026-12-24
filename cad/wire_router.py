@@ -15,11 +15,12 @@ H, CLEAR, WCLEAR = 2.0, 0.9, 0.35
 LEADDEF = 6.0
 TW = 0.01
 # straight trunk lines the wires are pulled onto (tidy, parallel runs; cable ties every 50 mm)
-GUIDES = {"w_p1b": ((-104, -26.4, 286.2), (2, -26.4, 286.2)), "w_p3": ((-104, -26.4, 279.8), (2, -26.4, 279.8)), "w_h2_gnd": ((-104, -26.4, 290.4), (2, -26.4, 290.4))}
+GUIDES = {"w_p1b": ((-104, -26.4, 286.2), (2, -26.4, 286.2)), "w_p3": ((-104, -26.4, 279.8), (2, -26.4, 279.8)), "w_h2_gnd": ((-88, -27.0, 303.5), (10, -27.0, 301.8))}
 SLACK = {'w_pe_bf': 1.0, 'w_h7_coax': 1.02, 'w_p1a': 1.0, 'w_p1b': 1.0, 'w_p3': 1.0, 'w_p4': 1.05, 'w_a2_ac_out': 1.0, 'w_h1_shunt': 1.2, 'w_h3_cn301': 1.18, 'w_h4_btn': 1.15, 'w_p2': 1.05, 'w_h2_load_a': 1.0, 'w_h3_coil': 1.08, 'w_h2_gnd': 0.94, 'w_h4_led': 1.2, 'w_h2_bplus_a': 1.0}
 
 KEEPOUT = [(-157.0, -147.0, 43.2, 52.8, 222.0, 334.0),            # driver to the rear +y deck-1 screw
-           (59.0, 83.9, -61.5, -32.5, 306.0, 341.0),                    # 2151 inverter-fuse lift-out (owner rule; 2026-12-01)
+           (59.0, 83.9, -61.5, -32.5, 279.0, 341.0),                    # 2151 outer (charger) fuse lift-out (owner rule; 2026-12-01)
+           (32.8, 57.6, -61.5, -32.5, 306.0, 341.0),                    # 2151 inner (inverter) fuse lift-out (24 Dec)
            (112.5, 153.0, -19.4, 42.0, 283.0, 341.0),                   # Z-strap lift-out (service disconnect)
           ]
 def obstacle_field(skip, only=None, zones=()):

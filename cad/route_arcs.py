@@ -15,11 +15,23 @@ import wire_router as wr, harness17 as h
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get("ROUTE_OUT", os.path.join(HERE, "harness17_arcs.json"))
 R, r = 13.4, 2.23                    # 22 Dec: real wire CNC Tech 1332-10, OD 3.68 (allow 4.45), bend 3 x 4.45
 TRUNK = {"w_p3": (-27.0, 283.8), "w_p3b": (-27.0, 288.9), "w_p1b": (-27.0, 294.0)}        # straight tied run, stacked in the 12.8 mm slot between the SB175 (y -34.3) and the inverter (y -21.5): y, z
-FREE = {"w_p4": (3, 0), "w_p4b": (4, 0), "w_p3b": (3, 2), "w_p2": (4, 0), "w_p1a": (1, 0), "w_p3": (3, 2), "w_p1b": (3, 1)}      # free corners before / after the trunk
+FREE = {"w_p4": (3, 0), "w_p4b": (4, 0), "w_p3b": (3, 2), "w_p2": (4, 0), "w_p1a": (1, 0), "w_p3": (3, 2), "w_p1b": (3, 2)}      # free corners before / after the trunk
+for q in filter(None, os.environ.get("ROUTE_FREE", "").split(",")):      # try a lead without its straight run: ROUTE_FREE=w_p3b:5 (five free corners)
+    TRUNK.pop(q.split(":")[0], None); FREE[q.split(":")[0]] = (int(q.split(":")[1]), 0)
 LEAD = {"w_p1a": 1.0, "w_p1b": 1.0}                              # straight run before the first arc [mm]
 LO, HI = np.array([-151.0, -75.0, 226.0]), np.array([151.0, 75.0, 333.0])
 W = h.routes(); D = json.load(open(os.path.join(HERE, "harness17_paths.json")))
-F = wr.Field(np.load(os.path.join(HERE, "out_tower17", "sdf_k.npy"))); G = {}
+_d = np.load(os.path.join(HERE, "out_tower17", "sdf_k.npy"))
+# space that a lead must leave free: ROUTE_TOOLS=x:y:r:z,... (tool: centre, radius, z from) or x0:x1:y0:y1:z,... (box, z from)
+TOOLS = [tuple(map(float, q.split(":"))) for q in os.environ.get("ROUTE_TOOLS", "").split(",") if q]
+if TOOLS:
+    _x, _y, _z = np.meshgrid(*[np.arange(k, dtype=np.float32) + o for k, o in zip(_d.shape, wr.LO)], indexing="ij")
+    for q in TOOLS:
+        if len(q) == 4: e_ = np.hypot(_x - q[0], _y - q[1]) - q[2]
+        else:
+            dx, dy = np.maximum(q[0] - _x, _x - q[1]), np.maximum(q[2] - _y, _y - q[3]); e_ = np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) + np.minimum(np.maximum(dx, dy), 0)
+        _d = np.minimum(_d, np.where(_z > q[-1], e_, 99.0).astype(_d.dtype))
+F = wr.Field(_d); G = {}
 
 def corners(n, v):
     a, b, da, db = W[n]["ends"]; k0, k1 = FREE[n]; P = [a, a + da * v[0]]; i = 2
@@ -120,7 +132,7 @@ if __name__ == "__main__":
     with Pool(int(os.environ.get("ROUTE_PROCS", "6"))) as pool:
         for it in range(rounds):
             for n in names:
-                others = [(wr.resample(D[m]["pts"], 1.5), D[m]["r"]) for m in D if m not in FREE and not m.startswith("w_h") and not h.same_group(n, m)] + [(Q[m], r) for m in Q if m != n]
+                others = [(wr.resample(D[m]["pts"], 1.5), D[m]["r"]) for m in D if m not in FREE and (os.environ.get("ROUTE_ALL") or not m.startswith("w_h")) and not h.same_group(n, m)] + [(Q[m], r) for m in Q if m != n]
                 np.save(TMPF, wire_field(others)); res = sorted(pool.map(run, [(n, 10 * it + s) for s in range(int(os.environ.get("ROUTE_SEEDS", "6")))], chunksize=1), key=lambda x: x[0])
                 f, v, info, q = res[0]; sol[n] = corners(n, v); Q[n] = q
                 print(f"{time.time() - t0:4.0f} s round {it} {n} cost {f:.1f} {info}  other seeds {[round(x[0], 1) for x in res[1:]]}", flush=True)

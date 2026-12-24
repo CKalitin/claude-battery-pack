@@ -109,10 +109,12 @@ def chg_bracket_flat(lines):
     L = 22.0 + t.CHG_BRZ + 6.0 - bd
     o = [(-7.0, 0.0), (7.0, 0.0), (7.0, L), (-7.0, L)]
     vb = 22.0 - bd / 2
-    holes = [(0.0, 22.0 - t.CHG_FOOT, 3.4), (0.0, 22.0 - bd + t.CHG_BRZ, 3.4)]
-    write_dxf("chg_bracket", o, holes, [], [((-7.0, vb), (7.0, vb))])
+    yh = 22.0 - bd + t.CHG_BRZ
+    holes = [(0.0, 22.0 - t.CHG_FOOT, 3.4)]
+    slot = [(yy, xx) for (xx, yy) in obround(yh - 2.0, yh + 2.0, 0.0, 1.7)]              # 3.4 x 7.4, along the leg
+    write_dxf("chg_bracket", o, holes, [slot], [((-7.0, vb), (7.0, vb))])
     STATS["chg_bracket"]["qty"] = 2
-    lines.append(f"  chg_bracket flat {L:.2f}, bend line {vb:.2f}; holes to bend line {vb - (22.0 - t.CHG_FOOT) - 1.7:.1f} and {22.0 - bd + t.CHG_BRZ - vb - 1.7:.1f} mm (SCS rule ⚠️ unread for .063)")
+    lines.append(f"  chg_bracket flat {L:.2f}, bend line {vb:.2f}; holes to bend line {vb - (22.0 - t.CHG_FOOT) - 1.7:.1f} and {yh - 2.0 - vb - 1.7:.1f} mm (need >= 6.0) {'OK' if min(vb - (22.0 - t.CHG_FOOT), yh - 2.0 - vb) - 1.7 >= 5.99 else 'FAIL'}")
 
 # ---------------- shell (bent) ----------------
 def body_flat(side):
@@ -126,7 +128,7 @@ def body_flat(side):
         if abs(y) < 1e-6:
             if side < 0:
                 sc = u.s_of(0, abs(0.0 - oml[0][0]))
-                tabs.append((sc - 5.0, sc + 5.0, z + t.TAB_H / 2, z, sc))
+                tabs.append((sc - 5.0, sc + 5.0, z - t.ZS + t.TAB_H / 2, z - t.ZS, sc))      # flange lengths from the floor's outer face (z = ZS), not from z 0: 11.25 mm short until 24 Dec
             continue
         if (y > 0) != (side > 0):
             continue
@@ -138,7 +140,7 @@ def body_flat(side):
     REL_D = 3.3                                             # relief depth past the tab bend line: SCS 5052 .063 .118 in (review pass 11 M4)
     def end_edge(xe, sign):
         pts = []
-        xb = xe - sign * o90
+        xb = xe - sign * (o90 - ba90 / 2)                    # bend CENTRE line (SCS): the outer face then folds to xe, flush with the wall ends; it was at xe - o90 until 24 Dec, which put the tabs 1.23 mm inboard
         for (s0, s1, fl, hd, sc) in tabs:
             tab_len = ba90 / 2 + (fl - o90)
             xt = xb + sign * tab_len
