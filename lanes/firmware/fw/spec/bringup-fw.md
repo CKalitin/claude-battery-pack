@@ -13,7 +13,7 @@ Plan phase 9: "one build per step, RAM trial before any OTP write, OTP writer ga
    | INV pulse | 20–50 ms per pulse | bringup 17 |
    | LED_EN | 10 s | 1 A test resistor (step 18) |
 3. **One output at a time**, except the pairs a step names (step 15: GV14_EN with DDSG; step 11: GV14_EN or CHG_RLY_EN with REG2 changes).
-4. **Not with cells.** Before the first output, REG2, RAM-trial, test or OTP command the console balances cell 1 and requires cells 2, 3 and 4 each to rise ≥ 0.5 V within 2 s (pcb, 2026-12-16, review M3). Behind the 4 × 1 kΩ simulator they rise about 1 V (12.8 V: 3.2 → 4.18 V; 11.3 V: → 3.69 V); real cells move < 10 mV. Cell 1's own drop can't be used: the BQ pauses balancing on the cell it is measuring (TRM SLUUBY2B §10.1). Run it before the RAM trial: the BQ default COV is 4.35 V (TRM 0x9278 default 86 × 50.6 mV), above 4.18 V. A COV trip during the check counts as the simulator only if COV was clear before balancing and the configured COV threshold (0x9278) is above the 3.7 V cells-fitted limit, i.e. not after OTP (72 × 50.6 = 3643 mV), where resting real cells could trip it alone (re-review, 2026-12-16); otherwise only the rise counts. The result is latched until a BQ reset (Battery Status POR, bit 3), which also clears the device-number and RAM-trial results. Also refused: any cell > 3.7 V, stack > 14.0 V, ALERT low, no BQ sample; these repeat every 10 ms while an output runs and drop it.
+4. **Not with cells.** Before the first output, REG2, RAM-trial, test or OTP command the console balances cell 1 and requires cells 2, 3 and 4 each to rise ≥ 0.5 V within 2 s (pcb, 2026-12-16, review M3). Behind the 4 × 1 kΩ simulator they rise about 1 V (12.8 V: 3.2 → 4.18 V; 11.3 V: → 3.69 V); real cells move < 10 mV. Cell 1's own drop can't be used: the BQ pauses balancing on the cell it is measuring (TRM SLUUBY2B §10.1). Run it before the RAM trial: the BQ default COV is 4.35 V (TRM 0x9278 default 86 × 50.6 mV), above 4.18 V. A COV trip during the check counts as the simulator only if COV was clear before balancing and the configured COV threshold (0x9278) is above the 3.7 V cells-fitted limit, i.e. not after OTP (72 × 50.6 = 3643 mV), where resting real cells could trip it alone (re-review, 2026-12-16); otherwise only the rise counts. The result is latched until a BQ reset (Battery Status POR, bit 3), which also clears the device-number and RAM-trial results. Also refused: any cell > 3.7 V, stack > 14.0 V, ALERT low, no BQ sample; these repeat every 10 ms while an output runs and drop it. Before the baseline the console sends SLEEP_DISABLE (0x009A), waits 1.5 s and requires SLEEP_EN, SLEEP, POR and CFGUPDATE in Battery Status all 0; otherwise it refuses with the reason. The whole check takes about 3 to 10 s.
 5. **OTP write only in a separate build** (`CONFIG_BMS_BRINGUP_OTP=y`), and only after, in the same power-up:
    - the device number read 0x7695 ⚠️ (step 7),
    - a RAM trial wrote and read back every row of bq76952.md §7.3 (step 8),
@@ -22,6 +22,8 @@ Plan phase 9: "one build per step, RAM trial before any OTP write, OTP writer ga
    - `OTP_WR_CHECK` byte 0 = 0x80.
    Any miss: refused with the reason. The write is irreversible (OTP bits only go 0 → 1).
 6. **Nothing runs on its own.** No command repeats, no auto-close, no Wi-Fi (radio off in this build).
+7. **`out gv14` only onto a charged bus:** LOAD+ from B+ − 1 V to B+ + 0.3 V and B+ at least 10.5 V, read fresh twice, 400 ms apart. On the bench that means 1 kΩ (0.5 W) from B+ to LOAD+, bench bank off. The `crash … gv14` command of the reset-test build obeys it too.
+8. **`test`, `bq id` and `shut` clear the simulator proof** (each can hide a BQ reset): run `bq id` and `bq ram` again, and the simulator check repeats itself, before the next output.
 
 ## Scripted steps (pcb, 2026-12-16)
 Each step command prints the raw values **and PASS/FAIL against bringup.md's window**, and a FAIL in a step marked "stop" (7, 14) ends the run. Windows (portable table `BU_WIN`): step 7 device number 0x7695; step 12 TH1301 0.77 ± 0.03 V, NTC4/5 0.77 ± 0.02 V, BQ 22.6 ± 2 °C; step 14 LOAD+ ≥ B+ − 1 V by 500 ms (else Q901 off at once, stop) and pump static LOAD+ < 0.1 V; step 16 AC_SENSE 1.02 V ± 5 % at 14.6 V, 0.51 V ± 5 % at 7.3 V and ≤ 0.05 V at 0 V (pcb: two points so a wrong resistor or attenuation fails). A raw `rd` command stays for debugging.
@@ -48,6 +50,7 @@ Each step command prints the raw values **and PASS/FAIL against bringup.md's win
 | 19 | `shunt` | 20 frames | current, OC flag |
 | 20 | `imd` | IMD ADC only (r0 store is a later step) | mV |
 | 21 | `off` | BQ SHUTDOWN | (board goes dark) |
+| bench 28 | `shut` | all outputs low, then BQ SHUTDOWN (RST_SHUT high 1.2 s), with the wake button held to see the soft shutdown | what is left: levels, and whether the BQ still answers |
 
 Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack build).
 
@@ -97,15 +100,13 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 ## To do before the boards arrive (about 11 Jan 2027; pcb's review of the bring-up, 2026-12-24; after the safety hunt)
 1. `mkbuild.sh`: a pack build that takes `BMS_CORE_BENCH`, `BMS_K1101_FITTED`, `BMS_LOADP_BLEED`, `BMS_SHUNT_SIGN` and the two passwords from a private file outside the repo, and prints the settings at boot (for the passwords only "set" or "placeholder"). Bring-up steps 21a to 23 wait for it.
 2. `mkbuild.sh`: `bu` without the OTP writer, and a separate `otp` build for steps 8 to 9 (one power-up). Today `bu` always contains the writer.
-3. Simulator check after OTP: COV is then 3643 mV and cells 2 to 4 rise to about 4.18 V. If COV trips (about 250 ms) before balancing stops, the alarm is not cleared, because `cov_usable` is false: ALERT stays low and every gated command is refused. From reading the code; no test yet. Clear the alarm whenever COV was clear before the check and is clear again after it; it still doesn't count as proof of the simulator.
-4. A test build that hangs the safety loop on command, to scope a forced watchdog reset (bench 9). None exists.
+3. ~~Simulator check after OTP leaves ALERT low~~ Done 2026-12-24: the check waits until the cells are back and every safety bit is gone, then clears ALERT if the COV came from the check itself. It still doesn't count as proof of the simulator. Host-tested, not run on hardware.
+4. ~~A test build that hangs the safety loop on command~~ Built 2026-12-24: `mkbuild.sh rt`, command `crash <abort|loop|cs0|cs1|core|restart|ota> <gv14|rly|pre>`; how to run it: runtime-safety.md §11 (not yet run on hardware).
 5. LOAD+ after each gate pulse: neither the serial log nor `/status` shows it. Collect the up to 8 values in the core tick and print them after the gate has ended.
 6. Insulation monitor: read the ADC in the pack build, store `imd_r0`, raise the alarm (bring-up step 25, blocked until then). pcb's nominal ratio 0.3125, band 0.02.
 
-7. Open-fuse gate with a partly discharged bus: if LOAD+ sits just under B+ − 2 V, one pulse lifts it over that line and gives a false E_PRE_OPEN (12.8 V: from about 7.4 V up at 0.5 mF, from about 10.6 V up at 4.7 mF). It fails safe, but would latch a fault on a normal re-close soon after opening. Reproduce in the simulator with the safety hunt's findings, then judge the rise per pulse instead of the level, if that is safe.
+7. Open-fuse gate with a partly discharged bus: if LOAD+ sits just under B+ − 2 V, one pulse lifts it over that line and gives a false E_PRE_OPEN (12.8 V: from about 7.4 V up at 0.5 mF, from about 10.6 V up at 4.7 mF). It fails safe, but would latch a fault on a normal re-close soon after opening. Reproduced in the simulator (`make demo` in fw/sim; 13.2 V: from 7.9 V up at 0.5 mF, 11.0 V at 4.7 mF); not fixed, options with firmware. Was planned: judge the rise per pulse instead of the level, if that is safe.
 8. From pcb's bring-up review (message 1702, 2026-12-24):
-   - Item 3 (clear ALERT after the simulator check) comes first: it blocks bring-up steps 11, 11b and 13 to 18. A lower B+ doesn't avoid it (at 11.3 V cells 2 to 4 still reach about 3.69 V).
-   - The hang test build (item 4) must end on command in a panic, in `esp_restart` and in a watchdog core reset; the scope check covers GV14_EN, PRE_EN1 and CHG_RLY_EN.
    - With item 5, also print "gate skipped" when LOAD+ is above B+ − 2 V with the bleed on.
    - Bench check 16 (open fuse): boot with F202 in, pull it after the self-test, wait 2 s, ask for a close, expect E_PRE_OPEN. Booted with F202 out, P3 fails first and the gate is never reached.
    - Add steps 21a, 21b, 22a and 25 to this file.
@@ -115,3 +116,9 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
    - Charge timer: stops the charger after 8 h of charging. Open: the exact wording of EVE rev E 4.3.2, and what allows the next charge.
    - Not promised: per-pair resistance as proof of a tight joint. 0.1 mΩ on one cell's joint raises its pair by only about 0.02 mΩ, about 1 mV at 40 A.
 10. Calibration in the assembled pack (pcb message 1737, 2026-12-24): the console build must never be connected to real cells, so `ntc_off` can't be measured with its `adc` command there. The pack build needs its own way to show the uncalibrated reading of every ADC sensor. Change the calibration table with it.
+11. **Release conditions for the pack image** (coordinator, 2026-12-24):
+   - Host tests of the ESP-side files catch every removal of a safety-relevant line.
+   - The burst budget survives open, close and restart (done in the core: runtime-safety.md §8, `sim/test_core.c`).
+   - The opening time after a crash is measured on the bench (runtime-safety.md §11).
+   - Today's 157 A cap (the charge level is passed as unknown) is not raised until main-battery's temperature run 13.11 (inverter idle, no airflow) has passed at 150 A.
+   - The continuous limit stays one constant (`PC_CONT_A`): Chris may lower it after that run. The model gives about 140 A without airflow.
