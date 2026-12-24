@@ -69,8 +69,18 @@ One 48 B record every 10 min of time since boot; layout in `core/pc_days.h`. Eve
 - **Lost at a sudden power loss:** everything since the outputs were last off. At a crash: the unfinished record, up to 10 min. At a normal switch-off: nothing. The 24 h rows are RAM only and start empty at each boot; the page can fill older time from the 10 min records.
 
 ## Slow phones
-One web task serves everyone, also a website open. An answer that isn't out after 15 s is cut off, and the page sees a failed fetch, not a short history. The chunk being sent at that moment can add up to 5 s without progress (the server's send timeout).
+One web task serves everyone, also a website open. A history answer or the dashboard page (`index.html`) that isn't out after 15 s is cut off (`SEND_S` in `web.c`), and the browser sees a failed load, not a short one. The chunk being sent at that moment can add up to 5 s without progress (the server's send timeout).
 Calculated: two dated weeks are 97 kB and need 6.5 kB/s. The most the pack can send is 144 kB (the whole log and queue, all undated) and needs 9.6 kB/s. TCP sends at most 5,760 B per round trip here, so 144 kB fits up to a round trip of 0.6 s. Phones saving power answer in about 0.1 to 0.3 s: 2.5 to 7.5 s. ⚠️ bench.
+**Why 15 s for the page too:** it is 80 kB, 14 round trips. At 0.3 s each it takes 4.2 s, which leaves about 11 s for lost packets; the limit is reached at 5.3 kB/s or a round trip of 1.1 s. That is less than the two weeks need, so a phone that can read the history can load the page. A longer limit would only help phones that can't use the page afterwards, and would keep a website open waiting longer.
+
+What else can hold the web task (read from the code, 2026-12-24):
+| Answer or request | Limit |
+|---|---|
+| `/status`, `/log`, `/api/live`, replies of control and self-test | none in total, but at most 4 kB: they fit in the 5.7 kB send buffer, so the task normally doesn't wait for the phone. With older data still unsent: 5 s without progress |
+| Any request: header, and the short body of a control request | 5 s without data, no limit in total: a client that sends a few bytes every 4 s holds the task. It has to be on the pack's Wi-Fi. Open |
+| Website close, open, clear | the wait for the main loop has its own time limit (`wc_poll`) |
+| Refused request | 0.3 s more; a refused update with the right password 10 s |
+| Firmware update | 25 s without data, 120 s for the upload; erasing the slot before it and checking the image after it come on top. Nothing else is answered meanwhile, so both phones show old values. The contactor is open during an update |
 
 ## Time
 The firmware knows only the time since boot: it is its own Wi-Fi network without internet, so no NTP, and the board has no clock chip.
@@ -79,7 +89,7 @@ The firmware knows only the time since boot: it is its own Wi-Fi network without
 - A boot no browser visited stays undated (`unix_s` 0), in its place between its neighbours: usable for the level and temperature charts, not for the calendar.
 - If a boot would end after a later one began, one clock was wrong. The later one is believed and the earlier boot loses its date.
 - A reset without power loss should keep the chip's clock running ⚠️ bench.
-- **Known limit: the boot number can repeat.** It comes from the newest stored record. If the power is lost before a boot stored its first one, the next boot gets the same number. No stored record is affected, because that boot left none. A page left open across both boots sees the same number with a smaller time since boot, and should take that as a reboot too.
+- **Known limit: the boot number can repeat.** It comes from the newest stored record. If the power is lost before a boot stored its first one, the next boot gets the same number. No stored record is affected, because that boot left none. The page takes a smaller time since boot as a restart too. Not noticed: the same number again with a time since boot already past the old one, after a longer outage with the page left open; reloading the page cures it.
 - Anyone on the pack's Wi-Fi can send a wrong time. It changes dates on the page, nothing else, and causes no extra flash write.
 
 ## Other options that lost

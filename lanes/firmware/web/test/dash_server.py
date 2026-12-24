@@ -1,6 +1,6 @@
 """A pretend pack for dashboard/index.html: /api/live, the binary /api/history and the control calls, in the formats of web/api.md.
 Its currents are made up, second by second, and packed into rows the way the firmware does (two levels, never a mean of a switching load).
-By hand: python3 dash_server.py [scenario] [port], then open http://127.0.0.1:8099/ . Scenarios: normal, charging, gaps, sensors, partial, half, fresh, nohist, open, noclock.
+By hand: python3 dash_server.py [scenario] [port], then open http://127.0.0.1:8099/ . Scenarios: normal, charging, gaps, sensors, partial, half, fresh, nohist, open, noclock, stopped.
 The website password of this pretend pack is the test-only text below; it is no real pack's."""
 import json, math, os, secrets, struct, sys, threading, time, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -25,7 +25,7 @@ class Pack:
             p.fault=fault; p.st=None; p.ctl=ctl; p.why=why; p.code=None; p.log=[]; p.drop=False; p.dead=False; p.evil=None; p.freeze=None; p.live_extra={}; p.boot=3; p.born=(20,DAY) if scn=="fresh" else None; p.sim()
     def now(p): return DAY+time.time()-p.t0            # on the pretend day's clock
     def up(p): return UP0+p.now() if not p.born else p.born[0]+p.now()-p.born[1]
-    def restart(p,up=5,state="READY"): p.boot+=1; p.born=(up,p.now()); p.state=state; p.code=None   # uptime and the history in memory start again; a one-time code is gone
+    def restart(p,up=5,state="READY",same=False): p.boot+=not same; p.born=(up,p.now()); p.state=state; p.code=None   # uptime and the history in memory start again; a one-time code is gone. same: the boot number repeats (fw/spec/history.md)
     lock=threading.RLock()                             # one for good: a request that is still running never sees half of a new scenario
     def sim(p):
         with p.lock:
@@ -48,7 +48,7 @@ class Pack:
         return round(UP0+k0*n if not p.born else p.born[0]+k0*n-p.born[1]),[p.row(k*n,n,full) for k in range(k0,k1)],n
     def history(p,q):
         s=int(q.get("s",600)); un=int(q.get("now",0))
-        if "days" in q: return struct.pack("<4sIIIIHH",b"PCD1",600,0,int(p.up()),un,48,p.boot)+b"".join(p.records(un))
+        if "days" in q: return struct.pack("<4sIIIIHH",b"PCD1",600,int(p.scn=="stopped"),int(p.up()),un,48,p.boot)+b"".join(p.records(un))
         up0,R,n=p.rows(s); w=20 if n==60 else 14; return struct.pack("<4sIIIIHH",b"PCH1",n,up0,int(p.up()),un,w*2,p.boot)+b"".join(struct.pack(f"<{w}h",*r) for r in R)
     def records(p,un):
         out=[]; un=un or int(time.time())

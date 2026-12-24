@@ -40,7 +40,9 @@ Display only. Add `&now=<unix seconds>` to every request: the pack has no clock 
 
 **Header, 24 B:** magic `PCH1` (rows) or `PCD1` (records), period s u32, for rows the time of the first one u32 (s since boot), for records a flag u32 (below), time now u32 (s since boot), now as unix time u32 (0 = unknown), row bytes u16, boot number u16.
 
-**Flag in the `PCD1` header:** 0 = normal. 1 = recording has stopped: the flash failed (or the partition is missing), so new records are only in RAM, 2 days at most, and are gone when the power goes. Records already stored are still sent. The page should say it in one short sentence.
+**Flag in the `PCD1` header:** 0 = normal. 1 = recording has stopped: the flash failed (or the partition is missing), so new records are only in RAM, 2 days at most, and are gone when the power goes. Records already stored are still sent. The page says it on Analysis.
+
+**Restart:** another boot number, or a smaller time since boot (the number can repeat, fw/spec/history.md).
 
 **A failed fetch** can also mean that the answer took over 15 s and was cut off.
 
