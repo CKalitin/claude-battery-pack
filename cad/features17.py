@@ -214,7 +214,7 @@ def REGISTER():
      *[(n, "h", (3.40, 3.42), None, "M4 tap for the end-plate shell screws (front + rear tabs)", ("screws_front", "screws_rear"), None, "main-battery", "D40 shell") for n in ("body_half_A", "body_half_B")],
      *[(n, "h", (4.49, 4.51), None, "front M4 hold-down: floor -> G10 floor -> end-plate T-nut", ("screws_hold",), None, "main-battery", "loads.md 5 g") for n in ("body_half_A", "body_half_B")],
      *[(n, "h", (4.27, 4.34), None, "PEM S-M3-0 clinch nuts: 3 lid screws + 1 PE bond", ("pem_body_lid", "pem_bond_clinch"), None, "main-battery", "D58 / lid") for n in ("body_half_A", "body_half_B")],
-     *[(n, "d", (7.5, 4.5), None, "rear M4 hold-down, open fork (the stud moves out as the cells swell)", ("screws_hold",), None, "main-battery", "D36 swelling") for n in ("body_half_A", "body_half_B")],
+     *[(n, "d", (11.5, 4.5), None, "rear M4 hold-down, open fork (the stud moves out as the cells swell)", ("screws_hold",), None, "main-battery", "D36 swelling") for n in ("body_half_A", "body_half_B")],
       # ---- lid
      ("lid", "h", (4.49, 4.51), None, "lid skirt M3 screws into the body clinch nuts", ("screws_lid",), None, "main-battery", "lid"),
      ("lid", "h", (3.99, 4.01), None, "IEC C14 inlet flange M3 screws", ("screws_panel",), None, "main-battery", "lid / A1"),
@@ -229,7 +229,7 @@ def REGISTER():
      # ---- decks and G10
      ("deck1", "h", (4.29, 4.41), None, "M4: deck-1 screws on the module standoffs, bay standoffs and deck-2 posts from below", ("screws_deck1", "screws_bay_bot", "screws_d2_bot"), None, "main-battery", "decks"),
      ("deck1", "h", (3.39, 3.41), None, "charger bracket M3 screws", ("screws_chg",), None, "main-battery", "charger mount"),
-     ("deck1", "c", (33.6, 26.0), None, "pack - riser passage", ("bus_pack_neg",), None, "main-battery", "D28 busbars"),
+     ("deck1", "c", (30.6, 26.0), None, "pack - riser passage", ("bus_pack_neg",), None, "main-battery", "D28 busbars"),
      ("deck1", "c", (36.5, 30.5), None, "pack + riser passage", ("bus_pack_pos",), None, "main-battery", "D28 busbars"),
      ("deck2", "h", (3.79, 3.81), None, "cable-tie anchors for the P1b / P3 trunk", ("w_p1b", "w_p3"), None, "main-battery", "harnesses.md"),
      ("deck2", "h", (4.39, 4.41), None, "deck-2 M4 screws on its 4 posts (the (-132, -6) one also clamps the charger-relay ear, MB-48)", ("screws_d2_top", "screws_relay"), None, "main-battery", "decks"),
@@ -242,16 +242,15 @@ def REGISTER():
      ("g10_bay", "c", (37.9, 37.9), None, "GV14 contactor body through the bay plate, with its 2 stud-nut reliefs (Ø19 arcs in this loop)", ("contactor_",), None, "main-battery", "contactor-mounting.md"),
      ("g10_bay", "c", (12.1, 10.5), None, "M6 foot bolt hex pocket", ("bolt_foot",), None, "main-battery", "bay17"),
      ("g10_floor", "h", (4.49, 4.51), None, "front M4 hold-down", ("screws_hold",), None, "main-battery", "loads.md"),
-     ("g10_floor", "c", (7.5, 4.5), None, "rear M4 hold-down, open fork", ("screws_hold",), None, "main-battery", "D36"),
-     ("g10_floor", "c", (11.3, 10.3), None, "T-nut / end-plate foot key", ("module_endplates", "tnuts"), None, "main-battery", "D53"),
-     ("g10_floor", "c", (10.3, 8.3), None, "T-nut / end-plate foot key", ("module_endplates", "tnuts"), None, "main-battery", "D53"),
-     ("g10_floor", "c", (11.3, 11.2), None, "T-nut / end-plate foot key", ("module_endplates", "tnuts"), None, "main-battery", "D53"),
-     ("g10_floor", "c", (11.2, 8.3), None, "T-nut / end-plate foot key", ("module_endplates", "tnuts"), None, "main-battery", "D53"),
+     ("g10_floor", "c", (11.5, 4.5), None, "rear M4 hold-down, open fork", ("screws_hold",), None, "main-battery", "D36"),
+     ("g10_floor", "c", (17.5, 10.7), None, "T-nut / end-plate foot key", ("module_endplates", "tnuts"), None, "main-battery", "D53"),
+     ("g10_floor", "c", (10.7, 10.5), None, "T-nut / end-plate foot key", ("module_endplates", "tnuts"), None, "main-battery", "D53"),
      ("chg_bracket", "h", (3.39, 3.41), None, "charger M3 screws (side + deck)", ("screws_chg",), None, "main-battery", "charger mount"),
-     ("mylar_cap", "h", (18.59, 18.61), None, "cell pole window (terminal + contact cap)", ("screws_term",), None, "main-battery", "cells.md"),
+     ("mylar_cap", "h", (23.99, 24.01), None, "cell pole window (terminal + contact cap)", ("screws_term",), None, "main-battery", "cells.md"),
      ("mylar_cap", "c", (24.0, 12.0), None, "window over the LF105 safety vent", "clear: cell vent", lambda F: [] if sum(n.startswith("cell_") for n in NAMES) == 8 else ["cells missing"], "main-battery", "cells.md ⚠️ vent outline"),
      # ---- copper
-     *[(n, "h", (6.59, 6.61), None, "M6 cell-terminal screw", ("screws_term",), None, "main-battery", "D28") for n in ("bus_A", "bus_B", "bus_C", "bus_pack_neg", "bus_pack_pos")],
+     *[(n, "h", (6.59, 6.61), None, "M6 cell-terminal screw", ("screws_term",), None, "main-battery", "D28") for n in ("bus_A", "bus_B", "bus_C")],
+     *[(n, "d", (11.6, 6.6), None, "M6 cell-terminal slot (cell thickness, fab review B1)", ("screws_term",), None, "main-battery", "D28") for n in ("bus_pack_neg", "bus_pack_pos")],
      *[(n, "c", (9.6, 6.6), None, "M6 cell-terminal slot (cell pitch tolerance)", ("screws_term",), None, "main-battery", "D28") for n in ("bus_A", "bus_B", "bus_C")],
      *[(n, "h", (2.59, 2.61), None, "M3 tap for the sense-flex tab screw", ("screws_tap",), None, "main-battery + pcb (flex)", "flex17") for n in ("bus_A", "bus_B", "bus_C", "bus_pack_neg", "bus_pack_pos")],
      ("bus_pack_neg", "h", (8.59, 8.61), None, "node-A M8 bolt", ("bolt_nodeA",), None, "main-battery", "tesla-shunt.md"),
@@ -291,6 +290,18 @@ def dxf_loops(n):
     for e in ezdxf.readfile(f).modelspace().query("LWPOLYLINE"):
         p = np.array([(x, y) for x, y, *_ in e.get_points()]); w, h = np.ptp(p[:, 0]), np.ptp(p[:, 1])
         L.append((round(max(w, h), 1), round(min(w, h), 1), np.r_[p.mean(0), 0.0]))
+    # copper flats draw their loops as separate lines and arcs: chain them (24 Dec; their slots were invisible to this register)
+    from shapely.geometry import LineString; from shapely.ops import linemerge
+    seg = []
+    for e in ezdxf.readfile(f).modelspace().query("LINE ARC"):
+        if e.dxf.layer != "CUT": continue
+        q = [e.dxf.start, e.dxf.end] if e.dxftype() == "LINE" else list(e.flattening(0.02))
+        seg.append(LineString([(round(v[0], 2), round(v[1], 2)) for v in q]))
+    m = linemerge(seg) if seg else None
+    for g in ([] if m is None else [m] if m.geom_type == "LineString" else m.geoms):
+        if not g.is_ring: raise SystemExit(f"FAIL: {n}.dxf has an open cut contour")
+        x0, y0, x1, y1 = g.bounds; w, h = x1 - x0, y1 - y0
+        L.append((round(max(w, h), 1), round(min(w, h), 1), np.array([(x0 + x1) / 2, (y0 + y1) / 2, 0.0])))
     L.sort(key=lambda q: -q[0] * q[1])
     return L[1:]
 

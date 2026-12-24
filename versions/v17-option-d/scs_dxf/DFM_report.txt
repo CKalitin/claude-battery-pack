@@ -47,7 +47,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   stud count 13 (expected 13: lid stud 1, A 1 + 3 lid nuts, B 2 + 3, front 1, rear 2) OK
   chg_bracket flat 38.97, bend line 20.74; holes to bend line 8.0 and 10.5 mm (SCS rule ⚠️ unread for .063)
 --- webs: least distance between any two cut loops, and holes that break out of the outline
-  deck1: least web 1.93 mm (rule used 1.9) OK
+  deck1: least web 1.92 mm (rule used 1.9) OK
   deck2: least web 1.70 mm (rule used 1.6) OK
   g10_bay: least web 1.75 mm (rule used 1.6) OK
   g10_floor: least web 2.30 mm (rule used 1.6) OK

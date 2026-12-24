@@ -53,13 +53,17 @@ MIN_FLAT_FLANGE = 0.255 * IN
 
 # ======================= cell: EVE LF105 =======================
 N = 8
-CELL_T, CELL_W, CELL_BODY, CELL_TOT = 36.7, 130.3, 195.5, 200.5
+CELL_T, CELL_W, CELL_BODY, CELL_TOT = 36.35, 130.3, 195.5, 200.5     # T: EVE PBRI-LF105-D06-01 rev E table: 36.35 +-0.50 (was 36.7, spec F). ⚠️ set from Chris's clamped-stack measurement (MB-52)
+CELL_T_ENV = 36.7                                                  # the enclosure stays sized for this; only the stack moves
 TERM_OFF = 67.0 / 2
 TERM_D = 18.0
 PITCH_C = CELL_T + G10_SPACER
-STACK_L = N * CELL_T + (N + 1) * G10_SPACER + 2 * EP_T          # 311.8
-cell_x = [(k - (N - 1) / 2) * PITCH_C for k in range(N)]
-ep_x = [-(STACK_L / 2 - EP_T / 2), STACK_L / 2 - EP_T / 2]
+STACK_L = N * CELL_T + (N + 1) * G10_SPACER + 2 * EP_T          # 309.0
+STACK_ENV = N * CELL_T_ENV + (N + 1) * G10_SPACER + 2 * EP_T    # 311.8: fixes the enclosure, LED stack and floor
+XSF = STACK_ENV / 2                                                # front end plate outer face: the datum (D47), does not move with cell thickness
+XSR = XSF - STACK_L                                                # rear end plate outer face
+cell_x = [XSR + EP_T + G10_SPACER + CELL_T / 2 + k * PITCH_C for k in range(N)]
+ep_x = [XSR + EP_T / 2, XSF - EP_T / 2]
 spacer_x = [cell_x[0] - PITCH_C / 2 + k * PITCH_C for k in range(N + 1)]
 EP_W = 158.0
 TRAY_T = 0.090 * IN                                                # 2.286  only for the end plates' rail slots now (hedge: the rails can come back, D53)
@@ -69,13 +73,17 @@ LINER = 0.010 * IN                                                 # 0.254  Myla
 # exact constraint (D47): front end plate = datum, -y side = datum; rear and +y float
 KEY = (53.0, 63.0)                                                 # end-plate feet, |y| range; they drop through tray + body floor
 KEY_H = FLOOR_T - 0.1                                               # foot depth: through the G10 floor only, 0.1 short of the shell; no shell slots (review pass 11 M3: they were 2.6-3.1 mm from the floor bend)
-KEY_GAP = 0.15                                                     # front slot, per face in x; -y slots per face in y
-GROW = 3.0                                                         # rear: free travel for cell swelling
+KEY_GAP = 0.35                                                     # front slot, per face in x; -y slots per face in y
+GROW = 4.0                                                         # rear: free travel rearward (thicker cells, swelling)
+FWD = 3.0                                                          # rear: free travel forward (thinner cells); fab review 24 Dec B1
+D1_FWD = 0.4                                                       # deck 1 rear slot, forward: all that fits beside NEG_CUT (web 1.9). ⚠️ re-set with the measured stack
+DOG_R = 0.9                                                        # G10 slot corner relief: SCS waterjet inside radius 0.81 (fab review M3)
+CAP_R = 12.0                                                       # Mylar cap pole window radius: covers pole pitch 67 +-1 and x +-2 over the ~21 mm insulator ring (photo, ⚠️ +-1)
 TWI = CELL_W / 2 + LINER + 0.4                                     # tray / rail web inner face (cells +-65.15)
 WEB_TRAY, WEB_RAIL = 30.0, 35.0
 RAIL_IN = 53.5                                                     # rail flange inner edge (series bars end at 46)
 EAR_IN = 42.5
-TRAY_X = STACK_L / 2 + 5.5
+TRAY_X = STACK_ENV / 2 + 5.5
 RAIL_NOTCH = (-127.0, -80.0)                                       # -y rail: 7 mm around the pack- arm; the +y rail is the same part turned 180 deg
 MID_SO = []                            # tapped holes in the rails: deck-1 mid supports
 EP_FOOT = 65.0                                                   # D: end-plate foot half-width between the corner notches
@@ -126,7 +134,7 @@ W_IN = W - 2 * T
 FAN_SP = 9.75                                                    # rear plate inner face behind the footprint: stack 155.9 + all-metal lock nut 6.0 + 1.0 thread + 2.85 float
 XR = -(FX + FAN_SP)                                              # rear plate inner face -165.75
 LED_SO = 10.0                                                    # Würth 971100324 M3 x 10 M-F (hardware-bom S7; male 6 mm into the end-plate taps); was 7: the rod front ends (7.0 past the plate) sat on the LED board (review pass 7)
-XL0 = STACK_L / 2 + LED_SO                                       # LED board back face 165.9
+XL0 = XSF + LED_SO                                       # LED board back face 165.9
 PANEL_GAP = 2.0                                                  # diffuser to front plate (heads of the panel screws are 1.65 high)
 LED_GAP = 3.0                                                    # LED board front -> diffuser (spec/interface.md §5, tentative)
 XD0 = XL0 + 1.6 + LED_GAP
@@ -763,13 +771,13 @@ def key_slots():
             y0, y1 = sorted((sy * (KEY[0] - gy), sy * (KEY[1] + gy)))
             x0, x1 = x - EP_T / 2 - KEY_GAP, x + EP_T / 2 + KEY_GAP
             if x < 0:
-                x0 -= GROW                                       # rear floats for swelling
+                x0 -= GROW; x1 += FWD                            # rear floats both ways
             out.append((x0, x1, y0, y1))
     return out
 
 def hold_slots():
     """M4 hold-down holes: round at the front, slotted at the rear: (x0, x1, y)."""
-    return [(x - (GROW if x < 0 else 0.0), x, y) for x in ep_x for y in (-HOLD_Y, HOLD_Y)]
+    return [(x - (GROW if x < 0 else 0.0), x + (FWD if x < 0 else 0.0), y) for x in ep_x for y in (-HOLD_Y, HOLD_Y)]
 
 def slot_z(x0, x1, y, z0, z1, r):
     c = cyl_z(x0, y, z0, z1, r)
@@ -809,6 +817,9 @@ def g10_floor():
     t -= box(-TRAY_X - 1, -TRAY_X + 0.3, -5.6, 5.6, Z_TRAY - FLOOR_T - 1, Z_TRAY + 1)     # rear floor tab
     for (x0, x1, y0, y1) in key_slots():
         t -= box(x0, x1, y0, min(y1, 70), Z_TRAY - FLOOR_T - 1, Z_TRAY + 1)
+        for cx in (x0, x1):
+            for cy in (y0, y1):
+                t -= cyl_z(cx, cy + (DOG_R if cy == y0 else -DOG_R), Z_TRAY - FLOOR_T - 1, Z_TRAY + 1, DOG_R)      # relief opens along x only: keeps the web to the floor's side edge
     for (x0, x1, y) in hold_slots():
         t -= slot_z(x0, x1, y, Z_TRAY - FLOOR_T - 1, Z_TRAY + 1, 2.25)
     return t
@@ -842,9 +853,9 @@ def rods():
     r, n = [], []
     for y in (-ROD_Y, ROD_Y):
         for z in ROD_Z:
-            r.append(cyl_x(-STACK_L / 2 - 7.0, STACK_L / 2 + 7.5, y, z, ROD_D / 2))
+            r.append(cyl_x(XSR - 7.0, XSF + 7.5, y, z, ROD_D / 2))
             for s in (-1, 1):
-                x0 = s * STACK_L / 2
+                x0 = XSF if s > 0 else XSR
                 hn = 5.0 if s > 0 else 6.0                                  # front: nyloc (collar below); rear: ISO 7042 M6 all-metal prevailing-torque, full strength
                 hx = Pos(x0 + (0 if s > 0 else -hn), y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(10.0 / math.sqrt(3), 6, rotation=30), hn)   # flats up/down: clear of the wall tabs in swelling
                 if s > 0:
@@ -871,10 +882,10 @@ def mylar_cap():
     """Cell-top Mylar, one flat sheet (D53: no rails, no folds)."""
     z0 = Z_CBODY
     yi = CELL_W / 2 + 0.05
-    t = box(-STACK_L / 2, STACK_L / 2, -yi, yi, z0, z0 + LINER)
+    t = box(XSR, XSF, -yi, yi, z0, z0 + LINER)
     for x in cell_x:
         for y in (-TERM_OFF, TERM_OFF):
-            t -= cyl_z(x, y, z0 - 1, z0 + LINER + 1, TERM_D / 2 + 0.3)
+            t -= cyl_z(x, y, z0 - 1, z0 + LINER + 1, CAP_R)
         t -= box(x - 6, x + 6, -12, 12, z0 - 1, z0 + LINER + 1)            # window over the LF105 safety vent (top-face centre, between the poles): the sheet must not cover the vent ⚠️ vent outline from the EVE drawing not re-read
     for x in ep_x:
         t -= box(x - EP_T / 2 - 0.2, x + EP_T / 2 + 2, -80, 80, z0 - 1, z0 + LINER + 1)
@@ -959,10 +970,11 @@ def sense_flex():
     # planar part: pcb's real outline (lanes/pcb/flex/flex-outline.dxf -> flex_outline17.json, pack coords), clipped at x -136; U-loop tabs to y ±43.5
     import json as _js
     _d = _js.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "flex_outline17.json")))
-    f = Pos(0, 0, z) * extrude(Polygon(*[tuple(p) for p in _d["outline"]], align=None), FLEX_T, dir=(0, 0, 1))
-    f &= box(-136.0, 121.0, -60.0, 60.0, z - 1, z + 1)
+    xt = tap_pts()[2][0]                                              # the flat part sits on T3 (centre tap); the tail's slack takes the shift (pcb: +0 / -2.6 mm)
+    f = Pos(xt, 0, z) * extrude(Polygon(*[tuple(p) for p in _d["outline"]], align=None), FLEX_T, dir=(0, 0, 1))
+    f &= box(-136.0, 121.0 + xt, -60.0, 60.0, z - 1, z + 1)
     for (x, y, r) in _d["holes"]:
-        f -= cyl_z(x, y, z - 1, z + 1, r)
+        f -= cyl_z(x + xt, y, z - 1, z + 1, r)
     for (x, y) in tap_pts():
         f += cyl_z(x, y, Z_COP, Z_COP + FLEX_STF + 0.1, 3.8) - cyl_z(x, y, Z_COP - 1, Z_COP + 2, 1.7)                     # ring stiffener + pad
     for (x, y) in tap_pts():
@@ -990,7 +1002,8 @@ def sense_flex():
     return f
 
 # ======================= decks =======================
-NEG_CUT = (-147.6, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
+NEG_FX = -144.0                                                  # pack- flange rear edge (was -147.5): leaves a web in deck 1 for the rear standoff screw at y -55
+NEG_CUT = (NEG_FX - 0.6, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
 POS_CUT = (105.0, 135.5, -26.5, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
 CHG_X0, CHG_X1 = -122.0, -122.0 + CHG[0]                          # MB-45 B (Chris 2026-12-18): slid 4 mm forward (was -126) so the real relay fits beside the charger's DC terminal
 CHG_Y0, CHG_Y1 = FY - CHG[1], FY
@@ -1032,7 +1045,7 @@ def deck1():
         t -= box(x0, x1, y0, y1, Z_DECK1 - 1, Z_D1 + 1)
     for x in ep_x:
         for y in so_ys(x):
-            t -= slot_z(x - (10.0 if x < 0 else 0.0), x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2 if x < 0 else 2.15)     # front round holes Ø4.3 (M4 close fit): 1.93 mm web to the edge (SCS ≥ 1.9 on .250 G10)
+            t -= slot_z(x - (10.0 if x < 0 else 0.0), x + (D1_FWD if x < 0 else 0.0), y, Z_DECK1 - 1, Z_D1 + 1, 2.2 if x < 0 else 2.15)     # front round holes Ø4.3 (M4 close fit): 1.93 mm web to the edge (SCS ≥ 1.9 on .250 G10)
     for (x, y) in MID_SO:
         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
     # 16 stud holes deleted 22 Dec (MB-49, Chris: "short risk"; studs measured ~20 mm): deck 1 is solid, kept at its height: 1.26 mm nominal over a 20.0 mm stud tip (MB-49)
@@ -1047,7 +1060,7 @@ SHELF = (-104.0, 10.0, -34.0)                                      # deck 2 reac
 def side_pads():
     """4 rubber bumpers stuck inside the walls at deck-1 height: side stops for the module (D52)."""
     x, r, h, z = SIDE_PAD
-    return Compound([box(sx * x - r, sx * x + r, *sorted((sy * (W / 2 - T), sy * (W / 2 - T - h))), z - r, z + r) for sx in (-1, 1) for sy in (-1, 1)])
+    return Compound([box((ep_x[1] if sx > 0 else ep_x[0]) - r, (ep_x[1] if sx > 0 else ep_x[0]) + r, *sorted((sy * (W / 2 - T), sy * (W / 2 - T - h))), z - r, z + r) for sx in (-1, 1) for sy in (-1, 1)])
 
 def tie_holes():
     """Pairs of Ø3.2 holes each side of the shelf wires."""

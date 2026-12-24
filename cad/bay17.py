@@ -44,6 +44,8 @@ PP_X0, PP_X1, PP_YE = 108.0, 132.0, -21.0                   # bend at the strip 
 PP_FX0, PP_FX1 = 108.0, 132.0
 PP_REL = 3.2                                                  # bend relief slot width (= t)
 PP_RD = 4.5                                                   # relief depth below the strip edge: bend line + t + R + 0.5 is clear (pass 11 M1)                                   # flange under the 5191 (bolt flange 22 mm)
+PB_SLOT = 2.5                                                 # cell holes slotted along x: the bay is fixed, the studs move with cell thickness (fab review 24 Dec B1)
+PB_END = 11.2                                                 # pack- strip end past the first stud: follows the cell, so the gap to the rear end plate holds
 def pack_straps():
     zt = Z_COP
     pos = box(t.cell_x[6] - t.BB_W / 2, 140.5, -46.0, -21.0, Z_BB, zt)
@@ -52,15 +54,15 @@ def pack_straps():
     pos += zbend_x(PP_X0, PP_X1, PP_YE, +1, zt, Z_P0, -12.0)                       # step turned 90 deg (Chris, MB-17): rises straight off the cell strip, faces +y
     pos += box(PP_FX0, PP_FX1, PP_YE + 2 * 1.27 + CU, 8.0, Z_P0, Z_P1)               # flange = 5191 seat, wider than the step
     for k in (6, 7):
-        pos -= cyl_z(t.cell_x[k], t.cell_pos_y(6), Z_BB - 1, zt + 1, 3.3)
+        pos -= t.slot_z(t.cell_x[k] - PB_SLOT, t.cell_x[k] + PB_SLOT, t.cell_pos_y(6), Z_BB - 1, zt + 1, 3.3)
     pos -= cyl_z(*t.tap_pts()[4], Z_BB - 1, zt + 1, 1.30)
     pos -= cyl_z(X5191, Y5191, Z_P0 - 1, Z_P1 + 1, 5.25)
-    neg = box(-140.5, t.cell_x[1] + t.BB_W / 2, -46.0, -21.0, Z_BB, zt)
+    neg = box(t.cell_x[0] - PB_END, t.cell_x[1] + t.BB_W / 2, -46.0, -21.0, Z_BB, zt)
     neg += box(-115.0, -88.0, -71.0, -46.0, Z_BB, zt)                                # arm over the cell edge to the riser
     neg -= box(-115.1, -110.4, -48.5, -45.9, Z_BB - 1, zt + 1)                      # arm corner cut: the bend runs edge to edge (pass 11 M1)
-    neg += zbend_y(-71.0, -48.5, -115.0, -1, zt, Z_P0, -147.5)                       # riser x -119.4..-116.3, flange = shunt node A seat
+    neg += zbend_y(-71.0, -48.5, -115.0, -1, zt, Z_P0, t.NEG_FX)                       # riser x -119.4..-116.3, flange = shunt node A seat
     for k in (0, 1):
-        neg -= cyl_z(t.cell_x[k], -t.cell_pos_y(0), Z_BB - 1, zt + 1, 3.3)
+        neg -= t.slot_z(t.cell_x[k] - PB_SLOT, t.cell_x[k] + PB_SLOT, -t.cell_pos_y(0), Z_BB - 1, zt + 1, 3.3)
     neg -= cyl_z(*t.tap_pts()[0], Z_BB - 1, zt + 1, 1.30)
     neg -= cyl_z(*NODE_A, Z_P0 - 1, Z_P1 + 1, 4.3)
     return pos, neg

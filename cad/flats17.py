@@ -226,19 +226,19 @@ def copper_flats(lines):
         s -= Pos((xa_ + xb_) / 2, ye - b.PP_RD / 2) * Rectangle(xb_ - xa_, b.PP_RD)      # bend reliefs
     s = s + rface(x0, x1, ye, yf0) + rface(b.PP_FX0, b.PP_FX1, yf0, yf0 + (8.0 - ystart))
     for k in (6, 7):
-        s -= Pos(t.cell_x[k], -t.TERM_OFF) * Circle(3.3)
+        s -= Pos(t.cell_x[k], -t.TERM_OFF) * SlotCenterToCenter(2 * b.PB_SLOT, 6.6)
     s -= Pos(*t.tap_pts()[4]) * Circle(1.30)
     ym5191 = yf0 + (b.Y5191 - ystart)
     s -= Pos(b.X5191, ym5191) * Circle(5.25)
     face_dxf("bus_pack_pos", s.faces(), bends=[((x0, yb1, 0), (x1, yb1, 0)), ((x0, ye + BA_CU * 1.5 + rise, 0), (x1, ye + BA_CU * 1.5 + rise, 0))])
     pp_hole_edge = (b.Y5191 - 5.25) - ystart
-    dev_n = BA_CU + rise + BA_CU + ((-115.0 - (2 * 1.27 + t.CU)) - (-147.5))
-    s = rface(-140.5, t.cell_x[1] + t.BB_W / 2, -46, -21) + rface(-115.0, -88.0, -71, -46) + rface(-115.0 - dev_n, -115.0, -71, -48.5)
+    dev_n = BA_CU + rise + BA_CU + ((-115.0 - (2 * 1.27 + t.CU)) - t.NEG_FX)
+    s = rface(t.cell_x[0] - b.PB_END, t.cell_x[1] + t.BB_W / 2, -46, -21) + rface(-115.0, -88.0, -71, -46) + rface(-115.0 - dev_n, -115.0, -71, -48.5)
     s -= Pos((-115.1 - 110.4) / 2, (-48.5 - 46.0) / 2) * Rectangle(4.7, 2.5)       # arm corner cut (pass 11 M1)
     for k in (0, 1):
-        s -= Pos(t.cell_x[k], -t.TERM_OFF) * Circle(3.3)
+        s -= Pos(t.cell_x[k], -t.TERM_OFF) * SlotCenterToCenter(2 * b.PB_SLOT, 6.6)
     s -= Pos(*t.tap_pts()[0]) * Circle(1.30)
-    xa = -115.0 - dev_n + (b.NODE_A[0] + 147.5)
+    xa = -115.0 - dev_n + (b.NODE_A[0] - t.NEG_FX)
     s -= Pos(xa, b.NODE_A[1]) * Circle(4.3)
     face_dxf("bus_pack_neg", s.faces(), bends=[((-115.0 - BA_CU / 2, -71, 0), (-115.0 - BA_CU / 2, -48.5, 0)),
                                                ((-115.0 - BA_CU * 1.5 - rise, -71, 0), (-115.0 - BA_CU * 1.5 - rise, -48.5, 0))])

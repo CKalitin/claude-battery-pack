@@ -10,6 +10,7 @@ from build123d import Compound, export_step, export_stl
 # (prefix A, prefix B, why the two solids are allowed to overlap)
 ALLOW = [
     ("screws_term", "cell_", "M4 into the cell pole thread"),
+    ("screws_tap", "flex_ccs", "24 Dec: the flex is drawn unstretched on its 36.7 mm pattern; with 36.35 mm cells T2/T4 stretch 0.70 mm and T1/T5 1.05 mm onto the taps (pcb: accepted down to 290.7 mm for 8 bare cells, MB-52)"),
     ("flex_ccs", "bms_hdr_j1", "flex tail seated in the J1 FPC connector"),
     ("bs2151_", "bs2151_", "purchased block: its own internal parts"),
     ("bs5191_", "bs5191_", "purchased block: its own internal parts"),
@@ -63,12 +64,43 @@ def wire_hits(parts, bbs):
                 if d < -0.15: res.append((n, m, round(-d, 2)))
     return res
 
+_SOL = {}
+def _pair_volume(ab):
+    """Shared volume of two parts, solid by solid: compounds of many solids are slow and unreliable."""
+    v = 0.0
+    bbb = [bb for _, bb in _SOL[ab[1]]]
+    for sa, ba in _SOL[ab[0]]:
+        for (sb, _), bb in zip(_SOL[ab[1]], bbb):
+            if not overlap(ba, bb):
+                continue
+            try:
+                x = sa & sb
+                v += x.volume if x is not None else 0.0
+            except Exception:
+                v += 1e9
+    return v
+
 def interferences(parts):
     bbs = {k: v.bounding_box() for k, v in parts.items()}
-    sols = {k: [(s, s.bounding_box()) for s in v.solids()] for k, v in parts.items()}
+    _SOL.clear(); _SOL.update({k: [(s, s.bounding_box()) for s in v.solids()] for k, v in parts.items()})
+    # the pairs are independent: IFC_JOBS separate processes each build the model and take every n-th pair (24 Dec). Forked workers hung on OCC's inherited locks.
+    import json, subprocess, harness17 as _h
+    pairs = [(a, b) for a, b in itertools.combinations(parts, 2) if a not in _h.PATHS and b not in _h.PATHS and overlap(bbs[a], bbs[b])]
+    if "--pairs" in sys.argv:                           # child: its share, one JSON line
+        i, n = map(int, sys.argv[sys.argv.index("--pairs") + 1].split("/"))
+        print("PAIRS " + json.dumps([[a, b, _pair_volume((a, b))] for a, b in pairs[i::n]]), flush=True); sys.exit(0)
+    n = max(1, int(os.environ.get("IFC_JOBS", "3")))
+    kids = [subprocess.Popen([sys.executable, os.path.abspath(__file__), "--pairs", f"{i}/{n}"], stdout=subprocess.PIPE, text=True) for i in range(1, n)]
+    got = {(a, b): _pair_volume((a, b)) for a, b in pairs[0::n]}
+    for k in kids:
+        out = k.communicate(timeout=900)[0]; line = [l for l in out.splitlines() if l.startswith("PAIRS ")]
+        if k.returncode or not line: raise SystemExit(f"FAIL: interference worker exit {k.returncode}, no result")
+        got.update({(a, b): v for a, b, v in json.loads(line[0][6:])})
+    missing = [q for q in pairs if q not in got]
+    if missing: raise SystemExit(f"FAIL: {len(missing)} pairs not checked, first {missing[0]}")
+    vols = [got[q] for q in pairs]
+    print(f"{len(pairs)} close pairs checked in {n} processes", flush=True)
     bad, used = [], set()
-    import harness17
-    W = set(harness17.PATHS)
     hits = {(a, b): v for a, b, v in wire_hits(parts, bbs)}
     for (a, b), v in hits.items():
         if allowed(a, b):
@@ -77,23 +109,7 @@ def interferences(parts):
                     used.add((p, q)); break
         else:
             bad.append((a, b, f'{v} mm deep'))
-    for a, b in itertools.combinations(parts, 2):
-        if a in W or b in W:
-            continue
-        if not overlap(bbs[a], bbs[b]):
-            continue
-        v = 0.0
-        for sa, ba in sols[a]:                      # solid by solid: compounds of many solids are slow and unreliable
-            if not overlap(ba, bbs[b]):
-                continue
-            for sb, bb in sols[b]:
-                if not overlap(ba, bb):
-                    continue
-                try:
-                    x = sa & sb
-                    v += x.volume if x is not None else 0.0
-                except Exception as e:
-                    v += 1e9
+    for (a, b), v in zip(pairs, vols):
         if v > 0.5:
             if allowed(a, b):
                 for p, q, _ in ALLOW:
