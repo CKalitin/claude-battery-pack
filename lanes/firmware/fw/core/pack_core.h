@@ -27,7 +27,7 @@ typedef struct {
     bool k1101_fitted;              /* inverter-remote relay present: C1/U1 turn the inverter off first (R1b); rev C: false (R1c) */
     bool selftest_ok;               /* st_close_allowed() */
     bool loadp_bleed;               /* D2 fitted: 100 k across TP901-TP304 (pcb, rev C hand-fit, PCB-19). Then an isolated PACK node (open F202) decays in < 1 ms */
-    bool close_press, off_press;    /* lid button events this loop; HTTP can never set close_press (spec §4 guard 7) */
+    bool close_press, off_press;    /* requests this loop: a lid-button event, or a confirmed website command (spec §4 guard 7, core/pc_webctl) */
 } pc_in_t;
 
 typedef struct {

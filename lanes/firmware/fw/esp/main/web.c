@@ -1,6 +1,8 @@
-/* Soft-AP and HTTP (selftest-spec.md 6): GET /status, GET /log, POST /selftest. No internet calls; no route can close anything.
+/* Soft-AP and HTTP (selftest-spec.md 6): GET /status, GET /log, POST /selftest. No internet calls. No route writes an output:
+   close, open and clear (POST /api/control/arm and /confirm, spec/web-control.md) leave a request that main.c treats like a lid-button press.
    The bodies come from ../selftest/st_web.c (host-tested); main.c owns the report and runs a requested self-test in its own task. Not run on hardware. */
 #include "st_ota.h"
+#include "pc_webctl.h"
 #include "esp_ota_ops.h"
 #include "esp_timer.h"
 #define OTA_TOKEN_PLACEHOLDER "CHANGE-ME-ota-token"
@@ -88,6 +90,28 @@ static esp_err_t h_ota(httpd_req_t *q) {                                    /* P
     printf("ota: %u bytes written to %s, restarting\n", (unsigned)len, p->label); vTaskDelay(pdMS_TO_TICKS(500));
     esp_restart(); return ESP_OK;
 }
+bool web_control_on(void) { return ota_token_ok(CONFIG_BMS_OTA_TOKEN, CONFIG_BMS_OTA_TOKEN, OTA_TOKEN_PLACEHOLDER); }   /* a placeholder or short token switches website control off */
+int bms_ctl_arm(const char *cmd, const char *seen, char code[17], const char **why);
+int bms_ctl_confirm(const char *cmd, const char *code, const char **why);
+static esp_err_t ctl_reply(httpd_req_t *q, const char *st, const char *key, const char *text) {   /* text: a constant from main.c or pc_webctl.c, no quotes in it */
+    httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store"); httpd_resp_set_status(q, st);
+    snprintf(s_buf, sizeof s_buf, "{\"ok\":%s,\"%s\":\"%s\"}", st[0] == '2' ? "true" : "false", key, text); return httpd_resp_sendstr(q, s_buf);
+}
+static esp_err_t h_ctl(httpd_req_t *q) {                                    /* POST /api/control/arm: cmd, seen. POST /api/control/confirm: cmd, code. Form-encoded body, header X-BMS-Token */
+    const bool confirm = q->user_ctx != NULL; char body[97] = "", cmd[8] = "", arg[24] = "", code[17] = ""; const char *why = ""; size_t got = 0;
+    if (!web_control_on()) return ctl_reply(q, "403 Forbidden", "refused", "website control is off: this build has no website password");
+    if (!authed_req(q)) return ctl_reply(q, "401 Unauthorized", "refused", "password missing, wrong or locked out (5 wrong: 60 s)");
+    if (q->content_len == 0 || q->content_len >= sizeof body) return ctl_reply(q, "400 Bad Request", "refused", "request not understood");
+    while (got < q->content_len) { const int n = httpd_req_recv(q, body + got, q->content_len - got); if (n <= 0) return ESP_FAIL; got += (size_t)n; }   /* a stalled body closes the connection */
+    if (httpd_query_key_value(body, "cmd", cmd, sizeof cmd) != ESP_OK || httpd_query_key_value(body, confirm ? "code" : "seen", arg, sizeof arg) != ESP_OK) return ctl_reply(q, "400 Bad Request", "refused", "request not understood");
+    if (!confirm) {
+        if (bms_ctl_arm(cmd, arg, code, &why)) return ctl_reply(q, "409 Conflict", "refused", why);
+        httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
+        snprintf(s_buf, sizeof s_buf, "{\"ok\":true,\"code\":\"%s\",\"valid_s\":%u}", code, (unsigned)(WC_ARM_MS / 1000)); return httpd_resp_sendstr(q, s_buf);
+    }
+    const int r = bms_ctl_confirm(cmd, arg, &why);
+    return ctl_reply(q, r == 0 ? "200 OK" : r == 2 ? "202 Accepted" : "409 Conflict", r == 1 ? "refused" : "note", why);
+}
 static esp_err_t h_selftest(httpd_req_t *q) {                               /* POST /selftest, header X-BMS-Token (same token as OTA) */
     httpd_resp_set_type(q, "application/json");
     if (!authed_req(q)) { httpd_resp_set_status(q, "401 Unauthorized"); return httpd_resp_sendstr(q, "{\"queued\":false,\"refused\":\"token missing, wrong or locked out (5 wrong: 60 s)\"}"); }
@@ -114,7 +138,8 @@ void web_start(void) {                                                       /* 
     if ((e = httpd_start(&s, &c)) != ESP_OK) { printf("http: %s\n", esp_err_to_name(e)); return; }
     const httpd_uri_t u[] = {{.uri = "/status", .method = HTTP_GET, .handler = h_status}, {.uri = "/log", .method = HTTP_GET, .handler = h_log}, {.uri = "/selftest", .method = HTTP_POST, .handler = h_selftest},
                             {.uri = "/api/live", .method = HTTP_GET, .handler = h_live}, {.uri = "/api/history", .method = HTTP_GET, .handler = h_hist}, {.uri = "/", .method = HTTP_GET, .handler = h_dash},
-                            {.uri = "/api/ota", .method = HTTP_POST, .handler = h_ota}};
+                            {.uri = "/api/ota", .method = HTTP_POST, .handler = h_ota},
+                            {.uri = "/api/control/arm", .method = HTTP_POST, .handler = h_ctl}, {.uri = "/api/control/confirm", .method = HTTP_POST, .handler = h_ctl, .user_ctx = (void *)1}};
     for (size_t i = 0; i < sizeof u / sizeof *u; i++) httpd_register_uri_handler(s, &u[i]);
     s_up = true;
     printf("wifi: AP \"%s\" up, http://192.168.4.1/ (dashboard), /status\n", CONFIG_BMS_AP_SSID);

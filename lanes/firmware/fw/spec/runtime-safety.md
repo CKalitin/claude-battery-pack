@@ -103,7 +103,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
    - A BQ ALERT during precharge (the ISR cut Q901) aborts the close to READY without a latch.
    - ⚠️ Contacts welded while feeding a load under 2 A are still not acted on. Since 2026-12-03 the pack **warns** (display only, `pc_weld_suspect` in `pc_live.c`, `/api/live` `warnings`): in READY or FAULT, LOAD+ ≥ B+ − 1 V (one-sided, so a source above B+ also warns) 15 min ⚠️ after the last open (a healthy bus decays with τ ≈ 470 s with no bleed, < 1 ms with D2). Bench 16a sets the time. The "follows B+'s changes" part is not built: an outside source on the output gives the same warning, which is also worth a look.
    - Planned (pcb idea): the boot P3 proves the bus from the precharge charge through the shunt (≈ 61 mC for 4.7 mF), so an open F202 fails P3 itself.
-7. **The request is a lid-button press, or a confirmed request from the website** (Q-2 decided by Chris 2026-12-24, decisions.md D7; ⚠️ website part not built yet: until it is, HTTP cannot request a close).
+7. **The request is a lid-button press, or a confirmed request from the website** (Q-2 decided by Chris 2026-12-24, decisions.md D7; web-control.md: password, one-time code, same guards. Built and host-tested 2026-12-24, ⚠️ review due).
 
 Sequence:
 1. PRECHARGE: PRE_EN1 high, pump bursts re-queued every 40 ms only while the state is PRECHARGE.
@@ -166,7 +166,8 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 - **Implemented in the core 2026-12-03** (`charge()` in core/pack_core.c, sim-tested): start rules, O1, O2 (no latch; open + E_CHG latched if the max cell still rises 5 s after a BQ COV stop), C2 (charge-only latch: relay off, contactor stays closed), full + 13.3 V restart, 45/40 °C board pause, dead charger with a 10 min hold, relay readback after the BQ check. The relay opens first on C1/U1 (R1b).
 
 ## 7. Clearing a latched fault
-- A long press (or a local USB command), or a confirmed request from the website (Q-3 decided by Chris 2026-12-24, decisions.md D8; ⚠️ website part not built yet).
+- A long press (or a local USB command), or a confirmed request from the website (Q-3 decided by Chris 2026-12-24, decisions.md D8; web-control.md, ⚠️ review due). Both use one path, `clear_fault()` in main.c.
+- Never E_X2 (§8b). Refused unless every output is commanded off and reads back off, because the self-test has to run next.
 - E_BQ (UV): min cell ≥ 3.00 V.
 - After any clear: a full boot self-test before READY.
 - The fault stays in the NVS log.

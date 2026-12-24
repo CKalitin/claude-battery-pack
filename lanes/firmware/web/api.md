@@ -1,6 +1,6 @@
 # Telemetry API (draft 0, 2026-12-03)
 
-Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST /selftest` and `POST /api/ota`. Both need header `X-BMS-Token` (the build's service token, CONFIG_BMS_OTA_TOKEN; the placeholder disables both) and share a lockout: 5 wrong tokens in a row lock both for 60 s, right token or not (401); a request with no header is refused without counting. Security assumption: that allows about 7,200 guesses a day, so the token must be random and at least 16 characters (shorter disables both); anyone already on the pack's Wi-Fi can still hold the lockout with wrong tokens, which blocks only updates and self-test reruns, never protection. `/selftest` is also refused unless everything is commanded off (409). Nothing over HTTP can close the contactor (plan principle 5).
+Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST /selftest`, `POST /api/ota` and `POST /api/control/*`. All need header `X-BMS-Token` (the build's service token, CONFIG_BMS_OTA_TOKEN; the placeholder disables them all) and share a lockout: 5 wrong tokens in a row lock them all for 60 s, right token or not (401); a request with no header is refused without counting. Security assumption: that allows about 7,200 guesses a day, so the token must be random and at least 16 characters (shorter disables them all); anyone already on the pack's Wi-Fi can still hold the lockout with wrong tokens, which blocks updates, self-test reruns and website control (open included), never the lid button or protection. `/selftest` is also refused unless everything is commanded off (409). Over HTTP the contactor closes only through the two-step control request below, with every check the lid button gets (plan principle 5).
 
 ## `GET /api/live` (polled once a second)
 ```json
@@ -19,6 +19,7 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
   "group_res_uohm": [400, 420, 390, 410], "group_odd": null,   // per-group resistance from load steps ≥ 30 A (µΩ), null until 8 steps; group_odd = 1-based group that stands out (open cell in a pair?), warning only
   "energy": {"in_wh": 136, "out_wh": 1300, "in_ah": 10, "out_ah": 100, "cycles": 0.47},   // lifetime record in NVS (core/pc_ledger), saved every 10 min while the outputs are off and before SHUTDOWN; cycles = Ah out / 210 Ah; null in the core-off build
   "cal": {"mask": 0, "rejected": false},   // calibration store: bit per measured field (st_cal.h order), rejected = stored values failed their check at boot (the page warns)
+  "control": {"close": false, "open": true, "clear": false, "why": null},   // what may be asked for now; why = the reason when nothing can. null = website control off (no password in this build)
   "imd": {"calibrated": false, "dev_ppm": null},
   "runtime_s": 41200,          // at present load, null when idle or SOC unknown
   "full_s": null,              // time to full at the measured charge current, null unless charging with SOC known
@@ -39,6 +40,13 @@ Means over **10 s** for `s` ≤ 600 (the last 10 min, 60 points) or over **1 min
 - Refused unless the contactor is open, every output is off and sensed off, the charger relay is off, no self-test or retry is running, no E_X2 or BQ discharge fault, lowest cell ≥ 3.20 V ⚠️. Checked at the start, after the image is written and verified, and before the restart.
 - Answers: `200 {"ok":true,...}` then a restart; `401` bad token; `409` pack not idle (`refused` says why); `400` broken upload or image not signed with our key; `408` upload over 120 s.
 - After the restart the new image must serve `/status` or `/api/live` within 5 min, or it rolls back to the old one. The dashboard's panel ("Firmware update", collapsed) posts here.
+
+## `POST /api/control/arm`, `POST /api/control/confirm` (fw/spec/web-control.md), 2026-12-24
+Header `X-BMS-Token`, form-encoded body under 97 bytes.
+1. arm: `cmd=close|open|clear&seen=<READY, or the fault code shown>` → `200 {"ok":true,"code":"<16 hex>","valid_s":12}`. For an open, `seen` must be there but isn't compared.
+2. confirm: `cmd=<same>&code=<code>` → `200 {"ok":true,"note":"closing: precharge started"}`. The code works once and dies on any state change.
+- Refusals: `{"ok":false,"refused":"<reason>"}` with `401` (password missing, wrong or locked out), `403` (website control off), `400` (request not understood), `409` (the pack refuses). `202` = taken, but the result isn't known.
+- A 200 means the pack acted on it, not that the contactor has closed. Read the state from `/api/live`.
 
 ## Existing (fw/selftest/st_web.c)
 `/status` (self-test report; since 2026-12-17 also `"cal":{"mask":<measured fields bitmask>,"rejected":<stored calibration failed its check>}`), `/log` (NVS fault log), `POST /selftest`. `/api/live` will take the place of `/status` for the dashboard. `/status` stays for bring-up.
