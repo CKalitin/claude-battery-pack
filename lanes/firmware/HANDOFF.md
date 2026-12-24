@@ -11,7 +11,7 @@
 
 **Waiting for Chris:** FW-9 (BQ host watchdog; OTP waits for it), FW-10 (timers that restart on one good sample; not built), MB-60 (continuous limit), FW-7 (front lights: fill or digits), FW-6 and FW-3 (review).
 
-**If MB-60 = 140 A:** PC_CONT_A itself becomes 140 (no second cap). Tests: 157 A held opens after about 30 s, also after 140 A; one-hour burst pattern after main-battery's rerun. 150/175 A steps only by a two-step setting on the page, RAM only. 175 A also needs the charge level passed to the core (today unknown, so 157 A). Optional first-use steps 40/80/120/150 A.
+**If MB-60 = 140 A:** PC_CONT_A itself becomes 140 (no second cap). Tests: 157 A held opens after about 30 s, also after 140 A; one-hour burst pattern after main-battery's rerun. 150/175 A steps only by a two-step setting on the page, RAM only. 175 A also needs the charge level passed to the core (today unknown, so 157 A). **Trap:** passing the charge level in also unlocks 300 A bursts (up to 128 °C by the model, stop is 100): lower PC_BURST_CAP_A in the same change. Pattern for the test, cleared by main-battery's model: 157 A 30 s, 0 A 7.7 s, for 1 h (time from the constant). Optional first-use steps 40/80/120/150 A.
 **Before 300 A bursts are ever released:** main-battery's model wants a budget reference of about 107 A (no airflow) or 124 A (fan); a reference below the cap acts as the continuous limit, so rather a smaller burst (message 1816, my answer). Chris's choice in MB-21 is 300 A for 30 s.
 **8 h charge stop** (EVE rev E 4.3.2): not built, needs Chris's yes; main-battery asks.
 
