@@ -1,4 +1,4 @@
-<!-- Fresh reviewer, 24 Dec 2026. All 4 major and 13 minor points were applied to the README the same night, except minor 5, a question that is with pcb. -->
+<!-- Fresh reviewer, 24 Dec 2026. All 4 major and 13 minor points were applied to the README the same night, minor 5 after pcb answered it; see the end. -->
 **Verdict: the pack can be built from this README after two assembly steps are reworded (the lid, and the cell-top film). No order has to wait for a build-order fault: MB-28, MB-30, MB-32, MB-54 and MB-55 can go. MB-31 is already on hold for the separate mechanical review; nothing here changes a part in it.**
 
 Read as the builder, 24 Dec 2026. README checked at repo commit 3142cf55 (one line, 9b, changed since 3bb33ad4). Geometry is my own, from the STLs in `cad/out_tower17/stl`. "R:113" means README line 113. I ran no full check: "stored" means I read main-battery's result and did not repeat it.
@@ -96,3 +96,39 @@ The fixes are real changes of order or parts, not only new wording. Two of its m
 | Real wire stiffness, hand room | none | none | NOT CHECKED: needs the parts |
 | Cable sheet C08 | none | none | NOT CHECKED: not read |
 
+
+# Re-check (24 Dec 2026, README at commit 59804915)
+
+**All 4 MAJOR points are fixed, but M4's new wording made one new trap (N1). 11 of 13 MINOR points are fixed in the README; minor 5 is with pcb and minor 13 is issue text. Two small wording gaps are left in the lid steps (N2, N3). No order changes.**
+
+## The lid on one support 420 mm above the bench: do the leads reach?
+My own straight-line lengths, bent over the front plate's top edge and over the lid's front skirt. The skirt stands 42 mm up when the lid lies upside down. The lid top on the support is at z 389, the plate top at z 391. "Has" is the free length from the same start point.
+
+| Lead | Lid flat, upside down | Lid tipped up on its front edge | Has | Result |
+|---|---|---|---|---|
+| Mains C15, from the charger plug | 242 to 251 mm | 199 to 212 mm | about 295 mm of 350 (about 55 mm is used at the plug) | PASS, about 45 mm spare flat |
+| Chassis lead | 151 mm | 117 mm | 370 mm | PASS |
+| C16, plugged into the inverter | 196 mm | 157 mm | L and N 280, FG 300 mm | PASS |
+| Coax, U.FL to jack hex | 354 mm, does not reach | 276 mm straight, 288 mm with the first 40 mm held to the board | 300 ± 4.5 mm | PASS tipped up, 12 mm spare (7 mm with the shortest cable) |
+| Button lead C07 | does not reach | 479 mm, does not reach | 300 mm | FAIL in both; see N2 |
+
+**Closing:** the lid must pass over the plate tops, so it hovers at least 94 mm above its final place. There the coax needs about 134 mm and the button lead about 111 mm. Every lead gets slacker as the lid comes back over the pack.
+
+## New points
+- **N1, MAJOR, CONFIRMED (R:170).** "First take that lead's wall screw out (body B, x 132) and refit it at 0.4 N·m" can't be done in the built pack. The screw head faces inward and the contactor stands 99 mm in front of it, too short for the torque driver (218 mm long as modelled in `assembly_v17.py`). The same line says no bond can take a torque tool in the built pack, and that a wall bond means a full teardown. **Fix: delete that clause.** Keep "at most 30 mm".
+- **N2, MINOR (R:115, step 17 (j)).** It plugs J8 without saying where the lid is. J8 reaches only with the lid held over the pack. **Fix:** "plug C16 in and meter the inverter case with the lid still on its support; then hold the lid over the pack, about 100 mm up, and plug J8."
+- **N3, MINOR (R:116, taking the lid off).** With only the −y side up 80 mm, CN500 is about 140 mm in from that opening. **Fix:** once the jack is off the lid, lift the whole lid about 150 mm, then unplug CN500 and J8. Both leads allow it.
+- **Tip for (e), no fault:** lean the tipped-up lid back toward the pack while fitting the jack. That adds coax slack.
+
+## Status of each point
+| Point | Status |
+|---|---|
+| M1 lid parking | Fixed; N2 and N3 are wording |
+| M2 cell-top film | Fixed: in 0c, before the bars; G10 floor named, tray gone |
+| M3 charger case in step 16 | Fixed |
+| M4 front-plate slide | Fixed at 30 mm; the added clause is N1. R:68 limits corrected |
+| Minors 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12 | Fixed in the text |
+| Minor 5 | With pcb |
+| Minor 13 | MB-30's issue text, not a README point; not re-read |
+
+**After the re-check (main-battery, 24 Dec):** N1, N2 and N3 applied. Minor 5 answered by pcb: J1 comes out before the Z-strap or B+ ring goes back on; steps 15-J1, 17, 17 (j) and the closing order now say so, and step 15b is merged into the start of step 17 so the strap comes out once.
