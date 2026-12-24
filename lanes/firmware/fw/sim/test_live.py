@@ -1,11 +1,11 @@
 import json, subprocess, sys
 out = subprocess.run(["./test_live"], capture_output=True, text=True, check=True).stdout.splitlines()
-F = ["control", "auto_off_s", "auto_off_warn", "energy", "cal", "group_res_uohm", "group_odd", "warnings","t","state","fault","soc","soc_known","v","i","cells","balancing","temps","contactor","charger_relay","ac","inverter","cell_low_mv","limit_a","imd","runtime_s","full_s","selftest"]
+F = ["faults", "control", "auto_off_s", "auto_off_warn", "energy", "cal", "group_res_uohm", "group_odd", "warnings","t","state","fault","soc","soc_known","v","i","cells","balancing","temps","contactor","charger_relay","ac","inverter","cell_low_mv","limit_a","imd","runtime_s","full_s","selftest"]
 n = fails = 0
 def check(what, ok):
     global n, fails; n += 1
     if not ok: fails += 1; print("FAIL", what)
-d = [json.loads(l) for l in out[:7]]
+d = [json.loads(l) for l in out[:7]] + [json.loads(out[8])]
 for k, x in enumerate(d): check(f"case {k}: every api.md field", all(f in x for f in F))
 check("charging, current sign kept (- = charge)", d[0]["state"] == "CHARGING" and d[0]["i"] == -12.4 and d[0]["v"] == 13.205)
 check("NTC: -1.5 C and a bad NTC as null", d[0]["temps"]["cell"][1] == -1.5 and d[0]["temps"]["cell"][2] is None and d[0]["temps"]["cell"][3] == -0.5)
@@ -17,6 +17,7 @@ check("auto-off: null without a countdown, then seconds and the warning", d[0]["
 check("B2 spread over 10 K: a warning", any("13.4 K apart" in w for w in d[1]["warnings"]) and not any("apart" in w for w in d[0]["warnings"]))
 check("cal state: default and set", d[0]["cal"] == {"mask": 0, "rejected": False} and d[1]["cal"] == {"mask": 5, "rejected": True})
 check("website control: null when off, else what may be asked now, and why not", d[0]["control"] is None and d[1]["control"] == {"close": False, "open": False, "clear": True, "why": None} and d[2]["control"] == {"close": False, "open": False, "clear": False, "why": "a self-test is running"})
+check("both latches shown, null when empty", d[0]["faults"] == {"core": None, "selftest": None} and d[1]["faults"] == {"core": "E_TEMP", "selftest": None} and d[2]["faults"] == {"core": None, "selftest": "E_SPI"} and d[7]["faults"] == {"core": "E_OC", "selftest": "E_BOOT"} and d[7]["fault"]["code"] == "E_OC")
 check("fault text survives quotes, backslash, newline", d[1]["fault"]["text"].startswith('quote " backslash \\ newline \n') and d[1]["fault"]["code"] == "E_TEMP" and d[1]["fault"]["since"] == 9)
 check("no data: v, i, cells null; self-test latch shown", d[2]["v"] is None and d[2]["i"] is None and d[2]["cells"] is None and d[2]["state"] == "FAULT" and d[2]["selftest"] == {"state": "fail", "first": "B1a"})
 t = out[7].split(); check("truncation reports the needed size and terminates", int(t[1]) > 39 and int(t[2]) == 39)

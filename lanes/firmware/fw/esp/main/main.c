@@ -44,13 +44,14 @@ static st_cmd_t s_cmd; static uint8_t s_in; static bool s_req;
 static bool s_ota_pending;                                                 /* new image not yet verified: no close (OTA review B3) */
 static volatile bool s_ota_busy; static bool s_hard, s_job;                /* s_job: the main loop is driving outputs for a self-test or precharge retry (OTA review 2 M1) */
 static uint32_t s_jobs;                                                    /* how many jobs have started (main task only): a change of state for the website's codes */
+#include "pc_ctl.h"
 #if CONFIG_BMS_CORE_BENCH
-#include "pc_webctl.h"
 static wc_t s_wc;                                                          /* website control exchange (spec/web-control.md), under s_mx */
 static void web_cancel(void) { wc_cancel(&s_wc); }                         /* call with s_mx held */
 #else
 static void web_cancel(void) { }
 #endif
+/* taken before anything is cleared or driven. */
 static bool job_claim(void) { xSemaphoreTake(s_mx, portMAX_DELAY); const bool ok = !s_ota_busy; if (ok) { s_job = true; s_jobs++; web_cancel(); } xSemaphoreGive(s_mx); return ok; }   /* never starts while an upload runs; an upload never commits while it runs */
 static void job_release(void) { xSemaphoreTake(s_mx, portMAX_DELAY); s_job = false; xSemaphoreGive(s_mx); }                       /* upload running: no close, no self-test (review B1); s_hard: E_X2 or BQ DSG fault, under s_mx */
 static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
@@ -92,14 +93,13 @@ static pc_res_t s_res, s_res_pub;                                               
 static uint8_t s_bal_seen, s_bal_pub;                                             /* cells the BQ reports balancing (bit i = cell i+1); _pub under s_mx */
 /* B31 (close although the precharge circuit was not tested) reads the live button level in st_close_allowed. A close gets no button override
    (Chris, FW-2, D3), and a lid button held down during a website close must not become one: the gate sees no button here. */
-static bool close_allowed(const st_hal_t *h, st_report_t *r) { st_hal_t nb = *h; nb.button_held = NULL; return st_close_allowed(&nb, r); }
 static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
-static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
+static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {   /* close: already through ctl_close_allowed (core/pc_ctl.c) */
     st_sample_t sm; memset(&sm, 0, sizeof sm); const bool ok = h->sample(h->ctx, &sm); int ma = 0; bool oc = false; const bool sh = h->shunt(h->ctx, &ma, &oc);
     const uint8_t in = h->inputs(h->ctx); const int ac = hal_ac_mv();
     pc_in_t x = {.now_ms = now_ms(), .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = cal_shunt_ma(&s_cal, ma) * CONFIG_BMS_SHUNT_SIGN,   /* cal: offset, gain, sign (× the Kconfig sign) */
                  .x2_low = !(in & IN_SNS_GV14), .bq_dsg_fault = s_bq_dsg, .bq_any = s_bq_any, .bq_chg_stop = s_bq_chg, .soc_pct = -1 /* no SOC estimator yet: 0.75C limit */,
-                 .selftest_ok = !r->latched, .close_press = close && close_allowed(h, r), .off_press = off, .ac_sense = ac >= AC_PRESENT_MV,
+                 .selftest_ok = !r->latched, .close_press = close, .off_press = off, .ac_sense = ac >= AC_PRESENT_MV,
                  .rly_driven = !(in & IN_SNS_RLY), .k1101_fitted = K1101, .loadp_bleed = LOADP_BLEED};
     for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i];
     for (int i = 0; i < 3; i++) x.cell_dc[i] = sm.ntc_mv[i] < 0 ? PC_T_BAD : pc_dc_from_bq_dk(sm.ntc_mv[i] + 2231);   /* hal stores BQ 0.1 K as dk - 2231 (ntc_mv_of_bq) */
@@ -146,24 +146,10 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     }
     if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_soc_pub = s_soc; s_core_in_pub = x; s_core_outs_pub = own; s_bal_pub = s_bal_seen; s_res_pub = s_res; s_led_pub = s_led.b; s_idle_pub = s_idle_o; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
 }
-/* website control (spec/web-control.md). Main task: the view and the taken command. HTTP task: bms_ctl_* below, only through s_wc under s_mx. */
-static wc_view_t s_wv;                                                               /* main task only */
-static struct { bool set, ok; const char *why; } s_wres;                            /* main task only: a result waiting for the lock */
+/* website control (spec/web-control.md). Main task: ctl_tick and ctl_clears (core/pc_ctl.c). HTTP task: bms_ctl_* below, only through s_wc under s_mx. */
 static struct { const char *what, *src; uint32_t t_ms; } s_note[4]; static int s_note_n;   /* accepted closes and opens, printed by the 1 Hz part: a print can stall 50 ms, too long for precharge */
 static void note(const char *what, const char *src) { if (s_note_n < 4) { s_note[s_note_n].what = what; s_note[s_note_n].src = src; s_note[s_note_n++].t_ms = now_ms(); } }
-static void web_view(const st_hal_t *h, st_report_t *r, bool off_pending, bool button_event) {
-    int mn = 0; if (s_core_in_pub.sample_ok) { mn = s_core_in_pub.cell_mv[0]; for (int i = 1; i < 4; i++) if (s_core_in_pub.cell_mv[i] < mn) mn = s_core_in_pub.cell_mv[i]; }   /* written by this task only */
-    const wc_view_t n = {.cls = wc_class(s_core.state), .core_fault = s_core.state == PC_FAULT ? s_core.fault : E_NONE, .st_fault = r->latched ? r->fault : E_NONE, .st_latched = r->latched,
-                         .ota_busy = s_ota_busy, .ota_unverified = s_ota_pending, .off_pending = off_pending, .job = s_job, .jobs = s_jobs, .close_ok = close_allowed(h, r), .min_cell_mv = mn};
-    wc_update(&s_wv, n, button_event);
-}
-static wc_cmd_t web_tick(void) {                                                     /* every 10 ms, just before core_tick: never waits for the lock */
-    if (xSemaphoreTake(s_mx, 0) != pdTRUE) return WC_NONE;
-    if (s_wres.set) { wc_done(&s_wc, s_wres.ok, s_wres.why); s_wres.set = false; }
-    const wc_cmd_t c = wc_step(&s_wc, &s_wv, now_ms()); xSemaphoreGive(s_mx); return c;
-}
-static void web_result(bool ok, const char *why) { s_wres.set = true; s_wres.ok = ok; s_wres.why = why; }
-static void web_result_now(bool ok, const char *why) { xSemaphoreTake(s_mx, portMAX_DELAY); wc_done(&s_wc, ok, why); xSemaphoreGive(s_mx); }   /* 1 Hz part only */
+static void ctl_core(void *c, bool close, bool off, bool web) { ctl_t *t = c; if (web) { s_btn_any = true; s_idle_fire = false; } core_tick(t->h, t->r, close, off); }   /* a website command counts as use, like a press */
 static void web_live_flags(void) { s_wc.v.ota_busy |= s_ota_busy; s_wc.v.job |= s_job || s_req; }   /* s_mx held: newer than the last tick's view */
 int bms_ctl_arm(const char *cmd, const char *seen, char code[17], const char **why) {   /* 0 = armed */
     const uint64_t rnd = (uint64_t)esp_random() << 32 | esp_random();               /* true random while Wi-Fi is on */
@@ -204,6 +190,26 @@ size_t bms_live(char *o, size_t n) { return (size_t)snprintf(o, n, "{\"error\":\
 bool bms_history(uint32_t span_s, void (*emit)(void *, const char *, size_t), void *ctx) { static const char e[] = "{\"period_s\":10,\"t\":[],\"v\":[],\"i\":[],\"cell_min_mv\":[],\"cell_max_mv\":[],\"temp_max\":[]}"; (void)span_s; emit(ctx, e, sizeof e - 1); return true; }
 #endif
 
+static ctl_t s_ctl;                                                                  /* main task only */
+static bool io_lock(void *c, bool wait) { return xSemaphoreTake(s_mx, wait ? portMAX_DELAY : 0) == pdTRUE; }
+static void io_unlock(void *c) { xSemaphoreGive(s_mx); }
+static bool io_claim(void *c) { return job_claim(); }
+static void io_release(void *c) { job_release(); }
+static void io_alarm(void *c) { bq_latch_clear(); }
+static void io_say(void *c, const char *src, bool ok, const char *why) { printf("%s: clear%s: %s\n", src, ok ? "" : " refused", why); }
+static const ctl_io_t CTL_IO = {.ctx = &s_ctl, .lock = io_lock, .unlock = io_unlock, .claim = io_claim, .release = io_release, .alarm_clear = io_alarm, .say = io_say,
+#if CONFIG_BMS_CORE_BENCH
+                                .core = ctl_core,
+#endif
+};
+static ctl_in_t ctl_in(st_btn_ev_t e, bool down, bool idle_off, bool off_pending) {
+    ctl_in_t i = {.now_ms = now_ms(), .ev = e, .btn_down = down, .idle_off = idle_off, .off_pending = off_pending, .ota_unverified = s_ota_pending, .ota_busy = s_ota_busy, .job = s_job, .jobs = s_jobs};
+#if CONFIG_BMS_CORE_BENCH
+    i.sample_ok = s_core_in_pub.sample_ok; for (int k = 0; k < 4; k++) i.cell_mv[k] = s_core_in_pub.cell_mv[k];   /* written by this task only */
+#endif
+    return i;
+}
+
 size_t bms_status(char *o, size_t n) { xSemaphoreTake(s_mx, portMAX_DELAY); size_t k = st_status_json(&s_pub, &s_info, o, n); xSemaphoreGive(s_mx); return k; }
 size_t bms_log(char *o, size_t n) { static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int c = s_lg.ready ? st_log_list(&s_lg, e) : 0; size_t k = st_log_json(e, c, o, n); xSemaphoreGive(s_mx); return k; }
 /* /api/ota (spec/ota.md). begin: guard, then mark busy (blocks close and self-test). commit: the same guard again, just before the
@@ -231,28 +237,6 @@ static void boot_test(const st_hal_t *h, st_report_t *r, st_code_t *logged) {   
     s_mine.runs++;
 }
 
-/* Clear a latched fault (runtime-safety.md §7): the one path for the lid button's long press and the website. true = cleared, and the caller must run the self-test:
-   until it passes every result is "not tested", so nothing can close. Called with the contactor open, from the 1 Hz part only. */
-static bool clear_fault(const st_hal_t *h, st_report_t *r, uint8_t in, st_cmd_t k, const char **why) {
-    bool core = false;
-#if CONFIG_BMS_CORE_BENCH
-    core = s_core.state == PC_FAULT;
-    if (core && s_core.fault == E_X2) { *why = wc_ref_name(WC_R_X2); return false; }
-#endif
-    if (!r->latched && !core) { *why = "no fault is latched"; return false; }
-    if (s_ota_busy) { *why = "a firmware update is running"; return false; }
-    const st_req_t q = st_selftest_allowed(in, k); if (q != ST_REQ_OK) { *why = st_req_name(q); return false; }   /* the self-test must be able to run next */
-#if CONFIG_BMS_CORE_BENCH
-    if (core && s_core.fault == E_BQ) { st_sample_t s; memset(&s, 0, sizeof s); const bool ok = h->sample(h->ctx, &s); if (!wc_requal(ok, s.cell_mv)) { *why = wc_ref_name(WC_R_CELLS); return false; } }
-#endif
-    bq_latch_clear();
-    if (!st_clear_checked(h, r, true)) { *why = r->fault == E_X2 ? "E_X2 clears only by a power cycle" : "a cell is below 3.00 V, or there is no sample"; return false; }
-#if CONFIG_BMS_CORE_BENCH
-    pc_clear(&s_core);                                                      /* false only when the core has no fault: E_X2 was refused above */
-#endif
-    *why = "fault cleared, self-test running"; return true;
-}
-
 #if CONFIG_BMS_BRINGUP
 void bringup_main(void);
 #endif
@@ -268,6 +252,10 @@ void app_main(void) {
     pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); pc_hist_init(&s_hist); pc_soc_init(&s_soc); ledger_nvs_load(&s_led); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA; s_hx = xSemaphoreCreateMutex();                          /* P3 charged LOAD+: not a weld (core guard 6) */
 #endif
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
+    s_ctl.h = &h; s_ctl.r = &r;
+#if CONFIG_BMS_CORE_BENCH
+    s_ctl.core = &s_core; s_ctl.wc = &s_wc;
+#endif
     int64_t t0 = esp_timer_get_time();                                         /* last precharge or contactor command: the E_WELD grace counts from here */
     int64_t t_retry = t0; uint32_t show_until = 0;
     st_btn_t btn; st_btn_init(&btn, hal_button(), now_ms()); st_off_t off = {0};                   /* the press that woke the BQ is still down: ignored until released */
@@ -279,29 +267,19 @@ void app_main(void) {
       if (run && esp_ota_get_state_partition(run, &os) == ESP_OK && os == ESP_OTA_IMG_PENDING_VERIFY) { s_ota_pending = true; printf("ota: new image, verifying (self-test, Wi-Fi)\n"); } }                                                               /* after the boot test: radio current stays out of the test, and nothing can request a test before the first one ends */
     for (;;) {
         bool early = false; st_btn_ev_t ev = BTN_NONE;
-#if CONFIG_BMS_CORE_BENCH
-        bool wclr = false; uint32_t wclr_t = 0, wclr_epoch = 0;             /* a website clear taken in this pass */
-#endif
         for (int i = 0; i < 100 && !early; i++) {                              /* 10 ms button poll; 100 ms BQ ping and ALERT poll between the 1 Hz checks; reads are CRC checked */
             hal_wdt_feed(); vTaskDelay(pdMS_TO_TICKS(10) ? pdMS_TO_TICKS(10) : 1);
-            st_btn_ev_t e = st_btn_step(&btn, hal_button(), now_ms()); if (e == BTN_OFF) st_off_arm(&off, now_ms());   /* review M1: arm at once, before core_tick can take a close */
+            const bool down = hal_button(); st_btn_ev_t e = st_btn_step(&btn, down, now_ms()); if (e == BTN_OFF) st_off_arm(&off, now_ms());   /* review M1: arm at once, before core_tick can take a close */
             if (e != BTN_NONE && ev != BTN_OFF) ev = e;                       /* an off is never overwritten by a later press in the same second */
 #if CONFIG_BMS_CORE_BENCH
             if (e != BTN_NONE) { s_btn_any = true; s_idle_fire = false; }      /* any press restarts the idle timer and cancels a not-yet-armed auto-off (review 3) */
             bool idle_off = false;
             if (s_idle_fire && !off.pending && !s_ota_pending && !s_ota_busy) { s_idle_fire = false; { idle_off = true; st_off_arm(&off, now_ms()); printf("auto-off: idle time reached, switching the pack off (FW-2 B order)\n"); } }
-            web_view(&h, &r, off.pending, e != BTN_NONE);
-            const wc_cmd_t wc = web_tick();                                    /* a close, open or clear from the website, taken now or never (spec/web-control.md) */
-            if (wc != WC_NONE) { s_btn_any = true; s_idle_fire = false; }      /* counts as use, like a press */
-            const wc_req_t rq = wc_requests(wc, e, idle_off, s_core.state, off.pending, s_ota_pending, s_ota_busy);   /* no close while an off is pending (FW-2 B) */
-            const char *const src = wc == WC_CLOSE || wc == WC_OPEN ? "web" : idle_off ? "auto-off" : "button";
-            core_tick(&h, &r, rq.close, rq.off);
-            const bool closing = rq.close && core_active();
-            if (closing) note("close", src);
-            if (rq.off) note("open", src);
-            if (wc == WC_CLOSE) web_result(closing, closing ? "closing: precharge started" : s_core.why);   /* s_core.why: the guard's own reason */
-            if (wc == WC_OPEN) web_result(rq.off, rq.off ? "opening" : wc_ref_name(WC_R_NOT_CLOSED));
-            if (wc == WC_CLEAR) { wclr = true; wclr_t = now_ms(); wclr_epoch = s_wv.epoch; early = true; }   /* runs in this pass, below */
+            const ctl_in_t ci = ctl_in(e, down || btn.stable, idle_off, off.pending);
+            const ctl_out_t co = ctl_tick(&s_ctl, &ci, &CTL_IO);               /* the button and the website into one core tick (core/pc_ctl.c, host-tested) */
+            if (co.closing) note("close", co.src);
+            if (co.off) note("open", co.src);
+            if (co.web == WC_CLEAR) early = true;                              /* runs in this pass, below */
 #endif
             if (i % 10 == 9) { uint16_t a = 0, v_ = 0; h.otp_expect(h.ctx, 0, &a); if (st_link(&h, &r, h.otp_read(h.ctx, a, &v_)) != E_NONE || hal_bq_alert()) early = true; }
         }
@@ -384,29 +362,20 @@ void app_main(void) {
 #endif
         bool rerun = req && !r.latched;                                       /* /selftest never clears a latch or re-runs over one (spec §7; fixes review M2) */
         if (req && r.latched) printf("/selftest refused: fault %s latched, clear it first\n", st_code_name(r.fault));
-        if (ev == BTN_LONG) {                                                  /* spec 1.5: a latched fault needs a long press; E_BQ only once every cell is >= 3.00 V. The log keeps it */
-            const char *why = ""; const bool ok = clear_fault(&h, &r, in, k, &why); if (ok) rerun = true;
-            printf("button: clear%s: %s\n", ok ? "" : " refused", why);
-        }
+        const ctl_in_t cl = ctl_in(ev, hal_button() || btn.stable, false, off.pending);   /* spec 1.5: a latched fault needs a long press or the website's two steps; E_BQ only once every cell is >= 3.00 V. The log keeps it */
+        const bool cleared = ctl_clears(&s_ctl, &cl, ev == BTN_LONG, in, k, &CTL_IO);   /* true: the job is already claimed, so the self-test below can't be skipped */
 #if CONFIG_BMS_CORE_BENCH
-        if (wclr) {                                                            /* website clear: everything is checked again here, and a press in this pass wins */
-            web_view(&h, &r, off.pending, ev != BTN_NONE);
-            const wc_ref_t w = wc_still(&s_wv, wclr_epoch, WC_CLEAR, wclr_t, now_ms()); const char *why = wc_ref_name(w);
-            const bool ok = w == WC_OK && clear_fault(&h, &r, in, k, &why); if (ok) rerun = true;
-            web_result_now(ok, why); printf("web: clear%s: %s\n", ok ? "" : " refused", why);
-        }
         if (s_note_n && (!core_active() || s_core.state == PC_CLOSED)) { for (int i = 0; i < s_note_n; i++) printf("contactor: %s requested (%s) at %lu ms\n", s_note[i].what, s_note[i].src, (unsigned long)s_note[i].t_ms); s_note_n = 0; }
 #endif
         bool ran = false;
-        if (rerun) {                                                           /* /selftest or a cleared fault: only with the contactor open, checked again here */
-            st_req_t q = st_selftest_allowed(in, k);
-            if (q == ST_REQ_OK && !job_claim()) printf("selftest refused: firmware update running\n");
-            else if (q == ST_REQ_OK) { hal_bq_balance(0); boot_test(&h, &r, &logged);   /* no bleed during the test's cell checks (balancing review m5) */ job_release(); ran = true; t0 = t_retry = esp_timer_get_time();
+        if (!cleared && rerun) {                                               /* /selftest: only with the contactor open, checked again here */
+            const st_req_t q = st_selftest_allowed(in, k); rerun = q == ST_REQ_OK && job_claim();
+            if (!rerun) printf("selftest refused: %s\n", q == ST_REQ_OK ? "firmware update running" : st_req_name(q));
+        }
+        if (cleared || rerun) { hal_bq_balance(0); boot_test(&h, &r, &logged);   /* no bleed during the test's cell checks (balancing review m5) */ job_release(); ran = true; t0 = t_retry = esp_timer_get_time();   /* P3 charges LOAD+: the E_WELD grace restarts */
 #if CONFIG_BMS_CORE_BENCH
-                pc_bus_charged(&s_core, now_ms());
+            pc_bus_charged(&s_core, now_ms());
 #endif
-            }   /* P3 charges LOAD+: the E_WELD grace restarts */
-            else printf("selftest refused: %s\n", st_req_name(q));
         }
 #if CONFIG_BMS_CORE_BENCH
         const bool busy = core_active();                                       /* the off press already went to the core (core_tick): it is opening */

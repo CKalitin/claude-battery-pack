@@ -18,9 +18,11 @@ Mail watches: `WAITING.md`, sponsorship mail included.
 
 ## Cables (rev AG, details in `lanes/pcb/cables/README.md`)
 - **Lengths VOID:** C06, C09, C13, C14, C16 (inverter sockets were drawn in the wrong place). `--quote` is refused until `VOID` in `make_sheets.py` is empty.
-- **Fine for quoting:** C02, C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
+- **C02 LOAD+ also changes:** the 2151 fuses were swapped, stud 26 mm away. Add C02 to `VOID`.
+- **Fine for quoting:** C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
 - **C13, C14 blocked** (routes not proven): two 10 AWG wires per pole, a ring each. C13: two PN10-56R-D on the 2151. C14: one at node B, one PN10-8R-L on its own M4 screw in the negative busbar. Measure the first rings and try the screw before cutting.
-- **Don't cut yet:** C10 to C12; buy list on hold (wire feet are estimates).
+- **Don't cut yet:** C10 to C12. Buy list goes in main-battery's MB-28 cart.
+- **Next rev also:** C17 front-body lead 110 to 120; vendor keeps C09's fan.
 - **Never write distributor stock counts here** (DigiKey API terms, public repo); prices are fine.
 - **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
 

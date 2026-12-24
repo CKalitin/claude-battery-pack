@@ -1,10 +1,13 @@
-# Home-build harness buy list (on hold): about CAD 240 of parts, plus about CAD 180 of tools
+# Home-build harness buy list: about CAD 270 of parts, plus about CAD 180 of tools
 
 24 Dec 2026, from cable sheets rev AG. It covers every cable you build yourself: C03, C10 to C15 and C17, and the outlet joints at the end of the vendor's C16. C05, the relay coil cable, is not here: the vendor makes it, because it has a Mini-Fit plug. Its thin sense wire comes with a bare end that you crimp into C10's push-on. Prices are DigiKey Canada, before tax and shipping. Counts include spares for trial crimps and pull tests.
 
-## On hold (24 Dec): don't order from this list yet
+## Don't order from this list: main-battery is putting it in one DigiKey cart (24 Dec)
 
-- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M4 screw in the negative busbar, with a smaller ring (line 20); the screw and washer are on the pack's main parts list. The quantities below now cover two wires per pole, with the same spares as before. Still open: the wire on lines 18 and 19, which is an estimate until the new cable lengths are in.
+- **One cart for everything,** on [MB-28](https://projects.ckalitin.com/i/MB-28). The tools below are not part of these 20 lines.
+- **The wire on lines 18 and 19 has margin,** so it can be bought before the final lengths. Nothing gets cut until those are in.
+
+- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M4 screw in the negative busbar, with a smaller ring (line 20); the screw and washer are on the pack's main parts list. The quantities below now cover two wires per pole, with the same spares as before. Still open: the cable lengths.
 - **Don't cut C10, C11 or C12 yet either.** Their lengths wait for the next CAD run.
 
 ## What changed since the 18 December list
@@ -32,13 +35,13 @@
 | 12 | [Qualtek Q5-3X-1/4-01-QB48IN-25 heat shrink, 4 ft (inlet joints)](https://www.digikey.ca/en/products/detail/qualtek/Q5-3X-1-4-01-QB48IN-25/754972) | C15, C17 | 1 | 6.11 | 6.11 |
 | 13 | [Qualtek Q5-3X-3/8-01-QB48IN-25 heat shrink, 4 ft (C13 plug jacket, 10 AWG ring barrels)](https://www.digikey.ca/en/products/detail/qualtek/Q5-3X-3-8-01-QB48IN-25/754974) | C11 to C15 | 1 | 6.72 | 6.72 |
 | 14 | [Qualtek Q2-F3X-1/4-01-QB48IN-25 heat shrink, 4 ft (outlet L and N joints)](https://www.digikey.ca/en/products/result?keywords=Q2-F3X-1%2F4-01-QB48IN-25) | C16 ends | 1 | 3.92 | 3.92 |
-| 15 | [22 AWG green/yellow, CNC Tech 11047-22 (replaces the Alpha wire on the sheet)](https://www.digikey.ca/en/products/detail/cnc-tech/11047-22-1-0500-011-1-TS/) | C03 | 1 ft | 1.29 | 1.29 |
+| 15 | [22 AWG green/yellow, CNC Tech 11047-22 (replaces the Alpha wire on the sheet)](https://www.digikey.ca/en/products/detail/cnc-tech/11047-22-1-0500-011-1-TS/) | C03, and the thin wire for C10's trial crimps | 3 ft | 1.29 | 3.87 |
 | 16 | [18 AWG black and white, CNC Tech 1015-18](https://www.digikey.ca/en/products/detail/cnc-tech/1015-18-1-2000-001-1-TS/17799167) | C15 | 2 ft each | 1.22 | 4.88 |
 | 17 | [18 AWG green/yellow silicone, CNC Tech 3135-18](https://www.digikey.ca/en/products/detail/cnc-tech/3135-18-1-0500-011-1-TS/) | C15, C17 | 6 ft | 2.26 | 13.56 |
-| 18 | [10 AWG FEP, CNC Tech 1332-10, red -004](https://www.digikey.ca/en/products/result?keywords=1332-10-1-0100-004-1-TS) | C10, C11, C13 | 5 ft ⚠️ | 6.46 | 32.30 |
-| 19 | [10 AWG FEP, CNC Tech 1332-10, black -001](https://www.digikey.ca/en/products/detail/cnc-tech/1332-10-1-0100-001-1-TS/22492528) | C12, C14 | 3 ft ⚠️ | 6.46 | 19.38 |
+| 18 | [10 AWG FEP, CNC Tech 1332-10, red -004](https://www.digikey.ca/en/products/result?keywords=1332-10-1-0100-004-1-TS) | C10, C11, C13 | 7 ft | 6.46 | 45.22 |
+| 19 | [10 AWG FEP, CNC Tech 1332-10, black -001](https://www.digikey.ca/en/products/detail/cnc-tech/1332-10-1-0100-001-1-TS/22492528) | C12, C14 | 5 ft | 6.46 | 32.30 |
 | 20 | [Panduit PN10-8R-L ring, M4, 12-10 AWG (yellow)](https://www.digikey.ca/en/products/result?keywords=PN10-8R-L) | C14, second wire | 3 | 2.89 | 8.67 |
-| | **Parts total** | | | | **about 240** |
+| | **Parts total** | | | | **about 270** |
 
 - Each part name links to its DigiKey page (lines 14 and 18: a search for the exact part number).
 - Lines 4, 6 and 14 were priced on 20 December and were in stock. Line 20 was priced on 24 December. The other prices and stock are from 18 December.
@@ -58,6 +61,13 @@ You already have the red, blue and yellow insulated-terminal crimper. It fits li
 | Crimper for bare rings, 22-18 AWG | line 2 | Panduit CT-200, DigiKey (listed by Panduit for 22-18 AWG bare rings) | 125.37 |
 | | | **Tools total** | **about 180** |
 | Optional: 500 V insulation tester | the mains test | UNI-T UT501A, Duncan Instruments (⚠️ price from a search snippet) | 179 |
+
+**Check you have these** (⚠️ not in any cart, and I have no record either way):
+
+- soldering iron and solder, for the inlet and outlet joints
+- heat gun, for the heat shrink and C04's two solder sleeves
+- wire stripper that takes 10 AWG
+- labels for the cables
 
 ## Check before building
 

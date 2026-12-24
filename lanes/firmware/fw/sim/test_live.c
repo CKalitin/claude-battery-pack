@@ -22,5 +22,6 @@ int main(void) {
       w.now_ms = 16u * 60000u; w.load_mv = 9000; pc_live_json(&q, &w, &y, b, sizeof b); puts(b);      /* decayed: none */
       w.load_mv = 14400; pc_live_json(&q, &w, &y, b, sizeof b); puts(b); }   /* a source above B+: warns */
     char small[40]; size_t need = pc_live_json(&p, &in, &x, small, sizeof small); printf("TRUNC %zu %zu\n", need, strlen(small));
+    { pc_t q; pc_init(&q); q.state = PC_FAULT; q.fault = E_OC; q.why = "over current"; pc_live_extra_t y = {.st_latched = true, .st_fault = E_BOOT}; pc_live_json(&q, &in, &y, b, sizeof b); puts(b); }   /* both latches */
     return 0;
 }

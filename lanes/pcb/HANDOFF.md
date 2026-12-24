@@ -7,6 +7,7 @@
 - **LED board:** NX-asm12, first sample approved on the EQ page 24 Dec. **Flex:** NX-board14, released, in production since 23 Dec. Both est. 28 Dec; follow on PCB-22.
 - **Cables:** agent `harness` owns them since 24 Dec: `cables/`, `reports/home-build-buy-list.md`, PCB-30, cable and sponsorship mail. Don't edit those files.
 - **Hand-solder parts:** `sourcing/hand-fit-digikey.md`, for main-battery's DigiKey order (MB-28). DMN61D8L-7 is nearly sold out; SZNUD3124LT1G goes in Q1101/Q1102 only (reviewed 24 Dec, `bms/design/parts/inverter-remote.md`); never in Q1001/Q1002.
+- **Flex is bare:** Chris also solders its 5 NTCs (NCU18XH103F6SRB). Missed in the first MB-28 cart; sent to main-battery 24 Dec (last section of the same file).
 - **LED board J1 and F1** aren't assembled by NextPCB: Chris solders them (PCB-37).
 - **PCB-36 closed:** stub antenna PRO-EX-348. It is on the lid at (56, −47) (MB-53, spec/interface.md section 3; same antenna and cable). Wi-Fi check with the lid closed is step 24 of `bms/design/bringup.md`.
 

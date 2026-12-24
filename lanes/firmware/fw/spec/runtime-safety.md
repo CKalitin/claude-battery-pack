@@ -166,7 +166,7 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 - **Implemented in the core 2026-12-03** (`charge()` in core/pack_core.c, sim-tested): start rules, O1, O2 (no latch; open + E_CHG latched if the max cell still rises 5 s after a BQ COV stop), C2 (charge-only latch: relay off, contactor stays closed), full + 13.3 V restart, 45/40 °C board pause, dead charger with a 10 min hold, relay readback after the BQ check. The relay opens first on C1/U1 (R1b).
 
 ## 7. Clearing a latched fault
-- A long press (or a local USB command), or a confirmed request from the website (Q-3 decided by Chris 2026-12-24, decisions.md D8; web-control.md, ⚠️ review due). Both use one path, `clear_fault()` in main.c.
+- A long press (or a local USB command), or a confirmed request from the website (Q-3 decided by Chris 2026-12-24, decisions.md D8; web-control.md, ⚠️ review due). Both use one path, `ctl_clears()` in core/pc_ctl.c.
 - Never E_X2 (§8b). Refused unless every output is commanded off and reads back off, because the self-test has to run next.
 - E_BQ (UV): min cell ≥ 3.00 V.
 - After any clear: a full boot self-test before READY.
@@ -189,7 +189,7 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 - G0b has one sim case and no host mutant; the ESP-side code (ALERT ISR, alarm read/clear, mask writes, SHUTDOWN retry) is compile-only. Covered by bench rows, not by tests ⚠️.
 
 ## 8b. From the fixes re-review (2026-12-03)
-- E_X2 overrides any earlier latch (the only code that asks for SHUTDOWN), and never clears while the ESP32 runs: only a power cycle. `/selftest` over HTTP is refused while anything is latched (§7: never HTTP alone). [fw fixes review M1, M2; host-tested, 2 mutants killed]
+- E_X2 overrides any earlier latch (the only code that asks for SHUTDOWN), and never clears while the ESP32 runs: only a power cycle. `/selftest` over HTTP is refused while anything is latched. A latched fault clears only through a long press or the website's two-step clear (§7, decisions.md D8), never through a single HTTP request. [fw fixes review M1, M2; host-tested, 2 mutants killed]
 - Safety Status A/B/C is read **every loop**, not only on ALERT: the BQ latches Alarm Status on a rising edge, so a standing CHG-side bit (UTC all winter, OTC, COV) hides the edge of a DSG fault in the same group (UTD, OTD, CUV) [fw fixes review M3].
 - Accepted ⚠️: repeated re-closes each inside 60 s never let the LOAD+ weld check run (it needs 60 s open); the current-while-open check S1 still does. Each SHUTDOWN retry blocks the loop for about 1.2 s while E_X2 stands (nothing else matters then).
 
