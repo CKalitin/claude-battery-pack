@@ -327,7 +327,8 @@ Any box outside its limit: stop, and put it right before any bar touches a stud.
 **Why:** the three bars join the four pairs in series. The two A bars each make a half of 6.4 V, and the halves have nothing to do with each other. Bar B joins them, and only then does the pack have its 12.9 V. So everything can be measured before the bar that matters.
 
 **Have ready**
-- The 2 bars with **one corner cut off** ("bar A") and the 1 bar with **four square corners** ("bar B"), tapped and clean (from section 9)
+- [X14] ×2 Series bar A, **one corner cut off**, tapped and clean (from section 9)
+- [X15] ×1 Series bar B, **four square corners**, tapped and clean (from section 9)
 - [J11] ×12 Flat washer M6 (Bolt Depot 4516)
 - [M1] ×12 Split washer M6 (Bolt Depot 4813)
 - 12 of the 16 M6 nuts that came with the cells

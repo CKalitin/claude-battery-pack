@@ -108,8 +108,8 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | X11 | Bay plate, G10, 3.2 mm | g10_bay | 1 | 9.14 (×1) |
 | X12 | Mylar film over the cell tops | mylar_cap | 1 | 10.5 (×1) |
 | X13 | Mylar sheet between cells | mylar_spacers | 13 | 10.3 (×9) |
-| X14 | Series bar A, one corner cut | bus_A | 2 | not used |
-| X15 | Series bar B, four square corners | bus_B | 1 | not used |
+| X14 | Series bar A, one corner cut | bus_A | 2 | 10.9 (×2) |
+| X15 | Series bar B, four square corners | bus_B | 1 | 10.9 (×1) |
 | X16 | Pack bar + | bus_pack_pos | 1 | 10.6 (×1) |
 | X17 | Pack bar - | bus_pack_neg | 1 | 10.6 (×1) |
 | X18 | + rail | bus_mod_pos | 1 | 9.14 (×1) |

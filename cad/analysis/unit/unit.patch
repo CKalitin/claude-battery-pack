@@ -1,0 +1,120 @@
+diff --git a/cad/bay17.py b/cad/bay17.py
+index 8555b26e..39bcc3e1 100644
+--- a/cad/bay17.py
++++ b/cad/bay17.py
+@@ -38,10 +38,10 @@ T1, T2 = (CT[0] + A45, CT[1] + A45), (CT[0] - A45, CT[1] - A45)      # A1 (+, li
+ X5191, Y5191 = 123.0, -2.0                        # 5191 M10 hole on the pack+ flange, block along +y
+ ST_MAIN = (X5191, Y5191 + 34.4)
+ ZF = Z_P1 + 11.0 + 16.3                           # MRBF top face (strap / lugs sit here)
+-FOOT = (143.0, -10.0)                             # strap foot M6 on the in-bar
++FOOT = (146.5, -10.0)                             # strap foot M6 on the in-bar
+ BAY_SO = t.BAY_SO_XY
+ 
+-IB_X0, IB_X1 = 135.5, 154.2                                   # in-bar beside the pack+ flange (x)
++IB_X0, IB_X1 = 140.0, 155.5                                   # in-bar beside the pack+ flange (x)
+ PP_X0, PP_X1, PP_YE = 108.0, 132.0, -21.0                   # bend at the strip edge: stud and tap holes 11 / 10.6 mm from it (pass 11 M2)                    # pack+ step (MB-17): x span, bend edge y
+ PP_FX0, PP_FX1 = 108.0, 132.0
+ PP_REL = 3.2                                                  # bend relief slot width (= t)
+@@ -93,19 +93,19 @@ def bay_copper():
+     k = u(5.0)
+     # 24 Dec (one-way review): the edge beside the pack+ flange stands IB_X0 - PP_X1 = 3.5 off it (was 1.3): the pack+ bar slides about 2.8 in its cell slots,
+     # and touching would bypass the 250 A fuse. Same 18.7 width, moved toward the front. The ear (y -50) hits the contactor's barrier if the bar goes in flipped.
+-    ib = Pos(0, 0, Z_P0) * extrude(Polygon((IB_X0, 6.0), (IB_X0, -25.0), (126.0, -30.0), (126.0, k - 126.0), (k + 46.0, -46.0), (138.0, -46.0), (138.0, -50.0), (IB_X1, -50.0), (IB_X1, 6.0), align=None), CU)
++    ib = Pos(0, 0, Z_P0) * extrude(Polygon((IB_X0, 6.0), (IB_X0, -26.0), (126.0, -30.0), (126.0, k - 126.0), (k + 46.0, -46.0), (138.0, -46.0), (138.0, -50.0), (IB_X1, -50.0), (IB_X1, 6.0), align=None), CU)
+     for (x, y), r in ((T1, 4.3), (FOOT, 3.3)):
+         ib -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
+     p["bus_mod_in"] = ib
+     z1 = ZF + CU
+-    st = box(114.0, 151.5, 24.0, 41.0, ZF, z1) + box(136.5, 151.5, 2.7, 41.0, ZF, z1)   # 15 wide: 18.5 hit the GV14 on the service lift-out (audit copper M5 open: bench temperature test at 175 A)
+-    st += box(136.5, 151.5, 2.7, 2.7 + CU, Z_P1, z1) + box(136.5, 151.5, -16.8, 2.7 + CU, Z_P1, Z_P1 + CU)
++    st = box(114.0, 155.0, 24.0, 41.0, ZF, z1) + box(140.0, 155.0, 2.7, 41.0, ZF, z1)   # 15 wide: 18.5 hit the GV14 on the service lift-out (audit copper M5 open: bench temperature test at 175 A)
++    st += box(140.0, 155.0, 2.7, 2.7 + CU, Z_P1, z1) + box(140.0, 155.0, -16.8, 2.7 + CU, Z_P1, Z_P1 + CU)
+     st -= cyl_z(*ST_MAIN, ZF - 1, z1 + 1, 4.3) + cyl_z(*FOOT, Z_P1 - 1, Z_P1 + CU + 1, 3.2)
+     p["strap_main"] = st
+     return p
+ 
+ def bay_plate():
+-    pl = box(-150.0, 152.0, -t.FY, -20.0, Z_PL, Z_P0) + box(136.0, 152.0, -20.0, 7.0, Z_PL, Z_P0)
++    pl = box(-150.0, 152.0, -t.FY, -20.0, Z_PL, Z_P0) + box(135.0, 155.5, -20.0, 7.0, Z_PL, Z_P0)
+     pl -= box(147.8, 153.0, -80.0, -66.5, Z_PL - 1, Z_P0 + 1)                      # LED board header (x 149.1, y -77.9..-68.2): the plate is lowered past it
+     pl -= box(-151.0, -111.0, -80.0, -46.0, Z_PL - 1, Z_P0 + 1)                      # pack- riser / flange / node A head; out to the edge since 24 Dec (final-mech M1): the 6 mm strip left there held nothing and had 0.02 mm to the body-A wall ring's sleeve
+     pl -= box(PP_X0 - 2.0, PP_X1 + 2.0, PP_YE - 1.5, -19.0, Z_PL - 1, Z_P0 + 1)        # notch for the rotated pack+ step (MB-17)
+@@ -121,6 +121,8 @@ def bay_plate():
+     for (x, y) in BAY_SO:
+         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, 2.2)
+     pl -= Pos(CT[0], CT[1], Z_PL - 1) * (Rot(0, 0, -45) * box(-17.0, 17.0, -4.0, 4.0, 0, G125 + 2))      # slot for the barrier between the studs
++    for (x, hw) in t.LIFT_NOTCH if t.ONE_UNIT else ():
++        pl -= box(x - hw, x + hw, -t.FY - 1, -t.FY + 3.0, Z_PL - 1, Z_P0 + 1)
+     return pl
+ 
+ def standoffs():
+diff --git a/cad/tower17.py b/cad/tower17.py
+index 394453fe..b83d4b53 100644
+--- a/cad/tower17.py
++++ b/cad/tower17.py
+@@ -709,7 +709,17 @@ HOLD_Y = 46.0
+ def so_ys(x):
+     """Deck-1 standoffs: front (-48, +55), rear the same end plate turned 180 deg (-55, +48). +55 at the front: the LED panel hole at y +46.7
+     broke into the T-slot at +48; +48 at the rear clears the relay (D46)."""
++    if ONE_UNIT:                                                   # deck 1 comes down with the bay, deck 2 and inverter on it: the strip-side screws move out from under the contactor and shunt
++        return (UNIT_Y, 55.0) if x > 0 else (-UNIT_Y, SO_Y)
+     return (-SO_Y, 55.0) if x > 0 else (-55.0, SO_Y)
++def rest_ys(x):
++    """ONE_UNIT: the old strip-side standoffs, kept as plain supports (no screw in deck 1 above them)."""
++    return ((-SO_Y,) if x > 0 else (-55.0,)) if ONE_UNIT else ()
++ONE_UNIT = os.environ.get("V17_UNIT", "0") == "1"                  # study, 24 Dec: "one power unit" lowered once; off = the released design
++UNIT_Y = 12.0                                                      # new deck-1 screw: front +12, rear -12 (same end plate, turned round)
++D2_NOTCH = (-141.8, 7.3)                                           # ONE_UNIT: deck-2 notch for that screw's driver: x to here, y from the corner to -12 + this
++LIFT_XY = [(-100.0, -71.0), (102.0, -71.0), (-145.0, 71.0), (-133.0, 71.0), (136.0, 71.0), (148.0, 71.0)]      # ONE_UNIT: Ø5 holes for four 2.5 mm lifting cords, pulled out afterwards
++LIFT_NOTCH = [(-100.0, 4.0), (102.0, 4.0)]                         # -y side: 3 mm deep edge notch in deck 1 and the bay plate, (x, half width): the shell's lips leave only 2.8 mm beside the deck
+ SO_Y = 48.0                    # v16: 55. Moved so the deck-1 screw at the rear +y end clears the relay (y >= 53)
+ 
+ def tslot(x, y, z_edge, inward, depth=7.0):
+@@ -732,7 +742,7 @@ def module_endplates():
+                 p -= cyl_x(x - 5, x + 5, y, z, ROD_D / 2 + 0.25)
+         for y in (-HOLD_Y, HOLD_Y):
+             c, n = tslot(x, y, Z_TRAY, +1); p -= c; nuts.append(n)
+-        for y in so_ys(x):
++        for y in so_ys(x) + rest_ys(x):
+             c, n = tslot(x, y, EP_TOP, -1, 2.5); p -= c; nuts.append(n)
+         for (yy, zz) in CB_SO_YZ:                                # M3 taps for the LED standoffs (S7). Used only on the FRONT end plate; the rear one
+             p -= cyl_x(x - EP_T / 2 - 1, x + EP_T / 2 + 1, yy if x > 0 else -yy, zz, 1.25)       # carries the same 4 taps unused: one part number for both (review-frontstack MINOR 2; SCS charges 4 taps x 2)
+@@ -888,7 +898,7 @@ def standoffs():
+     """Deck-1 standoffs, M4 hex 15 mm: 4 M-F (8 mm male through the rail into the end-plate T-nut: they clamp the rails) and
+     3 F-F on set screws in the rails' M4 taps."""
+     so, z0 = [], EP_TOP
+-    ends = [(x, y) for x in ep_x for y in so_ys(x)]
++    ends = [(x, y) for x in ep_x for y in so_ys(x) + rest_ys(x)]
+     for (x, y) in ends + MID_SO:
+         h = hexz(x, y, z0, Z_DECK1, 7.0) - cyl_z(x, y, z0 - 1 if (x, y) in MID_SO else Z_DECK1 - 9.0, Z_DECK1 + 1, 1.95)
+         so.append(h + cyl_z(x, y, z0 - 8.0, z0, 1.95) if (x, y) in ends else h)
+@@ -995,7 +1005,7 @@ def sense_flex():
+ 
+ # ======================= decks =======================
+ NEG_FX = -144.0                                                  # pack- flange rear edge (was -147.5): leaves a web in deck 1 for the rear standoff screw at y -55
+-NEG_CUT = (NEG_FX - 0.6, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
++NEG_CUT = (NEG_FX - (2.0 if ONE_UNIT else 0.6), -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
+ POS_CUT = (105.0, 135.5, -26.5, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
+ CHG_X0, CHG_X1 = -122.0, -122.0 + CHG[0]                          # MB-45 B (Chris 2026-12-18): slid 4 mm forward (was -126) so the real relay fits beside the charger's DC terminal
+ CHG_Y0, CHG_Y1 = FY - CHG[1], FY
+@@ -1051,6 +1061,10 @@ def deck1(edge=True):
+         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 1.7)
+     for (x, y) in BAY_SO_XY + D2_POST_XY:
+         t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.2)
++    for (x, y) in LIFT_XY if ONE_UNIT else ():
++        t -= cyl_z(x, y, Z_DECK1 - 1, Z_D1 + 1, 2.5)
++    for (x, hw) in LIFT_NOTCH if ONE_UNIT else ():
++        t -= box(x - hw, x + hw, -D1Y - 1, -D1Y + 3.0, Z_DECK1 - 1, Z_D1 + 1)
+     return t
+ 
+ TIE_X = (-47.0, -10.0)                                              # P1b / P3 / GND trunk on the wire shelf (cable ties, nibs up); -80 deleted 20 Dec: P1b and P3 no longer pass there
+@@ -1071,6 +1085,9 @@ def deck2_outline():
+ def deck2():
+     face = Polygon(*deck2_outline(), align=None)
+     t = Pos(0, 0, Z_DECK2) * extrude(face, G125)
++    if ONE_UNIT:
++        t -= box(D2_X0 - 1, D2_NOTCH[0], -30.0, -UNIT_Y + D2_NOTCH[1], Z_DECK2 - 1, Z_D2 + 1)            # out to the corner: no 2 mm finger left
++        t -= box(D2_X0 - 1, D2_X0 + 4.0, 41.0, 50.0, Z_DECK2 - 1, Z_D2 + 1)                              # +y rear screw: driver was 0.3 mm from the corner
+     for (x, y) in D2_POST_XY:
+         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 2.2)
+     for (x, y) in tie_holes():
