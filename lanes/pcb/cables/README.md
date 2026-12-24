@@ -64,6 +64,13 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 - In quotes now, fan included: NextPCB USD 110.19 of 484.86 (1 set), PCBWay 38.08 of 155.52 (18 Dec). Without it, by subtraction: 374.67 and 117.44.
 - ⚠️ TE's drawing for the CWT-9002 sleeve asks for wire rated 85 °C or more; the fan's leads are UL1007, 80 °C.
 - Conductor total in the sleeve stays inside 1250 to 3500 CMA: 22 AWG 640 + 26 AWG 254 + the GV14 lead, which is unconfirmed: 1914 if it is 20 AWG, 3477 if 16 AWG.
+- Update (main-battery 1855): both fan leads get a tail of wire rated 105 °C or more, and only the tail goes into the sleeve, so the tail's gauge counts instead of 26 AWG. If accepted, C09 becomes one vendor-made lead with fan, fuse, diodes and tails.
+
+| Tail | GV14 lead 20 AWG | 18 AWG | 16 AWG |
+|---|---|---|---|
+| 26 AWG (254 CMA) | 1914 | 2518 | 3477 |
+| 24 AWG (404) | 2064 | 2668 | 3627, over |
+| 22 AWG (640) | 2300 | 2904 | 3863, over |
 
 **For rev AI (24 Dec, main-battery 1805): the lid earth stud moves to (123, 39) and takes four single rings.** Panduit PN18-8R-C, one per lead, 18 AWG; the shared TE 35605 splice is gone, so no crimp is made over the live pack. ⚠️ Provisional until main-battery's full CAD check has run; the sheets are not changed yet.
 | On the stud, from the lid down | Ring angle, from +x toward +y | Other end | Route | Cut (rev AH) | Slack |
