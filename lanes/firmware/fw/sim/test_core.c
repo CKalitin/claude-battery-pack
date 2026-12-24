@@ -2,6 +2,7 @@
 #include "../selftest/st_cal.h"
 #include <stdio.h>
 #include <math.h>
+#include <string.h>
 #include "pack_sim.h"
 #include "../core/pack_core.h"
 #include "../selftest/st_boot_aux.h"
@@ -41,6 +42,35 @@ static pc_out_t rig_loop(rig_t *g, bool close, bool off) {
 }
 static void run(rig_t *g, int ms) { for (int t = 0; t < ms; t += 10) rig_loop(g, false, false); }
 static void press(rig_t *g) { rig_loop(g, true, false); }
+
+/* 50 A inverter fuse blown: LOAD+ (tapped after it) sees only the inverter's 4.7 mF, its draw and a leak. leak: ohm on that side; ph: offset against the 189 ms PACK scan */
+static void blown(rig_t *g, double leak, int ph) { rig_init(g); rig_boot(g); g->s.inv_fuse_open = 1; g->s.load_bleed_ohm = leak; g->s.load_v = 0; run(g, 400 + ph); }
+static int until_fault(rig_t *g, int max_ms) { int t = 0; for (; t < max_ms && g->p.state != PC_FAULT; t += 10) rig_loop(g, false, false); return t; }
+static bool stays_open(rig_t *g, int ms) { const int c = g->s.gv14_closes; bool ok = true; for (int t = 0; t < ms; t += 10) { rig_loop(g, false, false); ok &= !(g->s.out & (OUT_GV14_EN | OUT_Q901)) && !g->s.gv14_closed; } return ok && g->s.gv14_closes == c; }
+static void inverter_fuse(void) {
+    const double draw[] = {0.3, 3};
+    for (int a = 0; a < 2; a++) for (int fuse = 0; fuse < 2; fuse++) {   /* already drawing during precharge: refused, with the fuse blown or intact (R1d) */
+        rig_t g; blown(&g, 10e6, 0); g.s.inv_fuse_open = fuse; g.s.bus_idle_a = draw[a]; press(&g); until_fault(&g, 10000);
+        CHECK("inverter drawing 0.3 or 3 A during precharge: refused, contactor never driven", g.p.state == PC_FAULT && (g.p.fault == E_PRE_OPEN || g.p.fault == E_PRE) && g.gv14_hi_ms == 0); }
+    for (int a = 0; a < 2; a++) { int lo = 1 << 30, hi = 0;
+        for (int ph = 0; ph < 190; ph += 20) {
+            rig_t g; blown(&g, 10e6, ph); press(&g); run(&g, 3000); CHECK("fuse blown, no draw: the pack closes, nothing shows it", g.p.state == PC_CLOSED);
+            g.s.bus_idle_a = draw[a]; const int t = until_fault(&g, 10000); if (t < lo) lo = t; if (t > hi) hi = t;
+            CHECK("fuse blown, the inverter starts to draw: E_DROP (X1b) names the fuse and what to do", g.p.fault == E_DROP && strstr(g.p.why, "(X1b)") && strstr(g.p.why, "inverter fuse blown") && strstr(g.p.why, "unplug the DC load"));
+            if (ph || a) continue;   /* it never closes again by itself, not even once everything is in order: clear, then a new request */
+            CHECK("after X1b, fuse still blown: open for 11 min", stays_open(&g, 660000) && g.p.state == PC_FAULT);
+            g.s.inv_fuse_open = 0; g.s.bus_idle_a = 0; CHECK("fuse replaced, no draw: still open 1 min later", stays_open(&g, 60000) && g.p.state == PC_FAULT && g.p.fault == E_DROP);
+            press(&g); CHECK("a close request without a clear does nothing", stays_open(&g, 5000) && g.p.state == PC_FAULT);
+            CHECK("cleared", pc_clear(&g.p)); CHECK("after the clear: still open 1 min later", stays_open(&g, 60000) && g.p.state == PC_READY);
+            press(&g); run(&g, 3000); CHECK("only a new request closes", g.p.state == PC_CLOSED && g.s.gv14_closed); }
+        printf("   inverter fuse blown, %.1f A from after the close: opens %d to %d ms after the draw starts\n", draw[a], lo, hi);
+        CHECK("within 0.7 s", lo >= PC_GATE_WAIT_MS && hi <= 700); }
+    { rig_t g; blown(&g, 10e6, 0); press(&g); for (int t = 0; t < 5000 && g.p.state != PC_CLOSING; t += 10) rig_loop(&g, false, false); g.s.bus_idle_a = 0.3; until_fault(&g, 5000);
+      CHECK("fuse blown, the draw starts while closing: E_CLOSE names the fuse", g.p.fault == E_CLOSE && strstr(g.p.why, "inverter fuse blown") && strstr(g.p.why, "unplug the DC load")); }
+    /* no draw: only a leak pulls LOAD+ down. Staying closed is a known limit (runtime-safety.md X1b), not a pass or a failure of the pack */
+    { rig_t g; blown(&g, 100e3, 0); press(&g); run(&g, 3000); const int t = until_fault(&g, 120000); printf("   inverter fuse blown, no draw, 100 kohm (D2) leak: opens %.0f s later\n", t / 1000.0); CHECK("100 kohm: E_DROP in under a minute", g.p.fault == E_DROP && t < 60000); }
+    { rig_t g; blown(&g, 10e6, 0); press(&g); run(&g, 3000); const int t = until_fault(&g, 600000); printf("   inverter fuse blown, no draw, 10 Mohm leak: %s after %.0f s\n", pc_state_name(g.p.state), t / 1000.0); CHECK("10 Mohm: the known limit, still closed after 10 min", g.p.state == PC_CLOSED); }
+}
 
 int main(void) {
     /* 1. healthy close, every bus size */
@@ -106,7 +136,7 @@ int main(void) {
       pc_step(&g.p, &x); CHECK("current with everything open: E_WELD", g.p.state == PC_FAULT && g.p.fault == E_WELD); }
     /* 7. trips while closed */
     { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.q802 = FET_OPEN; run(&g, 100);
-      CHECK("DDSG side opens while closed: E_DROP (X1), GV14_EN low", g.p.state == PC_FAULT && g.p.fault == E_DROP && !(g.s.out & OUT_GV14_EN)); }
+      CHECK("DDSG side opens while closed: E_DROP (X1), GV14_EN low, and no word of the inverter fuse", g.p.state == PC_FAULT && g.p.fault == E_DROP && !(g.s.out & OUT_GV14_EN) && !strstr(g.p.why, "fuse")); }
     { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.gv14_coil_open = 1; g.s.load_a = 20; run(&g, 2000);   /* sim: an open bus only bleeds through 2 kΩ (the load isn't modelled on it), so LOAD+ falls slowly: worst case */
       CHECK("coil goes open while closed under load: E_DROP (X1b from LOAD+), GV14_EN low", g.p.state == PC_FAULT && g.p.fault == E_DROP && !(g.s.out & OUT_GV14_EN)); }
     { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.bq_silent = 1; run(&g, 30);
@@ -440,6 +470,7 @@ int main(void) {
       CHECK("0.5 mF, no bleed, full stack, real delay 0 ms (10 ms fully on): overshoots B+ - 2 V, fails SAFE (E_PRE_OPEN, GV14 never driven); bench 16d sets the delay", h.p.state == PC_FAULT && h.p.fault == E_PRE_OPEN && h.gv14_hi_ms == 0); }
     { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_cap_f = 0.0005; g.s.load_v = 0; run(&g, 400); press(&g); run(&g, 3000);
       CHECK("0.5 mF bus: one 5 ms pulse stays under B+ - 2 V, closes", g.p.state == PC_CLOSED); }
+    inverter_fuse();
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;
 }
