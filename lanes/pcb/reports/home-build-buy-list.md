@@ -30,7 +30,7 @@
 | 7 | [Anderson 1327 red housing](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/1327/10647415) | C13 | 3 | 1.17 | 3.51 |
 | 8 | [Anderson 1327G6 black housing](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/1327G6/10650567) | C14 | 3 | 1.17 | 3.51 |
 | 9 | [Anderson 261G2-LPBK 45 A contact](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/261G2-LPBK/10650325) | C13, C14 | 7 | 1.70 | 11.90 |
-| 10 | [Schurter 3-144-633 inlet (**buy at Newark, part 80AK6874**; DigiKey was out on 18 Dec, and this is its price)](https://www.digikey.ca/en/products/detail/schurter-inc/3-144-633/21665437) | C15, C17 | 1 | 4.11 | 4.11 |
+| 10 | [Schurter 3-144-633 inlet, **from Newark**, part 80AK6874 (DigiKey is out of stock)](https://canada.newark.com/schurter/3-144-633/conn-iec-c14-inlet-10a-250vac/dp/80AK6874) | C15, C17 | 1 | 3.71 | 3.71 |
 | 11 | [L-com ACPWRC-C13LR right-angle C13 (⚠️ check stock first)](https://www.digikey.ca/en/products/detail/l-com/ACPWRC-C13LR/24748204) | C15 | 1 | 53.92 | 53.92 |
 | 12 | [Qualtek Q5-3X-1/4-01-QB48IN-25 heat shrink, 4 ft (inlet joints)](https://www.digikey.ca/en/products/detail/qualtek/Q5-3X-1-4-01-QB48IN-25/754972) | C15, C17 | 1 | 6.11 | 6.11 |
 | 13 | [Qualtek Q5-3X-3/8-01-QB48IN-25 heat shrink, 4 ft (C13 plug jacket, 10 AWG ring barrels)](https://www.digikey.ca/en/products/detail/qualtek/Q5-3X-3-8-01-QB48IN-25/754974) | C11 to C15 | 1 | 6.72 | 6.72 |
@@ -43,7 +43,7 @@
 | 20 | [Panduit PN10-8R-L ring, M4, 12-10 AWG (yellow)](https://www.digikey.ca/en/products/result?keywords=PN10-8R-L) | C14, second wire | 3 | 2.89 | 8.67 |
 | | **Parts total** | | | | **about 270** |
 
-- Each part name links to its DigiKey page (lines 14 and 18: a search for the exact part number).
+- Each part name links to its shop page (lines 14 and 18: a search for the exact part number).
 - Lines 4, 6 and 14 were priced on 20 December and were in stock. Lines 2 and 20 were priced on 24 December. The other prices and stock are from 18 December.
 - Lines 15 to 17 replace the Alpha wire numbers on the sheets: same gauge, 600 V.
 - Cable ties and labels are not on this list.
