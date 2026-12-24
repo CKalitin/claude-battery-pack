@@ -6,7 +6,7 @@ General rules (Chris's global rules file, skills `mech-design`, `mech-review`, `
 Claude designs a complete ~1 kWh+ 12 V LiFePO4 battery pack (4S2P EVE LF105) end to end, for Christopher Kalitin. Current version **v17 option D**: everything above the cells fits within the cells' top-face footprint; MEAN WELL charger and inverter inside.
 
 ## Read first
-1. `lanes/main-battery/HANDOFF.md` and `STATUS.md` (or `lanes/pcb/` for the PCB agent).
+1. `lanes/main-battery/HANDOFF.md` and `STATUS.md` (or `lanes/pcb/` for the PCB agent, `lanes/harness/` for the harness agent).
 2. `README.md`, `decisions.md`, `docs/owner-requirements.md`.
 3. `versions/v17-option-d/README.md`: build order, open items, checks; `bom.md`, `scs_dxf/`.
 4. Subsystem write-ups in `docs/` (cells, tesla-shunt, converters, afe, enclosure, harnesses, power-train, structure, cooling, maker-rules, budget).
@@ -38,7 +38,7 @@ Every choice explored is written down, including the branches that lost (pattern
 - Labels only through `cad/labels.py add_labels`. Both read `cad/out_tower17/stl` (gitignored; rebuild with `run_tower17.py`). One heavy job at a time.
 
 ## Agents and files
-- `main-battery` owns everything except PCB work: CAD, docs, top-level files, `spec/interface.md` (the single source of shared numbers), `lanes/main-battery/`. `pcb` owns the boards, cable sheets (`lanes/pcb/`) and writes requests to `spec/requests/pcb-<name>.md`. Never edit the other agent's files; message it when your change affects its work.
+- `main-battery` owns everything except the boards and the cables: CAD, docs, top-level files, `spec/interface.md` (the single source of shared numbers), `lanes/main-battery/`. `harness` owns the cable sheets (`lanes/pcb/cables/`), the home-build buy list (`lanes/pcb/reports/home-build-buy-list.md`), cable quotes and orders, and `lanes/harness/`. `pcb` owns the boards and the rest of `lanes/pcb/`, and writes requests to `spec/requests/pcb-<name>.md`. Never edit another agent's files; message it when your change affects its work.
 - Commit messages start with your agent name. `git pull --no-rebase --no-edit` before pushing; stage specific files.
 - **This repo is public.** Private details (vendor mail, order numbers, addresses, names) go in `~/private-info/battery/`, never here. Prices may stay. Never rewrite the public history.
 - Environment: `pip install -r cad/requirements.txt` (venv `~/.venvs/cad`); renders need `xvfb-run`. On the small VM a rebuild next to a render gets OOM-killed: run one at a time.
