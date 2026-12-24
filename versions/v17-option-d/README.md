@@ -19,13 +19,13 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 80 mm fan centred on the rear pl
 
 **Past the footprint (listed by `clearance_v17.py`):** the front zone (LED board, spacers, diffuser, the LED lead and the PE lug), the rear-wall hardware (fan screws, chassis-reference lug) and the lid-mounted parts, the Wi-Fi antenna among them (MB-53). Since 24 Dec two cables also lean 3 to 5 mm into the free gap along the side walls: the charger's mains cable, which has to pass a deck-2 post on the wall side, and the charger's negative lead beside the shunt. The box is no bigger for them. No converter, copper bar or board is outside.
 
-## Checks (all PASS, 2026-12-01 run, tag `v17-layoutA-clean`; rods–LED 3.00 mm)
+## Checks (all PASS, full run of 24 Dec 2026, 03:43 Vancouver, on the model the orders are for)
 | Check | Script / output | Result |
 |---|---|---|
-| Interference, all pairs | `cad/run_tower17.py` | **0** unexplained; 7 ALLOW entries (wires are checked by signed distance to every part), all used, each justified in the script |
-| + to − bare copper | `cad/clearance_v17.py` → [clearance.txt](clearance.txt) | **10.9 mm** (the Ø15.9 SB175 washers; rule ≥ 10) |
-| Pack copper to chassis metal | same | **7.3 mm** ⚠️ (was relay coil tab 85 to the charger case, MB-45; the relay moved at MB-48: re-read clearance.txt for the current minimum; rule ≥ 7). Collectors to end-plate standoffs 7.6; shunt to wall 8.9 |
-| Pack copper to series bars | same | 12.0 mm |
+| Interference, all pairs | `cad/run_tower17.py` | **0** unexplained; 13 allowed contacts, each with its reason in the script (9 used) |
+| + to − bare copper | `cad/clearance_v17.py` → [clearance.txt](clearance.txt) | **10.8 mm** (rule ≥ 10) |
+| Pack copper to chassis metal | same | **7.6 mm** (rule ≥ 7) |
+| Pack copper to series bars | same | 11.6 mm |
 | Mains to LV wiring and pack copper | same | 6.4 mm (rule used ≥ 6) |
 | Under the lid | same | highest internal part: see clearance.txt (under 1 mm) (inside z 337.7) |
 | Fuse lift-out prisms (wiring, structure) | same | clear |
