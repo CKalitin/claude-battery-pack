@@ -105,4 +105,4 @@ Two FETs in series: I_DSS ≤ 0.5 µA at 12 V each (25 °C) → ≈ 0.1 µA typ,
 - ⚠️ A cold coil (70 Ω) is just under the 80 Ω condition of the 200 mJ rating; margin ≈ 20×.
 - AC_SENSE shares J6; it reads the battery while the relay is closed ([ad-dividers.md](ad-dividers.md)).
 - Relay coil tab size and harness: docs/harnesses.md (main-battery).
-- Qty of DMN61D8L-7: 2 per board here, and no substitute is approved for them. The inverter relay's two are fitted with SZNUD3124LT1G since 24 Dec 2026 ([inverter-remote.md](inverter-remote.md)).
+- Qty of DMN61D8L-7: 2 per board here, and no substitute is approved for them. Looked for one at DigiKey on 24 Dec 2026: ZXMS6004FFTA and ZXMS6004FFQTA (SOT-23F) not in stock, DMN61D8LVT in another package. If DMN61D8L-7 sells out, try other distributors for the same part first, then the plain N-FET with diode and zener of §3 (more parts, needs its own review). The inverter relay's two are fitted with SZNUD3124LT1G since 24 Dec 2026 ([inverter-remote.md](inverter-remote.md)).
