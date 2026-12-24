@@ -24,7 +24,6 @@ Mail watches: `WAITING.md`.
 - **Pin and mis-plug check done (24 Dec, ops 1619):** `lanes/pcb/cables/pin-check-AH.md`, no sheet error; worst mistake is C02's rings. C01 joins the shunt by signal, not by number.
 - **Rev AI also changes C02's red wire and ring** to 200 °C FEP and a bare TE 34114 (main-battery 1772; `cables/README.md`). Rev AH's red wire is only 105 °C: don't order it.
 
-**C09 on hold** (main-battery 1836): no quote or order as drawn; see `cables/README.md`.
 **To do:** charger output block position count for `chk_positions`.
 
 ## Limits
