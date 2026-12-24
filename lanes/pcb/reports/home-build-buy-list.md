@@ -1,10 +1,10 @@
-# Home-build harness buy list: about CAD 212 of parts, plus about CAD 180 of tools
+# Home-build harness buy list (on hold): about CAD 239 of parts, plus about CAD 180 of tools
 
-22 Dec 2026, from cable sheets rev AA. It covers every cable you build yourself: C03, C10 to C15 and C17, and the outlet joints at the end of the vendor's C16. C05, the relay coil cable, is not here: the vendor makes it, because it has a Mini-Fit plug. Its thin sense wire comes with a bare end that you crimp into C10's push-on. Prices are DigiKey Canada, before tax and shipping. Counts include spares for trial crimps and pull tests.
+24 Dec 2026, from cable sheets rev AE. It covers every cable you build yourself: C03, C10 to C15 and C17, and the outlet joints at the end of the vendor's C16. C05, the relay coil cable, is not here: the vendor makes it, because it has a Mini-Fit plug. Its thin sense wire comes with a bare end that you crimp into C10's push-on. Prices are DigiKey Canada, before tax and shipping. Counts include spares for trial crimps and pull tests.
 
 ## On hold (24 Dec): don't order from this list yet
 
-- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M5 bolt, so it needs a different ring: one Panduit PMV6-5R-L proposed, main-battery to confirm. The M5 × 16 bolt, washer and nut aren't on any list yet. PN10-56R-D (line 4) then needs 5, not 6. Lines 7, 8, 9, 18 and 19 use more too. The quantities below aren't updated yet.
+- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M5 bolt, so it needs a different ring: one Panduit PMV6-5R-L proposed, main-battery to confirm. The M5 × 16 bolt, washer and nut aren't on any list yet. The quantities below now cover two wires per pole, with the same spares as before. Still open: main-battery's yes on the M5 ring (line 20), and the wire on lines 18 and 19, which is an estimate until the new cable lengths are in.
 - **Don't cut C10, C11 or C12 yet either.** Their lengths wait for the next CAD run.
 
 ## What changed since the 18 December list
@@ -21,23 +21,24 @@
 | 1 | [Panduit PN18-6R-C ring, M3, 22-18 AWG (red)](https://www.digikey.ca/en/products/detail/panduit-corp/PN18-6R-C/317909) | C03, C17 | 11 | 2.13 | 23.38 |
 | 2 | [Panduit P18-8R-C bare ring, M4](https://www.digikey.ca/en/products/detail/panduit-corp/P18-8R-C/450198) | C17 | 4 | 1.02 | 4.08 |
 | 3 | [TE 35605 ring, M4, 12-10 AWG (yellow): the earth splice](https://www.digikey.ca/en/products/detail/te-connectivity-amp-connectors/35605/293063) | C15, C17 | 4 | 2.48 | 9.92 |
-| 4 | [Panduit PN10-56R-D ring, M8, 12-10 AWG (yellow)](https://www.digikey.ca/en/products/detail/panduit-corp/PN10-56R-D/451638) | C11 to C14 | 8 | 1.40 | 11.20 |
+| 4 | [Panduit PN10-56R-D ring, M8, 12-10 AWG (yellow)](https://www.digikey.ca/en/products/detail/panduit-corp/PN10-56R-D/451638) | C11 to C14 | 9 | 1.40 | 12.60 |
 | 5 | [Panduit FSD82-12-C ferrule, 10 AWG](https://www.digikey.ca/en/products/detail/panduit-corp/FSD82-12-C/448673) | C10, C12 | 5 | 1.05 | 5.25 |
 | 6 | [Panduit DNF10-250FIB-D push-on, 12-10 AWG (relay pins 30 and 87)](https://www.digikey.ca/en/products/detail/panduit-corp/DNF10-250FIB-D/448080) | C10, C11 | 8 | 1.43 | 11.44 |
-| 7 | [Anderson 1327 red housing](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/1327/10647415) | C13 | 2 | 1.17 | 2.34 |
-| 8 | [Anderson 1327G6 black housing](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/1327G6/10650567) | C14 | 2 | 1.17 | 2.34 |
-| 9 | [Anderson 261G2-LPBK 45 A contact](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/261G2-LPBK/10650325) | C13, C14 | 5 | 1.70 | 8.50 |
-| 10 | [Schurter 3-144-633 inlet (⚠️ 0 in stock on 18 Dec)](https://www.digikey.ca/en/products/detail/schurter-inc/3-144-633/21665437) | C15, C17 | 1 | 4.11 | 4.11 |
-| 11 | [L-com ACPWRC-C13LR right-angle C13 (5 in stock on 18 Dec)](https://www.digikey.ca/en/products/detail/l-com/ACPWRC-C13LR/24748204) | C15 | 1 | 53.92 | 53.92 |
+| 7 | [Anderson 1327 red housing](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/1327/10647415) | C13 | 3 | 1.17 | 3.51 |
+| 8 | [Anderson 1327G6 black housing](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/1327G6/10650567) | C14 | 3 | 1.17 | 3.51 |
+| 9 | [Anderson 261G2-LPBK 45 A contact](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/261G2-LPBK/10650325) | C13, C14 | 7 | 1.70 | 11.90 |
+| 10 | [Schurter 3-144-633 inlet (⚠️ was out of stock on 18 Dec, check first)](https://www.digikey.ca/en/products/detail/schurter-inc/3-144-633/21665437) | C15, C17 | 1 | 4.11 | 4.11 |
+| 11 | [L-com ACPWRC-C13LR right-angle C13 (⚠️ check stock first)](https://www.digikey.ca/en/products/detail/l-com/ACPWRC-C13LR/24748204) | C15 | 1 | 53.92 | 53.92 |
 | 12 | [Qualtek Q5-3X-1/4-01-QB48IN-25 heat shrink, 4 ft (inlet joints)](https://www.digikey.ca/en/products/detail/qualtek/Q5-3X-1-4-01-QB48IN-25/754972) | C15, C17 | 1 | 6.11 | 6.11 |
 | 13 | [Qualtek Q5-3X-3/8-01-QB48IN-25 heat shrink, 4 ft (C13 plug jacket, 10 AWG ring barrels)](https://www.digikey.ca/en/products/detail/qualtek/Q5-3X-3-8-01-QB48IN-25/754974) | C11 to C15 | 1 | 6.72 | 6.72 |
 | 14 | [Qualtek Q2-F3X-1/4-01-QB48IN-25 heat shrink, 4 ft (outlet L and N joints)](https://www.digikey.ca/en/products/result?keywords=Q2-F3X-1%2F4-01-QB48IN-25) | C16 ends | 1 | 3.92 | 3.92 |
 | 15 | [22 AWG green/yellow, CNC Tech 11047-22 (replaces the Alpha wire on the sheet)](https://www.digikey.ca/en/products/detail/cnc-tech/11047-22-1-0500-011-1-TS/) | C03 | 1 ft | 1.29 | 1.29 |
 | 16 | [18 AWG black and white, CNC Tech 1015-18](https://www.digikey.ca/en/products/detail/cnc-tech/1015-18-1-2000-001-1-TS/17799167) | C15 | 2 ft each | 1.22 | 4.88 |
 | 17 | [18 AWG green/yellow silicone, CNC Tech 3135-18](https://www.digikey.ca/en/products/detail/cnc-tech/3135-18-1-0500-011-1-TS/) | C15, C17 | 6 ft | 2.26 | 13.56 |
-| 18 | [10 AWG FEP, CNC Tech 1332-10, red -004](https://www.digikey.ca/en/products/result?keywords=1332-10-1-0100-004-1-TS) | C10, C11, C13 | 4 ft | 6.46 | 25.84 |
-| 19 | [10 AWG FEP, CNC Tech 1332-10, black -001](https://www.digikey.ca/en/products/detail/cnc-tech/1332-10-1-0100-001-1-TS/22492528) | C12, C14 | 2 ft | 6.46 | 12.92 |
-| | **Parts total** | | | | **about 212** |
+| 18 | [10 AWG FEP, CNC Tech 1332-10, red -004](https://www.digikey.ca/en/products/result?keywords=1332-10-1-0100-004-1-TS) | C10, C11, C13 | 5 ft ⚠️ | 6.46 | 32.30 |
+| 19 | [10 AWG FEP, CNC Tech 1332-10, black -001](https://www.digikey.ca/en/products/detail/cnc-tech/1332-10-1-0100-001-1-TS/22492528) | C12, C14 | 3 ft ⚠️ | 6.46 | 19.38 |
+| 20 | [Panduit PMV6-5R-L ring, M5, 12-10 AWG (⚠️ proposed, not confirmed)](https://www.digikey.ca/en/products/detail/panduit-corp/PMV6-5R-L/4568450) | C14, second wire | 3 | 2.39 | 7.17 |
+| | **Parts total** | | | | **about 239** |
 
 - Each part name links to its DigiKey page (lines 14 and 18: a search for the exact part number).
 - Lines 4, 6 and 14 were priced on 20 December and were in stock. The other prices and stock are from 18 December.
