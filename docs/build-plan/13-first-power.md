@@ -1,0 +1,392 @@
+## 13. First power
+
+At the end of this section the pack has run a load, charged from the wall to full, run 400 W for an hour, and had its joints tightened a second time. Section 12 must be finished, with every box of the gate in 12.24 inside its limit. Your hands are busy for about 8 h in all. The waits are longer: the first charge takes about 7 h, and you stay with it. After each step you can stop: one press opens the contactor, 10 s on the button switches the board off, and the wall cord goes in another room.
+
+<!-- src: whole section: versions/v17-option-d/README.md steps 19 and 20, "Before you plug anything"; bringup.md steps 22 to 24; firmware core/pack_core.h and .c. Times are the writer's estimates -->
+
+**Nothing in this section has ever been done, not with this pack and not with another one like it.** The firmware has only run in simulation. ⚠️ So the first line of every step is a small experiment, and the stop condition is part of it.
+
+**Always at hand:** the button (any press opens a closed contactor), the wall cord's plug where you can reach it without leaning over the pack, a phone with the page open, the record sheet, a smoke alarm in the room, a clear way out. The pack stands on something that doesn't burn, with nothing on or beside it that does.
+
+### 13.1 What the pack shows you, and how to talk to it
+*read first · 15 min · live: nothing outside*
+
+**The button**
+
+| You do | It does |
+|---|---|
+| Short press, under 1.5 s, board off | wakes the board; the self-test runs by itself |
+| Short press, board awake, contactor open | closes the contactor |
+| **Any press while closed or closing** | **opens the contactor at once** |
+| Hold 3 to 10 s, then let go | clears a fault and runs the self-test again |
+| Hold 10 to 30 s, then let go | opens the contactor first, then switches the board off |
+| 1.5 to 3 s, or over 30 s | nothing |
+
+<!-- src: st_button.h and pc_ctl.c: short 30 ms to 1.5 s; long 3 to 10 s; off 10 to 30 s; any press opens -->
+
+**The front display**
+
+- It sleeps. It lights for 30 s after a press, a change of state or a new fault. <!-- src: pc_led.c, 30 s -->
+- It shows the charge as a filled area, white, or amber under 15 %.
+- **It stays black as long as the pack doesn't know its charge.** That is so until the first full charge. A black display in 13.2 to 13.6 is normal.
+- A fault shows a number above a red E. The numbers are in 14.9.
+- ⚠️ Nobody has seen it light up in the pack. It may be upside down or mirrored. Write down what you see.
+
+**The page**, `http://192.168.4.1/` on the pack's own Wi-Fi
+
+- State in words: "testing itself", "contactor open", "nothing running" (closed, no load), "stopped by a fault".
+- Four pair voltages, current, temperatures, warnings.
+- "Pack control" has the same three actions as the button. It needs the website password and asks once more before it acts.
+- `http://192.168.4.1/status` and `http://192.168.4.1/log` give the raw details.
+- The page keeps a history, but only with the board on. Your written numbers are the record.
+
+**It switches itself off:** after 60 min closed with no load, or 10 min open. The page warns in the last 5 min. <!-- src: pc_idle.h, FW-4: closed 60 min, open 10 min, PC_IDLE_WARN_MS 300000 --> A load that is on already when you close, and under about 1 A, counts as the pack's own draw and is cut off after 1 h too. <!-- src: ask-autooff.md, known limit -->
+
+**What the firmware does by itself, so that you know who acts**
+
+| Something happens | The pack does | You do |
+|---|---|---|
+| A pair over 3.60 V for 1 s while charging | stops the charge, counts as full | write it down |
+| A pair over 3.64 V for 0.25 s | the cell-monitor chip stops the charge | write it down |
+| A pair at 3.65 V for 2 s | opens the contactor, fault 25 | **pull the wall cord** |
+| A pair under 2.90 V for 5 s | opens the contactor, no fault | charge it |
+| A pair under 2.78 V for 2 s | the chip trips, fault 16; closes again only once every pair is at 3.00 V | charge it as in 14.9 |
+| Charge current over 25 A for 2 s | stops the charge until the next restart | pull the wall cord |
+| Current out over 157 A for 1 s | opens the contactor, no fault | find the load |
+| Cells over 60 °C or board over 70 °C, 2 s | opens the contactor, fault 24 | let it cool, find out why |
+| Cells under 2 °C or over 50 °C | doesn't charge; starts only from 4 to 48 °C | wait |
+| Board over 45 °C while charging | pauses, goes on under 40 °C | nothing |
+
+<!-- src: pack_core.h: PC_O1_MV 3600; PC_HV_MV 3650, PC_HV_MS 2000; PC_UV_MV 2900, PC_UV_MS 5000; PC_C2_MA 25000, PC_C2_MS 2000; PC_OVER_MS 1000; 157 A = 2 x 105 x 0.75, pc_burst_limit_a at soc -1, and main.c always passes soc_pct = -1; PC_HOT_CELL_DC 600, PC_HOT_BOARD_DC 700, PC_TEMP_MS 2000; PC_CHG_T_LO_DC 20, PC_CHG_T_HI_DC 500, PC_CHG_BAND_DC 20; PC_CHG_BOARD_DC 450, PC_CHG_RESUME_DC 400. BQ OTP: COV 3.64 V 250 ms, CUV 2.78 V 2 s -->
+
+**It does not:** measure its insulation from the case. That alarm is off, because it was never calibrated. The page says "Insulation monitor not calibrated." <!-- src: pc_live.c imd calibrated false; imd_r0 pending --> So an earth fault on the battery side gives no warning.
+
+**Check:** you can say, without looking, what one press does while the contactor is closed.
+
+### 13.2 Board awake, lid on: read only
+*bring-up 22 again, 24 · 30 min · live: inside the pack only; for a moment the SB175 during the self-test*
+
+**Why:** the same numbers as in 12.5, now with the lid on. What changed since then is the lid, its wires, and every plug you touched.
+
+1. Nothing in the SB175, nothing in the outlet, no wall cord.
+2. Press the button short, once, and let go.
+3. Join the Wi-Fi, open the page.
+
+| Check | Limit | Reading |
+|---|---|---|
+| State | "testing itself", then "contactor open", within about a minute | `____` |
+| Four pairs | each 3.00 to 3.60 V, and as in 12.5 within 10 mV | `____ / ____ / ____ / ____ V` |
+| Temperatures | near room temperature, under 10 °C apart | `____ °C` |
+| Fault | none | `____` |
+| Both thermocouples | room temperature | `____ °C, ____ °C` |
+
+4. **Wi-Fi with the lid closed.** Walk to where the pack will stand, and to where you'll sit. The page must load and stay connected for 10 min. ⚠️ There's no limit in numbers for the signal. <!-- src: bringup.md step 24 -->
+
+**Check:** all lines inside, page alive after 10 min.
+**If it's wrong:**
+- A pair that was right in 12.5 is missing or off now: J1 moved when it was plugged the second time. Off, open as in 14.1, look.
+- Wi-Fi drops: turn the pack, or move the phone. If it stays bad, the fallback is a bare 31 mm wire out through one grill hole. That's a job with the lid off. The pack works by its button without Wi-Fi, but **don't do the first charge without the page.**
+
+### 13.3 First close with the lid on, no load
+*bring-up 23 again · 15 min · live: the SB175, about 13 V*
+
+**Second person:** in the room.
+
+1. One short press. Expect one clack.
+2. Meter on the SB175: pack voltage. `reading ____ V`
+3. Page: "nothing running", current under 2 A. `reading ____ A`
+4. Is the fan running? Hold a strip of tissue at the grill: air must be drawn **in at the back** and come out at the front. The inverter drives the fan. ⚠️ Whether the fan runs while the inverter is off isn't known. Write down what you see: `____`. <!-- src: fan on NTS-400P CN100 (C09 sheet); README 10: air blows into the box; CN100 power behaviour unread, README open item -->
+5. Leave it closed for 10 min. Then press once. It opens.
+6. Close and open it three more times, a minute apart. Same sound each time.
+
+**Check:** four closes, four opens, no fault. After the last open the SB175 falls to under 1 V. `after ____ min`
+**If it's wrong:** 14.9.
+**Stop if:** the contactor stays closed after a press. Pull nothing. Hold the button 10 s. If it's still closed, go to 14.8.
+
+### 13.4 12 V outlet with a small load
+*own step · 30 min · live: the SB175 and your load's leads*
+
+**Why:** the first current that you choose yourself, and it's small.
+
+**Have ready:** a 12 V load of 1 to 5 A with its own switch and a fuse in its lead, for example a 12 V car bulb, and an SB175 plug for it. ⚠️ No such load or plug is in an order.
+
+1. Contactor open, the load's switch **off**. Plug it in, plus to plus.
+2. Press once, wait for the clack, then switch the load on. Always in this order: the precharge works through a 10 Ω resistor for 0.6 s at most, and a load that's already on can make it fail with fault 9. <!-- src: PC_PRE_TIMEOUT_MS 600; R911 10 ohm -->
+3. Compare the page's current with your meter in the load's lead. `page ____ A, meter ____ A`. **Out must be positive.**
+4. Run it for 15 min. Feel the SB175's housing.
+
+**Check:** page and meter agree within 0.5 A ⚠️ my limit; discharge shows as "out".
+**If it's wrong:** the page shows it as charging: the shunt's sign is the wrong way round in the build. **Don't charge the pack.** The overcharge and overcurrent limits look at that sign. It's a build setting and needs the USB cable, lid off, section 7.
+
+### 13.5 Gate: does this firmware switch the inverter on?
+*own gate · 20 min · live: 120 V AC at the outlet if the inverter runs*
+
+⚠️ **As the firmware is written today, the inverter stays off.** It switches the inverter off before the contactor opens and during the self-test, but no line switches it on after the contactor has closed. <!-- src: grep inv_command: selftest.c V1 (on, then off), bringup.c console, pack_core.c pc_apply only inv_command(false) --> The outlet would then be dead, although everything is healthy. The fix is a firmware change, not a repair in the pack.
+
+**Why it's a gate:** without the inverter, 13.6, 13.9 and the load test can't be done. The charge, 13.7 and 13.8, can.
+
+| Check | How | Limit | Reading |
+|---|---|---|---|
+| Firmware version has the change | ask before you flash it, section 7 | yes | `____` |
+| Outlet with the contactor open | meter on AC volts, both probes at once in the two slots | 0 V | `____ V` |
+| Outlet with the contactor closed | the same | about 120 V | `____ V` |
+
+One probe alone reads nothing, because of the shutters. Push both in together. Hold the probes by their guards. One hand if you can: clip-on probe holders are better.
+
+**Any box outside its limit: stop, and skip 13.6 and 13.9** until the firmware has the change. Until then don't trust the outlet to be dead either: the relay that switches the inverter keeps its last position without power, and it may have been flipped in shipping. <!-- src: bringup.c comment: relay may arrive flipped; latching K1101 -->
+
+### 13.6 Inverter: first without load, then a lamp
+*own step · 45 min · live: **120 V AC** at the outlet, C16 and the inverter's plug strip; 13 V at the SB175*
+
+**Second person:** in the room, because this is mains voltage. If someone is stuck to it: button first, then help.
+
+**Have ready:** a lamp of 25 to 60 W with a plug; a plug-in GFCI adaptor if the bench check in section 8 found neutral joined to earth. ⚠️ No lamp is in an order.
+
+1. Contactor open. Outlet empty. Close.
+2. Listen: the inverter's hum or its fan. Smell for a minute at the front grill.
+3. Outlet, AC volts, both probes together: about 120 V. `____ V`
+4. Each slot against the earth hole. This inverter floats: expect about 60 V each. `____ V, ____ V` <!-- src: README 0a: L to FG and N to FG both near 60 V means floating -->
+5. Page: current with the inverter running and no load. `____ A`. This is the pack's own draw.
+6. Open the contactor. The outlet falls to 0 V.
+7. Plug the lamp in, its switch off. Close, then switch the lamp on.
+8. Run it for 20 min. Page: current out about lamp watts divided by 12, plus the own draw. `____ A`
+9. Read probe 2, on the inverter's case, every 5 min: `____ / ____ / ____ / ____ °C`
+
+The inverter has a saving mode, and it's switched on. It sends short pulses until it notices a load. ⚠️ How small a load it notices isn't in our files. A small LED lamp may blink or stay dark. Try a larger one before you call it a fault. <!-- src: README 0a: SW4 on, saving mode -->
+
+**Check:** lamp steady, no smell, probe 2 rises slowly.
+**If it's wrong:**
+- Outlet dead, no fault: 13.5.
+- The pack opened itself with fault 23, or shows 22: **before you clear it or press again**, unplug the load and check the 50 A inverter fuse, 14.3. <!-- src: pc_live.c advice text -->
+- Slot against earth reads near 0 V on one side and 120 V on the other: neutral is joined to earth. Use the GFCI adaptor.
+
+**Stop if:** a tingle from the case or the lamp. Button, then cord out of the outlet, then back to the tests in 12.17 and 12.18.
+
+### 13.7 First time in the wall
+*README 19 · 30 min · live: **120 V AC** at the inlet, C15 and the charger, as long as the cord is in, whatever the pack does*
+
+**Second person:** in the room.
+
+**Why it's its own step:** no switch in the pack turns this off. Only the cord does. <!-- src: README "To take the lid off later" -->
+
+**Have ready:** the wall cord (from 12.18), a wall outlet you can reach fast, on a circuit whose breaker you know. A GFCI outlet if there is one.
+
+1. SB175 empty. Outlet empty. Contactor open, board awake, page open.
+2. Cord into the pack's **inlet** first. Then hands off the case.
+3. Push the plug into the wall. Stand to the side. Listen for 10 s, hand near the plug.
+4. Page: "AC present" or a charge that waits. The charge **doesn't** start by itself with the contactor open. <!-- src: README 19: plugging in alone does nothing -->
+5. AC volts from a lid screw's head to the earth of another wall outlet: under 1 V. `____ V` ⚠️ my limit.
+6. Smell at the rear and front grill for 2 min.
+7. Now close: one short press. Within a few seconds the charger relay clicks, softer than the contactor.
+8. Page: charging, about 20 A. `____ A`
+
+**Check:** current **in**, 15 to 22 A ⚠️ my window round the charger's 20 A; all four pairs rise by a few hundredths of a volt at once and by about the same.
+**If it's wrong:**
+- Breaker or GFCI trips: cord out of the wall. Don't try again. Back to 12.17 and 12.18.
+- Relay clicks but no current: the charger's switch or its 30 A fuse. The firmware gives up after 60 s and tries again 10 min later. <!-- src: PC_DEAD_MS 60000, PC_DEAD_HOLD_MS 600000 -->
+- No click: a cell is outside 4 to 48 °C, a pair is already at 3.55 V, or the board doesn't see mains. <!-- src: PC_CHG_START_MV 3550 -->
+- Current shows as **out**: button, cord out. The shunt's sign, 13.4.
+
+**Stop if:** smell, crackle, a tingle, or smoke. **Plug out of the wall first**, then the button.
+
+### 13.8 First full charge
+*README 19 · 60 min hands-on over a wait of about 7 h · live: 120 V AC inside; 13 to 14.2 V at the SB175*
+
+**Second person:** in the house for the first hour.
+
+**Why so careful:** these cells have never been full in this pack. The smallest pair reaches the top first, and nobody knows which one that is.
+
+It goes straight on from 13.7. Start time: `____`
+
+**The first 30 minutes: stay beside it.** Every 5 min read probe 1, the push-on at the charger relay.
+
+| Minute | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+|---|---|---|---|---|---|---|---|
+| Probe 1, °C | | | | | | | |
+| Current, A | | | | | | | |
+
+**Pull the wall cord if** probe 1 goes above 70 °C, or if it's still climbing after 30 min. ⚠️ 70 °C is our own limit. The makers give no current rating for these push-ons. <!-- src: README 19 --> It counts as still climbing if the last three readings each rose by more than 1 °C. ⚠️ My rule.
+
+**After that: every 15 min, in the same room or the next one.** Never leave the house, never sleep.
+
+| Time | Pair 1, V | Pair 2, V | Pair 3, V | Pair 4, V | Current, A | Warmest cell, °C | Probe 1, °C |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+| | | | | | | | |
+
+Print more lines: 7 h makes 28.
+
+**What each reading should do**
+
+| Part of the charge | Pair voltages | Current | What to do |
+|---|---|---|---|
+| First minutes | jump up by a few hundredths of a volt | rises to about 20 A | stay |
+| Hours 1 to 6 | nearly flat, creeping up, all four within about 20 mV ⚠️ typical, not a limit | steady, about 20 A | read every 15 min |
+| Last hour | begin to climb faster, one pair ahead of the others | still about 20 A | **stay beside it, read every 2 min from 3.45 V** |
+| Balancing | from 3.40 V, a pair 15 mV above the lowest gets bled with about 50 mA, but only while the current is under 5 A | | nothing to see |
+| End, by the pack's own rule | together at 14.1 V or more | under 5 A for 60 s | it stops: full |
+| End, the likely one the first time | one pair at 3.60 V for 1 s | still high | it stops: counts as full too |
+
+<!-- src: PC_FULL_STACK_MV 14100, PC_FULL_MA 5000, PC_FULL_MS 60000; PC_O1_MV 3600; balancing.md: from 3.40 V, start 15 mV, stop 5 mV, about 50 mA, |I| up to 5 A. About 7 h for two thirds at 20 A: README 19 -->
+
+1. Write down **which pair gets to the top first**: pair `____`. It's the smallest. <!-- src: README 19 -->
+2. Write down all four voltages at the moment it stops: `____ / ____ / ____ / ____ V`, time `____`.
+3. It stopped because (page): `____`.
+4. Leave the cord in for 30 min more and watch: the relay stays open, the pairs sink back. It doesn't start again before the pack is under 13.3 V. <!-- src: PC_RESTART_MV 13300 -->
+5. Plug out of the **wall** first, then out of the inlet.
+
+If it stopped on one pair and the other three were far behind, the pack is unbalanced. That isn't dangerous. But it doesn't fix itself fast: 1 % of a pair takes about 42 h of bleeding, and it only happens near full. <!-- src: balancing.md: 2.1 Ah at 50 mA = 42 h -->
+
+**Check:** all four under 3.65 V throughout, no fault, warmest cell under 45 °C ⚠️ my limit (the pack stops charging at 50 °C). The display now shows a charge when you press. But only if it stopped by the first rule, all together at 14.1 V. **A stop on one pair at 3.60 V doesn't count:** the page still says "charge not known yet" and the display stays black. That is likely the first time, and it isn't a fault. <!-- src: pc_soc.c: only full_stops anchors; pack_core.c O1 path sets chg_full without full_stops++ -->
+
+**Pull the plug from the wall at once if**
+- a pair passes **3.65 V**. The pack should have stopped at 3.60 V, so something isn't working,
+- probe 1 passes 70 °C,
+- anything smells, or is too hot to keep a hand on,
+- the page stops answering for more than 2 min and you can't see the pairs any more, or
+- you have to leave.
+
+### 13.9 First discharge: 400 W for an hour
+*README 20 · 100 min · live: 120 V AC at the outlet and your load, about 13 V at the SB175*
+
+**Second person:** in the house.
+
+**Why:** the inverter's maker asks for 15 cm of free space at both of its ends. The pack gives about 40 mm at one end and about 20 mm at the other. This test decides whether that's good enough. <!-- src: README 20 --> 400 W makes about 35 to 40 A, which every joint in the pack sees at the same time.
+
+**Have ready:** a load of about 400 W that is a plain heater element or bulbs, no motor and no electronics. ⚠️ It's in no order.
+
+**Before:** 13.5 and 13.6 done, and at least half full. Straight after 13.8 it is, even if the page doesn't know the charge. Lid on, fan running, room at a normal temperature, wall cord **out**. <!-- src: README 20: lid on, from 50 % or more -->
+
+1. Contactor closed, load plugged in, its switch off. Read everything once: line 0.
+2. Load on. Every 5 min one line.
+
+| Minute | Inverter case, probe 2, °C | Box air or board, page, °C | Warmest cell, °C | Pair 1, V | Pair 2, V | Pair 3, V | Pair 4, V | Current, A |
+|---|---|---|---|---|---|---|---|---|
+| 0 | | | | | | | | |
+| 5 | | | | | | | | |
+| 10 | | | | | | | | |
+| 15 | | | | | | | | |
+| 20 | | | | | | | | |
+| 25 | | | | | | | | |
+| 30 | | | | | | | | |
+| 35 | | | | | | | | |
+| 40 | | | | | | | | |
+| 45 | | | | | | | | |
+| 50 | | | | | | | | |
+| 55 | | | | | | | | |
+| 60 | | | | | | | | |
+
+3. Feel the lid, the SB175 and the wall round it at 15, 30 and 60 min. Warm is fine.
+4. After 60 min: load off, wait 5 min, contactor open.
+5. Note how far each pair fell below the others under load. The one that falls most is the weakest pair or the worst joint: pair `____`, `____ mV`.
+
+**Pass:** the inverter didn't switch off, showed no fault light, and probe 2 levels off, which means the last three readings differ by less than 1 °C. ⚠️ The 1 °C is mine.
+**If it's wrong:** the inverter switches off by itself: write the minute and the temperature: `____ min, ____ °C`. It has its own over-temperature switch, and it isn't damaged. The pack's inverter is then good for about 250 W continuous, not 400 W. <!-- src: README 20 --> The maker gives 240 W without any forced air. <!-- src: docs/cooling.md: 240 W natural convection -->
+**Stop if:** smell; probe 2 still climbing fast at 60 min; a pair falls under 2.95 V; a cell reads over 50 °C. ⚠️ The last one is my limit. The pack opens by itself at 2.90 V and 60 °C.
+
+### 13.10 Second tightening
+*README 20 · 120 min, cold, and at least 24 h after 12.21 · live: pack bars, main fuse, strap, in-bar, B+ ring, cell bars, J1*
+
+**Why:** copper, tin and coating settle under a nut after the first heat. A nut that's a little loose gets hot, and then looser. **What requires the wait:** our own rule. No maker of these parts asks for it. ⚠️ <!-- src: README 20 -->
+
+**Second person:** in the house.
+
+**Tools:** torque wrench, taped deep sockets 13 mm and 10 mm, Kapton, paint pen.
+
+1. Open the pack as in 14.1, lines 1 to 9. **Leave the strap in and J1 in**, because you only tighten.
+2. One nut at a time. Uncover it, tighten it, look at its stripe, cover it with new Kapton, then the next.
+3. **Only tighten. Never loosen.** If a nut must come off: J1 out first.
+
+| Nut | Torque | Turned? Stripe moved by |
+|---|---|---|
+| 2151, stud next to the SB175 (50 A) | **7.5 N·m** | `____ °` |
+| 2151, stud next to the contactor (30 A) | **7.5 N·m** | `____ °` |
+| 5191 stud, top of the strap | **7.5 N·m** | `____ °` |
+| Strap foot | **8 N·m** | `____ °` |
+| Node A, black ring | **8 N·m** | `____ °` |
+| Node B, by the DC outlet's minus | **8 N·m** | `____ °` |
+
+<!-- src: README 20; docs/torque.md: Blue Sea 7.5 (max 8.47), M8 nodes 8, foot 8 -->
+
+4. Before you touch the 2151: SB175 under 1 V. The inverter's capacitor can hold charge on it.
+5. Move both probes for 13.11: probe 1 onto the strap's foot, close to its nut, probe 2 onto the contactor's in-bar, 30 mm or more from the foot. Insulated tips, Kapton over both.
+6. Close as in 14.2, but strap and J1 weren't out, so start at its line 6.
+
+The contactor's and the SB175's own nuts are under the plate. You can't reach them here. They had their second tightening in section 9.
+
+**Check:** six stripes, six numbers. No nut turned more than about 30°. ⚠️ My limit.
+**If it's wrong:** a nut turns a long way or never gets tight: its thread or its spring washer. Don't use the pack. J1 out, strap out, nut off, look.
+A black or purple spot on copper, or brown Kapton: that joint got hot. J1 out, strap out, clean it, fit it again, and repeat 13.9 with the probe on it.
+
+### 13.11 First DC load above 40 A
+*README 20 · 60 min · live: the SB175 and the load's cable*
+
+**Why:** 13.9 put only about 40 A through the pack. Heat in a joint grows with the square of the current: 80 A makes four times as much. <!-- src: README 20: only about 40 A -->
+
+**Have ready:** the load you want to use, with a cable and an SB175 plug sized for it. ⚠️ No load over 40 A is in an order. The first one should be about twice 13.9's current, not the biggest you have.
+
+1. Contactor open. Load connected, its switch off. Close.
+2. Load on. Every 5 min for 30 min, read both probes and smell at the grill.
+3. Compare it with the bar beside it. That takes the second probe, taped to the in-bar in 13.10.
+
+| Minute | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
+|---|---|---|---|---|---|---|---|
+| Strap foot, °C | | | | | | | |
+| Bar beside it, °C | | | | | | | |
+| Current, A | | | | | | | |
+
+**Stop if** the foot gets more than 30 °C hotter than the bar beside it. ⚠️ Our own limit. <!-- src: README 20 -->
+
+**Check:** both level off.
+**If it's wrong:** the foot's joint is bad: J1 out, strap out, both faces clean, Ox-Gard, **8 N·m** again.
+
+The copper and the DC outlet are designed for 175 A. **That has never been tested.** Go up in steps, 30 min each, with the probes in. As the firmware is today, the pack opens above **157 A** after 1 s, at any charge, because the charge level isn't passed to that limit yet. ⚠️ <!-- src: main.c soc_pct = -1; pack_core.c cmap_x100 0.75C, PC_OVER_MS 1000; design PC_CONT_A 175, PC_BURST_CAP_A 300 -->
+
+### 13.12 Settings that need the finished pack
+*firmware bring-up notes · 30 min, after 1 h at rest · live: inside the pack only*
+
+Two of the board's settings can only be measured in the finished pack. Neither changes what the pack does to protect itself.
+
+| Setting | What it is | How | Now |
+|---|---|---|---|
+| Temperature offset | the board's sensors against real air | pack at rest 1 h or more, lid on; a thermometer in the box air near the board; offset is air minus reading, at most 15 °C either way | `air ____ °C, page ____ °C` |
+| Insulation monitor zero | the reading of a healthy pack, so that a bad one shows | no procedure yet; the firmware doesn't accept a value | not possible yet |
+
+<!-- src: fw/spec/bringup-fw.md: ntc_off, imd_r0 -->
+
+1. Write down the two temperatures. That's all you can do today.
+2. ⚠️ Storing the offset needs the bring-up firmware and the USB cable, so the lid is off, while the measurement needs the lid on. Do it the next time the lid is off anyway.
+
+**Check:** both numbers on the record sheet.
+**If it's wrong:** more than 15 °C apart: that isn't an offset, it's a broken sensor or a warm board. Measure again after a night off.
+
+### 13.13 What to write down for good
+*own list · 15 min · live: nothing outside*
+
+- Pair that reached the top first, and all four voltages at the stop.
+- Pair that sagged most at 400 W.
+- Probe 1 after 30 min, and probe 2 after 60 min.
+- Every nut that turned in 13.10.
+- The J1 tally. Limit 20.
+- Every fault number, with the date, and what you were doing.
+- Energy out from full, from the page's energy record, the first time you use the pack down to 20 %.
+
+**Check:** the sheet is filled in and photographed.
+
+### What this pack has never been tested for
+
+Say this to anyone who asks, and don't use the pack as if it weren't true.
+
+- The firmware has never run in a pack. Its limits come from data sheets and simulation.
+- 175 A continuous: designed for, never run. The copper's temperature rise wasn't calculated either. <!-- src: README copper table: "Temperature rise not computed" -->
+- A real short circuit. The contactor may weld before the fuse has cleared it, and close to the main fuse the current may be more than the fuse can break. <!-- src: docs/fuses.md section 7; README GV141 note -->
+- 60 °C, frost, rain, dust, vibration in a car. It isn't waterproof: the grills are open.
+- A drop. The design holds 5 g, about a hard set-down. <!-- src: README "A dropped pack is out of service" -->
+- The insulation monitor. It gives no alarm at all.
+- The charger relay's push-ons at 20 A for hours, until 13.8 is done.
+- Mains safety as a certified product. The tests in section 12 are ours, and nobody has inspected the pack.
+- Another battery or charger on the DC outlet. Don't.

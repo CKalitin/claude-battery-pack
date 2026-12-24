@@ -27,6 +27,7 @@ Formula for calculated rows: T = K·F·d, K = 0.2 (dry ⚠️; plated or greased
 | Fan: 4 × M5 × 10 18-8 pan thread-forming screw for plastic (McMaster 99461A977, the maker's own M5 size) from outside through the Ø6.0 plate holes into the fan's Ø4.5 holes (S9) | maker: M5 in Ø4.5 | 0.74 N·m (SameSky CFM-80CF rev 1.04 p.5) | **0.7 N·m** | plastic frame: snug, don't strip |
 | LED standoffs, decks, posts | nylon M3 / M4 | – | **finger tight + ¼ turn** | nylon; no torque tool |
 | BMS H202–H204 | nylon M3 × 8 | – | **finger tight + ¼ turn** | H201 metal with the chassis ring: 0.5 N·m ⚠️ |
+| − rail ear: C14's second − ring, M4 × 12 A2 into the 3.2 mm copper rail (3.30 mm tap) | M4 | none | **1.2 N·m** ⚠️ (T1 at its top setting) | [calc] thread shear in the copper about 57 MPa, about 2 times margin; no maker's value; README step 12 |
 | Lid screws (M3 into the wall clinch nuts, **PEM S-M3-0**, load pulls the nut into the wall) [joint:lid-screws] | M3 | torque-out 0.9 N·m (PEM S/CLS) | **0.4 N·m** | was 0.5 "generic"; same limit as the bond nuts. `fasteners17.py` checks this row |
 | Plate screws (M4 into the tapped body tabs) | M4 | – | **1.0 N·m** ⚠️ | see the 2026-12-03 audit note below (was 1.2) |
 
