@@ -20,7 +20,7 @@ ops lifted the CPU hold (24 Dec, 03:55 UTC): one job at a time through `heavy-ru
 - C13: 2151 inverter stud at 237 and 147 deg. C14: node B at 110 deg and an M4 thread at (-45.5, -66.5), ring PN10-8R-L at -10 deg. Wires stacked in the slot at y -27, z 283.8, 288.9, 294.0.
 - Antenna: jack in the lid at (56, -47), coax coiled 3 turns under it, held by one cable tie.
 - Leads are true arcs, R 13.4, corner points in `cad/harness17_arcs.json`.
-- Review leftovers: SB175 D-flat direction (check on a real contact before cutting copper), relay twist test, clearance WARNING must fail, PE rule prints 2 not 2.5, A2 bend, stack-tolerance and G10-fit checks.
+- Review leftovers: SB175 polarity: meter it before wiring the mating plug (copper not held), relay twist test, clearance WARNING must fail, PE rule prints 2 not 2.5, A2 bend, stack-tolerance and G10-fit checks.
 - Shopping: 4-10 N·m torque wrench and sockets, 500 V insulation tester, spare M3 tap, two 0.25 mm nylon antenna washers, deck-1 shim washers.
 
 ## Chris

@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: full CAD check run of the redesign (all seven power leads routed, antenna on the lid, busbar taps moved halfway)
+Current task: fresh 3D export and wire check running, then all CAD checks side by side; independent review of the SendCutSend parts running alongside
 Blockers: none for the CAD. Chris withdrew the measurement requests on 24 Dec ("You have all the information you need")
-Next step: fix what the run lists, commit and push, cable lengths to harness, new SCS cart, fresh independent review
+Next step: fix what the checks and the review list, commit and push, cable lengths to harness, new SCS cart
 
-Last result: every power lead routed with 0.5 mm or more between wires and no short bends (24 Dec, 04:40 UTC)
+Last result: the 04:42 UTC export had crashed on the P1b lead and the run went on with old 3D files; fixed, runs now stop on that. Busbar DXFs with the halfway taps exported (24 Dec, 05:05 UTC)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

@@ -139,7 +139,7 @@ Single loads: inverting 400 W 10.6 K, charging 8.7 K. Chosen: Ø6.1 (web 1.68 mm
 - ⚠️ NPB-360: terminal block and C14 positions, bottom mounting-hole pattern (modelled 15 / 8 mm inset).
 - ⚠️ NTS-400P: PP45, CN100, CN301, CN500 positions on the end faces.
 - ⚠️ TE relay: pin positions from TE Rev 0217 p.3 (bracket at terminal 30, cover code 1); the b sign of 85/86 and the bracket-hole size are not published: check on the part before step 9a.
-- ⚠️ SB175: which way the D-flat faces is unproven (wrong = polarity reversed): check a real 180BBS before cutting; GV14 stud length (15.7, scaled off the drawing; nut + plate + bar use 14.4); lid inlet, outlet and button parts not picked.
+- SB175 D-flat direction (Anderson doesn't publish it): **does not hold the copper** (24 Dec). Both flats face the same side, so the housing goes on either as drawn or turned 180° (step 5). Turned, + and − swap against the housing's marks: read the polarity at the SB175 with a meter **before wiring the mating plug**, and label the lid to match. A round hole was tried and rejected: Anderson 1S6498 calls for a D-shaped hole and no gripping of the nose, so the D is what stops the contact turning under the 7.9 N·m nut; GV14 stud length (15.7, scaled off the drawing; nut + plate + bar use 14.4); lid inlet, outlet and button parts not picked.
 - ⚠️ SCS minimum web for the Ø6.1 fan holes (1.68 mm in .125) and M3 taps in the .125 rear plate: upload check.
 
 **Design:**

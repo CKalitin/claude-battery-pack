@@ -134,7 +134,7 @@ def rdp(pts, tol):
 def spline_tube(pts, r):
     """Smooth cable: a circle swept along one interpolated spline (control point every ~4 mm of the routed path).
     The swept volume must match r, length within 3 % (OCC pipe sweeps can fold); otherwise the next spacing is tried."""
-    from build123d import Spline, Circle, Vector, Plane, sweep
+    from build123d import Spline, Circle, Compound, Vector, Plane, sweep
     p = np.array(pts); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
     t0 = (Vector(*pts[1]) - Vector(*pts[0])).normalized()
     for st, fr, tol in [(st, fr, tol) for tol in (0.03, 0.08) for st in (4.0, 4.5, 3.5, 5.0, 6.0, 3.0, 2.5, 7.0, 9.0) for fr in (False, True)]:
@@ -147,6 +147,9 @@ def spline_tube(pts, r):
                 continue
             if so.is_valid and abs(so.volume / (math.pi * r * r * path.length) - 1) < tol:
                 return so
+    if s[-1] > 60.0:                                       # a long lead with several turns folds in one sweep: sweep it in ~40 mm pieces, end to end (24 Dec, w_p1b)
+        n = int(math.ceil(s[-1] / 40.0)); ks = [int(np.searchsorted(s, s[-1] * i / n)) for i in range(n)] + [len(pts) - 1]
+        return Compound([x for i, j in zip(ks, ks[1:]) for x in spline_tube(pts[i:j + 1], r).solids()])
     print("spline_tube: fallback to short cylinders", len(pts))
     return tube([tuple(map(float, x)) for x in pts], r)
 
