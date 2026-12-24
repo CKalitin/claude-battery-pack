@@ -4,7 +4,7 @@
 
 ## On hold (24 Dec): don't order from this list yet
 
-- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring of the same type. That uses more of lines 4, 7, 8, 9, 18 and 19; the quantities below aren't updated yet.
+- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M5 bolt, so it needs a different ring: one Panduit PMV6-5R-L proposed, main-battery to confirm. The M5 × 16 bolt, washer and nut aren't on any list yet. PN10-56R-D (line 4) then needs 5, not 6. Lines 7, 8, 9, 18 and 19 use more too. The quantities below aren't updated yet.
 - **Don't cut C10, C11 or C12 yet either.** Their lengths wait for the next CAD run.
 
 ## What changed since the 18 December list

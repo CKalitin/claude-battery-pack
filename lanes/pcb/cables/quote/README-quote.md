@@ -1,4 +1,4 @@
-# Harness quotation request, rev AD (2026-12-24)
+# Harness quotation request, rev AE (2026-12-24)
 
 > **Not to be sent.** The lengths of C06, C09 and C16 below are void until new drawings exist, and `make_sheets.py --quote` is refused until then.
 
@@ -19,7 +19,7 @@ Battery pack cable assemblies, released for quotation: 8 cable assemblies, each 
 | C16 | 120 V AC output lead: JST VHR-6N (3 pins used), 3 × 18 AWG 270 mm (void) to three stripped ends, no terminal, stripped 6 and tinned (rev Y; was strip 11 / 11 / 12.7, not tinned) | – |
 
 - **Quantity: please price 1 set and 2 sets** (one set = one of each cable above).
-- Parts list with quantities **per set**: `bom.csv`. Drawings: `harness-sheets-AD.pdf` (one page per cable; also as `Cxx.pdf`).
+- Parts list with quantities **per set**: `bom.csv`. Drawings: `harness-sheets-AE.pdf` (one page per cable; also as `Cxx.pdf`).
 - Lengths in mm between the datums printed on each sheet; the Length column on each sheet sets the tolerance.
 
 ## Tests (every assembly)
