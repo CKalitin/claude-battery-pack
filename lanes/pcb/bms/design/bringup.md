@@ -32,6 +32,6 @@ Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator (4 
 | 21 | Sleep: SHUTDOWN current from B+ 12.8 V at 25 °C | ≤ 10 µA typ ⚠️ (11 µA datasheet-max sum) | find the leak |
 | 22 | Pack: J203 plugged **before** J201, cells in range, then repeat 8 read-only, then 13 | all pass with LOAD+ < 1 V | do not close the contactor |
 | 23 | First close of the GV14, unloaded, precharge first | self-test G-steps pass; LOAD+ = B+; no arc sound; release ≤ 25 ms ⚠️ | open by button |
-| 24 | Wi-Fi, lid closed, stub antenna PRO-EX-348 (PCB-36): signal at the place the pack will sit, against the old whip if it is at hand | page loads and stays connected ⚠️ no dBm limit set | fallback: 31 mm wire straight out of one grill hole (PCB-36, option C) |
+| 24 | Wi-Fi, lid closed, stub antenna PRO-EX-348 on the lid (moved from the rear plate, MB-53): signal at the place the pack will sit, against the old whip if it is at hand | page loads and stays connected ⚠️ no dBm limit set | fallback: 31 mm wire straight out of one grill hole (PCB-36, option C) |
 
 **Not covered here:** E1 under +5 V overvoltage (bench I3, sacrificial board), ALL_FETS_OFF (I5), RST_SHUT recovery (I6), IMD with real converters, 60 °C runs.
