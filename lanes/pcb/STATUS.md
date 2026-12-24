@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: teammate pcb-harness (made 24 Dec UTC at Chris's request) owns the harness: cable sheets, vendor quotes (PCB-30), buy list. First job: 1 or 2 sets from NextPCB, reply drafted for his OK. main-battery asked for its input
-Blockers: PCBWay cable price (PCB-30); NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); [NextPCB sponsor contact] reply
-Next step: cable vendor choice to Chris on PCB-30 when PCBWay prices, by about 29 Dec at the latest (NextPCB coupon expires about 31 Dec); C05 push-on current rating, then its quote
+Current task: pcb-harness (teammate) preparing the cable vendor and set-count question for PCB-30; main-battery's input passed on
+Blockers: main-battery's CAD run (C06, C09, C16, C13/C14 lengths); cell-stack measurement by Chris (MB-52) for the flex fit; PCBWay's revised cable price (they quoted older drawings 18 Dec); NextPCB shipping of LED and flex, est. 28 Dec (PCB-22)
+Next step: check pcb-harness's question when it reports; recheck the flex against new tap positions once the stack is measured
 
-Last result: 24 Dec: LED sample approved on the NextPCB EQ page (EQ closed, PCB-37 closed); flex released, in production since 23 Dec (PCB-34 closed); NextPCB cables USD 484.86 (1 set), 956.52 (2)
+Last result: 24 Dec: flex fits as is if 8 bare cells total at least 290.7 mm, else move the busbar tap holes (flex/design.md, last section)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).

@@ -170,3 +170,16 @@ Supersedes every neck statement above (R3 method, 4 neck row, 5 neck row, 5a tim
   - Not in the form, no special-request text entered: stiffener areas (User.1 rings, User.2 PI), which side, neck 0.08-0.12 mm and not to be widened, coverlay over the necks, 25 um coverlay thickness, bend lines. README.md is not in the zip.
   - **Special request added to NX-board3 (2026-12-01 15:20, "Edit Order", price unchanged, still "Waiting for Payment") and read back:** stiffeners all on the bottom (B.Cu) side, FR4 0.2 on User.1, PI 0.2 on User.2, User.3 = bend lines; NK1-NK5 0.08-0.12 mm, not widened or compensated; coverlay over the necks; coverlay 25 um, PI 25 um, 35 um RA adhesiveless; J201 end 0.30 +/-0.05 mm, contacts on F.Cu; no parts; ask before changes. Parameters unchanged after the edit. ⚠️ The stiffener side is inferred: the B.Cu mask Gerber has no openings, pads and contacts are on F.Cu. This replaces the line above.
 - **JLCPCB cart, bare flex (2026-12-01, no checkout, no payment): flex-gerbers-cart_Y8, item Y8-9405566A, 5 pcs, 75.53 USD, 4-5 days** (2-3 days +16.60, 24 h +33.10, 12 h +66.20), bare-item shipping estimate 25.51 UPS; whole-cart shipping in bms/hw/fab-notes.md. Read back: Flex, 25 um, 2 layers, 446.54 x 85.99, 0.2 mm, coverlay yellow PI 25 / AD 25, white silk, electro-deposited 1 oz, ENIG 1 u", PI 0.20 + FR4 0.2 stiffeners, no lift tabs, laser, outline +-0.1 mm. "Rolled Annealed" is offered on the form (not priced, not chosen). Stiffener needs manual review ("Other" EDA). **No remark entered: stiffener areas and side, neck 0.08-0.12 mm not to be widened and coverlay over the necks are not on the item** ⚠️. Confirm Production file: No.
+
+## Thinner cells than drawn (2026-12-24, main-battery's question; MB-52)
+The flex (in production) is drawn for 36.7 mm cells + 0.254 mm insulators, pitch 36.954. EVE rev E: 36.35 ± 0.50 mm (page read by main-battery). `tab_fe.py`, linear, spine centred on T3, ring clearance not counted; ⚠️ calculated, not measured:
+
+| Cell [mm] | T2/T4 offset, strain | T1/T5 offset, strain | Spine shift if the stack's front is fixed |
+|---|---|---|---|
+| 36.35 | 0.70 mm, 0.90 % | 1.05 mm, 0.43 % | 1.40 mm |
+| 35.85 | 1.70 mm, 2.20 % | 2.55 mm, 1.03 % | 3.40 mm |
+
+- Accepted before for 2.85 mm of growth: 0.72 mm (0.90 %) and 1.06 mm (0.43 %). Growth goes the other way, so it relieves a thin stack.
+- **Limit: fit as is if the 8 bare cells total ≥ 290.7 mm.** Below that, move the busbars' M3 tap holes to the flex pattern (x ±110.86, ±73.91, 0 about T3); no flex change, no added part.
+- The tail has 2.6 mm slack; T3 to J201 must stay within it, so the end that is fixed matters (main-battery).
+- Open: Chris's clamped-stack measurement, then recheck against the new tap positions before the busbars are ordered.
