@@ -14,5 +14,5 @@ From firmware's 1678 and 1681:
 - New bench rows: BQ host watchdog drives DDSG and DCHG low, and what it does when SPI returns; DDSG and DCHG in CONFIG_UPDATE; +5 V ramp down and +3V3 off with +5 V up; a download started over USB; shunt counter against data when read faster than it converts.
 
 From `harness` (its message 1679):
-- Step 22, before J203 goes in: C02 pin 4 to the 2151 inverter stud, pin 6 to node A, pin 2 to its own loose ring, each under 1 Ω, no other pair connected. A black ring on the 5191 stud would send pack current through the board's ground and C01.
+- Step 22, before J203 goes in: C02 pin 4 to the 2151 inverter stud, pin 6 to node A, pin 2 to its own loose ring, each under 1 Ω, and no steady short between any two pins (pins 4 and 6 see the inverter's input capacitors by then, so that reading can start low and climb). A black ring on the 5191 stud would send pack current through the board's ground and C01.
 - Step 19: C01 joins the shunt pigtail by signal, not by number (`cables/pin-check-AH.md` section 2).

@@ -15,7 +15,7 @@
 - **Bring-up order, open:** `pcb-bringup-review` is re-checking ddef4c1a. Don't edit `bringup.md` or `bench-checks.md` until it reports; then make one batch and send main-battery "clean" with every step whose text changed after ddef4c1a (step numbers stay). The batch is in `bms/design/bringup-pending.md`.
 - **BQ host watchdog** proposed to `firmware` 24 Dec (`bms/design/parts/gv14-driver.md` section 7a). When firmware confirms the 2 s delay: add the rows to `parts/bq76952.md` section 7.3, get a fresh review (OTP is permanent), firmware regenerates `otp_table.h`.
 0. LED and flex shipping, est. 28 Dec: post on PCB-22.
-1. Flex against thinner cells: done. Taps are halfway in the CAD and in the five busbar DXFs (c0e66986, read off the files 24 Dec: 0.52 mm and 0.35 mm from the flex holes, as planned). C00 and C02 go at the two ends of the stack.
+1. Flex against thinner cells: done. Taps are halfway in the CAD and in the five busbar DXFs (c0e66986). C00 and C02 go at the two ends of the stack.
 
 ## Where things are
 - Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.
