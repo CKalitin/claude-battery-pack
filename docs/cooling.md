@@ -59,7 +59,17 @@ From the vector data of MEAN WELL's derating curve (NTS-400P-SPEC 2026-03-26, pa
 - **What the model can't say:** how much of the 18 CFM reaches the inverter's DC end (it faces the charger and the inverter, and 61 of the inverter's 100 mm width); recirculation with no front exhaust. ⚠️ Bench test at 400 W.
 - **Losing options** (all in MB-13): 50 × 15 (10.8 CFM), 60 × 15 (14.7 CFM, moves the flex connector), 120 × 15 (28.7 CFM, case 14 mm longer), 80 × 25 (does not fit), 80 off-centre.
 
-## Fan fed from the pack instead of the inverter (24 Dec 2026, asked by ops; in review with pcb and firmware, not in the design)
+## Fan fed from the pack instead of the inverter (24 Dec 2026, asked by ops; dropped after firmware's review)
+
+**Result: not done. The fan stays on the inverter's CN100, cable C09 as quoted.** What firmware found by reading its code (not simulated or measured):
+
+- **Fan across the coil: an open coil would look healthy.** The board finds one only at rest, from the coil's low side being low. The fan pulls that line up, so the check is lost, at boot and after every opening. With open contacts and no load the page would say "closed" for about 37 s; with the charger running, until the wall power goes.
+- **Fan behind the contactor: precharge fails.** 1.7 to 2.6 V across R911 never gets under the 1.0 V limit, and the self-test fails too.
+- **It wouldn't raise the current limit anyway.** The firmware can't see whether a fan turns, and a failed fan is silent, so the limit has to hold without airflow with or without this change.
+
+**If the temperature run shows that airflow is needed:** the feed may touch neither the coil's low side nor LOAD+. One idea, not worked out ⚠️: from the fused B+ through a thermal switch at the strap. A switch stuck closed would draw about 4 Ah a day from a pack that is off. A fan output with a speed signal on the next board version would also let the firmware see the fan.
+
+The proposal as it was reviewed:
 
 **Why:** the inverter's CN100 stops the fan in its power saving mode, so a DC-only load probably gets no airflow. At 175 A in a 25 °C room that is 112 °C at the hottest joint against 87 °C with the fan (docs/power-train.md).
 
