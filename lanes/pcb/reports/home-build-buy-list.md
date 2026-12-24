@@ -27,8 +27,8 @@
 | 7 | [Anderson 1327 red housing](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/1327/10647415) | C13 | 3 | 1.17 | 3.51 |
 | 8 | [Anderson 1327G6 black housing](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/1327G6/10650567) | C14 | 3 | 1.17 | 3.51 |
 | 9 | [Anderson 261G2-LPBK 45 A contact](https://www.digikey.ca/en/products/detail/anderson-power-products-inc/261G2-LPBK/10650325) | C13, C14 | 7 | 1.70 | 11.90 |
-| 10 | [Schurter 3-144-633 inlet (⚠️ 0 in stock on 18 Dec)](https://www.digikey.ca/en/products/detail/schurter-inc/3-144-633/21665437) | C15, C17 | 1 | 4.11 | 4.11 |
-| 11 | [L-com ACPWRC-C13LR right-angle C13 (5 in stock on 18 Dec)](https://www.digikey.ca/en/products/detail/l-com/ACPWRC-C13LR/24748204) | C15 | 1 | 53.92 | 53.92 |
+| 10 | [Schurter 3-144-633 inlet (⚠️ was out of stock on 18 Dec, check first)](https://www.digikey.ca/en/products/detail/schurter-inc/3-144-633/21665437) | C15, C17 | 1 | 4.11 | 4.11 |
+| 11 | [L-com ACPWRC-C13LR right-angle C13 (⚠️ check stock first)](https://www.digikey.ca/en/products/detail/l-com/ACPWRC-C13LR/24748204) | C15 | 1 | 53.92 | 53.92 |
 | 12 | [Qualtek Q5-3X-1/4-01-QB48IN-25 heat shrink, 4 ft (inlet joints)](https://www.digikey.ca/en/products/detail/qualtek/Q5-3X-1-4-01-QB48IN-25/754972) | C15, C17 | 1 | 6.11 | 6.11 |
 | 13 | [Qualtek Q5-3X-3/8-01-QB48IN-25 heat shrink, 4 ft (C13 plug jacket, 10 AWG ring barrels)](https://www.digikey.ca/en/products/detail/qualtek/Q5-3X-3-8-01-QB48IN-25/754974) | C11 to C15 | 1 | 6.72 | 6.72 |
 | 14 | [Qualtek Q2-F3X-1/4-01-QB48IN-25 heat shrink, 4 ft (outlet L and N joints)](https://www.digikey.ca/en/products/result?keywords=Q2-F3X-1%2F4-01-QB48IN-25) | C16 ends | 1 | 3.92 | 3.92 |
