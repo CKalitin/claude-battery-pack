@@ -8,7 +8,7 @@
 - **The wire on lines 18 and 19 has margin,** and covers the final lengths.
 
 - **C13 and C14 were wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M4 screw in the negative busbar, with a smaller ring (line 20); the screw and washer are on the pack's main parts list. The quantities below now cover two wires per pole, with the same spares as before.
-- **Cut only to the rev AH sheets.** Their lengths are final: main-battery's full pack check passed on 24 December.
+- **Don't cut any cable yet.** The design is changing for the one-night build, so some rev AH lengths are out of date. Rev AI will replace them. These cables may also be bought ready-made instead; then most of this list falls away.
 
 ## What changed since the 18 December list
 
@@ -22,8 +22,8 @@
 | Line | Part | For | Buy | Price each (CAD) | Line total (CAD) |
 |---|---|---|---|---|---|
 | 1 | [Panduit PN18-6R-C ring, M3, 22-18 AWG (red)](https://www.digikey.ca/en/products/detail/panduit-corp/PN18-6R-C/317909) | C03, C17 | 11 | 2.13 | 23.38 |
-| 2 | [Panduit PN18-8R-C ring, M4, 22-18 AWG (red)](https://www.digikey.ca/en/products/result?keywords=PN18-8R-C) | C17 | 4 | 2.29 | 9.16 |
-| 3 | [TE 35605 ring, M4, 12-10 AWG (yellow): the earth splice](https://www.digikey.ca/en/products/detail/te-connectivity-amp-connectors/35605/293063) | C15, C17 | 4 | 2.48 | 9.92 |
+| 2 | [Panduit PN18-8R-C ring, M4, 22-18 AWG (red)](https://www.digikey.ca/en/products/result?keywords=PN18-8R-C) | C15, C17 (6 used, 2 spare) | 8 | 2.29 | 18.32 |
+| 3 | [TE 35605 ring, M4, 12-10 AWG (yellow): the earth splice](https://www.digikey.ca/en/products/detail/te-connectivity-amp-connectors/35605/293063) | **not needed** (24 Dec: each earth wire gets its own ring, line 2) | 0 | 2.48 | 0.00 |
 | 4 | [Panduit PN10-56R-D ring, M8, 12-10 AWG (yellow)](https://www.digikey.ca/en/products/detail/panduit-corp/PN10-56R-D/451638) | C11 to C14 | 9 | 1.40 | 12.60 |
 | 5 | [Panduit FSD82-12-C ferrule, 10 AWG](https://www.digikey.ca/en/products/detail/panduit-corp/FSD82-12-C/448673) | **not needed** (24 Dec: bare wire goes straight into the charger's clamp) | 0 | 1.05 | 0.00 |
 | 6 | [Panduit DNF10-250FIB-D push-on, 12-10 AWG (relay pins 30 and 87)](https://www.digikey.ca/en/products/detail/panduit-corp/DNF10-250FIB-D/448080) | C10, C11 | 8 | 1.43 | 11.44 |

@@ -60,16 +60,28 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 | CN301 (remote) | 63.5 | 63.3 |
 | CN500 (AC out) | 78 | 77.6 |
 
-**Proposed for rev AI (24 Dec): C02's red B+ wire and ring rated for heat.** Its ring sits on the main fuse's top nut; main-battery's heat model gives 87 °C there at 175 A, up to 128 °C after a 300 A burst in a 40 °C room (`docs/power-train.md`).
+**For rev AI (24 Dec, main-battery 1805): the lid earth stud moves to (123, 39) and takes four single rings.** Panduit PN18-8R-C, one per lead, 18 AWG; the shared TE 35605 splice is gone, so no crimp is made over the live pack. ⚠️ Provisional until main-battery's full CAD check has run; the sheets are not changed yet.
+| On the stud, from the lid down | Ring angle, from +x toward +y | Other end | Route | Cut (rev AH) | Slack |
+|---|---|---|---|---|---|
+| 1. C17 outlet earth | 238° | outlet G lug, soldered | 90 mm | 130 mm (120) | 21 mm |
+| 2. C17 inlet earth | 69° | inlet PE lug, soldered | 86 mm | 130 mm (80) | 24 mm |
+| 3. C15 earth | 291° | charger C13 PE screw, bare | 190 mm | 460 mm (460) | about 250 mm |
+| 4. C17 chassis lead | 121° | front stud F1, PN18-8R-C, tongue −y | 145 mm | 400 mm (370) | 216 mm |
+
+- Slack = cut − route − 19.3 per ring (recalculated ✓). C15's L and N have 189, C16's 198 (calc from the rev AH sheet), so if the lid falls the chassis lead goes taut after both.
+- To change: C15, C16, C17 in `make_sheets.py`, `maker_rules.py`, `bom.csv`. PN18-8R-C: 6 used instead of 2.
+
+**Proposed for rev AI (24 Dec): C02's red B+ wire and ring rated for heat.** Its ring sits on the main fuse's top nut; main-battery's heat model gives 87 °C there at 175 A, 128 to 132 °C after a 300 A burst in a 40 °C room (`docs/power-train.md`).
 | | Rev AH | Proposed |
 |---|---|---|
 | Wire | Alpha 3075, PVC, 105 °C, OD 2.82 | [CNC Tech 1332-18-1-0500-004-1-S](https://www.digikey.ca/en/products/detail/cnc-tech/1332-18-1-0500-004-1-S/26737548): 18 AWG 19 strands, red FEP, UL1332, 300 V, 200 °C, OD 1.85, nickel-coated copper; CAD 2.35 a foot, in stock, 24 Dec |
-| Ring | Panduit PN18-56R-C, nylon, 105 °C ✓ drawing A41543 note 5B | [TE 34114](https://www.digikey.ca/en/products/detail/te-connectivity-amp-connectors/34114/172614): bare tinned copper, M8, 22-16 AWG, 170 °C (distributors' figure ⚠️, TE drawing not read); CAD 0.68, in stock, 24 Dec |
+| Ring | Panduit PN18-56R-C, nylon, 105 °C ✓ drawing A41543 note 5B | [TE 34114](https://www.digikey.ca/en/products/detail/te-connectivity-amp-connectors/34114/172614): bare tinned copper, M8, 22-16 AWG, 170 °C max ✓ TE drawing C-34114 rev D3; CAD 0.68, in stock, 24 Dec |
 
 - Fits: Mini-Fit 39-00-0038 takes 1.30 to 3.10 OD; the 34114 takes 509 to 3260 CMA and the wire is 1679 (calc). ⚠️ Nickel-coated strands in a tin contact: sample pull test and millivolt-drop check.
 - Alternates: ring Panduit P18-56R-C (150 °C ✓ drawing A41263, DigiKey out of stock, 10 weeks); wire CNC Tech 3135-18 red silicone (150 °C, OD 2.72).
+- **The other M8 rings stay nylon, 105 °C** (main-battery's model, 40 °C room, not measured): 50 A stud 84 / 90 °C, 30 A stud 75, node A 74, node B 78. If Chris picks 175 A with the fan stopped (MB-60), three of them pass 90 °C: look at C11 to C14 again.
 - Insulation: the Kapton already wrapped over the ring at README step 15. No sleeve added.
-- Ring stiff length from the hole: about 15.8 (calc) instead of 21.8. Length 162 stays until main-battery routes it.
+- Ring from TE's drawing ✓: hole centre to barrel end 15.70 max (was 21.8 to the sleeve end), width 11.91, hole 8.33, barrel OD 3.58 max and bore 1.55 min, tongue 0.79. The insulation (1.85) stops at the barrel mouth. Length 162 stays until main-battery sends the new route.
 
 **Rev AG (24 Dec):** C14's note names the PN10-8R-L ring and the M4 screw; no length changed.
 
