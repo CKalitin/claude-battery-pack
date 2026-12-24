@@ -1,6 +1,6 @@
 """Checks of dashboard/next.html against the pretend pack of next_server.py. Run: python3 next_test.py [screenshot folder] [part], part = one of the names at the bottom, or several with commas (default: all, one after another).
 NEXT_PAGE=<file> tests another copy of the page; next_mutate.py uses that to show that the tests can fail."""
-import json, os, sys, tempfile
+import re, json, os, sys, tempfile
 from next_server import *
 from playwright.sync_api import sync_playwright
 OUT=os.path.join(sys.argv[1] if len(sys.argv)>1 else tempfile.mkdtemp(),""); PART=sys.argv[2] if len(sys.argv)>2 else ""; os.makedirs(OUT,exist_ok=True)
@@ -63,7 +63,7 @@ def data(b):
     # analysis from the 10 min records
     g.click("#pg-analysis"); g.wait_for_selector("#dys rect",state="attached"); R=p.records(int(time.time())); T(abs(g.evaluate("REC.length")-len(R))<=1,"all records read"); out=sum(struct.unpack_from("<H",r,12)[0] for r in R)/50; T(abs(g.evaluate("REC.reduce((s,r)=>s+r.out,0)")-out)<out*.01,"energy of two weeks"); T("3.9 m\u03a9" in g.inner_text("#iv-a") or "4.0 m\u03a9" in g.inner_text("#iv-a"),"resistance from the two levels: "+g.inner_text("#iv-a"))
     T(g.evaluate("DAY.filter(d=>!d.cov).length")>=1 and "kWh" in g.inner_text("#dys-a"),"days off stay empty"); T(g.evaluate("[...document.querySelectorAll('*')].every(e=>getComputedStyle(e).textTransform==='none')"),"no capitals by style (m\u03a9)")
-    g.locator("#dys").hover(position={"x":300,"y":120}); T("kWh out" in g.evaluate("$('dys').textContent") and "kWh in" in g.evaluate("$('dys').textContent") and "kWh in" in g.inner_text("#dys-a"),"day bars answer the pointer"); g.context.close()
+    g.locator("#dys").hover(position={"x":300,"y":120}); T(re.search(r": [\d.]+ k?Wh out, [\d.]+ k?Wh in",g.evaluate("$('dys').textContent")) and "kWh in" in g.inner_text("#dys-a"),"day bars answer the pointer"); g.context.close()
 def states(b):
     for w,h in ((1280,720),(1920,1080),(390,844),(360,640),(844,390),(768,1024)):
         p.set("normal"); g=page(b,w,h); ready(g); g.wait_for_timeout(250); T(g.evaluate("document.documentElement.scrollWidth<=innerWidth"),f"{w}x{h} no sideways scroll"); r=g.evaluate("(()=>{const a=$('pack').getBoundingClientRect(),s=$('say').getBoundingClientRect();return[a.bottom,a.left,a.right,s.right,s.bottom,s.left]})()"); T(r[0]<=h+1 and r[1]>=0 and r[2]<=w+1 and r[3]<=w,f"{w}x{h} pack and summary fit the first screen {r}")
@@ -130,6 +130,16 @@ def restart(b):   # the pack restarts while the page is open
     p.set("fresh"); g=page(b); ready(g,False); g.click("#rg-600"); g.wait_for_function("SEC.rows.length>3"); a=g.evaluate("SEC.up0"); p.dead=True; g.wait_for_selector("body.stale"); p.restart(300,"CLOSED"); p.dead=False; g.wait_for_selector("body:not(.stale)"); g.wait_for_function("boot===4"); g.wait_for_function("SEC.rows.length>5"); T(a<100 and g.evaluate("SEC.up0")>=300 and g.evaluate("SEC.rows.length>3&&SEC.rows.every(r=>r)"),f"boot number changed: old rows dropped even when the uptime is higher {a} {g.evaluate('[SEC.up0,SEC.rows.length,SEC.rows.filter(r=>!r).length,L.t,hb]')}"); g.context.close()
 def light(b):
     p.set("normal"); g=page(b,390,844,color_scheme="dark"); ready(g); T(g.evaluate("getComputedStyle(document.body).backgroundColor")=="rgb(255, 255, 255)" and g.evaluate("getComputedStyle(document.documentElement).colorScheme")=="light","a device in dark mode gets the light page"); g.context.close()
+def pointer(b):   # the pointer's time on the axis: what it touches goes whole, and no two texts of the axis overlap
+    p.set("gaps")
+    for w,h in ((360,640),(390,844),(1280,720)):
+        g=page(b,w,h); ready(g); g.locator("#lay").scroll_into_view_if_needed(); bad=[]; hid=0
+        for k in range(61):
+            q=g.evaluate("""k=>{cur=G.lx+(G.Rr-G.lx)*k/60;point();const B=[...document.querySelectorAll('#time text,#over .at')].filter(t=>+t.getAttribute('y')>G.by&&getComputedStyle(t).display!=='none').map(t=>[t.textContent,t.getBoundingClientRect(),t.getAttribute('y')]),R=[];
+              B.forEach((a,i)=>B.slice(i+1).forEach(c=>{if(a[1].left<c[1].right&&a[1].right>c[1].left&&a[1].top+3<c[1].bottom&&a[1].bottom-3>c[1].top)R.push(a[0]+' / '+c[0])}));const at=document.querySelector('#over .at').getBoundingClientRect();
+              return{R,cover:[...document.querySelectorAll('#over rect')].filter(r=>+r.getAttribute('y')>G.by).length,hid:[...document.querySelectorAll('#time .ax')].filter(t=>t.style.display==='none').length}}""",k); bad+=q["R"]+["a white patch"]*q["cover"]; hid+=q["hid"]
+        T(not bad and hid>0,f"pointer's time at {w} px: no axis text is covered in part {sorted(set(bad))[:6]} {hid}"); g.evaluate("cur=G.x(G.t1-20.6*3600);point()"); g.locator("#time").screenshot(path=OUT+f"pointer-{w}x{h}.png")
+        g.evaluate("cur=null;point()"); T(g.evaluate("[...document.querySelectorAll('#time .ax')].every(t=>t.style.display!=='none')"),f"pointer gone at {w} px: every axis time is back"); g.context.close()
 def measured(b):   # records whose current or voltage was missing for part of the time (api.md, "Energy not measured")
     t=lambda i:g.inner_text(i).replace("\u00a0"," "); up=lambda r:struct.unpack_from("<IIHHHHH",r); an=lambda:(g.click("#pg-analysis"),g.wait_for_selector("#dys rect",state="attached"))
     hov=lambda i,k,n:(g.locator(i).scroll_into_view_if_needed(),(lambda x:g.mouse.move(x["x"]+44+(k+.5)*(x["width"]-44)/n,x["y"]+100))(g.locator(i).bounding_box()),g.evaluate("i=>$(i).textContent",i[1:]))[2]
@@ -142,17 +152,19 @@ def measured(b):   # records whose current or voltage was missing for part of th
     a,c=round(q["c"]/3600),round(q["t"]/3600); w=f"{a} of {c} h measured"; s=t("#dys-a"); T("at least" in s and s.count("measured")==1,"days: at least, said once: "+s); T("at least" in t("#pk-a") and "measured" in t("#pk-a"),"peak: at least: "+t("#pk-a")); T(w in t("#pwr-a"),f"power levels: {w}: "+t("#pwr-a")); T("time measured" in t("#typ-a"),"mean power is for the time measured: "+t("#typ-a"))
     h=c-a; T(all(f"Not known for {k} h" in t(i) for i,k in (("#lvl-a",h),("#tmp-a",h))) and "Never seen" in t("#lvl-a"),f"charge and temperature: {h} h not known: "+t("#lvl-a")+" "+t("#tmp-a")); T(abs(g.evaluate("[...$('lvl').querySelectorAll('rect')].length&&REC.filter(r=>r.cov&&r.soc!=null).reduce((s,r)=>s+r.cov,0)")-q["c"])<700,"hours not known are in no bar")
     D=g.evaluate("DAY.map((d,k)=>({k,c:d.cov,t:d.tot,o:d.out,pk:d.pk,g:d.s.filter(v=>v).length}))"); no=[d["k"] for d in D if d["t"] and not d["c"]]; some=[d for d in D if 0<d["c"]<d["t"]]; ok=[d for d in D if d["c"] and d["c"]==d["t"]]; T(len(some)>=2 and len(ok)>=5,f"the test has incomplete and complete days {len(some)} {len(ok)}")
-    d=max(some,key=lambda d:d["t"]-d["c"]); hov("#dys",d["k"],14); s=t("#rid-a"); T("at least" in s and "measured" in s and "at least" in tip("dys") and "at least" in tip("pk"),f"an incomplete day says so: {s} | {tip('dys')} | {tip('pk')}"); g.screenshot(path=OUT+"partial-day-1280x720.png",full_page=True)
+    d=max(some,key=lambda d:d["t"]-d["c"]); g.evaluate("k=>{DAY[k].out=DAY[k].pk=0;day=null;day=k;byday()}",d["k"]); T("no load seen" in tip("pk") and " 0 W" not in tip("pk"),"an incomplete day without a load: no \"at least 0 W\": "+tip("pk")); g.evaluate("k=>{DAY[k].pk=40;day=null}",d["k"]); g.evaluate("k=>{day=k;byday()}",d["k"]); s=t("#rid-a"); T("under 1 Wh out seen" in s and "at least 0 " not in s+tip("dys") and "measured" in s and "under 1 Wh out seen, at least" in tip("dys") and "at least" in tip("pk"),f"an incomplete day says so: {s} | {tip('dys')} | {tip('pk')}"); g.screenshot(path=OUT+"partial-day-1280x720.png",full_page=True)
+    q=g.evaluate("[0,12,99,100,1234].map(kwh)"); T(q==["0 Wh","12 Wh","99 Wh","0.1 kWh","1.2 kWh"],f"below 0.1 kWh in Wh {q}");
+    g.evaluate("for(const r of REC)r.out/=50;anal()"); d=max(some,key=lambda d:d["o"]); g.evaluate("k=>{day=k;byday()}",d["k"]); s=t("#rid-a"); T(re.search(r"at least [1-9]\d? Wh out",s) and re.search(r"at least [1-9]\d? Wh out",tip("dys")),f"a day with little energy says how many Wh: {s} | {tip('dys')}"); T(re.search(r"at least [1-9]\d? Wh out",t("#dys-a")),"the average too: "+t("#dys-a")); g.evaluate("for(const r of REC)r.out*=50;anal()")
     d=ok[1]; hov("#dys",d["k"],14); s=t("#rid-a"); T("least" not in s and "measured" not in s and "least" not in tip("dys")+tip("pk"),f"a complete day gets no extra text: {s}")
     T(g.evaluate("(()=>{const r=REC.filter(r=>r.cov===300&&r.tot===600);return r.length===1})()"),"one half-measured record"); z=g.evaluate("(()=>{const r=REC.find(r=>r.cov===300),m=r.ux+300,d=DAY[dnum(m)-today()+13],k=Math.floor((m+tz(m))%86400/600);return[d.s[k],r.out*12,d.s[k][0]*3600/d.s[k][1],r.out*6]})()"); T(abs(z[1]-z[2])<.01,f"mean power over the measured 5 min, not the 10 {z}")
     ZL="""([i,k,n])=>{const e=$(i),w=e.parentElement.clientWidth,bw=(w-44)/n,x=44+(k+.5)*bw;return[...e.querySelectorAll('line[stroke="#161616"]')].some(l=>+l.getAttribute('x1')<x&&+l.getAttribute('x2')>x)}"""
     z=[d for d in ok if d["o"]==0 and d["pk"]==0 and d["g"]==144]; T(len(z)>=1,"the test has a day of truly 0 W"); 
-    if z: k=z[0]["k"]; hov("#dys",k,14); s=t("#rid-a"); T("0.0 kWh out" in s and "least" not in s and "0.0 kWh out" in tip("dys") and " 0 W" in tip("pk") and g.evaluate(ZL,["dys",k,14]),f"truly 0 W is 0, with its line: {s} | {tip('dys')} | {tip('pk')}")
+    if z: k=z[0]["k"]; hov("#dys",k,14); s=t("#rid-a"); T(": 0 Wh out" in s and "least" not in s and ": 0 Wh out" in tip("dys") and " 0 W" in tip("pk") and g.evaluate(ZL,["dys",k,14]),f"truly 0 W is 0, with its line: {s} | {tip('dys')} | {tip('pk')}")
     T(len(no)>=1,"the test has a day with nothing measured"); 
     if no: T(not g.evaluate(ZL,["dys",no[0],14]) and not g.evaluate(ZL,["pk",no[0],14]) and D[no[0]]["g"]==0,"a day with nothing measured has no zero line, no bar and no curve")
     g.context.close(); p.set("half"); g=page(b,360,640); ready(g); an(); s=t("#rid-a"); T("at least" in s and all("of" in t(i) for i in("#dys-a","#pwr-a")),"every record half measured: "+s+" "+t("#dys-a")); cut=g.evaluate("[...document.querySelectorAll('svg text')].filter(t=>{const r=t.getBoundingClientRect();return r.width&&(r.left<0||r.right>innerWidth+1)}).map(t=>t.textContent)"); T(not cut,f"phone: no label cut off {cut}")
     o=g.evaluate("(()=>{const r=$('dys').querySelector('text.r:last-of-type');const T=[...$('dys').querySelectorAll('text')],u=T.find(t=>t.textContent==='kWh').getBoundingClientRect(),q=T.find(t=>t.textContent.includes('at least')).getBoundingClientRect();return q.left-u.right})()"); T(o>=0,f"phone: the day's text clears the unit {o}"); g.screenshot(path=OUT+"half-360x640.png",full_page=True); g.context.close()
-PARTS=dict(measured=measured,data=data,states=states,control=control,latch=latch,question=question,forget=forget,restart=restart,light=light)
+PARTS=dict(pointer=pointer,measured=measured,data=data,states=states,control=control,latch=latch,question=question,forget=forget,restart=restart,light=light)
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     for k,fn in PARTS.items():

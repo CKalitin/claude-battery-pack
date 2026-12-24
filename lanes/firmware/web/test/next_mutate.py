@@ -4,13 +4,19 @@ import os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE=os.path.dirname(os.path.abspath(__file__)); SRC=open(os.path.join(HERE,"../dashboard/next.html")).read()
 M=[   # part, check that must fail (start of its text), old text, new text
+("pointer","pointer's time at 360",'q>bb.x?"none":""','q>bb.x?"":""'),
+("pointer","pointer gone at","e.style.display=bb&&p<bb.x+bb.width&&q>bb.x?\"none\":\"\";","if(bb&&p<bb.x+bb.width&&q>bb.x)e.style.display=\"none\";"),
+("measured","a day with little energy","kwh=v=>v<100?","kwh=v=>v<0?"),
+("measured","an incomplete day says so",'l&&o<.5?"under 1 Wh out seen":',""),
+("measured","an incomplete day without a load",'DAY[k].pk?"at least ":"no load seen"','"at least 0 W"'),
+("measured","the average too","On average ${used(sum(w,q=>q.out)/w.length,dq)}","On average at least ${f(sum(w,q=>q.out)/w.length/1000,1)} kWh out"),
 ("measured","day of rows: energy",'${sh?"at least ":""}${wh(E[0])}','${wh(E[0])}'),
 ("measured","energy by the hour says",'+(sh?` At least this much: ${part(all,t1-t0)}.`:"")',''),
 ("measured","an hour without a voltage","v=Array(c).fill(null)","v=Array(c).fill(0)"),
 ("measured","energy is added as sent",'out:d.getUint16(o+12,true)/50,','out:d.getUint16(o+12,true)/50*(c?tot/c:1),'),
 ("measured","missing time is 5 min","tot-c<=2?tot:c","c"),
 ("measured","the unfinished record","tot=k===n-1&&","tot=k===n&&"),
-("measured","days: at least",'al=dq?"at least ":""','al=""'),
+("measured","days: at least","used(sum(w,q=>q.out)/w.length,dq)","used(sum(w,q=>q.out)/w.length,false)"),
 ("measured","peak: at least",'pt=(dq=tt>cv)?`, ${part(cv,tt)}`:""','pt=(dq=tt>cv,"")'),
 ("measured","charge and temperature:","tt+=r.tot;if(q==null","tt+=r.cov;if(q==null"),
 ("measured","an incomplete day says so","const lacks=q=>q.tot>q.cov","const lacks=q=>false"),
