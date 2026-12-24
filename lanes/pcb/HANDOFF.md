@@ -1,11 +1,11 @@
-# pcb handoff (20 Dec 2026)
+# pcb handoff (24 Dec 2026)
 
 **Goal:** the pack's PCBs (BMS, front LED board, flex sense harness) and its wiring harness drawings, plus vendor orders and quotes. Chris's words: `decisions.md`. Status: `STATUS.md`. History: `~/private-info/battery/pcb/from-repo-20261219/lane-private/` (not in git: this repo is public).
 
 ## Where things stand
 - **BMS:** paid at PCBWay 16 Dec (PW-board19 / PW-asm20), ships about 8 Jan. It can't change without a re-spin (~USD 370, 3–4 weeks).
-- **LED board:** NextPCB, waiting on [NextPCB sponsor contact] (PCB-22). **Flex:** NX-board14 on hold; approved answers posted on the EQ page 20 Dec 05:30 UTC (PCB-34), waiting for release.
-- **Cables:** `cables/make_sheets.py` is the single source, rev Z (final 10 AWG routes; relay stays where it is).
+- **LED board:** NX-asm12, first sample approved on the EQ page 24 Dec. **Flex:** NX-board14, released, in production since 23 Dec. Both est. 28 Dec; follow on PCB-22.
+- **Cables:** `cables/make_sheets.py` is the single source, rev AA (run y routes).
   - Run `python make_sheets.py --budget --quote`: 16 checks pass on 17 cables. Lengths use the ring hole-centre datum, about 18 mm more than main-battery's barrel-mouth cuts (agreed).
   - Vendors build C02, C04, C06–C09 and C16; Chris builds the rest (MB-44).
 - **PCB-30:** rev X sent to PCBWay ([PCBWay quote contact]) and NextPCB ([NextPCB support contact]) 19 Dec; waiting on their prices.
@@ -17,7 +17,7 @@
 2. Cables rev AA (22 Dec) reviewed and pushed: C10-C14 HOME BUILD, buy list (CAD 212 parts, 180 tools) on MB-44, cleared to order.
    - C10 and C05's 22 AWG AC_SENSE share one DNF10 on relay pin 30: sample crimps, 356 N / 36 N pull, Q5-3X-3/8 strain relief.
 3. C05 (vendor) is PROVISIONAL only for a push-on current rating: Panduit gives none for DNF18-250FIB-M; TE 108-2043 download gave 403. Then quote C05 (email needs Chris's OK).
-4. NextPCB cable price 21 Dec: USD 462.82 for 1 set, 913.04 for 2 (PCB-30). C16 and PCBWay pending; then put the choice to Chris. NextPCB coupon expires about 31 Dec.
+4. NextPCB cables, all 7: USD 484.86 for 1 set, 956.52 for 2 (PCB-30). PCBWay pending; put the choice to Chris by about 29 Dec (NextPCB coupon expires about 31 Dec).
 
 ## Where things are
 - Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.

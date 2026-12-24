@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: PCB-37 re-asked after the 24 Dec restore (LED sample approval lost); post it on NextPCB EQ page when Chris taps
-Blockers: Chrome down (host reboot needed, ops) blocks posting the PCB-37 approval on NextPCB; PCBWay cable price (PCB-30); flex release (PCB-34)
-Next step: C05 push-on current rating (Panduit DNF18 has none; TE 108-2043 blocked 403), then C05 quote to the vendors with Chris OK; cable prices to Chris on PCB-30 when PCBWay and C16 arrive (NextPCB coupon expires about 31 Dec)
+Current task: none active; waiting on vendors
+Blockers: PCBWay cable price (PCB-30); NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); [NextPCB sponsor contact] reply
+Next step: cable vendor choice to Chris on PCB-30 when PCBWay prices, by about 29 Dec at the latest (NextPCB coupon expires about 31 Dec); C05 push-on current rating, then its quote
 
-Last result: cables rev AA (22 Dec): main-battery run y routes, piggyback deleted, C10 and AC_SENSE crimped in one DNF10 on pin 30; independent review 0 blockers, 2 majors fixed; checks 16/16; C10-C14 HOME BUILD; buy list CAD 212 posted on MB-44, cleared to order
+Last result: 24 Dec: LED sample approved on the NextPCB EQ page (EQ closed, PCB-37 closed); flex released, in production since 23 Dec (PCB-34 closed); NextPCB cables USD 484.86 (1 set), 956.52 (2)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
@@ -23,4 +23,4 @@ Last result: cables rev AA (22 Dec): main-battery run y routes, piggyback delete
   - BMS fab PCBWay, or possibly NextPCB;
   - HVC rev 1.0 is the schematic style reference.
 
-Idle-ok: waiting on vendors (PCB-30, PCB-34)
+Idle-ok: waiting on vendors (PCB-30, PCB-22)
