@@ -30,6 +30,7 @@ static void rdall(uint32_t up, uint32_t days) { olen = 0; pc_days_bin(&d, up, da
 static bool order(void) { for (int k = 1; k < nr; k++) { const int16_t b = (int16_t)(R[k].boot - R[k - 1].boot); if (b < 0 || (b == 0 && R[k].up_s <= R[k - 1].up_s)) return false; } return true; }
 static void fresh(void) { memset(fl, 0xFF, sizeof fl); memset(erases, 0, sizeof erases); writes = 0; power_cut(); }
 static uint32_t h_up, h_by = 1; static int h_n; static void h_busy(void) { if (h_n++ >= 60) return; run(h_up, h_up + 600 * h_by, 1000); h_up += 600 * h_by; flush(); }   /* the main task works on between two sends */
+static int f_at; static void h_flush(void) { if (!--f_at) flush(); }   /* the queue goes to flash after that many sends */
 
 static void square(uint32_t period_ms) {   /* 0 / 340 W for an hour, 10 ms ticks, through the record only */
     char w[96]; fresh(); pc_mark_t m = {0}; const int V = 13200, on = 25758; double hi_s = 0, wh = 0, hist = 0; bool lev = true;
@@ -114,6 +115,8 @@ int main(void) {
     /* boot number wrap; reading while the main task works */
     fresh(); d.boot = 65535; run(0, 601, 1000); pc_days_seal(&d); flush(); power_cut(); ck("boot number wraps", d.boot == 0); run(0, 601, 1000); pc_days_seal(&d); flush(); power_cut(); rdall(5, 14); ck("... order kept", d.boot == 1 && nr == 4 && R[0].boot == 65535 && R[3].boot == 0);
     fresh(); run(0, 600 * 200, 1000); h_up = 600 * 200; hook = h_busy; olen = 0; pc_days_bin(&d, h_up, 99, &IO); hook = NULL; nr = (int)((olen - PC_HDR) / 48); memcpy(R, out + PC_HDR, (size_t)nr * 48); { bool all = nr >= 200; for (int k = 0; k < 200 && all; k++) all = R[k].up_s == 600u * (uint32_t)k; ck("records that move to flash while being read: each once, none lost", all && order()); }
+    { bool all = true; for (int k = 1; k <= 6; k++) { fresh(); run(0, 600 * 5 + 1, 1000); all = all && q.n == 5; f_at = k; hook = h_flush; olen = 0; pc_days_bin(&d, 600 * 5 + 1, 99, &IO); hook = NULL; nr = (int)((olen - PC_HDR) / 48); memcpy(R, out + PC_HDR, (size_t)nr * 48); all = all && q.n == 0 && nr == 6 && order(); }
+      ck("records already read from the queue, then moved to flash: not sent again", all); }
     for (int at = 0; at < 6; at++) { fresh(); h_by = at < 3 ? 1 : 20; t = 0; while (t < 600 * 85 * 40 || d.pos != (at < 3 ? 80 : 50)) { run(t, t + 600, 1000); t += 600; flush(); } h_up = t; h_n = at < 3 ? at * 20 : 60 - (at - 1); hook = h_busy; olen = 0; pc_days_bin(&d, t, 99, &IO); hook = NULL; nr = (int)((olen - PC_HDR) / 48); memcpy(R, out + PC_HDR, (size_t)nr * 48);
         bool all = nr > 30 * 85; int gaps = 0; for (int k = 1; k < nr; k++) gaps += R[k].up_s != R[k - 1].up_s + 600; ck("the log wraps into the sector being read: only that sector's records are missing", all && order() && gaps <= 1 && R[nr - 1].up_s + 600 >= h_up); }   /* the last three: 20 records written at once, past the place being read */
     ck("lock taken and given in pairs, never held while sending", !held && !bad_lock);

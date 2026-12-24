@@ -102,7 +102,7 @@ int main(void) {
     bin(700, 600); ck("asked in the first 10 ms of a second: the last 1 s row is a full one, no empty row", (olen - PC_HDR) / 28 == 600 && u32(out + 8) == 99 && col(599, PH_LO) == 100 && col(0, PH_LO) == 100);
     { pc_sample_t s = smp(700000, 10000); pc_hist_add(&h, &s); } bin(700, 600); ck("... after that sample: up to 699 s", u32(out + 8) == 100 && col(599, PH_LO) == 100);
     bin(705, 600); ck("no samples for 5 s: those rows are empty", u32(out + 8) == 105 && col(594, PH_LO) == 100 && col(595, PH_LO) == PC_HIST_NONE && col(599, PH_LO) == PC_HIST_NONE);
-    { bool ok = true; int all[3]; for (int w = 0; w < 3; w++) for (int k = 0; k < 400; k += k < 5 ? 1 : 61) { sends = 0; stop_at = k; olen = 0; if (w) pc_hist_json(&h, 700, w == 1 ? 600 : 86400, &IO); else pc_hist_bin(&h, 700, 0, 600, 7, &IO); if (!k) all[w] = sends; else if (sends != (k < all[w] ? k : all[w])) ok = false; }
+    { bool ok = true; int all[3]; for (int w = 0; w < 3; w++) for (int k = 0; k < 400; k++) { sends = 0; stop_at = k; olen = 0; if (w) pc_hist_json(&h, 700, w == 1 ? 600 : 86400, &IO); else pc_hist_bin(&h, 700, 0, 600, 7, &IO); if (!k) all[w] = sends; else if (sends != (k < all[w] ? k : all[w])) ok = false; }
       stop_at = 0; ck("the reader is gone: nothing more is sent, from the first piece on, in every format", ok && all[0] == 601 && all[1] > 300 && all[2] > 50 && !held); }
     ck("lock taken and given in pairs, never held while sending", locks && !held && !bad_lock);
     printf("%d checks, %d failures\n", n, f); return f != 0;

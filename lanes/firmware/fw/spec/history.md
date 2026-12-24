@@ -104,7 +104,7 @@ The firmware knows only the time since boot: it is its own Wi-Fi network without
 
 ## Tests
 `make test_hist test_days && python3 test_hist.py && ./test_days` in `fw/sim`. `mutate_hist.py` holds the mutants; run it through `heavy-run`.
-2026-12-24, merged with website control and the new page: `test_hist` 60 checks, `test_hist.py` 7, `test_days` 209, 0 failures. 66 mutants, all caught: 65 in the full run, the last one after a test was added for it. ESP builds: off 970,489 B, core on 996,661 B, bring-up 990,433 B of the 3 MB slot.
+2026-12-24, after the independent review: `test_hist` 64 checks, `test_hist.py` 7, `test_days` 259, page tests 206, 0 failures. 81 mutants, all caught: 79 in the full run, the last two after a test was added for each. ESP builds: off 970,957 B, core on 997,349 B, bring-up 990,885 B of the 3 MB slot; static RAM 128,544, 144,056 and 130,992 B.
 
 ## Open
 - ⚠️ The new partition needs one flash over USB. An update over Wi-Fi doesn't change the partition table; without the partition the history works from RAM only and says so on the console.
