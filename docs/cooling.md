@@ -71,9 +71,12 @@ From the vector data of MEAN WELL's derating curve (NTS-400P-SPEC 2026-03-26, pa
 | Fuse | coil pick-up 3.9 A for 75 ms plus fan 0.26 A max, under 5 A |
 | Fan voltage | rated 10.8 to 13.2 V, starts at 7 V (Same Sky CFM-80CF). Pack 14.2 V at the end of a charge; two diodes at about 0.7 V each ⚠️ leave 12.8 V, 13.2 V at the 14.6 V limit, 10.6 V at a 12.0 V pack, just under its range |
 | Coil | Sensata: "No external diodes should be added across the coil." These two point the other way: they block the opening kick, so the contactor opens as before. Without them the kick would reach the fan backwards |
-| Sleeve | CWT-9002 takes 1250 to 3500 CMA; 22 AWG twice plus the fan's 26 AWG is about 1540 |
+| Sleeve | CWT-9002 takes 1250 to 3500 CMA; 22 AWG twice plus the fan's 26 AWG is about 1540. The GV14 lead's gauge is unconfirmed ⚠️: about 1914 if it is 20 AWG, 3477 if 16 AWG, almost the limit (harness, 24 Dec) |
+| Wire in the sleeve | TE's CWT-9002 drawing asks for wire rated ≥ 85 °C. **The fan's own leads are UL1007, 80 °C, so they may not go into the sleeve.** Both, black too, first join a short piece of ≥ 105 °C wire, and that piece goes into the sleeve |
 | Draw | 0.17 A typical, 0.26 A max, about 2.2 W, only while the contactor is closed; the coil holds at 0.23 A |
 
 **Alternatives, not chosen:** a tap behind the contactor with its own fuse (probably blocks precharge: 0.17 to 0.26 A through R911, 10 Ω, is 1.7 to 2.6 V, and `pack_core.c` wants LOAD+ within 1.0 V in 600 ms ⚠️ firmware to confirm; also two more rings on the power studs); a spare board output (none found); a thermal switch at the strap (one more part, whose failure is silent; saves only the 2.2 W).
 
 **Open:** ⚠️ the fan's leads (300 ± 10 mm) probably need about 100 mm more, which the diode piece can give, route not drawn; ⚠️ the fan is then spliced to the bay and no longer unplugs; ⚠️ release time with a diode shorted; ⚠️ an open coil could look healthy to the board's coil sense, because the fan also pulls that line up; ⚠️ a failed fan is still silent, so 175 A must stay survivable without airflow.
+
+**What it changes in the orders if accepted** (harness, 24 Dec): cable C09 as quoted (rev X, vendor buys the fan) drops out: USD 110.19 at NextPCB, USD 38.08 at PCBWay, both before shipping, no order placed. The fan (Same Sky CFM-8015CF-130-301), the fuse with its holder and the two 1N4007 then have to be bought. **To keep the hand work off the build night, a new C09 made by a vendor is preferred:** fan with fuse, diodes and two ≥ 105 °C tails already fitted, so only the two sleeve joints of C04 are left, which are made anyway. No quote for that yet.
