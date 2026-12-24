@@ -11,19 +11,42 @@ static void view(ctl_t *c, const ctl_in_t *in) {
     n.close_ok = ctl_close_allowed(c->h, c->r); n.min_cell_mv = mn;
     wc_update(&c->view, n, in->ev != BTN_NONE);
 }
+static uint32_t faults(const ctl_t *c) { return (c->core && c->core->state == PC_FAULT ? 1u + c->core->fault : 0u) << 16 | (c->r->latched ? 1u + c->r->fault : 0u); }   /* both latches, 0 = none */
+/* One rule (spec/web-control.md rule 6): a press counts only if, for CTL_REST_MS before it, the pack was not active, the debounced button was up, and no contact touched during that rest.
+ * A self-test counts as activity. busy_t is the one timer, restarted by any of these; once the rest is over, a bounce at the start of a press doesn't restart it. What the press may do is settled when it goes down */
+void ctl_button(ctl_t *c, const ctl_in_t *in) {
+    const bool act = c->core && c->core->state != PC_READY && c->core->state != PC_FAULT;   /* before the core runs: an open in this same tick counts as active */
+    const bool stop = act || in->jobs != c->jobs; c->jobs = in->jobs;   /* a self-test or a precharge retry holds this task up: nobody watched the button, so it counts as activity */
+    if (in->now_ms - c->busy_t >= CTL_REST_MS) c->busy = false;
+    if (stop || in->held || (c->busy && in->btn_down)) { c->busy = true; c->busy_t = in->now_ms; }
+    if (stop || (in->btn_down && c->up)) { c->may = !c->busy; c->flt = c->may ? faults(c) : 0; }
+    c->up = !in->btn_down;
+    if (in->ev != BTN_NONE) c->lng = in->ev == BTN_LONG ? c->flt : 0;
+}
 static void result(ctl_t *c, bool ok, const char *why) { c->res.set = true; c->res.ok = ok; c->res.why = why; }
 ctl_out_t ctl_tick(ctl_t *c, const ctl_in_t *in, const ctl_io_t *io) {
-    wc_cmd_t w = WC_NONE;
+    wc_cmd_t w = WC_NONE; bool ota = false, open = false;
     view(c, in);                                                     /* first: a request is judged against this tick's state, not the last one's */
-    if (io->lock(io->ctx, false)) {
+    ctl_button(c, in);
+    const bool got = io->lock(io->ctx, false);
+    if (got) {
         if (c->res.set) { wc_done(c->wc, c->res.ok, c->res.why); c->res.set = false; }
-        w = wc_step(c->wc, &c->view, in->now_ms); io->unlock(io->ctx);
+        open = c->wc->phase == WC_PENDING && c->wc->cmd == WC_OPEN;   /* confirmed, not yet acted on: nothing closes in this tick (review 3 m2) */
+        w = wc_step(c->wc, &c->view, in->now_ms);
     }
-    const wc_req_t q = wc_requests(w, in->ev, in->idle_off, c->core->state, in->off_pending, in->ota_unverified, in->ota_busy);
-    io->core(io->ctx, q.close && ctl_close_allowed(c->h, c->r), q.off, w != WC_NONE);
+    if (in->ev != BTN_NONE || in->now_ms - c->kept_t >= WC_PEND_MS) c->kept = false;   /* any newer event drops a waiting close */
+    const bool again = c->kept && !in->btn_down;                     /* only ever a close, never while the button is down again */
+    const bool no = open || (in->ev == BTN_SHORT && !c->may);
+    const wc_req_t q = wc_requests(w, again ? BTN_SHORT : in->ev, in->held, in->idle_off, c->core->state, in->off_pending, in->ota_unverified, in->ota_busy);
+    bool go = q.close && !no && ctl_close_allowed(c->h, c->r);
+    if (in->ev != BTN_NONE) c->kept_t = in->now_ms;
+    if (in->ev != BTN_NONE || again) c->kept = go && !got;           /* no close without the mark, and the tick never waits for the lock */
+    if (go) { ota = got && !io->close_begin(io->ctx); go = got && !ota; }   /* marked under the lock, before anything is driven (review 2 m3) */
+    if (got) io->unlock(io->ctx);
+    io->core(io->ctx, go, q.off, w != WC_NONE);
     ctl_out_t o = {.web = w, .off = q.off, .src = w == WC_CLOSE || w == WC_OPEN ? "web" : in->idle_off ? "auto-off" : "button"};
-    o.closing = q.close && c->core->state != PC_READY && c->core->state != PC_FAULT;
-    if (w == WC_CLOSE) result(c, o.closing, o.closing ? "closing: precharge started" : c->core->why);   /* core->why: the guard's own reason */
+    o.closing = go && c->core->state != PC_READY && c->core->state != PC_FAULT;
+    if (w == WC_CLOSE) result(c, o.closing, o.closing ? "closing: precharge started" : ota ? wc_ref_name(WC_R_OTA) : c->core->why);   /* core->why: the guard's own reason */
     if (w == WC_OPEN) result(c, q.off, q.off ? "opening" : wc_ref_name(WC_R_NOT_CLOSED));
     if (w == WC_CLEAR) { c->clr = true; c->clr_t = in->now_ms; c->clr_epoch = c->view.epoch; }
     return o;
@@ -32,7 +55,6 @@ ctl_out_t ctl_tick(ctl_t *c, const ctl_in_t *in, const ctl_io_t *io) {
 /* runtime-safety.md §7, for both latches. Everything that can refuse comes before the first thing that changes */
 static bool clear(ctl_t *c, uint8_t inputs, st_cmd_t k, const ctl_io_t *io, const char **why) {
     const bool core = c->core && c->core->state == PC_FAULT, st = c->r->latched;
-    if (!st && !core) { *why = wc_ref_name(WC_R_NO_FAULT); return false; }
     if ((core && c->core->fault == E_X2) || (st && c->r->fault == E_X2)) { *why = wc_ref_name(WC_R_X2); return false; }
     if (c->core && !core && c->core->state != PC_READY) { *why = wc_ref_name(WC_R_ACTIVE); return false; }
     const st_req_t q = st_selftest_allowed(inputs, k); if (q != ST_REQ_OK) { *why = st_req_name(q); return false; }   /* outputs commanded off and read back off: the self-test must be able to run next */
@@ -46,9 +68,10 @@ static bool clear(ctl_t *c, uint8_t inputs, st_cmd_t k, const ctl_io_t *io, cons
     io->alarm_clear(io->ctx);
     *why = "fault cleared, self-test running"; return true;
 }
-bool ctl_clears(ctl_t *c, const ctl_in_t *in, bool long_press, uint8_t inputs, st_cmd_t k, const ctl_io_t *io) {
+bool ctl_clears(ctl_t *c, const ctl_in_t *in, uint8_t inputs, st_cmd_t k, const ctl_io_t *io) {
     bool done = false; const char *why = "";
-    if (long_press) { done = clear(c, inputs, k, io, &why); io->say(io->ctx, "button", done, why); }
+    const uint32_t l = c->lng; c->lng = 0;
+    if (l && l == faults(c)) { done = clear(c, inputs, k, io, &why); io->say(io->ctx, "button", done, why); }
     if (c->clr) {                                                    /* everything is checked again here; a button event in this pass wins */
         c->clr = false; view(c, in);
         const wc_ref_t w = wc_still(&c->view, c->clr_epoch, WC_CLEAR, c->clr_t, in->now_ms); why = wc_ref_name(w);
@@ -57,6 +80,11 @@ bool ctl_clears(ctl_t *c, const ctl_in_t *in, bool long_press, uint8_t inputs, s
         io->say(io->ctx, "web", ok, why); done |= ok;
     }
     return done;
+}
+
+bool ctl_retry(const st_hal_t *h, st_report_t *r, const ctl_io_t *io) {
+    if (!st_retry_needed(r) || !io->claim(io->ctx)) return false;
+    const bool ran = st_retry_precharge(h, r); io->release(io->ctx); return ran;   /* it checks the need again itself */
 }
 
 bool ctl_field(const char *b, const char *key, char *o, size_t n) {

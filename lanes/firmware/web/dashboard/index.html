@@ -313,6 +313,9 @@ function codes(d, fault) {
   const f = d.faults && typeof d.faults === "object" ? d.faults : {core: fault && fault.code, selftest: null}, a = f.core ? String(f.core) : "", b = f.selftest ? String(f.selftest) : "";
   return {list: [...new Set([a, b])].filter(Boolean), seen: `${a || "none"}-${b || "none"}`};
 }
+/* an open question holds as long as there is something to open; the others belong to the exact state they were asked in */
+const OPENABLE = ["PRECHARGE", "CLOSING", "CLOSED", "CHARGING"];
+const holds = (cmd, key, now) => cmd === "open" ? OPENABLE.includes(now.state) : key === now.key;
 let shown = null, ask = null, ctlBusy = false, whyShown = false;   /* shown = what the pack last reported; ask = the open question */
 const say = (t, why) => { whyShown = !!why; $("cmsg").textContent = t || "\u00a0"; };
 function endAsk(msg) { if (ask) clearTimeout(ask.timer); ask = null; $("ask").hidden = true; if (msg !== undefined) say(msg); buttons(); }
@@ -323,10 +326,10 @@ function buttons() {
 }
 function control(d, fault) {
   const c = d.control && typeof d.control === "object" ? d.control : null, fc = codes(d, fault), code = fc.list.join(" and "), first = !shown;
-  /* a question belongs to the state it was asked in; CHARGING is still a closed contactor */
+  /* CHARGING is still a closed contactor */
   const key = (d.state === "CHARGING" ? "CLOSED" : String(d.state || "")) + "/" + fc.seen;
-  if (ask && shown && key !== shown.key) endAsk("The pack's state changed, so nothing was sent. Look again.");
   const was = shown; shown = {c, key, code, seen: fc.seen, state: String(d.state || "")};
+  if (ask && !holds(ask.cmd, ask.key, shown)) endAsk("The pack's state changed, so nothing was sent. Look again.");
   if (!c) { if (first || was.c) say("Website control is off in this firmware. Use the lid button."); }
   else if (!ask && !ctlBusy && (first || !was.c || was.c.why !== c.why)) { if (c.why) say("Not now: " + String(c.why) + ".", true); else if (first || whyShown || !was.c) say(""); }   /* an answer to a command stays until the next one */
   buttons();
@@ -356,10 +359,10 @@ async function start(cmd) {
   try {
     const r = await post("/api/control/arm", {cmd, seen: cmd === "clear" ? shown.seen : shown.state});
     if (!r.ok || typeof r.d.code !== "string") say("Refused: " + r.why + ".");
-    else if (!shown || shown.key !== key) say("The pack's state changed. Look again.");
+    else if (!shown || !holds(cmd, key, shown)) say("The pack's state changed. Look again.");
     else {
       const [h, t, y] = ASK[cmd]; $("askh").textContent = h; $("askt").textContent = t(code); $("askyes").textContent = y;
-      ask = {cmd, code: r.d.code, timer: setTimeout(() => endAsk("No answer in 10 s, so nothing was sent."), ASK_MS)};
+      ask = {cmd, key, code: r.d.code, timer: setTimeout(() => endAsk("No answer in 10 s, so nothing was sent."), ASK_MS)};
       $("ask").hidden = false; say(""); $("askno").focus();
     }
   } catch (e) { say(e.name === "AbortError" ? "No answer from the pack. Nothing was changed." : "Pack not reachable. Nothing was changed."); }

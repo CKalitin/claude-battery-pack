@@ -19,6 +19,7 @@
 | Reboot | After the slot is written and verified: all outputs already low (READY), log "OTA to <version>", restart | A reset holds every output low (hal_esp init) |
 
 ## Before `/api/ota` ships (review 1 blockers and majors)
+- The start also refuses while the 10 ms tick has marked a close that the published core state does not show yet (web-control.md, review 2 m3).
 - Re-check the guard just before `esp_ota_set_boot_partition` and `esp_restart`, and block closing for the whole upload (a press during the upload could otherwise close the contactor before the restart).
 - Signing: **done 2026-12-16 (host side).** `sdkconfig.defaults` turns on signed apps without secure boot (RSA-3072, verify on update only, no eFuse); the key is in `~/.config/bms-signing/` (mode 600). PlatformIO does not sign, so `esp/sign_fw.sh` signs each OTA image and refuses to finish unless the right key verifies and a wrong-key and an unsigned image are both rejected (run on the core-on build: PASS). ⚠️ Still to prove on the bench: the running app's `esp_ota_end` rejects the wrong-key and unsigned images.
 - HTTP authentication; received bytes must equal Content-Length.

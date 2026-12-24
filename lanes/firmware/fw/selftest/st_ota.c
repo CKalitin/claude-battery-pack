@@ -9,7 +9,7 @@ bool ota_token_ok(const char *g, const char *e, const char *ph) {
 ota_refuse_t ota_guard(const ota_ctx_t *c) {
     if (!c->authed) return OTA_NOT_AUTH;
     if (c->hard_fault) return OTA_HARD_FAULT;
-    if (!c->core_ready) return OTA_NOT_READY;
+    if (!c->core_ready || c->close_starting) return OTA_NOT_READY;
     if (!c->outputs_off) return OTA_OUTPUTS_ON;
     if (c->chg_relay_on) return OTA_CHG_RELAY;
     if (c->job_running) return OTA_BUSY;

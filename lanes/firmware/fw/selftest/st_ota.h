@@ -14,6 +14,7 @@ typedef struct {
     bool job_running;     /* self-test, bring-up output, log export or another OTA */
     int  min_cell_mv;     /* lowest cell from the last sample; 0 or -1 = none (refused) */
     uint32_t image_bytes; /* Content-Length */
+    bool close_starting;  /* the 10 ms tick has marked a close that core_ready may not show yet (web-control.md review 2 m3) */
     bool authed;          /* HTTP authentication passed */
 } ota_ctx_t;
 ota_refuse_t ota_guard(const ota_ctx_t *c);                 /* OTA_OK or the first reason to refuse, checked in the order above */

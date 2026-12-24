@@ -29,7 +29,7 @@ Every row assumes boot check B1 passed: the OTP table (incl. Mfg Status Init FET
 | READY | low | off | low | off (latched) | test passed, or opened cleanly | close request (§4) → PRECHARGE; idle timeout → SLEEP |
 | PRECHARGE | low | on, ≤ 0.6 s per attempt, one retry per press, and a new press within 60 s of the last attempt gets no fresh retry (R911 heat) | low | off | §4 guard true | done → CLOSING; timeout → FAULT(E_PRE) |
 | CLOSING | **high** | on, **≥ 20 ms after GV14_EN** (operate time) | low | off | precharge done | coil drive (X2) low within 5 ms and, at the next full scan, PACK ≥ B+ − 1 V with current consistent → CLOSED; else FAULT(E_CLOSE) [pcb M1] |
-| CLOSED | high | off | low | on, if cells allow | X2 confirmed | any §5 trip → OPENING; button off → OPENING |
+| CLOSED | high | off | low | on, if cells allow | X2 confirmed | any §5 trip → OPENING; lid button pressed, any length, or a website open → OPENING |
 | CHARGING (sub-state of CLOSED) | high | off | **high** | per §6 | §6 guard | §6 stop → CLOSED |
 | OPENING | low | off | low | off | trip or request | coil drive X2 high within 50 ms → READY or FAULT; X2 still low → apply the X2 row of §5 (closed evidence → E_X2 + SHUTDOWN; none → E_GV14, open coil) [fw review minor] |
 | FAULT | low | off | low | off | any latched fault | clear rules §7 → BOOT_TEST |
@@ -103,7 +103,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
    - A BQ ALERT during precharge (the ISR cut Q901) aborts the close to READY without a latch.
    - ⚠️ Contacts welded while feeding a load under 2 A are still not acted on. Since 2026-12-03 the pack **warns** (display only, `pc_weld_suspect` in `pc_live.c`, `/api/live` `warnings`): in READY or FAULT, LOAD+ ≥ B+ − 1 V (one-sided, so a source above B+ also warns) 15 min ⚠️ after the last open (a healthy bus decays with τ ≈ 470 s with no bleed, < 1 ms with D2). Bench 16a sets the time. The "follows B+'s changes" part is not built: an outside source on the output gives the same warning, which is also worth a look.
    - Planned (pcb idea): the boot P3 proves the bus from the precharge charge through the shunt (≈ 61 mC for 4.7 mF), so an open F202 fails P3 itself.
-7. **The request is a lid-button press, or a confirmed request from the website** (Q-2 decided by Chris 2026-12-24, decisions.md D7; web-control.md: password, one-time code, same guards. Built and host-tested 2026-12-24, ⚠️ review due).
+7. **The request is a short lid-button press after 1 s with the pack not active and the button up and untouched (web-control.md rule 6), or a confirmed request from the website** (Q-2 decided by Chris 2026-12-24, decisions.md D7; web-control.md: password, one-time code, same guards. Built and host-tested 2026-12-24, independent review passed 2026-12-24, ⚠️ never run on hardware).
 
 Sequence:
 1. PRECHARGE: PRE_EN1 high, pump bursts re-queued every 40 ms only while the state is PRECHARGE.
@@ -166,7 +166,7 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 - **Implemented in the core 2026-12-03** (`charge()` in core/pack_core.c, sim-tested): start rules, O1, O2 (no latch; open + E_CHG latched if the max cell still rises 5 s after a BQ COV stop), C2 (charge-only latch: relay off, contactor stays closed), full + 13.3 V restart, 45/40 °C board pause, dead charger with a 10 min hold, relay readback after the BQ check. The relay opens first on C1/U1 (R1b).
 
 ## 7. Clearing a latched fault
-- A long press (or a local USB command), or a confirmed request from the website (Q-3 decided by Chris 2026-12-24, decisions.md D8; web-control.md, ⚠️ review due). Both use one path, `ctl_clears()` in core/pc_ctl.c.
+- A long press that started with this fault already latched, after 1 s with the pack not active and the button up and untouched (web-control.md rule 6) (or a local USB command), or a confirmed request from the website (Q-3 decided by Chris 2026-12-24, decisions.md D8; web-control.md, ⚠️ review due). Both use one path, `ctl_clears()` in core/pc_ctl.c.
 - Never E_X2 (§8b). Refused unless every output is commanded off and reads back off, because the self-test has to run next.
 - E_BQ (UV): min cell ≥ 3.00 V.
 - After any clear: a full boot self-test before READY.

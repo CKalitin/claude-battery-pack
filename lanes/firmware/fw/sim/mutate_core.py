@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Mutation check for core/pack_core.c: each change must make sim/test_core fail. python3 mutate_core.py"""
-import os, subprocess, tempfile, shutil
+"""Mutation check for core/pack_core.c: each change must make sim/test_core fail. python3 mutate_core.py [numbers]"""
+import os, subprocess, sys, tempfile, shutil
 H0 = os.path.dirname(os.path.abspath(__file__))
 SNAP = tempfile.mkdtemp(); shutil.copytree(os.path.join(H0, ".."), SNAP + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host", "test_temp"))
 H = SNAP + "/fw/sim"   # one snapshot at start: edits to the repo during a long run can't mix into it (2026-12-03: it did, twice)
@@ -24,7 +24,7 @@ M = [
      ("if (!in->sample_ok) { fault(p, E_SPI", "if (0) { fault(p, E_SPI"),
      ("if (!in->selftest_ok) return", "if (0) return"),
      ("if (in->stack_mv < PC_MIN_STACK_MV) return", "if (0) return"),
-     ("{ *weld = true; return \"current with", "{ return NULL; (void)(\"current with"),
+     ("{ *weld = true; return \"current with", "{ if (0) return \"current with"),
      ("pc_init(p); p->t_last_open = lo;", "p->state = PC_READY; p->fault = E_NONE; p->t_last_open = lo;"),
      ("bool closed = in->shunt_ok && (in->current_ma > PC_IDLE_MA || in->current_ma < -PC_IDLE_MA);", "bool closed = false;"),
      ("if (!p->retried) { p->retried = true; p->t_pre_last = now; go(p, PC_PRECHARGE, now); }", "if (1) { go(p, PC_PRECHARGE, now); }"),
@@ -72,13 +72,6 @@ MH = [("#define PC_UV_MV           2900", "#define PC_UV_MV           2800"), ("
       ("#define PC_STOP_HOLD_MS    600000", "#define PC_STOP_HOLD_MS    1000"), ("#define PC_CHG_BAND_DC     20", "#define PC_CHG_BAND_DC     0"),
       ("#define PC_RLY_RELEASE_MS  20", "#define PC_RLY_RELEASE_MS  0")]
 HD = open(os.path.join(H, "..", "core", "pack_core.h")).read()
-for a, b in MH:
-    if a not in HD: print("NOT FOUND", a); continue
-    d = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
-    open(d + "/fw/core/pack_core.h", "w").write(HD.replace(a, b, 1))
-    r = subprocess.run("make -s test_core >/dev/null 2>&1 && timeout 120 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim")
-    if r.returncode == 0: print("header survived:", a)
-    shutil.rmtree(d)
 M += [("if (in->rly_driven) { p->ac_ok = false; p->t_rly_open = now; }", "if (0) { }"),
       ("bool mismatch = settled && (", "bool mismatch = 0 && ("),
       ("p->chg_latched = true; p->chg_why = \"charge current over 25 A (C2)\";", ""),
@@ -108,16 +101,20 @@ surv = []
 d0 = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d0 + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
 assert subprocess.run("make -s test_core >/dev/null 2>&1 && ./test_core >/dev/null 2>&1", shell=True, cwd=d0 + "/fw/sim").returncode == 0, "baseline must pass"; shutil.rmtree(d0)
 from concurrent.futures import ThreadPoolExecutor
-def one(ab):                                     # 2 at a time, 30 s each (a clean run takes 3.5 s; a hang counts as killed)
-    a, b = ab
-    if a not in S: return ("NOT FOUND", a)
+def one(m):                                      # each mutant in its own copy of the snapshot. 60 s: a clean run takes 3.5 s alone; a hang counts as killed
+    name, text, a, b = m
+    if a not in text: return "NOT FOUND"
     d = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
-    open(d + "/fw/core/pack_core.c", "w").write(S.replace(a, b, 1))
-    r = subprocess.run("make -s test_core >/dev/null 2>&1 && timeout 30 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim")
-    shutil.rmtree(d); return ("survived" if r.returncode == 0 else "killed", a)
-with ThreadPoolExecutor(2) as ex:   # 2: four ASan builds at once helped run the VM low on memory (2026-12-03)
-    for k, (res, a) in enumerate(ex.map(one, M)):
-        print(k + 1, res, a[:70], flush=True)
-        if res == "NOT FOUND": print("NOT FOUND", a, flush=True)
-        elif res == "survived": surv.append(a[:60])
-print(len(M), "mutants, survived:", surv)
+    open(d + "/fw/core/" + name, "w").write(text.replace(a, b, 1))
+    mk = d + "/fw/sim/Makefile"; t = open(mk).read(); assert "-Werror" in t; open(mk, "w").write(t.replace("-Werror", "-w"))   # a warning (unused variable) must not pass for a kill
+    if subprocess.run("make -s test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim").returncode: r = "NO BUILD"
+    else: r = "survived" if subprocess.run("timeout 60 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim").returncode == 0 else "killed"
+    shutil.rmtree(d); return r
+ALL = [("pack_core.h", HD, a, b) for a, b in MH] + [("pack_core.c", S, a, b) for a, b in M]; bad = []
+if len(sys.argv) > 1: ALL = [ALL[int(i) - 1] for i in sys.argv[1:]]   # only these numbers
+with ThreadPoolExecutor(4) as ex:                # 4 at most: more ASan builds at once ran the VM low on memory (2026-12-03)
+    for k, (m, res) in enumerate(zip(ALL, ex.map(one, ALL))):
+        print(k + 1, res, m[2][:70], flush=True)
+        if not res.startswith("killed"): bad.append((res, m[2][:60]))
+shutil.rmtree(SNAP)
+print(len(ALL), "mutants (" + str(len(MH)), "in the header), not killed:", bad)

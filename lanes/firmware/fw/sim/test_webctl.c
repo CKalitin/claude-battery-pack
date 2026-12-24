@@ -104,11 +104,18 @@ static void codes(void) {
     w = armed(&v, WC_CLOSE, "READY", 0); wc_view_t v2 = v; wc_update(&v2, faulted(E_PRE), false); wc_update(&v2, ready(), false); wc_step(&w, &v2, 10);
     T(wc_confirm(&w, WC_CLOSE, K, 10) == WC_R_CHANGED && wc_step(&w, &v2, 20) == WC_NONE, "READY, FAULT, READY again: the code is dead");
     T(wc_confirm(&w, WC_CLOSE, K, 20) == WC_R_CODE, "and used up");
+    /* an open ignores the counter (review 2 M2) */
+    { wc_view_t a = v; a.cls = WC_S_CLOSING; w = armed(&a, WC_OPEN, "PRECHARGE", 0); wc_update(&a, closed(), true); wc_step(&w, &a, 10); T(wc_confirm(&w, WC_OPEN, K, 10) == WC_OK, "open: closing became closed, the code lives"); wc_update(&a, closed(), true); T(wc_step(&w, &a, 20) == WC_OPEN, "open: a button event does not drop the request");
+      a = closed(); w = armed(&a, WC_OPEN, "CLOSED", 0); a.off_pending = true; wc_step(&w, &a, 10); T(wc_confirm(&w, WC_OPEN, K, 10) == WC_R_OFF, "open: the rules still hold"); }
+    /* armed or asked after the tick read its clock, before it had the lock (review 2 m1) */
+    for (int i = 0; i < 2; i++) { const uint32_t b = i ? 0u : 5000u; w = armed(&v, WC_CLOSE, "READY", b); wc_step(&w, &v, b - 1); T(w.armed == WC_CLOSE && wc_confirm(&w, WC_CLOSE, K, b) == WC_OK && wc_step(&w, &v, b - 1) == WC_CLOSE, "1 ms ahead of the tick: age 0, also at the wrap");
+      w = armed(&v, WC_CLOSE, "READY", b); wc_step(&w, &v, b - WC_SKEW_MS); T(w.armed == WC_CLOSE, "500 ms ahead: age 0"); wc_step(&w, &v, b - WC_SKEW_MS - 1); T(w.armed == WC_NONE, "501 ms ahead: not skew, erased"); }
     w = armed(&v, WC_CLOSE, "READY", 0); T(wc_confirm(&w, WC_CLOSE, K, WC_VIEW_MS) == WC_R_BUSY, "main loop busy: refused, not kept");
     w = armed(&v, WC_CLOSE, "READY", 0); w.v.ota_busy = true; T(wc_confirm(&w, WC_CLOSE, K, 0) == WC_R_OTA && w.phase == WC_IDLE, "an update that just started: refused");
     w = armed(&v, WC_CLOSE, "READY", 0); wc_cancel(&w); T(wc_confirm(&w, WC_CLOSE, K, 0) == WC_R_CODE, "cancel drops the code");
 }
 static void pend(void) {
+    { const wc_view_t v0 = faulted(E_PRE); wc_t w0 = pending(&v0, WC_CLEAR, "E_PRE-none", 0); wc_view_t v1 = v0; v1.epoch++; T(wc_step(&w0, &v1, 10) == WC_NONE && !strcmp(w0.why, wc_ref_name(WC_R_CHANGED)), "clear: something changed since the confirm, the same fault or not: refused"); }
     const char *why = ""; const wc_view_t v = ready(); wc_t w = pending(&v, WC_CLOSE, "READY", 0);
     T(wc_poll(&w, WC_PEND_MS - 1, &why) == WC_WAIT && wc_step(&w, &v, WC_PEND_MS - 1) == WC_CLOSE, "299 ms: still taken");
     w = pending(&v, WC_CLOSE, "READY", 0); T(wc_step(&w, &v, WC_PEND_MS) == WC_NONE && wc_poll(&w, WC_PEND_MS, &why) == WC_REFUSED && !strcmp(why, wc_ref_name(WC_R_LATE)), "300 ms: dropped");
@@ -130,26 +137,28 @@ static void pend(void) {
     p.off_pending = true; T(wc_still(&p, 7, WC_CLEAR, 0, 10) == WC_R_OFF, "clear: rules checked again");
 }
 static void merge(void) {
-#define RQ(w, e, i, s, o, u, b) wc_requests(w, e, i, s, o, u, b)
-    int bad = 0;
-    for (int s = PC_READY; s <= PC_FAULT; s++) for (int e = BTN_NONE; e <= BTN_OFF; e++) for (int m = 0; m < 16; m++) {   /* button alone: exactly the expression main.c had before */
-        const bool i = m & 1, o = m & 2, u = m & 4, b = m & 8, act = s != PC_READY && s != PC_FAULT; const wc_req_t q = RQ(WC_NONE, (st_btn_ev_t)e, i, (pc_state_t)s, o || i, u, b);
-        bad += q.close != (e == BTN_SHORT && s == PC_READY && !(o || i) && !u && !b); bad += q.off != ((e == BTN_SHORT || e == BTN_OFF || i) && act);
-        const wc_req_t c = RQ(WC_CLOSE, BTN_NONE, i, (pc_state_t)s, o, u, b), sh = RQ(WC_NONE, BTN_SHORT, i, (pc_state_t)s, o, u, b); bad += c.close != sh.close; bad += c.off != (i && act);   /* web close = short press in READY, never an open */
+#define RQ(w, e, i, s, o, u, b) wc_requests(w, e, h, i, s, o, u, b)
+    int bad = 0; bool h = false;
+    for (int s = PC_READY; s <= PC_FAULT; s++) for (int e = BTN_NONE; e <= BTN_OFF; e++) for (int m = 0; m < 32; m++) {   /* h: the button is down (debounced) */
+        const bool i = m & 1, o = m & 2, u = m & 4, b = m & 8, act = s >= PC_PRE_GATE && s <= PC_CLOSED; h = m & 16; const wc_req_t q = RQ(WC_NONE, (st_btn_ev_t)e, i, (pc_state_t)s, o || i, u, b);
+        bad += q.close != (e == BTN_SHORT && s == PC_READY && !(o || i) && !u && !b); bad += q.off != ((h || i) && act);   /* down opens; the release never does */
+        const wc_req_t c = RQ(WC_CLOSE, BTN_NONE, i, (pc_state_t)s, o, u, b), sh = RQ(WC_NONE, BTN_SHORT, i, (pc_state_t)s, o, u, b); bad += c.close != sh.close; bad += c.off != ((h || i) && act);   /* web close = short press in READY, never an open */
         const wc_req_t p = RQ(WC_OPEN, BTN_NONE, i, (pc_state_t)s, o, u, b); bad += p.close; bad += p.off != act;
-        const wc_req_t l = RQ(WC_CLEAR, BTN_NONE, false, (pc_state_t)s, o, u, b); bad += l.close || l.off;                 /* a clear never closes or opens */
-        if (e != BTN_NONE) for (int w = WC_CLOSE; w <= WC_CLEAR; w++) { const wc_req_t x = RQ((wc_cmd_t)w, (st_btn_ev_t)e, i, (pc_state_t)s, o || i, u, b); bad += x.close != q.close || x.off != q.off; }   /* the button wins */
+        const wc_req_t l = RQ(WC_CLEAR, BTN_NONE, false, (pc_state_t)s, o, u, b); bad += l.close || l.off != (h && act);                 /* a clear never closes or opens */
+        if (e != BTN_NONE) for (int w = WC_CLOSE; w <= WC_CLEAR; w++) { const wc_req_t x = RQ((wc_cmd_t)w, (st_btn_ev_t)e, i, (pc_state_t)s, o || i, u, b); bad += x.close != q.close || x.off != (w == WC_OPEN ? act : q.off); }   /* the button wins, except that nothing cancels an open (review 2 M2) */
     }
-    T(!RQ(WC_CLOSE, BTN_NONE, true, PC_READY, false, false, false).close && !RQ(WC_NONE, BTN_SHORT, true, PC_READY, false, false, false).close, "an auto-off starting in this tick blocks a close on its own");
-    T(bad == 0, "requests: button unchanged, web equal to a press, clear moves nothing, button wins");
+    h = false; T(!RQ(WC_CLOSE, BTN_NONE, true, PC_READY, false, false, false).close && !RQ(WC_NONE, BTN_SHORT, true, PC_READY, false, false, false).close, "an auto-off starting in this tick blocks a close on its own");
+    T(bad == 0, "requests: a button that is down opens, a short press closes, web equal to a press, clear moves nothing, button wins");
 }
 /* the real 10 ms order (core/pc_ctl.c ctl_tick, as main.c calls it) and the real core */
 static pc_t core; static wc_t ex; static pc_in_t in; static wc_cmd_t took; static pc_out_t out; static ctl_t ct; static st_report_t rep; static const st_hal_t hal0;
-static bool lk(void *c, bool w) { (void)c; (void)w; return true; } static void ul(void *c) { (void)c; }
+static bool busy; static bool lk(void *c, bool w) { (void)c; return w || !busy; } static void ul(void *c) { (void)c; }
 static void corefn(void *c, bool cl, bool off, bool web) { (void)c; (void)web; in.close_press = cl; in.off_press = off; out = pc_step(&core, &in); in.x2_low = out.outs & OUT_GV14_EN; }
-static const ctl_io_t IO = {.lock = lk, .unlock = ul, .core = corefn};
+static bool cb(void *c) { (void)c; return true; }
+static const ctl_io_t IO = {.close_begin = cb, .lock = lk, .unlock = ul, .core = corefn};
+static uint32_t jobs; static bool dn, hd, idle_off, busy;   /* the button as main.c reports it (raw or debounced; debounced); an auto-off; the lock taken */
 static pc_out_t tick(st_btn_ev_t e) {
-    in.now_ms += 10; ctl_in_t ci = {.now_ms = in.now_ms, .ev = e, .sample_ok = true, .cell_mv = {in.cell_mv[0], in.cell_mv[1], in.cell_mv[2], in.cell_mv[3]}};
+    in.now_ms += 10; ctl_in_t ci = {.now_ms = in.now_ms, .ev = e, .btn_down = dn, .held = hd, .jobs = jobs, .idle_off = idle_off, .sample_ok = true, .cell_mv = {in.cell_mv[0], in.cell_mv[1], in.cell_mv[2], in.cell_mv[3]}};
     took = ctl_tick(&ct, &ci, &IO).web; return out;
 }
 static void reset(void) {
@@ -179,10 +188,118 @@ static void with_core(void) {
     T(took == WC_CLEAR && core.state == PC_FAULT && !o.outs, "a clear is handed to main.c and moves no output"); T(pc_clear(&core), "cleared"); for (int i = 0; i < 500; i++) { o = tick(BTN_NONE); if (o.outs) break; }
     T(core.state == PC_READY && !o.outs, "a clear never closes by itself");
 }
+/* re-check N1, N2: the real debounce (st_button.c) in main.c's order, the real tick and the real core. Times in ms, 10 ms ticks */
+static st_btn_t sb; static st_btn_ev_t sev;   /* the last tick's button event */
+static pc_out_t lid(bool raw) { const st_btn_ev_t e = sev = st_btn_step(&sb, raw, in.now_ms + 10); dn = raw || sb.stable; hd = sb.stable; if (core.state == PC_READY || core.state == PC_FAULT) in.load_mv = 0; if (core.state == PC_PRE_WAIT) in.load_mv = 8000; if (core.state == PC_PRECHARGE) in.load_mv = 13000; return tick(e); }
+static void boot(bool down) { dn = hd = idle_off = busy = false; reset(); ct = (ctl_t){.h = &hal0, .r = &rep, .core = &core, .wc = &ex}; st_btn_init(&sb, down, in.now_ms); }   /* no tick has run yet */
+static void fresh(bool closed) {
+    boot(false); for (int i = 0; i < 5; i++) lid(false);
+    if (closed) { ask(WC_CLOSE, "READY"); for (int i = 0; i < 400 && core.state != PC_CLOSED; i++) lid(false); for (int i = 0; i < 10; i++) lid(false); const char *why; T(core.state == PC_CLOSED && wc_poll(&ex, in.now_ms, &why) == WC_ACCEPTED, "closed to start with"); }
+}
+static bool quiet(int ms) { bool q = true; for (int i = 0; i < ms; i += 10) q &= !lid(false).outs && (core.state == PC_READY || core.state == PC_FAULT); return q; }
+static bool closes(void) { for (int i = 0; i < 25; i++) lid(true); for (int i = 0; i < 400 && core.state != PC_CLOSED; i++) lid(false); return core.state == PC_CLOSED; }
+/* how: 0 website open, 1 auto-off, 2 low cell (U1), 3 over-current (C1), 4 a trip that latches, cleared during the press. `at`: when the press starts, from the moment the cause is given (0..3: opens itself, 4: trips) */
+static void opens_mid_press(int how, int len, int at, bool bounce) {
+    fresh(true); bool stop = false; int last = -100000, from = -100000; const int lead = how == 2 ? 5100 : 1600;   /* U1 waits 5 s: its cell drops early so that it opens near 0 */
+    for (int ms = -lead; ms < at + len + 100 || ms < 100; ms += 10) {
+        const bool idle = core.state == PC_READY || core.state == PC_FAULT; stop |= idle; if (!idle && from == -100000) last = ms;
+        if (how == 2) in.cell_mv[1] = ms >= -5000 && !stop ? 2890 : 3300;
+        if (how == 3) in.current_ma = ms >= 0 && !stop ? 390000 : 0;
+        if (how == 4 && ms == 0 && !idle) in.shunt_ok = false;
+        if (how == 4 && idle) { in.shunt_ok = true; if (core.state == PC_FAULT) pc_clear(&core); }
+        idle_off = how == 1 && ms == 0;
+        if (how == 0 && ms == 0) { const bool on = core.state == PC_CLOSED; T(ask(WC_OPEN, "x") || !on, "open asked, unless the press has opened it already"); }
+        const bool raw = ms >= at && ms < at + len && !(bounce && ms == at + 10); if (raw && from == -100000) { from = ms; if (!idle) last = ms; }   /* the press starts at its first contact, whatever the code makes of it */
+        lid(raw);
+    }
+    const bool run = core.state != PC_READY && core.state != PC_FAULT;
+    const bool may = from - last >= 1000;
+    if (run != may) printf("cause %d, press %d ms at %d, bounce %d: ", how, len, at, bounce);
+    T(run == may, "a press closes only when it started 1 s or more after the pack was last active");
+    if (!run) { T(quiet(2000) && core.state == PC_READY, "and it stays open"); if (!closes()) printf("cause %d, press %d ms at %d, state %d: ", how, len, at, core.state); T(core.state == PC_CLOSED, "until a new press"); }
+}
+static void lid_button(void) {
+    const int len[] = {60, 250, 1400};   /* 60: with the bounce, 40 ms of contact, just over the debounce */
+    for (int how = 0; how <= 4; how++) for (int l = 0; l < 3; l++) for (int at = -(len[l] + 60); at <= 1500; at += how == 0 || (at >= 960 && at < 1050) ? 10 : 30) for (int b = 0; b < 2; b++) opens_mid_press(how, len[l], at, b);
+    /* D3, D6: the wake press never closes, however long it is held; the next press does, once the button has been up for 1 s (and 40 ms for the debounce) */
+    for (int hold = 10; hold <= 12000; hold = hold * 3 + 10) { boot(true); for (int i = 0; i < hold; i += 10) { T(!lid(true).outs, "held since the wake"); T(sev == BTN_NONE, "no event"); } { bool ev = false; for (int i = 0; i < 1040; i += 10) { T(quiet(10), "the wake press never closes"); ev |= sev != BTN_NONE; } T(!ev, "its release is no event either: it must not switch the pack off again"); } T(closes(), "the second press does"); }
+    for (int l = 0; l < 3; l++) { boot(false); for (int i = 0; i < len[l]; i += 10) lid(true); T(quiet(1040), "down at the first tick, start not seen: no close"); T(closes(), "the next one does"); }
+    /* N2: two short presses, the lock busy from before the first release until `until` ms after it */
+    for (int gap = 40; gap <= 880; gap += 20) for (int until = 0; until <= 1000; until += 10) {
+        fresh(false); bool drove = false;
+        for (int ms = 0; ms < 100; ms += 10) lid(true);
+        busy = true; for (int i = 0; i < 4; i++) lid(false);   /* released: the event has come and found the lock busy */
+        for (int ms = 0; ms < 2500; ms += 10) { busy = ms < until; lid(ms >= gap && ms < gap + 50); drove |= core.state != PC_READY; if (core.state == PC_CLOSED) break; }
+        const int ev2 = gap + 50 + 30;   /* the second event */
+        T(core.state == PC_READY, "two short presses within 1 s end open");   /* later, the second is a press of its own: test_ctl.c exact() */
+        if (until >= ev2 + 10) T(!drove, "second press while the first waits: nothing is ever driven"); }
+}
+/* review 3 M2: a press opens as soon as it is debounced, whatever its length, from every state that has something to open, and its release never closes */
+static bool reach(pc_state_t s) {
+    fresh(false); ask(WC_CLOSE, "READY"); const bool opening = s == PC_INV_OFF || s == PC_OPENING; in.k1101_fitted = s == PC_INV_OFF;
+    for (int i = 0; i < 400 && core.state != (opening ? PC_CLOSED : s); i++) lid(false);
+    if (opening) { for (int i = 0; i < 10; i++) lid(false); idle_off = true; for (int i = 0; i < 400 && core.state != s; i++) { lid(false); idle_off = false; } }
+    return core.state == s;
+}
+static void holds(void) {
+    const int len[] = {50, 1600, 2900, 3100, 5000, 9900, 15000, 31000};
+    for (int s = PC_PRE_GATE; s <= PC_OPENING; s++) for (int l = 0; l < 8; l++) {
+        T(reach((pc_state_t)s), "the state is reached"); int first = -1; bool again = false;
+        for (int ms = 0; ms < len[l] + 2000; ms += 10) {
+            lid(ms < len[l]); const bool act = core.state >= PC_PRE_GATE && core.state <= PC_CLOSED; if (!act && first < 0) first = ms; again |= act && first >= 0; }
+        T(first >= 0 && first <= 40, "opens within 40 ms of going down"); T(!again && core.state == PC_READY && !out.outs, "and never closes again, not on the release either"); T(closes(), "until a new press"); }
+    /* someone holds the button in alarm while a trip latches: d ms from the trip to the press */
+    for (int l = 3; l < 6; l++) for (int d = -60; d <= 1200; d += 10) {
+        fresh(true); for (int ms = -100; ms < d + len[l] + 100; ms += 10) { in.shunt_ok = !(ms >= 0 && ms < 50); lid(ms >= d && ms < d + len[l]); }
+        const bool fault = core.state == PC_FAULT; T(fault || d <= -30, "tripped, unless the press had opened it before"); T((ct.lng != 0) == (fault && d >= 1000), "a long press may clear only a fault it started with, 1 s after the trip"); T(core.state == PC_READY || fault, "and never closes"); }
+}
+/* review 4 M1: once the pack has opened, nothing closes it until the button has been up for 1 s: tap series, and holds whose contact is lost for a moment */
+static bool contact(int ms, bool raw, bool *open) { bool ok = true; for (int i = 0; i < ms; i += 10) { lid(raw); if (ct.lng && core.state == PC_FAULT) { pc_clear(&core); ct.lng = 0; } const bool act = core.state >= PC_PRE_GATE && core.state <= PC_CLOSED; *open |= !act; ok &= !(*open && act); } return ok; }
+static void after(bool ok, bool open, const char *what) {
+    T(ok && open && core.state == PC_READY && !out.outs, what); T(contact(900, false, &open) && contact(200, true, &open) && contact(900, false, &open), "0.9 s up is not enough"); T(quiet(140) && closes(), "over 1 s up is"); }
+static void rested(bool fault) { fresh(false); if (fault) { core.state = PC_FAULT; core.fault = E_PRE; } quiet(5000); }
+static void taps(void) {
+    const int d[] = {50, 150, 300, 600}, h1[] = {300, 1000, 1100, 2000, 5000, 9500, 10300}, gap[] = {10, 20, 30, 40, 60, 100, 500};
+    for (int s = PC_PRE_GATE; s <= PC_OPENING; s++) {
+        for (int k = 2; k <= 8; k++) for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) { bool open = false, ok = true; T(reach((pc_state_t)s), "reached"); for (int i = 0; i < k; i++) { ok &= contact(d[a], true, &open); if (i < k - 1) ok &= contact(d[b], false, &open); } ok &= contact(100, false, &open); after(ok, open, "a tap series on an active pack ends open"); }
+        for (int a = 0; a < 7; a++) for (int g = 0; g < 7; g++) for (int b = 0; b < 2; b++) { bool open = false; T(reach((pc_state_t)s), "reached"); bool ok = contact(h1[a], true, &open); ok &= contact(gap[g], false, &open); ok &= contact(b ? 800 : 300, true, &open); ok &= contact(100, false, &open); after(ok, open, "a hold with a contact gap ends open"); }
+    }
+    /* re-check 2 M1: the same from a pack at rest, open or in FAULT (whose latch goes as soon as a long press is seen, without the self-test's own pause). A hold drives nothing; the first tap in READY closes, all later ones only open */
+    for (int x = 0; x < 2; x++) {
+        for (int a = x ? 0 : 3; a < 7; a++) for (int g = 0; g < 7; g++) for (int b = 0; b < 2; b++) { rested(x); bool open = true, ok = contact(h1[a], true, &open); ok &= contact(gap[g], false, &open); ok &= contact(b ? 800 : 300, true, &open); ok &= contact(100, false, &open);
+            const int len = gap[g] > 30 ? h1[a] : h1[a] + gap[g] + (b ? 800 : 300);   /* a gap of up to 30 ms isn't seen by the debounce */
+            T((core.state == PC_FAULT) == (x && !(len >= 3000 && len < 10000)), "only the 3 to 10 s class clears a fault"); if (core.state == PC_FAULT) pc_clear(&core); after(ok, open, "a hold with a contact gap never closes a pack at rest"); }
+        /* in READY the first part of a hold is a short press when contact is lost within 1.5 s: a close starts, and the held button opens it again */
+        for (int a = 0; !x && a < 3; a++) for (int g = 3; g < 7; g++) for (int b = 0; b < 2; b++) { rested(false); bool started = false, closed = false; for (int ms = 0, up = h1[a] + gap[g], end = up + (b ? 800 : 300); ms < end + 100; ms += 10) { lid(ms < h1[a] || (ms >= up && ms < end)); started |= core.state == PC_PRE_GATE; closed |= core.state == PC_CLOSED; }
+            T(started && !closed, "a contact lost early in a hold starts a close, which never reaches CLOSED"); after(true, true, "and it ends open"); }
+        for (int k = 2; k <= 8; k++) for (int a = 0; a < 4; a++) for (int b = 0; b < 4; b++) { rested(x); int starts = 0; for (int ms = 0, len = k * (d[a] + d[b]) - d[b] + 100; ms < len; ms += 10) { const bool was = core.state == PC_READY || core.state == PC_FAULT; lid(ms / (d[a] + d[b]) < k && ms % (d[a] + d[b]) < d[a]); starts += was && core.state != PC_READY && core.state != PC_FAULT; }
+            T(starts == !x, "a tap series closes once at most, never in FAULT"); if (x) pc_clear(&core); after(true, true, "and ends open"); }
+    }
+    /* review 4 m1: a self-test (4 s without a tick); the button goes down `d0` ms after its start and is let go 300 ms after that or after the self-test's end. The self-test counts as activity: 1 s of rest after it (re-check 3 m1) */
+    for (int d0 = -200; d0 <= 5200; d0 += d0 >= 4900 && d0 < 5100 ? 10 : 100) { fresh(false); const bool before = d0 < 0; if (before) for (int i = d0; i < 0; i += 10) lid(true); in.now_ms += 4000; jobs++; for (int ms = 4000; ms < 4300 || ms < d0 + 300; ms += 10) lid(ms >= d0); bool open = true; const bool ok = contact(2000, false, &open);
+        T((core.state == PC_CLOSED || !ok) == (d0 >= 5000), "a press that began before or during a self-test, or within 1 s after it, never closes"); if (core.state == PC_READY) T(closes(), "the next one does"); }
+}
+/* rule 6 checked against the trace alone, for random contacts, openings, trips, self-tests and uneven ticks: going back from the press's first contact there must be 1 s without any contact before
+ * anything active or debounced, or a self-test. The code runs a timer forwards instead */
+static void trace(void) {
+    enum { N = 20000 }; static bool any[N], bar[N], hel[N]; static uint32_t at[N]; uint32_t x = 1; int yes = 0, no = 0;
+#define RND(k) ((int)((x = x * 1103515245u + 12345u) >> 16) % (k))
+    for (int run = 0; run < 10; run++) {
+        fresh(false); bool raw = false; int left = 200;
+        for (int i = 0; i < N; i++) {
+            if (left-- <= 0) { raw = !raw; const int c = RND(4); left = c == 0 ? RND(4) : c == 1 ? RND(12) : raw ? 4 + RND(c == 2 ? 60 : 1100) : 60 + RND(80); }
+            const bool ready = core.state == PC_READY; bar[i] = !ready && core.state != PC_FAULT; if (RND(100) == 0) in.now_ms += 10u * (uint32_t)RND(150); if (!bar[i] && RND(400) == 0) { bar[i] = true; jobs++; in.now_ms += 1000u + 10u * (uint32_t)RND(800); if (RND(2)) raw = !raw; } idle_off = core.state == PC_CLOSED && RND(300) == 0; in.shunt_ok = RND(900) != 0; if (core.state == PC_FAULT && RND(100) == 0) pc_clear(&core);
+            lid(raw); at[i] = in.now_ms; hel[i] = hd; any[i] = dn; if (sev != BTN_SHORT) { T(!in.close_press, "only a short press closes"); continue; }
+            int j = i; while (j > 0 && !any[j - 1]) j--; while (j > 0 && any[j - 1]) j--;   /* back over the release, then to the first contact */
+            bool ok = ready; for (int k = j; k <= i; k++) ok &= !bar[k]; uint32_t next = at[j]; for (int k = j; ok && k-- > 0;) if (any[k] || bar[k]) { if (next - at[k] >= 1000) break; ok = !bar[k] && !hel[k]; next = at[k]; }
+            T(in.close_press == ok, "a short press closes when the trace allows it, and only then"); if (ok) yes++; else no++;
+        } }
+    T(yes > 100 && no > 100, "both kinds were seen");
+}
 static bool held(void *c) { (void)c; return true; }
 static void no_override(void) {   /* ctl_close_allowed(): B31 can't be switched on by a held lid button during a web close */
     st_report_t r; memset(&r, 0, sizeof r); for (int i = 0; i < ST_COUNT; i++) r.r[i] = ST_PASS;
     r.r[ST_P1] = r.r[ST_P2] = r.r[ST_P3] = r.r[ST_P4] = ST_NOT_TESTED; st_hal_t h; memset(&h, 0, sizeof h); h.button_held = held;
     T(st_close_allowed(&h, &r), "with a held button the B31 override would apply"); T(!ctl_close_allowed(&h, &r) && !r.override_used, "the shared gate hides the button");
 }
-int main(void) { rules(); text(); counter(); codes(); pend(); merge(); with_core(); no_override(); printf("webctl: %d checks, %d failures\n", n, f); return f != 0; }
+int main(void) { rules(); text(); counter(); codes(); pend(); merge(); with_core(); lid_button(); holds(); taps(); trace(); no_override(); printf("webctl: %d checks, %d failures\n", n, f); return f != 0; }
