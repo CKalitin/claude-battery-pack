@@ -1,5 +1,5 @@
-Current task: safety hunt (FW-8): one helper reproduces and fixes the first 9 findings, one reads the areas the first hunter skipped
-Blockers: none for the fixes; BQ host watchdog waits for Chris (FW-9) and then a bench trial
-Next step: triage the second hunt, fresh review of the fixes, all tests and three builds, then results to ops, main-battery (bench test steps) and FW-8
-Last result: first hunt done 2026-12-24 21:26-21:47 UTC: 0 critical, 1 high (pins stay driven after a crash), 3 medium, 5 low; nothing run on hardware
-Idle-ok: both safety helpers are running again and wake me
+Current task: safety hunt (FW-8): three helpers running: fixes in the pack firmware (hunt 1), fixes in bring-up, auto-off and pages (hunt 2), host tests for the ESP-side files
+Blockers: none for the fixes; Chris decides FW-9 (BQ host watchdog) and FW-10 (safety timers)
+Next step: join the fixes, fresh review, all tests and three builds, then results to ops, bench steps to main-battery and pcb
+Last result: hunt 2 done: 0 critical, 1 high (bring-up console), 5 medium, 8 low; 42 of 44 removed protections in the ESP-side files went unnoticed; nothing run on hardware
+Idle-ok: the three helpers wake me when they finish
