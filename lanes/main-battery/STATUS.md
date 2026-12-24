@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: build plan (docs/build-plan/, MB-58): all 16 sections drafted, 296 pages; writers aligning with the final pin check and pcb's reviewed bring-up; two picture helpers on about 75 pictures
+Current task: re-plan the build to fit one night (Chris, 14:54; hard requirement; only PCB work may sit outside), MB-58
 Blockers: none for the plan. Chris: pay the six orders (MB-52), tools question (MB-56)
-Next step: number check by fresh reviewers, first-time-builder walk-through, fix, then path to ops before Chris
+Next step: cut the physical build and checks step by step, challenge every 24 h wait, list order changes that save build time before Chris pays
 
 Last result: 24 Dec 14:55: README corrected (middle bar's direction, deck-height shim rule, C04 splice after board tests, J3/J4 distance); McMaster socket and four DigiKey bench parts fixed in the unpaid carts
 

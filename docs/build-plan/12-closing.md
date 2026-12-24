@@ -1,6 +1,6 @@
 ## 12. Closing: fuse, first close, earth test, lid
 
-At the end of this section the pack is shut, its mains wiring is tested, and nothing has been plugged into a wall yet. Before you start, sections 5 to 11 must be finished: module in the case, decks and power bay in, every lead and J2 to J7 plugged, and the board through its bench tests (section 7). Hands-on it is about 11 h 30 min, plus 1 h 30 min for the soldering in 6.26 to 6.28 that falls in the middle of it. That's three or four evenings, plus one wait of 24 h. You can stop safely in two places: after 12.7 (board off, strap may stay in), and after 12.18 (strap out, which is where the 24 h wait falls).
+At the end of this section the pack is shut, its mains wiring is tested, and nothing has been plugged into a wall yet. Before you start, sections 5 to 11 must be finished: module in the case, decks and power bay in, every lead and J2 to J7 plugged, and the board through its bench tests (section 7). Hands-on it is about 12 h, plus 1 h 30 min for the soldering in 6.26 to 6.28 that falls in the middle of it. That's three or four evenings, plus one wait of 24 h. You can stop safely in two places: after 12.7 (board off, strap may stay in), and after 12.18 (strap out, which is where the 24 h wait falls).
 
 <!-- src: whole section: versions/v17-option-d/README.md steps 15, 15-J1, 15-P, 15a, 16, 17 (a) to (k), 18; bringup.md steps 22 and 23. Times are the writer's estimates -->
 
@@ -33,7 +33,7 @@ J8 is in from 12.4 to 12.7, out from 12.7 to 12.25, then in for good. In 12.16 t
 **The rule for J1:** J1 is out whenever the strap or the B+ ring goes on, and goes in after them. The first touch of B+ can pull the board's cell inputs to about −1.3 V, and their limit is −0.3 V. ⚠️ That is a simulation with an estimated wire inductance. <!-- src: README 15-J1; bringup.md step 22 --> Taking the strap out with J1 in is safe, with the contactor open and the board off. J1 is rated for 20 matings. This section uses two. Keep a tally on the record sheet.
 
 ### 12.1 Gate: before the main fuse goes in
-*README 15 · 25 min · live: both pack bars, and the main fuse block's base with its M10 nut, about 13 V, no fuse*
+*README 15 · 40 min · live: both pack bars, and the main fuse block's base with its M10 nut, about 13 V, no fuse*
 
 **Why:** after 12.3 there is energy behind every joint made in sections 9 and 11. This is the last moment to find a wrong one for free.
 
@@ -52,14 +52,40 @@ Red lead in the V socket for the voltage lines. For the resistance lines, measur
 | **− pack bar against the shell** | volts, front stud to pack minus | wanders; not a steady full pack voltage | `reading ____ V` |
 | **Inverter's DC polarity, by eye** | follow both red leads from the inverter to the 50 A stud, both black ones to pack minus's side. At the inverter: red housings on its red (+) contacts, black on its black (−) | red to red, black to black, all four | `done ____` |
 | **Inverter's DC polarity, by meter** | volts range first: 0 V. Then ohms: 50 A stud to a red inverter housing's metal, from the wire side; pack minus to a black one | beep, beep; red to black: no steady beep | `____ / ____ / ____` |
-| **Charger's DC polarity** | nothing reaches its screws any more. Read your record from section 9: red in V+, black in V− | written down as seen <!-- src: 9 (C10 red into V+, C12 black into V−) --> | `done ____` |
+| **Charger's DC polarity** | nothing reaches its screws any more. Read your two readings from 11.4, line 1 | red to V+ and black to V−, both under 1 Ω <!-- src: 11.4 line 1 --> | `done ____` |
 | Charger's leads not swapped at the far end | ohms: the red wire's push-on at relay pin 30 to pack minus; the black ring is on node B | not a steady beep | `reading ____ Ω` |
 | J2 to J7 plugged and latched | tug each housing | all six hold | `done ____` |
 | **Label against the board's print** | read each: SHUNT, PACK, GV14 COIL, LED BOARD, CHG RELAY, INVERTER. Red and black go to GV14 COIL, **white and brown go to INVERTER** | six matches, only J1 and J8 empty | `done ____` |
-| Supply plug and relay plug, by meter | your tables in 11.19 and 11.20 | all inside | `done ____` |
+| Supply plug and relay plug, by meter | your gate table in 11.19, all eleven boxes, and the relay's three in 11.20. No ring of the supply cable moved since | all inside | `done ____` |
+| **Thin rings** | look: main fuse block's top stud, and the main − joint (node A) | **none** on the top stud yet; on the main − joint only the board's **black** one <!-- src: pin-check-AH section 1; 11.10 --> | `done ____` |
 | J1 out, Kapton on its fingers | look | yes | `done ____` |
 | B+ ring wrapped in Kapton | look | yes | `done ____` |
 | Stripes on every nut below | contactor, node A, node B, 2151, 5191 | none missing, none broken | `done ____` |
+
+**Three meter readings once more.** You took them in 11.18 to 11.20. They come back here because one ring in the wrong place is a fire as soon as the fuse is in. With J1, the strap and the B+ ring off, both plugs are dead. **Only one plug out at a time:** J3 and J6 are the same size. Volts to pack minus first, under 1 V, then ohms.
+
+1. Pull J3 (red, orange, black) and measure at its contacts, from the front.
+
+| J3's wire | To | Limit | Reading |
+|---|---|---|---|
+| **black** | the nut of the main − joint | under 1 Ω | `reading ____ Ω` |
+| **black** | the main fuse block's top stud | open | `reading ____ Ω` |
+| orange | the 50 A stud of the double fuse block | under 1 Ω | `reading ____ Ω` |
+| red | its own loose ring, through a lifted corner of the Kapton | under 1 Ω | `reading ____ Ω` |
+| any wire | any other wire of the plug | no steady short; orange to black may climb slowly | `reading ____ Ω` |
+
+2. J3 back in, until it clicks. Tug. Pull J6 (red, blue, white).
+
+| J6's wires | Limit | Reading |
+|---|---|---|
+| red to blue | about 90 Ω, the relay's coil | `reading ____ Ω` |
+| white to red | open | `reading ____ Ω` |
+| white to blue | open | `reading ____ Ω` |
+
+3. J6 back in, until it clicks. Tug.
+4. 50 A stud to node B's nut, for 10 s: `reading ____ Ω`. It may start low and climb, because the inverter's capacitors charge. **A steady 0 Ω:** a red and a black plug are swapped at the inverter, or a red ring is on node B.
+
+<!-- src: pin-check-AH section 1, readings 1 to 3; 1 V and 10 s are ours -->
 
 **Any box outside its limit: stop, and leave the fuse in its box.** Nothing has to come off to stop here.
 
@@ -115,7 +141,7 @@ The heat-shrink in the orders is too narrow for this strap: 3/8 inch goes round 
 4. Rub a thin film of Ox-Gard on the foot's landing spot and on the underside of the strap's foot. Wipe off what stands proud. None on the fuse or the 5191 stud.
 5. Fuse onto the 5191 stud, flat. The printed 250 stays readable.
 6. Strap over the stud, on top of the fuse. Its foot drops over the M6 bolt at the contactor's in-bar.
-7. Unwrap the B+ ring and lay it on top of the strap. Its wire leaves the way it lies by itself, not across the strap.
+7. Unwrap the B+ ring and lay it on top of the strap. **Its wire is red.** Only three things ever go on this stud: the fuse, the strap and this one thin red ring. A black one here is a fire. <!-- src: pin-check-AH section 1 --> Its wire leaves the way it lies by itself, not across the strap.
 8. Blue Sea's nut onto the stud, by hand, two turns.
 9. On the foot: disc spring, then nut, by hand, two turns. **Right way round: the hollow side of the disc faces the copper,** the raised centre faces the nut.
 10. Look from the side: strap flat on the fuse, foot flat on the bar. If one end stands off, don't pull it down with a nut. Loosen, shift, look again.
@@ -166,7 +192,7 @@ From here the strap is live, all the way to the contactor.
 ![J1 plugged level, and CN500 under Kapton](fig/12-j1-and-cn500.png)
 
 ### 12.5 Gate: before the first contactor close
-*bring-up 17a, 22 and bench checks 16a (b), 16b · 60 min · live: as in 12.4; during and after the self-test also the DC outlet, up to pack voltage*
+*bring-up 22 and 22a, bench checks 16a (b) and 16b · 60 min · live: as in 12.4; during and after the self-test also the DC outlet, up to pack voltage*
 
 **Why:** the board checks the cells, the coil and the precharge circuit before it may close the contactor. You check the same things with your own meter. And the precharge now meets the real inverter for the first time: with a blown precharge fuse, or an inverter that draws current, the contactor would close onto empty capacitors.
 
@@ -182,15 +208,20 @@ From here the strap is live, all the way to the contactor.
 | 3.3 V supply in its limits | 7.20 | `____ V` |
 | Precharge into the test capacitor | 7.31 | `done ____` |
 | Coil's kick seen on a scope, real contactor | 7.32 | `____ V` |
+| Charger relay and mains sense | 7.33 | `done ____` |
 | Inverter's remote relay switches every time, and the pack image knows that it's fitted | 7.34, 7.39 | `done ____` |
 | Current sensor: sign, zero and scale stored | 7.36, 7.38 | `done ____` |
 | **Precharge fuse out, then a loose clip: the board refused to close, both times** | 7.39 | `____ / ____` |
 | **Bleed numbers:** one pulse leaves 2.5 V or more with the fuse in, 1.5 V or less with it out | 7.39 | `____ V, ____ V` |
-| Pack image on the board, released | 7.40 | `____` |
+| Pack image on the board, released, and its settings read back at the start | 7.39, 7.40 | `____` |
+| **Opening time after a crash:** inside its limit, for a forced crash, a hung program and a restart. ⚠️ No limit in numbers yet | section 7 | `____ s` |
+| **Section 7's last gate passed** | the end of section 7 | `yes ____` |
 
-<!-- src: firmware answers 24 Dec item 4; bringup.md 17a; bench-checks.md 16, 16a, 16c, 16d -->
+<!-- src: firmware answers 24 Dec item 4; bringup.md 21a, 21b, and 23: only if 15, 16, 21b, 22 and 22a all passed; bench-checks.md 16, 16a, 16c, 16d. Opening time: firmware agent, 24 Dec -->
 
-⚠️ No firmware prints the bleed numbers yet, and no pack image has been released. **As long as those two boxes are empty, the contactor stays open with the inverter connected.** That's the rule of the bring-up list, not caution on top of it. <!-- src: bringup.md 17a "If not": no close with the inverter connected -->
+⚠️ No firmware prints the bleed numbers yet, and no pack image has been released. **As long as those two boxes are empty, the contactor stays open with the inverter connected.** That's the rule of the bring-up list, not caution on top of it. <!-- src: bringup.md 21b "stop: no step 23" -->
+
+**Why the opening time matters:** if the program crashes, the board's outputs stay as they were until it has started again. The contactor and the charger relay may stay closed for an estimated 0.3 to 0.6 s. ⚠️ Not measured. **As long as that box is empty, don't wake the board with the contactor connected.** Take the strap and J1 out as in 12.10, then pull J4. <!-- src: firmware agent, 24 Dec; 16.1 -->
 
 **Now wake it**
 
@@ -217,21 +248,21 @@ The self-test itself puts pack voltage on the DC outlet, through a 10 Ω resisto
 | Self-test | web page: no fault; `http://192.168.4.1/status` for the details | passed, or incomplete with only M1 and M2 not tested: normal without mains <!-- src: section 7.40 --> | `____` |
 | **Precharge reaches the pack** | line 5, and step P3 on the status page | within 1 V of the pack, P3 passed <!-- src: selftest.c P3; bench-checks.md 16b --> | `____ V` |
 | **Inverter held off** | line 9 | 6 mA or less <!-- src: bench-checks.md 16b --> | `____ mA` |
-| **Capacitors on the DC side** | line 8 | 0.5 to 4.7 mF, the range the firmware was simulated for <!-- src: runtime-safety.md section 4; bench-checks.md 16a (b) --> | `____ mF` |
+| **Capacitors on the DC side** | line 8 | 0.6 to 4.7 mF <!-- src: runtime-safety.md section 4 simulated 0.5 to 4.7 mF; bench-checks.md 16a (b): after a 10 ms pulse between 1.0 V and pack - 2 V. calc: 1 - exp(-10 ms / (9.5 ohm x C)) below 1 - 2/13.2 needs C above 0.56 mF; at 4.7 mF 2.5 V --> | `____ mF` |
 | Fault number on the front | look at the display | none | `____` |
 
 Lines 6 to 9 are my way of taking two bench checks with a meter instead of a log. ⚠️ Not tried yet.
 
 **Any box outside its limit: stop, and don't close the contactor.** Hold the button 10 s and let go, board off.
 
-**Normal, though it looks alarming:** black front, "charge not known yet", no time left, empty history, "Insulation monitor not calibrated". <!-- src: firmware answers 24 Dec item 3 --> That monitor should get its zero at this point, in the healthy pack, but the firmware doesn't take a value yet. So the two shell lines in 12.1 are the only insulation check you have here. <!-- src: bringup.md 22a -->
+**Normal, though it looks alarming:** black front, "charge not known yet", no time left, empty history, "Insulation monitor not calibrated". <!-- src: firmware answers 24 Dec item 3 --> That monitor gets its zero later, in 13.12, and doesn't hold up the first close. Until then the pack has no insulation alarm, and the two shell lines in 12.1 are the only check you have here. <!-- src: bringup.md 25 -->
 
 **If it's wrong:**
 - A fault number on the front, above a red E: look it up in 14.9, the fault table.
 - "Incomplete" with P checks not tested: the outlet was still over 1 V when the test ran. Hold the 1 kΩ across it for 30 s. The board tries again every 60 s by itself. <!-- src: selftest.c: P checks not tested when LOAD+ is 1.0 V or more, retry 60 s -->
 - One pair differs from your meter by more: J1 isn't level, or a tap screw is loose. Board off, then J1 out, and look.
 - P3 fails, fault 9, or more than 6 mA: the inverter isn't held off by its remote relay. Don't close. 7.34.
-- Under 0.5 or over 4.7 mF: the firmware's check of the precharge fuse isn't proven for that value. Write it down, leave it open, and ask.
+- Under 0.6 or over 4.7 mF: the firmware's check of the precharge fuse isn't proven for that value. Write it down, leave it open, and ask.
 - No Wi-Fi: go close, 1 m. The jack has no antenna yet. Still nothing: the board isn't awake, or it runs a bring-up build. Section 7.
 
 ### 12.6 First close of the contactor
@@ -241,7 +272,7 @@ Lines 6 to 9 are my way of taking two bench checks with a meter instead of a log
 
 **Why unloaded:** a mistake shows itself with the least energy behind it.
 
-**The inverter stays connected,** held off by its remote relay. The firmware needs its capacitors: with nothing at all on the DC side it takes the outlet's quick jump for a blown fuse and refuses with fault 21. That is why the gate in 12.5 comes first. <!-- src: pack_core.c PC_PRE_GATE, E_PRE_OPEN; bench-checks.md line 6; bringup.md 17a -->
+**The inverter stays connected,** held off by its remote relay. The firmware needs its capacitors: with nothing at all on the DC side it takes the outlet's quick jump for a blown fuse and refuses with fault 21. That is why the gate in 12.5 comes first. <!-- src: pack_core.c PC_PRE_GATE, E_PRE_OPEN; bench-checks.md line 6; bringup.md 21b, 22a -->
 
 1. Look once more: nothing in the SB175, nothing in the outlet's place, no tool on the pack, cardboard over the cells, CN500 taped.
 2. Face away from the copper, glasses on. Press the button short, once, and let go. A press shorter than 1.5 s closes. <!-- src: st_button.h short 30 ms to 1.5 s -->
@@ -649,10 +680,11 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 | Sleeves on all four mains joints | look | no bare metal | `____` |
 | Charger's switch and setting | written on the record sheet in section 8 | on, taped; 2-stage; 14.2 V, within 0.05 V <!-- src: README 0a --> | `____ V` |
 | Inverter's earth and neutral test | record sheet, section 8 | both legs near 60 V to earth, or a GFCI adaptor is on the outlet | `____ V, ____ V` |
+| **Opening time after a crash** | record sheet, section 7: forced crash, hung program, restart | inside its limit ⚠️ no number yet <!-- src: firmware agent, 24 Dec --> | `____ s` |
 | Wall cord | look | in another room | `____` |
 | Fire things | look | smoke alarm, clear way out, phone | `____` |
 
-**Any box outside its limit: stop, and leave the lid open.** Take C16 out of the inverter, then strap out as in 12.10, before you repair a mains joint.
+**Any box outside its limit: stop, and leave the lid open.** No opening time, no wall cord: the charger relay hangs on the same program. Take C16 out of the inverter, then strap out as in 12.10, before you repair a mains joint.
 
 ### 12.25 Button plug, antenna cable coil, lid down
 *README 17 (j) · 40 min · live: strap, in-bar, B+ ring, J1 under the lid you're holding*
