@@ -60,7 +60,7 @@ These weren't compared at the time. That is a documentation gap, recorded here s
 | 105 Ah | Energy | EVE spec F | ✓ |
 | 1.98 kg | Mass (15.84 kg of cells) | EVE spec F | ✓ |
 | 130.3 × 36.7 × 200.5 mm | CAD until 24 Dec 2026 | EVE spec F, NKON listing | superseded: thickness |
-| Thickness **36.35 ±0.50 mm** | working model from 24 Dec 2026; the enclosure stays sized for 36.7 | EVE PBRI-LF105-D06-01 rev E | ✓ document, ⚠️ our cells not measured (MB-52) |
+| Thickness **36.35 ±0.50 mm** | working model from 24 Dec 2026; the enclosure stays sized for 36.7 | EVE PBRI-LF105-D06-01 rev E | ✓ document, ✓ our 8 cells average 36.43 (below) |
 | ≤ 0.5 mΩ AC IR (0.32 mΩ measured on new cells) | Short-circuit current (5.0–6.9 kA), fuse AIC | EVE spec F, NKON reviews | ✓ |
 | 1C continuous | 210 A continuous (4S2P) | EVE spec F, resellers | ✓ |
 | **3C for 30 s** | **The whole 500 A / 30 s rating** | **EVE PBRI-LF105-D06-01 rev E (2023-05-31), Table 2:** "Maximum Instantaneous Discharging Current 3C 30 s, ≥ 30 % SOC, 25 ℃"; **Table 13** (30 s pulse MAP): 3C at 25–60 ℃ from 30 % SOC, 2.82C at 20 ℃, 2.18C at 0 ℃, 1.5C at 20 % SOC, 0.75C at 10 % SOC. Spec F (LF105-73103) agrees: "Pulse charge/discharge 1C/3C (30 s)". Copies read 2026-11-27 at static.ticimax.cloud (rev E) and microcharge.de (rev F) ✓ | ✓ for 2 × 315 A = 630 A ≥ 500 A at ≥ 30 % SOC and ≥ 20 ℃. **Firmware must derate the burst by the Table 13 MAP:** 500 A needs ≥ 2.38C per cell, so ≥ 30 % SOC and ≥ 10 ℃ (2.43C). Below that, cap at 2 × 105 × C_MAP(T, SOC) |
@@ -177,3 +177,21 @@ Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, 
 - **Studs (1 Dec):** the reseller has no stud drawing, only a photo. 13.0 mm from terminal top to deck 1's underside was too little for the estimate below: a taller case (MB-5).
 - **Stud height estimated from Docan's photo (2026-12-01, `cad/analysis/docan_stud_fit.py`):** camera fitted to the can's 36.7 × 130.3 mm top face (four corners and the vent; residual 0.3–0.9 px; principal point and focal length varied), stud tips 17.3–19.7 mm above the can top, so **≈ 14 mm (12–15) above the pole face** (pole taken as 5.0 mm above the can). Checks: − stud base reads 5.1–5.7 mm (expected 5.0); + base reads 2.7–3.0 (expected 5.0, partly hidden); M6 diameter predicted 17.4 px vs 16.7 (−), 22.8 vs 19.3 (+). ⚠️ ± 2 mm. Deck 1's underside is 13.0 mm above the pole face: studs would touch or exceed it; 18.0 mm in the h5 copy clears by ≈ 4 (2–6) mm.
 - **Stud length (2 Dec):** the reseller states 20 mm (reference point not stated ⚠️; the photo estimate was 12–15). Nut torque not given ⚠️. Effect: deck 1 must rise about 5.5 mm for 20 mm studs (MB-5).
+
+## Our eight cells, measured 23 Dec 2026
+Chris's caliper photos (IMG_2225 to IMG_2232, in order), one per cell, near the bottom edge, film on, not clamped. Read by computer from the vernier lines (0.05 mm per line).
+
+| Cell | Photo | Thickness (mm) | Voltage (V, Chris) |
+|---|---|---|---|
+| C00 | 2225 | 36.30 ±0.10 ⚠️ blurred | 3.22 |
+| C01 | 2226 | 36.35 | 3.22 |
+| C02 | 2227 | 36.30 | 3.22 |
+| C03 | 2228 | 36.40 | 3.22 |
+| C04 | 2229 | 36.40 | 3.22 |
+| C05 | 2230 | 36.55 | 3.22 |
+| C06 | 2231 | 36.55 | 3.22 |
+| C07 | 2232 | 36.55 | 3.22 |
+
+- Sum 291.4 mm, average 36.43, spread 0.25. All within EVE's 36.35 ±0.50. The model's 8 × 36.35 is 290.8.
+- The flex passes at 290.7 mm or more, clamped. Margin 0.7 mm on this sum, only 0.09 mm per cell. ⚠️ Open: the caliper's reading with its jaws closed (an error repeats 8 times) and the shrink under clamping.
+- Ruler photos of the loose stack (IMG_2233, 2239): the top edge reads about 291 mm, but the ruler stands behind the front face and its zero is not at the table, so they are not accurate enough to settle the 0.7 mm.
