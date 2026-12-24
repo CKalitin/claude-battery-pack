@@ -44,7 +44,7 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 
 | Way | Numbers | Result |
 |---|---|---|
-| **Two PN10-56R-D, both barrel-up, at different angles** | 2151: 237° and 305°. Node B: C12 at 345°, C14 at 60° and about 120° or more ⚠️ (not tested) | **Chosen.** Each ring keeps its listed use, one 10 AWG wire. No new part or tool |
+| **Two PN10-56R-D, both barrel-up, at different angles** | 2151: 237° and 305°. Node B: C12 at 345°, C14 at 110° and 57° | **Chosen.** Each ring keeps its listed use, one 10 AWG wire. No new part or tool |
 | Two PN10-56R-D back to back, lower one turned over | Same rings, same direction | Lost: main-battery's model fails at both studs |
 | One TE 31808 (8 AWG, M8) for both wires | 20,730 CMA in a 13,100 to 20,800 barrel; bundle about 4.2 to 4.4 mm ⚠️ in a 4.37 mm minimum ID; tool USD 1,553.70 | Lost: 0.3 % area margin, the bundle may not go in, and the tool costs too much for two crimps |
 | One TE 33462 (8 AWG, M8) | Same barrel as 31808; 15.09 wide, 29.67 long | Lost: same barrel problem, and larger |
@@ -70,13 +70,16 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 | Thread left past the nut, 2151 | about 6.3 | 17.2 less two tongues (2.04), C02's ring (0.8, Panduit A41543), washer (1.6), nut (6.5). main-battery agrees, subject to the fuse height ⚠️ |
 | Thread left past the nut, node B | about 6.6 | main-battery, M8 × 25 bolt; not rechecked here |
 
-**Angles (main-battery, 24 Dec):** the sleeve OD and where the sleeve starts have no source, so it allows for sleeves up to 9.5 mm OD starting 9.5 mm from the hole centre. That needs about 60° between two rings.
+**Angles (main-battery, 24 Dec):** the sleeve OD and where the sleeve starts have no source, so it allows for sleeves up to 9.5 mm OD starting 9.5 mm from the hole centre. That needs about 60° between two rings; node B has only 53°, so its limit is tighter (open item below).
 - **2151 inverter stud:** 237° and 305°, 2.9 mm between the sleeves. 320° hits the contactor.
-- **Node B:** C12 at 345°, C14's second ring at 60°. The first ring's earlier 103° is withdrawn: it has to open to about 120° or more, not tested yet.
+- **Node B:** C12 at 345°, C14's two rings at 110° and 57°. From about 115° the sleeve hits the Tesla shunt's PCB; below about 55° it hits the SB175 housing.
 
 **Open**
-- **Measure the first PN10-56R-D in hand before cutting any C13 or C14 wire:** sleeve OD, distance from the hole centre to the sleeve start, and barrel height against the tongue. Redo the angles if the OD is over 9.5 mm or the sleeve starts closer than 9.5 mm (Panduit's C is 9.7 ±0.5, so it could be 9.2).
-- **main-battery still has to prove:** the angle of C14's first ring, routes at 13.4 mm bend radius, lifting the fuses out, the assembly order.
+- **Measure the first PN10-56R-D in hand before cutting any C13 or C14 wire:** sleeve OD, distance from the hole centre to the sleeve start, and barrel height against the tongue.
+  - **Pass for node B:** sleeve OD 9.2 mm or less, with the sleeve starting at least 9.2 mm from the hole centre. Otherwise stop and tell main-battery: node B needs another answer.
+  - **How the limit moves:** at 53° apart the two sleeves touch when the OD equals the start distance (OD = 2 × start × tan 26.5°, so 0.997 × start). Starts of 8.7, 9.2, 9.7 and 10.2 mm give limits of 8.7, 9.2, 9.7 and 10.2 mm. ⚠️ That is contact with no gap left, so a ring at the limit only just fits.
+  - **2151 stud:** at 68° apart the limit is 12.4 mm with a 9.2 mm start, so node B decides.
+- **main-battery still has to prove:** routes at 13.4 mm bend radius, lifting the fuses out, the assembly order.
 
 **Buy list: on hold, waits on routes; no quantity changed.** It covers one wire per pole today:
 
