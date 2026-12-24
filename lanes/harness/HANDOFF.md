@@ -18,14 +18,14 @@ watch-for mail "NextPCB cable quote (PCB-30)" --from nextpcb.com --subject "quot
 
 ## Prices (USD)
 - **NextPCB, 7 cables:** 484.86 for 1 set (≈ 549 delivered ⚠️), 956.52 for 2.
-- **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate; currency, shipping and lead time not given.
-- C05 is unpriced. No coupon covers cables, so 31 Dec is no deadline.
+- **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate.
+- C05 is unpriced. No coupon covers cables.
 
 ## Cables (rev AC, details in `lanes/pcb/cables/README.md`)
 - **Lengths VOID:** C06, C09, C13, C14, C16 (inverter sockets were drawn in the wrong place). `--quote` is refused while `VOID` in `make_sheets.py` isn't empty.
 - **Fine for quoting:** C02, C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
 - **C13, C14 blocked:** two 10 AWG wires per pole ⚠️. Ring proposed: TE 31808. Open: who crimps it (TE's tool costs USD 1,554).
-- **Don't cut yet:** C10 to C12; buy list on hold, and its C13 and C14 lengths are void too.
+- **Don't cut yet:** C10 to C12; buy list on hold.
 - **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
 
 ## Waiting for
