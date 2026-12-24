@@ -89,7 +89,7 @@ Nothing here has run on hardware. Portable parts are host-tested; the ESP glue o
 | Soft-AP WPA2, SSID/password/channel from menuconfig (`esp/main/Kconfig.projbuild`), `esp_http_server` on 192.168.4.1; started **after** the boot test; any Wi-Fi error is printed and the BMS runs on without it; Wi-Fi kept out of NVS (`nvs_enable = 0`); no internet calls | `esp/main/web.c` | builds only |
 | Button GPIO: pressed = low. Netlist 2026-12-02: J208.1 (BTN_IN) to J208.2 GND; BTN_IN → R418 1 k → TS2_WAKE (U401.22); D404 BAS116 anode on BUTTON (GPIO12), cathode on TS2_WAKE; R419 100 k to +3V3. Pressed ≈ 0.5-0.6 V < V_IL 0.825 V (phase3 review row 9, esd.md) | `hal_esp.c` `hal_button` | polarity from the schematic, not the board |
 
-No HTTP route or button event can close anything: the only gate to GV14_EN is still `st_close_allowed`, and this build never calls `set(..., true)` outside the self-test pulses. ADC inputs are all on ADC1 (GPIO1-10), so Wi-Fi doesn't block them (ADC2 is shared with Wi-Fi on the S3).
+With the core off (the default build) no HTTP route or button event can close anything (core on: `../spec/web-control.md`): the only gate to GV14_EN is still `st_close_allowed`, and this build never calls `set(..., true)` outside the self-test pulses. ADC inputs are all on ADC1 (GPIO1-10), so Wi-Fi doesn't block them (ADC2 is shared with Wi-Fi on the S3).
 
 ### Button timings (spec gives none: defaults, all ⚠️ to confirm with Chris)
 | Press | Held | Action |

@@ -59,6 +59,10 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
         ADD(",\"energy\":{\"in_wh\":%llu,\"out_wh\":%llu,\"in_ah\":%llu,\"out_ah\":%llu,\"cycles\":%lu.%02lu}", (unsigned long long)(b->in_mwh / 1000), (unsigned long long)(b->out_mwh / 1000),
             (unsigned long long)(b->in_mas / 3600000), (unsigned long long)(b->out_mas / 3600000), (unsigned long)(b->out_mas / 36 / PC_SOC_CAP_MAH / 100), (unsigned long)(b->out_mas / 36 / PC_SOC_CAP_MAH % 100)); }
     else ADD(",\"energy\":null");
+    if (x->ctl) { ADD(",\"control\":{\"close\":%s,\"open\":%s,\"clear\":%s,\"why\":", x->can_close ? "true" : "false", x->can_open ? "true" : "false", x->can_clear ? "true" : "false");
+        if (x->ctl_why) k = str(o, n, k, x->ctl_why); else ADD("null");
+        ADD("}"); }
+    else ADD(",\"control\":null");                                       /* website control off: no password in this build */
     ADD(",\"imd\":{\"calibrated\":false,\"dev_ppm\":null},\"runtime_s\":%s,\"full_s\":%s,\"selftest\":{\"state\":\"%s\",\"first\":", rs, fs, x->st_pass ? "pass" : (x->st_latched || x->st_first) ? "fail" : "incomplete");
     if (x->st_first) k = str(o, n, k, x->st_first); else ADD("null");
     ADD("},\"warnings\":[");

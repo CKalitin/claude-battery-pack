@@ -10,3 +10,4 @@ test_res
 test_ledger
 fuzz_core
 test_idle
+test_webctl

@@ -1,6 +1,6 @@
 import json, subprocess, sys
 out = subprocess.run(["./test_live"], capture_output=True, text=True, check=True).stdout.splitlines()
-F = ["auto_off_s", "auto_off_warn", "energy", "cal", "group_res_uohm", "group_odd", "warnings","t","state","fault","soc","soc_known","v","i","cells","balancing","temps","contactor","charger_relay","ac","inverter","cell_low_mv","limit_a","imd","runtime_s","full_s","selftest"]
+F = ["control", "auto_off_s", "auto_off_warn", "energy", "cal", "group_res_uohm", "group_odd", "warnings","t","state","fault","soc","soc_known","v","i","cells","balancing","temps","contactor","charger_relay","ac","inverter","cell_low_mv","limit_a","imd","runtime_s","full_s","selftest"]
 n = fails = 0
 def check(what, ok):
     global n, fails; n += 1
@@ -16,6 +16,7 @@ check("energy: null without a record, then Wh, Ah and cycles", d[0]["energy"] is
 check("auto-off: null without a countdown, then seconds and the warning", d[0]["auto_off_s"] is None and d[0]["auto_off_warn"] is False and d[1]["auto_off_s"] == 240 and d[1]["auto_off_warn"] is True)
 check("B2 spread over 10 K: a warning", any("13.4 K apart" in w for w in d[1]["warnings"]) and not any("apart" in w for w in d[0]["warnings"]))
 check("cal state: default and set", d[0]["cal"] == {"mask": 0, "rejected": False} and d[1]["cal"] == {"mask": 5, "rejected": True})
+check("website control: null when off, else what may be asked now, and why not", d[0]["control"] is None and d[1]["control"] == {"close": False, "open": False, "clear": True, "why": None} and d[2]["control"] == {"close": False, "open": False, "clear": False, "why": "a self-test is running"})
 check("fault text survives quotes, backslash, newline", d[1]["fault"]["text"].startswith('quote " backslash \\ newline \n') and d[1]["fault"]["code"] == "E_TEMP" and d[1]["fault"]["since"] == 9)
 check("no data: v, i, cells null; self-test latch shown", d[2]["v"] is None and d[2]["i"] is None and d[2]["cells"] is None and d[2]["state"] == "FAULT" and d[2]["selftest"] == {"state": "fail", "first": "B1a"})
 t = out[7].split(); check("truncation reports the needed size and terminates", int(t[1]) > 39 and int(t[2]) == 39)

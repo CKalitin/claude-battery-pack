@@ -3,7 +3,7 @@ SRC = test_sim.c pack_sim.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../
 test_sim: $(SRC) pack_sim.h ../selftest/selftest.h
 	$(CC) $(CFLAGS) -o $@ $(SRC) -lm
 clean:
-	rm -f test_sim test_core test_temp test_live test_hist test_soc fuzz_core test_bal test_res test_ledger test_idle
+	rm -f test_sim test_core test_temp test_live test_hist test_soc fuzz_core test_bal test_res test_ledger test_idle test_webctl
 test_temp: test_temp.c ../core/pc_temp.c ../core/pc_temp.h ../core/pack_core.h
 	$(CC) $(CFLAGS) -o $@ test_temp.c ../core/pc_temp.c -lm
 CORE = test_core.c pack_sim.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../selftest/st_cal.c ../core/pc_temp.c
@@ -30,3 +30,6 @@ test_ledger: test_ledger.c ../core/pc_ledger.c ../core/pc_ledger.h
 	$(CC) $(CFLAGS) -o $@ test_ledger.c ../core/pc_ledger.c
 test_idle: test_idle.c ../core/pc_idle.c ../core/pc_idle.h
 	$(CC) $(CFLAGS) -o $@ test_idle.c ../core/pc_idle.c
+WEBCTL = ../core/pc_webctl.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../core/pc_temp.c
+test_webctl: test_webctl.c $(WEBCTL) ../core/pc_webctl.h ../core/pack_core.h ../selftest/st_button.h
+	$(CC) $(CFLAGS) -o $@ test_webctl.c $(WEBCTL) -lm

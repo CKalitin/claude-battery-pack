@@ -33,3 +33,5 @@ It implements `st_hal_t`, so `selftest.c` runs unchanged. It models pcb's docume
    Answer (pcb, main-battery 2026-12-03): rev C without K1101 leaves the inverter ON (about 0.8 A idle): precharge can't finish, E_PRE with a "fit K1101 or disconnect the inverter" message (spec R1d). Remote off: no datasheet figure (the < 1 mA is with the input disconnected; MEAN WELL spec 2026-03-26 p.1, read by main-battery) ⚠️ bench 16b.
 
 **Mutation run 11 (2026-12-16, `heavy-run python3 -u mutate_core.py`):** 78 mutants of `core/pack_core.c`, 77 killed by the suite. The survivor (no B1 timer restart at CLOSING entry, so a cell already at 3.65 V tripped as soon as CLOSED began) is now killed by a direct test: a cell at 3.66 V from CLOSING entry reaches CLOSED with no B1 trip before 2 s. `test_core` 199 checks, 0 failures.
+
+**Website control (2026-12-24, `../spec/web-control.md`):** `make test_webctl && ./test_webctl` checks `core/pc_webctl.c` alone and with the real core: 160 checks, 0 failures. `python3 mutate_webctl.py`: 85 mutants, all killed.

@@ -107,7 +107,7 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
     return E_NONE;
 }
 
-/* spec §4 guard 1-6 (7 is the caller's: close_press only from the lid button). Returns NULL when every guard holds. */
+/* spec §4 guard 1-6 (7 is the caller's: close_press only from the lid button or a confirmed website command). Returns NULL when every guard holds. */
 static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool *weld) {
     *skip_gate = *weld = false;
     if (in->load_mv > in->stack_mv + PC_LOAD_OVER_MV) return "LOAD+ above B+: an outside source on the output";   /* review MAJOR: never close across it */
