@@ -468,11 +468,12 @@ The button [P14] ×1 comes on C07 and isn't a separate part. C01 is the lead you
 
 1. Read the printed label on each cable and lay it on its row.
 2. Measure the length from the front face of the plug to the centre of the ring, or to the tip.
-3. Meter on beep. Check each wire end to end, then each pin against all the others of the same plug: only the listed pairs may beep.
-4. Pull each wire once at its plug, firmly, by hand. Nothing moves.
+3. **Find pin 1 on C02 and C04 to C08:** hold the plug with the wires toward you and the latch on top. Pin 1 is bottom right; the numbers run right to left, bottom row first. Go by position and colour, not by numbers moulded on the plug. C09 and C16 have another make of plug: this rule doesn't hold there. Go by the colours in the table, and by steps 6.21 and 6.22. <!-- src: pin-check-AH.md, When the vendor cables arrive -->
+4. Meter on beep. Check each wire end to end, then each pin against all the others of the same plug: only the listed pairs may beep.
+5. Pull each wire once at its plug, firmly, by hand. Nothing moves.
 
 **Check:** eight cables, every pair beeps, no other does.
-**If it's wrong:** a cable at the wrong length or pin goes back. Never move a pin yourself: the extraction tool and the spare terminals aren't here. B+ and LOAD+ on C02 longer than 167 and 155 mm aren't allowed: they have no fuse up to the board.
+**If it's wrong:** a cable at the wrong length or pin goes back. Never move a pin yourself: the extraction tool and the spare terminals aren't here. On C02, red longer than 167 mm or orange longer than 155 mm isn't allowed. They sit behind the 250 A and the 50 A fuse, but those don't protect wire this thin (18 AWG): a short on it would burn the wire before the fuse blows. The small fuses that do protect it are on the board. <!-- src: pin-check-AH.md C02 row; sheet C02 lengths -->
 **Stop if:** C16's black isn't on pin 6 and white on pin 4. It carries 120 V.
 
 ![Vendor cables laid out, with plug pin numbers](fig/vendor-cables.png)

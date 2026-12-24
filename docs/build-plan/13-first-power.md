@@ -8,6 +8,13 @@ At the end of this section the pack has run a load, charged from the wall to ful
 
 **Always at hand:** the button (any press opens a closed contactor), the wall cord's plug where you can reach it without leaning over the pack, a phone with the page open, the record sheet, a smoke alarm in the room, a clear way out. The pack stands on something that doesn't burn, with nothing on or beside it that does.
 
+**Two ways to end a current that don't need the board.** The button only works while the board's program runs. If the program hangs, the contactor may stay closed, and nobody has settled yet what opens it then. ⚠️ <!-- src: 16.1 --> So in every step you can also do this:
+
+1. **Current out: switch the load off at the load.** That's why every load here needs its own switch, within reach and away from the pack.
+2. **Current in: wall cord out of the wall.**
+
+If the page stops for more than 2 min, or a press does nothing, do it at once. Don't pull the SB175 plug while current flows. Go on in 14.11.
+
 ### 13.1 What the pack shows you, and how to talk to it
 *read first · 15 min · live: nothing outside*
 
@@ -149,6 +156,8 @@ A failed close does no harm. The resistor takes at most about 26 J for two tries
 3. Compare the page's current with your meter in the load's lead. `page ____ A, meter ____ A`. **Out must be positive.**
 4. Run it for 15 min. Feel the SB175's housing.
 
+**Stop if:** smell, a hot plug, or a press that does nothing. Load off at its own switch first, then the button.
+
 **Check:** page and meter agree within 0.5 A ⚠️ my limit; discharge shows as "out".
 **If it's wrong:** the page shows it as charging: the shunt's sign is the wrong way round in the build. **Don't charge the pack.** The overcharge and overcurrent limits look at that sign. It's a build setting and needs the USB cable, lid off, section 7.
 
@@ -172,7 +181,7 @@ One probe alone reads nothing, because of the shutters. Push both in together. H
 ### 13.6 Inverter: first without load, then a lamp
 *own step · 45 min · live: **120 V AC** at the outlet, C16 and the inverter's plug strip; 13 V at the SB175*
 
-**Second person:** in the room, because this is mains voltage. If someone is stuck to it: button first, then help.
+**Second person:** in the room, because this is mains voltage. If someone is stuck to it: button first, then help. If the button does nothing, push them off with dry wood.
 
 **Have ready:** a lamp of 25 to 60 W with a plug; a plug-in GFCI adaptor if the bench check in section 8 found neutral joined to earth. ⚠️ No lamp is in an order.
 
@@ -194,7 +203,7 @@ The inverter has a saving mode, and it's switched on. It sends short pulses unti
 - The pack opened itself with fault 23, or shows 22: **before you clear it or press again**, unplug the load and check the 50 A inverter fuse, 14.3. <!-- src: pc_live.c advice text -->
 - Slot against earth reads near 0 V on one side and 120 V on the other: neutral is joined to earth. Use the GFCI adaptor.
 
-**Stop if:** a tingle from the case or the lamp. Button, then cord out of the outlet, then back to the tests in 12.17 and 12.18.
+**Stop if:** a tingle from the case or the lamp. Let go, then the button. If it does nothing, don't touch the lamp or the case again: go to 14.11. Afterwards back to the tests in 12.17 and 12.18.
 
 ### 13.7 First time in the wall
 *README 19 · 30 min · live: **120 V AC** at the inlet, C15 and the charger, as long as the cord is in, whatever the pack does*
@@ -319,7 +328,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 
 **Why:** the inverter's maker asks for 15 cm of free space at both of its ends. The pack gives about 40 mm at one end and about 20 mm at the other. This test decides whether that's good enough. <!-- src: README 20 --> 400 W makes about 35 to 40 A, which every joint in the pack sees at the same time.
 
-**Have ready:** a load of about 400 W that is a plain heater element or bulbs, no motor and no electronics (not ordered yet).
+**Have ready:** a load of about 400 W that is a plain heater element or bulbs, **with its own switch,** no motor and no electronics (not ordered yet).
 
 **Before:** 13.5 and 13.6 done, and at least half full. Straight after 13.8 it is, even if the page doesn't know the charge. Lid on, fan running, room at a normal temperature, wall cord **out**. <!-- src: README 20: lid on, from 50 % or more -->
 
@@ -348,7 +357,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 
 **Pass:** the inverter didn't switch off, showed no fault light, and probe 2 levels off, which means the last three readings differ by less than 1 °C. ⚠️ The 1 °C is mine.
 **If it's wrong:** the inverter switches off by itself: write the minute and the temperature: `____ min, ____ °C`. It has its own over-temperature switch, and it isn't damaged. The pack's inverter is then good for about 250 W continuous, not 400 W. <!-- src: README 20 --> The maker gives 240 W without any forced air. <!-- src: docs/cooling.md: 240 W natural convection -->
-**Stop if:** smell; probe 2 still climbing fast at 60 min; a pair falls under 2.95 V; a cell reads over 50 °C. ⚠️ The last one is my limit. The pack opens by itself at 2.90 V and 60 °C.
+**Stop if:** (load off at its own switch first, then the button) smell; the page is gone for 2 min; probe 2 still climbing fast at 60 min; a pair falls under 2.95 V; a cell reads over 50 °C. ⚠️ The last one is my limit. The pack opens by itself at 2.90 V and 60 °C.
 
 ### 13.10 Second tightening
 *README 20 · 120 min, cold, and at least 24 h after 12.21 · live: pack bars, main fuse, strap, in-bar, B+ ring, cell bars, J1*
@@ -391,7 +400,7 @@ A black or purple spot on copper, or brown Kapton: that joint got hot. J1 out, s
 
 **Second person:** in the room.
 
-**Have ready:** the load you want to use, with a cable and an SB175 plug sized for it. ⚠️ No load over 40 A is in an order. The first one should be about twice 13.9's current, not the biggest you have.
+**Have ready:** the load you want to use, **with its own switch,** a cable and an SB175 plug sized for it. ⚠️ No load over 40 A is in an order. The first one should be about twice 13.9's current, not the biggest you have.
 
 1. Contactor open. Load connected, its switch off. Close.
 2. Load on. Every 5 min for 30 min, read both probes and smell at the grill.
@@ -403,7 +412,7 @@ A black or purple spot on copper, or brown Kapton: that joint got hot. J1 out, s
 | Bar beside it, °C | | | | | | | |
 | Current, A | | | | | | | |
 
-**Stop if** the foot gets more than 30 °C hotter than the bar beside it. ⚠️ Our own limit. <!-- src: README 20 -->
+**Stop if** the foot gets more than 30 °C hotter than the bar beside it, or the page is gone for 2 min. Load off at its own switch first, then the button. ⚠️ Our own limit. <!-- src: README 20 -->
 
 **Check:** both level off.
 **If it's wrong:** the foot's joint is bad: J1 out, strap out, both faces clean, Ox-Gard, **8 N·m** again.
@@ -418,9 +427,9 @@ Two of the board's settings can only be measured in the finished pack. Neither c
 | Setting | What it is | How | Now |
 |---|---|---|---|
 | Temperature offset | the board's sensors against real air | pack at rest 1 h or more, lid on; a thermometer in the box air near the board; offset is air minus reading, at most 15 °C either way | `air ____ °C, page ____ °C` |
-| Insulation monitor zero | the reading of a healthy pack, so that a bad one shows | healthy pack, earth lead on the board, wall cord and USB out; the value should be within 0.02 of 0.3125. The firmware doesn't accept a value yet | not possible yet |
+| Insulation monitor zero | the reading of a healthy pack, so that a bad one shows | healthy pack, earth lead on the board, wall cord and USB out; the value should be within 0.02 of 0.3125. Then two test faults through 2.2 MΩ must both raise the alarm. The firmware can't store the value or raise the alarm yet | not possible yet: **the pack has no insulation alarm** |
 
-<!-- src: fw/spec/bringup-fw.md: ntc_off, imd_r0; bringup.md step 22a -->
+<!-- src: fw/spec/bringup-fw.md: ntc_off, imd_r0; bringup.md step 25 -->
 
 1. Write down the two temperatures. That's all you can do today.
 2. ⚠️ Storing the offset needs the bring-up firmware and the USB cable, so the lid is off, while the measurement needs the lid on. Do it the next time the lid is off anyway.
