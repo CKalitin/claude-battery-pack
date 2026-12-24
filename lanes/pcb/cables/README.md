@@ -1,6 +1,8 @@
-# Cable assemblies for NextPCB (rev AB, 2026-12-24)
+# Cable assemblies for NextPCB (rev AC, 2026-12-24)
 
-**Latest quote package: `quote/harness-quote-AB.zip`, which adds C05. The vendors hold rev X, and rev Y for C16.** Rev X: the vendor builds only the cables with Mini-Fit Jr or JST crimps: C02, C04, C06, C07, C08, C09 and C16 RELEASED for quotation (`quote/harness-quote-X.zip`, 1 and 2 sets). Christopher builds C03, C15 and C17 himself (HOME BUILD), and C10–C14, on final routes since rev AA (Chris, MB-44, 18 Dec: "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff ... I'm completely fine with doing high voltage harnesses myself"). C16 now ships with stripped ends; the WAGO and G joints and the mains insulation test happen at lid assembly. C05 joined the vendor set in rev AB. Status: 8 ready for the vendor, 6 home build, 0 provisional, 2 blocked (C13, C14), C01 not ordered.
+> **The lengths of C06, C09, C13, C14 and C16 are VOID (24 Dec). Don't cut, order or produce to them**, whether from this page, the sheets, `bom.csv`, any quote package or the home-build buy list. See "rev AC" below.
+
+**No current quote package: AB and older contain void lengths, and `--quote` is refused until the five are set again. The vendors hold rev X, and rev Y for C16, for pricing only.** Rev X: the vendor builds only the cables with Mini-Fit Jr or JST crimps: C02, C04, C06, C07, C08, C09 and C16 RELEASED for quotation (`quote/harness-quote-X.zip`, 1 and 2 sets). Christopher builds C03, C15 and C17 himself (HOME BUILD), and C10–C14, on final routes since rev AA (Chris, MB-44, 18 Dec: "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff ... I'm completely fine with doing high voltage harnesses myself"). C16 now ships with stripped ends; the WAGO and G joints and the mains insulation test happen at lid assembly. C05 joined the vendor set in rev AB. Status: 8 ready for the vendor, 6 home build, 0 provisional, 2 blocked (C13, C14), C01 not ordered. Of the 8, C06, C09 and C16 are on hold for new lengths (rev AC).
 
 - `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
   - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
@@ -16,6 +18,47 @@
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
 
 
+## 2026-12-24 rev AC: five lengths void (inverter sockets drawn in the wrong place)
+
+- **Why:** main-battery found that its model had the NTS-400P's sockets in the wrong places, with the red and black pairs swapped in position. The inverter also rises 3.0 mm on spacers. Every route that ends on the inverter was measured to the wrong point.
+- **Void:** C06 (170), C09 (110), C13 (310), C14 (160), C16 (270), and their route numbers everywhere on this page, older sections included. The old numbers stay only so that the vendors' quotes can be traced.
+- **Not affected:** polarity, pinouts and parts at the inverter. The other cables don't end on it.
+- **Next:** new lengths come only from main-battery's next clean CAD run, with the inverter lift and the doubled C13 and C14 in it. Then take the cable out of `VOID` in `make_sheets.py`.
+- **In the script:** the five sheets are stamped LENGTH VOID, `bom.csv` flags their wire, and quote or release packages are refused while a length is void.
+
+Socket centres, seen from above with the DC end at the rear (-x), in mm from the inverter's -y long edge. Checked independently on [MEAN WELL NTS-400P SPEC](https://www.meanwell.com/Upload/PDF/NTS-400P/NTS-400P-SPEC.PDF) (2026-03-26), p. 6, by scaling the page to the printed 100.5 mm width; the drawing's own tolerance is ±1 mm:
+
+| Socket | main-battery | My reading |
+|---|---|---|
+| DC input, black pair | 15.1 | 15.1 |
+| DC input, red pair | 22.7 | 22.7 |
+| CN100 (fan) | 54.5 | 54.4 |
+| CN301 (remote) | 63.5 | 63.3 |
+| CN500 (AC out) | 78 | 77.6 |
+
+### Pack-end ring for C13 and C14: two 10 AWG wires in one barrel (proposal, nothing ordered)
+
+- **Maker's permission ✓:** TE Connectivity SOLISTRAND. Its [product page](https://www.te.com/usa-en/products/brands/solistrand.html) says wires can be combined "as long total CMA (Circular Mil Area) falls within specification". Catalog 65505 (rev. 9-00) p. 4 says to choose by the wires' total area, and works an example with two stranded wires.
+- **Area:** our wire, 41 strands of 0.0159 in, is 10,365 CMA in TE's table. Two make 20,730 CMA. The 8 AWG barrel takes 13,100 to 20,800, so it fits by 0.3 %. The 6 AWG barrel starts at 20,800, so it's just out of range. ⚠️ Confirm the real strand count and diameter.
+- **Limits:** UL lists the ring for one 8 AWG stranded wire. No TE document found names two 10 AWG as such.
+
+| TE part (mm) | [31808](https://www.te.com/en/product-31808.html), proposed | [33462](https://www.te.com/en/product-33462.html) | [33466](https://www.te.com/en/product-33466.html), out of range |
+|---|---|---|---|
+| Barrel | 8 AWG | 8 AWG | 6 AWG |
+| Hole | 8.33 ±0.13 | 8.33 | 8.33 ±0.13 |
+| Tongue width | 14.28 | 15.09 ±0.20 | 15.88 ±0.20 |
+| Tongue thickness | 1.22 ±0.05 | 1.19 ±0.05 | 1.45 ±0.08 |
+| Barrel OD max / ID min | 7.52 / 4.37 | 7.52 / 4.37 | 9.37 / 5.89 |
+| Hole centre to barrel end, max | 20.07 | 22.05 | 23.65 |
+| Overall length, max | 27.28 | 29.67 | 31.65 |
+| Drawing | F3 | H3 | N3 |
+
+- **Fit ⚠️:** the two stripped conductors bundle to about 4.2 to 4.4 mm, against 4.37 mm minimum ID, so a sample must prove it. The insulation stays outside the barrel: 7.4 mm across both wires at OD 3.68, 8.9 mm at 4.45. Strip 9.12 to 9.94 mm (31808 drawing, note 4).
+- **Tool:** TE 69339, 8 AWG, stranded only, dies fixed in the tool (instruction sheet 408-1254).
+- **Price and stock, 24 Dec 2026, from TE's distributor list:** ring USD 0.67 at Online Components (6,452 in stock); tool USD 1,553.70 at Online Components (9 in stock).
+- **Open:** who makes this crimp. Buying the tool for two crimps makes no sense. Either a cable maker with the TE tool does it, or it's crimped at home with a tool TE doesn't approve, after samples pulled to 356 N per wire (UL 486A, 10 AWG). A vendor crimp changes Chris's plan to build C13 and C14 himself, so that one is his decision.
+- **Ruled out:** Thomas & Betts Sta-Kon, whose UL two-wire list excludes bare rings (catalogue p. 8 of the PDF). A keyword search of Panduit's termination catalogue and Burndy's compression section found no such permission. Other makers weren't checked.
+
 ## 2026-12-24 rev AB: C05 released for quotation
 
 - **C05's push-on current is settled.** The coil draws 0.2 A. Panduit prints no current for the DNF18-250FIB-M, but the part is UL Listed (drawing A41196 rev 20, file E78522), and the UL 310 heating test runs 22 AWG at 3 A. That table is printed in [TE 108-2043 rev D, Figure 1](https://www.farnell.com/datasheets/2672036.pdf) (.250 size, 20 °C maximum rise). ⚠️ UL 310 itself was not read; TE's table is for TE's own part.
@@ -25,7 +68,7 @@
 
 - **C13 and C14 are BLOCKED: don't build or buy for them.** The inverter's DC input has 2 red and 2 black PP45 contacts with two internal 40 A fuses. Rev AA mates only one of each. Plan ⚠️ (not modelled yet): two 10 AWG wires per pole, so 2 more housings and 2 more contacts, and a pack-end ring still to choose.
 - **C05 and C10 to C12: don't cut or build until main-battery's next CAD run is clean.** No change is known.
-- **C16, C06 and C09: quotation only.** The inverter goes up at least 3 mm, so their inverter end moves. C16 may also lose its FG wire (CN500-1), depending on a continuity test on the inverter. No vendor may start these three before new drawings are released.
+- **C16, C06 and C09: quotation only, lengths void since rev AC.** The inverter goes up 3.0 mm and its sockets were drawn in the wrong place. C16 may also lose its FG wire (CN500-1), depending on a continuity test on the inverter. No vendor may start these three before new drawings are released.
 - **C02:** no change expected, to be confirmed after the run. C04, C07 and C08: none known.
 - **New check, chk_positions:** counts the positions on the device's own connector against our mated contacts. It covers the inverter's DC input, CN500, CN301 and CN100. ⚠️ The charger's output block isn't covered: its position count hasn't been read.
 
@@ -134,16 +177,16 @@ NextPCB would not quote: "Supplied Parts: The specifications for the supplied pa
 | C03 | Chassis, H201 (H2b) | Alpha 3051 22 AWG green/yellow, Panduit PN18-6R-C M3 ring both ends, D58: H201 → rear plate −y S-M3-0 nut, 140 (route 92.7; U-turn at the rear ring dressed ≥ 5.1 mm radius) | **Home build** (rev X) | - |
 | C04 | GV14 coil, J4 | Adapter: Molex 39-01-2020 + 2 × 39-00-0038, Alpha 3051 22 AWG red / black 130, ends stripped 9.5 + tinned; CWT-9002 sleeves are Chris's step (not supplied) | **Released** | - |
 | C05 | Relay + AC sense, J6 | Custom: 2 × Panduit DNF18-250FIB-M (86, 85); AC_SENSE 22 AWG free end, crimped with C10 on pin 30 | **Released** | - |
-| C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | Provisional | Length |
+| C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | Provisional | **Length void (rev AC)** |
 | C07 | Lid button, J8 | Vendor buys E-Switch PV1F240SS; Alpha 3051 blue / black 300 soldered to the lugs, Qualtek Q5-3X-3/16 boots | **Released** | - |
 | C08 | LED board, J5 | Custom (nearest to a standard cable: 2×2 Mini-Fit Jr both ends, 1:1) | Provisional | 140 mm (layout A) |
-| C09 | Inverter fan (80 mm, D54) | Vendor buys SameSky CFM-8015CF-130-301, trims its bare leads to 110, JST SXH-001T-P0.6 + XHP-3 | **Released** | - |
+| C09 | Inverter fan (80 mm, D54) | Vendor buys SameSky CFM-8015CF-130-301, trims its bare leads to 110, JST SXH-001T-P0.6 + XHP-3 | **Released** | **Length void (rev AC)** |
 | C10, C11 | P1a, P1b charger + | Home build (rev Z), 10 AWG 1332 FEP. C10 160 carries the piggyback receptacle on relay 30; C11 350 ends on a Panduit PN10-56R-D M8 ring at the 2151 stud | Provisional | Push-on receptacle rating at 20 A, ferrule test-fit in the charger block |
 | C12 | P2 charger − | Home build (rev AA), 10 AWG 1332 FEP, 260. Panduit PN10-56R-D M8 ring at node B, bottom of the stack | Home build | Ferrule test-fit in the charger block (Dinkle sibling data on the sheet; fallback bare 10 AWG) |
-| C13 | P3 inverter + | Home build (rev AA), 10 AWG 1332 FEP, 310. Panduit PN10-56R-D M8 ring | **BLOCKED** | Second PP45 contact, then the new route |
-| C14 | P4 inverter − | Home build (rev AA), 10 AWG 1332 FEP, 160. Panduit PN10-56R-D M8 ring at node B, on top of C12 | **BLOCKED** | Second PP45 contact, then the new route |
+| C13 | P3 inverter + | Home build (rev AA), 10 AWG 1332 FEP, 310. Panduit PN10-56R-D M8 ring | **BLOCKED** | **Length void (rev AC)**; second PP45 contact, then the new route |
+| C14 | P4 inverter − | Home build (rev AA), 10 AWG 1332 FEP, 160. Panduit PN10-56R-D M8 ring at node B, on top of C12 | **BLOCKED** | **Length void (rev AC)**; second PP45 contact, then the new route |
 | C15 | A1 mains in | Home build (rev Y), with C17: L/N soldered + booted on the Schurter 3-144-633 inlet lugs (Qualtek Q5-3X-1/4), L-com C13 at the other end: L 320, N 320 (route 117.7), each incl. 150 lid loop; PE 430 from the C13 PE screw to C17's lid splice ring (MB-47) | **Home build** | - |
-| C16 | A2 mains out | Vendor: JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG, 270 to three ends stripped 6 and tinned, no terminal (rev Y). At lid assembly Christopher solders them onto the Qualtek 738W-X2/35 lugs, then runs the mains insulation test | **Released** | - |
+| C16 | A2 mains out | Vendor: JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG, 270 to three ends stripped 6 and tinned, no terminal (rev Y). At lid assembly Christopher solders them onto the Qualtek 738W-X2/35 lugs, then runs the mains insulation test | **Released** | **Length void (rev AC)** |
 | C17 | A3 PE bonds + lid PE bond + inlet (D58) | Home build (rev Y): Schurter 3-144-633 inlet, PE soldered; TE 35605 M4 splice ring on the lid FH-M4-12 stud (4 × 18 AWG: inlet PE 80, outlet PE 120, chassis lead 310 to the front stud on a P18-8R-C, and C15's PE); w_pe_bf 110, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C (M3) / P18-8R-C uninsulated (w_pe_bf front M4); Alpha 3075 green/yellow | **Home build** | - |
 | C18 | Box-air NTC (was J9) | **Removed in rev W:** the ordered BMS board has no J9 (Chris B31, 30 Nov: J209 cut, on-board TH1301 senses box air) | Dropped | - |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what [NextPCB sponsor contact] means by "charger cables" | Not a design | — |

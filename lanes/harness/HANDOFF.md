@@ -4,7 +4,7 @@ I'm `harness` (was `pcb-harness`), a main agent of the battery pack. Chris's wor
 **Current answer:** 1 set; PCBWay confirms its price while NextPCB waits.
 
 ## Next step: his answer on [PCB-30](https://projects.ckalitin.com/i/PCB-30)
-Drafts, threads, C05 PDF to attach, review results: `~/private-info/battery/pcb/harness-order-20261224/README.md`.
+Until `pcb` hands it over, `pcb` owns it. Drafts, threads, C05 PDF: `~/private-info/battery/pcb/harness-order-20261224/README.md`. `v2/` there has the corrected wording (lengths not final); send only the text the card showed when he answered.
 - **Send both:** `issue decided`, reply in both threads word for word (`pcbway-confirm.txt`, `nextpcb-wait.txt`), state `wait`. By 29 Dec `issue reask` with prices side by side, even if PCBWay is silent.
 - **NextPCB now:** send only `nextpcb-chosen.txt`, then show him the total.
 - **Edit / Discuss:** redraft, `issue reask`.
@@ -21,17 +21,17 @@ watch-for mail "NextPCB cable quote (PCB-30)" --from nextpcb.com --subject "quot
 - **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate; currency, shipping and lead time not given.
 - C05 is unpriced. No coupon covers cables, so 31 Dec is no deadline.
 
-## Cables (rev AB)
-- **Released for quotation:** C02, C04 to C09, C16. Vendors hold rev X (C16: rev Y), same parts and lengths.
-- **No production yet:** C06, C09, C16 (inverter rises ≥ 3 mm; C16 may lose its FG wire).
-- **Blocked:** C13, C14. The inverter has 2 contacts per pole, the sheets mate 1. Plan ⚠️: two 10 AWG wires per pole.
-- **Don't cut yet:** C10 to C12; buy list on hold.
+## Cables (rev AC, details in `lanes/pcb/cables/README.md`)
+- **Lengths VOID:** C06, C09, C13, C14, C16 (inverter sockets were drawn in the wrong place). `--quote` is refused while `VOID` in `make_sheets.py` isn't empty.
+- **Fine for quoting:** C02, C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
+- **C13, C14 blocked:** two 10 AWG wires per pole ⚠️. Ring proposed: TE 31808. Open: who crimps it (TE's tool costs USD 1,554).
+- **Don't cut yet:** C10 to C12; buy list on hold, and its C13 and C14 lengths are void too.
 - **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
 
 ## Waiting for
 - **Chris:** PCB-30; [MB-52](https://projects.ckalitin.com/i/MB-52) continuity test (CN500-1 to DC minus beeps: delete C16's FG wire).
-- **main-battery** (sends to `harness`): C06, C09, C16, C13, C14 routes with datums, pack-end ring, yes or no on C02. Only after a clean full run with the inverter lift and doubled C13 / C14; neither is modelled yet. Take no lengths from its current checks (cells and rear slots only).
-- Then edit `make_sheets.py`, bump REV, run `--budget --quote`, fresh review, final drawings out on his OK.
+- **main-battery:** routes for the five void cables with datums, ring choice, yes or no on C02, after a clean full run with the inverter lift and doubled C13 and C14.
+- Then edit `make_sheets.py`, bump REV, `--budget --quote`, fresh review, final drawings out on his OK.
 
 ## Limits
 - No email without Chris's OK on that text. Never create, confirm or pay an order.
