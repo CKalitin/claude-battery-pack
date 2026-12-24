@@ -84,9 +84,9 @@ The firmware knows only the time since boot: it is its own Wi-Fi network without
 
 ## Tests
 `make test_hist test_days && python3 test_hist.py && ./test_days` in `fw/sim`. `mutate_hist.py` holds the mutants; run it through `heavy-run`.
+2026-12-24: `test_hist` 60 checks, `test_hist.py` 7, `test_days` 198, 0 failures; 63 mutants, all caught. Full ESP build, core on: 952,941 B of the 3 MB slot. Core off and bring-up built too, before the last fix in `pc_days.c`.
 
 ## Open
-- ⚠️ Mutants not run yet, no full ESP build yet: the server was reserved. The five changed files compile for the ESP32-S3 without warnings.
 - ⚠️ The new partition needs one flash over USB. An update over Wi-Fi doesn't change the partition table; without the partition the history works from RAM only and says so on the console.
 - ⚠️ Bench: free heap, main-task stack, shunt noise against the 2 A band, delay of the pair voltages against 0.3 s, RAM and clock through a watchdog reset, time for one 24 h answer.
 - Delete the old JSON format (`pc_hist_json`, about 45 lines) once the new page is in.
