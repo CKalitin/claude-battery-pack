@@ -17,3 +17,4 @@
 **Rules easy to forget.** This repo is public; private data in `~/private-info/battery/`. Never pay or order. Every question to Chris is an issue. Run `issue` only from the repo folder. No DigiKey stock counts.
 
 **Where.** Scratchpad `/tmp/claude-1001/s/865490562701/scratchpad`. Later: one-evening build plan.
+- **Release after final-mech passes:** `scratchpad/post/release.sh "<verdict>"` (six orders), then post `mb52.md` and `morning.md` on MB-52.
