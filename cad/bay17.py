@@ -1,7 +1,7 @@
 """v17 power-bay strip (-y, open to the lid), on one flat copper plane on a G10 bay plate (C1 convention, contactor-mounting.md):
 GV141BAX inverted and SB175 busbar contacts face down onto 1/8 in copper; heads of carriage bolts under the plate/flange.
 Rear -> front: Tesla shunt (node A on the pack- riser flange, node B on the - rail), SB175 (- rail -> + rail, contacts
-along x), Blue Sea 2151 (30 A charger, 50 A inverter) on the + rail, GV141BAX at the front (turned 45 deg: A1 = line at +x +y, A2 = load
+along x), Blue Sea 2151 (50 A inverter, 30 A charger) on the + rail, GV141BAX at the front (turned 45 deg: A1 = line at +x +y, A2 = load
 at -x -y), Z-strap (service disconnect) from the 250 A MRBF on the 5191 down to the in-bar.
 + path: pack+ riser flange -> 5191 tab -> MRBF 250 A -> strap_main -> bus_mod_in -> GV14 A1 -> A2 -> bus_mod_pos (rail)
 -> 2151 / SB175+.  - path: cells -> pack- riser flange -> shunt A -> shunt B -> bus_mod_neg -> SB175-.
@@ -30,8 +30,8 @@ NODE_A, NODE_B = (-134.0, -59.0), (-80.5, -59.0)
 NODE_C = (-45.5, -66.5)                           # 24 Dec: M4 thread in an ear of the - rail in front of the SB175, for the inverter's second negative wire (no bend fits at node B). No bolt, nut or pocket: screw S1 and washer S19
 Z_SHT = Z_P1 + CU                                 # shunt bar top
 SBN, SBP = (SB_C[0] - 13.4, SB_C[1]), (SB_C[0] + 13.4, SB_C[1])      # SB175 busbar contacts, pitch 26.8 (UNCONFIRMED)
-X2151, Y2151 = 11.0, -47.0                        # 2151 M10 hole; fuses at x 45.2 (charger) and 71.4 (inverter)
-ST_CHG, ST_INV = (X2151 + 34.2, Y2151), (X2151 + 60.4, Y2151)
+X2151, Y2151 = 11.0, -47.0                        # 2151 M10 hole; fuses at x 45.2 (inverter, inner) and 71.4 (charger, outer): swapped 24 Dec
+ST_INV, ST_CHG = (X2151 + 34.2, Y2151), (X2151 + 60.4, Y2151)      # 24 Dec: 50 A inverter fuse inside, 30 A charger fuse outside, so neither of the inverter's two + lugs lies over the other fuse's lift-out
 CT = (125.3, -47.4)
 A45 = 13.35 / math.sqrt(2)
 T1, T2 = (CT[0] + A45, CT[1] + A45), (CT[0] - A45, CT[1] - A45)      # A1 (+, line) and A2 (-, load): flange ears share the A1-A2 axis (Sensata p.3), so the whole part turns 45 deg
@@ -196,7 +196,7 @@ def fuse_blocks():
     assert abs(zf - ZF) < 1e-6
     p.update({k: v for k, (v, r) in parts.items()})
     parts, studs, _ = bs_block("2151", X2151, Y2151, Z_P1, d=(1, 0), prefix="bs2151")
-    assert abs(studs[0][0] - ST_CHG[0]) < 1e-6 and abs(studs[1][0] - ST_INV[0]) < 1e-6
+    assert abs(studs[0][0] - ST_INV[0]) < 1e-6 and abs(studs[1][0] - ST_CHG[0]) < 1e-6
     p.update({k: v for k, (v, r) in parts.items()})
     # M10 studs of the two blocks: bolts from under the copper
     p["bolt_5191"] = flangebolt(X5191, Y5191, "M10", Z_P0, Z_P1 + 15.0)
@@ -222,7 +222,7 @@ def joints():
     p["nut_foot"] = stud_stack(*FOOT, zf + 2.0, r_w=6.0, r_n=5.75, h_n=5.2) - cyl_z(*FOOT, zf, zf + 16, 3.0)
     z1 = ZF + CU
     p["nut_strap_top"] = stud_stack(*ST_MAIN, z1 + 0.8) - cyl_z(*ST_MAIN, z1 - 1, z1 + 11, 4.0)
-    p["nut_2151_chg"] = stud_stack(*ST_CHG, ZF + 1.8) - cyl_z(*ST_CHG, ZF, ZF + 14, 4.0)
+    p["nut_2151_chg"] = stud_stack(*ST_CHG, ZF + 1.02) - cyl_z(*ST_CHG, ZF, ZF + 14, 4.0)
     p["nut_2151_inv"] = stud_stack(*ST_INV, ZF + 2.84) - cyl_z(*ST_INV, ZF, ZF + 14, 4.0)
     return p
 

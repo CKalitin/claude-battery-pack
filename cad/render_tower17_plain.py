@@ -43,8 +43,8 @@ MAT = {
 LABELS = [
     ("sb175_housing", "SB175 DC out"),
     ("panel_inlet", "IEC C14 AC inlet"), ("panel_outlet", "NEMA 5-15R outlet"), ("panel_pushbutton", "Wake button"),
-    ("contactor", "Contactor"), ("bs5191_fuse_0_body", "250 A main fuse"), ("bs2151_fuse_0_body", "30 A charger fuse"),
-    ("bs2151_fuse_1_body", "50 A inverter fuse"), ("strap_main", "Z-strap"), ("shunt_bar", "Shunt"),
+    ("contactor", "Contactor"), ("bs5191_fuse_0_body", "250 A main fuse"), ("bs2151_fuse_1_body", "30 A charger fuse"),
+    ("bs2151_fuse_0_body", "50 A inverter fuse"), ("strap_main", "Z-strap"), ("shunt_bar", "Shunt"),
     ("charger_npb360", "MEAN WELL NPB-360-12TB"), ("inverter_nts400p", "Inverter"), ("fan_8015", "80 mm fan"),
     ("relay_body", "Charger relay"), ("bms_pcb", "BMS board"), ("deck2", "Deck 2 (G10)"),
     ("deck1", "Deck 1 (G10)"), ("g10_bay", "G10 bay plate"), ("bus_mod_pos", "+ rail"), ("bus_mod_neg", "- rail"), ("bus_pack_pos", "Pack + riser"),

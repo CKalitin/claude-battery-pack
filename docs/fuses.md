@@ -6,10 +6,10 @@ Written 2026-12-05 for Chris's question on MB-29 ("Why'd we choose those? small 
 
 | # | Requirement | Source | ✓/⚠️ |
 |---|---|---|---|
-| R1 | Interrupt rating ≥ prospective short-circuit current, **5.0–6.9 kA** at ≤ 14.6 V (4S2P LF105; 0.32 mΩ cell AC IR measured on new cells) | docs/cells.md, docs/power-train.md P2 | ✓ calc; ⚠️ loop resistance estimated |
+| R1 | Interrupt rating ≥ prospective short-circuit current, **about 7.0 kA at the SB175, 11.6 kA right behind the fuse; range 6.8–16 kA** (4S2P LF105, 24 Dec; the earlier 5.0–6.9 kA was the old 8S pack's) | review of 24 Dec from the bar geometry and the cells' 0.32 mΩ AC resistance; docs/cells.md | ✓ calc; ⚠️ loop resistance estimated |
 | R2 | Main fuse as close to the cells as possible (unfused copper is an unprotected fault zone) | power-train.md P1 | ✓ |
 | R3 | Main rating clears the continuous load, carries bursts without stress; fuse is for short circuits, firmware handles overload | v14-design-review C2, owner-requirements (burst is a firmware rating) | ✓ |
-| R4 | Branches protect their own wire: inverter 50 A (6 AWG), charger 30 A | v14-design-review M1 / branch table | ✓ |
+| R4 | Branches protect their own wire: inverter 50 A (two 10 AWG in parallel each way, 24 Dec), charger 30 A (10 AWG) | v14-design-review M1 / branch table | ✓ |
 | R5 | Fits the power bay inside the cell top-face footprint; bolted to copper, busbars on top | owner rules (CLAUDE.md), D41 | ✓ |
 | R6 | Catalog part, buyable retail, real datasheet; no vendor email needed | owner rule | ✓ |
 | R7 | Replaceable from the top as a service disconnect | contactor-mounting.md §assembly ("MRBF last") | ✓ |
@@ -18,7 +18,7 @@ Written 2026-12-05 for Chris's question on MB-29 ("Why'd we choose those? small 
 
 | Fuse class | Interrupt rating | Size / mounting | Verdict |
 |---|---|---|---|
-| **MRBF terminal fuse** (Blue Sea / Eaton) | **10 kA at 14 VDC** (Eaton) | 27.8 × 23 × 16.3 mm ⚠️, stacks on an M8/M10 stud in a Blue Sea 5191 (single) or 2151 (dual) block | **Chosen**: meets R1 with 1.45× margin over 6.9 kA, smallest bolted option |
+| **MRBF terminal fuse** (Blue Sea / Eaton) | **10 kA at 14 VDC** (Eaton) | 27.8 × 23 × 16.3 mm ⚠️, stacks on an M8/M10 stud in a Blue Sea 5191 (single) or 2151 (dual) block | **Chosen**: 10 kA covers a short at the SB175 or beyond (about 7.0 kA). A short in the first bars behind the fuse (up to about 11.6 kA) is above its rating ⚠️, so that stretch is insulated: sleeved Z-strap, taped in-bar (README step 15). Smallest bolted option |
 | Class T (Bussmann JJN, Littelfuse JLLN, Mersen A3T, OptiFuse F3T) | 20–50 kA at 160 VDC | 250 A size ≈ 70–78 mm long with bolted blades; needs a ≈ 70+ mm holder (OptiFuse BLT3-400 "considerably larger") | Rating ✓✓, **doesn't fit the 4S bay** (R5). Was the v14 choice |
 | ANL | ≈ 1–6 kA (maker-dependent) ⚠️ | 81 mm stud centres | ✗ R1 |
 | MEGA / AMI | ≈ 2–5 kA ⚠️ | 50 mm stud centres | ✗ R1 |

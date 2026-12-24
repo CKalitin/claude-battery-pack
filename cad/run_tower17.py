@@ -15,6 +15,7 @@ ALLOW = [
     ("bs2151_", "bs2151_", "purchased block: its own internal parts"),
     ("bs5191_", "bs5191_", "purchased block: its own internal parts"),
     ("w_h3_coil", "contactor", "flying leads leave the contactor's notch"),
+    ("w_h7_coax", "ant_bulkhead", "one bought pigtail: the coax ends in its own crimp ferrule"),
     ("w_h5_acsense", "w_p1a", "piggyback shares pin 30 with the charger + lead"),
     ("w_p2", "w_h1_shunt", "22 Dec: insulated leads touching (1.7 mm; 12 V pack, both insulated): the 8-wire H1 just leaves its fixed solder pads where C12 passes; they lie against each other, no clamp"),
     ("w_a1_ac_in", "panel_inlet", "A1 leads end in their solder joints behind the inlet"),

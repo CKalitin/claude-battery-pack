@@ -121,7 +121,7 @@ PEM_LIMITS = {
 PREV_MAX = {"M3": 0.43, "M4": 0.9}
 NYLOC_PREV = PREV_MAX
 NYLOC_MIN_CLAMP = 0.3
-TOOL_TOL = 0.06                   # Wiha TorqueVario-S ±6 % (wiha.com 36850 / 26463): Use x 1.06 must stay <= the PEM limit
+TOOL_TOL = 0.06                   # Multicomp MP014810 / MP014811 ±6 % (T1, T3): Use x 1.06 must stay <= the PEM limit
 # Each PEM joint class has its own row in docs/torque.md, keyed by a tag `[joint:<key>]` (review-pebond2 MINOR 3: a shared "PEM S-M3-0" text let the
 # bond row go missing while the lid-screw row still matched). key -> (PEM SKU, thread, nyloc?)
 PEM_JOINTS = {"bond-clinch": ("S-M3-0", "M3", False), "bond-front-stud": ("FH-M4-12", "M4", False), "bond-lid-stud": ("FH-M4-12", "M4", False),

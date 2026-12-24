@@ -76,20 +76,22 @@ def mind(p, bbs, A, B, cutoff):
         if d < 0.05:                                             # OCC gave ~0: cross-check on the meshes (a malformed swept wire solid read 0.0 against strap_main
             md = mesh_gap(a, b)                                  # while its STL was 22.3 mm away, 19 Dec); a real contact also reads ~0 on the meshes
             if md is not None and md > 0.5:
-                print(f"WARNING {a} vs {b}: OCC distance {d:.2f} but meshes {md:.2f} mm apart; using the mesh value (check that solid)")
+                WARN.append(f"{a} vs {b}: OCC distance {d:.2f} but meshes {md:.2f} mm apart; mesh value used, check that solid"); print("WARNING", WARN[-1])
                 d = md
         if d < float("inf"):
             rows.append((d, a, b))
     return sorted(rows)
 
+WARN = []      # solids whose two distance methods disagree: the run fails until the solid is repaired (review, 24 Dec)
 def main(parts=None):
+    WARN.clear()
     p = parts or t.build()
     bbs = {k: v.bounding_box() for k, v in p.items()}
     out, ok = [], True
     pos, neg = sel(p, POS), sel(p, NEG)
     for name, A, B, rule, cut in (("+ to -", pos, neg, 10.0, 60), ("pack copper to chassis", pos + neg + sel(p, COIL), sel(p, CHASSIS), 7.0, 25),
                                   ("pack copper to series bars", pos + neg, sel(p, MID), None, 30),
-                                  ("mains to LV wiring / pack copper", sel(p, MAINS), sel(p, LV) + pos + neg, 6.0, 25),
+                                  ("mains to LV wiring / pack copper", sel(p, MAINS), [x for x in sel(p, LV) if x != "bms_posts"] + pos + neg, 6.0, 25),      # bms_posts: solid nylon (Essentra CBTS150A), not a conductor
                                   # MB-47: the PE splice moved onto the lid next to the inlet and outlet. No creepage figure exists in the docs (the 6 mm rule is
                                   # live to LV / pack copper; PE is chassis potential). In-house: bare PE metal (splice ring, barrel, stack, studs, F rings, outlet
                                   # G lug) >= 2.5 mm from live mains metal and live leads: the L / N lugs and their heat-shrink, A1 / A2 leads, the C14 inlet with its
@@ -101,9 +103,10 @@ def main(parts=None):
         m = r[0][0] if r else float("inf")
         good = rule is None or m >= rule - 0.05
         ok &= good
-        out.append(f"--- {name}: minimum {m:.1f} mm" + (f"  (rule >= {rule:.0f}: {'PASS' if good else 'FAIL'})" if rule else "  (info)"))
+        out.append(f"--- {name}: minimum {m:.1f} mm" + (f"  (rule >= {rule:g}: {'PASS' if good else 'FAIL'})" if rule else "  (info)"))
         for d, a, b in r[:8]:
             out.append(f"      {a:22s} {b:24s} {d:6.1f} mm" + ("   <-- FAIL" if rule and d < rule - 0.05 else ""))
+    ok &= not WARN; out += [f"--- distance check: FAIL {w}" for w in WARN]
     # footprint
     viol, notes = [], {}
     for k, bb in bbs.items():
