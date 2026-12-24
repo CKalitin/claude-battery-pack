@@ -68,7 +68,7 @@ B+ ─┬─ S Q1 D ─┬─ S Q2 D ── AC05 10 Ω ── LOAD+
 | V_SG [V] | **7.8** | 11.4 | 15.7 | 19.1 | **19.25** ✓ ±20 |
 
 **NPN saturation:** T1: I_B = (3.3 − 0.65)/10 k − 0.65/100 k = 0.26 mA. T2 (pumped): (1.94 − 0.65)/33 k − 6.5 µA ≈ 33 µA. I_C ≤ 14.6/127 k = 0.115 mA → forced β ≤ 3.5 ✓.
-**Base off:** I_CEX 50 nA × 100 k = 5 mV on V_SG ✓. GPIO high-Z at reset: 100 k base pull-down holds off ✓ (R5).
+**Base off:** I_CEX 50 nA × 100 k = 5 mV on V_SG ✓. GPIO high-Z at a core or chip reset: 100 k base pull-down holds off ✓ (R5). A CPU-only reset (`esp_restart`, panic) leaves PRE_EN1 driven; the pumped channel 2 (§5a) still stops by itself (gv14-driver.md §7a).
 **Conduction, shorted bus:** I = 14.6/(10 + 0.2) = 1.43 A. R_DS hot ≈ 1.4 × 100 mΩ = 0.14 Ω → **P = 0.29 W for 0.5 s** per FET vs ≈ 2.5 W single-pulse at 0.5 s (T_A 25 °C; derate by (150 − 60)/125 → 1.8 W) ✓.
 **Normal precharge:** τ = 10 Ω × 4.7 mF ⚠️ = 47 ms; FET energy ≈ ½CV² × 0.14/10 ≈ 7 mJ ✓.
 **Turn-on:** C_gs total ≈ 650 + 1000 pF; τ = (100 k ∥ 27 k) × 1.65 nF = **35 µs**; Miller Q_gd 2 nC at ≈ 0.5 mA → 4 µs. SOA: peak FET power in a resistive 10 Ω load = 14.6²/40 = 5.3 W for µs, inside the 100 µs line (datasheet p. 4) ✓.

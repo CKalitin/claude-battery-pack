@@ -77,7 +77,7 @@ Pin names **confirmed** (R7002_EC2_EE2, 2026-07-15: p. 3 pin diagram, p. 9 footn
 
 ## Coil drive through an ESP32 reset (checked 2026-12-17, for firmware R4 watchdog)
 - GPIO21 (INV_SET) and GPIO48 (INV_RESET) have no pull at reset or after reset: GPIO21 has no setting, GPIO48 is IE only (ESP32-S3 DS v2.2 Table 2-2, pins 27 and 36). The ROM does not drive either.
-- Each gate is held off by the DMN61D8L's own 100 k gate-to-source resistor behind 10 k (DS37630 p. 1, equivalent circuit, seen on the image). Pin leakage is nA, so V_GS ≈ 0 V against V_GS(th) 1.3 V min. No coil pulse through reset or the ROM bootloader.
+- Each gate is held off by the DMN61D8L's own 100 k gate-to-source resistor behind 10 k (DS37630 p. 1, equivalent circuit, seen on the image). Pin leakage is nA, so V_GS ≈ 0 V against V_GS(th) 1.3 V min. No coil pulse through reset or the ROM bootloader, when the reset releases the pins (core or chip reset). ⚠️ A CPU-only reset (`esp_restart`, panic) in the middle of a pulse leaves that coil driven until the firmware sets the pin low (gv14-driver.md §7a).
 - Our module is WROOM-1U-N8 (3.3 V flash), so GPIO48 is a 3.3 V pin; the 1.8 V note applies only to the R16V/R8V parts.
 - Precharge pump pin GPIO44 (PRE_PUMP, U0RXD): weak pull-up at reset and after. A held high is one edge: 10 nF into the 100 nF reservoir gives ≤ 0.27 V (≤ 10 µV at the P-FET in ngspice, pump.cir), bled by 100 k (τ ≈ 11 ms), below the MMBT3904's ~0.6 V. Q901 also stays off on its own 100 k pull-down (PRE_EN1, GPIO46), and either FET alone blocks.
 - ⚠️ Bench (with firmware's forced-hang test): scope both coil gates and PUMP_RES through a watchdog reset.
