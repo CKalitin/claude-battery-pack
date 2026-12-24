@@ -70,10 +70,35 @@ Q801 (upper) source = lower drain, ≈ 0.1 V at pick-up → V_GS ≈ 4.9 V ✓.
 | Input tolerance | 7 V abs, independent of V_CC | ✓ |
 | LV1T34 V_OH at 5 V, 20 µA | ≥ V_CC − 0.1 | gate ≈ 4.9 V ✓ |
 | 5 V rail off | output undriven, 100 k gate pull-down | off ✓ |
-| ESP32 in reset | 100 k input pull-down | off ✓ (avoid GPIOs with power-up high glitches ⚠️) |
+| ESP32 held in reset (EN low), core reset, brown-out, unpowered | pin released, 100 k input pull-down | off ✓ (avoid GPIOs with power-up high glitches ⚠️) |
+| **ESP32 CPU reset only (`esp_restart`, panic), hung, or stopped by a debugger** | **the pin keeps its last level; the pull-down does nothing** | **stays on if it was on**: see §7a (corrected 2026-12-24) |
 | Q802 (BQ) shorted, or U802 stuck high | the ESP32 still opens the coil | ✓ |
 | Q801 (ESP32) shorted, or U801 stuck high | **the coil closes uncommanded** while the BQ sees no fault (DDSG is high then); the BQ opens it on any protection | ⚠️ accepted, bench-checks (L2) |
 | X2 to GND, or X2 to LOAD+ with a load attached | coil energised or chattering, neither FET can stop it | ⚠️ spacing 1.25 / 1.10 mm on the board (L1, F1) |
+
+## 7a. If the ESP32 hangs or resets with its pins high (2026-12-24, asked by `firmware`)
+**Rev C as configured today: nothing opens the contactor or the charger relay for good in this case, unless a BQ protection happens to trip.** The proposed fix is a BQ setting, not a part.
+
+| Case | GV14_EN / CHG_RLY_EN | Contactor and charger relay |
+|---|---|---|
+| Hung with GPIO41 and 47 high, or stopped by a debugger | stay high | **stay closed** |
+| `esp_restart` or panic | stay high until the firmware sets them: ESP-IDF ends both in a CPU-only reset (`esp_restart_noos`, S3 port) | **stay closed** until then |
+| Core reset: brown-out handler, or a timer watchdog's second stage | released ("digital GPIOs" are reset, chip datasheet §4.1.3.2) | open ✓ |
+| EN held low | released, no internal pull-up on GPIO41 or 47 (chip datasheet Table 2-1) | open ✓ |
+| Download mode | the boot straps are read at a chip reset, which releases the pins | open ✓; ⚠️ bench a download started over USB |
+| +3V3 lost, +5 V up | ESP32 unpowered, inputs pulled low | open ✓ ⚠️ bench |
+| +5 V lost | U801 and U1001 have no supply, gates pulled low | open ✓ ⚠️ bench the ramp down |
+| BQ alive, ESP32 silent | as the ESP32 left them | **stay closed**: the BQ's host watchdog is off (`Enabled Protections C` = 0x00). `Auto Shutdown Time` does not help: it only acts if there was no valid communication since the wake |
+
+**Proposed: BQ host watchdog (HWD), ⚠️ not adopted, not tested.** TRM §5.2.16: no communication for the set time is a fault that turns off DSG and CHG.
+- `Enabled Protections C` 0x9263: 0x00 to **0x02** (HWDF). `HWD Delay` 0x92B2, 2 bytes: 60 s default to **2 s** (firmware polls every 100 ms).
+- The two action masks already include HWDF by default: `CHG FET Protections C` 0x9267 = 0x56, `DSG FET Protections C` 0x926B = 0xE2. Read them back.
+- Works from RAM for a trial, then OTP. No board has been programmed yet.
+- ⚠️ Bench: that HWDF drives the DDSG and DCHG **pins**. TRM §6.7 says they follow faults that would disable DSG and CHG, but names no HWD example.
+- It recovers when valid communication returns. So the firmware must set GV14_EN and CHG_RLY_EN low **before its first SPI transfer**, or the contactor closes again without precharge.
+- Not covered: an ESP32 that still talks to the BQ but decides wrongly; the BQ in CONFIG_UPDATE (it stops monitoring); Q802 or U802 failed on.
+
+**Hardware fallback if the bench says no:** TI TPS3828-33 (SOT-23-5, open-drain reset, watchdog 0.9 / 1.6 / 2.5 s, SLVS165O): RESET to EN (TP501), WDI to spare GPIO40 or 42, plus 3V3 and GND. Four wires, no track cut. A floating WDI is ignored, so download mode should still work ⚠️. An AC-coupled pump on both enables needs about 5 parts and a cut track per channel, and a Schmitt-input buffer in place of the LV1T34: not recommended.
 
 ## 8. Electrical checks
 | Item | Value | |

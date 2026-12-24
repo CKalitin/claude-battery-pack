@@ -31,7 +31,7 @@ Available: GPIO1–18, 21, 35–48 = 33 (GPIO19/20 = USB D−/D+; GPIO0 = BOOT p
 | 35 | SH_MISO | in | ← A4Y |
 | 14 | SH_OC | in | 10 k / 18 k divider |
 | 41 | GV14_EN | out | → LV1T34 → upper GV14 FET; 100 k pull-down |
-| 46 | PRE_EN1 | out | **strap**: weak pull-down at reset = off ✓; download mode needs it low ✓. **Q903 is held off by R904 100 k base-to-GND** (corrected 2026-12-03, fw safety review m1): PRE_EN1 drives the base through R903; with the pin undriven (reset, brown-out, ESP unpowered) R904 keeps Q903 off. There is no pull-down on the GPIO pin itself. |
+| 46 | PRE_EN1 | out | **strap**: weak pull-down at reset = off ✓; download mode needs it low ✓. **Q903 is held off by R904 100 k base-to-GND** (corrected 2026-12-03, fw safety review m1): PRE_EN1 drives the base through R903; with the pin undriven (core or chip reset, brown-out, ESP unpowered; **not** a CPU-only reset such as `esp_restart` or a panic, gv14-driver.md §7a) R904 keeps Q903 off. There is no pull-down on the GPIO pin itself. |
 | 42 | (open) | - | beside GV14_EN, left open (review 4 L2); was PRE_PUMP |
 | 13 | INV_STATE | in | latch pole B readback |
 | 21 | INV_SET | out | latch coil pulse (hardware timer) |
