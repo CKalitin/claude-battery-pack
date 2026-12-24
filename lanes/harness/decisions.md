@@ -3,6 +3,7 @@ Exact words, newest first. "Relayed" means I have them from another agent's reco
 
 | Date | His words | Where | How I act on it |
 |---|---|---|---|
+| 24 Dec 2026 | "Decision: Send both" | PCB-30 (#71) | The two 24 Dec emails went to PCBWay and NextPCB as shown on the card. Covers only those two texts; no order |
 | 24 Dec 2026 | "Youre a main agent for the battery pack project, not just a "pcb teammate" rename yourself accordingly" | Typed to me directly (the only thing he has typed in my session) | My name is `harness`, my folder `lanes/harness/`; I work for the whole pack |
 | 24 Dec 2026 | "make it on par with you, its a new teammate" | pcb chat, relayed by pcb | I'm a full agent with my own session and files |
 | 24 Dec 2026 | "Consult main-battery on what to tell it as well" | pcb chat, relayed by pcb | main-battery's input goes into every harness question: what may still change, lengths, holds |

@@ -12,3 +12,5 @@ Written by `watch-for` from the live list; don't edit. Each line can be set up a
   - `watch-for mail 'NextPCB sponsorship reply (Zep)' --from nextpcb.com`
 - **W-27** PCBWay sponsorship mail (Liam), until 2027-01-22 (one person's address, not saved here)
   - `watch-for mail 'PCBWay sponsorship mail (Liam)' --from pcbway.com`
+- **W-31** PCB-30: reask Chris with the PCBWay and NextPCB cable prices side by side; draft the promised mail to NextPCB
+  - `watch-for time 'PCB-30: reask Chris with the PCBWay and NextPCB cable prices side by side; draft the promised mail to NextPCB' --at '2026-12-28 09:00'`

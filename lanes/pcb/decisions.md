@@ -18,6 +18,7 @@ Formerly `requests.md` (removed 19 Dec 2026). New requests from Chris go here. L
 - MB-44 (18 Dec, via main-battery): "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff ... I'm completely fine with doing high voltage harnesses myself" → vendor builds C02, C04, C06–C09, C16; he builds the rest.
 - MB-47 (19 Dec, via main-battery): "Why do you need Wagos or butt splices in the first place? Delete the fucking part" → outlet with solder lugs, cables rev Y.
 - PCB-30 (19 Dec, second time): "Decision: Send both": the C16 rev Y follow-ups, sent.
+- Busbar taps against the flex (chat, 24 Dec): "Sorry, it's like half a millimeter, right? It doesn't matter". Read as: nothing waits for it; the halfway taps go in only if the busbar files are exported again anyway.
 - PCB-36 (19 Dec): "Okay, let's do the stub": Abracon PRO-EX-348 on the rear bulkhead.
 
 ## Public repo (19 Dec)

@@ -103,7 +103,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
    - A BQ ALERT during precharge (the ISR cut Q901) aborts the close to READY without a latch.
    - ⚠️ Contacts welded while feeding a load under 2 A are still not acted on. Since 2026-12-03 the pack **warns** (display only, `pc_weld_suspect` in `pc_live.c`, `/api/live` `warnings`): in READY or FAULT, LOAD+ ≥ B+ − 1 V (one-sided, so a source above B+ also warns) 15 min ⚠️ after the last open (a healthy bus decays with τ ≈ 470 s with no bleed, < 1 ms with D2). Bench 16a sets the time. The "follows B+'s changes" part is not built: an outside source on the output gives the same warning, which is also worth a look.
    - Planned (pcb idea): the boot P3 proves the bus from the precharge charge through the shunt (≈ 61 mC for 4.7 mF), so an open F202 fails P3 itself.
-7. **The request is a lid-button press** (Q-2). HTTP can never request a close.
+7. **The request is a lid-button press, or a confirmed request from the website** (Q-2 decided by Chris 2026-12-24, decisions.md D7; ⚠️ website part not built yet: until it is, HTTP cannot request a close).
 
 Sequence:
 1. PRECHARGE: PRE_EN1 high, pump bursts re-queued every 40 ms only while the state is PRECHARGE.
@@ -166,7 +166,7 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 - **Implemented in the core 2026-12-03** (`charge()` in core/pack_core.c, sim-tested): start rules, O1, O2 (no latch; open + E_CHG latched if the max cell still rises 5 s after a BQ COV stop), C2 (charge-only latch: relay off, contactor stays closed), full + 13.3 V restart, 45/40 °C board pause, dead charger with a 10 min hold, relay readback after the BQ check. The relay opens first on C1/U1 (R1b).
 
 ## 7. Clearing a latched fault
-- A long press (or a local USB command), never HTTP alone ⚠️ Q-3.
+- A long press (or a local USB command), or a confirmed request from the website (Q-3 decided by Chris 2026-12-24, decisions.md D8; ⚠️ website part not built yet).
 - E_BQ (UV): min cell ≥ 3.00 V.
 - After any clear: a full boot self-test before READY.
 - The fault stays in the NVS log.
@@ -196,8 +196,8 @@ Close the relay only when all hold: CLOSED; AC present (GPIO9, **read only while
 | Q | Question | Owner |
 |---|---|---|
 | Q-1 | Which boot checks may stay not_tested at close (V1 with K1101 DNP; M2 before calibration)? | Chris |
-| Q-2 | Close only by the lid button, never Wi-Fi? | Chris |
-| Q-3 | Clear a latched fault from the web page? | Chris |
+| Q-2 | Decided 2026-12-24: the website may close too (D7) | done |
+| Q-3 | Decided 2026-12-24: yes, behind an "are you sure" step (D8) | done |
 | Q-4 | ~~UV ladder order~~ answered by main-battery 2026-12-03: the 2.75 step was a v14 leftover; interface §1 changes to 2.90 (5 s) → inverter off → GV14 | closed |
 | Q-5 | IMD alarm: block close, open, or warn? | Chris |
 | Q-6 | D37 burst limit: with the cap now 300 A (below the 400 A rated break), firmware can open the GV14 itself on an over-current trip. Remaining question for Chris: open at the cap, or warn first? main-battery is bringing the 500 A → 300 A change to him | Chris (via main-battery's morning issue first) |

@@ -3,12 +3,10 @@ I'm `harness`, a main agent of the battery pack. Chris's words: `decisions.md` h
 **Goal:** every cable drawn, quoted, ordered or home-built. Mine: `lanes/pcb/cables/`, `lanes/pcb/reports/home-build-buy-list.md`, the harness part of `~/private-info/battery/pcb/`.
 **Current answer:** 1 set; PCBWay confirms its price while NextPCB waits.
 
-## Next step: his answer on [PCB-30](https://projects.ckalitin.com/i/PCB-30)
-Mine; no answer yet. Drafts (as on the card), threads, C05 PDF: `~/private-info/battery/pcb/harness-order-20261224/README.md`.
-- **Send both:** `issue decided`, reply in both threads word for word (`pcbway-confirm.txt`, `nextpcb-wait.txt`), state `wait`. By 29 Dec `issue reask` with prices side by side, even if PCBWay is silent.
-- **NextPCB now:** send only `nextpcb-chosen.txt`, then show him the total.
-- **Edit / Discuss:** redraft, `issue reask`.
-- **Once he picks the vendor:** redo the PCBWay sponsorship email (Liam) and show it to him word for word.
+## Next step: vendor replies on [PCB-30](https://projects.ckalitin.com/i/PCB-30)
+Chris chose "Send both" on 24 Dec; both emails went out then, with the C05 PDF. Texts, threads: `~/private-info/battery/pcb/harness-order-20261224/README.md`.
+- **By 29 Dec:** `issue reask` with prices side by side, even if PCBWay is silent. NextPCB was promised a mail by then too: draft it, his OK first.
+- **Once PCBWay's price is in:** redo its sponsorship email (Liam) and show it to him word for word.
 - [PCB-33](https://projects.ckalitin.com/i/PCB-33) (what each cable is for): mine, in review, nothing to answer.
 
 Mail watches: `WAITING.md`, sponsorship mail included.
@@ -27,7 +25,8 @@ Mail watches: `WAITING.md`, sponsorship mail included.
 - **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
 
 ## Waiting for
-- **Chris:** PCB-30; [MB-52](https://projects.ckalitin.com/i/MB-52) continuity test (CN500-1 to DC minus beeps: delete C16's FG wire).
+- **PCBWay, NextPCB:** replies.
+- C16 keeps its FG wire: CN500-1 beeps to the shell and reads about 6 MΩ to DC. Fix the C16 sheet's "may be deleted" note.
 - **main-battery:** routes for the five void cables with datums, yes or no on C02, after a clean full run with the inverter lift and doubled C13 and C14.
 - Then edit `make_sheets.py`, bump REV, `--budget --quote`, fresh review, final drawings out on his OK.
 

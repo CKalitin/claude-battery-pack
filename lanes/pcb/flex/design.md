@@ -182,7 +182,7 @@ The flex (in production) is drawn for 36.7 mm cells + 0.254 mm insulators, pitch
 - Accepted before for 2.85 mm of growth: 0.72 mm (0.90 %) and 1.06 mm (0.43 %). Growth goes the other way, so it relieves a thin stack.
 - **Limit: fit as is if the 8 bare cells total ≥ 290.7 mm.** Below that, move the busbars' M3 tap holes to the flex pattern (x ±110.86, ±73.91, 0 about T3); no flex change, no added part.
 - The tail has 2.6 mm slack; T3 to J201 must stay within it, so the end that is fixed matters (main-battery).
-- Open: Chris's clamped-stack measurement, then recheck against the new tap positions before the busbars are ordered.
+- Superseded the same day by "Move the taps halfway" below: a full move to the flex pattern leaves no room for swelling.
 
 ### First real cells (2026-12-24, Chris's caliper photos, unclamped, film on, table in docs/cells.md)
 Sum 291.4 mm, so it passes the 290.7 total by 0.7 mm. **The total alone is not enough: the taps sit 2 and 3 cells from T3, so the order of the cells matters** (`stack_check.py`; two tap models agree within 0.1 mm):
@@ -196,4 +196,23 @@ Sum 291.4 mm, so it passes the 290.7 total by 0.7 mm. **The total alone is not e
 - The end cells don't count towards any tap offset, so the thinnest belong there. No added part.
 - Pairing the cells by resistance (docs/cells.md step 4) comes first; this only chooses between orders that pass it.
 - 0.72 / 1.06 mm is what was accepted before, not a break point. Tail: T3 moves 0.75 to 1.45 mm with one end fixed, inside the 2.6 mm slack.
-- ⚠️ Open: caliper reading with the jaws closed, clamped length. Recheck with `stack_check.py`.
+- **No more measurements are coming** (Chris on MB-52, 23 Dec: "stay with the slots ... You have all the information you need"). So the design below covers 0 to 0.2 mm of loss per cell (caliper zero error, film and clamping together, ⚠️ assumed range).
+
+### Move the taps halfway (2026-12-24, `tap_move.py`, calculated, not measured)
+**Optional.** Chris, 24 Dec: "it's like half a millimeter, right? It doesn't matter". Done only if the busbar files are exported again anyway; nothing waits for it.
+
+**Recommended to main-battery: busbar M3 taps at ±110.34 and ±73.56 mm about T3** (were ±109.81 and ±73.21; the flex holes are at ±110.86 and ±73.91). No flex change, no added part.
+
+Why not the full move: thin cells pull the taps in, and swelling pushes them out by up to 0.71 mm (T2/T4) and 1.07 mm (T1/T5) at the 2.85 mm rod stop. The full move spends all of that room.
+
+Worst error, best cell order, bars following the mean of their cells. Each pair is T2/T4 then T1/T5, in mm; limits 0.72 and 1.06; over the limit in bold:
+
+| Loss per cell | Taps as now: new, swollen | Halfway: new, swollen | Full move: new, swollen |
+|---|---|---|---|
+| 0 | 0.49 / 0.74, 0.23 / 0.33 | 0.14 / 0.22, 0.58 / 0.85 | 0.21 / 0.31, **0.93 / 1.38** |
+| 0.1 mm | 0.69 / 1.04, 0.02 / 0.02 | 0.34 / 0.52, 0.37 / 0.55 | 0.01 / 0.01, **0.72 / 1.07** |
+| 0.2 mm | **0.89 / 1.34**, 0.18 / 0.28 | 0.54 / 0.82, 0.17 / 0.25 | 0.19 / 0.29, 0.53 / 0.78 |
+
+- **Halfway uses at most 80 % of the limit** in the best order. In number order it reaches 104 % (loss 0.2 mm), so the cell order still matters.
+- **Pack bars:** their far ends bolt to the shunt and the fuse block, not to the cells. If those hold them exactly at their CAD position, T1/T5 reach 1.18 mm new and 1.19 mm swollen (limit 1.06) at 0.2 mm loss with the taps halfway, and 1.70 mm with the taps as now. The holes' play (about 0.2 to 0.3 mm at each joint) isn't counted. If the build order allows, fit the flex screws before tightening the bars' far-end bolts.
+- 0.72 / 1.06 mm is what was accepted on 1 Dec (0.90 % and 0.43 % strain), not a break point.

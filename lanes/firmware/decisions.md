@@ -10,6 +10,8 @@ Chris's decisions and the standing rules for the firmware lane. Each one is quot
 | D4 | Auto-off after 1 hour with no use | "How much current is a small load? 100 mA? 1 hour" | FW-4, 2026-12-17 | done: BMS_IDLE_OFF_MIN 60 (10 min with the contactor open), band 500 mA; 3 fresh reviews (spec/ask-autooff.md) |
 | D5 | No checkpoint cron while idle | "it seems you're getting pinged over and over again and wasting tokens, consult ops" | chat, 2026-12-18 | cron deleted; recreate only when real work resumes |
 | D6 | Wake is button-only: plugging in the charger does nothing until the button is pressed | D33 (main-battery's decision log) | 2026-11-27 | firmware follows it |
+| D7 | The website may close the contactor over Wi-Fi (was Q-2) | "Why not close over Wi-Fi? TCB packets are pretty reliable. I'd say being able to close over Wi Fi is good protocol. What do you think" | chat, 2026-12-24 | firmware agrees; to build. Firmware's own additions: website password, an "are you sure" step, all the same close checks as the button |
+| D8 | The website may clear a latched fault, behind an "are you sure" button (was Q-3) | "Yes, I'd like the website to be able to clear a latched vault but only with, you know, like are you sure button" (dictated) | chat, 2026-12-24 | to build; same clear rules as the button |
 
 ## First brief, all done (2026-12-03)
 - "Move the existing drafts in lanes/pcb/bms/fw (esp/, selftest/) there with git mv, in agreement with pcb." Done 2026-12-03; pcb agreed.
@@ -18,7 +20,3 @@ Chris's decisions and the standing rules for the firmware lane. Each one is quot
 
 ## Decided by teammates, not by Chris
 - B2 cell-temperature spread (pcb, selftest-spec commit fb691120): 5 cell sensors; warn above 10 K, fail above 20 K. There is no at-rest condition. Done and reviewed 2026-12-18.
-
-## Not decided (⚠️)
-- Q-2: should only the button close the contactor, never Wi-Fi? Proposed in FW-1.
-- Q-3: should the web page be able to clear a latched fault? Today only the button can.
