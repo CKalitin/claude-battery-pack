@@ -1,11 +1,11 @@
 # Firmware handoff (2026-12-19)
 
 **Goal:** all firmware (safety-critical included) and the web dashboard for the battery pack.
-**Now:** idle. Everything that can be done without the bench is built and reviewed.
-**Exact next step:** the bench list in README §0, once there is hardware on the bench.
+**Now:** building website control: close, open, clear a fault (decisions.md D7, D8). Everything else that can be done without the bench is built and reviewed.
+**Exact next step:** spec, code, host tests and a fresh review for website control (fw/spec/web-control.md). After that, the bench list in README §0, once there is hardware on the bench.
 
 ## Open threads
-- FW-1 (plan, with undecided Q-2 and Q-3) and FW-3 (dashboard): in review, waiting for Chris to look.
+- FW-3 (dashboard): new version with the control buttons goes there when reviewed. FW-1 is closed.
 - Auto-off (FW-4, closed, "1 hour"): the bench needs a 1 h no-load shunt log (may narrow the 500 mA band to 100-200 mA), the inverter burst period, and LED wake in the learning minute. See fw/spec/ask-autooff.md.
 - OTA: the bench must show that esp_ota_end rejects wrong-key and unsigned images (fw/spec/ota.md).
 - Also bench: LED orientation, power-up blue current and brightness; PC_PUMP_DELAY_MS, P3, weld time, shunt offset, IMD ratio.

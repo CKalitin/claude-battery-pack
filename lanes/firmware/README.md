@@ -136,4 +136,4 @@ The boot self-test is all that exists. **There is no firmware that runs the pack
 ## 5. Open questions owned by others
 - pcb: SH_OC polarity; REG2 divider to GPIO5 next rev; whether ALL_FETS_OFF drops DDSG (bench I5).
 - main-battery: charge-pause thermostat limit (box air); whether D37 current limits need a hardware actuator beyond opening the GV14.
-- Chris: button meanings and timings; SOC display style; dashboard look; who may command a close over Wi-Fi (the plan proposes nobody).
+- Chris: button meanings and timings; SOC display style; dashboard look; (decided 2026-12-24: the website may close and clear faults, decisions.md D7, D8).
