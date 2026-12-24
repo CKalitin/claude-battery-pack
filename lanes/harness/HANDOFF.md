@@ -20,7 +20,6 @@ Mail watches are set: W-23 to W-25 (`WAITING.md`).
 - **Lengths VOID:** C06, C09, C13, C14, C16 (inverter sockets were drawn in the wrong place). `--quote` is refused while `VOID` in `make_sheets.py` isn't empty.
 - **Fine for quoting:** C02, C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
 - **C13, C14 blocked** (routes not proven): two 10 AWG wires per pole, a ring each. C13: two PN10-56R-D on the 2151. C14: one at node B, one M5 ring on its own busbar bolt. I propose PMV6-5R-L; main-battery to confirm. Measure the first rings before cutting.
-- **Rev AE to do** (once the old helper is down): put that in the cables README, `make_sheets.py` notes and buy list; recheck the ring-measuring limit, which was set by node B's 53°.
 - **Don't cut yet:** C10 to C12; buy list on hold.
 - **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
 

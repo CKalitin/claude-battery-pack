@@ -85,6 +85,8 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 | M5 bolt, largest thread OD (ISO 6g ⚠️ standard not opened) | 4.98: may not fit | 4.98: fits |
 | Tongue width; thickness | 9.7 ±0.3; 1.02 | 9.5 ±0.3; 1.0 |
 | Hole centre to sleeve end; overall length | 22.3 ±1.0; 26.9 ±1.0 | 22.6 ±0.8; 27.1 ±0.8 |
+| Sleeve OD | not given | not given |
+| Where the bare metal ends, from the hole centre | not stated. C is 7.9 ±0.5; the figure draws it as an arc reaching the front of the housing ⚠️ | not stated. C is 7.8 ±0.5, drawn the same way ⚠️ |
 | Wire; insulation OD | 12 to 10 AWG; 3.05 to 5.72 | 12 to 10 AWG; 5.8 maximum |
 | Strip length | 7.1 +0.8/−0 | 7.9 +0.8/−0 |
 | Tools on both drawings | CT-1550, CT-1551, CT-2500 | same |
