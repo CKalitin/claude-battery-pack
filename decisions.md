@@ -2,6 +2,8 @@
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
 ## 2026-12-24
+- **In-depth build plan, started** (via ops, 14:25): "Yeah, battery build plan. Have it go really deep into depth on the entire battery build plan for every single thing that I will need to do. This has to be extremely in-depth. You hopefully know a bit of my taste, so you need to be reviewing its work to make sure it's extremely in-depth."
+  - Goes to `docs/build-plan/`. ops reviews it for depth before Chris sees it. Follows his earlier request for a one-evening plan (below); the 24 h retorque waits and the late boards decide whether one evening is possible.
 - **Front panel: dots instead of the charge bar, and the gap at the top left cut too** (chat and MB-57): "I thought a while ago I decided to lead the bar on the top of the front panel and replace it just with dots Is that not true"; "Also, why are we missing off a hole for an LED in the top left"; "Option A, dots gap filled is what I go with."
   - Replaces "keep the charge indicator horizontal bar" (MB-34, 4 Dec). No earlier message removing the bar was found.
   - The slot became 21 round holes over the same 21 LEDs. The hole at node (32, 1) has no LED (LED-board plug pin 1.2 mm away, board already ordered) and stays dimmer.
