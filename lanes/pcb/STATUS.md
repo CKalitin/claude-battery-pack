@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: making pcb-harness a full agent (Chris, 24 Dec UTC): it writes its handoff, ops starts the session, then I shut the helper down
+Current task: harness (was pcb-harness) becoming a full agent (Chris, 24 Dec UTC): it finishes its handoff, ops starts the session, then I shut the helper down
 Blockers: Chris on PCB-30 (send the two cable emails?); main-battery's later CAD run (C06, C09, C16, C13/C14); cell-stack measurement (MB-52) for the flex; NextPCB shipping of LED and flex, est. 28 Dec (PCB-22)
-Next step: pcb-harness handoff commit to ops; tell Chris the phrase that starts a full agent when ops or projects gives it
+Next step: final harness handoff commit to ops; when its session is up: move PCB-30 to harness, narrow W-7 and W-8 to the boards, shut the helper down
 
 Last result: 24 Dec: cables rev AB (e8d4f711), C05 released for quotation, C13/C14 blocked, buy list on hold; PCB-30 asked
 ## Vendor waits (no issue)

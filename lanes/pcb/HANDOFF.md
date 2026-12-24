@@ -5,7 +5,7 @@
 ## Where things stand
 - **BMS:** paid at PCBWay 16 Dec (PW-board19 / PW-asm20), ships about 8 Jan. It can't change without a re-spin (~USD 370, 3–4 weeks).
 - **LED board:** NX-asm12, first sample approved on the EQ page 24 Dec. **Flex:** NX-board14, released, in production since 23 Dec. Both est. 28 Dec; follow on PCB-22.
-- **Cables:** pcb-harness owns them (`cables/`, rev AB). C05 released for quotation; C13/C14 blocked, buy list on hold, C06/C09/C16 may change (MB-52).
+- **Cables:** agent `harness` owns them (`cables/`, rev AB). C05 released for quotation; C13/C14 blocked, buy list on hold, C06/C09/C16 may change (MB-52).
   - Run `python make_sheets.py --budget --quote`: 16 checks pass on 17 cables. Lengths use the ring hole-centre datum, about 18 mm more than main-battery's barrel-mouth cuts (agreed).
   - Vendors build C02, C04, C06–C09 and C16; Chris builds the rest (MB-44).
 - **PCB-30:** asks Chris whether to send one email each to PCBWay and NextPCB. Nothing sent.
@@ -13,7 +13,7 @@
 - **PCB-36 closed:** stub antenna PRO-EX-348 is in the model. Wi-Fi check with the lid closed is step 24 of `bms/design/bringup.md`.
 
 ## Next steps
-0. pcb-harness is becoming a full agent (decisions.md 104). Until ops has its session up, forward it cable mail (W-7, W-8). Then shut the helper down.
+0. `harness` (was pcb-harness) is becoming a full agent (decisions.md 104, `lanes/harness/`). Until ops says its session is up, forward it cable mail and any PCB-30 answer from Chris. Then move PCB-30 to it, narrow W-7 and W-8 to the boards, and shut the helper down.
 1. After the cable vendor is settled, redo the [PCBWay sponsor contact] sponsorship draft.
 2. Flex against thinner cells: last section of flex/design.md. Recheck when main-battery sends the measured stack.
 
