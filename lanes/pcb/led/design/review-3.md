@@ -12,6 +12,7 @@ Verdict: no single fault drives damaging current; the GND fuse is sound. Confide
 
 **If the LED 2×2 plug entered a 2×3 header (from the board's pin maps; the LED cable carries 1 = +5 V, 2 = DATA, 3 and 4 = GND):**
 - J203, plug on 1-4: DATA ← B+ (pin 2, ≈ 14.6 V through R1 820 Ω, ≈ 11 mA into the first pixel), GND ← pin 4 LOAD_P. On 3-6: DATA ← LOAD_P, GND ← pin 6 GND.
+- ⚠️ **Corrected 2026-12-24** (`../../bms/design/connector-pinout-check.md` section 4): only column 1 is possible, and there the return is J206.4 (unused) and J206.5 (AC_SENSE, 215 kΩ), so the pixels should not see 14.6 V. The lines below are the old reading.
 - **J206, plug on 1-4: +5 V ← B+ (pin 1): the 309 pixels would see 14.6 V (5.5 V max), GND ← CHG_RLY_X/open.** On 3-6: +5 V ← CHG_RLY_X, GND ← AC_SENSE/open.
 - J204, J207, J208 are 2×1: the 2×2 plug is wider than the cavity.
 J205 is on the −y edge at X 225, J206 on the +y edge at X 138: about 94 mm apart, inside the 196 mm cable ⚠️ so reach does not prevent it. Colour or key one of them if step 12 shows it seats.

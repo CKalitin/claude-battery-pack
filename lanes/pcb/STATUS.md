@@ -4,7 +4,7 @@ Current task: none active
 Blockers: NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
 Next step: follow LED and flex shipping (PCB-22)
 
-Last result: 24 Dec: Z-strap may come out with J1 (flex) in, but J1 must be out before the strap or B+ ring goes back on (simulated, bringup step 22)
+Last result: connector pin-out check, board side, for harness: `bms/design/connector-pinout-check.md`. Ordered Gerbers match the board files; no numbering or mirror error; smaller Mini-Fit plugs can enter bigger headers.
 Idle-ok: waiting on vendors (PCB-22)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
