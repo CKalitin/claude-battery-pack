@@ -15,7 +15,6 @@ Waiting on Chris (MB-52): stack, terminal and collar measurements; inverter cont
 ## How the power leads work now
 - C10 to C14 are straight runs and true arcs at 3 x OD (R 13.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py`. `harness17.DRESSED` keeps `wire_router.py` from moving them.
 - If an end moves by more than 0.1 mm, `harness17.py` prints "ends moved, re-run route_arcs.py".
-- C14 goes round deck 2's rear end, so the 19 Dec deck-2 notch is deleted. The relay didn't move.
 
 ## Open threads
 
