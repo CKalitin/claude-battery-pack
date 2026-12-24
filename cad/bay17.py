@@ -41,6 +41,7 @@ ZF = Z_P1 + 11.0 + 16.3                           # MRBF top face (strap / lugs 
 FOOT = (143.0, -10.0)                             # strap foot M6 on the in-bar
 BAY_SO = t.BAY_SO_XY
 
+IB_X0, IB_X1 = 135.5, 154.2                                   # in-bar beside the pack+ flange (x)
 PP_X0, PP_X1, PP_YE = 108.0, 132.0, -21.0                   # bend at the strip edge: stud and tap holes 11 / 10.6 mm from it (pass 11 M2)                    # pack+ step (MB-17): x span, bend edge y
 PP_FX0, PP_FX1 = 108.0, 132.0
 PP_REL = 3.2                                                  # bend relief slot width (= t)
@@ -90,7 +91,9 @@ def bay_copper():
     pr -= dhole(*SBP, Z_P0 - 1, Z_P1 + 1)
     p["bus_mod_pos"] = pr
     k = u(5.0)
-    ib = Pos(0, 0, Z_P0) * extrude(Polygon((133.3, 6.0), (133.3, -25.0), (126.0, -30.0), (126.0, k - 126.0), (k + 46.0, -46.0), (152.0, -46.0), (152.0, 6.0), align=None), CU)
+    # 24 Dec (one-way review): the edge beside the pack+ flange stands IB_X0 - PP_X1 = 3.5 off it (was 1.3): the pack+ bar slides about 2.8 in its cell slots,
+    # and touching would bypass the 250 A fuse. Same 18.7 width, moved toward the front. The ear (y -50) hits the contactor's barrier if the bar goes in flipped.
+    ib = Pos(0, 0, Z_P0) * extrude(Polygon((IB_X0, 6.0), (IB_X0, -25.0), (126.0, -30.0), (126.0, k - 126.0), (k + 46.0, -46.0), (138.0, -46.0), (138.0, -50.0), (IB_X1, -50.0), (IB_X1, 6.0), align=None), CU)
     for (x, y), r in ((T1, 4.3), (FOOT, 3.3)):
         ib -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
     p["bus_mod_in"] = ib
