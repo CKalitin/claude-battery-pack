@@ -58,3 +58,22 @@ From the vector data of MEAN WELL's derating curve (NTS-400P-SPEC 2026-03-26, pa
 - **Perforation deleted** (Chris, MB-13): with holes the front path carried 8 % of the fan's air, without holes 1–2 %; mixed rise changes by < 0.1 K.
 - **What the model can't say:** how much of the 18 CFM reaches the inverter's DC end (it faces the charger and the inverter, and 61 of the inverter's 100 mm width); recirculation with no front exhaust. ⚠️ Bench test at 400 W.
 - **Losing options** (all in MB-13): 50 × 15 (10.8 CFM), 60 × 15 (14.7 CFM, moves the flex connector), 120 × 15 (28.7 CFM, case 14 mm longer), 80 × 25 (does not fit), 80 off-centre.
+
+## Fan fed from the pack instead of the inverter (24 Dec 2026, asked by ops; proposal, not in the design)
+
+**Why:** the inverter's CN100 stops the fan in its power saving mode, so a DC-only load probably gets no airflow. At 175 A in a 25 °C room that is 112 °C at the hottest joint against 87 °C with the fan (docs/power-train.md).
+
+**Proposal:** the fan across the contactor's coil. Its red lead, with two 1N4007 diodes in series, goes into the red solder sleeve of C04's coil splice, its black lead into the black sleeve. It runs whenever the contactor is closed.
+
+| Check | Result |
+|---|---|
+| Board | no change: J4 pin 1 is B+ behind the 5 A fuse F201, pin 2 the switched low side (Q801, Q802, 100 V parts). No other output fits: +5 V feeds are too low for a 12 V fan |
+| Fuse | coil pick-up 3.9 A for 75 ms plus fan 0.26 A max, under 5 A |
+| Fan voltage | rated 10.8 to 13.2 V, starts at 7 V (Same Sky CFM-80CF). Pack 14.2 V at the end of a charge; two diodes at about 0.7 V each ⚠️ leave 12.8 V, 13.2 V at the 14.6 V limit, 10.6 V at a 12.0 V pack, just under its range |
+| Coil | Sensata: "No external diodes should be added across the coil." These two point the other way: they block the opening kick, so the contactor opens as before. Without them the kick would reach the fan backwards |
+| Sleeve | CWT-9002 takes 1250 to 3500 CMA; 22 AWG twice plus the fan's 26 AWG is about 1540 |
+| Draw | 0.17 A typical, 0.26 A max, about 2.2 W, only while the contactor is closed; the coil holds at 0.23 A |
+
+**Alternatives, not chosen:** a ring and fuse holder on the 2151 (more parts, a joint on the live bar); a thermal switch at the strap (one more part, whose failure is silent; saves only the 2.2 W).
+
+**Open:** ⚠️ the fan's leads (300 ± 10 mm) probably need about 100 mm more, which the diode piece can give, route not drawn; ⚠️ the fan is then spliced to the bay and no longer unplugs; ⚠️ 26 AWG behind a 5 A slow fuse; ⚠️ an open coil could look healthy to the board's coil sense, because the fan also pulls that line up; ⚠️ a failed fan is still silent, so 175 A must stay survivable without airflow.

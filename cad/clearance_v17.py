@@ -123,12 +123,12 @@ def main(parts=None):
                                   ("series bars and cell studs to chassis", sel(p, MID + ("screws_term",)), sel(p, CHASSIS), 7.0, 25),      # 24 Dec (final-mech M2): studs drawn 20 mm long
                                   ("pack copper to series bars", pos + neg, sel(p, MID), None, 30),
                                   ("mains to LV wiring / pack copper", sel(p, MAINS), [x for x in sel(p, LV) if x != "bms_posts"] + pos + neg, 6.0, 25),      # bms_posts: solid nylon (Essentra CBTS150A), not a conductor
-                                  # MB-47: the PE splice moved onto the lid next to the inlet and outlet. No creepage figure exists in the docs (the 6 mm rule is
-                                  # live to LV / pack copper; PE is chassis potential). In-house: bare PE metal (splice ring, barrel, stack, studs, F rings, outlet
+                                  # The lid's earth stud and its four rings sit next to the inlet and outlet. No creepage figure exists in the docs (the 6 mm rule is
+                                  # live to LV / pack copper; PE is chassis potential). In-house: PE metal (the four rings and sleeves, stack, studs, F rings, outlet
                                   # G lug) >= 2.5 mm from live mains metal and live leads: the L / N lugs and their heat-shrink, A1 / A2 leads, the C14 inlet with its
                                   # live joint block (IEC 62368-1 basic insulation at 250 V order of magnitude ⚠️ clause not read). The outlet's moulded body is not
                                   # counted: it is the listed insulation round its own contacts (Qualtek 738W-X2/35, UL / cUL); the inlet flange screws are earthed lid hardware.
-                                  ("bare PE splice metal to live mains", sel(p, ("w_a1_ac", "w_a2_ac", "w_a2_l", "w_a2_n", "panel_inlet", "panel_outlet_lug_l", "panel_outlet_lug_n", "panel_outlet_hs")),
+                                  ("lid earth joint to live mains", sel(p, ("w_a1_ac", "w_a2_ac", "w_a2_l", "w_a2_n", "panel_inlet", "panel_outlet_lug_l", "panel_outlet_lug_n", "panel_outlet_hs")),
                                    sel(p, ("lid_pe_", "pe_ring_F", "pe_nut_F", "pem_lid_panel", "panel_outlet_lug_g")), 2.5, 25)):
         r = mind(p, bbs, A, B, cut)
         m = r[0][0] if r else float("inf")

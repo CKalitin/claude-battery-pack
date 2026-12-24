@@ -285,7 +285,7 @@ You can stop here. Mylar on, cardboard over the top.
 
 **Tools:** torque wrench, 13 mm deep socket no more than 18 mm outside, taped extension, paint pen
 
-1. Wrap C02's red B+ ring in Kapton on its own. It stays wrapped until section 12.
+1. Wrap C02's red B+ ring in Kapton on its own, its bare barrel too, up to 5 mm onto the red insulation. It stays wrapped until section 12.
 2. Find the bolt through the shunt: 32 mm from the rear plate, 26 mm from the strip-side wall.
 3. Put C02's **black** ring on it, sleeve at 9 o'clock, toward the converter side.
 4. Then the flat washer, then the nut by hand. Hold the sleeve at 9 o'clock.

@@ -131,12 +131,14 @@ A failed close does no harm. The resistor takes at most about 26 J for two tries
 ### 13.3 First close with the lid on, no load
 *bring-up 23 again · 15 min · live: the SB175, about 13 V*
 
+**Before you press:** the yellow "40 A MAX" hangs at the SB175 (12.27). No label: print and stick it first.
+
 **Second person:** in the room.
 
 1. One short press. Expect one clack.
 2. Meter on the SB175: pack voltage. `reading ____ V`
 3. Page: "nothing running", current under 2 A. `reading ____ A`
-4. Is the fan running? Hold a strip of tissue at the grill: air must be drawn **in at the back** and come out at the front. The inverter drives the fan. ⚠️ Whether the fan runs while the inverter is off isn't known. Write down what you see: `____`. <!-- src: fan on NTS-400P CN100 (C09 sheet); README 10: air blows into the box; CN100 power behaviour unread, README open item -->
+4. Is the fan running? Hold a strip of tissue at the grill: air must be drawn **in at the back** and come out at the front. The inverter drives the fan. ⚠️ Without a load on the outlet it probably stands still: the inverter's manual says the fan stops in saving mode. That isn't a fault. Write down what you see: `____`. <!-- src: fan on NTS-400P CN100 (C09 sheet); README 10: air blows into the box; CN100 power behaviour unread, README open item -->
 5. Leave it closed for 10 min. Then press once. It opens.
 6. Close and open it three more times, a minute apart. Same sound each time.
 
@@ -384,7 +386,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 <!-- src: README 20; docs/torque.md: Blue Sea 7.5 (max 8.47), M8 nodes 8, foot 8 -->
 
 4. Before you touch the 2151: SB175 under 1 V. The inverter's capacitors can hold it up for 20 min. Clip a 1 kΩ resistor across it for 30 s, then measure.
-5. Move both probes for 13.11: probe 1 onto the strap's foot, close to its nut, probe 2 onto the contactor's in-bar, 30 mm or more from the foot. Insulated tips, Kapton over both.
+5. Four probes for 13.11, insulated tips, Kapton over each: probe 1 on the strap beside the main fuse's nut; probe 2 on the strap's foot, close to its nut; probe 3 on the contactor's in-bar, as close to the contactor's stud as you can reach; probe 4 on the plastic of the main fuse block.
 6. Close as in 14.2, but strap and J1 weren't out, so start at its line 6.
 
 The contactor's and the SB175's own nuts are under the plate. You can't reach them here. They had their second tightening in section 9.
@@ -393,31 +395,59 @@ The contactor's and the SB175's own nuts are under the plate. You can't reach th
 **If it's wrong:** a nut turns a long way or never gets tight: its thread or its spring washer. Don't use the pack. J1 out, strap out, nut off, look.
 A black or purple spot on copper, or brown Kapton: that joint got hot. J1 out, strap out, clean it, fit it again, and repeat 13.9 with the probe on it.
 
-### 13.11 First DC load above 40 A
-*README 20 · 60 min · live: the SB175 and the load's cable*
+### 13.11 Temperature run: from 40 A up to 175 A
+*README 20 · 240 min for four steps, plus the charges between them · live: the SB175 and the load's cable*
 
-**Why:** 13.9 put only about 40 A through the pack. Heat in a joint grows with the square of the current: 80 A makes four times as much. <!-- src: README 20: only about 40 A -->
+**Until this has passed: 40 A at most.** After it, the pack may run for long at the highest step that passed, and no higher.
+
+**Why:** 13.9 put only about 40 A through the pack. Heat in a joint grows with the square of the current: 80 A makes four times as much, 175 A about nineteen times. The temperatures below 175 A come from a calculation with guessed joint resistances. Only this run shows the real ones. <!-- src: README 20: only about 40 A; docs/power-train.md "Heat in the main fuse path over time" -->
 
 **Second person:** in the room.
 
-**Have ready:** the load you want to use, **with its own switch,** a cable and an SB175 plug sized for it. ⚠️ No load over 40 A is in an order. The first one should be about twice 13.9's current, not the biggest you have.
+**Have ready:** a plain resistive load **with its own switch,** a cable and an SB175 plug sized for the step; a thermometer that reads four probes up to 150 °C. ⚠️ Neither is in an order: 175 A at 13 V is a load of about 2.3 kW.
+
+**Before each step:** the pack full and cooled down to the room, lid on, wall cord out, **nothing on the 120 V outlet**. The fan then probably stands still. That is how the DC outlet is used, so that is how it's tested. One step empties up to 60 % of the pack, so plan one step per charge above 80 A. Room: `____ °C`
 
 1. Contactor open. Load connected, its switch off. Close.
-2. Load on. Every 5 min for 30 min, read both probes and smell at the grill.
-3. Compare it with the bar beside it. That takes the second probe, taped to the in-bar in 13.10.
+2. Load on at **80 A**. Every 5 min one line, and smell at the grill. Go on until the last three readings of every probe differ by less than 1 °C, 30 min at least.
+3. Load off. Full again and cold: the same at **120 A**, then **150 A**, then **175 A**. Go up only if the step before passed.
 
-| Minute | 0 | 5 | 10 | 15 | 20 | 25 | 30 |
-|---|---|---|---|---|---|---|---|
-| Strap foot, °C | | | | | | | |
-| Bar beside it, °C | | | | | | | |
-| Current, A | | | | | | | |
+| Step, A | Minute | 1: strap at the fuse, °C | 2: strap foot, °C | 3: in-bar at the contactor, °C | 4: fuse block plastic, °C | Warmest cell, °C |
+|---|---|---|---|---|---|---|
+| | 0 | | | | | |
+| | 5 | | | | | |
+| | 10 | | | | | |
+| | 15 | | | | | |
+| | 20 | | | | | |
+| | 25 | | | | | |
+| | 30 | | | | | |
 
-**Stop if** the foot gets more than 30 °C hotter than the bar beside it, or the page is gone for 2 min. Load off at its own switch first, then the button. ⚠️ Our own limit. <!-- src: README 20 -->
+What the calculation expects at the end of a full discharge, room at 25 °C. ⚠️ Not measured; the joints alone can move it by about 20 °C either way. <!-- src: docs/power-train.md; cad/analysis/heat_path/nofan.py -->
 
-**Check:** both level off.
-**If it's wrong:** the foot's joint is bad: J1 out, strap out, both faces clean, Ox-Gard, **8 N·m** again.
+| Step | Probes 1 to 3, fan standing still | Probes 1 to 3, fan running |
+|---|---|---|
+| 120 A | 64 to 68 °C | lower |
+| 150 A | 84 to 89 °C | lower |
+| 175 A | **106 to 112 °C: over the stop** | 87 °C |
 
-The copper and the DC outlet are designed for 175 A. **That has never been tested.** Go up in steps, 30 min each, with the probes in. As the firmware is today, the pack opens above **157 A** after 1 s, at any charge, because the charge level isn't passed to that limit yet. ⚠️ <!-- src: main.c soc_pct = -1; pack_core.c cmap_x100 0.75C, PC_OVER_MS 1000; design PC_CONT_A 175, PC_BURST_CAP_A 300 -->
+So expect to stop during the 175 A step if the fan stands still. That isn't a mistake of yours. The pack's limit is then the step below.
+
+**Stop temperatures. Load off at its own switch first, then the button:**
+
+| Where | Stop at | Why |
+|---|---|---|
+| Probes 1, 2, 3 | **100 °C** | the lowest rating near these joints is 105 °C (SB175 housing, PVC wire) <!-- src: docs/power-train.md --> |
+| Probe 4, fuse block | **85 °C** | ⚠️ our own guess: Blue Sea gives no limit for this plastic |
+| Warmest cell | **50 °C** | ⚠️ our own; the pack opens by itself at 60 °C |
+| Probe 2 against probe 3 | **30 °C apart** | ⚠️ our own: one of the two joints is bad <!-- src: README 20 --> |
+
+Also stop if the page is gone for 2 min, or if anything smells.
+
+**Pass:** every probe levels off below its stop temperature. Highest step passed: `____ A`. Only now take the yellow "40 A MAX" off, and stick the white label with this number, the date and the hottest room beside the SB175.
+**Hot rooms:** the joints get hotter by as much as the room does. Hottest room for this current is your room plus 100 minus the hottest of probes 1 to 3: `____ °C`.
+**If it's wrong:** the hottest joint is the bad one: J1 out, strap out, both faces clean, Ox-Gard at the foot only, foot **8 N·m** and stud nut **7.5 N·m** again. Then the same step once more.
+
+**The program limits this too.** Today the pack opens above **157 A** after 1 s, at any charge, because the charge level isn't passed to that limit yet, so the 175 A step waits for a new version. ⚠️ <!-- src: main.c soc_pct = -1; pack_core.c cmap_x100 0.75C, PC_OVER_MS 1000 --> **Nothing above 175 A, not even for seconds,** until a program that remembers earlier bursts is on the board and tested: today's forgets them each time the contactor closes. <!-- src: pack_core.c:200, 24 Dec -->
 
 ### 13.12 Settings that need the finished pack
 *firmware bring-up notes · 30 min, after 1 h at rest · live: inside the pack only*
@@ -455,7 +485,7 @@ Two of the board's settings can only be measured in the finished pack. Neither c
 Say this to anyone who asks, and don't use the pack as if it weren't true.
 
 - The firmware has never run in a pack. Its limits come from data sheets and simulation.
-- 175 A continuous: designed for, never run. The copper's temperature rise wasn't calculated either. <!-- src: README copper table: "Temperature rise not computed" -->
+- 175 A continuous: designed for and calculated, never run, until 13.11 has passed. A 300 A burst: likely but not guaranteed by the main fuse, which could open early. <!-- src: docs/power-train.md; MB-21 -->
 - A real short circuit. The contactor may weld before the fuse has cleared it, and close to the main fuse the current may be more than the fuse can break. <!-- src: docs/fuses.md section 7; README GV141 note -->
 - 60 °C, frost, rain, dust, vibration in a car. It isn't waterproof: the grills are open.
 - A drop. The design holds 5 g, about a hard set-down. <!-- src: README "A dropped pack is out of service" -->

@@ -325,3 +325,95 @@ Temperatures in °C at the end of a full discharge (71 min at 175 A). Bay air: 3
 - **What moves the answer:** joint resistance (5 to 30 µΩ each, strap 84 to 98 °C), cooling on the air side (82 to 92), contactor resistance (0.13 to 0.4 mΩ, 81 to 91). All good to all bad: 70 to 113 °C.
 - **To prove on the bench:** thermocouples on the strap's fuse end and on A1 during the 175 A run.
 - Sources: [Blue Sea 5189 with its curve](https://www.bluesea.com/products/5189) ✓, [Littelfuse CF8](https://static.rapidonline.com/pdf/10-3178_v1.pdf) ✓, [Littelfuse MEGA 32 V](https://static6.arrow.com/aropdfconversion/4bf988a6de07e0fc52b65bd4ac67039124e3e126/littelfusedatasheet298mega32vr40.pdf), [GV14](https://assets.rs-online.com/v1678788940/Datasheets/4a0bae0e7fd498f7fa40bdf0da3a02c0.pdf), [5-minute epoxy](https://itwperformancepolymers.com/wp-content/uploads/5-Minute-Epoxy-TDS-v3-.pdf).
+
+### Without airflow, and with repeated bursts (24 Dec 2026, asked by firmware)
+
+**Without airflow 175 A is too much, and that is probably the normal case.** The fan hangs on the inverter's CN100. The inverter's manual (NTS/NTU, 5.1.2) says the fan stops in saving mode, and SW4 puts it in saving mode below 10 W. ⚠️ Not measured on this model; the bench check is build plan 8.3 step 13. Script: `nofan.py`. ⚠️ Box air 42 K over the room at 175 A, scaled with current squared, is an assumption.
+
+| No airflow, end of a full discharge | Hottest joint, room 25 °C | Hottest joint, room 40 °C |
+|---|---|---|
+| 120 A | 68 °C | 83 °C |
+| 140 A | 82 °C | 97 °C |
+| 150 A | 89 °C | 105 °C |
+| 157 A (today's firmware cap) | 95 °C | 111 °C |
+| 175 A | 112 °C | 127 °C |
+
+- With 30 °C rise instead of 42: 175 A gives 102 and 117 °C, 157 A gives 87 and 103 °C.
+- **A flat limit that needs no fan: 140 A** (under 100 °C in a 40 °C room). A 300 A, 30 s burst from there peaks at 103 °C (room 25) and 120 °C (room 40) at the fuse.
+- **Keeping the inverter awake** instead costs about 10 W all the time and leaves 120 V on the outlet. A fan sensor adds a part and doesn't cool anything.
+- Decided by the temperature run (build plan 13.11), done with the inverter idle. Any new limit is Chris's decision: he asked for 175 A.
+
+**Repeated bursts inside the firmware's budget are safe for the joints as far as the model goes** (`duty.py`, 30 min from hot, fan running). The budget keeps the rms current at 175 A.
+
+| Pattern | Strap / fuse peak, room 25 °C | Room 40 °C |
+|---|---|---|
+| One burst, then 175 A | 108 / 111 °C | 125 / 128 °C |
+| 300 A 30 s, 0 A 58 s, repeated | 108 / 112 °C | 125 / 129 °C |
+| 300 A 30 s, 170 A until refilled (1,033 s) | 108 / 111 °C | 125 / 128 °C |
+| 300 A 30 s, 174 A 58 s: more than the budget allows | 140 / 144 °C | 157 / 161 °C |
+
+With every joint bad, the first repeated pattern reaches 141 / 147 °C in a 25 °C room. The fuse's own ageing under repeated 120 % pulses isn't covered: no maker data.
+
+### How fast the burst's heat leaves, and the budget rule (24 Dec 2026, asked by firmware and ops)
+
+**Keep today's rule: the budget changes by (I² − 175²) × time, up and down.** It holds the rms current at 175 A, so repeats can't pile up heat. A rule that recovers at the metal's own cooling rate would allow more, not less. Scripts: `recover.py`, `recover2.py`. Model, not measured.
+
+A 300 A, 30 s burst adds 23 K at the fuse's top, 20 K at the strap and 39 K inside the fuse (room 25 °C; 1 to 2 K more at 40 °C). Seconds until only a part of that is left above the steady 175 A temperature, room 25 °C:
+
+| Load after the burst | Fuse top: 50 / 25 / 10 % | Strap: 50 / 25 / 10 % |
+|---|---|---|
+| 0 A | 21 / 34 / 44 | 25 / 38 / 49 |
+| 40 A | 22 / 35 / 46 | 26 / 40 / 51 |
+| 100 A | 26 / 44 / 58 | 31 / 49 / 63 |
+| 175 A | 67 / 170 / 420 | 84 / 195 / 542 |
+
+The burst's own share, against the same load without a burst, fades about equally at every load. Fuse top: 41 s and 200 s, about half each (error 2 % of the rise). Strap: 95 s (92 %) and 680 s (13 %), error 3 %. One time constant is off by 6 %: 105 s fuse top, 135 s strap.
+
+One hour of repeated bursts, fan running, room 40 °C:
+
+| Budget rule and pattern | Starts after | Peak, fuse top / strap |
+|---|---|---|
+| Steady 175 A, no bursts | full discharge | 110 / 109 °C |
+| Today's, 300 A 30 s and 0 A 58 s | full discharge (not possible: the pack is empty) | 132 / 128 °C |
+| Today's, same | 30 min at 175 A | **128 / 124 °C** |
+| Today's, 100 A between, at half budget | 30 min at 175 A | 122 / 118 °C |
+| Today's plus a 300 s decay, 0 A between | 30 min at 175 A | 134 / 130 °C |
+| Decay only, 60 s, a new burst as soon as a tenth of the budget is back | full discharge | 176 / 173 °C |
+
+- **Accepted short peak: 130 °C at the fuse's top and the strap** ⚠️ ours. The lowest limit known beside them is the G10's glass transition, 130 °C. It fits the temperature run: 100 °C steady plus 24 K is 124 °C. The fuse and the 5191 plastic have no published limit (MB-59).
+- It isn't met with bad joints (145 / 139 °C in a 25 °C room; the temperature run finds those), nor from a steady 175 A without airflow in a 40 °C room (about 145 °C).
+- C02's ring sits on the fuse's top nut: its wire must be rated above 130 °C, not 105.
+
+### One limit that holds without airflow (24 Dec 2026, asked by ops)
+
+**Recommended: 140 A continuous until the temperature run, then the highest step that passed, 175 A at most** (question to Chris: MB-60). Script: `limit.py`. Limits used: 100 °C on fuse top, strap, in-bar, GV14 stud and SB175, 85 °C on the 5191's plastic ⚠️ (all ours), 60 °C on a cell.
+
+Highest continuous current without airflow, end of a full discharge:
+
+| Joints | Room 25 °C | Room 40 °C |
+|---|---|---|
+| Expected (10 µΩ each, 5191 40 µΩ) | 162 A | **143 A** |
+| Good (5 and 16 µΩ) | 166 A | 147 A |
+| Bad (25 and 70 µΩ) | 153 A | 135 A |
+| Everything at its bad end | 142 A | 125 A |
+
+- The contactor's stud A1 reaches its limit first, with bad joints in a hot room the 5191.
+- **300 A for 30 s from rest** (all at room temperature): fuse top 52 °C, strap 48 °C, 5191 41 °C in a 25 °C room; 68, 65, 57 °C in a 40 °C room. All fine, also with bad joints (76 °C at most). Straight after a long 140 A in a 40 °C room: 120, 116, 98 °C, under the 130 °C short peak on the metal, but no maker's number covers the 5191's plastic.
+- **Every number rests on assumed joint resistances** (nothing measured), the contactor's 0.30 mΩ and the box air: 42 K over the room at 175 A. A hand check of the box air (about 25 W from the main path, 0.4 m² of wall, 7 W/m²K) gives 9 K average and maybe 20 K in the upper half, so 42 K is probably on the safe side. With 30 K: 172 and 153 A.
+- **CN100, from MEAN WELL's papers:** the manual says "Fan stops at power saving mode" (5.1.2), which is any load under 10 W with SW4 on. The data sheet gives 12 V, 0.4 A and a speed signal on pin 3, nothing about when it runs. Nothing is stated for remote off, or a light load above 10 W. Our two-wire fan ignores pin 3. Bench check 8.3 step 13.
+- **Inverter outside the pack:** nothing drives the fan at all, so the same limit applies there.
+
+### The other rings (24 Dec 2026, asked by harness)
+
+**Only C02's red ring and wire need a higher rating. The rest stay under 105 °C.** Script: `rings.py`; fuse resistances from Littelfuse's CF8 (50 A: 2.0 mΩ hot), the 30 A one assumed at 3 mΩ ⚠️. Nothing measured.
+
+| Case, room 40 °C, expected / bad joints | 50 A stud: C13, C02 orange | 30 A stud: C11 | Node A: C02 black | Node B: C12, C14 |
+|---|---|---|---|---|
+| 175 A with 41 A of it in the inverter, fan on | 82 / 89 | 70 / 69 | 68 / 70 | 70 / 72 |
+| Same, after 300 A for 30 s | 84 / 90 | 73 / 71 | 72 / 74 | 76 / 78 |
+| 140 A, inverter idle, no airflow | 74 / 73 | 75 / 74 | 70 / 72 | 74 / 75 |
+| 175 A, inverter idle, no airflow (only if MB-60 allows it) | 93 / 90 | 94 / 92 | 85 / 87 | 91 / 93 |
+| Charging at 20 A, no airflow | 55 / 55 | 62 / 65 | 51 / 51 | 51 / 51 |
+
+- Ring rating 105 °C (Panduit nylon). Smallest margin 11 K, and only at 175 A without airflow.
+- C11's push-on end at the charger relay isn't in this model; it is watched by hand in the first charge (build plan 13.8).

@@ -2,7 +2,7 @@
 Run: heavy-run xvfb-run -a ~/.venvs/cad/bin/python cad/render_build_steps.py NAME...      (names or prefixes such as 09; no name = all)
 Reuses load, shot, mat of render_tower17_plain.py and its label style (cad/labels.py). In a picture: `done` = parts already in place (dull
 grey), `new` = parts of this step (normal colours), everything else is not drawn. Positions come from tower17.py / bay17.py, never typed in.
-Output: docs/build-plan/fig/NAME.png, 1600 px wide."""
+Output: docs/build-plan/fig/cad_NAME.png, 1600 px wide."""
 import os, sys, math
 import warnings; warnings.filterwarnings("ignore")
 import numpy as np
@@ -17,7 +17,7 @@ BMAT = {"g10_spacers": ("#F2EFE4", 0.2, 0.9), "edge_": ("#0A0A0B", 0, 1), "hole_
         "disc_": ("#101012", 0.1, 1), "wood": ("#B98C58", 0.1, 1), "box_": ("#A98862", 0.1, 1), "card": ("#C9A574", 0.1, 1), "park_spacer": ("#E3E5E8", 0.6, 1),
         "park_": (R.STEEL, 0.6, 1), "side_pads": ("#E8842A", 0.2, 1), "pe_ring": (R.STEEL, 0.6, 1), "stack_": (R.STEEL, 0.6, 1), "tnuts": ("#F0C040", 0.5, 1),
         "chg_pads": ("#E8842A", 0.2, 1), "out_": (R.CU, 0.2, 1), "out_pp": (R.POS, 0.2, 1), "out_pn": (R.NEG, 0.2, 1), "flex_strip": ("#0B0B0C", 0.1, 1),
-        "feet": ("#2A2A2D", 0.1, 1), "screws_front": ("#C9CCD1", 0.6, 1), "screws_rear": ("#C9CCD1", 0.6, 1), "screws_fan": ("#C9CCD1", 0.6, 1)}
+        "plate": ("#62666E", 0.35, 1), "feet": ("#2A2A2D", 0.1, 1), "screws_front": ("#C9CCD1", 0.6, 1), "screws_rear": ("#C9CCD1", 0.6, 1), "screws_fan": ("#C9CCD1", 0.6, 1)}
 
 # ------------------------------------------------ mesh tools
 def hexrgb(c): return np.array([int(c[k:k + 2], 16) for k in (1, 3, 5)], float)
@@ -35,6 +35,17 @@ def cutbox(m, bnd, inside=True):
 def split(M, name, key, bnd):
     """divide mesh `name` (drawn the same) so that the piece inside box bnd can carry its own label `key`"""
     M[key] = cutbox(M[name], bnd); M[name] = cutbox(M[name], bnd, False)
+
+def cutsolid(m, bnd):
+    """as cutbox (inside), with the cut faces closed"""
+    q = m
+    for ax in range(3):
+        for lo, val in ((1, bnd[2 * ax]), (-1, bnd[2 * ax + 1])):
+            if lo * q.bounds[2 * ax + (0 if lo > 0 else 1)] >= lo * val: continue
+            n = [0, 0, 0]; n[ax] = lo; o = [0, 0, 0]; o[ax] = val
+            try: q = q.clip_closed_surface(normal=n, origin=o)
+            except ValueError: return cutbox(m, bnd)                       # touching solids in one mesh: plain cut, open edge
+    return q.triangulate()
 
 def sel(M, keys):
     return [n for n in M if any(n == k or (k.endswith("*") and n.startswith(k[:-1])) for k in keys)]
@@ -163,7 +174,7 @@ PICS["02b_bars_on"]["new"].append("hole_*")
 # ---- 3 series bars
 def mk03(names):
     def f(M):
-        tp = t.tap_pts(); hw = t.BB_W / 2; cy = dict(zip(names, (25.0, -25.0) if len(names) > 1 else (0.0,)))
+        tp = t.tap_pts(); cy = dict(zip(names, (25.0, -25.0) if len(names) > 1 else (0.0,)))
         for n in names:
             i = SERIES.index(n); q = M[n].bounds; mv = (-(q[0] + q[1]) / 2, cy[n] - (q[2] + q[3]) / 2, 0); y = t.cell_pos_y(2 * i)
             M["hole_t" + n[-1]] = cyl((tp[i + 1][0], tp[i + 1][1], t.Z_COP - 0.6), (0, 0, 1), 1.0, 1.4).translate(mv, inplace=False)
@@ -216,7 +227,7 @@ F6 = ["pem_rear", "pe_ring_RA1", "pe_ring_RA2", "pe_ring_RB", "w_pe_brl_RA1", "w
 pic("06a_rear_earth_rings", "Rear-plate earth joints: the angle of the three rings, seen from inside the pack", F6, ["plate_rear"], make=mk06, view=(1.0, 0.0, 0.0), focal=(-166, 0, 318), dist=270, zoom=1.0,
     sub="−y side is left, +y side is right.", size=(1920, 1000),
     labels=[("w_pe_brl_RA1", "Chassis lead: level, straight at the −y wall"), ("w_pe_brl_RA2", "Jumper to body A: straight down"), ("w_pe_brl_RB", "Jumper to body B: straight down"), ("stack_screwRA", "M3 × 5"), ("stack_screwRB", "M3 × 4")])
-pic("06b_rear_earth_stack", "Rear-plate earth joint on the −y side, pulled apart: the order of the stack", F6, ["plate_rear"], make=lambda M: (mk06(M), M.update(plate_rear=cutbox(M["plate_rear"], (-200, 0, -96, -15, 290, 352))), [M.pop(k) for k in ("pe_ring_RB", "w_pe_brl_RB", "stack_washerRB", "stack_screwRB")]), view=(1.0, -0.95, 0.4), focal=(-148, -52, 320), dist=190,
+pic("06b_rear_earth_stack", "Rear-plate earth joint on the −y side, pulled apart: the order of the stack", F6, ["plate_rear"], make=lambda M: (mk06(M), M.update(plate_rear=cutbox(M["plate_rear"], (-200, 0, -96, -15, 290, 352))), M.update(pem_rear=cutbox(M["pem_rear"], (-400, 400, -100, 0, 0, 400))), [M.pop(k) for k in ("stack_washerRB", "stack_screwRB")]), view=(1.0, -0.95, 0.4), focal=(-148, -52, 320), dist=190,
     move={"pe_ring_RA1": (9, 0, 0), "w_pe_brl_RA1": (9, 0, 0), "pe_ring_RA2": (20, 0, 0), "w_pe_brl_RA2": (20, 0, 0), "stack_washerRA": (31, 0, 0), "stack_screwRA": (42, 0, 0)},
     labels=[("pem_rear", "Pressed-in M3 nut"), ("pe_ring_RA1", "1. Ring of the chassis lead"), ("pe_ring_RA2", "2. Ring of the body-A jumper"), ("stack_washerRA", "3. Spring washer"), ("stack_screwRA", "4. M3 × 5 screw")])
 
@@ -251,20 +262,22 @@ def stand(M, front=True, rear=True, wood=True):
         for y in (y0, -y0):
             sp.append(cyl((xf + s * 31.75 / 2, y, z0), (1, 0, 0), 31.75, 5.89 / 2)); sc.append(cyl((xf + s * (31.75 + 0.4), y, z0), (1, 0, 0), 0.8, 4.5))
             h = xf + s * (PK + t.PT); sc += [cyl((h + s * 1.1, y, z0), (1, 0, 0), 2.2, 3.8)]
+    near_ = [q for q in sc if q.center[1] < 0 and q.center[0] > 0][-1:]; sc = [q for q in sc if not any(q is k for k in near_)]
+    if near_: M["park_headF"] = near_[0]
     M["park_spacer"], M["park_screw"] = pv.merge(sp), pv.merge(sc)
     if wood: M["wood"] = pv.merge([bx(x - 44.5, x + 44.5, -125, 125, t.ZS - 38, t.ZS) for x in (-90, 90)])
 pic("08a_build_stand", "Both halves on two wood blocks, both plates parked 32.55 mm out on their bottom screws", WALLS + WALLPE + FPL + RPL + ["park_*", "wood"], make=stand, move={**PARK, **PARK_R},
     view=(0.9, -1.15, 0.7), focal=(5, 0, 150), dist=1150, labels=[("wood", "Wood block, 38 mm high"), ("plate_front", "Front plate, parked"), ("plate_rear", "Rear plate, parked"), ("body_half_A", "Body half A"),
     ("body_half_B", "Body half B"), ("park_spacer", "Spacer")])
 pic("08b_parked_plate", "Parking a plate: spacer on the tab, washer, plate, then the M4 × 40 screw", ["park_*", "plate_front"], ["body_half_A", "body_half_B", "wood"], make=stand, move=PARK,
-    view=(0.35, -1.0, 0.45), focal=(190, -78, 42), dist=230, labels=[("park_spacer", "Spacer, 31.75 mm"), ("park_screw", "M4 × 40 screw"), ("plate_front", "Front plate"), ("body_half_A", "Body half A"), ("wood", "Wood block")])
+    view=(0.35, -1.0, 0.45), focal=(190, -78, 42), dist=230, labels=[("park_spacer", "Spacer, 31.75 mm"), ("park_headF", "M4 × 40 screw"), ("plate_front", "Front plate"), ("body_half_A", "Body half A"), ("wood", "Wood block")])
 
 # ---- 9, 10 power bay
 pic("09a_power_bay_top", "Power bay on the bench, from above", BAYB, view=TOP, focal=(1, -40, 260), dist=520, sub="Rear is left, front is right. The −y edge is down.", size=(1920, 900),
     labels=[("shunt_bar", "Shunt"), ("sb175_housing", "SB175"), ("bs2151_body", "2151 fuse block"), ("contactor", "Contactor"), ("bus_mod_neg", "− rail"), ("bus_mod_pos", "+ rail"), ("bus_mod_in", "In-bar"),
             ("bolt_nodeB", "M8 bolt, node B"), ("bolt_foot", "M6 bolt, strap foot"), ("nut_2151_m10", "M10 thin nut"), ("g10_bay", "Bay plate")])
 pic("09b_power_bay", "Power bay on the bench, from the −y side", BAYB, view=(0.35, -1.0, 0.75), focal=(1, -40, 270), dist=560,
-    labels=[("shunt_bar", "Shunt"), ("shunt_pcb", "Shunt board"), ("sb175_housing", "SB175"), ("bs2151_body", "2151 fuse block"), ("contactor", "Contactor, turned 45°"), ("bus_mod_in", "In-bar"), ("g10_bay", "Bay plate"),
+    labels=[("shunt_bar", "Shunt"), ("shunt_pcb", "Shunt board"), ("sb175_housing", "SB175"), ("bs2151_body", "2151 fuse block"), ("contactor", "Contactor, turned 45°"), ("g10_bay", "Bay plate"),
             ("bolt_nodeB", "M8 bolt, node B")])
 pic("10_power_bay_below", "Power bay from below: every bolt head and nut", BAYB, view=BELOW, focal=(1, -40, 245), dist=520, sub="Rear is left, front is right. The −y edge is now up.", size=(1920, 900),
     labels=[("bolt_nodeB", "M8 head, node B"), ("hw_sb_nut_neg", "SB175 − nut"), ("hw_sb_nut_pos", "SB175 + nut"), ("bolt_2151", "M10 head, 2151"), ("nut_ct_1", "Contactor nut A2 (load)"), ("nut_ct_0", "Contactor nut A1 (line)"),
@@ -275,45 +288,46 @@ def stack(M, xy, order, r=20.0, gap=9.0):
     """cut every part of a joint to a square of half width r round the bolt axis and lift them apart in the given order, lowest first"""
     x, y = xy; keep = {}
     for i, (key, names, extra) in enumerate(order):
-        m = pv.merge([M[n] for n in names]); q = cutbox(m, (x - r, x + r, y - r, y + r, 0, 400))
+        q = pv.merge([cutsolid(M[n], (x - r, x + r, y - r, y + r, (t.Z_P0 - 14 if n.startswith("bus_pack") else 0), 400)) for n in names])
         keep[key] = (q, extra)
     M.clear(); z = 0.0; prev = None
     for i, (key, _, extra) in enumerate(order):
         q, e = keep[key]
         M[f"j{i}_{key}"] = q.translate((-x, -y, i * gap + (extra or 0)), inplace=False)
+FUSE = ("#E4DCC6", 0.3, 1)
 def joint(name, title, xy, order, labels, col, r=20.0, gap=9.0, dist=230, zc=None, sub=None, view=(0.55, -1.0, 0.38)):
-    z0 = {"A": 0}.get(None, 0)
     pic(name, title, ["j*"], make=lambda M: stack(M, xy, order, r, gap), view=view, focal=(0, 0, zc), dist=dist, sub=sub or "Pulled apart along the bolt, lowest part at the bottom.",
-        labels=[(f"j{i}_{k}", txt) for i, ((k, _, _), txt) in enumerate(zip(order, labels))], col={f"j{i}_{k}": R.mat(ns[0]) for i, (k, ns, _) in enumerate(order)} | col)
+        labels=[(f"j{i}_{k}", txt) for i, ((k, _, _), txt) in enumerate(zip(order, labels))], col={f"j{i}_{k}": FUSE if k == "fuse" else R.mat(ns[0]) for i, (k, ns, _) in enumerate(order)} | col)
 joint("11a_node_A", "Node A: rear bolt of the shunt, on the pack − bar", b.NODE_A, [("bolt", ["bolt_nodeA"], 0), ("neg", ["bus_pack_neg"], 6), ("shunt", ["shunt_bar"], 6), ("ring", ["ring_neg_gnd", "w_ring_gnd"], 6), ("nut", ["nut_nodeA"], 6)],
-      ["M8 flange bolt, from below", "Pack − bar", "Shunt", "GND ring", "Washer and nut"], {}, gap=12, zc=276, dist=260)
+      ["M8 flange bolt, from below", "Pack − bar", "Shunt", "GND ring", "Washer and nut"], {}, gap=8, zc=276, dist=260)
 joint("11b_node_B", "Node B: front bolt of the shunt, on the − rail", b.NODE_B, [("bolt", ["bolt_nodeB"], 0), ("g10", ["g10_bay"], 8), ("rail", ["bus_mod_neg"], 8), ("shunt", ["shunt_bar"], 8), ("p2", ["lug_neg_chg"], 8), ("p4", ["lug_neg_inv"], 8), ("nut", ["nut_nodeB"], 8)],
-      ["M8 hex bolt, head in the pocket", "Bay plate", "− rail", "Shunt", "Charger − lead (P2)", "Inverter − lead (P4)", "Washer and nut"], {}, gap=12, zc=290, dist=330, r=24)
+      ["M8 hex bolt, head in the pocket", "Bay plate", "− rail", "Shunt", "Charger − lead (P2)", "Inverter − lead (P4)", "Washer and nut"], {}, gap=8, zc=290, dist=330, r=24)
 joint("11c_2151_block", "2151 fuse block on the + rail", (b.X2151, b.Y2151), [("bolt", ["bolt_2151"], 0), ("g10", ["g10_bay"], 8), ("rail", ["bus_mod_pos"], 8), ("blk", ["bs2151_strap"], 8), ("nut", ["nut_2151_m10"], 10)],
-      ["M10 hex bolt, head in the pocket", "Bay plate", "+ rail", "Fuse-block strap", "M10 thin nut"], {}, gap=13, zc=280, dist=270)
+      ["M10 hex bolt, head in the pocket", "Bay plate", "+ rail", "Fuse-block strap", "M10 thin nut"], {}, gap=9, zc=280, dist=270)
 joint("11d_inverter_fuse", "2151 inner stud: the 50 A inverter fuse and its three rings", b.ST_INV, [("blk", ["bs2151_body", "bs2151_strap", "bs2151_stud_0"], 0), ("fuse", ["bs2151_fuse_0_body", "bs2151_fuse_0_bot", "bs2151_fuse_0_top"], 24),
       ("a", ["lug_pos_inv_b"], 24), ("b", ["lug_pos_inv"], 24), ("load", ["ring_pos_load", "w_ring_load"], 24), ("nut", ["nut_2151_inv"], 24)],
-      ["2151 fuse block with stud", "50 A fuse", "Inverter + lead (P3, upper socket)", "Inverter + lead (P3, lower socket)", "LOAD+ ring", "Washer and nut"], {}, gap=12, zc=312, dist=380, r=24)
+      ["2151 fuse block with stud", "50 A fuse", "Inverter + lead (P3, upper socket)", "Inverter + lead (P3, lower socket)", "LOAD+ ring", "Washer and nut"], {}, gap=8, zc=312, dist=380, r=24)
 joint("11e_charger_fuse", "2151 outer stud: the 30 A charger fuse and its lead", b.ST_CHG, [("blk", ["bs2151_body", "bs2151_strap", "bs2151_stud_1"], 0), ("fuse", ["bs2151_fuse_1_body", "bs2151_fuse_1_bot", "bs2151_fuse_1_top"], 24),
-      ("a", ["lug_pos_chg"], 24), ("nut", ["nut_2151_chg"], 24)], ["2151 fuse block with stud", "30 A fuse", "Charger + lead (P1b)", "Washer and nut"], {}, gap=13, zc=300, dist=340, r=24)
+      ("a", ["lug_pos_chg"], 24), ("nut", ["nut_2151_chg"], 24)], ["2151 fuse block with stud", "30 A fuse", "Charger + lead (P1b)", "Washer and nut"], {}, gap=9, zc=300, dist=340, r=24)
 joint("11f_5191_block", "5191 fuse block on the pack + bar", (b.X5191, b.Y5191), [("bolt", ["bolt_5191"], 0), ("pos", ["bus_pack_pos"], 6), ("blk", ["bs5191_strap"], 10), ("nut", ["nut_5191_m10"], 10)],
-      ["M10 flange bolt, from below", "Pack + bar", "Fuse-block strap", "M10 nut"], {}, gap=14, zc=274, dist=250)
+      ["M10 flange bolt, from below", "Pack + bar", "Fuse-block strap", "M10 nut"], {}, gap=10, zc=274, dist=250)
 joint("11g_main_fuse", "5191 stud: the 250 A main fuse, Z-strap and B+ ring", b.ST_MAIN, [("blk", ["bs5191_body", "bs5191_strap", "bs5191_stud_0"], 0), ("fuse", ["bs5191_fuse_0_body", "bs5191_fuse_0_bot", "bs5191_fuse_0_top"], 24),
-      ("strap", ["strap_main"], 24), ("ring", ["ring_pos_bplus", "w_ring_bplus"], 24), ("nut", ["nut_strap_top"], 24)], ["5191 fuse block with stud", "250 A fuse", "Z-strap", "B+ ring", "Washer and nut"], {}, gap=13, zc=304, dist=360, r=24)
+      ("strap", ["strap_main"], 24), ("ring", ["ring_pos_bplus", "w_ring_bplus"], 24), ("nut", ["nut_strap_top"], 24)], ["5191 fuse block with stud", "250 A fuse", "Z-strap", "B+ ring", "Washer and nut"], {}, gap=9, zc=304, dist=360, r=24)
 joint("11h_strap_foot", "Foot of the Z-strap on the in-bar", b.FOOT, [("bolt", ["bolt_foot"], 0), ("g10", ["g10_bay"], 6), ("in", ["bus_mod_in"], 6), ("strap", ["strap_foot"], 6), ("disc", ["hw_foot_disc"], 6), ("nut", ["nut_foot"], 6)],
-      ["M6 hex bolt, head in the pocket", "Bay plate", "In-bar", "Z-strap foot", "Spring washer", "Washer and nut"], {}, gap=11, zc=284, dist=260, r=14)
+      ["M6 hex bolt, head in the pocket", "Bay plate", "In-bar", "Z-strap foot", "Spring washer", "Washer and nut"], {}, gap=8, zc=284, dist=260, r=14)
 joint("11i_contactor_stud", "Contactor stud A1: the nut goes on from below", b.T1, [("nut", ["nut_ct_0"], 0), ("disc", ["hw_ct_disc_0"], 0), ("g10", ["g10_bay"], 0), ("in", ["bus_mod_in"], 4), ("ct", ["contactor_gv141bax", "hw_ct_stud_0"], 26)],
-      ["M8 flanged nut", "Spring washer", "Bay plate: the washer passes through it", "In-bar", "Contactor with its stud"], {}, gap=13, zc=276, dist=350, r=22)
+      ["M8 flanged nut", "Spring washer", "Bay plate: the washer passes through it", "In-bar", "Contactor with its stud"], {}, gap=9, zc=276, dist=350, r=22)
 joint("11j_sb175_stud", "SB175 contact: the nut goes on from below", b.SBN, [("nut", ["hw_sb_nut_neg"], 0), ("g10", ["g10_bay"], 0), ("rail", ["bus_mod_neg"], 4), ("ct", ["sb175_contact_neg", "hw_sb_stud_neg"], 28)],
-      ["Washer and lock nut", "Bay plate", "− rail (+ rail on the other contact)", "SB175 contact with its stud"], {"j3_ct": (R.STEEL, 0.6, 1)}, gap=13, zc=266, dist=270, r=13)
+      ["Washer and lock nut", "Bay plate", "− rail (+ rail on the other contact)", "SB175 contact with its stud"], {"j3_ct": (R.STEEL, 0.6, 1)}, gap=9, zc=266, dist=270, r=13)
 joint("11k_node_C", "Second inverter − lead on the tapped ear of the − rail", b.NODE_C, [("rail", ["bus_mod_neg"], 0), ("lug", ["lug_neg_inv_b"], 0), ("w", ["washer_nodeC"], 0), ("s", ["screw_nodeC"], 0)],
-      ["− rail, tapped M4", "Inverter − lead, second ring", "Spring washer", "M4 × 6 screw"], {}, gap=11, zc=267, dist=170, r=13)
+      ["− rail, tapped M4", "Inverter − lead, second ring", "Spring washer", "M4 × 6 screw"], {}, gap=8, zc=267, dist=170, r=13)
 
 # ---- 12, 13 module
 def flexname(M):
     for i, q in enumerate(t.tap_pts()): M[f"tap_{i + 1}"] = near(M["screws_tap"], (*q, t.Z_COP))
     M.pop("screws_tap")
 BMAT["tap_"] = (R.STEEL, 0.6, 1)
+BMAT["bs2151_fuse"] = BMAT["bs5191_fuse"] = ("#E4DCC6", 0.3, 1)
 MODN = [n for n in MODX if n != "flex_ccs"]
 pic("12a_module", "The finished cell module: bars, flex, deck-1 standoffs and LED-board standoffs", MODN, CLAMP, view=(0.55, -1.0, 0.75), focal=(0, 0, 130), dist=800,
     labels=[("bus_pack_pos", "Pack + bar"), ("bus_pack_neg", "Pack − bar"), ("bus_B", "Bar B"), ("bus_A", "Bar A"), ("bus_C", "Bar A, turned"), ("flex_up", "Flex, tail taped upright"), ("so_deck1", "Deck-1 standoff, 4"), ("panel_standoffs", "LED-board standoff, 4"),
@@ -397,9 +411,9 @@ pic("22d_signal_leads_rear", "Signal leads at the rear and the +y edge: J6, J7, 
     [n for n in SB if n != "bms_hdr_j8"], view=(-0.7, 0.55, 1.0), focal=(-40, 5, 300), dist=560, sub="Grey: already in place. Shell and power leads hidden.",
     labels=[("w_h3_relay_85", "Relay 85, J6"), ("w_h3_relay_86", "Relay 86, J6"), ("w_h5_acsense_a", "Sense wire, relay 30, J6"), ("w_h3_cn301", "Inverter remote, J7"), ("w_h4_btn", "Button lead, J8"), ("w_h2b_chassis", "Chassis lead"), ("w_h7_coax", "Antenna coax"), ("w_h6_fan", "Fan lead")])
 EARTH = ["w_pe_bf", "w_pe_la", "w_pe_lb", "w_a3_pe_ch", "w_a3_pe_in", "w_a3_pe_out", "w_a1_pe"] + FPE + RPE + WALLPE + ["lid_pe_*"]
-pic("22e_earth_leads", "Earth leads: plates, body walls and the splice under the lid", EARTH, ["plate_front", "plate_rear", "body_half_B", "panel_inlet_iec_c14", "panel_outlet_*"], view=(-0.35, -1.0, 0.75), focal=(5, 10, 300), dist=640,
+pic("22e_earth_leads", "Earth leads: plates, body walls and the lid's earth stud", EARTH, ["plate_front", "plate_rear", "body_half_B", "panel_inlet_iec_c14", "panel_outlet_*"], view=(-0.35, -1.0, 0.75), focal=(5, 10, 300), dist=640,
     clip=((0, 0, -1), (0, 0, 270), ("plate_front", "plate_rear", "body_half_B")), sub="Body half A, lid, module and decks are hidden. Drawn above z 270 mm only.",
-    labels=[("w_pe_bf", "Jumper, front plate to body B"), ("w_pe_la", "Jumper, rear plate to body A"), ("w_pe_lb", "Jumper, rear plate to body B"), ("w_a3_pe_ch", "Chassis lead, front stud to splice"), ("lid_pe_barrel", "Splice ring on the lid"), ("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet")])
+    labels=[("w_pe_bf", "Jumper, front plate to body B"), ("w_pe_la", "Jumper, rear plate to body A"), ("w_pe_lb", "Jumper, rear plate to body B"), ("w_a3_pe_ch", "Chassis lead, front stud to lid stud"), ("lid_pe_nut", "Lid earth stud, four rings"), ("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet")])
 pic("22f_mains_leads", "Mains leads: charger to inlet, inverter to outlet", ["w_a1_ac_in", "w_a1_ac_rib", "w_a1_pe", "w_a2_*", "plug_c13", "plug_cn500", "panel_inlet_iec_c14", "panel_outlet_*"], BASE, view=(1.0, 0.85, 0.6), focal=(110, 35, 285), dist=380,
     sub="Lid, BMS board and shell are hidden.", col={"panel_inlet_iec_c14": ("#4A4A50", 0.3, 1), "panel_outlet_nema515": ("#4A4A50", 0.3, 1)},
     labels=[("w_a1_ac_in", "Charger mains lead"), ("plug_c13", "C13 in the charger"), ("w_a2_ac_out", "Outlet lead"), ("plug_cn500", "CN500 on the inverter"), ("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet")])
@@ -421,8 +435,8 @@ pic("24b_main_fuse_order", "Main fuse stud and strap foot, pulled apart: fuse, s
 LIDW = ["w_a3_pe_in", "w_a3_pe_out", "w_a1_pe"]
 pic("25a_lid_inside", "Lid from inside, front edge right: every part that stays on it", LID + LIDW, view=(0.0, -0.45, -1.0), focal=(5, 0, 330), dist=640, sub="Seen from below: the −y edge is up. Leads that cross to the pack are not drawn.",
     col={"panel_inlet_iec_c14": ("#4A4A50", 0.3, 1), "panel_outlet_nema515": ("#4A4A50", 0.3, 1), "panel_pushbutton": ("#8A8D93", 0.5, 1)},
-    labels=[("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet"), ("lid_pe_barrel", "Earth splice ring"), ("panel_pushbutton", "Wake button"), ("ant_bulkhead", "Antenna jack"), ("lid", "Lid")])
-pic("25b_lid_corner", "Front corner of the lid from inside: inlet, outlet lugs and earth splice", LID + LIDW + ["w_a2_l", "w_a2_n", "w_a2_fg"], view=(-0.75, -0.5, -0.9), focal=(152, 28, 322), dist=200, sub="Seen from below and behind.",
+    labels=[("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet"), ("lid_pe_nut", "Earth stud"), ("panel_pushbutton", "Wake button"), ("ant_bulkhead", "Antenna jack"), ("lid", "Lid")])
+pic("25b_lid_corner", "Front corner of the lid from inside: inlet, outlet lugs and earth stud", LID + LIDW + ["w_a2_l", "w_a2_n", "w_a2_fg"], view=(-0.75, -0.5, -0.9), focal=(152, 28, 322), dist=200, sub="Seen from below and behind.",
     col={"panel_inlet_iec_c14": ("#4A4A50", 0.3, 1), "panel_outlet_nema515": ("#4A4A50", 0.3, 1)},
     labels=[("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet"), ("panel_outlet_hs_l", "L lug under heat-shrink"), ("panel_outlet_hs_n", "N lug under heat-shrink"), ("w_a2_fg", "G lug lead"), ("lid_pe_nut", "Splice nut"), ("lid_pe_barrel", "Splice sleeve")])
 def mk26(M):
@@ -463,7 +477,7 @@ def run(name, M0):
     if E: S["edge_all"] = pv.merge(E)
     dset = set(done); v = np.array(P["view"], float); cam = np.array(P["focal"], float) + v * P["dist"]
     for n in list(S):                                                  # a label needs 8 % of its mesh in view: give it only the faces that look at the camera
-        if any(n.startswith(k) for k, _ in P["labels"]) and not n.startswith(("plate_f", "plate_r", "body_half", "lid", "deck")):
+        if any(n.startswith(k) for k, _ in P["labels"]):
             m = S[n].triangulate(); q = m.compute_normals(cell_normals=True, point_normals=False, consistent_normals=False, auto_orient_normals=False)
             f = np.einsum("ij,ij->i", q.cell_data["Normals"], cam - q.cell_centers().points) > 0
             if f.any() and not f.all():
@@ -478,7 +492,7 @@ def run(name, M0):
     R.mat = mat; R.LABELS = P["labels"]; f = f"bp_{name}.png"
     R.shot(f, P["title"], S, view=P["view"], focal=P["focal"], dist=P["dist"], zoom=P["zoom"], size=P["size"], labels=bool(P["labels"]), sub=P["sub"])
     im = Image.open(os.path.join(R.IMG, f)).convert("RGB"); im = im.resize((1600, round(1600 * im.size[1] / im.size[0])), Image.LANCZOS)
-    g = os.path.join(FIG, name + ".png"); im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(g, optimize=True)
+    g = os.path.join(FIG, "cad_" + name + ".png"); im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(g, optimize=True)
     print(f"== {name}: {im.size}, {os.path.getsize(g) // 1000} kB", flush=True)
 R_MAT = R.mat
 

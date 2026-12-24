@@ -366,14 +366,17 @@ def conn_holes(c):
         return [(x, y + s * 20.0) for s in (-1, 1)]
     return [(x + s * (sx / 2 + CONN_HOLE), y) for s in (-1, 1)]
 
-LID_BOND = (167.5, 60.0)                                                # PEM FH-M4-12 flush stud in the lid (SCS hardware, pressed before coat): the PE splice point (MB-47, 19 Dec; was an FH-M3-10 bond stud).
-# 1.6 lid >= PEM FH-M4 min sheet 1.0 (Bulletin FH p. FH-5); C/L to the lid front edge 7.49 >= K .283 in (7.19, SCS) and PEM 7.2; ~8.65 to the facet bend line;
-# 7.75 to the outlet cut-out (x 159.75 + 0.15 cut allowance).
+LID_BOND = (123.0, 39.0)                                                # PEM FH-M4-12 flush stud in the lid (SCS hardware, pressed before coat): the lid's earth stud
+# (part suffix, lead, sleeve direction [deg from +x toward +y]) from the lid down. The inlet, outlet, charger and chassis earth leads, one Panduit PN18-8R-C
+# each (24 Dec: every lead arrives finished). The chassis lead is nearest the nut. 24 Dec search, 5 deg steps, over every place at least 8 from a cut-out with
+# room for four sleeves: here they stand 52 to 117 deg apart, 1.0 or more clear of everything, and all four leads can be dressed at R 10.5. The old place
+# (167.5, 60) has room for one sleeve only (outlet at x <= 159.8, front plate at 175.5). 12.1 to the outlet cut-out, 20 to the inlet's (K = N 7.19).
+LID_RINGS = (("out", "w_a3_pe_out", 238.0), ("in", "w_a3_pe_in", 69.0), ("chg", "w_a1_pe", 291.0), ("ch", "w_a3_pe_ch", 121.0))
 # Qualtek 738W-X2/35 solder lugs (brass t 0.6, tin-plated; drawing 738W-X2/35 p. 1), modelled below the body: name -> (x, y, thickness axis, lug top z offset
 # from the body bottom = 0, length). name -> (x, y, thin axis, length below the body). Rear view: L / N lugs 10.0 apart (front-view dim), 5.4 off the
 # centre (scaled ⚠️), broad faces normal to the L-N line; G lug on the centre line 7.4 off the centre on the other side (scaled ⚠️), broad face across.
 # Lengths below the body 8.5 (L/N) and 7.6 (G) scaled from the 24.0 body ⚠️. Turned so L / N face +y, where C16 arrives from CN500 (y 54-75), and G faces
-# -y, toward the PE splice ring's mouth (y 35). Which lug is L and which N is not dimensioned ⚠️ (BK = L, W = N by marking).
+# -y. Which lug is L and which N is not dimensioned ⚠️ (BK = L, W = N by marking).
 OUTLET_LUG_W, OUTLET_LUG_T = 4.8, 0.6
 OUTLET_LUGS = {"l": (142.5, 55.4, "x", 8.5), "n": (152.5, 55.4, "x", 8.5), "g": (147.5, 42.6, "y", 7.6)}
 
@@ -406,11 +409,10 @@ RING_T, TW_T, BNUT_H, BNUT_AF = 0.8, 1.3, 2.2, 7.0                       # ring 
 # Thread past at the worst case 2.38 mm (stud_past). History: DIN 985 nyloc until review-pebond3 M3; ISO 4032 + DIN 6797 J until review-pebond4 M1;
 # DIN 980V all-metal lock nut (McMaster 93795A205, 4.2) until review-pebond5 M1 (DIN 6796 under it leaves 0.38 mm: fails).
 FRONT_LOCK = ("spring", "DIN 6796 M4 conical spring washer (McMaster 91477A141) under an ISO 4035 M4 thin nut (McMaster 90695A035)", "DIN 6796 M4")
-# Lid PE stud stack (review-pebond5 MAJOR 1 / MINOR 5, 6): ring on the coated lid, DIN 6796 M3 (S15) concave to the ring, DIN 985 M3 nyloc (D12, h 4.0).
-# MB-47 (19 Dec): the lid stud is the PE splice point, PEM FH-M4-12 (as the front stud): TE 35605 splice ring (4 x 18 AWG), DIN 6796 M4 concave to the
-# ring, ISO 4035 M4 thin nut (the front stud's lock), 1.6 N·m on the bench. Was FH-M3-10 + DIN 6796 M3 + DIN 985 M3 nyloc.
+# 24 Dec: the lid's earth stud, PEM FH-M4-12 (as the front stud): four Panduit PN18-8R-C rings (LID_RINGS, one 18 AWG lead each), DIN 6796 M4 concave
+# to the rings, ISO 4035 M4 thin nut (the front stud's lock), 1.6 N·m. From 19 Dec (MB-47) one TE 35605 ring took all four leads.
 LID_LOCK = ("spring", "DIN 6796 M4 conical spring washer (McMaster 91477A141) under an ISO 4035 M4 thin nut (McMaster 90695A035)", "DIN 6796 M4")
-LID_RING_TMAX, LID_NUT_H, LID_STUD_L = 1.07, 2.2, 12.0      # TE 35605 tongue 1.02 ± 0.05 (TE C-35605 rev F); ISO 4035 M4 m max 2.2; PEM FH-M4-12 L 12
+LID_RING_T, LID_RING_TMAX, LID_NUT_H, LID_STUD_L = 0.8, 0.85, 2.2, 12.0      # one PN18-8R-C tongue, nominal and max (as RING_TMAX); ISO 4035 M4 m max 2.2; PEM FH-M4-12 L 12
 BOND_COAT = {"F": True, "lid": True}   # stacks whose clamp path includes powder coat (ring on a coated face; flush studs). Every bond stack clamps copper tongues.
 BNUT_H_BUY = 2.2                  # McMaster 90695A035 height 2.2 (= ISO 4035 m max)
 PEM_L_TOL = 0.4                   # PEM FH-M4-12 product page: L ± 0.4 mm (review-pebond4 MINOR 3: stud_past used the nominal 12.0)
@@ -419,7 +421,7 @@ SCS_STUD_RAISE = 0.015 * IN       # 0.38: SCS hardware guidelines "flush standof
 COAT_MAX = 0.13                   # powder coat on the inner face under the first ring (enclosure.md: 0.05-0.13)
 SHEET_TOL = 0.11                  # ASTM B209 .125 5052 thickness tolerance ⚠️ (from memory, review-pebond3)
 THREAD_PAST_MIN = 1.4             # in-house: 2 pitches of M4 past the nut at the worst case
-RING_TMAX = {"pe_ring_F1": 0.85, "pe_ring_F2": 0.85}   # F1 (MB-47: the chassis lead only, was the TE 35605 splice) and F2 Panduit PN18-8R-C .03 in (0.8) stamping (Panduit drawing A41543 rev 15A) + 0.05 ⚠️ tolerance not on the drawing
+RING_TMAX = {"pe_ring_F1": 0.85, "pe_ring_F2": 0.85}   # F1 (the chassis lead) and F2 Panduit PN18-8R-C .03 in (0.8) stamping (Panduit drawing A41543 rev 15A) + 0.05 ⚠️ tolerance not on the drawing
 def stud_past(L, t_, rings_max, washer, nut_h):
     """thread past the nut on a flush stud at the worst case; pass L already reduced by PEM_L_TOL. Positive controls (fasteners17 stud_thread), at
     L 11.6: the review-pebond3 stack (DIN 985 5.0 + washer 0.5, F1 1.07 + F2 0.86) gives 0.37 -> FAIL; DIN 6796 M4 (1.3) under an ISO 4032 (3.2) 1.37 -> FAIL;
@@ -430,9 +432,8 @@ TW3_T, TW3_R, BH3_K, BH3_R = 0.9, 3.5, 1.65, 2.85                        # DIN 6
 # ISO 7380 M3 button head (dk 5.7, k 1.65). With the washer flattened (0.6) the tip goes 0.3 deeper: engagement only grows; tip still >= 0.2 inside.
 BOND_LOCK = "spring"            # every S-M3-0 bond screw: DIN 6796 M3 under the head (holds clamp through ring creep)
 BS3_L = {1: 4.0, 2: 5.0}                                                 # ISO 7380 M3 length by ring count: 1 ring M3 x 4, 2 rings M3 x 5 (one pair of bond screws)
-# Ring tongue thickness by ring, where it differs from RING_T (review-pebond2 MINOR 5): the PE splice ring crimps 4 x 18 AWG (3.3 mm2) and is a
-# 12-10 AWG #8 (M4) ring, TE 35605 (pcb rev S): tongue 1.02 ± 0.05 (TE C-35605 rev F; max 1.07). Worst case past the nut: stud_past().
-RING_TS = {"pe_ring_F1": 0.80, "pe_ring_F2": 0.80}            # MB-47: F1 is a Panduit PN18-8R-C (as F2); the TE 35605 splice ring moved to the lid stud
+# Ring tongue thickness by ring, where it differs from RING_T. Worst case past the nut: stud_past().
+RING_TS = {"pe_ring_F1": 0.80, "pe_ring_F2": 0.80}            # both Panduit PN18-8R-C
 def ring_t(name):
     return RING_TS.get(name, RING_T)
 def ring_stack(key):
@@ -565,15 +566,15 @@ def lid_connectors():
     return out
 
 def pem_lid_panel():
-    """Lid PE splice stud: PEM FH-M4-12 flush stud (SCS hardware), head flush in the lid top, 12 mm long from the outside face (MB-47; was FH-M3-10)."""
+    """Lid earth stud: PEM FH-M4-12 flush stud (SCS hardware), head flush in the lid top, 12 mm long from the outside face (MB-47; was FH-M3-10)."""
     x, y = LID_BOND
     return cyl_z(x, y, H - LID_STUD_L, H, 2.0)
 
 def panel_screws():
-    """Lid PE splice stack on the FH-M4-12 stud, inside, below the TE 35605 splice ring (harness17 lid_pe_ring): DIN 6796 M4 conical spring washer (free
+    """Lid earth stack on the FH-M4-12 stud, inside, below its four PN18-8R-C rings (harness17 lid_rings): DIN 6796 M4 conical spring washer (free
     height 1.3, OD 9.0), ISO 4035 M4 thin nut (7 AF, 2.2), 1.6 N·m (MB-47; was ring + DIN 6796 M3 + DIN 985 M3 nyloc on an FH-M3-10)."""
     x, y = LID_BOND
-    a = LID_IN - 1.02                                                    # under the TE 35605 tongue (1.02 nominal)
+    a = LID_IN - LID_RING_T * len(LID_RINGS)                              # under the four tongues
     lid_stack = (cyl_z(x, y, a - TW_T, a, 4.5) + Pos(x, y, a - TW_T - LID_NUT_H) * extrude(RegularPolygon(BNUT_AF / math.sqrt(3), 6), LID_NUT_H)) - cyl_z(x, y, a - 8, a + 1, 2.05)
     st = None
     for (xx, yy) in conn_holes(CONNS["inlet_iec_c14"]):                  # rear-mount inlet: ISO 7380 M3 x 10 button from outside, spring washer + nut under the flange (Schurter hardware), 0.4 N·m
@@ -1338,7 +1339,7 @@ def build(harness=True):
     for k in ("l", "n"):
         lx, ly, _, ln = OUTLET_LUGS[k]
         p[f"panel_outlet_hs_{k}"] = cyl_z(lx + (1.75 if k == "l" else -1.75) / 2, ly, zb - ln - 9.5, zb - 0.5, 3.3) - box(lx - 0.35, lx + 0.35, ly - 2.5, ly + 2.5, zb - ln - 0.1, zb)   # lead on the lug's inner face
-    p["lid_pe_nut"], p["screws_panel"] = panel_screws()                  # lid PE splice stack (MB-47) / inlet flange screws
+    p["lid_pe_nut"], p["screws_panel"] = panel_screws()                  # lid earth stack / inlet flange screws
     p.update(bay17.build())
     for n, (side, af, dp) in SOCKETS.items():
         if n in p:

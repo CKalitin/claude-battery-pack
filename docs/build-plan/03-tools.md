@@ -88,6 +88,7 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | ☐ | 5-minute epoxy, 25 ml | three bolt heads in the bay plate, one resistor on the control board <!-- src: README step 5; other-shops.md "Not needed" --> | 7, 9 | Princess Auto |
 | ☐ | Paint marker | a stripe across every tightened nut | 9 to 13 | not confirmed |
 | ☐ | Labels, small zip bags, felt pen | section 4 | 4 | at home |
+| ☐ | **The pack's own labels:** [labels.pdf](labels.pdf), printed at 100 %, cut out, clear tape | "40 A MAX" at the DC outlet before the first close; the others at the end | 12, 13 | print at home |
 | ☐ | Dry cardboard, larger than 330 × 190 mm | cover over the open pack | 10 to 12 | from the parcels |
 | ☐ | Two lifting straps | lowering the module, about 22 kg <!-- src: README step 1 --> | 11 | not confirmed; a second person does it too |
 
@@ -115,7 +116,7 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | Grounded mat and wrist strap | | small transistors in 7 | any | not known yet: ____ |
 | Oscilloscope, ×10 probe | 1 MHz, 100 V at the probe | one session in 7 | borrow | not known yet: ____ |
 | USB-C **data** cable | data, not only charging; **slim plug**; long enough to reach from the server's own USB port to the bench | loading the program in 7 | measure the distance first: ____ m | not known yet: ____ |
-| Thermometer with two wire probes | insulated tips, 100 °C | 12, 13 | no model chosen ⚠️ | not known yet: ____ |
+| Thermometer with four wire probes | insulated tips, 150 °C. Two probes do for everything but 13.11 | 12, 13 | no model chosen ⚠️ | not known yet: ____ |
 | Resistive load | about 400 W at 120 V, plain element or bulbs, no motor, no electronics | load test in 13 | no model chosen ⚠️ | not known yet: ____ |
 | Phillips bits PH1, PH2 | 1/4 in hex shank, 50 mm | 9, 11 | CAD 9.98 and 6.48 | not known yet: ____ |
 | Paint marker | oil-based | 9 to 13 | CAD 6.48 | not known yet: ____ |
