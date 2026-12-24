@@ -10,7 +10,7 @@ ops lifted the CPU hold (24 Dec, 03:55 UTC): one job at a time through `heavy-ru
 2. Full run queued through `heavy-run --alone` (`ROUTE_ONLY=<wires whose ends moved> bash cad/full_run.sh`, log `~/renders/full_run.log`); fix everything `run_summary.py` lists.
 3. New antenna renders on MB-53; never add `out/`.
 4. To harness (owns cables, PCB-30): lengths with datums for C06, C09, C13 x2, C14 x2, C16; whether C02 changes; whether C10-C12 may be cut.
-5. New SCS cart (lid and plate_rear re-quoted), fresh independent review, lift the holds.
+5. The 5 busbar DXFs pushed in 440a7bb1 still have the OLD taps (exported before the move); the full run re-exports them. Commit, tell pcb (it checks them against the flex). New SCS cart (lid, plate_rear re-quoted), fresh independent review **including the taps** (pcb: calculated by one agent only), lift the holds.
 6. Later: one-evening build plan (decisions.md, 24 Dec).
 
 **MB-28 (DigiKey): cart ready, in review.** 24 lines, CAD 298.83; Chris checks out. Lines: `docs/hardware-bom.md`, `lanes/pcb/sourcing/hand-fit-digikey.md`.
