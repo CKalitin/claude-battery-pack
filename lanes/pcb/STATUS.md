@@ -1,11 +1,11 @@
 # pcb status
 
-Current task: BMS bring-up order: reviewer re-checking the fixes (ddef4c1a); BQ host watchdog proposed to firmware
+Current task: none; BMS bring-up order is final for the build plan (step numbers fixed)
 Blockers: NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
-Next step: fix what the re-check finds together with `bms/design/bringup-pending.md`, tell main-battery it is final; then LED and flex shipping (PCB-22)
+Next step: LED and flex shipping, est. 28 Dec (PCB-22); BQ host watchdog rows if Chris says yes (FW-9)
 
-Last result: rev C does not open the contactor by itself if the ESP32 hangs with its pins high; the proposed fix is a BQ setting, one bench check needed (`bms/design/parts/gv14-driver.md` section 7a)
-Idle-ok: waiting on the bring-up re-check, firmware's answer and vendors (PCB-22)
+Last result: bring-up order reviewed three times; steps 11 to 18, 21a to 23 wait for firmware builds, step 9 for FW-9
+Idle-ok: waiting on vendors (PCB-22), Chris (FW-9) and firmware builds
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).

@@ -103,3 +103,14 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 6. Insulation monitor: read the ADC in the pack build, store `imd_r0`, raise the alarm (bring-up step 25, blocked until then). pcb's nominal ratio 0.3125, band 0.02.
 
 7. Open-fuse gate with a partly discharged bus: if LOAD+ sits just under B+ − 2 V, one pulse lifts it over that line and gives a false E_PRE_OPEN (12.8 V: from about 7.4 V up at 0.5 mF, from about 10.6 V up at 4.7 mF). It fails safe, but would latch a fault on a normal re-close soon after opening. Reproduce in the simulator with the safety hunt's findings, then judge the rise per pulse instead of the level, if that is safe.
+8. From pcb's bring-up review (message 1702, 2026-12-24):
+   - Item 3 (clear ALERT after the simulator check) comes first: it blocks bring-up steps 11, 11b and 13 to 18. A lower B+ doesn't avoid it (at 11.3 V cells 2 to 4 still reach about 3.69 V).
+   - The hang test build (item 4) must end on command in a panic, in `esp_restart` and in a watchdog core reset; the scope check covers GV14_EN, PRE_EN1 and CHG_RLY_EN.
+   - With item 5, also print "gate skipped" when LOAD+ is above B+ − 2 V with the bleed on.
+   - Bench check 16 (open fuse): boot with F202 in, pull it after the self-test, wait 2 s, ask for a close, expect E_PRE_OPEN. Booted with F202 out, P3 fails first and the gate is never reached.
+   - Add steps 21a, 21b, 22a and 25 to this file.
+   - Only if Chris says yes on FW-9: a console command that writes 0x9263 = 0x02 and 0x92B2 = 2 (two bytes) in RAM for bench check 23. At start-up wait up to 3 s (pcb's suggestion; the manual gives no time) until HWDF is gone from Safety Status C, then clear bit 15 of Alarm Status (0x62), then check ALERT.
+9. From main-battery's one-night build plan (message 1713, 2026-12-24). New limits: build only after Chris's yes, which main-battery asks for:
+   - First-use limit: opens above 40 A after 2 s (proposed), shunt reading, on by default and when the stored setting is missing or unreadable, cleared only by a two-step command on the page with the outputs off.
+   - Charge timer: stops the charger after 8 h of charging. Open: the exact wording of EVE rev E 4.3.2, and what allows the next charge.
+   - Not promised: per-pair resistance as proof of a tight joint. 0.1 mΩ on one cell's joint raises its pair by only about 0.02 mΩ, about 1 mV at 40 A.
