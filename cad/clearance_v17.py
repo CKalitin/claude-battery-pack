@@ -75,13 +75,22 @@ def surf_dist(m, other):
 
 def mind(p, bbs, A, B, cutoff):
     """sorted list of (distance, a, b) for pairs closer than cutoff by bounding box."""
-    rows = []
-    for a, b in itertools.product(A, B):
+    from par17 import pmap
+    for k in {*A, *B}: sb_(p, k)
+    def one(ab):
+        a, b = ab; n0 = len(WARN); row = _mind1(p, bbs, a, b, cutoff); return row, WARN[n0:]
+    near = [(a, b) for a, b in itertools.product(A, B) if bbd(bbs[a], bbs[b]) <= cutoff]
+    n0 = len(WARN); got = pmap(one, near); del WARN[n0:]
+    for _, w in got: WARN.extend(w)
+    return sorted(x for x, _ in got if x)
+
+def _mind1(p, bbs, a, b, cutoff):
+    if 1:
         ba, bb = bbs[a], bbs[b]
         dx = max(bb.min.X - ba.max.X, ba.min.X - bb.max.X, 0); dy = max(bb.min.Y - ba.max.Y, ba.min.Y - bb.max.Y, 0)
         dz = max(bb.min.Z - ba.max.Z, ba.min.Z - bb.max.Z, 0)
         if (dx * dx + dy * dy + dz * dz) ** 0.5 > cutoff:
-            continue
+            return None
         pairs = sorted(((bbd(x, y), i, j) for i, x in enumerate(sb_(p, a)) for j, y in enumerate(sb_(p, b))), key=lambda q: q[0])
         d, SA, SB = float("inf"), p[a].solids(), p[b].solids()
         for lb, i, j in pairs:                                   # nearest boxes first; stop when the box gap already exceeds the best distance
@@ -94,8 +103,8 @@ def mind(p, bbs, A, B, cutoff):
                 WARN.append(f"{a} vs {b}: OCC distance {d:.2f} but meshes {md:.2f} mm apart; mesh value used, check that solid"); print("WARNING", WARN[-1])
                 d = md
         if d < float("inf"):
-            rows.append((d, a, b))
-    return sorted(rows)
+            return (d, a, b)
+    return None
 
 WARN = []      # solids whose two distance methods disagree: the run fails until the solid is repaired (review, 24 Dec)
 def main(parts=None):
