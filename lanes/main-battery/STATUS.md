@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: full check of the finished model: round 1 found 10 small overlaps, all fixed; its assembly part is still running; round 2 follows
+Current task: full check round 2 on the finished model, started 03:19 Vancouver
 Blockers: none for Chris tonight. Do NOT pay any cart yet (MB-28, MB-30, MB-31, MB-32 are on hold until the clean check)
-Next step: round 2 until clean; then post the orders (drafts done), then the Blender set
+Next step: read round 2 (scratchpad/full_run_r2.log, ~/renders/full_run.log.summary); fix and repeat until clean; then release harness's sheets, post the orders (drafts done), then the Blender set
 
-Last result: 02:55 Vancouver: SendCutSend cart read back (43 lines, USD 3,706.28; 22 to keep, 1,875.74); DigiKey cart 58 lines, CAD 967.16; wiring review applied; maker rules and feature register PASS
+Last result: 03:19 Vancouver: clearances pass (+ to − 10.8, copper to chassis 7.6, mains 6.4 mm); the rear chassis ring stood in the fan's way at step 9, turned; all 33 cables drawn with checked lofts; no part in a cart changes
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
