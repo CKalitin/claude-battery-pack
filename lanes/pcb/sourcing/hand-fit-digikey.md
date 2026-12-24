@@ -33,6 +33,6 @@ The flex was ordered bare (NX-board14), so Chris solders its five thermistors (`
 | BMS F202 spare fuses, 2 A | [Schurter 0001.2507](https://www.digikey.ca/en/products/detail/schurter-inc/0001-2507/639706) | 486-1768-ND | 2 more (3 in all) | 1.57 | 3.14 |
 | **Total to add** | | | | | **10.87** |
 
-- Without the thermistors the BMS reads open sensors and blocks charge and discharge (`../bms/design/bringup.md` step 8).
+- Without the thermistors the BMS sees open sensors and pulls DCHG low, which stops charging (`../bms/design/bringup.md` step 8).
 - **No stencil, solder paste or programmer needed:** the fabs do the fine-pitch parts, and the ESP32 is flashed over a USB-C data cable.
 - **Bench parts for bring-up, in no cart** (Chris may have them): resistors 4 x 1 k and 5 x 10 k (cell simulator and sensor inputs), 12 ohm 20 W and 91 ohm 3 W (test loads), RTV for staking R_BLEED, flux, flush cutters.
