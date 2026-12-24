@@ -102,3 +102,4 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 5. LOAD+ after each gate pulse: neither the serial log nor `/status` shows it. Collect the up to 8 values in the core tick and print them after the gate has ended.
 6. Insulation monitor: read the ADC in the pack build, store `imd_r0`, raise the alarm (bring-up step 25, blocked until then). pcb's nominal ratio 0.3125, band 0.02.
 
+7. Open-fuse gate with a partly discharged bus: if LOAD+ sits just under B+ − 2 V, one pulse lifts it over that line and gives a false E_PRE_OPEN (12.8 V: from about 7.4 V up at 0.5 mF, from about 10.6 V up at 4.7 mF). It fails safe, but would latch a fault on a normal re-close soon after opening. Reproduce in the simulator with the safety hunt's findings, then judge the rise per pulse instead of the level, if that is safe.
