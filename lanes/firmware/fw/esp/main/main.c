@@ -235,6 +235,7 @@ int bms_request_selftest(const char **why) {                                /* a
 }
 
 static void log_fault(st_code_t c, const int32_t v[4]) {
+    hal_wdt_feed();                                                             /* up to 3 in one pass, each up to 500 ms if NVS erases; the watchdog has 1 s. Every output is already off */
     xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v);
     xSemaphoreGive(s_mx); pc_last_fault(&s_last, c);
 }
@@ -335,13 +336,15 @@ void app_main(void) {
 #else
         const st_cmd_t k = {.bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)};
 #endif
-        const st_code_t mon = st_monitor(&h, &r, k), c = pc_last_st(&s_last, &r, mon);   /* logged: each code once until a clear */
-        if (c != E_NONE) {
+        const st_code_t mon = st_monitor(&h, &r, k);
+        for (st_code_t c; (c = pc_last_st(&s_last, &r, mon)) != E_NONE;) {      /* each code once until a clear: the latch, then the monitor's own. log_fault marks it, so at most two rounds */
             int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc);
             int32_t v[4] = {ma, oc, r.shunt_misses, 0};                        /* raw shunt mA in the log (before calibration), so a bad cal can be seen afterwards */
             if (c == E_BQ) { if (al_ok) { v[0] = al; v[1] = ss[0]; v[2] = ss[1]; v[3] = ss[2]; } else { v[0] = -1; v[1] = v[2] = v[3] = -1; } }   /* -1 = alarm read failed */
             log_fault(c, v); printf("fault %s\n", st_code_name(c));
         }
+        static uint8_t ss_was[3];                                              /* another BQ fault while E_BQ stands: console only */
+        if (pc_last_bq(ss_was, ss, dsg_fault, al_ok)) printf("BQ safety status %02x %02x %02x\n", ss[0], ss[1], ss[2]);
         if (mon == E_BQ && al_ok && (s_last.seen & PC_LAST_BIT(E_BQ))) hal_bq_alarm_clear(al);   /* BQ latch cleared after the log, every pass while E_BQ stands; firmware latch E_BQ stays until re-qualified */
 #if CONFIG_BMS_CORE_BENCH
         const st_code_t cc = pc_last_core(&s_last, &r, s_core.state == PC_FAULT, s_core.fault);
@@ -369,7 +372,11 @@ void app_main(void) {
 #endif
             ) {                                                                /* spec 6: show the last fault for 5 s. ⚠️ LED code set still open (spec 7): console and /status only */
             static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int n = s_lg.ready ? st_log_list(&s_lg, e) : 0; xSemaphoreGive(s_mx);
-            s_mine.shown = st_btn_fault(&r, n ? &e[n - 1] : NULL); show_until = (now_ms() + BTN_SHOW_MS) | 1; printf("button: last fault %s\n", st_code_name(s_mine.shown));
+            s_mine.shown = st_btn_fault(&r, n ? &e[n - 1] : NULL);
+#if CONFIG_BMS_CORE_BENCH
+            s_mine.shown = pc_last_show(&r, s_core.state == PC_FAULT, s_core.fault);   /* here only in a fault; the same as the front display */
+#endif
+            show_until = (now_ms() + BTN_SHOW_MS) | 1; printf("button: last fault %s\n", st_code_name(s_mine.shown));
         }
 #if CONFIG_BMS_CORE_BENCH
         if (req && core_active()) { printf("/selftest refused: contactor in use (%s)\n", pc_state_name(s_core.state)); req = false; }
@@ -412,7 +419,7 @@ void app_main(void) {
             static bool rail = true; static uint32_t woke; static int prev_fault = -1, prev_state = -1, soc10 = -1;
             int fc = r.latched ? (int)r.fault : 0, stn = 0;
 #if CONFIG_BMS_CORE_BENCH
-            if (!fc && s_core.state == PC_FAULT) fc = (int)s_core.fault;
+            fc = (int)pc_last_show(&r, s_core.state == PC_FAULT, s_core.fault);
             stn = (int)s_core.state; soc10 = pc_soc_pct10(&s_soc);
 #endif
             if (ev != BTN_NONE || fc != prev_fault || stn != prev_state || prev_fault < 0) woke = now_ms();

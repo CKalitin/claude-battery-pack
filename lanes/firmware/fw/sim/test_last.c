@@ -28,7 +28,7 @@ static void trip(st_code_t c) { core_closed = false; core_f = true; core_c = c; 
 static void boot(void) { memset(&R, 0, sizeof R); core_f = core_closed = false; power(); }
 static void logs(st_code_t mon) {
     if (mon != E_NONE) latch(mon);
-    st_code_t c = pc_last_st(&N, &R, mon); if (c != E_NONE) fault(c);
+    st_code_t c; for (int i = 0; i < 5 && (c = pc_last_st(&N, &R, mon)) != E_NONE; i++) fault(c);
     c = pc_last_core(&N, &R, core_f, core_c); if (c != E_NONE) fault(c);
 }
 static void pass(st_code_t mon) { for (int i = 0; i < 100; i++) tick1(); logs(mon); }
@@ -61,6 +61,17 @@ static void order(void) {
     press(E_NONE); CHECK("5: the clear logs nothing", writes == 3); for (int i = 0; i < 5; i++) pass(E_GV14); CHECK("5: still standing after the clear: logged again, once (and the note)", entries() == 4 && newest(0) == E_GV14);
     trip(E_OC); pass(E_GV14); CHECK("5: the core's fault too: logged again after the clear", entries() == 5 && newest(0) == E_OC);
     press(E_LED); CHECK("5: the self-test after a clear fails: logged", newest(0) == E_LED); press(E_LED); CHECK("5: and again after the next clear", newest(0) == E_LED && newest(1) == E_LED);
+    /* 6. what the front display and a short press show: a clear must not cover a fuse fault nobody saw */
+    for (int k = 0; k < 2; k++) { const st_code_t f = k ? E_CLOSE : E_DROP; wipe(); boot(); trip(f); pass(E_NONE); latch(E_SPI); pass(E_NONE); CHECK("6: the core's fuse fault goes before a later latch", pc_last_show(&R, core_f, core_c) == f);
+        press(E_NONE); CHECK("6: the clear covers both", pc_last_show(&R, core_f, core_c) == E_NONE && N.code == E_NONE); trip(f); latch(E_X2); CHECK("6: but not before E_X2", pc_last_show(&R, core_f, core_c) == E_X2); }
+    wipe(); boot(); core_closed = true; pass(E_NONE); pass(E_BQ); pass(E_NONE); CHECK("6: otherwise the latch, not the core's E_BOOT", core_c == E_BOOT && pc_last_show(&R, core_f, core_c) == E_BQ);
+    boot(); core_c = E_DROP; CHECK("6: no fault standing: nothing", pc_last_show(&R, false, core_c) == E_NONE); trip(E_OC); CHECK("6: the core's alone", pc_last_show(&R, core_f, core_c) == E_OC);
+    /* 7. st_link's latch and a brief monitor fault in one pass */
+    wipe(); boot(); core_closed = true; pass(E_NONE); latch(E_SPI); writes = 0; pass(E_OC); pass(E_NONE); CHECK("7: both logged, the latch first", entries() == 2 && writes == 2 && newest(1) == E_SPI && newest(0) == E_OC);
+    /* 8. another BQ fault while E_BQ stands: printed, not logged */
+    { uint8_t was[3] = {0}; const uint8_t a[3] = {0x08, 0, 0}, b[3] = {0x08, 0, 1}; wipe(); boot(); pass(E_BQ); writes = 0;
+      CHECK("8: the first is printed once", pc_last_bq(was, a, true, true) && !pc_last_bq(was, a, true, true)); CHECK("8: unreadable: not printed, not forgotten", !pc_last_bq(was, b, true, false) && !pc_last_bq(was, a, true, true));
+      pass(E_BQ); CHECK("8: a second one is printed, no flash write", pc_last_bq(was, b, true, true) && !pc_last_bq(was, b, true, true) && !writes); CHECK("8: gone and back: printed again", !pc_last_bq(was, b, false, true) && pc_last_bq(was, b, true, true)); }
     /* everything at random against a plain list of what is outstanding; RAM and log must agree */
     static const st_code_t K[] = {E_DROP, E_CLOSE, E_BQ, E_OC, E_SPI, E_GV14}; uint32_t x = 1; int bad = 0;
     for (int run = 0; run < 3000; run++) {

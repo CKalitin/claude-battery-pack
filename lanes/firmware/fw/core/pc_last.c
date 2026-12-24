@@ -16,6 +16,15 @@ st_code_t pc_last_st(const pc_last_t *n, const st_report_t *r, st_code_t mon) {
     return c != E_NONE ? c : fresh(n, mon);
 }
 st_code_t pc_last_core(const pc_last_t *n, const st_report_t *r, bool fault, st_code_t c) { return !fault || (c == E_BOOT && r->latched) ? E_NONE : fresh(n, c); }
+st_code_t pc_last_show(const st_report_t *r, bool fault, st_code_t c) {
+    if (fault && pc_last_fuse(c) && !(r->latched && r->fault == E_X2)) return c;
+    return r->latched ? r->fault : fault ? c : E_NONE;
+}
+bool pc_last_bq(uint8_t was[3], const uint8_t ss[3], bool dsg, bool ok) {
+    if (!dsg) { memset(was, 0, 3); return false; }
+    if (!ok || !memcmp(was, ss, 3)) return false;
+    memcpy(was, ss, 3); return true;
+}
 void pc_last_fault(pc_last_t *n, st_code_t c) {
     n->seen |= PC_LAST_BIT(c); n->done &= ~PC_LAST_BIT(c);                   /* what is waiting to be written must not cover the new one */
     n->closed = false;                                                       /* the core may stay CLOSED for some ticks: the 60 s start again */
