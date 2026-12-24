@@ -1,0 +1,19 @@
+# Changes waiting for the next sheet revision (after rev AG)
+Hold all of these until main-battery's final wire table (expected 24 Dec, morning). No cut or crimp before that. Lengths marked ⚠️ are provisional.
+
+| Cable | Change | Source |
+|---|---|---|
+| C02 | LOAD+ length void (stud moved); add C02 to `VOID`. Unfused limit 178 mm: see the sum below | main-battery, 24 Dec |
+| C06, C09, C13, C14, C16 | New lengths; C13 and C14 get two wires per pole, a ring each | main-battery, 24 Dec |
+| C10, C12 | Charger end: bare strands, strip 12 to 13, not tinned, **no ferrule**, M4 clamp at 1.5 N.m, wire enters from above. Routes about 78 mm (C10) and 224 mm (C12) ⚠️ | charger drawing, main-battery 1370 |
+| C15 | L and N 350 (were 320), PE 460 (was 430) ⚠️. C13 end made first, on the bench, and stays in the charger from build step 2; lid end soldered at step 17. Cord leaves sideways toward +y; jacket shrink ends 3 mm or less outside the cord hole. Inlet from Newark, 80AK6874 | main-battery 1370 |
+| C15 | Insulation test at 500 V DC: 100 Mohm or more alone, 20 Mohm or more with the charger on it. Replaces "unplug C15 first" in `HOME_MAINS` once the open point below is settled | main-battery 1370 |
+| C16 | Delete "FG wire may be deleted": the earth wire stays | Chris's reading, 23 Dec |
+| C17 | Front-body lead 110 to 120 | main-battery's connector review |
+
+## C02 LOAD+ sum
+Unfused length = cut - 14.3 (housing end) - 15.0 (ring end) + 31 (board copper), and must be 178 or less. Cut is at least route + 32.6 (17.6 + 15.0), plus slack, and may come out 5 over. So the route may be at most 138.7 mm with no slack, or **128.7 mm with the project's 10 mm of slack**. main-battery's 147 mm would allow about 186 mm with no slack.
+
+## Open points, sent to main-battery
+- C15 alone can only be insulation-tested with the lid end unsoldered. Which test covers the solder joints, and does the charger pass 500 V to earth? `HOME_MAINS` says its surge parts conduct near 500 V.
+- The TE 35605 splice ring takes four earth wires in one crimp. With C15 already in the charger, that crimp and the inlet soldering happen at the pack.
