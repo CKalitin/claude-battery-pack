@@ -56,14 +56,17 @@ def wire_hits(parts, bbs):
         if d < -0.15: res.append((a, b, round(float(-d), 2)))
     others = [n for n in parts if n not in L and bbs[n].max.Z > 225]
     M = wire_meshes(parts, others)
-    for n, (q, r) in L.items():
+    from par17 import pmap                                  # wires are independent (24 Dec); the signed-distance functions are per part and stay in memory
+    def one(nqr):
+        n, (q, r) = nqr; res = []
         for m in others:
             q_ = q[max(1, int((r + 0.5) / 0.75) + 1): -max(1, int((r + 0.5) / 0.75) + 1)]       # flat ends: skip the last r of the centre line
             b = bbs[m]; k = ((q_ > np.array([b.min.X, b.min.Y, b.min.Z]) - r) & (q_ < np.array([b.max.X, b.max.Y, b.max.Z]) + r)).all(1)
             if k.any():
                 d = min(M[m].EvaluateFunction(*x) for x in q_[k]) - r
                 if d < -0.15: res.append((n, m, round(-d, 2)))
-    return res
+        return res
+    return res + [x for h_ in pmap(one, list(L.items())) for x in h_]
 
 _SOL = {}
 def _pair_volume(ab):

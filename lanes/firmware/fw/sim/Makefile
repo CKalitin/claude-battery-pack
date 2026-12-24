@@ -31,7 +31,7 @@ test_ledger: test_ledger.c ../core/pc_ledger.c ../core/pc_ledger.h
 test_idle: test_idle.c ../core/pc_idle.c ../core/pc_idle.h
 	$(CC) $(CFLAGS) -o $@ test_idle.c ../core/pc_idle.c
 WEBCTL = ../core/pc_ctl.c ../selftest/st_web.c ../core/pc_webctl.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../core/pc_temp.c
-test_webctl: test_webctl.c $(WEBCTL) ../core/pc_webctl.h ../core/pc_ctl.h ../core/pack_core.h ../selftest/st_button.h
-	$(CC) $(CFLAGS) -o $@ test_webctl.c $(WEBCTL) -lm
-test_ctl: test_ctl.c $(WEBCTL) ../core/pc_webctl.h ../core/pc_ctl.h ../core/pack_core.h ../selftest/st_button.h
-	$(CC) $(CFLAGS) -o $@ test_ctl.c $(WEBCTL) -lm
+test_webctl: test_webctl.c $(WEBCTL) ../selftest/st_button.c ../core/pc_webctl.h ../core/pc_ctl.h ../core/pack_core.h ../selftest/st_button.h
+	$(CC) $(CFLAGS) -o $@ test_webctl.c $(WEBCTL) ../selftest/st_button.c -lm
+test_ctl: test_ctl.c $(WEBCTL) ../selftest/st_ota.c ../selftest/st_ota.h ../core/pc_webctl.h ../core/pc_ctl.h ../core/pack_core.h ../selftest/st_button.h
+	$(CC) $(CFLAGS) -o $@ test_ctl.c $(WEBCTL) ../selftest/st_ota.c -lm

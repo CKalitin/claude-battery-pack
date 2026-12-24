@@ -31,6 +31,7 @@ CHASSIS = ("body_half", "lid", "plate_front", "plate_rear", "screws_front", "scr
 SHELL = ("side_pads", "body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "screws_lid", "pem_", "feet", "screws_hold")
 FRONT_ZONE = ("ledboard", "diffuser", "panel_standoffs", "panel_spacers", "screws_panelmount", "plug_led")
 FRONT_WIRES = ("w_h4_led", "w_a3_pe", "w_a1_pe", "tie_w_a3", "tie_w_a2")                     # end on front-zone parts / the front-plate PE screw
+WALL_GAP = {"w_a1_ac_in": 5.0, "w_a1_ac_rib": 5.0, "w_p2": 5.0}   # cables that lean into the free gap between the footprint (y 79) and the side wall: A1 has to pass the (115, 74) deck post on the wall side, P2 rounds node B; most mm past y 79 allowed. The box is no bigger for it
 SIDE_WALL = ()   # was the MB-45 B wall-mounted relay hardware; the relay lies on deck 2 since 19 Dec (MB-48)      # MB-45 B: relay ear on a nylon spacer on the +y wall: only the spacer, screw and nut sit past y 79 (wall hardware, like the PE nuts)
 REAR_WALL = ("flex_strip", "flex_ccs", "fan_8015", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b")                                              # rear-wall hardware behind x -156
 LID_TOP = ("ant_", "panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
@@ -50,23 +51,47 @@ def bbd(a, b):
     dx = max(b.min.X - a.max.X, a.min.X - b.max.X, 0); dy = max(b.min.Y - a.max.Y, a.min.Y - b.max.Y, 0); dz = max(b.min.Z - a.max.Z, a.min.Z - b.max.Z, 0)
     return (dx * dx + dy * dy + dz * dz) ** 0.5
 
+import numpy as np
 def mesh_gap(a, b):
     import os, trimesh
     f = lambda n: os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_tower17", "stl", n + ".stl")
     if not (os.path.exists(f(a)) and os.path.exists(f(b))):
         return None
     ma, mb = trimesh.load(f(a)), trimesh.load(f(b))
-    return float(min(trimesh.proximity.closest_point(mb, ma.sample(20000))[1].min(), trimesh.proximity.closest_point(ma, mb.sample(20000))[1].min()))
+    return min(surf_dist(mb, ma), surf_dist(ma, mb))
+
+def surf_dist(m, other):
+    """Smallest distance from `other` (its vertices and 20000 surface samples) to the surface of m, by VTK's cell locator. Until 24 Dec 2026 this was
+    trimesh closest_point, which ran out of memory on the charger inlet's big flat faces."""
+    import vtk
+    from vtk.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray
+    P = vtk.vtkPoints(); P.SetData(numpy_to_vtk(np.asarray(m.vertices, float), deep=True)); C = vtk.vtkCellArray()
+    F = np.hstack([np.full((len(m.faces), 1), 3), m.faces]).astype(np.int64); C.SetCells(len(m.faces), numpy_to_vtkIdTypeArray(F.ravel(), deep=True))
+    pd = vtk.vtkPolyData(); pd.SetPoints(P); pd.SetPolys(C); L = vtk.vtkStaticCellLocator(); L.SetDataSet(pd); L.BuildLocator()
+    q, cid, sid, d2, best = [0.0] * 3, vtk.reference(0), vtk.reference(0), vtk.reference(0.0), 1e18
+    for x in np.vstack([other.vertices, other.sample(20000)]):
+        L.FindClosestPoint(x, q, cid, sid, d2)
+        if d2.get() < best: best = d2.get()
+    return best ** 0.5
 
 def mind(p, bbs, A, B, cutoff):
     """sorted list of (distance, a, b) for pairs closer than cutoff by bounding box."""
-    rows = []
-    for a, b in itertools.product(A, B):
+    from par17 import pmap
+    for k in {*A, *B}: sb_(p, k)
+    def one(ab):
+        a, b = ab; n0 = len(WARN); row = _mind1(p, bbs, a, b, cutoff); return row, WARN[n0:]
+    near = [(a, b) for a, b in itertools.product(A, B) if bbd(bbs[a], bbs[b]) <= cutoff]
+    n0 = len(WARN); got = pmap(one, near); del WARN[n0:]
+    for _, w in got: WARN.extend(w)
+    return sorted(x for x, _ in got if x)
+
+def _mind1(p, bbs, a, b, cutoff):
+    if 1:
         ba, bb = bbs[a], bbs[b]
         dx = max(bb.min.X - ba.max.X, ba.min.X - bb.max.X, 0); dy = max(bb.min.Y - ba.max.Y, ba.min.Y - bb.max.Y, 0)
         dz = max(bb.min.Z - ba.max.Z, ba.min.Z - bb.max.Z, 0)
         if (dx * dx + dy * dy + dz * dz) ** 0.5 > cutoff:
-            continue
+            return None
         pairs = sorted(((bbd(x, y), i, j) for i, x in enumerate(sb_(p, a)) for j, y in enumerate(sb_(p, b))), key=lambda q: q[0])
         d, SA, SB = float("inf"), p[a].solids(), p[b].solids()
         for lb, i, j in pairs:                                   # nearest boxes first; stop when the box gap already exceeds the best distance
@@ -76,11 +101,16 @@ def mind(p, bbs, A, B, cutoff):
         if d < 0.05:                                             # OCC gave ~0: cross-check on the meshes (a malformed swept wire solid read 0.0 against strap_main
             md = mesh_gap(a, b)                                  # while its STL was 22.3 mm away, 19 Dec); a real contact also reads ~0 on the meshes
             if md is not None and md > 0.5:
-                WARN.append(f"{a} vs {b}: OCC distance {d:.2f} but meshes {md:.2f} mm apart; mesh value used, check that solid"); print("WARNING", WARN[-1])
-                d = md
+                # OCC's solid distance is 0 when it wrongly classes a point as inside (swept cables). Face by face it has no inside test: accept that value
+                # only if both solids are valid, neither box holds the other (so no containment) and it agrees with the meshes (24 Dec 2026).
+                df = min(f.distance_to(g) for f in p[a].faces() for g in p[b].faces())
+                inb = lambda u, v: all(getattr(u.min, c) >= getattr(v.min, c) and getattr(u.max, c) <= getattr(v.max, c) for c in "XYZ")
+                if not (p[a].is_valid and p[b].is_valid and abs(df - md) < 0.3 and not inb(ba, bb) and not inb(bb, ba)):
+                    WARN.append(f"{a} vs {b}: OCC solids {d:.2f}, faces {df:.2f}, meshes {md:.2f} mm: check that solid")
+                d = min(df, md)
         if d < float("inf"):
-            rows.append((d, a, b))
-    return sorted(rows)
+            return (d, a, b)
+    return None
 
 WARN = []      # solids whose two distance methods disagree: the run fails until the solid is repaired (review, 24 Dec)
 def main(parts=None):
@@ -115,6 +145,8 @@ def main(parts=None):
         over = max(bb.max.X - t.FX, -t.FX - bb.min.X, bb.max.Y - t.FY, -t.FY - bb.min.Y)
         if over > 0.05:
             tag = next((n for n, pre in (("front zone", FRONT_ZONE), ("wire to front zone", FRONT_WIRES), ("rear wall", REAR_WALL), ("relay on the +y wall, MB-45", SIDE_WALL), ("lid", LID_TOP), ("PE bond lead between shell studs", ("w_pe_",))) if k.startswith(pre)), None)
+            if not tag and over <= WALL_GAP.get(k, -1) and max(bb.max.X, -bb.min.X) <= t.FX:
+                tag = "cable in the side-wall gap"
             (notes.setdefault(tag, []) if tag else viol).append(f"{k} (+{over:.2f} mm: x {bb.min.X:.1f}..{bb.max.X:.1f}, y {bb.min.Y:.1f}..{bb.max.Y:.1f})")
     ok &= not viol
     out.append(f"--- footprint above the cells (x ±{t.FX:.0f}, y ±{t.FY:.0f}): {'PASS' if not viol else 'FAIL'}")
@@ -134,6 +166,8 @@ def main(parts=None):
         b = bbs[f]
         prism = box(b.min.X, b.max.X, b.min.Y, b.max.Y, b.max.Z + 1.2, t.LID_IN)
         for k in sel(p, ("w_", "plug_", "fuseholder", "ntc", "bms_", "deck", "inverter", "charger", "sb175", "contactor")):
+            if k == "w_h7_coax":                                 # the antenna coil hangs under the lid's jack and leaves with the lid, before any fuse (assembly_v17 LID_OFF)
+                continue
             if k.startswith(("w_ring", "ring_")):                # ring + barrel on that stud come off with its nut
                 continue
             x = p[k] & prism

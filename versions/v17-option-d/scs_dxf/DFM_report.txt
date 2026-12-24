@@ -6,7 +6,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   body_half_A segment 3: flat 307.20 mm (need >= 6.59) OK
   body_half_A segment 4: flat 7.03 mm (need >= 6.48) OK
   body_half_A closest hole edge to a bend centre line: 7.8 mm (need >= 6.0) OK
-  body_half_A tab flanges (formed) [44.0, 14.2, 14.2, 14.2] mm (min formed flange 7.7) OK
+  body_half_A tab flanges (formed) [55.3, 14.2, 14.2, 14.2] mm (min formed flange 7.7) OK
   body_half_B segment 0: flat 41.59 mm (need >= 6.48) OK
   body_half_B segment 1: flat 13.67 mm (need >= 6.59) OK
   body_half_B segment 2: flat 13.67 mm (need >= 6.59) OK
@@ -45,7 +45,7 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   plate_rear S-M3-0 stud at (-49.0, 324.0): to cut edge 9.48 (K 6.35), to bend area 97.77 (N 6.35), same SKU 98.0 (M 8.53) OK
   positive control: Ø3 hole planted 5 mm from the front PE stud -> rejected (expected)
   stud count 13 (expected 13: lid stud 1, A 1 + 3 lid nuts, B 2 + 3, front 1, rear 2) OK
-  chg_bracket flat 38.97, bend line 20.74; holes to bend line 8.0 and 10.5 mm (SCS rule ⚠️ unread for .063)
+  chg_bracket flat 38.97, bend line 20.74; holes to bend line 8.0 and 8.5 mm (need >= 6.0) OK
 --- webs: least distance between any two cut loops, and holes that break out of the outline
   deck1: least web 1.92 mm (rule used 1.9) OK
   deck2: least web 1.70 mm (rule used 1.6) OK

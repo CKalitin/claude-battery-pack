@@ -16,21 +16,12 @@ Mail watches: `WAITING.md`, sponsorship mail included.
 - **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate.
 - C05 is unpriced. No coupon covers cables.
 
-## Cables (rev AG, details in `lanes/pcb/cables/README.md`)
-- **Lengths VOID:** C06, C09, C13, C14, C16 (inverter sockets were drawn in the wrong place). `--quote` is refused until `VOID` in `make_sheets.py` is empty.
-- **C02 LOAD+ also changes:** the 2151 fuses were swapped, stud 26 mm away. Add C02 to `VOID`.
-- **Fine for quoting:** C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
-- **C13, C14 blocked** (routes not proven): two 10 AWG wires per pole, a ring each. C13: two PN10-56R-D on the 2151. C14: one at node B, one PN10-8R-L on its own M4 screw in the negative busbar. Measure the first rings and try the screw before cutting.
-- **Don't cut yet:** C10 to C12. Buy list goes in main-battery's MB-28 cart.
-- **Next rev:** every waiting change is in `next-revision.md`. Vendor keeps C09's fan.
-- **Never write distributor stock counts here** (DigiKey API terms, public repo); prices are fine.
-- **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
+## Cables: rev AH is released (24 Dec; details in `lanes/pcb/cables/README.md`)
+- main-battery's full pack check is clean, two independent reviews are done and their fixes are in. 17 checks pass. Package: `lanes/pcb/cables/quote/harness-quote-AH.zip` (not in git: run `make_sheets.py --budget --quote`, then `maker_rules.py`, from committed sources).
+- **Vendors still hold older drawings** (rev X, older C05, C16 rev Y). Rev AH goes out only on Chris's OK. Changed for them: C02 LOAD+ 150, GND 380, one tie only; C05 AC_SENSE 160, strip 19 to 20, one tie only; C16 L and N 280, FG 300.
+- **Home build:** cut only to rev AH. C10's two sample crimps must pass their pull tests first. C17 is built in three stages (before step 0, bench, step 17).
 
-## Waiting for
-- **PCBWay, NextPCB:** replies.
-- C16 keeps its FG wire: CN500-1 beeps to the shell and reads about 6 MΩ to DC. Fix the C16 sheet's "may be deleted" note.
-- **main-battery:** routes for the five void cables with datums, yes or no on C02, after a clean full run with the inverter lift and doubled C13 and C14.
-- Then edit `make_sheets.py`, bump REV, `--budget --quote`, fresh review, final drawings out on his OK.
+**To do:** charger output block position count for `chk_positions`.
 
 ## Limits
 - No email without Chris's OK on that text. Never create or pay an order.

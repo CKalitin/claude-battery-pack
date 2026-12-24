@@ -84,7 +84,7 @@ Nothing here has run on hardware. Portable parts are host-tested; the ESP glue o
 | `/selftest` guard: refused unless nothing is commanded (GV14, precharge, charge relay), GV14_EN readback low, X2 high and the relay node high. HTTP answers 202 or 409 with the reason; `main.c` runs the test in its own task and **checks the guard again** just before `st_boot` | `st_web.c` `st_selftest_allowed`; `esp/main/main.c` | host: each refusal reason |
 | Lid button state machine (debounce, classes on release, wake press ignored, stuck lead ignored) | `st_button.c` | host: 12 timing cases incl. bounce and clock wrap |
 | Short press: last fault (latched, else newest log entry) for 5 s | `st_btn_fault`; `main.c` | host (selection); display only on console and `/status` |
-| Long press: `st_clear_checked` (E_BQ needs every cell ≥ 3.00 V), then the full self-test again, same guard as `/selftest` | `main.c` | parts host-tested; the wiring is not |
+| Long press that started with the fault latched: `st_clear_checked` (E_BQ needs every cell ≥ 3.00 V), then the full self-test again, same guard as `/selftest` | `main.c` | parts host-tested; the wiring is not |
 | Off (held 10-30 s, acts on release): everything off, then `bq_shutdown` (RST_SHUT > 1 s) | `main.c` | not tested (needs bench I6) |
 | Soft-AP WPA2, SSID/password/channel from menuconfig (`esp/main/Kconfig.projbuild`), `esp_http_server` on 192.168.4.1; started **after** the boot test; any Wi-Fi error is printed and the BMS runs on without it; Wi-Fi kept out of NVS (`nvs_enable = 0`); no internet calls | `esp/main/web.c` | builds only |
 | Button GPIO: pressed = low. Netlist 2026-12-02: J208.1 (BTN_IN) to J208.2 GND; BTN_IN → R418 1 k → TS2_WAKE (U401.22); D404 BAS116 anode on BUTTON (GPIO12), cathode on TS2_WAKE; R419 100 k to +3V3. Pressed ≈ 0.5-0.6 V < V_IL 0.825 V (phase3 review row 9, esd.md) | `hal_esp.c` `hal_button` | polarity from the schematic, not the board |
@@ -95,9 +95,10 @@ With the core off (the default build) no HTTP route or button event can close an
 | Press | Held | Action |
 |---|---|---|
 | ignored | < 30 ms | debounce |
-| short | 30 ms - 1.5 s | ready: close; closed: open; in a fault: show the last fault 5 s (FW-2 B; spec 6) |
+| any | from 30 ms, while still down | core on and closing or closed: open at once, whatever the length (../spec/web-control.md rule 6). The rows below act on release |
+| short | 30 ms - 1.5 s | ready: close, after 1 s with the pack not active and the button up and untouched; in a fault: show the last fault 5 s (FW-2 B; spec 6) |
 | none | 1.5 - 3 s | gap, so a press is never taken as the wrong class |
-| long | 3 - 10 s | in a fault: clear it + re-run the self-test (spec 1.5); otherwise nothing |
+| long | 3 - 10 s | in a fault that was there when the press started: clear it + re-run the self-test (spec 1.5); otherwise nothing more |
 | off | 10 - 30 s | FW-2 B: open the contactor first, then BQ SHUTDOWN once the core is idle (`st_off_step`; dropped, pack stays on, if not open within 12 s; no close press accepted meanwhile). On release so a held button can't re-wake the BQ through TS2 |
 | ignored | > 30 s | stuck button or shorted lead |
 The press that woke the board is ignored until released.
