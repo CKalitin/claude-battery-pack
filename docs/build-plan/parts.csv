@@ -1,0 +1,149 @@
+code|part|number|order|bought|need
+X1|Body half A, red|body_half_A|SendCutSend|1|1
+X2|Body half B, red|body_half_B|SendCutSend|1|1
+X3|Lid, red, with one M4 stud|lid|SendCutSend|1|1
+X4|Front plate, black, hole grid, one M4 stud|plate_front|SendCutSend|1|1
+X5|Rear plate, black, hole grid, two M3 clinch nuts|plate_rear|SendCutSend|1|1
+X6|Module end plate, 6061, 8 mm|module_endplate|SendCutSend|2|2
+X7|G10 floor under the cells|g10_floor|SendCutSend|1|1
+X8|Charger bracket|chg_bracket|SendCutSend|2|2
+X9|Deck 1, G10, 6.35 mm|deck1|SendCutSend|1|1
+X10|Deck 2, G10, 3.2 mm|deck2|SendCutSend|1|1
+X11|Bay plate, G10, 3.2 mm|g10_bay|SendCutSend|1|1
+X12|Mylar film over the cell tops|mylar_cap|SendCutSend|1|1
+X13|Mylar sheet between cells|mylar_spacers|SendCutSend|13|9
+X14|Series bar A, one corner cut|bus_A|SendCutSend|2|2
+X15|Series bar B, four square corners|bus_B|SendCutSend|1|1
+X16|Pack bar +|bus_pack_pos|SendCutSend|1|1
+X17|Pack bar -|bus_pack_neg|SendCutSend|1|1
+X18|+ rail|bus_mod_pos|SendCutSend|1|1
+X19|- rail|bus_mod_neg|SendCutSend|1|1
+X20|In-bar|bus_mod_in|SendCutSend|1|1
+X21|Z-strap|strap_main|SendCutSend|1|1
+X22|Diffuser, white acrylic|diffuser_f|SendCutSend|1|1
+CELL|EVE LF105 cell with welded M6 studs and M6 nuts|LF105|Docan (in hand)|8|8
+INV|Inverter, MEAN WELL|NTS-400P-112|TRC (in hand)|1|1
+CHG|Charger, MEAN WELL|NPB-360-12TB|TRC Electronics|1|1
+RLY|Charger relay, TE V23134-B1052-C642|3-1393303-4|Newark|1|1
+P5|Contactor, Sensata Gigavac|GV141BAX|DigiKey|1|1
+P7|Main fuse block, Blue Sea|5191|Defender|1|1
+P8|Double fuse block, Blue Sea|2151|Defender|1|1
+P9a|Main fuse, 250 A, Blue Sea|5189|Fisheries Supply|1|1
+P9b|Inverter fuse, 50 A, Blue Sea|5177|Fisheries Supply|1|1
+P9c|Charger fuse, 30 A, Blue Sea|5175|Fisheries Supply|1|1
+P11a|SB175 housing, grey|940|DigiKey|1|1
+P11b|SB175 contact with 1/4-20 stud|180BBS|DigiKey|2|2
+P13a|Mains inlet, Schurter 6100-3|3-144-633|Newark|1|1
+P13b|Mains outlet, Qualtek|738W-X2/35|DigiKey|1|1
+P14|Wake button E-Switch PV1F240SS, soldered on cable C07|PV1F240SS|cable vendor (with C07)|1|1
+P15|Wall cord, 2 m|11-00017|DigiKey|1|1
+P16a|Wi-Fi antenna, Abracon|PRO-EX-348|DigiKey|1|1
+P16b|Antenna cable, 300 mm|CSI-RGFB-300-UFFR|DigiKey|1|1
+P16c|Nylon shoulder washer|7687|DigiKey|4|2
+P19|M6 rod, 1 m, A4-70|DIN 975 316|Forces|10|2
+P20|Side bumper, black square|95495K24|McMaster|50|4
+P21|Dome bumper, clear|95495K65|McMaster|144|2
+P22|Rubber edge trim|8507K43|McMaster|1|1
+SHUNT|Tesla shunt with C01 cable|-|Chris has it|1|1
+J1|Flange bolt M8 x 20, serrated|17567|Bolt Depot|2|1
+J2|Flange bolt M10 x 20, serrated|17572|Bolt Depot|2|1
+J3|Hex bolt M8 x 25|5982|Bolt Depot|2|1
+J4|Hex bolt M6 x 20|5965|Bolt Depot|2|1
+J5|Hex bolt M10 x 25, 16 mm head|93810A523|McMaster|2|1
+J6|Nut M8|4778|Bolt Depot|4|2
+J7|Nut M10, 8 mm high|4779|Bolt Depot|2|1
+J8|Thin nut M10, 5 mm high|13574|Bolt Depot|2|1
+J9|Nut M6|4776|Bolt Depot|3|1
+J10|Flat washer M8|4518|Bolt Depot|4|2
+J11|Flat washer M6|4516|Bolt Depot|23|17
+J13|Disc spring M6|91477A161|McMaster|25|3
+J14|Disc spring M8|91477A181|McMaster|10|2
+J15|Flat washer 1/4 in|2947|Bolt Depot|4|2
+J16|Nylon lock nut 1/4-20|2554|Bolt Depot|4|2
+M1|Split washer M6|4813|Bolt Depot|20|16
+M2|Nylon lock nut M6|4795|Bolt Depot|10|8
+M3|Button head M4 x 20|6626|Bolt Depot|6|4
+M4|Thin nut M4|13570|Bolt Depot|15|8
+M5|Standoff M4, 24 mm, steel|M2159-4007-S-28|DigiKey|5|4
+M5b|Standoff M4, 22 mm, aluminium (fallback)|M2157-4007-AL|DigiKey|4|0
+M6|Shim 4 x 8 x 0.5 mm|98055A088|McMaster|50|12
+M6b|Shim 4 x 8 x 0.2 mm (fine steps)|98055A086|McMaster|50|0
+M7|Button head M4 x 12|6624|Bolt Depot|6|5
+D1|Standoff M4, 25 mm, nylon|25535|DigiKey|6|5
+D2|Nylon pan head M4 x 12|21905|Bolt Depot|11|9
+D3|Nylon pan head M4 x 10|21903|Bolt Depot|10|8
+D4|Standoff M4, 50 mm, nylon with brass thread|SH1003-J|DigiKey|5|4
+D5|Flat washer M4|4514|Bolt Depot|31|26
+D6|Standoff M3, 45 mm, nylon|CBTS150A|DigiKey|5|4
+D7|Nylon pan head M3 x 8|97790803111|DigiKey|10|7
+D9|Button head M3 x 8|7219|Bolt Depot|8|5
+D10|Button head M3 x 5|18787|Bolt Depot|11|8
+D11|Button head M3 x 16|7222|Bolt Depot|4|2
+D12|Nylon lock nut M3|4792|Bolt Depot|5|2
+S1|Button head M4 x 6|6620|Bolt Depot|20|15
+S2|Thin nut M4, zinc-plated steel|90695A035|McMaster|1 pack|2
+S4|Button head M3 x 6|7218|Bolt Depot|8|6
+S5|Flat washer M3|4513|Bolt Depot|12|8
+S6|Button head M3 x 12|7221|Bolt Depot|6|4
+S7|Standoff M3, 10 mm, brass, male-female|971100324|DigiKey|5|4
+S8|Round spacer 3 mm, nylon|9908-3MM|DigiKey|10|8
+S9|Fan screw M5 x 10, for plastic|99461A977|McMaster|25|4
+S10|Button head M3 x 10|7220|Bolt Depot|4|2
+S11|Split washer M3|4810|Bolt Depot|4|2
+S12|Nut M3|4773|Bolt Depot|4|2
+S14|Button head M3 x 4|92095A471|McMaster|100|4
+S15|Conical spring washer M3|91477A121|McMaster|100|5
+S19|Conical spring washer M4|91477A141|McMaster|25|3
+BS2|Round spacer 31.75 mm, aluminium (parking)|435|DigiKey|6|4
+BS3|Button head M4 x 40 (parking)|6630|Bolt Depot|4|4
+C1|Solder sleeve|CWT-9002|DigiKey|10|2
+C5|Cable tie 100 mm|PLT1M-C|DigiKey|50|20
+W1|Ring M3, red|PN18-6R-C|DigiKey|11|?
+W2|Ring M4, red|PN18-8R-C|DigiKey|4|2
+W3|Ring M4, yellow (earth splice)|35605|DigiKey|4|1
+W4|Ring M8, yellow|PN10-56R-D|DigiKey|9|?
+W6|Push-on 6.3 mm, yellow, for 10 AWG|DNF10-250FIB-D|DigiKey|8|?
+W7|Powerpole housing, red|1327|DigiKey|3|2
+W8|Powerpole housing, black|1327G6|DigiKey|3|2
+W9|Powerpole contact 45 A|261G2-LPBK|DigiKey|7|4
+W11|C13 plug, right angle|ACPWRC-C13LR|DigiKey|1|1
+W12|Heat-shrink 1/4 in, glue-lined, 4 ft|Q5-3X-1/4|DigiKey|1|1
+W13|Heat-shrink 3/8 in, glue-lined, 4 ft|Q5-3X-3/8|DigiKey|1|1
+W14|Heat-shrink 1/4 in, thin wall, 4 ft|Q2-F3X-1/4|DigiKey|1|1
+W15|Wire 22 AWG green/yellow, 3 ft|11047-22|DigiKey|3 ft|?
+W16a|Wire 18 AWG black, 3 ft|1015-18-001|DigiKey|3 ft|?
+W16b|Wire 18 AWG white, 3 ft|1015-18-002|DigiKey|3 ft|?
+W17|Wire 18 AWG green/yellow silicone, 9 ft|3135-18|DigiKey|9 ft|?
+W18|Wire 10 AWG red, 7 ft|1332-10-004|DigiKey|7 ft|?
+W19|Wire 10 AWG black, 5 ft|1332-10-001|DigiKey|5 ft|?
+W20|Ring M4, yellow, for 10 AWG|PN10-8R-L|DigiKey|3|1
+V02|Cable C02 board power|C02|cable vendor|1|1
+V04|Cable C04 contactor coil|C04|cable vendor|1|1
+V05|Cable C05 relay coil and mains sense|C05|cable vendor|1|1
+V06|Cable C06 inverter on/off|C06|cable vendor|1|1
+V07|Cable C07 button|C07|cable vendor|1|1
+V08|Cable C08 LED board|C08|cable vendor|1|1
+V09|Cable C09 fan, with the fan CFM-8015CF-130-301|C09|cable vendor|1|1
+V16|Cable C16 inverter mains output|C16|cable vendor|1|1
+BMS|BMS board rev C1|-|PCBWay|?|1
+LED|Front LED board rev C|-|NextPCB|?|1
+FLEX|Flex with five sense rings|-|NextPCB|?|1
+NTC|Thermistor 10 k 0603|NCU18XH103F6SRB|DigiKey|15|10
+H202|Header 8-way, J202|0039300080|DigiKey|1|1
+H203|Header 6-way, J203 and J206|0039300060|DigiKey|2|2
+H204|Header 2-way, J204, J207, J208|0039300020|DigiKey|3|3
+H205|Header 4-way, J205 and LED J1|0039300040|DigiKey|2|2
+CLIP|Fuse clip|3517|DigiKey|4|4
+F201|Fuse 5 A, 5 x 20|0001.2511|DigiKey|3|1
+F202|Fuse 2 A, 5 x 20|0001.2507|DigiKey|3|1
+Q1001|MOSFET DMN61D8L-7, top mark 1D8|DMN61D8L-7|DigiKey|4|2
+Q1101|Relay driver SZNUD3124LT1G, top mark JW6|SZNUD3124LT1G|DigiKey|4|2
+K1101|Latching relay KEMET|EE2-5TNUH-L|DigiKey|2|1
+RBLEED|Resistor 100 k 2512|RC2512FK-07100KL|DigiKey|1|1
+LEDF1|LED board fuse|0680H5000-05|DigiKey|1|1
+R1K|Resistor 1 k (simulator, precharge load)|MFR-25FRF52-1K|DigiKey|10|5
+R12|Load 12 ohm 50 W|HS50 12R J|DigiKey|1|1
+R91|Load 91 ohm 3 W|RR03J91RTB|DigiKey|2|1
+C47|Capacitor 4.7 mF 25 V|25PK4700MEFC16X25|DigiKey|1|1
+R47|Load 4.7 ohm 10 W|TUW10J4R7E|DigiKey|1|1
+R2M2|Resistor 2.2 M|MFR-25FRF52-2M2|DigiKey|2|?
