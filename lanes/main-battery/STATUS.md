@@ -2,9 +2,9 @@
 
 Current task: MB-52 redesign after two final reviews (both NOT RELEASABLE): inverter mount, C13/C14 doubled, cell thickness 36.35 (EVE rev E) vs 36.7, Mylar cap holes, G10 floor slots
 Blockers: Chris: cell stack measurement and inverter continuity checks (MB-52); SCS, MB-44 and MB-48 on hold
-Next step: inverter on 3.0 mm spacers (tested in a scratch copy; BMS tails cut to 0.7 mm gives 7.3 mm) together with its plugs and the doubled C13/C14, tie holes for those leads; then full run, routes to harness, new cart
+Next step: add the second wire to C13 and C14 (w_p3b, w_p4b; two PN10-56R-D per stud, check stud length), re-route C13, C14, C16 and the CN301 lead to the corrected sockets, tie holes; then full run, routes to harness, new cart
 
-Last result: 24 Dec stack fixes: clearance PASS (pack- bar now 8.4 mm from the rear end plate); interference check hung in my new parallel code, rewritten, re-running
+Last result: 24 Dec cells re-spaced: interference none, clearance PASS (pushed, not released). Found: inverter sockets drawn wrong (red/black swapped in position, CN301 and CN500 7 to 8 mm out; SPEC p. 6 and photo), corrected in harness17.py, cables not re-routed yet
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
