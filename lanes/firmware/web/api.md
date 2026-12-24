@@ -58,7 +58,14 @@ const n = h.getUint16(20, true) / 2, a = new Int16Array(b, 24), period = h.getUi
 const t0 = h.getUint32(16, true) - h.getUint32(12, true) + h.getUint32(8, true);   // unix time of row 0; row k: t0 + k * period, a.subarray(k * n, k * n + n)
 ```
 
-**Records**, oldest first, the unfinished one last (offset, type): 0 u32 first second, since boot; 4 u32 the same as unix time, 0 = not known; 8 u16 boot number; 10 u16 seconds with data; 12, 14 u16 energy out, in, 20 mWh; 16 u16 peak power out over 0.5 s, W; 18 u16 when, s after the first second; 20 u16 mean charge, 0.1 %; 22 i16 hottest cell, 0.1 °C; 24, 26 i16 current at the low and high level, 0.1 A; 28, 30 u16 pack voltage there, mV; 32 u16 time at the high level, 0.01 %; 34 u16 switches; 36-45 u8 share of the energy out at 50-100, 100-150 … 450-500 and over 500 W, 1/255 (the rest to 255 is 0-50 W); 46 u16 checksum. No reading: 65535 for u16, −32768 for i16. Time between records is time without data.
+**Records**, oldest first, the unfinished one last (offset, type): 0 u32 first second, since boot; 4 u32 the same as unix time, 0 = not known; 8 u16 boot number; 10 u16 seconds measured (`cov`, below); 12, 14 u16 energy out, in, 20 mWh; 16 u16 peak power out over 0.5 s, W; 18 u16 when, s after the first second; 20 u16 mean charge, 0.1 %; 22 i16 hottest cell, 0.1 °C; 24, 26 i16 current at the low and high level, 0.1 A; 28, 30 u16 pack voltage there, mV; 32 u16 time at the high level, 0.01 %; 34 u16 switches; 36-45 u8 share of the energy out at 50-100, 100-150 … 450-500 and over 500 W, 1/255 (the rest to 255 is 0-50 W); 46 u16 checksum. No reading: 65535 for u16, −32768 for i16. Time between records is time without data.
+
+**Energy not measured.** `cov` = seconds in which current and voltage were both good; the energy, its power levels and the peak cover only those. The page must:
+- Work out the missing time: `600 - cov`; for the unfinished record (the last, same boot number as the header) `now - first second - cov`, both since boot. Up to 2 s is normal: complete.
+- Show the energy as sent and mark it as incomplete: "at least 12 Wh, measured for 5 of 10 min". Sums (day, two weeks) add energy and measured time separately and say both. Never scale up, interpolate or count the missing time as 0 W.
+- Mean power = `energy * 72 / cov` W, for the measured part only. `cov` = 0: no power and no energy, draw a gap, not 0.
+- Peak: "at least" when time is missing. Hours per charge level and temperature: add up `cov`; the rest is "not known", as is all of a record whose charge or temperature has no reading (the charge can stay unknown long after the shunt is back).
+- Not claim where in the 10 min the gap was: the record doesn't say. For the last 24 h the 1 min rows do.
 
 **Old JSON**, unchanged fields: means over 10 s (`s` ≤ 600) or 1 min, `s` clamped to 10 … 86400.
 ```json

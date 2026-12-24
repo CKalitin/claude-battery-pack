@@ -51,12 +51,13 @@ One 48 B record every 10 min of time since boot; layout in `core/pc_days.h`. Eve
 | Chart | From |
 |---|---|
 | Landscape, typical day | energy ÷ covered seconds; levels, share and switches for a switching load |
-| Each day | sum of energy out, in |
+| Each day | sum of energy out, in, with the measured time beside it |
 | Peak | highest power over 0.5 s, and its time: no inrush spike, yet a load on for 1 s counts in full |
-| Hours per charge level, per temperature | covered seconds of each record at its mean charge, hottest cell |
+| Hours per charge level, per temperature | covered seconds of each record at its mean charge, hottest cell; the rest is "not known" |
 | Wh per power level | 11 levels of 50 W, sorted at every 10 ms sample, so switching isn't averaged |
 | Resistance | current and pack voltage at the two levels: slope = (V low − V high) ÷ (I high − I low). It needs no open-circuit voltage, which the pack can't know. ⚠️ Slow switching includes more of the cells' slow response than fast switching, so compare records with similar switch counts |
 
+- **Covered seconds** (`cov_s`) count exactly the time the energy was integrated over: current and voltage both good, samples at most 2 s apart. A record with the shunt or the voltages missing for 5 min says 300, not 600. The energy is never filled in or scaled up; what the page must do with it is in `web/api.md`. Charge and temperature have no coverage of their own: without the shunt the charge estimate becomes unknown too, until the next full charge or long rest, and the record then holds the mean of the part where it was known. Temperature hours lose the time without shunt to "not known": incomplete, not wrong.
 - **Log:** new partition `hist`, 128 kB, 32 sectors of 85 records, written in a ring. It always holds at least 18 days. A record with a wrong checksum (half written, worn) is skipped. If the log wraps into its oldest sector while an answer is being sent, only the rest of that sector is missing from the answer.
 - **Wear:** 144 records a day are 6.9 kB and 1.7 sector erases a day over 32 sectors: one erase per sector every 19 days, 100,000 cycles after about 5,200 years. Switching the pack off adds one record each time.
 - **When it writes:** only in READY with every output off and no firmware update running, the rule of the energy record, one erase or write per core tick and never in the same tick as the energy record. A press on the button can wait up to 500 ms for an erase, about every 14 h of records.
@@ -84,7 +85,7 @@ The firmware knows only the time since boot: it is its own Wi-Fi network without
 
 ## Tests
 `make test_hist test_days && python3 test_hist.py && ./test_days` in `fw/sim`. `mutate_hist.py` holds the mutants; run it through `heavy-run`.
-2026-12-24: `test_hist` 60 checks, `test_hist.py` 7, `test_days` 198, 0 failures; 63 mutants, all caught. Full ESP build, core on: 952,941 B of the 3 MB slot. Core off and bring-up built too, before the last fix in `pc_days.c`.
+2026-12-24: `test_hist` 60 checks, `test_hist.py` 7, `test_days` 206, 0 failures; 65 mutants, all caught (all 63 in one run, then those touched by the `cov_s` change). Full ESP build before that change, core on: 952,941 B of the 3 MB slot. Core off and bring-up built too, before the last fix in `pc_days.c`.
 
 ## Open
 - ⚠️ The new partition needs one flash over USB. An update over Wi-Fi doesn't change the partition table; without the partition the history works from RAM only and says so on the console.

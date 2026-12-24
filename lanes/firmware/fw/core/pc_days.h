@@ -18,7 +18,7 @@
 #define PC_UNIX_MAX      4102444800u                                       /* 2100-01-01 */
 typedef struct {                                                           /* little endian, no padding; the same bytes in flash and on the wire */
     uint32_t up_s, unix_s;                                                 /* first second covered: since boot, and as unix time (0 = clock unknown) */
-    uint16_t boot, cov_s;                                                  /* boot number; how many seconds have data (600 = no gap) */
+    uint16_t boot, cov_s;                                                  /* boot number; seconds the energy was measured for: current and voltage both good (600 = no gap, up to 2 s either way at a gap) */
     uint16_t out, in;                                                      /* energy out and in, 20 mWh each */
     uint16_t peak_w, peak_at_s;                                            /* highest power out over 0.5 s, W, and when (s after up_s) */
     uint16_t soc10; int16_t tmax_dc;                                       /* mean charge 0.1 % (0xFFFF unknown); hottest cell 0.1 °C (PC_HIST_NONE none) */

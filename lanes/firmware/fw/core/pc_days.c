@@ -51,7 +51,7 @@ void pc_days_done(pc_days_t *d, const pc_days_op_t *op, bool ok) {
 static uint16_t u16(int64_t v) { return (uint16_t)(v < 0 ? 0 : v > 65534 ? 65534 : v); }   /* never the "none" value */
 static int16_t da(int ma) { const int64_t v = pc_rdiv(ma, 100); return (int16_t)(v > 32767 ? 32767 : v < -32767 ? -32767 : v); }
 static pc_day_t make(const pc_days_t *d) {
-    pc_day_t r = {.up_s = d->up0, .unix_s = pc_days_unix(d, d->up0), .boot = d->boot, .cov_s = u16(d->cov), .out = u16(d->out / UNIT), .in = u16(d->in / UNIT),
+    pc_day_t r = {.up_s = d->up0, .unix_s = pc_days_unix(d, d->up0), .boot = d->boot, .cov_s = u16(pc_rdiv(d->cov, 1000)), .out = u16(d->out / UNIT), .in = u16(d->in / UNIT),
                   .peak_w = u16(d->peak_w), .peak_at_s = u16(d->peak_up - d->up0), .soc10 = d->acc.ns ? u16(pc_rdiv(d->acc.soc, d->acc.ns)) : PC_DAYS_U16_NONE, .tmax_dc = (int16_t)d->tmax,
                   .lo_da = PC_HIST_NONE, .hi_da = PC_HIST_NONE, .v_lo = PC_DAYS_U16_NONE, .v_hi = PC_DAYS_U16_NONE, .sw = u16(d->acc.sw)};
     pc_lv_t l; if (pc_acc_levels(&d->acc, &l)) { r.lo_da = da(l.lo); r.hi_da = da(l.hi); r.share = (uint16_t)l.share; }
@@ -76,12 +76,12 @@ void pc_days_add(pc_days_t *d, const pc_sample_t *s) {
         if (!s->i_ok && !s->c_ok) { d->have = false; return; }              /* nothing measured: no record */
         d->open = true; d->slot = slot; d->up0 = d->peak_up = s->up_s; d->peak_w = 0; d->tmax = PC_HIST_NONE; memset(&d->acc, 0, sizeof d->acc); memset(d->bin, 0, sizeof d->bin); d->pk_n = 0; d->cov = 0;
     }
-    if ((s->i_ok || s->c_ok) && (!d->cov || s->up_s != d->up_last)) { d->up_last = s->up_s; d->cov++; }
-    pc_acc_add(&d->acc, s);
+    d->up_last = s->up_s; pc_acc_add(&d->acc, s);
     for (int k = 0; k < 5; k++) if (s->cell_dc[k] > d->tmax) d->tmax = s->cell_dc[k];
     if (!s->i_ok || !s->c_ok) { d->have = false; return; }
     const int64_t uw = (int64_t)s->ma * (s->cell_mv[0] + s->cell_mv[1] + s->cell_mv[2] + s->cell_mv[3]); const uint32_t dt = s->ms - d->t_ms;
     if (d->have && dt <= PC_DAYS_GAP_MS) {
+        d->cov += dt;                                                       /* covered = what the energy was measured for, nothing else */
         if (uw >= 0) { d->out += uw * dt; const int64_t b = uw / (PC_DAYS_BIN_W * 1000000LL); d->bin[b < PC_DAYS_BINS ? b : PC_DAYS_BINS - 1] += uw * dt; } else d->in += -uw * dt;
     } else d->pk_n = 0;
     d->have = true; d->t_ms = s->ms;
