@@ -144,7 +144,8 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 **Have ready**
 - [M7] ×4 Button head M4 x 12 (Bolt Depot 6624)
 - [C5] ×2 Cable tie 100 mm (DigiKey)
-- Deck 1 with charger, C15's plug, C10 (carrying C05), C12, five short and four long nylon posts (from section 9)
+- Deck 1 with charger, C15 with the inlet on its other end, C10 (carrying C05), C12, five short and four long nylon posts (from section 9)
+- Kapton tape for the wall's top edge
 - The shim count found in the dry fit (from section 10)
 
 **Tools:** multimeter, torque screwdriver, 2.5 mm bit, tape, Mylar sheet
@@ -152,7 +153,7 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 1. On the bench, last look at the charger, because nothing reaches it later: rocker on **I** and taped, setting written down as 14.2 V, red lock of the plug slid home. Red C10 is in the screw marked V+, black C12 in V−; swapped, the charger dies. Prove it on ohms: C10's push-on to the V+ screw under 1 Ω, C12's ring to the V− screw under 1 Ω: readings ____ and ____. Pull both lightly. <!-- src: README 0a and 2 -->
 2. Tape C10 with its yellow push-on, and all of C05 hanging on it, in a loose bundle standing up at the rear corner on the converter side. That is under the cut-away corner of deck 2.
 3. Tape C12's ring end up at the rear, on the strip side of the charger. Wrap the ring in Kapton.
-4. Tape the three bare ends of C15 one by one, then coil the bundle and hold it above the charger.
+4. Free C15's coil from the deck. The inlet stays on it, its pins and both earth rings taped. Hold inlet and coil above the charger while the deck goes down.
 5. Check that the shims lie under the four steel standoffs on the module, the same number under each.
 6. Take off the big Mylar sheet. Leave the Kapton caps on both raised ends and bolts.
 7. Press the earth lead near the front corner on the converter side flat against the wall.
@@ -160,9 +161,10 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 9. The flex lies flat in an S on the bars. Deck 1 comes to rest above it. Look from the rear that it isn't pinched.
 10. Deck 1 must sit on all four standoffs without being pushed. Start four M4 x 12, one in each corner, and tighten to **1.2 N·m**. With the 22 mm aluminium standoffs use **1.0 N·m**. <!-- src: README step 2; docs/hardware-bom.md M5b -->
 11. Lay the Mylar over the deck window at once. The two raised ends stand in it, bare copper under their caps.
-12. Lead C15 forward beside the front long post, on the wall side of it, its three wires one above the other. Bend no tighter than 8 mm. <!-- src: README step 2 --> 
-13. Tie the three wires in two places. The first tie is 36 mm from the front plate's place and 15 mm from the converter-side wall, 61 mm below the wall top. The second is 33 mm and 31 mm, 33 mm below the wall top. Turn the heads up and cut them flush. <!-- src: cad/harness17_ties.json w_a1_ac_in (139.2,70.8,257.0), (142.3,54.3,284.5) -->
-14. Hang the coil over the wall on the converter side, behind the earth screw, and tape it outside. It must not hang where the front plate slides on.
+12. Put Kapton over the top edge of the converter-side wall, 40 to 60 mm behind the front plate's place. Lead C15 forward beside the front long post, on the wall side of it, its three wires one above the other. Bend no tighter than 8 mm. <!-- src: README step 2 --> 
+13. Tie the three wires together in two places, to each other only: the first tie about 30 mm past the long post, the second about 32 mm further on. Turn the heads up and cut them flush. When the lid goes on (12.25) they should end up here: the first 36 mm from the front plate, 15 mm from the converter-side wall and 61 mm below the wall top; the second 33 mm, 31 mm and 33 mm. <!-- src: cad/harness17_ties.json w_a1_ac_in (139.2,70.8,257.0); second tie (142.3,54.3,284.5): earlier model, still on the lead's path -->
+14. Take the three wires straight up beside the wall, 44 to 52 mm behind the front plate's place and 5 to 12 mm from the wall, then over the wall's top edge on the Kapton. **Not further back:** deck 2 comes down 2.8 mm past the wall's top lip there, and one wire is 2.9 mm thick. Don't push the earth ring on the wall round. <!-- src: README step 2: x 123 to 131, y 73 to 80, deck 2 front edge x 121; plate face x 175.5, wall y 85.4 -->
+15. Tape the wires to the outside of the wall. About 200 mm hangs outside with the inlet on it, clear of the bench. The inlet stays there until 12.13. **No cord goes into it.**
 
 **Check:** a paper strip can't be pushed under any corner of deck 1. The flex slides a little when touched. Meter from the + raised end cap (lift one corner of the tape) to any of the four screws: no steady voltage. Close the tape again.
 **If it's wrong:** One corner is high: the shims differ, or the flex or a lead is under the deck. Four screws out, lift straight up, look. Bars pushed up or down: go back to the shim count of the dry fit.
@@ -206,7 +208,7 @@ Any box outside its limit: stop, and put it right while the shell is empty.
 - [S1] ×7 Button head M4 x 6 (Bolt Depot 6620)
 - [D5] ×7 Flat washer M4 (Bolt Depot 4514)
 - [P22] ×1 Rubber edge trim, cut into 4 pieces of 12 mm (McMaster 8507K43)
-- Front plate, parked, with its earth stud done and the long earth lead coiled and taped to it (from section 9)
+- Front plate, parked, with its earth stud done and the long earth lead coiled and taped to it, its loose ring in Kapton (from section 9)
 
 **Tools:** torque screwdriver, 2.5 mm bit, an 18 mm round rod or socket as a bending form
 
@@ -344,14 +346,14 @@ You can stop here. Cardboard over the whole top.
 1. Meter on DC volts between a red ring of C13 and the black ring of C14: below 1 V. Above that, wait: the inverter's capacitors are still charged. The 1 V is my own limit ⚠️.
 2. Wrap the three rings in Kapton and tape these leads up over the board.
 3. Put one washer on top of each of the four long posts. With the four underneath, they lift the deck clear of the charger. <!-- src: README step 9 -->
-4. Check that C10 and C05 stand up free at the rear corner on the converter side, and that C12 is held to the rear.
+4. Check that C10 and C05 stand up free at the rear corner on the converter side, and that C12 is held to the rear. At the front, C15's three wires go up over the wall **in front of** the deck's place, 44 to 52 mm behind the front plate. Pull them forward if one has slid back: the deck would cut into it. <!-- src: README step 2, deck 2 front edge x 121 -->
 5. Right way round: fan and red and black inverter plugs to the rear, inverter on the converter side. Hold deck 2 level. Let the fan ride on the deck; its lead is only 110 mm long. <!-- src: C09 sheet -->
 6. Lower it straight down. As it nears the posts, feed C10 and C05 up through the cut-away corner.
 7. The flex tail stays behind it, taped to the rear plate.
 8. **Dry fit before any screw:** look under the deck at the four screw heads below the board posts. The model gives them 0.5 mm over the charger, and the charger's case may be 1 mm higher than drawn. <!-- src: README step 9 -->
 9. Fit nylon screws on three posts, finger tight plus a quarter turn. The fourth post, 34 mm from the rear plate, stays empty for the relay. <!-- src: post (-132,-6) -->
 
-**Check:** slide a paper strip between each of the four heads and the charger: it must move. The deck lies on all four posts without being pressed. No lead is pinched on any post.
+**Check:** slide a paper strip between each of the four heads and the charger: it must move. The deck lies on all four posts without being pressed. No lead is pinched on any post, and C15's wires move freely in front of the deck's edge.
 **If it's wrong:** A head touches: deck off, file that head flat, try again. The deck rocks: a washer has slipped off a post. The way back is three screws and a straight lift.
 
 ![Deck 2 going down with C10 and C05 coming up through the corner](fig/11_deck2.png)
@@ -661,12 +663,12 @@ Counting alone misses one mistake: J4 and J7 swapped. Every header is then full,
 | 13 | 11.22 | C08 | 25 mm from the front plate, 27 mm from the strip-side wall, 13 mm above the wall top |
 | 14 | 11.22 | C06 | 73 mm from the rear plate, 25 mm from the converter-side wall, 6 mm above the wall top |
 | 15, 16 | section 12 | C07, lid button | 40 mm and 30 mm from the rear plate, 48 mm and 87 mm from the strip-side wall |
-| 17 | section 12 | C15 with the long earth lead | 27 mm from the front plate, 50 mm from the converter-side wall |
+| 17 | section 12 | C15 with the long earth lead | 28 mm from the front plate, 41 mm from the converter-side wall |
 | 18 | section 12 | C16, three leads | within 20 mm of the outlet's lugs |
 | 19 | section 12 | antenna cable coil | under the jack in the lid |
 | 20 | | | the design counts 20; only 19 places are defined ⚠️ |
 
-<!-- src: cad/harness17_ties.json (18 rows, positions converted), README 17k for the coil tie; count 20 from docs/hardware-bom.md C5 -->
+<!-- src: cad/harness17_ties.json (positions converted; tie 17 as of 24 Dec), README 17k for the coil tie; count 20 from docs/hardware-bom.md C5 -->
 
 ![Top view with ties 1 to 14 marked](fig/11_ties.png)
 
@@ -696,10 +698,10 @@ Lengths are the finished cable lengths. "Past" is the order in which the lead me
 | C13 upper, red, thick | inverter + upper | 50 A stud, lowest ring | wall side of the SB175 | 280 mm |
 | C14 lower, black, thick | inverter − lower | node B, upper ring | short, down past the deck's rear end | 170 mm |
 | C14 upper, black, thick | inverter − upper | − rail, M4 screw | up and over node B, wall side of the SB175, loop back to the rail | 290 mm |
-| C15, mains in | charger plug | lid inlet | outside the front long post, up by the front corner | 350 mm, earth 460 mm |
+| C15, mains in | charger plug | lid inlet, already on it | outside the front long post, up by the front corner; until section 12 over the converter-side wall, inlet outside | 350 mm, earth 460 mm |
 | C16, mains out | inverter CN500 | lid outlet | section 12 | 280 mm, earth 300 mm |
 | C17, 3 short earth leads | walls | front and rear plates | in the corners | 125, 120, 120 mm |
-| C17, chassis lead | front stud | lid stud | section 12; coiled on the front plate now | 370 mm |
+| C17, chassis lead | front stud | lid stud | section 12; coiled on the front plate now, ring on | 400 mm |
 | Antenna cable | ESP32 | jack in the lid | over the board to the strip side | 300 mm |
 
 <!-- src: lanes/pcb/cables/sheets REV AH lengths; routes from cad/harness17_paths.json and docs/harnesses.md 3b -->
@@ -724,7 +726,7 @@ Lengths are the finished cable lengths. "Past" is the order in which the lead me
    - small ring on the − rail to the strip-side wall: 8.7 mm
    - the 7 o'clock ring on the 50 A stud to the inverter's case: 8.9 mm
    - shunt to the strip-side wall: 8.9 mm
-8. **Mains to low voltage: at least 6 mm.** Look here: C15 to the place of the Z-strap, near the front: 6.4 mm in the model. Nothing thin may lie against C15.
+8. **Mains to low voltage: at least 6 mm.** Look here: C15 to the place of the Z-strap, near the front: 6.4 mm in the model with the lid on. Now C15 still goes up the converter-side wall with the inlet hanging outside, so you look again in 12.25, as the lid goes down. Nothing thin may lie against C15.
 9. **Earth leads:** every ring near the wall top points inward and down, none stands above the wall top or outward. The lid's edge passes 3.9 mm from them.
 10. **Height:** measure up from the wall top with the plastic ruler. Apart from the SB175 and the two plates, nothing stands more than 19 mm above it. The lid clears the highest header by 1.0 mm.
 

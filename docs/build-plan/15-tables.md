@@ -6,7 +6,6 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 
 | Step | Torque | Which joint | Done |
 |---|---|---|---|
-| 6.28 | 1.6 N·m | Done later: the earth splice, four wires in one ring | |
 | 9.2a | Take a new M3 × 5 screw and the M3 washer, which stands in for the flex ring. Set the driver to 0.55 N·m, tighten slowly, stop at the first click: | Try the threads in the copper | |
 | 9.2a | 1.2 N·m | Try the threads in the copper | |
 | 9.8 | 1.6 N·m | Front plate: two earth rings on the stud | |
@@ -54,9 +53,9 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | 11.19 | 8 N·m | Gate: the board's supply cable C02, before its plug J3 goes in | |
 | 12.3 | 7.5 N·m | Main fuse, strap and B+ ring | |
 | 12.3 | 8 N·m | Main fuse, strap and B+ ring | |
-| 12.12 | 0.4 N·m | Inlet into the lid, then do 6.26 | |
-| 12.14 | large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm | Earth splice: do 6.28, then fit it on the lid stud | |
-| 12.14 | 1.6 N·m. | Earth splice: do 6.28, then fit it on the lid stud | |
+| 12.13 | 0.4 N·m | Lid onto its box, then the inlet into the lid | |
+| 12.14 | large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm | Four earth rings on the lid stud | |
+| 12.14 | 1.6 N·m. | Four earth rings on the lid stud | |
 | 12.21 | 7.5 N·m | Strap back, then J1 | |
 | 12.21 | 8 N·m | Strap back, then J1 | |
 | 12.23 | 0.8 to 1.1 N·m | Antenna jack through the lid | |
@@ -79,16 +78,16 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | 3 | 2 h 00 min, 8 steps |
 | 4 | 9 h 40 min, 16 steps |
 | 5 | 2 h 05 min, 5 steps |
-| 6 | 11 h 45 min, 31 steps |
+| 6 | 11 h 55 min, 31 steps |
 | 7 | 23 h 00 min, 44 steps |
 | 8 | 4 h 30 min, 14 steps |
 | 9 | 10 h 40 min, 24 steps |
 | 10 | 8 h 25 min, 12 steps |
 | 11 | 8 h 40 min, 23 steps |
-| 12 | 11 h 50 min, 27 steps |
+| 12 | 12 h 45 min, 27 steps |
 | 13 | 13 h 00 min, 13 steps |
 | 14 | 10 h 10 min, 11 steps |
-| **All** | **116 h 08 min** |
+| **All** | **117 h 13 min** |
 
 ### Every part, by order, and the step that uses it
 
@@ -143,7 +142,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | Code | Part | Number | Bought | Used in step |
 |---|---|---|---|---|
 | RLY | Charger relay, TE V23134-B1052-C642 | 3-1393303-4 | 1 | 11.12 (×1) |
-| P13a | Mains inlet, Schurter 6100-3 | 3-144-633 | 1 | 12.12 (×1) |
+| P13a | Mains inlet, Schurter 6100-3 | 3-144-633 | 1 | 12.13 (×1) |
 
 **DigiKey**
 
@@ -169,8 +168,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | C1 | Solder sleeve | CWT-9002 | 10 | 6.25 (×2) |
 | C5 | Cable tie 100 mm | PLT1M-C | 50 | 6.27 (×1), 11.4 (×2), 11.18 (×2), 11.22 (×10), 12.21 (×1), 12.25 (×1) |
 | W1 | Ring M3, red | PN18-6R-C | 11 | 6.6 (×2), 6.7 (×5) |
-| W2 | Ring M4, red | PN18-8R-C | 4 | 6.7 (×1), 6.8 (×1) |
-| W3 | Ring M4, yellow (earth splice) | 35605 | 4 | 6.28 (×1) |
+| W2 | Ring M4, red | PN18-8R-C | 10 | 6.7 (×1), 6.8 (×2), 6.10 (×1), 6.27 (×1), 6.28 (×1) |
 | W4 | Ring M8, yellow | PN10-56R-D | 9 | 6.11 (×2), 6.12 (×1), 6.13 (×1), 6.14 (×1) |
 | W6 | Push-on 6.3 mm, yellow, for 10 AWG | DNF10-250FIB-D | 8 | 6.14 (×1), 6.24 (×1) |
 | W7 | Powerpole housing, red | 1327 | 3 | 6.11 (×2) |
@@ -295,8 +293,8 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | S5 | Flat washer M3 | 4513 | 12 | 9.21 (×2), 12.25 (×6) |
 | S6 | Button head M3 x 12 | 7221 | 6 | 11.5 (×4) |
 | S10 | Button head M3 x 10 | 7220 | 4 | 12.12 (×2) |
-| S11 | Split washer M3 | 4810 | 4 | 12.12 (×2) |
-| S12 | Nut M3 | 4773 | 4 | 12.12 (×2) |
+| S11 | Split washer M3 | 4810 | 4 | 12.13 (×2) |
+| S12 | Nut M3 | 4773 | 4 | 12.13 (×2) |
 | BS3 | Button head M4 x 40 (parking) | 6630 | 4 | 9.10 (×1), 9.11 (×3) |
 
 **cable vendor**
@@ -310,7 +308,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | V07 | Cable C07 button | C07 | 1 | not used |
 | V08 | Cable C08 LED board | C08 | 1 | 11.20 (×1) |
 | V09 | Cable C09 fan, with the fan CFM-8015CF-130-301 | C09 | 1 | 9.22 (×1) |
-| V16 | Cable C16 inverter mains output | C16 | 1 | 12.13 (×1) |
+| V16 | Cable C16 inverter mains output | C16 | 1 | 12.11 (×1) |
 
 **PCBWay**
 

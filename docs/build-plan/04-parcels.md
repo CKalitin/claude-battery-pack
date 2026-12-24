@@ -98,7 +98,7 @@ At the end of this section every part is counted, measured where it matters, and
 ### 4.4 DigiKey: the largest parcel
 *about a week ⚠️ · 75 min · live: nothing*
 
-**Why:** 62 kinds of parts in small bags with printed numbers. The bag's label is the only sure sign for the electronic ones, so nothing leaves its bag.
+**Why:** 61 kinds of parts in small bags with printed numbers. The bag's label is the only sure sign for the electronic ones, so nothing leaves its bag.
 
 **Big parts**
 
@@ -107,7 +107,7 @@ At the end of this section every part is counted, measured where it matters, and
 | [P5] ×1 | Contactor Sensata GV141BAX | 1 / 1 | round can, 59.9 mm across, two studs, red and black lead, 0.44 kg <!-- src: Sensata GV14 sheet --> | label says GV141BAX; two flanged M8 nuts in the box, flange at most 18.5 mm across; leads about 380 mm | 8 |
 | [P11a] ×1 | SB175 housing, grey | 1 / 1 | grey double plug body, marked for 175 A | grey, not another colour: colours don't mate with each other | 9 |
 | [P11b] ×2 | SB175 contact with 1/4-20 stud | 2 / 2 | silvered nose with a threaded stud and a D-shaped shoulder | stud 25.4 mm long, thread clean; both the same | 8, then 9 |
-| [P13b] ×1 | Outlet Qualtek 738W-X2/35 | 1 / 1 | black three-hole North American outlet that snaps in | label and size; snaps on both sides whole | 8, then 12 |
+| [P13b] ×1 | Outlet Qualtek 738W-X2/35 | 1 / 1 | black three-hole North American outlet that snaps in | label and size; snaps on both sides whole | 8, then 6 and 12 |
 | [P15] ×1 | Wall cord, 2.0 m | 1 / 1 | wall plug at one end, three-slot socket at the other | plug has three pins, jacket says 18 AWG | 8, 13 |
 | [P16a] ×1 | Antenna PRO-EX-348 | 1 / 1 | stub, 12 mm across, 28 mm long <!-- src: lid-parts.md, Abracon sheet --> | centre is a **socket**, thread inside (that is RP-SMA male) | 8, then 12 |
 | [P16b] ×1 | Antenna cable, 300 mm | 1 / 1 | thin coax, tiny push-on plug at one end, threaded jack at the other | length 295.5 to 304.5 mm; the jack's centre is a **pin** | 8, then 11 |
@@ -136,10 +136,9 @@ At the end of this section every part is counted, measured where it matters, and
 | Code | Part | Buy | How to recognise it |
 |---|---|---|---|
 | [W1] ×11 | Ring PN18-6R-C | 11 | red sleeve, small hole: M3 screw passes, M4 doesn't |
-| [W2] ×4 | Ring PN18-8R-C | 4 | red sleeve, 4.3 mm hole: M4 passes |
-| [W3] ×4 | Ring TE 35605 | 4 | yellow, 4.34 mm hole, wide tongue 9.5 mm |
+| [W2] ×10 | Ring PN18-8R-C | 10 | red sleeve, 4.3 mm hole: M4 passes |
 | [W4] ×9 | Ring PN10-56R-D | 9 | yellow, large hole: M8 passes |
-| [W20] ×3 | Ring PN10-8R-L | 3 | yellow, M4 hole. Don't mix with [W3]: read the bag |
+| [W20] ×3 | Ring PN10-8R-L | 3 | yellow, M4 hole. [W2] has the same hole but a red sleeve |
 | [W6] ×8 | Push-on DNF10-250FIB-D | 8 | yellow, fully covered, fits a 6.3 mm tab |
 | [W7] ×3, [W8] ×3 | Powerpole housings | 3 red, 3 black | red says 1327, black 1327G6 |
 | [W9] ×7 | Powerpole contacts, loose | 7 | silver, open barrel |
@@ -186,7 +185,7 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 1. Sort the bags into these five groups.
 2. Do the checks. Measure resistors through the opened bag's mouth and put them back.
 
-**Check:** 62 lines on the slip, 62 ticks. <!-- src: digikey.md "62 lines" -->
+**Check:** 61 lines on the slip, 61 ticks. <!-- src: digikey.md, list of 24 Dec after the change: ring 35605 is out -->
 **If it's wrong:** no spares exist for the contactor, the two SB175 contacts, the housing, the outlet, the wall cord, the antenna and its cable, the C13 plug and the 100 kΩ resistor. A fault there means a new order.
 
 ### 4.5 Defender and Fisheries Supply: fuse blocks and fuses
@@ -419,13 +418,14 @@ Nothing is tightened here, nothing is snapped in. The outlet is single: ⚠️ w
 | 17 | In-bar and + rail | [P5] | over the contactor's studs | flat on both, studs 26.7 mm apart <!-- src: Sensata GV14 sheet --> | |
 | 18 | End plates | a cut rod, [M4] | rod through all four holes; a nut in each pocket | rod slides; nut sits level or 0.07 mm proud at most <!-- src: README 0c --> | proud: file the nut's corner |
 | 19 | Diffuser | LED board | lay it on, a screw through each corner | four holes line up | |
+| 20 | Lid, outlet opening | the white 6-way plug of [V16], when it's here (4.14), and one loose ring [W2] | pass both through from outside | both go through: the plug is 23.7 × 10.5 mm <!-- src: README 17 (a) --> | file the paint off the edges, as in row 1 |
 
 1. Work down the table. Write the measured value beside the row.
 2. Put each bought part back into its bag at once.
 
 The bars' slots aren't tried on the real cells here: bare copper and charged cells meet for the first time in section 10, step by step.
 
-**Check:** 19 rows with a tick or a number.
+**Check:** 20 rows with a tick or a number. Row 20 may wait for the vendor's cables.
 **If it's wrong:** "ask" means: photograph it with the calipers on it and put it on the list for the design agent before section 9. A filed hole can't be undone.
 
 ### 4.13 The three boards
@@ -489,7 +489,7 @@ The button [P14] ×1 comes on C07 and isn't a separate part. C01 is the lead you
 | [W9] Powerpole contact | one contact | 7 / 4, and one goes in the trial | after the second bad one: a DigiKey order |
 | [W4] ring M8, yellow | one ring and about 10 mm of wire | 9, one left after the trials | a DigiKey order |
 | [W6] yellow push-on | one | 8, three left after the trials | a DigiKey order |
-| [W3] earth splice ring | one | 4 / 1, one or two go in the trial | a DigiKey order |
+| [W2] ring M4, red | one ring and about 10 mm of wire | 10 / 6, one goes in the trial, so three are left | a DigiKey order |
 | [W20] ring for the minus rail | one | 3 / 1, one goes in the trial | a DigiKey order |
 | [W11] C13 plug | clamp and jacket, if cut too short | 1 / 1 | a DigiKey order |
 | [C1] solder sleeve | one | 10 / 2, one goes in the trial | – |

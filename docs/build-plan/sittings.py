@@ -3,11 +3,11 @@ Class of a step: b = builds the pack; p = check or test that protects you or the
 import re, glob, os
 H = os.path.dirname(os.path.abspath(__file__))
 SIT = [("A", "Tools, work area, safety", "2 3", "nothing"), ("B", "Open and count each parcel", "4", "each parcel"),
-       ("C", "Sort and mark the cells", "5", "nothing, they're here"), ("D", "Trial crimps, then your own cables", "6.1-6.24", "DigiKey, Powerpole crimper; C10 also the vendor's C05"),
-       ("E", "Test the bought parts alone", "8", "each part, a bench supply"), ("F", "Flex and LED board", "7.1-7.5", "those boards, about 31 December to 8 January"),
+       ("C", "Sort and mark the cells", "5", "nothing, they're here"), ("D", "Trial crimps, then your own cables", "6.1-6.24 6.26 6.28", "DigiKey, Powerpole crimper; C10 also the vendor's C05"),
+       ("E", "Test the bought parts alone, wire the outlet", "8 6.27", "each part, a bench supply; 6.27 also the vendor's C16"), ("F", "Flex and LED board", "7.1-7.5", "those boards, about 31 December to 8 January"),
        ("G", "Metal, earth joints, power bay, decks", "9.1-9.21 9.23", "SendCutSend, from 5 January"), ("H", "Cell module, then its 24 h", "10", "F and G"),
        ("I", "Control board: solder, flash, test", "7.6-7.99", "the board, five vendor cables"), ("J", "Assembly 1: module, charger deck, front", "11.1-11.6", "G and H, a second person"),
-       ("K", "Assembly 2: power bay, inverter, board, leads", "9.22 6.25 11.7-11.99", "I and J"), ("L", "Fuse, strap, first close, lid, mains tests", "12.1-12.11 6.26 12.12 6.27 12.13 6.28 12.14-12.99", "K, a second person"),
+       ("K", "Assembly 2: power bay, inverter, board, leads", "9.22 6.25 11.7-11.99", "I and J"), ("L", "Fuse, strap, first close, lid, mains tests", "12.1-12.99", "K, a second person"),
        ("M", "First power, first charge, load test", "13", "L, a released pack image")]
 P = """2 3.4a 3.5 3.6 4 5.1 5.2 6.1a-6.5 6.14-6.22 6.23b 7.2 7.3 7.5 7.10 7.12 7.15 7.16 7.18-7.25 7.27-7.34 7.36 7.37 8.2-8.12 9.2a 9.13 9.19 9.23
 10.1 10.7 10.11 10.12 11.1 11.22 12.1 12.5 12.7 12.9 12.16-12.20 12.24 13.2-13.10""".split()
@@ -52,7 +52,7 @@ def check():
 def total(): return sum(mins(pick(x[2])) for x in SIT)
 def last(n): return max(s["k"][1] for s in S if s["k"][0] == n)
 def span(sp):
-    if sp.startswith("12.1-"): return f"12.1 to 12.{last(12)}, with 6.26 to 6.28"
+    if sp.startswith("12.1-"): return f"section 12"
     sp = re.sub(r"(\d+)\.99", lambda m: f"{m[1]}.{last(int(m[1]))}", sp)
     return ", ".join(x.replace("-", " to ") if "." in x else "section " + x for x in sp.split())
 def sitting_table():

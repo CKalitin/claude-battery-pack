@@ -324,7 +324,7 @@ The 250 A fuse protects the pack's copper from a short. It doesn't protect the b
 **Check:** three single connections through the inlet, three through the outlet, none crossed.
 **If it's wrong:** the plug doesn't go in: the shutters need both blades at once, push straight and firmly. L and N crossed in the cord: don't use it, get another one.
 
-Don't snap the outlet into the lid yet, and don't solder here: that's section 12, except the inlet's earth lead in section 6.
+Don't snap the outlet into the lid yet: that is 12.11, after its wires are on. The soldering is on the bench too: the inlet in 6.26 and 6.28, the outlet in 6.27.
 
 ### 8.13 Antenna and its jack, tried in the lid
 *README 17 (k) · 20 min · live: nothing*
