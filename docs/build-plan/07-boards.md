@@ -1230,7 +1230,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 <!-- src: main.c prints, led/design/bringup.md steps 7 and 9 -->
 **Any box outside its limit: stop, and the board stays on the bench.**
 
-**Alarming but normal at the first start:** the board is dark until you press the button. The page says that the charge is unknown, that the insulation monitor isn't calibrated, and shows a limit below 175 A: 157 A in today's program, 140 A from the first pack program on. After the contactor opens, the output can stay near pack voltage for minutes: measure, don't assume. The board switches itself off after 10 min open or 60 min closed without a load. **A number above a red E is a real fault.** <!-- src: firmware agent, 24 Dec; pc_idle.h -->
+**Alarming but normal at the first start:** the board is dark until you press the button. The page says that the charge is unknown, that the insulation monitor isn't calibrated, and shows a limit below 175 A: 157 A in today's program, lower if Chris picks that (MB-60). After the contactor opens, the output can stay near pack voltage for minutes: measure, don't assume. The board switches itself off after 10 min open or 60 min closed without a load. **A number above a red E is a real fault.** <!-- src: firmware agent, 24 Dec; pc_idle.h -->
 **If it's wrong:** `selftest INCOMPLETE … not_tested=M1,M2`: normal without mains. The LED chain is dark from one pixel on: that pixel or the one before it has a bad joint.
 **Stop if:** the console names a fault. Copy it.
 

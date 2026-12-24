@@ -237,7 +237,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 | Front black after a full charge too | one pair stopped the charge | page shows one pair ahead | several full charges. It balances slowly, about 42 h per 1 % |
 | Page gone, pack still running | phone changed its Wi-Fi, or you're too far | press: the display lights | go nearer. The button always works |
 | It switched off by itself | 60 min without a load, or 10 min open | nothing in the page's last fault | press. If you **don't know why** it opened: check the 50 A fuse first, 14.3 |
-| Contactor opens under load, no fault | a pair under 2.90 V for 5 s, over 157 A, or over 140 A for more than about 30 s | page, last pair voltages | charge it, or a smaller load |
+| Contactor opens under load, no fault | a pair under 2.90 V for 5 s, or more current than the limit the page shows | page, last pair voltages | charge it, or a smaller load |
 | Outlet dead, DC outlet works, no fault | the firmware hasn't switched the inverter on, or the inverter's own protection | 13.5 | unplug the load, contactor open for 10 min, close again |
 | Lamp flickers or stays off | the inverter's saving mode | a bigger load works | use a bigger load |
 | Inverter stops after a while | too hot | probe or hand: lid hot at the DC end | cool down, stay under 250 W |
