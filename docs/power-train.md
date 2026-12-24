@@ -463,3 +463,39 @@ Highest continuous current without airflow, end of a full discharge:
 
 - Ring rating 105 °C (Panduit nylon). Smallest margin 11 K, and only at 175 A without airflow.
 - C11's push-on end at the charger relay isn't in this model; it is watched by hand in the first charge (build plan 13.8).
+
+### 175 A only above 20 % charge (24 Dec 2026, firmware 1846)
+
+EVE's 30 s pulse table, as the firmware reads it, allows 1.5C at 20 % charge and 0 °C or warmer, but 0.75C (157 A for the pair) below 20 % or when the charge level is unknown. So 175 A runs from full to 20 %: 168 Ah, 58 min; then the limit falls to 157 A and the contactor opens. 40 to 150 A isn't affected. EVE's table for continuous current is below; the firmware doesn't use it yet.
+
+The temperature run may therefore stop at about 25 % (54 min). Calculated hottest joint, no airflow (`run175.py`):
+
+| Room | 30 min | 54 min | 58 min | 71 min (empty) | Warmest cell, 54 against 71 min |
+|---|---|---|---|---|---|
+| 25 °C | 108.0 °C | 110.8 °C | 111.0 °C | 111.7 °C | 44 against 49 °C |
+| 40 °C | 123.8 °C | 126.6 °C | 126.8 °C | 127.5 °C | 59 against 64 °C |
+
+At 175 A in a 40 °C room the cells themselves pass the board's 60 °C limit at about 20 % charge. With EVE's continuous table in the firmware (below) the limit there is 56.7 °C, reached after about 46 min with 36 % charge left. At 140 A it is 58.3 °C, reached only at about 2 %. In a 25 °C room neither is reached. All calculated, even with perfect joints.
+
+**EVE's continuous discharge table,** in C per cell; the pair is 210 A at 1C. Source: PBRI-LF105-D06-01 **version D**, table 12, p. 21 ([copy](https://www.rcscomponents.kiev.ua/datasheets/PBRI-LF105-D06-01-2022-1.pdf), read 24 Dec). ⚠️ Rev E, the governing one, couldn't be opened again (its address now gives 404), so check it before the values go into firmware.
+
+| Cell temperature | Charge 5 % | 10 % | 20 % | 30 % and more |
+|---|---|---|---|---|
+| −20 °C | 0.06 | 0.12 | 0.25 | 0.5 |
+| 0 °C | 0.25 | 0.5 | 0.56 | 0.56 |
+| 25 to 55 °C | 0.38 | 0.75 | 1 | 1 |
+| 65 °C | 0 | 0 | 0 | 0 |
+
+What that means for the pair, straight lines between EVE's points (ours):
+
+| Current | Coldest cell at least | Warmest cell at most | Charge at least (25 °C) |
+|---|---|---|---|
+| 120 A | 1 °C | 59 °C | 7.6 % |
+| 140 A | 6 °C | 58 °C | 8.9 % |
+| 150 A | 9 °C | 57 °C | 9.6 % |
+| 157 A | 11 °C | 57 °C | 10 % |
+| 175 A | 16 °C | 56 °C | 13.4 % |
+
+So a warm room and a charged pack allow 175 A continuous, but **a fixed 140 A limit is above EVE's table when the cells are colder than about 6 °C or almost empty.** The proposed 40 A first-use limit (0.19C) is inside it down to −20 °C at 20 % charge or more, and in a warm room down to about 2.5 %.
+
+**How the firmware would use it** (agreed with firmware, 24 Dec, 1876; needs Chris's answer on MB-60): straight lines between EVE's points, coldest and warmest sensor; the charge part only down to the 5 % row (0.38C, 80 A), because a charge count that has drifted would otherwise cut small loads, and below that the cell voltage decides (2.90 V for 5 s), which departs from EVE's table; charge level unknown: temperature part only; the page shows the present limit and warns before it is reached.

@@ -698,7 +698,7 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 8. One small drop of Loctite on the thread, none on the nylon. No metal washer.
 9. Nut outside. Hold the inner hex with one spanner, turn the nut with the other: **0.8 to 1.1 N·m**, which is two fingers on a short spanner, no more. ⚠️ The orders have no torque tool that takes an 8 mm nut. <!-- src: README 17 (k): 7 to 10 in-lb -->
 
-**Check:** ohmmeter, jack's outer thread to the lid stud: **open.** `reading ____`
+**Check:** ohmmeter, jack's outer thread to the lid stud: **open.** `reading ____` Only the two nylon washers keep them apart, less than 1 mm of it, and the jack is joined to the pack's minus side. <!-- src: docs/reviews/worst-gaps-2026-12-24.md finding 2 -->
 **If it's wrong:** it beeps: a shoulder isn't in the hole or is cut. Nut off, new washers. You have two spares. Loctite 243 on a nut that you undo at once is no problem. Wipe it and use a new drop.
 
 **Stop if:** the reading isn't open. The lid doesn't go on like that.

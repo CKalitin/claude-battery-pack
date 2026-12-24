@@ -314,7 +314,7 @@ Only this one thin black ring is on the bolt.
 1. Cover the whole copper strip and the contactor with cardboard. From here you work on bare pack +.
 2. Fold the Mylar back at the front and take the cap off the + raised end and its M10 bolt. They are 52 mm from the front plate, in the middle of the pack.
 3. Right way round: the block's small M8 stud points up and lies on the converter side of the M10 bolt.
-4. Drop the G10 key into the slot in front of the bolt, high end toward the converter side, until it stands on the bay plate. It keeps the block from turning and stands between it and the in-bar. **No key, no block:** turned far enough, the block's foot touches the in-bar and goes round the main fuse. <!-- src: bay17.g10_key, 24 Dec: stops the block at about 3.5 degrees -->
+4. Drop the G10 key into the slot in front of the bolt, high end toward the converter side, until it stands on the bay plate. It limits how far the block can turn and stands between it and the in-bar. Nothing holds it down until the main fuse is in, so check that it still stands on the plate before you fit the Z-strap. **No key, no block:** turned far enough, the block's foot touches the in-bar and goes round the main fuse. <!-- src: bay17.g10_key; docs/reviews/worst-gaps-2026-12-24.md: up to 7.9 degrees of turn with the key, worst gap 2.88 with it and 0.55 without while the strap is off -->
 5. Lower the block over the bolt, beside the key. The raised end of the + bar lies under the block's fuse strap, flat, with no gap. Turn the nut on by hand.
 6. Tighten to **8.1 N·m** (72 in-lb) ⚠️, never above 8.47 N·m. The block may turn a little until it leans on the key. The wrench is ±4 %, so 8.1 can't pass the maximum. That maximum is Blue Sea's only published figure, and it is given for the small studs. Paint a stripe. <!-- src: docs/torque.md row 5191 / 2151 mounting; README step 8 -->
 7. Take the wrench away before you do anything else. Look down: the key stands upright between the block and the in-bar over the block's whole length, and there are **at least 5 mm** from the block's foot to the in-bar (the model has 7). Less: loosen, turn it back, tighten again. <!-- src: worst_gaps17.py 24 Dec: 7.0 nominal, 2.5 worst case -->
@@ -581,6 +581,18 @@ The order is J2, J3, J5, J6, J4, so that a wrong header is already full or a cab
 
 6. **J6**, converter-side edge near the rear, 6-way, yellow label "RELAY J6": C05. Then look at **J7** beside it, 2-way, "INV REMOTE": C06, plugged on the bench, is still home.
 7. **J4**, middle of the strip-side edge, about 70 mm behind J3, 2-way, "GV14 COIL": C04 from the contactor. **Before it goes in, check by eye:** the wires in your hand are **red and black**, and J7 already holds **white and brown**. No meter reading can do this, because no maker's value exists for the coil through its electronics. J6 must be full too: the white and brown plug would also enter it. <!-- src: pin-check-AH sections 3 and 5 --> In any later service it comes out first.
+   - **First measure the plug, still loose in your hand.** Why: its black wire is the one the board pulls to minus to close the contactor. Pinched against pack − or the case, it holds the contactor closed, and neither the board nor the button can open it. Meter on DC volts first: below 1 V everywhere. Then on ohms:
+
+| C04 plug, not plugged in | Limit | Reading |
+|---|---|---|
+| pin 2 (black) to the main − joint | open | reading ____ |
+| pin 2 (black) to bare metal of the case | open | reading ____ |
+| pin 1 (red) to the main − joint | open | reading ____ |
+| pin 1 (red) to bare metal of the case | open | reading ____ |
+
+   - Any reading that isn't open: don't plug it in. Find the pinched spot first. Look along both wires from the contactor to the board: no sharp edge, no screw head, nothing pressing on them.
+<!-- src: pcb agent, 24 Dec, message 1844 point 6 (X2 to pack minus closes the contactor, Q801 and Q802 can't open it); sheet C04: 1 = X1 red, 2 = X2 black; the coil is separate from the contacts, so an unplugged C04 floats -->
+
 8. Leave the 2-way header J8 at the rear edge empty. It is for the lid button, in section 12.
 9. Leave the wrapped B+ ring lying toward the main fuse block, not on it.
 10. Set the meter back to **DC volts** now, before anything else is touched.
@@ -729,6 +741,14 @@ Lengths are the finished cable lengths. "Past" is the order in which the lead me
 8. **Mains to low voltage: at least 6 mm.** Look here: C15 to the place of the Z-strap, near the front: 6.4 mm in the model with the lid on. Now C15 still goes up the converter-side wall with the inlet hanging outside, so you look again in 12.25, as the lid goes down. Nothing thin may lie against C15.
 9. **Earth leads:** every ring near the wall top points inward and down, none stands above the wall top or outward. The lid's edge passes 3.9 mm from them.
 10. **Height:** measure up from the wall top with the plastic ruler. Apart from the SB175 and the two plates, nothing stands more than 19 mm above it. The lid clears the highest header by 1.0 mm.
+11. **Coil cable C04 once more, now that its four ties are on.** A tie is what pinches a wire. Press the latch, pull **J4** out, and measure at the loose plug, on ohms. Then J4 back in until it clicks, red and black wires, printed name GV14 COIL.
+
+| C04 plug, not plugged in | Limit | Reading |
+|---|---|---|
+| pin 2 (black) to the main − joint | open | reading ____ |
+| pin 2 (black) to bare metal of the case | open | reading ____ |
+
+   Not open: leave J4 out, cut the four C04 ties one at a time and measure after each. The one that clears it sat on the pinched place. <!-- src: pcb agent, 24 Dec, messages 1844 and 1871; ties 8 to 11 above -->
 
 <!-- src: versions/v17-option-d/clearance.txt; README 15a -->
 

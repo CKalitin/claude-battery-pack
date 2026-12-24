@@ -1,5 +1,7 @@
 # DigiKey.ca list, 24 December 2026
 
+**HOLD, don't pay yet (24 Dec):** waits for Chris's answers on the shunt cable's plug (2x4: add 39-01-2080 ×1 and 39-00-0038 ×10) and on ready-made power leads (lines would come out).
+
 **Cart changed and read back after a reload, 24 Dec 16:35 Vancouver: 61 lines, subtotal CAD 875.16, total CAD 978.17 with tax, shipping free (over CAD 100).** Every part number, quantity and line price matches this list, and every line says "Immediate". A limit on shipping to Canada could still show at checkout ⚠️.
 
 What changed: the lid's earth joint is four single rings instead of one splice ring, so PN18-8R-C (298-15509-ND) went from 4 to **10** (6 fitted, 1 for the trial crimp, 3 spare) and TE 35605 (A27279-ND) came out.
