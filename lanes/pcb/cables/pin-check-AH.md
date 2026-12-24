@@ -108,7 +108,7 @@ Joined number to number, the shunt gives no data; probably no lasting damage ⚠
 ## 4. Wrong ring, tab, contact or lug
 | What | Connects | Result | Can it happen? | Prevention |
 |---|---|---|---|---|
-| **C02 red and orange rings swapped** | pack + reaches the inverter side through the board: F202, R911 (10 Ω, 5 W), two transistor body diodes, F201 | contactor open: up to 1.3 A and **16 W in a 5 W resistor, and the transistor diodes are rated 0.8 A. F202 (2 A) doesn't open. The board can overheat: burn or fire risk.** Less if the inverter draws less. The inverter bus is live though the pack looks off (calc) | **yes:** both rings are M8 and both wires reach (72 and 52 mm, cables 162 and 150) | **meter reading 1;** colour; ring tag |
+| **C02 red and orange rings swapped** | pack + reaches the inverter side through the board: F202, R911 (10 Ω, 5 W), two transistor body diodes, F201 | contactor open: up to 1.3 A and **16 W in a 5 W resistor, and the transistor diodes are rated 0.8 A. F202 (2 A) doesn't open. The board can overheat: burn or fire risk.** That lasts only while something loads the inverter side; with no load it falls within about 0.2 s, but that side stays live. The inverter bus is live though the pack looks off (calc) | **yes:** both rings are M8 and both wires reach (72 and 52 mm, cables 162 and 150) | **meter reading 1;** colour; ring tag |
 | **C02 black on the 5191 stud** | pack + to pack − through C02's black wire, the board's ground and C01's thin black wire; only the 250 A main fuse limits it | **fire:** the wires burn before that fuse is sure to open; about 200 to 300 A (reviewer's estimate ⚠️) | **yes** (72 mm, cable 380) | meter reading 1; the black ring goes on node A at step 7 |
 | C02 black on the 2151 inverter stud | LOAD+ on board ground | precharge should fail; if the contactor closes, a thin wire may burn before the 50 A fuse opens ⚠️ | yes | meter reading 1 |
 | C02 red or orange on node A | – | – | **can't reach** (231 mm, cables 162 and 150) | – |
@@ -140,7 +140,7 @@ Joined number to number, the shunt gives no data; probably no lasting damage ⚠
 A fresh reviewer (Opus) got only the source files, not these conclusions or pcb's.
 - **Agrees:** every pin of C02 to C17, both boards and the flex; the pin 1 and mirror views; which cables can't reach which headers.
 - **Added by the review:** C01's different numbering at the shunt pigtail; the black C02 ring on the 5191 stud as the fire case (the draft wrongly treated it as unlikely); one red and one black Powerpole swapped; rings that bypass the contactor or the shunt; C16 forced in backwards; C06 and C07 swapped.
-- **Disagreed, settled from the board file:** the review called swapped red and orange C02 rings harmless because Q901 and Q902 are "back to back". They aren't: both face the same way (source to pack +, drain to LOAD+), so their body diodes conduct from LOAD+ to pack +. pcb's bench check 15 says the same. The row stays as a fire risk.
+- **Disagreed, settled from the board file:** the review called swapped red and orange C02 rings harmless because Q901 and Q902 are "back to back". They aren't: both face the same way (source to pack +, drain to LOAD+), so their body diodes conduct from LOAD+ to pack +. pcb confirmed it from the netlist (24 Dec). The row stays as a fire risk.
 - **Wording only:** the sheets call C02's B+ and LOAD+ "unfused". They sit behind the 250 A and 50 A fuses, which don't protect 18 AWG wire, so the length limits stay.
 
 ## Sources
