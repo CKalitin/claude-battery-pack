@@ -24,7 +24,7 @@ watch-for mail "NextPCB cable quote (PCB-30)" --from nextpcb.com --subject "quot
 ## Cables (rev AD, details in `lanes/pcb/cables/README.md`)
 - **Lengths VOID:** C06, C09, C13, C14, C16 (inverter sockets were drawn in the wrong place). `--quote` is refused while `VOID` in `make_sheets.py` isn't empty.
 - **Fine for quoting:** C02, C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
-- **C13, C14 blocked:** two 10 AWG wires per pole, each with its own PN10-56R-D, two rings per stud (main-battery's choice; routes not proven). Ring search and buy-list effect: cables README, rev AD.
+- **C13, C14 blocked:** two 10 AWG wires per pole, each with its own PN10-56R-D, two rings per stud (main-battery's choice; routes not proven). Measure the first ring before cutting. Details: cables README, rev AD.
 - **Don't cut yet:** C10 to C12; buy list on hold.
 - **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
 

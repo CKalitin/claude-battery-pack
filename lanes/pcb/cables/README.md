@@ -44,7 +44,7 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 
 | Way | Numbers | Result |
 |---|---|---|
-| **Two PN10-56R-D, both barrel-up, at different angles** | 2151: 237° and 280 to 310°. Node B: C12 at 345°, C14 at 103° and 60° | **Chosen.** Each ring keeps its listed use, one 10 AWG wire. No new part or tool |
+| **Two PN10-56R-D, both barrel-up, at different angles** | 2151: 237° and 305°. Node B: C12 at 345°, C14 at 60° and about 120° or more ⚠️ (not tested) | **Chosen.** Each ring keeps its listed use, one 10 AWG wire. No new part or tool |
 | Two PN10-56R-D back to back, lower one turned over | Same rings, same direction | Lost: main-battery's model fails at both studs |
 | One TE 31808 (8 AWG, M8) for both wires | 20,730 CMA in a 13,100 to 20,800 barrel; bundle about 4.2 to 4.4 mm ⚠️ in a 4.37 mm minimum ID; tool USD 1,553.70 | Lost: 0.3 % area margin, the bundle may not go in, and the tool costs too much for two crimps |
 | One TE 33462 (8 AWG, M8) | Same barrel as 31808; 15.09 wide, 29.67 long | Lost: same barrel problem, and larger |
@@ -64,13 +64,19 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 | PN10-56R tongue thickness | 1.02, no tolerance | ✓ Panduit A41186 rev 14, note 2A |
 | PN10-56R width; hole centre to sleeve end | 13.2 ±0.3; 24.1 ±1.0 | ✓ same |
 | PN10-56R C radius (in the figure: hole centre to about where the housing starts) | 9.7 ±0.5 | ✓ value; meaning read from the figure |
-| PN10-56R barrel or sleeve OD, and its height against the tongue | not given; the figure isn't to scale. The model's 8.4 is ⚠️ | measure a ring |
+| PN10-56R barrel or sleeve OD, and its height against the tongue | not given; the figure isn't to scale. The model's 8.4 is ⚠️ | measure a ring (open item below) |
 | 2151 stud tip above the tab's underside; body top | 44.5; 11.0 | ✓ [Blue Sea drawing](https://d2pyqm2yd3fw2i.cloudfront.net/files/resources/dimensioned_drawing/5191.jpg). Usable thread length isn't given |
 | Stud above the fuse | 17.2 | with a 16.3 fuse ⚠️ (reseller drawings) |
-| Thread left past the nut, 2151 | about 6.3 | 17.2 less two tongues (2.04), C02's ring (0.8, Panduit A41543), washer (1.6), nut (6.5). main-battery's own figure: about 5 |
+| Thread left past the nut, 2151 | about 6.3 | 17.2 less two tongues (2.04), C02's ring (0.8, Panduit A41543), washer (1.6), nut (6.5). main-battery agrees, subject to the fuse height ⚠️ |
 | Thread left past the nut, node B | about 6.6 | main-battery, M8 × 25 bolt; not rechecked here |
 
-**Not proven yet (main-battery):** routes at 13.4 mm bend radius, lifting the fuses out, the assembly order.
+**Angles (main-battery, 24 Dec):** the sleeve OD and where the sleeve starts have no source, so it allows for sleeves up to 9.5 mm OD starting 9.5 mm from the hole centre. That needs about 60° between two rings.
+- **2151 inverter stud:** 237° and 305°, 2.9 mm between the sleeves. 320° hits the contactor.
+- **Node B:** C12 at 345°, C14's second ring at 60°. The first ring's earlier 103° is withdrawn: it has to open to about 120° or more, not tested yet.
+
+**Open**
+- **Measure the first PN10-56R-D in hand before cutting any C13 or C14 wire:** sleeve OD, distance from the hole centre to the sleeve start, and barrel height against the tongue. Redo the angles if the OD is over 9.5 mm or the sleeve starts closer than 9.5 mm (Panduit's C is 9.7 ±0.5, so it could be 9.2).
+- **main-battery still has to prove:** the angle of C14's first ring, routes at 13.4 mm bend radius, lifting the fuses out, the assembly order.
 
 **Buy list: on hold, waits on routes; no quantity changed.** It covers one wire per pole today:
 
