@@ -188,7 +188,7 @@ HORIZ = {"screws_fan": (Vector(-1, 0, 0), 8.0, 50.0),
          "screws_panelmount": (Vector(1, 0, 0), 6.0, 30.0),   # step 3: 2 mm hex L-key (short leg 15 ⚠️ + head + fingers) in the 32 mm gap to the parked front plate
 }
 # Torque tools on the PE bond joints (review-pebond2 MAJOR 1: an L-key can't hold 0.4 N·m against a 0.9 N·m torque-out). Envelopes from the makers' listings:
-# 24 Dec: Multicomp Pro MP014810 0.1-1.2 N·m and MP014811 1-6 N·m, ±6 %, handles Ø36 x 180 / 195, 1/4" hex. Modelled: bit tip Ø4 x 10, 1/4" shank Ø7.4 x 40, hand Ø55 x 180.
+# 24 Dec: Multicomp Pro MP014810 0.1-1.2 N·m and MP014811 1-6 N·m, ±6 %, handles Ø36 x 180 / 195, 1/4" hex. Modelled: the whole 50.8 mm bit as Ø7.4 (its thin tip is not published), 38 exposed; nose Ø26 x 70 ⚠️ (scaled from the photo: about Ø23 x 80); hand Ø55. T3: 7 mm deep socket Ø12 x 50 (McMaster 7195A42), adaptor 25 exposed (real one 69.9 long, so more), same nose.
 # (before) WIHA: Wiha TorqueVario-S 0.1-0.6 N·m (order no. 36850, ±6 %), handle Ø23 x 127 mm, 195 mm overall, 4 mm micro-bit drive (Wiha GB catalog table,
 #   Hoffmann 36850, read 2026-12-04) + Wiha micro-bit 2.0 mm hex. Modelled: bit Ø4 x 28, holder Ø10 x 40 ⚠️ (195 - 127 = 68 split assumed), handle +
 #   gripping hand Ø50 x 127 (handle Ø23, maker's packed width 35). Coaxial with the screw, on its inward normal.
@@ -313,10 +313,10 @@ def tether_check(dx_scale=1.0, cuts=None, chord=False):
 
 def wiha(p0, dv):
     pl = lambda d0: Plane(origin=p0 + dv * d0, z_dir=dv)
-    return Solid.make_cylinder(2.0, 11.0, pl(-1.0)) + Solid.make_cylinder(3.7, 40.0, pl(10.0)) + Solid.make_cylinder(27.5, 180.0, pl(50.0))
+    return Solid.make_cylinder(1.1, 1.0, pl(-1.0)) + Solid.make_cylinder(3.7, 38.0, pl(0.0)) + Solid.make_cylinder(13.0, 70.0, pl(38.0)) + Solid.make_cylinder(27.5, 110.0, pl(108.0))
 def wiha5(p0, dv):
     pl = lambda d0: Plane(origin=p0 + dv * d0, z_dir=dv)
-    return Solid.make_cylinder(6.0, 50.0, pl(0.0)) + Solid.make_cylinder(5.5, 25.0, pl(50.0)) + Solid.make_cylinder(27.5, 195.0, pl(75.0))
+    return Solid.make_cylinder(6.0, 50.0, pl(0.0)) + Solid.make_cylinder(5.5, 25.0, pl(50.0)) + Solid.make_cylinder(13.0, 70.0, pl(75.0)) + Solid.make_cylinder(27.5, 125.0, pl(145.0))
 def cdi(p0, dv, ang):
     pl = lambda d0: Plane(origin=p0 + dv * d0, z_dir=dv)
     side = dv.cross(Vector(0, 0, 1)).normalized()
