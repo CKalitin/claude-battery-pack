@@ -1,4 +1,4 @@
-# Cable assemblies for NextPCB (rev AC, 2026-12-24)
+# Cable assemblies for NextPCB (rev AD, 2026-12-24)
 
 > **The lengths of C06, C09, C13, C14 and C16 are VOID (24 Dec). Don't cut, order or produce to them**, whether from this page, the sheets, `bom.csv`, any quote package or the home-build buy list. See "rev AC" below.
 
@@ -13,7 +13,7 @@
 - **Length datum** (on every sheet): housing mating face; ring hole centre; ferrule tip; FASTON receptacle tip; flag FASTON tab centreline; part leads as supplied (fan: where the lead leaves the body, vendor trims).
 - **Tolerance:** the Length column governs; default +10/-0. B+ 135 -0/+5, LOAD+ 110 +0/-5, AC_SENSE 150 -0/+5.
 - **W3:** B+ 140 max (housing face to ring hole centre) + 35.0 board copper = 175 <= 178; LOAD+ 110 + 31 = 141.
-- **Wire classes:** UL1569 22/20 AWG 300 V 105 C (signal); UL1015 18 AWG 600 V 105 C (power taps, AC sense, mains); 10 AWG: CNC Tech 1332 FEP 300 V 200 C, OD 3.68 on C10-C14 (PP45 261G2-LPBK limit OD <= 4.45 mm; UL1015 10 AWG is 4.5-4.9 mm); fan's own UL1007 26 AWG.
+- **Wire classes:** UL1569 22/20 AWG 300 V 105 C (signal); UL1015 18 AWG 600 V 105 C (power taps, AC sense, mains); 10 AWG: CNC Tech 1332 FEP 300 V 200 C, OD 3.68 ⚠️ (distributor listing, to be measured) on C10-C14 (PP45 261G2-LPBK limit OD <= 4.45 mm; UL1015 10 AWG is 4.5-4.9 mm); fan's own UL1007 26 AWG.
 - Lengths: main-battery's model centrelines + 50 mm, rounded up to 10 (harnesses.md 3b; + 150 mm loop on lid leads), except B+ 135, LOAD+ 110, AC sense 150. C04 is an adapter to a solder-sleeve splice; Chris cuts the GV14's own leads (rev M). "MPN OPEN" means the class is specified and the vendor proposes the part.
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
 
@@ -36,13 +36,67 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 | CN301 (remote) | 63.5 | 63.3 |
 | CN500 (AC out) | 78 | 77.6 |
 
-### Pack-end ring for C13 and C14: two 10 AWG wires in one barrel (proposal, nothing ordered)
+## 2026-12-24 rev AD: pack-end rings for C13 and C14
 
-- **Maker's permission ✓:** TE Connectivity SOLISTRAND. Its [product page](https://www.te.com/usa-en/products/brands/solistrand.html) says wires can be combined "as long total CMA (Circular Mil Area) falls within specification". Catalog 65505 (rev. 9-00) p. 4 says to choose by the wires' total area, and works an example with two stranded wires.
-- **Area:** our wire, 41 strands of 0.0159 in, is 10,365 CMA in TE's table. Two make 20,730 CMA. The 8 AWG barrel takes 13,100 to 20,800, so it fits by 0.3 %. The 6 AWG barrel starts at 20,800, so it's just out of range. ⚠️ Confirm the real strand count and diameter.
-- **Limits:** UL lists the ring for one 8 AWG stranded wire. No TE document found names two 10 AWG as such.
+**Choice (main-battery, 24 Dec): two Panduit PN10-56R-D per stud, one 10 AWG wire in each, both barrel-up, tongues stacked, leaving at different angles. No single-barrel ring. Open, waits on main-battery's routes;** C13 and C14 stay blocked. Nothing is ordered.
 
-| TE part (mm) | [31808](https://www.te.com/en/product-31808.html), proposed | [33462](https://www.te.com/en/product-33462.html) | [33466](https://www.te.com/en/product-33466.html), out of range |
+**Need:** the inverter's DC input has two contacts per pole, so each pole gets two 10 AWG wires (41 A together) that must share one M8 stud: the 2151 inverter stud for C13, shunt node B for C14.
+
+| Way | Numbers | Result |
+|---|---|---|
+| **Two PN10-56R-D, both barrel-up, at different angles** | 2151: 237° and 305°. Node B: C12 at 345°, C14 at 60° and about 120° or more ⚠️ (not tested) | **Chosen.** Each ring keeps its listed use, one 10 AWG wire. No new part or tool |
+| Two PN10-56R-D back to back, lower one turned over | Same rings, same direction | Lost: main-battery's model fails at both studs |
+| One TE 31808 (8 AWG, M8) for both wires | 20,730 CMA in a 13,100 to 20,800 barrel; bundle about 4.2 to 4.4 mm ⚠️ in a 4.37 mm minimum ID; tool USD 1,553.70 | Lost: 0.3 % area margin, the bundle may not go in, and the tool costs too much for two crimps |
+| One TE 33462 (8 AWG, M8) | Same barrel as 31808; 15.09 wide, 29.67 long | Lost: same barrel problem, and larger |
+| One TE 33466 (6 AWG, M8) | Barrel starts at 20,800 CMA; ID 5.89 minimum | Lost: our 20,730 CMA is below its range |
+| One Thomas & Betts Sta-Kon ring | UL two-wire list excludes bare rings ([catalogue](https://www.onlinecomponents.com/productfiles/mf-tb/5cat3_stakon_bookmarked.pdf), PDF p. 8) | Lost: no approval for two wires |
+| One Panduit or Burndy ring for both wires | Keyword search of Panduit's termination catalogue and Burndy's compression section only ⚠️ | No permission found |
+
+**What the makers say about two rings on one stud**
+- **Blue Sea 2151 ✓:** "Isolated stud design uses standard M8 hardware and permits stacking of terminals" ([product page](https://www.bluesea.com/products/2151)). It gives no count or thickness limit. Maximum torque is 8.47 N·m.
+- **Number of terminals ⚠️:** Blue Sea's FAQ for its [PowerPost 2003](https://www.bluesea.com/products/2003/PowerPost_-_3_8in-16_Stud/FAQ) says "The ABYC recommends no more than 4 terminals per stud." That is another product, and ABYC itself was not read. Each of our studs has 3: on the 2151, C13's two and C02's LOAD+; on node B, C12's and C14's two.
+- **Panduit: nothing found, for or against.** Checked: drawing A41186 rev 14; keyword searches of the [termination catalogue](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2435/Catalog%20Termination.pdf) (124 pages) and the [Pan-Term selection guide](https://www.panduit.com/content/dam/panduit/en/products/media/3/73/673/9673/111089673.pdf); two web searches.
+
+**Dimensions (mm)**
+
+| Item | Value | Source |
+|---|---|---|
+| PN10-56R tongue thickness | 1.02, no tolerance | ✓ Panduit A41186 rev 14, note 2A |
+| PN10-56R width; hole centre to sleeve end | 13.2 ±0.3; 24.1 ±1.0 | ✓ same |
+| PN10-56R C radius (in the figure: hole centre to about where the housing starts) | 9.7 ±0.5 | ✓ value; meaning read from the figure |
+| PN10-56R barrel or sleeve OD, and its height against the tongue | not given; the figure isn't to scale. The model's 8.4 is ⚠️ | measure a ring (open item below) |
+| 2151 stud tip above the tab's underside; body top | 44.5; 11.0 | ✓ [Blue Sea drawing](https://d2pyqm2yd3fw2i.cloudfront.net/files/resources/dimensioned_drawing/5191.jpg). Usable thread length isn't given |
+| Stud above the fuse | 17.2 | with a 16.3 fuse ⚠️ (reseller drawings) |
+| Thread left past the nut, 2151 | about 6.3 | 17.2 less two tongues (2.04), C02's ring (0.8, Panduit A41543), washer (1.6), nut (6.5). main-battery agrees, subject to the fuse height ⚠️ |
+| Thread left past the nut, node B | about 6.6 | main-battery, M8 × 25 bolt; not rechecked here |
+
+**Angles (main-battery, 24 Dec):** the sleeve OD and where the sleeve starts have no source, so it allows for sleeves up to 9.5 mm OD starting 9.5 mm from the hole centre. That needs about 60° between two rings.
+- **2151 inverter stud:** 237° and 305°, 2.9 mm between the sleeves. 320° hits the contactor.
+- **Node B:** C12 at 345°, C14's second ring at 60°. The first ring's earlier 103° is withdrawn: it has to open to about 120° or more, not tested yet.
+
+**Open**
+- **Measure the first PN10-56R-D in hand before cutting any C13 or C14 wire:** sleeve OD, distance from the hole centre to the sleeve start, and barrel height against the tongue. Redo the angles if the OD is over 9.5 mm or the sleeve starts closer than 9.5 mm (Panduit's C is 9.7 ±0.5, so it could be 9.2).
+- **main-battery still has to prove:** the angle of C14's first ring, routes at 13.4 mm bend radius, lifting the fuses out, the assembly order.
+
+**Buy list: on hold, waits on routes; no quantity changed.** It covers one wire per pole today:
+
+| Line | Part | On the list | Needed with two wires per pole | To keep today's spares |
+|---|---|---|---|---|
+| 4 | PN10-56R-D ring | 8 | 6 | 10 |
+| 7 | 1327 red housing | 2 | 2 | 3 |
+| 8 | 1327G6 black housing | 2 | 2 | 3 |
+| 9 | 261G2-LPBK contact | 5 | 4 | 7 |
+| 18 | Red 10 AWG | 4 ft | about 3.5 ft ⚠️ | 5 ft |
+| 19 | Black 10 AWG | 2 ft | about 1.9 ft ⚠️ | 3 ft |
+
+So the list already covers the bare count, but with fewer spares, and the black wire has only about 30 mm over. The wire figures use the void lengths, so redo them with the new ones. Keeping today's spares adds about CAD 21 at the list's prices.
+
+### Data behind the single-ring options
+
+- **TE's permission ✓:** the [SOLISTRAND page](https://www.te.com/usa-en/products/brands/solistrand.html) says wires can be combined "as long total CMA (Circular Mil Area) falls within specification". Catalog 65505 (rev. 9-00) p. 4 says the same with a worked example. UL lists 31808 for one 8 AWG stranded wire only.
+- **Our wire:** 41 strands of 0.0159 in is 10,365 CMA in TE's table, so 20,730 for two. ⚠️ The strand count is from the distributor.
+
+| TE part (mm) | [31808](https://www.te.com/en/product-31808.html) | [33462](https://www.te.com/en/product-33462.html) | [33466](https://www.te.com/en/product-33466.html) |
 |---|---|---|---|
 | Barrel | 8 AWG | 8 AWG | 6 AWG |
 | Hole | 8.33 ±0.13 | 8.33 | 8.33 ±0.13 |
@@ -51,13 +105,10 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 | Barrel OD max / ID min | 7.52 / 4.37 | 7.52 / 4.37 | 9.37 / 5.89 |
 | Hole centre to barrel end, max | 20.07 | 22.05 | 23.65 |
 | Overall length, max | 27.28 | 29.67 | 31.65 |
-| Drawing | F3 | H3 | N3 |
+| Drawing revision | F3 | H3 | N3 |
 
-- **Fit ⚠️:** the two stripped conductors bundle to about 4.2 to 4.4 mm, against 4.37 mm minimum ID, so a sample must prove it. The insulation stays outside the barrel: 7.4 mm across both wires at OD 3.68, 8.9 mm at 4.45. Strip 9.12 to 9.94 mm (31808 drawing, note 4).
-- **Tool:** TE 69339, 8 AWG, stranded only, dies fixed in the tool (instruction sheet 408-1254).
-- **Price and stock, 24 Dec 2026, from TE's distributor list:** ring USD 0.67 at Online Components (6,452 in stock); tool USD 1,553.70 at Online Components (9 in stock).
-- **Open:** who makes this crimp. Buying the tool for two crimps makes no sense. Either a cable maker with the TE tool does it, or it's crimped at home with a tool TE doesn't approve, after samples pulled to 356 N per wire (UL 486A, 10 AWG). A vendor crimp changes Chris's plan to build C13 and C14 himself, so that one is his decision.
-- **Ruled out:** Thomas & Betts Sta-Kon, whose UL two-wire list excludes bare rings (catalogue p. 8 of the PDF). A keyword search of Panduit's termination catalogue and Burndy's compression section found no such permission. Other makers weren't checked.
+- **Tool for 8 AWG:** TE 69339, dies fixed in the tool (instruction sheet 408-1254).
+- **Prices, 24 Dec 2026, from TE's distributor list:** 31808 USD 0.67 at Online Components (6,452 in stock), at most USD 1.27 at Mouser (5,699). Tool 69339 USD 1,553.70 at Online Components (9), USD 1,668.70 at DigiKey (5).
 
 ## 2026-12-24 rev AB: C05 released for quotation
 

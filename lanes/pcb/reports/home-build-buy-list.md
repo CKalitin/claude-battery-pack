@@ -4,14 +4,14 @@
 
 ## On hold (24 Dec): don't order from this list yet
 
-- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version needs more housings, contacts and wire, and maybe other rings (lines 4, 7, 8, 9, 18 and 19).
+- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring of the same type. That uses more of lines 4, 7, 8, 9, 18 and 19; the quantities below aren't updated yet.
 - **Don't cut C10, C11 or C12 yet either.** Their lengths wait for the next CAD run.
 
 ## What changed since the 18 December list
 
 - **Nothing waits for January any more.** The 90° Klauke lugs and their crimper are gone: C11 to C14 all end in the same straight Panduit ring.
 - **C10 and C11 are added.** They use the same 10 AWG wire and the same push-on. The piggyback push-on is gone: it didn't fit beside the coil pin.
-- **Shorter cables:** C10 to C14 are now cut to the final model routes (140, 320, 260, 310 and 160 mm).
+- **Shorter cables:** C10 to C14 were set from the model routes of 22 December (140, 320 and 260 mm for C10 to C12). **The 310 mm for C13 and 160 mm for C14 are void (24 Dec): don't cut to them.** New lengths follow.
 - **Gone with the soldered outlet:** the WAGO connectors, the ground wire joint and the solid house wire.
 
 ## Parts
