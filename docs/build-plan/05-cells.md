@@ -145,7 +145,7 @@ CROSS-CHECK 3: flex tap order T1 CELL0 pack- near, T2 CELL1 far, T3 CELL2 near, 
 | Must read (V), black near, red far | +3.22 | +3.22 | −3.22 | −3.22 | +3.22 | +3.22 | −3.22 | −3.22 |
 | You read (V) | | | | | | | | |
 
-**Check:** the eight signs are exactly those of the table. This is the check that prevents a dead short through the first bar, so do it with the meter, not by looking at the tape.
+**Check:** the eight signs are exactly those of the table. This is the check that prevents a dead short through the bars (bar B at the latest), so do it with the meter, not by looking at the tape.
 **If it's wrong:** One sign differs: turn that cell round by half a turn, its top still up. Then check whether its red + is on the wrong stud, and read all eight again.
 
 ### 5.5 Store them until section 10

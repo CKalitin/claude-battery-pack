@@ -144,12 +144,12 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 
 **Tools:** ruler, sharp knife, clean gloves
 
-1. Put bar A1 in front of you with the tiny hole's edge toward you. That hole is 5 mm from this edge and 67 mm from the cut end. <!-- src: bus_A.dxf hole at 67.05 / 5.0 -->
+1. Put bar A1 in front of you with the tiny hole's edge toward you **and the cut end to your left**. That hole is 5 mm from this edge and 67 mm from the cut end. <!-- src: bus_A.dxf hole at 67.05 / 5.0 -->
 2. Cut a 21 mm strip. Stick it over the edge toward you, from 57 to 78 mm from the cut end: 3 mm covers the edge itself, the rest lies on the top face. <!-- src: flex overlap 57.7 to 75.7 mm, geometry check 2026-12-24 -->
 3. The strip now covers the tiny hole. Cut out a round of at least 9 mm centred on it and lift it off. The sense ring is 7.6 mm across and must sit on bare copper. <!-- src: flex ring Ø7.6, geometry; pcb layout guidelines -->
 4. Leave nothing on the underside. That face lies on the cell terminals.
 5. Cover the cut end the same way: over the end edge and at most 6 mm onto the top. The nut's washer starts 6.5 mm from the end. <!-- src: bus_A.dxf round hole at 12.5 mm, washer OD 12 -->
-6. Do bar A2 the same way.
+6. Bar A2: tiny hole toward you, **cut end to your right**, then the same strips. A1 and A2 lie with opposite faces up in the pack, so tape on the wrong face would end up on the cell terminals.
 7. On bar B, tape only the edge near its tiny hole, from 57 to 78 mm from the end, and cut out the same round. <!-- src: flex over bus_B at 58 to 76 mm; hole at 67.4 from either end -->
 
 ![Bar A with both strips, the bare round at the sense hole, and the washer areas](fig/09-bar-tape.png)
@@ -398,7 +398,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 - [J5] ×1 Hex bolt M10 x 25, 16 mm head (McMaster)
 - 5-minute epoxy (local store)
 
-**Right way round for all three bars:** compare hole by hole with the plate below. A bar turned over or end for end leaves a hole covered.
+**Right way round for all three bars:** compare hole by hole with the plate below. A wrong way round usually leaves a hole covered, **but not on the in-bar:** flipped over, both its holes still line up, and it then bypasses the main fuse. Its long straight edge must be flush with the plate's front edge; flipped, it sticks out about 8 mm.
 
 **Tools:** toothpick, card for mixing, masking tape, isopropyl, two blocks about 40 mm high, caliper
 

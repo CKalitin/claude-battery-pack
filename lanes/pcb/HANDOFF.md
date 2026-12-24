@@ -12,7 +12,7 @@
 - **PCB-36 closed:** stub antenna PRO-EX-348. It is on the lid at (56, −47) (MB-53, spec/interface.md section 3; same antenna and cable). Wi-Fi check with the lid closed is step 24 of `bms/design/bringup.md`.
 
 ## Next steps
-- **Bring-up order: final for the build plan** (main-battery told 24 Dec). Step numbers stay; tell main-battery about any later text change. Firmware still owes: ALERT fix (steps 11 to 18), plain, OTP and reset-test builds, LOAD+ printed per pulse, settings printed at boot, and the time limit for bench 9.
+- **Bring-up order: final for the build plan** (main-battery told 24 Dec). Step numbers stay; tell main-battery about any later text change. Firmware still owes: ALERT fix (steps 11 to 18), plain, OTP and reset-test builds, LOAD+ printed per pulse, settings printed at boot, the time limit for bench 9, the `bq id` fix (until then and after: console never on real cells) and an RST_SHUT pulse command for bench 28.
 - **BQ host watchdog:** FW-9, waiting for Chris. No OTP change before a yes, firmware's handling and the RAM trial (bench check 23); then rows in `parts/bq76952.md` 7.3, fresh review, firmware regenerates `otp_table.h`.
 0. LED and flex shipping, est. 28 Dec: post on PCB-22.
 1. Cells C00 and C02 go at the two ends of the stack (flex, done).
