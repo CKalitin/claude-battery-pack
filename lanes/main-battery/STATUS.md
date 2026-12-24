@@ -1,8 +1,8 @@
 # main-battery status
 
-Current task: none running
+Current task: final pre-order mechanical review for Chris (2 Opus reviewers: fab + build), then a risks report issue
 Blockers: none
-Next step: Chris deletes 17 old Nov lines and pays (MB-31)
+Next step: merge reviews into a report (risks, addressed, worries); later: one-evening build plan with step-by-step instructions (Chris asked 24 Dec, "We will do that later")
 
 Last result: SCS cart rebuilt, 21 v17 lines $1,835.90 live (MB-31)
 
@@ -22,4 +22,3 @@ Last result: SCS cart rebuilt, 21 v17 lines $1,835.90 live (MB-31)
   - Charger internal, ≥ 17 A. Inverter: combined > internal ≥ 300 W > USB-C last resort (Chris).
   - GV14 contactor kept (Chris).
   - **D39: option D picked (NPB-360-12TB + NTS-400P-112 + 40 mm fan), no USB-C** (Chris 2026-11-27). Charger stop = NPB-360 + N.O. DC relay. BMS scope confirmed (owner-req §5).
-Idle-ok: waiting on Chris to pay MB-31

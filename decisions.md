@@ -1,6 +1,10 @@
 # Decisions: Chris's requests and decisions that still matter
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
+## 2026-12-24
+- **Final review before ordering** (chat): "I need you to do a final design review to ensure that there are no mechanical issues ... Give me a list of the risks. Give me a list of the things that we've already addressed." Two independent Opus reviews, then a report.
+- **One-evening build plan, later** (chat): "a Build plan that will last one night and ensure that you are under the one night. One evening builds time limit. This includes all work, including crimping and everything ... instructions for every single part, every single procedure ... We'll do that later".
+
 ## 2026-12-23
 - **Deck 1 solid at its current height** (MB-49): "Decision: A". Studs measured from his photos (21 Dec, "I measured ~19 mm stud length"): about 15.2 mm above the terminal face.
   - 16 stud holes deleted; deck 1 is about 6 mm over the stud tips; run y CLEAN. Raising it 4.5 mm was tried and failed (run q).
