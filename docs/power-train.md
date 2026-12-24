@@ -384,6 +384,34 @@ One hour of repeated bursts, fan running, room 40 °C:
 - It isn't met with bad joints (145 / 139 °C in a 25 °C room; the temperature run finds those), nor from a steady 175 A without airflow in a 40 °C room (about 145 °C).
 - C02's ring sits on the fuse's top nut: its wire must be rated above 130 °C, not 105.
 
+### 140 A with 30 s bursts to 157 A (24 Dec 2026, asked by firmware)
+
+The first pack release caps the continuous current at 140 A, with at most 157 A for 30 s (ops, 24 Dec; Chris's answer is MB-60). Hottest joint, no airflow, one hour of repeats after a full discharge at 140 A (`cad/analysis/heat_path/cap157.py`, calculated):
+
+| Load | Room 25 °C | Room 40 °C | Room 40 °C, bad joints |
+|---|---|---|---|
+| 140 A steady | 83 °C | 99 °C | 105 °C |
+| one 157 A burst, 30 s | 82 °C | 98 °C | 104 °C |
+| 157 A 30 s, then 140 A 300 s | 84 °C | 100 °C | 106 °C |
+| 157 A non-stop | 97 °C | 112 °C | 120 °C |
+
+- The single burst starts at the end of the discharge, not an hour later, so it reads 1 °C below steady.
+- The bursts add 1 °C. **The budget must count against 140 A.** Counted against 175 A, 157 A never uses any budget and runs non-stop.
+
+### Before any release allows 300 A bursts (24 Dec 2026, asked by ops)
+
+Rule (ops): the budget's reference current is the approved continuous limit, not 175 A, and the peak stays under the 100 °C stop in a 40 °C room. Hottest metal part at the end of one 300 A, 30 s burst after a full discharge (`cad/analysis/heat_path/burst300.py`, calculated, nominal joints):
+
+| Current before | 25 °C, fan | 25 °C, no airflow | 40 °C, fan | 40 °C, no airflow |
+|---|---|---|---|---|
+| 20 A | 56 °C | 56 °C | 72 °C | 72 °C |
+| 100 A | 74 °C | 80 °C | 90 °C | 96 °C |
+| 140 A | 91 °C | 103 °C | 107 °C | 120 °C |
+| 175 A | 111 °C | 130 °C | 128 °C | 147 °C |
+| Highest current that keeps the peak at 100 °C | 157 A | 135 A | 124 A | 107 A |
+
+**A 140 A reference doesn't meet the rule at 40 °C.** One burst needs about 107 A without airflow or 124 A with it; repeated bursts and bad joints need less. Size it from the temperature run's measurements.
+
 ### One limit that holds without airflow (24 Dec 2026, asked by ops)
 
 **Recommended: 140 A continuous until the temperature run, then the highest step that passed, 175 A at most** (question to Chris: MB-60). Script: `limit.py`. Limits used: 100 °C on fuse top, strap, in-bar, GV14 stud and SB175, 85 °C on the 5191's plastic ⚠️ (all ours), 60 °C on a cell.
