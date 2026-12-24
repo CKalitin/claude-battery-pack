@@ -8,7 +8,7 @@
 
 ## Next steps
 1. Results land in the scratchpad's `arcs_r.json` (C11 `w_p1b` done, C13 `w_p3`, `w_p3b`). Merge with C14's second wire, `w_p4b`, from `paused_route/ear_route.json`, into `cad/harness17_arcs.json`.
-2. Lists still without the new parts (`spacers_inv`, `bolt_nodeC`, `nut_nodeC`, `lug_*_inv_b`, second PP45s and wires): features17, assembly_v17, clearance_v17, fasteners17, bom_v17, export_web17, maker-rules row 72. Deck 2 cable-tie anchor holes at (-47, -23) fail the register.
+2. Lists still without the new parts (`spacers_inv`, `screw_nodeC`, `washer_nodeC`, `lug_*_inv_b`, second PP45s and wires): features17, assembly_v17, clearance_v17, fasteners17, bom_v17, export_web17, maker-rules row 72. Deck 2 cable-tie anchor holes at (-47, -23) fail the register.
 3. Antenna to the lid at (56, -47): conditions in `docs/harnesses.md` H7; `ant_parts`, plate_rear, `lid()`, `flats17.lid_flat`, README 10a/10b/14/18, `spec/interface.md` lines 31 and 62 (tell pcb).
 4. Full run (`SKIP_ROUTE=1 bash cad/full_run.sh`, `heavy-run --alone`), then lengths C06, C09, C13, C14, C16 to pcb, new SCS cart, fresh review.
 5. Later: one-evening build plan (decisions.md, 24 Dec).
@@ -19,7 +19,7 @@
 
 ## Facts
 - Cells: 291.4 mm in total; flex needs >= 290.7 clamped and a suitable order (`docs/cells.md`).
-- C14: node B at 110 deg and the new M5 at (-45.5, -66.5). C13: 2151 inverter stud at 237 and 315 deg. Wires stacked in the slot at y -27, z 283.8, 288.9, 294.0.
+- C14: node B at 110 deg and a new M4 thread at (-45.5, -66.5), ring PN10-8R-L at -10 deg (changed after ear_route.json: re-run `ear_check.py`, `ear_route.py` with that ring). C13: 2151 inverter stud at 237 and 315 deg. Wires stacked in the slot at y -27, z 283.8, 288.9, 294.0.
 - Leads are true arcs, R 13.4, corner points in `cad/harness17_arcs.json`; "ends moved" means re-run `route_arcs.py`.
 - Review leftovers: SB175 D-flat direction, relay twist test, clearance WARNING must fail, PE rule prints 2 not 2.5, A2 bend, stack-tolerance and G10-fit checks.
 
