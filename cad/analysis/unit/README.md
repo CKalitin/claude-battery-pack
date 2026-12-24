@@ -2,6 +2,7 @@
 
 **Answer: it works with changes, in partial checks. Not merged: Chris's choice of build (MB-58) decides whether it is wanted.** Reason to look: it moves most of the work above the cells to earlier days, away from live copper.
 
+- **Paused 24 Dec (ops 1767)** until Chris has chosen charger and inverter inside or outside. If inside: node A needs at least 2 mm of play instead of 0.3 mm, or the build uses the three-session version.
 - **Checked:** mesh sweep of the lowering path, tool columns, own plate model, clearances at the new screws. **Not run:** `assembly_v17.py`, `clearance_v17.py`; the changed cut parts were not uploaded or priced.
 - **Turn it on:** apply `unit.patch` (made on the bay of 24 Dec, before the G10 key and FOOT y −9), then `V17_UNIT=1`.
 
