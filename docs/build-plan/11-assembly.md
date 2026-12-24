@@ -741,6 +741,14 @@ Lengths are the finished cable lengths. "Past" is the order in which the lead me
 8. **Mains to low voltage: at least 6 mm.** Look here: C15 to the place of the Z-strap, near the front: 6.4 mm in the model with the lid on. Now C15 still goes up the converter-side wall with the inlet hanging outside, so you look again in 12.25, as the lid goes down. Nothing thin may lie against C15.
 9. **Earth leads:** every ring near the wall top points inward and down, none stands above the wall top or outward. The lid's edge passes 3.9 mm from them.
 10. **Height:** measure up from the wall top with the plastic ruler. Apart from the SB175 and the two plates, nothing stands more than 19 mm above it. The lid clears the highest header by 1.0 mm.
+11. **Coil cable C04 once more, now that its four ties are on.** A tie is what pinches a wire. Press the latch, pull **J4** out, and measure at the loose plug, on ohms. Then J4 back in until it clicks, red and black wires, printed name GV14 COIL.
+
+| C04 plug, not plugged in | Limit | Reading |
+|---|---|---|
+| pin 2 (black) to the main − joint | open | reading ____ |
+| pin 2 (black) to bare metal of the case | open | reading ____ |
+
+   Not open: leave J4 out, cut the four C04 ties one at a time and measure after each. The one that clears it sat on the pinched place. <!-- src: pcb agent, 24 Dec, messages 1844 and 1871; ties 8 to 11 above -->
 
 <!-- src: versions/v17-option-d/clearance.txt; README 15a -->
 
