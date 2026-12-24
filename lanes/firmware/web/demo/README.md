@@ -1,6 +1,9 @@
 # Try-it demo of the dashboard
 Chris, 2026-12-24: "get me an example control website running so i can poke around".
-- `demo.html`: the demo panel and a pretend pack (JavaScript, replaces `fetch`). A simple copy of the rules in `fw/spec/web-control.md`, not the firmware. Its password is the word demo; no real password is involved.
-- `build_demo.py OUT.html`: joins it with the committed `../dashboard/index.html`, light only. It patches in one review 2 fix (an open question survives harmless state changes) until the dashboard has it.
-- `demo_test.py FOLDER`: clicks through the built `index.html` at 390 and 1280 px (2026-12-24: 0 failures).
+- `demo.html`: the demo strip and a pretend pack (JavaScript, replaces `fetch`; no request leaves the page). A simple copy of the rules in `fw/spec/web-control.md` and the formats in `../api.md`, not the firmware. The website password is the word demo; no real password is involved.
+- **The strip** is not part of the page: a grey band above it, in its own shadow DOM, so neither styles the other. It folds away, starts folded under 900 px and never covers the page. The lid button there is pressed and held for real (rule 6: opens at once; closes after 1 s of rest; 3 s clears a fault; 10 s switches off).
+- **The history** is made up second by second from the plan `PLAN` (14 different days, fixed seed) in the visitor's local hours, then packed like the firmware does: two levels, never a mean of a switching load. What you do in the demo is added to it. The last 24 h always hold switching loads, charging, rests and a 1 kW peak.
+- `build_demo.py OUT.html`: joins it with the committed dashboard, unchanged except for the title: `../dashboard/next.html` while that exists, then `index.html`. One file, light only, works in a sandboxed frame without storage.
+- `demo_test.py FOLDER`: about 4 min, two sizes (390 and 1280 px), four times of day in two time zones, and a sandboxed frame. It reads `index.html` in the folder and puts its screenshots there. Commit nothing from the folder. Result on 2026-12-24: 187 checks, 0 failures.
+- Simplified: a fault opens the pack without the current that would cause it, plugging in the charger lifts a low cell at once, precharge is slowed down so that it can be seen, the record checksum is 0, and the lifetime energy doesn't move.
 - Live copy: https://claude.ai/artifact/Uj47B8k7M88qJhY68otdBy (private to Chris). Rebuild and republish to the same address when the dashboard changes.

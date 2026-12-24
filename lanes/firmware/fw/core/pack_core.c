@@ -196,7 +196,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (dt >= PC_X2_DRIVE_MS && !in->x2_low) { fault(p, E_CLOSE, "coil not driven after GV14_EN", now); return o; }
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; if (now - p->t_pump >= PC_PUMP_REARM_MS) { o.pump_kick = true; p->t_pump = now; } break; }
         o.outs = OUT_GV14_EN;
-        if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close", now); return o; }
+        if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close, or inverter fuse blown. Before clearing, unplug the DC load and check the 50 A inverter fuse", now); return o; }
         if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->bus_good = true; p->drop_scans = 0; p->why = "closed"; p->burst_as2 = 0; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_ext = now;   /* t_hv is NOT reset here: it starts at CLOSING entry, when the coil is first driven (fuzz v2) */ p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
         break;
     case PC_CLOSED:
@@ -206,7 +206,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         else p->t_pump = now;                                  /* t_pump reused as "X2 last seen low" while CLOSED */
         if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) {   /* X1b: contacts open although driven; below for 2 PACK scans */
             if (!p->drop_scans) { p->drop_scans = 1; p->t_drop = now; }
-            else if (now - p->t_drop >= PC_GATE_WAIT_MS) { fault(p, E_DROP, "LOAD+ below B+ while closed (X1b)", now); o.outs = 0; return o; }
+            else if (now - p->t_drop >= PC_GATE_WAIT_MS) { fault(p, E_DROP, "LOAD+ below B+ while closed (X1b): contacts open, inverter fuse blown, or LOAD+ wire open. Before clearing, unplug the DC load and check the 50 A inverter fuse", now); o.outs = 0; return o; }
         } else p->drop_scans = 0;
         {   /* T1/T2: latched, open at once (not in the R1b order) */
             const char *w = NULL; bool bad = !temps_window(in, &w);
