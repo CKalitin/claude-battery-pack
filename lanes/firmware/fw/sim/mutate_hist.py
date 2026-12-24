@@ -1,4 +1,4 @@
-"""Mutation check for core/pc_hist.c and core/pc_days.c: each change must make test_hist or test_days fail. python3 mutate_hist.py (about 2 min)"""
+"""Mutation check for core/pc_hist.c and core/pc_days.c: each change must make test_hist or test_days fail. python3 mutate_hist.py [text in the mutated code ...] (all: about 2 min)"""
 import os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); C = os.path.join(H, "..", "core")
@@ -15,10 +15,11 @@ M = {"pc_hist.c": [
     ("0xFFFFu ^ 1u", "0"), ("d > 0 || (d == 0 && a->up_s > b->up_s)", "a->boot > b->boot || (d == 0 && a->up_s > b->up_s)"), ("r->crc == crc_of(r)", "true"), ("if (!*any || after(&r, last))", "if (!*any)"),
     ("while (d->pos > 0 && blank(at(d, d->sec, d->pos - 1), REC)) d->pos--;", "d->pos = 0;"), ("r.crc != crc_of(&r) || ", ""), (" || (any && !after(&r, &last))", ""), ("q->check == q_check(q) && ", ""), ("last.boot + 1 : 1", "last.boot : 1"),
     ("if (!d->pos && !blank(d->log + off, PC_DAYS_SECTOR))", "if (0)"), ("if (n > PC_DAYS_PER_SEC - d->pos) n = PC_DAYS_PER_SEC - d->pos;", ""), ("if (n > PC_DAYS_QUEUE - d->q->head) n = PC_DAYS_QUEUE - d->q->head;", ""),
-    (": !memcmp(d->log + op->off, op->src, op->len))", ": true)"), ("else if (++d->fails >= 4) d->nsec = 0;", ""), ("if (q->n == PC_DAYS_QUEUE) q_set", "if (0) q_set"), ("d->out -= d->out / UNIT * UNIT;", "d->out = 0;"),
+    (": !memcmp(d->log + op->off, op->src, op->len))", ": true)"), ("else if (++d->fails >= 4) d->nsec = 0;", ""), ("if (q->n == PC_DAYS_QUEUE) q_set", "if (0) q_set"), ("d->out -= d->out / UNIT * UNIT;", "d->out = 0;"), ("d->in -= d->in / UNIT * UNIT;", "d->in = 0;"),
     ("if (d->open && s->up_s < d->up_last) return;", ""), ("if (!s->i_ok && !s->c_ok) { d->have = false; return; }", ""), ("s->up_s != d->up_last)) {", "1)) {"), ("if (!s->i_ok || !s->c_ok) { d->have = false; return; }", ""),
     (" && dt <= PC_DAYS_GAP_MS", ""), ("} else d->in += -uw * dt;", "} else d->out += -uw * dt;"), ("(uint32_t)(s->ms - d->pk_t) >= PC_DAYS_PEAK_MS", "1"), ("b < PC_DAYS_BINS ? b : PC_DAYS_BINS - 1", "0"), ("unix_s < PC_UNIX_MIN || ", ""), ("unix_s > PC_UNIX_MAX || ", ""),
     ("rd(d, c->sec, c->pos++, r) && (!c->any || after(r, &c->last))", "rd(d, c->sec, c->pos++, r)"), ("*r = *q_at(d->q, k); ok = !c->any || after(r, &c->last);", "*r = *q_at(d->q, k); ok = true;"), ("if (r->unix_s) u.unix0 =", "if (r->unix_s && !u.unix0) u.unix0 ="),
+    ("(c->i + 1 < d->nsec || c->sec != d->sec || c->pos < d->pos)", "(c->sec != d->sec || c->pos < d->pos)"), (" || (c->i + 1 < d->nsec && c->sec == d->sec)", ""),
     ("&& !(nd.any && u.unix0 + u.end > nd.unix0 + nd.first + 60)", ""), ("if (!nd.unix0) nd.any = false;", ""), ("(nd.any && nd.boot == u.boot) || ", ""), ("< now) continue;", "< now) { }")]}
 def one(a):
     name, x, y = a; src = open(os.path.join(C, name)).read()
@@ -34,7 +35,7 @@ def one(a):
         try: r = None if any(subprocess.run(c, capture_output=True, timeout=120).returncode for c in (["python3", d + "/sim/test_hist.py"], [d + "/sim/test_days"])) else f"SURVIVED {name}: {x}"
         except subprocess.TimeoutExpired: r = None
     shutil.rmtree(d); return r
-J = [(k, a, b) for k, v in M.items() for a, b in v]
+J = [(k, a, b) for k, v in M.items() for a, b in v if len(sys.argv) < 2 or any(p in a for p in sys.argv[1:])]
 if one(("pc_hist.c", "int64_t pc_rdiv(", "int64_t pc_rdiv(")) is None: sys.exit("the unchanged code fails")
 with ThreadPoolExecutor(3) as p: bad = [r for r in p.map(one, J) if r]
 for b in bad: print(b)

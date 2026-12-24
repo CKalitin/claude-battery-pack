@@ -57,7 +57,7 @@ One 48 B record every 10 min of time since boot; layout in `core/pc_days.h`. Eve
 | Wh per power level | 11 levels of 50 W, sorted at every 10 ms sample, so switching isn't averaged |
 | Resistance | current and pack voltage at the two levels: slope = (V low − V high) ÷ (I high − I low). It needs no open-circuit voltage, which the pack can't know. ⚠️ Slow switching includes more of the cells' slow response than fast switching, so compare records with similar switch counts |
 
-- **Log:** new partition `hist`, 128 kB, 32 sectors of 85 records, written in a ring. It always holds at least 18 days. A record with a wrong checksum (half written, worn) is skipped.
+- **Log:** new partition `hist`, 128 kB, 32 sectors of 85 records, written in a ring. It always holds at least 18 days. A record with a wrong checksum (half written, worn) is skipped. If the log wraps into its oldest sector while an answer is being sent, only the rest of that sector is missing from the answer.
 - **Wear:** 144 records a day are 6.9 kB and 1.7 sector erases a day over 32 sectors: one erase per sector every 19 days, 100,000 cycles after about 5,200 years. Switching the pack off adds one record each time.
 - **When it writes:** only in READY with every output off and no firmware update running, the rule of the energy record, one erase or write per core tick and never in the same tick as the energy record. A press on the button can wait up to 500 ms for an erase, about every 14 h of records.
 - **While the contactor is closed or the pack charges** records wait in RAM, 2 days at most; after that the oldest are lost and show as a gap. They survive a watchdog or crash reset (RAM that isn't cleared, checked by checksum ⚠️ bench), not a power loss.

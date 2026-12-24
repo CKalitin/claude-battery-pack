@@ -97,14 +97,14 @@ bool pc_days_clock(pc_days_t *d, uint32_t up_s, uint32_t unix_s) {
 uint32_t pc_days_unix(const pc_days_t *d, uint32_t up_s) { return d->unix0 ? d->unix0 + up_s : 0; }
 
 /* Reading: log, then queue, then the record being filled. Between two steps the main task may write or erase; a record that moves from the queue to the log
-   is found there, and `last` keeps any from coming twice. */
-typedef struct { uint32_t sec, pos; bool init, any; pc_day_t last; } cur_t;
+   is found there, and `last` keeps any from coming twice. If the writer moves into the oldest sector while it is read, the rest of that sector is gone: go on with the next. */
+typedef struct { uint32_t sec, pos, i; bool init, any; pc_day_t last; } cur_t;
 static bool next(const pc_days_t *d, cur_t *c, pc_day_t *r, const pc_io_t *io) {
     bool ok = false; io->lock(io->ctx);
     if (d->nsec) {
         if (!c->init) { c->init = true; c->sec = (d->sec + 1) % d->nsec; c->pos = 0; if (d->nsec == 1) c->sec = 0; }
-        while (!ok && (c->sec != d->sec || c->pos < d->pos)) {
-            if (c->pos >= PC_DAYS_PER_SEC) { c->sec = (c->sec + 1) % d->nsec; c->pos = 0; continue; }
+        while (!ok && (c->i + 1 < d->nsec || c->sec != d->sec || c->pos < d->pos)) {   /* i: sectors done */
+            if (c->pos >= PC_DAYS_PER_SEC || (c->i + 1 < d->nsec && c->sec == d->sec)) { c->sec = (c->sec + 1) % d->nsec; c->pos = 0; c->i++; continue; }
             ok = rd(d, c->sec, c->pos++, r) && (!c->any || after(r, &c->last));
         }
     }

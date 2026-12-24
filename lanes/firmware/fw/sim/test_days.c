@@ -29,7 +29,7 @@ static pc_day_t R[8000]; static int nr; static uint32_t hdr_now;
 static void rdall(uint32_t up, uint32_t days) { olen = 0; pc_days_bin(&d, up, days, &IO); memcpy(&hdr_now, out + 16, 4); nr = (int)((olen - PC_HDR) / 48); ck("header and whole records", !memcmp(out, "PCD1", 4) && (olen - PC_HDR) % 48 == 0 && out[20] == 48); memcpy(R, out + PC_HDR, (size_t)nr * 48); }
 static bool order(void) { for (int k = 1; k < nr; k++) { const int16_t b = (int16_t)(R[k].boot - R[k - 1].boot); if (b < 0 || (b == 0 && R[k].up_s <= R[k - 1].up_s)) return false; } return true; }
 static void fresh(void) { memset(fl, 0xFF, sizeof fl); memset(erases, 0, sizeof erases); writes = 0; power_cut(); }
-static uint32_t h_up; static int h_n; static void h_busy(void) { if (h_n++ >= 60) return; run(h_up, h_up + 600, 1000); h_up += 600; flush(); }   /* the main task works on between two sends */
+static uint32_t h_up, h_by = 1; static int h_n; static void h_busy(void) { if (h_n++ >= 60) return; run(h_up, h_up + 600 * h_by, 1000); h_up += 600 * h_by; flush(); }   /* the main task works on between two sends */
 
 static void square(uint32_t period_ms) {   /* 0 / 340 W for an hour, 10 ms ticks, through the record only */
     char w[96]; fresh(); pc_mark_t m = {0}; const int V = 13200, on = 25758; double hi_s = 0, wh = 0, hist = 0; bool lev = true;
@@ -52,7 +52,10 @@ int main(void) {
     fresh(); run(0, 600, 10000); ck("a record ends with its slot, not before", q.n == 0); run(600, 601, 10000); ck("... at the first sample of the next", q.n == 1 && d.boot == 1);
     rdall(601, 14); ck("fields", nr == 2 && R[0].up_s == 0 && R[0].cov_s == 600 && R[0].boot == 1 && R[0].out == 1098 && R[0].in == 0 && R[0].peak_w == 132 && R[0].soc10 == 621 && R[0].tmax_dc == 251 && R[0].lo_da == 100 && R[0].hi_da == 100 && R[0].v_lo == 13200 && R[0].unix_s == 0 && hdr_now == 0);
     ck("the unfinished record is sent too", R[1].up_s == 600 && R[1].cov_s == 1);
-    fresh(); run(0, 600 * 145, 300); rdall(600 * 145, 14); double s = 0; for (int k = 0; k < nr; k++) s += R[k].out / 50.; ck("standby 4 W for a day: energy adds up (remainders carried)", fabs(s - .3 * 13.2 * (600 * 145 - 1) / 3600) < .03);
+    fresh(); run(0, 600 * 145, 315); rdall(600 * 145, 14); double s = 0; for (int k = 0; k < nr; k++) s += R[k].out / 50.; ck("standby 4.2 W for a day: energy adds up (remainders carried)", fabs(s - .315 * 13.2 * (600 * 145 - 1) / 3600) < .03);
+    fresh(); run(0, 600 * 145, -315); rdall(600 * 145, 14); s = 0; for (int k = 0; k < nr; k++) s += R[k].in / 50.; ck("... charging too", fabs(s - .315 * 13.2 * (600 * 145 - 1) / 3600) < .03);
+    fresh(); run(0, 100, 10000); run(400, 600, 10000); pc_days_seal(&d); rdall(600, 14); ck("5 min without samples: not counted as energy", nr == 1 && R[0].cov_s == 300 && abs(R[0].out - 298 * 132 * 50 / 3600) <= 1);
+    fresh(); run(0, 600, 10000); run(6000, 6600, 10000); pc_days_seal(&d); rdall(6600, 14); ck("... nor 90 min across records", nr == 2 && R[1].up_s == 6000 && R[0].out + R[1].out == 1198 * 132 * 50 / 3600);
     fresh(); run(0, 600, -20000); pc_days_seal(&d); rdall(600, 14); ck("charging counts as in", R[0].in == 2196 && R[0].out == 0 && R[0].lo_da == -200 && R[0].peak_w == 0 && R[0].bin[9] == 0);
     fresh(); { for (uint32_t t = 0; t < 600; t++) { pc_sample_t x = smp(t, 10000); if (t >= 100 && t < 400) x.i_ok = x.c_ok = false; pc_days_add(&d, &x); } pc_days_seal(&d); rdall(600, 14); ck("5 min without readings: 300 s covered, no energy made up", nr == 1 && R[0].cov_s == 300 && abs(R[0].out - 298 * 132 * 50 / 3600) <= 1); }
     fresh(); { for (uint32_t t = 0; t < 1300; t++) { pc_sample_t x = {.up_s = t, .ms = t * 1000, .soc10 = -1, .cell_dc = {PC_HIST_NONE, PC_HIST_NONE, PC_HIST_NONE, PC_HIST_NONE, PC_HIST_NONE}}; pc_days_add(&d, &x); } pc_days_seal(&d); ck("all sensors missing: no record", q.n == 0); }
@@ -75,11 +78,12 @@ int main(void) {
     /* spoilt flash */
     bool ok = true; for (int cut = 0; cut <= 240 && ok; cut += 7) { fresh(); run(0, 600, 1000); pc_days_seal(&d); flush(); run(600, 3600, 1000); pc_days_seal(&d); one(cut); power_cut(); const int whole = 1 + cut / 48; rdall(5, 14); if (nr < whole || nr > whole + (cut % 48 >= 47)) ok = false; run(0, 600, 2000); pc_days_seal(&d); flush(); rdall(700, 14); if (R[nr - 1].boot != 2 || R[nr - 1].lo_da != 20 || nr < whole + 1) ok = false; }
     ck("half-written, 35 places to cut: whole records stay, the torn one is skipped, writing goes on behind it", ok);
-    fresh(); for (uint32_t k = 0; k < sizeof fl; k++) fl[k] = (uint8_t)rand(); power_cut(); rdall(5, 14); ck("a log of rubbish reads as empty", nr == 0 && d.boot == 1); run(0, 601, 1000); flush(); power_cut(); rdall(5, 14); ck("... is erased before use", nr == 1 && erases[0] == 1);
+    fresh(); for (uint32_t k = 0; k < sizeof fl; k++) fl[k] = (uint8_t)rand(); power_cut(); rdall(5, 14); ck("a log of rubbish reads as empty", nr == 0 && d.boot == 1); memset(fl, 0, sizeof fl); power_cut(); rdall(5, 14); ck("... so does one of zeros", nr == 0 && d.boot == 1); run(0, 601, 1000); flush(); power_cut(); rdall(5, 14); ck("... is erased before use", nr == 1 && erases[0] == 1);
     fresh(); run(0, 600 * 90 + 1, 1000); flush(); power_cut(); fl[48 * 10 + 5] ^= 4; rdall(5, 14); ck("one flipped bit costs one record", nr == 89);
     fresh(); run(0, 600 * 85 + 1, 1000); flush(); memset(fl + PC_DAYS_SECTOR, 0, PC_DAYS_SECTOR); power_cut(); run(0, 601, 1000); one(1000); power_cut(); run(0, 601, 1000); flush(); rdall(700, 14); ck("erase cut short: erased again and used", erases[1] == 2 && nr == 87);
     fresh(); wfail = 1; run(0, 601, 1000); flush(); rdall(601, 14); ck("a write that reads back wrong is done again further on", nr == 2 && writes == 2 && q.n == 0);
     fresh(); wfail = 99; run(0, 601, 1000); flush(); ck("flash that never works: 4 tries, then left alone, record kept in RAM", writes == 4 && q.n == 1 && d.nsec == 0); wfail = 0; rdall(601, 14); ck("... and still shown", nr == 2);
+    fresh(); wfail = 1; run(0, 3001, 1000); flush(); rdall(3001, 14); ck("five records written twice because the first read back wrong: none shown twice", nr >= 5 && order() && R[nr - 1].up_s == 3000);
     pc_days_init(&d, &q, NULL, 0); { pc_days_op_t op; run(0, 601, 1000); ck("no log partition: RAM only, nothing to write", !pc_days_op(&d, &op) && q.n >= 1); }
 
     /* clock */
@@ -95,10 +99,13 @@ int main(void) {
     pc_days_clock(&d, 601, U + 14 * 86400 + 700); rdall(601, 14); { int old = 0; for (int k = 0; k < nr; k++) old += R[k].boot == 1; ck("older than 14 days: left out", old == 2 && R[0].up_s == 1200); }
     fresh(); run(0, 601, 1000); pc_days_clock(&d, 601, U); run(601, 700, 1000); pc_days_seal(&d); flush(); power_cut(); run(0, 601, 1000); pc_days_seal(&d); flush(); power_cut(); run(0, 601, 1000); pc_days_clock(&d, 601, U + 9000); rdall(601, 14);
     ck("an undated boot between two dated ones stays undated and in its place", nr == 6 && R[0].unix_s && R[2].boot == 2 && !R[2].unix_s && !R[3].unix_s && R[4].boot == 3 && R[4].unix_s);
+    fresh(); run(0, 601, 1000); pc_days_clock(&d, 601, U + 601); run(601, 1201, 1000); pc_days_clock(&d, 1201, U + 6201); run(1201, 1801, 1000); pc_days_seal(&d); flush(); power_cut(); rdall(5, 14); ck("clock corrected during a boot: after the reboot every record has the last one", nr == 4 && R[0].unix_s == U + 5000 && R[1].unix_s == U + 5600 && R[2].unix_s == U + 6200);
 
     /* boot number wrap; reading while the main task works */
     fresh(); d.boot = 65535; run(0, 601, 1000); pc_days_seal(&d); flush(); power_cut(); ck("boot number wraps", d.boot == 0); run(0, 601, 1000); pc_days_seal(&d); flush(); power_cut(); rdall(5, 14); ck("... order kept", d.boot == 1 && nr == 4 && R[0].boot == 65535 && R[3].boot == 0);
     fresh(); run(0, 600 * 200, 1000); h_up = 600 * 200; hook = h_busy; olen = 0; pc_days_bin(&d, h_up, 99, &IO); hook = NULL; nr = (int)((olen - PC_HDR) / 48); memcpy(R, out + PC_HDR, (size_t)nr * 48); { bool all = nr >= 200; for (int k = 0; k < 200 && all; k++) all = R[k].up_s == 600u * (uint32_t)k; ck("records that move to flash while being read: each once, none lost", all && order()); }
+    for (int at = 0; at < 6; at++) { fresh(); h_by = at < 3 ? 1 : 20; t = 0; while (t < 600 * 85 * 40 || d.pos != (at < 3 ? 80 : 50)) { run(t, t + 600, 1000); t += 600; flush(); } h_up = t; h_n = at < 3 ? at * 20 : 60 - (at - 1); hook = h_busy; olen = 0; pc_days_bin(&d, t, 99, &IO); hook = NULL; nr = (int)((olen - PC_HDR) / 48); memcpy(R, out + PC_HDR, (size_t)nr * 48);
+        bool all = nr > 30 * 85; int gaps = 0; for (int k = 1; k < nr; k++) gaps += R[k].up_s != R[k - 1].up_s + 600; ck("the log wraps into the sector being read: only that sector's records are missing", all && order() && gaps <= 1 && R[nr - 1].up_s + 600 >= h_up); }   /* the last three: 20 records written at once, past the place being read */
     ck("lock taken and given in pairs, never held while sending", !held && !bad_lock);
     printf("%d checks, %d failures\n", n, f); return f != 0;
 }

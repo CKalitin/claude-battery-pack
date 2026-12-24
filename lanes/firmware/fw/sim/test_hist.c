@@ -5,10 +5,10 @@
 #include <string.h>
 #include "../core/pc_hist.h"
 static int n, f; static void ck(const char *w, bool ok) { n++; if (!ok) f++; if (!ok || getenv("V")) printf("%s %s\n", ok ? "ok  " : "FAIL", w); }
-static uint8_t out[400000]; static size_t olen; static int held, locks; static bool bad_lock;
+static uint8_t out[400000]; static size_t olen; static int held, locks; static bool bad_lock; static void (*hook)(void);
 static void lk(void *c) { (void)c; if (held++) bad_lock = true; locks++; }
 static void ul(void *c) { (void)c; if (--held) bad_lock = true; }
-static void emit(void *c, const char *s, size_t k) { (void)c; if (held) bad_lock = true; memcpy(out + olen, s, k); olen += k; out[olen] = 0; }
+static void emit(void *c, const char *s, size_t k) { (void)c; if (held) bad_lock = true; memcpy(out + olen, s, k); olen += k; out[olen] = 0; if (hook) hook(); }
 static const pc_io_t IO = {lk, ul, emit, NULL};
 static pc_hist_t h;
 static pc_sample_t smp(uint32_t ms, int ma) {   /* four pairs with 0.4 to 0.55 mΩ, five temperatures */
@@ -22,6 +22,8 @@ static int i16(const uint8_t *p) { return (int16_t)(p[0] | p[1] << 8); }
 static int col(uint32_t row, int c) { return i16(out + PC_HDR + row * i16(out + 20) + 2 * c); }
 static void bin(uint32_t up, uint32_t span) { olen = 0; pc_hist_bin(&h, up, 1800000000u, span, 7, &IO); }
 static bool save(const char *name) { FILE *q = fopen(name, "wb"); if (!q) return false; const bool ok = fwrite(out, 1, olen, q) == olen; return fclose(q) == 0 && ok; }
+static uint32_t h_up; static void h_minutes(void) { hook = NULL; for (int k = 0; k <= 120; k++) { pc_sample_t s = smp((h_up + (uint32_t)k) * 1000, 77000); pc_hist_add(&h, &s); } }   /* two minutes pass during one send */
+static int blip(uint32_t len_ms) { pc_hist_init(&h); for (uint32_t t = 0; t <= 60000; t += 10) { pc_sample_t s = smp(t, t >= 30000 && t < 30000 + len_ms ? 26000 : 0); pc_hist_add(&h, &s); } bin(60, 86400); return col(0, PH_SW); }
 
 /* 0 / 340 W square wave, voltages lagging the current by 189 ms like the BQ scan, sensor noise. All of it must come back from the rows alone. */
 static void square(uint32_t period_ms, uint32_t on_ms, uint32_t phase_ms) {
@@ -89,6 +91,13 @@ int main(void) {
     pc_hist_init(&h); srand(3); sum = 0; cnt = 0; for (uint32_t t = 0; t <= 60000; t += 10) { const int i = rand() % 60000 - 20000; pc_sample_t s = smp(t, i); if (t < 60000) { sum += i; cnt++; } pc_hist_add(&h, &s); } bin(60, 86400);
     ck("noise over 60 A (more levels than clusters): mean still exact", fabs(col(0, PH_LO) + (col(0, PH_HI) - col(0, PH_LO)) * col(0, PH_SHARE) / 1e4 - sum / cnt / 100) < .15);
     pc_hist_init(&h); for (uint32_t t = 4294900000u, k = 0; k <= 180000; k += 10) { pc_sample_t s = smp(k, k % 20000 < 10000 ? 0 : 26000); s.ms = t + k; pc_hist_add(&h, &s); } bin(180, 86400); ck("millisecond counter wraps (49.7 days): nothing changes", col(0, PH_SW) == 5 && col(1, PH_SW) == 6 && col(2, PH_SW) == 6 && col(1, PH_CL) == 3300);
+    ck("a 40 ms blip is no switch, a 70 ms one is two", blip(40) == 0 && blip(70) == 2);
+    pc_hist_init(&h); for (uint32_t t = 0; t <= 60000; t += 10) { pc_sample_t s = smp(t, t % 1000 < 500 ? 0 : 26000); pc_hist_add(&h, &s); } bin(60, 86400); ck("on and off every 0.5 s: every switch counted (119)", col(0, PH_SW) == 119);
+    pc_hist_init(&h); for (uint32_t t = 0; t <= 60000; t += 10) { pc_sample_t s = smp(t, 10000); if (t >= 20000 && t < 30000) { s.i_ok = false; s.ma = 0; } pc_hist_add(&h, &s); } bin(60, 86400);
+    ck("shunt missing for 10 s: no switch, no 0 A made up", col(0, PH_SW) == 0 && col(0, PH_MIN) == 100 && col(0, PH_LO) == 100 && col(0, PH_HI) == 100 && col(0, PH_MAX) == 100);
+    pc_hist_init(&h); for (uint32_t t = 0; t <= 60000; t += 10) { pc_sample_t s = smp(t, t % 10000 < 5000 ? 10000 : 11600); pc_hist_add(&h, &s); } bin(60, 86400); ck("10.0 and 11.6 A are one level, 10.8 A", col(0, PH_LO) == 108 && col(0, PH_HI) == 108 && col(0, PH_SHARE) == 0 && col(0, PH_MIN) == 100 && col(0, PH_MAX) == 116);
+    pc_hist_init(&h); for (uint32_t t = 0; t < 86400 + 600; t++) { pc_sample_t s = smp(t * 1000, 10000); pc_hist_add(&h, &s); } h_up = 86400 + 600; hook = h_minutes; bin(h_up, 86400);
+    ck("a row overwritten while the answer is sent comes as empty, not as new data at an old time", col(0, PH_LO) == PC_HIST_NONE && col(1, PH_LO) == PC_HIST_NONE && col(2, PH_LO) == 100 && col(1439, PH_LO) == 100);
     ck("lock taken and given in pairs, never held while sending", locks && !held && !bad_lock);
     printf("%d checks, %d failures\n", n, f); return f != 0;
 }
