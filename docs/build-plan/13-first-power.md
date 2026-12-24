@@ -131,12 +131,14 @@ A failed close does no harm. The resistor takes at most about 26 J for two tries
 ### 13.3 First close with the lid on, no load
 *bring-up 23 again · 15 min · live: the SB175, about 13 V*
 
+**Before you press:** the yellow "40 A MAX" hangs at the SB175 (12.27). No label: print and stick it first.
+
 **Second person:** in the room.
 
 1. One short press. Expect one clack.
 2. Meter on the SB175: pack voltage. `reading ____ V`
 3. Page: "nothing running", current under 2 A. `reading ____ A`
-4. Is the fan running? Hold a strip of tissue at the grill: air must be drawn **in at the back** and come out at the front. The inverter drives the fan. ⚠️ Whether the fan runs while the inverter is off isn't known. Write down what you see: `____`. <!-- src: fan on NTS-400P CN100 (C09 sheet); README 10: air blows into the box; CN100 power behaviour unread, README open item -->
+4. Is the fan running? Hold a strip of tissue at the grill: air must be drawn **in at the back** and come out at the front. The inverter drives the fan. ⚠️ Without a load on the outlet it probably stands still: the inverter's manual says the fan stops in saving mode. That isn't a fault. Write down what you see: `____`. <!-- src: fan on NTS-400P CN100 (C09 sheet); README 10: air blows into the box; CN100 power behaviour unread, README open item -->
 5. Leave it closed for 10 min. Then press once. It opens.
 6. Close and open it three more times, a minute apart. Same sound each time.
 
@@ -404,7 +406,7 @@ A black or purple spot on copper, or brown Kapton: that joint got hot. J1 out, s
 
 **Have ready:** a plain resistive load **with its own switch,** a cable and an SB175 plug sized for the step; a thermometer that reads four probes up to 150 °C. ⚠️ Neither is in an order: 175 A at 13 V is a load of about 2.3 kW.
 
-**Before each step:** the pack full and cooled down to the room, lid on, fan running, wall cord out. One step empties up to 60 % of the pack, so plan one step per charge above 80 A. Room: `____ °C`
+**Before each step:** the pack full and cooled down to the room, lid on, wall cord out, **nothing on the 120 V outlet**. The fan then probably stands still. That is how the DC outlet is used, so that is how it's tested. One step empties up to 60 % of the pack, so plan one step per charge above 80 A. Room: `____ °C`
 
 1. Contactor open. Load connected, its switch off. Close.
 2. Load on at **80 A**. Every 5 min one line, and smell at the grill. Go on until the last three readings of every probe differ by less than 1 °C, 30 min at least.
@@ -420,7 +422,15 @@ A black or purple spot on copper, or brown Kapton: that joint got hot. J1 out, s
 | | 25 | | | | | |
 | | 30 | | | | | |
 
-Expected at the end of a full discharge at 175 A, room at 25 °C: probes 1 to 3 about 87 °C, probe 4 about 74 °C, cells about 45 °C. ⚠️ Calculated, not measured. With good joints it could be 70 °C at the strap, with bad ones 113 °C.
+What the calculation expects at the end of a full discharge, room at 25 °C. ⚠️ Not measured; the joints alone can move it by about 20 °C either way. <!-- src: docs/power-train.md; cad/analysis/heat_path/nofan.py -->
+
+| Step | Probes 1 to 3, fan standing still | Probes 1 to 3, fan running |
+|---|---|---|
+| 120 A | 64 to 68 °C | lower |
+| 150 A | 84 to 89 °C | lower |
+| 175 A | **106 to 112 °C: over the stop** | 87 °C |
+
+So expect to stop during the 175 A step if the fan stands still. That isn't a mistake of yours. The pack's limit is then the step below.
 
 **Stop temperatures. Load off at its own switch first, then the button:**
 
@@ -433,7 +443,7 @@ Expected at the end of a full discharge at 175 A, room at 25 °C: probes 1 to 3 
 
 Also stop if the page is gone for 2 min, or if anything smells.
 
-**Pass:** every probe levels off below its stop temperature. Highest step passed: `____ A`. Write it on the pack's current tag.
+**Pass:** every probe levels off below its stop temperature. Highest step passed: `____ A`. Only now take the yellow "40 A MAX" off, and stick the white label with this number, the date and the hottest room beside the SB175.
 **Hot rooms:** the joints get hotter by as much as the room does. Hottest room for this current is your room plus 100 minus the hottest of probes 1 to 3: `____ °C`.
 **If it's wrong:** the hottest joint is the bad one: J1 out, strap out, both faces clean, Ox-Gard at the foot only, foot **8 N·m** and stud nut **7.5 N·m** again. Then the same step once more.
 

@@ -203,7 +203,9 @@ From here the strap is live, all the way to the contactor.
 
 **Have ready:** phone or laptop; the Wi-Fi password and the website password you set when you built the firmware (section 7); a 1 kΩ resistor (from section 7) with two clip leads.
 
-**First, your records from section 7.** No press on the button before this table is full.
+**First, the 40 A label.** Take one yellow "40 A MAX" from the printed sheet (3.1) and tape it across the SB175's mouth, along one edge only, like a flap. Whoever plugs something in has to lift it. <!-- src: ops 24 Dec; docs/power-train.md: 40 A until 13.11 --> No label: no first close. `on ____`
+
+**Then your records from section 7.** No press on the button before this table is full.
 
 | Must be done on the bench | Where | Reading |
 |---|---|---|
@@ -277,7 +279,7 @@ Lines 6 to 9 are my way of taking two bench checks with a meter instead of a log
 
 **The inverter stays connected,** held off by its remote relay. The firmware needs its capacitors: with nothing at all on the DC side it takes the outlet's quick jump for a blown fuse and refuses with fault 21. That is why the gate in 12.5 comes first. <!-- src: pack_core.c PC_PRE_GATE, E_PRE_OPEN; bench-checks.md line 6; bringup.md 21b, 22a -->
 
-1. Look once more: nothing in the SB175, nothing in the outlet's place, no tool on the pack, cardboard over the cells, CN500 taped.
+1. Look once more: the "40 A MAX" flap on the SB175 and nothing plugged into it, nothing in the outlet's place, no tool on the pack, cardboard over the cells, CN500 taped.
 2. Face away from the copper, glasses on. Press the button short, once, and let go. A press shorter than 1.5 s closes. <!-- src: st_button.h short 30 ms to 1.5 s -->
 3. Listen. Expect one firm clack within about a second. No buzz, no crackle.
 4. Look at the page: contactor closed, "nothing running", no fault.
@@ -311,7 +313,7 @@ The design wants the contactor to release within 25 ms. ⚠️ You can't see tha
    To be quicker, hold a 1 kΩ resistor across the two contacts with clip leads: about 15 s. <!-- calc: 4.7 s x 2.58 = 12 s; 14.6 V: 0.21 W, under its 0.25 W -->
 4. Hold the button 10 s and let go. The board switches off. The page stops answering.
 5. Unplug J8 by its housing. Put the button away.
-6. Make the label for the outside, beside the SB175: "12 V LiFePO4, 14.6 V max. Never connect another battery here." Stick it on in 12.27.
+6. Put the "40 A MAX" flap back over the SB175's mouth.
 
 **Check:** no page, no display, SB175 under 1 V before you go on. `reading ____ V`
 **If it's wrong:** reads **−13 V**: open the contactor and swap the marks on the housing, not the bars. Then check that the housing's + and − match the plug you'll use.
@@ -729,9 +731,11 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 ### 12.27 Labels, and leave it
 *README 15-P · 10 min · live: nothing outside*
 
-1. Stick the label from 12.7 beside the SB175: "12 V LiFePO4, 14.6 V max. Never connect another battery here."
-2. Beside the inlet: "Charger only. Never from this pack's own outlet."
-3. Write the J1 tally and the date on the record sheet.
+1. The labels come from the printed sheet, with clear tape over the paper.
+2. Fresh yellow "40 A MAX": on the lid at the SB175's opening, taped along one edge so it hangs over the mouth. The old flap goes in the bin. It stays until 13.11 has passed. `on ____`
+3. Beside the SB175: "12 V LiFePO4, 14.6 V max. Never connect another battery here."
+4. Beside the inlet: "Charger only. Never from this pack's own outlet."
+5. Write the J1 tally and the date on the record sheet.
 
 **Check:** meter on the SB175: under 1 V. `reading ____ V`. The page doesn't answer: the board is off.
 
