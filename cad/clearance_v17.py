@@ -35,7 +35,7 @@ SIDE_WALL = ()   # was the MB-45 B wall-mounted relay hardware; the relay lies o
 REAR_WALL = ("flex_strip", "flex_ccs", "fan_8015", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b")                                              # rear-wall hardware behind x -156
 LID_TOP = ("ant_", "panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
 MODULE = ("cell_", "g10_spacers", "module_endplates", "rods", "rodnuts", "tnuts", "g10_floor", "mylar_", "rail_neg", "rail_pos", "so_deck1", "so_rail_studs")
-MAINS = ("w_a1_ac", "w_a2", "plug_c13", "plug_cn500", "panel_inlet", "panel_outlet")      # live conductors only: the PE leads (w_a3_*, w_a1_pe) are at chassis potential, not mains-live (2026-12-03)      # lid review B1: the connector bodies carry live FASTONs
+MAINS = ("w_a1_ac", "w_a2", "plug_c13", "plug_cn500", "panel_inlet", "panel_outlet", "term_chg_c14", "term_chg_switch")      # charger inlet and rocker added 24 Dec 2026 (term_chg_tb is its 12 V output, not mains). Live conductors only: the PE leads (w_a3_*, w_a1_pe) are at chassis potential, not mains-live (2026-12-03)      # lid review B1: the connector bodies carry live FASTONs
 LV = ("w_h", "w_ring", "w_shunt", "plug_j", "plug_shunt", "plug_cn100", "plug_cn301", "plug_led", "plug_relay", "fuseholder", "ntc", "bms_", "ledboard", "ant_bulkhead", "ant_nut", "panel_pushbutton", "relay_", "contactor_")      # + LED board, antenna, button, relay, GV14 (lid review 3)
 
 def sel(p, pre):
