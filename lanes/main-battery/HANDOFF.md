@@ -1,28 +1,22 @@
-# main-battery handoff (24 Dec 2026, 08:35 UTC, rewritten)
-**Goal:** the Claude battery pack, v17 option D, checked until it can be ordered with nothing missed. See `README.md`, `decisions.md`, `versions/v17-option-d/README.md`.
+# Handoff: main-battery (24 Dec 2026, 02:05 Vancouver)
 
-**Current answer:** the 23 cut files are final (`cad/foldcheck17.py` passes) and in the SendCutSend cart. Fuses swapped: 50 A inverter fuse on the INNER 2151 stud, 30 A charger fuse on the outer. New lead arcs are in `cad/harness17_arcs.json` but not yet routed: `harness17_paths.json` is stale.
+**Goal.** Claude battery pack v17 option D, ready to order. Chris, 24 Dec: "completely orderable and will have no issues nothing missed"; then "really beautiful set of blender renders … only after you finish everything else". He sleeps; morning = one list: what to pay, what changed, what is open. He pays nothing until I lift the holds.
 
-## Waiting for
-**ops' go-ahead** before ANY heavy job (Chris: firmware and brass-cylinder first; then a platform voice test). Then:
-1. `heavy-run bash cad/tools17/finish.sh` (it uses my scratchpad path; adapt after a restart). LOAD+ wire (C02 pin 4) must stay <= 147 mm; `toolpaths17.py` must say PASS.
-2. `heavy-run --alone` with `SKIP_ROUTE=1 bash cad/full_run.sh`; fix; repeat until clean; commit with the STEP file.
-3. Tell ops, firmware, platform, and tapboard-helium (their go-ahead for renders comes from me).
-4. Second round of fresh Opus reviewers (cut files, build order, safety, orders, wires); reviews to `docs/reviews/` without private data.
-5. Lift the holds: MB-28, MB-30, MB-31, MB-32, MB-44, MB-48; update MB-52.
-6. Blender set last: `gpu-render`, light background unless labelled; antenna renders to MB-53.
-7. Morning list for Chris: what to pay, what changed, what is open.
+**Current answer.** Design final. SendCutSend files: two independent reviews, second one "releasable" (total USD 1,875.74). Tonight's last correction: charger terminals, inlet and C13 plug moved to the maker's drawing (no cut part changes); build order rewritten.
 
-## Orders (never pay)
-- **SCS, MB-31:** subtotal reads USD 3,706.28; after removing 21 old lines it must read **USD 1,875.74**. The 21: the 17 listed in MB-31 post #28, plus v17d_body_half_A (174.79), v17d_body_half_B (157.33), v17d_mylar_cap (18.01), chg_bracket without v17e (2, 16.26).
-- DigiKey MB-28 (helper buy-digikey), McMaster MB-30, Bolt Depot MB-32 (helper buy-others). New issues to open: main parts without an order (charger, relay, fuse blocks, rods, torque drivers), and tools (does Chris own a 12 V 10 A supply, an insulation tester?).
-- Wall cord, antenna, contactor, SB175 housing are on the DigiKey order.
+**Exact next step**
+1. Export and routing: `heavy-run <scratchpad>/export_route.sh` (runs `run_tower17.py --export`, then `cad/tools17/finish.sh`). LOAD+ route ≤ 128.7 mm; wpairs and toolpaths17 must pass.
+2. `SKIP_ROUTE=1 heavy-run --alone bash cad/full_run.sh` (15 to 27 min). Repeat until clean. Commit with the STEP, bom.md, DFM_report.txt.
+3. Tell ops, firmware (it holds its jobs for this), tapboard-helium (go-ahead), platform.
+4. Send harness one wire table (centre-line lengths, ring angles) for C02, C06, C09 to C16.
+5. Reviewer "wires2"; act on safety2 and orders2 (`<scratchpad>/rev2/`).
+6. Update and lift MB-31, MB-28, MB-30, MB-32; new issue for the remaining shops (`docs/orders-2026-12-24/`), one for tools he may own; MB-52; morning list.
+7. Blender set (`gpu-render`, job folder `<scratchpad>/blend`, light background), antenna views on MB-53.
 
-## Facts
-- Cells 291.4 mm in total; slots stay; no more measurements from Chris.
-- C13: inner stud at 147 and 203 deg. C11: outer stud, 240 deg. C14: node B 110 deg and M4 thread at (-45.5, -66.5), ring PN10-8R-L, -16 deg. Slot at y -27.
-- Final wire table (centreline lengths, ring angles) goes to harness after routing.
-- Torque: T1 Multicomp 0.1-1.2, T3 1-6 N·m; module rods = running torque + 1.0.
-- Review leftovers: relay twist test, A2 bend, stack-tolerance and G10-fit checks, bond-test current consistency.
+**Running.** Reviewers main-battery-review-safety, main-battery-review-orders; helper buy-digikey (cart read-back).
 
-This repo is PUBLIC: private details only in `~/private-info/battery/`. Never rewrite its history.
+**Waiting on others.** pcb: flex ships about 28 Dec, BMS about 8 Jan. harness: holds its revision for my table. Chris: Docan's arrival mail unanswered, his call.
+
+**Rules easy to forget.** This repo is public; private data in `~/private-info/battery/`. Never pay or order. Every question to Chris is an issue. No DigiKey stock counts.
+
+**Where.** Scratchpad `/tmp/claude-1001/s/865490562701/scratchpad`. SendCutSend old lines to remove: MB-31 thread plus v17d_body_half_A, v17d_body_half_B, v17d_mylar_cap, the first chg_bracket. Later: one-evening build plan.

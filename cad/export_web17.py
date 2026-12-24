@@ -110,8 +110,9 @@ part("spacers_inv", "inverter", "plastic", "Inverter spacers, 3.0 mm insulating 
 part("bay_standoffs", "power_bay", "plastic", "Bay plate standoffs, nylon 25 mm (x5)")
 
 part("charger_npb360", "charger", "device", "Charger, MEAN WELL NPB-360-12TB", "20 A charger flat on deck 1; the BMS switches it through the charger relay.")
-part("term_chg_tb", "charger", "current", "Charger DC screw terminals V+ / V- (positions unread ⚠️)", None)
+part("term_chg_tb", "charger", "current", "Charger DC screw terminals V+ / V- (Dinkle DT-66, M4)", None)
 part("term_chg_c14", "charger", "plastic", "Charger AC inlet (C14)", None)
+part("term_chg_switch", "charger", "plastic", "Charger mains switch (on, taped)", None)
 part("chg_brackets", "charger", "structure", "Charger L brackets (5052 .063, x2)", None)
 part("chg_pads", "charger", "foam", "Charger-top dome bumpers, McMaster 95495K65 (x2)", None)
 part("relay_body", "charger", "device", "Charger relay, TE V23134-B1052-C642", "The BMS closes it to connect the charger to the pack (C05 coil, C10 / C11 power).")
@@ -254,8 +255,8 @@ SA = {
     "spacer_relay": "Plain nylon tube OD 8 x 7 (MPN not chosen ⚠️)",
     "nut_relay": "Envelope of a nylon M4 wing nut (hub 9 x 10, wings 20) ⚠️",
     "screws_relay": "Plain cylinders (nylon M4 pan head)",
-    "term_chg_tb": "Box marking the charger's DC screw terminals; positions unread ⚠️",
-    "term_chg_c14": "Box marking the charger's C14 inlet; position ⚠️",
+    "term_chg_tb": "The charger's output block, scaled from MEAN WELL's drawing (±1 mm)",
+    "term_chg_c14": "Box marking the charger's C14 inlet, scaled from MEAN WELL's drawing (±1 mm)",
     "chg_pads": "Dome bumpers drawn as flat cylinders (McMaster 95495K65, 7.9 x 1.98)",
     "side_pads": "Tapered square bumpers drawn as plain blocks (McMaster 95495K24, 12.7 x 12.7 x 5.95)",
     "feet": "U-trim profile from McMaster 8507K43 page dimensions; no maker CAD",
@@ -522,9 +523,9 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_h4_btn": ("C07", None, "BMS J8 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)", "plug_j8", "Lid wake button E-Switch PV1F240SS, leads soldered and booted (150 mm service loop)", "panel_pushbutton"),
     "w_h4_led": ("C08", None, "BMS J5 (Mini-Fit Jr 2x2; plug Molex 39-01-2040)", "plug_j5", "LED board J1 (Mini-Fit Jr 2x2; plug Molex 39-01-2040)", "plug_led"),
     "w_h6_fan": ("C09", None, "80 mm fan SameSky CFM-8015CF-130-301, its own 26 AWG leads", "fan_8015", "Inverter CN100 fan header (JST XHP-3)", "plug_cn100"),
-    "w_p1a": ("C10", None, "Charger NPB-360-12TB V+ screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Charger relay pin 30 (6.3 mm piggyback FASTON)", "plug_relay_30"),
+    "w_p1a": ("C10", None, "Charger NPB-360-12TB V+ screw terminal, bare strands 12-13 mm, 1.5 N·m", "term_chg_tb", "Charger relay pin 30 (6.3 mm piggyback FASTON)", "plug_relay_30"),
     "w_p1b": ("C11", None, "Charger relay pin 87 (6.3 mm FASTON)", "plug_relay_87", "Blue Sea 2151 charger stud, M8 ring Panduit PN10-56R-D", "lug_pos_chg"),
-    "w_p2": ("C12", None, "Charger NPB-360-12TB V- screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Shunt node B, Panduit PN10-56R-D straight M8 ring, pointing to the front corner", "lug_neg_chg"),
+    "w_p2": ("C12", None, "Charger NPB-360-12TB V- screw terminal, bare strands 12-13 mm, 1.5 N·m", "term_chg_tb", "Shunt node B, Panduit PN10-56R-D straight M8 ring, pointing to the front corner", "lug_neg_chg"),
     "w_p3b": ("C13", None, "Inverter NTS-400P DC +, upper socket (Anderson PP45 1327 red)", "plug_pp45_pos", "Blue Sea 2151 inverter stud, second M8 ring Panduit PN10-56R-D", "lug_pos_inv_b"),
     "w_p4b": ("C14", None, "Inverter NTS-400P DC -, upper socket (Anderson PP45 1327G6 black)", "plug_pp45_neg", "M4 screw in the - rail, load side of the shunt, ring Panduit PN10-8R-L", "lug_neg_inv_b"),
     "w_p3": ("C13", None, "Inverter NTS-400P DC + (Anderson PP45 1327 red)", "plug_pp45_pos", "Blue Sea 2151 inverter stud, M8 ring Panduit PN10-56R-D", "lug_pos_inv"),

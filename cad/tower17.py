@@ -1092,8 +1092,9 @@ def deck1_screws():
 
 def charger():
     b = box(CHG_X0, CHG_X1, CHG_Y0, CHG_Y1, Z_D1, Z_D1 + CHG[2])
-    b -= box(CHG_X0 - 1, CHG_X0 + 4, 6.0, 50.0, Z_D1 + 8, Z_D1 + 30)       # DC terminal block recess (rear) ⚠️ position
-    b -= box(CHG_X1 - 4, CHG_X1 + 1, 36.0, 64.0, Z_D1 + 12, Z_D1 + 36)     # C14 inlet recess (front, +y half) ⚠️ position
+    # NPB-360-SPEC 2026-07-06 p. 5, scaled at 7.125 px/mm (drawing ±1 mm), 24 Dec
+    b -= box(CHG_X0 - 1, CHG_X0 + 4, CHG_TB_Y - 13.0, CHG_TB_Y + 13.0, 229.5, 253.3)       # DC terminal block opening (rear)
+    b -= box(CHG_X1 - 4, CHG_X1 + 1, CHG_C14[0] - 14.0, CHG_C14[0] + 14.0, CHG_C14[1] - 12.0, CHG_C14[1] + 12.0)     # C14 inlet recess (front, +y half), earth pin up
     for x in CHG_BRX:
         b -= cyl_y(x, CHG_Y0 - 1, CHG_Y0 + 5.0, Z_D1 + CHG_BRZ, 1.5)
     return b
@@ -1112,12 +1113,19 @@ def chg_pads():
     """2 McMaster 95495K65 dome bumpers (Ø7.9 x 1.98, PU 65A, -18..82 °C ⚠️ bench: charger top < 75 °C at full charge, else 5781T113 silicone 93 °C) on the charger's +y top; 0.32 under deck 2 (2.3 space)."""
     return Compound([cyl_z(x, CHG_Y1 - 8.0, Z_D1 + CHG[2], Z_D1 + CHG[2] + 1.98, 3.95) for x in (CHG_X0 + 62.0, CHG_X0 + 130.0)])            # clear of the inverter screw heads (x -80, 94)
 
-CHG_VPOS = (CHG_X0 + 2.0, 38.0, 240.0)                           # V+ / V- screw terminals ⚠️ positions unread
-CHG_VNEG = (CHG_X0 + 2.0, 18.0, 240.0)
+# Output block Dinkle DT-66-B11W-02 (11 mm pitch, 24.6 wide, 21 deep, 9.2 between barriers, wires in from above or below, strip 12-13, M4, 1.2-1.7 N·m): the
+# clamp seat is level with the case end, the barriers stand 12.6 mm out of it. SPEC p. 5: V+ nearer the +y side, screws at y 50.8 / 39.8, z 242.
+CHG_TB_Y = 45.3; CHG_C14 = (50.0, 240.7)                         # block centre y; mains inlet centre y, z
+CHG_VPOS = (CHG_X0 - 2.5, CHG_TB_Y + 5.5, 242.0)                 # wire centre line (OD 4.45) under the clamp screw, lying on the seat
+CHG_VNEG = (CHG_X0 - 2.5, CHG_TB_Y - 5.5, 242.0)
 
 def charger_tb():
-    return {"term_chg_tb": box(CHG_X0 + 2.0, CHG_X0 + 4.0, 9.0, 47.0, 232.0, 248.0),
-            "term_chg_c14": box(CHG_X1 - 4.0, CHG_X1 - 2.0, 37.0, 63.0, 235.0, 255.0)}
+    tb = box(CHG_X0 + 0.1, CHG_X0 + 3.9, CHG_TB_Y - 12.3, CHG_TB_Y + 12.3, 231.0, 252.0)
+    for y0, y1 in ((-12.3, -10.1), (-0.9, 0.9), (10.1, 12.3)):   # the three barriers
+        tb += box(CHG_X0 - 12.6, CHG_X0 + 0.1, CHG_TB_Y + y0, CHG_TB_Y + y1, 230.4, 252.6)
+    return {"term_chg_tb": tb,
+            "term_chg_c14": box(CHG_X1 - 4.0, CHG_X1 - 2.0, CHG_C14[0] - 13.0, CHG_C14[0] + 13.0, CHG_C14[1] - 10.0, CHG_C14[1] + 10.0),
+            "term_chg_switch": box(CHG_X1, CHG_X1 + 1.7, -4.6, 10.4, 244.4, 266.2)}        # mains rocker I / O: on (I) and taped before it is buried
 
 def charger_screws():
     foot = [cyl_z(x, y, Z_DECK1 - 2.0, Z_DECK1, 2.8) + cyl_z(x, y, Z_DECK1, Z_DECK1 + 14.0, 1.45) + (cyl_z(x, y, Z_D1 + 1.6, Z_D1 + 5.6, 3.1) - cyl_z(x, y, Z_D1 + 1, Z_D1 + 6, 1.45)) for (x, y) in CHG_SCREW_XY]

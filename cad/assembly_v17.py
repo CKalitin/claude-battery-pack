@@ -99,7 +99,7 @@ def hits(moving, placed, d, H, allow=()):
 
 # parts that are not swept: threaded in after the part arrives, or flexible
 # connectors that mate sideways: name prefix -> (direction they pull out, mating travel mm). Swept out that far, then up.
-MATE = {"plug_c13": (Vector(1, 0, 0), 25.0), "plug_pp45": (Vector(-1, 0, 0), 15.0), "plug_cn100": (Vector(0, 0, 1), 8.0),
+MATE = {"plug_pp45": (Vector(-1, 0, 0), 15.0), "plug_cn100": (Vector(0, 0, 1), 8.0),
         "plug_cn301": (Vector(-1, 0, 0), 8.0), "plug_cn500": (Vector(0, 0, 1), 8.0), "plug_j2": (Vector(0, -1, 0), 8.0),
         "plug_j3": (Vector(0, -1, 0), 8.0), "plug_j4": (Vector(0, -1, 0), 8.0), "plug_j5": (Vector(0, -1, 0), 8.0),
         "plug_j6": (Vector(0, 1, 0), 8.0), "plug_j7": (Vector(0, 1, 0), 8.0), "plug_j8": (Vector(-1, 0, 0), 8.0), "plug_j9": (Vector(0, 1, 0), 8.0)}
@@ -134,8 +134,7 @@ STEPS = [
     ("2 deck 1 (bench: charger, bay standoffs, deck-2 posts screwed from below; charger leads P1a/P2 in the TB, P1a's relay end parked) "
         "lowered; 7 screws into the module standoffs",
         ("deck1", "charger_npb360", "term_chg", "screws_chg", "chg_brackets", "chg_pads", "bay_standoffs", "screws_bay_bot", "posts_d2", "screws_d2_bot",
-         "screws_deck1", "w_p1a"), UP, 360.0, "flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides"),
-    ("2b C13 into the charger (slides in along -x after the deck-1 screws)", ("plug_c13",), UP, 360.0, ""),
+         "screws_deck1", "w_p1a", "plug_c13", "w_a1_ac_rib"), UP, 360.0, "C13 (24 Dec): pushed into the charger and locked on the bench before the (115, 74) post goes on; it can't come out once the 5191 is in, so it stays, its free lead ends coiled over the front edge until 17; flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides"),
     ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
     ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (F1 = the PE chassis lead's Panduit P18-8R-C, tongue -y, its lid end coiled and taped to the plate until step 17 (MB-47; was the TE 35605 splice ring); w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
@@ -155,7 +154,7 @@ STEPS = [
          "plug_j7", "w_h3_cn301", "tie_w_h3_cn301", "fan_8015"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
     ("9a charger relay (MB-48, 19 Dec): laid on its side on deck 2 (ear flat on the G10, tabs +y), ear hole over the (-132, -6) post; the post's nylon M4 "
      "(1 mm longer than the other three) through the ear, deck 2 and into the post; then the receptacles pushed on along -y from the open area above deck 1: "
-     "P1a (parked since step 2) onto pin 30, the coil leads onto 85 / 86 (P1b onto 87 at step 12, H5's piggyback at 14)",
+     "P1a (parked since step 2) onto pin 30, the coil leads onto 85 / 86 (P1b onto 87 at step 12a; P1a's push-on carries C05's sense wire)",
      ("relay_", "screws_relay", "plug_relay_30", "plug_relay_85", "plug_relay_86"), UP, 200.0, ""),
     ("9b H2b BMS end (parked since 0b, untaped from the rear plate): ring under the H201 ISO 7380 M3 x 8, 0.5 N·m with the same torque driver, vertical",
         ("screws_h201", "ring_chassis_bms", "w_ring_chassis_bms"), UP, 80.0, ""),
@@ -176,7 +175,7 @@ STEPS = [
      "(heat-shrink over L and N), tie the three 20 mm below the lugs; crimp the TE 35605 splice ring on the inlet PE, outlet G, A1 PE and chassis leads, "
      "fit it on the lid FH-M4-12 stud (DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; antenna jack (MB-53) from inside through the lid between its 2 Keystone 7687 nylon washers, nut outside (8 mm, 7-10 in-lb), "
      "ohmmeter jack to lid OPEN, coax coiled under the jack with one tie; then close", ("lid", "ant_insul", "ant_bulkhead", "ant_nut", "w_h7", "panel_", "pem_lid_panel", "screws_panel",
-        "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "the lid comes away from the pack by unplugging CN500 (A2), C13 (A1) and J8 (button); the chassis lead (front stud F1) keeps it tethered"),
+        "screws_lid", "w_a1_ac_in", "w_a1_pe", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "the lid comes away by unplugging CN500 (A2) and J8 (button); the mains lead A1 (its C13 stays in the charger) and the chassis lead (front stud F1) keep it tethered, lying beside the pack"),
     ("18 antenna stub (Abracon PRO-EX-348) screwed onto the RP-SMA jack on the lid by hand (7-10 in-lb)", ("ant_whip",), UP, 40.0, ""),
 ]
 # screw groups / nuts that need a vertical tool at their step: name -> tool diameter [mm] (None = head diameter + 1)
@@ -328,7 +327,7 @@ def axis_start(sol, dv, back):
     c = Vector((bb.min.X + bb.max.X) / 2, (bb.min.Y + bb.max.Y) / 2, (bb.min.Z + bb.max.Z) / 2)
     half = abs(dv.X) * (bb.max.X - bb.min.X) / 2 + abs(dv.Y) * (bb.max.Y - bb.min.Y) / 2 + abs(dv.Z) * (bb.max.Z - bb.min.Z) / 2
     return c + dv * (half - back)
-LID_OFF = ("lid", "ant_", "w_h7", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn")
+LID_OFF = ("lid", "ant_", "w_h7", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1_ac_in", "w_a1_pe", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn")
 SERVICE = (("bs5191_fuse_0", ("strap_main", "nut_strap_top", "nut_foot", "hw_foot_disc", "ring_pos_bplus", "w_ring_bplus", "w_h2_bplus")),
            ("bs2151_fuse_0", ("nut_2151_inv", "lug_pos_inv", "w_p3", "ring_pos_load", "w_ring_load", "w_h2_load")),
            ("bs2151_fuse_1", ("nut_2151_chg", "lug_pos_chg", "w_p1b")))

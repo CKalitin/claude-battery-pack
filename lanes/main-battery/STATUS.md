@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: orders and documents while firmware uses the processor; the SendCutSend cart holds all corrected parts (USD 1,875.74 once the 21 old lines are out). Second review of the cut files started. Helpers buy-digikey (building the cart) and buy-others (last prices) are working
-Blockers: routing, the full check round and renders wait for ops' go-ahead (firmware first, then a 20 min platform test). Chris: do NOT pay any cart yet (MB-28, MB-30, MB-31, MB-32 are on hold)
-Next step: on ops' go-ahead: cad/tools17/finish.sh (routing), full --alone round, commit, second round of reviewers, lift the holds, Blender set last (gpu-render)
+Current task: correcting the charger in the model (maker's drawing: output terminals, mains inlet and plug sit elsewhere than modelled; no cut part changes) and rewriting the build order after the second build review
+Blockers: none for Chris tonight. Do NOT pay any cart yet (MB-28, MB-30, MB-31, MB-32 are on hold until the clean check)
+Next step: export and routing (one heavy slot), full --alone check round, commit, last reviewers, lift the holds, Blender set last
 
-Last result: all 23 cut files uploaded and equal to the design files; fastener check passes with the new torque drivers; interim commit 6f4b98c8 pushed
+Last result: second review of the SendCutSend files: releasable, no blocker; build review: 1 blocker and 12 majors, all in the build text, being fixed now
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

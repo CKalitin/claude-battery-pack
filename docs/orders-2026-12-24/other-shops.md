@@ -16,7 +16,7 @@ Prices read 24 Dec 2026. **Live** = I read the seller's page today. **Search** =
 | 8 | KMS Tools | Loctite 243, spare tap | CAD 18.98 | Store pickup; ships free over CAD 99 |
 | 9 | Home Depot, London Drugs | Ox-Gard, alcohol | CAD 17.36 | Local pickup |
 
-**Sum: USD 288.93 plus CAD 704.95.** Left out: the DigiKey order, the insulation tester and bench supply (CAD 411.01, if Chris owns neither), the two crimpers, the bond-test load, the GFCI adaptor and everything marked "may already own".
+**Sum: USD 288.93 plus CAD 704.95.** Left out: the DigiKey order, the insulation tester and bench supply (CAD 411.01, if Chris owns neither), the Powerpole crimper, the bond-test load, the GFCI adaptor and everything marked "may already own".
 
 ## Main parts that had no order
 
@@ -210,7 +210,6 @@ Measure first (README step 9). Then: [Southwire plug-in GFCI adapter, manual res
 | Tool | Best option found | Status |
 |---|---|---|
 | Powerpole crimper (needed) | iCrimp, Amazon.ca, CAD 34.99 | Price from the harness buy list, not rechecked |
-| 6 mm² ferrule crimper (needed) | IWISS HSC8 6-6, Amazon.ca, CAD 19.79 | Same |
 | 10 A bond-test load (needed) | One LF105 cell, a 20 A fuse and a 0.22 Ω, 100 W resistor | **My proposal, untested; no resistor found.** Gives 15 A into a perfect joint, 10.3 A at the 0.1 Ω limit, before lead resistance. Read the voltage across the joint and across the resistor |
 | Label printer (optional) | Tape and a marker | README names none |
 

@@ -156,7 +156,7 @@ def spline_tube(pts, r):
 # exit directions: (from the start terminal, from the end terminal), both pointing away from the terminal; straight lead [mm]
 PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
 R2 = math.sqrt(0.5)
-DIRS = {"w_p1a": (NX, PY, 6), "w_p1b": (PY, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_p3b": (NX, PZ, 4), "w_p4b": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
+DIRS = {"w_p1a": (PZ, PY, 11), "w_p1b": (PY, PZ, 4), "w_p2": (PZ, PZ, 11), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_p3b": (NX, PZ, 4), "w_p4b": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
         "w_h2_bplus_a": (NY, NY, 4), "w_h2_load_a": (PX, NY, 4),
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (NY, NX, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PY, 5), "w_h3_relay_85": (PY, PY, 5),
         "w_h5_acsense_a": (PY, PY, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
@@ -287,7 +287,11 @@ def build(solids=True):
     p["plug_cn100"] = box(-86.0, -80.25, 28.5, 37.5, zpp, zpp + 9.8)                              # JST XHP-3, top entry: goes on from above, under the cover's edge
     p["plug_cn301"] = box(-88.8, -86.0, 38.35, 45.65, zpp, zpp + 6.1)                             # JST XHP-2, side entry: 14.3 mated, header 11.5, so 2.8 stands out
     p["plug_cn500"] = box(89.5, 100.0, 44.65, 68.35, zpp, zpp + 16.5)                             # JST VHR-6N, top entry: goes on from above, under the cover's edge
-    p["plug_c13"] = box(t.CHG_X1, t.CHG_X1 + 36.0, 37.0, 63.0, 235.0, 257.0)            # L-com ACPWRC-C13LR right angle (depth 35.6-37.9)
+    # L-com ACPWRC-C13LR, drawing rev C (24 Dec): 41.9 behind the flange, 12.7 to one side and 22.8 to the cord side, 18.8 high, locking collar 9 wide; with the
+    # charger's earth pin up the cord leaves toward +y. It needs 18.5 mm to pull out and has 10 (5191), so it goes in at step 2 and stays.
+    yc, zc = t.CHG_C14
+    p["plug_c13"] = (box(t.CHG_X1, t.CHG_X1 + 24.0, yc - 12.7, yc + 12.7, zc - 9.5, zc + 9.3) + box(t.CHG_X1 + 16.3, t.CHG_X1 + 41.9, yc - 12.7, yc + 22.8, zc - 9.5, zc + 9.3)
+                     + box(t.CHG_X1, t.CHG_X1 + 9.0, yc - 15.0, yc + 15.0, zc - 11.8, zc + 9.3))
     p["plug_led"] = box(t.XL0 - 12.9, t.XL0 - 3.0, -77.4, -68.6, 303.85, 318.0)
     RELAY_BACK = {"30": 25.7, "87": 25.7, "85": 22.6, "86": 22.6}      # receptacle back end from the tab root (10 AWG / 22 AWG barrels)
     for n, (x, yr, z) in t.RELAY_PINS.items():                  # relay on its side on deck 2 (19 Dec): tabs point +y; 6.3 straight receptacles pushed on along -y
@@ -375,13 +379,17 @@ def build(solids=True):
     rec("H7", "ESP32 U.FL -> RP-SMA jack in the lid (Linx CSI-RGFB-300-UFFR)", wire("w_h7_coax", coax_path(), 0.6), lid=True, note="bought pigtail 300 mm; not cut")
 
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
-    pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),
-           (151.0, 52.0, 293.5), (151.0, 46.5, 294.5), (150.0, 40.0, 294.5), (149.0, 30.0, 294.5), (151.0, 30.5, 303.0), (148.0, 25.0, 306.0), (146.7, 19.0, LID_IN - 28.0)]      # into the L/N joints (lid review 4 M2)      # bundle starts at the body's +y face; L/N run under the body to their joints      # bundle meets the soldered joints on the inlet's +y face      # N flag exit (+y); L leaves on w_a1_ac_L      # x >= 142: clear of the 5191 fuse lift-out prism      # 90 deg flag FASTON on L/N: the lead leaves the inlet sideways (+y) at its tab level, clear of the strap below (2026-12-03)
     # MB-47 (19 Dec): A1 is frozen as routed at 0c8d3c58 (rdp 0.15 of the router's path, bends >= 3 x its 6.6 bundle OD): the A1 PE conductor
     # breaks out of it and the PE chassis lead is tied to it, so the router must not move it under them.
     DRESSED.add("w_a1_ac_in")
-    pts = A1_FROZEN
-    rec("A1", "charger C13 -> lid C14 inlet (L / N / PE; PE leaves the bundle by the inlet for the lid splice ring)", wire("w_a1_ac_in", pts, 3.3), lid=True)
+    # 24 Dec: the C13's cord leaves sideways (+y), so the three conductors go side by side, one above the other, between the (115, 74) post and the wall (R 8 = 2.9 x OD
+    # each), then close into the bundle and climb to the frozen path above z 280.
+    ry, rx = 80.8, 123.5
+    if solids:
+        from build123d import Compound
+        p["w_a1_ac_rib"] = Compound([spline_tube(fillet([(t.CHG_X1 + 29.1, yc + 22.9, zc + dz_), (t.CHG_X1 + 29.1, ry, zc + dz_), (rx, ry, zc + dz_)], 7.8), 1.45) for dz_ in (-2.95, 0.0, 2.95)])
+    pts = fillet([(rx + 0.1, ry - 0.6, zc), (138.0, ry - 0.6, zc)] + [q for q in A1_FROZEN if q[2] > 280.0][:1], 13.2)[:-1] + [q for q in A1_FROZEN if q[2] > 280.0]
+    rec("A1", "charger C13 -> lid C14 inlet (L / N / PE; PE leaves the bundle by the inlet for the lid splice ring)", wire("w_a1_ac_in", pts, 3.3) + 41.0, lid=True, note="41 mm of it side by side past the post")
     # A2 (MB-47, 19 Dec): C16's L / N / FG are SOLDERED straight onto the Qualtek 738W-X2/35 lugs (no WAGO, no splice, no tails; Chris: "Delete the
     # fucking part"). The 3-wire bundle leaves CN500 upward, turns out under the inverter cover's edge (+x), runs over A1 at z 293.5 (A1 >= 2.5 below) and turns up under the outlet centre (x 148.5, y 57.5);
     # the three leads leave it at z 295.5-300 and are tied together at z 300.8 (ties17 "w_a2_lugs": <= 14-18 mm of lead to each lug tip, Chris

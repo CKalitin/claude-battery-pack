@@ -265,7 +265,7 @@ The rear had 18 mm to the fan, which is too little for a right-angle C13 (~30 mm
 **Still open:**
 - ⚠️ V+/V− order on the charger terminal block.
 - ⚠️ NTS drawing view orientation.
-- ⚠️ ACPWRC-C13LR depth label.
+- ACPWRC-C13LR: 41.9 mm deep behind its flange (L-com drawing rev C, read 24 Dec 2026). It is pushed in before the deck-2 posts and stays in.
 - ⚠️ Inverter − lug is 1 mm from the shunt board.
 
 ## 10. v16.1 updates (2026-11-25)
@@ -273,7 +273,7 @@ The rear had 18 mm to the fan, which is too little for a right-angle C13 (~30 mm
 - **Derating:** forced air (10 CFM fan, 5 cm from the DC end) 100 % to 40 °C → 40 % at 70 °C; natural convection ≈ 60 % to ≈ 55 °C. The pack fan delivers 0.2–0.6× of that condition: see [cooling.md](cooling.md).
 - **Inverter 10 AWG lead: resolved.** 33 CFR 183.425 table 5 / ABYC E-11, 105 °C, single conductor: 60 A at 30 °C, 51 A at 50 °C, vs 40 A = 1.28×. Peaks: 46 A for 3 min, 60 A for 10 s, 80 A for 0.5 s, all inside the 50 A MRBF's curve (Bussmann: >100 h at 100 %, ≤900 s at 135 %, ≤60 s at 200 %).
 - **NPB-450-12:** 25 A max, 420 W max power, efficiency 92 % typ (MEAN WELL NPB-450-SPEC 2026-07-06) — the v14 assumption is confirmed.
-- **Right-angle C13** (L-com ACPWRC-C13LR): $28.09 at L-com, 2026-11-25 (37 in stock); depth still 35.6 or 37.9 mm ⚠️, the 40 mm gap fits either.
+- **Right-angle C13** (L-com ACPWRC-C13LR): $28.09 at L-com, 2026-11-25 (37 in stock); depth 41.9 mm behind the flange (drawing rev C, 24 Dec 2026).
 
 ## 9. Precharge resistor (2026-11-27)
 **Path.** B+ tap (in-bar, after the main fuse) → 18 AWG lead, 2 A ATM fuse at the copper end → BMS board connector → PCB trace → precharge relay contact → resistor → PCB trace → board connector → 18 AWG lead, 2 A ATM fuse → LOAD+ tap (2151 inverter-fuse stud). **The precharge current does cross the PCB.** It is the only pack-sourced current that does: ≤ 1.5 A for ≈ 0.14 s, which a 1 mm trace carries easily. It is a deliberate exception to "no power current on the PCB".

@@ -89,7 +89,7 @@ TAB = [("side_pads", BLK), ("chg_pads", BLK), ("chg_brackets", ALF), ("body_half
        ("panel_", BLK), ("panel_standoffs", BRA), ("panel_spacers", NYL), ("shunt_bar", COP), ("shunt_pcb", GRN), ("sb175_housing", GRY), ("sb175_contact", STE), ("contactor", BLK),
        ("bs2151_body", REDP), ("bs5191_body", REDP), ("bs2151_fuse", CER), ("bs5191_fuse", CER), ("bs2151_", COP), ("bs5191_", COP), ("bolt_", STE), ("hw_", STE),
        ("lug_", STE), ("ring_", STE), ("pe_", STE), ("imd_", STE), ("plug_", BLK), ("plug_j", NYL), ("plug_pp45_pos", REDP), ("fuseholder", BLK), ("ntc", BLK),
-       ("ledboard", PCB), ("diffuser", DIF), ("pipe", PIPE), ("antenna", BRA), ("w_ring", lambda: sil("#555555"))]
+       ("ledboard", PCB), ("diffuser", DIF), ("pipe", PIPE), ("ant_", BLK), ("ant_bulkhead", BRA), ("ant_nut", BRA), ("ant_insul", NYL), ("screw_nodeC", STE), ("washer_nodeC", STE), ("w_pe_brl", STE), ("w_a1_ac_rib", lambda: sil("#131315")), ("w_ring", lambda: sil("#555555"))]
 def mat_of(n):
     b = max((t for t in TAB if n.startswith(t[0])), key=lambda t: len(t[0]), default=None)
     return (b[1] if b else NYL)()
@@ -119,7 +119,8 @@ PATHS = json.load(open(os.path.join(HERE, "harness17_paths.json")))
 R_, K_, Y_, B_, G_, W_, O_, GR_, V_ = "#C4161C", "#131315", "#E0B41E", "#1E5FC2", "#1E8E46", "#ECEAE4", "#E46A1B", "#8A8D92", "#7A4BB0"
 COND = {"w_p1a": [R_], "w_p1b": [R_], "w_p3": [R_], "w_p2": [K_], "w_p4": [K_], "w_h1_shunt": [R_, K_, Y_, B_, G_, W_, O_, V_], "w_h2_bplus_a": [R_], "w_h2_bplus_b": [R_], "w_h2_load_a": [O_], "w_h2_load_b": [O_],
         "w_h2_gnd": [K_], "w_h2b_chassis": [G_], "w_h3_coil": [R_, K_], "w_h3_relay_86": [Y_], "w_h3_relay_85": [K_], "w_h5_acsense_a": [W_], "w_h5_acsense_b": [W_], "w_h3_cn301": [B_, K_],
-        "w_h4_btn": [W_, K_], "w_h4_led": [R_, K_, G_], "w_h4_ntc": [V_, K_], "w_h6_fan": [R_, K_], "w_h7_coax": [K_], "w_a1_ac_in": [K_, W_], "w_a2_ac_out": [K_, W_], "w_a3_pe_in": [G_], "w_a3_pe_out": [G_]}
+        "w_h4_btn": [W_, K_], "w_h4_led": [R_, K_, G_], "w_h4_ntc": [V_, K_], "w_h6_fan": [R_, K_], "w_h7_coax": [K_], "w_a1_ac_in": [K_, W_], "w_a2_ac_out": [K_, W_], "w_a3_pe_in": [G_], "w_a3_pe_out": [G_],
+        "w_p3b": [R_], "w_p4b": [K_], "w_a2_l": [K_], "w_a2_n": [W_], "w_a2_fg": [G_], "w_a1_pe": [G_], "w_a3_pe_ch": [G_], "w_pe_bf": [G_], "w_pe_la": [G_], "w_pe_lb": [G_]}
 def smooth_path(pts, step=1.5):
     p = np.array(pts, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; n = max(8, int(s[-1] / step)); t = np.linspace(0, s[-1], n)
     # Catmull-Rom on the 3 mm nodes
@@ -157,7 +158,7 @@ def pixels():
         n0 = len(v); v += [((d["x"] + 0.05) * S, (y + 2.9 * math.cos(a)) * S, (z + 2.9 * math.sin(a)) * S) for a in np.linspace(0, 2 * math.pi, 25)[:-1]]; f.append(tuple(range(n0, n0 + 24)))
     me = bpy.data.meshes.new("diffuser_px"); me.from_pydata(v, [], f); me.update(); o = bpy.data.objects.new("diffuser_px", me); sc.collection.objects.link(o); me.materials.append(LED()); OBJ["diffuser_px"] = o
 def bms_glb():
-    f = os.path.expanduser("~/.cache/bms/bms.glb")
+    f = next((f_ for f_ in (os.path.join(HERE, "bms.glb"), os.path.expanduser("~/.cache/bms/bms.glb")) if os.path.exists(f_)), "")
     if not os.path.exists(f) or "--nobms" in A: return
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f); new = [o for o in bpy.data.objects if o not in before]; ms = [o for o in new if o.type == "MESH"]
     bpy.context.view_layer.update()
@@ -216,11 +217,13 @@ def stage():
     nt.links.new(cr.outputs[0], bg.inputs[0]); bg.inputs[1].default_value = 0.75
     bg2 = nt.nodes.new("ShaderNodeBackground"); bg2.inputs[0].default_value = hexc(BACK); bg2.inputs[1].default_value = 1.0
     lp = nt.nodes.new("ShaderNodeLightPath"); mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0]); nt.links.new(bg.outputs[0], mx.inputs[1]); nt.links.new(bg2.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
-BACK = "#33363B"
+DARK = "--dark" in A
+BACK, FLOOR = ("#33363B", "#3B3E44") if DARK else ("#E9EBEE", "#DADDE1")
 def area(loc, target, size, power, color="#FFFFFF", sy=None):
     l = bpy.data.lights.new("a", "AREA"); l.shape = "RECTANGLE"; l.size = size; l.size_y = sy or size; l.energy = power; l.color = hexc(color)[:3]
     o = bpy.data.objects.new("a", l); sc.collection.objects.link(o); o.location = loc; d = Vector(target) - Vector(loc); o.rotation_euler = d.to_track_quat("-Z", "Y").to_euler(); return o
-def set_scene(zfloor, focal, view, floor="#3B3E44"):
+def set_scene(zfloor, focal, view, floor=None):
+    floor = floor or FLOOR
     for o in list(sc.collection.objects):
         if o.name.startswith(("a.", "floor")) or o.type == "LIGHT": bpy.data.objects.remove(o, do_unlink=True)
     bpy.ops.mesh.primitive_plane_add(size=400, location=(0, 0, zfloor * S)); f = bpy.context.object; f.name = "floor"; fm = mat("floor" + floor, floor, 0, 0.38, 0, None, 0, spec=0.35); f.data.materials.append(fm)
