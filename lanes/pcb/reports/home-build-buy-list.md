@@ -8,7 +8,7 @@
 - **The wire on lines 18 and 19 has margin,** so it can be bought before the final lengths. Nothing gets cut until those are in.
 
 - **C13 and C14 were wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M4 screw in the negative busbar, with a smaller ring (line 20); the screw and washer are on the pack's main parts list. The quantities below now cover two wires per pole, with the same spares as before. Still open: the cable lengths.
-- **Don't cut anything yet.** Rev AH has the new lengths, but they're on hold until main-battery's full pack check passes.
+- **Cut only to the rev AH sheets.** Their lengths are final: main-battery's full pack check passed on 24 December.
 
 ## What changed since the 18 December list
 

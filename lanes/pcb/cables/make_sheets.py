@@ -12,7 +12,7 @@ REV = "AH"   # AH = main-battery's routes of 24 Dec (harnesses.md 3b, real Pandu
 DATE = datetime.date.today().isoformat()
 # Cables whose length must not be used: stamped on the sheet, flagged in bom.csv, and no quote or release package is written while one is
 # listed. Take a cable out only when its length has been set again from a main-battery route to the corrected socket (README, rev AC).
-VOID = ("C02", "C03", "C06", "C09", "C10", "C11", "C12", "C13", "C14", "C15", "C16", "C17")   # rev AH: set from the 24 Dec routes, held until main-battery's full pack check passes
+VOID = ()   # rev AH released 24 Dec: main-battery's full pack check round 3 (03:43 Vancouver) is clean. Cables named here are held: stamped, and refused by --quote
 VOID_TXT = "ON HOLD: DO NOT CUT OR ORDER"
 
 # ---------------------------------------------------------------- wire classes (one UL style per class)
@@ -333,7 +333,7 @@ C("C16", "A2 mains out, 120 V", "RELEASED", "JST VHR-6N (to NTS-400P CN500)", "T
   [W("6","AC/L","L end","A18","black (3075 BK005)",280,"VH","STRIP6T",4,extra="incl. 150 loop",route=82,prov=False),W("4","AC/N","N end","A18","white (3075 WH005)",280,"VH","STRIP6T",4,extra="incl. 150 loop",route=81,prov=False),
    W("1","FG","FG end","A18","green/yellow (3075 GY005)",280,"VH","STRIP6T",4,extra="incl. 150 loop",route=90,prov=False),E("2, 3, 5")],
   ["MAINS. VENDOR SCOPE: JST VHR-6N + 3 x SVH-21T-P1.1 at CN500: pin 6 L black, pin 4 N white, pin 1 FG green/yellow; 2, 3, 5 empty (NTS-400P-SPEC p.6). Other end: three free ends, cut square, no terminal: strip 6 and tin (solder-dip) each end. Tie the three leads together every 50, last tie at least 60 from the stripped ends.",
-   "Length: 280, housing mating face to the stripped tip: route 65 + 25 to the outlet's earth lug = 90, + 150 lid loop + terminals + slack. All three wires are cut the same. The FG wire stays: pin 1 is the inverter's case (Chris's test, 23 Dec: joined to the case, about 6 Mohm to DC).",
+   "Length: 280, housing mating face to the stripped tip: route 65 + 25 to the outlet's earth lug = 90, + 150 lid loop + terminals + slack. All three wires are cut the same. The FG wire is needed: pin 1 is the inverter's case.",
    "The customer makes the outlet joints and the mains tests at lid assembly (solders the three ends onto the outlet's lugs).",
    "TEST (vendor): 100 % continuity and pin-to-pin, no shorts; 20 N pull for 10 s on every crimp. Route and tie separate from all low-voltage wiring (W5)."], "A2 AC OUT 120V", "PVC sleeve not used; bundle tied, separate from low-voltage wiring", mains=True, mains_test="customer"),
 C("C17", "A3 PE bond leads: lid splice + inlet (D58), Christopher builds", "HOME BUILD", "PE splice ring TE 35605 on the lid PEM FH-M4-12 stud; M3 rings on the wall S-M3-0 nuts", "Schurter 3-144-633 inlet PE lug and outlet G lug (soldered); front-plate FH-M4-12 stud; bond nuts",
