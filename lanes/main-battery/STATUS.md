@@ -1,7 +1,7 @@
 # main-battery status
 
-Current task: routing the two C13 wires through the slot between the SB175 and the inverter (job ends about 03:40 UTC); C14 second wire does not fit yet, looking at a second bolt point on the negative busbar
-Blockers: Chris: photo of the caliper fully closed, clamped length of the 8 cells, stud-to-stud distance, inverter continuity checks (MB-52). ops: no multi-process job until it says so (24 Dec, 03:26 UTC)
+Current task: C13 wire routing is PAUSED (03:27 UTC, 24 Dec) for the game stream; continue only when ops says so, with cad/out_tower17/paused_route/resume.sh. Meanwhile, one-process work: a second bolt point on the negative busbar for the C14 second wire
+Blockers: Chris: photo of the caliper fully closed, clamped length of the 8 cells, stud-to-stud distance, inverter continuity checks (MB-52). ops: all heavy jobs on hold until it says continue
 Next step: C14 second wire on paper and with one process; then, when ops allows, routing, the full run, routes and five lengths to pcb, antenna on the lid, new cart
 
 Last result: 8 cells measured from photos: 291.4 mm in total, passes the flex limit of 290.7 if the cell order is right; Wi-Fi antenna fits on the lid (MB-53)
