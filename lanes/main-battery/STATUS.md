@@ -1,4 +1,4 @@
-Current task: ops 1758: heat of the main fuse path over time (helper), G10 key beside the 5191 drawn and audited, then lid stud merge, full CAD check, reviewer, SendCutSend price
+Current task: ops 1758/1767: waiting for the lid stud helper, then merge, independent worst-gap measurement, one full CAD check, new SendCutSend price (order on hold until then)
 Blockers: none
-Next step: heat verdict, merge the lid stud, heavy full run, independent after-column, new cart price to ops
-Last result: 15:54: worst-case gap across the main fuse at least 2.5 mm with the key (stops the block at about 3.5 degrees); one-piece power unit works in partial checks, not merged (build choice open)
+Next step: merge the lid stud, heavy full run, fresh reviewer on the final STLs, cart price to ops
+Last result: 15:57: heat model says the narrowed main fuse copper is fine (docs/power-train.md); 300 A for 30 s is likely, not guaranteed: corrected in MB-21; firmware (burst budget) and harness (C02 red ring) told; power unit paused
