@@ -146,7 +146,7 @@ Then top-down:
 | + rail elsewhere and + riser (20) | 64 | 2.8 / 3.3 |
 | − riser (22.5) | 71 | 2.5 / 2.9 |
 
-⚠️ Temperature rise calculated, not measured: about 87 °C at the strap at 175 A in a 25 °C room (docs/power-train.md). v16 accepted a 4.9 A/mm² neck; nothing here is above 4.4.
+⚠️ Temperature rise calculated, not measured: about 87 °C at the strap at 175 A in a 25 °C room with the fan running, 112 °C with it standing still (docs/power-train.md). So plan on about **140 A** continuous until the temperature run has measured more (calculated: the fan may stand still when the inverter sleeps). v16 accepted a 4.9 A/mm² neck; nothing here is above 4.4.
 
 ## Cooling (as built)
 **Superseded for the fan: see [docs/cooling.md](../../docs/cooling.md), "80 mm fan (D54)".** The table below is the 40 mm fan with the perforated LED board (both gone).
