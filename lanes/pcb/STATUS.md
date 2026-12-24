@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: none active
+Current task: BMS bring-up order: reviewer re-checking the fixes (ddef4c1a)
 Blockers: NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
-Next step: follow LED and flex shipping (PCB-22)
+Next step: fix what the re-check finds, tell main-battery it is final; then follow LED and flex shipping (PCB-22)
 
-Last result: main-battery's four build-plan questions answered (message 1644); BMS bring-up order corrected (`bms/design/bringup.md`: 00, 9a before 9, 17a, 22a), own check only.
+Last result: independent review of `bms/design/bringup.md`: PASS after fixes (0 blocker, 8 major, 13 minor); majors fixed in ddef4c1a. Firmware asked for the pack build, r0 storage and five confirmations.
 Idle-ok: waiting on vendors (PCB-22)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).

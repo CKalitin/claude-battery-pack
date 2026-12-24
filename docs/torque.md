@@ -10,7 +10,7 @@ Formula for calculated rows: T = K·F·d, K = 0.2 (dry ⚠️; plated or greased
 | Module rods (4 × M6 A4-70) | M6 | proof 36 kN (4 rods) | **running torque of the nyloc + 1.0 N·m** (README step 0c; T3) | new M6 DIN 985 nylocs run at up to 4.0 N·m prevailing torque at first install (Hobson DIN 985 sheet from ISO 2320, read 2026-12-09), so a 0.9 N·m click comes before preload: snug, measure, close to a stated length; greased rod, one nut type; re-torque after one cycle; assemble at 30–40 % SOC. The v14 doc says 0.74 N·m for M5: superseded |
 | GV14 studs (A1, A2) | M8 × 1.25 | **10 N·m** (Sensata p.3) | **8 N·m** ⚠️ est. below max | G10 in the clamp: re-torque at 24 h and after the first hot run (contactor-mounting.md) |
 | Blue Sea 5191 / 2151 terminal studs (fuse nuts, cable lugs) | "M8 (5/16\")" per Blue Sea; thread pitch unconfirmed (likely 5/16-18 UNC ⚠️): **use the nuts supplied with the blocks**, rings 5/16"/M8 | **8.47 N·m (75 in-lb)** (bluesea.com product pages) | **7.5 N·m** | Blue Sea gives one maximum, no separate figure for the mounting nut |
-| 5191 / 2151 mounting (M10 flange bolt / hex bolt, thin nut) | M10 | none published | **8.47 N·m, not more** ⚠️ | Treat Blue Sea's single maximum as the block's limit. M10 thin nut (DIN 439) has few threads |
+| 5191 / 2151 mounting (M10 flange bolt / hex bolt, thin nut) | M10 | none published | **8.1 N·m (72 in-lb)**; 8.47 maximum ⚠️ | Treat Blue Sea's single maximum as the block's limit. M10 thin nut (DIN 439) has few threads |
 | MRBF fuse tabs (30 / 50 / 250 A) | on the M8 studs | 12 N·m (Eaton, from earlier notes; not re-read) | as the Blue Sea stud, 7.5 N·m | Conflict settled: the weaker part (Blue Sea stud) governs |
 | Z-strap foot nut (copper; **the B+ ring is under the strap-top nut**, M8) | M6 hex in G10 pocket, DIN 6796 disc spring | – | **8 N·m** ⚠️ (matches the strap-foot joint note below; was 5) | [calc] generic M6; no maker value; service disconnect, use a paint mark |
 | Node A (−) / shunt joint | M8 flange bolt, nut on the GND ring | none | **8 N·m** ⚠️ | M8 both ends (Chris, 2026-11-28) |
@@ -27,6 +27,7 @@ Formula for calculated rows: T = K·F·d, K = 0.2 (dry ⚠️; plated or greased
 | Fan: 4 × M5 × 10 18-8 pan thread-forming screw for plastic (McMaster 99461A977, the maker's own M5 size) from outside through the Ø6.0 plate holes into the fan's Ø4.5 holes (S9) | maker: M5 in Ø4.5 | 0.74 N·m (SameSky CFM-80CF rev 1.04 p.5) | **0.7 N·m** | plastic frame: snug, don't strip |
 | LED standoffs, decks, posts | nylon M3 / M4 | – | **finger tight + ¼ turn** | nylon; no torque tool |
 | BMS H202–H204 | nylon M3 × 8 | – | **finger tight + ¼ turn** | H201 metal with the chassis ring: 0.5 N·m ⚠️ |
+| − rail ear: C14's second − ring, M4 × 12 A2 into the 3.2 mm copper rail (3.30 mm tap) | M4 | none | **1.2 N·m** ⚠️ (T1 at its top setting) | [calc] thread shear in the copper about 57 MPa, about 2 times margin; no maker's value; README step 12 |
 | Lid screws (M3 into the wall clinch nuts, **PEM S-M3-0**, load pulls the nut into the wall) [joint:lid-screws] | M3 | torque-out 0.9 N·m (PEM S/CLS) | **0.4 N·m** | was 0.5 "generic"; same limit as the bond nuts. `fasteners17.py` checks this row |
 | Plate screws (M4 into the tapped body tabs) | M4 | – | **1.0 N·m** ⚠️ | see the 2026-12-03 audit note below (was 1.2) |
 

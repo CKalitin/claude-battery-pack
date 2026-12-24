@@ -125,9 +125,9 @@ V07|Cable C07 button|C07|cable vendor|1|1
 V08|Cable C08 LED board|C08|cable vendor|1|1
 V09|Cable C09 fan, with the fan CFM-8015CF-130-301|C09|cable vendor|1|1
 V16|Cable C16 inverter mains output|C16|cable vendor|1|1
-BMS|BMS board rev C1|-|PCBWay|?|1
-LED|Front LED board rev C|-|NextPCB|?|1
-FLEX|Flex with five sense rings|-|NextPCB|?|1
+BMS|BMS board rev C1|-|PCBWay|5|1
+LED|Front LED board rev C (2 of the 5 come assembled)|-|NextPCB|5|1
+FLEX|Flex with five sense rings (one for the pack, one as cell simulator)|-|NextPCB|5|2
 NTC|Thermistor 10 k 0603|NCU18XH103F6SRB|DigiKey|15|10
 H202|Header 8-way, J202|0039300080|DigiKey|1|1
 H203|Header 6-way, J203 and J206|0039300060|DigiKey|2|2
@@ -141,9 +141,13 @@ Q1101|Relay driver SZNUD3124LT1G, top mark JW6|SZNUD3124LT1G|DigiKey|4|2
 K1101|Latching relay KEMET|EE2-5TNUH-L|DigiKey|2|1
 RBLEED|Resistor 100 k 2512|RC2512FK-07100KL|DigiKey|1|1
 LEDF1|LED board fuse|0680H5000-05|DigiKey|1|1
-R1K|Resistor 1 k (simulator, precharge load)|MFR-25FRF52-1K|DigiKey|10|5
+R1K|Resistor 1 k (simulator, precharge load)|MFR-25FRF52-1K|DigiKey|10|9
 R12|Load 12 ohm 50 W|HS50 12R J|DigiKey|1|1
 R91|Load 91 ohm 3 W|RR03J91RTB|DigiKey|2|1
 C47|Capacitor 4.7 mF 25 V|25PK4700MEFC16X25|DigiKey|1|1
 R47|Load 4.7 ohm 10 W|TUW10J4R7E|DigiKey|1|1
 R2M2|Resistor 2.2 M|MFR-25FRF52-2M2|DigiKey|2|?
+C470|Capacitor 470 uF 25 V|25PK470MEFC8X11.5|DigiKey|1|1
+R100K|Resistor 100 k|MFR-25FRF52-100K|DigiKey|2|1
+R10K|Resistor 10 k|MFR-25FRF52-10K|DigiKey|2|1
+R100|Resistor 100 ohm|RNF14FTD100R|DigiKey|2|1

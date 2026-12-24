@@ -10,7 +10,7 @@ Prices read 24 Dec 2026. **Live** = I read the seller's page today. **Search** =
 | 2 | Newark Canada | Relay, 2 torque drivers, C14 inlet | CAD 323.84 | 2 to 6 business days; cost not read |
 | 3 | Defender Canada | 2 fuse blocks | CAD 105.56 | Free over CAD 99 (standard, not remote areas); no duties |
 | 4 | Forces Inc. | M6 rods | CAD 43.30 | Calculated at checkout |
-| 5 | McMaster (cart ready) | 16 lines | USD 134.65 | USD 22.43 included; tax and duty not shown |
+| 5 | McMaster (cart ready) | 16 lines | USD 137.93 | USD 22.43 included; tax and duty not shown |
 | 6 | Bolt Depot (cart ready) | 33 lines | USD 41.79 | Not shown |
 | 7 | Princess Auto | Tools, consumables | CAD 200.91 | Store pickup or shipping |
 | 8 | KMS Tools | Loctite 243, spare tap | CAD 18.98 | Store pickup; ships free over CAD 99 |
@@ -91,7 +91,7 @@ Second source, Fisheries Supply: [5191](https://www.fisheriessupply.com/blue-sea
 
 One metre gives 3 pieces of 324.5 mm, so 2 rods make the 4 pieces. The box has 8 spare. **Do not buy McMaster 94185A155:** it is 483 MPa, and the design needs 700. Second source: Zoro G9463097, USD 10.15 each, 2 needed (search; the page showed a CAPTCHA, so I left it).
 
-## 5. McMaster cart (MB-30): 16 lines, USD 112.22 + 22.43 shipping = 134.65
+## 5. McMaster cart (MB-30): 16 lines, USD 115.50 + 22.43 shipping = 137.93 (24 Dec 14:40)
 
 | Part | Qty | USD |
 |---|---|---|
@@ -109,7 +109,7 @@ One metre gives 3 pieces of 324.5 mm, so 2 rods make the 4 pieces. The box has 8
 | [4233A18](https://www.mcmaster.com/4233A18/) round file, 1/4" × 6" (**added**) | 1 | 10.09 |
 | [7195A42](https://www.mcmaster.com/7195A42/) deep socket, 7 mm, 1/4" drive (**added**) | 1 | 11.48 |
 | [98055A086](https://www.mcmaster.com/98055A086/) shim, 4 × 8 × 0.2 mm, for M4 (**added**) | 1 pack of 50 | 6.03 |
-| [5543A28](https://www.mcmaster.com/5543A28/) socket, 7/16", 1/4" drive (**added**) | 1 | 6.70 |
+| [5543A76](https://www.mcmaster.com/5543A76/) deep socket, 7/16", 1/4" drive (24 Dec 14:40, replaced the shallow 5543A28: its 13.5 mm cavity bottoms on the 17.4 mm of stud above the SB175 nut seat; this one is 36.1 mm deep) | 1 | 9.98 |
 | [92095A471](https://www.mcmaster.com/92095A471/) S14 button head, M3 × 0.5 × 4 mm (**added**) | 1 pack of 100 | 5.50 |
 
 - **File:** 1/4" (6.35 mm), not 7 mm. The slots are 6.6 mm wide in cad/tower17.py, so a 7 mm file would not go in. T12 and README line 114 need that correction. It has no handle, and the page lists it for steel and iron, not copper.
