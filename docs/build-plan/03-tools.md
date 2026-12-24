@@ -88,6 +88,7 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | ☐ | 5-minute epoxy, 25 ml | three bolt heads in the bay plate, one resistor on the control board <!-- src: README step 5; other-shops.md "Not needed" --> | 7, 9 | Princess Auto |
 | ☐ | Paint marker | a stripe across every tightened nut | 9 to 13 | not confirmed |
 | ☐ | Labels, small zip bags, felt pen | section 4 | 4 | at home |
+| ☐ | **The pack's own labels:** [labels.pdf](labels.pdf), printed at 100 %, cut out, clear tape | "40 A MAX" at the DC outlet before the first close; the others at the end | 12, 13 | print at home |
 | ☐ | Dry cardboard, larger than 330 × 190 mm | cover over the open pack | 10 to 12 | from the parcels |
 | ☐ | Two lifting straps | lowering the module, about 22 kg <!-- src: README step 1 --> | 11 | not confirmed; a second person does it too |
 

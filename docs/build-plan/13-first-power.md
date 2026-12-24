@@ -131,6 +131,8 @@ A failed close does no harm. The resistor takes at most about 26 J for two tries
 ### 13.3 First close with the lid on, no load
 *bring-up 23 again · 15 min · live: the SB175, about 13 V*
 
+**Before you press:** the yellow "40 A MAX" hangs at the SB175 (12.27). No label: print and stick it first.
+
 **Second person:** in the room.
 
 1. One short press. Expect one clack.
@@ -441,7 +443,7 @@ So expect to stop during the 175 A step if the fan stands still. That isn't a mi
 
 Also stop if the page is gone for 2 min, or if anything smells.
 
-**Pass:** every probe levels off below its stop temperature. Highest step passed: `____ A`. Write it on the pack's current tag.
+**Pass:** every probe levels off below its stop temperature. Highest step passed: `____ A`. Only now take the yellow "40 A MAX" off, and stick the white label with this number, the date and the hottest room beside the SB175.
 **Hot rooms:** the joints get hotter by as much as the room does. Hottest room for this current is your room plus 100 minus the hottest of probes 1 to 3: `____ °C`.
 **If it's wrong:** the hottest joint is the bad one: J1 out, strap out, both faces clean, Ox-Gard at the foot only, foot **8 N·m** and stud nut **7.5 N·m** again. Then the same step once more.
 
