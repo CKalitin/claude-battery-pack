@@ -61,7 +61,8 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | 12.21 | 8 N·m | Strap back, then J1 | |
 | 12.23 | 0.8 to 1.1 N·m | Antenna jack through the lid | |
 | 12.25 | 0.4 N·m | Button plug, antenna cable coil, lid down | |
-| 13.11 | 8 N·m | First DC load above 40 A | |
+| 13.11 | 8 N·m | Temperature run: from 40 A up to 175 A | |
+| 13.11 | 7.5 N·m | Temperature run: from 40 A up to 175 A | |
 | 14.2 | 7.5 N·m | Close the pack | |
 | 14.2 | 8 N·m | Close the pack | |
 | 14.2 | 0.4 N·m | Close the pack | |
@@ -85,9 +86,9 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | 10 | 8 h 25 min, 12 steps |
 | 11 | 8 h 40 min, 23 steps |
 | 12 | 11 h 50 min, 27 steps |
-| 13 | 10 h 00 min, 13 steps |
+| 13 | 13 h 00 min, 13 steps |
 | 14 | 10 h 10 min, 11 steps |
-| **All** | **113 h 03 min** |
+| **All** | **116 h 03 min** |
 
 ### Every part, by order, and the step that uses it
 
