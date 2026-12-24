@@ -1,8 +1,8 @@
-"""Shows that the checks of next_test.py can fail: each fault below is planted in a temporary copy of the page, and the named check must then fail.
-Run: python3 next_mutate.py [name part]. Two browsers at once; about 12 minutes."""
+"""Shows that the checks of dash_test.py can fail: each fault below is planted in a temporary copy of the page, and the named check must then fail.
+Run: python3 dash_mutate.py [name part]. Two browsers at once; about 12 minutes."""
 import os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
-HERE=os.path.dirname(os.path.abspath(__file__)); SRC=open(os.path.join(HERE,"../dashboard/next.html")).read()
+HERE=os.path.dirname(os.path.abspath(__file__)); SRC=open(os.path.join(HERE,"../dashboard/index.html")).read()
 M=[   # part, check that must fail (start of its text), old text, new text
 ("pointer","pointer's time at 360",'q>bb.x?"none":""','q>bb.x?"":""'),
 ("pointer","pointer gone at","e.style.display=bb&&p<bb.x+bb.width&&q>bb.x?\"none\":\"\";","if(bb&&p<bb.x+bb.width&&q>bb.x)e.style.display=\"none\";"),
@@ -48,7 +48,11 @@ M=[   # part, check that must fail (start of its text), old text, new text
 ("restart","the zoom into the old","view=cur=sel=null;past.length=0;minAt","minAt"),
 ("restart","the day view says why",'histWhy=MIN.rows.length?"":','histWhy=MIN.rows.length||SEC.rows.length?"":'),
 ("restart","clock times follow",("off=Date.now()/1000-up;","if(Math.abs(o-off)>3)off=o;"),("","if(Math.abs(o-off)>3&&off>Date.now()/1000-60)off=o;")),
-("restart","boot number changed","if(boot!==null&&x.boot!==boot)","if(0)"),
+("restart","boot number changed","x.boot!==boot||",""),
+("restart","same boot number, uptime falls: old rows dropped (a","||x.up<was-1",""),
+("restart","same boot number, uptime falls: old rows dropped (l","d.t<lastT-1,first","false,first"),
+("states","390 recording stopped","recStop=x.up0===1","recStop=false"),
+("states","recording works","recStop=x.up0===1","recStop=true"),
 ("light","a device in dark mode","color-scheme:light;","color-scheme:light dark;"),
 ("data","pair 1:","return c.map(v=>v-m)","return c.map(v=>v-c[1])"),
 ("data","pair 3:","return c.map(v=>v-m)","return[c[0]-m,c[1]-m,c[3]-m,c[2]-m]"),
@@ -68,7 +72,7 @@ def run(m):
     with tempfile.TemporaryDirectory() as d:
         f=os.path.join(d,"page.html"); s=SRC
         for q,z in zip(a,b): s=s.replace(q,z)
-        open(f,"w").write(s); o=subprocess.run([sys.executable,os.path.join(HERE,"next_test.py"),d,part],env={**os.environ,"NEXT_PAGE":f},capture_output=True,text=True,timeout=400).stdout
+        open(f,"w").write(s); o=subprocess.run([sys.executable,os.path.join(HERE,"dash_test.py"),d,part],env={**os.environ,"DASH_PAGE":f},capture_output=True,text=True,timeout=400).stdout
     return m,"" if any(l.startswith("FAIL "+want) for l in o.splitlines()) else "NOT CAUGHT: "+o[-300:]
 todo=[m for m in M if len(sys.argv)<2 or sys.argv[1] in m[0]+" "+m[1]]; bad=0
 with ThreadPoolExecutor(2) as ex:

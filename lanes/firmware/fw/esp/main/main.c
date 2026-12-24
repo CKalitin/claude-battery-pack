@@ -44,8 +44,9 @@ static st_cmd_t s_cmd; static uint8_t s_in; static bool s_req;
 static bool s_ota_pending;                                                 /* new image not yet verified: no close (OTA review B3) */
 static volatile bool s_ota_busy; static bool s_hard, s_job;                /* s_job: the main loop is driving outputs for a self-test or precharge retry (OTA review 2 M1) */
 static bool s_close_start;                                                 /* a close was marked and s_core_pub may not show it yet; under s_mx (web-control.md review 2 m3) */
-static uint32_t s_jobs;                                                    /* how many jobs have started (main task only): a change of state for the website's codes */
+static uint32_t s_jobs;                                                    /* how many jobs have started, and flash erases done (main task only): a change of state for the website's codes, and time nobody watched the button (pc_ctl.c) */
 #include "pc_ctl.h"
+static ctl_t s_ctl;                                                        /* main task only */
 #if CONFIG_BMS_CORE_BENCH
 static wc_t s_wc;                                                          /* website control exchange (spec/web-control.md), under s_mx */
 static void web_cancel(void) { wc_cancel(&s_wc); }                         /* call with s_mx held */
@@ -67,7 +68,7 @@ static uint32_t now_ms(void) { return (uint32_t)(esp_timer_get_time() / 1000); }
 #include "pc_ledger.h"
 #include "pc_idle.h"
 void ledger_nvs_load(pc_ledger_t *l); bool ledger_nvs_save(pc_ledger_t *l, uint32_t now_ms);
-#include "pc_hist.h"
+#include "hist_esp.h"
 #include "pc_soc.h"
 #ifdef CONFIG_BMS_LOADP_BLEED
 #define LOADP_BLEED true
@@ -84,7 +85,6 @@ static pc_t s_core; static uint8_t s_core_outs; static int64_t s_core_t_cmd;    
 static bool s_bq_dsg, s_bq_chg, s_bq_any = true;                                      /* bq_any starts true until the first Safety Status read (review m2) */
 static uint32_t s_alert_read;                                                          /* ALERT count at the last Safety Status read */
 static bool s_pumping;
-static pc_hist_t s_hist; static SemaphoreHandle_t s_hx; static uint32_t s_hist_last_s = UINT32_MAX;   /* /api/history, own lock: the safety tick never waits on it */
 static pc_soc_t s_soc, s_soc_pub;   /* display-only charge estimate: the core never reads it (pc_soc.h) */
 static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs_pub;   /* copies for /api/live, under s_mx */                                               /* latest Safety Status class, from the loop below */
 #define AC_PRESENT_MV 12000                                                             /* 12 V at J6-3 = 0.84 V at the pin (ad-dividers.md §1) ⚠️ decay after AC loss not measured */
@@ -136,15 +136,16 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
                                    .ac = x.ac_sense, .activity = s_btn_any, .web = web, .shunt_ok = sh, .current_ma = x.current_ma};
         const pc_idle_out_t io = pc_idle_step(&s_idle, &ii); if (io.ask) s_idle_fire = true; if (!io.off) s_idle_fire = false; s_idle_o = io; s_btn_any = false; }   /* ask: once when due, again every 60 s; a stale request is dropped once used again (review 1 M2, M3) */
     pc_ledger_step(&s_led, x.now_ms, ok && sh, x.stack_mv, x.current_ma);
-    if (s_core.state == PC_READY && !own && pc_ledger_due(&s_led, x.now_ms)) ledger_nvs_save(&s_led, x.now_ms);   /* outputs off only: a flash write stalls both cores */
+    const bool rest = s_core.state == PC_READY && !own && !s_ctl.busy && s_ctl.up;      /* only now may flash be written, it stalls both cores: outputs off, button up and at rest */
+    const bool saved = rest && pc_ledger_due(&s_led, x.now_ms);
+    if (saved) { const uint32_t t = now_ms(); ledger_nvs_save(&s_led, x.now_ms); if (now_ms() - t > 30) s_jobs++; }   /* NVS erased a sector (up to 500 ms): counts as activity, a touch in it was not seen */
     if (x.now_ms / 1000 != s_res.t / 1000 || !s_res.have) pc_res_step(&s_res, x.now_ms, ok && sh, x.current_ma, x.cell_mv);   /* one pair per second, as the BQ scan */
     { int mn = x.cell_mv[0]; for (int i = 1; i < 4; i++) if (x.cell_mv[i] < mn) mn = x.cell_mv[i];
       pc_soc_step(&s_soc, x.now_ms, x.shunt_ok, x.current_ma, s_core.full_stops, x.sample_ok, mn); }
-    if (ok && sh && now_ms() / 1000 != s_hist_last_s && s_hx && xSemaphoreTake(s_hx, 0) == pdTRUE) {   /* one sample a second; skipped while /api/history streams */
-        int mn = x.cell_mv[0], mx = x.cell_mv[0], tm = PC_HIST_NONE; for (int i = 1; i < 4; i++) { if (x.cell_mv[i] < mn) mn = x.cell_mv[i]; if (x.cell_mv[i] > mx) mx = x.cell_mv[i]; }
-        for (int i = 0; i < 5; i++) if (x.cell_dc[i] != PC_T_BAD && (tm == PC_HIST_NONE || x.cell_dc[i] > tm)) tm = x.cell_dc[i];
-        s_hist_last_s = now_ms() / 1000; pc_hist_add(&s_hist, s_hist_last_s, x.stack_mv, x.current_ma, mn, mx, tm); xSemaphoreGive(s_hx);
-    }
+    {   pc_sample_t hs = {.ms = x.now_ms, .i_ok = sh, .c_ok = ok, .ma = x.current_ma, .soc10 = pc_soc_pct10(&s_soc)};   /* history (spec/history.md): never waits */
+        for (int i = 0; i < 4; i++) hs.cell_mv[i] = x.cell_mv[i];
+        for (int i = 0; i < 5; i++) hs.cell_dc[i] = x.cell_dc[i];
+        hist_esp_tick(&hs); if (rest && !saved && !s_ota_busy && hist_esp_write()) s_jobs++; }   /* never with the energy record. An erase counts as activity too */
     if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_close_start = false; s_soc_pub = s_soc; s_core_in_pub = x; s_core_outs_pub = own; s_bal_pub = s_bal_seen; s_res_pub = s_res; s_led_pub = s_led.b; s_idle_pub = s_idle_o; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
 }
 /* website control (spec/web-control.md). Main task: ctl_tick and ctl_clears (core/pc_ctl.c). HTTP task: bms_ctl_* below, only through s_wc under s_mx. */
@@ -168,10 +169,6 @@ int bms_ctl_confirm(const char *cmd, const char *code, const char **why) {      
         if (q != WC_WAIT) return q == WC_ACCEPTED ? 0 : q == WC_REFUSED ? 1 : 2;
     }
 }
-bool bms_history(uint32_t span_s, pc_emit_t emit, void *ctx) {                     /* httpd task: GET /api/history */
-    if (!s_hx || xSemaphoreTake(s_hx, pdMS_TO_TICKS(500)) != pdTRUE) return false;
-    pc_hist_json(&s_hist, now_ms() / 1000, span_s, emit, ctx); xSemaphoreGive(s_hx); return true;
-}
 size_t bms_live(char *o, size_t n) {                                                   /* httpd task: GET /api/live (web/api.md) */
     static pc_t p; static pc_in_t in; pc_live_extra_t x = {0}; static st_report_t r; static pc_soc_t soc;
     __atomic_store_n(&s_web_any, true, __ATOMIC_RELAXED);                                                  /* the dashboard is open: counts as use while the contactor is open (pc_idle) */
@@ -188,10 +185,8 @@ size_t bms_live(char *o, size_t n) {                                            
 int bms_ctl_arm(const char *cmd, const char *seen, char code[17], const char **why) { *why = "this build cannot drive the contactor"; return 1; }
 int bms_ctl_confirm(const char *cmd, const char *code, const char **why) { *why = "this build cannot drive the contactor"; return 1; }
 size_t bms_live(char *o, size_t n) { return (size_t)snprintf(o, n, "{\"error\":\"core off: build with CONFIG_BMS_CORE_BENCH\"}"); }
-bool bms_history(uint32_t span_s, void (*emit)(void *, const char *, size_t), void *ctx) { static const char e[] = "{\"period_s\":10,\"t\":[],\"v\":[],\"i\":[],\"cell_min_mv\":[],\"cell_max_mv\":[],\"temp_max\":[]}"; (void)span_s; emit(ctx, e, sizeof e - 1); return true; }
 #endif
 
-static ctl_t s_ctl;                                                                  /* main task only */
 static bool io_lock(void *c, bool wait) { return xSemaphoreTake(s_mx, wait ? portMAX_DELAY : 0) == pdTRUE; }
 static void io_unlock(void *c) { xSemaphoreGive(s_mx); }
 static bool io_close_begin(void *c) { if (s_ota_busy) return false; s_close_start = true; return true; }   /* s_mx held by ctl_tick */
@@ -246,12 +241,13 @@ void app_main(void) {
 #if CONFIG_BMS_BRINGUP
     bringup_main();                                                            /* bring-up console build: never returns, no Wi-Fi, no core (fw/spec/bringup-fw.md) */
 #endif
+    vTaskPrioritySet(NULL, 6);                                                 /* R3: above the web server (5), whose work would otherwise hold up the 10 ms tick. Every pass of the loop below blocks at least once (vTaskDelay), so the lower tasks still run */
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); s_mine.cal_rejected = !cal_nvs_load(&s_cal); s_mine.cal_mask = s_cal.set_mask;
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic → reset → every output pulled low) */
     st_code_t logged; boot_test(&h, &r, &logged); hal_wdt_feed();
 #if CONFIG_BMS_CORE_BENCH
-    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); pc_hist_init(&s_hist); pc_soc_init(&s_soc); ledger_nvs_load(&s_led); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA; s_hx = xSemaphoreCreateMutex();                          /* P3 charged LOAD+: not a weld (core guard 6) */
+    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); hist_esp_init(); pc_soc_init(&s_soc); ledger_nvs_load(&s_led); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA;                          /* P3 charged LOAD+: not a weld (core guard 6) */
 #endif
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
     s_ctl.h = &h; s_ctl.r = &r;
@@ -392,6 +388,7 @@ void app_main(void) {
         if (oa == OFF_NOW) { printf("button: off (BQ SHUTDOWN)\n"); h.set(h.ctx, 0xFF, false);
 #if CONFIG_BMS_CORE_BENCH
             if (s_led.dirty) ledger_nvs_save(&s_led, now_ms());                 /* outputs just dropped: keep the energy record */
+            hist_esp_off();
 #endif
             if (h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* FW-2 B: hold 10 s = pack off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */
         s_mine.uptime_s = (uint32_t)(esp_timer_get_time() / 1000000); s_mine.shown_active = show_until && (int32_t)(show_until - now_ms()) > 0;

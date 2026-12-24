@@ -19,7 +19,7 @@
 size_t bms_status(char *o, size_t n);
 size_t bms_log(char *o, size_t n);
 size_t bms_live(char *o, size_t n);
-bool bms_history(uint32_t span_s, void (*emit)(void *, const char *, size_t), void *ctx);
+#include "hist_esp.h"
 extern const char dash_start[] asm("_binary_index_html_start"), dash_end[] asm("_binary_index_html_end");   /* web/dashboard/index.html, EMBED_TXTFILES */
 int bms_request_selftest(const char **why);                                 /* 0 = queued */
 #define AP_PLACEHOLDER "CHANGE-ME-bms-pw"                                   /* sdkconfig.defaults; ⚠️ must be changed with menuconfig before the board leaves the bench */
@@ -36,25 +36,38 @@ static esp_err_t send_json(httpd_req_t *q, size_t k) {
 static esp_err_t h_status(httpd_req_t *q) { esp_err_t e = send_json(q, bms_status(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }
 static esp_err_t h_log(httpd_req_t *q) { return send_json(q, bms_log(s_buf, sizeof s_buf)); }
 static esp_err_t h_live(httpd_req_t *q) { esp_err_t e = send_json(q, bms_live(s_buf, sizeof s_buf)); if (e == ESP_OK) s_served = true; return e; }   /* the dashboard polls this, not /status: it must count for OTA verify too */
-typedef struct { httpd_req_t *q; char b[1024]; size_t n; bool err; } chunk_t;    /* /api/history streams in 1 kB chunks */
-static void chunk_emit(void *c, const char *s, size_t n) {
-    chunk_t *k = c; if (k->err) return;
+#define SEND_S 15                                                           /* one web task for everyone: a slow phone may hold it this long for a long answer, not for minutes (spec/history.md, Slow phones) */
+typedef struct { httpd_req_t *q; char b[1024]; size_t n; bool err; int64_t end; } chunk_t;    /* history and page go out in 1 kB chunks */
+static chunk_t s_k;                                                         /* one httpd task: never two at once */
+static chunk_t *chunk_begin(httpd_req_t *q) { s_k.q = q; s_k.n = 0; s_k.err = false; s_k.end = esp_timer_get_time() + SEND_S * 1000000LL; return &s_k; }
+static bool chunk_emit(void *c, const char *s, size_t n) {                  /* false: stop, the answer is lost */
+    chunk_t *k = c; if (k->err || esp_timer_get_time() > k->end) { k->err = true; return false; }
     if (k->n + n > sizeof k->b) { k->err = httpd_resp_send_chunk(k->q, k->b, (ssize_t)k->n) != ESP_OK; k->n = 0; }
-    if (n > sizeof k->b) { k->err = k->err || httpd_resp_send_chunk(k->q, s, (ssize_t)n) != ESP_OK; return; }
-    memcpy(k->b + k->n, s, n); k->n += n;
+    if (n > sizeof k->b) { k->err = k->err || httpd_resp_send_chunk(k->q, s, (ssize_t)n) != ESP_OK; return !k->err; }
+    memcpy(k->b + k->n, s, n); k->n += n; return !k->err;
+}
+static esp_err_t chunk_end(chunk_t *k) {
+    if (k->n && !k->err) k->err = httpd_resp_send_chunk(k->q, k->b, (ssize_t)k->n) != ESP_OK;
+    return k->err ? ESP_FAIL : httpd_resp_send_chunk(k->q, NULL, 0);         /* a broken send closes the connection, so the browser sees a cut answer as an error, not as a short one */
 }
 static esp_err_t h_hist(httpd_req_t *q) {
-    char qs[32] = "", v[12] = ""; uint32_t span = 600;
-    if (httpd_req_get_url_query_str(q, qs, sizeof qs) == ESP_OK && httpd_query_key_value(qs, "s", v, sizeof v) == ESP_OK) { long s = strtol(v, NULL, 10); span = s < 10 ? 10 : s > 86400 ? 86400 : (uint32_t)s; }
-    httpd_resp_set_type(q, "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
-    static chunk_t k; k.q = q; k.n = 0; k.err = false;                       /* one httpd task: never two at once */
-    if (!bms_history(span, chunk_emit, &k)) { httpd_resp_set_status(q, "503 Service Unavailable"); return httpd_resp_sendstr(q, "{\"error\":\"busy\"}"); }
-    if (k.n && !k.err) k.err = httpd_resp_send_chunk(q, k.b, (ssize_t)k.n) != ESP_OK;
-    return httpd_resp_send_chunk(q, NULL, 0);
+    char qs[64] = "", v[12] = ""; hist_req_t r = {.span_s = 600};           /* s, f=b, days, now: web/api.md */
+    if (httpd_req_get_url_query_str(q, qs, sizeof qs) == ESP_OK) {
+        if (httpd_query_key_value(qs, "s", v, sizeof v) == ESP_OK) { const long s = strtol(v, NULL, 10); r.span_s = s < 10 ? 10 : s > 86400 ? 86400 : (uint32_t)s; }
+        if (httpd_query_key_value(qs, "days", v, sizeof v) == ESP_OK) { const long s = strtol(v, NULL, 10); r.days = s < 1 ? 1 : s > 14 ? 14 : (uint32_t)s; }
+        if (httpd_query_key_value(qs, "now", v, sizeof v) == ESP_OK) r.now = (uint32_t)strtoul(v, NULL, 10);
+        r.bin = httpd_query_key_value(qs, "f", v, sizeof v) == ESP_OK && !strcmp(v, "b");
+    }
+    httpd_resp_set_type(q, r.bin || r.days ? "application/octet-stream" : "application/json"); httpd_resp_set_hdr(q, "Cache-Control", "no-store");
+    chunk_t *k = chunk_begin(q);
+    if (!bms_history(&r, chunk_emit, k)) { httpd_resp_set_type(q, "application/json"); httpd_resp_set_status(q, "503 Service Unavailable"); return httpd_resp_sendstr(q, "{\"error\":\"no history in this build\"}"); }
+    return chunk_end(k);
 }
 static esp_err_t h_dash(httpd_req_t *q) {                                   /* the dashboard page: self-contained, no outside requests */
     httpd_resp_set_type(q, "text/html; charset=utf-8"); httpd_resp_set_hdr(q, "Cache-Control", "no-cache");
-    return httpd_resp_send(q, dash_start, (ssize_t)(dash_end - dash_start - 1));   /* EMBED_TXTFILES adds a 0 terminator */
+    chunk_t *k = chunk_begin(q); const char *const e = dash_end - 1;         /* EMBED_TXTFILES adds a 0 terminator */
+    for (const char *s = dash_start; s < e;) { const size_t n = e - s < 1024 ? (size_t)(e - s) : 1024; if (!chunk_emit(k, s, n)) break; s += n; }
+    return chunk_end(k);
 }
 /* End a refused request by closing the socket. Returning ESP_OK instead makes esp_http_server read the whole declared body (httpd_req_delete), 5 s per read and with no
    limit on the total, and there is one HTTP task for everyone. What has already arrived is read first, for at most ms: closing with unread data resets the connection and can lose the answer. */

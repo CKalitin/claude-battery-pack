@@ -12,3 +12,4 @@ fuzz_core
 test_idle
 test_webctl
 test_ctl
+test_days

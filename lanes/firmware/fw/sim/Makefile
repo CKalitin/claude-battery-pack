@@ -12,7 +12,12 @@ test_core: $(CORE) pack_sim.h ../core/pack_core.h ../selftest/selftest.h ../self
 test_live: test_live.c ../core/pc_live.c ../core/pc_live.h ../core/pack_core.c ../core/pack_core.h ../core/pc_soc.c ../core/pc_res.c ../core/pc_res.h ../core/pc_ledger.h
 	$(CC) $(CFLAGS) -o $@ test_live.c ../core/pc_live.c ../core/pc_soc.c ../core/pc_res.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../core/pc_temp.c -lm
 test_hist: test_hist.c ../core/pc_hist.c ../core/pc_hist.h
-	$(CC) $(CFLAGS) -o $@ test_hist.c ../core/pc_hist.c
+	$(CC) $(CFLAGS) -o $@ test_hist.c ../core/pc_hist.c -lm
+test_days: test_days.c ../core/pc_days.c ../core/pc_days.h ../core/pc_hist.c ../core/pc_hist.h
+	$(CC) $(CFLAGS) -o $@ test_days.c ../core/pc_days.c ../core/pc_hist.c -lm
+check: check-days
+check-days: test_days
+	./test_days
 test_soc: test_soc.c ../core/pc_soc.c ../core/pc_soc.h
 	$(CC) $(CFLAGS) -o $@ test_soc.c ../core/pc_soc.c
 fuzz_core: fuzz_core.c ../core/pack_core.c ../core/pack_core.h

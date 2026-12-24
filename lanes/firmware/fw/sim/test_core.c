@@ -56,7 +56,7 @@ static void inverter_fuse(void) {
         for (int ph = 0; ph < 190; ph += 20) {
             rig_t g; blown(&g, 10e6, ph); press(&g); run(&g, 3000); CHECK("fuse blown, no draw: the pack closes, nothing shows it", g.p.state == PC_CLOSED);
             g.s.bus_idle_a = draw[a]; const int t = until_fault(&g, 10000); if (t < lo) lo = t; if (t > hi) hi = t;
-            CHECK("fuse blown, the inverter starts to draw: E_DROP (X1b) names the fuse and what to do", g.p.fault == E_DROP && strstr(g.p.why, "(X1b)") && strstr(g.p.why, "inverter fuse blown") && strstr(g.p.why, "unplug the DC load"));
+            CHECK("fuse blown, the inverter starts to draw: E_DROP (X1b) names the fuse and what to do", g.p.fault == E_DROP && strstr(g.p.why, "(X1b)") && strstr(g.p.why, "inverter fuse blown") && strstr(g.p.why, "LOAD+ wire or F202 open") && strstr(g.p.why, "Before clearing or switching on again, unplug the DC load"));
             if (ph || a) continue;   /* it never closes again by itself, not even once everything is in order: clear, then a new request */
             CHECK("after X1b, fuse still blown: open for 11 min", stays_open(&g, 660000) && g.p.state == PC_FAULT);
             g.s.inv_fuse_open = 0; g.s.bus_idle_a = 0; CHECK("fuse replaced, no draw: still open 1 min later", stays_open(&g, 60000) && g.p.state == PC_FAULT && g.p.fault == E_DROP);
@@ -66,7 +66,7 @@ static void inverter_fuse(void) {
         printf("   inverter fuse blown, %.1f A from after the close: opens %d to %d ms after the draw starts\n", draw[a], lo, hi);
         CHECK("within 0.7 s", lo >= PC_GATE_WAIT_MS && hi <= 700); }
     { rig_t g; blown(&g, 10e6, 0); press(&g); for (int t = 0; t < 5000 && g.p.state != PC_CLOSING; t += 10) rig_loop(&g, false, false); g.s.bus_idle_a = 0.3; until_fault(&g, 5000);
-      CHECK("fuse blown, the draw starts while closing: E_CLOSE names the fuse", g.p.fault == E_CLOSE && strstr(g.p.why, "inverter fuse blown") && strstr(g.p.why, "unplug the DC load")); }
+      CHECK("fuse blown, the draw starts while closing: E_CLOSE names the fuse", g.p.fault == E_CLOSE && strstr(g.p.why, "inverter fuse blown") && !strstr(g.p.why, "F202") && strstr(g.p.why, "Before clearing or switching on again, unplug the DC load")); }
     /* no draw: only a leak pulls LOAD+ down. Staying closed is a known limit (runtime-safety.md X1b), not a pass or a failure of the pack */
     { rig_t g; blown(&g, 100e3, 0); press(&g); run(&g, 3000); const int t = until_fault(&g, 120000); printf("   inverter fuse blown, no draw, 100 kohm (D2) leak: opens %.0f s later\n", t / 1000.0); CHECK("100 kohm: E_DROP in under a minute", g.p.fault == E_DROP && t < 60000); }
     { rig_t g; blown(&g, 10e6, 0); press(&g); run(&g, 3000); const int t = until_fault(&g, 600000); printf("   inverter fuse blown, no draw, 10 Mohm leak: %s after %.0f s\n", pc_state_name(g.p.state), t / 1000.0); CHECK("10 Mohm: the known limit, still closed after 10 min", g.p.state == PC_CLOSED); }
