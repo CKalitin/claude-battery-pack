@@ -2,7 +2,7 @@
 
 Current task: MB-52 redesign after two final reviews (both NOT RELEASABLE): inverter mount, C13/C14 doubled, cell thickness 36.35 (EVE rev E) vs 36.7, Mylar cap holes, G10 floor slots
 Blockers: Chris: cell stack measurement and inverter continuity checks (MB-52); SCS, MB-44 and MB-48 on hold
-Next step: verify fab findings M1-M3, model the fixes with slots for the stack spread, full run, new cart; reports in out/review_final (not committed)
+Next step: verify fab findings M1-M3, model the fixes with slots for the stack spread, full run, new cart; reports in docs/reviews
 
 Last result: SCS cart rebuilt, 21 v17 lines $1,835.90 live (MB-31)
 
