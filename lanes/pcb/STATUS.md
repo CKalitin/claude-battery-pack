@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: pcb-harness (teammate) preparing the cable vendor and set-count question for PCB-30; main-battery's input passed on
-Blockers: main-battery's CAD run (C06, C09, C16, C13/C14 lengths); cell-stack measurement by Chris (MB-52) for the flex fit; PCBWay's revised cable price (they quoted older drawings 18 Dec); NextPCB shipping of LED and flex, est. 28 Dec (PCB-22)
-Next step: check pcb-harness's question when it reports; recheck the flex against new tap positions once the stack is measured
+Current task: making pcb-harness a full agent (Chris, 24 Dec UTC): it writes its handoff, ops starts the session, then I shut the helper down
+Blockers: Chris on PCB-30 (send the two cable emails?); main-battery's later CAD run (C06, C09, C16, C13/C14); cell-stack measurement (MB-52) for the flex; NextPCB shipping of LED and flex, est. 28 Dec (PCB-22)
+Next step: pcb-harness handoff commit to ops; tell Chris the phrase that starts a full agent when ops or projects gives it
 
-Last result: 24 Dec: flex fits as is if 8 bare cells total at least 290.7 mm, else move the busbar tap holes (flex/design.md, last section)
+Last result: 24 Dec: cables rev AB (e8d4f711), C05 released for quotation, C13/C14 blocked, buy list on hold; PCB-30 asked
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
@@ -23,4 +23,3 @@ Last result: 24 Dec: flex fits as is if 8 bare cells total at least 290.7 mm, el
   - BMS fab PCBWay, or possibly NextPCB;
   - HVC rev 1.0 is the schematic style reference.
 
-Idle-ok: waiting on vendors (PCB-30, PCB-22)
