@@ -1,6 +1,6 @@
 ## 13. First power
 
-At the end of this section the pack has run a load, charged from the wall to full, run 400 W for an hour, and had its joints tightened a second time. Section 12 must be finished, with every box of the gate in 12.24 inside its limit. Your hands are busy for about 9 h 30 min in all. The waits are longer: the first charge takes about 7 h, and you stay with it. After each step you can stop: one press opens the contactor, 10 s on the button switches the board off, and the wall cord goes in another room.
+At the end of this section the pack has run a load, charged from the wall to full, run 400 W for an hour, and had its joints tightened a second time. Section 12 must be finished, with every box of the gate in 12.24 inside its limit. Your hands are busy for about 10 h in all. The waits are longer: the first charge takes about 7 h, never more than 8 h, and you stay with it. After each step you can stop: one press opens the contactor, 10 s on the button switches the board off, and the wall cord goes in another room.
 
 <!-- src: whole section: versions/v17-option-d/README.md steps 19 and 20, "Before you plug anything"; bringup.md steps 22 to 24; firmware core/pack_core.h and .c. Times are the writer's estimates -->
 
@@ -41,6 +41,40 @@ At the end of this section the pack has run a load, charged from the wall to ful
 - The page keeps a history, but only with the board on. Your written numbers are the record.
 
 **It switches itself off:** after 60 min closed with no load, or 10 min open. The page warns in the last 5 min. <!-- src: pc_idle.h, FW-4: closed 60 min, open 10 min, PC_IDLE_WARN_MS 300000 --> A load that is on already when you close, and under about 1 A, counts as the pack's own draw and is cut off after 1 h too. <!-- src: ask-autooff.md, known limit -->
+
+**Normal, though it looks alarming**
+
+| You see | Why |
+|---|---|
+| Nothing at all until you press | the board sleeps |
+| Front dark, no fault | the charge isn't known until the first full charge |
+| "charge not known yet", no time left, empty history | the same |
+| "Insulation monitor not calibrated" | it has no zero yet |
+| A limit of 157 A instead of 175 A | the charge isn't known |
+| The outlet still at pack voltage after the contactor opened | charged capacitors in the inverter |
+
+<!-- src: firmware answers 24 Dec item 3 --> A number above a red E is never normal. It's a real fault.
+
+**"Contactor open" doesn't mean the terminals are dead.** The inverter's capacitors can hold the SB175 near pack voltage for minutes, about 20 min down to 1 V. ⚠️ Calculated for 4.7 mF. **Measure before you touch or connect anything.** <!-- calc: 100 k x 4.7 mF x ln 13.2 = 1213 s -->
+
+**What you may plug into the SB175**
+
+When you press to close, the pack first fills the capacitors of whatever is connected, through a 10 Ω resistor. It does that in at most eight short pulses, and then for 0.6 s, with one retry. If the voltage doesn't come up, the contactor stays open. <!-- src: pack_core.h PC_GATE_MAX_PULSES 8, PC_GATE_LO_MV 3000, PC_PRE_TIMEOUT_MS 600; one retry per press -->
+
+| Your load | Fine? |
+|---|---|
+| Heater, bulb, anything with its own switch, **switched off while you close** | yes |
+| Electronics with up to about 3 mF at the input, switched off | yes |
+| 3 to 8 mF | probably. Try it: at worst it's fault 9 or 21 and the contactor stays open |
+| Over 8 mF: a big second inverter, an amplifier with a capacitor bank | no. The pack won't close |
+| Anything that's **on** while you close, even a 1 W lamp | no. It drains the capacitors between the pulses |
+| Anything with capacitors, plugged in while the contactor is **closed** | no. Nothing limits the inrush then: a spark at the contacts |
+| Another battery or a charger | never |
+
+⚠️ All calculated, never measured. The inverter inside is assumed to take 4.7 mF of the total. Its maker doesn't publish it. You measured it in 12.5.
+<!-- calc: gate needs LOAD+ > 3.0 V after 8 x 5 ms through 10 ohm: C_total = 0.040 / (10 x -ln(1 - 3/B)) = 13.9 mF at 12.0 V, 15.5 at 13.2 V, 17.4 at 14.6 V. Minus 4.7 = 9; with R +5 % 8.5, so 8. Worst case: pump delay 7 ms (bench-checks 16d limit) leaves 3 ms per 10 ms burst: 0.024 / (10.5 x 0.2877) = 7.9 mF, minus 4.7 = 3.2, so 3. Self-test P3 alone (0.5 s to within 1 V) would allow 18.6 to 20 mF; the often quoted 17 mF is 0.5 s / (3 x 10 ohm) and isn't the limit. Load draw: at 3 V one pulse brings (13.2-3)/10 x 5 ms = 5.1 mC per 405 ms = 12.6 mA average; a 1 W 12 V lamp is about 83 mA.
+R911 Vishay AC05: 5 W, overload 10 x P for 5 s = 250 J (power-train.md section 9); one time-out into a dead short at 14.6 V: 21.3 W x 0.6 s = 12.8 J, two = 25.6 J -->
+A failed close does no harm. The resistor takes at most about 26 J for two tries, and its maker allows 250 J. Wait a minute before you try again.
 
 **What the firmware does by itself, so that you know who acts**
 
@@ -99,9 +133,9 @@ At the end of this section the pack has run a load, charged from the wall to ful
 5. Leave it closed for 10 min. Then press once. It opens.
 6. Close and open it three more times, a minute apart. Same sound each time.
 
-**Check:** four closes, four opens, no fault. After the last open the SB175 falls to under 1 V. `after ____ min`
+**Check:** four closes, four opens, no fault. After the last open the SB175 falls to under 1 V, in up to about 20 min ⚠️. `after ____ min`
 **If it's wrong:** 14.9.
-**Stop if:** the contactor stays closed after a press. Pull nothing. Hold the button 10 s. If it's still closed, go to 14.8.
+**Stop if:** the contactor stays closed after a press. Pull nothing. Hold the button 10 s. If it's still closed, go to 14.11.
 
 ### 13.4 12 V outlet with a small load
 *own step · 30 min · live: the SB175 and your load's leads*
@@ -111,7 +145,7 @@ At the end of this section the pack has run a load, charged from the wall to ful
 **Have ready:** a 12 V load of 1 to 5 A with its own switch and a fuse in its lead, for example a 12 V car bulb, and an SB175 plug for it. ⚠️ No such load or plug is in an order.
 
 1. Contactor open, the load's switch **off**. Plug it in, plus to plus.
-2. Press once, wait for the clack, then switch the load on. Always in this order: the precharge works through a 10 Ω resistor for 0.6 s at most, and a load that's already on can make it fail with fault 9. <!-- src: PC_PRE_TIMEOUT_MS 600; R911 10 ohm -->
+2. Press once, wait for the clack, then switch the load on. Always in this order: a load that's already on makes the precharge fail, with fault 9 or 21 (13.1). <!-- src: PC_PRE_TIMEOUT_MS 600; R911 10 ohm -->
 3. Compare the page's current with your meter in the load's lead. `page ____ A, meter ____ A`. **Out must be positive.**
 4. Run it for 15 min. Feel the SB175's housing.
 
@@ -171,10 +205,25 @@ The inverter has a saving mode, and it's switched on. It sends short pulses unti
 
 **Have ready:** the wall cord (from 12.18), a wall outlet you can reach fast, on a circuit whose breaker you know. A GFCI outlet if there is one.
 
+**Before the cord goes in**
+
+| Check | How | Limit | Reading |
+|---|---|---|---|
+| Gate 12.24 | all boxes | inside | `done ____` |
+| Charger relay and mains sense on the bench | 7.33 | passed | `done ____` |
+| Current sign | 13.4: out was positive | yes | `____` |
+| All temperature sensors | page | each near room temperature, none stuck or missing | `____ °C` |
+| Four pairs, page against meter | 12.5 | within 10 mV; today on the page as then | `____` |
+| Charger's setting and polarity | record of sections 8 and 9 | 14.2 V, 2-stage; red in V+, black in V− | `____` |
+
+<!-- src: firmware answers 24 Dec item 4, "before the first charge" -->
+
+**Any box outside its limit: stop, and don't plug in.** The polarity matters because this charger, turned round on a battery, blows a fuse inside itself. <!-- src: NPB-360-SPEC: reverse polarity, by internal fuse open -->
+
 1. SB175 empty. Outlet empty. Contactor open, board awake, page open.
 2. Cord into the pack's **inlet** first. Then hands off the case.
 3. Push the plug into the wall. Stand to the side. Listen for 10 s, hand near the plug.
-4. Page: "AC present" or a charge that waits. The charge **doesn't** start by itself with the contactor open. <!-- src: README 19: plugging in alone does nothing -->
+4. Page: "AC present" or a charge that waits. **This is the last polarity check:** the board reads mains on the charger's plus wire. A charger with its wires swapped shows no mains. Then don't close: cord out. <!-- src: pin-check-AH section 4: C10 and C12 swapped, the sense wire reads no charger --> The charge **doesn't** start by itself with the contactor open. <!-- src: README 19: plugging in alone does nothing -->
 5. AC volts from a lid screw's head to the earth of another wall outlet: under 1 V. `____ V` ⚠️ my limit.
 6. Smell at the rear and front grill for 2 min.
 7. Now close: one short press. Within a few seconds the charger relay clicks, softer than the contactor.
@@ -190,9 +239,9 @@ The inverter has a saving mode, and it's switched on. It sends short pulses unti
 **Stop if:** smell, crackle, a tingle, or smoke. **Plug out of the wall first**, then the button.
 
 ### 13.8 First full charge
-*README 19 · 60 min hands-on over a wait of about 7 h · live: 120 V AC inside; 13 to 14.2 V at the SB175*
+*README 19 · 90 min hands-on over a wait of about 7 h, 8 h at most · live: 120 V AC inside; 13 to 14.2 V at the SB175*
 
-**Second person:** in the house for the first hour.
+**Second person:** in the room for the first hour and for the last one, when the pairs climb. In the house in between.
 
 **Why so careful:** these cells have never been full in this pack. The smallest pair reaches the top first, and nobody knows which one that is.
 
@@ -207,7 +256,7 @@ It goes straight on from 13.7. Start time: `____`
 
 **Pull the wall cord if** probe 1 goes above 70 °C, or if it's still climbing after 30 min. ⚠️ 70 °C is our own limit. The makers give no current rating for these push-ons. <!-- src: README 19 --> It counts as still climbing if the last three readings each rose by more than 1 °C. ⚠️ My rule.
 
-**After that: every 15 min, in the same room or the next one.** Never leave the house, never sleep.
+**After that: every 15 min, in the same room or the next one.** Never leave the house, never sleep. Latest end, 8 h after the start: `____`
 
 | Time | Pair 1, V | Pair 2, V | Pair 3, V | Pair 4, V | Current, A | Warmest cell, °C | Probe 1, °C |
 |---|---|---|---|---|---|---|---|
@@ -236,8 +285,20 @@ Print more lines: 7 h makes 28.
 1. Write down **which pair gets to the top first**: pair `____`. It's the smallest. <!-- src: README 19 -->
 2. Write down all four voltages at the moment it stops: `____ / ____ / ____ / ____ V`, time `____`.
 3. It stopped because (page): `____`.
-4. Leave the cord in for 30 min more and watch: the relay stays open, the pairs sink back. It doesn't start again before the pack is under 13.3 V. <!-- src: PC_RESTART_MV 13300 -->
-5. Plug out of the **wall** first, then out of the inlet.
+4. **Only this first time,** leave the cord in for 30 min more and watch: current 0 A, `____ A`, and the pairs sink back. That proves the relay really opened. Pairs that stay at 3.55 V, or any current in: the relay sticks. Cord out, and don't charge again. It doesn't start again before the pack is under 13.3 V. <!-- src: PC_RESTART_MV 13300 -->
+5. **Plug out of the wall. From the next charge on, do it as soon as it's full.** Then out of the inlet.
+
+**What ends the charge, and what doesn't**
+
+- **The charger never does.** In its 2-stage setting it holds 14.2 V, 3.55 V per cell, as long as the cord is in. <!-- src: NPB-360-SPEC 2 stage curve; setting README 0a -->
+- **The pack does:** the board opens the charger relay by the two rules in the table above. After that no current reaches the cells, although the charger is still on.
+- **If the relay sticks and more than 2 A still flows:** fault 7, the contactor opens and cuts the charger off. <!-- src: selftest.c E_RLY, current with the relay off -->
+- **If the relay sticks and less than 2 A flows:** nothing notices. The cells are then held at 3.55 V until you pull the cord. ⚠️
+- **If one pair climbs further:** at 3.65 V for 2 s the contactor opens, fault 25.
+
+**What the cells' maker says:** charge to 3.65 V at most, end the charge when the current has fallen to 0.05C, which is 10.5 A for a pair. Set a time limit, and end any charge after **8 h**. It says nothing for or against holding 3.55 V. <!-- src: EVE LF105 rev E: table 8 (max 3.65 V); 0.05C cut-off in section 3; 4.3.2 "Long Charging Time Protection" 8 h; 5.4 reasonable charging time limit; 0.05 x 105 x 2 = 10.5 A -->
+
+**The firmware has no such time limit. You are the time limit:** 8 h after the start, cord out, full or not. Go on the next day. From empty, 210 Ah at 20 A takes over 10 h, so an empty pack always needs two goes. <!-- calc: 210/20 = 10.5 h; src: no charge timer in pack_core.c charge() -->
 
 If it stopped on one pair and the other three were far behind, the pack is unbalanced. That isn't dangerous. But it doesn't fix itself fast: 1 % of a pair takes about 42 h of bleeding, and it only happens near full. <!-- src: balancing.md: 2.1 Ah at 50 mA = 42 h -->
 
@@ -247,13 +308,14 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 - a pair passes **3.65 V**. The pack should have stopped at 3.60 V, so something isn't working,
 - probe 1 passes 70 °C,
 - anything smells, or is too hot to keep a hand on,
-- the page stops answering for more than 2 min and you can't see the pairs any more, or
+- the page stops answering for more than 2 min and you can't see the pairs any more,
+- 8 h have passed since the start, or
 - you have to leave.
 
 ### 13.9 First discharge: 400 W for an hour
 *README 20 · 100 min · live: 120 V AC at the outlet and your load, about 13 V at the SB175*
 
-**Second person:** in the house.
+**Second person:** in the room, because every joint carries its full current for the first time.
 
 **Why:** the inverter's maker asks for 15 cm of free space at both of its ends. The pack gives about 40 mm at one end and about 20 mm at the other. This test decides whether that's good enough. <!-- src: README 20 --> 400 W makes about 35 to 40 A, which every joint in the pack sees at the same time.
 
@@ -293,7 +355,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 
 **Why:** copper, tin and coating settle under a nut after the first heat. A nut that's a little loose gets hot, and then looser. **What requires the wait:** our own rule. No maker of these parts asks for it. ⚠️ <!-- src: README 20 -->
 
-**Second person:** in the house.
+**Second person:** in the room. Strap and fuse stay live. They also hold the lid.
 
 **Tools:** torque wrench, taped deep sockets 13 mm and 10 mm, Kapton, paint pen.
 
@@ -312,7 +374,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 
 <!-- src: README 20; docs/torque.md: Blue Sea 7.5 (max 8.47), M8 nodes 8, foot 8 -->
 
-4. Before you touch the 2151: SB175 under 1 V. The inverter's capacitor can hold charge on it.
+4. Before you touch the 2151: SB175 under 1 V. The inverter's capacitors can hold it up for 20 min. Clip a 1 kΩ resistor across it for 30 s, then measure.
 5. Move both probes for 13.11: probe 1 onto the strap's foot, close to its nut, probe 2 onto the contactor's in-bar, 30 mm or more from the foot. Insulated tips, Kapton over both.
 6. Close as in 14.2, but strap and J1 weren't out, so start at its line 6.
 
@@ -326,6 +388,8 @@ A black or purple spot on copper, or brown Kapton: that joint got hot. J1 out, s
 *README 20 · 60 min · live: the SB175 and the load's cable*
 
 **Why:** 13.9 put only about 40 A through the pack. Heat in a joint grows with the square of the current: 80 A makes four times as much. <!-- src: README 20: only about 40 A -->
+
+**Second person:** in the room.
 
 **Have ready:** the load you want to use, with a cable and an SB175 plug sized for it. ⚠️ No load over 40 A is in an order. The first one should be about twice 13.9's current, not the biggest you have.
 
