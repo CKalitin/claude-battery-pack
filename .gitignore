@@ -11,3 +11,4 @@ lanes/pcb/sources/pcb-work/
 
 # vendor mail, quotes, order details and makers files (public repo): stay on this machine
 private
+reports/build-plan/.pages.json

@@ -1,10 +1,30 @@
 ## 14. Opening it again, emergencies and faults
 
-This section is for later: opening and closing the finished pack, changing a fuse, and what to do when something is wrong. In an emergency go straight to 14.8. Opening takes about 45 min and closing about 2 h 15 min, because the tests are part of closing. The safe place to stop is after line 13 of 14.1: strap out, J1 out, cardboard on.
+This section is for later: opening and closing the finished pack, changing a fuse, and what to do when something is wrong. The emergency page, 14.8, comes first. Opening takes about 45 min and closing about 2 h 15 min, because the tests are part of closing. The safe place to stop is after line 13 of 14.1: strap out, J1 out, cardboard on.
 
 <!-- src: whole section: versions/v17-option-d/README.md step 17 "To take the lid off later", "Before you plug anything", Service and the PE chain; firmware core/pack_core.c, selftest/selftest.h. Times are the writer's estimates -->
 
 **Two things stay true whatever you do.** The cells can't be switched off: with the strap out, both pack bars, the main fuse and the B+ ring are still live at about 13 V. And the wall cord makes the inlet, its lead and the charger live at 120 V AC for as long as it's in. Nothing inside the pack switches that off.
+
+### 14.8 Emergencies
+*hang it on the wall before 12.3 · 5 min · live: assume everything*
+
+**CALL 911.** Say: "Lithium battery, about 2.7 kilowatt-hours." Address: `______________________`
+
+| What | First | Second | Leave and call 911 |
+|---|---|---|---|
+| **SMOKE, FIRE, hissing, popping, sparks** <!-- src: City of Calgary, lithium battery safety: leave immediately and call 911; can catch fire or explode in under a minute --> | **GET OUT. Everyone.** | **Call 911** from outside. | **NOW** |
+| **SWOLLEN, leaking or hot cell** <!-- src: Calgary: unplug first if safe. New York State DHSES warning signs: stop using, turn off, unplug, leave the area, call 911 --> | **Wall cord out,** if safe. | **Press the button:** contactor open. | Chemical smell, hissing, smoke, or getting hotter |
+| **ELECTRIC SHOCK** <!-- src: HealthLink BC, First Aid for Electrical Burns. Button: the outlet is fed from the battery, README --> | **Don't touch them.** | **Power off:** wall cord or breaker, **and** the button. | **Call 911 always.** Stay with them |
+| **TOOL ACROSS THE BARS, short circuit** <!-- src: EVE LF105 rev E 5.4: metal across the poles, strong current, high temperature, injury or fire. No switch: cell bars are ahead of fuse and contactor, README. Sparks, smoke: Calgary --> | **Let go. Step back.** It gets very hot. | Short on the outlet's cable: **press the button.** Tool on the cells: nothing switches it off. | It stays there, sparks, smokes or hisses |
+| **WATER in or around it** <!-- src: BC Hydro, floods: main switch only if the building is dry, stay out of flooded areas with live wires; using that for one breaker is our reading. US Fire Administration, battery safety after flooding: disconnect from chargers; smoke, gas, popping, hissing: safe distance and call --> | **Don't touch wet mains parts.** Breaker off, only if you and the panel are dry. | **Then wall cord out.** | Smoke, gas, popping or hissing |
+
+- **Fire:** don't move it, don't open it, don't go back in. It can catch fire again. The smoke is poisonous. <!-- src: Canada Safety Council: don't handle or move; Emergency Response Guidebook 2024, Guide 147: may reignite up to weeks later, toxic gases, hydrogen fluoride -->
+- **Shock, can't switch it off:** stand on something dry, push them away with **dry wood**. No response: **CPR**. <!-- src: HealthLink BC -->
+- **Cell liquid:** on skin, running water at once. In an eye or the mouth, lots of water, then a doctor at once. <!-- src: EVE LF105 rev E 5.4 -->
+- **Burn:** rinse with water. Serious: 911. <!-- src: HealthLink BC -->
+- **Swollen cell:** never pierce it. <!-- src: Canada Safety Council; EVE rev E 5.4 -->
+- **Wet pack, no smoke:** out of the house, away from anything that burns. Tell the fire department. <!-- src: US Fire Administration, battery safety after flooding -->
 
 ### 14.1 Open the pack
 *README 17, "take the lid off later" · 45 min · live: at the start everything; after line 11 only the pack bars, the main fuse's top, the flex and the parked B+ ring*
@@ -16,7 +36,7 @@ This section is for later: opening and closing the finished pack, changing a fus
 1. **Wall cord out of the wall, then out of the inlet.** Put it in another room.
 2. One press: the contactor opens, one clack. Then hold the button 10 s and let go: the board is off.
 3. Only now unplug the DC outlet and whatever is in the mains outlet.
-4. Meter on the SB175: wait until it's under 1 V. `____ V`
+4. Meter on the SB175: wait until it's under 1 V. That can take 20 min. ⚠️ With a 1 kΩ resistor clipped across the two contacts it takes about 15 s. `____ V`
 5. Rings and watch off, glasses on, tools taped. Unscrew the antenna, holding the jack's nut with a spanner.
 6. Take out the six lid screws. Keep the washers.
 7. Lift the lid's antenna side about 80 mm. Snip the cable tie on the antenna coil and let the coil out.
@@ -29,7 +49,7 @@ This section is for later: opening and closing the finished pack, changing a fus
 
 **Check:** red on the strap foot bolt, black on pack minus: 0 V. `____ V`
 **If it's wrong:**
-- SB175 stays up at pack voltage after 5 min: the contactor may be welded. Go on, but treat everything behind it as live until line 10, and test the contactor afterwards.
+- SB175 is back at pack voltage a minute after you take the resistor off: the contactor may be welded. Go on, but treat everything behind it as live until line 10, and test the contactor afterwards.
 - The lid comes up on one side only: something is caught. Lower it and look with a torch. Don't pull.
 
 If you only want to tighten nuts, as in 13.10, stop after line 9: the strap and J1 stay in.
@@ -66,7 +86,7 @@ If you only want to tighten nuts, as in 13.10, stop after line 9: the strap and 
 **Which one:** the 2151 double block, the stud **next to the SB175**. The one next to the contactor is the charger's.
 
 1. Open the pack to line 13 of 14.1, strap out.
-2. Volts on that stud to pack minus: under 1 V. The inverter's capacitor can hold charge. If it's higher, wait. Don't short it.
+2. Volts on that stud to pack minus: under 1 V. The inverter's capacitor can hold charge. If it's higher, clip the 1 kΩ resistor across the SB175. Never short it.
 3. Ohms across the fuse, from its stud to the 2151's bar. A good fuse beeps. Open means blown.
 4. **Find out why before you fit a new one.** Ohms from the inverter's plus lead to its minus lead, fuse out. A steady reading near 0 Ω is a dead inverter. A reading that climbs is its capacitor filling up: good.
 5. Move the inverter's plus lead to the outlet and the antenna cable aside. They lie over this fuse.
@@ -144,52 +164,6 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 
 **Check:** no crack, no tilt, no moved stripe, every pair as before.
 **If it's wrong:** a dented, wet or tilted cell never goes back into use. The pack stays out of service.
-
-### 14.8 Emergencies
-*read before 13.7, and hang it on the wall · 10 min · live: assume everything*
-
-**Smoke, flame, hissing, or a sharp sweet smell of solvent**
-1. Shout. Everyone out. Take the phone.
-2. Pull the wall cord **at the wall** only if you can do it on your way and away from the smoke.
-3. Don't open the pack. Don't look into the grill. The smoke is poisonous and can catch fire.
-4. Door closed behind you. **Call 911.** Say: "lithium iron phosphate battery, about 2.7 kWh, inside a house, mains charger built in".
-5. Don't go back in. A cell can catch fire again hours later.
-
-**Smell or warmth, but no smoke**
-1. Wall cord out of the wall. Button: contactor open. Hold 10 s.
-2. Unplug the loads. Open the window.
-3. Feel the case from outside. Too hot for a hand, or getting hotter: treat it as smoke.
-4. Cooling down: leave it alone for a night, somewhere it can't set anything on fire. Then 14.1, and look for a brown or black joint.
-
-**A swollen cell**
-1. Don't charge, don't discharge, don't tighten the clamp and don't loosen it.
-2. Open to line 13 of 14.1. Pack on concrete, outdoors if it's dry, away from the house.
-3. Never pierce or press it. It goes to a battery recycler. Phone them first and say it's swollen.
-
-**You've made a short: a tool is across two bars**
-1. **If it's stuck, don't pull it with a bare hand.** Knock it away with something dry that doesn't conduct: a wooden stick, a plastic mallet. The bar and tool will be glowing hot.
-2. Step back. Watch the cells for 30 min.
-3. Burns: cool running water for 20 min. Molten metal or an arc in the eyes: hospital.
-4. That pair and its bars are suspect: 14.7, lines 4 to 7.
-
-**The contactor won't open**
-1. Switch the load off at the load. Wall cord out of the wall.
-2. Hold the button 10 s. Still closed: on the page, Pack control, open the contactor.
-3. Still closed: don't unplug the DC outlet under load. With the load off, unplug it.
-4. The contactor's contacts are welded. Open the pack. The strap comes out with **no current flowing**.
-
-**Water in the pack**
-1. Don't touch the case if the wall cord is in. **Switch off the breaker,** then pull the cord.
-2. Button, if it's reachable and dry: open, off.
-3. Unplug the rest. Set it in the open, tilted so that it drains through a grill. Don't open it while it drips.
-4. Then open it to line 13 of 14.1. Dry it for days, not with heat. Repeat all of 12.16 to 12.18 before any wall.
-5. Salt water: don't use it again.
-
-**Electric shock**
-1. Don't touch the person. Breaker off, or button and cord out of the wall.
-2. Call 911. If they don't breathe normally: chest compressions.
-
-⚠️ These are general rules for LiFePO4 packs and mains, not text from the cells' maker.
 
 ### 14.9 Fault table
 *look up the number on the front, above the red E · 10 min · live: nothing outside, but the SB175 and the outlet may be*
@@ -282,3 +256,28 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 - After any earth joint was open: repeat 12.17, and again 24 h later. The 24 h are our own rule.
 
 **Check:** every line of 12.17 under 0.1 Ω before the wall cord goes back in.
+
+### 14.11 The contactor won't open, and what to do after an emergency
+*own step · 30 min · live: assume everything*
+
+**The contactor won't open**
+1. Switch the load off at the load. Wall cord out of the wall.
+2. Hold the button 10 s and let go. Still closed: on the page, Pack control, open the contactor.
+3. Still closed: leave the DC outlet alone until no current flows. With the load off, unplug it.
+4. The contacts are probably welded. Open the pack as in 14.1. The strap comes out with **no current flowing**. Then 14.5, line 2.
+
+**It smelled or got warm, and it's over**
+1. Cord out, loads out, contactor open, board off.
+2. Leave it alone for a night, where it can't set anything on fire. ⚠️ The time is mine.
+3. Then 14.1. Look for brown or black at every joint.
+
+**A cell is swollen, or a tool lay across bars**
+1. Don't charge it, don't use it. The clamp stays as it is. <!-- src: Health Canada, lithium-ion battery safety: don't use swollen or damaged batteries -->
+2. That pair and its bars are suspect: 14.7, lines 4 to 7. ⚠️ How to get a tool off the bars isn't in this plan, because no source we found says how.
+3. A swollen, dented or leaking cell never goes back into use. Phone the recycler before you move it: damaged cells need special handling. <!-- src: Canada Safety Council: contact the collection provider before transporting -->
+
+**It got wet**
+1. The cells' maker forbids putting a cell under water. A pack that stood in water is out of service. <!-- src: EVE rev E 5.4; second sentence our rule -->
+2. Only splashed: open it to line 13 of 14.1, dry it for days without heat, and repeat 12.16 to 12.18 before any wall. ⚠️ Our own rule.
+
+**Check:** you know the cause. If you don't, the pack stays off.
