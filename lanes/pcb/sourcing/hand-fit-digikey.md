@@ -31,8 +31,10 @@ The flex was ordered bare (NX-board14), so Chris solders its five thermistors (`
 | Flex F1-F5, fallback if a copper neck opens; leave the pads empty otherwise | [Vishay MFU0603FF00500P500](https://www.digikey.ca/en/products/detail/vishay/MFU0603FF00500P500/1202600) | 749-MFU0603FF00500P500CT-ND | 5 | 0.53 | 2.65 |
 | BMS F201 spare fuses, 5 A | [Schurter 0001.2511](https://www.digikey.ca/en/products/detail/schurter-inc/0001-2511/639705) | 486-1785-ND | 2 more (3 in all) | 1.66 | 3.32 |
 | BMS F202 spare fuses, 2 A | [Schurter 0001.2507](https://www.digikey.ca/en/products/detail/schurter-inc/0001-2507/639706) | 486-1768-ND | 2 more (3 in all) | 1.57 | 3.14 |
-| **Total to add** | | | | | **11.75** |
+| BMS K1101 spare relay: hot-air fit, one try each | [KEMET EE2-5TNUH-L](https://www.digikey.ca/en/products/detail/kemet/EE2-5TNUH-L/4291086) | 399-11020-1-ND | 1 more (2 in all) | 4.73 | 4.73 |
+| **Total to add** | | | | | **16.48** |
 
 - Without the thermistors the BMS sees open sensors and pulls DCHG low, which stops charging (`../bms/design/bringup.md` step 8).
 - **No stencil, solder paste or programmer needed:** the fabs do the fine-pitch parts, and the ESP32 is flashed over a USB-C data cable.
 - **Bench parts for bring-up, in no cart** (Chris may have them): resistors 4 x 1 k (cell simulator on a spare flex, `../bms/design/bringup.md`: no flat cable, breakout or 10 k resistors), 12 ohm 20 W and 91 ohm 3 W (test loads), RTV for staking R_BLEED, flux, flush cutters.
+- **K1101 needs a hot-air station** (borrowed is fine; not a heat gun, not an iron). Needed only when the BMS arrives, about 11 Jan, so it need not be in the 24 Dec orders. Steps: `../bms/design/bringup.md` 0a.

@@ -16,3 +16,18 @@ Unfused length = cut - 14.3 (housing end) - 15.0 (ring end) + 31 (board copper),
 
 ## Settled with main-battery (1374)
 - The splice crimp and the inlet soldering happen at step 17 with the lid upside down on the bench beside the pack's front end, on the 150 mm loops. Before that the Z-strap comes out and dry cardboard covers the open top. main-battery writes this into step 17.
+
+## Asked main-battery (24 Dec, about 1375): C17's front M4 rings
+Go back from the bare P18-8R-C to the insulated PN18-8R-C, so Chris's red crimper does it and the CT-200 (CAD 125) isn't bought. The bare ring was chosen only to clear the light pipe, deleted 4 Dec. main-battery checks the longer sleeve (about 17.6 mm from the stud, was 14) in the CAD. Once it confirms: C17 sheet, `R4_PN` in `make_sheets.py`, buy-list line 2 and the tools table.
+
+## Ring sleeves are longer than modelled (24 Dec)
+Panduit A41543 rev 15A, opened 24 Dec ([PDF](https://www.panduit.com/PanProductResource/en/PN18-6R-C/PartDrawings.pdf)). Hole centre to sleeve end, ±1.5 mm:
+
+| Ring | Sleeve end, mm | In the CAD |
+|---|---|---|
+| PN18-6R-C (C03, C17) | 17.0 | 10 to 11 |
+| PN18-8R-C (proposed for C17) | 17.8 | not modelled |
+| PN18-56R-C (C02) | 21.3 (0.84 in; the sheet prints 21.8 mm) | 15 |
+
+- ⚠️ Sleeve outside diameter isn't on the drawing: 5.1 to 6.0 scaled off the picture, so use 6.0 until one is measured.
+- The wire can't bend before the sleeve ends. main-battery is re-checking the wall and rear rings; I also asked for C03's board end and C02's three rings. **C02, C03 and C17 lengths wait for that check.**
