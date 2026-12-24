@@ -9,11 +9,11 @@
   - main-battery: steps for the opening-time test (command, pin, limit with spec line, build).
 - Open findings from the host tests: self-test start fails in about 2-4 % (1-tick delay in bq_dm_read), K1101 build never turns the inverter on, C1 trips after 20 ms with SOC unknown.
 
-**Waiting for Chris:** FW-9 (BQ host watchdog; OTP waits for it), FW-10 (timers that restart on one good sample; not built), MB-60 (continuous limit), FW-7 (front lights: fill or digits), FW-6 and FW-3 (review).
+**Waiting for Chris:** FW-9 (BQ host watchdog; OTP waits for it), FW-10 (timers that restart on one good sample; not built), MB-60 (current limit), MB-61 (8 h charge stop), FW-7 (front lights: fill or digits), FW-6 and FW-3 (review).
 
-**If MB-60 = 140 A:** PC_CONT_A itself becomes 140 (no second cap). Tests: 157 A held opens after about 30 s, also after 140 A; one-hour burst pattern after main-battery's rerun. 150/175 A steps only by a two-step setting on the page, RAM only. 175 A also needs the charge level passed to the core (today unknown, so 157 A). **Trap:** passing the charge level in also unlocks 300 A bursts (up to 128 °C by the model, stop is 100): lower PC_BURST_CAP_A in the same change. Pattern for the test, cleared by main-battery's model: 157 A 30 s, 0 A 7.7 s, for 1 h (time from the constant). Optional first-use steps 40/80/120/150 A.
+**MB-60, nothing built before the answer.** A (main-battery and I recommend it): 40 A at every start until the temperature run is signed off, steps 40/80/120/150 A on the page (password, "are you sure", outputs off, RAM only), opens after 2 s; then the highest step passed, 175 A at most. B: PC_CONT_A = 140 (no second cap). C: 175 A. D: 175 A, inverter kept awake. Tests: 157 A held opens after about 30 s, also after 140 A; 157 A 30 s and 0 A 7.7 s for 1 h (time from the constant). **Trap:** the 175 A step needs the charge level in the core, which also unlocks 300 A bursts: lower PC_BURST_CAP_A in the same change.
 **300 A bursts** (Chris, MB-21) stay off until main-battery's measured numbers; a budget reference below the cap acts as the continuous limit (message 1816).
-**8 h charge stop** (EVE rev E 4.3.2): not built, needs Chris's yes; main-battery asks.
+**MB-61, 8 h charge stop:** counts charging hours only, a press on the page allows the next charge; build only on a yes.
 
 **Before the boards (about 11 Jan 2027):** list and release conditions at the end of `fw/spec/bringup-fw.md`; for ops (message 1641): chip and USB ID, files and offsets, manual bootloader, release checklist.
 
