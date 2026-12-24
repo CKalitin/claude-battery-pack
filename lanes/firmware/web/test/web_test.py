@@ -9,7 +9,7 @@ def reset(state="READY",fault=None,ctl=True,why=None): p.state=state;p.fault=fau
 reset()
 def live():
     f=p.fault; cl=p.state in("CLOSED","CHARGING")
-    c={"close":p.state=="READY" and not f and not p.why,"open":cl,"clear":bool(f) and f!="E_X2","why":p.why} if p.ctl else None
+    c={"close":p.state=="READY" and not f and not p.why,"open":cl or p.state in("PRECHARGE","CLOSING"),"clear":bool(f) and f!="E_X2","why":p.why} if p.ctl else None
     return {"t":5 if p.freeze else round(time.time()-p.t0+100,3),"state":"FAULT" if f else p.state,"fault":{"code":f,"id":None,"since":90,"latched":True,"text":p.evil or ("over 300 A for 30 s" if f=="E_OC" else "precharge time-out twice")} if f else None,"soc":.62,"soc_known":True,"v":13.21,"i":12.4 if cl else 0,"cells":[3.301,3.299,3.304,3.3],"balancing":[False]*4,"temps":{"cell":[24.1,24.6,23.9,24.3,24.0],"board":31.2,"box_air":None},"contactor":cl,"charger_relay":False,"ac":False,"inverter":None,"cell_low_mv":2900,"limit_a":157,"group_res_uohm":None,"group_odd":None,"energy":None,"cal":{"mask":0,"rejected":False},"imd":{"calibrated":False},"runtime_s":None,"full_s":None,"faults":{"core":f,"selftest":p.st},"auto_off_s":None,"auto_off_warn":False,"selftest":{"state":"pass","first":None},"warnings":[],"control":c}
 class H(BaseHTTPRequestHandler):
     def log_message(s,*a): pass
@@ -76,6 +76,13 @@ with sync_playwright() as pw:
     # a second latch while the question is open
     p.freeze=False; reset("READY","E_OC"); g.wait_for_selector("#b-clear:visible:enabled"); g.fill("#cpw",PW); g.click("#b-clear"); g.wait_for_selector("#ask:visible"); T("E_OC" in g.inner_text("#askt") and " and E_" not in g.inner_text("#askt"),"one latch: one code"); k=len(posts()); p.st="E_BOOT"; g.wait_for_selector("#ask",state="hidden"); T(len(posts())==k and "state changed" in msg(),"a second latch closes the question")
     p.fault="E_PRE"; p.st="E_X2"; g.wait_for_function("document.querySelector('#asub').textContent.includes('switching')"); T(True,"E_X2 as the second latch: power cycle text")
+    # an open question outlives harmless changes, and only those (review 2 M2)
+    reset("PRECHARGE"); g.fill("#cpw",PW); g.wait_for_selector("#b-open:enabled"); g.click("#b-open"); g.wait_for_selector("#ask:visible")
+    for st in ("CLOSING","CLOSED","CHARGING","CLOSED"): p.state=st; g.wait_for_function("s=>document.querySelector('#state').textContent.toUpperCase().includes(s)",arg=st); T(g.is_visible("#ask"),"open question stays through "+st)
+    k=len(posts()); g.click("#askyes"); g.wait_for_selector("#b-close:enabled"); T(p.state=="READY" and posts()[-1][3]["cmd"]=="open" and len(posts())==k+1,"asked during precharge, opened once closed")
+    for st,fl in (("OPENING",None),("READY",None),("CLOSED","E_OC")):
+        reset("CLOSED"); g.wait_for_selector("#b-open:enabled"); g.click("#b-open"); g.wait_for_selector("#ask:visible"); k=len(posts()); p.state=st; p.fault=fl; g.wait_for_selector("#ask",state="hidden"); T(len(posts())==k and "state changed" in msg(),f"open question ends at {fl or st}")
+    reset(); g.wait_for_selector("#b-close:enabled"); g.click("#b-close"); g.wait_for_selector("#ask:visible"); p.state="PRECHARGE"; g.wait_for_selector("#ask",state="hidden"); T("state changed" in msg(),"a close question still ends at any change")
     # the password is forgotten (page clock moved by hand)
     c2=b.new_context(viewport={"width":390,"height":844},color_scheme="light"); h=c2.new_page(); h.clock.install(); reset(); h.goto(U); h.clock.run_for(1500); h.wait_for_selector("#b-close:enabled"); pwv=lambda: h.input_value("#cpw")
     h.fill("#cpw",PW); h.clock.run_for(290000); T(pwv()==PW,"4 min 50 s: kept"); h.clock.run_for(15000); T(pwv()=="" and "forgotten" in h.inner_text("#cmsg"),"over 5 min without use: forgotten")

@@ -66,6 +66,7 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *rep, st_cmd_t c);   /* 1 Hz
 st_code_t st_link(const st_hal_t *h, st_report_t *rep, bool ok);          /* every 100 ms with the result of one BQ read: 3 misses in a row (about 300 ms plus bus time) open everything (review pass 8 G7, bench row 18) */
 bool st_clear(st_report_t *rep, bool long_press);                           /* latched faults need a long press; the log keeps them */
 bool st_clear_checked(const st_hal_t *h, st_report_t *rep, bool long_press); /* as st_clear, and E_BQ only once re-qualified: every cell >= 3.00 V (spec 5) */
+bool st_retry_needed(const st_report_t *rep);                             /* the case above: nothing latched, all required checks passed, P1..P3 not tested. Drives nothing */
 bool st_retry_precharge(const st_hal_t *h, st_report_t *rep);              /* spec 4: P1..P3 skipped at boot (LOAD+ > 1 V) are run again; call every 60 s. true = it ran */
 bool st_needs_bq_shutdown(st_code_t c);                                     /* spec 5: E_X2 -> RST_SHUT high > 1 s, after the fault is logged */
 typedef enum { ST_LED_GREEN = 0, ST_LED_AMBER, ST_LED_RED } st_led_t;

@@ -75,12 +75,14 @@ void wc_update(wc_view_t *v, wc_view_t n, bool btn) {
                       && v->ota_unverified == n.ota_unverified && v->off_pending == n.off_pending && v->job == n.job && v->btn_down == n.btn_down && v->jobs == n.jobs;
     n.epoch = v->epoch + (same && !btn ? 0u : 1u); *v = n;
 }
+/* now - t; a t up to WC_SKEW_MS in the future is age 0 (review 2 m1). Older codes can't come back through this: wc_step erases them at 12 s */
+static uint32_t age(uint32_t now, uint32_t t) { return (uint32_t)(t - now) <= WC_SKEW_MS ? 0u : now - t; }
 static void finish(wc_t *w, bool ok, const char *why) { w->phase = WC_DONE; w->ok = ok; w->why = why; }
 wc_cmd_t wc_step(wc_t *w, const wc_view_t *v, uint32_t now) {
     w->v = *v; w->v_ms = now; w->have = true;
-    if (w->armed != WC_NONE && (uint32_t)(now - w->arm_ms) >= WC_ARM_MS) w->armed = WC_NONE;   /* so an old code can't come back when the ms counter wraps */
+    if (w->armed != WC_NONE && age(now, w->arm_ms) >= WC_ARM_MS) w->armed = WC_NONE;   /* so an old code can't come back when the ms counter wraps */
     if (w->phase != WC_PENDING) return WC_NONE;
-    const wc_ref_t r = (uint32_t)(now - w->t) >= WC_PEND_MS ? WC_R_LATE : w->epoch != v->epoch ? WC_R_CHANGED : wc_check(v, w->cmd);
+    const wc_ref_t r = age(now, w->t) >= WC_PEND_MS ? WC_R_LATE : w->cmd != WC_OPEN && w->epoch != v->epoch ? WC_R_CHANGED : wc_check(v, w->cmd);
     if (r != WC_OK) { finish(w, false, wc_ref_name(r)); return WC_NONE; }
     w->phase = WC_TAKEN; w->t = now; return w->cmd;
 }
@@ -88,11 +90,11 @@ wc_ref_t wc_still(const wc_view_t *v, uint32_t epoch, wc_cmd_t c, uint32_t t, ui
     return (uint32_t)(now - t) >= WC_ACT_MS ? WC_R_LATE : v->epoch != epoch ? WC_R_CHANGED : wc_check(v, c);
 }
 void wc_done(wc_t *w, bool ok, const char *why) { if (w->phase == WC_TAKEN) finish(w, ok, why); }
-wc_req_t wc_requests(wc_cmd_t web, st_btn_ev_t e, bool idle_off, pc_state_t s, bool off_pending, bool unverified, bool ota) {
-    const bool active = s != PC_READY && s != PC_FAULT; wc_req_t q;
-    if (e != BTN_NONE) web = WC_NONE;                                /* the lid button wins */
+wc_req_t wc_requests(wc_cmd_t web, st_btn_ev_t e, bool held, bool idle_off, pc_state_t s, bool off_pending, bool unverified, bool ota) {
+    const wc_cls_t k = wc_class(s); wc_req_t q;
+    if (e != BTN_NONE && web != WC_OPEN) web = WC_NONE;              /* the lid button wins, but never against an open */
     q.close = (e == BTN_SHORT || web == WC_CLOSE) && s == PC_READY && !idle_off && !off_pending && !unverified && !ota;
-    q.off = (e == BTN_SHORT || e == BTN_OFF || idle_off || web == WC_OPEN) && active;
+    q.off = (held || idle_off || web == WC_OPEN) && (k == WC_S_CLOSING || k == WC_S_CLOSED);   /* a held button opens at once, whatever its length; its release adds nothing (review 3 M2). Once, not again while it opens */
     return q;
 }
 
@@ -109,7 +111,7 @@ wc_ref_t wc_confirm(wc_t *w, wc_cmd_t c, uint64_t code, uint32_t now) {
     if (w->armed != c || w->code != code || (uint32_t)(now - w->arm_ms) >= WC_ARM_MS) return WC_R_CODE;   /* a wrong code leaves the armed one alone */
     w->armed = WC_NONE;                                              /* used, whatever happens next */
     wc_ref_t r = fresh(w, now); if (r != WC_OK) return r;
-    if (w->arm_epoch != w->v.epoch) return WC_R_CHANGED;
+    if (c != WC_OPEN && w->arm_epoch != w->v.epoch) return WC_R_CHANGED;   /* opening is the safe direction: only wc_check judges it (review 2 M2) */
     if ((r = wc_check(&w->v, c)) != WC_OK) return r;
     w->phase = WC_PENDING; w->cmd = c; w->t = now; w->epoch = w->arm_epoch; return WC_OK;
 }
