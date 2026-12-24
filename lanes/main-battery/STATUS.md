@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: MB-52 redesign after two final reviews (both NOT RELEASABLE): inverter mount, C13/C14 doubled, cell thickness 36.35 (EVE rev E) vs 36.7, Mylar cap holes, G10 floor slots
-Blockers: Chris: cell stack measurement and inverter continuity checks (MB-52); SCS, MB-44 and MB-48 on hold
-Next step: read the routes of all four C13/C14 wires (running; 2151 rings at 237 and 305 deg, node B at 110 and 57 deg), then tie holes, lists for the spacers and second wires, full run, routes and five lengths to pcb, new cart
+Current task: routing the two C13 wires through the slot between the SB175 and the inverter (job ends about 03:40 UTC); C14 second wire does not fit yet, looking at a second bolt point on the negative busbar
+Blockers: Chris: photo of the caliper fully closed, clamped length of the 8 cells, stud-to-stud distance, inverter continuity checks (MB-52). ops: no multi-process job until it says so (24 Dec, 03:26 UTC)
+Next step: C14 second wire on paper and with one process; then, when ops allows, routing, the full run, routes and five lengths to pcb, antenna on the lid, new cart
 
-Last result: 24 Dec cells re-spaced: interference none, clearance PASS (pushed, not released). Found: inverter sockets drawn wrong (red/black swapped in position, CN301 and CN500 7 to 8 mm out; SPEC p. 6 and photo), corrected in harness17.py, cables not re-routed yet
+Last result: 8 cells measured from photos: 291.4 mm in total, passes the flex limit of 290.7 if the cell order is right; Wi-Fi antenna fits on the lid (MB-53)
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
