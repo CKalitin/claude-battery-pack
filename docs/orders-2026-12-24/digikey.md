@@ -1,6 +1,6 @@
 # DigiKey.ca list, 24 December 2026
 
-**58 lines: subtotal CAD 862.89, GST 43.14, PST 60.40, shipping free (over CAD 100), total CAD 966.43.** Computed from DigiKey's API prices. **The live cart, read back 24 Dec: the same 58 lines and subtotal, total CAD 964.43** (DigiKey taxes slightly less), no added fees, every line "Immediate". A limit on shipping to Canada could still show at checkout ⚠️.
+**58 lines: subtotal CAD 865.33, GST 43.27, PST 60.57, shipping free (over CAD 100), total CAD 969.17.** Computed from DigiKey's API prices. **The live cart, read back 24 Dec: the same 58 lines and subtotal, total CAD 967.16** (DigiKey taxes slightly less), no added fees, every line "Immediate". A limit on shipping to Canada could still show at checkout ⚠️.
 
 
 ## Hand-fit parts and hardware (MB-28 lines, fan removed)
@@ -68,8 +68,8 @@
 | 13 | Qualtek Q5-3X-3/8-01-QB48IN-25 | Q53X038B-ND | 1 | 6.7200 | 6.72 | 1 | in stock, 24 Dec | Heat-shrink 3:1 3/8 in | Exact number from the buy list |
 | 14 | Qualtek Q2-F3X-1/4-01-QB48IN-25 | Q2F3X014B-ND | 1 | 3.9200 | 3.92 | 1 | in stock, 24 Dec | Heat-shrink 1/4 in | Exact number from the buy list |
 | 15 | CNC Tech 11047-22-1-0500-011-1-TS | 1175-11047-22-1-0500-011-1-TS-DS-ND | 3 | 1.2900 | 3.87 | 1 | in stock, 24 Dec | 22 AWG green/yellow wire, 3 ft | By the foot |
-| 16a | CNC Tech 1015-18-1-2000-001-1-TS | 1175-1015-18-1-2000-001-1-TS-DS-ND | 2 | 1.2200 | 2.44 | 1 | in stock, 24 Dec | 18 AWG black, 2 ft | By the foot |
-| 16b | CNC Tech 1015-18-1-2000-002-1-TS | 1175-1015-18-1-2000-002-1-TS-DS-ND | 2 | 1.2200 | 2.44 | 1 | in stock, 24 Dec | 18 AWG white, 2 ft | By the foot |
+| 16a | CNC Tech 1015-18-1-2000-001-1-TS | 1175-1015-18-1-2000-001-1-TS-DS-ND | 3 | 1.2200 | 3.66 | 1 | in stock, 24 Dec | 18 AWG black, 3 ft | By the foot |
+| 16b | CNC Tech 1015-18-1-2000-002-1-TS | 1175-1015-18-1-2000-002-1-TS-DS-ND | 3 | 1.2200 | 3.66 | 1 | in stock, 24 Dec | 18 AWG white, 3 ft | By the foot |
 | 17 | CNC Tech 3135-18-1-0500-011-1-TS | CN103GY-DS-ND | 6 | 2.0220 | 12.13 | 1 | in stock, 24 Dec | 18 AWG green/yellow, 6 ft | By the foot |
 | 18 | CNC Tech 1332-10-1-0100-004-1-TS | 1175-1332-10-1-0100-004-1-TS-DS-ND | 7 | 5.7700 | 40.39 | 1 | in stock, 24 Dec | 10 AWG red, 7 ft | ⚠️ Safe amount; final length due tonight |
 | 19 | CNC Tech 1332-10-1-0100-001-1-TS | 1175-1332-10-1-0100-001-1-TS-DS-ND | 5 | 5.7700 | 28.85 | 1 | in stock, 24 Dec | 10 AWG black, 5 ft | ⚠️ Safe amount; final length due tonight |

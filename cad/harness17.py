@@ -73,15 +73,15 @@ def hring(key, k, u, L=M3_L, r_ring=3.2, hole=1.9):
     rt = t.ring_t(nm_[k]); below = sum(t.ring_t(x) for x in nm_[:k])
     o = c + n * (b0 + below)
     loc = Plane(origin=tuple(o), x_dir=tuple(u), z_dir=tuple(n)).location
-    cu = cyl_z(0, 0, 0, rt, r_ring) + box(0, 6.8, -2.5, 2.5, 0, rt) - cyl_z(0, 0, -1, rt + 1, hole)
+    cu = cyl_z(0, 0, 0, rt, r_ring) + box(0, 6.6, -2.5, 2.5, 0, rt) - cyl_z(0, 0, -1, rt + 1, hole)
     zb = max(PN_AX, PN_RM - b0 - below)
     return loc * cu, loc * housing(L, 6.6, zb), tuple(float(v) for v in (o + u * L + n * zb)), tuple(float(v) for v in u)
 
 S2 = math.sqrt(0.5)
 # w_pe_bf front ring (F2) tongue: down and 40 deg toward -y (review-pebond3 M2). At the old 15 deg toward +y, (0, 0.26, -0.966), its barrel bottom sat
 # 0.5 mm below the body-B front top tab's top edge (z 314.35) and the barrel hit the tab as the pre-fitted front plate slid on (assembly_v17 plants it).
-F2_ANG = 54.0
-F2_RANGE = (48.0, 60.0)           # README / harnesses.md "54° (48-60°)" since 24 Dec (the longer insulated ring; was 40, 35-45): both ends swept in assembly_v17 step 4 (review-pebond4 MINOR 7)
+F2_ANG = 46.0
+F2_RANGE = (44.0, 48.0)           # README / harnesses.md "46° (44-48°)" since 24 Dec: above 48 its longer sleeve overlaps F1's (0.5 mm at 54), so it is turned until the two sleeves lie side by side; 2.8 mm to the body tab at 44 (was 40, 35-45 with the short bare ring): both ends swept in assembly_v17 step 4 (review-pebond4 MINOR 7)
 def f2_u(ang):
     return (0.0, -math.sin(math.radians(ang)), -math.cos(math.radians(ang)))
 F2_U = f2_u(F2_ANG)
@@ -322,7 +322,7 @@ def build(solids=True):
          "w_p3b": ((-111.0, PP45_Y[0], zpp + 11.85), topP3b), "w_p4b": ((-111.0, PP45_Y[1], zpp + 11.85), topP4b)}      # lower sockets, then upper
     for hid, n, run in (("P1a", "w_p1a", "charger TB V+ -> relay pin 30"), ("P1b", "w_p1b", "relay pin 87 -> 2151 charger stud"), ("P2", "w_p2", "charger TB V- -> shunt node B"),
                         ("P3", "w_p3", "inverter TB1 (PP45 red) -> 2151 inverter stud"), ("P4", "w_p4", "inverter TB1 (PP45 black) -> shunt node B"),
-                        ("P3", "w_p3b", "inverter TB1 upper red -> 2151 inverter stud, second ring"), ("P4", "w_p4b", "inverter TB1 upper black -> shunt node B, third ring")):
+                        ("P3", "w_p3b", "inverter TB1 upper red -> 2151 inverter stud, second ring"), ("P4", "w_p4b", "inverter TB1 upper black -> negative rail, M4 screw")):
         a_, b_ = E[n]
         if n in ARCS and max(math.dist(ARCS[n][0], a_), math.dist(ARCS[n][-1], b_)) < 0.1:
             DRESSED.add(n); pts = fillet([a_] + ARCS[n][1:-1] + [b_], 3 * 2 * R10)
@@ -343,7 +343,6 @@ def build(solids=True):
     DRESSED.add("w_h2_load_a")
     a = spl([e_load, tuple(np.array(e_load) + 2.0 * np.array(DIRS["w_h2_load_a"][0])), (64.4, -24.9, 285.3), (78.3, -27.4, 285.6), (90.3, -32.2, 291.0), (90.4, -53.0, 314.9), (xl, j3[1] - 5.0, j3[2]), (xl, j3[1], j3[2])])      # between the inverter and the charger fuse, whose lift-out space stays free
     rec("H2", "LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board)", wire("w_h2_load_a", a, rb(1, "18")))
-    a = [e_gnd, (-133.5, -29.0, 262.5), (-130.0, -26.5, 274.0), (-122.0, -27.0, 286.0), (-104.0, -26.4, 290.6), (0.0, -26.4, 290.6), (14.0, -26.0, 298.0), (40.0, -24.6, 312.0), (78.0, -23.6, 314.0), (90.0, -24.0, 314.0), (xg, -31.0, 314.0), (xg, -40.0, 316.0), (xg, -46.0, 320.0), (xg, -45.0, 326.0), (xg, j3[1], j3[2])]
     # 24 Dec: along the -y side at z 290-318, over node B and beside the coil pair, 1.3 mm or more to everything. The old lane beside the inverter (y -25) had no room for the real 2.8 mm wire.
     DRESSED.add("w_h2_gnd"); g0_, g1_ = np.array(e_gnd, float), np.array((xg, j3[1], j3[2]), float); d0_, d1_ = (np.array(x, float) for x in DIRS["w_h2_gnd"][:2])
     a = spl([tuple(g0_), tuple(g0_ + 3.0 * d0_), (-137.6, -25.2, 263.9), (-140.6, -39.2, 289.9), (-100.5, -53.5, 289.4), (-49.2, -65.3, 303.4), (-22.1, -67.9, 305.7), (20.7, -73.1, 315.4), (59.0, -74.8, 318.1), (88.8, -64.1, 319.8), tuple(g1_ + 5.0 * d1_), tuple(g1_)], 200)
@@ -451,7 +450,7 @@ def build(solids=True):
     # Dressed route (24 Dec, real ring length and wire OD): from the wall nut down along the wall, under the outlet body (x <= 162.5, y 59-64, z >= 300.5),
     # toward the middle and up to the front ring in one curve, R 9.5 = 3.4 x OD, 0.8 to every part.
     p0_ = np.array(e1, float) + 3.0 * np.array(F2_U, float); p1_ = np.array(e0, float) + 3.0 * np.array((S2, 0, -S2)); DRESSED.add("w_pe_bf")
-    pts = spl([e0, tuple(p1_), (153.4, 77.7, 284.3), (157.4, 65.9, 286.9), (160.0, 52.8, 299.6), (169.1, 52.3, 306.5), tuple(p0_), e1])
+    pts = spl([e0, tuple(p1_), (152.3, 78.1, 283.9), (153.8, 59.2, 285.9), (161.5, 50.1, 301.7), (170.5, 54.6, 305.8), tuple(p0_), e1])
     rec("A3", "PE bond: body B front clinch-nut screw -> front-plate PE stud", wire("w_pe_bf", pts, rb(1, "18")))
     for nm, sg, r0, r1 in (("w_pe_la", -1, "pe_ring_AR", "pe_ring_RA2"), ("w_pe_lb", 1, "pe_ring_BR", "pe_ring_RB")):
         e0, e1 = BE[r0][0], BE[r1][0]

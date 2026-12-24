@@ -175,7 +175,7 @@ Parts plug into each other, so the assembled length is shorter than the sum; the
 | [Wire stripper, 10 to 22 AWG](https://www.princessauto.com/en/product/PA0008259848) | 12.99 |
 | [Multimeter](https://www.princessauto.com/en/product/digital-multimeter/PA0009471533) | 14.99 |
 
-Also check he has: soldering iron and solder ([60 W kit](https://www.princessauto.com/en/product/PA0009038506) CAD 14.99, but the page had no Add to Cart button), hacksaw and file for the rods, Phillips bits, two 8 mm wrenches, pliers, oscilloscope (BMS bring-up), wire-probe thermometer and a 400 W load (last test).
+Also check he has: soldering iron and solder ([60 W kit](https://www.princessauto.com/en/product/PA0009038506) CAD 14.99, but the page had no Add to Cart button), hacksaw and file for the rods, Phillips bits, two 8 mm wrenches, pliers, oscilloscope with a ×10 probe, 100 V or more, for one session (BMS bring-up step 15, contactor coil spike), wire-probe thermometer and a 400 W load (last test).
 
 ## 8 to 10. Small orders
 
@@ -218,7 +218,7 @@ Prices read on the sellers' pages, 24 Dec 2026.
 | Powerpole crimper | DC output contacts | iCrimp, Amazon.ca (harness's price, not rechecked), or [Powerwerx TRIcrimp](https://www.modernoutpost.com/product/tricrimp-anderson-powerpole-crimping-tool/), Modern Outpost, 74.99 | 34.99 |
 | Hot-air soldering station | Relay K1101 only (an iron can't reach its pads); needed when the BMS board arrives, about 11 Jan | [LRT 858D](https://handyskook.ca/products/lrt-858d-digital-hot-air-rework-station-for-smd-soldering-700w-precise-temperature-air-control), Handyskook; its control at 240 °C is not verified ⚠️. Or [Adafruit 1869](https://www.digikey.ca/en/products/detail/adafruit-industries-llc/1869/7794983), DigiKey, 248.40. Borrowing one is enough | 109.86 |
 
-**Not needed:** a crimper for bare rings (since 24 Dec both front earth rings are insulated, and he has the red insulated-terminal crimper), silicone sealant (asked pcb to stake R_BLEED with the epoxy instead) and a PH3 bit (no step uses it).
+**Not needed:** a crimper for bare rings (since 24 Dec both front earth rings are insulated, and he has the red insulated-terminal crimper), silicone sealant (R_BLEED is staked with the 5-minute epoxy, pcb 24 Dec) and a PH3 bit (no step uses it).
 
 Amazon.ca is blocked for the browser tool, so no Amazon price here was read on its page. The 10 A bond tests use the bench supply.
 

@@ -50,13 +50,28 @@ def bbd(a, b):
     dx = max(b.min.X - a.max.X, a.min.X - b.max.X, 0); dy = max(b.min.Y - a.max.Y, a.min.Y - b.max.Y, 0); dz = max(b.min.Z - a.max.Z, a.min.Z - b.max.Z, 0)
     return (dx * dx + dy * dy + dz * dz) ** 0.5
 
+import numpy as np
 def mesh_gap(a, b):
     import os, trimesh
     f = lambda n: os.path.join(os.path.dirname(os.path.abspath(__file__)), "out_tower17", "stl", n + ".stl")
     if not (os.path.exists(f(a)) and os.path.exists(f(b))):
         return None
     ma, mb = trimesh.load(f(a)), trimesh.load(f(b))
-    return float(min(trimesh.proximity.closest_point(mb, ma.sample(20000))[1].min(), trimesh.proximity.closest_point(ma, mb.sample(20000))[1].min()))
+    return min(surf_dist(mb, ma), surf_dist(ma, mb))
+
+def surf_dist(m, other):
+    """Smallest distance from `other` (its vertices and 20000 surface samples) to the surface of m, by VTK's cell locator. Until 24 Dec 2026 this was
+    trimesh closest_point, which ran out of memory on the charger inlet's big flat faces."""
+    import vtk
+    from vtk.util.numpy_support import numpy_to_vtk, numpy_to_vtkIdTypeArray
+    P = vtk.vtkPoints(); P.SetData(numpy_to_vtk(np.asarray(m.vertices, float), deep=True)); C = vtk.vtkCellArray()
+    F = np.hstack([np.full((len(m.faces), 1), 3), m.faces]).astype(np.int64); C.SetCells(len(m.faces), numpy_to_vtkIdTypeArray(F.ravel(), deep=True))
+    pd = vtk.vtkPolyData(); pd.SetPoints(P); pd.SetPolys(C); L = vtk.vtkStaticCellLocator(); L.SetDataSet(pd); L.BuildLocator()
+    q, cid, sid, d2, best = [0.0] * 3, vtk.reference(0), vtk.reference(0), vtk.reference(0.0), 1e18
+    for x in np.vstack([other.vertices, other.sample(20000)]):
+        L.FindClosestPoint(x, q, cid, sid, d2)
+        if d2.get() < best: best = d2.get()
+    return best ** 0.5
 
 def mind(p, bbs, A, B, cutoff):
     """sorted list of (distance, a, b) for pairs closer than cutoff by bounding box."""
