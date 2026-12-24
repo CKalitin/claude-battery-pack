@@ -108,7 +108,7 @@ def one(m):                                      # each mutant in its own copy o
     open(d + "/fw/core/" + name, "w").write(text.replace(a, b, 1))
     mk = d + "/fw/sim/Makefile"; t = open(mk).read(); assert "-Werror" in t; open(mk, "w").write(t.replace("-Werror", "-w"))   # a warning (unused variable) must not pass for a kill
     if subprocess.run("make -s test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim").returncode: r = "NO BUILD"
-    else: r = "survived" if subprocess.run("timeout 60 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim").returncode == 0 else "killed"
+    else: r = "survived" if subprocess.run("timeout 180 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim").returncode == 0 else "killed"
     shutil.rmtree(d); return r
 ALL = [("pack_core.h", HD, a, b) for a, b in MH] + [("pack_core.c", S, a, b) for a, b in M]; bad = []
 if len(sys.argv) > 1: ALL = [ALL[int(i) - 1] for i in sys.argv[1:]]   # only these numbers
