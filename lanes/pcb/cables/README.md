@@ -33,14 +33,14 @@ Routes: `docs/harnesses.md` section 3b, "Current routes, 24 Dec 2026". A length 
 | C13 | 310, one wire | 340 lower, 280 upper | one wire per inverter contact |
 | C14 | 160, one wire | 170 lower, 290 upper | one wire per contact; the upper one ends on its own M4 screw |
 | C15 L and N, earth | 320, 430 | 350, 460 | the cord leaves the plug sideways |
-| C16 | 270 | 280 | corrected socket; the earth wire stays |
+| C16 | 270 | L and N 280, FG 300 | corrected socket; the earth wire is longer, so it goes taut last |
 | C17 chassis lead | 310 | 370 | must keep 20 mm more loop than C15 |
 | C17 front bond | 110 | 125 -0/+5 | must stay slack while the front plate stands 32.55 mm out during the build |
 
 - **C15's route is 147 mm, not the 106 mm in the table there:** the table leaves out 41 mm where the wires run side by side past the post (`cad/harness17.py`).
 - **Ring sleeves are longer than modelled before:** 18.5 mm (M3), 19.3 mm (M4) and 23.3 mm (M8) from the hole at most (Panduit A41543 rev 15A). The wire can't bend before that.
 - **C17's two front rings are the insulated PN18-8R-C,** so the red crimper does them and no bare-ring tool is bought.
-- **C15's insulation test** runs twice: the cable alone (100 Mohm), then with the charger on it (20 Mohm). MEAN WELL rates the charger's input to earth at 500 V DC.
+- **C15's insulation test** runs three times: the cable alone (100 Mohm), with the charger on it (20 Mohm), and the outlet side with CN500 unplugged (100 Mohm). MEAN WELL rates the charger's input to earth at 500 V DC.
 
 ## 2026-12-24 rev AC: five lengths void (inverter sockets drawn in the wrong place)
 
@@ -291,7 +291,7 @@ NextPCB would not quote: "Supplied Parts: The specifications for the supplied pa
 | C13 | P3 inverter + | Home build, two 10 AWG 1332 FEP wires, one per red contact: 340 lower, 280 upper. A Panduit PN10-56R-D M8 ring on each | **Home build** | - |
 | C14 | P4 inverter − | Home build, two 10 AWG 1332 FEP wires, one per black contact: 170 lower to node B (PN10-56R-D), 290 upper to its own M4 screw in the negative busbar (PN10-8R-L) | **Home build** | - |
 | C15 | A1 mains in | Home build (rev Y), with C17: L/N soldered + booted on the Schurter 3-144-633 inlet lugs (Qualtek Q5-3X-1/4), L-com C13 at the other end: L 350, N 350 (route 147), each incl. 150 lid loop; PE 460 from the C13 PE screw to C17's lid splice ring (MB-47) | **Home build** | - |
-| C16 | A2 mains out | Vendor: JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG, 280 to three ends stripped 6 and tinned, no terminal (rev Y). At lid assembly Christopher solders them onto the Qualtek 738W-X2/35 lugs, then runs the mains insulation test | **Released** | - |
+| C16 | A2 mains out | Vendor: JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG, L and N 280, FG 300, to three ends stripped 6 and tinned, no terminal (rev Y). At lid assembly Christopher solders them onto the Qualtek 738W-X2/35 lugs, then runs the mains insulation test | **Released** | - |
 | C17 | A3 PE bonds + lid PE bond + inlet (D58) | Home build (rev Y): Schurter 3-144-633 inlet, PE soldered; TE 35605 M4 splice ring on the lid FH-M4-12 stud (4 × 18 AWG: inlet PE 80, outlet PE 120, chassis lead 370 to the front stud on a PN18-8R-C, and C15's PE); w_pe_bf 125, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C (M3) / PN18-8R-C (w_pe_bf front M4); Alpha 3075 green/yellow | **Home build** | - |
 | C18 | Box-air NTC (was J9) | **Removed in rev W:** the ordered BMS board has no J9 (Chris B31, 30 Nov: J209 cut, on-board TH1301 senses box air) | Dropped | - |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what [NextPCB sponsor contact] means by "charger cables" | Not a design | — |

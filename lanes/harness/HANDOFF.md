@@ -16,18 +16,12 @@ Mail watches: `WAITING.md`, sponsorship mail included.
 - **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate.
 - C05 is unpriced. No coupon covers cables.
 
-## Cables (rev AH, on hold; details in `lanes/pcb/cables/README.md`)
-- **Lengths set** from main-battery's 24 Dec routes (`docs/harnesses.md` 3b). All checks pass. 12 cables sit in `VOID` in `make_sheets.py`, so `--quote` is refused.
-- **C04, C07, C08:** unchanged, not held. **C05:** only AC_SENSE changed (160, strip 19, folded into C10's push-on), not held. Vendors hold rev X (C16: rev Y).
-- **C13, C14:** two wires per pole. Measure the first rings and try the M4 screw before cutting.
-- Buy list goes in main-battery's MB-28 cart. No distributor stock counts here (public repo).
+## Cables: rev AH is released (24 Dec; details in `lanes/pcb/cables/README.md`)
+- main-battery's full pack check is clean, two independent reviews are done and their fixes are in. 17 checks pass. Package: `lanes/pcb/cables/quote/harness-quote-AH.zip` (not in git: run `make_sheets.py --budget --quote`, then `maker_rules.py`, from committed sources).
+- **Vendors still hold older drawings** (rev X, older C05, C16 rev Y). Rev AH goes out only on Chris's OK. Changed for them: C02 LOAD+ 150, GND 380, one tie only; C05 AC_SENSE 160, strip 19 to 20, one tie only; C16 L and N 280, FG 300.
+- **Home build:** cut only to rev AH. C10's two sample crimps must pass their pull tests first. C17 is built in three stages (before step 0, bench, step 17).
 
-## When main-battery confirms its full pack check
-1. Re-check the route table against the sheets, then empty `VOID`. Commit, then in the cables folder run `make_sheets.py --budget --quote`, then `maker_rules.py`.
-2. Fresh independent review. Remove the hold from README and buy list; delete `next-revision.md`.
-3. Final drawings go to vendors only on Chris's OK. Tell them C02 LOAD+ +30, GND +40, C16 +10, C05 AC_SENSE 160 with strip 19, and that C06 and C09 did not change.
-
-**To do:** C05 last-tie distance at the relay; charger output block position count for `chk_positions`.
+**To do:** charger output block position count for `chk_positions`.
 
 ## Limits
 - No email without Chris's OK on that text. Never create or pay an order.

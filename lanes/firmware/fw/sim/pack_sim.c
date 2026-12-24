@@ -96,9 +96,9 @@ void sim_step(pack_sim_t *s, int ms) {
         int q2 = conducts(s->q902, ((s->out & OUT_PUMP_RUN) && s->now_ms > s->pump_start_ms + (uint32_t)s->pump_delay_ms) || (s->pump_dc_coupled && (s->out & OUT_PUMP_STATIC)));
         /* bus */
         double cap = s->load_fuse_open ? 1e-6 : s->load_cap_f;        /* open fuse: only the tap wiring is left */
-        double i_pre = (q1 && q2 && !s->gv14_closed) ? (s->pack_v - s->load_v) / PRE_R_OHM : 0;
+        double i_pre = (q1 && q2 && (!s->gv14_closed || s->inv_fuse_open)) ? (s->pack_v - s->load_v) / PRE_R_OHM : 0;
         if (i_pre > 0) s->r911_mj += (int)lround(i_pre * i_pre * PRE_R_OHM);   /* W x 1 ms = mJ */
-        if (s->gv14_closed) s->load_v = s->pack_v;
+        if (s->gv14_closed && !s->inv_fuse_open) s->load_v = s->pack_v;
         else {                                   /* exact RC step (stable for any C): source through PRE_R when precharging, bleed always */
             int pre = q1 && q2;
             const double d2 = s->loadp_bleed ? 100e3 : 1e12;          /* the bus bleed is behind F202: an open fuse leaves only D2 on the node */

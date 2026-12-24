@@ -1,6 +1,6 @@
 # DigiKey.ca list, 24 December 2026
 
-**58 lines: subtotal CAD 865.33, GST 43.27, PST 60.57, shipping free (over CAD 100), total CAD 969.17.** Computed from DigiKey's API prices. **The live cart, read back 24 Dec: the same 58 lines and subtotal, total CAD 967.16** (DigiKey taxes slightly less), no added fees, every line "Immediate". A limit on shipping to Canada could still show at checkout ⚠️.
+**58 lines. The live cart, read back 24 Dec: subtotal CAD 871.40, total CAD 973.96 with tax, shipping free (over CAD 100),** no added fees, every line "Immediate". The green/yellow 18 AWG went from 6 to 9 ft on 24 Dec, so the longest earth lead can be made a second time. A limit on shipping to Canada could still show at checkout ⚠️.
 
 
 ## Hand-fit parts and hardware (MB-28 lines, fan removed)
@@ -70,7 +70,7 @@
 | 15 | CNC Tech 11047-22-1-0500-011-1-TS | 1175-11047-22-1-0500-011-1-TS-DS-ND | 3 | 1.2900 | 3.87 | 1 | in stock, 24 Dec | 22 AWG green/yellow wire, 3 ft | By the foot |
 | 16a | CNC Tech 1015-18-1-2000-001-1-TS | 1175-1015-18-1-2000-001-1-TS-DS-ND | 3 | 1.2200 | 3.66 | 1 | in stock, 24 Dec | 18 AWG black, 3 ft | By the foot |
 | 16b | CNC Tech 1015-18-1-2000-002-1-TS | 1175-1015-18-1-2000-002-1-TS-DS-ND | 3 | 1.2200 | 3.66 | 1 | in stock, 24 Dec | 18 AWG white, 3 ft | By the foot |
-| 17 | CNC Tech 3135-18-1-0500-011-1-TS | CN103GY-DS-ND | 6 | 2.0220 | 12.13 | 1 | in stock, 24 Dec | 18 AWG green/yellow, 6 ft | By the foot |
+| 17 | CNC Tech 3135-18-1-0500-011-1-TS | CN103GY-DS-ND | 9 | 2.0220 | 18.20 | 1 | in stock, 24 Dec | 18 AWG green/yellow, 9 ft | By the foot |
 | 18 | CNC Tech 1332-10-1-0100-004-1-TS | 1175-1332-10-1-0100-004-1-TS-DS-ND | 7 | 5.7700 | 40.39 | 1 | in stock, 24 Dec | 10 AWG red, 7 ft | ⚠️ Safe amount; final length due tonight |
 | 19 | CNC Tech 1332-10-1-0100-001-1-TS | 1175-1332-10-1-0100-001-1-TS-DS-ND | 5 | 5.7700 | 28.85 | 1 | in stock, 24 Dec | 10 AWG black, 5 ft | ⚠️ Safe amount; final length due tonight |
 | 20 | Panduit Corp PN10-8R-L | 298-15444-ND | 3 | 2.8900 | 8.67 | 1 | in stock, 24 Dec | Ring PN10-8R-L | Exact number from the buy list |

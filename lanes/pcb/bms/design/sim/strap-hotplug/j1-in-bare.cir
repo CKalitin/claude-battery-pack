@@ -1,0 +1,76 @@
+hotplug
+Vb0 c0 0 0
+Vb1 c1 c0 3.4
+Vb2 c2 c1 3.4
+Vb3 c3 c2 3.4
+Vb4 c4 c3 3.4
+* strap contact closes at 1us
+S1 c4 s1 ctl 0 SW
+Vctl ctl 0 PWL(0 0 1u 0 1.02u 1)
+.model SW SW(VT=0.5 RON=1m ROFF=10Meg)
+Lp s1 s2 {LP}
+Rp s2 bp {R/2}
+Lg 0 g1 {LG}
+Rg g1 bgd {R/2}
+Cb bp cx 6.6u
+Rcx cx bgd 4m
+D1 bgd bp TVS
+.model TVS D(BV=17.5 RS=0.3 IBV=1m)
+* BAT
+D401 bp b1 DB
+R407 b1 bat 100
+C406 bat bgd 0.8u
+.model DB D(RS=1)
+.model DE D(IS=1e-14 RS=2)
+L405 c0 t0a 0.3u
+Rf405 t0a t0 0.3
+R405 t0 vc0 20
+L404 c1 t1a 0.3u
+Rf404 t1a t1 0.3
+R404 t1 vc1 20
+L403 c2 t2a 0.3u
+Rf403 t2a t2 0.3
+R403 t2 vc2 20
+L402 c3 t3a 0.3u
+Rf402 t3a t3 0.3
+R402 t3 vc3 20
+L401 c4 t4a 0.3u
+Rf401 t4a t4 0.3
+R401 t4 v16 20
+R406 t0 bgd 100
+C405 vc0 bgd 0.2u
+C404 vc1 bgd 0.2u
+C403 vc2 vc1 0.2u
+C402 vc3 vc2 0.2u
+C401 v16 vc3 0.2u
+Vm bgd ge 0
+De0 ge vc0 DE
+De1 vc0 vc1 DE
+De2 vc1 vc2 DE
+De3 vc2 vc3 DE
+De4 vc3 v16 DE
+.param LP=0.25u LG=0.35u R=0.06
+.options method=gear
+.tran 5n 60u 0 5n
+.ic v(c4)=13.6 v(vc0)=0 v(vc1)=3.4 v(vc2)=6.8 v(vc3)=10.2 v(v16)=13.6 v(bgd)=0 v(bp)=0 v(cx)=0 v(bat)=0 v(b1)=0
+.control
+run
+let v0=v(vc0)-v(bgd)
+let gb=v(bgd)
+let q=i(vm)
+let d1=v(vc1)-v(vc0)
+let d2=v(vc2)-v(vc1)
+let d4=v(v16)-v(vc3)
+let bb=v(bp)-v(bgd)
+meas tran gmax max gb
+meas tran v0min min v0
+meas tran v0max max v0
+meas tran imax max q
+meas tran d1min min d1
+meas tran d2min min d2
+meas tran d4min min d4
+meas tran bmax max bb
+meas tran qq integ q from=0.9u to=60u
+quit
+.endc
+.end
