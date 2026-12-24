@@ -2,7 +2,7 @@
 **Goal:** safe pack firmware (`fw/`) and dashboard (`web/`). Nothing has run on hardware. No pack image is released.
 
 **Now: safety hunt, issue FW-8** (ordered by ops, message 1618). Hunt 1 (Fable, 21:26-21:47 UTC) and hunt 2 (Opus) are done: 0 critical, 2 high, 8 medium, 13 low. Notes: `~/.cache/bms-hunt/`.
-- Uncommitted in the checkout: fixes for both hunts (crash path, shunt echo, CONFIG_UPDATE, torn reads, relay wait, shutdown edges, burst budget; bring-up console, auto-off, /status, page) and `fw/hosttest/` (real ESP files on the host, mutants).
+- Not reviewed, saved on branch `firmware-wip` (snapshot script `~/.cache/bms-hunt/wip_push.sh "note"`; after a disk loss: `git checkout origin/firmware-wip -- lanes/firmware`): fixes for both hunts (crash path, shunt echo, CONFIG_UPDATE, torn reads, relay wait, shutdown edges, burst budget; bring-up console, auto-off, /status, page) and `fw/hosttest/` (real ESP files on the host, mutants).
 - Next: read the helpers' reports, fresh Opus review of the pack files (bring-up review is running), all tests, builds off/on/bu/rt, commit, push. Then:
   - ops: findings by severity, tests, fixes, unproven, Fable times.
   - pcb: confirm the console change is in (they then add the 1 kΩ lead B+ to LOAD+ in steps 11, 11b, 15); time limit for the three pins after a crash; `crash` commands.
@@ -12,7 +12,7 @@
 **Waiting for Chris:** FW-9 (BQ host watchdog; OTP waits for it), FW-10 (timers that restart on one good sample; not built), MB-60 (continuous limit), FW-7 (front lights: fill or digits), FW-6 and FW-3 (review).
 
 **If MB-60 = 140 A:** PC_CONT_A itself becomes 140 (no second cap). Tests: 157 A held opens after about 30 s, also after 140 A; one-hour burst pattern after main-battery's rerun. 150/175 A steps only by a two-step setting on the page, RAM only. 175 A also needs the charge level passed to the core (today unknown, so 157 A). **Trap:** passing the charge level in also unlocks 300 A bursts (up to 128 °C by the model, stop is 100): lower PC_BURST_CAP_A in the same change. Pattern for the test, cleared by main-battery's model: 157 A 30 s, 0 A 7.7 s, for 1 h (time from the constant). Optional first-use steps 40/80/120/150 A.
-**Before 300 A bursts are ever released:** main-battery's model wants a budget reference of about 107 A (no airflow) or 124 A (fan); a reference below the cap acts as the continuous limit, so rather a smaller burst (message 1816, my answer). Chris's choice in MB-21 is 300 A for 30 s.
+**300 A bursts** (Chris, MB-21) stay off until main-battery's measured numbers; a budget reference below the cap acts as the continuous limit (message 1816).
 **8 h charge stop** (EVE rev E 4.3.2): not built, needs Chris's yes; main-battery asks.
 
 **Before the boards (about 11 Jan 2027):** list and release conditions at the end of `fw/spec/bringup-fw.md`; for ops (message 1641): chip and USB ID, files and offsets, manual bootloader, release checklist.
