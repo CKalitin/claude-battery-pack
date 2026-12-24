@@ -72,7 +72,47 @@ static void inverter_fuse(void) {
     { rig_t g; blown(&g, 10e6, 0); press(&g); run(&g, 3000); const int t = until_fault(&g, 600000); printf("   inverter fuse blown, no draw, 10 Mohm leak: %s after %.0f s\n", pc_state_name(g.p.state), t / 1000.0); CHECK("10 Mohm: the known limit, still closed after 10 min", g.p.state == PC_CLOSED); }
 }
 
+/* C1 burst budget over opens, restarts and limit changes (main-battery's heat study, 2026-12-24): only the core, exact currents, 10 ms steps */
+typedef struct { pc_t c; pc_in_t x; uint32_t t; } bb_t;
+static double bb_run(bb_t *b, int ma, double s) {                             /* returns the seconds until the core leaves CLOSED, or s */
+    b->x.current_ma = ma; const bool was = b->c.state == PC_CLOSED;
+    for (int i = 0; i < (int)(s * 100 + 0.5); i++) { b->t += 10; b->x.now_ms = b->t; const pc_out_t o = pc_step(&b->c, &b->x); b->x.x2_low = !!(o.outs & OUT_GV14_EN); if (was && b->c.state != PC_CLOSED) return (i + 1) / 100.0; }
+    return s; }
+static void bb_boot(bb_t *b, int soc, int dc) { memset(b, 0, sizeof *b); b->t = 100000; pc_in_t *x = &b->x; x->sample_ok = x->shunt_ok = x->selftest_ok = true; for (int i = 0; i < 4; i++) x->cell_mv[i] = 3300; x->stack_mv = 13200; for (int i = 0; i < 5; i++) x->cell_dc[i] = dc; x->board_dc = 250; x->soc_pct = soc; pc_init(&b->c); }
+static bool bb_close(bb_t *b) { b->x.load_mv = 0; b->x.close_press = true; bb_run(b, 0, 0.01); b->x.close_press = false;
+    for (int i = 0; i < 400 && b->c.state != PC_CLOSED; i++) { if (b->c.state == PC_PRE_WAIT) b->x.load_mv = 5000; if (b->c.state == PC_PRECHARGE) b->x.load_mv = 13200; bb_run(b, 0, 0.01); } return b->c.state == PC_CLOSED; }
+static bool bb_is(bb_t *b, pc_state_t s) { return b->c.state == s && b->c.fault == E_NONE; }
+static void burst_budget(void) {
+    bb_t b; double t1, t2, t3;
+    bb_boot(&b, 50, 250); CHECK("budget: closes right after a start", bb_close(&b)); t1 = bb_run(&b, 300000, 40); printf("   C1 right after a start, 300 A: opens after %.2f s\n", t1); CHECK("after a start the budget counts as used: a burst is refused, but for what the 1.4 s of closing give back", t1 < 1);
+    bb_boot(&b, 50, 250); bb_close(&b); CHECK("175 A steady right after a start: carried for 10 min", bb_run(&b, 175000, 600) == 600 && bb_is(&b, PC_CLOSED));
+    bb_boot(&b, 50, 250); bb_run(&b, 0, 57); bb_close(&b); t1 = bb_run(&b, 300000, 40); bb_run(&b, 0, 5); CHECK("reclose 5 s after a C1 trip", bb_is(&b, PC_READY) && bb_close(&b)); t2 = bb_run(&b, 300000, 40);
+    bb_run(&b, 0, 57); bb_close(&b); t3 = bb_run(&b, 300000, 40); printf("   C1 at 300 A: %.2f s, then 5 s open: %.2f s, then 58 s open: %.2f s\n", t1, t2, t3);
+    CHECK("full burst: 30 s", t1 > 29.5 && t1 < 30.3); CHECK("5 s open give back 5/58 of it (2.6 s, and the time of the close itself)", t2 > 2.4 && t2 < 3.6); CHECK("58 s open: the full 30 s again", t3 > 29.5 && t3 < 30.3);
+    bb_boot(&b, 50, 250); bb_run(&b, 0, 60); bb_close(&b); double hot = 0, all = 0; for (int k = 0; k < 30; k++) { hot += bb_run(&b, 300000, 30); bb_run(&b, 0, 5); all += 35; if (b.c.state == PC_READY) bb_close(&b); }
+    printf("   off and on every 5 s for %.0f min: %.0f s at 300 A\n", all / 60, hot); CHECK("off and on again gives no fresh burst", hot < 30 + 30 * 4);
+    bb_boot(&b, 50, 250); bb_run(&b, 0, 60); bb_close(&b); bb_run(&b, 300000, 25); b.x.off_press = true; bb_run(&b, 0, 0.01); b.x.off_press = false; bb_run(&b, 0, 2); bb_close(&b); t1 = bb_run(&b, 300000, 40); CHECK("the button's off and on gives no fresh burst either", t1 > 5 && t1 < 7.5);
+    bb_boot(&b, 50, 250); bb_run(&b, 0, 60); bb_close(&b); bb_run(&b, 300000, 25); b.x.cell_dc[0] = 700; bb_run(&b, 0, 5); b.x.cell_dc[0] = 250; CHECK("a fault, then cleared", b.c.state == PC_FAULT && pc_clear(&b.c)); bb_close(&b); t1 = bb_run(&b, 300000, 40); CHECK("nor does clearing a fault", t1 > 5 && t1 < 9);
+    /* main-battery's heat model (2026-12-24): recovery at ic² x time, so a load near the limit gives almost nothing back */
+    bb_boot(&b, 50, 250); bb_run(&b, 0, 60); bb_close(&b); bb_run(&b, 300000, 29.9); bb_run(&b, 174000, 58); t1 = bb_run(&b, 300000, 40); bb_run(&b, 0, 1); CHECK("300 A 30 s, 174 A 58 s: a second burst is refused almost at once", bb_is(&b, PC_READY) && t1 < 0.6);
+    bb_boot(&b, 50, 250); bb_run(&b, 0, 60); bb_close(&b); int full = 0; for (int k = 0; k < 41; k++) { full += bb_run(&b, 300000, 29.9) == 29.9; bb_run(&b, 0, 58); } CHECK("300 A 30 s, 0 A 58 s for an hour: every burst allowed", full == 41 && bb_is(&b, PC_CLOSED));
+    for (int k = 0; k < 2; k++) { bb_boot(&b, 50, 250); bb_run(&b, 0, 60); bb_close(&b); bb_run(&b, 300000, 29.9); bb_run(&b, 170000, k ? 1033 : 900); t1 = bb_run(&b, 300000, 40); printf("   C1 after 300 A 30 s and 170 A for %d s: %.1f s at 300 A\n", k ? 1033 : 900, t1); CHECK("170 A: the full burst is back after about 1033 s, not after 900", k ? t1 > 29.5 : t1 > 25 && t1 < 27); }
+    /* SOC unknown or cold: no burst allowed, budget 0. What is left from a start or a burst must not open a pack that is within its limit */
+    const int amps[] = {0, 40000, 157000}; for (int k = 0; k < 3; k++) { bb_boot(&b, -1, 250); bb_close(&b); CHECK("start with SOC unknown: 0, 40 and 157 A for 2 min: stays closed", bb_run(&b, amps[k], 120) == 120 && bb_is(&b, PC_CLOSED)); }
+    for (int k = 0; k < 2; k++) { bb_boot(&b, 50, 250); bb_run(&b, 0, 60); bb_close(&b); bb_run(&b, 300000, 29); if (k) b.x.soc_pct = -1; else for (int i = 0; i < 5; i++) b.x.cell_dc[i] = -50;
+      CHECK("budget nearly used, then cold or no SOC, 100 A: stays closed", bb_run(&b, 100000, 120) == 120 && bb_is(&b, PC_CLOSED)); b.x.soc_pct = 10; t1 = bb_run(&b, 158000, 5); CHECK("over the limit: opens", t1 < 5); }
+    /* recovery: never faster than real time, never without a current reading, and it ends */
+    bb_boot(&b, 50, 250); b.x.shunt_ok = false; bb_run(&b, 0, 600); b.x.shunt_ok = true; bb_close(&b); CHECK("no shunt reading while open: nothing recovers", bb_run(&b, 300000, 40) < 1);
+    bb_boot(&b, 50, 250); bb_run(&b, 0, 0.1); b.t += 3600000; bb_close(&b); CHECK("an hour without a step: not counted as an hour of rest", bb_run(&b, 300000, 40) < 1.5);
+    bb_boot(&b, 50, 250); bb_run(&b, 0, 60); bb_close(&b); b.t += 5000; bb_run(&b, 300000, 0.01); CHECK("nor as 5 s of burst", bb_run(&b, 300000, 40) > 28);
+    bb_boot(&b, 50, 250); b.t = 0xFFFFFFFFu - 30000; bb_run(&b, 0, 60); bb_close(&b); t1 = bb_run(&b, 300000, 40); CHECK("the ms counter wraps meanwhile", t1 > 29.5 && t1 < 30.3);
+    int w = 0; bb_boot(&b, -1, 250); while (b.c.burst_as2 > 0 && w < 100000) { bb_run(&b, 0, 0.1); w++; } printf("   lowest limit (157 A), open, from a start: recovered after %.1f s\n", w / 10.0); CHECK("no lasting lock-out", w > 700 && w < 730);
+    bb_boot(&b, 50, 250); bb_run(&b, 0, 60); bb_close(&b); bb_run(&b, 500000, 1.5); CHECK("500 A: waits for less than 400 A", b.c.state == PC_INV_OFF); bb_run(&b, 500000, 8); const double u = b.c.burst_as2; CHECK("the wait above 400 A counts", u > 1.9e6 && u < 2.3e6);
+    { bb_boot(&b, -1, 250); bb_run(&b, 0, 80); bb_close(&b); t1 = bb_run(&b, 158000, 5); printf("   SOC unknown, budget free, 158 A: opens after %.0f ms\n", t1 * 1000); }
+}
+
 int main(void) {
+    burst_budget();
     /* 1. healthy close, every bus size */
     const double caps[] = {1e-3, 2.2e-3, 4.7e-3};   /* 0.5 mF fails boot P3 with the sim's 2 kΩ bleed: sim README finding 8 */
     for (int c = 0; c < 3; c++) {
@@ -169,18 +209,18 @@ int main(void) {
     CHECK("burst limit 25 °C, 25 % SOC: 315 -> 300 A", pc_burst_limit_a(250, 25) == 300);
     CHECK("burst limit 25 °C, 10 % SOC: 157 A (Table 13: 0.75C)", pc_burst_limit_a(250, 10) == 157);
     CHECK("burst limit SOC unknown: the most conservative row, 157 A", pc_burst_limit_a(250, -1) == 157);
-    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 300; run(&g, 25000);
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); run(&g, 60000); press(&g); run(&g, 3000); g.s.load_a = 300; run(&g, 25000);
       CHECK("300 A for 25 s: still CLOSED (inside the 30 s budget)", g.p.state == PC_CLOSED);
       run(&g, 8000); CHECK("300 A past 30 s: opened, not latched (C1)", g.p.state == PC_READY && !g.s.gv14_closed); }
     { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 170; run(&g, 120000);
       CHECK("170 A for 2 min: stays CLOSED (under 175 A continuous)", g.p.state == PC_CLOSED); }
-    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 350; run(&g, 800);
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); run(&g, 60000); press(&g); run(&g, 3000); g.s.load_a = 350; run(&g, 800);
       CHECK("350 A: still closed at 0.8 s", g.p.state == PC_CLOSED); run(&g, 500);
       CHECK("350 A over the 300 A cap for > 1 s: opened (C1)", g.p.state == PC_READY && !g.s.gv14_closed); }
     { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 450; run(&g, 2000);
       CHECK("450 A, no K1101: C1 waits, GV14 stays closed (never break > 400 A)", g.p.state == PC_INV_OFF && g.s.gv14_closed);
       g.s.load_a = 380; run(&g, 100); CHECK("current falls to 380 A: opens", g.p.state == PC_READY && !g.s.gv14_closed); }
-    { rig_t g; rig_init(&g); g.s.k1101_fitted = 1; g.inv_cuts_load = true; rig_boot(&g); press(&g); run(&g, 2000); g.inv_offs = 0; g.s.load_a = 350; run(&g, 1050);
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 1; g.inv_cuts_load = true; rig_boot(&g); run(&g, 60000); press(&g); run(&g, 3000); g.inv_offs = 0; g.s.load_a = 350; run(&g, 1050);
       CHECK("K1101 fitted: inverter-off pulse first, GV14 still closed", g.inv_offs == 1 && g.p.state == PC_INV_OFF && g.s.gv14_closed);
       run(&g, 200); CHECK("then GV14 opens after the inverter step", g.p.state == PC_READY && !g.s.gv14_closed && g.s.current_a < 1); }
     { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.cell_temp_c[2] = 61; run(&g, 300);
@@ -248,9 +288,9 @@ int main(void) {
       CHECK("U1 timer across the uint32 wrap: not early (4.9 s)", p.state == PC_CLOSED);
       for (uint32_t k = 4910; k <= 5010; k += 10) { x.now_ms = t0 + k; pc_step(&p, &x); }
       CHECK("U1 timer across the uint32 wrap: trips at 5 s", p.state == PC_OPENING); }
-    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 300; run(&g, 20000); g.s.load_a = 0; run(&g, 60000); g.s.load_a = 300; run(&g, 25000);
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); run(&g, 60000); press(&g); run(&g, 3000); g.s.load_a = 300; run(&g, 20000); g.s.load_a = 0; run(&g, 60000); g.s.load_a = 300; run(&g, 25000);
       CHECK("300 A 20 s, rest 60 s, 300 A 25 s: budget recovered, still CLOSED", g.p.state == PC_CLOSED); }
-    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); press(&g); run(&g, 2000); g.s.load_a = 300; run(&g, 20000); g.s.load_a = 0; run(&g, 5000); g.s.load_a = 300; run(&g, 25000);
+    { rig_t g; rig_init(&g); g.s.k1101_fitted = 0; rig_boot(&g); run(&g, 60000); press(&g); run(&g, 3000); g.s.load_a = 300; run(&g, 20000); g.s.load_a = 0; run(&g, 5000); g.s.load_a = 300; run(&g, 25000);
       CHECK("300 A 20 s, rest 5 s, 300 A 25 s: budget not recovered, opened", g.p.state == PC_READY && !g.s.gv14_closed); }
     { pc_in_t x = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = 50};
       pc_t p; pc_init(&p); p.state = PC_CLOSED; p.t_state = 0; p.t_pump = 1000;
@@ -489,6 +529,32 @@ int main(void) {
       CHECK("0.5 mF, no bleed, full stack, real delay 0 ms (10 ms fully on): overshoots B+ - 2 V, fails SAFE (E_PRE_OPEN, GV14 never driven); bench 16d sets the delay", h.p.state == PC_FAULT && h.p.fault == E_PRE_OPEN && h.gv14_hi_ms == 0); }
     { rig_t g; rig_init(&g); rig_boot(&g); g.s.load_cap_f = 0.0005; g.s.load_v = 0; run(&g, 400); press(&g); run(&g, 3000);
       CHECK("0.5 mF bus: one 5 ms pulse stays under B+ - 2 V, closes", g.p.state == PC_CLOSED); }
+    /* L1 (safety hunt 2026-12-24): a BQ charge stop drops the relay at once, main.c names it up to 100 ms later (ALERT polled every 100 ms, then one pass). flap: -1 = no ALERT, 1 = 100 ms on, 20 ms off; late: ms until it is named; 0 = never */
+    { const struct { int flap, late; bool stop, back; st_code_t want; int lo, hi; const char *name; } C[] = {
+        {0, 60, true, false, E_NONE, 0, 0, "charge stop named after 60 ms: no latch"}, {0, 120, true, false, E_NONE, 0, 0, "charge stop named after 120 ms: no latch"},
+        {0, 100, false, true, E_NONE, 0, 0, "ALERT without a cause, relay back after it: no latch"},
+        {0, 0, false, false, E_RLY, PC_RLY_SETTLE_MS, 300, "ALERT stuck, relay off: E_RLY within 0.3 s"}, {0, 100, false, false, E_RLY, PC_RLY_SETTLE_MS, 300, "ALERT cleared without a cause, relay stays off: E_RLY within 0.3 s"},
+        {1, 0, false, false, E_RLY, PC_RLY_SETTLE_MS, 300, "ALERT coming and going, relay off: E_RLY within 0.3 s all the same"}, {-1, 0, false, false, E_RLY, PC_RLY_SETTLE_MS - 10, PC_RLY_SETTLE_MS + 10, "relay off, no ALERT: E_RLY as before"}};
+      for (unsigned i = 0; i < sizeof C / sizeof *C; i++) {
+        rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000);
+        pc_in_t x = {.now_ms = g.s.now_ms, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .current_ma = -15000, .x2_low = true, .selftest_ok = true, .soc_pct = 50, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .ac_sense = true};
+        pc_t p = g.p; bool drv = false; for (int k = 0; k < 100; k++) { x.now_ms += 10; x.rly_driven = drv; if (!drv) x.current_ma = 0; drv = pc_step(&p, &x).outs & OUT_CHG_RLY_EN; }
+        CHECK("L1 setup: charging", p.state == PC_CLOSED && p.chg_on);
+        int t = 0; for (; t < 1000 && p.state == PC_CLOSED; t += 10) { const bool named = C[i].late && t >= C[i].late; x.now_ms += 10; x.bq_any = C[i].flap >= 0 && !(named && !C[i].stop) && !(C[i].flap && t % 120 >= 100); x.bq_chg_stop = named && C[i].stop; x.rly_driven = named && C[i].back && p.chg_on && t > C[i].late; pc_step(&p, &x); }
+        const bool ok = p.fault == C[i].want && (C[i].want == E_NONE ? p.state == PC_CLOSED : t - 10 >= C[i].lo && t - 10 <= C[i].hi); if (!ok) printf("   L1 %s: %s %s after %d ms\n", C[i].name, pc_state_name(p.state), st_code_name(p.fault), t - 10);
+        CHECK(C[i].name, ok); }
+      { rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000); g.s.qr1 = FET_SHORT; g.s.qr2 = FET_SHORT; pc_in_t x = {.now_ms = g.s.now_ms, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .soc_pct = 50, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .rly_driven = true, .bq_any = true};
+        pc_t p = g.p; int t = 0; for (; t < 1000 && p.state == PC_CLOSED; t += 10) { x.now_ms += 10; pc_step(&p, &x); }
+        CHECK("relay driven while commanded off: an ALERT explains nothing, E_RLY as before", p.fault == E_RLY && t <= PC_RLY_SETTLE_MS + 20); } }
+    {   /* H2-4 (safety hunt 2): off press while charging, relay node stuck low: the contactor must not wait for it */
+        rig_t g; rig_init(&g); rig_boot(&g); press(&g); run(&g, 2000);
+        for (int k1101 = 0; k1101 < 2; k1101++) for (int stuck = 0; stuck < 2; stuck++) {
+            pc_in_t x = {.now_ms = g.s.now_ms, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 13200, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .soc_pct = 50, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .ac_sense = true, .k1101_fitted = k1101};
+            pc_t p = g.p; bool drv = false; for (int k = 0; k < 100; k++) { x.now_ms += 10; x.rly_driven = drv; x.current_ma = drv ? -15000 : 0; drv = pc_step(&p, &x).outs & OUT_CHG_RLY_EN; }
+            const bool chg = p.state == PC_CLOSED && p.chg_on; x.rly_driven = true; x.off_press = true; int t = 0; for (; t < 12000; t += 10) { x.now_ms += 10; const pc_out_t o = pc_step(&p, &x); x.off_press = false; if (!stuck) x.rly_driven = false; if (!(o.outs & OUT_GV14_EN)) break; }
+            const int hi = k1101 ? PC_INV_OFF_MS : stuck ? PC_RLY_RELEASE_MS + PC_RLY_SETTLE_MS : PC_RLY_RELEASE_MS;
+            if (!chg || t > hi || t < (k1101 ? PC_INV_OFF_MS : PC_RLY_RELEASE_MS)) printf("   H2-4 K1101 %d, relay node %s: GV14_EN low after %d ms (limit %d)\n", k1101, stuck ? "stuck low" : "released", t, hi);
+            CHECK("off press while charging: GV14_EN low in time, relay node stuck or not", chg && t <= hi && t >= (k1101 ? PC_INV_OFF_MS : PC_RLY_RELEASE_MS)); } }
     inverter_fuse();
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;

@@ -4,7 +4,7 @@
 #include "st_bringup.h"
 static int n, fails;
 #define T(cond, what) do { n++; if (!(cond)) { fails++; printf("FAIL %s (line %d)\n", what, __LINE__); } } while (0)
-static bu_in_t sim(void) { bu_in_t i = {.sample_ok = true, .alert = false, .cell_mv = {3200, 3200, 3200, 3200}, .stack_mv = 12800}; return i; }
+static bu_in_t sim(void) { bu_in_t i = {.sample_ok = true, .alert = false, .cell_mv = {3200, 3200, 3200, 3200}, .stack_mv = 12800, .load_mv = 12650, .bus_fresh = true}; return i; }
 int main(void) {
     bu_line_t l; bu_t b; bu_in_t in = sim();
     /* parse */
@@ -24,7 +24,7 @@ int main(void) {
     T(bu_parse("inv 20", &l) && l.n == 20 && bu_parse("inv 99999", &l) && l.n == 1000 && bu_parse("inv -5", &l) && l.n == 1 && !bu_parse("inv 2x", &l), "inv n");
     T(bu_parse("led on", &l) && l.out == BU_LED && bu_parse("led off", &l) && l.out == BU_NONE, "led");
     T(bu_parse("rd 9236", &l) && l.c == BU_C_RD && l.n == 0x9236 && bu_parse("rd 0x923C", &l) && l.n == 0x923C && !bu_parse("rd 10000", &l) && !bu_parse("rd zz", &l) && !bu_parse("rd", &l), "rd hex");
-    T(bu_parse("stop", &l) && l.c == BU_C_STOP && bu_parse("reg2 off", &l) && l.c == BU_C_REG2_OFF, "stop, reg2");
+    T(bu_parse("shut", &l) && l.c == BU_C_SHUT && !bu_parse("shut now", &l), "shut"); T(bu_parse("stop", &l) && l.c == BU_C_STOP && bu_parse("reg2 off", &l) && l.c == BU_C_REG2_OFF, "stop, reg2");
     /* rule 4 */
     T(bu_safe(&in) == BU_OK, "simulator ok");
     { bu_in_t x = in; x.cell_mv[2] = 3701; T(bu_safe(&x) == BU_REF_CELLS, "one cell over 3.7 V"); }
@@ -61,6 +61,23 @@ int main(void) {
     { bu_in_t x = in; x.stack_mv = 15000; T(bu_out_req(&b, BU_LED, &x, 60000) == BU_REF_CELLS && b.on == BU_NONE, "refused with cells"); }
     T(bu_cap_ms(BU_LED) == BU_CAP_LED_MS && bu_cap_ms(BU_RLY) == BU_CAP_RLY_MS && bu_cap_ms(BU_NONE) == 0, "caps");
     { bu_t w; bu_init(&w); bu_sim_mark(&w, RISE, false); T(bu_out_req(&w, BU_RLY, &in, 0xFFFFF000u) == BU_OK && bu_tick(&w, &in, 0x00000300u) == BU_RLY && bu_tick(&w, &in, 0xFFFFF000u + BU_CAP_RLY_MS) == BU_NONE, "ms wrap"); }
+    /* LOAD+ interlock for GV14, only there */
+    { bu_t g; bu_init(&g); bu_sim_mark(&g, RISE, false); bu_in_t x = in; const int e[][3] = {{12800, 11800, 1}, {12800, 11799, 0}, {12800, 13100, 1}, {12800, 13101, 0}, {10500, 10500, 1}, {10499, 10499, 0}, {0, 0, 0}};
+      for (int i = 0; i < 7; i++) { x.stack_mv = e[i][0]; x.load_mv = e[i][1]; T((bu_out_req(&g, BU_GV14, &x, 100) == BU_OK) == e[i][2], "LOAD+ limits"); bu_off(&g, 100); }
+      x = in; x.bus_fresh = false; T(bu_out_req(&g, BU_GV14, &x, 100) == BU_REF_BUS && g.on == BU_NONE, "old readings"); x.load_mv = 0; T(bu_out_req(&g, BU_RLY, &x, 100) == BU_OK, "the relay does not need LOAD+"); bu_off(&g, 100);
+      T(bu_awake(true, 0x0100) && !bu_awake(false, 0x0100) && !bu_awake(true, 0x0104) && !bu_awake(true, 0x8100) && !bu_awake(true, -32512) && !bu_awake(true, 0x0108) && !bu_awake(true, 0x0101), "bu_awake: SLEEP_EN, SLEEP, POR, CONFIG_UPDATE");
+      bu_bus_read(&x, true, 0x0100); T(x.bus_fresh, "awake"); bu_bus_read(&x, true, 0x8100); T(!x.bus_fresh, "SLEEP"); bu_bus_read(&x, true, 1); T(!x.bus_fresh, "CONFIG_UPDATE"); bu_bus_read(&x, true, 8); T(!x.bus_fresh, "POR"); bu_bus_read(&x, false, 0); T(!x.bus_fresh, "0x12 not read");
+      g.no_wd = true; for (int o = BU_NONE + 1; o < BU_OUT_N; o++) T(bu_out_req(&g, (bu_out_t)o, &in, 50000) == BU_REF_WD, "no backstop: every output refused"); }
+    /* the proof ends with a lost sample, an unreadable 0x12 or POR, and takes a running output with it */
+    for (int i = 0; i < 4; i++) { bu_t g; bu_init(&g); bu_sim_mark(&g, RISE, false); g.id_ok = g.ram_ok = g.full_ok = true; T(bu_out_req(&g, BU_RLY, &in, 100) == BU_OK, "on");
+      const bool c = bu_link(&g, i != 1, i != 2, i == 3 ? 8 : 0x0100); T(c == (i > 0) && g.sim_ok == !i && g.ram_ok == !i && bu_tick(&g, &in, 110) == (i ? BU_NONE : BU_RLY), "bu_link"); T(!bu_link(&g, false, false, 0) == (i > 0), "reported once"); }
+    { bu_t g; bu_init(&g); bu_sim_mark(&g, RISE, false); T(bu_cfg_held(&g, true, 1) && g.sim_ok, "CONFIG_UPDATE held"); T(!bu_cfg_held(&g, true, 9) && !g.sim_ok, "reset inside"); bu_sim_mark(&g, RISE, false); T(!bu_cfg_held(&g, true, 0) && !g.sim_ok, "dropped out"); bu_sim_mark(&g, RISE, false); T(!bu_cfg_held(&g, false, 1) && !g.sim_ok, "not read"); }
+    /* the check's own COV */
+    { const uint8_t z[3] = {0}, cov[3] = {8, 0, 0}, two[3] = {12, 0, 0}, b2[3] = {8, 4, 0}, c2[3] = {8, 0, 4}; bu_in_t x = in; x.alert = true;
+      T(bu_cov_own(true, true, cov, z, 0x4000, &x), "own COV: cleared"); T(!bu_cov_own(false, true, cov, z, 0x4000, &x) && !bu_cov_own(true, false, cov, z, 0x4000, &x), "stood before, or simulator not proven");
+      T(!bu_cov_own(true, true, two, z, 0x4000, &x) && !bu_cov_own(true, true, b2, z, 0x4000, &x) && !bu_cov_own(true, true, c2, z, 0x4000, &x) && !bu_cov_own(true, true, z, z, 0x4000, &x), "another bit, or no COV");
+      T(!bu_cov_own(true, true, cov, cov, 0x4000, &x) && !bu_cov_own(true, true, cov, z, 0xC000, &x) && !bu_cov_own(true, true, cov, z, 0x6000, &x), "still there, or an alarm bit nobody saw the cause of");
+      x.cell_mv[3] = 3701; T(!bu_cov_own(true, true, cov, z, 0x4000, &x), "cells not back"); }
     /* rule 5: in order */
     bu_in_t off = {.sample_ok = true, .alert = true, .cell_mv = {2825, 2825, 2825, 2825}, .stack_mv = 11300};   /* step 9 on the simulator at 11.3 V (pcb); ALERT not checked here */
     bu_init(&b); bu_sim_mark(&b, RISE, false);
@@ -91,5 +108,9 @@ int main(void) {
     T(bu_pass(bu_win(7, "device number"), 0x7695) && !bu_pass(bu_win(7, "device number"), 0x7694) && bu_win(7, "device number")->stop, "step 7");
     T(bu_pass(bu_win(16, "AC_SENSE ADC mV at 14.6 V"), 1020) && !bu_pass(bu_win(16, "AC_SENSE ADC mV at 14.6 V"), 1072) && bu_pass(bu_win(16, "AC_SENSE ADC mV at 7.3 V"), 510) && !bu_pass(bu_win(16, "AC_SENSE ADC mV at 7.3 V"), 1020) && !bu_pass(bu_win(16, "AC_SENSE ADC mV at 0 V"), 51), "step 16 three points (pcb)");
     T(!bu_win(12, "nothing") && !bu_pass(NULL, 0) && BU_WIN_N == 12, "unknown window");
+    { static const char *const H[CR_N] = {"abort", "loop", "cs0", "cs1", "core", "restart", "ota"}; char s[40]; bu_line_t l;   /* reset test (runtime-safety.md 11) */
+      for (int i = 0; i < CR_N; i++) { snprintf(s, sizeof s, "crash %s gv14", H[i]); T(bu_parse(s, &l) && l.c == BU_C_CRASH && l.n == i && l.out == BU_GV14, s); }
+      T(bu_parse("crash cs1 rly", &l) && l.out == BU_RLY && bu_parse("crash core pre", &l) && l.out == BU_PRE, "crash outputs");
+      T(!bu_parse("crash", &l) && !bu_parse("crash abort", &l) && !bu_parse("crash boom gv14", &l) && !bu_parse("crash abort led", &l) && !bu_parse("crash abort gv14 x", &l), "crash needs a known way and an output"); }
     printf("bringup: %d checks, %d failures\n", n, fails); return fails != 0;
 }

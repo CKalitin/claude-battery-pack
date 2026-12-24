@@ -13,7 +13,9 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
   "cells": [3.301, 3.299, 3.304, 3.300],
   "balancing": [false, false, true, false],
   "temps": {"cell": [24.1, 24.6, 23.9, 24.3, 24.0], "board": 31.2, "box_air": 22.7},   // box_air = board sensor + bench offset (cal ntc_off), null until measured; display only
-  "contactor": true, "charger_relay": false, "ac": false, "inverter": true,
+  "contactor": true,           // what the pack commands
+  "output_live": true,         // commanded closed, or evidence that the output is live although commanded open: E_WELD, E_X2 (either latch) or the weld warning. false isn't proof of a dead output: the bus stays charged for minutes after an open
+  "charger_relay": false, "ac": false, "inverter": true,
   "cell_low_mv": 2950,         // the page marks a cell group red below this (firmware value, not hard-coded in the page)
   "limit_a": 300,              // present discharge cap, A: min(EVE Table 13, MRBF 300 A interim)
   "group_res_uohm": [400, 420, 390, 410], "group_odd": null,   // per-group resistance from load steps ≥ 30 A (µΩ), null until 8 steps; group_odd = 1-based group that stands out (open cell in a pair?), warning only

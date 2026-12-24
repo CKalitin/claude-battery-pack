@@ -38,7 +38,7 @@ M += [("int c = t_dc >= 250 ? 300 : t_dc >= 200 ? 282 : t_dc >= 0 ? 218 : 100;",
       ("if (in->k1101_fitted) o.inv_off = true;", ""),
       ("if (p->hot_on && now - p->t_hot >= PC_TEMP_MS)", "if (0)"),
       ("if (p->uv_on && now - p->t_uv >= PC_UV_MS)", "if (0)"), ("else if (mn >= PC_UV_MV) p->uv_on = false;", ""),
-      ("p->burst_as2 > (ib * ib - ic * ic) * PC_BURST_S ||", "0 ||"), ("|| (p->over_on && now - p->t_over >= PC_OVER_MS))", ")"),
+      ("(i > ic && p->burst_as2 > (ib * ib - ic * ic) * PC_BURST_S) ||", "0 ||"), ("|| (p->over_on && now - p->t_over >= PC_OVER_MS))", ")"),
       ("ic = ib < PC_CONT_A ? ib : PC_CONT_A", "ic = 0"),
       ("if (p->weld_on && now - p->t_weld >= PC_WELD_MS", "if (0"),
       ("bool low = in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000;", "bool low = 1;"),
@@ -100,6 +100,12 @@ M += [("pc_out_t o = step(p, in);", "pc_out_t o = step(p, in); if (p->state == P
 M += [("o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }", "o.outs = OUT_GV14_EN | OUT_Q901; p->t_pump = now; break; }"),   # CLOSING without its burst at entry
       ("if (now - p->t_pump >= PC_PUMP_REARM_MS) {", "if (now - p->t_pump >= 2 * PC_PUMP_REARM_MS) {"),
       ("if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901;", "if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true;")]
+M += [("lost && !(in->bq_any && now - p->t_lost < PC_RLY_ALERT_MS)", "lost"),   # L1: an unread ALERT, bounded in time
+      ("lost && !(in->bq_any && now - p->t_lost < PC_RLY_ALERT_MS)", "lost && !in->bq_any"), ("lost && !(in->bq_any && now - p->t_lost", "lost && !(now - p->t_lost"),
+      ("if (!lost || !settled) p->t_lost = now;", "if (!lost || !settled || !in->bq_any) p->t_lost = now;"), ("(!p->chg_on && in->rly_driven));", "(!p->chg_on && in->rly_driven && !in->bq_any));")]
+M += [(" || dt >= PC_RLY_RELEASE_MS + PC_RLY_SETTLE_MS)) && low)", ")) && low)"), ("(dt >= PC_RLY_RELEASE_MS && !in->rly_driven) || dt >=", "dt >="), ("|| dt >= PC_RLY_RELEASE_MS + PC_RLY_SETTLE_MS)) && low)", "|| dt >= PC_RLY_RELEASE_MS + 2 * PC_RLY_SETTLE_MS)) && low)")]   # H2-4
+M += [("p->why = \"closed\"; p->uv_on", "p->why = \"closed\"; p->burst_as2 = 0; p->uv_on"), ("p->why = \"boot\"; p->burst_as2 = PC_BURST_FULL_AS2;", "p->why = \"boot\";"), ("p->t_prev = tp; p->burst_as2 = used;", "p->t_prev = tp;"), ("p->t_prev = tp; p->burst_as2 = used;", "p->t_prev = tp; p->burst_as2 = 0;"),   # C1 burst budget (heat study, 2026-12-24)
+      ("if ((i > ic && p->burst_as2 >", "if ((p->burst_as2 >"), ("if (p->t_prev) burst_step(", "if (p->t_prev && p->state == PC_CLOSED) burst_step("), ("if (in->shunt_ok) p->burst_as2 +=", "p->burst_as2 +="), ("(ms < 1000 ? ms : 1000)", "ms"), ("if (p->t_prev) burst_step(", "burst_step("), ("if (p->burst_as2 < 0) p->burst_as2 = 0;", "")]
 surv = []
 d0 = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d0 + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
 assert subprocess.run("make -s test_core >/dev/null 2>&1 && ./test_core >/dev/null 2>&1", shell=True, cwd=d0 + "/fw/sim").returncode == 0, "baseline must pass"; shutil.rmtree(d0)

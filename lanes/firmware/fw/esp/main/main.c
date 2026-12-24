@@ -139,7 +139,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
         }
     }
     {   const bool web = __atomic_exchange_n(&s_web_any, false, __ATOMIC_RELAXED);   /* set by the httpd task (bms_live) */
-        const pc_idle_in_t ii = {.now_ms = x.now_ms, .closed = s_core.state == PC_CLOSED, .hold = s_core.weld_on || (s_core.state == PC_FAULT && (s_core.fault == E_WELD || s_core.fault == E_X2)) || s_job,   /* review 3 M1: other faults may sleep (a forgotten pack must not run down to the BQ cutoff) */
+        const pc_idle_in_t ii = {.now_ms = x.now_ms, .closed = s_core.state == PC_CLOSED, .hold = pc_weld_wait(&s_core, &x) || s_core.weld_on || (s_core.state == PC_FAULT && (s_core.fault == E_WELD || s_core.fault == E_X2)) || s_job,   /* review 3 M1: other faults may sleep (a forgotten pack must not run down to the BQ cutoff) */
                                    .ac = x.ac_sense, .activity = s_btn_any, .web = web, .shunt_ok = sh, .current_ma = x.current_ma};
         const pc_idle_out_t io = pc_idle_step(&s_idle, &ii); if (io.ask) s_idle_fire = true; if (!io.off) s_idle_fire = false; s_idle_o = io; s_btn_any = false; }   /* ask: once when due, again every 60 s; a stale request is dropped once used again (review 1 M2, M3) */
     pc_last_tick(&s_last, x.now_ms, s_core.state == PC_CLOSED);
@@ -215,7 +215,13 @@ static ctl_in_t ctl_in(st_btn_ev_t e, bool down, bool held, bool idle_off, bool 
     return i;
 }
 
-size_t bms_status(char *o, size_t n) { xSemaphoreTake(s_mx, portMAX_DELAY); size_t k = st_status_json(&s_pub, &s_info, o, n); xSemaphoreGive(s_mx); return k; }
+size_t bms_status(char *o, size_t n) {
+    xSemaphoreTake(s_mx, portMAX_DELAY); st_web_core_t c = {0};
+#if CONFIG_BMS_CORE_BENCH
+    c = (st_web_core_t){.on = true, .faulted = s_core_pub.state == PC_FAULT, .fault = s_core_pub.fault};   /* a pack whose core stands in FAULT must not read "pass" */
+#endif
+    const size_t k = st_status_core_json(&s_pub, &s_info, &c, o, n); xSemaphoreGive(s_mx); return k;
+}
 size_t bms_log(char *o, size_t n) { static log_entry_t e[LOG_N]; xSemaphoreTake(s_mx, portMAX_DELAY); int c = s_lg.ready ? st_log_list(&s_lg, e) : 0; size_t k = st_log_json(e, c, o, n); xSemaphoreGive(s_mx); return k; }
 /* /api/ota (spec/ota.md). begin: guard, then mark busy (blocks close and self-test). commit: the same guard again, just before the
    boot partition is switched and the chip restarts (review B1). end: clear busy after a failed or aborted upload. */
@@ -250,6 +256,7 @@ static void boot_test(const st_hal_t *h, st_report_t *r) {   /* everything off f
 void bringup_main(void);
 #endif
 static uint8_t s_fr[LED_N * 3]; static bool s_fr_due;                                 /* front display: the frame to send next (main task only) */
+static bool shut_edge(st_hal_t *h, bool want, bool bq_ok) { static st_shut_t s; return st_shut_edge(&s, want, bq_ok, !(h->inputs(h->ctx) & IN_SNS_GV14), hal_button(), now_ms()); }   /* RST_SHUT: every edge goes through here */
 void app_main(void) {
 #if CONFIG_BMS_BRINGUP
     bringup_main();                                                            /* bring-up console build: never returns, no Wi-Fi, no core (fw/spec/bringup-fw.md) */
@@ -257,12 +264,12 @@ void app_main(void) {
     vTaskPrioritySet(NULL, 6);                                                 /* R3: above the web server (5), whose work would otherwise hold up the 10 ms tick. Every pass of the loop below blocks at least once (vTaskDelay), so the lower tasks still run */
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); s_mine.cal_rejected = !cal_nvs_load(&s_cal); s_mine.cal_mask = s_cal.set_mask;
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
-    hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic → reset → every output pulled low) */
+    hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic: safe_off.c drops every output first, then the reset) */
     boot_test(&h, &r); hal_wdt_feed();
 #if CONFIG_BMS_CORE_BENCH
     pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); hist_esp_init(); pc_soc_init(&s_soc); pc_last_load(&s_last, &s_lg); ledger_nvs_load(&s_led); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA;                          /* P3 charged LOAD+: not a weld (core guard 6) */
 #endif
-    if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
+    if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); if (shut_edge(&h, true, true)) h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
     s_ctl.h = &h; s_ctl.r = &r;
 #if CONFIG_BMS_CORE_BENCH
     s_ctl.core = &s_core; s_ctl.wc = &s_wc;
@@ -285,7 +292,7 @@ void app_main(void) {
 #if CONFIG_BMS_CORE_BENCH
             if (e != BTN_NONE) { s_btn_any = true; s_idle_fire = false; }      /* any press restarts the idle timer and cancels a not-yet-armed auto-off (review 3) */
             bool idle_off = false;
-            if (s_idle_fire && !off.pending && !s_ota_pending && !s_ota_busy) { s_idle_fire = false; { idle_off = true; st_off_arm(&off, now_ms()); printf("auto-off: idle time reached, switching the pack off (FW-2 B order)\n"); } }
+            if (s_idle_fire && !down && !off.pending && !s_ota_pending && !s_ota_busy) { s_idle_fire = false; { idle_off = true; st_off_arm(&off, now_ms()); printf("auto-off: idle time reached, switching the pack off (FW-2 B order)\n"); } }
             const ctl_in_t ci = ctl_in(e, down, btn.stable, idle_off, off.pending);
             const ctl_out_t co = ctl_tick(&s_ctl, &ci, &CTL_IO);               /* the button and the website into one core tick (core/pc_ctl.c, host-tested) */
             if (co.closing) note("close", co.src);
@@ -332,9 +339,9 @@ void app_main(void) {
         }
 #if CONFIG_BMS_CORE_BENCH
         if (s_core_t_cmd > t0) t0 = s_core_t_cmd;                               /* the core's last output change restarts the settle and weld grace */
-        const st_cmd_t k = {.gv14 = s_core_outs & OUT_GV14_EN, .pre = s_core_outs & OUT_Q901, .chg_rly = s_core_outs & OUT_CHG_RLY_EN, .bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)};
+        const st_cmd_t k = {.gv14 = s_core_outs & OUT_GV14_EN, .pre = s_core_outs & OUT_Q901, .chg_rly = s_core_outs & OUT_CHG_RLY_EN, .bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = st_ms_since(esp_timer_get_time(), t0)};
 #else
-        const st_cmd_t k = {.bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)};
+        const st_cmd_t k = {.bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = st_ms_since(esp_timer_get_time(), t0)};
 #endif
         const st_code_t mon = st_monitor(&h, &r, k);
         for (st_code_t c; (c = pc_last_st(&s_last, &r, mon)) != E_NONE;) {      /* each code once until a clear: the latch, then the monitor's own. log_fault marks it, so at most two rounds */
@@ -353,7 +360,7 @@ void app_main(void) {
 #else
         const bool x2 = st_needs_bq_shutdown(r.fault);
 #endif
-        if (x2 && h.bq_shutdown) h.bq_shutdown(h.ctx);   /* logged first (spec 5); RETRIED every loop while E_X2 stands (spec review MAJOR 5: bench I6 may show one try isn't enough) */
+        if (shut_edge(&h, x2, al_ok)) h.bq_shutdown(h.ctx);   /* logged first (spec 5); tried again while the coil is on (spec review MAJOR 5), but never with the coil off: st_shut_edge */
 #if CONFIG_BMS_CORE_BENCH
         if (core_active()) t_retry = esp_timer_get_time();                     /* the self-test precharge retry never runs while the core is using the contactor */
 #endif
@@ -413,8 +420,8 @@ void app_main(void) {
             hal_wdt_feed(); last_write();                                       /* the usual way to switch off: without this, the next start would name the old fault again. Fed: one NVS erase takes up to 500 ms */
             hist_esp_off();
 #endif
-            if (h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* FW-2 B: hold 10 s = pack off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */
-        s_mine.uptime_s = (uint32_t)(esp_timer_get_time() / 1000000); s_mine.shown_active = show_until && (int32_t)(show_until - now_ms()) > 0;
+            if (shut_edge(&h, true, al_ok)) h.bq_shutdown(h.ctx); else printf("off: no SHUTDOWN edge (button reads pressed, or the BQ is silent since the last one)\n"); }   /* FW-2 B: hold 10 s = pack off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */
+        s_mine.uptime_s = (uint32_t)(esp_timer_get_time() / 1000000); if ((int32_t)(show_until - now_ms()) <= 0) show_until = 0; s_mine.shown_active = show_until;   /* back to 0 once over: the difference turns positive again 24.86 days later */
         {   /* front display (plan phase 7, core/pc_led): wakes 30 s on a press, a state change or a new fault; capped at 1 A by led_limit */
             static bool rail = true; static uint32_t woke; static int prev_fault = -1, prev_state = -1, soc10 = -1;
             int fc = r.latched ? (int)r.fault : 0, stn = 0;

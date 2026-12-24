@@ -79,6 +79,10 @@ static void precharge(const st_hal_t *h, st_report_t *r) {
 void st_boot(const st_hal_t *h, st_report_t *r) {
     memset(r, 0, sizeof *r); r->ntc_spread_dc = -1;
     h->set(h->ctx, 0xFF, false);                                            /* everything off first */
+    if (h->cfg_mode && h->cfg_mode(h->ctx)) {                               /* left in CONFIG_UPDATE (the ESP restarted in the middle of a pulse, or an exit failed): leave it, then wait for fresh values */
+        if (!h->gpo_restore(h->ctx)) { latch(r, E_GPO); return; }
+        h->delay_ms(h->ctx, FRESH_MS);
+    }
     st_sample_t s; bool got = h->sample(h->ctx, &s);
     if (!put(r, ST_B0, got && s.rail_3v3_ok && s.reset_brownouts < 3, got ? s.reset_brownouts : -1, E_BOOT)) return;
     /* B1a: wrong-OTP trap, before any pulse */
@@ -152,7 +156,7 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
        energised coil is reported E_GV14 and becomes E_X2 as soon as current flows (boot G0b catches it at power-up) */
     bool closed_evidence = (sh && (ma > IDLE_MA || ma < -IDLE_MA)) || (got && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= s.pack_mv - 1000);
     if (x2_low && !k.gv14 && settled) c = closed_evidence ? E_X2 : E_GV14;  /* R1: off but the coil node is low */
-    else if (k.bq_alert) c = E_BQ; else if (k.spi_bad || !got) c = E_SPI;
+    else if (k.bq_alert) c = E_BQ; else if (k.spi_bad || !got || (h->cfg_mode && h->cfg_mode(h->ctx))) c = E_SPI;   /* CONFIG_UPDATE: answers, but measures nothing */
     else if (sh && oc) c = E_OC;
     else if (settled && k.gv14 && !x2_low) c = E_GV14;                      /* R1: commanded on, coil node still high */
     else if (settled && !!(in & IN_GV14_EN_RB) != k.gv14) c = E_GV14;       /* R1: pin readback disagrees with the command */
