@@ -1,6 +1,6 @@
 ## 9. Metalwork and sub-assemblies
 
-At the end of this section the shell stands on two wooden blocks with both plates parked and every earth joint tested, the power bay is a finished module, and both decks carry their converters, deck 2 with the control board. No cell is connected to anything, so nothing here is live except where a step says so. Before you start: the SendCutSend parcel counted (section 4), the earth leads, C10, C12 and C15 made (section 6), and the charger set and the inverter checked (section 8). Step 9.22 also needs the finished control board (section 7) and can wait for it. It takes about 10.5 hours of work (an estimate) plus one 24 h wait, and you can stop after any step except 9.10, 9.14 and 9.16.
+At the end of this section the shell stands on two wooden blocks with both plates parked and every earth joint tested, the power bay is a finished module, and both decks carry their converters, deck 2 with the control board. No cell is connected to anything, so nothing here is live except where a step says so. Before you start: the SendCutSend parcel counted (section 4), the earth leads, C10, C12 and C15 made (section 6), and the charger set and the inverter checked (section 8). Steps 9.22 and 9.24 also need the control board, finished and tested (section 7), and can wait for it. It takes about 10.5 hours of work (an estimate) plus one 24 h wait, and you can stop after any step except 9.10, 9.14 and 9.16.
 
 **Order that saves a day:** do 9.14 to 9.19 first if the contactor and the SB175 parts are there. The bay's 24 h wait then runs while you do the rest. The cell module's dry fit in section 10 needs the finished bay. <!-- src: README v17 step 0c (dry fit), step 5 -->
 
@@ -56,10 +56,39 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 7. Blow or brush out the chips, then wipe the hole with isopropyl.
 
 **Check:** the M3 screw runs in by hand through the full thickness, and stands square to the bar.
-**If it's wrong:** stiff: run the tap through once more. Thread torn: that bar can't hold its sense screw, and there is no spare series bar in the order. A new one from SendCutSend means a new order and its delivery time, so practise first on copper scrap if you have any.
+**If it's wrong:** stiff: run the tap through once more. Thread torn: that bar can't hold its sense screw, and there is no spare series bar in the order. A new one from SendCutSend means a new order and its delivery time. Step 9.2a tries the finished threads.
+**One-shot parts:** the three bars; each hole can be tapped once.
 **Stop if:** the tap squeaks or springs back. Back it out and clean it. A tap broken in copper usually costs the bar. There is one spare tap.
 
 **Before you go on:** sweep and wipe the bench. A copper chip that reaches the cells is a short. <!-- src: README 00 -->
+
+### 9.2a Try the threads in the copper
+*README 00, 12 · 20 min · live: nothing*
+
+**Why:** copper is soft and only 3.2 mm thick here. The M4 thread in the − rail gets 1.2 N·m, by our estimate about half of what it holds. <!-- src: docs/torque.md row "− rail ear" --> Nobody has tested it. If it fails now you lose a rail; if it fails in section 11, the joint sits in a live pack.
+
+**What to try it on:** the orders hold no spare copper. So you learn the feel on a spare brass standoff, then load each real thread once, on the bench, to its working torque. A piece of 3.2 mm copper with a 3.3 mm hole tapped M4 would be the better first trial, because you could turn that one until it fails. It is in no order ⚠️.
+
+**Have ready**
+- − rail and the three series bars (tapped, from 9.2)
+- one spare M3 brass standoff from the LED bag: 5 ordered, 4 needed
+- borrowed, back into their bags afterwards: one M3 × 5 screw, one M3 washer, one M4 × 6 screw, one M4 washer, one M4 conical spring washer
+
+**Tools:** small torque driver, 2 mm and 2.5 mm hex bits, 2 mm key, vise with soft jaws, magnifier
+
+1. **Learn the feel.** Clamp the spare standoff in the vise. Run the M3 × 5 screw two turns into its threaded end and put a washer or nut stack under the head, so that only those two turns carry. Tighten with the plain key until the thread fails. Brass is harder than copper, so this shows how failing feels, not at what torque copper fails.
+2. A good thread gets stiffer evenly, up to a clear stop. A failing one goes soft: the key turns on and the resistance stays the same or drops. In copper, bright hairs then hang on the screw.
+3. Throw that standoff and that screw away.
+4. **M3 taps.** Take a new M3 × 5 screw and the M3 washer, which stands in for the flex ring. Set the driver to 0.55 N·m, tighten slowly, stop at the first click: **0.55 N·m**. <!-- src: docs/torque.md flex-tap --> Do all three bars, once each.
+5. **M4 thread.** It is in the narrow ear of the − rail, 46.5 mm from the rear edge and 6.5 mm from the side A edge. <!-- src: bus_mod_neg DXF --> Put the M4 × 6 screw through the spring washer and then the flat washer, which stands in for the ring. **Right way round:** the hollow side of the spring washer faces the flat washer.
+6. Start the screw by hand. Tighten in three stages, slowly: 0.6, then 0.9, then **1.2 N·m**, stopping at each first click. The first two stages are only there to feel the thread. Go to 1.2 once and not again: each tightening wears soft copper a little.
+7. Undo every screw with a plain key and look at the threads through the magnifier.
+
+**Check:** each driver clicks while the screw is still getting stiffer. Afterwards the screw runs in again by hand, and no copper hair hangs on it.
+**If it's wrong:** stiff from the first turn: a chip or a crossed thread, not a weak one. Back out, clean, start again by hand.
+**Stop if:** the screw keeps turning and the driver doesn't click. Don't add a turn to see whether it catches. Mark the part and ask: that thread is gone.
+**One-shot parts:** the − rail and the bars. No spare is ordered of either. A new one costs a SendCutSend order and its delivery time.
+**What this shows:** that the thread takes its working torque once. It doesn't measure the margin.
 
 ### 9.3 Chase the 14 body threads
 *README 00 · 25 min · live: nothing*
@@ -80,6 +109,7 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 **Check:** an M4 screw runs through all 14 with two fingers. Count aloud: 8 and 6.
 **If it's wrong:** the tap needs force from the first turn: it is cross-threaded. Take it out, turn it backward until you feel it drop into the thread, then start again.
 **Stop if:** a thread turns without ever gripping. The tab is only 1.6 mm thick, about 2.3 turns of thread, <!-- src: docs/torque.md audit 2026-12-03 --> so a stripped one can't be cut again. Mark it and ask before you use that tab.
+**One-shot parts:** the tabs. No spare body half is ordered.
 
 ### 9.4 Clean the copper
 *README 00, 5 · 40 min · live: nothing*
@@ -158,18 +188,20 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 ### 9.7 LED standoffs on the front end plate
 *README 3 · 10 min · live: nothing*
 
+**Why:** the LED board hangs on these four. With the plate flat on the bench you can run them in straight.
+
 **Have ready**
 - [S7] ×4 Standoff M3, 10 mm, brass, male-female (DigiKey)
 - end plate marked FRONT (from 9.6)
 
-**Tools:** 5.5 mm spanner (measure the hex: ⚠️ size not read), isopropyl
+**Tools:** 5.5 mm spanner, isopropyl
 
 1. Find the four tapped M3 holes, 32.3 mm from each side edge, 25.3 mm and 87.5 mm below the top edge. <!-- src: STL module_endplates, geometry 2026-12-24 -->
 2. Run each standoff in by hand, from the OUT face. The 6 mm thread stays inside the plate, which is 7.95 mm thick. <!-- src: hardware-bom S7 (6 mm male); plate 7.95 geometry -->
 3. Snug each with the spanner: a light pull with two fingers. No maker's figure is known for this joint ⚠️.
 
 **Check:** a ruler laid across all four ends touches all four. Nothing comes through on the inner face.
-**If it's wrong:** it comes through: the thread is longer than 6 mm. Put a washer under the shoulder, and note it, because the LED board then sits farther out.
+**If it's wrong:** it comes through: the thread is longer than 6 mm. Put a washer under the shoulder, and note it, because the LED board then sits farther out. One spare standoff was used up in 9.2a, so there is no other.
 
 The rear plate has the same four holes. They stay empty.
 
@@ -222,7 +254,7 @@ From the plate up, the stack is: plate, F1, F2, spring washer, nut. <!-- src: RE
 2. Mark two bumper centres on the inside of the wall, 129.8 mm below the bend where the wall turns inward at the top: one 23.6 mm from the front edge, one 13.9 mm from the rear edge. <!-- src: README 0 (x ±151.9, z 188); STL, 2026-12-24 -->
 3. Wipe both spots with isopropyl, let them dry, press a pad on each for 10 seconds. **Right way round:** sticky side to the wall, the narrower face into the pack. <!-- src: README 0 -->
 4. Find the earth nut near the rear: 41.8 mm from the rear edge, 13.8 mm below that same bend. The lid nut beside it is about 3.5 mm higher and only about 31 mm from the edge. **Don't mix them up.** <!-- src: STL body_half_B wall nuts, 2026-12-24 -->
-5. Put a spring washer on an M3 × 4 screw, raised middle toward the screw head, hollow side toward the ring. Then put the jumper's ring on.
+5. Put a spring washer on an M3 × 4 screw, then the jumper's ring. **Right way round:** raised middle toward the screw head, hollow side toward the ring.
 6. Start the screw by hand. Turn the sleeve so it points down and toward the rear, at 45° or a little steeper. <!-- src: README 0 -->
 7. Hold the sleeve there and tighten: **0.4 N·m**, driver straight in line with the screw. Paint a stripe. <!-- src: docs/torque.md wall bonds -->
 8. Do half A: the same two bumpers, and the earth nut near its rear, 45.8 mm from the rear edge. Its sleeve also points down and toward the rear. <!-- src: STL body_half_A, 2026-12-24 -->
@@ -233,9 +265,12 @@ From the plate up, the stack is: plate, F1, F2, spring washer, nut. <!-- src: RE
 **If it's wrong:** ring at the wrong angle: undo with a plain 2 mm key, turn it, tighten again with the driver.
 **Stop if:** the screw turns on and on without the driver clicking. The nut is spinning in the wall: it lets go at 0.9 N·m, <!-- src: docs/torque.md (PEM torque-out 0.9) --> which a plain key passes easily. Put this half aside and ask.
 **Screw length:** a screw longer than 4.24 mm pokes into the lid's skirt. <!-- src: stack check, fasteners17 --> Use only the bag marked M3 × 4.
+**One-shot parts:** a bumper you peel off doesn't stick again. The pack holds 50 and you need 4. A spring washer pressed flat goes in the bin: 100 for 5 places.
 
 ### 9.10 Hang the front plate on half B and join them
 *README 0, stand · 25 min · live: nothing*
+
+**Second person:** holds the plate upright until its parking screw is in.
 
 **Why:** the front jumper ties a loose plate to a loose half. Held by one screw first, the plate can't pull on the ring while you tighten the wall end.
 
@@ -254,7 +289,7 @@ From the plate up, the stack is: plate, F1, F2, spring washer, nut. <!-- src: RE
 3. Find the plate's hole 17.2 mm from its side B edge and 69.25 mm above its bottom edge. Push the M4 × 40 screw through it from outside, then put the M4 washer and the spacer on it. <!-- src: README stand; plate_front DXF -->
 4. Turn the screw into the lowest tab of half B, **1.0 N·m**. The plate now stands 32.55 mm out. <!-- src: README stand; docs/torque.md plate screws -->
 5. Bring the free ring of the front jumper to the earth nut near the front of the wall: 43.5 mm from the front edge, 13.8 mm below the bend. <!-- src: STL body_half_B -->
-6. Screw, spring washer and ring as in 9.9, the sleeve pointing down and toward the front at 45° or a little steeper. At 40° it stands almost in the way of the end plate. <!-- src: README 0 -->
+6. Screw, spring washer and ring as in 9.9. **Right way round:** hollow side of the washer toward the ring, the sleeve pointing down and toward the front at 45° or a little steeper. At 40° it stands almost in the way of the end plate. <!-- src: README 0 -->
 7. **0.4 N·m**, then a stripe.
 
 From the screw head in, the parking stack is: head, plate, washer, spacer, tab. Don't leave out the washer. The spacer alone rests on the hole's rim by only 0.2 mm. <!-- src: README stand -->
@@ -265,6 +300,8 @@ From the screw head in, the parking stack is: head, plate, washer, spacer, tab. 
 
 ### 9.11 Join the shell on the stand and park the plates
 *README 0b, stand · 25 min · live: nothing*
+
+**Why:** the plates stand off so the module can come in from above, and the parked plates hold the two halves together until then.
 
 **Have ready**
 - [X5] ×1 Rear plate, black, hole grid, two M3 clinch nuts
@@ -307,11 +344,11 @@ From the screw head in, the parking stack is: head, plate, washer, spacer, tab. 
 **Tools:** small torque driver, 2 mm hex bit
 
 1. Hold the driver with its bit inside the shell and check that it has room to stand level with the nuts. They sit 46 mm in from each side edge and 67.3 mm below the plate's top edge. <!-- src: plate_rear DXF -->
-2. Side A nut: put a spring washer on the M3 × 5 screw, hollow side toward the ring. Then the ring from half A. Then the H2b ring. The H2b ring ends up against the plate. <!-- src: README 0b (H2b first) -->
+2. Side A nut: put a spring washer on the M3 × 5 screw. **Right way round:** hollow side toward the rings, raised middle toward the screw head. Then the ring from half A. Then the H2b ring. The H2b ring ends up against the plate. <!-- src: README 0b (H2b first) -->
 3. Start the screw by hand. H2b's sleeve points straight at the side A wall, level. If it points to the middle, it sits in the fan's way. <!-- src: README 0b -->
 4. The half A sleeve points straight down.
 5. Hold both and tighten: **0.4 N·m**, then a stripe. <!-- src: docs/torque.md -->
-6. Side B nut: the M3 × 4 screw, a spring washer, the ring from half B, sleeve straight down. **0.4 N·m**, then a stripe.
+6. Side B nut: the M3 × 4 screw, a spring washer the same way round, the ring from half B, sleeve straight down. **0.4 N·m**, then a stripe.
 7. Coil the loose end of H2b and tape it to the plate. It is plugged in when the control board goes in.
 
 | Place | From the plate inward |
@@ -361,6 +398,8 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 - [J5] ×1 Hex bolt M10 x 25, 16 mm head (McMaster)
 - 5-minute epoxy (local store)
 
+**Right way round for all three bars:** compare hole by hole with the plate below. A bar turned over or end for end leaves a hole covered.
+
 **Tools:** toothpick, card for mixing, masking tape, isopropyl, two blocks about 40 mm high, caliper
 
 1. Measure the M10 bolt's head: 16 mm across the flats. A 17 mm head won't go into its 16.5 mm pocket. <!-- src: README "Buy ISO 4017"; bay17 pocket 16.5 -->
@@ -384,6 +423,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 
 **Check:** each bolt stands square to the copper, and its head is flush with or below the plate.
 **If it's wrong:** glue on the thread: wipe it at once with isopropyl. Head glued while standing off the copper: warm it with hot air, push it out, clean, repeat. There is one spare M8, M6 and M10 bolt.
+**One-shot parts:** the epoxy, once mixed. One pack is planned; any hardware store has more.
 **Don't stop between mixing and wiping.** After that you can leave it.
 
 ### 9.15 Bay: double fuse block and shunt
@@ -437,12 +477,14 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 7. Lay the bay upside down on the towel, resting on the contactor. Tighten in turns: **8 N·m** (71 in-lb) on each. The maker's limit is 10. <!-- src: docs/torque.md GV14 -->
 8. Paint a stripe across each nut and stud.
 
+**Second person:** useful in lines 4 to 7, to hold the contactor against the copper.
+
 From the contactor down: terminal face, copper, disc spring, nut. <!-- src: README 5; bay17 -->
 
 ![Section through one contactor stud: copper, disc spring in the plate's hole, nut](fig/09-contactor-stack.png)
 
 **Check:** about 2.5 mm of thread shows past each nut ⚠️ (from a scaled drawing). A strip of paper can't be pushed between terminal and copper.
-**If it's wrong:** thread doesn't reach the nut's end: the disc sits on the plate's edge or is upside down. Undo and look.
+**If it's wrong:** thread doesn't reach the nut's end: the disc sits on the plate's edge or is upside down. Undo and look. Fitted upside down, its raised middle lies on the copper. There are 8 spare disc springs.
 **Stop if:** the straightedge rocks. Don't pull it flat with the nuts; the contactor goes back.
 
 ### 9.17 Bay: SB175 contacts and housing
@@ -458,11 +500,11 @@ From the contactor down: terminal face, copper, disc spring, nut. <!-- src: READ
 - [J16] ×2 Nylon lock nut 1/4-20 (Bolt Depot)
 - anti-seize
 
-**Tools:** torque wrench, deep 7/16 in socket, at least 18 mm of room inside, multimeter, paint marker
+**Tools:** torque wrench, deep 7/16 in socket (McMaster 5543A76, 36 mm deep inside; a shallow one bottoms on the stud), multimeter, paint marker
 
 1. Put a contact through the D-shaped hole of each rail, stud down, 104.6 mm and 131.4 mm from the plate's rear edge. <!-- src: g10_bay DXF --> **Right way round:** both flats toward side B. The hole lets it in only one way. <!-- src: README 5 -->
 2. A thin smear of anti-seize on both threads. Stainless nuts seize without it. Keep it off the copper.
-3. From below, on each: flat washer, disc spring with its hollow side toward the washer, lock nut.
+3. From below, on each: flat washer, disc spring, lock nut. **Right way round:** the spring's hollow side faces the washer, its raised middle the nut.
 4. **7.9 N·m** (70 in-lb) on each. <!-- src: docs/torque.md SB175 studs; Anderson 70 in-lb --> The D-hole holds the contact. Never grip its nose with pliers: that's the plug's contact face.
 5. Paint a stripe on both.
 6. Slide the housing down over both contacts until each nose snaps over its spring. If it only fits turned by 180°, turn the housing. Never turn the contacts. <!-- src: README 5 -->
@@ -475,21 +517,20 @@ From the contact down: contact, copper, plate, flat washer, disc spring, lock nu
 **Check:** the − contact and the + contact don't beep to each other. − is the rear one.
 **If it's wrong:** + and − beep to each other: something bridges the rails. Look for a chip or a tool before anything else.
 **Stop if:** a contact turns in its hole while you tighten. The D no longer holds it.
+**One-shot parts:** a lock nut's nylon ring grips best the first time. If one comes off, use a new one: 4 ordered for 2 places.
 
-### 9.18 Bay: plug lead on the contactor's coil
-*README 5 · 25 min, already counted in section 6 · live: nothing*
+### 9.18 Bay: park the contactor's own leads
+*README 5 · 5 min · live: nothing*
 
-**Have ready**
-- [V04] ×1 Cable C04 contactor coil (cable vendor)
-- the bay, and the two solder sleeves listed in step 6.25
+**Why:** the plug lead C04 is joined on only after the control board's tests. The bay doesn't wait for that: its shake test and its 24 h start now.
 
-**Tools:** those of step 6.25
+**Tools:** tape, the bay (from 9.17)
 
-1. Do step 6.25 now, with the contactor on the bay. It must come after the control board's tests with C04 on a resistor. If those aren't finished, go on with 9.19 and come back here before the bay goes into the pack; then repeat only the hand shake of 9.19.
-2. Tape the finished lead and its plug on top of the contactor.
+1. Leave the contactor's two thin leads at full length. Don't cut them.
+2. Tape over each bare end separately.
+3. Coil both loosely and tape the coil to the contactor's body, clear of the nuts and the copper.
 
-**Check:** red joins red, black joins black, and the plug's two positions show the coil, not a short.
-**If it's wrong:** step 6.25 says how to redo a joint.
+**Check:** no bare wire shows, and the coil doesn't move when you shake the bay.
 
 ### 9.19 Bay: shake and drop test, start of the 24 h wait
 *README 5 · 10 min · live: nothing*
@@ -544,12 +585,15 @@ From the contact down: contact, copper, plate, flat washer, disc spring, lock nu
 
 **Check:** meter from V+ to V− lead ends: no short. Tug the C13 plug: it stays. Count 5 short and 4 long posts, 4 washers.
 **If it's wrong:** a side screw goes stiff before its head seats: stop, take it out and put a 0.5 mm washer under the head. <!-- src: README 2 --> A post's thread turns without gripping: use the spare; there is one of each length.
+**One-shot parts:** the domes don't stick twice (144 in the pack, 2 needed). Nylon screws snap if you go past the quarter turn: 11 ordered, 9 used here, so 2 spare.
 **Stop if:** a side screw touches something inside the charger or the case rattles afterwards. Don't connect that charger.
 
 Lowering deck 1 onto the cells belongs to section 11.
 
 ### 9.21 Deck 2: inverter and board posts
 *README 9 · 60 min · live: nothing, but the inverter's capacitor may hold charge from section 8*
+
+**Why:** the holes come small and untapped, so that you can check them against the real inverter before you cut a thread.
 
 **Have ready**
 - [X10] ×1 Deck 2, G10, 3.2 mm
@@ -567,7 +611,7 @@ Lowering deck 1 onto the cells belongs to section 11.
 3. Take the inverter off. Tap the four holes M3 by hand, straight through. G10 dust itches and hurts the lungs: glasses on, wipe it up damp, don't blow. There is no oil in this one.
 4. Try a D7 screw (nylon M3 × 8) in both ends of each 45 mm post: at least 13 turns by hand without touching the bottom. <!-- src: README 9 -->
 5. Fit the four posts on top, screws from below. From the rear edge / side A edge: 48.5/17.5, 48.5/74, 253.5/41, 253.5/74 mm. <!-- src: deck2 DXF --> Finger tight, then a quarter turn.
-6. Put a 3 mm spacer over each tapped hole and lay the inverter on them.
+6. Put a 3 mm spacer over each tapped hole and lay the inverter on them. **Right way round:** DC end to the rear, the end with the mains strip to the front.
 7. Find its earth corner, the one with the larger hole (5.5 mm; the others are 3.5). <!-- src: inverter drawing, tower17 --> One M3 washer goes on that spacer under the board, the other under the screw head.
 8. Four M3 × 8 screws by hand, then snug with the key's short end. No torque figure exists for tapped G10 ⚠️.
 9. Trial fit: set deck 2 on deck 1's four posts, with an M4 washer on each post. Borrow the washers from section 11's bag, and put them back afterwards. <!-- src: README 9 -->
@@ -577,7 +621,8 @@ Lowering deck 1 onto the cells belongs to section 11.
 
 **Check:** a strip of paper slides between each screw head and the charger. No M3 screw tip stands out under deck 2 by more than the charger allows: the strip passes there too.
 **If it's wrong:** a head touches: take deck 2 off and file that nylon head flat until paper passes. Tips touch: a 3 mm spacer is missing. <!-- src: README 9 -->
-**If a hole doesn't line up:** don't drag the tap across. Write down by how much and ask. Deck 2 has no spare.
+**If a hole doesn't line up:** don't drag the tap across. Write down by how much and ask.
+**One-shot parts:** deck 2 and its four threads, no spare. Nylon M3 screws: 10 ordered, 7 needed. Posts: 5 for 4 places.
 
 The plugs and the control board follow in 9.22.
 
@@ -614,7 +659,9 @@ The plugs and the control board follow in 9.22.
 ### 9.23 One day later: second tightening and the last tape
 *README 5 · 25 min · live: nothing*
 
-**Do this at least 24 h after 9.19.**
+**Why:** both kinds of joint settle in the first day, and in the pack no tool reaches them.
+
+**Do this at least 24 h after 9.19.** The 24 h are our own rule; no maker asks for them. Longer is fine, shorter isn't.
 
 **Tools:** torque wrench, sockets from 9.16 and 9.17, paint marker of another colour, Kapton tape
 
@@ -627,6 +674,30 @@ The plugs and the control board follow in 9.22.
 **Check:** the nuts moved less than a quarter turn. The earth readings are at 0.1 Ω or less and close to yesterday's.
 **If it's wrong:** a nut turned further than a quarter turn: wait another day and repeat. If it moves that much again, take the joint apart and look for a spring that is upside down or caught on the plate.
 
-**You can stop here.** Bag the bay in a clean plastic bag. The shell, the bay and both decks can wait as long as you like; none of them holds a cell. Next is the cell module, section 10.
+**For the dry fit in section 10:** take the borrowed M8 nut off the shunt and put it back in its bag. Set the bay on deck 1's five standoffs and hold it with five nylon M4 × 10 screws, borrowed from section 11. The dry fit doesn't need the coil's plug lead, so it can come before 9.24. <!-- src: README 0c; hardware-bom D3 -->
 
-**For the dry fit in section 10:** take the borrowed M8 nut off the shunt and put it back in its bag. Set the bay on deck 1's five standoffs and hold it with five nylon M4 × 10 screws, borrowed from section 11. <!-- src: README 0c; hardware-bom D3 -->
+**You can stop here.** The bay waits in a clean plastic bag for the control board's tests.
+
+### 9.24 Bay: join the plug lead to the contactor
+*README 5 · 25 min, already counted in section 6 · live: nothing*
+
+**Why:** this comes last on the bench, after the control board's tests (section 7) and just before the bay goes into the pack. In the pack no heat gun gets near the joints.
+
+**Have ready**
+- [V04] ×1 Cable C04 contactor coil (cable vendor)
+- the bay, after its second tightening (from 9.23)
+- the two solder sleeves counted in step 6.25
+
+**Tools:** those of step 6.25
+
+1. Take the coil of leads off the contactor's body.
+2. Do step 6.25 on the bay. Keep the hot air off the Kapton and the contactor.
+3. Tape the finished lead and its plug on top of the contactor.
+4. Look at the paint stripes on the contactor and SB175 nuts once more.
+
+**Right way round:** red joins red, black joins black.
+
+**Check:** the plug's two positions show the coil, neither open nor short. No stripe is broken.
+**If it's wrong:** step 6.25 says how to redo a joint, and how much lead that uses up.
+
+**You can stop here.** The shell, the bay and both decks can wait as long as you like; none of them holds a cell. Next is the cell module, section 10.

@@ -1,6 +1,6 @@
 ## 4. Opening the orders
 
-At the end of this section every part is counted, measured where it matters, and lies in a labelled bag named after the section that uses it. Do one step per parcel, on the day it comes: a wrong part found now costs a week of waiting, found in section 11 it costs that week with the pack half built. All 15 steps together take about 9 h 35 min. You can stop after any step. Only the cells are live.
+At the end of this section every part is counted, measured where it matters, and lies in a labelled bag named after the section that uses it. Do one step per parcel, on the day it comes: a wrong part found now costs a week of waiting, found in section 11 it costs that week with the pack half built. All 16 steps together take about 9 h 40 min. You can stop after any step. Only the cells are live.
 
 ### 4.1 Bags, labels and how to count
 *once, before the first parcel · 20 min · live: nothing*
@@ -90,9 +90,10 @@ At the end of this section every part is counted, measured where it matters, and
 <!-- src: other-shops.md section 2 -->
 
 1. Do the table's checks.
-2. The relay's tabs decide a cable: push one 6.3 mm push-on onto each tab when section 6's parts are here, or measure now.
+2. **Measure the relay's tabs now, before any push-on is crimped.** TE's drawing says 6.3 × 0.8 mm, but nobody has measured this relay. Step 6.1a has the table for your readings. <!-- src: TE Power Relay F4 dimension drawing; 06-cables 6.1a -->
 
-**Check:** calipers read 6.2 to 6.4 mm on each of the relay's four tabs.
+**Check:** calipers read 6.2 to 6.4 mm wide and 0.75 to 0.85 mm thick on each of the relay's four tabs.
+**Stop if:** a tab has another size. Crimp nothing for the relay, and tell the vendor before cable C05 is made.
 
 ### 4.4 DigiKey: the largest parcel
 *about a week ⚠️ · 75 min · live: nothing*
@@ -427,18 +428,18 @@ The bars' slots aren't tried on the real cells here: bare copper and charged cel
 **If it's wrong:** "ask" means: photograph it with the calipers on it and put it on the list for the design agent before section 9. A filed hole can't be undone.
 
 ### 4.13 The three boards
-*LED board and flex about 28 Dec ⚠️, control board about 8 Jan ⚠️ · 25 min · live: nothing*
+*LED board and flex about 31 Dec to 8 Jan ⚠️, control board about 11 Jan ⚠️ · 25 min · live: nothing*
 
 | Code | Part | Buy / need | How to recognise it | Look at | Goes to |
 |---|---|---|---|---|---|
-| [LED] ×5 | Front LED board | 5, of which **2 with parts on** / 1 | 160.0 × 264.9 mm, LEDs on one face only | LEDs all there, none crooked. Two places on the back are **empty on purpose**: plug and fuse. You solder them | 7 |
+| [LED] ×5 | Front LED board | **2 with parts on**, 3 bare / 1 | 160.0 × 264.9 mm, LEDs on one face only | LEDs all there, none crooked. Two places on the back are **empty on purpose**: plug and fuse. You solder them | 7 |
 | [FLEX] ×5 | Flex with five sense rings | 5 / 2: one for the pack, one for the bench | long yellow film with five gold rings | no kink, no crack, rings bright. **Bare on purpose**: you solder five thermistors | 7 |
-| [BMS] ×5 | Control board | 5 / 1. ⚠️ How many come with parts on isn't stated here: write it down | black, 213.4 × 65 mm, maybe with a 5 mm break-off strip on each long edge | parts all there. **Left off on purpose:** relay K1101, plugs, fuse clips and a few parts from the DigiKey bag | 7 |
+| [BMS] ×5 | Control board | 5, all with parts on / 1 | black, 213.4 × 65 mm, maybe with a 5 mm break-off strip on each long edge | parts all there. **Left off on purpose:** relay K1101, plugs, fuse clips and a few parts from the DigiKey bag | 7 |
 
 <!-- src: board files Edge.Cuts; lanes/pcb/bms/hw/fab-notes.md; led/revc/fab-notes.md; flex/hand/README.md -->
 
 1. Touch a grounded metal case before you open an antistatic bag.
-2. Count the boards. Write on the record sheet how many of each came, and how many have parts on.
+2. Count: 5 control boards with parts, 2 LED boards with parts, 3 bare LED boards, 5 bare flexes. Write it on the record sheet. The dates above are estimates: ship 28 Dec and 8 Jan.
 3. Hold boards by the edge. Photograph both faces.
 4. Don't bend the flex and don't lay it on the copper bars.
 
@@ -476,7 +477,53 @@ The button [P14] ×1 comes on C07 and isn't a separate part. C01 is the lead you
 
 ![Vendor cables laid out, with plug pin numbers](fig/vendor-cables.png)
 
-### 4.15 Close the counting
+### 4.15 Spares and one-shot parts
+*5 min to read · live: nothing*
+
+**Why:** some mistakes cost a screw, others two weeks. Know which before you make a try.
+
+| Part | What a failed try uses up | Bought / fitted | Running out costs |
+|---|---|---|---|
+| [W9] Powerpole contact | one contact | 7 / 4, and one goes in the trial | after the second bad one: a DigiKey order |
+| [W4] ring M8, yellow | one ring and about 10 mm of wire | 9, one left after the trials | a DigiKey order |
+| [W6] yellow push-on | one | 8, three left after the trials | a DigiKey order |
+| [W3] earth splice ring | one | 4 / 1, one or two go in the trial | a DigiKey order |
+| [W20] ring for the minus rail | one | 3 / 1, one goes in the trial | a DigiKey order |
+| [W11] C13 plug | clamp and jacket, if cut too short | 1 / 1 | a DigiKey order |
+| [C1] solder sleeve | one | 10 / 2, one goes in the trial | – |
+| [P11a] housing | its springs, if the contacts are pulled out | 1 / 1 | a DigiKey order |
+| [P13b] outlet | its latches ⚠️ not known whether they survive | 1 / 1 | a DigiKey order |
+| [NTC] thermistor | one | 15 / 5 on the pack's flex, 5 on the bench flex | – |
+| [K1101] small relay | relay, maybe the board's pads | 2 / 1, the second is for practice | a DigiKey order |
+| [H202], [H203], [H204], [H205] headers | one | no spare | a DigiKey order |
+| [F201], [F202] glass fuses | one | 3 / 1 each | – |
+| [P9a], [P9b], [P9c] block fuses | one | 1 / 1 each | about 2 days <!-- src: fuses.md, his decision 16 Dec --> |
+| Series bars [X14], [X15] and − rail [X19] | the bar, if a thread tears or a tap breaks | no spare | a SendCutSend order: parts paid 24 Dec are due 5 Jan, so about 12 days |
+| Body, lid, plates, decks | the part, if a pressed nut spins or a nylon thread hole tears | no spare | the same, about 12 days |
+| [X13] cell film | one, if creased | 13 / 9 | – |
+| Nylon screws [D2], [D3], [D7] | snap past the quarter turn | 11 / 9, 10 / 8, 10 / 7 | Bolt Depot or DigiKey order |
+| Nylon posts [D1], [D4], [D6] | thread strips | one spare each | a DigiKey order |
+| Lock nuts [M2] | nylon ring, after one removal | 10 / 8 | Bolt Depot order; M6 A2 lock nuts are also sold locally |
+| Lock nuts [J16] | the same | 4 / 2 | the same, 1/4-20 stainless |
+| Conical washers [S15], [S19], [J13], [J14] | once pressed flat | many | – |
+| [S9] fan screws | cut their own thread; the hole takes them well only once | 25 / 4, but the **fan** is single | a new cable C09 |
+| [P20], [P21] bumpers | the glue, once peeled off | 50 / 4 and 144 / 2 | – |
+| Kapton, epoxy, Loctite | what you used | one roll, one tube, one bottle | any shop |
+| Vendor cables | the cable | 1 / 1 each | the vendor's time, not known ⚠️ |
+| Flex [FLEX] | the flex, if creased or a pad lifts | 5 / 2 | three tries |
+| Control board [BMS] | the board | 5 / 1 | its small DigiKey parts have few spares, see above |
+| LED board [LED] | the board | 2 with parts / 1 | one try |
+
+<!-- src: bought / fitted from the parts list; what trials use: section 6; SendCutSend date: OUTLINE sitting D -->
+
+⚠️ How many days a small second DigiKey, McMaster or Bolt Depot order takes isn't stated by any source here. Count on about a week.
+
+1. Read the rows for the section you're about to start.
+2. When the last spare is gone, order at once. Don't wait for the next mistake.
+
+**Check:** you can name the three single parts of the section you start next.
+
+### 4.16 Close the counting
 *after the last parcel · 15 min · live: nothing*
 
 1. Go through the bag list in 4.1. Every bag is filled and closed.
