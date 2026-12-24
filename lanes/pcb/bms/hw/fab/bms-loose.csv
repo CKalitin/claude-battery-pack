@@ -12,6 +12,6 @@ J207,Molex,0039300020,0039300020,"NOT assembled by the fab (rev C1, PCB-23): Chr
 J208,Molex,0039300020,0039300020,"NOT assembled by the fab (rev C1, PCB-23): Chris hand-fits (1 pc); preheat J202.5, J203.2, F201.1 (solid copper)"
 Q1001,Diodes Inc.,DMN61D8L-7,DMN61D8L-7,"NOT assembled by the fab (rev C1, PCB-23): Chris hand-fits (1 pc); preheat J202.5, J203.2, F201.1 (solid copper)"
 Q1002,Diodes Inc.,DMN61D8L-7,DMN61D8L-7,"NOT assembled by the fab (rev C1, PCB-23): Chris hand-fits (1 pc); preheat J202.5, J203.2, F201.1 (solid copper)"
-Q1101,Diodes Inc.,DMN61D8L-7,DMN61D8L-7,"NOT assembled by the fab (rev C1, PCB-23): Chris hand-fits (1 pc); preheat J202.5, J203.2, F201.1 (solid copper)"
-Q1102,Diodes Inc.,DMN61D8L-7,DMN61D8L-7,"NOT assembled by the fab (rev C1, PCB-23): Chris hand-fits (1 pc); preheat J202.5, J203.2, F201.1 (solid copper)"
+Q1101,onsemi,SZNUD3124LT1G,SZNUD3124LT1G,"NOT assembled by the fab (rev C1, PCB-23): Chris hand-fits (1 pc); preheat J202.5, J203.2, F201.1 (solid copper)"
+Q1102,onsemi,SZNUD3124LT1G,SZNUD3124LT1G,"NOT assembled by the fab (rev C1, PCB-23): Chris hand-fits (1 pc); preheat J202.5, J203.2, F201.1 (solid copper)"
 R_BLEED,Yageo,RC2512FK-07100KL,100k 1% 2512,"LOAD_P bleed (rev-d-backlog D2), hand-fitted flat across TP901 (LOAD_P) and TP304 (GND), ends on the 1.5 mm pads, staked with RTV; DigiKey 5921798 $0.35 (2026-12-03, 96k stock)"

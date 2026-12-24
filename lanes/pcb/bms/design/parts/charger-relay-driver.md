@@ -26,7 +26,7 @@
 | N-FET + diode + 15–18 V zener | 3 | fast | works, one more part |
 | **DMN61D8L-7** (clamp inside) | **1** | fast: coil sees ≈ 45 V reverse | **✓** |
 | ZXMS6004 (protected switch) | 1 | fast | ✗ FF not stocked; SG is SOT-223, larger; not audited |
-| NUD3124 / NUD3160 | 1 | fast | ✗ obsolete, 150 mA < 207 mA |
+| NUD3124 / NUD3160 | 1 | fast | ✗ 150 mA < 207 mA (NUD3124LT1G and NUD3160LT1G are obsolete; SZNUD3124LT1G is active, same limit) |
 
 **AND topology:** two series FETs (chosen, as for the GV14) beat one FET behind a logic AND (one short defeats both) and a high-side P-FET on coil 86 (adds an NPN, a gate network and a clamp for the negative spike; not pursued).
 
@@ -105,4 +105,4 @@ Two FETs in series: I_DSS ≤ 0.5 µA at 12 V each (25 °C) → ≈ 0.1 µA typ,
 - ⚠️ A cold coil (70 Ω) is just under the 80 Ω condition of the 200 mJ rating; margin ≈ 20×.
 - AC_SENSE shares J6; it reads the battery while the relay is closed ([ad-dividers.md](ad-dividers.md)).
 - Relay coil tab size and harness: docs/harnesses.md (main-battery).
-- Qty of DMN61D8L-7: 4 per board (2 here, 2 inverter relay).
+- Qty of DMN61D8L-7: 2 per board here, and no substitute is approved for them. The inverter relay's two are fitted with SZNUD3124LT1G since 24 Dec 2026 ([inverter-remote.md](inverter-remote.md)).

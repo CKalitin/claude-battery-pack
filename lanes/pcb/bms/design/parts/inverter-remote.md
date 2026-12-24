@@ -81,3 +81,21 @@ Pin names **confirmed** (R7002_EC2_EE2, 2026-07-15: p. 3 pin diagram, p. 9 footn
 - Our module is WROOM-1U-N8 (3.3 V flash), so GPIO48 is a 3.3 V pin; the 1.8 V note applies only to the R16V/R8V parts.
 - Precharge pump pin GPIO44 (PRE_PUMP, U0RXD): weak pull-up at reset and after. A held high is one edge: 10 nF into the 100 nF reservoir gives ≤ 0.27 V (≤ 10 µV at the P-FET in ngspice, pump.cir), bled by 100 k (τ ≈ 11 ms), below the MMBT3904's ~0.6 V. Q901 also stays off on its own 100 k pull-down (PRE_EN1, GPIO46), and either FET alone blocks.
 - ⚠️ Bench (with firmware's forced-hang test): scope both coil gates and PUMP_RES through a watchdog reset.
+
+## Second source for Q1101 and Q1102: onsemi SZNUD3124LT1G (24 Dec 2026)
+DMN61D8L-7 was nearly sold out. **SZNUD3124LT1G is approved here, with no board or firmware change, and is the part to fit.** Never at Q1001 or Q1002. Independent review: fresh reviewer, 24 Dec, from datasheets and the netlist, PASS here, FAIL there. Nothing measured on hardware.
+
+| Check | SZNUD3124LT1G (NUD3124/D rev 15) | Need |
+|---|---|---|
+| Pins, SOT-23 | 1 gate, 2 source, 3 drain ✓ | same as DMN61D8L |
+| Inside the gate | 10 kΩ in series, 100 kΩ to source ✓ | holds the coil off at reset; no external resistor |
+| Drain current | 150 mA continuous ✓ | 32 mA at 20 °C, 42 mA at −40 °C |
+| Drain clamp | 28 to 38 V ✓ | about 11 V at turn-off |
+| On-resistance | 1.4 Ω max at 3.0 V gate ✓ | coil loses ≤ 0.07 V |
+| Threshold | 1.3 to 2.0 V ✓ | 3.3 V gate drive |
+| Reverse current | no diode rating; −14 V through ≥ 80 Ω for 10 min implies about 165 mA ⚠️ inferred | 32 to 42 mA |
+
+- **Q1001 and Q1002 fail:** the charger-relay coil draws 159 mA nominal and up to 203 mA cold.
+- **Candidates ruled out:** DMN61D8LQ-7 (none at DigiKey); NUD3105, NUD3112, NUD3124LT1G and NUD3160 (obsolete).
+- **Top marks:** JW6 = SZNUD3124, 1D8 = DMN61D8L.
+- ⚠️ Bench: scope both K1101 drains at turn-off. Expect about 11 V, never above 38 V.

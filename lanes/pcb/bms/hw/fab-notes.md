@@ -117,7 +117,7 @@ Solder two Keystone 3517 clips per fuse (BOM line "F201,F202 / 3517", 4 pcs; the
 | U301 LMR604305SBRAKRQ1 | ~~hand~~ **never by hand** (Chris, 2026-12-03: hand soldering yes, "Not WQFN"): fab-assembled only | WQFN-HR 2.5x2 | the fab places it, 1 per board, no 3V3/5V rail without it | 4.07 (3743) |
 | Q801, Q802 BSZ146N10LS5ATMA1 | **hand** | TSDSON-8 | hot air | 3.26 each (49046) |
 | Q401 FCX491ATA (JLCPCB has 1) | **hand** | SOT-89 | easy-medium | 1.79 |
-| Q1001, Q1002, Q1101, Q1102 DMN61D8L-7 (0; LQ-7 has 2) | **hand** | SOT-23 | easy | 1.28 each |
+| Q1001, Q1002, Q1101, Q1102 DMN61D8L-7 (0; LQ-7 has 2). **24 Dec: Q1101, Q1102 get SZNUD3124LT1G (top mark JW6); Q1001, Q1002 only DMN61D8L-7 (1D8)** | **hand** | SOT-23 | easy | 1.28 each |
 | J204, J207, J208 0039300020 (0) | **hand** | THT 2x1 Mini-Fit | easy | 1.11 each |
 | F201, F202 clips: 4 x Keystone 3517 (0) | **hand** | THT | easy, end stops outward | 0.54 each, 36-3517-ND |
 | F201 0001.2511, F202 0001.2507 | **push in** | 5x20 | none | 1.63, 1.54 |

@@ -1,11 +1,11 @@
 # pcb status
 
-Current task: second source for DMN61D8L-7 (SZNUD3124LT1G at Q1101/Q1102 only), with a fresh reviewer
+Current task: none active
 Blockers: cell-stack measurement (MB-52) for the flex; NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
-Next step: send the review result to main-battery for the DigiKey order (MB-28), then record it in charger-relay-driver.md, inverter-remote.md and sourcing/hand-fit-digikey.md
+Next step: follow LED and flex shipping (est. 28 Dec, PCB-22); recheck the flex when MB-52 is measured; add the lid antenna to bringup step 24 when it is in the CAD
 
-Last result: 24 Dec: cables, PCB-30 and cable mail handed to harness (PCB-38 closed, helper shut down); hand-solder parts list priced for MB-28
-Idle-ok: waiting on the part review, Chris (MB-52) and vendors (PCB-22)
+Last result: 24 Dec: SZNUD3124LT1G approved for Q1101/Q1102 only (fresh review), added to the DigiKey list for MB-28; cables handed to harness
+Idle-ok: waiting on Chris (MB-52) and vendors (PCB-22)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
