@@ -2,7 +2,7 @@
 
 Current task: C13 wire routing is PAUSED (24 Dec, 03:27 UTC) for the game stream; continue only when ops says so, with cad/out_tower17/paused_route/resume.sh
 Blockers: Chris: photo of the caliper fully closed, clamped length of the 8 cells, stud-to-stud distance, inverter continuity checks (MB-52). ops: no CPU-heavy work at all, one-process included, until it says continue (24 Dec, 03:38 UTC)
-Next step: after ops says continue: finish the C13 routes, copy arcs_r.json and the C14 route in ear_route.json into cad/harness17_arcs.json, full run, routes and five lengths to pcb, antenna on the lid, new cart
+Next step: DigiKey cart for MB-28 as soon as ops allows a browser (4 MOSFETs left, 4 needed); after ops lifts the CPU hold: C13 routes, full run, lengths to pcb, antenna on the lid, new SCS cart
 
 Last result: full review list for Chris posted on MB-52; C14 second wire fits with its own M5 bolt on the negative busbar, full run still to do
 

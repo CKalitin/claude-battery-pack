@@ -15,6 +15,8 @@
 
 **CAD edits above are uncommitted** (tower17, bay17, harness17, route_arcs, export_web17). Never add `out/`.
 
+**MB-28 (DigiKey) is off hold:** rebuild the cart (no checkout): old 12 lines less S17 and S18 (`docs/hardware-bom.md`), pcb's 11 (`lanes/pcb/sourcing/hand-fit-digikey.md`), 180BBS x2, CFM-8015CF-130-301 x1. Expect CAD 265.28 before tax. Urgent: 4 x DMN61D8L-7, exactly 4 left. Then `issue state MB-28 review`.
+
 ## Facts
 - Cells: 291.4 mm in total; flex needs >= 290.7 clamped and a suitable order (`docs/cells.md`).
 - C14: node B at 110 deg and the new M5 at (-45.5, -66.5). C13: 2151 inverter stud at 237 and 315 deg. Wires stacked in the slot at y -27, z 283.8, 288.9, 294.0.
