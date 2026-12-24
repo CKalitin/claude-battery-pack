@@ -1,4 +1,4 @@
-Current task: website control: close, open and clear a fault over Wi-Fi (Chris, 2026-12-24)
-Blockers: none
-Next step: fix the review 2 findings, re-check those diffs, then post the new dashboard screenshots on FW-3; bench list in README §0 after
-Last result: website control review 2: no blocker, 2 majors (test gaps on the off path, website open refused too easily), 3 minors; never run on hardware
+Current task: dashboard redesign, maximum data-ink (Chris, 2026-12-24); website control review 2 fixes run alongside
+Blockers: Chris: pick which dashboard ideas to build (issue "Dashboard redesign")
+Next step: collect the website control fixes and re-check them; build the redesign once Chris answers
+Last result: six working sketches from the real CAD are up; mΩ shown as MΩ found by Chris, fix goes in with the redesign
