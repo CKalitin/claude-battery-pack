@@ -36,5 +36,5 @@ The flex was ordered bare (NX-board14), so Chris solders its five thermistors (`
 
 - Without the thermistors the BMS sees open sensors and pulls DCHG low, which stops charging (`../bms/design/bringup.md` step 8).
 - **No stencil, solder paste or programmer needed:** the fabs do the fine-pitch parts, and the ESP32 is flashed over a USB-C data cable.
-- **Bench parts for bring-up, in no cart** (Chris may have them): resistors 4 x 1 k (cell simulator on a spare flex, `../bms/design/bringup.md`: no flat cable, breakout or 10 k resistors), 12 ohm 20 W and 91 ohm 3 W (test loads), RTV for staking R_BLEED, flux, flush cutters.
+- **Bench parts for bring-up, in no cart** (Chris may have them): resistors 4 x 1 k (cell simulator on a spare flex, `../bms/design/bringup.md`: no flat cable, breakout or 10 k resistors), 12 ohm 20 W and 91 ohm 3 W (test loads), flux (K1101 and the hand-soldered SMD parts), flush cutters. R_BLEED is staked with the 5-minute epoxy already on the local list (no RTV). An oscilloscope is needed for one step only (`../bms/design/bringup.md`, "Oscilloscope").
 - **K1101 needs a hot-air station** (borrowed is fine; not a heat gun, not an iron). Needed only when the BMS arrives, about 11 Jan, so it need not be in the 24 Dec orders. Steps: `../bms/design/bringup.md` 0a.

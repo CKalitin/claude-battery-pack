@@ -175,7 +175,7 @@ Parts plug into each other, so the assembled length is shorter than the sum; the
 | [Wire stripper, 10 to 22 AWG](https://www.princessauto.com/en/product/PA0008259848) | 12.99 |
 | [Multimeter](https://www.princessauto.com/en/product/digital-multimeter/PA0009471533) | 14.99 |
 
-Also check he has: soldering iron and solder ([60 W kit](https://www.princessauto.com/en/product/PA0009038506) CAD 14.99, but the page had no Add to Cart button), hacksaw and file for the rods, Phillips bit, second 8 mm wrench.
+Also check he has: soldering iron and solder ([60 W kit](https://www.princessauto.com/en/product/PA0009038506) CAD 14.99, but the page had no Add to Cart button), hacksaw and file for the rods, Phillips bits, two 8 mm wrenches, pliers, oscilloscope (BMS bring-up), wire-probe thermometer and a 400 W load (last test).
 
 ## 8 to 10. Small orders
 
@@ -210,6 +210,7 @@ Prices read on the sellers' pages, 24 Dec 2026.
 
 | Tool | Used for | Best option | CAD |
 |---|---|---|---|
+| Phillips bit PH1, 1/4" hex, 2" | Nylon M3 screws (recess size not stated ⚠️) | [Diablo DPH12P5, 5-pack](https://www.homedepot.ca/product/diablo-2-in-no-1-phillips-drive-bit-5-pack/1001634424), Home Depot, online only | 9.98 |
 | Phillips bit PH2, 1/4" hex, 2" | Charger terminals at 1.5 N·m, nylon M4 screws, fan screws | [Milwaukee 48-32-4962CAN, 2-pack](https://www.homedepot.ca/product/milwaukee-tool-shockwave-impact-duty-2-in-phillips-2-alloy-steel-screw-driver-bit-2-pack/1001647939), Home Depot | 6.48 |
 | Paint marker | Stripe across every nut that has been torqued | [Milwaukee Inkzall, white](https://www.homedepot.ca/product/milwaukee-tool-inkzall-paint-marker-in-white/1001099367), Home Depot | 6.48 |
 | Flush cutter | Wires and cable ties | [Titan 12445](https://www.kmstools.com/titan-5-mini-flush-cutter.html), KMS | 7.95 |
@@ -217,7 +218,7 @@ Prices read on the sellers' pages, 24 Dec 2026.
 | Powerpole crimper | DC output contacts | iCrimp, Amazon.ca (harness's price, not rechecked), or [Powerwerx TRIcrimp](https://www.modernoutpost.com/product/tricrimp-anderson-powerpole-crimping-tool/), Modern Outpost, 74.99 | 34.99 |
 | Hot-air soldering station | Relay K1101 only (an iron can't reach its pads); needed when the BMS board arrives, about 11 Jan | [LRT 858D](https://handyskook.ca/products/lrt-858d-digital-hot-air-rework-station-for-smd-soldering-700w-precise-temperature-air-control), Handyskook; its control at 240 °C is not verified ⚠️. Or [Adafruit 1869](https://www.digikey.ca/en/products/detail/adafruit-industries-llc/1869/7794983), DigiKey, 248.40. Borrowing one is enough | 109.86 |
 
-**Not needed:** a crimper for bare rings (since 24 Dec both front earth rings are insulated, and he has the red insulated-terminal crimper), silicone sealant and a PH3 bit (no step uses them).
+**Not needed:** a crimper for bare rings (since 24 Dec both front earth rings are insulated, and he has the red insulated-terminal crimper), silicone sealant (asked pcb to stake R_BLEED with the epoxy instead) and a PH3 bit (no step uses it).
 
 Amazon.ca is blocked for the browser tool, so no Amazon price here was read on its page. The 10 A bond tests use the bench supply.
 

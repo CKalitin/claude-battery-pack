@@ -42,7 +42,7 @@ Written 2026-12-05 for Chris's question on MB-29 ("Why'd we choose those? small 
 |---|---|---|
 | MRBF 10 kA at 14 VDC | Eaton MRBF product page (cited in fuse-optifuse.md) | ✓ |
 | MRBF "5 kA at 32 VDC" (v14) | Eaton figures quoted on DIY Solar Forum | ⚠️ secondary; superseded by the 14 V figure for 4S |
-| Prospective fault 5.0–6.9 kA | docs/cells.md (EVE spec, measured IR), v14-design-review C2 method | ✓ calc / ⚠️ loop R estimated |
+| Prospective fault 5.0–6.9 kA (old 8S pack; superseded, see §7) | docs/cells.md (EVE spec, measured IR), v14-design-review C2 method | ✓ calc / ⚠️ loop R estimated |
 | Class T F3T 50 kA at 160 VDC, sizes | OptiFuse F3T sheet Rev B 08/2024 | ✓ |
 | MRBF body 27.8 × 23.0 × 16.3 mm | reseller drawings (12voltplanet, Solar4RVs) | ⚠️ |
 | "Terminal Fuses must be used only with a Terminal Fuse Block" | Blue Sea resources/640 | ✓ |
@@ -70,5 +70,5 @@ Why Fisheries Supply: MRBF is a marine part (Blue Sea Systems, boat battery bank
 ## 7. Open items
 
 - ⚠️ Short-circuit current, estimated 24 Dec 2026 from 0.64 mΩ of cells at 13.6 V: about 7.4 kA at the SB175 (inside the 10 kA rating at 14 V) and about 11.9 kA right behind the main fuse (above it). The copper behind the fuse is therefore insulated, nuts included (v17 README step 15).
-- ⚠️ Contactor survival for the MRBF clearing time at 6.9 kA (contactor-mounting.md E3): fuse I²t vs GV14 short-circuit carry, not yet closed.
+- ⚠️ Contactor survival for the MRBF clearing time at 7.4 kA (contactor-mounting.md E3): fuse I²t vs GV14 short-circuit carry, not yet closed.
 - ⚠️ MRBF contact-face sizes and body dimensions from a maker drawing, not resellers.

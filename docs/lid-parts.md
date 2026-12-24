@@ -70,7 +70,7 @@ Prices and stock are from the DigiKey ProductInformation V4 API, read 2026-12-03
 | Qualtek 739W-X2/40 | IDC only | 24.5 × 24.5 | 0.79–1.80 | 15 A / 125 VAC, cUL/UL ⚠️ (DigiKey) | $1.66 / in stock | Lost: IDC needs solid wire; harness is UL1015 stranded |
 | Qualtek 739W-X2/45 (tamper-resistant) | IDC only | 24.5 × 24.5 | 0.79–2.00 | 15 A / 125 VAC ⚠️ | $1.79 / in stock | Lost: IDC; TR is nice-to-have but not required for a portable pack ⚠️ |
 | Qualtek 739W-X2/03 | IDC | — | 0.79–1.80 ⚠️ | 15 A ⚠️ | not priced | Lost: IDC |
-| Duplex / GFCI / Leviton / Interpower panel receptacles | — | — | — | — | — | **Not tried** (time); a GFCI is not needed: inverter output is floating ⚠️ (check NTS-400P output earthing) |
+| Duplex / GFCI / Leviton / Interpower panel receptacles | — | — | — | — | — | **Not tried** (time); whether a GFCI is needed depends on the measurement in v17 README step 0a: a floating output needs none, a neutral tied to earth does |
 
 ### Chosen: Qualtek 739W-X2/04
 - Maker drawing: Qualtek 739W-X2/04 "AC receptacle", **rev C** ("Specifications Update"), drawn B. Zhang 01-22-02 ✓ — https://www.qualtekusa.com/images/AC_Receptacles/pdfs/739wx204.pdf
