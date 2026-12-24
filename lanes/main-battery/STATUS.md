@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: Blender set of the final design; draft of all 36 views is queued on the graphics card. A last fresh parts-to-orders check runs beside it
-Blockers: none for Chris. All orders are on hold until three fresh reviews of the final model pass (final-mech, final-build, final-orders)
-Next step: look at the draft views, fix colours or cameras, render all at 2400 px, post to MB-52, MB-53 and MB-39; open the tools question at about 07:30; morning summary for Chris
+Current task: SendCutSend cart: four new files uploaded and priced beside the old ones; reviewer measures them
+Blockers: none
+Next step: on PASS remove the four old lines, read back 22 lines and USD 1,874.49, release MB-31; morning list on MB-52; then the Blender set
 
-Last result: 04:10 Vancouver: a fresh reader found no blocker in the build text; its 8 major and 11 minor text points are in the README, re-check running. No order changed. final-mech still running
+Last result: 04:26 Vancouver 24 Dec: full CAD check CLEAN on the trimmed parts; five of six orders released 04:27
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

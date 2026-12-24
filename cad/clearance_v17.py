@@ -120,6 +120,7 @@ def main(parts=None):
     out, ok = [], True
     pos, neg = sel(p, POS), sel(p, NEG)
     for name, A, B, rule, cut in (("+ to -", pos, neg, 10.0, 60), ("pack copper to chassis", pos + neg + sel(p, COIL), sel(p, CHASSIS), 7.0, 25),
+                                  ("series bars and cell studs to chassis", sel(p, MID + ("screws_term",)), sel(p, CHASSIS), 7.0, 25),      # 24 Dec (final-mech M2): studs drawn 20 mm long
                                   ("pack copper to series bars", pos + neg, sel(p, MID), None, 30),
                                   ("mains to LV wiring / pack copper", sel(p, MAINS), [x for x in sel(p, LV) if x != "bms_posts"] + pos + neg, 6.0, 25),      # bms_posts: solid nylon (Essentra CBTS150A), not a conductor
                                   # MB-47: the PE splice moved onto the lid next to the inlet and outlet. No creepage figure exists in the docs (the 6 mm rule is

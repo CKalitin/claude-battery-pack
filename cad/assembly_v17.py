@@ -380,6 +380,22 @@ def tool_check(cyl, placed, skip):
             bad.append((pn, round(v, 1)))
     return bad
 
+SLEEVE_GAP = 0.5      # mm: least room for a part lowered past an earth ring's sleeve (24 Dec, final-mech M1: the overlap test reads 0.02 mm of room as CLEAR). The bumpers let the module sit 0.45 mm to one side.
+def sleeve_gaps(movers, placed, d, H, near=6.0):
+    """Least distance of each lowered part to the box round every clamped ring sleeve, the box stretched along the way in. Sorted [(part, sleeve, mm)]."""
+    out = []
+    for n, b in placed.items():
+        if not n.startswith(SWEEP_RIGID):
+            continue
+        q = b.bounding_box(); z0, z1 = (q.min.Z - H, q.max.Z) if d.Z > 0 else (q.min.Z, q.max.Z + H)
+        pr = Box(q.max.X - q.min.X, q.max.Y - q.min.Y, z1 - z0).moved(Pos((q.min.X + q.max.X) / 2, (q.min.Y + q.max.Y) / 2, (z0 + z1) / 2)); pb = pr.bounding_box()
+        for k, m in movers.items():
+            for s in m.solids():
+                e = s.bounding_box()
+                if max(e.min.X - pb.max.X, pb.min.X - e.max.X, e.min.Y - pb.max.Y, pb.min.Y - e.max.Y, e.min.Z - pb.max.Z, pb.min.Z - e.max.Z) < near:
+                    out.append((k, n, s.distance_to(pr)))
+    return sorted(out, key=lambda x: x[2])
+
 def main(parts=None):
     t0 = time.time()
     parts = parts or t.build()
@@ -405,6 +421,15 @@ def main(parts=None):
         movers = {k: v for k, v in mv.items() if not k.startswith(NOSWEEP) or k.startswith(SWEEP_RIGID) or (plate_step and k.startswith(RIDERS))}
         straight = {k: v for k, v in movers.items() if not k.startswith(tuple(MATE)) or k.startswith(BENCH_MATED) or (plate_step and k.startswith(RIDERS))}
         h = hits(straight, placed, d, H, ALLOW)
+        if abs(d.Z) > 0.9:
+            g_ = sleeve_gaps(straight, placed, d, H)
+            ok &= not [x for x in g_ if x[2] < SLEEVE_GAP]
+            if g_:
+                lines.append(f"    least gap past an earth-ring sleeve: {g_[0][2]:.2f} mm ({g_[0][0]} past {g_[0][1]}; at least {SLEEVE_GAP} mm)" + ("" if g_[0][2] >= SLEEVE_GAP else "  FAIL"))
+            if "deck1" in straight:                                      # positive control: deck 1 with its full edge (0.02 mm, final-mech 24 Dec)
+                gc = sleeve_gaps({"deck1_full_edge": t.deck1(edge=False)}, placed, d, H)
+                pc_ok = bool(gc) and gc[0][2] < SLEEVE_GAP; ok &= pc_ok
+                lines.append("    positive control: deck 1 with its full edge -> " + (f"rejected ({gc[0][2]:.2f} mm)" if pc_ok else "NOT CAUGHT: FAIL"))
         for k, v in movers.items():
             m = next((MATE[n] for n in MATE if k.startswith(n)), None)
             if m is None or k.startswith(BENCH_MATED) or k in straight:

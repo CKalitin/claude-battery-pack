@@ -908,6 +908,7 @@ def holddown_screws():
     return Compound(out)
 
 BB_W = 25.0
+BUS_A_CUT = 4.0
 TAP_Y = TERM_OFF - 7.5
 TAP_X15, TAP_X24 = 110.34, 73.56                                  # flex taps, mm from the centre tap T3
 def tap_pts():
@@ -923,6 +924,9 @@ def busbars():
         a, b = 2 * p, 2 * p + 3
         y = cell_pos_y(2 * p)
         bar = box(cell_x[a] - BB_W / 2, cell_x[b] + BB_W / 2, y - BB_W / 2, y + BB_W / 2, Z_BB, Z_COP)
+        if name in "AC":                                              # 24 Dec (final-mech M2): one corner cut, 7.5 mm to the rear deck-1 standoff (was 6.2, rule 7); it also tells bus_A from bus_B. C is A turned over end for end
+            xe, sg = (cell_x[a] - BB_W / 2, 1) if name == "A" else (cell_x[b] + BB_W / 2, -1)
+            bar -= Pos(0, 0, Z_BB - 1) * extrude(Polygon((xe - sg, y + BB_W / 2 + 1), (xe + sg * (BUS_A_CUT + 1), y + BB_W / 2 + 1), (xe - sg, y + BB_W / 2 - BUS_A_CUT - 1), align=None), Z_COP - Z_BB + 2, dir=(0, 0, 1))
         for k in range(a, b + 1):
             if k == a:
                 bar -= cyl_z(cell_x[k], y, Z_BB - 1, Z_COP + 1, 3.3)
@@ -933,7 +937,7 @@ def busbars():
         out[name] = bar
     return out
 
-DOCAN_STUD = 15.2                                                  # measured 21 Dec (Chris photos, MB-49): caliper on the can top 18.6 to the tip, boss 3.4 -> 15.2 above the terminal face ⚠️ ±1
+DOCAN_STUD = 20.0                                                  # the longest stud Chris measured, 23 Dec (19 to 20); drawn at 15.2 until 24 Dec, from: measured 21 Dec (Chris photos, MB-49): caliper on the can top 18.6 to the tip, boss 3.4 -> 15.2 above the terminal face ⚠️ ±1
 def terminal_screws():
     out = []
     for x in cell_x:
@@ -1003,7 +1007,9 @@ CHG_Y0, CHG_Y1 = FY - CHG[1], FY
 CHG_BRX = (CHG_X0 + 44.65, CHG_X0 + 44.65 + 106.4)                  # NPB-360-SPEC 2026-07-06 p.6: 4 x M3 (L 5) in the SIDES only, none in the base; from the TB end
 CHG_BRZ = 13.5                                                     # side-hole height above the base ⚠️ scaled from MEAN WELL's photo
 CHG_FOOT = 11.0                                                    # foot screw, out from the charger's -y side
-CHG_SCREW_XY = [(x, CHG_Y0 - CHG_FOOT) for x in CHG_BRX]             # M3 up through deck 1 and the bracket foot, nyloc on top
+CHG_FOOT_DX = (0.0, 3.0)                                               # 24 Dec (final-mech M2): the front foot screw sits 3 mm forward in the bracket's cross slot: 7.7 mm to a 20 mm cell stud (was 5.0; rule 7)
+CHG_FSLOT = 3.0                                                        # half length of that slot; centred, so the bracket stays symmetric and has no hand
+CHG_SCREW_XY = [(x + dx, CHG_Y0 - CHG_FOOT) for x, dx in zip(CHG_BRX, CHG_FOOT_DX)]             # M3 up through deck 1 and the bracket foot, nyloc on top
 INV_X0, INV_X1 = -86.0, 100.0
 INV_Y0, INV_Y1 = FY - INV[1], FY
 INV_YC = (INV_Y0 + INV_Y1) / 2
@@ -1032,8 +1038,12 @@ TIE_SLOTS_D1 = []
 
 SIDE_PAD = (151.92, 6.35, 5.95, 188.0)                               # D52 (Chris, MB-11 2026-12-01: end plates): 4 McMaster 95495K24 bumpers (tapered square 12.7 x 12.7 x 5.95, PU 65A, -18..82 °C; McMaster page read 2026-12-15) on the walls beside the end-plate edges (±79): 0.45 gap; modelled as the full 12.7 square (taper ignored, conservative)
 D1Y = FY                                                         # ±79; ±81.9 side stop tried 2026-11-30 and reverted: FE shows the floor alone is enough (fe_side*.py)
-def deck1():
+D1_EDGE = [(-157.0, -119.0, -1), (-157.0, -123.0, 1), (131.0, 157.0, 1)]     # 24 Dec (final-mech M1): 2 mm off three corners: the insulated sleeves of the wall earth rings reach in to y ±79.02 and deck 1 is lowered past them
+D1_CUT = 2.0
+def deck1(edge=True):
     t = box(-FX, FX, -D1Y, D1Y, Z_DECK1, Z_D1)
+    for (x0, x1, sy) in D1_EDGE if edge else ():
+        t -= box(x0, x1, *sorted((sy * (D1Y - D1_CUT), sy * (D1Y + 1))), Z_DECK1 - 1, Z_D1 + 1)
     for (x0, x1, y0, y1) in (NEG_CUT, POS_CUT):
         t -= box(x0, x1, y0, y1, Z_DECK1 - 1, Z_D1 + 1)
     for x in ep_x:
@@ -1105,7 +1115,7 @@ def chg_brackets():
     for x in CHG_BRX:
         b = box(x - 7, x + 7, CHG_Y0 - 1.6, CHG_Y0, Z_D1, Z_D1 + CHG_BRZ + 6.0) + box(x - 7, x + 7, CHG_Y0 - 22.0, CHG_Y0, Z_D1, Z_D1 + 1.6)
         z_ = Z_D1 + CHG_BRZ                                                # upright slot 3.4 x 7.4: the charger's hole height is only scaled from a photo, ±2 mm of play (24 Dec)
-        b -= cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, z_ - 2, 1.7) + cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, z_ + 2, 1.7) + box(x - 1.7, x + 1.7, CHG_Y0 - 3, CHG_Y0 + 1, z_ - 2, z_ + 2) + cyl_z(x, CHG_Y0 - CHG_FOOT, Z_D1 - 1, Z_D1 + 3, 1.7)
+        b -= cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, z_ - 2, 1.7) + cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, z_ + 2, 1.7) + box(x - 1.7, x + 1.7, CHG_Y0 - 3, CHG_Y0 + 1, z_ - 2, z_ + 2) + slot_z(x - CHG_FSLOT, x + CHG_FSLOT, CHG_Y0 - CHG_FOOT, Z_D1 - 1, Z_D1 + 3, 1.7)
         out.append(b)
     return Compound(out)
 
