@@ -20,7 +20,7 @@ Single source of truth for numbers that more than one lane uses. Only `main-batt
 | Charger | MEAN WELL **NPB-360-12TB**: 20 A, CV set to 14.2 V by VR, 2-stage by DIP. **No remote, no CAN** | converters.md |
 | Charger stop | **TE V23134-B1052-C642** N.O. relay (Mini ISO F4, bracket, 12 V 90 Ω coil, 1.6–2.4 W, operate 7.2 V) in the charger + lead, next to the charger TB. BMS drives the coil (low side + flyback diode); closes only after the GV14 is closed and AC is present; opens on cold (< 2 ℃), full, fault, or box air over the thermostat limit (cooling decision pending) | converters.md §4a |
 | Inverter | MEAN WELL **NTS-400P-112**: 400 W, 120 V 60 Hz, power-saving DIP SW4 on; remote off = dry contact on CN301 (relay or PhotoMOS) | NTS-400P-SPEC 2026-03-26 |
-| Inverter / pack fan | 80 × 80 × 15 mm 12 V (exact part not chosen ⚠️), centre y 0, z 270, x −165.75…−150.75, in line with charger and inverter (Chris, 2026-12-01, MB-15); on the inverter's CN100 ⚠️ (12 V, 0.4 A max); 4 fan screws from outside |
+| Inverter / pack fan | 80 × 80 × 15 mm 12 V (Same Sky CFM-8015CF-130-301, bought with cable C09), centre y 0, z 270, x −165.75…−150.75, in line with charger and inverter (Chris, 2026-12-01, MB-15); on the inverter's CN100 ⚠️ (12 V, 0.4 A max); 4 fan screws from outside |
 | Pack fan | **none** (NF-A14 dropped) ⚠️ pending the cooling re-run | converters.md §4 |
 
 ## 3. Envelope

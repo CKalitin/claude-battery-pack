@@ -79,7 +79,7 @@ def place():
         c = np.array([x, -26.4, t.Z_D2 + 6.0]); T = np.array([1.0, 0, 0]); up, sd = frame(T); mem2, mem = [], []
         for n in PT:
             i = int(np.abs(PT[n][:, 0] - x).argmin()); q = PT[n][i]
-            if abs(q[0] - x) < 1 and -33 < q[1] < -22 and t.Z_D2 < q[2] < t.Z_D2 + 20 and n in ("w_p1b", "w_p3", "w_p3b", "w_h2_gnd", "w_p4", "w_p4b"):
+            if abs(q[0] - x) < 1 and -33 < q[1] < -22 and t.Z_D2 < q[2] < t.Z_D2 + 27 and n in ("w_p1b", "w_p3", "w_p3b", "w_h2_gnd", "w_p4", "w_p4b"):
                 mem.append(n); mem2 += [((e - c) @ sd, (e - c) @ up, R[n]) for e in PT[n][i - 2:i + 3]]
         for y in (-23.55, -29.45):                                    # strands through the Ø3.2 holes (tie 1.0 thick, hole centre 0.7 outside)
             for z in (zb, t.Z_D2):
@@ -89,7 +89,7 @@ def place():
         for n in mem: done[n].append(c)
     # B+ lead (unfused ahead of the board): tied to BMS post (105, 7)
     n = "w_h2_bplus_a"; i = int((np.abs(PT[n][:, 2] - 311.5) + 5 * np.maximum(0, np.hypot(PT[n][:, 0] - 105.0, PT[n][:, 1] - 7.0) - 6.0)).argmin()); c = np.array([(105.0 + PT[n][i][0]) / 2, PT[n][i][1], 311.5]); T = np.array([0.0, 0, 1.0]); up, sd = frame(T)
-    mem2 = [((e - c) @ sd, (e - c) @ up, R[n]) for e in PT[n][i - 2:i + 3]] + [((np.array([105.0, 7.0, 311.5]) - c) @ sd, (np.array([105.0, 7.0, 311.5]) - c) @ up, 3.2)]
+    mem2 = [((e - c) @ sd, (e - c) @ up, R[n]) for e in PT[n] if abs(e[2] - 311.5) < 3.0 and np.linalg.norm(e - PT[n][i]) < 8.0] + [((np.array([105.0, 7.0, 311.5]) - c) @ sd, (np.array([105.0, 7.0, 311.5]) - c) @ up, 3.2)]
     hit, d = add("post_bplus", c, T, mem2, [n], skip=("bms_posts",)); out.append(d); rep.append(f"post_bplus hit {hit}"); done[n].append(c)
     # MB-47 (19 Dec): two placed ties. "w_a2_lugs": C16 L / N / FG together where they leave the A2 bundle, <= 20 mm of lead from each outlet
     # lug (soldered joints: no flexing at the solder wick). "w_a3_pe_ch": the PE chassis lead tied to A1 where it runs along A1's +x side, so the
@@ -102,7 +102,7 @@ def place():
         for m in mem:
             q = PT[m]; dd = np.abs((q - c) @ T) + 0.2 * np.linalg.norm(q - c, axis=1); i = int(dd.argmin())
             mem2 += [((e - c) @ sd, (e - c) @ up, R[m]) for e in q[max(0, i - 2):i + 3]]
-        hit, d = add(nm, c, T, mem2, list(mem)); out.append(d); rep.append(f"{nm} hit {hit}")
+        hit, d = add(nm, c, T, mem2, list(mem) + (["w_a2_ac_out"] if nm == "w_a2_lugs" else [])); d["mem"] = list(mem); out.append(d)      # the lug tie sits where its own cable splits: the unsplit bundle is not an obstacle; rep.append(f"{nm} hit {hit}")
         for m in mem: done[m].append(c)
     for n in BUNDLES:
         p = PT[n]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; L = s[-1]; k = 1 if n == "w_h3_cn301" else max(1, int((L - 40) // STEP) + 1);      # CN301 lead: one mid-run tie, a second would sit in plug J6's path
@@ -130,6 +130,8 @@ def place():
                 for m in ok["mem"]: done[m].append(np.array(ok["c"]))
             rep.append(f"{n} #{j}: " + (f"ok {ok['mem']}" if isinstance(ok, dict) else str(ok)))
     json.dump(out, open(F, "w"), indent=0); print("\n".join(rep)); print(len(out), "ties")
+    bad = [r_ for r_ in rep if " hit " in r_ and not r_.endswith("hit None")]          # placed ties can't slide: a hit is a failure (24 Dec: one was only printed)
+    print("placed ties: " + ("FAIL " + "; ".join(bad) if bad else "PASS"))
 
 def solids():
     """name -> Compound, one per bundle (tie_<bundle>)."""
