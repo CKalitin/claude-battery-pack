@@ -1,19 +1,19 @@
-# main-battery handoff (22 Dec 2026, rewritten)
+# main-battery handoff (24 Dec 2026, rewritten)
 **Goal:** the Claude battery pack, v17 option D. See `README.md`, `decisions.md`, `versions/v17-option-d/README.md`.
 
-**Current answer:** CAD published (https://projects.ckalitin.com/p/battery/3d). Orders wait on Chris (MB-28–33, MB-49).
+**Current answer:** NOT ready to order. Both final reviews (24 Dec, MB-52) say NOT RELEASABLE. Nothing may be paid or cut: MB-31, MB-44 and MB-48 are on hold.
 
-## Exact next step
-Run y CLEAN (22 Dec): solid deck 1 (no stud holes), stud 15.2 mm (Chris photos), relay push-ons real size, all 10 AWG at 1332-10 (OD 4.45 allow, bend R 13.4 in route_arcs and harness17.R10), relay at post (-132, -6). Lengths sent to pcb and MB-48 (C10 81, C11 253, C05 109/85/107). Waiting: pcb cut lengths; Chris picks A on MB-49. Then SCS order (MB-31). Full run from scratch: run_tower17 --export, wire_router 8, route_arcs 3 w_p1a,...,w_p4, then SKIP_ROUTE=1 full_run.sh. Allowed: w_p2 touching H1 leads (1.7 mm).
-
-## MB-49 (Chris: pick A)
-Studs ~19 mm above the can (caliper), boss 3.4, so 15.2 above the face; deck 1 at 21.3: ~6 mm clear. Raising +4.5 failed (run q).
-
-## Answered 22 Dec
-Docan's 7 free busbars (~1 mm Al): not used, keep SCS copper. Inverter photos match (PP45 pairs, 40 A blade fuse, CN500 AC end); ⚠️ the M-screw by the PP45 not checked against our earth wiring. MB-37 border closed (paid nothing).
+## Exact next step: redesign (CAD not started)
+Reviews: `docs/reviews/2026-12-24-final-fab.md`, `-build.md`.
+1. **Cell thickness:** model CELL_T 36.7; EVE rev E 36.35 +/-0.50 (checked). Keep the enclosure and front datum fixed (STACK_L also sets TRAY_X and XL0), move cells and rear end plate, slot the rear features and pack busbars. Final value needs Chris's clamped-stack measurement.
+2. **Inverter:** no base plate (checked, spec p. 6 and photo). Spacers >= 3 mm, screws from above into deck 2; keep deck 2's height. maker-rules row 72 is a false PASS. Re-check BMS tails to inverter >= 7 mm.
+3. **C13/C14:** two 10 AWG each (2 x 2 PP45, 2 x 40 A fuses); choose the pack-end ring.
+4. Mylar cap holes, G10 floor slots, pack-bar seat height: fab M1 to M3, still to check myself.
+5. Full run, new lengths to pcb (C16, C06, C09, C02), rebuild the SCS cart, fresh review.
+Waiting on Chris (MB-52): stack, terminal and collar measurements; inverter continuity (CN500-1 to DC minus beeps = delete C16's FG). pcb checks the flex against the shorter stack. Later: one-evening build plan (decisions.md, 24 Dec).
 
 ## How the power leads work now
-- C10 to C14 are straight runs and true arcs at 3 x OD (R 17.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py` (compiled; about 5 to 10 min a wire). `harness17.DRESSED` keeps `wire_router.py` from moving them.
+- C10 to C14 are straight runs and true arcs at 3 x OD (R 13.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py` (compiled; about 5 to 10 min a wire). `harness17.DRESSED` keeps `wire_router.py` from moving them.
 - If an end moves by more than 0.1 mm, `harness17.py` prints "ends moved, re-run route_arcs.py".
 - C14 goes round deck 2's rear end, so the 19 Dec deck-2 notch is deleted. The relay didn't move.
 
