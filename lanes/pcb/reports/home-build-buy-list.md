@@ -70,7 +70,7 @@ You already have the red, blue and yellow insulated-terminal crimper. It fits li
 ## Check before building
 
 - **Measure the 10 AWG wire when it arrives.** It must be 3.05 to 4.45 mm over the insulation; the listing says 3.68.
-- **C10's push-on holds two wires:** C10 and C05's thin sense wire. ⚠️ Panduit doesn't list that pair, so crimp 2 samples first and pull each wire on its own: the 10 AWG must hold 356 N and the thin one 36 N. Build C10 only if both hold. Then shrink 20 mm of the 3/8 heat shrink (line 13) over both wires behind the push-on, so the thin wire isn't bent at the crimp.
+- **C10's push-on holds two wires:** C10 and C05's thin sense wire. ⚠️ Panduit doesn't list that pair, so strip 19 mm of the thin wire, fold the bare strands back on themselves, and lay the fold beside the thick wire. Crimp 2 samples this way first and pull each wire on its own: the 10 AWG must hold 356 N and the thin one 36 N. Build C10 only if both hold. Then shrink 20 mm of the 3/8 heat shrink (line 13) over both wires behind the push-on, so the thin wire isn't bent at the crimp.
 - **C10 and C12 at the charger:** no ferrules. Bare 10 AWG, stripped 12 to 13 mm, not tinned, straight into the clamp.
 - **C14's small ring (line 20):** before cutting the wire, try the M4 screw in the first ring, then measure the sleeve's diameter and how far it starts from the hole centre.
 - **C13 and C14:** check the plugs against the inverter's own connector.

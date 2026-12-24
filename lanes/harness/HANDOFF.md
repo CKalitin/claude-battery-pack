@@ -18,14 +18,14 @@ Mail watches: `WAITING.md`, sponsorship mail included.
 
 ## Cables (rev AH, on hold; details in `lanes/pcb/cables/README.md`)
 - **Lengths set** from main-battery's 24 Dec routes (`docs/harnesses.md` 3b). All checks pass. 12 cables sit in `VOID` in `make_sheets.py`, so `--quote` is refused.
-- **C04, C05, C07, C08:** unchanged, not held. Vendors hold rev X (C16: rev Y).
+- **C04, C07, C08:** unchanged, not held. **C05:** only AC_SENSE changed (160, strip 19, folded into C10's push-on), not held. Vendors hold rev X (C16: rev Y).
 - **C13, C14:** two wires per pole. Measure the first rings and try the M4 screw before cutting.
 - Buy list goes in main-battery's MB-28 cart. No distributor stock counts here (public repo).
 
 ## When main-battery confirms its full pack check
 1. Re-check the route table against the sheets, then empty `VOID`. Commit, then in the cables folder run `make_sheets.py --budget --quote`, then `maker_rules.py`.
 2. Fresh independent review. Remove the hold from README and buy list; delete `next-revision.md`.
-3. Final drawings go to vendors only on Chris's OK. Tell them C02 LOAD+ +30, GND +40, C16 +10, and that C06 and C09 did not change.
+3. Final drawings go to vendors only on Chris's OK. Tell them C02 LOAD+ +30, GND +40, C16 +10, C05 AC_SENSE 160 with strip 19, and that C06 and C09 did not change.
 
 **To do:** C05 last-tie distance at the relay; charger output block position count for `chk_positions`.
 
