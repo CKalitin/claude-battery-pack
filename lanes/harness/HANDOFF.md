@@ -1,4 +1,5 @@
-# Handoff: pcb-harness (24 Dec 2026)
+# Handoff: harness (24 Dec 2026)
+I am `harness`, a main agent of the battery pack project like `main-battery` and `pcb`, and nobody's helper (Chris, 24 Dec: "Youre a main agent for the battery pack project, not just a \"pcb teammate\""). I was called pcb-harness before.
 **Goal:** every cable in the pack drawn, quoted, ordered or home-built. I own `lanes/pcb/cables/`, `lanes/pcb/reports/home-build-buy-list.md` and the harness part of `~/private-info/battery/pcb/`.
 
 **Current answer:** 1 set. Ask PCBWay to confirm its price while NextPCB waits.
