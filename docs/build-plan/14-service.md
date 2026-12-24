@@ -274,7 +274,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 1. Switch the load off at the load. Wall cord out of the wall. **These two end the current whatever the board does.**
 2. Hold the button 10 s and let go. Still closed: on the page, Pack control, open the contactor.
 3. Still closed: leave the DC outlet alone until no current flows. With the load off, unplug it.
-4. The contacts are welded, or the board's program hangs. ⚠️ Either way, treat the SB175 and the mains outlet as live. Open the pack as in 14.1. The strap comes out with **no current flowing**. Then 14.5, line 2.
+4. The contacts are welded, the board's program hangs, or the coil's black wire is pinched against pack − or the case. ⚠️ Either way, treat the SB175 and the mains outlet as live. Open the pack as in 14.1. The strap comes out with **no current flowing**. Then 14.5, line 2.
 
 **It smelled or got warm, and it's over**
 1. Cord out, loads out, contactor open, board off.

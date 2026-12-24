@@ -65,6 +65,8 @@ From the vector data of MEAN WELL's derating curve (NTS-400P-SPEC 2026-03-26, pa
 
 - **Fan across the coil: an open coil would look healthy.** The board finds one only at rest, from the coil's low side being low. The fan pulls that line up, so the check is lost, at boot and after every opening. With open contacts and no load the page would say "closed" for about 37 s; with the charger running, until the wall power goes.
 - **Fan behind the contactor: precharge fails.** 1.7 to 2.6 V across R911 never gets under the 1.0 V limit, and the self-test fails too.
+- **One more wire that can hold the contactor closed** (pcb, 24 Dec, `lanes/pcb/bms/design/parts/gv14-driver.md` section 12): the fan's black lead is the coil's low side itself. Chafed or pinched against pack minus, it closes the contactor, and the board can't open it. Today only C04 and the coil's own lead carry that risk.
+- pcb's other findings: with at least one good diode the release isn't slowed; with both shorted a coasting fan could hold the contactor in; a Schurter SPT 5x20 1 A time-lag fuse at the splice would open well before F201 (calculated).
 - **It wouldn't raise the current limit anyway.** The firmware can't see whether a fan turns, and a failed fan is silent, so the limit has to hold without airflow with or without this change.
 
 **If the temperature run shows that airflow is needed:** the feed may touch neither the coil's low side nor LOAD+. One idea, not worked out ⚠️: from the fused B+ through a thermal switch at the strap. A switch stuck closed would draw about 4 Ah a day from a pack that is off. A fan output with a speed signal on the next board version would also let the firmware see the fan.
