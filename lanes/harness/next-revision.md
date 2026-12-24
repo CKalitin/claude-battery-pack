@@ -16,3 +16,6 @@ Unfused length = cut - 14.3 (housing end) - 15.0 (ring end) + 31 (board copper),
 
 ## Settled with main-battery (1374)
 - The splice crimp and the inlet soldering happen at step 17 with the lid upside down on the bench beside the pack's front end, on the 150 mm loops. Before that the Z-strap comes out and dry cardboard covers the open top. main-battery writes this into step 17.
+
+## Asked main-battery (24 Dec, about 1375): C17's front M4 rings
+Go back from the bare P18-8R-C to the insulated PN18-8R-C, so Chris's red crimper does it and the CT-200 (CAD 125) isn't bought. The bare ring was chosen only to clear the light pipe, deleted 4 Dec. main-battery checks the longer sleeve (about 17.6 mm from the stud, was 14) in the CAD. Once it confirms: C17 sheet, `R4_PN` in `make_sheets.py`, buy-list line 2 and the tools table.
