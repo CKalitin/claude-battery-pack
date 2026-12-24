@@ -157,7 +157,7 @@ Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, 
 1. Photograph every cell. Scan its QR code, log the date code, and check all are from one batch.
 2. Measure OCV and 1 kHz AC IR for each cell. Accept AC IR ≤ 0.5 mΩ and OCV spread ≤ 20 mV ⚠️ (threshold to confirm).
 3. Check the terminal thread with an M4 and an M6 screw by hand. Record the result in §3 and `v14-baseline.md`.
-4. Pair cells by IR: sort them, then pair 1–2, 3–4 and so on. Put the pairs in series positions.
+4. Pair cells by IR: sort them, then pair 1–2, 3–4 and so on. Put the pairs in series positions. Then, among the orders that keep those pairs, pick the one with the smallest flex tap offsets: `lanes/pcb/flex/stack_check.py` (thinnest cells at the two ends of the stack). Do this before the stack is clamped.
 5. Top-balance all 8 cells in parallel to 3.65 V, rest them, then bolt the pairs together.
 6. Run a capacity test on at least 2 cells at 0.5C ⚠️ (rig not designed yet). Also check the burst current on one pair if T4 is still open.
 
@@ -193,5 +193,5 @@ Chris's caliper photos (IMG_2225 to IMG_2232, in order), one per cell, near the 
 | C07 | 2232 | 36.55 | 3.22 |
 
 - Sum 291.4 mm, average 36.43, spread 0.25. All within EVE's 36.35 ±0.50. The model's 8 × 36.35 is 290.8.
-- The flex passes at 290.7 mm or more, clamped. Margin 0.7 mm on this sum, only 0.09 mm per cell. ⚠️ Open: the caliper's reading with its jaws closed (an error repeats 8 times) and the shrink under clamping.
+- The flex passes at 290.7 mm or more, clamped, **and only in a suitable cell order** (pcb, 24 Dec; re-run by main-battery, same numbers). Loss per cell each order can take: number order 0.00 mm; best order (C00, 36.55, C01, 36.55, 36.40, 36.55, 36.40, C02) 0.10 mm; worst order already 0.04 mm over. IR pairing comes first. If the closed caliper or clamping takes more than 0.10 mm per cell, the busbars' M3 tap holes move. ⚠️ Open: the caliper's reading with its jaws closed (an error repeats 8 times) and the shrink under clamping.
 - Ruler photos of the loose stack (IMG_2233, 2239): the top edge reads about 291 mm, but the ruler stands behind the front face and its zero is not at the table, so they are not accurate enough to settle the 0.7 mm.
