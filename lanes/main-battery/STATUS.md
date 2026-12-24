@@ -1,4 +1,4 @@
-Current task: one-night build (Chris, 24 Dec): one ranked list of what removes real build minutes, for ops, then one question to Chris (MB-58)
+Current task: ops 1758: heat of the main fuse path over time (helper), G10 key beside the 5191 drawn and audited, then lid stud merge, full CAD check, reviewer, SendCutSend price
 Blockers: none
-Next step: merge the three helpers' reports (one-way parts, design cuts, features against a simple pack) and the CAD check; send ops the list with two versions (strict night; sub-assemblies on earlier days)
-Last result: independent estimate of the shortened build: 27 h likely, 37 h bad case for two people (about 22 h builder); interference none with 25.5 mm series bars, other checks still running
+Next step: heat verdict, merge the lid stud, heavy full run, independent after-column, new cart price to ops
+Last result: 15:54: worst-case gap across the main fuse at least 2.5 mm with the key (stops the block at about 3.5 degrees); one-piece power unit works in partial checks, not merged (build choice open)

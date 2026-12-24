@@ -1,0 +1,93 @@
+unit 126
+== rigid parts, front plate off: straight over each other: least height gap at rest -15.07 mm
+   IN THE WAY: bolt_nodeA / shunt_bar: 1.8 mm2, 15.07 deep
+   side gap  0.00  bolt_nodeA / shunt_bar at x -132.7 y -63.0 z 254
+   side gap  1.20  bolt_5191 / deck1 at x 121.4 y 8.7 z 218
+   side gap  1.20  bolt_5191 / g10_bay at x 133.7 y -3.9 z 248
+   side gap  1.50  bus_pack_neg / deck1 at x -143.8 y -48.6 z 218
+   side gap  1.50  pe_nut_AR / deck1 at x -119.2 y -80.7 z 218
+   side gap  1.50  pe_nut_BF / deck1 at x 130.1 y 80.4 z 218
+   side gap  1.50  pe_nut_BR / deck1 at x -123.1 y 80.4 z 218
+   side gap  2.10  bus_pack_pos / deck1 at x 128.6 y 7.8 z 218
+   side gap  2.10  w_pe_brl_AR / deck1 at x -131.8 y -79.2 z 218
+   side gap  2.10  w_pe_brl_BF / deck1 at x 142.4 y 78.9 z 218
+   side gap  2.10  w_pe_brl_BR / deck1 at x -135.4 y 78.9 z 218
+   side gap  2.12  bus_pack_pos / g10_bay at x 107.9 y -19.8 z 248
+   height gap -15.07  bolt_nodeA / shunt_bar
+   height gap -0.00  so_deck1 / deck1
+   height gap  0.00  bus_pack_neg / shunt_bar
+   height gap  1.25  screws_term / deck1
+   height gap  2.54  bus_pack_pos / contactor_gv141bax
+   height gap  3.27  bus_pack_neg / shunt_pcb
+   height gap  7.60  screws_term / chg_brackets
+   height gap  7.60  screws_term / charger_npb360
+   height gap 15.18  flex_flat / screws_d2_bot
+   height gap 15.68  bus_pack_neg / screws_bay_bot
+   height gap 15.68  bus_B / screws_d2_bot
+   height gap 15.68  bus_pack_pos / screws_bay_bot
+   height gap 15.90  bus_A / screws_d2_bot
+   height gap 15.93  screws_tap / deck1
+
+unit 126
+== leads in final routes: straight over each other: least height gap at rest -87.16 mm
+   IN THE WAY: body_half_B / w_a1_ac_rib: 25.6 mm2, 87.16 deep
+   IN THE WAY: body_half_A / w_p2: 10.7 mm2, 45.56 deep
+   side gap  0.00  body_half_B / w_a1_ac_rib at x 116.3 y 81.6 z 238
+   side gap  0.00  body_half_A / w_p2 at x -53.8 y -82.2 z 280
+   side gap  3.00  body_half_A / tie_w_h3_coil at x 149.6 y -81.9 z 282
+   side gap  3.13  w_pe_brl_BR / w_p1a at x -137.8 y 78.9 z 276
+   side gap  3.60  body_half_A / w_p4b at x -9.7 y -81.9 z 264
+   side gap  3.60  body_half_A / w_h3_coil at x 146.9 y -81.9 z 300
+   side gap  3.90  body_half_A / w_p1b at x 46.4 y -81.9 z 286
+   side gap  4.50  body_half_B / w_p1b at x -125.5 y 81.6 z 314
+   side gap  5.10  pe_nut_BF / w_a1_ac_rib at x 128.6 y 82.2 z 238
+   side gap  5.40  body_half_B / w_p1a at x -140.5 y 81.6 z 276
+   side gap  5.69  pem_bond_clinch / w_a1_ac_rib at x 128.9 y 84.0 z 238
+   side gap  5.73  pem_body_lid / w_h3_coil at x 145.4 y -84.0 z 306
+   height gap -87.16  body_half_B / w_a1_ac_rib
+   height gap -45.56  body_half_A / w_p2
+   height gap 39.22  screws_term / w_p2
+   height gap 44.79  bus_A / w_p2
+   height gap 45.12  screws_term / w_p4
+   height gap 47.97  cell_1 / w_p2
+   height gap 52.68  mylar_cap / w_p1a
+   height gap 52.93  cell_1 / w_p1a
+   height gap 56.11  flex_flat / w_p1a
+   height gap 59.46  flex_flat / w_p2
+   height gap 62.62  bus_pack_neg / w_p4
+   height gap 65.13  cell_2 / w_p4
+   height gap 65.36  flex_flat / w_h1_shunt
+   height gap 65.67  bus_pack_neg / w_p2
+unit 126
+== against LED board + front plate, if they are on first: straight over each other: least height gap at rest -88.57 mm
+   IN THE WAY: ledboard_hdr / tie_w_h3_coil: 0.4 mm2, 24.51 deep
+   IN THE WAY: ledboard_hdr / deck1: 35.8 mm2, 88.57 deep
+   side gap  0.00  ledboard_hdr / deck1 at x 153.5 y -68.4 z 216
+   side gap  0.00  ledboard_hdr / tie_w_h3_coil at x 152.9 y -75.0 z 280
+   side gap  9.90  ledboard_f / deck1 at x 165.8 y 39.3 z 216
+   side gap 10.50  plate_front_pem / deck1 at x 166.4 y 73.8 z 216
+   side gap 13.20  w_pe_brl_F1 / deck1 at x 169.1 y 57.0 z 216
+   side gap 13.20  w_pe_brl_F2 / deck1 at x 169.1 y 63.6 z 216
+   side gap 14.40  diffuser_f / deck1 at x 170.3 y -6.9 z 216
+   side gap 14.40  pe_nut_F / deck1 at x 170.3 y 76.5 z 216
+   height gap -88.57  ledboard_hdr / deck1
+   height gap -24.51  ledboard_hdr / tie_w_h3_coil
+
+{'bay': (np.float64(1.54), [34.0, -47.0, 272.0]), 'deck2': (np.float64(1.18), [-4.0, 25.0, 297.0]), 'charger': (np.float64(1.37), [-26.0, 31.0, 246.0]), 'deck1': (np.float64(0.55), [-0.0, 1.0, 218.0])} unit 4.64
+1 g down           now  max down 0.109 up 0.005 mm, stress 99.5% 1.9 max 3.0 MPa; edge at node A -0.011 at contactor -0.008 foot -0.006; reactions {(152, -48): 12.3, (152, 55): 11.0, (-149, -55): 9.8, (-149, 48): 12.4}
+1 g down           unit max down 0.093 up 0.004 mm, stress 99.5% 1.5 max 2.5 MPa; edge at node A -0.007 at contactor -0.007 foot -0.004; reactions {(152, 12): 3.6, (152, 55): 9.0, (-149, -12): 9.0, (-149, 48): 8.0, (152, -48): 10.7, (-149, -55): 5.4}
+3 g down           now  max down 0.326 up 0.014 mm, stress 99.5% 5.8 max 9.1 MPa; edge at node A -0.032 at contactor -0.024 foot -0.019; reactions {(152, -48): 37.0, (152, 55): 33.0, (-149, -55): 29.4, (-149, 48): 37.3}
+3 g down           unit max down 0.279 up 0.011 mm, stress 99.5% 4.5 max 7.5 MPa; edge at node A -0.020 at contactor -0.020 foot -0.012; reactions {(152, 12): 10.7, (152, 55): 26.9, (-149, -12): 27.0, (-149, 48): 24.0, (152, -48): 32.1, (-149, -55): 16.2}
+3 g +y & 1 g down  now  max down 0.075 up 0.274 mm, stress 99.5% 4.0 max 7.1 MPa; edge at node A +0.021 at contactor +0.008 foot -0.006; reactions {(152, -48): -11.9, (152, 55): 37.7, (-149, -55): -19.8, (-149, 48): 39.6}
+3 g +y & 1 g down  unit max down 0.092 up 0.393 mm, stress 99.5% 3.8 max 6.8 MPa; edge at node A +0.066 at contactor +0.104 foot +0.021; reactions {(152, 12): -23.9, (152, 55): 51.2, (-149, -12): -38.2, (-149, 48): 56.5}
+3 g -y & 1 g down  now  max down 0.483 up 0.019 mm, stress 99.5% 7.4 max 12.0 MPa; edge at node A -0.042 at contactor -0.024 foot -0.006; reactions {(152, -48): 36.6, (152, 55): -15.7, (-149, -55): 39.4, (-149, 48): -14.7}
+3 g -y & 1 g down  unit max down 0.437 up 0.013 mm, stress 99.5% 6.4 max 9.7 MPa; edge at node A -0.030 at contactor -0.020 foot -0.005; reactions {(152, 12): 0.8, (152, 55): -17.1, (-149, -12): 15.6, (-149, 48): -23.4, (152, -48): 35.7, (-149, -55): 34.0}
+3 g +x & 1 g down  now  max down 0.173 up 0.012 mm, stress 99.5% 2.9 max 5.4 MPa; edge at node A -0.011 at contactor -0.014 foot -0.012; reactions {(152, -48): 22.9, (152, 55): 23.2, (-149, -55): 0.7, (-149, 48): -1.3}
+3 g +x & 1 g down  unit max down 0.152 up 0.006 mm, stress 99.5% 2.4 max 4.5 MPa; edge at node A -0.008 at contactor -0.012 foot -0.007; reactions {(152, 12): 6.5, (152, 55): 19.6, (-149, -12): -2.6, (-149, 48): -1.4, (152, -48): 20.2, (-149, -55): 3.3}
+3 g -x & 1 g down  now  max down 0.051 up 0.005 mm, stress 99.5% 1.3 max 2.8 MPa; edge at node A -0.010 at contactor -0.002 foot -0.001; reactions {(152, -48): 1.8, (152, 55): -1.2, (-149, -55): 18.9, (-149, 48): 26.2}
+3 g -x & 1 g down  unit max down 0.041 up 0.002 mm, stress 99.5% 0.9 max 1.7 MPa; edge at node A -0.005 at contactor -0.001 foot -0.001; reactions {(152, 12): 0.6, (152, 55): -1.7, (-149, -12): 20.6, (-149, 48): 17.5, (152, -48): 1.2, (-149, -55): 7.4}
+3 g up (net)       now  max down 0.014 up 0.326 mm, stress 99.5% 5.8 max 9.1 MPa; edge at node A +0.032 at contactor +0.024 foot +0.019; reactions {(152, -48): -37.0, (152, 55): -33.0, (-149, -55): -29.4, (-149, 48): -37.3}
+3 g up (net)       unit max down 0.017 up 0.494 mm, stress 99.5% 5.9 max 9.5 MPa; edge at node A +0.063 at contactor +0.177 foot +0.054; reactions {(152, 12): -66.0, (152, 55): -1.6, (-149, -12): -61.6, (-149, 48): -7.6}
+
+front +12 [(0.7, 'mylar_cap'), (2.2, 'g10_spacers'), (9.5, 'bus_C'), (21.7, 'screws_term'), (22.9, 'g10_bay'), (25.4, 'bolt_5191'), (30.8, 'bus_pack_pos'), (39.5, 'screws_panelmount'), (63.6, 'screws_front')]
+rear -12 [(0.8, 'g10_spacers'), (2.0, 'mylar_cap'), (6.2, 'fan_8015'), (10.1, 'posts_d2'), (10.6, 'screws_d2_bot'), (10.7, 'bus_pack_neg'), (12.9, 'bay_standoffs'), (12.9, 'screws_bay_bot'), (21.7, 'screws_term'), (21.8, 'screws_bay_top'), (22.3, 'screws_fan'), (22.6, 'flex_ccs')]

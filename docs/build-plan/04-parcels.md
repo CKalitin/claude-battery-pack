@@ -195,7 +195,7 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 | Code | Part | Buy / need | How to recognise it | Check | Goes to | If wrong |
 |---|---|---|---|---|---|---|
 | [P7] ×1 | Fuse block Blue Sea 5191 | 1 / 1 | one stud, 61.9 mm long, a hole for an M10 bolt <!-- src: lid/contactor docs; Blue Sea 5191 --> | supplied nut is in the bag and runs down by hand | 8, then 11 | keep the supplied nut: the stud's thread isn't confirmed as M8 ⚠️ |
-| [P8] ×1 | Double fuse block Blue Sea 2151 | 1 / 1 | two studs, 88.5 × 20 mm | two supplied nuts | 8, then 9 | |
+| [P8] ×1 | Double fuse block Blue Sea 2151 | 1 / 1 | two studs, 88.5 × 20 mm; **turn it over: under the two studs there must be only plastic, no bare metal** <!-- src: worst_gaps17.py SEEN: the model has the stud ends 1 mm above the + rail --> | two supplied nuts | 8, then 9 | bare metal under a stud: stop and ask, it would touch the + rail and go round that fuse |
 | [P9a] ×1 | Fuse **250 A**, Blue Sea 5189 | 1 / 1 | small cube with a hole through it | 250 printed | 8, then 12 | |
 | [P9b] ×1 | Fuse **50 A**, 5177 | 1 / 1 | same body | 50 printed | 8, then 11 | |
 | [P9c] ×1 | Fuse **30 A**, 5175 | 1 / 1 | same body | 30 printed | 8, then 11 | |
@@ -354,7 +354,8 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 | [X7] ×1 | Floor under the cells | 323.3 × 131.8 | 3.2 | 2 holes 4.5, slots, open forks at the ends | longest glass-fibre board |
 | [X9] ×1 | Deck 1 | 312.0 × 158.0 | **6.35** | two large windows, 13 round holes | the only thick glass-fibre board |
 | [X10] ×1 | Deck 2 | 269.5 × 113.0 | 3.2 | 4 pilot holes 2.5 for the inverter, 12 others | |
-| [X11] ×1 | Bay plate | 302.0 × 86.0 | 3.2 | three hexagon pockets, a cut-out with two round bays | narrowest board |
+| [X11] ×1 | Bay plate | 305.5 × 104.0 | 3.2 | three hexagon pockets, a cut-out with two round bays, a 9.7 × 3.9 slot in a tongue at the front | long board with one big corner missing |
+| [X23] ×1 | G10 key | 51.5 × 25.9 | 3.2 | none | small stepped piece with one tab: goes beside the main fuse block |
 | [X12] ×1 | Film over the cell tops | 290.9 × 130.4 | 0.25 | 16 round windows, 8 rectangular ones | clear film with holes |
 | [X13] ×13 | Films between the cells | 130.3 × 195.5 | 0.25 | none | plain rectangles; 9 used, 4 spare |
 | [X22] ×1 | Diffuser, white acrylic | 163.6 × 264.9 | 3 | 4 holes 3.4 | white, in paper or film |

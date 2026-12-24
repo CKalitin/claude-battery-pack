@@ -44,6 +44,7 @@ Red lead in the V socket for the voltage lines. For the resistance lines, measur
 | Check | How | Limit | Reading |
 |---|---|---|---|
 | Module voltage, + pack bar to − pack bar | red on the main fuse block's M10 nut (lift the Kapton's edge), black on pack minus | 12.0 to 13.6 V ⚠️ my window for resting cells | `reading ____ V` |
+| **G10 key beside the main fuse block** | look down between the block and the in-bar, and push the key with a plastic stick | it stands in its slot along the whole block and doesn't tip; at least 5 mm from the block's foot to the in-bar. **No key: stop, no fuse** <!-- src: bay17.g10_key; worst_gaps17.py --> | `done ____`, `____ mm` |
 | Fuse seat stud is dead | red on the 5191 stud, black on pack minus | 0 V <!-- src: README 8: "isolated stud design" --> | `reading ____ V` |
 | DC outlet is dead | red on the SB175 contact marked +, black on the one marked − | under 1 V <!-- src: selftest.c P1, LOAD+ under 1.0 V --> | `reading ____ V` |
 | Strap foot is not joined to the SB175 | ohms, strap foot bolt to the SB175 contact marked + | no beep: the contactor is open | `reading ____ Ω` |
@@ -139,12 +140,12 @@ The heat-shrink in the orders is too narrow for this strap: 3/8 inch goes round 
 2. Cover everything except the fuse block and the strap foot with dry cardboard.
 3. Peel the Kapton off the fuse seat. Leave the tape on the M10 nut if it can stay.
 4. Rub a thin film of Ox-Gard on the foot's landing spot and on the underside of the strap's foot. Wipe off what stands proud. None on the fuse or the 5191 stud.
-5. Fuse onto the 5191 stud, flat. The printed 250 stays readable.
+5. **Is the G10 key standing beside the block? Only then** the fuse onto the 5191 stud, flat. The printed 250 stays readable. The fuse's housing reaches over the key and keeps it down.
 6. Strap over the stud, on top of the fuse. Its foot drops over the M6 bolt at the contactor's in-bar.
 7. Unwrap the B+ ring and lay it on top of the strap. **Its wire is red.** Only three things ever go on this stud: the fuse, the strap and this one thin red ring. A black one here is a fire. <!-- src: pin-check-AH section 1 --> Its wire leaves the way it lies by itself, not across the strap.
 8. Blue Sea's nut onto the stud, by hand, two turns.
 9. On the foot: disc spring, then nut, by hand, two turns. **Right way round: the hollow side of the disc faces the copper,** the raised centre faces the nut.
-10. Look from the side: strap flat on the fuse, foot flat on the bar. If one end stands off, don't pull it down with a nut. Loosen, shift, look again.
+10. Look from above: at least 5 mm of air between the block's metal foot and the strap (the model has 7). Look from the side: strap flat on the fuse, foot flat on the bar. If one end stands off, don't pull it down with a nut. Loosen, shift, look again.
 11. Top nut: **7.5 N·m**. Hold the ring with a taped finger so that it doesn't turn along. Never above 8.47 N·m, Blue Sea's limit. <!-- src: docs/torque.md Blue Sea studs 7.5, max 8.47 -->
 12. Foot nut: **8 N·m**. ⚠️ Our own calculation, no maker value. <!-- src: docs/torque.md strap foot -->
 13. Paint a stripe over each nut and onto the copper.
