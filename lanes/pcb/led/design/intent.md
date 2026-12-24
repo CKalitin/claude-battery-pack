@@ -57,7 +57,7 @@ Chris expected "only white or nothing"; the RGB part was chosen on the pcb side 
 | F1 | Front (REV B) / back | Back, centre y −72.96 z 277.9, 2.54 mm tall | Pixel (31, 0) needs the front spot. Nothing on the front taller than ~1.1 mm, so the diffuser needs no window |
 | Decoupling | As REV B | 100 nF 0603 per pixel + 2 × 22 µF 1206 (C618, C619) at J1 | Unchanged |
 
-**Power:** 617 px idle ≈ 0.62 A, 3.1 W (≈ 1 mA each, datasheet ⚠️). The BMS eFuse limit is 2.39–2.78 A, and the board is designed for 2.0 A.
+**Power:** 617 px idle ≈ 0.62 A, 3.1 W (1 mA each, 2021 datasheet; 0.5 mA in the newer one, `parts/led.md`). The BMS eFuse limit is 2.39–2.78 A, and the board is designed for 2.0 A.
 - **The firmware cap must be a current budget, not a pixel count** (review REV C M1). Half the pixels at full white is ≈ 5.2 A, which would trip the eFuse.
 - The rule: 0.62 A + Σ over pixels (R + G + B duty) × 5 mA ≤ 2.0 A, so Σ duty ≤ 276 channel-equivalents.
 - That is ≈ 15 % of the pixels at full white, or ≈ 45 % lit in one colour.
