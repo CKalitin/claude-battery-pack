@@ -1,9 +1,9 @@
 {
  "title": "Claude battery pack v17 option D",
- "version": "21e3e6d3",
+ "version": "d224d882",
  "uncommitted_cad_changes": true,
  "date": "2026-12-24",
- "model_built": "2026-12-24 11:15",
+ "model_built": "2026-12-24 18:07",
  "units": "mm",
  "up": "+z",
  "model": "pack.glb",

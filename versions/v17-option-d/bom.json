@@ -49,15 +49,15 @@
    "key": "plate_front",
    "label": "plate_front (5052 .125, hole grid, black powder coat, 1 FH-M4-12 PE stud)",
    "qty": 1,
-   "p16": 209.75,
+   "p16": 213.52,
    "f": 1.02,
-   "each": 209.75,
-   "total": 209.75,
-   "note": "live SCS cart 2026-12-24 (v17c_plate_front, MB-34 C2): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning",
+   "each": 213.52,
+   "total": 213.52,
+   "note": "live SCS cart 2026-12-24 (v17g_plate_front, 618 round holes, MB-57): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning",
    "ok": "\u2713",
    "w": 190.0,
    "h": 420.6,
-   "cut": 10829.0,
+   "cut": 10846.0,
    "bends": 0
   },
   {
@@ -331,7 +331,7 @@
    "bends": 0
   }
  ],
- "total": 1874.4900000000002,
- "total_area": 1874.4900000000002,
- "total_cut": 1874.4900000000002
+ "total": 1878.2600000000002,
+ "total_area": 1878.2600000000002,
+ "total_cut": 1878.2600000000002
 }

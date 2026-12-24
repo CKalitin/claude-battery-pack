@@ -4,10 +4,10 @@ source, antenna, fan, ...), an OWNER and the REQUIREMENT row. The check fails wh
   - a feature on a part matches no register row (orphan: geometry whose purpose was deleted elsewhere, like the 309 blank holes);
   - a row's count differs from the features found;
   - a mate is missing from the model, or does not reach into the feature (probe along the hole axis / through the cut-out centre);
-  - an active part is missing or does not line up (KiCad LED behind every pixel hole, 10 pixels under the charge slot, the antenna
+  - an active part is missing or does not line up (KiCad LED behind every pixel hole, one hole without an LED (MB-57), the antenna
     pigtail in its bulkhead hole with its coax ending at the BMS U.FL, the fan behind the fan grid).
 Positive controls (must FAIL, printed at the end): the old charge pipe slot at z 303.4 with pipe_f (no light source since tower17), and the
-a hole at node (32, 1) over the LED board's J1 header (no LED there, C2), and an un-insulated antenna bulkhead.
+a hole on an unlit text node, a charge-row hole left out, and an un-insulated antenna bulkhead.
 Inputs: the model (tower17.build, harness on) for hole axes and cut-out loops, the STLs in out_tower17/stl for mate probing (run after
 run_tower17.py --export), pcb's lanes/pcb/led/hw/led.kicad_pcb for LED positions (independent of the model), harness17_paths.json.
 Run: ~/.venvs/cad/bin/python cad/features17.py   [--dump: list every feature with the parts its axis meets, no verdict]"""
@@ -133,29 +133,26 @@ def ztop(z0):
 
 KPX = None
 def act_pixels(F):
-    """C2: every pixel hole is a 'matrix' node of spec/c2_front_nodes.json (the list pcb's re-spin places an LED on), within 0.3 mm, and
-    the counts match. KiCad cross-check pending the pcb re-spin."""
-    bad = []
-    if len(F) != len(C2M): bad.append(f"{len(F)} pixel holes vs {len(C2M)} matrix nodes in spec/c2_front_nodes.json")
-    for (d, c, a) in F:
-        e = np.min(np.hypot(C2M[:, 0] - c[1], C2M[:, 1] - c[2]))
-        if e > 0.3: bad.append(f"no LED behind hole at y {c[1]:.2f} z {c[2]:.2f} (nearest {e:.1f} mm)")
+    """MB-57: every pixel hole sits on an LED node of spec/c2_front_nodes.json and on a KiCad LED (0.3 mm), every LED has its own hole, and exactly
+    one hole, tower17.NO_LED_KJ, has no LED. The white diffuser is behind every hole."""
+    bad = []; allN = np.vstack([C2M, C2S]); y0, z0 = t.node(*t.NO_LED_KJ)
+    blind = [f for f in F if math.hypot(f[1][1] - y0, f[1][2] - z0) < 0.3]; lit = [f for f in F if not math.hypot(f[1][1] - y0, f[1][2] - z0) < 0.3]
+    if len(blind) != 1: bad.append(f"{len(blind)} holes at the no-LED node {t.NO_LED_KJ}, want 1")
+    if len(lit) != len(allN): bad.append(f"{len(lit)} lit pixel holes vs {len(allN)} nodes in spec/c2_front_nodes.json")
     if "ledboard_f" not in NAMES: bad.append("ledboard_f missing")
     K = kicad_pixels()                                          # pcb's LED REV C, placed by its 4 mounting holes (independent of tower17's grid)
-    allN = np.vstack([C2M, np.array(C2S)])
-    if len(K) != len(allN): bad.append(f"KiCad REV C has {len(K)} LEDs vs {len(allN)} nodes (matrix + slot)")
+    if len(K) != len(allN): bad.append(f"KiCad REV C has {len(K)} LEDs vs {len(allN)} nodes")
+    H = np.array([(c[1], c[2]) for (d, c, a) in lit])
     for a, b in K:
-        if np.min(np.hypot(allN[:, 0] - a, allN[:, 1] - b)) > 0.3: bad.append(f"KiCad LED at y {a:.2f} z {b:.2f} has no plate hole or slot")
-    for (d, c, a) in F:
-        if np.min(np.hypot(K[:, 0] - c[1], K[:, 1] - c[2])) > 0.3: bad.append(f"no KiCad LED behind hole at y {c[1]:.2f} z {c[2]:.2f}")
-    return bad
-def act_slot(F):
-    """the charge slot has exactly the top-row LEDs under it (>= 8, all in one row) and the white diffuser between them and the slot."""
-    bad = []
-    for (w, h, c) in F:
-        inn = [(y, z) for y, z in C2S if abs(z - c[2]) < h / 2 and abs(y - c[1]) < w / 2]
-        if len(inn) < 8: bad.append(f"slot at z {c[2]:.2f}: {len(inn)} LEDs behind it (charge bar needs >= 8)")
-        if "diffuser_f" not in NAMES or bbox("diffuser_f")[2, 1] < c[2] + h / 2: bad.append(f"slot at z {c[2]:.2f}: no diffuser behind its full height")
+        if np.min(np.hypot(H[:, 0] - a, H[:, 1] - b)) > 0.3: bad.append(f"KiCad LED at y {a:.2f} z {b:.2f} has no plate hole")
+    for y, z in H:
+        if np.min(np.hypot(allN[:, 0] - y, allN[:, 1] - z)) > 0.3: bad.append(f"no LED node behind hole at y {y:.2f} z {z:.2f}")
+        if np.min(np.hypot(K[:, 0] - y, K[:, 1] - z)) > 0.3: bad.append(f"no KiCad LED behind hole at y {y:.2f} z {z:.2f}")
+    if "diffuser_f" not in NAMES: bad.append("diffuser_f missing")
+    else:
+        B = bbox("diffuser_f")
+        for (d, c, a) in F:
+            if min(c[1] - B[1, 0], B[1, 1] - c[1], c[2] - B[2, 0], B[2, 1] - c[2]) < d / 2: bad.append(f"no diffuser behind the whole hole at y {c[1]:.2f} z {c[2]:.2f}")
     return bad
 def act_antenna(F):
     """antenna whip and bulkhead in the model, bulkhead axis on the hole, coax from the BMS U.FL ends at the bulkhead tail, and the jack is
@@ -196,10 +193,9 @@ def REGISTER():
     pix = t.front_holes()
     R = [
      # ---- front plate
-     ("plate_front", "h", (4.79, 4.81), at_yz(pix), "pixel window: one LED per hole through the white diffuser", "clear: light window, no part passes", act_pixels, "main-battery + pcb (LED board)", REQ_LED),
+     ("plate_front", "h", (4.79, 4.81), at_yz(pix), "pixel window over the white diffuser: 617 with an LED, 1 without (MB-57)", "clear: light window, no part passes", act_pixels, "main-battery + pcb (LED board)", REQ_LED),
      ("plate_front", "h", (5.49, 5.51), at_yz(t.SCREW_YZ), "shell screw ISO 7380 M4 into the body-tab tap (float for bent-tab tolerance)", ("screws_front",), None, "main-battery", "D40 shell"),
      ("plate_front", "h", (4.03, 4.05), at_yz([t.BOND_PLATE["F"]]), "PE bond stud PEM FH-M4-12", ("plate_front_pem",), None, "main-battery", "hard rule 15 / D58"),
-     ("plate_front", "c", (t.CHG_SLOT + 2 * abs(t.GRID_Y0) - t.CHG_SLOT, t.CHG_SLOT), None, "10-segment charge bar over the top pixel row", "clear: light window, no part passes", act_slot, "main-battery + pcb (fw: charge bar)", "MB-34 option C"),
      ("plate_front", "c", (t.SLOT_L, t.SLOT_H), None, "carry handle hand hole", "clear: hand", None, "main-battery", "v14 handle"),
      # ---- rear plate
      ("plate_rear", "h", (4.79, 4.81), None, "air inlet grid / look", "clear: " + REQ_GRID, None, "main-battery", REQ_GRID),
@@ -378,16 +374,20 @@ if __name__ == "__main__":
     pc_bad = 0
     import copy
     # 1. old charge pipe: slot at z 303.4 (155.6 x 3.2) with pipe_f as its mate, light from 'edge LEDs' that do not exist
-    G1 = dict(G); g = dict(G["plate_front"]); g["c"] = [f for f in g["c"] if not (abs(f[1] - t.CHG_SLOT) < 0.6 and f[0] > 100)] + [(155.6, 3.2, np.array([t.XF + t.PT / 2, 0.0, 303.38]))]; G1["plate_front"] = g
+    G1 = dict(G); g = dict(G["plate_front"]); g["c"] = [f for f in g["c"] if True] + [(155.6, 3.2, np.array([t.XF + t.PT / 2, 0.0, 303.38]))]; G1["plate_front"] = g
     f1, _ = check(G1, R)
     r1 = any("303" in s or "LEDs behind" in s or "finds no feature" in s for s in f1)
     print(f"  positive control: old pipe slot at z 303.4 (pipe_f, no light source) -> {'rejected (expected)' if r1 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r1
-    # 2. a hole planted at node (32, 1): the LED board's J1 header pin sits behind it, no LED (C2)
-    G2 = dict(G); g = dict(G["plate_front"]); y, z = t.node(32, 1)
+    # 2. a hole planted on a text node (no LED there), and a charge-row hole left out
+    G2 = dict(G); g = dict(G["plate_front"]); y, z = t.node(*sorted(t.text_mask())[0])
     g["h"] = list(g["h"]) + [(4.8, np.array([t.XF + t.PT / 2, y, z]), np.array([1.0, 0, 0]))]; G2["plate_front"] = g
     f2, _ = check(G2, R)
-    r2 = any("ORPHAN hole" in s or "no LED behind" in s or "pixel holes vs" in s for s in f2)
-    print(f"  positive control: hole at node (32, 1) over the J1 header -> {'rejected (expected)' if r2 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r2
+    r2 = any("ORPHAN hole" in s or "no LED node" in s or "lit pixel holes vs" in s for s in f2)
+    G4 = dict(G); g = dict(G["plate_front"]); y, z = t.node(t.ROWS_F - 1, 10)
+    g["h"] = [h for h in g["h"] if math.hypot(h[1][1] - y, h[1][2] - z) > 0.3]; r4 = len(g["h"]) == len(G["plate_front"]["h"]) - 1; G4["plate_front"] = g
+    f4, _ = check(G4, R); r4 = r4 and any("has no plate hole" in s for s in f4)
+    print(f"  positive control: hole planted on an unlit text node -> {'rejected (expected)' if r2 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r2
+    print(f"  positive control: one charge-row hole left out -> {'rejected (expected)' if r4 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r4
     print("  every plate hole vs an LED on pcb's LED REV C led.kicad_pcb (617 LEDs, anchored on H1-H4): checked in act_pixels")
     # 3. antenna bulkhead clamped straight onto the lid (no inner nylon flange)
     r3 = bool(isolation(plant=True))

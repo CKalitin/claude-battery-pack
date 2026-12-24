@@ -185,7 +185,7 @@ shot("x02_enclosure.png", "Enclosure: U body, lid, end plates, tabs, PEM nuts, e
 FR = {"plate_front": {"t": (90, 0, 0)}, "screws_f": {"t": (140, 0, 0)},
       "diffuser_f": {"t": (55, 0, 0)}, "ledboard_f": {"t": (25, 0, 0)}, "pem_tab_f": {"t": (-14, 0, 0)},
       "feet_f": {"t": (90, 0, -12)}}
-shot("x03_front_stack.png", "Front stack: plate (charge slot over the top pixel row), diffuser, LED board, tabs", FR,
+shot("x03_front_stack.png", "Front stack: plate (618 round holes), diffuser, LED board, tabs", FR,
      only=("plate_front", "screws_f", "diffuser_f", "ledboard_f", "tabs_f", "pem_tab_f", "feet_f"),
      view=(1.0, -1.6, 0.5), zoom=1.05,
      labels={"plate_front": ("Front plate, 21x25 holes, 7.78 mm pitch", 8, (0.5, 0, 1)),
