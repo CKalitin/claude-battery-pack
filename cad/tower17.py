@@ -902,6 +902,7 @@ def holddown_screws():
     return Compound(out)
 
 BB_W = 25.0
+BAR_W = 25.5                                                       # the three series bars, 24 Dec: SendCutSend taps nothing narrower than 1 in (25.4), so it taps their M3 now (one-night build)
 BUS_A_CUT = 4.0
 TAP_Y = TERM_OFF - 7.5
 TAP_X15, TAP_X24 = 110.34, 73.56                                  # flex taps, mm from the centre tap T3
@@ -917,10 +918,10 @@ def busbars():
     for p, name in enumerate("ABC"):
         a, b = 2 * p, 2 * p + 3
         y = cell_pos_y(2 * p)
-        bar = box(cell_x[a] - BB_W / 2, cell_x[b] + BB_W / 2, y - BB_W / 2, y + BB_W / 2, Z_BB, Z_COP)
+        bar = box(cell_x[a] - BB_W / 2, cell_x[b] + BB_W / 2, y - BAR_W / 2, y + BAR_W / 2, Z_BB, Z_COP)
         if name in "AC":                                              # 24 Dec (final-mech M2): one corner cut, 7.5 mm to the rear deck-1 standoff (was 6.2, rule 7); it also tells bus_A from bus_B. C is A turned over end for end
             xe, sg = (cell_x[a] - BB_W / 2, 1) if name == "A" else (cell_x[b] + BB_W / 2, -1)
-            bar -= Pos(0, 0, Z_BB - 1) * extrude(Polygon((xe - sg, y + BB_W / 2 + 1), (xe + sg * (BUS_A_CUT + 1), y + BB_W / 2 + 1), (xe - sg, y + BB_W / 2 - BUS_A_CUT - 1), align=None), Z_COP - Z_BB + 2, dir=(0, 0, 1))
+            bar -= Pos(0, 0, Z_BB - 1) * extrude(Polygon((xe - sg, y + BAR_W / 2 + 1), (xe + sg * (BUS_A_CUT + 1), y + BAR_W / 2 + 1), (xe - sg, y + BAR_W / 2 - BUS_A_CUT - 1), align=None), Z_COP - Z_BB + 2, dir=(0, 0, 1))
         for k in range(a, b + 1):
             if k == a:
                 bar -= cyl_z(cell_x[k], y, Z_BB - 1, Z_COP + 1, 3.3)
