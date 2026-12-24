@@ -1,5 +1,5 @@
 # Changes waiting for the next sheet revision (after rev AG)
-Hold all of these until main-battery's final wire table (expected 24 Dec, morning). No cut or crimp before that. Lengths marked ⚠️ are provisional.
+**All of these are in rev AH (24 Dec), which is on hold until main-battery's full pack check passes.** Kept as the record of sources until then; the lengths that count are in `lanes/pcb/cables/README.md`.
 
 | Cable | Change | Source |
 |---|---|---|
