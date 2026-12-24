@@ -7,7 +7,7 @@ M=[   # part, check that must fail (start of its text), old text, new text
 ("pointer","pointer's time at 360",'q>bb.x?"none":""','q>bb.x?"":""'),
 ("pointer","pointer gone at","e.style.display=bb&&p<bb.x+bb.width&&q>bb.x?\"none\":\"\";","if(bb&&p<bb.x+bb.width&&q>bb.x)e.style.display=\"none\";"),
 ("measured","a day with little energy","kwh=v=>v<100?","kwh=v=>v<0?"),
-("measured","an incomplete day says so",'l&&o<.5?"no use seen":',""),
+("measured","an incomplete day says so",'l&&o<.5?"under 1 Wh out seen":',""),
 ("measured","an incomplete day without a load",'DAY[k].pk?"at least ":"no load seen"','"at least 0 W"'),
 ("measured","the average too","On average ${used(sum(w,q=>q.out)/w.length,dq)}","On average at least ${f(sum(w,q=>q.out)/w.length/1000,1)} kWh out"),
 ("measured","day of rows: energy",'${sh?"at least ":""}${wh(E[0])}','${wh(E[0])}'),
