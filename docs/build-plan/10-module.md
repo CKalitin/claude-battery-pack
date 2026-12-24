@@ -2,7 +2,7 @@
 
 At the end you have the finished module on the bench: eight cells clamped between two aluminium plates, all five copper bars on, the sense flex screwed down, every nut tightened twice. **From step 10.8 on it is live and has no fuse.** Finished before you start: section 5 (cells sorted), section 7 (five thermistors on the flex) and section 9 (bars tapped, nuts and LED standoffs in the end plates, power bay with its own 24 h wait behind it, bay standoffs on deck 1).
 
-Work: 505 minutes in all, in two sittings or more, with a 24 h wait near the end. Safe places to stop: after 10.1, 10.2, 10.4 and 10.6, and after 10.10 (that is the 24 h wait). Don't stop in the middle of 10.8. If you stop between the gate 10.7 and 10.8, do the gate again.
+Work: 505 minutes in all, in two sittings or more, with a 24 h wait near the end. Safe places to stop: after 10.1, 10.2, 10.4 and 10.6, and after 10.10 (that is the 24 h wait). Don't stop in the middle of 10.8 or 10.9. If you stop between the gate 10.7 and 10.8, do the gate again.
 
 **The 24 h wait** after 10.10 is **our own rule**, not a maker's. EVE's specification doesn't mention one, and the cell seller gave no tightening figures at all. <!-- src: docs/torque.md "Order" line; EVE PBRI-LF105-D06-01 rev E has no retorque text --> It is there because split washers, copper and the glue in the flex settle in the first day. <!-- src: docs/torque.md row 2, adhesive creep --> The number 24 is a custom, not a measurement ⚠️. Don't shorten it: deck 1 hides these nuts for good. One wait covers all of them, because it starts when the **last** screw is tight.
 
@@ -19,13 +19,13 @@ Rear, front, near side and far side are as in section 5: rear end at your left, 
 | After step | Live metal | Voltage |
 |---|---|---|
 | 10.3 to 10.7 | each cell's own two studs | 3.2 V |
-| 10.8, first bar | near studs 1 and 2 against near studs 3 and 4 | 6.4 V |
-| 10.8, second bar | near studs 1 and 2 against far studs 5 and 6 | 9.7 V |
-| 10.8, third bar, and always after it | near studs 1 and 2 against near studs 7 and 8 | 12.9 V |
-| 10.9 | pack bar − against pack bar + | 12.9 V |
+| 10.8 | pack bar − and pack bar +, each on its own pair | 3.2 V |
+| 10.9, first bar | near studs 1 and 2 against near studs 3 and 4 | 6.4 V |
+| 10.9, second bar | near studs 5 and 6 against pack bar + | 6.4 V |
+| 10.9, bar B, and always after it | pack bar − against pack bar + | 12.9 V |
 | 10.10 | also the flex: its five screws, and the bare fingers at the end of its tail | up to 12.9 V |
 
-<!-- voltages: 2, 3 and 4 x 3.22 V; circuit solved from the STL holes, see the comment in section 5 step 5.3 -->
+<!-- voltages: 2 and 4 x 3.22 V; circuit solved from the STL holes, see the comment in section 5 step 5.3 -->
 
 ### 10.1 Dry run, with the cells still in their box
 *No README step · 45 min · live: nothing on the bench; the cells stay closed in their box*
@@ -39,7 +39,7 @@ Rear, front, near side and far side are as in section 5: rear end at your left, 
 **Tools:** every tool of 10.8 to 10.10, taped as in step 2.5; vise; a sheet of cardboard at least 350 × 200 mm; ruler; pencil.
 
 1. Draw the cell tops on the cardboard: two rows of eight dots, the rows **67 mm** apart, the dots in each row **36.7 mm** apart. <!-- src: EVE rev E Table 2, pole distance 67 ±1 mm; pitch: (291.4 + 7 x 0.254) / 8 = 36.65, rounded --> Number them 1 to 8 from the left. Write REAR at the left, FRONT at the right, NEAR on your side, FAR on the other. Write + and − beside every dot, copied from the table in step 5.3.
-2. Lay the bars on the dots in their real order: the first bar A, bar B, the second bar A turned over, pack bar −, pack bar +. Use the table in 10.8. Every hole must sit over its dot, and the three small tapped holes must all point at the middle.
+2. Lay the bars on the dots in their real order: pack bar −, pack bar +, the first bar A, the second bar A turned over, bar B last. Use the table in 10.9. Every hole must sit over its dot, and the three small tapped holes must all point at the middle.
 3. Name aloud what each bar joins: always the + of one pair with the − of the next. A bar that joins + and − of the **same** pair is a short.
 4. Lay the flex on top and find its five rings by their print. Then lift it off again.
 5. Take all the bars off and do it again as if it were live: cover on, open one bar's place, bar on by its edges, probes on, read aloud what the meter should show, cover back.
@@ -251,7 +251,7 @@ Rear, front, near side and far side are as in section 5: rear end at your left, 
 ### 10.7 Gate: before the cells are joined
 *README 0c · 20 min · live: each cell, 3.2 V between its own two studs*
 
-**Why:** up to here a mistake costs an hour. A turned cell becomes a dead short with no fuse when the second or a later bar goes on. The first bar alone closes no loop, so a quiet first bar proves nothing. The marks on the tape don't count here, only the meter.
+**Why:** up to here a mistake costs an hour. A turned cell becomes a dead short with no fuse as soon as bars lie on both ends of its pair. The two pack bars alone close no loop, so quiet pack bars prove nothing. The marks on the tape don't count here, only the meter.
 
 **Have ready**
 - The clamped module with its film, all bars off
@@ -293,73 +293,12 @@ Any box outside its limit: stop, and put it right before any bar touches a stud.
 **If it's wrong:** A cell shows a steady voltage against the end plate: a can or a stud touches metal. Look for a torn spacer or a chip.
 **Stop if:** two cells of a pair have different signs. A bar over them would join them head to tail.
 
-### 10.8 The three series bars
-*README 0c · 60 min · live: 3.2 V at the start, 12.9 V at the end, no fuse. Don't break off in the middle*
+### 10.8 Both pack bars, for good
+*README 1 · 35 min · live: each pair of cells, 3.2 V; the pairs are not joined yet, so there is no pack voltage*
 
 **Second person:** in the room from here to the end of 10.10, because a short here can burn your hands or start a fire, and someone has to be able to help and to call. ⚠️ This is my judgement, not a maker's rule.
 
-**Why:** the three bars join the four pairs in series. Bar by bar the voltage rises by about 3.2 V, and each reading proves the bar before it.
-
-**Have ready**
-- The 2 bars with **one corner cut off** ("bar A") and the 1 bar with **four square corners** ("bar B"), tapped and clean (from section 9)
-- [J11] ×12 Flat washer M6 (Bolt Depot 4516)
-- [M1] ×12 Split washer M6 (Bolt Depot 4813)
-- 12 of the 16 M6 nuts that came with the cells
-- Cover A, cover B, cardboard
-
-**Tools:** large torque screwdriver, adaptors, **deep** 10 mm socket (the nut sits up to 14 mm down its stud), taped; multimeter; paint marker; isopropyl alcohol, abrasive pad. Use the torque screwdriver here, not the long torque wrench: a 250 mm steel handle swinging over live studs is the accident you want to avoid. <!-- torque: README 0c 4 N·m; docs/torque.md row 1 names T3; wrench 10 in long: other-shops.md section 7 -->
-
-![Seen from above: the three series bars, their round holes, cut corners and tapped holes, and the five meter points](fig/10_series_bars.png)
-
-**How to tell every bar's direction.** Each bar has one round hole, three long holes and one small tapped hole. The small tapped hole always lies on the edge that faces the **middle of the pack**, towards the row of vents. That holds for all three bars. <!-- src: STLs, 24 Dec: bus_A tap y 26.0 in a bar y 21 to 46; bus_B tap y -26.0 in a bar y -46 to -21; bus_C as A. README 0c says bus_B's tap "toward -y": that is true of the pack's half, not of the bar's edge; a tap on the outer edge would miss flex ring T3 (y -26) by 15 mm -->
-
-| Order | Bar | Lies over | Round hole over | Cut corner | Then you read |
-|---|---|---|---|---|---|
-| 1st | bar A | **far** studs of cells 1, 2, 3, 4 | cell 1 | rear end, far edge | 6.44 V |
-| 2nd | bar B | **near** studs of cells 3, 4, 5, 6 | cell 3 | none | 9.66 V |
-| 3rd | bar A, **turned over end for end** | **far** studs of cells 5, 6, 7, 8 | cell 8 | front end, far edge | 12.88 V |
-
-<!-- src: README 0c; STL hole match, comment in 5.3 -->
-
-1. Rub the underside of each bar bright and wipe it with isopropyl alcohol, away from the pack. Wipe the discs under the studs. The joint stays **dry**: no paste, no grease, no anti-seize. <!-- current design: README 0c names none for the cell faces; Ox-Gard only at the Z-strap foot, README 15 --> No file or abrasive over the module: chips short it.
-2. **First bar.** Cover the whole near row with cover A and cardboard. Only the far studs of cells 1 to 4 are open.
-3. Test before the bar goes on. Black probe on the **far** stud of cell 1, red probe on its near stud: −3.22 V. The same on cell 3: **+3.22 V**. Cells 2 and 4 read like 1 and 3. Lift the cover's edge for the near stud and put it back.
-4. **Right way round:** round hole over cell 1, cut corner at the rear on the far edge, tapped hole towards the vents. Hold the bar by its edges, level, above the four studs. Lower it straight down. It must drop on without force and lie flat on all four discs.
-5. On each stud: flat washer, split washer, nut. In that order. By hand until it touches. <!-- src: README 0c, flat washer under the split one because of the 9.6 mm slot -->
-6. Push the bar to the middle of its play. The round hole lets it move 0.3 mm each way. The flex needs that room later. <!-- src: README 0c -->
-7. Hold the bar with one finger in a dry glove. Tighten all four nuts with the torque screwdriver: first to 2 N·m, then to **4.0 N·m** until it clicks. Never over 6 N·m: that is EVE's limit for the terminal. <!-- src: README 0c; docs/torque.md row 1. The 2 N·m first pass is workshop practice --> Paint a stripe on each nut.
-8. Look at the end of each stud: at least level with the top of the nut. Expected: 7 to 9 mm past it. <!-- src: README 0c; calc: stud 19 to 20 - bar 3.175 - washers 1.6 + 1.6 - nut about 5 = 7.6 to 8.6 -->
-9. Read the voltages of the table below for the first bar. Then cover the bar with cover B.
-10. **Second bar.** Open only the near studs of cells 3 to 6. Test: near stud of cell 3 against near stud of cell 4: **under 0.010 V**. Then black on the near stud, red on the far stud of cell 5: +3.22 V. The same on cell 6.
-11. **Right way round:** round hole over cell 3, tapped hole towards the vents. Lay bar B, washers, nuts, centre it, **4.0 N·m**, stripe, as in 4 to 8. Read. Cover it with cover A.
-12. **Third bar.** Open only the far studs of cells 5 to 8. Test: far stud of cell 5 against far stud of cell 6: **under 0.010 V**. Then black on the far stud, red on the near stud of cell 7: +3.22 V. The same on cell 8.
-13. Turn the second bar A over like a page, left end to right. The cut corner is then at the front, on the far edge, and the tapped hole still faces the vents. Lay it, washers, nuts, centre it, **4.0 N·m**, stripe. Read. Cover everything.
-
-| After | Black probe on | Red probe on | Expected (V) | Limits (V) | You read (V) |
-|---|---|---|---|---|---|
-| 1st bar | near stud 1 | near stud 3 | 6.44 | 6.40 to 6.50 | |
-| 1st bar | near stud 2 | near stud 4 | 6.44 | 6.40 to 6.50 | |
-| 2nd bar | near stud 1 | far stud 5 | 9.66 | 9.60 to 9.75 | |
-| 2nd bar | near stud 2 | far stud 6 | 9.66 | 9.60 to 9.75 | |
-| 3rd bar | near stud 1 | near stud 7 | 12.88 | 12.80 to 13.00 | |
-| 3rd bar | near stud 2 | near stud 8 | 12.88 | 12.80 to 13.00 | |
-
-<!-- expected = 2, 3, 4 x 3.22 V. Limits are my rounding for cells between 3.20 and 3.25 V, not a design figure -->
-
-*If your cells read something other than 3.22 V, expect 2, 3 and 4 times your own mean.*
-
-**Check:** all six readings in range; twelve stripes; no bar rocks when you press an end with a dry glove.
-**If it's wrong:** A stud doesn't enter its slot: don't force or bend the bar. There is no spare bar. Mark the side that catches, take the bar at least 2 m away from the pack, open the slot by a few tenths with the 1/4 inch round file, take off the burr, wipe it clean, try again. <!-- src: README "Busbar slots" -->
-**If it's wrong:** A nut won't start: lift it off and turn it backwards until it drops in. Never put a socket on a nut that hasn't run two full turns by hand.
-**If it's wrong:** A stud ends below the top of its nut: stop. A washer is doubled or the bar isn't lying down. <!-- src: README 0c -->
-**If it's wrong:** A reading is about 3.2 V too low, or 0 V: a cell is turned round or a bar lies on the wrong studs. Cover everything, take the last bar off again, last nut first, and meter the cells one by one.
-**If it's wrong:** The reading jumps when you press on the bar: a nut or a face isn't seated. Take that bar off, clean it, fit it again.
-**Stop if:** it sparks when a bar touches its last studs. Lift the bar straight off. A small tick between two cells of a pair is all that is allowed; a flash means a cell is the wrong way round. Go back to the gate, 10.7.
-
-### 10.9 Both pack bars, for good
-*README 1 · 35 min · live: 12.9 V between the two pack bars from here on, no fuse, for the rest of the pack's life*
-
-**Why:** these are the two poles of the pack. They go on last among the bars, so that the full voltage is there for as short a time as possible while you work.
+**Why:** these are the two poles of the pack. They go on first, for two reasons. The voltage between them only appears with the very last series bar, so it is there for the shortest time. And they fill the near studs of cells 1, 2, 7 and 8, so that bar B, the last one, fits in one place only. <!-- src: bp/oneway/bars.py 24 Dec; ops 1745 point 1 -->
 
 **Have ready**
 - Pack bar − and pack bar + with their bolts (from 10.6)
@@ -367,7 +306,7 @@ Any box outside its limit: stop, and put it right before any bar touches a stud.
 - [M1] ×4 Split washer M6 (Bolt Depot 4813)
 - The last 4 M6 nuts that came with the cells
 
-**Tools:** as in 10.8, Kapton tape.
+**Tools:** large torque screwdriver, adaptors, **deep** 10 mm socket (the nut sits up to 14 mm down its stud), taped; multimeter; paint marker; Kapton tape. Use the torque screwdriver here, not the long torque wrench: a 250 mm steel handle swinging over live studs is the accident you want to avoid. <!-- torque: README 0c 4 N·m; docs/torque.md row 1 names T3; wrench 10 in long: other-shops.md section 7 -->
 
 1. Look at both flange bolts: threads up, Kapton whole over the heads.
 2. Wrap the raised end and the bolt of **both** bars in cardboard or film and tape. Only the flat part with the two cell holes stays bare. The bars can then no longer touch each other or a plate.
@@ -378,9 +317,75 @@ Any box outside its limit: stop, and put it right before any bar touches a stud.
 7. **Right way round:** the bar with the 10 mm bolt goes to the front. Lay pack bar +, raised end towards the middle. Washers, nuts, **4.0 N·m**, stripe.
 8. Cover it. Leave the wraps on the raised ends: they stay on until deck 1 goes on in section 11.
 
-**Check:** black probe on pack bar −, red on pack bar +: **12.88 V**, between 12.80 and 13.00 V. Then black on the rear end plate, red on pack bar +: the reading must drift down towards 0 V. The plate is connected to nothing.
-**If it's wrong:** Pack bar to end plate reads a steady voltage of several volts, and it doesn't fall when you hold the probes for 10 s: a film is damaged or a chip bridges it. Don't go on. Look at the ends of the bars, the standoffs and the film edges with a torch.
-**If it's wrong:** The bars read 0 V, or a value that drifts: one series bar has no contact. Read the table of 10.8 again, stud by stud.
+**Check:** black probe on pack bar −, red on pack bar +: **no steady voltage**, the reading drifts towards 0 V. The same from each pack bar to the rear end plate.
+**If it's wrong:** A steady voltage of several volts anywhere in this check, one that doesn't fall when you hold the probes for 10 s: something bridges two parts, a chip or a damaged film. Don't go on. Look at the ends of the bars, the standoffs and the film edges with a torch.
+
+### 10.9 The three series bars, bar B last
+*README 0c · 60 min · live: 6.4 V after the first two bars; 12.9 V from bar B on, no fuse, for the rest of the pack's life. Don't break off in the middle*
+
+**Why:** the three bars join the four pairs in series. The two A bars each make a half of 6.4 V, and the halves have nothing to do with each other. Bar B joins them, and only then does the pack have its 12.9 V. So everything can be measured before the bar that matters.
+
+**Have ready**
+- The 2 bars with **one corner cut off** ("bar A") and the 1 bar with **four square corners** ("bar B"), tapped and clean (from section 9)
+- [J11] ×12 Flat washer M6 (Bolt Depot 4516)
+- [M1] ×12 Split washer M6 (Bolt Depot 4813)
+- 12 of the 16 M6 nuts that came with the cells
+- Cover A, cover B, cardboard
+
+**Tools:** as in 10.8; isopropyl alcohol, abrasive pad.
+
+![Seen from above: the three series bars, their round holes, cut corners and tapped holes, and the five meter points](fig/10_series_bars.png)
+
+**How to tell every bar's direction.** Each bar has one round hole, three long holes and one small tapped hole. The small tapped hole always lies on the edge that faces the **middle of the pack**, towards the row of vents. That holds for all three bars. <!-- src: STLs, 24 Dec: bus_A tap y 26.0 in a bar y 21 to 46; bus_B tap y -26.0 in a bar y -46 to -21; bus_C as A. README 0c says bus_B's tap "toward -y": that is true of the pack's half, not of the bar's edge; a tap on the outer edge would miss flex ring T3 (y -26) by 15 mm -->
+
+| Order | Bar | Lies over | Round hole over | Cut corner | Then you read |
+|---|---|---|---|---|---|
+| 1st | bar A | **far** studs of cells 1, 2, 3, 4 | cell 1 | rear end, far edge | 6.44 V |
+| 2nd | bar A, **turned over end for end** | **far** studs of cells 5, 6, 7, 8 | cell 8 | front end, far edge | 6.44 V |
+| 3rd | bar B | **near** studs of cells 3, 4, 5, 6, the only free ones | cell 3 | none | 12.88 V |
+
+<!-- src: README 0c; STL hole match, comment in 5.3 -->
+
+1. Rub the underside of each bar bright and wipe it with isopropyl alcohol, away from the pack. Wipe the discs under the studs. The joint stays **dry**: no paste, no grease, no anti-seize. <!-- current design: README 0c names none for the cell faces; Ox-Gard only at the Z-strap foot, README 15 --> No file or abrasive over the module: chips short it.
+2. **First bar.** Cover the whole near row, pack bars too, with cover A and cardboard. Only the far studs of cells 1 to 4 are open.
+3. Test before the bar goes on. Black probe on the **far** stud of cell 1, red probe on its near stud: −3.22 V. The same on cell 3: **+3.22 V**. Cells 2 and 4 read like 1 and 3. Lift the cover's edge for the near stud and put it back.
+4. **Right way round:** round hole over cell 1, cut corner at the rear on the far edge, tapped hole towards the vents. Hold the bar by its edges, level, above the four studs. Lower it straight down. It must drop on without force and lie flat on all four discs.
+5. On each stud: flat washer, split washer, nut. In that order. By hand until it touches. <!-- src: README 0c, flat washer under the split one because of the 9.6 mm slot -->
+6. Push the bar to the middle of its play. The round hole lets it move 0.3 mm each way. The flex needs that room later. <!-- src: README 0c -->
+7. Hold the bar with one finger in a dry glove. Tighten all four nuts with the torque screwdriver: first to 2 N·m, then to **4.0 N·m** until it clicks. Never over 6 N·m: that is EVE's limit for the terminal. <!-- src: README 0c; docs/torque.md row 1. The 2 N·m first pass is workshop practice --> Paint a stripe on each nut.
+8. Look at the end of each stud: at least level with the top of the nut. Expected: 7 to 9 mm past it. <!-- src: README 0c; calc: stud 19 to 20 - bar 3.175 - washers 1.6 + 1.6 - nut about 5 = 7.6 to 8.6 -->
+9. Read the voltages of the table below for the first bar. Then cover the bar with cover B.
+10. **Second bar.** Open only the far studs of cells 5 to 8. Test: far stud of cell 5 against far stud of cell 6: **under 0.010 V**. Then black on the far stud, red on the near stud of cell 7: +3.22 V. The same on cell 8. Lift the cover's edge for the near stud and put it back.
+11. Turn the second bar A over like a page, left end to right. The cut corner is then at the front, on the far edge, and the tapped hole still faces the vents. Lay it, washers, nuts, centre it, **4.0 N·m**, stripe, as in 4 to 8. Read.
+12. If the second bar has no room, the first one sits one cell too far forward: stop and take the first one off.
+13. Cover the whole far row with cover B. Open only the near studs of cells 3 to 6.
+14. **Gate before bar B.** Fill in the four rows marked "before B". The last two are the important ones: a steady voltage there means that the two halves already touch somewhere, and bar B would close a short of 12.9 V. In that case don't lay bar B.
+15. **Third bar, bar B. Right way round:** round hole over cell 3, tapped hole towards the vents. Lay it, washers, nuts, centre it, **4.0 N·m**, stripe, as in 4 to 8. Read. Cover everything.
+
+| When | Black probe on | Red probe on | Expected (V) | Limits (V) | You read (V) |
+|---|---|---|---|---|---|
+| 1st bar on | near stud 1 | near stud 3 | 6.44 | 6.40 to 6.50 | |
+| 1st bar on | near stud 2 | near stud 4 | 6.44 | 6.40 to 6.50 | |
+| 2nd bar on | near stud 5 | near stud 7 | 6.44 | 6.40 to 6.50 | |
+| 2nd bar on | near stud 6 | near stud 8 | 6.44 | 6.40 to 6.50 | |
+| before B | near stud 3 | near stud 4 | 0 | under 0.010 | |
+| before B | near stud 5 | near stud 6 | 0 | under 0.010 | |
+| before B | near stud 3 | near stud 5 | drifts towards 0 | no steady voltage | |
+| before B | pack bar − | pack bar + | drifts towards 0 | no steady voltage | |
+| bar B on | near stud 1 | near stud 7 | 12.88 | 12.80 to 13.00 | |
+| bar B on | near stud 2 | near stud 8 | 12.88 | 12.80 to 13.00 | |
+
+<!-- expected = 2 and 4 x 3.22 V. Limits are my rounding for cells between 3.20 and 3.25 V, not a design figure -->
+
+*If your cells read something other than 3.22 V, expect 2 and 4 times your own mean.*
+
+**Check:** all ten rows in range; twelve stripes; black on the rear end plate, red on pack bar +: the reading drifts down towards 0 V, because the plate is connected to nothing; no bar rocks when you press an end with a dry glove.
+**If it's wrong:** A stud doesn't enter its slot: don't force or bend the bar. There is no spare bar. Mark the side that catches, take the bar at least 2 m away from the pack, open the slot by a few tenths with the 1/4 inch round file, take off the burr, wipe it clean, try again. <!-- src: README "Busbar slots" -->
+**If it's wrong:** A nut won't start: lift it off and turn it backwards until it drops in. Never put a socket on a nut that hasn't run two full turns by hand.
+**If it's wrong:** A stud ends below the top of its nut: stop. A washer is doubled or the bar isn't lying down. <!-- src: README 0c -->
+**If it's wrong:** A reading is about 3.2 V or 6.4 V too low, or 0 V: a cell is turned round or a bar lies on the wrong studs. Cover everything, take the last bar off again, last nut first, and meter the cells one by one.
+**If it's wrong:** The reading jumps when you press on the bar: a nut or a face isn't seated. Take that bar off, clean it, fit it again.
+**Stop if:** it sparks when a bar touches its last studs. Lift the bar straight off. A small tick between two cells of a pair is all that is allowed; a flash means a cell is the wrong way round or something bridges the two halves. Go back to the gate, 10.7.
 
 ### 10.10 The sense flex
 *README 1 · 50 min · live: 12.9 V on the bars; from the first screw on also the flex*
@@ -406,7 +411,7 @@ Any box outside its limit: stop, and put it right before any bar touches a stud.
 | T1 | CELL0 PACK- | pack bar −, beside cells 1 and 2 | near | 0.00 |
 | T2 | CELL1 | first series bar, between cells 2 and 3 | far | 3.22 |
 | T3 | CELL2 | bar B, between cells 4 and 5 | near | 6.44 |
-| T4 | CELL3 | third series bar, between cells 6 and 7 | far | 9.66 |
+| T4 | CELL3 | second series bar, between cells 6 and 7 | far | 9.66 |
 | T5 | CELL4 PACK+ | pack bar +, beside cells 7 and 8 | near | 12.88 |
 
 <!-- src: flex/design.md labels and tap table; STL screws_tap: T1 (-108.9, -26), T2 (-72.2, 26), T3 (1.4, -26), T4 (75.0, 26), T5 (111.7, -31) -->

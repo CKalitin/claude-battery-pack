@@ -28,11 +28,11 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | 10.4 | 0.8 N·m | Clamp the stack | |
 | 10.4 | R + 0.5 N·m | Clamp the stack | |
 | 10.4 | R + 1.0 N·m | Clamp the stack | |
-| 10.8 | 4.0 N·m | The three series bars | |
-| 10.8 | 4.0 N·m | The three series bars | |
-| 10.8 | 4.0 N·m | The three series bars | |
-| 10.9 | 4.0 N·m | Both pack bars, for good | |
-| 10.9 | 4.0 N·m | Both pack bars, for good | |
+| 10.8 | 4.0 N·m | Both pack bars, for good | |
+| 10.8 | 4.0 N·m | Both pack bars, for good | |
+| 10.9 | 4.0 N·m | The three series bars, bar B last | |
+| 10.9 | 4.0 N·m | The three series bars, bar B last | |
+| 10.9 | 4.0 N·m | The three series bars, bar B last | |
 | 10.10 | 0.55 N·m | The sense flex | |
 | 10.10 | 0.55 N·m | The sense flex | |
 | 10.10 | 4.0 N·m | The sense flex | |
@@ -51,11 +51,12 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | 11.17 | 7.5 N·m | Charger leads | |
 | 11.18 | 7.5 N·m | Inverter leads | |
 | 11.18 | 8 N·m | Inverter leads | |
+| 11.19 | 8 N·m | Gate: the board's supply cable C02, before its plug J3 goes in | |
 | 12.3 | 7.5 N·m | Main fuse, strap and B+ ring | |
 | 12.3 | 8 N·m | Main fuse, strap and B+ ring | |
-| 12.12 | 0.4 N·m | Inlet into the lid, and its two solder joints | |
-| 12.14 | crimper with TE PIDG 12-10 yellow die (section 6), stripper, large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm | Earth splice on the lid stud | |
-| 12.14 | 1.6 N·m. | Earth splice on the lid stud | |
+| 12.12 | 0.4 N·m | Inlet into the lid, then do 6.26 | |
+| 12.14 | large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm | Earth splice: do 6.28, then fit it on the lid stud | |
+| 12.14 | 1.6 N·m. | Earth splice: do 6.28, then fit it on the lid stud | |
 | 12.21 | 7.5 N·m | Strap back, then J1 | |
 | 12.21 | 8 N·m | Strap back, then J1 | |
 | 12.23 | 0.8 to 1.1 N·m | Antenna jack through the lid | |
@@ -74,19 +75,19 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | Section | Hands-on time, estimate |
 |---|---|
 | 2 | 0 h 23 min, 7 steps |
-| 3 | 1 h 40 min, 7 steps |
-| 4 | 9 h 35 min, 15 steps |
+| 3 | 2 h 00 min, 8 steps |
+| 4 | 9 h 40 min, 16 steps |
 | 5 | 2 h 05 min, 5 steps |
-| 6 | 11 h 40 min, 31 steps |
-| 7 | 19 h 30 min, 40 steps |
-| 8 | 4 h 20 min, 14 steps |
-| 9 | 11 h 05 min, 25 steps |
+| 6 | 11 h 45 min, 31 steps |
+| 7 | 23 h 00 min, 44 steps |
+| 8 | 4 h 25 min, 14 steps |
+| 9 | 10 h 40 min, 24 steps |
 | 10 | 8 h 25 min, 12 steps |
-| 11 | 8 h 25 min, 22 steps |
-| 12 | 13 h 00 min, 27 steps |
-| 13 | 9 h 30 min, 13 steps |
-| 14 | 9 h 45 min, 10 steps |
-| **All** | **109 h 23 min** |
+| 11 | 8 h 40 min, 23 steps |
+| 12 | 11 h 50 min, 27 steps |
+| 13 | 10 h 00 min, 13 steps |
+| 14 | 10 h 10 min, 11 steps |
+| **All** | **113 h 03 min** |
 
 ### Every part, by order, and the step that uses it
 
@@ -152,7 +153,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | P13b | Mains outlet, Qualtek | 738W-X2/35 | 1 | 12.11 (×1) |
 | P15 | Wall cord, 2 m | 11-00017 | 1 | 12.16 (×1) |
 | P16a | Wi-Fi antenna, Abracon | PRO-EX-348 | 1 | 12.26 (×1) |
-| P16b | Antenna cable, 300 mm | CSI-RGFB-300-UFFR | 1 | 11.20 (×1) |
+| P16b | Antenna cable, 300 mm | CSI-RGFB-300-UFFR | 1 | 11.21 (×1) |
 | P16c | Nylon shoulder washer | 7687 | 4 | 12.23 (×2) |
 | M5 | Standoff M4, 24 mm, steel | M2159-4007-S-28 | 5 | 10.6 (×4) |
 | M5b | Standoff M4, 22 mm, aluminium (fallback) | M2157-4007-AL | 4 | not used |
@@ -164,7 +165,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | S8 | Round spacer 3 mm, nylon | 9908-3MM | 10 | 9.21 (×4), 11.5 (×4) |
 | BS2 | Round spacer 31.75 mm, aluminium (parking) | 435 | 6 | 9.10 (×1), 9.11 (×3) |
 | C1 | Solder sleeve | CWT-9002 | 10 | 6.25 (×2) |
-| C5 | Cable tie 100 mm | PLT1M-C | 50 | 6.27 (×1), 11.4 (×2), 11.18 (×2), 11.21 (×10), 12.21 (×1), 12.25 (×1) |
+| C5 | Cable tie 100 mm | PLT1M-C | 50 | 6.27 (×1), 11.4 (×2), 11.18 (×2), 11.22 (×10), 12.21 (×1), 12.25 (×1) |
 | W1 | Ring M3, red | PN18-6R-C | 11 | 6.6 (×2), 6.7 (×5) |
 | W2 | Ring M4, red | PN18-8R-C | 4 | 6.7 (×1), 6.8 (×1) |
 | W3 | Ring M4, yellow (earth splice) | 35605 | 4 | 6.28 (×1) |
@@ -197,16 +198,16 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | K1101 | Latching relay KEMET | EE2-5TNUH-L | 2 | 7.6 (×1) |
 | RBLEED | Resistor 100 k 2512 | RC2512FK-07100KL | 1 | 7.39 (×1) |
 | LEDF1 | LED board fuse | 0680H5000-05 | 1 | 7.4 (×1) |
-| R1K | Resistor 1 k (simulator, precharge load) | MFR-25FRF52-1K | 10 | 7.3 (×4), 7.5 (×1), 7.31 (×1), 7.32 (×1) |
+| R1K | Resistor 1 k (simulator, precharge load) | MFR-25FRF52-1K | 10 | 7.3 (×4), 7.23a (×5) |
 | R12 | Load 12 ohm 50 W | HS50 12R J | 1 | 7.24 (×1) |
 | R91 | Load 91 ohm 3 W | RR03J91RTB | 2 | 7.24 (×1) |
-| C47 | Capacitor 4.7 mF 25 V | 25PK4700MEFC16X25 | 1 | 7.31 (×1) |
+| C47 | Capacitor 4.7 mF 25 V | 25PK4700MEFC16X25 | 1 | 7.23a (×1) |
 | R47 | Load 4.7 ohm 10 W | TUW10J4R7E | 1 | 7.35 (×1) |
 | R2M2 | Resistor 2.2 M | MFR-25FRF52-2M2 | 2 | 7.37 (×1) |
-| C470 | Capacitor 470 uF 25 V | 25PK470MEFC8X11.5 | 1 | not used |
-| R100K | Resistor 100 k | MFR-25FRF52-100K | 2 | not used |
-| R10K | Resistor 10 k | MFR-25FRF52-10K | 2 | not used |
-| R100 | Resistor 100 ohm | RNF14FTD100R | 2 | not used |
+| C470 | Capacitor 470 uF 25 V | 25PK470MEFC8X11.5 | 1 | 7.39 (×1) |
+| R100K | Resistor 100 k | MFR-25FRF52-100K | 2 | 7.35a (×1) |
+| R10K | Resistor 10 k | MFR-25FRF52-10K | 2 | 7.35a (×1) |
+| R100 | Resistor 100 ohm | RNF14FTD100R | 2 | 7.35a (×1) |
 
 **Defender**
 
@@ -272,10 +273,10 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | J8 | Thin nut M10, 5 mm high | 13574 | 2 | 9.15 (×1) |
 | J9 | Nut M6 | 4776 | 3 | 12.3 (×1) |
 | J10 | Flat washer M8 | 4518 | 4 | 11.9 (×1), 11.18 (×1) |
-| J11 | Flat washer M6 | 4516 | 23 | 10.8 (×12), 10.9 (×4) |
+| J11 | Flat washer M6 | 4516 | 23 | 10.8 (×4), 10.9 (×12) |
 | J15 | Flat washer 1/4 in | 2947 | 4 | 9.17 (×2) |
 | J16 | Nylon lock nut 1/4-20 | 2554 | 4 | 9.17 (×2) |
-| M1 | Split washer M6 | 4813 | 20 | 10.8 (×12), 10.9 (×4) |
+| M1 | Split washer M6 | 4813 | 20 | 10.8 (×4), 10.9 (×12) |
 | M2 | Nylon lock nut M6 | 4795 | 10 | 10.2 (×4), 10.4 (×4) |
 | M3 | Button head M4 x 20 | 6626 | 6 | 11.2 (×4) |
 | M4 | Thin nut M4 | 13570 | 15 | 9.6 (×8) |
@@ -301,11 +302,11 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | Code | Part | Number | Bought | Used in step |
 |---|---|---|---|---|
 | V02 | Cable C02 board power | C02 | 1 | 11.9 (×1) |
-| V04 | Cable C04 contactor coil | C04 | 1 | 9.24 (×1) |
+| V04 | Cable C04 contactor coil | C04 | 1 | not used |
 | V05 | Cable C05 relay coil and mains sense | C05 | 1 | not used |
 | V06 | Cable C06 inverter on/off | C06 | 1 | 9.22 (×1) |
 | V07 | Cable C07 button | C07 | 1 | not used |
-| V08 | Cable C08 LED board | C08 | 1 | 11.19 (×1) |
+| V08 | Cable C08 LED board | C08 | 1 | 11.20 (×1) |
 | V09 | Cable C09 fan, with the fan CFM-8015CF-130-301 | C09 | 1 | 9.22 (×1) |
 | V16 | Cable C16 inverter mains output | C16 | 1 | 12.13 (×1) |
 
@@ -319,7 +320,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 
 | Code | Part | Number | Bought | Used in step |
 |---|---|---|---|---|
-| LED | Front LED board rev C (2 of the 5 come assembled) | - | 5 | 7.4 (×1), 11.5 (×1) |
+| LED | Front LED board rev C (2 of the 5 come assembled) | - | 5 | 11.5 (×1) |
 | FLEX | Flex with five sense rings (one for the pack, one as cell simulator) | - | 5 | 7.1 (×1), 7.3 (×1) |
 
 ### Record sheet
