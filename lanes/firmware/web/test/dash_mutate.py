@@ -16,6 +16,7 @@ M=[   # part, check that must fail (start of its text), old text, new text
 ("measured","energy is added as sent",'out:d.getUint16(o+12,true)/50,','out:d.getUint16(o+12,true)/50*(c?tot/c:1),'),
 ("measured","missing time is 5 min","tot-c<=2?tot:c","c"),
 ("measured","the unfinished record","tot=k===n-1&&","tot=k===n&&"),
+("measured","an incomplete day without charging",'l&&i<.5?"under 1 Wh in seen":',''),
 ("measured","days: at least","used(sum(w,q=>q.out)/w.length,dq)","used(sum(w,q=>q.out)/w.length,false)"),
 ("measured","peak: at least",'pt=(dq=tt>cv)?`, ${part(cv,tt)}`:""','pt=(dq=tt>cv,"")'),
 ("measured","charge and temperature:","tt+=r.tot;if(q==null","tt+=r.cov;if(q==null"),
@@ -64,6 +65,13 @@ M=[   # part, check that must fail (start of its text), old text, new text
 ("control","390 question open: no sideways",".ask{",".ask{width:900px;"),
 ("control","fault code in the question",'$("askt").textContent = t(code)','$("askt").innerHTML = t(code)'),
 ("control","lost answer",'await post("/api/control/confirm", {cmd, code}); msg(','await post("/api/control/confirm", {cmd, code}).catch(() => post("/api/control/confirm", {cmd, code})); msg('),
+("last","390 last fault: one line",'$("last").hidden=!lastFault(d);',''),
+("last","a latched fault: only","x=d&&!d.fault&&d.last_fault","x=d&&d.last_fault"),
+("last","390 last fault: also in the close question",'(lastFault(L) && lastFault(L) + " ") + ',''),
+("last","390 last fault: not in the open question",'open: ["Open the contactor?", () => ','open: ["Open the contactor?", () => "Last fault. " + '),
+("last","1280 last fault: the line and the pack",'-(lh&&lh+12)',""),
+("last","last fault shown as text",'$("last").textContent=lastFault(d)','$("last").innerHTML=lastFault(d)'),
+("last","last fault without advice",'x.text?` ${x.text}.`:""','` ${x.text}.`'),
 ]
 def run(m):
     part,want,a,b=m

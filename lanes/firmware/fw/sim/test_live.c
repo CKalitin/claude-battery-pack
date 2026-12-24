@@ -23,5 +23,7 @@ int main(void) {
       w.load_mv = 14400; pc_live_json(&q, &w, &y, b, sizeof b); puts(b); }   /* a source above B+: warns */
     char small[40]; size_t need = pc_live_json(&p, &in, &x, small, sizeof small); printf("TRUNC %zu %zu\n", need, strlen(small));
     { pc_t q; pc_init(&q); q.state = PC_FAULT; q.fault = E_OC; q.why = "over current"; pc_live_extra_t y = {.st_latched = true, .st_fault = E_BOOT}; pc_live_json(&q, &in, &y, b, sizeof b); puts(b); }   /* both latches */
+    { pc_t q; pc_init(&q); pc_live_extra_t y = {.last_fault = E_DROP}; const st_code_t c[] = {E_DROP, E_CLOSE, E_SPI}; for (int i = 0; i < 3; i++) { y.last_fault = c[i]; pc_live_json(&q, &in, &y, b, sizeof b); puts(b); }
+      y.st_latched = true; y.st_fault = E_BQ; pc_live_json(&q, &in, &y, b, sizeof b); puts(b); y.st_latched = false; q.state = PC_FAULT; q.fault = E_OC; pc_live_json(&q, &in, &y, b, sizeof b); puts(b); }   /* last fault: named, never next to a latched one */
     return 0;
 }

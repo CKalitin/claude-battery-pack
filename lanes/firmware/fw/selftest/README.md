@@ -80,7 +80,7 @@ Nothing here has run on hardware. Portable parts are host-tested; the ESP glue o
 | Item | Where | Tested |
 |---|---|---|
 | `/status` body: `state` (pass / incomplete / fault, from `st_indicate`), `first` (first failed or untested ID), `uptime_s`, `runs`, `shown` (fault on show after a short press), `ap_default_password`, then `report` = the existing `st_json` (fault, latched, override, every ID as `[pass/fail/not_tested, value]`) | `st_web.c` `st_status_json` | host: content, truncation, all three states |
-| `/log` body: NVS entries oldest first, `{"seq","t_s","code","v":[4]}`; unknown codes print `"?"` | `st_web.c` `st_log_json` | host: exact text, truncation, a full worst-case log fits the 4096 B buffer |
+| `/log` body: NVS entries oldest first, `{"seq","t_s","code","v":[4]}`; unknown codes print `"?"`; `E_NONE` is a "dealt with" entry (`core/pc_last.h`) | `st_web.c` `st_log_json` | host: exact text, truncation, a full worst-case log fits the 4096 B buffer |
 | `/selftest` guard: refused unless nothing is commanded (GV14, precharge, charge relay), GV14_EN readback low, X2 high and the relay node high. HTTP answers 202 or 409 with the reason; `main.c` runs the test in its own task and **checks the guard again** just before `st_boot` | `st_web.c` `st_selftest_allowed`; `esp/main/main.c` | host: each refusal reason |
 | Lid button state machine (debounce, classes on release, wake press ignored, stuck lead ignored) | `st_button.c` | host: 12 timing cases incl. bounce and clock wrap |
 | Short press: last fault (latched, else newest log entry) for 5 s | `st_btn_fault`; `main.c` | host (selection); display only on console and `/status` |

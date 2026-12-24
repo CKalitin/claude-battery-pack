@@ -1,4 +1,5 @@
 #include "pc_live.h"
+#include "pc_last.h"
 #include "pc_res.h"
 #include "pc_ledger.h"
 #include "pc_soc.h"
@@ -23,6 +24,9 @@ static const char *api_state(const pc_t *p, const pc_live_extra_t *x) {
     default: return "OPENING";
     }
 }
+static const char *advice(st_code_t c) {                               /* what to do before switching on after this fault; NULL = no short, true advice */
+    return pc_last_fuse(c) ? "Before switching on, unplug the DC load and check the 50 A inverter fuse" : NULL;
+}
 size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, char *o, size_t n) {
     size_t k = 0; if (n) o[0] = 0;
     ADD("{\"t\":%lu.%03lu,\"state\":\"%s\",\"fault\":", (unsigned long)(in->now_ms / 1000), (unsigned long)(in->now_ms % 1000), api_state(p, x));
@@ -34,6 +38,10 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     ADD(",\"faults\":{\"core\":"); if (p->state == PC_FAULT) ADD("\"%s\"", st_code_name(p->fault)); else ADD("null");   /* both latches: "fault" shows only the first, and a clear clears both */
     ADD(",\"selftest\":"); if (x->st_latched) ADD("\"%s\"", st_code_name(x->st_fault)); else ADD("null");
     ADD("}");
+    if (x->last_fault != E_NONE && p->state != PC_FAULT && !x->st_latched) {    /* only while nothing is latched */
+        ADD(",\"last_fault\":{\"code\":\"%s\",\"text\":", st_code_name(x->last_fault)); if (advice(x->last_fault)) k = str(o, n, k, advice(x->last_fault)); else ADD("null");
+        ADD("}");
+    } else ADD(",\"last_fault\":null");
     const int s10 = x->soc ? pc_soc_pct10(x->soc) : -1;                        /* display-only estimate (pc_soc.h) */
     if (s10 >= 0) ADD(",\"soc\":%d.%03d,\"soc_known\":true", s10 / 1000, s10 % 1000); else ADD(",\"soc\":null,\"soc_known\":false");
     if (in->sample_ok) ADD(",\"v\":%d.%03d", in->stack_mv / 1000, in->stack_mv % 1000); else ADD(",\"v\":null");

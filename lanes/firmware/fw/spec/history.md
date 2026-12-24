@@ -18,7 +18,7 @@ Code: `core/pc_hist.c` (last 24 h), `core/pc_days.c` (two weeks), `esp/main/hist
 | App size before this change | 945,765 B of a 3 MB slot | build log, core on, 2026-12-24 06:22 |
 | Static RAM before | 78,056 B, of which history 24,104 B (16 B a point; the old "18 kB, 12 B a point" was wrong) | the same build, `nm` |
 | Data RAM segment | 341,760 B, of which 165,864 B taken (87,808 B by code in RAM) | linker map of that build |
-| Flash writers today | fault log, calibration, energy record (at most every 10 min), all in NVS (24 kB); firmware update | `log_nvs.c`, `cal_nvs.c`, `ledger_nvs.c`, `web.c` |
+| Flash writers today | fault log (also one "dealt with" entry after a fault, at rest only), calibration, energy record (at most every 10 min), all in NVS (24 kB); firmware update | `log_nvs.c`, `cal_nvs.c`, `ledger_nvs.c`, `web.c` |
 | Sector erase | typ. 70 ms, max 500 ms; 100,000 cycles; 20 years retention | module datasheet v1.8, flash table |
 
 **New RAM: 90,072 B static, 66 kB more than before** (measured on the compiled object). Free heap at boot is then about 199 kB, calculated: 110 kB left in the data segment, plus about 57 kB and 32 kB that ESP-IDF adds after start-up (`heap/port/esp32s3/memory_layout.c`). Wi-Fi, TCP and the web server come out of that. ⚠️ Free heap has never been measured on a board; print `esp_get_minimum_free_heap_size()` with two phones connected. If it is short, `PC_DAYS_QUEUE` (48 B each) and the 1 s ring (28 B a second) are the two sizes to cut.

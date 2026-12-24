@@ -34,4 +34,6 @@ It implements `st_hal_t`, so `selftest.c` runs unchanged. It models pcb's docume
 
 **Mutation run 11 (2026-12-16, `heavy-run python3 -u mutate_core.py`):** 78 mutants of `core/pack_core.c`, 77 killed by the suite. The survivor (no B1 timer restart at CLOSING entry, so a cell already at 3.65 V tripped as soon as CLOSED began) is now killed by a direct test: a cell at 3.66 V from CLOSING entry reaches CLOSED with no B1 trip before 2 s. `test_core` 199 checks, 0 failures.
 
+**Last fault after a power cycle (2026-12-24):** `make test_last && ./test_last` runs `core/pc_last.c` with a pretend log and power cycles; `python3 mutate_last.py` plants faults in it and in the last-fault part of `core/pc_live.c`.
+
 **Website control (2026-12-24, `../spec/web-control.md`):** `make test_webctl test_ctl && ./test_webctl && ./test_ctl` runs `core/pc_webctl.c` and `core/pc_ctl.c` alone and with the real core; `test_webctl` also runs the real button debounce (`../selftest/st_button.c`). `python3 mutate_webctl.py` and `python3 mutate_ctl.py` are the mutants; `python3 check_glue.py` checks the source of `main.c` and `web.c` (also in `make check`).

@@ -13,3 +13,8 @@ test_idle
 test_webctl
 test_ctl
 test_days
+test_last
+hist_24h.bin
+hist_coarse.json
+hist_empty.json
+hist_fine.json

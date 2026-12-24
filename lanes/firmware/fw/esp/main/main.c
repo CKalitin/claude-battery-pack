@@ -46,6 +46,8 @@ static volatile bool s_ota_busy; static bool s_hard, s_job;                /* s_
 static bool s_close_start;                                                 /* a close was marked and s_core_pub may not show it yet; under s_mx (web-control.md review 2 m3) */
 static uint32_t s_jobs;                                                    /* how many jobs have started, and flash erases done (main task only): a change of state for the website's codes, and time nobody watched the button (pc_ctl.c) */
 #include "pc_ctl.h"
+#include "pc_last.h"
+static pc_last_t s_last;                                                   /* what is logged, and the last fault nobody dealt with (core/pc_last); main task only */
 static ctl_t s_ctl;                                                        /* main task only */
 #if CONFIG_BMS_CORE_BENCH
 static wc_t s_wc;                                                          /* website control exchange (spec/web-control.md), under s_mx */
@@ -91,6 +93,11 @@ static pc_t s_core_pub; static pc_in_t s_core_in_pub; static uint8_t s_core_outs
 static pc_idle_t s_idle; static pc_idle_out_t s_idle_o, s_idle_pub; static bool s_idle_fire, s_btn_any; static bool s_web_any;   /* auto-off (core/pc_idle, FW-4) */
 static pc_ledger_t s_led; static pc_ledger_blob_t s_led_pub;                         /* energy record (core/pc_ledger), _pub under s_mx */
 static pc_res_t s_res, s_res_pub;                                                  /* per-group resistance (core/pc_res), _pub under s_mx */
+static st_code_t s_last_pub;                                                        /* the last fault nobody dealt with (s_last.code), display only; under s_mx */
+static void last_write(void) {                                                       /* every output is off. A slow write counts as activity, like the energy record's */
+    if (!s_last.done || xSemaphoreTake(s_mx, 0) != pdTRUE) return;
+    const uint32_t t = now_ms(); pc_last_write(&s_last, &s_lg, t / 1000); xSemaphoreGive(s_mx); if (now_ms() - t > 30) s_jobs++;
+}
 static uint8_t s_bal_seen, s_bal_pub;                                             /* cells the BQ reports balancing (bit i = cell i+1); _pub under s_mx */
 /* B31 (close although the precharge circuit was not tested) reads the live button level in st_close_allowed. A close gets no button override
    (Chris, FW-2, D3), and a lid button held down during a website close must not become one: the gate sees no button here. */
@@ -135,6 +142,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
         const pc_idle_in_t ii = {.now_ms = x.now_ms, .closed = s_core.state == PC_CLOSED, .hold = s_core.weld_on || (s_core.state == PC_FAULT && (s_core.fault == E_WELD || s_core.fault == E_X2)) || s_job,   /* review 3 M1: other faults may sleep (a forgotten pack must not run down to the BQ cutoff) */
                                    .ac = x.ac_sense, .activity = s_btn_any, .web = web, .shunt_ok = sh, .current_ma = x.current_ma};
         const pc_idle_out_t io = pc_idle_step(&s_idle, &ii); if (io.ask) s_idle_fire = true; if (!io.off) s_idle_fire = false; s_idle_o = io; s_btn_any = false; }   /* ask: once when due, again every 60 s; a stale request is dropped once used again (review 1 M2, M3) */
+    pc_last_tick(&s_last, x.now_ms, s_core.state == PC_CLOSED);
     pc_ledger_step(&s_led, x.now_ms, ok && sh, x.stack_mv, x.current_ma);
     const bool rest = s_core.state == PC_READY && !own && !s_ctl.busy && s_ctl.up && !hal_led_sending();      /* only now may flash be written, it stalls both cores: outputs off, button up and at rest, no LED frame on its way (2 ticks of 100 while the display is on) */
     const bool saved = rest && pc_ledger_due(&s_led, x.now_ms);
@@ -145,8 +153,8 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     {   pc_sample_t hs = {.ms = x.now_ms, .i_ok = sh, .c_ok = ok, .ma = x.current_ma, .soc10 = pc_soc_pct10(&s_soc)};   /* history (spec/history.md): never waits */
         for (int i = 0; i < 4; i++) hs.cell_mv[i] = x.cell_mv[i];
         for (int i = 0; i < 5; i++) hs.cell_dc[i] = x.cell_dc[i];
-        hist_esp_tick(&hs); if (rest && !saved && !s_ota_busy && hist_esp_write()) s_jobs++; }   /* never with the energy record. An erase counts as activity too */
-    if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_close_start = false; s_soc_pub = s_soc; s_core_in_pub = x; s_core_outs_pub = own; s_bal_pub = s_bal_seen; s_res_pub = s_res; s_led_pub = s_led.b; s_idle_pub = s_idle_o; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
+        hist_esp_tick(&hs); if (rest && !saved && !s_ota_busy) { if (s_last.done) last_write(); else if (hist_esp_write()) s_jobs++; } }   /* never with the energy record. An erase counts as activity too */
+    if (xSemaphoreTake(s_mx, 0) == pdTRUE) { s_core_pub = s_core; s_close_start = false; s_soc_pub = s_soc; s_core_in_pub = x; s_core_outs_pub = own; s_bal_pub = s_bal_seen; s_res_pub = s_res; s_led_pub = s_led.b; s_last_pub = s_last.code; s_idle_pub = s_idle_o; xSemaphoreGive(s_mx); }   /* display only: never wait on /log or an NVS write (review m6) */
 }
 /* website control (spec/web-control.md). Main task: ctl_tick and ctl_clears (core/pc_ctl.c). HTTP task: bms_ctl_* below, only through s_wc under s_mx. */
 static struct { const char *what, *src; uint32_t t_ms; } s_note[4]; static int s_note_n;   /* accepted closes and opens, printed by the 1 Hz part: a print can stall 50 ms, too long for precharge */
@@ -172,10 +180,10 @@ int bms_ctl_confirm(const char *cmd, const char *code, const char **why) {      
 size_t bms_live(char *o, size_t n) {                                                   /* httpd task: GET /api/live (web/api.md) */
     static pc_t p; static pc_in_t in; pc_live_extra_t x = {0}; static st_report_t r; static pc_soc_t soc;
     __atomic_store_n(&s_web_any, true, __ATOMIC_RELAXED);                                                  /* the dashboard is open: counts as use while the contactor is open (pc_idle) */
-    xSemaphoreTake(s_mx, portMAX_DELAY); soc = s_soc_pub; x.soc = &soc; p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; x.cal_rejected = s_info.cal_rejected; x.bal_mask = s_bal_pub; static pc_res_t res; res = s_res_pub; x.res = &res; static pc_ledger_blob_t lb; lb = s_led_pub; x.ledger = &lb; x.idle_left_s = s_idle_pub.off || !s_idle_pub.left_s ? -1 : (long)s_idle_pub.left_s; x.idle_warn = s_idle_pub.warn; x.ntc_spread_dc = r.ntc_spread_dc;
+    xSemaphoreTake(s_mx, portMAX_DELAY); soc = s_soc_pub; x.soc = &soc; p = s_core_pub; in = s_core_in_pub; x.outs = s_core_outs_pub; r = s_pub; x.cal_rejected = s_info.cal_rejected; x.bal_mask = s_bal_pub; static pc_res_t res; res = s_res_pub; x.res = &res; static pc_ledger_blob_t lb; lb = s_led_pub; x.ledger = &lb; const st_code_t last = s_last_pub; x.idle_left_s = s_idle_pub.off || !s_idle_pub.left_s ? -1 : (long)s_idle_pub.left_s; x.idle_warn = s_idle_pub.warn; x.ntc_spread_dc = r.ntc_spread_dc;
     web_live_flags(); x.ctl = web_control_on(); const wc_ref_t wcl = wc_check(&s_wc.v, WC_CLOSE), wclr = wc_check(&s_wc.v, WC_CLEAR); x.can_open = wc_check(&s_wc.v, WC_OPEN) == WC_OK; xSemaphoreGive(s_mx);
     x.can_close = wcl == WC_OK; x.can_clear = wclr == WC_OK; x.ctl_why = x.can_close || x.can_open || x.can_clear ? NULL : wc_ref_name(wclr == WC_R_NO_FAULT ? wcl : wclr);
-    x.st_latched = r.latched; x.st_fault = r.fault; bool untested = false;           /* "pass" only when every check passed (review m7); else fail or incomplete */
+    x.st_latched = r.latched; x.st_fault = r.fault; x.last_fault = last; bool untested = false;           /* "pass" only when every check passed (review m7); else fail or incomplete */
     for (int i = 0; i < ST_COUNT; i++) { if (r.r[i] == ST_FAIL && !x.st_first) x.st_first = st_name((st_id_t)i); if (r.r[i] == ST_NOT_TESTED) untested = true; }
     x.st_pass = !r.latched && !x.st_first && !untested;
     x.air_off_dc = cal_get(&s_cal, CAL_BOARD_NTC_OFFSET_DC, &x.air_cal); x.cal_mask = s_cal.set_mask;   /* s_cal is written only at boot, before web_start */
@@ -226,11 +234,14 @@ int bms_request_selftest(const char **why) {                                /* a
     xSemaphoreTake(s_mx, portMAX_DELAY); st_req_t q = st_selftest_allowed(s_in, s_cmd); if (q == ST_REQ_OK) { s_req = true; web_cancel(); } xSemaphoreGive(s_mx); *why = st_req_name(q); return q != ST_REQ_OK;
 }
 
-static void boot_test(const st_hal_t *h, st_report_t *r, st_code_t *logged) {   /* everything off first (inside st_boot), then the full test; latched result logged */
+static void log_fault(st_code_t c, const int32_t v[4]) {
+    xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v);
+    xSemaphoreGive(s_mx); pc_last_fault(&s_last, c);
+}
+static void boot_test(const st_hal_t *h, st_report_t *r) {   /* everything off first (inside st_boot), then the full test; latched result logged */
     static char buf[2048];
     st_boot(h, r); st_summary(r, buf, sizeof buf); printf("%s\n", buf); st_json(r, buf, sizeof buf); printf("%s\nclose allowed: %d\n", buf, st_close_allowed(h, r));   /* spec 6: one summary line, then the JSON */
-    *logged = E_NONE;
-    if (r->latched) { const int32_t v[4] = {r->value[ST_G3], r->value[ST_P3], r->value[ST_B2], r->value[ST_B1a]}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)r->fault, v); xSemaphoreGive(s_mx); *logged = r->fault; }
+    if (pc_last_st(&s_last, r, E_NONE) != E_NONE) { const int32_t v[4] = {r->value[ST_G3], r->value[ST_P3], r->value[ST_B2], r->value[ST_B1a]}; log_fault(r->fault, v); }
     s_mine.runs++;
 }
 
@@ -246,9 +257,9 @@ void app_main(void) {
     static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); s_mine.cal_rejected = !cal_nvs_load(&s_cal); s_mine.cal_mask = s_cal.set_mask;
     { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic → reset → every output pulled low) */
-    st_code_t logged; boot_test(&h, &r, &logged); hal_wdt_feed();
+    boot_test(&h, &r); hal_wdt_feed();
 #if CONFIG_BMS_CORE_BENCH
-    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); hist_esp_init(); pc_soc_init(&s_soc); ledger_nvs_load(&s_led); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA;                          /* P3 charged LOAD+: not a weld (core guard 6) */
+    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); hist_esp_init(); pc_soc_init(&s_soc); pc_last_load(&s_last, &s_lg); ledger_nvs_load(&s_led); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA;                          /* P3 charged LOAD+: not a weld (core guard 6) */
 #endif
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): BQ SHUTDOWN after the log\n"); h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop retries */
     s_ctl.h = &h; s_ctl.r = &r;
@@ -324,16 +335,17 @@ void app_main(void) {
 #else
         const st_cmd_t k = {.bq_alert = dsg_fault, .spi_bad = st_rate_bad(&rate), .ms_since_cmd = (int)((esp_timer_get_time() - t0) / 1000)};
 #endif
-        const st_code_t c = st_monitor(&h, &r, k);
-        if (c != E_NONE && c != logged) {
+        const st_code_t mon = st_monitor(&h, &r, k), c = pc_last_st(&s_last, &r, mon);   /* logged: each code once until a clear */
+        if (c != E_NONE) {
             int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc);
             int32_t v[4] = {ma, oc, r.shunt_misses, 0};                        /* raw shunt mA in the log (before calibration), so a bad cal can be seen afterwards */
             if (c == E_BQ) { if (al_ok) { v[0] = al; v[1] = ss[0]; v[2] = ss[1]; v[3] = ss[2]; } else { v[0] = -1; v[1] = v[2] = v[3] = -1; } }   /* -1 = alarm read failed */
-            xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v); xSemaphoreGive(s_mx); logged = c; printf("fault %s\n", st_code_name(c));
-            if (c == E_BQ && al_ok) hal_bq_alarm_clear(al);                    /* BQ latch cleared after the log; firmware latch E_BQ stays until re-qualified */
+            log_fault(c, v); printf("fault %s\n", st_code_name(c));
         }
+        if (mon == E_BQ && al_ok && (s_last.seen & PC_LAST_BIT(E_BQ))) hal_bq_alarm_clear(al);   /* BQ latch cleared after the log, every pass while E_BQ stands; firmware latch E_BQ stays until re-qualified */
 #if CONFIG_BMS_CORE_BENCH
-        if (s_core.state == PC_FAULT && s_core.fault != logged) { const int32_t v[4] = {s_core.fault, 0, 0, 0}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)s_core.fault, v); xSemaphoreGive(s_mx); logged = s_core.fault; printf("core fault %s: %s\n", st_code_name(s_core.fault), s_core.why); }
+        const st_code_t cc = pc_last_core(&s_last, &r, s_core.state == PC_FAULT, s_core.fault);
+        if (cc != E_NONE) { const int32_t v[4] = {cc, 0, 0, 0}; log_fault(cc, v); printf("core fault %s: %s\n", st_code_name(cc), s_core.why); }
         const bool x2 = st_needs_bq_shutdown(r.fault) || (s_core.state == PC_FAULT && st_needs_bq_shutdown(s_core.fault));   /* wiring review M2: the core's own E_X2 (OPENING) shuts down too, logged first */
 #else
         const bool x2 = st_needs_bq_shutdown(r.fault);
@@ -366,6 +378,7 @@ void app_main(void) {
         if (req && r.latched) printf("/selftest refused: fault %s latched, clear it first\n", st_code_name(r.fault));
         const ctl_in_t cl = ctl_in(ev, hal_button(), btn.stable, false, off.pending);   /* spec 1.5: a latched fault needs a long press or the website's two steps; E_BQ only once every cell is >= 3.00 V. The log keeps it */
         const bool cleared = ctl_clears(&s_ctl, &cl, in, k, &CTL_IO);   /* true: the job is already claimed, so the self-test below can't be skipped */
+        if (cleared) { xSemaphoreTake(s_mx, portMAX_DELAY); pc_last_dealt(&s_last, &s_lg); xSemaphoreGive(s_mx); }
 #if CONFIG_BMS_CORE_BENCH
         if (s_note_n && (!core_active() || s_core.state == PC_CLOSED)) { for (int i = 0; i < s_note_n; i++) printf("contactor: %s requested (%s) at %lu ms\n", s_note[i].what, s_note[i].src, (unsigned long)s_note[i].t_ms); s_note_n = 0; }
 #endif
@@ -374,7 +387,7 @@ void app_main(void) {
             const st_req_t q = st_selftest_allowed(in, k); rerun = q == ST_REQ_OK && job_claim();
             if (!rerun) printf("selftest refused: %s\n", q == ST_REQ_OK ? "firmware update running" : st_req_name(q));
         }
-        if (cleared || rerun) { hal_bq_balance(0); boot_test(&h, &r, &logged);   /* no bleed during the test's cell checks (balancing review m5) */ job_release(); ran = true; t0 = t_retry = esp_timer_get_time();   /* P3 charges LOAD+: the E_WELD grace restarts */
+        if (cleared || rerun) { hal_bq_balance(0); boot_test(&h, &r);   /* no bleed during the test's cell checks (balancing review m5) */ job_release(); ran = true; t0 = t_retry = esp_timer_get_time();   /* P3 charges LOAD+: the E_WELD grace restarts */
 #if CONFIG_BMS_CORE_BENCH
             pc_bus_charged(&s_core, now_ms());
 #endif
@@ -390,6 +403,7 @@ void app_main(void) {
         if (oa == OFF_NOW) { printf("button: off (BQ SHUTDOWN)\n"); h.set(h.ctx, 0xFF, false);
 #if CONFIG_BMS_CORE_BENCH
             if (s_led.dirty) ledger_nvs_save(&s_led, now_ms());                 /* outputs just dropped: keep the energy record */
+            hal_wdt_feed(); last_write();                                       /* the usual way to switch off: without this, the next start would name the old fault again. Fed: one NVS erase takes up to 500 ms */
             hist_esp_off();
 #endif
             if (h.bq_shutdown) h.bq_shutdown(h.ctx); }   /* FW-2 B: hold 10 s = pack off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */
