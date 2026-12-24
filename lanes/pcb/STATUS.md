@@ -1,10 +1,10 @@
 # pcb status
 
 Current task: none active; handover to harness waits on Chris (PCB-38)
-Blockers: Chris on PCB-30 (send the two cable emails?); main-battery's later CAD run (C06, C09, C16, C13/C14); cell-stack measurement (MB-52) for the flex; NextPCB shipping of LED and flex, est. 28 Dec (PCB-22)
+Blockers: Chris on PCB-30 (send the two cable emails?); main-battery's new lengths for C06, C09, C13, C14, C16 (sockets were modelled wrong, inverter up 3 mm); cell-stack measurement (MB-52) for the flex; NextPCB shipping of LED and flex, est. 28 Dec (PCB-22)
 Next step: when ops says harness is up: `issue owner PCB-30 harness`, narrow W-7 and W-8, shut the helper down, close PCB-38
 
-Last result: 24 Dec: cables rev AB (e8d4f711), C05 released for quotation, C13/C14 blocked, buy list on hold; PCB-30 asked
+Last result: 24 Dec: PCB-30 emails corrected (lengths not final); BMS tails cut to 0.7 mm in the hand-solder notes; pcb-harness is searching a ring for two 10 AWG wires
 Idle-ok: waiting on Chris (PCB-38, PCB-30, MB-52) and vendors (PCB-22)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
