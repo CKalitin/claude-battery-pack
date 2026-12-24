@@ -128,3 +128,17 @@ Power loop J3 → J4 → Q_BQ → Q_ESP → GND: size for 5.5 A (≥ 2 mm traces
 - ⚠️ Bench: X2 waveform at turn-off (confirm ≤ B+ + 55 V), DDSG behaviour, pick-up at 10 V hot, 50 µs test pulses.
 - ⚠️ Bench: upper-FET V_GS during the kick (§5).
 - ⚠️ Intent §4 says "coil kick clamped": met by the GV14's internal TVS; update wording.
+
+## 12. A fan across the coil line (24 Dec 2026, asked by `main-battery`; proposal, not in the design)
+Fan CFM-8015CF-130-301 between J4 pin 1 (+BATT, behind F201) and pin 2 (GV14_X2), 1 A fuse and 2 × 1N4007 in its red lead. From the netlist, datasheets and arithmetic; nothing measured.
+
+| Question | Answer |
+|---|---|
+| Release, at least one good diode | not slowed: the diode blocks both the 55 V kick and a coasting fan (1000 V part) |
+| Release, both diodes shorted | ⚠️ not safe to assume. The fan maker only says 10 min of reversed polarity does no damage. A coasting fan would push current through the coil in the holding direction, and the GV14 may hold down to 0.5 V |
+| Drive | steady on or off, no PWM; 50 µs self-test pulses only |
+| Coil sense | ⚠️ an open coil reads healthy: Q803 needs only 0.85 to 1.5 V on X2, and the fan passes microamps. It is then found after precharge, as `E_CLOSE` |
+| Fan short | a 1 A Schurter SPT 5x20 Pigtail (T, 1500 A at 300 VDC, melting I²t 1.1 A²s) opens before F201 (97.5 A²s). Closest point: 10 A in the fan during pick-up, at most 150 ms against more than 150 ms (about 0.4 s interpolated) |
+| Other outputs | none that fits: J205 and J202 are 5 V, J206 pin 3 is the charger relay |
+| New risk | ⚠️ the black lead is X2. If it touches pack −, the contactor closes and neither Q801 nor Q802 can open it. No fuse helps |
+| Fan on LOAD+ instead | ⚠️ 0.17 to 0.26 A through R911 (10 Ω) is 1.7 to 2.6 V, and firmware wants LOAD+ within 1.0 V of B+: precharge would time out |

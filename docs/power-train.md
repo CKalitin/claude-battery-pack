@@ -386,7 +386,7 @@ One hour of repeated bursts, fan running, room 40 °C:
 
 ### 140 A with 30 s bursts to 157 A (24 Dec 2026, asked by firmware)
 
-The first pack release caps the continuous current at 140 A, with at most 157 A for 30 s (ops, 24 Dec; Chris's answer is MB-60). Hottest joint, no airflow, one hour of repeats after a full discharge at 140 A (`cad/analysis/heat_path/cap157.py`, calculated):
+Proposed for the first pack release, not settled and not built: 140 A continuous, with at most 157 A for 30 s (ops, 24 Dec). Chris decides on MB-60, where a 40 A first-use limit is now the recommended option. Hottest joint, no airflow, one hour of repeats after a full discharge at 140 A (`cad/analysis/heat_path/cap157.py`, calculated):
 
 | Load | Room 25 °C | Room 40 °C | Room 40 °C, bad joints |
 |---|---|---|---|
