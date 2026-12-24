@@ -260,7 +260,7 @@ def move(off):
     for n, o in OBJ.items():
         k = max((p for p in off if n.startswith(p)), key=len, default=None)
         o.delta_location = Vector(off[k]) * S if k else Vector((0, 0, 0))
-LIDOFF = ("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn")
+LIDOFF = ("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a2", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn")
 SHELL_ = ("body_half", "lid", "plate_", "screws_front", "screws_rear", "screws_lid", "pem_", "feet", "screws_pe", "pe_", "w_pe_", "w_h2b", "ring_chassis", "w_ring_chassis", "screws_imd", "imd_", "diffuser", "pipe", "panel_", "screws_panel")
 # name: (keep, hide, focal, view direction, distance, lens, floor z, aspect, exposure)
 CLOSE = {
@@ -270,7 +270,7 @@ CLOSE = {
     "powerbay": (None, LIDOFF + SHELL_ + ("side_pads", "bms", "inverter", "deck2", "posts_d2", "w_", "tie_", "plug_j", "bmsglb", "fan", "screws_bms"), (60, -40, 265), (0.4, -0.9, 0.9), 480, 85, 200, 0.7, -0.5),
     "contactor_sb": (None, LIDOFF + SHELL_ + ("side_pads",), (70, -55, 275), (0.7, -0.9, 0.7), 420, 85, 200, 0.75, -0.6),
     "mrbf": (None, LIDOFF + SHELL_ + ("side_pads",), (60, -40, 280), (0.5, -1.0, 0.55), 300, 85, 200, 0.72, -0.5),
-    "fuse5191": (None, LIDOFF + SHELL_ + ("side_pads", "ledboard", "panel_", "plug_led", "w_h4_led", "tie_w_h4_led", "tie_w_a3_pe_ch"), (118, 22, 275), (1.0, 0.25, 0.8), 270, 85, 200, 0.75, -0.3),
+    "fuse5191": (None, LIDOFF + SHELL_ + ("side_pads", "ledboard", "panel_", "plug_led", "w_h4_led", "tie_w_h4_led"), (118, 22, 275), (1.0, 0.25, 0.8), 270, 85, 200, 0.75, -0.3),
     "shunt": (None, LIDOFF + SHELL_ + ("side_pads",), (-105, -45, 262), (-0.8, -0.8, 0.8), 260, 85, 200, 0.75, -0.5),
     "relay": (None, LIDOFF + SHELL_ + ("side_pads", "flex_", "fan", "screws_fan", "w_h6_fan", "bms", "bmsglb", "screws_bms", "posts_bms", "plug_j", "w_h5", "w_h1"), (-128, 28, 283), (-0.8, 0.75, 0.8), 290, 85, 200, 0.75, -0.1),
     "charger_mount": (("deck1", "charger", "chg_", "screws_chg", "term_chg", "screws_deck1"), (), (-24, -25, 236), (0.35, -1.0, 0.7), 420, 85, 200, 0.6, 0.0),
@@ -284,12 +284,12 @@ CLOSE = {
     "bus_joint": (("bus_pack", "bus_A", "bus_B", "bus_C", "cell_", "screws_term", "screws_tap", "mylar"), (), (104, -26, 214), (0.5, -0.8, 0.8), 210, 85, 100, 0.75, -0.4),
     "endplate": (("module_endplates", "cell_", "rail_", "g10_floor", "rods", "rodnuts", "tnuts", "so_deck1", "mylar"), (), (130, -20, 105), (1.0, -0.8, 0.5), 800, 85, 0.5, 0.9, -0.3),
     "sidestop": (("body_half_B", "side_pads", "module_endplates", "cell_", "rail_", "g10_floor", "rods", "rodnuts"), (), (150, 72, 190), (0.9, -0.8, 0.9), 260, 85, 100, 0.75, -0.3),
-    "harness_front": (None, LIDOFF + SHELL_ + ("side_pads", "ledboard", "panel_", "plug_led", "w_h4_led", "tie_w_h4_led", "tie_w_a3_pe_ch"), (105, -10, 295), (1.0, -0.55, 0.75), 470, 85, 200, 0.75, -0.4),
+    "harness_front": (None, LIDOFF + SHELL_ + ("side_pads", "ledboard", "panel_", "plug_led", "w_h4_led", "tie_w_h4_led"), (105, -10, 295), (1.0, -0.55, 0.75), 470, 85, 200, 0.75, -0.4),
     "harness_rear": (None, LIDOFF + SHELL_ + ("side_pads",), (-120, 20, 300), (-1.0, -0.5, 0.75), 380, 85, 200, 0.75, -0.5),
     "lid": (("lid", "ant_", "screws_lid", "panel_inlet", "panel_outlet", "panel_push", "screws_panel", "sb175", "pem_lid"), (), (5, 0, 330), (0.5, -0.8, 0.9), 1200, 85, 255, 0.62, -0.2),
     "antenna": (None, (), (56, -47, 392), (0.75, -0.9, 0.55), 330, 85, -20, 0.75, -0.2),
     "antenna_top": (None, (), (30, 0, 380), (0.55, -0.8, 0.75), 900, 85, -20, 0.7, -0.2),
-    "fan_rear": (None, ("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid"), (-150, 8, 290), (-1.0, -0.25, 0.25), 520, 85, -20, 0.85, 0.7),
+    "fan_rear": (None, (), (-150, 8, 290), (-1.0, -0.25, 0.25), 520, 85, -20, 0.85, 0.7),
     "feet_bot": (("body_half", "feet", "screws_hold", "module_endplates", "plate_"), (), (0, 0, 0), (0.4, -0.8, -0.55), 900, 85, -3000, 0.8, -0.1),
 }
 ORTHO = {"ortho_front": ((0, 0, 187), (1, 0, 0), 470, 0.1), "ortho_side": ((4, 0, 187), (0, -1, 0), 520, -0.9), "ortho_top": ((4, 0, 187), (0, 0, 1), 470, -2.0)}
@@ -333,7 +333,7 @@ if __name__ == "__main__":
         elif v == "rear":
             set_scene(-20, (0, 0, 190), (-1.0, -0.75, 0.4)); cam((0, 0, 182), (-1.0, -0.75, 0.36), 1800, 85); shot("v17b_02_rear")
         elif v == "open":
-            vis(hide=("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn"))
+            vis(hide=("lid", "ant_", "w_h7_coax", "tie_w_h7", "screws_lid", "panel_in", "panel_out", "panel_push", "screws_panel", "pem_lid", "w_a1", "w_a2", "w_a3", "tie_w_a1", "tie_w_a2", "tie_w_a3", "w_h4_btn", "tie_w_h4_btn"))
             set_scene(-19.5, (0, 0, 250), (0.62, -1.0, 0.95)); cam((8, 0, 300), (0.42, -0.8, 1.25), 1150, 85); shot("v17b_03_open")
         elif v == "harness":
             vis(hide=SHELL + LIDOFF + ("screws_hold",)); set_scene(0.5, (0, 0, 230), (-0.55, -1.0, 0.7)); cam((0, 0, 172), (-0.55, -1.0, 0.55), 1620, 85); shot("v17b_04_harness")

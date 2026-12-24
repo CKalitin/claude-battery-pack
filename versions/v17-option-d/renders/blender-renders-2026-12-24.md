@@ -20,7 +20,7 @@
 
 ![From below: the four screws that hold the cell block](v17b_08_feet.jpg)
 
-![The fan behind the rear grille, lid off](v17c_fan_rear.jpg)
+![The fan behind the rear grille](v17c_fan_rear.jpg)
 
 ## The inside: charger, inverter and wiring on two decks above the cells
 

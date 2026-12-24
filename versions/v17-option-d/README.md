@@ -186,7 +186,7 @@ xvfb-run -a ~/.venvs/cad/bin/python cad/render_tower17_plain.py all
 - STEP: `claude_battery_pack_v17_assembly.step`.
 
 ## Renders
-- **Studio pictures of the ordered design, 24 Dec 2026** (Blender Cycles, 33 views, the model that passed the 24 Dec check): [v17-studio-pictures-2026-12-24.pdf](renders/v17-studio-pictures-2026-12-24.pdf), listed in [blender-renders-2026-12-24.md](renders/blender-renders-2026-12-24.md). Made with `cad/render_blender.py` (`--samples 96 --w 2400`), 2 to 4 minutes a picture on the server's graphics card. Known flaw: in `v17c_harness_front` and `v17c_fuse5191` an empty cable tie seems to float, because its cable is hidden; the script is fixed, the two pictures not yet redone. The 16 Dec set: [v17-blender-renders-2026-12-16.pdf](renders/v17-blender-renders-2026-12-16.pdf).
+- **Studio pictures of the ordered design, 24 Dec 2026** (Blender Cycles, 33 views, the model that passed the 24 Dec check): [v17-studio-pictures-2026-12-24.pdf](renders/v17-studio-pictures-2026-12-24.pdf), listed in [blender-renders-2026-12-24.md](renders/blender-renders-2026-12-24.md). Made with `cad/render_blender.py` (`--samples 96 --w 2400`), 2 to 4 minutes a picture on the server's graphics card. The 16 Dec set: [v17-blender-renders-2026-12-16.pdf](renders/v17-blender-renders-2026-12-16.pdf).
 ![rear](renders/v17b_02_rear.jpg)
 ![lid off](renders/v17b_03_open.jpg)
 ![section](renders/v17b_09_section.jpg)
