@@ -463,3 +463,16 @@ Highest continuous current without airflow, end of a full discharge:
 
 - Ring rating 105 °C (Panduit nylon). Smallest margin 11 K, and only at 175 A without airflow.
 - C11's push-on end at the charger relay isn't in this model; it is watched by hand in the first charge (build plan 13.8).
+
+### 175 A only above 20 % charge (24 Dec 2026, firmware 1846)
+
+EVE's 30 s pulse table, as the firmware reads it, allows 1.5C at 20 % charge and 0 °C or warmer, but 0.75C (157 A for the pair) below 20 % or when the charge level is unknown. So 175 A runs from full to 20 %: 168 Ah, 58 min; then the limit falls to 157 A and the contactor opens. 40 to 150 A isn't affected. ⚠️ EVE's table for continuous current isn't in the firmware or the repo yet.
+
+The temperature run may therefore stop at about 25 % (54 min). Calculated hottest joint, no airflow (`run175.py`):
+
+| Room | 30 min | 54 min | 58 min | 71 min (empty) | Warmest cell, 54 against 71 min |
+|---|---|---|---|---|---|
+| 25 °C | 108.0 °C | 110.8 °C | 111.0 °C | 111.7 °C | 44 against 49 °C |
+| 40 °C | 123.8 °C | 126.6 °C | 126.8 °C | 127.5 °C | 59 against 64 °C |
+
+At 175 A in a 40 °C room the cells themselves pass the board's 60 °C limit at about 20 % charge, so there the pack opens on temperature even with perfect joints.
