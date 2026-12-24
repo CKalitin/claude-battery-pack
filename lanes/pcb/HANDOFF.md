@@ -13,7 +13,7 @@
 ## Next steps
 0. LED and flex shipping, est. 28 Dec: post on PCB-22.
 1. Bringup step 24 (Wi-Fi check): update when main-battery puts the antenna on the lid in the CAD.
-2. Flex against thinner cells: last section of flex/design.md. Recheck when main-battery sends the measured stack.
+2. Flex against thinner cells: no more measurements are coming. Taps go halfway to the flex pattern (last section of flex/design.md, `flex/tap_move.py`); check the busbar DXFs when main-battery has moved them.
 
 ## Where things are
 - Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.
