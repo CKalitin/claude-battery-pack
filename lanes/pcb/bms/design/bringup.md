@@ -2,7 +2,13 @@
 
 Board only until step 9: **no pack, no GV14, no relay** before it. Read bench-checks.md first (it holds the assumptions and the destructive test). Every step: stop on a failure, write the value and the date. ⚠️ = number from a datasheet or estimate, not yet seen on a board. Do not plug or unplug any connector live.
 
-Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator (4 × 1 kΩ string, 3 × 10 kΩ from the BQ NTC pins to GND; add 10 kΩ for NTC4/5), 12 V resistor loads for GV14 (12 Ω 20 W) and relay (91 Ω), sacrificial board for I3.
+Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator on a **spare flex** (below), 12 V resistor loads for GV14 (12 Ω 20 W) and relay (91 Ω), sacrificial board for I3.
+
+**Cell simulator: a spare flex, no flat cable or breakout** (24 Dec 2026). It has the right plug, contact side and pinout by design. ⚠️ Not yet tried.
+- Solder TH1-TH5 on it as on the pack's flex (`../../flex/hand/README.md`). Leave one off until step 8's open-NTC check is done.
+- 4 × 1 kΩ in series across the rings: T1 to T2, T2 to T3, T3 to T4, T4 to T5 (CELL0 to CELL4). Wires or M3 screws and nuts in the ring holes.
+- Supply minus to T1 and J203 pin 6, plus to T5 and J203 pin 2. Connect with the supply off.
+- Keep this flex's copper fuse necks intact: the neck-opening test uses the other spares.
 
 | # | Do | Pass | If not |
 |---|---|---|---|
@@ -20,7 +26,7 @@ Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator (4 
 | 10 | Off ≥ 5 s, simulator on, 12.8 V: repeat 8 from OTP, ESP32 held in reset | same results from OTP alone | |
 | 11 | **Coil off until REG2 is 5 V:** with REG2 measured at U802.5 and U1002.5 first 0 V, then 4.5-5.5 V, command GV14_EN and CHG_RLY_EN each time | off at 0 V; on only at ≥ 4.5 V with DDSG/DCHG high. (The board cannot measure REG2 itself: firmware uses the register and G3/C3) | stop |
 | 11b | Interlock I1, I2, I4 (bench-checks): REG2 5 V at U802.5/U1002.5; SHUTDOWN: both off; REG2 off with GV14_EN pulsed: X2 high | as listed | reject board |
-| 12 | **NTCs:** TH1301 at 25 °C; flex NTC4, NTC5 inputs with 10 kΩ; BQ TS1/TS3/DFETOFF with 10 kΩ | TH1301 0.77 V ± 0.03; NTC4/5 0.77 V ± 0.02 at 10 kΩ; BQ 22.6 °C ± 2 (1 kΩ series makes it read cold) | open ≈ 3.3 V, short 0 V |
+| 12 | **NTCs:** TH1301 and the spare flex's five, all at a measured room temperature | TH1301 and NTC4/5: 0.77 V at 25 °C, 0.86 V at 21 °C, ± 0.03; BQ's three: about 2.4 °C below room, ± 2 (1 kΩ series makes them read cold) | open ≈ 3.3 V, short 0 V |
 | 13 | **Self-test** (selftest-spec.md) with a 12 Ω load on J4 instead of the GV14, 91 Ω on J6 | G0-G4, C0-C4, P1-P4 as tabled | no load connection until fixed |
 | 14 | **Precharge:** P1-P4; then Q901 + pump into a 4.7 mF ⚠️ + 1 kΩ load at LOAD+ | LOAD+ to ≥ B+ − 1 V in < 0.5 s, peak 1.4 ± 0.2 A, R911 < 60 °C; pump static leaves LOAD+ < 0.1 V | R911 is 21 W if driven steadily: stop on > 0.5 s |
 | 15 | **Contactor path:** 12 Ω load on J4, GV14_EN and DDSG | off with either low; on only with both; X2 ≤ B+ + 80 V (scope) with an inductive load | stop |
@@ -30,7 +36,7 @@ Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator (4 
 | 19 | Shunt (J202) bench supply, 500 kHz, OC flag: polarity | valid frames; write the polarity down (unknown) | bench 11 |
 | 20 | IMD: calibrate r0, chassis lead on/off, 2.2 MΩ faults | bench 10, 10a, 10b | alarm stays off until stored |
 | 21 | Sleep: SHUTDOWN current from B+ 12.8 V at 25 °C | ≤ 10 µA typ ⚠️ (11 µA datasheet-max sum) | find the leak |
-| 22 | Pack: J203 plugged **before** J201, cells in range, then repeat 8 read-only, then 13 | all pass with LOAD+ < 1 V | do not close the contactor |
+| 22 | Pack: J201 (flex) plugged **last**, after J202-J208 and with B+ live on J203; its live fingers stay under Kapton until then; button not pressed before it is in. Taking apart: J201 out **first**. Cells in range, then repeat 8 read-only, then 13 | all pass with LOAD+ < 1 V | do not close the contactor |
 | 23 | First close of the GV14, unloaded, precharge first | self-test G-steps pass; LOAD+ = B+; no arc sound; release ≤ 25 ms ⚠️ | open by button |
 | 24 | Wi-Fi, lid closed, stub antenna PRO-EX-348 on the lid (moved from the rear plate, MB-53): signal at the place the pack will sit, against the old whip if it is at hand | page loads and stays connected ⚠️ no dBm limit set | fallback: 31 mm wire straight out of one grill hole (PCB-36, option C) |
 
