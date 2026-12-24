@@ -11,6 +11,8 @@ Chris chose "Send both" on 24 Dec; both emails went out then, with the C05 PDF. 
 
 Mail watches: `WAITING.md`, sponsorship mail included.
 
+**One-night build (24 Dec, main-battery 1705):** all cables may go ready-made in one request, rev AI. Draft: `ai-full-set-draft.txt` beside the emails above. Not drawn yet: it waits for main-battery's lid answers. Chris must OK the text, and that he no longer builds C03, C10-C15, C17.
+
 ## Prices (USD)
 - **NextPCB, 7 cables:** 484.86 for 1 set (≈ 549 delivered ⚠️), 956.52 for 2.
 - **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate.

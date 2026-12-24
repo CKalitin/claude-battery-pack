@@ -89,7 +89,7 @@ Joined number to number, the shunt gives no data; probably no lasting damage ⚠
 | **C06** | J206, pin 1 end | pack + on CN301 pin 1, pin 2 open | possible inverter damage ⚠️ | reaches | wrong size, doesn't latch; then C05 has no home |
 | C06 | J208, or J202 pin 1 end | up to 5 V on the remote input ⚠️ | unknown, probably nothing; the inverter runs uncontrolled | reaches | same |
 | **C07 button** | J204 coil | pressing it puts pack + straight on X2: with the coil commanded on, a short through Q801 and Q802, limited by F201 only | **F201 opens, transistors likely dead** | reaches | C04 is already in J204 |
-| C06 and C07 swapped | J208 and J207 | inverter remote on the button input, through 1 kΩ | the button switches the inverter off instead; either input may be stressed ⚠️ | reaches (65 mm) | white and brown: INVERTER; blue and black: BUTTON |
+| C06 and C07 swapped | J208 and J207 | inverter remote on the button input: up to 5 V and pack − on its pins, through 1 kΩ. The button only bridges a relay contact that no longer goes anywhere ✓ board file | the button does nothing, and the BMS can't switch the inverter off (it runs whenever the bus is live). It may also look like a held button; either input may be stressed ⚠️ | reaches (65 mm) | white and brown: INVERTER; blue and black: BUTTON |
 | C07 | J206, J203, J205, J207, J202 | button across empty pins, 5 V, or the relay contact | nothing, or the board resets | headers already filled | order |
 | C04 coil | J207 | coil across an open contact | contactor never closes | J207 already filled | order |
 | C04 | J208 | coil looks like a held button | contactor never closes, board may switch off | reaches | C07 then has no home |
