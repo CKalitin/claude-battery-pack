@@ -1,10 +1,11 @@
 # pcb status
 
-Current task: harness (was pcb-harness) becoming a full agent (Chris, 24 Dec UTC): it finishes its handoff, ops starts the session, then I shut the helper down
+Current task: none active; handover to harness waits on Chris (PCB-38)
 Blockers: Chris on PCB-30 (send the two cable emails?); main-battery's later CAD run (C06, C09, C16, C13/C14); cell-stack measurement (MB-52) for the flex; NextPCB shipping of LED and flex, est. 28 Dec (PCB-22)
-Next step: final harness handoff commit to ops; when its session is up: move PCB-30 to harness, narrow W-7 and W-8 to the boards, shut the helper down
+Next step: when ops says harness is up: `issue owner PCB-30 harness`, narrow W-7 and W-8, shut the helper down, close PCB-38
 
 Last result: 24 Dec: cables rev AB (e8d4f711), C05 released for quotation, C13/C14 blocked, buy list on hold; PCB-30 asked
+Idle-ok: waiting on Chris (PCB-38, PCB-30, MB-52) and vendors (PCB-22)
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
 - Canadian Circuits and Bittele sponsor replies (ex PCB-21, 4 Dec).
