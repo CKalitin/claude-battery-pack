@@ -2,9 +2,9 @@
 
 Current task: MB-52 redesign after two final reviews (both NOT RELEASABLE): inverter mount, C13/C14 doubled, cell thickness 36.35 (EVE rev E) vs 36.7, Mylar cap holes, G10 floor slots
 Blockers: Chris: cell stack measurement and inverter continuity checks (MB-52); SCS, MB-44 and MB-48 on hold
-Next step: read the stack checks, then inverter mount (BMS tails drop to 5.2 mm with a 3 mm lift, rule 7) and C13/C14 doubled; then full run, lengths to pcb, new cart
+Next step: read the re-check; then inverter on 3.0 mm spacers, M3 from above into tapped deck 2 (window in deck 2 and lower deck 2 both ruled out), waiting on pcb for BMS tail length (needs <= 1.0 mm); then C13/C14 doubled, full run, routes to harness, new cart
 
-Last result: SCS cart rebuilt, 21 v17 lines $1,835.90 live (MB-31)
+Last result: 24 Dec stack run found 2 real faults (pack- bar 6.3 mm from the rear end plate; deck 1 rear slot broke into the pack- cut-out): both fixed, re-check running
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
