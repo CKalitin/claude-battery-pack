@@ -17,7 +17,7 @@ def off(c):
 C=[36.30,36.35,36.30,36.40,36.40,36.55,36.55,36.55]
 print('sum',sum(C)); print('as numbered',off(C)); 
 def score(c):
-    o=off(c); return max(max(abs(x[1]),abs(x[3]))/.72,max(abs(x[0]),abs(x[4]))/1.06) for x in o)
+    return max(max(max(abs(x[1]),abs(x[3]))/.72,max(abs(x[0]),abs(x[4]))/1.06) for x in off(c))
 S=sorted(set(permutations(C)),key=score)
 print('best',S[0],off(S[0]),round(score(S[0]),2)); print('worst',S[-1],off(S[-1]),round(score(S[-1]),2)); print('as numbered score',round(score(tuple(C)),2))
 print('8x36.35',off([36.35]*8)); print('8x36.34',off([36.3375]*8))
