@@ -1,5 +1,4 @@
-Current task: building the dashboard Chris approved. Helpers: real page (web/dashboard/next.html), history storage (own worktree, code done), fresh safety review of website control
+Current task: dashboard, stored history and website control are on master; Chris is looking at the demo (FW-6)
 Blockers: none (firmware goes first tonight, both heavy-run slots; ops and main-battery wait for the message after the last heavy run)
-Next step: last small fixes, builds and mutate_hist, then merge onto master; tell ops and main-battery after the last heavy run
-Last result: reviewer cleared the history merge for master (nothing above minor); demo updated and posted on FW-6
-Idle-ok: a helper makes the last small fixes and runs the builds; it wakes me
+Next step: LED map to the REV C board (596 matrix, 21 slot LEDs)
+Last result: merge on master: host tests, 206 page checks, 3 ESP builds, mutate_hist 81 of 81, 0 failures; nothing has run on hardware
