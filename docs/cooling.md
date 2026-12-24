@@ -83,7 +83,7 @@ The proposal as it was reviewed:
 | Fuse | coil pick-up 3.9 A for 75 ms plus fan 0.26 A max, under 5 A |
 | Fan voltage | rated 10.8 to 13.2 V, starts at 7 V (Same Sky CFM-80CF). Pack 14.2 V at the end of a charge; two diodes at about 0.7 V each ⚠️ leave 12.8 V, 13.2 V at the 14.6 V limit, 10.6 V at a 12.0 V pack, just under its range |
 | Coil | Sensata: "No external diodes should be added across the coil." These two point the other way: they block the opening kick, so the contactor opens as before. Without them the kick would reach the fan backwards |
-| Sleeve | CWT-9002 takes 1250 to 3500 CMA; 22 AWG twice plus the fan's 26 AWG is about 1540. The GV14 lead's gauge is unconfirmed ⚠️: about 1914 if it is 20 AWG, 3477 if 16 AWG, almost the limit (harness, 24 Dec) |
+| Sleeve | CWT-9002 takes 1250 to 3500 CMA; 22 AWG twice plus the fan's 26 AWG is about 1540. The GV14 lead's gauge is unconfirmed ⚠️: about 1914 if it is 20 AWG, 3477 if 16 AWG, both with the fan's own 26 AWG wire. With a rated tail the tail's gauge counts instead (harness, 24 Dec): 22 AWG tail 2300 / 2904 / 3863 for a 20 / 18 / 16 AWG GV14 lead, 24 AWG tail 2064 / 2668 / 3627. So a 22 AWG tail fits a 20 or 18 AWG lead; a 16 AWG lead needs another splice |
 | Wire in the sleeve | TE's CWT-9002 drawing asks for wire rated ≥ 85 °C. **The fan's own leads are UL1007, 80 °C, so they may not go into the sleeve.** Both, black too, first join a short piece of ≥ 105 °C wire, and that piece goes into the sleeve |
 | Draw | 0.17 A typical, 0.26 A max, about 2.2 W, only while the contactor is closed; the coil holds at 0.23 A |
 

@@ -475,7 +475,7 @@ The temperature run may therefore stop at about 25 % (54 min). Calculated hottes
 | 25 °C | 108.0 °C | 110.8 °C | 111.0 °C | 111.7 °C | 44 against 49 °C |
 | 40 °C | 123.8 °C | 126.6 °C | 126.8 °C | 127.5 °C | 59 against 64 °C |
 
-At 175 A in a 40 °C room the cells themselves pass the board's 60 °C limit at about 20 % charge, so there the pack opens on temperature even with perfect joints.
+At 175 A in a 40 °C room the cells themselves pass the board's 60 °C limit at about 20 % charge. With EVE's continuous table in the firmware (below) the limit there is 56.7 °C, reached after about 46 min with 36 % charge left. At 140 A it is 58.3 °C, reached only at about 2 %. In a 25 °C room neither is reached. All calculated, even with perfect joints.
 
 **EVE's continuous discharge table,** in C per cell; the pair is 210 A at 1C. Source: PBRI-LF105-D06-01 **version D**, table 12, p. 21 ([copy](https://www.rcscomponents.kiev.ua/datasheets/PBRI-LF105-D06-01-2022-1.pdf), read 24 Dec). ⚠️ Rev E, the governing one, couldn't be opened again (its address now gives 404), so check it before the values go into firmware.
 
@@ -497,3 +497,5 @@ What that means for the pair, straight lines between EVE's points (ours):
 | 175 A | 16 °C | 56 °C | 13.4 % |
 
 So a warm room and a charged pack allow 175 A continuous, but **a fixed 140 A limit is above EVE's table when the cells are colder than about 6 °C or almost empty.** The proposed 40 A first-use limit (0.19C) is inside it down to −20 °C at 20 % charge or more, and in a warm room down to about 2.5 %.
+
+**How the firmware would use it** (agreed with firmware, 24 Dec, 1876; needs Chris's answer on MB-60): straight lines between EVE's points, coldest and warmest sensor; the charge part only down to the 5 % row (0.38C, 80 A), because a charge count that has drifted would otherwise cut small loads, and below that the cell voltage decides (2.90 V for 5 s), which departs from EVE's table; charge level unknown: temperature part only; the page shows the present limit and warns before it is reached.
