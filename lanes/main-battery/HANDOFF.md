@@ -8,6 +8,7 @@
 1. Read `<scratchpad>/rev2/final_orders.md` (last fresh parts-to-orders check). Anything wrong with a posted order: say so on that issue at once.
 2. Blender set in `<scratchpad>/blend` (final model copied in): draft log `<scratchpad>/draft.log`; look at every view, fix, then 2400 px and 96 samples with `gpu-render --timeout 55 -- -P scene.py -- VIEWS`, not under heavy-run. Post to MB-52, antenna views to MB-53, and MB-39.
 3. Done: README and harnesses.md fixes from final-build and harness. pcb was asked if J1 may stay plugged while the Z-strap goes back in (message 1450). When final-mech is in: message harness either way ("no cable changes", or what moved), ops too.
+3a. Build text: after final-build's re-check and pcb's answer, a FRESH Opus reviewer reads the corrected README before Chris is told the build guide is ready (ops 1453).
 3b. harness says when its two sheet reviewers are done; until then Chris cuts no cable (MB-44).
 4. Morning list: pay, changed, open (did MB-29's three fuses arrive; factory cables on PCB-30 not ordered, prices by 29 Dec; optional plug 6325G1; cutoffs DigiKey 11:00, Bolt Depot 10:00; two cables 3 to 5 mm past the footprint; Docan's arrival mail).
 
