@@ -1,4 +1,4 @@
-Current task: website control review 2 re-check running (helper); dashboard round 2 is up on FW-6 for Chris (2026-12-24)
-Blockers: Chris says on FW-6 whether to build dashboard round 2 (Chris told)
-Next step: fix anything the re-check finds, commit website control; then record all four cell pairs and five sensors in the history, which the dashboard needs
-Last result: round 2 sketches fit six screen sizes with no overflow or script errors; zero labelled, current follows the real busbars
+Current task: building the dashboard Chris approved. Helpers: real page (web/dashboard/next.html), history storage (own worktree, code done), fresh safety review of website control
+Blockers: none (Chris via ops: firmware goes first tonight; no heavy start between 02:20 and 02:50 MST)
+Next step: collect mutation results and the review, then commit website control; merge the history branch (worktree-agent-af45450ba28d589a5, conflict in main.c core_tick) after its ESP build and mutants; swap in the page; tell main-battery and ops when the heavy runs are done
+Last result: button fix N1/N2 done, light host tests 0 failures; history storage done, 235 checks 0 failures; mutants and ESP builds of both still running or queued

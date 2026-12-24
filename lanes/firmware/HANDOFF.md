@@ -1,28 +1,12 @@
-# Firmware handoff (2026-12-19)
-
-**Goal:** all firmware (safety-critical included) and the web dashboard for the battery pack.
-**Now:** building website control: close, open, clear a fault (decisions.md D7, D8). Everything else that can be done without the bench is built and reviewed.
-**Exact next step:** spec, code, host tests and a fresh review for website control (fw/spec/web-control.md). After that, the bench list in README §0, once there is hardware on the bench.
-
-## Open threads
-- FW-3 (dashboard): new version with the control buttons goes there when reviewed. FW-1 is closed.
-- Auto-off (FW-4, closed, "1 hour"): the bench needs a 1 h no-load shunt log (may narrow the 500 mA band to 100-200 mA), the inverter burst period, and LED wake in the learning minute. See fw/spec/ask-autooff.md.
-- OTA: the bench must show that esp_ota_end rejects wrong-key and unsigned images (fw/spec/ota.md).
-- Also bench: LED orientation, power-up blue current and brightness; PC_PUMP_DELAY_MS, P3, weld time, shunt offset, IMD ratio.
-
-## Running
-No jobs or helpers.
-
-## Where things are
-- Decisions: decisions.md. Plan: plan.md. What exists: README.md. Code: fw/. Dashboard: web/.
-- This repo is public: no vendor quotes, invoices, emails, drafts, makers' files, contact details or secrets.
-
-## Builds and tests
-- `heavy-run fw/esp/mkbuild.sh [off|on|bu]` builds into ~/.cache/bms-fw-build/ (PlatformIO in ~/.venvs/pio312). off = pack build with the core off, on = CONFIG_BMS_CORE_BENCH, bu = bring-up console with OTP.
-- Signing key: only in ~/.config/bms-signing/. fw/esp/sign_fw.sh needs a venv with 'esptool<5' (the old one is gone; recreate it).
-- Host tests: `make` in fw/selftest and in fw/sim, then run the test programs.
-
-## Gotchas
-- Shunt sign comes only from Kconfig BMS_SHUNT_SIGN. Calibration limits: shunt_off ±300 mA, gain ±3 %, rail_3v3 3300-3465 mV (a low rail would read the NTCs cold).
-- ntc_off (board sensor TH1301 to box air) is display only, never fed to the safety core.
-- Token lockout: 5 wrong = 60 s on both endpoints; a missing header is refused but not counted.
+# Handoff, firmware (2026-12-24)
+**Goal:** firmware and website of the pack. Now: build the dashboard Chris approved in chat ("alright I love it", D11).
+**Design to copy:** `web/ideas/` (README, `ideas.src.html`, pictures); live page https://claude.ai/artifact/Tx28RsknpTeuo88EMBexcP. Pages Live and Analysis. Control goes in a "Pack control" menu, demo buttons outside the page, units everywhere, no capitals (they turn mΩ into MΩ), light mode.
+**Open threads**
+1. Website control (close, open, clear fault): uncommitted in this checkout. N1/N2 (lid button against website open) fixed 2026-12-24. Before the commit: mutate_ctl, mutate_webctl, mutate_core, ESP builds off/on/bu, fresh review. Then push, update FW-3, rebuild the demo (`web/demo`).
+2. History storage: branch `worktree-agent-af45450ba28d589a5` in `.claude/worktrees/`, design `fw/spec/history.md` there. Needs mutate_hist and an ESP build, then merge (conflict in main.c `core_tick`: keep both sides). Needs one USB flash (new partition). Weak spot: over 2 days closed without a break loses the oldest records; look at short writes into pre-erased flash after the bench has measured the stall.
+3. Real page: `web/dashboard/next.html` with `web/test/next_test.py`, replaces `index.html` after 1 and 2.
+4. LED map in firmware is the old 309-pixel board; REV C has 596 matrix and 21 slot LEDs.
+5. FW-6: decision recorded 2026-12-24 (build it, with his four changes); post results there.
+**Later:** a better drawing of the shunt (Chris).
+**Waits for hardware:** the bench list. Nothing has run on hardware.
+**Rules:** the repo is public; the Tufte book (`~/library/tufte-visual-display/`) stays out of every repo; the reviewer of safety logic is always fresh.
