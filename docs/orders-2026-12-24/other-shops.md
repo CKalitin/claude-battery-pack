@@ -12,11 +12,11 @@ Prices read 24 Dec 2026. **Live** = I read the seller's page today. **Search** =
 | 4 | Forces Inc. | M6 rods | CAD 43.30 | Calculated at checkout |
 | 5 | McMaster (cart ready) | 16 lines | USD 134.65 | USD 22.43 included; tax and duty not shown |
 | 6 | Bolt Depot (cart ready) | 33 lines | USD 41.79 | Not shown |
-| 7 | Princess Auto | Tools, consumables | CAD 195.91 | Store pickup or shipping |
+| 7 | Princess Auto | Tools, consumables | CAD 200.91 | Store pickup or shipping |
 | 8 | KMS Tools | Loctite 243, spare tap | CAD 18.98 | Store pickup; ships free over CAD 99 |
 | 9 | Home Depot, London Drugs | Ox-Gard, alcohol | CAD 17.36 | Local pickup |
 
-**Sum: USD 288.93 plus CAD 704.95.** Left out: the DigiKey order, the insulation tester and bench supply (CAD 411.01, if Chris owns neither), the Powerpole crimper, the bond-test load, the GFCI adaptor and everything marked "may already own".
+**Sum: USD 288.93 plus CAD 709.95.** Left out: the DigiKey order, the insulation tester and bench supply (CAD 411.01, if Chris owns neither), the Powerpole crimper, the GFCI adaptor and everything marked "may already own".
 
 ## Main parts that had no order
 
@@ -89,7 +89,7 @@ Second source, Fisheries Supply: [5191](https://www.fisheriessupply.com/blue-sea
 |---|---|---|---|
 | [M6 × 1 m rod, DIN 975, 316, class A4-70, box of 10](https://shop.forcesinc.ca/products/din-975-threaded-rod-m6-1-00-x-1m-stainless-steel-a4-316) | 1 box | CAD 43.30 | In stock (live) |
 
-One metre gives 3 pieces of 326.3 mm, so 2 rods make the 4 pieces. The box has 8 spare. **Do not buy McMaster 94185A155:** it is 483 MPa, and the design needs 700. Second source: Zoro G9463097, USD 10.15 each, 2 needed (search; the page showed a CAPTCHA, so I left it).
+One metre gives 3 pieces of 324.5 mm, so 2 rods make the 4 pieces. The box has 8 spare. **Do not buy McMaster 94185A155:** it is 483 MPa, and the design needs 700. Second source: Zoro G9463097, USD 10.15 each, 2 needed (search; the page showed a CAPTCHA, so I left it).
 
 ## 5. McMaster cart (MB-30): 16 lines, USD 112.22 + 22.43 shipping = 134.65
 
@@ -136,14 +136,14 @@ All other quantities are unchanged. Closed from noon EST on 24 Dec; orders ship 
 
 ## 7. Princess Auto
 
-**Needed: CAD 195.91**
+**Needed: CAD 200.91**
 
 | Item | CAD | For |
 |---|---|---|
 | [Torque wrench 1/4", 20 to 200 in-lb (2.3 to 22.6 N·m), ±4 %](https://www.princessauto.com/en/product/pa1000002866-torque-wrenches-with-carbon-steel-tubing/PA1000002866/9241902) | 39.99 | 4, 7.5, 7.9, 8 and 8.47 N·m (35 to 75 in-lb). Page confirms: 20 to 200 in-lb, ±4 % clockwise, 10" long |
 | [Metric tap, die and drill set](https://www.princessauto.com/en/product/PA0008626244) | 39.03 (was 64.99) | M3 × 0.5 tap and wrench; M4 to chase coated threads |
 | [Sockets 1/4", 4 to 12 mm](https://www.princessauto.com/en/product/10-pc-metric-shallow-socket-sets/PA1000002862/8919052) | 26.99 | 7, 8, 10 mm |
-| [Sockets 3/8", 8 to 19 mm](https://www.princessauto.com/en/product/10-pc-metric-shallow-socket-sets/PA1000002862/8919094) | 31.99 | 13, 15, 17 mm; no 16 mm |
+| [Deep sockets 3/8", 10 pc: 8, 10 to 15, 17 to 19 mm](https://www.princessauto.com/en/product/pa1000002864-10-pc-metric-deep-socket-sets/PA1000002864/8919078) | 36.99 (search, 24 Dec) | 10, 13, 17 mm. Deep, because the nuts sit up to 14 mm down their studs (M10 on the 2151 needs about 19 mm of depth); replaces the shallow set. No 16 mm |
 | [Socket 3/8", 16 mm](https://www.princessauto.com/en/product/3-8-in-dr-x-16-mm-shallow-non-slip-socket/PA0009517772) | 3.99 | M10 bolt |
 | [Safety glasses, clear, fit over glasses](https://www.princessauto.com/en/product/clear-over-glasses-safety-glasses/PA0008173494) | 5.99 | Every step with the cells in |
 | [Black electrical tape, 66 ft](https://www.princessauto.com/en/product/electrical-tape/PA1000003757/8662017) | 1.99 | Tool shafts, tips left bare (README) |
@@ -188,7 +188,6 @@ Also check he has: soldering iron and solder ([60 W kit](https://www.princessaut
 | London Drugs | [Isopropyl alcohol 99 %, 500 ml](https://www.londondrugs.com/products/psp-isopropyl-alcohol-99percent-500ml/p/L2301232) (search) | 11.99 |
 
 - **Polyimide tape:** he already has Kapton. Anti-seize is already in the Bolt Depot cart (#18793).
-- **Not needed:** flux and RTV. No step in the build README uses them; flux-core solder covers the outlet joints.
 
 ## Only if the inverter's neutral is tied to earth (T13)
 
@@ -210,10 +209,9 @@ Measure first (README step 9). Then: [Southwire plug-in GFCI adapter, manual res
 | Tool | Best option found | Status |
 |---|---|---|
 | Powerpole crimper (needed) | iCrimp, Amazon.ca, CAD 34.99 | Price from the harness buy list, not rechecked |
-| 10 A bond-test load (needed) | One LF105 cell, a 20 A fuse and a 0.22 Ω, 100 W resistor | **My proposal, untested; no resistor found.** Gives 15 A into a perfect joint, 10.3 A at the 0.1 Ω limit, before lead resistance. Read the voltage across the joint and across the resistor |
 | Label printer (optional) | Tape and a marker | README names none |
 
-Amazon.ca is blocked for the browser tool, so no Amazon price here was read on its page. The Korad supply can replace the bond-test load, if set to 10 A.
+Amazon.ca is blocked for the browser tool, so no Amazon price here was read on its page. The 10 A bond tests use the bench supply.
 
 ## Can Loctite 243 replace 222 on the antenna nut (step 17e)?
 

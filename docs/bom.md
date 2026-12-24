@@ -36,7 +36,7 @@
 | P1 | EVE LF105 105 Ah, Grade A, welded M6 studs (20 mm), nuts and a busbar per cell included | 8 | 55.00 | 440.00 | Docan, USA stock; card/PayPal adds 5 % (MB-5, decided, Chris orders) | ✓ |
 | P2 | MEAN WELL NPB-360-12TB charger | 1 | 87.80 | 87.80 | Sager via Octopart (2026-11-27) | ⚠️ re-check |
 | P3 | MEAN WELL NTS-400P-112 inverter | 1 | 133.27 | 133.27 | WI Automation, in stock, + DHL 40.34 (US) / 41.63 (CA); no firm date yet (MB-6) | ⚠️ |
-| P4 | 80 × 80 × 15 mm 12 V fan, SameSky CFM-8015CF-130-301 (2-wire, 0.26 A) | 1 | 8.81 | 8.81 | DigiKey API 2026-12-16: USD 8.81, in stock; not in a cart yet (add to the DigiKey order, MB-28) | ✓ |
+| P4 | 80 × 80 × 15 mm 12 V fan, SameSky CFM-8015CF-130-301 (2-wire, 0.26 A) | 1 | 8.81 | 8.81 | comes with cable C09 from the cable vendor; not in the DigiKey order | ✓ |
 | P5 | Fan screws, thread-forming M5 × 10 (fan-screw type) | 4 | — | — | chosen: docs/hardware-bom.md S9 (McMaster cart) | ✓ |
 | P6 | Gigavac GV141BAX contactor | 1 | 168.40 | 168.40 | DigiKey, in stock (2026-12-03; was 111.07 ECCO 2026-11-24) | ✓ |
 | P7 | Blue Sea 5191 MRBF block | 1 | 31.99 | 31.99 | Defender (2026-11-25) | ✓ |

@@ -154,12 +154,14 @@ Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, 
 
 ## 7. Incoming inspection (do this before assembly)
 
-1. Photograph every cell. Scan its QR code, log the date code, and check all are from one batch.
-2. Measure OCV and 1 kHz AC IR for each cell. Accept AC IR ≤ 0.5 mΩ and OCV spread ≤ 20 mV ⚠️ (threshold to confirm).
-3. Check the terminal thread with an M4 and an M6 screw by hand. Record the result in §3 and `v14-baseline.md`.
-4. Pair cells by IR: sort them, then pair 1–2, 3–4 and so on. Put the pairs in series positions. Then, among the orders that keep those pairs, pick the one with the smallest flex tap offsets: `lanes/pcb/flex/stack_check.py` (thinnest cells at the two ends of the stack). Do this before the stack is clamped.
-5. Top-balance all 8 cells in parallel to 3.65 V, rest them, then bolt the pairs together.
-6. Run a capacity test on at least 2 cells at 0.5C ⚠️ (rig not designed yet). Also check the burst current on one pair if T4 is still open.
+1. Photograph every cell. Scan its QR code, log the date code, and check that all eight are from one batch.
+2. Meter every cell, in millivolts. Expected: all within 20 mV of each other (all eight read 3.22 V on arrival, 23 Dec 2026). A cell more than 20 mV low stays out: wait a week and measure it again.
+3. Run a nut down each stud by hand.
+4. Cell order: the thinnest cells at the two ends of the stack, checked with `lanes/pcb/flex/stack_check.py`. The two cells of a pair must be within 10 mV.
+
+**Left out on purpose (24 Dec 2026):** the 1 kHz resistance check, the parallel balance to 3.65 V, the discharge back to 30–40 % and the bench capacity test. They need a resistance meter, a load and more than 100 hours at 10 A, and the cells are new, from one batch and at one voltage. In their place:
+- the BMS balances the pairs in use (about 50 mA: 1 % of a pair, 2.1 Ah, takes about 42 h), so usable capacity starts a little low and rises over the first weeks;
+- the first full charge and the 1 h, 400 W load test (README step 17b) log all four pair voltages. The first pair to reach the top or bottom, and any pair that sags more than the others, shows a weak cell.
 
 ## 8. Open items
 - ✓ T4 closed (EVE rev E Tables 2, 13). New: firmware burst limit follows the Table 13 MAP (≥ 30 % SOC, ≥ 10 ℃ for 500 A).

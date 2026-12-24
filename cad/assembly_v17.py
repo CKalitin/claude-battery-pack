@@ -137,7 +137,7 @@ STEPS = [
          "screws_deck1", "w_p1a", "plug_c13", "w_a1_ac_rib"), UP, 360.0, "C13 (24 Dec): pushed into the charger and locked on the bench before the (115, 74) post goes on; it can't come out once the 5191 is in, so it stays, its free lead ends coiled over the front edge until 17; flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides"),
     ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
-    ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (F1 = the PE chassis lead's Panduit P18-8R-C, tongue -y, its lid end coiled and taped to the plate until step 17 (MB-47; was the TE 35605 splice ring); w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
+    ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (F1 = the PE chassis lead's Panduit PN18-8R-C, tongue -y, its lid end coiled and taped to the plate until step 17 (MB-47; was the TE 35605 splice ring); w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
         "(torque driver T3 + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)",
         ("plate_front", "screws_front", "pe_nut_F", "pe_ring_F", "w_pe_brl_F"), Vector(1, 0, 0), 40.0, ""),
     ("4b rubber edge trim pushed up onto the four legs", ("feet",), Vector(0, 0, -1), 30.0, ""),
@@ -425,7 +425,7 @@ def main(parts=None):
                 placed[k_] = taped[k_]
         if sid.startswith("4 "):                                            # positive control (review-pebond3 M2): the F2 tongue as it was (15 deg toward +y)
             import harness17 as h_
-            _, bar_old, _, _ = h_.hring("F", 1, h_.F2_U_OLD, L=h_.F2_L, r_ring=4.2, hole=2.15, r_barrel=h_.F2_RB)
+            _, bar_old, _, _ = h_.hring("F", 1, h_.F2_U_OLD, L=h_.M4_L, r_ring=3.95, hole=2.15)
             pc = hits({"w_pe_brl_F2_old": bar_old}, {a: b for a, b in placed.items() if a.startswith("body_half")}, d, H, ALLOW)
             ok &= bool(pc)
             lines.append("    positive control: w_pe_bf front-ring barrel at the old tongue angle swept with the plate -> " + ("rejected (expected: " + ", ".join(f"{b} {v} mm3" for _, b, v in pc) + ")" if pc else "accepted: CHECK BROKEN, FAIL"))
@@ -434,8 +434,7 @@ def main(parts=None):
             assert lo_ <= h_.F2_ANG <= hi_
             obs = {a: b for a, b in placed.items() if a.startswith("body_half")}
             for ang in (lo_, hi_):
-                L2, r2 = h_.BOND_R["F"][1][3], h_.BOND_R["F"][1][4]
-                _, bar_a, _, _ = h_.hring("F", 1, h_.f2_u(ang), L=L2, r_ring=4.2, hole=2.15, r_barrel=r2)
+                _, bar_a, _, _ = h_.hring("F", 1, h_.f2_u(ang), L=h_.M4_L, r_ring=3.95, hole=2.15)
                 pa = hits({f"w_pe_brl_F2_{ang:.0f}": bar_a}, obs, d, H, ALLOW)          # swept against the body halves; the F1 splice barrel moves with
                 v1 = inter_v(bar_a, parts["w_pe_brl_F1"])                                          # the plate, so it is checked at home
                 if v1 > 0.05:

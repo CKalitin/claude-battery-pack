@@ -69,6 +69,6 @@ Why Fisheries Supply: MRBF is a marine part (Blue Sea Systems, boat battery bank
 
 ## 7. Open items
 
-- ⚠️ Margin is 1.45× (10 kA vs 6.9 kA). Re-check if the cells' IR or the loop resistance comes in lower than estimated.
+- ⚠️ Short-circuit current, estimated 24 Dec 2026 from 0.64 mΩ of cells at 13.6 V: about 7.4 kA at the SB175 (inside the 10 kA rating at 14 V) and about 11.9 kA right behind the main fuse (above it). The copper behind the fuse is therefore insulated, nuts included (v17 README step 15).
 - ⚠️ Contactor survival for the MRBF clearing time at 6.9 kA (contactor-mounting.md E3): fuse I²t vs GV14 short-circuit carry, not yet closed.
 - ⚠️ MRBF contact-face sizes and body dimensions from a maker drawing, not resellers.
