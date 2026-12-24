@@ -876,7 +876,7 @@ def mylar_cap():
     for x in cell_x:
         for y in (-TERM_OFF, TERM_OFF):
             t -= cyl_z(x, y, z0 - 1, z0 + LINER + 1, CAP_R)
-        t -= box(x - 6, x + 6, -12, 12, z0 - 1, z0 + LINER + 1)            # window over the LF105 safety vent (top-face centre, between the poles): the sheet must not cover the vent ⚠️ vent outline from the EVE drawing not re-read
+        t -= box(x - 11, x + 11, -12, 12, z0 - 1, z0 + LINER + 1)          # window over the LF105 safety vent, a round Ø18.2 between the poles (EVE rev E fig. 7, scaled; Chris's photo 21 Dec agrees): was x ±6 until 24 Dec, which covered 22 % of it
     for x in ep_x:
         t -= box(x - EP_T / 2 - 0.2, x + EP_T / 2 + 2, -80, 80, z0 - 1, z0 + LINER + 1)
     return t
@@ -1103,7 +1103,8 @@ def chg_brackets():
     out = []
     for x in CHG_BRX:
         b = box(x - 7, x + 7, CHG_Y0 - 1.6, CHG_Y0, Z_D1, Z_D1 + CHG_BRZ + 6.0) + box(x - 7, x + 7, CHG_Y0 - 22.0, CHG_Y0, Z_D1, Z_D1 + 1.6)
-        b -= cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, Z_D1 + CHG_BRZ, 1.7) + cyl_z(x, CHG_Y0 - CHG_FOOT, Z_D1 - 1, Z_D1 + 3, 1.7)
+        z_ = Z_D1 + CHG_BRZ                                                # upright slot 3.4 x 7.4: the charger's hole height is only scaled from a photo, ±2 mm of play (24 Dec)
+        b -= cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, z_ - 2, 1.7) + cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, z_ + 2, 1.7) + box(x - 1.7, x + 1.7, CHG_Y0 - 3, CHG_Y0 + 1, z_ - 2, z_ + 2) + cyl_z(x, CHG_Y0 - CHG_FOOT, Z_D1 - 1, Z_D1 + 3, 1.7)
         out.append(b)
     return Compound(out)
 
@@ -1125,8 +1126,8 @@ def charger_screws():
 
 def inverter():
     b = box(INV_X0, INV_X1, INV_Y0, INV_Y1, Z_INVB, Z_INVT)
-    b -= box(INV_X0 - 1, INV_X0 + 3, -14.0, 53.0, Z_INVB + 8, Z_INVB + 26)     # DC end: TB1, CN100, CN301
-    b -= box(INV_X1 - 3, INV_X1 + 1, 54.0, 75.0, Z_INVB + 9, Z_INVB + 22)      # AC end: CN500
+    b -= box(INV_X0 - 1, INV_X0 + 7, -14.0, 53.0, Z_INVB + 1.6, Z_INVT - 1.5)     # DC end, open over the PCB to the cover (photo IMG_2200): TB1, CN100, CN301
+    b -= box(INV_X1 - 12, INV_X1 + 1, 44.0, 69.0, Z_INVB + 1.6, Z_INVT - 1.5)     # AC end, open over the PCB to the cover (photo IMG_2199): CN500
     for (x, y) in INV_SCREW_XY:
         b -= cyl_z(x, y, Z_INVB - 1, Z_INVT + 1, 3.6)                # corner hole and driver path from above: the cover is notched at all 4 corners (SPEC p. 6 top view)
     return b
@@ -1311,7 +1312,7 @@ def build(harness=True):
     p["screws_inv"] = inverter_screws()
     p["spacers_inv"] = inverter_spacers()
     p["fan_8015"] = fan()
-    p["flex_strip"] = box(XR, XR + 0.06, 56.5, 68.5, 200.0, 325.0)      # black film tape on the rear plate behind the flex riser (MB-16, Chris "Film strip"); 0.06 thick ⚠️ part not chosen
+    p["flex_strip"] = box(XR, XR + 0.06, 56.5, 68.5, 200.0, 325.0)      # black film tape on the rear plate behind the flex riser (MB-16, Chris "Film strip"); 0.06 thick: Chris's Kapton, 12.7 wide (24 Dec)
     p["screws_fan"] = fan_screws()
     p.update(bms())
     for k, v in lid_connectors().items():

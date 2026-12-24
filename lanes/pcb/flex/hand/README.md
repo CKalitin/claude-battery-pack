@@ -6,7 +6,7 @@ Chris confirmed he hand-solders (3 Dec, via ops): "I can hand solder, I am compi
 ![One site: TH1; the empty pair by CUT is the chip-fuse option](th1-site.png)
 
 ## Parts, per flex
-- 5 x Murata NCU18XH103F6SRB (0603, 10 kohm +-1 % at 25 C). Buy 10: they are small and cheap to lose.
+- 5 x Murata NCU18XH103F6SRB (0603, 10 kohm +-1 % at 25 C). Buy 15: 5 for the pack, 5 for the bench flex (`../../bms/design/bringup.md`), 5 spares.
 - Places: TH1-TH5 on the front (the side with the CUT and TH marks), one beside each ring. No polarity.
 - **Leave empty:** the pads by each CUT mark (F1-F5). The thin track beside them is the fuse; don't bridge, scrape or cut it.
 

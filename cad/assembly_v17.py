@@ -99,8 +99,8 @@ def hits(moving, placed, d, H, allow=()):
 
 # parts that are not swept: threaded in after the part arrives, or flexible
 # connectors that mate sideways: name prefix -> (direction they pull out, mating travel mm). Swept out that far, then up.
-MATE = {"plug_c13": (Vector(1, 0, 0), 25.0), "plug_pp45": (Vector(-1, 0, 0), 15.0), "plug_cn100": (Vector(-1, 0, 0), 8.0),
-        "plug_cn301": (Vector(-1, 0, 0), 8.0), "plug_cn500": (Vector(1, 0, 0), 8.0), "plug_j2": (Vector(0, -1, 0), 8.0),
+MATE = {"plug_c13": (Vector(1, 0, 0), 25.0), "plug_pp45": (Vector(-1, 0, 0), 15.0), "plug_cn100": (Vector(0, 0, 1), 8.0),
+        "plug_cn301": (Vector(-1, 0, 0), 8.0), "plug_cn500": (Vector(0, 0, 1), 8.0), "plug_j2": (Vector(0, -1, 0), 8.0),
         "plug_j3": (Vector(0, -1, 0), 8.0), "plug_j4": (Vector(0, -1, 0), 8.0), "plug_j5": (Vector(0, -1, 0), 8.0),
         "plug_j6": (Vector(0, 1, 0), 8.0), "plug_j7": (Vector(0, 1, 0), 8.0), "plug_j8": (Vector(-1, 0, 0), 8.0), "plug_j9": (Vector(0, 1, 0), 8.0)}
 # PE bond rings slide onto horizontal studs: off along the stud axis past its tip (projection 8.8 / 8.4 mm + 1.5), then up
@@ -122,7 +122,7 @@ STEPS = [
     ("0 shell: body halves on the build stand (two 38 mm blocks under the floor), joined by the PARKED plates (each on 2 Keystone 435 spacers + M4 washers, 32.55 mm out)", ("body_half", "side_pads", "pem_body_lid", "pem_bond_clinch"), None, 0, "reference: open body"),
     ("0b PE bonds on the bench (review-pebond2 M1): wall clinch nuts BF, BR (body B) and AR (body A) fitted and torqued on each LOOSE body half before the "
         "halves are joined; rear-plate nuts RA (H2b ring + body-A jumper) and RB (body-B jumper) on the LOOSE rear plate; front stud on the LOOSE front plate; "
-        "Wiha TorqueVario-S. Each plate is then screwed 32.55 mm out on spacers + M4 washers (PARK_DX): it ties the halves and its stack stays clear of steps 1-3; H2b BMS end parked",
+        "torque driver T1. Each plate is then screwed 32.55 mm out on spacers + M4 washers (PARK_DX): it ties the halves and its stack stays clear of steps 1-3; H2b BMS end parked",
         ("pe_nut_BF", "pe_nut_BR", "pe_nut_AR", "pe_ring_BF", "pe_ring_BR", "pe_ring_AR", "w_pe_brl_BF", "w_pe_brl_BR", "w_pe_brl_AR", "w_pe_la", "w_pe_lb", "w_pe_bf", "w_h2b"), UP, 80.0, ""),
     ("1 pack module (bench) lowered into the body", ("cell_", "g10_spacers", "module_endplates", "tnuts", "rods", "rodnuts", "g10_floor", "mylar_liner", "mylar_cap", "rail_neg", "rail_pos",
         "so_deck1", "so_rail_studs", "screws_hold", "bus_A", "bus_B", "bus_C", "screws_term", "screws_tap", "flex_ccs",
@@ -139,7 +139,7 @@ STEPS = [
     ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
     ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (F1 = the PE chassis lead's Panduit P18-8R-C, tongue -y, its lid end coiled and taped to the plate until step 17 (MB-47; was the TE 35605 splice ring); w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
-        "(Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)",
+        "(torque driver T3 + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)",
         ("plate_front", "screws_front", "pe_nut_F", "pe_ring_F", "w_pe_brl_F"), Vector(1, 0, 0), 40.0, ""),
     ("4b rubber edge trim pushed up onto the four legs", ("feet",), Vector(0, 0, -1), 30.0, ""),
     ("5 power bay (bench, built upside down, flipped) lowered onto the standoffs; node-A hole over its bolt; 5 screws from above",
@@ -157,13 +157,15 @@ STEPS = [
      "(1 mm longer than the other three) through the ear, deck 2 and into the post; then the receptacles pushed on along -y from the open area above deck 1: "
      "P1a (parked since step 2) onto pin 30, the coil leads onto 85 / 86 (P1b onto 87 at step 12, H5's piggyback at 14)",
      ("relay_", "screws_relay", "plug_relay_30", "plug_relay_85", "plug_relay_86"), UP, 200.0, ""),
-    ("9b H2b BMS end (parked since 0b, untaped from the rear plate): ring under the H201 ISO 7380 M3 x 8, 0.5 N·m with the same Wiha driver, vertical",
+    ("9b H2b BMS end (parked since 0b, untaped from the rear plate): ring under the H201 ISO 7380 M3 x 8, 0.5 N·m with the same torque driver, vertical",
         ("screws_h201", "ring_chassis_bms", "w_ring_chassis_bms"), UP, 80.0, ""),
     ("10 80 mm fan held against the rear wall; 4 fan screws from outside", ("screws_fan",), UP, 120.0, ""),
-    ("12 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
+    ("12 first the inverter's second - lead: its ring under the M4 screw in the - rail's ear, while nothing hangs over that screw", ("w_p4b", "lug_neg_inv_b",
+        "washer_nodeC", "screw_nodeC"), UP, 120.0, ""),
+    ("12a charger leads: P1b on relay 87; its lug on the 2151 charger stud (outer), nut; P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
-    ("13 inverter leads: both + rings and the LOAD+ ring on the 2151 inverter stud; first - ring on node B, nuts; second - ring under the M4 screw in the - rail's ear", ("w_p3", "w_p4", "lug_pos_inv",
-        "lug_neg_inv", "ring_pos_load", "w_ring_load", "nut_2151_inv", "nut_nodeB", "washer_nodeC", "screw_nodeC"), UP, 120.0, ""),
+    ("13 inverter leads: both + rings, then the LOAD+ ring, on the 2151 inverter stud (inner); first - ring on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
+        "lug_neg_inv", "ring_pos_load", "w_ring_load", "nut_2151_inv", "nut_nodeB"), UP, 120.0, ""),
     ("14 signal harness: BMS J2-J8 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED; antenna coax: U.FL pressed onto the ESP32 once, tied beside the board, rest coiled", ("plug_j",
         "plug_led", "w_h1", "w_h2_load", "w_h2_gnd", "w_h3", "w_h5", "fuseholder_acsense", "w_h4_led",
         "w_h6", "tie_shelf", "tie_w_p", "tie_w_h1", "tie_w_h2", "tie_w_h3", "tie_w_h4_led", "tie_w_h5", "tie_acsense"), UP, 80.0, ""),
@@ -186,14 +188,15 @@ HORIZ = {"screws_fan": (Vector(-1, 0, 0), 8.0, 50.0),
          "screws_panelmount": (Vector(1, 0, 0), 6.0, 30.0),   # step 3: 2 mm hex L-key (short leg 15 ⚠️ + head + fingers) in the 32 mm gap to the parked front plate
 }
 # Torque tools on the PE bond joints (review-pebond2 MAJOR 1: an L-key can't hold 0.4 N·m against a 0.9 N·m torque-out). Envelopes from the makers' listings:
-# WIHA: Wiha TorqueVario-S 0.1-0.6 N·m (order no. 36850, ±6 %), handle Ø23 x 127 mm, 195 mm overall, 4 mm micro-bit drive (Wiha GB catalog table,
+# 24 Dec: Multicomp Pro MP014810 0.1-1.2 N·m and MP014811 1-6 N·m, ±6 %, handles Ø36 x 180 / 195, 1/4" hex. Modelled: the whole 50.8 mm bit as Ø7.4 (its thin tip is not published), 38 exposed; nose Ø26 x 70 ⚠️ (scaled from the photo: about Ø23 x 80); hand Ø55. T3: 7 mm deep socket Ø12 x 50 (McMaster 7195A42), adaptor 25 exposed (real one 69.9 long, so more), same nose.
+# (before) WIHA: Wiha TorqueVario-S 0.1-0.6 N·m (order no. 36850, ±6 %), handle Ø23 x 127 mm, 195 mm overall, 4 mm micro-bit drive (Wiha GB catalog table,
 #   Hoffmann 36850, read 2026-12-04) + Wiha micro-bit 2.0 mm hex. Modelled: bit Ø4 x 28, holder Ø10 x 40 ⚠️ (195 - 127 = 68 split assumed), handle +
 #   gripping hand Ø50 x 127 (handle Ø23, maker's packed width 35). Coaxial with the screw, on its inward normal.
 # CDI: CDI 501MRMH 1/4" click torque wrench, 10-50 in-lb (1.13-5.65 N·m; 1.5 N·m = 13.3 in-lb at 27 % of scale), 258 mm long (10.15 in, Penn Tool /
 #   Toolsource listings 2026-12-04) + 7 mm 1/4" socket. Modelled: socket Ø12 x 25 ⚠️, ratchet head Ø28 x 20 ⚠️ along the stud axis, handle + hand
 #   Ø30 x 258 perpendicular, tried straight up and leaning ±20° about the axis (ratchet head: any one position that clears is enough).
 WIHA_DRV = {"pe_nut_RA": "plate_rear", "pe_nut_RB": "plate_rear", "pe_nut_BF": "body_half_B", "pe_nut_BR": "body_half_B", "pe_nut_AR": "body_half_A", "screws_h201": None}  # None: against
-# everything placed; a part name: torqued on that LOOSE part on the bench (the tool is 195 mm; wall to wall is 170.8; the rear stacks would be hit by the G10 floor)
+# everything placed; a part name: torqued on that LOOSE part on the bench (the tool is 230 mm; wall to wall is 170.8; the rear stacks would be hit by the G10 floor)
 WIHA5 = {"pe_nut_F": "plate_front"}      # Wiha TorqueVario-S 0.8-5.0 N·m (26463: handle Ø36 x 138, Wiha listing) + Wiha 27526 1/4" bit holder, 162 x Ø11 (wiha.com)
 # + Wera 870/1 adaptor (25) + Wera 8790 HMA Deep 7 mm socket (L 50, d1 10.8, d2 11.8; wera.de 2026-12-04), on the LOOSE front plate on the bench
 # (obstacles: the plate only). Modelled: socket Ø12 x 50, adaptor + holder Ø11 x 177 (adaptor 15 exposed), handle + hand Ø55 x 138.
@@ -203,7 +206,7 @@ WIHA5 = {"pe_nut_F": "plate_front"}      # Wiha TorqueVario-S 0.8-5.0 N·m (2646
 # listed with it (review-pebond3 MINOR 7: every hit used to be excused): the lead is then elsewhere, at a position named in the reason, and where that
 # position is inside the pack it is modelled as a TAPED slab (below) that every later part is swept against. Parked leads are not tool obstacles.
 MODULE = ("bus_pack_neg", "cell_", "g10_floor", "module_endplates", "mylar_cap", "rodnuts")
-PARK = {"w_h2b": ("9b", MODULE + ("deck1", "g10_bay", "shunt_", "deck2", "g10_spacers", "charger_npb360", "bay_standoffs", "relay_"),      # the last three pass only its FINAL route (dressed 2026-12-04, z 324-326 over the -y rear corner), which it takes at 9b
+PARK = {"w_h2b": ("9b", MODULE + ("tnuts", "so_deck1", "deck1", "g10_bay", "shunt_", "deck2", "g10_spacers", "charger_npb360", "bay_standoffs", "relay_"),      # the last three pass only its FINAL route (dressed 2026-12-04, z 324-326 over the -y rear corner), which it takes at 9b
                   "H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b"),
         "w_pe_la": ("10 ", MODULE + ("deck1", "g10_bay", "shunt_"),
                     "rear PE jumper -y (18 AWG, 120 mm): spans the 32.55 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10"),
@@ -310,10 +313,10 @@ def tether_check(dx_scale=1.0, cuts=None, chord=False):
 
 def wiha(p0, dv):
     pl = lambda d0: Plane(origin=p0 + dv * d0, z_dir=dv)
-    return Solid.make_cylinder(2.0, 29.0, pl(-1.0)) + Solid.make_cylinder(5.0, 40.0, pl(28.0)) + Solid.make_cylinder(25.0, 127.0, pl(68.0))
+    return Solid.make_cylinder(1.1, 1.0, pl(-1.0)) + Solid.make_cylinder(3.7, 38.0, pl(0.0)) + Solid.make_cylinder(13.0, 70.0, pl(38.0)) + Solid.make_cylinder(27.5, 110.0, pl(108.0))
 def wiha5(p0, dv):
     pl = lambda d0: Plane(origin=p0 + dv * d0, z_dir=dv)
-    return Solid.make_cylinder(6.0, 50.0, pl(0.0)) + Solid.make_cylinder(5.5, 177.0, pl(50.0)) + Solid.make_cylinder(27.5, 138.0, pl(227.0))
+    return Solid.make_cylinder(6.0, 50.0, pl(0.0)) + Solid.make_cylinder(5.5, 25.0, pl(50.0)) + Solid.make_cylinder(13.0, 70.0, pl(75.0)) + Solid.make_cylinder(27.5, 125.0, pl(145.0))
 def cdi(p0, dv, ang):
     pl = lambda d0: Plane(origin=p0 + dv * d0, z_dir=dv)
     side = dv.cross(Vector(0, 0, 1)).normalized()
@@ -327,8 +330,8 @@ def axis_start(sol, dv, back):
     return c + dv * (half - back)
 LID_OFF = ("lid", "ant_", "w_h7", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn")
 SERVICE = (("bs5191_fuse_0", ("strap_main", "nut_strap_top", "nut_foot", "hw_foot_disc", "ring_pos_bplus", "w_ring_bplus", "w_h2_bplus")),
-           ("bs2151_fuse_0", ("nut_2151_chg", "lug_pos_chg", "w_p1b")),
-           ("bs2151_fuse_1", ("nut_2151_inv", "lug_pos_inv", "w_p3", "ring_pos_load", "w_ring_load", "w_h2_load")))
+           ("bs2151_fuse_0", ("nut_2151_inv", "lug_pos_inv", "w_p3", "ring_pos_load", "w_ring_load", "w_h2_load")),
+           ("bs2151_fuse_1", ("nut_2151_chg", "lug_pos_chg", "w_p1b")))
 # mating contacts that a swept part legitimately starts in; the flex is flexible and fed through after (v16 rule)
 ALLOW = [("pe_nut_R", "pem_bond_clinch"), ("pe_ring_R", "pem_bond_clinch"), ("w_pe_brl_R", "pem_bond_clinch"),   # the rear plate's own S-M3-0 nuts (in the shared PEM compound) ride with it at 1b
          ("w_", ""), ("tie_", ""), ("flex_ccs", ""), ("bs2151_", "bs2151_"), ("bs5191_", "bs5191_"), ("relay_tab", "plug_relay"),
@@ -480,7 +483,7 @@ def main(parts=None):
                     cx, cy = (bb.min.X + bb.max.X) / 2, (bb.min.Y + bb.max.Y) / 2
                     dia = (bb.max.X - bb.min.X) + 1.0
                     cyl = Pos(cx, cy, bb.max.Z + 0.05 + 75.0) * Cylinder(dia / 2, 150.0)
-                    res += tool_check(cyl, tplaced, (k,))
+                    res += tool_check(cyl, tplaced, (k,) + (("bms_",) if k == "screws_inv" else ("w_p4b",) if k == "screw_nodeC" else ()))      # bench: the inverter is screwed down before the BMS board goes on its posts; the - rail screw is tightened before its own lead is bent back over it and plugged in
                 ok &= not res
                 lines.append(f"    driver on {k} ({len(mv[k].solids())} screws): " + ("clear" if not res else "BLOCKED by " + ", ".join(f"{a} ({v} mm3)" for a, v in res)))
             if k in SOCKETS:
@@ -515,11 +518,11 @@ def main(parts=None):
                     p0 = axis_start(mv[k], dv, 1.0)
                     res = tool_check(wiha(p0, dv), obst, own)
                     where = f"on the loose {loose}" if loose else "in place"
-                    lines.append(f"    Wiha TorqueVario-S 0.1-0.6 N·m (bit Ø4, holder Ø10, hand Ø50, 195 mm) on {k} {where}: " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
+                    lines.append(f"    Multicomp MP014810 (2 mm hex bit 50 long, shaft Ø7.4, hand Ø55 x 180) on {k} {where}: " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
                 else:
                     p0 = axis_start(mv[k], dv, t.BNUT_H + 0.5)                # deep socket over the ISO 4035 thin nut (2.2) + DIN 6796 M4 (1.3)
                     res = tool_check(wiha5(p0, dv), obst, own + ("plate_front_pem",))
-                    lines.append(f"    Wiha TorqueVario-S 0.8-5.0 N·m + 7 mm deep socket (Ø12 x 50, 870/1 + Wiha 27526 holder Ø11 x 177, hand Ø55 x 138) on {k} on the loose {loose} (bench, step 0): " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
+                    lines.append(f"    Multicomp MP014811 + adaptor + 7 mm deep socket (Ø12 x 50, Ø11 x 25, hand Ø55 x 195) on {k} on the loose {loose} (bench, step 0): " + ("clear" if not res else "BLOCKED by " + ", ".join(sorted(set(f"{a} ({v} mm3)" for a, v in res)))))
                     # positive control: why the bench. Any torque wrench in place (CDI 501MRMH click wrench + socket, head Ø28) hits the body-B wall
                     tries = {ang: tool_check(cdi(p0, dv, ang), {a: b for a, b in placed.items()}, own + ("bs5191_stud", "plate_front_pem")) for ang in (0.0, -20.0, 20.0)}
                     blocked = all(tries.values())
