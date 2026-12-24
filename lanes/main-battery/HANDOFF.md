@@ -9,7 +9,7 @@ ops lifted the CPU hold (24 Dec, 03:55 UTC): one job at a time through `heavy-ru
 1. Routes done: `cad/harness17_arcs.json` (all seven power leads).
 2. Full run queued through `heavy-run --alone` (`ROUTE_ONLY=<wires whose ends moved> bash cad/full_run.sh`, log `~/renders/full_run.log`); fix everything `run_summary.py` lists.
 3. New antenna renders on MB-53; never add `out/`.
-4. To harness (owns cables, PCB-30): lengths with datums for C06, C09, C13 x2, C14 x2, C16; whether C02 changes; whether C10-C12 may be cut.
+4. To harness (owns cables, PCB-30; its quote requests went out 24 Dec with C06, C09, C16 marked "not final, within 50 mm": check that ours stay inside): lengths with datums for C06, C09, C13 x2, C14 x2, C16; whether C02 changes; whether C10-C12 may be cut.
 5. The 5 busbar DXFs pushed in 440a7bb1 still have the OLD taps (exported before the move); the full run re-exports them. Commit them. Nothing waits for the taps (Chris: "It doesn't matter"): no recheck, no review item. New SCS cart (lid, plate_rear re-quoted), fresh independent review, lift the holds.
 6. Later: one-evening build plan (decisions.md, 24 Dec).
 
@@ -24,6 +24,6 @@ ops lifted the CPU hold (24 Dec, 03:55 UTC): one job at a time through `heavy-ru
 - Shopping: 4-10 N·m torque wrench and sockets, 500 V insulation tester, spare M3 tap, two 0.25 mm nylon antenna washers, deck-1 shim washers.
 
 ## Chris
-No more measurements (24 Dec, decisions.md): slots stay, use the eight readings. Inverter test done by Chris (24 Dec, MB-52): CN500 pin 1 is joined to the shell, not to DC plus or minus, so C16 keeps its FG wire. Still to do before first power: pin 1 to black and red > 1 MΩ.
+No more measurements (24 Dec, decisions.md): slots stay, use the eight readings. Inverter test done by Chris (24 Dec, MB-52): CN500 pin 1 is joined to the shell, not to DC plus or minus, so C16 keeps its FG wire. Resistance about 6 MΩ to both poles (limit 1): passed, closed.
 
 This repo is PUBLIC: private details only in `~/private-info/battery/`. Never rewrite its history.
