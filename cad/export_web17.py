@@ -401,7 +401,7 @@ REAL = {
     "pe_nut": (SS, HW + " S14, S15, S16: ISO 7380 A2 and DIN 6796 18-8", False),
     "pem_lid_panel": (SS, "PEM FH-M4-12 stud: maker's standard stainless", True),
     "pem_": (SS, "PEM clinch hardware: maker's standard finish", True),
-    "so_deck1": (SS, HW + " M5: Würth 971250477 stainless", False),
+    "so_deck1": (SS, HW + " M5: RAF M2159-4007-S-28, 24 mm, with three 0.5 mm shims", False),
     "posts_d2": (NYLON, HW + " D4: Davies SH1003-J nylon", False),
     "bay_standoffs": (NYLON, HW + " D1: Keystone 25535 nylon 6/6", False),
     "bms_posts": (NYLON, HW + " D6: Essentra CBTS150A nylon", False),
