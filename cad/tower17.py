@@ -116,8 +116,10 @@ CHG = (182.7, 96.0, 49.0)                                        # MEAN WELL NPB
 INV = (186.0, 100.5, 34.0)                                       # MEAN WELL NTS-400P-112 (SPEC 2026-03-26)
 Z_D2 = Z_D1 + 51.5 + G125                                        # 50 mm posts + 1.5 washer: the inverter's screw heads (2.0) sit over the charger (50.0 tried 2026-11-30: heads foul it)                                # deck 2 top 276.3
 Z_DECK2 = Z_D2 - G125
-Z_INVT = Z_D2 + INV[2]                                           # 310.3
-Z_BMS = Z_D2 + 45.0                                              # board underside on 45 mm M3 posts (THT tails 8.2 mm above the inverter case, rule 7): the board is the bridge
+INV_SP = 3.0                                                       # insulating spacers under the inverter: open frame, solder leads up to 2.5 mm below its PCB (MEAN WELL SPEC p. 6; build review 24 Dec B1)
+Z_INVB = Z_D2 + INV_SP                                             # inverter PCB underside
+Z_INVT = Z_INVB + INV[2]                                           # 313.3
+Z_BMS = Z_D2 + 45.0                                              # board underside on 45 mm M3 posts (THT tails cut to 0.7 mm: 7.3 mm above the inverter cover, rule 7): the board is the bridge
 Z_BMST = Z_BMS + 1.6
 # C16 WAGO pair deleted 19 Dec (MB-47, Chris: "Delete the fucking part"): C16 L / N / FG are soldered straight onto the Qualtek 738W-X2/35 lugs.
 LID_IN = 337.7                                                   # lid inside face (spec/interface.md §3)
@@ -190,10 +192,10 @@ FAN40 = (80.0, 15.0)                                             # 80 x 15 in li
 FAN_Y, FAN_Z = 0.0, 270.0                                          # centred on the back plate (Chris, MB-15 2026-12-01); z faces both charger and inverter
 FAN_SCREW_YZ = [(FAN_Y + sy * 35.75, FAN_Z + sz * 35.75) for sy in (-1, 1) for sz in (-1, 1)]   # 71.5 mm hole square
 FAN_R = 38.0                                                     # fan opening radius: grid holes inside it feed the fan
-ANT_KJ = (30, 3)                                                 # rear-plate grid node of the antenna bulkhead (ant_parts)
-ANT_YZ = node(*ANT_KJ)                                           # (-54.47, 273.44)
+ANT_XY = (56.0, -47.0)                                           # antenna jack in the lid (ant_parts; MB-53), in the button / SB175 row
 ANT_HOLE = 8.3                                                   # Keystone 7687 shoulder Ø7.87 + coat + float
 ANT_THREAD, ANT_TAIL = 11.4, 15.0                                # CSI-RGFB drawing rev D: thread from the hex face; ferrule + heat shrink ⚠️ by scale
+ANT_TAIL_Z = LID_IN - (1.63 - 0.81) - 2.6 - ANT_TAIL                  # where the free coax starts, pointing down
 # Charge bar (MB-34 option C, 2026-12-04): a 3.2 mm slot in the front plate centred on the TOP PIXEL ROW (k 33). Its 10 lit pixels (k + j even:
 # j 1, 3 .. 19 on pcb's LED board) shine through the white diffuser into the slot: a 10-segment charge bar. The old clear-acrylic light pipe
 # (pipe_f, slot at z 303.4) had no light source since tower17 (review-frontstack BLOCKER 1) and is deleted; no other part sits in the slot.
@@ -277,8 +279,6 @@ def rear_holes():
             if near_screw(y, z, HOLE_D):
                 continue
             if any(math.hypot(y - fy, z - fz) < 2.75 + FAN_GRID_D / 2 + 1.7 for fy, fz in FAN_SCREW_YZ):
-                continue
-            if math.hypot(y - ANT_YZ[0], z - ANT_YZ[1]) < PITCH + 0.1:              # antenna bulkhead + its 4 neighbours (ant_parts)
                 continue
             out.append((y, z))
     return out
@@ -511,6 +511,7 @@ def lid():
             continue
         g = 0.15 if cc[5] in ("s", "r") else 0.5                    # snap-in: maker's cutout +0.2/-0 is the window; cut +0.3 so 0.10-0.25 of coat leaves >= nominal (lid review M1)
         L -= box(x - sx / 2 - g, x + sx / 2 + g, y - sy / 2 - g, y + sy / 2 + g, H - 8, H + 1)
+    L -= cyl_z(*ANT_XY, H - 8, H + 1, ANT_HOLE / 2)                                             # antenna jack in 2 nylon shoulder washers (MB-53)
     L -= cyl_z(*LID_BOND, H - 8, H + 1, FH_M4_H / 2)                                          # FH-M4 stud hole H .159 in (SCS catalog 2026-12-04)
     L -= box(SB_C[0] - SB_HOUS[0] / 2 - 1.0, SB_C[0] + SB_HOUS[0] / 2 + 1.0, SB_C[1] - SB_HOUS[1] / 2 - 1.0, SB_C[1] + SB_HOUS[1] / 2 + 1.0, H - 8, H + 1)
     for cc in CONNS.values():
@@ -611,9 +612,6 @@ def plate(front):
         if front:
             with Locations((0, CHG_Z)):
                 SlotCenterToCenter(2 * abs(GRID_Y0) - CHG_SLOT, CHG_SLOT, mode=Mode.SUBTRACT)      # charge bar over the top pixel row
-        else:
-            with Locations(ANT_YZ):
-                Circle(ANT_HOLE / 2, mode=Mode.SUBTRACT)                                # antenna bulkhead in 2 nylon shoulder washers
     p = extrude(sk.sketch, amount=PT)
     return p.moved(Location((XF, 0, 0))) if front else p.mirror(Plane.YZ).moved(Location((XR, 0, 0)))
 
@@ -685,37 +683,29 @@ def panel_mount():
     return Compound(so), Compound(sc)
 
 def ant_parts():
-    """External Wi-Fi antenna on the rear plate (MB-34; the shell is all aluminium, so the antenna must be outside it).
+    """External Wi-Fi antenna on top of the lid (Chris 24 Dec 2026, MB-53: "put it in a convenient location on the top"; was on the rear plate, MB-34).
+    The shell is all aluminium, so the antenna must be outside it.
     - Antenna: Abracon PRO-EX-348 stub (Chris 2026-12-19, PCB-36: "Okay, let's do the stub"), 2.4 GHz, RP-SMA plug. Datasheet rev 06-03-25 p. 4:
-      one body 28 ± 0.5 long, Ø12 ± 0.3, tip R5, no separate coupling nut; 1/4-36 thread about 5.8 deep by scale ⚠️. It stands straight out of the plate.
-    - Bulkhead pigtail: TE Linx CSI-RGFB-300-UFFR (drawing CSI-RGFB-ccc-UFFR-p rev D, 27-Oct-17): U.FL plug -> RP-SMA jack, 1.13 mm coax,
-      300 ± 4.5 mm; body hex 2.6 thick, 1/4-36 UNS thread 11.4 long from the hex face, nut 8.0 AF, washer Ø10.2; Linx recommended hole Ø6.5 with a
-      6.0 D-flat (NOT used, see below); nut torque 7-10 in-lb. Hex AF and nut thickness are not on the drawing ⚠️ (modelled 8.0 AF, nut 2.4).
-    - Insulated mount: the BMS ground is pack- (node A, lanes/pcb/bms/design/intent.md) and the coax shield is that ground, while the chassis
-      floats from the pack under the IMD (v14-design-notes §2, §4). A bulkhead clamped straight into the plate would bond pack- to the chassis
-      (IMD reads a hard fault; the first busbar-to-chassis fault is no longer harmless). So the jack sits in 2 x Keystone 7687 nylon shoulder
-      washers (1/4", ID 6.43, shoulder Ø7.87 x 0.81, flange Ø11.13, 1.63 overall; Keystone cat. p. 141, DigiKey 2026-12-04), one from each side,
-      in a round Ø8.3 hole (7.87 + 0.26 coat + 0.17 float). No D-flat: anti-rotation is the nut clamp on nylon ⚠️ bench check. The washer (item E)
-      is left off: the nylon flange is the washer, and the free thread for the antenna is then 4.2 mm (6 turns) ⚠️ RP-SMA engagement not on the drawing.
-    - Position: rear plate grid node (k 30, j 3) = (y -54.47, z 273.44); the 4 grid neighbours at 7.78 are dropped (the Ø11.13 flange would
-      half-cover them; web 1.2 < SCS 1.59). Outside: 11.5 mm clear of the fan exhaust circle (R 38), under the handle.
+      one body 28 +/- 0.5 long, D 12 +/- 0.3, tip R5, no separate coupling nut; 1/4-36 thread about 5.8 deep by scale (unconfirmed). It stands straight up.
+    - Bulkhead pigtail: TE Linx CSI-RGFB-300-UFFR (drawing CSI-RGFB-ccc-UFFR-p rev D, 27-Oct-17): U.FL plug to RP-SMA jack, 1.13 mm coax,
+      300 +/- 4.5 mm; body hex 2.6 thick, 1/4-36 UNS thread 11.4 long from the hex face, nut 8.0 AF. Linx's D hole is NOT used, see below; nut torque
+      7-10 in-lb. Hex AF and nut thickness are not on the drawing (modelled 8.0 AF, nut 2.4, unconfirmed).
+    - Insulated mount: the coax shield is pack- (node A), the chassis floats from the pack under the IMD. A jack clamped straight into the lid would
+      bond pack- to the chassis. So it sits in 2 x Keystone 7687 nylon shoulder washers (1/4", ID 6.43, shoulder D 7.87 x 0.81, flange D 11.13,
+      1.63 overall), one from each side, in a round D 8.3 hole (7.87 + 0.26 coat + 0.17 float). The two shoulders total 1.62: keep the coat round the
+      hole (coated lid 1.70 to 1.97; a bare one, 1.60, would leave them touching). No D-flat: the nut clamps on nylon, bench check.
+    - Position: ANT_XY, in the row of the wake button (-120) and the SB175 (-32), same 88 mm spacing.
     Returns {name: solid}; insulators are ant_insul_in / ant_insul_out (nylon), everything else brass/plastic."""
-    y, z = ANT_YZ
-    xo = XR - PT                                                  # plate outer face
-    out = {}
-    fl, sh = 1.63 - 0.81, 0.81
-    out["ant_insul_in"] = (cyl_x(XR, XR + fl, y, z, 11.13 / 2) + cyl_x(XR - sh, XR, y, z, 7.87 / 2)) - cyl_x(XR - 5, XR + 5, y, z, 6.43 / 2)       # fitted from inside
-    out["ant_insul_out"] = (cyl_x(xo - fl, xo, y, z, 11.13 / 2) + cyl_x(xo, xo + sh, y, z, 7.87 / 2)) - cyl_x(xo - 5, xo + 5, y, z, 6.43 / 2)    # fitted from outside
-    xh = XR + fl                                                  # hex face on the inner nylon flange
-    hexb = Pos(xh + 1.3, y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(8.0 / math.sqrt(3), 6), 1.3, both=True)
-    thread = cyl_x(xh - ANT_THREAD, xh, y, z, 6.35 / 2)
-    tail = cyl_x(xh + 2.6, xh + 2.6 + ANT_TAIL, y, z, 1.5)       # crimp ferrule + heat shrink (drawing item F, ~15 mm by scale ⚠️)
-    out["ant_bulkhead"] = hexb + thread + tail
-    xn = xo - fl
-    out["ant_nut"] = Pos(xn - 1.2, y, z) * Rot(0, 90, 0) * extrude(RegularPolygon(8.0 / math.sqrt(3), 6), 1.2, both=True) - cyl_x(xn - 3, xn + 1, y, z, 6.4 / 2)
-    xc = xn - 2.4 - 0.4                                           # stub face 0.4 off the nut
-    stub = cyl_x(xc - 7.0, xc, y, z, 6.0) + Pos(xc - 15.0, y, z) * Rot(0, -90, 0) * Cone(6.0, 5.0, 16.0) + Pos(xc - 23.0, y, z) * Sphere(5.0)
-    out["ant_whip"] = stub - cyl_x(xc - 5.8, xc + 1, y, z, 6.4 / 2)
+    x, y = ANT_XY; out = {}
+    fl, sh = 1.63 - 0.81, min(0.81, T / 2 - 0.02)                  # shoulders drawn 0.04 short of touching: the modelled lid is the bare 1.60
+    out["ant_insul_in"] = (cyl_z(x, y, LID_IN - fl, LID_IN, 11.13 / 2) + cyl_z(x, y, LID_IN, LID_IN + sh, 7.87 / 2)) - cyl_z(x, y, LID_IN - 5, LID_IN + 5, 6.43 / 2)      # from inside
+    out["ant_insul_out"] = (cyl_z(x, y, H, H + fl, 11.13 / 2) + cyl_z(x, y, H - sh, H, 7.87 / 2)) - cyl_z(x, y, H - 5, H + 5, 6.43 / 2)                                      # from outside
+    zh = LID_IN - fl                                               # hex face against the inner nylon flange
+    out["ant_bulkhead"] = Pos(x, y, zh - 1.3) * extrude(RegularPolygon(8.0 / math.sqrt(3), 6), 1.3, both=True) + cyl_z(x, y, zh, zh + ANT_THREAD, 6.35 / 2) + cyl_z(x, y, ANT_TAIL_Z, zh - 2.6, 1.5)      # hex, thread, crimp ferrule + heat shrink (~15 mm by scale)
+    zn = H + fl
+    out["ant_nut"] = Pos(x, y, zn + 1.2) * extrude(RegularPolygon(8.0 / math.sqrt(3), 6), 1.2, both=True) - cyl_z(x, y, zn - 1, zn + 3, 6.4 / 2)
+    zc = zn + 2.4 + 0.4                                            # stub face 0.4 above the nut
+    out["ant_whip"] = cyl_z(x, y, zc, zc + 7.0, 6.0) + Pos(x, y, zc + 15.0) * Cone(6.0, 5.0, 16.0) + Pos(x, y, zc + 23.0) * Sphere(5.0) - cyl_z(x, y, zc - 1, zc + 5.8, 6.4 / 2)
     return out
 
 # ======================= module =======================
@@ -919,9 +909,12 @@ def holddown_screws():
 
 BB_W = 25.0
 TAP_Y = TERM_OFF - 7.5
+TAP_X15, TAP_X24 = 110.34, 73.56                                  # flex taps, mm from the centre tap T3
 def tap_pts():
-    return [((cell_x[0] + cell_x[1]) / 2, -TAP_Y), ((cell_x[1] + cell_x[2]) / 2, TAP_Y), ((cell_x[3] + cell_x[4]) / 2, -TAP_Y),
-            ((cell_x[5] + cell_x[6]) / 2, TAP_Y), ((cell_x[6] + cell_x[7]) / 2, -TAP_Y - 5.0)]      # T5 moved -5 for the rotated pack+ step (MB-17)
+    x3 = (cell_x[3] + cell_x[4]) / 2                                  # taps halfway between the cell boundaries (109.81, 73.21) and the flex holes (110.86, 73.91), lanes/pcb/flex/tap_move.py, 24 Dec: room for thin cells and for swelling
+    o = lambda i, d: x3 + math.copysign(d, (cell_x[i] + cell_x[i + 1]) / 2 - x3)
+    return [(o(0, TAP_X15), -TAP_Y), (o(1, TAP_X24), TAP_Y), (x3, -TAP_Y),
+            (o(5, TAP_X24), TAP_Y), (o(6, TAP_X15), -TAP_Y - 5.0)]      # T5 moved -5 for the rotated pack+ step (MB-17)
 
 def busbars():
     out = {}
@@ -1077,7 +1070,9 @@ def deck2():
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 2.2)
     for (x, y) in tie_holes():
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.9)
-    for (x, y) in INV_SCREW_XY + BRIDGE_POST_XY:
+    for (x, y) in INV_SCREW_XY:
+        t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.25)                 # Ø2.5, hand-tapped M3
+    for (x, y) in BRIDGE_POST_XY:
         t -= cyl_z(x, y, Z_DECK2 - 1, Z_D2 + 1, 1.7)
     return t
 
@@ -1129,15 +1124,21 @@ def charger_screws():
     return Compound(foot + side)
 
 def inverter():
-    b = box(INV_X0, INV_X1, INV_Y0, INV_Y1, Z_D2, Z_INVT)
-    b -= box(INV_X0 - 1, INV_X0 + 3, -14.0, 53.0, Z_D2 + 8, Z_D2 + 26)     # DC end: TB1, CN100, CN301
-    b -= box(INV_X1 - 3, INV_X1 + 1, 54.0, 75.0, Z_D2 + 9, Z_D2 + 22)      # AC end: CN500
+    b = box(INV_X0, INV_X1, INV_Y0, INV_Y1, Z_INVB, Z_INVT)
+    b -= box(INV_X0 - 1, INV_X0 + 3, -14.0, 53.0, Z_INVB + 8, Z_INVB + 26)     # DC end: TB1, CN100, CN301
+    b -= box(INV_X1 - 3, INV_X1 + 1, 54.0, 75.0, Z_INVB + 9, Z_INVB + 22)      # AC end: CN500
     for (x, y) in INV_SCREW_XY:
-        b -= cyl_z(x, y, Z_D2 - 1, Z_D2 + 2.0, 1.3)
+        b -= cyl_z(x, y, Z_INVB - 1, Z_INVT + 1, 3.6)                # corner hole and driver path from above: the cover is notched at all 4 corners (SPEC p. 6 top view)
     return b
 
+def inverter_spacers():
+    """4 insulating spacers, OD 6, M3 clearance, 3.0 long."""
+    return Compound([cyl_z(x, y, Z_D2, Z_INVB, 3.0) - cyl_z(x, y, Z_D2 - 1, Z_INVB + 1, 1.6) for (x, y) in INV_SCREW_XY])
+
 def inverter_screws():
-    return Compound([cyl_z(x, y, Z_DECK2 - 2.0, Z_DECK2, 2.8) + cyl_z(x, y, Z_DECK2, Z_D2 + 1.8, 1.3) for (x, y) in INV_SCREW_XY])
+    """M3 x 8 from above: PCB 1.6, spacer 3.0, deck 2 tapped M3 (3.175): tip 0.2 below deck 2, charger 2.3 below it."""
+    zp = Z_INVB + 1.6
+    return Compound([cyl_z(x, y, zp, zp + 2.0, 2.8) + cyl_z(x, y, zp - 8.0, zp, 1.25) for (x, y) in INV_SCREW_XY])
 
 FAN_X0 = XR                                                      # fan inlet face flat on the rear plate (Chris 2026-11-28, D41a): 7.95 past the footprint
 
@@ -1308,6 +1309,7 @@ def build(harness=True):
     p["screws_d2_top"] = d2_screws_top()
     p["inverter_nts400p"] = inverter()
     p["screws_inv"] = inverter_screws()
+    p["spacers_inv"] = inverter_spacers()
     p["fan_8015"] = fan()
     p["flex_strip"] = box(XR, XR + 0.06, 56.5, 68.5, 200.0, 325.0)      # black film tape on the rear plate behind the flex riser (MB-16, Chris "Film strip"); 0.06 thick ⚠️ part not chosen
     p["screws_fan"] = fan_screws()

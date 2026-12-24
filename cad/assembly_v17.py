@@ -150,7 +150,7 @@ STEPS = [
     ("7 node-A nut + GND ring", ("ring_neg_gnd", "w_ring_gnd", "nut_nodeA"), UP, 120.0, ""),
     ("8 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut", ("bs5191_", "nut_5191"), UP, 200.0, ""),
     ("9 deck-2 module (bench: inverter, its four plugs, fan lead, BMS board on its posts, J7 all done) lowered onto its 4 posts; 4 nylon M4 from above, all outside the board",
-        ("deck2", "inverter_nts400p", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
+        ("deck2", "inverter_nts400p", "spacers_inv", "screws_inv", "bms_posts", "screws_bms_bot", "screws_d2_top", "plug_pp45", "plug_cn100",
          "plug_cn301", "plug_cn500", "bms_pcb", "bms_hdr", "bms_usbc", "bms_ac05", "bms_k1101", "bms_esp32", "bms_l301", "bms_f", "bms_r2512", "screws_bms",
          "plug_j7", "w_h3_cn301", "tie_w_h3_cn301", "fan_8015"), UP, 360.0, "fan rides on the deck's rear wing on its lead; loose lead ends parked to the sides"),
     ("9a charger relay (MB-48, 19 Dec): laid on its side on deck 2 (ear flat on the G10, tabs +y), ear hole over the (-132, -6) post; the post's nylon M4 "
@@ -160,28 +160,25 @@ STEPS = [
     ("9b H2b BMS end (parked since 0b, untaped from the rear plate): ring under the H201 ISO 7380 M3 x 8, 0.5 N·m with the same Wiha driver, vertical",
         ("screws_h201", "ring_chassis_bms", "w_ring_chassis_bms"), UP, 80.0, ""),
     ("10 80 mm fan held against the rear wall; 4 fan screws from outside", ("screws_fan",), UP, 120.0, ""),
-    ("10b antenna pigtail (Linx CSI-RGFB-300-UFFR): from inside, thread out through the rear Ø8.3 hole in its 2 Keystone 7687 nylon shoulder washers, nut outside "
-        "(8 mm wrench, 7-10 in-lb); ohmmeter jack-to-plate OPEN (coax shield = pack-, chassis floats). Not at the bench step: its 18 mm inward tail sits in the "
-        "path of deck 1, the shunt bar and the deck-1 screw driver (run 2026-12-04). Inside: inner washer + jack", ("ant_insul_in", "ant_bulkhead"), Vector(1, 0, 0), 25.0, ""),
-    ("10c antenna jack, outside: outer nylon shoulder washer over the thread, nut, 8 mm wrench", ("ant_insul_out", "ant_nut"), Vector(-1, 0, 0), 30.0, ""),
     ("12 charger leads: P1b on relay 87 + lug on the 2151 charger stud, P2 lug on node B", ("w_p1b", "w_p2", "lug_pos_chg", "lug_neg_chg",
         "plug_relay_87", "nut_2151_chg"), UP, 120.0, ""),
-    ("13 inverter leads: P3 lug + LOAD+ ring on the 2151 inverter stud, P4 lug on node B, nuts", ("w_p3", "w_p4", "lug_pos_inv",
-        "lug_neg_inv", "ring_pos_load", "w_ring_load", "nut_2151_inv", "nut_nodeB"), UP, 120.0, ""),
-    ("14 signal harness: BMS J2-J8 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED, antenna coax (untaped from the rear plate, routed under the lid, U.FL pressed onto the ESP32 once)", ("plug_j",
+    ("13 inverter leads: both + rings and the LOAD+ ring on the 2151 inverter stud; first - ring on node B, nuts; second - ring under the M4 screw in the - rail's ear", ("w_p3", "w_p4", "lug_pos_inv",
+        "lug_neg_inv", "ring_pos_load", "w_ring_load", "nut_2151_inv", "nut_nodeB", "washer_nodeC", "screw_nodeC"), UP, 120.0, ""),
+    ("14 signal harness: BMS J2-J8 (Mini-Fit Jr), shunt harness H1, coil, relay coil, LOAD+ run, chassis ring on H201, LED; antenna coax: U.FL pressed onto the ESP32 once, tied beside the board, rest coiled", ("plug_j",
         "plug_led", "w_h1", "w_h2_load", "w_h2_gnd", "w_h3", "w_h5", "fuseholder_acsense", "w_h4_led",
-        "w_h6", "w_h7", "tie_shelf", "tie_w_p", "tie_w_h1", "tie_w_h2", "tie_w_h3", "tie_w_h4_led", "tie_w_h5", "tie_acsense"), UP, 80.0, ""),
+        "w_h6", "tie_shelf", "tie_w_p", "tie_w_h1", "tie_w_h2", "tie_w_h3", "tie_w_h4_led", "tie_w_h5", "tie_acsense"), UP, 80.0, ""),
     ("15 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "hw_foot_disc", "ring_pos_bplus", "w_ring_bplus",
         "w_h2_bplus", "tie_post_bplus"), UP, 150.0, ""),
     ("16 bench bond test (every PE joint was fitted at 0 / 0b / 4); any PE part left over lands here", ("pe_", "w_pe_"), UP, 80.0, ""),
     ("17 lid (MB-47): on the bench beside the pack, outlet pressed in first (it must latch in the coated lid); solder C16 L / N / FG onto the outlet lugs "
      "(heat-shrink over L and N), tie the three 20 mm below the lugs; crimp the TE 35605 splice ring on the inlet PE, outlet G, A1 PE and chassis leads, "
-     "fit it on the lid FH-M4-12 stud (DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; then close", ("lid", "panel_", "pem_lid_panel", "screws_panel",
+     "fit it on the lid FH-M4-12 stud (DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; antenna jack (MB-53) from inside through the lid between its 2 Keystone 7687 nylon washers, nut outside (8 mm, 7-10 in-lb), "
+     "ohmmeter jack to lid OPEN, coax coiled under the jack with one tie; then close", ("lid", "ant_insul", "ant_bulkhead", "ant_nut", "w_h7", "panel_", "pem_lid_panel", "screws_panel",
         "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "the lid comes away from the pack by unplugging CN500 (A2), C13 (A1) and J8 (button); the chassis lead (front stud F1) keeps it tethered"),
-    ("18 antenna stub (Abracon PRO-EX-348) screwed onto the rear RP-SMA jack by hand (7-10 in-lb)", ("ant_whip",), Vector(-1, 0, 0), 40.0, ""),
+    ("18 antenna stub (Abracon PRO-EX-348) screwed onto the RP-SMA jack on the lid by hand (7-10 in-lb)", ("ant_whip",), UP, 40.0, ""),
 ]
 # screw groups / nuts that need a vertical tool at their step: name -> tool diameter [mm] (None = head diameter + 1)
-TOOL_Z = {"screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "screws_term": None}
+TOOL_Z = {"screw_nodeC": None, "screws_inv": None, "screws_deck1": None, "screws_bay_top": None, "screws_d2_top": None, "screws_term": None}
 SOCKETS = {"nut_nodeA": 18.0, "nut_5191_m10": 23.5, "nut_2151_chg": 18.0, "nut_2151_inv": 18.0, "nut_nodeB": 18.0, "nut_strap_top": 18.0, "nut_foot": 15.0,
            "nut_2151_m10": 23.5}
 # horizontal tools: name -> (direction the tool leaves along, tool OD, straight length); 10 mm OD = 7 mm nut driver / deep socket
@@ -328,7 +325,7 @@ def axis_start(sol, dv, back):
     c = Vector((bb.min.X + bb.max.X) / 2, (bb.min.Y + bb.max.Y) / 2, (bb.min.Z + bb.max.Z) / 2)
     half = abs(dv.X) * (bb.max.X - bb.min.X) / 2 + abs(dv.Y) * (bb.max.Y - bb.min.Y) / 2 + abs(dv.Z) * (bb.max.Z - bb.min.Z) / 2
     return c + dv * (half - back)
-LID_OFF = ("lid", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn")
+LID_OFF = ("lid", "ant_", "w_h7", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn")
 SERVICE = (("bs5191_fuse_0", ("strap_main", "nut_strap_top", "nut_foot", "hw_foot_disc", "ring_pos_bplus", "w_ring_bplus", "w_h2_bplus")),
            ("bs2151_fuse_0", ("nut_2151_chg", "lug_pos_chg", "w_p1b")),
            ("bs2151_fuse_1", ("nut_2151_inv", "lug_pos_inv", "w_p3", "ring_pos_load", "w_ring_load", "w_h2_load")))

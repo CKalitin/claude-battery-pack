@@ -27,6 +27,7 @@ def zbend_y(y0, y1, x_edge, s, z_low_top, z_high_bot, x_end):
 # ---------------- positions ----------------
 SH = (-149.0, -65.5, -76.5, -41.5)               # Tesla shunt bar x0 x1 y0 y1 (tesla-shunt.md: 83.5 x 35 x 3.2, UNCONFIRMED)
 NODE_A, NODE_B = (-134.0, -59.0), (-80.5, -59.0)
+NODE_C = (-45.5, -66.5)                           # 24 Dec: M4 thread in an ear of the - rail in front of the SB175, for the inverter's second negative wire (no bend fits at node B). No bolt, nut or pocket: screw S1 and washer S19
 Z_SHT = Z_P1 + CU                                 # shunt bar top
 SBN, SBP = (SB_C[0] - 13.4, SB_C[1]), (SB_C[0] + 13.4, SB_C[1])      # SB175 busbar contacts, pitch 26.8 (UNCONFIRMED)
 X2151, Y2151 = 11.0, -47.0                        # 2151 M10 hole; fuses at x 45.2 (charger) and 71.4 (inverter)
@@ -76,6 +77,8 @@ def dhole(x, y, z0, z1):
 def bay_copper():
     p = {}
     nr = box(-92.0, -70.0, -73.0, -45.0, Z_P0, Z_P1) + box(-92.0, -38.4, -58.0, -39.0, Z_P0, Z_P1)       # 19 mm: 2.9 A/mm2 at 175 A
+    nr += Pos(0, 0, Z_P0) * extrude(Polygon((-51.7, -57.0), (-51.7, -68.0), (-48.4, -73.0), (-39.5, -73.0), (-39.5, -57.0), align=None), CU)      # ear for NODE_C, corner cut for the nylon plate screw at (-55, -72)
+    nr -= cyl_z(*NODE_C, Z_P0 - 1, Z_P1 + 1, 1.65)                                    # tapped M4 by SendCutSend
     nr -= cyl_z(*NODE_B, Z_P0 - 1, Z_P1 + 1, 4.3) + dhole(*SBN, Z_P0 - 1, Z_P1 + 1)
     p["bus_mod_neg"] = nr
     u = lambda c: CT[0] + CT[1] + c * math.sqrt(2)                 # x + y on the line at distance c from the barrier centre line
@@ -111,6 +114,7 @@ def bay_plate():
         pl -= hexr(x, y, Z_PL - 1, Z_P0 + 1, HEX[sz][1] + 0.5, POCKET_ROT[sz])
     for (x, y), r in holes:
         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, r)
+    pl -= cyl_z(*NODE_C, Z_PL - 1, Z_P0 + 1, 2.5)                                      # the M4 x 6 tip stands 0.8 below the ear
     for (x, y) in BAY_SO:
         pl -= cyl_z(x, y, Z_PL - 1, Z_P0 + 1, 2.2)
     pl -= Pos(CT[0], CT[1], Z_PL - 1) * (Rot(0, 0, -45) * box(-17.0, 17.0, -4.0, 4.0, 0, G125 + 2))      # slot for the barrier between the studs
@@ -208,7 +212,10 @@ def joints():
     p["bolt_nodeA"] = flangebolt(*NODE_A, "M8", Z_P0, zb + 0.8 + 1.6 + 6.5 + 3.0)
     p["nut_nodeA"] = stud_stack(*NODE_A, zb + 0.8) - cyl_z(*NODE_A, zb, zb + 14, 4.0)
     p["bolt_nodeB"] = hexbolt(*NODE_B, "M8", Z_P0, Z_P0 + 25.0)        # the bought M8 x 25 (hardware-bom J3); was modelled 21.05 long until the 16 Dec final review
-    p["nut_nodeB"] = stud_stack(*NODE_B, zb + 2.6) - cyl_z(*NODE_B, zb, zb + 16, 4.0)      # two straight Panduit PN10-56R-D (1.3 each ⚠️ assumed); Klauke 41R8 designed out 19 Dec
+    p["nut_nodeB"] = stud_stack(*NODE_B, zb + 2.04) - cyl_z(*NODE_B, zb, zb + 16, 4.0)      # two straight Panduit PN10-56R-D (1.3 each ⚠️ assumed); Klauke 41R8 designed out 19 Dec
+    zc = Z_P1 + 1.02                                                            # on the PN10-8R tongue
+    p["washer_nodeC"] = cyl_z(*NODE_C, zc, zc + 1.0, 4.5) - cyl_z(*NODE_C, zc - 1, zc + 2, 2.15)          # S19, DIN 6796 M4
+    p["screw_nodeC"] = cyl_z(*NODE_C, zc + 1.0, zc + 3.2, 3.8) + cyl_z(*NODE_C, zc - 5.0, zc + 1.0, 1.65)     # S1, M4 x 6 button head; shank at the tap-drill size
     zf = Z_P1 + CU
     p["bolt_foot"] = hexbolt(*FOOT, "M6", Z_P0, Z_P0 + 20.0)            # the bought M6 x 20 (hardware-bom J4); was 15.15 long and without the disc spring until the 16 Dec final review
     p["hw_foot_disc"] = cyl_z(*FOOT, zf, zf + 2.0, 7.0) - cyl_z(*FOOT, zf - 1, zf + 3, 3.2)       # DIN 6796 M6 disc spring, 14 OD, h 2.0 (hardware-bom J13)
@@ -216,7 +223,7 @@ def joints():
     z1 = ZF + CU
     p["nut_strap_top"] = stud_stack(*ST_MAIN, z1 + 0.8) - cyl_z(*ST_MAIN, z1 - 1, z1 + 11, 4.0)
     p["nut_2151_chg"] = stud_stack(*ST_CHG, ZF + 1.8) - cyl_z(*ST_CHG, ZF, ZF + 14, 4.0)
-    p["nut_2151_inv"] = stud_stack(*ST_INV, ZF + 2.6) - cyl_z(*ST_INV, ZF, ZF + 14, 4.0)
+    p["nut_2151_inv"] = stud_stack(*ST_INV, ZF + 2.84) - cyl_z(*ST_INV, ZF, ZF + 14, 4.0)
     return p
 
 def build():

@@ -6,15 +6,16 @@ Writes harness17_arcs.json (corner points), which harness17 turns into routes wi
 Run after run_tower17.py --export and one wire_router.py pass: ~/.venvs/cad/bin/python route_arcs.py [rounds] [wire,wire]"""
 import json, math, os, sys, time
 import numpy as np
-from multiprocessing import Pool
+from multiprocessing import get_context
+Pool = get_context("spawn").Pool        # not fork/forkserver: numba and VTK threads are running by then, and forked workers hung on their locks (24 Dec)
 from scipy.optimize import differential_evolution
 from scipy.spatial import cKDTree
 from numba import njit
 import wire_router as wr, harness17 as h
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "harness17_arcs.json")
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.environ.get("ROUTE_OUT", os.path.join(HERE, "harness17_arcs.json"))
 R, r = 13.4, 2.23                    # 22 Dec: real wire CNC Tech 1332-10, OD 3.68 (allow 4.45), bend 3 x 4.45
-TRUNK = {"w_p1b": (-28.0, 290.2), "w_p3": (-28.0, 283.8)}        # straight tied run beside the BMS: y, z (over the deck-2 post screw head at (-37, -28))
-FREE = {"w_p4": (3, 0), "w_p2": (4, 0), "w_p1a": (1, 0), "w_p3": (3, 2), "w_p1b": (3, 1)}      # free corners before / after the trunk
+TRUNK = {"w_p3": (-27.0, 283.8), "w_p3b": (-27.0, 288.9), "w_p1b": (-27.0, 294.0)}        # straight tied run, stacked in the 12.8 mm slot between the SB175 (y -34.3) and the inverter (y -21.5): y, z
+FREE = {"w_p4": (3, 0), "w_p4b": (4, 0), "w_p3b": (3, 2), "w_p2": (4, 0), "w_p1a": (1, 0), "w_p3": (3, 2), "w_p1b": (3, 1)}      # free corners before / after the trunk
 LEAD = {"w_p1a": 1.0, "w_p1b": 1.0}                              # straight run before the first arc [mm]
 LO, HI = np.array([-151.0, -75.0, 226.0]), np.array([151.0, 75.0, 333.0])
 W = h.routes(); D = json.load(open(os.path.join(HERE, "harness17_paths.json")))
@@ -103,21 +104,24 @@ def wire_field(others):
 
 def run(a):
     n, seed = a; G["w"] = np.load(TMPF, mmap_mode=None)
-    x = differential_evolution(fcost, bounds(n), args=(n,), popsize=20, maxiter=2500, tol=1e-7, seed=seed, mutation=(0.4, 0.9), recombination=0.8, polish=False)
+    hist = []
+    def flat(intermediate_result):                    # stop once the best has gained under 0.5 % in 250 generations
+        hist.append(float(intermediate_result.fun)); return len(hist) > 400 and hist[-250] - hist[-1] < 0.005 * hist[-1]
+    x = differential_evolution(fcost, bounds(n), args=(n,), popsize=20, maxiter=2500, tol=1e-7, seed=seed, mutation=(0.4, 0.9), recombination=0.8, polish=False, callback=flat)
     q, _, T = arcs(corners(n, x.x), 1.0); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; mid = (s > 7) & (s < s[-1] - 7); Wf = wr.Field(G["w"])
     P = corners(n, x.x); short = sum(max(0.0, T[i] + T[i + 1] - np.linalg.norm(P[i + 1] - P[i])) for i in range(len(P) - 1)); cp = F(q)[0][mid] - r; cw = Wf(q)[0][mid] - r
     return x.fun, x.x.tolist(), dict(L=round(float(s[-1])), short=round(float(short), 2), part=round(float(cp.min()), 2), at=np.round(q[mid][int(cp.argmin())]).tolist(), wire=round(float(cw.min()), 2), wat=np.round(q[mid][int(cw.argmin())]).tolist(),
                                     out=round(float(np.maximum(0, np.abs(q) + r - np.array([154.6, 78.2, 1e9])).max()), 2)), q
-TMPF = os.path.join(HERE, "out_tower17", "sdf_w.npy")
+TMPF = os.path.join(HERE, "out_tower17", f"sdf_w{os.environ.get('ROUTE_TAG', '')}.npy")
 
 if __name__ == "__main__":
     rounds = int(sys.argv[1]) if len(sys.argv) > 1 else 2; names = sys.argv[2].split(",") if len(sys.argv) > 2 else list(FREE)
     sol = {k: [np.array(p) for p in v] for k, v in json.load(open(OUT)).items()} if os.path.exists(OUT) else {}; Q = {n: arcs(v, 1.0)[0] for n, v in sol.items()}; t0 = time.time()
-    with Pool(6) as pool:
+    with Pool(int(os.environ.get("ROUTE_PROCS", "6"))) as pool:
         for it in range(rounds):
             for n in names:
                 others = [(wr.resample(D[m]["pts"], 1.5), D[m]["r"]) for m in D if m not in FREE and not m.startswith("w_h") and not h.same_group(n, m)] + [(Q[m], r) for m in Q if m != n]
-                np.save(TMPF, wire_field(others)); res = sorted(pool.map(run, [(n, 10 * it + s) for s in range(12)], chunksize=1), key=lambda x: x[0])
+                np.save(TMPF, wire_field(others)); res = sorted(pool.map(run, [(n, 10 * it + s) for s in range(int(os.environ.get("ROUTE_SEEDS", "6")))], chunksize=1), key=lambda x: x[0])
                 f, v, info, q = res[0]; sol[n] = corners(n, v); Q[n] = q
                 print(f"{time.time() - t0:4.0f} s round {it} {n} cost {f:.1f} {info}  other seeds {[round(x[0], 1) for x in res[1:]]}", flush=True)
                 json.dump({k: [[round(float(c), 2) for c in p] for p in x] for k, x in sol.items()}, open(OUT, "w"), indent=0)

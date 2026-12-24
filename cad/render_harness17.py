@@ -91,13 +91,13 @@ CABLES = {
          "Cyan", "#22D8FF", ("w_p2", "lug_neg_chg"),
          [("term_chg_tb", "NPB-360 V- terminal (ferrule)"), ("lug_neg_chg", "Shunt node B (M8 flag ring)")],
          SHELL + REARP + ("fan_8015", "ant_") + WALLA, (-1.0, -0.7, 0.55), (-115, -15, 265), 380),
- "C13": ("C13_inverter_pos", "C13 inverter +: 10 AWG from the inverter's Anderson PP45 to the 2151 inverter stud",
+ "C13": ("C13_inverter_pos", "C13 inverter +: 2 x 10 AWG from the inverter's Anderson PP45 to the 2151 inverter stud",
          "Orange", "#FF7A1A", ("w_p3", "plug_pp45_pos", "lug_pos_inv"),
          [("plug_pp45_pos", "Inverter + (Anderson PP45, red)"), ("lug_pos_inv", "2151 inverter stud (M8 flag ring)")],
          SHELL + REARP + ("fan_8015", "ant_") + WALLA + ("bms_", "plug_j", "screws_bms", "ring_chassis_bms"), (-0.35, -0.8, 1.0), (-40, -40, 285), 460),
- "C14": ("C14_inverter_neg", "C14 inverter -: 10 AWG from the inverter's Anderson PP45 to shunt node B",
+ "C14": ("C14_inverter_neg", "C14 inverter -: 2 x 10 AWG from the inverter's Anderson PP45s to shunt node B and the - rail",
          "Cyan", "#22D8FF", ("w_p4", "plug_pp45_neg", "lug_neg_inv"),
-         [("plug_pp45_neg", "Inverter - (Anderson PP45, black)"), ("lug_neg_inv", "Shunt node B (M8 ring)")],
+         [("plug_pp45_neg", "Inverter - (Anderson PP45, black)"), ("lug_neg_inv", "Shunt node B (M8 ring)"), ("lug_neg_inv_b", "- rail (M4 ring)")],
          SHELL + REARP + ("fan_8015", "ant_") + WALLA + ("bms_", "plug_j", "screws_bms", "ring_chassis_bms"), (-0.6, -0.8, 1.0), (-100, -30, 285), 360),
 }
 NOT_C17 = ("pe_ring_RA1", "w_pe_brl_RA1")          # first ring on the rear -y nut is C03's

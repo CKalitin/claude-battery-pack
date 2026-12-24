@@ -153,7 +153,7 @@ def spline_tube(pts, r):
 # exit directions: (from the start terminal, from the end terminal), both pointing away from the terminal; straight lead [mm]
 PX, NX, PY, NY, PZ, NZ = (1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)
 R2 = math.sqrt(0.5)
-DIRS = {"w_p1a": (NX, PY, 6), "w_p1b": (PY, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
+DIRS = {"w_p1a": (NX, PY, 6), "w_p1b": (PY, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3": (NX, PZ, 4), "w_p4": (NX, PZ, 5), "w_p3b": (NX, PZ, 4), "w_p4b": (NX, PZ, 5), "w_h1_shunt": (PZ, NY, 5),
         "w_h2_bplus_a": (NY, NY, 4), "w_h2_load_a": (PX, NY, 4),
         "w_h2_gnd": (PY, NY, 5), "w_h2b_chassis": (NY, NX, 4), "w_h3_coil": ((0.35, -0.35, 0.87), NY, 4), "w_h3_relay_86": (PY, PY, 5), "w_h3_relay_85": (PY, PY, 5),
         "w_h5_acsense_a": (PY, PY, 5), "w_h3_cn301": (PY, NX, 5), "w_h4_btn": (NZ, NX, 6), "w_h4_led": (NY, PZ, 5),
@@ -162,6 +162,7 @@ DIRS = {"w_p1a": (NX, PY, 6), "w_p1b": (PY, PZ, 4), "w_p2": (NX, PZ, 6), "w_p3":
         "w_a3_pe_in": (NY, (0.811, 0.0, 0.585), 3), "w_a3_pe_out": (NZ, NY, 3), "w_a3_pe_ch": (NY, NY, 3),
         "w_pe_bf": ((S2, 0, -S2), F2_U, 2.0), "w_pe_la": ((-S2, 0, -S2), NZ, 3), "w_pe_lb": ((-S2, 0, -S2), NZ, 3)}
 
+PP45_Y = (1.2, -6.4)                                              # red pair, black pair: 22.7 and 15.1 mm from the inverter's -y edge (SPEC p. 6)
 ARCS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "harness17_arcs.json")))      # corner points of the 10 AWG power leads (route_arcs.py)
 DRESSED = set()          # leads with a modelled dressed route (corner polyline + true arcs): the router keeps them as built
 def fillet(P, R, h=1.0):
@@ -197,7 +198,7 @@ def aimed(name, pts):
     mid = [q for q in pts[1:-1] if math.dist(q, pts[0]) > 1.6 * L and math.dist(q, pts[-1]) > 1.6 * L]
     return [pts[0], a] + mid + [b_, pts[-1]]
 
-BUNDLES = [("w_p1b", "w_p3"), ("w_h3_relay_86", "w_h3_relay_85"), ("w_a3_pe_in", "w_a3_pe_out", "w_a1_pe", "w_a3_pe_ch"), ("w_a2_ac_out", "w_a2_l", "w_a2_n", "w_a2_fg")]      # PE leads meet in the lid splice ring; A2 splits at its lug tie
+BUNDLES = [("w_p1b", "w_p3", "w_p3b"), ("w_p4", "w_p4b"), ("w_h3_relay_86", "w_h3_relay_85"), ("w_a3_pe_in", "w_a3_pe_out", "w_a1_pe", "w_a3_pe_ch"), ("w_a2_ac_out", "w_a2_l", "w_a2_n", "w_a2_fg")]      # PE leads meet in the lid splice ring; A2 splits at its lug tie
 
 def same_group(a, b):
     """wires that touch by design (splices, a cable splitting, shared terminal)."""
@@ -206,6 +207,14 @@ def same_group(a, b):
 
 def length(pts):
     return sum(math.dist(a, c) for a, c in zip(pts[:-1], pts[1:]))
+
+COAX = (3.1380, [[51.29, -30.41, 301.04], [18.18, -40.33, 321.1], [51.69, -17.27, 328.84], [33.92, 4.73, 330.94]])      # (turns, corner points from the coil to the U.FL), searched 24 Dec: 285 mm, 2.3 mm or more to every part
+def coax_path(R=9.0, pitch=1.5):
+    """Antenna coax from the ESP32 U.FL to the jack tail: a dressed run (bends R 8), then a coil of radius R whose last turn leaves straight up into the tail."""
+    (x, y), z, u = t.ANT_XY, t.ANT_TAIL_Z, (t.ESP_UFL[0], t.ESP_UFL[1], t.ESP_UFL[2] + 0.9)
+    n, C = COAX; e = 2 * math.pi * n; k = int(e * R)
+    coil = [(x - pitch * a / (2 * math.pi), y + R - R * math.cos(a), z - R * math.sin(a)) for a in np.linspace(0, e, k)]
+    return [tuple(q) for q in fillet([coil[-1]] + C + [u], 8.0)][::-1] + coil[-2::-1]
 
 REG = {}
 def routes():
@@ -240,30 +249,37 @@ def build(solids=True):
 
     # ------------------------------------------------ lugs and rings on existing studs
     lc, topP1b, dP1b = lugS(*b.ST_CHG, zf, 154.0)
-    li, topP3, dP3 = lugS(*b.ST_INV, zf, 237.0, L=24.0)           # 237 deg: 0.8 mm clear of the charger fuse lift-out, and the lead still fits 3 x OD arcs; short straight lug, clear of the next fuse's lift-out; the lead sweeps to -x along the wall
+    li2, topP3b, dP3b = lugS(*b.ST_INV, zf, 237.0, L=24.1, r_ring=6.6, r_barrel=4.2, th=1.02, hole=4.2)           # 237 deg: 0.8 mm clear of the charger fuse lift-out, and the lead still fits 3 x OD arcs; short straight lug, clear of the next fuse's lift-out; the lead sweeps to -x along the wall
     # node B: two straight Panduit PN10-56R-D (drawing A41186 rev 14: hole to sleeve end 24.1, width 13.2; thickness 1.3, sleeve OD 8.4 ⚠️ assumed).
     # The Klauke 41R8 up-turned rings are designed out (19 Dec: no stockist). C12 points at the front corner (345 deg); C14 at 103 deg rises
     # round the rear end of deck 2 (notch deleted 20 Dec).
-    PN10 = dict(L=24.1, r_ring=6.6, r_barrel=4.2, th=1.3, hole=4.2)
+    PN10 = dict(L=24.1, r_ring=6.6, r_barrel=4.2, th=1.02, hole=4.2)         # A41186 rev 14 (24 Dec); sleeve OD not on the drawing ⚠️ measure one
     ln2, topP2, dP2 = lugS(*b.NODE_B, zb, 345.0, **PN10)
-    ln4, topP4, dP4 = lugS(*b.NODE_B, zb + 1.3, 103.0, **PN10)
-    for _n, _d in (("w_p1b", dP1b), ("w_p3", dP3), ("w_p2", dP2), ("w_p4", dP4)):
+    ln4, topP4, dP4 = lugS(*b.NODE_B, zb + 1.02, 110.0, **PN10)          # 110 max: the shunt PCB; 57 min: the SB175 housing. 53 deg apart fits sleeves up to 9.2 OD
+    # second wires (24 Dec): TB1 is 2 x 2, each pair of sockets behind its own 40 A fuse; one ring per wire, stacked upright on the same studs
+    li, topP3, dP3 = lugS(*b.ST_INV, zf + 1.02, 147.0, **PN10)            # 147: straight into the wire slot, 1.1 mm outside the 18 mm socket on the charger nut (its fuse must come out alone; 149.7 max) and 2.0 to the inverter (143.5 min). 315 had no 3 x OD route past the contactor (24 Dec). Lower Powerpole here, upper one to 237, so the two + leads never cross
+    ln4b, topP4b, dP4b = lugS(*b.NODE_C, b.Z_P1, -10.0, L=22.3, r_ring=4.7, r_barrel=4.2, th=1.02, hole=2.15)            # PN10-8R-L (A41186 rev 14: M 22.3, W 9.4, hole 4.3); turned 10 deg off the + rail; sleeve OD ⚠️
+    p["lug_pos_inv_b"], p["lug_neg_inv_b"] = li2, ln4b
+    for _n, _d in (("w_p1b", dP1b), ("w_p3", dP3), ("w_p2", dP2), ("w_p4", dP4), ("w_p3b", dP3b), ("w_p4b", dP4b)):
         DIRS[_n] = (DIRS[_n][0], _d, DIRS[_n][2])
     p["lug_pos_chg"], p["lug_pos_inv"], p["lug_neg_chg"], p["lug_neg_inv"] = lc, li, ln2, ln4
     cu, bar, e_gnd = ring(*b.NODE_A, zb, 90.0, 7.0, 4.2)
     p["ring_neg_gnd"], p["w_ring_gnd"] = cu, bar
-    cu, bar, e_load = ring(*b.ST_INV, zf + 1.8, 35.0, 7.0, 4.3, L=14.0)                  # M8 (5/16 in) ring: Blue Sea 2151 terminal stud is M8
+    cu, bar, e_load = ring(*b.ST_INV, zf + 2.04, 35.0, 7.0, 4.3, L=14.0)                  # M8 (5/16 in) ring: Blue Sea 2151 terminal stud is M8
     p["ring_pos_load"], p["w_ring_load"] = cu, bar
     cu, bar, e_bp = ring(*b.ST_MAIN, b.ZF + CU, -90.0, 7.5, 4.3, L=17.0)                # M8 ring under the strap-top nut (same node as the foot, clear of the contactor ear)
     p["ring_pos_bplus"], p["w_ring_bplus"] = cu, bar
 
     # ------------------------------------------------ device-end connectors
     dz = t.Z_D2 - 276.3002
-    p["plug_pp45_pos"] = box(-111.0, -86.0, -13.0, -5.0, 286.0 + dz, 294.0 + dz)                  # Anderson 1327 housing 7.9 x 7.9 x 24.6
-    p["plug_pp45_neg"] = box(-111.0, -86.0, -5.0, 3.0, 286.0 + dz, 294.0 + dz)
-    p["plug_cn100"] = box(-94.0, -86.0, 28.0, 36.0, 288.0 + dz, 296.0 + dz)                       # JST XHP-3 (position ⚠️)
-    p["plug_cn301"] = box(-94.0, -86.0, 45.0, 52.5, 288.0 + dz, 296.0 + dz)                       # JST XHP-2 (position ⚠️)
-    p["plug_cn500"] = box(100.0, 110.0, 54.0, 75.0, 288.0 + dz, 298.0 + dz)                       # JST VHR-6N (position ⚠️)
+    # Positions scaled off SPEC p. 6 (4.01 px/mm, drawing tolerance ±1 mm), 24 Dec. Until then red and black were swapped and CN301 / CN500 7 to 8 mm out.
+    # TB1 is 2 x 2 Powerpoles, one above the other, black nearer the -y edge (photo IMG_2200).
+    di = dz + t.INV_SP; zpp = t.Z_INVB + 1.6                                                       # inverter PCB top; housings stand on it ⚠️
+    for q, y_ in (("pos", PP45_Y[0]), ("neg", PP45_Y[1])):
+        p[f"plug_pp45_{q}"] = box(-111.0, -86.0, y_ - 3.95, y_ + 3.95, zpp, zpp + 15.8)             # 2 x Anderson 1327 housing 7.9 x 7.9 x 24.6
+    p["plug_cn100"] = box(-94.0, -86.0, 28.5, 37.5, 288.0 + di, 296.0 + di)                       # JST XHP-3
+    p["plug_cn301"] = box(-94.0, -86.0, 38.5, 45.5, 288.0 + di, 296.0 + di)                       # JST XHP-2
+    p["plug_cn500"] = box(100.0, 110.0, 47.0, 66.0, 288.0 + di, 298.0 + di)                       # JST VHR-6N
     p["plug_c13"] = box(t.CHG_X1, t.CHG_X1 + 36.0, 37.0, 63.0, 235.0, 257.0)            # L-com ACPWRC-C13LR right angle (depth 35.6-37.9)
     p["plug_led"] = box(t.XL0 - 12.9, t.XL0 - 3.0, -77.4, -68.6, 303.85, 318.0)
     RELAY_BACK = {"30": 25.7, "87": 25.7, "85": 22.6, "86": 22.6}      # receptacle back end from the tab root (10 AWG / 22 AWG barrels)
@@ -278,9 +294,11 @@ def build(solids=True):
     dz = t.Z_D2 - 276.3002                                       # deck-2 devices: positions were read at z_d2 276.3
     (x30, y30, z30), (x87, y87, z87) = t.RELAY_PINS["30"], t.RELAY_PINS["87"]; yb = y30 + 25.7          # receptacle back ends (wires leave +y)
     E = {"w_p1a": (t.CHG_VPOS, (x30, yb, z30)), "w_p1b": ((x87, yb, z87), topP1b), "w_p2": (t.CHG_VNEG, topP2),
-         "w_p3": ((-111.0, -9.0, 290.0 + dz), topP3), "w_p4": ((-111.0, -1.0, 290.0 + dz), topP4)}
+         "w_p3": ((-111.0, PP45_Y[0], zpp + 3.95), topP3), "w_p4": ((-111.0, PP45_Y[1], zpp + 3.95), topP4),
+         "w_p3b": ((-111.0, PP45_Y[0], zpp + 11.85), topP3b), "w_p4b": ((-111.0, PP45_Y[1], zpp + 11.85), topP4b)}      # lower sockets, then upper
     for hid, n, run in (("P1a", "w_p1a", "charger TB V+ -> relay pin 30"), ("P1b", "w_p1b", "relay pin 87 -> 2151 charger stud"), ("P2", "w_p2", "charger TB V- -> shunt node B"),
-                        ("P3", "w_p3", "inverter TB1 (PP45 red) -> 2151 inverter stud"), ("P4", "w_p4", "inverter TB1 (PP45 black) -> shunt node B")):
+                        ("P3", "w_p3", "inverter TB1 (PP45 red) -> 2151 inverter stud"), ("P4", "w_p4", "inverter TB1 (PP45 black) -> shunt node B"),
+                        ("P3", "w_p3b", "inverter TB1 upper red -> 2151 inverter stud, second ring"), ("P4", "w_p4b", "inverter TB1 upper black -> shunt node B, third ring")):
         a_, b_ = E[n]
         if n in ARCS and max(math.dist(ARCS[n][0], a_), math.dist(ARCS[n][-1], b_)) < 0.1:
             DRESSED.add(n); pts = fillet([a_] + ARCS[n][1:-1] + [b_], 3 * 2 * R10)
@@ -330,7 +348,7 @@ def build(solids=True):
     a = [(j6[0] + 4.2, j6[1], j6[2]), (j6[0] + 4.0, 66.0, 321.0), (-78.0, 70.0, 322.0), (-100.0, 69.0, 321.0), (-112.0, 66.0, 317.0), (-121.0, 62.0, 303.0), (x30 + 2.0, yb + 9.0, z30 + 6.0), (x30 + 2.0, yb + 4.0, z30 + 0.2), (x30 + 2.0, yb, z30 + 0.2)]
     rec("H5", "J6-5 -> relay pin 30, crimped with C10 in one DNF10-250 (AC sense; 100 k on the board, behind the 30 A MRBF)", wire("w_h5_acsense_a", a, rb(1, "22")))
     j7 = J["j7"]
-    pts = [j7, (j7[0] - 2.0, 62.0, 321.0), (-87.0, 60.0, 316.0), (-100.0, 50.0, 308.0), (-101.0, 48.75, 292.0), (-94.0, 48.75, 292.0 + dz)]
+    pts = [j7, (j7[0] - 2.0, 62.0, 321.0), (-87.0, 60.0, 316.0), (-100.0, 50.0, 308.0), (-101.0, 42.0, 292.0 + di), (-94.0, 42.0, 292.0 + di)]
     rec("H3", "J7 -> inverter CN301", wire("w_h3_cn301", pts, rb(2, "22")))
 
     # ------------------------------------------------ H4: button (lid) -> J8, LED board -> J5, box NTC -> J9
@@ -341,19 +359,13 @@ def build(solids=True):
     rec("H4", "J5 -> LED board header", wire("w_h4_led", pts, rb(3, "22")))
 
     # ------------------------------------------------ H6 fan -> CN100, H7 antenna
-    pts = [(t.FAN_X0 + t.FAN40[1], 30.0, 306.0), (-147.5, 30.0, 309.0), (-142.0, 30.0, 311.0), (-122.0, 32.0, 311.0), (-108.0, 32.0, 296.0), (-94.0, 32.0, 292.0 + dz)]      # over the charger relay (top z 306.2, MB-48)
+    pts = [(t.FAN_X0 + t.FAN40[1], 30.0, 306.0), (-147.5, 30.0, 309.0), (-142.0, 30.0, 311.0), (-122.0, 32.0, 311.0), (-108.0, 33.0, 297.0), (-94.0, 33.0, 292.0 + di)]      # over the charger relay (top z 306.2, MB-48)
     rec("H6", "80 mm fan -> inverter CN100", wire("w_h6_fan", pts, rb(2, "26")), note="fan's own leads (length unread ⚠️)")
-    # H7 (MB-34, 2026-12-04): TE Linx CSI-RGFB-300-UFFR, U.FL -> RP-SMA bulkhead on the rear plate (tower17.ant_parts), 1.13 mm coax, 300 ± 4.5
-    # from the U.FL plug to the bulkhead hex. Route: off the U.FL toward -x over the module shield, under the lid (z 334.8, y 14.5: between
-    # J8/K1101 (y <= 19.8, top 332.9) and J6/J7 (y >= 22.7)), over the H4 button lead and the H2b chassis lead, then an S-loop down the free
-    # rear -y column (x -150..-133) into the ferrule tail (x -147.3, z 273.4). Model 285 + 15 rigid tail = 300 (the loop takes the ± 4.5).
-    # Bend R >= 5.9 mm = 5.2 x OD (rule 3 x OD); r 0.6 modelled (OD 1.13 + margin).
-    u = (t.ESP_UFL[0], t.ESP_UFL[1], t.ESP_UFL[2] + 0.9)
-    xe = t.XR + 1.63 - 0.81 + 2.6 + t.ANT_TAIL; ya, za = t.ANT_YZ
-    pts = [u, (8.0, 12.5, 329.5), (-2.0, 14.0, 333.8), (-20.0, 14.5, 334.8), (-60.0, 14.5, 334.9), (-100.0, 14.5, 334.8), (-116.0, 13.5, 334.6),
-           (-127.0, 3.0, 334.2), (-134.0, -14.0, 333.6), (-139.0, -32.0, 333.2), (-143.5, -46.0, 331.5), (-149.0, -56.0, 320.0), (-141.0, -65.0, 306.0),
-           (-133.0, -59.0, 295.0), (-138.0, ya, 285.0), (xe + 6.0, ya, za + 2.2), (xe, ya, za)]
-    rec("H7", "ESP32 U.FL -> rear-plate RP-SMA bulkhead (Linx CSI-RGFB-300-UFFR)", wire("w_h7_coax", pts, 0.6), note="bought pigtail 300 mm; not cut")
+    # H7 (MB-53, 24 Dec 2026): TE Linx CSI-RGFB-300-UFFR, U.FL to the RP-SMA jack in the lid (tower17.ant_parts), 1.13 mm coax, 300 +/- 4.5
+    # from the U.FL plug to the jack hex = 285 free + 15 rigid tail. The slack that lets the lid stand on edge beside the pack is coiled under the jack
+    # and held by one cable tie, snipped to open the lid. r 0.6 modelled (OD 1.13 + margin).
+    DRESSED.add("w_h7_coax")
+    rec("H7", "ESP32 U.FL -> RP-SMA jack in the lid (Linx CSI-RGFB-300-UFFR)", wire("w_h7_coax", coax_path(), 0.6), lid=True, note="bought pigtail 300 mm; not cut")
 
     # ------------------------------------------------ mains (UL 1015 18 AWG, own front corner, never bundled with LV)
     pts = [(t.CHG_X1 + 36.0, 50.0, 246.0), (100.0, 50.0, 247.0), (108.0, 55.0, 255.0), (117.0, 56.5, 262.0), (144.0, 56.5, 270.0),
@@ -370,7 +382,7 @@ def build(solids=True):
     # the G lug -y (x 147.5, y 42.6). L and N lugs and their first 10 mm of lead are under Qualtek Q2-F3X-1/4 heat-shrink (tower17 panel_outlet_hs_*).
     # Bundle R 6 = 2.1 x the conductor OD that bends (as before; the 6.6 envelope is 0.9 x ⚠️). +150 service loop (lid) not modelled.
     DRESSED.update(("w_a2_ac_out", "w_a2_l", "w_a2_n", "w_a2_fg"))
-    pts = fillet([(110.0, 62.0, 293.0 + dz), (128.0, 62.0, 293.5), (148.5, 57.5, 293.5), (148.5, 57.5, 300.0)], 6.0)
+    pts = fillet([(110.0, 56.5, 293.0 + di), (128.0, 56.5, 293.5), (148.5, 57.5, 293.5), (148.5, 57.5, 300.0)], 6.0)
     rec("A2", "inverter CN500 -> under the lid NEMA 5-15R (3 conductors to the lug tie)", wire("w_a2_ac_out", pts, 3.3), lid=True)
     zl = LID_IN - t.CONNS["outlet_nema515"][4]                      # outlet body bottom (lug roots)
     lg = t.OUTLET_LUGS

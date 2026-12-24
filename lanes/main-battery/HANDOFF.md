@@ -1,29 +1,29 @@
-# main-battery handoff (24 Dec 2026, 04:00 UTC, rewritten)
+# main-battery handoff (24 Dec 2026, 04:25 UTC, rewritten)
 **Goal:** the Claude battery pack, v17 option D. See `README.md`, `decisions.md`, `versions/v17-option-d/README.md`.
 
-**Current answer:** NOT ready to order. Both final reviews (`docs/reviews/2026-12-24-final-*.md`) say NOT RELEASABLE. MB-31, MB-44, MB-48 on hold. The full list for Chris (risks, fixed, worries, what he measures) is the last post on MB-52.
+**Current answer:** NOT ready to order. Both final reviews (`docs/reviews/2026-12-24-final-*.md`) say NOT RELEASABLE. The redesign they asked for is in the model; it has not been through a full check run. MB-31, MB-44, MB-48 on hold. Full list for Chris: MB-52.
 
-## Hold
-**No CPU-heavy work, one-process included, until ops says continue** (game stream). C13 routing is frozen (SIGSTOP). Then: `cad/out_tower17/paused_route/resume.sh` (kills the expired time limiter first), about 15 min. Job gone after a reboot: `ROUTE_OUT=<arcs_r.json there> route_arcs.py 1 w_p3,w_p3b`.
+ops lifted the CPU hold (24 Dec, 03:55 UTC): one job at a time through `heavy-run`. **Tell ops when the queue is done.** Pause again if ops asks.
 
 ## Next steps
-1. Results land in the scratchpad's `arcs_r.json` (C11 `w_p1b` done, C13 `w_p3`, `w_p3b`). Merge with C14's second wire, `w_p4b`, from `paused_route/ear_route.json`, into `cad/harness17_arcs.json`.
-2. Lists still without the new parts (`spacers_inv`, `screw_nodeC`, `washer_nodeC`, `lug_*_inv_b`, second PP45s and wires): features17, assembly_v17, clearance_v17, fasteners17, bom_v17, export_web17, maker-rules row 72. Deck 2 cable-tie anchor holes at (-47, -23) fail the register.
-3. Antenna to the lid at (56, -47): conditions in `docs/harnesses.md` H7; `ant_parts`, plate_rear, `lid()`, `flats17.lid_flat`, README 10a/10b/14/18, `spec/interface.md` lines 31 and 62 (tell pcb).
-4. Full run (`SKIP_ROUTE=1 bash cad/full_run.sh`, `heavy-run --alone`), then to harness (owns cables, PCB-30): lengths with datums for C06, C09, C13 x2, C14 x2, C16, whether C02 changes, whether C10-C12 may be cut; new SCS cart, fresh review.
-5. Later: one-evening build plan (decisions.md, 24 Dec).
+1. Routes done: `cad/harness17_arcs.json` (all seven power leads).
+2. Full run queued through `heavy-run --alone` (`ROUTE_ONLY=<wires whose ends moved> bash cad/full_run.sh`, log `~/renders/full_run.log`); fix everything `run_summary.py` lists.
+3. New antenna renders on MB-53; never add `out/`.
+4. To harness (owns cables, PCB-30): lengths with datums for C06, C09, C13 x2, C14 x2, C16; whether C02 changes; whether C10-C12 may be cut.
+5. New SCS cart (lid and plate_rear re-quoted), fresh independent review, lift the holds.
+6. Later: one-evening build plan (decisions.md, 24 Dec).
 
-**CAD edits above are uncommitted** (tower17, bay17, harness17, route_arcs, export_web17). Never add `out/`.
-
-**MB-28 (DigiKey): cart ready, in review.** digikey.ca/short/zpndr7hd, 24 lines, CAD 298.83; Chris checks out. Lines: `docs/hardware-bom.md`, `lanes/pcb/sourcing/hand-fit-digikey.md`.
+**MB-28 (DigiKey): cart ready, in review.** 24 lines, CAD 298.83; Chris checks out. Lines: `docs/hardware-bom.md`, `lanes/pcb/sourcing/hand-fit-digikey.md`.
 
 ## Facts
-- Cells: 291.4 mm in total; flex needs >= 290.7 clamped and a suitable order (`docs/cells.md`).
-- C14: node B at 110 deg and a new M4 thread at (-45.5, -66.5), ring PN10-8R-L at -10 deg (changed after ear_route.json: re-run `ear_check.py`, `ear_route.py` with that ring). C13: 2151 inverter stud at 237 and 315 deg. Wires stacked in the slot at y -27, z 283.8, 288.9, 294.0.
-- Leads are true arcs, R 13.4, corner points in `cad/harness17_arcs.json`; "ends moved" means re-run `route_arcs.py`.
-- Review leftovers: SB175 D-flat direction, relay twist test, clearance WARNING must fail, PE rule prints 2 not 2.5, A2 bend, stack-tolerance and G10-fit checks.
+- Cells: 291.4 mm in total; the flex needs >= 290.7 clamped and a suitable order, thin cells C00 and C02 at the ends (`docs/cells.md`). Busbar M3 taps moved halfway to the flex holes (±110.34, ±73.56 mm about T3).
+- C13: 2151 inverter stud at 237 and 147 deg. C14: node B at 110 deg and an M4 thread at (-45.5, -66.5), ring PN10-8R-L at -10 deg. Wires stacked in the slot at y -27, z 283.8, 288.9, 294.0.
+- Antenna: jack in the lid at (56, -47), coax coiled 3 turns under it, held by one cable tie.
+- Leads are true arcs, R 13.4, corner points in `cad/harness17_arcs.json`.
+- Review leftovers: SB175 D-flat direction (check on a real contact before cutting copper), relay twist test, clearance WARNING must fail, PE rule prints 2 not 2.5, A2 bend, stack-tolerance and G10-fit checks.
+- Shopping: 4-10 N·m torque wrench and sockets, 500 V insulation tester, spare M3 tap, two 0.25 mm nylon antenna washers, deck-1 shim washers.
 
-## Waiting on Chris (MB-52)
-Cell and inverter measurements listed there. If CN500-1 beeps to DC minus, delete C16's FG wire. Send pcb the clamped length.
+## Chris
+No more measurements (24 Dec, decisions.md): slots stay, use the eight readings. Inverter test done by Chris (24 Dec, MB-52): CN500 pin 1 is joined to the shell, not to DC plus or minus, so C16 keeps its FG wire. Still to do before first power: pin 1 to black and red > 1 MΩ.
 
 This repo is PUBLIC: private details only in `~/private-info/battery/`. Never rewrite its history.

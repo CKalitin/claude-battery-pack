@@ -40,7 +40,7 @@ GROUPS = [  # id, name, description, default
     ("power_bay", "Power bay", "Strip along -y: Tesla shunt, SB175 output, Blue Sea 2151 and 5191 fuse blocks, GV141BAX contactor, rails, Z-strap", "solid"),
     ("charger", "Charger and charger relay", "MEAN WELL NPB-360-12TB on deck 1, its brackets and bumpers, and the TE relay that cuts it from the pack", "solid"),
     ("inverter", "Inverter and fan", "MEAN WELL NTS-400P-112 on deck 2 and the 80 mm fan on the rear plate it powers", "solid"),
-    ("bms", "BMS board, cell flex and antenna", "BMS board on four 45 mm posts over the inverter, the cell sense flex, the Wi-Fi antenna on the rear plate", "solid"),
+    ("bms", "BMS board, cell flex and antenna", "BMS board on four 45 mm posts over the inverter, the cell sense flex, the Wi-Fi antenna on the lid", "solid"),
     ("decks", "Decks and posts", "G10 deck 1 over the cells and deck 2 over the charger, with their standoffs and posts", "solid"),
     ("insulators", "Insulators", "G10 floor and bay plate, Mylar cell insulators and cap, film strip", "solid"),
     ("body", "Enclosure body", "Two 5052 body halves (Gloss Red), feet and side bumpers", "transparent"),
@@ -106,6 +106,7 @@ part("sb175_housing", "power_bay", "plastic", "DC output, Anderson SB175 housing
 part(["sb175_contact_pos", "sb175_contact_neg"], "power_bay", "current", "SB175 busbar contact", None)
 part(["hw_sb_stud_pos", "hw_sb_stud_neg"], "power_bay", "current", "SB175 stud (180BBS)", None)
 part(["hw_sb_nut_pos", "hw_sb_nut_neg"], "fasteners", "fastener", "1/4 in SAE washer and lock nut (SB175 stud)")
+part("spacers_inv", "inverter", "plastic", "Inverter spacers, 3.0 mm insulating (x4)", None)
 part("bay_standoffs", "power_bay", "plastic", "Bay plate standoffs, nylon 25 mm (x5)")
 
 part("charger_npb360", "charger", "device", "Charger, MEAN WELL NPB-360-12TB", "20 A charger flat on deck 1; the BMS switches it through the charger relay.")
@@ -124,7 +125,7 @@ part("inverter_nts400p", "inverter", "device", "Inverter, MEAN WELL NTS-400P-112
 part("fan_8015", "inverter", "device", "80 mm fan, SameSky CFM-8015CF-130-301", "12 V intake fan centred on the rear plate, run from the inverter's CN100 header (C09).")
 
 part("bms_pcb", "bms", "pcb", "BMS board (rev C, 213 x 65)", "Cell monitor, contactor and relay drive, current and insulation sensing, Wi-Fi; it is the bridge over the inverter.")
-part("bms_esp32", "bms", "pcb", "ESP32-S3-WROOM-1U (on the BMS)", "Wi-Fi and control; its U.FL feeds the rear antenna through the H7 coax.")
+part("bms_esp32", "bms", "pcb", "ESP32-S3-WROOM-1U (on the BMS)", "Wi-Fi and control; its U.FL feeds the antenna on the lid through the H7 coax.")
 part("bms_hdr_j1", "bms", "plastic", "BMS J1, Hirose FH12-12S-0.5SH(55) FPC (cell flex)", None)
 for j, t in (("2", "J2 shunt, Mini-Fit Jr 2x4"), ("3", "J3 power taps, Mini-Fit Jr 2x3"), ("4", "J4 GV14 coil, Mini-Fit Jr 2x1"), ("5", "J5 LED link, Mini-Fit Jr 2x2"),
              ("6", "J6 charger relay, Mini-Fit Jr 2x3"), ("7", "J7 inverter remote, Mini-Fit Jr 2x1"), ("8", "J8 lid button, Mini-Fit Jr 2x1")):
@@ -138,7 +139,7 @@ part("bms_f202", "bms", "pcb", "BMS fuse F202, 2 A, Schurter SPT 5x20 in Keyston
 part("bms_r2512", "bms", "pcb", "BMS hand-fitted 2512 resistor (RTV-staked)")
 part("bms_posts", "bms", "plastic", "BMS posts, nylon 45 mm (x4)")
 part("flex_ccs", "bms", "pcb", "Cell sense flex (orange flex PCB; envelope)", "Taps the 5 cell nodes and 5 temperature sensors into BMS J1.")
-part("ant_whip", "bms", "device", "Wi-Fi antenna, Abracon PRO-EX-348", "External 2.4 GHz stub antenna, 28 mm long, on the rear plate.")
+part("ant_whip", "bms", "device", "Wi-Fi antenna, Abracon PRO-EX-348", "External 2.4 GHz stub antenna, 28 mm long, on top of the lid.")
 part("ant_bulkhead", "bms", "current", "RP-SMA bulkhead jack (TE Linx CSI-RGFB-300-UFFR pigtail)", None)
 part(["ant_insul_in", "ant_insul_out"], "bms", "plastic", "Nylon shoulder washer, Keystone 7687", None)
 part("ant_nut", "fasteners", "fastener", "RP-SMA bulkhead nut")
@@ -155,7 +156,7 @@ part("side_pads", "body", "foam", "Side bumpers, McMaster 95495K24 (x4)", "Rubbe
 part("lid", "lid", "enclosure", "Lid (5052 .063, Gloss Red)", "Carries the AC inlet, the AC outlet and the wake button; the SB175 face pokes through it.")
 part("pem_lid_panel", "lid", "fastener", "Lid PE splice stud, PEM FH-M4-12")
 part("plate_front", "end_plates", "enclosure", "Front plate (5052 .125, Matte Black, hole grid)", "Vented front end of the shell; the chassis earth lead from the lid lands on its PE stud.")
-part("plate_rear", "end_plates", "enclosure", "Rear plate (5052 .125, Matte Black, full hole grid)", "Vented rear end; carries the fan, the antenna and two PE bond nuts.")
+part("plate_rear", "end_plates", "enclosure", "Rear plate (5052 .125, Matte Black, full hole grid)", "Vented rear end; carries the fan and two PE bond nuts.")
 part("plate_front_pem", "fasteners", "fastener", "Front-plate PE stud, PEM FH-M4-12")
 part("panel_inlet_iec_c14", "lid_parts", "plastic", "AC inlet, Schurter 6100-3 (3-144-633) IEC C14", "Mains in to the charger (C15); its PE lug goes to the PE splice ring on the lid stud (C17).")
 part("panel_outlet_nema515", "lid_parts", "plastic", "AC outlet, Qualtek 738W-X2/35 NEMA 5-15R", "120 V out from the inverter (C16): L, N and FG soldered straight onto its lugs.")
@@ -174,7 +175,7 @@ for n, t in (("screws_term", "Cell terminal studs and nuts (welded M6, x16)"), (
              ("screws_hold", "Module hold-down screws, M4 x 20"), ("screws_deck1", "Deck 1 screws, M4"), ("screws_d2_bot", "Deck 2 post screws, bottom"),
              ("screws_d2_top", "Deck 2 post screws, top"), ("screws_bay_top", "Bay plate screws, top"), ("screws_bay_bot", "Bay plate screws, bottom"),
              ("screws_bms", "BMS screws, nylon M3 (H202-H204)"), ("screws_h201", "BMS H201 screw, ISO 7380 M3 x 8 (chassis reference)"),
-             ("screws_bms_bot", "BMS post screws, bottom"), ("screws_chg", "Charger screws"), ("screws_inv", "Inverter screws"),
+             ("screws_bms_bot", "BMS post screws, bottom"), ("screws_chg", "Charger screws"), ("screws_inv", "Inverter screws"), ("screw_nodeC", "M4 x 6 button head, second inverter - ring to the - rail"), ("washer_nodeC", "DIN 6796 M4 spring washer (second inverter - ring)"),
              ("screws_fan", "Fan screws, thread-forming M5 x 10 (McMaster 99461A977)"), ("screws_front", "Front plate screws"), ("screws_rear", "Rear plate screws"),
              ("screws_lid", "Lid screws"), ("screws_panel", "Inlet flange screws, ISO 7380 M3 x 10 with nuts"), ("lid_pe_nut", "Lid PE stack: DIN 6796 M4 washer and ISO 4035 M4 thin nut"), ("screws_panelmount", "Front panel screws"),
              ("pem_body_lid", "PEM nuts for the lid screws (body)"), ("pem_bond_clinch", "PE bond clinch nuts, SCS S-M3-0"),
@@ -201,6 +202,7 @@ for n, t in PLUGS.items():
     part(n, "harnesses", "plastic", t)
 LUGS = {"lug_pos_chg": "M8 ring, Panduit PN10-56R-D, on the 2151 charger stud (C11)", "lug_pos_inv": "M8 ring, Panduit PN10-56R-D, on the 2151 inverter stud (C13)",
         "lug_neg_chg": "Panduit PN10-56R-D straight M8 ring on shunt node B (C12)", "lug_neg_inv": "Panduit PN10-56R-D straight M8 ring on shunt node B (C14, stacked on C12's)",
+        "lug_pos_inv_b": "M8 ring, Panduit PN10-56R-D, second wire on the 2151 inverter stud (C13)", "lug_neg_inv_b": "M4 ring, Panduit PN10-8R-L, second wire on the - rail (C14)",
         "ring_pos_bplus": "M8 ring, Panduit PN18-56R-C, B+ on the Z-strap top stud (C02)", "ring_pos_load": "M8 ring, Panduit PN18-56R-C, LOAD+ on the 2151 inverter stud (C02)",
         "ring_neg_gnd": "M8 ring, Panduit PN18-56R-C, GND on shunt node A (C02)", "ring_chassis_bms": "M3 ring on BMS hole H201 (C03)",
         "pe_ring_F1": "M4 ring, Panduit P18-8R-C uninsulated (front stud, chassis lead from the lid; C17)", "pe_ring_F2": "M4 ring, Panduit P18-8R-C uninsulated (front stud, body B bond; C17)",
@@ -274,6 +276,7 @@ SA = {
     "ledboard_hdr": "Box envelope of a Mini-Fit Jr 2x2 header (depth from the BMS figure, not re-read from Molex)",
     "panel_standoffs": "Plain hex standoffs; female thread depth not read ⚠️",
     "panel_spacers": "Plain round spacers",
+    "spacers_inv": "Plain round spacers, OD 6 modelled",
     "so_deck1": "Plain hex standoffs; 25.5 mm is not a stock length (25 + washer or 25.4) ⚠️",
     "posts_d2": "Plain hex posts; 51.5 mm = 50 mm catalog + 1.5 washer ⚠️",
     "bay_standoffs": "Plain hex standoffs, no thread",
@@ -383,6 +386,9 @@ REAL = {
     "spacer_relay": (NYLON, "tower17.py: nylon spacer", False),
     "bolt_nodeA": (ZINC, HW + " J1: DIN 6921 class 8.8 zinc", False),
     "bolt_5191": (ZINC, HW + " J2: DIN 6921 class 8.8 zinc", False),
+    "screw_nodeC": (SS, HW + " S1: stainless button head", False),
+    "washer_nodeC": (SS, HW + " S19: DIN 6796 18-8", False),
+    "spacers_inv": (NYLON, "docs/hardware-bom.md: insulating inverter spacers", False),
     "bolt_nodeB": (SS, HW + " J3: A2", False),
     "bolt_foot": (SS, HW + " J4: A2", False),
     "bolt_2151": (SS, HW + " J5: Bumax 88 stainless", False),
@@ -400,7 +406,7 @@ REAL = {
     "bay_standoffs": (NYLON, HW + " D1: Keystone 25535 nylon 6/6", False),
     "bms_posts": (NYLON, HW + " D6: Essentra CBTS150A nylon", False),
     "panel_standoffs": ("#c9cbcb", HW + " S7: Würth 971100324 nickel-plated brass", False),
-    "panel_spacers": (NYLON, HW + " S8: Harwin R30-6700394 nylon", False),
+    "panel_spacers": (NYLON, HW + " S8: Bivar 9908-3MM nylon", False),
     "feet": (BLACK, "docs/bom.md P22: McMaster 8507K43 neoprene trim", True),
     "side_pads": (BLACK, "docs/bom.md P20: McMaster 95495K24 PU bumper", True),
     "chg_pads": (BLACK, "docs/bom.md P21: McMaster 95495K65 PU dome bumper", True),
@@ -499,7 +505,7 @@ CABLE_INFO = {  # id: (what it does, colour, other parts of the cable (prefixes)
     "C15": ("Mains in: lid IEC C14 inlet to the charger's AC inlet", "#EDEDED", ("plug_c13", "tie_w_a1_ac_in")),
     "C16": ("Mains out: inverter CN500 soldered onto the lid NEMA 5-15R outlet's lugs", "#EDEDED", ("plug_cn500", "panel_outlet_hs_l", "panel_outlet_hs_n", "tie_w_a2_lugs")),
     "C17": ("PE (earth) bonds: inlet, outlet and charger to the lid splice ring, one chassis lead to the front stud, shell jumpers", "#3AA655", ("lid_pe_ring", "lid_pe_barrel", "tie_w_a3_pe_ch", "pe_ring_F1", "pe_ring_F2", "pe_ring_RA2", "pe_ring_RB", "pe_ring_BF", "pe_ring_BR", "pe_ring_AR", "w_pe_brl_F1", "w_pe_brl_F2", "w_pe_brl_RA2", "w_pe_brl_RB", "w_pe_brl_BF", "w_pe_brl_BR", "w_pe_brl_AR")),
-    "H7": ("Wi-Fi antenna coax: ESP32 U.FL to the rear-plate RP-SMA bulkhead (bought pigtail, not a cable sheet)", "#00B8D4", ()),
+    "H7": ("Wi-Fi antenna coax: ESP32 U.FL to the RP-SMA jack in the lid (bought pigtail, not a cable sheet)", "#00B8D4", ()),
 }
 J = "BMS {j} ({h} header; cable plug Molex {p})"
 RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to part)
@@ -519,6 +525,8 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_p1a": ("C10", None, "Charger NPB-360-12TB V+ screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Charger relay pin 30 (6.3 mm piggyback FASTON)", "plug_relay_30"),
     "w_p1b": ("C11", None, "Charger relay pin 87 (6.3 mm FASTON)", "plug_relay_87", "Blue Sea 2151 charger stud, M8 ring Panduit PN10-56R-D", "lug_pos_chg"),
     "w_p2": ("C12", None, "Charger NPB-360-12TB V- screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Shunt node B, Panduit PN10-56R-D straight M8 ring, pointing to the front corner", "lug_neg_chg"),
+    "w_p3b": ("C13", None, "Inverter NTS-400P DC +, upper socket (Anderson PP45 1327 red)", "plug_pp45_pos", "Blue Sea 2151 inverter stud, second M8 ring Panduit PN10-56R-D", "lug_pos_inv_b"),
+    "w_p4b": ("C14", None, "Inverter NTS-400P DC -, upper socket (Anderson PP45 1327G6 black)", "plug_pp45_neg", "M4 screw in the - rail, load side of the shunt, ring Panduit PN10-8R-L", "lug_neg_inv_b"),
     "w_p3": ("C13", None, "Inverter NTS-400P DC + (Anderson PP45 1327 red)", "plug_pp45_pos", "Blue Sea 2151 inverter stud, M8 ring Panduit PN10-56R-D", "lug_pos_inv"),
     "w_p4": ("C14", None, "Inverter NTS-400P DC - (Anderson PP45 1327G6 black)", "plug_pp45_neg", "Shunt node B, Panduit PN10-56R-D straight M8 ring (stacked on C12's), lead up through the deck-2 notch", "lug_neg_inv"),
     "w_a1_ac_in": ("C15", None, "Lid IEC C14 inlet Schurter 6100-3 (3-144-633), L and N soldered and booted (150 mm service loop)", "panel_inlet_iec_c14", "Right-angle C13 L-com ACPWRC-C13LR plugged into the charger's AC inlet", "plug_c13"),
@@ -530,7 +538,7 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_pe_bf": ("C17", ["BF ring"], "Body B front wall S-M3-0 nut, M3 ring", "pe_ring_BF", "Front-plate FH-M4-12 PE stud, second ring (Panduit P18-8R-C, uninsulated)", "pe_ring_F2"),
     "w_pe_la": ("C17", ["AR ring"], "Body A rear wall S-M3-0 nut, M3 ring", "pe_ring_AR", "Rear plate -y S-M3-0 nut, second M3 ring", "pe_ring_RA2"),
     "w_pe_lb": ("C17", ["BR ring"], "Body B rear wall S-M3-0 nut, M3 ring", "pe_ring_BR", "Rear plate +y S-M3-0 nut, M3 ring", "pe_ring_RB"),
-    "w_h7_coax": ("H7", None, "ESP32-S3-WROOM-1U U.FL on the BMS board", "bms_esp32", "Rear-plate RP-SMA bulkhead jack (to the Abracon PRO-EX-348 antenna)", "ant_bulkhead"),
+    "w_h7_coax": ("H7", None, "ESP32-S3-WROOM-1U U.FL on the BMS board", "bms_esp32", "RP-SMA bulkhead jack in the lid (to the Abracon PRO-EX-348 antenna)", "ant_bulkhead"),
 }
 # per run: short title (<= 32), and per end a short label (<= 28) and a stable id shared by every run ending at the same physical point
 # (same terminal; a second ring stacked on the same stud is its own point). node: (name, (from short, from id), (to short, to id))
@@ -551,6 +559,8 @@ RUN_META = {
     "w_p1a": ("Charger + to relay", ("Charger V+", "charger_vpos"), ("Relay pin 30", "relay_30")),
     "w_p1b": ("Charger + to fuse", ("Relay pin 87", "relay_87"), ("2151 charger stud", "chg_stud_ring")),
     "w_p2": ("Charger -", ("Charger V-", "charger_vneg"), ("Shunt node B, ring 1", "node_b_ring1")),
+    "w_p3b": ("Inverter + (2nd wire)", ("Inverter DC +, upper", "inv_dc_pos2"), ("2151 inverter stud", "inv_stud_ring2")),
+    "w_p4b": ("Inverter - (2nd wire)", ("Inverter DC -, upper", "inv_dc_neg2"), ("- rail, M4 screw", "neg_rail_ring")),
     "w_p3": ("Inverter +", ("Inverter DC +", "inv_dc_pos"), ("2151 inverter stud", "inv_stud_ring")),
     "w_p4": ("Inverter -", ("Inverter DC -", "inv_dc_neg"), ("Shunt node B, ring 2", "node_b_ring2")),
     "w_a1_ac_in": ("Mains in (L, N)", ("Lid inlet L / N", "inlet_ln"), ("Charger C13 plug", "c13_plug")),
@@ -562,11 +572,11 @@ RUN_META = {
     "w_pe_bf": ("Jumper: front plate to body B", ("Body B front wall", "body_b_front"), ("Front stud, ring 2", "front_stud_ring2")),
     "w_pe_la": ("Jumper: rear plate to body A", ("Body A rear wall", "body_a_rear"), ("Rear plate -y nut, ring 2", "rear_a_ring2")),
     "w_pe_lb": ("Jumper: body B to rear plate", ("Body B rear wall", "body_b_rear"), ("Rear plate +y nut", "rear_b_ring")),
-    "w_h7_coax": ("Antenna coax", ("ESP32 U.FL", "esp32_ufl"), ("Rear RP-SMA bulkhead", "antenna_jack")),
+    "w_h7_coax": ("Antenna coax", ("ESP32 U.FL", "esp32_ufl"), ("Lid RP-SMA jack", "antenna_jack")),
 }
 
 # real OD [mm] where the tube is one conductor (cable sheet wire type, mid of its OD range); bundles keep the modelled bundle radius
-SINGLE_WT = {"w_p1a": "P10", "w_p1b": "P10", "w_p2": "F10", "w_p3": "F10", "w_p4": "F10", "w_h2_bplus_a": "A18", "w_h2_load_a": "A18", "w_h2_gnd": "A18",
+SINGLE_WT = {"w_p1a": "P10", "w_p1b": "P10", "w_p2": "F10", "w_p3": "F10", "w_p4": "F10", "w_p3b": "F10", "w_p4b": "F10", "w_h2_bplus_a": "A18", "w_h2_load_a": "A18", "w_h2_gnd": "A18",
              "w_h2b_chassis": "A22", "w_h3_relay_86": "S20", "w_h3_relay_85": "S20", "w_h5_acsense_a": "P18", "w_a3_pe_in": "A18", "w_a3_pe_out": "A18",
              "w_a3_pe_ch": "A18", "w_a1_pe": "A18", "w_pe_bf": "A18", "w_pe_la": "A18", "w_pe_lb": "A18"}
 COAX_OD = 1.13          # TE Linx CSI-RGFB-300-UFFR, 1.13 mm coax (docs/harnesses.md H7)

@@ -126,6 +126,8 @@ def axis_hits(c, d, r, L=14.0, names=None, self_=None):
 # a look; active = None or a function(features) -> list of failure strings.
 def at_yz(yz, tol=0.1):
     return lambda c, a: any(abs(c[1] - y) < tol and abs(c[2] - z) < tol for y, z in yz)
+def at_xy(xy, tol=0.1):
+    return lambda c, a: any(abs(c[0] - x) < tol and abs(c[1] - y) < tol for x, y in xy)
 def ztop(z0):
     return lambda c, a: c[2] > z0
 
@@ -157,7 +159,7 @@ def act_slot(F):
     return bad
 def act_antenna(F):
     """antenna whip and bulkhead in the model, bulkhead axis on the hole, coax from the BMS U.FL ends at the bulkhead tail, and the jack is
-    insulated from the plate (pack- must not reach the chassis)."""
+    insulated from the lid (pack- must not reach the chassis)."""
     bad = []
     for n in ("ant_whip", "ant_bulkhead", "ant_insul_in", "ant_insul_out", "ant_nut"):
         if n not in NAMES: bad.append(f"{n} missing")
@@ -172,15 +174,15 @@ def act_antenna(F):
         bad += isolation()
     return bad
 def isolation(plant=False):
-    """jack body and nut to plate_rear >= 0.4 mm (nylon in between). plant=True: the jack hex moved onto the plate face (no washer)."""
+    """jack body and nut to the lid >= 0.4 mm (nylon in between). plant=True: the jack hex moved onto the lid (no washer)."""
     import pyvista as pv
     out = []
-    pr = mesh("plate_rear")
+    pr = mesh("lid")
     for n in ("ant_bulkhead", "ant_nut"):
         m = mesh(n); pts = np.asarray(m.points)
-        if plant and n == "ant_bulkhead": pts = pts - np.array([1.63 - 0.81, 0, 0])
+        if plant and n == "ant_bulkhead": pts = pts + np.array([0, 0, 1.63 - 0.81])
         dd = np.abs(pv.PolyData(pts).compute_implicit_distance(pr)["implicit_distance"]).min()
-        if dd < 0.4: out.append(f"{n} {dd:.2f} mm from plate_rear: pack- (coax shield) would bond to the chassis")
+        if dd < 0.4: out.append(f"{n} {dd:.2f} mm from the lid: pack- (coax shield) would bond to the chassis")
     return out
 def act_fan(F):
     bad = [] if "fan_8015" in NAMES else ["fan_8015 missing"]
@@ -205,7 +207,6 @@ def REGISTER():
      ("plate_rear", "h", (5.99, 6.01), at_yz(t.FAN_SCREW_YZ), "fan screw S9 from outside into the fan frame", ("screws_fan",), None, "main-battery", "D41a"),
      ("plate_rear", "h", (5.49, 5.51), at_yz(t.SCREW_YZ), "shell screw ISO 7380 M4 into the body-tab tap", ("screws_rear",), None, "main-battery", "D40 shell"),
      ("plate_rear", "h", (4.27, 4.34), at_yz([t.BOND_PLATE["RA"], t.BOND_PLATE["RB"]]), "PE bond clinch nut PEM S-M3-0 (H2b ring, rear jumpers)", ("pem_bond_clinch",), None, "main-battery", "hard rule 15 / D58"),
-     ("plate_rear", "h", (8.29, 8.31), at_yz([t.ANT_YZ]), "Wi-Fi antenna RP-SMA bulkhead (Linx CSI-RGFB-300-UFFR) in 2 nylon shoulder washers", ("ant_bulkhead",), act_antenna, "main-battery (+ pcb: U.FL on the BMS)", "MB-34: external antenna"),
      ("plate_rear", "c", (t.SLOT_L, t.SLOT_H), None, "carry handle hand hole", "clear: hand", None, "main-battery", "v14 handle"),
      # ---- diffuser
      ("diffuser_f", "h", (3.39, 3.41), None, "LED panel screw S6 through diffuser + spacer + board", ("screws_panelmount",), None, "main-battery", "spec §5"),
@@ -216,6 +217,7 @@ def REGISTER():
      *[(n, "h", (4.27, 4.34), None, "PEM S-M3-0 clinch nuts: 3 lid screws + 1 PE bond", ("pem_body_lid", "pem_bond_clinch"), None, "main-battery", "D58 / lid") for n in ("body_half_A", "body_half_B")],
      *[(n, "d", (11.5, 4.5), None, "rear M4 hold-down, open fork (the stud moves out as the cells swell)", ("screws_hold",), None, "main-battery", "D36 swelling") for n in ("body_half_A", "body_half_B")],
       # ---- lid
+     ("lid", "h", (8.29, 8.31), at_xy([t.ANT_XY]), "Wi-Fi antenna RP-SMA bulkhead (Linx CSI-RGFB-300-UFFR) in 2 nylon shoulder washers", ("ant_bulkhead",), act_antenna, "main-battery (+ pcb: U.FL on the BMS)", "MB-53: antenna on top"),
      ("lid", "h", (4.49, 4.51), None, "lid skirt M3 screws into the body clinch nuts", ("screws_lid",), None, "main-battery", "lid"),
      ("lid", "h", (3.99, 4.01), None, "IEC C14 inlet flange M3 screws", ("screws_panel",), None, "main-battery", "lid / A1"),
      ("lid", "h", (4.03, 4.05), None, "PE splice flush stud PEM FH-M4-12 (MB-47)", ("pem_lid_panel",), None, "main-battery", "hard rule 15"),
@@ -231,13 +233,15 @@ def REGISTER():
      ("deck1", "h", (3.39, 3.41), None, "charger bracket M3 screws", ("screws_chg",), None, "main-battery", "charger mount"),
      ("deck1", "c", (30.6, 26.0), None, "pack - riser passage", ("bus_pack_neg",), None, "main-battery", "D28 busbars"),
      ("deck1", "c", (36.5, 30.5), None, "pack + riser passage", ("bus_pack_pos",), None, "main-battery", "D28 busbars"),
-     ("deck2", "h", (3.79, 3.81), None, "cable-tie anchors for the P1b / P3 trunk", ("w_p1b", "w_p3"), None, "main-battery", "harnesses.md"),
+     ("deck2", "h", (3.79, 3.81), None, "cable-tie holes for the inverter + / charger + trunk (the tie loops through both holes)", ("tie_shelf",), None, "main-battery", "harnesses.md"),
      ("deck2", "h", (4.39, 4.41), None, "deck-2 M4 screws on its 4 posts (the (-132, -6) one also clamps the charger-relay ear, MB-48)", ("screws_d2_top", "screws_relay"), None, "main-battery", "decks"),
      ("g10_bay", "h", (11.39, 11.41), None, "deck-2 post passage through the bay plate (post at (-37, -28), MB-48)", ("posts_d2",), None, "main-battery", "bay17"),
-     ("deck2", "h", (3.39, 3.41), None, "inverter M3 screws + BMS post screws", ("screws_inv", "screws_bms_bot"), None, "main-battery", "decks"),
+     ("deck2", "h", (2.49, 2.51), None, "M3 taps for the inverter screws, from above through the 3.0 mm spacers", ("screws_inv",), None, "main-battery", "decks"),
+     ("deck2", "h", (3.39, 3.41), None, "BMS post screws from below", ("screws_bms_bot",), None, "main-battery", "decks"),
      ("g10_bay", "h", (4.39, 4.41), None, "bay plate M4 screws on the bay standoffs", ("screws_bay_top",), None, "main-battery", "bay17"),
      ("g10_bay", "h", (10.49, 10.51), None, "SB175 contact stud knurl clearance", ("hw_sb_stud",), None, "main-battery", "bay17"),
      ("g10_bay", "c", (15.6, 13.5), None, "node-B M8 bolt hex pocket", ("bolt_nodeB",), None, "main-battery", "bay17"),
+     ("g10_bay", "h", (4.99, 5.01), None, "room for the tip of the second inverter - screw (M4 x 6 into the copper above)", ("screw_nodeC",), None, "main-battery", "harnesses.md C14"),
      ("g10_bay", "c", (19.1, 16.5), None, "2151 M10 bolt hex pocket", ("bolt_2151",), None, "main-battery", "bay17"),
      ("g10_bay", "c", (37.9, 37.9), None, "GV14 contactor body through the bay plate, with its 2 stud-nut reliefs (Ø19 arcs in this loop)", ("contactor_",), None, "main-battery", "contactor-mounting.md"),
      ("g10_bay", "c", (12.1, 10.5), None, "M6 foot bolt hex pocket", ("bolt_foot",), None, "main-battery", "bay17"),
@@ -258,6 +262,7 @@ def REGISTER():
      ("bus_mod_in", "h", (8.59, 8.61), None, "GV14 contactor stud", ("hw_ct_stud",), None, "main-battery", "contactor-mounting.md"),
      ("bus_mod_in", "h", (6.59, 6.61), None, "M6 foot bolt to the Z-strap", ("bolt_foot",), None, "main-battery", "D28"),
      ("bus_mod_neg", "h", (8.59, 8.61), None, "node-B M8 bolt", ("bolt_nodeB",), None, "main-battery", "tesla-shunt.md"),
+     ("bus_mod_neg", "h", (3.29, 3.31), None, "M4 tap: second inverter - ring (Panduit PN10-8R-L), load side of the shunt", ("screw_nodeC",), None, "main-battery", "harnesses.md C14"),
      ("bus_mod_neg", "c", (9.5, 8.2), None, "SB175 contact stud (D hole)", ("hw_sb_stud",), None, "main-battery", "bay17"),
      ("bus_mod_pos", "h", (8.59, 8.61), None, "GV14 contactor stud", ("hw_ct_stud",), None, "main-battery", "contactor-mounting.md"),
      ("bus_mod_pos", "h", (10.49, 10.51), None, "2151 M10 bolt", ("bolt_2151",), None, "main-battery", "D35"),
@@ -383,8 +388,8 @@ if __name__ == "__main__":
     r2 = any("ORPHAN hole" in s or "no LED behind" in s or "pixel holes vs" in s for s in f2)
     print(f"  positive control: hole at node (32, 1) over the J1 header -> {'rejected (expected)' if r2 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r2
     print("  every plate hole vs an LED on pcb's LED REV C led.kicad_pcb (617 LEDs, anchored on H1-H4): checked in act_pixels")
-    # 3. antenna bulkhead clamped straight onto the plate (no inner nylon flange)
+    # 3. antenna bulkhead clamped straight onto the lid (no inner nylon flange)
     r3 = bool(isolation(plant=True))
-    print(f"  positive control: un-insulated antenna bulkhead (hex on the plate) -> {'rejected (expected)' if r3 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r3
+    print(f"  positive control: un-insulated antenna bulkhead (hex on the lid) -> {'rejected (expected)' if r3 else 'accepted: CHECK BROKEN, FAIL'}"); pc_bad += not r3
     n_f = len(fails) + pc_bad
     print("feature register:", "PASS" if not n_f else f"FAIL ({len(fails)} features, {pc_bad} broken controls)")

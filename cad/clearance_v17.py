@@ -20,7 +20,7 @@ POS = ("bus_pack_pos", "bus_mod_in", "bus_mod_pos", "strap_main", "bs5191_strap"
        "bolt_2151", "nut_2151", "nut_strap_top", "bolt_foot", "nut_foot", "hw_foot_disc", "hw_ct_stud", "hw_ct_disc", "nut_ct", "sb175_contact_pos", "hw_sb_stud_pos",
        "hw_sb_nut_pos", "relay_tab_30", "relay_tab_87", "lug_pos", "ring_pos")
 NEG = ("bus_pack_neg", "shunt_bar", "shunt_pcb", "bus_mod_neg", "sb175_contact_neg", "hw_sb_stud_neg", "hw_sb_nut_neg", "bolt_nodeA", "nut_nodeA",
-       "bolt_nodeB", "nut_nodeB", "lug_neg", "ring_neg")
+       "bolt_nodeB", "nut_nodeB", "washer_nodeC", "screw_nodeC", "lug_neg", "ring_neg")
 COIL = ("relay_tab_85", "relay_tab_86")                       # battery-referenced coil terminals: chassis rule applies
 MID = ("bus_A", "bus_B", "bus_C")
 CHASSIS = ("body_half", "lid", "plate_front", "plate_rear", "screws_front", "screws_rear", "screws_pe", "pe_", "screws_imd", "imd_", "ring_chassis", "screws_lid", "pem_", "module_endplates",
@@ -32,8 +32,8 @@ SHELL = ("side_pads", "body_half", "lid", "plate_", "screws_front", "screws_rear
 FRONT_ZONE = ("ledboard", "diffuser", "panel_standoffs", "panel_spacers", "screws_panelmount", "plug_led")
 FRONT_WIRES = ("w_h4_led", "w_a3_pe", "w_a1_pe", "tie_w_a3", "tie_w_a2")                     # end on front-zone parts / the front-plate PE screw
 SIDE_WALL = ()   # was the MB-45 B wall-mounted relay hardware; the relay lies on deck 2 since 19 Dec (MB-48)      # MB-45 B: relay ear on a nylon spacer on the +y wall: only the spacer, screw and nut sit past y 79 (wall hardware, like the PE nuts)
-REAR_WALL = ("flex_strip", "flex_ccs", "fan_8015", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b", "ant_")                                              # rear-wall hardware behind x -156
-LID_TOP = ("panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
+REAR_WALL = ("flex_strip", "flex_ccs", "fan_8015", "screws_fan", "ring_chassis", "w_ring_chassis", "w_h2b")                                              # rear-wall hardware behind x -156
+LID_TOP = ("ant_", "panel_", "screws_panel", "sb175_housing", "pem_lid_panel")                # through / above the lid
 MODULE = ("cell_", "g10_spacers", "module_endplates", "rods", "rodnuts", "tnuts", "g10_floor", "mylar_", "rail_neg", "rail_pos", "so_deck1", "so_rail_studs")
 MAINS = ("w_a1_ac", "w_a2", "plug_c13", "plug_cn500", "panel_inlet", "panel_outlet")      # live conductors only: the PE leads (w_a3_*, w_a1_pe) are at chassis potential, not mains-live (2026-12-03)      # lid review B1: the connector bodies carry live FASTONs
 LV = ("w_h", "w_ring", "w_shunt", "plug_j", "plug_shunt", "plug_cn100", "plug_cn301", "plug_led", "plug_relay", "fuseholder", "ntc", "bms_", "ledboard", "ant_bulkhead", "ant_nut", "panel_pushbutton", "relay_", "contactor_")      # + LED board, antenna, button, relay, GV14 (lid review 3)
