@@ -149,7 +149,7 @@ The heat-shrink in the orders is too narrow for this strap: 3/8 inch goes round 
 11. Top nut: **7.5 N·m**. Hold the ring with a taped finger so that it doesn't turn along. Never above 8.47 N·m, Blue Sea's limit. <!-- src: docs/torque.md Blue Sea studs 7.5, max 8.47 -->
 12. Foot nut: **8 N·m**. ⚠️ Our own calculation, no maker value. <!-- src: docs/torque.md strap foot -->
 13. Paint a stripe over each nut and onto the copper.
-14. Kapton over both nuts, and over any bare copper you can still see on the strap.
+14. Kapton over both nuts, and over any bare copper you can still see on the strap. **The B+ ring's barrel is bare metal:** wrap it all round, two layers, from the nut to 5 mm onto the red insulation, at least 21 mm from the middle of the stud. <!-- src: harness 1786: ring TE 34114 without a sleeve, stiff part 15.8 mm from the hole centre, calculated -->
 
 From here the strap is live, all the way to the contactor.
 
@@ -371,7 +371,7 @@ Compare with 9.13 and 9.23: `____`. A joint that got worse since then is moving.
 
 1. Contactor open, board off, J8 out: look at all three.
 2. Kapton off the strap's two nuts. Foot nut off first, then the top nut. One at a time, taped socket.
-3. Lift the B+ ring off. Wrap it in Kapton at once and tuck it away from metal.
+3. Lift the B+ ring off. Wrap it in Kapton at once, the bare barrel too, and tuck it away from metal.
 4. Lift the strap out, foot end first. Leave the fuse on its stud. Its top is live.
 5. Kapton over the fuse and the stud. Two layers.
 6. J1: lift the lever, then pull the flex straight out. Kapton over its fingers. Lay it beside the board.

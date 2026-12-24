@@ -402,3 +402,18 @@ Highest continuous current without airflow, end of a full discharge:
 - **Every number rests on assumed joint resistances** (nothing measured), the contactor's 0.30 mΩ and the box air: 42 K over the room at 175 A. A hand check of the box air (about 25 W from the main path, 0.4 m² of wall, 7 W/m²K) gives 9 K average and maybe 20 K in the upper half, so 42 K is probably on the safe side. With 30 K: 172 and 153 A.
 - **CN100, from MEAN WELL's papers:** the manual says "Fan stops at power saving mode" (5.1.2), which is any load under 10 W with SW4 on. The data sheet gives 12 V, 0.4 A and a speed signal on pin 3, nothing about when it runs. Nothing is stated for remote off, or a light load above 10 W. Our two-wire fan ignores pin 3. Bench check 8.3 step 13.
 - **Inverter outside the pack:** nothing drives the fan at all, so the same limit applies there.
+
+### The other rings (24 Dec 2026, asked by harness)
+
+**Only C02's red ring and wire need a higher rating. The rest stay under 105 °C.** Script: `rings.py`; fuse resistances from Littelfuse's CF8 (50 A: 2.0 mΩ hot), the 30 A one assumed at 3 mΩ ⚠️. Nothing measured.
+
+| Case, room 40 °C, expected / bad joints | 50 A stud: C13, C02 orange | 30 A stud: C11 | Node A: C02 black | Node B: C12, C14 |
+|---|---|---|---|---|
+| 175 A with 41 A of it in the inverter, fan on | 82 / 89 | 70 / 69 | 68 / 70 | 70 / 72 |
+| Same, after 300 A for 30 s | 84 / 90 | 73 / 71 | 72 / 74 | 76 / 78 |
+| 140 A, inverter idle, no airflow | 74 / 73 | 75 / 74 | 70 / 72 | 74 / 75 |
+| 175 A, inverter idle, no airflow (only if MB-60 allows it) | 93 / 90 | 94 / 92 | 85 / 87 | 91 / 93 |
+| Charging at 20 A, no airflow | 55 / 55 | 62 / 65 | 51 / 51 | 51 / 51 |
+
+- Ring rating 105 °C (Panduit nylon). Smallest margin 11 K, and only at 175 A without airflow.
+- C11's push-on end at the charger relay isn't in this model; it is watched by hand in the first charge (build plan 13.8).
