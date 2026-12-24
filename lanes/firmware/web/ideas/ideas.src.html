@@ -23,7 +23,7 @@ li{margin-bottom:8px;max-width:64ch}ul{padding-left:1.1em;margin:0}
 <p class="note">These are working sketches with made-up data. The pack drawing is the real CAD, opened up so you can see inside.</p>
 
 <section><h2>1. The pack is the page</h2>
-<p>Each value sits where it is measured. Voltages are written on the cells, temperatures at their five sensors, current at the shunt. The red line is the current path: it gets thicker with more current and the dots move the way the current flows. The front panel shows what the real LEDs show.</p>
+<p>Each value sits where it is measured. Voltages are written on the cells, temperatures at the five sensors on the busbars, current at the shunt. The red line is the current path: it gets thicker with more current and the dots move the way the current flows. The front panel shows what the real LEDs show.</p>
 <div class="pick" id="st"></div><div class="say" id="say"></div><svg id="pack"></svg></section>
 
 <section><h2>2. One sheet of time</h2>
@@ -51,7 +51,7 @@ li{margin-bottom:8px;max-width:64ch}ul{padding-left:1.1em;margin:0}
 <li>The page updates once a second. The history behind it is coarser: one point every 10 seconds for the last 10 minutes, one a minute for the last 24 hours.</li>
 <li>It only keeps the lowest and highest cell and the hottest sensor. Idea 2 needs all four groups and all five sensors kept.</li>
 <li>Idea 6 needs daily history saved to flash, so it survives a power-off.</li>
-<li>The pack can't tell whether something is plugged into the outlet. It knows if the inverter is on and how much current leaves the pack, so that is what the drawing shows.</li></ul></section>
+<li>The pack can't tell whether something is plugged into the outlet. It knows whether it told the inverter to run. Its one current sensor reads the whole pack, so the inverter, charger and output can't be shown separately.</li></ul></section>
 </main>
 <script>{
 "use strict";
@@ -70,7 +70,7 @@ D.push({m,i,c,soc,o:o*4,v:c.reduce((a,b)=>a+b),T:[.2,.7,-.1,.5,0].map((d,g)=>t+d
 const hm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(Math.round(m)%60).padStart(2,"0");
 const pick=(id,o,cur,cb)=>{$(id).innerHTML=o.map(([k,l])=>`<button type="button" id="${id}-${k}" aria-pressed="${k===cur}">${l}</button>`).join("");for(const [k] of o)$(id+"-"+k).onclick=()=>{for(const b of $(id).children)b.setAttribute("aria-pressed",b.id===id+"-"+k);cb(k)}};
 /* 1 the pack */
-const ST={out:{i:22.4,soc:62,s:"62% full. 296 W out, about 5 h 50 min left.",ct:"closed",ch:"off",inv:"on"},chg:{i:-19.6,soc:71,s:"71% full. Charging at 262 W, about 3 h 5 min to go.",ct:"closed",ch:"on",inv:"on"},off:{i:0,soc:62,s:"62% full. Switched off.",ct:"open",ch:"off",inv:"off"},hot:{i:22.4,soc:62,s:"Cell 6 is at 56 \u00b0C. The pack stops at 60.",ct:"closed",ch:"off",inv:"on",hot:1}};
+const ST={out:{i:22.4,soc:62,s:"62% full. 296 W out, about 5 h 50 min left.",ct:"closed",ch:"off",inv:"on"},chg:{i:-19.6,soc:71,s:"71% full. Charging at 262 W, about 3 h 5 min to go.",ct:"closed",ch:"on",inv:"on"},off:{i:0,soc:62,s:"62% full. Switched off.",ct:"open",ch:"off",inv:"off"},hot:{i:22.4,soc:62,s:"56 \u00b0C above cell 6. The pack stops at 60.",ct:"closed",ch:"off",inv:"on",hot:1}};
 let st="out";
 function pack(){const e=$("pack"),w=W(e),s=Math.min(1.55,(w-8)/470),X=x=>(w-470*s)/2+(x+168)*s,Y=y=>(y+592)*s+4,h=674*s+10,q=ST[st],P=PACK.pts,I=Math.abs(q.i),R=[];size(e,h);$("say").textContent=q.s;$("say").style.color=q.hot?"var(--red)":"";
 const g=(l,ok=()=>1)=>`<g transform="translate(${X(0).toFixed(1)} ${Y(0).toFixed(1)}) scale(${s.toFixed(3)})">${PACK.parts.filter(o=>o.l===l&&ok(o)).map(o=>`<path d="${o.f}" fill="#fff" stroke="#161616" stroke-width="${(1/s).toFixed(2)}" stroke-linejoin="round"/><path d="${o.e}" fill="none" stroke="#b5b5b5" stroke-width="${(.8/s).toFixed(2)}"/>`).join("")}</g>`;
@@ -81,7 +81,7 @@ R.push(g("bay",o=>over.test(o.n)),g("top"),g("front"));
 const cv=[3.306,3.304,3.309,3.305];cv.forEach((v,k)=>{const a=-163+4+k*61.5,x=X(a+30),y=Y(-72+k*26);R.push(tx(x,y,v.toFixed(3),MID+' style="font-size:'+(s>1?16:13)+'px"',"h"))});R.push(tx(X(-163),Y(78),"volts, each pair of cells","","m"));
 const tt=[24.1,24.6,23.9,q.hot?56.2:24.3,24.0],off=[[-6,-6,END],[-2,-9,MID],[-8,13,END],[9,2,""],[9,10,""]];P.ntc.forEach(([x,y],k)=>{const hot=q.hot&&k===3;R.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="${hot?5:2.6}" fill="${hot?"var(--red)":"var(--ink)"}"/>`,tx(X(x)+off[k][0],Y(y)+off[k][1],tt[k].toFixed(1)+"\u00b0",off[k][2],"h"+(hot?" r":"")))});
 const lab=(p,dx,dy,a,l1,l2)=>{const x=X(p[0]),y=Y(p[1]);R.push(tx(x+dx,y+dy,l1,a,"h"),tx(x+dx,y+dy+16,l2,a,"h m"))};
-lab([-163,-344],0,-14,"",I?f(I,1)+" A":"0 A","shunt");lab([133,-300],8,0,"",q.ct,"contactor");lab([-55,-400],0,-13,MID,q.ct==="closed"?"13.22 V":"0 V","output");lab([128,-500],10,0,"",q.inv,"inverter");lab([-104,-470],-6,14,END,q.ch,"charger");lab([-20,-580],0,0,END,"31.2\u00b0","board");
+lab([-163,-344],0,-14,"",I?f(I,1)+" A":"0 A","shunt");lab([133,-300],8,0,"",q.ct,"contactor");lab([-55,-400],0,-13,MID,q.ct==="closed"?"13.22 V":"0 V","output");lab([128,-500],10,0,"",q.inv,"inverter, commanded");lab([-104,-470],-6,14,END,q.ch,"charger");lab([-20,-580],0,0,END,"31.2\u00b0","board");
 const lit=q.ct==="open"?0:q.soc/100*34;for(const [x,y,k] of PACK.led)R.push(`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${(k<lit?1.9:.8)*Math.max(.8,s)}" fill="${k<lit?"#161616":"#bbb"}"/>`);
 R.push(tx(X(204),Y(100),q.ct==="open"?"asleep":q.soc+"%",MID,"h"),tx(X(204),Y(100)+16,"front LEDs",MID,"h m"));e.innerHTML=R.join("")}
 /* 2 time */
