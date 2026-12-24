@@ -15,6 +15,7 @@ ALLOW = [
     ("bs2151_", "bs2151_", "purchased block: its own internal parts"),
     ("bs5191_", "bs5191_", "purchased block: its own internal parts"),
     ("w_h3_coil", "contactor", "flying leads leave the contactor's notch"),
+    ("w_h7_coax", "ant_bulkhead", "one bought pigtail: the coax ends in its own crimp ferrule"),
     ("w_h5_acsense", "w_p1a", "piggyback shares pin 30 with the charger + lead"),
     ("w_p2", "w_h1_shunt", "22 Dec: insulated leads touching (1.7 mm; 12 V pack, both insulated): the 8-wire H1 just leaves its fixed solder pads where C12 passes; they lie against each other, no clamp"),
     ("w_a1_ac_in", "panel_inlet", "A1 leads end in their solder joints behind the inlet"),
@@ -55,14 +56,17 @@ def wire_hits(parts, bbs):
         if d < -0.15: res.append((a, b, round(float(-d), 2)))
     others = [n for n in parts if n not in L and bbs[n].max.Z > 225]
     M = wire_meshes(parts, others)
-    for n, (q, r) in L.items():
+    from par17 import pmap                                  # wires are independent (24 Dec); the signed-distance functions are per part and stay in memory
+    def one(nqr):
+        n, (q, r) = nqr; res = []
         for m in others:
             q_ = q[max(1, int((r + 0.5) / 0.75) + 1): -max(1, int((r + 0.5) / 0.75) + 1)]       # flat ends: skip the last r of the centre line
             b = bbs[m]; k = ((q_ > np.array([b.min.X, b.min.Y, b.min.Z]) - r) & (q_ < np.array([b.max.X, b.max.Y, b.max.Z]) + r)).all(1)
             if k.any():
                 d = min(M[m].EvaluateFunction(*x) for x in q_[k]) - r
                 if d < -0.15: res.append((n, m, round(-d, 2)))
-    return res
+        return res
+    return res + [x for h_ in pmap(one, list(L.items())) for x in h_]
 
 _SOL = {}
 def _pair_volume(ab):

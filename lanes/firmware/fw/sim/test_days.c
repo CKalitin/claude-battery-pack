@@ -70,7 +70,7 @@ int main(void) {
     fresh(); run(0, 100, 0); run(50, 60, 90000); run(100, 101, 0); pc_days_seal(&d); rdall(200, 14); ck("time running back is ignored", nr == 1 && R[0].out == 0 && R[0].cov_s == 100);
 
     /* the log: wrap, wear, reboot */
-    fresh(); run(0, 600 * 100 + 1, 1000); ck("100 records wait while nothing may be written", q.n == 100 && writes == 0); flush(); ck("then two writes, no erase of blank sectors", q.n == 0 && writes == 2 && erases[0] == 0 && erases[1] == 0);
+    fresh(); run(0, 600 * 100 + 1, 1000); ck("100 records wait while nothing may be written", q.n == 100 && writes == 0); flush(); ck("then 20 writes of 5, no erase of blank sectors", q.n == 0 && writes == 20 && erases[0] == 0 && erases[1] == 0);
     uint32_t t = 600 * 100 + 1; for (int k = 0; k < 144 * 40; k++) { run(t, t + 600, 1000); t += 600; flush(); }
     rdall(t, 99); { int mx = 0, mn = 99; for (int k = 0; k < NS; k++) { if (erases[k] > mx) mx = erases[k]; if (erases[k] < mn) mn = erases[k]; } ck("40 days: the ring holds more than 14 days, in order", nr >= 14 * 144 && nr <= (int)(NS * PC_DAYS_PER_SEC) + 1 && order() && R[nr - 1].up_s >= t - 601); ck("... and wears every sector alike", mx - mn <= 1 && mx <= 3); }
     boot(); ck("reboot: next boot number", d.boot == 2); rdall(10, 99); const int full = nr; ck("... nothing lost that was written", full >= 14 * 144 && order() && R[full - 1].boot == 1);

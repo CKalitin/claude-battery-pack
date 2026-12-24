@@ -19,7 +19,7 @@
 | # | Requirement | Source |
 |---|---|---|
 | P1 | Main fuse as close to the cell as possible: unfused copper is an unprotected fault zone | First principles |
-| P2 | Fuse interrupt rating ≥ prospective short-circuit current (5.0–6.9 kA) | Review C2 |
+| P2 | Fuse interrupt rating ≥ prospective short-circuit current (about 7.0 kA at the SB175, 11.6 kA right behind the fuse; docs/fuses.md R1, 24 Dec) | Review C2 |
 | P3 | Disconnect opens on loss of control power (fail-safe) and on BQ76952 fault independent of firmware | Review M4 |
 | P4 | Disconnect hold power small vs. pack self-discharge | EV200 1.66 W = 40 Wh/day = 1.5 %/day |
 | P5 | A service disconnect: one part removed = output dead. Install it last, remove it first | Assembly safety |
@@ -130,7 +130,7 @@ Note on arcing: at ≤ 14.6 V a 1 mm air gap cannot break down (Paschen minimum 
 |---|---|---|
 | Price at 200–250 A | JLLN-200 $40 (Zoro), JJN-200 $88–145 | fuse ≈ $22 + block ≈ $27–32 |
 | Price at 500 A | JJN-500 $185 (Zoro) to $445 | not available (max 300 A) |
-| Interrupt rating | 20 kA at 160 VDC | 10 kA at 14 VDC (5 kA at 32 V) vs 6.5–6.9 kA prospective: 1.45× margin ⚠️ pack max 14.6 V is just above the 14 V rating point |
+| Interrupt rating | 20 kA at 160 VDC | 10 kA at 14 VDC (5 kA at 32 V) vs about 7.0 kA at the SB175 (1.4×); right behind the fuse about 11.6 kA, above the rating, so that stretch is insulated (docs/fuses.md) ⚠️ pack max 14.6 V is just above the 14 V rating point |
 | Current limiting | Yes: clears in under ½ cycle, low let-through I²t (protects contactor contacts from welding) | Not marketed as current-limiting ⚠️ |
 | Mounting | Bolted blades: needs 2 bars + 2 joints | Stacks on a 3/8" stud; ring ≥ 3/8"; must use the terminal block |
 | Size | JJN-200: 0.88" × 2.44" | ≈ 25 × 25 × 13 mm |
@@ -265,7 +265,7 @@ The rear had 18 mm to the fan, which is too little for a right-angle C13 (~30 mm
 **Still open:**
 - ⚠️ V+/V− order on the charger terminal block.
 - ⚠️ NTS drawing view orientation.
-- ⚠️ ACPWRC-C13LR depth label.
+- ACPWRC-C13LR: 41.9 mm deep behind its flange (L-com drawing rev C, read 24 Dec 2026). It is pushed in before the deck-2 posts and stays in.
 - ⚠️ Inverter − lug is 1 mm from the shunt board.
 
 ## 10. v16.1 updates (2026-11-25)
@@ -273,7 +273,7 @@ The rear had 18 mm to the fan, which is too little for a right-angle C13 (~30 mm
 - **Derating:** forced air (10 CFM fan, 5 cm from the DC end) 100 % to 40 °C → 40 % at 70 °C; natural convection ≈ 60 % to ≈ 55 °C. The pack fan delivers 0.2–0.6× of that condition: see [cooling.md](cooling.md).
 - **Inverter 10 AWG lead: resolved.** 33 CFR 183.425 table 5 / ABYC E-11, 105 °C, single conductor: 60 A at 30 °C, 51 A at 50 °C, vs 40 A = 1.28×. Peaks: 46 A for 3 min, 60 A for 10 s, 80 A for 0.5 s, all inside the 50 A MRBF's curve (Bussmann: >100 h at 100 %, ≤900 s at 135 %, ≤60 s at 200 %).
 - **NPB-450-12:** 25 A max, 420 W max power, efficiency 92 % typ (MEAN WELL NPB-450-SPEC 2026-07-06) — the v14 assumption is confirmed.
-- **Right-angle C13** (L-com ACPWRC-C13LR): $28.09 at L-com, 2026-11-25 (37 in stock); depth still 35.6 or 37.9 mm ⚠️, the 40 mm gap fits either.
+- **Right-angle C13** (L-com ACPWRC-C13LR): $28.09 at L-com, 2026-11-25 (37 in stock); depth 41.9 mm behind the flange (drawing rev C, 24 Dec 2026).
 
 ## 9. Precharge resistor (2026-11-27)
 **Path.** B+ tap (in-bar, after the main fuse) → 18 AWG lead, 2 A ATM fuse at the copper end → BMS board connector → PCB trace → precharge relay contact → resistor → PCB trace → board connector → 18 AWG lead, 2 A ATM fuse → LOAD+ tap (2151 inverter-fuse stud). **The precharge current does cross the PCB.** It is the only pack-sourced current that does: ≤ 1.5 A for ≈ 0.14 s, which a 1 mm trace carries easily. It is a deliberate exception to "no power current on the PCB".

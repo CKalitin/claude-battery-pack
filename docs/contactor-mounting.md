@@ -20,7 +20,7 @@ Flex: **Hard** = safety or physics, do not move. **Firm** = owner rule, move onl
 |---|---|---|---|
 | E1 | 175 A continuous DC out; total bay current ≈ 175 A + charger/inverter branches | Owner baseline 2026-11-24 (power-train.md §7) | Firm |
 | E2 | Contactor continuous rating ≥ 175 A at bay temperature, with margin | E1 | Hard |
-| E3 | Contactor survives the prospective fault (6.5–6.9 kA) for the main fuse's clearing time without welding or exploding | power-train.md C2 | Hard ⚠️ needs the fuse I²t vs contactor short-circuit carry |
+| E3 | Contactor survives the prospective fault (about 7.0 kA at the SB175, up to 11.6 kA at its own terminals; docs/fuses.md, 24 Dec) for the main fuse's clearing time without welding or exploding | power-train.md C2 | Hard ⚠️ needs the fuse I²t vs contactor short-circuit carry |
 | E4 | One disconnect for all loads and the charger: contactor on the load side of the main fuse; converter branches from its load side | power-train.md E2 | Hard |
 | E5 | Single pole is enough (floating SELV pack, ≤ 14.6 V); either leg | power-train.md §7 | Firm |
 | E6 | Coil hold power while ON: ≤ 2 W preferred, ≤ 5 W acceptable. The pack is OFF (contactor open, BQ in SHUTDOWN) when not in use, so hold power is spent only while the pack is working | Wake/latch design (v14-design-notes §9a) | Soft |

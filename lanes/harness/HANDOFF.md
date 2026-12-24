@@ -16,21 +16,18 @@ Mail watches: `WAITING.md`, sponsorship mail included.
 - **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate.
 - C05 is unpriced. No coupon covers cables.
 
-## Cables (rev AG, details in `lanes/pcb/cables/README.md`)
-- **Lengths VOID:** C06, C09, C13, C14, C16 (inverter sockets were drawn in the wrong place). `--quote` is refused until `VOID` in `make_sheets.py` is empty.
-- **C02 LOAD+ also changes:** the 2151 fuses were swapped, stud 26 mm away. Add C02 to `VOID`.
-- **Fine for quoting:** C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
-- **C13, C14 blocked** (routes not proven): two 10 AWG wires per pole, a ring each. C13: two PN10-56R-D on the 2151. C14: one at node B, one PN10-8R-L on its own M4 screw in the negative busbar. Measure the first rings and try the screw before cutting.
-- **Don't cut yet:** C10 to C12. Buy list goes in main-battery's MB-28 cart.
-- **Next rev also:** C17 front-body lead 110 to 120; vendor keeps C09's fan.
-- **Never write distributor stock counts here** (DigiKey API terms, public repo); prices are fine.
-- **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
+## Cables (rev AH, on hold; details in `lanes/pcb/cables/README.md`)
+- **Lengths set** from main-battery's 24 Dec routes (`docs/harnesses.md` 3b). All checks pass. 12 cables sit in `VOID` in `make_sheets.py`, so `--quote` is refused.
+- **C04, C07, C08:** unchanged, not held. **C05:** only AC_SENSE changed (160, strip 19, folded into C10's push-on), not held. Vendors hold rev X (C16: rev Y).
+- **C13, C14:** two wires per pole. Measure the first rings and try the M4 screw before cutting.
+- Buy list goes in main-battery's MB-28 cart. No distributor stock counts here (public repo).
 
-## Waiting for
-- **PCBWay, NextPCB:** replies.
-- C16 keeps its FG wire: CN500-1 beeps to the shell and reads about 6 MΩ to DC. Fix the C16 sheet's "may be deleted" note.
-- **main-battery:** routes for the five void cables with datums, yes or no on C02, after a clean full run with the inverter lift and doubled C13 and C14.
-- Then edit `make_sheets.py`, bump REV, `--budget --quote`, fresh review, final drawings out on his OK.
+## When main-battery confirms its full pack check
+1. Re-check the route table against the sheets, then empty `VOID`. Commit, then in the cables folder run `make_sheets.py --budget --quote`, then `maker_rules.py`.
+2. Fresh independent review. Remove the hold from README and buy list; delete `next-revision.md`.
+3. Final drawings go to vendors only on Chris's OK. Tell them C02 LOAD+ +30, GND +40, C16 +10, C05 AC_SENSE 160 with strip 19, and that C06 and C09 did not change.
+
+**To do:** C05 last-tie distance at the relay; charger output block position count for `chk_positions`.
 
 ## Limits
 - No email without Chris's OK on that text. Never create or pay an order.

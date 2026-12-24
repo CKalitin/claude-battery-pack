@@ -38,7 +38,7 @@ bool pc_days_op(pc_days_t *d, pc_days_op_t *op) {
     if (d->pos >= PC_DAYS_PER_SEC) { d->sec = (d->sec + 1) % d->nsec; d->pos = 0; }
     const uint32_t off = d->sec * PC_DAYS_SECTOR;
     if (!d->pos && !blank(d->log + off, PC_DAYS_SECTOR)) { *op = (pc_days_op_t){.erase = true, .off = off, .len = PC_DAYS_SECTOR}; return true; }
-    uint32_t n = d->q->n; if (n > PC_DAYS_PER_SEC - d->pos) n = PC_DAYS_PER_SEC - d->pos; if (n > PC_DAYS_QUEUE - d->q->head) n = PC_DAYS_QUEUE - d->q->head;
+    uint32_t n = d->q->n < PC_DAYS_BATCH ? d->q->n : PC_DAYS_BATCH; if (n > PC_DAYS_PER_SEC - d->pos) n = PC_DAYS_PER_SEC - d->pos; if (n > PC_DAYS_QUEUE - d->q->head) n = PC_DAYS_QUEUE - d->q->head;
     *op = (pc_days_op_t){.off = off + d->pos * REC, .src = &d->q->r[d->q->head], .len = n * REC}; return true;
 }
 void pc_days_done(pc_days_t *d, const pc_days_op_t *op, bool ok) {

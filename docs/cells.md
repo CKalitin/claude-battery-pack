@@ -61,7 +61,7 @@ These weren't compared at the time. That is a documentation gap, recorded here s
 | 1.98 kg | Mass (15.84 kg of cells) | EVE spec F | ✓ |
 | 130.3 × 36.7 × 200.5 mm | CAD until 24 Dec 2026 | EVE spec F, NKON listing | superseded: thickness |
 | Thickness **36.35 ±0.50 mm** | working model from 24 Dec 2026; the enclosure stays sized for 36.7 | EVE PBRI-LF105-D06-01 rev E | ✓ document, ✓ our 8 cells average 36.43 (below) |
-| ≤ 0.5 mΩ AC IR (0.32 mΩ measured on new cells) | Short-circuit current (5.0–6.9 kA), fuse AIC | EVE spec F, NKON reviews | ✓ |
+| ≤ 0.5 mΩ AC IR (0.32 mΩ measured on new cells) | Short-circuit current (4S2P: about 7.4 kA at the SB175, 11.9 kA behind the main fuse, [fuses.md](fuses.md) §7; 5.0–6.9 kA was the old 8S pack), fuse AIC | EVE spec F, NKON reviews | ✓ |
 | 1C continuous | 210 A continuous (4S2P) | EVE spec F, resellers | ✓ |
 | **3C for 30 s** | **The whole 500 A / 30 s rating** | **EVE PBRI-LF105-D06-01 rev E (2023-05-31), Table 2:** "Maximum Instantaneous Discharging Current 3C 30 s, ≥ 30 % SOC, 25 ℃"; **Table 13** (30 s pulse MAP): 3C at 25–60 ℃ from 30 % SOC, 2.82C at 20 ℃, 2.18C at 0 ℃, 1.5C at 20 % SOC, 0.75C at 10 % SOC. Spec F (LF105-73103) agrees: "Pulse charge/discharge 1C/3C (30 s)". Copies read 2026-11-27 at static.ticimax.cloud (rev E) and microcharge.de (rev F) ✓ | ✓ for 2 × 315 A = 630 A ≥ 500 A at ≥ 30 % SOC and ≥ 20 ℃. **Firmware must derate the burst by the Table 13 MAP:** 500 A needs ≥ 2.38C per cell, so ≥ 30 % SOC and ≥ 10 ℃ (2.43C). Below that, cap at 2 × 105 × C_MAP(T, SOC) |
 | Charge 0–55 °C | Low-temperature charge inhibit (M3) | EVE spec F | ✓ |
@@ -154,12 +154,14 @@ Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, 
 
 ## 7. Incoming inspection (do this before assembly)
 
-1. Photograph every cell. Scan its QR code, log the date code, and check all are from one batch.
-2. Measure OCV and 1 kHz AC IR for each cell. Accept AC IR ≤ 0.5 mΩ and OCV spread ≤ 20 mV ⚠️ (threshold to confirm).
-3. Check the terminal thread with an M4 and an M6 screw by hand. Record the result in §3 and `v14-baseline.md`.
-4. Pair cells by IR: sort them, then pair 1–2, 3–4 and so on. Put the pairs in series positions. Then, among the orders that keep those pairs, pick the one with the smallest flex tap offsets: `lanes/pcb/flex/stack_check.py` (thinnest cells at the two ends of the stack). Do this before the stack is clamped.
-5. Top-balance all 8 cells in parallel to 3.65 V, rest them, then bolt the pairs together.
-6. Run a capacity test on at least 2 cells at 0.5C ⚠️ (rig not designed yet). Also check the burst current on one pair if T4 is still open.
+1. Photograph every cell. Scan its QR code, log the date code, and check that all eight are from one batch.
+2. Meter every cell, in millivolts. Expected: all within 20 mV of each other (all eight read 3.22 V on arrival, 23 Dec 2026). A cell more than 20 mV low stays out: wait a week and measure it again.
+3. Run a nut down each stud by hand.
+4. Cell order: the thinnest cells at the two ends of the stack, checked with `lanes/pcb/flex/stack_check.py`. The two cells of a pair must be within 10 mV.
+
+**Left out on purpose (24 Dec 2026):** the 1 kHz resistance check, the parallel balance to 3.65 V, the discharge back to 30–40 % and the bench capacity test. They need a resistance meter, a load and more than 100 hours at 10 A, and the cells are new, from one batch and at one voltage. In their place:
+- the BMS balances the pairs in use (about 50 mA: 1 % of a pair, 2.1 Ah, takes about 42 h), so usable capacity starts a little low and rises over the first weeks;
+- the first full charge and the 1 h, 400 W load test (README step 17b) log all four pair voltages. The first pair to reach the top or bottom, and any pair that sags more than the others, shows a weak cell.
 
 ## 8. Open items
 - ✓ T4 closed (EVE rev E Tables 2, 13). New: firmware burst limit follows the Table 13 MAP (≥ 30 % SOC, ≥ 10 ℃ for 500 A).

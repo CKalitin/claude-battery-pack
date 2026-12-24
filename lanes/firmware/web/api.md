@@ -83,7 +83,7 @@ What changed in it: `v` is the sum of the pairs, no longer the separate pack rea
 ## `POST /api/control/arm`, `POST /api/control/confirm` (fw/spec/web-control.md), 2026-12-24
 Header `X-BMS-Token`, form-encoded body under 97 bytes.
 1. arm: `cmd=close|open|clear&seen=<what the page showed>` (`READY` for a close; for a clear both latches as `core-selftest`, e.g. `E_OC-E_BOOT` or `E_PRE-none`) → `200 {"ok":true,"code":"<16 hex>","valid_s":12}`. For an open, `seen` must be there but isn't compared.
-2. confirm: `cmd=<same>&code=<code>` → `200 {"ok":true,"note":"closing: precharge started"}`. The code works once and dies on any state change.
+2. confirm: `cmd=<same>&code=<code>` → `200 {"ok":true,"note":"closing: precharge started"}`. The code works once, for 12 s. For a close or clear it also dies on any state change.
 - Refusals: `{"ok":false,"refused":"<reason>"}` with `401` (password missing, wrong or locked out), `403` (website control off), `400` (request not understood), `409` (the pack refuses). `202` = taken, but the result isn't known.
 - After 400, 401 and 403 the pack closes the connection.
 - A 200 means the pack acted on it, not that the contactor has closed. Read the state from `/api/live`.

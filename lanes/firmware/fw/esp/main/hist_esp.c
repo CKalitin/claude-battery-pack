@@ -26,17 +26,18 @@ void hist_esp_tick(pc_sample_t *s) {                                        /* m
     if (!s_mx || xSemaphoreTake(s_mx, 0) != pdTRUE) return;
     s->up_s = up_s(); pc_hist_add(&s_h, s); pc_days_add(&s_d, s); xSemaphoreGive(s_mx);
 }
-static bool job(void) {                                                     /* one erase (typ. 70 ms, max 500 ms) or one write of up to 4 kB; s_mx held */
+static bool job(bool *erased) {                                             /* one erase (typ. 70 ms, max 500 ms) or one write of up to 240 B (two flash pages at most); s_mx held */
     pc_days_op_t op; if (!pc_days_op(&s_d, &op)) return false;
+    if (op.erase) *erased = true;
     pc_days_done(&s_d, &op, (op.erase ? esp_partition_erase_range(s_p, op.off, op.len) : esp_partition_write(s_p, op.off, op.src, op.len)) == ESP_OK); return true;
 }
-void hist_esp_write(void) {                                                 /* main task, only with every output off: a flash write stalls both cores */
-    if (!s_mx || xSemaphoreTake(s_mx, 0) != pdTRUE) return;
-    job(); xSemaphoreGive(s_mx);
+bool hist_esp_write(void) {                                                 /* main task, only with every output off: a flash write stalls both cores */
+    bool e = false; if (!s_mx || xSemaphoreTake(s_mx, 0) != pdTRUE) return false;
+    job(&e); xSemaphoreGive(s_mx); return e;
 }
 void hist_esp_off(void) {                                                   /* main task, outputs off, just before SHUTDOWN: keep the unfinished record too */
     if (!s_mx || xSemaphoreTake(s_mx, pdMS_TO_TICKS(100)) != pdTRUE) return;
-    pc_days_seal(&s_d); for (int k = 0; k < 16 && job(); k++) hal_wdt_feed();   /* a full queue is at most 5 writes and 4 erases */
+    bool e; pc_days_seal(&s_d); for (int k = 0; k < 80 && job(&e); k++) hal_wdt_feed();   /* a full queue is at most 63 writes and 4 erases */
     xSemaphoreGive(s_mx);
 }
 static void lock(void *c) { (void)c; xSemaphoreTake(s_mx, portMAX_DELAY); }

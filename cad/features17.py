@@ -250,8 +250,9 @@ def REGISTER():
      ("g10_floor", "c", (17.5, 10.7), None, "T-nut / end-plate foot key", ("module_endplates", "tnuts"), None, "main-battery", "D53"),
      ("g10_floor", "c", (10.7, 10.5), None, "T-nut / end-plate foot key", ("module_endplates", "tnuts"), None, "main-battery", "D53"),
      ("chg_bracket", "h", (3.39, 3.41), None, "charger M3 screws (side + deck)", ("screws_chg",), None, "main-battery", "charger mount"),
+     ("chg_bracket", "d", (7.4, 3.4), None, "charger side screw, upright slot (hole height scaled from a photo)", ("screws_chg",), None, "main-battery", "charger mount"),
      ("mylar_cap", "h", (23.99, 24.01), None, "cell pole window (terminal + contact cap)", ("screws_term",), None, "main-battery", "cells.md"),
-     ("mylar_cap", "c", (24.0, 12.0), None, "window over the LF105 safety vent", "clear: cell vent", lambda F: [] if sum(n.startswith("cell_") for n in NAMES) == 8 else ["cells missing"], "main-battery", "cells.md ⚠️ vent outline"),
+     ("mylar_cap", "c", (24.0, 22.0), None, "window over the LF105 safety vent", "clear: cell vent", lambda F: [] if sum(n.startswith("cell_") for n in NAMES) == 8 else ["cells missing"], "main-battery", "EVE rev E fig. 7: round vent, Ø18.2 scaled"),
      # ---- copper
      *[(n, "h", (6.59, 6.61), None, "M6 cell-terminal screw", ("screws_term",), None, "main-battery", "D28") for n in ("bus_A", "bus_B", "bus_C")],
      *[(n, "d", (11.6, 6.6), None, "M6 cell-terminal slot (cell thickness, fab review B1)", ("screws_term",), None, "main-battery", "D28") for n in ("bus_pack_neg", "bus_pack_pos")],

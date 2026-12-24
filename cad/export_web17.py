@@ -69,7 +69,7 @@ part("tnuts", "module", "fastener", "T-nuts in the end plates")
 part("g10_floor", "insulators", "insulator", "G10 floor (.125)", "Flat G10 floor the cell module stands on (D53).")
 part("g10_spacers", "insulators", "insulator", "Mylar cell insulators (.010, x9)", "Mylar sheets between and outside the cells.")
 part("mylar_cap", "insulators", "insulator", "Cell-top Mylar sheet (.010)", "One flat Mylar sheet over the cell tops (D53).")
-part("flex_strip", "insulators", "insulator", "Black film strip on the rear plate (part not chosen ⚠️)", "Film behind the flex riser on the rear plate (MB-16).")
+part("flex_strip", "insulators", "insulator", "Kapton strip on the rear plate", "Film behind the flex riser on the rear plate (MB-16).")
 part("g10_bay", "insulators", "insulator", "G10 bay plate (.125)", "Carries the power-bay copper on 5 nylon standoffs; hex pockets hold the bolt heads.")
 
 part(["bus_A", "bus_B", "bus_C"], "busbars", "current", "Series busbar (Cu .125)", None)
@@ -93,13 +93,13 @@ part(["bs5191_fuse_0_top", "bs5191_fuse_0_bot"], "power_bay", "current", "MRBF 2
 part("bs5191_strap", "power_bay", "current", "Blue Sea 5191 strap", None)
 part("bs5191_stud_0", "power_bay", "current", "Blue Sea 5191 M8 stud", None)
 part("bs2151_body", "power_bay", "plastic", "Blue Sea 2151 dual MRBF fuse block", "Feeds the charger (30 A MRBF) and the inverter (50 A MRBF).")
-part("bs2151_fuse_0_body", "power_bay", "current", "MRBF fuse 30 A (charger)", None)
-part(["bs2151_fuse_0_top", "bs2151_fuse_0_bot"], "power_bay", "current", "MRBF 30 A fuse terminal", None)
-part("bs2151_fuse_1_body", "power_bay", "current", "MRBF fuse 50 A (inverter)", None)
-part(["bs2151_fuse_1_top", "bs2151_fuse_1_bot"], "power_bay", "current", "MRBF 50 A fuse terminal", None)
+part("bs2151_fuse_0_body", "power_bay", "current", "MRBF fuse 50 A (inverter)", None)
+part(["bs2151_fuse_0_top", "bs2151_fuse_0_bot"], "power_bay", "current", "MRBF 50 A fuse terminal", None)
+part("bs2151_fuse_1_body", "power_bay", "current", "MRBF fuse 30 A (charger)", None)
+part(["bs2151_fuse_1_top", "bs2151_fuse_1_bot"], "power_bay", "current", "MRBF 30 A fuse terminal", None)
 part("bs2151_strap", "power_bay", "current", "Blue Sea 2151 strap", None)
-part("bs2151_stud_0", "power_bay", "current", "Blue Sea 2151 charger stud (M8)", None)
-part("bs2151_stud_1", "power_bay", "current", "Blue Sea 2151 inverter stud (M8)", None)
+part("bs2151_stud_0", "power_bay", "current", "Blue Sea 2151 inverter stud (M8)", None)
+part("bs2151_stud_1", "power_bay", "current", "Blue Sea 2151 charger stud (M8)", None)
 part("shunt_bar", "power_bay", "current", "Tesla shunt bar (module 1016792-00-C)", "Measures pack current: node A on the cell side, node B on the load side (docs/tesla-shunt.md, dims ⚠️).")
 part("shunt_pcb", "power_bay", "pcb", "Tesla shunt module PCB", "The shunt's measuring board; the BMS reads it over SPI through C01.")
 part("sb175_housing", "power_bay", "plastic", "DC output, Anderson SB175 housing (940)", "175 A DC output; its mating face stands just above the lid.")
@@ -110,8 +110,9 @@ part("spacers_inv", "inverter", "plastic", "Inverter spacers, 3.0 mm insulating 
 part("bay_standoffs", "power_bay", "plastic", "Bay plate standoffs, nylon 25 mm (x5)")
 
 part("charger_npb360", "charger", "device", "Charger, MEAN WELL NPB-360-12TB", "20 A charger flat on deck 1; the BMS switches it through the charger relay.")
-part("term_chg_tb", "charger", "current", "Charger DC screw terminals V+ / V- (positions unread ⚠️)", None)
+part("term_chg_tb", "charger", "current", "Charger DC screw terminals V+ / V- (Dinkle DT-66, M4)", None)
 part("term_chg_c14", "charger", "plastic", "Charger AC inlet (C14)", None)
+part("term_chg_switch", "charger", "plastic", "Charger mains switch (on, taped)", None)
 part("chg_brackets", "charger", "structure", "Charger L brackets (5052 .063, x2)", None)
 part("chg_pads", "charger", "foam", "Charger-top dome bumpers, McMaster 95495K65 (x2)", None)
 part("relay_body", "charger", "device", "Charger relay, TE V23134-B1052-C642", "The BMS closes it to connect the charger to the pack (C05 coil, C10 / C11 power).")
@@ -193,8 +194,8 @@ for k in ("AR", "BF", "BR", "F", "RA", "RB"):
 PLUGS = {"plug_j2": "J2 cable plug, Molex 39-01-2080 (C01)", "plug_j3": "J3 cable plug, Molex 39-01-2060 (C02)", "plug_j4": "J4 cable plug, Molex 39-01-2020 (C04)",
          "plug_j5": "J5 cable plug, Molex 39-01-2040 (C08)", "plug_j6": "J6 cable plug, Molex 39-01-2060 (C05)", "plug_j7": "J7 cable plug, Molex 39-01-2020 (C06)",
          "plug_j8": "J8 cable plug, Molex 39-01-2020 (C07)", "plug_led": "LED board plug, Molex 39-01-2040 (C08)",
-         "plug_cn100": "Inverter CN100 plug, JST XHP-3 (C09; position ⚠️)", "plug_cn301": "Inverter CN301 plug, JST XHP-2 (C06; position ⚠️)",
-         "plug_cn500": "Inverter CN500 plug, JST VHR-6N (C16; position ⚠️)", "plug_c13": "Right-angle C13, L-com ACPWRC-C13LR (C15)",
+         "plug_cn100": "Inverter CN100 plug, JST XHP-3 (C09), plugs in from above", "plug_cn301": "Inverter CN301 plug, JST XHP-2 (C06), plugs in from the side",
+         "plug_cn500": "Inverter CN500 plug, JST VHR-6N (C16), plugs in from above", "plug_c13": "Right-angle C13, L-com ACPWRC-C13LR (C15)",
          "plug_pp45_pos": "Inverter DC +, Anderson PP45 1327 red (C13)", "plug_pp45_neg": "Inverter DC -, Anderson PP45 1327G6 black (C14)",
          "plug_relay_30": "Relay pin 30 receptacle, 6.3 mm (C10, C05 piggyback)", "plug_relay_85": "Relay pin 85 receptacle, 6.3 mm (C05)",
          "plug_relay_86": "Relay pin 86 receptacle, 6.3 mm (C05)", "plug_relay_87": "Relay pin 87 receptacle, 6.3 mm (C11)"}
@@ -205,7 +206,7 @@ LUGS = {"lug_pos_chg": "M8 ring, Panduit PN10-56R-D, on the 2151 charger stud (C
         "lug_pos_inv_b": "M8 ring, Panduit PN10-56R-D, second wire on the 2151 inverter stud (C13)", "lug_neg_inv_b": "M4 ring, Panduit PN10-8R-L, second wire on the - rail (C14)",
         "ring_pos_bplus": "M8 ring, Panduit PN18-56R-C, B+ on the Z-strap top stud (C02)", "ring_pos_load": "M8 ring, Panduit PN18-56R-C, LOAD+ on the 2151 inverter stud (C02)",
         "ring_neg_gnd": "M8 ring, Panduit PN18-56R-C, GND on shunt node A (C02)", "ring_chassis_bms": "M3 ring on BMS hole H201 (C03)",
-        "pe_ring_F1": "M4 ring, Panduit P18-8R-C uninsulated (front stud, chassis lead from the lid; C17)", "pe_ring_F2": "M4 ring, Panduit P18-8R-C uninsulated (front stud, body B bond; C17)",
+        "pe_ring_F1": "M4 ring, Panduit PN18-8R-C (front stud, chassis lead from the lid; C17)", "pe_ring_F2": "M4 ring, Panduit PN18-8R-C (front stud, body B bond; C17)",
         "pe_ring_RA1": "M3 ring, rear plate -y nut, first (C03; TE drawing unread ⚠️)", "pe_ring_RA2": "M3 ring, rear plate -y nut, second (C17; TE drawing unread ⚠️)",
         "pe_ring_RB": "M3 ring, rear plate +y nut (C17; TE drawing unread ⚠️)", "pe_ring_BF": "M3 ring, body B front wall nut (C17; TE drawing unread ⚠️)",
         "pe_ring_BR": "M3 ring, body B rear wall nut (C17; TE drawing unread ⚠️)", "pe_ring_AR": "M3 ring, body A rear wall nut (C17; TE drawing unread ⚠️)"}
@@ -215,8 +216,8 @@ for n in ("w_ring_bplus", "w_ring_load", "w_ring_gnd", "w_ring_chassis_bms"):
     part(n, "harnesses", "plastic", f"Insulated ring barrel ({n[7:]})")
 for k in ("AR", "BF", "BR", "RA1", "RA2", "RB"):
     part(f"w_pe_brl_{k}", "harnesses", "plastic", f"Insulated ring barrel (PE {k})")
-part("w_pe_brl_F2", "harnesses", "current", "Ring barrel, uninsulated (PE F2)")
-part("w_pe_brl_F1", "harnesses", "current", "Ring barrel, uninsulated (PE F1, chassis lead)")
+part("w_pe_brl_F2", "harnesses", "plastic", "Insulated ring barrel (PE F2)")
+part("w_pe_brl_F1", "harnesses", "plastic", "Insulated ring barrel (PE F1, chassis lead)")
 part("tie_post_bplus", "harnesses", "plastic", "Cable tie to BMS post (B+ lead)")
 part("tie_shelf", "harnesses", "plastic", "Cable ties through deck 2")
 for n in ("tie_w_a1_ac_in", "tie_w_h1_shunt", "tie_w_h3_cn301", "tie_w_h3_coil", "tie_w_h3_relay_86", "tie_w_h4_btn", "tie_w_h4_led"):
@@ -254,8 +255,8 @@ SA = {
     "spacer_relay": "Plain nylon tube OD 8 x 7 (MPN not chosen ⚠️)",
     "nut_relay": "Envelope of a nylon M4 wing nut (hub 9 x 10, wings 20) ⚠️",
     "screws_relay": "Plain cylinders (nylon M4 pan head)",
-    "term_chg_tb": "Box marking the charger's DC screw terminals; positions unread ⚠️",
-    "term_chg_c14": "Box marking the charger's C14 inlet; position ⚠️",
+    "term_chg_tb": "The charger's output block, scaled from MEAN WELL's drawing (±1 mm)",
+    "term_chg_c14": "Box marking the charger's C14 inlet, scaled from MEAN WELL's drawing (±1 mm)",
     "chg_pads": "Dome bumpers drawn as flat cylinders (McMaster 95495K65, 7.9 x 1.98)",
     "side_pads": "Tapered square bumpers drawn as plain blocks (McMaster 95495K24, 12.7 x 12.7 x 5.95)",
     "feet": "U-trim profile from McMaster 8507K43 page dimensions; no maker CAD",
@@ -271,7 +272,7 @@ SA = {
     "bms_r2512": "Box envelope of the 2512 resistor",
     "bms_posts": "Plain hex posts, no thread",
     "flex_ccs": "Planar part from pcb's flex outline; the tail up to J1 is an envelope (8 wide, 0.3 thick), not designed yet",
-    "flex_strip": "Film strip 0.06 thick; part not chosen ⚠️",
+    "flex_strip": "Kapton tape, 12.7 mm wide, 0.06 thick",
     "ledboard_f": "Bare board outline with holes; LEDs and parts not modelled",
     "ledboard_hdr": "Box envelope of a Mini-Fit Jr 2x2 header (depth from the BMS figure, not re-read from Molex)",
     "panel_standoffs": "Plain hex standoffs; female thread depth not read ⚠️",
@@ -299,12 +300,12 @@ SA = {
     "ring_pos": "Simple ring: flat ring, tongue and round barrel (outline not from Panduit's drawing)",
     "ring_neg": "Simple ring: flat ring, tongue and round barrel (outline not from Panduit's drawing)",
     "ring_chassis": "Simple ring: flat ring, tongue and round barrel ⚠️",
-    "pe_ring": "Ring OD and tongue envelope; TE 2-34108-2 drawing not read ⚠️",
+    "pe_ring": "Panduit PN18 ring, drawing A41543 rev 15A",
     "lid_pe_ring": "TE 35605 as flat ring and tongue (tongue 1.02 from TE C-35605 rev F); barrel drawn as lid_pe_barrel",
-    "pe_ring_F1": "Panduit P18-8R-C modelled like pe_ring_F2 (drawing A41263 rev 07)",
-    "pe_ring_F2": "Panduit P18-8R-C modelled to M max 14.8 and barrel 3.8 (drawing A41263 rev 07)",
+    "pe_ring_F1": "Panduit PN18-8R-C modelled like pe_ring_F2 (drawing A41543 rev 15A)",
+    "pe_ring_F2": "Panduit PN18-8R-C modelled at M max 19.3, housing scaled (drawing A41543 rev 15A)",
     "w_ring": "Insulated barrel drawn as a plain cylinder",
-    "w_pe_brl": "Barrel drawn as a plain cylinder; TE drawing not read ⚠️",
+    "w_pe_brl": "Sleeve length from Panduit drawing A41543 rev 15A at its longest; its diameter is scaled from the drawing ⚠️",
     "lid_pe_barrel": "Splice barrel drawn as a plain cylinder",
     "tie_": "Cable tie band around the bundle outline with a block head (2.5 x 1.0)",
     "pem_lid_panel": "PEM FH-M4-12 as a plain stud",
@@ -463,13 +464,12 @@ REAL = {
     "lug_pos": (TIN, "Panduit PN10-56R-D: Pan-Term tin-plated copper ring", True),
     "lug_neg": (TIN, "Panduit PN10-56R-D: tin-plated copper", True),
     "ring_": (TIN, "Panduit PN18-56R-C / M3 ring: tin-plated copper", True),
-    "pe_ring_F": (TIN, HW + " S18: Panduit P18-8R-C, tin-plated copper", False),
+    "pe_ring_F": (TIN, HW + " S18: Panduit PN18-8R-C, tin-plated copper", False),
     "lid_pe_ring": (TIN, HW + " S17: TE 35605, tin-plated copper", False),
     "pe_ring": (TIN, "ring terminals: tin-plated copper", True),
     "w_ring": (BLACK, "docs/harnesses.md: adhesive heat shrink over the DC ring barrels; colour not chosen", True),
     "lid_pe_barrel": ("#f2c80f", "docs/harnesses.md: TE 35605, yellow (12-10 AWG)", False),
-    "w_pe_brl_F": (TIN, HW + " S18: uninsulated barrel, tin-plated copper", False),
-    "w_pe_brl": ("#c8102e", "18 AWG insulated ring (TE 2-34108-2 family): PIDG red for 22-18 AWG", True),
+    "w_pe_brl": ("#c8102e", "Panduit PN18 insulated ring, red for 22-18 AWG", True),
     "tie_": (NYLON, HW + " C5: Panduit PLT1M-C natural nylon 6/6", False),
 }
 COLOR_NAMES = {"red": "#c8102e", "black": "#1a1a1a", "white": "#f2f2f2", "orange": "#f28c28", "yellow": "#f2c80f", "blue": "#1f5fbf",
@@ -518,24 +518,24 @@ RUNS = {  # node: (cable, sheet pins (ap), from text, from part, to text, to par
     "w_h3_relay_86": ("C05", ["1"], "BMS J6 pin 1 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j6", "Charger relay pin 86, coil + (6.3 mm FASTON receptacle)", "plug_relay_86"),
     "w_h3_relay_85": ("C05", ["3"], "BMS J6 pin 3 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j6", "Charger relay pin 85, coil - drive (6.3 mm FASTON receptacle)", "plug_relay_85"),
     "w_h5_acsense_a": ("C05", ["5"], "BMS J6 pin 5, AC sense (Mini-Fit Jr 2x3; plug Molex 39-01-2060)", "plug_j6", "Charger relay pin 30, piggyback FASTON on C10's tab", "plug_relay_30"),
-    "w_h3_cn301": ("C06", None, "BMS J7 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)", "plug_j7", "Inverter NTS-400P CN301 remote input (JST XHP-2; position ⚠️)", "plug_cn301"),
+    "w_h3_cn301": ("C06", None, "BMS J7 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)", "plug_j7", "Inverter NTS-400P CN301 remote input (JST XHP-2)", "plug_cn301"),
     "w_h4_btn": ("C07", None, "BMS J8 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)", "plug_j8", "Lid wake button E-Switch PV1F240SS, leads soldered and booted (150 mm service loop)", "panel_pushbutton"),
     "w_h4_led": ("C08", None, "BMS J5 (Mini-Fit Jr 2x2; plug Molex 39-01-2040)", "plug_j5", "LED board J1 (Mini-Fit Jr 2x2; plug Molex 39-01-2040)", "plug_led"),
-    "w_h6_fan": ("C09", None, "80 mm fan SameSky CFM-8015CF-130-301, its own 26 AWG leads", "fan_8015", "Inverter CN100 fan header (JST XHP-3; position ⚠️)", "plug_cn100"),
-    "w_p1a": ("C10", None, "Charger NPB-360-12TB V+ screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Charger relay pin 30 (6.3 mm piggyback FASTON)", "plug_relay_30"),
+    "w_h6_fan": ("C09", None, "80 mm fan SameSky CFM-8015CF-130-301, its own 26 AWG leads", "fan_8015", "Inverter CN100 fan header (JST XHP-3)", "plug_cn100"),
+    "w_p1a": ("C10", None, "Charger NPB-360-12TB V+ screw terminal, bare strands 12-13 mm, 1.5 N·m", "term_chg_tb", "Charger relay pin 30 (6.3 mm piggyback FASTON)", "plug_relay_30"),
     "w_p1b": ("C11", None, "Charger relay pin 87 (6.3 mm FASTON)", "plug_relay_87", "Blue Sea 2151 charger stud, M8 ring Panduit PN10-56R-D", "lug_pos_chg"),
-    "w_p2": ("C12", None, "Charger NPB-360-12TB V- screw terminal, ferrule (terminal position unread ⚠️)", "term_chg_tb", "Shunt node B, Panduit PN10-56R-D straight M8 ring, pointing to the front corner", "lug_neg_chg"),
+    "w_p2": ("C12", None, "Charger NPB-360-12TB V- screw terminal, bare strands 12-13 mm, 1.5 N·m", "term_chg_tb", "Shunt node B, Panduit PN10-56R-D straight M8 ring, pointing to the front corner", "lug_neg_chg"),
     "w_p3b": ("C13", None, "Inverter NTS-400P DC +, upper socket (Anderson PP45 1327 red)", "plug_pp45_pos", "Blue Sea 2151 inverter stud, second M8 ring Panduit PN10-56R-D", "lug_pos_inv_b"),
     "w_p4b": ("C14", None, "Inverter NTS-400P DC -, upper socket (Anderson PP45 1327G6 black)", "plug_pp45_neg", "M4 screw in the - rail, load side of the shunt, ring Panduit PN10-8R-L", "lug_neg_inv_b"),
     "w_p3": ("C13", None, "Inverter NTS-400P DC + (Anderson PP45 1327 red)", "plug_pp45_pos", "Blue Sea 2151 inverter stud, M8 ring Panduit PN10-56R-D", "lug_pos_inv"),
     "w_p4": ("C14", None, "Inverter NTS-400P DC - (Anderson PP45 1327G6 black)", "plug_pp45_neg", "Shunt node B, Panduit PN10-56R-D straight M8 ring (stacked on C12's), lead up through the deck-2 notch", "lug_neg_inv"),
     "w_a1_ac_in": ("C15", None, "Lid IEC C14 inlet Schurter 6100-3 (3-144-633), L and N soldered and booted (150 mm service loop)", "panel_inlet_iec_c14", "Right-angle C13 L-com ACPWRC-C13LR plugged into the charger's AC inlet", "plug_c13"),
-    "w_a2_ac_out": ("C16", None, "Inverter NTS-400P CN500 AC output (JST VHR-6N; position ⚠️)", "plug_cn500", "Lid NEMA 5-15R outlet (Qualtek 738W-X2/35): L, N and FG soldered straight onto its lugs, L and N under heat-shrink", "panel_outlet_nema515"),
+    "w_a2_ac_out": ("C16", None, "Inverter NTS-400P CN500 AC output (JST VHR-6N)", "plug_cn500", "Lid NEMA 5-15R outlet (Qualtek 738W-X2/35): L, N and FG soldered straight onto its lugs, L and N under heat-shrink", "panel_outlet_nema515"),
     "w_a3_pe_in": ("C17", ["splice:PE inlet"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Lid inlet PE lug (Schurter 6100-3), soldered and booted", "panel_inlet_iec_c14"),
     "w_a3_pe_out": ("C17", ["splice:PE outlet"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Outlet G lug, soldered together with C16 FG", "panel_outlet_nema515"),
-    "w_a3_pe_ch": ("C17", ["splice:PE chassis"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Front-plate FH-M4-12 PE stud, first ring F1 (Panduit P18-8R-C), tied along A1", "pe_ring_F1"),
+    "w_a3_pe_ch": ("C17", ["splice:PE chassis"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Front-plate FH-M4-12 PE stud, first ring F1 (Panduit PN18-8R-C), tied along A1", "pe_ring_F1"),
     "w_a1_pe": ("C15", ["splice:PE charger"], "PE splice ring TE 35605 on the lid FH-M4-12 stud", "lid_pe_ring", "Charger C13 PE screw; the model shows the tail from where A1's own PE conductor leaves the A1 bundle by the inlet (the rest runs inside A1)", "plug_c13"),
-    "w_pe_bf": ("C17", ["BF ring"], "Body B front wall S-M3-0 nut, M3 ring", "pe_ring_BF", "Front-plate FH-M4-12 PE stud, second ring (Panduit P18-8R-C, uninsulated)", "pe_ring_F2"),
+    "w_pe_bf": ("C17", ["BF ring"], "Body B front wall S-M3-0 nut, M3 ring", "pe_ring_BF", "Front-plate FH-M4-12 PE stud, second ring (Panduit PN18-8R-C)", "pe_ring_F2"),
     "w_pe_la": ("C17", ["AR ring"], "Body A rear wall S-M3-0 nut, M3 ring", "pe_ring_AR", "Rear plate -y S-M3-0 nut, second M3 ring", "pe_ring_RA2"),
     "w_pe_lb": ("C17", ["BR ring"], "Body B rear wall S-M3-0 nut, M3 ring", "pe_ring_BR", "Rear plate +y S-M3-0 nut, M3 ring", "pe_ring_RB"),
     "w_h7_coax": ("H7", None, "ESP32-S3-WROOM-1U U.FL on the BMS board", "bms_esp32", "RP-SMA bulkhead jack in the lid (to the Abracon PRO-EX-348 antenna)", "ant_bulkhead"),

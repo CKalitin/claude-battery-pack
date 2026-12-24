@@ -1,6 +1,7 @@
 v17 clearance check (cad/clearance_v17.py)
 
---- + to -: minimum 10.9 mm  (rule >= 10: PASS)
+--- + to -: minimum 10.8 mm  (rule >= 10: PASS)
+      bus_mod_pos            lug_neg_inv_b              10.8 mm
       hw_sb_nut_pos          hw_sb_nut_neg              10.9 mm
       bus_mod_pos            hw_sb_nut_neg              11.4 mm
       bus_mod_pos            bus_mod_neg                11.9 mm
@@ -8,47 +9,47 @@ v17 clearance check (cad/clearance_v17.py)
       bus_mod_pos            sb175_contact_neg          12.5 mm
       sb175_contact_pos      bus_mod_neg                13.4 mm
       sb175_contact_pos      hw_sb_nut_neg              14.0 mm
-      hw_sb_nut_pos          sb175_contact_neg          14.0 mm
 --- pack copper to chassis: minimum 7.6 mm  (rule >= 7: PASS)
       bus_pack_pos           so_deck1                    7.6 mm
-      bus_pack_neg           module_endplates            8.6 mm
+      bus_pack_neg           module_endplates            8.4 mm
       bus_pack_pos           module_endplates            8.6 mm
-      lug_pos_chg            inverter_nts400p            8.8 mm
+      lug_neg_inv_b          body_half_A                 8.7 mm
+      lug_pos_inv            inverter_nts400p            8.9 mm
       shunt_bar              body_half_A                 8.9 mm
       shunt_pcb              body_half_A                 8.9 mm
-      bus_pack_pos           tnuts                      10.7 mm
-      bus_pack_neg           so_deck1                   10.9 mm
---- pack copper to series bars: minimum 12.0 mm  (info)
-      bus_pack_pos           bus_B                      12.0 mm
-      bus_pack_neg           bus_B                      12.0 mm
+      bus_pack_neg           so_deck1                   10.7 mm
+--- pack copper to series bars: minimum 11.6 mm  (info)
+      bus_pack_neg           bus_B                      11.6 mm
+      bus_pack_pos           bus_B                      11.6 mm
       bus_pack_pos           bus_C                      37.6 mm
 --- mains to LV wiring / pack copper: minimum 6.4 mm  (rule >= 6: PASS)
       w_a1_ac_in             strap_main                  6.4 mm
       panel_outlet_hs_n      ledboard_f                 11.3 mm
       panel_inlet_iec_c14    ledboard_f                 11.3 mm
-      plug_cn500             bms_posts                  11.5 mm
-      w_a1_ac_in             nut_strap_top              13.2 mm
-      w_a1_ac_in             bs5191_strap               13.3 mm
+      w_a1_ac_in             nut_strap_top              13.1 mm
       panel_inlet_iec_c14    contactor_gv141bax         13.3 mm
+      w_a2_ac_out            nut_strap_top              13.6 mm
       w_a2_ac_out            ledboard_f                 14.1 mm
---- bare PE splice metal to live mains: minimum 6.0 mm  (rule >= 2: PASS)
+      plug_cn500             strap_main                 14.5 mm
+--- bare PE splice metal to live mains: minimum 6.0 mm  (rule >= 2.5: PASS)
       panel_inlet_iec_c14    lid_pe_barrel               6.0 mm
       panel_outlet_hs_l      panel_outlet_lug_g          9.3 mm
       panel_outlet_hs_n      panel_outlet_lug_g          9.3 mm
       panel_outlet_lug_l     panel_outlet_lug_g         10.4 mm
       panel_outlet_lug_n     panel_outlet_lug_g         10.4 mm
-      w_a2_n                 panel_outlet_lug_g         11.0 mm
-      w_a2_l                 panel_outlet_lug_g         11.0 mm
-      w_a1_ac_in             panel_outlet_lug_g         11.3 mm
+      w_a2_l                 panel_outlet_lug_g         11.1 mm
+      w_a2_n                 panel_outlet_lug_g         11.1 mm
+      w_a1_ac_in             panel_outlet_lug_g         11.2 mm
 --- footprint above the cells (x ±156, y ±79): PASS
       exempt (front zone): diffuser_f (+17.49 mm: x 170.5..173.5, y -81.8..81.8); ledboard_f (+11.49 mm: x 165.9..167.5, y -80.0..80.0); ledboard_hdr (+9.89 mm: x 152.1..165.9, y -77.8..-68.2); plug_led (+6.89 mm: x 153.0..162.9, y -77.4..-68.6)
-      exempt (rear wall): ant_insul_in (+10.56 mm: x -166.6..-164.9, y -60.0..-48.9); ant_insul_out (+13.75 mm: x -169.7..-168.1, y -60.0..-48.9); ant_bulkhead (+20.33 mm: x -176.3..-147.3, y -58.5..-50.5); ant_nut (+16.15 mm: x -172.1..-169.7, y -58.5..-50.5); ant_whip (+44.55 mm: x -200.5..-172.5, y -60.5..-48.5); flex_ccs (+3.15 mm: x -159.2..120.0, y -43.5..67.1); fan_8015 (+9.75 mm: x -165.8..-150.8, y -40.0..40.0); flex_strip (+9.75 mm: x -165.8..-165.7, y 56.5..68.5); screws_fan (+15.43 mm: x -171.4..-158.8, y -40.2..40.2); w_h2b_chassis (+6.11 mm: x -162.1..-111.0, y -71.9..-15.6)
+      exempt (rear wall): flex_ccs (+3.15 mm: x -159.2..121.4, y -43.5..67.1); fan_8015 (+9.75 mm: x -165.8..-150.8, y -40.0..40.0); flex_strip (+9.75 mm: x -165.8..-165.7, y 56.5..68.5); screws_fan (+15.43 mm: x -171.4..-158.8, y -40.2..40.2); w_h2b_chassis (+7.35 mm: x -163.3..-118.3, y -77.9..-15.4)
       exempt (lid): panel_inlet_iec_c14 (+2.20 mm: x 135.2..158.2, y -15.0..33.0); panel_outlet_nema515 (+5.50 mm: x 133.5..161.5, y 36.0..64.0)
-      exempt (PE bond lead between shell studs): w_pe_brl_F1 (+18.49 mm: x 170.7..174.5, y 60.2..68.8); w_pe_brl_F2 (+17.69 mm: x 169.9..173.7, y 64.0..72.5); w_pe_brl_RA1 (+7.25 mm: x -163.3..-159.3, y -60.0..-54.2); w_pe_brl_RA2 (+6.45 mm: x -162.5..-158.5, y -51.0..-47.0); w_pe_brl_RB (+7.25 mm: x -163.3..-159.3, y 47.0..51.0); w_pe_brl_BF (+4.10 mm: x 134.4..140.3, y 79.5..83.1); w_pe_brl_BR (+4.10 mm: x -132.3..-126.4, y 79.5..83.1); w_pe_brl_AR (+4.10 mm: x -128.3..-122.4, y -83.1..-79.5); w_pe_bf (+16.77 mm: x 138.3..172.8, y 56.0..82.4); w_pe_la (+5.43 mm: x -161.4..-126.4, y -82.3..-48.0); w_pe_lb (+7.68 mm: x -163.7..-130.4, y 48.0..82.3)
-      exempt (wire to front zone): w_h4_led (+3.85 mm: x 101.0..159.9, y -74.9..-34.0); w_a3_pe_in (+11.50 mm: x 151.7..167.5, y 22.9..35.3); w_a3_pe_out (+14.42 mm: x 146.0..170.4, y 17.5..42.3); w_a1_pe (+11.52 mm: x 145.8..167.5, y 20.6..35.2); w_a3_pe_ch (+18.06 mm: x 149.5..174.1, y 13.0..60.2)
+      exempt (cable in the side-wall gap): w_p2 (+3.72 mm: x -150.0..-43.8, y -82.7..42.0); w_a1_ac_rib (+3.27 mm: x 88.3..123.5, y 72.9..82.3); w_a1_ac_in (+4.50 mm: x 123.6..150.0, y 18.7..83.5)
+      exempt (PE bond lead between shell studs): w_pe_brl_F1 (+19.49 mm: x 169.3..175.5, y 55.7..68.4); w_pe_brl_F2 (+19.49 mm: x 169.3..175.5, y 59.0..72.1); w_pe_brl_RA1 (+9.57 mm: x -165.6..-159.4, y -67.5..-55.6); w_pe_brl_RA2 (+8.77 mm: x -164.8..-158.6, y -52.1..-45.9); w_pe_brl_RB (+9.57 mm: x -165.6..-159.4, y 45.9..52.1); w_pe_brl_BF (+6.22 mm: x 134.8..147.3, y 79.0..85.2); w_pe_brl_BR (+6.22 mm: x -139.3..-126.8, y 79.0..85.2); w_pe_brl_AR (+6.22 mm: x -135.3..-122.8, y -85.2..-79.0); w_pe_bf (+17.95 mm: x 144.0..173.9, y 48.6..83.7); w_pe_la (+7.12 mm: x -163.1..-132.1, y -83.6..-47.6); w_pe_lb (+8.59 mm: x -164.6..-136.1, y 47.6..83.6)
+      exempt (wire to front zone): w_h4_led (+3.85 mm: x 101.0..159.9, y -74.9..-34.0); w_a3_pe_in (+11.50 mm: x 151.6..167.5, y 22.8..35.1); w_a3_pe_out (+14.45 mm: x 145.9..170.5, y 17.5..42.4); w_a1_pe (+11.50 mm: x 145.8..167.5, y 20.5..35.1); w_a3_pe_ch (+17.84 mm: x 149.9..173.8, y 13.0..55.7)
 --- under the lid (inside z 338): PASS; highest internal part bms_hdr_j8 z 336.7 (1.0 mm below)
 --- fuse lift-out prisms clear of wiring and structure: PASS
---- rear floats 2.8 mm for swelling (rear end plate, rods, nuts moved rearward): PASS
+--- rear floats 3.8 mm for swelling (rear end plate, rods, nuts moved rearward): PASS
 --- purchased parts vs datasheet: PASS GV14 height over the barrier 72.5 ok; GV14 seat to flange face 55.7 ok; GV14 studs 26.7 apart ok; GV14 ears on the A1-A2 axis ok; SB175 D-hole 9.53 x 8.20 (Anderson) ok; SB175 mating face 88.9, housing 10.2 off the bar ok
 --- LED board (pack node A) to rods: 2.50 mm (rule 2.0: PASS)
 --- LED board (pack node A) to rodnuts: 4.00 mm (rule 2.0: PASS)

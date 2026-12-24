@@ -8,6 +8,7 @@
 #define PC_DAYS_QUEUE    288                                               /* 2 days in RAM (13.8 kB): a contactor closed for longer loses the oldest, which shows as a gap */
 #define PC_DAYS_SECTOR   4096u
 #define PC_DAYS_PER_SEC  (PC_DAYS_SECTOR / 48u)                            /* 85 records in a sector, 16 bytes unused */
+#define PC_DAYS_BATCH    5u                                                 /* records in one write: 240 B, two flash pages at most, so that it fits in a 10 ms tick */
 #define PC_DAYS_U16_NONE 0xFFFFu
 #define PC_DAYS_WH       50                                                /* records per Wh: 20 mWh each */
 #define PC_DAYS_BIN_W    50                                                /* power levels of 50 W: 0-50 ... 450-500, over 500 */

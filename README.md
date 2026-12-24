@@ -24,11 +24,10 @@
 6. **Boards and firmware:** `lanes/pcb/` (BMS, LED board, flex, cables rev Y) and `lanes/firmware/`.
 7. **History:** `versions/` holds every earlier version (v14 4S2P power train, v15, v16 C1 power module).
 
-## Open (19 Dec)
+## Open (24 Dec)
 - The Klauke 41R8 ring is designed out: two straight Panduit PN10-56R-D rings on shunt node B, no cut in deck 2 (MB-44).
-- The charger leads bend too tightly at the relay, 1.0–1.2 × OD (MB-48).
-- Deck 1 waits on the cell stud height, once Chris has the cells (MB-49). The SCS order waits on that.
-- Which label style the renders should use (MB-50).
+- Nothing is ordered from SendCutSend, McMaster, Bolt Depot or DigiKey until the check round of 24 Dec is clean (MB-31, MB-30, MB-32, MB-28).
+- Shopping lists with prices: [`docs/orders-2026-12-24/`](docs/orders-2026-12-24/).
 - Issues: `issue list --agent main-battery`.
 
 ## Rebuild

@@ -422,7 +422,7 @@ SCS_STUD_RAISE = 0.015 * IN       # 0.38: SCS hardware guidelines "flush standof
 COAT_MAX = 0.13                   # powder coat on the inner face under the first ring (enclosure.md: 0.05-0.13)
 SHEET_TOL = 0.11                  # ASTM B209 .125 5052 thickness tolerance ⚠️ (from memory, review-pebond3)
 THREAD_PAST_MIN = 1.4             # in-house: 2 pitches of M4 past the nut at the worst case
-RING_TMAX = {"pe_ring_F1": 0.85, "pe_ring_F2": 0.85}   # F1 (MB-47: the chassis lead only, was the TE 35605 splice) and F2 Panduit P18-8R-C (uninsulated) .03 in (0.8) stamping (Panduit drawing A41263 rev 07) + 0.05 ⚠️ tolerance not on the drawing (was the insulated PN18-8R-C, 0.81: its rigid sleeve ends 17.6 mm out, review-pebond4 follow-up)
+RING_TMAX = {"pe_ring_F1": 0.85, "pe_ring_F2": 0.85}   # F1 (MB-47: the chassis lead only, was the TE 35605 splice) and F2 Panduit PN18-8R-C .03 in (0.8) stamping (Panduit drawing A41543 rev 15A) + 0.05 ⚠️ tolerance not on the drawing
 def stud_past(L, t_, rings_max, washer, nut_h):
     """thread past the nut on a flush stud at the worst case; pass L already reduced by PEM_L_TOL. Positive controls (fasteners17 stud_thread), at
     L 11.6: the review-pebond3 stack (DIN 985 5.0 + washer 0.5, F1 1.07 + F2 0.86) gives 0.37 -> FAIL; DIN 6796 M4 (1.3) under an ISO 4032 (3.2) 1.37 -> FAIL;
@@ -435,7 +435,7 @@ BOND_LOCK = "spring"            # every S-M3-0 bond screw: DIN 6796 M3 under the
 BS3_L = {1: 4.0, 2: 5.0}                                                 # ISO 7380 M3 length by ring count: 1 ring M3 x 4, 2 rings M3 x 5 (one pair of bond screws)
 # Ring tongue thickness by ring, where it differs from RING_T (review-pebond2 MINOR 5): the PE splice ring crimps 4 x 18 AWG (3.3 mm2) and is a
 # 12-10 AWG #8 (M4) ring, TE 35605 (pcb rev S): tongue 1.02 ± 0.05 (TE C-35605 rev F; max 1.07). Worst case past the nut: stud_past().
-RING_TS = {"pe_ring_F1": 0.80, "pe_ring_F2": 0.80}            # MB-47: F1 is a Panduit P18-8R-C (as F2); the TE 35605 splice ring moved to the lid stud
+RING_TS = {"pe_ring_F1": 0.80, "pe_ring_F2": 0.80}            # MB-47: F1 is a Panduit PN18-8R-C (as F2); the TE 35605 splice ring moved to the lid stud
 def ring_t(name):
     return RING_TS.get(name, RING_T)
 def ring_stack(key):
@@ -876,7 +876,7 @@ def mylar_cap():
     for x in cell_x:
         for y in (-TERM_OFF, TERM_OFF):
             t -= cyl_z(x, y, z0 - 1, z0 + LINER + 1, CAP_R)
-        t -= box(x - 6, x + 6, -12, 12, z0 - 1, z0 + LINER + 1)            # window over the LF105 safety vent (top-face centre, between the poles): the sheet must not cover the vent ⚠️ vent outline from the EVE drawing not re-read
+        t -= box(x - 11, x + 11, -12, 12, z0 - 1, z0 + LINER + 1)          # window over the LF105 safety vent, a round Ø18.2 between the poles (EVE rev E fig. 7, scaled; Chris's photo 21 Dec agrees): was x ±6 until 24 Dec, which covered 22 % of it
     for x in ep_x:
         t -= box(x - EP_T / 2 - 0.2, x + EP_T / 2 + 2, -80, 80, z0 - 1, z0 + LINER + 1)
     return t
@@ -1092,8 +1092,9 @@ def deck1_screws():
 
 def charger():
     b = box(CHG_X0, CHG_X1, CHG_Y0, CHG_Y1, Z_D1, Z_D1 + CHG[2])
-    b -= box(CHG_X0 - 1, CHG_X0 + 4, 6.0, 50.0, Z_D1 + 8, Z_D1 + 30)       # DC terminal block recess (rear) ⚠️ position
-    b -= box(CHG_X1 - 4, CHG_X1 + 1, 36.0, 64.0, Z_D1 + 12, Z_D1 + 36)     # C14 inlet recess (front, +y half) ⚠️ position
+    # NPB-360-SPEC 2026-07-06 p. 5, scaled at 7.125 px/mm (drawing ±1 mm), 24 Dec
+    b -= box(CHG_X0 - 1, CHG_X0 + 4, CHG_TB_Y - 13.0, CHG_TB_Y + 13.0, 229.5, 253.3)       # DC terminal block opening (rear)
+    b -= box(CHG_X1 - 4, CHG_X1 + 1, CHG_C14[0] - 14.0, CHG_C14[0] + 14.0, CHG_C14[1] - 12.0, CHG_C14[1] + 12.0)     # C14 inlet recess (front, +y half), earth pin up
     for x in CHG_BRX:
         b -= cyl_y(x, CHG_Y0 - 1, CHG_Y0 + 5.0, Z_D1 + CHG_BRZ, 1.5)
     return b
@@ -1103,7 +1104,8 @@ def chg_brackets():
     out = []
     for x in CHG_BRX:
         b = box(x - 7, x + 7, CHG_Y0 - 1.6, CHG_Y0, Z_D1, Z_D1 + CHG_BRZ + 6.0) + box(x - 7, x + 7, CHG_Y0 - 22.0, CHG_Y0, Z_D1, Z_D1 + 1.6)
-        b -= cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, Z_D1 + CHG_BRZ, 1.7) + cyl_z(x, CHG_Y0 - CHG_FOOT, Z_D1 - 1, Z_D1 + 3, 1.7)
+        z_ = Z_D1 + CHG_BRZ                                                # upright slot 3.4 x 7.4: the charger's hole height is only scaled from a photo, ±2 mm of play (24 Dec)
+        b -= cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, z_ - 2, 1.7) + cyl_y(x, CHG_Y0 - 3, CHG_Y0 + 1, z_ + 2, 1.7) + box(x - 1.7, x + 1.7, CHG_Y0 - 3, CHG_Y0 + 1, z_ - 2, z_ + 2) + cyl_z(x, CHG_Y0 - CHG_FOOT, Z_D1 - 1, Z_D1 + 3, 1.7)
         out.append(b)
     return Compound(out)
 
@@ -1111,12 +1113,19 @@ def chg_pads():
     """2 McMaster 95495K65 dome bumpers (Ø7.9 x 1.98, PU 65A, -18..82 °C ⚠️ bench: charger top < 75 °C at full charge, else 5781T113 silicone 93 °C) on the charger's +y top; 0.32 under deck 2 (2.3 space)."""
     return Compound([cyl_z(x, CHG_Y1 - 8.0, Z_D1 + CHG[2], Z_D1 + CHG[2] + 1.98, 3.95) for x in (CHG_X0 + 62.0, CHG_X0 + 130.0)])            # clear of the inverter screw heads (x -80, 94)
 
-CHG_VPOS = (CHG_X0 + 2.0, 38.0, 240.0)                           # V+ / V- screw terminals ⚠️ positions unread
-CHG_VNEG = (CHG_X0 + 2.0, 18.0, 240.0)
+# Output block Dinkle DT-66-B11W-02 (11 mm pitch, 24.6 wide, 21 deep, 9.2 between barriers, wires in from above or below, strip 12-13, M4, 1.2-1.7 N·m): the
+# clamp seat is level with the case end, the barriers stand 12.6 mm out of it. SPEC p. 5: V+ nearer the +y side, screws at y 50.8 / 39.8, z 242.
+CHG_TB_Y = 45.3; CHG_C14 = (50.0, 240.7)                         # block centre y; mains inlet centre y, z
+CHG_VPOS = (CHG_X0 - 2.5, CHG_TB_Y + 5.5, 242.0)                 # wire centre line (OD 4.45) under the clamp screw, lying on the seat
+CHG_VNEG = (CHG_X0 - 2.5, CHG_TB_Y - 5.5, 242.0)
 
 def charger_tb():
-    return {"term_chg_tb": box(CHG_X0 + 2.0, CHG_X0 + 4.0, 9.0, 47.0, 232.0, 248.0),
-            "term_chg_c14": box(CHG_X1 - 4.0, CHG_X1 - 2.0, 37.0, 63.0, 235.0, 255.0)}
+    tb = box(CHG_X0 + 0.1, CHG_X0 + 3.9, CHG_TB_Y - 12.3, CHG_TB_Y + 12.3, 231.0, 252.0)
+    for y0, y1 in ((-12.3, -10.1), (-0.9, 0.9), (10.1, 12.3)):   # the three barriers
+        tb += box(CHG_X0 - 12.6, CHG_X0 + 0.1, CHG_TB_Y + y0, CHG_TB_Y + y1, 230.4, 252.6)
+    return {"term_chg_tb": tb,
+            "term_chg_c14": box(CHG_X1 - 4.0, CHG_X1 - 2.0, CHG_C14[0] - 13.0, CHG_C14[0] + 13.0, CHG_C14[1] - 10.0, CHG_C14[1] + 10.0),
+            "term_chg_switch": box(CHG_X1, CHG_X1 + 1.7, -4.6, 10.4, 244.4, 266.2)}        # mains rocker I / O: on (I) and taped before it is buried
 
 def charger_screws():
     foot = [cyl_z(x, y, Z_DECK1 - 2.0, Z_DECK1, 2.8) + cyl_z(x, y, Z_DECK1, Z_DECK1 + 14.0, 1.45) + (cyl_z(x, y, Z_D1 + 1.6, Z_D1 + 5.6, 3.1) - cyl_z(x, y, Z_D1 + 1, Z_D1 + 6, 1.45)) for (x, y) in CHG_SCREW_XY]
@@ -1125,8 +1134,8 @@ def charger_screws():
 
 def inverter():
     b = box(INV_X0, INV_X1, INV_Y0, INV_Y1, Z_INVB, Z_INVT)
-    b -= box(INV_X0 - 1, INV_X0 + 3, -14.0, 53.0, Z_INVB + 8, Z_INVB + 26)     # DC end: TB1, CN100, CN301
-    b -= box(INV_X1 - 3, INV_X1 + 1, 54.0, 75.0, Z_INVB + 9, Z_INVB + 22)      # AC end: CN500
+    b -= box(INV_X0 - 1, INV_X0 + 7, -14.0, 53.0, Z_INVB + 1.6, Z_INVT - 1.5)     # DC end, open over the PCB to the cover (photo IMG_2200): TB1, CN100, CN301
+    b -= box(INV_X1 - 12, INV_X1 + 1, 44.0, 69.0, Z_INVB + 1.6, Z_INVT - 1.5)     # AC end, open over the PCB to the cover (photo IMG_2199): CN500
     for (x, y) in INV_SCREW_XY:
         b -= cyl_z(x, y, Z_INVB - 1, Z_INVT + 1, 3.6)                # corner hole and driver path from above: the cover is notched at all 4 corners (SPEC p. 6 top view)
     return b
@@ -1311,7 +1320,7 @@ def build(harness=True):
     p["screws_inv"] = inverter_screws()
     p["spacers_inv"] = inverter_spacers()
     p["fan_8015"] = fan()
-    p["flex_strip"] = box(XR, XR + 0.06, 56.5, 68.5, 200.0, 325.0)      # black film tape on the rear plate behind the flex riser (MB-16, Chris "Film strip"); 0.06 thick ⚠️ part not chosen
+    p["flex_strip"] = box(XR, XR + 0.06, 56.5, 68.5, 200.0, 325.0)      # black film tape on the rear plate behind the flex riser (MB-16, Chris "Film strip"); 0.06 thick: Chris's Kapton, 12.7 wide (24 Dec)
     p["screws_fan"] = fan_screws()
     p.update(bms())
     for k, v in lid_connectors().items():

@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: fresh 3D export and wire check running, then all CAD checks side by side; independent review of the SendCutSend parts running alongside
-Blockers: none for the CAD. Chris withdrew the measurement requests on 24 Dec ("You have all the information you need")
-Next step: fix what the checks and the review list, commit and push, cable lengths to harness, new SCS cart
+Current task: Blender set of the final design; draft of all 36 views is queued on the graphics card. A last fresh parts-to-orders check runs beside it
+Blockers: none for the design. Chris pays the orders: MB-28, MB-30, MB-31, MB-32, MB-54, MB-55
+Next step: look at the draft views, fix colours or cameras, render all at 2400 px, post to MB-52, MB-53 and MB-39; open the tools question at about 07:30; morning summary for Chris
 
-Last result: the 04:42 UTC export had crashed on the P1b lead and the run went on with old 3D files; fixed, runs now stop on that. Busbar DXFs with the halfway taps exported (24 Dec, 05:05 UTC)
+Last result: 24 Dec 03:43 Vancouver: full check round 3 CLEAN; 23 cutting files unchanged; four carts re-read at 03:46 and posted as ready to pay
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
