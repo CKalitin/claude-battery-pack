@@ -27,12 +27,12 @@ The flex was ordered bare (NX-board14), so Chris solders its five thermistors (`
 
 | Where | Part | DigiKey no. | Qty | Each | Line |
 |---|---|---|---|---|---|
-| **Flex TH1-TH5 (needed)**, + 5 spares | [Murata NCU18XH103F6SRB](https://www.digikey.ca/en/products/detail/murata-electronics/NCU18XH103F6SRB/7243451) | 490-18139-1-ND | 10 | 0.176 | 1.76 |
+| **Flex TH1-TH5 (needed)**, + 5 for the bench flex, + 5 spares | [Murata NCU18XH103F6SRB](https://www.digikey.ca/en/products/detail/murata-electronics/NCU18XH103F6SRB/7243451) | 490-18139-1-ND | 15 | 0.176 | 2.64 |
 | Flex F1-F5, fallback if a copper neck opens; leave the pads empty otherwise | [Vishay MFU0603FF00500P500](https://www.digikey.ca/en/products/detail/vishay/MFU0603FF00500P500/1202600) | 749-MFU0603FF00500P500CT-ND | 5 | 0.53 | 2.65 |
 | BMS F201 spare fuses, 5 A | [Schurter 0001.2511](https://www.digikey.ca/en/products/detail/schurter-inc/0001-2511/639705) | 486-1785-ND | 2 more (3 in all) | 1.66 | 3.32 |
 | BMS F202 spare fuses, 2 A | [Schurter 0001.2507](https://www.digikey.ca/en/products/detail/schurter-inc/0001-2507/639706) | 486-1768-ND | 2 more (3 in all) | 1.57 | 3.14 |
-| **Total to add** | | | | | **10.87** |
+| **Total to add** | | | | | **11.75** |
 
 - Without the thermistors the BMS sees open sensors and pulls DCHG low, which stops charging (`../bms/design/bringup.md` step 8).
 - **No stencil, solder paste or programmer needed:** the fabs do the fine-pitch parts, and the ESP32 is flashed over a USB-C data cable.
-- **Bench parts for bring-up, in no cart** (Chris may have them): resistors 4 x 1 k and 5 x 10 k (cell simulator and sensor inputs), 12 ohm 20 W and 91 ohm 3 W (test loads), RTV for staking R_BLEED, flux, flush cutters.
+- **Bench parts for bring-up, in no cart** (Chris may have them): resistors 4 x 1 k (cell simulator on a spare flex, `../bms/design/bringup.md`: no flat cable, breakout or 10 k resistors), 12 ohm 20 W and 91 ohm 3 W (test loads), RTV for staking R_BLEED, flux, flush cutters.
