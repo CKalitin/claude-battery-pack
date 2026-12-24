@@ -1,18 +1,14 @@
-# Handoff: main-battery (24 Dec 2026, 14:58 Vancouver)
-
-**Goal now.** A build plan for v17 option D that fits **one night**. Chris, 24 Dec 14:54, on seeing 100 hours: "Holy fuck 100 hours?????? I have the requirement of a one night build for a reason. If it's mainly like PCB testing that's ok and can be done when it comes in, otherwise not al all". So: PCB soldering, flashing and testing may sit outside the night. Nothing else may be assumed to.
-
-**Current answer.** The full plan (`docs/build-plan/`, 16 sections, 99 h by first-time estimates) is drafted and committed. Split: PCB 19.5 h; physical build 51.3 h; parcels, tools, cells, bought-part tests 18.6 h; first power and load tests 10 h. It is the detailed reference; the one-night plan is being cut from it.
-
-**Exact next step (ops message 1697, in this order).**
-1. Hours split to ops (sent 14:58).
-2. Re-plan the physical build and the checks for one night: per step delete, merge, buy ready-made, do in parallel, or replace a duplicate check. Honest times for someone who crimps and solders well.
-3. Challenge each 24 h wait at its source (all are our own rule; EVE gives none).
-4. Name changes to the unpaid SendCutSend and DigiKey carts that save build time, with cost, before he pays.
-Never drop a real safety check, a live-cell precaution or a wait a source requires. What can't fit: list with hours and the design or order change that would remove it; that is Chris's decision (an issue).
-
-**Also running.** A blind check of every bar and cell direction from the CAD (ops wants the result at once). Pictures: stopped on Chris's order.
-
-**Rules easy to forget.** Repo is public; private data in `~/private-info/battery/`. Never pay or order. Every question to Chris is an issue. Run `issue` only from the repo folder. SendCutSend order under USD 2,000 (now 1,878.26). No DigiKey stock counts.
-
-**Where.** `docs/build-plan/` (`sittings.py` prints hours, `build_doc.py` makes the PDF), scratchpad `/tmp/claude-1001/s/865490562701/scratchpad/bp`. Orders: MB-28 DigiKey, MB-30 McMaster, MB-31 SendCutSend, MB-32 Bolt Depot, MB-54, MB-55; tools MB-56; build plan MB-58.
+# main-battery handoff (24 Dec 2026, 15:10 Vancouver)
+**Goal:** Chris requires a ONE-NIGHT build (hard requirement, 24 Dec); only PCB soldering and testing may sit outside it.
+**Current answer:** it doesn't fit. An independent estimate from the step list: 27 h likely, 37 h bad case, two people; about 22 h builder. The earlier 8.4 h is void. Module, assembly, closing and first power alone are about 800 builder minutes; the target is 420 likely.
+**Next step (ops 1719, 1727):** one ranked list to ops: minutes saved, cost, delivery, recheck, safety. Versions (a) strict night, (b) sub-assemblies on board-test days. Features Chris asked for are listed, not cut. Live bars come first in a session. No safety check dropped. If nothing safe reaches 420, say so and give the smallest number of sessions. Then a blind re-estimate. ops puts ONE question to Chris.
+**Running:** full CAD check with 25.5 mm series bars (log ~/renders/full_run.log; a .summary older than the log is the previous run). Helpers write to /tmp/claude-1001/s/865490562701/scratchpad/bp/{oneway,cuts,blind,night}/.
+**Uncommitted on purpose:** cad/tower17.py (BAR_W 25.5) until the check is clean; then DXFs, cart with M3 taps, price, bom_v17.py, bom.md, README step 00, + to - 10 mm, case 7 mm, flex holes.
+**Orders:** none paid. SendCutSend (MB-31) on HOLD: parts are changing. MB-52's list must show the hold.
+**Design facts found today**
+- In-bar fits flipped and then bypasses the 250 A fuse: needs a one-way shape.
+- Lid earth stud: at (167.5, 60) only one ring direction is free. About (122, 42) takes four single PN18-8R-C (model, not routed).
+- Cable vendor can make every lead (harness: USD 500 to 550 a set, about 3 weeks, estimates); drawing rev AI on hold until the design settles; send harness both ends, angle, route length, slack.
+- firmware can hold 40 A until cleared and stop a charge after 8 h (EVE 4.3.2); both need Chris's yes. A released pack image is a precondition for the night.
+**Detailed plan:** docs/build-plan/ (long reference; the one-night plan is cut from it later). Pictures are stopped; cad/draw_build_figs.py output is drafts only.
+**Waiting on Chris:** orders MB-52, tools MB-56, shunt plug type (ops asks), PCB-30, MB-29 fuses, Docan's arrival mail.
