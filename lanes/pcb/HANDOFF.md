@@ -18,7 +18,7 @@
 2. Cables rev AA (22 Dec) reviewed and pushed: C10-C14 HOME BUILD, buy list (CAD 212 parts, 180 tools) on MB-44, cleared to order.
    - C10 and C05's 22 AWG AC_SENSE share one DNF10 on relay pin 30: sample crimps, 356 N / 36 N pull, Q5-3X-3/8 strain relief.
 3. C05 (vendor) is PROVISIONAL only for a push-on current rating: Panduit gives none for DNF18-250FIB-M; TE 108-2043 download gave 403. Then quote C05 (email needs Chris's OK).
-4. NextPCB cables, all 7: USD 484.86 for 1 set, 956.52 for 2 (PCB-30). PCBWay pending; put the choice to Chris by about 29 Dec (NextPCB coupon expires about 31 Dec).
+4. NextPCB cables, all 7: USD 484.86 for 1 set, 956.52 for 2 (PCB-30). PCBWay quoted older drawings 18 Dec; revised price pending. C06, C09, C16 and home-build C13/C14 on hold for main-battery's run (MB-52). Flex vs thinner cells: last section of flex/design.md.
 
 ## Where things are
 - Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.
