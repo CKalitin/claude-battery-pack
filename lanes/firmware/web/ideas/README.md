@@ -11,3 +11,12 @@ Working sketches for Chris, made-up data. Source of the design rules: Tufte, The
 - Dropped: numbers plotted as their own marks (round 1 idea 4, "took it a little bit too far"), now plain hourly bars; the box plot (idea 3), now one row per pair in mV from the average.
 - Added: when will it be empty.
 - The explosion gaps (80, 215 and 95 mm) are invented to show the layers.
+
+## Round 3 (2026-12-24, after Chris's notes on round 2)
+- Time sheet: regular clock ticks, events in their own row (crowded ones become a count); click and drag zooms (two fingers on touch), Zoom out or double-click steps back; energy bars and cell balance follow the zoom.
+- Busy stretches: where the current swings over a third of its range 5 times or more within 12 px, the lines become a band (lowest to highest) with the average.
+- White-grid bars, which he loved, now in seven charts: energy by hour and by day, typical day, energy by power, hours by charge level, hours by temperature, daily peak.
+- Runway also for charging. First-screen text breaks by fact. Sag: zeros marked on the scales, no lines. Contactor see-through so the current is visible behind it.
+- Cell voltages: BQ76952 is specified to 5 mV at 25 °C and 10 mV from 0 to 60 °C (SLUSE13B, VCELL(ACC)), so a spread of a few mV is within its error.
+- Data is invented; temperatures are a first-order lag (90 min, 0.18 °C per A), not a thermal model.
+- Later: a better drawing of the shunt.
