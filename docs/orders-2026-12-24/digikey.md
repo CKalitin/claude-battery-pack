@@ -1,6 +1,6 @@
 # DigiKey.ca list, 24 December 2026
 
-**58 lines. The live cart, read back 24 Dec: subtotal CAD 871.40, total CAD 973.96 with tax, shipping free (over CAD 100),** no added fees, every line "Immediate". The green/yellow 18 AWG went from 6 to 9 ft on 24 Dec, so the longest earth lead can be made a second time. A limit on shipping to Canada could still show at checkout ⚠️.
+**62 lines. The live cart, read back 24 Dec 14:42 Vancouver: subtotal CAD 872.99, total CAD 975.74 with tax, shipping free (over CAD 100),** no added fees, every line "Immediate". Added at 14:41 for the board tests: a 470 µF capacitor and 100 k, 10 k and 100 Ω resistors, CAD 1.59. The green/yellow 18 AWG went from 6 to 9 ft on 24 Dec, so the longest earth lead can be made a second time. A limit on shipping to Canada could still show at checkout ⚠️.
 
 
 ## Hand-fit parts and hardware (MB-28 lines, fan removed)
@@ -85,6 +85,10 @@
 | 4.7 mF | Rubycon 25PK4700MEFC16X25 | 1189-1732-ND | 1 | 3.1900 | 3.19 | 1 | in stock, 24 Dec | Bench, bringup.md step 14: precharge load capacitor | 4,700 µF, 25 V, 85 °C, radial through-hole; seen up to 14.6 V. Polarised |
 | 4.7 ohm | Ohmite TUW10J4R7E | TUW10J4R7E-ND | 1 | 2.6800 | 2.68 | 1 | in stock, 24 Dec | Bench, step 18: LED output load of about 1 A | 1.06 A and 5.3 W at 5 V, 5.5 W at 5.1 V; rated 10 W. Runs hot: keep it off the bench surface |
 | 2.2 M | YAGEO MFR-25FRF52-2M2 | 13-MFR-25FRF52-2M2CT-ND | 2 | 0.1700 | 0.34 | 1 | in stock, 24 Dec | Bench, step 20: insulation fault test | 1 %, 0.25 W, axial; cut tape, no reel fee |
+| 470 µF | Rubycon 25PK470MEFC8X11.5 | 1189-1733-ND | 1 | 0.6900 | 0.69 | 1 | in stock, 24 Dec | Bench, bringup.md step 17a: small output capacitor (0.5 mF case) | 25 V, ±20 %, radial, polarised |
+| 100 k | YAGEO MFR-25FRF52-100K | 13-MFR-25FRF52-100KCT-ND | 2 | 0.1500 | 0.30 | 1 | in stock, 24 Dec | LED board bring-up step 10, insulation check | 1 %, 0.25 W, axial; 1 spare |
+| 10 k | YAGEO MFR-25FRF52-10K | 13-MFR-25FRF52-10KCT-ND | 2 | 0.1500 | 0.30 | 1 | in stock, 24 Dec | the same | 1 spare |
+| 100 ohm | Stackpole RNF14FTD100R | RNF14FTD100RCT-ND | 2 | 0.1500 | 0.30 | 1 | in stock, 24 Dec | the same | 1 %, 0.25 W, axial; 1 spare |
 
 ## Not in the cart
 
