@@ -344,6 +344,9 @@ def build(solids=True):
     a = spl([e_load, tuple(np.array(e_load) + 2.0 * np.array(DIRS["w_h2_load_a"][0])), (64.4, -24.9, 285.3), (78.3, -27.4, 285.6), (90.3, -32.2, 291.0), (90.4, -53.0, 314.9), (xl, j3[1] - 5.0, j3[2]), (xl, j3[1], j3[2])])      # between the inverter and the charger fuse, whose lift-out space stays free
     rec("H2", "LOAD+: 2151 inverter-stud ring -> J3-4 (2 A fuse on the board)", wire("w_h2_load_a", a, rb(1, "18")))
     a = [e_gnd, (-133.5, -29.0, 262.5), (-130.0, -26.5, 274.0), (-122.0, -27.0, 286.0), (-104.0, -26.4, 290.6), (0.0, -26.4, 290.6), (14.0, -26.0, 298.0), (40.0, -24.6, 312.0), (78.0, -23.6, 314.0), (90.0, -24.0, 314.0), (xg, -31.0, 314.0), (xg, -40.0, 316.0), (xg, -46.0, 320.0), (xg, -45.0, 326.0), (xg, j3[1], j3[2])]
+    # 24 Dec: along the -y side at z 290-318, over node B and beside the coil pair, 1.3 mm or more to everything. The old lane beside the inverter (y -25) had no room for the real 2.8 mm wire.
+    DRESSED.add("w_h2_gnd"); g0_, g1_ = np.array(e_gnd, float), np.array((xg, j3[1], j3[2]), float); d0_, d1_ = (np.array(x, float) for x in DIRS["w_h2_gnd"][:2])
+    a = spl([tuple(g0_), tuple(g0_ + 3.0 * d0_), (-137.6, -25.2, 263.9), (-140.6, -39.2, 289.9), (-100.5, -53.5, 289.4), (-49.2, -65.3, 303.4), (-22.1, -67.9, 305.7), (20.7, -73.1, 315.4), (59.0, -74.8, 318.1), (88.8, -64.1, 319.8), tuple(g1_ + 5.0 * d1_), tuple(g1_)], 200)
     rec("H2", "GND: node-A ring -> J3-6", wire("w_h2_gnd", a, rb(1, "18")))
 
     # H2b: IMD chassis reference, J3-4 -> M4 ring on the rear plate's -y PE bond stud (bare thread, BOND_PLATE["RA"])
