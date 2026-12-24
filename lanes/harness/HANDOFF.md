@@ -11,7 +11,7 @@ The rev AH emails on the card were never sent; Chris was told to leave the quest
 
 Mail watches: `WAITING.md`, sponsorship mail included.
 
-**One-night build (24 Dec, main-battery 1705):** all cables may go ready-made in one request, rev AI. Draft: `ai-full-set-draft.txt` beside the emails above. **On hold** (main-battery 1728): design changes coming, no length is final. Likely: lid stud moves, four PN18-8R-C on it, one wire each; C16's plug passes the outlet hole one way (0.27 a side); C15's inlet parks over the converter-side wall (not swept). Chris must OK the text, and that he no longer builds C03, C10-C15, C17.
+**One-night build (24 Dec, main-battery 1705):** all cables may go ready-made in one request, rev AI. Draft: `ai-full-set-draft.txt` beside the emails above. **On hold** (main-battery 1728): design changes coming, no length is final. Lid stud with four PN18-8R-C: lengths in `cables/README.md`, provisional (1805); C16's plug passes the outlet hole one way (0.27 a side); C15's inlet parks over the converter-side wall (not swept). Chris must OK the text, and that he no longer builds C03, C10-C15, C17.
 
 ## Prices (USD)
 - **NextPCB, 7 cables:** 484.86 for 1 set (≈ 549 delivered ⚠️), 956.52 for 2.
