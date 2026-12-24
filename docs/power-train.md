@@ -325,3 +325,31 @@ Temperatures in °C at the end of a full discharge (71 min at 175 A). Bay air: 3
 - **What moves the answer:** joint resistance (5 to 30 µΩ each, strap 84 to 98 °C), cooling on the air side (82 to 92), contactor resistance (0.13 to 0.4 mΩ, 81 to 91). All good to all bad: 70 to 113 °C.
 - **To prove on the bench:** thermocouples on the strap's fuse end and on A1 during the 175 A run.
 - Sources: [Blue Sea 5189 with its curve](https://www.bluesea.com/products/5189) ✓, [Littelfuse CF8](https://static.rapidonline.com/pdf/10-3178_v1.pdf) ✓, [Littelfuse MEGA 32 V](https://static6.arrow.com/aropdfconversion/4bf988a6de07e0fc52b65bd4ac67039124e3e126/littelfusedatasheet298mega32vr40.pdf), [GV14](https://assets.rs-online.com/v1678788940/Datasheets/4a0bae0e7fd498f7fa40bdf0da3a02c0.pdf), [5-minute epoxy](https://itwperformancepolymers.com/wp-content/uploads/5-Minute-Epoxy-TDS-v3-.pdf).
+
+### Without airflow, and with repeated bursts (24 Dec 2026, asked by firmware)
+
+**Without airflow 175 A is too much, and that is probably the normal case.** The fan hangs on the inverter's CN100. The inverter's manual (NTS/NTU, 5.1.2) says the fan stops in saving mode, and SW4 puts it in saving mode below 10 W. ⚠️ Not measured on this model; the bench check is build plan 8.3 step 13. Script: `nofan.py`. ⚠️ Box air 42 K over the room at 175 A, scaled with current squared, is an assumption.
+
+| No airflow, end of a full discharge | Hottest joint, room 25 °C | Hottest joint, room 40 °C |
+|---|---|---|
+| 120 A | 68 °C | 83 °C |
+| 140 A | 82 °C | 97 °C |
+| 150 A | 89 °C | 105 °C |
+| 157 A (today's firmware cap) | 95 °C | 111 °C |
+| 175 A | 112 °C | 127 °C |
+
+- With 30 °C rise instead of 42: 175 A gives 102 and 117 °C, 157 A gives 87 and 103 °C.
+- **A flat limit that needs no fan: 140 A** (under 100 °C in a 40 °C room). A 300 A, 30 s burst from there peaks at 103 °C (room 25) and 120 °C (room 40) at the fuse.
+- **Keeping the inverter awake** instead costs about 10 W all the time and leaves 120 V on the outlet. A fan sensor adds a part and doesn't cool anything.
+- Decided by the temperature run (build plan 13.11), done with the inverter idle. Any new limit is Chris's decision: he asked for 175 A.
+
+**Repeated bursts inside the firmware's budget are safe for the joints as far as the model goes** (`duty.py`, 30 min from hot, fan running). The budget keeps the rms current at 175 A.
+
+| Pattern | Strap / fuse peak, room 25 °C | Room 40 °C |
+|---|---|---|
+| One burst, then 175 A | 108 / 111 °C | 125 / 128 °C |
+| 300 A 30 s, 0 A 58 s, repeated | 108 / 112 °C | 125 / 129 °C |
+| 300 A 30 s, 170 A until refilled (1,033 s) | 108 / 111 °C | 125 / 128 °C |
+| 300 A 30 s, 174 A 58 s: more than the budget allows | 140 / 144 °C | 157 / 161 °C |
+
+With every joint bad, the first repeated pattern reaches 141 / 147 °C in a 25 °C room. The fuse's own ageing under repeated 120 % pulses isn't covered: no maker data.
