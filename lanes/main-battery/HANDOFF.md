@@ -1,31 +1,27 @@
-# main-battery handoff (24 Dec 2026, rewritten)
+# main-battery handoff (24 Dec 2026, 04:00 UTC, rewritten)
 **Goal:** the Claude battery pack, v17 option D. See `README.md`, `decisions.md`, `versions/v17-option-d/README.md`.
 
-**Current answer:** NOT ready to order. Both final reviews (24 Dec, MB-52) say NOT RELEASABLE. Nothing may be paid or cut: MB-31, MB-44 and MB-48 are on hold.
+**Current answer:** NOT ready to order. Both final reviews (`docs/reviews/2026-12-24-final-*.md`) say NOT RELEASABLE. MB-31, MB-44, MB-48 on hold. The full list for Chris (risks, fixed, worries, what he measures) is the last post on MB-52.
 
-## Exact next step: redesign (item 1 modelled 24 Dec, being checked; 2 and 3 not started)
-Reviews: `docs/reviews/2026-12-24-final-fab.md`, `-build.md`.
-1. **Cell thickness:** model CELL_T 36.7; EVE rev E 36.35 +/-0.50 (checked). Keep the enclosure and front datum fixed (STACK_L also sets TRAY_X and XL0), move cells and rear end plate, slot the rear features and pack busbars. Final value needs Chris's clamped-stack measurement.
-2. **Inverter:** no base plate (checked, spec p. 6 and photo). Spacers >= 3 mm, screws from above into deck 2; keep deck 2's height. maker-rules row 72 is a false PASS. Re-check BMS tails to inverter >= 7 mm.
-3. **C13/C14:** two 10 AWG each (2 x 2 PP45, 2 x 40 A fuses); choose the pack-end ring.
-4. Mylar cap holes, G10 floor slots, pack-bar seat height: fab M1 to M3, still to check myself.
-5. Full run, new lengths to pcb (C16, C06, C09, C02), rebuild the SCS cart, fresh review.
-Waiting on Chris (MB-52): stack, terminal and collar measurements; inverter continuity (CN500-1 to DC minus beeps = delete C16's FG). Flex (pcb): fine as is if the 8 bare cells measure >= 290.7 mm; below that, move the busbar M3 taps to x -110.86, -73.91, 0, 73.91, 110.86 about T3 and keep T3 to J201 within +0/-2.6 mm. Send pcb the number. Later: one-evening build plan (decisions.md, 24 Dec).
+## Hold
+**No CPU-heavy work, one-process included, until ops says continue** (game stream). C13 routing is frozen (SIGSTOP). Then: `cad/out_tower17/paused_route/resume.sh` (kills the expired time limiter first), about 15 min. Job gone after a reboot: `ROUTE_OUT=<arcs_r.json there> route_arcs.py 1 w_p3,w_p3b`.
 
-## How the power leads work now
-- C10 to C14 are straight runs and true arcs at 3 x OD (R 13.4). Corner points: `cad/harness17_arcs.json`, found by `cad/route_arcs.py`. `harness17.DRESSED` keeps `wire_router.py` from moving them.
-- If an end moves by more than 0.1 mm, `harness17.py` prints "ends moved, re-run route_arcs.py".
+## Next steps
+1. Results land in the scratchpad's `arcs_r.json` (C11 `w_p1b` done, C13 `w_p3`, `w_p3b`). Merge with C14's second wire, `w_p4b`, from `paused_route/ear_route.json`, into `cad/harness17_arcs.json`.
+2. Lists still without the new parts (`spacers_inv`, `bolt_nodeC`, `nut_nodeC`, `lug_*_inv_b`, second PP45s and wires): features17, assembly_v17, clearance_v17, fasteners17, bom_v17, export_web17, maker-rules row 72. Deck 2 cable-tie anchor holes at (-47, -23) fail the register.
+3. Antenna to the lid at (56, -47): conditions in `docs/harnesses.md` H7; `ant_parts`, plate_rear, `lid()`, `flats17.lid_flat`, README 10a/10b/14/18, `spec/interface.md` lines 31 and 62 (tell pcb).
+4. Full run (`SKIP_ROUTE=1 bash cad/full_run.sh`, `heavy-run --alone`), then lengths C06, C09, C13, C14, C16 to pcb, new SCS cart, fresh review.
+5. Later: one-evening build plan (decisions.md, 24 Dec).
 
-## Open threads
+**CAD edits above are uncommitted** (tower17, bay17, harness17, route_arcs, export_web17). Never add `out/`.
 
-- **Public repo:** vendor prices are public; emails, names, order numbers and addresses go in `private/`. Never rewrite the public history (Chris, MB-51).
-- **Antenna stub:** Abracon PRO-EX-348. Thread depth 5.8 mm is read by scale ⚠️; signal check at first power-up, lid closed.
-- **Review leftovers (MB-47/48):** relay twist test; outlet lead anchoring ⚠️; clearance WARNING must fail, with a positive control; PE rule prints 2, not 2.5; A2 trunk bend 0.8 x OD; SCS lid re-quote (FH-M4-12); DigiKey cart rebuild.
+## Facts
+- Cells: 291.4 mm in total; flex needs >= 290.7 clamped and a suitable order (`docs/cells.md`).
+- C14: node B at 110 deg and the new M5 at (-45.5, -66.5). C13: 2151 inverter stud at 237 and 315 deg. Wires stacked in the slot at y -27, z 283.8, 288.9, 294.0.
+- Leads are true arcs, R 13.4, corner points in `cad/harness17_arcs.json`; "ends moved" means re-run `route_arcs.py`.
+- Review leftovers: SB175 D-flat direction, relay twist test, clearance WARNING must fail, PE rule prints 2 not 2.5, A2 bend, stack-tolerance and G10-fit checks.
 
-## Where things are
-- **CAD:** `cad/tower17.py`, `bay17.py`, `harness17.py`, `run_tower17.py`, `clearance_v17.py`, `assembly_v17.py`, `export_web17.py`. Labels: `cad/labels.py`.
-- **Skills:** `skills/mech-design`, `skills/mech-review`.
-- **Private:** `private` (link into CKalitin/private-info): vendor mail, order details, SCS quote CSV. This repo is PUBLIC.
+## Waiting on Chris (MB-52)
+Cell and inverter measurements listed there. If CN500-1 beeps to DC minus, delete C16's FG wire. Send pcb the clamped length.
 
-## Rules that bite
-- Every build publishes. `git pull --no-rebase --no-edit`. Full runs: `heavy-run --alone`.
+This repo is PUBLIC: private details only in `~/private-info/battery/`. Never rewrite its history.

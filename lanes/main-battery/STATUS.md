@@ -4,7 +4,7 @@ Current task: C13 wire routing is PAUSED (24 Dec, 03:27 UTC) for the game stream
 Blockers: Chris: photo of the caliper fully closed, clamped length of the 8 cells, stud-to-stud distance, inverter continuity checks (MB-52). ops: no CPU-heavy work at all, one-process included, until it says continue (24 Dec, 03:38 UTC)
 Next step: after ops says continue: finish the C13 routes, copy arcs_r.json and the C14 route in ear_route.json into cad/harness17_arcs.json, full run, routes and five lengths to pcb, antenna on the lid, new cart
 
-Last result: C14 second wire fits with its own M5 bolt on the negative busbar (docs/harnesses.md); parts checked one by one, full run still to do
+Last result: full review list for Chris posted on MB-52; C14 second wire fits with its own M5 bolt on the negative busbar, full run still to do
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.
