@@ -1,0 +1,10 @@
+# Waiting for
+
+Written by `watch-for` from the live list; don't edit. Each line can be set up again with the command below it. Times are Mountain.
+
+- **W-23** PCBWay cable price (PCB-30), until 2027-01-22
+  - `watch-for mail 'PCBWay cable price (PCB-30)' --from pcbway.com --subject 'cable assemblies'`
+- **W-24** NextPCB cable mail (PCB-30), until 2027-01-22
+  - `watch-for mail 'NextPCB cable mail (PCB-30)' --from nextpcb.com --subject cable`
+- **W-25** NextPCB cable quote (PCB-30), until 2027-01-22
+  - `watch-for mail 'NextPCB cable quote (PCB-30)' --from nextpcb.com --subject 'quotation c0'`
