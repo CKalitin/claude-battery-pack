@@ -1,6 +1,6 @@
 # pcb handoff (24 Dec 2026)
 
-**Goal:** the pack's PCBs (BMS, front LED board, flex sense harness), plus their vendor orders and quotes. Chris's words: `decisions.md`. History: `~/private-info/battery/pcb/from-repo-20261219/lane-private/` (not in git: this repo is public).
+**Goal:** the pack's PCBs (BMS, front LED board, flex sense harness), plus their vendor orders and quotes. Chris's words: `decisions.md`.
 
 ## Where things stand
 - **BMS:** paid at PCBWay 16 Dec (PW-board19 / PW-asm20), ships about 8 Jan.
@@ -13,7 +13,7 @@
 
 ## Next steps
 - **Bring-up order: final for the build plan** (main-battery told 24 Dec). Step numbers stay; tell main-battery about any later text change. Firmware still owes: ALERT fix (steps 11 to 18), plain, OTP and reset-test builds, LOAD+ printed per pulse, settings printed at boot, the time limit for bench 9, the `bq id` fix (until then and after: console never on real cells) and an RST_SHUT pulse command for bench 28.
-- **When firmware confirms its `out gv14` change is in** (not before): add a named test lead to steps 11, 11b, 15 (`crash … gv14` too): 1 kΩ, ≥ 0.5 W, J203 pin 2 to 4, bank off; off again before 13, 14, 21b (forgotten = P1-P4 "not tested", close refused). I4 = line I1r of `test` with the resistor on (P1-P4 skipped). Then tell main-battery.
+- **When firmware confirms its `out gv14` change is in** (not before): add a named test lead to steps 11, 11b, 15 (`crash … gv14` too): 1 kΩ, ≥ 0.5 W, J203 pin 2 to 4, bank off; off again before 13, 14, 21b (forgotten = P1-P4 "not tested", close refused).  Same change: 9a and before 9: `bq id`, then `bq ram`; console supply max 13.3 V after OTP; `shut` for bench 28. I4 moves to step 13 (`test`, I1r), so the lead is always off for `test`. Then tell main-battery.
 - **BQ host watchdog:** FW-9, waiting for Chris. No OTP change before a yes, firmware's handling and the RAM trial (bench check 23); then rows in `parts/bq76952.md` 7.3, fresh review, firmware regenerates `otp_table.h`.
 0. LED and flex shipping, est. 28 Dec: post on PCB-22.
 1. Cells C00 and C02 go at the two ends of the stack (flex, done).
