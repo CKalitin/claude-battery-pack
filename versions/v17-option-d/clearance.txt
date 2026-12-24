@@ -18,6 +18,15 @@ v17 clearance check (cad/clearance_v17.py)
       shunt_bar              body_half_A                 8.9 mm
       shunt_pcb              body_half_A                 8.9 mm
       bus_pack_neg           so_deck1                   10.7 mm
+--- series bars and cell studs to chassis: minimum 7.3 mm  (rule >= 7: PASS)
+      bus_A                  module_endplates            7.3 mm
+      bus_C                  module_endplates            7.3 mm
+      screws_term            charger_npb360              7.6 mm
+      screws_term            screws_chg                  7.7 mm
+      bus_A                  so_deck1                    8.1 mm
+      bus_A                  tnuts                      11.1 mm
+      bus_C                  so_deck1                   12.3 mm
+      bus_A                  screws_deck1               13.9 mm
 --- pack copper to series bars: minimum 11.6 mm  (info)
       bus_pack_neg           bus_B                      11.6 mm
       bus_pack_pos           bus_B                      11.6 mm

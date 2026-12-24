@@ -104,7 +104,7 @@ def bay_copper():
 def bay_plate():
     pl = box(-150.0, 152.0, -t.FY, -20.0, Z_PL, Z_P0) + box(136.0, 152.0, -20.0, 7.0, Z_PL, Z_P0)
     pl -= box(147.8, 153.0, -80.0, -66.5, Z_PL - 1, Z_P0 + 1)                      # LED board header (x 149.1, y -77.9..-68.2): the plate is lowered past it
-    pl -= box(-151.0, -111.0, -73.0, -46.0, Z_PL - 1, Z_P0 + 1)                      # pack- riser / flange / node A head
+    pl -= box(-151.0, -111.0, -80.0, -46.0, Z_PL - 1, Z_P0 + 1)                      # pack- riser / flange / node A head; out to the edge since 24 Dec (final-mech M1): the 6 mm strip left there held nothing and had 0.02 mm to the body-A wall ring's sleeve
     pl -= box(PP_X0 - 2.0, PP_X1 + 2.0, PP_YE - 1.5, -19.0, Z_PL - 1, Z_P0 + 1)        # notch for the rotated pack+ step (MB-17)
     pl -= cyl_z(*t.D2_POST_XY[0], Z_PL - 1, Z_P0 + 1, 5.3) + cyl_z(*t.D2_POST_XY[2], Z_PL - 1, Z_P0 + 1, 5.7)                               # passage for the deck-2 post
     holes = [(T1, 9.5), (T2, 9.5)]                                 # Ø19 relief: the GV14 nut + DIN 6796 disc bear on the copper, no G10 in the clamp (hwbom review J14, 2026-12-03)

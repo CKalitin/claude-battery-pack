@@ -222,7 +222,7 @@ Prices read on the sellers' pages, 24 Dec 2026.
 
 Amazon.ca is blocked for the browser tool, so no Amazon price here was read on its page. The 10 A bond tests use the bench supply.
 
-## Can Loctite 243 replace 222 on the antenna nut (step 17e)?
+## Can Loctite 243 replace 222 on the antenna nut (step 17 (k))?
 
 **Yes, in my judgement; delete 222.** 243 is rated for plated and stainless metals and is made to come apart with hand tools. It holds harder: about 20 to 26 N·m breakaway on an M10 steel test bolt, against about 6 for 222 ([243 data](https://henkel-adhesives.com/uk/en/product/threadlockers/loctite_243.html)). Use one small drop, keep it off the nylon washers and the centre contact, and hold the inner hex with the second wrench when removing the nut, or the coax twists. I found no data for this small plated thread.
 

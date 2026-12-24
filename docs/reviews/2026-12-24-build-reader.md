@@ -112,3 +112,46 @@ The older rev/ folder has no report on the build steps. By reading the README at
 | Minor 3 (1.0 N·m on 22 mm standoffs), 13 (issue text) | Not re-read |
 
 None of my MAJOR 3 to 10 is settled there.
+
+---
+# Re-check (24 Dec 2026, README at commit 21e3e6d3)
+
+**MAJOR 1 to 10 and MINOR 1 to 10 are fixed in the text; MINOR 11 stays by choice. No BLOCKER. Three MAJOR traps: R1 and R3 come from the new wording, R2 was there before and I missed it. No cut part, wire or fastener changes. One tool is on no list (R6).**
+
+## MAJOR
+**R1. Step 0c, "Hold the flex over them before any nut goes on". CONFIRMED by reading.**
+- It contradicts the same paragraph ("one at a time", voltage after each bar) and the safety note (one bar open at a time). To hold the flex over all three, all three bars must lie loose on live cells.
+- The flex's rings then touch live copper while its tail fingers are bare; the Kapton comes only in step 1. The flex also has 5 rings, and the two pack bars are not on yet, so "every ring" can't be checked.
+- Fix: delete the sentence. The "B" mark and the written directions are enough. If the check is wanted: after the third bar is tightened, fingers taped first, three rings only.
+
+**R2. The antenna jack (i2) comes before (j), and (j) puts the lid flat on its support. CONFIRMED from the earlier review's lengths; not re-measured by me.**
+- With the lid flat, the coax needs about 354 mm and has 300. It reaches only with the lid tipped up (276 to 288 mm). After (i2) the jack is fixed in the lid, then (j) works on the strap, J1, C16 and the case reading with the "lid still on its support". Laying it flat pulls the U.FL off the ESP32.
+- The "Closing again" text puts the jack after the strap and J1, a different order.
+- Fix: in both places, one order: strap, J1, C16 and case reading with the lid flat; then tip the lid up and fit the jack; then straight over the pack, J8, lower. Keep the cardboard over the copper while the jack nut is handled.
+
+**R3. Step 19: feeling the relay push-ons after the lid is off can pass a bad joint. PLAUSIBLE.**
+- Before a hand gets there: cord out, board off, antenna, six screws, coax tie, jack, CN500, J8, lid turned. That is several minutes, and a small push-on cools in that time.
+- Fix: tape a thermocouple to the pin-30 push-on's insulation before the lid closes, as step 20 does on the inverter, and read it during the 30 min. This also saves one lid opening.
+
+## MINOR
+- **R4. Step 15 order.** The sleeve on the strap is described after "8 N·m; torque stripe" and "From here the strap is live". A tired reader fits it bare. Move "Before it goes in, slide heat-shrink ..." to the start of the step.
+- **R5. Wall cord in the outlet.** The heading still says "all before a wall cord ever goes in". Say "before the inlet is ever connected to the wall", and end (i) with "take the cord out of the outlet": its C13 end fits the pack's own inlet. For the 10 A earth test, measure the cord's own earth wire first and subtract it: about 2 m of 18 AWG is about 0.04 Ω of the 0.1 Ω limit.
+- **R6. Thermocouples.** Step 20 uses one on the inverter, then one on the strap foot and one on the bar. I found none in the order lists, tool lists or BOM. Ask Chris if he has a two-channel meter. An uninsulated tip on live copper must not share a grounded meter.
+- **R7. Step 1 retorque.** "Again at 24 h with the pack-bar nuts" stands after the sentence in which that 24 h wait is already over. Put the sense screws in before the wait.
+- **R8. Step 19 does not say how the charge is started,** or that it depends on bring-up step 24 (Wi-Fi with the lid closed). At about 20 A, two thirds of 210 Ah takes about 7 h: say so, since he must stay with it.
+- **R9. Step 20 retorque.** The strap nuts are under Kapton: say peel and renew. Node A (8 N·m, full pack current) is not named: add it, or say why not.
+- **R10. Block without its fuse (step 8).** The stud is dead, but the block's metal strap, where the fuse sits, and its M10 nut stay at pack +. One strip of Kapton until step 15.
+- **R11. Letters.** (f) is missing and (i2) is odd; nothing is lost. Stale outside the README: `docs/maker-rules.md` line 73 "step 17b" (now 20), `docs/orders-2026-12-24/other-shops.md` line 225 "step 17e" (now i2).
+
+## What was asked
+| Question | Answer |
+|---|---|
+| Does anything in steps 8 to 15 or bringup.md need the 5191 stud live? | No. Bring-up 22 wants B+ on J203, which arrives with the ring at step 15 |
+| Can fuse and strap go in at step 15 with every lead in place? | Yes: stored service sweeps (assembly-check.txt lines 104 and 107) are CLEAR and are the same moves reversed. Sockets for both nuts clear (lines 97, 98). Not re-run |
+| Stack on the stud | Same as the model: fuse top z 280.3, strap to 283.5, ring to 284.3, nut to 292.4, stud end 297.5. About 5 mm of thread is left |
+| Stud dead without the fuse? | Blue Sea calls it an "isolated stud design"; no page I found says more. Meter the stud to pack − at step 8: 0 V |
+| Outlet tests through the cord | Right method; wording R5 |
+| J1 in step 20 | Right. Tightening does not break the B+ contact, and a loosened nut means J1 out first |
+| Step 20 current | 400 W is about 35 to 40 A at 12 to 13 V. "About 40 A" is right |
+
+All of R1 to R11 are applied in the README (main-battery, 24 Dec), R6 (thermocouples) goes into the tools question MB-56.
