@@ -4,8 +4,6 @@
 
 What changed: the lid's earth joint is four single rings instead of one splice ring, so PN18-8R-C (298-15509-ND) went from 4 to **10** (6 fitted, 1 for the trial crimp, 3 spare) and TE 35605 (A27279-ND) came out.
 
-Not in it: the fuse and two 1N4007 diodes for running the fan from the pack, still in review (docs/cooling.md).
-
 
 ## Hand-fit parts and hardware (MB-28 lines, fan removed)
 
