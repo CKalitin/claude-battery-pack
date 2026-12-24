@@ -230,14 +230,14 @@ if __name__ == "__main__":
                      "ledboard", "panel_inlet", "bus_B"))
         jpg("v17p_05_section.png")
     if want("optc"):                                    # MB-34 option C: charge slot on the top pixel row, external antenna on the rear plate
-        shot("v17d_01_front.png", "C2 front: full hole grid (596), charge slot on row 33", M, view=(1.0, -0.42, 0.22),
+        shot("v17d_01_front.png", "front: 618 holes, charge row on top (MB-57)", M, view=(1.0, -0.42, 0.22),
              focal=(60, 0, 175), dist=900, labels=False)
         jpg("v17d_01_front.png")
         shot("v17d_02_rear.png", "Option C rear: Wi-Fi antenna on an insulated RP-SMA bulkhead (grid node k 30, j 3)", M, view=(-1.0, -0.55, 0.3),
              focal=(-150, -10, 200), dist=900, labels=False)
         jpg("v17d_02_rear.png")
     if want("optc") or want("band"):
-        shot("v17d_03_front_band.png", "C2 front top band: 3.2 mm charge slot on row 33 (21 slot LEDs), full hole grid below", M, view=(1.0, -0.38, 0.12),
+        shot("v17d_03_front_band.png", "front top band: charge row of 21 holes, full grid below (MB-57)", M, view=(1.0, -0.38, 0.12),
              focal=(177, -30, 296), dist=200, labels=False)
         jpg("v17d_03_front_band.png")
     if want("optc"):

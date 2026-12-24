@@ -114,4 +114,4 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
 parts not in any step: []
 sweeps whose geometry engine raised (not checked): 0
 OVERALL: PASS
-(520 s)
+(590 s)

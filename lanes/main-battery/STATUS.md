@@ -1,11 +1,11 @@
 # main-battery status
 
-Current task: front plate top row, dots or bar: waiting for Chris on MB-57; SendCutSend (MB-31) on hold
-Blockers: Chris: pay the six orders on MB-52 (Bolt Depot by 10:00, DigiKey by 11:00 today); tools question MB-56
-Next step: after his answer on MB-57: A/B = change tower17 plate()/front_holes and features17 ((32,1) exception), full check, swap the plate in the SCS cart, requote on MB-31; C = release MB-31
+Current task: none; front plate change (MB-57) finished and released
+Blockers: Chris: pay the six orders on MB-52; tools question MB-56
+Next step: answer Chris; optional: redraw the studio pictures that show the front (old charge slot)
 
-Last result: 24 Dec 08:06, five pictures corrected, booklet of 33 replaced on MB-39, lid-off picture on MB-52
-Idle-ok: waiting on Chris: MB-57, orders on MB-52, tools on MB-56
+Last result: 24 Dec 11:19, full check CLEAN with 618 round holes; SendCutSend cart 22 lines, USD 1,878.26, released on MB-31
+Idle-ok: waiting on Chris: orders on MB-52, tools on MB-56
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

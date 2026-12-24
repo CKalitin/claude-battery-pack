@@ -4,6 +4,8 @@
 
 ## 1. SendCutSend (sponsorship cap 2,000): live cart 2026-12-04, from `cad/bom_v17.py`
 
+**Superseded for ordering:** the current cart is `versions/v17-option-d/bom.md`: 22 lines, USD 1,878.26, read live 2026-12-24. The table below is the 4 Dec quote, kept as history. The front plate is now 618 round holes with no charge slot (MB-57).
+
 | Part | Qty | Each | Total | Basis | |
 |---|---|---|---|---|---|
 | body_half_A (5052 .063, 12 bends, gloss red, 8 M4 taps, 4 S-M3-0 clinch nuts) | 1 | 174.25 | 174.25 | live SCS cart 2026-12-04 (v17b_body_half_A): 8 x 90 + 4 x 30 deg bends DOWN, 4 S-M3-0 install UP (head on the inner face), 8 M4 taps, Gloss Red, no DFM warning | ✓ |

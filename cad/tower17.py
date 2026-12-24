@@ -180,7 +180,7 @@ SCREW_CLR = 5.5                                                  # plate holes f
 def node(k, j):
     return GRID_Y0 + j * PITCH, ZB + k * PITCH
 MID_K = 19                                                       # z 187.8 (was k 15, z 156.7): the tab blocked the upper rear rods when the cells swell (review 2026-11-30)
-TOP_SCREW_K = 35                                                 # z 312.35: above the LED board and the charge slot
+TOP_SCREW_K = 35                                                 # z 312.35: above the LED board and the charge row
 SCREW_KJ = [(0, 0), (0, COLS - 1), (0, (COLS - 1) // 2), (MID_K, 0), (MID_K, COLS - 1), (TOP_SCREW_K, 0), (TOP_SCREW_K, COLS - 1)]
 TOP_DZ = -2.0                                                    # top screw row 2.0 mm below its grid node: top body tab relief 1.5 mm from the 30 deg lip bend (SCS 0.76; pass 11 M4); -3.6 hit the old light pipe (deleted 2026-12-04, MB-34 option C)
 def _sn(k, j):
@@ -196,11 +196,10 @@ ANT_XY = (56.0, -47.0)                                           # antenna jack 
 ANT_HOLE = 8.3                                                   # Keystone 7687 shoulder Ø7.87 + coat + float
 ANT_THREAD, ANT_TAIL = 11.4, 15.0                                # CSI-RGFB drawing rev D: thread from the hex face; ferrule + heat shrink ⚠️ by scale
 ANT_TAIL_Z = LID_IN - (1.63 - 0.81) - 2.6 - ANT_TAIL                  # where the free coax starts, pointing down
-# Charge bar (MB-34 option C, 2026-12-04): a 3.2 mm slot in the front plate centred on the TOP PIXEL ROW (k 33). Its 10 lit pixels (k + j even:
-# j 1, 3 .. 19 on pcb's LED board) shine through the white diffuser into the slot: a 10-segment charge bar. The old clear-acrylic light pipe
-# (pipe_f, slot at z 303.4) had no light source since tower17 (review-frontstack BLOCKER 1) and is deleted; no other part sits in the slot.
-CHG_K = ROWS_F - 1                                               # 33: top pixel row
-CHG_Z, CHG_SLOT = ZB + CHG_K * PITCH, 3.2                        # z 296.78, slot 295.18-298.38 (3.8 mm web to the row-32 holes)
+# Charge row (MB-57, Chris 2026-12-24: "Option A, dots gap filled"): the top pixel row (k 33, z 296.78) is 21 round holes like the rest, one over
+# each of its LEDs; firmware shows the charge there. Before (MB-34 option C, 4 Dec): a 155.6 x 3.2 slot over the same LEDs; before that an acrylic
+# light pipe with no light source (review-frontstack BLOCKER 1).
+NO_LED_KJ = (32, 1)                                              # the one hole with no LED: the LED board's J1 pin 1 is 1.2 mm from it. Cut for the look (MB-57)
 LED_TOP = ZB + (ROWS_F - 1) * PITCH + 6.6 - 0.118 * IN / 2 - 1.0  # 300.88: LED board / diffuser top edge, unchanged from pcb's released board (was tied to the pipe)
 TAB_H = 8.0                                                         # was 10: top tab 3.3 mm from the 30 deg lip bend (pass 11 M4); M4 tap edge 2.35 mm
 TAB_TAP = 3.41                                                    # SCS M4 tap drawn size
@@ -240,12 +239,10 @@ def pixel_kj():
     return [(k, j) for k in range(ROWS_F) for j in range(COLS) if (k + j) % 2 == 0 and (k, j) not in skip and not near_screw(*node(k, j), HOLE_D)]
 
 def front_holes():
-    """C2 (MB-34, Chris 2026-12-04: "I want all 600 LEDs"): every grid hole of master kept, an LED behind each (pcb re-spin). Row CHG_K is the
-    charge slot instead of holes (its 21 nodes are slot LEDs); node (32, 1) dropped: the LED board's J1 header pin is behind it.
-    = spec/c2_front_nodes.json "matrix" (596), checked by features17.py."""
+    """Every grid node but the text and the screw surrounds: 618 holes (MB-34 "I want all 600 LEDs", MB-57 "dots gap filled"). An LED behind each
+    (spec/c2_front_nodes.json, 617: 596 "matrix" and the 21 of the charge row) except NO_LED_KJ. Checked by features17.py."""
     skip = text_mask()
-    return [node(k, j) for k in range(ROWS_F) for j in range(COLS)
-            if k != CHG_K and (k, j) != (32, 1) and (k, j) not in skip and not near_screw(*node(k, j), HOLE_D)]
+    return [node(k, j) for k in range(ROWS_F) for j in range(COLS) if (k, j) not in skip and not near_screw(*node(k, j), HOLE_D)]
 
 PANEL_Y = 81.8                                                   # LED board / diffuser half-width (drops in past the lips)
 def air_holes():
@@ -609,9 +606,6 @@ def plate(front):
         if not front:
             with Locations(*FAN_SCREW_YZ):
                 Circle(3.0, mode=Mode.SUBTRACT)                                 # fan screws from outside: M5 x 10 thread-former (McMaster 99461A977, S9) through a coated hole: Ø6.0 (was Ø5.5, carts review 2026-12-04)
-        if front:
-            with Locations((0, CHG_Z)):
-                SlotCenterToCenter(2 * abs(GRID_Y0) - CHG_SLOT, CHG_SLOT, mode=Mode.SUBTRACT)      # charge bar over the top pixel row
     p = extrude(sk.sketch, amount=PT)
     return p.moved(Location((XF, 0, 0))) if front else p.mirror(Plane.YZ).moved(Location((XR, 0, 0)))
 
