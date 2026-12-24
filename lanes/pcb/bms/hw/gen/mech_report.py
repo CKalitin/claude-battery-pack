@@ -42,7 +42,7 @@ for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
     side = {"left": "-x", "right": "+x", "top": "+y", "bottom": "-y"}.get(a[0], "?") if a else "?"
     desc = fp.GetFieldText("Description") if fp.HasField("Description") else ""
     print(f"| {ref} | {desc} | {fp.GetValue()} | {x0}...{x1} | {y0}...{y1} | {side} |")
-print("\nTHT tail rectangles (all plated holes and pegs of each part, pack x/y; tails <= 2.76 mm below the board):\n")
+print("\nTHT tail rectangles (all plated holes and pegs of each part, pack x/y; tails <= 2.76 mm below the board as delivered, cut to <= 0.7 mm by hand since 2026-12-24, see fab-notes.md):\n")
 print("| Ref | x | y |")
 print("|---|---|---|")
 for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):

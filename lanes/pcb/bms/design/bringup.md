@@ -6,7 +6,7 @@ Tools: current-limited supply, DMM, oscilloscope, USB-C lead, cell simulator (4 
 
 | # | Do | Pass | If not |
 |---|---|---|---|
-| 0 | Inspect: polarity (D301, D302, D303, D902, D1201, U401 pin 1, J201 lever), no bridges at U401, U501, U301; DMM ohms: B+ to GND, +5V, +3V3, LOAD+ to GND, REG2 (C415) to GND, CHASSIS to each | no short: > 1 kΩ on every rail (B+ reads through the IMD divider, MΩ) | find it |
+| 0 | Underside: every conducting tail cut to 0.7 mm maximum, solder included, checked with a gauge (steps in `../hw/fab-notes.md`, "Hand-soldering at home"). Inspect: polarity (D301, D302, D303, D902, D1201, U401 pin 1, J201 lever), no bridges at U401, U501, U301; DMM ohms: B+ to GND, +5V, +3V3, LOAD+ to GND, REG2 (C415) to GND, CHASSIS to each | no short: > 1 kΩ on every rail (B+ reads through the IMD divider, MΩ) | find it |
 | 1 | B+ 12.0 V, limit 50 mA, nothing else. Button not pressed | draw < 1 mA; +5V 0 V, REG1 0 V (SHUTDOWN) ⚠️ | BQ or TVS |
 | 2 | USB only, no B+ | +3V3 3.20-3.40 V; V_LDO ≥ 3.9 V at a 4.40 V source; +5V < 0.3 V; B+ < 0.1 V; LED rail off; both gates < 0.1 V (bench 4, 5b) | back-feed: stop |
 | 3 | USB only: flash the ESP32, console on USB-JTAG, UART0 log off | enumerates; IDF "hello"; boot from flash after a reset | IO0/EN pads |
