@@ -1,40 +1,53 @@
 ## 8. Bench checks of the bought parts
 
-At the end of this section every bought part has been switched on, measured and set, and the ones that can't be reached later are right. You need the parcels from section 4 and the bench supply from 3.5. Step 8.3 also needs cables C13 and C14 from section 6, steps 8.11 and 8.14 the vendor's cables. All 14 steps take about 4 h 20 min. You can stop after any step. No cell is used here: keep the cells covered and out of reach.
+At the end of this section every bought part has been switched on, measured and set, and the ones that can't be reached later are right. You need the parcels from section 4 and the bench supply from 3.5. Step 8.3 also needs cables C13 and C14 from section 6, steps 8.11 and 8.14 the vendor's cables. All 14 steps take about 4 h 25 min. You can stop after any step. No cell is used here: keep the cells covered and out of reach.
 
-Two steps have mains voltage on the bench: 8.1 and 8.3. Read section 2 again before them, and have a second person in the house.
+Two steps have mains voltage on the bench: 8.1 and 8.3. Read section 2 again before them, and have a second person in the room.
 
 ### 8.1 Charger: set it to 14.2 V
-*README 0a · 30 min · live: 120 V AC at the wall cord and inside the charger; 14 V at its two screws*
+*README 0a · 35 min · live: 120 V AC at the wall cord and inside the charger; 14 V at its two screws*
 
-**Why:** the factory setting (three stages, 14.4 V) is wrong for this pack, and two stages alone gives 13.8 V. <!-- src: README 0a "Charger settings" --> Once deck 2 is on, neither the switch nor the trimmer can be reached.
+⚠️ **Never tried on this charger.** MEAN WELL doesn't state outright that it gives a voltage with nothing connected. Its manual limits the no-battery cut-off to the 450 W model and larger, so it should. <!-- src: NPB/NPP manual Ver 13 p.70, 8.1.7 -->
+
+**Why:** the factory setting is three stages and 14.4 V, wrong for this pack. Once deck 2 is on, neither the switch nor the trimmer can be reached.
+
+**Second person:** in the room, because there is mains on the bench.
 
 **Have ready**
 - Charger [CHG], wall cord [P15], Kapton tape
-- 12 Ω, 50 W resistor [R12], screwed to a piece of bare metal, with two leads. Only needed if there is no voltage
+- For the fallback only: 12 Ω, 50 W resistor [R12], screwed to a piece of bare metal, with two clip leads
 
-**Tools:** multimeter, small insulated screwdriver, clip leads for the meter
+**Tools:** multimeter with clip leads, small insulated screwdriver, a wooden stick
 
-The end with the screw terminals has, on its left from top to bottom: status light, slide switch marked "3 stage 2", trimmer "Io Adj.", trimmer "Vo Adj.". The other end has the rocker switch and the mains inlet. <!-- src: MEAN WELL NPB manual p.27 panel drawing -->
+The end with the screw terminals has, on its left from top to bottom: status light, slide switch marked "3 stage 2", trimmer "Io Adj.", trimmer "Vo Adj.". The other end has the rocker switch and the mains inlet. <!-- src: NPB manual p.27 panel drawing -->
 
-1. Nothing is connected to the output screws. Cord out.
-2. Push the slide switch to the **2** side, with a plastic or wooden stick. <!-- src: NPB manual 5.2.1 -->
-3. Clip the meter to V+ and V−, set to DC volts. The clips mustn't touch each other or the case.
-4. Rocker to **0**. Cord into the charger first, then into the wall.
-5. One hand behind your back. Rocker to **I**.
-6. Read the voltage for 10 s: a steady 13.8 or 14.4 V is good. Then turn **Vo Adj.** slowly until the meter shows **14.20 V**. Don't touch Io Adj.: it sets the charging current, and it stays at 20 A as delivered.
-7. Wait 2 minutes, read again, correct if needed. Write the value on the record sheet.
-8. Rocker to 0. Pull the cord out of the **wall**, then out of the charger.
-9. Wait until the meter shows 0 V. Take the clips off.
-10. Rocker to **I**. Lay one strip of Kapton over it, so that nothing can knock it off. Also one strip over the slide switch.
+1. Wall cord out. Nothing on the output screws.
+2. Push the slide switch to the **2** side with the stick. **This comes first:** it changes the voltage you trim from.
+3. Clip the meter to V+ (red) and V− (black), DC volts. Pull at both clips: neither may slip, touch the other or touch the case.
+4. Rocker to **I**. One strip of Kapton over it, so that nothing can knock it off.
+5. Cord into the charger, then into the wall. One hand behind your back. From here the wall plug is your switch.
+6. **Go or no go:** watch for 10 s. A steady **13.8 V or 14.4 V** is good. MEAN WELL's two documents disagree on which. Write down yours: ____ V. <!-- src: NPB-360 spec 2026-07-06 p.4 (13.8), manual p.39 (14.4) -->
+7. Turn **Vo Adj.** slowly to **14.20 V**. Its range is 10.5 to 15.2 V. Don't touch Io Adj.: that is the charging current, and it stays as delivered. <!-- src: NPB-360 spec -->
+8. Pull the cord from the wall. Wait 10 s. Plug in again and read: ____ V.
+9. Cord out of the wall, then out of the charger. Watch the meter until it is under 1 V. Take the clips off.
+10. Kapton over the slide switch and Vo Adj. Write "14.2 V, 2-stage" and the date on the charger.
 
-**Check:** 14.15 to 14.25 V at V+ and V−, red probe on V+. The rocker shows I under the tape.
-**If it's wrong:** no voltage: rocker, cord, wall socket, in that order. If they're fine, the charger may want a load. ⚠️ MEAN WELL doesn't say outright that this model gives a voltage with nothing connected. Switch off, unplug, wait for 0 V, join the 12 Ω resistor to V+ and V−, and start again from action 4. It carries 1.2 A and gets hot: 17 W. Don't touch it, and lay it on nothing that burns. <!-- src: README 0a, NPB/NPP manual 8.1.7 --> The light is red while charging and green when full; no light means a fault. ⚠️ The maker doesn't say which one it shows with nothing connected. <!-- src: NPB manual 4.2 --> It stops below 14.2 V: the slide switch isn't fully over.
-**Stop if:** it can't be brought under 14.6 V. That is the pack's upper limit.
+**No steady voltage in action 6?** Then it may want a load:
 
-From now on: whenever a battery is on the charger's output, it is connected **before** the wall cord goes in. MEAN WELL asks for the charger to be off while the battery is being connected, and a battery the wrong way round blows a fuse inside the charger. <!-- src: NPB manual p.5 and spec reverse polarity -->
+1. Cord out of the wall. Wait until the meter shows under 1 V.
+2. Clip the 12 Ω resistor across V+ and V−, beside the meter. It must be screwed to metal: it takes 1.2 A and 17 W, and it is rated for only 14 W in free air.
+3. Cord in, repeat actions 6 and 7 in **under a minute**, cord out. Don't touch the resistor: it gets hot.
+4. Need longer? Let it cool for 10 minutes between tries.
 
-![Charger's terminal end: status light, slide switch, two trimmers, V+ and V−](fig/charger-settings.png)
+Don't use the bench supply as a stand-in battery. Most supplies can't take current in.
+
+**Check:** 14.15 to 14.25 V, the same after the second start.
+**If it's wrong:** nothing with the resistor either: check rocker, cord and wall socket. The second reading differs by more than 0.05 V: trim again and repeat 8. It ends below 14.2 V: the slide switch isn't fully over.
+**Stop if:** the voltage wanders, or can't be brought under 14.6 V, the pack's upper limit. Send the charger back.
+
+**Right way round, later in the pack:** V+ to the relay's lead, V− to the shunt side. A battery connected backwards blows a fuse **inside** the charger, and it goes to the maker. <!-- src: NPB/NPP manual p.69 -->
+
+![Charger's terminal end: status light, slide switch at 2, two trimmers, V+ and V−](fig/charger-settings.png)
 
 ### 8.2 Charger: side screws by hand
 *README 2 · 10 min · live: nothing, cord out*
@@ -59,6 +72,8 @@ From now on: whenever a battery is on the charger's output, it is connected **be
 *README 0a · 40 min · live: **120 V AC** at the inverter's output from step 7 to step 11*
 
 **Why:** the maker doesn't say whether the inverter's neutral is tied to its case. If it is, one hand on the live wire and one on the case is a full shock circuit, and the outlet needs a GFCI. ⚠️ Only measuring answers it.
+
+**Second person:** in the room, because 120 V stands on open metal.
 
 **Have ready**
 - Inverter [INV], cables C13 and C14 (from section 6), cable C16 [V16] if it's here
@@ -129,7 +144,7 @@ From now on: whenever a battery is on the charger's output, it is connected **be
 2. Run both flanged nuts down by hand and off again. Measure the flange: at most **18.5 mm** across. <!-- src: hardware-bom.md J12 -->
 3. Measure how far each stud stands above its copper face: about 16.8 mm (±0.5). <!-- src: Sensata GV14 sheet 72.5 - 55.7 -->
 4. Look at the leads: red is X1, plus; black is X2, minus. About 380 mm long.
-5. Find the marks beside the two studs. Sensata's sheet calls them T1 and T2; section 9 calls them A1 and A2. ⚠️ Which names are printed on the body isn't known. Write **A1** beside T1 and **A2** beside T2 with the paint marker. If nothing is printed, stand the contactor up with its leads toward you and photograph it for the design agent before section 9. <!-- src: Sensata GV14 sheet; A1/A2 names in docs/contactor-mounting.md -->
+5. Find the marks beside the two studs: A1 (+) and A2 (−). Go over them with the paint marker. **They matter:** the maker rates the contacts for switching off current that flows from A1 to A2. ⚠️ Another drawing on the same sheet says T1 and T2. If the body shows those, or nothing, photograph it for the design agent before section 9. <!-- src: Sensata GV14 sheet, application notes -->
 
 **Check:** the straightedge touches both copper faces and no plastic. Light under it only over the plastic.
 **If it's wrong:** plastic stands proud: photograph it with the straightedge on. Don't file the part. Nuts missing from the box: Bolt Depot 12010 fits. <!-- src: hardware-bom.md J12 -->
@@ -190,14 +205,17 @@ Later, measure the coil on the board's own plug again in section 7. On the recor
 6. At 12 V read the current: about 0.13 A.
 7. Turn down slowly. It opens somewhere above 1.6 V.
 8. Take the supply off with its output button, not by pulling a clip: the coil gives a kick when it's cut.
-9. Push the yellow push-on onto tab 30, then pull it off with your hand. It should need a firm pull. Hold the relay's body, not the tabs.
-10. Lay an M4 × 12 button head in the ear's hole. The head must cover the edge of the hole all round: it is 7.6 mm across.
+9. Compare the tabs with your readings from 6.1a. TE's drawing says 6.3 × 0.8 mm, but only the calipers prove it for this relay. Not measured yet? Do it now, **before any push-on is crimped**.
+10. Push the yellow push-on onto tab 30, then pull it off with your hand. It should need a firm pull. Hold the relay's body, not the tabs.
+11. Lay an M4 × 12 button head in the ear's hole. The head must cover the edge of the hole all round: it is 7.6 mm across.
+
+**Right way round, later:** the ear lies on deck 2 and the tabs face the converters. 30 and 87 swapped still works; a coil lead on 30 or 87 doesn't, and the ohm reading in action 2 shows it.
 
 **Check:** 81 to 99 Ω, closes by 7.2 V, opens above 1.6 V, push-on tight.
 **If it's wrong:** push-on slides on loosely: the tab is 4.8 mm, wrong relay, swap it. The screw head falls into the ear: put a spare M4 washer under it in section 11. <!-- src: README 9a -->
 **Stop if:** it doesn't open. A relay that sticks can't end a charge.
 
-![Relay with its four tabs numbered](fig/relay-tabs.png)
+![Relay from the pin side with 30, 85, 86 and 87 marked](fig/06_relay_pins.png)
 
 ### 8.8 Tesla shunt
 *README 5 · 20 min · live: up to 10 A at under 1 V*
@@ -210,8 +228,8 @@ Later, measure the coil on the board's own plug again in section 7. On the recor
 **Tools:** multimeter, bench supply, two M8 bolts with nuts, magnifier
 
 1. Look at the small board, its connector and the lead: no crack, no bent pin.
-2. Count the lead's plug: ten places, eight filled.
-3. Beep between the lead's contact **6** and the copper bar: joined. That is ground. <!-- src: tesla-shunt.md pin map -->
+2. Look at the lead's plug: 2 × 4 or 2 × 5. Step 6.23 says what each means. The contact numbers below are those at the shunt's own connector.
+3. Beep between contact **6** (ground, black on our drawing) and the copper bar: joined. That is ground. <!-- src: tesla-shunt.md pin map -->
 4. Contact **1** (5 V) to the bar: must not beep.
 5. Bolt the supply's leads to the bar's two holes, output at 10 A as in 3.5.
 6. Millivolt probes on the bar itself, just inside the two bolts. Read, then off.

@@ -12,8 +12,8 @@ for f in sorted(glob.glob(f"{H}/[0-9][0-9]-*.md")):
         m = re.match(r"### (\d+\.\d+[a-z]?)\s+(.*)", l)
         if m: cur = m[1]; steps.append([cur, m[2].strip(), 0, ""]); continue
         if cur is None: continue
-        t = re.match(r"\*(.+?) · (\d+) min(?:utes)?\b(.*)\*\s*$", l)
-        if t: steps[-1][2] = int(t[2]); steps[-1][3] = t[1]
+        t = re.match(r"\*(?:.*?· )?(?:about )?(\d+) min\b", l)
+        if t and not steps[-1][2]: steps[-1][2] = int(t[1])
         if not l.lstrip().startswith("|"):
             for c, q in re.findall(r"\[([A-Z][A-Za-z0-9]*)\] ×\s?(\d+)", l): use.setdefault(c, []).append((cur, int(q)))
             for v in re.findall(r"\*\*([^*]*?\d(?:\.\d+)? N·m[^*]*)\*\*", l):

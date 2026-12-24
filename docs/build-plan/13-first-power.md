@@ -1,6 +1,6 @@
 ## 13. First power
 
-At the end of this section the pack has run a load, charged from the wall to full, run 400 W for an hour, and had its joints tightened a second time. Section 12 must be finished, with every box of the gate in 12.24 inside its limit. Your hands are busy for about 8 h in all. The waits are longer: the first charge takes about 7 h, and you stay with it. After each step you can stop: one press opens the contactor, 10 s on the button switches the board off, and the wall cord goes in another room.
+At the end of this section the pack has run a load, charged from the wall to full, run 400 W for an hour, and had its joints tightened a second time. Section 12 must be finished, with every box of the gate in 12.24 inside its limit. Your hands are busy for about 9 h 30 min in all. The waits are longer: the first charge takes about 7 h, and you stay with it. After each step you can stop: one press opens the contactor, 10 s on the button switches the board off, and the wall cord goes in another room.
 
 <!-- src: whole section: versions/v17-option-d/README.md steps 19 and 20, "Before you plug anything"; bringup.md steps 22 to 24; firmware core/pack_core.h and .c. Times are the writer's estimates -->
 
@@ -144,7 +144,7 @@ One probe alone reads nothing, because of the shutters. Push both in together. H
 
 1. Contactor open. Outlet empty. Close.
 2. Listen: the inverter's hum or its fan. Smell for a minute at the front grill.
-3. Outlet, AC volts, both probes together: about 120 V. `____ V`
+3. Outlet, AC volts, both probes together: about 120 V. In saving mode the reading may jump about without a load. Then read it again with the lamp on. `____ V`
 4. Each slot against the earth hole. This inverter floats: expect about 60 V each. `____ V, ____ V` <!-- src: README 0a: L to FG and N to FG both near 60 V means floating -->
 5. Page: current with the inverter running and no load. `____ A`. This is the pack's own draw.
 6. Open the contactor. The outlet falls to 0 V.
@@ -152,7 +152,7 @@ One probe alone reads nothing, because of the shutters. Push both in together. H
 8. Run it for 20 min. Page: current out about lamp watts divided by 12, plus the own draw. `____ A`
 9. Read probe 2, on the inverter's case, every 5 min: `____ / ____ / ____ / ____ °C`
 
-The inverter has a saving mode, and it's switched on. It sends short pulses until it notices a load. ⚠️ How small a load it notices isn't in our files. A small LED lamp may blink or stay dark. Try a larger one before you call it a fault. <!-- src: README 0a: SW4 on, saving mode -->
+The inverter has a saving mode, and it's switched on. It sends short pulses until it notices a load. It needs a load of about 10 to 15 W to wake up. A small LED lamp may blink or stay dark. If you can see the inverter's light through the grill: green is running, orange is saving mode or switched off by the remote, red is a fault. <!-- src: section 8.3: NTS-400P manual, SW4 on, LEDs -->
 
 **Check:** lamp steady, no smell, probe 2 rises slowly.
 **If it's wrong:**
@@ -257,7 +257,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 
 **Why:** the inverter's maker asks for 15 cm of free space at both of its ends. The pack gives about 40 mm at one end and about 20 mm at the other. This test decides whether that's good enough. <!-- src: README 20 --> 400 W makes about 35 to 40 A, which every joint in the pack sees at the same time.
 
-**Have ready:** a load of about 400 W that is a plain heater element or bulbs, no motor and no electronics. ⚠️ It's in no order.
+**Have ready:** a load of about 400 W that is a plain heater element or bulbs, no motor and no electronics (not ordered yet).
 
 **Before:** 13.5 and 13.6 done, and at least half full. Straight after 13.8 it is, even if the page doesn't know the charge. Lid on, fan running, room at a normal temperature, wall cord **out**. <!-- src: README 20: lid on, from 50 % or more -->
 
@@ -354,9 +354,9 @@ Two of the board's settings can only be measured in the finished pack. Neither c
 | Setting | What it is | How | Now |
 |---|---|---|---|
 | Temperature offset | the board's sensors against real air | pack at rest 1 h or more, lid on; a thermometer in the box air near the board; offset is air minus reading, at most 15 °C either way | `air ____ °C, page ____ °C` |
-| Insulation monitor zero | the reading of a healthy pack, so that a bad one shows | no procedure yet; the firmware doesn't accept a value | not possible yet |
+| Insulation monitor zero | the reading of a healthy pack, so that a bad one shows | healthy pack, earth lead on the board, wall cord and USB out; the value should be within 0.02 of 0.3125. The firmware doesn't accept a value yet | not possible yet |
 
-<!-- src: fw/spec/bringup-fw.md: ntc_off, imd_r0 -->
+<!-- src: fw/spec/bringup-fw.md: ntc_off, imd_r0; bringup.md step 22a -->
 
 1. Write down the two temperatures. That's all you can do today.
 2. ⚠️ Storing the offset needs the bring-up firmware and the USB cable, so the lid is off, while the measurement needs the lid on. Do it the next time the lid is off anyway.

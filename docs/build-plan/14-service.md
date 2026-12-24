@@ -146,7 +146,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 **If it's wrong:** a dented, wet or tilted cell never goes back into use. The pack stays out of service.
 
 ### 14.8 Emergencies
-*read before 13.7, and hang it on the wall · 10 min to read*
+*read before 13.7, and hang it on the wall · 10 min · live: assume everything*
 
 **Smoke, flame, hissing, or a sharp sweet smell of solvent**
 1. Shout. Everyone out. Take the phone.
@@ -181,7 +181,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 **Water in the pack**
 1. Don't touch the case if the wall cord is in. **Switch off the breaker,** then pull the cord.
 2. Button, if it's reachable and dry: open, off.
-3. Unplug the rest. Set it in the open, grills down, so that it drains. Don't open it while it drips.
+3. Unplug the rest. Set it in the open, tilted so that it drains through a grill. Don't open it while it drips.
 4. Then open it to line 13 of 14.1. Dry it for days, not with heat. Repeat all of 12.16 to 12.18 before any wall.
 5. Salt water: don't use it again.
 
@@ -192,7 +192,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 ⚠️ These are general rules for LiFePO4 packs and mains, not text from the cells' maker.
 
 ### 14.9 Fault table
-*look up the number on the front, above the red E · live: read only*
+*look up the number on the front, above the red E · 10 min · live: nothing outside, but the SB175 and the outlet may be*
 
 **First, always:** write down the number, the time and what you were doing. Then look at the page: it says the reason in words. After a restart it still names the last fault.
 
@@ -273,7 +273,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 **Check:** fault cleared, self-test passed, and you know the cause. "It works again" isn't a cause.
 
 ### 14.10 Earth joints and front plate: what you may loosen
-*README service note · 10 min to read · live: only with the wall cord out and the strap out*
+*README service note · 10 min · live: only with the wall cord out and the strap out*
 
 - The earth path runs in series: inlet, lid, front stud, body half B, rear plate, body half A. Taking the front stud's nut off disconnects the rest of the case. <!-- src: README Service and the PE chain -->
 - The front plate slides forward 30 mm at most, after its 7 screws are out. Its earth lead goes tight at 32.8 mm.
