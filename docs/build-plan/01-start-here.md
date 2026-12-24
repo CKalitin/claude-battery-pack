@@ -1,14 +1,20 @@
 ## 1. Start here
 
-This plan takes the pack from closed parcels to its first full charge and discharge. You need nothing else beside it: no other document, no drawing. Every step says what to pick up, which way round it goes, how tight, what proves it's right, and what to do if it isn't.
+This plan takes the pack from closed parcels to its first full charge and discharge. You need no other document.
 
-**In an emergency turn to the next page.** Read it once now, before you need it.
+**In an emergency: next page.** Read it once now, before you need it.
 
 ### Can it be built in one night?
 
 **No.** The hands-on work adds up to about **{total} hours**, by my estimate for one person doing each step for the first time. Nobody has timed any of it. ⚠️ On top come waits that no extra hands can shorten.
 
-**What can be one night is the assembly itself.** If everything before it is finished, section 11 puts the pack together in about {h:11} hours: module into the case, decks, power bay, inverter, board, leads. Better in two evenings: {h:11.1-11.10} hours to the end of step 11.10, and {h:11.11-11.22} hours for the rest. After that night the pack is built but not proven. Closing it, testing its mains wiring and the first charge take another {h:12} and {h:13} hours.
+**What can be one night is the assembly itself.** If everything before it is finished, section 11 puts the pack together in about {h:11} hours: module into the case, decks, power bay, inverter, board, leads. Better in two evenings: {h:11.1-11.10} hours to the end of step 11.10, and {h:11.11-11.22} hours for the rest. That builds the pack but doesn't prove it: closing it with its mains tests takes another {h:12} hours, and first power and charge {h:13}.
+
+{contents}
+
+{emergency}
+
+### The waits
 
 | Wait | How long | Who requires it | Can other work go on? |
 |---|---|---|---|

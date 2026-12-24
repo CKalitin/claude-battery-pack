@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: build plan (docs/build-plan/): seven section writers and a picture helper running; ops reviews it before Chris
-Blockers: Chris: pay the six orders on MB-52; tools question MB-56
-Next step: outline to ops, then sections by helpers, then a first-time-builder walk-through, then ops reviews
+Current task: build plan (docs/build-plan/, MB-58): all 16 sections drafted, 296 pages; writers aligning with the final pin check and pcb's reviewed bring-up; two picture helpers on about 75 pictures
+Blockers: none for the plan. Chris: pay the six orders (MB-52), tools question (MB-56)
+Next step: number check by fresh reviewers, first-time-builder walk-through, fix, then path to ops before Chris
 
-Last result: 24 Dec 11:19, full check CLEAN with 618 round holes; SendCutSend cart 22 lines, USD 1,878.26, released on MB-31
+Last result: 24 Dec 14:55: README corrected (middle bar's direction, deck-height shim rule, C04 splice after board tests, J3/J4 distance); McMaster socket and four DigiKey bench parts fixed in the unpaid carts
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

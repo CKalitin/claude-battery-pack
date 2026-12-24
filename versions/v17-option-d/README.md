@@ -123,7 +123,7 @@ Then top-down:
 ## Before you plug anything
 - **A dropped pack is out of service.** The design margin is 5 g, about a hard set-down, not a 100 mm drop. After any drop: Z-strap out, open it, look at the floor sheet, the cells, the posts and every joint before it is used again.
 - **Busbar slots:** if a slot misses a stud by a few tenths, open it with a ¼″ (6.35 mm) round file, away from the pack; never force a bar.
-- **Lid off, pack isolated (Z-strap out): never plug or unplug live** (Molex note, pcb). Two exceptions: J8, the button (contactor open is enough), and J1, which on purpose goes in after the Z-strap (steps 15-J1 and 17 (j)) and comes out before the strap goes back. GV14 COIL (J4) comes out first; J3/J4 sit 3 mm apart.
+- **Lid off, pack isolated (Z-strap out): never plug or unplug live** (Molex note, pcb). Two exceptions: J8, the button (contactor open is enough), and J1, which on purpose goes in after the Z-strap (steps 15-J1 and 17 (j)) and comes out before the strap goes back. GV14 COIL (J4) comes out first; read each label twice: J3's near neighbour is J5 (LED).
 - **Joint bolts:** three have their heads glued into their pockets at step 5. The two flange bolts (node A, 5191) have Kapton only: hold the thread end with pliers.
 - **Buy ISO 4017 bolts, M10 = 16 mm across flats** (DIN 933 M10 is 17 and won't enter the pocket).
 - **BMS B+ connectors J203, J204, J206 (Mini-Fit) are never mated or unmated live** (pcb PCB-25 audit, layout-guidelines.md §13): plug them before step 15 puts the B+ ring and Z-strap in; for service, take the Z-strap out and park the B+ ring first, then unplug.
