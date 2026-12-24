@@ -166,6 +166,8 @@ def main(parts=None):
         b = bbs[f]
         prism = box(b.min.X, b.max.X, b.min.Y, b.max.Y, b.max.Z + 1.2, t.LID_IN)
         for k in sel(p, ("w_", "plug_", "fuseholder", "ntc", "bms_", "deck", "inverter", "charger", "sb175", "contactor")):
+            if k == "w_h7_coax":                                 # the antenna coil hangs under the lid's jack and leaves with the lid, before any fuse (assembly_v17 LID_OFF)
+                continue
             if k.startswith(("w_ring", "ring_")):                # ring + barrel on that stud come off with its nut
                 continue
             x = p[k] & prism

@@ -1,10 +1,10 @@
 # main-battery status
 
-Current task: full check round 2 on the finished model, started 03:16 Vancouver
+Current task: full check round 3, started 03:31 Vancouver (12 to 15 min)
 Blockers: none for Chris tonight. Do NOT pay any cart yet (MB-28, MB-30, MB-31, MB-32 are on hold until the clean check)
 Next step: read round 2 (scratchpad/full_run_r2.log, ~/renders/full_run.log.summary); fix and repeat until clean; then release harness's sheets, post the orders (drafts done), then the Blender set
 
-Last result: 03:17 Vancouver: clearances pass (+ to − 10.8, copper to chassis 7.6, mains 6.4 mm); the rear chassis ring stood in the fan's way at step 9, turned; all 33 cables drawn with checked lofts; no part in a cart changes
+Last result: 03:29 Vancouver, round 2: no interferences, all distances pass, no sweep unchecked; left: parked-lead bookkeeping, tie export order, and w_pe_bf 5 mm longer (125), all fixed
 
 ## Tracking (moved from issues MB-8 and MB-9, 2026-12-01)
 - **Fuses on the BMS board:** B+ 5 A and LOAD+ 2 A on the board, no inline holders. Board 066c80a9 after pass 8 and 9; PCBWay re-quote USD 277.94 before parts, under review, no order; 1 oz inner copper required. Open: F202-out bench gate before the first close, current Schurter sheet, assembler pad limits.

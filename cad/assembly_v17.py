@@ -216,7 +216,7 @@ WIHA5 = {"pe_nut_F": "plate_front"}      # Wiha TorqueVario-S 0.8-5.0 N·m (2646
 # listed with it (review-pebond3 MINOR 7: every hit used to be excused): the lead is then elsewhere, at a position named in the reason, and where that
 # position is inside the pack it is modelled as a TAPED slab (below) that every later part is swept against. Parked leads are not tool obstacles.
 MODULE = ("bus_pack_neg", "cell_", "g10_floor", "module_endplates", "mylar_cap", "rodnuts")
-PARK = {"w_h2b": ("9b", MODULE + ("tnuts", "so_deck1", "deck1", "g10_bay", "shunt_", "deck2", "g10_spacers", "charger_npb360", "bay_standoffs", "relay_"),      # the last three pass only its FINAL route (dressed 2026-12-04, z 324-326 over the -y rear corner), which it takes at 9b
+PARK = {"w_h2b": ("9b", MODULE + ("tnuts", "so_deck1", "deck1", "g10_bay", "shunt_", "deck2", "g10_spacers", "charger_npb360", "bay_standoffs", "relay_", "ring_neg_gnd"),      # the last three pass only its FINAL route (dressed 2026-12-04, z 324-326 over the -y rear corner), which it takes at 9b
                   "H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b"),
         "w_pe_la": ("10 ", MODULE + ("deck1", "g10_bay", "shunt_"),
                     "rear PE jumper -y (18 AWG, 120 mm): spans the 32.55 mm gap to the parked rear plate (0b-1b, out over the open rear), then its loop is folded up and taped to the rear plate's inner face in the -y corner (slab tape_pe_la) until step 10"),
@@ -224,8 +224,8 @@ PARK = {"w_h2b": ("9b", MODULE + ("tnuts", "so_deck1", "deck1", "g10_bay", "shun
                     "rear PE jumper +y (18 AWG, 120 mm): as w_pe_la, taped in the +y corner (slab tape_pe_lb) UNDER the flex tail until step 10, then pressed into its route"),
         # steps 1-3: the lead lies flat in the wall band y 82.5-85.4, where the 2336165 route ran and every one of these sweeps cleared it; the module,
         # floor, rod nuts and deck 1 pass only through its FINAL route (the wall loop / under-outlet run), which it takes at step 4 (review-pebond5 M2)
-        "w_pe_bf": ("4 ", ("diffuser_f", "ledboard_f") + MODULE + ("deck1",),
-                    "w_pe_bf (18 AWG, cut 110): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 32.55 mm in front of the tab, until step 4; then it is dressed into its modelled final route: a wide loop down the wall band (lowest z ~271), under the outlet's footprint (z <= 298, the lid and outlet come later) and up the 4 mm gap between the outlet and the LED board to the barrel (min bend >= 3 x OD, review-pebond5 M2)")}
+        "w_pe_bf": ("4 ", ("diffuser_f", "ledboard_f") + MODULE + ("deck1", "panel_standoffs", "tnuts", "so_deck1"),      # the module and its nuts and posts stay inside y 80; the lead is pressed on the wall at y >= 82.5
+                    "w_pe_bf (18 AWG, cut 125 hole to hole): from the body-B wall nut it is pressed flat against the wall (y 82.5-85.4, OD 2.9 vs 3.6 mm between the diffuser and the wall) and leaves over the top tab (z >= 316) to the parked front plate, 32.55 mm in front of the tab, until step 4; then it is dressed into its modelled final route: a wide loop down the wall band (lowest z ~271), under the outlet's footprint (z <= 298, the lid and outlet come later) and up the 4 mm gap between the outlet and the LED board to the barrel (min bend >= 3 x OD, review-pebond5 M2)")}
 def parked(name, step, by=None):
     """True while lead `name` is still parked at `step` (its release step comes later in STEPS) and, if `by` is given, `by` is one of its listed passers."""
     for pre, (rel, ok_by, _) in PARK.items():
@@ -310,14 +310,16 @@ def cut_len(lead):
             if m:
                 return float(m.group(1))
     return None
+# Cuts are hole to hole with the rings on (harness sheets, 24 Dec): the wire that shows is the cut minus both rings, hole to sleeve end.
+TIP = {"pe_ring_BF": 18.5, "pe_ring_AR": 18.5, "pe_ring_BR": 18.5, "pe_ring_RA2": 18.5, "pe_ring_RB": 18.5, "pe_ring_F2": 19.3}
 def tether_check(dx_scale=1.0, cuts=None, chord=False):
-    """positive controls (step 0b): plates 300 mm out -> FAIL; w_pe_bf cut 87 (usable 70) FAILS on the route and passes on the chord."""
+    """positive controls (step 0b): plates 300 mm out -> FAIL; w_pe_bf cut 113 (usable 70) FAILS on the route and passes on the chord."""
     import harness17 as h
     _, ends = h.bond_rings(); out, bad = [], 0
     for lead, (r0, r1, dx) in TETHER.items():
         a = Vector(*ends[r0][0]); b = Vector(*ends[r1][0]) + Vector(dx * dx_scale, 0, 0)
         pts = [a, b] if chord else [a] + [Vector(*p) for p in TETHER_VIA[lead]] + [b]
-        d = sum((q - p).length for p, q in zip(pts, pts[1:])); c = (cuts or {}).get(lead) or cut_len(lead); ok = c is not None and d <= c - 2 * 6.0 - 5.0
+        d = sum((q - p).length for p, q in zip(pts, pts[1:])); c = (cuts or {}).get(lead) or cut_len(lead); ok = c is not None and d <= c - TIP[r0] - TIP[r1] - 5.0
         bad += not ok; out.append((lead, round(d, 1), c, ok))
     return bad, out
 
@@ -351,7 +353,8 @@ ALLOW = [("pe_nut_R", "pem_bond_clinch"), ("pe_ring_R", "pem_bond_clinch"), ("w_
 # Each entry was judged by hand from the model; unlisted pairs fail.
 FLEX_TAIL = "flex tail (rear, x -158.85) is straightened and taped upright against the rear plate's inner face (reaches z ~384, plate top 391) from step 1b until after deck 2 and the relay coil plugs are on, then laid down and plugged into J1 (adversarial review A2)"
 REAR_ON = "flex tail (module step 1) is held up out of the open rear while the rear plate slides on at 1b, then straightened and taped upright against the plate's inner face (FLEX_TAIL)"
-DEFLECT = [("w_pe_brl_F2", "w_pe_bf", "the lead is crimped in this barrel and rides with it while the front plate slides on at step 4 (the routed centre line overlaps the barrel mouth by < 0.1 mm3)"),
+DEFLECT = [("w_pe_brl_RA1", "w_h2b_chassis", "the H2b lead is crimped in this barrel (ring torqued on the RA stack at 0b) and rides with it at step 1b (0.07 mm3 at the barrel mouth, 24 Dec)"),
+           ("w_pe_brl_F2", "w_pe_bf", "the lead is crimped in this barrel and rides with it while the front plate slides on at step 4 (the routed centre line overlaps the barrel mouth by < 0.1 mm3)"),
            ("w_pe_brl_RA2", "w_pe_la", "the rear jumper is crimped in this barrel (ring torqued on the RA stack at 0b) and rides with it while the rear plate slides on at step 1b (centre line overlaps the barrel mouth by 0.1 mm3, 2026-12-12)"),
            ("w_pe_brl_RB", "w_pe_lb", "as RA2: the +y rear jumper is crimped in this barrel and rides with it at step 1b (0.13 mm3 at the barrel mouth, 2026-12-12)"),("plate_rear", "flex_ccs", REAR_ON), ("flex_strip", "flex_ccs", REAR_ON), ("pe_ring_R", "flex_ccs", REAR_ON), ("w_pe_brl_R", "flex_ccs", REAR_ON),
            ("deck1", "flex_ccs", FLEX_TAIL), ("charger_", "flex_ccs", FLEX_TAIL), ("term_chg_", "flex_ccs", FLEX_TAIL), ("relay_", "flex_ccs", FLEX_TAIL),
@@ -461,12 +464,12 @@ def main(parts=None):
                 ok &= bool(pc)
                 lines.append("    positive control: step 0b without the stand and parked plates (review-pebond3 order) -> " + ("rejected (expected: " + ", ".join(pc) + " unsupported)" if pc else "accepted: CHECK BROKEN, FAIL"))
                 tb, tl = tether_check(); tbp, _ = tether_check(300.0 / PARK_DX)
-                tr, _ = tether_check(cuts={"w_pe_bf": 87.0}); tc, _ = tether_check(cuts={"w_pe_bf": 87.0}, chord=True)
+                tr, _ = tether_check(cuts={"w_pe_bf": 113.0}); tc, _ = tether_check(cuts={"w_pe_bf": 113.0}, chord=True)
                 ok &= not tb and bool(tbp) and bool(tr) and not tc
                 for lead, dd, c, okk in tl:
-                    lines.append(f"    tether {lead}: parked route {dd} mm (wall band{', over the tab' if lead == 'w_pe_bf' else ''}, to the parked barrel) with the plate {PARK_DX:.2f} mm out; cut {c} - 2 x 6 strip - 5 -> {'OK' if okk else 'FAIL'}")
+                    lines.append(f"    tether {lead}: parked route {dd} mm (wall band{', over the tab' if lead == 'w_pe_bf' else ''}, to the parked barrel) with the plate {PARK_DX:.2f} mm out; cut {c} - both rings - 5 -> {'OK' if okk else 'FAIL'}")
                 lines.append("    positive control: plates 'waiting on the bench' (300 mm out) -> " + ("rejected (expected)" if tbp else "accepted: CHECK BROKEN, FAIL"))
-                lines.append("    positive control: w_pe_bf cut 87 (usable 70): route -> " + ("rejected" if tr else "accepted") + ", chord -> " + ("accepted" if not tc else "rejected") + (" (expected)" if tr and not tc else ": CHECK BROKEN, FAIL"))
+                lines.append("    positive control: w_pe_bf cut 113 (usable 70): route -> " + ("rejected" if tr else "accepted") + ", chord -> " + ("accepted" if not tc else "rejected") + (" (expected)" if tr and not tc else ": CHECK BROKEN, FAIL"))
                 for pk, m in PARK_MASS.items():
                     lines.append(f"    load (contact check is a proxy): {pk} {m} kg -> {m * 9.81 / 2:.1f} N shear per parking screw; tipping: steady by hand, don't lean on it")
             if sid.startswith("4b"):
