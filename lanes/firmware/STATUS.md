@@ -1,4 +1,4 @@
-Current task: website control: re-check found that a website open during a lid button press can close the pack again; helper is fixing it (2026-12-24)
-Blockers: Chris says on FW-6 whether to build dashboard round 3 (Chris told)
-Next step: collect the fix, have it re-checked, run the mutation tests, commit website control; then record all four cell pairs and five sensors in the history
-Last result: dashboard round 3 passes at six screen sizes: drag to zoom, busy days, seven bar charts, time to full
+Current task: building the dashboard Chris approved (2026-12-24): helper on the history storage (own worktree); another helper fixing the lid button and website open problem in website control
+Blockers: none
+Next step: collect the button fix, have it re-checked, commit website control; then review the history storage and build the Live and Analysis pages from web/ideas
+Last result: final sketch done: two pages, one time axis for events and clock times, percentages at the turns; six screen sizes pass

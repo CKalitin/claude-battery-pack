@@ -20,3 +20,10 @@ Working sketches for Chris, made-up data. Source of the design rules: Tufte, The
 - Cell voltages: BQ76952 is specified to 5 mV at 25 °C and 10 mV from 0 to 60 °C (SLUSE13B, VCELL(ACC)), so a spread of a few mV is within its error.
 - Data is invented; temperatures are a first-order lag (90 min, 0.18 °C per A), not a thermal model.
 - Later: a better drawing of the shunt.
+
+## Final sketch (2026-12-24, go-ahead from Chris: "alright I love it"; the real dashboard copies this)
+- Two pages: **Live** (pack, sheet of time, energy, balance, empty or full) and **Analysis** (two weeks; each heading is a question and the line under it is the answer from the data).
+- Cell pairs as two graphs, volts and mV from the average; no toggle.
+- One time axis: thick while a load runs, grey while charging, a hairline when idle, so frequent switching looks like a barcode. Times of changes are dark; clock times fill the gaps.
+- Percentages with their times where the charge turns.
+- Pictures: `ideas_pack.png`, `ideas_time.png`, `ideas_zoom.png` (busy day), `ideas_full.png`, `ideas_plots.png` (Analysis).

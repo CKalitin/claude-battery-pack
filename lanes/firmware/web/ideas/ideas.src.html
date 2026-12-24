@@ -6,7 +6,7 @@
 :root{color-scheme:light;--ink:#161616;--mid:#6b6b6b;--faint:#c9c9c9;--red:#c8102e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
-main{max-width:1080px;margin:0 auto;padding:16px 20px 80px}
+main{max-width:1080px;margin:0 auto;padding:4px 20px 80px}
 h1{font-size:clamp(32px,6vw,50px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin:0 0 16px}
 h2{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
 p{margin:0 0 12px;max-width:64ch}section{margin-top:72px}.note{color:var(--mid);font-size:15px}
@@ -15,43 +15,33 @@ svg{display:block;width:100%;overflow:visible;touch-action:pan-y}text{font-size:
 .pick button[aria-pressed=true]{color:var(--ink);font-weight:600}.pick button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 .say{font-size:clamp(24px,4.6vw,38px);line-height:1.2;letter-spacing:-.01em;margin:0 0 4px;white-space:nowrap}.rows{display:flex;flex-wrap:wrap;gap:0 56px}.rows .pick{margin:0}.range{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;margin-bottom:8px}.range button{font:inherit;min-height:44px;border:0;background:none;padding:0;color:var(--red);font-weight:600;cursor:pointer;white-space:nowrap}.range button[hidden]{display:none}#time{cursor:crosshair}svg{user-select:none;-webkit-user-select:none}
 #first{margin:0;display:grid;gap:0 32px}@media(orientation:landscape){#first{grid-template-columns:auto auto;justify-content:center;align-items:center}#first svg{width:auto}}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:72px 56px;margin-top:72px}.two section{margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:72px 56px;margin-top:72px}.two section{margin:0}.ans{min-height:1.5em}#pg{margin:0}[hidden]{display:none!important}
 li{margin-bottom:8px;max-width:64ch}ul{padding-left:1.1em;margin:0}
 </style></head><body><main>
+<nav class="pick" id="pg"></nav>
+<div id="live">
 <section id="first"><div><div class="say" id="say"></div><div class="pick" id="st"></div></div><svg id="pack"></svg></section>
-<section><h1>Round three</h1>
-<p>Everything above is the first page of the real dashboard. Everything below is a scroll away. All the data is made up, including the temperatures: they come from one line of maths (warm with current, cool with a 90 minute lag), not a real thermal model.</p></section>
-
-<section><h2>One sheet of time</h2>
-<p>Move across to read. <b>Click and drag to zoom into any stretch</b>, as in Grafana (two fingers on a phone); double-click to step back out. Clock times are now regular, with events in their own row underneath.</p>
-<p>Try the busy day: where the pack switched too often to draw, the lines melt into a band from lowest to highest with the average through it. Zoom in and the detail comes back.</p>
-<div class="pick" id="ds"></div><div class="rows"><div class="pick" id="rg"></div><div class="pick" id="cm"></div></div>
-<div class="range"><span id="rt"></span><button type="button" id="back">Zoom out</button></div><svg id="time"></svg></section>
-
+<section><h2>The last day</h2>
+<div class="rows"><div class="pick" id="rg"></div><div class="pick" id="ds"></div></div>
+<div class="range"><span id="rt"></span><button type="button" id="back">Zoom out</button></div><svg id="time"></svg>
+<p class="note">Click and drag to zoom, or use two fingers. The axis is thick while a load runs and grey while charging.</p></section>
 <div class="two">
-<section><h2 id="hrt">Energy by the hour</h2>
-<p>Follows the stretch you zoom into above, down to a bar a minute. Up is energy out, down is charging.</p><svg id="hrs"></svg></section>
-<section><h2>Are the cells balanced?</h2>
-<p>At every reading, the average of the four pairs is taken off each pair. The dot is the latest, the line is everywhere it went in the stretch above. The cell monitor is only good to about 10 mV, so gaps this small may be the meter, not the cells.</p><svg id="grp"></svg></section>
-<section><h2>Two weeks as a landscape</h2>
-<p>Drag up and down to pick a day.</p><div id="ridt" style="min-height:1.5em"></div><svg id="rid"></svg></section>
-<section><h2>Energy by the day</h2>
-<p>The same two weeks as bars. The day you pick is red on both.</p><svg id="dys"></svg></section>
-<section><h2>A typical day</h2>
-<p>Average power in each hour over the two weeks: when you actually need the battery.</p><svg id="typ"></svg></section>
-<section><h2>What uses the energy?</h2>
-<p>Energy delivered at each power. Tall bars on the left are small loads left on; on the right, short heavy ones.</p><svg id="pwr"></svg></section>
-<section><h2>Where does the charge sit?</h2>
-<p>Hours spent at each charge level. Long stretches near full age the cells faster, so this one is about lifetime.</p><svg id="lvl"></svg></section>
-<section><h2>How warm does it run?</h2>
-<p>Hours at each temperature, for the hottest of the five sensors.</p><svg id="tmp"></svg></section>
-<section><h2>Sag against current</h2>
-<p>No more lines through zero; the two zeros are marked on the scales instead. The slope is the pack's resistance.</p><svg id="iv"></svg></section>
-<section><h2>How hard was it pushed?</h2>
-<p>The highest power of each day. Linked to the same picked day.</p><svg id="pk"></svg></section>
+<section><h2 id="hrt">Energy by the hour</h2><p class="ans">Up is out, down is charging.</p><svg id="hrs"></svg></section>
+<section><h2>Are the cells balanced?</h2><p class="ans" id="grp-a"></p><svg id="grp"></svg></section>
 </div>
-<section><h2>When will it be empty, or full?</h2>
-<p>Charge so far, then where it is heading. While charging, it also shows what happens if you unplug now.</p><div class="pick" id="rm"></div><svg id="run"></svg></section>
+<section><h2>When will it be empty, or full?</h2><div class="pick" id="rm"></div><svg id="run"></svg></section>
+</div>
+<div id="analysis" hidden><div class="two" style="margin-top:32px">
+<section><h2>Two weeks</h2><p class="ans" id="rid-a"></p><svg id="rid"></svg></section>
+<section><h2>How much each day?</h2><p class="ans" id="dys-a"></p><svg id="dys"></svg></section>
+<section><h2>When do you need it?</h2><p class="ans" id="typ-a"></p><svg id="typ"></svg></section>
+<section><h2>What uses the energy?</h2><p class="ans" id="pwr-a"></p><svg id="pwr"></svg></section>
+<section><h2>Where does the charge sit?</h2><p class="ans" id="lvl-a"></p><svg id="lvl"></svg></section>
+<section><h2>How warm does it run?</h2><p class="ans" id="tmp-a"></p><svg id="tmp"></svg></section>
+<section><h2>How hard was it pushed?</h2><p class="ans" id="pk-a"></p><svg id="pk"></svg></section>
+<section><h2>Is it ageing?</h2><p class="ans" id="iv-a"></p><svg id="iv"></svg></section>
+</div></div>
+<p class="note" style="margin-top:64px">Sketch. The pack is the real CAD; the data is made up.</p>
 </main>
 <script>{
 "use strict";
@@ -67,7 +57,7 @@ const N=1441,T0=18.5*60-1440,DS={};let D;
 for(const kind of ["n","b"]){const D=DS[kind]=[];let t=22,on=0,left=0;const cur=m=>{if(kind==="b"&&m>=600&&m<690)return .3;if(kind==="b"&&m>=480&&m<600){if(--left<0){on=!on;left=1+Math.floor((rnd()+.5)*3)}return on?25+rnd()*2:.3}return m>=420&&m<555?16+3*Math.sin(m/9)+rnd()*3:m>=690&&m<905?-19.6*Math.min(1,(907-m)/30)+rnd()*.3:m>=1090&&m<=1110?22.4+rnd()*.5:m>=1010?(m%47<9?39:7)+rnd()*2:.3},A=[...Array(N)].map((_,k)=>cur((T0+k+1440)%1440));let soc=.62+A.reduce((s,i)=>s+i,0)/60/210;for(let k=0;k<N;k++){const m=(T0+k+1440)%1440,i=A[k];
 soc-=i/60/210;t+=(22+Math.abs(i)*.18-t)/90;const o=3.262+soc*.07,c=[0,-.0021,.0032,-.0011].map((d,g)=>o+d-i*.00042*(1+g*.06)+rnd()*.0006);
 D.push({m,i,c,soc,o:o*4,v:c.reduce((a,b)=>a+b),T:[.2,.7,-.1,.5,0].map((d,g)=>t+d+[0,.2,.5,.3,.1][g]*(t-22)*.4+rnd()*.08)});D[k].p=D[k].v*i}
-const l=D[N-1],dv=(13.224-l.v)/4;for(const d of D){d.v+=dv*4;d.o+=dv*4;d.c=d.c.map(c=>c+dv)}l.i=22.4;l.v=13.224;l.p=296;l.c=[3.306,3.304,3.309,3.305];l.soc=.62}   // "now" is the same everywhere
+const l=D[N-1],dv=(13.224-l.v)/4;for(const d of D){d.v+=dv*4;d.o+=dv*4;d.c=d.c.map(c=>c+dv)}l.i=22.4;l.v=13.224;l.p=296;l.soc=.62}   // "now" is the same everywhere
 D=DS.n;
 const hm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(Math.round(m)%60).padStart(2,"0");
 const pick=(id,o,cur,cb)=>{$(id).innerHTML=o.map(([k,l])=>`<button type="button" id="${id}-${k}" aria-pressed="${k===cur}">${l}</button>`).join("");for(const [k] of o)$(id+"-"+k).onclick=()=>{for(const b of $(id).children)b.setAttribute("aria-pressed",b.id===id+"-"+k);cb(k)}};
@@ -76,22 +66,24 @@ const nudge=(a,g)=>{a.sort((p,q)=>p.y-q.y);for(let k=1;k<a.length;k++)a[k].y=Mat
 const ST={out:{i:22.4,soc:62,s:["62% full","296 W out","about 5 h 50 min left"],ct:"closed",ch:"off",inv:"on"},chg:{i:-19.6,soc:71,s:["71% full","charging at 262 W","full in about 3 h 5 min"],ct:"closed",ch:"on",inv:"on"},off:{i:0,soc:62,s:["62% full","switched off"],ct:"open",ch:"off",inv:"off"},hot:{i:22.4,soc:62,s:["56 \u00b0C above cell 6","the pack stops at 60 \u00b0C"],ct:"closed",ch:"off",inv:"on",hot:1}};
 let st="out";const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const round=(a,r)=>{let d=`M${a[0][0].toFixed(1)} ${a[0][1].toFixed(1)}`;for(let k=1;k<a.length-1;k++){const [p,q,n]=[a[k-1],a[k],a[k+1]],l=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])||1,t=(u,m)=>{const z=Math.min(r,m/2)/m;return[(q[0]+(u[0]-q[0])*z).toFixed(1),(q[1]+(u[1]-q[1])*z).toFixed(1)]};d+=`L${t(p,l(p,q))}Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${t(n,l(n,q))}`}const e=a[a.length-1];return d+`L${e[0].toFixed(1)} ${e[1].toFixed(1)}`};
-function pack(){const q=ST[st];$("say").innerHTML=q.s.join("<br>").replace(/(\d) /g,"$1&nbsp;");$("say").style.color=q.hot?"var(--red)":"";const e=$("pack"),land=innerWidth>innerHeight,GW=PACK.box[2]-PACK.box[0]+104,GH=PACK.box[3]-PACK.box[1]+74,availW=land?document.querySelector("main").clientWidth-40-182:document.querySelector("main").clientWidth-40,availH=innerHeight-(land?32:$("st").parentElement.offsetHeight+28),s=Math.min(1.7,availW/GW,Math.max(.5,availH/GH)),fs=s<.7?11:13,w=land?GW*s:availW,h=GH*s;
+function pack(){const q=ST[st];$("say").innerHTML=q.s.join("<br>").replace(/(\d) /g,"$1&nbsp;");$("say").style.color=q.hot?"var(--red)":"";const e=$("pack"),land=innerWidth>innerHeight,GW=PACK.box[2]-PACK.box[0]+104,GH=PACK.box[3]-PACK.box[1]+74,availW=land?document.querySelector("main").clientWidth-40-182:document.querySelector("main").clientWidth-40,availH=innerHeight-(land?68:44+$("st").parentElement.offsetHeight+28),s=Math.min(1.7,availW/GW,Math.max(.5,availH/GH)),fs=s<.7?11:13,w=land?GW*s:availW,h=GH*s;
 e.setAttribute("width",w);e.style.width=w+"px";e.setAttribute("height",h);e.setAttribute("viewBox",`0 0 ${w} ${h}`);
 const X=x=>(w-GW*s)/2+(x-PACK.box[0]+62)*s,Y=y=>(y-PACK.box[1]+34)*s,P=PACK.pts,I=Math.abs(q.i),R=[];
 const T=(x,y,t,a="",c="")=>tx(x,y,t,a+` style="font-size:${fs}px"`,c),tint=I?`rgba(200,16,46,${(.10+.55*Math.min(1,I/60)).toFixed(2)})`:"#fff";
 const g=(l,ok=()=>1)=>`<g transform="translate(${X(0).toFixed(1)} ${Y(0).toFixed(1)}) scale(${s.toFixed(3)})">${PACK.parts.filter(o=>o.l===l&&ok(o)).map(o=>`<path d="${o.f}" fill="#fff" fill-opacity="${o.n.includes("contactor")?.45:1}" stroke="#161616" stroke-width="${(1/s).toFixed(2)}" stroke-linejoin="round"/>${o.c?`<path d="${o.f}" fill="${tint}"/>`:""}<path d="${o.e}" fill="none" stroke="#b5b5b5" stroke-width="${(.8/s).toFixed(2)}"/>`).join("")}</g>`;
 const gap=13*Math.max(.7,s),flow=k=>{if(!I)return;const d=round(P[k].map(([x,y])=>[X(x),Y(y)]),7*s);R.push(`<path d="${d}" fill="none" stroke="var(--red)" stroke-width=".8"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="${(3.6*Math.max(.75,Math.min(1.2,s))).toFixed(1)}" stroke-linecap="round" stroke-dasharray="0 ${gap.toFixed(1)}">${calm?"":`<animate attributeName="stroke-dashoffset" from="${q.i>0?gap.toFixed(1):0}" to="${q.i>0?0:gap.toFixed(1)}" dur="${(18/I).toFixed(2)}s" repeatCount="indefinite"/>`}</path>`)};
 const over=/contactor|sb175/;R.push(g("cells"));flow("cells");R.push(g("bay",o=>!over.test(o.n)));["down","ret","out","up"].forEach(flow);R.push(g("bay",o=>over.test(o.n)),g("top"),g("front"));
-const inl=s>=.86,vf=inl?Math.min(20,13.4*s):Math.min(12,16*s);[3.306,3.304,3.309,3.305].forEach((v,k)=>{const [x,y]=P.face[k];R.push(`<g transform="matrix(1 .419 0 1 ${X(x).toFixed(1)} ${Y(y).toFixed(1)})"><text ${MID} class="h" style="font-size:${vf}px">${v.toFixed(3)}${inl?" V":""}</text>${inl?"":`<text y="${fs+2}" ${MID} class="h m" style="font-size:${fs}px">V</text>`}<text y="${(-vf*1.5).toFixed(1)}" ${MID} class="h m" style="font-size:${fs}px">${k+1}</text></g>`)});
+const inl=s>=.86,vf=inl?Math.min(20,13.4*s):Math.min(12,16*s);D[N-1].c.forEach((v,k)=>{const [x,y]=P.face[k];R.push(`<g transform="matrix(1 .419 0 1 ${X(x).toFixed(1)} ${Y(y).toFixed(1)})"><text ${MID} class="h" style="font-size:${vf}px">${v.toFixed(3)}${inl?" V":""}</text>${inl?"":`<text y="${fs+2}" ${MID} class="h m" style="font-size:${fs}px">V</text>`}<text y="${(-vf*1.5).toFixed(1)}" ${MID} class="h m" style="font-size:${fs}px">${k+1}</text></g>`)});
 const tt=D[N-1].T.map((t,k)=>q.hot&&k===3?56.2:t),off=[[-6,-5,END],[-4,-8,MID],[-7,12,END],[8,-3,""],[8,9,""]];P.ntc.forEach(([x,y],k)=>{const hot=q.hot&&k===3;R.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="${hot?5:2.4}" fill="${hot?"var(--red)":"var(--ink)"}"/>`,T(X(x)+off[k][0],Y(y)+off[k][1],tt[k].toFixed(1)+"\u00b0",off[k][2],"h"+(hot?" r":"")))});
 const lab=(k,dx,dy,a,l1,l2)=>{const x=X(P[k][0])+dx,y=Y(P[k][1])+dy;R.push(T(x,y,l1,a,"h"),T(x,y+fs+2,l2,a,"h m"))};
 lab("shunt",-6,2,END,I?f(I,1)+" A":"0 A","shunt");lab("contactor",8,0,"",q.ct,"contactor");lab("sb175",-6,0,END,q.ct==="closed"?"13.22 V":"0 V","output");lab("inverter",8,4,"",q.inv,s<1?"inverter":"inverter, commanded");lab("charger",-6,4,END,q.ch,"charger");lab("board",-4,-fs-8,MID,"31.2\u00b0","board");
 const lit=q.ct==="open"?0:q.soc/100*34;for(const [x,y,k] of PACK.led)R.push(`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="${((k<lit?1.9:.8)*Math.max(.6,Math.min(1.2,s))).toFixed(2)}" fill="${k<lit?"#161616":"#bbb"}"/>`);
 {const x=X(P.led[0]),y=Y(P.led[1])+fs+14;R.push(T(x,y,q.ct==="open"?"asleep":q.soc+"%",MID,"h"),T(x,y+fs+2,"front LEDs",MID,"h m"))}e.innerHTML=R.join("")}
 /* 2 time */
-let view=[0,N-1],cur=null,sel=null,cm="v";const past=[],M=k=>T0+1440+k,kind=i=>i>1?1:i<-1?-1:0,span=n=>n<60?n+" min":Math.floor(n/60)+" h"+(n%60?" "+n%60+" min":"");
-const ROWS=()=>[["Charge","%",d=>[d.soc*100],0,56,1],["Power","W",d=>[d.p],0,120,1],["Current","A",d=>[d.i],1,84,1],["Voltage","V",d=>[d.v],2,80],cm==="v"?["Cell pairs","V",d=>d.c,3,110]:["Cell pairs, from their average","mV",d=>d.c.map(c=>(c-d.v/4)*1e3),1,110,1],["Temperature","°C",d=>d.T,1,90]];
+let view=[0,N-1],cur=null,sel=null;const past=[],M=k=>T0+1440+k,kind=i=>i>1?1:i<-1?-1:0,span=n=>n<60?n+" min":Math.floor(n/60)+" h"+(n%60?" "+n%60+" min":"");
+// where the charge turned: the corners that keep the curve within 3% (Douglas-Peucker), once per level
+const turns=a=>{const K=[0],go=(p,q)=>{let m=0,b=0;for(let k=p+1;k<q;k++){const d=Math.abs(a[k].soc-(a[p].soc+(a[q].soc-a[p].soc)*(k-p)/(q-p)));if(d>m){m=d;b=k}}if(m>.03){go(p,b);K.push(b);go(b,q)}};go(0,a.length-1);const t=[0];for(const k of K)if(Math.abs(a[k].soc-a[t[t.length-1]].soc)>=.03)t.push(k);return t};
+const ROWS=()=>[["Charge","%",d=>[d.soc*100],0,56,1],["Power","W",d=>[d.p],0,120,1],["Current","A",d=>[d.i],1,84,1],["Voltage","V",d=>[d.v],2,80],["Cell pairs","V",d=>d.c,3,110],["Each pair, from the average of the four","mV",d=>d.c.map(c=>(c-d.v/4)*1e3),1,96,1],["Temperature","°C",d=>d.T,1,90]];
 const geo=()=>{const w=W($("time")),L=50,Rr=w-62,n1=view[1]-view[0];return{w,L,Rr,n1,k:px=>Math.max(0,Math.min(n1,Math.round((px-L)/(Rr-L)*n1)))}};
 function time(){const e=$("time"),{w,L,Rr,n1,k:K}=geo(),a=D.slice(view[0],view[1]+1),x=k=>L+k/n1*(Rr-L),O=[],BG=[],TOPS=[],live=view[1]===N-1;let y=26;const at=cur==null?n1:K(cur),left=x(at)>w*.6;
 const cell=Math.max(1,Math.round(12/(Rr-L)*n1)),SHADE=["#161616","#7a7a7a","#a9a9a9","#4a4a4a","#c4c4c4"];
@@ -107,21 +99,24 @@ if(z){O.push(ln(L-8,yy(hi),L-8,yy(lo)));if(m===1)O.push(`<path d="M${x(0).toFixe
 for(const R of runs)if(R.busy)O.push(`<path d="M${R.c.map(c=>`${x(c.q).toFixed(1)} ${yy(c.hi).toFixed(1)}L${x(c.e).toFixed(1)} ${yy(c.hi).toFixed(1)}`).join("L")}L${[...R.c].reverse().map(c=>`${x(c.e).toFixed(1)} ${yy(c.lo).toFixed(1)}L${x(c.q).toFixed(1)} ${yy(c.lo).toFixed(1)}`).join("L")}Z" fill="#161616" fill-opacity=".16"/>`);
 if(z)O.push(ln(L-8,yy(0),Rr,yy(0),"#8a8a8a",.8));
 const ax=[{y:yy(hi)+5,t:f(hi,dp)},{y:yy(lo)+4,t:f(lo,dp)}],zs=z?yy(0)+4:null;if(z)ax.push({y:zs,t:"0",o:1});for(const l of ax)if(l.o||zs==null||Math.abs(l.y-zs)>12)O.push(tx(L-13,l.y,l.t,END,l.o?"":"m"));
+if(n==="Charge"&&cur==null)for(const k of turns(a))if(k&&x(k)<Rr-50&&x(k)>L+36)O.push(`<circle cx="${x(k)}" cy="${yy(S[k][0])}" r="2.2"/>`,tx(x(k),yy(S[k][0])-7,f(S[k][0])+"%",MID,"h"));
 for(let g=0;g<m;g++)O.push(poly(line(g),m>1?SHADE[g]:"var(--ink)",m>1?1:1.3));
 const v=S[at];TOPS.push(()=>{if(m===1){const Y=yy(v[0]);O.push(`<circle cx="${x(at)}" cy="${Y}" r="3.2" fill="var(--red)"/>`,cur==null?tx(x(at)+8,Y+5,f(v[0],dp),'style="font-weight:600"'):tx(x(at)+(left?-9:9),Math.max(y0+4,Y-8),f(v[0],dp)+" "+u,(left?END:"")+' style="font-weight:600;font-size:15px"',"h"));return}
 const l=v.map(q=>Math.abs(q)<.05?0:q).map((q,g)=>({y:yy(q),q,g,p:yy(q)}));nudge(l,14);const over=(l[0].y+l[l.length-1].y)/2-l.reduce((s,o)=>s+o.p,0)/l.length;for(const o of l){o.y-=over;const dx=cur==null?8:left?-18:18;if(cur!=null)O.push(ln(x(at),o.p,x(at)+dx*.8,o.y,"var(--mid)",.7));O.push(`<circle cx="${x(at)}" cy="${o.p}" r="2" fill="var(--red)"/>`,tx(x(at)+dx,o.y+4,`<tspan style="font-weight:600">${o.g+1}</tspan> ${f(o.q,dp)}`,left&&cur!=null?END:"","h"))}});
 y+=h+44}
-const by=y-26,step=[1,2,5,10,15,30,60,120,180,240,360].find(s=>s/n1*(Rr-L)>=58)||720;O.push(ln(L,by,Rr,by));
-for(let k=0;k<=n1;k++)if(M(view[0]+k)%step===0){O.push(ln(x(k),by,x(k),by+5));if((cur==null||Math.abs(x(k)-x(at))>48)&&(cur!=null||!live||x(k)<Rr-42))O.push(tx(x(k),by+20,hm(M(view[0]+k)),MID))}
-if(cur==null&&live)O.push(tx(Rr,by+20,"now",MID));
-// events: every one gets a tick; a name only where there is room, else the crowd gets a count
-const ev=[];for(let k=1;k<=n1;k++){const p=kind(a[k-1].i),q=kind(a[k].i);if(p!==q)ev.push({k,n:q===1?"load on":q===-1?"charging":p===-1?"charge end":"load off"})}
-const cl=[];for(const o of ev){const l=cl[cl.length-1];if(l&&x(o.k)-x(l[l.length-1].k)<62)l.push(o);else cl.push([o])}
-if(ev.length)O.push(tx(0,by+42,"Events",'style="font-weight:600"'));
-for(const c of cl){const p=x(c[0].k),q=x(c[c.length-1].k),mid=Math.max(L+26,Math.min(Rr,(p+q)/2));for(const o of c)O.push(ln(x(o.k),by+32,x(o.k),by+42,"#161616",.9));if(c.length===1){BG.push(ln(p,8,p,by,"#e2e2e2",.8));O.push(tx(mid,by+57,hm(M(view[0]+c[0].k)),MID),tx(mid,by+72,c[0].n,MID,"m"))}else O.push(ln(p,by+42,q,by+42,"#161616",.9),tx(mid,by+57,c.length+" switches",MID),tx(mid,by+72,hm(M(view[0]+c[0].k))+" to "+hm(M(view[0]+c[c.length-1].k)),MID,"m"))}
+// one axis for both: its weight is the state (thick: load, grey: charging, hairline: idle); times of changes are dark, clock times fill the gaps
+const by=y-24,step=[1,2,5,10,15,30,60,120,180,240,360].find(s=>s/n1*(Rr-L)>=58)||720,rn=[];for(let k=0;k<=n1;k++){const q=kind(a[k].i),l=rn[rn.length-1];if(l)l.e=k;if(!l||l.q!==q)rn.push({q,b:k,e:k})}
+O.push(ln(L,by,Rr,by));for(const o of rn)if(o.q)O.push(`<rect x="${x(o.b).toFixed(1)}" y="${by-3}" width="${(x(o.e)-x(o.b)).toFixed(1)}" height="6" fill="${o.q>0?"#161616":"#a9a9a9"}"/>`);
+const used=cur!=null?[x(at)]:live?[Rr]:[],put=(k,c)=>{const X=x(k);if(X<L+2||X>Rr+1||used.some(u=>Math.abs(u-X)<46))return 0;used.push(X);O.push(tx(X,by+22,hm(M(view[0]+k)),MID+(c?"":' style="font-weight:600"'),c));return 1};
+const ch=rn.slice(1).map(o=>o.b),crowd=[];for(const k of ch){const l=crowd[crowd.length-1];if(l&&x(k)-x(l[l.length-1])<16)l.push(k);else crowd.push([k])}
+for(const c of crowd){put(c[0],"");if(c.length>1)put(c[c.length-1],"");else BG.push(ln(x(c[0]),8,x(c[0]),by,"#e2e2e2",.8))}
+for(let k=0;k<=n1;k++)if(M(view[0]+k)%step===0){O.push(ln(x(k),by+4,x(k),by+8,"#8a8a8a",.8));put(k,"m")}
+if(cur==null&&live)O.push(tx(Rr,by+22,"now",MID,"m"));
+for(const o of rn){const wd=x(o.e)-x(o.b);if(!o.q||wd<48)continue;const wh=Math.abs(a.slice(o.b+1,o.e+1).reduce((s,d)=>s+d.p,0)/60),t=o.q>0?"load":"charging";O.push(tx((x(o.b)+x(o.e))/2,by+40,wd>104?`${t}, ${f(wh)} Wh`:t,MID,"m"))}
+for(const c of crowd)if(c.length>3&&x(c[c.length-1])-x(c[0])>56)O.push(tx((x(c[0])+x(c[c.length-1]))/2,by+40,c.length+" switches",MID,"m"));
 if(sel){const p=x(K(sel[0])),q=x(K(sel[1]));BG.push(`<rect x="${Math.min(p,q)}" y="8" width="${Math.abs(p-q)}" height="${by-8}" fill="#c8102e" fill-opacity=".08"/>`);O.push(ln(p,8,p,by,"var(--red)",.8))}
-if(cur!=null)O.push(ln(x(at),8,x(at),by,"var(--red)",.8),tx(x(at),by+20,hm(M(view[0]+at)),MID+' style="font-weight:600"',"r h"));
-TOPS.forEach(z=>z());size(e,by+80);e.innerHTML=BG.join("")+O.join("");
+if(cur!=null)O.push(ln(x(at),8,x(at),by,"var(--red)",.8),tx(x(at),by+22,hm(M(view[0]+at)),MID+' style="font-weight:600"',"r h"));
+TOPS.forEach(z=>z());size(e,by+48);e.innerHTML=BG.join("")+O.join("");
 const [p,q]=sel?[K(sel[0]),K(sel[1])].sort((a,b)=>a-b):[0,n1],P=a.slice(p,q+1),out=P.reduce((s,d)=>s+Math.max(0,d.p),0)/60,inn=P.reduce((s,d)=>s+Math.max(0,-d.p),0)/60;
 $("rt").innerHTML=`<b>${M(view[0]+p)<1440&&view[0]+p===0?"yesterday ":""}${hm(M(view[0]+p))} to ${view[0]+q===N-1?"now":hm(M(view[0]+q))}</b>, ${span(q-p)}: ${f(out)}&nbsp;Wh out`+(inn>=.5?`, ${f(inn)}&nbsp;Wh in`:"");$("back").hidden=!past.length}
 const go=(a,b,keep)=>{a=Math.max(0,a);b=Math.min(N-1,b);if(b-a<5){const c=Math.max(0,Math.min(N-6,Math.round((a+b)/2)-2));a=c;b=c+5}if(keep)past.push(view);view=[a,b];cur=sel=null;for(const z of $("rg").children)z.setAttribute("aria-pressed",String(b===N-1&&+z.id.slice(3)===b-a));time();grp();hrs()};
@@ -144,41 +139,43 @@ const c=hv!=null?hv:o.hl;if(c!=null){val(c,1);O.push(tx(w,10,o.tip(c),END,"r"))}
 e.innerHTML=O.join("");const at=v=>Math.max(0,Math.min(n-1,Math.floor((v.clientX-e.getBoundingClientRect().left-L)/bw)));e.onpointermove=e.onpointerdown=v=>{const k=at(v);if(o.on){o.on(k)}else if(HV[id]!==k){HV[id]=k;bars(id,o)}};e.onpointerleave=()=>{if(!o.on){HV[id]=null;bars(id,o)}}}
 /* balance */
 function grp(){const e=$("grp"),w=W(e),L=30,Rr=w-58,rh=44,h=30+4*rh;size(e,h+34);const dv=D.slice(view[0],view[1]+1).map(d=>d.c.map(c=>(c-d.v/4)*1e3)),lo=Math.min(...dv.flat()),hi=Math.max(...dv.flat()),x=v=>L+(v-Math.min(lo,0))/(Math.max(hi,0)-Math.min(lo,0))*(Rr-L),O=[ln(x(0),14,x(0),h,"#8a8a8a",.8),tx(x(0),h+16,"0",MID),tx(x(0),h+31,"average",MID,"m"),tx(x(lo),h+16,f(lo,1)+" mV","","m"),tx(x(hi),h+16,"+"+f(hi,1)+" mV",END,"m")],tail=dv.slice(-10),now=tail.reduce((a,b)=>a.map((q,k)=>q+b[k]/tail.length),[0,0,0,0]);
-for(let g=0;g<4;g++){const y=38+g*rh,s=dv.map(d=>d[g]),a=Math.min(...s),b=Math.max(...s);O.push(tx(0,y+5,g+1,'style="font-size:18px;font-weight:600"'),ln(x(a),y,x(b),y,"#8a8a8a",1.2),`<circle cx="${x(now[g])}" cy="${y}" r="5"/>`,tx(w,y+5,(now[g]>0?"+":"")+f(now[g],1),END+' style="font-weight:600;font-size:15px"'));if(!g)O.push(tx(x(now[g]),y-12,view[1]===N-1?"now":"last",MID,"h m"),tx(x(b)+6,y+4,"range","","h m"))}O.push(tx(w,14,"mV",END,"m"));e.innerHTML=O.join("")}
+for(let g=0;g<4;g++){const y=38+g*rh,s=dv.map(d=>d[g]),a=Math.min(...s),b=Math.max(...s);O.push(tx(0,y+5,g+1,'style="font-size:18px;font-weight:600"'),ln(x(a),y,x(b),y,"#8a8a8a",1.2),`<circle cx="${x(now[g])}" cy="${y}" r="5"/>`,tx(w,y+5,(now[g]>0?"+":"")+f(now[g],1),END+' style="font-weight:600;font-size:15px"'));if(!g)O.push(tx(x(now[g]),y-12,view[1]===N-1?"now":"last",MID,"h m"),tx(x(b)+6,y+4,"range","","h m"))}O.push(tx(w,14,"mV",END,"m"));{const b=[...now],q=Math.max(...b)-Math.min(...b);$("grp-a").textContent=q<10?`Yes. ${f(q,1)} mV apart, and the meter is only good to 5 mV.`:`Not quite: ${f(q,1)} mV apart.`}e.innerHTML=O.join("")}
 /* bars */
 function hrs(){const n=view[1]-view[0],b=[1,2,5,10,15,30,60].find(s=>n/s<=25)||60,m0=Math.floor(M(view[0])/b)*b,c=Math.ceil((M(view[1])-m0)/b),v=Array(c).fill(0),neg=Array(c).fill(0);for(let k=view[0]+1;k<=view[1];k++){const q=Math.min(c-1,Math.floor((M(k)-1-m0)/b)),p=D[k].p/60;if(p>0)v[q]+=p;else neg[q]-=p}
 const ev=[5,10,15,30,60,120,180,240,360].find(s=>c*b/s<=5.5)||360;$("hrt").textContent=b===60?"Energy by the hour":b===1?"Energy by the minute":`Energy every ${b} minutes`;bars("hrs",{v,neg:Math.max(...neg)>.05?neg:null,unit:"Wh",dp:Math.max(...v)<20?1:0,lab:v.map((_,k)=>(m0+k*b)%ev===0?hm(m0+k*b):""),edge:1,tip:k=>hm(m0+k*b)+" to "+hm(m0+k*b+b)})}
 const dn=n=>n===13?"today":`${11+n} Dec`;
-function dys(){const v=DAYS.map(d=>d.reduce((a,b)=>a+b)/6/1000),neg=v.map((q,k)=>[1,.4,1.5,0,1.9,.9,1.2][k%7]*1.35);bars("dys",{v,neg,unit:"kWh",dp:1,lab:v.map((_,k)=>k===13?"today":k%4===0&&k<12?dn(k):""),hl:day,tip:k=>dn(k)+": "+f(v[k],1)+" kWh out, "+f(neg[k],1)+" in",on:k=>{if(k!==day)pickDay(k)}})}
-function pk(){const v=DAYS.map(d=>Math.max(...d));bars("pk",{v,unit:"W",h:272,lab:v.map((_,k)=>k===13?"today":k%4===0&&k<12?dn(k):""),hl:day,tip:k=>dn(k)+": "+f(v[k])+" W at "+hm(DAYS[k].indexOf(v[k])*10),on:k=>{if(k!==day)pickDay(k)}})}
+function dys(){const v=DAYS.map(d=>d.reduce((a,b)=>a+b)/6/1000),neg=v.map((q,k)=>[1,.4,1.5,0,1.9,.9,1.2][k%7]*1.35);say("dys",`On average ${f(v.reduce((a,b)=>a+b)/14,1)} kWh out and ${f(neg.reduce((a,b)=>a+b)/14,1)} in.`);bars("dys",{v,neg,unit:"kWh",dp:1,lab:v.map((_,k)=>k===13?"today":k%4===0&&k<12?dn(k):""),hl:day,tip:k=>dn(k)+": "+f(v[k],1)+" kWh out, "+f(neg[k],1)+" in",on:k=>{if(k!==day)pickDay(k)}})}
+function pk(){const v=DAYS.map(d=>Math.max(...d));{const b=v.indexOf(Math.max(...v));say("pk",`Hardest on ${dn(b)}: ${f(v[b])} W at ${hm(DAYS[b].indexOf(v[b])*10)}.`)}bars("pk",{v,unit:"W",h:272,lab:v.map((_,k)=>k===13?"today":k%4===0&&k<12?dn(k):""),hl:day,tip:k=>dn(k)+": "+f(v[k])+" W at "+hm(DAYS[k].indexOf(v[k])*10),on:k=>{if(k!==day)pickDay(k)}})}
+const say=(i,t)=>{$(i+"-a").innerHTML=t};
 const pickDay=k=>{day=k;rid();dys();pk()};
-function typ(){const v=[...Array(24)].map((_,h)=>DAYS.reduce((s,d)=>s+d.slice(h*6,h*6+6).reduce((a,b)=>a+b)/6,0)/14);bars("typ",{v,unit:"W",lab:v.map((_,k)=>k%6===0?hm(k*60):""),edge:1,tip:k=>`${hm(k*60)} to ${hm(k*60+60)}: ${f(v[k])} W on average`})}
-const hist=(id,get,wt,lo,st,n,o)=>{const v=Array(n).fill(0);for(const d of D){const k=Math.floor((get(d)-lo)/st+1e-9);if(k>=0&&k<n)v[k]+=wt(d)}bars(id,{v,edge:1,lab:[...Array(n+1)].map((_,k)=>k%o.every===0?f(lo+k*st,o.ld||0)+(k===n||k+o.every>n?o.u:""):""),...o})};
-const others=()=>{hist("pwr",d=>d.p,d=>Math.max(0,d.p)/60,0,50,11,{every:2,u:" W",unit:"Wh",tip:k=>`${k*50} to ${k*50+50} W`});hist("lvl",d=>d.soc*100,()=>1/60,0,5,20,{every:4,u:"%",unit:"h",dp:1,tip:k=>`${k*5} to ${k*5+5}% full`});hist("tmp",d=>Math.max(...d.T),()=>1/60,22,.5,10,{every:2,u:" °C",unit:"h",dp:1,tip:k=>`${f(22+k*.5,1)} to ${f(22.5+k*.5,1)} °C`});typ();dys();pk()};
+function typ(){const v=[...Array(24)].map((_,h)=>DAYS.reduce((s,d)=>s+d.slice(h*6,h*6+6).reduce((a,b)=>a+b)/6,0)/14);{const b=v.indexOf(Math.max(...v));say("typ",`Most between ${hm(b*60)} and ${hm(b*60+60)}: ${f(v[b])} W on average.`)}bars("typ",{v,unit:"W",lab:v.map((_,k)=>k%6===0?hm(k*60):""),edge:1,tip:k=>`${hm(k*60)} to ${hm(k*60+60)}: ${f(v[k])} W on average`})}
+const hist=(id,get,wt,lo,st,n,o)=>{const v=Array(n).fill(0);for(const d of D){const k=Math.floor((get(d)-lo)/st+1e-9);if(k>=0&&k<n)v[k]+=wt(d)}say(id,o.ans(v,v.reduce((a,b)=>a+b)));bars(id,{v,edge:1,lab:[...Array(n+1)].map((_,k)=>k%o.every===0?f(lo+k*st,o.ld||0)+(k===n||k+o.every>n?o.u:""):""),...o})};
+const others=()=>{hist("pwr",d=>d.p,d=>Math.max(0,d.p)/60,0,50,11,{ans:(v,t)=>`Loads over 500 W took ${f(v[10]/t*100)}% of it.`,every:2,u:" W",unit:"Wh",tip:k=>`${k*50} to ${k*50+50} W`});hist("lvl",d=>d.soc*100,()=>1/60,0,5,20,{ans:(v,t)=>`${f(v.slice(18).reduce((a,b)=>a+b)/t*100)}% of the time above 90%, which ages cells fastest.`,every:4,u:"%",unit:"h",dp:1,tip:k=>`${k*5} to ${k*5+5}% full`});hist("tmp",d=>Math.max(...d.T),()=>1/60,22,.5,10,{ans:()=>`Never above ${f(Math.max(...D.flatMap(d=>d.T)),1)} °C.`,every:2,u:" °C",unit:"h",dp:1,tip:k=>`${f(22+k*.5,1)} to ${f(22.5+k*.5,1)} °C`});typ();dys();pk()};
 /* sag */
 function iv(){const e=$("iv"),w=W(e),h=260,L=50;size(e,h+44);const a=D.filter((d,k)=>k%5===0&&k>200),I=a.map(d=>d.i),V=a.map(d=>(d.v-d.o)*1e3),x0=Math.min(...I),x1=Math.max(...I),v0=Math.min(...V),v1=Math.max(...V),x=v=>L+(v-x0)/(x1-x0)*(w-L-14),y=v=>8+(v1-v)/(v1-v0)*(h-16),O=[];
 const mi=I.reduce((p,q)=>p+q)/I.length,mv=V.reduce((p,q)=>p+q)/V.length,b=I.reduce((s,q,k)=>s+(q-mi)*(V[k]-mv),0)/I.reduce((s,q)=>s+(q-mi)**2,0);
 O.push(ln(L-14,y(0),L+3,y(0),"#161616",1.6),ln(x(0),h-5,x(0),h+13,"#161616",1.6));a.forEach((d,k)=>O.push(ln(L-12,y(V[k]),L-5,y(V[k]),"#1616164d",.8),ln(x(d.i),h+4,x(d.i),h+11,"#1616164d",.8)));
 O.push(ln(x(x0),y(mv+b*(x0-mi)),x(x1),y(mv+b*(x1-mi)),"var(--red)",1));a.forEach((d,k)=>O.push(`<circle cx="${x(d.i).toFixed(1)}" cy="${y(V[k]).toFixed(1)}" r="1.7" fill="#161616" fill-opacity=".6"/>`));
-O.push(tx(x(x1),y(0)+30,f(-b,1)+" m\u03a9",END+' style="font-size:20px;font-weight:600"'),tx(x(x1),y(0)-8,"discharging",END,"m"),tx(x(0)-6,h-6,"charging",END,"m"));
+$("iv-a").textContent=`The slope is the resistance: ${f(-b,1)} m\u03a9. It gets steeper as cells age.`;O.push("",tx(x(x1),y(0)-8,"discharging",END,"m"),tx(x(0)-6,h-6,"charging",END,"m"));
 for(const v of [v1,0,-20,-40,-60,v0])if(v===0||v===v0||v===v1||(v>v0+9))O.push(tx(L-17,y(v)+4,f(v),END,v===0?"":"m"));O.push(tx(L-17,h+26,"mV",END,"m"));for(const v of [x0,0,10,20,30,x1])if(v<x1-6||v===x1)O.push(tx(x(v),h+26,f(v)+(v===x1?" A":""),v===x1?END:MID,v===0?"":"m"));e.innerHTML=O.join("")}
 /* runway */
 let rm="out";function run(){const e=$("run"),w=W(e),h=240,L=44,chg=rm==="chg",kn=chg?D.findIndex((d,k)=>k>1020&&d.soc>=.71):N-1;size(e,h+(w<560?84:48));const now=D[kn],A=D.filter(d=>d.p>0),avg=A.reduce((s,d)=>s+d.i,0)/1440,c=D.slice(kn-9,kn+1).reduce((s,d)=>s+d.i,0)/10;
 const F=chg?[[(1-now.soc)*210/-c*60,1,"var(--red)","full, if left plugged in"],[now.soc*210/avg*60,0,"var(--mid)","empty, if unplugged now"]]:[[now.soc*210/c*60,0,"var(--red)","empty, at this load"],[now.soc*210/avg*60,0,"var(--mid)","empty, at the day's average"]];
-const t0=-kn,t1=Math.max(...F.map(q=>q[0]))*1.03,x=t=>L+(t-t0)/(t1-t0)*(w-L-8),y=v=>24+(1-v)*(h-34),O=[ln(L,y(0),w,y(0),"#8a8a8a",.8),tx(L-8,y(0)+4,"0",END),tx(L-8,y(1)+4,"100%",END,"m")];
+const t0=-kn,t1=Math.max(...F.map(q=>q[0]))*1.03,x=t=>L+(t-t0)/(t1-t0)*(w-L-8),y=v=>34+(1-v)*(h-44),O=[ln(L,y(0),w,y(0),"#8a8a8a",.8),tx(L-8,y(0)+4,"0",END),tx(L-8,y(1)+4,"100%",END,"m")];
 const day=t=>{const m=M(kn)+t,n=Math.floor(m/1440)-1;return hm(m%1440)+(n<=0?"":n===1?" tomorrow":" in "+n+" days")};if(chg)O.push(ln(L,y(1),w,y(1),"#d5d5d5",.8));
 O.push(poly(D.slice(0,kn+1).map((d,k)=>[x(t0+k),y(d.soc)]).filter((_,k)=>k%6===0||k===kn),"var(--ink)",1.6));
+let lx=x(0);const nl=chg?(w<560?80:118):0;for(const k of turns(D.slice(0,kn+1)).reverse()){const X=x(t0+k),v=D[k].soc,up=k===0||D[Math.max(0,k-30)].soc<v,b=k===0?"":MID;if(k&&(X>lx-44||(up&&X>x(0)-nl-24)))continue;if(k===0&&lx-X<70)continue;lx=X;O.push(`<circle cx="${X}" cy="${y(v)}" r="2.6"/>`,tx(X,y(v)+(up?-20:20),f(v*100)+"%",b+' style="font-weight:600"',"h"),tx(X,y(v)+(up?-6:35),hm(M(k)),b,"h m"))}
 F.forEach(([t,to,c,n],k)=>{O.push(`<line x1="${x(0)}" y1="${y(now.soc)}" x2="${x(t)}" y2="${y(to)}" stroke="${c}" stroke-width="1.3" stroke-dasharray="1 5" stroke-linecap="round"/>`,`<circle cx="${x(t)}" cy="${y(to)}" r="3.5" fill="${c}"/>`);if(to){O.push(tx(x(t)+9,y(1)+18,day(t),'style="font-weight:600"',"h"),tx(x(t)+9,y(1)+34,n,"","h m"));return}const far=k===1,a=far?END:MID,dy=far&&w<560&&!chg?38:0;O.push(tx(x(t),y(0)+20+dy,day(t),a+' style="font-weight:600"'),tx(x(t),y(0)+36+dy,n,a,"m"))});
-O.push(`<circle cx="${x(0)}" cy="${y(now.soc)}" r="3.5" fill="var(--ink)"/>`,tx(x(0)+(chg?-8:9),y(now.soc)-6,f(now.soc*100)+"% now"+(chg&&w>=560?", "+hm(M(kn)):""),(chg?END:"")+' style="font-weight:600"',"h"),tx(L,y(0)+20,hm(M(0)),"","m"));e.innerHTML=O.join("")}
+O.push(`<circle cx="${x(0)}" cy="${y(now.soc)}" r="3.5" fill="var(--ink)"/>`,tx(x(0)+(chg?-8:9),y(now.soc)-6,f(now.soc*100)+"% now"+(chg&&w>=560?", "+hm(M(kn)):""),(chg?END:"")+' style="font-weight:600"',"h"),"");e.innerHTML=O.join("")}
 /* 6 days */
 const DAYS=[...Array(14)].map((_,d)=>[...Array(145)].map((_,k)=>{const h=k/6,b=(c,w,a)=>a*Math.exp(-(((h-c)/w)**2)),r=Math.sin(d*2.3)*.8;return (d%7>4?b(11+r,2.6,250)+b(16,1.4,170):b(8+r*.6,.9,290)+b(19.5+r,1.5,360))+(d===9?b(2.2,.7,520):0)+Math.abs(rnd())*26*(h>6.5&&h<23?1:.2)}));
 let day=9;function rid(){const e=$("rid"),w=W(e),L=48,g=16,h=70+13*g;size(e,h+24);const x=k=>L+k/144*(w-L-4),O=[],nm=n=>n===13?"today":`${11+n} Dec`;let red="";DAYS.forEach((d,n)=>{const b=68+n*g,p=d.map((v,k)=>[x(k),b-v/9]);O.push(`<polygon points="${x(0)},${b+1} ${p.map(q=>q.map(z=>z.toFixed(1)).join(",")).join(" ")} ${x(144)},${b+1}" fill="#fff"/>`,poly(p,n===day?"var(--red)":"var(--ink)",n===day?1.8:1),tx(L-8,b+4,n===13||n===0||n===day?nm(n):"",END+' style="font-size:12px"',n===day?"r":"m"))});
-const d=DAYS[day],mx=Math.max(...d),k=d.indexOf(mx);$("ridt").innerHTML=`<b>${nm(day)[0].toUpperCase()+nm(day).slice(1)}</b>: ${(d.reduce((a,b)=>a+b)/6/1000).toFixed(1)} kWh, peak ${f(mx)} W at ${hm(k*10)}`;O.push(tx(x(0),h+18,"00:00","","m"),tx(x(72),h+18,"12:00",MID,"m"),tx(x(144),h+18,"24:00",END,"m"));e.innerHTML=O.join("")}
+const d=DAYS[day],mx=Math.max(...d),k=d.indexOf(mx);$("rid-a").innerHTML=`<b>${nm(day)[0].toUpperCase()+nm(day).slice(1)}</b>: ${(d.reduce((a,b)=>a+b)/6/1000).toFixed(1)} kWh, peak ${f(mx)} W at ${hm(k*10)}`;O.push(tx(x(0),h+18,"00:00","","m"),tx(x(72),h+18,"12:00",MID,"m"),tx(x(144),h+18,"24:00",END,"m"));e.innerHTML=O.join("")}
 {const go=v=>{const n=Math.max(0,Math.min(13,Math.round((v.clientY-$("rid").getBoundingClientRect().top-62)/16)));if(n!==day)pickDay(n)};$("rid").addEventListener("pointermove",go);$("rid").addEventListener("pointerdown",go)}
 pick("st",[["out","Running a load"],["chg","Charging"],["off","Off"],["hot","Hot cell"]],st,k=>{st=k;pack();if(k==="chg"||k==="out")$("rm-"+k).click()});
-pick("cm",[["v","Cell pairs in volts"],["d","in mV from average"]],cm,k=>{cm=k;time()});
 pick("rg",[[10,"10 min"],[60,"1 h"],[360,"6 h"],[1440,"24 h"]],1440,k=>{past.length=0;go(N-1-k,N-1)});
-pick("ds",[["n","Normal day"],["b","Busy day"]],"n",k=>{D=DS[k];time();grp();hrs();iv();run();others()});
+pick("ds",[["n","Normal day"],["b","Busy day"]],"n",k=>{D=DS[k];all()});
 pick("rm",[["out","Using it"],["chg","Charging"]],rm,k=>{rm=k;run()});
-const all=()=>{pack();time();grp();hrs();iv();rid();run();others()};let lw=0;const ro=new ResizeObserver(()=>{const n=document.body.clientWidth;if(n!==lw){lw=n;all()}});ro.observe(document.body);addEventListener("resize",pack);
+let page=location.hash==="#analysis"?"analysis":"live";const show=()=>{for(const k of ["live","analysis"])$(k).hidden=k!==page;all()};
+const all=()=>{if(page==="live"){pack();time();grp();hrs();run()}else{iv();rid();others()}};pick("pg",[["live","Live"],["analysis","Analysis"]],page,k=>{page=k;history.replaceState(null,"",k==="live"?"#":"#analysis");show();scrollTo(0,0)});show();let lw=0;const ro=new ResizeObserver(()=>{const n=document.body.clientWidth;if(n!==lw){lw=n;all()}});ro.observe(document.body);addEventListener("resize",()=>{if(page==="live")pack()});
 }</script></body></html>
