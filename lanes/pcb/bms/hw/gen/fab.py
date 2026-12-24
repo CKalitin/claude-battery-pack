@@ -154,7 +154,7 @@ def main():
             n = "2 x Keystone 3517 clips per fuse" if r[0].startswith("F") else "1 pc"
             w.writerow(list(r) + [f"NOT assembled by the fab (rev C1, PCB-23): Chris hand-fits ({n}); preheat J202.5, J203.2, F201.1 (solid copper)"])
         # hand-fitted, not a board part (commit 1d889f63; kept here so a regeneration doesn't drop it, rev C1)
-        w.writerow(["R_BLEED", "Yageo", "RC2512FK-07100KL", "100k 1% 2512", "LOAD_P bleed (rev-d-backlog D2), hand-fitted flat across TP901 (LOAD_P) and TP304 (GND), ends on the 1.5 mm pads, staked with RTV; DigiKey 5921798 $0.35 (2026-12-03, 96k stock)"])
+        w.writerow(["R_BLEED", "Yageo", "RC2512FK-07100KL", "100k 1% 2512", "LOAD_P bleed (rev-d-backlog D2), hand-fitted flat across TP901 (LOAD_P) and TP304 (GND), ends on the 1.5 mm pads, staked with a small bead of 5-minute epoxy along one long side only after bench-checks 16c passes (it may become 47 k), keep the solder ends free as LOAD+ and GND test points; DigiKey 5921798 $0.35 (2026-12-03, 96k stock)"])
     with open(os.path.join(OUT, "bms-cpl.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Mid X", "Mid Y", "Rotation", "Layer"])
