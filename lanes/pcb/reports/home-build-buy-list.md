@@ -22,7 +22,7 @@
 | Line | Part | For | Buy | Price each (CAD) | Line total (CAD) |
 |---|---|---|---|---|---|
 | 1 | [Panduit PN18-6R-C ring, M3, 22-18 AWG (red)](https://www.digikey.ca/en/products/detail/panduit-corp/PN18-6R-C/317909) | C03, C17 | 11 | 2.13 | 23.38 |
-| 2 | [Panduit PN18-8R-C ring, M4, 22-18 AWG (red)](https://www.digikey.ca/en/products/result?keywords=PN18-8R-C) | C15, C17 (6 used, 2 spare) | 8 | 2.29 | 18.32 |
+| 2 | [Panduit PN18-8R-C ring, M4, 22-18 AWG (red)](https://www.digikey.ca/en/products/result?keywords=PN18-8R-C) | C15, C17 (6 used, 1 trial crimp, 3 spare) | 10 | 2.29 | 22.90 |
 | 3 | [TE 35605 ring, M4, 12-10 AWG (yellow): the earth splice](https://www.digikey.ca/en/products/detail/te-connectivity-amp-connectors/35605/293063) | **not needed** (24 Dec: each earth wire gets its own ring, line 2) | 0 | 2.48 | 0.00 |
 | 4 | [Panduit PN10-56R-D ring, M8, 12-10 AWG (yellow)](https://www.digikey.ca/en/products/detail/panduit-corp/PN10-56R-D/451638) | C11 to C14 | 9 | 1.40 | 12.60 |
 | 5 | [Panduit FSD82-12-C ferrule, 10 AWG](https://www.digikey.ca/en/products/detail/panduit-corp/FSD82-12-C/448673) | **not needed** (24 Dec: bare wire goes straight into the charger's clamp) | 0 | 1.05 | 0.00 |
