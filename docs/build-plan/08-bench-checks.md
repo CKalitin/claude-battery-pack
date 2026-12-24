@@ -69,7 +69,7 @@ Don't use the bench supply as a stand-in battery. Most supplies can't take curre
 **Stop if:** you hear or feel something move inside the charger.
 
 ### 8.3 Inverter: switches, first run, and is its output floating?
-*README 0a · 40 min · live: **120 V AC** at the inverter's output from step 7 to step 11*
+*README 0a · 45 min · live: **120 V AC** at the inverter's output from step 7 to step 11, and again in step 13*
 
 **Why:** the maker doesn't say whether the inverter's neutral is tied to its case. If it is, one hand on the live wire and one on the case is a full shock circuit, and the outlet needs a GFCI. ⚠️ Only measuring answers it.
 
@@ -91,7 +91,8 @@ Don't use the bench supply as a stand-in battery. Most supplies can't take curre
 9. Supply **off**, move one clip to FG: N to FG. Supply on, read. Off again.
 10. Move the other clip: L to FG. On, read, off.
 11. Wait until the meter shows 0 V AC before you touch anything at the output.
-12. Switch 4 to **on**. That is the saving mode it keeps in the pack: about 1.2 W instead of 10 W with nothing plugged in. <!-- src: NTS-400P spec no-load -->
+12. Supply off. Switch 4 to **on**. That is the saving mode it keeps in the pack: about 1.2 W instead of 10 W with nothing plugged in. <!-- src: NTS-400P spec no-load -->
+13. Does the fan socket CN100 stay live without a load? The output can be live again, so clips first, supply on after. Nothing on the output, meter on DC volts, clips on CN100 pin 1 (+) and pin 2 (−). Supply on, wait 1 min: `____ V`. Supply off, join the two pins of CN301 (remote off), supply on: `____ V`. Supply off, take the bridge out again. About 0 V means the pack's fan stands still whenever only the DC outlet is in use. The manual says so for the saving mode ⚠️; send both readings to the design agent. <!-- src: NTS/NTU manual 5.1.2 "Fan stops at power saving mode"; CN100 pins NTS-400P-SPEC -->
 
 | Reading | Floating | Neutral tied to earth |
 |---|---|---|
@@ -323,7 +324,7 @@ The 250 A fuse protects the pack's copper from a short. It doesn't protect the b
 **Check:** three single connections through the inlet, three through the outlet, none crossed.
 **If it's wrong:** the plug doesn't go in: the shutters need both blades at once, push straight and firmly. L and N crossed in the cord: don't use it, get another one.
 
-Don't snap the outlet into the lid yet, and don't solder here: that's section 12, except the inlet's earth lead in section 6.
+Don't snap the outlet into the lid yet: that is 12.11, after its wires are on. The soldering is on the bench too: the inlet in 6.26 and 6.28, the outlet in 6.27.
 
 ### 8.13 Antenna and its jack, tried in the lid
 *README 17 (k) · 20 min · live: nothing*

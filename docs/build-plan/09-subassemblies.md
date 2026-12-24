@@ -1,6 +1,6 @@
 ## 9. Metalwork and sub-assemblies
 
-At the end of this section the shell stands on two wooden blocks with both plates parked and every earth joint tested, the power bay is a finished module, and both decks carry their converters, deck 2 with the control board. No cell is connected to anything, so nothing here is live except where a step says so. Before you start: the SendCutSend parcel counted (section 4), the earth leads, C10, C12 and C15 made (section 6), and the charger set and the inverter checked (section 8). Step 9.22 also needs the finished control board (section 7) and can wait for it. It takes about 10.5 hours of work (an estimate) plus one 24 h wait, and you can stop after any step except 9.10, 9.14 and 9.16.
+At the end of this section the shell stands on two wooden blocks with both plates parked and every earth joint tested, the power bay is a finished module, and both decks carry their converters, deck 2 with the control board. No cell is connected to anything, so nothing here is live except where a step says so. Before you start: the SendCutSend parcel counted (section 4), the earth leads, C10, C12 and C15 made, C15 with the lid's inlet already on it (section 6, 6.26 and 6.28), and the charger set and the inverter checked (section 8). Step 9.22 also needs the finished control board (section 7) and can wait for it. It takes about 10.5 hours of work (an estimate) plus one 24 h wait, and you can stop after any step except 9.10, 9.14 and 9.16.
 
 **Order that saves a day:** do 9.14 to 9.19 first if the contactor and the SB175 parts are there. The bay's 24 h wait then runs while you do the rest. The cell module's dry fit in section 10 needs the finished bay. <!-- src: README v17 step 0c (dry fit), step 5 -->
 
@@ -213,7 +213,7 @@ The rear plate has the same four holes. They stay empty.
 - [X4] ×1 Front plate, black, hole grid, one M4 stud
 - [S19] ×1 Conical spring washer M4 (McMaster)
 - [S2] ×1 Thin nut M4, zinc-plated steel (McMaster)
-- chassis lead with its front ring, F1, 370 mm (from section 6)
+- chassis lead, 400 mm, a ring on both ends; the front one is F1 (from 6.8)
 - jumper to half B's front, ring F2, 125 mm lead (from section 6)
 
 **Tools:** large torque driver, ¼ in hex-to-square adaptor, 7 mm deep socket, tape
@@ -221,7 +221,7 @@ The rear plate has the same four holes. They stay empty.
 1. Lay the plate on a towel, inner face up, top edge away from you. The stud is at the top left: 20 mm from the left edge, 67.3 mm below the top edge. <!-- src: plate_front DXF, 2026-12-24 -->
 2. Turn the thin nut on and off once by hand.
 3. Ring F1 on first, its sleeve pointing right, level with the top edge.
-4. Coil the rest of that lead and tape the coil to the plate, away from the stud. It stays there until the lid is fitted.
+4. Coil the rest of that lead. Its other ring, for the lid, stays wrapped in Kapton. Tape the coil to the plate, away from the stud. It stays there until the lid is fitted. <!-- src: README 0 -->
 5. Ring F2 on top, its sleeve pointing down and to the right. Turn it up toward F1 until the two sleeves lie side by side. That gives 46° from straight down; 44–48° is right, so you don't measure. <!-- src: README 0 -->
 6. Spring washer on. **Right way round:** it's a shallow cone. The hollow side faces the ring, the raised middle faces the nut.
 7. Nut on by hand. Hold F2 still with a finger.
@@ -561,7 +561,8 @@ From the contact down: contact, copper, plate, flat washer, disc spring, lock nu
 - [D11] ×2 Button head M3 x 16 (Bolt Depot)
 - [D12] ×2 Nylon lock nut M3 (Bolt Depot)
 - [P21] ×2 Dome bumper, clear (McMaster)
-- C10, C12 and C15 (from section 6)
+- C10 and C12 (from section 6)
+- C15 with the inlet on it, tested, both earth rings taped to the inlet (from 6.28)
 
 **Tools:** large torque driver with PH2 bit, 2 mm key, 5.5 mm spanner, ruler, luggage scale, isopropyl
 
@@ -572,11 +573,11 @@ From the contact down: contact, copper, plate, flat washer, disc spring, lock nu
 5. Snug both brackets, feet pointing outward, bottoms level with the charger's bottom.
 6. Terminals: C10's bare end (red) into V+, C12's (black) into V−. The strands are 12–13 mm bare and not tinned, and go in from above. **1.5 N·m** each. <!-- src: README 2; docs/torque.md charger block --> V+ is the one nearer the converter side. Trust the print on the case, not the position.
 7. Pull each lead with 20 N (about 2 kg on the scale). Nothing moves. <!-- src: README 2 -->
-8. Push C15's plug into the charger's inlet and slide its red lock home. This comes before the post in line 11: the plug needs 18.5 mm to come out and later has 10. <!-- src: README 2 -->
+8. Look at C15 first: inlet on, three slots tested, 500 V reading written down in 6.28. No bare wire end may be left on it, because nothing is soldered or crimped on it later. Then push C15's plug into the charger's inlet and slide its red lock home. This comes before the post in line 11: the plug needs 18.5 mm to come out and later has 10. <!-- src: README 2 -->
 9. Set the charger on deck 1, terminals to the rear, 34 mm in from the rear edge, its long side flush with the converter-side edge. <!-- src: tower17 charger vs deck1 -->
 10. Two M3 × 16 screws up from below through deck and bracket foot, lock nuts on top. The front screw sits at the forward end of its slot. This keeps it clear of a cell stud. <!-- src: README 2 --> Tighten until the bracket no longer shifts, no further: no torque figure exists for this joint ⚠️.
 11. Fit the four 50 mm posts, screws from below, **one M4 washer under each post**. From the rear edge / strip-side edge: 24/73, 13/107, 119/51, 271/153 mm. <!-- src: deck1 DXF; README 2 --> Finger tight, then a quarter turn.
-12. Bring C15's three wires forward, one above the other, outside the front post on the converter side. No bend tighter than 8 mm. <!-- src: README 2 --> Tape over each bare end separately, coil them and tape the coil to the front edge.
+12. Bring C15's three wires forward, one above the other, outside the front post on the converter side. No bend tighter than 8 mm. <!-- src: README 2 --> Coil the rest loosely, lay the inlet on the coil and tape both to the front edge. The two earth rings stay taped to the inlet's body. Tape over the inlet's three pins too: no wall cord goes in before section 13.
 13. Coil C10's free end with its push-on and C12's ring separately. Tape them so they can't touch.
 14. Wipe the charger's top. Stick on the two domes, 8 mm in from its converter-side edge, 62 and 130 mm from its terminal end. <!-- src: README 2 -->
 

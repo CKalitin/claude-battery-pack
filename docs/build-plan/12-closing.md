@@ -1,6 +1,6 @@
 ## 12. Closing: fuse, first close, earth test, lid
 
-At the end of this section the pack is shut, its mains wiring is tested, and nothing has been plugged into a wall yet. Before you start, sections 5 to 11 must be finished: module in the case, decks and power bay in, every lead and J2 to J7 plugged, and the board through its bench tests (section 7). Hands-on it is about 12 h, plus 1 h 30 min for the soldering in 6.26 to 6.28 that falls in the middle of it. That's three or four evenings, plus one wait of 24 h. You can stop safely in two places: after 12.7 (board off, strap may stay in), and after 12.18 (strap out, which is where the 24 h wait falls).
+At the end of this section the pack is shut, its mains wiring is tested, and nothing has been plugged into a wall yet. Before you start, sections 5 to 11 must be finished: module in the case, decks and power bay in, every lead and J2 to J7 plugged, and the board through its bench tests (section 7). The lid's mains cables must be finished too, C15 and C16 with every ring and joint on them (6.26 to 6.28): **nothing is soldered or crimped at the pack.** <!-- src: README step 17 --> Hands-on it is about 12 h 45 min; 35 min of it, 12.11 and 12.12, are at the bench. That's three or four evenings, plus one wait of 24 h. You can stop safely in two places: after 12.7 (board off, strap may stay in), and after 12.18 (strap out, which is where the 24 h wait falls).
 
 <!-- src: whole section: versions/v17-option-d/README.md steps 15, 15-J1, 15-P, 15a, 16, 17 (a) to (k), 18; bringup.md steps 22 and 23. Times are the writer's estimates -->
 
@@ -8,7 +8,7 @@ At the end of this section the pack is shut, its mains wiring is tested, and not
 - **Strap:** the copper Z-strap from the main fuse to the contactor. It is the pack's service disconnect.
 - **B+ ring:** the red wire's ring on cable C02. It feeds the control board.
 - **J1:** the flex from the cells into the control board. **J8:** the lid button's plug.
-- **Front stud:** the M4 earth stud on the front plate. **Lid stud:** the M4 earth stud inside the lid.
+- **Front stud:** the M4 earth stud on the front plate. **Lid stud:** the M4 earth stud inside the lid. It carries four earth rings under one nut.
 - **Pack minus:** the node A nut, where the black ring of C02 sits. **5191 stud:** the top stud of the main fuse block.
 
 ### The five states, step by step
@@ -149,7 +149,7 @@ The heat-shrink in the orders is too narrow for this strap: 3/8 inch goes round 
 11. Top nut: **7.5 N·m**. Hold the ring with a taped finger so that it doesn't turn along. Never above 8.47 N·m, Blue Sea's limit. <!-- src: docs/torque.md Blue Sea studs 7.5, max 8.47 -->
 12. Foot nut: **8 N·m**. ⚠️ Our own calculation, no maker value. <!-- src: docs/torque.md strap foot -->
 13. Paint a stripe over each nut and onto the copper.
-14. Kapton over both nuts, and over any bare copper you can still see on the strap.
+14. Kapton over both nuts, and over any bare copper you can still see on the strap. **The B+ ring's barrel is bare metal:** wrap it all round, two layers, from the nut to 5 mm onto the red insulation, at least 21 mm from the middle of the stud. <!-- src: harness 1786: ring TE 34114 without a sleeve, stiff part 15.8 mm from the hole centre, calculated -->
 
 From here the strap is live, all the way to the contactor.
 
@@ -203,7 +203,9 @@ From here the strap is live, all the way to the contactor.
 
 **Have ready:** phone or laptop; the Wi-Fi password and the website password you set when you built the firmware (section 7); a 1 kΩ resistor (from section 7) with two clip leads.
 
-**First, your records from section 7.** No press on the button before this table is full.
+**First, the 40 A label.** Take one yellow "40 A MAX" from the printed sheet (3.1) and tape it across the SB175's mouth, along one edge only, like a flap. Whoever plugs something in has to lift it. <!-- src: ops 24 Dec; docs/power-train.md: 40 A until 13.11 --> No label: no first close. `on ____`
+
+**Then your records from section 7.** No press on the button before this table is full.
 
 | Must be done on the bench | Where | Reading |
 |---|---|---|
@@ -277,7 +279,7 @@ Lines 6 to 9 are my way of taking two bench checks with a meter instead of a log
 
 **The inverter stays connected,** held off by its remote relay. The firmware needs its capacitors: with nothing at all on the DC side it takes the outlet's quick jump for a blown fuse and refuses with fault 21. That is why the gate in 12.5 comes first. <!-- src: pack_core.c PC_PRE_GATE, E_PRE_OPEN; bench-checks.md line 6; bringup.md 21b, 22a -->
 
-1. Look once more: nothing in the SB175, nothing in the outlet's place, no tool on the pack, cardboard over the cells, CN500 taped.
+1. Look once more: the "40 A MAX" flap on the SB175 and nothing plugged into it, nothing in the outlet's place, no tool on the pack, cardboard over the cells, CN500 taped.
 2. Face away from the copper, glasses on. Press the button short, once, and let go. A press shorter than 1.5 s closes. <!-- src: st_button.h short 30 ms to 1.5 s -->
 3. Listen. Expect one firm clack within about a second. No buzz, no crackle.
 4. Look at the page: contactor closed, "nothing running", no fault.
@@ -311,17 +313,17 @@ The design wants the contactor to release within 25 ms. ⚠️ You can't see tha
    To be quicker, hold a 1 kΩ resistor across the two contacts with clip leads: about 15 s. <!-- calc: 4.7 s x 2.58 = 12 s; 14.6 V: 0.21 W, under its 0.25 W -->
 4. Hold the button 10 s and let go. The board switches off. The page stops answering.
 5. Unplug J8 by its housing. Put the button away.
-6. Make the label for the outside, beside the SB175: "12 V LiFePO4, 14.6 V max. Never connect another battery here." Stick it on in 12.27.
+6. Put the "40 A MAX" flap back over the SB175's mouth.
 
 **Check:** no page, no display, SB175 under 1 V before you go on. `reading ____ V`
 **If it's wrong:** reads **−13 V**: open the contactor and swap the marks on the housing, not the bars. Then check that the housing's + and − match the plug you'll use.
 
-**You can stop here for the night.** The strap may stay in: contactor open, board off, cardboard over everything, lid resting loosely on top as a cover. Nobody else touches it.
+**You can stop here for the night.** The strap may stay in: contactor open, board off, cardboard over everything. The lid may rest loosely on top as a cover while it is still bare. With the outlet already in it (12.11), leave it on the bench: wires would hang from it into the pack. Nobody else touches it.
 
 ### 12.8 Earth leads: turn them away from the lid
 *README 15a · 15 min · live: strap, in-bar, B+ ring, cell bars, J1; under cardboard except where you look*
 
-**Why:** the lid passes close to the earth rings. The model leaves 3.9 mm at the three wall rings, 4.1 mm at the front-plate ring, and 2.4 mm under the lid's top for the lid's own leads. A ring that turned while its nut was tightened uses that up. <!-- src: README 15a -->
+**Why:** the lid passes close to the earth rings. The model leaves 3.9 mm at the three wall rings, 4.1 mm at the front-plate ring, and 1.6 mm under the lid's top for the lid's own leads. A ring that turned while its nut was tightened uses that up. <!-- src: README 15a -->
 
 1. Look at each earth ring near the top edge: three on the walls, one on the front stud.
 2. Each lead must leave its ring pointing **inward and down**.
@@ -365,115 +367,145 @@ Compare with 9.13 and 9.23: `____`. A joint that got worse since then is moving.
 ### 12.10 Isolate the pack and set up the lid
 *README 17 · 40 min · live at the end: both pack bars, the main fuse block's stud and the B+ ring's landing place. The strap and everything behind it is dead*
 
-**Why:** the next steps put an iron, a crimper and wire ends near the open pack.
+**Why:** the next steps bring a metal lid, loose nuts and four bare earth rings beside the open pack.
 
 1. Contactor open, board off, J8 out: look at all three.
 2. Kapton off the strap's two nuts. Foot nut off first, then the top nut. One at a time, taped socket.
-3. Lift the B+ ring off. Wrap it in Kapton at once and tuck it away from metal.
+3. Lift the B+ ring off. Wrap it in Kapton at once, the bare barrel too, and tuck it away from metal.
 4. Lift the strap out, foot end first. Leave the fuse on its stud. Its top is live.
 5. Kapton over the fuse and the stud. Two layers.
 6. J1: lift the lever, then pull the flex straight out. Kapton over its fingers. Lay it beside the board.
-7. Lay a dry sheet of cardboard over the whole open top. Tape its edges to the case.
-8. Stack boxes or books in front of the pack to the pack's own height, about 420 mm above the bench. It must not wobble. <!-- src: README 17: about 420 mm; pack 422.6 mm high -->
-9. Put a folded towel on it. Lay the lid on it **upside down, its front edge against the front plate**, as if you had opened the pack forward.
-10. Bring up the three free ends of the charger's mains lead (C15), from the front edge of the deck. Lay them at the inlet's hole in the lid.
-11. Do they reach with no pull? The model gives about 160 mm past the plate, with about 45 mm to spare. The lid can never go down onto the bench. <!-- src: README 17: 160 mm; 45 mm spare flat (lid geometry note) -->
+7. Lay a dry sheet of cardboard over the whole open top. Tape its edges to the case. On the converter side it goes round C15's three wires, which come up over the wall there.
+8. Lift the inlet that hangs outside the converter-side wall and hold it out of the way. Stand a steady box or stack of books there, beside the long wall, to the height of the pack's own lid: **about 370 mm** above the bench. It must not wobble. <!-- src: README 17 (b) -->
+9. Lay the inlet on the box. Its pins and both earth rings stay taped.
+10. Put two strips, 10 mm thick, on the box, so that the outlet's cover can hang free under the lid. <!-- src: README 17 (b) -->
+11. **Not the bench, and not a higher box.** On a 420 mm box the mains lead has only about 17 mm to spare. ⚠️ Calculated from the model, never tried. <!-- src: README 17 (b); docs/harnesses.md -->
 
 **Check:** red on the strap foot bolt, black on pack minus: 0 V. `reading ____ V`
 **If it's wrong:** the foot still shows voltage: something bridges the fuse to the in-bar. Don't go on.
 
-![The lid upside down on its support, front edge against the front plate, cardboard on the pack](fig/12-lid-support.png)
+![The lid upside down on its support beside the converter-side wall, cardboard on the pack](fig/12-lid-support.png)
 
-### 12.11 Outlet into the lid, bare
-*README 17 (a) · 15 min · live: nothing at the lid; the pack under the cardboard as in 12.10*
+### 12.11 Outlet into the lid, on the bench
+*README 17 (a) · 20 min · live: nothing. On a bench away from the pack*
 
-**Why first and without wires:** it snaps in from outside with force, and wires on it would get in the way.
+**Why on the bench:** the outlet snaps in with force, and here it can't be done over the pack. It comes with its wires on, so they go through the opening first. You can do 12.11 and 12.12 days earlier, as soon as 6.27 is done.
 
 **Have ready**
 - [X3] ×1 Lid, red, with one M4 stud (SendCutSend)
-- [P13b] ×1 Mains outlet, Qualtek 738W-X2/35 (DigiKey)
+- [P13b] ×1 Mains outlet, Qualtek 738W-X2/35 (DigiKey), wired in 6.27
+- [V16] ×1 Cable C16, inverter mains output, soldered to the outlet (from 6.27)
 
-1. Hold the lid in your hands, not on its stud. The stud and its thread point inside.
-2. Find the square cut-out, 24.5 mm. The outlet's face goes on the **outside** (red, top) face, its lugs inside.
-3. **Right way round:** the G lug, the one with the round earth slot on the face, points as in the picture. Check that C16 and the earth leads will reach their lugs.
-4. Press straight down with both thumbs, on the frame, until both latches click.
+1. Stand the lid on two blocks, its red outside up, with the outlet opening free between them. The stud and its thread point down and touch nothing.
+2. Find the square opening, 24.5 mm. The outlet's face goes on the **outside** (red, top) face, its lugs inside.
+3. From **outside**, feed C16's 6-way plug through the opening, then the ring of PE OUTLET, then the wires. Don't pull on the lugs. The plug is 23.7 × 10.5 mm and passes with little room. <!-- src: README 17 (a) -->
+4. **Right way round:** the G lug, the one with the round earth slot on the face, points as in the picture. Check that PE OUTLET reaches the lid stud without a pull.
+5. Press straight down with both thumbs, on the frame, until both latches click. No wire may lie between frame and lid.
 
-**Check:** pull from inside with a finger on the body. It doesn't move. Look from inside: both latches stand out over the edge.
-**If it's wrong:** it won't latch. The coated lid is 1.70 to 1.97 mm thick and the outlet takes 2.0 mm at most. Scrape the coat only where the two latches sit, inside face, and press again. <!-- src: README 17 (a) --> There is one outlet in the order.
+**Check:** pull from inside with a finger on the body. It doesn't move. Look from inside: both latches stand out over the edge. Seen on the outlet's face, the **narrow** slot is the one with the black wire, the wide slot has the white one, the round one has two green/yellow.
+**If it's wrong:** it won't latch. The coated lid is 1.70 to 1.97 mm thick and the outlet takes 2.0 mm at most. Scrape the coat only where the two latches sit, inside face, and press again. <!-- src: README 17 (a) --> The plug won't pass: file the coat off the opening's edge, don't cut the wires. There is one outlet and one C16 in the orders.
 
 ![Outlet from inside: L, N and G lugs, latches](fig/12-outlet-inside.png)
 
-### 12.12 Inlet into the lid, then do 6.26
-*README 17 (b) · 15 min, plus 6.26 · live: pack plus at the main fuse block, under the cardboard. The mains lead's other end is in the charger, which isn't connected to a wall*
+### 12.12 Button and the inlet's screws, on the bench
+*README 17 (a) · 15 min · live: nothing. On the bench, as in 12.11*
 
-**Second person:** in the room from here to the end of 12.14, because you solder and crimp beside the live main fuse block.
+**Why now:** both go through the lid from outside. Later the lid lies on that face.
 
 **Have ready**
-- [P13a] ×1 Mains inlet, Schurter 6100-3, 3-144-633 (Newark), its 80 mm earth lead already soldered on (from 6.10)
+- wake button on cable C07 (from section 7)
 - [S10] ×2 Button head M3 × 10 (Bolt Depot)
-- [S11] ×2 Split washer M3 (Bolt Depot)
-- [S12] ×2 Nut M3 (Bolt Depot)
 
-**Tools:** small torque driver (0.1 to 1.2 N·m) with the 2 mm hex bit, 5.5 mm spanner.
-
-1. The inlet goes in from the **inside**. Its three pins look out through the lid's face. The flange lies against the inside of the lid.
-2. **Right way round:** the earth pin is the one alone in the middle row. Its green/yellow lead must point toward the lid stud.
-3. Screws from outside, heads outside. Inside: split washer, then nut.
-4. Tighten each to **0.4 N·m**, holding the nut with the spanner. <!-- src: README 17 (b) -->
-5. **Now do 6.26:** black to L, white to N, boots on. Then come back here.
-
-**Check:** the inlet doesn't move in the lid. Black on L, white on N, no bare metal on either.
-**If it's wrong:** the plastic round a lug went soft or a lug moved while soldering: the inlet is scrap. There is one in the order.
-
-### 12.13 Outlet: do 6.27
-*README 17 (c) · 5 min, plus 6.27 · live: as in 12.12*
-
-**Second person:** in the room, as in 12.12.
-
-**Have ready**
-- [V16] ×1 Cable C16, inverter mains output (from 6.22)
-- The outlet's earth wire and sleeves (from 6.1)
-
-1. Do 6.27: black to L, white to N, both earth wires to G, and the tie.
-2. The other end of C16, the 6-way plug, stays unplugged. Lay it on the towel.
-
-**Check:** seen on the outlet's face, the **narrow** slot is the one with the black wire, the wide slot has the white one, the round one has two green/yellow.
-**If it's wrong:** 6.27. There is one outlet and one C16 in the orders.
-
-### 12.14 Earth splice: do 6.28, then fit it on the lid stud
-*README 17 (d) · 10 min, plus 6.28 · live: as in 12.12*
-
-**Second person:** in the room, as in 12.12.
-
-**Why:** four earth wires meet in one ring here. The inlet, the outlet and the lid all hang on this crimp and this nut.
-
-**Have ready**
-- The four earth wires in their yellow ring (from 6.28)
-- [S19] ×1 Conical spring washer M4 (McMaster)
-- [S2] ×1 Thin nut M4, zinc-plated steel (McMaster)
-
-**Tools:** large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm **deep** socket, paint pen.
-
-1. Do 6.28. Come back when each wire has held its pull.
-2. Ring onto the lid stud, flat on the lid. **Right way round:** the wires leave the ring toward the inlet, its tongue points the other way.
-3. Spring washer. **Hollow side toward the ring.** Then the thin nut, by hand.
-4. **1.6 N·m.** Hold the ring so that it doesn't turn. Paint a stripe. Write down the date and time: `____`. The 24 h wait of 12.19 starts here. <!-- src: README 17 (d) -->
-5. Press the four wires down toward the lid's plate. None may stand up by more than the ring's sleeve, because the inverter's parts come close under the lid.
-
-**Check:** continuity from the lid stud to the inlet's earth pin and to the outlet's G lug: both beep.
-**If it's wrong:** the washer is upside down when its raised centre touches the ring. Undo, turn it, tighten again. A crimp that lets go: 6.28 says what a second try costs.
-
-### 12.15 Button into the lid
-*README 17 (e) · 10 min · live: nothing*
-
-**Have ready:** wake button on cable C07 (from section 7).
+**Tools:** pliers, tape, multimeter
 
 1. Take the nut off the button.
 2. Push the cable's plug through the Ø19 hole in the lid from **outside**, then through the nut. You tried this in 8.14.
 3. Push the button into the hole. Nut on from inside, by hand, then a quarter turn with pliers over tape. ⚠️ No torque from the maker in our files.
+4. Put the inlet's two M3 × 10 screws through their holes from outside. Hold both heads with tape: they get their nuts in 12.13. <!-- src: README 17 (a) -->
+5. Tape the button's cable and C16 inside the lid, so that nothing swings when you carry it.
 
 **Check:** the button doesn't turn when you twist it. It clicks and springs back. Meter on J8's two pins: open, and closed while you press.
 **If it's wrong:** open all the time: a solder lug of the button. Section 6, C07.
+
+### 12.13 Lid onto its box, then the inlet into the lid
+*README 17 (b) and (c) · 25 min · live: pack plus at the main fuse block, under the cardboard. The mains lead's other end is in the charger, which isn't connected to a wall*
+
+**Second person:** in the room from here to the end of 12.14, because a metal lid and loose nuts move beside the live main fuse block. They help to turn the lid.
+
+**Have ready**
+- the lid from 12.12
+- [P13a] ×1 Mains inlet, Schurter 6100-3, 3-144-633 (Newark), already on C15 and hanging outside the wall (from 6.28)
+- [S11] ×2 Split washer M3 (Bolt Depot)
+- [S12] ×2 Nut M3 (Bolt Depot)
+
+**Tools:** small torque driver (0.1 to 1.2 N·m) with the 2 mm hex bit, 5.5 mm spanner, ruler.
+
+1. Cardboard on and taped? Strap out? Look.
+2. The second person holds the inlet up, off the box. Turn the lid over **beside** the pack, never above it. It lies upside down on the box, the way an opened book cover does: its front end still at the front, and the long edge that belongs on the converter-side wall next to that wall, about **5 mm** off it. <!-- src: README 17 (b) -->
+3. The end plates stand about 8 mm out past the wall, and the lid is only about 1 mm shorter than the gap between them. If a corner catches, move the lid out to about 10 mm from the wall. The leads have that much to spare ⚠️. <!-- src: STL: plates y ±95, walls y ±87, lid x -165.2 to 175.0, plate faces -165.8 and 175.5 -->
+4. Look underneath: the outlet's cover hangs free between the strips, and no wire lies under the lid.
+5. Take the tape off the wires on the outside of the wall; the Kapton on the wall's edge stays. Take the tape off the inlet and hold both earth rings aside. Bring the inlet over the wall's top edge and over the lid's turned-up edge into the lid.
+6. It goes into its opening from the **inside**. Its three pins look out through the lid's face. The flange lies against the inside of the lid.
+7. **Right way round:** the earth pin is the one alone in the middle row. The lead PE INLET must be able to reach the lid stud.
+8. On each screw: split washer, then nut. Tighten each to **0.4 N·m**. With a 5.5 mm socket on the driver, turn the nuts and leave the heads taped. Without one, the second person lifts the lid's front edge a little, you turn the heads and hold the nuts with the spanner. Then take the tape off. <!-- src: README 17 (c) -->
+9. Now look at the slack: the mains lead should have about 65 mm to spare, the chassis lead far more. ⚠️ Straight-line figures from the model, never tried. <!-- src: README 17 (b) -->
+
+**Check:** the inlet doesn't move in the lid. Black on L, white on N, no bare metal on either. No lead is taut, and none is pinched between lid and wall.
+**If it's wrong:** the mains lead pulls: move the box closer, or lower it. Never stretch the lead: its other end is in the charger and can't be reached.
+
+### 12.14 Four earth rings on the lid stud
+*README 17 (d) · 25 min · live: as in 12.13*
+
+**Second person:** in the room, as in 12.13.
+
+**Why:** the inlet, the outlet, the charger and the lid itself all get their earth through this one nut. ⚠️ The stack of four rings comes from the model and from the dry trial in 6.3. It hasn't been tested with current before 12.17.
+
+**Have ready**
+- the four leads with their rings: PE OUTLET, PE INLET, PE CHARGER, and PE CHASSIS LEAD from the front plate
+- the paper card from 6.3
+- [S19] ×1 Conical spring washer M4 (McMaster)
+- [S2] ×1 Thin nut M4, zinc-plated steel (McMaster)
+
+**Tools:** large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm **deep** socket, plastic stick or pliers with taped jaws, calipers, multimeter, paint pen.
+
+1. Free the chassis lead from the front plate and bring its loose end over into the lid. Take the Kapton off all four rings.
+2. Lay the card beside the stud, FRONT toward the lid's front edge.
+3. Rings onto the stud **in this order**, each flat on the one below. Directions are for looking into the lid with its front edge at 12 o'clock:
+
+| Order | Lead | From | Sleeve points to |
+|---|---|---|---|
+| 1, on the lid | PE OUTLET | outlet's G lug | just before 8 o'clock |
+| 2 | PE INLET | inlet's earth lug | just after 2 o'clock |
+| 3 | PE CHARGER | C15 | between 9 and 10 o'clock |
+| 4, on top | PE CHASSIS LEAD | front stud | 4 o'clock |
+
+<!-- src: README 17 (d): outlet 238, inlet 69, charger 291, chassis 121 degrees from +x toward +y, ±5; seen from inside the lid the angle runs clockwise from the front: 7:56, 2:18, 9:42, 4:02 -->
+
+4. Conical washer: **hollow side toward the rings.** Then the thin nut, by hand.
+5. Line the four sleeves up with the card, within 5°. No two sleeves touch.
+6. **1.6 N·m.** Hold the sleeves with the stick while the nut runs down, so none turns with it. Paint a stripe across nut and stud. Write down the date and time: `____`. The 24 h wait of 12.19 starts here. <!-- src: README 17 (d) -->
+7. Measure the thread past the nut: **2.5 mm or more.** `reading ____ mm` ⚠️ Calculated worst case: 2.48 mm. <!-- src: README 17 (d); docs/hardware-bom.md S18 -->
+8. Pull lightly on each lead at its sleeve: no ring turns.
+
+**Check:** continuity from the lid stud to the inlet's earth pin, to the outlet's G lug and to the front stud: all three beep. The charger's earth is measured in 12.17.
+**If it's wrong:** the washer is upside down when its raised centre touches the rings. A sleeve turned and touches its neighbour: undo the nut with a plain spanner, set the rings again and use a new conical washer. A ring slides on its wire: that crimp is bad. Outlet and chassis leads: new ring at the bench, lid off again. Inlet or charger lead: as in 12.16, last lines.
+**Stop if:** the stud turns in the lid, or clearly less than 2.5 mm of thread stands past the nut.
+
+### 12.15 Lay the lid's leads in their places
+*README 17 (e) · 15 min · live: as in 12.13*
+
+**Why:** the model leaves 1.6 mm under the lid's top for these leads. A lead that stands up meets the inverter when the lid closes. <!-- src: README 15a -->
+
+**Tools:** a round rod of 18 mm or more as a bending form
+
+1. Take off the tape that held C16 and the button's cable. PE INLET runs along the outlet's front side and round its converter-side corner to the stud. <!-- src: README 17 (e) -->
+2. PE OUTLET and PE CHARGER run under the inlet's rear edge.
+3. The chassis lead leaves toward the converter-side edge and over to the front stud. It has a lot of slack here. That is right.
+4. Every bend goes over the rod, 9 mm radius or more, never at the mouth of a sleeve.
+5. Press the leads down toward the lid's plate. None may stand up by more than its ring's sleeve.
+
+**Check:** no lead lies across the button's hole, the antenna's hole or the outlet's latches. The four sleeves still don't touch. No earth ring or lead touches the L or N lugs.
+**If it's wrong:** a lead springs back: bend it again over the rod. Don't turn a ring under its nut.
 
 ### 12.16 Mains test 1: is the right wire on the right pin?
 *README 17 (g) · 25 min · live: nothing at the lid. The pack is under cardboard, strap out*
@@ -507,7 +539,10 @@ Compare with 9.13 and 9.23: `____`. A joint that got worse since then is moving.
 
 L and N at the **inlet** may show some resistance to each other: the charger is connected to them. That's normal. Write it down: `____ Ω`. A dead short, under 1 Ω, isn't.
 
-**If it's wrong:** L and N swapped: undo both joints and solder them again, as in 6.26 or 6.27. The boots are used up. Q5-3X comes as 1.2 m, so there is plenty.
+**If it's wrong:** measure again first. Both cables passed this test at the bench (6.27, 6.28). If a joint is really wrong, no iron comes near the open pack while the lid lies there:
+- **Outlet side:** nut off the lid stud, the inlet's two nuts off, inlet out of the lid and hung back over the wall. Carry the lid with outlet and C16 to the bench and repair it as in 6.27.
+- **Inlet side:** C15 can't leave the charger. The pack stays as in 12.10: strap out, J1 out, cardboard taped down. Lid off as above, then lay the inlet on the far side of the box and repair it there as in 6.26. Second person in the room, iron and wire ends always on the side away from the pack. <!-- own procedure: the README has no repair path; precautions as in the plan before 24 Dec -->
+- Then do 12.13 to 12.18 again, every reading.
 
 ### 12.17 Mains test 2: earth, 10 A through every path
 *README 17 (h) · 60 min · live: nothing in the test path; the pack's plus is live under the cardboard*
@@ -534,8 +569,10 @@ Same method as 12.9: supply clips on the outside, meter probes on the metal itse
 The inverter's case isn't in this list. Its earth arrives with C16's plug, so it is measured in 12.22.
 
 **If it's wrong:**
-- Lid stud to front stud fails: the splice crimp, the chassis lead, or one of its two nuts. All are reachable now.
-- Charger's case fails alone: its earth runs only through the mains lead. Check the splice first. If the splice is good, the fault is at the plug in the charger, and deck 2 has to come out.
+- Lid stud to front stud fails: one of the chassis lead's two crimps, or the nut on the lid stud. Both are reachable now. The front stud's nut takes no torque tool with the plate on: if that one is loose, the front plate comes off.
+- Inlet's earth pin fails alone: the crimp or the solder joint of PE INLET. Outlet's earth fails alone: the same on PE OUTLET. Repair as in 12.16, last lines.
+- All of them fail together: the nut on the lid stud, or a ring that doesn't lie flat. Undo, look, new conical washer, 1.6 N·m, and the 24 h start again.
+- Charger's case fails alone: its earth runs only through the mains lead. Check the crimp of PE CHARGER first. If it is good, the fault is at the plug in the charger, and deck 2 has to come out.
 
 ### 12.18 Mains test 3: insulation at 500 V
 *README 17 (i) · 25 min · live: the two probe tips carry 500 V DC during the test*
@@ -563,14 +600,14 @@ The inverter's case isn't in this list. Its earth arrives with C16's plug, so it
 
 <!-- src: README 17 (i) -->
 
-**If it's wrong:** below the limit: stop. Damp flux is the usual cause. Clean the joints with alcohol, dry them for an hour, test again. Still low: open the boots and look for a strand.
+**If it's wrong:** below the limit: stop. Damp flux is the usual cause. Clean the joints with alcohol, dry them for an hour, test again. Still low: open the boots and look for a strand. Any soldering goes as in 12.16, last lines.
 
-**You can stop here.** The strap is out, J1 is out, and everything behind the fuse is dead. Cardboard on, lid left on its support or laid loosely over the pack.
+**You can stop here.** The strap is out, J1 is out, and everything behind the fuse is dead. Cardboard on, lid left on its box beside the pack. Don't lay it over the pack now: its leads would be bent under it.
 
 ### 12.19 24 hours later: earth test again, then two thermocouples
-*README 16 repeat, and 19 and 20 · 60 min, after a wait of 24 h from 12.14 · live: pack bars and the main fuse's top, covered*
+*README 16 repeat, and 19 and 20 · 70 min, after a wait of 24 h from 12.14 · live: pack bars and the main fuse's top, covered*
 
-**Why wait:** the case's own joints are days old by now, but the splice on the lid stud is new. The earth rings press on coated metal. The coat creeps, and a joint that was good on the first day can go loose. It shows as resistance. **What requires the 24 h:** our own rule, not a maker's text. <!-- src: README 16 --> The nuts aren't tightened again. In the filled pack no torque tool reaches the wall and rear screws.
+**Why wait:** the case's own joints are days old by now, but the four rings on the lid stud are new. The earth rings press on coated metal. The coat creeps, and a joint that was good on the first day can go loose. It shows as resistance. **What requires the 24 h:** our own rule, not a maker's text. <!-- src: README 16 --> The nuts aren't tightened again. In the filled pack no torque tool reaches the wall and rear screws.
 
 **Tools:** as in 12.9; thermometer with two wire probes, insulated tips (in no order yet); Kapton.
 
@@ -583,6 +620,8 @@ The inverter's case isn't in this list. Its earth arrives with C16's plug, so it
 | Front stud to body A, through the rear plate | `____ Ω` | `____ Ω` | 0.1 Ω |
 | Lid stud to front stud | `____ Ω` | `____ Ω` | 0.1 Ω |
 | Inlet's earth pin to lid stud | `____ Ω` | `____ Ω` | 0.1 Ω |
+| Outlet's earth to lid stud: this time from the G lug, inside the lid. The cord stays in the other room | `____ Ω` | `____ Ω` | 0.1 Ω |
+| Charger's case to front stud | `____ Ω` | `____ Ω` | 0.1 Ω |
 
 A reading inside the limit that has doubled since the first time is a joint that is moving. ⚠️ My rule: wait another 24 h and measure a third time.
 
@@ -601,7 +640,7 @@ A reading inside the limit that has doubled since the first time is a joint that
 **Why:** one clipped strand on the cell bars is a short that waits for a knock.
 
 1. Lift the cardboard flat, like a tray, so that nothing slides off it into the pack.
-2. Look with a torch along both bays, the board and the fuse blocks: wire ends, solder balls, tape, screws, washers.
+2. Look with a torch along both bays, the board and the fuse blocks: wire ends, tape, nuts, screws, washers.
 3. Pick up what you find with plastic tweezers or tape, not a magnet and not metal tweezers.
 4. Count your tools and the loose hardware from this section.
 
@@ -651,7 +690,7 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 
 1. Trial on the bench of your hand, before the glue: jack, both washers, lid's thickness, nut. Screw the antenna on. It must seat fully on the thread left past the nut, about 5.5 mm. <!-- src: README 17 (k) --> If it doesn't, one flat nylon washer of 0.25 mm goes inside. ⚠️ That washer is in no order.
 2. Dry cardboard back over the copper.
-3. Tip the lid up on its front edge against the front plate, so that you can reach both faces. Lean it back toward the pack. The antenna cable has only about 14 mm to spare. **It never carries the lid and never pulls on the board.** Your second person holds the lid.
+3. Tip the lid up on its long edge on the box, beside the converter-side wall, so that you can reach both faces. Lying flat there, the antenna cable has about 60 mm to spare; tipped up it has less. ⚠️ Straight-line figure from the model. Bring the jack to its hole first and see how far you can tip. **The cable never carries the lid and never pulls on the board.** Your second person holds the lid. <!-- src: README 17 (b) and (k) -->
 4. Heat-shrink over the jack's hex and the first 15 mm of its cable. The flange's face, which meets the washer, stays bare.
 5. The hole is the small one, 8.3 mm. Leave the coat round it.
 6. One nylon washer from inside, shoulder into the hole. One from outside, shoulder into the hole.
@@ -687,7 +726,7 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 | Wall cord | look | in another room | `____` |
 | Fire things | look | smoke alarm, clear way out, phone | `____` |
 
-**Any box outside its limit: stop, and leave the lid open.** No opening time, no wall cord: the charger relay hangs on the same program. Take C16 out of the inverter, then strap out as in 12.10, before you repair a mains joint.
+**Any box outside its limit: stop, and leave the lid open.** No opening time, no wall cord: the charger relay hangs on the same program. Take C16 out of the inverter, then strap out as in 12.10, before you repair a mains joint as in 12.16.
 
 ### 12.25 Button plug, antenna cable coil, lid down
 *README 17 (j) · 40 min · live: strap, in-bar, B+ ring, J1 under the lid you're holding*
@@ -701,15 +740,16 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 
 **Tools:** small torque driver, 2 mm hex bit.
 
-1. Lift the cardboard out flat.
-2. Second person holds the lid level about 100 mm above the pack, right way up. No higher: the button's lead is 300 mm and the antenna cable is short.
+1. Lift the cardboard out flat. Take the Kapton off the converter-side wall's top edge as the mains lead comes away from it.
+2. Turn the lid over beside the pack, not above it. Second person holds it level about 100 mm above the pack, right way up. No higher: the button's lead is 300 mm and the antenna cable is short.
 3. Plug J8. **Don't touch the button's face.** This one may be plugged with the strap in, contactor open.
 4. Coil the spare antenna cable into 3 turns of 18 mm across, a thumb's width, hanging straight under the jack. One cable tie. <!-- src: README 17 (k) -->
-5. Lower the lid. Watch four things: the mains loop beside the inlet, the earth leads bending over and not at a sleeve, the coil hanging free, the thermocouple wires out through the grill.
-6. It must sit down by its own weight. If it stands up anywhere, lift it and look. Don't press.
-7. Start all six screws with a washer under each head, two turns each.
-8. Centre the lid by eye: the same gap all round.
-9. **0.4 N·m** each, corner to corner. The threads tear out at 0.9 N·m. <!-- src: README 17 (j) and torque.md lid screws -->
+5. Lead the mains lead (C15) back inside the wall, up by the front corner, in front of deck 2. **At least 6 mm from the Z-strap**: this is the look that 11.23 left open. The model gives 6.4 mm with the lid on. <!-- src: versions/v17-option-d/clearance.txt -->
+6. Lower the lid. Watch four things: the mains loop beside the inlet, the earth leads bending over and not at a sleeve, the coil hanging free, the thermocouple wires out through the grill.
+7. It must sit down by its own weight. If it stands up anywhere, lift it and look. Don't press.
+8. Start all six screws with a washer under each head, two turns each.
+9. Centre the lid by eye: the same gap all round.
+10. **0.4 N·m** each, corner to corner. The threads tear out at 0.9 N·m. <!-- src: README 17 (j) and torque.md lid screws -->
 
 **Check:** all six tight, gap even, nothing rattles when you tap the lid. Ohmmeter: head of a lid screw to the inlet's earth pin beeps.
 **If it's wrong:** a screw turns without getting tight: the clinch nut is torn. Leave that screw out and write it down. Two spare screws came in the bag; a new nut needs the case empty.
@@ -729,9 +769,11 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 ### 12.27 Labels, and leave it
 *README 15-P · 10 min · live: nothing outside*
 
-1. Stick the label from 12.7 beside the SB175: "12 V LiFePO4, 14.6 V max. Never connect another battery here."
-2. Beside the inlet: "Charger only. Never from this pack's own outlet."
-3. Write the J1 tally and the date on the record sheet.
+1. The labels come from the printed sheet, with clear tape over the paper.
+2. Fresh yellow "40 A MAX": on the lid at the SB175's opening, taped along one edge so it hangs over the mouth. The old flap goes in the bin. It stays until 13.11 has passed. `on ____`
+3. Beside the SB175: "12 V LiFePO4, 14.6 V max. Never connect another battery here."
+4. Beside the inlet: "Charger only. Never from this pack's own outlet."
+5. Write the J1 tally and the date on the record sheet.
 
 **Check:** meter on the SB175: under 1 V. `reading ____ V`. The page doesn't answer: the board is off.
 

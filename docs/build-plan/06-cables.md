@@ -1,6 +1,6 @@
 # 6 Cables
 
-At the end of this section every cable, C01 to C17, is made or checked, except the joints that can only be made at the lid (6.26 to 6.28). Before you start, count the DigiKey and Newark parcels (section 4) and have the tools of section 3 out. The work takes about 10 h 45 min: 3 h 30 min before README step 0, 5 h 45 min at the bench and 1 h 30 min at the lid. Nothing here is connected to a cell, so you can stop safely after any step except between crimping and pull testing.
+At the end of this section every cable, C01 to C17, is made or checked, the lid's mains cables included. Nothing is soldered or crimped at the pack later. Before you start, count the DigiKey and Newark parcels (section 4) and have the tools of section 3 out. The work takes about 10 h 55 min: 3 h 25 min before README step 0, 5 h 50 min for the other cables and 1 h 40 min for the lid's mains cables. Nothing here is connected to a cell, so you can stop safely after any step except between crimping and pull testing.
 
 **README n** in each step says when it has to be ready. The trial crimps come first because a bad crimp on a real cable costs a wire and a terminal, and some spares are down to one.
 
@@ -22,9 +22,9 @@ At the end of this section every cable, C01 to C17, is made or checked, except t
 | C12 | Charger - | charger V- | node B, bottom ring | 1 × 10 AWG | you | 2, then 12a |
 | C13 | Inverter + | inverter, 2 red contacts | 2151 inverter stud (inner) | 2 × 10 AWG | you | 13 |
 | C14 | Inverter - | inverter, 2 black contacts | node B top ring, and M4 screw in the - rail | 2 × 10 AWG | you | 12, then 13 |
-| C15 | Mains in, 120 V | lid inlet, earth to the lid splice | charger | 3 × 18 AWG | you | 2, then 17 |
-| C16 | Mains out, 120 V | inverter CN500 | lid outlet | 3 × 18 AWG | cable vendor, you solder the outlet ends | 17 |
-| C17 | Earth leads | lid splice, walls, plates | see the cut list | 6 × 18 AWG | you | 0, 0b, then 17 |
+| C15 | Mains in, 120 V | lid inlet, earth to the lid's earth stud | charger | 3 × 18 AWG | you | 2, then 17 |
+| C16 | Mains out, 120 V | inverter CN500 | lid outlet | 3 × 18 AWG | cable vendor, you solder the outlet on | 17 |
+| C17 | Earth leads | lid's earth stud, walls, plates | see the cut list | 6 × 18 AWG | you | 0, 0b, then 17 |
 
 <!-- src: lanes/pcb/cables/sheets/C01..C17.pdf rev AH; fitting steps versions/v17-option-d/README.md steps 0 to 17 -->
 
@@ -48,15 +48,15 @@ Lengths are finished lengths between the two datums. **Cut 10 mm longer than the
 | C14 UPPER | 10 AWG | black | 290 +10/-0 | housing front face | ring hole centre | 300 |
 | C15 L | 18 AWG | black | 350 +10/-0 | stripped tip | inlet lug hole | 360 |
 | C15 N | 18 AWG | white | 350 +10/-0 | stripped tip | inlet lug hole | 360 |
-| C15 earth | 18 AWG | green/yellow | 460 +10/-0 | stripped tip | splice ring hole centre | 470 |
-| C17 chassis lead | 18 AWG | green/yellow | 370 +10/-0 | ring hole centre | splice ring hole centre | 380 |
-| C17 outlet earth | 18 AWG | green/yellow | 120 +10/-0 | outlet lug hole | splice ring hole centre | 130 |
-| C17 inlet earth | 18 AWG | green/yellow | 80 +10/-0 | inlet lug hole | splice ring hole centre | 90 |
+| C15 earth | 18 AWG | green/yellow | 460 +10/-0 | stripped tip | ring hole centre | 470 |
+| C17 chassis lead | 18 AWG | green/yellow | 400 +10/-0 | ring hole centre | ring hole centre | 410 |
+| C17 outlet earth | 18 AWG | green/yellow | 130 +10/-0 | ring hole centre | stripped tip | 140 |
+| C17 inlet earth | 18 AWG | green/yellow | 130 +10/-0 | ring hole centre | stripped tip | 140 |
 | C17 body B front | 18 AWG | green/yellow | 125 +5/-0 | M3 ring hole centre | M4 ring hole centre | 135 |
 | C17 body A rear | 18 AWG | green/yellow | 120 +10/-0 | ring hole centre | ring hole centre | 130 |
 | C17 body B rear | 18 AWG | green/yellow | 120 +10/-0 | ring hole centre | ring hole centre | 130 |
 
-<!-- src: sheets C03, C10 to C15, C17 rev AH, Length column -->
+<!-- src: sheets C03, C10 to C15, C17 rev AH, Length column; the lid's four earth leads (400, 130, 130, 460): versions/v17-option-d/README.md steps 0 and 17, docs/harnesses.md, newer than sheet C17 rev AH -->
 
 **Trimming to a ring:** lay the loose ring on the rule with its hole centre 5 mm past the finished length (2 mm past for body B front). Mark the wire where the inner end of the barrel's conductor part sits, and cut there. That lands in the middle of the tolerance.
 
@@ -66,13 +66,12 @@ Lengths are finished lengths between the two datums. **Cut 10 mm longer than the
 |---|---|---|---|---|
 | 10 AWG red 1332-10-004 | 1180 mm | 400 mm | 2134 mm (7 ft) | 554 mm |
 | 10 AWG black 1332-10-001 | 770 mm | 400 mm | 1524 mm (5 ft) | 354 mm |
-| 18 AWG green/yellow 3135-18 | 1465 mm | 550 mm | 2743 mm (9 ft) | 728 mm |
+| 18 AWG green/yellow 3135-18 | 1555 mm | 150 mm | 2743 mm (9 ft) | 1038 mm |
 | 18 AWG black 1015-18-001 | 360 mm | 0 | 914 mm (3 ft) | 554 mm |
 | 18 AWG white 1015-18-002 | 360 mm | 0 | 914 mm (3 ft) | 554 mm |
 | 22 AWG green/yellow 11047-22 | 150 mm | 450 mm | 914 mm (3 ft) | 314 mm |
 | Ring M3 PN18-6R-C | 7 | 2 | 11 | 2 |
-| Ring M4 PN18-8R-C | 2 | 1 | 4 | 1 |
-| Ring M4 35605, earth splice | 1 | 1 | 4 | 2 |
+| Ring M4 PN18-8R-C | 6 | 1 | 10 | 3 |
 | Ring M8 PN10-56R-D | 5 | 3 | 9 | **1** |
 | Ring M4 PN10-8R-L | 1 | 1 | 3 | **1** |
 | Push-on DNF10-250FIB-D | 2 | 3 | 8 | 3 |
@@ -89,7 +88,7 @@ What is left covers remaking the longest wire of each colour once.
 
 ## How to crimp, read a crimp and pull it
 
-- **Red nest** for the red rings (PN18-6R-C, PN18-8R-C), 22 to 18 AWG. **Yellow nest** for the yellow rings and push-ons (PN10-56R-D, PN10-8R-L, DNF10-250FIB-D, 35605), 12 to 10 AWG. <!-- src: home-build-buy-list.md Tools; sheet C17 (12-10 die for 35605) -->
+- **Red nest** for the red rings (PN18-6R-C, PN18-8R-C), 22 to 18 AWG. **Yellow nest** for the yellow rings and push-ons (PN10-56R-D, PN10-8R-L, DNF10-250FIB-D), 12 to 10 AWG. <!-- src: home-build-buy-list.md Tools -->
 - ⚠️ Panduit lists only its own tools for these terminals. Whether your red, blue and yellow crimper makes a good crimp on them is not known. The trial crimps answer that. <!-- src: home-build-buy-list.md Tools; sheets C10, C11 -->
 - **Good:** all strands in the barrel, their ends just showing at the front of it, insulation pushed into the sleeve's funnel, the dent in the middle of the barrel, the sleeve not split.
 - **Bad:** a strand outside or cut, bare wire behind the sleeve, the dent on the funnel or the tongue, a cracked sleeve, a wire that turns in the barrel. Never squeeze a bad crimp a second time. Cut it off.
@@ -176,7 +175,7 @@ What is left covers remaking the longest wire of each colour once.
 ### 6.2 Trial crimp: red rings
 *README before 0 · 20 min · live: nothing*
 
-**Why:** these seven rings are the earth joints. Once the cells are in, a bad one means taking the pack apart.
+**Why:** the 13 red rings of the pack are its earth joints. Once the cells are in, a bad one at a wall means taking the pack apart.
 
 **Have ready**
 - two rings PN18-6R-C and one ring PN18-8R-C, from the spares
@@ -195,25 +194,30 @@ What is left covers remaking the longest wire of each colour once.
 **If it's wrong:** pulls out clean: wrong nest, or the wire wasn't fully in. Breaks at the barrel: strands nicked, or the nest is too tight. Change one thing and repeat with one spare ring.
 **Stop if:** a second try also moves at 2.1 kg. The crimper doesn't suit these rings, so make no real cable with it.
 
-### 6.3 Trial crimp: the earth splice
-*README before 0 · 20 min · live: nothing*
+### 6.3 Dry trial: four red rings on one M4 stud
+*README before 0 · 10 min · live: nothing*
 
-**Why:** four wires in one barrel is the crimp most likely to leave one loose, and at the lid you get it over a live pack.
+**Why:** four rings share the lid's one earth stud, and their sleeves are thicker than their tongues. The order and the directions come from the 3D model. ⚠️ The stack was never tried with real parts, so try it here with loose rings, not beside the open pack.
 
 **Have ready**
-- one ring 35605, from the spares
-- 18 AWG green/yellow wire (from 6.1)
+- four loose rings PN18-8R-C, to try only: they go back in the bag for 6.7 to 6.28
+- one conical washer DIN 6796 M4 and one thin nut M4, ISO 4035, to try only
+- the lid if it is here, else an M4 screw at least 12 mm long, standing on its head
+- a piece of card about 80 × 80 mm
 
-**Tools:** crimper, yellow nest; stripper; vice; 4 L jug
+**Tools:** protractor, pen, calipers
 
-1. Cut four pieces of 100 mm. Strip one end of each to **7 mm**. <!-- src: sheet C17 -->
-2. Hold them two above two, stripped ends level. Don't twist them.
-3. Push all four into the barrel together until the strands just show at the front.
-4. Crimp in the yellow nest.
-5. Hang 4.1 kg on each wire in turn, 10 s each.
+1. Punch a 4 mm hole in the middle of the card. Draw a line from it to one edge and write **FRONT** there.
+2. Clockwise from that line, draw four more lines and write on them: **69° INLET**, **121° CHASSIS**, **238° OUTLET**, **291° CHARGER**. That is the view onto the lid's inside, so on a clock with the front at 12 they point to about 2:20, 4:00, 7:55 and 9:40. <!-- src: README step 17, angles from +x toward +y; seen from inside the lid they run clockwise -->
+3. Put the card over the stud, FRONT toward the lid's front edge.
+4. Put the rings on in this order: **outlet, inlet, charger, chassis**. Each sleeve points along its line, within 5°.
+5. Look from the side: the four tongues lie flat on each other and no two sleeves touch.
+6. On the lid's stud only: take the card out, put the rings back the same way, then the washer with its hollow side to the rings and the nut, finger-tight. Measure the thread standing past the nut: `reading ____` mm.
+7. Take everything off again. Keep the card for 12.14.
 
-**Check:** no wire moves at 40 N. <!-- src: sheet C17, 40 N per lead on the splice ring -->
-**If it's wrong:** one wire slides: it was short in the barrel. Cut the ring off, strip again with the ends level, and use one more spare. That leaves one spare for the real joint.
+**Check:** the sleeves are clear of each other, the tongues lie flat, and on the lid's stud about 2.5 mm of thread stands past the nut. ⚠️ Calculated: 2.48 mm in the worst case. <!-- src: README step 17; docs/hardware-bom.md S17, S18 -->
+**If it's wrong:** two sleeves touch: turn both a few degrees away from each other and draw the new lines on the card.
+**Stop if:** the tongues can't lie flat, or the nut isn't filled with thread. Then the lid's earth joint needs a new design. Ask before you crimp 6.10, 6.27 and 6.28.
 
 ### 6.4 Trial crimp: C10's push-on with two wires, twice
 *README before 0 · 45 min · live: nothing*
@@ -315,31 +319,33 @@ One end goes under the screw in the BMS hole H201, never in a plug. The plug bes
 
 When you fit them: bend no tighter than 9 mm radius and never inside a sleeve. A bend may start 18.5 mm from an M3 hole and 19.3 mm from an M4 hole. <!-- src: README step 17 (9 mm mandrel); docs/harnesses.md 3b sleeve ends -->
 
-### 6.8 C17, stage 1: chassis lead, front ring only
-*README 0 · 10 min · live: nothing*
+### 6.8 C17, stage 1: chassis lead, a ring on both ends
+*README 0 · 15 min · live: nothing*
 
-**Why:** it is the only earth between lid and body. The front ring has to be on before the plate is closed in, the lid end can only be made at the lid. <!-- src: sheet C17 -->
+**Why:** it is the only earth between lid and body. The front ring has to be on before the plate is closed in. The lid ring goes on now too, so nothing is crimped at the open pack later. <!-- src: README steps 0 and 17 -->
 
 **Have ready**
-- [W2] ×1 ring M4, red, PN18-8R-C (DigiKey)
+- [W2] ×2 ring M4, red, PN18-8R-C (DigiKey)
 - 18 AWG green/yellow (from 6.1)
 
-**Tools:** crimper, red nest; stripper; rule; 2 L bottle
+**Tools:** crimper, red nest; stripper; rule; 2 L bottle; 4 L jug; meter
 
-1. Cut **380 mm**. Strip one end to 6 mm and crimp the PN18-8R-C.
-2. Hang 2.1 kg on it for 10 s.
-3. Leave the other end uncut and unstripped. It goes into the earth splice in step 6.28.
-4. Label both ends **PE CHASSIS LEAD**. Coil the free end. It is taped to the front plate until the lid.
+1. Cut **410 mm**. Strip one end to 6 mm and crimp a PN18-8R-C, red nest.
+2. Lay the hole centre on zero and trim end B for **400 mm** (+10/-0) hole to hole. <!-- src: README step 0; docs/harnesses.md -->
+3. Label both ends **PE CHASSIS LEAD**, before the second ring.
+4. Strip 6 mm and crimp the second ring.
+5. Hang 2.1 kg on the front ring for 10 s, and 4.1 kg on the lid ring for 10 s. <!-- src: sheet C17: 20 N per ring, 40 N per lead at the lid stud -->
+6. Coil the lid end and put Kapton round its ring. It stays coiled and taped to the front plate until the lid.
 
-**Check:** at least 370 mm from the hole centre to the free end, and the ring holds 20 N. <!-- src: sheet C17, 370 +10/-0 -->
-**If it's wrong:** cut a new 380 mm. This is the only earth lead between lid and body, and it is the longest on purpose, so it goes taut last. Don't use a short one. <!-- src: sheet C17 -->
+**Check:** 400 to 410 mm hole to hole. Ring to ring 0.1 Ω or less. Nothing moves at 20 N, nor at 40 N on the lid ring.
+**If it's wrong:** cut a new 410 mm. There is one spare ring. This is the only earth lead between lid and body, and it is longer than the straight way on purpose, so it goes taut last. Don't use a short one. <!-- src: sheet C17 -->
 
 # At the bench
 
 ### 6.9 C15: the charger end of the mains lead
 *README 0a · 50 min · live: 500 V DC from the insulation tester between the tied L and N and the earth wire, during instruction 10 only*
 
-**Why:** this end goes into the charger at README step 2 and stays there for good, so it is made and tested first. <!-- src: README step 2 -->
+**Why:** this end goes into the charger at README step 2 and stays there for good, so it is made and tested first. The inlet goes on the other end in 6.26, still at the bench. <!-- src: README steps 0a and 2 -->
 
 **Have ready**
 - [W11] ×1 C13 plug, right angle, ACPWRC-C13LR (DigiKey)
@@ -358,7 +364,7 @@ When you fit them: bend no tighter than 9 mm radius and never inside a sleeve. A
 8. Move the heat-shrink under the cord clamp, so its end is 3 mm or less outside the cord hole. Shrink it, close the clamp and the cover, and hang 2.1 kg on the jacket for 10 s. <!-- src: sheet C15 -->
 9. Measure continuity from each slot to all three wires.
 10. Twist the free black and white ends together and clip the tester's + lead on them, the - lead on green/yellow. Lay the cable on dry wood, hands off, and test at **500 V DC**. **Never test between L and N.** Let the tester discharge before you touch the ends.
-11. Label both ends **A1 AC IN 120V**. Measure from the stripped tips and mark black and white at **350 mm** and green/yellow at **460 mm** with a pen: at the lid this end is out of reach. Put Kapton over each bare end, one by one, and coil them.
+11. Label both ends **A1 AC IN 120V**. Measure from the stripped tips and mark black and white at **350 mm** and green/yellow at **460 mm** with a pen. 6.26 and 6.28 trim to these marks. Put Kapton over each bare end, one by one, and coil them.
 
 **Check:** each slot reads 0.1 Ω or less to its own wire and open to the other two. L and N together to earth: 100 MΩ or more. From the stripped tips, L and N are at least 350 mm and earth at least 460 mm. <!-- src: sheet C15; README step 0a -->
 **If it's wrong:** a slot goes to the wrong wire: open the plug and swap it. Under 100 MΩ: look for a stray strand under the clamp or a cut in the insulation, dry it and test again.
@@ -367,28 +373,30 @@ When you fit them: bend no tighter than 9 mm radius and never inside a sleeve. A
 ![C13 plug, wired, with the jacket under the cord clamp](fig/06_c15_plug.png)
 
 ### 6.10 C17, stage 2: earth lead on the inlet
-*README 0a, needed at 17 · 20 min · live: nothing*
+*README 0a, needed at 17 · 25 min · live: nothing*
 
-**Why:** it is the one lid joint that can be made in peace at the bench, before the inlet is in the lid.
+**Why:** this lead earths the inlet's middle pin, so everything on the lid's earth stud depends on it. Its ring goes on first, because a crimp can be weighed best before the inlet hangs on the wire.
 
 **Have ready**
+- [W2] ×1 ring M4, red, PN18-8R-C (DigiKey)
 - the mains inlet, Schurter 3-144-633 (from section 4)
 - 18 AWG green/yellow (from 6.1)
 - heat-shrink Q5-3X-1/4 (from 6.1)
 
-**Tools:** soldering iron and solder; stripper; calipers; heat gun; 2 L bottle; meter
+**Tools:** crimper, red nest; soldering iron and solder; stripper; rule; calipers; heat gun; 2 L bottle; 4 L jug; meter
 
 1. Find the inlet's earth lug by continuity to its middle earth pin.
 2. Measure the hole in the lug. ⚠️ Schurter doesn't give its size. <!-- src: sheets C15, C17 -->
-3. Cut 90 mm. Strip one end to **6 mm** and twist it. Slide on **12 mm** of Q5-3X-1/4. <!-- src: sheet C17 -->
-4. Hole 1.5 mm or bigger: hook the strands through it. Smaller: wrap them at least half a turn round the lug. <!-- src: sheet C15 -->
-5. Solder. The strands should show through a smooth, shiny fillet. The insulation ends 2 mm or less from the joint.
-6. Let it cool. Hang 2.1 kg on it for 10 s.
-7. Slide the boot over lug, joint and at least 5 mm of insulation, and shrink it.
-8. Leave the other end uncut. Label it **PE INLET**.
+3. Cut 140 mm. Strip one end to 6 mm and crimp the PN18-8R-C, red nest. Hang 4.1 kg on it for 10 s. <!-- src: sheet C17, 40 N per lead at the lid stud -->
+4. Lay the hole centre on zero and trim the other end for **130 mm** (+10/-0) to the wire's tip. <!-- src: README step 17; docs/harnesses.md -->
+5. Strip that end to **6 mm** and twist it. Label the lead **PE INLET**. Slide on **12 mm** of Q5-3X-1/4. <!-- src: sheet C17 -->
+6. Hole 1.5 mm or bigger: hook the strands through it. Smaller: wrap them at least half a turn round the lug. <!-- src: sheet C15 -->
+7. Solder. The strands should show through a smooth, shiny fillet. The insulation ends 2 mm or less from the joint.
+8. Let it cool. Hang 2.1 kg on it for 10 s.
+9. Slide the boot over lug, joint and at least 5 mm of insulation, and shrink it.
 
-**Check:** earth pin to wire 0.1 Ω or less, open to the L and N lugs. The joint holds 20 N. At least 80 mm from the lug hole to the free end. <!-- src: sheet C17 -->
-**If it's wrong:** cut the boot, unsolder, clean the lug and use a new 90 mm piece.
+**Check:** earth pin to ring 0.1 Ω or less, open to the L and N lugs. The crimp holds 40 N, the solder joint 20 N. 130 to 140 mm from the ring's hole centre to the tip before soldering. <!-- src: sheet C17 -->
+**If it's wrong:** a bad solder joint: cut the boot, unsolder, clean the lug and use a new 140 mm piece. That needs a new ring, and there is one spare for the six.
 
 ### 6.11 C13: inverter plus, two red wires
 *README 13 · 40 min · live: nothing*
@@ -723,7 +731,7 @@ Pin 1 is **bottom right**. The numbers run right to left, bottom row first. Go b
 1. Check colours, positions and lengths, and the label A2 AC OUT 120V.
 2. Look at the free ends: 5.5 to 6.5 mm bare and tinned, no terminals.
 3. With the inverter unpowered, try the plug in CN500, then **take it out again**. The green/yellow end sits nearest the inverter's big corner hole (M5). <!-- src: lanes/harness/fig/cn500_pin1_test.png, MEAN WELL drawing -->
-4. Coil it loosely and put Kapton over each free end.
+4. Coil it loosely and put Kapton over each free end. The converter test in section 8 uses these bare ends (8.3). After that, 6.27 solders the outlet on.
 
 **Check:** earth reads open to L and N, and L open to N.
 **If it's wrong:** L or N on pin 1 puts 120 V on the lid and the case. Send it back, don't move the pins.
@@ -961,86 +969,88 @@ At the first charge this push-on is checked for heat, because Panduit gives no c
 **If it's wrong:** solder ring still visible: heat again. A joint moves, or red is on black: cut it out and redo it. Seven sleeves are left after the trial, but each redo shortens the leads by about 20 mm, and only about 50 mm is spare. <!-- src: lanes/pcb/cables/README.md rev M, total slack about 50 -->
 **Stop if:** the contactor's lead is clearly thinner than C04's. It then needs the smaller sleeve CWT-9001, which is in no order.
 
-# Done later: at the lid
+# The lid's mains cables, finished at the bench
 
-**These three steps are not done now.** Section 12 sends you back here at README step 17. By then the contactor is open, the board off, the Z-strap out, the B+ ring in Kapton and J1 out. The lid lies upside down on a box about 420 mm high, its front edge against the front plate. A dry sheet of cardboard covers the whole open top. <!-- src: README step 17 -->
+These three steps used to be done over the open pack. Now every joint of the lid is made here, on a clear bench with no cell near it, and the lid only gets finished cables. <!-- src: README steps 0a and 17: "nothing is soldered or crimped at the pack" -->
 
-**Live in all three:** pack + at the 5191 block, about 13 V against pack -, under the cardboard, with no fuse. Iron, crimper and wire ends stay on the lid side. Both mains cords are out. Inlet and outlet are already in the lid.
+**When, in order**
+- After 8.12, which tries the bare inlet and outlet in the lid. If the lid isn't here yet, 6.26 and 6.28 can go first: the inlet goes into the lid from inside, wires and all.
+- **6.26 and 6.28 before 9.20.** There C15's plug goes into the charger for good, and from then on the inlet hangs on it.
+- **6.27 after 8.3**, which needs C16's bare ends, and before 12.11. It doesn't hold up the pack: it can wait until C16 has come.
 
-### 6.26 Done later: C15's black and white onto the inlet
-*README 17 (b) · 30 min · live: pack + at the 5191 block, against pack -, under the cardboard*
+### 6.26 C15's black and white onto the inlet
+*README 0a · 30 min · live: nothing*
 
-**Second person:** in the room, because you solder or crimp beside pack + and a dropped tool can short it.
-
-**Why:** it can't be done earlier: the other end is captive in the charger. <!-- src: README, lid mains wiring -->
+**Why:** once C15 is in the charger and the charger in the pack, this end can only be reached beside live copper. <!-- src: README steps 0a and 2 -->
 
 **Have ready**
-- the inlet in the lid, with its earth lead (from 6.10)
-- C15's three free ends, coming up from the charger (from 6.9)
+- the inlet with its earth lead (from 6.10), tried in the lid (8.12)
+- C15 with its three free ends (from 6.9), not yet in the charger
 - heat-shrink Q5-3X-1/4 (from 6.1)
 
-**Tools:** soldering iron and solder, stripper, rule, heat gun, meter
+**Tools:** soldering iron and solder, stripper, rule, heat gun, meter, 2 L bottle, vice
 
-1. Take the Kapton off the black and white ends. Lay both along their way to the inlet, with the loop, and try the reach.
+1. Take the Kapton off the black and white ends.
 2. Trim so the lug hole is **350 mm** (+10/-0) from the stripped tip in the plug. That is the pen mark from 6.9: the lug hole goes at the mark or up to 10 mm past it. <!-- src: sheet C15 -->
 3. Strip **6 mm**. Slide a **12 mm** boot of Q5-3X-1/4 on each. <!-- src: sheet C15 -->
 4. Read the letters at the inlet's lugs: black to **L**, white to **N**. Hook or wrap as in 6.10, and solder.
-5. When cold, pull each with about 20 N for 10 s. A luggage pull by hand will do: the bottle can't hang here.
+5. When cold, hold the inlet in the vice between wood and hang 2.1 kg on each wire for 10 s.
 6. Shrink each boot over lug, joint and at least 5 mm of insulation.
-7. Leave green/yellow free. It parts from the other two about 12 mm before the inlet and runs on to the splice stud. <!-- src: sheet C15 -->
+7. Leave green/yellow free. It parts from the other two about 12 mm before the inlet and gets its own ring in 6.28. <!-- src: sheet C15 -->
 
 **Right way round:** black on L, white on N.
 
-**Check:** no bare metal on L or N. The insulation ends 2 mm or less from each joint. L, N and earth read open to each other at the lugs.
-**If it's wrong:** L and N swapped: cut the boots, unsolder and swap. Each wire can lose about 10 mm, not more.
+**Check:** no bare metal on L or N. The insulation ends 2 mm or less from each joint. L, N and earth read open to each other at the lugs. Both joints hold 20 N.
+**If it's wrong:** L and N swapped: cut the boots, unsolder and swap. Each wire can lose about 10 mm, not more. Shorter than that: cut new wires and make 6.9 again.
 
-### 6.27 Done later: C16 and the outlet earth onto the outlet
-*README 17 (c) · 35 min · live: pack + at the 5191 block, against pack -, under the cardboard*
+### 6.27 C16 and the outlet's earth lead onto the outlet
+*README 0a · 40 min · live: nothing, the inverter is off and C16 is not plugged in*
 
-**Second person:** in the room, because you solder or crimp beside pack + and a dropped tool can short it.
+**Why:** soldered here, the outlet goes into the lid as one finished piece. C16's plug and the earth ring fit through the lid's outlet opening. <!-- src: README step 17 (a): plug VHR-6N 23.7 × 10.5 mm, opening 24.8 mm square, at least 24.5 after the coat -->
 
 **Have ready**
+- [W2] ×1 ring M4, red, PN18-8R-C (DigiKey)
 - [C5] ×1 cable tie 100 mm, PLT1M-C (DigiKey)
-- cable C16 (from 6.22), its plug **not** on the inverter
+- the mains outlet (from section 4), tried in the lid (8.12)
+- cable C16 (from 6.22), back from 8.3, its plug **not** on the inverter
 - 18 AWG green/yellow (from 6.1)
 - heat-shrink Q2-F3X-1/4 (from 6.1)
 
-**Tools:** soldering iron and solder, stripper, rule, heat gun, side cutters, meter
+**Tools:** crimper, red nest; soldering iron and solder; stripper; rule; heat gun; side cutters; meter; 2 L bottle; 4 L jug
 
-1. Cut 130 mm of green/yellow for the outlet earth. Strip one end to **6 mm**. Label it **PE OUTLET**. <!-- src: sheet C17 -->
-2. Before any solder, try C16's green/yellow and this lead together in the outlet's G lug. ⚠️ The hole isn't dimensioned. <!-- src: README step 17 (c); sheet C17 -->
-3. Slide **15 mm** of Q2-F3X-1/4 on C16's black and white. <!-- src: README step 17 (c) -->
-4. Solder black to **L**, white to **N**, and both green/yellow wires to **G**. No sleeve on G.
-5. When cold, pull each wire with about 20 N for 10 s.
-6. Shrink the two sleeves over the L and N lugs and joints.
-7. Tie C16's three leads together about **20 mm** below the lugs. <!-- src: README step 17 (c) -->
+1. Cut 140 mm of green/yellow. Strip one end to 6 mm and crimp the PN18-8R-C, red nest. Hang 4.1 kg on it for 10 s. <!-- src: sheet C17, 40 N per lead at the lid stud -->
+2. Lay the hole centre on zero, trim the other end for **130 mm** (+10/-0) and strip it to **6 mm**. Label it **PE OUTLET**. <!-- src: README step 17; docs/harnesses.md -->
+3. Before any solder, try C16's green/yellow and this lead together in the outlet's G lug. ⚠️ The hole isn't dimensioned. <!-- src: README step 0a; sheet C17 -->
+4. If the lid is here, hold C16's plug and the ring to its outlet opening: both must pass. The wires go on the outlet **outside** the lid, never through the opening first.
+5. Slide **15 mm** of Q2-F3X-1/4 on C16's black and white. <!-- src: sheet C16; README step 0a -->
+6. Solder black to **L**, white to **N**, and both green/yellow wires to **G**. No sleeve on G.
+7. When cold, hang 2.1 kg on each wire for 10 s.
+8. Shrink the two sleeves over the L and N lugs and joints.
+9. Tie C16's three leads together about **20 mm** below the lugs. <!-- src: README steps 0a and 17 -->
 
-**Check:** at C16's plug: position 6 to the L lug, 4 to the N lug, 1 to the G lug, each 0.1 Ω or less and open to the other two. The outlet has shutters, so a probe in a slot reads open on a good one. Measure at the lugs. <!-- src: README step 17 (g) -->
+**Check:** at C16's plug: position 6 to the L lug, 4 to the N lug, 1 to the G lug and to the ring, each 0.1 Ω or less and open to the other two. The outlet has shutters, so a probe in a slot reads open on a good one. Measure at the lugs. <!-- src: README step 17 (g) -->
 **If it's wrong:** both earth wires don't fit in the G lug: wrap the second one round the outside of the lug, at least half a turn, and solder both. Then pull each on its own.
 **Stop if:** L or N reads anything but open to G.
 
-### 6.28 Done later: the earth splice, four wires in one ring
-*README 17 (d) · 25 min · live: pack + at the 5191 block, against pack -, under the cardboard*
+### 6.28 C15's earth ring, and the last test of the finished mains lead
+*README 0a · 30 min · live: 500 V DC from the insulation tester between the tied L and N and the earth rings, during instruction 6 only*
 
-**Second person:** in the room, because you solder or crimp beside pack + and a dropped tool can short it.
-
-**Why:** one ring means one earth joint on the lid instead of four. If it is loose, the inlet, the outlet and the lid all lose their earth.
+**Why:** this ring is the charger's only earth. The test is the last one with both ends of the lead in your hands: after 9.20 its plug is inside the charger.
 
 **Have ready**
-- [W3] ×1 ring M4, yellow, 35605 (DigiKey)
-- the four green/yellow ends: PE INLET (from 6.10), PE OUTLET (from 6.27), C15's earth (from 6.9), PE CHASSIS LEAD (from 6.8)
+- [W2] ×1 ring M4, red, PN18-8R-C (DigiKey)
+- C15 with the inlet on it (from 6.26)
 
-**Tools:** the same crimper as 6.3, yellow nest; stripper; rule; 4 L jug or bow scale; meter
+**Tools:** crimper, red nest; stripper; rule; 4 L jug; meter; 500 V DC insulation tester that reads at least 100 MΩ (not ordered yet)
 
-1. Hold the ring over the lid's M4 stud with its tongue pointing toward -y, and lead all four wires to it without tension.
-2. Trim each for its length to the ring's hole centre: inlet **80 mm**, outlet **120 mm**, C15's earth **460 mm**, chassis lead **370 mm**, all +10/-0. The chassis lead and C15's earth must have more slack than C15's black and white. <!-- src: sheets C15, C17 -->
-3. Strip all four to **7 mm**. Hold them two above two, ends level. <!-- src: sheet C17 -->
-4. Push all four in, check that none slid back, crimp in the yellow nest.
-5. Hold the ring with pliers and pull each wire on its own to **40 N** (4.1 kg on the scale) for 10 s. <!-- src: sheet C17 -->
-6. Measure, then go back to section 12 to fit the ring on the stud: ring, conical washer with its hollow side to the ring, thin nut, **1.6 N·m**. <!-- src: README step 17 (d) -->
+1. Trim C15's green/yellow for **460 mm** (+10/-0) from the stripped tip in the plug to the ring's hole centre. The pen mark from 6.9 is at 460 mm. <!-- src: README step 17; sheet C15 -->
+2. Strip 6 mm and crimp the PN18-8R-C, red nest. Label it **PE CHARGER**.
+3. Hang 4.1 kg on it for 10 s. <!-- src: sheet C17, 40 N per lead at the lid stud -->
+4. Meter from each slot of the C13 plug to the inlet: L slot to the L pin only, N slot to the N pin only.
+5. C13 earth slot to the ring PE CHARGER. The inlet's earth pin to the ring PE INLET. The two rings don't meet yet, so earth slot to earth pin reads open.
+6. Clip the two rings together and the tester's - lead on them. Join the inlet's L and N pins and clip the + lead there. Lay the cable on dry wood, hands off, and test at **500 V DC**. **Never test between L and N.** Let the tester discharge before you touch anything. Write it down: `reading ____` MΩ.
+7. Take the clips off. Put Kapton round each ring and tape both flat to the inlet's body, so they can't swing.
 
-**Check:** 0.1 Ω or less from the ring to the inlet's earth pin, to the outlet's G lug and to the front-plate stud. The 10 A earth test and the 500 V tests follow in section 12. <!-- src: sheet C17 -->
-**If it's wrong:** a wire slides: cut the ring off right at the barrel. That costs each wire about 10 mm, which is all the tolerance there is. After a second bad crimp, replace the outlet and inlet leads, and the chassis lead as well if it is under 370 mm. Its front ring can only be reached with the front plate off.
-**Stop if:** any wire moves at 40 N. This ring is the only earth of the inlet, the outlet and the lid.
-
-![Earth splice on the lid stud with its four leads](fig/06_earth_splice.png)
+**Check:** each slot 0.1 Ω or less to its own pin or ring and open to every other one. L and N together to earth: 100 MΩ or more. The ring holds 40 N. C15's earth is longer than its black and white, so it goes taut last. <!-- src: README step 0a; sheet C15 -->
+**If it's wrong:** the ring slides: cut it off at the barrel and use the spare. The wire has 10 mm for that, not more. Under 100 MΩ: open the boots of 6.26, look for a stray strand or burnt insulation, dry it and test again.
+**Stop if:** a slot goes to a wrong pin, any wire moves at 40 N, or the insulation stays under 100 MΩ. Don't put it in the charger.

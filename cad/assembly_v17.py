@@ -149,7 +149,7 @@ STEPS = [
          "screws_deck1", "w_p1a", "plug_c13", "w_a1_ac_rib"), UP, 360.0, "C13 (24 Dec): pushed into the charger and locked on the bench before the (115, 74) post goes on; it can't come out once the 5191 is in, so it stays, its free lead ends coiled over the front edge until 17; flex tail standing outside the rear edge, taped to the rear plate: nothing to thread; loose lead ends parked to the sides"),
     ("3 LED board, 4 x 3 mm spacers (bonded to the board on the bench, none loose) + diffuser lowered in front of the module; M3 from the front", ("ledboard", "panel_spacers", "diffuser", "screws_panelmount"), UP, 360.0,
         "front plate still off"),
-    ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (F1 = the PE chassis lead's Panduit PN18-8R-C, tongue -y, its lid end coiled and taped to the plate until step 17 (MB-47; was the TE 35605 splice ring); w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
+    ("4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (F1 = the PE chassis lead's Panduit PN18-8R-C, tongue -y, its lid end, ring on, coiled and taped to the plate until step 17; w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 "
         "(torque driver T3 + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)",
         ("plate_front", "screws_front", "pe_nut_F", "pe_ring_F", "w_pe_brl_F"), Vector(1, 0, 0), 40.0, ""),
     ("4b rubber edge trim pushed up onto the four legs", ("feet",), Vector(0, 0, -1), 30.0, ""),
@@ -183,9 +183,9 @@ STEPS = [
     ("15 Z-strap (service disconnect) on, B+ ring + lead, two nuts", ("strap_main", "nut_strap_top", "nut_foot", "hw_foot_disc", "ring_pos_bplus", "w_ring_bplus",
         "w_h2_bplus", "tie_post_bplus"), UP, 150.0, ""),
     ("16 bench bond test (every PE joint was fitted at 0 / 0b / 4); any PE part left over lands here", ("pe_", "w_pe_"), UP, 80.0, ""),
-    ("17 lid (MB-47): on the bench beside the pack, outlet pressed in first (it must latch in the coated lid); solder C16 L / N / FG onto the outlet lugs "
-     "(heat-shrink over L and N), tie the three 20 mm below the lugs; crimp the TE 35605 splice ring on the inlet PE, outlet G, A1 PE and chassis leads, "
-     "fit it on the lid FH-M4-12 stud (DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; antenna jack (MB-53) from inside through the lid between its 2 Keystone 7687 nylon washers, nut outside (8 mm, 7-10 in-lb), "
+    ("17 lid: every cable arrives finished. On the bench C16's plug goes through the outlet hole and the outlet latches; the lid then lies upside down beside the pack on the converter side; "
+     "inlet (hanging over the wall since step 2) screwed in; four PN18-8R-C rings on the lid FH-M4-12 stud, from the lid: outlet, inlet, charger, chassis "
+     "(DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; antenna jack (MB-53) from inside through the lid between its 2 Keystone 7687 nylon washers, nut outside (8 mm, 7-10 in-lb), "
      "ohmmeter jack to lid OPEN, coax coiled under the jack with one tie; then close", ("lid", "ant_insul", "ant_bulkhead", "ant_nut", "w_h7", "panel_", "pem_lid_panel", "screws_panel",
         "screws_lid", "w_a1_ac_in", "w_a1_pe", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn"), UP, 120.0, "the lid comes away by unplugging CN500 (A2) and J8 (button); the mains lead A1 (its C13 stays in the charger) and the chassis lead (front stud F1) keep it tethered, lying beside the pack"),
     ("18 antenna stub (Abracon PRO-EX-348) screwed onto the RP-SMA jack on the lid by hand (7-10 in-lb)", ("ant_whip",), UP, 40.0, ""),
@@ -341,6 +341,7 @@ def axis_start(sol, dv, back):
     c = Vector((bb.min.X + bb.max.X) / 2, (bb.min.Y + bb.max.Y) / 2, (bb.min.Z + bb.max.Z) / 2)
     half = abs(dv.X) * (bb.max.X - bb.min.X) / 2 + abs(dv.Y) * (bb.max.Y - bb.min.Y) / 2 + abs(dv.Z) * (bb.max.Z - bb.min.Z) / 2
     return c + dv * (half - back)
+VHR6N = (23.7, 10.5)          # JST VHR-6N housing, width x thickness across the plug-in direction (JST eVH.pdf p. 2)
 LID_OFF = ("lid", "ant_", "w_h7", "panel_", "pem_lid_panel", "screws_panel", "screws_lid", "w_a1_ac_in", "w_a1_pe", "w_a2", "w_a3", "w_h4_btn", "tie_w_a", "tie_w_h4_btn")
 SERVICE = (("bs5191_fuse_0", ("strap_main", "nut_strap_top", "nut_foot", "hw_foot_disc", "ring_pos_bplus", "w_ring_bplus", "w_h2_bplus")),
            ("bs2151_fuse_0", ("nut_2151_inv", "lug_pos_inv", "w_p3", "ring_pos_load", "w_ring_load", "w_h2_load")),
@@ -469,13 +470,13 @@ def main(parts=None):
             pc = hits({"w_pe_brl_F2_old": bar_old}, {a: b for a, b in placed.items() if a.startswith("body_half")}, d, H, ALLOW)
             ok &= bool(pc)
             lines.append("    positive control: w_pe_bf front-ring barrel at the old tongue angle swept with the plate -> " + ("rejected (expected: " + ", ".join(f"{b} {v} mm3" for _, b, v in pc) + ")" if pc else "accepted: CHECK BROKEN, FAIL"))
-            # review-pebond4 MINOR 7: the README range (35-45 deg) swept at both ends against the body halves and the F1 splice barrel
+            # review-pebond4 MINOR 7: the README range (35-45 deg) swept at both ends against the body halves and the F1 barrel
             lo_, hi_ = h_.F2_RANGE
             assert lo_ <= h_.F2_ANG <= hi_
             obs = {a: b for a, b in placed.items() if a.startswith("body_half")}
             for ang in (lo_, hi_):
                 _, bar_a, _, _ = h_.hring("F", 1, h_.f2_u(ang), L=h_.M4_L, r_ring=3.95, hole=2.15)
-                pa = hits({f"w_pe_brl_F2_{ang:.0f}": bar_a}, obs, d, H, ALLOW)          # swept against the body halves; the F1 splice barrel moves with
+                pa = hits({f"w_pe_brl_F2_{ang:.0f}": bar_a}, obs, d, H, ALLOW)          # swept against the body halves; the F1 barrel moves with
                 v1 = inter_v(bar_a, parts["w_pe_brl_F1"])                                          # the plate, so it is checked at home
                 if v1 > 0.05:
                     pa.append((f"w_pe_brl_F2_{ang:.0f}", "w_pe_brl_F1 (F1, at home)", round(v1, 2)))
@@ -601,6 +602,15 @@ def main(parts=None):
     h = hits({"strap_main": parts["strap_main"]}, obst, UP, 150.0, ())
     ok &= not h
     lines.append("    strap_main (service disconnect), every other lead in place: " + ("CLEAR" if not h else "; ".join(f"{a} through {b} ({v} mm3)" for a, b, v in h)))
+    # step 17 (24 Dec): the lid lies upside down beside the pack; the four rings' nut takes the 7 mm deep socket with the inlet, outlet, button and all four sleeves in place
+    dv = Vector(0, 0, -1); p0 = axis_start(parts["lid_pe_nut"], dv, t.BNUT_H + 0.5); own = ("lid_pe_nut", "lid_pe_ring", "pem_lid_panel")
+    loose_lid = {k: v for k, v in parts.items() if k.startswith(("lid", "panel_", "screws_panel", "ant_")) and not k.startswith(("panel_spacers", "panel_standoffs", "screws_panelmount"))}
+    res = tool_check(wiha5(p0, dv), loose_lid, own); pc = tool_check(wiha5(p0, dv), closed, own); ok &= not res and bool(pc)
+    lines.append("    Multicomp MP014811 + adaptor + 7 mm deep socket on lid_pe_nut, lid upside down beside the pack: " + ("clear" if not res else "BLOCKED by " + ", ".join(f"{a} ({v} mm3)" for a, v in res))
+                 + "; positive control, lid on the pack -> " + ("rejected (expected)" if pc else "accepted: CHECK BROKEN, FAIL"))
+    hole = t.CONNS["outlet_nema515"][2] + 2 * 0.15 - 2 * t.COAT_MAX                     # lid()'s cut for the outlet, less the coat on both edges
+    good = max(VHR6N) + 0.5 <= hole; ok &= good
+    lines.append(f"    C16's plug JST VHR-6N {VHR6N[0]} x {VHR6N[1]} mm through the coated outlet hole {hole:.2f} mm square: " + (f"passes, {hole - max(VHR6N):.2f} mm to spare" if good else "FAIL"))
     left = [k for k in parts if k not in assigned]
     ok &= not left
     lines.append(f"parts not in any step: {left}")

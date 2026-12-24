@@ -100,8 +100,7 @@ BS3|Button head M4 x 40 (parking)|6630|Bolt Depot|4|4
 C1|Solder sleeve|CWT-9002|DigiKey|10|2
 C5|Cable tie 100 mm|PLT1M-C|DigiKey|50|20
 W1|Ring M3, red|PN18-6R-C|DigiKey|11|?
-W2|Ring M4, red|PN18-8R-C|DigiKey|4|2
-W3|Ring M4, yellow (earth splice)|35605|DigiKey|4|1
+W2|Ring M4, red|PN18-8R-C|DigiKey|10|6
 W4|Ring M8, yellow|PN10-56R-D|DigiKey|9|?
 W6|Push-on 6.3 mm, yellow, for 10 AWG|DNF10-250FIB-D|DigiKey|8|?
 W7|Powerpole housing, red|1327|DigiKey|3|2
