@@ -2,7 +2,7 @@
 
 Battery pack cable assemblies, for quotation: 8 cable assemblies, each separate. Every part has an exact maker part number.
 
-**This is a request for a price. Please do not start production before an order is placed.** The drawings are final and replace every earlier revision you hold. Changed: C02 (LOAD+ 150, GND 380), C05 (pin 5 wire 160, stripped 19 to 20), C16 (L and N 280, FG 300). C04, C06, C07, C08 and C09 keep their lengths.
+**This is a request for a price. Please do not start production before an order is placed.** The drawings are final and replace every earlier revision you hold. Changed: C02 (LOAD+ 150, GND 380), C05 (pin 5 wire 160, stripped 19 to 20), C16 (L and N 280, FG 300); C02 and C05 have one tie only, near the connector; C07 and C16 ship straight, with no loop (the length is the full wire length). C04, C06, C07, C08 and C09 keep their lengths.
 
 ## Scope
 | Cable | What it is | Vendor buys |
