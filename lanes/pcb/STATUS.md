@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED first article (PCB-37) awaiting Chris; cable vendor choice waits on PCBWay
+Current task: PCB-37 re-asked after the 24 Dec restore (LED sample approval lost); post it on NextPCB EQ page when Chris taps
 Blockers: Chrome down (host reboot needed, ops) blocks posting the PCB-37 approval on NextPCB; PCBWay cable price (PCB-30); flex release (PCB-34)
 Next step: C05 push-on current rating (Panduit DNF18 has none; TE 108-2043 blocked 403), then C05 quote to the vendors with Chris OK; cable prices to Chris on PCB-30 when PCBWay and C16 arrive (NextPCB coupon expires about 31 Dec)
 
