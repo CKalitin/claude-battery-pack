@@ -9,12 +9,7 @@ Until `pcb` hands it over, `pcb` owns it. Drafts, threads, C05 PDF: `~/private-i
 - **NextPCB now:** send only `nextpcb-chosen.txt`, then show him the total.
 - **Edit / Discuss:** redraft, `issue reask`.
 
-Set these first (`pcb` has wider watches, W-7 and W-8, for board and sponsor mail):
-```
-watch-for mail "PCBWay cable price (PCB-30)" --from pcbway.com --subject "cable assemblies" --days 30 --agent harness
-watch-for mail "NextPCB cable mail (PCB-30)" --from nextpcb.com --subject "cable" --days 30 --agent harness
-watch-for mail "NextPCB cable quote (PCB-30)" --from nextpcb.com --subject "quotation c0" --days 30 --agent harness
-```
+Mail watches are set: W-23 to W-25 (`WAITING.md`).
 
 ## Prices (USD)
 - **NextPCB, 7 cables:** 484.86 for 1 set (≈ 549 delivered ⚠️), 956.52 for 2.
@@ -24,7 +19,8 @@ watch-for mail "NextPCB cable quote (PCB-30)" --from nextpcb.com --subject "quot
 ## Cables (rev AD, details in `lanes/pcb/cables/README.md`)
 - **Lengths VOID:** C06, C09, C13, C14, C16 (inverter sockets were drawn in the wrong place). `--quote` is refused while `VOID` in `make_sheets.py` isn't empty.
 - **Fine for quoting:** C02, C04, C05, C07, C08. Vendors hold rev X (C16: rev Y).
-- **C13, C14 blocked:** two 10 AWG wires per pole, each with its own PN10-56R-D, two rings per stud (main-battery's choice; routes not proven). Measure the first ring before cutting. Details: cables README, rev AD.
+- **C13, C14 blocked:** two 10 AWG wires per pole, one ring each; routes not proven. main-battery changed the pack end after rev AD (cf15465c, `docs/harnesses.md`): C14's second wire goes to its own M5 bolt on the negative busbar with a Panduit PN10-10R-D (drawing not read ⚠️), not to node B at 57°; C13's second ring is at 315°, not 305°.
+- **Rev AE to do** (once the old helper is down): put that in the cables README, `make_sheets.py` notes and buy list; recheck the ring-measuring limit, which was set by node B's 53°.
 - **Don't cut yet:** C10 to C12; buy list on hold.
 - **To do:** C05 last-tie distance at the relay end; charger output block's position count for `chk_positions`.
 
