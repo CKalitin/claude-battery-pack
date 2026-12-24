@@ -59,6 +59,13 @@ You already have the red, blue and yellow insulated-terminal crimper. It fits li
 | | | **Tools total** | **about 180** |
 | Optional: 500 V insulation tester | the mains test | UNI-T UT501A, Duncan Instruments (⚠️ price from a search snippet) | 179 |
 
+**Check you have these** (⚠️ not in any cart, and I have no record either way):
+
+- soldering iron and solder, for the inlet and outlet joints
+- heat gun, for the heat shrink and C04's two solder sleeves
+- wire stripper that takes 10 AWG
+- labels for the cables
+
 ## Check before building
 
 - **Measure the 10 AWG wire when it arrives.** It must be 3.05 to 4.45 mm over the insulation; the listing says 3.68.
