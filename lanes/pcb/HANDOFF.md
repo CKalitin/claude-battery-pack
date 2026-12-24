@@ -13,7 +13,7 @@
 - **PCB-36 closed:** stub antenna PRO-EX-348 is in the model. Wi-Fi check with the lid closed is step 24 of `bms/design/bringup.md`.
 
 ## Next steps
-0. `harness` (was pcb-harness) is becoming a full agent (decisions.md 104, `lanes/harness/`). Until ops says its session is up, forward it cable mail and any PCB-30 answer from Chris. Then move PCB-30 to it, narrow W-7 and W-8 to the boards, and shut the helper down.
+0. Agent `harness` (was my helper pcb-harness; decisions.md 104, `lanes/harness/`) is set up and waits for Chris to trust its folder (PCB-38). Until ops says it is up, forward cable mail and any PCB-30 answer to the helper. Then: `issue owner PCB-30 harness`, narrow W-7 and W-8 to the boards, shut the helper down, close PCB-38.
 1. After the cable vendor is settled, redo the [PCBWay sponsor contact] sponsorship draft.
 2. Flex against thinner cells: last section of flex/design.md. Recheck when main-battery sends the measured stack.
 
