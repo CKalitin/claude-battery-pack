@@ -83,33 +83,36 @@ const lit=q.ct==="open"?0:q.soc/100*34;for(const [x,y,k] of PACK.led)R.push(`<ci
 let view=[0,N-1],cur=null,sel=null;const past=[],M=k=>T0+1440+k,kind=i=>i>1?1:i<-1?-1:0,span=n=>n<60?n+" min":Math.floor(n/60)+" h"+(n%60?" "+n%60+" min":"");
 // where the charge turned: the corners that keep the curve within 3% (Douglas-Peucker), once per level
 const turns=a=>{const K=[0],go=(p,q)=>{let m=0,b=0;for(let k=p+1;k<q;k++){const d=Math.abs(a[k].soc-(a[p].soc+(a[q].soc-a[p].soc)*(k-p)/(q-p)));if(d>m){m=d;b=k}}if(m>.03){go(p,b);K.push(b);go(b,q)}};go(0,a.length-1);const t=[0];for(const k of K)if(Math.abs(a[k].soc-a[t[t.length-1]].soc)>=.03)t.push(k);return t};
-const ROWS=()=>[["Charge","%",d=>[d.soc*100],0,56,1],["Power","W",d=>[d.p],0,120,1],["Current","A",d=>[d.i],1,84,1],["Voltage","V",d=>[d.v],2,80],["Cell pairs","V",d=>d.c,3,110],["Each pair, from the average of the four","mV",d=>d.c.map(c=>(c-d.v/4)*1e3),1,96,1],["Temperature","°C",d=>d.T,1,90]];
+const ROWS=()=>[["Charge","%",d=>[d.soc*100],0,56,1],["Power","W",d=>[d.p],0,120,1],["Current","A",d=>[d.i],1,84,1],["Voltage","V",d=>[d.v],2,80],["Each pair, from the average of the four","mV",d=>d.c.map(c=>(c-d.v/4)*1e3),1,96,1],["Temperature","°C",d=>d.T,1,90]];
 const geo=()=>{const w=W($("time")),L=50,Rr=w-62,n1=view[1]-view[0];return{w,L,Rr,n1,k:px=>Math.max(0,Math.min(n1,Math.round((px-L)/(Rr-L)*n1)))}};
 function time(){const e=$("time"),{w,L,Rr,n1,k:K}=geo(),a=D.slice(view[0],view[1]+1),x=k=>L+k/n1*(Rr-L),O=[],BG=[],TOPS=[],live=view[1]===N-1;let y=26;const at=cur==null?n1:K(cur),left=x(at)>w*.6;
-const cell=Math.max(1,Math.round(12/(Rr-L)*n1)),SHADE=["#161616","#7a7a7a","#a9a9a9","#4a4a4a","#c4c4c4"];
-const RB=[],amp=(Math.max(...a.map(d=>d.i))-Math.min(...a.map(d=>d.i)))*.33,dp0=n=>!/^(Charge|Temp)/.test(n);
-// a 12 px stretch where the current swings over a third of its range 5 times or more is drawn as a band (lowest to highest) with its average
-for(let q=0;q<n1;q+=cell){const seg=a.slice(q,Math.min(n1,q+cell)+1);let turns=0,ref=seg[0].i,dir=0;for(const {i:v} of seg){const d=v-ref;if(Math.abs(d)>amp){const s=Math.sign(d);if(s!==dir){turns++;dir=s}ref=v}else if(Math.sign(d)===dir)ref=v}const busy=turns>=5,l=RB[RB.length-1],c={q,e:Math.min(n1,q+cell)};if(l&&l.busy===busy)l.c.push(c);else RB.push({busy,c:[c]})}
-for(let k=1;k<RB.length-1;k++)if(!RB[k].busy&&RB[k].c.length<3)RB[k].busy=true;
+const SHADE=["#161616","#7a7a7a","#a9a9a9","#4a4a4a","#c4c4c4"];
+// nothing is averaged: every recorded minute is drawn at its own value. A jump is an upright at the switch; where switches crowd,
+// the uprights thin out in proportion to the room between them, so the levels stay dark and the ink still shows the share of time at each
+const px=(Rr-L)/n1,SW=[];for(let k=1;k<=n1;k++)if(Math.abs(a[k].i-a[k-1].i)>3)SW.push(k);   // a switch: the current moves over 3 A from one minute to the next
+const draw=(P,c,wd)=>{const J=P.sw?SW:[],js=new Set(J);let d=`M${P[0][0].toFixed(2)} ${P[0][1].toFixed(1)}`,up="",ar=`${P[0][0].toFixed(2)} ${P[0][1].toFixed(1)}`;
+for(let k=1;k<P.length;k++){const [X,Y]=P[k],q=P[k-1][1];if(js.has(k)){const m=X-px/2;d+=`L${m.toFixed(2)} ${q.toFixed(1)}M${m.toFixed(2)} ${Y.toFixed(1)}L${X.toFixed(2)} ${Y.toFixed(1)}`;ar+=`L${m.toFixed(2)} ${q.toFixed(1)}L${m.toFixed(2)} ${Y.toFixed(1)}`}else d+=`L${X.toFixed(2)} ${Y.toFixed(1)}`;ar+=`L${X.toFixed(2)} ${Y.toFixed(1)}`}
+J.forEach((k,g)=>{const gap=Math.min(g?k-J[g-1]:1e9,g<J.length-1?J[g+1]-k:1e9)*px,t=Math.min(wd,gap*.2)/2,m=P[k][0]-px/2,[a,b]=[P[k][1],P[k-1][1]].sort((p,q)=>p-q);up+=`M${(m-t).toFixed(3)} ${(a-wd/2).toFixed(1)}H${(m+t).toFixed(3)}V${(b+wd/2).toFixed(1)}H${(m-t).toFixed(3)}Z`});
+return{ar,svg:`<path d="${d}" fill="none" stroke="${c}" stroke-width="${wd}" stroke-linejoin="round"/>`+(up?`<path d="${up}" fill="${c}"/>`:"")}};
+// under the pointer: one value, or lowest to highest where 3 switches or more lie within 8 px
+const near=Math.ceil(8/px),from=Math.max(0,at-near),to=Math.min(n1,at+near),packed=cur!=null&&SW.filter(k=>k>from&&k<=to).length>=3;
 for(const [n,u,fn,dp,h,z] of ROWS()){const y0=y,S=a.map(fn),all=S.flat(),lo=Math.min(...all),hi=Math.max(...all),b0=z?Math.min(0,lo):lo,b1=z?Math.max(0,hi):hi,yy=v=>y0+h-(v-b0)/(b1-b0||1)*h,m=S[0].length;
-const runs=dp0(n)?RB.map(R=>({busy:R.busy,c:R.c.map(c=>{const seg=S.slice(c.q,c.e+1);return{...c,lo:Math.min(...seg.flat()),hi:Math.max(...seg.flat()),av:S[0].map((_,g)=>seg.reduce((s,v)=>s+v[g],0)/seg.length)}})})):[{busy:false,c:[{q:0,e:n1}]}];
-const line=g=>runs.map(R=>{const p=R.busy?R.c.map(c=>[x((c.q+c.e)/2),yy(c.av[g])]):S.slice(R.c[0].q,R.c[R.c.length-1].e+1).map((v,k)=>[x(R.c[0].q+k),yy(v[g])]);return p}).flat();
+const pts=g=>{const P=S.map((v,k)=>[x(k),yy(v[g])]);P.sw=!/^(Charge|Temp)/.test(n);return P};
 O.push(tx(0,y-11,`${n}, ${u}`,'style="font-weight:600"'));
-if(z){O.push(ln(L-8,yy(hi),L-8,yy(lo)));if(m===1)O.push(`<path d="M${x(0).toFixed(1)} ${yy(0).toFixed(1)}L${line(0).map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")}L${x(n1).toFixed(1)} ${yy(0).toFixed(1)}Z" fill="#ececec"/>`)}else O.push(ln(L-8,y,L-8,y+h-9),ln(L-12,y+h-5,L-4,y+h-9),ln(L-12,y+h-1,L-4,y+h-5));
-for(const R of runs)if(R.busy)O.push(`<path d="M${R.c.map(c=>`${x(c.q).toFixed(1)} ${yy(c.hi).toFixed(1)}L${x(c.e).toFixed(1)} ${yy(c.hi).toFixed(1)}`).join("L")}L${[...R.c].reverse().map(c=>`${x(c.e).toFixed(1)} ${yy(c.lo).toFixed(1)}L${x(c.q).toFixed(1)} ${yy(c.lo).toFixed(1)}`).join("L")}Z" fill="#161616" fill-opacity=".16"/>`);
+if(z){O.push(ln(L-8,yy(hi),L-8,yy(lo)));if(m===1)O.push(`<path d="M${x(0).toFixed(1)} ${yy(0).toFixed(1)}L${draw(pts(0),"",1).ar}L${x(n1).toFixed(1)} ${yy(0).toFixed(1)}Z" fill="#ececec"/>`)}else O.push(ln(L-8,y,L-8,y+h-9),ln(L-12,y+h-5,L-4,y+h-9),ln(L-12,y+h-1,L-4,y+h-5));
 if(z)O.push(ln(L-8,yy(0),Rr,yy(0),"#8a8a8a",.8));
 const ax=[{y:yy(hi)+5,t:f(hi,dp)},{y:yy(lo)+4,t:f(lo,dp)}],zs=z?yy(0)+4:null;if(z)ax.push({y:zs,t:"0",o:1});for(const l of ax)if(l.o||zs==null||Math.abs(l.y-zs)>12)O.push(tx(L-13,l.y,l.t,END,l.o?"":"m"));
 if(n==="Charge"&&cur==null)for(const k of turns(a))if(k&&x(k)<Rr-50&&x(k)>L+36)O.push(`<circle cx="${x(k)}" cy="${yy(S[k][0])}" r="2.2"/>`,tx(x(k),yy(S[k][0])-7,f(S[k][0])+"%",MID,"h"));
-for(let g=0;g<m;g++)O.push(poly(line(g),m>1?SHADE[g]:"var(--ink)",m>1?1:1.3));
-const v=S[at];TOPS.push(()=>{if(m===1){const Y=yy(v[0]);O.push(`<circle cx="${x(at)}" cy="${Y}" r="3.2" fill="var(--red)"/>`,cur==null?tx(x(at)+8,Y+5,f(v[0],dp),'style="font-weight:600"'):tx(x(at)+(left?-9:9),Math.max(y0+4,Y-8),f(v[0],dp)+" "+u,(left?END:"")+' style="font-weight:600;font-size:15px"',"h"));return}
-const l=v.map(q=>Math.abs(q)<.05?0:q).map((q,g)=>({y:yy(q),q,g,p:yy(q)}));nudge(l,14);const over=(l[0].y+l[l.length-1].y)/2-l.reduce((s,o)=>s+o.p,0)/l.length;for(const o of l){o.y-=over;const dx=cur==null?8:left?-18:18;if(cur!=null)O.push(ln(x(at),o.p,x(at)+dx*.8,o.y,"var(--mid)",.7));O.push(`<circle cx="${x(at)}" cy="${o.p}" r="2" fill="var(--red)"/>`,tx(x(at)+dx,o.y+4,`<tspan style="font-weight:600">${o.g+1}</tspan> ${f(o.q,dp)}`,left&&cur!=null?END:"","h"))}});
+for(let g=0;g<m;g++)O.push(draw(pts(g),m>1?SHADE[g]:"var(--ink)",m>1?1:1.3).svg);
+const v=S[at],rg=packed&&!/^(Charge|Temp)/.test(n)?v.map((_,g)=>{const c=S.slice(from,to+1).map(d=>d[g]);return[Math.min(...c),Math.max(...c)]}):null,val=(q,g)=>rg&&f(rg[g][0],dp)!==f(rg[g][1],dp)?f(rg[g][0],dp)+" to "+f(rg[g][1],dp):f(q,dp);TOPS.push(()=>{if(m===1){const Y=yy(rg?rg[0][1]:v[0]);for(const q of rg?rg[0]:v)O.push(`<circle cx="${x(at)}" cy="${yy(q)}" r="3.2" fill="var(--red)"/>`);O.push("",cur==null?tx(x(at)+8,Y+5,f(v[0],dp),'style="font-weight:600"'):tx(x(at)+(left?-9:9),Math.max(y0+4,Y-8),val(v[0],0)+" "+u,(left?END:"")+' style="font-weight:600;font-size:15px"',"h"));return}
+const l=v.map(q=>Math.abs(q)<.05?0:q).map((q,g)=>({y:yy(q),q,g,p:yy(q)}));nudge(l,14);const over=(l[0].y+l[l.length-1].y)/2-l.reduce((s,o)=>s+o.p,0)/l.length;for(const o of l){o.y-=over;const dx=cur==null?8:left?-18:18;if(cur!=null)O.push(ln(x(at),o.p,x(at)+dx*.8,o.y,"var(--mid)",.7));O.push(`<circle cx="${x(at)}" cy="${o.p}" r="2" fill="var(--red)"/>`,tx(x(at)+dx,o.y+4,`<tspan style="font-weight:600">${o.g+1}</tspan> ${val(o.q,o.g)}`,left&&cur!=null?END:"","h"))}});
 y+=h+44}
 // one axis for both: its weight is the state (thick: load, grey: charging, hairline: idle); times of changes are dark, clock times fill the gaps
 const by=y-24,step=[1,2,5,10,15,30,60,120,180,240,360].find(s=>s/n1*(Rr-L)>=58)||720,rn=[];for(let k=0;k<=n1;k++){const q=kind(a[k].i),l=rn[rn.length-1];if(l)l.e=k;if(!l||l.q!==q)rn.push({q,b:k,e:k})}
-O.push(ln(L,by,Rr,by));for(const o of rn)if(o.q)O.push(`<rect x="${x(o.b).toFixed(1)}" y="${by-3}" width="${(x(o.e)-x(o.b)).toFixed(1)}" height="6" fill="${o.q>0?"#161616":"#a9a9a9"}"/>`);
+const xs=k=>k<=0?L:k>=n1?Rr:x(k-.5);O.push(ln(L,by,Rr,by));for(const o of rn)if(o.q)O.push(`<rect x="${xs(o.b).toFixed(2)}" y="${by-3}" width="${(xs(o.e)-xs(o.b)).toFixed(2)}" height="6" fill="${o.q>0?"#161616":"#a9a9a9"}"/>`);
 const used=cur!=null?[x(at)]:live?[Rr]:[],put=(k,c)=>{const X=x(k);if(X<L+2||X>Rr+1||used.some(u=>Math.abs(u-X)<46))return 0;used.push(X);O.push(tx(X,by+22,hm(M(view[0]+k)),MID+(c?"":' style="font-weight:600"'),c));return 1};
 const ch=rn.slice(1).map(o=>o.b),crowd=[];for(const k of ch){const l=crowd[crowd.length-1];if(l&&x(k)-x(l[l.length-1])<16)l.push(k);else crowd.push([k])}
-for(const c of crowd){put(c[0],"");if(c.length>1)put(c[c.length-1],"");else BG.push(ln(x(c[0]),8,x(c[0]),by,"#e2e2e2",.8))}
+for(const c of crowd){put(c[0],"");if(c.length>1)put(c[c.length-1],"");else BG.push(ln(xs(c[0]),8,xs(c[0]),by,"#e2e2e2",.8))}
 for(let k=0;k<=n1;k++)if(M(view[0]+k)%step===0){O.push(ln(x(k),by+4,x(k),by+8,"#8a8a8a",.8));put(k,"m")}
 if(cur==null&&live)O.push(tx(Rr,by+22,"now",MID,"m"));
 for(const o of rn){const wd=x(o.e)-x(o.b);if(!o.q||wd<48)continue;const wh=Math.abs(a.slice(o.b+1,o.e+1).reduce((s,d)=>s+d.p,0)/60),t=o.q>0?"load":"charging";O.push(tx((x(o.b)+x(o.e))/2,by+40,wd>104?`${t}, ${f(wh)} Wh`:t,MID,"m"))}
