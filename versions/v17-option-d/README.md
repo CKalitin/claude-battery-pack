@@ -14,7 +14,7 @@ NPB-360-12TB on deck 1, NTS-400P-112 on deck 2, 80 mm fan centred on the rear pl
 | Inside L × W × lid [mm] | 424 × 186.8 × 318 (25.2 L) | **341.2 × 170.8 × 337.7 (19.7 L, −22 %)** |
 | Outer L × W × H incl. feet [mm] | 437.9 × 206 × 391.7 | **352.3 × 190 × 422.6** (D56: Docan studs) |
 | Above the cells | converters 135 wide, rear void | inside x ±156, y ±79 (exceptions below) |
-| SCS parts (estimate) | $1,825 | **$1,875.74** (live cart, 24 Dec 2026, before shipping and tax) |
+| SCS parts (estimate) | $1,825 | **$1,874.49** (live cart, 24 Dec 2026, before shipping and tax) |
 | Heat, UPS case | 77 W | **100 W** (400 W inverter + 20 A charge + 5 W LEDs) |
 
 **Past the footprint (listed by `clearance_v17.py`):** the front zone (LED board, spacers, diffuser, the LED lead and the PE lug), the rear-wall hardware (fan screws, chassis-reference lug) and the lid-mounted parts, the Wi-Fi antenna among them (MB-53). Since 24 Dec two cables also lean 3 to 5 mm into the free gap along the side walls: the charger's mains cable, which has to pass a deck-2 post on the wall side, and the charger's negative lead beside the shunt. The box is no bigger for them. No converter, copper bar or board is outside.
