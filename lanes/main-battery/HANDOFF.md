@@ -7,7 +7,7 @@
 **Exact next step: the Blender set** (Chris asked for it last night, after everything else)
 1. Folder `<scratchpad>/blend`, already holding the FINAL STLs. The draft job (sent 03:44, 36 views, older model, fine for composition) logs to `<scratchpad>/draft.log`; pictures land in `<scratchpad>/blend/out_tower17/img_blender`.
 2. Look at every draft: cable colours (w_a1_ac_rib, w_a2_fg/l/n, outlet lugs, new ties), framing, hidden parts. Fix `scene.py`, and copy it back to `cad/render_blender.py`.
-3. Finals: `cd <scratchpad>/blend && gpu-render --timeout 55 -- -P scene.py -- VIEWS --samples 96 --w 2400`, in the background, not under heavy-run, about 2:40 a picture, so at most 18 views a job. Look at each one.
+3. Finals: `cd <scratchpad>/blend && gpu-render --timeout 25 -- -P scene.py -- VIEWS --samples 96 --w 2400`, in the background, not under heavy-run, about 2:40 a picture. ops: card memory is only sure until 07:40 (Chris's voice typing), so jobs of 20 minutes or less (7 views), most important first; after 07:40 only if ops says go. Look at each one.
 4. Post to MB-52, antenna views to MB-53, the full set to MB-39.
 If an order turns out wrong, tell Chris on its issue at once.
 
