@@ -56,6 +56,7 @@
 | P21 | Charger-top bumpers: **McMaster 95495K65**, dome Ø7.9 × 1.98, PU 65A, −18…82 °C (bench: charger top < 75 °C at full charge, else 5781T113 silicone sheet $55.67) | 2 (pack of 144) | 7.67 | 7.67 | McMaster page 2026-12-15; not ordered | ⚠️ temp |
 | P22 | Edge-trim feet: **McMaster 8507K43** neoprene U trim for 1/8 in edges (inside 3.18 × 6.35, outside 6.35 × 7.94), non-marking, −29…66 °C; 4 × 12 mm cut | 10 ft min | 1.15/ft | 11.50 | McMaster page 2026-12-15; not ordered | ✓ |
 | P23 | Polyimide tape: bus_A edge under the flex, and the strip on the rear plate behind the flex riser (MB-16) | 1 | 0 | 0 | Chris has Kapton (24 Dec) | ✓ |
+| P26 | **Optional, not part of the pack:** cable-side SB175 plug for the DC load, gray kit Anderson **6325G1** (housing and two 1/0 AWG wire contacts, 1382; reducing bushings exist for thinner cable). Wire to busbar: UL 200 A. Gray mates with gray. The contacts are crimped with a large lug crimper (Anderson 1368 or a hydraulic one) | 0 or 1 | 13.95 | 0 | [Battery Mart](https://www.batterymart.com/p-6325g1-sb-175-gray-industrial-plug.html), in stock 24 Dec, shipping to Canada not checked; Powerwerx sells the same kits | needed before the pack can feed a DC load; cable size follows from the load |
 | P24 | Wire, lugs, heat shrink: 8/10 AWG power, 16–22 AWG signal, M8/M10/M6 rings | 1 | 65.00 | 65.00 | v16 estimate | ⚠️ |
 | P25 | Signal harness parts: Mini-Fit Jr housings and tin crimps, JST XHP-3 (fan), cable ties ≈ 25 | 1 | 40.00 | 40.00 | v16 estimate; cable drawings lanes/pcb/cables | ⚠️ |
 
