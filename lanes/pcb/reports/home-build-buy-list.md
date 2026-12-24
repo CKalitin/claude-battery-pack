@@ -2,6 +2,11 @@
 
 22 Dec 2026, from cable sheets rev AA. It covers every cable you build yourself: C03, C10 to C15 and C17, and the outlet joints at the end of the vendor's C16. C05, the relay coil cable, is not here: the vendor makes it, because it has a Mini-Fit plug. Its thin sense wire comes with a bare end that you crimp into C10's push-on. Prices are DigiKey Canada, before tax and shipping. Counts include spares for trial crimps and pull tests.
 
+## On hold (24 Dec): don't order from this list yet
+
+- **C13 and C14 are wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version needs more housings, contacts and wire, and maybe other rings (lines 4, 7, 8, 9, 18 and 19).
+- **Don't cut C10, C11 or C12 yet either.** Their lengths wait for the next CAD run.
+
 ## What changed since the 18 December list
 
 - **Nothing waits for January any more.** The 90° Klauke lugs and their crimper are gone: C11 to C14 all end in the same straight Panduit ring.
