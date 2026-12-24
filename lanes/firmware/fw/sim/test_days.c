@@ -79,6 +79,7 @@ int main(void) {
     fresh(); run(0, 3000, 1000); pc_days_seal(&d); { static pc_days_q_t k; k = q; flush(); q = k; } boot(); ck("reset between the write and forgetting it: not written twice", q.n == 0); rdall(5, 14); ck("... five records", nr == 5);
     fresh(); run(0, 3000, 1000); pc_days_seal(&d); q.r[2].out ^= 1; boot(); ck("a waiting record spoilt by the reset is dropped, the others kept", q.n == 4); q.head ^= 1; boot(); ck("spoilt queue head: queue dropped", q.n == 0);
     fresh(); run(0, 600 * (PC_DAYS_QUEUE + 5) + 1, 1000); ck("queue full after 2 days closed: the oldest go, a gap", q.n == PC_DAYS_QUEUE); flush(); rdall(600 * (PC_DAYS_QUEUE + 5) + 1, 99); ck("... in order, across the queue's wrap", nr == PC_DAYS_QUEUE + 1 && R[0].up_s == 5 * 600 && order());
+    fresh(); run(0, 600 * 83 + 1, 1000); flush(); run(600 * 83 + 1, 600 * 88 + 1, 1000); ck("83 records written, 5 wait: two fit in the sector", q.n == 5 && d.pos == 83); flush(); power_cut(); rdall(5, 14); ck("... the rest goes to the next one, all 88 there", nr == 88 && order() && d.sec == 1 && d.pos == 3);
 
     /* spoilt flash */
     bool ok = true; for (int cut = 0; cut <= 240 && ok; cut += 7) { fresh(); run(0, 600, 1000); pc_days_seal(&d); flush(); run(600, 3600, 1000); pc_days_seal(&d); one(cut); power_cut(); const int whole = 1 + cut / 48; rdall(5, 14); if (nr < whole || nr > whole + (cut % 48 >= 47)) ok = false; run(0, 600, 2000); pc_days_seal(&d); flush(); rdall(700, 14); if (R[nr - 1].boot != 2 || R[nr - 1].lo_da != 20 || nr < whole + 1) ok = false; }
