@@ -94,9 +94,9 @@ def place():
     # MB-47 (19 Dec): two placed ties. "w_a2_lugs": C16 L / N / FG together where they leave the A2 bundle, <= 20 mm of lead from each outlet
     # lug (soldered joints: no flexing at the solder wick). "w_a3_pe_ch": the PE chassis lead tied to A1 where it runs along A1's +x side, so the
     # chassis lead leaves the pack with the mains bundle when the lid comes off.
-    a1d = np.array((0.092, -0.799, 0.594)); a1d /= np.linalg.norm(a1d)
+    a1d = np.array((0.09, -0.80, 0.59)); a1d /= np.linalg.norm(a1d)                          # A1's direction where the two lie side by side (y 38 to 50)
     for nm, c0, T0, mem in (("w_a2_lugs", (148.5, 57.6, 300.9), (0.0, 0.0, 1.0), ("w_a2_l", "w_a2_n", "w_a2_fg")),
-                            ("w_a3_pe_ch", tuple(np.array((145.4, 41.7, 294.0)) + 8.2 * a1d + np.array((2.4, 0.0, 0.0))), tuple(a1d), ("w_a1_ac_in", "w_a3_pe_ch"))):
+                            ("w_a3_pe_ch", (147.1, 44.5, 293.6), tuple(a1d), ("w_a1_ac_in", "w_a3_pe_ch"))):
         if not all(m in PT for m in mem): rep.append(f"{nm}: members missing"); continue
         c = np.array(c0, float); T = np.array(T0, float); T /= np.linalg.norm(T); up, sd = frame(T); mem2 = []
         for m in mem:

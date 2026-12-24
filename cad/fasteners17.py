@@ -58,7 +58,7 @@ def EXPECT_POS():
     e += [("plate_rear", *t.BOND_PLATE[k], D_SM3, f"S-M3-0 {k}") for k in ("RA", "RB")]
     e += [("plate_front", *t.BOND_PLATE["F"], D_FHM4, "FH-M4-12 F")]
     e += [("lid", t.ANT_XY[0], None, 8.3, "antenna bulkhead (Keystone 7687 x 2), MB-53")]
-    e += [("lid", t.LID_BOND[0], None, D_FHM4, "FH-M4-12 lid PE splice stud (MB-47; was FH-M3-10)")]
+    e += [("lid", t.LID_BOND[0], None, D_FHM4, "FH-M4-12 lid earth stud")]
     for part, side in (("body_half_A", -1), ("body_half_B", +1)):
         e += [(part, x, None, D_SM3, f"S-M3-0 lid nut x {x:.2f}") for x in t.LID_SCREW_X]
         e += [(part, x, None, D_SM3, f"S-M3-0 bond {k}") for k, (s_, x, z) in t.BOND_BODY.items() if s_ == side]
@@ -221,8 +221,8 @@ def pem_engagement(lengths=None):
 def pe_harness_docs(text=None):
     """review-pebond M3 / pebond2 MINOR 3: every PE / bond lead routed in harness17_paths.json (w_pe_*, w_a3_pe_*, w_a1_pe, w_h2b*) must be named in a
     docs/harnesses.md table row, and every bond ring (harness17.BOND_R) must be written "`<ring>` (M3 ring)" / "(M4 ring)" with the size taken from
-    the model's hardware on that joint (tower17.BOND_SKU: FH-M4 -> M4, S-M3 -> M3), never a different size anywhere. The splice ring pe_ring_F1 must
-    also name its part; since MB-47 that splice ring is `lid_pe_ring` (TE 35605) on the lid stud. Positive controls (pem_checks): w_pe_bf row removed; "(M3 ring)" after pe_ring_RB deleted (P8); pe_ring_RB
+    the model's hardware on that joint (tower17.BOND_SKU: FH-M4 -> M4, S-M3 -> M3), never a different size anywhere. Each of the four rings
+    on the lid stud (harness17.LID_RINGS) must be named with its lead and its part, PN18-8R-C. Positive controls (pem_checks): w_pe_bf row removed; "(M3 ring)" after pe_ring_RB deleted (P8); pe_ring_RB
     written "(M4 ring)" (P9); all must FAIL."""
     import json, harness17 as h, tower17 as t
     if text is None:
@@ -240,20 +240,21 @@ def pe_harness_docs(text=None):
             wrong = [m for r in rows for m in re.findall(rf"`{nm}` \((M\d) ring\)", r) if m != size]
             ok = right and not wrong; bad += not ok
             out.append(f"  ring size for {nm}: model {t.BOND_SKU[key]} -> {size}; " + ("OK" if ok else f"FAIL ({'not written' if not right else 'also written as ' + ', '.join(wrong)})"))
-    ok = any("`lid_pe_ring`" in r and "35605" in r for r in rows); bad += not ok
-    out.append(f"  lid splice ring part named (`lid_pe_ring`, TE 35605, 12-10 AWG M4): {'OK' if ok else 'FAIL'}")
-    ok = any("`lid_pe_ring` (M4 ring)" in r for r in rows) and not re.search(r"`lid_pe_ring` \(M3 ring\)", text); bad += not ok
-    out.append(f"  ring size for lid_pe_ring: model {t.LID_STUD_L:.0f} mm FH-M4 -> M4; {'OK' if ok else 'FAIL'}")
+    for sfx, lead, _ in t.LID_RINGS:
+        nm = f"lid_pe_ring_{sfx}"
+        ok = any(f"`{nm}` (M4 ring)" in r and f"`{lead}`" in r and "PN18-8R-C" in r for r in rows) and f"`{nm}` (M3 ring)" not in text; bad += not ok
+        out.append(f"  lid stud ring {nm}: row of {lead} names it, (M4 ring), PN18-8R-C: {'OK' if ok else 'FAIL'}")
     return bad, out
 # ---- stale part numbers (review-pebond3 MAJOR 4): a superseded part named in an ordering or build document would get bought or fitted.
 # superseded part -> (what replaced it, docs that must not name it except in a struck-through / "was" / "replaces" context)
-STALE = {"19073-0132": "TE 35605 (PE splice ring, pcb rev S: the Molex insulation entry won't take 4 x 18 AWG)",
-         "0190730132": "TE 35605 (Molex DigiKey number of the rejected splice ring)",
+STALE = {"19073-0132": "four Panduit PN18-8R-C on the lid stud, one lead each",
+         "0190730132": "four Panduit PN18-8R-C on the lid stud, one lead each",
+         "35605": "four Panduit PN18-8R-C on the lid stud, one lead each (24 Dec: every lead arrives finished, nothing is crimped over the pack)",
          "DIN 985 M4": "DIN 6796 M4 + ISO 4035 M4 thin nut on the front PE stud (review-pebond3 M3, pebond4 M1, pebond5 M1)",
          "90045A111": "McMaster 90695A035 zinc steel ISO 4035 thin nut (an A2 nut galls on the stainless stud)",
          "93795A205": "McMaster 90695A035 ISO 4035 M4 thin nut + 91477A141 DIN 6796 M4 (review-pebond5 M1: no elastic element under the DIN 980V)",
          "P18-8R-C": "Panduit PN18-8R-C insulated (24 Dec: the bare ring needs its own crimper; the light pipe that ruled the insulated one out is gone)",
-         "FH-M3-10": "PEM FH-M4-12 lid PE splice stud (MB-47, 19 Dec)",
+         "FH-M3-10": "PEM FH-M4-12 lid earth stud (MB-47, 19 Dec)",
          "221-412": "nothing: C16 is soldered onto the Qualtek 738W-X2/35 lugs (MB-47, Chris: 'Delete the fucking part')",
          "739W-X2/45": "Qualtek 738W-X2/35 solder-lug outlet (MB-47)",
          "JN418": "nothing: C16 FG and the lid ring's outlet lead are soldered onto the 738W-X2/35 G lug (MB-47)"}
@@ -269,7 +270,7 @@ STALE_RX = [(r"nyloc|DIN 985|ISO 10511", FRONT_CTX, r"lid|FH-M3", NEW_FRONT),
             (r"DIN 6797|internal-tooth|tooth washer|star washer|external[- ]tooth|DIN 6798|lock ?washer", r"S-M3-0|wall (PE )?bond|bond screw|clinch-nut screw|wall clinch", r"lid|FH-M3|lid-screw",
              "DIN 6796 M3 conical spring washer (McMaster 91477A121) under each S-M3-0 bond screw (review-pebond4 M1)"),
             (r"DIN 6797|internal-tooth|tooth washer|star washer|DIN 6798", r"FH-M3-10|lid PE (bond|stud|splice)|lid stud|bond-lid", r"flex tap|sense", "DIN 6796 M4 under the lid-stud ISO 4035 thin nut (MB-47)"),
-            (r"nyloc|DIN 985|DIN 6796 M3", r"lid PE (bond|stud|splice)|lid stud|bond-lid|lid splice", r"lid screw|lid-screws|\[joint:lid-screws", "DIN 6796 M4 + ISO 4035 M4 thin nut on the lid FH-M4-12 splice stud (MB-47)"),
+            (r"nyloc|DIN 985|DIN 6796 M3", r"lid PE (bond|stud|splice)|lid stud|bond-lid|lid splice", r"lid screw|lid-screws|\[joint:lid-screws", "DIN 6796 M4 + ISO 4035 M4 thin nut on the lid FH-M4-12 earth stud (MB-47)"),
             (r"DIN 6797|internal-tooth|tooth washer|star washer|DIN 6798|serrated|Nord-?Lock", r"flex tap|Tap screw|joint:flex-tap|tap contact|fit check", r"$^",
              "bare ISO 7380 M3 x 5 head on the flex ring, no washer (pcb layout-guidelines §15, 2026-12-07)")]
 STALE_DOCS = ("versions/v17-option-d/README.md", "docs/hardware-bom.md", "docs/torque.md", "docs/harnesses.md", "docs/v16-decisions.md", "docs/enclosure.md", "docs/flex-and-connectors.md")
@@ -292,8 +293,8 @@ def is_hist(l, i):
 BOND_SCREW = (r"S-M3-0", r"ISO 7380 M3|M3 × [45]|M3 x [45]", r"[Ll]id screw|lid-screws|\[joint:lid")
 def stale_docs(texts=None):
     """Every line of STALE_DOCS that names a superseded part FAILS unless that mention is history (is_hist) - for v16-decisions.md only the D58 row
-    is scanned. README / torque.md lines naming an S-M3-0 bond screw must name DIN 6796. The S17 BOM row must carry the TE 35605 DigiKey link.
-    Positive controls (pem_checks): the old README step 0 (Molex 19073-0132), the old S17 link, the d16f770 BOM and harness rows, a wall bond with a
+    is scanned. README / torque.md lines naming an S-M3-0 bond screw must name DIN 6796. The S18 BOM row must link PN18-8R-C and count the rings the model fits.
+    Positive controls (pem_checks): the old README step 0 (Molex 19073-0132), a TE 35605 row, S18 with the old count, the d16f770 BOM and harness rows, a wall bond with a
     tooth / star / DIN 6798 washer, a wall bond with no washer, and "rings + DIN 985 nyloc (was a plain nut)" on the front stud must all FAIL."""
     out, bad = [], 0
     root = os.path.join(HERE, "..")
@@ -319,13 +320,15 @@ def stale_docs(texts=None):
                         bad += 1; out.append(f"  stale '{m.group(0)}' in {d}:{i} (use {new}) FAIL"); break
             if d.endswith(("README.md", "torque.md")) and re.search(BOND_SCREW[0], l) and re.search(BOND_SCREW[1], l) and not re.search(BOND_SCREW[2], l) and "DIN 6796" not in l:
                 bad += 1; out.append(f"  S-M3-0 bond screw without its DIN 6796 M3 washer in {d}:{i} FAIL")
-    s17 = [l for l in texts.get("docs/hardware-bom.md", "").split("\n") if l.startswith("| S17 ")]
-    ok = len(s17) == 1 and "digikey" in s17[0].lower() and "35605" in s17[0].split("](")[-1] if s17 else False
-    bad += not ok; out.append(f"  hardware-bom S17 buy link names TE 35605: {'OK' if ok else 'FAIL'}")
+    import tower17 as t
+    n18 = len(t.LID_RINGS) + 2                                             # the lid stud's rings and the two on the front stud
+    s18 = [l for l in texts.get("docs/hardware-bom.md", "").split("\n") if l.startswith("| S18 ")]
+    ok = len(s18) == 1 and "PN18-8R-C" in s18[0].split("](")[-1] and f"{n18} fitted" in s18[0]
+    bad += not ok; out.append(f"  hardware-bom S18 links PN18-8R-C and says {n18} fitted: {'OK' if ok else 'FAIL'}")
     out.append(f"  stale part numbers in {len(texts)} build / order docs: " + ("none" if bad == (not ok) else "see above"))
     return bad, out
 def stud_thread():
-    """Front PE stud (FH-M4-12) and lid PE splice stud (FH-M4-12 since MB-47; was FH-M3-10), worst case (tower17.stud_past at L - PEM_L_TOL, sheet + tol, SCS raise, coat, rings at max,
+    """Front PE stud (FH-M4-12) and lid earth stud (FH-M4-12, four rings), worst case (tower17.stud_past at L - PEM_L_TOL, sheet + tol, SCS raise, coat, rings at max,
     washer at free height, nut at h max): >= THREAD_PAST_MIN past the nut (review-pebond5 MINOR 6 added the lid). Positive controls: front DIN 985 nyloc
     + washer (review-pebond3), DIN 6796 M4 under an ISO 4032, DIN 6796 M4 under the DIN 980V (the pebond5 option that fails); lid: the new stack plus
     the old DIN 6797 J kept as well (0.4) - all must FAIL."""
@@ -333,17 +336,17 @@ def stud_thread():
     rm = [t.RING_TMAX["pe_ring_F1"], t.RING_TMAX["pe_ring_F2"]]
     L = 12.0 - t.PEM_L_TOL
     now = t.stud_past(L, t.PT, rm, t.TW_T, t.BNUT_H)
-    Ll = t.LID_STUD_L - t.PEM_L_TOL
-    lid = t.stud_past(Ll, t.T, [t.LID_RING_TMAX], t.TW_T, t.LID_NUT_H)
+    Ll = t.LID_STUD_L - t.PEM_L_TOL; lr = [t.LID_RING_TMAX] * len(t.LID_RINGS)
+    lid = t.stud_past(Ll, t.T, lr, t.TW_T, t.LID_NUT_H)
     pcs = [("DIN 985 nyloc + DIN 6797 J (review-pebond3)", t.stud_past(L, t.PT, rm, 0.5, 5.0)), ("DIN 6796 M4 1.3 + ISO 4032 3.2 under the pre-MB-47 rings (1.07 splice tongue + 0.85; with two rings it reaches 1.60, but ISO 4032 stays out on lock_check)", t.stud_past(L, t.PT, [1.07, rm[1]], 1.3, 3.2)),
            ("DIN 6796 M4 1.3 + DIN 980V 4.2", t.stud_past(L, t.PT, rm, 1.3, 4.2)),
-           ("lid: the same stack on an FH-M4-8", t.stud_past(8.0 - t.PEM_L_TOL, t.T, [t.LID_RING_TMAX], t.TW_T, t.LID_NUT_H)),
-           ("lid: DIN 6796 M4 under a DIN 980V (4.2) on an FH-M4-10", t.stud_past(10.0 - t.PEM_L_TOL, t.T, [t.LID_RING_TMAX], t.TW_T, 4.2))]
+           ("lid: the same stack on an FH-M4-8", t.stud_past(8.0 - t.PEM_L_TOL, t.T, lr, t.TW_T, t.LID_NUT_H)),
+           ("lid: DIN 6796 M4 under a DIN 980V (4.2) on an FH-M4-10", t.stud_past(10.0 - t.PEM_L_TOL, t.T, lr, t.TW_T, 4.2))]
     bad = (now < t.THREAD_PAST_MIN) + (lid < t.THREAD_PAST_MIN)
     out = [f"  front stud FH-M4-12, worst case (L {L} = 12 - {t.PEM_L_TOL}, sheet +{t.SHEET_TOL}, SCS raise {t.SCS_STUD_RAISE:.2f}, coat {t.COAT_MAX}, rings {rm}, "
            f"DIN 6796 M4 {t.TW_T}, ISO 4035 M4 thin nut m max {t.BNUT_H}): {now:.2f} mm past the nut vs {t.THREAD_PAST_MIN} {'OK' if now >= t.THREAD_PAST_MIN else 'FAIL'} "
            f"(as bought, McMaster 90695A035 h {t.BNUT_H_BUY}: {t.stud_past(L, t.PT, rm, t.TW_T, t.BNUT_H_BUY):.2f})",
-           f"  lid splice stud FH-M4-12, worst case (L {Ll} = {t.LID_STUD_L} - {t.PEM_L_TOL}, sheet {t.T:.2f} +{t.SHEET_TOL}, raise, coat, TE 35605 tongue {t.LID_RING_TMAX}, "
+           f"  lid earth stud FH-M4-12, worst case (L {Ll} = {t.LID_STUD_L} - {t.PEM_L_TOL}, sheet {t.T:.2f} +{t.SHEET_TOL}, raise, coat, rings {lr}, "
            f"DIN 6796 M4 {t.TW_T}, ISO 4035 M4 m max {t.LID_NUT_H}): {lid:.2f} mm past the nut vs {t.THREAD_PAST_MIN} {'OK' if lid >= t.THREAD_PAST_MIN else 'FAIL'}"]
     for nm, v in pcs:
         r = v < t.THREAD_PAST_MIN; bad += not r
@@ -356,7 +359,7 @@ def pem_checks():
     planted = [l.replace("**0.4 N·m**", "**1.2 N·m**") if "[joint:bond-clinch]" in l else l for l in tq]
     pcs.append(("bond clinch row at 1.2 N·m (old row 20)", pem_torque(planted)[0] > b1))
     pcs.append(("bond clinch row deleted, lid-screw row kept (P2)", pem_torque([l for l in tq if "[joint:bond-clinch]" not in l])[0] > b1))
-    pcs.append(("lid splice stud at 1.8 N·m (x 1.06 over the FH-M4-12 limit 1.74)", pem_torque([re.sub(r"\*\*1\.6 N·m", "**1.8 N·m", l) if "[joint:bond-lid-stud]" in l else l for l in tq])[0] > b1))
+    pcs.append(("lid earth stud at 1.8 N·m (x 1.06 over the FH-M4-12 limit 1.74)", pem_torque([re.sub(r"\*\*1\.6 N·m", "**1.8 N·m", l) if "[joint:bond-lid-stud]" in l else l for l in tq])[0] > b1))
     for nm, r in pcs:
         o1.append(f"  positive control: {nm} -> {'rejected (expected)' if r else 'accepted: CHECK BROKEN, FAIL'}")
     print("--- PEM bond joints: torque.md vs PEM ratings, engagement vs PEM thread length (review-pebond M1, M2; pebond2 MINOR 2, 3)")
@@ -366,7 +369,7 @@ def pem_checks():
     hp = [("harnesses.md without the w_pe_bf row", doc.replace("`w_pe_bf`", "w_pe_bf")),
           ("P8: '(M3 ring)' after pe_ring_RB removed", doc.replace("`pe_ring_RB` (M3 ring)", "`pe_ring_RB`")),
           ("P9: pe_ring_RB written as an M4 ring", doc.replace("`pe_ring_RB` (M3 ring)", "`pe_ring_RB` (M4 ring)")),
-          ("splice ring part number removed", doc.replace("35605", "ring"))]
+          ("lid ring part number removed", doc.replace("PN18-8R-C", "ring"))]
     for nm, d in hp:
         r = pe_harness_docs(d)[0] > b3
         pcs.append((nm, r))
@@ -387,7 +390,8 @@ def pem_checks():
     root = os.path.join(HERE, "..")
     base = {d: open(os.path.join(root, d)).read() for d in STALE_DOCS}
     sp = [("README step 0 naming the Molex splice ring", dict(base, **{STALE_DOCS[0]: base[STALE_DOCS[0]] + "\n0. on its stud the PE splice ring (Molex 19073-0132, 12-10 AWG M4)"})),
-          ("S17 linked to DigiKey 0190730132", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]].replace("/35605/", "/0190730132/")})),
+          ("a TE 35605 row back in the hardware BOM", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]] + "\n| S17 | TE 35605 ring on the lid stud |"})),
+          ("S18 with the count from before 24 Dec", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]].replace(f"{len(__import__('tower17').LID_RINGS) + 2} fitted", "2 fitted")})),
           ("hardware-bom.md:194 as at d16f770", dict(base, **{STALE_DOCS[1]: base[STALE_DOCS[1]] + "\n| Front PE bond stud (SCS FH-M4-12: rings + DIN 6797 J + DIN 985 nyloc) | stud = SCS; S3, S2 |"})),
           ("harnesses.md:112 as at d16f770", dict(base, **{STALE_DOCS[3]: base[STALE_DOCS[3]] + "\n| A3 PE bonds | front stud FH-M4-12: DIN 6797 J M4 + nyloc, 1.5 N·m |"})),
           ("torque.md flex tap with a serrated head (old row 9)", dict(base, **{"docs/torque.md": base["docs/torque.md"] + "\n| Tap screw (5) [joint:flex-tap] | M3 × 6 | – | 0.6 N·m | use a serrated plated M3 or Nord-Lock |"})),

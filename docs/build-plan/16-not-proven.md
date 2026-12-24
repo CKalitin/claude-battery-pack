@@ -22,7 +22,7 @@ This pack has never been built. The drawings, the copper, the boards and the fir
 | Is the inverter's neutral tied to its case? | not stated by the maker. If it is, the outlet needs a GFCI adaptor | 8.3 |
 | The main fuse in a dead short | it can break 10 kA. A short right beside it could exceed that (the bare module: about 16 kA, an estimate) ⚠️ | not testable; this is why the metal around it is taped |
 | Contact faces of the cells | copper bar on a cell face whose plating the seller doesn't state. No joint paste is used there: the cell maker mentions none, and paste conducts | 13.9, 13.10, by temperature and second tightening |
-| Heat at 400 W and above | calculated. At 175 A about 87 °C at the main fuse in a 25 °C room, 70 to 113 °C depending on the joints ⚠️. Blue Sea gives no temperature limit for the fuse or its block | 13.9, 13.11. Until 13.11 has passed: 40 A at most |
+| Heat at 400 W and above | calculated. At 175 A about 87 °C at the main fuse in a 25 °C room with the fan running, about 110 °C with it standing still, which is probably the normal state when only the DC outlet is in use ⚠️. Blue Sea gives no temperature limit for the fuse or its block | 13.9, 13.11. Until 13.11 has passed: 40 A at most |
 | Which way the case moves against the pack's poles | the leak detector and the display's ground can pull it, so a small reading isn't a fault by itself | 11.2, 12.1 |
 | The leak alarm (insulation monitor) | **it won't work at first:** the firmware can't store its calibration yet | after a later firmware |
 | Charge ends by itself | the charger never switches its own output off. The control board has to open its relay ⚠️ | first charge, 13.8, with you beside it |
