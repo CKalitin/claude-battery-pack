@@ -383,3 +383,22 @@ One hour of repeated bursts, fan running, room 40 °C:
 - **Accepted short peak: 130 °C at the fuse's top and the strap** ⚠️ ours. The lowest limit known beside them is the G10's glass transition, 130 °C. It fits the temperature run: 100 °C steady plus 24 K is 124 °C. The fuse and the 5191 plastic have no published limit (MB-59).
 - It isn't met with bad joints (145 / 139 °C in a 25 °C room; the temperature run finds those), nor from a steady 175 A without airflow in a 40 °C room (about 145 °C).
 - C02's ring sits on the fuse's top nut: its wire must be rated above 130 °C, not 105.
+
+### One limit that holds without airflow (24 Dec 2026, asked by ops)
+
+**Recommended: 140 A continuous until the temperature run, then the highest step that passed, 175 A at most** (question to Chris: MB-60). Script: `limit.py`. Limits used: 100 °C on fuse top, strap, in-bar, GV14 stud and SB175, 85 °C on the 5191's plastic ⚠️ (all ours), 60 °C on a cell.
+
+Highest continuous current without airflow, end of a full discharge:
+
+| Joints | Room 25 °C | Room 40 °C |
+|---|---|---|
+| Expected (10 µΩ each, 5191 40 µΩ) | 162 A | **143 A** |
+| Good (5 and 16 µΩ) | 166 A | 147 A |
+| Bad (25 and 70 µΩ) | 153 A | 135 A |
+| Everything at its bad end | 142 A | 125 A |
+
+- The contactor's stud A1 reaches its limit first, with bad joints in a hot room the 5191.
+- **300 A for 30 s from rest** (all at room temperature): fuse top 52 °C, strap 48 °C, 5191 41 °C in a 25 °C room; 68, 65, 57 °C in a 40 °C room. All fine, also with bad joints (76 °C at most). Straight after a long 140 A in a 40 °C room: 120, 116, 98 °C, under the 130 °C short peak on the metal, but no maker's number covers the 5191's plastic.
+- **Every number rests on assumed joint resistances** (nothing measured), the contactor's 0.30 mΩ and the box air: 42 K over the room at 175 A. A hand check of the box air (about 25 W from the main path, 0.4 m² of wall, 7 W/m²K) gives 9 K average and maybe 20 K in the upper half, so 42 K is probably on the safe side. With 30 K: 172 and 153 A.
+- **CN100, from MEAN WELL's papers:** the manual says "Fan stops at power saving mode" (5.1.2), which is any load under 10 W with SW4 on. The data sheet gives 12 V, 0.4 A and a speed signal on pin 3, nothing about when it runs. Nothing is stated for remote off, or a light load above 10 W. Our two-wire fan ignores pin 3. Bench check 8.3 step 13.
+- **Inverter outside the pack:** nothing drives the fan at all, so the same limit applies there.
