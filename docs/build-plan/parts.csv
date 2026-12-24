@@ -141,7 +141,7 @@ Q1101|Relay driver SZNUD3124LT1G, top mark JW6|SZNUD3124LT1G|DigiKey|4|2
 K1101|Latching relay KEMET|EE2-5TNUH-L|DigiKey|2|1
 RBLEED|Resistor 100 k 2512|RC2512FK-07100KL|DigiKey|1|1
 LEDF1|LED board fuse|0680H5000-05|DigiKey|1|1
-R1K|Resistor 1 k (simulator, precharge load)|MFR-25FRF52-1K|DigiKey|10|8
+R1K|Resistor 1 k (simulator, precharge load)|MFR-25FRF52-1K|DigiKey|10|9
 R12|Load 12 ohm 50 W|HS50 12R J|DigiKey|1|1
 R91|Load 91 ohm 3 W|RR03J91RTB|DigiKey|2|1
 C47|Capacitor 4.7 mF 25 V|25PK4700MEFC16X25|DigiKey|1|1

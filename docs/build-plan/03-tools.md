@@ -1,6 +1,6 @@
 ## 3. Tools and supplies
 
-At the end of this section every tool lies ready, the two click tools are understood, and you know which tools you still have to buy or borrow. Nothing has to be finished before it. Allow 1 h 40 min, best before the first parcel is opened. You can stop after any step: nothing here is live.
+At the end of this section every tool lies ready, the two click tools are understood, and you know which tools you still have to buy or borrow. Nothing has to be finished before it. Allow 2 h, best before the first parcel is opened. You can stop after any step: nothing here is live.
 
 Taping the tools is step 2.5. The cable tools are used in section 6, the hot air and the scope in section 7.
 
@@ -88,27 +88,38 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 **If it's wrong:** a tool you replace by another must meet the size or range in the table.
 
 ### 3.2 The tools that are in no order
-*before the parcels · 10 min · live: nothing*
+*before the parcels · 15 min · live: nothing*
 
-**Why:** these are in none of the baskets, and nobody has confirmed that you own them. Each one stops a certain section.
+**Why:** these are in none of the baskets. "Own?" says what is known today: for most of them, nothing. Each one stops a certain step.
 
-| Tool | Stops | What is known to fit | Price, 24 Dec |
-|---|---|---|---|
-| Bench supply, 12 V, 10 A | 7, 8, 9, 12 | Korad KA3010D (DigiKey): 0 to 30 V, 0 to 10 A, runs on 110 V. **Not** the Multicomp 72-2925: its datasheet says 230 V input <!-- src: other-shops.md "If Chris does not own them" --> | CAD 317.43, ships separately |
-| Insulation tester | 6, 12 | Multicomp 72-9400A (Newark): 100, 250, 500 and 1,000 V, to 5 GΩ <!-- src: same --> | CAD 93.58 |
-| Powerpole crimper | 6 | iCrimp for 15, 30 and 45 A contacts. ⚠️ price not read on the page <!-- src: home-build-buy-list.md --> | CAD 34.99 |
-| Bow scale | 6 | digital, holds the peak, to 41 kg, Princess Auto <!-- src: home-build-buy-list.md --> | CAD 22.99 |
-| Hot-air station | 7 | LRT 858D ⚠️ its control at 240 °C isn't checked. Borrowing is enough <!-- src: other-shops.md "Small tools" --> | CAD 109.86 |
-| Paint marker | 9 | any oil-based one | CAD 6.48 |
-| PH1 and PH2 bits | 9, 11 | 1/4 in hex shank, 50 mm | CAD 9.98 and 6.48 |
-| Two-probe thermometer | 13 | ⚠️ no model chosen | not priced |
-| 400 W resistive load | 13 | ⚠️ no model chosen. A heater with a 400 W step works; one with a fan motor or thermostat doesn't test cleanly | not priced |
-| Plug-in GFCI adaptor | nothing yet | only if step 8.3 shows that the inverter's neutral is tied to earth <!-- src: hardware-bom.md T13 --> | CAD 26.99 |
+| Tool | It must be able to | Needed for | Known to fit, price 24 Dec | Own, buy or borrow |
+|---|---|---|---|---|
+| Bench supply | 0 to 15 V, 10 A, adjustable current limit | sections 6, 7, 8, 9, 12 | Korad KA3010D (DigiKey), 0 to 30 V, 0 to 10 A, 110 V mains, CAD 317.43. **Not** Multicomp 72-2925: 230 V input <!-- src: other-shops.md "If Chris does not own them" --> | not known yet: ____ |
+| Insulation tester | 500 V DC, reads past 100 MΩ | mains cable in 6, lid in 12 | Multicomp 72-9400A (Newark), to 5 GΩ, CAD 93.58 <!-- src: same --> | not known yet: ____ |
+| Powerpole crimper | **45 A** open-barrel contact 261G2-LPBK on **10 AWG** wire | trial and cables C13, C14 in 6 | iCrimp for 15, 30 and 45 A, CAD 34.99 ⚠️ price not read on the page <!-- src: home-build-buy-list.md --> | not known yet: ____ |
+| Bow scale | holds the peak, 40 kg | pull tests in 6 | Princess Auto, 41 kg, CAD 22.99 <!-- src: home-build-buy-list.md --> | not known yet: ____ |
+| Hot-air station | set to at most 240 °C at the part, low airflow | control board's relay in 7 | LRT 858D, CAD 109.86 ⚠️ its control isn't checked <!-- src: other-shops.md "Small tools" --> | borrowing is enough: ____ |
+| Heat gun | about 343 °C, for the solder sleeves; also shrinks tubing | 6, 9 | any with a narrow nozzle | not known yet: ____ |
+| Oven and separate thermometer | holds 120 °C; never used for food again | drying the flex in 7 | no model chosen ⚠️ | not known yet: ____ |
+| Magnifier 10× | | solder joints in 7 | any | not known yet: ____ |
+| Grounded mat and wrist strap | | small transistors in 7 | any | not known yet: ____ |
+| Oscilloscope, ×10 probe | 1 MHz, 100 V at the probe | one session in 7 | borrow | not known yet: ____ |
+| USB-C **data** cable | data, not only charging; **slim plug**; long enough to reach from the server's own USB port to the bench | loading the program in 7 | measure the distance first: ____ m | not known yet: ____ |
+| Thermometer with two wire probes | insulated tips, 100 °C | 12, 13 | no model chosen ⚠️ | not known yet: ____ |
+| Resistive load | about 400 W at 120 V, plain element or bulbs, no motor, no electronics | load test in 13 | no model chosen ⚠️ | not known yet: ____ |
+| Phillips bits PH1, PH2 | 1/4 in hex shank, 50 mm | 9, 11 | CAD 9.98 and 6.48 | not known yet: ____ |
+| Paint marker | oil-based | 9 to 13 | CAD 6.48 | not known yet: ____ |
+| Mini-Fit crimper, one 8-way plug, eight contacts, extraction tool | Molex 39-01-2080 and 39-00-0038, 22 to 24 AWG | **only if** the shunt cable ends in a 2 × 5 plug, 6.23a | decided in 6.23 | buy only then |
+| Plug-in GFCI adaptor | 120 V, 15 A | **only if** 8.3 shows neutral tied to earth | CAD 26.99 ⚠️ <!-- src: hardware-bom.md T13 --> | buy only then |
 
-1. Mark each line "have it", "borrow" or "buy".
+Cable labels are in no order either. Paper tape and a pen do.
 
-**Check:** no line is left without a mark.
-**If it's wrong:** a line with no known model (thermometer, load) can wait: section 13 is the first to need it.
+1. Fill in the last column: own, buy or borrow.
+2. The supply, the insulation tester and the Powerpole crimper are needed first. Settle those three today.
+3. Look at the shunt cable's plug now (6.23): it decides one row.
+
+**Check:** no blank is left in the last column.
+**If it's wrong:** the thermometer and the load can wait: section 13 is the main one to need them.
 
 ### 3.3 The two click torque screwdrivers
 *before section 9 · 15 min · live: nothing*
@@ -120,7 +131,7 @@ What the maker's manual says, and what it means here: <!-- src: Multicomp manual
 - **Clockwise only.** It clicks and measures only when tightening.
 - **Never for loosening.** Use an L-key.
 - **No extension bars.** The bit goes straight into the handle. The adaptor with a socket is needed for the two earth studs and the rod nuts. ⚠️ The manual doesn't say whether that counts as an extension. Use one adaptor and one socket, nothing longer.
-- **The handle isn't insulated and must not be used on live parts.** Every torque screwdriver job but one is done where nothing is live, or where the joint is under its own cover. The five flex screws are the exception: they go into bars that carry up to 13 V. We knowingly go against the manual there, with the bit and nose taped, one bar open at a time and no second metal within reach. Section 10 has the step.
+- **The handle isn't insulated and must not be used on live parts.** Every other torque screwdriver job is done where nothing is live, or where the joint is under its own cover. The cell nuts and the five flex screws are the exception: they sit on bars that carry up to 13 V. We knowingly go against the manual there, with socket, bit and nose taped, one bar open at a time and no second metal within reach. Section 10 has the step.
 - **Store it at its lowest setting,** in its box. A hammer blow or a fall ends the calibration.
 
 | Setting, N·m | Real torque with ±6 % | Which tool | Joint | Limit |
@@ -134,6 +145,7 @@ What the maker's manual says, and what it means here: <!-- src: Multicomp manual
 | **1.2** | 1.13 to 1.27 | small, at the end of its range, or large | deck-1 screws; second inverter lead on the minus rail | ⚠️ our estimate <!-- src: README steps 2, 12 --> |
 | **1.5** | 1.41 to 1.59 | large, PH2 | charger terminals | 1.2 to 1.7 <!-- src: torque.md, Dinkle DT-66 --> |
 | **1.6** | 1.50 to 1.70 | large, adaptor, 7 mm deep socket | two M4 earth studs | 1.74 <!-- src: torque.md bond-lid-stud --> |
+| **4.0** | 3.76 to 4.24 | large, adaptors, deep 10 mm socket | cell nuts on live bars, taped (section 10) | 6 by EVE <!-- src: torque.md cell row --> |
 | **running torque + 1.0** | up to 5.0 | large, adaptor, 10 mm socket | module rod nuts | running torque 4.0 at most, else a new nut <!-- src: README 0c --> |
 
 Nylon screws and posts never see a torque tool: finger tight and a quarter turn. <!-- src: torque.md LED standoffs row -->
@@ -153,12 +165,12 @@ Nylon screws and posts never see a torque tool: finger tight and a quarter turn.
 
 | Joint | Plan, N·m | Exact, in-lb | **Set** | Real torque with ±4 %, N·m | Limit, N·m |
 |---|---|---|---|---|---|
-| Cell nuts, M6 | 4.0 | 35.4 | **35 in-lb** | 3.80 to 4.11 | 6 (EVE) <!-- src: torque.md cell row --> |
+| Cell nuts, M6 (if you use the wrench instead of the large screwdriver) | 4.0 | 35.4 | **35 in-lb** | 3.80 to 4.11 | 6 (EVE) <!-- src: torque.md cell row --> |
 | Fuse studs, strap top | 7.5 | 66.4 | **66 in-lb** | 7.16 to 7.76 | 8.47 (Blue Sea) <!-- src: torque.md --> |
 | SB175 nuts | 7.9 | 69.9 | **70 in-lb** | 7.59 to 8.23 | Anderson's own value is 70 in-lb <!-- src: torque.md SB175 row --> |
 | Contactor nuts | 8.0 | 70.8 | **71 in-lb** | 7.70 to 8.34 | 10 (Sensata) <!-- src: torque.md GV14 row --> |
 | Strap foot, shunt joints A and B | 8.0 | 70.8 | **71 in-lb** | 7.70 to 8.34 | ⚠️ none published <!-- src: torque.md --> |
-| M10 bolts of both fuse blocks | 8.47 at most | 75.0 | **72 in-lb** | 7.81 to 8.46 | 8.47 (Blue Sea) <!-- src: torque.md mounting row; calc 72 x 0.11298 x 1.04 = 8.46 --> |
+| M10 bolts of both fuse blocks | 8.1 | 71.7 | **72 in-lb** | 7.81 to 8.46 | 8.47 (Blue Sea) <!-- src: torque.md mounting row; calc 72 x 0.11298 x 1.04 = 8.46 --> |
 
 **Why 72 and not 75:** at 75 the wrench may really give 8.81 N·m, over Blue Sea's limit. At 72 its worst case is 8.46.
 
@@ -171,6 +183,40 @@ Nylon screws and posts never see a torque tool: finger tight and a quarter turn.
 **Check:** one click at 35, a clearly harder one at 71.
 **If it's wrong:** no click at 71: stop pulling and check the ratchet's direction lever.
 **Stop if:** you can't tell which scale is in-lb and which is N·m. Eight on the wrong scale is a tenth of the torque.
+
+### 3.4a Do the sockets fit?
+*when the sockets are here · 15 min · live: nothing*
+
+**Why:** a socket that is too shallow bottoms on the stud. It clicks, and the nut is still loose. A socket that is too thick doesn't go down beside its neighbour.
+
+| Joint | Socket | Stud above the nut's seat, mm: the socket must be deeper | Outside at most, mm | Drive |
+|---|---|---|---|---|
+| Cell nuts | 10 deep | 13.6, with a 20 mm stud <!-- calc: 20 - 3.175 bar - 1.6 flat - 1.6 split; stud 05-cells 19 to 20 --> | ⚠️ not checked in the model | 3/8 |
+| Strap foot | 10 deep | 10.1 | 15 | 3/8 |
+| Module rods | 10 deep (or the 1/4 in one if it passes the check) | 7.5 | ⚠️ not checked in the model | 1/4 or 3/8 |
+| Node A, shunt's cell side | 13 deep | 11.3 | 18 | 3/8 |
+| Node B, shunt's other side | 13 deep | 15.0 | 18 | 3/8 |
+| Contactor | for Sensata's nut, 13 expected ⚠️ | 11.6 | 19 mm bay: the socket sits on the nut's flange | 3/8 |
+| Single fuse block's stud | for Blue Sea's nut, 13 expected ⚠️ | 13.2 | 18 | 3/8 |
+| Double fuse block's studs | same ⚠️ | 14.4 and 16.2 | 18 | 3/8 |
+| M10 of the single block | 17 deep | 14.3 | 23.5 | 3/8 |
+| M10 of the double block | 17 deep | **19.3** | 23.5 | 3/8 |
+| SB175 | 7/16 deep, 5543A76 | **17.5** | 15.5 is its size, the studs are 26.8 apart | 1/4 |
+| Earth studs, M4 | 7 deep, 7195A42 | 7.4, its hexagon is 9.5 deep | 12, on the loose plate | 1/4 |
+
+<!-- src: stud tip minus nut seat from the v17 model solids, 24 Dec (nut_nodeA/B, nut_foot, nut_5191_m10, nut_2151_*, nut_strap_top, rods); node A, 5191 with the bought M8 x 20 / M10 x 20; outside limits: tool check in assembly-check.txt (18, 23.5, 15 mm: clear); GV14 stud 16.8 - 3.175 - 2.0; SB175 lead 24 Dec -->
+
+The other sockets carry no such risk. **16 mm** goes on a bolt head, with no stud, and only if the epoxy lets go. **8 mm** and **18 mm** have no job here: the antenna's 8 mm nut is turned with a spanner, because the jack stands far out of it.
+
+1. ⚠️ Princess Auto doesn't publish the inside depth of its sockets. Push a thin rod into each 10, 13 and 17 mm socket to the first stop, mark it at the mouth, and measure.
+2. Measure the outside of each at its thickest point within 30 mm of the mouth.
+3. Try the Blue Sea and Sensata nuts in the 13 mm socket.
+4. Put the chain together once: wrench, 1/4 to 3/8 in adaptor, socket. Then: screwdriver, hex to 1/4 in adaptor, 1/4 to 3/8 in adaptor, deep 10 mm socket.
+5. Tape the outside of each socket to the mouth **after** measuring, and measure again: tape adds about 1 mm across.
+
+**Check:** depth at least 2 mm more than the table, outside with tape no more than the table.
+**If it's wrong:** too shallow: exchange it for a deeper one before section 9. Too thick: leave the tape off only where nothing is live, otherwise find a thinner one.
+**Stop if:** the 17 mm socket is less than 20 mm deep inside. The double block's bolt would bottom in it.
 
 ### 3.5 The bench supply as a 10 A source
 *before sections 8 and 9 · 15 min · live: the supply's own output only*

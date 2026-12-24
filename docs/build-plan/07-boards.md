@@ -1,6 +1,6 @@
 # 7. Boards and firmware
 
-At the end of this section the sense flex carries its five thermistors, the LED board has its plug and fuse, and the BMS board is soldered, programmed and proven on the bench with no cell anywhere near it. Nothing from sections 8 to 11 has to be finished first, but bench steps 1 and 6 to 21 need the vendor cables C02, C04, C05, C07 and C08 (section 6). Allow about TOTALTIME of work, plus 1 to 2 h of baking for each flex. You can stop after any step, with the supply off and USB unplugged; the one step that can't be undone is 7.26.
+At the end of this section the sense flex carries its five thermistors, the LED board has its plug and fuse, and the BMS board is soldered, programmed and proven on the bench with no cell anywhere near it. Nothing from sections 8 to 11 has to be finished first, but bench steps 1 and 6 to 21 need the vendor cables C02, C04, C05, C07 and C08 (section 6). Allow about 20 h of work (1,170 min), plus 1 to 2 h of baking for each flex. You can stop after any step, with the supply off and USB unplugged; the one step that can't be undone is 7.26.
 
 **What can hurt you or the board.** Nothing here is above 15 V, so there is no shock risk. The iron, the hot air and three load resistors burn. The board dies from three mistakes: a plug pulled or pushed with power on, a plug in the wrong header, and + and − swapped on the supply. Of all plugs only the button, J208, may be moved live. <!-- src: lanes/pcb/bms/design/bringup.md intro -->
 
@@ -14,11 +14,11 @@ At the end of this section the sense flex carries its five thermistors, the LED 
 |---|---|
 | 7.1 to 7.14 | no vendor cable |
 | 7.16 to 7.19 (USB only) | no vendor cable |
-| 7.15 and everything from 7.20 | C02; from 7.20 also C07 |
-| 7.29 and later | also C04 and C05 |
+| 7.15 and everything from 7.20 on | C02; from 7.20 also C07 |
+| 7.24 and later | also C04 and C05 |
 | 7.32 | the real contactor, C04 and a scope; the only step that needs a scope |
-| 7.35 | C08 |
-| 7.36 and 7.39 | the shunt and C01, which you already have |
+| 7.35 and 7.40 | C08 |
+| 7.36, 7.39 and 7.40 | the shunt and C01, which you already have |
 
 Until C02 arrives there is no approved way to power the board from the supply. ⚠️ Clipping onto the test pads would bypass fuse F201, so don't. <!-- src: bringup.md steps 1 and 6 use J203; asked pcb -->
 
@@ -78,7 +78,7 @@ Until C02 arrives there is no approved way to power the board from the supply. �
 | Room (°C) | 16 | 18 | 20 | 21 | 22 | 24 | 25 | 26 | 28 |
 |---|---|---|---|---|---|---|---|---|---|
 | Thermistor (kΩ) | 14.2 | 13.1 | 12.1 | 11.7 | 11.2 | 10.4 | 10.0 | 9.6 | 8.9 |
-| Voltage on the board, used in 7.24 (V) | 0.99 | 0.94 | 0.89 | 0.86 | 0.84 | 0.79 | 0.77 | 0.75 | 0.70 |
+| Voltage on the board, used in 7.29 (V) | 0.99 | 0.94 | 0.89 | 0.86 | 0.84 | 0.79 | 0.77 | 0.75 | 0.70 |
 
 <!-- calc: R = 10 k x exp(3380 (1/T - 1/298.15)); V = 3.3 R/(R + 33 k); B 3380 assumed in flex/hand/README.md; R1303 33 k -->
 
@@ -90,7 +90,7 @@ Until C02 arrives there is no approved way to power the board from the supply. �
 **Why:** for all bench tests the board has to see four "cells". A spare flex already has the right plug and pinout. Four resistors split the supply voltage into four equal parts. ⚠️ Nobody has tried this yet. <!-- src: bringup.md "Cell simulator" -->
 
 **Have ready**
-- A second flex, bare
+- [FLEX] ×1 Flex, bare (NextPCB)
 - [NTC] ×5 Thermistor 10 k (DigiKey)
 - [R1K] ×4 Resistor 1 kΩ (DigiKey)
 - Two wires, red and black, about 300 mm each
@@ -140,8 +140,7 @@ Until C02 arrives there is no approved way to power the board from the supply. �
 
 **Have ready**
 - The LED board (from 7.4)
-- [H205] is already fitted; use a loose wire with a clip for each of J1's pins
-- One spare 1 kΩ resistor, borrowed
+- [R1K] ×1 Resistor 1 kΩ (DigiKey)
 
 **Tools:** bench supply 0 to 15 V, 0 to 6 A with adjustable current limit (not ordered yet), multimeter, four thin wires.
 
@@ -474,7 +473,7 @@ From 7.22 on the simulator's red wire joins supply + and its black wire supply �
 
 1. Supply off and disconnected. All plugs out.
 2. Plug in USB-C. Black probe on TP304.
-3. Measure in the order of the table. The gate points are small: rest the hand, use a sharp probe.
+3. Measure in the order of the table. The gate points are small: rest the hand, use a sharp probe, and find each one on the picture first.
 
 | Red probe on | Limit | Reading |
 |---|---|---|
@@ -484,12 +483,12 @@ From 7.22 on the simulator's red wire joins supply + and its black wire supply �
 | TP302 (+5V) | under 0.3 V | ____ |
 | TP301 (B+) | under 0.1 V | ____ |
 | D1201, end with the bar (LED rail) | about 0 V | ____ |
-| R804, pad toward the far edge (contactor gate signal) | under 0.1 V | ____ |
-| R1003, upper pad 1 (relay gate signal) | under 0.1 V | ____ |
+| Q801 and Q802, gate pad (contactor transistors) | under 0.1 V each | ____ ____ |
+| Q1001 and Q1002, gate leg (relay transistors) | under 0.1 V each | ____ ____ |
 
-<!-- src: bringup.md step 2; the design limit is V_LDO ≥ 3.9 V at a 4.40 V source, so ≤ 0.50 V drop (derived, no adjustable USB source ordered). R804.1 (167.2, 44.3) = DDSG, R1003.1 (37.7, 27.5) = DCHG ⚠️ gate output itself is behind U802/U1002 -->
+<!-- src: bringup.md step 2; the design limit is V_LDO ≥ 3.9 V at a 4.40 V source, so ≤ 0.50 V drop (derived, no adjustable USB source ordered). Q801.4 (180.3, 42.3), Q802.4 (180.3, 47.7), Q1001.1 (46.6, 39.0), Q1002.1 (46.6, 31.2) -->
 **If it's wrong:** no 3.3 V: try another cable first.
-**Stop if:** +5V, B+ or a gate signal is above its limit. That is current flowing backward: unplug, and look at D302 and D303.
+**Stop if:** +5V, B+ or a gate is above its limit. That is current flowing backward: unplug, and look at D302 and D303.
 
 ### 7.17 Bring-up step 3: program the board over USB
 *25 min · live: 5 V from USB · no vendor cable*
@@ -514,7 +513,7 @@ python -m serial.tools.miniterm -e PORT 115200
 
 **Check:** the board answers with a line that starts `SNS_GV14`. When it boots it prints a line like `bringup console (…), reset reason 1, OTP build 0. Commands: in adc rd bq-id …`. **OTP build must be 0.** <!-- src: bringup.c boot line; offsets from flasher_args.json; the argument list accepted offline by merge_bin -->
 **Type the commands with a space:** `bq id`, although the list prints `bq-id`. A typing mistake answers with `?` and your text, and does nothing.
-**If it's wrong:** no port appears: another cable, then the manual way: short TP502 to TP503 with tweezers, touch TP501 to TP503 for a second, let go of TP501, then of TP502. The three pads are in a column left of the ESP32's middle: TP501 farthest, TP503 nearest. Then repeat line 2. <!-- TP501 EN, TP502 IO0, TP503 GND --> The boot line scrolled past before the console opened: that's normal; only the `in` answer counts.
+**If it's wrong:** no port appears: another cable, then the manual way: short TP502 to TP503 with tweezers, touch TP501 to TP503 for a second, let go of TP501, then of TP502. The three pads stand in a column just right of the ESP32: TP501 farthest from you, then TP502, TP503 nearest. Then repeat line 2. <!-- TP501 EN, TP502 IO0, TP503 GND --> The boot line scrolled past before the console opened: that's normal; only the `in` answer counts.
 
 **To send another image later** use the same line 2 in that image's folder. Close the console first.
 
@@ -572,7 +571,7 @@ The design also asks for this at a weak 4.75 V USB source. You have none, so not
 **Check:** `device number = 30357 [30357..30357] PASS` and `(FULLACCESS)`. ⚠️ 30357 is the chip maker's number for this family; nobody has read it on this board yet. <!-- 0x7695; bringup.md step 7 -->
 **If it's wrong:** `FAIL`: the console now refuses every other command until a reset. Switch off, wait 5 s, wake it, try once more. It fails again: copy the output and stop; the chip isn't answering reliably.
 
-**After every sleep or power-off you have to type `bq id` again**, and `bq ram` until 7.26 is done: both are forgotten.
+**After every sleep or power-off you have to type `bq id` again**, and until 7.26 is done also `bq ram`: both are forgotten.
 
 ### 7.22 Bring-up step 8, part 1: plug in the simulator and load the settings
 *25 min · live: 12.8 V on C02 and on the simulator's red wire*
@@ -596,7 +595,7 @@ The design also asks for this at a weak 4.75 V USB source. You have none, so not
 
 **Why:** each protection cuts a hardware signal, not a line of software. DDSG allows the contactor, DCHG the charger relay. You measure the signals themselves.
 
-Where: black probe on TP304. **DDSG** is R804's pad toward the far edge. **DCHG** is pad 1 of R1003. "High" is about 5 V, "low" about 0 V. <!-- both switch between REG2 and GND, 100 k to GND -->
+Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the board). **DCHG** is the left pad of R1003 (left half, below the relay transistors). Their right pads are ground. "High" is about 5 V, "low" about 0 V. <!-- both switch between REG2 and GND, 100 k to GND -->
 
 1. TH2 is still missing on the simulator. Read DCHG. It must be **low**: an open thermistor forbids charging. Reading: ____
 2. Off. Unplug J201 (one mating). Solder the last thermistor at TH2. Check it as in 7.2. Plug J201 in again (one more). Count: ____
@@ -610,25 +609,39 @@ Where: black probe on TP304. **DDSG** is R804's pad toward the far edge. **DCHG*
 **Normal:** while a protection is active the console answers `ALERT is low` and refuses commands. `bq st` still works.
 
 ### 7.24 Bring-up step 9a: does it notice a wrong setting?
-*20 min · live: 12.8 V on C02, the simulator and both loads · comes before step 9*
+*45 min · live: 12.8 V on C02, the simulator and both loads · needs C04 and C05 · comes before step 9*
 
 **Why:** if the 5 V supply of the gate chips were set wrong in the permanent memory, the firmware must refuse to close the contactor. You try that in temporary memory, while it can still be undone.
 
-1. Loads as in 7.30. Meter across the 12 Ω resistor.
-2. Type `bq reg2wrong`.
-3. Wait 10 s. Type `bq ram`, then `test`.
-4. Wait 10 s. Type `reg2 off`, then `test`.
-5. Type `reg2 on`.
+**Have ready**
+- [R12] ×1 Load 12 Ω, 50 W (DigiKey), instead of the contactor coil
+- [R91] ×1 Load 91 Ω, 3 W (DigiKey), instead of the relay coil
+
+**Tools:** a metal plate about 100 × 100 mm for the 12 Ω, clip leads, multimeter.
+
+1. Off. Screw the 12 Ω resistor to the metal plate.
+2. Clip it between C04's two free ends, red and black. Plug C04 in J204.
+3. Clip the 91 Ω between C05's red and blue push-ons. Insulate the free white end. Plug C05 in J206.
+4. Supply **12.8 V, limit 2 A**. On, wake, `bq id`, `bq ram`.
+5. **A one-time look at relay K1101**, as it left the factory. Meter in ohms across J207, pin 1 to pin 2. Open or closed: ____. Touch TP501 to TP503 briefly: that is a reset. Switch off for 10 s, wake. J207 reads the same after each: ____ ____. You can see this state only now, because every self-test leaves the relay closed.
+6. `bq id`, `bq ram`. Meter on volts across the 12 Ω resistor.
+7. Type `bq reg2wrong`.
+8. Wait 10 s. Type `bq ram`, then `test`.
+9. Wait 10 s. Type `reg2 off`, then `test`.
+10. Type `reg2 on`.
 
 | After | Must say | Reading |
 |---|---|---|
-| `bq reg2wrong` | `E_OTP_REG2`, and the meter never moves | ____ |
+| `bq reg2wrong` | `E_OTP_REG2`, and the 12 Ω never gets a steady voltage | ____ |
 | `bq ram` and `test` | `E_NONE` | ____ |
 | `reg2 off` and `test` | `E_REG2`, with G3 and C3 both `fail` | ____ |
 
 <!-- src: bringup.md 9a -->
-**If it's wrong:** `precharge cooling (10 s)`: just wait and repeat. The console is halted: switch off, wake, `bq id`, `bq ram`.
+**If it's wrong:** `test` fails with the right settings: look up the failing line in 7.30. `precharge cooling (10 s)`: just wait and repeat. The console is halted: switch off, wake, `bq id`, `bq ram`.
+**Hands off:** the 12 Ω resistor takes about 14 W while it is on.
 **Stop if:** any of the three answers is different. The firmware has to be fixed before anything is burned in.
+
+![Bench wiring for 7.24 to 7.34: supply, C02, simulator, 12 Ω on C04, 91 Ω on C05](fig/bench_wiring.png)
 
 ### 7.25 Gate: before the permanent memory is written
 *bring-up step 9 · 10 min · live: nothing yet*
@@ -640,10 +653,9 @@ Where: black probe on TP304. **DDSG** is R804's pad toward the far edge. **DCHG*
 | 7.21, chip number | PASS | ____ |
 | 7.22, every settings line | `ok` | ____ |
 | 7.23, all protections | tripped as written | ____ |
-| 7.30, self-test | `E_NONE` | ____ |
-| 7.24, wrong setting | all three answers right | ____ |
-| 7.28, REG2 off | both loads 0 V | ____ |
-| Simulator on J201, no cell in the room's circuit | yes | ____ |
+| 7.24, right settings | `E_NONE` | ____ |
+| 7.24, both wrong settings | refused as written | ____ |
+| Simulator on J201, no cell connected anywhere | yes | ____ |
 
 **Any box outside its limit: stop, and don't write.** Nothing is lost by waiting.
 
@@ -673,7 +685,7 @@ Where: black probe on TP304. **DDSG** is R804's pad toward the far edge. **DCHG*
 **Why:** this is the point of the permanent memory: the protections work even if the processor is dead. So you hold it in reset.
 
 1. Off for at least 5 s. Supply **12.8 V, 0.3 A**. USB out.
-2. Connect TP501 to TP503 with a short wire (tack it on). The ESP32 now stays in reset.
+2. Connect TP501 to TP503 with a short wire (solder it on lightly). The ESP32 now stays in reset.
 3. On. Press the button.
 4. Measure REG2, DDSG and DCHG as in 7.23.
 5. Turn down to 10.8 V, then to 10.0 V, as in 7.23.
@@ -689,20 +701,20 @@ Where: black probe on TP304. **DDSG** is R804's pad toward the far edge. **DCHG*
 The open-thermistor test isn't repeated here: you would have to unsolder one. Pulling the simulator out isn't a substitute. <!-- bringup.md step 10 says "repeat 8"; reported -->
 **If it's wrong:** same results as in 7.23 are required. Anything else: stop, and don't write again.
 
-7. Send nothing. Plug C04 and C05 with their loads back in, supply limit 2 A, wake, USB in, `bq id`, `test`. It says `E_NONE`: ____
+7. Plug C04 and C05 with their loads back in, supply limit 2 A, wake, USB in, `bq id`. The simulator check must pass again: type `reg2 on` and read the answer: ____
 
 **If the console says `ALERT is low` here:** ⚠️ a possible trap, not proven either way. With the permanent settings the console's own simulator check can trip the over-voltage limit (3.64 V a cell). Switch off, wake, `bq id`, and try once more. Still refused: copy the output and stop; the firmware needs a change, not your board. <!-- COV 72 x 50.6 = 3643 mV, delay ≈ 250 ms, cells rise to ≈ 4.18 V; bringup.c rise_check cov_usable; reported to firmware -->
 
 ### 7.28 Bring-up steps 11 and 11b: no output without the 5 V gate supply
 *20 min · live: 12.8 V on C02, the simulator and both loads*
 
-**Why here:** the test works from temporary memory, and it is better to know this before the burn than after it. <!-- order choice; repeat after OTP in 7.27 -->
+**Why:** below 4.5 V the gate transistors would switch on only halfway and burn. So nothing may switch on until that supply is really there.
 
-1. Off, wake, `bq id`, `bq ram`. Loads as in 7.30.
+1. Loads as in 7.24, supply 12.8 V, limit 2 A. Wake, `bq id`.
 2. `reg2 off`. Measure REG2 at C415's left end: 0 V.
 3. Meter across the 12 Ω. Type `out gv14`. Then meter across the 91 Ω, `out rly`. Each output switches itself off after 5 s.
 4. `reg2 on`. Measure REG2: 4.5 to 5.5 V. Repeat line 3.
-5. Type `out gv14` and at once `off`. The board goes dark.
+5. Wait until both loads are at 0 V, then type `off`. The board goes dark. The console refuses `off` while an output is on.
 
 | State | 12 Ω | 91 Ω | Reading |
 |---|---|---|---|
@@ -716,7 +728,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 ### 7.29 Bring-up step 12: the thermistors
 *15 min · live: 12.8 V on C02 and the simulator*
 
-**Why here:** the self-test in 7.30 needs all thermistors, so a bad one should show now. <!-- order choice; bringup.md lists 12 after 11b, no dependency on OTP -->
+**Why:** they decide whether the pack may charge. A cold solder joint shows here as a wrong temperature.
 
 1. Let the board and the simulator lie side by side for 15 min. Write down the room temperature: ____ °C.
 2. Type `ntc`.
@@ -731,28 +743,15 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 **If it's wrong:** about 3.3 V is an open thermistor, 0 V a short. TH1301 is on the board itself and warms up with it: measure soon after switching on.
 
 ### 7.30 Bring-up step 13: loads on, and the full self-test
-*30 min · live: 12.8 V on C02, the simulator and both load resistors*
+*15 min · live: 12.8 V on C02, the simulator and both load resistors*
 
-**Why here:** the wrong-setting test in 7.24 runs this same self-test, so it has to pass once with the right settings first. <!-- order choice; 9a needs the loads fitted -->
+**Why:** the same test runs in the pack at every start. Here it runs for the first time with the permanent settings.
 
-**Have ready**
-- [R12] ×1 Load 12 Ω, 50 W (DigiKey), instead of the contactor coil
-- [R91] ×1 Load 91 Ω, 3 W (DigiKey), instead of the relay coil
-
-**Tools:** a metal plate about 100 × 100 mm for the 12 Ω, clip leads.
-
-1. Off. Screw the 12 Ω resistor to the metal plate.
-2. Clip it between C04's two free ends, red and black. Plug C04 in J204.
-3. Clip the 91 Ω between C05's red and blue push-ons. Insulate the free white end. Plug C05 in J206.
-4. Supply **12.8 V, limit 2 A**. On, wake, `bq id`, `bq ram`.
-5. **Before the first `test`:** meter in ohms across J207 pin 1 and pin 2. Write down open or closed: ____. Press EN: touch TP501 to TP503 briefly. Then switch off for 10 s and wake again. J207 reads the same after both: ____. You can see this state only now: `test` always leaves the relay closed. <!-- src: bringup.md scope note step 17, bench check 9; no console command leaves RESET -->
-6. `bq id`, `bq ram`, then `test`.
+1. Loads, simulator and supply as in 7.24. On, wake.
+2. `bq id`, then `test`.
 
 **Check:** the answer contains `"fault":"E_NONE"` and `"latched":false`. B0, B1a, B1, B2, G0 to G4, C0 to C4, B1b, P1, P2, P3, P4 and V1 say `pass`. M1 and M2 say `not_tested`, which is right here. <!-- src: selftest.c, ST_CHECKS -->
-**If it's wrong:** a G line fails: C04, the 12 Ω or its clips. A C line: C05 or the 91 Ω. B2: a thermistor. V1: relay K1101 or Q1101 and Q1102. Copy the whole answer in every case.
-**Hands off:** the 12 Ω resistor takes about 14 W while it is on. <!-- calc 12.8^2/12 = 13.7 W, 5 s cap -->
-
-![Bench wiring for 7.30 to 7.33: supply, C02, simulator, 12 Ω on C04, 91 Ω on C05](fig/bench_wiring.png)
+**If it's wrong:** a G line fails: C04, the 12 Ω or its clips. A C line: C05 or the 91 Ω. B2: a thermistor. V1: relay K1101 or Q1101 and Q1102. A P line right after another test: the orange ring may still hold charge; wait until it is under 1 V and repeat. Copy the whole answer in every case.
 
 ### 7.31 Bring-up step 14: precharge
 *30 min · live: 12.8 V on C02, up to 12.8 V on the orange LOAD+ ring*
@@ -766,7 +765,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 1. Off. Measure R911, the big wired resistor: 10 Ω: ____
 2. Capacitor: **the striped side is −.** + to the orange ring, − to the black ring. Backward it can burst. Glasses on.
 3. 1 kΩ across the capacitor. It empties it in about 25 s. <!-- calc 5 x 4.7 mF x 1 k = 23.5 s -->
-4. Supply 12.8 V, limit 2 A. 12 Ω back on C04. On, wake, `bq id`, `bq ram` only if 7.26 isn't done.
+4. Supply 12.8 V, limit 2 A. On, wake, `bq id`.
 5. Type `pre`.
 6. Wait 30 s. Type `pre static`.
 
@@ -789,11 +788,11 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 
 **Have ready**
 - The contactor GV141BAX (its count is in section 8)
-- One spare 1 kΩ resistor
+- [R1K] ×1 Resistor 1 kΩ (DigiKey)
 
 **Tools:** scope of about 1 MHz or more, ×10 probe rated for at least 100 V (not ordered yet; borrow one), multimeter.
 
-1. First with the 12 Ω still on C04: `out gv14`. The 12 Ω gets 12.8 V for 5 s, then 0 V. You saw "off with either signal missing" in 7.28 and in the self-test's G1 and G2.
+1. First with the 12 Ω still on C04: `out gv14`. The 12 Ω gets 12.8 V for 5 s, then 0 V. That it stays off with either signal missing is what G1 and G2 in the self-test have shown.
 2. Off. Take the 12 Ω off. Clip C04 **red to the coil's red lead (+), black to its black lead (−)**. The coil has a polarity: read the marking on the contactor. Nothing on its two big studs yet.
 3. Probe tip on C04's **black** wire (X2). Probe ground clip on C02's black ring. Probe and scope both set to ×10.
 4. Scope: 20 V a division, 1 ms a division, trigger on a rising edge at 25 V, single shot.
@@ -818,7 +817,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 
 **Why:** AC_SENSE tells the board that the charger is plugged in. Two voltages catch a wrong resistor that one would miss.
 
-1. 91 Ω on C05 as in 7.30, `bq id`, `out rly`: 12.8 V across it for 5 s, then 0 V: ____
+1. 91 Ω on C05 as in 7.24, supply on C02 at 12.8 V, 2 A, wake, `bq id`, `out rly`: 12.8 V across it for 5 s, then 0 V: ____
 2. Supply **off**. Take C02 off the supply completely. **The next test voltage must never reach C02's red ring.**
 3. Supply **+** to C05's **white** wire, supply **−** to C02's black ring. Limit 50 mA.
 4. USB in. Set each voltage from the table with the meter, then type `ac`.
@@ -837,7 +836,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 *20 min · live: 12.8 V on C02 and the simulator*
 
 1. Supply back on C02 as before, 12.8 V, 2 A. On, wake, `bq id`.
-2. Type `inv 1000`. It clicks for more than a minute.
+2. Type `inv 1000`. It clicks for about a minute.
 3. Meter in ohms on J207, pin 1 to pin 2: closed. This is "inverter off".
 4. Touch TP501 to TP503 for a second. Measure again. Switch off for 10 s, wake, measure again.
 
@@ -909,7 +908,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 **Have ready**
 - [R2M2] ×1 Resistor 2.2 MΩ (DigiKey)
 
-1. All loads off. On, wake, USB **out for 10 s, then in**, `bq id`. Type `imd`: ____ mV. Expect about 400 mV.
+1. All loads off. On, wake, `bq id`. Run the laptop on its battery, charger unplugged, so that it adds no path to earth. Type `imd`: ____ mV. Expect about 400 mV.
 2. 2.2 MΩ from the chassis ring H201 to simulator ring T2. `imd`: ____ mV. Calculated: about 370 mV.
 3. The same to ring T3. `imd`: ____ mV. Calculated: about 490 mV.
 4. Take the resistor off.
@@ -991,7 +990,7 @@ bash ~/agents/main-battery/lanes/firmware/fw/esp/sign_fw.sh .pio/build/bms/firmw
 
 6. Copy the same four files to the laptop, but take **`firmware_signed.bin`** instead of `firmware.bin`. An unsigned image runs too, but then refuses every later update over Wi-Fi, and in the closed pack USB is out of reach. <!-- IDF: trusted digests come from the running app's own signature block; read in the IDF source, not tested -->
 7. Send it as in 7.17, with `0x20000 firmware_signed.bin` at the end.
-8. Off. Everything as in 7.30, plus the shunt on J202 and the capacitor with its 1 kΩ on the orange ring as in 7.31. LED plug out. Supply 12.8 V, limit 2 A.
+8. Off. Everything as in 7.24, plus the shunt on J202 and the capacitor with its 1 kΩ on the orange ring as in 7.31. LED plug out. Supply 12.8 V, limit 2 A.
 9. **First with F202 in.** Wake. Read the boot text: `selftest`, then `close allowed: 1`.
 10. **Now the test.** Off. Wait until the orange ring is under 1 V. **Pull F202.** On, wake, wait for the boot text, then a second short press on the button.
 11. Off. F202 back in. Now lift one of its clips off the fuse end with a strip of Kapton between them. Repeat line 10. Off, strip out.

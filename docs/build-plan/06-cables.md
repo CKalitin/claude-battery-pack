@@ -1,6 +1,6 @@
 # 6 Cables
 
-At the end of this section every cable, C01 to C17, is made or checked, except the joints that can only be made at the lid (6.26 to 6.28). Before you start, count the DigiKey and Newark parcels (section 4) and have the tools of section 3 out. The work takes about 10 h 30 min: 3 h 30 min before README step 0, 5 h 30 min at the bench and 1 h 30 min at the lid. Nothing here is connected to a cell, so you can stop safely after any step except between crimping and pull testing.
+At the end of this section every cable, C01 to C17, is made or checked, except the joints that can only be made at the lid (6.26 to 6.28). Before you start, count the DigiKey and Newark parcels (section 4) and have the tools of section 3 out. The work takes about 10 h 40 min: 3 h 30 min before README step 0, 5 h 40 min at the bench and 1 h 30 min at the lid. Nothing here is connected to a cell, so you can stop safely after any step except between crimping and pull testing.
 
 **README n** in each step says when it has to be ready. The trial crimps come first because a bad crimp on a real cable costs a wire and a terminal, and some spares are down to one.
 
@@ -11,7 +11,7 @@ At the end of this section every cable, C01 to C17, is made or checked, except t
 | C01 | Shunt signals | BMS J2 | shunt | 8 × 22 AWG | you have it | 14 |
 | C02 | Board supply and pack taps | BMS J3 | 5191 top stud, 2151 inverter stud, shunt node A | 3 × 18 AWG | cable vendor | GND 7, LOAD+ 13, plug 14, B+ 15 |
 | C03 | Earth reference for the insulation monitor | rear plate, -y nut | BMS hole H201 | 1 × 22 AWG | you | 0b and 9b |
-| C04 | Contactor coil | BMS J4 | contactor's own leads | 2 × 22 AWG | cable vendor, you splice | splice 5, plug 14 |
+| C04 | Contactor coil | BMS J4 | contactor's own leads | 2 × 22 AWG | cable vendor, you splice | plug 14; splice just before the power bay goes in |
 | C05 | Charger relay coil, charger sense | BMS J6 | relay 86, 85, 30 | 3 × 22 AWG | cable vendor, you crimp the sense wire | 9a, plug 14 |
 | C06 | Inverter on and off | BMS J7 | inverter CN301 | 2 × 22 AWG | cable vendor | 14 |
 | C07 | Wake button | BMS J8 | button in the lid | 2 × 22 AWG | cable vendor | after J1, then 17 |
@@ -78,12 +78,12 @@ Lengths are finished lengths between the two datums. **Cut 10 mm longer than the
 | Push-on DNF10-250FIB-D | 2 | 3 | 8 | 3 |
 | Powerpole contact 261G2-LPBK | 4 | 1 | 7 | 2 |
 | Powerpole housings, red and black | 2 and 2 | 0 | 3 and 3 | 1 and 1 |
-| Solder sleeve CWT-9002 | 2 | 0 | 10 | 8 |
+| Solder sleeve CWT-9002 | 2 | 1 | 10 | 7 |
 | Heat-shrink Q5-3X-3/8 | 180 mm | 40 mm | 1219 mm (4 ft) | 999 mm |
 | Heat-shrink Q5-3X-1/4 | 36 mm | 0 | 1219 mm (4 ft) | 1183 mm |
 | Heat-shrink Q2-F3X-1/4 | 30 mm | 0 | 1219 mm (4 ft) | 1189 mm |
 
-<!-- src: bought: docs/build-plan/parts.csv; used: sum of the Cut column above; trials: steps 6.2 to 6.5 -->
+<!-- src: bought: docs/build-plan/parts.csv; used: sum of the Cut column above; trials: steps 6.2 to 6.5, sleeve 6.25 -->
 
 What is left covers remaking the longest wire of each colour once.
 
@@ -99,7 +99,7 @@ What is left covers remaking the longest wire of each colour once.
 |---|---|---|
 | 20 N for 10 s | 2.1 kg | full 2 L bottle plus a little water in a bag |
 | 36 N and 40 N for 10 s | 4.1 kg | full 4 L jug; weigh it with the jug |
-| 356 N | 36.5 kg on the scale | bow scale with peak hold |
+| 356 N | 36.5 kg on the scale | bow scale with peak hold. For the Powerpole contacts this figure is **borrowed** from the push-on ⚠️ |
 
 <!-- src: sheets C03, C10, C15, C17; home-build-buy-list.md Tools; 356 / 9.81 = 36.3 kg, so 36.5 on the scale -->
 
@@ -263,9 +263,9 @@ What is left covers remaking the longest wire of each colour once.
 6. Push the contact into a loose housing. It has to snap over the spring. Take it out again by pressing the spring down with a thin blade.
 7. Pull both pieces to **36.5 kg**.
 
-**Check:** both hold 356 N. The contact snaps in and stays when you tug. <!-- src: sheet C10, Table 19-1, 10 AWG; sheet C13 asks for a pull test on a sample and gives no force, so the same figure is used -->
+**Check:** both hold 356 N. The contact snaps in and stays when you tug. ⚠️ For the Powerpole contact the 356 N is **borrowed** from the 10 AWG push-on. The drawing asks for a pull test and gives no force, and we have no figure from Anderson. <!-- src: sheet C10, Table 19-1, 10 AWG; sheet C13 asks for a pull test on a sample and gives no force, so the same figure is used -->
 **If it's wrong:** the contact won't snap: the crimp is too wide or bent. Straighten it, or remake with a spare contact. Two are left after this one.
-**Stop if:** the Powerpole crimp slips below 36.5 kg. C13 and C14 carry about 41 A between the two wires of each pole, so don't build them with that tool. <!-- src: sheet C13, total 41 A -->
+**Stop if:** the Powerpole crimp slips below 36.5 kg (the borrowed figure). C13 and C14 carry about 41 A between the two wires of each pole, so don't build them with that tool. <!-- src: sheet C13, total 41 A -->
 
 # Before README step 0
 
@@ -539,7 +539,7 @@ The vendor builds to drawings, so check each cable when it arrives, before any o
 **Stop if:** red is longer than 167 mm or orange longer than 155 mm. These two have no fuse until the board, so extra length is not allowed. <!-- src: sheet C02 note -->
 
 ### 6.16 C04: contactor coil
-*README 5 · 5 min · live: nothing*
+*README 0a · 5 min · live: nothing*
 
 **Have ready**
 - cable C04 (cable vendor)
@@ -563,7 +563,7 @@ The vendor builds to drawings, so check each cable when it arrives, before any o
 ### 6.17 C05: charger relay and mains sense
 *README 0a · 10 min · live: nothing*
 
-**Why:** white joins the pack side of the relay with no fuse, and it has to arrive bare and untinned, because solder in a crimp loosens. <!-- src: sheet C05 -->
+**Why:** white has no small fuse of its own: with the relay closed, only the 30 A charger fuse stands between it and the pack. That is why its length is limited. It also has to arrive bare and untinned, because solder in a crimp loosens. <!-- src: sheet C05 -->
 
 **Have ready**
 - cable C05 (cable vendor)
@@ -581,12 +581,12 @@ The vendor builds to drawings, so check each cable when it arrives, before any o
 
 1. Check colours, pins, lengths and the yellow label RELAY J6, with tails marked 86, 85 and 30.
 2. Look at the white wire: 19 to 20 mm bare, **not** tinned, not folded, with a slug of insulation left on the tip. Leave the slug on until 6.24. <!-- src: sheet C05 -->
-3. Push the red and blue push-ons on relay tabs 86 and 85, then pull them off by hand.
+3. Push red on relay tab 86 and blue on tab 85. Take the reading under Check, then pull them off by hand.
 4. Count the ties: one, within 25 mm of the plug.
 
-**Check:** the three wires on pins 1, 3 and 5 in the colours above. Both push-ons grip.
+**Check:** the three wires on pins 1, 3 and 5 in the colours above. Both push-ons grip. With both on the relay: pin 1 to pin 3 about 90 Ω, and white open to both. <!-- src: lanes/pcb/cables/pin-check-AH.md section 1, reading 2 -->
 **If it's wrong:** the white end is tinned: don't crimp it. Cutting it back makes the wire too short, so ask the vendor for a new cable.
-**Stop if:** white is longer than 165 mm. It has no fuse. <!-- src: sheet C05 -->
+**Stop if:** white is longer than 165 mm. <!-- src: sheet C05 -->
 
 ### 6.18 C06: inverter on and off
 *README 14 · 5 min · live: nothing*
@@ -787,7 +787,7 @@ The plug stays off the inverter until the last mains test at the lid is done. Th
 ### 6.23b Mark every plug, and know which ones fit the wrong place
 *README 0a, before any board power · 20 min · live: nothing*
 
-**Why:** several plugs fit each other's headers, and on the board only the mark tells them apart. Three wrong pairs can destroy electronics.
+**Why:** several plugs fit each other's headers, and on the board only the mark tells them apart. Some wrong pairs destroy the board or the inverter.
 
 **Have ready**
 - cables C01, C02, C04 to C08 (from 6.15 to 6.23)
@@ -796,8 +796,14 @@ The plug stays off the inverter until the last mains test at the lid is done. Th
 
 1. Write the header number big on both faces of each plug: **J2** on C01, **J3** on C02, **J4** on C04, **J5** on C08, **J6** on C05, **J7** on C06, **J8** on C07. <!-- src: bringup.md step 00 -->
 2. Colour the edge of each plug and its header with the same pen.
-3. When you plug: the 2-way plugs one at a time, reading plug and header aloud. Never with the pack connected, except J8 with the contactor open. <!-- src: connector-pinout-check.md section 4; bringup.md -->
+   The board and section 7 print these as J202 to J208: J2 is J202, and so on.
+3. Plug in this order in the pack, so that a wrong header is already full: **J7** (on the bench, inverter end first), **J2**, **J3**, **J5** (LED board end first), **J6**, **J4**. **J8** goes last, with the lid. In the board tests, J4 also goes in before J8 comes near the board. Read plug and header aloud each time. <!-- src: lanes/pcb/cables/pin-check-AH.md section 1 -->
+   Then read every label again. Counting full headers isn't enough: J4 and J7 swapped also fill both. Red and black belong to J4, white and brown to J7.
+   In section 11 you measure the J3 and J6 plugs before they go in.
+   Never plug with the pack connected, except J8 with the contactor open. <!-- src: connector-pinout-check.md section 4; bringup.md -->
 4. A plug that goes in but doesn't click is in the wrong header. Take it out.
+
+In the pack, some of these can't happen because the cable is too short: J3 in J2 or J6, J6 in J3, and J5 in J2 or J6 once its LED end is plugged. On the bench, with loose cables, all of them can. <!-- src: lanes/pcb/cables/pin-check-AH.md section 3, reach -->
 
 A smaller Mini-Fit plug can also enter a bigger header at the pin 1 end, without locking. That is read from Molex's drawings and tried with the real parts, without power, in section 7. ⚠️
 
@@ -832,16 +838,20 @@ A smaller Mini-Fit plug can also enter a bigger header at the pin 1 end, without
 |---|---|---|---|
 | Red Powerpole (C13) | black inverter contact, and black (C14) on red | the inverter is reversed: its internal fuses open, and its manual says reverse polarity damages it | **inverter damage** |
 | LOWER and UPPER of the same colour | each other's contact | same circuit, but the wire lengths no longer suit | low |
-| C10's yellow push-on | relay 87, and C11's on 30 | the relay still switches, but the sense wire then sits on the pack side with no board fuse. The board always sees "charger has mains" | **wrong reading** |
+| C10's yellow push-on | relay 87, and C11's on 30 | nothing: it is the same contact the other way round, and the sense wire moves with C10 | none |
 | C05 red push-on | relay 85, and blue on 86 | nothing: this relay has no diode in the coil | none |
-| C05 red or blue push-on | relay 30 or 87 | all four tabs are one size. Coil wires then meet the charger or pack side with no fuse | **avoid**, read the numbers |
+| C05 blue push-on | relay 30 or 87 | charger or pack + lands on the relay driver, which dies when the relay is switched on. The 90 Ω reading in 6.17 and section 11 catches it | **board damage** |
 | C06 at the inverter, 2-way | fan header CN100, 3-way | should not fit. If it did, the board's contact would short the inverter's 12 V fan supply ⚠️ not tried | low |
 | Fan plug C09, 3-way | remote header CN301, 2-way | should not fit ⚠️ not tried | low |
-| C02's three M8 rings | each other's stud | GND and B+ swapped turns the board's supply round and its 5 A fuse opens | **board at risk** |
+| C02's red and orange rings | each other's stud. **Both reach** | with the contactor open, pack + flows through the board to the inverter side: up to 1.3 A, 16 W in a 5 W resistor. No fuse opens. The inverter side is live though the pack looks off. The J3 plug reading in section 11 catches it | **fire risk** |
+| C02's black ring | the 5191 stud | pack + on the board's ground: the supply is reversed and current runs through C01's thin black wire | **wire burns** |
+| C10 and C12 at the charger | each other's screw | the charger sits backwards on the pack through the relay. If the relay closes, fuses open and the charger is dead. Red goes in V+, black in V- | **charger damage** |
+| C15 or C16, live and earth | each other's screw, lug or pin | 120 V on the pack's metal case. The meter tests in section 12 come before the wall cord | **electric shock** |
+| C15 or C16, live and neutral | each other's place | it works, but the live side is on the wrong blade | wrong, fix it |
 | C11's and C13's M8 rings | each other's stud on the double fuse block | the inverter hangs on the 30 A fuse, which opens under load. The charger wire sits behind 50 A | wrong protection |
 | Battery socket SB175 | any other grey SB175 | another battery or charger connects straight to the pack | **never** |
 
-<!-- src: MEAN WELL NTS-400P-SPEC 2026-03-26 (battery polarity: internal fuse open; CN301 S2B-XH-A, CN100 B3B-XH-A) and NTS/NTU manual ver 12; TE F4 Rev 0217 p. 3 (NO version, coil without diode) and p. 4 (B1052-C642 = NO); C02: phase3-schematic-review.md row 6; fuses README step 6; SB175 README step 15-P -->
+<!-- src: MEAN WELL NTS-400P-SPEC 2026-03-26 (battery polarity: internal fuse open; CN301 S2B-XH-A, CN100 B3B-XH-A) and NTS/NTU manual ver 12; TE F4 Rev 0217 p. 3 (NO version, coil without diode) and p. 4 (B1052-C642 = NO); C02, C05, C10, C12, C15, C16 rows: lanes/pcb/cables/pin-check-AH.md section 4; fuses README step 6; SB175 README step 15-P -->
 
 **Check:** every plug has its number on both faces, and each number matches the cable's label.
 **If it's wrong:** a label that doesn't match: go back to the cable's own step and identify it by colours and pins.
@@ -885,32 +895,40 @@ At the first charge this push-on is checked for heat, because Panduit gives no c
 ![C10's push-on: folded thin wire beside the thick one, sleeve waiting behind](fig/06_c10_fold.png)
 
 ### 6.25 C04: splice onto the contactor's own leads
-*README 5 · 25 min · live: nothing*
+*README 5, but after the board tests and just before the power bay goes into the pack · 35 min · live: nothing*
 
-**Why:** the contactor comes with bare leads and no plug, and a plug can't be crimped on at home. <!-- src: lanes/pcb/cables/README.md rev M -->
+**Why:** the contactor comes with bare leads and no plug. The splice waits until the board has driven the real coil, because until then C04 is used loose in the board tests, with a 12 Ω load and then with test clips on the coil. <!-- src: team lead 24 Dec; bringup.md steps 13 to 15 -->
+
+**When, in order**
+- Section 9: the power bay is built, shaken and left for its 24 h **without** this splice. The contactor's leads stay **uncut**, coiled and taped to the contactor.
+- Section 7: the board tests, with C04 loose.
+- **Now:** this step, on the bench. Next the bay goes into the pack.
 
 **Have ready**
 - [C1] ×2 solder sleeve CWT-9002 (DigiKey)
-- cable C04 (from 6.16)
-- the contactor, on the power bay (from section 9)
+- one more sleeve from the spares, for the trial
+- cable C04 (from 6.16, back from the board tests, unplugged)
+- the finished power bay with the contactor (from section 9)
 
-**Tools:** heat gun, stripper, rule, calipers, meter
+**Tools:** hot air gun that reaches about 343 °C (not ordered yet), stripper, side cutters, rule, calipers, meter, full 2 L bottle, tape
 
-Do it after the board tests that load C04 with a resistor instead of the contactor (section 7), and before the power bay's shake test (section 9). <!-- src: bringup.md steps 13 to 15; README step 5 -->
-
-1. Find the contactor's two thin leads: **red is X1 +, black is X2 -**. <!-- src: docs/maker-rules.md GV14 row, Sensata datasheet p. 3 -->
-2. Cut each to **175 mm**, from where it leaves the contactor's cap to the tip. Cut long rather than short. <!-- src: lanes/pcb/cables/README.md rev M -->
-3. Strip **9.5 mm** and twist. Compare the strand bundle with C04's. ⚠️ Sensata doesn't give the size of these leads. The sleeve needs them to be 22 AWG or thicker. <!-- src: lanes/pcb/cables/README.md rev M: 1250 to 3500 CMA -->
-4. Slide a sleeve over the contactor's red lead, well back.
-5. Lay red on red, bare ends overlapping by at least **6 mm**, and twist them together. <!-- src: TE RPIP-824-00 rev G via lanes/pcb/cables/README.md -->
-6. Centre the solder ring over the overlap.
-7. Heat gun at about **343 °C**: warm the middle until the solder ring has melted and flowed, then the two coloured end rings. Keep the hot air off the contactor. <!-- src: TE RPIP-824-00 rev G -->
-8. Hold still until it is cold. Do black on black the same way.
+1. Take the test clips off. Uncoil the contactor's two thin leads: **red is X1 +, black is X2 -**. <!-- src: docs/maker-rules.md GV14 row, Sensata datasheet p. 3 -->
+2. Cut each to **175 mm**, from where it leaves the contactor's cap to the tip. Cut long rather than short. Keep both cut-off pieces, about 200 mm each. <!-- src: lanes/pcb/cables/README.md rev M; leads 38 cm: Sensata p. 3, 380 - 175 = 205 -->
+3. Compare the bare strands of a cut-off piece with C04's. ⚠️ Sensata doesn't give the size of these leads. The sleeve needs them to be 22 AWG or thicker. <!-- src: lanes/pcb/cables/README.md rev M: 1250 to 3500 CMA -->
+4. **Trial:** join the two cut-off pieces to each other with the spare sleeve, the way steps 5 to 9 describe. When it is cold, hang 2.1 kg on it for 10 s.
+5. Strip **9.5 mm** of the contactor's red lead and twist it. C04's end is already bare and tinned. Slide a sleeve over the red lead, well back.
+6. Lay red on red, bare ends overlapping by at least **6 mm**. <!-- src: TE RPIP-824-00 rev G via lanes/pcb/cables/README.md -->
+7. Centre the sleeve's solder ring over the overlap.
+8. Hot air at about **343 °C**: warm the middle until the solder ring has melted and flowed, then the two coloured end rings. Point the air away from the contactor and the bay, with a piece of cardboard behind the joint. <!-- src: TE RPIP-824-00 rev G -->
+9. Hold still until it is cold. Do black on black the same way.
+10. **Pull test:** hold the contactor's lead between two fingers next to the sleeve, so that its cap takes no load. Pull C04's wire firmly by hand for 10 s. Do both wires.
+11. **Shake:** hold the lead 50 mm from the splices and shake it gently for 10 s. Don't shake the bay again.
+12. Tape the lead and its plug on top of the contactor.
 
 **Right way round:** red to red, black to black.
 
-**Check:** through the clear sleeve the solder ring is gone, with a fillet of at least 4.5 mm along the wires. Both end rings have sealed. A firm hand pull doesn't move it. From pin 1 (red) to pin 2 (black) at the plug the coil shows neither a short nor an open circuit. <!-- src: TE RPIP-824-00 rev G; ⚠️ coil resistance not sourced -->
-**If it's wrong:** solder ring still visible: heat again. Red on black: cut the splice out and redo it. Eight sleeves are left, but each redo shortens the leads by about 20 mm, and about 50 mm is spare in all. <!-- src: lanes/pcb/cables/README.md rev M, total slack about 50 -->
+**Check:** the trial holds 2.1 kg (20 N, our figure for thin crimps, borrowed ⚠️). Through the clear sleeve the solder ring is gone, with a fillet of at least 4.5 mm along the wires, and both end rings have sealed. After pull and shake nothing has moved. At the plug, pin 1 (red) to pin 2 (black) reads the same as before the shake, neither a short nor open. <!-- src: TE RPIP-824-00 rev G; 20 N: sheet pull tests; ⚠️ coil resistance not sourced -->
+**If it's wrong:** solder ring still visible: heat again. A joint moves, or red is on black: cut it out and redo it. Seven sleeves are left after the trial, but each redo shortens the leads by about 20 mm, and only about 50 mm is spare. <!-- src: lanes/pcb/cables/README.md rev M, total slack about 50 -->
 **Stop if:** the contactor's lead is clearly thinner than C04's. It then needs the smaller sleeve CWT-9001, which is in no order.
 
 # Done later: at the lid

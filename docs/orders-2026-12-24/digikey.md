@@ -82,10 +82,10 @@
 | 1 k | YAGEO MFR-25FRF52-1K | 13-MFR-25FRF52-1KCT-ND | 10 | 0.0630 | 0.63 | 1 | in stock, 24 Dec | Bench: 4 for the simulator, 1 for the precharge load | 1 %, 0.25 W; simulator about 0.01 W each, precharge load at most 0.21 W at 14.6 V; 5 spares |
 | 12 ohm | Ohmite HS50 12R J | HS5012RJ-ND | 1 | 10.9300 | 10.93 | 1 | in stock, 24 Dec | Bench load | 17.8 W at 14.6 V; rated 50 W on a heatsink, 14 W in free air: bolt it to metal |
 | 91 ohm | TE Connectivity Passive Product RR03J91RTB | A138503CT-ND | 2 | 0.5700 | 1.14 | 1 | in stock, 24 Dec | Bench load | 2.34 W at 14.6 V; rated 3 W; 1 spare |
-| 4.7 mF | Rubycon 25PK4700MEFC16X25 | 1189-1732-ND | 1 | 3.1900 | 3.19 | 1 | in stock, 24 Dec | Bench, bringup.md step 14: precharge load capacitor | 4,700 µF, 25 V, 85 °C, radial through-hole; seen up to 14.6 V. Polarised |
+| 4.7 mF | Rubycon 25PK4700MEFC16X25 | 1189-1732-ND | 1 | 3.1900 | 3.19 | 1 | in stock, 24 Dec | Bench, bringup.md steps 9a, 13, 14 and 21b: precharge load capacitor | 4,700 µF, 25 V, 85 °C, radial through-hole; seen up to 14.6 V. Polarised |
 | 4.7 ohm | Ohmite TUW10J4R7E | TUW10J4R7E-ND | 1 | 2.6800 | 2.68 | 1 | in stock, 24 Dec | Bench, step 18: LED output load of about 1 A | 1.06 A and 5.3 W at 5 V, 5.5 W at 5.1 V; rated 10 W. Runs hot: keep it off the bench surface |
 | 2.2 M | YAGEO MFR-25FRF52-2M2 | 13-MFR-25FRF52-2M2CT-ND | 2 | 0.1700 | 0.34 | 1 | in stock, 24 Dec | Bench, step 20: insulation fault test | 1 %, 0.25 W, axial; cut tape, no reel fee |
-| 470 µF | Rubycon 25PK470MEFC8X11.5 | 1189-1733-ND | 1 | 0.6900 | 0.69 | 1 | in stock, 24 Dec | Bench, bringup.md step 17a: small output capacitor (0.5 mF case) | 25 V, ±20 %, radial, polarised |
+| 470 µF | Rubycon 25PK470MEFC8X11.5 | 1189-1733-ND | 1 | 0.6900 | 0.69 | 1 | in stock, 24 Dec | Bench, bringup.md step 21b: small output capacitor (0.5 mF case) | 25 V, ±20 %, radial, polarised |
 | 100 k | YAGEO MFR-25FRF52-100K | 13-MFR-25FRF52-100KCT-ND | 2 | 0.1500 | 0.30 | 1 | in stock, 24 Dec | LED board bring-up step 10, insulation check | 1 %, 0.25 W, axial; 1 spare |
 | 10 k | YAGEO MFR-25FRF52-10K | 13-MFR-25FRF52-10KCT-ND | 2 | 0.1500 | 0.30 | 1 | in stock, 24 Dec | the same | 1 spare |
 | 100 ohm | Stackpole RNF14FTD100R | RNF14FTD100RCT-ND | 2 | 0.1500 | 0.30 | 1 | in stock, 24 Dec | the same | 1 %, 0.25 W, axial; 1 spare |

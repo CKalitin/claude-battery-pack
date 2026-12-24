@@ -85,11 +85,14 @@ Tape is protection against a slip, not against leaning a tool on two bars. No in
 
 Someone who knows where the breaker is, can call 911 and has read the emergency page:
 
-- lowering the cell module into the case (they also lift),
+- the first busbars and the flex on the cells (10.8 to 10.10): in the room,
+- lifting and lowering the cell module into the case (they also lift),
+- soldering and crimping beside the main fuse block (6.26 to 6.28): in the room,
 - the first closing of the contactor,
 - the first time the wall cord goes in,
-- the first charge, at least for its first hour, and
-- the load test.
+- the first charge, at least for its first hour,
+- the load test, and
+- turning the lid over, on or off (they hold it).
 
 ⚠️ This is my judgement, not a rule from a maker.
 
