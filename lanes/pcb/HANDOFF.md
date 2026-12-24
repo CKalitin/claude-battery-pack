@@ -13,7 +13,7 @@
 ## Next steps
 0. LED and flex shipping, est. 28 Dec: post on PCB-22.
 1. Bringup step 24 (Wi-Fi check): update when main-battery puts the antenna on the lid in the CAD.
-2. Flex against thinner cells: settled. Chris, 24 Dec: "It doesn't matter". main-battery moved the taps halfway in `cad/tower17.py` (440a7bb1, positions checked). ⚠️ The busbar DXFs in that commit still have the old taps: check them after its full run, before MB-31 is paid.
+2. Flex against thinner cells: done. Taps are halfway in the CAD and in the five busbar DXFs (c0e66986, read off the files 24 Dec: 0.52 mm and 0.35 mm from the flex holes, as planned). C00 and C02 go at the two ends of the stack.
 
 ## Where things are
 - Sources copied from ~/pcb-work: `~/private-info/battery/pcb/from-repo-20261219/` (quotes, vendor xlsx, reads.md, prices.md, DFM reports). The originals stay in ~/pcb-work.
