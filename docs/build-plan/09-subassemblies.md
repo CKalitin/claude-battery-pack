@@ -397,7 +397,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 - [J5] ×1 Hex bolt M10 x 25, 16 mm head (McMaster)
 - 5-minute epoxy (local store)
 
-**Right way round for all three bars:** compare hole by hole with the plate below. A wrong way round usually leaves a hole covered, **but not on the in-bar:** flipped over, both its holes still line up, and it then bypasses the main fuse. Its long straight edge must be flush with the plate's front edge; flipped, it sticks out about 8 mm.
+**Right way round for all three bars:** compare hole by hole with the plate below. A wrong way round usually leaves a hole covered, **but not on the in-bar:** flipped over, both its holes still line up, and it then bypasses the main fuse. Its long straight edge faces the front of the pack, and the small ear at its strip-side end points toward the contactor's place but clears it. Flipped, the ear lies under the contactor, which then can't sit down flat. <!-- src: bay17 24 Dec; bp/flip2.py: flipped bar overlaps the contactor's barrier by 25 mm2 -->
 
 **Tools:** toothpick, card for mixing, masking tape, isopropyl, two blocks about 40 mm high, caliper
 
@@ -409,7 +409,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 |---|---|---|
 | − rail | rear | M8 × 25 at 69.5 / 20 mm, called node B |
 | + rail | middle to front, tab toward the converter side | M10 × 25 at 161 / 32 mm |
-| In-bar | front, across the plate | M6 × 20 at 293 / 69 mm, the Z-strap's foot |
+| In-bar | front, across the plate | M6 × 20 at 296.5 / 69 mm, the Z-strap's foot |
 <!-- src: g10_bay DXF and bay17, 2026-12-24 -->
 
 4. Push each bolt up through its pocket and the copper. The head sits in the pocket and presses on the copper, not on the plate.

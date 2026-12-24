@@ -14,7 +14,7 @@ mem() { until [ "$(awk '/MemAvailable/{print int($2/1048576)}' /proc/meminfo)" -
 { echo "=== flats"; for f in flats17 foldcheck17 bendcheck17 bom_v17 fasteners17 features17 makers17; do st $P $f.py; done; } > $LOG.a 2>&1 &
 { echo "=== run"; st $P run_tower17.py --fast; } > $LOG.r 2>&1 &
 sleep 20; mem
-{ echo "=== clearance"; V17_WIRES=poly st $P clearance_v17.py; } > $LOG.b 2>&1 &
+{ echo "=== clearance"; V17_WIRES=poly st $P clearance_v17.py; st $P worst_gaps17.py; } > $LOG.b 2>&1 &
 sleep 45; mem
 { echo "=== assembly"; V17_WIRES=poly st $P assembly_v17.py; } > $LOG.c 2>&1 &
 wait; cat $LOG.r $LOG.a $LOG.b $LOG.c >> $LOG; echo ALLDONE >> $LOG; rm -f $LOG.r $LOG.a $LOG.b $LOG.c

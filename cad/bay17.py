@@ -38,10 +38,11 @@ T1, T2 = (CT[0] + A45, CT[1] + A45), (CT[0] - A45, CT[1] - A45)      # A1 (+, li
 X5191, Y5191 = 123.0, -2.0                        # 5191 M10 hole on the pack+ flange, block along +y
 ST_MAIN = (X5191, Y5191 + 34.4)
 ZF = Z_P1 + 11.0 + 16.3                           # MRBF top face (strap / lugs sit here)
-FOOT = (143.0, -10.0)                             # strap foot M6 on the in-bar
+FOOT = (146.5, -10.0)                             # strap foot M6 on the in-bar
 BAY_SO = t.BAY_SO_XY
 
-IB_X0, IB_X1 = 135.5, 154.2                                   # in-bar beside the pack+ flange (x)
+PL_STOP = 135.0                                    # rear edge of the bay plate's front strip: 1.1 in front of the pack+ bar's M10 head, stops the bar from sliding into the in-bar (24 Dec)
+IB_X0, IB_X1 = 140.0, 155.5                                   # in-bar beside the pack+ flange (x)
 PP_X0, PP_X1, PP_YE = 108.0, 132.0, -21.0                   # bend at the strip edge: stud and tap holes 11 / 10.6 mm from it (pass 11 M2)                    # pack+ step (MB-17): x span, bend edge y
 PP_FX0, PP_FX1 = 108.0, 132.0
 PP_REL = 3.2                                                  # bend relief slot width (= t)
@@ -91,21 +92,21 @@ def bay_copper():
     pr -= dhole(*SBP, Z_P0 - 1, Z_P1 + 1)
     p["bus_mod_pos"] = pr
     k = u(5.0)
-    # 24 Dec (one-way review): the edge beside the pack+ flange stands IB_X0 - PP_X1 = 3.5 off it (was 1.3): the pack+ bar slides about 2.8 in its cell slots,
-    # and touching would bypass the 250 A fuse. Same 18.7 width, moved toward the front. The ear (y -50) hits the contactor's barrier if the bar goes in flipped.
-    ib = Pos(0, 0, Z_P0) * extrude(Polygon((IB_X0, 6.0), (IB_X0, -25.0), (126.0, -30.0), (126.0, k - 126.0), (k + 46.0, -46.0), (138.0, -46.0), (138.0, -50.0), (IB_X1, -50.0), (IB_X1, 6.0), align=None), CU)
+    # 24 Dec (worst-gap audit): everything after the 250 A fuse stands far enough from everything before it that they can't touch with all play used up, no tape
+    # counted: at least 2.0 mm, checked by worst_gaps17.py. 1.3 mm nominal at first, then 3.5: both could close. The ear (y -50) hits the contactor's barrier if flipped.
+    ib = Pos(0, 0, Z_P0) * extrude(Polygon((IB_X0, 6.0), (IB_X0, -26.0), (126.0, -30.0), (126.0, k - 126.0), (k + 46.0, -46.0), (138.0, -46.0), (138.0, -50.0), (IB_X1, -50.0), (IB_X1, 6.0), align=None), CU)
     for (x, y), r in ((T1, 4.3), (FOOT, 3.3)):
         ib -= cyl_z(x, y, Z_P0 - 1, Z_P1 + 1, r)
     p["bus_mod_in"] = ib
     z1 = ZF + CU
-    st = box(114.0, 151.5, 24.0, 41.0, ZF, z1) + box(136.5, 151.5, 2.7, 41.0, ZF, z1)   # 15 wide: 18.5 hit the GV14 on the service lift-out (audit copper M5 open: bench temperature test at 175 A)
-    st += box(136.5, 151.5, 2.7, 2.7 + CU, Z_P1, z1) + box(136.5, 151.5, -16.8, 2.7 + CU, Z_P1, Z_P1 + CU)
+    st = box(114.0, 155.0, 24.0, 41.0, ZF, z1) + box(140.0, 155.0, 2.7, 41.0, ZF, z1)   # 15 wide: 18.5 hit the GV14 on the service lift-out (audit copper M5 open: bench temperature test at 175 A)
+    st += box(140.0, 155.0, 2.7, 2.7 + CU, Z_P1, z1) + box(140.0, 155.0, -16.8, 2.7 + CU, Z_P1, Z_P1 + CU)
     st -= cyl_z(*ST_MAIN, ZF - 1, z1 + 1, 4.3) + cyl_z(*FOOT, Z_P1 - 1, Z_P1 + CU + 1, 3.2)
     p["strap_main"] = st
     return p
 
 def bay_plate():
-    pl = box(-150.0, 152.0, -t.FY, -20.0, Z_PL, Z_P0) + box(136.0, 152.0, -20.0, 7.0, Z_PL, Z_P0)
+    pl = box(-150.0, 152.0, -t.FY, -20.0, Z_PL, Z_P0) + box(PL_STOP, 155.5, -20.0, 7.0, Z_PL, Z_P0)
     pl -= box(147.8, 153.0, -80.0, -66.5, Z_PL - 1, Z_P0 + 1)                      # LED board header (x 149.1, y -77.9..-68.2): the plate is lowered past it
     pl -= box(-151.0, -111.0, -80.0, -46.0, Z_PL - 1, Z_P0 + 1)                      # pack- riser / flange / node A head; out to the edge since 24 Dec (final-mech M1): the 6 mm strip left there held nothing and had 0.02 mm to the body-A wall ring's sleeve
     pl -= box(PP_X0 - 2.0, PP_X1 + 2.0, PP_YE - 1.5, -19.0, Z_PL - 1, Z_P0 + 1)        # notch for the rotated pack+ step (MB-17)

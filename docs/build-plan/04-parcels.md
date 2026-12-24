@@ -195,7 +195,7 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 | Code | Part | Buy / need | How to recognise it | Check | Goes to | If wrong |
 |---|---|---|---|---|---|---|
 | [P7] ×1 | Fuse block Blue Sea 5191 | 1 / 1 | one stud, 61.9 mm long, a hole for an M10 bolt <!-- src: lid/contactor docs; Blue Sea 5191 --> | supplied nut is in the bag and runs down by hand | 8, then 11 | keep the supplied nut: the stud's thread isn't confirmed as M8 ⚠️ |
-| [P8] ×1 | Double fuse block Blue Sea 2151 | 1 / 1 | two studs, 88.5 × 20 mm | two supplied nuts | 8, then 9 | |
+| [P8] ×1 | Double fuse block Blue Sea 2151 | 1 / 1 | two studs, 88.5 × 20 mm; **turn it over: under the two studs there must be only plastic, no bare metal** <!-- src: worst_gaps17.py SEEN: the model has the stud ends 1 mm above the + rail --> | two supplied nuts | 8, then 9 | bare metal under a stud: stop and ask, it would touch the + rail and go round that fuse |
 | [P9a] ×1 | Fuse **250 A**, Blue Sea 5189 | 1 / 1 | small cube with a hole through it | 250 printed | 8, then 12 | |
 | [P9b] ×1 | Fuse **50 A**, 5177 | 1 / 1 | same body | 50 printed | 8, then 11 | |
 | [P9c] ×1 | Fuse **30 A**, 5175 | 1 / 1 | same body | 30 printed | 8, then 11 | |

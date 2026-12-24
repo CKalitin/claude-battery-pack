@@ -240,8 +240,9 @@ Rear, front, near side and far side are as in section 5: rear end at your left, 
 
 14. Every change means: screws out, deck 1 lifted straight off, shims changed, deck back on. The bars can only move when the deck is off.
 15. When both bars lie flat, slide a strip of paper between a cell stud and the underside of deck 1, from the long side. It must go through over every stud you can reach. Expected gap: about 1.3 mm over a 20 mm stud. <!-- src: tower17.py deck 1 comment, 1.26 mm nominal over a 20.0 mm stud; STL 215.28 - 214.02 -->
-16. Write down the result: ______ shims of 0.5 mm, ______ of 0.2 mm, standoff ______ mm.
-17. Lift deck 1 off and put it away. Lift both pack bars off, one after the other, the other studs covered. The standoffs and shims stay on the end plates.
+16. **Mark where the bars lie.** Stick a strip of Kapton on the film beside each pack bar and draw a line on it along the bar's front end. The + bar must come back to its line within 1 mm: a stop on the bay plate stands 1.1 mm in front of its bolt head, and further forward the bay doesn't sit down. <!-- src: bay17 PL_STOP; worst_gaps17.py -->
+17. Write down the result: ______ shims of 0.5 mm, ______ of 0.2 mm, standoff ______ mm.
+18. Lift deck 1 off and put it away. Lift both pack bars off, one after the other, the other studs covered. The standoffs and shims stay on the end plates.
 
 **Check:** both bars flat on the cells with no hand on them, deck 1 down on all four standoffs. A 0.2 mm shim doesn't go in between the − bar and the shunt, and the + bar is level with the bay's copper within 0.2 mm. ⚠️ (0.2 mm is the finest shim, not a maker's limit)
 **If it's wrong:** A bolt doesn't meet its hole: push the bar on its slots, along the pack. It has about 2.8 mm each way. <!-- STL: pack-bar slots 11.6 long for a 6 mm stud; (11.6 - 6.0) / 2 = 2.8 --> Still off sideways: note how much and in which direction, then stop and ask. Don't open up the shunt: it is never modified.
@@ -312,9 +313,9 @@ Any box outside its limit: stop, and put it right before any bar touches a stud.
 2. Wrap the raised end and the bolt of **both** bars in cardboard or film and tape. Only the flat part with the two cell holes stays bare. The bars can then no longer touch each other or a plate.
 3. Cover everything except the near studs of cells 1 and 2. Test: stud 1 against stud 2, **under 0.010 V**.
 4. **Right way round:** the bar with the 8 mm bolt goes to the rear. Lay pack bar −, raised end towards you and to the rear. Flat washer, split washer, nut, by hand.
-5. Move the bar to where it stood in the dry fit, square to the pack. **4.0 N·m**, stripe. <!-- src: README 1 -->
+5. Move the bar to its line from the dry fit, square to the pack. **4.0 N·m**, stripe. <!-- src: README 1 -->
 6. Cover it. Open only the near studs of cells 7 and 8. Test: stud 7 against stud 8, **under 0.010 V**.
-7. **Right way round:** the bar with the 10 mm bolt goes to the front. Lay pack bar +, raised end towards the middle. Washers, nuts, **4.0 N·m**, stripe.
+7. **Right way round:** the bar with the 10 mm bolt goes to the front. Lay pack bar +, raised end towards the middle, its front end on the line from the dry fit, within 1 mm. Washers, nuts, **4.0 N·m**, stripe.
 8. Cover it. Leave the wraps on the raised ends: they stay on until deck 1 goes on in section 11.
 
 **Check:** black probe on pack bar −, red on pack bar +: **no steady voltage**, the reading drifts towards 0 V. The same from each pack bar to the rear end plate.

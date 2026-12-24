@@ -312,8 +312,8 @@ Only this one thin black ring is on the bolt.
 2. Fold the Mylar back at the front and take the cap off the + raised end and its M10 bolt. They are 52 mm from the front plate, in the middle of the pack.
 3. Right way round: the block's small M8 stud points up and lies on the converter side of the M10 bolt.
 4. Lower the block over the bolt. The raised end of the + bar lies under the block's fuse strap, flat, with no gap. Turn the nut on by hand.
-5. Hold the block square and tighten to **8.1 N·m** (72 in-lb) ⚠️, never above 8.47 N·m. The wrench is ±4 %, so 8.1 can't pass the maximum. That maximum is Blue Sea's only published figure, and it is given for the small studs. Paint a stripe. <!-- src: docs/torque.md row 5191 / 2151 mounting; README step 8 -->
-6. Take the wrench away before you do anything else.
+5. Hold the block square to the pack while you tighten: turned by 5° its foot comes within 2 mm of the in-bar, and touching it would go round the main fuse. Tighten to **8.1 N·m** (72 in-lb) ⚠️, never above 8.47 N·m. The wrench is ±4 %, so 8.1 can't pass the maximum. That maximum is Blue Sea's only published figure, and it is given for the small studs. Paint a stripe. <!-- src: docs/torque.md row 5191 / 2151 mounting; README step 8 -->
+6. Take the wrench away before you do anything else. Look down between the block's metal foot and the in-bar: **at least 5 mm of air** (the model has 7). Less: loosen, turn it square, tighten again. <!-- src: worst_gaps17.py 24 Dec: 7.0 nominal, 2.2 worst case -->
 7. Meter black on the shunt, red on the M10 nut, then red on the block's top stud. Write both down.
 8. Lay one strip of Kapton over the fuse seat and the M10 nut. It stays until section 12.
 

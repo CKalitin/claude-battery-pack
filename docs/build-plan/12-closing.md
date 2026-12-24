@@ -144,7 +144,7 @@ The heat-shrink in the orders is too narrow for this strap: 3/8 inch goes round 
 7. Unwrap the B+ ring and lay it on top of the strap. **Its wire is red.** Only three things ever go on this stud: the fuse, the strap and this one thin red ring. A black one here is a fire. <!-- src: pin-check-AH section 1 --> Its wire leaves the way it lies by itself, not across the strap.
 8. Blue Sea's nut onto the stud, by hand, two turns.
 9. On the foot: disc spring, then nut, by hand, two turns. **Right way round: the hollow side of the disc faces the copper,** the raised centre faces the nut.
-10. Look from the side: strap flat on the fuse, foot flat on the bar. If one end stands off, don't pull it down with a nut. Loosen, shift, look again.
+10. Look from above: at least 5 mm of air between the block's metal foot and the strap (the model has 7). Look from the side: strap flat on the fuse, foot flat on the bar. If one end stands off, don't pull it down with a nut. Loosen, shift, look again.
 11. Top nut: **7.5 N·m**. Hold the ring with a taped finger so that it doesn't turn along. Never above 8.47 N·m, Blue Sea's limit. <!-- src: docs/torque.md Blue Sea studs 7.5, max 8.47 -->
 12. Foot nut: **8 N·m**. ⚠️ Our own calculation, no maker value. <!-- src: docs/torque.md strap foot -->
 13. Paint a stripe over each nut and onto the copper.
