@@ -3,11 +3,11 @@
 
 **Now: safety hunt, issue FW-8** (ordered by ops, message 1618). Hunt 1 (Fable, 21:26-21:47 UTC) and 2 (Opus) done: 2 high, 8 medium, 13 low. Notes: `~/.cache/bms-hunt/`.
 - Not reviewed, saved on branch `firmware-wip` (snapshot script `~/.cache/bms-hunt/wip_push.sh "note"`; after a disk loss: `git checkout origin/firmware-wip -- lanes/firmware`): fixes for both hunts (crash path, shunt echo, CONFIG_UPDATE, torn reads, relay wait, shutdown edges, burst budget; bring-up console, auto-off, /status, page) and `fw/hosttest/` (real ESP files on the host, mutants).
-- Next: read the helpers' reports, fresh Opus review of the pack files (bring-up review is running), all tests, builds off/on/bu/rt, commit, push. Then:
+- Next: its report, fresh Opus review of all changes incl. the 21 removals judged harmless (don't say which way I lean), all tests, builds off/on/bu/rt, commit, push. Then:
   - ops: findings by severity, tests, fixes, unproven, Fable times.
   - pcb: confirm the console change is in (they then add the 1 kΩ lead B+ to LOAD+ in steps 11, 11b, 15); time limit for the three pins after a crash; `crash` commands.
   - main-battery: steps for the opening-time test (command, pin, limit with spec line, build).
-- Helpers are fixing the host-test and review findings (REG2, COV during the simulator check, K1101).
+- Bring-up console, page: v2 done, suites pass, needs a re-review. Pack firmware helper still working; its notes: scratchpad `fix_progress.md`, copy in `~/.cache/bms-hunt/`.
 
 **Waiting for Chris:** FW-9 (BQ host watchdog; OTP waits for it), FW-10 (timers that restart on one good sample; not built), MB-60 (current limit), MB-61 (8 h charge stop), FW-7 (front lights: fill or digits), FW-6 and FW-3 (review).
 
@@ -16,6 +16,6 @@
 **With the charge level:** continuous limit = lower of the signed-off limit and EVE's table 12 (`docs/power-train.md`, straight lines, coldest and warmest sensor; floor at the 5 % row proposed), page shows and warns. Asked through MB-60.
 **MB-61, 8 h charge stop:** counts charging hours only, a press on the page allows the next charge; build only on a yes.
 
-**Before the boards (about 11 Jan 2027):** list and release conditions at the end of `fw/spec/bringup-fw.md`; for ops (message 1641): chip and USB ID, files and offsets, manual bootloader, release checklist.
+**Before the boards (about 11 Jan 2027):** end of `fw/spec/bringup-fw.md`; for ops (1641): chip and USB ID, files and offsets, manual bootloader, release checklist.
 
 **Where:** specs `fw/spec/`, host tests `fw/sim`, `fw/selftest`, `fw/hosttest`; builds `heavy-run bash fw/esp/mkbuild.sh off|on|bu|rt`; page tests `web/test`; demo artifact slug e085e586-88b0-4eff-b305-b945c39ab084.
