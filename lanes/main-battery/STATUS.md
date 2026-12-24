@@ -1,6 +1,6 @@
 # main-battery status
 
-Current task: Blender set: 7 of 31 final pictures done, the rest rendering in jobs until 07:40
+Current task: Blender set: 14 of 33 final pictures done, last jobs end about 07:30, then the full set goes to MB-39
 Blockers: none
 Next step: fix the views, final renders at 2400 px in 20-minute jobs before 07:40, post to MB-52, MB-53, MB-39
 
