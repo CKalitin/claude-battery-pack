@@ -1,8 +1,8 @@
 # Harness quotation request, rev AH (2026-12-24)
 
-Battery pack cable assemblies, released for quotation: 8 cable assemblies, each separate. Every part has an exact maker part number.
+Battery pack cable assemblies, for quotation: 8 cable assemblies, each separate. Every part has an exact maker part number.
 
-**Quotation only. Please do not start production.** These drawings replace every earlier revision you hold. Changed: C02 (LOAD+ 150, GND 380), C05 (pin 5 wire 160, stripped 19 to 20), C16 (280; the FG wire stays). C04, C06, C07, C08 and C09 keep their lengths.
+**This is a request for a price. Please do not start production before an order is placed.** The drawings are final and replace every earlier revision you hold. Changed: C02 (LOAD+ 150, GND 380), C05 (pin 5 wire 160, stripped 19 to 20), C16 (L and N 280, FG 300). C04, C06, C07, C08 and C09 keep their lengths.
 
 ## Scope
 | Cable | What it is | Vendor buys |
@@ -14,10 +14,10 @@ Battery pack cable assemblies, released for quotation: 8 cable assemblies, each 
 | C07 | Push button with leads: Mini-Fit Jr 2-pin, 2 × 22 AWG 300 mm soldered to the switch lugs, booted | E-Switch PV1F240SS |
 | C08 | LED board: Mini-Fit Jr 4-pin to 4-pin, 1:1, 4 × 22 AWG 160 mm | – |
 | C09 | Fan with plug: fan leads trimmed to 110 mm, JST XHP-3 crimped | SameSky CFM-8015CF-130-301 |
-| C16 | 120 V AC output lead: JST VHR-6N (3 pins used), 3 × 18 AWG 280 mm to three stripped ends, no terminal, stripped 6 and tinned | – |
+| C16 | 120 V AC output lead: JST VHR-6N (3 pins used), 3 × 18 AWG, L and N 280, FG 300 mm, to three stripped ends, no terminal, stripped 6 and tinned | – |
 
 - **Quantity: please price 1 set and 2 sets** (one set = one of each cable above).
-- Parts list with quantities **per set**: `bom.csv`. Drawings: `harness-sheets-AH.pdf` (one page per cable; also as `Cxx.pdf`).
+- Parts list with quantities **per set**: `bom.csv` (wire as finished length, no cutting allowance). Drawings: `harness-sheets-AH.pdf` (one page per cable; also as `Cxx.pdf`).
 - Lengths in mm between the datums printed on each sheet; the Length column on each sheet sets the tolerance.
 
 ## Tests (every assembly)
