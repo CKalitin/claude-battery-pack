@@ -1,5 +1,5 @@
-Current task: get the 8 vendor-built cables quoted and ordered for 1 set; both vendor emails went out 24 Dec, waiting for replies (PCB-30)
-Blockers: replies from PCBWay and NextPCB; main-battery's final length table and its ring check (C02, C03, C17: real sleeves are 6 mm longer than modelled)
-Next step: by 29 Dec reask PCB-30 with the prices side by side; when main-battery sends lengths, set them in make_sheets.py and finish the buy list
-Last result: 24 Dec: charger drawing changes C10, C12 and C15; all waiting changes listed in next-revision.md, no ferrules or ferrule tool needed
-Idle-ok: everything left waits on a vendor or main-battery
+Current task: cable sheets rev AH are ready with the final lengths, on hold until main-battery's full pack check passes; vendor quotes for 1 set are out (PCB-30)
+Blockers: main-battery's confirmation; price replies from PCBWay and NextPCB
+Next step: on confirmation lift the hold, build the quote package and get it reviewed; by 29 Dec reask PCB-30 with the prices side by side
+Last result: 24 Dec: rev AH built, all 17 checks pass, 0 maker-rule failures; buy list about CAD 270 of parts plus 35 of tools
+Idle-ok: everything left waits on main-battery or a vendor

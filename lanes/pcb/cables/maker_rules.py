@@ -49,8 +49,12 @@ RULES = {
  "R4_TE35605": [("Insulation diameter range", "insulation dia 4.32-7.62 (note 2)", "TE customer drawing C-35605 rev F, p. 1, note 2", "note", "PASS", "4 x 2.82 OD wires pack to 2.414 x 2.82 = 6.81 (calculated), inside 7.62"),
                 ("Wire range (total CMA in one barrel)", "\"CIRCULAR MIL AREA: 2.63mm² -6.64mm² (5180-13100)\"", "TE customer drawing C-35605 rev F, sh. 1 title block", "cma", 5180, 13100),
                 ("Wire combinations in one PIDG barrel", "PIDG terminals accept combinations of wire sizes and of solid and stranded wire", "TE 114-2157 rev G (03 May 11), §1", "note", "PASS", "4 x 18 AWG stranded in one barrel")],
- "R4_PN": [("Wire size range", "22-18 AWG", "Panduit drawing A41263 rev 07, p. 1", "awg", 18, 22),
-           ("Strip length", "strip 7.1", "Panduit drawing A41263 rev 07, p. 1", "note", "OPEN", "strip not stated on sheet C17 (vendor strips per the terminal)")],
+ "R4_PN": [("Wire size range", "\"#22-18 AWG [0,5-1,5 mm2] SOLID OR STRANDED COPPER WIRE.\" (note 5A)", PN, "awg", 18, 22),
+           ("Insulation entry", "\"Ø.160 [4,1] MIN REF.\"", PN, "od", 0, 4.1),
+           ("Strip length", "\"WIRE STRIP LENGTH: 7/32\\\" +1/32 -0 [5,6mm +0,8 -0]\" (note 6)", PN, "note", "OPEN", "strip not stated on sheet C17")],
+ "R4_10": [("Wire size", "\"#12-10 AWG [4,0-6,0 mm2] STRANDED AND SOLID COPPER\"", "Panduit PN10-8R-L part drawing, note 1C", "awg", 10, 12),
+           ("Strip length", "\"WIRE STRIP LENGTH: 9/32\\\" [7,1 mm +0,8 -0]\" (note 3)", "Panduit PN10-8R-L part drawing, note 3", "note", "PASS", "strip 7.1 +0.8/-0 is on sheet C14")],
+ "STRIP12": [("Strip length and conductor", "strip 12-13, 18-8 AWG solid or stranded", "Dinkle DT-66-C11W sheet v1.1 (2025-03-08), pp. 2-3 ⚠️ sibling of the charger's DT-66-B11W-02", "note", "PASS", "C10, C12: strip 12 to 13, not tinned")],
  "R3_PN": [("Wire size range", "\"#22-18 AWG [0,5-1,5 mm2] SOLID OR STRANDED COPPER WIRE.\" (note 5A)", PN, "awg", 18, 22),
            ("Insulation entry", "\"Ø.160 [4,1] MIN REF.\" (no max-insulation line on the drawing; web page 4.1)", PN, "od", 0, 4.1),
            ("Strip length", "\"WIRE STRIP LENGTH: 7/32\\\" +1/32 -0 [5,6mm +0,8 -0]\" (note 6)", PN, "note", "OPEN", "strip not stated on sheets C03 C17 (vendor strips per the terminal)")],
@@ -126,8 +130,8 @@ RULES.update({
           ("Insulation OD", "MAX. WIRE INSUL. DIA. \".14 [3,6]\" (no minimum given)", DNF, "od", 0.0, 3.6),
           ("Strip and tool", "strip 9/32 [7,1] +1/32 -0; UL tools CT-1525, CT-2500", DNF, "note", "OPEN", "strip 7.1 and tool not yet on sheet C05")],
 })
-NOT_CHOSEN = ("F8_10",)
-MPN_PICK = {"FER10": "Panduit FSD82-12-C", "R8_10": "Panduit PN10-56R-D", "QC10": "Panduit DNF10-250FIB-D", "QC18": "Panduit DNF18-250FIB-M"}
+NOT_CHOSEN = ("F8_10", "FER10")   # FER10: 24 Dec, bare strands go straight into the charger clamp
+MPN_PICK = {"R8_10": "Panduit PN10-56R-D", "QC10": "Panduit DNF10-250FIB-D", "QC18": "Panduit DNF18-250FIB-M"}
 SKIP = ("NONE", "STRIP", "PARTT", "PART", "OPEN", "STRIP8", "STRIP6T", "STRIP_C10", "SS9002")
 
 
