@@ -7,23 +7,33 @@ This section is for later: opening and closing the finished pack, changing a fus
 **Two things stay true whatever you do.** The cells can't be switched off: with the strap out, both pack bars, the main fuse and the B+ ring are still live at about 13 V. And the wall cord makes the inlet, its lead and the charger live at 120 V AC for as long as it's in. Nothing inside the pack switches that off.
 
 ### 14.8 Emergencies
-*hang it on the wall before 12.3 · 5 min · live: assume everything*
+*hang it on the wall before the cells are joined · 5 min · live: assume everything*
 
 **CALL 911.** Say: "Lithium battery, about 2.7 kilowatt-hours." Address: `______________________`
+
+**WHILE YOU BUILD: cells joined, case open. No button and no switch turns the cells off.**
 
 | What | First | Second | Leave and call 911 |
 |---|---|---|---|
 | **SMOKE, FIRE, hissing, popping, sparks** <!-- src: City of Calgary, lithium battery safety: leave immediately and call 911; can catch fire or explode in under a minute --> | **GET OUT. Everyone.** | **Call 911** from outside. | **NOW** |
-| **SWOLLEN, leaking or hot cell** <!-- src: Calgary: unplug first if safe. New York State DHSES warning signs: stop using, turn off, unplug, leave the area, call 911 --> | **Wall cord out,** if safe. | **Press the button:** contactor open. | Chemical smell, hissing, smoke, or getting hotter |
-| **ELECTRIC SHOCK** <!-- src: HealthLink BC, First Aid for Electrical Burns. Button: the outlet is fed from the battery, README --> | **Don't touch them.** | **Power off:** wall cord or breaker, **and** the button. | **Call 911 always.** Stay with them |
-| **TOOL ACROSS THE BARS, short circuit** <!-- src: EVE LF105 rev E 5.4: metal across the poles, strong current, high temperature, injury or fire. No switch: cell bars are ahead of fuse and contactor, README. Sparks, smoke: Calgary --> | **Let go. Step back.** It gets very hot. | Short on the outlet's cable: **press the button.** Tool on the cells: nothing switches it off. | It stays there, sparks, smokes or hisses |
-| **WATER in or around it** <!-- src: BC Hydro, floods: main switch only if the building is dry, stay out of flooded areas with live wires; using that for one breaker is our reading. US Fire Administration, battery safety after flooding: disconnect from chargers; smoke, gas, popping, hissing: safe distance and call --> | **Don't touch wet mains parts.** Breaker off, only if you and the panel are dry. | **Then wall cord out.** | Smoke, gas, popping or hissing |
+| **TOOL ACROSS THE BARS** <!-- src: EVE LF105 rev E 5.4: metal across the poles, strong current, high temperature, injury or fire. No switch: cell bars are ahead of fuse and contactor, README. Sparks, smoke: Calgary --> | **Let go. Step back.** | **Don't touch it again.** It gets very hot. | It stays there, sparks, smokes or hisses |
+| **SWOLLEN, leaking or hot cell** <!-- src: Calgary: do not handle; Canada Safety Council: never puncture; EVE rev E 5.4: smell, heat, deformation: stop using --> | **Stop. Step back.** | **Don't touch or pierce it.** | Smell, hissing, smoke, or getting hotter |
 
+**FINISHED PACK**
+
+| What | First | Second | Leave and call 911 |
+|---|---|---|---|
+| **SMOKE, FIRE, hissing, popping, sparks** | **GET OUT. Everyone.** | **Call 911** from outside. | **NOW** |
+| **ELECTRIC SHOCK** <!-- src: HealthLink BC, First Aid for Electrical Burns. Button: the outlet is fed from the battery, README --> | **Don't touch them.** | **Wall cord or breaker off, and press the button.** | **Call 911 always** |
+| **SWOLLEN, leaking or hot** <!-- src: Calgary: unplug first if safe. New York State DHSES warning signs: stop using, turn off, unplug, leave the area, call 911 --> | **Wall cord out,** if safe. | **Press the button.** | Smell, hissing, smoke, or getting hotter |
+| **SHORT on the outlet's cable** <!-- src: EVE rev E 5.4; contactor opens on any press, pc_ctl.c --> | **Let go. Step back.** | **Press the button.** | Sparks, smoke or hissing |
+| **WATER in or around it** <!-- src: BC Hydro, floods: main switch only if the building is dry, stay out of flooded areas with live wires; using that for one breaker is our reading. US Fire Administration, battery safety after flooding: disconnect from chargers; smoke, gas, popping, hissing: safe distance and call --> | **Don't touch wet mains parts.** Breaker off, if you and the panel are dry. | **Then wall cord out.** | Smoke, gas, popping or hissing |
+
+- **Button does nothing:** load off at its own switch, wall cord out. <!-- src: 16.1: the contactor may stay closed if the firmware hangs; both act without the board -->
 - **Fire:** don't move it, don't open it, don't go back in. It can catch fire again. The smoke is poisonous. <!-- src: Canada Safety Council: don't handle or move; Emergency Response Guidebook 2024, Guide 147: may reignite up to weeks later, toxic gases, hydrogen fluoride -->
 - **Shock, can't switch it off:** stand on something dry, push them away with **dry wood**. No response: **CPR**. <!-- src: HealthLink BC -->
 - **Cell liquid:** on skin, running water at once. In an eye or the mouth, lots of water, then a doctor at once. <!-- src: EVE LF105 rev E 5.4 -->
 - **Burn:** rinse with water. Serious: 911. <!-- src: HealthLink BC -->
-- **Swollen cell:** never pierce it. <!-- src: Canada Safety Council; EVE rev E 5.4 -->
 - **Wet pack, no smoke:** out of the house, away from anything that burns. Tell the fire department. <!-- src: US Fire Administration, battery safety after flooding -->
 
 ### 14.1 Open the pack
@@ -33,8 +43,8 @@ This section is for later: opening and closing the finished pack, changing a fus
 
 **Have ready:** a box or books as high as the pack, about 420 mm, on the side of the front plate; dry cardboard; Kapton; snips; two 8 mm spanners; 2 mm hex bit.
 
-1. **Wall cord out of the wall, then out of the inlet.** Put it in another room.
-2. One press: the contactor opens, one clack. Then hold the button 10 s and let go: the board is off.
+1. **Wall cord out of the wall, then out of the inlet.** Put it in another room. Switch every load off at its own switch.
+2. One press: the contactor opens, one clack. No clack: 14.11. Then hold the button 10 s and let go: the board is off.
 3. Only now unplug the DC outlet and whatever is in the mains outlet.
 4. Meter on the SB175: wait until it's under 1 V. That can take 20 min. ⚠️ With a 1 kΩ resistor clipped across the two contacts it takes about 15 s. `____ V`
 5. Rings and watch off, glasses on, tools taped. Unscrew the antenna, holding the jack's nut with a spanner.
@@ -44,7 +54,7 @@ This section is for later: opening and closing the finished pack, changing a fus
 9. Lift the whole lid 100 to 150 mm, level. Unplug C16 from the inverter and J8, by their housings. Then turn the lid forward onto the box, its front edge against the front plate. It stays on two leads, the mains lead and the chassis lead. **Never down onto the bench.**
 10. Strap foot nut off, then the top nut. One at a time, taped socket. Lift the B+ ring off and wrap it in Kapton at once. Lift the strap out. Two layers of Kapton over the main fuse.
 11. J1 straight out. Kapton over its fingers.
-12. Only now any of J2 to J7, if you need to. **J4, the contactor's coil, comes out first.** J3 and J4 sit 3 mm apart: read the label twice.
+12. Only now any of J2 to J7, if you need to. **J4, the contactor's coil, comes out first.** It sits about 70 mm from J3. J3's close neighbour is J5, only 1.2 mm away: read the label twice. <!-- src: pin-check-AH; 11.20 -->
 13. Cardboard over everything you aren't working on.
 
 **Check:** red on the strap foot bolt, black on pack minus: 0 V. `____ V`
@@ -154,7 +164,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 
 **Why:** the frame is designed for 5 g, about a hard set-down. A fall of 100 mm is more. The damage is inside, where you can't see it. <!-- src: README -->
 
-1. Don't pick it up at once. Wall cord out of the wall. Button: contactor open, board off. Unplug everything.
+1. Don't pick it up at once. Wall cord out of the wall. Loads off at their own switch. Button: contactor open, board off. Unplug everything.
 2. Watch it for 30 min, outdoors or on a concrete floor if you can carry it safely: smell, hiss, smoke, warmth. Anything at all: 14.8. ⚠️ The time is mine.
 3. Open it to line 13 of 14.1. Lift the lid slowly: something may be loose.
 4. Read every cell pair with the meter, and compare it with the last good record. A pair that's more than 20 mV lower than the others: stop. ⚠️ My limit.
@@ -261,10 +271,10 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 *own step · 30 min · live: assume everything*
 
 **The contactor won't open**
-1. Switch the load off at the load. Wall cord out of the wall.
+1. Switch the load off at the load. Wall cord out of the wall. **These two end the current whatever the board does.**
 2. Hold the button 10 s and let go. Still closed: on the page, Pack control, open the contactor.
 3. Still closed: leave the DC outlet alone until no current flows. With the load off, unplug it.
-4. The contacts are probably welded. Open the pack as in 14.1. The strap comes out with **no current flowing**. Then 14.5, line 2.
+4. The contacts are welded, or the board's program hangs. ⚠️ Either way, treat the SB175 and the mains outlet as live. Open the pack as in 14.1. The strap comes out with **no current flowing**. Then 14.5, line 2.
 
 **It smelled or got warm, and it's over**
 1. Cord out, loads out, contactor open, board off.

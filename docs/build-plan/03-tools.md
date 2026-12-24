@@ -17,8 +17,8 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | ✓ | Tool | Size or range | Used for | Section | Where from |
 |---|---|---|---|---|---|
 | ☐ | Small torque screwdriver, Multicomp MP014810 | 0.1 to 1.2 N·m, ±6 %, takes 1/4 in hex bits <!-- src: other-shops.md section 2, datasheet 4408910 --> | every small screw: 0.4 to 1.2 N·m | 9, 10, 11, 12 | Newark |
-| ☐ | Large torque screwdriver, Multicomp MP014811 | 1 to 6 N·m, ±6 %, same drive <!-- src: other-shops.md section 2, datasheet 4408911 --> | earth studs 1.6, charger terminals 1.5, module rod nuts | 9, 10, 11, 12 | Newark |
-| ☐ | Torque wrench, click type | 20 to 200 in-lb, ±4 % clockwise, 1/4 in square, 10 in long <!-- src: other-shops.md section 7 --> | all copper joints, 4.0 to 8.13 N·m | 9 to 13 | Princess Auto |
+| ☐ | Large torque screwdriver, Multicomp MP014811 | 1 to 6 N·m, ±6 %, same drive <!-- src: other-shops.md section 2, datasheet 4408911 --> | **cell nuts 4.0**, module rod nuts, earth studs 1.6, charger terminals 1.5 | 9, 10, 11, 12 | Newark |
+| ☐ | Torque wrench, click type | 20 to 200 in-lb, ±4 % clockwise, 1/4 in square, 10 in long <!-- src: other-shops.md section 7 --> | copper joints of 7.5 to 8.13 N·m. **Not the cell nuts:** they take the large screwdriver | 9, 11, 12, 13 | Princess Auto |
 | ☐ | Hex bits, 1/4 in shank, 50.8 mm long | 2.0 mm (all M3 button heads), 2.5 mm (all M4 button heads) <!-- src: hardware-bom.md T2, S14; README steps 0, 1, 12 --> | on the small torque screwdriver | 9 to 12 | Princess Auto, set 1.5 to 6 mm |
 | ☐ | Adaptor, 1/4 in hex to 1/4 in square | 69.9 mm long <!-- src: other-shops.md "Sizes for the tool check" --> | sockets on the torque screwdrivers | 9, 10, 12 | Princess Auto, 3 pieces |
 | ☐ | Adaptor, 1/4 in square to 3/8 in square | | 3/8 in sockets on the torque wrench | 9 to 13 | Princess Auto, socket adapters |
@@ -31,6 +31,8 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | ☐ | Phillips bits PH1 and PH2, 1/4 in shank | PH1 nylon M3 ⚠️ recess not stated; PH2 charger terminals, nylon M4, fan screws <!-- src: other-shops.md "Small tools" --> | | 9 to 11 | not confirmed |
 | ☐ | Two open spanners, 8 mm | | antenna jack: one on the nut, one on the hex behind it | 8, 12 | not confirmed |
 | ☐ | 5.5 mm spanner or socket | M3 nuts and the brass standoffs <!-- src: hardware-bom.md S12, D12, S7 --> | inlet nuts, charger feet, LED standoffs | 9, 11, 12 | ⚠️ check whether the 4 to 12 mm set has a 5.5 |
+| ☐ | Two spanners, 10 mm | | rod nuts and helper nuts <!-- src: build plan section 10 tools --> | 10 | in no order |
+| ☐ | Spanner, 6 mm | | deck-1 standoffs, snug. A 6 mm socket from the 4 to 12 mm set does it too, if the set has one ⚠️ | 10 | in no order |
 | ☐ | Pliers | | holding the thread end of the two flange bolts | 11 | not confirmed |
 
 **Metalwork**
@@ -39,6 +41,8 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 |---|---|---|---|---|
 | ☐ | Tap M3 × 0.5 with wrench, and a spare | the sense hole in each of the 3 series bars <!-- src: README step 00 --> | 9 | Princess Auto tap and die set; spare from KMS Tools |
 | ☐ | Tap M4 × 0.7 | cleaning paint out of the 14 threads in the body <!-- src: README step 00 --> | 9 | same set |
+| ☐ | Die M6 × 1.0 with its holder | cleaning the thread after a rod is sawn | 9, 10 | ⚠️ in no order by name. The Princess Auto tap and die set may hold one: look when it comes |
+| ☐ | Steel ruler, 300 mm | cable lengths, rods, module | 6, 9, 10 | in no order |
 | ☐ | Vise with soft jaws | holding the bars while tapping | 9 | not confirmed |
 | ☐ | Round file 1/4 in (6.35 mm), McMaster 4233A18 | a bar slot that misses its stud by a few tenths. A 7 mm file doesn't enter the 6.6 mm slots <!-- src: hardware-bom.md T12 --> | 9, 10 | McMaster. It comes without a handle: put one on |
 | ☐ | Hacksaw and flat file | cutting the rods to 324.5 mm <!-- src: README step 0c --> | 9 | not confirmed |
@@ -72,6 +76,9 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | ☐ | Kapton tape | covering live copper, taping leads | 8 to 12 | you have it |
 | ☐ | Black electrical tape | tool shafts (step 2.5) | 2 | Princess Auto |
 | ☐ | Safety glasses that fit over glasses | every step with cells, tapping, filing | all | Princess Auto |
+| ☐ | Nitrile gloves | cells, bare copper | 5, 9, 10 | in no order |
+| ☐ | Scissors | Kapton, the clear film | 10 | in no order |
+| ☐ | Hot air at about 343 °C, narrow nozzle | solder sleeves, step 6.25 | 6 | in no order. ⚠️ The 1,500 W heat gun Princess Auto sells is not checked for this temperature |
 | ☐ | Isopropyl alcohol 99 % | cleaning before tape, bumpers, copper joints | 9 to 12 | London Drugs |
 | ☐ | Abrasive pads | bare copper faces | 9 | Princess Auto |
 | ☐ | Cutting fluid | tapping | 9 | Princess Auto |
@@ -101,6 +108,9 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | Hot-air station | set to at most 240 °C at the part, low airflow | control board's relay in 7 | LRT 858D, CAD 109.86 ⚠️ its control isn't checked <!-- src: other-shops.md "Small tools" --> | borrowing is enough: ____ |
 | Heat gun | about 343 °C, for the solder sleeves; also shrinks tubing | 6, 9 | any with a narrow nozzle | not known yet: ____ |
 | Oven and separate thermometer | holds 120 °C; never used for food again | drying the flex in 7 | no model chosen ⚠️ | not known yet: ____ |
+| Two 10 mm spanners, 6 mm spanner | open or ring | 10 | any | not known yet: ____ |
+| 300 mm steel ruler, scissors, nitrile gloves | | 5, 6, 9, 10 | any | not known yet: ____ |
+| Die M6 × 1.0 | with holder | cleaning sawn rods in 9 and 10 | may be in the tap and die set ⚠️ | look in the set first: ____ |
 | Magnifier 10× | | solder joints in 7 | any | not known yet: ____ |
 | Grounded mat and wrist strap | | small transistors in 7 | any | not known yet: ____ |
 | Oscilloscope, ×10 probe | 1 MHz, 100 V at the probe | one session in 7 | borrow | not known yet: ____ |
@@ -165,7 +175,6 @@ Nylon screws and posts never see a torque tool: finger tight and a quarter turn.
 
 | Joint | Plan, N·m | Exact, in-lb | **Set** | Real torque with ±4 %, N·m | Limit, N·m |
 |---|---|---|---|---|---|
-| Cell nuts, M6 (if you use the wrench instead of the large screwdriver) | 4.0 | 35.4 | **35 in-lb** | 3.80 to 4.11 | 6 (EVE) <!-- src: torque.md cell row --> |
 | Fuse studs, strap top | 7.5 | 66.4 | **66 in-lb** | 7.16 to 7.76 | 8.47 (Blue Sea) <!-- src: torque.md --> |
 | SB175 nuts | 7.9 | 69.9 | **70 in-lb** | 7.59 to 8.23 | Anderson's own value is 70 in-lb <!-- src: torque.md SB175 row --> |
 | Contactor nuts | 8.0 | 70.8 | **71 in-lb** | 7.70 to 8.34 | 10 (Sensata) <!-- src: torque.md GV14 row --> |
@@ -175,12 +184,12 @@ Nylon screws and posts never see a torque tool: finger tight and a quarter turn.
 **Why 72 and not 75:** at 75 the wrench may really give 8.81 N·m, over Blue Sea's limit. At 72 its worst case is 8.46.
 
 1. Copy the Set column onto a label and stick it on the wrench.
-2. ⚠️ The wrench's scale steps aren't published. Look whether it can be set to single in-lb. If it only has marks every 5, use 35 for the cell nuts, 65 for the fuse studs and strap top, 70 for all the rest: all stay under their limits.
-3. Fit the adaptor and the 13 mm socket. Set 35 in-lb and tighten any M8 bolt and nut in the vise. Learn its click.
+2. ⚠️ The wrench's scale steps aren't published. Look whether it can be set to single in-lb. If it only has marks every 5, use 65 for the fuse studs and strap top, 70 for all the rest: all stay under their limits.
+3. Fit the adaptor and the 13 mm socket. Set 66 in-lb and tighten any M8 bolt and nut in the vise. Learn its click.
 4. Pull at the middle of the handle, slowly, clockwise. Stop at the first click.
 5. Wind it back to 20 in-lb when you put it away.
 
-**Check:** one click at 35, a clearly harder one at 71.
+**Check:** one clear click at 66, and again at 71.
 **If it's wrong:** no click at 71: stop pulling and check the ratchet's direction lever.
 **Stop if:** you can't tell which scale is in-lb and which is N·m. Eight on the wrong scale is a tenth of the torque.
 
