@@ -59,7 +59,7 @@ Rules:
     - **M3:** the 42 boot OTP reads feed the watchdog, it is fed after the boot test, and it is paused around Wi-Fi start (PHY calibration), when nothing is commanded.
   - Open:
     - ~~**M4:** reset-time state of GPIO44 and INV_SET/INV_RESET~~ **closed by pcb, 2026-12-17** (parts/inverter-remote.md, commit 9d811f20):
-      - INV_SET and INV_RESET float in reset, but each drives a DMN61D8L whose own 100 k gate-to-source resistor holds V_GS ≈ 0 V (threshold ≥ 1.3 V), so no coil pulse.
+      - INV_SET and INV_RESET float in reset, but each drives a relay-driver FET (onsemi SZNUD3124LT1G, pcb 2026-12-24; was DMN61D8L-7) whose own 100 k gate-to-source resistor holds V_GS ≈ 0 V (threshold ≥ 1.3 V), so no coil pulse.
       - PRE_PUMP held high is AC-coupled: one edge gives ≤ 0.27 V, under the ~0.6 V V_BE, and bleeds with τ ≈ 11 ms. Q901 stays off on its 100 k pull-down anyway.
       - No board change. Bench: scope both coil gates and PUMP_RES through the forced-hang watchdog reset.
     - NVS garbage collection could reach a few hundred ms (bench).
