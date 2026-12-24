@@ -1,4 +1,4 @@
-Current task: one-night build (Chris, 24 Dec): one ranked list of what removes real build minutes, for ops, then one question to Chris (MB-58)
+Current task: ops 1745: worst-case gap audit, in-bar to at least 2 mm left at worst case, power unit proof, lid stud move with four single rings (three helpers); first full CAD check (25.5 mm bars, old in-bar) finishing
 Blockers: none
-Next step: merge the three helpers' reports (one-way parts, design cuts, features against a simple pack) and the CAD check; send ops the list with two versions (strict night; sub-assemblies on earlier days)
-Last result: independent estimate of the shortened build: 27 h likely, 37 h bad case for two people (about 22 h builder); interference none with 25.5 mm series bars, other checks still running
+Next step: merge the helpers' CAD, new full run, new flats and SendCutSend price, then the build plan in sessions for the choice in MB-58
+Last result: 15:25: build order in the plan and README: pack bars first, bar B last with a gate before it; tape on both faces of the A bars; ops has the 8 h charge, leads cost and outside-converter answers
