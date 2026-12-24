@@ -15,7 +15,7 @@
 
 **CAD edits above are uncommitted** (tower17, bay17, harness17, route_arcs, export_web17). Never add `out/`.
 
-**MB-28 (DigiKey) is off hold:** rebuild the cart (no checkout): old 12 lines less S17 and S18 (`docs/hardware-bom.md`), pcb's 11 (`lanes/pcb/sourcing/hand-fit-digikey.md`), 180BBS x2, CFM-8015CF-130-301 x1. Expect CAD 265.28 before tax. Urgent: 4 x DMN61D8L-7, exactly 4 left. Then `issue state MB-28 review`.
+**MB-28 (DigiKey): cart ready, in review.** digikey.ca/short/zpndr7hd, 24 lines, CAD 298.83; Chris checks out. Lines: `docs/hardware-bom.md`, `lanes/pcb/sourcing/hand-fit-digikey.md`.
 
 ## Facts
 - Cells: 291.4 mm in total; flex needs >= 290.7 clamped and a suitable order (`docs/cells.md`).
