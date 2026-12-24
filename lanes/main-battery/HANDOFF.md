@@ -7,7 +7,7 @@
 **Exact next step**
 1. Read `<scratchpad>/rev2/final_orders.md` (last fresh parts-to-orders check). Anything wrong with a posted order: say so on that issue at once.
 2. Blender set in `<scratchpad>/blend` (final model copied in): draft log `<scratchpad>/draft.log`; look at every view, fix, then 2400 px and 96 samples with `gpu-render --timeout 55 -- -P scene.py -- VIEWS`, not under heavy-run. Post to MB-52, antenna views to MB-53, and MB-39.
-3. README fixes from harness (message 1442), to apply once final-build is done with the file: C17 cuts 80 and 120, C15 earth 460; bench item (1) keeps only C17's inlet earth joint, L and N are soldered at step 17; C17's three bond leads made before step 0; splice pull test 40 N per lead; after 17(h) inverter case to front stud ≤ 0.1 ohm; C16 earth 300, L and N 280; T10 and T11 needed. Also docs/harnesses.md:157, and :167 (C16: L and N 280, FG 300, was 270).
+3. Done: README and harnesses.md fixes from final-build and harness. pcb was asked if J1 may stay plugged while the Z-strap goes back in (message 1450). When final-mech is in: message harness either way ("no cable changes", or what moved), ops too.
 3b. harness says when its two sheet reviewers are done; until then Chris cuts no cable (MB-44).
 4. Morning list: pay, changed, open (did MB-29's three fuses arrive; factory cables on PCB-30 not ordered, prices by 29 Dec; optional plug 6325G1; cutoffs DigiKey 11:00, Bolt Depot 10:00; two cables 3 to 5 mm past the footprint; Docan's arrival mail).
 
