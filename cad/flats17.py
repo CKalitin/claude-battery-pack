@@ -110,9 +110,10 @@ def chg_bracket_flat(lines):
     o = [(-7.0, 0.0), (7.0, 0.0), (7.0, L), (-7.0, L)]
     vb = 22.0 - bd / 2
     yh = 22.0 - bd + t.CHG_BRZ
-    holes = [(0.0, 22.0 - t.CHG_FOOT, 3.4)]
+    holes = []
+    foot = obround(-t.CHG_FSLOT, t.CHG_FSLOT, 22.0 - t.CHG_FOOT, 1.7)                     # 3.4 x 9.4 across the foot, centred: no hand (24 Dec)
     slot = [(yy, xx) for (xx, yy) in obround(yh - 2.0, yh + 2.0, 0.0, 1.7)]              # 3.4 x 7.4, along the leg
-    write_dxf("chg_bracket", o, holes, [slot], [((-7.0, vb), (7.0, vb))])
+    write_dxf("chg_bracket", o, holes, [slot, foot], [((-7.0, vb), (7.0, vb))])
     STATS["chg_bracket"]["qty"] = 2
     lines.append(f"  chg_bracket flat {L:.2f}, bend line {vb:.2f}; holes to bend line {vb - (22.0 - t.CHG_FOOT) - 1.7:.1f} and {yh - 2.0 - vb - 1.7:.1f} mm (need >= 6.0) {'OK' if min(vb - (22.0 - t.CHG_FOOT), yh - 2.0 - vb) - 1.7 >= 5.99 else 'FAIL'}")
 

@@ -117,7 +117,7 @@
    "ok": "\u2713",
    "w": 14.0,
    "h": 39.0,
-   "cut": 135.0,
+   "cut": 147.0,
    "bends": 1
   },
   {
@@ -155,14 +155,14 @@
    "label": "g10_bay (G10 .125)",
    "qty": 1,
    "p16": 89.27,
-   "f": 2.17,
+   "f": 2.1,
    "each": 89.27,
    "total": 89.27,
    "note": "live SCS cart 2026-12-24 (v17d_g10_bay)",
    "ok": "\u2713",
    "w": 302.0,
    "h": 86.0,
-   "cut": 1376.0,
+   "cut": 1298.0,
    "bends": 0
   },
   {
@@ -200,14 +200,14 @@
    "label": "bus_A (Cu .125): positions A and C, order qty 2 (C is A turned over end for end)",
    "qty": 2,
    "p16": 25.73,
-   "f": 1.02,
+   "f": 1.01,
    "each": 25.73,
    "total": 51.46,
    "note": "live SCS cart 2026-12-24: qty 2 = 51.46; M3 sense tap NOT possible at SCS (25.0 mm wide < 1 in tapping minimum): tap by hand \u26a0\ufe0f",
    "ok": "\u2713",
    "w": 134.8,
    "h": 25.0,
-   "cut": 429.0,
+   "cut": 426.0,
    "bends": 0
   },
   {

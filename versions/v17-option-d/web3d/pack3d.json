@@ -1,9 +1,9 @@
 {
  "title": "Claude battery pack v17 option D",
- "version": "bd2447b3",
+ "version": "21e3e6d3",
  "uncommitted_cad_changes": true,
  "date": "2026-12-24",
- "model_built": "2026-12-24 10:32",
+ "model_built": "2026-12-24 11:15",
  "units": "mm",
  "up": "+z",
  "model": "pack.glb",
@@ -11,7 +11,7 @@
  "step": "/home/claude/agents/main-battery/versions/v17-option-d/claude_battery_pack_v17_assembly.step",
  "step_exists": true,
  "normals": "float",
- "cable_sheets_rev": "AG",
+ "cable_sheets_rev": "AH",
  "standin_note": "parts with 'standin' are not the real shape (envelope, unconfirmed dimension or no maker CAD); the text says what",
  "functions": {
   "cell": {
@@ -4889,7 +4889,7 @@
      213.3
     ],
     [
-     32.2,
+     35.2,
      -14.0,
      237.9
     ]
@@ -5292,7 +5292,7 @@
     [
      135.0,
      39.0,
-     209.2
+     214.0
     ]
    ],
    "standin": "Simplified fastener: plain cylinders, no thread, round heads where the real part is hex, socket or flanged (colour assumed)",
@@ -5850,7 +5850,7 @@
    "standin": "One tube of the modelled bundle envelope (r = 0.6 d sqrt(n) + 0.3) along the routed path; the conductors are not drawn separately (mains bundle r 3.3)",
    "note": "From Lid IEC C14 inlet Schurter 6100-3 (3-144-633), L and N soldered and booted (150 mm service loop); to Right-angle C13 L-com ACPWRC-C13LR plugged into the charger's AC inlet.",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: bundle of 3 (black, white, green/yellow), no jacket; dominant colour shown"
+   "real_source": "pcb cable sheets rev AH: bundle of 3 (black, white, green/yellow), no jacket; dominant colour shown"
   },
   {
    "node": "w_a1_ac_rib",
@@ -5934,7 +5934,7 @@
    "standin": "One tube of the modelled bundle envelope (r = 0.6 d sqrt(n) + 0.3) along the routed path; the conductors are not drawn separately (mains bundle r 3.3)",
    "note": "From Inverter NTS-400P CN500 AC output (JST VHR-6N); to Lid NEMA 5-15R outlet (Qualtek 738W-X2/35): L, N and FG soldered straight onto its lugs, L and N under heat-shrink.",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: bundle of 3 (black, white, green/yellow), no jacket; dominant colour shown"
+   "real_source": "pcb cable sheets rev AH: bundle of 3 (black, white, green/yellow), no jacket; dominant colour shown"
   },
   {
    "node": "w_a2_fg",
@@ -6043,7 +6043,7 @@
    ],
    "note": "From PE splice ring TE 35605 on the lid FH-M4-12 stud; to Front-plate FH-M4-12 PE stud, first ring F1 (Panduit PN18-8R-C), tied along A1.",
    "real": "#8db600",
-   "real_source": "pcb cable sheets rev AG: green/yellow"
+   "real_source": "pcb cable sheets rev AH: green/yellow"
   },
   {
    "node": "w_a3_pe_in",
@@ -6071,7 +6071,7 @@
    ],
    "note": "From PE splice ring TE 35605 on the lid FH-M4-12 stud; to Lid inlet PE lug (Schurter 6100-3), soldered and booted.",
    "real": "#8db600",
-   "real_source": "pcb cable sheets rev AG: green/yellow"
+   "real_source": "pcb cable sheets rev AH: green/yellow"
   },
   {
    "node": "w_a3_pe_out",
@@ -6099,7 +6099,7 @@
    ],
    "note": "From PE splice ring TE 35605 on the lid FH-M4-12 stud; to Outlet G lug, soldered together with C16 FG.",
    "real": "#8db600",
-   "real_source": "pcb cable sheets rev AG: green/yellow"
+   "real_source": "pcb cable sheets rev AH: green/yellow"
   },
   {
    "node": "w_h1_shunt",
@@ -6128,7 +6128,7 @@
    "standin": "One tube of the modelled bundle envelope (r = 0.6 d sqrt(n) + 0.3) along the routed path; the conductors are not drawn separately",
    "note": "From BMS J2 (Mini-Fit Jr 2x4 header; cable plug Molex 39-01-2080); to Tesla shunt module PCB, wires soldered to the board (stripped and tinned ends).",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: bundle of 8 (red, violet, blue, yellow, black, white, green, grey), no jacket; dominant colour shown"
+   "real_source": "pcb cable sheets rev AH: bundle of 8 (red, violet, blue, yellow, black, white, green, grey), no jacket; dominant colour shown"
   },
   {
    "node": "w_h2_bplus_a",
@@ -6156,7 +6156,7 @@
    ],
    "note": "From BMS J3 pin 2 (Mini-Fit Jr 2x3; plug Molex 39-01-2060); to B+: M8 ring (Panduit PN18-56R-C) on the 5191 strap-top stud, under the Z-strap top nut.",
    "real": "#c8102e",
-   "real_source": "pcb cable sheets rev AG: red"
+   "real_source": "pcb cable sheets rev AH: red"
   },
   {
    "node": "w_h2_gnd",
@@ -6184,7 +6184,7 @@
    ],
    "note": "From BMS J3 pin 6 (Mini-Fit Jr 2x3; plug Molex 39-01-2060); to GND: M8 ring (Panduit PN18-56R-C) on the shunt node-A nut (pack negative).",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: black"
+   "real_source": "pcb cable sheets rev AH: black"
   },
   {
    "node": "w_h2_load_a",
@@ -6212,7 +6212,7 @@
    ],
    "note": "From BMS J3 pin 4 (Mini-Fit Jr 2x3; plug Molex 39-01-2060); to LOAD+: M8 ring (Panduit PN18-56R-C) on the Blue Sea 2151 inverter stud.",
    "real": "#f28c28",
-   "real_source": "pcb cable sheets rev AG: orange"
+   "real_source": "pcb cable sheets rev AH: orange"
   },
   {
    "node": "w_h2b_chassis",
@@ -6240,7 +6240,7 @@
    ],
    "note": "From BMS plated hole H201 (chassis), M3 ring; to Rear plate -y S-M3-0 bond nut, first M3 ring.",
    "real": "#8db600",
-   "real_source": "pcb cable sheets rev AG: green/yellow"
+   "real_source": "pcb cable sheets rev AH: green/yellow"
   },
   {
    "node": "w_h3_cn301",
@@ -6269,7 +6269,7 @@
    "standin": "One tube of the modelled bundle envelope (r = 0.6 d sqrt(n) + 0.3) along the routed path; the conductors are not drawn separately",
    "note": "From BMS J7 (Mini-Fit Jr 2x1; plug Molex 39-01-2020); to Inverter NTS-400P CN301 remote input (JST XHP-2).",
    "real": "#f2f2f2",
-   "real_source": "pcb cable sheets rev AG: bundle of 2 (white, brown), no jacket; dominant colour shown"
+   "real_source": "pcb cable sheets rev AH: bundle of 2 (white, brown), no jacket; dominant colour shown"
   },
   {
    "node": "w_h3_coil",
@@ -6326,7 +6326,7 @@
    ],
    "note": "From BMS J6 pin 3 (Mini-Fit Jr 2x3; plug Molex 39-01-2060); to Charger relay pin 85, coil - drive (6.3 mm FASTON receptacle).",
    "real": "#1f5fbf",
-   "real_source": "pcb cable sheets rev AG: blue"
+   "real_source": "pcb cable sheets rev AH: blue"
   },
   {
    "node": "w_h3_relay_86",
@@ -6354,7 +6354,7 @@
    ],
    "note": "From BMS J6 pin 1 (Mini-Fit Jr 2x3; plug Molex 39-01-2060); to Charger relay pin 86, coil + (6.3 mm FASTON receptacle).",
    "real": "#c8102e",
-   "real_source": "pcb cable sheets rev AG: red"
+   "real_source": "pcb cable sheets rev AH: red"
   },
   {
    "node": "w_h4_btn",
@@ -6383,7 +6383,7 @@
    "standin": "One tube of the modelled bundle envelope (r = 0.6 d sqrt(n) + 0.3) along the routed path; the conductors are not drawn separately",
    "note": "From BMS J8 (Mini-Fit Jr 2x1; plug Molex 39-01-2020); to Lid wake button E-Switch PV1F240SS, leads soldered and booted (150 mm service loop).",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: bundle of 2 (blue, black), no jacket; dominant colour shown"
+   "real_source": "pcb cable sheets rev AH: bundle of 2 (blue, black), no jacket; dominant colour shown"
   },
   {
    "node": "w_h4_led",
@@ -6412,7 +6412,7 @@
    "standin": "One tube of the modelled bundle envelope (r = 0.6 d sqrt(n) + 0.3) along the routed path; the conductors are not drawn separately",
    "note": "From BMS J5 (Mini-Fit Jr 2x2; plug Molex 39-01-2040); to LED board J1 (Mini-Fit Jr 2x2; plug Molex 39-01-2040).",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: bundle of 4 (red, orange, black), no jacket; dominant colour shown"
+   "real_source": "pcb cable sheets rev AH: bundle of 4 (red, orange, black), no jacket; dominant colour shown"
   },
   {
    "node": "w_h5_acsense_a",
@@ -6440,7 +6440,7 @@
    ],
    "note": "From BMS J6 pin 5, AC sense (Mini-Fit Jr 2x3; plug Molex 39-01-2060); to Charger relay pin 30, piggyback FASTON on C10's tab.",
    "real": "#f2f2f2",
-   "real_source": "pcb cable sheets rev AG: white"
+   "real_source": "pcb cable sheets rev AH: white"
   },
   {
    "node": "w_h6_fan",
@@ -6469,7 +6469,7 @@
    "standin": "One tube of the modelled bundle envelope (r = 0.6 d sqrt(n) + 0.3) along the routed path; the conductors are not drawn separately",
    "note": "From 80 mm fan SameSky CFM-8015CF-130-301, its own 26 AWG leads; to Inverter CN100 fan header (JST XHP-3).",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: bundle of 2 (red, black), no jacket; dominant colour shown"
+   "real_source": "pcb cable sheets rev AH: bundle of 2 (red, black), no jacket; dominant colour shown"
   },
   {
    "node": "w_h7_coax",
@@ -6527,7 +6527,7 @@
    "standin": "Tube at UL3321 10 AWG OD; the wire part is not chosen (OD <= 4.45 assumed)",
    "note": "From Charger NPB-360-12TB V+ screw terminal, bare strands 12-13 mm, 1.5 N·m; to Charger relay pin 30 (6.3 mm piggyback FASTON).",
    "real": "#c8102e",
-   "real_source": "pcb cable sheets rev AG: red"
+   "real_source": "pcb cable sheets rev AH: red"
   },
   {
    "node": "w_p1b",
@@ -6556,7 +6556,7 @@
    "standin": "Tube at UL3321 10 AWG OD; the wire part is not chosen (OD <= 4.45 assumed)",
    "note": "From Charger relay pin 87 (6.3 mm FASTON); to Blue Sea 2151 charger stud, M8 ring Panduit PN10-56R-D.",
    "real": "#c8102e",
-   "real_source": "pcb cable sheets rev AG: red"
+   "real_source": "pcb cable sheets rev AH: red"
   },
   {
    "node": "w_p2",
@@ -6585,7 +6585,7 @@
    "standin": "Tube at the CNC Tech 1332-10 OD from DigiKey's parameters (datasheet not read ⚠️)",
    "note": "From Charger NPB-360-12TB V- screw terminal, bare strands 12-13 mm, 1.5 N·m; to Shunt node B, Panduit PN10-56R-D straight M8 ring, pointing to the front corner.",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: black"
+   "real_source": "pcb cable sheets rev AH: black"
   },
   {
    "node": "w_p3",
@@ -6614,7 +6614,7 @@
    "standin": "Tube at the CNC Tech 1332-10 OD from DigiKey's parameters (datasheet not read ⚠️)",
    "note": "From Inverter NTS-400P DC + (Anderson PP45 1327 red); to Blue Sea 2151 inverter stud, M8 ring Panduit PN10-56R-D.",
    "real": "#c8102e",
-   "real_source": "pcb cable sheets rev AG: red"
+   "real_source": "pcb cable sheets rev AH: red"
   },
   {
    "node": "w_p3b",
@@ -6642,7 +6642,7 @@
    ],
    "note": "From Inverter NTS-400P DC +, upper socket (Anderson PP45 1327 red); to Blue Sea 2151 inverter stud, second M8 ring Panduit PN10-56R-D.",
    "real": "#c8102e",
-   "real_source": "pcb cable sheets rev AG: red"
+   "real_source": "pcb cable sheets rev AH: red"
   },
   {
    "node": "w_p4",
@@ -6671,7 +6671,7 @@
    "standin": "Tube at the CNC Tech 1332-10 OD from DigiKey's parameters (datasheet not read ⚠️)",
    "note": "From Inverter NTS-400P DC - (Anderson PP45 1327G6 black); to Shunt node B, Panduit PN10-56R-D straight M8 ring (stacked on C12's), lead up through the deck-2 notch.",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: black"
+   "real_source": "pcb cable sheets rev AH: black"
   },
   {
    "node": "w_p4b",
@@ -6699,7 +6699,7 @@
    ],
    "note": "From Inverter NTS-400P DC -, upper socket (Anderson PP45 1327G6 black); to M4 screw in the - rail, load side of the shunt, ring Panduit PN10-8R-L.",
    "real": "#1a1a1a",
-   "real_source": "pcb cable sheets rev AG: black"
+   "real_source": "pcb cable sheets rev AH: black"
   },
   {
    "node": "w_pe_bf",
@@ -6727,7 +6727,7 @@
    ],
    "note": "From Body B front wall S-M3-0 nut, M3 ring; to Front-plate FH-M4-12 PE stud, second ring (Panduit PN18-8R-C).",
    "real": "#8db600",
-   "real_source": "pcb cable sheets rev AG: green/yellow"
+   "real_source": "pcb cable sheets rev AH: green/yellow"
   },
   {
    "node": "w_pe_brl_AR",
@@ -6963,7 +6963,7 @@
    ],
    "note": "From Body A rear wall S-M3-0 nut, M3 ring; to Rear plate -y S-M3-0 nut, second M3 ring.",
    "real": "#8db600",
-   "real_source": "pcb cable sheets rev AG: green/yellow"
+   "real_source": "pcb cable sheets rev AH: green/yellow"
   },
   {
    "node": "w_pe_lb",
@@ -6991,7 +6991,7 @@
    ],
    "note": "From Body B rear wall S-M3-0 nut, M3 ring; to Rear plate +y S-M3-0 nut, M3 ring.",
    "real": "#8db600",
-   "real_source": "pcb cable sheets rev AG: green/yellow"
+   "real_source": "pcb cable sheets rev AH: green/yellow"
   },
   {
    "node": "w_ring_bplus",
@@ -7558,7 +7558,7 @@
    "status": "NOT ORDERED",
    "end_a": "Molex 39-01-2080, 8-way Mini-Fit Jr (to J2)",
    "end_b": "Stripped and tinned ends (strip 4 mm PROPOSED)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "BMS J2 (Mini-Fit Jr 2x4 header; cable plug Molex 39-01-2080)",
     "short": "BMS J2",
@@ -7972,7 +7972,7 @@
      "length_mm": 95.3,
      "od_mm": 2.83,
      "od_source": "cable sheet wire A18 (Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82)",
-     "cut_length_mm": 120,
+     "cut_length_mm": 150,
      "gauge": "18 AWG",
      "colours": [
       "orange (3075 OR005)"
@@ -7985,7 +7985,7 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "orange (3075 OR005)",
-       "cut_length_mm": 120,
+       "cut_length_mm": 150,
        "tolerance": "-0/+5",
        "amps": 2,
        "colour_hex": "#f28c28"
@@ -8267,7 +8267,7 @@
      "length_mm": 320.8,
      "od_mm": 2.83,
      "od_source": "cable sheet wire A18 (Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82)",
-     "cut_length_mm": 340,
+     "cut_length_mm": 380,
      "gauge": "18 AWG",
      "colours": [
       "black (3075 BK005)"
@@ -8280,7 +8280,7 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "black (3075 BK005)",
-       "cut_length_mm": 340,
+       "cut_length_mm": 380,
        "tolerance": "+10/-0",
        "amps": 5,
        "colour_hex": "#1a1a1a"
@@ -9099,7 +9099,7 @@
    "status": "RELEASED",
    "end_a": "Molex 39-01-2060, 6-way Mini-Fit Jr (to J3)",
    "end_b": "Three separate ring tails (Panduit PN18-56R-C, 5/16 = M8)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "BMS J3 pin 2 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)",
     "short": "BMS J3",
@@ -9336,7 +9336,7 @@
    "status": "HOME BUILD",
    "end_a": "M3 ring (to BMS plated hole H201)",
    "end_b": "M3 ring (rear-plate -y S-M3-0 bond nut, first ring)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "BMS plated hole H201 (chassis), M3 ring",
     "short": "BMS hole H201",
@@ -10001,7 +10001,7 @@
    "status": "RELEASED",
    "end_a": "Molex 39-01-2020, 2-way Mini-Fit Jr (to J4)",
    "end_b": "Two free ends, stripped 9.5 and pre-tinned, no terminal (the customer joins them to the GV14 coil leads at pack assembly)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "BMS J4 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)",
     "short": "BMS J4",
@@ -10671,7 +10671,7 @@
      "length_mm": 101.1,
      "od_mm": 2.78,
      "od_source": "cable sheet wire P18 (UL1015 18 AWG, 600 V 105 C PVC, OD 2.6-2.95)",
-     "cut_length_mm": 150,
+     "cut_length_mm": 160,
      "gauge": "22 AWG",
      "colours": [
       "white (3051 WH005)"
@@ -10680,11 +10680,11 @@
       {
        "pin": "5",
        "signal": "AC_SENSE",
-       "lands_on": "30 (in C10's push-on)",
+       "lands_on": "free end, label 30",
        "awg": 22,
        "wire": "Alpha Wire 3051: 22 AWG 7/30, UL1569 300 V 105 C, OD 1.57",
        "colour": "white (3051 WH005)",
-       "cut_length_mm": 150,
+       "cut_length_mm": 160,
        "tolerance": "-0/+5",
        "amps": 0.01,
        "colour_hex": "#f2f2f2"
@@ -10958,7 +10958,7 @@
    "status": "RELEASED",
    "end_a": "Molex 39-01-2060, 6-way Mini-Fit Jr (to J6)",
    "end_b": "TE V23134-B1052-C642 tabs 86 / 85, 6.3 x 0.8 mm (TE Rev 0217 p.3); pin 5 to a free end",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "BMS J6 pin 1 (Mini-Fit Jr 2x3; plug Molex 39-01-2060)",
     "short": "BMS J6",
@@ -11377,7 +11377,7 @@
    "status": "RELEASED",
    "end_a": "Molex 39-01-2020, 2-way Mini-Fit Jr (to J7)",
    "end_b": "JST XHP-2 (to NTS-400P CN301)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "BMS J7 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)",
     "short": "BMS J7",
@@ -11717,7 +11717,7 @@
    "status": "RELEASED",
    "end_a": "Molex 39-01-2020, 2-way Mini-Fit Jr (to J8)",
    "end_b": "Switch: E-Switch PV1F240SS (VENDOR buys it), Ø19 anti-vandal, solder lugs 2.80 x 0.50, hole 1.15; leads soldered + Qualtek Q5-3X-3/16 boot",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "BMS J8 (Mini-Fit Jr 2x1; plug Molex 39-01-2020)",
     "short": "BMS J8",
@@ -12119,7 +12119,7 @@
    "status": "RELEASED",
    "end_a": "Molex 39-01-2040, 4-way Mini-Fit Jr (to BMS J5)",
    "end_b": "Molex 39-01-2040, 4-way Mini-Fit Jr (to LED board J1)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "BMS J5 (Mini-Fit Jr 2x2; plug Molex 39-01-2040)",
     "short": "BMS J5",
@@ -12436,7 +12436,7 @@
    "status": "RELEASED",
    "end_a": "Fan: SameSky CFM-8015CF-130-301 (VENDOR buys it), 80 x 80 x 15.4, 12 V 0.26 A, 2-wire; own leads UL1007 26 AWG, 300 long (maker tolerance 10), bare ends (CFM-80CF datasheet 09/12/2024 p.5)",
    "end_b": "JST XHP-3 (to NTS-400P CN100, JST B3B-XH-A)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "80 mm fan SameSky CFM-8015CF-130-301, its own 26 AWG leads",
     "short": "80 mm fan",
@@ -12506,7 +12506,7 @@
      "length_mm": 77.5,
      "od_mm": 4.33,
      "od_source": "cable sheet wire P10 (UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45))",
-     "cut_length_mm": 140,
+     "cut_length_mm": 130,
      "gauge": "10 AWG",
      "colours": [
       "red (1332 -004)"
@@ -12519,7 +12519,7 @@
        "awg": 10,
        "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
        "colour": "red (1332 -004)",
-       "cut_length_mm": 140,
+       "cut_length_mm": 130,
        "tolerance": "+10/-0",
        "amps": 20,
        "colour_hex": "#c8102e"
@@ -12731,9 +12731,9 @@
    ],
    "sheet_name": "P1a charger + to relay, Christopher builds",
    "status": "HOME BUILD",
-   "end_a": "Ferrule (NPB-360-12TB V+ screw terminal)",
+   "end_a": "Bare strands, strip 12 to 13 (NPB-360-12TB V+ screw terminal)",
    "end_b": "Relay pin 30, 6.3 x 0.8 mm (with C05 AC_SENSE in the same push-on)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "Charger NPB-360-12TB V+ screw terminal, bare strands 12-13 mm, 1.5 N·m",
     "short": "Charger V+",
@@ -12755,7 +12755,7 @@
     ]
    },
    "length_mm": 77.5,
-   "cut_length_mm": 140,
+   "cut_length_mm": 130,
    "gauge": "10 AWG",
    "od_mm": 4.33,
    "colours": [
@@ -12803,7 +12803,7 @@
      "length_mm": 320.8,
      "od_mm": 4.33,
      "od_source": "cable sheet wire P10 (UL3321 10 AWG fine-strand, 600 V 150 C XLPE, OD <= 4.45 (UL1015 10 AWG too fat for PP45))",
-     "cut_length_mm": 320,
+     "cut_length_mm": 390,
      "gauge": "10 AWG",
      "colours": [
       "red (1332 -004)"
@@ -12816,7 +12816,7 @@
        "awg": 10,
        "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
        "colour": "red (1332 -004)",
-       "cut_length_mm": 320,
+       "cut_length_mm": 390,
        "tolerance": "+10/-0",
        "amps": 20,
        "colour_hex": "#c8102e"
@@ -13635,7 +13635,7 @@
    "status": "HOME BUILD",
    "end_a": "Relay pin 87, 6.3 x 0.8 mm",
    "end_b": "Ring Panduit PN10-56R-D (2151 charger stud, M8)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "Charger relay pin 87 (6.3 mm FASTON)",
     "short": "Relay pin 87",
@@ -13657,7 +13657,7 @@
     ]
    },
    "length_mm": 320.8,
-   "cut_length_mm": 320,
+   "cut_length_mm": 390,
    "gauge": "10 AWG",
    "od_mm": 4.33,
    "colours": [
@@ -13703,7 +13703,7 @@
      "length_mm": 226.7,
      "od_mm": 3.67,
      "od_source": "cable sheet wire F10 (CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival))",
-     "cut_length_mm": 260,
+     "cut_length_mm": 280,
      "gauge": "10 AWG",
      "colours": [
       "black (1332 -001)"
@@ -13716,7 +13716,7 @@
        "awg": 10,
        "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
        "colour": "black (1332 -001)",
-       "cut_length_mm": 260,
+       "cut_length_mm": 280,
        "tolerance": "+10/-0",
        "amps": 20,
        "colour_hex": "#1a1a1a"
@@ -14298,9 +14298,9 @@
    ],
    "sheet_name": "P2 charger -, Christopher builds",
    "status": "HOME BUILD",
-   "end_a": "Ferrule (NPB-360-12TB V- screw terminal)",
+   "end_a": "Bare strands, strip 12 to 13 (NPB-360-12TB V- screw terminal)",
    "end_b": "Ring Panduit PN10-56R-D (shunt node B, M8, bottom of the stack)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "Charger NPB-360-12TB V- screw terminal, bare strands 12-13 mm, 1.5 N·m",
     "short": "Charger V-",
@@ -14322,7 +14322,7 @@
     ]
    },
    "length_mm": 226.7,
-   "cut_length_mm": 260,
+   "cut_length_mm": 280,
    "gauge": "10 AWG",
    "od_mm": 3.67,
    "colours": [
@@ -14370,22 +14370,38 @@
      "length_mm": 211.0,
      "od_mm": 3.67,
      "od_source": "cable sheet wire F10 (CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival))",
-     "cut_length_mm": 310,
+     "cut_length_mm": [
+      280,
+      340
+     ],
      "gauge": "10 AWG",
      "colours": [
+      "red (1332 -004)",
       "red (1332 -004)"
      ],
      "conductors": [
       {
-       "pin": "TB1 red",
-       "signal": "INV +",
+       "pin": "red, lower",
+       "signal": "INV + lower",
        "lands_on": "stud",
        "awg": 10,
        "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
        "colour": "red (1332 -004)",
-       "cut_length_mm": 310,
+       "cut_length_mm": 340,
        "tolerance": "+10/-0",
-       "amps": 41,
+       "amps": 20.5,
+       "colour_hex": "#c8102e"
+      },
+      {
+       "pin": "red, upper",
+       "signal": "INV + upper",
+       "lands_on": "stud",
+       "awg": 10,
+       "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
+       "colour": "red (1332 -004)",
+       "cut_length_mm": 280,
+       "tolerance": "+10/-0",
+       "amps": 20.5,
        "colour_hex": "#c8102e"
       }
      ],
@@ -14955,22 +14971,38 @@
      "length_mm": 271.6,
      "od_mm": 3.67,
      "od_source": "cable sheet wire F10 (CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival))",
-     "cut_length_mm": 310,
+     "cut_length_mm": [
+      280,
+      340
+     ],
      "gauge": "10 AWG",
      "colours": [
+      "red (1332 -004)",
       "red (1332 -004)"
      ],
      "conductors": [
       {
-       "pin": "TB1 red",
-       "signal": "INV +",
+       "pin": "red, lower",
+       "signal": "INV + lower",
        "lands_on": "stud",
        "awg": 10,
        "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
        "colour": "red (1332 -004)",
-       "cut_length_mm": 310,
+       "cut_length_mm": 340,
        "tolerance": "+10/-0",
-       "amps": 41,
+       "amps": 20.5,
+       "colour_hex": "#c8102e"
+      },
+      {
+       "pin": "red, upper",
+       "signal": "INV + upper",
+       "lands_on": "stud",
+       "awg": 10,
+       "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
+       "colour": "red (1332 -004)",
+       "cut_length_mm": 280,
+       "tolerance": "+10/-0",
+       "amps": 20.5,
        "colour_hex": "#c8102e"
       }
      ],
@@ -15663,11 +15695,11 @@
      ]
     }
    ],
-   "sheet_name": "P3 inverter +, Christopher builds",
-   "status": "BLOCKED",
-   "end_a": "Anderson 1327 red, PP45",
-   "end_b": "Ring Panduit PN10-56R-D (2151 inverter stud, M8)",
-   "sheet_rev": "AG",
+   "sheet_name": "P3 inverter +, two wires, Christopher builds",
+   "status": "HOME BUILD",
+   "end_a": "2 x Anderson 1327 red, PP45 (both red contacts of the inverter's DC input)",
+   "end_b": "2 x ring Panduit PN10-56R-D (2151 inverter stud, M8)",
+   "sheet_rev": "AH",
    "from": {
     "text": "Inverter NTS-400P DC +, upper socket (Anderson PP45 1327 red)",
     "short": "Inverter DC +, upper",
@@ -15690,6 +15722,8 @@
    },
    "length_mm": 482.6,
    "colours": [
+    "red (1332 -004)",
+    "red (1332 -004)",
     "red (1332 -004)",
     "red (1332 -004)"
    ]
@@ -15735,22 +15769,38 @@
      "length_mm": 218.0,
      "od_mm": 3.67,
      "od_source": "cable sheet wire F10 (CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival))",
-     "cut_length_mm": 160,
+     "cut_length_mm": [
+      170,
+      290
+     ],
      "gauge": "10 AWG",
      "colours": [
+      "black (1332 -001)",
       "black (1332 -001)"
      ],
      "conductors": [
       {
-       "pin": "TB1 black",
-       "signal": "INV -",
+       "pin": "black, lower",
+       "signal": "INV - lower",
        "lands_on": "node B",
        "awg": 10,
        "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
        "colour": "black (1332 -001)",
-       "cut_length_mm": 160,
+       "cut_length_mm": 170,
        "tolerance": "+10/-0",
-       "amps": 41,
+       "amps": 20.5,
+       "colour_hex": "#1a1a1a"
+      },
+      {
+       "pin": "black, upper",
+       "signal": "INV - upper",
+       "lands_on": "busbar M4",
+       "awg": 10,
+       "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
+       "colour": "black (1332 -001)",
+       "cut_length_mm": 290,
+       "tolerance": "+10/-0",
+       "amps": 20.5,
        "colour_hex": "#1a1a1a"
       }
      ],
@@ -16335,22 +16385,38 @@
      "length_mm": 94.5,
      "od_mm": 3.67,
      "od_source": "cable sheet wire F10 (CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival))",
-     "cut_length_mm": 160,
+     "cut_length_mm": [
+      170,
+      290
+     ],
      "gauge": "10 AWG",
      "colours": [
+      "black (1332 -001)",
       "black (1332 -001)"
      ],
      "conductors": [
       {
-       "pin": "TB1 black",
-       "signal": "INV -",
+       "pin": "black, lower",
+       "signal": "INV - lower",
        "lands_on": "node B",
        "awg": 10,
        "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
        "colour": "black (1332 -001)",
-       "cut_length_mm": 160,
+       "cut_length_mm": 170,
        "tolerance": "+10/-0",
-       "amps": 41,
+       "amps": 20.5,
+       "colour_hex": "#1a1a1a"
+      },
+      {
+       "pin": "black, upper",
+       "signal": "INV - upper",
+       "lands_on": "busbar M4",
+       "awg": 10,
+       "wire": "CNC Tech 1332-10 FEP: 10 AWG 41/26 tinned Cu, UL1332 300 V 200 C, OD 3.68 listed (⚠️ measure on arrival)",
+       "colour": "black (1332 -001)",
+       "cut_length_mm": 290,
+       "tolerance": "+10/-0",
+       "amps": 20.5,
        "colour_hex": "#1a1a1a"
       }
      ],
@@ -16598,11 +16664,11 @@
      ]
     }
    ],
-   "sheet_name": "P4 inverter -, Christopher builds",
-   "status": "BLOCKED",
-   "end_a": "Anderson 1327G6 black, PP45",
-   "end_b": "Ring Panduit PN10-56R-D (shunt node B, M8, stacked on C12's ring)",
-   "sheet_rev": "AG",
+   "sheet_name": "P4 inverter -, two wires, Christopher builds",
+   "status": "HOME BUILD",
+   "end_a": "2 x Anderson 1327G6 black, PP45 (both black contacts of the inverter's DC input)",
+   "end_b": "Ring Panduit PN10-56R-D (node B, M8, on C12's ring) and ring Panduit PN10-8R-L (M4 screw in the negative busbar)",
+   "sheet_rev": "AH",
    "from": {
     "text": "Inverter NTS-400P DC -, upper socket (Anderson PP45 1327G6 black)",
     "short": "Inverter DC -, upper",
@@ -16625,6 +16691,8 @@
    },
    "length_mm": 312.5,
    "colours": [
+    "black (1332 -001)",
+    "black (1332 -001)",
     "black (1332 -001)",
     "black (1332 -001)"
    ]
@@ -16671,8 +16739,8 @@
      "od_mm": 6.6,
      "od_source": "modelled bundle envelope (harness17 rb(): 0.6 d sqrt(n) + 0.3)",
      "cut_length_mm": [
-      320,
-      430
+      350,
+      460
      ],
      "gauge": "18 AWG",
      "colours": [
@@ -16688,7 +16756,7 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "black (3075 BK005)",
-       "cut_length_mm": 320,
+       "cut_length_mm": 350,
        "tolerance": "+10/-0",
        "amps": 5,
        "colour_hex": "#1a1a1a"
@@ -16700,7 +16768,7 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "white (3075 WH005)",
-       "cut_length_mm": 320,
+       "cut_length_mm": 350,
        "tolerance": "+10/-0",
        "amps": 5,
        "colour_hex": "#f2f2f2"
@@ -16712,7 +16780,7 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "green/yellow (3075 GY005)",
-       "cut_length_mm": 430,
+       "cut_length_mm": 460,
        "tolerance": "+10/-0",
        "amps": 5,
        "colour_hex": "#8db600"
@@ -17151,7 +17219,7 @@
    "status": "HOME BUILD",
    "end_a": "Schurter 3-144-633 (6100-3) inlet bought under C17 (its PE lead soldered there): L / N soldered and booted on its 3.5 x 0.8 lugs",
    "end_b": "L-com ACPWRC-C13LR right-angle C13 (buy it), screw clamps 14-18 AWG; PE tail to C17's lid splice ring",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "Lid IEC C14 inlet Schurter 6100-3 (3-144-633), L and N soldered and booted (150 mm service loop)",
     "short": "Lid inlet L / N",
@@ -17221,7 +17289,10 @@
      "length_mm": 64.8,
      "od_mm": 6.6,
      "od_source": "modelled bundle envelope (harness17 rb(): 0.6 d sqrt(n) + 0.3)",
-     "cut_length_mm": 270,
+     "cut_length_mm": [
+      280,
+      300
+     ],
      "gauge": "18 AWG",
      "colours": [
       "black (3075 BK005)",
@@ -17236,7 +17307,7 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "black (3075 BK005)",
-       "cut_length_mm": 270,
+       "cut_length_mm": 280,
        "tolerance": "+10/-0",
        "amps": 4,
        "colour_hex": "#1a1a1a"
@@ -17248,7 +17319,7 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "white (3075 WH005)",
-       "cut_length_mm": 270,
+       "cut_length_mm": 280,
        "tolerance": "+10/-0",
        "amps": 4,
        "colour_hex": "#f2f2f2"
@@ -17260,7 +17331,7 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "green/yellow (3075 GY005)",
-       "cut_length_mm": 270,
+       "cut_length_mm": 300,
        "tolerance": "+10/-0",
        "amps": 4,
        "colour_hex": "#8db600"
@@ -17439,7 +17510,7 @@
    "status": "RELEASED",
    "end_a": "JST VHR-6N (to NTS-400P CN500)",
    "end_b": "Three free ends, stripped 6 and tinned, no terminal (the customer solders them onto the outlet's lugs)",
-   "sheet_rev": "AG",
+   "sheet_rev": "AH",
    "from": {
     "text": "Inverter NTS-400P CN500 AC output (JST VHR-6N)",
     "short": "Inverter CN500",
@@ -17461,7 +17532,10 @@
     ]
    },
    "length_mm": 64.8,
-   "cut_length_mm": 270,
+   "cut_length_mm": [
+    280,
+    300
+   ],
    "gauge": "18 AWG",
    "od_mm": 6.6,
    "colours": [
@@ -17880,7 +17954,7 @@
      "length_mm": 111.6,
      "od_mm": 2.83,
      "od_source": "cable sheet wire A18 (Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82)",
-     "cut_length_mm": 310,
+     "cut_length_mm": 370,
      "gauge": "18 AWG",
      "colours": [
       "green/yellow (3075 GY005)"
@@ -17893,7 +17967,7 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "green/yellow (3075 GY005)",
-       "cut_length_mm": 310,
+       "cut_length_mm": 370,
        "tolerance": "+10/-0",
        "amps": 5,
        "colour_hex": "#8db600"
@@ -18215,7 +18289,7 @@
      "length_mm": 72.2,
      "od_mm": 2.83,
      "od_source": "cable sheet wire A18 (Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82)",
-     "cut_length_mm": 110,
+     "cut_length_mm": 125,
      "gauge": "18 AWG",
      "colours": [
       "green/yellow (3075 GY005)"
@@ -18228,8 +18302,8 @@
        "awg": 18,
        "wire": "Alpha Wire 3075: 18 AWG 16/30, UL1015 600 V 105 C, OD 2.82",
        "colour": "green/yellow (3075 GY005)",
-       "cut_length_mm": 110,
-       "tolerance": "+10/-0",
+       "cut_length_mm": 125,
+       "tolerance": "-0/+5",
        "amps": 5,
        "colour_hex": "#8db600"
       }
@@ -18861,8 +18935,8 @@
    "sheet_name": "A3 PE bond leads: lid splice + inlet (D58), Christopher builds",
    "status": "HOME BUILD",
    "end_a": "PE splice ring TE 35605 on the lid PEM FH-M4-12 stud; M3 rings on the wall S-M3-0 nuts",
-   "end_b": "Inlet: Schurter 3-144-633 (6100-3) IEC C14, bought with C17, PE lead soldered + booted on its PE lug; outlet G lug (soldered); front-plate FH-M4-12 stud; bond nuts",
-   "sheet_rev": "AG",
+   "end_b": "Schurter 3-144-633 inlet PE lug and outlet G lug (soldered); front-plate FH-M4-12 stud; bond nuts",
+   "sheet_rev": "AH",
    "from": {
     "text": "PE splice ring TE 35605 on the lid FH-M4-12 stud",
     "short": "Earth point (lid stud)",
