@@ -12,3 +12,5 @@ Written by `watch-for` from the live list; don't edit. Each line can be set up a
   - `watch-for mail 'PCBWay sponsorship mail (Liam)' --from pcbway.com`
 - **W-31** PCB-30: reask Chris with the PCBWay and NextPCB cable prices side by side; draft the promised mail to NextPCB
   - `watch-for time 'PCB-30: reask Chris with the PCBWay and NextPCB cable prices side by side; draft the promised mail to NextPCB' --at '2026-12-28 09:00'`
+- **W-39** final-mech and final-build should be done: check main-battery's result, update cable drawings if one changed, then post on PCB-30 that they match the reviewed model
+  - `watch-for time 'final-mech and final-build should be done: check main-battery'"'"'s result, update cable drawings if one changed, then post on PCB-30 that they match the reviewed model' --at '2026-12-24 05:15'`
