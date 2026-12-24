@@ -397,9 +397,9 @@ pic("22d_signal_leads_rear", "Signal leads at the rear and the +y edge: J6, J7, 
     [n for n in SB if n != "bms_hdr_j8"], view=(-0.7, 0.55, 1.0), focal=(-40, 5, 300), dist=560, sub="Grey: already in place. Shell and power leads hidden.",
     labels=[("w_h3_relay_85", "Relay 85, J6"), ("w_h3_relay_86", "Relay 86, J6"), ("w_h5_acsense_a", "Sense wire, relay 30, J6"), ("w_h3_cn301", "Inverter remote, J7"), ("w_h4_btn", "Button lead, J8"), ("w_h2b_chassis", "Chassis lead"), ("w_h7_coax", "Antenna coax"), ("w_h6_fan", "Fan lead")])
 EARTH = ["w_pe_bf", "w_pe_la", "w_pe_lb", "w_a3_pe_ch", "w_a3_pe_in", "w_a3_pe_out", "w_a1_pe"] + FPE + RPE + WALLPE + ["lid_pe_*"]
-pic("22e_earth_leads", "Earth leads: plates, body walls and the splice under the lid", EARTH, ["plate_front", "plate_rear", "body_half_B", "panel_inlet_iec_c14", "panel_outlet_*"], view=(-0.35, -1.0, 0.75), focal=(5, 10, 300), dist=640,
+pic("22e_earth_leads", "Earth leads: plates, body walls and the lid's earth stud", EARTH, ["plate_front", "plate_rear", "body_half_B", "panel_inlet_iec_c14", "panel_outlet_*"], view=(-0.35, -1.0, 0.75), focal=(5, 10, 300), dist=640,
     clip=((0, 0, -1), (0, 0, 270), ("plate_front", "plate_rear", "body_half_B")), sub="Body half A, lid, module and decks are hidden. Drawn above z 270 mm only.",
-    labels=[("w_pe_bf", "Jumper, front plate to body B"), ("w_pe_la", "Jumper, rear plate to body A"), ("w_pe_lb", "Jumper, rear plate to body B"), ("w_a3_pe_ch", "Chassis lead, front stud to splice"), ("lid_pe_barrel", "Splice ring on the lid"), ("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet")])
+    labels=[("w_pe_bf", "Jumper, front plate to body B"), ("w_pe_la", "Jumper, rear plate to body A"), ("w_pe_lb", "Jumper, rear plate to body B"), ("w_a3_pe_ch", "Chassis lead, front stud to lid stud"), ("lid_pe_nut", "Lid earth stud, four rings"), ("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet")])
 pic("22f_mains_leads", "Mains leads: charger to inlet, inverter to outlet", ["w_a1_ac_in", "w_a1_ac_rib", "w_a1_pe", "w_a2_*", "plug_c13", "plug_cn500", "panel_inlet_iec_c14", "panel_outlet_*"], BASE, view=(1.0, 0.85, 0.6), focal=(110, 35, 285), dist=380,
     sub="Lid, BMS board and shell are hidden.", col={"panel_inlet_iec_c14": ("#4A4A50", 0.3, 1), "panel_outlet_nema515": ("#4A4A50", 0.3, 1)},
     labels=[("w_a1_ac_in", "Charger mains lead"), ("plug_c13", "C13 in the charger"), ("w_a2_ac_out", "Outlet lead"), ("plug_cn500", "CN500 on the inverter"), ("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet")])
@@ -421,8 +421,8 @@ pic("24b_main_fuse_order", "Main fuse stud and strap foot, pulled apart: fuse, s
 LIDW = ["w_a3_pe_in", "w_a3_pe_out", "w_a1_pe"]
 pic("25a_lid_inside", "Lid from inside, front edge right: every part that stays on it", LID + LIDW, view=(0.0, -0.45, -1.0), focal=(5, 0, 330), dist=640, sub="Seen from below: the −y edge is up. Leads that cross to the pack are not drawn.",
     col={"panel_inlet_iec_c14": ("#4A4A50", 0.3, 1), "panel_outlet_nema515": ("#4A4A50", 0.3, 1), "panel_pushbutton": ("#8A8D93", 0.5, 1)},
-    labels=[("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet"), ("lid_pe_barrel", "Earth splice ring"), ("panel_pushbutton", "Wake button"), ("ant_bulkhead", "Antenna jack"), ("lid", "Lid")])
-pic("25b_lid_corner", "Front corner of the lid from inside: inlet, outlet lugs and earth splice", LID + LIDW + ["w_a2_l", "w_a2_n", "w_a2_fg"], view=(-0.75, -0.5, -0.9), focal=(152, 28, 322), dist=200, sub="Seen from below and behind.",
+    labels=[("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet"), ("lid_pe_nut", "Earth stud"), ("panel_pushbutton", "Wake button"), ("ant_bulkhead", "Antenna jack"), ("lid", "Lid")])
+pic("25b_lid_corner", "Front corner of the lid from inside: inlet, outlet lugs and earth stud", LID + LIDW + ["w_a2_l", "w_a2_n", "w_a2_fg"], view=(-0.75, -0.5, -0.9), focal=(152, 28, 322), dist=200, sub="Seen from below and behind.",
     col={"panel_inlet_iec_c14": ("#4A4A50", 0.3, 1), "panel_outlet_nema515": ("#4A4A50", 0.3, 1)},
     labels=[("panel_inlet", "Inlet"), ("panel_outlet_nema515", "Outlet"), ("panel_outlet_hs_l", "L lug under heat-shrink"), ("panel_outlet_hs_n", "N lug under heat-shrink"), ("w_a2_fg", "G lug lead"), ("lid_pe_nut", "Splice nut"), ("lid_pe_barrel", "Splice sleeve")])
 def mk26(M):
