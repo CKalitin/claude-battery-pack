@@ -161,7 +161,7 @@ Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, 
 
 **Left out on purpose (24 Dec 2026):** the 1 kHz resistance check, the parallel balance to 3.65 V, the discharge back to 30–40 % and the bench capacity test. They need a resistance meter, a load and more than 100 hours at 10 A, and the cells are new, from one batch and at one voltage. In their place:
 - the BMS balances the pairs in use (about 50 mA: 1 % of a pair, 2.1 Ah, takes about 42 h), so usable capacity starts a little low and rises over the first weeks;
-- the first full charge and the 1 h, 400 W load test (README step 17b) log all four pair voltages. The first pair to reach the top or bottom, and any pair that sags more than the others, shows a weak cell.
+- the first full charge and the 1 h, 400 W load test (README steps 19 and 20) log all four pair voltages. The first pair to reach the top or bottom, and any pair that sags more than the others, shows a weak cell.
 
 ## 8. Open items
 - ✓ T4 closed (EVE rev E Tables 2, 13). New: firmware burst limit follows the Table 13 MAP (≥ 30 % SOC, ≥ 10 ℃ for 500 A).
