@@ -1,5 +1,5 @@
-Current task: safety hunt (FW-8): three helpers running: fixes in the pack firmware (hunt 1), fixes in bring-up, auto-off and pages (hunt 2), host tests for the ESP-side files
-Blockers: none for the fixes; Chris decides FW-9 (BQ host watchdog) and FW-10 (safety timers)
-Next step: join the fixes, fresh review, all tests and three builds, then results to ops, bench steps to main-battery and pcb
-Last result: hunt 2 done: 0 critical, 1 high (bring-up console), 5 medium, 8 low; 42 of 44 removed protections in the ESP-side files went unnoticed; nothing run on hardware
-Idle-ok: the three helpers wake me when they finish
+Current task: safety hunt (FW-8): two helpers fix the review and host-test findings (pack firmware; bring-up console and page)
+Blockers: none for the fixes; Chris decides MB-60, MB-61, FW-9, FW-10, FW-7
+Next step: both reports, then a fresh Opus review of everything incl. the 21 removals judged harmless, all tests, builds off/on/bu/rt, commit, results to ops, pcb, main-battery
+Last result: host tests of the real ESP files run (40 of 44 removals caught, 4 harmless); bring-up review refused v1 (2 major); work in progress saved on branch firmware-wip 16:38; nothing run on hardware
+Idle-ok: the two helpers wake me when they finish

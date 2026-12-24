@@ -59,7 +59,17 @@ From the vector data of MEAN WELL's derating curve (NTS-400P-SPEC 2026-03-26, pa
 - **What the model can't say:** how much of the 18 CFM reaches the inverter's DC end (it faces the charger and the inverter, and 61 of the inverter's 100 mm width); recirculation with no front exhaust. ⚠️ Bench test at 400 W.
 - **Losing options** (all in MB-13): 50 × 15 (10.8 CFM), 60 × 15 (14.7 CFM, moves the flex connector), 120 × 15 (28.7 CFM, case 14 mm longer), 80 × 25 (does not fit), 80 off-centre.
 
-## Fan fed from the pack instead of the inverter (24 Dec 2026, asked by ops; in review with pcb and firmware, not in the design)
+## Fan fed from the pack instead of the inverter (24 Dec 2026, asked by ops; dropped after firmware's review)
+
+**Result: not done. The fan stays on the inverter's CN100, cable C09 as quoted.** What firmware found by reading its code (not simulated or measured):
+
+- **Fan across the coil: an open coil would look healthy.** The board finds one only at rest, from the coil's low side being low. The fan pulls that line up, so the check is lost, at boot and after every opening. With open contacts and no load the page would say "closed" for about 37 s; with the charger running, until the wall power goes.
+- **Fan behind the contactor: precharge fails.** 1.7 to 2.6 V across R911 never gets under the 1.0 V limit, and the self-test fails too.
+- **It wouldn't raise the current limit anyway.** The firmware can't see whether a fan turns, and a failed fan is silent, so the limit has to hold without airflow with or without this change.
+
+**If the temperature run shows that airflow is needed:** the feed may touch neither the coil's low side nor LOAD+. One idea, not worked out ⚠️: from the fused B+ through a thermal switch at the strap. A switch stuck closed would draw about 4 Ah a day from a pack that is off. A fan output with a speed signal on the next board version would also let the firmware see the fan.
+
+The proposal as it was reviewed:
 
 **Why:** the inverter's CN100 stops the fan in its power saving mode, so a DC-only load probably gets no airflow. At 175 A in a 25 °C room that is 112 °C at the hottest joint against 87 °C with the fan (docs/power-train.md).
 
@@ -71,9 +81,12 @@ From the vector data of MEAN WELL's derating curve (NTS-400P-SPEC 2026-03-26, pa
 | Fuse | coil pick-up 3.9 A for 75 ms plus fan 0.26 A max, under 5 A |
 | Fan voltage | rated 10.8 to 13.2 V, starts at 7 V (Same Sky CFM-80CF). Pack 14.2 V at the end of a charge; two diodes at about 0.7 V each ⚠️ leave 12.8 V, 13.2 V at the 14.6 V limit, 10.6 V at a 12.0 V pack, just under its range |
 | Coil | Sensata: "No external diodes should be added across the coil." These two point the other way: they block the opening kick, so the contactor opens as before. Without them the kick would reach the fan backwards |
-| Sleeve | CWT-9002 takes 1250 to 3500 CMA; 22 AWG twice plus the fan's 26 AWG is about 1540 |
+| Sleeve | CWT-9002 takes 1250 to 3500 CMA; 22 AWG twice plus the fan's 26 AWG is about 1540. The GV14 lead's gauge is unconfirmed ⚠️: about 1914 if it is 20 AWG, 3477 if 16 AWG, almost the limit (harness, 24 Dec) |
+| Wire in the sleeve | TE's CWT-9002 drawing asks for wire rated ≥ 85 °C. **The fan's own leads are UL1007, 80 °C, so they may not go into the sleeve.** Both, black too, first join a short piece of ≥ 105 °C wire, and that piece goes into the sleeve |
 | Draw | 0.17 A typical, 0.26 A max, about 2.2 W, only while the contactor is closed; the coil holds at 0.23 A |
 
 **Alternatives, not chosen:** a tap behind the contactor with its own fuse (probably blocks precharge: 0.17 to 0.26 A through R911, 10 Ω, is 1.7 to 2.6 V, and `pack_core.c` wants LOAD+ within 1.0 V in 600 ms ⚠️ firmware to confirm; also two more rings on the power studs); a spare board output (none found); a thermal switch at the strap (one more part, whose failure is silent; saves only the 2.2 W).
 
 **Open:** ⚠️ the fan's leads (300 ± 10 mm) probably need about 100 mm more, which the diode piece can give, route not drawn; ⚠️ the fan is then spliced to the bay and no longer unplugs; ⚠️ release time with a diode shorted; ⚠️ an open coil could look healthy to the board's coil sense, because the fan also pulls that line up; ⚠️ a failed fan is still silent, so 175 A must stay survivable without airflow.
+
+**What it changes in the orders if accepted** (harness, 24 Dec): cable C09 as quoted (rev X, vendor buys the fan) drops out: USD 110.19 at NextPCB, USD 38.08 at PCBWay, both before shipping, no order placed. The fan (Same Sky CFM-8015CF-130-301), the fuse with its holder and the two 1N4007 then have to be bought. **To keep the hand work off the build night, a new C09 made by a vendor is preferred:** fan with fuse, diodes and two ≥ 105 °C tails already fitted, so only the two sleeve joints of C04 are left, which are made anyway. No quote for that yet.

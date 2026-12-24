@@ -57,7 +57,7 @@ If the page stops for more than 2 min, or a press does nothing, do it at once. D
 | Front dark, no fault | the charge isn't known until the first full charge |
 | "charge not known yet", no time left, empty history | the same |
 | "Insulation monitor not calibrated" | it has no zero yet |
-| A limit of 140 A, 157 A for up to 30 s, instead of 175 A | the pack's temperatures aren't measured yet (13.11), and the charge isn't known |
+| A limit below 175 A: 157 A in today's program, 40 A or 140 A if Chris picks that (MB-60 ⚠️ open) | the pack's temperatures aren't measured yet (13.11), and the charge isn't known |
 | The outlet still at pack voltage after the contactor opened | charged capacitors in the inverter |
 
 <!-- src: firmware answers 24 Dec item 3 --> A number above a red E is never normal. It's a real fault.
@@ -93,7 +93,7 @@ A failed close does no harm. The resistor takes at most about 26 J for two tries
 | A pair under 2.90 V for 5 s | opens the contactor, no fault | charge it |
 | A pair under 2.78 V for 2 s | the chip trips, fault 16; closes again only once every pair is at 3.00 V | charge it as in 14.9 |
 | Charge current over 25 A for 2 s | stops the charge until the next restart | pull the wall cord |
-| Current out over 157 A for 1 s, or over 140 A for up to about 30 s ⚠️ first pack program, not built yet | opens the contactor, no fault | find the load |
+| Current out over 157 A for 1 s; less if a lower limit is chosen (MB-60 ⚠️ open) | opens the contactor, no fault | find the load |
 | Cells over 60 °C or board over 70 °C, 2 s | opens the contactor, fault 24 | let it cool, find out why |
 | Cells under 2 °C or over 50 °C | doesn't charge; starts only from 4 to 48 °C | wait |
 | Board over 45 °C while charging | pauses, goes on under 40 °C | nothing |
@@ -447,7 +447,7 @@ Also stop if the page is gone for 2 min, or if anything smells.
 **Hot rooms:** the joints get hotter by as much as the room does. Hottest room for this current is your room plus 100 minus the hottest of probes 1 to 3: `____ °C`.
 **If it's wrong:** the hottest joint is the bad one: J1 out, strap out, both faces clean, Ox-Gard at the foot only, foot **8 N·m** and stud nut **7.5 N·m** again. Then the same step once more.
 
-**The program limits this too.** The first pack program allows **140 A**, and up to 157 A for 30 s at most. For the 150 A and 175 A steps you turn on a test setting on the page: signed in, with an "are you sure". It clears at every restart, so look at the limit the page shows before each step. ⚠️ Not built yet: the exact clicks come with the program, and the 175 A step also needs the charge level, which today's program doesn't pass on. <!-- src: firmware agent, 24 Dec, message 1794 --> <!-- src: main.c soc_pct = -1; pack_core.c cmap_x100 0.75C, PC_OVER_MS 1000 --> **Nothing above 175 A, not even for seconds,** until a program that remembers earlier bursts is on the board and tested: today's forgets them each time the contactor closes. <!-- src: pack_core.c:200, 24 Dec -->
+**The program limits this too.** Today's program opens above **157 A**. Chris still has to choose the limit until this run has passed (MB-60 ⚠️ open): 40 A, unlocked step by step on the page before each step here, or 140 A from the start with the steps above it unlocked. Either way, look at the limit the page shows before each step. ⚠️ Not built yet: the exact clicks come with the program. **The 175 A step also needs the charge level,** which today's program doesn't pass on, and the pack charged high enough for the cell maker's table to allow it. <!-- src: firmware agent, 24 Dec, messages 1794, 1812, 1814 --> <!-- src: main.c soc_pct = -1; pack_core.c cmap_x100 0.75C, PC_OVER_MS 1000 --> **Nothing above 175 A, not even for seconds,** until a program that remembers earlier bursts is on the board and tested: today's forgets them each time the contactor closes. <!-- src: pack_core.c:200, 24 Dec -->
 
 ### 13.12 Settings that need the finished pack
 *firmware bring-up notes · 30 min, after 1 h at rest · live: inside the pack only*
@@ -485,7 +485,7 @@ Two of the board's settings can only be measured in the finished pack. Neither c
 Say this to anyone who asks, and don't use the pack as if it weren't true.
 
 - The firmware has never run in a pack. Its limits come from data sheets and simulation.
-- 175 A continuous: designed for and calculated, never run, until 13.11 has passed. A 300 A burst: likely but not guaranteed by the main fuse, which could open early. <!-- src: docs/power-train.md; MB-21 -->
+- 175 A continuous: designed for and calculated, never run, until 13.11 has passed. A 300 A burst: the first pack program doesn't allow it, whatever is chosen on MB-60. Later, likely but not guaranteed by the main fuse, which could open early. <!-- src: docs/power-train.md; MB-21 -->
 - A real short circuit. The contactor may weld before the fuse has cleared it, and close to the main fuse the current may be more than the fuse can break. <!-- src: docs/fuses.md section 7; README GV141 note -->
 - 60 °C, frost, rain, dust, vibration in a car. It isn't waterproof: the grills are open.
 - A drop. The design holds 5 g, about a hard set-down. <!-- src: README "A dropped pack is out of service" -->
