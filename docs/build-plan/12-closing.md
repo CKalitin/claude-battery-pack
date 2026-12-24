@@ -177,6 +177,8 @@ From here the strap is live, all the way to the contactor.
 
 **Have ready:** the button on its cable C07 (from section 7); the antenna cable, already on the board (from section 11), its jack loose.
 
+**Stop if** a USB cable is in the board, or if the box "pack program" in 11.20 is empty: a bench program can close the contactor on real cells without charging the capacitors first. <!-- src: bringup.md a3f7ae3a -->
+
 1. Peel the Kapton off J1's fingers, without letting them touch metal.
 2. **Right way round:** lift the lever of J201. The side marked "THIS SIDE FACES THE BOARD" goes down, the flex lies flat with no twist. Slide it in with two fingers, straight, until it stops, then close the lever.
 3. Look along it from the side: level, not tilted, the same depth left and right. Add one to the J1 tally.

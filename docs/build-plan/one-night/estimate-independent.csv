@@ -1,0 +1,112 @@
+step|lane|likely|bad|basis
+S0|AB|12|20|added: carry parts in, light, print sheet, kettle; not in the list
+2.1|AB|10|15|one talk, rings, glasses, breaker, never-touch list
+2.5|B|22|35|3 sockets, 2 bits, adaptor chain, 2 spanners, 2 layers each, look for gaps
+3.1|A|14|25|about 40 tools against one page
+3.4a|A|8|14|3 sockets, depth by caliper against 10 joints
+3.7|A|10|16|trays, dirty table, lid box of 420 mm
+5.1|A|22|35|8 cells x 2.5 min: lift, six sides, vent, studs, log
+5.2|A|16|25|8 cells, both polarities, 3 decimals, tape mark
+5.3|A|5|9|four differences, positions on cells
+8.1|A|18|32|clip, slide switch, trim, second start, tape; B in room
+8.3|A|28|46|ohms, wire 4 leads and 3 clips, 3 readings each with supply off between
+8.7|A|9|16|coil ohms, click, push-on try
+8.9|A|7|11|3 studs, 3 fuses by beep
+8.11|A|6|10|clip, paper strip, mark
+4.3|B|4|8|slip and part number
+4.4|B|18|32|62 kinds of bag against slip
+4.5|B|4|7|3 fuses, 2 blocks, 3 nuts run down
+4.8|B|8|14|about 20 lines
+4.9|B|17|28|33 lines, bags opened
+4.11|A|28|42|37 pieces unwrapped, bends, 13 inserts
+4.12|A|14|26|6 fits, calipers, lid on halves
+6.15|A|5|9|3 ring tags, wrap red ring
+6.22|A|3|6|3 positions empty, look
+6.new|A|26|42|15 wires at 1.7 min: label, colour, ring, tug, beep
+9.1|A|7|11|3 marks, 2 plates turned the right way
+9.2a|A|12|20|4 threads, 2 bits, 3 stages on M4
+9.3|B|26|42|14 threads by tap at 1.6 min, brush
+9.4|B|34|52|9 parts, both faces, wipe, bag
+9.5|B|22|36|5 strips, 3 rounds cut out
+9.6|A|24|40|8 nuts on edge, ruler, some filing, 16 strips
+9.7|A|6|10|4 standoffs, ruler
+9.8|A|10|17|2 rings at set angles, 1.6 N.m, coil taped
+9.9|B|26|42|2 halves, 4 pads by ruler, 2 joints at angle, A looks
+9.10|AB|14|25|plate held, 1 parking stack, 1 earth joint
+9.11|AB|22|38|3 parking stacks, 2 halves joined, 4 gaps measured
+9.12|A|16|28|2 stacks from inside the shell, 3 sleeve angles
+9.14|A|26|42|3 bars dry, 3 bolts, tape, turn over, glue
+9.15|A|10|17|1 nut 8.1 N.m, shunt, cable coil
+9.16|A|17|30|flatness, 2 springs from below, 2 nuts in turns
+9.17|A|19|32|2 contacts, 6 loose parts, 2 nuts, housing, meter
+9.18|A|4|6|2 ends, coil taped
+9.19|A|6|9|shake, 2 drops, look
+6.25*|A|24|42|added: C04 spliced to contactor leads (2 solder sleeves, trial, pull); not in the list, J4 needs it
+9.20|B|48|80|9 posts, 2 brackets, 2 terminals, plug, 4 fasteners, wires coiled; A checks V+/V-
+9.21|B|42|70|4 taps in G10, 8 post ends, 4 posts, inverter, trial fit
+9.23|A|28|46|4 nuts, Kapton, 10 A for 60 s at 4 points with clips moved
+10.1|A|8|14|dots on cardboard, 5 bars laid
+10.2|B|46|75|4 hacksaw cuts in stainless, 8 bevels, 4 nylon nuts on; 25 less with cut-off wheel
+10.3|AB|32|55|8 cells metered, 9 spacers, 4 rods, 4 nuts started
+10.4|A|36|60|running torque x4, 2 passes, 4 distances, 8 stripes
+10.5|A|5|10|film over 16 studs, 2 tapes
+10.6|AB|36|70|2 bars, 4 standoffs, deck lowered twice, 4 screws twice
+10.7|A|14|22|8 readings, 4 differences, 12 boxes
+10.8|AB|46|75|3 bars, 12 nuts x 2 stages, 24 washers, about 18 readings, 6 cover moves
+10.9|A|22|36|2 bars wrapped, 4 nuts, 4 readings
+10.10|A|28|48|5 screws, 5 cover moves, 5 pad readings, tail and cover
+10.11|A|24|38|16 nuts, 5 screws, 2 drivers, 5 readings, 4 distances
+10.12|A|12|20|5 volts, 4 to plates, looks
+9.22|B|25|42|5 plugs, 3 rings wrapped, board, 3 screws, J7
+11.1|A|9|15|14 looks, 1 reading
+11.2|AB|24|42|cover, turn, straps, 360 mm down, 4 screws from below, 2 readings
+11.3|A|17|30|2 out, 7 in, 4 leads and flex taped
+11.4|AB|24|42|2 ohm readings, leads parked, lower, 4 screws, 2 ties
+11.5|A|14|25|4 screws by short L-key in a 32 mm gap
+11.6|AB|24|42|2 out, 7 in, lead shaped, 4 trims, 2 blocks out
+11.7|A|16|28|caps, lower, 5 nylon screws, 2 readings
+11.8*|A|3|5|added: 50 A and 30 A fuse on, read aloud; not in the list
+11.9|A|8|14|ring at 9 o'clock, 8 N.m, stripe
+11.10|A|13|21|cover strip, block, 8.1 N.m, 2 readings, Kapton
+11.11|AB|20|36|volt check, 4 washers, lower, 2 leads fed, 4 heads by paper, 3 screws
+11.12|A|13|25|4 push-ons shaped and pushed, 1 screw
+11.13|B|8|15|1 ring, 1 screw, ohms
+11.14|B|17|30|4 thread-cutting screws, 2 leads pressed down
+11.15|A|4|8|tail laid and taped
+11.16|A|8|15|1 ring, 1.2 N.m, 2 distances
+11.17|A|11|18|2 leads led round, 1 nut
+11.18|A|26|45|4 rings at set hours, 2 nuts, plug, 2 ties, meter
+11.19|A|17|30|11 readings with thin probes, 1 ring unwrapped and closed
+11.20|A|23|38|6 plugs, 3 readings, 6 labels
+11.21|B|8|14|plug pressed, tape, jack wrapped
+11.22|B|22|38|10 ties at 2 min, tails counted
+11.23|A|15|25|7 places by torch and mirror, tools counted
+12.10*|AB|8|14|added: lid on its box, C15 and chassis lead brought up; not in the list
+12.12|A|14|26|2 screws, washers, nuts; inlet hangs on 3 leads
+12.14|A|10|20|4 rings on 1 stud, 1.6 N.m, 2 beeps
+12.22|A|5|9|1 plug, look, coil
+12.17|A|20|36|5 paths of 60 s, clips moved, sums
+12.18|AB|13|24|2 tests, clip leads, discharge
+12.20|A|8|14|both sides by torch, count
+12.1|A|17|28|10 readings, 6 looks
+2nd-tight|A|14|22|2151 x2, node A, node B, strap x2; 2 sockets, covers
+12.2|B|14|22|2 layers half overlapped, beep test
+12.3|A|23|38|3 parts, disc spring, 2 nuts, Kapton, 4 readings
+12.4|A|9|16|J1 level, J8
+12.5|A|32|60|wake, self-test, 4 pairs by 2 meters, decay and 1 kohm timing, table
+12.6|AB|9|16|1 close, 3 readings, wait and smell
+12.7|A|5|9|polarity, open, reading falls
+12.11|B|5|10|snap in, 2 latches
+12.13|B|10|28|3 leads to the outlet; bad case is soldering 6.27 after all
+12.15|B|4|7|button, nut
+12.16|B|14|24|cord check, 6 beeps and opens, inlet look
+12.23|B|16|32|2 nylon washers, heat-shrink, Loctite, nut, open test
+12.27|B|7|12|labels
+12.24|A|5|9|one look down 13 boxes
+12.25|AB|18|38|J8, antenna plug, coil, lid on, 6 screws, beep
+12.26|A|3|6|screw on, open test
+13.2|A|10|20|wake, 4 pairs, Wi-Fi walk
+13.3|A|10|16|2 closes, readings
+13.4|A|10|20|bulb and plug, 2 currents compared
+13.13|A|5|9|sheet filled, photo
+END|AB|20|32|added: tools counted, scrap swept, cells' boxes, live sign; not in the list

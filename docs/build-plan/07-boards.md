@@ -4,6 +4,8 @@ At the end of this section the sense flex carries its five thermistors, the LED 
 
 **No cell comes near the board in this section.** It is programmed and tested on the bench, on a supply, and goes into the pack only when 7.40 has passed. Nothing here has ever been done on a real board ⚠️: every step is also a test of the plan.
 
+**Never connect a board with a bench program (the console build) to real cells.** That program can switch the contactor on for up to 5 s, without charging the capacitors first, if the battery chip lost its power while USB stayed plugged in. Only the released pack program goes near a cell. <!-- src: bringup.md a3f7ae3a header; a firmware fix is being made, the rule stays -->
+
 **What can hurt you or the board.** Nothing here is above 15 V, so there is no shock risk. The iron, the hot air and three load resistors burn. The board dies from three mistakes: a plug pulled or pushed with power on, a plug in the wrong header, and + and − swapped on the supply. Of all plugs only the button, J208, may be moved live. <!-- src: lanes/pcb/bms/design/bringup.md intro -->
 
 **How the BMS board lies in front of you.** Parts facing up, five black headers along the edge next to you: J202 on the left, then J204, then J203 and J205 side by side at the right end. J206, J207 and the USB-C socket are on the far edge. J208 and the flex connector J201 are on the left edge. The two fuses are at the right. "Left", "right", "near" and "far" mean this view. <!-- src: bms.kicad_pcb rev C1 positions; note J202, J204, J203, J205 = four headers near edge -->
