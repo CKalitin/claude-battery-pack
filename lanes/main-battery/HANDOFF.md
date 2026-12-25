@@ -9,7 +9,7 @@
 4. DigiKey: after his answers on the shunt plug and ready-made leads, change the cart, new link in MB-28, lift the HOLD.
 5. `~/.cache/scratch-old` and `~/.cache/ringfix`: my old CAD copies; check for anything worth committing, then delete.
 **Current limits:** 40 A until the temperature run (build plan 13.11) has passed; yellow label on the SB175 (12.5, `docs/build-plan/labels.pdf`). The fan probably stands still on DC-only use, so 140 A is recommended until measured (MB-60, MB-61 (8 h charge stop), waiting on Chris). Nothing above 175 A until firmware's burst budget survives a reclose. Heat model: `docs/power-train.md`, `cad/analysis/heat_path/`.
-**Orders:** none paid. SendCutSend (MB-31) ready to pay, USD 1,913.91. DigiKey (MB-28) on HOLD. C02 rev AI: red wire FEP 200 °C and bare ring 170 °C; other rings stay.
+**Orders:** none paid. SendCutSend (MB-31) clean, USD 1,913.91, pay only for charger and inverter INSIDE in three sessions (the power unit changes end plates, decks, g10_bay); MB-54 waits for inside or outside too. DigiKey (MB-28) on HOLD. C02 rev AI: red wire FEP 200 °C and bare ring 170 °C; other rings stay.
 **Uncommitted on purpose:** figure renames and deletions in `docs/build-plan/fig`, `cad/render_build_steps.py`, `cad/draw_build_figs.py`.
 **Paused:** power unit (`cad/analysis/unit/`), pictures.
 **Waiting on Chris:** build choice, MB-60, MB-61 (8 h charge stop), MB-59 (Blue Sea email, not sent), MB-52 orders, MB-56 tools, shunt plug type, PCB-30, MB-29 fuses, ready-made leads, Docan's arrival mail.
