@@ -9,7 +9,7 @@
 **Trap:** the 175 A step needs the charge level in the core, which also unlocks 300 A bursts: lower PC_BURST_CAP_A in the same change. Bursts stay off until main-battery's measured numbers.
 
 **Round 5** (LOAD+ against the sum of the cells, `load_off` per board, 2 s hang images): reviewed twice, on master f5a4fbae.
-**Round 6** is built in the worktree `~/.cache/bms-r6a` (detached at 71741200), part 1 = pack core (A, B, C, D, L, N of round6.md), part 2 = bench console, watchdog table, lights (E, F, G, I, J, K, M) in `~/.cache/bms-r6b` (from master). Progress files r6a_progress.md, r6b_progress.md in `~/.cache/bms-hunt`.
+**Round 6** is merged in `~/.cache/bms-r6` (branch `firmware-wip-r6`). Order and the final lock rule (ops 2176): `~/.cache/bms-hunt/round6.md`; test logs `~/.cache/bms-hunt/r6m/`. Land it as one squashed commit, then remove the worktrees bms-r6, r6a, r6b. pcb and main-battery wait for the commands, exact page clicks and "largest gap since closing".
 **Before the boards (about 11 Jan 2027):** end of `fw/spec/bringup-fw.md`. Flashing steps and the release checklist: `fw/spec/flashing.md`.
 
 **Where:** specs `fw/spec/`, host tests `fw/sim`, `fw/selftest`, `fw/hosttest`; builds `heavy-run bash fw/esp/mkbuild.sh off|on|bu|rt|hang|hangint|hangpre` (hang* = bench tests that hang on purpose); page tests `web/test`; demo artifact slug e085e586-88b0-4eff-b305-b945c39ab084.
