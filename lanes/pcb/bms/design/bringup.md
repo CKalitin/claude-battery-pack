@@ -11,7 +11,7 @@ Tools: current-limited supply, DMM, oscilloscope (steps 15 and 21b, see below), 
 **Bench bank (9a, 13, 14, 21b):** 4.7 mF, 25 V or more, from LOAD+ (J203 pin 4) to GND, with **five 1 kΩ in series (5 kΩ)** across it. Not one 1 kΩ: it drains the bank so fast that boot check P3 fails on a good board. Watch the polarity.
 
 **1 kΩ lead (named "the lead" below): 1 kΩ, 0.25 W is enough (0.16 W at worst at 12.8 V), clipped from J203 pin 2 (B+) to pin 4 (LOAD+), bench bank off.** The console refuses `out gv14` and `crash … gv14` unless LOAD+ is within 1 V of B+. Meter TP901 against TP301 first: more than 1 V apart means over 1 mA is drawn from LOAD+, find it.
-- **In:** steps 11, 11b and 15. **Read the console's answer each time:** a refused `out gv14` also leaves the load at 0 V, and in step 11 that would look like a pass.
+- **In:** steps 11, 11b and 15. **Read the console's answer each time:** a refused `out gv14` also leaves the load at 0 V, and in step 11 that would look like a pass. 0 V counts only if the console printed `ON: ` for that output (⚠️ firmware is adding `ON: `, `OFF: ` and `REFUSED: `; until then: no "refused" in the answer).
 - **Out:** before 13, 14 and 21b, and before every `test`. Forgotten, `pre` is refused, and a self-test reports P1 to P4 "not tested" and refuses the close: both safe.
 
 **LOAD+ under 1 V before every boot and self-test, and before the bench closes of 21b (4), measured with the meter.** The closes in the pack (step 23) are different: see there. Above 1 V the self-test skips P1 to P4 ("not tested"), and a partly charged bank can give a false `E_PRE_OPEN`. The self-test itself charges the bank to B+, so this comes back every time. Calculated times from 14.6 V:
