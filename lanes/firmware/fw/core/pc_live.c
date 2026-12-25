@@ -54,7 +54,7 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     for (int i = 0; i < 5; i++) { if (i) ADD(","); k = temp(o, n, k, in->cell_dc[i]); }
     ADD("],\"board\":"); k = temp(o, n, k, in->board_dc);
     ADD(",\"box_air\":"); k = temp(o, n, k, x->air_cal && in->board_dc != PC_T_BAD ? in->board_dc + x->air_off_dc : PC_T_BAD);   /* null until ntc_off is measured */
-    ADD("},\"contactor\":%s,\"charger_relay\":%s,\"ac\":%s,\"inverter\":null", (x->outs & OUT_GV14_EN) ? "true" : "false", (x->outs & OUT_CHG_RLY_EN) ? "true" : "false", in->ac_sense ? "true" : "false");
+    ADD("},\"contactor\":%s,\"output_live\":%s,\"charger_relay\":%s,\"ac\":%s,\"inverter\":null", (x->outs & OUT_GV14_EN) ? "true" : "false", pc_output_live(p, in, x) ? "true" : "false", (x->outs & OUT_CHG_RLY_EN) ? "true" : "false", in->ac_sense ? "true" : "false");
     int tmin = 32767; for (int i = 0; i < 5; i++) if (in->cell_dc[i] != PC_T_BAD && in->cell_dc[i] < tmin) tmin = in->cell_dc[i];
     ADD(",\"cell_low_mv\":%d,\"limit_a\":%d", PC_UV_MV, pc_burst_limit_a(tmin == 32767 ? PC_T_BAD : tmin, in->soc_pct));
     const long rt = x->soc && in->shunt_ok ? pc_soc_runtime_s(x->soc, in->current_ma) : -1; char rs[24] = "null", fs[24] = "null";
@@ -88,9 +88,15 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
 /* Contacts welded while feeding a small load (< 2 A) are unseen by the current rules (spec §4 guard 6). With everything open,
    a healthy bus decays (470 s with no bleed, < 1 ms with D2), so LOAD+ still at or above B+ - 1 V 15 min after the last open means
    welded contacts or an outside source on the output. Display only: it changes nothing the pack does. */
+static bool shows_live(st_code_t c) { return c == E_WELD || c == E_X2; }   /* current with everything open; coil energised uncommanded */
+bool pc_output_live(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x) {
+    return (x->outs & OUT_GV14_EN) || (p->state == PC_FAULT && shows_live(p->fault)) || (x->st_latched && shows_live(x->st_fault)) || pc_weld_suspect(p, in);
+}
+static bool bus_up(const pc_t *p, const pc_in_t *in) {
+    return (p->state == PC_READY || p->state == PC_FAULT) && p->ever_opened && in->sample_ok && in->load_mv >= in->stack_mv - PC_WELD_SUSPECT_MV;   /* one-sided: a source above B+ also warns (weld-fuzz review M4) */
+}
+bool pc_weld_wait(const pc_t *p, const pc_in_t *in) { return bus_up(p, in) && in->now_ms - p->t_last_open < PC_WELD_SUSPECT_MS; }
 const char *pc_weld_suspect(const pc_t *p, const pc_in_t *in) {
-    if (p->state != PC_READY && p->state != PC_FAULT) return NULL;
-    if (!p->ever_opened || !in->sample_ok || in->now_ms - p->t_last_open < PC_WELD_SUSPECT_MS) return NULL;
-    if (in->load_mv < in->stack_mv - PC_WELD_SUSPECT_MV) return NULL;   /* one-sided: a source above B+ also warns (weld-fuzz review M4) */
+    if (!bus_up(p, in) || in->now_ms - p->t_last_open < PC_WELD_SUSPECT_MS) return NULL;
     return "output still at pack voltage 15 min after opening: welded contactor or another source on the output; check before touching the output";
 }
