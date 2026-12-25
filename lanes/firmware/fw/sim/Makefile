@@ -20,7 +20,7 @@ check-days: test_days
 	./test_days
 test_soc: test_soc.c ../core/pc_soc.c ../core/pc_soc.h
 	$(CC) $(CFLAGS) -o $@ test_soc.c ../core/pc_soc.c
-fuzz_core: fuzz_core.c ../core/pack_core.c ../core/pack_core.h
+fuzz_core: fuzz_core.c ../core/pack_core.c ../core/pack_core.h ../selftest/selftest.h
 	$(CC) $(CFLAGS) -o $@ fuzz_core.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../core/pc_temp.c -lm
 # every host test in one go: make check
 check: test_sim test_core test_temp test_live test_hist test_soc fuzz_core test_bal test_res test_ledger test_webctl test_ctl
@@ -48,7 +48,7 @@ test_webctl: test_webctl.c $(WEBCTL) ../selftest/st_button.c ../core/pc_webctl.h
 	$(CC) $(CFLAGS) -o $@ test_webctl.c $(WEBCTL) ../selftest/st_button.c -lm
 test_ctl: test_ctl.c $(WEBCTL) ../selftest/st_ota.c ../selftest/st_ota.h ../core/pc_webctl.h ../core/pc_ctl.h ../core/pack_core.h ../selftest/st_button.h
 	$(CC) $(CFLAGS) -o $@ test_ctl.c $(WEBCTL) ../selftest/st_ota.c -lm
-test_weldwait: test_weldwait.c ../core/pc_idle.c ../core/pc_idle.h ../core/pc_live.c ../core/pc_live.h ../core/pack_core.c ../core/pack_core.h
+test_weldwait: test_weldwait.c ../core/pc_idle.c ../core/pc_idle.h ../core/pc_live.c ../core/pc_live.h ../core/pack_core.c ../core/pack_core.h ../selftest/selftest.h
 	$(CC) $(CFLAGS) -o $@ test_weldwait.c ../core/pc_idle.c ../core/pc_live.c ../core/pc_soc.c ../core/pc_res.c ../core/pack_core.c ../selftest/selftest.c ../selftest/st_boot_aux.c ../core/pc_temp.c -lm
 check: check-idle
 check-idle: test_idle test_weldwait

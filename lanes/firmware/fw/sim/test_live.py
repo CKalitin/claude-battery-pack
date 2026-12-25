@@ -15,7 +15,7 @@ check("group resistance: null before 8 steps, then values and the odd group (1-b
 check("energy: null without a record, then Wh, Ah and cycles", d[0]["energy"] is None and d[1]["energy"] == {"in_wh": 136, "out_wh": 1300, "in_ah": 10, "out_ah": 100, "cycles": 0.47})
 check("auto-off: null without a countdown, then seconds and the warning", d[0]["auto_off_s"] is None and d[0]["auto_off_warn"] is False and d[1]["auto_off_s"] == 240 and d[1]["auto_off_warn"] is True)
 check("B2 spread over 10 K: a warning", any("13.4 K apart" in w for w in d[1]["warnings"]) and not any("apart" in w for w in d[0]["warnings"]))
-check("cal state: default and set", d[0]["cal"] == {"mask": 0, "rejected": False} and d[1]["cal"] == {"mask": 5, "rejected": True})
+check("cal state: default and set", d[0]["cal"] == {"mask": 0, "rejected": False, "load_cal": False} and d[1]["cal"] == {"mask": 5, "rejected": True, "load_cal": False})
 check("website control: null when off, else what may be asked now, and why not", d[0]["control"] is None and d[1]["control"] == {"close": False, "open": False, "clear": True, "why": None} and d[2]["control"] == {"close": False, "open": False, "clear": False, "why": "a self-test is running"})
 check("both latches shown, null when empty", d[0]["faults"] == {"core": None, "selftest": None} and d[1]["faults"] == {"core": "E_TEMP", "selftest": None} and d[2]["faults"] == {"core": None, "selftest": "E_SPI"} and d[7]["faults"] == {"core": "E_OC", "selftest": "E_BOOT"} and d[7]["fault"]["code"] == "E_OC")
 check("fault text survives quotes, backslash, newline", d[1]["fault"]["text"].startswith('quote " backslash \\ newline \n') and d[1]["fault"]["code"] == "E_TEMP" and d[1]["fault"]["since"] == 9)

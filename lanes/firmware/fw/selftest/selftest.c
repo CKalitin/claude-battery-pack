@@ -74,7 +74,7 @@ static void precharge(const st_hal_t *h, st_report_t *r) {
     if (h->led) { p4_led(h, r); if (r->latched) return; }
     hold(h, OUT_Q901 | OUT_PUMP_RUN, 500, false);                           /* spec limit 0.5 s; then read once the next scan has seen it. LOAD+ holds on its capacitors */
     h->set(h->ctx, OUT_PUMP_RUN | OUT_Q901, false); h->delay_ms(h->ctx, FRESH_MS);
-    ok = h->sample(h->ctx, &s) && s.load_mv >= s.pack_mv - 1000; put(r, ST_P3, ok, s.load_mv, E_PRE);
+    ok = h->sample(h->ctx, &s) && st_bplus_mv(s.cell_mv) > 0 && s.load_mv >= st_bref_mv(s.cell_mv, s.pack_mv) - 1000; put(r, ST_P3, ok, s.load_mv, E_PRE);
 }
 
 void st_boot(const st_hal_t *h, st_report_t *r) {
@@ -157,7 +157,7 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
     /* X2 is the coil-DRIVE node, not contact state (pcb review M1, 2026-12-03): an open coil also reads low. SHUTDOWN only when the contactor is shown closed
        (current flowing, or LOAD+ at B+ after the weld grace); otherwise an open coil or lead: E_GV14, no shutdown. With no load and inside the 60 s grace a truly
        energised coil is reported E_GV14 and becomes E_X2 as soon as current flows (boot G0b catches it at power-up) */
-    bool closed_evidence = (sh && (ma > IDLE_MA || ma < -IDLE_MA)) || (got && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= s.pack_mv - 1000);
+    bool closed_evidence = (sh && (ma > IDLE_MA || ma < -IDLE_MA)) || (got && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= st_bref_mv(s.cell_mv, s.pack_mv) - 1000);
     if (x2_low && !k.gv14 && settled) c = closed_evidence ? E_X2 : E_GV14;  /* R1: off but the coil node is low */
     else if (k.bq_alert) c = E_BQ; else if (k.spi_bad || !got || (h->cfg_mode && h->cfg_mode(h->ctx))) c = E_SPI;   /* CONFIG_UPDATE: answers, but measures nothing */
     else if (sh && oc) c = E_OC;

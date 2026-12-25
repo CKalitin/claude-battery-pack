@@ -1,6 +1,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "st_bringup.h"
+#include "selftest.h"
 void bu_init(bu_t *b) { memset(b, 0, sizeof *b); }
 uint32_t bu_cap_ms(bu_out_t o) {
     switch (o) { case BU_PRE: return BU_CAP_PRE_MS; case BU_GV14: return BU_CAP_GV14_MS; case BU_RLY: return BU_CAP_RLY_MS; case BU_LED: return BU_CAP_LED_MS; default: return 0; }
@@ -69,7 +70,7 @@ bool bu_link(bu_t *b, bool sample_ok, bool bs_ok, int bs) {
 bool bu_cfg_held(bu_t *b, bool bs_ok, int bs) { const bool held = bs_ok && (bs & 0x01) && !(bs & 0x08); if (!held) bu_sim_clear(b); return held; }
 bool bu_awake(bool bs_ok, int bs) { return bs_ok && !(bs & 0x800D); }   /* SLEEP bit 15, POR bit 3, SLEEP_EN bit 2, CFGUPDATE bit 0 */
 void bu_bus_read(bu_in_t *in, bool bs_ok, int bs) { in->bus_fresh = in->sample_ok && bs_ok && !(bs & 0x8009); }   /* SLEEP bit 15, POR bit 3, CFGUPDATE bit 0 */
-bool bu_bus_ok(const bu_in_t *in) { return in->sample_ok && in->bus_fresh && in->stack_mv >= BU_BUS_MIN_MV && in->load_mv >= in->stack_mv - BU_BUS_GAP_MV && in->load_mv <= in->stack_mv + BU_BUS_OVER_MV; }
+bool bu_bus_ok(const bu_in_t *in) { const int bp = st_bplus_mv(in->cell_mv); return in->sample_ok && in->bus_fresh && st_sum_ok(bp, in->stack_mv) && bp >= BU_BUS_MIN_MV && in->load_mv >= bp - BU_BUS_GAP_MV && in->load_mv <= bp + BU_BUS_OVER_MV; }   /* a cell without a reading (-1) or a wrong one: refused */
 bool bu_pre_empty(const bu_in_t *in) { return in->sample_ok && in->bus_fresh && in->load_mv < BU_PRE_MAX_MV; }
 bu_res_t bu_out_req(bu_t *b, bu_out_t o, const bu_in_t *in, uint32_t now) {
     if (o <= BU_NONE || o >= BU_OUT_N) return BU_REF_BAD;

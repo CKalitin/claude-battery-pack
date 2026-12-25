@@ -68,7 +68,7 @@ class Pack:
             q,s0=(65535 if chg else pk),round(10*(55+25*((h-13)/24))); o*=full/600; inn*=full/600
             if p.scn in("partial","half"):   # current or voltage missing for part of the time: the energy is only what was measured
                 if d in(8,9) and p.scn=="partial": o=inn=0; q=0; sw=0; bins=[0]*10        # two days with truly no load, so one is a whole date
-                if p.scn=="partial" and k==7*144+20: cov=300; o/=2; inn/=2                # 5 of 10 min
+                if p.scn=="partial" and k==7*144+20: cov=300; o=(o or 5.5)/2; inn/=2       # 5 of 10 min, never without a load: at some times of day two planted faults went unseen
                 if p.scn=="partial" and k==7*144+40: cov=0                                # a whole record
                 if p.scn=="partial" and d==7 and k%144==60: cov=598                       # 2 s: complete
                 if p.scn=="partial" and d==10 and k%144<72: cov=0                         # half a day
@@ -83,7 +83,7 @@ class Pack:
         if miss: c[1]=None
         ctl={"close":p.state=="READY" and not f and not p.why,"open":p.state in("PRECHARGE","CLOSING","CLOSED","CHARGING"),"clear":bool(f) and "E_X2" not in(f,p.st),"why":p.why} if p.ctl else None
         d={"t":p.freeze or round(p.up(),3),"state":"FAULT" if f else p.state,"fault":{"code":f,"id":None,"since":p.up()-90,"latched":True,"text":p.evil or "over 300 A for 30 s"} if f else None,"soc":None if miss else round(soc,3),"soc_known":not miss,"v":None if miss else round(sum(c),3),"i":round(i,1),"cells":c,"balancing":[False,False,True,False],
-          "temps":{"cell":[24.0,None if miss else 24.4,24.8,None if miss else 25.2,25.6],"board":None if miss else 31.2,"box_air":None if miss else 26.3},"contactor":cl,"output_live":cl or p.weld or bool({f,p.st}&{"E_WELD","E_X2"}),"load_v":None if miss else round(sum(c),3) if cl or p.weld else .2,"charger_relay":i<0,"ac":i<0,"inverter":None if miss else i>10,"cell_low_mv":2900,"limit_a":157,"group_res_uohm":None if miss else [950,1000,1020,980],"group_odd":None,"energy":None if miss else {"in_wh":42100,"out_wh":39800,"in_ah":3200,"out_ah":3010,"cycles":14.3},"cal":{"mask":0,"rejected":False},"imd":{"calibrated":False},
+          "temps":{"cell":[24.0,None if miss else 24.4,24.8,None if miss else 25.2,25.6],"board":None if miss else 31.2,"box_air":None if miss else 26.3},"contactor":cl,"output_live":cl or p.weld or bool({f,p.st}&{"E_WELD","E_X2"}),"load_v":None if miss else round(sum(c),3) if cl or p.weld else .2,"charger_relay":i<0,"ac":i<0,"inverter":None if miss else i>10,"cell_low_mv":2900,"limit_a":157,"group_res_uohm":None if miss else [950,1000,1020,980],"group_odd":None,"energy":None if miss else {"in_wh":42100,"out_wh":39800,"in_ah":3200,"out_ah":3010,"cycles":14.3},"cal":{"mask":0,"rejected":False,"load_cal":False},"imd":{"calibrated":False},
           "runtime_s":soc*210/i*3600 if i>0 and not miss else None,"full_s":(1-soc)*210/-i*3600 if i<0 else None,"faults":{"core":f,"selftest":p.st},"auto_off_s":None,"auto_off_warn":False,"selftest":{"state":"pass","first":None},"warnings":[WELD] if p.weld else [],"control":ctl}
         d["last_fault"]=p.last if not f and not p.st else None
         d.update(p.live_extra); return d

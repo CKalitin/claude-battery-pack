@@ -7,10 +7,10 @@ H = SNAP + "/fw/sim"   # one snapshot at start: edits to the repo during a long 
 C = os.path.join(H, "..", "core", "pack_core.c"); S = open(C).read()
 M = [
      ("        *skip_gate = true;", "        ;"),
-     ("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= in->stack_mv + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", "if (dt >= PC_GATE_WAIT_MS) { go(p, PC_CLOSING"),
-     ("&& in->load_mv <= in->stack_mv + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", ") { go(p, PC_CLOSING"),
+     ("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= bp - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= bp + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", "if (dt >= PC_GATE_WAIT_MS) { go(p, PC_CLOSING"),
+     ("&& in->load_mv <= bp + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", ") { go(p, PC_CLOSING"),
      ("if (dt >= PC_X2_DRIVE_MS && !in->x2_low) { fault(p, E_CLOSE", "if (0) { fault(p, E_CLOSE"),
-     ("if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE", "if (0) { fault(p, E_CLOSE"),
+     ("if (in->load_mv < bp - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE", "if (0) { fault(p, E_CLOSE"),
      ("if (!in->shunt_ok) { fault(p, E_SHUNT", "if (0) { fault(p, E_SHUNT"),
      ("fault(p, E_DROP, \"coil drive released", "go(p, PC_CLOSED, now); (void)(\"coil drive released"),
      ("if (mx >= PC_HV_MV) { if (now - p->t_hv >= PC_HV_MS)", "if (0) { if (1)"),
@@ -21,7 +21,7 @@ M = [
      ("if (p->ac_ok && in->stack_mv >= PC_FLOAT_MV)", "if (0)"), ("p->chg_full = true; } } else p->t_ov = now;", "} } else p->t_ov = now;"), ("if (in->off_press) return begin_open(p, in, E_NONE, false, \"button off\");", "if (in->off_press) { go(p, PC_OPENING, now); o.outs = 0; break; }"),
      ("else if (now - p->t_drop >= PC_GATE_WAIT_MS) {", "else if (0) {"),
      ("if (in->bq_dsg_fault) { fault(p, E_BQ", "if (0) { fault(p, E_BQ"),
-     ("if (!in->sample_ok) { fault(p, E_SPI", "if (0) { fault(p, E_SPI"),
+     ("if (!in->sample_ok || sum < 0) { fault(p, E_SPI", "if (0) { fault(p, E_SPI"),
      ("if (!in->selftest_ok) return", "if (0) return"),
      ("if (in->stack_mv < PC_MIN_STACK_MV) return", "if (0) return"),
      ("{ *weld = true; return \"current with", "{ if (0) return \"current with"),
@@ -42,11 +42,11 @@ M += [("int c = t_dc >= 250 ? 300 : t_dc >= 200 ? 282 : t_dc >= 0 ? 218 : 100;",
       ("if (p->weld_on && now - p->t_weld >= PC_WELD_MS", "if (0"),
       ("bool low = in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000;", "bool low = 1;"),
       ("    { const char *w; if (!temps_window(in, &w)) return w; }", "")]
-M += [("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - (p->skipped", "if (in->load_mv >= in->stack_mv - (p->skipped"),
+M += [("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= bp - (p->skipped", "if (in->load_mv >= bp - (p->skipped"),
       ("if (p->state != PC_FAULT || p->fault == E_X2) return false;", "if (p->state != PC_FAULT) return false;"),
       ("if (in->bq_dsg_fault || in->bq_any) return", "if (in->bq_dsg_fault) return"),
       ("if (!in->selftest_ok) { fault(p, E_BOOT", "if (0) { fault(p, E_BOOT"),
-      ("if (!in->shunt_ok) { fault(p, E_SHUNT, \"shunt lost\"", "if (0) { fault(p, E_SHUNT, \"shunt lost\""),
+      ("if (!in->shunt_ok) { fault(p, E_SHUNT, PC_TXT_SHUNT", "if (0) { fault(p, E_SHUNT, PC_TXT_SHUNT"),
       ("if (in->off_press) { p->why = \"button off during close\";", "if (0) { p->why = \"button off during close\";"),
       ("const char *w; if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); return o; }", "const char *w; (void)w;"),
       ("if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); o.outs = 0; return o; }", "(void)w;"),
@@ -86,8 +86,8 @@ M += [("pc_out_t o = step(p, in);", "pc_out_t o = step(p, in); if (p->state == P
       ("o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS;", "o.pump_kick = true;"),
       ("else if (p->gate_n < PC_GATE_MAX_PULSES)", "else if (false)"),
       ("if (in->load_mv > PC_GATE_LO_MV) { go(p, PC_PRECHARGE", "if (in->load_mv > 0) { go(p, PC_PRECHARGE"),
-      ("if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) { fault(p, E_PRE_OPEN", "if (false) { fault(p, E_PRE_OPEN"),
-      ("if (hi) { opened(p, now); go(p, PC_READY, now);", "if (0) { opened(p, now); go(p, PC_READY, now);"),
+      ("if (in->load_mv >= bp - PC_GATE_HI_GAP_MV) { fault(p, E_PRE_OPEN", "if (false) { fault(p, E_PRE_OPEN"),
+      ("if (bad) { opened(p, now); go(p, PC_READY, now);", "if (0) { opened(p, now); go(p, PC_READY, now);"),
       ("go(p, PC_CLOSING, now); p->t_hv = now;", "go(p, PC_CLOSING, now);"),
       ("if (mx < PC_HV_MV) p->t_hv = now; }   /* B1 counts", "}   /* B1 counts"),
       ("p->retried = p->t_pre_last && now - p->t_pre_last < PC_REOPEN_MS;", "p->retried = false;"),
@@ -106,6 +106,21 @@ M += [("lost && !(in->bq_any && now - p->t_lost < PC_RLY_ALERT_MS)", "lost"),   
 M += [(" || dt >= PC_RLY_RELEASE_MS + PC_RLY_SETTLE_MS)) && low)", ")) && low)"), ("(dt >= PC_RLY_RELEASE_MS && !in->rly_driven) || dt >=", "dt >="), ("|| dt >= PC_RLY_RELEASE_MS + PC_RLY_SETTLE_MS)) && low)", "|| dt >= PC_RLY_RELEASE_MS + 2 * PC_RLY_SETTLE_MS)) && low)")]   # H2-4
 M += [("p->why = \"closed\"; p->uv_on", "p->why = \"closed\"; p->burst_as2 = 0; p->uv_on"), ("p->why = \"boot\"; p->burst_as2 = PC_BURST_FULL_AS2;", "p->why = \"boot\";"), ("p->t_prev = tp; p->burst_as2 = used;", "p->t_prev = tp;"), ("p->t_prev = tp; p->burst_as2 = used;", "p->t_prev = tp; p->burst_as2 = 0;"),   # C1 burst budget (heat study, 2026-12-24)
       ("if ((i > ic && p->burst_as2 >", "if ((p->burst_as2 >"), ("if (p->t_prev) burst_step(", "if (p->t_prev && p->state == PC_CLOSED) burst_step("), ("if (in->shunt_ok) p->burst_as2 +=", "p->burst_as2 +="), ("(ms < 1000 ? ms : 1000)", "ms"), ("if (p->t_prev) burst_step(", "burst_step("), ("if (p->burst_as2 < 0) p->burst_as2 = 0;", "")]
+# B+ against LOAD+ = the cells, each place put back to the stack reading; and a cell without a reading
+M += [("if (in->load_mv > bp + PC_LOAD_OVER_MV) return", "if (in->load_mv > in->stack_mv + PC_LOAD_OVER_MV) return"), ("if (in->load_mv >= bp - PC_GATE_HI_GAP_MV) { fault(p, E_PRE_OPEN", "if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) { fault(p, E_PRE_OPEN"),
+      ("in->load_mv >= bp - (p->skipped", "in->load_mv >= in->stack_mv - (p->skipped"), ("&& in->load_mv <= bp + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", "&& in->load_mv <= in->stack_mv + PC_LOAD_OVER_MV) { go(p, PC_CLOSING"),
+      ("if (in->load_mv < bp - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE", "if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE"), ("if (in->load_mv < bp - PC_PRE_DONE_GAP_MV) {   /* X1b", "if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) {   /* X1b"), ("if (in->load_mv >= bp - PC_GATE_HI_GAP_MV) {\n", "if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) {\n"),
+      ("if (!in->sample_ok || sum < 0) { fault(", "if (!in->sample_ok) { fault("), ("if (!in->sample_ok || sum < 0) { fault(p, E_SPI,", "if (!in->sample_ok || sum < 0) { fault(p, E_BOOT,")]
+# a wrong cell: the sum must agree with the stack reading (review r5)
+M += [("    if (!st_sum_ok(bp, in->stack_mv)) return PC_TXT_SUM;\n", ""), ("const int bp = apart && in->stack_mv > sum ? in->stack_mv : sum;", "const int bp = sum;"), ("const int bp = apart && in->stack_mv > sum ? in->stack_mv : sum;", "const int bp = apart ? in->stack_mv : sum;"),
+      ("const int bp = apart && in->stack_mv > sum ? in->stack_mv : sum;", "const int bp = in->stack_mv > sum ? in->stack_mv : sum;"), ("if (!apart || !driven) p->sum_on = false; else if", "if (!driven) p->sum_on = false; else if"), ("if (!apart || !driven) p->sum_on = false; else if", "if (!apart) p->sum_on = false; else if"),
+      ("else if (!p->sum_on) { p->sum_on = true; p->t_sum = now; }", "else { p->sum_on = true; p->t_sum = now; }"), ("p->state == PC_CLOSING || p->state == PC_CLOSED; const int bp", "p->state == PC_CLOSED; const int bp"), ("p->state == PC_CLOSING || p->state == PC_CLOSED; const int bp", "p->state == PC_CLOSING; const int bp"),
+      ("        if (p->sum_on && now - p->t_sum >= PC_SUM_MS) { fault(p, E_SPI, PC_TXT_SUM, now); return o; }\n", ""), ("now - p->t_sum >= PC_SUM_MS) { fault(p, E_SPI,", "now - p->t_sum >= PC_SUM_MS) { fault(p, E_BOOT,"), ("now - p->t_sum >= PC_SUM_MS)", "now - p->t_sum > PC_SUM_MS)"),
+      ("const char *bad = apart ? PC_TXT_SUM : NULL;", "const char *bad = NULL;"), ("else if (in->cell_mv[i] < PC_CELL_LO_MV) bad =", "else if (0) bad ="), ("else if (in->cell_mv[i] < PC_CELL_LO_MV) bad =", "else if (in->cell_mv[i] <= PC_CELL_LO_MV) bad ="),
+      ("if (p->state != PC_CLOSING) { const char *bad", "if (1) { const char *bad"), ("if (bad) { opened(p, now); go(p, PC_READY, now);", "if (bad) { go(p, PC_READY, now);"),
+      ("in->sample_ok && !in->shunt_ok ? PC_TXT_SHUNT : \"link or self-test lost while opening\"", "\"link or self-test lost while opening\""), ("in->sample_ok && !in->shunt_ok ? PC_TXT_SHUNT :", "!in->shunt_ok || !in->sample_ok ? PC_TXT_SHUNT :")]
+SH = open(os.path.join(H, "..", "selftest", "selftest.h")).read()
+MS = [("#define ST_SUM_GAP_MV 600", "#define ST_SUM_GAP_MV 590"), ("#define ST_SUM_GAP_MV 600", "#define ST_SUM_GAP_MV 610"), ("bp - stack <= ST_SUM_GAP_MV && ", ""), (" && stack - bp <= ST_SUM_GAP_MV", "")]
 surv = []
 d0 = tempfile.mkdtemp(); shutil.copytree(os.path.join(H, ".."), d0 + "/fw", ignore=shutil.ignore_patterns("web", ".pio", "build", "test_core", "test_sim", "test_host"))
 assert subprocess.run("make -s test_core >/dev/null 2>&1 && ./test_core >/dev/null 2>&1", shell=True, cwd=d0 + "/fw/sim").returncode == 0, "baseline must pass"; shutil.rmtree(d0)
@@ -119,7 +134,7 @@ def one(m):                                      # each mutant in its own copy o
     if subprocess.run("make -s test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim").returncode: r = "NO BUILD"
     else: r = "survived" if subprocess.run("timeout 180 ./test_core >/dev/null 2>&1", shell=True, cwd=d + "/fw/sim").returncode == 0 else "killed"
     shutil.rmtree(d); return r
-ALL = [("pack_core.h", HD, a, b) for a, b in MH] + [("pack_core.c", S, a, b) for a, b in M]; bad = []
+ALL = [("pack_core.h", HD, a, b) for a, b in MH] + [("pack_core.c", S, a, b) for a, b in M] + [("../selftest/selftest.h", SH, a, b) for a, b in MS]; bad = []
 if len(sys.argv) > 1: ALL = [ALL[int(i) - 1] for i in sys.argv[1:]]   # only these numbers
 with ThreadPoolExecutor(4) as ex:                # 4 at most: more ASan builds at once ran the VM low on memory (2026-12-03)
     for k, (m, res) in enumerate(zip(ALL, ex.map(one, ALL))):

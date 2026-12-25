@@ -9,7 +9,7 @@
 #include "st_ota.h"
 #include "pc_led.h"
 #include "st_cal.h"
-bool cal_nvs_load(cal_blob_t *c);
+bool cal_nvs_load(cal_blob_t *c); void hal_load_offset(int mv);
 #include "sdkconfig.h"
 _Static_assert(CONFIG_BMS_SHUNT_SIGN == 1 || CONFIG_BMS_SHUNT_SIGN == -1, "BMS_SHUNT_SIGN must be +1 or -1: 0 blinds every current trip (cal review 2 M3)");
 static cal_blob_t s_cal;                                                   /* bench calibration (st_cal.h), loaded once at boot */
@@ -262,7 +262,7 @@ static bool shut_edge(st_hal_t *h, bool want, bool bq_ok) { static st_shut_t s; 
 static void hang_test(void) {
     static portMUX_TYPE mx = portMUX_INITIALIZER_UNLOCKED; static uint32_t t; const bool pre = CONFIG_BMS_HANG_TEST == 3;
     if (s_core.state != (pre ? PC_PRECHARGE : PC_CLOSED)) { t = now_ms(); return; }
-    if (now_ms() - t < (pre ? 50u : 10000u)) return;
+    if (now_ms() - t < (pre ? 50u : 2000u)) return;
     if (CONFIG_BMS_HANG_TEST == 2) portENTER_CRITICAL(&mx);
     for (;;) { }
 }
@@ -272,7 +272,7 @@ void app_main(void) {
     bringup_main();                                                            /* bring-up console build: never returns, no Wi-Fi, no core (fw/spec/bringup-fw.md) */
 #endif
     vTaskPrioritySet(NULL, 6);                                                 /* R3: above the web server (5), whose work would otherwise hold up the 10 ms tick. Every pass of the loop below blocks at least once (vTaskDelay), so the lower tasks still run */
-    static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); s_mine.cal_rejected = !cal_nvs_load(&s_cal); s_mine.cal_mask = s_cal.set_mask;
+    static st_report_t r; static char buf[2048]; static st_rate_t rate; st_hal_t h = hal_esp(); s_mx = xSemaphoreCreateMutex(); s_lg = log_nvs(); s_mine.cal_rejected = !cal_nvs_load(&s_cal); hal_load_offset(cal_get(&s_cal, CAL_LOAD_OFFSET_MV, NULL)); s_mine.cal_mask = s_cal.set_mask;
 #if CONFIG_BMS_HANG_TEST
     printf("TEST IMAGE, NOT FOR USE: hangs by itself (test %d)\n", CONFIG_BMS_HANG_TEST);
 #endif

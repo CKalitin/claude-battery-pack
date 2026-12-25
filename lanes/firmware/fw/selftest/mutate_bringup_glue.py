@@ -17,8 +17,8 @@ M = [  # what is taken out, file, old, new
  ('A2: only the LOAD+ interlock', S, 'if (o == BU_GV14 && !bu_bus_ok(in)) return BU_REF_BUS;', ''),
  ('A2: readings from before the command', B, 'static void fresh(void) { vTaskDelay(pdMS_TO_TICKS(PC_GATE_WAIT_MS)); sample();', 'static void fresh(void) {'),
  ('A2: SLEEP readings count', S, '!(bs & 0x8009)', '!(bs & 0x0009)'),
- ('A2: no upper limit', S, ' && in->load_mv <= in->stack_mv + BU_BUS_OVER_MV', ''),
- ('A2: no lowest stack', S, 'in->stack_mv >= BU_BUS_MIN_MV && ', ''),
+ ('A2: no upper limit', S, ' && in->load_mv <= bp + BU_BUS_OVER_MV', ''),
+ ('A2: no lowest stack', S, '&& bp >= BU_BUS_MIN_MV ', ''),
  ('B: a check begins with a safety bit standing', B, 'if (!otp && (!rd ||', 'if (0 && (!rd ||'),
  ('F: timer creation not checked', B, 's_b.no_wd = !wd_init();', 'wd_init();'),
  ('F: timer start not checked', B, 'if (r == BU_OK && !wd_arm(bu_cap_ms(o)))', 'wd_arm(bu_cap_ms(o)); if (0)'),
@@ -85,6 +85,15 @@ M = [  # what is taken out, file, old, new
  ('SLEEP: no wait before the baseline', B, 'k < BU_WAKE_MS / 100', 'k < 5'),
  ('/status: the core left out', 'selftest/st_web.c', 'const bool cf = c && c->on && c->faulted;', 'const bool cf = false;'),
  ('shut keeps the proof', B, 'hal_bu_all_low(); bu_sim_clear(&s_b); vTaskDelay(pdMS_TO_TICKS(50));', 'hal_bu_all_low(); vTaskDelay(pdMS_TO_TICKS(50));'),
+ ('LOAD+: judged against the stack reading', S, 'const int bp = st_bplus_mv(in->cell_mv);', 'const int bp = in->stack_mv;'),
+ ('LOAD+: cells and stack may be apart', S, 'st_sum_ok(bp, in->stack_mv) && ', ''),
+ ('load_off: no word on the check', B, 'l->c == BU_C_CAL_SET && !strcmp(l->name, "load_off") ?', '0 ?'),
+ ('load_off: check asked for after a clear', B, 'l->c == BU_C_CAL_SET && !strcmp(l->name, "load_off") ?', '!strcmp(l->name, "load_off") ?'),
+ ('LOAD+: a cell without a reading passes', 'selftest/selftest.h', 'if (c[i] <= 0 || c[i] > 5500) return -1; ', ''),
+ ('load_off: not used after `cal`', B, 's_cal = t; hal_load_offset(cal_get(&s_cal, CAL_LOAD_OFFSET_MV, NULL));', 's_cal = t;'),
+ ('load_off: not used from the start', B, 'cal_nvs_load(&s_cal); hal_load_offset(cal_get(&s_cal, CAL_LOAD_OFFSET_MV, NULL));', 'cal_nvs_load(&s_cal);'),
+ ('load_off: adc shows the corrected value as raw', B, 's_load_mv + o, o, m ?', 's_load_mv, o, m ?'),
+ ('load_cal: always true', 'selftest/st_web.c', 'w->cal_mask >> CAL_LOAD_OFFSET_MV & 1 ? "true" : "false"', '"true"'),
 ]
 def one(m):
     name, f, old, new = m

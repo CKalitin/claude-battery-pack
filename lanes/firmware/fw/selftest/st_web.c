@@ -1,4 +1,5 @@
 #include "st_web.h"
+#include "st_cal.h"
 #include <stdarg.h>
 #include <stdio.h>
 static void ap(char *o, size_t n, size_t *k, const char *f, ...) {
@@ -20,8 +21,8 @@ size_t st_status_core_json(const st_report_t *r, const st_web_info_t *w, const s
     const bool cf = c && c->on && c->faulted;   /* the self-test knows nothing of it */
     static const char *sn[] = {"pass", "incomplete", "fault"}; int id; st_led_t s = st_indicate(r, &id); size_t k = 0;
     char sp[16] = "null"; if (r->ntc_spread_dc >= 0) snprintf(sp, sizeof sp, "%d.%d", r->ntc_spread_dc / 10, r->ntc_spread_dc % 10);   /* B2 cell-NTC spread, K */
-    ap(o, n, &k, "{\"state\":\"%s\",\"first\":\"%s\",\"uptime_s\":%lu,\"runs\":%lu,\"shown\":\"%s\",\"ap_default_password\":%s,\"ntc_spread_k\":%s,\"cal\":{\"mask\":%u,\"rejected\":%s},\"report\":", cf ? "fault" : sn[s], id >= 0 ? st_name((st_id_t)id) : "",
-       (unsigned long)w->uptime_s, (unsigned long)w->runs, w->shown_active ? st_code_name(w->shown) : "", w->ap_default_pw ? "true" : "false", sp, (unsigned)w->cal_mask, w->cal_rejected ? "true" : "false");
+    ap(o, n, &k, "{\"state\":\"%s\",\"first\":\"%s\",\"uptime_s\":%lu,\"runs\":%lu,\"shown\":\"%s\",\"ap_default_password\":%s,\"ntc_spread_k\":%s,\"cal\":{\"mask\":%u,\"rejected\":%s,\"load_cal\":%s},\"report\":", cf ? "fault" : sn[s], id >= 0 ? st_name((st_id_t)id) : "",
+       (unsigned long)w->uptime_s, (unsigned long)w->runs, w->shown_active ? st_code_name(w->shown) : "", w->ap_default_pw ? "true" : "false", sp, (unsigned)w->cal_mask, w->cal_rejected ? "true" : "false", w->cal_mask >> CAL_LOAD_OFFSET_MV & 1 ? "true" : "false");
     k += st_json(r, n > k ? o + k : NULL, n > k ? n - k : 0);
     if (c && c->on) ap(o, n, &k, ",\"core\":{\"fault\":%s%s%s,\"selftest\":\"%s\"}", cf ? "\"" : "", cf ? st_code_name(c->fault) : "null", cf ? "\"" : "", sn[s]);   /* last: nothing before it moves */
     ap(o, n, &k, "}"); return k;

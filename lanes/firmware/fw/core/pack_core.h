@@ -7,13 +7,15 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "selftest.h"                 /* -I../selftest (sim Makefile); copied flat in the ESP build */
+#define PC_TXT_SHUNT "Shunt doesn't answer. Hold the button for 10 s and let go to switch the pack off, wait 10 s, then switch it on again. If it comes back, check the shunt cable."   /* E_SHUNT, on the page: hosttest shunt_cycle does what it says */
+#define PC_TXT_SUM "The four cells added up and the BQ's own reading of the pack are more than 0.6 V apart: one reading is wrong. Check the cell sense wires with a meter."
 
 typedef enum { PC_READY = 0, PC_PRE_GATE, PC_PRE_WAIT, PC_PRECHARGE, PC_CLOSING, PC_CLOSED, PC_INV_OFF, PC_OPENING, PC_FAULT } pc_state_t;
 
 typedef struct {
     uint32_t now_ms;
     bool sample_ok;                 /* BQ read this loop, CRC good */
-    int cell_mv[4], stack_mv;       /* B+ */
+    int cell_mv[4], stack_mv;       /* stack_mv: BQ 0x34, for limits on the pack's own voltage only. Against LOAD+: st_bplus_mv(cell_mv) */
     int load_mv;                    /* PACK pin (LOAD+), as last scanned by the BQ (189 ms) */
     bool shunt_ok; int current_ma;  /* + = discharge */
     bool x2_low;                    /* coil drive node low = coil driven (NOT contact state) */
@@ -34,7 +36,7 @@ typedef struct {
     pc_state_t state; st_code_t fault;
     uint32_t t_state, t_last_open, t_pump;
     bool ever_opened, retried;
-    int drop_scans; uint32_t t_drop;
+    int drop_scans; uint32_t t_drop; bool sum_on; uint32_t t_sum;   /* cells and stack apart since, CLOSING and CLOSED only */
     uint32_t t_uv, t_hot, t_over, t_weld; bool uv_on, hot_on, over_on, weld_on;
     uint32_t t_prev, t_pre_last; double burst_as2;               /* C1 budget used, A²·s above the continuous limit; runs in every state, kept over opens and pc_clear */
     st_code_t pending; bool pending_latch, rly_hold;
@@ -74,9 +76,10 @@ _Static_assert(PC_GATE_PULSE_MS <= 45, "gate burst longer than hal_pump_ms allow
 _Static_assert(PC_PUMP_REARM_MS + 20 < 45, "the re-arm must survive two late 10 ms ticks");
 #define PC_OPERATE_MS      20
 _Static_assert(PC_OPERATE_MS + 20 < 45, "CLOSING never re-arms: the burst started at its entry must cover the operate time and two late 10 ms ticks");
+#define PC_SUM_MS          1000     /* closing or closed, cells and stack apart (st_sum_ok) this long, every reading: E_SPI. A load step ends within 252 ms (one full scan of 189 ms and one cell scan of 63 ms); 5 stack readings */
 #define PC_CONFIRM_MS      600      /* ≥ 3 PACK scans after the pump stops */
 #define PC_REOPEN_MS       60000
-#define PC_LOAD_OVER_MV    300      /* LOAD+ above B+ by more than this: an outside source on the output, refuse ⚠️ PACK vs stack offset on the bench */
+#define PC_LOAD_OVER_MV    300      /* LOAD+ above B+ by more than this: an outside source on the output, refuse. Compared with the cell sum; PACK's own error (TI: +-0.5 V) is taken out per board by load_off, bench check 30. Not calibrated: works up to about +-0.3 V */
 #define PC_TOPUP_GAP_MV    300      /* skip-gate top-up: "done" only within 0.3 V of B+ (a stiff source 1 V low would push ~100 A) ⚠️ */
 #define PC_MIN_STACK_MV    10500
 #define PC_CELL_LO_MV      3000

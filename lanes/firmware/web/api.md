@@ -21,7 +21,7 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
   "limit_a": 300,              // present discharge cap, A: min(EVE Table 13, MRBF 300 A interim)
   "group_res_uohm": [400, 420, 390, 410], "group_odd": null,   // per-group resistance from load steps ≥ 30 A (µΩ), null until 8 steps; group_odd = 1-based group that stands out (open cell in a pair?), warning only
   "energy": {"in_wh": 136, "out_wh": 1300, "in_ah": 10, "out_ah": 100, "cycles": 0.47},   // lifetime record in NVS (core/pc_ledger), saved every 10 min while the outputs are off and before SHUTDOWN; cycles = Ah out / 210 Ah; null in the core-off build
-  "cal": {"mask": 0, "rejected": false},   // calibration store: bit per measured field (st_cal.h order), rejected = stored values failed their check at boot (the page warns)
+  "cal": {"mask": 0, "rejected": false, "load_cal": false},   // calibration store: bit per measured field (st_cal.h order), rejected = stored values failed their check at boot (the page warns), load_cal = the LOAD+ offset is measured (else "Output voltage reading (LOAD+) not calibrated." at the foot of the page)
   "faults": {"core": null, "selftest": null},   // both latches, code or null; "fault" shows only the first. A clear clears both
   "last_fault": null,          // or {"code":"E_DROP","text":"Before switching on, …"}: a logged fault that nobody has dealt with (runtime-safety.md §5), e.g. after a power cycle: the newest E_DROP or E_CLOSE, else the newest. text = what to do first, or null. Always null while a fault is latched. Display only
   "control": {"close": false, "open": true, "clear": false, "why": null},   // what may be asked for now; why = the reason when nothing can. null = website control off (no password in this build)
@@ -99,7 +99,7 @@ Header `X-BMS-Token`, form-encoded body under 97 bytes.
 - A 200 means the pack acted on it, not that the contactor has closed. Read the state from `/api/live`.
 
 ## Existing (fw/selftest/st_web.c)
-`/status` (self-test report; since 2026-12-17 also `"cal":{"mask":<measured fields bitmask>,"rejected":<stored calibration failed its check>}`), `/log` (NVS fault log; code `E_NONE` = "dealt with", v[0] = one bit per fault code it covers, −1 = all), `POST /selftest`. `/api/live` will take the place of `/status` for the dashboard. `/status` stays for bring-up.
+`/status` (self-test report; since 2026-12-17 also `"cal":{"mask":<measured fields bitmask>,"rejected":<stored calibration failed its check>,"load_cal":<LOAD+ offset measured>}`), `/log` (NVS fault log; code `E_NONE` = "dealt with", v[0] = one bit per fault code it covers, −1 = all), `POST /selftest`. `/api/live` will take the place of `/status` for the dashboard. `/status` stays for bring-up.
 
 ## Freshness
 `t` must change every frame. The page treats the data as stale (grey values, a full-width "No data since hh:mm:ss" banner, power path cleared) when no frame with a new `t` arrived for 3 s, and each request times out after 2 s.
