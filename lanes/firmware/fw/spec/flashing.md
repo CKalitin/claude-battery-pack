@@ -42,7 +42,13 @@ Settings: dio, 80 MHz, 8 MB. Not touched by flashing: settings and calibration (
 Normally esptool does this over USB. If the port doesn't appear or keeps vanishing: hold IO0 to GND, touch EN to GND for a moment, let go of EN, then of IO0 (pads IO0, EN, GND on the board). After flashing, touch EN to GND once more, or the board stays in the bootloader. ⚠️ Pad positions: pcb.
 
 ## Trying it without our board
-Any ESP32-S3 board with 8 MB flash and its USB port wired out can test the USB steps, the web page and Wi-Fi. The self-test fails there (no battery chip), so nothing closes. No such board is on record in this project.
+Any ESP32-S3 board with 8 MB flash and its USB port wired out can test the USB steps, the web page and Wi-Fi. The self-test fails there (no battery chip), so nothing closes.
+
+Chosen by ops on 24 December 2026: Adafruit 5323 (Feather ESP32-S3, 8 MB flash, no PSRAM). Checked against its public pin map and our code, ⚠️ not tried:
+- **First flash by hand:** it arrives with Adafruit's own software, USB ID 239a:xxxx, not 303a:1001. Hold BOOT, tap RESET, let go of BOOT; then it shows as 303a:1001. After writing, tap RESET. Later flashes go over USB as usual. Writing at 0x0 replaces Adafruit's bootloader.
+- **Pins:** no clash that stops the start. GPIO21 (our inverter pulse) switches the power of its colour LED. GPIO4 (our contactor sense), 7 (temperature) and 13 (inverter state) sit on its I2C clock, I2C power and red LED, so those readings mean nothing there and may show faults.
+- **Button:** our board has a pull-up on GPIO12, the Feather has none, so the input floats. Join D12 to 3V with a wire, or it can read as random presses.
+- Never connect it to the pack, the board or a relay.
 
 ## Checklist: pack image released
 Every box needs a date and evidence. **Today: not released.**
