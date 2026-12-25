@@ -1,8 +1,8 @@
-# Cable assemblies for NextPCB (rev AH, 2026-12-24)
+# Cable assemblies for NextPCB (rev AI, 2026-12-25)
 
-> **Rev AH is released (24 Dec).** main-battery's full pack check is clean on these routes. The vendors still hold older drawings (rev X, C05 rev AF or AG, C16 rev Y): they get rev AH only when Chris approves. Nothing is ordered.
+> **Rev AI is drawn (25 Dec) on main-battery's final routes (full CAD check clean, commit fc44f45f).** The vendors still hold older drawings: they get rev AI only when Chris approves. Nothing is ordered. ⚠️ Every route is from the model; nothing has been laid in the pack.
 
-**Current quote package: `quote/harness-quote-AH.zip`** (built by `--quote`; the zip isn't in git). Rev X: the vendor builds only the cables with Mini-Fit Jr or JST crimps: C02, C04, C06, C07, C08, C09 and C16 RELEASED for quotation (`quote/harness-quote-X.zip`, 1 and 2 sets). Christopher builds C03, C15 and C17 himself (HOME BUILD), and C10–C14, on final routes since rev AA (Chris, MB-44, 18 Dec: "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff ... I'm completely fine with doing high voltage harnesses myself"). C16 now ships with stripped ends; the WAGO and G joints and the mains insulation test happen at lid assembly. C05 joined the vendor set in rev AB. Status: 8 ready for the vendor, 8 home build, 0 provisional, 0 blocked (C13, C14), C01 not ordered. Of the 8, C06, C09 and C16 are on hold for new lengths (rev AC).
+**Current quote package: `quote/harness-quote-AI.zip`** (built by `--quote`; the zip isn't in git): group A, the 8 released cables, and option B in `extras/`, the 8 home-built cables for a price only (Chris's one-night build, 24 Dec; whether they are bought is Chris's choice on PCB-30). Rev X: the vendor builds only the cables with Mini-Fit Jr or JST crimps: C02, C04, C06, C07, C08, C09 and C16 RELEASED for quotation (`quote/harness-quote-X.zip`, 1 and 2 sets). Christopher builds C03, C15 and C17 himself (HOME BUILD), and C10–C14, on final routes since rev AA (Chris, MB-44, 18 Dec: "crimping JSDs and minifits, I'm not going to do that. But crimping your splices, your rings, the high voltage stuff ... I'm completely fine with doing high voltage harnesses myself"). C16 now ships with stripped ends; the WAGO and G joints and the mains insulation test happen at lid assembly. C05 joined the vendor set in rev AB. Status: 8 ready for the vendor, 8 home build, 0 provisional, 0 blocked (C13, C14), C01 not ordered.
 
 - `make_sheets.py` is the single source. It writes `sheets/Cxx.pdf` (all 17), and the upload bundle `all_cables.pdf` + `bom.csv` (16, C01 never included). Don't edit the PDFs.
   - `python make_sheets.py --budget`: quote-only bundle, every page stamped BUDGET QUOTE ONLY.
@@ -12,7 +12,7 @@
 - Every sheet carries REV, date, git short hash (+mod if uncommitted) and a hash of make_sheets.py. Bump `REV` on every change.
 - **Length datum** (on every sheet): housing mating face; ring hole centre; bare strip: stripped tip; FASTON receptacle tip; flag FASTON tab centreline; part leads as supplied (fan: where the lead leaves the body, vendor trims).
 - **Tolerance:** the Length column governs; default +10/-0. B+ 162 -0/+5, LOAD+ 150 -0/+5, AC_SENSE 160 -0/+5, C17 w_pe_bf 125 -0/+5.
-- **W3** (longest unfused wire, crimp to crimp, + board copper, limit 178): B+ 137.7 + 35 = 172.7; LOAD+ 125.7 + 31 = 156.7.
+- **W3** (longest unfused wire, crimp to crimp, + board copper, limit 178): B+ 141.6 + 35 = 176.6; LOAD+ 125.7 + 31 = 156.7.
 - **Wire classes:** UL1569 22/20 AWG 300 V 105 C (signal); UL1015 18 AWG 600 V 105 C (power taps, AC sense, mains); 10 AWG: CNC Tech 1332 FEP 300 V 200 C, OD 3.68 ⚠️ (distributor listing, to be measured) on C10-C14 (PP45 261G2-LPBK limit OD <= 4.45 mm; UL1015 10 AWG is 4.5-4.9 mm); fan's own UL1007 26 AWG.
 - Lengths: main-battery's route between the sleeve mouths (harnesses.md 3b) + both terminals at their longest + at least 10 mm, rounded up; + 150 mm loop on lid leads. C04 is an adapter to a solder-sleeve splice; Chris cuts the GV14's own leads (rev M). "MPN OPEN" means the class is specified and the vendor proposes the part.
 - The old `docs/harness-drawings/*_preCAD.pdf` must not be used.
@@ -62,7 +62,7 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 
 **C09 (inverter fan) stays as drawn (24 Dec, main-battery 1864).** Feeding the fan from the contactor's coil line was proposed and dropped after firmware's review; the hold is off. The sleeve findings from it (80 °C fan leads, conductor totals by gauge) are in `docs/cooling.md`, last section.
 
-**For rev AI (24 Dec, main-battery 1805): the lid earth stud moves to (123, 39) and takes four single rings.** Panduit PN18-8R-C, one per lead, 18 AWG; the shared TE 35605 splice is gone, so no crimp is made over the live pack. ⚠️ Provisional until main-battery's full CAD check has run; the sheets are not changed yet.
+**Rev AI (24 Dec, main-battery 1805): the lid earth stud moves to (123, 39) and takes four single rings.** Panduit PN18-8R-C, one per lead, 18 AWG; the shared TE 35605 splice is gone, so no crimp is made over the live pack. Final: main-battery's full CAD check is clean (1925, 24 Dec); drawn in rev AI.
 | On the stud, from the lid down | Ring angle, from +x toward +y | Other end | Route | Cut (rev AH) | Slack |
 |---|---|---|---|---|---|
 | 1. C17 outlet earth | 238° | outlet G lug, soldered | 90 mm | 130 mm (120) | 21 mm |
@@ -71,10 +71,10 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 | 4. C17 chassis lead | 121° | front stud F1, PN18-8R-C, tongue −y | 145 mm | 400 mm (370) | 216 mm |
 
 - Slack = cut − route − 19.3 per ring (recalculated ✓). C15's L and N have 189, C16's 198 (calc from the rev AH sheet), so if the lid falls the chassis lead goes taut after both.
-- To change: C15, C16, C17 in `make_sheets.py`, `maker_rules.py`, `bom.csv`. PN18-8R-C: 6 used instead of 2.
+- PN18-8R-C: 6 used instead of 2.
 
-**Proposed for rev AI (24 Dec): C02's red B+ wire and ring rated for heat.** Its ring sits on the main fuse's top nut; main-battery's heat model gives 87 °C there at 175 A, 128 to 132 °C after a 300 A burst in a 40 °C room (`docs/power-train.md`).
-| | Rev AH | Proposed |
+**Rev AI (24 Dec): C02's red B+ wire and ring rated for heat.** Its ring sits on the main fuse's top nut; main-battery's heat model gives 87 °C there at 175 A, 128 to 132 °C after a 300 A burst in a 40 °C room (`docs/power-train.md`).
+| | Rev AH | Rev AI |
 |---|---|---|
 | Wire | Alpha 3075, PVC, 105 °C, OD 2.82 | [CNC Tech 1332-18-1-0500-004-1-S](https://www.digikey.ca/en/products/detail/cnc-tech/1332-18-1-0500-004-1-S/26737548): 18 AWG 19 strands, red FEP, UL1332, 300 V, 200 °C, OD 1.85, nickel-coated copper; CAD 2.35 a foot, in stock, 24 Dec |
 | Ring | Panduit PN18-56R-C, nylon, 105 °C ✓ drawing A41543 note 5B | [TE 34114](https://www.digikey.ca/en/products/detail/te-connectivity-amp-connectors/34114/172614): bare tinned copper, M8, 22-16 AWG, 170 °C max ✓ TE drawing C-34114 rev D3; CAD 0.68, in stock, 24 Dec |
@@ -84,10 +84,9 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
 - **The other M8 rings stay nylon, 105 °C** (main-battery's model, 40 °C room, not measured): 50 A stud 84 / 90 °C, 30 A stud 75, node A 74, node B 78. If Chris picks 175 A with the fan stopped (MB-60), three of them pass 90 °C: look at C11 to C14 again.
 - Insulation: the Kapton already wrapped over the ring at README step 15. No sleeve added.
 - Ring from TE's drawing ✓: hole centre to barrel end 15.70 max (was 21.8 to the sleeve end), width 11.91, hole 8.33, barrel OD 3.58 max and bore 1.55 min, tongue 0.79. The insulation (1.85) stops at the barrel mouth. 
-- **Length stays 162 -0/+5** (24 Dec, ⚠️ provisional until main-battery's full check). Its new route is 116.0 from the barrel mouth (modelled 16.8 from the hole) to the back of the J3 plug.
+- **Length stays 162 -0/+5** (final, main-battery 1925). Its new route is 116.0 from the barrel mouth (modelled 16.8 from the hole) to the back of the J3 plug.
   - Minimum: 116.0 + 16.8 ring + 17.6 plug + 10 slack = 160.4, so 162 leaves 11.6 of slack at the worst offsets.
-  - Unfused limit (W3): with the new ring's barrel start (11.1 from the hole, worst case) the wire is at most 167 - 14.3 - 11.1 = 141.6; with 35 of board copper 176.6, under 178. The length can't pass 163.
-  - For `make_sheets.py`: new ring `off=(11.1, 16.8)`, route 116, and the W3 sum above.
+  - Unfused limit (W3): with the new ring's barrel start (11.1 from the hole, worst case) the wire is at most 167 - 14.3 - 11.1 = 141.6; with 35 of board copper 176.6, under 178. A made length of 167 (162 + 5) is allowed. The highest *nominal* length would be 163, because the + 5 is already counted in it.
 
 **Rev AG (24 Dec):** C14's note names the PN10-8R-L ring and the M4 screw; no length changed.
 
@@ -307,21 +306,21 @@ NextPCB would not quote: "Supplied Parts: The specifications for the supplied pa
 | ID | Cable | Decision | Status | What is missing |
 |---|---|---|---|---|
 | C01 | Shunt, J2 | **Not ordered: Chris already has the shunt harness (3 Dec, via ops)** | Dropped | - |
-| C02 | Power taps, J3 | Custom: Alpha 3075 18 AWG, 3 × Panduit PN18-56R-C M8 rings; B+ 162, LOAD+ 150, GND 380 | **Released** | - |
+| C02 | Power taps, J3 | Custom: B+ 162 in CNC Tech 1332-18 red FEP with a bare TE 34114 M8 ring; LOAD+ 150 and GND 380 in Alpha 3075 18 AWG with Panduit PN18-56R-C M8 rings | **Released** | - |
 | C03 | Chassis, H201 (H2b) | Alpha 3051 22 AWG green/yellow, Panduit PN18-6R-C M3 ring both ends, D58: H201 → rear plate −y S-M3-0 nut, 140 (route 90) | **Home build** | - |
 | C04 | GV14 coil, J4 | Adapter: Molex 39-01-2020 + 2 × 39-00-0038, Alpha 3051 22 AWG red / black 130, ends stripped 9.5 + tinned; CWT-9002 sleeves are Chris's step (not supplied) | **Released** | - |
 | C05 | Relay + AC sense, J6 | Custom: 2 × Panduit DNF18-250FIB-M (86, 85); AC_SENSE 22 AWG free end, crimped with C10 on pin 30 | **Released** | - |
 | C06 | Inverter remote, J7 | Custom. MEAN WELL supplies a 50 mm CN301 lead with the inverter, too short for the 170 mm run and open-ended | **Released** | - |
 | C07 | Lid button, J8 | Vendor buys E-Switch PV1F240SS; Alpha 3051 blue / black 300 soldered to the lugs, Qualtek Q5-3X-3/16 boots | **Released** | - |
-| C08 | LED board, J5 | Custom (nearest to a standard cable: 2×2 Mini-Fit Jr both ends, 1:1) | Provisional | 140 mm (layout A) |
+| C08 | LED board, J5 | Custom (nearest to a standard cable: 2×2 Mini-Fit Jr both ends, 1:1), 160 | **Released** | - |
 | C09 | Inverter fan (80 mm, D54) | Vendor buys SameSky CFM-8015CF-130-301, trims its bare leads to 110, JST SXH-001T-P0.6 + XHP-3 | **Released** | - |
 | C10, C11 | P1a, P1b charger + | Home build, 10 AWG 1332 FEP. C10 is 130 long: bare strands in the charger clamp, push-on on relay 30 shared with C05's AC_SENSE. C11 is 390 long, ending on a Panduit PN10-56R-D M8 ring at the 2151 stud | **Home build** | Push-on has no maker rating at 20 A, check it for heat |
 | C12 | P2 charger − | Home build, 10 AWG 1332 FEP, 280. Bare strands in the charger clamp; Panduit PN10-56R-D M8 ring at node B, bottom of the stack | **Home build** | - |
 | C13 | P3 inverter + | Home build, two 10 AWG 1332 FEP wires, one per red contact: 340 lower, 280 upper. A Panduit PN10-56R-D M8 ring on each | **Home build** | - |
 | C14 | P4 inverter − | Home build, two 10 AWG 1332 FEP wires, one per black contact: 170 lower to node B (PN10-56R-D), 290 upper to its own M4 screw in the negative busbar (PN10-8R-L) | **Home build** | - |
-| C15 | A1 mains in | Home build (rev Y), with C17: L/N soldered + booted on the Schurter 3-144-633 inlet lugs (Qualtek Q5-3X-1/4), L-com C13 at the other end: L 350, N 350 (route 147), each incl. 150 lid loop; PE 460 from the C13 PE screw to C17's lid splice ring (MB-47) | **Home build** | - |
+| C15 | A1 mains in | L/N soldered and booted on the Schurter 3-144-633 inlet lugs (Qualtek Q5-3X-1/4), L-com C13 at the other end: L 350, N 350 (route 147), each incl. 150 lid loop; PE 460 from the C13 PE screw to its own Panduit PN18-8R-C ring on the lid stud. Finished on the bench | **Home build**, priced as option B | - |
 | C16 | A2 mains out | Vendor: JST VHR-6N + SVH-21T-P1.1, Alpha 3075 18 AWG, L and N 280, FG 300, to three ends stripped 6 and tinned, no terminal (rev Y). At lid assembly Christopher solders them onto the Qualtek 738W-X2/35 lugs, then runs the mains insulation test | **Released** | - |
-| C17 | A3 PE bonds + lid PE bond + inlet (D58) | Home build (rev Y): Schurter 3-144-633 inlet, PE soldered; TE 35605 M4 splice ring on the lid FH-M4-12 stud (4 × 18 AWG: inlet PE 80, outlet PE 120, chassis lead 370 to the front stud on a PN18-8R-C, and C15's PE); w_pe_bf 125, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C (M3) / PN18-8R-C (w_pe_bf front M4); Alpha 3075 green/yellow | **Home build** | - |
+| C17 | A3 PE bonds + lid earth leads (D58) | Six single leads, Alpha 3075 green/yellow: inlet PE 130 and outlet PE 130 (ring to soldered lug), chassis lead 400 (ring to ring, to the front stud), each on its own Panduit PN18-8R-C on the lid stud; w_pe_bf 125, w_pe_la 120, w_pe_lb 120 on Panduit PN18-6R-C (M3) / PN18-8R-C (w_pe_bf front M4) | **Home build**, priced as option B | - |
 | C18 | Box-air NTC (was J9) | **Removed in rev W:** the ordered BMS board has no J9 (Chris B31, 30 Nov: J209 cut, on-board TH1301 senses box air) | Dropped | - |
 | — | Wall cord to the lid C14 inlet | **Buy standard** (NEMA 5-15P to C13). Probably what [NextPCB sponsor contact] means by "charger cables" | Not a design | — |
 | — | Antenna coax | **Buy** a U.FL pigtail ≥ 250 mm | Not a harness | — |
