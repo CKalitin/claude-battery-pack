@@ -169,11 +169,11 @@
    "key": "g10_key",
    "label": "g10_key (G10 .125): stop and barrier beside the 5191",
    "qty": 1,
-   "p16": 9.26,
+   "p16": 9.23,
    "f": 0.19,
-   "each": 9.26,
-   "total": 9.26,
-   "note": "live SCS cart 2026-12-24 (v17h_g10_key), no DFM warning",
+   "each": 9.23,
+   "total": 9.23,
+   "note": "live SCS cart 2026-12-24 (v17i_g10_key), no DFM warning",
    "ok": "\u2713",
    "w": 51.5,
    "h": 25.9,
@@ -346,7 +346,7 @@
    "bends": 0
   }
  ],
- "total": 1913.94,
- "total_area": 1913.94,
- "total_cut": 1913.94
+ "total": 1913.91,
+ "total_area": 1913.91,
+ "total_cut": 1913.91
 }

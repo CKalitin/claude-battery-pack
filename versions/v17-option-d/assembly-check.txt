@@ -49,7 +49,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     supports: every loose half / parked plate held (blocks, parking spacers + screws, hold-downs or feet)
     nut driver 6 mm x 30 mm along +x on screws_panelmount: clear
     deflect (reviewed): w_pe_brl_F2 passes w_pe_bf (0.33 mm3): the lead is crimped in this barrel and rides with it while the front plate slides on at step 4 (the routed centre line overlaps the barrel mouth by < 0.1 mm3)
-[4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (F1 = the PE chassis lead's Panduit PN18-8R-C, tongue -y, its lid end coiled and taped to the plate until step 17 (MB-47; was the TE 35605 splice ring); w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 (torque driver T3 + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)] 8 parts; sweep 40 mm: CLEAR
+[4 front plate (off its parking spacers, slides 32.55 mm along -x); its PE stack (F1 = the PE chassis lead's Panduit PN18-8R-C, tongue -y, its lid end, ring on, coiled and taped to the plate until step 17; w_pe_bf front ring 40 deg (35-45) toward -y, DIN 6796 M4 spring washer + ISO 4035 M4 thin nut) was torqued on the LOOSE plate on the bench at step 0 (torque driver T3 + 7 mm deep socket, 1.6 N·m): no torque tool fits the stud in place (body-B wall 10.4 mm from the stud axis)] 8 parts; sweep 40 mm: CLEAR
     positive control: w_pe_bf front-ring barrel at the old tongue angle swept with the plate -> rejected (expected: body_half_B 60.31 mm3)
     w_pe_bf F2 barrel at 44 deg (README range end) swept with the plate: clear
     w_pe_bf F2 barrel at 48 deg (README range end) swept with the plate: clear
@@ -68,6 +68,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     parked lead w_h2b passed by ring_neg_gnd (27 mm3): H2b lead (22 AWG, BMS end free; ring on the rear plate from 0b): out over the open rear on the parked rear plate until 1b, then taped upright to the rear plate's inner face at y -60..-54 (slab tape_h2b) until 9b
 [7 node-A nut + GND ring] 3 parts; sweep 120 mm: CLEAR
     socket 18.0 mm on nut_nodeA: clear
+[7b G10 key into its slot in the bay plate, high end toward +y] 1 parts; sweep 200 mm: CLEAR
 [8 Blue Sea 5191 + MRBF 250 A on the + flange bolt, M10 nut] 7 parts; sweep 200 mm: CLEAR
     socket 23.5 mm on nut_5191_m10: clear
     least gap past an earth-ring sleeve: 5.90 mm (fan_8015 past w_pe_brl_RA2; at least 0.5 mm)
@@ -103,7 +104,7 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     socket 18.0 mm on nut_strap_top: clear
 [16 bench bond test (every PE joint was fitted at 0 / 0b / 4); any PE part left over lands here] 0 parts; sweep 80 mm: CLEAR
     least gap past an earth-ring sleeve: 2.58 mm (lid past w_pe_brl_BF; at least 0.5 mm)
-[17 lid (MB-47): on the bench beside the pack, outlet pressed in first (it must latch in the coated lid); solder C16 L / N / FG onto the outlet lugs (heat-shrink over L and N), tie the three 20 mm below the lugs; crimp the TE 35605 splice ring on the inlet PE, outlet G, A1 PE and chassis leads, fit it on the lid FH-M4-12 stud (DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; antenna jack (MB-53) from inside through the lid between its 2 Keystone 7687 nylon washers, nut outside (8 mm, 7-10 in-lb), ohmmeter jack to lid OPEN, coax coiled under the jack with one tie; then close] 34 parts; sweep 120 mm: CLEAR  (the lid comes away by unplugging CN500 (A2) and J8 (button); the mains lead A1 (its C13 stays in the charger) and the chassis lead (front stud F1) keep it tethered, lying beside the pack)
+[17 lid: every cable arrives finished. On the bench C16's plug goes through the outlet hole and the outlet latches; the lid then lies upside down beside the pack on the converter side; inlet (hanging over the wall since step 2) screwed in; four PN18-8R-C rings on the lid FH-M4-12 stud, from the lid: outlet, inlet, charger, chassis (DIN 6796 M4 + ISO 4035 M4, 1.6 N·m), tie the chassis lead to A1; antenna jack (MB-53) from inside through the lid between its 2 Keystone 7687 nylon washers, nut outside (8 mm, 7-10 in-lb), ohmmeter jack to lid OPEN, coax coiled under the jack with one tie; then close] 40 parts; sweep 120 mm: CLEAR  (the lid comes away by unplugging CN500 (A2) and J8 (button); the mains lead A1 (its C13 stays in the charger) and the chassis lead (front stud F1) keep it tethered, lying beside the pack)
 [18 antenna stub (Abracon PRO-EX-348) screwed onto the RP-SMA jack on the lid by hand (7-10 in-lb)] 1 parts; sweep 40 mm: CLEAR
     positive control: Wiha on RB in the final state -> rejected (expected; bms_ac05, bms_esp32, bms_hdr_j6, bms_hdr_j7, bms_pcb, bms_posts, bms_usbc, inverter_nts400p, plug_j6, plug_j7, screws_bm); Wiha on BR in the joined shell -> rejected (expected)
 [service] lid off (lid, its connectors and leads beside the pack): each MRBF fuse lifts 150 mm after only its own nut, lug and leads move
@@ -111,7 +112,9 @@ everything installed before; screws/nuts get a driver or socket path (tool OD in
     bs2151_fuse_0 (moved: nut_2151_inv, lug_pos_inv, w_p3, ring_pos_load, w_ring_load, w_h2_load): CLEAR
     bs2151_fuse_1 (moved: nut_2151_chg, lug_pos_chg, w_p1b): CLEAR
     strap_main (service disconnect), every other lead in place: CLEAR
+    Multicomp MP014811 + adaptor + 7 mm deep socket on lid_pe_nut, lid upside down beside the pack: clear; positive control, lid on the pack -> rejected (expected)
+    C16's plug JST VHR-6N 23.7 x 10.5 mm through the coated outlet hole 24.54 mm square: passes, 0.84 mm to spare
 parts not in any step: []
 sweeps whose geometry engine raised (not checked): 0
 OVERALL: PASS
-(590 s)
+(830 s)

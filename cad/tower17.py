@@ -924,7 +924,7 @@ def busbars():
             xe, sg = (cell_x[a] - BB_W / 2, 1) if name == "A" else (cell_x[b] + BB_W / 2, -1)
             bar -= Pos(0, 0, Z_BB - 1) * extrude(Polygon((xe - sg, y + BAR_W / 2 + 1), (xe + sg * (BUS_A_CUT + 1), y + BAR_W / 2 + 1), (xe - sg, y + BAR_W / 2 - BUS_A_CUT - 1), align=None), Z_COP - Z_BB + 2, dir=(0, 0, 1))
         for k in range(a, b + 1):
-            if k == a:
+            if k == (b if name == "C" else a):                       # C is A turned over end for end: its round hole sits on the last cell
                 bar -= cyl_z(cell_x[k], y, Z_BB - 1, Z_COP + 1, 3.3)
             else:                                                    # 6.6 x 9.6 obround along x: stud-pitch tolerance and swelling (audit copper M2)
                 bar -= slot_z(cell_x[k] - 1.5, cell_x[k] + 1.5, y, Z_BB - 1, Z_COP + 1, 3.3)

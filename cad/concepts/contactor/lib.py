@@ -276,12 +276,14 @@ def bs_block(kind, hx, hy, z0, d=(1, 0), prefix="bs"):
     for i, u in enumerate(s["studs"]):
         x, y = P(u)
         parts[f"{prefix}_stud_{i}"] = (cyl_z(x, y, z0 + 1.0, z0 + 44.5, 4.0), "pos")   # M8, isolated from the strap
-        hous = B(u - MRBF_W / 2, u + MRBF_W / 2, -MRBF_L / 2, MRBF_L / 2, zf0 + 1.0, zf1 - 1.0)
+        hous = B(u - MRBF_W / 2, u + MRBF_W / 2, -MRBF_L / 2, MRBF_L / 2, zf0 + MRBF_SET, zf1 - MRBF_SET)
         hous -= cyl_z(x, y, zf0, zf0 + 5.0, 6.4) + cyl_z(x, y, zf0, zf1, 4.5)
         parts[f"{prefix}_fuse_{i}_body"] = (hous, "ins")                                # clear housing, fuse element inside
-        parts[f"{prefix}_fuse_{i}_bot"] = (cyl_z(x, y, zf0, zf0 + 1.0, 10.0) - cyl_z(x, y, zf0 - 1, zf0 + 2, 6.4), "pos")  # source contact
-        parts[f"{prefix}_fuse_{i}_top"] = (cyl_z(x, y, zf1 - 1.0, zf1, 10.0) - cyl_z(x, y, zf1 - 2, zf1 + 1, 4.3), "pos")  # load contact
+        parts[f"{prefix}_fuse_{i}_bot"] = (cyl_z(x, y, zf0, zf0 + MRBF_SET, 10.0) - cyl_z(x, y, zf0 - 1, zf0 + 2, 6.4), "pos")  # source contact
+        parts[f"{prefix}_fuse_{i}_top"] = (cyl_z(x, y, zf1 - MRBF_SET, zf1, 10.0) - cyl_z(x, y, zf1 - 2, zf1 + 1, 4.3), "pos")  # load contact
     return parts, [P(u) for u in s["studs"]], zf1
+
+MRBF_SET = 0.7      # housing set back from each contact face: 5 px of 113 px = 16.3 on Blue Sea's drawing 5175-5190 ⚠️ scaled, not printed (1.0 until 24 Dec)
 
 def bs_cap(kind, hx, hy, z0, d=(1, 0)):
     """Insulating cap over the body (render only, shown ghosted). Outline UNCONFIRMED."""

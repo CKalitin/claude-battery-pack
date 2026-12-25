@@ -21,16 +21,16 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
   lid segment 4: flat 13.67 mm (need >= 6.59) OK
   lid segment 5: flat 13.67 mm (need >= 6.59) OK
   lid segment 6: flat 20.84 mm (need >= 6.48) OK
-  lid closest hole edge to a bend centre line: 6.6 mm (need >= 6.0) OK
+  lid closest hole edge to a bend centre line: 8.8 mm (need >= 6.0) OK
   lid closest slot edge to a bend centre line: 6.3 mm OK
   lid U-channel 2:1: base 136 vs 2 x leg 84 OK
   copper pack+ 5191 hole: edge 8.0 mm from the bend centre (rule used >= 8) OK
   copper pack- node-A hole: edge 9.0 mm from the bend centre (rule used >= 8) OK
   copper strap: foot flange 18.2, top flange 33.9 mm (min .471in = 12.0) OK; joggle height 27.3 mm (SCS .506-3.75in = 12.9-95) OK
-  copper strap foot hole: edge 10.1 mm from the lower bend centre (rule used >= 8)
+  copper strap foot hole: edge 9.1 mm from the lower bend centre (rule used >= 8)
   copper pack Z joggle height 59.0 mm OK; riser flange pos 27, neg 32 mm
 --- SCS PEM hardware placement (K edge / N bend / M pitch; PE bond studs and clinch nuts, hard rule 15)
-  lid FH-M4 stud at (167.5, 178.9): to cut edge 7.49 (K 7.19), to bend area 7.43 (N 7.19), same SKU 99.0 (M 9.25) OK
+  lid FH-M4 stud at (123.0, 157.9): to cut edge 12.10 (K 7.19), to bend area 28.43 (N 7.19), same SKU 99.0 (M 9.25) OK
   body_half_A S-M3-0 stud at (-135.1, 417.0): to cut edge 13.39 (K 6.35), to bend area 8.75 (N 6.35), same SKU 15.5 (M 8.53) OK
   body_half_A S-M3-0 stud at (4.9, 417.0): to cut edge 17.42 (K 6.35), to bend area 8.75 (N 6.35), same SKU 99.0 (M 8.53) OK
   body_half_A S-M3-0 stud at (144.9, 417.0): to cut edge 17.42 (K 6.35), to bend area 8.75 (N 6.35), same SKU 99.0 (M 8.53) OK
@@ -49,14 +49,15 @@ facet F 15.0, lip 7.7, body W 174.0, lid width 178.8, H 339.3
 --- webs: least distance between any two cut loops, and holes that break out of the outline
   deck1: least web 1.92 mm (rule used 1.9) OK
   deck2: least web 1.70 mm (rule used 1.6) OK
-  g10_bay: least web 1.75 mm (rule used 1.6) OK
+  g10_bay: least web 1.67 mm (rule used 1.6) OK
+  g10_key: least web 1000000000.00 mm (rule used 1.6) OK
   g10_floor: least web 2.30 mm (rule used 1.6) OK
   bus_mod_pos: least web 3.13 mm (rule used 2.0) OK
   bus_mod_neg: least web 2.23 mm (rule used 2.0) OK
-  bus_mod_in: least web 3.74 mm (rule used 2.0) OK
-  bus_A: least web 3.70 mm (rule used 2.0) OK
-  bus_B: least web 3.70 mm (rule used 2.0) OK
-  bus_C: least web 3.70 mm (rule used 2.0) OK
+  bus_mod_in: least web 3.20 mm (rule used 2.0) OK
+  bus_A: least web 3.95 mm (rule used 2.0) OK
+  bus_B: least web 3.95 mm (rule used 2.0) OK
+  bus_C: least web 3.95 mm (rule used 2.0) OK
   diffuser_f: least web 30.25 mm (rule used 1.5) OK
   plate_front: least web 2.63 mm (rule used 1.55) OK
   plate_rear: least web 1.68 mm (rule used 1.55) OK

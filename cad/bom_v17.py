@@ -69,7 +69,7 @@ PARTS = [
     ("deck1", "deck1 (G10 .250)", 1, "tray1", 167.20, "live SCS cart 2026-12-24 (v17f_deck1, no stud holes, three corners 2 mm in), no DFM warning"),
     ("deck2", "deck2 (G10 .125)", 1, "tray2", 96.06, "live SCS cart 2026-12-24 (v17d_deck2)"),
     ("g10_bay", "g10_bay (G10 .125)", 1, "g10_plate", 93.38, "live SCS cart 2026-12-24 (v17h_g10_bay), no DFM warning"),
-    ("g10_key", "g10_key (G10 .125): stop and barrier beside the 5191", 1, "g10_plate", 9.26, "live SCS cart 2026-12-24 (v17h_g10_key), no DFM warning"),
+    ("g10_key", "g10_key (G10 .125): stop and barrier beside the 5191", 1, "g10_plate", 9.23, "live SCS cart 2026-12-24 (v17i_g10_key), no DFM warning"),
     ("mylar_cap", "mylar_cap (Mylar .010, folded by hand)", 1, "mylar_top", 18.45, "live SCS cart 2026-12-24 (v17e)"),
     ("mylar_spacer", "mylar_spacers (Mylar .010)", 13, "mylar_spacer", 4.38, "live SCS cart 2026-12-24: qty 13 = 56.94 (9 in the pack, 4 spare)"),
     ("bus_A", "bus_A (Cu .125): positions A and C, order qty 2 (C is A turned over end for end)", 2, "bus_ABC", 31.01, "live SCS cart 2026-12-24 (v17h_bus_A, 25.5 mm wide): qty 2 = 62.02, M3 x 0.5 tapped by SCS, deburr"),

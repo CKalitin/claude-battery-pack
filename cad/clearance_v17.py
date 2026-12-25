@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tower17 as t
 import bay17 as bay
-from build123d import Pos
+from build123d import Pos, Rot
 from tower17 import box
 
 POS = ("bus_pack_pos", "bus_mod_in", "bus_mod_pos", "strap_main", "bs5191_strap", "bs5191_stud", "bs5191_fuse_0_bot", "bs5191_fuse_0_top",
@@ -169,6 +169,8 @@ def main(parts=None):
         for k in sel(p, ("w_", "plug_", "fuseholder", "ntc", "bms_", "deck", "inverter", "charger", "sb175", "contactor")):
             if k == "w_h7_coax":                                 # the antenna coil hangs under the lid's jack and leaves with the lid, before any fuse (assembly_v17 LID_OFF)
                 continue
+            if k in ("w_a3_pe_out", "w_a1_pe"):                  # both ends on the lid (outlet or inlet to the lid's earth stud): off with the lid, before any fuse; the lift-out itself is swept in assembly_v17 with LID_OFF
+                continue
             if k.startswith(("w_ring", "ring_")):                # ring + barrel on that stud come off with its nut
                 continue
             x = p[k] & prism
@@ -178,6 +180,15 @@ def main(parts=None):
     ok &= not bad
     out.append(f"--- fuse lift-out prisms clear of wiring and structure: {'PASS' if not bad else 'FAIL'}")
     out += [f"      {x}" for x in bad]
+    # G10 key under the main fuse (cut-file review 24 Dec, MAJOR 1): touching the housing would hold the fuse off its contact. Tolerances add up to 1.1, so 1.2 nominal; the old key (top 264.3) must fail
+    zh = bbs["bs5191_fuse_0_body"].min.Z; d_ = zh - bbs["g10_key"].max.Z; old_ = zh - 264.3
+    ok &= d_ >= 1.2 > old_
+    out.append(f"--- G10 key to the main fuse's housing: {d_:.2f} mm (rule 1.2: {'PASS' if d_ >= 1.2 else 'FAIL'}; control, old key {old_:.2f}: {'fails as it must' if old_ < 1.2 else 'CONTROL BROKEN'})")
+    # position C gets a bus_A turned over end for end: the drawn bus_C must be that part
+    A_, C_ = p["bus_A"], p["bus_C"]; ca, cc = A_.bounding_box().center(), C_.bounding_box().center()
+    T_ = Pos(cc.X, cc.Y, cc.Z) * Rot(0, 180, 0) * Pos(-ca.X, -ca.Y, -ca.Z) * A_; dv = sum((x_.volume if x_ is not None else 0.0) for x_ in (T_ - C_, C_ - T_))
+    ok &= dv < 1.0
+    out.append(f"--- bus_C is bus_A turned over: {'PASS' if dv < 1.0 else 'FAIL'} ({dv:.2f} mm3 different)")
     # cell swelling: the rear end plate, rods, rear nuts and rear T-nuts move 3 mm rearward; nothing in the shell may be in the way
     mov = {k: p[k] for k in ("module_endplates", "rods", "rodnuts", "tnuts")}; hit = []
     for k, v in mov.items():
