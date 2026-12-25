@@ -124,15 +124,15 @@
    "key": "deck1",
    "label": "deck1 (G10 .250)",
    "qty": 1,
-   "p16": 167.2,
-   "f": 0.82,
-   "each": 167.2,
-   "total": 167.2,
-   "note": "live SCS cart 2026-12-24 (v17f_deck1, no stud holes, three corners 2 mm in), no DFM warning",
+   "p16": 167.26,
+   "f": 0.83,
+   "each": 167.26,
+   "total": 167.26,
+   "note": "live SCS cart 2026-12-24 (v17j_deck1: no stud holes, three corners 2 mm in, + window edge at y 11), no DFM warning",
    "ok": "\u2713",
    "w": 312.0,
    "h": 158.0,
-   "cut": 1394.0,
+   "cut": 1396.0,
    "bends": 0
   },
   {
@@ -259,15 +259,15 @@
    "key": "bus_pack_neg",
    "label": "bus_pack_neg (Cu .125, 2 bends)",
    "qty": 1,
-   "p16": 61.89,
+   "p16": 61.91,
    "f": 0.57,
-   "each": 61.89,
-   "total": 61.89,
-   "note": "live SCS cart 2026-12-24: bent Z (90 up at x -116.8, 90 down at x -170.6), deburr, 1 M3 tap",
+   "each": 61.91,
+   "total": 61.91,
+   "note": "live SCS cart 2026-12-24 (v17k_bus_pack_neg, node-A slot 8.6 x 9.8 along y): bent Z (90 up at x -116.8, 90 down at x -170.6), deburr, 1 M3 tap",
    "ok": "\u2713",
    "w": 118.1,
    "h": 50.0,
-   "cut": 488.0,
+   "cut": 490.0,
    "bends": 2
   },
   {
@@ -346,7 +346,7 @@
    "bends": 0
   }
  ],
- "total": 1913.91,
- "total_area": 1913.91,
- "total_cut": 1913.91
+ "total": 1913.99,
+ "total_area": 1913.99,
+ "total_cut": 1913.99
 }

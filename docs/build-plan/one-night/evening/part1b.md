@@ -12,7 +12,7 @@ All from the current STLs, nominal geometry, by my own scripts; not an assembly 
 | 5 Deck-1 screws from the side | PASS with the key cut to 36 mm; torque by hand | key needs 15.7 mm of 22.8 mm; least stroke 95° |
 
 ## Cut changes: two, decided by main-battery on 24 Dec
-Aim: 1.5 mm each way sideways; the need is 0.9 mm. Both are in the model and the flats; main-battery's rerun of the assembly check on them is pending.
+Aim: 1.5 mm each way sideways; the need is 0.9 mm. Both are in the model, the flats and the cart. Checked on 24 Dec 2026 with both cuts in: full CAD check CLEAN, evening order PASS in every stage, also with the unit 1.5 mm off to each side. A 10.0 mm slot was tried first and rejected: it let the shunt come within 2.89 mm of the side wall in the worst case (floor 3.0); 9.8 leaves 3.02.
 
 | Part | Feature | Before | Now | Gives |
 |---|---|---|---|---|
