@@ -506,4 +506,4 @@ If the ESP32 hangs, the contactor stays as it was until the watchdog acts: about
 - GV14 closed: about 25 s at 2,000 A (Sensata datasheet, 28 Apr 2022, p. 2). Its switching curve ends at 400 A, so opening above that is unproven ⚠️, after a hang as after a normal trip.
 - SB175 contacts: no short-time rating found ⚠️.
 - Precharge resistor: 21 J in 1 s against 250 J.
-- Two conditions, sent to pcb for bench check 9: contactor and charger relay stay open after a watchdog reset until the button is pressed; the hang is also tried during precharge.
+- Two conditions, sent to pcb for bench check 9 (limits there 1.0 s and 0.3 s, plus 10 % for the watchdog's own timing, which changes nothing here): contactor and charger relay stay open after a watchdog reset until the button is pressed; the hang is also tried during precharge.
