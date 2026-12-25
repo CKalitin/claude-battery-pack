@@ -1066,7 +1066,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 3. Supply 12.8 V, limit 2 A (the 12 Ω comes in line 4). On, wake, `bq id`. Type `shunt` three times, no current through the shunt. Average the **raw** numbers and store them as in 7.38, second row.
 4. Off. Current path, in this order: supply + to the 12 Ω (unclipped from C04), the 12 Ω to the shunt's **other** end, the CELLS end to supply −. The board stays on the same supply. That is the direction of discharge. <!-- discharge current returns from the load into pack minus: load end to cell end -->
 5. On, wake, `bq id`, `shunt`.
-6. **At the pack's speed, 10 min:** the shunt is read every 10 ms, 60,000 times. Ops gives you the command ⚠️ (it doesn't exist yet). Until now only 20 readings a second for 20 s have been tried. <!-- bench-checks.md 27, 32 (a) -->
+6. **At the pack's speed, 10 min:** the shunt is read every 10 ms, 60,000 times. Type `shunt rate` ⚠️ (not in the image yet). Let it run to the end; stopped early, it gives no verdict. Until now only 20 readings a second for 20 s have been tried. <!-- bench-checks.md 27, 32 (a) -->
 7. **Does the shunt come back after a restart?** USB out, shunt plugged in, meter on TP302 (+5V) and TP304. Hold the button until the board goes dark ⚠️ and time how long +5V takes to fall under 0.5 V. Switch on again, USB in, `bq id`, `shunt`: good frames again. Then once more with USB left in. <!-- bench-checks.md 32 (b) -->
 
 | Check | Limit | Reading |
@@ -1076,8 +1076,8 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 | Raw reading with current, minus the line above | about 1070 mA in size | ____ |
 | Its sign | plus or minus | ____ |
 | `OC` with no current | 0 or 1, write it down | ____ |
-| 10 min at full speed | no bad frame, none missing, the counter never stuck for good | ____ |
-| Same reading twice: does the counter stand still? | yes; tell the firmware agent if not | ____ |
+| `shunt rate`, last line | `PASS`: no bad CRC, no missing reply | ____ |
+| Longest time the counter stood still, and longest gap between reads | no limit, write both down | ____ ms ____ ms |
 | +5V under 0.5 V after switching off, USB out / USB in | within 10 s | ____ s ____ s |
 | Shunt after each restart | good frames | ____ ____ |
 
