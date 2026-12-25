@@ -793,8 +793,8 @@ Positions 9 and 10 of the car's plug are empty. On its front, a moulded bridge j
 **Why:** the board's header J2 takes a 2 × 4 plug. The old plug has to go, and that can't be undone.
 
 **Have ready**
-- 1 housing Molex 39-01-2080 (**not ordered yet**)
-- 8 crimp contacts Molex 39-00-0038, and spares (**not ordered yet**)
+- [C01H] ×1 Housing, 8-way, Molex 39-01-2080 (DigiKey)
+- [C01T] ×8 Crimp contact, Molex 39-00-0039 (DigiKey). Two spares <!-- the loose version of 39-00-0038, same contact -->
 - your shunt harness (from 6.23)
 
 **Tools:** crimper for Mini-Fit Jr contacts (not ordered yet); stripper for 22 to 24 AWG; calipers; side cutters; meter; 2 L bottle

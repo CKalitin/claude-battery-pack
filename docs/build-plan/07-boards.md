@@ -21,7 +21,7 @@ At the end of this section the sense flex carries its five thermistors, the LED 
 | 7.15 and everything from 7.20 on | C02; from 7.20 also C04 and C07 |
 | 7.24 and later | also C05 |
 | 7.32 | the finished power bay with the contactor in it (section 9, up to 9.23), C04 and a scope |
-| 7.23b | the reset test image, C05 and a scope |
+| 7.31a | the reset test image, C05 and a scope |
 | 7.39a | the pack image, its three test images, and a scope again |
 | 7.35, 7.35a and 7.40 | C08 |
 | 7.36 to 7.40 | the shunt and C01, which you already have |
@@ -422,7 +422,7 @@ R_BLEED, the 100 kΩ resistor across TP304 and TP901, isn't fitted yet. It goes 
 | Image | For | Can write the permanent memory | Drives the contactor in the pack |
 |---|---|---|---|
 | **bench** | 7.17 to 7.21 and 7.27 to 7.38a | no | **never** |
-| **reset test** | 7.23b only | no ⚠️ ask ops | **never** |
+| **reset test** | 7.31a only | no ⚠️ ask ops | **never** |
 | **OTP** | 7.22 to 7.26 | **yes** | **never** |
 | **hang, hangint, hangpre** | 7.39a only | no ⚠️ ask ops | **never** |
 | **pack** | from 7.38a on | no | only after the firmware agent has released it |
@@ -669,46 +669,6 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
 
 ![The bench bank: striped side to black, five resistors in series, red to the orange ring](fig/bench_bank.png)
 
-### 7.23b Gate: how fast do the outputs drop after a crash?
-*bench check 9 · 90 min ⚠️ (a guess) · live: 12.8 V on C02, the simulator and one load resistor at a time · needs a scope*
-
-**Why:** when the program crashes or hangs, the contactor has to open by itself. The firmware does that by dropping its outputs before it restarts. ⚠️ That has only been tested on a computer. Here you measure it, with resistors instead of the coils. It has to come before 7.26, because this test program needs the protection chip with its permanent memory still unwritten. <!-- src: runtime-safety.md section 11; firmware agent, 24 Dec -->
-
-**Have ready**
-- The **reset test** image, from ops
-- The two load resistors, 12 Ω and 91 Ω, from the parts of 7.24. Put them on C04 and C05 now, as in 7.24, lines 1 to 3, and leave them there
-- The quick drain (from 7.23a): it is a 1 kΩ with a clip lead at each end
-
-**Tools:** scope with two channels, ×10 probe (not ordered yet; borrow one).
-
-1. Supply off, only USB in: ops sends the **reset test** image and reads it back.
-2. 12 Ω on J204, 91 Ω on J206. **Shunt unplugged, bench bank off, no contactor, no cell.**
-3. The quick drain from C02's red ring to its orange ring. Without it, the program refuses to switch the contactor output on.
-4. Scope ground clip on C02's black ring. Channel 1 on J202, pin 6: it falls at the moment of the crash. Trigger on that. Channel 2 on the left end of R801 (contactor), later R1001 (relay) and R903 (precharge). Ops shows you the pads. <!-- src: bms.kicad_pcb: R801 pad 1 = GV14_EN, R1001 pad 1 = CHG_RLY_EN, R903 pad 1 = PRE_EN1 -->
-5. Supply 12.8 V, limit 2 A. On, wake, USB in, console open.
-6. **Before every line of the table:** `bq id`, then `bq ram`. Type the command. The output comes on, and 0.1 s later the program crashes. Read the time from channel 1 falling to channel 2 falling.
-7. Then the whole table with `rly` instead of `gv14`, and with `pre`. The precharge switches itself off after 0.5 s: with `loop`, `core` and `ota` only look that it is low by 0.55 s and stays low.
-
-| Type | Low after the trigger, at most | Reset reason | `gv14` | `rly` | `pre` |
-|---|---|---|---|---|---|
-| `crash abort gv14` | 1 ms ⚠️ | 4 | ____ | ____ | ____ |
-| `crash restart gv14` | 1 ms ⚠️ | 3 | ____ | ____ | ____ |
-| `crash ota gv14` | 0.5 s and 1 ms ⚠️ | 3 | ____ | ____ | ____ |
-| `crash loop gv14` | 1.1 s | 6 | ____ | ____ | ____ |
-| `crash cs0 gv14` | 0.33 s ⚠️ | 5 | ____ | ____ | ____ |
-| `crash cs1 gv14` | 0.33 s ⚠️ | 5 | ____ | ____ | ____ |
-| `crash core gv14` | 0.9 s ⚠️ | 5 | ____ | ____ | ____ |
-
-<!-- src: runtime-safety.md section 11; the 10 % on the two watchdog times from the firmware agent, 24 Dec. The 1 ms is firmware's proposal, not accepted by pcb yet -->
-**Also:** once low, the signal stays low through the whole restart, without a pulse.
-
-8. Off, USB out, the quick drain off. Then only USB in: ops sends the **OTP** image again and reads it back, as in 7.22, line 1. The boot line says `OTP build 1`: ____
-
-**Any box outside its limit: stop.** The board gets no contactor and no charger. Go on with 7.24 only once the firmware agent has seen the numbers.
-**Check:** seven lines, three outputs, and the OTP image back on the board.
-**If it's wrong:** copy the scope picture and the console text for the firmware agent. Nothing on your side cures it.
-**Stop if:** a signal stays high for more than 1.5 s. Switch the supply off.
-
 ### 7.24 Bring-up step 9a: does it notice a wrong setting?
 *50 min · live: 12.8 V on C02, the simulator, both loads and the bench bank · needs C04 and C05 · go straight on to 7.26 afterwards*
 
@@ -892,12 +852,52 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 **Stop if:** R911 smokes or stays hot. It takes 21 W if it is ever driven steadily.
 6. Off. **Drain the bank until the orange ring reads under 1 V**, then take it off.
 
+### 7.31a Gate: how fast do the outputs drop after a crash?
+*bring-up step 15, first part · 90 min ⚠️ (a guess) · live: 12.8 V on C02, the simulator and one load resistor at a time · needs a scope*
+
+**Why:** when the program crashes or hangs, the contactor has to open by itself. The firmware does that by dropping its outputs before it restarts. ⚠️ That has only been tested on a computer. Here you measure it, with resistors instead of the coils, before the real contactor is connected in 7.32. <!-- src: runtime-safety.md section 11; firmware agent, 24 Dec -->
+
+**Have ready**
+- The **reset test** image, from ops
+- The two load resistors on C04 and C05, still there from 7.24
+- The quick drain (from 7.23a): it is a 1 kΩ with a clip lead at each end
+
+**Tools:** scope with two channels, ×10 probe (not ordered yet; borrow one; keep it until 7.39a is done).
+
+1. Supply off, only USB in: ops sends the **reset test** image and reads it back.
+2. 12 Ω on J204, 91 Ω on J206. **Shunt unplugged, bench bank off, no contactor, no cell.**
+3. **Now, and only for this step,** the quick drain from C02's red ring to its orange ring. Without it, the program refuses to switch the contactor output on.
+4. Scope ground clip on C02's black ring. Channel 1 on J202, pin 6: it falls at the moment of the crash. Trigger on that. Channel 2 on the left end of R801 (contactor), later R1001 (relay) and R903 (precharge). Ops shows you the pads. <!-- src: bms.kicad_pcb: R801 pad 1 = GV14_EN, R1001 pad 1 = CHG_RLY_EN, R903 pad 1 = PRE_EN1 -->
+5. Supply 12.8 V, limit 2 A. On, wake, USB in, console open.
+6. **Before every line of the table:** `bq id`. ⚠️ If it then refuses, stop and ask the firmware agent. <!-- bringup.md 15: bq id only; runtime-safety.md section 11 says OTP not written and bq ram: asked 24 Dec --> Type the command. The output comes on, and 0.1 s later the program crashes. Read the time from channel 1 falling to channel 2 falling.
+7. Then the whole table with `rly` instead of `gv14`, and with `pre`. The precharge switches itself off after 0.5 s: with `loop`, `core` and `ota` only look that it is low by 0.55 s and stays low.
+
+| Type | Low after the trigger, at most | Reset reason | `gv14` | `rly` | `pre` |
+|---|---|---|---|---|---|
+| `crash abort gv14` | 1 ms ⚠️ | 4 | ____ | ____ | ____ |
+| `crash restart gv14` | 1 ms ⚠️ | 3 | ____ | ____ | ____ |
+| `crash ota gv14` | 0.5 s and 1 ms ⚠️ | 3 | ____ | ____ | ____ |
+| `crash loop gv14` | 1.1 s | 6 | ____ | ____ | ____ |
+| `crash cs0 gv14` | 0.33 s ⚠️ | 5 | ____ | ____ | ____ |
+| `crash cs1 gv14` | 0.33 s ⚠️ | 5 | ____ | ____ | ____ |
+| `crash core gv14` | 1.0 s ⚠️ | 5 | ____ | ____ | ____ |
+
+<!-- src: runtime-safety.md section 11; the 10 % on the two watchdog times from the firmware agent, 24 Dec. The 1 ms is firmware's proposal, not accepted by pcb yet -->
+**Also:** once low, the signal stays low through the whole restart, without a pulse.
+
+8. Off, USB out. **The quick drain off the red and orange rings.** Left on, the later self-tests refuse to close. Then only USB in: ops sends the **bench** image again and reads it back: ____
+
+**Any box outside its limit: stop.** The board gets no contactor and no charger. Go on with 7.32 only once the firmware agent has seen the numbers.
+**Check:** seven lines, three outputs, the quick drain off, and the bench image back on the board.
+**If it's wrong:** copy the scope picture and the console text for the firmware agent. Nothing on your side cures it.
+**Stop if:** a signal stays high for more than 1.5 s. Switch the supply off.
+
 ### 7.32 Bring-up step 15: the real contactor and its kick
 *75 min · live: 12.8 V on C02, the simulator and the contactor's coil · needs a scope*
 
 **Why:** when a coil is switched off it kicks. The transistor stands 100 V, and the clamp inside the contactor is only a listed value. Measure it once, before the board drives the contactor in the pack. <!-- src: bringup.md scope note; limit B+ + 80 V. ⚠️ 100 V rating of Q801/Q802 -->
 
-**Only the coil, only here.** Nothing is on the contactor's big contacts. A crash of the program is no danger here: the time was measured in 7.23b, and off at the supply opens it as well.
+**Only the coil, only here.** Nothing is on the contactor's big contacts. A crash of the program is no danger here: the time was measured in 7.31a, and off at the supply opens it as well.
 
 **Where the contactor is:** in the finished power bay on the bench (from section 9, up to 9.23). C04 is still **loose**: its splice to the contactor's leads, 6.25, is made only after this section, in 9.24. If this step fails, the contactor can still come out without cutting a splice.
 
@@ -1212,25 +1212,25 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 ### 7.39a Gate: does the pack firmware open the outputs when it hangs?
 *after bring-up step 21a · 90 min ⚠️ (a guess) · live: 12.8 V on C02, the simulator, both load resistors and the bench bank · needs a scope*
 
-**Why:** when the program hangs, only the processor's own watchdog can still switch the contactor and the charger relay off. 7.23b tested that with the bench program. This tests the program that runs in the pack. ⚠️ It has never run on hardware.
+**Why:** when the program hangs, only the processor's own watchdog can still switch the contactor and the charger relay off. 7.31a tested that with the bench program. This tests the program that runs in the pack. ⚠️ It has never run on hardware.
 
 **What it doesn't cover:** a chip that is stuck but still answers its watchdog. Nothing in the firmware opens the contactor then; taking the power away does. <!-- src: runtime-safety.md section 11, open gaps; FW-9 -->
 
 **Have ready**
 - The three test images **hang**, **hangint** and **hangpre**, from ops
 - The 12 Ω on C04 and the 91 Ω on C05 (from 7.24), instead of the contactor and the relay
-- The bench bank with **one end of its five-resistor chain unsoldered**, and the quick drain (from 7.23a). With the chain on, the output falls too fast and the firmware opens for that reason, before the hang comes. ⚠️ The firmware agent still has to confirm this. <!-- calc: 4.7 mF x 5 k: 1.0 V lost in 1.9 s, X1b limit PC_PRE_DONE_GAP_MV 1000; hang comes 10 s after the close. With R_BLEED 100 k only: 0.27 V in 10 s -->
+- The bench bank with **one end of its five-resistor chain unsoldered**, and the quick drain (from 7.23a). With the chain on, the output falls too fast and the firmware opens for that reason, before the hang comes. <!-- calc: 4.7 mF x 5 k: 1.0 V lost in 1.9 s, X1b limit PC_PRE_DONE_GAP_MV 1000. With R_BLEED 100 k only: 0.05 V in 2 s. Confirmed by the firmware agent (2023) and bringup.md 21b (5) -->
 
 **Tools:** scope with two channels, ×10 probe (not ordered yet; borrow one). A multimeter is too slow.
 
 1. Off. 12 Ω on J204, 91 Ω on J206, shunt on J202, F202 in, bench bank on. C04 goes in before C07 goes in J208. Supply 12.8 V, limit **3 A**. **No contactor, no charger, no cell.**
 2. Supply off, only USB in: ops sends **hang** and reads it back. The boot text says `TEST IMAGE, NOT FOR USE`.
 3. Scope ground clips on C02's black ring only. Channel 1 on the left end of the contactor signal's resistor R801, channel 2 on R1001 for the relay. Ops shows you the pads. <!-- src: bms.kicad_pcb: R801 pad 1 = GV14_EN, R1001 pad 1 = CHG_RLY_EN, R903 pad 1 = PRE_EN1 -->
-4. Orange ring under 1 V. Press the button short. The output comes on. **Hands off for 10 s**, then it hangs by itself. Read the time from the hang to the signal going low.
-5. Touch nothing for **60 s**. Both signals stay low, apart from pulses of at most 50 ms right after the restart.
-6. Drain the bank with the quick drain, then press again: it closes. That run ends in a hang too.
+4. Orange ring under 1 V. Press the button short. The output comes on. **Hands off.** After about 2 s ⚠️ it hangs by itself. <!-- firmware 2023: wait shortened from 10 s to 2 s, image not built yet --> Read the time from the hang to the signal going low.
+5. As soon as the scope has the trace, and **within 60 s**, hold the quick drain across the bank for 20 s, then take it off. Otherwise the board takes the charged bank for welded contacts. **Leave the button alone.** <!-- firmware 2023; bringup.md table: 20 s -->
+6. Wait until 60 s are over since the hang. Both signals stay low, apart from pulses of at most 50 ms right after the restart. Then press again: it closes. If it refuses, wait a few seconds and press once more: the self-test may just be repeating a part. That run ends in a hang too.
 7. Always leave **more than 60 s** between two hangs. Three within 60 s lock the board with `E_BOOT`.
-8. The same with **hangint**. Then both once more with mains present, so that the relay is on: ____ (the firmware agent still has to say how, on this bench ⚠️)
+8. The same with **hangint**. Then both once more with mains present, so that the relay is on: join C05's **white** wire to supply +, 12.8 V. The page must show mains. If it doesn't, turn the supply up slowly, **13.2 V at most**, and tell the firmware agent. Take the wire off again afterwards. <!-- firmware 2023: threshold 12.0 V at that wire. It allows 14.4 V, but bringup.md 21b caps B+ at 13.2 V, one supply here -->
 9. The same with **hangpre**, channel 1 on R903. It hangs during the precharge, 50 ms after its start.
 
 | Image | Signal low after the hang, at most | Reset reason | Contactor signal | Relay signal | 60 s quiet, then closes again |
@@ -1240,7 +1240,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 | hangpre | 1.1 s, on R903 | 6 | ____ s | not used | precharges: ____ |
 
 <!-- src: firmware agent, 24 Dec: 1.0 s and 0.3 s with 10 % on the watchdog times; runtime-safety.md section 11 -->
-**The reset reason must be the one in the table.** `E_DROP` on the page means that the output fell and no hang was tested: that isn't a pass.
+**The reset reason must be the one in the table.** `E_DROP` on the console or the page means that the output fell and no hang was tested: that isn't a pass.
 
 **Any box outside its limit: stop. No contactor and no charger is connected to this board in the pack.**
 
@@ -1274,7 +1274,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 | 7.32, contactor on the scope | passed | ____ |
 | 7.38, `rail_3v3`, `shunt_off`, `shunt_gain` | stored | ____ |
 | 7.39, all six numbers and both refusals | passed, R_BLEED glued | ____ |
-| 7.23b and 7.39a, opening time after a crash and a hang | every line inside its limit, right reset reason | ____ |
+| 7.31a and 7.39a, opening time after a crash and a hang | every line inside its limit, right reset reason | ____ |
 
 <!-- src: main.c prints, led/design/bringup.md steps 7 and 9 -->
 **Any box outside its limit: stop, and the board stays on the bench.**
@@ -1297,7 +1297,7 @@ These need the finished pack. Sections 11 to 13 have the instructions. <!-- src:
 
 - **Step 22, plugs and first wake:** with the strap out, J207, J202, J203, J205, J206, J204 in this order. Then look: J202 to J207 all full, J201 and J208 empty, red and black at GV14 COIL, white and brown at INVERTER. Then the B+ ring and the strap, then the flex into J201, and the button J208 last. The pack image runs its own self-test; the bench console refuses its tests on real cells.
 - **Step 22a, precharge with the real inverter,** its remote off and the contactor open. **A hard stop before the first close.**
-- **Step 23, first close,** with no load. Only if 7.23b, 7.32, 7.33, 7.39, 7.39a, step 22 and step 22a have all passed.
+- **Step 23, first close,** with no load. Only if 7.31a, 7.32, 7.33, 7.39, 7.39a, step 22 and step 22a have all passed.
 - **Step 24:** Wi-Fi with the lid closed.
 - **Step 25, insulation monitor calibrated** on the healthy pack, then tried with two known faults. **Blocked** until the firmware can store the value and raise the alarm ⚠️. It doesn't hold up the first close, but until then the pack has no insulation alarm. The LED board's alarm test of 7.35a waits with it.
 - **Not for the pack at all:** a destructive test on board B, which feeds too much voltage into its 5 V rail. It isn't written out here, and it doesn't hold up the build. Don't improvise it. <!-- src: bench-checks.md I3 -->

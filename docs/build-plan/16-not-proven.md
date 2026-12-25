@@ -7,7 +7,7 @@ This pack has never been built. The drawings, the copper, the boards and the fir
 | Open point | Why it's open | Settled in |
 |---|---|---|
 | No released pack firmware | the images so far are for the bench, and none has run on a real board ⚠️ | 7.39, 7.40 |
-| Does the contactor open if the firmware crashes or hangs? | the firmware now drops its outputs at a crash at once, and after a hang within about 1 s. Tested on a computer only ⚠️. A chip that is stuck but still answers its watchdog isn't covered | 7.23b and 7.39a, before the contactor or charger is connected |
+| Does the contactor open if the firmware crashes or hangs? | the firmware now drops its outputs at a crash at once, and after a hang within about 1 s. Tested on a computer only ⚠️. A chip that is stuck but still answers its watchdog isn't covered | 7.31a and 7.39a, before the contactor or charger is connected |
 | Eight vendor cables have no date | prices are asked, nothing is ordered | before sitting I |
 | The charger's sense wire in one push-on with a 10 AWG wire | outside the terminal maker's approved wire pairs ⚠️; there is no second design | two samples in 6.4 |
 | The plug on the shunt's own cable: 8 or 10 ways | nobody has looked at yours yet | 6.23 |

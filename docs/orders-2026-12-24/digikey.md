@@ -1,8 +1,16 @@
 # DigiKey.ca list, 24 December 2026
 
-**HOLD, don't pay yet (24 Dec):** waits for Chris's answers on the shunt cable's plug (2x4: add 39-01-2080 ×1 and 39-00-0038 ×10) and on ready-made power leads (lines would come out).
+**Ready to pay (24 Dec, 21:42):** nothing waits any more. The parts for home-made power leads stay in (ops, 24 Dec); ready-made leads can still be bought later.
 
-**Cart changed and read back after a reload, 24 Dec 16:35 Vancouver: 61 lines, subtotal CAD 875.16, total CAD 978.17 with tax, shipping free (over CAD 100).** Every part number, quantity and line price matches this list, and every line says "Immediate". A limit on shipping to Canada could still show at checkout ⚠️.
+**Cart read back after a reload, 24 Dec 21:42 Vancouver: 64 lines, subtotal CAD 906.40, total CAD 1,013.16 with tax, shipping shown as free.** Every line says "Immediate". The three heat-shrink lines are marked "ships independently and will incur its own shipping charge": check at checkout ⚠️.
+
+Added at 21:42 to the 61 lines of 16:35 (CAD 978.17):
+
+| Ref | Part | DigiKey no. | Qty | Unit CAD | Line CAD | For |
+|---|---|---|---|---|---|---|
+| C01T | Molex 39-00-0039 (loose 39-00-0038) | WM2501-ND | 10 | 0.2110 | 2.11 | shunt cable, only if it ends in Tesla's 2 x 5 plug; 2 spare |
+| C01H | Molex 39-01-2080 | WM3703-ND | 1 | 1.0500 | 1.05 | the same |
+| - | Adafruit 5323, ESP32-S3 Feather, 8 MB flash, no PSRAM | 1528-5323-ND | 1 | 28.0800 | 28.08 | optional (ops): practise flashing and Wi-Fi. ESP32-S3-DevKitC-1-N8 was on backorder |
 
 What changed: the lid's earth joint is four single rings instead of one splice ring, so PN18-8R-C (298-15509-ND) went from 4 to **10** (6 fitted, 1 for the trial crimp, 3 spare) and TE 35605 (A27279-ND) came out.
 
@@ -116,4 +124,4 @@ What changed: the lid's earth joint is four single rings instead of one splice r
 
 ## If Chris has every cable made (harness 1936, 24 Dec)
 The vendor's option B parts list then already holds the outlet (Qualtek 738W-X2/35), 30 mm of Q2-F3X-1/4, C15's inlet (Schurter 3-144-633, in the Newark order) and C15's C13 plug (L-com ACPWRC-C13LR). Take them out of our own orders, together with the rings, contacts and wire. Keep one empty 1327 and one 1327G6 housing for the fit check on the inverter.
-**Until then nothing is dropped:** the parts for the eight home-built cables (C03, C10 to C15, C17) stay in the cart until Chris has answered the cable email question (PCB-30) and a price is accepted (harness 1942).
+**Decided 24 Dec (ops):** nothing is dropped; the parts for the eight home-built cables (C03, C10 to C15, C17) are bought.

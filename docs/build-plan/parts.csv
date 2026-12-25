@@ -151,3 +151,5 @@ C470|Capacitor 470 uF 25 V|25PK470MEFC8X11.5|DigiKey|1|1
 R100K|Resistor 100 k|MFR-25FRF52-100K|DigiKey|2|1
 R10K|Resistor 10 k|MFR-25FRF52-10K|DigiKey|2|1
 R100|Resistor 100 ohm|RNF14FTD100R|DigiKey|2|1
+C01H|Housing, 8-way plug for the shunt cable|39-01-2080|DigiKey|1|1
+C01T|Crimp contact for C01H|39-00-0039|DigiKey|10|8
