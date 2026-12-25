@@ -640,7 +640,7 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
 1. TH2 is still missing on the simulator. Read DCHG. It must be **low**: an open thermistor forbids charging. Reading: ____
 2. Off. Unplug J201 (one mating). Solder the last thermistor at TH2. Check it as in 7.2. Plug J201 in again (one more). Count: ____ Then put both load resistors on, 7.24, lines 1 to 3. Supply limit **2 A**.
 3. On, wake, `bq id`, `bq ram`. DDSG ____ and DCHG ____: both **high**.
-4. **The watchdog trial, before the other tests.** The protection chip can switch its two signals off by itself when the processor goes silent. The command is `bq hwd` ⚠️ (not in the image yet). Type it **after** `bq ram`, never before. It must print 9263 = 02, 92B2 = 2, 9267 = 56 and 926B = E2: ____ <!-- pcb 2055 --> Then join TP501 to TP503 for 10 s and let go. <!-- src: bench-checks.md 23; gv14-driver.md 7a; decided by ops 24 Dec, Chris can overrule -->
+4. **The watchdog trial, before the other tests.** The protection chip can switch its two signals off by itself when the processor goes silent. The command is `bq hwd`. ⚠️ It has only run on a computer. Type it **after** `bq ram`, never before. It must print 9263 = 02, 92B2 = 2, 9267 = 56 and 926B = E2: ____ <!-- pcb 2055 --> Then join TP501 to TP503 for 10 s and let go. <!-- src: bench-checks.md 23; gv14-driver.md 7a; decided by ops 24 Dec, Chris can overrule -->
    - DDSG and DCHG go low about 2 s after you join them: ____ ____
    - After you let go, both come back. Time: ____ s
    - Neither load gets voltage by itself: ____
@@ -792,7 +792,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 **If the console says `ALERT is low` here:** ⚠️ a possible trap, not proven either way. With the permanent settings the console's own simulator check can trip the over-voltage limit (3.64 V a cell). Switch off, wake, `bq id`, and try once more. Still refused: copy the output and stop; the firmware needs a change, not your board. The firmware agent has it on its list to fix before the boards arrive. <!-- COV 72 x 50.6 = 3643 mV, delay ≈ 250 ms, cells rise to ≈ 4.18 V; bringup.c rise_check cov_usable; reported to firmware -->
 
 ### 7.28 Bring-up steps 11 and 11b: no output without the 5 V gate supply
-*50 min ⚠️ · live: 12.8 V on C02, the simulator and both loads*
+*80 min ⚠️ · live: 12.8 V on C02, the simulator and both loads*
 
 **Why:** below 4.5 V the gate transistors would switch on only halfway and burn. So nothing may switch on until that supply is really there. The board can't measure it itself; only you can.
 
@@ -807,7 +807,15 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 7. **Falling supply.** On, wake, `bq id`, `reg2 on`. `out gv14`, and within its 5 s turn the supply slowly down to 0 V. The 12 Ω goes off once and doesn't come back: ____. The same with `out rly` and the 91 Ω: ____ <!-- bench 25 -->
 8. **Sending an image while an output is on.** 12.8 V again, wake, `bq id`. `out gv14`, and ops starts sending the bench image within the 5 s. The 12 Ω goes off: ____ <!-- bench 26 -->
 9. **Shorted button.** Hold the button, type `shut`, keep holding, type `shut` again. Write down DDSG, the 5 V, pin 5 of U802 and the supply current after each: ____ ____. This is a record for the firmware agent; there is no limit. <!-- bench 28 (a) -->
-   **The same as if one transistor had failed: ⚠️ not ready, skip it for now.** Two of its typed commands aren't built yet. Its steps come here once they are; do them before the board goes into the pack. <!-- bench 28 (b), pcb 2070: `shut time`, `shut reg2off` pending; take the order from lanes/pcb/bms/design/bench-checks.md row 28 -->
+   **Then the same as if one transistor had failed, 30 min ⚠️.** The question: with Q801 shorted, does the coil really go off, and does it stay off? <!-- bench 28 (b); bringup-fw.md, shut time and shut reg2off -->
+   - Off. The 12 Ω stays on C04, **never the real coil**. Limit 2 A. USB in the whole time.
+   - Solder a thin wire from D801, pin 1, to the C04 contact of the 12 Ω that isn't pack plus (J204, pin 2). D801 is the small three-legged part just left of Q801; pin 1 is the upper one of its two left legs. Ops shows you the pad. <!-- bms.kicad_pcb: D801.1 GV14_MID at (176.1, 42.5) in the plan's coordinates, Q801 (181.3, 40.8), J204.2 GV14_X2 -->
+   - Wake. The 12 Ω is on by itself, about 14 W: hands off. `bq id`, `reg2 off`: it goes off and stays off: ____. **It stays on: stop.** REG2 is fed from somewhere else. Tell the pcb agent.
+   - Meter on C415, left end (REG2). Button free: `bq id`, `reg2 on`, `shut time`. Copy everything it prints, and write down whether REG2 comes back: ____
+   - Wake, `bq id`, `reg2 on`, `shut reg2off`. Copy everything: ____
+   - Both once more, with the button held down through each command: ____ ____
+   - Off. **Unsolder the wire.** Meter from J204 pin 2 to D801 pin 1: no beep: ____. Left on, the contactor's safety switch is bridged.
+   - The 12 Ω came back after a command: write it down and send the times to the firmware agent before the board goes into the pack. If REG2 came back, the same is measured once more with the scope, in the session of 7.32.
 10. Off. **The quick drain off.** Instead, a short wire from the red to the orange ring. Limit **0.5 A**, all outputs off. At 11.3 V and at 13.0 V: `adc`, then `reg2 on`, and the meter on TP901 and TP301. Write down everything `adc` prints, the four cell voltages that `reg2 on` prints, and both meter readings: ____ ____ <!-- bench 30; pcb 2049: firmware compares LOAD+ with the sum of the cells -->
     - **Cells against stack:** `cells added` minus `stack`, at both voltages: ____ ____ mV. Over 500 mV either way is a fault: stop and find it. In the pack, more than 600 mV refuses every close. <!-- bringup-fw.md item 13; firmware 2153 -->
     - **The board's error on the output voltage:** `PACK pin raw` minus the meter on TP901, at both voltages, then the mean, in whole mV: ____. Outside −500 to 500: a fault, find it. Otherwise store it, outputs off: `cal load_off=NUMBER`, with its minus sign if it has one. <!-- bringup-fw.md, calibration checklist, load_off -->
@@ -1071,7 +1079,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 3. Supply 12.8 V, limit 2 A (the 12 Ω comes in line 4). On, wake, `bq id`. Type `shunt` three times, no current through the shunt. Average the **raw** numbers and store them as in 7.38, second row.
 4. Off. Current path, in this order: supply + to the 12 Ω (unclipped from C04), the 12 Ω to the shunt's **other** end, the CELLS end to supply −. The board stays on the same supply. That is the direction of discharge. <!-- discharge current returns from the load into pack minus: load end to cell end -->
 5. On, wake, `bq id`, `shunt`.
-6. **At the pack's speed, 10 min:** the shunt is read every 10 ms, 60,000 times. Type `shunt rate` ⚠️ (not in the image yet). Let it run to the end; stopped early, it gives no verdict. Until now only 20 readings a second for 20 s have been tried. <!-- bench-checks.md 27, 32 (a) -->
+6. **At the pack's speed, 10 min:** the shunt is read every 10 ms, 60,000 times. Type `shunt rate`. ⚠️ The command has only run on a computer. Let it run to the end; stopped early, it gives no verdict. Until now only 20 readings a second for 20 s have been tried. <!-- bench-checks.md 27, 32 (a) -->
 7. **Does the shunt come back after a restart?** USB out, shunt plugged in, meter on TP302 (+5V) and TP304. Hold the button until the board goes dark ⚠️ and time how long +5V takes to fall under 0.5 V. Switch on again, USB in, `bq id`, `shunt`: good frames again. Then once more with USB left in. <!-- bench-checks.md 32 (b) -->
 
 | Check | Limit | Reading |
@@ -1081,7 +1089,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 | Raw reading with current, minus the line above | about 1070 mA in size | ____ |
 | Its sign | plus or minus | ____ |
 | `OC` with no current | 0 or 1, write it down | ____ |
-| `shunt rate`, last line | `PASS`: no bad CRC, no missing reply | ____ |
+| `shunt rate`, last line | `shunt rate: PASS`: the full 10 min, at least 99 % of the planned reads, no bad CRC, no missing reply | ____ |
 | Longest time the counter stood still, and longest gap between reads | no limit, write both down | ____ ms ____ ms |
 | +5V under 0.5 V after switching off, USB out / USB in | within 10 s | ____ s ____ s |
 | Shunt after each restart | good frames | ____ ____ |
@@ -1318,7 +1326,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 <!-- src: main.c prints, led/design/bringup.md steps 7 and 9 -->
 **Any box outside its limit: stop, and the board stays on the bench.**
 
-**Alarming but normal at the first start:** the board is dark until you press the button. The page says that the charge is unknown, that the insulation monitor isn't calibrated, and shows a limit below 175 A: 157 A in today's program, lower if you choose that. After the contactor opens, the output can stay near pack voltage for minutes: measure, don't assume. The board switches itself off after 10 min open or 60 min closed without a load. **A number above a red E is a real fault.** <!-- src: firmware agent, 24 Dec; pc_idle.h -->
+**Alarming but normal at the first start:** the board is dark until you press the button. The page says that the charge is unknown, that the insulation monitor isn't calibrated, and shows "Current limit 40 A": that is so after every start. After the contactor opens, the output can stay near pack voltage for minutes: measure, don't assume. The board switches itself off after 10 min open or 60 min closed without a load. **A number above a red E is a real fault.** <!-- src: firmware agent, 24 Dec; pc_idle.h -->
 **If it's wrong:** `selftest INCOMPLETE … not_tested=M1,M2`: normal without mains. The LED chain is dark from one pixel on: that pixel or the one before it has a bad joint.
 **Stop if:** the console names a fault. Copy it.
 
