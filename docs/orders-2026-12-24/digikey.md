@@ -116,3 +116,4 @@ What changed: the lid's earth joint is four single rings instead of one splice r
 
 ## If Chris has every cable made (harness 1936, 24 Dec)
 The vendor's option B parts list then already holds the outlet (Qualtek 738W-X2/35), 30 mm of Q2-F3X-1/4, C15's inlet (Schurter 3-144-633, in the Newark order) and C15's C13 plug (L-com ACPWRC-C13LR). Take them out of our own orders, together with the rings, contacts and wire. Keep one empty 1327 and one 1327G6 housing for the fit check on the inverter.
+**Until then nothing is dropped:** the parts for the eight home-built cables (C03, C10 to C15, C17) stay in the cart until Chris has answered the cable email question (PCB-30) and a price is accepted (harness 1942).
