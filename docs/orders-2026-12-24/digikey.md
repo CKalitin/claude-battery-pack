@@ -74,8 +74,8 @@ What changed: the lid's earth joint is four single rings instead of one splice r
 | 16a | CNC Tech 1015-18-1-2000-001-1-TS | 1175-1015-18-1-2000-001-1-TS-DS-ND | 3 | 1.2200 | 3.66 | 1 | in stock, 24 Dec | 18 AWG black, 3 ft | By the foot |
 | 16b | CNC Tech 1015-18-1-2000-002-1-TS | 1175-1015-18-1-2000-002-1-TS-DS-ND | 3 | 1.2200 | 3.66 | 1 | in stock, 24 Dec | 18 AWG white, 3 ft | By the foot |
 | 17 | CNC Tech 3135-18-1-0500-011-1-TS | CN103GY-DS-ND | 9 | 2.0220 | 18.20 | 1 | in stock, 24 Dec | 18 AWG green/yellow, 9 ft | By the foot |
-| 18 | CNC Tech 1332-10-1-0100-004-1-TS | 1175-1332-10-1-0100-004-1-TS-DS-ND | 7 | 5.7700 | 40.39 | 1 | in stock, 24 Dec | 10 AWG red, 7 ft | ⚠️ Safe amount. ⚠️ Strands coarser than Anderson's contact asks for (harness 1929): may change |
-| 19 | CNC Tech 1332-10-1-0100-001-1-TS | 1175-1332-10-1-0100-001-1-TS-DS-ND | 5 | 5.7700 | 28.85 | 1 | in stock, 24 Dec | 10 AWG black, 5 ft | ⚠️ Safe amount. ⚠️ Strands coarser than Anderson's contact asks for (harness 1929): may change |
+| 18 | CNC Tech 1332-10-1-0100-004-1-TS | 1175-1332-10-1-0100-004-1-TS-DS-ND | 7 | 5.7700 | 40.39 | 1 | in stock, 24 Dec | 10 AWG red, 7 ft | Stays (harness 1931). ⚠️ Strands coarser than Anderson's contact asks for: the sample crimp decides |
+| 19 | CNC Tech 1332-10-1-0100-001-1-TS | 1175-1332-10-1-0100-001-1-TS-DS-ND | 5 | 5.7700 | 28.85 | 1 | in stock, 24 Dec | 10 AWG black, 5 ft | Stays (harness 1931). ⚠️ Strands coarser than Anderson's contact asks for: the sample crimp decides |
 | 20 | Panduit Corp PN10-8R-L | 298-15444-ND | 3 | 2.8900 | 8.67 | 1 | in stock, 24 Dec | Ring PN10-8R-L | Exact number from the buy list |
 
 ## Bench bring-up
