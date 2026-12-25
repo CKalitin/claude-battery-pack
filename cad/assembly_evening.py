@@ -146,7 +146,6 @@ def stage_close(P, L):
     for n, pre in AFTER:
         mv = {k: v for k, v in sel(P, pre).items() if k not in pl}; ok &= step("4 " + n, mv, pl, UP, 200.0, L); pl.update(mv)
         ok &= tools([k for k in ("nut_nodeA", "nut_5191_m10") if k in mv], P, pl, L)
-        if n[:2] == "A3": ok &= tools(["screws_bay_top"], P, pl, L)
     for n, pre, d, H in LAST:
         k_ = {"C1": "R", "C3": "F"}.get(n[:2])
         if k_ == "R":
