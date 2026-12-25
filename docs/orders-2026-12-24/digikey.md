@@ -113,3 +113,6 @@ What changed: the lid's earth joint is four single rings instead of one splice r
 - Fan CFM-8015CF-130-301: the cable vendor supplies it with C09.
 - 10 k bench resistors, 12-way flat cable and breakout: a spare flex is the bench simulator.
 - Decided against: Wiha 28418, Bertech PPTB-1/4, 940-BK, Harwin R30-6700394, stainless 22 mm standoffs.
+
+## If Chris has every cable made (harness 1936, 24 Dec)
+The vendor's option B parts list then already holds the outlet (Qualtek 738W-X2/35), 30 mm of Q2-F3X-1/4, C15's inlet (Schurter 3-144-633, in the Newark order) and C15's C13 plug (L-com ACPWRC-C13LR). Take them out of our own orders, together with the rings, contacts and wire. Keep one empty 1327 and one 1327G6 housing for the fit check on the inverter.

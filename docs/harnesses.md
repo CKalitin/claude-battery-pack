@@ -288,3 +288,16 @@ P1b and P3 run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/ties17
 - 2026-12-03 (pcb DFM min-length check): ordered lengths re-cut so route + terminal datum offsets (27–40 mm ⚠️ several estimated) + 10 mm slack ≤ ordered minimum. "Model + 50" was not enough.
 - **C04 GV14 coil (2026-12-03, Chris MB-18 "Contactor coil, you own that"):** no consignment. pcb C04 rev M: J4 Mini-Fit Jr 2-pin + 2 × 22 AWG, 130 +10/−0, joined to the GV14's own leads (cut to 175 mm) with **2 × TE Raychem CWT-9002 SolderSleeve** (heat gun, no iron; CWT-9001 if the GV14 leads are 24 AWG). Splice point ≈ 80 mm from J4 along w_h3_coil (≈ 141 mm from the GV14, see model path). Buy 4 sleeves (2 spare).
 - ✓ Closed 24 Dec: no four-wire earth ring any more. The lid stud takes four PN18-8R-C rings; thread past the nut 2.48 mm worst case (`fasteners17.py`). History: rejected were Molex 19073-0132 (its insulation entry is too small for four 18 AWG wires) and TE 35605 (it could only be crimped over the live pack).
+
+## Inverter leads: how much slack is really there (24 Dec, harness 1936)
+- **The model's route starts at the back of the Powerpole housing** (x −111; mating face x −86), so housing face to ring hole = route + 25 mm housing + ring (24.1 mm PN10-56R-D, 22.3 mm PN10-8R-L).
+
+| Wire | Cut | Slack at the cut length | At +10 mm |
+|---|---|---|---|
+| C13 lower | 340 mm | 19 mm | 29 mm |
+| C13 upper | 280 mm | 20 mm | 30 mm |
+| C14 lower | 170 mm | 26 mm | 36 mm |
+| C14 upper | 290 mm | 25 mm | 35 mm |
+
+- **Longest C13 lower: 350 mm as made, so 340 +10/-0 stays.** A bulge of 12 mm on its front loop takes up 16 mm and stays 2.9 mm from every part; a second one takes 26 mm more (point-sampled check on the route, not a full check run). More length would gather beside the double fuse block, whose fuses must lift out past these leads with 1.3 to 2.8 mm to spare, and that isn't checked for a longer wire.
+- ⚠️ The housing's depth on the real inverter isn't measured: its rear face is a model position.
