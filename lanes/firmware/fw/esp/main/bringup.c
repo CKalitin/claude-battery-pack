@@ -223,6 +223,7 @@ static void shut_time(bool reg2off) {
     const esp_timer_create_args_t c = {.callback = sc_tick, .name = "bu_coil"}; esp_timer_handle_t tm = NULL;
     printf("USB power needed: REG1 may drop. RST_SHUT 1.2 s, then %s; 5 s in all\n", reg2off ? "REG2 off while the coil is on" : "nothing sent to the BQ"); vTaskDelay(pdMS_TO_TICKS(50));
     if (esp_timer_create(&c, &tm) != ESP_OK) { refused("shut: no sample timer"); return; }
+    const int hw_en = dm_val(BU_HWD_EN), hw_s = dm_val(BU_HWD_S);              /* read before the edge: nothing may be sent after it */
     memset(&s_sc, 0, sizeof s_sc); memset(&s_off, 0, sizeof s_off); int64_t pulse = -1; st_hal_t h = s_h; h.reg2 = reg2_timed;
     s_sc.t0 = esp_timer_get_time(); sc_add(&s_sc, s_sc.t0, !(hal_bu_inputs() & IN_SNS_GV14));
     const bool run = esp_timer_start_periodic(tm, 1000) == ESP_OK; st_shut_t s = {.sent = true, .t = now_ms()}; s_h.bq_shutdown(s_h.ctx);
@@ -233,6 +234,7 @@ static void shut_time(bool reg2off) {
     if (s_sc.n > SC_N) printf("  %d changes in all\n", s_sc.n);
     for (int i = 0; i < s_off.n && i < SC_N; i++) { const int64_t d = sc_off_after(&s_sc, s_off.t[i]); printf("  %ld ms: REG2 off sent, %s; coil ", (long)((s_off.t[i] - s_sc.t0) / 1000), s_off.ok[i] ? "acknowledged" : "NOT acknowledged"); if (d < 0) printf("not released after it\n"); else printf("off %ld ms later\n", (long)(d / 1000)); }
     if (reg2off) printf("  REG2 off sent %d times\n", s_off.n);
+    if (hw_en < 0) printf("  host watchdog of the BQ: not read\n"); else if (hw_en & 2) printf("  THE BQ'S HOST WATCHDOG IS ON (%d s): it drops the coil by itself when it hears nothing. An off at about that time or later doesn't prove the pulse\n", hw_s);
     if (pulse >= 0) printf("  the pack would pulse RST_SHUT again at %ld ms\n", (long)(pulse / 1000));
     printf("coil after %d s: %s. Longest time between two samples %ld us%s. `bq id` is needed again\n", SC_MS / 1000, s_sc.on ? "ON" : "off", (long)s_sc.gap_us, run ? "" : " (SAMPLE TIMER DID NOT RUN: no result)");
 }

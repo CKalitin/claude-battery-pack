@@ -115,7 +115,10 @@ static bool lock_save(const pc_lock_blob_t *b) { const uint32_t t = now_ms(); co
 static void lock_write(bool off) {                                                   /* outputs off: it has held in RAM since the opening. off: switching off now, so also in the first 400 ms, and without the minute between two tries */
     if (s_lock.wait && !off) return;
     if (s_lock.ev) { s_lock.ev = false; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, now_ms() / 1000, E_GV_CHG, s_lock.b.v); xSemaphoreGive(s_mx); hal_wdt_rest(); printf("contactor opened while charging, or was measured: %ld %ld %ld 0x%lx\n", (long)s_lock.b.v[0], (long)s_lock.b.v[1], (long)s_lock.b.v[2], (unsigned long)s_lock.b.v[3]); }
-    if (off ? s_lock.dirty : pc_lock_due(&s_lock, now_ms())) pc_lock_saved(&s_lock, lock_save(pc_lock_seal(&s_lock.b)), now_ms());
+    if (off ? s_lock.dirty : pc_lock_due(&s_lock, now_ms())) {
+        pc_lock_saved(&s_lock, lock_save(pc_lock_seal(&s_lock.b)), now_ms());
+        if (!s_lock.dirty && s_lock.b.on == PC_LOCK_NO && (s_lock.b.v[3] & PC_LOCK_OK)) printf("contactor: charger relay shown open, stored: it may close again\n");   /* bench check 35 (b) waits for this line */
+    }
 }
 static int s_step = PC_STEP_MIN_A;                                                   /* first use (round 6 C): only here, so every start is back at 40 A */
 static void step_log(int to, int from, int restart) { const int32_t v[4] = {to, from, restart, 0}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, now_ms() / 1000, E_STEP, v); xSemaphoreGive(s_mx); hal_wdt_rest(); printf("current step %d A, was %d A%s\n", to, from, restart ? " (restarted)" : ""); }   /* outputs off */
@@ -144,6 +147,18 @@ static void gate_print(void) {
     if (s_gate.skip) printf("open-fuse gate skipped, LOAD+ %d mV (B+ %d mV)\n", s_gate.v[0], s_gate.bp); else printf("open-fuse gate: LOAD+ after each pulse%s mV (B+ %d mV)\n", b, s_gate.bp);
     s_gate.n = 0; s_gate.skip = false;
 }
+/* bench check 35 (c): the charger relay commanded off with the GV14 closed. ms until its node reads released, and until the shunt shows 2 A or less. In 10 ms passes; display only, printed by the loop */
+static struct { bool run, say; uint32_t t; int ma, node, amps; } s_rel;
+static void rel_note(const pc_in_t *x, uint8_t was, uint8_t now) {   /* x: read before this pass's outputs were written */
+    if (s_rel.run) {
+        const int dt = (int)(x->now_ms - s_rel.t);
+        if (s_rel.node < 0 && !x->rly_driven) s_rel.node = dt;
+        if (s_rel.amps < 0 && x->shunt_ok && -x->current_ma <= PC_EXT_MA) s_rel.amps = dt;
+        if (!(was & OUT_GV14_EN) || (was & OUT_CHG_RLY_EN) || dt >= 1000 || (s_rel.node >= 0 && s_rel.amps >= 0)) { s_rel.run = false; s_rel.say = true; }
+    }
+    if ((was & OUT_CHG_RLY_EN) && !(now & OUT_CHG_RLY_EN) && (now & OUT_GV14_EN) && x->shunt_ok && s_core.state == PC_CLOSED) { s_rel.run = true; s_rel.say = false; s_rel.t = x->now_ms; s_rel.ma = -x->current_ma; s_rel.node = s_rel.amps = -1; }
+}
+static void rel_print(void) { if (!s_rel.say) return; s_rel.say = false; printf("charger relay off at %d mA of charge current, contactor closed: node released after %d ms, 2 A or less after %d ms (-1: not seen)%s\n", s_rel.ma, s_rel.node, s_rel.amps, s_rel.ma <= PC_EXT_MA ? ". The current was under 2 A before, so the second number says nothing" : ""); }
 static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
 static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {   /* close: already through ctl_close_allowed (core/pc_ctl.c) */
     st_sample_t sm; memset(&sm, 0, sizeof sm); const bool ok = h->sample(h->ctx, &sm); int ma = 0; bool oc = false; const bool sh = h->shunt(h->ctx, &ma, &oc);
@@ -177,6 +192,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
                                  .by = s_core.state == PC_FAULT ? (int)(s_core.fault == E_BOOT && r->latched ? r->fault : s_core.fault) : s_core.by == PC_BY_UV ? PC_LOCK_BY_UV : s_core.by == PC_BY_OC ? PC_LOCK_BY_OC : PC_LOCK_BY_ORDER};
         pc_lock_step(&s_lock, &li, &s_feeding); }
     pc_hours_note(&s_hours, s_core.chg_ms);
+    rel_note(&x, s_core_outs, own);
     if (changed) { s_core_outs = own; s_core_t_cmd = esp_timer_get_time(); }
     {   /* balancing (spec/balancing.md, core/pc_bal): decided once a second; any output change stops it at once and holds it off for that second */
         static uint8_t want; static uint32_t next_ms;                              /* want = the mask last written successfully */
@@ -448,7 +464,7 @@ void app_main(void) {
         if (pc_last_bq(ss_was, ss, dsg_fault, al_ok)) printf("BQ safety status %02x %02x %02x\n", ss[0], ss[1], ss[2]);
         if (mon == E_BQ && al_ok && (s_last.seen & PC_LAST_BIT(E_BQ))) hal_bq_alarm_clear(al);   /* BQ latch cleared after the log, every pass while E_BQ stands; firmware latch E_BQ stays until re-qualified */
 #if CONFIG_BMS_CORE_BENCH
-        gate_print();
+        gate_print(); rel_print();
         const st_code_t cc = pc_last_core(&s_last, &r, s_core.state == PC_FAULT, s_core.fault);
         if (cc != E_NONE) { const int32_t v[4] = {cc, cc == E_SPI && !strcmp(s_core.why, PC_TXT_SUM) ? s_core.gap_mv : 0, 0, 0}; log_fault(cc, v); printf("core fault %s: %s\n", st_code_name(cc), s_core.why); }
 #endif
