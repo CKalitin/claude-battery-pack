@@ -203,7 +203,7 @@ Think as long as needed. Chris asked for the whole search to be reopened, not a 
   - M6 rods;
   - + to − ≥ 10 mm, pack copper to chassis ≥ 7 mm.
 - **Other open items** (owner-requirements.md §7):
-  - Chris still has to send the Zep reply (Gmail draft) and delete the 2 older Zep drafts;
+  - Chris still has to send the reply to NextPCB's sponsorship contact (Gmail draft) and delete the 2 older drafts;
   - inverter cooling bench test (may disappear with a new inverter);
   - end-plate local stress at 30 kN;
   - re-quote the bent pack busbars;
