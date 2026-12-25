@@ -60,7 +60,7 @@ def v16_flats():
 PARTS = [
     ("body_half_A", "body_half_A (5052 .063, 12 bends, gloss red, 8 M4 taps, 4 S-M3-0 clinch nuts)", 1, "body_half_A", 174.98, "live SCS cart 2026-12-24 (v17e_body_half_A): 8 x 90 + 4 x 30 deg bends DOWN, 4 S-M3-0 install UP (head on the inner face), 8 M4 taps, Gloss Red, no DFM warning"),
     ("body_half_B", "body_half_B (5052 .063, 10 bends, gloss red, 6 M4 taps, 5 S-M3-0 clinch nuts)", 1, "body_half_B", 157.35, "live SCS cart 2026-12-24 (v17e_body_half_B): 6 x 90 + 4 x 30 deg bends UP, 5 S-M3-0 install DOWN (head on the inner face), 6 M4 taps, Gloss Red, no DFM warning"),
-    ("lid", "lid (5052 .063, 6 bends, gloss red, 1 FH-M4-12 earth stud)", 1, "lid", 109.39, "live SCS cart 2026-12-24 (v17d_lid, antenna hole in): 6 x 30 deg bends DOWN, FH-M4-12 install DOWN (head flush on the outer face), Gloss Red"),
+    ("lid", "lid (5052 .063, 6 bends, gloss red, 1 FH-M4-12 earth stud)", 1, "lid", 109.39, "live SCS cart 2026-12-24 (v17h_lid, earth stud moved): 6 x 30 deg bends DOWN, FH-M4-12 install DOWN (head flush on the outer face), Gloss Red"),
     ("plate_front", "plate_front (5052 .125, hole grid, black powder coat, 1 FH-M4-12 PE stud)", 1, "plate_front", 213.52, "live SCS cart 2026-12-24 (v17g_plate_front, 618 round holes, MB-57): Matte Black (MB-22), FH-M4-12 install DOWN (head flush on the outer face), no DFM warning"),
     ("plate_rear", "plate_rear (5052 .125, full grid, black powder coat, 2 S-M3-0 clinch nuts)", 1, "plate_rear", 240.70, "live SCS cart 2026-12-24 (v17d_plate_rear, full grid): Matte Black (MB-22), 2 S-M3-0 install DOWN (head on the inner face), Ø6.0 fan holes"),
     ("module_endplate", "module_endplate (6061 .313; feet, rail slots)", 2, "module_endplate", 62.75, "live SCS cart 2026-12-24: qty 2 = 125.50, deburr, 4 M3 taps"),
@@ -68,18 +68,18 @@ PARTS = [
     ("chg_bracket", "chg_bracket (5052 .063, 1 bend) for the charger side holes", 2, "body_half_A", 8.23, "live SCS cart 2026-12-24 (v17f, cross slot in the foot): qty 2 = 16.46, one 90 deg bend (part is symmetric, direction immaterial)"),
     ("deck1", "deck1 (G10 .250)", 1, "tray1", 167.20, "live SCS cart 2026-12-24 (v17f_deck1, no stud holes, three corners 2 mm in), no DFM warning"),
     ("deck2", "deck2 (G10 .125)", 1, "tray2", 96.06, "live SCS cart 2026-12-24 (v17d_deck2)"),
-    ("g10_bay", "g10_bay (G10 .125)", 1, "g10_plate", 88.32, "live SCS cart 2026-12-24 (v17f_g10_bay), no DFM warning"),
-    ("g10_key", "g10_key (G10 .125): stop and barrier beside the 5191", 1, "g10_plate", 0.0, "NOT QUOTED YET (24 Dec)"),
+    ("g10_bay", "g10_bay (G10 .125)", 1, "g10_plate", 93.38, "live SCS cart 2026-12-24 (v17h_g10_bay), no DFM warning"),
+    ("g10_key", "g10_key (G10 .125): stop and barrier beside the 5191", 1, "g10_plate", 9.26, "live SCS cart 2026-12-24 (v17h_g10_key), no DFM warning"),
     ("mylar_cap", "mylar_cap (Mylar .010, folded by hand)", 1, "mylar_top", 18.45, "live SCS cart 2026-12-24 (v17e)"),
     ("mylar_spacer", "mylar_spacers (Mylar .010)", 13, "mylar_spacer", 4.38, "live SCS cart 2026-12-24: qty 13 = 56.94 (9 in the pack, 4 spare)"),
-    ("bus_A", "bus_A (Cu .125): positions A and C, order qty 2 (C is A turned over end for end)", 2, "bus_ABC", 25.66, "live SCS cart 2026-12-24 (v17f_bus_A, one corner cut): qty 2 = 51.32; M3 sense tap NOT possible at SCS (25.0 mm wide < 1 in tapping minimum): tap by hand ⚠️"),
-    ("bus_B", "bus_B (Cu .125): position B only, order qty 1 (its tap is centred, 0.36 mm off bus_A's since 24 Dec)", 1, "bus_ABC", 33.39, "live SCS cart 2026-12-24: qty 1; M3 sense tap by hand, as bus_A ⚠️"),
+    ("bus_A", "bus_A (Cu .125): positions A and C, order qty 2 (C is A turned over end for end)", 2, "bus_ABC", 31.01, "live SCS cart 2026-12-24 (v17h_bus_A, 25.5 mm wide): qty 2 = 62.02, M3 x 0.5 tapped by SCS, deburr"),
+    ("bus_B", "bus_B (Cu .125): position B only, order qty 1 (its tap is centred, 0.36 mm off bus_A's since 24 Dec)", 1, "bus_ABC", 43.37, "live SCS cart 2026-12-24 (v17h_bus_B, 25.5 mm wide): qty 1, M3 x 0.5 tapped by SCS, deburr"),
     ("bus_pack_pos", "bus_pack_pos (Cu .125, 2 bends)", 1, "bus_pack_pos", 56.76, "live SCS cart 2026-12-24: bent Z (90 up at y -19.2, 90 down at y 34.6), deburr, 1 M3 tap"),
     ("bus_pack_neg", "bus_pack_neg (Cu .125, 2 bends)", 1, "bus_pack_neg", 61.89, "live SCS cart 2026-12-24: bent Z (90 up at x -116.8, 90 down at x -170.6), deburr, 1 M3 tap"),
     ("bus_mod_pos", "bus_mod_pos (Cu .125, + rail)", 1, "bus_mod_load", 35.05, "live SCS cart 2026-12-24, deburr"),
     ("bus_mod_neg", "bus_mod_neg (Cu .125, - rail)", 1, "bus_mod_neg", 23.76, "live SCS cart 2026-12-24: 1 M4 tap"),
-    ("bus_mod_in", "bus_mod_in (Cu .125, in-bar)", 1, "bus_mod_in", 12.75, "live SCS cart 2026-12-24"),
-    ("strap_main", "strap_main (Cu .125, 2 bends)", 1, "strap_main", 33.31, "live SCS cart 2026-12-24: bent Z (90 up at y 3.3, 90 down at y 28.6), deburr"),
+    ("bus_mod_in", "bus_mod_in (Cu .125, in-bar)", 1, "bus_mod_in", 12.97, "live SCS cart 2026-12-24 (v17h_bus_mod_in)"),
+    ("strap_main", "strap_main (Cu .125, 2 bends)", 1, "strap_main", 33.77, "live SCS cart 2026-12-24 (v17h_strap_main): bent Z (90 up at y 3.3, 90 down at y 28.6), deburr"),
     ("diffuser_f", "diffuser_f (white acrylic .118)", 1, "diffuser_f", 16.64, "live SCS cart 2026-12-24 (v17c_diffuser_f, no fuse window)"),
 ]
 FLOOR = 5.0
@@ -112,7 +112,7 @@ def main():
           "- G10 .125 is in stock at SCS (2026-11-30; .063 and .187 are out): deck 1, deck 2 and the bay plate are live .125 prices.",
           "- Not in the total: shipping and tax (SCS shows them only after an address; ≈ $19 shipping on 3 Dec ⚠️).",
           "- SCS PEM hardware in the cart lines (D58): FH-M4-12 × 2 (lid earth stud and front plate, heads flush outside), S-M3-0 × 2 (rear plate, inside), S-M3-0 × 4 (body A, inside) + 5 (body B, inside) = 13; all in the prices above.",
-          "- ⚠️ bus_A's M3 sense-tap hole (Ø2.6) can't be tapped by SCS (part 25.0 mm wide, SCS tapping needs ≥ 1 in): tap M3 by hand (×3) or widen the bar.", ""]
+          "- The three series bars are 25.5 mm wide, so SCS taps their M3 sense holes (its tapping needs a part of at least 1 in).", ""]
     open(os.path.join(VER, "bom.md"), "w").write("\n".join(L))
     json.dump(dict(rows=rows, total=tot, total_area=tot_a, total_cut=tot_c), open(os.path.join(VER, "bom.json"), "w"), indent=1)
     print(f"SCS {tot:.0f}  area-only {tot_a:.0f}  cut-only {tot_c:.0f}")
