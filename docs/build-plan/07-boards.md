@@ -839,7 +839,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
    - Off. The 12 Ω stays on C04, **never the real coil**. Limit 2 A. USB in the whole time.
    - Solder a thin wire from D801, pin 1, to the C04 contact of the 12 Ω that isn't pack plus (J204, pin 2). D801 is the small three-legged part just left of Q801; pin 1 is the upper one of its two left legs. **Don't touch the single leg on its right:** that is Q801's gate. The lower left leg isn't connected, so a touch there does no harm. Ops shows you the pad. <!-- bms.kicad_pcb: D801.1 GV14_MID at (176.1, 42.5) in the plan's coordinates, Q801 (181.3, 40.8), J204.2 GV14_X2 -->
    - Wake. The 12 Ω is on by itself, about 14 W: hands off. `bq id`, `reg2 off`: it goes off and stays off: ____. **It stays on: stop.** REG2 is fed from somewhere else. Tell the pcb agent.
-   - Mark on the board: `7.3` or `7.4`: ____. On `7.4`, an "off" about 2 s after the command `shut time` may be the chip's own watchdog. It doesn't count as the command's doing. The console warns you itself: `THE BQ'S HOST WATCHDOG IS ON (2 s)`. <!-- pcb 2187 -->
+   - Mark on the board: `7.3` or `7.4`: ____. On `7.4`, an "off" about 2 s after the command `shut time` or `shut reg2off` may be the chip's own watchdog. It doesn't count as the command's doing. The console warns you itself: `THE BQ'S HOST WATCHDOG IS ON (2 s)`. <!-- pcb 2187 -->
    - Meter on C415, left end (REG2). Button free: `bq id`, `reg2 on`, `shut time`. Copy everything it prints, and write down whether REG2 comes back: ____
    - Wake, `bq id`, `reg2 on`, `shut reg2off`. Copy everything: ____
    - Both once more, with the button held down through each command: ____ ____
