@@ -24,12 +24,14 @@ if "1" in want:
        [("inverter_nts400p", "Inverter"), ("bms_pcb", "Control board"), ("deck2", "Deck 2"), ("contactor", "Contactor"), ("sb175_housing", "SB175 DC outlet"), ("shunt_bar", "Shunt"),
         ("g10_bay", "Power bay plate"), ("charger_npb360", "Charger"), ("deck1", "Deck 1"), ("fan_8015", "Fan"), ("relay_body", "Charger relay")],
        focal=(-5, 0, 385), dist=1350, size=(1700, 1700))
+BARE = ("bus_", "bolt_nodeA", "bolt_5191", "screws_term", "screws_tap", "flex_ccs")
 if "2" in want:
-    go("evening_2_unit_onto_cells", scene([(MODULE, 0), (D1 + BAY + F2151 + D2 + RELAY + W, 130)]),
-       [("inverter_nts400p", "Inverter"), ("contactor", "Contactor"), ("sb175_housing", "SB175 DC outlet"), ("charger_npb360", "Charger"), ("deck1", "Deck 1"), ("cell_4", "Cells, clamped, bars on and covered"),
-        ("bolt_nodeA", "Bolt that guides it"), ("module_endplates", "End plate")],
-       focal=(-5, 0, 235), dist=1450, size=(1700, 1900))
+    go("evening_2_cells_into_shell", {k: v for k, v in scene([(MODULE, 330), (SHELL, 0)]).items() if not k.startswith(BARE)},
+       [("cell_4", "Eight cells, clamped, no bars on them"), ("body_half", "Shell, both ends open"), ("module_endplates", "End plate"), ("rods", "Clamp rod"), ("so_deck1", "Post for deck 1")],
+       focal=(-5, 0, 310), dist=1750, size=(1700, 1900))
 if "3" in want:
-    go("evening_3_into_shell", {k: v for k, v in scene([(MODULE + D1 + BAY + F2151 + D2 + RELAY + W + IN_SHELL, 330), (SHELL, 0)]).items() if not k.startswith("bs5191_fuse")},
-       [("inverter_nts400p", "Inverter"), ("contactor", "Contactor"), ("bs5191_body", "Main fuse block, no fuse in it yet"), ("cell_4", "Cells"), ("body_half", "Shell, both ends open"), ("deck1", "Deck 1")],
-       focal=(-5, 0, 370), dist=1900, size=(1700, 2100))
+    U = [n for n in scene([(D1 + BAY + F2151 + D2 + RELAY + W, 0)]) if not n.startswith("screws_fan")]
+    sc = {k: v for k, v in scene([(MODULE + SHELL, 0)]).items() if not k.startswith("pem_")}; sc.update({n: M[n].translate((0, 0, 215), inplace=False) for n in U})
+    go("evening_3_unit_into_shell", sc,
+       [("inverter_nts400p", "Inverter"), ("contactor", "Contactor"), ("sb175_housing", "SB175 DC outlet"), ("deck1", "Deck 1"), ("charger_npb360", "Charger"), ("bus_pack_pos", "Pack + bar"), ("bus_pack_neg", "Pack - bar"), ("body_half", "Shell, near wall not shown"), ("cell_4", "Cells")],
+       focal=(-5, 0, 290), dist=1700, size=(1700, 2000), clip=((0, -1, 0), (0, -70, 0), ("body_half", "side_pads", "pem_body_lid", "pem_bond_clinch")))
