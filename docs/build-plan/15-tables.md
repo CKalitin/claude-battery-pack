@@ -78,16 +78,16 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | 3 | 2 h 00 min, 8 steps |
 | 4 | 9 h 40 min, 16 steps |
 | 5 | 2 h 05 min, 5 steps |
-| 6 | 11 h 55 min, 31 steps |
+| 6 | 12 h 05 min, 31 steps |
 | 7 | 23 h 00 min, 44 steps |
 | 8 | 4 h 30 min, 14 steps |
-| 9 | 10 h 40 min, 24 steps |
+| 9 | 10 h 15 min, 24 steps |
 | 10 | 8 h 25 min, 12 steps |
 | 11 | 8 h 40 min, 23 steps |
 | 12 | 12 h 45 min, 27 steps |
 | 13 | 13 h 00 min, 13 steps |
 | 14 | 10 h 10 min, 11 steps |
-| **All** | **117 h 13 min** |
+| **All** | **116 h 58 min** |
 
 ### Every part, by order, and the step that uses it
 
@@ -166,7 +166,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | S8 | Round spacer 3 mm, nylon | 9908-3MM | 10 | 9.21 (×4), 11.5 (×4) |
 | BS2 | Round spacer 31.75 mm, aluminium (parking) | 435 | 6 | 9.10 (×1), 9.11 (×3) |
 | C1 | Solder sleeve | CWT-9002 | 10 | 6.25 (×2) |
-| C5 | Cable tie 100 mm | PLT1M-C | 50 | 6.27 (×1), 11.4 (×2), 11.18 (×2), 11.22 (×10), 12.21 (×1), 12.25 (×1) |
+| C5 | Cable tie 100 mm | PLT1M-C | 50 | 6.27 (×1), 11.4 (×2), 11.18 (×2), 11.22 (×10), 12.12 (×1), 12.21 (×1), 12.25 (×1) |
 | W1 | Ring M3, red | PN18-6R-C | 11 | 6.6 (×2), 6.7 (×5) |
 | W2 | Ring M4, red | PN18-8R-C | 10 | 6.7 (×1), 6.8 (×2), 6.10 (×1), 6.27 (×1), 6.28 (×1) |
 | W4 | Ring M8, yellow | PN10-56R-D | 9 | 6.11 (×2), 6.12 (×1), 6.13 (×1), 6.14 (×1) |
@@ -302,10 +302,10 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | Code | Part | Number | Bought | Used in step |
 |---|---|---|---|---|
 | V02 | Cable C02 board power | C02 | 1 | 11.9 (×1) |
-| V04 | Cable C04 contactor coil | C04 | 1 | not used |
-| V05 | Cable C05 relay coil and mains sense | C05 | 1 | not used |
+| V04 | Cable C04 contactor coil | C04 | 1 | 6.25 (×1) |
+| V05 | Cable C05 relay coil and mains sense | C05 | 1 | 6.24 (×1) |
 | V06 | Cable C06 inverter on/off | C06 | 1 | 9.22 (×1) |
-| V07 | Cable C07 button | C07 | 1 | not used |
+| V07 | Cable C07 button | C07 | 1 | 12.12 (×1) |
 | V08 | Cable C08 LED board | C08 | 1 | 11.20 (×1) |
 | V09 | Cable C09 fan, with the fan CFM-8015CF-130-301 | C09 | 1 | 9.22 (×1) |
 | V16 | Cable C16 inverter mains output | C16 | 1 | 12.11 (×1) |

@@ -475,27 +475,36 @@ The temperature run may therefore stop at about 25 % (54 min). Calculated hottes
 | 25 °C | 108.0 °C | 110.8 °C | 111.0 °C | 111.7 °C | 44 against 49 °C |
 | 40 °C | 123.8 °C | 126.6 °C | 126.8 °C | 127.5 °C | 59 against 64 °C |
 
-At 175 A in a 40 °C room the cells themselves pass the board's 60 °C limit at about 20 % charge. With EVE's continuous table in the firmware (below) the limit there is 56.7 °C, reached after about 46 min with 36 % charge left. At 140 A it is 58.3 °C, reached only at about 2 %. In a 25 °C room neither is reached. All calculated, even with perfect joints.
+At 175 A in a 40 °C room the cells themselves pass the board's 60 °C limit at about 20 % charge. EVE's continuous table (below) allows 175 A up to just over 60 °C, so the board's limit is the one that acts. In a 25 °C room it isn't reached. All calculated, even with perfect joints.
 
-**EVE's continuous discharge table,** in C per cell; the pair is 210 A at 1C. Source: PBRI-LF105-D06-01 **version D**, table 12, p. 21 ([copy](https://www.rcscomponents.kiev.ua/datasheets/PBRI-LF105-D06-01-2022-1.pdf), read 24 Dec). ⚠️ Rev E, the governing one, couldn't be opened again (its address now gives 404), so check it before the values go into firmware.
+**EVE's continuous discharge table,** in C per cell; the pair is 210 A at 1C. Source: PBRI-LF105-D06-01 **version E** (31 May 2023, the governing one), table 12, p. 22, read from the page image 24 Dec. Version D, used here before, was stricter (0.56C at 0 °C, 1C only up to 55 °C).
 
 | Cell temperature | Charge 5 % | 10 % | 20 % | 30 % and more |
 |---|---|---|---|---|
 | −20 °C | 0.06 | 0.12 | 0.25 | 0.5 |
-| 0 °C | 0.25 | 0.5 | 0.56 | 0.56 |
-| 25 to 55 °C | 0.38 | 0.75 | 1 | 1 |
+| −10 °C | 0.19 | 0.38 | 0.5 | 0.5 |
+| 0 °C | 0.28 | 0.56 | 1 | 1 |
+| 25 to 60 °C | 0.38 | 0.75 | 1 | 1 |
 | 65 °C | 0 | 0 | 0 | 0 |
 
 What that means for the pair, straight lines between EVE's points (ours):
 
-| Current | Coldest cell at least | Warmest cell at most | Charge at least (25 °C) |
-|---|---|---|---|
-| 120 A | 1 °C | 59 °C | 7.6 % |
-| 140 A | 6 °C | 58 °C | 8.9 % |
-| 150 A | 9 °C | 57 °C | 9.6 % |
-| 157 A | 11 °C | 57 °C | 10 % |
-| 175 A | 16 °C | 56 °C | 13.4 % |
+| Current | Coldest cell at least | Warmest cell at most | Charge at least, 25 °C | Charge at least, 0 °C |
+|---|---|---|---|---|
+| 120 A | −8 °C | 62 °C | 7.6 % | 10.3 % |
+| 140 A | −6 °C | 61 °C | 8.9 % | 12.5 % |
+| 150 A | −5 °C | 61 °C | 9.6 % | 13.6 % |
+| 157 A | −5 °C | 61 °C | 10 % | 14.3 % |
+| 175 A | −3 °C | 60 °C | 13.4 % | 16.3 % |
 
-So a warm room and a charged pack allow 175 A continuous, but **a fixed 140 A limit is above EVE's table when the cells are colder than about 6 °C or almost empty.** The proposed 40 A first-use limit (0.19C) is inside it down to −20 °C at 20 % charge or more, and in a warm room down to about 2.5 %.
+**So above freezing only a nearly empty pack limits the current,** and on the hot side the board's own 60 °C limit acts first. The proposed 40 A first-use limit (0.19C) is inside the table down to −20 °C at 20 % charge or more, and in a warm room down to about 2.6 %.
 
 **How the firmware would use it** (agreed with firmware, 24 Dec, 1876; needs Chris's answer on MB-60): straight lines between EVE's points, coldest and warmest sensor; the charge part only down to the 5 % row (0.38C, 80 A), because a charge count that has drifted would otherwise cut small loads, and below that the cell voltage decides (2.90 V for 5 s), which departs from EVE's table; charge level unknown: temperature part only; the page shows the present limit and warns before it is reached.
+
+### Up to 1 s without firmware watching the current (24 Dec 2026, asked by pcb)
+If the ESP32 hangs, the contactor stays as it was until the watchdog acts: about 1.0 s for a hung loop, 0.3 s for blocked interrupts (firmware's figures, not measured). **Fine for the pack**, calculated and from datasheets, not tested:
+- The 300 A, 30 s design burst puts in as much heat as about 1,640 A for 1 s. The Z-strap (47.6 mm²) warms by about 3 °C at 1,000 A and 7 °C at 1,600 A in 1 s.
+- GV14 closed: about 25 s at 2,000 A (Sensata datasheet, 28 Apr 2022, p. 2). Its switching curve ends at 400 A, so opening above that is unproven ⚠️, after a hang as after a normal trip.
+- SB175 contacts: no short-time rating found ⚠️.
+- Precharge resistor: 21 J in 1 s against 250 J.
+- Two conditions, sent to pcb for bench check 9 (limits there 1.0 s and 0.3 s, plus 10 % for the watchdog's own timing, which changes nothing here): contactor and charger relay stay open after a watchdog reset until the button is pressed; the hang is also tried during precharge.

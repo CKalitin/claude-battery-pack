@@ -74,8 +74,8 @@ What changed: the lid's earth joint is four single rings instead of one splice r
 | 16a | CNC Tech 1015-18-1-2000-001-1-TS | 1175-1015-18-1-2000-001-1-TS-DS-ND | 3 | 1.2200 | 3.66 | 1 | in stock, 24 Dec | 18 AWG black, 3 ft | By the foot |
 | 16b | CNC Tech 1015-18-1-2000-002-1-TS | 1175-1015-18-1-2000-002-1-TS-DS-ND | 3 | 1.2200 | 3.66 | 1 | in stock, 24 Dec | 18 AWG white, 3 ft | By the foot |
 | 17 | CNC Tech 3135-18-1-0500-011-1-TS | CN103GY-DS-ND | 9 | 2.0220 | 18.20 | 1 | in stock, 24 Dec | 18 AWG green/yellow, 9 ft | By the foot |
-| 18 | CNC Tech 1332-10-1-0100-004-1-TS | 1175-1332-10-1-0100-004-1-TS-DS-ND | 7 | 5.7700 | 40.39 | 1 | in stock, 24 Dec | 10 AWG red, 7 ft | ⚠️ Safe amount; final length due tonight |
-| 19 | CNC Tech 1332-10-1-0100-001-1-TS | 1175-1332-10-1-0100-001-1-TS-DS-ND | 5 | 5.7700 | 28.85 | 1 | in stock, 24 Dec | 10 AWG black, 5 ft | ⚠️ Safe amount; final length due tonight |
+| 18 | CNC Tech 1332-10-1-0100-004-1-TS | 1175-1332-10-1-0100-004-1-TS-DS-ND | 7 | 5.7700 | 40.39 | 1 | in stock, 24 Dec | 10 AWG red, 7 ft | Stays (harness 1931). ⚠️ Strands coarser than Anderson's contact asks for: the sample crimp decides |
+| 19 | CNC Tech 1332-10-1-0100-001-1-TS | 1175-1332-10-1-0100-001-1-TS-DS-ND | 5 | 5.7700 | 28.85 | 1 | in stock, 24 Dec | 10 AWG black, 5 ft | Stays (harness 1931). ⚠️ Strands coarser than Anderson's contact asks for: the sample crimp decides |
 | 20 | Panduit Corp PN10-8R-L | 298-15444-ND | 3 | 2.8900 | 8.67 | 1 | in stock, 24 Dec | Ring PN10-8R-L | Exact number from the buy list |
 
 ## Bench bring-up
@@ -113,3 +113,7 @@ What changed: the lid's earth joint is four single rings instead of one splice r
 - Fan CFM-8015CF-130-301: the cable vendor supplies it with C09.
 - 10 k bench resistors, 12-way flat cable and breakout: a spare flex is the bench simulator.
 - Decided against: Wiha 28418, Bertech PPTB-1/4, 940-BK, Harwin R30-6700394, stainless 22 mm standoffs.
+
+## If Chris has every cable made (harness 1936, 24 Dec)
+The vendor's option B parts list then already holds the outlet (Qualtek 738W-X2/35), 30 mm of Q2-F3X-1/4, C15's inlet (Schurter 3-144-633, in the Newark order) and C15's C13 plug (L-com ACPWRC-C13LR). Take them out of our own orders, together with the rings, contacts and wire. Keep one empty 1327 and one 1327G6 housing for the fit check on the inverter.
+**Until then nothing is dropped:** the parts for the eight home-built cables (C03, C10 to C15, C17) stay in the cart until Chris has answered the cable email question (PCB-30) and a price is accepted (harness 1942).

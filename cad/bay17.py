@@ -43,11 +43,12 @@ BAY_SO = t.BAY_SO_XY
 
 PL_STOP = 135.0                                    # rear edge of the bay plate's front strip: 1.1 in front of the pack+ bar's M10 head, stops the bar from sliding into the in-bar (24 Dec)
 # 24 Dec (ops 1758): the 5191 sits on one M10 bolt, so its nut's torque can turn it toward the fused copper. A G10 key stands between them: it stops the turn at about 4 deg and is a rigid
-# barrier, not tape. Its tab drops through a closed slot of the bay plate; the fuse's housing (0.7 over its top edge) keeps it from lifting out, so no glue. No existing part reaches the
+# barrier, not tape. Its tab drops through a closed slot of the bay plate; the fuse's housing (1.9 over its top edge) keeps it from lifting out, so no glue.
+# Top 1.5 lower since the cut-file review of 24 Dec (MAJOR 1): at 264.3 it stood above the fuse's lower contact face, 0.4 under the housing, and tolerances could put it into the 175 A clamp. No existing part reaches the
 # block at this height: the plate's top face is 3.2 mm under the block's foot, so the plate's own edge can't be the stop.
 KEY_X = (135.6, 135.6 + 3.175)
 KEY_Y0, KEY_Y1, KEY_STEP = -14.0, 37.5, 10.5          # low in front of the M10 nut (its socket, O23.5, stands on the block's foot), high beside the block's body
-KEY_Z = (238.4, 255.0, 264.3)                         # tab end, low top, high top: 25.9 tall, over SendCutSend's 1 x 2 in least G10 part
+KEY_Z = (236.9, 255.0, 262.8)                         # tab end, low top, high top: 25.9 tall, over SendCutSend's 1 x 2 in least G10 part
 KEY_TAB = (11.5, 20.5); KEY_FIT = 0.35                # slot play per side (waterjet +-0.23 on each part)
 def g10_key():
     x0, x1 = KEY_X
@@ -235,7 +236,7 @@ def joints():
     zf = Z_P1 + CU
     p["bolt_foot"] = hexbolt(*FOOT, "M6", Z_P0, Z_P0 + 20.0)            # the bought M6 x 20 (hardware-bom J4); was 15.15 long and without the disc spring until the 16 Dec final review
     p["hw_foot_disc"] = cyl_z(*FOOT, zf, zf + 2.0, 7.0) - cyl_z(*FOOT, zf - 1, zf + 3, 3.2)       # DIN 6796 M6 disc spring, 14 OD, h 2.0 (hardware-bom J13)
-    p["nut_foot"] = stud_stack(*FOOT, zf + 2.0, r_w=6.0, r_n=5.75, h_n=5.2) - cyl_z(*FOOT, zf, zf + 16, 3.0)
+    p["nut_foot"] = cyl_z(*FOOT, zf + 2.0, zf + 7.2, 5.75) - cyl_z(*FOOT, zf, zf + 16, 3.0)        # DIN 934 M6 straight on the disc; the flat washer between them (J11) deleted 24 Dec
     z1 = ZF + CU
     p["nut_strap_top"] = stud_stack(*ST_MAIN, z1 + 0.8) - cyl_z(*ST_MAIN, z1 - 1, z1 + 11, 4.0)
     p["nut_2151_chg"] = stud_stack(*ST_CHG, ZF + 1.02) - cyl_z(*ST_CHG, ZF, ZF + 14, 4.0)

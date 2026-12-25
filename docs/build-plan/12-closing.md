@@ -413,7 +413,8 @@ Compare with 9.13 and 9.23: `____`. A joint that got worse since then is moving.
 **Why now:** both go through the lid from outside. Later the lid lies on that face.
 
 **Have ready**
-- wake button on cable C07 (from section 7)
+- [V07] ×1 wake button on cable C07 (from section 7)
+- [C5] ×1 Cable tie 100 mm (DigiKey)
 - [S10] ×2 Button head M3 × 10 (Bolt Depot)
 
 **Tools:** pliers, tape, multimeter
@@ -421,8 +422,9 @@ Compare with 9.13 and 9.23: `____`. A joint that got worse since then is moving.
 1. Take the nut off the button.
 2. Push the cable's plug through the Ø19 hole in the lid from **outside**, then through the nut. You tried this in 8.14.
 3. Push the button into the hole. Nut on from inside, by hand, then a quarter turn with pliers over tape. ⚠️ No torque from the maker in our files.
-4. Put the inlet's two M3 × 10 screws through their holes from outside. Hold both heads with tape: they get their nuts in 12.13. <!-- src: README 17 (a) -->
-5. Tape the button's cable and C16 inside the lid, so that nothing swings when you carry it.
+4. **Gather the spare lead.** Measure 160 mm back from the plug and leave that free. Fold the rest, about 140 mm, into a flat bundle of three close behind the button. One cable tie, snug, not biting into the wires. The free 160 mm still reaches the board with the lid held 100 mm up, and a longer loop could swing into the fan. <!-- src: C07 300 to 310 mm: sheet C07; J8 to button with the lid 100 mm up: 95 mm, from out_tower17 STLs, 24 Dec; open space under the button x -145 to -105, y -65 to -5 -->
+5. Put the inlet's two M3 × 10 screws through their holes from outside. Hold both heads with tape: they get their nuts in 12.13. <!-- src: README 17 (a) -->
+6. Tape the button's cable and C16 inside the lid, so that nothing swings when you carry it.
 
 **Check:** the button doesn't turn when you twist it. It clicks and springs back. Meter on J8's two pins: open, and closed while you press.
 **If it's wrong:** open all the time: a solder lug of the button. Section 6, C07.
@@ -655,7 +657,7 @@ A reading inside the limit that has doubled since the first time is a joint that
 1. **J1 is out, J8 is out:** look at both.
 2. Repeat 12.3 from line 4: Ox-Gard film renewed, strap on the fuse, B+ ring on the strap, both nuts by hand, then **7.5 N·m** on top and **8 N·m** on the foot. New stripes, new Kapton.
 3. Only then J1: Kapton off its fingers, straight in, level. One more on the tally.
-4. One cable tie: the long chassis lead to the mains lead. [C5] ×1.
+4. One cable tie, [C5] ×1: the long chassis lead to the mains lead.
 
 **Check:** red on the foot nut, black on pack minus: pack voltage. `reading ____ V`. SB175: under 1 V. `reading ____ V`
 **If it's wrong:** as in 12.3 and 12.4.
@@ -741,11 +743,11 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 **Tools:** small torque driver, 2 mm hex bit.
 
 1. Lift the cardboard out flat. Take the Kapton off the converter-side wall's top edge as the mains lead comes away from it.
-2. Turn the lid over beside the pack, not above it. Second person holds it level about 100 mm above the pack, right way up. No higher: the button's lead is 300 mm and the antenna cable is short.
+2. Turn the lid over beside the pack, not above it. Second person holds it level about 100 mm above the pack, right way up. No higher: the button's lead has 160 mm free and the antenna cable is short.
 3. Plug J8. **Don't touch the button's face.** This one may be plugged with the strap in, contactor open.
 4. Coil the spare antenna cable into 3 turns of 18 mm across, a thumb's width, hanging straight under the jack. One cable tie. <!-- src: README 17 (k) -->
 5. Lead the mains lead (C15) back inside the wall, up by the front corner, in front of deck 2. **At least 6 mm from the Z-strap**: this is the look that 11.23 left open. The model gives 6.4 mm with the lid on. <!-- src: versions/v17-option-d/clearance.txt -->
-6. Lower the lid. Watch four things: the mains loop beside the inlet, the earth leads bending over and not at a sleeve, the coil hanging free, the thermocouple wires out through the grill.
+6. Lower the lid. Watch five things: the button's lead bowing toward the strip side and not into the fan, the mains loop beside the inlet, the earth leads bending over and not at a sleeve, the coil hanging free, the thermocouple wires out through the grill.
 7. It must sit down by its own weight. If it stands up anywhere, lift it and look. Don't press.
 8. Start all six screws with a washer under each head, two turns each.
 9. Centre the lid by eye: the same gap all round.

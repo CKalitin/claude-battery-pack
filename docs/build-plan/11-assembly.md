@@ -317,7 +317,7 @@ Only this one thin black ring is on the bolt.
 4. Drop the G10 key into the slot in front of the bolt, high end toward the converter side, until it stands on the bay plate. It limits how far the block can turn and stands between it and the in-bar. Nothing holds it down until the main fuse is in, so check that it still stands on the plate before you fit the Z-strap. **No key, no block:** turned far enough, the block's foot touches the in-bar and goes round the main fuse. <!-- src: bay17.g10_key; docs/reviews/worst-gaps-2026-12-24.md: up to 7.9 degrees of turn with the key, worst gap 2.88 with it and 0.55 without while the strap is off -->
 5. Lower the block over the bolt, beside the key. The raised end of the + bar lies under the block's fuse strap, flat, with no gap. Turn the nut on by hand.
 6. Tighten to **8.1 N·m** (72 in-lb) ⚠️, never above 8.47 N·m. The block may turn a little until it leans on the key. The wrench is ±4 %, so 8.1 can't pass the maximum. That maximum is Blue Sea's only published figure, and it is given for the small studs. Paint a stripe. <!-- src: docs/torque.md row 5191 / 2151 mounting; README step 8 -->
-7. Take the wrench away before you do anything else. Look down: the key stands upright between the block and the in-bar over the block's whole length, and there are **at least 5 mm** from the block's foot to the in-bar (the model has 7). Less: loosen, turn it back, tighten again. <!-- src: worst_gaps17.py 24 Dec: 7.0 nominal, 2.5 worst case -->
+7. Take the wrench away before you do anything else. Look down: the key stands upright between the block and the in-bar over the block's whole length, and there are **at least 5 mm** from the block's foot to the in-bar (the model has 7). The block stands square: the gap to the key, about 2.6 mm, is the same at both ends. Turned about 3° the other way, the fuse no longer reaches over the key and nothing holds it down. Anything off: loosen, turn it back, tighten again. <!-- src: reviews/2026-12-24-cut-files-g.md, recheck --> <!-- src: worst_gaps17.py 24 Dec: 7.0 nominal, 2.5 worst case -->
 8. Meter black on the shunt, red on the M10 nut, then red on the block's top stud. Write both down.
 9. Lay one strip of Kapton over the fuse seat and the M10 nut. It stays until section 12.
 
@@ -674,13 +674,12 @@ Counting alone misses one mistake: J4 and J7 swapped. Every header is then full,
 | 12 | 11.22 | C08 | 65 mm from the front plate, 32 mm from the strip-side wall, level with the wall top |
 | 13 | 11.22 | C08 | 25 mm from the front plate, 27 mm from the strip-side wall, 13 mm above the wall top |
 | 14 | 11.22 | C06 | 73 mm from the rear plate, 25 mm from the converter-side wall, 6 mm above the wall top |
-| 15, 16 | section 12 | C07, lid button | 40 mm and 30 mm from the rear plate, 48 mm and 87 mm from the strip-side wall |
-| 17 | section 12 | C15 with the long earth lead | 28 mm from the front plate, 41 mm from the converter-side wall |
-| 18 | section 12 | C16, three leads | within 20 mm of the outlet's lugs |
-| 19 | section 12 | antenna cable coil | under the jack in the lid |
-| 20 | | | the design counts 20; only 19 places are defined ⚠️ |
+| 15 | 12.12 | C07, lid button | the spare lead, folded close behind the button |
+| 16 | 12.21 | C15 with the long earth lead | 28 mm from the front plate, 41 mm from the converter-side wall |
+| 17 | 6.27 | C16, three leads | about 20 mm below the outlet's lugs |
+| 18 | 12.25 | antenna cable coil | under the jack in the lid |
 
-<!-- src: cad/harness17_ties.json (positions converted; tie 17 as of 24 Dec), README 17k for the coil tie; count 20 from docs/hardware-bom.md C5 -->
+<!-- src: cad/harness17_ties.json (positions converted; chassis tie as of 24 Dec), README 17k for the coil tie; button lead: one bench tie instead of the model's two, 24 Dec -->
 
 ![Top view with ties 1 to 14 marked](fig/11_ties.png)
 

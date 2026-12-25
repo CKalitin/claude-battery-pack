@@ -172,7 +172,7 @@ Plan of record: order from a US reseller, ship to a parcel depot in Blaine, WA, 
 - Decide whether to buy a 9th cell as a matching spare (about $40).
 
 ## Cell orientation (2026-11-30)
-- ✓ Searched the EVE LF105 specification PBRI-LF105-D06-01 **version D** ([copy](https://www.rcscomponents.kiev.ua/datasheets/PBRI-LF105-D06-01-2022-1.pdf)), English text layer: §8 and §9 (module design, storage, transport, precautions) contain **no rule against mounting or storing a cell on its side or inverted**; §8.1 "Cell Directions" is only a figure naming the X/Y/Z axes (figure not read in detail; the Chinese text layer wasn't searched). The current revision is E; not checked for this.
+- ✓ Searched the EVE LF105 specification PBRI-LF105-D06-01 **version D** ([copy](https://www.rcscomponents.kiev.ua/datasheets/PBRI-LF105-D06-01-2022-1.pdf)), English text layer: §8 and §9 (module design, storage, transport, precautions) contain **no rule against mounting or storing a cell on its side or inverted**; §8.1 "Cell Directions" is only a figure naming the X/Y/Z axes (figure not read in detail; the Chinese text layer wasn't searched). Version E (31 May 2023) read 24 Dec: its §4.4.1 "Cell Directions" is also only the axes and the compression direction; no such rule found in its English text either.
 - ⚠️ Absence of a rule isn't permission. A vent facing down would vent toward the floor and wet with electrolyte; keep upright when possible, lying on a narrow side at rest is fine as far as the spec says, never upside down.
 
 

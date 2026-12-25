@@ -1,30 +1,31 @@
-# Handoff: harness (24 Dec 2026)
+# Handoff: harness (24 Dec 2026, evening)
 I'm `harness`, a main agent of the battery pack. Chris's words: `decisions.md` here.
 **Goal:** every cable drawn, quoted, ordered or home-built. Mine: `lanes/pcb/cables/`, `lanes/pcb/reports/home-build-buy-list.md`, the harness part of `~/private-info/battery/pcb/`.
-**Current answer:** 1 set, all cables ready-made in one request (rev AI), on hold for main-battery's design changes. Rev AH is not to be ordered.
+**Current answer:** 1 set, every cable ready-made, in one request on rev AI. Not sent, not ordered.
 
-## Next step: vendor replies on [PCB-30](https://projects.ckalitin.com/i/PCB-30)
-The rev AH emails on the card were never sent; Chris was told to leave the question. Texts, threads: `~/private-info/battery/pcb/harness-order-20261224/README.md`.
-- **By 29 Dec:** `issue reask` with prices side by side, even if PCBWay is silent. NextPCB was promised a mail by then too: draft it, his OK first.
-- **Once PCBWay's price is in:** redo its sponsorship email (Liam) and show it to him word for word.
-- [PCB-33](https://projects.ckalitin.com/i/PCB-33) (what each cable is for): mine, in review, nothing to answer.
+## Next step
+1. [PCB-30](https://projects.ckalitin.com/i/PCB-30) asks Chris to OK two emails (every cable ready-made). On his answer, send `ai-pcbway.txt` and `ai-nextpcb.txt` word for word, as replies in the threads listed in the README of `~/private-info/battery/pcb/harness-order-20261224/`, with `harness-quote-AI.zip`. "Group A only": rewrite them and show him again. Record it with `issue decided`.
+2. Rev AI is reviewed (two passes, 24 Dec), all faults fixed, sheets from 38893a2f.
+- **By 29 Dec:** update PCB-30 either way, with the reply to NextPCB's sponsorship contact (`zep-reply.txt`) word for word.
+- **Once PCBWay's price is in:** redo its sponsorship email and show it word for word.
+- [PCB-33](https://projects.ckalitin.com/i/PCB-33) (what each cable is for): in review, nothing to answer.
 
 Mail watches: `WAITING.md`.
 
-**One-night build (24 Dec, main-battery 1705):** all cables may go ready-made in one request, rev AI. Draft: `ai-full-set-draft.txt` beside the emails above. **On hold** (main-battery 1728): design changes coming, no length is final. Lid stud with four PN18-8R-C: lengths in `cables/README.md`, provisional (1805); C16's plug passes the outlet hole one way (0.27 a side); C15's inlet parks over the converter-side wall (not swept). Chris must OK the text, and that he no longer builds C03, C10-C15, C17.
-
-## Prices (USD)
+## Prices (USD), older drawings
 - **NextPCB, 7 cables:** 484.86 for 1 set (≈ 549 delivered ⚠️), 956.52 for 2.
 - **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate.
-- C05 is unpriced.
+- C05 and C10-C14 on these drawings are unpriced.
 
-## Cables: rev AH is the last released set (24 Dec; details in `lanes/pcb/cables/README.md`)
-- Reviewed twice, 17 checks pass. Package: `lanes/pcb/cables/quote/harness-quote-AH.zip` (not in git: run `make_sheets.py --budget --quote`, then `maker_rules.py`, from committed sources).
-- **Vendors still hold older drawings** (rev X, older C05, C16 rev Y). The changes to tell them are in `ah-pcbway.txt`.
-- **Pin and mis-plug check done (24 Dec, ops 1619):** `lanes/pcb/cables/pin-check-AH.md`, no sheet error; worst mistake is C02's rings. C01 joins the shunt by signal, not by number.
-- **Rev AI also changes C02's red wire and ring** to 200 °C FEP and a bare TE 34114 (main-battery 1772; `cables/README.md`). Rev AH's red wire is only 105 °C: don't order it.
+## Cables: rev AI (details in `lanes/pcb/cables/README.md`)
+- On main-battery's final routes (1925, full CAD check clean). 17 checks pass. Not laid in a real pack.
+- New: C02 red wire 200 °C FEP on a bare TE 34114; lid stud with four PN18-8R-C; C15, C16 with outlet, and C17 finished on the bench.
+- Package: `lanes/pcb/cables/quote/harness-quote-AI.zip` (not in git: run `make_sheets.py --budget --quote`, then `maker_rules.py`, from committed sources; about 1 minute, run it in the background). Group A = 8 released cables; `extras/` = option B, the 8 home-built ones, price only.
+- C02 red wire 162 -0/+5: 167 made is allowed (176.6 of 178).
+- Pin check: `lanes/pcb/cables/pin-check-AH.md`; no pin changed in AI.
+- **Vendors still hold older drawings** (rev X, older C05, C16 rev Y).
 
-**To do:** charger output block position count for `chk_positions`.
+**Open:** Anderson 261G2-LPBK with our 41-strand 10 AWG (coarser than its class K) ⚠️; charger output block position count for `chk_positions`.
 
 ## Limits
 - No email without Chris's OK on that text. Never create or pay an order.
