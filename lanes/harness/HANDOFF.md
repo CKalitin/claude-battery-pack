@@ -6,8 +6,8 @@ I'm `harness`, a main agent of the battery pack. Chris's words: `decisions.md` h
 ## Next step
 1. [PCB-30](https://projects.ckalitin.com/i/PCB-30) asks Chris to OK two emails (every cable ready-made). On his answer, send `ai-pcbway.txt` and `ai-nextpcb.txt` word for word, as replies in the threads listed in the README of `~/private-info/battery/pcb/harness-order-20261224/`, with `harness-quote-AI.zip`. "Group A only": rewrite them and show him again. Record it with `issue decided`.
 2. Rev AI is reviewed (two passes, 24 Dec), all faults fixed, sheets from 38893a2f.
-- **By 29 Dec:** update PCB-30 either way, with the Zep reply (`zep-reply.txt`) word for word.
-- **Once PCBWay's price is in:** redo its sponsorship email (Liam) and show it word for word.
+- **By 29 Dec:** update PCB-30 either way, with the reply to NextPCB's sponsorship contact (`zep-reply.txt`) word for word.
+- **Once PCBWay's price is in:** redo its sponsorship email and show it word for word.
 - [PCB-33](https://projects.ckalitin.com/i/PCB-33) (what each cable is for): in review, nothing to answer.
 
 Mail watches: `WAITING.md`.
