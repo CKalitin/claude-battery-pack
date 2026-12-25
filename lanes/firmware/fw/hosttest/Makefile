@@ -3,10 +3,10 @@
 # Output goes to build/ (ignored by git), or to OUT=... . Needs gcc, make and python3 only; nothing here touches the ESP toolchain.
 OUT ?= build
 JOBS ?= 4
-VARIANTS = on off k1101 neg bu rt hang hangint hangpre
+VARIANTS = on off k1101 neg bu buotp buotp-hwd on-hwd rt rt-k1101 hang hangint hangpre
 CFLAGS = -O2 -g -std=gnu17 -Wall -Wextra -Werror -Wno-clobbered -Wno-unused-function -Wno-misleading-indentation -Istub -I. -I../selftest -I../core
 all: run
-$(OUT)/hosttest: tests.c model.c model.h stub/ht_idf.h ../esp/main/pins.h ../esp/main/otp_table.h
+$(OUT)/hosttest: tests.c model.c model.h stub/ht_idf.h ../esp/main/pins.h ../esp/main/otp_table.h ../esp/main/otp_table_hwd.h
 	mkdir -p $(OUT)
 	gcc $(CFLAGS) -rdynamic tests.c model.c -o $@ -lm -ldl
 firmware:

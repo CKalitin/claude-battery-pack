@@ -414,3 +414,11 @@ Build: `heavy-run bash lanes/firmware/fw/esp/mkbuild.sh hang` (or `hangint`, `ha
 2. Then touch nothing for 60 s. GV14_EN and CHG_RLY_EN stay low, apart from the self-test's pulses of at most 50 ms right after the restart.
 3. Press again: it closes (`hangpre`: it precharges). LOAD+ was still up at the restart, so the self-test repeats its precharge part about 60 s later; until 1 s after that a press is refused. Drain the bank once more after that repeat.
 4. Wait more than 60 s between hangs: the third watchdog reset within 60 s gives E_BOOT (R4 M2).
+
+## 11a. BQ host watchdog (FW-9; decided by ops on 24 December 2026, Chris can overrule)
+Only on a board with the second OTP table (bq76952.md 7.4) and an `HWD=1` image: the BQ opens both outputs after 2 s without a valid frame. It covers an ESP32 that is stuck or dead with GV14_EN high. **Not proven on hardware: bench check 23 decides.**
+- Traffic: the main task reads the BQ at least every 100 ms. Longest silence in the host model with every flash erase at its maximum of 500 ms (`hwd_gap`; ⚠️ estimates, the flash and Wi-Fi times are assumed): start with Wi-Fi 1.2 s, closed 9 ms, writing the fault log 0.52 s, at rest with history erases 0.80 s, self-test with its CONFIG_UPDATEs 0.80 s, firmware update 6 ms. ⚠️ Bench: how long the Wi-Fi start really takes; over 2 s it would end in a false E_BQ at every start.
+- The switch-off can be silent for over 2 s (full history queue). The outputs are off by then and SHUTDOWN follows.
+- Start: with a long wake press or after a long reset HWDF is already set. The start waits until the bit is gone from Safety Status C, at most 3 s (pcb's number ⚠️; the TRM gives none), then clears the alarm latches (bit 15 of 0x62 stays set otherwise), then tells the state of ALERT. Still set after 3 s: E_BQ, no close.
+- Text on the console: `fault E_BQ: host watchdog, the BQ heard nothing for 2 s`. In the fault log: Safety Status C with bit 1.
+- `on` and `on-hwd` both refuse the other board with E_OTP (`table_wrong`).

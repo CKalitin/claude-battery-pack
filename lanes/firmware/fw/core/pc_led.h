@@ -22,9 +22,9 @@ uint32_t led_limit(uint8_t *rgb, int n, uint32_t cap_ma);
    the top row keeps its level, the matrix is scaled into what it leaves. */
 #define LED_ROWS 33                                      /* matrix rows k 0 (bottom) .. 32 (top); row 33 is the top row (LED_SLOT) */
 #define LED_SLOT_LEVEL 60                                /* top row brightness, 74 mA when full ⚠️ until the diffuser is seen */
-/* Charge: the top row is a bar, filling from the viewer's left; the matrix fills from the bottom row up. In both the last lit LED or row
-   is partly lit, in proportion. White; amber under 15 %. soc_pct < 0 (unknown) gives a black frame. level = brightness of a full matrix row,
-   0-255, before the cap. Returns the frame's µA. */
+/* Charge: the top row is a bar, filling from the viewer's left, its last LED partly lit, in proportion. The matrix shows the percentage as digits
+   (3x5 font, strokes 2 LEDs wide, rows k 1-7, below the panel's lettering; FW-7, decided by ops 2026-12-24). White; amber under 15 %.
+   soc_pct < 0 (unknown) gives a black frame, over 100 shows 100. level = brightness of the digits, 0-255, before the cap: at 60 only "100" is dimmed (to 54). Returns the frame's µA. */
 uint32_t led_soc_frame(uint8_t *grb, int soc_pct, uint8_t level);
 /* Fault: on the matrix the code number above a red "E" (0-99, 3x5 font, strokes 2 LEDs wide); the top row still shows the charge (dark if soc_pct < 0).
    Proposed format ⚠️ (ask-button.md: "red E + number"; LED code set still open). A code outside 0-99 shows "E" alone.

@@ -129,6 +129,20 @@ static void hours_boot(void) { pc_hours_blob_t b; const keep_t k = keep_load("ho
 static uint8_t s_bal_seen, s_bal_pub;                                             /* cells the BQ reports balancing (bit i = cell i+1); _pub under s_mx */
 /* B31 (close although the precharge circuit was not tested) reads the live button level in st_close_allowed. A close gets no button override
    (Chris, FW-2, D3), and a lid button held down during a website close must not become one: the gate sees no button here. */
+/* bring-up step 21b, bench check 16a: LOAD+ as the open-fuse gate judged it after each pulse. Noted in the tick, printed by the loop once the precharge is over: the console must never hold up a tick then */
+static struct { pc_state_t was; int v[PC_GATE_MAX_PULSES], n, bp; bool skip; } s_gate;
+static void gate_note(int load_mv, int bp) {
+    const pc_state_t st = s_core.state;
+    if (s_gate.was == PC_READY && (st == PC_PRE_GATE || st == PC_PRECHARGE)) { s_gate.n = 0; s_gate.skip = st == PC_PRECHARGE; if (s_gate.skip) { s_gate.v[0] = load_mv; s_gate.bp = bp; } }
+    if (s_gate.was == PC_PRE_WAIT && st != PC_PRE_WAIT && s_gate.n < PC_GATE_MAX_PULSES) { s_gate.v[s_gate.n++] = load_mv; s_gate.bp = bp; }
+    s_gate.was = st;
+}
+static void gate_print(void) {
+    if ((!s_gate.n && !s_gate.skip) || (s_gate.was != PC_READY && s_gate.was != PC_CLOSED && s_gate.was != PC_FAULT)) return;
+    char b[16 * PC_GATE_MAX_PULSES]; int k = 0; b[0] = 0; for (int i = 0; i < s_gate.n; i++) k += snprintf(b + k, sizeof b - (size_t)k, " %d", s_gate.v[i]);
+    if (s_gate.skip) printf("open-fuse gate skipped, LOAD+ %d mV (B+ %d mV)\n", s_gate.v[0], s_gate.bp); else printf("open-fuse gate: LOAD+ after each pulse%s mV (B+ %d mV)\n", b, s_gate.bp);
+    s_gate.n = 0; s_gate.skip = false;
+}
 static bool core_active(void) { return s_core.state != PC_READY && s_core.state != PC_FAULT; }
 static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {   /* close: already through ctl_close_allowed (core/pc_ctl.c) */
     st_sample_t sm; memset(&sm, 0, sizeof sm); const bool ok = h->sample(h->ctx, &sm); int ma = 0; bool oc = false; const bool sh = h->shunt(h->ctx, &ma, &oc);
@@ -155,6 +169,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     const bool pre = s_core.state == PC_PRE_GATE || s_core.state == PC_PRE_WAIT || s_core.state == PC_PRECHARGE || s_core.state == PC_CLOSING;
     if (s_pumping && !pre) h->set(h->ctx, OUT_PUMP_RUN, false);                         /* review m3: the running burst (up to 45 ms) stops when precharge ends */
     s_pumping = pre;
+    gate_note(x.load_mv, st_bplus_mv(x.cell_mv));
     if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
     const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); const bool changed = own != s_core_outs;
     {   const pc_lock_in_t li = {.now_ms = x.now_ms, .was_on = s_core_outs & OUT_GV14_EN, .on = own & OUT_GV14_EN, .driven = x.rly_driven, .shunt_ok = sh, .ma = x.current_ma, .sample_ok = ok, .load_mv = x.load_mv, .bplus_mv = st_bref_mv(x.cell_mv, x.stack_mv),
@@ -289,6 +304,15 @@ static void log_fault(st_code_t c, const int32_t v[4]) {
     xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, (uint32_t)(esp_timer_get_time() / 1000000), (uint16_t)c, v);
     xSemaphoreGive(s_mx); pc_last_fault(&s_last, c); if (now_ms() - t > 30) hal_wdt_rest();   /* NVS erased a sector: feed, and give the idle task (also watched) its turn, before the next one */
 }
+/* The BQ's own host watchdog (HWDF, only on a board with bq76952.md 7.4): after a start it may still hold both outputs open. Every read here feeds it. Wait until the bit is gone, at most 3 s
+   (pcb's number ⚠️: the TRM gives no time), then clear the latches: bit 15 of Alarm Status stays set until the host clears it. Still set: the main loop latches E_BQ */
+#define HWDF 0x02u
+static void bq_start(void) {
+    uint16_t al = 0; uint8_t ss[3] = {0}; bool ok, was = false; hal_bq_alarm_mask(); const uint32_t t = now_ms();
+    while (ok = hal_bq_alarm_read(&al, ss), (ok ? (ss[2] & HWDF) != 0 : was) && now_ms() - t < 3000) { was = true; vTaskDelay(1); }
+    if (ok) hal_bq_alarm_clear(al);
+    if (was) printf("BQ host watchdog had opened the outputs (no word from this chip for 2 s): %s after %lu ms, ALERT %s\n", ok && !(ss[2] & HWDF) ? "gone" : "NOT GONE", (unsigned long)(now_ms() - t), hal_bq_alert() ? "low" : "high");
+}
 static void boot_test(const st_hal_t *h, st_report_t *r) {   /* everything off first (inside st_boot), then the full test; latched result logged */
     static char buf[2048];
     st_boot(h, r); st_summary(r, buf, sizeof buf); printf("%s\n", buf); st_json(r, buf, sizeof buf); printf("%s\nclose allowed: %d\n", buf, st_close_allowed(h, r));   /* spec 6: one summary line, then the JSON */
@@ -322,7 +346,14 @@ void app_main(void) {
 #if CONFIG_BMS_HANG_TEST
     printf("TEST IMAGE, NOT FOR USE: hangs by itself (test %d)\n", CONFIG_BMS_HANG_TEST);
 #endif
-    { uint16_t al = 0; uint8_t ss[3]; hal_bq_alarm_mask(); if (hal_bq_alarm_read(&al, ss)) hal_bq_alarm_clear(al); }   /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
+    printf("settings: contactor core %s, K1101 %s, LOAD+ bleed %s, shunt sign %+d, Wi-Fi password %s, website password %s\n",   /* bring-up step 21a. Never the passwords themselves */
+#if CONFIG_BMS_CORE_BENCH
+           "ON", K1101 ? "fitted" : "not fitted", LOADP_BLEED ? "fitted" : "not fitted",
+#else
+           "off", h.inv_command ? "fitted" : "not fitted", "not fitted",
+#endif
+           CONFIG_BMS_SHUNT_SIGN, web_default_password() ? "PLACEHOLDER" : "set", web_control_on() ? "set" : "PLACEHOLDER");
+    bq_start();                                                                /* before the test: mask set, stale power-up latches cleared (pcb review M2) */
     hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic: safe_off.c drops every output first, then the reset) */
     boot_test(&h, &r); hal_wdt_feed();
 #if CONFIG_BMS_CORE_BENCH
@@ -410,12 +441,13 @@ void app_main(void) {
             int ma = 0; bool oc = false; h.shunt(h.ctx, &ma, &oc);
             int32_t v[4] = {ma, oc, r.shunt_misses, 0};                        /* raw shunt mA in the log (before calibration), so a bad cal can be seen afterwards */
             if (c == E_BQ) { if (al_ok) { v[0] = al; v[1] = ss[0]; v[2] = ss[1]; v[3] = ss[2]; } else { v[0] = -1; v[1] = v[2] = v[3] = -1; } }   /* -1 = alarm read failed */
-            log_fault(c, v); printf("fault %s\n", st_code_name(c));
+            log_fault(c, v); printf("fault %s%s\n", st_code_name(c), c == E_BQ && al_ok && (ss[2] & HWDF) ? ": host watchdog, the BQ heard nothing for 2 s" : "");
         }
         static uint8_t ss_was[3];                                              /* another BQ fault while E_BQ stands: console only */
         if (pc_last_bq(ss_was, ss, dsg_fault, al_ok)) printf("BQ safety status %02x %02x %02x\n", ss[0], ss[1], ss[2]);
         if (mon == E_BQ && al_ok && (s_last.seen & PC_LAST_BIT(E_BQ))) hal_bq_alarm_clear(al);   /* BQ latch cleared after the log, every pass while E_BQ stands; firmware latch E_BQ stays until re-qualified */
 #if CONFIG_BMS_CORE_BENCH
+        gate_print();
         const st_code_t cc = pc_last_core(&s_last, &r, s_core.state == PC_FAULT, s_core.fault);
         if (cc != E_NONE) { const int32_t v[4] = {cc, cc == E_SPI && !strcmp(s_core.why, PC_TXT_SUM) ? s_core.gap_mv : 0, 0, 0}; log_fault(cc, v); printf("core fault %s: %s\n", st_code_name(cc), s_core.why); }
 #endif

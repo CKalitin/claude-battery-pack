@@ -40,7 +40,7 @@ typedef struct {
     int64_t nvs_erase_us; bool nvs_fail; int http_rate; bool wifi_fails, http_send_fails; bool img_bad; bool ota_pending_boot;
     /* state */
     double bus, i_pack, v[4], stack; bool relay, contact, esp_on; int boots; int reset_reason; double dv_close_max, r911_j, i_close; bool inv_on;   /* reset_reason: of the last start */
-    struct { bool on, cfg, por, programmed, reg2, shut; int sec; uint8_t dm[0x400], otp[0x400], ss[3]; uint16_t alarm, enable; bool gpo_d, gpo_c; uint16_t bal; int64_t bal_until, bal_from; int otp_writes, resets, shutdowns, cfg_n; bool no_otp; } bq;
+    struct { bool on, cfg, por, programmed, reg2, shut; int sec; uint8_t dm[0x400], otp[0x400], ss[3]; uint16_t alarm, enable; bool gpo_d, gpo_c; uint16_t bal; int64_t bal_until, bal_from; int otp_writes, resets, shutdowns, cfg_n; bool no_otp; int64_t heard, gap_max; int hwd_trips; } bq;   /* heard: the last good frame; gap_max: longest time without one while the ESP32 runs; hwd_trips: host watchdog */
     struct { int begins, writes, ends, aborts, set_boot, valid, rollback; uint32_t bytes; } ota;
     int restarts, panics, wdt_resets; int tick_phase_us;         /* app_main starts this long after a 10 ms tick: arbitrary on a real chip */
     int64_t t_trig;       /* t_trig: SH_NSS fell just before a crash test (rt build) */
@@ -55,7 +55,7 @@ void esp_power_on(void);                                   /* the start of every
 void run_us(int64_t us); void run_ms(int64_t ms); void run_s(double s);
 int pin(int p);                                            /* the level at a pin now */
 void pulse_button(int ms);
-void bq_power_cycle(void);
+void bq_power_cycle(void); void bq_table(bool hwd);          /* what the OTP carries: bq76952.md 7.3, or 7.3 with 7.4. Before the start; model_reset gives each image its own */
 void esp_reset_now(int reason, bool lose_pins);            /* a reset the firmware didn't ask for */
 /* console */
 bool said(const char *s); bool said_since(const char *s); void log_mark(void); const char *log_text(void);

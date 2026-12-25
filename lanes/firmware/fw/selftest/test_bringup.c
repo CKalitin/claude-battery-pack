@@ -112,5 +112,12 @@ int main(void) {
       for (int i = 0; i < CR_N; i++) { snprintf(s, sizeof s, "crash %s gv14", H[i]); T(bu_parse(s, &l) && l.c == BU_C_CRASH && l.n == i && l.out == BU_GV14, s); }
       T(bu_parse("crash cs1 rly", &l) && l.out == BU_RLY && bu_parse("crash core pre", &l) && l.out == BU_PRE, "crash outputs");
       T(!bu_parse("crash", &l) && !bu_parse("crash abort", &l) && !bu_parse("crash boom gv14", &l) && !bu_parse("crash abort led", &l) && !bu_parse("crash abort gv14 x", &l), "crash needs a known way and an output"); }
+    { bu_line_t l; T(bu_parse("shunt rate", &l) && l.c == BU_C_SHUNT_RATE && l.n == 10, "shunt rate: 10 min"); T(bu_parse("shunt rate 1", &l) && l.n == 1 && bu_parse("shunt rate 60", &l) && l.n == 60, "1 to 60");
+      static const char *const B[] = {"shunt rate 0", "shunt rate 61", "shunt rate x", "shunt rate 5x", "shunt rate -3"}; for (int i = 0; i < 5; i++) T(bu_parse(B[i], &l) && l.c == BU_C_SHUNT_RATE && !l.n, B[i]);
+      T(!bu_parse("shunt rat", &l) && bu_parse("shunt", &l) && l.c == BU_C_SHUNT, "shunt alone stays"); }
+    T(bu_hwd_ok(false, 0, 60, 0) && bu_hwd_ok(true, 2, 2, 0), "HWD: the values of each build");
+    T(!bu_hwd_ok(false, 2, 60, 0) && !bu_hwd_ok(false, 0, 2, 0) && !bu_hwd_ok(false, 0, 60, 1) && !bu_hwd_ok(true, 0, 2, 0) && !bu_hwd_ok(true, 2, 60, 0) && !bu_hwd_ok(true, 2, 2, 1) && !bu_hwd_ok(true, 6, 2, 0), "HWD: one of them wrong");
+    T(!bu_hwd_ok(false, -1, 60, 0) && !bu_hwd_ok(false, 0, -1, 0) && !bu_hwd_ok(false, 0, 60, -1), "HWD: one not read"); { bu_line_t l; T(bu_parse("bq hwd", &l) && l.c == BU_C_HWD && !bu_parse("bq hwd x", &l), "bq hwd"); }
+    { bu_line_t l; T(bu_parse("shut time", &l) && l.c == BU_C_SHUT_TIME && !l.n && bu_parse("shut reg2off", &l) && l.c == BU_C_SHUT_TIME && l.n == 1 && bu_parse("shut", &l) && l.c == BU_C_SHUT && !bu_parse("shut time 5", &l), "shut time, shut reg2off"); }
     printf("bringup: %d checks, %d failures\n", n, fails); return fails != 0;
 }

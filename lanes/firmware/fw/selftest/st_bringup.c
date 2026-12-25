@@ -34,12 +34,14 @@ bool bu_parse(const char *line, bu_line_t *l) {
     else if (one && eq(a, "pre")) { l->c = BU_C_PRE; l->out = BU_PRE; }
     else if (two && eq(a, "pre") && eq(b, "static")) { l->c = BU_C_PRE; l->out = BU_PRE; l->n = 1; }   /* step 14: Q901 with the pump held static: LOAD+ must stay < 0.1 V */
     else if (two && eq(a, "bq") && eq(b, "id")) l->c = BU_C_BQ_ID; else if (two && eq(a, "bq") && eq(b, "ram")) l->c = BU_C_BQ_RAM;
-    else if (two && eq(a, "bq") && eq(b, "st")) l->c = BU_C_BQ_ST; else if (two && eq(a, "bq") && eq(b, "reg2wrong")) l->c = BU_C_REG2WRONG; else if (two && eq(a, "bq") && eq(b, "cfgupdate")) l->c = BU_C_CFGUP;
+    else if (two && eq(a, "bq") && eq(b, "st")) l->c = BU_C_BQ_ST; else if (two && eq(a, "bq") && eq(b, "reg2wrong")) l->c = BU_C_REG2WRONG; else if (two && eq(a, "bq") && eq(b, "cfgupdate")) l->c = BU_C_CFGUP; else if (two && eq(a, "bq") && eq(b, "hwd")) l->c = BU_C_HWD;
     else if (two && eq(a, "otp") && eq(b, "check")) l->c = BU_C_OTP_CHECK;
     else if (*c && eq(a, "otp") && eq(b, "write")) { l->c = BU_C_OTP_WRITE; l->otp_confirm = eq(c, "9236"); }
     else if (two && eq(a, "reg2") && eq(b, "on")) l->c = BU_C_REG2_ON; else if (two && eq(a, "reg2") && eq(b, "off")) l->c = BU_C_REG2_OFF;
     else if (two && eq(a, "led") && eq(b, "on")) { l->c = BU_C_LED_ON; l->out = BU_LED; } else if (two && eq(a, "led") && eq(b, "off")) l->c = BU_C_LED_OFF;
     else if (two && eq(a, "out") && eq(b, "gv14")) { l->c = BU_C_OUT; l->out = BU_GV14; } else if (two && eq(a, "out") && eq(b, "rly")) { l->c = BU_C_OUT; l->out = BU_RLY; }
+    else if (two && eq(a, "shut") && (eq(b, "time") || eq(b, "reg2off"))) { l->c = BU_C_SHUT_TIME; l->n = eq(b, "reg2off"); }
+    else if (eq(a, "shunt") && eq(b, "rate")) { char *e; const long v = *c ? strtol(c, &e, 10) : 10; l->c = BU_C_SHUNT_RATE; l->n = *c && (*e || v < 1 || v > 60) ? 0 : (int)v; }
     else if (two && eq(a, "rd")) { char *e; long v = strtol(b, &e, 16); if (*e || v < 0 || v > 0xFFFF) return false; l->c = BU_C_RD; l->n = (int)v; }
     else if (two && eq(a, "inv")) { char *e; long n = strtol(b, &e, 10); if (*e) return false; l->c = BU_C_INV; l->n = bu_inv_n(n > 100000 ? 100000 : n < -1 ? -1 : (int)n); }
     else if (eq(a, "crash")) {
@@ -107,12 +109,14 @@ bu_res_t bu_otp_req(const bu_t *b, const bu_in_t *in, bool otp_build, bool confi
     if (check0 != 0x80) return BU_REF_CHECK;
     return BU_OK;
 }
+bool bu_hwd_ok(bool hwd, int en, int s, int reg) { return en == (hwd ? 0x02 : 0x00) && s == (hwd ? 2 : 60) && reg == 0x00; }
 const char *bu_res_name(bu_res_t r) {
     static const char *const N[BU_RES_N] = {"ok", "no BQ sample", "ALERT is low", "cells fitted (simulator only)", "another output is on",
         "precharge cooling (10 s)", "bad output", "not the OTP build", "device number not read as 0x7695 this power-up",
         "no full RAM trial this power-up", "type: otp write 9236", "B+ not 10-12 V", "OTP_WR_CHECK byte 0 not 0x80", "simulator not proven (cells 3 and 4 did not rise with cell 1 balanced; cells fitted?)", "BQ not in FULLACCESS",
         "LOAD+ is not up to B+ (bench: 1 kOhm from B+ to LOAD+)", "no time-limit backstop (esp_timer): reset the ESP32",
-        "a simulator check was cut short or the COV threshold is not back: switch the BQ off and on, then `bq id`", "REG2 could not be set as you last asked", "LOAD+ is 1 V or more (take the 1 kOhm lead out, let the bank drain)"};
+        "a simulator check was cut short or the COV threshold is not back: switch the BQ off and on, then `bq id`", "REG2 could not be set as you last asked", "LOAD+ is 1 V or more (take the 1 kOhm lead out, let the bank drain)",
+        "the host-watchdog settings in the BQ's RAM are not those of this build: switch the BQ off and on, then `bq id`, `bq ram`"};
     return r < BU_RES_N ? N[r] : "?";
 }
 /* bringup.md (pcb, draft 2026-11-30) windows. Units: mV unless named. */

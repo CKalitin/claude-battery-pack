@@ -25,6 +25,17 @@ Plan phase 9: "one build per step, RAM trial before any OTP write, OTP writer ga
 7. **`out gv14` only onto a charged bus:** LOAD+ from B+ − 1 V to B+ + 1 V and B+ at least 10.5 V, read fresh. B+ is the sum of the four cells (± 10 mV each) and must agree with the stack reading within 0.6 V, or a cell reads wrong; LOAD+ reads ± 0.5 V until `load_off` is stored. A higher outside source is caught for certain only above B+ + 1.55 V. After `pre`, an open F202 can leave an isolated node near B+, which this rule can't tell from a charged bus. `pre` starts only with LOAD+ under 1 V. On the bench that means 1 kΩ (0.5 W) from B+ to LOAD+, bench bank off. The `crash … gv14` command of the reset-test build obeys it too.
 8. **`test`, `bq id` and `shut` clear the simulator proof** (each can hide a BQ reset): run `bq id` and `bq ram` again, and the simulator check repeats itself, before the next output.
 9. **`reg2 on/off` is remembered** until a BQ reset and sent again as the last step before each output (30 ms wait after off); if that fails, the output is refused. `bq cfgupdate` only enters and leaves CONFIG_UPDATE, all outputs off, and does not re-apply it: measure REG2 at U802.5.
+10. **Every answer is one of two** (2026-12-25, pcb): an output or crash command prints one line starting `REFUSED: ` with the reason, or one starting `ON: ` with the output's name, printed only after the pin was read back high. The end prints `OFF: ` with the name, the reason (`cap`, `stop`, or what dropped it) and the time on. A crash ends without `OFF: `. So "0 V on the load" counts as a result only below an `ON: ` line. Every other refusal of the console, a mistyped command included, starts with `REFUSED: ` too.
+
+## Which build
+| Build | For |
+|---|---|
+| `mkbuild.sh bu` | every step but 8 and 9: no OTP writer inside |
+| `mkbuild.sh buotp` | steps 8 and 9 only, one power-up |
+| `HWD=1 mkbuild.sh buotp` | the same with the host-watchdog table (bq76952.md 7.4), folder `buotp-hwd`. Only after bench check 23 has passed |
+| `mkbuild.sh rt` | crash and restart tests (runtime-safety.md §11), before or after the OTP write |
+
+`K1101=1` in front of the command builds any of them for the fitted inverter relay, in its own folder (`bu-k1101`, `buotp-k1101`, `rt-k1101`); step 17 and, for the coil gates, bench check 9 need it. The first lines on the console name the OTP writer, K1101 and the OTP table (`normal, no host watchdog, 42 registers` or `WITH HOST WATCHDOG 2 s, 43 registers`): read them before anything else.
 
 ## Scripted steps (pcb, 2026-12-16)
 Each step command prints the raw values **and PASS/FAIL against bringup.md's window**, and a FAIL in a step marked "stop" (7, 14) ends the run. Windows (portable table `BU_WIN`): step 7 device number 0x7695; step 12 TH1301 0.77 ± 0.03 V, NTC4/5 0.77 ± 0.02 V, BQ 22.6 ± 2 °C; step 14 LOAD+ ≥ B+ − 1 V by 500 ms (else Q901 off at once, stop) and pump static LOAD+ < 0.1 V; step 16 AC_SENSE 1.02 V ± 5 % at 14.6 V, 0.51 V ± 5 % at 7.3 V and ≤ 0.05 V at 0 V (pcb: two points so a wrong resistor or attenuation fails). A raw `rd` command stays for debugging.
@@ -49,11 +60,28 @@ Each step command prints the raw values **and PASS/FAIL against bringup.md's win
 | 17 | `inv <n>` | n set/reset pulse pairs, INV_STATE checked each time; cells, ALERT and `stop` are looked at before each pulse, and an early stop ends with an off pulse | mismatches |
 | 18 | `led on` / `led off` | LED_EN for its cap, FLT read | FLT level |
 | 19 | `shunt` | 20 frames | current, OC flag |
+| bench 28 (b) | `shut time` | USB power needed. The pulse of `shut`; SNS_GV14 sampled every 1 ms for 5 s from the rising edge; nothing is sent to the BQ. Allowed with the coil on (Q801 bridged) | at the end: the coil at the edge, each change with its time (20, then a count), the coil after 5 s, the longest time between two samples. `bq id` is needed again |
+| bench 28 (b) | `shut reg2off` | the same, but after the pulse the pack's own E_X2 step (`st_x2_step`) every 100 ms: REG2 off (0x0098) while the coil reads on. Nothing during the 1.2 s pulse, as in the pack | also each send, acknowledged or not, and how long after it the coil went off; when the pack would have pulsed again (not done here) |
+| bench 23 | `bq hwd` | after a full `bq ram`: writes 0x9263 = 0x02 and 0x92B2 = 2 in RAM. Refused if 0x9238 isn't 0 (could switch REG1, and so the ESP32, off). The idle console reads the BQ every 0.1 s, so the watchdog runs out only when the ESP32 is held in reset | 0x9238, 0x9263, 0x92B2, 0x9267 (0x56) and 0x926B (0xE2), then `host watchdog trial: on, 2 s` or `FAILED` |
+| bench 27, 32 (a) | `shunt rate [minutes]` (10 if left out, 1 to 60) | one read every 10 ms through the pack build's own shunt function, on counted ticks: a missed slot is skipped, never made up for. Any key stops it. Outputs off. Nothing talks to the BQ meanwhile | every 60 s one line; at the end reads made and planned, good, bad CRC, missing (every read in one of the three, with their sum), counter repeats, longest standstill, jumps of more than one, lowest and highest raw mA, mean and longest time between reads, then `shunt rate: PASS`, `FAIL` or `STOPPED, no verdict` |
 | 20 | `imd` | IMD ADC only (r0 store is a later step) | mV |
 | 21 | `off` | BQ SHUTDOWN | (board goes dark) |
 | bench 28 | `shut` | all outputs low, then BQ SHUTDOWN (RST_SHUT high 1.2 s), with the wake button held to see the soft shutdown | what is left: levels, and whether the BQ still answers |
 
 Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack build).
+
+`shunt rate` passes only with the full length, at least 99 % of the planned reads, no bad CRC and no missing reply. After a bad frame the driver starts the module again (about 20 ms ⚠️ calculated), as in the pack build, so each one also costs about two reads and shows as a jump of the counter. A reply is "missing" when all bytes are 0x00 or 0xFF, or a clean frame that answers something else. A counter that stands still for exactly 16 counts can't be seen. How often the module counts is not known ⚠️: repeats and jumps are printed, not judged.
+
+### What stays in the BQ's RAM
+The OTP write burns the BQ's RAM as it stands. `otp check` and `otp write` first write this build's table, so whatever the table names is right. Checked command by command (2026-12-25), and `bu_otp_clean` in hosttest runs them all and compares the whole OTP:
+| Command | Leaves in RAM | Put back by |
+|---|---|---|
+| `bq hwd` | 0x9263, 0x92B2 | 0x9263 by the table, 0x92B2 **not** by the normal one. So the OTP step first reads 0x9263, 0x92B2 and 0x9238 and refuses unless they are 0, 60, 0 (HWD build: 2, 2, 0). Way out: switch the BQ off and on |
+| `bq reg2wrong` | 0x9236 = 0x0D | the table; the RAM proof is cleared too |
+| simulator check | 0x9278 (COV) while it runs | itself; if cut short, the OTP step is refused |
+| `test` | 0x9301, 0x9302 | itself and the table |
+| `bq id` | 0x923C = 0x60 | the table |
+| `bq cfgupdate`, `reg2 on/off`, balancing, `shut` | no data memory | |
 
 ## Portable part (host-tested)
 `selftest/st_bringup.{h,c}`: command parsing, the cap table, rule 3 (one output), rule 4 (cell/stack/ALERT refusal) and rule 5's gate sequence as a pure state machine. The ESP glue (`esp/main/bringup.c`) only calls the HAL. Host tests check every refusal and every cap; mutants as for the rest of selftest.
@@ -100,19 +128,19 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 - ⚠️ 0x7695 on the -04: pcb believes every BQ76952 variant reads it (not re-read in the TRM). On a mismatch the console prints the value and refuses.
 
 ## To do before the boards arrive (about 11 Jan 2027; pcb's review of the bring-up, 2026-12-24; after the safety hunt)
-1. `mkbuild.sh`: a pack build that takes `BMS_CORE_BENCH`, `BMS_K1101_FITTED`, `BMS_LOADP_BLEED`, `BMS_SHUNT_SIGN` and the two passwords from a private file outside the repo, and prints the settings at boot (for the passwords only "set" or "placeholder"). Bring-up steps 21a to 23 wait for it.
-2. `mkbuild.sh`: `bu` without the OTP writer, and a separate `otp` build for steps 8 to 9 (one power-up). Today `bu` always contains the writer.
+1. **Done 2026-12-25** (`mkbuild.sh pack`; settings file `~/.config/bms-fw/pack.conf`, mode 600; the build stops if a setting is missing, doubled or a placeholder). At the start it prints one line, `settings: contactor core ON, K1101 fitted, LOAD+ bleed not fitted, shunt sign +1, Wi-Fi password set, website password set`. Was: `mkbuild.sh`: a pack build that takes `BMS_CORE_BENCH`, `BMS_K1101_FITTED`, `BMS_LOADP_BLEED`, `BMS_SHUNT_SIGN` and the two passwords from a private file outside the repo, and prints the settings at boot (for the passwords only "set" or "placeholder"). Bring-up steps 21a to 23 wait for it.
+2. ~~`bu` without the OTP writer, and a separate build for steps 8 and 9~~ Done 2026-12-25: `bu` and `buotp`, see "Which build".
 3. ~~Simulator check after OTP leaves ALERT low~~ Done 2026-12-24: COV can't trip during the check, so ALERT is no longer cleared. Host-tested, not run on hardware.
 4. ~~A test build that hangs the safety loop on command~~ Built 2026-12-24: `mkbuild.sh rt`, command `crash <abort|loop|cs0|cs1|core|restart|ota> <gv14|rly|pre>`; how to run it: runtime-safety.md §11 (not yet run on hardware).
-5. LOAD+ after each gate pulse: neither the serial log nor `/status` shows it. Collect the up to 8 values in the core tick and print them after the gate has ended.
+5. ~~LOAD+ after each gate pulse~~ Done 2026-12-25: `open-fuse gate: LOAD+ after each pulse 820 1590 … mV (B+ 12800 mV)`, the values the gate judged, on the serial console within about 2 s after the precharge has ended or failed.
 6. Insulation monitor: read the ADC in the pack build, store `imd_r0`, raise the alarm (bring-up step 25, blocked until then). pcb's nominal ratio 0.3125, band 0.02.
 
 7. Open-fuse gate with a partly discharged bus: **done 2026-12-25** (X1, runtime-safety.md §4 guard 6). If the first pulse lifts a bus that held over 3.0 V past B+ − 2 V but not up to B+ − 0.3 V, the close is refused without a latch and the page says why and when to try again. It never closes on that evidence. ⚠️ Bench: the voltage range where this happens (calculated: from 7.9 V up at 0.5 mF, 11.0 V at 4.7 mF, pack at 13.2 V).
 8. From pcb's bring-up review (message 1702, 2026-12-24):
-   - With item 5, also print "gate skipped" when LOAD+ is above B+ − 2 V with the bleed on.
+   - ~~With item 5, also print "gate skipped"~~ Done 2026-12-25: `open-fuse gate skipped, LOAD+ 12650 mV (B+ 12800 mV)`.
    - Bench check 16 (open fuse): boot with F202 in, pull it after the self-test, wait 2 s, ask for a close, expect E_PRE_OPEN. Booted with F202 out, P3 fails first and the gate is never reached.
    - Add steps 21a, 21b, 22a and 25 to this file.
-   - Only if Chris says yes on FW-9: a console command that writes 0x9263 = 0x02 and 0x92B2 = 2 (two bytes) in RAM for bench check 23. At start-up wait up to 3 s (pcb's suggestion; the manual gives no time) until HWDF is gone from Safety Status C, then clear bit 15 of Alarm Status (0x62), then check ALERT.
+   - ~~FW-9, BQ host watchdog~~ Firmware side built 2026-12-25 (decided by ops on 24 December 2026; Chris can overrule): `bq hwd`, the second OTP table and `HWD=1`, and the start-up wait (runtime-safety.md §11a). Not in any OTP before bench check 23.
 9. From main-battery's one-night build plan (message 1713, 2026-12-24). New limits: build only after Chris's yes, which main-battery asks for:
    - First-use limit: opens above 40 A after 2 s (proposed), shunt reading, on by default and when the stored setting is missing or unreadable, cleared only by a two-step command on the page with the outputs off.
    - Charge timer: stops the charger after 8 h of charging. Open: the exact wording of EVE rev E 4.3.2, and what allows the next charge.
