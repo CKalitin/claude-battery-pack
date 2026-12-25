@@ -298,6 +298,12 @@ Print more lines: 7 h makes 28.
 3. It stopped because (page): `____`.
 4. **Only this first time,** leave the cord in for 30 min more and watch: current 0 A, `____ A`, and the pairs sink back. That proves the relay really opened. Pairs that stay at 3.55 V, or any current in: the relay sticks. Cord out, and don't charge again. It doesn't start again before the pack is under 13.3 V. <!-- src: PC_RESTART_MV 13300 -->
 5. **Plug out of the wall. From the next charge on, do it as soon as it's full.** Then out of the inlet.
+6. **How fast was the charger cut off?** On the page, Analysis, in the text that begins "Since it was built": a sentence that begins "Charger relay, last switched off above 2 A". Copy all of it: `____`. <!-- bench-checks.md 35 (c); firmware 2212, 2215 (9fe8db76) -->
+   - Both times at most **40 ms**: good.
+   - Longer than 40 ms: tell the firmware agent, who then adjusts a limit. You may go on charging.
+   - "Not seen released within 1 s" or "still above 2 A after 1 s": the relay may stick. Don't charge again before the firmware agent has seen it.
+   - No such sentence: the current was already under 2 A at the end. That isn't a fault. Look again after the next charge.
+   - ⚠️ Tested on a computer only. Never open the lid or plug in USB for this.
 
 **What ends the charge, and what doesn't**
 
