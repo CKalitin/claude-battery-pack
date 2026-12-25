@@ -6,6 +6,7 @@ import json, math, os, secrets, struct, sys, threading, time, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE=os.path.dirname(os.path.abspath(__file__)); PAGE=os.environ.get("DASH_PAGE") or os.path.join(HERE,"../dashboard/index.html"); PW="test-only-password-1"; NO=-32768; UP0=7200; DAY=86400
 ADVICE="Before switching on, unplug the DC load and check the 50 A inverter fuse"   # as core/pc_live.c
+WELD="output still at pack voltage 15 min after opening: welded contactor or another source on the output; check before touching the output"   # as core/pc_live.c
 OFFS=(0.0,-1.5,2.0,0.5); RES=(0.95,1.0,1.02,0.98)   # mV and mΩ of the four pairs
 def amps(t,scn):   # t: seconds after the start of the pretend day; history is 0 to 86400
     h=t/3600
@@ -23,7 +24,7 @@ class Pack:
     def set(p,scn="normal",state=None,fault=None,ctl=True,why=None):
         with p.lock:
             p.scn=scn; p.t0=time.time(); p.I=[]; p.C=[]; p.soc=58.0; p.state=state or ("READY" if scn in("open","last") else "CHARGING" if scn=="charging" else "CLOSED")
-            p.fault=fault; p.st=None; p.ctl=ctl; p.why=why; p.code=None; p.log=[]; p.drop=False; p.dead=False; p.evil=None; p.freeze=None; p.live_extra={}; p.last={"code":"E_DROP","text":ADVICE} if scn=="last" else None; p.boot=3; p.born=(20,DAY) if scn=="fresh" else None; p.sim()
+            p.fault=fault; p.st=None; p.ctl=ctl; p.weld=False; p.why=why; p.code=None; p.log=[]; p.drop=False; p.dead=False; p.evil=None; p.freeze=None; p.live_extra={}; p.last={"code":"E_DROP","text":ADVICE} if scn=="last" else None; p.boot=3; p.born=(20,DAY) if scn=="fresh" else None; p.sim()
     def now(p): return DAY+time.time()-p.t0            # on the pretend day's clock
     def up(p): return UP0+p.now() if not p.born else p.born[0]+p.now()-p.born[1]
     def restart(p,up=5,state="READY",same=False): p.boot+=not same; p.born=(up,p.now()); p.state=state; p.code=None   # uptime and the history in memory start again; a one-time code is gone. same: the boot number repeats (fw/spec/history.md)
@@ -82,8 +83,8 @@ class Pack:
         if miss: c[1]=None
         ctl={"close":p.state=="READY" and not f and not p.why,"open":p.state in("PRECHARGE","CLOSING","CLOSED","CHARGING"),"clear":bool(f) and "E_X2" not in(f,p.st),"why":p.why} if p.ctl else None
         d={"t":p.freeze or round(p.up(),3),"state":"FAULT" if f else p.state,"fault":{"code":f,"id":None,"since":p.up()-90,"latched":True,"text":p.evil or "over 300 A for 30 s"} if f else None,"soc":None if miss else round(soc,3),"soc_known":not miss,"v":None if miss else round(sum(c),3),"i":round(i,1),"cells":c,"balancing":[False,False,True,False],
-          "temps":{"cell":[24.0,None if miss else 24.4,24.8,None if miss else 25.2,25.6],"board":None if miss else 31.2,"box_air":None if miss else 26.3},"contactor":cl,"charger_relay":i<0,"ac":i<0,"inverter":None if miss else i>10,"cell_low_mv":2900,"limit_a":157,"group_res_uohm":None if miss else [950,1000,1020,980],"group_odd":None,"energy":None if miss else {"in_wh":42100,"out_wh":39800,"in_ah":3200,"out_ah":3010,"cycles":14.3},"cal":{"mask":0,"rejected":False},"imd":{"calibrated":False},
-          "runtime_s":soc*210/i*3600 if i>0 and not miss else None,"full_s":(1-soc)*210/-i*3600 if i<0 else None,"faults":{"core":f,"selftest":p.st},"auto_off_s":None,"auto_off_warn":False,"selftest":{"state":"pass","first":None},"warnings":[],"control":ctl}
+          "temps":{"cell":[24.0,None if miss else 24.4,24.8,None if miss else 25.2,25.6],"board":None if miss else 31.2,"box_air":None if miss else 26.3},"contactor":cl,"output_live":cl or p.weld or bool({f,p.st}&{"E_WELD","E_X2"}),"load_v":None if miss else round(sum(c),3) if cl or p.weld else .2,"charger_relay":i<0,"ac":i<0,"inverter":None if miss else i>10,"cell_low_mv":2900,"limit_a":157,"group_res_uohm":None if miss else [950,1000,1020,980],"group_odd":None,"energy":None if miss else {"in_wh":42100,"out_wh":39800,"in_ah":3200,"out_ah":3010,"cycles":14.3},"cal":{"mask":0,"rejected":False},"imd":{"calibrated":False},
+          "runtime_s":soc*210/i*3600 if i>0 and not miss else None,"full_s":(1-soc)*210/-i*3600 if i<0 else None,"faults":{"core":f,"selftest":p.st},"auto_off_s":None,"auto_off_warn":False,"selftest":{"state":"pass","first":None},"warnings":[WELD] if p.weld else [],"control":ctl}
         d["last_fault"]=p.last if not f and not p.st else None
         d.update(p.live_extra); return d
 def handler(p):

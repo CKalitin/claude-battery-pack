@@ -181,7 +181,32 @@ def last(b):   # a fault from before a power cycle that nobody dealt with
     p.last={"code":"<img src=x onerror=alert(1)>","text":"<img src=x onerror=alert(2)>"}; g.wait_for_function("L.last_fault&&L.last_fault.code[0]==='<'"); g.click("#b-close"); g.wait_for_selector("#ask:visible"); T("<img" in line() and "<img" in g.inner_text("#askt") and g.locator("img").count()==0,"last fault shown as text"); g.click("#askno")
     p.live_extra={"last_fault":{"code":"E_DROP","text":ADVICE}}; p.fault="E_OC"; g.wait_for_selector("#alert.fault"); T(g.is_hidden("#last"),"a latched fault: only the red banner"); p.fault=None
     p.live_extra={"last_fault":"E_DROP"}; g.wait_for_selector("#last",state="hidden"); T(True,"wrong type: no line"); g.context.close()
-PARTS=dict(pointer=pointer,measured=measured,data=data,states=states,control=control,latch=latch,question=question,forget=forget,restart=restart,light=light,last=last)
+def weld(b):   # the contactor is commanded open and the output is live all the same
+    P=lambda:" ".join(g.locator("#pk1 text").all_text_contents()); al=lambda:g.inner_text("#alert"); red=lambda t:g.evaluate("t=>[...document.querySelectorAll('#pk1 text')].some(e=>e.textContent===t&&e.classList.contains('r'))",t)
+    for w,h in ((390,844),(1280,720)):
+        for name,kw in (("E_WELD",dict(fault="E_WELD")),("E_X2",dict(fault="E_X2")),("E_X2 of the self-test",dict(st="E_X2")),("weld warning",dict(weld=True))):
+            p.set("open",fault=kw.get("fault")); p.st=kw.get("st"); p.weld=kw.get("weld",False)
+            if p.st: p.live_extra={"state":"FAULT","fault":{"code":p.st,"id":None,"since":None,"latched":True,"text":"self-test fault: see /status"}}
+            g=page(b,w,h); ready(g,False); s=g.inner_text("#say"); t=f"{w} {name}: "; g.screenshot(path=OUT+f"weld-{name.split()[0].lower()}{'-st' if p.st else ''}-{w}.png")
+            T("output is live" in s and "stopped" not in s and "contactor open" not in s and g.evaluate("$('say').style.color")=="var(--red)",t+"headline "+repr(s)); T("commanded open" in P() and " open " not in P().replace("commanded open","") and "live output" in P() and "off output" not in P() and red("live") and red("commanded open"),t+"drawing "+P())
+            T("Don't touch the output" in al() and "LIVE" in al() and g.evaluate("$('alert').className")=="alert show fault",t+"banner "+repr(al())); T(g.evaluate("document.documentElement.scrollWidth<=innerWidth&&$('say').scrollWidth<=innerWidth"),t+"no sideways scroll")
+            if name=="weld warning":
+                p.dead=True; g.wait_for_selector("body.stale"); T("live" in al() and "Don't touch" in al(),t+"after the pack went quiet "+repr(al())); p.dead=False
+            g.context.close()
+    p.set("open",fault="E_OC"); g=page(b,390,844); ready(g,False); T("stopped by a fault" in g.inner_text("#say") and "LIVE" not in al() and "off output" in P() and "commanded open contactor" in P(),"another fault: as before"); p.set("open"); g.wait_for_selector("#alert",state="hidden"); T("contactor open" in g.inner_text("#say") and "off output" in P(),"open, no weld: as before")
+    for name,x,want,not_ in (("LOAD+ still up",{"load_v":12.9},"12.90 V output","off output"),("LOAD+ at 1 V",{"load_v":1.0},"1.00 V output","off output"),("LOAD+ under 1 V",{"load_v":.99},"off output","V output"),("LOAD+ not read",{"load_v":None},"not known output","off output"),("older firmware, no load_v",{"load_v":"x"},"not known output","off output"),("contactor not known",{"contactor":None},"\u2014 contactor","open contactor")):
+        p.live_extra=x; g.wait_for_function("t=>[...document.querySelectorAll('#pk1 text')].map(e=>e.textContent).join(' ').includes(t)",arg=want,timeout=5000) if want not in P() else None; T(want in P() and not_ not in P(),f"drawing, {name}: "+P())
+        if "contactor" in x: T("contactor not known" in g.inner_text("#say") and "contactor open" not in g.inner_text("#say"),"headline, contactor not known "+repr(g.inner_text("#say")))
+        else: T("commanded open contactor" in P(),f"drawing, {name}: contactor "+P())
+        g.screenshot(path=OUT+f"load-{name.split()[-1]}-390.png")
+    p.live_extra={}; p.set("normal",fault="E_OC"); g.wait_for_selector("#alert.fault"); g.wait_for_function("L.contactor===true"); T("fault, still closed" in g.inner_text("#say") and "stopped" not in g.inner_text("#say") and "STILL CLOSED" in al() and "closed contactor" in P() and "commanded" not in P().split("contactor")[0],"a fault with the contactor still closed "+repr(al())); g.screenshot(path=OUT+"fault-closed-390.png"); p.set("open"); g.wait_for_selector("#alert",state="hidden")
+    p.dead=True; g.wait_for_selector("body.stale"); T("touch" not in al(),"quiet, no weld: as before"); p.dead=False; p.set("normal"); g.wait_for_selector("body:not(.stale)"); g.wait_for_function("L.contactor===true"); T("closed contactor" in P() and "live output" not in P() and g.is_hidden("#alert"),"closed: as before"); g.context.close()
+    p.set("open"); p.weld=True; p.live_extra={"selftest":{"state":"fail","first":"B1"}}; g=page(b,390,844); ready(g,False); g.screenshot(path=OUT+"weld-selftest-390.png")
+    T(g.inner_text("#acode")=="THE OUTPUT IS LIVE" and "Don't touch the output" in al() and "self-test failed" in g.inner_text("#asub") and "B1" in g.inner_text("#asub") and g.evaluate("$('alert').className")=="alert show fault","live output and failed self-test: the live output comes first, both said "+repr(al()))
+    p.weld=False; g.wait_for_function("$('acode').textContent==='SELF-TEST FAILED'"); T("LIVE" not in al(),"failed self-test alone: as before"); g.context.close()
+    for f,st,live in (("E_WELD",None,True),("E_OC","E_WELD",True),("E_OC",None,False)):
+        g,m=small(b,fault=f); p.st=st; g.wait_for_function("k=>$('acode').textContent===k",arg=f+(f" and {st}" if st else "")); asked(g,"clear"); s=g.inner_text("#askt"); T(("stays commanded open" in s)==live and ("The contactor stays open" in s)!=live,f"clear question {f} {st}: {s!r}"); g.screenshot(path=OUT+f"weld-clear-{f.lower()}{'-st' if st else ''}.png"); g.context.close()
+PARTS=dict(weld=weld,pointer=pointer,measured=measured,data=data,states=states,control=control,latch=latch,question=question,forget=forget,restart=restart,light=light,last=last)
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     for k,fn in PARTS.items():

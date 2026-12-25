@@ -5,6 +5,9 @@
 set -euo pipefail
 IN=${1:?firmware.bin}; OUT=${2:-${IN%.bin}_signed.bin}; K=${BMS_SIGN_KEY:-$HOME/.config/bms-signing/bms_sign.pem}
 ES=${ESPSECURE:-espsecure.py}; T=$(mktemp -d); trap 'rm -rf -- "${T:?}"' EXIT
+# only pack images may go over Wi-Fi: hang images carry TEST IMAGE (main.c), bench consoles the greeting "bringup console (fw" (bringup.c)
+[ -s "$IN" ] || { echo "no image: $IN"; exit 2; }
+if grep -aqiE 'TEST IMAGE|bringup console \(fw' "$IN"; then echo "REFUSED: $IN is a bench test image, flash it by USB only"; exit 3; fi
 [ -r "$K" ] || { echo "no signing key at $K"; exit 2; }
 "$ES" sign_data --version 2 --keyfile "$K" -o "$OUT" "$IN" >/dev/null
 "$ES" verify_signature --version 2 --keyfile "$K" "$OUT" >/dev/null || { echo "FAIL: signed image does not verify"; exit 1; }
