@@ -82,6 +82,11 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
         ADD(",\"energy\":{\"in_wh\":%llu,\"out_wh\":%llu,\"in_ah\":%llu,\"out_ah\":%llu,\"cycles\":%lu.%02lu}", (unsigned long long)(b->in_mwh / 1000), (unsigned long long)(b->out_mwh / 1000),
             (unsigned long long)(b->in_mas / 3600000), (unsigned long long)(b->out_mas / 3600000), (unsigned long)(b->out_mas / 36 / PC_SOC_CAP_MAH / 100), (unsigned long)(b->out_mas / 36 / PC_SOC_CAP_MAH % 100)); }
     else ADD(",\"energy\":null");
+    if (x->rly_off) {
+        ADD(",\"rly_off\":{\"ma\":%ld,\"node_ms\":", (long)x->rly_off->ma); if (x->rly_off->node < 0) ADD("null"); else ADD("%ld", (long)x->rly_off->node);
+        ADD(",\"amps_ms\":"); if (x->rly_off->amps < 0) ADD("null"); else ADD("%ld", (long)x->rly_off->amps);
+        ADD(",\"ago_s\":"); if (x->rly_off_ago_s < 0) ADD("null}"); else ADD("%ld}", x->rly_off_ago_s); }
+    else ADD(",\"rly_off\":null");
     if (x->lock && (x->lock->b.on || x->lock->b.count || x->lock->b.healthy || x->lock->b.v[3] == PC_LOCK_MEASURED)) { const pc_lock_blob_t *b = &x->lock->b; const bool m = b->v[3] == PC_LOCK_MEASURED, u = x->lock->bad && !b->count;   /* m: cleared, v holds the measurement; u: the record can't be read */
         ADD(",\"lock\":{\"on\":%s,\"saved\":%s,\"text\":", b->on == PC_LOCK_ON ? "true" : "false", x->lock->dirty ? "false" : "true"); if (b->on == PC_LOCK_ON) { char t[300]; snprintf(t, sizeof t, u ? "The pack can't read its record of the contactor, so it counts as damaged. %s" : "%s", PC_TXT_LOCK); k = str(o, n, k, t); } else ADD("null");
         ADD(",\"check\":%s,\"healthy\":%lu,\"measure\":%s,\"count\":%lu,\"max_ma\":", b->on == PC_LOCK_CHECK ? "true" : "false", (unsigned long)b->healthy, pc_lock_measure(x->lock) ? "true" : "false", (unsigned long)b->count); if (b->max_ma > 0) ADD("%ld", (long)b->max_ma); else ADD("null");

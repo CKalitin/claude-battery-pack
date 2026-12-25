@@ -21,6 +21,8 @@ bool bu_parse(const char *line, bu_line_t *l) {
     }
     const char *a = w[0], *b = w[1], *c = w[2]; const bool one = !*b, two = *b && !*c;
     if (one && eq(a, "in")) l->c = BU_C_IN; else if (one && eq(a, "adc")) l->c = BU_C_ADC; else if (one && eq(a, "ntc")) l->c = BU_C_NTC;
+    else if (two && eq(a, "ntc")) {                                       /* ntc <room temperature in 0.1 C> */
+        char *end = NULL; const long v = strtol(b, &end, 10); if (*end || v < 50 || v > 400) { memset(l, 0, sizeof *l); return false; } l->c = BU_C_NTC; l->val = v; }
     else if (one && eq(a, "test")) l->c = BU_C_TEST; else if (one && eq(a, "ac")) l->c = BU_C_AC; else if (one && eq(a, "shunt")) l->c = BU_C_SHUNT;
     else if (one && eq(a, "imd")) l->c = BU_C_IMD; else if (one && eq(a, "off")) l->c = BU_C_OFF; else if (one && eq(a, "stop")) l->c = BU_C_STOP; else if (one && eq(a, "shut")) l->c = BU_C_SHUT;
     else if (two && eq(a, "cal") && eq(b, "show")) l->c = BU_C_CAL_SHOW;

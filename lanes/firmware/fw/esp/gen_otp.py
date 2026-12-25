@@ -4,7 +4,8 @@ Sizes from the TRM data-memory table (../../../pcb/bms/design/datasheets, or TRM
 import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, "../../../pcb/bms/design"); A = sys.argv[1:]
 md = open(A[0] if A else os.path.join(D, "parts/bq76952.md"), encoding="utf8").read(); trm = open(os.environ.get("TRM") or os.path.join(D, "datasheets/SLUUBY2B_BQ76952_TRM.txt"), encoding="utf8", errors="ignore").read()
-size = {int(m[0], 16): int(m[2][1]) for m in re.findall(r"^\s*Settings.*?(0x92[0-9A-F]{2}|0x93[0-9A-F]{2})\s+(.+?)\s+([HUI][124])\s", trm, re.M)} | {int(m[0], 16): int(m[1][1]) for m in re.findall(r"(0x9[23][0-9A-F]{2})\s+[A-Za-z][A-Za-z0-9 /()._-]+?\s+([HUI][124])\b", trm)}
+typ = {int(m[0], 16): m[2] for m in re.findall(r"^\s*(?:Settings|Calibration).*?(0x9[123][0-9A-F]{2})\s+(.+?)\s+([HUI][124])\s", trm, re.M)} | {int(m[0], 16): m[1] for m in re.findall(r"(0x9[123][0-9A-F]{2})\s+[A-Za-z][A-Za-z0-9 /()._-]+?\s+([HUI][124])\b", trm)}
+size = {a: int(t[1]) for a, t in typ.items()}
 def table(sec, first):                                     # [(row, address, value, name)] of the lines whose first cell matches
     rows = []
     for ln in sec.splitlines():
@@ -29,4 +30,7 @@ if [r[:3] for r in w] != [("W1", 0x9263, 2), ("W2", 0x92B2, 2)]: raise SystemExi
 if [r[1] for r in old] != [w[0][1]]: raise SystemExit("7.3: row 18 must be 0x9263 alone, W1 takes its place")
 hwd = [w[0] if r[0] == "18" else r for r in rows] + [w[1]]; adr = [r[1] for r in hwd]
 if len(set(adr)) != len(adr) or size.get(0x9263) != 1 or size.get(0x92B2) != 2: raise SystemExit("HWD table: an address twice, or 0x9263 / 0x92B2 not 1 / 2 bytes in the TRM")
+for r in hwd + old:                                        # a value that doesn't fit its type would be cut off without a word
+    b = 8 * size.get(r[1], 0); lo, hi = (-(1 << b - 1), (1 << b - 1) - 1) if b and typ[r[1]][0] == "I" else (0, (1 << b) - 1)
+    if b and not lo <= r[2] <= hi: raise SystemExit("row %s: 0x%04X = %d does not fit %s" % (r[0], r[1], r[2], typ[r[1]]))
 write("otp_table.h", "7.3", rows); write("otp_table_hwd.h", "7.3 and 7.4 (host watchdog, only after bench check 23)", hwd)

@@ -104,6 +104,7 @@ int main(void) {
     T(bu_win(12, "TH1301 mV") && bu_pass(bu_win(12, "TH1301 mV"), 770) && !bu_pass(bu_win(12, "TH1301 mV"), 801) && bu_pass(bu_win(12, "TH1301 mV"), 740), "TH1301 0.77 +- 0.03");
     T(bu_pass(bu_win(12, "NTC4 mV"), 790) && !bu_pass(bu_win(12, "NTC5 mV"), 749), "NTC4/5 0.77 +- 0.02");
     T(bu_pass(bu_win(12, "BQ TS1 0.1C"), 226) && !bu_pass(bu_win(12, "BQ TS3 0.1C"), 247) && !bu_pass(bu_win(12, "BQ DFETOFF 0.1C"), 205), "BQ 22.6 +- 2 C");
+    { bu_line_t l; T(bu_parse("ntc 215", &l) && l.c == BU_C_NTC && l.val == 215 && bu_parse("ntc", &l) && l.c == BU_C_NTC && !l.val && bu_parse("ntc 50", &l) && bu_parse("ntc 400", &l), "ntc with a room temperature"); T(!bu_parse("ntc 49", &l) && !bu_parse("ntc 401", &l) && !bu_parse("ntc 21.5", &l) && !bu_parse("ntc x", &l), "ntc: no room temperature"); }
     T(bu_win(14, "LOAD+ below B+ at 500 ms mV")->stop && !bu_pass(bu_win(14, "LOAD+ below B+ at 500 ms mV"), 1001), "step 14 stops");
     T(bu_pass(bu_win(7, "device number"), 0x7695) && !bu_pass(bu_win(7, "device number"), 0x7694) && bu_win(7, "device number")->stop, "step 7");
     T(bu_pass(bu_win(16, "AC_SENSE ADC mV at 14.6 V"), 1020) && !bu_pass(bu_win(16, "AC_SENSE ADC mV at 14.6 V"), 1072) && bu_pass(bu_win(16, "AC_SENSE ADC mV at 7.3 V"), 510) && !bu_pass(bu_win(16, "AC_SENSE ADC mV at 7.3 V"), 1020) && !bu_pass(bu_win(16, "AC_SENSE ADC mV at 0 V"), 51), "step 16 three points (pcb)");

@@ -16,4 +16,11 @@ for what, md in {"W1 missing": MD.replace(w1, ""), "W2 missing": MD.replace(w2, 
                  "0x9263 also in another row": MD.replace(r18, r18 + r18.replace("| 18 |", "| 99 |")), "row 18 is another register": MD.replace(r18, r18.replace("0x9263", "0x9262")), "W1 other value": MD.replace(w1, w1.replace("0x02", "0x06")),
                  "W2 other value": MD.replace(w2, w2.replace("**2**", "**20**")), "W1 other address": MD.replace(w1, w1.replace("0x9263", "0x9264"))}.items():
     T(md != MD, what + ": nothing changed"); rc, f = gen(md); T(rc != 0 and f["otp_table_hwd.h"] is None and f["otp_table.h"] is None, what + ": must fail and write nothing")
+# the temperature offsets (bench check 36), should they be needed: three more rows of 7.3, 1 byte, signed
+last = [l for l in MD[MD.index("### 7.3"):MD.index("**Temperature offsets")].splitlines(True) if re.match(r"\| \d", l)][-1]
+def off(v): return MD.replace(last, last + "".join("| %d | `%s Temp Offset` | 0x%s | **%s** | x |\n" % (90 + i, n0, a0, v) for i, (n0, a0) in enumerate((("DFETOFF", "91CC"), ("TS1", "91CE"), ("TS3", "91D0")))), 1)
+for v, x in (("28", "1C"), ("−28", "E4"), ("127", "7F")):
+    rc, f = gen(off(v)); a1, b1 = (reg(f[k] or "") for k in ("otp_table.h", "otp_table_hwd.h")); T(rc == 0 and len(a1) == 45 and len(b1) == 46, "offsets %s: 45 and 46 registers" % v)
+    T(all([y for y in t if y[0].startswith("91")] == [("91CC", x, "1"), ("91CE", x, "1"), ("91D0", x, "1")] for t in (a1, b1)), "offsets %s: 1 byte 0x%s in both tables" % (v, x))
+for v in ("128", "−129", "280"): rc, f = gen(off(v)); T(rc != 0 and f["otp_table.h"] is None, "offset %s doesn't fit one byte: must fail" % v)
 print(f"gen_otp: {n} checks, {bad} failures"); sys.exit(bad != 0)

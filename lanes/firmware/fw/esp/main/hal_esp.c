@@ -38,6 +38,8 @@ static spi_device_handle_t s_bq; static rmt_channel_handle_t s_pump; static rmt_
 
 static uint8_t crc8(const uint8_t *p, size_t n) { uint8_t c = 0; while (n--) { c ^= *p++; for (int i = 0; i < 8; i++) c = (uint8_t)((c & 0x80) ? (c << 1) ^ 7 : c << 1); } return c; }
 static uint32_t s_total, s_bad;                              /* BQ transactions and failures since the last read */
+static int64_t s_heard, s_quiet;                               /* last good frame from the BQ, longest time without one (us) */
+uint32_t hal_bq_quiet_ms(bool clear) { const uint32_t v = (uint32_t)(s_quiet / 1000); if (clear) s_quiet = 0; return v; }
 void hal_spi_counts(uint32_t *t, uint32_t *b) { *t = s_total; *b = s_bad; s_total = s_bad = 0; }
 bool hal_bq_alert(void) { return !gpio_get_level(P_ALERT); }                                        /* open drain, active low */
 /* ALERT as an interrupt (2026-12-03, firmware; runtime-safety.md B1; replaces the 1 Hz poll as the fast path). The ISR only OPENS: CHG_RLY_EN and
@@ -60,7 +62,7 @@ static bool bq_rw(bool wr, uint8_t addr, uint8_t d, uint8_t *out) {
         if (!xfer((wr ? 0x80 : 0) | addr, d, rx)) return false;
         esp_rom_delay_us(60);                               /* TBD: TRM command times 50-500 us */
         if (!xfer((wr ? 0x80 : 0) | addr, d, rx)) return false;
-        if (rx[0] == ((wr ? 0x80 : 0) | addr) && crc8(rx, 2) == rx[2]) { if (out) *out = rx[1]; return true; }
+        if (rx[0] == ((wr ? 0x80 : 0) | addr) && crc8(rx, 2) == rx[2]) { const int64_t t = esp_timer_get_time(); if (s_heard && t - s_heard > s_quiet) s_quiet = t - s_heard; s_heard = t; if (out) *out = rx[1]; return true; }
         esp_rom_delay_us(200);
     }
     s_bad++; return false;

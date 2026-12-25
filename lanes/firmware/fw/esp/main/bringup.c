@@ -319,7 +319,12 @@ static void cmd(const bu_line_t *l) {
     case BU_C_LED_OFF: case BU_C_STOP: { const bu_out_t o = s_b.on; bu_off(&s_b, t); hal_bu_all_low(); esp_timer_stop(s_wd); if (o != BU_NONE) off_said(o, "stop", t - s_b.on_t); } printf("all outputs low\n"); break;
     case BU_C_NTC: { int v[3] = {0, 0, 0}; static const uint8_t TS[3] = {0x70, 0x74, 0x6C}; static const char *const N[3] = {"BQ TS1 0.1C", "BQ TS3 0.1C", "BQ DFETOFF 0.1C"};
                      judge(12, "TH1301 mV", hal_bu_adc(7)); judge(12, "NTC4 mV", hal_bu_adc(5)); judge(12, "NTC5 mV", hal_bu_adc(6));
-                     for (int i = 0; i < 3; i++) { if (hal_bu_i16(TS[i], &v[i])) judge(12, N[i], v[i] - 2731); else printf("  %s: read failed\n", N[i]); } break; }   /* BQ temperatures are 0.1 K */
+                     for (int i = 0; i < 3; i++) { if (hal_bu_i16(TS[i], &v[i])) judge(12, N[i], v[i] - 2731); else printf("  %s: read failed\n", N[i]); }
+                     if (l->val) {                                         /* the windows are for 25 C; here against the room, in what the BQ should read (NTC + 1 k), as bench check 36 counts it */
+                         int want = 2731; while (pc_dc_from_bq_dk(want) < l->val) want++;
+                         printf("against a room of %ld (0.1 C), all three NTCs at room temperature: the BQ should read %d; PASS or FAIL above does not count\n", l->val, want - 2731);
+                         for (int i = 0; i < 3; i++) if (hal_bu_i16(TS[i], &v[i])) printf("  %s: error %d (reading minus that) %s\n", N[i], v[i] - want, v[i] - want >= -10 && v[i] - want <= 10 ? "PASS" : "FAIL: bench check 36"); }
+                     break; }   /* BQ temperatures are 0.1 K */
     case BU_C_AC: { const int mv = hal_bu_adc(8); printf("AC_SENSE ADC %d mV; judge against the supply you set:\n", mv);
                     judge(16, "AC_SENSE ADC mV at 14.6 V", mv); judge(16, "AC_SENSE ADC mV at 7.3 V", mv); judge(16, "AC_SENSE ADC mV at 0 V", mv); break; }
     case BU_C_INV: { if (!s_h.inv_command) { refused("K1101 not fitted in this build (CONFIG_BMS_K1101_FITTED)"); break; } if (!gate()) break; if (s_b.no_wd) { refused("%s", bu_res_name(BU_REF_WD)); break; } int bad = 0, i = 0; const char *why = NULL; hal_bu_all_low(); esp_timer_stop(s_wd);   /* one left over from an output would cut a pulse; pins low first, so it never guards one that is on */
