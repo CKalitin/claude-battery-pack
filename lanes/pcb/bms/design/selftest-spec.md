@@ -21,7 +21,7 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | G0 | boot | X2 (SNS_GV14) high with both off | high | open coil, both FETs shorted | |
 | G1 | boot | pulse GV14_EN (Q801) only, DDSG low | X2 stays high | Q802 shorted | |
 | G2 | boot | DDSG_HI only (Q802) | X2 stays high | Q801 shorted | |
-| G3 | boot | pulse both | X2 low | shorted coil, a FET open | partial coil fault |
+| G3 | boot | DDSG high, wait 2 ms (a GPO command takes 500 µs, TRM Table 9-2; bench 31), then pulse GV14_EN | X2 low | shorted coil, a FET open | partial coil fault |
 | G4 | +1 ms | X2 high again | high | open coil | |
 | C0-C4 | boot | same five on the charger relay (SNS_RLY, CHG_RLY_EN, DCHG) | as tabled | as above | |
 | P1 | boot, LOAD+ < 1 V | Q901 only, **300 ms** (was 10 ms: the BQ measures PACK only once per 3 loops, 189 ms, TRM 4.1.1, so a 10 ms step read the value from before it) | LOAD+ stays low | **Q902 shorted** | Q901 open (looks the same) |
@@ -33,7 +33,7 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | V1 | after each pulse | INV_STATE matches the last command within 50 ms | equal | stuck relay, driver | |
 | S1 | 1 Hz, 200 ms after a command ⚠️ | shunt SPI frame and OC flag, current vs commanded state (e.g. charging with the relay "open") | consistent | **relay or contactor welded**, missing current | |
 | R1 | 1 Hz | GV14_EN readback and SNS_GV14 state vs command | consistent | commanded-off but X2 low | |
-| I1r | once per power cycle, before close | BQ REG2 off (0x0098), pulse **GV14_EN and DDSG_HI together**: X2 stays high; REG2 on again, DDSG restored to 0xAA and read back. (GV14_EN alone, as written before 2026-12-01, could not detect anything: Q802 is off either way. Found by fw/selftest.) | high | REG2-to-+5V bridge | a bridge too weak to run U802 ⚠️ bench |
+| I1r | once per power cycle, before close | Order since 24 Dec 2026 (firmware's change, ⚠️ under review): DDSG and DCHG to GPO and low; **then** BQ REG2 off (0x0098, value 0xED); wait 40 ms; pulse **GV14_EN and DDSG_HI together** with no CONFIG_UPDATE in between (it might switch REG2 back on, bench 29): X2 stays high; outputs low; REG2 on again; DDSG and DCHG restored to 0xAA and read back. (GV14_EN alone, as written before 2026-12-01, could not detect anything: Q802 is off either way. Found by fw/selftest.) | high | REG2-to-+5V bridge | a bridge too weak to run U802 ⚠️ bench |
 | M1 | while charging | 60 Hz on IMD_ADC | present ⚠️ | open chassis lead | on battery only: no signal, report "unknown" |
 | M2 | 10 s | IMD r within ± 0.02 of the stored r0 | yes | insulation fault | uncalibrated board: alarm disabled, says so |
 
