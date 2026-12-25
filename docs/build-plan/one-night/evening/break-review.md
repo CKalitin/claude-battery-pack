@@ -1,4 +1,4 @@
-**Verdict: the order can work, but not as written: no BLOCKER, 10 MAJOR, all fixed by text, reordering or one bought extension. Cut part change: none.**
+**Verdict: the order can work, but not as written: no BLOCKER, 11 MAJOR, all fixed by text, reordering, one bought extension and 16 stud caps. Cut part change: none.**
 
 Independent review, 24 Dec 2026. Positions in mm, model axes, from `cad/out_tower17/stl`. "11.4" etc. = build-plan step. Nothing has been built. MAJOR = settle before the evening; none of it holds up the SendCutSend order.
 
@@ -16,7 +16,7 @@ Independent review, 24 Dec 2026. Positions in mm, model axes, from `cad/out_towe
 - + bolt head to the bay plate's stop: 1.1 mm (`bay17.py` line 44)
 
 If a bar is off, the unit doesn't seat, over 13 V.
-*Fix:* rehearse with both pack bars on, nuts finger-tight. Let the unit place them, mark them, lift off. Better: tighten those four nuts to 4 N·m then and leave the bars on. The two pack bars alone close no loop (10.8), and it saves 22 min of the evening. But it joins two pairs of cells in prep, so it needs a yes.
+*Fix:* two rehearsals, because no bar may be in the shell in prep. (a) On the open bench, do 10.6 with the **whole unit** instead of deck 1 with the bay, both pack bars loose, then mark the bars. (b) In the **empty** shell, lower the unit on its ribbons until deck 1 is below the lip, then lift it out. So P3 comes before P1.
 
 **4. E5: "wraps on both raised ends" is wrong for the − end.** The shunt lands on that face (bar top and shunt underside both z 253.0). A wrap left there is clamped into the main − joint and can't be reached. The + wrap has only 2.0 to 3.5 mm to the deck window, so the cardboard allowed in 10.8 can catch.
 *Fix:* − wrap off just before lowering, Kapton stays on the bolt head and the side faces. + end: Kapton only, with a pull tab, on until E9.
@@ -41,6 +41,14 @@ If a bar is off, the unit doesn't seat, over 13 V.
 
 **10. After E5: C04 must be measured again.** If C04's black wire is pinched against pack − or the case, the contactor closes and neither board nor button can open it (11.20). Part 2 moves this reading to prep, but lowering the unit is what can pinch it: C04 runs down the strip-side wall.
 *Fix:* after E14, pull J4, measure pin 2 to pack − and to the case (both open), plug it back. About 2 min.
+
+**11. P1 to E3, cells waiting in the shell (condition added 24 Dec): it can be done, but not with what is listed.** The conditions: every terminal insulated the whole time, shell marked, voltages written down before and on the evening, bars kept elsewhere.
+- *What exists:* four spare films, 130 × 195. Two overlapped cover the 291 mm stack. They only lie on the stud tops and cover all or half at once. No stud caps found in the plan, tool list or bill of materials I searched.
+- *What stays bare:* the stud and its disc (about 18 mm across). The film under the bars has 24 mm holes, so it doesn't cover them.
+- *Room:* enough. Walls are 48.6 mm from every stud axis, studs 36.6 mm apart, so a cap comes off by hand.
+- *One bar at a time:* works. A series bar needs four caps off, a pack bar two; all others stay on.
+
+*Fix:* 16 soft push-on caps for M6 studs, 20 mm long inside, plus two films over them, taped down at the edges, plus a sign on the shell. Take caps off only for the bar in hand. Read voltages as in 10.7, one cell's two caps off at a time, on the day the stack goes in and again on the evening. **Count 16 caps back before E5:** deck 1 has 1.3 mm over the studs, so a forgotten cap keeps the unit from seating. Don't use Kapton on the discs instead: its glue would sit on the contact face.
 
 ## MINOR
 
@@ -77,3 +85,8 @@ If a bar is off, the unit doesn't seat, over 13 V.
 
 ## Not checked
 Straight-line sweeps (someone else runs them), real tool sizes, how the ribbons slide, wire stiffness, C01's length (as built), whether the cell nuts are magnetic, SendCutSend's live rules. Hand room is judged from gaps, not tried.
+
+## What main-battery did with it (24 Dec 2026, after the review)
+- All findings taken. **3:** the rewrite is overtaken: ops allows both pack bars to stay on, torqued and covered, after a rehearsal on the capped stack in the shell. Its conditions: series bars kept elsewhere, no fuse and no in-bar, cells and pack + to pack - measured first on the evening, both bars' torque checked again.
+- **7:** the extension goes on the click wrench only. "No extension bars" in the tool chapter is from the torque screwdriver's manual.
+- **11:** nothing to buy. The cells came with a soft black cap over every stud and disc (seen on all of them in the 21 Dec photos, still on in one of 23 Dec). Keep all 16. ⚠️ Their size was judged from a photo, not measured.
