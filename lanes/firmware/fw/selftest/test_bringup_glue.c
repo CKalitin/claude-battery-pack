@@ -11,6 +11,7 @@ static int cap(const char *f, ...) { va_list a; va_start(a, f); int n = vsnprint
 #define abort crashed
 void crashed(void);
 #include "../esp/main/bringup.c"
+#include "shunt_proto.h"
 #undef printf
 #undef abort
 #include <setjmp.h>
@@ -32,7 +33,7 @@ static struct {
     bool wire12, alert_stops, reg2, reg2_keep, reg2_dead, want_off, reg2_bad, mute, al_lost, base_lost, wd_dead, back_dead, back_mute, raise_dead, off_at_bal, swap_at_off, out90, otp90; int load_err, stack_err, gv_ms, wd_n, reg2_n, sec; int64_t t_off;
     /* reg2_keep: leaving CONFIG_UPDATE does not load REG12 again. want_off: the last 0x0098 said off; reg2_bad: GV14 or relay output on although REG2 should be off, or under 30 ms after that. back_dead / back_mute: restoring COV has no effect / can't be read.
        raise_dead: raising has none. off_at_bal: BQ loses its supply while cell 1 is balanced. out90 / otp90: an output on / an OTP write while COV stands at 90 */   /* wire12: sense wire between cells 1 and 2 broken. alert_stops: balancing stops at the first COV alert, not at the fault (TRM 10.1, p. 87: any enabled protection alert). load_err, stack_err: error of the PACK pin and stack readings */
-    int at_on, exit_dead, on_ms, max_on, inv_n; bool two, row_bad, lit, inv_off, pump_dead; int64_t t_alert, t_mute, t_clear, pump_to;
+    int at_on, exit_dead, on_ms, max_on, inv_n; bool pin_dead, two, row_bad, lit, inv_off, pump_dead; int64_t t_alert, t_mute, t_clear, pump_to;
     /* at_on: event at the moment an output goes on: 1 ALERT for 0.3 s, 2 no sample for 0.3 s, 3 BQ reset, 4 real cells. exit_dead: leaving CONFIG_UPDATE does not work: 1 and says so, 2 and does not (readings frozen).
        two, max_on: checked in every scenario: never two outputs at once, none longer than its cap + 60 ms. pump_to: Q901 conducts only while the pump runs. row_bad: a data memory row reads back wrong */
     /* a blank BQ may SLEEP (Power Config 0x2982 bit 8) and does: no sense resistor, about 0 mA. sleep_stuck: 0x009A has no effect. cfg_sleep: leaving CONFIG_UPDATE loads that default again (TRM does not say) */
@@ -61,8 +62,9 @@ static void ms1(void) {
     if (m.backfeed) m.bus = m.backfeed; else if (m.pre && T < m.pump_to) m.bus += (bplus() - m.bus) / (m.cap ? 47.0 : 0.5); else m.bus -= m.bus / (m.cap ? m.bleed_tau_ms : 1.0);
 }
 static int64_t wd_at; static void (*wd_cb)(void *); static bool in_boot; static int wd_in_boot;
-int64_t esp_timer_get_time(void) { return T; } int esp_timer_create(const esp_timer_create_args_t *a, esp_timer_handle_t *h) { wd_cb = a->callback; if (m.timer_dead) return 1; *h = (void *)1; return 0; }
-int esp_timer_stop(esp_timer_handle_t h) { (void)h; wd_at = 0; return 0; } int esp_timer_start_once(esp_timer_handle_t h, uint64_t u) { (void)h; if (m.start_dead) return 1; wd_at = T + (int64_t)u; return 0; }
+int64_t esp_timer_get_time(void) { return T; } int esp_timer_create(const esp_timer_create_args_t *a, esp_timer_handle_t *h) { if (!strcmp(a->name, "bu_coil")) { *h = (void *)2; return 0; } wd_cb = a->callback; if (m.timer_dead) return 1; *h = (void *)1; return 0; }
+int esp_timer_start_periodic(esp_timer_handle_t h, uint64_t us) { (void)h; (void)us; return 0; } int esp_timer_delete(esp_timer_handle_t h) { (void)h; return 0; }   /* `shut time` is tested in ../hosttest */
+int esp_timer_stop(esp_timer_handle_t h) { if (h != (void *)2) wd_at = 0; return 0; } int esp_timer_start_once(esp_timer_handle_t h, uint64_t u) { (void)h; if (m.start_dead) return 1; wd_at = T + (int64_t)u; return 0; }
 int esp_reset_reason(void) { return 1; } void vTaskDelay(int t) { while (t-- > 0) { ms1(); if (wd_at && T >= wd_at) { wd_at = 0; if (in_boot) wd_in_boot++; m.wd_n++; if (!m.wd_dead) wd_cb(NULL); } } }
 static jmp_buf done; void crashed(void) { longjmp(done, 1); } void esp_restart(void) { crashed(); } int gpio_set_level(int p, uint32_t v) { (void)p; (void)v; return 0; }
 int xTaskCreatePinnedToCore(void (*f)(void *), const char *n, uint32_t s, void *a, int p, void *h, int c) { (void)f; (void)n; (void)s; (void)a; (void)p; (void)h; (void)c; return 1; }
@@ -71,7 +73,7 @@ int usb_serial_jtag_driver_install(usb_serial_jtag_driver_config_t *c) { (void)c
 static void event(const char *e) {
     if (!strcmp(e, "@swap")) swap_real(); else if (!strcmp(e, "@full")) m.bus = bplus(); else if (!strcmp(e, "@reset")) bq_reset(); else if (!strcmp(e, "@empty")) m.bus = 0; else if (!strcmp(e, "@sleep")) m.sleep = true;
     else if (!strcmp(e, "@bsfail")) m.bs_fail = true; else if (!strcmp(e, "@off")) { m.on = false; } else if (!strcmp(e, "@fixback")) { m.on = true; m.back_dead = false; bq_reset(); } else if (!strcmp(e, "@reg2dead")) m.reg2_dead = true; else if (!strcmp(e, "@sleepstuck")) m.sleep_stuck = m.cfg_sleep = true; else if (!strcmp(e, "@back")) { m.on = true; bq_reset(); } else if (!strcmp(e, "@real")) { m.on = true; swap_real(); }
-    else if (!strcmp(e, "@stuck")) m.cfg = true; else if (!strcmp(e, "@pumpdead")) m.pump_dead = true; else if (!strcmp(e, "@rowbad")) m.row_bad = true; else if (!strcmp(e, "@exitdead")) m.exit_dead = 1; else if (!strcmp(e, "@exitlies")) m.exit_dead = 2; else if (!strncmp(e, "@aton", 5)) m.at_on = e[5] - '0'; else if (!strcmp(e, "@swapcfg")) m.swap_in_cfg = true; else if (!strcmp(e, "@swapprecfg")) m.swap_pre_cfg = true; else if (!strcmp(e, "@otp")) { m.otp = true; bq_reset(); } else if (!strcmp(e, "@hang")) vTaskDelay(8000); else if (!strcmp(e, "@end")) longjmp(done, 1);
+    else if (!strcmp(e, "@stuck")) m.cfg = true; else if (!strcmp(e, "@pumpdead")) m.pump_dead = true; else if (!strcmp(e, "@pindead")) m.pin_dead = true; else if (!strcmp(e, "@rowbad")) m.row_bad = true; else if (!strcmp(e, "@exitdead")) m.exit_dead = 1; else if (!strcmp(e, "@exitlies")) m.exit_dead = 2; else if (!strncmp(e, "@aton", 5)) m.at_on = e[5] - '0'; else if (!strcmp(e, "@swapcfg")) m.swap_in_cfg = true; else if (!strcmp(e, "@swapprecfg")) m.swap_pre_cfg = true; else if (!strcmp(e, "@otp")) { m.otp = true; bq_reset(); } else if (!strcmp(e, "@hang")) vTaskDelay(8000); else if (!strcmp(e, "@end")) longjmp(done, 1);
     else if (e[1] >= '0' && e[1] <= '9') t_next = T + atoi(e + 1) * 1000LL; else { fprintf(stderr, "event %s?\n", e); exit(9); }
 }
 int usb_serial_jtag_read_bytes(void *b, uint32_t n, uint32_t t) {
@@ -84,7 +86,14 @@ static bool up(void) { return m.on && m.spi; }
 static int g_off = 9999; void hal_load_offset(int mv) { g_off = mv; }   /* as hal_esp.c: raw - offset; 9999 = never set */
 static bool samp(void *c, st_sample_t *s) { (void)c; memset(s, 0, sizeof *s); if (!up() || T < m.t_mute) return false; for (int i = 0; i < 4; i++) s->cell_mv[i] = m.reg_cell[i]; s->pack_mv = m.reg_stack; s->load_mv = m.reg_load - g_off; return true; }
 static bool h_reg2(void *c, bool on) { (void)c; if (!up() || m.reg2_dead) return false; m.reg2_n++; m.reg2 = on; m.want_off = !on; m.t_off = T; return true; } static bool h_btn(void *c) { (void)c; return false; }
-static bool h_shunt(void *c, int *ma, bool *oc) { (void)c; *ma = 0; *oc = false; return true; } static bool h_inv(void *c, bool on) { (void)c; m.any_n++; m.inv_n++; m.inv_off = !on; vTaskDelay(50); return true; }
+bool hal_bq_alarm_mask(void) { return true; }
+/* shunt: one frame per read, counter one up each time. Planted, counted in reads: sh_bad a bad CRC, sh_miss no reply, sh_frozen from here 40 reads with one counter, sh_late this read takes 25 ms */
+static uint8_t shf[8] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}; static int sh_n, sh_cnt, sh_bad, sh_miss, sh_frozen, sh_late, wr_late;
+static bool h_shunt(void *c, int *ma, bool *oc) { (void)c; *oc = false; sh_n++; if (!sh_frozen || sh_n < sh_frozen || sh_n >= sh_frozen + 40) sh_cnt++; const int32_t v = -200 - sh_n % 7; int32_t r = 0;
+    memset(shf, 0, 8); shf[0] = 0x41; shf[1] = (uint8_t)(sh_cnt & 15); memcpy(shf + 3, &v, 4); shf[7] = sh_crc8(shf, 7); if (sh_n == sh_bad) shf[5] ^= 1; if (sh_n == sh_miss) memset(shf, 0xFF, 8);
+    if (sh_n == sh_late) { for (int i = 0; i < 25; i++) ms1(); } if (!sh_parse(shf, &r)) return false; *ma = r; return true; }
+void hal_bu_shunt_raw(uint8_t rx[8]) { memcpy(rx, shf, 8); } TickType_t xTaskGetTickCount(void) { return (TickType_t)(T / 1000); }   /* 1 tick = 1 ms here */
+int usb_serial_jtag_write_bytes(const void *b, size_t n, uint32_t t) { cap("%.*s", (int)n, (const char *)b); wr_late += t != 0; return (int)n; } static bool h_inv(void *c, bool on) { (void)c; m.any_n++; m.inv_n++; m.inv_off = !on; vTaskDelay(50); return true; }
 static void h_shut(void *c) { (void)c; m.shut++; vTaskDelay(1200); if (!m.ts2_low) m.on = false; }
 st_hal_t hal_esp(void) { st_hal_t h; memset(&h, 0, sizeof h); h.sample = samp; h.reg2 = h_reg2; h.button_held = h_btn; h.shunt = h_shunt; h.inv_command = h_inv; h.bq_shutdown = h_shut; return h; }
 void st_boot(const st_hal_t *h, st_report_t *r) { (void)h; memset(r, 0, sizeof *r); m.any_n++; in_boot = true; vTaskDelay(1000); if (m.swap_in_boot) swap_real(); hal_bu_cfg(true); hal_bu_cfg(false); vTaskDelay(1000); in_boot = false; }   /* the real one leaves CONFIG_UPDATE several times (pins_cfg) */
@@ -101,7 +110,7 @@ bool hal_bu_key(uint16_t k) {
     if (k == 0xFFFF) m.sec = 1;
     if (k == 0x009A && m.swap_wait_ms && (m.bal_n || !m.swap_late)) { m.t_swap = T + m.swap_wait_ms * 1000LL; m.swap_wait_ms = 0; } return true; }
 bool hal_bu_dm_write(uint16_t a, uint16_t v, uint8_t n) { (void)n; if (!up()) return false; if (m.cfg && a == 0x9278 && !(v == 90 && m.raise_dead) && !(v != 90 && m.thr == 4554 && m.back_dead)) { m.mute = m.thr == 4554 && v != 90 && m.back_mute; m.thr = v * 506 / 10; } return true; }
-bool hal_bu_dm_read(uint16_t a, uint16_t *v) { if (!up()) return false; if (m.mute && a == 0x9278) { m.mute = false; return false; } *v = a == 0x9278 ? (uint16_t)((m.thr * 10 + 505) / 506) : a == 0x9999 ? m.row_bad ? 4 : 5 : 0; return true; }
+bool hal_bu_dm_read(uint16_t a, uint16_t *v) { if (!up()) return false; if (m.mute && a == 0x9278) { m.mute = false; return false; } *v = a == 0x9278 ? (uint16_t)((m.thr * 10 + 505) / 506) : a == 0x9999 ? m.row_bad ? 4 : 5 : a == 0x92B2 ? 60 : 0; return true; }
 size_t hal_bu_rows(void) { return 2; } void hal_bu_row(size_t i, uint16_t *a, uint16_t *v, uint8_t *n) { *a = i ? 0x9999 : 0x9278; *v = i ? 5 : 72; *n = 1; }
 bool hal_bu_i16(uint8_t a, int *v) {
     if (!up() || (a == 0x12 && m.bs_fail)) return false;
@@ -116,6 +125,7 @@ void hal_bu_out(int w, bool on) {
     if (w == 2) { m.gv = on; if (on) { m.gv_n++; if (m.real) m.gv_real++; if (m.bus < bplus() - 1300 || m.bus > bplus() + 1000) m.gv_empty++; cap("*** GV14_EN HIGH, %s, LOAD+ %d mV, B+ %d mV\n", m.real ? "REAL CELLS" : "simulator", (int)m.bus, bplus()); } }
     if (on && m.at_on) { const int e = m.at_on; m.at_on = 0; if (e == 1) { trip(1, 0x04); m.t_clear = T + 300000; } if (e == 2) m.t_mute = T + 300000; if (e == 3) bq_reset(); if (e == 4) swap_real(); }
 }
+bool hal_bu_pin(int w) { return !m.pin_dead && (w == 1 ? m.pre : w == 2 ? m.gv : w == 3 ? m.rly : w == 4 && m.lit); }   /* pin_dead: a pin that stays low */
 void hal_bu_all_low(void) { m.pre = m.gv = m.rly = m.lit = false; m.pump_to = 0; } void hal_bu_pre_static(void) { m.pump_dead = true; hal_bu_out(1, true); }   /* no edges: Q901 must not conduct */ int hal_bu_adc(int c) { (void)c; return 770; } uint8_t hal_bu_inputs(void) { return IN_SNS_GV14 | (m.inv_off ? IN_INV_STATE : 0); }
 static int g_nvs_off; bool cal_nvs_load(cal_blob_t *c) { cal_defaults(c); if (g_nvs_off) cal_set(c, "load_off", g_nvs_off); return true; } bool cal_nvs_save(const cal_blob_t *c) { (void)c; return true; }
 
@@ -123,8 +133,21 @@ static int g_nvs_off; bool cal_nvs_load(cal_blob_t *c) { cal_defaults(c); if (g_
 static int checks, fails;
 static void base(void) { memset(&m, 0, sizeof m); m.on = m.cap = true; m.vcell = 3200; m.bleed_tau_ms = 120000; bq_reset(); }   /* slow: LOAD+ must hold through a check of up to 9 s when `out gv14` itself starts it */
 static void play(const char *const *s) { S = s; ci = 0; t_next = T + 300000; if (!setjmp(done)) bringup_main(); }
+/* pcb 2044: "0 V on the load" must never be mistaken for a refusal. Every output or crash command answers with one REFUSED: or one ON: line, every ON: ends in an OFF: before the next one, and no line says "refused" in another form */
+static bool talk(void) {
+    bool on = false, open = false, good = true; int r = 0, o = 0; char buf[256] = "";
+#define TALK(c, t) do { if (!(c)) { good = false; fprintf(stdout, "  talk: %s: `%s`\n", t, buf); } } while (0)
+    for (const char *l = LOGB; *l;) {
+        const char *e = strchr(l, '\n'); const size_t n = e ? (size_t)(e - l) : strlen(l); char s[256]; snprintf(s, sizeof s, "%.*s", (int)n, l);
+        if (!strncmp(s, "> ", 2)) { if (open) TALK((r > 0) != (o == 1) && o < 2, "neither or both of REFUSED: and ON: after"); snprintf(buf, sizeof buf, "%s", s + 2); r = o = 0; open = !strncmp(buf, "out ", 4) || !strncmp(buf, "pre", 3) || !strcmp(buf, "led on") || !strncmp(buf, "crash ", 6); }
+        else if (!strncmp(s, "REFUSED: ", 9)) { r++; TALK(n > 12, "no reason"); } else if (!strncmp(s, "ON: ", 4)) { o++; TALK(!on, "ON: twice without OFF:"); on = true; } else if (!strncmp(s, "OFF: ", 5)) { TALK(on, "OFF: without ON:"); on = false; }
+        else TALK(!strstr(s, "refused") && !strstr(s, "Refused") && !strstr(s, "REFUSED"), "a refusal without the helper");
+        l += n + (e != NULL); }
+    if (open) TALK((r > 0) != (o == 1) && o < 2, "neither or both of REFUSED: and ON: after");
+    return good;
+}
 #define RUN(name, setup, cond, ...) do { checks++; fflush(stdout); const pid_t p = fork(); if (!p) { base(); setup; const char *const s[] = {__VA_ARGS__, "@end"}; play(s); \
-    if (!(cond) || m.out90 || m.otp90 || m.reg2_bad || m.two || m.max_on > 5060) { fprintf(stdout, "FAIL %s (line %d)\n", name, __LINE__); if (getenv("V")) fputs(LOGB, stdout); fflush(stdout); _exit(1); } if (getenv("VV")) { fprintf(stdout, "== %s\n%s", name, LOGB); fflush(stdout); } _exit(0); } int st = 1; waitpid(p, &st, 0); if (st) { fails++; if (!WIFEXITED(st) || WEXITSTATUS(st) != 1) fprintf(stdout, "FAIL %s: crashed (line %d)\n", name, __LINE__); } } while (0)
+    if (!(cond) || !talk() || m.out90 || m.otp90 || m.reg2_bad || m.two || m.max_on > 5060) { fprintf(stdout, "FAIL %s (line %d)\n", name, __LINE__); if (getenv("V")) fputs(LOGB, stdout); fflush(stdout); _exit(1); } if (getenv("VV")) { fprintf(stdout, "== %s\n%s", name, LOGB); fflush(stdout); } _exit(0); } int st = 1; waitpid(p, &st, 0); if (st) { fails++; if (!WIFEXITED(st) || WEXITSTATUS(st) != 1) fprintf(stdout, "FAIL %s: crashed (line %d)\n", name, __LINE__); } } while (0)
 #define HAS(t) (strstr(LOGB, t) != NULL)
 #define GV14 "@full", "out gv14", "@6000"
 int main(void) {
@@ -137,10 +160,10 @@ int main(void) {
     RUN("asleep, 4 s later", , m.gv_n == 1 && HAS("simulator, latched"), "bq id", "@11000", GV14);
     RUN("leaving CONFIG_UPDATE allows SLEEP again", m.cfg_sleep = true, m.gv_n == 1 && HAS("simulator, latched"), "bq id", "@7000", GV14);
     RUN("after a BQ reset SLEEP is disabled again", , m.gv_n == 2 && !m.gv_empty, "bq id", "@7000", GV14, "@reset", "@7000", "bq id", "@7000", GV14);
-    RUN("SLEEP can't be disabled: refused with the reason, cell 1 never balanced", m.sleep_stuck = true, !m.any_n && !m.bal_n && HAS("simulator check refused: BQ"), "bq id", "@7000", GV14, "out rly", "@6000");
+    RUN("SLEEP can't be disabled: refused with the reason, cell 1 never balanced", m.sleep_stuck = true, !m.any_n && !m.bal_n && HAS("REFUSED: simulator check: BQ"), "bq id", "@7000", GV14, "out rly", "@6000");
     RUN("SLEEP allowed but not yet asleep, can't be disabled: refused", m.sleep_stuck = true, !m.any_n && !m.bal_n, "bq id", "out rly", "@200");
     RUN("swap to real cells while the check waits, BQ blank", m.swap_wait_ms = 800, !m.any_n && !m.bal_n && !HAS("simulator, latched"), "bq id", "@7000", GV14);
-    RUN("the same, OTP written (SPI answers)", m.otp = true; bq_reset(); m.swap_wait_ms = 800, !m.any_n && !m.bal_n && HAS("BQ reset seen (POR)") && HAS("simulator check refused: BQ"), "bq id", GV14);
+    RUN("the same, OTP written (SPI answers)", m.otp = true; bq_reset(); m.swap_wait_ms = 800, !m.any_n && !m.bal_n && HAS("BQ reset seen (POR)") && HAS("REFUSED: simulator check: BQ"), "bq id", GV14);
     RUN("swap in the last second of the check, after the old threshold is back", m.otp = m.swap_late = true; bq_reset(); m.swap_wait_ms = 800, m.real && !m.gv_real && m.bal_n && !HAS("simulator, latched"), GV14);
     /* what counts as proof */
     RUN("real cells, sense wire between cells 1 and 2 broken: COV trips, no proof", swap_real(); m.wire12 = true, !m.any_n && m.alarm && !HAS("simulator, latched"), "bq id", GV14, "out rly", "@200");
@@ -149,7 +172,7 @@ int main(void) {
     RUN("baseline reading lost: cell 1 is not balanced, no proof", m.base_lost = true, !m.any_n && !m.bal_n && m.thr == 4351 && HAS("CUT SHORT"), "bq id", "out rly", "@200", "out rly", "@200");
     RUN("REG2 back on after a repeated check: said", , m.reg2 && HAS("REG2"), "bq id", "reg2 off", "shut", "@real", "@200");
     /* `pre` only from an empty bus: step 14 would pass on the 1 k lead */
-    RUN("pre with the 1 k lead in place", m.backfeed = 12650, !m.any_n && HAS("refused: LOAD+"), "bq id", "pre", "@1000", "pre static", "@1000");
+    RUN("pre with the 1 k lead in place", m.backfeed = 12650, !m.any_n && HAS("REFUSED: LOAD+"), "bq id", "pre", "@1000", "pre static", "@1000");
     RUN("pre with LOAD+ at 1 V", m.backfeed = 1000, !m.any_n, "bq id", "pre", "@1000");
     RUN("pre with LOAD+ just under 1 V", m.backfeed = 990, m.any_n == 1, "bq id", "pre", "@1000");
     RUN("pre: the last scan is old, the bus just came up", , !m.any_n, "bq id", "bq ram", "@full", "pre", "@1000");
@@ -192,7 +215,7 @@ int main(void) {
     RUN("BQ asleep: readings up to 5 s old", , !m.gv_n, "bq id", "bq ram", "@full", "@6000", "@sleep", "@empty", "out gv14", "@6000");
     RUN("good 1 k lead, PACK pin reads 0.95 V high (each reading +-0.5 V)", m.backfeed = 12650; m.load_err = 950, m.gv_n == 1, "bq id", "out gv14", "@6000");
     RUN("load_off: used at once, `adc` still shows the raw reading", m.backfeed = 12650; m.load_err = 400, g_off == 400 && HAS("LOAD+ must match the meter") && HAS("PACK pin raw 13050 mV, load_off 0 mV (not measured)") && HAS("LOAD+ 12650 mV") && HAS("PACK pin raw 13050 mV, load_off 400 mV\n"), "bq id", "@1000", "adc", "cal load_off=400", "@1000", "adc");
-    RUN("load_off out of range: refused, nothing changed", , !g_off && HAS("cal: refused"), "cal load_off=501");
+    RUN("load_off out of range: refused, nothing changed", , !g_off && HAS("REFUSED: cal: "), "cal load_off=501");
     RUN("load_off stored before: used from the start", g_nvs_off = -270, g_off == -270, "in");
     RUN("load_off cleared", , !g_off, "cal load_off=300", "cal load_off=clear");
     RUN("no meter check asked for after a clear or another value", , !HAS("must match the meter"), "cal load_off=clear", "cal ntc_off=clear");
@@ -216,7 +239,7 @@ int main(void) {
     RUN("ESP32 was reset with 90 set, BQ was not: refused, nothing written", m.thr = 4554, !m.any_n && m.thr == 4554 && !m.otp && HAS("COV threshold 90"), "bq id", ALL_CMDS);
     RUN("the same after OTP, no `bq id`", OTP_ON; m.thr = 4554, !m.any_n && m.thr == 4554 && HAS("COV threshold is 90"), ALL_CMDS);
     RUN("raising has no effect: no proof, nothing latched", m.raise_dead = true, !m.any_n && !m.bal_n && m.thr == 4351 && !HAS("CUT SHORT"), "bq id", "out rly", "@200");
-    RUN("BQ not in FULLACCESS: `bq id` first, nothing written; then it works", OTP_ON; m.sec = 2, HAS("run `bq id` first") && m.any_n == 1, "out rly", "@200", "bq id", "out rly", "@200");
+    RUN("BQ not in FULLACCESS: `bq id` first, nothing written; then it works", OTP_ON; m.sec = 2, HAS("REFUSED: ") && HAS("run `bq id` first") && m.any_n == 1, "out rly", "@200", "bq id", "out rly", "@200");
     RUN("right after a check: OTP gets the table value", m.vcell = 2850, HAS("*** OTP_WRITE") && m.thr == 3643, "bq id", "bq ram", "bq st", "otp check", "otp write 9236", "@200");
     /* step 11: REG2 stays as the user asked, whether or not leaving CONFIG_UPDATE loads REG12 again */
     for (int k = 0; k < 2; k++) {
@@ -232,13 +255,13 @@ int main(void) {
     /* F1: something happens at the moment an output goes on, so the first look at it already drops it: the pin must go low, no second output beside it, no `inv` that stops its backstop */
     static const char *const ON[] = {"out gv14", "out rly", "led on", "pre", "pre static"}; static const char *const AT[] = {"", "@aton1", "@aton2", "@aton3", "@aton4"};
     for (int e = 1; e <= 4; e++) for (int i = 0; i < 5; i++) { char nm[80]; snprintf(nm, sizeof nm, "%s, event %d as it goes on: off at once, said", ON[i], e);
-        RUN(nm, OTP_ON, m.max_on < 200 && strstr(LOGB, " off (") != NULL && !HAS("(cap)"), "bq id", i < 3 ? "@full" : "@empty", AT[e], ON[i], "@7000");
+        RUN(nm, OTP_ON, m.max_on < 200 && strstr(LOGB, "OFF: ") != NULL && !HAS("(cap)"), "bq id", i < 3 ? "@full" : "@empty", AT[e], ON[i], "@7000");
         RUN(nm, OTP_ON, m.max_on < 1200, "bq id", i < 3 ? "@full" : "@empty", AT[e], ON[i], "@400", "@full", "out rly", "@1000", "stop", "bq id", "inv 2", "@7000"); }
     RUN("ALERT as the relay goes on, then inv: no output without its backstop", OTP_ON, m.inv_n == 4, "bq id", "out rly", "@6000", "@aton1", "out rly", "@400", "inv 2", "@9000");
     RUN("no second output beside one that ALERT dropped", OTP_ON, m.any_n == 3 && m.max_on < 5060, "bq id", "out rly", "@6000", "@aton1", "out rly", "@400", "led on", "@1000", "stop");
-    RUN("stop: no false reason after it", OTP_ON, HAS("all outputs low") && !HAS(" off ("), "bq id", "out rly", "@1000", "stop", "@1000");
-    RUN("cap: said", OTP_ON, HAS("output off (cap)"), "bq id", "out rly", "@6000");
-    RUN("ALERT: named", OTP_ON, HAS("output off (ALERT is low)"), "bq id", "@aton1", "out rly", "@6000");
+    RUN("stop: no false reason after it", OTP_ON, HAS("OFF: CHG_RLY_EN (stop), on for 1") && !HAS("OFF: CHG_RLY_EN (cap") && !HAS("ALERT is low"), "bq id", "out rly", "@1000", "stop", "@1000");
+    RUN("cap: said", OTP_ON, HAS("ON: CHG_RLY_EN (cap 5000 ms)\n") && HAS("OFF: CHG_RLY_EN (cap), on for 50"), "bq id", "out rly", "@6000");
+    RUN("ALERT: named", OTP_ON, HAS("OFF: CHG_RLY_EN (ALERT is low), on for "), "bq id", "@aton1", "out rly", "@6000");
     /* F2: a BQ stuck in CONFIG_UPDATE has no protection and frozen readings */
     static const char *const EX[] = {"@exitdead", "@exitlies"};
     for (int e = 0; e < 2; e++) {
@@ -281,7 +304,33 @@ int main(void) {
     RUN("nor in the REG2 test", , m.any_n == 1 && !wd_in_boot, "bq id", "bq reg2wrong", "@6000");
     /* `shut`: RST_SHUT for 1.2 s, then does the BQ answer (bench check 28) */
     RUN("shut: BQ off", , m.shut == 1 && HAS("BQ silent") && HAS("SNS_GV14 1"), "bq id", "shut", "@2000");
-    RUN("shut: TS2 held low, BQ still answers; proof gone", m.ts2_low = true, m.shut == 1 && HAS("BQ answers") && !m.any_n && HAS("refused: run `bq id` first"), "bq id", "bq ram", "shut", "@2000", "bq ram");
+    RUN("shut: TS2 held low, BQ still answers; proof gone", m.ts2_low = true, m.shut == 1 && HAS("BQ answers") && !m.any_n && HAS("REFUSED: run `bq id` first"), "bq id", "bq ram", "shut", "@2000", "bq ram");
+    /* refusals (pcb 2044): talk() looks at every scenario above too */
+    { static const char *const O[] = {"out gv14", "out rly", "pre", "pre static", "led on", "crash abort rly"}, *const N[] = {"GV14_EN", "CHG_RLY_EN", "Q901", "Q901", "LED_EN", "CHG_RLY_EN"};
+      for (int i = 0; i < 6; i++) { char w[64]; snprintf(w, sizeof w, "ON: %s", N[i]);
+        RUN(O[i], OTP_ON, m.any_n == 1 && HAS(w) && !HAS("REFUSED"), "bq id", i == 2 || i == 3 ? "@empty" : "@full", O[i], "@11000");
+        RUN("pin stays low: REFUSED, not ON, and off again", OTP_ON; m.pin_dead = true, m.any_n == 1 && !HAS("ON: ") && HAS("REFUSED: ") && HAS("pin did not go high") && !m.rly && !m.gv && !m.pre && !m.lit && m.max_on < 60, "bq id", i == 2 || i == 3 ? "@empty" : "@full", O[i], "@300"); } }
+    RUN("led off: said with its time", OTP_ON, HAS("OFF: LED_EN (stop), on for 2"), "led on", "@200", "led off");
+    RUN("stop with nothing on: no OFF", OTP_ON, HAS("all outputs low") && !HAS("OFF: "), "stop");
+    RUN("a mistyped output command", OTP_ON, HAS("REFUSED: unknown command `out gv41`"), "out gv41");
+    RUN("after a FAIL in step 14", OTP_ON; m.pump_dead = true, HAS("REFUSED: halted after a FAIL in step 14"), "bq id", "@empty", "pre", "@700", "out rly", "crash abort rly", "otp check");
+    { FILE *f = fopen("../esp/main/bringup.c", "r"); static char x[1 << 16]; const size_t n = f ? fread(x, 1, sizeof x - 1, f) : 0; if (f) fclose(f); int h = 0; checks++;   /* the source too: "REFUSED" stands in one place, the helper, and no text says "refused" for itself */
+      for (const char *p = x; (p = strstr(p, "\"REFUSED")); p++) h++;
+      for (const char *p = x; (p = strstr(p, "printf(")); p++) { const char *e = strstr(p, ");"); for (const char *q = p; e && q < e; q++) if (!strncmp(q, "refused", 7) && q[7] != '(') h += 100; }
+      if (!n || h != 1) { fails++; fprintf(stdout, "FAIL refusals written by hand in bringup.c: %d\n", h); } }
+    /* shunt rate */
+#define TOT(g, b, m) "good " #g ", bad CRC " #b ", missing replies " #m ", sum "
+    RUN("shunt rate: a clean minute", , HAS("reads 6000 of 6000 planned: " TOT(6000, 0, 0) "6000") && HAS("repeated in 0 reads, longest standstill 0 ms, jumps of more than one 0") && HAS("raw current: -206 to -200 mA") && HAS("mean 10000 us, longest 10000 us") && HAS("shunt rate: PASS") && !m.any_n, "shunt rate 1", "@70000");
+    RUN("one bad CRC", sh_bad = 500, HAS(TOT(5999, 1, 0) "6000") && HAS("jumps of more than one 1\n") && HAS("shunt rate: FAIL"), "shunt rate 1", "@70000");
+    RUN("one missing reply", sh_miss = 500, HAS(TOT(5999, 0, 1) "6000") && HAS("shunt rate: FAIL"), "shunt rate 1", "@70000");
+    RUN("frozen counter", sh_frozen = 500, HAS("repeated in 40 reads, longest standstill 400 ms"), "shunt rate 1", "@70000");
+    RUN("one late read: two slots skipped, the rate does not drift", sh_late = 500, HAS("reads 5998 of 6000 planned") && HAS("longest 30000 us") && HAS("shunt rate: PASS"), "shunt rate 1", "@70000");
+    RUN("two minutes: a line after the first, not waiting for the console", , HAS("  1 min: good 6000, bad CRC 0, missing 0\n") && !HAS("  2 min") && !wr_late && HAS("shunt rate: PASS"), "shunt rate 2", "@130000");
+    RUN("10 minutes unless told", , HAS("  9 min: ") && HAS("reads 60000 of 60000 planned"), "shunt rate", "@610000");
+    RUN("any key stops it: totals, no verdict; the next command is read whole", , HAS("good ") && HAS("shunt rate: STOPPED, no verdict") && !HAS("PASS") && HAS("SNS_GV14") && !HAS("REFUSED"), "shunt rate 1", "@5000", "x", "@300", "in");
+    RUN("a terminal that ends a line with two characters: the second is no key", , HAS("shunt rate: PASS"), "shunt rate 1\r", "@70000");
+    RUN("shunt rate with an output on", OTP_ON, HAS("REFUSED: an output is on") && !HAS("reads "), "out rly", "shunt rate 1", "@6000");
+    RUN("shunt rate 61", , HAS("REFUSED: shunt rate: 1 to 60 minutes") && !HAS("reads "), "shunt rate 61");
     RUN("shut refused while an output is on", , !m.shut, "bq id", "out rly", "shut", "@6000");
     fprintf(stdout, "bringup glue: %d checks, %d failures\n", checks, fails); return fails != 0;
 }

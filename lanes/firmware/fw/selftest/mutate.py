@@ -79,6 +79,7 @@ MBU = [("l->out == BU_NONE || l->n == CR_N", "l->n == CR_N"), ("l->out == BU_NON
        ("bplus_mv < BU_OTP_BP_LO_MV || ", ""), (" || bplus_mv > BU_OTP_BP_HI_MV", ""), ("if (check0 != 0x80) return BU_REF_CHECK;", ""),
        ("b->id_ok = device_no == BU_DEVICE_NO;", "b->id_ok = device_no != 0;"), ("b->id_ok = device_no == BU_DEVICE_NO;", "if (device_no == BU_DEVICE_NO) b->id_ok = true;"),
        ("l->otp_confirm = eq(c, \"9236\");", "l->otp_confirm = true;"), ("if (*p && k == 3) return false;", ""),
+       ("return en == (hwd ? 0x02 : 0x00) && ", "return "), ("s == (hwd ? 2 : 60) && ", ""), (" && reg == 0x00; }", "; }"), ("en == (hwd ? 0x02 : 0x00)", "en == 0x00"), ("s == (hwd ? 2 : 60)", "s == 60"),
        ("{12, \"TH1301 mV\", 740, 800, false}", "{12, \"TH1301 mV\", 700, 840, false}"), ("{14, \"LOAD+ below B+ at 500 ms mV\", 0, 1000, true}", "{14, \"LOAD+ below B+ at 500 ms mV\", 0, 1000, false}"),
        ("v >= w->lo && v <= w->hi", "v >= w->lo"), ("int bu_inv_n(int n) { return n < 1 ? 1 : n > 1000 ? 1000 : n; }", "int bu_inv_n(int n) { return n; }")]
 nbu = bringup(MBU)

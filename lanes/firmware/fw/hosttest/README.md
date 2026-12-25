@@ -12,7 +12,7 @@
 
 Run: `make` (all variants), `make mutants`. One scenario with a trace: `build/hosttest -v build/on.so x1`.
 
-Variants: `on` (core on), `off` (core off), `k1101` (inverter relay and LOAD+ bleed fitted), `neg` (shunt sign −1), `bu` (bring-up console), `rt` (reset test), `hang`, `hangint`, `hangpre` (test images that hang by themselves, runtime-safety.md §11).
+Variants: `on` (core on), `off` (core off), `k1101` (inverter relay and LOAD+ bleed fitted), `neg` (shunt sign −1), `bu` and `buotp` (bring-up console without and with the OTP writer), `buotp-hwd` and `on-hwd` (host-watchdog table; `on-hwd` also runs every scenario of `on` with a BQ that opens after 2 s without a valid frame), `rt` and `rt-k1101` (reset test), `hang`, `hangint`, `hangpre` (test images that hang by themselves, runtime-safety.md §11).
 
 A full run of the scenarios takes about 30 s, the mutants about 12 min (4 processes, 2026-12-24).
 

@@ -2,7 +2,7 @@
 """Mutants for the bring-up console and /status: each takes one safeguard out; test_bringup, test_bringup_glue or test_status must fail. Run: python3 mutate_bringup_glue.py [name part ...]"""
 import os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
-FW = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B = 'esp/main/bringup.c'; S = 'selftest/st_bringup.c'; H = 'selftest/st_bringup.h'
+FW = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B = 'esp/main/bringup.c'; S = 'selftest/st_bringup.c'; H = 'selftest/st_bringup.h'; N = 'selftest/st_bench.c'
 M = [  # what is taken out, file, old, new
  ('A: bq id keeps the proof', B, 'bu_link(&s_b, true, true, b0); bu_sim_clear(&s_b);', 'bu_link(&s_b, true, true, b0);'),
  ('A: a lost sample or POR keeps the proof', S, '    bu_sim_clear(b); return had;', '    return had;'),
@@ -22,7 +22,7 @@ M = [  # what is taken out, file, old, new
  ('B: a check begins with a safety bit standing', B, 'if (!otp && (!rd ||', 'if (0 && (!rd ||'),
  ('F: timer creation not checked', B, 's_b.no_wd = !wd_init();', 'wd_init();'),
  ('F: timer start not checked', B, 'if (r == BU_OK && !wd_arm(bu_cap_ms(o)))', 'wd_arm(bu_cap_ms(o)); if (0)'),
- ('F: inv without a backstop', B, 'if (s_b.no_wd) { printf("refused', 'if (0) { printf("refused'),
+ ('F: inv without a backstop', B, 'if (s_b.no_wd) { refused(', 'if (0) { refused('),
  ('F: backstop fires into the self-test', B, 'hal_bu_all_low(); esp_timer_stop(s_wd);   /* or the backstop', 'hal_bu_all_low();   /* or the backstop'),
  ('SLEEP: SLEEP_DISABLE not sent', B, 'bo = hal_bu_key(0x009A);', 'bo = true;'),
  ('SLEEP: sent before CONFIG_UPDATE is left', B, 'bo = hal_bu_key(0x009A);', 'bo = hal_bu_key(0x009A); hal_bu_cfg(true); hal_bu_cfg(false);'),
@@ -57,7 +57,7 @@ M = [  # what is taken out, file, old, new
  ('cfgupdate: asleep, proof kept', B, 'if (!w) bu_sim_clear(&s_b);', ''),
  ('cfgupdate: a reset in it goes unseen', B, 'ok = cfg_exit() && in;', 'ok = hal_bu_cfg(false) && in;'),
  ('pre: LOAD+ not checked', B, 'if (!bu_pre_empty(&s_in))', 'if (0)'),
- ('stop: backstop stays armed', B, 'esp_timer_stop(s_wd); printf', 'printf'),
+ ('stop: backstop stays armed', B, 'esp_timer_stop(s_wd); if (o', 'if (o'),
  ('inv: backstop stays armed', B, 'hal_bu_all_low(); esp_timer_stop(s_wd);   /* one left over', '/* one left over'),
  ('F1: pins low only when an output was on in the pass before', B, 'if (on == BU_NONE) hal_bu_all_low(); ', 'static bu_out_t w0; if (w0 != BU_NONE && on == BU_NONE) hal_bu_all_low(); w0 = on; '),
  ('F1: an output that ends stays on', B, 'if (on == BU_NONE) hal_bu_all_low(); ', ''),
@@ -70,10 +70,10 @@ M = [  # what is taken out, file, old, new
  ('F3: a stopped inv is judged', B, 'if (why) { printf("inverter remote: STOPPED after %d pulses, %d mismatches (%s)\\n", i, bad, why); break; }', '(void)why;'),
  ('F3: a stopped inv leaves the inverter on', B, 's_h.inv_command(s_h.ctx, false); if (why)', 'if (why)'),
  ('F5: a reason after stop', B, 'if (was != BU_NONE && on == BU_NONE) {', 'static bu_out_t w1; const bu_out_t w = w1; w1 = on; if (w != BU_NONE && on == BU_NONE) {'),
- ('F5: ALERT not named', B, 'bu_res_name(bu_gate(&s_b, &s_in)));', '"cells, ALERT or no sample");'),
+ ('F5: ALERT not named', B, 'bu_res_name(bu_gate(&s_b, &s_in)), t - on_t);', '"cells, ALERT or no sample", t - on_t);'),
  ('otp: written although a row reads back wrong', B, 'if (!ram_rows(false)) {', 'if (!ram_rows(false) && 0) {'),
  ('pre: pump not re-armed', B, 'last = t; hal_pump_ms(45);', 'last = t;'),
- ('pre: judged with the run before', B, 's_pre_gap = 1 << 30; s_pre_max = 0;\n', '\n'),
+ ('pre: judged with the run before', B, ' s_pre_gap = 1 << 30; s_pre_max = 0;\n', '\n'),
  ('inv: runs beside an output', B, 'if (s_b.on != BU_NONE && !quick(l->c))', 'if (s_b.on != BU_NONE && !quick(l->c) && l->c != BU_C_INV)'),
  ('test: cooling counts from its start', B, 'st_boot(&s_h, &r); bu_off(&s_b, now_ms());', 'bu_off(&s_b, now_ms()); st_boot(&s_h, &r);'),
  ('limit: the loop alone', B, 'static void wd_fire(void *a) { (void)a; hal_bu_all_low(); }', 'static void wd_fire(void *a) { (void)a; }'),
@@ -94,18 +94,48 @@ M = [  # what is taken out, file, old, new
  ('load_off: not used from the start', B, 'cal_nvs_load(&s_cal); hal_load_offset(cal_get(&s_cal, CAL_LOAD_OFFSET_MV, NULL));', 'cal_nvs_load(&s_cal);'),
  ('load_off: the stored value ignored at the start', B, 'cal_nvs_load(&s_cal); hal_load_offset(cal_get(&s_cal, CAL_LOAD_OFFSET_MV, NULL));', 'cal_nvs_load(&s_cal); hal_load_offset(0);'),
  ('load_off: adc shows the corrected value as raw', B, 's_load_mv + o, o, m ?', 's_load_mv, o, m ?'),
+ ('said: a refused output says nothing', B, 'if (r != BU_OK) { refused("%s: %s", out_name(o), bu_res_name(r)); return false; }', 'if (r != BU_OK) return false;'),
+ ('said: the gate refuses in silence', B, 'if (r != BU_OK) refused("%s", bu_res_name(r));', ''),
+ ('said: a refusal in other words', B, 'if (r != BU_OK) refused("%s", bu_res_name(r));', 'if (r != BU_OK) printf("not now: %s\\n", bu_res_name(r));'),
+ ('said: ON without reading the pin', B, 'if (!hal_bu_pin(o))', 'if (0)'),
+ ('said: a pin that did not go high stays driven', B, 'if (!hal_bu_pin(o)) { hal_bu_all_low(); bu_off(&s_b, now_ms());', 'if (!hal_bu_pin(o)) { if (0)'),
+ ('said: no OFF at the cap', B, 'off_said(was, t - on_t', 'if (0) off_said(was, t - on_t'),
+ ('said: no OFF after stop', B, 'if (o != BU_NONE) off_said(o', 'if (0) off_said(o'),
+ ('said: wrong time after stop', B, '"stop", t - s_b.on_t)', '"stop", t)'),
+ ('said: halt in silence', B, 'if (s_halt) refused(', 'if (0) refused('),
+ ('said: a mistyped command in silence', B, 'refused("unknown command `%s`", line);', ''),
+ ('rate: a bad CRC counts as missing', N, ' || sh_frame_ok(rx) ? SR_MISSING : SR_CRC', ' || true ? SR_MISSING : SR_CRC'),
+ ('rate: a missing reply counts as a bad CRC', N, 'all0 || allf || sh_frame_ok(rx) ?', 'sh_frame_ok(rx) ?'),
+ ('rate: our own command coming back counts as a bad CRC', N, 'all0 || allf || sh_frame_ok(rx) ?', 'all0 || allf ?'),
+ ('rate: the wrap is a jump', N, '(uint8_t)((c - s->cnt) & 15)', '(uint8_t)(c - s->cnt)'),
+ ('rate: jumps not counted', N, 'if (step > 1) s->jumps++;', ''),
+ ('rate: standstill not timed', N, 's->still_us = t - s->t_cnt; }', '(void)0; }'),
+ ('rate: standstill counted from the last read', N, 's->same++;', 's->same++; if (s->same > 1) s->t_cnt = t - 10000;'),
+ ('rate: longest gap not kept', N, 's->gap_us = t - s->t_last;', '(void)0;'),
+ ('rate: PASS with a bad CRC', N, ' && !s->crc', ''), ('rate: PASS with a missing reply', N, ' && !s->missing', ''), ('rate: PASS with any number of reads', N, '* 100 >= (uint64_t)planned * 99', '* 100 >= 0u * planned'),
+ ('rate: a stopped run is judged', N, 'if (stopped) return SR_STOPPED;', '(void)stopped;'),
+ ('rate: late slots are made up for', B, 'do { next += step; k++; } while ((int32_t)(next - now) < 1);', 'next += step; k++; if ((int32_t)(next - now) < 1) { next = now + 1; k--; }'),
+ ('rate: drifts with the work done', B, 'vTaskDelay(next - now); if (usb', 'vTaskDelay(step); if (usb'),
+ ('rate: no key heard', B, 'if (usb_serial_jtag_read_bytes(&key, 1, 0) == 1) { stop = true; break; }', '(void)key;'),
+ ('rate: the end of the command line stops it', B, 's_h.shunt(s_h.ctx, &ma, &oc); drain();', 's_h.shunt(s_h.ctx, &ma, &oc);'),
+ ('rate: the minute line waits', B, '(size_t)n, 0); }', '(size_t)n, 100); }'),
+ ('rate: any length', 'selftest/st_bringup.c', '(*e || v < 1 || v > 60)', '(*e)'),
+ ('coil: a change is not kept', N, 'if (s->n < SC_N) {', 'if (0) {'),
+ ('coil: more than 20 changes overrun', N, 'if (s->n < SC_N) {', 'if (s->n < SC_N - 1) {'),
+ ('coil: longest gap not kept', N, 's->gap_us = t - s->last;', '(void)0;'),
+ ('coil: switching on counts as release', N, 'if (!s->v[i] && ', 'if ('),
  ('load_cal: always true', 'selftest/st_web.c', 'w->cal_mask >> CAL_LOAD_OFFSET_MV & 1 ? "true" : "false"', '"true"'),
 ]
 def one(m):
     name, f, old, new = m
     with tempfile.TemporaryDirectory() as d:
-        for sub in ('selftest', 'core', 'esp/main'): shutil.copytree(f'{FW}/{sub}', f'{d}/{sub}', ignore=shutil.ignore_patterns('test_host', 'test_bringup', 'test_bringup_glue', 'test_status', '__pycache__'))
+        for sub in ('selftest', 'core', 'esp/main'): shutil.copytree(f'{FW}/{sub}', f'{d}/{sub}', ignore=shutil.ignore_patterns('test_host', 'test_bringup', 'test_bringup_glue', 'test_status', 'test_bench', '__pycache__'))
         s = open(f'{d}/{f}').read()
         if s.count(old) != 1: return f'BAD PATTERN {name} {s.count(old)}', 1
         open(f'{d}/{f}', 'w').write(s.replace(old, new))
-        r = subprocess.run(['make', '-s', '-C', f'{d}/selftest', 'test_bringup', 'test_bringup_glue', 'test_status'], capture_output=True, text=True)
+        r = subprocess.run(['make', '-s', '-C', f'{d}/selftest', 'test_bringup', 'test_bringup_glue', 'test_status', 'test_bench'], capture_output=True, text=True)
         if r.returncode: return f'DOES NOT BUILD {name} {r.stderr[-300:]}', 1
-        by = [t for t in ('test_bringup', 'test_bringup_glue', 'test_status') if subprocess.run([f'{d}/selftest/{t}'], capture_output=True).returncode]
+        by = [t for t in ('test_bringup', 'test_bench', 'test_bringup_glue', 'test_status') if subprocess.run([f'{d}/selftest/{t}'], capture_output=True).returncode]
         return f"{'caught  ' if by else 'SURVIVED'} {name} {by}", not by
 if len(sys.argv) > 1: M = [m for m in M if any(a in m[0] for a in sys.argv[1:])]   # only the mutants whose name holds one of the arguments
 alive = 0

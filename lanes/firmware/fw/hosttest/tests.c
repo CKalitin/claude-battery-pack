@@ -484,6 +484,84 @@ static void crash_abort_rly(void) { crash("crash abort rly", S_CHG_RLY, 1); }
 static void crash_loop_rly(void) { crash("crash loop rly", S_CHG_RLY, 1000); }
 static void crash_abort_pre(void) { crash("crash abort pre", S_PRE_EN1, 1); }
 
+/* the same after the OTP write (pcb runs rt in step 15): the BQ answers by itself, `bq id` and `bq ram` are not needed */
+static void crash_otp(const char *l, sig_id s) {
+    hw.cap_f = 0.0005; NEED(bu_boot(true), "start"); hw.bus = s == S_GV14_EN ? hw.stack : 0; hw.bleed_ohm = 1e7; run_s(1); sig_reset(); hw.t_trig = 0; type(l); NEED(UNTIL(hw.t_trig && sig[s].n_on, 15000), "%s: no trigger: %.300s", l, log_text());
+    CHECK(said("ON: "), "%s: ON not said", l); run_ms(5); CHECK(!sig[s].on && MSF(sig[s].t_off - hw.t_trig) <= 1.2, "%s: pin low %.1f ms after the crash", l, MSF((sig[s].on ? T : sig[s].t_off) - hw.t_trig)); run_s(3); CHECK(!sig[s].on, "%s: on again after the reset", l); }
+static void crash_otp_gv14(void) { crash_otp("crash abort gv14", S_GV14_EN); }
+static void crash_otp_rly(void) { crash_otp("crash abort rly", S_CHG_RLY); }
+static void crash_otp_pre(void) { crash_otp("crash abort pre", S_PRE_EN1); }
+/* bench check 9 with K1101 fitted: the console really drives the two coils (`inv`), then every crash and restart leaves both gates quiet */
+static void crash_inv(void) {
+    static const char *const H[] = {"abort", "restart", "loop", "cs0", "cs1", "core"};
+    for (int i = 0; i < 6; i++) { NEED(bu_ready(), "set-up"); sig_reset(); log_mark(); type("inv 4"); NEED(UNTIL(said_since("4 pulses, 0 mismatches PASS"), 15000), "inv: %.300s", log_text()); CHECK(sig[S_INV_SET].n_on == 3 && sig[S_INV_RESET].n_on == 3, "inv 4: %d SET and %d RESET pulses, 3 and 3 wanted", sig[S_INV_SET].n_on, sig[S_INV_RESET].n_on);
+        char l[32]; snprintf(l, sizeof l, "crash %s rly", H[i]); sig_reset(); hw.t_trig = 0; type(l); NEED(UNTIL(hw.t_trig, 15000), "%s: no trigger", l); run_s(4); CHECK(!sig[S_INV_SET].n_on && !sig[S_INV_RESET].n_on, "%s: a pulse on an inverter relay coil", l); if (fails) return; model_reset(); } }
+static void t_bu_hello(void) {                              /* the start line names the build: with or without the OTP writer, K1101 */
+    NEED(bu_boot(false), "start"); const char *v = model_variant(); CHECK(said(strstr(v, "otp") ? "OTP writer in this build: YES" : "OTP writer in this build: no"), "OTP writer not named"); CHECK(said(strstr(v, "k1101") ? "K1101 fitted: yes" : "K1101 fitted: no"), "K1101 not named"); }
+static void t_bu_no_writer(void) { NEED(bu_ready(), "set-up"); otp_volts(11300); type("otp write 9236"); run_s(12); CHECK(!hw.bq.otp_writes && said("REFUSED: OTP: not the OTP build"), "OTP writer in the plain console"); }
+/* `shunt rate` through the real driver and SPI: every read in one of the three, no watchdog, no reset */
+static void sh_rate(const char *want, const char *verdict, int what) {
+    NEED(bu_boot(false), "start"); type("shunt rate 1"); run_s(20); if (what == 1) hw.sh_crc = true; if (what == 2) hw.sh_dead = true; run_s(1); hw.sh_crc = hw.sh_dead = false; NEED(UNTIL(said(verdict), 60000), "no verdict: %.500s", log_text()); run_ms(200);
+    int n = 0, g = 0, c = 0, m = 0, u = 0; const char *p = strstr(log_text(), "reads "); CHECK(p && sscanf(p, "reads %d of 6000 planned: good %d, bad CRC %d, missing replies %d, sum %d", &n, &g, &c, &m, &u) == 5 && u == n && g + c + m == n, "totals: %d %d %d %d %d", n, g, c, m, u);
+    CHECK(said(want) && (what == 1 ? c > 0 && !m : what == 2 ? m > 0 && !c : n == 6000 && g == n), "%.600s", p); CHECK(hw.boots == 1, "%d starts", hw.boots); }
+static void t_bu_shunt_rate(void) { sh_rate("mean 10000 us, longest 10", "shunt rate: PASS", 0); }
+static void t_bu_shunt_crc(void) { sh_rate("reads ", "shunt rate: FAIL", 1); }
+static void t_bu_shunt_dead(void) { sh_rate("reads ", "shunt rate: FAIL", 2); }
+/* ---- BQ host watchdog: bq76952.md 7.4, FW-9 ---- */
+/* scenarios whose fault is that the BQ hears nothing (silent bus, a wake press held down for seconds, 500 ms per flash erase during the switch-off). Everywhere else the 2 s must never run out */
+static const char HWD_MAY[] = " part_16 btn_wake log_slow loop_bq_a bq_lost_pre shunt_cycle shunt_cycle_open off_slow hwd_start hwd_stuck ";
+static void t_hwd_start(void) {                             /* the wake press is held 7 s: the ESP32 starts after it, the BQ has long opened its outputs */
+    NEED(ready(), "start"); hw.button = true; run_s(11); hw.button = false; run_s(4); NEED(!hw.esp_on, "not off"); hw.bus = 0; hw.button = true; run_s(6.5); CHECK(hw.bq.hwd_trips && !sig[S_DDSG].on && !sig[S_DCHG].on, "outputs still on after 6.5 s of silence"); log_mark(); hw.button = false; run_s(9);
+    CHECK(said_since("BQ host watchdog had opened the outputs") && said_since(": gone after ") && said_since("ALERT high"), "not said: %.300s", log_text()); CHECK(!strcmp(st_fault(), "E_NONE"), "fault %s", js); CHECK(press_close(), "no close after it: %s", fault()); }
+static void t_hwd_stuck(void) { hw.force_ss[2] = 0x02; const int64_t t0 = T; NEED(boot(), "start"); CHECK(said("NOT GONE after 30"), "not said: %.300s", log_text()); CHECK(T - t0 < 14 * SEC, "start took %.1f s", MSF(T - t0) / 1e3); run_s(3); CHECK(strcmp(st_fault(), "E_NONE"), "fault %s", js); no_close("HWDF stands"); }
+static void t_hwd_said(void) { NEED(closed(), "close"); log_mark(); hw.force_ss[2] = 0x02; run_s(2.5); CHECK(!sig[S_GV14_EN].on, "still closed"); CHECK(said_since("fault E_BQ: host watchdog, the BQ heard nothing for 2 s"), "text: %.200s", log_text()); }
+static void t_hwd_gap(void) {                               /* the longest silence with every flash erase at its maximum of 500 ms */
+    NEED(ready(), "start"); const double start = MSF(hw.bq.gap_max); hw.nvs_erase_us = 500 * MS; hw.bq.gap_max = 0; NEED(press_close(), "no close"); hw.load_a = 20; run_s(65); const double on = MSF(hw.bq.gap_max); CHECK(on <= 150, "closed: %.0f ms", on);
+    hw.bq.gap_max = 0; hw.q802 = -1; run_s(6); const double log = MSF(hw.bq.gap_max); hw.q802 = 0; hw.load_a = 0; esp_reset_now(1, true); run_s(9);
+    hw.bq.gap_max = 0; run_s(400); const double rest = MSF(hw.bq.gap_max); hw.bq.gap_max = 0; CHECK(http("POST", "/selftest", TOKEN, "") == 202, "self-test: %d", web.status); run_s(6); const double test = MSF(hw.bq.gap_max);
+    hw.bq.gap_max = 0; ota(TOKEN, 200000); NEED(UNTIL(hw.ota.set_boot, 60000), "update refused"); const double up = MSF(hw.bq.gap_max);
+    printf("longest silence towards the BQ: start %.0f, closed %.0f, fault log %.0f, at rest with history %.0f, self-test %.0f, update %.0f ms\n", start, on, log, rest, test, up);
+    CHECK(start < 1500 && log < 1700 && rest < 1500 && test < 1500 && up < 1500, "too close to 2 s: start %.0f log %.0f rest %.0f test %.0f update %.0f", start, log, rest, test, up); CHECK(!hw.bq.hwd_trips, "HWDF"); }
+static void t_table_wrong(void) { bq_table(strcmp(model_variant(), "on-hwd")); NEED(boot(), "start"); CHECK(!strcmp(st_fault(), "E_OTP"), "a board with the other table: fault %s", js); no_close("the OTP is the other table"); }
+/* console */
+static bool otp_is(bool hwd) { static uint8_t got[sizeof hw.bq.otp]; memcpy(got, hw.bq.otp, sizeof got); bq_table(hwd); return !memcmp(got, hw.bq.otp, sizeof got); }
+static void t_bu_table(void) { const bool w = !strcmp(model_variant(), "buotp-hwd"); NEED(bu_boot(true), "start"); CHECK(said(w ? "OTP table in this build: WITH HOST WATCHDOG 2 s, 43 registers" : "OTP table in this build: normal, no host watchdog, 42 registers"), "%.300s", log_text()); }
+static void t_bu_otp_clean(void) {                          /* a blank BQ, every command that touches its RAM, then `bq ram`: the OTP gets this build's table and nothing else */
+    NEED(bu_ready(), "set-up"); type("bq reg2wrong"); run_s(25); type("test"); run_s(12); type("bq cfgupdate"); run_s(3); type("reg2 off"); run_s(3); type("reg2 on"); run_s(3); type("bq id"); run_s(3); type("bq ram"); run_s(20); log_mark();
+    otp_volts(11300); type("otp write 9236"); run_s(12); NEED(hw.bq.programmed, "not written: %.500s", log_text()); CHECK(otp_is(!strcmp(model_variant(), "buotp-hwd")), "the OTP holds something else than the table"); }
+static void t_bu_hwd(void) {                                /* bench check 23 */
+    NEED(bu_ready(), "set-up"); log_mark(); type("bq hwd"); run_s(4); CHECK(said_since("0x9263 = 0x02") && said_since("0x92B2 = 2 s") && said_since("0x9267 = 0x56 ok") && said_since("0x926B = 0xE2 ok") && said_since("0x9238 = 0 ok") && said_since("trial: on, 2 s"), "%.500s", log_text());
+    run_s(20); CHECK(sig[S_DDSG].on && sig[S_DCHG].on && !hw.bq.hwd_trips, "the idle console does not feed the BQ"); hw.bq_silent = true; run_s(1.8); CHECK(sig[S_DDSG].on, "DDSG low too early"); run_s(0.4); CHECK(!sig[S_DDSG].on && !sig[S_DCHG].on, "outputs stay on");
+    hw.bq_silent = false; run_s(2); CHECK(sig[S_DDSG].on && sig[S_DCHG].on, "they do not come back"); }
+static void t_bu_hwd_trap(void) {                           /* the OTP write burns what stands in RAM, and the normal table does not put 0x92B2 back */
+    NEED(bu_ready(), "set-up"); type("bq hwd"); run_s(4); type("bq ram"); run_s(12); otp_volts(11300); log_mark(); type("otp check"); run_s(12); CHECK(said_since("REFUSED: OTP: the host-watchdog settings"), "check: %.300s", log_text());
+    log_mark(); type("otp write 9236"); run_s(12); CHECK(said_since("REFUSED: OTP: the host-watchdog settings") && !hw.bq.otp_writes, "%.300s", log_text()); }
+static void t_bu_hwd_refused(void) {
+    NEED(bu_boot(true), "start"); type("bq id"); run_s(3); log_mark(); type("bq hwd"); run_s(3); CHECK(said_since("REFUSED: bq hwd: no full RAM trial") && !hw.bq.dm[0x263], "without `bq ram`: %.300s", log_text());
+    type("bq ram"); run_s(12); hw.bq.dm[0x238] = 0x11; log_mark(); type("bq hwd"); run_s(4); CHECK(said_since("0x9238 = 17 FAIL") && said_since("REFUSED: bq hwd: 0x9238") && !hw.bq.dm[0x263], "0x9238 set: %.300s", log_text()); }
+static void t_bu_hwd_reg(void) { NEED(bu_ready(), "set-up"); hw.bq.dm[0x238] = 0x11; otp_volts(11300); log_mark(); type("otp write 9236"); run_s(12); CHECK(said_since("REFUSED: OTP: the host-watchdog settings") && !hw.bq.otp_writes, "0x9238 set: %.300s", log_text());
+    hw.bq.dm[0x238] = 0; hw.bq.dm[0x2B3] = 1; log_mark(); type("otp write 9236"); run_s(12); CHECK(said_since("REFUSED: OTP: the host-watchdog settings") && !hw.bq.otp_writes, "0x92B2 = 316 s: %.300s", log_text()); }
+/* bench check 28 (b): Q801 bridged, so the coil is on whenever REG2 and DDSG are */
+static void shut_q801(const char *c, bool held) { NEED(bu_boot(true), "start"); hw.bus = 12800; hw.q801 = 1; run_s(1); NEED(sig[S_COIL].on, "coil not on with Q801 bridged"); hw.button = held; log_mark(); type(c); }
+static void t_shut_time(void) {
+    shut_q801("shut time", false); NEED(UNTIL(sig[S_RST_SHUT].on, 1000), "no pulse"); const int64_t h = hw.bq.heard; CHECK(UNTIL(!sig[S_COIL].on, 1500), "coil"); const double off = MSF(sig[S_COIL].t_off - sig[S_RST_SHUT].t_on); run_ms(4500 - (int)off); CHECK(hw.bq.heard == h, "the BQ was sent something");
+    NEED(UNTIL(said_since("`bq id` is needed again"), 3000), "no end: %.300s", log_text()); char w[60]; snprintf(w, sizeof w, "  %d ms: coil off", (int)off); char w2[60]; snprintf(w2, sizeof w2, "  %d ms: coil off", (int)off + 1);
+    CHECK(said_since("USB power needed: REG1 may drop") && said_since("coil at the edge: ON") && (said_since(w) || said_since(w2)) && said_since("coil after 5 s: off") && !said_since("REG2 off sent"), "%s? %.500s", w, log_text());
+    CHECK(sig[S_RST_SHUT].max_on > 1190 * MS && sig[S_RST_SHUT].max_on < 1230 * MS, "pulse %.0f ms", MSF(sig[S_RST_SHUT].max_on)); CHECK(!hw.wdt_resets && hw.boots == 1, "reset"); log_mark(); type("out gv14"); run_s(2); CHECK(said_since("REFUSED"), "an output without `bq id`"); }
+static void t_shut_time_held(void) { shut_q801("shut time", true); run_s(6); CHECK(said_since("coil after 5 s: ON") && said_since(": coil ON"), "%.500s", log_text()); }     /* the wake button is down: the BQ wakes again, and nothing stops the coil */
+static void t_shut_time_id(void) {                         /* even if the BQ shows no reset (RST_SHUT resets it only partly, TRM), nothing learned before counts */
+    NEED(bu_boot(true), "start"); type("bq id"); run_s(3); type("bq ram"); run_s(12); NEED(said("RAM trial: every row"), "RAM trial"); hw.button = true; type("shut time"); run_s(4.5); hw.bq.por = false; run_s(2); hw.button = false; NEED(said("`bq id` is needed again"), "no end"); log_mark(); type("bq hwd"); run_s(4); CHECK(said_since("REFUSED: bq hwd: no full RAM trial"), "%.300s", log_text()); }
+static void t_shut_reg2off(void) {
+    shut_q801("shut reg2off", true); run_s(6.5); CHECK(said_since("REG2 off sent, acknowledged; coil off ") && said_since("coil after 5 s: off"), "%.700s", log_text()); CHECK(!sig[S_COIL].on, "coil on"); CHECK(sig[S_RST_SHUT].n_on == 1, "%d pulses", sig[S_RST_SHUT].n_on);
+    const char *p = strstr(log_text(), "two samples "); long g = 0; CHECK(p && sscanf(p, "two samples %ld", &g) == 1 && g >= 1000 && g <= 1500, "longest time between samples %ld us", g); }
+static void t_shut_reg2off_deaf(void) { shut_q801("shut reg2off", false); hw.q802 = 1; hw.bq_silent = true; run_s(6.5); CHECK(said_since("NOT acknowledged; coil not released") && said_since("the pack would pulse RST_SHUT again at 2"), "%.700s", log_text()); CHECK(sig[S_RST_SHUT].n_on == 1, "%d pulses", sig[S_RST_SHUT].n_on); }
+/* main.c: what bring-up steps 21a and 21b read on the console */
+static void t_settings(void) { NEED(boot(), "start"); const char *v = model_variant(); const bool k = !strcmp(v, "k1101"), on = strcmp(v, "off");
+    char w[200]; snprintf(w, sizeof w, "settings: contactor core %s, K1101 %s, LOAD+ bleed %s, shunt sign %+d, Wi-Fi password PLACEHOLDER, website password %s\n", on ? "ON" : "off", k ? "fitted" : "not fitted", k ? "fitted" : "not fitted", strcmp(v, "neg") ? 1 : -1, on ? "set" : "PLACEHOLDER"); CHECK(said(w), "not said: %s", w); CHECK(!said("hosttest-dummy-token"), "password on the console"); }
+static void t_gate_said(void) { hw.cap_f = 0.0047; NEED(ready(), "start"); hw.bus = 0; run_s(1); log_mark(); pulse_button(300); NEED(UNTIL(sig[S_CONTACT].on, 9000), "no close"); run_s(1.5); CHECK(said_since("open-fuse gate: LOAD+ after each pulse"), "not said"); const char *p = strstr(log_text(), "after each pulse"); int a = 0, b = 0; CHECK(p && sscanf(p, "after each pulse %d %d", &a, &b) == 2 && a > 100 && b > a && b < 12800, "values %d %d", a, b); }
+static void t_gate_said_open(void) { NEED(ready(), "start"); hw.f202_open = true; hw.bus = 0; run_s(2); log_mark(); pulse_button(300); run_s(8); CHECK(said_since("open-fuse gate: LOAD+ after each pulse"), "an open fuse: the reading that ended it is not said"); }
+static void t_gate_said_skip(void) { NEED(closed(), "close"); run_s(2); pulse_button(300); NEED(UNTIL(!sig[S_CONTACT].on, 2000), "no open"); run_s(3); hw.bus = hw.stack; hw.bleed_ohm = 1e7; run_s(1); log_mark(); pulse_button(300); NEED(UNTIL(sig[S_CONTACT].on, 9000), "no close: %s", js); run_s(3); CHECK(said_since("open-fuse gate skipped, LOAD+ "), "not said"); CHECK(!said_since("after each pulse"), "values without a pulse"); }
+
 /* ---- the list: name, builds ---- */
 static const struct { const char *name, *var; void (*f)(void); } L[] = {
     {"boot_healthy", " on off k1101 neg ", t_boot_healthy},
@@ -721,35 +799,64 @@ static const struct { const char *name, *var; void (*f)(void); } L[] = {
     {"off_monitor", " off ", t_off_monitor},
     {"off_bq", " off ", t_off_bq},
     {"off_x2", " off ", t_off_x2},
-    {"bu_quiet", " bu ", t_bu_quiet},
-    {"bu_cap_rly", " bu ", t_bu_cap_rly},
-    {"bu_cap_gv14", " bu ", t_bu_cap_gv14},
-    {"bu_cap_pre", " bu ", t_bu_cap_pre},
-    {"bu_cap_led", " bu ", t_bu_cap_led},
-    {"bu_backstop", " bu ", t_bu_backstop},
-    {"bu_stop", " bu ", t_bu_stop},
-    {"bu_alert", " bu ", t_bu_alert},
-    {"bu_real_cells", " bu ", t_bu_real_cells},
-    {"bu_high", " bu ", t_bu_high},
-    {"bu_por", " bu ", t_bu_por},
-    {"bu_por_otp", " bu ", t_bu_por_otp},
-    {"bu_halt", " bu ", t_bu_halt},
-    {"bu_gv14_bus", " bu ", t_bu_gv14_bus},
-    {"bu_busy", " bu ", t_bu_busy},
-    {"bu_one", " bu ", t_bu_one},
-    {"bu_otp", " bu ", t_bu_otp},
-    {"bu_otp_no_trial", " bu ", t_bu_otp_no_trial},
-    {"bu_otp_byte", " bu ", t_bu_otp_byte},
-    {"crash_abort", " rt ", crash_abort},
-    {"crash_restart", " rt ", crash_restart},
-    {"crash_ota", " rt ", crash_ota},
-    {"crash_loop", " rt ", crash_loop},
-    {"crash_cs0", " rt ", crash_cs0},
-    {"crash_cs1", " rt ", crash_cs1},
-    {"crash_core", " rt ", crash_core},
-    {"crash_abort_rly", " rt ", crash_abort_rly},
-    {"crash_loop_rly", " rt ", crash_loop_rly},
-    {"crash_abort_pre", " rt ", crash_abort_pre},
+    {"bu_quiet", " bu buotp ", t_bu_quiet},
+    {"bu_cap_rly", " bu buotp ", t_bu_cap_rly},
+    {"bu_cap_gv14", " bu buotp ", t_bu_cap_gv14},
+    {"bu_cap_pre", " bu buotp ", t_bu_cap_pre},
+    {"bu_cap_led", " bu buotp ", t_bu_cap_led},
+    {"bu_backstop", " bu buotp ", t_bu_backstop},
+    {"bu_stop", " bu buotp ", t_bu_stop},
+    {"bu_alert", " bu buotp ", t_bu_alert},
+    {"bu_real_cells", " bu buotp ", t_bu_real_cells},
+    {"bu_high", " bu buotp ", t_bu_high},
+    {"bu_por", " bu buotp ", t_bu_por},
+    {"bu_por_otp", " bu buotp ", t_bu_por_otp},
+    {"bu_halt", " bu buotp ", t_bu_halt},
+    {"bu_gv14_bus", " bu buotp ", t_bu_gv14_bus},
+    {"bu_busy", " bu buotp ", t_bu_busy},
+    {"bu_one", " bu buotp ", t_bu_one},
+    {"bu_otp", " buotp buotp-hwd ", t_bu_otp},
+    {"bu_otp_no_trial", " bu buotp buotp-hwd ", t_bu_otp_no_trial},
+    {"bu_otp_byte", " buotp buotp-hwd ", t_bu_otp_byte},
+    {"bu_hello", " bu buotp rt rt-k1101 ", t_bu_hello},
+    {"shut_time", " bu ", t_shut_time},
+    {"shut_time_held", " bu ", t_shut_time_held},
+    {"shut_time_id", " bu ", t_shut_time_id},
+    {"shut_reg2off", " bu ", t_shut_reg2off},
+    {"shut_reg2off_deaf", " bu ", t_shut_reg2off_deaf},
+    {"hwd_start", " on-hwd ", t_hwd_start},
+    {"hwd_stuck", " on on-hwd ", t_hwd_stuck},
+    {"hwd_said", " on on-hwd ", t_hwd_said},
+    {"hwd_gap", " on-hwd ", t_hwd_gap},
+    {"table_wrong", " on on-hwd ", t_table_wrong},
+    {"bu_table", " bu buotp buotp-hwd ", t_bu_table},
+    {"bu_otp_clean", " buotp buotp-hwd ", t_bu_otp_clean},
+    {"bu_hwd", " bu ", t_bu_hwd},
+    {"bu_hwd_trap", " buotp ", t_bu_hwd_trap},
+    {"bu_hwd_refused", " bu ", t_bu_hwd_refused},
+    {"bu_hwd_reg", " buotp buotp-hwd ", t_bu_hwd_reg},
+    {"bu_shunt_rate", " bu ", t_bu_shunt_rate},
+    {"bu_shunt_crc", " bu ", t_bu_shunt_crc},
+    {"bu_shunt_dead", " bu ", t_bu_shunt_dead},
+    {"bu_no_writer", " bu ", t_bu_no_writer},
+    {"settings", " on off k1101 neg ", t_settings},
+    {"gate_said", " on ", t_gate_said},
+    {"gate_said_open", " on ", t_gate_said_open},
+    {"gate_said_skip", " k1101 ", t_gate_said_skip},
+    {"crash_otp_gv14", " rt rt-k1101 ", crash_otp_gv14},
+    {"crash_otp_rly", " rt rt-k1101 ", crash_otp_rly},
+    {"crash_otp_pre", " rt rt-k1101 ", crash_otp_pre},
+    {"crash_inv", " rt-k1101 ", crash_inv},
+    {"crash_abort", " rt rt-k1101 ", crash_abort},
+    {"crash_restart", " rt rt-k1101 ", crash_restart},
+    {"crash_ota", " rt rt-k1101 ", crash_ota},
+    {"crash_loop", " rt rt-k1101 ", crash_loop},
+    {"crash_cs0", " rt rt-k1101 ", crash_cs0},
+    {"crash_cs1", " rt rt-k1101 ", crash_cs1},
+    {"crash_core", " rt rt-k1101 ", crash_core},
+    {"crash_abort_rly", " rt rt-k1101 ", crash_abort_rly},
+    {"crash_loop_rly", " rt rt-k1101 ", crash_loop_rly},
+    {"crash_abort_pre", " rt rt-k1101 ", crash_abort_pre},
 };
 
 static bool stop, times; static int jobs = 1;
@@ -764,9 +871,9 @@ static int harvest(job_t *j, int n, int *left) {             /* wait for one chi
 int main(int c, char **v) {
     int a = 1; for (; a < c && v[a][0] == '-'; a++) { if (v[a][1] == 'v') ht_verbose = true; if (v[a][1] == 'x') stop = true; if (v[a][1] == 't') times = true; if (v[a][1] == 'j') jobs = atoi(v[a] + 2); }
     if (a >= c || !model_load(v[a])) { fprintf(stderr, "usage: hosttest [-v] [-x] [-t] [-jN] FIRMWARE.so [name-prefix ...] [~skip ...]\n"); return 2; }
-    char w[16]; snprintf(w, sizeof w, " %s ", model_variant()); int ran = 0, bad = 0, left = 0; job_t j[64] = {0}; if (jobs < 1 || jobs > 64) jobs = 1;
+    char w[16]; snprintf(w, sizeof w, " %s ", model_variant()); const bool onw = !strcmp(model_variant(), "on-hwd");   /* everything "on" is asked runs again with the BQ's host watchdog live */ int ran = 0, bad = 0, left = 0; job_t j[64] = {0}; if (jobs < 1 || jobs > 64) jobs = 1;
     for (size_t i = 0; i < sizeof L / sizeof *L; i++) {
-        if (!strstr(L[i].var, w)) continue;
+        if (!strstr(L[i].var, w) && !(onw && strstr(L[i].var, " on "))) continue;
         bool pick = true, none = true, skip = false; for (int k = a + 1; k < c; k++) { if (v[k][0] == '~') skip |= !strcmp(L[i].name, v[k] + 1); else { if (none) pick = none = false; pick |= !strncmp(L[i].name, v[k], strlen(v[k])); } }
         if (!pick || skip) continue;
         while (left >= jobs) bad += harvest(j, jobs, &left);
@@ -774,7 +881,7 @@ int main(int c, char **v) {
         int s = 0; while (j[s].p) s++;
         int fd[2]; if (pipe(fd)) return 2;
         fflush(stdout); const pid_t p = fork();
-        if (!p) { signal(SIGALRM, SIG_DFL); alarm(120); const struct itimerval it = {{0, 100000}, {0, 100000}}; setitimer(ITIMER_VIRTUAL, &it, NULL); model_reset(); L[i].f(); if (breach()[0]) fail("rule broken: %s", breach()); if (fails && write(fd[1], why, strlen(why)) < 0) return 3; fflush(stdout); _exit(fails ? 1 : 0); }
+        if (!p) { signal(SIGALRM, SIG_DFL); alarm(120); const struct itimerval it = {{0, 100000}, {0, 100000}}; setitimer(ITIMER_VIRTUAL, &it, NULL); model_reset(); L[i].f(); if (breach()[0]) fail("rule broken: %s", breach()); if (onw && hw.bq.hwd_trips) { char q[64]; snprintf(q, sizeof q, " %s ", L[i].name); if (!strstr(HWD_MAY, q)) fail("the BQ heard nothing for 2 s"); } if (fails && write(fd[1], why, strlen(why)) < 0) return 3; fflush(stdout); _exit(fails ? 1 : 0); }
         close(fd[1]); j[s] = (job_t){.p = p, .fd = fd[0], .i = (int)i}; clock_gettime(CLOCK_MONOTONIC, &j[s].t0); left++; ran++;
     }
     while (left) bad += harvest(j, jobs, &left);

@@ -18,7 +18,11 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "nvs_flash.h"
+#if CONFIG_BMS_HWD
+#include "otp_table_hwd.h"
+#else
 #include "otp_table.h"
+#endif
 #include "pc_led.h"
 #include "pins.h"
 #include "shunt_proto.h"
@@ -69,7 +73,7 @@ bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]) {    /* Alarm Status 0x62
     return bq_rd(0x03, &ss[0]) && bq_rd(0x05, &ss[1]) && bq_rd(0x07, &ss[2]);
 }
 bool hal_bq_alarm_clear(uint16_t bits) { return bq_wr(0x62, (uint8_t)bits) && bq_wr(0x63, (uint8_t)(bits >> 8)); }   /* only after the fault is logged */
-static uint8_t dm_len(uint16_t a) { for (size_t i = 0; i < sizeof OTP / sizeof *OTP; i++) if (OTP[i].a == a) return OTP[i].n; return 1; }
+static uint8_t dm_len(uint16_t a) { for (size_t i = 0; i < sizeof OTP / sizeof *OTP; i++) if (OTP[i].a == a) return OTP[i].n; return a == 0x92B2 ? 2 : 1; }   /* 0x92B2: HWD Delay, only in the HWD table but read by both builds */
 void hal_wdt_feed(void);
 /* wait until the BQ has answered subcommand or data-memory address a: 0x3E/0x3F read 0xFF until then (TRM 3.1). Most take 400 to 660 us (table 9-2, "approximate"), so up to 5 polls 1 ms apart.
    A busy wait on purpose: one tick is 0 to 10 ms, too short on some starts (E_OTP on a healthy board), and two would stretch the 10 ms loop to 30 */
@@ -299,14 +303,14 @@ static void h_led(void *c, bool en, bool frames) {                      /* self-
     gpio_set_level(P_LED_EN, 1); vTaskDelay(pdMS_TO_TICKS(LED_ON_US / 1000) + 1); memset(s_px, 0, sizeof s_px); led_send(); s_led_on = true;   /* 2 ticks = 10-20 ms; 1 tick could be 0 */
 }
 /* shunt: SPI mode 0, 500 kHz, CS manual with 10 us each side (shunt.c); replies come one frame late, so a first reply is discarded. "ma" is the module's own number before calibration */
-static spi_device_handle_t s_sh; static bool s_sh_ok; static sh_echo_t s_echo;
+static spi_device_handle_t s_sh; static bool s_sh_ok; static sh_echo_t s_echo; static uint8_t s_sh_rx[SH_LEN];   /* the last reply, also for `shunt rate` */
 static bool sh_xfer(const uint8_t *tx, uint8_t *rx, size_t n) {
     uint8_t dummy[11] = {0}; spi_transaction_t t = {.length = n * 8, .tx_buffer = tx, .rx_buffer = rx ? rx : dummy}; gpio_set_level(P_SH_NSS, 0); esp_rom_delay_us(10); bool ok = spi_device_polling_transmit(s_sh, &t) == ESP_OK; esp_rom_delay_us(10); gpio_set_level(P_SH_NSS, 1); esp_rom_delay_us(50); return ok;
 }
 static bool h_shunt(void *c, int *ma, bool *oc) {
     (void)c; *oc = gpio_get_level(P_SH_OC);                 /* TBD: polarity of SH_OC (bench) */
     if (!s_sh_ok) { s_sh_ok = sh_xfer(SH_WAKE, NULL, sizeof SH_WAKE); esp_rom_delay_us(2000); for (int i = 0; i < 7 && s_sh_ok; i++) { s_sh_ok = sh_xfer(SH_INIT[i], NULL, SH_LEN); esp_rom_delay_us(2000); } if (s_sh_ok) { s_sh_ok = sh_xfer(SH_READ, NULL, SH_LEN); esp_rom_delay_us(2000); } }
-    uint8_t rx[SH_LEN]; int32_t v = 0; if (!s_sh_ok || !sh_xfer(SH_READ, rx, SH_LEN) || !sh_parse(rx, &v) || sh_echo(&s_echo, rx, (uint32_t)(esp_timer_get_time() / 1000))) { s_sh_ok = false; return false; }   /* any bad frame: re-init next time */
+    uint8_t *rx = s_sh_rx; memset(rx, 0xFF, SH_LEN); int32_t v = 0; if (!s_sh_ok || !sh_xfer(SH_READ, rx, SH_LEN) || !sh_parse(rx, &v) || sh_echo(&s_echo, rx, (uint32_t)(esp_timer_get_time() / 1000))) { s_sh_ok = false; return false; }   /* any bad frame: re-init next time */
     *ma = v; return true;
 }
 
@@ -388,6 +392,8 @@ void hal_bu_out(int which, bool on) {                       /* 0 none, 1 PRE (Q9
 void hal_bu_pre_static(void) {                              /* step 14: PRE_EN1 on, pump pin held high (no switching): Q901 must not conduct */
     gpio_set_level(P_PRE_EN1, 1); pump_high();
 }
+void hal_bu_shunt_raw(uint8_t rx[8]) { memcpy(rx, s_sh_rx, SH_LEN); }   /* what the last call of the shunt function saw; all FF = no reply */
+bool hal_bu_pin(int which) { static const int8_t P[] = {P_PRE_EN1, P_GV14_EN, P_CHG_RLY, P_LED_EN}; return which >= 1 && which <= 4 && gpio_get_level(P[which - 1]); }   /* what the pin really does: the outputs are INPUT_OUTPUT */
 void hal_bu_all_low(void) { const int p[] = {P_GV14_EN, P_CHG_RLY, P_PRE_EN1, P_LED_EN, P_INV_SET, P_INV_RESET}; for (size_t i = 0; i < sizeof p / sizeof *p; i++) gpio_set_level(p[i], 0);
                             s_led_on = false; pump_stop(); gpio_set_level(P_PRE_PUMP, 0); }   /* s_led_on: or the next `led on` would find the rail "already on" and leave it off */
 int hal_bu_adc(int ch) { return adc_mv(ch); }

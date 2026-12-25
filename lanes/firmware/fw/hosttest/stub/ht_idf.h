@@ -52,7 +52,7 @@ typedef uint32_t TickType_t; typedef int BaseType_t; typedef unsigned UBaseType_
 #define pdTRUE 1
 #define pdFALSE 0
 #define pdPASS 1
-void vTaskDelay(TickType_t t); void vTaskPrioritySet(TaskHandle_t t, UBaseType_t p); TaskHandle_t xTaskGetCurrentTaskHandle(void);
+void vTaskDelay(TickType_t t); void vTaskPrioritySet(TaskHandle_t t, UBaseType_t p); TaskHandle_t xTaskGetCurrentTaskHandle(void); TickType_t xTaskGetTickCount(void);
 BaseType_t xTaskCreatePinnedToCore(TaskFunction_t f, const char *n, uint32_t stack, void *arg, UBaseType_t prio, TaskHandle_t *h, BaseType_t core);
 SemaphoreHandle_t xSemaphoreCreateMutex(void); BaseType_t xSemaphoreTake(SemaphoreHandle_t m, TickType_t t); BaseType_t xSemaphoreGive(SemaphoreHandle_t m);
 typedef int portMUX_TYPE;
@@ -66,7 +66,7 @@ void ht_critical(int in);
 typedef void (*esp_timer_cb_t)(void *); typedef struct ht_timer *esp_timer_handle_t;
 typedef struct { esp_timer_cb_t callback; void *arg; int dispatch_method; const char *name; bool skip_unhandled_events; } esp_timer_create_args_t;
 int64_t esp_timer_get_time(void); uint64_t esp_rtc_get_time_us(void); esp_err_t esp_timer_create(const esp_timer_create_args_t *a, esp_timer_handle_t *h);
-esp_err_t esp_timer_start_once(esp_timer_handle_t h, uint64_t us); esp_err_t esp_timer_stop(esp_timer_handle_t h); bool esp_timer_is_active(esp_timer_handle_t h);
+esp_err_t esp_timer_start_once(esp_timer_handle_t h, uint64_t us); esp_err_t esp_timer_start_periodic(esp_timer_handle_t h, uint64_t us); esp_err_t esp_timer_delete(esp_timer_handle_t h); esp_err_t esp_timer_stop(esp_timer_handle_t h); bool esp_timer_is_active(esp_timer_handle_t h);
 void esp_rom_delay_us(uint32_t us); uint32_t esp_random(void);
 typedef enum { ESP_RST_UNKNOWN, ESP_RST_POWERON, ESP_RST_EXT, ESP_RST_SW, ESP_RST_PANIC, ESP_RST_INT_WDT, ESP_RST_TASK_WDT, ESP_RST_WDT, ESP_RST_DEEPSLEEP, ESP_RST_BROWNOUT, ESP_RST_SDIO, ESP_RST_USB, ESP_RST_JTAG } esp_reset_reason_t;
 esp_reset_reason_t esp_reset_reason(void); void esp_restart(void) __attribute__((noreturn));
@@ -147,5 +147,5 @@ time_t ht_time(time_t *t); int ht_settimeofday(const struct timeval *tv, const v
 /* console */
 typedef struct { uint32_t tx_buffer_size, rx_buffer_size; } usb_serial_jtag_driver_config_t;
 #define USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT() {256, 256}
-esp_err_t usb_serial_jtag_driver_install(usb_serial_jtag_driver_config_t *c); int usb_serial_jtag_read_bytes(void *b, uint32_t n, TickType_t t);
+esp_err_t usb_serial_jtag_driver_install(usb_serial_jtag_driver_config_t *c); int usb_serial_jtag_read_bytes(void *b, uint32_t n, TickType_t t); int usb_serial_jtag_write_bytes(const void *b, size_t n, TickType_t t);
 #endif

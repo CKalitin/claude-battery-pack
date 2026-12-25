@@ -36,10 +36,10 @@ typedef struct { bool sample_ok, alert; int cell_mv[4], stack_mv, load_mv; bool 
 typedef struct { bu_out_t on; uint32_t on_t, pre_off_t; bool pre_used, id_ok, ram_ok, sim_ok, full_ok, no_wd, chk_bad; bu_reg2_t reg2; } bu_t;   /* sim_ok: latched until a BQ reset (bu_sim_clear). no_wd: the time-limit backstop is missing, no output may switch on.
    chk_bad: a simulator check was cut short or the COV threshold is not known to be back: no proof and no output until a BQ reset. chk_bad and reg2 end when a POR is seen */
 typedef enum { BU_OK = 0, BU_REF_NOSAMPLE, BU_REF_ALERT, BU_REF_CELLS, BU_REF_BUSY, BU_REF_COOL, BU_REF_BAD,
-               BU_REF_BUILD, BU_REF_NO_ID, BU_REF_NO_RAM, BU_REF_CONFIRM, BU_REF_BPLUS, BU_REF_CHECK, BU_REF_STIFF, BU_REF_SEC, BU_REF_BUS, BU_REF_WD, BU_REF_CUT, BU_REF_REG2, BU_REF_LOAD, BU_RES_N } bu_res_t;
+               BU_REF_BUILD, BU_REF_NO_ID, BU_REF_NO_RAM, BU_REF_CONFIRM, BU_REF_BPLUS, BU_REF_CHECK, BU_REF_STIFF, BU_REF_SEC, BU_REF_BUS, BU_REF_WD, BU_REF_CUT, BU_REF_REG2, BU_REF_LOAD, BU_REF_HWD, BU_RES_N } bu_res_t;
 typedef enum { BU_C_BAD = 0, BU_C_IN, BU_C_ADC, BU_C_BQ_ID, BU_C_BQ_RAM, BU_C_BQ_ST, BU_C_OTP_CHECK, BU_C_OTP_WRITE, BU_C_REG2WRONG,
                BU_C_REG2_ON, BU_C_REG2_OFF, BU_C_OUT, BU_C_PRE, BU_C_LED_ON, BU_C_LED_OFF, BU_C_NTC, BU_C_TEST, BU_C_AC, BU_C_INV,
-               BU_C_SHUNT, BU_C_IMD, BU_C_OFF, BU_C_STOP, BU_C_RD, BU_C_CAL_SHOW, BU_C_CAL_SET, BU_C_CAL_CLEAR, BU_C_CRASH, BU_C_SHUT, BU_C_CFGUP } bu_cmd_t;   /* rd <hex>: raw 16-bit BQ data-memory read (debug, pcb) */
+               BU_C_SHUNT, BU_C_IMD, BU_C_OFF, BU_C_STOP, BU_C_RD, BU_C_CAL_SHOW, BU_C_CAL_SET, BU_C_CAL_CLEAR, BU_C_CRASH, BU_C_SHUT, BU_C_CFGUP, BU_C_SHUNT_RATE, BU_C_HWD, BU_C_SHUT_TIME } bu_cmd_t;   /* shut time: n = 0, shut reg2off: n = 1. shunt rate [minutes]: n = 1 to 60, 10 if left out, 0 = not a number in that range. rd <hex>: raw 16-bit BQ data-memory read (debug, pcb) */
 /* crash <how> <gv14|rly|pre>: n = how (only in the reset-test build, runtime-safety.md §11) */
 typedef enum { CR_ABORT = 0, CR_LOOP, CR_CS0, CR_CS1, CR_CORE, CR_RESTART, CR_OTA, CR_N } bu_crash_t;
 typedef struct { bu_cmd_t c; bu_out_t out; int n; bool otp_confirm; char name[16]; long val; } bu_line_t;   /* name, val: cal commands */
@@ -66,6 +66,12 @@ bu_res_t bu_otp_req(const bu_t *b, const bu_in_t *in, bool otp_build, bool confi
 void bu_mark_id(bu_t *b, int device_no);                               /* step 7 result: OTP needs 0x7695 this power-up */
 void bu_mark_ram(bu_t *b, bool all_rows_read_back);
 void bu_mark_sec(bu_t *b, int sec);                                    /* Battery Status SEC1:0 (TRM 12.2.16): 1 = FULLACCESS; data memory and OTP need it (pcb) */                    /* step 8 result: OTP needs a full RAM trial this power-up */
+/* BQ host watchdog (bq76952.md 7.4). The OTP write burns what stands in the BQ's RAM, and `bq ram` of the normal table does not put 0x92B2 back after `bq hwd`:
+   so all three must read as this build intends before `otp check` and `otp write`. -1 = not read */
+#define BU_HWD_EN  0x9263u                                                  /* Enabled Protections C: 0x02 = HWDF */
+#define BU_HWD_S   0x92B2u                                                  /* HWD Delay, 2 bytes, s */
+#define BU_HWD_REG 0x9238u                                                  /* HWD Regulator Options: anything but 0 could switch REG1, and so the ESP32, off (TRM 5.2.16) */
+bool bu_hwd_ok(bool hwd_build, int en, int s, int reg);
 const char *bu_res_name(bu_res_t r);
 /* Scripted steps (pcb 2026-12-16): every measured value is judged against bringup.md's window; a FAIL in a "stop" step ends the run */
 typedef struct { int step; const char *what; int lo, hi; bool stop; } bu_win_t;
