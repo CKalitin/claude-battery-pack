@@ -335,7 +335,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 **Before:** 13.5 and 13.6 done, and at least half full. Straight after 13.8 it is, even if the page doesn't know the charge. Lid on, fan running, room at a normal temperature, wall cord **out**. <!-- src: README 20: lid on, from 50 % or more -->
 
 1. Contactor closed, load plugged in, its switch off. Read everything once: line 0.
-2. **First 100 W for 5 min, then 200 W for 5 min.** Each time add up the four pairs and take away the page's voltage, with its sign. Look at it several times and write down the largest gap.
+2. **First 100 W for 5 min, then 200 W for 5 min.** Each time add up the four pairs and take away the page's voltage, with its sign. If the page shows "largest gap since closing", write that down instead: it catches every peak. ⚠️ The firmware agent is still building it. Until then look several times and take the largest. The load should add about 0.07 to 0.16 V at 400 W ⚠️ (estimate, not measured). <!-- firmware 2158: 35 to 40 A x 2 to 4 mohm; round 6 -->
 
    | Load | Pairs added up minus the page's voltage, V |
    |---|---|
@@ -363,7 +363,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 | 60 | | | | | | | | |
 
 4. Feel the lid, the SB175 and the wall round it at 15, 30 and 60 min. Warm is fine.
-   At minutes 0, 10, 30 and 60 work out the same gap again: `____ / ____ / ____ / ____ V`. At most 0.5 V, either way. **Over 0.5 V, or the pack opens with fault 17: load off, stop, and tell the firmware agent.** It opens by itself after 1 s over 0.6 V. The inverter's ripple could push the two readings apart; nobody has measured it. ⚠️ Four looks can miss a short peak. The page doesn't show the largest gap yet; the firmware agent has been asked for it. <!-- src: bench-checks.md 34 (b), pcb 2155; bringup-fw.md item 13; pack_core.h PC_SUM_MS 1000; firmware 2153 -->
+   At minutes 0, 10, 30 and 60 work out the same gap again: `____ / ____ / ____ / ____ V`. At most 0.5 V, either way. **Over 0.5 V, or the pack opens with fault 17: load off, stop, and tell the firmware agent.** It opens by itself after 1 s over 0.6 V. The inverter's ripple could push the two readings apart; nobody has measured it. ⚠️ Four looks can miss a short peak, so use the page's largest gap as soon as it exists. <!-- src: bench-checks.md 34 (b), pcb 2155; bringup-fw.md item 13; pack_core.h PC_SUM_MS 1000; firmware 2153 -->
 5. After 60 min: load off, wait 5 min, contactor open.
 6. Note how far each pair fell below the others under load. The one that falls most is the weakest pair or the worst joint: pair `____`, `____ mV`.
 
