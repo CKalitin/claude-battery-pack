@@ -744,6 +744,7 @@ Lines 1 to 3 are already done if you come from 7.23.
 | The last `bq ram`, since the last power-off | every line `ok` | ____ |
 | Boot line | `OTP writer in this build: YES` | ____ |
 | The watchdog trial in 7.23 has a result | passed or failed | ____ |
+| The settings list for this image, `7.3` or `7.4`, has been cleared for writing: every value checked against the chip maker's manual by a fresh reviewer | yes. ⚠️ Not yet, on 25 December: ask ops | ____ |
 | `rd 9263`, last two digits | trial failed: 00. Passed, second image: 02 | ____ |
 | `rd 92B2` | trial failed: 0x003C. Passed, second image: 0x0002 | ____ |
 | Simulator on J201, no cell connected anywhere | yes | ____ |
@@ -1294,7 +1295,11 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 4. Orange ring under 1 V. Press the button short. The output comes on. **Hands off.** After about 2 s it hangs by itself. ⚠️ Never run on a board. <!-- firmware 2023 and 2153: wait shortened from 10 s to 2 s, on master since f5a4fbae --> Read the time from channel 1's last edge to channel 2 falling.
 5. As soon as the scope has the trace, and **within 60 s**, hold the quick drain across the bank for 20 s, then take it off. The orange ring must then read under 1 V: ____. With the bank still charged, the precharge part of the self-test stays open and the board refuses every press until you drain it. ⚠️ From the firmware's computer model, not measured. **Leave the button alone.** <!-- firmware 2023, corrected by firmware 2134: no weld fault; bringup.md table: 20 s -->
 6. Wait until 60 s are over since the hang. Both signals stay low, apart from pulses of at most 50 ms right after the restart. Then press again: it closes. If it refuses, wait a few seconds and press once more: the self-test may just be repeating a part. That run ends in a hang too.
-   **After each restart also read the console** (hang and hangint only). Mains wire off: no line `contactor: to be checked`. Mains wire on, line 8: a line `contactor opened while charging` that ends in `ff`: ____. Anything else, or `fc` at the end: safe, but tell the firmware agent. <!-- bench-checks.md 35 (b) -->
+   **Does the processor's memory survive a hang?** Read the console twice, for hang and hangint only: <!-- bench-checks.md 35 (b), pcb 2192 -->
+   - **At the start before the hang:** no line `contactor: to be checked`. Switching the supply off counts as a loss of power, so it can be there. Then clear it first: mains wire off, contactor output off. The self-test has just charged the bank, so the orange ring reads over 10 V: ____. Leave it so for 5 s. The board then sees that the charger relay is open. Now drain the bank as in line 5, put the mains wire on if this run needs it, and only then press. ⚠️ Read from the code, not tried. <!-- pc_lock.c: PC_LOCK_CHECK is cleared with the output off, LOAD+ apart from AC_SENSE for PC_LOCK_SEE_MS -->
+   - **After the hang, mains wire off:** no such line. ____ ____
+   - **After the hang, mains wire on (line 8):** two lines, `contactor: to be checked …` and `contactor opened while charging …`, which ends in `ff`. ____ ____
+   - The first line alone, or the first line with the mains wire off: the memory was lost. That is safe, but tell the firmware agent.
 7. Always leave **more than 60 s** between two hangs. Three within 60 s lock the board with `E_BOOT`.
 8. The same with **hangint**. Then both once more with mains present, so that the relay is on: join C05's **white** wire to supply +, 12.8 V. The page must show mains. If it doesn't, turn the supply up slowly, **13.2 V at most**, and tell the firmware agent. Take the wire off again afterwards. <!-- firmware 2023: threshold 12.0 V at that wire. It allows 14.4 V, but bringup.md 21b caps B+ at 13.2 V, one supply here -->
 9. The same with **hangpre**, channel 2 on R903. It hangs during the precharge, 50 ms after its start. Then once more with channel 2 on the orange ring: it stops rising within 45 ms of the hang, at about 11 V ⚠️ (calculated): ____ <!-- pcb 2043 -->
