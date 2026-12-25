@@ -2,6 +2,10 @@
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
 ## 2026-12-24
+- **What he takes off the build list, and his own estimate** (chat, 21:52, dictated): "Open and count parcels. I do that on my own anyway. Inspect and measure the cells. I already did that."; tests of charger, inverter, fuses and fan: "I can't do that without the goddamn equipment"; "copper shell power bay both decks that's like two hours of assembly", "cell module yeah that's like another two hours", decks and bay into the shell and wiring "two hours it's fine", mains and lid "like two hours", first power and cleaning up "like half an hour".
+  - Parcels and the cell inspection don't count as build time. The eight cells are still metered once right before the bars go on, because a turned cell is a dead short.
+  - His sum is about 8.5 h; the untimed independent estimate for the same groups is 23.9 h of work shared by two people. The first real timing decides.
+- **The wired unit (deck 1, power bay, deck 2)** (chat, 21:52): "Yeah, redesign and having the decks and power bay as one unit is pretty interesting. Tell me more about that. Give me some diagrams". Interest, not yet a decision. Pictures: `docs/build-plan/one-night/evening/fig/`.
 - **Charger and inverter stay inside the pack** (chat, 21:34): "What the fuck? They sit inside obviously? Why ask such a stupid question. Reevaluate your entire thought process."
   - Asked in error: it was already a requirement. Rule: a fixed requirement is never offered as a trade for build time. Outside version dropped.
   - His one-night requirement stands and isn't met yet. A fresh first-principles study runs since 21:37; the SendCutSend order waits for its first answer.
