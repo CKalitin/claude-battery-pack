@@ -36,17 +36,17 @@ typedef struct {
     bool ever_opened, retried;
     int drop_scans; uint32_t t_drop;
     uint32_t t_uv, t_hot, t_over, t_weld; bool uv_on, hot_on, over_on, weld_on;
-    uint32_t t_prev, t_pre_last; double burst_as2;               /* C1 budget used, A²·s above the continuous limit */
+    uint32_t t_prev, t_pre_last; double burst_as2;               /* C1 budget used, A²·s above the continuous limit; runs in every state, kept over opens and pc_clear */
     st_code_t pending; bool pending_latch, rly_hold;
     bool bus_good, skipped; int gate_n;
     uint32_t full_stops;            /* count of real full stops (stack >= 14.1 V, taper < 5 A, 60 s): the charge estimate's 100 % anchor. Not O1, not the dead-charger float (soc review M2) */         /* bus_good: the last close was confirmed (a real bus behind F202): only then may a held-up LOAD+ skip the gate (weld-rule review BLOCKER) */
     /* charging (§6) */
     bool chg_on, chg_full, chg_hot, chg_latched, ac_ok, cov_watch, dead_once, dead_check, stop_hold, rly_was_on;
-    uint32_t t_rly, t_rly_open, t_stop, t_hv, t_ext, t_full, t_dead, t_dead_stop, t_ov, t_oc, t_cov, t_mis; int cov_mv; const char *chg_why;   /* why the inverter-off step runs */
+    uint32_t t_rly, t_rly_open, t_stop, t_hv, t_ext, t_full, t_dead, t_dead_stop, t_ov, t_oc, t_cov, t_mis, t_lost; int cov_mv; const char *chg_why;   /* why the inverter-off step runs */
     const char *why;                /* last refusal or trip reason, for /status */
 } pc_t;
 
-typedef struct { uint8_t outs; bool pump_kick; bool inv_off; uint16_t pump_ms; } pc_out_t;   /* pump_ms: burst length for this kick, 0 = the standard 45 ms */   /* inv_off: pulse K1101 to "inverter off" now */   /* outs: OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN levels; pump_kick: start one ≤ 45 ms burst now */
+typedef struct { uint8_t outs; bool pump_kick; bool inv_off; uint16_t pump_ms; bool inv_on; } pc_out_t;   /* inv_on: pulse K1101 to "inverter on" now */   /* pump_ms: burst length for this kick, 0 = the standard 45 ms */   /* inv_off: pulse K1101 to "inverter off" now */   /* outs: OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN levels; pump_kick: start one ≤ 45 ms burst now */
 
 void pc_init(pc_t *p);
 pc_out_t pc_step(pc_t *p, const pc_in_t *in);
@@ -93,6 +93,7 @@ _Static_assert(PC_OPERATE_MS + 20 < 45, "CLOSING never re-arms: the burst starte
 #define PC_CONT_A          175      /* SB175 connector; EVE 1C = 210 A */
 #define PC_BURST_CAP_A     300      /* MRBF 250 A main fuse: decided by Chris, MB-21 "Decision: A" (2026-12-03), 300 A / 30 s, no hardware change (spec §8) */
 #define PC_BURST_S         30
+#define PC_BURST_FULL_AS2  (((double)PC_BURST_CAP_A * PC_BURST_CAP_A - (double)PC_CONT_A * PC_CONT_A) * PC_BURST_S)   /* the budget used up at the highest limit: 58 s of rest at 175 A, 72 s at 157 A */
 #define PC_OVER_MS         1000     /* above the burst limit this long: open */
 #define PC_BREAK_MAX_A     400      /* GV14 break chart ends here: C1 waits for |I| ≤ 400 A (Q-6 proposal) */
 #define PC_INV_OFF_MS      100
@@ -116,6 +117,7 @@ _Static_assert(PC_OPERATE_MS + 20 < 45, "CLOSING never re-arms: the burst starte
 #define PC_C2_MA           25000    /* C2: charge over 25 A for 2 s, latched (charger is 20 A) */
 #define PC_C2_MS           2000
 #define PC_RLY_SETTLE_MS   50
+#define PC_RLY_ALERT_MS    200      /* an unread ALERT explains a dropped relay this long: polled every 100 ms, then one pass of the 1 Hz part. A real mismatch: E_RLY 50 ms later, 250 ms in all ⚠️ bench: length of a pass */
 #define PC_COV_RISE_MV     20       /* O2: max cell still rising 5 s after a BQ COV stop */
 #define PC_COV_WATCH_MS    5000
 #define PC_HV_MV           3650     /* B1 (charge review): any cell at/over this for PC_HV_MS opens the GV14, latched, whatever the relay command (external source, welded relay) */

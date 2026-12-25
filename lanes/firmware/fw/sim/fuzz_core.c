@@ -23,7 +23,7 @@ int main(int argc, char **argv) {
         pc_t p; pc_init(&p); pc_bus_charged(&p, 0);
         pc_in_t in = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1, .k1101_fitted = (seq & 1), .loadp_bleed = (seq & 2), .ac_sense = (seq & 4)};
         int ep = EP_NONE, ep_end = 0, ep_cell = 0, ep_next = span(300, 1500);   /* first episode 3-15 s in, after a close */
-        uint8_t prev_outs = 0; pc_state_t before; int hv_ms = 0, hot_ms = 0, q_ms = 0, inv_ms = 0, prev_big = 0, off_pending = 0; uint32_t off_at = 0;
+        uint8_t prev_outs = 0; bool inv = false; pc_state_t before; int hv_ms = 0, hot_ms = 0, q_ms = 0, inv_ms = 0, prev_big = 0, off_pending = 0; uint32_t off_at = 0;
         for (int k = 0; k < STEPS; k++) {
             in.now_ms = 10u * (unsigned)(k + 1);
             if (ep == EP_NONE && k >= ep_next) { ep = span(1, EP_N - 1); ep_end = k + span(50, 600); ep_cell = span(0, 3); }
@@ -60,6 +60,8 @@ int main(int argc, char **argv) {
             if (p.state == PC_FAULT && chance(3)) pc_clear(&p);
             before = p.state;
             const pc_out_t o = pc_step(&p, &in); checks++;
+            inv = in.k1101_fitted && (o.inv_on || (inv && !o.inv_off)); if (inv && p.state != PC_CLOSED) BAD(seq, k, "inverter remote on outside CLOSED");
+            if (in.k1101_fitted ? p.state == PC_CLOSED && !inv : o.inv_on || o.inv_off) BAD(seq, k, "inverter remote off in CLOSED, or pulsed without K1101");
             const int gv = !!(o.outs & OUT_GV14_EN), rly = !!(o.outs & OUT_CHG_RLY_EN), q = !!(o.outs & OUT_Q901);
             cov[p.state & 15]++; gv_on += gv; rly_on += rly;
             const int big = in.current_ma > 400000 || in.current_ma < -400000, exempt = big || prev_big; prev_big = big;

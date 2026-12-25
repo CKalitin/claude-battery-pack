@@ -179,6 +179,6 @@ static bool h_shunt(void *c, int *ma, bool *oc) { pack_sim_t *s = c; if (s->shun
 static void h_shutdown(void *c) { pack_sim_t *s = c; sim_step(s, 1000); s->shutdown = 1; }
 
 st_hal_t sim_hal(pack_sim_t *s) {
-    st_hal_t h = {s, h_otp_read, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button, h_inv, h_led, h_shunt, h_shutdown};
+    st_hal_t h = {s, h_otp_read, h_otp_expect, h_sample, h_pulse, h_restore, h_set, h_inputs, h_delay, h_reg2, h_button, h_inv, h_led, h_shunt, h_shutdown, NULL};
     return h;
 }

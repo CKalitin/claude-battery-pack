@@ -18,3 +18,5 @@ hist_24h.bin
 hist_coarse.json
 hist_empty.json
 hist_fine.json
+demo_limits
+test_weldwait
