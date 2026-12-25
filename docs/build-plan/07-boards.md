@@ -113,7 +113,7 @@ Then wrap Kapton over the bare gold contacts of the tail, both faces. It stays o
 
 1. Write "SIMULATOR" on this flex in large letters. It must never end up in the pack.
 2. Bake it as in 7.1.
-3. Solder thermistors at **TH1, TH3, TH4 and TH5**. Leave **TH2 empty** for now: step 7.23 needs one missing thermistor. It must be TH1, TH2 or TH3, because only those three go to the protection chip. <!-- netlist: NTC1 TS1, NTC2 TS3, NTC3 DFETOFF; NTC4/5 to ESP32 only -->
+3. Solder thermistors at **TH1, TH3, TH4 and TH5**. Leave **TH2 empty** for now: step 7.23 needs one missing thermistor. It must be TH1, TH2 or TH3, because only those three go to the protection chip. <!-- netlist: NTC1 TS1, NTC2 TS3, NTC3 DFETOFF; NTC4/5 to ESP32 only --> Instead, solder a **thin wire, about 100 mm, to each of TH2's two pads**. Step 7.23 clips test resistors to them. The two bare ends must not touch each other.
 4. Solder one 1 kΩ resistor from ring T1 to ring T2, one from T2 to T3, one from T3 to T4, one from T4 to T5.
 5. Solder the black wire to ring T1 and the red wire to ring T5.
 6. Tape the whole flex to a piece of cardboard, tail hanging free, so that no ring touches anything.
@@ -640,14 +640,28 @@ The design also asks for this at a weak 4.75 V USB source. You have none, so not
 ![J201: lever up, tail in, lever down, with pin 1](fig/j201_lever.png)
 
 ### 7.23 Bring-up step 8, part 2: do the protections trip?
-*60 min ⚠️ · live: 12.8 V on C02, the simulator and both loads · needs C04 and C05*
+*85 min ⚠️ · live: 12.8 V on C02, the simulator and both loads · needs C04 and C05*
 
 **Why:** each protection cuts a hardware signal, not a line of software. DDSG allows the contactor, DCHG the charger relay. You measure the signals themselves.
 
 Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the board). **DCHG** is the left pad of R1003 (left half, below the relay transistors). Their right pads are ground. "High" is about 5 V, "low" about 0 V. <!-- both switch between REG2 and GND, 100 k to GND -->
 
-1. TH2 is still missing on the simulator. Read DCHG. It must be **low**: an open thermistor forbids charging. Reading: ____
-2. Off. Unplug J201 (one mating). Solder the last thermistor at TH2. Check it as in 7.2. Plug J201 in again (one more). Count: ____ Then put both load resistors on, 7.24, lines 1 to 3. Supply limit **2 A**.
+1. TH2 is still missing on the simulator, its two wires apart. Read DCHG. It must be **low**: an open thermistor forbids charging. Reading: ____
+   **Then: does the chip read temperature right?** The chip maker's own curve suggests that it reads about 3 °C too low. The stop for hot cells, meant for 53 °C, would then act at about 57 °C, and the cells' limit for charging is 55 °C. <!-- bench-checks.md 36; reviews/otp-list-2026-12-25.md M1 -->
+   - Have ready: a 10 kΩ, and three loose 1 kΩ. They're free until 7.23a. Two 1 kΩ in series make 2.0 kΩ, three make 3.0 kΩ. Measure each value with the meter before you clip it on.
+   - Clip each value in turn between TH2's two wires. Wait 5 s, type `ntc`, and write down **TS3**. It is in tenths of a degree: 226 is 22.6 °C. Ignore PASS and FAIL here: the console assumes 25 °C.
+
+   | On TH2's wires | Measured | TS3 should read | TS3 | DDSG | DCHG |
+   |---|---|---|---|---|---|
+   | 10 kΩ | ____ kΩ | 226 | ____ | high: ____ | high: ____ |
+   | 3.0 kΩ | ____ kΩ | 508 | ____ | doesn't matter | **low:** ____ |
+   | 2.0 kΩ | ____ kΩ | 598 | ____ | **low:** ____ | **low:** ____ |
+   | 10 kΩ again | | 226 | ____ | high: ____ | high: ____ |
+
+   - **All within 10 of the table:** good, go on.
+   - **10 to 40 too low:** send the pcb agent the numbers now. Leave TH2's wires on with the 10 kΩ clipped to them, and skip the soldering in line 2. You can finish this step like that, but **stop before 7.24.** Three settings are added, ops sends a new image, and you repeat 7.22 from line 5 and all of 7.23.
+   - **Anything else,** or a signal different from the table: stop, and tell the pcb agent.
+2. Off. Unplug J201 (one mating). Take the two wires off TH2 and solder the last thermistor there. Check it as in 7.2. Plug J201 in again (one more). Count: ____ Then put both load resistors on, 7.24, lines 1 to 3. Supply limit **2 A**.
 3. On, wake, `bq id`, `bq ram`. DDSG ____ and DCHG ____: both **high**.
 4. **The watchdog trial, before the other tests.** The protection chip can switch its two signals off by itself when the processor goes silent. The command is `bq hwd`. ⚠️ It has only run on a computer. Type it **after** `bq ram`, never before. It must print 9263 = 02, 92B2 = 2, 9267 = 56 and 926B = E2: ____ <!-- pcb 2055 --> Then join TP501 to TP503 for 10 s and let go. <!-- src: bench-checks.md 23; gv14-driver.md 7a; decided by ops 24 Dec, Chris can overrule -->
    - DDSG and DCHG go low about 2 s after you join them: ____ ____
@@ -655,13 +669,14 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
    - Neither load gets voltage by itself: ____
    - **Passed or failed: ____.** 7.25 needs it. A failure doesn't stop you here: the pack then needs one small added chip.
    - Then `bq id` and `bq ram`. If the console refuses, switch off and start at line 3, without this trial.
-5. Turn the supply slowly down to **10.8 V**. That is 2.70 V a cell; the limit is 2.78 V for 2 s. DDSG goes **low** within a few seconds: ____
-6. Turn it down to **10.0 V**: 2.50 V a cell; the limit is 2.60 V for 5 s. After about 5 s the board goes dark. TP302 falls to 0 V: ____
-7. Supply off, USB out. The board has forgotten the settings now, the watchdog's too. That's right: 7.24 loads the others again.
+5. **Too much voltage.** Meter on the supply's terminals. Turn it slowly up from 12.8 V until DCHG goes **low**: at ____ V. It should be at 14.4 to 14.8 V. **Never go over 15.0 V,** even if nothing has happened: the board's input clamp starts there. DDSG stays **high** all the time: ____. Back to 12.8 V: DCHG is high again: ____ <!-- bench-checks.md 36 (c); limit 3.643 V a cell -->
+6. Turn the supply slowly down to **10.8 V**. That is 2.70 V a cell; the limit is 2.78 V for 2 s. DDSG goes **low** within a few seconds: ____
+7. Turn it down to **10.0 V**: 2.50 V a cell; the limit is 2.60 V for 5 s. After about 5 s the board goes dark. TP302 falls to 0 V: ____
+8. Supply off, USB out. The board has forgotten the settings now, the watchdog's too. That's right: 7.24 loads the others again.
 
-**Check:** the readings of lines 1, 3, 5 and 6 as written in bold. <!-- limits: bringup.md step 8; the 10.8 V and 10.0 V settings calculated: supply / 4 -->
+**Check:** the readings of lines 1, 3, 5, 6 and 7 as written in bold. <!-- limits: bringup.md step 8; the 10.8 V and 10.0 V settings calculated: supply / 4 -->
 **If it's wrong:** a protection doesn't trip: copy the output of `bq st` and stop. **Never go on to 7.26.** The list of settings has to be corrected first.
-**Normal:** while a protection is active the console answers `ALERT is low` and refuses commands. `bq st` still works.
+**Normal:** while a protection is active the console answers `ALERT is low` and refuses commands. `bq st` and `ntc` still work.
 
 ### 7.23a Build the bench bank
 *bench tool · 25 min · live: nothing*
@@ -744,12 +759,13 @@ Lines 1 to 3 are already done if you come from 7.23.
 | The last `bq ram`, since the last power-off | every line `ok` | ____ |
 | Boot line | `OTP writer in this build: YES` | ____ |
 | The watchdog trial in 7.23 has a result | passed or failed | ____ |
-| The settings list for this image, `7.3` or `7.4`, has been cleared for writing: every value checked against the chip maker's manual by a fresh reviewer | yes. ⚠️ Not yet, on 25 December: ask ops | ____ |
+| The settings list for this image, `7.3` or `7.4`, has been cleared for writing | yes. ⚠️ Not yet, on 25 December: it depends on 7.23, line 1 (temperature), line 5 (overvoltage) and, for `7.4`, line 4 (watchdog). Send ops those readings and wait for the answer | ____ |
+| 7.23, line 1, all TS3 readings, with the settings list that is now loaded | within 10 of the table | ____ |
 | `rd 9263`, last two digits | trial failed: 00. Passed, second image: 02 | ____ |
 | `rd 92B2` | trial failed: 0x003C. Passed, second image: 0x0002 | ____ |
 | Simulator on J201, no cell connected anywhere | yes | ____ |
 
-**If the watchdog trial passed, don't write yet.** The watchdog's two settings belong in the permanent memory too. Off, only USB in: ops sends the **second OTP image** and reads it back. The console must say `WITH HOST WATCHDOG 2 s, 43 registers`: ____. Then do 7.22 from line 5, 7.23 without lines 1, 2 and 4, and 7.24 again, and come back here. That is about 1 h 45 min more ⚠️. **If it failed,** go on with the first image. <!-- src: bringup.md 9 -->
+**If the watchdog trial passed, don't write yet.** The watchdog's two settings belong in the permanent memory too. Off, only USB in: ops sends the **second OTP image** and reads it back. The console must say `WITH HOST WATCHDOG 2 s, 43 registers`: ____. Then do 7.22 from line 5, 7.23 without lines 1, 2 and 4, and 7.24 again, and come back here. That is about 1 h 50 min more ⚠️. **If it failed,** go on with the first image. <!-- src: bringup.md 9 -->
 
 **Why the two `rd` lines:** the write burns in whatever stands in the temporary memory, so the trial's values must be gone.
 
@@ -858,7 +874,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 | Check | Limit | Reading |
 |---|---|---|
 | TH1301, NTC4, NTC5 | table value for your room, ± 0.03 V | ____ ____ ____ |
-| BQ TS1, TS3, DFETOFF (tenths of a degree: 206 is 20.6 °C) | room minus 2.4 °C, ± 2 °C | ____ ____ ____ |
+| BQ TS1, TS3, DFETOFF (tenths of a degree: 206 is 20.6 °C) | room minus 2.4 °C, ± 2 °C. If 7.23, line 1, found an error that wasn't corrected, that much lower again | ____ ____ ____ |
 
 <!-- src: bringup.md step 12 -->
 **If it's wrong:** about 3.3 V is an open thermistor, 0 V a short. TH1301 is on the board itself and warms up with it: measure soon after switching on.
