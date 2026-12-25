@@ -1235,7 +1235,9 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
    - **A start doesn't count,** and you do one more, if you missed the line, or if it prints `E_GV14` or `E_X2`: then check the 12 Ω's leads first. Other faults don't matter here.
    - Longest **under 1,500 ms**, and no `E_BQ` in ten starts that count: good.
    - Otherwise tell the firmware agent. **A board marked `7.4` then doesn't go into the pack yet:** its chip switches off after 2 s of silence.
-   - A line that begins `BQ host watchdog had opened the outputs`: write it down and tell the firmware agent. By itself it's no failure.
+   - A line that begins `BQ host watchdog had opened the outputs`: write it down and tell the firmware agent. What it goes on to say matters: <!-- pcb 2223; main.c:342 -->
+     - `gone after … ms`: no failure.
+     - `NOT GONE after … ms`: **a failure, like `E_BQ`.** The board doesn't go into the pack until the firmware agent has looked at it.
 
 **Any setting that differs, or that the boot text doesn't show: stop.** No 7.39 with it. <!-- src: bringup.md 21a -->
 **Check:** the read-back is the same, and the boot text shows the same settings as the table.
