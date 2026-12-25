@@ -225,6 +225,10 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 | self-test not passed | it's still running, or the outlet holds charge | wait 5 min, loads unplugged |
 | BQ safety status not clear | the chip has tripped | fault 16 |
 | no BQ sample | the chip isn't answering | fault 17 |
+| 8 h of charging without getting full: stopped | the charge took too long, or several charges together did | 13.8, "The pack stops after 8 h" |
+| Not closed: the pack may have been charging when it switched off | you switched off during a charge, and the board first has to see that the charger's relay really opened | cord out of the wall, wait 5 s, press again. With the cord in it takes 17 to 48 s ⚠️ (simulated). Still not: leave the cord out up to 15 min, then press |
+| Don't use the pack. The contactor opened under charge current | the charger's relay was stuck when the contactor opened | cord out of the wall. 14.12 |
+| Store a measurement | the pack opened five times on a fault or a restart while charging. The relay was fine, and nothing is locked | at the next service, measure as in 14.12 |
 
 <!-- src: pack_core.c close refusals; limits PC_CELL_LO_MV 3000, PC_CELL_HI_MV 3600, PC_MIN_STACK_MV 10500, PC_IDLE_MA 2000, PC_LOAD_OVER_MV 300 -->
 
@@ -237,7 +241,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 | Front black after a full charge too | one pair stopped the charge | page shows one pair ahead | several full charges. It balances slowly, about 42 h per 1 % |
 | Page gone, pack still running | phone changed its Wi-Fi, or you're too far | press: the display lights | go nearer. The button always works |
 | It switched off by itself | 60 min without a load, or 10 min open | nothing in the page's last fault | press. If you **don't know why** it opened: check the 50 A fuse first, 14.3 |
-| Contactor opens under load, no fault | a pair under 2.90 V for 5 s, or more current than the limit the page shows | page, last pair voltages | charge it, or a smaller load |
+| Contactor opens under load, no fault | more current than the step for 2 s (40 A after every start), or a pair under 2.90 V for 5 s | page: the current step, last pair voltages | a smaller load, or raise the step as in 13.11, never above the white label. Or charge it |
 | Outlet dead, DC outlet works, no fault | the firmware hasn't switched the inverter on, or the inverter's own protection | 13.5 | unplug the load, contactor open for 10 min, close again |
 | Lamp flickers or stays off | the inverter's saving mode | a bigger load works | use a bigger load |
 | Inverter stops after a while | too hot | probe or hand: lid hot at the DC end | cool down, stay under 250 W |
@@ -334,6 +338,6 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 
 12. Contactor onto the bay as in 9.16, splice its leads as in 6.25, bay checked as in 9.19.
 13. Section 11 again from 11.7, with every check in it. Then section 12, from 12.1 on.
-14. Type the value and the amperes in on the page. The lock clears.
+14. On the page: Pack control, "Unlock the contactor". Type in the millivolts (the reading less its zero) and the amperes, from the run with the highest result. It takes 9.5 to 40 A and 0.05 to 0.40 mΩ. Then "Yes, store it". The lock clears. <!-- src: pc_webctl.c WC_R_AMPS, WC_R_METER, WC_R_OHMS; dashboard dialog unlock -->
 
 **Stop if:** the contactor doesn't open every time in lines 7 to 10. Don't build it in, whatever the value says.

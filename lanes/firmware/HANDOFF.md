@@ -3,7 +3,7 @@
 
 **Safety hunt (FW-8, ops 1618): done, reviewed, on master.** Results, unproven points and traps: `fw/spec/safety-hunt-2026-12.md`. Private notes: `~/.cache/bms-hunt/` (`after_review.md` = my follow-ups; `wip_push.sh "note"` saves unreviewed work to branch `firmware-wip`).
 
-**Next, no answer needed:** the list "Before the pack image" below; E_SHUNT fault text (does a 10 s hold get through E_SHUNT?); OTA rollback needs about 4,000 B of a 3,584 B stack. Demo artifact is current (24 December).
+**Next, no answer needed:** E_SHUNT fault text (does a 10 s hold get through E_SHUNT?); OTA rollback needs about 4,000 B of a 3,584 B stack. The demo artifact still shows the page of 24 December: `web/demo/demo.html` (the pretend pack) doesn't know the current steps, the 8 h stop or the lock yet.
 
 **Decided by ops, not Chris (2016, 2176; Chris can overrule), built in round 6, on master:** 40 A at every start, then steps 80/120/150/175 A on the page; 8 h charge stop with "Charge again"; FW-9 BQ host watchdog (RAM and bench check 23 first, OTP later by pcb); FW-10 fault times wind back at a quarter; FW-11 contactor lock after an opening against charge current; FW-7 digits. FW-7, 9, 10, 11 stay on Chris's list: their questions are unanswered and only their own words close them.
 **Traps:** 175 A needs the charge level; PC_BURST_CAP_A is 175, so no 300 A bursts until main-battery's measured numbers. The lock's known gaps are in `fw/spec/runtime-safety.md` 5a; the first press after a power loss can wait for the self-test. Old-against-new comparison of the core: `~/.cache/bms-hunt/dx/dx.sh`.
