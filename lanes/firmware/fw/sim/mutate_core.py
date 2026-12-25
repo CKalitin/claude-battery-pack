@@ -7,7 +7,7 @@ H = SNAP + "/fw/sim"   # one snapshot at start: edits to the repo during a long 
 C = os.path.join(H, "..", "core", "pack_core.c"); S = open(C).read()
 M = [
      ("        *skip_gate = true;", "        ;"),
-     ("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= bp - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= bp + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", "if (dt >= PC_GATE_WAIT_MS) { go(p, PC_CLOSING"),
+     ("if (!in->unsure && dt >= PC_GATE_WAIT_MS && in->load_mv >= bp - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= bp + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", "if (!in->unsure && dt >= PC_GATE_WAIT_MS) { go(p, PC_CLOSING"),
      ("&& in->load_mv <= bp + PC_LOAD_OVER_MV) { go(p, PC_CLOSING", ") { go(p, PC_CLOSING"),
      ("if (dt >= PC_X2_DRIVE_MS && !in->x2_low) { fault(p, E_CLOSE", "if (0) { fault(p, E_CLOSE"),
      ("if (in->load_mv < bp - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE", "if (0) { fault(p, E_CLOSE"),
@@ -42,7 +42,7 @@ M += [("int c = t_dc >= 250 ? 300 : t_dc >= 200 ? 282 : t_dc >= 0 ? 218 : 100;",
       ("if (p->weld_on && now - p->t_weld >= PC_WELD_MS", "if (0"),
       ("bool low = in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000;", "bool low = 1;"),
       ("    { const char *w; if (!temps_window(in, &w)) return w; }", "")]
-M += [("if (dt >= PC_GATE_WAIT_MS && in->load_mv >= bp - (p->skipped", "if (in->load_mv >= bp - (p->skipped"),
+M += [("if (!in->unsure && dt >= PC_GATE_WAIT_MS && in->load_mv >= bp - (p->skipped", "if (!in->unsure && in->load_mv >= bp - (p->skipped"),
       ("if (p->state != PC_FAULT || p->fault == E_X2) return false;", "if (p->state != PC_FAULT) return false;"),
       ("if (in->bq_dsg_fault || in->bq_any) return", "if (in->bq_dsg_fault) return"),
       ("if (!in->selftest_ok) { fault(p, E_BOOT", "if (0) { fault(p, E_BOOT"),
