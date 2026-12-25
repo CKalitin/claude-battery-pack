@@ -26,7 +26,7 @@ Nothing here has run on hardware. "Tested" = the host model (`test_host.c`) and 
 | V1 | host-tested | :110 | `h_inv` uses a 30 ms task delay, not a hardware timer (`hal_esp.c` :188). Polarity fixed 2026-12-16: true = RESET = inverter on = pin high = IN_INV_STATE clear |
 | S1 | host-tested (current with all open, both signs; OC flag) | :136, :141 | shunt scale and SH_OC polarity unknown (bench) |
 | R1 | host-tested + mutants | :137-139 | |
-| I1r | host-tested + mutants | :107-110 | |
+| I1r | host-tested + mutants | "I1r:" block | the pins become GPOs first, then REG2 off, 40 ms, pulse, REG2 on: no CONFIG_UPDATE while REG2 is off |
 | M1 | host-tested | :113 | ESP side: `ac_hum_60hz`/`on_charger` never set, so M1 stays not_tested on the board |
 | M2 | host-tested | :114 | ESP side: no stored r0, IMD ADC not read: stays not_tested |
 | spec 4 retry after 60 s | **added**, host-tested + mutants | `st_retry_precharge` :165; `esp/main/main.c` | |

@@ -37,6 +37,13 @@ config BMS_BRINGUP_OTP
     help
         Only for bringup.md step 9. Even with this on, the write needs the device number, a full RAM trial, the typed
         confirmation "otp write 9236", B+ 10-12 V, no cells fitted and OTP_WR_CHECK = 0x80, all in the same power-up.
+config BMS_RESET_TEST
+    bool "Bring-up console can crash, hang and restart on command (bench reset test; never the pack build)"
+    depends on BMS_BRINGUP && !BMS_BRINGUP_OTP
+    default n
+    help
+        Adds `crash <how> <output>` to the console: switches one output on into its test load, then ends in a panic, a hang or a
+        restart. For the scope test of spec/runtime-safety.md §11 with resistor loads. Build: esp/mkbuild.sh rt.
 config BMS_CORE_BENCH
     bool "Runtime safety core drives the contactor (BENCH ONLY)"
     default n

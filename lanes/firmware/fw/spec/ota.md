@@ -16,7 +16,7 @@
 | Key | Signing key in `~/.config/bms-signing/` on the server, mode 600, never in git; the public key is built into the app | Secrets rule |
 | Transport | `POST /api/ota` on the pack's soft-AP, image in the body, streamed into the idle slot; HTTP authentication (phase 8 item) required | WPA2 alone is shared by anyone who joins the AP |
 | Guard | Refused unless: core in READY (contactor open), charger relay off, no precharge or self-test running, lowest cell ≥ 3.20 V ⚠️ (an update reboots; the pack must come back; cell voltages exist in every build, SOC does not), no E_X2 or active BQ discharge fault, every output off and sensed off | Requirement 4 |
-| Reboot | After the slot is written and verified: all outputs already low (READY), log "OTA to <version>", restart | A reset holds every output low (hal_esp init) |
+| Reboot | After the slot is written and verified: all outputs already low (READY), log "OTA to <version>", restart | `esp_restart` drops every output first (`safe_off.c`), then resets; `hal_esp` starts with them low |
 
 ## Before `/api/ota` ships (review 1 blockers and majors)
 - The start also refuses while the 10 ms tick has marked a close that the published core state does not show yet (web-control.md, review 2 m3).
