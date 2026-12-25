@@ -1,0 +1,2 @@
+bay toward +y [(0.5, ('sb175_housing', 'deck2')), (1.25, ('g10_bay', 'posts_d2')), (2.25, ('contactor_gv141bax', 'deck2')), (2.5, ('sb175_housing', 'posts_d2')), (2.75, ('g10_bay', 'bus_pack_pos')), (3.0, ('g10_bay', 'charger_npb360'))]
+bay toward -y [(1.0, ('g10_bay', 'posts_d2')), (1.5, ('g10_bay', 'bus_pack_pos')), (2.5, ('g10_bay', 'bus_pack_neg')), (3.75, ('g10_bay', 'bolt_5191'))]

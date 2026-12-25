@@ -80,7 +80,8 @@ def stage_unit(P, L):
     for n, pre in (("U1 bay onto its standoffs on deck 1", BAY), ("U2 2151 fuses", F2151), ("U3 deck 2 with inverter and board", D2), ("U4 charger relay", RELAY), ("U5 leads", LEADS)):
         mv = {k: v for k, v in sel(P, pre).items() if k not in placed}
         ok &= step(n, mv, placed, UP, 360.0 if n[1] != "2" else 150.0, L, extra=A.BENCH_MATED + ("plug_j7", "plug_relay")); placed.update(mv)
-        ok &= tools([k for k in ("screws_bay_top", "screws_d2_top", "nut_2151_chg", "nut_2151_inv", "nut_nodeB") if k in mv], P, placed, L)
+        ok &= tools([k for k in ("screws_bay_top", "screws_d2_top", "nut_2151_chg", "nut_2151_inv") if k in mv], P, placed, L)
+        if n[:2] == "U3": ok &= tools(["nut_nodeB"], P, placed, L)      # tightened before the leads are laid over it (24 Dec)
     return ok
 
 BARS = ("bus_", "bolt_nodeA", "bolt_5191", "screws_term", "screws_tap", "flex_ccs", "mylar_cap")

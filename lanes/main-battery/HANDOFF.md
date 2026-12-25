@@ -8,7 +8,7 @@
    After that: helper's part 2 (schedule, hours, lifting, 24 h retightening, cost), rewrite sections 10 to 12, blind re-estimate, first-timer walk-through, path to ops.
 2. Firmware still builds: `shunt rate`, `bq hwd`, second OTP image, two pack images (marks 7.3 / 7.4). The plan names them with ⚠️.
 **Current limits:** 40 A until the temperature run (build plan 13.11), then 80, 120, 150 A unlocked in steps, 175 A at most; 8 h charge stop. Both decided by ops, not Chris. Yellow label on the SB175 (12.5). Heat model: `docs/power-train.md`, `cad/analysis/heat_path/`.
-**Orders:** none paid as far as known. ON HOLD: SendCutSend MB-31 (USD 1,913.91). Payable: DigiKey MB-28 (64 lines, CAD 1,013.16), MB-54, McMaster MB-30, Bolt Depot MB-32, local MB-55. C02 rev AI: red wire FEP 200 °C and bare ring 170 °C; other rings stay.
+**Orders:** none paid. ALL SIX ON HOLD until Chris answers ops on the build time (18 h prep): MB-28 DigiKey, MB-30, MB-31 SendCutSend (USD 1,913.99), MB-32, MB-54, MB-55; overview MB-52. Then add 3/8 inch extension, M4 rod, magnet, ribbons to MB-55. C02 rev AI: red wire FEP 200 °C and bare ring 170 °C; other rings stay.
 **Uncommitted on purpose:** figure renames and deletions in `docs/build-plan/fig`, `cad/render_build_steps.py`, `cad/draw_build_figs.py`.
 **Paused:** pictures.
 **Waiting on Chris:** the orders above, MB-59 (Blue Sea email, not sent), MB-56 tools, PCB-30, MB-29 fuses, Docan's arrival mail.

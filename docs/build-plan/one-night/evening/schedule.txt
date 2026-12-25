@@ -1,95 +1,105 @@
 LIKELY
 0:00-0:12 AB  12 [c S0] safety talk, tools taped, exits
-0:12-0:26 A   14 [c 10.7] 8 signs and voltages
-0:12-0:26 B   14 [m] lay out bars, washers, nuts; check covers and slot filling
-0:26-0:48 AB  22 [c 10.9] both pack bars, 4 N.m
-0:48-1:44 AB  56 [m] [csv 10.8 46/75, m 10/20 for working between the walls] series bars A, A, then B last: 13 V from here
-1:44-1:54 AB  10 [m] break
-1:54-2:22 A   28 [c 10.10] flex, five taps 0.55 N.m, five readings
-1:54-2:14 B   20 [m] wired unit: ribbons on, plugs tugged, caps on rings, inverter input < 1 V
-2:22-2:52 AB  30 [m] meal, module covered
-2:52-3:16 A   24 [c 10.11] second tightening: 16 nuts, 5 taps
-3:16-3:28 A   12 [c 10.12] gate; STOP 1 possible here
-2:52-3:04 B   12 [c 10.12] clear the bench, hang the unit on its ribbons
-3:28-3:48 AB  20 [m] lower the unit 4.6 kg, draw the ribbons out
-3:48-4:04 A   16 [m] 4 deck-1 screws with the cut key, bay screws started
-3:48-3:56 B    8 [c 11.13] chassis reference wire
-4:04-4:21 B   17 [c 11.3] rear plate with its fan home
-4:04-4:17 A   13 [c 11.10] main fuse block, no fuse
-4:21-4:35 B   14 [c 11.5] LED board and diffuser
-4:21-4:29 A    8 [c 11.9] main minus joint 8 N.m, bay screws tight
-4:35-4:50 AB  15 [m] break; STOP 2: cover on, no fuse, J1 out
-4:50-5:14 AB  24 [c 11.6] front plate home, feet
-5:14-5:21 B    7 [m] rear earth leads pressed home
-5:14-5:31 A   17 [c 11.19] C02 gate
-5:31-5:39 A    8 [m] J2, J3 in, flex tail laid, labels read
-5:21-5:30 B    9 [m] lid beside the shell: C16 into the inverter, leads laid
-5:30-5:36 B    6 [m] chassis ring on the lid stud
-5:39-5:54 A   15 [c 11.23] inspection
-5:54-6:02 AB   8 [m] earth pin to shell, 10 A, one path
-6:02-6:15 AB  13 [c 12.18] 500 V insulation, pack isolated
-6:15-6:32 A   17 [c 12.1] gate before the main fuse
-6:15-6:23 B    8 [c 12.20] clean, count tools and nuts
-6:32-6:55 A   23 [c 12.3] fuse, strap, B+ ring: once
-6:55-7:04 A    9 [c 12.4] J1, button
-6:55-7:00 B    5 [c 13.13] write up the readings
-7:04-7:14 AB  10 [m] break; fresh eyes for the gate
-7:14-7:46 A   32 [c 12.5] gate before the first close; B reads out
-7:46-7:55 AB   9 [c 12.6] FIRST CLOSE
-7:55-8:00 A    5 [c 12.7] polarity at the outlet: FIRST POWER
-8:00-8:10 A   10 [c 13.4] small load 1 to 5 A
-8:10-8:28 AB  18 [c 12.25] board off, button plug, lid down
-8:28-8:31 A    3 [c 12.26] antenna
-8:31-8:51 A   20 [m] read only, then close once with the lid on (13.2, 13.3)
-8:31-8:51 B   20 [m] tidy, count tools
-8:51-8:59 AB   8 [m] fuse label, SB175 cap, charger cord away, sign
-end 9.0 h, first power 8.0 h, 13 V from 1.7 h {'A': 8.8, 'B': 6.6}
+0:12-0:32 A   20 [m] [csv 10.7 14/22, m 6/10] covers off one cell at a time: 8 voltages against the prep list, pack + to pack - about 0 V
+0:12-0:26 B   14 [m] fetch the 3 series bars, washers, nuts; check covers and towels in the side slots
+0:32-0:38 A    6 [m] 4 nuts of the two pack bars checked at 4 N.m
+0:38-1:34 AB  56 [m] [csv 10.8 46/75, m 10/20 for working between the walls] series bars A, A, then B last: 13 V from here
+1:34-1:44 AB  10 [m] break
+1:44-2:15 A   31 [m] [csv 10.10 28/48, m 3/5] flex, five taps, five readings at the pads, five at the tail end
+1:44-2:04 B   20 [m] wired unit: ribbons on, plugs tugged, caps on rings, inverter input < 1 V
+2:15-2:45 AB  30 [m] meal, module covered
+2:45-3:09 A   24 [c 10.11] second tightening: 16 nuts, 5 taps
+3:09-3:21 A   12 [c 10.12] gate; STOP 1 possible here
+2:45-3:02 B   17 [m] [csv 10.12, m 5/8] clear the bench, unit on its ribbons; count 16 caps, towels out
+3:21-3:41 AB  20 [m] lower the unit 4.6 kg on two pins; pins out (E5b); ribbon ends taped outside
+3:41-3:55 A   14 [m] 4 deck-1 screws with the cut key
+3:41-3:46 B    5 [m] inlet over the wall, leads tied back
+3:55-4:12 B   17 [c 11.3] rear plate home, up to the fan
+4:12-4:22 B   10 [m] four fan screws from outside
+4:22-4:30 B    8 [c 11.13] chassis reference wire
+3:55-4:08 A   13 [c 11.10] main fuse block, no fuse
+4:30-4:44 B   14 [c 11.5] LED board and diffuser
+4:12-4:20 A    8 [c 11.9] main minus joint 8 N.m
+4:44-4:59 AB  15 [m] break; STOP 2: cover on, no fuse, J1 out
+4:59-5:23 AB  24 [c 11.6] front plate home, feet
+5:23-5:30 B    7 [m] rear earth leads pressed home
+5:23-5:26 A    3 [m] J4 out, C04 pin 2 to pack - and to the case: open; J4 in
+5:26-5:43 A   17 [c 11.19] C02 gate
+5:43-5:51 A    8 [m] J2, J3 in, flex tail laid, labels read
+5:30-5:39 B    9 [m] lid beside the shell: C16 into the inverter, leads laid
+5:39-6:04 B   25 [m] inlet into the lid
+6:04-6:14 B   10 [c 12.14] four earth rings on the lid stud, once
+5:51-6:06 A   15 [c 11.23] inspection
+6:14-6:34 AB  20 [c 12.17] five earth paths to the front stud, 10 A for 60 s each
+6:34-6:47 AB  13 [c 12.18] 500 V insulation, pack isolated
+6:47-7:04 A   17 [c 12.1] gate before the main fuse
+6:47-6:55 B    8 [c 12.20] clean, count tools and nuts
+7:04-7:27 A   23 [c 12.3] fuse, strap, B+ ring: once
+7:27-7:36 A    9 [c 12.4] J1, button
+7:27-7:32 B    5 [c 13.13] write up the readings
+7:36-7:46 AB  10 [m] break; fresh eyes for the gate
+7:46-8:18 A   32 [c 12.5] gate before the first close; B reads out
+8:18-8:27 AB   9 [c 12.6] FIRST CLOSE
+8:27-8:32 A    5 [c 12.7] polarity at the outlet: FIRST POWER
+8:32-8:42 A   10 [c 13.4] small load 1 to 5 A
+8:42-8:48 AB   6 [m] ribbons out; outlet still dead, four pair voltages still right
+8:48-9:06 AB  18 [c 12.25] board off, button plug, lid down
+9:06-9:09 A    3 [c 12.26] antenna
+9:09-9:29 A   20 [m] read only, then close once with the lid on (13.2, 13.3)
+9:09-9:29 B   20 [m] tidy, count tools
+9:29-9:37 AB   8 [m] fuse label, SB175 cap, charger cord away, sign
+end 9.6 h, first power 8.5 h, 13 V from 1.6 h {'A': 9.0, 'B': 7.3}
 BAD
 0:00-0:20 AB  20 [c S0] safety talk, tools taped, exits
-0:20-0:42 A   22 [c 10.7] 8 signs and voltages
-0:20-0:42 B   22 [m] lay out bars, washers, nuts; check covers and slot filling
-0:42-1:18 AB  36 [c 10.9] both pack bars, 4 N.m
-1:18-2:53 AB  95 [m] [csv 10.8 46/75, m 10/20 for working between the walls] series bars A, A, then B last: 13 V from here
-2:53-3:03 AB  10 [m] break
-3:03-3:51 A   48 [c 10.10] flex, five taps 0.55 N.m, five readings
-3:03-3:33 B   30 [m] wired unit: ribbons on, plugs tugged, caps on rings, inverter input < 1 V
-3:51-4:21 AB  30 [m] meal, module covered
-4:21-4:59 A   38 [c 10.11] second tightening: 16 nuts, 5 taps
-4:59-5:19 A   20 [c 10.12] gate; STOP 1 possible here
-4:21-4:41 B   20 [c 10.12] clear the bench, hang the unit on its ribbons
-5:19-5:54 AB  35 [m] lower the unit 4.6 kg, draw the ribbons out
-5:54-6:22 A   28 [m] 4 deck-1 screws with the cut key, bay screws started
-5:54-6:09 B   15 [c 11.13] chassis reference wire
-6:22-6:52 B   30 [c 11.3] rear plate with its fan home
-6:22-6:43 A   21 [c 11.10] main fuse block, no fuse
-6:52-7:17 B   25 [c 11.5] LED board and diffuser
-6:52-7:06 A   14 [c 11.9] main minus joint 8 N.m, bay screws tight
-7:17-7:32 AB  15 [m] break; STOP 2: cover on, no fuse, J1 out
-7:32-8:14 AB  42 [c 11.6] front plate home, feet
-8:14-8:26 B   12 [m] rear earth leads pressed home
-8:14-8:44 A   30 [c 11.19] C02 gate
-8:44-8:58 A   14 [m] J2, J3 in, flex tail laid, labels read
-8:26-8:42 B   16 [m] lid beside the shell: C16 into the inverter, leads laid
-8:42-8:54 B   12 [m] chassis ring on the lid stud
-8:58-9:23 A   25 [c 11.23] inspection
-9:23-9:37 AB  14 [m] earth pin to shell, 10 A, one path
-9:37-10:01 AB  24 [c 12.18] 500 V insulation, pack isolated
-10:01-10:29 A   28 [c 12.1] gate before the main fuse
-10:01-10:15 B   14 [c 12.20] clean, count tools and nuts
-10:29-11:07 A   38 [c 12.3] fuse, strap, B+ ring: once
-11:07-11:23 A   16 [c 12.4] J1, button
-11:07-11:16 B    9 [c 13.13] write up the readings
-11:23-11:33 AB  10 [m] break; fresh eyes for the gate
-11:33-12:33 A   60 [c 12.5] gate before the first close; B reads out
-12:33-12:49 AB  16 [c 12.6] FIRST CLOSE
-12:49-12:58 A    9 [c 12.7] polarity at the outlet: FIRST POWER
-12:58-13:18 A   20 [c 13.4] small load 1 to 5 A
-13:18-13:56 AB  38 [c 12.25] board off, button plug, lid down
-13:56-14:02 A    6 [c 12.26] antenna
-14:02-14:38 A   36 [m] read only, then close once with the lid on (13.2, 13.3)
-14:02-14:34 B   32 [m] tidy, count tools
-14:38-14:50 AB  12 [m] fuse label, SB175 cap, charger cord away, sign
-end 14.8 h, first power 13.0 h, 13 V from 2.9 h {'A': 14.5, 'B': 10.6}
-PREP csv by section {'2': [32, 50], '3': [32, 55], '5': [43, 69], '8': [68, 115], '4': [93, 157], '6': [58, 99], '9': [444, 735], '10': [163, 284], '11': [185, 323], '12': [110, 210]} lanes {'A': 622, 'B': 448, 'AB': 158}
-added [60, 105]
-sequential one pair of hands min [1288, 2202] h [21.5, 36.7] person-h [24.1, 41.4]
+0:20-0:52 A   32 [m] [csv 10.7 14/22, m 6/10] covers off one cell at a time: 8 voltages against the prep list, pack + to pack - about 0 V
+0:20-0:42 B   22 [m] fetch the 3 series bars, washers, nuts; check covers and towels in the side slots
+0:52-1:02 A   10 [m] 4 nuts of the two pack bars checked at 4 N.m
+1:02-2:37 AB  95 [m] [csv 10.8 46/75, m 10/20 for working between the walls] series bars A, A, then B last: 13 V from here
+2:37-2:47 AB  10 [m] break
+2:47-3:40 A   53 [m] [csv 10.10 28/48, m 3/5] flex, five taps, five readings at the pads, five at the tail end
+2:47-3:17 B   30 [m] wired unit: ribbons on, plugs tugged, caps on rings, inverter input < 1 V
+3:40-4:10 AB  30 [m] meal, module covered
+4:10-4:48 A   38 [c 10.11] second tightening: 16 nuts, 5 taps
+4:48-5:08 A   20 [c 10.12] gate; STOP 1 possible here
+4:10-4:38 B   28 [m] [csv 10.12, m 5/8] clear the bench, unit on its ribbons; count 16 caps, towels out
+5:08-5:43 AB  35 [m] lower the unit 4.6 kg on two pins; pins out (E5b); ribbon ends taped outside
+5:43-6:07 A   24 [m] 4 deck-1 screws with the cut key
+5:43-5:51 B    8 [m] inlet over the wall, leads tied back
+6:07-6:37 B   30 [c 11.3] rear plate home, up to the fan
+6:37-6:55 B   18 [m] four fan screws from outside
+6:55-7:10 B   15 [c 11.13] chassis reference wire
+6:07-6:28 A   21 [c 11.10] main fuse block, no fuse
+7:10-7:35 B   25 [c 11.5] LED board and diffuser
+6:37-6:51 A   14 [c 11.9] main minus joint 8 N.m
+7:35-7:50 AB  15 [m] break; STOP 2: cover on, no fuse, J1 out
+7:50-8:32 AB  42 [c 11.6] front plate home, feet
+8:32-8:44 B   12 [m] rear earth leads pressed home
+8:32-8:37 A    5 [m] J4 out, C04 pin 2 to pack - and to the case: open; J4 in
+8:37-9:07 A   30 [c 11.19] C02 gate
+9:07-9:21 A   14 [m] J2, J3 in, flex tail laid, labels read
+8:44-9:00 B   16 [m] lid beside the shell: C16 into the inverter, leads laid
+9:00-9:40 B   40 [m] inlet into the lid
+9:40-10:00 B   20 [c 12.14] four earth rings on the lid stud, once
+9:21-9:46 A   25 [c 11.23] inspection
+10:00-10:36 AB  36 [c 12.17] five earth paths to the front stud, 10 A for 60 s each
+10:36-11:00 AB  24 [c 12.18] 500 V insulation, pack isolated
+11:00-11:28 A   28 [c 12.1] gate before the main fuse
+11:00-11:14 B   14 [c 12.20] clean, count tools and nuts
+11:28-12:06 A   38 [c 12.3] fuse, strap, B+ ring: once
+12:06-12:22 A   16 [c 12.4] J1, button
+12:06-12:15 B    9 [c 13.13] write up the readings
+12:22-12:32 AB  10 [m] break; fresh eyes for the gate
+12:32-13:32 A   60 [c 12.5] gate before the first close; B reads out
+13:32-13:48 AB  16 [c 12.6] FIRST CLOSE
+13:48-13:57 A    9 [c 12.7] polarity at the outlet: FIRST POWER
+13:57-14:17 A   20 [c 13.4] small load 1 to 5 A
+14:17-14:29 AB  12 [m] ribbons out; outlet still dead, four pair voltages still right
+14:29-15:07 AB  38 [c 12.25] board off, button plug, lid down
+15:07-15:13 A    6 [c 12.26] antenna
+15:13-15:49 A   36 [m] read only, then close once with the lid on (13.2, 13.3)
+15:13-15:45 B   32 [m] tidy, count tools
+15:49-16:01 AB  12 [m] fuse label, SB175 cap, charger cord away, sign
+end 16.0 h, first power 13.9 h, 13 V from 2.6 h {'A': 14.9, 'B': 11.9}
+PREP csv by section {'2': [32, 50], '3': [32, 55], '5': [43, 69], '8': [68, 115], '4': [93, 157], '6': [58, 99], '9': [444, 735], '10': [177, 306], '11': [175, 305], '12': [66, 124]} lanes {'A': 597, 'B': 433, 'AB': 158}
+added [109, 195]
+sequential one pair of hands min [1297, 2210] h [21.6, 36.8] person-h [24.2, 41.5]

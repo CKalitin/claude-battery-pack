@@ -997,7 +997,7 @@ def sense_flex():
 # ======================= decks =======================
 NEG_FX = -144.0                                                  # pack- flange rear edge (was -147.5): leaves a web in deck 1 for the rear standoff screw at y -55
 NEG_CUT = (NEG_FX - 0.6, -114.0, -73.0, -47.0)                         # deck-1 passage for the pack- riser + flange
-POS_CUT = (105.0, 135.5, -26.5, 10.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head
+POS_CUT = (105.0, 135.5, -26.5, 11.0)                            # deck-1 passage: pack+ riser, flange, 5191 bolt head (front edge 10.0 -> 11.0 on 24 Dec: 2.1 mm sideways to the M10 head instead of 1.1)
 CHG_X0, CHG_X1 = -122.0, -122.0 + CHG[0]                          # MB-45 B (Chris 2026-12-18): slid 4 mm forward (was -126) so the real relay fits beside the charger's DC terminal
 CHG_Y0, CHG_Y1 = FY - CHG[1], FY
 CHG_BRX = (CHG_X0 + 44.65, CHG_X0 + 44.65 + 106.4)                  # NPB-360-SPEC 2026-07-06 p.6: 4 x M3 (L 5) in the SIDES only, none in the base; from the TB end

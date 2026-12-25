@@ -1,4 +1,4 @@
-Current task: prove the one-evening order (docs/build-plan/one-night/evening/order.md) before SendCutSend is paid
-Blockers: SendCutSend (MB-31) ON HOLD until the assembly check has passed whole and part1b.md is in; ops tells Chris
-Next step: read ~/renders/evening/assembly-evening.txt and part1b.md; rerun the check on the final order; then one line to ops: pay, or change X; then prep.md (28 h by task) and plan sections 10 to 12
-Last result: 24 Dec 22:15: independent review: no blocker, 10 major, NO cut part change, all taken (break-review.md); check: stack and bars PASS, unit, drop and closing running
+Current task: prove the one-evening order (docs/build-plan/one-night/evening/order.md) and the two changed cut parts
+Blockers: ALL six build orders ON HOLD (MB-28, 30, 31, 32, 54, 55; MB-52): ops is asking Chris about the 18 h of prep against the one-night build; do not ask Chris separately
+Next step: read ~/renders/full_run.log.summary, ~/renders/evening/assembly-evening-2.txt and docs/reviews/2026-12-24-cut-files-j.md; send ops the result with contact, washer and gap numbers; commit STEP and bom.md
+Last result: 24 Dec 22:43: review found the 10.0 slot too long (worst gap 2.89 mm, floor 3.0) and the gap script blind to it; now 8.6 x 9.8 (3.02 mm), script fixed, cart swapped: 23 lines, 38 parts, USD 1,913.99
