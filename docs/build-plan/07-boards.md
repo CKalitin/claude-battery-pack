@@ -810,7 +810,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 1. Loads as in 7.24, without the bank. **The quick drain (1 kΩ) from C02's red ring to its orange ring:** without it the program refuses `out gv14`. Supply 12.8 V, limit 2 A. Wake, `bq id`. Red ring to orange ring: under 1 V: ____ <!-- src: bringup.md, "the lead" -->
 2. `reg2 off`. Measure both pins to TP304: 0 V.
 3. Meter across the 12 Ω. Type `out gv14`. Then meter across the 91 Ω, `out rly`. Neither may get voltage. Each command ends by itself after 5 s. **0 V counts only below a line that starts `ON: ` and names that output:** ____ ____. `REFUSED: ` and a reason means nothing was switched, so 0 V proves nothing. The quick drain of line 1 is then probably missing or loose. That holds for every `out` command from here to 7.32. <!-- pcb 2043, 2187; bringup.md -->
-4. Black probe on TP304, red on C04's **black** wire (X2). `out gv14` again: it stays at about 12.8 V.
+4. Black probe on TP304, red on C04's **black** wire (X2). `out gv14` again: it stays at about 12.8 V. That too counts only below an `ON: ` line: ____
 5. `reg2 on`. Measure both pins: 4.5 to 5.5 V. Repeat line 3.
 6. Wait until both loads are at 0 V, then type `off`. The board goes dark. The console refuses `off` while an output is on.
 7. **Falling supply.** On, wake, `bq id`, `reg2 on`. `out gv14`, and within its 5 s turn the supply slowly down to 0 V. The 12 Ω goes off once and doesn't come back: ____. The same with `out rly` and the 91 Ω: ____ <!-- bench 25 -->
@@ -818,9 +818,9 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 9. **Shorted button.** Hold the button, type `shut`, keep holding, type `shut` again. Write down DDSG, the 5 V, pin 5 of U802 and the supply current after each: ____ ____. This is a record for the firmware agent; there is no limit. <!-- bench 28 (a) -->
    **Then the same as if one transistor had failed, 30 min ⚠️.** The question: with Q801 shorted, does the coil really go off, and does it stay off? <!-- bench 28 (b); bringup-fw.md, shut time and shut reg2off -->
    - Off. The 12 Ω stays on C04, **never the real coil**. Limit 2 A. USB in the whole time.
-   - Solder a thin wire from D801, pin 1, to the C04 contact of the 12 Ω that isn't pack plus (J204, pin 2). D801 is the small three-legged part just left of Q801; pin 1 is the upper one of its two left legs. Ops shows you the pad. <!-- bms.kicad_pcb: D801.1 GV14_MID at (176.1, 42.5) in the plan's coordinates, Q801 (181.3, 40.8), J204.2 GV14_X2 -->
+   - Solder a thin wire from D801, pin 1, to the C04 contact of the 12 Ω that isn't pack plus (J204, pin 2). D801 is the small three-legged part just left of Q801; pin 1 is the upper one of its two left legs. **Don't touch the single leg on its right:** that is Q801's gate. The lower left leg isn't connected, so a touch there does no harm. Ops shows you the pad. <!-- bms.kicad_pcb: D801.1 GV14_MID at (176.1, 42.5) in the plan's coordinates, Q801 (181.3, 40.8), J204.2 GV14_X2 -->
    - Wake. The 12 Ω is on by itself, about 14 W: hands off. `bq id`, `reg2 off`: it goes off and stays off: ____. **It stays on: stop.** REG2 is fed from somewhere else. Tell the pcb agent.
-   - Mark on the board: `7.3` or `7.4`: ____. On `7.4`, an "off" about 2 s after the command `shut time` may be the chip's own watchdog and not the command. <!-- pcb 2187 -->
+   - Mark on the board: `7.3` or `7.4`: ____. On `7.4`, an "off" about 2 s after the command `shut time` may be the chip's own watchdog. It doesn't count as the command's doing. <!-- pcb 2187 -->
    - Meter on C415, left end (REG2). Button free: `bq id`, `reg2 on`, `shut time`. Copy everything it prints, and write down whether REG2 comes back: ____
    - Wake, `bq id`, `reg2 on`, `shut reg2off`. Copy everything: ____
    - Both once more, with the button held down through each command: ____ ____
