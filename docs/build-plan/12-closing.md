@@ -247,7 +247,8 @@ The self-test itself puts pack voltage on the DC outlet, through a 10 Ω resisto
 |---|---|---|---|
 | Pairs 1 to 4 | web page | each 3.00 to 3.60 V <!-- src: pack_core.h PC_CELL_LO_MV 3000, PC_CELL_HI_MV 3600 --> | `____ / ____ / ____ / ____ V` |
 | Page against meter, each pair | meter on the two bars of that pair | within 10 mV ⚠️ my limit; the board's own meter is good to 5 mV <!-- src: dashboard text "the meter is only good to 5 mV" --> | `worst ____ mV` |
-| Pack voltage | web page and meter, B+ ring to pack minus | over 10.5 V <!-- src: PC_MIN_STACK_MV 10500 -->, both the same within 0.1 V ⚠️ my limit | `____ V` |
+| Pack voltage | web page and meter, B+ ring to pack minus | over 10.5 V <!-- src: PC_MIN_STACK_MV 10500 -->, both the same within 0.5 V: the chip may be that far off <!-- src: SLUSE13B: stack reading +-0.5 V, bench-checks.md 30 --> | `____ V` |
+| Four pairs added up, against the page's voltage | web page, contactor open | within 0.5 V. Over that, one reading is wrong: J1 and the tap screws. Over 0.6 V the board refuses to close <!-- src: bringup-fw.md item 13; firmware 2153 --> | `____ V` |
 | Cell temperatures | web page | all near room temperature, not more than 10 °C apart <!-- src: selftest.c B2: over 10 K warns, over 20 K fails --> | `____ °C` |
 | Current | web page | 0 A, within 2 A <!-- src: PC_IDLE_MA 2000 --> | `____ A` |
 | Self-test | web page: no fault; `http://192.168.4.1/status` for the details | passed, or incomplete with only M1 and M2 not tested: normal without mains <!-- src: section 7.40 --> | `____` |

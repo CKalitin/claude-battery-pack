@@ -354,6 +354,7 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 | 60 | | | | | | | | |
 
 3. Feel the lid, the SB175 and the wall round it at 15, 30 and 60 min. Warm is fine.
+   At minutes 0, 10, 30 and 60 also add up the four pairs and take away the page's voltage: `____ / ____ / ____ / ____ V`. It should stay well below 0.6 V. ⚠️ Above that for 1 s the pack opens by itself with fault 17. The inverter's ripple could push the two readings apart; nobody has measured it. <!-- src: bringup-fw.md item 13; pack_core.h PC_SUM_MS 1000; firmware 2153 -->
 4. After 60 min: load off, wait 5 min, contactor open.
 5. Note how far each pair fell below the others under load. The one that falls most is the weakest pair or the worst joint: pair `____`, `____ mV`.
 
