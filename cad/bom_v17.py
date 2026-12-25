@@ -112,7 +112,7 @@ def main():
           "- G10 .125 is in stock at SCS (2026-11-30; .063 and .187 are out): deck 1, deck 2 and the bay plate are live .125 prices.",
           "- Not in the total: shipping and tax (SCS shows them only after an address; ≈ $19 shipping on 3 Dec ⚠️).",
           "- SCS PEM hardware in the cart lines (D58): FH-M4-12 × 2 (lid earth stud and front plate, heads flush outside), S-M3-0 × 2 (rear plate, inside), S-M3-0 × 4 (body A, inside) + 5 (body B, inside) = 13; all in the prices above.",
-          "- ⚠️ bus_A's M3 sense-tap hole (Ø2.6) can't be tapped by SCS (part 25.0 mm wide, SCS tapping needs ≥ 1 in): tap M3 by hand (×3) or widen the bar.", ""]
+          "- The three series bars are 25.5 mm wide, so SCS taps their M3 sense holes (its tapping needs a part of at least 1 in).", ""]
     open(os.path.join(VER, "bom.md"), "w").write("\n".join(L))
     json.dump(dict(rows=rows, total=tot, total_area=tot_a, total_cut=tot_c), open(os.path.join(VER, "bom.json"), "w"), indent=1)
     print(f"SCS {tot:.0f}  area-only {tot_a:.0f}  cut-only {tot_c:.0f}")
