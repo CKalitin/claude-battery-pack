@@ -4,7 +4,7 @@ Current task: none; BMS bring-up order is final for the build plan (step numbers
 Blockers: LED and flex in transit by DHL since 25 Dec (PCB-22); BMS from PCBWay about 8 Jan
 Next step: LED and flex arrive by DHL (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
-Last result: bring-up and bench checks fitted to firmware's round 6 (25 Dec); new bench check 35 (charger relay release time, RAM after a reset, shunt delay)
+Last result: independent review of the BQ's OTP lists (25 Dec): encoding right, not cleared for writing until bench check 36 (temperature error, heat and overvoltage tests) has passed; 7.4 also needs check 23
 Idle-ok: waiting on vendors (PCB-22) and the boards
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
