@@ -32,7 +32,7 @@ The old ledger ran to row 162; rows 99–162 were cut on 18–19 Dec. These are 
 - 9 Dec (PCB-27): "Send that email from my perspective, not "us" and "our"". Emails for him are written as "I".
 - 15 Dec (PCB-22): "OK I’ve decided that we’re taking the BMS and giving it to PCB way". LED and flex stay at NextPCB.
 - 15 Dec (PCB-22, on an email draft): "Email a lot more to the point". Keep vendor emails short.
-- 16 Dec (PCB-22): "signed in, we should have answered on teh eq page instead of this shouldn't we have?" Answer a fab's engineering question on its EQ page, not by email. Again 19 Dec (PCB-34): "There’s likely a better place to reply than to Gretchen, reply directly."
+- 16 Dec (PCB-22): "signed in, we should have answered on teh eq page instead of this shouldn't we have?" Answer a fab's engineering question on its EQ page, not by email. Again 19 Dec (PCB-34): "There’s likely a better place to reply than to [NextPCB support], reply directly."
 - 17 Dec (chat): "LED rev D? I ordered the board, there is no next revision". Propose no LED rev D.
 - 3 Dec (chat, on the LED board to diffuser gap): "keep 3 mm for now". Revisit only after a bench mock-up.
 - 17 Dec (chat, on the KiCad tool Backplane): "Nope, the specific tool backplane made by i2cjak I believe". Not for this pack; a trial on the next new board if he wants (PCB-32).
