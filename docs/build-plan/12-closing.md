@@ -140,7 +140,7 @@ The heat-shrink in the orders is too narrow for this strap: 3/8 inch goes round 
 2. Cover everything except the fuse block and the strap foot with dry cardboard.
 3. Peel the Kapton off the fuse seat. Leave the tape on the M10 nut if it can stay.
 4. Rub a thin film of Ox-Gard on the foot's landing spot and on the underside of the strap's foot. Wipe off what stands proud. None on the fuse or the 5191 stud.
-5. **Is the G10 key standing beside the block? Only then** the fuse onto the 5191 stud, flat. The printed 250 stays readable. The fuse's housing reaches over the key and keeps it down.
+5. **Is the G10 key standing beside the block? Only then** the fuse onto the 5191 stud, flat. The printed 250 stays readable. The fuse's housing reaches over the key and keeps it from lifting out, but doesn't touch it: look for a gap of about 2 mm between key and housing. **No gap: stop.** The fuse would rest on the key instead of its contact and run hot. <!-- src: bay17.KEY_Z; reviews/2026-12-24-cut-files-g.md MAJOR 1 -->
 6. Strap over the stud, on top of the fuse. Its foot drops over the M6 bolt at the contactor's in-bar.
 7. Unwrap the B+ ring and lay it on top of the strap. **Its wire is red.** Only three things ever go on this stud: the fuse, the strap and this one thin red ring. A black one here is a fire. <!-- src: pin-check-AH section 1 --> Its wire leaves the way it lies by itself, not across the strap.
 8. Blue Sea's nut onto the stud, by hand, two turns.

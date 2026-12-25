@@ -25,7 +25,7 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 
 **Tools:** paint marker, ruler, the bars and end plates from section 4
 
-1. Find the three series bars: 134.8 × 25 × 3.2 mm copper, each with one round hole, three slots and one tiny hole. <!-- src: scs_dxf/bus_A.dxf, bus_B.dxf -->
+1. Find the three series bars: 134.8 × 25.5 × 3.2 mm copper, each with one round hole, three slots and one tiny hole. <!-- src: scs_dxf/bus_A.dxf, bus_B.dxf -->
 2. Two of them have one corner cut off by 4 mm. Those are bars A. The one with four square corners is bar B. <!-- src: README 00; bus_A.dxf -->
 3. Write A1, A2 and B near the middle of the long edge that is farthest from the tiny hole. Keep the pen off the holes: ink under a nut is an insulator.
 4. Take the two aluminium end plates. Lay each with its feet toward you and the face up that you choose as the outer one: the outer face is the one where the upper nut pocket nearer a side edge (24 mm) is on the right. The other upper pocket is 31 mm from the left edge. <!-- src: STL module_endplates; geometry, 2026-12-24 -->
