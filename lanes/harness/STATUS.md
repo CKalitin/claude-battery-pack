@@ -1,4 +1,5 @@
-Current task: every cable ready-made, so the build fits one night (Chris, 24 Dec 14:54, via main-battery): rev AI reviewed and fixed; same reviewer re-checking the fixes, both emails and the PCB-30 card
+Current task: PCB-30 asks Chris to OK two emails: PCBWay and NextPCB price all 16 cables ready-made on rev AI
 Blockers: none
-Next step: when the re-check is back, fix its faults and issue reask PCB-30 (ai-context.md, ai-extra.md, zip); by 29 Dec update PCB-30 either way
-Last result: 24 Dec 18:00: independent review of rev AI: no blocker, 5 text faults fixed, sheets rebuilt from e26375f6; 10 AWG 1332-10 stays (no finer wire by the foot)
+Next step: on his answer, send the emails word for word (ai-pcbway.txt, ai-nextpcb.txt) with harness-quote-AI.zip; by 29 Dec update PCB-30 either way, with the Zep reply
+Last result: 24 Dec 18:05: rev AI reviewed twice, no blocker, all faults fixed, sheets from 38893a2f; PCB-30 asked
+Idle-ok: waiting for Chris on PCB-30
