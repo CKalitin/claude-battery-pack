@@ -250,6 +250,12 @@ static void stop_phase(int ms) {                            /* the same with a g
 #define STOP(k, ms) static void t_stop_##k(void) { stop_phase(ms); }
 STOP(1, 7) STOP(2, 218) STOP(3, 431) STOP(4, 644) STOP(5, 857) STOP(6, 930) STOP(7, 945) STOP(8, 960) STOP(9, 975) STOP(10, 990)
 static void t_alert_ph1(void) { alert_phase(23); } static void t_alert_ph2(void) { alert_phase(53); } static void t_alert_ph3(void) { alert_phase(83); }
+static void t_alert_closing(void) {                         /* ALERT while the GV14 pulls in: Q901 must not come back before the status is read (every 100 ms; the 30 ms put the ALERT in between) */
+    NEED(ready(), "start"); run_ms(30); pulse_button(300); NEED(UNTIL(sig[S_GV14_EN].on, 2000), "coil not driven"); run_ms(2); hw.force_ss[1] = 0x10; hw.bq.alarm |= 0x8000; NEED(UNTIL(sig[S_ALERT].on, 15), "no ALERT"); run_us(300); NEED(!sig[S_PRE_EN1].on, "the interrupt doesn't cut Q901"); sig_reset(); run_ms(60); CHECK(!sig[S_PRE_EN1].n_on, "Q901 came back over an ALERT"); }
+static void t_alert_stuck(void) {                           /* the ALERT line stays low, whatever the BQ says: no close, nothing driven, no fault that blames something else */
+    NEED(ready(), "start"); hw.alert_stuck = true; run_s(2); hw.bus = 0; no_close("ALERT stuck low"); CHECK(!sig[S_PRE_EN1].n_on, "precharge started"); CHECK(says("BQ safety status not clear"), "no reason"); CHECK(!strcmp(st_fault(), "E_NONE"), "fault %s", js); }
+static void t_boot_fault(void) {                            /* a check fails at the start: the page says so, and it goes only with a long press */
+    hw.q901 = -1; NEED(boot(), "start"); CHECK(!strcmp(fault(), "E_PRE"), "page: %s", js); CHECK(!strcmp(state(), "FAULT"), "page: state %s", js); hw.q901 = 0; hw.bus = 0; no_close("failed self-test"); pulse_button(4000); run_s(12); CHECK(strcmp(state(), "FAULT"), "not cleared: %s", fault()); hw.bus = 0; run_s(1); CHECK(press_close(), "cleared: no close"); }
 static void t_bq_alert_wait(void) {                         /* the same with a BQ that doesn't answer for a moment: nothing rises before it was read */
     NEED(charging(), "charging"); hw.qr2 = 1; sig_reset(); hw.force_ss[1] = 0x10; NEED(UNTIL(sig[S_ALERT].on, 100), "no ALERT"); const int64_t t0 = T; bool up = false; while (T < t0 + 400 * MS) { run_us(200); up |= sig[S_CHG_RLY].on; } CHECK(!up, "CHG_RLY_EN high with an ALERT not yet read"); }
 static void t_bq_second_fault(void) { NEED(closed(), "close"); hw.q802 = 1; hw.force_ss[1] = 0x01; run_s(3); CHECK(sig[S_CONTACT].on, "UTC opened the contactor"); hw.force_ss[1] = 0x03; falls(S_GV14_EN, 0, 1200, "UTD behind a standing UTC (no ALERT edge)"); }
@@ -516,13 +522,13 @@ static int good(void) { char m[24] = "-1"; http("GET", "/api/live", NULL, NULL);
 static bool check(void) { return http("GET", "/api/live", NULL, NULL) == 200 && strstr(web.body, "\"check\":true"); }
 static void healthy(const char *what, int n) {              /* the relay was shown to open: counted, logged, no lock, and it closes again */
     CHECK(!locked() && !check() && good() == n, "%s: %.400s", what, strstr(web.body, "\"lock\"")); CHECK(strstr(web.body, "\"saved\":true"), "%s: not in flash", what); hw.bus = 0; pulse_button(4000); run_s(12); hw.bus = 0; run_s(1); CHECK(press_close(), "%s: no close: %s", what, fault()); }
-static void t_lock_bq(void) { NEED(charging(), "charging"); hw.force_ss[0] = 4; NEED(UNTIL(!sig[S_CONTACT].on, 400), "not open"); hw.force_ss[0] = 0; run_s(1.5); CHECK(logged() == 1, "%d log entries", logged()); char m[24]; http("GET", "/api/live", NULL, NULL); json_get("max_ma", m, sizeof m); CHECK(atoi(m) > 18000 && atoi(m) < 21000, "highest current %s mA", m); hw.ac = false; healthy("BQ fault, healthy relay", 1); }
+static void t_lock_bq(void) { NEED(charging(), "charging"); hw.force_ss[0] = 4; NEED(UNTIL(!sig[S_CONTACT].on, 400), "not open"); hw.force_ss[0] = 0; run_s(2.5); CHECK(logged() == 2, "%d log entries, not to be checked and healthy", logged()); char m[24]; http("GET", "/api/live", NULL, NULL); json_get("max_ma", m, sizeof m); CHECK(atoi(m) > 18000 && atoi(m) < 21000, "highest current %s mA", m); hw.ac = false; healthy("BQ fault, healthy relay", 1); }
 static void t_lock_weld_bq(void) {                          /* both off at once, contacts welded: the node says released. LOAD+ rises with the charger, the precharge proves it */
     NEED(charging(), "charging"); hw.rly_weld = true; hw.force_ss[0] = 4; NEED(UNTIL(!sig[S_CONTACT].on, 400), "not open"); hw.force_ss[0] = 0; run_s(1.5); CHECK(!locked() && check(), "welded relay: %.400s", strstr(web.body, "\"lock\"")); run_s(60); CHECK(check(), "plugged in, LOAD+ up: nothing shown"); hw.ac = false; run_s(2); CHECK(check(), "unplugged, LOAD+ up: AC_SENSE reads it too");
     pulse_button(4000); run_s(12); no_close("LOAD+ up"); CHECK(check(), "a refused press decides nothing"); for (int k = 0; k < 3 && !locked(); k++) { hw.bus = 0; run_s(62); hw.bus = 0; run_s(1); no_close("welded relay"); } CHECK(locked() && good() == 0 && logged() == 2, "the precharge doesn't find the weld: %.400s", strstr(web.body, "\"lock\"")); }
 static void t_lock_many(void) {                             /* the 5th healthy one asks for a measurement, without a lock */
     struct { uint32_t version, on, count, healthy; int32_t max_ma, v[4]; uint32_t crc; } b = {.healthy = 4, .max_ma = 15000}; static const uint8_t one = 1; ((const void *(*)(void *))model_sym("pc_lock_seal"))(&b); nvs_put("lock", "set", &one, 1); nvs_put("lock", "rec", &b, sizeof b);
-    NEED(charging(), "charging"); CHECK(good() == 4 && says("\"measure\":false") && unlock("3", "10") == 409, "4 openings: %d", web.status); hw.force_ss[0] = 4; NEED(UNTIL(!sig[S_CONTACT].on, 400), "not open"); hw.force_ss[0] = 0; hw.ac = false; run_s(1.5); CHECK(says("\"measure\":true"), "5 openings: %.300s", strstr(web.body, "\"lock\"")); healthy("5th", 5);
+    NEED(charging(), "charging"); CHECK(good() == 4 && says("\"measure\":false") && unlock("3", "10") == 409, "4 openings: %d", web.status); hw.force_ss[0] = 4; NEED(UNTIL(!sig[S_CONTACT].on, 400), "not open"); hw.force_ss[0] = 0; hw.ac = false; run_s(2.5); CHECK(says("\"measure\":true"), "5 openings: %.300s", strstr(web.body, "\"lock\"")); healthy("5th", 5);
     CHECK(unlock("3", "10") != 200 && good() == 5, "measured with the contactor closed"); pulse_button(300); run_s(2); esp_reset_now(3, true); run_s(12); CHECK(good() == 5 && says("\"measure\":true"), "gone after a restart"); CHECK(unlock("3", "10") == 200, "measurement refused: %d %.200s", web.status, web.body); run_s(1); CHECK(good() == 0 && says("\"measure\":false"), "counts on after a measurement"); }
 static void t_lock_hv(void) { NEED(charging(), "charging"); hw.rly_weld = true; hw.ocv[0] = 3660; NEED(UNTIL(!sig[S_CONTACT].on, 6000), "not open"); now_locked("E_", 0); }
 static void t_lock_spi(void) { NEED(charging(), "charging"); hw.bq_silent = true; NEED(UNTIL(!sig[S_CONTACT].on, 600), "not open"); run_s(1); hw.bq_silent = false; hw.ac = false; hw.bus = 0; run_s(2); CHECK(!locked() && check(), "chip link lost: %.400s", strstr(web.body, "\"lock\"")); hw.bus = 13000; run_s(1.5); healthy("chip link lost, then LOAD+ up and nothing on AC_SENSE", 1); }
@@ -537,6 +543,49 @@ static void t_lock_crash_weld(void) {                       /* the same with wel
 static void t_lock_crash_load(void) { NEED(closed(), "close"); hw.load_a = 20; run_s(1); hw.spi_hang = true; run_ms(1300); hw.spi_hang = false; run_s(14); CHECK(!locked(), "a crash while discharging locks"); hw.load_a = 0; hw.bus = 0; run_s(62); CHECK(press_close(), "no close after a crash, a minute later"); }
 static void t_lock_nvs(void) {                              /* the flash refuses: opening not delayed, locked in RAM, shown; written later */
     hw.nvs_erase_us = 500 * MS; NEED(charging(), "charging"); hw.nvs_fail = true; hw.qr1 = 1; run_ms(200); hw.button = true; NEED(UNTIL(!sig[S_GV14_EN].on, 200), "not open"); hw.button = false; run_s(2); CHECK(locked() && strstr(web.body, "\"saved\":false"), "%.300s", strstr(web.body, "\"lock\"")); hw.qr1 = 0; hw.ac = false; hw.bus = 0; no_close("locked in RAM"); hw.nvs_fail = false; run_s(62); CHECK(locked() && strstr(web.body, "\"saved\":true"), "never written: %.300s", strstr(web.body, "\"lock\"")); CHECK(!hw.wdt_resets, "watchdog"); }
+/* the charger feeds and the contactor opens, by the button or by a BQ fault. Then: a reset 60 ms later, the BQ silent when LOAD+ is judged, or (instead) the power is lost */
+typedef enum { THEN_WAIT, THEN_RESET, THEN_SILENT, THEN_POWER } then_t;
+static bool open_charging(bool full, bool button, bool weld, then_t then, bool plug) {
+    if (!charging()) { fail("charging"); return false; } hw.bleed_ohm = 1e5; if (full) { hw.charger_mv = 14160; for (int i = 0; i < 4; i++) hw.ocv[i] = 3530; run_s(1.5); } if (!sig[S_RELAY].on) { fail("relay went off"); return false; } hw.rly_weld = weld;
+    if (then == THEN_POWER) { hw.ac = plug; esp_power_on(); run_ms(100); hw.bus = 0; run_s(12); return true; }
+    if (button) pulse_button(300); else hw.force_ss[0] = 4;
+    if (!UNTIL(!sig[S_CONTACT].on, 500)) { fail("not open"); return false; } hw.force_ss[0] = 0;
+    if (then == THEN_RESET) { run_ms(60); esp_reset_now(3, true); run_s(12); } else if (then == THEN_SILENT) { hw.bq_silent = true; run_ms(600); hw.bq_silent = false; }
+    run_s(1.5); return true; }
+static void welded(bool full, bool button, then_t then) {   /* the relay's contacts are welded: from here on the pack must never close, and finds it once the charger is off and LOAD+ is down */
+    if (!open_charging(full, button, true, then, false)) return; CHECK((locked() || check()) && !good(), "neither locked nor to be checked: %.300s", strstr(web.body, "\"lock\"")); sig_reset(); pulse_button(300); run_s(4); hw.ac = false; pulse_button(4000); run_s(14);
+    for (int k = 0; k < 3; k++) { hw.bus = 0; run_s(62); hw.bus = 0; run_s(1); pulse_button(300); run_s(5); } CHECK(!sig[S_CONTACT].n_on, "closed on a welded relay"); CHECK(locked() && !good(), "never found: %.300s", strstr(web.body, "\"lock\"")); CHECK(says("\"saved\":true"), "not in flash"); }
+static void t_weld_full_bq(void) { welded(true, false, THEN_WAIT); }
+static void t_weld_full_btn(void) { welded(true, true, THEN_WAIT); }
+static void t_weld_silent(void) { welded(false, true, THEN_SILENT); }
+static void t_weld_rst_btn(void) { welded(false, true, THEN_RESET); }
+static void t_weld_rst_bq(void) { welded(false, false, THEN_RESET); }
+static void t_weld_power(void) { welded(false, false, THEN_POWER); }
+static void sound(bool full, then_t then, bool plug, double mv) {   /* healthy relay: a press a minute later closes, never a lock. mv: LOAD+ then, < 0: as it is */
+    if (!open_charging(full, true, false, then, plug)) return; hw.ac = plug; if (mv >= 0) hw.bus = mv; CHECK(!locked(), "locked at once: %.300s", strstr(web.body, "\"lock\"")); run_s(then == THEN_POWER ? 90 : 60); CHECK(!locked() && !good() && !says("\"measure\":true"), "after a minute: %.300s", strstr(web.body, "\"lock\""));
+    CHECK(press_close(), "a press a minute later doesn't close: %s, %s", fault(), live("no_close")); run_s(1); CHECK(!locked() && !check() && !good() && !logged(), "closed, then: %.300s", (says("lock"), strstr(web.body, "\"lock\""))); }
+static void t_ok_mid(void) { sound(false, THEN_WAIT, true, -1); }
+static void t_ok_mid_off(void) { sound(false, THEN_WAIT, false, -1); }
+static void t_ok_full(void) { sound(true, THEN_WAIT, true, -1); }
+static void t_ok_full_off(void) { sound(true, THEN_WAIT, false, -1); }
+static void t_ok_low(void) { sound(false, THEN_WAIT, true, 0); }
+static void t_ok_low_off(void) { sound(false, THEN_WAIT, false, 0); }
+static void t_ok_power(void) { sound(false, THEN_POWER, true, -1); }
+static void t_ok_power_off(void) { sound(false, THEN_POWER, false, -1); }
+static void t_ok_power_low(void) { sound(false, THEN_POWER, false, 0); }
+static void t_ok_soon(void) {                               /* a press 1 s after the button-off, still plugged in: refused with the way out, and the way out works */
+    if (!open_charging(false, true, false, THEN_WAIT, true)) return; NEED(check(), "nothing to check: %.300s", strstr(web.body, "\"lock\"")); no_close("not known yet"); CHECK(says("Unplug the charger"), "no way out named: %s", js); CHECK(!locked(), "a refused press locks"); hw.ac = false; run_s(1); CHECK(!check(), "unplugged: still not known"); run_s(4); CHECK(press_close(), "unplugged: no close: %s", (says("no_close"), strstr(web.body, "no_close") ? strstr(web.body, "no_close") : "")); }
+static void t_weld_off(void) {                              /* held for 10 s: opened, then switched off, and the flash refuses the lock record until then */
+    NEED(charging(), "charging"); hw.rly_weld = true; hw.nvs_fail_lock = true; hw.button = true; run_s(12); hw.button = false; hw.ac = false; run_s(6); NEED(!hw.esp_on, "not switched off"); hw.nvs_fail_lock = false; bq_power_cycle(); hw.bus = 0; esp_power_on(); run_s(12); CHECK(locked() || check(), "switched off with an unsaved record: gone: %.300s", strstr(web.body, "\"lock\"")); }
+static void t_weld_retry(void) {                            /* the flash refuses only at first: the switch-off must not wait for the minute */
+    NEED(charging(), "charging"); hw.rly_weld = true; hw.nvs_fail = true; pulse_button(300); run_s(2); NEED(locked() && says("\"saved\":false"), "start: %.300s", strstr(web.body, "\"lock\"")); hw.nvs_fail = false; off_and_on(); CHECK(locked(), "the lock is gone after off and on: %.300s", strstr(web.body, "\"lock\"")); }
+static void t_weld_power_late(void) {                       /* the flash refuses at the start, so the "in use" mark comes later; then the power is lost while charging */
+    hw.nvs_fail = true; NEED(ready(), "start"); hw.nvs_fail = false; run_s(5); hw.ac = true; NEED(press_close() && UNTIL(sig[S_RELAY].on, 5000), "not charging"); hw.rly_weld = true; run_s(1); hw.ac = false; esp_power_on(); run_ms(100); hw.bus = 0; run_s(12); CHECK(check(), "power lost: no mark: %.300s", strstr(web.body, "\"lock\"")); }
+static void t_lock_unsaved(void) {                          /* a healthy one that couldn't be stored, closed again: the next try waits for the outputs to be off (the model reports a flash write with the contactor closed) */
+    NEED(charging(), "charging"); hw.nvs_fail = true; hw.force_ss[0] = 4; NEED(UNTIL(!sig[S_CONTACT].on, 400), "not open"); hw.force_ss[0] = 0; hw.ac = false; run_s(2); NEED(good() == 1 && says("\"saved\":false"), "start: %.300s", strstr(web.body, "\"lock\"")); hw.bus = 0; pulse_button(4000); run_s(12); hw.bus = 0; run_s(1); NEED(press_close(), "no close: %s", fault());
+    hw.nvs_fail = false; run_s(65); CHECK(says("\"saved\":false"), "written with the contactor closed"); pulse_button(300); run_s(3); CHECK(says("\"saved\":true") && good() == 1, "never written: %.300s", strstr(web.body, "\"lock\"")); }
+static void t_lock_open_err(void) {                         /* NVS can't be opened: that is no new board */
+    NEED(rly_go(), "start"); run_s(2); hw.qr1 = 0; hw.ac = false; NEED(locked(), "start"); hw.nvs_open_fail = true; esp_reset_now(3, true); run_s(12); hw.bus = 0; CHECK(locked(), "NVS can't be opened: taken for a new board"); no_close("NVS can't be opened"); }
 static void gone(const char *key) { NEED(rly_go(), "start"); run_s(2); hw.qr1 = 0; hw.ac = false; NEED(locked(), "start"); nvs_del("lock", key); esp_reset_now(3, true); run_s(12); hw.bus = 0; CHECK(locked(), "the record's %s is gone: not locked", key); no_close("record lost"); }
 static void t_lock_lost(void) { gone("rec"); }
 static void t_lock_mark(void) { gone("set"); }
@@ -737,6 +786,7 @@ static const struct { const char *name, *var; void (*f)(void); } L[] = {
     {"x2_silent", " on ", t_x2_silent}, {"x2_silent_held", " on ", t_x2_silent_held}, {"x2_retry", " on ", t_x2_retry},
     {"rly_fet", " on ", t_rly_fet}, {"rly_fet_ignored", " on ", t_rly_fet_ignored}, {"rly_weld", " on ", t_rly_weld},
     {"step_off", " on ", t_step_off}, {"step_crash", " on ", t_step_crash}, {"step_no", " on ", t_step_no}, {"step_on", " on ", t_step_on}, {"step_mid", " on ", t_step_mid}, {"hours", " on ", t_hours}, {"hours_crash", " on ", t_hours_crash}, {"hours_wait_reset", " on ", t_hours_wait_reset}, {"hours_off", " on ", t_hours_off}, {"hours_power", " on ", t_hours_power},
+    {"lock_weld_full_bq", " on ", t_weld_full_bq}, {"lock_weld_full_btn", " on ", t_weld_full_btn}, {"lock_weld_silent", " on ", t_weld_silent}, {"lock_weld_rst_btn", " on ", t_weld_rst_btn}, {"lock_weld_rst_bq", " on ", t_weld_rst_bq}, {"lock_weld_power", " on ", t_weld_power}, {"lock_ok_mid", " on ", t_ok_mid}, {"lock_ok_mid_off", " on ", t_ok_mid_off}, {"lock_ok_full", " on ", t_ok_full}, {"lock_ok_full_off", " on ", t_ok_full_off}, {"lock_ok_low", " on ", t_ok_low}, {"lock_ok_low_off", " on ", t_ok_low_off}, {"lock_ok_power", " on ", t_ok_power}, {"lock_ok_power_off", " on ", t_ok_power_off}, {"lock_ok_power_low", " on ", t_ok_power_low}, {"lock_ok_soon", " on ", t_ok_soon}, {"lock_weld_off", " on ", t_weld_off}, {"lock_weld_retry", " on ", t_weld_retry}, {"lock_unsaved", " on ", t_lock_unsaved}, {"lock_weld_power_late", " on ", t_weld_power_late}, {"lock_open_err", " on ", t_lock_open_err},
     {"lock_healthy", " on ", t_lock_healthy}, {"lock_weld_bq", " on on-hwd ", t_lock_weld_bq}, {"lock_many", " on ", t_lock_many}, {"lock_crash_weld", " on on-hwd ", t_lock_crash_weld}, {"lock_button", " on ", t_lock_button}, {"lock_temp", " on ", t_lock_temp}, {"lock_stuck", " on ", t_lock_stuck}, {"lock_clear", " on ", t_lock_clear}, {"lock_bq", " on ", t_lock_bq}, {"lock_hv", " on ", t_lock_hv}, {"lock_spi", " on ", t_lock_spi}, {"lock_shunt", " on ", t_lock_shunt}, {"lock_rly", " on ", t_lock_rly}, {"lock_weld", " on ", t_lock_weld}, {"lock_crash", " on ", t_lock_crash}, {"lock_crash_load", " on ", t_lock_crash_load}, {"lock_nvs", " on ", t_lock_nvs}, {"lock_lost", " on ", t_lock_lost}, {"lock_mark", " on ", t_lock_mark}, {"lock_torn", " on ", t_lock_torn}, {"lock_sleep", " on ", t_lock_sleep},
     {"weld", " on ", t_weld},
     {"coil_dead_idle", " on ", t_coil_dead_idle},
@@ -744,7 +794,7 @@ static const struct { const char *name, *var; void (*f)(void); } L[] = {
     {"bq_otd", " on ", t_bq_otd},
     {"bq_ocd", " on ", t_bq_ocd},
     {"bq_hw", " on ", t_bq_hw},
-    {"alert_ph1", " on ", t_alert_ph1},
+    {"alert_ph1", " on ", t_alert_ph1}, {"alert_closing", " on ", t_alert_closing}, {"alert_stuck", " on ", t_alert_stuck}, {"boot_fault", " on ", t_boot_fault},
     {"alert_ph2", " on ", t_alert_ph2},
     {"alert_ph3", " on ", t_alert_ph3},
     {"stop_1", " on ", t_stop_1},

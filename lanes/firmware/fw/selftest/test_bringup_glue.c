@@ -61,6 +61,7 @@ static void ms1(void) {
     { const int k = m.pre + m.gv + m.rly + m.lit; if (k > 1 && !m.two) { m.two = true; cap("*** two outputs at once\n"); } m.on_ms = k ? m.on_ms + 1 : 0; const int over = m.on_ms - (m.lit ? 5000 : 0); if (over > m.max_on) m.max_on = over; }
     if (m.backfeed) m.bus = m.backfeed; else if (m.pre && T < m.pump_to) m.bus += (bplus() - m.bus) / (m.cap ? 47.0 : 0.5); else m.bus -= m.bus / (m.cap ? m.bleed_tau_ms : 1.0);
 }
+static bool g_nvs_full; static int g_cfg_dead;   /* set in a RUN, each its own process; g_cfg_dead: which entry into CONFIG_UPDATE fails */
 static int64_t wd_at; static void (*wd_cb)(void *); static bool in_boot; static int wd_in_boot;
 int64_t esp_timer_get_time(void) { return T; } int esp_timer_create(const esp_timer_create_args_t *a, esp_timer_handle_t *h) { if (!strcmp(a->name, "bu_coil")) { *h = (void *)2; return 0; } wd_cb = a->callback; if (m.timer_dead) return 1; *h = (void *)1; return 0; }
 int esp_timer_start_periodic(esp_timer_handle_t h, uint64_t us) { (void)h; (void)us; return 0; } int esp_timer_delete(esp_timer_handle_t h) { (void)h; return 0; }   /* `shut time` is tested in ../hosttest */
@@ -100,7 +101,7 @@ void st_boot(const st_hal_t *h, st_report_t *r) { (void)h; memset(r, 0, sizeof *
 size_t st_json(const st_report_t *r, char *o, size_t n) { (void)r; return (size_t)snprintf(o, n, "{}"); }
 bool hal_bq_alarm_read(uint16_t *a, uint8_t s[3]) { if (!up()) return false; if (m.al_lost && m.bal) { m.al_lost = false; return false; } *a = m.alarm; memcpy(s, m.ss, 3); return true; } bool hal_bq_alert(void) { return m.on && m.alarm; }
 bool hal_bq_alarm_clear(uint16_t b) { if (!up()) return false; m.alarm &= (uint16_t)~b; return true; } bool hal_pump_ms(int k) { m.pump_to = m.pump_dead ? 0 : T + k * 1000LL; return true; }
-bool hal_bu_cfg(bool e) { if (!up()) return false; if (e) { if (m.swap_pre_cfg) { m.swap_pre_cfg = false; swap_real(); } m.cfg = true; m.bal = m.bal_cmd = false; if (m.swap_in_cfg) { m.swap_in_cfg = false; swap_real(); } } else if (m.exit_dead) { vTaskDelay(20); return m.exit_dead == 2; } else if (m.cfg) { m.cfg = false; if (!m.reg2_keep) m.reg2 = true; m.por = m.por_stuck; if (m.cfg_sleep && m.thr > 4000) m.sleep_en = true; } vTaskDelay(20); return true; }   /* the command works at once, then hal_esp.c waits; an exit outside CONFIG_UPDATE does nothing ⚠️ */
+bool hal_bu_cfg(bool e) { if (!up() || (e && !in_boot && g_cfg_dead && !--g_cfg_dead)) return false; if (e) { if (m.swap_pre_cfg) { m.swap_pre_cfg = false; swap_real(); } m.cfg = true; m.bal = m.bal_cmd = false; if (m.swap_in_cfg) { m.swap_in_cfg = false; swap_real(); } } else if (m.exit_dead) { vTaskDelay(20); return m.exit_dead == 2; } else if (m.cfg) { m.cfg = false; if (!m.reg2_keep) m.reg2 = true; m.por = m.por_stuck; if (m.cfg_sleep && m.thr > 4000) m.sleep_en = true; } vTaskDelay(20); return true; }   /* the command works at once, then hal_esp.c waits; an exit outside CONFIG_UPDATE does nothing ⚠️ */
 bool hal_bu_blind_spi(void) { vTaskDelay(50); if (!m.on) return true; m.spi = true; m.por = m.por_stuck; m.cfg = false; return true; }   /* writes 0x0090 ... 0x0092 itself (hal_esp.c) */
 bool hal_bu_sub_read(uint16_t s, uint8_t *d, int n) { if (!up()) return false; memset(d, 0, (size_t)n); if (s == 1) { d[0] = 0x95; d[1] = 0x76; } else d[0] = 0x80; if (s == 0xA1) { m.otp = true; m.otp90 |= m.thr == 4554; cap("*** OTP_WRITE%s\n", m.real ? " ON REAL CELLS" : ""); } return true; }
 bool hal_bu_sub_write2(uint16_t s, uint16_t v) { if (!up()) return false; if (s == 0x83 && !v && m.swap_at_off) { m.swap_at_off = false; m.otp = true; swap_real(); return true; } if (s == 0x83 && (v != 0) != m.bal_cmd) { m.bal_cmd = v != 0; m.t_bal = T + 400000; } return true; } 
@@ -127,7 +128,7 @@ void hal_bu_out(int w, bool on) {
 }
 bool hal_bu_pin(int w) { return !m.pin_dead && (w == 1 ? m.pre : w == 2 ? m.gv : w == 3 ? m.rly : w == 4 && m.lit); }   /* pin_dead: a pin that stays low */
 void hal_bu_all_low(void) { m.pre = m.gv = m.rly = m.lit = false; m.pump_to = 0; } void hal_bu_pre_static(void) { m.pump_dead = true; hal_bu_out(1, true); }   /* no edges: Q901 must not conduct */ int hal_bu_adc(int c) { (void)c; return 770; } uint8_t hal_bu_inputs(void) { return IN_SNS_GV14 | (m.inv_off ? IN_INV_STATE : 0); }
-static int g_nvs_off; bool cal_nvs_load(cal_blob_t *c) { cal_defaults(c); if (g_nvs_off) cal_set(c, "load_off", g_nvs_off); return true; } bool cal_nvs_save(const cal_blob_t *c) { (void)c; return true; }
+static int g_nvs_off; bool cal_nvs_load(cal_blob_t *c) { cal_defaults(c); if (g_nvs_off) cal_set(c, "load_off", g_nvs_off); return true; } bool cal_nvs_save(const cal_blob_t *c) { (void)c; return !g_nvs_full; }
 
 /* ---- scenarios: each in its own process, a fresh ESP32 ---- */
 static int checks, fails;
@@ -216,6 +217,8 @@ int main(void) {
     RUN("good 1 k lead, PACK pin reads 0.95 V high (each reading +-0.5 V)", m.backfeed = 12650; m.load_err = 950, m.gv_n == 1, "bq id", "out gv14", "@6000");
     RUN("load_off: used at once, `adc` still shows the raw reading", m.backfeed = 12650; m.load_err = 400, g_off == 400 && HAS("LOAD+ must match the meter") && HAS("PACK pin raw 13050 mV, load_off 0 mV (not measured)") && HAS("LOAD+ 12650 mV") && HAS("PACK pin raw 13050 mV, load_off 400 mV\n"), "bq id", "@1000", "adc", "cal load_off=400", "@1000", "adc");
     RUN("load_off out of range: refused, nothing changed", , !g_off && HAS("REFUSED: cal: "), "cal load_off=501");
+    RUN("cal can't be stored: refused, nothing changed", g_nvs_full = true, !g_off && HAS("REFUSED: cal: NVS write failed"), "cal load_off=400");
+    RUN("the BQ does not enter CONFIG_UPDATE after a good simulator check: refused", g_cfg_dead = 3, !m.cfg && HAS("REFUSED: SET_CFGUPDATE failed"), "bq id", "bq ram");
     RUN("load_off stored before: used from the start", g_nvs_off = -270, g_off == -270, "in");
     RUN("load_off cleared", , !g_off, "cal load_off=300", "cal load_off=clear");
     RUN("no meter check asked for after a clear or another value", , !HAS("must match the meter"), "cal load_off=clear", "cal ntc_off=clear");

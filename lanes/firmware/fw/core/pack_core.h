@@ -15,7 +15,7 @@
 #define PC_TXT_PLUG "Pull the mains plug. The output can still be live from the charger"   /* E_RLY and E_X2, on the page after the reason */
 #define PC_TXT_X2 PC_TXT_PLUG ". Take the load off, then open the main fuse disconnect. Let go of the button"
 #define PC_TXT_HOURS "8 h of charging without getting full: stopped. Find out why, then press Charge again on the page"
-#define PC_TXT_UNSURE "Not closed: the pack was cut off while charging and can't tell yet if the charger relay has opened. Unplug the charger and wait. The pack checks by itself. If that finds nothing, try again when LOAD+ is under 3.0 V (up to 15 min)"   /* PC_GATE_LO_MV */
+#define PC_TXT_UNSURE "Not closed: the pack may have been charging when it switched off, and can't tell yet that the charger relay has opened. Unplug the charger, wait 5 s and try again. If it still doesn't close, leave it unplugged and try again when LOAD+ is under 3.0 V (up to 15 min)"   /* PC_GATE_LO_MV */
 #define PC_TXT_LOCK "Don't use the pack. The contactor opened under charge current. Unplug the charger. Replace the contactor or have it tested on the bench"   /* core/pc_lock */
 typedef enum { PC_READY = 0, PC_PRE_GATE, PC_PRE_WAIT, PC_PRECHARGE, PC_CLOSING, PC_CLOSED, PC_INV_OFF, PC_OPENING, PC_FAULT } pc_state_t;
 

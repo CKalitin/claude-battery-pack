@@ -261,7 +261,7 @@ static void cmd(const bu_line_t *l) {
                                                    if (hal_bu_i16(0x12, &bs)) sec = (bs >> 8) & 3;
                                                    printf("default keys sent\n"); }
                        bu_mark_sec(&s_b, sec); cov_look(!ans); printf("security %d (%s)\n", sec, sec == 1 ? "FULLACCESS" : "NOT FULLACCESS: no data memory, no OTP"); break; }
-    case BU_C_BQ_RAM: { if (!s_b.full_ok) { refused("run `bq id` first (FULLACCESS needed)"); break; } if (!gate()) break; if (!hal_bu_cfg(true)) { printf("SET_CFGUPDATE failed\n"); break; }
+    case BU_C_BQ_RAM: { if (!s_b.full_ok) { refused("run `bq id` first (FULLACCESS needed)"); break; } if (!gate()) break; if (!hal_bu_cfg(true)) { refused("SET_CFGUPDATE failed"); break; }
                         bool all = ram_rows(true); all = cfg_exit() && all; bu_mark_ram(&s_b, all);
                         printf("RAM trial: %s. Now check bringup.md step 8 with the meter (REG2, DDSG/DCHG, NTC open, tap low)\n", all ? "every row read back" : "FAILED (no OTP this power-up)"); break; }
     case BU_C_BQ_ST: { uint16_t al = 0; uint8_t ss[3] = {0}; const bool ok = hal_bq_alarm_read(&al, ss); int fet = -1; hal_bu_i16(0x7F, &fet);
@@ -333,7 +333,7 @@ static void cmd(const bu_line_t *l) {
     case BU_C_CAL_SET: case BU_C_CAL_CLEAR: {                                /* not quick: an NVS write stalls the flash, so never while an output is on */
         cal_blob_t t = s_cal; const bool ok = l->c == BU_C_CAL_SET ? cal_set(&t, l->name, (int32_t)l->val) : cal_clear(&t, l->name);
         if (!ok) { refused("cal: unknown name or out of range; cal show lists them"); break; }
-        if (!cal_nvs_save(&t)) { printf("cal: NVS write failed, nothing changed\n"); break; }
+        if (!cal_nvs_save(&t)) { refused("cal: NVS write failed, nothing changed"); break; }
         s_cal = t; hal_load_offset(cal_get(&s_cal, CAL_LOAD_OFFSET_MV, NULL)); printf("cal: %s saved%s\n", l->name, l->c == BU_C_CAL_SET && !strcmp(l->name, "load_off") ? ". Now `adc` again: LOAD+ must match the meter on TP901 within 50 mV" : ""); break; }
     case BU_C_IMD: printf("IMD ADC %d mV (r0 not stored: no alarm in this build)\n", hal_bu_adc(0)); break;
     case BU_C_SHUT: {                                         /* bench check 28: soft shutdown with TS2 held low. RST_SHUT 1.2 s (bq_shutdown feeds the watchdog), then what is left */

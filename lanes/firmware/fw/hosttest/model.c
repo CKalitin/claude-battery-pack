@@ -282,7 +282,7 @@ static int64_t gpo_due[2]; static bool gpo_new[2]; static void gpo_cmd(int i, bo
 static void gpo_step(void) { for (int i = 0; i < 2; i++) if (gpo_due[i] && T >= gpo_due[i]) { gpo_due[i] = 0; if (i) B.gpo_c = gpo_new[i]; else B.gpo_d = gpo_new[i]; } }
 static bool ddsg(void) { if (!powered() || !reg2_up()) return false; if (B.dm[0x302] == 0x29) return B.gpo_d; if (B.dm[0x302] != 0xAA || B.cfg || T < t_por || !(B.dm[0x343] & 0x10)) return false; return !((B.ss[0] & B.dm[0x269]) || (B.ss[1] & B.dm[0x26A]) || (B.ss[2] & B.dm[0x26B])); }   /* CONFIG_UPDATE turns the FET outputs off ⚠️ */
 static bool dchg(void) { if (!powered() || !reg2_up()) return false; if (B.dm[0x301] == 0x29) return B.gpo_c; if (B.dm[0x301] != 0xAA || B.cfg || T < t_por || !(B.dm[0x343] & 0x10)) return false; return !((B.ss[0] & B.dm[0x265]) || (B.ss[1] & B.dm[0x266]) || (B.ss[2] & B.dm[0x267])); }
-static bool alert_low(void) { return powered() && B.dm[0x2FC] == 0x82 && !B.cfg && (B.alarm & B.enable); }
+static bool alert_low(void) { return hw.alert_stuck || (powered() && B.dm[0x2FC] == 0x82 && !B.cfg && (B.alarm & B.enable)); }
 static void bq_defaults(void) { memset(B.dm, 0, sizeof B.dm); B.dm[0x275] = 50; B.dm[0x276] = 74; B.dm[0x278] = 86; B.dm[0x279] = 74; B.dm[0x27B] = 2; B.dm[0x27C] = 2; B.dm[0x261] = 0x88; B.dm[0x265] = 0x98; B.dm[0x269] = 0xE4; B.dm[0x343] = 0x40; B.dm[0x267] = 0x56; B.dm[0x26B] = 0xE2; B.dm[0x2B2] = 60; }
 static int64_t hwd_ok;
 static void bq_boot(void) {                                 /* full reset: registers from OTP, nothing measured yet */
@@ -434,9 +434,9 @@ static struct { char ns[16], k[16]; uint8_t v[4096]; size_t n; } kv[80]; static 
 bool nvs_put(const char *ns, const char *k, const void *v, size_t n) { int i; for (i = 0; i < n_kv; i++) if (!strcmp(kv[i].ns, ns) && !strcmp(kv[i].k, k)) break; if (i == n_kv) n_kv++; snprintf(kv[i].ns, 16, "%s", ns); snprintf(kv[i].k, 16, "%s", k); memcpy(kv[i].v, v, n); kv[i].n = n; return true; }
 void nvs_del(const char *ns, const char *k) { for (int i = 0; i < n_kv; i++) if (!strcmp(kv[i].ns, ns) && !strcmp(kv[i].k, k)) kv[i].k[0] = 0; }
 esp_err_t nvs_flash_init(void) { return ESP_OK; } void nvs_close(nvs_handle_t h) { (void)h; }
-esp_err_t nvs_open(const char *ns, nvs_open_mode_t m, nvs_handle_t *h) { if (m == NVS_READONLY) { bool f = false; for (int i = 0; i < n_kv; i++) f |= !strcmp(kv[i].ns, ns); if (!f) return ESP_ERR_NVS_NOT_FOUND; } for (int i = 0; i < n_hn; i++) if (!strcmp(hn[i], ns)) { *h = (nvs_handle_t)i; return ESP_OK; } snprintf(hn[n_hn], 16, "%s", ns); *h = (nvs_handle_t)n_hn++; return ESP_OK; }
+esp_err_t nvs_open(const char *ns, nvs_open_mode_t m, nvs_handle_t *h) { if (hw.nvs_open_fail) return ESP_FAIL; if (m == NVS_READONLY) { bool f = false; for (int i = 0; i < n_kv; i++) f |= !strcmp(kv[i].ns, ns); if (!f) return ESP_ERR_NVS_NOT_FOUND; } for (int i = 0; i < n_hn; i++) if (!strcmp(hn[i], ns)) { *h = (nvs_handle_t)i; return ESP_OK; } snprintf(hn[n_hn], 16, "%s", ns); *h = (nvs_handle_t)n_hn++; return ESP_OK; }
 esp_err_t nvs_get_blob(nvs_handle_t h, const char *k, void *o, size_t *n) { for (int i = 0; i < n_kv; i++) if (!strcmp(kv[i].ns, hn[h]) && !strcmp(kv[i].k, k)) { if (kv[i].n > *n) return ESP_ERR_NVS_INVALID_LENGTH; *n = kv[i].n; memcpy(o, kv[i].v, *n); return ESP_OK; } return ESP_ERR_NVS_NOT_FOUND; }
-esp_err_t nvs_set_blob(nvs_handle_t h, const char *k, const void *v, size_t n) { if (hw.nvs_fail) return ESP_FAIL; nvs_put(hn[h], k, v, n); flash_busy(hw.nvs_erase_us ? hw.nvs_erase_us : 500); return ESP_OK; } esp_err_t nvs_commit(nvs_handle_t h) { (void)h; nvs_commits++; return ESP_OK; }
+esp_err_t nvs_set_blob(nvs_handle_t h, const char *k, const void *v, size_t n) { if (hw.nvs_fail || (hw.nvs_fail_lock && !strcmp(hn[h], "lock"))) return ESP_FAIL; nvs_put(hn[h], k, v, n); flash_busy(hw.nvs_erase_us ? hw.nvs_erase_us : 500); return ESP_OK; } esp_err_t nvs_commit(nvs_handle_t h) { (void)h; nvs_commits++; return ESP_OK; }
 static uint8_t hist[0x20000]; static const esp_partition_t P_HIST = {1, 0x40, 0x620000, sizeof hist, 4096, "hist", false}, P_OTA[2] = {{0, 0x10, 0x20000, 0x300000, 4096, "ota_0", false}, {0, 0x11, 0x320000, 0x300000, 4096, "ota_1", false}};
 const esp_partition_t *esp_partition_find_first(int t, int s, const char *l) { (void)l; return t == 1 && s == 0x40 ? &P_HIST : NULL; } esp_err_t esp_partition_mmap(const esp_partition_t *p, size_t o, size_t n, int m, const void **q, esp_partition_mmap_handle_t *h) { (void)p; (void)n; (void)m; *q = hist + o; *h = 1; return ESP_OK; }
 esp_err_t esp_partition_erase_range(const esp_partition_t *p, size_t o, size_t n) { (void)p; flash_busy(hw.nvs_erase_us ? hw.nvs_erase_us : 70 * MS); memset(hist + o, 0xFF, n); return ESP_OK; } esp_err_t esp_partition_write(const esp_partition_t *p, size_t o, const void *s, size_t n) { (void)p; flash_busy(500); for (size_t i = 0; i < n; i++) hist[o + i] &= ((const uint8_t *)s)[i]; return ESP_OK; }
@@ -516,7 +516,7 @@ static void pack_step(int64_t dt) {
     else {
         const double rpar = pre ? PRE_R * rb / (PRE_R + rb) : rb, vss = pre ? hw.stack * rb / (PRE_R + rb) : 0; if (pre) { const double ip = (hw.stack - hw.bus) / 1000 / PRE_R; i += ip; if (ip > 0) hw.r911_j += ip * ip * PRE_R * s; }
         hw.bus = vss + (hw.bus - vss) * exp(-s / (cap * rpar)); if (hw.bus > 9000 || hw.cc_always) hw.bus -= hw.load_a * s / cap * 1000;
-        if (hw.relay && hw.ac && hw.charger_a > 0 && hw.bus < 14400) hw.bus = 14400;   /* the charger holds the bus up through a closed relay: 20 A into 4.7 mF is 4 V/ms */
+        if (hw.relay && hw.ac && hw.charger_a > 0 && hw.bus < hw.charger_mv) hw.bus = hw.charger_mv;   /* the charger holds the bus up through a closed relay: 20 A into 4.7 mF is 4 V/ms */
         if (hw.bus < 0) hw.bus = 0;
         if (hw.contact) i += 0;
     }
@@ -542,7 +542,7 @@ void bq_table(bool hwd) {
 }
 void model_reset(void) {
     memset(&hw, 0, sizeof hw); for (int i = 0; i < 4; i++) hw.ocv[i] = hw.v[i] = 3300; hw.stack = 13200; hw.r_cell = 0.5; for (int i = 0; i < 5; i++) hw.cell_c[i] = 25; hw.board_c = 25;
-    hw.cap_f = 0.0047; hw.bleed_ohm = 2000; hw.charger_a = 20; hw.sh_gain = 1; hw.sh_sign = 1; hw.http_rate = 200000; hw.inv_on = true;
+    hw.cap_f = 0.0047; hw.bleed_ohm = 2000; hw.charger_a = 20; hw.charger_mv = 14400; hw.sh_gain = 1; hw.sh_sign = 1; hw.http_rate = 200000; hw.inv_on = true;
     B.sec = 1; B.programmed = true; bq_table(strstr(cfg->variant, "-hwd") != NULL);
     memset(hist, 0xFF, sizeof hist); bq_boot(); B.resets = 0;
 }

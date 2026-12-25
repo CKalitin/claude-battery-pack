@@ -112,9 +112,10 @@ static void last_write(void) {                                                  
 }
 static pc_lock_t s_lock, s_lock_pub; static __NOINIT_ATTR pc_lock_rtc_t s_feeding;    /* the GV14 opened against charge current (core/pc_lock): main task only, _pub under s_mx. s_feeding outlives a reset that keeps the power on ⚠️ bench */
 static bool lock_save(const pc_lock_blob_t *b) { const uint32_t t = now_ms(); const bool ok = keep_save("lock", b, sizeof *b); if (now_ms() - t > 30) s_jobs++; return ok; }   /* a slow write counts as activity */
-static void lock_write(void) {                                                       /* outputs off: it has held in RAM since the opening */
-    if (s_lock.ev) { s_lock.ev = false; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, now_ms() / 1000, E_GV_CHG, s_lock.b.v); xSemaphoreGive(s_mx); hal_wdt_rest(); printf("contactor opened against charge current, or was measured: %ld %ld %ld 0x%lx\n", (long)s_lock.b.v[0], (long)s_lock.b.v[1], (long)s_lock.b.v[2], (unsigned long)s_lock.b.v[3]); }
-    if (pc_lock_due(&s_lock, now_ms())) pc_lock_saved(&s_lock, lock_save(pc_lock_seal(&s_lock.b)), now_ms());
+static void lock_write(bool off) {                                                   /* outputs off: it has held in RAM since the opening. off: switching off now, so also in the first 400 ms, and without the minute between two tries */
+    if (s_lock.wait && !off) return;
+    if (s_lock.ev) { s_lock.ev = false; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, now_ms() / 1000, E_GV_CHG, s_lock.b.v); xSemaphoreGive(s_mx); hal_wdt_rest(); printf("contactor opened while charging, or was measured: %ld %ld %ld 0x%lx\n", (long)s_lock.b.v[0], (long)s_lock.b.v[1], (long)s_lock.b.v[2], (unsigned long)s_lock.b.v[3]); }
+    if (off ? s_lock.dirty : pc_lock_due(&s_lock, now_ms())) pc_lock_saved(&s_lock, lock_save(pc_lock_seal(&s_lock.b)), now_ms());
 }
 static int s_step = PC_STEP_MIN_A;                                                   /* first use (round 6 C): only here, so every start is back at 40 A */
 static void step_log(int to, int from, int restart) { const int32_t v[4] = {to, from, restart, 0}; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, now_ms() / 1000, E_STEP, v); xSemaphoreGive(s_mx); hal_wdt_rest(); printf("current step %d A, was %d A%s\n", to, from, restart ? " (restarted)" : ""); }   /* outputs off */
@@ -123,9 +124,9 @@ static void step_boot(void) {                                                   
     if (i >= 0 && e[i].v[0] != PC_STEP_MIN_A) step_log(PC_STEP_MIN_A, (int)e[i].v[0], 1);
 }
 static int soc_pct(void) { const int p = pc_soc_pct10(&s_soc); return p < 0 ? -1 : p / 10; }
-static __NOINIT_ATTR pc_hours_rtc_t s_hours; static bool s_hours_off; static uint32_t s_hours_t;   /* 8 h charge time (core/pc_hours). _off: NVS holds the count of a switch-off */
-static void hours_save(uint32_t ms) { const pc_hours_blob_t b = pc_hours_blob(ms); const uint32_t t = now_ms(); keep_save("hours", &b, sizeof b); if (now_ms() - t > 30) s_jobs++; }   /* outputs off */
-static void hours_boot(void) { pc_hours_blob_t b; const keep_t k = keep_load("hours", &b, sizeof b); s_core.chg_ms = pc_hours_load(k == KEEP_OK ? &b : NULL, k == KEEP_NEVER, &s_hours); hours_save(PC_HOURS_IN_USE); }
+static __NOINIT_ATTR pc_hours_rtc_t s_hours; static bool s_hours_off; static uint32_t s_hours_t;   /* 8 h charge time (core/pc_hours). _off: NVS doesn't say "in use" (a switch-off, or the write failed) */
+static void hours_save(uint32_t ms) { const pc_hours_blob_t b = pc_hours_blob(ms); const uint32_t t = now_ms(); s_hours_off = !keep_save("hours", &b, sizeof b) || ms != PC_HOURS_IN_USE; s_hours_t = now_ms(); if (s_hours_t - t > 30) s_jobs++; }   /* outputs off */
+static bool hours_boot(void) { pc_hours_blob_t b; const keep_t k = keep_load("hours", &b, sizeof b); s_core.chg_ms = pc_hours_load(k == KEEP_OK ? &b : NULL, k == KEEP_NEVER, &s_hours); const bool lost = pc_hours_lost(k == KEEP_OK ? &b : NULL, k == KEEP_NEVER, &s_hours); hours_save(PC_HOURS_IN_USE); return lost; }
 static uint8_t s_bal_seen, s_bal_pub;                                             /* cells the BQ reports balancing (bit i = cell i+1); _pub under s_mx */
 /* B31 (close although the precharge circuit was not tested) reads the live button level in st_close_allowed. A close gets no button override
    (Chris, FW-2, D3), and a lid button held down during a website close must not become one: the gate sees no button here. */
@@ -357,7 +358,7 @@ void app_main(void) {
     hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic: safe_off.c drops every output first, then the reset) */
     boot_test(&h, &r); hal_wdt_feed();
 #if CONFIG_BMS_CORE_BENCH
-    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); hist_esp_init(); pc_soc_init(&s_soc); pc_last_load(&s_last, &s_lg); ledger_nvs_load(&s_led); { pc_lock_blob_t b; const keep_t k = keep_load("lock", &b, sizeof b); pc_lock_init(&s_lock, k == KEEP_OK ? &b : NULL, sizeof b, k == KEEP_NEVER); pc_lock_restart(&s_lock, &s_feeding); if (s_lock.b.on) printf("contactor: %s\n", s_lock.b.on == PC_LOCK_ON ? PC_TXT_LOCK : "to be checked before the next close, it opened while charging"); } hours_boot(); step_boot(); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA;                          /* P3 charged LOAD+: not a weld (core guard 6) */
+    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); hist_esp_init(); pc_soc_init(&s_soc); pc_last_load(&s_last, &s_lg); ledger_nvs_load(&s_led); { pc_lock_blob_t b; const keep_t k = keep_load("lock", &b, sizeof b); pc_lock_init(&s_lock, k == KEEP_OK ? &b : NULL, sizeof b, k == KEEP_NEVER); pc_lock_restart(&s_lock, &s_feeding, hours_boot()); if (s_lock.b.on) printf("contactor: %s\n", s_lock.b.on == PC_LOCK_ON ? PC_TXT_LOCK : "to be checked before the next close, it may have opened while charging"); } step_boot(); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA;                          /* P3 charged LOAD+: not a weld (core guard 6) */
 #endif
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): REG2 off, BQ SHUTDOWN if that is not enough\n"); if (st_x2_step(&s_shut, &h, true, now_ms())) h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop goes on */
     s_ctl.h = &h; s_ctl.r = &r;
@@ -392,7 +393,7 @@ void app_main(void) {
             if (co.closing) note("close", co.src);
             if (co.off) note("open", co.src);
             if (!was_fault && s_core.state == PC_FAULT) early = true;          /* a new fault: log it, and for E_X2 start the SHUTDOWN, now and not up to 1 s later */
-            if (co.web >= WC_CLEAR || (s_lock.ev && !core_active())) early = true;                              /* runs in this pass, below */
+            if (co.web >= WC_CLEAR || (s_lock.ev && !s_lock.wait && !core_active())) early = true;                              /* runs in this pass, below */
 #else
             { const ctl_in_t ci = ctl_in(e, down, btn.stable, false, off.pending); ctl_button(&s_ctl, &ci); }   /* for the long press only */
 #endif
@@ -452,7 +453,7 @@ void app_main(void) {
         if (cc != E_NONE) { const int32_t v[4] = {cc, cc == E_SPI && !strcmp(s_core.why, PC_TXT_SUM) ? s_core.gap_mv : 0, 0, 0}; log_fault(cc, v); printf("core fault %s: %s\n", st_code_name(cc), s_core.why); }
 #endif
 #if CONFIG_BMS_CORE_BENCH
-        if (!core_active()) { lock_write(); if (s_hours_off && now_ms() - s_hours_t > 3000) { s_hours_off = false; hours_save(PC_HOURS_IN_USE); } }   /* still on 3 s after a switch-off: in use again */
+        if (!core_active()) { lock_write(false); if (s_hours_off && now_ms() - s_hours_t > 3000) hours_save(PC_HOURS_IN_USE); }   /* still on 3 s after a switch-off: in use again */
 #endif
         if (!x2) shut_edge(&h, false, al_ok); else if (st_x2_step(&s_shut, &h, al_ok, now_ms())) h.bq_shutdown(h.ctx);   /* SHUTDOWN only after the log (spec 5): it can take our own supply */
 #if CONFIG_BMS_CORE_BENCH
@@ -512,7 +513,7 @@ void app_main(void) {
         if (oa == OFF_NOW) { printf("button: off (BQ SHUTDOWN)\n"); h.set(h.ctx, 0xFF, false);
 #if CONFIG_BMS_CORE_BENCH
             if (s_led.dirty) ledger_nvs_save(&s_led, now_ms());                 /* outputs just dropped: keep the energy record */
-            hal_wdt_rest(); hours_save(s_core.chg_ms); s_hours_off = true; s_hours_t = now_ms(); s_step = PC_STEP_MIN_A; last_write();                                       /* the usual way to switch off: without this, the next start would name the old fault again. Fed: one NVS erase takes up to 500 ms */
+            hal_wdt_rest(); lock_write(true); if (!s_lock.dirty) hours_save(s_core.chg_ms); s_step = PC_STEP_MIN_A; last_write();                                       /* the usual way to switch off: without this, the next start would name the old fault again. Fed: one NVS erase takes up to 500 ms */
             hist_esp_off();
 #endif
             if (shut_edge(&h, true, al_ok)) h.bq_shutdown(h.ctx); else printf("off: no SHUTDOWN edge (button reads pressed, or the BQ is silent since the last one)\n"); }   /* FW-2 B: hold 10 s = pack off. ⚠️ bench I6: SHUTDOWN drops REG1, so the ESP32 goes down with it */

@@ -12,6 +12,6 @@ keep_t keep_load(const char *ns, void *o, size_t n) {
 }
 bool keep_save(const char *ns, const void *b, size_t n) {
     nvs_handle_t h; if (nvs_open(ns, NVS_READWRITE, &h) != ESP_OK) return false;
-    const uint8_t m = 1; bool ok = nvs_set_blob(h, "set", &m, 1) == ESP_OK; hal_wdt_rest();   /* each can erase a sector (up to 500 ms), the watchdog has 1 s */
-    ok = ok && nvs_set_blob(h, "rec", b, n) == ESP_OK && nvs_commit(h) == ESP_OK; nvs_close(h); hal_wdt_rest(); return ok;
+    const uint8_t m = 1; bool ok = nvs_set_blob(h, "rec", b, n) == ESP_OK; hal_wdt_rest();   /* each can erase a sector (up to 500 ms), the watchdog has 1 s. The record first: power lost between the two leaves a good one */
+    ok = ok && nvs_set_blob(h, "set", &m, 1) == ESP_OK && nvs_commit(h) == ESP_OK; nvs_close(h); hal_wdt_rest(); return ok;
 }

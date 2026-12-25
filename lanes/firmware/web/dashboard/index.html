@@ -311,8 +311,8 @@ function render(d){const fault=d.fault&&typeof d.fault==="object"?d.fault:null;L
   if(num(T.board)&&T.board>=HOTB)warn.push(`board ${T.board.toFixed(1)} \u00b0C (the pack stops at 70 \u00b0C)`);if(d.state==="CHARGING"&&tv.some(t=>t<2||t>50))warn.push("charging outside 2 to 50 \u00b0C");
   if(d.auto_off_warn&&num(d.auto_off_s))warn.push(`idle: the pack switches itself off in ${Math.ceil(d.auto_off_s/60)} min (a load or the charger keeps it on)`);
   if(Number.isInteger(d.group_odd)&&Array.isArray(d.group_res_uohm))warn.push(`cell pair ${d.group_odd} has a resistance that stands out (${(d.group_res_uohm[d.group_odd-1]/1000).toFixed(2)} m\u03a9): check for an open cell in it`);
-  const lk=d.lock||{};if(lk.check)warn.push("the pack was cut off while charging and can't tell yet if the charger relay has opened. Unplug the charger. It is checked before the contactor closes again");
-  if(lk.measure&&!lk.on)warn.push(`the contactor has opened ${lk.healthy} times while the charger was feeding it. Have it measured at the next service`);
+  const lk=d.lock||{};if(lk.check)warn.push("the pack may have been charging when it switched off, and can't tell yet that the charger relay has opened. It usually finds out within a minute. Unplug the charger and wait 5 s to use the pack sooner");
+  if(lk.measure&&!lk.on)warn.push(`the contactor has opened ${lk.healthy} times on a fault or restart while the pack was charging. Have it measured at the next service`);
   if(d.charge_time&&d.charge_time.wait)warn.push(String(d.charge_time.wait));
   if(d.cal&&d.cal.rejected)warn.push("stored calibration was rejected at boot: running on defaults (re-measure with the bring-up console)");
   if(fault){const age=num(fault.since)&&num(d.t)?d.t-fault.since:null,since=age==null?"":" \u00b7 since "+(age<0?"just now":(age<60?Math.round(age)+" s":dur(age))+" ago"),both=codes(d,fault);

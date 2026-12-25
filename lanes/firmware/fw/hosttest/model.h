@@ -24,7 +24,7 @@ typedef struct {
     /* pack: set by the test */
     double ocv[4], r_cell, cell_c[5], board_c;             /* mV, mohm per group, deg C (BQ TS1, TS3, DFETOFF, ESP NTC4, NTC5), TH1301 */
     bool ntc_open[6], ntc_short[6];
-    double cap_f, bleed_ohm, load_a, ext_a; bool cc_always; /* bus capacitance; load current with the bus over 9 V; ext_a: another source charging through LOAD+ */
+    double cap_f, bleed_ohm, load_a, ext_a, charger_mv; bool cc_always; /* bus capacitance; load current with the bus over 9 V; ext_a: another source charging through LOAD+ */
     bool ac, usb, button, f202_open, simulator;            /* simulator: four 1 k resistors instead of cells (bring-up) */
     double charger_a, ac_fixed_mv; bool sh_oc;             /* ac_fixed_mv > 0: AC_SENSE at J6-3 stuck at this voltage */
     /* parts that fail: 0 good, 1 shorted, -1 open */
@@ -37,7 +37,7 @@ typedef struct {
     /* shunt */
     bool sh_dead, sh_echo, sh_crc; double sh_gain, sh_off_ma; int sh_sign;
     /* flash and web */
-    int64_t nvs_erase_us; bool nvs_fail; int http_rate; bool wifi_fails, http_send_fails; bool img_bad; bool ota_pending_boot;
+    int64_t nvs_erase_us; bool nvs_fail, nvs_open_fail, nvs_fail_lock, alert_stuck; int http_rate; bool wifi_fails, http_send_fails; bool img_bad; bool ota_pending_boot;
     /* state */
     double bus, i_pack, v[4], stack; bool relay, contact, esp_on; int boots; int reset_reason; double dv_close_max, r911_j, i_close; bool inv_on;   /* reset_reason: of the last start */
     struct { bool on, cfg, por, programmed, reg2, shut; int sec; uint8_t dm[0x400], otp[0x400], ss[3]; uint16_t alarm, enable; bool gpo_d, gpo_c; uint16_t bal; int64_t bal_until, bal_from; int otp_writes, resets, shutdowns, cfg_n; bool no_otp; int64_t heard, gap_max; int hwd_trips; } bq;   /* heard: the last good frame; gap_max: longest time without one while the ESP32 runs; hwd_trips: host watchdog */

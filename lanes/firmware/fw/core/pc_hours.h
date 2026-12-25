@@ -11,6 +11,7 @@
 typedef struct { uint32_t version, ms, crc; } pc_hours_blob_t;
 typedef struct { uint32_t magic, ms, chk; } pc_hours_rtc_t;          /* RAM that a reset doesn't clear */
 uint32_t pc_hours_load(const pc_hours_blob_t *b, bool never, const pc_hours_rtc_t *r);   /* b = NULL: none, or it can't be read; never: a new board. Anything doubtful = PC_CHG_MAX_MS */
+bool pc_hours_lost(const pc_hours_blob_t *b, bool never, const pc_hours_rtc_t *r);       /* the power went while the pack was in use, or that can't be ruled out (pc_lock) */
 pc_hours_blob_t pc_hours_blob(uint32_t ms);
 void pc_hours_note(pc_hours_rtc_t *r, uint32_t ms);                  /* every pass */
 #endif

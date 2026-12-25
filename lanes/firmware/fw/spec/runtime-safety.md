@@ -244,29 +244,38 @@ What the GV14 then has to break (all estimates ⚠️; the maker gives no figure
 - Voltage across the opening contacts: 4.4 V (charger at 14.4 V, pack at 10 V). At most 10 V, with the charger at its highest trip (20 V). The charger itself trips and latches at 16 to 20 V.
 - Energy in the leads: 5.4 mJ (27 µH, 20 A).
 
-## 5a. Lock after opening against charge current (2026-12-25, `core/pc_lock`; ops, round 6 N and its final rule; the owner can overrule)
-GIGAVAC gives no rating for breaking charge current, so the contactor counts as damaged after an opening where the charger may have gone on feeding it. If the charger relay is shown to have opened too, the opening is only counted.
-- **What counts as an event:** the GV14's drive goes off while the charger relay node is still driven, or with more than 2 A of charge current (not in the first 50 ms after the node let go: a shunt reading can be from before). A fault other than E_TEMP also looks back 1 s, because the contacts can have opened by themselves first. A crash or reset while charging is one too. An ordinary button-off isn't: the relay opens first.
-- **Judged 50 ms after the relay's command, and once more with LOAD+ at 0.4 s:**
+## 5a. Lock after opening against charge current (2026-12-25, `core/pc_lock`; ops, round 6 N, its final rule and the correction after the review; the owner can overrule)
+GIGAVAC gives no rating for breaking charge current, so the contactor counts as damaged after an opening in which the charger went on feeding it. **Every opening while charging starts as "to be checked", never as healthy, and leaves that state only on evidence.** With the GV14 open the shunt reads 0 whatever the charger relay does, so it is no evidence then.
+- **"While charging"** starts with the charger relay commanded on, its node driven, or more than 2 A of charge current. It ends only when a valid shunt reading shows no more than 2 A at least 40 ms after the last of these, **with the GV14 still closed**. The 40 ms ⚠️ (estimate, bench): 20 for the relay to release, 10 because the shunt's reply is one pass old, 10 for the module's own step. An opening in order takes 20 ms, and none is made to wait for this. So an ordinary button-off while charging is always checked, and one after charging has stopped is not.
+- **Also to be checked at a start:** a reset while charging, or before the record of an opening was in flash (RAM that a reset doesn't clear ⚠️ bench); and every power loss without a switch-off, charging or not (`hours` in NVS says "in use" from each start until a switch-off, `core/pc_hours`).
 
 | What the pack sees | Result |
 |---|---|
-| node still driven, or charge current over 2 A | locked |
-| ordered opening (relay first), then LOAD+ more than 0.3 V over B+ | locked: contacts welded |
-| node released, valid shunt reading without charge current, chip link good, LOAD+ not over B+ | healthy: no lock. Log entry, counter `healthy` and highest current in NVS |
-| shunt or chip link silent, LOAD+ over B+ after a fault (the charger may have lifted it in the last ms, or the relay is welded), crash | to be checked |
+| relay node driven, or charge current over 2 A, 50 ms or more after the relay's command (at the opening or in the 0.4 s after it) | locked |
+| relay opened first (20 ms or more, node released), LOAD+ more than 0.3 V over B+ at 0.4 s | locked: contacts welded |
+| both opened together, LOAD+ over B+ | to be checked: the charger may have lifted it in the last ms |
+| node released, no shunt current, all else well | to be checked: proves nothing |
+| to be checked, then for 250 ms AC_SENSE and LOAD+ (the two sides of the relay) 1.5 V apart or more ⚠️ (our choice), node released, shunt valid without charge current | relay shown open: free |
+| to be checked, then in the precharge LOAD+ within 1 V of B+ for 250 ms, and the node driven or AC_SENSE less than 1.5 V away | locked: the GV14 was never driven |
 
-- **To be checked:** survives a restart. The GV14 stays off until the relay is shown open. The shunt can't show it, because no current flows with the GV14 open. **Evidence: the node reads released, the shunt is valid without charge current, and AC_SENSE and LOAD+, the two sides of the relay, are at least 1.5 V apart ⚠️ (our choice) for 250 ms.** Through closed contacts they read the same.
-  - Charger unplugged: LOAD+ is up (from before, or from the self-test's precharge) and AC_SENSE has fallen: shown. Both down: nothing is shown yet. The next press runs the precharge, which lifts LOAD+: AC_SENSE stays down (healthy, it closes in the same go) or follows (**welded: locked**, the GV14 was never driven).
-  - Charger plugged in: shown as soon as LOAD+ is 1.5 V under the charger.
-  - Not shown and LOAD+ over 3.0 V at the press: refused with "Unplug the charger and wait", no lock. The precharge couldn't tell the two apart there, and a lock would hit healthy relays.
-  - A dead AC_SENSE wire would look like an open relay. But it worked shortly before: without it charging never starts.
-- **The 5th healthy event** makes the page ask for a measurement at the next service. No lock. An accepted measurement sets `healthy` back to 0.
-- **All in RAM first,** never before or as a condition for an opening. Log entry E_GV_CHG (current, age of the reading, LOAD+, cause, relay node, and whether healthy 0x400 or to be checked 0x800) and the NVS record follow with the outputs off.
+- **The way out of "to be checked"** (the page and a refused press name it). It survives a restart; the GV14 stays off until then.
+  - Charger unplugged: AC_SENSE falls while LOAD+ is still up: free in under a second. Both down: the next press runs the precharge, which lifts LOAD+. AC_SENSE stays down (free, it closes in the same go) or follows (locked).
+  - Charger left plugged in: free once LOAD+ is 1.5 V under the charger's voltage. Calculated ⚠️: about 25 s in the middle of the charge, 50 s near full (14.2 V charger, 4.7 mF, time constant 470 s).
+  - LOAD+ over 3.0 V at the press and nothing shown yet: refused with "Unplug the charger", no lock. The precharge couldn't tell the two apart there.
+  - No AC_SENSE reading: it stays to be checked, it doesn't lock.
+- **Counted, `healthy`:** openings by a fault, a protection or a reset, once the relay was shown open. An ordinary switch-off and a power loss are neither counted nor logged, unless they end in a lock. The 5th makes the page ask for a measurement at the next service, no lock. An accepted measurement sets it back to 0.
+- **All in RAM first,** never before or as a condition for an opening. Log entry E_GV_CHG (current, age of the reading, LOAD+, cause, relay node, and whether healthy 0x400 or to be checked 0x800) and the NVS record follow with the outputs off, 0.4 s after the opening. A write that fails is tried again every minute, and once more at a switch-off. If that fails too, NVS keeps saying "in use", so the next start is to be checked.
 - **While locked nothing closes,** from any source (guard in the core, again before the coil is driven; also no precharge). Page, log and readings go on. The front shows the code when nothing else is wrong.
 - **It survives** restart, switch-off, crash and update. A record that can't be read, or is missing after one was written, also locks. A clear, the button and a self-test don't unlock.
 - **Unlock:** only on the page, with password, question and the measured voltage drop and current of the contactor taken out, or of a new one (lanes/pcb/bms/design/parts/gv14-driver.md, section 14). 9.5 to 40 A; 0.05 to 0.40 mΩ ⚠️. Both values are logged. If the record can't be stored, it stays locked.
-- **Gaps:** power lost suddenly while charging leaves no record. A relay that welds near full charge can go unseen at that opening (LOAD+ rises by less than 0.3 V, and with the GV14 open the shunt reads 0 anyway): after a fault it is then counted as healthy. The next close finds it if the charger is on: charge current without a relay command opens and locks. ⚠️ Whether the no-init RAM survives a crash reset is only known on hardware.
+- **Gaps:**
+  - A load that takes at least as much as the charger gives hides a welded relay from the shunt: charging "ends" although the relay is closed. The contactor then broke no charge current. The weld shows as soon as more than 2 A flows into the pack without a relay command (E_RLY, locked).
+  - Charger plugged in during the 0.25 s in which a precharge is judged: a healthy relay can be locked.
+  - A lock that never got into flash is only "to be checked" after a restart.
+  - "In use" can't be written if the flash refuses it: a power loss then goes unseen. It is tried again every 3 s with the outputs off.
+  - After a switch-off command that didn't cut the power, "in use" is missing for 3 s.
+  - A dead AC_SENSE wire looks like an open relay. But it worked shortly before: without it charging never starts.
+  - Not run on hardware: the RAM that outlives a reset, the relay's release time and the shunt module's delay are all ⚠️ bench.
 
 ## 6. Charging (charger relay)
 - **8 h limit (2026-12-25; ops, round 6 D):** EVE version E, table 14 (sheet p. 24). The time with the relay commanded on is added up. At 8 h charging stops, without a fault, and the contactor stays closed. It goes on only after "Charge again" on the page.
