@@ -37,6 +37,13 @@ config BMS_BRINGUP_OTP
     help
         Only for bringup.md step 9. Even with this on, the write needs the device number, a full RAM trial, the typed
         confirmation "otp write 9236", B+ 10-12 V, no cells fitted and OTP_WR_CHECK = 0x80, all in the same power-up.
+config BMS_RESET_TEST
+    bool "Bring-up console can crash, hang and restart on command (bench reset test; never the pack build)"
+    depends on BMS_BRINGUP && !BMS_BRINGUP_OTP
+    default n
+    help
+        Adds `crash <how> <output>` to the console: switches one output on into its test load, then ends in a panic, a hang or a
+        restart. For the scope test of spec/runtime-safety.md §11 with resistor loads. Build: esp/mkbuild.sh rt.
 config BMS_CORE_BENCH
     bool "Runtime safety core drives the contactor (BENCH ONLY)"
     default n
@@ -46,6 +53,15 @@ config BMS_CORE_BENCH
         without K1101, current-limited supply). Off: the board runs the self-test and closes nothing.
         Lid button with it on: short press = close when ready, open when closed; long press = clear a latched fault (as before);
         the off hold opens first and shuts down only once open. ⚠️ Button meanings are a draft for Chris (FW-1).
+config BMS_HANG_TEST
+    int "TEST IMAGE that hangs by itself (bench test of the watchdogs; never the pack build): 0 = no"
+    depends on BMS_CORE_BENCH
+    range 0 3
+    default 0
+    help
+        1 = the main loop hangs 10 s after every close; 2 = the same with interrupts blocked; 3 = the main loop hangs 50 ms into every
+        precharge. The watchdog then has to open the contactor. Console and dashboard say TEST IMAGE, NOT FOR USE.
+        Procedure: spec/runtime-safety.md §11. Builds: esp/mkbuild.sh hang, hangint, hangpre.
 config BMS_LOADP_BLEED
     bool "D2 fitted: 100 k LOAD_P bleed across TP901-TP304 (rev C hand-fit, PCB-19)"
     default n

@@ -8,5 +8,7 @@ typedef struct { uint8_t outs; bool st_latched; st_code_t st_fault; const char *
 #define PC_WELD_SUSPECT_MS (15UL * 60 * 1000)   /* ⚠️ > 1.9 x the 470 s bus decay with no bleed (pcb); bench 16a sets it */
 #define PC_WELD_SUSPECT_MV 1000     /* one-sided: LOAD+ >= B+ - 1 V (two different BQ measurements; their combined error is unverified ⚠️). Healthy decay is ~2 V by 15 min */
 const char *pc_weld_suspect(const pc_t *p, const pc_in_t *in);   /* display-only warning (spec §4 guard 6 gap), or NULL */
+bool pc_weld_wait(const pc_t *p, const pc_in_t *in);             /* LOAD+ is up and the check above has not run yet: auto-off waits (pc_idle hold). Ends by itself at PC_WELD_SUSPECT_MS. The control loop calls it in every pass: it also keeps the last LOAD+ reading for the warning, which a lost reading must not withdraw */
+bool pc_output_live(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x);   /* commanded closed, or evidence that the output is live although commanded open (E_WELD, E_X2 of either latch, the warning above). false is not proof of a dead output: the bus stays charged for minutes after an open */
 size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, char *o, size_t n);   /* returns the length snprintf would need; o is always terminated */
 #endif

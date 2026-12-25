@@ -67,6 +67,9 @@ static esp_err_t h_dash(httpd_req_t *q) {                                   /* t
     httpd_resp_set_type(q, "text/html; charset=utf-8"); httpd_resp_set_hdr(q, "Cache-Control", "no-cache");
     chunk_t *k = chunk_begin(q); const char *const e = dash_end - 1;         /* EMBED_TXTFILES adds a 0 terminator */
     for (const char *s = dash_start; s < e;) { const size_t n = e - s < 1024 ? (size_t)(e - s) : 1024; if (!chunk_emit(k, s, n)) break; s += n; }
+#if CONFIG_BMS_HANG_TEST
+    static const char T[] = "<div style=\"position:fixed;top:0;left:0;right:0;z-index:9999;pointer-events:none;background:#b00020;color:#fff;text-align:center;font:bold 18px sans-serif\">TEST IMAGE, NOT FOR USE</div>"; chunk_emit(k, T, sizeof T - 1);   /* after the page: the browser puts it into the body */
+#endif
     return chunk_end(k);
 }
 /* End a refused request by closing the socket. Returning ESP_OK instead makes esp_http_server read the whole declared body (httpd_req_delete), 5 s per read and with no
