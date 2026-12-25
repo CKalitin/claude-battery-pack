@@ -444,6 +444,8 @@ Only one chip gets an image: the processor, an ESP32-S3. The protection chip, a 
 | Second OTP image, only if the watchdog trial in 7.23 passed | in it | fitted | `WITH HOST WATCHDOG 2 s, 43 registers` |
 | Any image, once the board is marked `7.4` | as above | fitted | `WITH HOST WATCHDOG 2 s, 43 registers` |
 
+**45 and 46 instead of 42 and 43** if 7.23, line 1, found the temperature error and the three settings for it were added. <!-- pcb 2201 -->
+
 An image with the wrong list reports `E_OTP` and switches nothing. <!-- src: bringup.md, Firmware paragraph -->
 
 | Ask ops | Must be | Answer |
@@ -659,7 +661,7 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
    | 10 kΩ again | | 226 | ____ | high: ____ | high: ____ |
 
    - **All within 10 of the table:** good, go on.
-   - **10 to 40 too low:** send the pcb agent the numbers now. Leave TH2's wires on with the 10 kΩ clipped to them, and skip the soldering in line 2. You can finish this step like that, but **stop before 7.24.** Three settings are added, ops sends a new image, and you repeat 7.22 from line 5 and all of 7.23.
+   - **10 to 40 too low:** send the pcb agent the numbers now. Leave TH2's wires on with the 10 kΩ clipped to them, and skip the soldering in line 2. You can finish this step like that, but **stop before 7.24.** Three settings are added, ops sends a new image, and you repeat 7.22 from line 5 and all of 7.23. With the new image every TS3 reading must be within 10 of the table.
    - **Anything else,** or a signal different from the table: stop, and tell the pcb agent.
 2. Off. Unplug J201 (one mating). Take the two wires off TH2 and solder the last thermistor there. Check it as in 7.2. Plug J201 in again (one more). Count: ____ Then put both load resistors on, 7.24, lines 1 to 3. Supply limit **2 A**.
 3. On, wake, `bq id`, `bq ram`. DDSG ____ and DCHG ____: both **high**.
@@ -765,7 +767,7 @@ Lines 1 to 3 are already done if you come from 7.23.
 | `rd 92B2` | trial failed: 0x003C. Passed, second image: 0x0002 | ____ |
 | Simulator on J201, no cell connected anywhere | yes | ____ |
 
-**If the watchdog trial passed, don't write yet.** The watchdog's two settings belong in the permanent memory too. Off, only USB in: ops sends the **second OTP image** and reads it back. The console must say `WITH HOST WATCHDOG 2 s, 43 registers`: ____. Then do 7.22 from line 5, 7.23 without lines 1, 2 and 4, and 7.24 again, and come back here. That is about 1 h 50 min more ⚠️. **If it failed,** go on with the first image. <!-- src: bringup.md 9 -->
+**If the watchdog trial passed, don't write yet.** The watchdog's two settings belong in the permanent memory too. Off, only USB in: ops sends the **second OTP image** and reads it back. The console must say `WITH HOST WATCHDOG 2 s, 43 registers` (46 if the three temperature settings were added): ____. Then do 7.22 from line 5, 7.23 without lines 1, 2 and 4, and 7.24 again, and come back here. That is about 1 h 50 min more ⚠️. **If it failed,** go on with the first image. <!-- src: bringup.md 9 -->
 
 **Why the two `rd` lines:** the write burns in whatever stands in the temporary memory, so the trial's values must be gone.
 
