@@ -7,7 +7,7 @@
 |---|---|---|
 | A | Open, count and check every order; meter and order the cells; tools and work area | each parcel |
 | B | Cables made at home: trial crimps, pull tests, C03, C10 to C15, C17 | DigiKey, Newark, tools |
-| C | LED board and flex: solder, then bench test | LED board and flex, about 28 Dec |
+| C | LED board and flex: solder, then bench test | LED board and flex, shipped 25 Dec, no delivery date yet |
 | D | Metal and copper: tap, chase, clean, dry fit; earth joints; power bay on the bench; start of its 24 h wait | SendCutSend, from 5 Jan |
 | E | Charger, inverter, relay and contactor alone on the bench | their parcels |
 | F | BMS board: hand soldering, firmware, bring-up steps 0a to 21b | BMS, about 8 Jan; scope and hot air |
