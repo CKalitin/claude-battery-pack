@@ -90,14 +90,14 @@ Q801 (upper) source = lower drain, ≈ 0.1 V at pick-up → V_GS ≈ 4.9 V ✓.
 | +5 V lost | U801 and U1001 have no supply, gates pulled low | open ✓ ⚠️ bench the ramp down |
 | BQ alive, ESP32 silent | as the ESP32 left them | **stay closed**: the BQ's host watchdog is off (`Enabled Protections C` = 0x00). `Auto Shutdown Time` does not help: it only acts if there was no valid communication since the wake |
 
-**Proposed: BQ host watchdog (HWD), ⚠️ not adopted, not tested.** TRM §5.2.16: no communication for the set time is a fault that turns off DSG and CHG.
+**BQ host watchdog (HWD): chosen by ops on 24 Dec 2026 (FW-9; Chris can overrule), ⚠️ not tested.** Not in the OTP table until bench check 23 has passed; no added chip unless it fails. TRM §5.2.16: no communication for the set time is a fault that turns off DSG and CHG.
 - `Enabled Protections C` 0x9263: 0x00 to **0x02** (HWDF). `HWD Delay` 0x92B2, 2 bytes: 60 s default to **2 s** (firmware polls every 100 ms).
 - The two action masks already include HWDF by default: `CHG FET Protections C` 0x9267 = 0x56, `DSG FET Protections C` 0x926B = 0xE2. Read them back.
 - Works from RAM for a trial, then OTP. No board has been programmed yet.
 - ⚠️ Bench: that HWDF drives the DDSG and DCHG **pins**. TRM §6.7 says they follow faults that would disable DSG and CHG, but names no HWD example.
 - It recovers when valid communication returns. So the firmware must set GV14_EN and CHG_RLY_EN low **before its first SPI transfer**, or the contactor closes again without precharge.
 - **Coming back:** TI gives no time for the HWD recovery (§5.2.16: "when valid communications are received"). Its timing table (§6.9, Table 6-9) says protection recovery is checked once a second and Alarm Status every 250 ms in NORMAL mode, so expect up to about 1.25 s ⚠️ bench 23. The ALERT latch does **not** clear by itself: bit 15 (SSBC) of Alarm Status is in the default mask 0xF800, latches when HWDF sets, and stays until the host writes a 1 to it (0x62).
-- **Firmware's answer (24 Dec, from its code, not tested):** while closed the BQ is never silent for more than about 0.1 s, so 2 s has room. But HWDF would latch E_BQ today and can already be set at start-up, so firmware must handle it first. Chris decides; order after a yes: firmware, RAM trial (bench check 23), then the OTP rows.
+- **Firmware's answer (24 Dec, from its code, not tested):** while closed the BQ is never silent for more than about 0.1 s, so 2 s has room. But HWDF would latch E_BQ today and can already be set at start-up, so firmware must handle it first. Order: firmware, RAM trial (bench check 23), then the OTP rows.
 - Not covered: an ESP32 that still talks to the BQ but decides wrongly; the BQ in CONFIG_UPDATE (it stops monitoring); Q802 or U802 failed on.
 
 **Hardware fallback if the bench says no:** TI TPS3828-33 (SOT-23-5, open-drain reset, watchdog 0.9 / 1.6 / 2.5 s, SLVS165O): RESET to EN (TP501), WDI to spare GPIO40 or 42, plus 3V3 and GND. Four wires, no track cut. A floating WDI is ignored, so download mode should still work ⚠️. An AC-coupled pump on both enables needs about 5 parts and a cut track per channel, and a Schmitt-input buffer in place of the LV1T34: not recommended.
