@@ -1,4 +1,4 @@
-"""Mutation check for core/pc_last.c and the last fault in core/pc_live.c: each change must make test_last or test_live fail. python3 mutate_last.py"""
+"""Mutation check for core/pc_last.c and the last fault, weld warning and LOAD+ in core/pc_live.c: each change must make test_last or test_live fail. python3 mutate_last.py"""
 import os, shutil, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); F = os.path.join(H, "..")
 M = [("core/pc_last.c", a, b) for a, b in [
@@ -14,7 +14,9 @@ M = [("core/pc_last.c", a, b) for a, b in [
      ("if (!n->closed) n->t = now;", ""), ("n->closed = closed;", "n->closed = true;"), ("now - n->t >= PC_LAST_OK_MS", "now >= n->t + PC_LAST_OK_MS"), ("now - n->t >= PC_LAST_OK_MS", "closed"), ("n->code != E_NONE && now", "now"), ("{ n->code = E_NONE; n->done = UINT32_MAX; }", "{ n->done = UINT32_MAX; }"),
      ("{ n->code = E_NONE; n->done = UINT32_MAX; }", "{ n->done = PC_LAST_BIT(n->code); n->code = E_NONE; }"), ("if (!n->done) return;", ""), ("n->done = 0; st_log_add(l, time_s, E_NONE, v);", "if (st_log_add(l, time_s, E_NONE, v)) n->done = 0;"), ("st_log_add(l, time_s, E_NONE, v);", ""), ("(int32_t)n->done, 0", "-1, 0")]]
 M += [("core/pc_last.h", "PC_LAST_OK_MS 60000u", "PC_LAST_OK_MS 50000u"), ("core/pc_last.h", "PC_LAST_OK_MS 60000u", "PC_LAST_OK_MS 61000u"), ("core/pc_last.h", "c == E_DROP || ", ""), ("core/pc_last.h", " || c == E_CLOSE", ""), ("core/pc_live.c", "x->last_fault != E_NONE && ", ""),
-      ("core/pc_live.c", " && p->state != PC_FAULT && !x->st_latched) {", " && !x->st_latched) {"), ("core/pc_live.c", " && p->state != PC_FAULT && !x->st_latched) {", " && p->state != PC_FAULT) {"), ("core/pc_live.c", "pc_last_fuse(c) ?", "c ?")]
+      ("core/pc_live.c", " && p->state != PC_FAULT && !x->st_latched) {", " && !x->st_latched) {"), ("core/pc_live.c", " && p->state != PC_FAULT && !x->st_latched) {", " && p->state != PC_FAULT) {"), ("core/pc_live.c", "pc_last_fuse(c) ?", "c ?"),
+      ("core/pc_live.c", ": is_open(p) && s_up)", ": false)"), ("core/pc_live.c", ": is_open(p) && s_up)", ": is_open(p))"), ("core/pc_live.c", "if (in->sample_ok || !is_open(p)) s_up", "s_up"), ("core/pc_live.c", "if (in->sample_ok || !is_open(p)) s_up", "if (in->sample_ok && is_open(p)) s_up"),
+      ("core/pc_live.c", "in->sample_ok ? bus_up(p, in) : is_open(p) && s_up", "is_open(p) && s_up"), ("core/pc_live.c", "if (in->sample_ok) ADD(\",\\\"load_v", "if (1) ADD(\",\\\"load_v")]   # a lost reading and the weld warning; LOAD+ on the page
 bad = []
 for f, a, b in [(None, "", "")] + M:                      # first the unchanged code: it must pass
     d = tempfile.mkdtemp(); [shutil.copytree(os.path.join(F, k), d + "/" + k, ignore=shutil.ignore_patterns("test_last", "test_live", "__pycache__")) for k in ("core", "sim", "selftest")]

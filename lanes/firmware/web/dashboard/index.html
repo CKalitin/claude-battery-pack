@@ -127,17 +127,20 @@ const SHADE=["#161616","#7a7a7a","#a9a9a9","#4a4a4a","#c4c4c4"];
 /* ---- live: the pack ---- */
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const round=(a,r)=>{let d=`M${a[0][0].toFixed(1)} ${a[0][1].toFixed(1)}`;for(let k=1;k<a.length-1;k++){const [p,q,n]=[a[k-1],a[k],a[k+1]],l=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])||1,t=(u,m)=>{const z=Math.min(r,m/2)/m;return[(q[0]+(u[0]-q[0])*z).toFixed(1),(q[1]+(u[1]-q[1])*z).toFixed(1)]};d+=`L${t(p,l(p,q))}Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${t(n,l(n,q))}`}const e=a[a.length-1];return d+`L${e[0].toFixed(1)} ${e[1].toFixed(1)}`};
+/* commanded open, yet the output is live: a welded contactor, an energised coil or another source (output_live, api.md) */
+const stuck=d=>!!d&&d.output_live===true&&d.contactor===false,DONT="Don't touch the output.";
 const HOT=55,COLD=-15,HOTB=65;let packKey="";
 function head(){const d=L,O=[],known=d.soc_known===true&&num(d.soc),pw=num(d.v)&&num(d.i)?d.v*d.i:null,left=dur(d.runtime_s),full=dur(d.full_s);
   O.push(known?`about ${f(d.soc*100)}% full`:num(d.v)?`${f(d.v,2)} V`:"no voltage reading");
-  if(d.fault)O.push(d.contactor===true?"fault, still closed":"stopped by a fault");
+  if(stuck(d))O.push("the output is live");
+  else if(d.fault)O.push(d.contactor===true?"fault, still closed":"stopped by a fault");
   else if(d.contactor===true&&pw!=null)O.push(Math.abs(d.i)<.05?"nothing running":pw>0?`${f(pw)} W out`:`charging at ${f(-pw)} W`);
   else if(d.contactor===true&&num(d.i))O.push(Math.abs(d.i)<.05?"nothing running":`${f(Math.abs(d.i),1)} A ${d.i>0?"out":"in"}`);
   else O.push({BOOT_TEST:"testing itself",PRECHARGE:"closing",CLOSING:"closing",OPENING:"opening",SLEEP:"asleep"}[d.state]||(d.contactor===false?"contactor open":"contactor not known"));
   if(!known)O.push("charge not known yet");else if(!d.fault&&num(d.full_s))O.push(d.full_s===0?"full":`full in about ${full}`);else if(!d.fault&&left)O.push(`about ${left} left`);
-  $("say").innerHTML=O.map(esc).join("<br>").replace(/(\d) /g,"$1&nbsp;");$("say").style.color=d.fault?"var(--red)":""}
+  $("say").innerHTML=O.map(esc).join("<br>").replace(/(\d) /g,"$1&nbsp;");$("say").style.color=d.fault||stuck(d)?"var(--red)":""}
 function pack(){if(!L)return;const d=L,e=$("pack"),land=innerWidth>innerHeight,GW=PACK.box[2]-PACK.box[0]+104,GH=PACK.box[3]-PACK.box[1]+74,mw=document.querySelector("main").clientWidth-40,availW=land?mw-Math.max(182,$("say").offsetWidth?Math.min($("say").scrollWidth+32,mw*.45):182):mw,lh=$("last").offsetHeight,availH=innerHeight-(land?76:44+$("say").offsetHeight+28)-(lh&&lh+12),s=Math.min(1.7,availW/GW,Math.max(.5,availH/GH)),fs=s<.7?11:13,w=land?GW*s:availW,h=GH*s;
-const X=x=>(w-GW*s)/2+(x-PACK.box[0]+62)*s,Y=y=>(y-PACK.box[1]+34)*s,P=PACK.pts,shut=d.contactor===true,known=d.soc_known===true&&num(d.soc),I=shut&&num(d.i)&&Math.abs(d.i)>=.05?d.i:0,A=Math.abs(I),step=A?Math.round(Math.log2(A)*4)/4:null,key=[w,h,Math.sign(I),step,known?Math.round(d.soc*100):""].join();
+const X=x=>(w-GW*s)/2+(x-PACK.box[0]+62)*s,Y=y=>(y-PACK.box[1]+34)*s,P=PACK.pts,shut=d.contactor===true,hot=stuck(d),known=d.soc_known===true&&num(d.soc),I=(shut||hot)&&num(d.i)&&Math.abs(d.i)>=.05?d.i:0,A=Math.abs(I),step=A?Math.round(Math.log2(A)*4)/4:null,key=[w,h,Math.sign(I),step,known?Math.round(d.soc*100):""].join();
 if(!$("pk0"))e.innerHTML='<g id="pk0"></g><g id="pk1"></g>';
 if(key!==packKey){packKey=key;e.setAttribute("width",w);e.style.width=w+"px";e.setAttribute("height",h);e.setAttribute("viewBox",`0 0 ${w} ${h}`);const R=[],aa=A?2**step:0;
 const tint=A?`rgba(200,16,46,${(.10+.55*Math.min(1,aa/60)).toFixed(2)})`:"#fff",g=(l,ok=()=>1)=>`<g transform="translate(${X(0).toFixed(1)} ${Y(0).toFixed(1)}) scale(${s.toFixed(3)})">${PACK.parts.filter(o=>o.l===l&&ok(o)).map(o=>`<path d="${o.f}" fill="#fff" fill-opacity="${o.n.includes("contactor")?.45:1}" stroke="#161616" stroke-width="${(1/s).toFixed(2)}" stroke-linejoin="round"/>${o.c?`<path d="${o.f}" fill="${tint}"/>`:""}<path d="${o.e}" fill="none" stroke="#b5b5b5" stroke-width="${(.8/s).toFixed(2)}"/>`).join("")}</g>`;
@@ -148,7 +151,7 @@ const R=[],T=(x,y,t,a="",c="")=>tx(x,y,t,a+` style="font-size:${fs}px"`,c),inl=s
 for(let k=0;k<4;k++){const [x,y]=P.face[k],v=cs[k],bad=num(v)&&v*1000<low;R.push(`<g transform="matrix(1 .419 0 1 ${X(x).toFixed(1)} ${Y(y).toFixed(1)})"><text ${MID} class="h${bad?" r":""}" style="font-size:${vf}px">${f(v,3)}${inl?" V":""}</text>${inl?"":`<text y="${fs+2}" ${MID} class="h m" style="font-size:${fs}px">V</text>`}<text y="${(-vf*1.5).toFixed(1)}" ${MID} class="h m" style="font-size:${fs}px">${k+1}</text></g>`)}
 const tt=d.temps&&Array.isArray(d.temps.cell)?d.temps.cell:[],at=[[-6,-5,END],[-4,-8,MID],[-7,12,END],[8,-3,""],[8,9,""]];P.ntc.forEach(([x,y],k)=>{const v=tt[k],hot=num(v)&&(v>=HOT||v<=COLD);R.push(num(v)?dot(X(x),Y(y),hot?5:2.4,hot?"var(--red)":"var(--ink)"):`<circle cx="${X(x)}" cy="${Y(y)}" r="2.4" fill="#fff" stroke="#8a8a8a"/>`,T(X(x)+at[k][0],Y(y)+at[k][1],f(v,1)+"\u00b0",at[k][2],"h"+(hot?" r":num(v)?"":" m")))});
 const lab=(k,dx,dy,a,l1,l2,r)=>{const x=X(P[k][0])+dx,y=Y(P[k][1])+dy;R.push(T(x,y,l1,a,"h"+(r?" r":"")),T(x,y+fs+2,l2,a,"h m"))},tri=(v,a,b)=>v===true?a:v===false?b:"\u2014",bt=d.temps?d.temps.board:null;
-lab("shunt",-6,2,END,f(num(d.i)?Math.abs(d.i):null,1)+" A","shunt");lab("contactor",8,0,"",tri(d.contactor,"closed","open"),"contactor",d.fault&&shut);lab("sb175",-6,0,END,shut?f(d.v,2)+" V":"off","output");lab("inverter",8,4,"",tri(d.inverter,"commanded on","commanded off"),"inverter");lab("charger",-6,4,END,tri(d.charger_relay,"on",d.ac===true?"off, AC present":"off"),"charger");lab("board",-4,-fs-8,MID,f(bt,1)+"\u00b0","board",num(bt)&&bt>=HOTB);
+lab("shunt",-6,2,END,f(num(d.i)?Math.abs(d.i):null,1)+" A","shunt");lab("contactor",8,0,"",tri(d.contactor,"closed","commanded open"),"contactor",hot||d.fault&&shut);lab("sb175",-6,0,END,shut?f(d.v,2)+" V":hot?"live":!num(d.load_v)?"not known":d.load_v<1?"off":f(d.load_v,2)+" V","output",hot);lab("inverter",8,4,"",tri(d.inverter,"commanded on","commanded off"),"inverter");lab("charger",-6,4,END,tri(d.charger_relay,"on",d.ac===true?"off, AC present":"off"),"charger");lab("board",-4,-fs-8,MID,f(bt,1)+"\u00b0","board",num(bt)&&bt>=HOTB);
 R.push(T(X(P.led[0]),Y(P.led[1])+fs+14,known?f(d.soc*100)+"%":"\u2014",MID,"h"),T(X(P.led[0]),Y(P.led[1])+2*fs+16,"charge",MID,"h m"));$("pk1").innerHTML=R.join("")}
 
 /* ---- live: time ---- */
@@ -297,7 +300,8 @@ function render(d){const fault=d.fault&&typeof d.fault==="object"?d.fault:null;L
   if(Number.isInteger(d.group_odd)&&Array.isArray(d.group_res_uohm))warn.push(`cell pair ${d.group_odd} has a resistance that stands out (${(d.group_res_uohm[d.group_odd-1]/1000).toFixed(2)} m\u03a9): check for an open cell in it`);
   if(d.cal&&d.cal.rejected)warn.push("stored calibration was rejected at boot: running on defaults (re-measure with the bring-up console)");
   if(fault){const age=num(fault.since)&&num(d.t)?d.t-fault.since:null,since=age==null?"":" \u00b7 since "+(age<0?"just now":(age<60?Math.round(age)+" s":dur(age))+" ago"),both=codes(d,fault);
-    banner("fault",both.list.join(" and ")||"FAULT",String(fault.text||"")+(both.list.length>1?` (${both.list[0]}); ${both.list[1]}: see /status`:"")+(d.contactor===true?" The contactor is STILL CLOSED.":""),((fault.id?`rule ${fault.id}`:"")+since+(fault.latched?(both.list.includes("E_X2")?" \u00b7 latched: clears only by switching the pack's power off and on":" \u00b7 latched: after the cause is fixed, clear it with a new 3 s press on the lid button"+(d.control?" or under Pack control":"")):" \u00b7 clears by itself when the cause goes")).replace(/^ \u00b7 /,""))}
+    banner("fault",both.list.join(" and ")||"FAULT",String(fault.text||"")+(both.list.length>1?` (${both.list[0]}); ${both.list[1]}: see /status`:"")+(stuck(d)?`. The output is LIVE although the contactor is commanded open. ${DONT}`:d.contactor===true?" The contactor is STILL CLOSED.":""),((fault.id?`rule ${fault.id}`:"")+since+(fault.latched?(both.list.includes("E_X2")?" \u00b7 latched: clears only by switching the pack's power off and on":" \u00b7 latched: after the cause is fixed, clear it with a new 3 s press on the lid button"+(d.control?" or under Pack control":"")):" \u00b7 clears by itself when the cause goes")).replace(/^ \u00b7 /,""))}
+  else if(stuck(d))banner("fault","THE OUTPUT IS LIVE",`${DONT} The contactor is commanded open, but ${warn[0]||"the output is live"}.`,[...warn.slice(1),...(d.selftest&&d.selftest.state==="fail"?[`self-test failed${d.selftest.first?` (${d.selftest.first})`:""}: details at /status`]:[])].join(" \u00b7 "));   /* before a failed self-test: the live output is the danger */
   else if(d.selftest&&d.selftest.state==="fail")banner("warn","SELF-TEST FAILED",d.selftest.first?`first failed check: ${d.selftest.first}`:"a boot check failed","the contactor will not close until it passes \u00b7 details at /status");
   else if(warn.length)banner("warn","CHECK THE PACK",warn[0],warn.slice(1).join(" \u00b7 ")||"the pack will act on its own at its limits");else banner(null);
   $("last").textContent=lastFault(d);$("last").hidden=!lastFault(d);
@@ -310,7 +314,7 @@ const CTL_MS = 5000, ASK_MS = 10000;   /* ASK_MS: under the pack's 12 s, so a la
 const ASK = {
   close: ["Close the contactor?", () => (lastFault(L) && lastFault(L) + " ") + "The output terminals become live. Make sure nobody is touching them and nothing is shorting them. The contactor stays closed if this page or the Wi-Fi goes away.", "Yes, close it"],
   open: ["Open the contactor?", () => "The output terminals lose power: everything running from the pack stops, and so does charging.", "Yes, open it"],
-  clear: ["Clear the fault?", c => `Clears ${c} and runs the self-test again (a few seconds, the values on this page pause). The test briefly puts voltage on the output terminals. The contactor stays open. Fix the cause first.`, "Yes, clear it"]};
+  clear: ["Clear the fault?", c => `Clears ${c} and runs the self-test again (a few seconds, the values on this page pause). The test briefly puts voltage on the output terminals. The contactor stays ${c.includes("E_WELD") ? "commanded " : ""}open. Fix the cause first.`, "Yes, clear it"]};
 /* two latches can hold different faults (the running pack's and the self-test's): name both, and tell the pack exactly which two were shown */
 function codes(d, fault) {
   const f = d.faults && typeof d.faults === "object" ? d.faults : {core: fault && fault.code, selftest: null}, a = f.core ? String(f.core) : "", b = f.selftest ? String(f.selftest) : "";
@@ -387,7 +391,7 @@ document.addEventListener("pointerdown",e=>{if(!$("menu").hidden&&!ask&&!ctlBusy
 
 function stale(why){if(ask)endAsk("The connection was lost, so nothing was sent.");if(shown){shown=null;$("b-close").disabled=$("b-open").disabled=$("b-clear").disabled=true}
   document.body.classList.add("stale");$("state").textContent="no data";const lf=L&&L.fault&&typeof L.fault==="object"?` \u00b7 last seen fault: ${String(L.fault.code||"FAULT")}`:"";
-  banner("stale","No data",lastChange?`since ${hms(lastChange/1000)}. Every value below is old.`:"The pack has not answered yet.",why+lf);for(const a of document.querySelectorAll("#pack animate"))a.remove();packKey=""}
+  banner("stale","No data",lastChange?`since ${hms(lastChange/1000)}. Every value below is old.${stuck(L)?` The output was live at the last reading. ${DONT}`:""}`:"The pack has not answered yet.",why+lf);for(const a of document.querySelectorAll("#pack animate"))a.remove();packKey=""}
 // one request at a time, 2 s timeout; data counts as live only while "t" keeps moving
 let lastT=null,lastChange=0;const FETCH_MS=2000,STALE_MS=3000;let secAt=0,minAt=0;
 async function tick(){let why="";

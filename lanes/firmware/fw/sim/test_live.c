@@ -25,5 +25,16 @@ int main(void) {
     { pc_t q; pc_init(&q); q.state = PC_FAULT; q.fault = E_OC; q.why = "over current"; pc_live_extra_t y = {.st_latched = true, .st_fault = E_BOOT}; pc_live_json(&q, &in, &y, b, sizeof b); puts(b); }   /* both latches */
     { pc_t q; pc_init(&q); pc_live_extra_t y = {.last_fault = E_DROP}; const st_code_t c[] = {E_DROP, E_CLOSE, E_SPI}; for (int i = 0; i < 3; i++) { y.last_fault = c[i]; pc_live_json(&q, &in, &y, b, sizeof b); puts(b); }
       y.st_latched = true; y.st_fault = E_BQ; pc_live_json(&q, &in, &y, b, sizeof b); puts(b); y.st_latched = false; q.state = PC_FAULT; q.fault = E_OC; pc_live_json(&q, &in, &y, b, sizeof b); puts(b); }   /* last fault: named, never next to a latched one */
+    { pc_in_t w = in; w.sample_ok = true; w.stack_mv = 13200; w.load_mv = 13100; w.now_ms = 16u * 60000u; pc_live_extra_t y = {0}; pc_t q; printf("LIVE");   /* output_live, contactor: closed, open, E_WELD, E_X2, E_OC, self-test E_X2, self-test E_SPI, weld warning, 14 min */
+#define L1 do { pc_live_json(&q, &w, &y, b, sizeof b); printf(" %d%d", strstr(b, "\"output_live\":true") != NULL, strstr(b, "\"contactor\":true") != NULL); } while (0)
+      pc_init(&q); q.state = PC_CLOSED; y.outs = OUT_GV14_EN; L1; pc_init(&q); y.outs = 0; L1;
+      q.state = PC_FAULT; q.why = "x"; const st_code_t c[] = {E_WELD, E_X2, E_OC}; for (int i = 0; i < 3; i++) { q.fault = c[i]; L1; }
+      pc_init(&q); y.st_latched = true; y.st_fault = E_X2; L1; y.st_fault = E_SPI; L1; y.st_latched = false; q.ever_opened = true; L1; w.now_ms = 14u * 60000u; L1; puts(""); }
+    /* the reading is lost after LOAD+ was seen up: the warning stays. Each step: core state, minutes since the open, reading there, LOAD+; the control loop calls pc_weld_wait every pass */
+    { pc_in_t w = in; w.stack_mv = 13200; pc_live_extra_t y = {0}; pc_t q; pc_init(&q); q.ever_opened = true; printf("LOST");
+      static const struct { pc_state_t st; int min; bool ok; int load; } V[] = {{PC_READY, 5, true, 13100}, {PC_READY, 16, false, 0}, {PC_READY, 17, true, 13100}, {PC_FAULT, 18, false, 0}, {PC_READY, 19, true, 9000}, {PC_READY, 20, false, 0},
+          {PC_READY, 21, true, 13100}, {PC_CLOSED, 22, true, 13100}, {PC_READY, 23, false, 0}, {PC_READY, 24, true, 13100}, {PC_READY, 25, false, 0}, {PC_READY, 14, false, 0}};
+      for (size_t i = 0; i < sizeof V / sizeof *V; i++) { q.state = V[i].st; q.fault = E_OC; q.why = "x"; w.now_ms = (uint32_t)V[i].min * 60000u; w.sample_ok = V[i].ok; w.load_mv = V[i].load; const bool wait = pc_weld_wait(&q, &w); pc_live_json(&q, &w, &y, b, sizeof b);
+          printf(" %d%d%d", strstr(b, "welded") != NULL, strstr(b, "\"output_live\":true") != NULL, wait); } puts(""); }
     return 0;
 }

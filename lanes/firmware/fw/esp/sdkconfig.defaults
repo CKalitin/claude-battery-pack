@@ -16,7 +16,7 @@ CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
 CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
 CONFIG_SECURE_BOOT_SIGNING_KEY="/home/claude/.config/bms-signing/bms_sign.pem"
 
-# Runtime safety R4 (spec/runtime-safety.md): the safety task is watched; a 1 s stall panics and resets, which pulls every output low.
+# Runtime safety R4 (spec/runtime-safety.md): the safety task is watched; a 1 s stall panics; safe_off.c drops every output before the IDF's handler runs, then the chip resets.
 CONFIG_ESP_TASK_WDT_EN=y
 CONFIG_ESP_TASK_WDT_INIT=y
 CONFIG_ESP_TASK_WDT_PANIC=y
