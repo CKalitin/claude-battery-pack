@@ -21,7 +21,7 @@ Rides loose and parked, so not in the swept body: plug_j2, plug_j3, ring_neg_gnd
 | E1 | bus_pack_neg with bolt_nodeA, then its two nuts of screws_term | down | P0 to P2. Tool on each of the 16 studs: Ø36 body, Ø55 hand, straight up, between the walls |
 | E2 | bus_pack_pos with bolt_5191, two nuts | down | E1 |
 | E3 | bus_A (cells 1 to 4, y +33.5), then bus_C (cells 5 to 8, y +33.5), then **bus_B last** (cells 3 to 6, y −33.5); four nuts of screws_term each | down | E2 |
-| E4 | flex_ccs, screws_tap | down; tail then stands up outside the rear edge, taped to the parked plate_rear | E3 | bus_A (cells 1 to 4, y +33.5), then bus_C (cells 5 to 8, y +33.5), then **bus_B last** (cells 3 to 6, y −33.5); four nuts of screws_term each | down | E2 |
+| E4 | flex_ccs, screws_tap | down; tail then stands up outside the rear edge, taped to the parked plate_rear | E3 |
 | E5 | **U** | down | E4, both plates still parked |
 | E6 | screws_deck1 | carried in from the end gaps, then down. Key: short leg up from the screw, long leg 36 mm level at z 234 to 243 | E5 |
 | E7 | ring_neg_gnd, w_ring_gnd, nut_nodeA; then screws_bay_top tightened | down; socket Ø18 | E6, deck 2 on |
