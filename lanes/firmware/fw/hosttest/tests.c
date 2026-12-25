@@ -133,13 +133,28 @@ static void t_hang_gate(void) {                            /* the same in the ga
     NEED(ready(), "start"); sig_reset(); pulse_button(300); NEED(UNTIL(sig[S_PRE_CUR].on, 8000), "no gate pulse"); hw.spi_hang = true; falls(S_PRE_CUR, 0, 46, "the CPU hangs in the open-fuse gate"); run_ms(1100); hw.spi_hang = false; run_s(12); CHECK(!sig[S_CONTACT].n_on, "closed after the reset"); }
 /* ---- the test images that hang by themselves (rs 11). Limits: R4 1 s, interrupt watchdog 0.3 s; 12 ms for the contacts; one 10 ms pass ---- */
 static bool marked(void) { http("GET", "/", NULL, NULL); return said("TEST IMAGE, NOT FOR USE") && strstr(web.body, "TEST IMAGE, NOT FOR USE"); }
+#define HANG_S 2.0                                        /* rs 11: the bench bank isn't fed there, and 10 s is long enough for X1b to open first */
 static void hang_image(bool ac) {
     const double wd = is("hang") ? 1000 : 300; hw.ac = ac; NEED(ready(), "start"); CHECK(marked(), "console or page doesn't say TEST IMAGE"); NEED(press_close(), "no close"); hw.load_a = 20; const int64_t t0 = sig[S_GV14_EN].t_on + (PC_OPERATE_MS + PC_CONFIRM_MS) * MS;     /* CLOSED */
-    run_s(9.9); CHECK(sig[S_CONTACT].on && sig[S_RELAY].on == ac, "not closed (or not charging) for 10 s"); UNTIL(!sig[S_CONTACT].on, 3000);
-    CHECK(!sig[S_CONTACT].on && MSF(sig[S_CONTACT].t_off - t0) <= 10000 + 30 + wd + 12 && MSF(sig[S_CONTACT].t_off - t0) >= 10000 + wd - 10, "contactor open %.0f ms after CLOSED", MSF(sig[S_CONTACT].t_off - t0));
+    run_s(HANG_S - 0.1); CHECK(sig[S_CONTACT].on && sig[S_RELAY].on == ac, "not closed (or not charging) until the hang"); UNTIL(!sig[S_CONTACT].on, 3000);
+    CHECK(!sig[S_CONTACT].on && MSF(sig[S_CONTACT].t_off - t0) <= HANG_S * 1000 + 30 + wd + 12 && MSF(sig[S_CONTACT].t_off - t0) >= HANG_S * 1000 + wd - 10, "contactor open %.0f ms after CLOSED", MSF(sig[S_CONTACT].t_off - t0));
     run_ms(20); CHECK(!sig[S_RELAY].on, "charger relay still on"); hw.load_a = 0; sig_reset(); run_s(60); CHECK(!sig[S_CONTACT].n_on && !sig[S_RELAY].n_on, "contactor or charger relay came on by itself within 60 s"); CHECK(sig[S_GV14_EN].max_on <= 51 && sig[S_CHG_RLY].max_on <= 51 && !sig[S_GV14_EN].on && !sig[S_CHG_RLY].on, "coil on for longer than a self-test pulse"); CHECK(hw.reset_reason == (is("hang") ? 6 : 5), "reset reason %d", hw.reset_reason);
     run_s(10);                                              /* LOAD+ was still up at the restart: the self-test's precharge part is repeated 60 s later, and until then, and for CTL_REST_MS after it, a press is refused */
-    CHECK(press_close(), "a press doesn't close again: %s", fault()); run_s(5); CHECK(sig[S_CONTACT].on && sig[S_RELAY].on == ac, "not closed or not charging after the second press"); }
+    CHECK(press_close(), "a press doesn't close again: %s", fault()); run_s(HANG_S - 0.5); CHECK(sig[S_CONTACT].on && sig[S_RELAY].on == ac, "not closed or not charging after the second press"); }
+/* the bench of rs 11: resistors for the coils, so the contacts never close and nothing feeds the bank. ok: the hang comes before X1b sees the bank fall */
+static void hang_bank(double ohm, bool ok) {
+    hw.gv14_stuck_open = true; hw.bleed_ohm = ohm; NEED(ready(), "start"); if (ok) { pulse_button(300); run_s(8); CHECK(!sig[S_GV14_EN].on && hw.reset_reason == 1, "closes over a bank the self-test left charged"); }
+    hw.bus = 0; run_s(1.2); sig_reset(); pulse_button(300);   /* drained by hand with 1 k */ NEED(UNTIL(sig[S_GV14_EN].on, 8000), "no close: %s", fault()); run_s(20);
+    if (ok) CHECK(hw.reset_reason == (is("hang") ? 6 : 5), "bank with %.0f ohm: no watchdog reset (reason %d), %s", ohm, hw.reset_reason, fault());
+    else CHECK(hw.reset_reason == 1 && !strcmp(fault(), "E_DROP"), "bank with %.0f ohm: reset reason %d, fault %s; expected E_DROP and no reset", ohm, hw.reset_reason, js); }
+static void t_image_bank(void) { hang_bank(100000, true); }
+static void t_image_bank_10k(void) { hang_bank(10000, true); }   /* with a 10 s wait X1b opened first from 20 k down */
+static void t_image_bank_5k(void) { hang_bank(5000, false); }
+/* the bank isn't drained after the hang: 60 s later (WELD_GRACE_MS) no weld is reported, because LOAD+ alone hasn't counted as one since 2026-12-03; P1 to P3 stay open and a press is refused. Drained: the next retry passes and a press closes */
+static void t_image_full(void) {
+    hang_bank(100000, true); run_s(75); CHECK(hw.bus > hw.stack - 3000, "bank at %.0f mV", hw.bus); CHECK(!strcmp(st_fault(), "E_NONE") && !strcmp(fault(), ""), "fault with a charged bank"); http("GET", "/status", NULL, NULL); CHECK(!strstr(web.body, "\"P3\":[\"pass\""), "P3 passed over a charged bank");
+    sig_reset(); pulse_button(300); run_s(8); CHECK(!sig[S_GV14_EN].on && !sig[S_PRE_CUR].n_on, "a press is taken over a charged bank"); hw.bus = 0; run_s(66); hw.bus = 0; run_s(1.2); sig_reset(); pulse_button(300); CHECK(UNTIL(sig[S_GV14_EN].on, 8000), "drained: a press doesn't close: %s", fault()); }
+static void t_relay_2s(void) { hw.ac = true; NEED(ready(), "start"); NEED(press_close(), "no close"); const int64_t t0 = sig[S_GV14_EN].t_on + (PC_OPERATE_MS + PC_CONFIRM_MS) * MS; UNTIL(sig[S_RELAY].on, 5000); CHECK(sig[S_RELAY].on && MSF(sig[S_RELAY].t_on - t0) <= 1000, "charger relay %.0f ms after CLOSED, the test image hangs after %.0f", MSF(sig[S_RELAY].t_on - t0), HANG_S * 1000); }
 static void t_image(void) { hang_image(false); }
 static void t_image_ac(void) { hang_image(true); }
 static void t_image_pre(void) { NEED(ready(), "start"); CHECK(marked(), "console or page doesn't say TEST IMAGE"); sig_reset(); pulse_button(300); NEED(UNTIL(sig[S_PRE_CUR].n_on >= 2, 8000), "no precharge"); const int64_t t0 = sig[S_PRE_CUR].t_on; run_ms(1200);
@@ -239,6 +254,31 @@ static void t_cal(void) {                                   /* the stored calibr
 static void t_c2(void) { hw.charger_a = 24; NEED(charging(), "charging"); run_s(5); CHECK(sig[S_RELAY].on, "24 A charging stopped"); hw.charger_a = 28; falls(S_CHG_RLY, 1900, 2150, "28 A charging (C2)"); CHECK(sig[S_CONTACT].on, "C2 opened the contactor"); sig_reset(); run_s(20); CHECK(!sig[S_CHG_RLY].n_on, "charging starts again after C2"); }
 static void t_ext_charge(void) { NEED(closed(), "close"); run_s(1); hw.ext_a = 5; falls(S_GV14_EN, 1900, 2200, "5 A charge with the relay off"); CHECK(!strcmp(fault(), "E_RLY"), "fault %s, not E_RLY", js); }
 static void t_open_current(void) { NEED(closed(), "close"); pulse_button(300); run_s(2); hw.gv14_weld = true; hw.load_a = 5; hw.cc_always = true; run_s(2.4); CHECK(!strcmp(fault(), "E_WELD"), "5 A with everything open: fault %s after 2.4 s, not E_WELD", js); hw.gv14_weld = false; hw.load_a = 0; no_close("E_WELD"); }
+static bool cal_store(const char *name, int v) {               /* as the bring-up console does it */
+    cal_blob_t c; ((void (*)(cal_blob_t *))model_sym("cal_defaults"))(&c); return ((bool (*)(cal_blob_t *, const char *, int32_t))model_sym("cal_set"))(&c, name, v) && ((bool (*)(const cal_blob_t *))model_sym("cal_nvs_save"))(&c); }
+/* ---- LOAD+ against B+ (rs guard 6, 4 step 3): TI allows the BQ's stack and PACK readings +-0.5 V each ---- */
+static void load_ref(double stack_err, double pack_err, bool cal) {
+    hw.stack_err = stack_err; hw.pack_err = pack_err; if (cal) NEED(cal_store("load_off", (int)pack_err), "calibration not taken");
+    NEED(closed(), "stack %+.0f mV, PACK %+.0f mV: no close (%s)", stack_err, pack_err, fault()); CHECK(hw.dv_close_max <= 1000, "closed over %.0f mV, limit 1000", hw.dv_close_max); hw.load_a = 20; run_s(3); CHECK(sig[S_CONTACT].on, "opens again: %s", fault());
+    hw.load_a = 0; hw.bleed_ohm = 1e5; pulse_button(300); NEED(UNTIL(!sig[S_CONTACT].on, 2000), "no open"); run_s(2); NEED(press_close(), "no close over the charged bus"); }
+static void t_ref_stack_hi(void) { load_ref(500, 0, false); }
+static void t_ref_stack_lo(void) { load_ref(-500, 0, false); }
+static void t_ref_cal_hh(void) { load_ref(500, 500, true); }
+static void t_ref_cal_hl(void) { load_ref(500, -500, true); }
+static void t_ref_cal_lh(void) { load_ref(-500, 500, true); }
+static void t_ref_cal_ll(void) { load_ref(-500, -500, true); }
+/* not calibrated (load_off 0): PACK reading off by up to 0.29 V: works. More: the pack refuses or gives E_PRE, but never closes over more than 1 V plus the error */
+static void uncal(double err, bool works) {
+    hw.pack_err = err; NEED(ready(), "start"); pulse_button(300); bool c1 = UNTIL(sig[S_CONTACT].on, 12000); run_s(3); c1 = c1 && sig[S_CONTACT].on; bool c2 = false;
+    if (c1) { hw.bleed_ohm = 1e5; pulse_button(300); NEED(UNTIL(!sig[S_CONTACT].on, 2000), "no open"); run_s(2); pulse_button(300); c2 = UNTIL(sig[S_CONTACT].on, 12000); run_s(2); c2 = c2 && sig[S_CONTACT].on; }
+    CHECK((c1 && c2) == works, "PACK %+.0f mV off: first close %d, again over the charged bus %d (%s)", err, c1, c2, fault());
+    CHECK(hw.dv_close_max <= 1000 + fabs(err) + 20, "closed over %.0f mV with the PACK reading %+.0f mV off", hw.dv_close_max, err); }
+static void t_unc_lo(void) { uncal(-290, true); }
+static void t_unc_hi(void) { uncal(290, true); }
+static void t_unc_llo(void) { uncal(-500, false); }
+static void t_unc_hhi(void) { uncal(500, false); }
+static void t_ref_blank(void) { NEED(closed(), "close"); hw.q802 = 1; hw.cell_blank = 4; falls(S_GV14_EN, 0, 100, "a cell reads 0"); CHECK(strstr(fault(), "E_SPI"), "fault %s", fault()); }
+static void t_ref_blank_pre(void) { NEED(precharging(), "no precharge"); hw.cell_blank = 2; run_s(3); CHECK(!sig[S_GV14_EN].n_on && !sig[S_PRE_EN1].on, "precharge goes on, or closes, with a cell that reads 0"); }
 static void sh_lost(const char *n, double ms) { falls(S_GV14_EN, 0, ms, n); hw.sh_dead = hw.sh_crc = hw.sh_echo = false; stays_open(5, n); fault(); CHECK(!strcmp(js, "E_SHUNT"), "%s: fault %s, not E_SHUNT", n, js); }
 static void t_shunt_dead(void) { NEED(closed(), "close"); hw.sh_dead = true; sh_lost("shunt silent (S1)", 200 + 60); }
 static void t_shunt_crc(void) { NEED(closed(), "close"); hw.sh_crc = true; sh_lost("shunt with a bad CRC (S1)", 200 + 60); }
@@ -307,6 +347,14 @@ static void t_btn_stuck(void) { NEED(ready(), "start"); sig_reset(); hw.button =
 static void t_btn_clear(void) { NEED(closed(), "close"); hw.q802 = -1; run_s(2); hw.q802 = 0; no_close("latched fault"); run_s(2); hw.bus = 0; pulse_button(4000); run_s(9); CHECK(!strcmp(state(), "READY"), "a long press didn't clear the fault: %s", js); CHECK(press_close(), "no close after the clear"); }
 static void t_btn_clear_uv(void) { NEED(closed(), "close"); hw.force_ss[0] = 4; run_s(2); hw.force_ss[0] = 0; hw.ocv[0] = 2950; run_s(3); pulse_button(4000); run_s(9); CHECK(!strcmp(st_fault(), "E_BQ"), "E_BQ cleared with a cell at 2.95 V (needs 3.00)"); }
 static void t_btn_off(void) { NEED(closed(), "close"); hw.load_a = 5; hw.button = true; run_s(11); CHECK(!hw.bq.shutdowns, "off acts before the release"); hw.button = false; run_s(4); CHECK(hw.bq.shutdowns == 1 && !hw.esp_on, "the pack isn't off after an 11 s press"); CHECK(!sig[S_CONTACT].on && sig[S_CONTACT].t_off < sig[S_RST_SHUT].t_on, "SHUTDOWN before the contactor was open"); stays_open(5, "switched off"); }
+/* what the E_SHUNT text tells the user to do: hold 10 s, let go: off, although the fault is latched and the shunt still silent; 10 s later a press wakes the board, and with the shunt back it closes. k 1: found while open */
+static void shunt_cycle(bool open) {
+    if (open) { NEED(ready(), "start"); hw.sh_dead = true; run_s(10); CHECK(!strcmp(st_fault(), "E_SHUNT"), "open, shunt silent: %s", st_fault()); } else { NEED(closed(), "close"); hw.sh_dead = true; run_s(3); }
+    fault(); CHECK(!strcmp(js, "E_SHUNT"), "fault %s", js); CHECK(http("GET", "/api/live", NULL, NULL) == 200 && strstr(web.body, "\"text\":\"Shunt doesn't answer. Hold the button for 10 s and let go to switch the pack off, wait 10 s, then switch it on again. If it comes back, check the shunt cable.\""), "text not in /api/live: %.300s", strstr(web.body, "\"faults\"") ? strstr(web.body, "\"faults\"") : web.body);
+    hw.button = true; run_s(10.1); hw.button = false; run_s(4); CHECK(hw.bq.shutdowns == 1 && !hw.esp_on, "E_SHUNT latched: a 10 s press doesn't switch the pack off"); CHECK(!sig[S_GV14_EN].on && !sig[S_CONTACT].on, "contactor on"); NEED(!hw.esp_on, "still on");
+    run_s(10); hw.sh_dead = false; hw.bus = 0; hw.button = true; run_s(3); hw.button = false; run_s(9); CHECK(hw.esp_on, "doesn't wake"); CHECK(!strcmp(st_fault(), "E_NONE"), "after the restart: %s", st_fault()); CHECK(press_close(), "no close after the restart: %s", fault()); }
+static void t_shunt_cycle(void) { shunt_cycle(false); }
+static void t_shunt_cycle_open(void) { shunt_cycle(true); }
 static void t_btn_wake(void) { NEED(ready(), "start"); hw.button = true; run_s(11); hw.button = false; run_s(4); NEED(!hw.esp_on, "not off"); hw.bus = 0; sig_reset(); hw.button = true; run_s(7); hw.button = false; run_s(9); CHECK(hw.esp_on && !sig[S_CONTACT].n_on, "the press that wakes the pack closes it"); CHECK(press_close(), "no close after waking"); }
 static void t_idle_off(void) { NEED(ready(), "start"); run_s(570); CHECK(hw.esp_on && !hw.bq.shutdowns, "off before 10 min"); run_s(40); CHECK(hw.bq.shutdowns == 1 && !hw.esp_on, "not off after 10 min open and untouched"); }
 
@@ -444,6 +492,11 @@ static const struct { const char *name, *var; void (*f)(void); } L[] = {
     {"hang_precharge", " on k1101 neg ", t_hang_precharge},
     {"hang_gate", " on ", t_hang_gate},
     {"image", " hang hangint ", t_image},
+    {"image_bank", " hang hangint ", t_image_bank},
+    {"image_bank_10k", " hang hangint ", t_image_bank_10k},
+    {"image_bank_5k", " hang hangint ", t_image_bank_5k},
+    {"image_full", " hang hangint ", t_image_full},
+    {"relay_2s", " on ", t_relay_2s},
     {"image_ac", " hang hangint ", t_image_ac},
     {"image_pre", " hangpre ", t_image_pre},
     {"image_none", " on off k1101 neg ", t_image_none},
@@ -494,6 +547,18 @@ static const struct { const char *name, *var; void (*f)(void); } L[] = {
     {"c1_big", " on ", t_c1_big},
     {"c1_wait", " on ", t_c1_wait},
     {"cal", " on ", t_cal},
+    {"ref_stack_hi", " on ", t_ref_stack_hi},
+    {"ref_stack_lo", " on ", t_ref_stack_lo},
+    {"ref_cal_hh", " on ", t_ref_cal_hh},
+    {"ref_cal_hl", " on ", t_ref_cal_hl},
+    {"ref_cal_lh", " on ", t_ref_cal_lh},
+    {"ref_cal_ll", " on ", t_ref_cal_ll},
+    {"unc_lo", " on ", t_unc_lo},
+    {"unc_hi", " on ", t_unc_hi},
+    {"unc_llo", " on ", t_unc_llo},
+    {"unc_hhi", " on ", t_unc_hhi},
+    {"ref_blank", " on ", t_ref_blank},
+    {"ref_blank_pre", " on ", t_ref_blank_pre},
     {"c2", " on ", t_c2},
     {"ext_charge", " on k1101 neg ", t_ext_charge},
     {"open_current", " on k1101 neg ", t_open_current},
@@ -546,6 +611,8 @@ static const struct { const char *name, *var; void (*f)(void); } L[] = {
     {"btn_clear", " on ", t_btn_clear},
     {"btn_clear_uv", " on ", t_btn_clear_uv},
     {"btn_off", " on ", t_btn_off},
+    {"shunt_cycle", " on ", t_shunt_cycle},
+    {"shunt_cycle_open", " on ", t_shunt_cycle_open},
     {"btn_wake", " on ", t_btn_wake},
     {"idle_off", " on ", t_idle_off},
     {"bal", " on ", t_bal},

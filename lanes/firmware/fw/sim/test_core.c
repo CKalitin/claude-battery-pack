@@ -560,6 +560,24 @@ int main(void) {
             const int hi = k1101 ? PC_INV_OFF_MS : stuck ? PC_RLY_RELEASE_MS + PC_RLY_SETTLE_MS : PC_RLY_RELEASE_MS;
             if (!chg || t > hi || t < (k1101 ? PC_INV_OFF_MS : PC_RLY_RELEASE_MS)) printf("   H2-4 K1101 %d, relay node %s: GV14_EN low after %d ms (limit %d)\n", k1101, stuck ? "stuck low" : "released", t, hi);
             CHECK("off press while charging: GV14_EN low in time, relay node stuck or not", chg && t <= hi && t >= (k1101 ? PC_INV_OFF_MS : PC_RLY_RELEASE_MS)); } }
+    {   /* B+ for every comparison with LOAD+ is the sum of the cells: the stack reading may be off by +-0.5 V (TI) */
+#define PRE_IN(st, ld) {.now_ms = 500, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200 + (st), .load_mv = (ld), .shunt_ok = true, .selftest_ok = true, .x2_low = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1}
+        for (int e = -500; e <= 500; e += 500) {
+            const struct { pc_state_t st; int load; pc_state_t want; st_code_t f; const char *n; } C[] = {
+                {PC_PRECHARGE, 13200, PC_CLOSING, E_NONE, "precharge done with LOAD+ at B+"}, {PC_PRECHARGE, 12210, PC_CLOSING, E_NONE, "precharge done 0.99 V under B+"}, {PC_PRECHARGE, 12190, PC_PRECHARGE, E_NONE, "precharge not done 1.01 V under B+"},
+                {PC_PRECHARGE, 13490, PC_CLOSING, E_NONE, "precharge done 0.29 V over B+"}, {PC_PRECHARGE, 13510, PC_PRECHARGE, E_NONE, "precharge not done 0.31 V over B+"},
+                {PC_PRE_WAIT, 11210, PC_FAULT, E_PRE_OPEN, "open-fuse gate 1.99 V under B+"}, {PC_PRE_WAIT, 11190, PC_PRECHARGE, E_NONE, "open-fuse gate 2.01 V under B+"},
+                {PC_CLOSING, 12190, PC_FAULT, E_CLOSE, "contacts not closed: 1.01 V under B+"}, {PC_CLOSING, 12210, PC_CLOSING, E_NONE, "contacts closed: 0.99 V under B+"}};
+            for (size_t i = 0; i < sizeof C / sizeof *C; i++) { pc_t p; pc_init(&p); p.state = C[i].st; p.t_state = p.t_pump = 0; p.t_hv = 500; pc_in_t x = PRE_IN(e, C[i].load); pc_step(&p, &x);
+                if (p.state != C[i].want || p.fault != C[i].f) printf("   stack reading %+d mV, %s: state %s\n", e, C[i].n, pc_state_name(p.state));
+                CHECK("stack reading at TI's limit: LOAD+ judged against the cells", p.state == C[i].want && p.fault == C[i].f); }
+            for (int over = 290; over <= 310; over += 20) { pc_t p; pc_init(&p); p.bus_good = true; pc_in_t x = PRE_IN(e, 13200 + over); x.close_press = true; pc_step(&p, &x); CHECK("press with LOAD+ 0.29 / 0.31 V over B+: taken / refused", (p.state == PC_PRECHARGE) == (over < 300)); }
+            for (int g = 1990; g <= 2010; g += 20) { pc_t p; pc_init(&p); pc_in_t x = PRE_IN(e, 13200 - g); x.close_press = true; pc_step(&p, &x); CHECK("press with an unproven bus 1.99 / 2.01 V under B+: refused / starts with the gate", (p.state == PC_PRE_GATE) == (g > 2000)); }
+            for (int g = 990; g <= 1010; g += 20) { pc_t p; pc_init(&p); p.state = PC_CLOSED; p.t_state = 0; p.t_hv = 500; pc_in_t x = PRE_IN(e, 13200 - g); for (int k = 0; k < 60; k++, x.now_ms += 10) pc_step(&p, &x); CHECK("X1b: 0.99 V under B+ stays closed, 1.01 V opens", (p.fault == E_DROP) == (g > 1000)); } }
+        const int BAD[] = {0, -200, 5501}; const pc_state_t ST[] = {PC_PRE_GATE, PC_PRE_WAIT, PC_PRECHARGE, PC_CLOSING, PC_CLOSED};
+        for (size_t b = 0; b < 3; b++) for (size_t s = 0; s < 5; s++) for (int c = 0; c < 4; c++) { pc_t p; pc_init(&p); p.state = ST[s]; p.t_state = p.t_pump = 0; p.t_hv = 500; pc_in_t x = PRE_IN(0, 9900); x.cell_mv[c] = BAD[b]; const pc_out_t o = pc_step(&p, &x);
+            CHECK("a cell without a reading: no comparison passes, everything low, E_SPI", p.state == PC_FAULT && p.fault == E_SPI && !o.outs); }
+        for (int c = 0; c < 4; c++) { pc_t p; pc_init(&p); p.bus_good = true; pc_in_t x = PRE_IN(0, 9900); x.cell_mv[c] = 0; x.close_press = true; pc_step(&p, &x); CHECK("... and a press is refused", p.state == PC_READY); } }
     inverter_fuse();
     printf("%d checks, %d failures\n", n, fails);
     return fails != 0;

@@ -74,7 +74,7 @@
 | m5 | The page kept the password until reload | Forgotten after 5 min without use or hidden |
 | m6 | runtime-safety.md §8b still said "never HTTP alone" | Reworded to D8 |
 
-**Main task stack (3,584 bytes): ⚠️ bench item.** Adding up the frames in the `on` build gives about 2,540 bytes at worst, while Wi-Fi starts, and about 1,580 in the control loop. Most calls through pointers (drivers, flash, Wi-Fi) are not in that sum, so it is a lower bound. Read `uxTaskGetStackHighWaterMark(NULL)` on the first board after a boot, a close, a clear and a ledger save; raise the stack if less than 512 bytes were ever free.
+**Main task stack: 6,144 bytes since 2026-12-25 (was the default 3,584); ⚠️ bench item.** Adding up the frames in the `on` build: at least 4,368 bytes in the OTA rollback, which checks the other image's RSA signature on this task, about 3,020 while Wi-Fi starts, about 1,580 in the control loop. The old stack was too small for a rollback: it would have run over. Most calls through pointers (drivers, flash, Wi-Fi) and interrupts are not in that sum, so it is a lower bound. The web server's task (6,144 bytes) does the same check on an upload: at least 3,824 bytes plus its own frames. Read `uxTaskGetStackHighWaterMark(NULL)` on the first board after a boot, a close, a clear and a ledger save; raise the stack if less than 512 bytes were ever free.
 
 ## Review 2 (2026-12-24, fresh reviewer: no blocker, 2 majors, 3 minors; all changed)
 | | Found | Changed |

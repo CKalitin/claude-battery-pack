@@ -179,13 +179,15 @@ static void brown_init(void) {                                             /* br
 static bool bq_i16(uint8_t a, int *v) { return st_read16(bq_rd, a, v); }
 static int ntc_mv_of_bq(int dk) { return dk - 2231; }       /* BQ temperatures are 0.1 K: 25 C (2981) -> 750, -40 C -> 100. The B2 window alone is not enough: a shorted NTC reads ~99 °C (1495) inside it, so B2 also fails any channel pc_temp can't convert */
 static bool s_high_bad;                                     /* the static level was refused: no valid sample until the pump is stopped, so P4 can't pass on a pin that was never high */
+static int s_load_off;                                      /* this board's PACK reading error, mV (st_cal.h load_off); 0 = not measured */
+void hal_load_offset(int mv) { s_load_off = mv; }
 static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16 (Vcell Mode 0x8007): the BQ's cell inputs 1-3 and 16 */
     (void)c; memset(s, 0, sizeof *s); if (s_high_bad) return false; static const uint8_t CELL[4] = {0x14, 0x16, 0x18, 0x32}, TS[3] = {0x70, 0x74, 0x6C}; int v;
     for (int i = 0; i < 4; i++) { if (!bq_i16(CELL[i], &v)) return false; s->cell_mv[i] = v; }
     if (!bq_i16(0x34, &v)) return false;
     s->pack_mv = v * 10;                                    /* userV = 10 mV by default (DA Configuration: TO CHECK against OTP) */
     if (!bq_i16(0x36, &v)) return false;
-    s->load_mv = v * 10;                                    /* PACK pin = LOAD+ through 10 k, refreshed every 189 ms, +-0.5 V */
+    s->load_mv = v * 10 - s_load_off;                       /* PACK pin = LOAD+ through 10 k, refreshed every 189 ms, +-0.5 V without the calibration */
     for (int i = 0; i < 3; i++) { if (!bq_i16(TS[i], &v)) return false; s->ntc_mv[i] = ntc_mv_of_bq(v); }
     for (int i = 0; i < 2; i++) s->ntc_mv[3 + i] = adc_mv(5 + i);                                   /* FLEX_NTC4/5 on ADC1_CH5/6 */
     s->ntc_mv[5] = adc_mv(7); s->imd_ppm_from_r0 = INT_MAX; s->rail_3v3_ok = true; s->reset_brownouts = s_brown; return true;   /* IMD needs the stored r0 (bench); no 3V3 ADC exists on rev B */

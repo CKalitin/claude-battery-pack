@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "st_web.h"
+#include "st_cal.h"
 static int n, f; static char a[4096], b[4096];
 #define T(c, what) do { n++; if (!(c)) { f++; printf("FAIL %s (line %d): %.60s\n", what, __LINE__, b); } } while (0)
 int main(void) {
@@ -14,6 +15,7 @@ int main(void) {
     r.latched = true; r.fault = E_SPI; st_status_core_json(&r, &w, &c, b, sizeof b); T(!strncmp(b, "{\"state\":\"fault\"", 16) && strstr(b, "\"core\":{\"fault\":null,\"selftest\":\"fault\"}"), "self-test latch"); r.latched = false;
     c.on = false; c.faulted = true; st_status_core_json(&r, &w, &c, b, sizeof b); T(!strncmp(b, "{\"state\":\"pass\"", 15) && !strstr(b, "\"core\""), "build without the core");
     size_t m = st_status_json(&r, &w, a, sizeof a); T(m == st_status_core_json(&r, &w, NULL, b, sizeof b) && !strcmp(a, b), "the old call is the same without a core");
+    T(strstr(a, "\"load_cal\":false"), "LOAD+ offset not measured: said"); w.cal_mask = 1u << CAL_LOAD_OFFSET_MV; st_status_json(&r, &w, a, sizeof a); T(strstr(a, "\"load_cal\":true"), "measured"); w.cal_mask = ~w.cal_mask; st_status_json(&r, &w, a, sizeof a); T(strstr(a, "\"load_cal\":false"), "only its own bit"); w.cal_mask = 0;
     char t[24]; T(st_status_core_json(&r, &w, &c, t, sizeof t) == m && t[23] == 0, "short buffer");
     printf("status: %d checks, %d failures\n", n, f); return f != 0;
 }

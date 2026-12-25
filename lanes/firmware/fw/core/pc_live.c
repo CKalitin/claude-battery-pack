@@ -3,6 +3,7 @@
 #include "pc_res.h"
 #include "pc_ledger.h"
 #include "pc_soc.h"
+#include "st_cal.h"
 #include <stdio.h>
 #define ADD(...) do { int w_ = snprintf(k < n ? o + k : NULL, k < n ? n - k : 0, __VA_ARGS__); if (w_ > 0) k += (size_t)w_; } while (0)
 static size_t str(char *o, size_t n, size_t k, const char *s) {        /* JSON string, escaped; the page inserts it as text anyway */
@@ -33,7 +34,7 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     if (p->state == PC_FAULT) {
         ADD("{\"code\":\"%s\",\"id\":null,\"since\":%lu,\"latched\":true,\"text\":", st_code_name(p->fault), (unsigned long)(p->t_state / 1000)); k = str(o, n, k, p->why); ADD("}");
     } else if (x->st_latched) {
-        ADD("{\"code\":\"%s\",\"id\":null,\"since\":null,\"latched\":true,\"text\":", st_code_name(x->st_fault)); k = str(o, n, k, "self-test fault: see /status"); ADD("}");
+        ADD("{\"code\":\"%s\",\"id\":null,\"since\":null,\"latched\":true,\"text\":", st_code_name(x->st_fault)); k = str(o, n, k, x->st_fault == E_SHUNT ? PC_TXT_SHUNT : "self-test fault: see /status"); ADD("}");
     } else ADD("null");
     ADD(",\"faults\":{\"core\":"); if (p->state == PC_FAULT) ADD("\"%s\"", st_code_name(p->fault)); else ADD("null");   /* both latches: "fault" shows only the first, and a clear clears both */
     ADD(",\"selftest\":"); if (x->st_latched) ADD("\"%s\"", st_code_name(x->st_fault)); else ADD("null");
@@ -60,7 +61,7 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
     ADD(",\"cell_low_mv\":%d,\"limit_a\":%d", PC_UV_MV, pc_burst_limit_a(tmin == 32767 ? PC_T_BAD : tmin, in->soc_pct));
     const long rt = x->soc && in->shunt_ok ? pc_soc_runtime_s(x->soc, in->current_ma) : -1; char rs[24] = "null", fs[24] = "null";
     if (rt >= 0) snprintf(in->current_ma > 0 ? rs : fs, sizeof rs, "%ld", rt);
-    ADD(",\"cal\":{\"mask\":%u,\"rejected\":%s}", x->cal_mask, x->cal_rejected ? "true" : "false");   /* calibration store state (st_cal.h), as /status */
+    ADD(",\"cal\":{\"mask\":%u,\"rejected\":%s,\"load_cal\":%s}", x->cal_mask, x->cal_rejected ? "true" : "false", x->cal_mask >> CAL_LOAD_OFFSET_MV & 1 ? "true" : "false");   /* calibration store state (st_cal.h), as /status */
     if (x->res && x->res->events >= PC_RES_MIN_EVENTS) { const int od = pc_res_odd(x->res);   /* per-group resistance (core/pc_res), null until 8 load steps */
         ADD(",\"group_res_uohm\":[%ld,%ld,%ld,%ld],\"group_odd\":", (long)x->res->r_uohm[0], (long)x->res->r_uohm[1], (long)x->res->r_uohm[2], (long)x->res->r_uohm[3]);
         if (od < 0) ADD("null"); else ADD("%d", od + 1); }
@@ -95,7 +96,8 @@ bool pc_output_live(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x) 
 }
 static bool is_open(const pc_t *p) { return (p->state == PC_READY || p->state == PC_FAULT) && p->ever_opened; }
 static bool bus_up(const pc_t *p, const pc_in_t *in) {
-    return is_open(p) && in->sample_ok && in->load_mv >= in->stack_mv - PC_WELD_SUSPECT_MV;   /* one-sided: a source above B+ also warns (weld-fuzz review M4) */
+    const int bp = st_bplus_mv(in->cell_mv);                 /* a cell without a reading: the stack reading, so the warning isn't lost */
+    return is_open(p) && in->sample_ok && in->load_mv >= (bp < 0 ? in->stack_mv : bp) - PC_WELD_SUSPECT_MV;   /* one-sided: a source above B+ also warns (weld-fuzz review M4) */
 }
 static volatile bool s_up;                                  /* LOAD+ was up at the last reading since this open. Written by the control loop only (pc_weld_wait, every pass), read by the web task */
 bool pc_weld_wait(const pc_t *p, const pc_in_t *in) { if (in->sample_ok || !is_open(p)) s_up = bus_up(p, in); return bus_up(p, in) && in->now_ms - p->t_last_open < PC_WELD_SUSPECT_MS; }

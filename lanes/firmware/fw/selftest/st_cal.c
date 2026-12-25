@@ -7,6 +7,7 @@ const cal_field_t CAL_FIELDS[CAL_N] = {
     {"imd_r0", 0, 0, 0, "ppm"},                      /* insulation-divider ratio at a known-good pack: unit and range not defined until bench 10/10a, so only 0 is accepted (review m8) ⚠️ */
     {"ntc_off", 0, -150, 150, "0.1 C"},     /* TH1301 to box air (pcb 2026-12-16: P17 dropped); display only, never fed to the safety core */
     {"rail_3v3", 3300, 3300, 3350, "mV"},   /* not below 3300: a low rail reads NTCs cold (review rail M1); not above 3350 (bringup step 6 band; a high value reads hot and could let charging start below 2 °C, review m4); pc_temp ignores values outside */            /* measured 3V3 for ADC scaling (pc_temp.h ⚠️ assumes 3300) */
+    {"load_off", 0, -500, 500, "mV"},              /* the BQ's PACK pin reading (0x36 = LOAD+) minus the meter, bench check 30; subtracted in hal_esp.c. TI allows +-0.5 V: more means a fault. The LD pin (0x38) is never read, so it needs none */
 };
 static uint32_t crc32(const uint8_t *p, uint32_t n) { uint32_t c = 0xFFFFFFFFu; while (n--) { c ^= *p++; for (int k = 0; k < 8; k++) c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u))); } return ~c; }
 static uint32_t crc_of(const cal_blob_t *c) { return crc32((const uint8_t *)c, (uint32_t)offsetof(cal_blob_t, crc)); }

@@ -90,6 +90,10 @@ M=[   # part, check that must fail (start of its text), old text, new text
 ("last","390 last fault: not in the open question",'open: ["Open the contactor?", () => ','open: ["Open the contactor?", () => "Last fault. " + '),
 ("last","1280 last fault: the line and the pack",'-(lh&&lh+12)',""),
 ("last","last fault shown as text",'$("last").textContent=lastFault(d)','$("last").innerHTML=lastFault(d)'),
+("shunt","shunt text with a live output",'(stuck(d)?String(fault.text||"").replace(/\\.$/,""):String(fault.text||""))','String(fault.text||"")'),
+("shunt","LOAD+ calibrated: no note",'d.cal&&d.cal.load_cal?"":',''),
+("shunt","calibration not reported",'d.cal&&d.cal.load_cal?"":"Output','!d.cal||d.cal.load_cal?"":"Output'),
+("shunt","390 shunt text: whole",'String(fault.text||""))+(both','String(fault.text||"").slice(0,120))+(both'),
 ("last","last fault without advice",'x.text?` ${x.text}.`:""','` ${x.text}.`'),
 ]
 def run(m):

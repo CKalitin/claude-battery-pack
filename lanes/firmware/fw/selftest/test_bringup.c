@@ -64,7 +64,8 @@ int main(void) {
     { bu_t w; bu_init(&w); bu_sim_mark(&w, RISE); T(bu_out_req(&w, BU_RLY, &in, 0xFFFFF000u) == BU_OK && bu_tick(&w, &in, 0x00000300u) == BU_RLY && bu_tick(&w, &in, 0xFFFFF000u + BU_CAP_RLY_MS) == BU_NONE, "ms wrap"); }
     /* LOAD+ interlock for GV14, only there */
     { bu_t g; bu_init(&g); bu_sim_mark(&g, RISE); bu_in_t x = in; const int e[][3] = {{12800, 11800, 1}, {12800, 11799, 0}, {12800, 13800, 1}, {12800, 13801, 0}, {10500, 10500, 1}, {10499, 10499, 0}, {0, 0, 0}};
-      for (int i = 0; i < 7; i++) { x.stack_mv = e[i][0]; x.load_mv = e[i][1]; T((bu_out_req(&g, BU_GV14, &x, 100) == BU_OK) == e[i][2], "LOAD+ limits"); bu_off(&g, 100); }
+      for (int i = 0; i < 7; i++) for (int d = -500; d <= 500; d += 500) { for (int c = 0; c < 4; c++) x.cell_mv[c] = e[i][0] / 4 + (c < e[i][0] % 4); x.stack_mv = e[i][0] + d; x.load_mv = e[i][1]; T((bu_out_req(&g, BU_GV14, &x, 100) == BU_OK) == e[i][2], "LOAD+ limits"); bu_off(&g, 100); }
+      for (int c = 0; c < 4; c++) { x = in; for (int k = 0; k < 4; k++) x.cell_mv[k] = 3600; x.load_mv = 10800; x.cell_mv[c] = 0; T(!bu_bus_ok(&x), "a cell without a reading: no OK"); }
       x = in; x.bus_fresh = false; T(bu_out_req(&g, BU_GV14, &x, 100) == BU_REF_BUS && g.on == BU_NONE, "old readings"); x.load_mv = 0; T(bu_out_req(&g, BU_RLY, &x, 100) == BU_OK, "the relay does not need LOAD+"); bu_off(&g, 100);
       T(bu_awake(true, 0x0100) && !bu_awake(false, 0x0100) && !bu_awake(true, 0x0104) && !bu_awake(true, 0x8100) && !bu_awake(true, -32512) && !bu_awake(true, 0x0108) && !bu_awake(true, 0x0101), "bu_awake: SLEEP_EN, SLEEP, POR, CONFIG_UPDATE");
       bu_bus_read(&x, true, 0x0100); T(x.bus_fresh, "awake"); bu_bus_read(&x, true, 0x8100); T(!x.bus_fresh, "SLEEP"); bu_bus_read(&x, true, 1); T(!x.bus_fresh, "CONFIG_UPDATE"); bu_bus_read(&x, true, 8); T(!x.bus_fresh, "POR"); bu_bus_read(&x, false, 0); T(!x.bus_fresh, "0x12 not read");

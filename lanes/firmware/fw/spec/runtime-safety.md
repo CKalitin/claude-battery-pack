@@ -96,6 +96,8 @@ Rules:
 Guard (all must be true; each failure has its own reason in `/status`):
 1. Boot self-test passed this power cycle. Every check is PASS, except the ones listed as allowed not_tested: **none yet**. Q-1: V1 with K1101 not fitted, M1/M2 before IMD calibration.
 2. No latched fault; BQ Safety Status A/B/C all zero; Alarm Status 0x62 cleared by firmware (write 1s back after logging) and ALERT then high. ALERT stays low until 0x62 is cleared, so clearing is part of every fault clear [pcb M2].
+   **B+ against LOAD+ (2026-12-25):** wherever LOAD+ (BQ PACK pin) is compared with B+, B+ is the **sum of the four cell readings** (± 10 mV each), not the BQ's stack reading (± 0.5 V, TI). That holds for guard 6, §4 steps 2 to 4, E_CLOSE, X1b, X2, the weld warning, self-test P3 and the console's `out gv14`. The PACK reading's own ± 0.5 V is taken out per board by the calibration `load_off` (bench check 30; ± 0.5 V, more is refused as a fault; missing = 0 and "not calibrated" in `/status` and on the page). One offset is enough: the LD pin is never read. A cell with no reading (0 or less, or over 5.5 V) never lets a check pass: a press is refused, and while closing or closed it is E_SPI at once. The full and restart limits, 10.5 V and the displayed voltage still use the stack reading.
+   **Not calibrated, host model:** a PACK error up to about ± 0.3 V works. Beyond it, closing again onto a charged bus is refused or ends in E_PRE; at + 0.5 V already the first close. It never closed over more than 1 V plus the error. So `load_off` is measured on every board before the pack image.
 3. Every cell 3.00 ≤ V ≤ 3.60 V ⚠️ (3.00 = the UV re-qualify level, selftest-spec §5); stack ≥ **10.5 V** (gv14-driver.md: hot-coil pick-up margin).
 4. Every temperature in the discharge window (§5 rows T1-T3).
 5. Shunt fresh; |I| < 2 A ⚠️ with everything open (no current while open: else weld or bypass).
@@ -161,7 +163,7 @@ Sequence:
 | X2b | **Phase 3, to implement:** before acting on X2 + closed evidence, discriminate as boot G1 does: turn DDSG off with the **DSG_PDSG_OFF() subcommand 0x0093** (TRM §5, host FET control), not by reconfiguring the pin as a GPO: that needs CONFIG_UPDATE, which stops all BQ measurement and protection (TRM §7.6) while current may be flowing [fw fixes review m3]. Wait 20 ms (release ≤ 12 ms). A load that stops by itself at that moment looks like "coil was energised": SHUTDOWN then is the safe side ⚠️. Current stops → the coil was energised: keep DDSG low, SHUTDOWN (E_X2). Current continues → contacts welded (an open coil can't hold them): **E_WELD, stay awake, no SHUTDOWN** (SHUTDOWN would end all monitoring while current flows) [fw review 2c] | 20 ms | as stated | yes | fw review 2c |
 | B1 | ALERT, with **Alarm Enable 0x66 = 0xC000 (SSBC, SSA)**, written after every BQ reset, every CONFIG_UPDATE exit and every loop [pcb M2]. **The ISR drops only CHG_RLY_EN and PRE_EN1.** The loop reads Safety Status A/B/C: a **DSG-side** bit (A 0xE4, B 0xE6, C 0xE2 = the DSG FET Protections defaults; DDSG has already opened the GV14 in hardware) → everything low, E_BQ latched; **CHG-side only** (COV, OCC, OTC, UTC, COVL) → a normal charge stop: relay off, no latch (O1/O2, §6, pcb M6); an unreadable status counts as DSG (fail open). `st_bq_class`, exhaustively sim-tested [fw review MAJOR 1] | ISR + next loop | as stated | DSG: yes; CHG: no | TRM 12.2 |
 | B2 | BQ link lost (3 × 100 ms) or CRC errors > 1 % | 0.3 s | open both | yes | st_link, st_rate |
-| S1 | shunt frame stale | 200 ms ⚠️ | open | **yes** (E_SHUNT latched: the safer side; core review 2) | §3 |
+| S1 | shunt frame stale | 200 ms ⚠️ | open | **yes** (E_SHUNT latched: the safer side; core review 2). The text tells the user to hold the button 10 s and let go (off), wait 10 s and switch on again; hosttest `shunt_cycle` does exactly that | §3 |
 | I1 | IMD alarm (calibrated board only) | 10 s | warn; no close until cleared ⚠️ | – | Q-5 |
 | W1 | safety task watchdog | 1 s | every output low, then reset | logged | R4, §11 |
 
@@ -276,7 +278,7 @@ Requirement (§1): coil off at once, contacts released within 12 ms. **Nothing h
 |---|---|---|---|---|
 | Panic (bad access, illegal instruction) | `safe_off`, wrapped `xt_unhandled_exception` | at once | < 0.1 ms | panic_handler.c:304 |
 | abort(), assert | the same | at once (`ESP_ERROR_CHECK` prints first: a few ms ⚠️) | < 0.1 ms | newlib/abort.c |
-| Stack overflow | the same, through abort | ⚠️ only at the next task switch, and only if the marker bytes were hit; before that, undefined | < 0.1 ms | FreeRTOS canary check |
+| Stack overflow | the same, through the panic or abort | at once: a hardware watchpoint on the last 32 bytes of the running task's stack, and a guard word in functions with text buffers (since 2026-12-25). ⚠️ A jump over those 32 bytes is seen only by the marker bytes at the next task switch, if at all | < 0.1 ms | `CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK`, `CONFIG_COMPILER_STACK_CHECK_MODE_NORM` |
 | Cache error, double exception, panic inside the panic handler | `safe_off`, wrapped `panicHandler`; a second panic runs it again | at once | < 0.1 ms | panic_handler.c:291 |
 | Task watchdog (loop hangs, interrupts on) | `safe_off`, first call of the watchdog interrupt, before it prints | 1 s | < 0.1 ms | task_wdt.c:478 |
 | Hang with interrupts off, either CPU, up to level 3 | `safe_off`, wrapped `panicHandler` (interrupt watchdog, stage 1) | 0.3 s | < 0.1 ms | int_wdt.c:135, highint_hdl.S:108 |
@@ -299,7 +301,7 @@ The real opening time with resistors in place of the coils. Not yet run.
 **Build and flash** (on the server): `heavy-run bash lanes/firmware/fw/esp/mkbuild.sh rt`, then `cd ~/.cache/bms-fw-build/rt && ~/.venvs/pio312/bin/pio run -t upload` with the board on USB. Never flash `rt` on a pack. Console: `pio device monitor`, type the command, Enter.
 
 **Set-up:**
-1. Cell simulator on the flex, supply 12.8 V, limit 2 A. No cells. BQ OTP not written yet.
+1. Cell simulator on the flex, supply 12.8 V, limit 2 A. No cells. This is step 15 of pcb's bringup.md, after the OTP write; main-battery's plan runs it before. The commands are the same ⚠️ (a host test with the OTP written follows).
 2. 12 Ω 20 W on J204 (contactor), 91 Ω on J206 (charger relay). Never the real contactor.
 3. For the `gv14` commands: 1 kΩ 0.5 W from B+ to LOAD+, bench bank off. Without it the command is refused.
 4. Shunt unplugged. Scope channel 1 = trigger: J202 pin 6 (SH_NSS), falling edge: the firmware drops it at the moment of the crash. Channel 2: the pin under test, at the ESP32 module: GV14_EN = GPIO41, CHG_RLY_EN = GPIO47, PRE_EN1 = GPIO46 (or the board's 100 k pull-down of that net). Channel 3: the load's low side on J204 or J206.
@@ -321,17 +323,22 @@ The real opening time with resistors in place of the coils. Not yet run.
 - A pin that stays high for more than 1.5 s: supply off, stop, don't fit the contactor.
 
 ### Bench test with the pack firmware: the images that hang by themselves
-The test above uses the bring-up console. This one runs the pack firmware itself. Not yet run. Same set-up (resistors for the coils, cell simulator, **no cells, no real contactor**), but with the shunt connected and a scope on GV14_EN, CHG_RLY_EN and PRE_EN1. The simulated output must charge as a bus does, or the precharge ends in E_PRE_OPEN or E_PRE.
+The test above uses the bring-up console. This one runs the pack firmware itself. Not yet run. It is step 21b (5) of bringup.md; the `rt` test above is step 15. Same set-up (resistors for the coils, cell simulator, **no cells, no real contactor**), but with the shunt connected and a scope on GV14_EN, CHG_RLY_EN, PRE_EN1 and J202 pin 6 (SH_NSS). Bench bank 4.7 mF on the output, or the precharge ends in E_PRE_OPEN or E_PRE.
+- **Trigger: the falling edge of GV14_EN** (`hangpre`: of PRE_EN1), with 1.5 s recorded before it. Not J202 pin 6: with the shunt connected it moves in every loop. **The hang starts at the last edge on pin 6** before the trigger; that leaves one loop, 10 ms, of doubt.
+- **Take the 5 kΩ off the bank.** The contacts never close here, so nothing feeds the bank. With 5 kΩ LOAD+ falls 1 V before the 2 s are over: E_DROP opens and the image never hangs (host model: 2 s works from 7 kΩ up).
+- **Drain the bank before every press, and within 60 s after the pins went low:** 1 kΩ across it for 20 s, LOAD+ under 1 V, then take the 1 kΩ off. Charged, it makes the firmware refuse the press and skip the self-test's precharge part; the self-test tries that part again every 60 s. No E_WELD comes from it.
 
 Build: `heavy-run bash lanes/firmware/fw/esp/mkbuild.sh hang` (or `hangint`, `hangpre`), flash from that folder. Console and dashboard say **TEST IMAGE, NOT FOR USE**. Flash the normal image afterwards.
 
 | Image | Hangs | Pins low after the hang, at most |
 |---|---|---|
-| `hang` | main loop, 10 s after every close | 1.0 s (R4), reset reason 6 |
+| `hang` | main loop, 2 s after every close | 1.0 s (R4), reset reason 6 |
 | `hangint` | the same with interrupts off | 0.3 s ⚠️, reset reason 5 |
-| `hangpre` | main loop, 50 ms into every precharge | PRE_EN1 1.0 s; precharge current stops by itself within 45 ms (pump burst) |
+| `hangpre` | main loop, 50 ms into every precharge | PRE_EN1 1.0 s, reset reason 6: it stays high until the watchdog. Judge the current by LOAD+: it stops rising within 45 ms (pump burst), at about 11 V with a 12.8 V supply ⚠️ (calculated by pcb) |
 
-1. Short press, note the times. `hang` and `hangint`: once without and once with mains present (charger relay on).
+**Pass only with the reset reason of the table on the console after the restart:** 6 for `hang` and `hangpre`, 5 for `hangint`. Pins that go low without it were opened by a fault, and prove nothing about the watchdog.
+
+1. Short press, note the times. `hang` and `hangint`: once without and once with mains present (the charger relay closes 0.2 s after the close, on the host model).
 2. Then touch nothing for 60 s. GV14_EN and CHG_RLY_EN stay low, apart from the self-test's pulses of at most 50 ms right after the restart.
-3. Press again: it closes (`hangpre`: it precharges). If LOAD+ was still up at the restart, the self-test repeats its precharge part about 60 s later, and a press is refused until 1 s after that.
+3. Press again: it closes (`hangpre`: it precharges). LOAD+ was still up at the restart, so the self-test repeats its precharge part about 60 s later; until 1 s after that a press is refused. Drain the bank once more after that repeat.
 4. Wait more than 60 s between hangs: the third watchdog reset within 60 s gives E_BOOT (R4 M2).

@@ -5,8 +5,8 @@
 #define ST_CAL_H
 #include <stdbool.h>
 #include <stdint.h>
-#define CAL_VERSION 2                    /* 2: shunt_sign dropped (review 1 M1: the sign comes only from Kconfig BMS_SHUNT_SIGN, so a rejected blob can never flip it) */
-typedef enum { CAL_SHUNT_OFFSET_MA = 0, CAL_SHUNT_GAIN_PPM, CAL_IMD_R0_PPM, CAL_BOARD_NTC_OFFSET_DC, CAL_RAIL_3V3_MV, CAL_N } cal_id_t;
+#define CAL_VERSION 3                    /* 3: load_off added (a version 2 blob is rejected: measure again; no board has one yet). 2: shunt_sign dropped (review 1 M1: the sign comes only from Kconfig BMS_SHUNT_SIGN, so a rejected blob can never flip it) */
+typedef enum { CAL_SHUNT_OFFSET_MA = 0, CAL_SHUNT_GAIN_PPM, CAL_IMD_R0_PPM, CAL_BOARD_NTC_OFFSET_DC, CAL_RAIL_3V3_MV, CAL_LOAD_OFFSET_MV, CAL_N } cal_id_t;
 typedef struct { uint16_t version; uint16_t set_mask; int32_t v[CAL_N]; uint32_t crc; } cal_blob_t;   /* set_mask bit i: field i measured */
 typedef struct { const char *name; int32_t def, lo, hi; const char *unit; } cal_field_t;
 extern const cal_field_t CAL_FIELDS[CAL_N];

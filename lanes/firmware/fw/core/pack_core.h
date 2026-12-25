@@ -7,13 +7,14 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "selftest.h"                 /* -I../selftest (sim Makefile); copied flat in the ESP build */
+#define PC_TXT_SHUNT "Shunt doesn't answer. Hold the button for 10 s and let go to switch the pack off, wait 10 s, then switch it on again. If it comes back, check the shunt cable."   /* E_SHUNT, on the page: hosttest shunt_cycle does what it says */
 
 typedef enum { PC_READY = 0, PC_PRE_GATE, PC_PRE_WAIT, PC_PRECHARGE, PC_CLOSING, PC_CLOSED, PC_INV_OFF, PC_OPENING, PC_FAULT } pc_state_t;
 
 typedef struct {
     uint32_t now_ms;
     bool sample_ok;                 /* BQ read this loop, CRC good */
-    int cell_mv[4], stack_mv;       /* B+ */
+    int cell_mv[4], stack_mv;       /* stack_mv: BQ 0x34, for limits on the pack's own voltage only. Against LOAD+: st_bplus_mv(cell_mv) */
     int load_mv;                    /* PACK pin (LOAD+), as last scanned by the BQ (189 ms) */
     bool shunt_ok; int current_ma;  /* + = discharge */
     bool x2_low;                    /* coil drive node low = coil driven (NOT contact state) */

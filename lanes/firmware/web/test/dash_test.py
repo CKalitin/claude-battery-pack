@@ -206,7 +206,14 @@ def weld(b):   # the contactor is commanded open and the output is live all the 
     p.weld=False; g.wait_for_function("$('acode').textContent==='SELF-TEST FAILED'"); T("LIVE" not in al(),"failed self-test alone: as before"); g.context.close()
     for f,st,live in (("E_WELD",None,True),("E_OC","E_WELD",True),("E_OC",None,False)):
         g,m=small(b,fault=f); p.st=st; g.wait_for_function("k=>$('acode').textContent===k",arg=f+(f" and {st}" if st else "")); asked(g,"clear"); s=g.inner_text("#askt"); T(("stays commanded open" in s)==live and ("The contactor stays open" in s)!=live,f"clear question {f} {st}: {s!r}"); g.screenshot(path=OUT+f"weld-clear-{f.lower()}{'-st' if st else ''}.png"); g.context.close()
-PARTS=dict(weld=weld,pointer=pointer,measured=measured,data=data,states=states,control=control,latch=latch,question=question,forget=forget,restart=restart,light=light,last=last)
+def shunt(b):   # the longest fault text of the firmware, read from its source; and what is not calibrated
+    TXT=re.search(r'#define PC_TXT_SHUNT "([^"]+)"',open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../fw/core/pack_core.h")).read()).group(1)
+    for w,h in ((390,844),(360,640),(1280,720)):
+        p.set("open",fault="E_SHUNT"); p.evil=TXT; g=page(b,w,h); ready(g,False); g.wait_for_selector("#alert.fault"); t=f"{w} shunt text: "
+        T(g.inner_text("#atext")==TXT and g.inner_text("#acode")=="E_SHUNT",t+"whole "+repr(g.inner_text("#atext"))); T(g.evaluate("(()=>{const a=$('alert'),r=a.getBoundingClientRect(),x=$('atext').getBoundingClientRect();return x.left>=0&&x.right<=innerWidth&&x.bottom<=r.bottom+1&&r.bottom<=innerHeight&&a.scrollHeight<=a.clientHeight+1&&document.documentElement.scrollWidth<=innerWidth})()"),t+"fits the first screen"); g.screenshot(path=OUT+f"shunt-{w}.png"); g.context.close()
+    p.set("open",fault="E_SHUNT"); p.evil=TXT; p.weld=True; g=page(b,390,844); ready(g,False); g.wait_for_selector("#alert.fault"); s=g.inner_text("#atext"); T(".." not in s and "cable. The output is LIVE" in s,"shunt text with a live output: "+repr(s)); g.context.close()
+    N="Output voltage reading (LOAD+) not calibrated."; p.set("open"); g=page(b,390,844); ready(g); T(N in g.inner_text("#foot"),"LOAD+ not calibrated: said"); p.live_extra={"cal":{"mask":32,"rejected":False,"load_cal":True}}; g.wait_for_function("L.cal.load_cal===true"); T(N not in g.inner_text("#foot"),"LOAD+ calibrated: no note"); p.live_extra={"cal":None}; g.wait_for_function("L.cal===null"); T(N in g.inner_text("#foot"),"calibration not reported: counts as not calibrated"); g.context.close()
+PARTS=dict(shunt=shunt,weld=weld,pointer=pointer,measured=measured,data=data,states=states,control=control,latch=latch,question=question,forget=forget,restart=restart,light=light,last=last)
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     for k,fn in PARTS.items():
