@@ -143,3 +143,9 @@ Fan CFM-8015CF-130-301 between J4 pin 1 (+BATT, behind F201) and pin 2 (GV14_X2)
 | Other outputs | none that fits: J205 and J202 are 5 V, J206 pin 3 is the charger relay |
 | New risk | ⚠️ the black lead is X2. If it touches pack −, the contactor closes and neither Q801 nor Q802 can open it. No fuse helps |
 | Fan on LOAD+ instead | ⚠️ 0.17 to 0.26 A through R911 (10 Ω) is 1.7 to 2.6 V, and firmware wants LOAD+ within 1.0 V of B+: precharge would time out |
+
+## 13. Breaking charge current, against the marked direction (24 Dec 2026, asked by `firmware`)
+- **Sensata gives no number for A2 to A1.** Its cycle curve is for A1(+) to A2(-); for the other direction it says there are cases where it will break, and to ask GIGAVAC (rev 28-Apr-2022, application notes). Making and carrying: direction doesn't matter.
+- Rated direction for comparison: about 800 000 cycles at 20 A (read off the 24 V curve, p. 2, interpolated).
+- **Why 20 A of charge current should be mild ⚠️ (reasoning, not tested):** once open, the contacts see charger minus battery, not 14 V: about 1 to 2 V at the charger's set 14.4 V, at most about 10 V (20 V highest charger trip, 10 V lowest pack). That is under the roughly 12 V a contact arc usually needs. The energy left in 27 µH, the maker's test limit, is about 5 mJ at 20 A.
+- So: acceptable as a rare fallback when the charger relay hangs, not as the normal way to stop a charge. LOAD+ peak: bench 33.
