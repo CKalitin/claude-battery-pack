@@ -39,7 +39,7 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 
 | ✓ | Tool | Used for | Section | Where from |
 |---|---|---|---|---|
-| ☐ | Tap M3 × 0.5 with wrench, and a spare | the sense hole in each of the 3 series bars <!-- src: README step 00 --> | 9 | Princess Auto tap and die set; spare from KMS Tools |
+| ☐ | Tap M3 × 0.5 with wrench, and a spare | the four inverter holes in deck 2; a series bar that arrives without its thread <!-- src: README steps 9, 00 --> | 9 | Princess Auto tap and die set; spare from KMS Tools |
 | ☐ | Tap M4 × 0.7 | cleaning paint out of the 14 threads in the body <!-- src: README step 00 --> | 9 | same set |
 | ☐ | Die M6 × 1.0 with its holder | cleaning the thread after a rod is sawn | 9, 10 | ⚠️ in no order by name. The Princess Auto tap and die set may hold one: look when it comes |
 | ☐ | Steel ruler, 300 mm | cable lengths, rods, module | 6, 9, 10 | in no order |
