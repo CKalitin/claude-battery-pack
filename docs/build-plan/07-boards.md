@@ -809,6 +809,9 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 9. **Shorted button.** Hold the button, type `shut`, keep holding, type `shut` again. Write down DDSG, the 5 V, pin 5 of U802 and the supply current after each: ____ ____. This is a record for the firmware agent; there is no limit. <!-- bench 28 (a) -->
    **The same as if one transistor had failed: ⚠️ not ready, skip it for now.** Two of its typed commands aren't built yet. Its steps come here once they are; do them before the board goes into the pack. <!-- bench 28 (b), pcb 2070: `shut time`, `shut reg2off` pending; take the order from lanes/pcb/bms/design/bench-checks.md row 28 -->
 10. Off. **The quick drain off.** Instead, a short wire from the red to the orange ring. Limit **0.5 A**, all outputs off. At 11.3 V and at 13.0 V: `adc`, then `reg2 on`, and the meter on TP901 and TP301. Write down everything `adc` prints, the four cell voltages that `reg2 on` prints, and both meter readings: ____ ____ <!-- bench 30; pcb 2049: firmware compares LOAD+ with the sum of the cells -->
+    - **Cells against stack:** `cells added` minus `stack`, at both voltages: ____ ____ mV. Over 500 mV either way is a fault: stop and find it. In the pack, more than 600 mV refuses every close. <!-- bringup-fw.md item 13; firmware 2153 -->
+    - **The board's error on the output voltage:** `PACK pin raw` minus the meter on TP901, at both voltages, then the mean, in whole mV: ____. Outside −500 to 500: a fault, find it. Otherwise store it, outputs off: `cal load_off=NUMBER`, with its minus sign if it has one. <!-- bringup-fw.md, calibration checklist, load_off -->
+    - Type `adc` again at both voltages: LOAD+ now matches the meter on TP901 within 50 mV: ____ ____. A wrong sign doubles the error. Without this number a healthy pack can refuse to close.
 11. Off. **Take the wire off at once.** Left on, it bridges the contactor. On again: the orange ring falls: ____
 
 | State | Pin 5 of U802, U1002 | 12 Ω | 91 Ω | Reading |
@@ -1134,6 +1137,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 | `rail_3v3` | after 7.20 | TP303 in mV. Below 3300: store nothing | 3300 to 3350 | ____ |
 | `shunt_off` | in 7.36 | average raw mA of three `shunt` runs, no current | −300 to 300 | ____ |
 | `shunt_gain` | after `shunt_off`, on the bench; the firmware agent wants it before the first close in the pack | supply at 10 A or more through the Tesla shunt and a **reference shunt of 0.5 % or better** in one loop (not ordered yet). The number is 1,000,000 × true current divided by (raw − `shunt_off`), without its sign | 970000 to 1030000 | ____ |
+| `load_off` | in 7.28, line 10 | `PACK pin raw` minus the meter on TP901, in mV | −500 to 500 | ____ |
 | `ntc_off` | in the closed pack, after at least 1 h at rest | air minus TH1301, in tenths of a degree. For the display only | −150 to 150 | later |
 | `imd_r0` | in the finished pack | only 0 is accepted for now | 0 | not possible yet |
 
@@ -1261,7 +1265,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 1. Off. 12 Ω on J204, 91 Ω on J206, shunt on J202, F202 in, bench bank on. C04 goes in before C07 goes in J208. Supply 12.8 V, limit **3 A**. **No contactor, no charger, no cell.**
 2. Supply off, only USB in: ops sends **hang** and reads it back. The boot text says `TEST IMAGE, NOT FOR USE`.
 3. Scope ground clips on C02's black ring only. **Channel 1 on J202, pin 6:** its last edge is the start of the hang, good to about 10 ms. **Channel 2** on the left end of R801 for the contactor signal, and in runs of its own on R1001 for the relay. Trigger on channel 2 falling, with **1.5 s before the trigger** on the screen. <!-- pcb 2043 --> Ops shows you the pads. <!-- src: bms.kicad_pcb: R801 pad 1 = GV14_EN, R1001 pad 1 = CHG_RLY_EN, R903 pad 1 = PRE_EN1 -->
-4. Orange ring under 1 V. Press the button short. The output comes on. **Hands off.** After about 2 s ⚠️ it hangs by itself. <!-- firmware 2023: wait shortened from 10 s to 2 s, image not built yet --> Read the time from channel 1's last edge to channel 2 falling.
+4. Orange ring under 1 V. Press the button short. The output comes on. **Hands off.** After about 2 s it hangs by itself. ⚠️ Never run on a board. <!-- firmware 2023 and 2153: wait shortened from 10 s to 2 s, on master since f5a4fbae --> Read the time from channel 1's last edge to channel 2 falling.
 5. As soon as the scope has the trace, and **within 60 s**, hold the quick drain across the bank for 20 s, then take it off. The orange ring must then read under 1 V: ____. With the bank still charged, the precharge part of the self-test stays open and the board refuses every press until you drain it. ⚠️ From the firmware's computer model, not measured. **Leave the button alone.** <!-- firmware 2023, corrected by firmware 2134: no weld fault; bringup.md table: 20 s -->
 6. Wait until 60 s are over since the hang. Both signals stay low, apart from pulses of at most 50 ms right after the restart. Then press again: it closes. If it refuses, wait a few seconds and press once more: the self-test may just be repeating a part. That run ends in a hang too.
 7. Always leave **more than 60 s** between two hangs. Three within 60 s lock the board with `E_BOOT`.
@@ -1307,7 +1311,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 | 5 V at the LED board's J1 and at its far corner | difference under 0.25 V | ____ |
 | 7.15 to 7.37 | every box filled in | ____ |
 | 7.32, contactor on the scope | passed | ____ |
-| 7.38, `rail_3v3`, `shunt_off`, `shunt_gain` | stored | ____ |
+| 7.28 and 7.38: `load_off`, `rail_3v3`, `shunt_off`, `shunt_gain` | stored (`rail_3v3` only if it was 3300 or more) | ____ |
 | 7.39, all six numbers and both refusals | passed, R_BLEED glued | ____ |
 | 7.31a and 7.39a, opening time after a crash and a hang | every line inside its limit, right reset reason | ____ |
 
