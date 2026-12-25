@@ -1,4 +1,4 @@
-# pcb handoff (24 Dec 2026)
+# pcb handoff (25 Dec 2026)
 
 **Goal:** the pack's PCBs (BMS, front LED board, flex sense harness), plus their vendor orders and quotes. Chris's words: `decisions.md`.
 
@@ -12,9 +12,9 @@
 - **PCB-36 closed:** stub antenna PRO-EX-348. On the lid (MB-53). Wi-Fi check with the lid closed is step 24 of `bms/design/bringup.md`.
 
 ## Next steps
-- **Bring-up order: final for the build plan**, fitted to firmware's console (commit 1f5dc382) on 24 Dec. Step numbers stay; tell main-battery about any later text change. Firmware still owes: a plain and a K1101 console build, the pack build with its settings printed at boot (21a), LOAD+ printed per pulse, IMD alarm (25). Console never on real cells.
-- **BQ host watchdog:** ops decided for it on 24 Dec (FW-9, Chris can overrule). RAM trial is bench check 23, inside step 8. Its two rows stand apart in `parts/bq76952.md` 7.4; firmware builds a second OTP image and a matching pack image from them, to be reviewed before the bench day. 7.3 stays unchanged.
-- **Open:** check 28 (b) waits for firmware's `shut time` and `shut reg2off`. Check 34 (b) waits for "largest gap since closing" on the page. Check 33 is withdrawn (`gv14-driver.md` §13).
+- **Bring-up order: final for the build plan**, fitted to firmware's round 6 (baa53773, reviewed, never on hardware) on 25 Dec. Step numbers stay; tell main-battery about any later text change. Still missing: IMD alarm (25), a time print for check 35 (c). Console never on real cells.
+- **BQ host watchdog:** ops decided for it on 24 Dec (FW-9, Chris can overrule). RAM trial is bench check 23, inside step 8. List 7.4 in `parts/bq76952.md` (43 registers; 7.3 has 42). A board with 7.4 needs `HWD=1` in every build.
+- **Checks:** 33 withdrawn (`gv14-driver.md` §13); 35 new (relay release, RAM after a reset, shunt delay).
 0. LED and flex parcel: when it arrives, post on PCB-22; check the count.
 1. Cells C00 and C02 go at the two ends of the stack (flex, done).
 
