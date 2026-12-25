@@ -163,7 +163,7 @@ if __name__ == "__main__":
     todo = list(STAGES); bad = 0
     from par17 import _serial_occ
     while todo or pids:
-        if len(pids) >= 6 or not todo:
+        if len(pids) >= int(os.environ.get("STAGE_JOBS", "4")) or not todo:
             q, st = os.wait(); pids.remove(q); bad += st != 0; continue
         fn = todo.pop(0)
         pid = os.fork()
