@@ -806,7 +806,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 7. **Falling supply.** On, wake, `bq id`, `reg2 on`. `out gv14`, and within its 5 s turn the supply slowly down to 0 V. The 12 Ω goes off once and doesn't come back: ____. The same with `out rly` and the 91 Ω: ____ <!-- bench 25 -->
 8. **Sending an image while an output is on.** 12.8 V again, wake, `bq id`. `out gv14`, and ops starts sending the bench image within the 5 s. The 12 Ω goes off: ____ <!-- bench 26 -->
 9. **Shorted button.** Hold the button, type `shut`, keep holding, type `shut` again. Write down DDSG, the 5 V, pin 5 of U802 and the supply current after each: ____ ____. This is a record for the firmware agent; there is no limit. <!-- bench 28 -->
-10. Off. **The quick drain off.** Instead, a short wire from the red to the orange ring. Limit **0.5 A**, all outputs off. At 11.3 V and at 13.0 V: `adc`, and the meter on TP901 and TP301. Write down all three voltages: ____ ____ <!-- bench 30 -->
+10. Off. **The quick drain off.** Instead, a short wire from the red to the orange ring. Limit **0.5 A**, all outputs off. At 11.3 V and at 13.0 V: `adc`, then `reg2 on`, and the meter on TP901 and TP301. Write down everything `adc` prints, the four cell voltages that `reg2 on` prints, and both meter readings: ____ ____ <!-- bench 30; pcb 2049: firmware compares LOAD+ with the sum of the cells -->
 11. Off. **Take the wire off at once.** Left on, it bridges the contactor. On again: the orange ring falls: ____
 
 | State | Pin 5 of U802, U1002 | 12 Ω | 91 Ω | Reading |
@@ -859,9 +859,9 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 
 1. Off. Measure R911, the big wired resistor: 10 Ω: ____. Its value sets the peak current, so no scope is needed. <!-- src: bringup.md scope note, step 14 -->
 2. Bench bank on: red to the orange ring, black to the black ring. Say it aloud. Glasses on.
-3. Supply 12.8 V, limit **3 A**. On, wake, `bq id`. Orange ring under 1 V: ____
-4. Type `pre`.
-5. Drain the bank until the orange ring is under 0.1 V. Type `pre static`.
+3. Supply 12.8 V, limit **3 A**. On, wake, `bq id`. The quick drain from red to orange is off: ____
+4. Drain the bank until the orange ring is under **0.1 V**: 20 s with the quick drain across it, then take the drain off. Type `pre static`.
+5. Orange ring still under 1 V: ____. Type `pre`.
 
 | Check | Limit | Reading |
 |---|---|---|
@@ -1054,7 +1054,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 **Waits for the alarm:** the same resistors again, then from B+ to the chassis ring. The alarm must come before the second fault, and the contactor must open. It's on the list in part H.
 
 ### 7.36 Bring-up step 19: the shunt and its sign
-*35 min · live: 12.8 V on C02; about 1 A through the shunt*
+*60 min ⚠️ · live: 12.8 V on C02; about 1 A through the shunt*
 
 **Why:** the board must know which direction is discharge. No drawing of the shunt says it, so you find out.
 
@@ -1066,6 +1066,8 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 3. Supply 12.8 V, limit 2 A (the 12 Ω comes in line 4). On, wake, `bq id`. Type `shunt` three times, no current through the shunt. Average the **raw** numbers and store them as in 7.38, second row.
 4. Off. Current path, in this order: supply + to the 12 Ω (unclipped from C04), the 12 Ω to the shunt's **other** end, the CELLS end to supply −. The board stays on the same supply. That is the direction of discharge. <!-- discharge current returns from the load into pack minus: load end to cell end -->
 5. On, wake, `bq id`, `shunt`.
+6. **At the pack's speed, 10 min:** the shunt is read every 10 ms, 60,000 times. Ops gives you the command ⚠️ (it doesn't exist yet). Until now only 20 readings a second for 20 s have been tried. <!-- bench-checks.md 27, 32 (a) -->
+7. **Does the shunt come back after a restart?** USB out, shunt plugged in, meter on TP302 (+5V) and TP304. Hold the button until the board goes dark ⚠️ and time how long +5V takes to fall under 0.5 V. Switch on again, USB in, `bq id`, `shunt`: good frames again. Then once more with USB left in. <!-- bench-checks.md 32 (b) -->
 
 | Check | Limit | Reading |
 |---|---|---|
@@ -1074,6 +1076,10 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 | Raw reading with current, minus the line above | about 1070 mA in size | ____ |
 | Its sign | plus or minus | ____ |
 | `OC` with no current | 0 or 1, write it down | ____ |
+| 10 min at full speed | no bad frame, none missing, the counter never stuck for good | ____ |
+| Same reading twice: does the counter stand still? | yes; tell the firmware agent if not | ____ |
+| +5V under 0.5 V after switching off, USB out / USB in | within 10 s | ____ s ____ s |
+| Shunt after each restart | good frames | ____ ____ |
 
 <!-- calc 12.8/12 = 1.07 A; steps of about 50 mA -->
 **Plus:** the shunt sign in 7.38a is 1. **Minus:** it is −1. **Keep the tape on the shunt.** Fitted the other way round later, the pack counts backward.
