@@ -1228,10 +1228,14 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 5. Supply off. Only USB in. Ops sends the pack image, reads it back and compares: ____
 6. Supply on, wake, console open. One line at boot must read: `settings: contactor core ON, K1101 fitted, LOAD+ bleed not fitted, shunt sign +1, Wi-Fi password set, website password set`. The sign is the one from 7.36, so −1 is possible. Compare word by word: ____ <!-- main.c:350; bringup.md 21a -->
-7. **Does the Wi-Fi start leave the protection chip alone for too long?** The simulator is in. Start the board **10 times**: supply off, 5 s, on, wake, console open. About 1 s after each start it prints `BQ: longest time without a frame over the Wi-Fi start … ms`. ____ ____ ____ ____ ____ ____ ____ ____ ____ ____ ms <!-- bringup.md 21a; firmware 9fe8db76 -->
-   - Longest **under 1,500 ms**, and no start ends in `E_BQ`: good. Other faults, such as `E_RLY`, can come because the loads are off. They don't count here. <!-- bringup.md 21b: without 91 ohm on J206 E_RLY latches -->
+7. **Does the Wi-Fi start leave the protection chip alone for too long?** <!-- bringup.md 21a (6b426d04); pcb 2216, 2220; firmware 9fe8db76 -->
+   - Supply off first. The 12 Ω, on its metal plate, on C04 in J204; the 91 Ω on C05 in J206. F202 back in: ____. The bench bank stays off. The simulator stays in. No contactor, no charger, no cell. **Why the loads:** without the 12 Ω the board reports `E_GV14`, and that hides the fault you're looking for.
+   - Supply **12.8 V, limit 3 A**. Meter on volts across the 12 Ω. **It has voltage for more than 1.5 s: supply off at once.** Hands off, it gets hot.
+   - Start the board **10 times**: supply off, 5 s, on, wake, console open. About 1 s after each start it prints `BQ: longest time without a frame over the Wi-Fi start … ms`. ____ ____ ____ ____ ____ ____ ____ ____ ____ ____ ms
+   - **A start doesn't count,** and you do one more, if you missed the line, or if it prints `E_GV14` or `E_X2`: then check the 12 Ω's leads first. Other faults don't matter here.
+   - Longest **under 1,500 ms**, and no `E_BQ` in ten starts that count: good.
    - Otherwise tell the firmware agent. **A board marked `7.4` then doesn't go into the pack yet:** its chip switches off after 2 s of silence.
-   - The line comes early. If you miss it, that start doesn't count: do one more.
+   - A line that begins `BQ host watchdog had opened the outputs`: write it down and tell the firmware agent. By itself it's no failure.
 
 **Any setting that differs, or that the boot text doesn't show: stop.** No 7.39 with it. <!-- src: bringup.md 21a -->
 **Check:** the read-back is the same, and the boot text shows the same settings as the table.
