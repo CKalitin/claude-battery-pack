@@ -86,8 +86,8 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | 11 | 8 h 40 min, 23 steps |
 | 12 | 12 h 45 min, 27 steps |
 | 13 | 13 h 00 min, 13 steps |
-| 14 | 10 h 10 min, 11 steps |
-| **All** | **120 h 18 min** |
+| 14 | 15 h 10 min, 12 steps |
+| **All** | **125 h 18 min** |
 
 ### Every part, by order, and the step that uses it
 
