@@ -1,4 +1,4 @@
-Current task: one-evening build, part 2 (helper main-battery-one-evening): schedule, hours, lifting, retightening
-Blockers: none
-Next step: check part 2, run assembly_v17.py on the new order, then rewrite plan sections 10 to 12
-Last result: 24 Dec 21:52: no cut part changes for one evening; SendCutSend and DigiKey released, all six orders payable
+Current task: prove the one-evening order before SendCutSend is paid: full assembly run, five points with numbers, a fresh reader
+Blockers: SendCutSend (MB-31) is ON HOLD until those three are done; ops gives Chris the final answer
+Next step: read the run (~/renders/evening/assembly-evening.txt) and the helper's order.md and part1b.md, then one line to ops: pay, or change X
+Last result: 24 Dec 21:50: assembly run on the new order started (cad/assembly_evening.py); five other orders payable

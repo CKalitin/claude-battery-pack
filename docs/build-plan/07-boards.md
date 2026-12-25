@@ -806,7 +806,12 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 6. Wait until both loads are at 0 V, then type `off`. The board goes dark. The console refuses `off` while an output is on.
 7. **Falling supply.** On, wake, `bq id`, `reg2 on`. `out gv14`, and within its 5 s turn the supply slowly down to 0 V. The 12 Ω goes off once and doesn't come back: ____. The same with `out rly` and the 91 Ω: ____ <!-- bench 25 -->
 8. **Sending an image while an output is on.** 12.8 V again, wake, `bq id`. `out gv14`, and ops starts sending the bench image within the 5 s. The 12 Ω goes off: ____ <!-- bench 26 -->
-9. **Shorted button.** Hold the button, type `shut`, keep holding, type `shut` again. Write down DDSG, the 5 V, pin 5 of U802 and the supply current after each: ____ ____. This is a record for the firmware agent; there is no limit. <!-- bench 28 -->
+9. **Shorted button.** Hold the button, type `shut`, keep holding, type `shut` again. Write down DDSG, the 5 V, pin 5 of U802 and the supply current after each: ____ ____. This is a record for the firmware agent; there is no limit. <!-- bench 28 (a) -->
+   **The same as if one transistor had failed.** Off. The 12 Ω stays on C04, **never the real coil**. A thin wire from J204 pin 2 to D801 pin 1; ops shows you both. Limit 2 A. On, wake: the 12 Ω is on by itself, that's expected. <!-- bench 28 (b) -->
+   - `reg2 off`: the 12 Ω goes off and stays off: ____. **Stays on: stop.**
+   - `shut` with the button free. Does pin 5 of U802 come back to 5 V, and the 12 Ω with it? ____
+   - Wake, `reg2 off`, `shut` with the button held. The same question: ____
+   - Off. **Wire off.** Ohms from J204 pin 2 to D801 pin 1: no short: ____
 10. Off. **The quick drain off.** Instead, a short wire from the red to the orange ring. Limit **0.5 A**, all outputs off. At 11.3 V and at 13.0 V: `adc`, then `reg2 on`, and the meter on TP901 and TP301. Write down everything `adc` prints, the four cell voltages that `reg2 on` prints, and both meter readings: ____ ____ <!-- bench 30; pcb 2049: firmware compares LOAD+ with the sum of the cells -->
 11. Off. **Take the wire off at once.** Left on, it bridges the contactor. On again: the orange ring falls: ____
 
