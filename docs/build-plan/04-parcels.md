@@ -444,7 +444,7 @@ The bars' slots aren't tried on the real cells here: bare copper and charged cel
 <!-- src: board files Edge.Cuts; lanes/pcb/bms/hw/fab-notes.md; led/revc/fab-notes.md; flex/hand/README.md -->
 
 1. Touch a grounded metal case before you open an antistatic bag.
-2. Count: 5 control boards with parts, 2 LED boards with parts, 3 bare LED boards, 5 bare flexes. Write it on the record sheet. The dates above are estimates: ship 28 Dec and 8 Jan.
+2. Count: 5 control boards with parts, 2 LED boards with parts, 3 bare LED boards, 5 bare flexes. Write it on the record sheet. They come in two parcels. The LED boards and flexes left the factory on 25 December by DHL. The control boards follow about 8 January ⚠️. <!-- pcb 2170 -->
 3. Hold boards by the edge. Photograph both faces.
 4. Don't bend the flex and don't lay it on the copper bars.
 
