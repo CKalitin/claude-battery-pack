@@ -148,4 +148,8 @@ Fan CFM-8015CF-130-301 between J4 pin 1 (+BATT, behind F201) and pin 2 (GV14_X2)
 - **Sensata gives no number for A2 to A1.** Its cycle curve is for A1(+) to A2(-); for the other direction it says there are cases where it will break, and to ask GIGAVAC (rev 28-Apr-2022, application notes). Making and carrying: direction doesn't matter.
 - Rated direction for comparison: about 800 000 cycles at 20 A (read off the 24 V curve, p. 2, interpolated).
 - **Why 20 A of charge current should be mild ⚠️ (reasoning, not tested):** once open, the contacts see charger minus battery, not 14 V: about 1 to 2 V at the charger's set 14.4 V, at most about 10 V (20 V highest charger trip, 10 V lowest pack). That is under the roughly 12 V a contact arc usually needs. The energy left in 27 µH, the maker's test limit, is about 5 mJ at 20 A.
-- So: acceptable as a rare fallback when the charger relay hangs, not as the normal way to stop a charge. LOAD+ peak: bench 33.
+- So: acceptable as a rare fallback when the charger relay hangs, not as the normal way to stop a charge. Peaks: bench 33. Firmware's reviewer agrees with the voltage and the energy (24 Dec); the wait stays 0.07 s.
+- **Opening the GV14 doesn't make the output dead.** With a welded charger relay, LOAD+, the outlet and the inverter stay live from the charger. Only the mains plug ends that.
+- **It isn't only the hung relay:** a relay fault (`E_RLY`) and the temperature trips (T1, T2) drop both outputs at once, so the GV14 may also be the one that breaks the charge current then.
+- **The readback can mislead:** an open wire to the relay's coil also reads as "driven", because nothing on the board pulls that node up (the same is true of the GV14's X2).
+- **No answer from GIGAVAC on file** (repo, private notes and mail searched, 24 Dec). Nobody has asked them yet.
