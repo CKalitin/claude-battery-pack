@@ -88,6 +88,20 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
   - Minimum: 116.0 + 16.8 ring + 17.6 plug + 10 slack = 160.4, so 162 leaves 11.6 of slack at the worst offsets.
   - Unfused limit (W3): with the new ring's barrel start (11.1 from the hole, worst case) the wire is at most 167 - 14.3 - 11.1 = 141.6; with 35 of board copper 176.6, under 178. A made length of 167 (162 + 5) is allowed. The highest *nominal* length would be 163, because the + 5 is already counted in it.
 
+**10 AWG wire for C13 and C14: finer strands looked for, none sold by the foot (24 Dec).** Anderson lists class K strands (30 AWG) for the 261G2-LPBK; our CNC Tech 1332-10 has 41 strands of 26 AWG ⚠️. Limits: 105/30, at most 4.45 mm outside, at least 105 °C.
+| Wire | Outside, mm | Sold as | Fits |
+|---|---|---|---|
+| [CNC Tech 1569-10, red](https://www.digikey.ca/en/products/detail/cnc-tech/1569-10-1-0100-004-1-TS/27685609) | 4.19 | from 100 ft, CAD 2.58 a foot | yes, too much wire |
+| [Alpha 891000](https://www.digikey.ca/en/products/detail/alpha-wire/891000-BK005/3717353) | 3.81 | 100 ft spool, CAD 746 | yes, too much wire |
+| [Alpha 6719](https://www.digikey.ca/en/products/detail/alpha-wire/6719-BK005/2195437) | 3.66 | 100 ft spool, CAD 867 | yes, too much wire |
+| [Nassau UL 1007/1569](https://nassaunationalcable.com/en-ca/products/10-awg-mtw-ul-1007-1569-300v-hook-up-wire) | 3.99 | 500 ft, 220 (currency not checked ⚠️) | yes, too much wire |
+| [Nassau UL 3173](https://nassaunationalcable.com/products/10-xlpe-tc) | 4.72 | by the foot | no |
+| [Maney UL 1015](https://nassaunationalcable.com/products/maney-1401016-10-awg-105-30-strand-tinned-copper-unshielded-pvc-ul1015-600v-105c-hook-up-wire) | 4.45 nominal | no price shown | no margin |
+| [Ancor marine](https://bluewatermarinesupply.com/marinco-ancor-marine-100-black-10-primary-wire-108010/) | 5.6 | 100 ft | no |
+
+- **1332-10 stays** (main-battery agrees). Home build: sample crimp, millivolt reading, then 356 N pull (borrowed from the 10 AWG push-on ⚠️). If it fails, the fallback is a vendor-made C13 and C14, or a whole spool.
+- C10 must stay on 1332-10: 105/30 is 5.32 mm², 6.04 with C05's folded wire, over the push-on's 6.0.
+
 **Rev AG (24 Dec):** C14's note names the PN10-8R-L ring and the M4 screw; no length changed.
 
 **Rev AF (24 Dec):** distributor stock counts taken out of this page, the script, `bom.csv` and the buy list (DigiKey's API terms; this repo is public). No part, length or drawing content changed. Check stock on the linked pages.
