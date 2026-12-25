@@ -8,7 +8,7 @@ At the end of this section the sense flex carries its five thermistors, the LED 
 
 **What can hurt you or the board.** Nothing here is above 15 V, so there is no shock risk. The iron, the hot air and three load resistors burn. The board dies from three mistakes: a plug pulled or pushed with power on, a plug in the wrong header, and + and − swapped on the supply. Of all plugs only the button, J208, may be moved live. <!-- src: lanes/pcb/bms/design/bringup.md intro -->
 
-**How the BMS board lies in front of you.** Parts facing up, five black headers along the edge next to you: J202 on the left, then J204, then J203 and J205 side by side at the right end. J206, J207 and the USB-C socket are on the far edge. J208 and the flex connector J201 are on the left edge. The two fuses are at the right. "Left", "right", "near" and "far" mean this view. <!-- src: bms.kicad_pcb rev C1 positions; note J202, J204, J203, J205 = four headers near edge -->
+**How the BMS board lies in front of you.** Parts facing up, four whitish headers along the edge next to you: J202 on the left, then J204, then J203 and J205 side by side at the right end. J206, J207 and the USB-C socket are on the far edge. J208 and the flex connector J201 are on the left edge. The two fuses are at the right. "Left", "right", "near" and "far" mean this view. <!-- src: bms.kicad_pcb rev C1 positions; note J202, J204, J203, J205 = four headers near edge -->
 
 ![The BMS board from above, with every header, pin 1, fuse and test pad named](fig/bms_top_named.png)
 
@@ -205,7 +205,7 @@ Work on a grounded mat with a wrist strap (not ordered yet). Q1101 and Q1102 wit
 3. Cover the small parts around it with Kapton.
 4. Tape the thermocouple tip to the board right beside the relay's legs. **The limits are for this spot, not for the number on the dial: 240 °C at most, and at most 70 s above 220 °C.** <!-- src: bringup.md 0a, KEMET -->
 5. Flux all ten pads. They already carry solder.
-6. Place the relay. Right way round: pin 1 mark on the relay to pin 1 on the board. Turned round it still fits, and both coils still read right, so **no meter reading catches it here**. Look twice, take a photo and compare it with the picture. <!-- 180 deg swaps pins 1/12 with 7/6: both coil readings unchanged -->
+6. Place the relay. Right way round: the relay has a **bar printed across one end**, the end with pins 1 and 12. That end points to the **far edge** of the board. <!-- src: KEMET R7002 p. 3 direction mark; bms.kicad_pcb pads 1 and 12 at y 126.7, far side --> Turned round it still fits, and both coils still read right, so **no meter reading catches it here**. Look twice, take a photo and compare it with the picture. <!-- 180 deg swaps pins 1/12 with 7/6: both coil readings unchanged -->
 7. Low airflow. Move the nozzle in circles over both rows until the relay sinks by itself.
 8. Nudge it lightly with the tweezers. If it swims back into place, all pads are wet.
 9. Take the air away. Don't touch it for a minute.
@@ -364,7 +364,7 @@ C08 is the same at both ends: either end may go to J205. J201, the flex connecto
 1. Compare the direction of every diode with the picture: D301, D302, D303, D902, D1201 (two ends, bar on one side), D802, D1002 (small, bar), D401, D402, D404, D801, D1001 (three legs). <!-- src: fab-notes.md line 36 -->
 2. Find the pin 1 dot of U401 (the big square one at the left) and of U301. Compare with the picture.
 3. Look along the legs of U401, U501 (the ESP32 module) and U301 for solder bridges.
-4. J201: lift its lever with a fingernail and close it again. It moves freely. No tools.
+4. J201: lift its lever with the pad of your thumb or index finger, not a nail, and close it again. It moves freely. No tools.
 5. Look at both fuses once more: 5 A in F201, 2 A in F202, each held at both ends. They stay in. Measure ohms. Black probe on test pad **TP304 (GND)**, red probe as in the table. Wait until the reading stands still.
 
 | Red probe on | Limit | Reading |
@@ -435,6 +435,8 @@ Only one chip gets an image: the processor, an ESP32-S3. The protection chip, a 
 |---|---|---|
 | Bench image: relay K1101 switched on in it | yes | ____ |
 | Bench image: the writer for the permanent memory | not in it | ____ |
+| Bench image: has the fix that lets outputs switch after the permanent write ⚠️ tested on a computer only | yes | ____ |
+| A second OTP image, for the case that the watchdog trial in 7.23 passes | ready and reviewed | ____ |
 | OTP image: relay K1101 on, writer in it | yes | ____ |
 | Folder names of the two | not alike | ____ |
 
@@ -618,7 +620,7 @@ The design also asks for this at a weak 4.75 V USB source. You have none, so not
 1. Supply off. Only USB in: have ops send the **OTP** image and read it back, as in 7.17. The boot line must say `OTP build 1`. Why already now: the chip must stay powered from the last test before the writing until the writing itself, and changing the image in between would break that. **From here to 7.26 the board can write its permanent memory.** Only `otp write 9236` does it; don't type that before 7.26. <!-- src: bringup.md step 9, bringup-fw.md to-do 2 -->
    Then USB out. Set **12.8 V, limit 500 mA**. That is 3.2 V a cell.
 2. Simulator: red wire to supply +, black wire to supply −, at the same clips as C02.
-3. J201: lift the lever with a fingernail. Push the tail in squarely until it stops. Right way round: the side printed "THIS SIDE FACES THE BOARD" faces the board, and PIN 1 lies at pin 1. Turn the lever down. Never pull while you close it. <!-- src: flex tail label; connectors.md FH12 bottom contact -->
+3. J201: lift the lever with the pad of your thumb or index finger, never with a nail. <!-- src: Hirose FH12 catalogue, FPC termination procedure --> Push the tail in squarely until it stops. Right way round: the side printed "THIS SIDE FACES THE BOARD" faces the board, and PIN 1 lies at pin 1. Turn the lever down. Never pull while you close it. <!-- src: flex tail label; connectors.md FH12 bottom contact -->
 4. Start a count on paper: J201 is rated for **20 matings**, and each one here costs one. Leave the simulator in from now on. Count: ____
 5. Switch on. Wake. USB in. `bq id`, then `bq ram`.
 6. Type `bq st`.
@@ -629,21 +631,27 @@ The design also asks for this at a weak 4.75 V USB source. You have none, so not
 ![J201: lever up, tail in, lever down, with pin 1](fig/j201_lever.png)
 
 ### 7.23 Bring-up step 8, part 2: do the protections trip?
-*45 min · live: 12.8 V on C02 and on the simulator*
+*60 min ⚠️ · live: 12.8 V on C02, the simulator and both loads · needs C04 and C05*
 
 **Why:** each protection cuts a hardware signal, not a line of software. DDSG allows the contactor, DCHG the charger relay. You measure the signals themselves.
 
 Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the board). **DCHG** is the left pad of R1003 (left half, below the relay transistors). Their right pads are ground. "High" is about 5 V, "low" about 0 V. <!-- both switch between REG2 and GND, 100 k to GND -->
 
 1. TH2 is still missing on the simulator. Read DCHG. It must be **low**: an open thermistor forbids charging. Reading: ____
-2. Off. Unplug J201 (one mating). Solder the last thermistor at TH2. Check it as in 7.2. Plug J201 in again (one more). Count: ____
+2. Off. Unplug J201 (one mating). Solder the last thermistor at TH2. Check it as in 7.2. Plug J201 in again (one more). Count: ____ Then put both load resistors on, 7.24, lines 1 to 3. Supply limit **2 A**.
 3. On, wake, `bq id`, `bq ram`. DDSG ____ and DCHG ____: both **high**.
-4. Turn the supply slowly down to **10.8 V**. That is 2.70 V a cell; the limit is 2.78 V for 2 s. DDSG goes **low** within a few seconds: ____
-5. Turn it down to **10.0 V**: 2.50 V a cell; the limit is 2.60 V for 5 s. After about 5 s the board goes dark. TP302 falls to 0 V: ____
-6. Supply off, USB out. The board has forgotten the settings now. That's right: 7.24 loads them again.
+4. **The watchdog trial, before the other tests.** The protection chip can switch its two signals off by itself when the processor goes silent. Ops gives you the command that turns this on in temporary memory ⚠️ (it doesn't exist yet). Type it **after** `bq ram`, never before. Then join TP501 to TP503 for 10 s and let go. <!-- src: bench-checks.md 23; gv14-driver.md 7a; decided by ops 24 Dec, Chris can overrule -->
+   - DDSG and DCHG go low about 2 s after you join them: ____ ____
+   - After you let go, both come back. Time: ____ s
+   - Neither load gets voltage by itself: ____
+   - **Passed or failed: ____.** 7.25 needs it. A failure doesn't stop you here: the pack then needs one small added chip.
+   - Then `bq id` and `bq ram`. If the console refuses, switch off and start at line 3, without this trial.
+5. Turn the supply slowly down to **10.8 V**. That is 2.70 V a cell; the limit is 2.78 V for 2 s. DDSG goes **low** within a few seconds: ____
+6. Turn it down to **10.0 V**: 2.50 V a cell; the limit is 2.60 V for 5 s. After about 5 s the board goes dark. TP302 falls to 0 V: ____
+7. Supply off, USB out. The board has forgotten the settings now, the watchdog's too. That's right: 7.24 loads the others again.
 
-**Check:** all five readings as written in bold. <!-- limits: bringup.md step 8; the 10.8 V and 10.0 V settings calculated: supply / 4 -->
-**If it's wrong:** any of them doesn't trip: copy the output of `bq st` and stop. **Never go on to 7.26.** The list of settings has to be corrected first.
+**Check:** the readings of lines 1, 3, 5 and 6 as written in bold. <!-- limits: bringup.md step 8; the 10.8 V and 10.0 V settings calculated: supply / 4 -->
+**If it's wrong:** a protection doesn't trip: copy the output of `bq st` and stop. **Never go on to 7.26.** The list of settings has to be corrected first.
 **Normal:** while a protection is active the console answers `ALERT is low` and refuses commands. `bq st` still works.
 
 ### 7.23a Build the bench bank
@@ -674,7 +682,7 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
 
 **Why:** if the 5 V supply of the gate chips were set wrong in the permanent memory, the firmware must refuse to close the contactor. You try that in temporary memory, while it can still be undone. The bank must be on, or the last test fails on a good board.
 
-**Plan 1 h 30 min without a break.** 7.24, 7.25 and 7.26 run on one power-up. Switched off in between, you start again at line 5.
+**Plan 1 h 30 min without a break.** If the watchdog trial in 7.23 passed, you do this step twice, see 7.25. 7.24, 7.25 and 7.26 run on one power-up. Switched off in between, you start again at line 5.
 
 **Have ready**
 - [R12] ×1 Load 12 Ω, 50 W (DigiKey), instead of the contactor coil
@@ -683,17 +691,20 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
 
 **Tools:** a metal plate about 100 × 100 mm for the 12 Ω, clip leads, multimeter.
 
+Lines 1 to 3 are already done if you come from 7.23.
+
 1. Off, USB out. Screw the 12 Ω resistor to the metal plate.
 2. C04 is already in J204. Take the tape off its two bare ends and clip the 12 Ω between them. Either way round: a resistor has no polarity.
 3. Clip the 91 Ω between C05's red and blue push-ons. Insulate the free white end. Plug C05 in J206.
 4. Bench bank: red to C02's orange ring, black to the black ring.
-5. Supply **12.8 V, limit 2 A**. On, wake. **A one-time look at relay K1101**, as it left the factory. Meter in ohms across J207, pin 1 to pin 2. Open or closed: ____. Touch TP501 to TP503 briefly: that is a reset. J207 reads the same: ____. You can see this state only now, because every self-test leaves the relay closed.
+5. Supply **12.8 V, limit 3 A**. On, wake. **A one-time look at relay K1101**, as it left the factory. Meter in ohms across J207, pin 1 to pin 2. Open or closed: ____. Touch TP501 to TP503 briefly: that is a reset. J207 reads the same: ____. You can see this state only now, because every self-test leaves the relay closed.
 6. USB in, console open, `bq id`, `bq ram`. Both again, because 7.23 ended in a shutdown. From here on don't reset the processor and don't close the console: after a restart it may refuse everything with `ALERT is low` ⚠️, and you'd have to switch off and start at line 5. <!-- sim_ok is lost on an ESP32 reset while the BQ keeps COV 3643 mV in RAM: bringup-fw.md to-do 3 -->
+   **Does the 5 V gate supply come back by itself?** Meter on pin 5 of U802 (picture in 7.28) and TP304. `reg2 off`: about 0 V: ____. `bq cfgupdate`, measure again, 0 V or 5 V: ____. Then `reg2 on`. Either answer is fine; if it is 5 V, line 10 proves nothing: write that down. <!-- src: bench-checks.md 29, bringup.md 9a -->
 7. Meter on volts across the 12 Ω resistor. The orange ring is under 1 V: ____
 8. Type `bq reg2wrong`.
 9. Orange ring under 1 V again. Type `bq ram`, then `test`.
 10. Orange ring under 1 V again. Type `reg2 off`, then `test`.
-11. Type `reg2 on`, then **`bq ram` once more**. Every line `ok`.
+11. Type `bq id`, then **`bq ram` once more**, every line `ok`. Then `reg2 on`.
 12. **Leave everything on.** Go to 7.25.
 
 | After | Must say | Reading |
@@ -723,7 +734,14 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
 | 7.24, both wrong settings | refused as written | ____ |
 | The last `bq ram`, since the last power-off | every line `ok` | ____ |
 | Boot line | `OTP build 1` | ____ |
+| The watchdog trial in 7.23 has a result | passed or failed | ____ |
+| `rd 9263`, last two digits | trial failed: 00. Passed, second image: 02 | ____ |
+| `rd 92B2` | trial failed: 0x003C. Passed, second image: 0x0002 | ____ |
 | Simulator on J201, no cell connected anywhere | yes | ____ |
+
+**If the watchdog trial passed, don't write yet.** The watchdog's two settings belong in the permanent memory too. Off, only USB in: ops sends the **second OTP image** and reads it back. Then do 7.22 from line 5, 7.23 without lines 1, 2 and 4, and 7.24 again, and come back here. That is about 1 h 45 min more ⚠️. **If it failed,** go on with the first image. <!-- src: bringup.md 9 -->
+
+**Why the two `rd` lines:** the write burns in whatever stands in the temporary memory, so the trial's values must be gone.
 
 **Any box outside its limit: stop, and don't write.** Nothing is lost by waiting.
 
@@ -773,18 +791,23 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 **If the console says `ALERT is low` here:** ⚠️ a possible trap, not proven either way. With the permanent settings the console's own simulator check can trip the over-voltage limit (3.64 V a cell). Switch off, wake, `bq id`, and try once more. Still refused: copy the output and stop; the firmware needs a change, not your board. The firmware agent has it on its list to fix before the boards arrive. <!-- COV 72 x 50.6 = 3643 mV, delay ≈ 250 ms, cells rise to ≈ 4.18 V; bringup.c rise_check cov_usable; reported to firmware -->
 
 ### 7.28 Bring-up steps 11 and 11b: no output without the 5 V gate supply
-*25 min · live: 12.8 V on C02, the simulator and both loads*
+*50 min ⚠️ · live: 12.8 V on C02, the simulator and both loads*
 
 **Why:** below 4.5 V the gate transistors would switch on only halfway and burn. So nothing may switch on until that supply is really there. The board can't measure it itself; only you can.
 
 **Where:** pin 5 of U802 for the contactor (right half, left of Q802) and pin 5 of U1002 for the relay (left half, left of Q1002). Both are small five-legged chips. The right side has only two legs; pin 5 is the farther one. <!-- board file: U802.5 (169.2, 48.2), .4 (169.2, 46.2), Q802 (180); U1002.5 (39.7, 31.2), .4 (39.7, 29.2), Q1002 (46.6) --> Find both on the picture before you switch on.
 
-1. Loads as in 7.24, without the bank. Supply 12.8 V, limit 2 A. Wake, `bq id`.
+1. Loads as in 7.24, without the bank. **The quick drain (1 kΩ) from C02's red ring to its orange ring:** without it the program refuses `out gv14`. Supply 12.8 V, limit 2 A. Wake, `bq id`. Red ring to orange ring: under 1 V: ____ <!-- src: bringup.md, "the lead" -->
 2. `reg2 off`. Measure both pins to TP304: 0 V.
-3. Meter across the 12 Ω. Type `out gv14`. Then meter across the 91 Ω, `out rly`. Neither may get voltage. Each command ends by itself after 5 s.
+3. Meter across the 12 Ω. Type `out gv14`. Then meter across the 91 Ω, `out rly`. Neither may get voltage. Each command ends by itself after 5 s. **The console must not print `refused`:** then it never tried, 0 V proves nothing, and the quick drain of line 1 is missing or loose. <!-- pcb 2043 -->
 4. Black probe on TP304, red on C04's **black** wire (X2). `out gv14` again: it stays at about 12.8 V.
 5. `reg2 on`. Measure both pins: 4.5 to 5.5 V. Repeat line 3.
 6. Wait until both loads are at 0 V, then type `off`. The board goes dark. The console refuses `off` while an output is on.
+7. **Falling supply.** On, wake, `bq id`, `reg2 on`. `out gv14`, and within its 5 s turn the supply slowly down to 0 V. The 12 Ω goes off once and doesn't come back: ____. The same with `out rly` and the 91 Ω: ____ <!-- bench 25 -->
+8. **Sending an image while an output is on.** 12.8 V again, wake, `bq id`. `out gv14`, and ops starts sending the bench image within the 5 s. The 12 Ω goes off: ____ <!-- bench 26 -->
+9. **Shorted button.** Hold the button, type `shut`, keep holding, type `shut` again. Write down DDSG, the 5 V, pin 5 of U802 and the supply current after each: ____ ____. This is a record for the firmware agent; there is no limit. <!-- bench 28 -->
+10. Off. **The quick drain off.** Instead, a short wire from the red to the orange ring. Limit **0.5 A**, all outputs off. At 11.3 V and at 13.0 V: `adc`, and the meter on TP901 and TP301. Write down all three voltages: ____ ____ <!-- bench 30 -->
+11. Off. **Take the wire off at once.** Left on, it bridges the contactor. On again: the orange ring falls: ____
 
 | State | Pin 5 of U802, U1002 | 12 Ω | 91 Ω | Reading |
 |---|---|---|---|---|
@@ -866,23 +889,23 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 
 1. Supply off, only USB in: ops sends the **reset test** image and reads it back.
 2. 12 Ω on J204, 91 Ω on J206. **Shunt unplugged, bench bank off, no contactor, no cell.**
-3. **Now, and only for this step,** the quick drain from C02's red ring to its orange ring. Without it, the program refuses to switch the contactor output on.
+3. The quick drain from C02's red ring to its orange ring. Without it, the program refuses to switch the contactor output on.
 4. Scope ground clip on C02's black ring. Channel 1 on J202, pin 6: it falls at the moment of the crash. Trigger on that. Channel 2 on the left end of R801 (contactor), later R1001 (relay) and R903 (precharge). Ops shows you the pads. <!-- src: bms.kicad_pcb: R801 pad 1 = GV14_EN, R1001 pad 1 = CHG_RLY_EN, R903 pad 1 = PRE_EN1 -->
 5. Supply 12.8 V, limit 2 A. On, wake, USB in, console open.
-6. **Before every line of the table:** `bq id`. ⚠️ If it then refuses, stop and ask the firmware agent. <!-- bringup.md 15: bq id only; runtime-safety.md section 11 says OTP not written and bq ram: asked 24 Dec --> Type the command. The output comes on, and 0.1 s later the program crashes. Read the time from channel 1 falling to channel 2 falling.
+6. **Before every line of the table:** `bq id`. If it then refuses, stop and ask the firmware agent. <!-- bq id alone is enough with the permanent memory written: firmware 2039, from the code, not run on hardware --> Type the command. The output comes on, and 0.1 s later the program crashes. Read the time from channel 1 falling to channel 2 falling.
 7. Then the whole table with `rly` instead of `gv14`, and with `pre`. The precharge switches itself off after 0.5 s: with `loop`, `core` and `ota` only look that it is low by 0.55 s and stays low.
 
 | Type | Low after the trigger, at most | Reset reason | `gv14` | `rly` | `pre` |
 |---|---|---|---|---|---|
-| `crash abort gv14` | 1 ms ⚠️ | 4 | ____ | ____ | ____ |
-| `crash restart gv14` | 1 ms ⚠️ | 3 | ____ | ____ | ____ |
+| `crash abort gv14` | 1 ms | 4 | ____ | ____ | ____ |
+| `crash restart gv14` | 1 ms | 3 | ____ | ____ | ____ |
 | `crash ota gv14` | 0.5 s and 1 ms ⚠️ | 3 | ____ | ____ | ____ |
 | `crash loop gv14` | 1.1 s | 6 | ____ | ____ | ____ |
 | `crash cs0 gv14` | 0.33 s ⚠️ | 5 | ____ | ____ | ____ |
 | `crash cs1 gv14` | 0.33 s ⚠️ | 5 | ____ | ____ | ____ |
 | `crash core gv14` | 1.0 s ⚠️ | 5 | ____ | ____ | ____ |
 
-<!-- src: runtime-safety.md section 11; the 10 % on the two watchdog times from the firmware agent, 24 Dec. The 1 ms is firmware's proposal, not accepted by pcb yet -->
+<!-- src: runtime-safety.md section 11; the 10 % on the two watchdog times from the firmware agent, 24 Dec. The 1 ms accepted by pcb, 24 Dec (bench check 9) -->
 **Also:** once low, the signal stays low through the whole restart, without a pulse.
 
 8. Off, USB out. **The quick drain off the red and orange rings.** Left on, the later self-tests refuse to close. Then only USB in: ops sends the **bench** image again and reads it back: ____
@@ -904,28 +927,30 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 **Have ready**
 - The power bay with the contactor, on the bench. **Its big contacts carry nothing**: no fuses in, nothing on the bars or the SB175
 - Cable C04 with its bare ends, two insulated test clips
-- The tenth 1 kΩ resistor
+- The quick drain (from 7.23a) and a short wire with a clip at each end
 
 **Tools:** scope of about 1 MHz or more with a ×10 probe rated for at least 100 V, two channels if possible (not ordered yet; borrow one), multimeter.
 
-⚠️ **One more measurement belongs in the same scope session:** three small signals during a forced reset of the processor. It needs a special test image that doesn't exist yet. Ask ops before you borrow the scope; without it, leave the last row empty and keep it on the open list. <!-- src: bringup.md step 15, bench check 9; bringup-fw.md to-do 4 -->
+⚠️ **Three more measurements belong in the same scope session.** The last rows of the table. Ops shows you the points; the first one needs the reset test image. <!-- bench-checks.md 9, 29, 31; src: bringup.md step 15, bench check 9; bringup-fw.md to-do 4 -->
 
-1. First with the 12 Ω still on C04, limit 2 A: `out gv14`. The 12 Ω gets 12.8 V for 5 s, then 0 V: ____. That it stays off with either signal missing is what G1 and G2 in the self-test have shown.
+1. The quick drain from C02's red ring to its orange ring, for this whole step. First with the 12 Ω still on C04, limit 2 A: `out gv14`. The 12 Ω gets 12.8 V for 5 s, then 0 V: ____. That it stays off with either signal missing is what G1 and G2 in the self-test have shown.
 2. Off. Take the 12 Ω off. Uncoil the contactor's two leads in the bay. Clip C04 **red to the contactor's red lead (+), black to its black lead (−)**. Right way round matters: the coil has a polarity. ⚠️ What the wrong way does isn't in our notes. Tape the clips apart from each other and from the bay's copper.
 3. Probe tip on C04's **black** wire (X2). Probe ground clip on C02's **black** ring and nowhere else: a scope's ground is joined to mains earth, like the server's. Probe and scope both set to ×10.
 4. Scope: 20 V a division, 1 ms a division, trigger on a rising edge at 25 V, single shot.
 5. Supply **12.8 V, limit 6 A**: the coil pulls 3.9 A for up to 75 ms, 5.2 A at worst. <!-- src: GV14 sheet; bringup.md supply limit -->
 6. On, wake, `bq id`, `out gv14`. It clacks. After 5 s it opens, and the scope triggers.
 7. Write down the peak. Do it three times.
-8. Now time the opening. Off. The 1 kΩ from supply + to stud A1; stud A2 to supply −. That is 13 mA, so the contacts still count as unloaded. Second probe on A1. Trigger as before. `out gv14` again.
+8. Now time the opening. Off. Red ring to orange ring: put the short wire there in place of the quick drain, because line 8 needs that resistor. Then the quick drain's 1 kΩ from supply + to stud A1; stud A2 to supply −. That is 13 mA, so the contacts still count as unloaded. Second probe on A1. Trigger as before. `out gv14` again.
 9. Read the time from X2 rising to A1 rising.
-10. Off. Take everything off the two studs. Coil the contactor's leads and tape their bare ends again, each one alone.
+10. Off. **The short wire off, at once.** Left on, it bridges the contactor. Take everything off the two studs. Coil the contactor's leads and tape their bare ends again, each one alone.
 
 | Check | Limit | Reading |
 |---|---|---|
 | Highest voltage on X2, three times | at most B+ + 80 V, so 92.8 V; expect about 55 V above B+ | ____ ____ ____ |
 | Coil release to contacts open | maker says 12 ms at most; the pack limit is 25 ms ⚠️ | ____ |
-| Forced reset: precharge pump store under 0.5 V, no pulse at either coil of K1101 | ⚠️ needs the test image | ____ |
+| Forced reset: precharge pump store under 0.5 V, no pulse at either coil of K1101 | ⚠️ needs a reset test image with K1101 switched on; the firmware agent is adding it | ____ |
+| 5 V gate supply after `reg2 off`: time to fall under 0.5 V | 30 ms at most | ____ |
+| From the end of the command to DDSG, and to DCHG, both ways | 1 ms at most | ____ ____ |
 
 **If it's wrong:** it doesn't clack: the supply ran into its limit, or red and black are swapped. The scope shows nothing: trigger level or the ×10 setting.
 **Stop if:** the peak is above 92.8 V. This contactor doesn't go on this board. Don't make the splice in 9.24.
@@ -1052,7 +1077,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 
 <!-- calc 12.8/12 = 1.07 A; steps of about 50 mA -->
 **Plus:** the shunt sign in 7.38a is 1. **Minus:** it is −1. **Keep the tape on the shunt.** Fitted the other way round later, the pack counts backward.
-**If it's wrong:** `no frame`: C01 is unplugged, or its yellow, green and blue wires are mixed up.
+**If it's wrong:** `no frame`: C01 is unplugged, or its yellow, green, blue and white wires are mixed up.
 
 ![Shunt on the bench: 12 Ω in series, current entering at the load end, CELLS tape](fig/shunt_sign.png)
 
@@ -1170,25 +1195,26 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 **The pulled fuse**
 
-5. Off. 12 Ω on J204, 91 Ω on J206, shunt on J202, LED plug out. No bank. F202 **out**. Supply 12.8 V, limit **3 A**.
-6. On, wake, wait for the boot text. Press the button short, once: that asks for a close. Write down the fault code.
-7. Off. F202 back in, but lift **one** of its clips off the fuse's end with a strip of Kapton between them. Repeat line 6. Off, strip out, clip back.
+5. Off. 12 Ω on J204, 91 Ω on J206, shunt on J202, LED plug out, **bench bank on**. F202 **out**. Supply 12.8 V, limit **3 A**, never over 13.2 V. **Orange ring under 1 V before every switch-on below.**
+6. **First way, the self-test.** On, wake, wait for the boot text. Press the button short, once: that asks for a close. Write down the code.
+7. **Second way, the check itself.** Off. F202 **in**. On, wake, the self-test passes. Now take F202 **out** with the board on, wait 2 s, ask for a close. Write down the code. **Pulling a fuse with the board on is for this bench only, never in the pack.**
+8. F202 back in, both clips tight. Orange ring under 1 V, then supply off and on. That clears the fault; don't clear it from the page or the console. Self-test passes. Now lift **one** clip off the fuse's end with a strip of Kapton between them, wait 2 s, ask for a close. Off, strip out, clip back.
 
 | Check | Limit | Reading |
 |---|---|---|
-| F202 out, close asked | refused, no steady voltage across the 12 Ω | ____ |
-| Its fault code | `E_PRE_OPEN` | ____ |
-| Loose clip, close asked | refused, no steady voltage across the 12 Ω | ____ |
-| Its fault code | `E_PRE_OPEN` | ____ |
+| All three times | refused, no steady voltage across the 12 Ω | ____ ____ ____ |
+| Code, line 6 (F202 out from the start) | `E_PRE` | ____ |
+| Code, line 7 (F202 taken out later) | `E_PRE_OPEN` | ____ |
+| Code, line 8 (one clip lifted) | `E_PRE_OPEN` | ____ |
 
-`E_PRE_OPEN` means that the check for a blown fuse did its job. **`E_PRE` also refuses, but earlier:** the self-test stopped first, and the check itself is still untested. Tell ops; that isn't a pass. <!-- src: bringup.md 21b (3) -->
+`E_PRE` comes from the self-test, `E_PRE_OPEN` from the check just before closing. Both have to work. `E_PRE` in line 7 or 8 means that check is still untested: that isn't a pass, tell ops. <!-- src: bringup.md 21b (3) -->
 
 **The numbers behind it**
 
-8. Off. F202 in. Bench bank on. On, wake, orange ring under 1 V, ask for a close. Read LOAD+ after each pulse.
-9. Off, drain, bank off. Now the 470 µF, right way round: **striped side to the black ring**, + to the orange ring, no resistor across it. The same again. Drain it with the 1 kΩ afterwards; by itself it takes minutes.
-10. Off. Pull F202, capacitor off. The same again: this is the "blown" case.
-11. **Warm the board to 60 °C** by its own sensor, TH1301, on the pack's page: warm air from 30 cm, slowly. Never above 65 °C: at 70 °C the pack switches off. Repeat lines 8 to 10 at once.
+9. Off. F202 in. Bench bank on, orange ring under 1 V. On, wake, the self-test passes. **Now the quick drain across the bank for 20 s, then off:** near full, the program skips the check. Ask for a close. Read LOAD+ after each pulse.
+10. Off, drain, bank off. Now the 470 µF, right way round: **striped side to the black ring**, + to the orange ring, no resistor across it. The same again, with the quick drain on for 3 s. Drain it afterwards too; by itself it takes minutes.
+11. Off. Pull F202, capacitor off. The same again: this is the "blown" case.
+12. **Warm the board to 60 °C** by its own sensor, TH1301, on the pack's page: warm air from 30 cm, slowly. Never above 65 °C: at 70 °C the pack switches off. Repeat lines 9 to 11 at once.
 
 | LOAD+ after a pulse | Limit | At room temperature | At 60 °C |
 |---|---|---|---|
@@ -1201,7 +1227,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 **Fix R_BLEED**
 
-12. Only now, with all six numbers good, in the same session: off, let the board cool. Run a small bead of 5-minute epoxy along one long side of R_BLEED. Keep both solder ends free: they are your LOAD+ and GND test points. <!-- src: bms-loose.csv R_BLEED -->
+13. Only now, with all six numbers good, in the same session: off, let the board cool. Run a small bead of 5-minute epoxy along one long side of R_BLEED. Keep both solder ends free: they are your LOAD+ and GND test points. <!-- src: bms-loose.csv R_BLEED -->
 
 **If it's wrong:** F202 out gives more than 1.5 V: R_BLEED changes to 47 kΩ (not ordered). That's why the epoxy waits. The bank never reaches 3.0 V, or 470 µF jumps above the limit: the firmware agent has to change the pulse length.
 **Normal:** with F202 in, the close may end in a fault on this bench, because the 12 Ω isn't a contactor. A `E_PRE_OPEN` with no capacitor on the orange ring is right too.
@@ -1225,13 +1251,13 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 1. Off. 12 Ω on J204, 91 Ω on J206, shunt on J202, F202 in, bench bank on. C04 goes in before C07 goes in J208. Supply 12.8 V, limit **3 A**. **No contactor, no charger, no cell.**
 2. Supply off, only USB in: ops sends **hang** and reads it back. The boot text says `TEST IMAGE, NOT FOR USE`.
-3. Scope ground clips on C02's black ring only. Channel 1 on the left end of the contactor signal's resistor R801, channel 2 on R1001 for the relay. Ops shows you the pads. <!-- src: bms.kicad_pcb: R801 pad 1 = GV14_EN, R1001 pad 1 = CHG_RLY_EN, R903 pad 1 = PRE_EN1 -->
-4. Orange ring under 1 V. Press the button short. The output comes on. **Hands off.** After about 2 s ⚠️ it hangs by itself. <!-- firmware 2023: wait shortened from 10 s to 2 s, image not built yet --> Read the time from the hang to the signal going low.
+3. Scope ground clips on C02's black ring only. **Channel 1 on J202, pin 6:** its last edge is the start of the hang, good to about 10 ms. **Channel 2** on the left end of R801 for the contactor signal, and in runs of its own on R1001 for the relay. Trigger on channel 2 falling, with **1.5 s before the trigger** on the screen. <!-- pcb 2043 --> Ops shows you the pads. <!-- src: bms.kicad_pcb: R801 pad 1 = GV14_EN, R1001 pad 1 = CHG_RLY_EN, R903 pad 1 = PRE_EN1 -->
+4. Orange ring under 1 V. Press the button short. The output comes on. **Hands off.** After about 2 s ⚠️ it hangs by itself. <!-- firmware 2023: wait shortened from 10 s to 2 s, image not built yet --> Read the time from channel 1's last edge to channel 2 falling.
 5. As soon as the scope has the trace, and **within 60 s**, hold the quick drain across the bank for 20 s, then take it off. Otherwise the board takes the charged bank for welded contacts. **Leave the button alone.** <!-- firmware 2023; bringup.md table: 20 s -->
 6. Wait until 60 s are over since the hang. Both signals stay low, apart from pulses of at most 50 ms right after the restart. Then press again: it closes. If it refuses, wait a few seconds and press once more: the self-test may just be repeating a part. That run ends in a hang too.
 7. Always leave **more than 60 s** between two hangs. Three within 60 s lock the board with `E_BOOT`.
 8. The same with **hangint**. Then both once more with mains present, so that the relay is on: join C05's **white** wire to supply +, 12.8 V. The page must show mains. If it doesn't, turn the supply up slowly, **13.2 V at most**, and tell the firmware agent. Take the wire off again afterwards. <!-- firmware 2023: threshold 12.0 V at that wire. It allows 14.4 V, but bringup.md 21b caps B+ at 13.2 V, one supply here -->
-9. The same with **hangpre**, channel 1 on R903. It hangs during the precharge, 50 ms after its start.
+9. The same with **hangpre**, channel 2 on R903. It hangs during the precharge, 50 ms after its start. Then once more with channel 2 on the orange ring: it stops rising within 45 ms of the hang, at about 11 V ⚠️ (calculated): ____ <!-- pcb 2043 -->
 
 | Image | Signal low after the hang, at most | Reset reason | Contactor signal | Relay signal | 60 s quiet, then closes again |
 |---|---|---|---|---|---|
