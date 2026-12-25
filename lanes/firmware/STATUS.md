@@ -1,4 +1,5 @@
-Current task: none running; safety hunt (FW-8) done and on master
-Blockers: Chris decides FW-11, MB-60, MB-61, FW-9, FW-10, FW-7; the pack image also waits for the boards
-Next step: before the pack image: LOAD+ against the cell sum with PACK offset, E_SHUNT text, OTA rollback stack; for ops: flashing facts and release checklist; rebuild the demo
-Last result: 276 host scenarios, make check in sim and selftest, 285 page checks, 184 removals (167 caught, 17 harmless), 7 ESP builds, all clean; nothing run on hardware
+Current task: round 5 (LOAD+ against the cell sum, E_SHUNT text, OTA stack, hang images 2 s; helper aab46d59688054549), then round 6 = ops's decisions (message 2016), build order ~/.cache/bms-hunt/round6.md
+Blockers: none for the work; the pack image waits for the bench checks
+Next step: helper's report, then round 6, fresh review of both, commit to master
+Last result: safety hunt on master (1f5dc382), all suites and 7 builds clean; nothing run on hardware
+Idle-ok: the helper wakes me
