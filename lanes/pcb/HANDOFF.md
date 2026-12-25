@@ -15,6 +15,7 @@
 - **Bring-up order: final for the build plan**, fitted to firmware's round 6 (baa53773, reviewed, never on hardware) on 25 Dec. Step numbers stay; tell main-battery about any later text change. Still missing: IMD alarm (25), a time print for check 35 (c). Console never on real cells.
 - **BQ host watchdog:** ops decided for it on 24 Dec (FW-9, Chris can overrule). RAM trial is bench check 23, inside step 8. List 7.4 in `parts/bq76952.md` (43 registers; 7.3 has 42). A board with 7.4 needs `HWD=1` in every build.
 - **Checks:** 33 withdrawn (`gv14-driver.md` §13); 35 new (relay release, RAM after a reset, shunt delay).
+- **OTP lists 7.3 and 7.4: NOT cleared** (review 25 Dec, `bms/design/reviews/otp-list-2026-12-25.md`). Check 36 in step 8 decides on three temperature offset rows; 7.4 also needs check 23.
 0. LED and flex parcel: when it arrives, post on PCB-22; check the count.
 1. Cells C00 and C02 go at the two ends of the stack (flex, done).
 
