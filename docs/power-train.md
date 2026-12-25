@@ -499,3 +499,11 @@ What that means for the pair, straight lines between EVE's points (ours):
 So a warm room and a charged pack allow 175 A continuous, but **a fixed 140 A limit is above EVE's table when the cells are colder than about 6 °C or almost empty.** The proposed 40 A first-use limit (0.19C) is inside it down to −20 °C at 20 % charge or more, and in a warm room down to about 2.5 %.
 
 **How the firmware would use it** (agreed with firmware, 24 Dec, 1876; needs Chris's answer on MB-60): straight lines between EVE's points, coldest and warmest sensor; the charge part only down to the 5 % row (0.38C, 80 A), because a charge count that has drifted would otherwise cut small loads, and below that the cell voltage decides (2.90 V for 5 s), which departs from EVE's table; charge level unknown: temperature part only; the page shows the present limit and warns before it is reached.
+
+### Up to 1 s without firmware watching the current (24 Dec 2026, asked by pcb)
+If the ESP32 hangs, the contactor stays as it was until the watchdog acts: about 1.0 s for a hung loop, 0.3 s for blocked interrupts (firmware's figures, not measured). **Fine for the pack**, calculated and from datasheets, not tested:
+- The 300 A, 30 s design burst puts in as much heat as about 1,640 A for 1 s. The Z-strap (47.6 mm²) warms by about 3 °C at 1,000 A and 7 °C at 1,600 A in 1 s.
+- GV14 closed: about 25 s at 2,000 A (Sensata datasheet, 28 Apr 2022, p. 2). Its switching curve ends at 400 A, so opening above that is unproven ⚠️, after a hang as after a normal trip.
+- SB175 contacts: no short-time rating found ⚠️.
+- Precharge resistor: 21 J in 1 s against 250 J.
+- Two conditions, sent to pcb for bench check 9: contactor and charger relay stay open after a watchdog reset until the button is pressed; the hang is also tried during precharge.

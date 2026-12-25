@@ -1,4 +1,4 @@
-Verdict: NOT RELEASABLE as a set (0 BLOCKER, 1 MAJOR open, 4 MINOR). Hold back only `g10_key.dxf`; `bus_A` (× 2), `bus_B`, `bus_mod_in`, `g10_bay`, `lid` and `strap_main` may be ordered. `bus_C.dxf` must never be ordered (position C is a `bus_A` turned over).
+Verdict: RELEASABLE (0 BLOCKER, 0 MAJOR open, 1 MINOR open, accepted as it is). MAJOR 1 is closed by the lowered key, `v17i_g10_key.dxf`; see "Recheck of the lowered key" at the end. Order `bus_A` (× 2), `bus_B`, `bus_mod_in`, `g10_bay`, `g10_key` (v17i, never v17h), `lid`, `strap_main`. `bus_C.dxf` is not ordered: position C is a `bus_A` turned over. Everything between here and the recheck is the first pass, before the fix.
 
 # Eight changed SendCutSend cut files, independent mechanical review
 
@@ -126,3 +126,31 @@ Scope: `versions/v17-option-d/scs_dxf/` bus_A, bus_B, bus_C, bus_mod_in, g10_bay
 - **MINOR 2:** ordered as is.
 - **MINOR 3:** `bom.md` regenerated at the live cart prices.
 - **MINOR 4 and the 25 mm note:** README and build plan corrected.
+
+## Recheck of the lowered key (25 Dec 2026, 00:3x UTC, same reviewer)
+
+**MAJOR 1 is closed.** Measured from `out/scs_upload_1224h/v17i_g10_key.dxf` and the STLs exported 00:24 UTC, in mm. The cart itself was not opened.
+
+| Check | Measured | Limit | Result |
+|---|---|---|---|
+| File against the STL; closed contour, units | 0.0 mm² difference; clean, mm | same part | PASS |
+| Size | 51.5 × 25.9 | ≥ 50.8 × 25.4 (SendCutSend, G10) | PASS, by 0.5 |
+| Key top (262.80) to the fuse housing (264.68) | 1.88 nominal; **0.75** with every tolerance (1.13) against it; 0.6 if the set-back is also 0.15 smaller ⚠️ | > 0 | PASS |
+| Key top to the fuse's lower contact face (263.98) | 1.18 **below** it (was 0.32 above); 0.05 below at worst | below | PASS |
+| Can the tab leave its slot? | the housing stops the key after 1.88 (3.0 at worst); the tab must rise 12.9 | rise < 12.9 | PASS |
+| What lies under the longer tab | deck 1, top z 221.63, **15.3** below the tab end; nothing else within 5 sideways above it | clear | PASS |
+| Still stops the 5191 turning | the block's side meets the key at 3.75°, the same angle as with the old top; the faces share 7.8 of height (255.0 to 262.8) | stops the turn | PASS |
+| Between the live foot and the in-bar and Z-strap | the low step does this (y −14 to 10.5, top z 255.0) and is unchanged; the in-bar ends at y 6.0 | unchanged | PASS |
+| Live strap of the block to Z-strap / in-bar | 7.0 / 7.0 straight; 6.4 / 6.4 with the block turned against the key | the gap review's floor 2 | PASS |
+| Slot | `g10_bay` unchanged, 3.875 × 9.7, tab width unchanged | 0.70 play | PASS |
+| bus_A turned over against the new bus_C | STL: outline within 0.004, all four stud holes and the tap the same; `bus_C.dxf` (00:27 UTC): 0.0 mm² difference (was 39.6) | same | PASS |
+
+12 judged with the next line, 12 PASS. The other six files, rewritten at 00:27 UTC, still match their v17h uploads (0.0 mm²).
+
+- The worst-case gap review uses the key's x position and its two ends in y, not its height, so its numbers with the key still hold.
+- The low step's top is 0.5 below the top of the 5191's foot (255.48). As before, the key is a stop and a partial barrier; the air gaps, not the key, keep the metals apart.
+- **Note, not new with this change:** the housing covers the key by only 1.3 in x. A block turned about 3° the other way (counter-clockwise from above) uncovers it, and the Z-strap 17.5 above would not hold the 12.9 tab in. Set the block square (about 2.6 from the key along its whole length) before the last torque.
+
+**MINOR findings now:** 1 (bus_C), 3 (`bom.md`) and 4 (README line 202) are fixed, and the build plan says 25.5 wide. 2 (1.67 corner in `g10_bay`) stays open and is accepted as it is.
+
+**Not verified:** the housing's set-back as a printed number ⚠️ (the 0.5 feeler between key and housing before tightening still settles it); the cart's contents; sweeps with the new key (the full check was still running).
