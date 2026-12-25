@@ -30,7 +30,7 @@ Battery pack cable assemblies, for quotation, in two groups. Please price each c
 2. **C15 and C17's inlet lead:** both soldered to the same inlet.
 3. **C16 and C17's outlet lead:** C16's three ends and the outlet lead are soldered onto a Qualtek 738W-X2/35 outlet, which the vendor buys (sheet C17, the note on the outlet G end: heat shrink on L and N, two wires on the G lug). C16's plug and the earth ring must stay free to pass through a 24.5 mm square hole.
 
-The other leads of C17 are shipped loose, one name label each. No ties on C15 or C17.
+Price the outlet, its heat shrink and its soldering once, as "C16 with its outlet soldered on", not in C17, although the parts list shows them under C17. The other leads of C17 are shipped loose, one name label each. No ties on C15 or C17.
 
 - **Quantity: please price 1 set and 2 sets** (one set = one of each cable).
 - Parts lists with quantities **per set**: `bom.csv` (group A) and `extras/bom-extras.csv` (group B), wire as finished length, no cutting allowance. Drawings: `harness-sheets-AI.pdf` and `extras/harness-option-B-AI.pdf` (one page per cable; also as `Cxx.pdf`).
