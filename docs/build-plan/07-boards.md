@@ -640,7 +640,7 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
 1. TH2 is still missing on the simulator. Read DCHG. It must be **low**: an open thermistor forbids charging. Reading: ____
 2. Off. Unplug J201 (one mating). Solder the last thermistor at TH2. Check it as in 7.2. Plug J201 in again (one more). Count: ____ Then put both load resistors on, 7.24, lines 1 to 3. Supply limit **2 A**.
 3. On, wake, `bq id`, `bq ram`. DDSG ____ and DCHG ____: both **high**.
-4. **The watchdog trial, before the other tests.** The protection chip can switch its two signals off by itself when the processor goes silent. Ops gives you the command that turns this on in temporary memory ⚠️ (it doesn't exist yet). Type it **after** `bq ram`, never before. Then join TP501 to TP503 for 10 s and let go. <!-- src: bench-checks.md 23; gv14-driver.md 7a; decided by ops 24 Dec, Chris can overrule -->
+4. **The watchdog trial, before the other tests.** The protection chip can switch its two signals off by itself when the processor goes silent. The command is `bq hwd` ⚠️ (not in the image yet). Type it **after** `bq ram`, never before. It must print 9263 = 02, 92B2 = 2, 9267 = 56 and 926B = E2: ____ <!-- pcb 2055 --> Then join TP501 to TP503 for 10 s and let go. <!-- src: bench-checks.md 23; gv14-driver.md 7a; decided by ops 24 Dec, Chris can overrule -->
    - DDSG and DCHG go low about 2 s after you join them: ____ ____
    - After you let go, both come back. Time: ____ s
    - Neither load gets voltage by itself: ____
@@ -758,7 +758,8 @@ Lines 1 to 3 are already done if you come from 7.23.
 4. Type `otp write 9236`.
 5. When it says `OTP_WRITE: OK (0x80)`, switch the supply off and unplug USB. Leave it off for at least 5 s.
 6. Supply on at 11.3 V, wake, USB in, `bq id`, then `rd 9236`. It must show the value written.
-7. Supply off. Only USB in: have ops send the **bench** image again and read it back. The boot line says `OTP build 0`. The OTP image isn't used any more.
+7. **Write on the board, with a fine marker, which settings it got: `7.3`** (first image, no watchdog) **or `7.4`** (second image, with the watchdog). The pack image has to match it. <!-- pcb 2055 -->
+8. Supply off. Only USB in: have ops send the **bench** image again and read it back. The boot line says `OTP build 0`. The OTP image isn't used any more.
 
 **Check:** `OTP_WR_CHECK` 0x80: ____. `OTP_WRITE: OK`: ____. `rd 9236` answers `= 0x00FD` ⚠️ or a number ending in FD: ____ <!-- src: bringup.md step 9 readback 0xFD; rd reads 16 bits, so the upper byte may be the next register -->
 **If it's wrong:** any gate before line 4 is refused: nothing was written. Read the reason. `B+ not 10-12 V`: set the supply. `no full RAM trial this power-up`: `bq ram`, then line 2 again.
@@ -1166,6 +1167,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 | Setting | Must be | Answer |
 |---|---|---|
 | Released by the firmware agent, version | yes | ____ |
+| Made for the settings mark on this board, `7.3` or `7.4` (from 7.26). There is one pack image for each; the wrong one reports a settings fault at start | the same | ____ |
 | Contactor control | on | ____ |
 | Relay K1101 | on | ____ |
 | R_BLEED (`LOADP_BLEED`) | **off** for now; it goes on in 7.39 | ____ |
@@ -1197,7 +1199,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 1. Off. Lay the resistor flat across TP304 and TP901, the last two pads of the row, 6.5 mm apart. No polarity. Solder both ends. **No epoxy yet.**
 2. Ohms, TP901 to TP304: 95 to 101 kΩ: ____ <!-- 100 k 1 % with the board in parallel, a little less -->
 3. F202 still out. On, wake, ask for a close with a second short press. Read LOAD+ after the pulse: under 1 V: ____ ⚠️ No image prints this number yet; the firmware agent has it on its list. Without it, stop here.
-4. Have ops send the pack image again with `LOADP_BLEED` **on**, read back as before. The boot text shows it: ____
+4. Have ops send the pack image again, for the same mark `7.3` or `7.4`, with `LOADP_BLEED` **on**, read back as before. The boot text shows it: ____
 
 **The pulled fuse**
 
@@ -1276,7 +1278,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 **Any box outside its limit: stop. No contactor and no charger is connected to this board in the pack.**
 
-10. Supply off, only USB in: ops sends the **pack image** again, reads it back and compares the settings, as in 7.38a: ____
+10. Supply off, only USB in: ops sends the **pack image** again, the one that matches the mark `7.3` or `7.4` on the board, reads it back and compares the settings, as in 7.38a: ____
 11. Solder the bank's resistor chain back on.
 
 **Check:** all three images inside the limits, and the boot text no longer says `TEST IMAGE`.
