@@ -6,7 +6,7 @@
 1. Build plan (`docs/build-plan/`): fixes that don't depend on the build choice: missing steps 6.25, 11.8, 12.10; counts of J11, C5, V04, V05, V07 (`check_plan.py`).
 2. `cad/export_web17.py`: two naming checks fail (wire nodes; the lid's four earth leads share one end id). Viewer only.
 3. After Chris's build choice: sessions plan, blind re-estimate, first-timer walk-through, path to ops before Chris.
-4. DigiKey: after his answers on the shunt plug and ready-made leads, change the cart, new link in MB-28, lift the HOLD.
+4. DigiKey: after his answers on the shunt plug and ready-made leads, change the cart, new link in MB-28, lift the HOLD. All cables ready-made: also drop the parts listed at the end of `docs/orders-2026-12-24/digikey.md` (one is in MB-54).
 5. `~/.cache/scratch-old` and `~/.cache/ringfix`: my old CAD copies; check for anything worth committing, then delete.
 **Current limits:** 40 A until the temperature run (build plan 13.11) has passed; yellow label on the SB175 (12.5, `docs/build-plan/labels.pdf`). The fan probably stands still on DC-only use, so 140 A is recommended until measured (MB-60, MB-61 (8 h charge stop), waiting on Chris). Nothing above 175 A until firmware's burst budget survives a reclose. Heat model: `docs/power-train.md`, `cad/analysis/heat_path/`.
 **Orders:** none paid. SendCutSend (MB-31) clean, USD 1,913.91, pay only for charger and inverter INSIDE in three sessions (the power unit changes end plates, decks, g10_bay); MB-54 waits for inside or outside too. DigiKey (MB-28) on HOLD. C02 rev AI: red wire FEP 200 °C and bare ring 170 °C; other rings stay.

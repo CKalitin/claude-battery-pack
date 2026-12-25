@@ -264,7 +264,7 @@ What is left covers remaking the longest wire of each colour once.
 3. Piece 2: measure the length of the 261G2-LPBK's open barrel and strip to that depth. ⚠️ Anderson publishes no strip length. Write yours down here: ____ mm. <!-- src: sheets C13, C14 -->
 4. Lay the wire in the open barrel, wings up, and crimp with the Powerpole tool. Good: both wings are curled down into the strands, no strand is outside, and the contact is straight and slides into the housing.
 5. Other end of piece 2: strip 7.1 mm, crimp the PN10-8R-L, yellow nest.
-6. Push the contact into a loose housing. It has to snap over the spring. Take it out again by pressing the spring down with a thin blade.
+6. Push the contact into a loose housing. It has to snap over the spring. Take it out again by pressing the spring down with a thin blade. Then, with the inverter off and nothing on its wires, push an empty red housing onto a red contact pair of the inverter and an empty black one onto a black: each goes on without force. MEAN WELL names these housings, but nobody has tried them yet. Doesn't fit: stop, and don't make or order C13 and C14. <!-- src: NTS-400P-SPEC 2026-03-26 p. 6: mating housing 1327 or equivalent; harness 1936 -->
 7. Measure how well the Powerpole crimp conducts, before you pull it. <!-- src: harness 1931: strands coarser than Anderson's class K can hold the pull and still make a poor contact -->
    - On piece 2, cut away two 5 mm rings of insulation, without nicking a strand. Their middles are 50 mm and 100 mm behind the contact's wings.
    - Supply off. Clip one lead to the front of the contact and the other to the ring. Supply on, **10 A**.
