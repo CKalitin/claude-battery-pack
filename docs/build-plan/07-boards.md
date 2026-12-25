@@ -1255,9 +1255,11 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 **Fit R_BLEED**
 
-1. Off. Lay the resistor flat across TP304 and TP901, the last two pads of the row, 6.5 mm apart. No polarity. Solder both ends. **No epoxy yet.**
+1. Off. F202 **out** again, C04 and C05 unplugged. Lay the resistor flat across TP304 and TP901, the last two pads of the row, 6.5 mm apart. No polarity. Solder both ends. **No epoxy yet.**
 2. Ohms, TP901 to TP304: 95 to 101 kΩ: ____ <!-- 100 k 1 % with the board in parallel, a little less -->
-3. F202 still out. On, wake, ask for a close with a second short press. About 2 s later the console prints `open-fuse gate: LOAD+ after each pulse … mV (B+ … mV)`. The first number is under 1,000 mV: ____. If it prints `open-fuse gate skipped`, nothing was tested: drain the orange ring and ask again.
+3. Does it empty the dead copper? Set up as in line 5, but with F202 **in**. On, wake, the self-test passes. Then take F202 **out** with the board on, wait 2 s, ask for a close with a second short press. About 2 s later the console prints `open-fuse gate: LOAD+ after each pulse … mV (B+ … mV)`. The first number is under 1,000 mV: ____. The close is refused with `E_PRE_OPEN`: ____. <!-- bringup-fw.md item on bench check 16: booted with F202 out, P3 fails first and the gate is never reached; pack_core.c:235-238 -->
+   - **Why the fuse is in at first:** switched on without it, the self-test already fails, and this number is never printed.
+   - It prints `open-fuse gate skipped`: nothing was tested. Off, F202 in, and once more.
 4. Have ops send the pack image again, for the same mark `7.3` or `7.4`, with `LOADP_BLEED` **on**, read back as before. The `settings:` line now says `LOAD+ bleed fitted`: ____
 
 **The pulled fuse**
@@ -1280,7 +1282,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 9. Off. F202 in. Bench bank on, orange ring under 1 V. On, wake, the self-test passes. **Now the quick drain across the bank for 20 s, then off:** near full, the program skips the check. Ask for a close. The console prints LOAD+ after each pulse, as in line 3.
 10. Off, drain, bank off. Now the 470 µF, right way round: **striped side to the black ring**, + to the orange ring, no resistor across it. The same again, with the quick drain on for 3 s. Drain it afterwards too; by itself it takes minutes.
-11. Off. Pull F202, capacitor off. The same again: this is the "blown" case.
+11. The "blown" case. Off, ring drained, F202 still in, 470 µF still on. On, wake, the self-test passes. Then take F202 out, wait 2 s, ask for a close, as in line 3. Off, F202 back in, drain the capacitor. <!-- bringup-fw.md: booted with F202 out the gate is never reached -->
 12. **Warm the board to 60 °C** by its own sensor, TH1301, on the pack's page: warm air from 30 cm, slowly. Never above 65 °C: at 70 °C the pack switches off. Repeat lines 9 to 11 at once.
 
 | LOAD+ after a pulse | Limit | At room temperature | At 60 °C |
