@@ -5,7 +5,7 @@
 - Not reviewed, saved on branch `firmware-wip` (snapshot script `~/.cache/bms-hunt/wip_push.sh "note"`; after a disk loss: `git checkout origin/firmware-wip -- lanes/firmware`): fixes for both hunts (crash path, shunt echo, CONFIG_UPDATE, torn reads, relay wait, shutdown edges, burst budget; bring-up console, auto-off, /status, page) and `fw/hosttest/` (real ESP files on the host, mutants).
 - Next: findings fixed, re-review of bring-up, all tests, builds, commit, push. Then:
   - ops: findings, tests, fixes, unproven, Fable times. pcb: console confirmed, `crash` commands, pin time limit after a crash. main-battery: opening-time test steps.
-- All fixes written, 4 builds pass. Pack review (18:12, report still missing): no blocker; first fix: `fw/sim/Makefile` `check` pipes into `| tail -1`, which hides failed tests. Notes `~/.cache/bms-hunt/review_pack.md`, `rev_build`; my follow-ups `~/.cache/bms-hunt/after_review.md`. Re-review of bring-up console and page v2 still to start.
+- All fixes written, 4 builds pass. Pack review: no blocker so far; report comes in `~/.cache/bms-hunt/review_pack_report.md`. `make check` in fw/sim hid failed tests: fixed 20:05 (also new in fw/selftest). My follow-ups: `~/.cache/bms-hunt/after_review.md`. Re-review of bring-up console and page v2 still to start.
 
 **Waiting for Chris:** FW-9 (BQ host watchdog; OTP waits for it), FW-10 (timers that restart on one good sample; not built), MB-60 (current limit), MB-61 (8 h charge stop), FW-7 (front lights: fill or digits), FW-6 and FW-3 (review).
 
