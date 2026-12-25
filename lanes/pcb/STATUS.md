@@ -4,7 +4,7 @@ Current task: none; BMS bring-up order is final for the build plan (step numbers
 Blockers: NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
 Next step: LED and flex shipping, est. 28 Dec (PCB-22); BQ host watchdog rows if Chris says yes (FW-9)
 
-Last result: bring-up order final, plus the rule "console build never on real cells" and bench check 28 (a3f7ae3a); steps 11 to 18, 21a to 23 wait for firmware builds, step 9 for FW-9
+Last result: bring-up order fitted to firmware's reviewed console (commit 1f5dc382), hang test placed in step 21b (5); steps 17 and 21a to 23 still wait for firmware builds, step 9 for FW-9
 Idle-ok: waiting on vendors (PCB-22), Chris (FW-9) and firmware builds
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
