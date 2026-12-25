@@ -20,11 +20,10 @@
 #include "nvs_flash.h"
 #include "otp_table.h"
 #include "pc_led.h"
+#include "pins.h"
 #include "shunt_proto.h"
 #include "st_boot_aux.h"
 
-enum { P_IMD = 1, P_SNS_RLY = 2, P_SNS_GV14 = 4, P_NTC4 = 6, P_NTC5 = 7, P_BOARD_NTC = 8, P_AC = 9, P_ALERT = 10, P_MISO = 11, P_BUTTON = 12, P_INV_STATE = 13, P_SH_OC = 14, P_SCLK = 15, P_RST_SHUT = 16,
-       P_MOSI = 17, P_CS = 18, P_INV_SET = 21, P_SH_MISO = 35, P_SH_MOSI = 36, P_SH_SCK = 37, P_SH_NSS = 38, P_LED_FLT = 39, P_GV14_EN = 41, P_LED_DATA = 43, P_PRE_PUMP = 44, P_LED_EN = 45, P_PRE_EN1 = 46, P_CHG_RLY = 47, P_INV_RESET = 48 };
 #define RMT_HZ 10000000u                                    /* 0.1 us per tick */
 #define PUMP_HZ 10000u                                      /* precharge-fets.md: 10 kHz 50 %, bursts <= 50 ms, re-armed only inside the supervised window */
 #define GPO_CFG 0x29u                                       /* TRM table 6-5: GPO, REG1 drive, push-pull (self-test.md) */
@@ -72,11 +71,16 @@ bool hal_bq_alarm_read(uint16_t *alarm, uint8_t ss[3]) {    /* Alarm Status 0x62
 bool hal_bq_alarm_clear(uint16_t bits) { return bq_wr(0x62, (uint8_t)bits) && bq_wr(0x63, (uint8_t)(bits >> 8)); }   /* only after the fault is logged */
 static uint8_t dm_len(uint16_t a) { for (size_t i = 0; i < sizeof OTP / sizeof *OTP; i++) if (OTP[i].a == a) return OTP[i].n; return 1; }
 void hal_wdt_feed(void);
+/* wait until the BQ has answered subcommand or data-memory address a: 0x3E/0x3F read 0xFF until then (TRM 3.1). Most take 400 to 660 us (table 9-2, "approximate"), so up to 5 polls 1 ms apart.
+   A busy wait on purpose: one tick is 0 to 10 ms, too short on some starts (E_OTP on a healthy board), and two would stretch the 10 ms loop to 30 */
+static bool bq_answer(uint16_t a) {
+    for (int k = 0; k < 5; k++) { uint8_t e, f; esp_rom_delay_us(1000); if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f)) return false; if ((uint16_t)(e | f << 8) == a) return true; }
+    return false;
+}
 static bool bq_dm_read(uint16_t a, uint16_t *v) {
-    hal_wdt_feed();                                                        /* 42 of these in the boot OTP check, one tick each (WDT review M3) */                                                    /* little endian, 1 or 2 bytes */
+    hal_wdt_feed();                                                        /* 42 of these in the boot OTP check (WDT review M3) */                                                    /* little endian, 1 or 2 bytes */
     if (!bq_sub(a)) return false;
-    vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1); uint8_t x, y = 0, e, f;
-    if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != a || !bq_rd(0x40, &x)) return false;   /* address must read back, else data is stale */
+    uint8_t x, y = 0; if (!bq_answer(a) || !bq_rd(0x40, &x)) return false;   /* address must read back, else data is stale */
     if (dm_len(a) == 2 && !bq_rd(0x41, &y)) return false;
     *v = (uint16_t)(x | y << 8); return true;
 }
@@ -89,9 +93,11 @@ static bool bq_dm_write(uint16_t a, uint8_t v) {            /* only inside CONFI
    2026-12-03). The default reloads at every BQ reset and CONFIG_UPDATE exit, so this is written after each exit and once per main loop. ⚠️ bench */
 #define ALARM_ENABLE 0xC000u
 bool hal_bq_alarm_mask(void) { return bq_wr(0x66, (uint8_t)ALARM_ENABLE) && bq_wr(0x67, (uint8_t)(ALARM_ENABLE >> 8)); }
-static bool bq_cfg(bool enter) { if (!bq_sub(enter ? 0x0090 : 0x0092)) return false; vTaskDelay(pdMS_TO_TICKS(enter ? 10 : 5)); return enter || hal_bq_alarm_mask(); }
+/* 2 ticks = 10 to 20 ms (TRM: 2 ms in, 1 ms out). Until 2026-12-24 the way out was pdMS_TO_TICKS(5), which is 0 ticks at 100 Hz: no wait at all */
+static bool bq_cfg(bool enter) { if (!bq_sub(enter ? 0x0090 : 0x0092)) return false; vTaskDelay(2); return enter || hal_bq_alarm_mask(); }
 
-static bool pins_cfg(uint8_t dchg, uint8_t ddsg) { uint16_t a = 0, b = 0; bool ok = bq_cfg(true) && bq_dm_write(DM_DCHG, dchg) && bq_dm_write(DM_DDSG, ddsg); ok = bq_cfg(false) && ok; return ok && bq_dm_read(DM_DCHG, &a) && bq_dm_read(DM_DDSG, &b) && a == dchg && b == ddsg; }
+static bool pins_are(uint8_t dchg, uint8_t ddsg) { uint16_t a = 0, b = 0; return bq_dm_read(DM_DCHG, &a) && bq_dm_read(DM_DDSG, &b) && a == dchg && b == ddsg; }
+static bool pins_cfg(uint8_t dchg, uint8_t ddsg) { bool ok = bq_cfg(true) && bq_dm_write(DM_DCHG, dchg) && bq_dm_write(DM_DDSG, ddsg); ok = bq_cfg(false) && ok; return ok && pins_are(dchg, ddsg); }
 /* CFGUPDATE stops the BQ's protections, so this runs only with the contactor open (the caller's duty: st_boot) */
 static bool drive_lower(uint8_t outs, bool on) {           /* false = a command failed (sim review M2: an ignored failure let I1r pass without testing anything). ⚠️ 0x2808/0x2818/0x2807/0x2817: no TRM page cited yet */
     bool ok = true;
@@ -122,7 +128,7 @@ static int h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
        unless commanded. Before, G1/C1 (ESP FET only) ran with DDSG/DCHG still in protection mode (0xAA), which is HIGH on a healthy BQ: Q802/Qr2 conducted,
        X2 went low and a healthy board failed G1/C1 (and the coil saw a 50 us pulse). Fail-safe, but the self-test could never pass. Not run on hardware. */
     uint8_t r = 0; bool lower = outs & (OUT_GV14_EN | OUT_CHG_RLY_EN | OUT_DDSG_HI | OUT_DCHG_HI), valid = false;
-    if (lower) { if (!pins_cfg(GPO_CFG, GPO_CFG) || !drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false) || !drive_lower(outs, true)) { drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false); pins_cfg(ALT_CFG, ALT_CFG); return -1; } vTaskDelay(pdMS_TO_TICKS(1)); }
+    if (lower) { if (!(pins_are(GPO_CFG, GPO_CFG) || pins_cfg(GPO_CFG, GPO_CFG)) || !drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false) || !drive_lower(outs, true)) { drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false); pins_cfg(ALT_CFG, ALT_CFG); return -1; } esp_rom_delay_us(2000); }   /* the pins follow about 500 us after the command (TRM table 9-2). No CONFIG_UPDATE when the pins are GPOs already: leaving it may switch REG2 on again (I1r) */
     const rmt_symbol_word_t s = {.level0 = 1, .duration0 = (uint32_t)us * 10, .level1 = 0, .duration1 = 10}; const rmt_transmit_config_t t = {.loop_count = 0}; rmt_encoder_handle_t enc = NULL; rmt_copy_encoder_config_t ec = {}; ESP_ERROR_CHECK(rmt_new_copy_encoder(&ec, &enc));
     rmt_channel_handle_t g = NULL, y = NULL; if (outs & OUT_GV14_EN) g = chan(P_GV14_EN); if (outs & OUT_CHG_RLY_EN) y = chan(P_CHG_RLY);
     if (!g && !y) { esp_rom_delay_us((uint32_t)read_at_us); r = inputs_raw(); valid = true; }
@@ -144,6 +150,7 @@ static int h_pulse(void *c, uint8_t outs, int us, int read_at_us) {
     rmt_del_encoder(enc); if (lower) drive_lower(OUT_DDSG_HI | OUT_DCHG_HI, false);
     return valid ? r : -1;                                  /* -1 = no usable sample: st_boot counts it as a failure on every step, including the ones that expect a low */
 }
+static bool h_cfg_mode(void *c) { (void)c; uint8_t v; return bq_rd(0x12, &v) && (v & 1); }   /* Battery Status bit 0 CFGUPDATE (TRM table 12-17). A failed read counts as a bad transaction like any other */
 static bool h_restore(void *c) { (void)c; return pins_cfg(ALT_CFG, ALT_CFG); }
 static bool h_otp(void *c, uint16_t a, uint16_t *v) { (void)c; return bq_dm_read(a, v); }
 static uint16_t h_otp_expect(void *c, size_t i, uint16_t *a) {                                      /* every row of bq76952.md 7.3 (gen_otp.py) */
@@ -169,7 +176,7 @@ static void brown_init(void) {                                             /* br
     if (why != ESP_RST_POWERON && why != ESP_RST_SW) printf("boot: reset reason %d (%s)\n", (int)why, why == ESP_RST_TASK_WDT ? "task watchdog" : why == ESP_RST_INT_WDT ? "interrupt watchdog" : why == ESP_RST_PANIC ? "panic" : why == ESP_RST_BROWNOUT ? "brown-out" : "other");
     s_brown = st_br_boot(&s_br, why == ESP_RST_POWERON, bad, esp_rtc_get_time_us());
 }
-static bool bq_i16(uint8_t a, int *v) { uint8_t lo, hi; if (!bq_rd(a, &lo) || !bq_rd((uint8_t)(a + 1), &hi)) return false; *v = (int16_t)(lo | hi << 8); return true; }
+static bool bq_i16(uint8_t a, int *v) { return st_read16(bq_rd, a, v); }
 static int ntc_mv_of_bq(int dk) { return dk - 2231; }       /* BQ temperatures are 0.1 K: 25 C (2981) -> 750, -40 C -> 100. The B2 window alone is not enough: a shorted NTC reads ~99 °C (1495) inside it, so B2 also fails any channel pc_temp can't convert */
 static bool s_high_bad;                                     /* the static level was refused: no valid sample until the pump is stopped, so P4 can't pass on a pin that was never high */
 static bool h_sample(void *c, st_sample_t *s) {             /* cells 1, 2, 3, 16 (Vcell Mode 0x8007): the BQ's cell inputs 1-3 and 16 */
@@ -200,15 +207,19 @@ static void h_set(void *c, uint8_t outs, bool on) {
     if (on && (outs & OUT_PUMP_STATIC)) pump_high();
     (void)s_ok;
 }
-static uint8_t h_inputs(void *c) { (void)c; return inputs_raw(); }
+static uint8_t h_inputs(void *c) {                         /* every loop: the four inputs without an external pull-up get the chip's own again (R2) */
+    (void)c; static const uint8_t PU[] = {P_SNS_GV14, P_SNS_RLY, P_ALERT, P_INV_STATE}; for (size_t i = 0; i < sizeof PU; i++) gpio_pullup_en(PU[i]);
+    return inputs_raw();
+}
 static TaskHandle_t s_wdt_task;                                           /* the safety task once subscribed to the task watchdog (runtime-safety R4) */
 void hal_wdt_start(void) { s_wdt_task = xTaskGetCurrentTaskHandle(); esp_task_wdt_add(NULL); }
 void hal_wdt_pause(bool p) { if (!s_wdt_task) return; if (p) esp_task_wdt_delete(NULL); else { esp_task_wdt_add(NULL); esp_task_wdt_reset(); } }   /* only around Wi-Fi start, with every output off */
 void hal_wdt_feed(void) { if (s_wdt_task && xTaskGetCurrentTaskHandle() == s_wdt_task) esp_task_wdt_reset(); }
+void hal_wdt_rest(void) { hal_wdt_feed(); vTaskDelay(2); }                 /* between two flash erases (up to 500 ms each): the idle task is watched too and runs only while this one waits. 2 ticks, 1 can be 0 ms. Outputs off only */
 static void h_delay(void *c, int ms) {                                     /* self-test waits: fed in 100 ms pieces, so a long wait is not a hang but a stuck one still is */
     (void)c; while (ms > 0) { const int k = ms > 100 ? 100 : ms; hal_wdt_feed(); vTaskDelay(pdMS_TO_TICKS(k) ? pdMS_TO_TICKS(k) : 1); ms -= k; } hal_wdt_feed();
 }
-static bool h_reg2(void *c, bool on) { (void)c; return bq_sub(0x0098) && bq_wr(0x40, on ? 0xFD : 0x0D) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x98 + (on ? 0xFD : 0x0D))) && bq_wr(0x61, 5); }
+static bool h_reg2(void *c, bool on) { (void)c; const uint8_t v = on ? 0xFD : 0xED; return bq_sub(0x0098) && bq_wr(0x40, v) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x98 + v)) && bq_wr(0x61, 5); }   /* off = REG2_EN (bit 4) alone: the voltage bits 7-5 must not change while REG2 is on (TRM table 13-2). Was 0x0D until 2026-12-24 */
 static bool h_button(void *c) { (void)c; return !gpio_get_level(P_BUTTON); }
 /* Host balancing (spec/balancing.md; pcb fact check 2026-12-17, TRM SLUUBY2B p. 13, 85, 175): CB_ACTIVE_CELLS 0x0083, 16-bit mask, cell n = bit n-1,
    our cell 4 is on VC16 = bit 15 ⚠️ bench (write 0x8000, read back, CBSTATUS3). Runs for Cell Balance Interval (20 s default) after each write; 0 stops at once. */
@@ -218,21 +229,25 @@ bool hal_bq_balance(uint8_t m4) {
     return bq_sub(0x0083) && bq_wr(0x40, lo) && bq_wr(0x41, hi) && bq_wr(0x60, (uint8_t)~(uint8_t)(0x83 + 0x00 + lo + hi)) && bq_wr(0x61, 6);   /* checksum, length 6 (TRM p. 13) */
 }
 bool hal_bq_balance_read(uint8_t *m4) {                       /* what the BQ is really balancing: it stops on its own on a protection alert, CONFIG_UPDATE, PF, sleep */
-    uint8_t d[2], e, f; if (!bq_sub(0x0083)) return false; esp_rom_delay_us(2000);   /* 2 ms busy wait: a 1-tick vTaskDelay is 10 ms at 100 Hz (review m3) */
-    if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != 0x0083 || !bq_rd(0x40, &d[0]) || !bq_rd(0x41, &d[1])) return false;   /* echo must match, else stale */
+    uint8_t d[2]; if (!bq_sub(0x0083)) return false;
+    if (!bq_answer(0x0083) || !bq_rd(0x40, &d[0]) || !bq_rd(0x41, &d[1])) return false;   /* echo must match, else stale */
     const uint16_t v = (uint16_t)(d[0] | d[1] << 8); *m4 = (uint8_t)((v & 0x7) | ((v & 0x8000) ? 0x8 : 0)); return true;
 }
 bool hal_button(void) { return h_button(NULL); }                                                     /* pressed = low: J208.1 to GND pulls TS2 (R418 1 k) and, through D404, BUTTON (R419 100 k up); netlist 2026-12-02, phase3 review row 9 */
+#if CONFIG_BMS_K1101_FITTED
 static void inv_end(void *arg) { (void)arg; gpio_set_level(P_INV_SET, 0); gpio_set_level(P_INV_RESET, 0); }   /* esp_timer task: ends the coil pulse on time whatever the main task is doing */
 static esp_timer_handle_t s_inv_t;
 static bool h_inv(void *c, bool on) { (void)c; gpio_num_t p = on ? P_INV_RESET : P_INV_SET;   /* on = inverter ON = RESET coil = CN301 1-2 open (INV_STATE high); off = SET coil = shorted = remote off (INV_STATE low). pcb inverter-remote.md; was swapped before 2026-12-16 */
     if (!s_inv_t) { const esp_timer_create_args_t a = {.callback = inv_end, .name = "inv"}; if (esp_timer_create(&a, &s_inv_t) != ESP_OK) return false; }
-    if (esp_timer_is_active(s_inv_t)) return false;                         /* a pulse is still running: never both coils */
+    esp_timer_stop(s_inv_t);                                                /* the newest command wins: an off that comes during an on pulse must not be lost. Both coils off first, never both on */
     gpio_set_level(P_INV_SET, 0); gpio_set_level(P_INV_RESET, 0);
     gpio_set_level(p, 1);
     if (esp_timer_start_once(s_inv_t, 30000) != ESP_OK) { gpio_set_level(p, 0); return false; }   /* 30 ms, spec 20-50 ms: ended by the timer, not by a task delay */
-    vTaskDelay(pdMS_TO_TICKS(40) ? pdMS_TO_TICKS(40) : 1); if (esp_timer_is_active(s_inv_t)) return false;   /* returns once the pulse is over */
-    gpio_set_level(p, 0); return true; }
+#if CONFIG_BMS_BRINGUP
+    vTaskDelay(pdMS_TO_TICKS(50));                                          /* the console's `inv` counts on the pulse being over. The pack image must not wait: it runs in the 10 ms loop */
+#endif
+    return true; }
+#endif
 /* LED chain: 617 x OPSCO SK6805-EC20 (front board REV C), G R B, high bit first, 10 MHz ticks: 0 = 0.3/0.9 us, 1 = 0.9/0.3 us, period 1.2 us, then 300 us low.
    Two datasheets, both must be met: SPC/SK68XX-EC20 A2 (2021) §12: T >= 1.2, T0H 0.2-0.4, T0L >= 0.8, T1H 0.58-1.0, T1L >= 0.2, reset > 80 us;
    SK6805-EC20-001 A1 (2025, the copy NextPCB sent) §10: T 0.9-20, T0H 0.2-0.4, T0L >= 0.7, T1H >= 0.7, T1L >= 0.2, reset >= 200 us. (Was 0.7/0.5 and 200 us: on the limits of A1.)
@@ -282,22 +297,23 @@ static void h_led(void *c, bool en, bool frames) {                      /* self-
     gpio_set_level(P_LED_EN, 1); vTaskDelay(pdMS_TO_TICKS(LED_ON_US / 1000) + 1); memset(s_px, 0, sizeof s_px); led_send(); s_led_on = true;   /* 2 ticks = 10-20 ms; 1 tick could be 0 */
 }
 /* shunt: SPI mode 0, 500 kHz, CS manual with 10 us each side (shunt.c); replies come one frame late, so a first reply is discarded. "ma" is the module's own number before calibration */
-static spi_device_handle_t s_sh; static bool s_sh_ok;
+static spi_device_handle_t s_sh; static bool s_sh_ok; static sh_echo_t s_echo;
 static bool sh_xfer(const uint8_t *tx, uint8_t *rx, size_t n) {
     uint8_t dummy[11] = {0}; spi_transaction_t t = {.length = n * 8, .tx_buffer = tx, .rx_buffer = rx ? rx : dummy}; gpio_set_level(P_SH_NSS, 0); esp_rom_delay_us(10); bool ok = spi_device_polling_transmit(s_sh, &t) == ESP_OK; esp_rom_delay_us(10); gpio_set_level(P_SH_NSS, 1); esp_rom_delay_us(50); return ok;
 }
 static bool h_shunt(void *c, int *ma, bool *oc) {
     (void)c; *oc = gpio_get_level(P_SH_OC);                 /* TBD: polarity of SH_OC (bench) */
-    if (!s_sh_ok) { s_sh_ok = sh_xfer(SH_WAKE, NULL, sizeof SH_WAKE); vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1); for (int i = 0; i < 7 && s_sh_ok; i++) { s_sh_ok = sh_xfer(SH_INIT[i], NULL, SH_LEN); vTaskDelay(pdMS_TO_TICKS(2) ? pdMS_TO_TICKS(2) : 1); } if (s_sh_ok) s_sh_ok = sh_xfer(SH_READ, NULL, SH_LEN); }
-    uint8_t rx[SH_LEN]; int32_t v = 0; if (!s_sh_ok || !sh_xfer(SH_READ, rx, SH_LEN) || !sh_parse(rx, &v)) { s_sh_ok = false; return false; }   /* any bad frame: re-init next time */
+    if (!s_sh_ok) { s_sh_ok = sh_xfer(SH_WAKE, NULL, sizeof SH_WAKE); esp_rom_delay_us(2000); for (int i = 0; i < 7 && s_sh_ok; i++) { s_sh_ok = sh_xfer(SH_INIT[i], NULL, SH_LEN); esp_rom_delay_us(2000); } if (s_sh_ok) { s_sh_ok = sh_xfer(SH_READ, NULL, SH_LEN); esp_rom_delay_us(2000); } }
+    uint8_t rx[SH_LEN]; int32_t v = 0; if (!s_sh_ok || !sh_xfer(SH_READ, rx, SH_LEN) || !sh_parse(rx, &v) || sh_echo(&s_echo, rx, (uint32_t)(esp_timer_get_time() / 1000))) { s_sh_ok = false; return false; }   /* any bad frame: re-init next time */
     *ma = v; return true;
 }
 
 /* spec 5 (E_X2): RST_SHUT high > 1 s starts SHUTDOWN, which drops REG1 and REG2 (TRM SHUTDOWN section, bench-checks.md). ⚠️ bench I6: whether the 1 s completes while the ESP32 rail falls */
 static void h_shutdown(void *c) { gpio_set_level(P_RST_SHUT, 1); h_delay(c, 1200); gpio_set_level(P_RST_SHUT, 0); }   /* fed: an unfed 1.2 s hold let the watchdog reset the ESP and release RST_SHUT early (WDT review B1) */
+void safe_off(void);                                        /* safe_off.c */
 st_hal_t hal_esp(void) {
     const uint64_t outs = 1ULL << P_GV14_EN | 1ULL << P_CHG_RLY | 1ULL << P_PRE_EN1 | 1ULL << P_LED_EN | 1ULL << P_INV_SET | 1ULL << P_INV_RESET | 1ULL << P_RST_SHUT | 1ULL << P_CS;
-    const int off[] = {P_GV14_EN, P_CHG_RLY, P_PRE_EN1, P_LED_EN, P_INV_SET, P_INV_RESET, P_RST_SHUT}; for (size_t i = 0; i < sizeof off / sizeof *off; i++) gpio_set_level(off[i], 0); gpio_set_level(P_CS, 1);
+    safe_off(); gpio_set_level(P_RST_SHUT, 0); gpio_set_level(P_CS, 1);                                                     /* before the first SPI transfer: a BQ that answers again raises DDSG, which would close the contactor (gv14-driver.md 7a) */
     gpio_config_t o = {.pin_bit_mask = outs, .mode = GPIO_MODE_INPUT_OUTPUT}; gpio_config(&o);                              /* INPUT_OUTPUT: GV14_EN readback */
     /* internal pull-ups: SNS_GV14/SNS_RLY (open-drain BSS138, pinmap), LED_FLT (open drain), INV_STATE (s11 sheet note: the ESP32 pull-up wets pole B), ALERT (OTP 0x82 = active low, tri-state high, no BQ pull-up: TRM SLUUBY2B Table 13-8 p. 145; the netlist has no external pull-up on BQ_ALERT) */
     gpio_config_t i = {.pin_bit_mask = 1ULL << P_SNS_GV14 | 1ULL << P_SNS_RLY | 1ULL << P_LED_FLT | 1ULL << P_INV_STATE | 1ULL << P_ALERT, .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE}; gpio_config(&i);
@@ -317,7 +333,7 @@ st_hal_t hal_esp(void) {
                   NULL,                                                  /* K1101 not fitted (PCB-19): V1 stays not_tested, nothing latches */
 #endif
                   led ? h_led : NULL,                                    /* no LED driver: L1 and P4L stay not_tested, nothing latches */
-                  h_shunt, h_shutdown}; return h;
+                  h_shunt, h_shutdown, h_cfg_mode}; return h;
 }
 
 /* ---- runtime safety core (CONFIG_BMS_CORE_BENCH) ---- */
@@ -335,14 +351,14 @@ bool hal_bu_blind_spi(void) {                               /* bringup 7: MISO d
                                                   {0x3E, 0x92}, {0x3F, 0x00}, {0x3E, 0x35}, {0x3F, 0x7C}};   /* SWAP_TO_SPI last: >= 10 ms after it before any read-back (pcb) */
     for (size_t i = 0; i < sizeof W / sizeof *W; i++) {
         if (!xfer(0x80 | W[i][0], W[i][1], rx) || !xfer(0x80 | W[i][0], W[i][1], rx)) return false;
-        const int ms = i == 1 || i == 8 || i == 10 ? 12 : 2; vTaskDelay(pdMS_TO_TICKS(ms) ? pdMS_TO_TICKS(ms) : 1);   /* SET/EXIT_CFGUPDATE and SWAP_TO_SPI need time (comms re-initialise) */
+        const int ms = i == 1 || i == 8 || i == 10 ? 12 : 2; vTaskDelay(pdMS_TO_TICKS(ms) + 2);   /* SET/EXIT_CFGUPDATE and SWAP_TO_SPI need time (comms re-initialise). One tick more than the time: the first is 0 to 10 ms */
     }
     return true;
 }
 bool hal_bu_sub_read(uint16_t sub, uint8_t *d, int n) {     /* subcommand with a data answer (e.g. DEVICE_NUMBER 0x0001, OTP_WR_CHECK 0x00A0, OTP_WRITE 0x00A1) */
-    uint8_t e, f; if (!bq_sub(sub)) return false;
-    vTaskDelay(pdMS_TO_TICKS(sub == 0x00A1 ? 200 : 2) ? pdMS_TO_TICKS(sub == 0x00A1 ? 200 : 2) : 1);   /* ⚠️ OTP_WRITE time: TRM to check; 200 ms margin */
-    if (!bq_rd(0x3E, &e) || !bq_rd(0x3F, &f) || (uint16_t)(e | f << 8) != sub) return false;   /* still busy, or stale */
+    if (!bq_sub(sub)) return false;
+    if (sub == 0x00A1) vTaskDelay(pdMS_TO_TICKS(200));       /* ⚠️ OTP_WRITE time: TRM to check; 200 ms margin */
+    if (!bq_answer(sub)) return false;   /* still busy, or stale */
     for (int i = 0; i < n; i++) if (!bq_rd((uint8_t)(0x40 + i), &d[i])) return false;
     return true;
 }

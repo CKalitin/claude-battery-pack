@@ -47,6 +47,7 @@ typedef struct {
     void (*led)(void *, bool en, bool frames);                              /* LED rail enable; frames = stream data (a black frame first, always) */
     bool (*shunt)(void *, int *ma, bool *oc);                               /* false = no valid frame (CRC-8) */
     void (*bq_shutdown)(void *);                                             /* optional: RST_SHUT high > 1 s (spec 5, E_X2); the ESP32 may lose its rail during it */
+    bool (*cfg_mode)(void *);                                                /* optional: the BQ says it is in CONFIG_UPDATE (Battery Status 0x12 bit 0): it answers with valid CRC, but measures and protects nothing (TRM 7.6) */
 } st_hal_t;
 
 typedef struct {
