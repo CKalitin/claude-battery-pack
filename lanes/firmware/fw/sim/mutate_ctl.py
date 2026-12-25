@@ -48,7 +48,7 @@ def src(a, b):
     if b is None:   # the reviewer's fourth edit: the view taken after the web request
         i = S.index(V); j = S.index("\n", i) + 1; line = S[i:j]; t = S[:i] + S[j:]; assert X in t; return t.replace(X, X + line, 1)
     return S.replace(a, b, 1) if a in S else None
-M += [("n.step_a = in->step_a;", ""), ("n.again = in->again;", ""), ("n.soc_pct = in->soc_pct;", ""), ("n.t_min_dc = in->t_min_dc;", ""), ("n.locked = in->locked;", ""), ("if (w == WC_OK) w = wc_numbers(&c->view, q, c->a, c->b);", ""), ("if (w >= WC_CLEAR) { c->todo", "if (w == WC_CLEAR) { c->todo"),
+M += [("n.step_a = in->step_a;", ""), ("n.again = in->again;", ""), ("n.soc_pct = in->soc_pct;", ""), ("n.t_min_dc = in->t_min_dc;", ""), ("n.locked = in->locked;", ""), ("n.measure = in->measure;", ""), ("if (w == WC_OK) w = wc_numbers(&c->view, q, c->a, c->b);", ""), ("if (w >= WC_CLEAR) { c->todo", "if (w == WC_CLEAR) { c->todo"),
       ("!ctl_field(body, \"a\", y, sizeof y) || !wc_milli(y, &b)", "0")]   # round 6 C, D, N
 def run(s):   # None = does not build, else True when the test passes
     d = tempfile.mkdtemp()

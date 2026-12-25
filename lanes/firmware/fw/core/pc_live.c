@@ -82,9 +82,9 @@ size_t pc_live_json(const pc_t *p, const pc_in_t *in, const pc_live_extra_t *x, 
         ADD(",\"energy\":{\"in_wh\":%llu,\"out_wh\":%llu,\"in_ah\":%llu,\"out_ah\":%llu,\"cycles\":%lu.%02lu}", (unsigned long long)(b->in_mwh / 1000), (unsigned long long)(b->out_mwh / 1000),
             (unsigned long long)(b->in_mas / 3600000), (unsigned long long)(b->out_mas / 3600000), (unsigned long)(b->out_mas / 36 / PC_SOC_CAP_MAH / 100), (unsigned long)(b->out_mas / 36 / PC_SOC_CAP_MAH % 100)); }
     else ADD(",\"energy\":null");
-    if (x->lock && (x->lock->b.on || x->lock->b.count)) { const pc_lock_blob_t *b = &x->lock->b; const bool m = b->v[3] == PC_LOCK_MEASURED, u = x->lock->bad && !b->count;   /* m: cleared, v holds the measurement; u: the record can't be read */
-        ADD(",\"lock\":{\"on\":%s,\"saved\":%s,\"text\":", b->on ? "true" : "false", x->lock->dirty ? "false" : "true"); if (b->on) { char t[300]; snprintf(t, sizeof t, u ? "The pack can't read its record of the contactor, so it counts as damaged. %s" : "%s", PC_TXT_LOCK); k = str(o, n, k, t); } else ADD("null");
-        ADD(",\"count\":%lu,\"max_ma\":", (unsigned long)b->count); if (b->max_ma > 0) ADD("%ld", (long)b->max_ma); else ADD("null");
+    if (x->lock && (x->lock->b.on || x->lock->b.count || x->lock->b.healthy || x->lock->b.v[3] == PC_LOCK_MEASURED)) { const pc_lock_blob_t *b = &x->lock->b; const bool m = b->v[3] == PC_LOCK_MEASURED, u = x->lock->bad && !b->count;   /* m: cleared, v holds the measurement; u: the record can't be read */
+        ADD(",\"lock\":{\"on\":%s,\"saved\":%s,\"text\":", b->on == PC_LOCK_ON ? "true" : "false", x->lock->dirty ? "false" : "true"); if (b->on == PC_LOCK_ON) { char t[300]; snprintf(t, sizeof t, u ? "The pack can't read its record of the contactor, so it counts as damaged. %s" : "%s", PC_TXT_LOCK); k = str(o, n, k, t); } else ADD("null");
+        ADD(",\"check\":%s,\"healthy\":%lu,\"measure\":%s,\"count\":%lu,\"max_ma\":", b->on == PC_LOCK_CHECK ? "true" : "false", (unsigned long)b->healthy, pc_lock_measure(x->lock) ? "true" : "false", (unsigned long)b->count); if (b->max_ma > 0) ADD("%ld", (long)b->max_ma); else ADD("null");
         if (m || u) ADD(",\"last\":null"); else {
             ADD(",\"last\":{\"ma\":"); if (b->v[0] == PC_LOCK_UNKNOWN) ADD("null"); else ADD("%ld", (long)b->v[0]);
             ADD(",\"age_ms\":"); if (b->v[1] < 0) ADD("null"); else ADD("%ld", (long)b->v[1]);

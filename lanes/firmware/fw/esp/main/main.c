@@ -112,7 +112,7 @@ static void last_write(void) {                                                  
 }
 static pc_lock_t s_lock, s_lock_pub; static __NOINIT_ATTR pc_lock_rtc_t s_feeding;    /* the GV14 opened against charge current (core/pc_lock): main task only, _pub under s_mx. s_feeding outlives a reset that keeps the power on ⚠️ bench */
 static bool lock_save(const pc_lock_blob_t *b) { const uint32_t t = now_ms(); const bool ok = keep_save("lock", b, sizeof *b); if (now_ms() - t > 30) s_jobs++; return ok; }   /* a slow write counts as activity */
-static void lock_write(void) {                                                       /* outputs off: the lock has held in RAM since the opening */
+static void lock_write(void) {                                                       /* outputs off: it has held in RAM since the opening */
     if (s_lock.ev) { s_lock.ev = false; xSemaphoreTake(s_mx, portMAX_DELAY); st_log_add(&s_lg, now_ms() / 1000, E_GV_CHG, s_lock.b.v); xSemaphoreGive(s_mx); hal_wdt_rest(); printf("contactor opened against charge current, or was measured: %ld %ld %ld 0x%lx\n", (long)s_lock.b.v[0], (long)s_lock.b.v[1], (long)s_lock.b.v[2], (unsigned long)s_lock.b.v[3]); }
     if (pc_lock_due(&s_lock, now_ms())) pc_lock_saved(&s_lock, lock_save(pc_lock_seal(&s_lock.b)), now_ms());
 }
@@ -147,7 +147,7 @@ static bool core_active(void) { return s_core.state != PC_READY && s_core.state 
 static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {   /* close: already through ctl_close_allowed (core/pc_ctl.c) */
     st_sample_t sm; memset(&sm, 0, sizeof sm); const bool ok = h->sample(h->ctx, &sm); int ma = 0; bool oc = false; const bool sh = h->shunt(h->ctx, &ma, &oc);
     const uint8_t in = h->inputs(h->ctx); const int ac = hal_ac_mv();
-    pc_in_t x = {.now_ms = now_ms(), .locked = s_lock.b.on, .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = cal_shunt_ma(&s_cal, ma) * CONFIG_BMS_SHUNT_SIGN,   /* cal: offset, gain, sign (× the Kconfig sign) */
+    pc_in_t x = {.now_ms = now_ms(), .locked = s_lock.b.on == PC_LOCK_ON, .unsure = s_lock.b.on == PC_LOCK_CHECK, .sample_ok = ok, .stack_mv = sm.pack_mv, .load_mv = sm.load_mv, .shunt_ok = sh, .current_ma = cal_shunt_ma(&s_cal, ma) * CONFIG_BMS_SHUNT_SIGN,   /* cal: offset, gain, sign (× the Kconfig sign) */
                  .x2_low = !(in & IN_SNS_GV14), .bq_dsg_fault = s_bq_dsg, .bq_any = s_bq_any, .bq_chg_stop = s_bq_chg, .soc_pct = soc_pct(), .step_a = s_step,
                  .selftest_ok = !r->latched, .close_press = close, .off_press = off, .ac_sense = ac >= AC_PRESENT_MV,
                  .rly_driven = !(in & IN_SNS_RLY), .k1101_fitted = K1101, .loadp_bleed = LOADP_BLEED};
@@ -172,7 +172,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
     gate_note(x.load_mv, st_bplus_mv(x.cell_mv));
     if (o.pump_kick) { if (o.pump_ms) hal_pump_ms(o.pump_ms); else h->set(h->ctx, OUT_PUMP_RUN, true); }
     const uint8_t own = o.outs & (OUT_GV14_EN | OUT_Q901 | OUT_CHG_RLY_EN); const bool changed = own != s_core_outs;
-    {   const pc_lock_in_t li = {.now_ms = x.now_ms, .was_on = s_core_outs & OUT_GV14_EN, .on = own & OUT_GV14_EN, .driven = x.rly_driven, .shunt_ok = sh, .ma = x.current_ma, .sample_ok = ok, .load_mv = x.load_mv, .bplus_mv = st_bref_mv(x.cell_mv, x.stack_mv),
+    {   const pc_lock_in_t li = {.now_ms = x.now_ms, .was_on = s_core_outs & OUT_GV14_EN, .on = own & OUT_GV14_EN, .rly_on = s_core_outs & OUT_CHG_RLY_EN, .pre = s_core.state == PC_PRECHARGE, .ac_mv = ac, .driven = x.rly_driven, .shunt_ok = sh, .ma = x.current_ma, .sample_ok = ok, .load_mv = x.load_mv, .bplus_mv = st_bref_mv(x.cell_mv, x.stack_mv),
                                  .by = s_core.state == PC_FAULT ? (int)(s_core.fault == E_BOOT && r->latched ? r->fault : s_core.fault) : s_core.by == PC_BY_UV ? PC_LOCK_BY_UV : s_core.by == PC_BY_OC ? PC_LOCK_BY_OC : PC_LOCK_BY_ORDER};
         pc_lock_step(&s_lock, &li, &s_feeding); }
     pc_hours_note(&s_hours, s_core.chg_ms);
@@ -269,7 +269,7 @@ static ctl_in_t ctl_in(st_btn_ev_t e, bool down, bool held, bool idle_off, bool 
     ctl_in_t i = {.now_ms = now_ms(), .ev = e, .btn_down = down || held, .held = held, .idle_off = idle_off, .off_pending = off_pending, .ota_unverified = s_ota_pending, .ota_busy = s_ota_busy, .job = s_job, .jobs = s_jobs};
 #if CONFIG_BMS_CORE_BENCH
     i.step_a = s_step; i.again = s_core.chg_ms >= PC_CHG_MAX_MS; i.soc_pct = soc_pct(); i.t_min_dc = s_core_in_pub.sample_ok ? s_core_in_pub.cell_dc[0] : PC_T_BAD; for (int k = 1; k < 5; k++) if (s_core_in_pub.cell_dc[k] < i.t_min_dc) i.t_min_dc = s_core_in_pub.cell_dc[k];
-    i.locked = s_lock.b.on; i.sample_ok = s_core_in_pub.sample_ok; for (int k = 0; k < 4; k++) i.cell_mv[k] = s_core_in_pub.cell_mv[k];   /* written by this task only */
+    i.locked = s_lock.b.on == PC_LOCK_ON; i.measure = pc_lock_measure(&s_lock); i.sample_ok = s_core_in_pub.sample_ok; for (int k = 0; k < 4; k++) i.cell_mv[k] = s_core_in_pub.cell_mv[k];   /* written by this task only */
 #endif
     return i;
 }
@@ -357,7 +357,7 @@ void app_main(void) {
     hal_wdt_start();                                                           /* R4: this task now resets the chip if it stalls 1 s (panic: safe_off.c drops every output first, then the reset) */
     boot_test(&h, &r); hal_wdt_feed();
 #if CONFIG_BMS_CORE_BENCH
-    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); hist_esp_init(); pc_soc_init(&s_soc); pc_last_load(&s_last, &s_lg); ledger_nvs_load(&s_led); { pc_lock_blob_t b; const keep_t k = keep_load("lock", &b, sizeof b); pc_lock_init(&s_lock, k == KEEP_OK ? &b : NULL, sizeof b, k == KEEP_NEVER); pc_lock_restart(&s_lock, &s_feeding); if (s_lock.b.on) printf("contactor locked: %s\n", PC_TXT_LOCK); } hours_boot(); step_boot(); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA;                          /* P3 charged LOAD+: not a weld (core guard 6) */
+    pc_init(&s_core); pc_bus_charged(&s_core, now_ms()); hist_esp_init(); pc_soc_init(&s_soc); pc_last_load(&s_last, &s_lg); ledger_nvs_load(&s_led); { pc_lock_blob_t b; const keep_t k = keep_load("lock", &b, sizeof b); pc_lock_init(&s_lock, k == KEEP_OK ? &b : NULL, sizeof b, k == KEEP_NEVER); pc_lock_restart(&s_lock, &s_feeding); if (s_lock.b.on) printf("contactor: %s\n", s_lock.b.on == PC_LOCK_ON ? PC_TXT_LOCK : "to be checked before the next close, it opened while charging"); } hours_boot(); step_boot(); pc_idle_init(&s_idle, (uint32_t)CONFIG_BMS_IDLE_OFF_MIN * 60000u, (uint32_t)CONFIG_BMS_IDLE_OPEN_MIN * 60000u, now_ms()); s_idle.band_ma = CONFIG_BMS_IDLE_BAND_MA;                          /* P3 charged LOAD+: not a weld (core guard 6) */
 #endif
     if (st_needs_bq_shutdown(r.fault)) { printf("boot: coil energised uncommanded (E_X2): REG2 off, BQ SHUTDOWN if that is not enough\n"); if (st_x2_step(&s_shut, &h, true, now_ms())) h.bq_shutdown(h.ctx); }   /* G0b: logged inside boot_test first; the loop goes on */
     s_ctl.h = &h; s_ctl.r = &r;
@@ -521,7 +521,7 @@ void app_main(void) {
             static bool rail = true; static uint32_t woke; static int prev_fault = -1, prev_state = -1, soc10 = -1;
             int fc = r.latched ? (int)r.fault : 0, stn = 0;
 #if CONFIG_BMS_CORE_BENCH
-            fc = (int)pc_last_show(&r, s_core.state == PC_FAULT, s_core.fault); if (!fc && s_lock.b.on) fc = E_GV_CHG;   /* the note at the front, whenever nothing else is wrong */
+            fc = (int)pc_last_show(&r, s_core.state == PC_FAULT, s_core.fault); if (!fc && s_lock.b.on == PC_LOCK_ON) fc = E_GV_CHG;   /* the note at the front, whenever nothing else is wrong */
             stn = (int)s_core.state; soc10 = pc_soc_pct10(&s_soc);
 #endif
             if (ev != BTN_NONE || fc != prev_fault || stn != prev_state || prev_fault < 0) woke = now_ms();

@@ -17,7 +17,7 @@ typedef struct {
     wc_cmd_t todo; uint32_t clr_t, clr_epoch, a, b;                  /* a website command taken that runs at the end of the pass: a clear, or one with numbers (a, b) */
 } ctl_t;                                                             /* main task only, except *wc (under the lock) */
 typedef struct {
-    uint32_t now_ms; st_btn_ev_t ev; bool btn_down, held, idle_off, off_pending, ota_unverified, ota_busy, job, locked, again; uint32_t jobs; int step_a, soc_pct, t_min_dc;   /* btn_down: raw or debounced; held: debounced */
+    uint32_t now_ms; st_btn_ev_t ev; bool btn_down, held, idle_off, off_pending, ota_unverified, ota_busy, job, locked, measure, again; uint32_t jobs; int step_a, soc_pct, t_min_dc;   /* btn_down: raw or debounced; held: debounced */
     bool sample_ok; int cell_mv[4];                                  /* the core's last sample */
 } ctl_in_t;
 typedef struct {

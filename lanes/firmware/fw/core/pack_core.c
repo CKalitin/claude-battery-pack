@@ -154,6 +154,7 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o, uint32_t ms) {
 static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool *weld) {
     *skip_gate = *weld = false;
     if (in->locked) return PC_TXT_LOCK;
+    if (in->unsure && in->load_mv > PC_GATE_LO_MV) return PC_TXT_UNSURE;   /* the precharge tells an open relay from a welded one only if LOAD+ starts low */
     if (!in->selftest_ok) return "self-test not passed";
     if (in->bq_dsg_fault || in->bq_any) return "BQ safety status not clear";
     if (!in->sample_ok) return "no BQ sample";
@@ -239,7 +240,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         break;
     case PC_PRECHARGE:                                         /* §4 step 3. "Done" only from a PACK scan that started after precharge began (≥ 2 × 189 ms): an older value may show a bus
                                                                   the load has since drained (core review BLOCKER 1) */
-        if (dt >= PC_GATE_WAIT_MS && in->load_mv >= bp - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= bp + PC_LOAD_OVER_MV) { go(p, PC_CLOSING, now); p->w_hv = 0; o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
+        if (!in->unsure && dt >= PC_GATE_WAIT_MS && in->load_mv >= bp - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= bp + PC_LOAD_OVER_MV) { go(p, PC_CLOSING, now); p->w_hv = 0; o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
         if (dt >= PC_PRE_TIMEOUT_MS) {
             if (!p->retried) { p->retried = true; p->t_pre_last = now; go(p, PC_PRECHARGE, now); }   /* one retry per press (R911 ≤ 2 × 10.7 J) */
             else { fault(p, E_PRE, in->k1101_fitted ? "precharge time-out twice" : "precharge time-out twice: with no K1101 the inverter starts on LOAD+ and 10 ohm cannot lift it; fit K1101 or disconnect the inverter (pcb, PCB-19)", now); return o; }

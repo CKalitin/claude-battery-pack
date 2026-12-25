@@ -244,14 +244,29 @@ What the GV14 then has to break (all estimates ⚠️; the maker gives no figure
 - Voltage across the opening contacts: 4.4 V (charger at 14.4 V, pack at 10 V). At most 10 V, with the charger at its highest trip (20 V). The charger itself trips and latches at 16 to 20 V.
 - Energy in the leads: 5.4 mJ (27 µH, 20 A).
 
-## 5a. Lock after opening against charge current (2026-12-25, `core/pc_lock`; ops, round 6 N)
-GIGAVAC gives no rating for breaking charge current, so after one such opening the contactor counts as damaged until it is measured.
-- **When it locks:** the GV14's drive goes off while the charger relay node is still driven, or with more than 2 A of charge current (not in the first 50 ms after the node let go: a shunt reading can be from before). A fault other than E_TEMP also looks back 1 s, because the contacts can have opened by themselves first. After an ordered opening, LOAD+ more than 0.3 V over B+ 0.4 s later also counts: relay contacts welded. A crash or reset while charging counts, because nobody saw how it ended.
-- **It locks in RAM in the same pass.** Log entry E_GV_CHG (current, age of the reading, LOAD+, cause and relay node) and the NVS record follow with the outputs off.
+## 5a. Lock after opening against charge current (2026-12-25, `core/pc_lock`; ops, round 6 N and its final rule; the owner can overrule)
+GIGAVAC gives no rating for breaking charge current, so the contactor counts as damaged after an opening where the charger may have gone on feeding it. If the charger relay is shown to have opened too, the opening is only counted.
+- **What counts as an event:** the GV14's drive goes off while the charger relay node is still driven, or with more than 2 A of charge current (not in the first 50 ms after the node let go: a shunt reading can be from before). A fault other than E_TEMP also looks back 1 s, because the contacts can have opened by themselves first. A crash or reset while charging is one too. An ordinary button-off isn't: the relay opens first.
+- **Judged 50 ms after the relay's command, and once more with LOAD+ at 0.4 s:**
+
+| What the pack sees | Result |
+|---|---|
+| node still driven, or charge current over 2 A | locked |
+| ordered opening (relay first), then LOAD+ more than 0.3 V over B+ | locked: contacts welded |
+| node released, valid shunt reading without charge current, chip link good, LOAD+ not over B+ | healthy: no lock. Log entry, counter `healthy` and highest current in NVS |
+| shunt or chip link silent, LOAD+ over B+ after a fault (the charger may have lifted it in the last ms, or the relay is welded), crash | to be checked |
+
+- **To be checked:** survives a restart. The GV14 stays off until the relay is shown open. The shunt can't show it, because no current flows with the GV14 open. **Evidence: the node reads released, the shunt is valid without charge current, and AC_SENSE and LOAD+, the two sides of the relay, are at least 1.5 V apart ⚠️ (our choice) for 250 ms.** Through closed contacts they read the same.
+  - Charger unplugged: LOAD+ is up (from before, or from the self-test's precharge) and AC_SENSE has fallen: shown. Both down: nothing is shown yet. The next press runs the precharge, which lifts LOAD+: AC_SENSE stays down (healthy, it closes in the same go) or follows (**welded: locked**, the GV14 was never driven).
+  - Charger plugged in: shown as soon as LOAD+ is 1.5 V under the charger.
+  - Not shown and LOAD+ over 3.0 V at the press: refused with "Unplug the charger and wait", no lock. The precharge couldn't tell the two apart there, and a lock would hit healthy relays.
+  - A dead AC_SENSE wire would look like an open relay. But it worked shortly before: without it charging never starts.
+- **The 5th healthy event** makes the page ask for a measurement at the next service. No lock. An accepted measurement sets `healthy` back to 0.
+- **All in RAM first,** never before or as a condition for an opening. Log entry E_GV_CHG (current, age of the reading, LOAD+, cause, relay node, and whether healthy 0x400 or to be checked 0x800) and the NVS record follow with the outputs off.
 - **While locked nothing closes,** from any source (guard in the core, again before the coil is driven; also no precharge). Page, log and readings go on. The front shows the code when nothing else is wrong.
 - **It survives** restart, switch-off, crash and update. A record that can't be read, or is missing after one was written, also locks. A clear, the button and a self-test don't unlock.
 - **Unlock:** only on the page, with password, question and the measured voltage drop and current of the contactor taken out, or of a new one (lanes/pcb/bms/design/parts/gv14-driver.md, section 14). 9.5 to 40 A; 0.05 to 0.40 mΩ ⚠️. Both values are logged. If the record can't be stored, it stays locked.
-- **Gaps:** power lost suddenly while charging leaves no record. A welded relay near full charge can go unseen on a button-off (LOAD+ rises by less than 0.3 V). ⚠️ Whether the no-init RAM survives a crash reset is only known on hardware.
+- **Gaps:** power lost suddenly while charging leaves no record. A relay that welds near full charge can go unseen at that opening (LOAD+ rises by less than 0.3 V, and with the GV14 open the shunt reads 0 anyway): after a fault it is then counted as healthy. The next close finds it if the charger is on: charge current without a relay command opens and locks. ⚠️ Whether the no-init RAM survives a crash reset is only known on hardware.
 
 ## 6. Charging (charger relay)
 - **8 h limit (2026-12-25; ops, round 6 D):** EVE version E, table 14 (sheet p. 24). The time with the relay commanded on is added up. At 8 h charging stops, without a fault, and the contactor stays closed. It goes on only after "Charge again" on the page.
@@ -418,7 +433,7 @@ Build: `heavy-run bash lanes/firmware/fw/esp/mkbuild.sh hang` (or `hangint`, `ha
 ## 11a. BQ host watchdog (FW-9; decided by ops on 24 December 2026, Chris can overrule)
 Only on a board with the second OTP table (bq76952.md 7.4) and an `HWD=1` image: the BQ opens both outputs after 2 s without a valid frame. It covers an ESP32 that is stuck or dead with GV14_EN high. **Not proven on hardware: bench check 23 decides.**
 - Traffic: the main task reads the BQ at least every 100 ms. Longest silence in the host model with every flash erase at its maximum of 500 ms (`hwd_gap`; ⚠️ estimates, the flash and Wi-Fi times are assumed): start with Wi-Fi 1.2 s, closed 9 ms, writing the fault log 0.52 s, at rest with history erases 0.80 s, self-test with its CONFIG_UPDATEs 0.80 s, firmware update 6 ms. ⚠️ Bench: how long the Wi-Fi start really takes; over 2 s it would end in a false E_BQ at every start.
-- The switch-off can be silent for over 2 s (full history queue). The outputs are off by then and SHUTDOWN follows.
+- Between two flash writes in a row the firmware reads one BQ register (`hal_wdt_rest`): switch-off, contactor record, 8 h count, logs. Without it these left the BQ silent for over 2 s, and the next press met a false E_BQ. Switch-off now (`hwd_off`): 1.0 s ⚠️ estimate, and that is the SHUTDOWN pulse itself. Outputs are off before the first write.
 - Start: with a long wake press or after a long reset HWDF is already set. The start waits until the bit is gone from Safety Status C, at most 3 s (pcb's number ⚠️; the TRM gives none), then clears the alarm latches (bit 15 of 0x62 stays set otherwise), then tells the state of ALERT. Still set after 3 s: E_BQ, no close.
 - Text on the console: `fault E_BQ: host watchdog, the BQ heard nothing for 2 s`. In the fault log: Safety Status C with bit 1.
 - `on` and `on-hwd` both refuse the other board with E_OTP (`table_wrong`).

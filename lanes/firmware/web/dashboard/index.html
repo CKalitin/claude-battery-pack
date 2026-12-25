@@ -36,7 +36,7 @@ details{margin-top:16px;border-top:1px solid #ddd;padding-top:4px;font-size:15px
 <input type="password" id="cpw" aria-describedby="pwh" autocomplete="off" maxlength="64">
 <div class="btns"><button id="b-close" type="button" disabled>Close contactor</button><button id="b-open" type="button" disabled>Open contactor</button><button id="b-clear" type="button" hidden>Clear fault</button><button id="b-again" type="button" hidden>Charge again</button></div>
 <div id="steps" hidden><b id="sth"></b><p class="note">Only with the contactor open. One step up at a time. Every start of the pack goes back to 40&nbsp;A.</p><div class="btns"><button id="b-up" type="button"></button><button id="b-down" type="button">Back to 40 A</button></div></div>
-<div id="unl" hidden><b>Unlock the contactor</b><p class="note" id="unh">Only with a measurement of the contactor taken out, or of a new one: 10 to 40 A through its closed contacts, voltage drop from stud to stud. It passes at 0.40 mV per ampere or less. How to: gv14-driver.md, section 14.</p>
+<div id="unl" hidden><b id="unt">Unlock the contactor</b><p class="note" id="unh">Only with a measurement of the contactor taken out, or of a new one: 10 to 40 A through its closed contacts, voltage drop from stud to stud. It passes at 0.40 mV per ampere or less. How to: gv14-driver.md, section 14.</p>
 <div class="two2"><label>Drop, mV<input id="umv" type="text" inputmode="decimal" autocomplete="off" maxlength="10" aria-describedby="unh"></label><label>Current, A<input id="ua" type="text" inputmode="decimal" autocomplete="off" maxlength="10" aria-describedby="unh"></label></div><div class="btns"><button id="b-unlock" type="button">Unlock</button></div></div></div>
 <div class="ask" id="ask" role="alertdialog" aria-labelledby="askh" aria-describedby="askt" hidden><b id="askh"></b><p id="askt"></p><div class="btns"><button id="askno" type="button">Cancel</button><button id="askyes" class="yes" type="button"></button></div></div>
 <div class="cmsg" id="cmsg" role="status">&nbsp;</div></div>
@@ -311,6 +311,8 @@ function render(d){const fault=d.fault&&typeof d.fault==="object"?d.fault:null;L
   if(num(T.board)&&T.board>=HOTB)warn.push(`board ${T.board.toFixed(1)} \u00b0C (the pack stops at 70 \u00b0C)`);if(d.state==="CHARGING"&&tv.some(t=>t<2||t>50))warn.push("charging outside 2 to 50 \u00b0C");
   if(d.auto_off_warn&&num(d.auto_off_s))warn.push(`idle: the pack switches itself off in ${Math.ceil(d.auto_off_s/60)} min (a load or the charger keeps it on)`);
   if(Number.isInteger(d.group_odd)&&Array.isArray(d.group_res_uohm))warn.push(`cell pair ${d.group_odd} has a resistance that stands out (${(d.group_res_uohm[d.group_odd-1]/1000).toFixed(2)} m\u03a9): check for an open cell in it`);
+  const lk=d.lock||{};if(lk.check)warn.push("the pack was cut off while charging and can't tell yet if the charger relay has opened. Unplug the charger. It is checked before the contactor closes again");
+  if(lk.measure&&!lk.on)warn.push(`the contactor has opened ${lk.healthy} times while the charger was feeding it. Have it measured at the next service`);
   if(d.charge_time&&d.charge_time.wait)warn.push(String(d.charge_time.wait));
   if(d.cal&&d.cal.rejected)warn.push("stored calibration was rejected at boot: running on defaults (re-measure with the bring-up console)");
   if(fault){const age=num(fault.since)&&num(d.t)?d.t-fault.since:null,since=age==null?"":" \u00b7 since "+(age<0?"just now":(age<60?Math.round(age)+" s":dur(age))+" ago"),both=codes(d,fault);
@@ -330,10 +332,10 @@ const ASK = {
   close: ["Close the contactor?", () => (lastFault(L) && lastFault(L) + " ") + "The output terminals become live. Make sure nobody is touching them and nothing is shorting them. The contactor stays closed if this page or the Wi-Fi goes away.", "Yes, close it"],
   open: ["Open the contactor?", () => "The output terminals lose power: everything running from the pack stops, and so does charging.", "Yes, open it"],
   clear: ["Clear the fault?", c => `Clears ${c} and runs the self-test again (a few seconds, the values on this page pause). The test briefly puts voltage on the output terminals. The contactor stays ${c.includes("E_WELD") ? "commanded " : ""}open. Fix the cause first.`, "Yes, clear it"],
-  up: ["Raise the current step?", (c, x) => `The pack will then allow up to ${x.a} A for as long as it stays on. Raise it only after the pack has run well at ${L.step_a} A: no fault, no warm joint or cable. The next start goes back to 40 A.`, "Yes, raise it"],
+  up: ["Raise the current step?", (c, x) => `The pack will then allow up to ${x.a} A for as long as it stays on. Raise it only after the pack has run well at ${L.step_a} A: no fault, no warm joint or cable.${x.a === "175" ? " For 175 A the temperature run at 150 A (build plan 13.11) must have passed." : ""} The next start goes back to 40 A.`, "Yes, raise it"],
   down: ["Back to 40 A?", () => "Over 40 A for 2 s the pack then switches off.", "Yes, 40 A"],
   again: ["Charge again?", () => "The pack charged for 8 h without getting full. Find out why first: a load that runs all the time, a weak charger, or a bad cell. This allows up to 8 h more.", "Yes, charge again"],
-  unlock: ["Unlock the contactor?", (c, x) => `${x.mv} mV at ${x.a} A, measured on the contactor that is now in the pack. The pack stores both values. A wrong number here can leave a damaged contactor in use.`, "Yes, unlock it"]};
+  unlock: ["Store this measurement?", (c, x) => `${x.mv} mV at ${x.a} A, measured on the contactor that is now in the pack. The pack stores both values. A wrong number here can leave a damaged contactor in use.`, "Yes, store it"]};
 const SENDS = {up: "step", down: "step"}, SEEN = {up: () => String(L.step_a), down: () => String(L.step_a), again: () => "WAIT", unlock: () => "LOCKED"};
 /* the numbers that go with a command; null = not usable, already said */
 function numbers(cmd) {
@@ -361,7 +363,7 @@ function buttons() {
   $("b-clear").hidden = !(c && c.clear === true); $("b-clear").disabled = !free;
   const d = L || {}; $("b-again").hidden = !(c && c.again === true); $("b-again").disabled = !free;
   $("steps").hidden = !(c && num(d.step_a)); $("sth").textContent = `Current step: ${d.step_a} A`; $("b-up").hidden = !num(d.step_next_a); $("b-up").textContent = `Raise to ${d.step_next_a} A`; $("b-down").hidden = d.step_a === 40; $("b-up").disabled = $("b-down").disabled = !(free && c.step === true);
-  $("unl").hidden = !(c && d.lock && d.lock.on); $("b-unlock").disabled = !(free && c.unlock === true);
+  $("unl").hidden = !(c && d.lock && (d.lock.on || d.lock.measure)); $("unt").textContent = $("b-unlock").textContent = d.lock && d.lock.on ? "Unlock the contactor" : "Store a measurement"; $("b-unlock").disabled = !(free && c.unlock === true);
 }
 function control(d, fault) {
   const c = d.control && typeof d.control === "object" ? d.control : null, fc = codes(d, fault), code = fc.list.join(" and "), first = !shown;

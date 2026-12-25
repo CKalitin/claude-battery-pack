@@ -261,13 +261,13 @@ static void tr(char c) { const size_t l = strlen(trace); if (l < sizeof trace - 
 static bool au(void *c) { (void)c; tr('a'); return auth_ok; }
 static bool uask(void) { return wc_arm_v(&ex, WC_UNLOCK, "LOCKED", 3000, 10000, K, t) == WC_OK && wc_confirm(&ex, WC_UNLOCK, K, t) == WC_OK; }
 static void locked(void) {                                           /* round 6 N */
-    const char *why = ""; reset(); ci.locked = true; tick(BTN_NONE); T(!ask(WC_CLOSE, "READY"), "locked: no website close (a button close is refused by the core, which says why)");
+    const char *why = ""; reset(); ci.locked = ci.measure = true; tick(BTN_NONE); T(!ask(WC_CLOSE, "READY"), "locked: no website close (a button close is refused by the core, which says why)");
     acts = 0; T(uask() && tick(BTN_NONE).web == WC_UNLOCK && !core_close && !core_off && acts == 0, "unlock taken: nothing driven, nothing done inside the 10 ms part");
     T(!ctl_clears(&ct, &ci, OPEN_IN, K0, &IO) && acts == 1 && act_c == WC_UNLOCK && act_a == 3000 && act_b == 10000 && !claims && !alarms, "done at the end of the pass with its numbers; no self-test, nothing cleared"); T(wc_poll(&ex, t, &why) == WC_ACCEPTED && !strcmp(why, "did"), "its own answer"); T(!ctl_clears(&ct, &ci, OPEN_IN, K0, &IO) && acts == 1, "once");
     act_ok = false; T(uask() && tick(BTN_NONE).web == WC_UNLOCK, "again"); ctl_clears(&ct, &ci, OPEN_IN, K0, &IO); T(acts == 2 && wc_poll(&ex, t, &why) == WC_REFUSED, "it could not be stored: refused"); act_ok = true;
     flt(E_RLY, E_OC); tick(BTN_NONE); T(uask() && tick(BTN_NONE).web == WC_UNLOCK && !ctl_clears(&ct, &ci, OPEN_IN, K0, &IO) && acts == 3 && still(E_RLY, E_OC), "unlocking clears no fault"); wc_poll(&ex, t, &why);
     T(ask(WC_CLEAR, "E_RLY-E_OC") && tick(BTN_NONE).web == WC_CLEAR && ctl_clears(&ct, &ci, OPEN_IN, K0, &IO) && acts == 3 && ci.locked, "a clear doesn't unlock"); wc_poll(&ex, t, &why);
-    reset(); ci.locked = true; tick(BTN_NONE); T(uask() && tick(BTN_NONE).web == WC_UNLOCK, "taken"); ci.locked = false; ctl_clears(&ct, &ci, OPEN_IN, K0, &IO); T(acts == 3 && wc_poll(&ex, t, &why) == WC_REFUSED, "state changed before it ran: not done");
+    reset(); ci.locked = ci.measure = true; tick(BTN_NONE); T(uask() && tick(BTN_NONE).web == WC_UNLOCK, "taken"); ci.locked = ci.measure = false; ctl_clears(&ct, &ci, OPEN_IN, K0, &IO); T(acts == 3 && wc_poll(&ex, t, &why) == WC_REFUSED, "state changed before it ran: not done");
 }
 
 static bool sask(uint32_t ma, const char *seen) { return wc_arm_v(&ex, WC_STEP, seen, 0, ma, K, t) == WC_OK && wc_confirm(&ex, WC_STEP, K, t) == WC_OK; }

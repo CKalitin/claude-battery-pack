@@ -60,7 +60,7 @@ const char *wc_ref_name(wc_ref_t r) {
     case WC_R_HELD: return "the lid button is being pressed";
     case WC_R_ACTIVE: return "the contactor must be open first";
     case WC_R_LOCK: return "the contactor opened under charge current: it must be measured on the bench or replaced first";
-    case WC_R_NOT_LOCKED: return "the contactor is not locked";
+    case WC_R_NOT_LOCKED: return "the contactor is not locked and no measurement is due";
     case WC_R_AMPS: return "the test current must be 9.5 to 40 A";
     case WC_R_METER: return "under 0.05 mOhm: the meter probably isn't on both studs. The contactor stays locked";
     case WC_R_OHMS: return "over 0.40 mOhm: don't use this contactor, it has to be replaced. It stays locked";
@@ -80,7 +80,7 @@ wc_ref_t wc_check(const wc_view_t *v, wc_cmd_t c) {
     if (v->job) return WC_R_JOB;
     if (c == WC_OPEN) return v->cls == WC_S_CLOSED || v->cls == WC_S_CLOSING ? WC_OK : WC_R_NOT_CLOSED;
     const bool faulted = v->cls == WC_S_FAULT || v->st_latched;
-    if (c == WC_UNLOCK) return !v->locked ? WC_R_NOT_LOCKED : v->cls != WC_S_READY && v->cls != WC_S_FAULT ? WC_R_ACTIVE : WC_OK;   /* also with a fault latched: that one stays */
+    if (c == WC_UNLOCK) return !v->measure ? WC_R_NOT_LOCKED : v->cls != WC_S_READY && v->cls != WC_S_FAULT ? WC_R_ACTIVE : WC_OK;   /* also with a fault latched: that one stays */
     if (c == WC_CLOSE) return v->btn_down ? WC_R_HELD : v->locked ? WC_R_LOCK : faulted ? WC_R_FAULT : v->cls != WC_S_READY ? WC_R_NOT_READY : v->ota_unverified ? WC_R_UNVERIFIED : !v->close_ok ? WC_R_SELFTEST : WC_OK;
     if (c == WC_STEP) return faulted ? WC_R_FAULT : v->cls != WC_S_READY ? WC_R_ACTIVE : WC_OK;
     if (c == WC_AGAIN) return !v->again ? WC_R_NOT_WAIT : faulted ? WC_R_FAULT : WC_OK;   /* also while closed: the charge stops there. It switches nothing itself */
@@ -93,7 +93,7 @@ wc_ref_t wc_check(const wc_view_t *v, wc_cmd_t c) {
 
 void wc_update(wc_view_t *v, wc_view_t n, bool btn) {
     const bool same = v->cls == n.cls && v->core_fault == n.core_fault && v->st_fault == n.st_fault && v->st_latched == n.st_latched && v->ota_busy == n.ota_busy
-                      && v->ota_unverified == n.ota_unverified && v->off_pending == n.off_pending && v->job == n.job && v->btn_down == n.btn_down && v->jobs == n.jobs && v->locked == n.locked && v->step_a == n.step_a && v->again == n.again;
+                      && v->ota_unverified == n.ota_unverified && v->off_pending == n.off_pending && v->job == n.job && v->btn_down == n.btn_down && v->jobs == n.jobs && v->locked == n.locked && v->measure == n.measure && v->step_a == n.step_a && v->again == n.again;
     n.epoch = v->epoch + (same && !btn ? 0u : 1u); *v = n;
 }
 /* now - t; a t up to WC_SKEW_MS in the future is age 0 (review 2 m1). Older codes can't come back through this: wc_step erases them at 12 s */

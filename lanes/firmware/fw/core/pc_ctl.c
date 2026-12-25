@@ -7,7 +7,7 @@ static void view(ctl_t *c, const ctl_in_t *in) {
     int mn = 0; if (in->sample_ok) { mn = in->cell_mv[0]; for (int i = 1; i < 4; i++) if (in->cell_mv[i] < mn) mn = in->cell_mv[i]; }
     wc_view_t n; memset(&n, 0, sizeof n);
     n.cls = wc_class(c->core->state); n.core_fault = c->core->state == PC_FAULT ? c->core->fault : E_NONE; n.st_latched = c->r->latched; n.st_fault = c->r->latched ? c->r->fault : E_NONE;
-    n.ota_busy = in->ota_busy; n.ota_unverified = in->ota_unverified; n.off_pending = in->off_pending; n.job = in->job; n.jobs = in->jobs; n.locked = in->locked; n.step_a = in->step_a; n.again = in->again; n.soc_pct = in->soc_pct; n.t_min_dc = in->t_min_dc; n.btn_down = in->btn_down;
+    n.ota_busy = in->ota_busy; n.ota_unverified = in->ota_unverified; n.off_pending = in->off_pending; n.job = in->job; n.jobs = in->jobs; n.locked = in->locked; n.measure = in->measure; n.step_a = in->step_a; n.again = in->again; n.soc_pct = in->soc_pct; n.t_min_dc = in->t_min_dc; n.btn_down = in->btn_down;
     n.close_ok = ctl_close_allowed(c->h, c->r); n.min_cell_mv = mn;
     wc_update(&c->view, n, in->ev != BTN_NONE);
 }

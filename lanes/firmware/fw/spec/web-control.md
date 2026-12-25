@@ -10,7 +10,7 @@
 4a. **Three more commands (2026-12-25), same two steps and the same rules.** None of them closes or opens anything.
    - `step`, `a=<A>`: the first-use current step (runtime-safety.md §8). Only from READY. One step up, or any lower one. `seen` = the present step, e.g. `40`. 175 A is checked (charge known, 20 %, 0 °C) when armed and again when it is done.
    - `again`: another 8 h of charging (§6). In READY or while closed, no fault, only while charging waits for it. `seen` = `WAIT`.
-   - `unlock`, `mv=<mV>&a=<A>`: the locked contactor, with its bench measurement (§5a). Only from READY. `seen` = `LOCKED`. Up to 3 decimals, with a point (the page turns a comma into one). Values out of range are refused and it stays locked. A refused measurement is told on the page, not logged.
+   - `unlock`, `mv=<mV>&a=<A>`: the bench measurement of the contactor (§5a): takes the lock away, or is stored without a lock from the 5th healthy opening against charge current. Only from READY. `seen` = `LOCKED`. Up to 3 decimals, with a point (the page turns a comma into one). Values out of range are refused and it stays locked. A refused measurement is told on the page, not logged.
    - A change of step, lock or charge wait also makes older codes invalid.
 5. **Authentication:** header `X-BMS-Token`, the same token and the same lockout as `/api/ota` and `/selftest` (5 wrong: 60 s). A placeholder token, or one shorter than 16 characters, switches website control off. Open also needs the token. Opening without one would be safer in an emergency, but it would let anyone on the Wi-Fi cut the power, and one rule is simpler. The lid button always opens.
 6. **What the lid button does** (`ctl_button`, `ctl_tick` in `core/pc_ctl.c`; ⚠️ the 1 s is a default):

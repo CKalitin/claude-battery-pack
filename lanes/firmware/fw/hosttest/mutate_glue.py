@@ -227,8 +227,9 @@ m("H", H, "failed BQ pin command ignored", "    return ok;\n}\nstatic void h_led
 m("H", H, "shunt read right after the start sequence", "sh_xfer(SH_READ, NULL, SH_LEN); esp_rom_delay_us(2000); }", "sh_xfer(SH_READ, NULL, SH_LEN); }")
 m("H", M, "core fault not in /status", "c = (st_web_core_t){.on = true, .faulted = s_core_pub.state == PC_FAULT, .fault = s_core_pub.fault};", "")
 m("H", M, "no turn for the idle task between two logged faults", "if (now_ms() - t > 30) hal_wdt_rest();", "")
-m("H", M, "watchdog not fed at switch-off", "hal_wdt_rest(); last_write();", "last_write();")
-m("H", H, "idle task starved between two erases", "{ hal_wdt_feed(); vTaskDelay(2); }", "{ hal_wdt_feed(); }")
+m("H", M, "watchdog not fed at switch-off", "hal_wdt_rest(); hours_save(s_core.chg_ms);", "hours_save(s_core.chg_ms);")
+m("H", H, "BQ hears nothing between two flash writes", "hal_wdt_feed(); bq_rd(0x62, &v);", "hal_wdt_feed();", "on-hwd")
+m("H", H, "idle task starved between two erases", "bq_rd(0x62, &v); vTaskDelay(2); }", "bq_rd(0x62, &v); }")
 m("H", ST, "no wait after leaving CONFIG_UPDATE at the start", "        h->delay_ms(h->ctx, FRESH_MS);\n    }", "    }")
 m("H", ST, "CONFIG_UPDATE left alone at the start", "if (h->cfg_mode && h->cfg_mode(h->ctx)) {", "if (0) {")
 m("H", SO, "test image: no safe_off at the task watchdog", "__wrap_esp_task_wdt_impl_timeout_triggered(void *ctx) { safe_off();", "__wrap_esp_task_wdt_impl_timeout_triggered(void *ctx) {", "hang")
@@ -262,8 +263,13 @@ OK["balancing runs in a fault"] = "the end of the same line refuses every state 
 OK["balancing during precharge and opening"] = "every output change stops it for a second, longer than the precharge states hold one output; opening over 400 A is refused by the current limit; FAULT is covered by the first word of the line"
 OK["self-test latch not passed to the core"] = "the next line does it for a running core, and pc_ctl refuses a close over a latch; without both it is caught"
 # ---- contactor lock (round 6 N) ----
-m("H", M, 'lock: not given to the core', '.locked = s_lock.b.on, ', '.locked = false, ')
-m("H", M, 'lock: the page may ask for a close', 'i.locked = s_lock.b.on;', 'i.locked = false;')
+m("H", M, 'lock: not given to the core', '.locked = s_lock.b.on == PC_LOCK_ON, ', '.locked = false, ')
+m("H", M, 'lock: relay to be checked, not given to the core', '.unsure = s_lock.b.on == PC_LOCK_CHECK, ', '')
+m("H", M, 'lock: relay command not given', '.rly_on = s_core_outs & OUT_CHG_RLY_EN, ', '.rly_on = true, ')
+m("H", M, 'lock: precharge not given', '.pre = s_core.state == PC_PRECHARGE, ', '')
+m("H", M, 'lock: AC_SENSE not given', '.ac_mv = ac, ', '.ac_mv = -1, ')
+m("H", M, 'lock: a due measurement is refused', 'i.measure = pc_lock_measure(&s_lock);', 'i.measure = i.locked;')
+m("H", M, 'lock: the page may ask for a close', 'i.locked = s_lock.b.on == PC_LOCK_ON;', 'i.locked = false;')
 m("H", M, 'lock: nothing watched', 'pc_lock_step(&s_lock, &li, &s_feeding);', '')
 m("H", M, 'lock: not stored', 'pc_lock_saved(&s_lock, lock_save(pc_lock_seal(&s_lock.b)), now_ms());', 'pc_lock_saved(&s_lock, true, now_ms());')
 m("H", M, 'lock: not logged', 'st_log_add(&s_lg, now_ms() / 1000, E_GV_CHG, s_lock.b.v);', '')

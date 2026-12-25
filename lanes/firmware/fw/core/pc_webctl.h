@@ -24,7 +24,7 @@ typedef struct {
     wc_cls_t cls; st_code_t core_fault, st_fault; bool st_latched;   /* core_fault: E_NONE unless the core is in FAULT; st_fault: E_NONE unless latched */
     bool ota_busy, ota_unverified, off_pending, job, btn_down; uint32_t jobs;   /* btn_down: the lid button reads pressed, raw or debounced */  /* jobs: how many self-tests and precharge retries have started */
     bool close_ok; int min_cell_mv;                                  /* st_close_allowed without the B31 button override; lowest cell, 0 = no sample. Not counted as state changes */
-    bool locked;                                                     /* the contactor must be measured first */
+    bool locked, measure;                                            /* the contactor must be measured first; a measurement is taken now */
     int step_a; bool again; int soc_pct, t_min_dc;                   /* the present step; charging waits after 8 h; charge level (-1 unknown) and coldest cell sensor (not state changes) */
     uint32_t epoch;                                                  /* the state counter, set by wc_update */
 } wc_view_t;

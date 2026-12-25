@@ -304,17 +304,17 @@ static void no_override(void) {   /* ctl_close_allowed(): B31 can't be switched 
 }
 static wc_ref_t um(wc_view_t v, uint32_t uv, uint32_t ma) { wc_t w; memset(&w, 0, sizeof w); wc_step(&w, &v, 1000); return wc_arm_v(&w, WC_UNLOCK, "LOCKED", uv, ma, K, 1000); }
 static void lock(void) {                                             /* the contactor's lock (core/pc_lock, round 6 N) */
-    wc_view_t v = ready(); T(wc_check(&v, WC_UNLOCK) == WC_R_NOT_LOCKED, "nothing locked: no unlock"); v.locked = true;
+    wc_view_t v = ready(); T(wc_check(&v, WC_UNLOCK) == WC_R_NOT_LOCKED, "nothing locked: no unlock"); v.locked = v.measure = true;
     T(wc_check(&v, WC_CLOSE) == WC_R_LOCK && wc_check(&v, WC_UNLOCK) == WC_OK, "locked: no close, unlock may be asked");
     v.cls = WC_S_FAULT; v.core_fault = E_RLY; T(wc_check(&v, WC_UNLOCK) == WC_OK && wc_check(&v, WC_CLEAR) == WC_OK && wc_check(&v, WC_CLOSE) == WC_R_LOCK, "with a fault: both may be asked, each for itself");
-    for (int k = WC_S_CLOSING; k <= WC_S_OPENING; k++) { v = ready(); v.locked = true; v.cls = (wc_cls_t)k; T(wc_check(&v, WC_UNLOCK) == WC_R_ACTIVE, "no unlock with the contactor in use"); }
-    v = closed(); v.locked = true; T(wc_check(&v, WC_OPEN) == WC_OK, "locked while closed: open still works");
-    v = ready(); v.locked = true; v.ota_busy = true; T(wc_check(&v, WC_UNLOCK) == WC_R_OTA, "update running"); v.ota_busy = false; v.off_pending = true; T(wc_check(&v, WC_UNLOCK) == WC_R_OFF, "switching off"); v.off_pending = false; v.job = true; T(wc_check(&v, WC_UNLOCK) == WC_R_JOB, "self-test"); v.job = false;
+    for (int k = WC_S_CLOSING; k <= WC_S_OPENING; k++) { v = ready(); v.locked = v.measure = true; v.cls = (wc_cls_t)k; T(wc_check(&v, WC_UNLOCK) == WC_R_ACTIVE, "no unlock with the contactor in use"); }
+    v = closed(); v.locked = v.measure = true; T(wc_check(&v, WC_OPEN) == WC_OK, "locked while closed: open still works");
+    v = ready(); v.locked = v.measure = true; v.ota_busy = true; T(wc_check(&v, WC_UNLOCK) == WC_R_OTA, "update running"); v.ota_busy = false; v.off_pending = true; T(wc_check(&v, WC_UNLOCK) == WC_R_OFF, "switching off"); v.off_pending = false; v.job = true; T(wc_check(&v, WC_UNLOCK) == WC_R_JOB, "self-test"); v.job = false;
     T(wc_cmd_parse("unlock") == WC_UNLOCK, "its name");
     T(um(v, 4000, 10000) == WC_OK && um(v, 500, 10000) == WC_OK && um(v, 4001, 10000) == WC_R_OHMS && um(v, 499, 10000) == WC_R_METER && um(v, 0, 10000) == WC_R_METER && um(v, 3000, 9499) == WC_R_AMPS && um(v, 3000, 9500) == WC_OK && um(v, 3000, 40000) == WC_OK && um(v, 3000, 40001) == WC_R_AMPS, "0.05 to 0.40 mOhm at 9.5 to 40 A, judged before a code is given");
     wc_t w; memset(&w, 0, sizeof w); wc_step(&w, &v, 1000); T(wc_arm_v(&w, WC_UNLOCK, "READY", 3000, 10000, K, 1000) == WC_R_SEEN && wc_arm_v(&w, WC_UNLOCK, NULL, 3000, 10000, K, 1000) == WC_R_SEEN, "the page must have shown the lock"); T(wc_arm(&w, WC_UNLOCK, "LOCKED", K, 1000) != WC_OK, "no numbers: no code");
     T(wc_arm_v(&w, WC_UNLOCK, "LOCKED", 3000, 10000, K, 1000) == WC_OK && wc_confirm(&w, WC_CLOSE, K, 1000) == WC_R_CODE && wc_confirm(&w, WC_UNLOCK, K, 1000) == WC_OK && wc_step(&w, &v, 1010) == WC_UNLOCK && w.a == 3000 && w.b == 10000, "armed, confirmed, taken, with its numbers");
-    wc_view_t x = {0}; wc_update(&x, ready(), false); const uint32_t e = x.epoch; wc_view_t l = ready(); l.locked = true; wc_update(&x, l, false); T(x.epoch == e + 1, "a lock kills an armed close");
+    wc_view_t x = {0}; wc_update(&x, ready(), false); const uint32_t e = x.epoch; wc_view_t l = ready(); l.locked = true; wc_update(&x, l, false); T(x.epoch == e + 1, "a lock kills an armed close"); l.measure = true; wc_update(&x, l, false); T(x.epoch == e + 2, "so does a measurement coming due"); { wc_view_t y = ready(); y.measure = true; T(wc_check(&y, WC_UNLOCK) == WC_OK && wc_check(&y, WC_CLOSE) == WC_OK, "due after five healthy openings: taken without a lock, closing goes on"); y.measure = false; y.locked = true; T(wc_check(&y, WC_UNLOCK) == WC_R_NOT_LOCKED, "nothing due: refused"); }
     uint32_t q = 7; static const struct { const char *s; uint32_t v; } G[] = {{"4", 4000}, {"4.05", 4050}, {"4,05", 4050}, {"0.4", 400}, {"10", 10000}, {"999999.999", 999999999}, {"0", 0}, {"04.5", 4500}};
     for (size_t i = 0; i < sizeof G / sizeof *G; i++) T(wc_milli(G[i].s, &q) && q == G[i].v, "a plain number");
     q = 7;

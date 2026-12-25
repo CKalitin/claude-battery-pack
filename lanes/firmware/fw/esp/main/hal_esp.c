@@ -221,7 +221,7 @@ static TaskHandle_t s_wdt_task;                                           /* the
 void hal_wdt_start(void) { s_wdt_task = xTaskGetCurrentTaskHandle(); esp_task_wdt_add(NULL); }
 void hal_wdt_pause(bool p) { if (!s_wdt_task) return; if (p) esp_task_wdt_delete(NULL); else { esp_task_wdt_add(NULL); esp_task_wdt_reset(); } }   /* only around Wi-Fi start, with every output off */
 void hal_wdt_feed(void) { if (s_wdt_task && xTaskGetCurrentTaskHandle() == s_wdt_task) esp_task_wdt_reset(); }
-void hal_wdt_rest(void) { hal_wdt_feed(); vTaskDelay(2); }                 /* between two flash erases (up to 500 ms each): the idle task is watched too and runs only while this one waits. 2 ticks, 1 can be 0 ms. Outputs off only */
+void hal_wdt_rest(void) { uint8_t v; hal_wdt_feed(); bq_rd(0x62, &v); vTaskDelay(2); }                 /* between two flash erases (up to 500 ms each): the idle task is watched too and runs only while this one waits. 2 ticks, 1 can be 0 ms. Outputs off only. The read is for the BQ: its host watchdog (bq76952.md 7.4) opens after 2 s without a word, and a switch-off makes several writes in a row */
 static void h_delay(void *c, int ms) {                                     /* self-test waits: fed in 100 ms pieces, so a long wait is not a hang but a stuck one still is */
     (void)c; while (ms > 0) { const int k = ms > 100 ? 100 : ms; hal_wdt_feed(); vTaskDelay(pdMS_TO_TICKS(k) ? pdMS_TO_TICKS(k) : 1); ms -= k; } hal_wdt_feed();
 }
