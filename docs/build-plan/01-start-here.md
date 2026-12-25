@@ -68,7 +68,7 @@ In this order. None of it needs a parcel that hasn't come.
 6. With a bench supply: the inverter alone (8.3, 8.4) and the shunt (8.8).
 7. Look at the plug on the shunt's own cable and note how many ways it has, 8 or 10 (6.23).
 8. Open the fuse parcel from Fisheries Supply if it has come (4.5). The pack can't be finished without its three fuses.
-9. When DigiKey's parcel is here: trial crimps with pull tests (6.1 to 6.5). Every later cable depends on them.
+9. When DigiKey's parcel is here: trial crimps with pull tests (6.1 to 6.5), the same week. Every later cable depends on them, and a failed Powerpole sample (6.5) means waiting days for other wire or a cable shop.
 
 ### How to read a step
 
