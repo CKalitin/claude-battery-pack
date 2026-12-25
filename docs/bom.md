@@ -4,7 +4,7 @@
 
 ## 1. SendCutSend (sponsorship cap 2,000): live cart 2026-12-04, from `cad/bom_v17.py`
 
-**Superseded for ordering:** the current cart is `versions/v17-option-d/bom.md`: 23 lines, USD 1,913.94, read live 2026-12-24. The table below is the 4 Dec quote, kept as history. The front plate is now 618 round holes with no charge slot (MB-57).
+**Superseded for ordering:** the current cart is `versions/v17-option-d/bom.md`: 23 lines, USD 1,913.91, read live 2026-12-24. The table below is the 4 Dec quote, kept as history. The front plate is now 618 round holes with no charge slot (MB-57).
 
 | Part | Qty | Each | Total | Basis | |
 |---|---|---|---|---|---|

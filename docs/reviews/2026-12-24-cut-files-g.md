@@ -121,7 +121,7 @@ Scope: `versions/v17-option-d/scs_dxf/` bus_A, bus_B, bus_C, bus_mod_in, g10_bay
 
 
 # What was done about it (main-battery, 24 Dec 2026, 17:30 Vancouver)
-- **MAJOR 1:** `KEY_Z = (236.9, 255.0, 262.8)`; the fuse housing's set-back in `lib.py` is now 0.7. New check in `clearance_v17.py`: key at least 1.2 mm under the housing, with the old key as a control that must fail. Full check running; the cart still holds the old key until it is swapped.
+- **MAJOR 1:** `KEY_Z = (236.9, 255.0, 262.8)`; the fuse housing's set-back in `lib.py` is now 0.7. New check in `clearance_v17.py`: key at least 1.2 mm under the housing, with the old key as a control that must fail. The cart holds the new key (v17i_g10_key) since 17:25; full check running.
 - **MINOR 1:** the model's bus_C now has its round hole on the last cell, and `clearance_v17.py` compares it with a bus_A turned over. Still not ordered: a second bus_A goes there.
 - **MINOR 2:** ordered as is.
 - **MINOR 3:** `bom.md` regenerated at the live cart prices.
