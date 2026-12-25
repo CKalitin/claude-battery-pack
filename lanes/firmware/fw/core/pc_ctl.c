@@ -7,7 +7,7 @@ static void view(ctl_t *c, const ctl_in_t *in) {
     int mn = 0; if (in->sample_ok) { mn = in->cell_mv[0]; for (int i = 1; i < 4; i++) if (in->cell_mv[i] < mn) mn = in->cell_mv[i]; }
     wc_view_t n; memset(&n, 0, sizeof n);
     n.cls = wc_class(c->core->state); n.core_fault = c->core->state == PC_FAULT ? c->core->fault : E_NONE; n.st_latched = c->r->latched; n.st_fault = c->r->latched ? c->r->fault : E_NONE;
-    n.ota_busy = in->ota_busy; n.ota_unverified = in->ota_unverified; n.off_pending = in->off_pending; n.job = in->job; n.jobs = in->jobs; n.btn_down = in->btn_down;
+    n.ota_busy = in->ota_busy; n.ota_unverified = in->ota_unverified; n.off_pending = in->off_pending; n.job = in->job; n.jobs = in->jobs; n.locked = in->locked; n.step_a = in->step_a; n.again = in->again; n.soc_pct = in->soc_pct; n.t_min_dc = in->t_min_dc; n.btn_down = in->btn_down;
     n.close_ok = ctl_close_allowed(c->h, c->r); n.min_cell_mv = mn;
     wc_update(&c->view, n, in->ev != BTN_NONE);
 }
@@ -32,7 +32,7 @@ ctl_out_t ctl_tick(ctl_t *c, const ctl_in_t *in, const ctl_io_t *io) {
     if (got) {
         if (c->res.set) { wc_done(c->wc, c->res.ok, c->res.why); c->res.set = false; }
         open = c->wc->phase == WC_PENDING && c->wc->cmd == WC_OPEN;   /* confirmed, not yet acted on: nothing closes in this tick (review 3 m2) */
-        w = wc_step(c->wc, &c->view, in->now_ms);
+        w = wc_step(c->wc, &c->view, in->now_ms); if (w != WC_NONE) { c->a = c->wc->a; c->b = c->wc->b; }
     }
     if (in->ev != BTN_NONE || in->now_ms - c->kept_t >= WC_PEND_MS) c->kept = false;   /* any newer event drops a waiting close */
     const bool again = c->kept && !in->btn_down;                     /* only ever a close, never while the button is down again */
@@ -48,7 +48,7 @@ ctl_out_t ctl_tick(ctl_t *c, const ctl_in_t *in, const ctl_io_t *io) {
     o.closing = go && c->core->state != PC_READY && c->core->state != PC_FAULT;
     if (w == WC_CLOSE) result(c, o.closing, o.closing ? "closing: precharge started" : ota ? wc_ref_name(WC_R_OTA) : c->core->why);   /* core->why: the guard's own reason */
     if (w == WC_OPEN) result(c, q.off, q.off ? "opening" : wc_ref_name(WC_R_NOT_CLOSED));
-    if (w == WC_CLEAR) { c->clr = true; c->clr_t = in->now_ms; c->clr_epoch = c->view.epoch; }
+    if (w >= WC_CLEAR) { c->todo = w; c->clr_t = in->now_ms; c->clr_epoch = c->view.epoch; }
     return o;
 }
 
@@ -72,12 +72,13 @@ bool ctl_clears(ctl_t *c, const ctl_in_t *in, uint8_t inputs, st_cmd_t k, const 
     bool done = false; const char *why = "";
     const uint32_t l = c->lng; c->lng = 0;
     if (l && l == faults(c)) { done = clear(c, inputs, k, io, &why); io->say(io->ctx, "button", done, why); }
-    if (c->clr) {                                                    /* everything is checked again here; a button event in this pass wins */
-        c->clr = false; view(c, in);
-        const wc_ref_t w = wc_still(&c->view, c->clr_epoch, WC_CLEAR, c->clr_t, in->now_ms); why = wc_ref_name(w);
-        const bool ok = !done && w == WC_OK && clear(c, inputs, k, io, &why);
+    if (c->todo != WC_NONE) {                                                    /* everything is checked again here; a button event in this pass wins */
+        const wc_cmd_t q = c->todo; c->todo = WC_NONE; view(c, in);
+        wc_ref_t w = wc_still(&c->view, c->clr_epoch, q, c->clr_t, in->now_ms); if (w == WC_OK) w = wc_numbers(&c->view, q, c->a, c->b);
+        why = wc_ref_name(w);
+        const bool ok = !done && w == WC_OK && (q == WC_CLEAR ? clear(c, inputs, k, io, &why) : io->act(io->ctx, q, c->a, c->b, &why));
         io->lock(io->ctx, true); wc_done(c->wc, ok, why); io->unlock(io->ctx);   /* answered only now, with the job claimed */
-        io->say(io->ctx, "web", ok, why); done |= ok;
+        io->say(io->ctx, "web", ok, why); done |= ok && q == WC_CLEAR;
     }
     return done;
 }
@@ -103,6 +104,9 @@ int ctl_http(const ctl_http_t *q, bool confirm, size_t len, char *o, size_t n) {
     body[len] = 0;
     if (!ctl_field(body, "cmd", cmd, sizeof cmd) || !ctl_field(body, confirm ? "code" : "seen", arg, sizeof arg)) return answer(o, n, 400, "refused", wc_ref_name(WC_R_BAD));
     if (confirm) { const int r = q->confirm(cmd, arg, &why); return r == 0 ? answer(o, n, 200, "note", why) : r == 2 ? answer(o, n, 202, "note", why) : answer(o, n, 409, "refused", why); }
-    if (q->arm(cmd, arg, code, &why)) return answer(o, n, 409, "refused", why);
+    uint32_t a = 0, b = 0;
+    if (!strcmp(cmd, "step")) { char y[12]; if (!ctl_field(body, "a", y, sizeof y) || !wc_milli(y, &b)) return answer(o, n, 400, "refused", wc_ref_name(WC_R_BAD)); }
+    if (!strcmp(cmd, "unlock")) { char x[12], y[12]; if (!ctl_field(body, "mv", x, sizeof x) || !ctl_field(body, "a", y, sizeof y) || !wc_milli(x, &a) || !wc_milli(y, &b)) return answer(o, n, 400, "refused", "type the millivolts and the amperes as plain numbers, such as 4.05 and 10"); }
+    if (q->arm(cmd, arg, a, b, code, &why)) return answer(o, n, 409, "refused", why);
     snprintf(o, n, "{\"ok\":true,\"code\":\"%s\",\"valid_s\":%u}", code, (unsigned)(WC_ARM_MS / 1000)); return 200;
 }

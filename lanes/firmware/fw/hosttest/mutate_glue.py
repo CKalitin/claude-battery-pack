@@ -13,9 +13,14 @@ L = []
 # ---- the reviewer's 44, in the words of today's source ----
 m("R", M, "watchdog never started", "    hal_wdt_start();  ", "    ")
 m("R", M, "DSG fault not passed to the core", "s_bq_dsg = q == ST_BQ_DSG_FAULT;", "s_bq_dsg = false;")
+m("R", M, "relay drop not explained in its own pass (FW-11)", "if (s_core.chg_on && !x.rly_driven && !s_bq_chg) {", "if (0) {")
+m("R", M, "relay drop: the status read isn't given to the core", "x.bq_any = s_bq_any; x.bq_chg_stop = s_bq_chg;   /* no cause", "   /* no cause")
 m("R", M, "CHG stop not passed to the core", "s_bq_chg = q == ST_BQ_CHG_STOP;", "s_bq_chg = false;")
 m("R", M, "unread Safety Status counts as OK", ": ST_BQ_DSG_FAULT;", ": ST_BQ_NONE;")
-m("R", M, "E_X2 never shuts down (loop)", "if (shut_edge(&h, x2, al_ok)) h.bq_shutdown(h.ctx);", "(void)x2;")
+m("R", M, "E_X2 never shuts down (loop)", "else if (st_x2_step(&s_shut, &h, al_ok, now_ms())) h.bq_shutdown(h.ctx);", "")
+m("R", M, "E_X2: REG2 off only after the log", "if (x2 && !(h.inputs(h.ctx) & IN_SNS_GV14)) h.reg2(h.ctx, false);", "")
+m("R", M, "E_X2: the coil comes back for up to a second", "if (i % 10 == 9 && x2 && !(h.inputs(h.ctx) & IN_SNS_GV14)) early = true;", "")
+m("R", M, "REG2 stays off after a clear", "hal_bq_balance(0); h.reg2(h.ctx, true);", "hal_bq_balance(0);")
 m("R", M, "core E_X2 ignored for shutdown", " || (s_core.state == PC_FAULT && st_needs_bq_shutdown(s_core.fault))", "")
 m("R", M, "alert no longer masks relay and Q901", "if (alert) o.outs &= (uint8_t)~(OUT_Q901 | OUT_CHG_RLY_EN);", "")
 m("R", M, "alarm mask not re-asserted", "        hal_bq_alarm_mask();                                                    /* re-assert", "        /* re-assert")
@@ -57,7 +62,7 @@ m("R", W, "update: start guard dropped", "if (bms_ota(0, authed, len, &why) != O
 m("R", W, "self-test without the token", "if (!authed_req(q)) {", "if (0) {")
 # ---- own: main.c ----
 m("H", M, "relay and Q901 let through on an unread ALERT", "if (alert) x.bq_any = true;", "")
-m("H", M, "core not told of a standing BQ bit", "s_bq_any = !al_ok || ss[0] || ss[1] || ss[2];", "s_bq_any = false;")
+m("H", M, "core not told of a standing BQ bit", "s_bq_any = !*read_ok || ss[0] || ss[1] || ss[2];", "s_bq_any = false;")
 m("H", M, "stack voltage from LOAD+", ".stack_mv = sm.pack_mv,", ".stack_mv = sm.load_mv,")
 m("H", M, "LOAD+ from the stack", ".load_mv = sm.load_mv,", ".load_mv = sm.pack_mv,")
 m("H", M, "cell 4 not looked at", "for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i];", "for (int i = 0; i < 4; i++) x.cell_mv[i] = sm.cell_mv[i & 1];")
@@ -73,8 +78,8 @@ m("H", M, "pump runs on after the precharge", "if (s_pumping && !pre) h->set(h->
 m("H", M, "balancing not stopped by an output change", "if (hal_bq_balance(0)) want = 0;", "", "on", "the mask is chosen again within 1 s, and the BQ stops by itself on every fault other than COV")
 m("H", M, "balancing without the shunt", "|| !sh || alert", "|| alert")
 m("H", M, "failed boot test still arms the core", "    boot_test(&h, &r); hal_wdt_feed();", "    boot_test(&h, &r); r.latched = false; hal_wdt_feed();")
-m("H", M, "no SHUTDOWN at the start", "if (shut_edge(&h, true, true)) h.bq_shutdown(h.ctx); }", "}", "on off", "the loop does it, after Wi-Fi has started (some seconds); DDSG is held low until then (the scenario boot_parts allows it)")
-m("H", M, "RST_SHUT edges not rationed", "return st_shut_edge(&s, want, bq_ok, !(h->inputs(h->ctx) & IN_SNS_GV14), hal_button(), now_ms());", "(void)s; (void)bq_ok; (void)h; return want;")
+m("H", M, "no SHUTDOWN at the start", "if (st_x2_step(&s_shut, &h, true, now_ms())) h.bq_shutdown(h.ctx); }", "}", "on off", "the loop does it, after Wi-Fi has started (some seconds); DDSG is held low until then (the scenario boot_parts allows it)")
+m("H", M, "RST_SHUT edges not rationed", "return st_shut_edge(&s_shut, want, bq_ok, !(h->inputs(h->ctx) & IN_SNS_GV14), hal_button(), now_ms());", "(void)bq_ok; (void)h; return want;", "on off", "only the switch-off still uses it; a second edge matters in soft shutdown, which this model lacks: selftest/test_host.c has those cases")
 m("H", M, "Safety Status ignored in the core-off build", "if (q == ST_BQ_DSG_FAULT) dsg_fault = true;", "if (0) dsg_fault = true;", "off")
 m("H", M, "ALERT not polled between the seconds", "!= E_NONE || hal_bq_alert()) early = true;", "!= E_NONE) early = true;")
 m("H", M, "close allowed during an update", "static bool io_close_begin(void *c) { if (s_ota_busy) return false;", "static bool io_close_begin(void *c) {", "on", "NOT harmless on the chip, not testable here: the web server may run on the other CPU and set busy between ctl_tick's test and the close; only this line, under the lock, closes that race. The model has one CPU. check_glue.py holds the line in place")
@@ -226,6 +231,27 @@ OK["sample failure hidden"] = "the 100 ms link check and the monitor latch E_SPI
 OK["balancing runs in a fault"] = "the end of the same line refuses every state but READY and CLOSED, FAULT included; without both it is caught"
 OK["balancing during precharge and opening"] = "every output change stops it for a second, longer than the precharge states hold one output; opening over 400 A is refused by the current limit; FAULT is covered by the first word of the line"
 OK["self-test latch not passed to the core"] = "the next line does it for a running core, and pc_ctl refuses a close over a latch; without both it is caught"
+# ---- contactor lock (round 6 N) ----
+m("H", M, 'lock: not given to the core', '.locked = s_lock.b.on, ', '.locked = false, ')
+m("H", M, 'lock: the page may ask for a close', 'i.locked = s_lock.b.on;', 'i.locked = false;')
+m("H", M, 'lock: nothing watched', 'pc_lock_step(&s_lock, &li, &s_feeding);', '')
+m("H", M, 'lock: not stored', 'pc_lock_saved(&s_lock, lock_save(pc_lock_seal(&s_lock.b)), now_ms());', 'pc_lock_saved(&s_lock, true, now_ms());')
+m("H", M, 'lock: not logged', 'st_log_add(&s_lg, now_ms() / 1000, E_GV_CHG, s_lock.b.v);', '')
+m("H", M, 'lock: a lost record counts as a new board', 'k == KEEP_NEVER)', 'k != KEEP_OK)')
+m("H", M, "lock: a crash isn't looked at", 'pc_lock_restart(&s_lock, &s_feeding);', '')
+# ---- first-use steps and 8 h of charging (round 6 C, D, O) ----
+m("H", M, "step: not given to the core", ".step_a = s_step,", ".step_a = 175,")
+m("H", M, "step: starts at 80 A", "s_step = PC_STEP_MIN_A;   ", "s_step = 80;   ")
+m("H", M, "step: a change isn't logged", "step_log(s_step, was, 0);", "")
+m("H", M, "step: the page is not told", "i.step_a = s_step;", "i.step_a = 40;")
+m("H", M, "step: the coldest sensor isn't given", "i.soc_pct = soc_pct();", "i.soc_pct = 90;")
+m("H", M, "8 h: count not loaded", "s_core.chg_ms = pc_hours_load(", "(void)pc_hours_load(")
+m("H", M, "8 h: a start isn't marked in use", "hours_save(PC_HOURS_IN_USE); }\n", "}\n")
+m("H", M, "8 h: count not saved at switch-off", "hours_save(s_core.chg_ms);", "")
+m("H", M, "8 h: no RAM copy", "pc_hours_note(&s_hours, s_core.chg_ms);", "")
+m("H", M, "8 h: Charge again does nothing", "s_core.chg_ms = 0; pc_hours_note", "pc_hours_note")
+m("H", M, "8 h: the page can't ask", "i.again = s_core.chg_ms >= PC_CHG_MAX_MS;", "i.again = false;")
+m("H", M, "sum trip: no gap in the log", "? s_core.gap_mv : 0,", "? 0 : 0,")
 def edits(k):
     out = {}
     for q in PAIR.get(L[k][2], [L[k][2]]):

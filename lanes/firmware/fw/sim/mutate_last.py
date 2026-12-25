@@ -17,6 +17,7 @@ M += [("core/pc_last.h", "PC_LAST_OK_MS 60000u", "PC_LAST_OK_MS 50000u"), ("core
       ("core/pc_live.c", " && p->state != PC_FAULT && !x->st_latched) {", " && !x->st_latched) {"), ("core/pc_live.c", " && p->state != PC_FAULT && !x->st_latched) {", " && p->state != PC_FAULT) {"), ("core/pc_live.c", "pc_last_fuse(c) ?", "c ?"),
       ("core/pc_live.c", ": is_open(p) && s_up)", ": false)"), ("core/pc_live.c", ": is_open(p) && s_up)", ": is_open(p))"), ("core/pc_live.c", "if (in->sample_ok || !is_open(p)) s_up", "s_up"), ("core/pc_live.c", "if (in->sample_ok || !is_open(p)) s_up", "if (in->sample_ok && is_open(p)) s_up"),
       ("core/pc_live.c", "in->sample_ok ? bus_up(p, in) : is_open(p) && s_up", "is_open(p) && s_up"), ("core/pc_live.c", "if (in->sample_ok) ADD(\",\\\"load_v", "if (1) ADD(\",\\\"load_v")]   # a lost reading and the weld warning; LOAD+ on the page
+M += [("core/pc_live.c", "c == E_X2 || c2 == E_X2 ?", "c == E_X2 ?"), ("core/pc_live.c", "c == E_X2 || c2 == E_X2 ?", "c2 == E_X2 ?"), ("core/pc_live.c", "c == E_RLY || c2 == E_RLY ?", "c == E_RLY ?"), ("core/pc_live.c", "c == E_RLY || c2 == E_RLY ?", "c2 == E_RLY ?"), ("core/pc_live.c", "p->no_close && p->state == PC_READY", "p->no_close")]   # stuck relay or coil; why a close didn't happen
 bad = []
 for f, a, b in [(None, "", "")] + M:                      # first the unchanged code: it must pass
     d = tempfile.mkdtemp(); [shutil.copytree(os.path.join(F, k), d + "/" + k, ignore=shutil.ignore_patterns("test_last", "test_live", "__pycache__")) for k in ("core", "sim", "selftest")]

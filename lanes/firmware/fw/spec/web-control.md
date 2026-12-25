@@ -7,6 +7,11 @@
 2. **Close:** only from READY, and never while the lid button is pressed (raw or debounced reading). The core's guard decides; the page shows its reason when it refuses.
 3. **Open:** whenever the contactor is closed or closing. Opening is the safe direction, so the state counter below does not apply to it and a lid-button event doesn't cancel it; the code, its 12 s, the 300 ms limit and the rules do. Same order as the button (charger relay, inverter, contactor).
 4. **Clear:** clears both latches (the core's and the self-test's), so the rules apply to both. E_X2 never (power cycle only); E_BQ only with every cell ≥ 3.00 V; the contactor open, everything off and read back off. The self-test's job is claimed before anything is cleared: if an update holds it, the clear is refused and the fault stays. A full boot self-test follows. A clear never closes: closing is a new request.
+4a. **Three more commands (2026-12-25), same two steps and the same rules.** None of them closes or opens anything.
+   - `step`, `a=<A>`: the first-use current step (runtime-safety.md §8). Only from READY. One step up, or any lower one. `seen` = the present step, e.g. `40`. 175 A is checked (charge known, 20 %, 0 °C) when armed and again when it is done.
+   - `again`: another 8 h of charging (§6). In READY or while closed, no fault, only while charging waits for it. `seen` = `WAIT`.
+   - `unlock`, `mv=<mV>&a=<A>`: the locked contactor, with its bench measurement (§5a). Only from READY. `seen` = `LOCKED`. Up to 3 decimals, with a point (the page turns a comma into one). Values out of range are refused and it stays locked. A refused measurement is told on the page, not logged.
+   - A change of step, lock or charge wait also makes older codes invalid.
 5. **Authentication:** header `X-BMS-Token`, the same token and the same lockout as `/api/ota` and `/selftest` (5 wrong: 60 s). A placeholder token, or one shorter than 16 characters, switches website control off. Open also needs the token. Opening without one would be safer in an emergency, but it would let anyone on the Wi-Fi cut the power, and one rule is simpler. The lid button always opens.
 6. **What the lid button does** (`ctl_button`, `ctl_tick` in `core/pc_ctl.c`; ⚠️ the 1 s is a default):
    - **While the pack is closing or closed, a press opens it at once**, on going down (30 ms debounce, 40 ms in the 10 ms loop), whatever its length. Letting go adds nothing. Held for 10 to 30 s it also switches the pack off, on release, as before.
@@ -45,7 +50,7 @@
 - **Losing Wi-Fi after a close doesn't open the contactor.** The button behaves the same way, and the pack protects itself without the website.
 - **Log:** the console prints each close, open and clear with `web` or `button`. ⚠️ Open: they are not in the stored log. That log holds 32 faults, a short press shows its newest entry, and its flash write stalls both cores.
 - **Button path changed so that both follow §7:** before, a long press on a fault latched only in the core (for example E_PRE) went back to READY with no self-test, no E_BQ cell check and no check that the outputs were off. Now every clear does all three.
-- Builds with the core off (the default) refuse all three commands.
+- Builds with the core off (the default) refuse every command.
 
 ## Risks that remain
 - **A button contact that chatters every 10 to 30 ms never passes the 30 ms debounce,** so it can't open the pack (nor close it). But if a contact only chatters during a hold and then touches solidly for under 1.5 s, that counts as a short press and closes on release (after 1 s of rest). It takes a damaged switch or lead. The website, auto-off and the protection still open it. Bench item below.

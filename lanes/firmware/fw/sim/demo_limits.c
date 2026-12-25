@@ -8,7 +8,7 @@ static int start_of_false_gate(double cap, bool fuse_open, int *mv_after) {   /*
         if (trip && lowest < 0) { lowest = mv; *mv_after = after; } }
     return lowest;   /* the self-test ran with the default bus */
 }
-static pc_in_t healthy(const rig_t *g) { return (pc_in_t){.now_ms = g->s.now_ms, .sample_ok = true, .cell_mv = {3200, 3200, 3200, 3200}, .stack_mv = 12800, .load_mv = 12800, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .soc_pct = 50, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .current_ma = 50000}; }
+static pc_in_t healthy(const rig_t *g) { return (pc_in_t){.now_ms = g->s.now_ms, .sample_ok = true, .cell_mv = {3200, 3200, 3200, 3200}, .stack_mv = 12800, .load_mv = 12800, .shunt_ok = true, .x2_low = true, .selftest_ok = true, .step_a = 175, .soc_pct = 50, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .current_ma = 50000}; }
 int main(void) {
     printf("X1: healthy fuse, LOAD+ partly charged at the close request (B+ from the simulator):\n");
     const double C[] = {0.0005, 0.001, 0.0022, 0.0047}; for (int i = 0; i < 4; i++) { int a = 0; const int s = start_of_false_gate(C[i], false, &a); printf("  %.1f mF: false E_PRE_OPEN from %.1f V up (LOAD+ then reads %.1f V)\n", C[i] * 1000, s / 1000.0, a / 1000.0); }

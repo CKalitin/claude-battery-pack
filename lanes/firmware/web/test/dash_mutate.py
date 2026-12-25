@@ -4,6 +4,15 @@ import os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE=os.path.dirname(os.path.abspath(__file__)); SRC=open(os.path.join(HERE,"../dashboard/index.html")).read()
 M=[   # part, check that must fail (start of its text), old text, new text
+("first","390 step in the main view",'e.hidden=!k;','e.hidden=true;'),
+("first","390 lock said",'classList.toggle("show",!!l)','classList.toggle("show",false)'),
+("first","first stopped","NEAR=.9","NEAR=.95"),
+("first","first stopped","low=k&&d.limit_a<d.step_a","low=false"),
+("first","390 another step closes the question",'+ "/" + d.step_a',''),
+("first","first stopped",'.replace(",", ".")',''),
+("first","390 up: sent","{a: String(L.step_next_a)}",'{a: "120"}'),
+("first","first stopped",'d.no_close&&!(d.lock','0&&!(d.lock'),
+("first","390 8 h: said","if(d.charge_time&&d.charge_time.wait)","if(0)"),
 ("pointer","pointer's time at 360",'q>bb.x?"none":""','q>bb.x?"":""'),
 ("pointer","pointer gone at","e.style.display=bb&&p<bb.x+bb.width&&q>bb.x?\"none\":\"\";","if(bb&&p<bb.x+bb.width&&q>bb.x)e.style.display=\"none\";"),
 ("measured","a day with little energy","kwh=v=>v<100?","kwh=v=>v<0?"),

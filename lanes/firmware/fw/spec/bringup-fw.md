@@ -107,7 +107,7 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
 5. LOAD+ after each gate pulse: neither the serial log nor `/status` shows it. Collect the up to 8 values in the core tick and print them after the gate has ended.
 6. Insulation monitor: read the ADC in the pack build, store `imd_r0`, raise the alarm (bring-up step 25, blocked until then). pcb's nominal ratio 0.3125, band 0.02.
 
-7. Open-fuse gate with a partly discharged bus: if LOAD+ sits just under B+ − 2 V, one pulse lifts it over that line and gives a false E_PRE_OPEN (12.8 V: from about 7.4 V up at 0.5 mF, from about 10.6 V up at 4.7 mF). It fails safe, but would latch a fault on a normal re-close soon after opening. Reproduced in the simulator (`make demo` in fw/sim; 13.2 V: from 7.9 V up at 0.5 mF, 11.0 V at 4.7 mF); not fixed, options with firmware. Was planned: judge the rise per pulse instead of the level, if that is safe.
+7. Open-fuse gate with a partly discharged bus: **done 2026-12-25** (X1, runtime-safety.md §4 guard 6). If the first pulse lifts a bus that held over 3.0 V past B+ − 2 V but not up to B+ − 0.3 V, the close is refused without a latch and the page says why and when to try again. It never closes on that evidence. ⚠️ Bench: the voltage range where this happens (calculated: from 7.9 V up at 0.5 mF, 11.0 V at 4.7 mF, pack at 13.2 V).
 8. From pcb's bring-up review (message 1702, 2026-12-24):
    - With item 5, also print "gate skipped" when LOAD+ is above B+ − 2 V with the bleed on.
    - Bench check 16 (open fuse): boot with F202 in, pull it after the self-test, wait 2 s, ask for a close, expect E_PRE_OPEN. Booted with F202 out, P3 fails first and the gate is never reached.
@@ -122,7 +122,7 @@ Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack
    - Host tests of the ESP-side files catch every removal of a safety-relevant line. **Not fully met** (2026-12-25): every removal in `hosttest/mutate_glue.py` is caught or has a written reason, but that list is chosen by hand. Not testable on the host: the race between the web server on one CPU and a close on the other (`io_close_begin`), and anything that depends on real timing. `safe_off` in IRAM is checked on the built image (`esp/check_iram.py`, run by `mkbuild.sh`).
    - The burst budget survives open, close and restart (done in the core: runtime-safety.md §8, `sim/test_core.c`).
    - The opening time after a crash is measured on the bench (runtime-safety.md §11).
-   - Today's 157 A cap (the charge level is passed as unknown) is not raised until main-battery's temperature run 13.11 (inverter idle, no airflow) has passed at 150 A.
-   - The continuous limit stays one constant (`PC_CONT_A`): Chris may lower it after that run. The model gives about 140 A without airflow.
+   - The 175 A step must not be used until main-battery's temperature run 13.11 (inverter idle, no airflow) has passed at 150 A.
+   - The highest step can be lowered after that run (`STEPS` in core/pack_core.c). The model gives about 140 A without airflow.
 12. LOAD+ against B+ (2026-12-25): B+ is now the sum of the cells, and `load_off` takes out the PACK reading's error. Without it, an error over about 0.3 V makes a healthy pack refuse or end in E_PRE (runtime-safety.md §4): measure it on every board before the pack image. Limits unchanged.
 13. Cells against the stack reading (2026-12-25): note the sum of the cells minus the stack reading on every board at rest (`adc` prints both), and at full inverter load over at least 10 min. The pack opens with E_SPI when they are over 0.6 V apart for 1 s. At rest over 0.5 V: a fault, find it. Under load the largest gap should stay well below 0.6 V ⚠️ (inverter ripple, runtime-safety.md §4).

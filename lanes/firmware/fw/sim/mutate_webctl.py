@@ -26,19 +26,22 @@ M += [("if (w->armed != WC_NONE && age(now, w->arm_ms) >= WC_ARM_MS) w->armed = 
       ("(e == BTN_SHORT || web == WC_CLOSE)", "(e == BTN_SHORT || web != WC_NONE)"), (" && !idle_off && !off_pending", " && !off_pending"), (" && !off_pending && !unverified", " && !unverified"), (" && !unverified && !ota", " && !ota"), (" && !unverified && !ota", " && !unverified"),
       ("|| web == WC_OPEN) && (k", ") && (k"), ("web == WC_OPEN) && (k == WC_S_CLOSING || k == WC_S_CLOSED);", "web == WC_OPEN);"), ("idle_off || web == WC_OPEN", "web == WC_OPEN"), ("(held || ", "("), ("(held || ", "(e == BTN_SHORT || e == BTN_OFF || "), ("k == WC_S_CLOSING || ", ""), (" || k == WC_S_CLOSED);", ");"), ("k == WC_S_CLOSED);", "k == WC_S_CLOSED || k == WC_S_OPENING);"),
       ("!w->have || ", ""), ("(uint32_t)(now - w->v_ms) >= WC_VIEW_MS || ", ""), ("|| w->phase != WC_IDLE ? WC_R_BUSY", "? WC_R_BUSY"),
-      ("if ((r = wc_check(&w->v, c)) != WC_OK) return r;\n    char must", "char must"), ("(!seen || strcmp(seen, must) != 0)", "(seen && strcmp(seen, must) != 0)"), ("if (c != WC_OPEN && (!seen || strcmp(seen, must) != 0)) return WC_R_SEEN;", ""), ("if (c == WC_CLEAR) wc_seen(&w->v, must);", ""),
+      ("if ((r = wc_check(&w->v, c)) != WC_OK) return r;\n    char must", "char must"), ("(!seen || strcmp(seen, must) != 0)", "(seen && strcmp(seen, must) != 0)"), ("if (c != WC_OPEN && (!seen || strcmp(seen, must) != 0)) return WC_R_SEEN;", ""), ("if (c == WC_CLEAR) wc_seen(&w->v, must);", "if (c == WC_CLEAR) ;"),
       ("w->armed != c || ", ""), ("w->code != code || ", ""), (" || (uint32_t)(now - w->arm_ms) >= WC_ARM_MS) return WC_R_CODE;", ") return WC_R_CODE;"), ("return WC_R_CODE;   /*", "{ w->armed = WC_NONE; return WC_R_CODE; }   /*"),
       ("w->armed = WC_NONE;                                              /* used", "/* used"), ("wc_ref_t r = fresh(w, now); if (r != WC_OK) return r;\n    if (c != WC_OPEN && w->arm", "wc_ref_t r;\n    if (c != WC_OPEN && w->arm"),
       ("if (c != WC_OPEN && w->arm_epoch != w->v.epoch) return WC_R_CHANGED;", ""), ("if ((r = wc_check(&w->v, c)) != WC_OK) return r;\n    w->phase", "w->phase"),
       ("if (dt < WC_PEND_MS) return WC_WAIT;", "return WC_WAIT;"), ("if (dt < WC_RES_MS) return WC_WAIT;", ""), ("w->ok ? WC_ACCEPTED : WC_REFUSED", "WC_ACCEPTED"), ("w->phase = WC_IDLE; return r;", "return r;"),
       ("void wc_cancel(wc_t *w) { w->armed = WC_NONE;", "void wc_cancel(wc_t *w) {"), ("if (w->phase == WC_PENDING) finish(w, false, wc_ref_name(WC_R_CHANGED));", ""), ("if (w->phase == WC_PENDING) finish(w, false, wc_ref_name(WC_R_CHANGED));", "finish(w, false, wc_ref_name(WC_R_CHANGED));")]
+M += [("s != pc_step_a(s) || ", ""), ("|| s == v->step_a ", ""), (" || s > pc_step_next(v->step_a)", ""), ("b % 1000 ? 0 : ", ""), ("v->soc_pct < 20", "v->soc_pct < 19"), ("v->soc_pct < 20 || ", ""), (" || v->t_min_dc < 0) ?", ") ?"), ("return s == 175 && ", "return s >= 150 && "),   # round 6 C, D, N
+      ("if (c == WC_STEP) return faulted ? WC_R_FAULT : v->cls != WC_S_READY ? WC_R_ACTIVE : WC_OK;", "if (c == WC_STEP) return faulted ? WC_R_FAULT : WC_OK;"), ("if (c == WC_STEP) return faulted ? WC_R_FAULT : ", "if (c == WC_STEP) return "), ("!v->again ? WC_R_NOT_WAIT : ", ""), ("WC_R_NOT_WAIT : faulted ? WC_R_FAULT : WC_OK", "WC_R_NOT_WAIT : WC_OK"),
+      ("&& v->locked == n.locked ", ""), ("&& v->step_a == n.step_a ", ""), (" && v->again == n.again;", ";"), ("if ((r = wc_numbers(&w->v, c, a, b)) != WC_OK) return r;", ""), ("else if (c == WC_AGAIN) strcpy(must, \"WAIT\");", ""), ("else if (c == WC_UNLOCK) strcpy(must, \"LOCKED\");", "")]
 d = tempfile.mkdtemp(); os.makedirs(d + "/core"); os.makedirs(d + "/sim"); os.makedirs(d + "/selftest")
 for f in os.listdir(C): shutil.copy(os.path.join(C, f), d + "/core")
-for f in ("selftest.c", "selftest.h", "st_boot_aux.c", "st_boot_aux.h", "st_button.h", "st_button.c", "st_log.h", "st_web.c", "st_web.h"): shutil.copy(os.path.join(L, f), d + "/selftest")
+for f in ("selftest.c", "selftest.h", "st_boot_aux.c", "st_boot_aux.h", "st_button.h", "st_button.c", "st_log.h", "st_web.c", "st_web.h", "st_cal.h"): shutil.copy(os.path.join(L, f), d + "/selftest")
 shutil.copy(os.path.join(H, "test_webctl.c"), d + "/sim")
 def run(src):   # None = does not build, else True when the test passes
     open(d + "/core/pc_webctl.c", "w").write(src)
-    fs = ["sim/test_webctl.c", "core/pc_webctl.c", "core/pc_ctl.c", "selftest/st_web.c", "core/pack_core.c", "selftest/selftest.c", "selftest/st_boot_aux.c", "core/pc_temp.c", "selftest/st_button.c"]
+    fs = ["sim/test_webctl.c", "core/pc_webctl.c", "core/pc_lock.c", "core/pc_ctl.c", "selftest/st_web.c", "core/pack_core.c", "selftest/selftest.c", "selftest/st_boot_aux.c", "core/pc_temp.c", "selftest/st_button.c"]
     if subprocess.run(["gcc", "-std=c99", "-w", "-O1", "-I" + d + "/selftest", "-I" + d + "/core", "-o", d + "/t"] + [d + "/" + f for f in fs] + ["-lm"]).returncode: return None
     try: return subprocess.run([d + "/t"], capture_output=True, timeout=30).returncode == 0
     except subprocess.TimeoutExpired: return False

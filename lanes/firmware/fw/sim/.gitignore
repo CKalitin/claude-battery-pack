@@ -20,3 +20,4 @@ hist_empty.json
 hist_fine.json
 demo_limits
 test_weldwait
+test_lock

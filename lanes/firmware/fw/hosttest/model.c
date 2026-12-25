@@ -326,7 +326,7 @@ static void cfg_reg2_step(void) {
     if (cfg_due && T >= cfg_due) { cfg_due = 0;
         if (cfg_new) { if (!B.cfg) reg12_in = B.dm[0x236]; B.cfg = true; B.bal = 0; }
         else if (B.cfg) { B.cfg = false; B.por = false; B.enable = 0xF800; if (hw.reg12_reload || B.dm[0x236] != reg12_in) B.reg2 = (B.dm[0x236] & 0xF0) == 0xF0; t_scan = t_scan3 = T + 63 * MS; } }     /* the registers keep the values from before until the next scan */
-    if (reg2_due && T >= reg2_due) { reg2_due = 0; B.reg2 = reg2_new; }
+    if (reg2_due && T >= reg2_due) { reg2_due = 0; B.reg2 = reg2_new || hw.reg2_ignored; }
 }
 static void bq_sub(uint16_t s) {
     if (hw.gpo_fail && !B.reg2 && s >> 8 == 0x28) return;
@@ -418,10 +418,11 @@ esp_err_t adc_cali_create_scheme_curve_fitting(const adc_cali_curve_fitting_conf
 static void flash_busy(int64_t us) { flash_ops++; if (sig[S_COIL].on && sig[S_CONTACT].on) bad("flash written with the contactor closed: both cores stand still"); in_isr++; int64_t e = T + us; while (T < e) step(e - T > 100 ? 100 : e - T); in_isr--; }
 static struct { char ns[16], k[16]; uint8_t v[4096]; size_t n; } kv[80]; static int n_kv; static char hn[8][16]; static int n_hn;
 bool nvs_put(const char *ns, const char *k, const void *v, size_t n) { int i; for (i = 0; i < n_kv; i++) if (!strcmp(kv[i].ns, ns) && !strcmp(kv[i].k, k)) break; if (i == n_kv) n_kv++; snprintf(kv[i].ns, 16, "%s", ns); snprintf(kv[i].k, 16, "%s", k); memcpy(kv[i].v, v, n); kv[i].n = n; return true; }
+void nvs_del(const char *ns, const char *k) { for (int i = 0; i < n_kv; i++) if (!strcmp(kv[i].ns, ns) && !strcmp(kv[i].k, k)) kv[i].k[0] = 0; }
 esp_err_t nvs_flash_init(void) { return ESP_OK; } void nvs_close(nvs_handle_t h) { (void)h; }
 esp_err_t nvs_open(const char *ns, nvs_open_mode_t m, nvs_handle_t *h) { if (m == NVS_READONLY) { bool f = false; for (int i = 0; i < n_kv; i++) f |= !strcmp(kv[i].ns, ns); if (!f) return ESP_ERR_NVS_NOT_FOUND; } for (int i = 0; i < n_hn; i++) if (!strcmp(hn[i], ns)) { *h = (nvs_handle_t)i; return ESP_OK; } snprintf(hn[n_hn], 16, "%s", ns); *h = (nvs_handle_t)n_hn++; return ESP_OK; }
 esp_err_t nvs_get_blob(nvs_handle_t h, const char *k, void *o, size_t *n) { for (int i = 0; i < n_kv; i++) if (!strcmp(kv[i].ns, hn[h]) && !strcmp(kv[i].k, k)) { if (kv[i].n > *n) return ESP_ERR_NVS_INVALID_LENGTH; *n = kv[i].n; memcpy(o, kv[i].v, *n); return ESP_OK; } return ESP_ERR_NVS_NOT_FOUND; }
-esp_err_t nvs_set_blob(nvs_handle_t h, const char *k, const void *v, size_t n) { nvs_put(hn[h], k, v, n); flash_busy(hw.nvs_erase_us ? hw.nvs_erase_us : 500); return ESP_OK; } esp_err_t nvs_commit(nvs_handle_t h) { (void)h; nvs_commits++; return ESP_OK; }
+esp_err_t nvs_set_blob(nvs_handle_t h, const char *k, const void *v, size_t n) { if (hw.nvs_fail) return ESP_FAIL; nvs_put(hn[h], k, v, n); flash_busy(hw.nvs_erase_us ? hw.nvs_erase_us : 500); return ESP_OK; } esp_err_t nvs_commit(nvs_handle_t h) { (void)h; nvs_commits++; return ESP_OK; }
 static uint8_t hist[0x20000]; static const esp_partition_t P_HIST = {1, 0x40, 0x620000, sizeof hist, 4096, "hist", false}, P_OTA[2] = {{0, 0x10, 0x20000, 0x300000, 4096, "ota_0", false}, {0, 0x11, 0x320000, 0x300000, 4096, "ota_1", false}};
 const esp_partition_t *esp_partition_find_first(int t, int s, const char *l) { (void)l; return t == 1 && s == 0x40 ? &P_HIST : NULL; } esp_err_t esp_partition_mmap(const esp_partition_t *p, size_t o, size_t n, int m, const void **q, esp_partition_mmap_handle_t *h) { (void)p; (void)n; (void)m; *q = hist + o; *h = 1; return ESP_OK; }
 esp_err_t esp_partition_erase_range(const esp_partition_t *p, size_t o, size_t n) { (void)p; flash_busy(hw.nvs_erase_us ? hw.nvs_erase_us : 70 * MS); memset(hist + o, 0xFF, n); return ESP_OK; } esp_err_t esp_partition_write(const esp_partition_t *p, size_t o, const void *s, size_t n) { (void)p; flash_busy(500); for (size_t i = 0; i < n; i++) hist[o + i] &= ((const uint8_t *)s)[i]; return ESP_OK; }
@@ -500,6 +501,7 @@ static void pack_step(int64_t dt) {
     else {
         const double rpar = pre ? PRE_R * rb / (PRE_R + rb) : rb, vss = pre ? hw.stack * rb / (PRE_R + rb) : 0; if (pre) { const double ip = (hw.stack - hw.bus) / 1000 / PRE_R; i += ip; if (ip > 0) hw.r911_j += ip * ip * PRE_R * s; }
         hw.bus = vss + (hw.bus - vss) * exp(-s / (cap * rpar)); if (hw.bus > 9000 || hw.cc_always) hw.bus -= hw.load_a * s / cap * 1000;
+        if (hw.relay && hw.ac && hw.charger_a > 0 && hw.bus < 14400) hw.bus = 14400;   /* the charger holds the bus up through a closed relay: 20 A into 4.7 mF is 4 V/ms */
         if (hw.bus < 0) hw.bus = 0;
         if (hw.contact) i += 0;
     }
