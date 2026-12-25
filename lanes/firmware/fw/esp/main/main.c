@@ -211,7 +211,7 @@ static void core_tick(const st_hal_t *h, st_report_t *r, bool close, bool off) {
 /* website control (spec/web-control.md). Main task: ctl_tick and ctl_clears (core/pc_ctl.c). HTTP task: bms_ctl_* below, only through s_wc under s_mx. */
 static struct { const char *what, *src; uint32_t t_ms; } s_note[4]; static int s_note_n;   /* accepted closes and opens, printed by the 1 Hz part: a print can stall 50 ms, too long for precharge */
 static void note(const char *what, const char *src) { if (s_note_n < 4) { s_note[s_note_n].what = what; s_note[s_note_n].src = src; s_note[s_note_n++].t_ms = now_ms(); } }
-static void ctl_core(void *c, bool close, bool off, bool web) { ctl_t *t = c; if (web) { s_btn_any = true; s_idle_fire = false; } core_tick(t->h, t->r, close, off); }   /* a website command counts as use, like a press */
+static void ctl_core(void *c, bool close, bool off, bool web) { ctl_t *t = c; if (web) { s_btn_any = true; s_idle_fire = false; } if (close && s_hours_off && !core_active()) hours_save(PC_HOURS_IN_USE);   /* never closed with a clean switch-off still in flash: a power loss would go unseen */ core_tick(t->h, t->r, close, off); }   /* a website command counts as use, like a press */
 static void web_live_flags(void) { s_wc.v.ota_busy |= s_ota_busy; s_wc.v.job |= s_job || s_req; }   /* s_mx held: newer than the last tick's view */
 int bms_ctl_arm(const char *cmd, const char *seen, uint32_t a, uint32_t b, char code[17], const char **why) {   /* 0 = armed */
     const uint64_t rnd = (uint64_t)esp_random() << 32 | esp_random();               /* true random while Wi-Fi is on */
@@ -453,7 +453,7 @@ void app_main(void) {
         if (cc != E_NONE) { const int32_t v[4] = {cc, cc == E_SPI && !strcmp(s_core.why, PC_TXT_SUM) ? s_core.gap_mv : 0, 0, 0}; log_fault(cc, v); printf("core fault %s: %s\n", st_code_name(cc), s_core.why); }
 #endif
 #if CONFIG_BMS_CORE_BENCH
-        if (!core_active()) { lock_write(false); if (s_hours_off && now_ms() - s_hours_t > 3000) hours_save(PC_HOURS_IN_USE); }   /* still on 3 s after a switch-off: in use again */
+        if (!core_active()) { lock_write(false); if (s_hours_off && now_ms() - s_hours_t > 3000) hours_save(PC_HOURS_IN_USE); }   /* still on 3 s after a switch-off: in use again (a close doesn't wait for this, ctl_core) */
 #endif
         if (!x2) shut_edge(&h, false, al_ok); else if (st_x2_step(&s_shut, &h, al_ok, now_ms())) h.bq_shutdown(h.ctx);   /* SHUTDOWN only after the log (spec 5): it can take our own supply */
 #if CONFIG_BMS_CORE_BENCH

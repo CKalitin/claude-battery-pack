@@ -9,7 +9,8 @@
 #define PC_LOCK_ENDED_MS 40         /* charging has ended if the shunt shows it this long after the last sign of it, with the GV14 closed: 20 ms for the relay to release, 10 because its reply is one pass old, 10 for the module's own step ⚠️ estimate, bench. An opening in order takes 20 ms, so it never gets this far, and no opening waits for it */
 #define PC_LOCK_UNKNOWN  INT32_MIN  /* no reading: never shown as 0 */
 #define PC_LOCK_APART_MV 1500       /* AC_SENSE and LOAD+ sit on the two sides of the charger relay: closed, they read the same. Further apart than this: open. PACK is off by up to 0.5 V, AC_SENSE by 0.1 V, so 1.5 V leaves room ⚠️ our choice */
-#define PC_LOCK_SEE_MS   250        /* ... for this long: LOAD+ is a PACK scan, up to 189 ms old, and AC_SENSE is not */
+#define PC_LOCK_SEE_MS   250        /* ... for this long, and LOAD+ outside everything AC_SENSE read in that time: LOAD+ is a PACK scan, up to 189 ms old, so its scan lies in this time. Compared with the newest AC_SENSE only, a jump of the welded node would look like two nodes */
+#define PC_LOCK_GAP_MS   50         /* passes further apart (a flash write): AC_SENSE went unseen, start again */
 #define PC_LOCK_MANY     5          /* faults and crashes while charging, relay shown open, until the page asks for a measurement (ops). Ordinary switching off doesn't count */
 #define PC_LOCK_RETRY_MS 60000      /* flash refused the record: next try */
 /* bench measurement on the contactor taken out (gv14-driver.md section 14): GIGAVAC's sheet allows 0.4 mOhm, 0.3 typical; under 0.05 mOhm the meter isn't on both studs (coordinator's choice). 9.5 A: a 10 A supply may read 9.9 A */
@@ -30,7 +31,7 @@ typedef struct pc_lock_s {
     bool have, fed; int ma; uint32_t t_ma;                           /* last valid shunt reading; fed: it was a charge current, which stays noted for PC_LOCK_BACK_MS */
     bool chg; uint32_t t_chg, t_rly;                                 /* charging, and nothing has shown yet that it ended; its last sign; relay last commanded on */
     bool wait, late, first; uint32_t t_open;                         /* the first 400 ms after an opening; late: the relay should have been open by then; first: it opened before the GV14 */
-    int see; uint32_t t_see;                                         /* to be checked: 1 relay contacts read open, 2 they read closed in the precharge */
+    int see, lo, hi; uint32_t t_see, t_look;                                         /* to be checked: 1 relay contacts read open, 2 they read closed in the precharge. Since t_see; lo, hi: AC_SENSE since then */
 } pc_lock_t;
 typedef struct { uint32_t magic; int32_t ma; uint32_t chk; } pc_lock_rtc_t;   /* RAM that outlives a crash: the charger is feeding now */
 typedef struct { uint32_t now_ms; bool was_on, on, rly_on, driven, shunt_ok, sample_ok, pre; int ma, load_mv, bplus_mv, ac_mv, by; } pc_lock_in_t;   /* was_on, on: GV14_EN before and after this pass; rly_on: charger relay commanded before it; pre: precharge runs; ac_mv < 0: no reading; by: reason */

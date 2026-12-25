@@ -48,10 +48,22 @@ static void routes(void) {
     I.ac_mv = 0; I.load_mv = 13400; I.driven = false; I.ma = 0; L.ev = L.dirty = false; go(60); T(is(PC_LOCK_ON, 3, 0) && !L.ev && !L.dirty, "locked: the relay isn't looked at");
     I.on = I.was_on = I.rly_on = true; I.ma = -3000; go(50); open_by(E_BQ); rly_off(); I.ma = 0; go(60); T(L.b.on == PC_LOCK_ON, "to be checked never takes a lock away");
 }
+/* one node (relay welded): AC_SENSE live, LOAD+ scanned every 189 ms. The charger cycles, or the node wanders */
+static void one_node(void) {
+    int freed = 0;
+    for (int on = 50; on <= 300; on += 50) for (int off = 100; off <= 1700; off += 80) for (int ph = 0; ph < 189; ph += 27) {
+        start(true, true, 20000); open_by(E_SHUNT); rly_off(); I.ma = 0; I.shunt_ok = false; go(40); I.shunt_ok = true;
+        double v = 13400; for (int k = 0; k < 3000 && L.b.on == PC_LOCK_CHECK; k++) { for (int m = 0; m < 10; m++) { const int c = (k * 10 + m) % (on + off); v = c < off ? (v > 1000 ? v - 12 : v) : v < 14200 ? v + 60 : v; if ((k * 10 + m) % 189 == ph) I.load_mv = (int)v + 500; } I.ac_mv = (int)v; go(1); }
+        freed += L.b.on == PC_LOCK_NO; }
+    T(!freed, "a charger that cycles on a welded relay is never taken for an open one");
+}
 /* "to be checked": AC_SENSE and LOAD+ on the two sides of the relay */
 static void unsure(int load, int ac) { start(true, true, 20000); open_by(E_SHUNT); rly_off(); I.ma = 0; I.shunt_ok = false; go(40); T(is(PC_LOCK_CHECK, 0, 0) && !L.wait, "to be checked"); I.shunt_ok = true; I.load_mv = load; I.ac_mv = ac; L.ev = L.dirty = false; }
 static void check(void) {
     unsure(13400, 0); go(25); T(L.b.on == PC_LOCK_CHECK, "not before 250 ms"); go(1); T(is(PC_LOCK_NO, 0, 1) && L.ev && L.dirty && L.b.v[0] == 20000 && L.b.v[3] == (E_SHUNT | PC_LOCK_BEFORE | PC_LOCK_OK), "unplugged, LOAD+ up, nothing on AC_SENSE: the contacts are open");
+    unsure(13400, 0); go(20); I.ac_mv = 13400; go(1); I.ac_mv = 0; go(25); T(L.b.on == PC_LOCK_CHECK, "AC_SENSE touched LOAD+: the time starts again"); go(2); T(is(PC_LOCK_NO, 0, 1), "then open");
+    unsure(9000, 0); go(15); I.load_mv = 3000; I.ac_mv = 9000; go(12); T(L.b.on == PC_LOCK_CHECK, "above, then below: one node that moved"); unsure(3000, 9000); go(15); I.load_mv = 9000; I.ac_mv = 3000; go(12); T(L.b.on == PC_LOCK_CHECK, "below, then above: the same"); unsure(3000, 9000); go(10); I.ac_mv = 4600; go(5); I.ac_mv = 9000; I.load_mv = 4000; go(12); T(L.b.on == PC_LOCK_CHECK, "AC_SENSE dipped to near where LOAD+ is now: it may be one node");
+    unsure(13400, 0); go(20); t += 45; go(1); T(L.b.on == PC_LOCK_CHECK, "55 ms between two passes: AC_SENSE went unseen"); go(24); T(L.b.on == PC_LOCK_CHECK, "so not before 250 ms again"); go(1); T(is(PC_LOCK_NO, 0, 1), "open"); unsure(13400, 0); go(20); t += 40; go(2); T(is(PC_LOCK_NO, 0, 1), "50 ms is still in order");
     unsure(200, 14200); go(30); T(is(PC_LOCK_NO, 0, 1), "plugged in, LOAD+ drained: open"); unsure(12700, 14200); go(30); T(is(PC_LOCK_NO, 0, 1), "1.5 V apart"); unsure(12701, 14200); go(300); T(is(PC_LOCK_CHECK, 0, 0) && !L.ev, "less: not known"); unsure(14200, 12701); go(300); T(is(PC_LOCK_CHECK, 0, 0), "nor the other way round");
     unsure(0, 0); go(6000); T(is(PC_LOCK_CHECK, 0, 0), "charger off, LOAD+ drained: no current, and that proves nothing"); I.pre = true; I.load_mv = 13000; go(30); T(is(PC_LOCK_NO, 0, 1), "the precharge lifts LOAD+, AC_SENSE stays: open");
     unsure(0, 0); I.pre = true; I.load_mv = I.ac_mv = 12399; go(60); T(is(PC_LOCK_CHECK, 0, 0), "precharge not done yet"); I.load_mv = I.ac_mv = 12400; go(25); T(L.b.on == PC_LOCK_CHECK, "250 ms again"); go(1); T(seen(20000, 0, 12400, E_SHUNT | PC_LOCK_BEFORE) && is(PC_LOCK_ON, 1, 0), "AC_SENSE follows LOAD+: welded, locked");
@@ -103,4 +115,4 @@ static void hours(void) {                                            /* core/pc_
     b.ms = 999; T(pc_hours_load(&b, false, &r) == PC_CHG_MAX_MS, "damaged: wait"); b = pc_hours_blob(PC_HOURS_IN_USE); T(pc_hours_load(&b, false, &r) == PC_CHG_MAX_MS, "power lost while in use: wait"); T(pc_hours_lost(&b, false, &r) && pc_hours_lost(NULL, false, &r) && !pc_hours_lost(NULL, true, &r), "lost: in use, unreadable; not a new board"); b.ms = 7; T(pc_hours_lost(&b, false, &r), "nor a damaged one trusted"); b = pc_hours_blob(PC_CHG_MAX_MS); T(!pc_hours_lost(&b, false, &r), "switched off cleanly after 8 h"); b = pc_hours_blob(1000); T(!pc_hours_lost(&b, false, &r), "switched off cleanly"); b.version = 2; b.crc = pc_crc32(&b, offsetof(pc_hours_blob_t, crc)); T(pc_hours_load(&b, false, &r) == PC_CHG_MAX_MS, "another version: wait");
     b = pc_hours_blob(PC_HOURS_IN_USE); pc_hours_note(&r, 5000); T(!pc_hours_lost(&b, false, &r), "a reset is no power loss"); T(pc_hours_load(&b, false, &r) == 5000 && pc_hours_load(NULL, false, &r) == 5000 && pc_hours_load(NULL, true, &r) == 5000, "a reset: RAM has it"); r.ms++; T(pc_hours_load(&b, false, &r) == PC_CHG_MAX_MS, "RAM damaged: not used"); pc_hours_note(&r, PC_CHG_MAX_MS); T(pc_hours_load(NULL, true, &r) == PC_CHG_MAX_MS, "waiting stays waiting"); pc_hours_note(&r, PC_CHG_MAX_MS + 1); T(pc_hours_load(NULL, true, &r) == 0, "impossible: not used"); pc_hours_note(&r, 5000); r.magic = 0; T(pc_hours_load(&b, false, &r) == PC_CHG_MAX_MS, "power was off: RAM not used");
 }
-int main(void) { hours(); routes(); check(); many(); crash(); record(); printf("test_lock: %d checks, %d failures\n", n, f); return f != 0; }
+int main(void) { hours(); routes(); check(); one_node(); many(); crash(); record(); printf("test_lock: %d checks, %d failures\n", n, f); return f != 0; }

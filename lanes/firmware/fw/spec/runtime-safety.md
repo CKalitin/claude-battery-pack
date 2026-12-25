@@ -255,7 +255,7 @@ GIGAVAC gives no rating for breaking charge current, so the contactor counts as 
 | relay opened first (20 ms or more, node released), LOAD+ more than 0.3 V over B+ at 0.4 s | locked: contacts welded |
 | both opened together, LOAD+ over B+ | to be checked: the charger may have lifted it in the last ms |
 | node released, no shunt current, all else well | to be checked: proves nothing |
-| to be checked, then for 250 ms AC_SENSE and LOAD+ (the two sides of the relay) 1.5 V apart or more ⚠️ (our choice), node released, shunt valid without charge current | relay shown open: free |
+| to be checked, then for 250 ms AC_SENSE and LOAD+ (the two sides of the relay) 1.5 V apart or more ⚠️ (our choice), LOAD+ also that far from everything AC_SENSE read in that time (LOAD+ is up to 189 ms old, so a jump of one welded node would look like two), node released, shunt valid without charge current | relay shown open: free |
 | to be checked, then in the precharge LOAD+ within 1 V of B+ for 250 ms, and the node driven or AC_SENSE less than 1.5 V away | locked: the GV14 was never driven |
 
 - **The way out of "to be checked"** (the page and a refused press name it). It survives a restart; the GV14 stays off until then.
@@ -269,11 +269,11 @@ GIGAVAC gives no rating for breaking charge current, so the contactor counts as 
 - **It survives** restart, switch-off, crash and update. A record that can't be read, or is missing after one was written, also locks. A clear, the button and a self-test don't unlock.
 - **Unlock:** only on the page, with password, question and the measured voltage drop and current of the contactor taken out, or of a new one (lanes/pcb/bms/design/parts/gv14-driver.md, section 14). 9.5 to 40 A; 0.05 to 0.40 mΩ ⚠️. Both values are logged. If the record can't be stored, it stays locked.
 - **Gaps:**
-  - A load that takes at least as much as the charger gives hides a welded relay from the shunt: charging "ends" although the relay is closed. The contactor then broke no charge current. The weld shows as soon as more than 2 A flows into the pack without a relay command (E_RLY, locked).
+  - A charge current of 2 A or less (the last of the charge), or a load that takes about as much as the charger gives, hides a welded relay from the shunt: charging "ends" although the relay is closed. The contactor then broke no charge current. The weld shows as soon as more than 2 A flows into the pack without a relay command (E_RLY, locked).
   - Charger plugged in during the 0.25 s in which a precharge is judged: a healthy relay can be locked.
   - A lock that never got into flash is only "to be checked" after a restart.
   - "In use" can't be written if the flash refuses it: a power loss then goes unseen. It is tried again every 3 s with the outputs off.
-  - After a switch-off command that didn't cut the power, "in use" is missing for 3 s.
+  - After a switch-off command that didn't cut the power, "in use" is missing for up to 3 s, with the contactor open: a close writes it first.
   - A dead AC_SENSE wire looks like an open relay. But it worked shortly before: without it charging never starts.
   - Not run on hardware: the RAM that outlives a reset, the relay's release time and the shunt module's delay are all ⚠️ bench.
 

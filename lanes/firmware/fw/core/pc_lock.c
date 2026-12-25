@@ -33,7 +33,9 @@ void pc_lock_step(pc_lock_t *l, const pc_lock_in_t *in, pc_lock_rtc_t *r) {
     } else if (l->b.on == PC_LOCK_CHECK && !in->was_on && !in->on) {   /* are the relay's contacts open? The shunt can't tell: the GV14 is open too */
         const int d = in->load_mv - in->ac_mv; const bool both = in->sample_ok && in->ac_mv >= 0, apart = both && (d >= PC_LOCK_APART_MV || -d >= PC_LOCK_APART_MV);
         const int see = apart && !in->driven && in->shunt_ok && !cur ? 1 : in->pre && in->sample_ok && in->load_mv >= in->bplus_mv - PC_PRE_DONE_GAP_MV && (in->driven || (both && !apart)) ? 2 : 0;
-        if (see != l->see) { l->see = see; l->t_see = now; }
+        if (see != l->see || now - l->t_look > PC_LOCK_GAP_MS) { l->see = see; l->t_see = now; l->lo = l->hi = in->ac_mv; }
+        l->t_look = now; if (in->ac_mv < l->lo) l->lo = in->ac_mv; if (in->ac_mv > l->hi) l->hi = in->ac_mv;
+        if (see == 1 && in->load_mv < l->hi + PC_LOCK_APART_MV && in->load_mv > l->lo - PC_LOCK_APART_MV) l->see = 0;   /* AC_SENSE has been where LOAD+ is: it may be one node that moved */
         else if (see && now - l->t_see >= PC_LOCK_SEE_MS) { if (see == 2) l->b.v[2] = in->load_mv; if (in->driven) l->b.v[3] |= PC_LOCK_AFTER; book(l, see == 1 ? PC_LOCK_NO : PC_LOCK_ON); l->see = 0; }
     }
     if (l->have && now - l->t_ma >= PC_LOCK_BACK_MS) l->have = l->fed = false;
