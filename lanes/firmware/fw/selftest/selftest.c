@@ -18,7 +18,7 @@ static const char *NAMES[] = {
     ST_CHECKS(X)
 #undef X
 };
-static const char *CODES[] = {"E_NONE","E_BOOT","E_OTP_REG2","E_OTP","E_RANGE","E_REG2","E_GV14","E_RLY","E_GPO","E_PRE","E_LED","E_INV","E_I1R","E_IMD","E_X2","E_WELD","E_BQ","E_SPI","E_PUMP","E_SHUNT","E_OC","E_PRE_OPEN","E_CLOSE","E_DROP","E_TEMP","E_CHG"};
+static const char *CODES[] = {"E_NONE","E_BOOT","E_OTP_REG2","E_OTP","E_RANGE","E_REG2","E_GV14","E_RLY","E_GPO","E_PRE","E_LED","E_INV","E_I1R","E_IMD","E_X2","E_WELD","E_BQ","E_SPI","E_PUMP","E_SHUNT","E_OC","E_PRE_OPEN","E_CLOSE","E_DROP","E_TEMP","E_CHG","E_GV_CHG","E_STEP"};
 const char *st_name(st_id_t id) { return id < ST_COUNT ? NAMES[id] : "?"; }
 const char *st_code_name(st_code_t c) { return c < E_COUNT ? CODES[c] : "?"; }
 
@@ -151,6 +151,7 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
     st_sample_t s; memset(&s, 0, sizeof s); bool got = h->sample(h->ctx, &s); uint8_t in = h->inputs(h->ctx); bool x2_low = !(in & IN_SNS_GV14), settled = k.ms_since_cmd >= SETTLE_MS;
     st_code_t c = E_NONE; int ma = 0; bool oc = false, sh = h->shunt && h->shunt(h->ctx, &ma, &oc);
     { int mn = s.cell_mv[0]; for (int i = 1; i < 4; i++) if (s.cell_mv[i] < mn) mn = s.cell_mv[i]; r->min_cell_mv = got ? mn : 0; }   /* a failed read clears it (review 2 minor) */
+    const bool rly_stuck = !k.gv14 && !k.chg_rly && !(in & IN_SNS_RLY);
     r->shunt_misses = sh || !h->shunt ? 0 : r->shunt_misses + 1;
     /* E_X2 first (2026-12-03, firmware; sim review M1): it is the only code that asks for BQ SHUTDOWN, the one actuator left when the coil is on uncommanded.
        Below E_BQ/E_SPI a stuck ALERT or a bad SPI rate hid it for ever. X2 is a GPIO, valid without the BQ link */
@@ -166,7 +167,9 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
     /* LOAD+ >= B+ - 2 V after the grace was E_WELD here until 2026-12-03: pcb says the pack has no defined LOAD+ bleed, so a charged bus can sit for minutes. Current only (S1, next line) */
     else if (settled && sh && !k.gv14 && !k.chg_rly && !k.pre && (ma > IDLE_MA || ma < -IDLE_MA)) c = E_WELD;   /* S1: current with everything commanded open */
     else if (r->shunt_misses >= SHUNT_MISS) c = E_SHUNT;
+    else if (settled && rly_stuck) c = E_RLY;                               /* charger relay coil on without a command, contactor open: the charger may still feed the output */
     if (c != E_NONE) { h->set(h->ctx, 0xFF, false); latch(r, c); }
+    if (settled && rly_stuck) h->reg2(h->ctx, false);                       /* a shorted relay FET: REG2 also feeds U1002, the relay's low side. Only with GV14_EN already low. Every one of these codes latches, so the self-test proves REG2 on again before any close; every pass, a reset BQ brings REG2 back */
     return c;
 }
 #define LINK_MISS 3

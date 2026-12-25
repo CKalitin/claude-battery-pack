@@ -7,7 +7,13 @@
 #undef settimeofday
 #include "model.h"
 #include "../esp/main/pins.h"
+#define OTP OTP_N
 #include "../esp/main/otp_table.h"
+#undef OTP
+#undef OTP_TABLE_H
+#define OTP OTP_W
+#include "../esp/main/otp_table_hwd.h"
+#undef OTP
 #include <dlfcn.h>
 #include <link.h>
 #include <math.h>
@@ -76,6 +82,7 @@ void vTaskDelay(TickType_t t) {
     tk[cur].st = TS_DELAY; tk[cur].wake = (T / TICK + t) * TICK; if (hw.task_block && tk[cur].f == main_task) tk[cur].wake = INT64_MAX;
     yield(); tk[cur].st = TS_READY;
 }
+TickType_t xTaskGetTickCount(void) { return (TickType_t)(T / TICK); }
 void vTaskPrioritySet(TaskHandle_t t, UBaseType_t p) { (void)t; tk[cur].prio = (int)p; } TaskHandle_t xTaskGetCurrentTaskHandle(void) { return cur < 0 ? NULL : &tk[cur]; }
 BaseType_t xTaskCreatePinnedToCore(TaskFunction_t f, const char *n, uint32_t s, void *a, UBaseType_t p, TaskHandle_t *h, BaseType_t c) { (void)n; (void)s; (void)c; int i = spawn(f, a, (int)p); if (h) *h = &tk[i]; return pdPASS; }
 SemaphoreHandle_t xSemaphoreCreateMutex(void) { mxs[n_mx].owner = -1; return &mxs[n_mx++ % 16]; }
@@ -256,10 +263,10 @@ esp_err_t rmt_tx_wait_all_done(rmt_channel_handle_t r, int ms) { int64_t e = T +
 static void rmt_step(void) { for (int i = 0; i < 8; i++) while (ch[i].used && ch[i].run && T >= ch[i].tend) { ch[i].run = false; ch[i].idle = ch[i].now.eot; const int64_t at = ch[i].tend; rmt_next(&ch[i]); if (ch[i].run) { ch[i].t0 = at; ch[i].tend = at + ch[i].now.dur; } else if (ch[i].orphan) ch[i].used = false; } }
 static int64_t rmt_edge(int64_t d) { for (int i = 0; i < 8; i++) if (ch[i].used && ch[i].run) { int64_t x = ch[i].tend - T; if (x > 0 && x < d) d = x; if ((ch[i].pin == P_GV14_EN || ch[i].pin == P_CHG_RLY) && d > 5) d = 5; } return d; }
 /* ---- esp_timer: callbacks at a higher priority than every task here ---- */
-struct ht_timer { bool used, on; int64_t due; esp_timer_create_args_t a; }; static struct ht_timer tmr[8];
+struct ht_timer { bool used, on; int64_t due, every; esp_timer_create_args_t a; }; static struct ht_timer tmr[8];
 esp_err_t esp_timer_create(const esp_timer_create_args_t *a, esp_timer_handle_t *h) { for (int i = 0; i < 8; i++) if (!tmr[i].used) { tmr[i].used = true; tmr[i].on = false; tmr[i].a = *a; *h = &tmr[i]; return ESP_OK; } return ESP_ERR_NO_MEM; }
-esp_err_t esp_timer_start_once(esp_timer_handle_t h, uint64_t us) { if (h->on) return ESP_ERR_INVALID_STATE; h->on = true; h->due = T + (int64_t)us; return ESP_OK; } esp_err_t esp_timer_stop(esp_timer_handle_t h) { if (!h || !h->on) return ESP_ERR_INVALID_STATE; h->on = false; return ESP_OK; } bool esp_timer_is_active(esp_timer_handle_t h) { return h && h->on; }
-static void timers(void) { if (in_isr || crit) return; for (int i = 0; i < 8; i++) if (tmr[i].used && tmr[i].on && T >= tmr[i].due) { tmr[i].on = false; in_isr++; tmr[i].a.callback(tmr[i].a.arg); in_isr--; } }
+esp_err_t esp_timer_start_once(esp_timer_handle_t h, uint64_t us) { if (h->on) return ESP_ERR_INVALID_STATE; h->on = true; h->every = 0; h->due = T + (int64_t)us; return ESP_OK; } esp_err_t esp_timer_start_periodic(esp_timer_handle_t h, uint64_t us) { const esp_err_t e = esp_timer_start_once(h, us); if (e == ESP_OK) h->every = (int64_t)us; return e; } esp_err_t esp_timer_delete(esp_timer_handle_t h) { if (h->on) return ESP_ERR_INVALID_STATE; h->used = false; return ESP_OK; } esp_err_t esp_timer_stop(esp_timer_handle_t h) { if (!h || !h->on) return ESP_ERR_INVALID_STATE; h->on = false; return ESP_OK; } bool esp_timer_is_active(esp_timer_handle_t h) { return h && h->on; }
+static void timers(void) { if (in_isr || crit) return; for (int i = 0; i < 8; i++) if (tmr[i].used && tmr[i].on && T >= tmr[i].due) { tmr[i].on = tmr[i].every > 0; tmr[i].due += tmr[i].every; in_isr++; tmr[i].a.callback(tmr[i].a.arg); in_isr--; } }
 
 /* ---- BQ76952 (TRM SLUUBY2B): registers, subcommands, CONFIG_UPDATE, protections, alarm latch ---- */
 #define B hw.bq
@@ -273,14 +280,15 @@ static int64_t t_reg2_off = -REG2_DROP; static bool reg2_was; static bool reg2_u
 static int64_t reg2_due, cfg_due; static bool reg2_new, cfg_new; static void cfg_reg2_step(void);     /* TRM table 9-2: SET_CFGUPDATE 2 ms, EXIT_CFGUPDATE 1 ms, REG12_CONTROL 450 us */
 static int64_t gpo_due[2]; static bool gpo_new[2]; static void gpo_cmd(int i, bool v) { gpo_new[i] = v; gpo_due[i] = T + 500; }     /* the pin follows 500 us after the command (TRM table 9-2) */
 static void gpo_step(void) { for (int i = 0; i < 2; i++) if (gpo_due[i] && T >= gpo_due[i]) { gpo_due[i] = 0; if (i) B.gpo_c = gpo_new[i]; else B.gpo_d = gpo_new[i]; } }
-static bool ddsg(void) { if (!powered() || !reg2_up()) return false; if (B.dm[0x302] == 0x29) return B.gpo_d; if (B.dm[0x302] != 0xAA || B.cfg || T < t_por || !(B.dm[0x343] & 0x10)) return false; return !((B.ss[0] & B.dm[0x269]) || (B.ss[1] & B.dm[0x26A]) || (B.ss[2] & 0xE2)); }   /* CONFIG_UPDATE turns the FET outputs off ⚠️ */
-static bool dchg(void) { if (!powered() || !reg2_up()) return false; if (B.dm[0x301] == 0x29) return B.gpo_c; if (B.dm[0x301] != 0xAA || B.cfg || T < t_por || !(B.dm[0x343] & 0x10)) return false; return !((B.ss[0] & B.dm[0x265]) || (B.ss[1] & B.dm[0x266]) || (B.ss[2] & 0x10)); }
-static bool alert_low(void) { return powered() && B.dm[0x2FC] == 0x82 && !B.cfg && (B.alarm & B.enable); }
-static void bq_defaults(void) { memset(B.dm, 0, sizeof B.dm); B.dm[0x275] = 50; B.dm[0x276] = 74; B.dm[0x278] = 86; B.dm[0x279] = 74; B.dm[0x27B] = 2; B.dm[0x27C] = 2; B.dm[0x261] = 0x88; B.dm[0x265] = 0x98; B.dm[0x269] = 0xE4; B.dm[0x343] = 0x40; }
+static bool ddsg(void) { if (!powered() || !reg2_up()) return false; if (B.dm[0x302] == 0x29) return B.gpo_d; if (B.dm[0x302] != 0xAA || B.cfg || T < t_por || !(B.dm[0x343] & 0x10)) return false; return !((B.ss[0] & B.dm[0x269]) || (B.ss[1] & B.dm[0x26A]) || (B.ss[2] & B.dm[0x26B])); }   /* CONFIG_UPDATE turns the FET outputs off ⚠️ */
+static bool dchg(void) { if (!powered() || !reg2_up()) return false; if (B.dm[0x301] == 0x29) return B.gpo_c; if (B.dm[0x301] != 0xAA || B.cfg || T < t_por || !(B.dm[0x343] & 0x10)) return false; return !((B.ss[0] & B.dm[0x265]) || (B.ss[1] & B.dm[0x266]) || (B.ss[2] & B.dm[0x267])); }
+static bool alert_low(void) { return hw.alert_stuck || (powered() && B.dm[0x2FC] == 0x82 && !B.cfg && (B.alarm & B.enable)); }
+static void bq_defaults(void) { memset(B.dm, 0, sizeof B.dm); B.dm[0x275] = 50; B.dm[0x276] = 74; B.dm[0x278] = 86; B.dm[0x279] = 74; B.dm[0x27B] = 2; B.dm[0x27C] = 2; B.dm[0x261] = 0x88; B.dm[0x265] = 0x98; B.dm[0x269] = 0xE4; B.dm[0x343] = 0x40; B.dm[0x267] = 0x56; B.dm[0x26B] = 0xE2; B.dm[0x2B2] = 60; }
+static int64_t hwd_ok;
 static void bq_boot(void) {                                 /* full reset: registers from OTP, nothing measured yet */
     if (B.programmed) memcpy(B.dm, B.otp, sizeof B.dm); else bq_defaults();
     reg2_due = cfg_due = 0; B.on = true; B.shut = false; B.cfg = false; B.por = true; B.reg2 = (B.dm[0x236] & 0xF0) == 0xF0; B.gpo_d = B.gpo_c = false; B.alarm = 0; B.enable = 0xF800; B.bal = 0; memset(B.ss, 0, 3); memset(rg, 0, sizeof rg); memset(acc, 0, sizeof acc); memset(rec, 0, sizeof rec);
-    alarm_raw = 0; low_us = 0; t_por = T + 250 * MS; t_scan = t_scan3 = T + 63 * MS; B.resets++; outputs_changed();   /* guess: FET pins 250 ms after a reset */
+    alarm_raw = 0; low_us = 0; t_por = T + 250 * MS; t_scan = t_scan3 = T + 63 * MS; B.resets++; B.heard = T; hwd_ok = 0; outputs_changed();   /* guess: FET pins 250 ms after a reset */
 }
 static void bq_shutdown_now(void) { B.shut = true; B.reg2 = false; B.shutdowns++; if (!hw.usb) t_esp_off = T + 2 * MS; outputs_changed(); }   /* guess: the 3V3 rail falls in 2 ms */
 void bq_power_cycle(void) { bq_boot(); }
@@ -297,9 +305,15 @@ static void prot(int k, int r, uint8_t bit, bool over, bool clear, int64_t delay
     if (acc[k] >= delay) B.ss[r] |= bit;
     rec[k] = clear ? rec[k] + dt : 0; if (rec[k] >= 3 * SEC) B.ss[r] &= (uint8_t)~bit;                       /* Recovery Time 3 s */
 }
+/* Host watchdog (TRM 5.2.16): no valid frame for the set time: HWDF. "Recovers when valid communications are received", no time given: 1.25 s here ⚠️ (pcb's guess, gv14-driver.md 7a). Runs in CONFIG_UPDATE too: the hard case, the TRM doesn't say */
+static void hwd_step(void) {
+    if (hw.esp_on && T - B.heard > B.gap_max) B.gap_max = T - B.heard;
+    if (!(B.dm[0x263] & 2)) return;
+    if (T - B.heard > dm16(0x2B2) * SEC) { if (!(B.ss[2] & 2)) { B.ss[2] |= 2; B.hwd_trips++; } hwd_ok = 0; } else if (B.ss[2] & 2) { if (!hwd_ok) hwd_ok = T; if (T - hwd_ok >= 1250 * MS) B.ss[2] &= (uint8_t)~2; }
+}
 static void bq_step(int64_t dt) {
     if (!powered()) return;
-    cfg_reg2_step();
+    cfg_reg2_step(); hwd_step();
     if (sig[S_RST_SHUT].on) { if (!t_shut_hi) t_shut_hi = T; else if (T - t_shut_hi >= SEC) { bq_shutdown_now(); t_shut_hi = 0; return; } } else if (t_shut_hi) { t_shut_hi = 0; bq_boot(); }   /* high 1 s: SHUTDOWN; a shorter pulse is a reset */
     if (B.cfg) { outputs_changed(); return; }
     bool m = false; if (T >= t_scan) { t_scan += 63 * MS; scan(); m = true; } if (T >= t_scan3) { t_scan3 += 189 * MS; scan3(); }
@@ -326,7 +340,7 @@ static void cfg_reg2_step(void) {
     if (cfg_due && T >= cfg_due) { cfg_due = 0;
         if (cfg_new) { if (!B.cfg) reg12_in = B.dm[0x236]; B.cfg = true; B.bal = 0; }
         else if (B.cfg) { B.cfg = false; B.por = false; B.enable = 0xF800; if (hw.reg12_reload || B.dm[0x236] != reg12_in) B.reg2 = (B.dm[0x236] & 0xF0) == 0xF0; t_scan = t_scan3 = T + 63 * MS; } }     /* the registers keep the values from before until the next scan */
-    if (reg2_due && T >= reg2_due) { reg2_due = 0; B.reg2 = reg2_new; }
+    if (reg2_due && T >= reg2_due) { reg2_due = 0; B.reg2 = reg2_new || hw.reg2_ignored; }
 }
 static void bq_sub(uint16_t s) {
     if (hw.gpo_fail && !B.reg2 && s >> 8 == 0x28) return;
@@ -380,7 +394,7 @@ static void bq_frame(const uint8_t tx[3], uint8_t rx[3]) {   /* the answer to a 
     static int tries; if (hw.bq_tries && (tries = (tries + 1) % 10) < 8) rx[1] ^= 0x24;
     if (hit) rx[1] ^= 0x24;                                  /* a disturbed bit pair in the data: only the CRC shows it */
     if (crc8(tx, 2) != tx[2]) { resp[0] = resp[1] = 0xFF; resp[2] = 0xAA; return; }
-    const uint8_t a = tx[0] & 0x7F; uint8_t v = tx[1]; if (tx[0] & 0x80) bq_write(a, v); else v = bq_read(a);
+    B.heard = T; const uint8_t a = tx[0] & 0x7F; uint8_t v = tx[1]; if (tx[0] & 0x80) bq_write(a, v); else v = bq_read(a);
     if (hw.gpo_fail && !B.reg2 && a == 0x3F && (tx[0] & 0x80) && tx[1] == 0x28) { resp[0] = resp[1] = resp[2] = 0xFF; return; }
     if (hw.bq_fail_reg == a && a) v ^= 1;
     resp[0] = tx[0]; resp[1] = v; resp[2] = crc8(resp, 2); if (hw.bq_fail_reg == a && a) resp[2] ^= 1;
@@ -418,10 +432,11 @@ esp_err_t adc_cali_create_scheme_curve_fitting(const adc_cali_curve_fitting_conf
 static void flash_busy(int64_t us) { flash_ops++; if (sig[S_COIL].on && sig[S_CONTACT].on) bad("flash written with the contactor closed: both cores stand still"); in_isr++; int64_t e = T + us; while (T < e) step(e - T > 100 ? 100 : e - T); in_isr--; }
 static struct { char ns[16], k[16]; uint8_t v[4096]; size_t n; } kv[80]; static int n_kv; static char hn[8][16]; static int n_hn;
 bool nvs_put(const char *ns, const char *k, const void *v, size_t n) { int i; for (i = 0; i < n_kv; i++) if (!strcmp(kv[i].ns, ns) && !strcmp(kv[i].k, k)) break; if (i == n_kv) n_kv++; snprintf(kv[i].ns, 16, "%s", ns); snprintf(kv[i].k, 16, "%s", k); memcpy(kv[i].v, v, n); kv[i].n = n; return true; }
+void nvs_del(const char *ns, const char *k) { for (int i = 0; i < n_kv; i++) if (!strcmp(kv[i].ns, ns) && !strcmp(kv[i].k, k)) kv[i].k[0] = 0; }
 esp_err_t nvs_flash_init(void) { return ESP_OK; } void nvs_close(nvs_handle_t h) { (void)h; }
-esp_err_t nvs_open(const char *ns, nvs_open_mode_t m, nvs_handle_t *h) { if (m == NVS_READONLY) { bool f = false; for (int i = 0; i < n_kv; i++) f |= !strcmp(kv[i].ns, ns); if (!f) return ESP_ERR_NVS_NOT_FOUND; } for (int i = 0; i < n_hn; i++) if (!strcmp(hn[i], ns)) { *h = (nvs_handle_t)i; return ESP_OK; } snprintf(hn[n_hn], 16, "%s", ns); *h = (nvs_handle_t)n_hn++; return ESP_OK; }
+esp_err_t nvs_open(const char *ns, nvs_open_mode_t m, nvs_handle_t *h) { if (hw.nvs_open_fail) return ESP_FAIL; if (m == NVS_READONLY) { bool f = false; for (int i = 0; i < n_kv; i++) f |= !strcmp(kv[i].ns, ns); if (!f) return ESP_ERR_NVS_NOT_FOUND; } for (int i = 0; i < n_hn; i++) if (!strcmp(hn[i], ns)) { *h = (nvs_handle_t)i; return ESP_OK; } snprintf(hn[n_hn], 16, "%s", ns); *h = (nvs_handle_t)n_hn++; return ESP_OK; }
 esp_err_t nvs_get_blob(nvs_handle_t h, const char *k, void *o, size_t *n) { for (int i = 0; i < n_kv; i++) if (!strcmp(kv[i].ns, hn[h]) && !strcmp(kv[i].k, k)) { if (kv[i].n > *n) return ESP_ERR_NVS_INVALID_LENGTH; *n = kv[i].n; memcpy(o, kv[i].v, *n); return ESP_OK; } return ESP_ERR_NVS_NOT_FOUND; }
-esp_err_t nvs_set_blob(nvs_handle_t h, const char *k, const void *v, size_t n) { nvs_put(hn[h], k, v, n); flash_busy(hw.nvs_erase_us ? hw.nvs_erase_us : 500); return ESP_OK; } esp_err_t nvs_commit(nvs_handle_t h) { (void)h; nvs_commits++; return ESP_OK; }
+esp_err_t nvs_set_blob(nvs_handle_t h, const char *k, const void *v, size_t n) { if (hw.nvs_fail || (hw.nvs_fail_lock && !strcmp(hn[h], "lock"))) return ESP_FAIL; nvs_put(hn[h], k, v, n); flash_busy(hw.nvs_erase_us ? hw.nvs_erase_us : 500); return ESP_OK; } esp_err_t nvs_commit(nvs_handle_t h) { (void)h; nvs_commits++; return ESP_OK; }
 static uint8_t hist[0x20000]; static const esp_partition_t P_HIST = {1, 0x40, 0x620000, sizeof hist, 4096, "hist", false}, P_OTA[2] = {{0, 0x10, 0x20000, 0x300000, 4096, "ota_0", false}, {0, 0x11, 0x320000, 0x300000, 4096, "ota_1", false}};
 const esp_partition_t *esp_partition_find_first(int t, int s, const char *l) { (void)l; return t == 1 && s == 0x40 ? &P_HIST : NULL; } esp_err_t esp_partition_mmap(const esp_partition_t *p, size_t o, size_t n, int m, const void **q, esp_partition_mmap_handle_t *h) { (void)p; (void)n; (void)m; *q = hist + o; *h = 1; return ESP_OK; }
 esp_err_t esp_partition_erase_range(const esp_partition_t *p, size_t o, size_t n) { (void)p; flash_busy(hw.nvs_erase_us ? hw.nvs_erase_us : 70 * MS); memset(hist + o, 0xFF, n); return ESP_OK; } esp_err_t esp_partition_write(const esp_partition_t *p, size_t o, const void *s, size_t n) { (void)p; flash_busy(500); for (size_t i = 0; i < n; i++) hist[o + i] &= ((const uint8_t *)s)[i]; return ESP_OK; }
@@ -471,6 +486,7 @@ bool json_get(const char *k, char *o, size_t n) { char p[64]; snprintf(p, sizeof
 /* ---- console input ---- */
 static char ci[1024]; static size_t ci_n, ci_at; void type(const char *l) { ci_n = (size_t)snprintf(ci, sizeof ci, "%s\n", l); ci_at = 0; }
 esp_err_t usb_serial_jtag_driver_install(usb_serial_jtag_driver_config_t *c) { (void)c; return ESP_OK; } int usb_serial_jtag_read_bytes(void *b, uint32_t n, TickType_t t) { (void)n; (void)t; busy(2); if (ci_at >= ci_n) return 0; *(char *)b = ci[ci_at++]; return 1; }
+int usb_serial_jtag_write_bytes(const void *b, size_t n, TickType_t t) { (void)t; __wrap_printf("%.*s", (int)n, (const char *)b); return (int)n; }
 static void periph_reset(void) {
     for (int i = 0; i < 8; i++) { tmr[i].used = tmr[i].on = false; if (ch[i].used) { ch[i].nq = 0; ch[i].orphan = true; if (!ch[i].run) ch[i].used = false; } }      /* a burst the hardware is counting goes on without its driver */
     for (int i = 0; i < 49; i++) { g[i].isr = NULL; g[i].intr = 0; if (g[i].rmt && !g[i].rmt->used) g[i].rmt = NULL; }
@@ -500,6 +516,7 @@ static void pack_step(int64_t dt) {
     else {
         const double rpar = pre ? PRE_R * rb / (PRE_R + rb) : rb, vss = pre ? hw.stack * rb / (PRE_R + rb) : 0; if (pre) { const double ip = (hw.stack - hw.bus) / 1000 / PRE_R; i += ip; if (ip > 0) hw.r911_j += ip * ip * PRE_R * s; }
         hw.bus = vss + (hw.bus - vss) * exp(-s / (cap * rpar)); if (hw.bus > 9000 || hw.cc_always) hw.bus -= hw.load_a * s / cap * 1000;
+        if (hw.relay && hw.ac && hw.charger_a > 0 && hw.bus < hw.charger_mv) hw.bus = hw.charger_mv;   /* the charger holds the bus up through a closed relay: 20 A into 4.7 mF is 4 V/ms */
         if (hw.bus < 0) hw.bus = 0;
         if (hw.contact) i += 0;
     }
@@ -518,10 +535,15 @@ static void step(int64_t dt) { calls++;                             /* at most d
     if (B.on && B.shut && hw.button && !sig[S_RST_SHUT].on) { bq_boot(); if (!hw.esp_on) esp_power_on(); }            /* TS2 low wakes the BQ: REG1, 3V3, ESP32 */
     wdt_check(); int_wdt();
 }
+void bq_table(bool hwd) {
+    bq_defaults(); const size_t n = hwd ? sizeof OTP_W / sizeof *OTP_W : sizeof OTP_N / sizeof *OTP_N;
+    for (size_t i = 0; i < n; i++) { const uint16_t a = (hwd ? OTP_W[i].a : OTP_N[i].a) - 0x9000, v = hwd ? OTP_W[i].v : OTP_N[i].v; B.dm[a] = (uint8_t)v; if ((hwd ? OTP_W[i].n : OTP_N[i].n) == 2) B.dm[a + 1] = (uint8_t)(v >> 8); }
+    memcpy(B.otp, B.dm, sizeof B.otp);
+}
 void model_reset(void) {
     memset(&hw, 0, sizeof hw); for (int i = 0; i < 4; i++) hw.ocv[i] = hw.v[i] = 3300; hw.stack = 13200; hw.r_cell = 0.5; for (int i = 0; i < 5; i++) hw.cell_c[i] = 25; hw.board_c = 25;
-    hw.cap_f = 0.0047; hw.bleed_ohm = 2000; hw.charger_a = 20; hw.sh_gain = 1; hw.sh_sign = 1; hw.http_rate = 200000; hw.inv_on = true;
-    B.sec = 1; B.programmed = true; bq_defaults(); for (size_t i = 0; i < sizeof OTP / sizeof *OTP; i++) { B.dm[OTP[i].a - 0x9000] = (uint8_t)OTP[i].v; if (OTP[i].n == 2) B.dm[OTP[i].a - 0x9000 + 1] = (uint8_t)(OTP[i].v >> 8); }
-    memcpy(B.otp, B.dm, sizeof B.otp); memset(hist, 0xFF, sizeof hist); bq_boot(); B.resets = 0;
+    hw.cap_f = 0.0047; hw.bleed_ohm = 2000; hw.charger_a = 20; hw.charger_mv = 14400; hw.sh_gain = 1; hw.sh_sign = 1; hw.http_rate = 200000; hw.inv_on = true;
+    B.sec = 1; B.programmed = true; bq_table(strstr(cfg->variant, "-hwd") != NULL);
+    memset(hist, 0xFF, sizeof hist); bq_boot(); B.resets = 0;
 }
 void pulse_button(int ms) { hw.button = true; run_ms(ms); hw.button = false; }

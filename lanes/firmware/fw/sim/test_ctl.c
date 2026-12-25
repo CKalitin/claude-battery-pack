@@ -19,11 +19,13 @@ static bool claimfn(void *c) { (void)c; claims++; latched_at_claim = rep.latched
 static void rel(void *c) { (void)c; releases++; }
 static void al(void *c) { (void)c; alarms++; }
 static void say(void *c, const char *s, bool ok, const char *w) { (void)c; says++; said_src = s; said_ok = ok; said = w; }
+static wc_cmd_t act_c; static uint32_t act_a, act_b; static int acts; static bool act_ok = true;
+static bool actfn(void *c, wc_cmd_t q, uint32_t a, uint32_t b, const char **w) { (void)c; acts++; act_c = q; act_a = a; act_b = b; *w = "did"; return act_ok; }
 /* an update that starts at a chosen moment, as bms_ota step 0 does: under the lock, from what is published (review 2 m3) */
 static bool ota, mark; static pc_state_t pub; static int ota_at; static bool overlap;
 static void ota_try(int at) { if (ota_at != at || depth) return; const ota_ctx_t g = {.authed = true, .core_ready = pub == PC_READY || pub == PC_FAULT, .close_starting = mark, .outputs_off = true, .min_cell_mv = 3300, .image_bytes = 1}; if (ota_guard(&g) == OTA_OK) ota = true; }
 static bool cb(void *c) { (void)c; if (depth != 1) bad_order++; if (ota) return false; mark = true; return true; }
-static const ctl_io_t IO = {.close_begin = cb, .lock = lk, .unlock = ul, .core = corefn, .claim = claimfn, .release = rel, .alarm_clear = al, .say = say};
+static const ctl_io_t IO = {.close_begin = cb, .lock = lk, .unlock = ul, .core = corefn, .claim = claimfn, .release = rel, .alarm_clear = al, .say = say, .act = actfn};
 static const st_cmd_t K0;
 #define OPEN_IN (IN_SNS_GV14 | IN_SNS_RLY)
 static void reset(void) {
@@ -119,7 +121,7 @@ static ctl_out_t rt(bool dn, st_btn_ev_t e) {
     ctl_io_t io = IO; io.core = core_real; rin.load_mv = core.state == PC_READY || core.state == PC_FAULT ? 0 : core.state == PC_PRE_WAIT ? 8000 : core.state == PC_PRECHARGE ? 13000 : rin.load_mv;
     t += 10; ci.now_ms = t; ci.btn_down = dn; ci.ev = e; return ctl_tick(&ct, &ci, &io);
 }
-static void rreset(void) { reset(); core_close = false; rin = (pc_in_t){.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .shunt_ok = true, .cell_dc = {250, 250, 250, 250, 250}, .board_dc = 300, .soc_pct = -1, .selftest_ok = true}; for (int i = 0; i < 5; i++) rt(false, BTN_NONE); }
+static void rreset(void) { reset(); core_close = false; rin = (pc_in_t){.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .shunt_ok = true, .cell_dc = {250, 250, 250, 250, 250}, .board_dc = 300, .step_a = 175, .soc_pct = -1, .selftest_ok = true}; for (int i = 0; i < 5; i++) rt(false, BTN_NONE); }
 static void rpress(void) { for (int i = 0; i < 3; i++) rt(true, BTN_NONE); ci.held = true; for (int i = 0; i < 9; i++) rt(true, BTN_NONE); ci.held = false; rt(false, BTN_SHORT); }
 static bool rrun(pc_state_t s) { for (int i = 0; i < 400 && core.state != s; i++) rt(false, BTN_NONE); return core.state == s; }
 static void exact(void) {
@@ -257,8 +259,28 @@ static void relapse(void) { reset(); flt(E_PRE, E_BQ); hal.sample = hs2; nth = 0
 static char trace[16]; static const char *body; static size_t pos, step; static bool auth_ok; static int arm_r, conf_r; static char g_cmd[16], g_arg[40];
 static void tr(char c) { const size_t l = strlen(trace); if (l < sizeof trace - 1) { trace[l] = c; trace[l + 1] = 0; } }
 static bool au(void *c) { (void)c; tr('a'); return auth_ok; }
+static bool uask(void) { return wc_arm_v(&ex, WC_UNLOCK, "LOCKED", 3000, 10000, K, t) == WC_OK && wc_confirm(&ex, WC_UNLOCK, K, t) == WC_OK; }
+static void locked(void) {                                           /* round 6 N */
+    const char *why = ""; reset(); ci.locked = ci.measure = true; tick(BTN_NONE); T(!ask(WC_CLOSE, "READY"), "locked: no website close (a button close is refused by the core, which says why)");
+    acts = 0; T(uask() && tick(BTN_NONE).web == WC_UNLOCK && !core_close && !core_off && acts == 0, "unlock taken: nothing driven, nothing done inside the 10 ms part");
+    T(!ctl_clears(&ct, &ci, OPEN_IN, K0, &IO) && acts == 1 && act_c == WC_UNLOCK && act_a == 3000 && act_b == 10000 && !claims && !alarms, "done at the end of the pass with its numbers; no self-test, nothing cleared"); T(wc_poll(&ex, t, &why) == WC_ACCEPTED && !strcmp(why, "did"), "its own answer"); T(!ctl_clears(&ct, &ci, OPEN_IN, K0, &IO) && acts == 1, "once");
+    act_ok = false; T(uask() && tick(BTN_NONE).web == WC_UNLOCK, "again"); ctl_clears(&ct, &ci, OPEN_IN, K0, &IO); T(acts == 2 && wc_poll(&ex, t, &why) == WC_REFUSED, "it could not be stored: refused"); act_ok = true;
+    flt(E_RLY, E_OC); tick(BTN_NONE); T(uask() && tick(BTN_NONE).web == WC_UNLOCK && !ctl_clears(&ct, &ci, OPEN_IN, K0, &IO) && acts == 3 && still(E_RLY, E_OC), "unlocking clears no fault"); wc_poll(&ex, t, &why);
+    T(ask(WC_CLEAR, "E_RLY-E_OC") && tick(BTN_NONE).web == WC_CLEAR && ctl_clears(&ct, &ci, OPEN_IN, K0, &IO) && acts == 3 && ci.locked, "a clear doesn't unlock"); wc_poll(&ex, t, &why);
+    reset(); ci.locked = ci.measure = true; tick(BTN_NONE); T(uask() && tick(BTN_NONE).web == WC_UNLOCK, "taken"); ci.locked = ci.measure = false; ctl_clears(&ct, &ci, OPEN_IN, K0, &IO); T(acts == 3 && wc_poll(&ex, t, &why) == WC_REFUSED, "state changed before it ran: not done");
+}
+
+static bool sask(uint32_t ma, const char *seen) { return wc_arm_v(&ex, WC_STEP, seen, 0, ma, K, t) == WC_OK && wc_confirm(&ex, WC_STEP, K, t) == WC_OK; }
+static void step_again(void) {
+    const char *why = ""; reset(); ci.step_a = 150; ci.soc_pct = 50; ci.t_min_dc = 100; tick(BTN_NONE); acts = 0; act_ok = true;
+    T(sask(175000, "150") && tick(BTN_NONE).web == WC_STEP && !core_close && !core_off && !acts, "step: nothing in the 10 ms part"); T(!ctl_clears(&ct, &ci, OPEN_IN, K0, &IO) && acts == 1 && act_c == WC_STEP && act_b == 175000 && !claims, "step: done at the end of the pass"); T(wc_poll(&ex, t, &why) == WC_ACCEPTED, "answered");
+    T(sask(175000, "150") && tick(BTN_NONE).web == WC_STEP, "again"); ci.soc_pct = 19; ctl_clears(&ct, &ci, OPEN_IN, K0, &IO); T(acts == 1 && wc_poll(&ex, t, &why) == WC_REFUSED && !strcmp(why, wc_ref_name(WC_R_TOP)), "the numbers are judged once more where it runs");
+    ci.soc_pct = 50; tick(BTN_NONE); T(sask(175000, "150") && tick(BTN_NONE).web == WC_STEP, "again"); ci.t_min_dc = -1; ctl_clears(&ct, &ci, OPEN_IN, K0, &IO); T(acts == 1 && wc_poll(&ex, t, &why) == WC_REFUSED, "a cell went under 0 C");
+    reset(); ci.step_a = 40; core.state = PC_CLOSED; tick(BTN_NONE); T(!sask(80000, "40"), "output on: no step"); T(!ask(WC_AGAIN, "WAIT"), "not waiting: no charge again"); ci.again = true; tick(BTN_NONE); T(ask(WC_AGAIN, "WAIT") && tick(BTN_NONE).web == WC_AGAIN && !core_off, "charge again while closed: nothing opens"); ctl_clears(&ct, &ci, 0, K0, &IO); T(acts == 2 && act_c == WC_AGAIN && !claims && core.state == PC_CLOSED, "and it runs");
+}
+
 static int rc(void *c, char *b, size_t m) { (void)c; if (!strchr(trace, 'r')) tr('r'); size_t l = strlen(body) - pos; if (l > m) l = m; if (l > step) l = step; b[m] = 'Z'; memcpy(b, body + pos, l);   /* b[m]: the byte after the body is never clean on the target */ pos += l; return (int)l; }
-static int ar(const char *c, const char *s, char code[17], const char **w) { tr('A'); snprintf(g_cmd, sizeof g_cmd, "%s", c); snprintf(g_arg, sizeof g_arg, "%s", s); *w = "no"; strcpy(code, "0123456789abcdef"); return arm_r; }
+static uint32_t g_a, g_b; static int ar(const char *c, const char *s, uint32_t a, uint32_t b, char code[17], const char **w) { tr('A'); g_a = a; g_b = b; snprintf(g_cmd, sizeof g_cmd, "%s", c); snprintf(g_arg, sizeof g_arg, "%s", s); *w = "no"; strcpy(code, "0123456789abcdef"); return arm_r; }
 static int co(const char *c, const char *s, const char **w) { tr('C'); snprintf(g_cmd, sizeof g_cmd, "%s", c); snprintf(g_arg, sizeof g_arg, "%s", s); *w = "said"; return conf_r; }
 static char out[256];
 static int http(bool on, bool conf, const char *b, size_t len) { const ctl_http_t q = {.on = on, .authed = au, .recv = rc, .arm = ar, .confirm = co}; trace[0] = 0; body = b; pos = 0; out[0] = 0; return ctl_http(&q, conf, len, out, sizeof out); }
@@ -277,7 +299,10 @@ static void web_gate(void) {
     const char *bad[] = {"seen=READY", "cmd=close", "cmd=&seen=READY", "cmd=close&seen=", "cmd=toolongcmd&seen=x", "xcmd=close&seen=READY", "cmd=close&code=1", "cmd", "&&&", "cmd=close&seen=0123456789012345678901234567890123"};
     for (int i = 0; i < 10; i++) T(H(true, false, bad[i]) == 400 && !strcmp(trace, "ar"), "malformed body: refused");
     T(H(true, false, "cmds=close&cmd=open&seen=x") == 200 && !strcmp(g_cmd, "open"), "a longer key is not our key"); T(H(true, false, "abc=close&cmd=open&seen=x") == 200 && !strcmp(g_cmd, "open"), "another key is not our key");
+    T(H(true, false, "cmd=unlock&seen=LOCKED&mv=4.05&a=10") == 200 && g_a == 4050 && g_b == 10000 && !strcmp(g_arg, "LOCKED"), "unlock: millivolts to uV, amperes to mA"); T(H(true, false, A) == 200 && g_a == 0 && g_b == 0, "no numbers for any other command");
+    { static const char *const u[] = {"cmd=unlock&seen=LOCKED", "cmd=unlock&seen=LOCKED&mv=4", "cmd=unlock&seen=LOCKED&a=10", "cmd=unlock&seen=LOCKED&mv=&a=10", "cmd=unlock&seen=LOCKED&mv=4&a=x", "cmd=unlock&seen=LOCKED&mv=-4&a=10", "cmd=unlock&seen=LOCKED&mv=4%2C1&a=10"}; for (int i = 0; i < 7; i++) T(H(true, false, u[i]) == 400 && !strcmp(trace, "ar"), "unlock without two plain numbers: refused, nothing armed"); }
+    T(H(true, false, "cmd=step&seen=40&a=80") == 200 && g_a == 0 && g_b == 80000 && H(true, false, "cmd=step&seen=40") == 400 && H(true, false, "cmd=step&seen=40&a=80A") == 400 && H(true, false, "cmd=again&seen=WAIT") == 200, "step needs its amperes");
     T(H(true, true, "cmd=close&seen=READY") == 400, "confirm without a code");
     arm_r = 1; T(H(true, false, A) == 409 && !strcmp(out, "{\"ok\":false,\"refused\":\"no\"}"), "arm refused: no code given out"); arm_r = 0; conf_r = 1; T(H(true, true, C) == 409 && strstr(out, "\"refused\":\"said\""), "confirm refused"); conf_r = 2; T(H(true, true, C) == 202 && strstr(out, "\"note\""), "result not known: 202"); conf_r = 0;
 }
-int main(void) { gate(); order(); every(); kept(); twice(); starts(); exact(); alarm_hold(); job_press(); open_holds(); skew(); updates(); retry(); clears(); relapse(); web_gate(); printf("ctl: %d checks, %d failures\n", n, f); return f != 0; }
+int main(void) { gate(); order(); every(); kept(); twice(); starts(); exact(); alarm_hold(); job_press(); open_holds(); skew(); updates(); retry(); clears(); relapse(); locked(); step_again(); web_gate(); printf("ctl: %d checks, %d failures\n", n, f); return f != 0; }

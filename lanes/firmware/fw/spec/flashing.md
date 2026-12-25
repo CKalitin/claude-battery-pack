@@ -24,10 +24,16 @@ Settings: dio, 80 MHz, 8 MB. Not touched by flashing: settings and calibration (
 | Variant | For | On a pack? |
 |---|---|---|
 | `off` | self-test only, closes nothing | no use |
-| `bu` | bring-up console with the OTP command | **never with real cells** |
+| `bu` | bring-up console, can't write the OTP | **never with real cells** |
+| `buotp` | the same **with** the OTP writer, bring-up steps 8 and 9 only | **never with real cells** |
 | `rt` | crashes on command, bench | never |
 | `hang`, `hangint`, `hangpre` | hang on purpose, bench | never |
-| `on` | the pack firmware | only after the checklist below |
+| `on` | the pack firmware with placeholder passwords, bench | no |
+| `pack` | the pack firmware with the settings of `~/.config/bms-fw/pack.conf` (mode 600, never in git) | only after the checklist below |
+
+`HWD=1 mkbuild.sh <variant>` = for a board whose OTP carries the host-watchdog table (bq76952.md 7.4, only after bench check 23), folder `<variant>-hwd`. **Board and image must match**: with the other table the self-test ends in E_OTP and nothing closes. Label the board.
+
+`K1101=1 mkbuild.sh <variant>` = the same with the inverter relay fitted, folder `<variant>-k1101`. For `pack` the settings file says it. The console names every setting at the start. `sign_fw.sh` signs only `on` and `pack`; `esp/test_mkbuild.sh` checks the settings, and with `BMS_IMAGES=<build folder>` the built files.
 
 ## Steps
 `ES=~/.platformio/packages/tool-esptoolpy/esptool.py`, `P=/dev/ttyACM0`, inside the build folder:

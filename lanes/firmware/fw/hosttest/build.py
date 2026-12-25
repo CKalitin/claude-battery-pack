@@ -6,7 +6,7 @@ import os, re, subprocess, sys, concurrent.futures as cf
 HERE = os.path.dirname(os.path.abspath(__file__)); FW = os.path.dirname(HERE); MAIN = FW + "/esp/main"
 TOKEN = "hosttest-dummy-token"                                   # invented; the real one is never read
 VARIANTS = {                                                     # off, on, bu, rt, hang* as esp/mkbuild.sh; the others differ from "on" in what the board carries
-    "off": {}, "on": {"BMS_CORE_BENCH": 1, "BMS_OTA_TOKEN": TOKEN}, "bu": {"BMS_BRINGUP": 1, "BMS_BRINGUP_OTP": 1}, "rt": {"BMS_BRINGUP": 1, "BMS_RESET_TEST": 1},
+    "off": {}, "on": {"BMS_CORE_BENCH": 1, "BMS_OTA_TOKEN": TOKEN}, "bu": {"BMS_BRINGUP": 1}, "buotp": {"BMS_BRINGUP": 1, "BMS_BRINGUP_OTP": 1}, "buotp-hwd": {"BMS_BRINGUP": 1, "BMS_BRINGUP_OTP": 1, "BMS_HWD": 1}, "on-hwd": {"BMS_CORE_BENCH": 1, "BMS_OTA_TOKEN": TOKEN, "BMS_HWD": 1}, "rt-k1101": {"BMS_BRINGUP": 1, "BMS_RESET_TEST": 1, "BMS_K1101_FITTED": 1}, "rt": {"BMS_BRINGUP": 1, "BMS_RESET_TEST": 1},
     "k1101": {"BMS_CORE_BENCH": 1, "BMS_OTA_TOKEN": TOKEN, "BMS_K1101_FITTED": 1, "BMS_LOADP_BLEED": 1}, "hang": {"BMS_CORE_BENCH": 1, "BMS_OTA_TOKEN": TOKEN, "BMS_HANG_TEST": 1}, "hangint": {"BMS_CORE_BENCH": 1, "BMS_OTA_TOKEN": TOKEN, "BMS_HANG_TEST": 2}, "hangpre": {"BMS_CORE_BENCH": 1, "BMS_OTA_TOKEN": TOKEN, "BMS_HANG_TEST": 3},
     "neg": {"BMS_CORE_BENCH": 1, "BMS_OTA_TOKEN": TOKEN, "BMS_SHUNT_SIGN": -1}}
 def config(var, rd):

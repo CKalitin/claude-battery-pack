@@ -29,6 +29,14 @@ bool st_shut_edge(st_shut_t *s, bool want, bool bq_ok, bool coil_on, bool presse
     if (go) { s->sent = true; s->t = now_ms; }
     return go;
 }
+static bool coil_on(const st_hal_t *h) { return !(h->inputs(h->ctx) & IN_SNS_GV14); }
+bool st_x2_step(st_shut_t *s, const st_hal_t *h, bool bq_ok, uint32_t now_ms) {
+    if (!coil_on(h)) { if (bq_ok) s->sent = false; return false; }
+    const bool sent = h->reg2(h->ctx, false);
+    if (sent) { h->delay_ms(h->ctx, ST_REG2_DROP_MS); if (!coil_on(h)) return false; }
+    if (s->sent && (sent || now_ms - s->t < ST_SHUT_GAP_MS)) return false;
+    s->sent = true; s->t = now_ms; return true;
+}
 int st_ms_since(int64_t now_us, int64_t t0_us) { const int64_t ms = (now_us - t0_us) / 1000; return ms < INT_MAX ? (int)ms : INT_MAX; }
 
 st_bq_class_t st_bq_class(uint8_t a, uint8_t b, uint8_t c) {

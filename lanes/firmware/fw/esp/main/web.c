@@ -118,7 +118,7 @@ static esp_err_t h_ota(httpd_req_t *q) {                                    /* P
     esp_restart(); return ESP_OK;
 }
 bool web_control_on(void) { return ota_token_ok(CONFIG_BMS_OTA_TOKEN, CONFIG_BMS_OTA_TOKEN, OTA_TOKEN_PLACEHOLDER); }   /* a placeholder or short token switches website control off */
-int bms_ctl_arm(const char *cmd, const char *seen, char code[17], const char **why);
+int bms_ctl_arm(const char *cmd, const char *seen, uint32_t a, uint32_t b, char code[17], const char **why);
 int bms_ctl_confirm(const char *cmd, const char *code, const char **why);
 static bool ctl_authed(void *c) { return authed_req(c); }
 static int ctl_recv(void *c, char *b, size_t n) { return httpd_req_recv(c, b, n); }

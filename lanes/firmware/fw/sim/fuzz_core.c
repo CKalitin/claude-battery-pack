@@ -23,11 +23,11 @@ static void against_old(void) {
     long n[2][3] = {{0}}, both = 0, more = 0; int worst[2][2] = {{0}}, old_worst[2] = {0}; rs = 77; for (int w = 0; w < 4; w++) rnd();
     for (int k = 0; k < 3000000; k++) {
         const int which = span(0, 3), late = which >= 2; const pc_state_t ST[] = {PC_READY, PC_PRECHARGE, PC_CLOSING, PC_CLOSED}; int real = 0, cell[4], lie = 0;
-        pc_in_t x = {.now_ms = 1000, .sample_ok = true, .shunt_ok = true, .selftest_ok = true, .x2_low = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1};
+        pc_in_t x = {.now_ms = 1000, .sample_ok = true, .shunt_ok = true, .selftest_ok = true, .x2_low = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .step_a = 175, .soc_pct = -1};
         const int soc = span(3000, 3600); for (int i = 0; i < 4; i++) { cell[i] = soc + span(-30, 30); if (cell[i] > 3650) cell[i] = 3650; real += cell[i]; x.cell_mv[i] = cell[i] + span(-10, 10); }
         const bool liar = chance(500); if (liar) { const int c = span(0, 3); x.cell_mv[c] = chance(500) ? span(1, 5500) : x.cell_mv[c] + span(-1200, 1200); if (x.cell_mv[c] < 1) x.cell_mv[c] = 1; lie = cell[c] - x.cell_mv[c]; }
         x.stack_mv = (real + span(-500, 500)) / 10 * 10; const int gap = chance(800) ? span(-1000, 4000) : span(-1000, real), le = chance(500) ? span(-10, 10) : span(-500, 500); x.load_mv = (real - gap + le) / 10 * 10; if (x.load_mv < 0) x.load_mv = 0;
-        pc_t p; pc_init(&p); p.state = ST[which]; p.t_state = which == 1 ? 500 : 0; p.t_pump = p.t_hv = 1000; p.t_rly = 1000; bool old, nw;
+        pc_t p; pc_init(&p); p.state = ST[which]; p.t_state = which == 1 ? 500 : 0; p.t_pump = 1000; p.t_rly = 1000; bool old, nw;
         if (which == 0) { p.bus_good = chance(500); x.close_press = true; old = x.load_mv > x.stack_mv + PC_LOAD_OVER_MV || (x.load_mv >= x.stack_mv - PC_GATE_HI_GAP_MV && !p.bus_good); pc_step(&p, &x); nw = p.state == PC_READY || p.state == PC_FAULT;
             if (old && !nw && gap < -(PC_LOAD_OVER_MV + 40 + 10 + abs(le) + (liar ? abs(lie) : 0))) { BAD(k, which, "press over an outside source that the old rule refused"); }
             if (old && !nw && liar && abs(lie) > 1160) { BAD(k, which, "press with a cell wrong by over 1.16 V"); }
@@ -49,7 +49,7 @@ static void load_steps(void) {
     int longest = 0, trips = 0; long apart = 0, passes = 0; rs = 5; for (int w = 0; w < 4; w++) rnd();
     for (int run = 0; run < 400; run++) {
         const int se = run & 1 ? span(-500, 500) : run & 2 ? 500 : -500, ce = run & 4 ? 10 : -10, r = run & 8 ? 4 : 2, top = run & 16 ? 300 : 175; int amp = 0, next = 0, on = 0;
-        pc_in_t x = {.sample_ok = true, .shunt_ok = true, .selftest_ok = true, .x2_low = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1};
+        pc_in_t x = {.sample_ok = true, .shunt_ok = true, .selftest_ok = true, .x2_low = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .step_a = 175, .soc_pct = -1};
         pc_t p; pc_init(&p); p.state = PC_CLOSED; for (int i = 0; i < 4; i++) x.cell_mv[i] = 3300 + ce;
         x.stack_mv = x.load_mv = 13200 + se; const int ph = span(0, 62), ph3 = span(0, 188);
         x.load_mv = 13200;
@@ -67,7 +67,7 @@ int main(int argc, char **argv) {
     for (int seq = 0; seq < SEQ; seq++) {
         rs = 0x9E3779B97F4A7C15ULL ^ (unsigned long long)seq * 0x2545F4914F6CDD1DULL; for (int w = 0; w < 4; w++) rnd();
         pc_t p; pc_init(&p); pc_bus_charged(&p, 0);
-        pc_in_t in = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .soc_pct = -1, .k1101_fitted = (seq & 1), .loadp_bleed = (seq & 2), .ac_sense = (seq & 4)};
+        pc_in_t in = {.sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .shunt_ok = true, .selftest_ok = true, .board_dc = 250, .cell_dc = {250, 250, 250, 250, 250}, .step_a = 175, .soc_pct = -1, .k1101_fitted = (seq & 1), .loadp_bleed = (seq & 2), .ac_sense = (seq & 4)};
         int ep = EP_NONE, ep_end = 0, ep_cell = 0, ep_next = span(300, 1500);   /* first episode 3-15 s in, after a close */
         uint8_t prev_outs = 0; bool inv = false; pc_state_t before; int hv_ms = 0, hot_ms = 0, q_ms = 0, inv_ms = 0, prev_big = 0, off_pending = 0; uint32_t off_at = 0;
         for (int k = 0; k < STEPS; k++) {

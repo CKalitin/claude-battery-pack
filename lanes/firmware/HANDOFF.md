@@ -1,15 +1,13 @@
-# Handoff: firmware agent (rewritten 2026-12-24, 23:50 Vancouver)
+# Handoff: firmware agent (rewritten 2026-12-25, 04:30 Vancouver)
 **Goal:** safe pack firmware (`fw/`) and dashboard (`web/`). Nothing has run on hardware. No pack image is released.
 
 **Safety hunt (FW-8, ops 1618): done, reviewed, on master.** Results, unproven points and traps: `fw/spec/safety-hunt-2026-12.md`. Private notes: `~/.cache/bms-hunt/` (`after_review.md` = my follow-ups; `wip_push.sh "note"` saves unreviewed work to branch `firmware-wip`).
 
 **Next, no answer needed:** the list "Before the pack image" below; E_SHUNT fault text (does a 10 s hold get through E_SHUNT?); OTA rollback needs about 4,000 B of a 3,584 B stack. Demo artifact is current (24 December).
 
-**Decided by ops, not Chris (message 2016, 24 Dec; Chris can overrule):** MB-60 A, MB-61 yes, FW-9 yes (RAM and bench check 23 first, OTP later by pcb), FW-10 wind back, FW-11 (nothing that makes a protection slower: bad shunt frame stays at once, E_RLY back to 50 ms if possible), FW-7 digits. FW-3, FW-6 closed; the others can't be closed by us (unanswered questions). Full build order: `~/.cache/bms-hunt/round6.md`; other follow-ups `after_review.md` there.
-**Trap:** the 175 A step needs the charge level in the core, which also unlocks 300 A bursts: lower PC_BURST_CAP_A in the same change. Bursts stay off until main-battery's measured numbers.
+**Decided by ops, not Chris (2016, 2176; Chris can overrule), built in round 6, on master:** 40 A at every start, then steps 80/120/150/175 A on the page; 8 h charge stop with "Charge again"; FW-9 BQ host watchdog (RAM and bench check 23 first, OTP later by pcb); FW-10 fault times wind back at a quarter; FW-11 contactor lock after an opening against charge current; FW-7 digits. FW-7, 9, 10, 11 stay on Chris's list: their questions are unanswered and only their own words close them.
+**Traps:** 175 A needs the charge level; PC_BURST_CAP_A is 175, so no 300 A bursts until main-battery's measured numbers. The lock's known gaps are in `fw/spec/runtime-safety.md` 5a; the first press after a power loss can wait for the self-test. Old-against-new comparison of the core: `~/.cache/bms-hunt/dx/dx.sh`.
 
-**Round 5** (LOAD+ against the sum of the cells, `load_off` per board, 2 s hang images): reviewed twice, on master f5a4fbae.
-**Round 6** is merged in `~/.cache/bms-r6` (branch `firmware-wip-r6`). Order and the final lock rule (ops 2176): `~/.cache/bms-hunt/round6.md`; test logs `~/.cache/bms-hunt/r6m/`. Land it as one squashed commit, then remove the worktrees bms-r6, r6a, r6b. pcb and main-battery wait for the commands, exact page clicks and "largest gap since closing".
 **Before the boards (about 11 Jan 2027):** end of `fw/spec/bringup-fw.md`. Flashing steps and the release checklist: `fw/spec/flashing.md`.
 
 **Where:** specs `fw/spec/`, host tests `fw/sim`, `fw/selftest`, `fw/hosttest`; builds `heavy-run bash fw/esp/mkbuild.sh off|on|bu|rt|hang|hangint|hangpre` (hang* = bench tests that hang on purpose); page tests `web/test`; demo artifact slug e085e586-88b0-4eff-b305-b945c39ab084.

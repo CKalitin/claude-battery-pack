@@ -7,7 +7,7 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
 {
   "t": 1733212800,             // s since boot
   "state": "CLOSED",           // BOOT_TEST | READY | PRECHARGE | CLOSING | CLOSED | CHARGING | OPENING | FAULT | SLEEP
-  "fault": null,               // or {"code":"E_BQ","id":"U2","since":123,"latched":true,"text":"cell 2 under 2.80 V"}: since = t when it latched; text = the core's reason, shown in full as text (never HTML)
+  "fault": null,               // or {"code":"E_BQ","id":"U2","since":123,"latched":true,"text":"cell 2 under 2.80 V"}: since = t when it latched; text = the core's reason, shown in full as text (never HTML); for E_RLY and E_X2 it ends with what to do now ("Pull the mains plug. …")
   "soc": 0.62, "soc_known": true,
   "v": 13.21, "i": 12.4,      // pack V, A. + = discharge (out of the pack), − = charge. The page shows the size with "out"/"in"
   "cells": [3.301, 3.299, 3.304, 3.300],
@@ -18,13 +18,18 @@ Served by the ESP32 soft-AP at `http://192.168.4.1`. Read-only, apart from `POST
   "load_v": 13.18,             // LOAD+, V: the output side of the contactor. null = no reading. The page calls the output "off" only under 1 V
   "charger_relay": false, "ac": false, "inverter": true,
   "cell_low_mv": 2950,         // the page marks a cell group red below this (firmware value, not hard-coded in the page)
-  "limit_a": 300,              // present discharge cap, A: min(EVE Table 13, MRBF 300 A interim)
+  "limit_a": 40, "limit_why": "step",   // present discharge limit, A, and what sets it: "step", "cold", "hot", "charge" (EVE table 12) or "pack" (157 A, charge level unknown). The page warns from 90 % of it
+  "step_a": 40, "step_next_a": 80,      // first-use current step (40, 80, 120, 150, 175; 40 after every start) and the next one, null at the top
+  "sum_gap": {"mv": -310, "ago_s": 420, "limit_mv": 600},   // largest (sum of the cells − stack reading) since the contactor closed, with sign; null before the first close
+  "charge_time": {"s": 11520, "max_s": 28800, "wait": null},   // relay-on time since the last full charge or "Charge again"; wait = text while charging waits for that press
+  "lock": null,                // or {"on","saved","text","check","healthy","measure","count","max_ma","last":{"ma","age_ms","load_mv","relay_before","relay_after","by"},"measured_uohm"}: the contactor opened while the pack was charging, or may have (runtime-safety.md §5a). on = nothing closes; check = the charger relay must be shown open before the next close (the pack does it by itself; true for a short time after every switch-off while charging and after a power loss); healthy = openings by a fault or restart with the relay shown open afterwards, since the last measurement (ordinary switching off isn't counted or logged); measure = a measurement is taken now (locked, or healthy ≥ 5); count = locks; unknown numbers are null; last = null after an unlock, then measured_uohm holds the value
   "group_res_uohm": [400, 420, 390, 410], "group_odd": null,   // per-group resistance from load steps ≥ 30 A (µΩ), null until 8 steps; group_odd = 1-based group that stands out (open cell in a pair?), warning only
   "energy": {"in_wh": 136, "out_wh": 1300, "in_ah": 10, "out_ah": 100, "cycles": 0.47},   // lifetime record in NVS (core/pc_ledger), saved every 10 min while the outputs are off and before SHUTDOWN; cycles = Ah out / 210 Ah; null in the core-off build
   "cal": {"mask": 0, "rejected": false, "load_cal": false},   // calibration store: bit per measured field (st_cal.h order), rejected = stored values failed their check at boot (the page warns), load_cal = the LOAD+ offset is measured (else "Output voltage reading (LOAD+) not calibrated." at the foot of the page)
   "faults": {"core": null, "selftest": null},   // both latches, code or null; "fault" shows only the first. A clear clears both
+  "no_close": null,            // why the last close (button or website) was refused or gave up without a latched fault, as text, e.g. "Not closed: LOAD+ was already at 9.8 V, …". Only in READY; null again with the next close that gets through
   "last_fault": null,          // or {"code":"E_DROP","text":"Before switching on, …"}: a logged fault that nobody has dealt with (runtime-safety.md §5), e.g. after a power cycle: the newest E_DROP or E_CLOSE, else the newest. text = what to do first, or null. Always null while a fault is latched. Display only
-  "control": {"close": false, "open": true, "clear": false, "why": null},   // what may be asked for now; why = the reason when nothing can. null = website control off (no password in this build)
+  "control": {"close": false, "open": true, "clear": false, "unlock": false, "step": false, "again": false, "why": null},   // what may be asked for now; why = the reason when nothing can. null = website control off (no password in this build)
   "imd": {"calibrated": false, "dev_ppm": null},
   "runtime_s": 41200,          // at present load, null when idle or SOC unknown
   "full_s": null,              // time to full at the measured charge current, null unless charging with SOC known
@@ -92,20 +97,20 @@ What changed in it: `v` is the sum of the pairs, no longer the separate pack rea
 
 ## `POST /api/control/arm`, `POST /api/control/confirm` (fw/spec/web-control.md), 2026-12-24
 Header `X-BMS-Token`, form-encoded body under 97 bytes.
-1. arm: `cmd=close|open|clear&seen=<what the page showed>` (`READY` for a close; for a clear both latches as `core-selftest`, e.g. `E_OC-E_BOOT` or `E_PRE-none`) → `200 {"ok":true,"code":"<16 hex>","valid_s":12}`. For an open, `seen` must be there but isn't compared.
-2. confirm: `cmd=<same>&code=<code>` → `200 {"ok":true,"note":"closing: precharge started"}`. The code works once, for 12 s. For a close or clear it also dies on any state change.
+1. arm: `cmd=close|open|clear&seen=<what the page showed>` (`READY` for a close; for a clear both latches as `core-selftest`, e.g. `E_OC-E_BOOT` or `E_PRE-none`) → `200 {"ok":true,"code":"<16 hex>","valid_s":12}`. For an open, `seen` must be there but isn't compared. Also `cmd=step&seen=<present step>&a=<A>`, `cmd=again&seen=WAIT`, `cmd=unlock&seen=LOCKED&mv=<mV>&a=<A>` (fw/spec/web-control.md, rule 4a).
+2. confirm: `cmd=<same>&code=<code>` → `200 {"ok":true,"note":"closing: precharge started"}`. The code works once, for 12 s. For every command but an open it also dies on any state change.
 - Refusals: `{"ok":false,"refused":"<reason>"}` with `401` (password missing, wrong or locked out), `403` (website control off), `400` (request not understood), `409` (the pack refuses). `202` = taken, but the result isn't known.
 - After 400, 401 and 403 the pack closes the connection.
 - A 200 means the pack acted on it, not that the contactor has closed. Read the state from `/api/live`.
 
 ## Existing (fw/selftest/st_web.c)
-`/status` (self-test report; since 2026-12-17 also `"cal":{"mask":<measured fields bitmask>,"rejected":<stored calibration failed its check>,"load_cal":<LOAD+ offset measured>}`), `/log` (NVS fault log; code `E_NONE` = "dealt with", v[0] = one bit per fault code it covers, −1 = all), `POST /selftest`. `/api/live` will take the place of `/status` for the dashboard. `/status` stays for bring-up.
+`/status` (self-test report; since 2026-12-17 also `"cal":{"mask":<measured fields bitmask>,"rejected":<stored calibration failed its check>,"load_cal":<LOAD+ offset measured>}`), `/log` (NVS fault log; code `E_NONE` = "dealt with", v[0] = one bit per fault code it covers, −1 = all; `E_STEP` = current step, v = new, old, 1 if by a restart; `E_GV_CHG` = contactor opened against charge current, or measured), `POST /selftest`. `/api/live` will take the place of `/status` for the dashboard. `/status` stays for bring-up.
 
 ## Freshness
 `t` must change every frame. The page treats the data as stale (grey values, a full-width "No data since hh:mm:ss" banner, power path cleared) when no frame with a new `t` arrived for 3 s, and each request times out after 2 s.
 
 ## Charge estimate (`soc`, `soc_known`, `runtime_s`, `full_s`), 2026-12-03
-- Display only (`fw/core/pc_soc.c`, host test `sim/test_soc` 14/0): the safety core never reads it; its burst limit still uses the most conservative row.
+- `fw/core/pc_soc.c`, host test `sim/test_soc`. The core uses it only to lower the current by table 12, and for the 175 A step (runtime-safety.md §8). Every other step keeps the limit for an unknown charge level.
 - Coulomb count from the shunt on 210 Ah ⚠️ (2 × 105 Ah nominal, not measured).
 - Anchors: 100 % only on the core's real full stop (stack ≥ 14.1 V, taper < 5 A for 60 s; not the O1 cell-over-3.60 V stop, not the dead-charger float), counted in `pc_t.full_stops`; a low anchor after 30 min at rest under 3.22 V on the lowest group (generic LFP knee ⚠️, not EVE data), moving a running count by at most 5 %.
 - `soc_known` is false until the first anchor, and again after more than 10 s without shunt data.

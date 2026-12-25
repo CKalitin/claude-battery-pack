@@ -2,10 +2,12 @@
 Its currents are made up, second by second, and packed into rows the way the firmware does (two levels, never a mean of a switching load).
 By hand: python3 dash_server.py [scenario] [port], then open http://127.0.0.1:8099/ . Scenarios: normal, charging, gaps, sensors, partial, half, fresh, nohist, open, last, noclock, stopped.
 The website password of this pretend pack is the test-only text below; it is no real pack's."""
-import json, math, os, secrets, struct, sys, threading, time, urllib.parse
+import json, math, os, re, secrets, struct, sys, threading, time, urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE=os.path.dirname(os.path.abspath(__file__)); PAGE=os.environ.get("DASH_PAGE") or os.path.join(HERE,"../dashboard/index.html"); PW="test-only-password-1"; NO=-32768; UP0=7200; DAY=86400
 ADVICE="Before switching on, unplug the DC load and check the 50 A inverter fuse"   # as core/pc_live.c
+def _txt(k): return re.search(r'#define '+k+r' "([^"]+)"',open(os.path.join(HERE,"../../fw/core/pack_core.h")).read()).group(1)
+HOURS=_txt("PC_TXT_HOURS"); LOCK={"on":True,"saved":True,"text":_txt("PC_TXT_LOCK"),"count":1,"max_ma":19800,"last":{"ma":19800,"age_ms":0,"load_mv":13400,"relay_before":True,"relay_after":True,"by":"switched off (button, website or idle time)"},"measured_uohm":None}
 WELD="output still at pack voltage 15 min after opening: welded contactor or another source on the output; check before touching the output"   # as core/pc_live.c
 OFFS=(0.0,-1.5,2.0,0.5); RES=(0.95,1.0,1.02,0.98)   # mV and mΩ of the four pairs
 def amps(t,scn):   # t: seconds after the start of the pretend day; history is 0 to 86400
@@ -24,7 +26,7 @@ class Pack:
     def set(p,scn="normal",state=None,fault=None,ctl=True,why=None):
         with p.lock:
             p.scn=scn; p.t0=time.time(); p.I=[]; p.C=[]; p.soc=58.0; p.state=state or ("READY" if scn in("open","last") else "CHARGING" if scn=="charging" else "CLOSED")
-            p.fault=fault; p.st=None; p.ctl=ctl; p.weld=False; p.why=why; p.code=None; p.log=[]; p.drop=False; p.dead=False; p.evil=None; p.freeze=None; p.live_extra={}; p.last={"code":"E_DROP","text":ADVICE} if scn=="last" else None; p.boot=3; p.born=(20,DAY) if scn=="fresh" else None; p.sim()
+            p.fault=fault; p.st=None; p.ctl=ctl; p.weld=False; p.why=why; p.code=None; p.log=[]; p.drop=False; p.dead=False; p.evil=None; p.freeze=None; p.live_extra={}; p.step=40; p.locked=p.wait=False; p.lockx={}; p.last={"code":"E_DROP","text":ADVICE} if scn=="last" else None; p.boot=3; p.born=(20,DAY) if scn=="fresh" else None; p.sim()
     def now(p): return DAY+time.time()-p.t0            # on the pretend day's clock
     def up(p): return UP0+p.now() if not p.born else p.born[0]+p.now()-p.born[1]
     def restart(p,up=5,state="READY",same=False): p.boot+=not same; p.born=(up,p.now()); p.state=state; p.code=None   # uptime and the history in memory start again; a one-time code is gone. same: the boot number repeats (fw/spec/history.md)
@@ -81,11 +83,12 @@ class Pack:
     def live(p):
         p.sim(); t=p.now(); f=p.fault; cl=p.state in("CLOSED","CHARGING"); i=p.I[-1] if cl else 0.0; c=[round(v/1000,3) for v in p.mv(i,p.soc)]; soc=p.soc/100; miss=p.scn=="sensors"
         if miss: c[1]=None
-        ctl={"close":p.state=="READY" and not f and not p.why,"open":p.state in("PRECHARGE","CLOSING","CLOSED","CHARGING"),"clear":bool(f) and "E_X2" not in(f,p.st),"why":p.why} if p.ctl else None
+        ctl={"close":p.state=="READY" and not f and not p.why,"open":p.state in("PRECHARGE","CLOSING","CLOSED","CHARGING"),"clear":bool(f) and "E_X2" not in(f,p.st),"unlock":(p.locked or p.lockx.get("measure",False)) and p.state=="READY","step":p.state=="READY" and not f,"again":p.wait and not f,"why":p.why} if p.ctl else None
         d={"t":p.freeze or round(p.up(),3),"state":"FAULT" if f else p.state,"fault":{"code":f,"id":None,"since":p.up()-90,"latched":True,"text":p.evil or "over 300 A for 30 s"} if f else None,"soc":None if miss else round(soc,3),"soc_known":not miss,"v":None if miss else round(sum(c),3),"i":round(i,1),"cells":c,"balancing":[False,False,True,False],
           "temps":{"cell":[24.0,None if miss else 24.4,24.8,None if miss else 25.2,25.6],"board":None if miss else 31.2,"box_air":None if miss else 26.3},"contactor":cl,"output_live":cl or p.weld or bool({f,p.st}&{"E_WELD","E_X2"}),"load_v":None if miss else round(sum(c),3) if cl or p.weld else .2,"charger_relay":i<0,"ac":i<0,"inverter":None if miss else i>10,"cell_low_mv":2900,"limit_a":157,"group_res_uohm":None if miss else [950,1000,1020,980],"group_odd":None,"energy":None if miss else {"in_wh":42100,"out_wh":39800,"in_ah":3200,"out_ah":3010,"cycles":14.3},"cal":{"mask":0,"rejected":False,"load_cal":False},"imd":{"calibrated":False},
           "runtime_s":soc*210/i*3600 if i>0 and not miss else None,"full_s":(1-soc)*210/-i*3600 if i<0 else None,"faults":{"core":f,"selftest":p.st},"auto_off_s":None,"auto_off_warn":False,"selftest":{"state":"pass","first":None},"warnings":[WELD] if p.weld else [],"control":ctl}
         d["last_fault"]=p.last if not f and not p.st else None
+        S=[40,80,120,150,175]; d.update({"step_a":p.step,"step_next_a":next((x for x in S if x>p.step),None),"limit_a":p.step,"limit_why":"step","no_close":None,"sum_gap":{"mv":310,"ago_s":3600,"limit_mv":600} if cl else None,"charge_time":{"s":28800 if p.wait else 11520,"max_s":28800,"wait":HOURS if p.wait else None},"lock":dict(LOCK) if p.locked else {**LOCK,"on":False,"text":None,"count":0,**p.lockx} if p.lockx else None})
         d.update(p.live_extra); return d
 def handler(p):
     class H(BaseHTTPRequestHandler):
@@ -109,12 +112,16 @@ def handler(p):
             if ota: return s.out(200,'{"ok":true}') if p.state=="READY" else no(409,"contactor closed")
             if s.path.endswith("arm"):
                 if p.evil: return no(409,p.evil)
-                if q["cmd"]!="open" and q["seen"]!=(f"{p.fault or 'none'}-{p.st or 'none'}" if q["cmd"]=="clear" else "FAULT" if p.fault else p.state): return no(409,"the pack is not in the state the page showed, look again")
-                p.code=secrets.token_hex(8); return s.out(200,json.dumps({"ok":True,"code":p.code,"valid_s":12}))
+                if q["cmd"]!="open" and q["seen"]!=(f"{p.fault or 'none'}-{p.st or 'none'}" if q["cmd"]=="clear" else str(p.step) if q["cmd"]=="step" else "WAIT" if q["cmd"]=="again" else "LOCKED" if q["cmd"]=="unlock" else "FAULT" if p.fault else p.state): return no(409,"the pack is not in the state the page showed, look again")
+                if q["cmd"]=="unlock" and float(q["mv"])>.4*float(q["a"]): return no(409,"over 0.40 mOhm: don't use this contactor, it has to be replaced. It stays locked")
+                p.arg=q; p.code=secrets.token_hex(8); return s.out(200,json.dumps({"ok":True,"code":p.code,"valid_s":12}))
             if q["code"]!=p.code: return no(409,"used")
             p.code=None
             if q["cmd"]=="close": p.state="CLOSED"; n="closing: precharge started"
             elif q["cmd"]=="open": p.state="READY"; n="opening"
+            elif q["cmd"]=="step": p.step=int(p.arg["a"]); n="current step changed. Every start of the pack goes back to 40 A"
+            elif q["cmd"]=="again": p.wait=False; n="charging may go on, for up to 8 h"
+            elif q["cmd"]=="unlock": p.locked=False; p.lockx={}; n="values stored, the contactor is not locked"
             else: p.fault=p.st=None; p.state="READY"; n="fault cleared, self-test running"
             s.out(200,json.dumps({"ok":True,"note":n}))
     return H
