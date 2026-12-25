@@ -27,6 +27,7 @@ def zbend_y(y0, y1, x_edge, s, z_low_top, z_high_bot, x_end):
 # ---------------- positions ----------------
 SH = (-149.0, -65.5, -76.5, -41.5)               # Tesla shunt bar x0 x1 y0 y1 (tesla-shunt.md: 83.5 x 35 x 3.2, UNCONFIRMED)
 NODE_A, NODE_B = (-134.0, -59.0), (-80.5, -59.0)
+NODE_A_SL = 0.7                                                   # 24 Dec: node-A hole in the pack - bar is a slot 8.6 x 10.0 along y: +-1.05 -> +-1.75 mm of play sideways (need +-0.9, docs/structure.md); the wired unit lands on this bolt
 NODE_C = (-45.5, -66.5)                           # 24 Dec: M4 thread in an ear of the - rail in front of the SB175, for the inverter's second negative wire (no bend fits at node B). No bolt, nut or pocket: screw S1 and washer S19
 Z_SHT = Z_P1 + CU                                 # shunt bar top
 SBN, SBP = (SB_C[0] - 13.4, SB_C[1]), (SB_C[0] + 13.4, SB_C[1])      # SB175 busbar contacts, pitch 26.8 (UNCONFIRMED)
@@ -78,7 +79,9 @@ def pack_straps():
     for k in (0, 1):
         neg -= t.slot_z(t.cell_x[k] - PB_SLOT, t.cell_x[k] + PB_SLOT, -t.cell_pos_y(0), Z_BB - 1, zt + 1, 3.3)
     neg -= cyl_z(*t.tap_pts()[0], Z_BB - 1, zt + 1, 1.30)
-    neg -= cyl_z(*NODE_A, Z_P0 - 1, Z_P1 + 1, 4.3)
+    for s_ in (-NODE_A_SL, NODE_A_SL):
+        neg -= cyl_z(NODE_A[0], NODE_A[1] + s_, Z_P0 - 1, Z_P1 + 1, 4.3)
+    neg -= box(NODE_A[0] - 4.3, NODE_A[0] + 4.3, NODE_A[1] - NODE_A_SL, NODE_A[1] + NODE_A_SL, Z_P0 - 1, Z_P1 + 1)
     return pos, neg
 
 # Anderson SB175 sheet p. 59 bus bar layout (180BBS): D-hole Ø9.53, flat 3.43 from centre (= 8.20 overall on the PP180 sheet), pitch 26.8; E 88.9, F 10.2, stud B 25.4, knurl F 4.6, body C 12.7
