@@ -363,8 +363,8 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 
 | Code | Part | Flat size, mm | Bends | Holes | How to recognise it |
 |---|---|---|---|---|---|
-| [X14] ×2 | Series bar A | 134.8 × 25.0 | none | 1 round, slots, 1 small hole 2.6 without thread | **one corner cut off** |
-| [X15] ×1 | Series bar B | 134.8 × 25.0 | none | the same kind | **four square corners** |
+| [X14] ×2 | Series bar A | 134.8 × 25.5 | none | 1 round, slots, 1 small hole with M3 thread | **one corner cut off** |
+| [X15] ×1 | Series bar B | 134.8 × 25.5 | none | the same kind | **four square corners** |
 | [X16] ×1 | Pack bar + | 60.1 × 105.7 | 2, a Z | 1 of 10.5, 1 M3 thread | hole for an **M10** bolt |
 | [X17] ×1 | Pack bar − | 118.1 × 50.0 | 2, a Z | 1 of 8.6, 1 M3 thread | hole for an **M8** bolt |
 | [X18] ×1 | + rail | 151.0 × 37.5 | none | 8.6, 10.5, one D-shaped | longest bar |

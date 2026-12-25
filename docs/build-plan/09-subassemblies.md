@@ -25,7 +25,7 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 
 **Tools:** paint marker, ruler, the bars and end plates from section 4
 
-1. Find the three series bars: 134.8 × 25 × 3.2 mm copper, each with one round hole, three slots and one tiny hole. <!-- src: scs_dxf/bus_A.dxf, bus_B.dxf -->
+1. Find the three series bars: 134.8 × 25.5 × 3.2 mm copper, each with one round hole, three slots and one tiny hole. <!-- src: scs_dxf/bus_A.dxf, bus_B.dxf -->
 2. Two of them have one corner cut off by 4 mm. Those are bars A. The one with four square corners is bar B. <!-- src: README 00; bus_A.dxf -->
 3. Write A1, A2 and B near the middle of the long edge that is farthest from the tiny hole. Keep the pen off the holes: ink under a nut is an insulator.
 4. Take the two aluminium end plates. Lay each with its feet toward you and the face up that you choose as the outer one: the outer face is the one where the upper nut pocket nearer a side edge (24 mm) is on the right. The other upper pocket is 31 mm from the left edge. <!-- src: STL module_endplates; geometry, 2026-12-24 -->
@@ -36,31 +36,26 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 **Check:** two bars with a cut corner, one without. On both end plates the word OUT is readable with the feet down and the 24 mm pocket on the right.
 **If it's wrong:** isopropyl takes the marker off.
 
-### 9.2 Tap M3 in the three series bars
-*README 00 · 30 min · live: nothing*
+### 9.2 Check the threads in the three series bars
+*README 00 · 5 min · live: nothing*
 
-**Why:** the sense screw of each bar goes here. SendCutSend can't tap a bar this narrow, so the hole comes drilled to 2.6 mm, the right size for an M3 × 0.5 tap. <!-- src: README 00 --> The two pack bars come tapped.
+**Why:** the sense screw of each bar goes here. SendCutSend cuts the M3 threads. <!-- src: README 00; live cart 24 Dec: v17h_bus_A x2 and v17h_bus_B x1, tapping M3 x 0.5 --> You find a missing or damaged thread now, not on a live module.
 
 **Have ready**
 - three series bars (from 9.1)
 - one M3 × 5 screw as a gauge; it goes back into its bag
 
-**Tools:** M3 tap and handle, vise with soft jaws, cutting fluid, safety glasses, isopropyl, lint-free cloth
+**Tools:** 2 mm hex key, abrasive pad, isopropyl, lint-free cloth, brush
 
-1. Glasses on. Clamp the bar flat between the soft jaws with the tiny hole clear of the jaws.
-2. Put one drop of cutting fluid on the tap.
-3. Start the tap square to the face. Look at it from the front and from the side after the first full turn, while you can still correct it.
-4. Turn half a turn in, then a quarter turn back to break the chip. Go on until the tap comes out below the 3.2 mm bar. <!-- src: README 00 -->
-5. Wind the tap out. Do the other two bars the same way.
-6. Take off the burr on both faces with two light strokes of the abrasive pad.
-7. Blow or brush out the chips, then wipe the hole with isopropyl.
+1. Take off any burr round the tiny hole, both faces, with two light strokes of the abrasive pad.
+2. Brush out the hole and wipe it with isopropyl.
+3. Run the M3 screw through each bar, from the face that will be on top.
 
-**Check:** the M3 screw runs in by hand through the full thickness, and stands square to the bar.
-**If it's wrong:** stiff: run the tap through once more. Thread torn: that bar can't hold its sense screw, and there is no spare series bar in the order. A new one from SendCutSend means a new order and its delivery time. Step 9.2a tries the finished threads.
-**One-shot parts:** the three bars; each hole can be tapped once.
-**Stop if:** the tap squeaks or springs back. Back it out and clean it. A tap broken in copper usually costs the bar. There is one spare tap.
+**Check:** the screw runs in by hand through the full thickness, and stands square to the bar.
+**If it's wrong:** no thread, but a clean 2.6 mm hole: cut it yourself with the M3 tap. Clamp the bar flat, one drop of cutting fluid, half a turn in and a quarter back. Stiff: run the tap through once. Thread torn: that bar can't hold its sense screw, and there is no spare in the order. A new one means a new SendCutSend order and its delivery time.
+**Stop if:** the tap squeaks or springs back. A tap broken in copper usually costs the bar.
 
-**Before you go on:** sweep and wipe the bench. A copper chip that reaches the cells is a short. <!-- src: README 00 -->
+**Before you go on:** wipe the bench. A copper chip that reaches the cells is a short. <!-- src: README 00 -->
 
 ### 9.2a Try the threads in the copper
 *README 00, 12 · 20 min · live: nothing*
