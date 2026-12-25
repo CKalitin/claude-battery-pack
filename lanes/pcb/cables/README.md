@@ -88,6 +88,13 @@ Socket centres, seen from above with the DC end at the rear (-x), in mm from the
   - Minimum: 116.0 + 16.8 ring + 17.6 plug + 10 slack = 160.4, so 162 leaves 11.6 of slack at the worst offsets.
   - Unfused limit (W3): with the new ring's barrel start (11.1 from the hole, worst case) the wire is at most 167 - 14.3 - 11.1 = 141.6; with 35 of board copper 176.6, under 178. A made length of 167 (162 + 5) is allowed. The highest *nominal* length would be 163, because the + 5 is already counted in it.
 
+**Independent review of rev AI (24 Dec, fresh reviewer, zip only): no blocker.** Every length, pin and part recomputed and right; tightest margin is C13 lower, 0.1 mm over its minimum. Rev AI was not sent before these fixes, so the letter stays. No length, pin or wire changed:
+- C15 and C17: no ties from the vendor. A tied bundle would not lie flat past the deck 2 post (build step 2).
+- Option B sheets: stamped OPTION B, and steps only Chris can do are marked CUSTOMER. Mains tests split into maker's and customer's; earth 0.1 Ω at 10 A for 60 s.
+- Outlet and its heat shrink are now in `extras/bom-extras.csv`. C02's B+ label stays 40 mm from the hot ring. C16's FG is at least 15 mm longer than L and N as made.
+- C13 and C14: a vendor may use 105/30 wire (limits on the sheets), with a millivolt reading on its sample (limit is main-battery's own ⚠️).
+- **Before C13 or C14 is ordered or cut:** try the housings on the inverter, and the M4 screw in the PN10-8R-L.
+
 **10 AWG wire for C13 and C14: finer strands looked for, none sold by the foot (24 Dec).** Anderson lists class K strands (30 AWG) for the 261G2-LPBK; our CNC Tech 1332-10 has 41 strands of 26 AWG ⚠️. Limits: 105/30, at most 4.45 mm outside, at least 105 °C.
 | Wire | Outside, mm | Sold as | Fits |
 |---|---|---|---|
