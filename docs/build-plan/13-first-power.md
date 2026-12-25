@@ -8,7 +8,7 @@ At the end of this section the pack has run a load, charged from the wall to ful
 
 **Always at hand:** the button (any press opens a closed contactor), the wall cord's plug where you can reach it without leaning over the pack, a phone with the page open, the record sheet, a smoke alarm in the room, a clear way out. The pack stands on something that doesn't burn, with nothing on or beside it that does.
 
-**Two ways to end a current that don't need the board.** The button only works while the board's program runs. If the program hangs, the contactor may stay closed, and nobody has settled yet what opens it then. ⚠️ <!-- src: 16.1 --> So in every step you can also do this:
+**Two ways to end a current that don't need the board.** The button only works while the board's program runs. If the program hangs, its watchdog opens the contactor within about 1 s, measured in section 7. A chip that is stuck but still answers its watchdog isn't covered: then the contactor stays closed. ⚠️ <!-- src: 16.1 --> So in every step you can also do this:
 
 1. **Current out: switch the load off at the load.** That's why every load here needs its own switch, within reach and away from the pack.
 2. **Current in: wall cord out of the wall.**
@@ -166,19 +166,19 @@ A failed close does no harm. The resistor takes at most about 26 J for two tries
 ### 13.5 Gate: does this firmware switch the inverter on?
 *own gate · 20 min · live: 120 V AC at the outlet if the inverter runs*
 
-⚠️ **As the firmware is written today, the inverter stays off.** It switches the inverter off before the contactor opens and during the self-test, but no line switches it on after the contactor has closed. <!-- src: grep inv_command: selftest.c V1 (on, then off), bringup.c console, pack_core.c pc_apply only inv_command(false) --> The outlet would then be dead, although everything is healthy. The fix is a firmware change, not a repair in the pack.
+The firmware switches the inverter on once the contactor has closed, and off before it opens. ⚠️ That line is new (24 December) and has only run on a computer. <!-- src: pack_core.c, inv_on when the state becomes PC_CLOSED; safety-hunt-2026-12.md --> If it fails, the outlet is dead although everything is healthy, and the fix is a firmware change, not a repair in the pack.
 
 **Why it's a gate:** without the inverter, 13.6, 13.9 and the load test can't be done. The charge, 13.7 and 13.8, can.
 
 | Check | How | Limit | Reading |
 |---|---|---|---|
-| Firmware version has the change | ask before you flash it, section 7 | yes | `____` |
+| Pack image is from after 24 December | ask before ops sends it, section 7 | yes | `____` |
 | Outlet with the contactor open | meter on AC volts, both probes at once in the two slots | 0 V | `____ V` |
 | Outlet with the contactor closed | the same | about 120 V | `____ V` |
 
 One probe alone reads nothing, because of the shutters. Push both in together. Hold the probes by their guards. One hand if you can: clip-on probe holders are better.
 
-**Any box outside its limit: stop, and skip 13.6 and 13.9** until the firmware has the change. Until then don't trust the outlet to be dead either: the relay that switches the inverter keeps its last position without power, and it may have been flipped in shipping. <!-- src: bringup.c comment: relay may arrive flipped; latching K1101 -->
+**Any box outside its limit: stop, and skip 13.6 and 13.9** until the firmware is fixed. Until then don't trust the outlet to be dead either: the relay that switches the inverter keeps its last position without power, and it may have been flipped in shipping. <!-- src: bringup.c comment: relay may arrive flipped; latching K1101 -->
 
 ### 13.6 Inverter: first without load, then a lamp
 *own step · 45 min · live: **120 V AC** at the outlet, C16 and the inverter's plug strip; 13 V at the SB175*

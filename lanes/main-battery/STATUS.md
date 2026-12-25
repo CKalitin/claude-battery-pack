@@ -1,5 +1,4 @@
-Current task: none running; all of the next work waits on Chris
-Blockers: Chris: build choice (MB-58), MB-60, PCB-30, shunt plug type
-Next step: after the build choice: sessions plan, blind re-estimate, first-timer walk-through, path to ops
-Last result: 24 Dec 20:10: washer at the strap foot deleted, full CAD check CLEAN on one log (20:24), cut files unchanged; vendor contact names and an order number taken out of the public files
-Idle-ok: everything left waits on Chris (MB-58, MB-60, PCB-30, shunt plug)
+Current task: build plan: three sessions, step order in sections 11 and 12, then a blind re-estimate and a first-timer walk-through
+Blockers: none for the build plan; DigiKey waits for PCB-30 and the shunt plug (asked ops, 2013)
+Next step: reorder the steps of sections 11 and 12 into the three sessions
+Last result: 24 Dec 21:45: Chris: charger and inverter inside. MB-31 and MB-54 released to pay. Crash and hang tests from firmware in the build plan (7.23b, 7.39a)
