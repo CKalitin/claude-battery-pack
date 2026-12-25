@@ -186,7 +186,7 @@ for n, t in (("screws_term", "Cell terminal studs and nuts (welded M6, x16)"), (
              ("pem_body_lid", "PEM nuts for the lid screws (body)"), ("pem_bond_clinch", "PE bond clinch nuts, SCS S-M3-0"),
              ("rodnuts", "Tie-rod nuts, DIN 985 M6 nyloc"), ("bolt_5191", "M10 serrated-flange bolt, DIN 6921 (5191 / pack +)"),
              ("bolt_2151", "M10 x 25 hex bolt (2151)"), ("bolt_nodeA", "M8 serrated-flange bolt, DIN 6921 (shunt node A)"), ("bolt_nodeB", "M8 x 25 hex bolt (shunt node B)"),
-             ("bolt_foot", "M6 x 20 hex bolt (foot)"), ("hw_foot_disc", "DIN 6796 M6 disc spring (foot)"), ("nut_foot", "Nut stack (foot)"),
+             ("bolt_foot", "M6 x 20 hex bolt (foot)"), ("hw_foot_disc", "DIN 6796 M6 disc spring (foot)"), ("nut_foot", "M6 hex nut (foot)"),
              ("nut_5191_m10", "M10 nut (5191)"), ("nut_2151_m10", "Thin M10 nut, DIN 439 (2151)"), ("nut_nodeA", "Nut stack, shunt node A"),
              ("nut_nodeB", "Nut stack, shunt node B (two straight Panduit PN10-56R-D rings)"), ("nut_strap_top", "Nut stack, Z-strap top (5191 stud)"),
              ("nut_2151_chg", "Nut stack, 2151 charger stud"), ("nut_2151_inv", "Nut stack, 2151 inverter stud")):
@@ -473,6 +473,8 @@ REAL = {
     "pe_ring_F": (TIN, HW + " S18: Panduit PN18-8R-C, tin-plated copper", False),
     "lid_pe_ring": (TIN, HW + " S18: Panduit PN18-8R-C, tin-plated copper", False),
     "pe_ring": (TIN, "ring terminals: tin-plated copper", True),
+    "w_a2_l": (BLACK, "cable sheet C16: L black", False), "w_a2_n": ("#f2f2f2", "cable sheet C16: N white", False), "w_a2_fg": ("#2e8b57", "cable sheet C16: FG green/yellow, drawn plain green", False),
+    "w_a1_ac_rib": (BLACK, "cable sheet C15: L black and N white side by side, drawn as one", False),
     "w_ring": (BLACK, "docs/harnesses.md: adhesive heat shrink over the DC ring barrels; colour not chosen", True),
     "lid_pe_barrel": ("#c8102e", "Panduit PN18 insulated ring, red for 22-18 AWG", True),
     "w_pe_brl": ("#c8102e", "Panduit PN18 insulated ring, red for 22-18 AWG", True),
@@ -508,8 +510,8 @@ CABLE_INFO = {  # id: (what it does, colour, other parts of the cable (prefixes)
     "C12": ("Charger - to shunt node B", "#151517", ("lug_neg_chg",)),
     "C13": ("Inverter + from the 2151 inverter stud (50 A MRBF)", "#D0222A", ("plug_pp45_pos", "lug_pos_inv")),
     "C14": ("Inverter - to shunt node B", "#151517", ("plug_pp45_neg", "lug_neg_inv")),
-    "C15": ("Mains in: lid IEC C14 inlet to the charger's AC inlet", "#EDEDED", ("plug_c13", "tie_w_a1_ac_in")),
-    "C16": ("Mains out: inverter CN500 soldered onto the lid NEMA 5-15R outlet's lugs", "#EDEDED", ("plug_cn500", "panel_outlet_hs_l", "panel_outlet_hs_n", "tie_w_a2_lugs")),
+    "C15": ("Mains in: lid IEC C14 inlet to the charger's AC inlet", "#EDEDED", ("plug_c13", "tie_w_a1_ac_in", "w_a1_ac_rib")),
+    "C16": ("Mains out: inverter CN500 soldered onto the lid NEMA 5-15R outlet's lugs", "#EDEDED", ("plug_cn500", "panel_outlet_hs_l", "panel_outlet_hs_n", "tie_w_a2_lugs", "w_a2_l", "w_a2_n", "w_a2_fg")),
     "C17": ("PE (earth) bonds: inlet, outlet and charger to the lid's earth stud, one chassis lead from there to the front stud, shell jumpers", "#3AA655", ("lid_pe_ring_out", "lid_pe_ring_in", "lid_pe_ring_chg", "lid_pe_ring_ch", "lid_pe_barrel_out", "lid_pe_barrel_in", "lid_pe_barrel_chg", "lid_pe_barrel_ch", "tie_w_a3_pe_ch", "pe_ring_F1", "pe_ring_F2", "pe_ring_RA2", "pe_ring_RB", "pe_ring_BF", "pe_ring_BR", "pe_ring_AR", "w_pe_brl_F1", "w_pe_brl_F2", "w_pe_brl_RA2", "w_pe_brl_RB", "w_pe_brl_BF", "w_pe_brl_BR", "w_pe_brl_AR")),
     "H7": ("Wi-Fi antenna coax: ESP32 U.FL to the RP-SMA jack in the lid (bought pigtail, not a cable sheet)", "#00B8D4", ()),
 }
@@ -571,10 +573,10 @@ RUN_META = {
     "w_p4": ("Inverter -", ("Inverter DC -", "inv_dc_neg"), ("Shunt node B, ring 2", "node_b_ring2")),
     "w_a1_ac_in": ("Mains in (L, N)", ("Lid inlet L / N", "inlet_ln"), ("Charger C13 plug", "c13_plug")),
     "w_a2_ac_out": ("Mains out (L, N, earth)", ("Inverter CN500", "inv_cn500"), ("Lid outlet lugs", "outlet_lugs")),
-    "w_a3_pe_in": ("Inlet earth lead", ("Earth point (lid stud)", "earth_point"), ("Inlet PE lug", "inlet_pe")),
-    "w_a3_pe_out": ("Outlet earth lead", ("Earth point (lid stud)", "earth_point"), ("Outlet G lug", "outlet_earth")),
-    "w_a3_pe_ch": ("Chassis earth lead", ("Earth point (lid stud)", "earth_point"), ("Front stud, ring 1", "front_stud_ring1")),
-    "w_a1_pe": ("Charger earth (in A1)", ("Earth point (lid stud)", "earth_point"), ("Charger C13 earth", "c13_pe")),
+    "w_a3_pe_in": ("Inlet earth lead", ("Earth point (lid stud)", "earth_point_in"), ("Inlet PE lug", "inlet_pe")),
+    "w_a3_pe_out": ("Outlet earth lead", ("Earth point (lid stud)", "earth_point_out"), ("Outlet G lug", "outlet_earth")),
+    "w_a3_pe_ch": ("Chassis earth lead", ("Earth point (lid stud)", "earth_point_ch"), ("Front stud, ring 1", "front_stud_ring1")),
+    "w_a1_pe": ("Charger earth (in A1)", ("Earth point (lid stud)", "earth_point_chg"), ("Charger C13 earth", "c13_pe")),
     "w_pe_bf": ("Jumper: front plate to body B", ("Body B front wall", "body_b_front"), ("Front stud, ring 2", "front_stud_ring2")),
     "w_pe_la": ("Jumper: rear plate to body A", ("Body A rear wall", "body_a_rear"), ("Rear plate -y nut, ring 2", "rear_a_ring2")),
     "w_pe_lb": ("Jumper: body B to rear plate", ("Body B rear wall", "body_b_rear"), ("Rear plate +y nut", "rear_b_ring")),
@@ -987,7 +989,7 @@ def check(out, stls, image=None):
     import re
     bad = [n for n in gnames if not re.fullmatch(r"[A-Za-z0-9_-]+", n)]
     print(f"CHECK node names [A-Za-z0-9_-]: {'PASS' if not bad else 'FAIL ' + str(bad)}")
-    hn = {n for h in man["harnesses"] for n in h["nodes"]}
+    hn = {n for h in man["harnesses"] for n in h["nodes"]} | {n for h in man["harnesses"] for n in h["parts"] if n.startswith("w_")}     # legs of C15 / C16 are listed under parts
     wires = {e["node"] for e in man["parts"] if e["function"] == "wire"}
     print(f"CHECK harness nodes are wire parts: {'PASS' if hn == wires and hn <= gnames else 'FAIL'} ({len(hn)} wire nodes in {len(man['harnesses'])} harnesses)")
     noreal = [e["node"] for e in man["parts"] if not re.fullmatch(r"#[0-9a-fA-F]{6}", e.get("real", ""))]

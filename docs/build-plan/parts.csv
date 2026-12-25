@@ -56,7 +56,7 @@ J7|Nut M10, 8 mm high|4779|Bolt Depot|2|1
 J8|Thin nut M10, 5 mm high|13574|Bolt Depot|2|1
 J9|Nut M6|4776|Bolt Depot|3|1
 J10|Flat washer M8|4518|Bolt Depot|4|2
-J11|Flat washer M6|4516|Bolt Depot|23|17
+J11|Flat washer M6|4516|Bolt Depot|23|16
 J13|Disc spring M6|91477A161|McMaster|25|3
 J14|Disc spring M8|91477A181|McMaster|10|2
 J15|Flat washer 1/4 in|2947|Bolt Depot|4|2
@@ -98,7 +98,7 @@ S19|Conical spring washer M4|91477A141|McMaster|25|3
 BS2|Round spacer 31.75 mm, aluminium (parking)|435|DigiKey|6|4
 BS3|Button head M4 x 40 (parking)|6630|Bolt Depot|4|4
 C1|Solder sleeve|CWT-9002|DigiKey|10|2
-C5|Cable tie 100 mm|PLT1M-C|DigiKey|50|20
+C5|Cable tie 100 mm|PLT1M-C|DigiKey|50|18
 W1|Ring M3, red|PN18-6R-C|DigiKey|11|?
 W2|Ring M4, red|PN18-8R-C|DigiKey|10|6
 W4|Ring M8, yellow|PN10-56R-D|DigiKey|9|?
