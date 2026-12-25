@@ -8,6 +8,7 @@ This pack has never been built. The drawings, the copper, the boards and the fir
 |---|---|---|
 | No released pack firmware | the images so far are for the bench, and none has run on a real board ⚠️ | 7.39, 7.40 |
 | Does the contactor open if the firmware crashes or hangs? | the firmware now drops its outputs at a crash at once, and after a hang within about 1 s. Tested on a computer only ⚠️. A chip that is stuck but still answers its watchdog isn't covered | 7.31a and 7.39a, before the contactor or charger is connected |
+| Does the inverter's ripple switch the pack off under load? | the pack opens when the four pairs added up and the chip's own pack voltage are over 0.6 V apart for 1 s. In a simulation the ripple could trip that falsely on a board whose chip already reads near its 0.5 V error ⚠️ | 7.28 on the bench at rest, 13.9 under load <!-- src: bench-checks.md 34 --> |
 | Eight vendor cables have no date | prices are asked, nothing is ordered | before sitting I |
 | The charger's sense wire in one push-on with a 10 AWG wire | outside the terminal maker's approved wire pairs ⚠️; there is no second design | two samples in 6.4 |
 | The plug on the shunt's own cable: 8 or 10 ways | nobody has looked at yours yet | 6.23 |

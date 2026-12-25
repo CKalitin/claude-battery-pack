@@ -201,7 +201,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 | 14 | the contactor's coil was still driven, or current flowed, after opening | a shorted driver, or welded contacts | can't be cleared by the button. The board shuts itself off. Loads off, wall cord out, open the pack, strap out. Check the contactor as in 14.5, line 2 |
 | 15 | current flows with everything open | **welded contactor**, or another source on the DC outlet | unplug the outlet with the load off. SB175 still at pack voltage: welded. Strap out |
 | 16 | the cell-monitor chip tripped | a pair under 2.78 V, a short, or heat | clears only once every pair is at 3.00 V or more. See "empty pack" below |
-| 17 | the board can't read the cell-monitor chip | board | off, on. Comes back: section 7 |
+| 17 | the board can't read the cell-monitor chip, or the four pairs added up and the chip's own pack voltage are over 0.6 V apart | the page's words say which. Apart: a tap wire or J1. Under load ⚠️ perhaps the inverter's ripple | not readable: off, on; comes back: section 7. Apart: contactor open, each pair with the meter against the page, then J1 and the tap screws <!-- src: pack_core.h PC_TXT_SUM; firmware 2153 --> |
 | 18 | the precharge gate supply | board | section 7 |
 | 19 | current sensor lost | shunt lead or the shunt's own board | open, shunt plug and lead. The pack doesn't close without it |
 | 20 | the shunt reports overcurrent | a very big load or a short | unplug everything before you clear. Look at the load's cable |

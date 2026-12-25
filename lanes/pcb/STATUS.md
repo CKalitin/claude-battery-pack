@@ -1,8 +1,8 @@
 # pcb status
 
 Current task: none; BMS bring-up order is final for the build plan (step numbers fixed)
-Blockers: NextPCB shipping of LED and flex, est. 28 Dec (PCB-22); BMS from PCBWay about 8 Jan
-Next step: LED and flex shipping, est. 28 Dec (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
+Blockers: LED and flex in transit by DHL since 25 Dec (PCB-22); BMS from PCBWay about 8 Jan
+Next step: LED and flex arrive by DHL (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
 Last result: bench check 28 (Q801 bridged) written with firmware, waits for two console commands; check 33 (contactor breaks charge current) withdrawn, reasons in gv14-driver.md section 13
 Idle-ok: waiting on vendors (PCB-22), firmware builds and the boards

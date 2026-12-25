@@ -324,18 +324,27 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 - you have to leave.
 
 ### 13.9 First discharge: 400 W for an hour
-*README 20 · 100 min · live: 120 V AC at the outlet and your load, about 13 V at the SB175*
+*README 20 · 110 min · live: 120 V AC at the outlet and your load, about 13 V at the SB175*
 
 **Second person:** in the room, because every joint carries its full current for the first time.
 
 **Why:** the inverter's maker asks for 15 cm of free space at both of its ends. The pack gives about 40 mm at one end and about 20 mm at the other. This test decides whether that's good enough. <!-- src: README 20 --> 400 W makes about 35 to 40 A, which every joint in the pack sees at the same time.
 
-**Have ready:** a load of about 400 W that is a plain heater element or bulbs, **with its own switch,** no motor and no electronics (not ordered yet).
+**Have ready:** a load of about 400 W that you can switch on in steps of 100, 200 and 400 W: for example four 100 W filament or halogen bulbs, **each with its own switch**. No dimmer, no LED bulbs, no motor, no electronics (not ordered yet).
 
 **Before:** 13.5 and 13.6 done, and at least half full. Straight after 13.8 it is, even if the page doesn't know the charge. Lid on, fan running, room at a normal temperature, wall cord **out**. <!-- src: README 20: lid on, from 50 % or more -->
 
 1. Contactor closed, load plugged in, its switch off. Read everything once: line 0.
-2. Load on. Every 5 min one line.
+2. **First 100 W for 5 min, then 200 W for 5 min.** Each time add up the four pairs and take away the page's voltage, with its sign. If the page shows "largest gap since closing", write that down instead: it catches every peak. ⚠️ The firmware agent is still building it. Until then look several times and take the largest. The load should add about 0.07 to 0.16 V at 400 W ⚠️ (estimate, not measured). <!-- firmware 2158: 35 to 40 A x 2 to 4 mohm; round 6 -->
+
+   | Load | Pairs added up minus the page's voltage, V |
+   |---|---|
+   | None | ____ |
+   | 100 W | ____ |
+   | 200 W | ____ |
+
+   Estimate for 400 W: gap with no load + 2 × (gap at 200 W − gap with no load): `____ V`. **Over 0.5 V, plus or minus: don't go to 400 W.** Load off, and tell the firmware agent. <!-- src: bench-checks.md 34 (b) -->
+3. All 400 W on. Minute 0 is now. Every 5 min one line.
 
 | Minute | Inverter case, probe 2, °C | Box air or board, page, °C | Warmest cell, °C | Pair 1, V | Pair 2, V | Pair 3, V | Pair 4, V | Current, A |
 |---|---|---|---|---|---|---|---|---|
@@ -353,9 +362,10 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 | 55 | | | | | | | | |
 | 60 | | | | | | | | |
 
-3. Feel the lid, the SB175 and the wall round it at 15, 30 and 60 min. Warm is fine.
-4. After 60 min: load off, wait 5 min, contactor open.
-5. Note how far each pair fell below the others under load. The one that falls most is the weakest pair or the worst joint: pair `____`, `____ mV`.
+4. Feel the lid, the SB175 and the wall round it at 15, 30 and 60 min. Warm is fine.
+   At minutes 0, 10, 30 and 60 work out the same gap again: `____ / ____ / ____ / ____ V`. At most 0.5 V, either way. **Over 0.5 V, or the pack opens with fault 17: load off, stop, and tell the firmware agent.** It opens by itself after 1 s over 0.6 V. The inverter's ripple could push the two readings apart; nobody has measured it. ⚠️ Four looks can miss a short peak, so use the page's largest gap as soon as it exists. <!-- src: bench-checks.md 34 (b), pcb 2155; bringup-fw.md item 13; pack_core.h PC_SUM_MS 1000; firmware 2153 -->
+5. After 60 min: load off, wait 5 min, contactor open.
+6. Note how far each pair fell below the others under load. The one that falls most is the weakest pair or the worst joint: pair `____`, `____ mV`.
 
 **Pass:** the inverter didn't switch off, showed no fault light, and probe 2 levels off, which means the last three readings differ by less than 1 °C. ⚠️ The 1 °C is mine.
 **If it's wrong:** the inverter switches off by itself: write the minute and the temperature: `____ min, ____ °C`. It has its own over-temperature switch, and it isn't damaged. The pack's inverter is then good for about 250 W continuous, not 400 W. <!-- src: README 20 --> The maker gives 240 W without any forced air. <!-- src: docs/cooling.md: 240 W natural convection -->
