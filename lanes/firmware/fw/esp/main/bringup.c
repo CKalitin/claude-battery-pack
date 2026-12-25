@@ -3,9 +3,9 @@
    No Wi-Fi in this build. A FAIL in a "stop" step (7, 14) halts every gated command until reset. */
 #include "st_cal.h"
 #include "pc_temp.h"
-bool cal_nvs_load(cal_blob_t *c); bool cal_nvs_save(const cal_blob_t *c);
 #include "sdkconfig.h"
 #if CONFIG_BMS_BRINGUP
+bool cal_nvs_load(cal_blob_t *c); bool cal_nvs_save(const cal_blob_t *c); void hal_load_offset(int mv);
 static cal_blob_t s_cal;
 #include <stdio.h>
 #include <stdlib.h>
@@ -61,7 +61,7 @@ static bu_res_t out_req(bu_out_t o) {                        /* every output of 
     if (o == BU_GV14) fresh();
     if (!reg2_again()) return BU_REF_REG2;
     bu_res_t r = bu_out_req(&s_b, o, &s_in, now_ms());
-    if (r == BU_REF_BUS) printf("LOAD+ %d mV, B+ %d mV%s; needed: B+ - %d to B+ + %d mV, B+ at least %d mV\n", s_in.load_mv, s_in.stack_mv, s_in.bus_fresh ? "" : " (old readings: BQ asleep or in CONFIG_UPDATE)", BU_BUS_GAP_MV, BU_BUS_OVER_MV, BU_BUS_MIN_MV);
+    if (r == BU_REF_BUS) printf("LOAD+ %d mV, B+ (cells added) %d mV, stack %d mV%s; needed: B+ - %d to B+ + %d mV, B+ at least %d mV and within %d mV of the stack reading\n", s_in.load_mv, st_bplus_mv(s_in.cell_mv), s_in.stack_mv, s_in.bus_fresh ? "" : " (old readings: BQ asleep or in CONFIG_UPDATE)", BU_BUS_GAP_MV, BU_BUS_OVER_MV, BU_BUS_MIN_MV, ST_SUM_GAP_MV);
     if (r == BU_OK && !wd_arm(bu_cap_ms(o))) { bu_off(&s_b, now_ms()); r = BU_REF_WD; }
     return r;
 }
@@ -167,6 +167,7 @@ static void cmd(const bu_line_t *l) {
                      !!(i & IN_LED_FLT_N), !!(i & IN_INV_STATE), !!(i & IN_GV14_EN_RB), s_h.button_held(s_h.ctx)); break; }
     case BU_C_ADC: sample(); printf("IMD %d NTC4 %d NTC5 %d TH1301 %d AC %d mV; stack %d LOAD+ %d mV (BQ, %s)\n", hal_bu_adc(0), hal_bu_adc(5), hal_bu_adc(6), hal_bu_adc(7), hal_bu_adc(8),
                        s_stack_mv, s_load_mv, s_in.sample_ok ? "ok" : "no sample");
+                   if (s_in.sample_ok) { bool m; const int o = cal_get(&s_cal, CAL_LOAD_OFFSET_MV, &m); printf("  cells added %d mV; PACK pin raw %d mV, load_off %d mV%s\n", st_bplus_mv(s_in.cell_mv), s_load_mv + o, o, m ? "" : " (not measured)"); }   /* bench check 30: load_off = raw minus the meter */
                    { const int rail = cal_get(&s_cal, CAL_RAIL_3V3_MV, NULL); bool m; const int off = cal_get(&s_cal, CAL_BOARD_NTC_OFFSET_DC, &m);   /* for the cal checklist (bringup-fw.md) */
                      const int t[3] = {pc_dc_from_esp_mv_rail(hal_bu_adc(5), rail), pc_dc_from_esp_mv_rail(hal_bu_adc(6), rail), pc_dc_from_esp_mv_rail(hal_bu_adc(7), rail)};
                      printf("  NTC4 %d NTC5 %d TH1301 %d (0.1 C, rail %d mV, -32768 = bad); box air %d%s\n", t[0], t[1], t[2], rail, t[2] == PC_T_BAD || !m ? PC_T_BAD : t[2] + off, m ? "" : " (ntc_off not measured)"); }
@@ -255,7 +256,7 @@ static void cmd(const bu_line_t *l) {
         cal_blob_t t = s_cal; const bool ok = l->c == BU_C_CAL_SET ? cal_set(&t, l->name, (int32_t)l->val) : cal_clear(&t, l->name);
         if (!ok) { printf("cal: refused (unknown name or out of range; cal show lists them)\n"); break; }
         if (!cal_nvs_save(&t)) { printf("cal: NVS write failed, nothing changed\n"); break; }
-        s_cal = t; printf("cal: %s saved\n", l->name); break; }
+        s_cal = t; hal_load_offset(cal_get(&s_cal, CAL_LOAD_OFFSET_MV, NULL)); printf("cal: %s saved%s\n", l->name, l->c == BU_C_CAL_SET && !strcmp(l->name, "load_off") ? ". Now `adc` again: LOAD+ must match the meter on TP901 within 50 mV" : ""); break; }
     case BU_C_IMD: printf("IMD ADC %d mV (r0 not stored: no alarm in this build)\n", hal_bu_adc(0)); break;
     case BU_C_SHUT: {                                         /* bench check 28: soft shutdown with TS2 held low. RST_SHUT 1.2 s (bq_shutdown feeds the watchdog), then what is left */
         bu_off(&s_b, t); hal_bu_all_low(); bu_sim_clear(&s_b); vTaskDelay(pdMS_TO_TICKS(50)); s_h.bq_shutdown(s_h.ctx);
@@ -270,11 +271,11 @@ static void cmd(const bu_line_t *l) {
 static void step_pre(uint32_t t0, uint32_t t) {               /* while Q901 runs: re-arm the pump every 20 ms (the burst is 45 ms, so two late passes leave no gap); at the cap judge LOAD+ (step 14) */
     if (s_pre_static) { if (s_in.sample_ok && s_load_mv > s_pre_max) s_pre_max = s_load_mv; return; }   /* static pump: no re-arm */
     static uint32_t last; if (t - last >= PC_PUMP_REARM_MS) { last = t; hal_pump_ms(45); }
-    if (s_in.sample_ok && s_stack_mv - s_load_mv < s_pre_gap) s_pre_gap = s_stack_mv - s_load_mv;
+    const int bp = st_bplus_mv(s_in.cell_mv); if (s_in.sample_ok && bp > 0 && bp - s_load_mv < s_pre_gap) s_pre_gap = bp - s_load_mv;
     (void)t0;                                                /* ⚠️ LOAD+ is the BQ PACK-pin reading (189 ms refresh): the step-14 verdict uses the last 100 ms sample */
 }
 void bringup_main(void) {
-    cal_nvs_load(&s_cal);
+    cal_nvs_load(&s_cal); hal_load_offset(cal_get(&s_cal, CAL_LOAD_OFFSET_MV, NULL));
     s_h = hal_esp(); hal_bu_all_low(); bu_init(&s_b); s_b.no_wd = !wd_init();
     usb_serial_jtag_driver_config_t uc = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT(); usb_serial_jtag_driver_install(&uc);
     printf("\nbringup console (fw/spec/bringup-fw.md), reset reason %d, OTP build %d. Commands: in adc rd bq-id bq-ram bq-st bq-cfgupdate otp-check otp-write ntc test reg2 out pre led ac inv shunt imd off shut stop\n",

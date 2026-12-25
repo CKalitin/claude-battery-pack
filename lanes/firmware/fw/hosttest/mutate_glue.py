@@ -200,7 +200,22 @@ m("H", SO, "test image: no safe_off at the task watchdog", "__wrap_esp_task_wdt_
 m("H", SO, "test image: no safe_off at the interrupt watchdog", "__wrap_panicHandler(void *frame) { safe_off();", "__wrap_panicHandler(void *frame) {", "hangint")
 m("H", M, "test image: does not hang", "    if (CONFIG_BMS_HANG_TEST == 2) portENTER_CRITICAL(&mx);\n    for (;;) { }", "", "hang")
 m("H", W, "test image: page not marked", "chunk_emit(k, T, sizeof T - 1);", "", "hang")
-PAIR = {"balancing in every core state": ["balancing runs in a fault", "balancing during precharge and opening"], "BQ fault reaches neither core nor monitor": ["DSG fault not passed to the core", "monitor never told of a BQ alert"],
+m("H", H, "LOAD+ offset not subtracted", "v * 10 - s_load_off;", "v * 10;")
+m("H", H, "half of the LOAD+ offset subtracted", "v * 10 - s_load_off;", "v * 10 - s_load_off / 2;")
+m("H", H, "LOAD+ offset with the wrong sign", "v * 10 - s_load_off;", "v * 10 + s_load_off;")
+m("H", M, "LOAD+ offset not taken from the calibration", " hal_load_offset(cal_get(&s_cal, CAL_LOAD_OFFSET_MV, NULL));", "")
+m("H", CO, "precharge judged against the stack reading", "in->load_mv >= bp - (p->skipped", "in->load_mv >= in->stack_mv - (p->skipped")
+m("H", CO, "a cell without a reading goes unnoticed", "if (!in->sample_ok || sum < 0) {", "if (!in->sample_ok) {")
+m("H", CO, "cells and stack apart: the press is taken", "    if (!st_sum_ok(bp, in->stack_mv)) return PC_TXT_SUM;\n", "")
+m("H", CO, "precharge goes on with cells and stack apart", "const char *bad = apart ? PC_TXT_SUM : NULL;", "const char *bad = NULL;")
+m("H", CO, "precharge goes on with a cell under 3.00 V", "else if (in->cell_mv[i] < PC_CELL_LO_MV) bad =", "else if (0) bad =")
+m("H", CO, "a wrong cell closes over a gap", None, None)
+m("H", CO, "a wrong cell hides open contacts", "apart && in->stack_mv > sum ? in->stack_mv : sum;", "sum;")
+m("H", CO, "a wrong cell stays unnoticed while closed", "if (p->sum_on && now - p->t_sum >= PC_SUM_MS)", "if (0)")
+m("H", CO, "cells and stack apart trips at once", "if (p->sum_on && now - p->t_sum >= PC_SUM_MS)", "if (p->sum_on)")
+m("H", CO, "E_SHUNT text replaced", "fault(p, E_SHUNT, PC_TXT_SHUNT, now)", 'fault(p, E_SHUNT, "shunt lost", now)')
+m("H", "../../core/pc_live.c", "E_SHUNT text missing for a self-test latch", 'x->st_fault == E_SHUNT ? PC_TXT_SHUNT : ', "")
+PAIR = {"a wrong cell closes over a gap": ["precharge goes on with cells and stack apart", "precharge goes on with a cell under 3.00 V", "a wrong cell hides open contacts"], "balancing in every core state": ["balancing runs in a fault", "balancing during precharge and opening"], "BQ fault reaches neither core nor monitor": ["DSG fault not passed to the core", "monitor never told of a BQ alert"],
         "a silent BQ reaches neither core nor link check": ["sample failure hidden", "BQ link check removed"], "self-test latch never reaches the core": ["self-test latch not passed to the core", "self-test latch doesn't open a running core"],
         "unread ALERT ignored altogether": ["alert no longer masks relay and Q901", "relay and Q901 let through on an unread ALERT"], "/selftest at any time": ["self-test while the core is active", "/selftest: outputs not checked again"],
         "neither of the two update blocks": ["close allowed during an update", "website and button not told of an update"], "neither core state nor outputs stop an update": ["update while the core is closed", "update: outputs-off guard off"],

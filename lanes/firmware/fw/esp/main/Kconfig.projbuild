@@ -59,7 +59,7 @@ config BMS_HANG_TEST
     range 0 3
     default 0
     help
-        1 = the main loop hangs 10 s after every close; 2 = the same with interrupts blocked; 3 = the main loop hangs 50 ms into every
+        1 = the main loop hangs 2 s after every close; 2 = the same with interrupts blocked; 3 = the main loop hangs 50 ms into every
         precharge. The watchdog then has to open the contactor. Console and dashboard say TEST IMAGE, NOT FOR USE.
         Procedure: spec/runtime-safety.md §11. Builds: esp/mkbuild.sh hang, hangint, hangpre.
 config BMS_LOADP_BLEED

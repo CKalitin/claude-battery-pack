@@ -71,7 +71,7 @@ LED += [("if (s_sh_ok) { s_sh_ok = sh_xfer(SH_READ, NULL, SH_LEN); esp_rom_delay
 MAIN += [("#if CONFIG_BMS_HANG_TEST static void hang_test(void) {", 1), ("#if CONFIG_BMS_HANG_TEST hang_test(); #endif", 1), ("hang_test(", 2), ("for (;;) { }", 1), ('#if CONFIG_BMS_HANG_TEST printf("TEST IMAGE, NOT FOR USE:', 1)]
 WEB += [("#if CONFIG_BMS_HANG_TEST static const char T[] =", 1), ("TEST IMAGE", 1)]
 KC = [('config BMS_HANG_TEST int "TEST IMAGE that hangs by itself (bench test of the watchdogs; never the pack build): 0 = no" depends on BMS_CORE_BENCH range 0 3 default 0', 1)]
-SD = [("HANG_TEST", 0), ("RESET_TEST", 0)]
+SD = [("HANG_TEST", 0), ("RESET_TEST", 0), ("CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144", 1), ("CONFIG_COMPILER_STACK_CHECK_MODE_NORM=y", 1), ("CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK=y", 1)]   # the rollback needs >= 4,368 bytes of stack
 MK = [("vs=(off on bu) ", 1), ("CONFIG_BMS_HANG_TEST=", 3), ('on) echo "CONFIG_BMS_CORE_BENCH=y" >>', 1), ('python3 "$FW/esp/check_iram.py" "$d/.pio/build/bms/firmware.elf"', 1), ("exit $rc", 1)]
 m, w, g, n, hl = clean("main.c"), clean("web.c"), clean("hist_esp.c"), clean("ledger_nvs.c"), clean("hal_esp.c"); bu = clean("bringup.c"); cm = clean("CMakeLists.txt"); kc, sd, mk = clean("Kconfig.projbuild"), clean("../sdkconfig.defaults"), clean("../mkbuild.sh"); bad = check(cm, CM) + check(kc, KC) + check(sd, SD) + check(mk, MK) + check(bu, BU) + check(hl, LED) + check(m, MAIN) + check(w, WEB) + check(g, HIST) + check(n, LEDG)
 # the check itself must notice these edits
@@ -105,6 +105,7 @@ E += [(m, MAIN, ".ms_since_cmd = st_ms_since(esp_timer_get_time(), t0)}", ".ms_s
 E += [(m, MAIN, ".hold = pc_weld_wait(&s_core, &x) || ", ".hold = "), (m, MAIN, ".faulted = s_core_pub.state == PC_FAULT,", ".faulted = false,"), (m, MAIN, "c = (st_web_core_t){.on = true,", "c = (st_web_core_t){.on = false,"), (m, MAIN, "st_status_core_json(&s_pub, &s_info, &c, o, n)", "st_status_json(&s_pub, &s_info, o, n)")]
 E += [(hl, LED, "s_sh_ok = sh_xfer(SH_READ, NULL, SH_LEN); esp_rom_delay_us(2000); }", "s_sh_ok = sh_xfer(SH_READ, NULL, SH_LEN); }"), (m, MAIN, "#if CONFIG_BMS_HANG_TEST hang_test(); #endif", "hang_test();"), (w, WEB, "#if CONFIG_BMS_HANG_TEST static const", "#if 0 static const"),
       (kc, KC, "range 0 3 default 0", "range 0 3 default 1"), (sd, SD, "CONFIG_", "CONFIG_BMS_HANG_TEST=1 CONFIG_"), (mk, MK, "vs=(off on bu) ", "vs=(off hang bu) "), (mk, MK, "&& python3 \"$FW/esp/check_iram.py\" ", "")]
+E += [(sd, SD, "STACK_SIZE=6144", "STACK_SIZE=3584"), (sd, SD, "CONFIG_COMPILER_STACK_CHECK_MODE_NORM=y", ""), (sd, SD, "CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK=y", "")]
 for s, p, a, b in E:
     if a not in s or not check(s.replace(a, b, 1), p): bad.append(f"edit not noticed: {a!r}")
 for x in bad: print("FAIL", x)

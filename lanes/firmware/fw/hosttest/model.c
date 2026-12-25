@@ -289,8 +289,8 @@ static int bq_dk(int i) {                                    /* reading in 0.1 K
     double r = hw.ntc_short[i] ? 1000 : 10000 * exp(3435 * (1 / (hw.cell_c[i] + 273.15) - 1 / 298.15)) + 1000; return (int)lround(10 / (log(r / 10000) / 3435 + 1 / 298.15));
 }
 static double cellv(int i) { if (!hw.simulator || !B.bal) return hw.v[i]; const bool on = i < 3 ? B.bal >> i & 1 : B.bal >> 15; return T < B.bal_from ? hw.v[i] : on ? hw.v[i] * 0.1 : hw.v[i] * 1.3; }
-static void scan(void) { static const uint8_t C[4] = {0x14, 0x16, 0x18, 0x32}; for (int i = 0; i < 4; i++) put16(C[i], (int)lround(cellv(i))); }
-static void scan3(void) { put16(0x34, (int)lround(hw.stack / 10)); put16(0x36, (int)lround(hw.bus / 10)); put16(0x70, bq_dk(0)); put16(0x74, bq_dk(1)); put16(0x6C, bq_dk(2)); }
+static void scan(void) { static const uint8_t C[4] = {0x14, 0x16, 0x18, 0x32}; for (int i = 0; i < 4; i++) put16(C[i], hw.cell_blank == i + 1 ? 0 : (int)lround(!i && hw.cell_lie ? hw.cell_lie : cellv(i))); }
+static void scan3(void) { put16(0x34, (int)lround((hw.stack + hw.stack_err) / 10)); put16(0x36, (int)lround((hw.bus + hw.pack_err) / 10)); put16(0x70, bq_dk(0)); put16(0x74, bq_dk(1)); put16(0x6C, bq_dk(2)); }
 static void prot(int k, int r, uint8_t bit, bool over, bool clear, int64_t delay, int64_t dt) {
     if (!(B.dm[0x261 + r] & bit)) return;
     acc[k] = over ? acc[k] + dt : 0; if (over && acc[k] == dt) B.alarm |= 0x1000;    /* safety alert: at the first crossing */

@@ -28,7 +28,8 @@ print(len(M), "mutants, survived:", surv)
 # auto-off against the weld warning (pc_live.c pc_weld_wait): test_weldwait must fail
 L = open(os.path.join(C, "pc_live.c")).read(); W = "return bus_up(p, in) && in->now_ms - p->t_last_open < PC_WELD_SUSPECT_MS;"; surv = []
 V = [(W, "(void)bus_up; return false;"), (W, "return bus_up(p, in);"), (W, "return in->now_ms - p->t_last_open < PC_WELD_SUSPECT_MS;"), (W, "return bus_up(p, in) && in->now_ms - p->t_last_open < 600000u;"), ("&& p->ever_opened; }", "; }"), ("return is_open(p) && in->sample_ok &&", "return is_open(p) &&"),
-     ("(p->state == PC_READY || p->state == PC_FAULT)", "p->state == PC_READY")]
+     ("(p->state == PC_READY || p->state == PC_FAULT)", "p->state == PC_READY"),
+     ("st_bref_mv(in->cell_mv, in->stack_mv) - PC_WELD", "in->stack_mv - PC_WELD"), ("st_bref_mv(in->cell_mv, in->stack_mv) - PC_WELD", "st_bplus_mv(in->cell_mv) - PC_WELD"), ("x->cal_mask >> CAL_LOAD_OFFSET_MV & 1 ?", "x->cal_mask >> (CAL_LOAD_OFFSET_MV - 1) & 1 ?"), ("x->cal_mask >> CAL_LOAD_OFFSET_MV & 1 ?", "x->cal_mask ?")]
 for a, b in V:
     assert L.count(a) == 1, a
     d = tempfile.mkdtemp(); F = os.path.join(H, ".."); [shutil.copytree(os.path.join(F, k), d + "/" + k, ignore=shutil.ignore_patterns("test_*[!c]", "*.bin")) for k in ("core", "sim", "selftest")]

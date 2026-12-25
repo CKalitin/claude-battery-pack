@@ -79,7 +79,7 @@ M=[   # part, check that must fail (start of its text), old text, new text
 ("data","temperature 2:","[15,16,17,18,19].map(k=>r[k]===NO?null:r[k]/10)","[15,15,17,18,19].map(k=>r[k]===NO?null:r[k]/10)"),
 ("data","temperature 5:","[15,16,17,18,19].map(k=>r[k]===NO?null:r[k]/10)","[15,16,17,18,19].map(k=>r[k]===NO?null:k===19?(r[k]+r[k-1])/20:r[k]/10)"),
 ("data","charge:","r[14]===NO?null:[r[14]/10]),all","r[14]===NO?null:[Math.round(r[14]/10)]),all"),
-("data","day bars answer","kWh out, ${f(neg[k],1)} kWh in`","kWh out, ${f(neg[k],1)} in`"),
+("data","day bars answer","${kwh(i)} in`","${kwh(i)}`"),
 ("control","390 password only in the header",'if (!$("cpw").value) {','document.cookie = "a=1"; if (!$("cpw").value) {'),
 ("control","390 question open: no sideways",".ask{",".ask{width:900px;"),
 ("control","fault code in the question",'$("askt").textContent = t(code)','$("askt").innerHTML = t(code)'),
@@ -90,6 +90,10 @@ M=[   # part, check that must fail (start of its text), old text, new text
 ("last","390 last fault: not in the open question",'open: ["Open the contactor?", () => ','open: ["Open the contactor?", () => "Last fault. " + '),
 ("last","1280 last fault: the line and the pack",'-(lh&&lh+12)',""),
 ("last","last fault shown as text",'$("last").textContent=lastFault(d)','$("last").innerHTML=lastFault(d)'),
+("shunt","shunt text with a live output",'(stuck(d)?String(fault.text||"").replace(/\\.$/,""):String(fault.text||""))','String(fault.text||"")'),
+("shunt","LOAD+ calibrated: no note",'d.cal&&d.cal.load_cal?"":',''),
+("shunt","calibration not reported",'d.cal&&d.cal.load_cal?"":"Output','!d.cal||d.cal.load_cal?"":"Output'),
+("shunt","390 shunt text: whole",'String(fault.text||""))+(both','String(fault.text||"").slice(0,120))+(both'),
 ("last","last fault without advice",'x.text?` ${x.text}.`:""','` ${x.text}.`'),
 ]
 def run(m):

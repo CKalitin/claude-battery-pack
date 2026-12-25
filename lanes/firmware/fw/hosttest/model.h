@@ -31,6 +31,7 @@ typedef struct {
     int q801, q802, qr1, qr2, q901, q902; bool gv14_weld, rly_weld, coil_open, rly_coil_open, pump_dc, led_short, k1101_absent, gv14_stuck_open, reg2_to_5v, reg12_reload, rmt_no_static, gpo_fail;     /* rmt_no_static: the driver refuses the pump's static level; gpo_fail: with REG2 off the BQ doesn't take the commands for its two FET pins */
     /* BQ */
     bool bq_silent; int bq_crc_every, bq_crc_burst; bool bq_echo; bool adc_fail[10]; uint8_t force_ss[3]; bool dm_stale, spi_hang, task_block;         /* task_block: app_main's task waits for ever (a deadlock); the idle task still runs */
+    double stack_err, pack_err; int cell_blank; double cell_lie;   /* cell_lie: what cell 1 falsely reads, mV (0 = right). mV added to the BQ's stack and PACK readings (TI: up to +-500 each); cell_blank n > 0: cell n's register reads 0 */
     int bq_sub_us; bool bq_tries;     /* bq_sub_us > 0: time a subcommand takes to answer; bq_tries: every transaction works only at the fifth and last try */
     int bq_fail_reg, bq_drop_every;     /* bq_drop_every: the BQ misses every nth frame, so the next answer is the one before, with a good CRC; every nth frame has a bad CRC; the next bq_crc_burst frames all do; bq_fail_reg: this address never answers right */
     /* shunt */

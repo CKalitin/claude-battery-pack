@@ -121,16 +121,18 @@ static st_code_t charge(pc_t *p, const pc_in_t *in, pc_out_t *o) {
 /* spec §4 guard 1-6 (7 is the caller's: close_press only from the lid button or a confirmed website command). Returns NULL when every guard holds. */
 static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool *weld) {
     *skip_gate = *weld = false;
-    if (in->load_mv > in->stack_mv + PC_LOAD_OVER_MV) return "LOAD+ above B+: an outside source on the output";   /* review MAJOR: never close across it */
     if (!in->selftest_ok) return "self-test not passed";
     if (in->bq_dsg_fault || in->bq_any) return "BQ safety status not clear";
     if (!in->sample_ok) return "no BQ sample";
     for (int i = 0; i < 4; i++) if (in->cell_mv[i] < PC_CELL_LO_MV || in->cell_mv[i] > PC_CELL_HI_MV) return "cell outside 3.00-3.60 V";
+    const int bp = st_bplus_mv(in->cell_mv);                   /* after the cell check: every cell has a reading */
+    if (in->load_mv > bp + PC_LOAD_OVER_MV) return "LOAD+ above B+: an outside source on the output";   /* review MAJOR: never close across it */
     if (in->stack_mv < PC_MIN_STACK_MV) return "stack under 10.5 V";
+    if (!st_sum_ok(bp, in->stack_mv)) return PC_TXT_SUM;
     { const char *w; if (!temps_window(in, &w)) return w; }
     if (!in->shunt_ok) return "shunt not fresh";
     if (in->current_ma > PC_IDLE_MA || in->current_ma < -PC_IDLE_MA) { *weld = true; return "current with everything open"; }
-    if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) {
+    if (in->load_mv >= bp - PC_GATE_HI_GAP_MV) {
         /* pcb 2026-12-03: no defined bleed on LOAD+, so it can stay up for minutes after an open: not weld evidence. But an isolated PACK node behind an open F202 also
            stays up (weld-rule review BLOCKER), so the gate is skipped only on a bus a confirmed close has proven; otherwise wait, no latch */
         const bool node_gone = in->loadp_bleed && (!p->ever_opened || in->now_ms - p->t_last_open >= PC_NODE_DECAY_MS);   /* D2: an isolated node can't still be up */
@@ -141,22 +143,27 @@ static const char *guard(const pc_t *p, const pc_in_t *in, bool *skip_gate, bool
 }
 
 static pc_out_t step(pc_t *p, const pc_in_t *in) {
-    pc_out_t o = {.outs = 0}; const uint32_t now = in->now_ms, dt = now - p->t_state;
+    pc_out_t o = {.outs = 0}; const uint32_t now = in->now_ms, dt = now - p->t_state; const int sum = st_bplus_mv(in->cell_mv);
     const bool active = p->state != PC_READY && p->state != PC_FAULT;
     if (p->t_prev) burst_step(p, in, now - p->t_prev);
     p->t_prev = now;
+    /* B+ against LOAD+: the sum of the cells. If the stack reading disagrees, one of them is wrong (or, with current, older): then the higher one, so E_CLOSE and X1b trip at least as soon as with either */
+    const bool apart = !st_sum_ok(sum, in->stack_mv), driven = p->state == PC_CLOSING || p->state == PC_CLOSED; const int bp = apart && in->stack_mv > sum ? in->stack_mv : sum;
+    if (!apart || !driven) p->sum_on = false; else if (!p->sum_on) { p->sum_on = true; p->t_sum = now; }
 
     /* trips common to every active state: everything low at once (R1b: no ordering for these) */
     if (active && p->state != PC_OPENING && p->state != PC_INV_OFF) {
         if (in->bq_dsg_fault) { fault(p, E_BQ, "BQ discharge-side fault (B1)", now); return o; }
-        if (!in->sample_ok) { fault(p, E_SPI, "BQ sample lost", now); return o; }
+        if (!in->sample_ok || sum < 0) { fault(p, E_SPI, in->sample_ok ? "a cell has no reading" : "BQ sample lost", now); return o; }
         if (!in->selftest_ok) { fault(p, E_BOOT, "close no longer allowed (self-test report latched)", now); return o; }   /* R1, core review M5 */
-        if (!in->shunt_ok) { fault(p, E_SHUNT, "shunt lost", now); return o; }
+        if (!in->shunt_ok) { fault(p, E_SHUNT, PC_TXT_SHUNT, now); return o; }
+        if (p->sum_on && now - p->t_sum >= PC_SUM_MS) { fault(p, E_SPI, PC_TXT_SUM, now); return o; }
         if (p->state != PC_CLOSED) {                           /* before CLOSED (core review M6): an off press aborts, temperatures act at once */
             const char *w; if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); return o; }
             if (in->bq_any && p->state != PC_CLOSING) { opened(p, now); go(p, PC_READY, now); p->why = "BQ alert during precharge: aborted, no latch"; return o; }   /* weld review m: the ISR cut Q901 */
-            if (p->state != PC_CLOSING && in->sample_ok) { int hi = 0; for (int i = 0; i < 4; i++) if (in->cell_mv[i] > PC_CELL_HI_MV) hi = 1;   /* fuzz v2: guard 3 again before the coil is driven, */
-                if (hi) { opened(p, now); go(p, PC_READY, now); p->why = "a cell went over 3.60 V during precharge: aborted, no latch"; return o; } }   /* or a 3.65 V cell could see GV14 for CLOSING + 2 s */
+            if (p->state != PC_CLOSING) { const char *bad = apart ? PC_TXT_SUM : NULL;   /* guard 3 again before the coil is driven, or a 3.65 V cell could see GV14 for CLOSING + 2 s (fuzz v2), and a cell that reads too low makes B+ too low: the contactor would close over the difference (review r5) */
+                for (int i = 0; i < 4; i++) { if (in->cell_mv[i] > PC_CELL_HI_MV) bad = "a cell went over 3.60 V during precharge: aborted, no latch"; else if (in->cell_mv[i] < PC_CELL_LO_MV) bad = "a cell went under 3.00 V during precharge: aborted, no latch"; }
+                if (bad) { opened(p, now); go(p, PC_READY, now); p->why = bad; return o; } }   /* not in CLOSING: the contacts may be made, and a load may pull a nearly empty cell under 3.00 V. There the stack reading decides if a cell is that wrong */
             if (in->off_press) { p->why = "button off during close"; if (p->state == PC_CLOSING) { go(p, PC_OPENING, now); } else { opened(p, now); go(p, PC_READY, now); } return o; }
         }
     }
@@ -187,7 +194,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         break;
     case PC_PRE_WAIT:                                          /* wait ≥ 2 PACK scans, then the band */
         if (dt >= PC_GATE_WAIT_MS) {
-            if (in->load_mv >= in->stack_mv - PC_GATE_HI_GAP_MV) { fault(p, E_PRE_OPEN, "open-fuse gate: LOAD+ jumped to B+ (no bus capacitance)", now); return o; }
+            if (in->load_mv >= bp - PC_GATE_HI_GAP_MV) { fault(p, E_PRE_OPEN, "open-fuse gate: LOAD+ jumped to B+ (no bus capacitance)", now); return o; }
             if (in->load_mv > PC_GATE_LO_MV) { go(p, PC_PRECHARGE, now); p->t_pump = now - PC_PUMP_REARM_MS; }
             else if (p->gate_n < PC_GATE_MAX_PULSES) { p->gate_n++; go(p, PC_PRE_GATE, now); o.pump_kick = true; o.pump_ms = PC_GATE_PULSE_MS; o.outs = OUT_Q901; }   /* a big bus climbs pulse by pulse; an open-F202 node with D2 falls back to leakage (<= 1.5 V) after each */
             else { fault(p, E_PRE_OPEN, "open-fuse gate: LOAD+ did not hold charge after 8 pulses", now); return o; }
@@ -195,7 +202,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         break;
     case PC_PRECHARGE:                                         /* §4 step 3. "Done" only from a PACK scan that started after precharge began (≥ 2 × 189 ms): an older value may show a bus
                                                                   the load has since drained (core review BLOCKER 1) */
-        if (dt >= PC_GATE_WAIT_MS && in->load_mv >= in->stack_mv - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= in->stack_mv + PC_LOAD_OVER_MV) { go(p, PC_CLOSING, now); p->t_hv = now; o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
+        if (dt >= PC_GATE_WAIT_MS && in->load_mv >= bp - (p->skipped ? PC_TOPUP_GAP_MV : PC_PRE_DONE_GAP_MV) && in->load_mv <= bp + PC_LOAD_OVER_MV) { go(p, PC_CLOSING, now); p->t_hv = now; o.outs = OUT_GV14_EN | OUT_Q901; o.pump_kick = true; p->t_pump = now; break; }
         if (dt >= PC_PRE_TIMEOUT_MS) {
             if (!p->retried) { p->retried = true; p->t_pre_last = now; go(p, PC_PRECHARGE, now); }   /* one retry per press (R911 ≤ 2 × 10.7 J) */
             else { fault(p, E_PRE, in->k1101_fitted ? "precharge time-out twice" : "precharge time-out twice: with no K1101 the inverter starts on LOAD+ and 10 ohm cannot lift it; fit K1101 or disconnect the inverter (pcb, PCB-19)", now); return o; }
@@ -208,7 +215,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (dt >= PC_X2_DRIVE_MS && !in->x2_low) { fault(p, E_CLOSE, "coil not driven after GV14_EN", now); return o; }
         if (dt < PC_OPERATE_MS) { o.outs = OUT_GV14_EN | OUT_Q901; break; }   /* on the burst started at entry */
         o.outs = OUT_GV14_EN;
-        if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close, or inverter fuse blown. Before clearing or switching on again, unplug the DC load and check the 50 A inverter fuse", now); return o; }
+        if (in->load_mv < bp - PC_PRE_DONE_GAP_MV) { fault(p, E_CLOSE, "LOAD+ fell after the pump stopped: contacts did not close, or inverter fuse blown. Before clearing or switching on again, unplug the DC load and check the 50 A inverter fuse", now); return o; }
         if (dt >= PC_OPERATE_MS + PC_CONFIRM_MS) { go(p, PC_CLOSED, now); p->bus_good = true; p->drop_scans = 0; p->why = "closed"; p->uv_on = p->hot_on = p->over_on = false; p->chg_on = false; p->chg_latched = false; p->t_rly = now; p->t_ext = now;   /* t_hv is NOT reset here: it starts at CLOSING entry, when the coil is first driven (fuzz v2) */ p->ac_ok = false; p->cov_watch = false; p->t_mis = now; p->t_oc = now; }
         break;
     case PC_CLOSED:
@@ -216,7 +223,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
         if (in->off_press) return begin_open(p, in, E_NONE, false, "button off");   /* re-review M1: same order as U1/C1 (relay first, R1b) */
         if (!in->x2_low) { if (dt >= PC_X1_MS && now - p->t_pump >= PC_X1_MS) { fault(p, E_DROP, "coil drive released while closed (X1)", now); o.outs = 0; return o; } }
         else p->t_pump = now;                                  /* t_pump reused as "X2 last seen low" while CLOSED */
-        if (in->load_mv < in->stack_mv - PC_PRE_DONE_GAP_MV) {   /* X1b: contacts open although driven; below for 2 PACK scans */
+        if (in->load_mv < bp - PC_PRE_DONE_GAP_MV) {   /* X1b: contacts open although driven; below for 2 PACK scans */
             if (!p->drop_scans) { p->drop_scans = 1; p->t_drop = now; }
             else if (now - p->t_drop >= PC_GATE_WAIT_MS) { fault(p, E_DROP, "LOAD+ below B+ while closed (X1b): contacts open, inverter fuse blown, or LOAD+ wire or F202 open. Before clearing or switching on again, unplug the DC load and check the 50 A inverter fuse", now); o.outs = 0; return o; }
         } else p->drop_scans = 0;
@@ -247,7 +254,7 @@ static pc_out_t step(pc_t *p, const pc_in_t *in) {
                                                                   at once still does (§8; core review M2): B1, link, shunt, self-test, X1, temperature */
         o.outs = OUT_GV14_EN; const char *w;
         if (in->bq_dsg_fault) { fault(p, E_BQ, "BQ discharge-side fault (B1)", now); o.outs = 0; return o; }
-        if (!in->sample_ok || !in->shunt_ok || !in->selftest_ok) { fault(p, !in->sample_ok ? E_SPI : !in->shunt_ok ? E_SHUNT : E_BOOT, "link or self-test lost while opening", now); o.outs = 0; return o; }
+        if (!in->sample_ok || !in->shunt_ok || !in->selftest_ok) { fault(p, !in->sample_ok ? E_SPI : !in->shunt_ok ? E_SHUNT : E_BOOT, in->sample_ok && !in->shunt_ok ? PC_TXT_SHUNT : "link or self-test lost while opening", now); o.outs = 0; return o; }
         if (!in->x2_low) { fault(p, E_DROP, "coil drive released while opening (X1)", now); o.outs = 0; return o; }
         if (!temps_window(in, &w)) { fault(p, E_TEMP, w, now); o.outs = 0; return o; }
         bool low = in->current_ma <= PC_BREAK_MAX_A * 1000 && in->current_ma >= -PC_BREAK_MAX_A * 1000;

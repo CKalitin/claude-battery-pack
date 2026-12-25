@@ -16,6 +16,13 @@ CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
 CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
 CONFIG_SECURE_BOOT_SIGNING_KEY="/home/claude/.config/bms-signing/bms_sign.pem"
 
+# Main task (app_main and the safety loop). The rollback checks the other image's RSA signature on it: at least 4,368 bytes by adding up the frames of the `on` build, without calls through
+# pointers and interrupts; the default is 3,584 (spec/web-control.md).
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+# A stack that runs over resets the chip at once (outputs low) instead of writing into other data: a guard word in every function with a text buffer, and a hardware watchpoint on the last 32 bytes of the running task's stack.
+CONFIG_COMPILER_STACK_CHECK_MODE_NORM=y
+CONFIG_FREERTOS_WATCHPOINT_END_OF_STACK=y
+
 # Runtime safety R4 (spec/runtime-safety.md): the safety task is watched; a 1 s stall panics; safe_off.c drops every output before the IDF's handler runs, then the chip resets.
 CONFIG_ESP_TASK_WDT_EN=y
 CONFIG_ESP_TASK_WDT_INIT=y

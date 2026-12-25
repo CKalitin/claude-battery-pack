@@ -3,6 +3,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+#include "st_cal.h"
 #include "../core/pack_core.h"
 #include "../core/pc_idle.h"
 #include "../core/pc_live.h"
@@ -38,5 +39,12 @@ int main(void) {
     open_and_wait(NOSAMPLE, false, 100000); T(t_off > 0 && t_off < 10.2 * 60000, "no cell reading: as before");
     closed(100000); T(!pc_weld_wait(&c, &x), "closed: nothing to wait for");
     pc_init(&c); x.load_mv = 13200; T(!pc_weld_wait(&c, &x), "never opened since power-up: nothing to wait for, no warning can come");
+    /* B+ for the warning: the sum of the cells; the stack reading only when a cell is missing or wrong */
+    { const struct { int cell, stack, load; bool warn; const char *n; } W[] = {{3300, 13700, 12210, true, "stack +0.5 V, 0.99 V under B+"}, {3300, 12700, 12190, false, "stack -0.5 V, 1.01 V under B+"}, {0, 13200, 12210, true, "a cell reads 0, 0.99 V under the stack"},
+          {0, 13200, 100, false, "a cell reads 0, LOAD+ down"}, {100, 13200, 9500, false, "a cell falsely reads 0.1 V, LOAD+ 3.7 V down"}, {5400, 13200, 12500, true, "a cell falsely reads 5.4 V, 0.7 V under the stack"}};
+      for (size_t i = 0; i < sizeof W / sizeof *W; i++) { pc_init(&c); c.ever_opened = true; c.t_last_open = 0; x.now_ms = 16u * 60000u; for (int k = 0; k < 4; k++) x.cell_mv[k] = 3300; x.cell_mv[1] = W[i].cell; x.stack_mv = W[i].stack; x.load_mv = W[i].load; pc_weld_wait(&c, &x); T((pc_weld_suspect(&c, &x) != NULL) == W[i].warn, W[i].n); }
+      for (int k = 0; k < 4; k++) x.cell_mv[k] = 3300;
+      x.stack_mv = 13200; }
+    for (int b = 0; b < CAL_N; b++) { static char js[8192]; pc_live_extra_t y = {0}; y.cal_mask = (uint16_t)(1u << b); pc_init(&c); pc_live_json(&c, &x, &y, js, sizeof js); T(!!strstr(js, "\"load_cal\":true") == (b == CAL_LOAD_OFFSET_MV), "load_cal: only load_off's own bit"); }
     printf("weldwait: %d checks, %d failures\n", n, f); return f != 0;
 }

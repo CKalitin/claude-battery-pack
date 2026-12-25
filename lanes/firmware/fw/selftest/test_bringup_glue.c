@@ -29,9 +29,9 @@ static struct {
     int gv_real, gv_empty, gv_n; bool rly, led; int any_n;
     bool swap_after_bal, was_bal, real_cov, bs_fail, swap_in_boot, swap_in_cfg, swap_pre_cfg, swap_in_bal, timer_dead, start_dead, por_stuck; int64_t t_lost; uint8_t cuv_in_bal; int shut; bool ts2_low;
     bool sleep_en, sleep_stuck, cfg_sleep, swap_late; int idle_ms, bal_n; int64_t t_scan, t_swap; int swap_wait_ms;
-    bool wire12, alert_stops, reg2, reg2_keep, reg2_dead, want_off, reg2_bad, mute, al_lost, base_lost, wd_dead, back_dead, back_mute, raise_dead, off_at_bal, swap_at_off, out90, otp90; int load_err, gv_ms, wd_n, reg2_n, sec; int64_t t_off;
+    bool wire12, alert_stops, reg2, reg2_keep, reg2_dead, want_off, reg2_bad, mute, al_lost, base_lost, wd_dead, back_dead, back_mute, raise_dead, off_at_bal, swap_at_off, out90, otp90; int load_err, stack_err, gv_ms, wd_n, reg2_n, sec; int64_t t_off;
     /* reg2_keep: leaving CONFIG_UPDATE does not load REG12 again. want_off: the last 0x0098 said off; reg2_bad: GV14 or relay output on although REG2 should be off, or under 30 ms after that. back_dead / back_mute: restoring COV has no effect / can't be read.
-       raise_dead: raising has none. off_at_bal: BQ loses its supply while cell 1 is balanced. out90 / otp90: an output on / an OTP write while COV stands at 90 */   /* wire12: sense wire between cells 1 and 2 broken. alert_stops: balancing stops at the first COV alert, not at the fault (TRM 10.1, p. 87: any enabled protection alert). load_err: PACK pin error */
+       raise_dead: raising has none. off_at_bal: BQ loses its supply while cell 1 is balanced. out90 / otp90: an output on / an OTP write while COV stands at 90 */   /* wire12: sense wire between cells 1 and 2 broken. alert_stops: balancing stops at the first COV alert, not at the fault (TRM 10.1, p. 87: any enabled protection alert). load_err, stack_err: error of the PACK pin and stack readings */
     int at_on, exit_dead, on_ms, max_on, inv_n; bool two, row_bad, lit, inv_off, pump_dead; int64_t t_alert, t_mute, t_clear, pump_to;
     /* at_on: event at the moment an output goes on: 1 ALERT for 0.3 s, 2 no sample for 0.3 s, 3 BQ reset, 4 real cells. exit_dead: leaving CONFIG_UPDATE does not work: 1 and says so, 2 and does not (readings frozen).
        two, max_on: checked in every scenario: never two outputs at once, none longer than its cap + 60 ms. pump_to: Q901 conducts only while the pump runs. row_bad: a data memory row reads back wrong */
@@ -50,7 +50,7 @@ static void ms1(void) {
     if (m.bal != m.bal_cmd && T >= m.t_bal) { m.bal = m.bal_cmd; m.bal_n += m.bal; if (m.bal && m.off_at_bal) { m.off_at_bal = false; m.on = false; } if (m.bal && m.swap_in_bal) { m.swap_in_bal = false; swap_real(); } if (m.bal && m.cuv_in_bal) trip(m.cuv_in_bal == 1 ? 0 : 1, 0x04); }
     if (m.was_bal && !m.bal && m.swap_after_bal) { m.swap_after_bal = false; swap_real(); }
     m.was_bal = m.bal;
-    if (!m.cfg && T >= m.t_scan && ++m.scan_ms % (m.sleep ? 5000 : 189) == 0) { for (int i = 0; i < 4; i++) m.reg_cell[i] = cellv(i); m.reg_stack = bplus(); m.reg_load = (int)m.bus + m.load_err; }
+    if (!m.cfg && T >= m.t_scan && ++m.scan_ms % (m.sleep ? 5000 : 189) == 0) { for (int i = 0; i < 4; i++) m.reg_cell[i] = cellv(i); m.reg_stack = bplus() + m.stack_err; m.reg_load = (int)m.bus + m.load_err; }
     int mx = 0; for (int i = 0; i < 4; i++) if (cellv(i) > mx) mx = cellv(i);
     if (!m.cfg) { if (mx > m.thr && m.bal && m.alert_stops) m.bal = m.bal_cmd = false; else if (mx > m.thr) { if (++m.cov_ms >= 250) { trip(0, 0x08); m.bal = m.bal_cmd = false; } } else m.cov_ms = 0;
                   if ((m.ss[0] & 0x08) && mx <= m.thr - 300) { if (++m.rec_ms >= 3000) { m.ss[0] &= (uint8_t)~0x08; m.rec_ms = 0; } } else m.rec_ms = 0; }
@@ -81,7 +81,8 @@ int usb_serial_jtag_read_bytes(void *b, uint32_t n, uint32_t t) {
     const char c = (*S)[ci++]; *(char *)b = c ? c : '\n'; if (!c) { ci = 0; S++; } return 1;
 }
 static bool up(void) { return m.on && m.spi; }
-static bool samp(void *c, st_sample_t *s) { (void)c; memset(s, 0, sizeof *s); if (!up() || T < m.t_mute) return false; for (int i = 0; i < 4; i++) s->cell_mv[i] = m.reg_cell[i]; s->pack_mv = m.reg_stack; s->load_mv = m.reg_load; return true; }
+static int g_off = 9999; void hal_load_offset(int mv) { g_off = mv; }   /* as hal_esp.c: raw - offset; 9999 = never set */
+static bool samp(void *c, st_sample_t *s) { (void)c; memset(s, 0, sizeof *s); if (!up() || T < m.t_mute) return false; for (int i = 0; i < 4; i++) s->cell_mv[i] = m.reg_cell[i]; s->pack_mv = m.reg_stack; s->load_mv = m.reg_load - g_off; return true; }
 static bool h_reg2(void *c, bool on) { (void)c; if (!up() || m.reg2_dead) return false; m.reg2_n++; m.reg2 = on; m.want_off = !on; m.t_off = T; return true; } static bool h_btn(void *c) { (void)c; return false; }
 static bool h_shunt(void *c, int *ma, bool *oc) { (void)c; *ma = 0; *oc = false; return true; } static bool h_inv(void *c, bool on) { (void)c; m.any_n++; m.inv_n++; m.inv_off = !on; vTaskDelay(50); return true; }
 static void h_shut(void *c) { (void)c; m.shut++; vTaskDelay(1200); if (!m.ts2_low) m.on = false; }
@@ -116,7 +117,7 @@ void hal_bu_out(int w, bool on) {
     if (on && m.at_on) { const int e = m.at_on; m.at_on = 0; if (e == 1) { trip(1, 0x04); m.t_clear = T + 300000; } if (e == 2) m.t_mute = T + 300000; if (e == 3) bq_reset(); if (e == 4) swap_real(); }
 }
 void hal_bu_all_low(void) { m.pre = m.gv = m.rly = m.lit = false; m.pump_to = 0; } void hal_bu_pre_static(void) { m.pump_dead = true; hal_bu_out(1, true); }   /* no edges: Q901 must not conduct */ int hal_bu_adc(int c) { (void)c; return 770; } uint8_t hal_bu_inputs(void) { return IN_SNS_GV14 | (m.inv_off ? IN_INV_STATE : 0); }
-bool cal_nvs_load(cal_blob_t *c) { cal_defaults(c); return true; } bool cal_nvs_save(const cal_blob_t *c) { (void)c; return true; }
+static int g_nvs_off; bool cal_nvs_load(cal_blob_t *c) { cal_defaults(c); if (g_nvs_off) cal_set(c, "load_off", g_nvs_off); return true; } bool cal_nvs_save(const cal_blob_t *c) { (void)c; return true; }
 
 /* ---- scenarios: each in its own process, a fresh ESP32 ---- */
 static int checks, fails;
@@ -190,6 +191,12 @@ int main(void) {
     RUN("bench: 1 k from B+ to LOAD+ (0.15 V under B+), after OTP", m.otp = true; bq_reset(); m.backfeed = 12650, m.gv_n == 2 && !m.gv_empty, "bq id", "reg2 off", "out gv14", "@6000", "reg2 on", "out gv14", "@6000");
     RUN("BQ asleep: readings up to 5 s old", , !m.gv_n, "bq id", "bq ram", "@full", "@6000", "@sleep", "@empty", "out gv14", "@6000");
     RUN("good 1 k lead, PACK pin reads 0.95 V high (each reading +-0.5 V)", m.backfeed = 12650; m.load_err = 950, m.gv_n == 1, "bq id", "out gv14", "@6000");
+    RUN("load_off: used at once, `adc` still shows the raw reading", m.backfeed = 12650; m.load_err = 400, g_off == 400 && HAS("LOAD+ must match the meter") && HAS("PACK pin raw 13050 mV, load_off 0 mV (not measured)") && HAS("LOAD+ 12650 mV") && HAS("PACK pin raw 13050 mV, load_off 400 mV\n"), "bq id", "@1000", "adc", "cal load_off=400", "@1000", "adc");
+    RUN("load_off out of range: refused, nothing changed", , !g_off && HAS("cal: refused"), "cal load_off=501");
+    RUN("load_off stored before: used from the start", g_nvs_off = -270, g_off == -270, "in");
+    RUN("load_off cleared", , !g_off, "cal load_off=300", "cal load_off=clear");
+    RUN("no meter check asked for after a clear or another value", , !HAS("must match the meter"), "cal load_off=clear", "cal ntc_off=clear");
+    RUN("step 14 and the interlock: B+ is the sum of the cells, stack reading 0.5 V high", m.backfeed = 11900; m.stack_err = 500, m.gv_n == 1, "bq id", "out gv14", "@6000");
     RUN("outside source 1.2 V above B+", m.backfeed = 14000, !m.gv_n, "bq id", "out gv14", "@6000");
     /* B: COV at 3643 mV (after OTP or the RAM trial) trips on the check itself */
 #define OTP_ON m.otp = true; bq_reset()
