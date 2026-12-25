@@ -1,6 +1,6 @@
 # Home-build harness buy list: about CAD 280 of parts, plus about CAD 152 of tools
 
-24 Dec 2026, from cable sheets rev AH. It covers every cable you build yourself: C03, C10 to C15 and C17, and the outlet joints at the end of the vendor's C16. C05, the relay coil cable, is not here: the vendor makes it, because it has a Mini-Fit plug. Its thin sense wire comes with a bare end that you crimp into C10's push-on. Prices are DigiKey Canada, before tax and shipping. Counts include spares for trial crimps and pull tests.
+24 Dec 2026, from cable sheets rev AI. It covers every cable you build yourself: C03, C10 to C15 and C17, and the outlet joints at the end of the vendor's C16. C05, the relay coil cable, is not here: the vendor makes it, because it has a Mini-Fit plug. Its thin sense wire comes with a bare end that you crimp into C10's push-on. Prices are DigiKey Canada, before tax and shipping. Counts include spares for trial crimps and pull tests.
 
 ## Don't order from this list: main-battery is putting it in one DigiKey cart (24 Dec)
 
@@ -8,13 +8,13 @@
 - **The wire on lines 18 and 19 has margin,** and covers the final lengths.
 
 - **C13 and C14 were wrong in rev AA.** The inverter's DC input has two red and two black contacts, and these cables use only one of each. The new version puts two wires on each pole, each with its own ring. C14's second wire goes to its own M4 screw in the negative busbar, with a smaller ring (line 20); the screw and washer are on the pack's main parts list. The quantities below now cover two wires per pole, with the same spares as before.
-- **Don't cut any cable yet.** The design is changing for the one-night build, so some rev AH lengths are out of date. Rev AI will replace them. These cables may also be bought ready-made instead; then most of this list falls away.
+- **Don't cut any cable yet.** The lengths are final now (rev AI, 25 Dec), but these cables may be bought ready-made instead, so that the build fits in one night. Then most of this list falls away.
 
 ## What changed since the 18 December list
 
 - **Nothing waits for January any more.** The 90° Klauke lugs and their crimper are gone: C11 to C14 all end in the same straight Panduit ring.
 - **C10 and C11 are added.** They use the same 10 AWG wire and the same push-on. The piggyback push-on is gone: it didn't fit beside the coil pin.
-- **Shorter cables:** C10 to C14 were set from the model routes of 22 December. **All of those lengths are replaced by rev AH (24 Dec).**
+- **Shorter cables:** C10 to C14 were set from the model routes of 22 December. **All of those lengths are replaced by rev AI (25 Dec).**
 - **Gone with the soldered outlet:** the WAGO connectors, the ground wire joint and the solid house wire.
 
 ## Parts

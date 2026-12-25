@@ -45,22 +45,25 @@ RULES = {
          ("Housing type", "VHR-6N is the N type; retainer type is VHRR-nN (no 6-way)", VHC + ", p. 2 housing table", "note", "PASS", "VHR-6N, so the 1.7-3.0 range applies, not 1.7-2.2")],
  "PP45": [("Wire size range, 261G2-LPBK", "\"Open 14 to 10 K * 2.1 to 5.3 … 261G2-LPBK\"", PP + ", p. 2 (contact table)", "awg", 10, 14),
           ("Max wire insulation diameter", "\"Max. Wire Insulation Diameter 0.175 in 4.450 mm\"", PP + ", p. 9 (mechanical)", "od", 0, 4.45),
-          ("Strand class", "\"K * - For #10 AWG class K stranded wire or smaller. For larger wires use superflex contacts.\"", PP + ", p. 2", "note", "OPEN", "UL3321 10 AWG strand count not chosen (cables C12-C14 PROVISIONAL)")],
+          ("Strand class", "\"K * - For #10 AWG class K stranded wire or smaller. For larger wires use superflex contacts.\"", PP + ", p. 2", "note", "OPEN", "C13, C14: CNC Tech 1332-10 has 41 strands of 26 AWG; class K has 30 AWG strands, so ours are coarser and Anderson doesn't say if that is allowed ⚠️: ask the vendor, and pull-test a sample")],
  "R4_TE35605": [("Insulation diameter range", "insulation dia 4.32-7.62 (note 2)", "TE customer drawing C-35605 rev F, p. 1, note 2", "note", "PASS", "4 x 2.82 OD wires pack to 2.414 x 2.82 = 6.81 (calculated), inside 7.62"),
                 ("Wire range (total CMA in one barrel)", "\"CIRCULAR MIL AREA: 2.63mm² -6.64mm² (5180-13100)\"", "TE customer drawing C-35605 rev F, sh. 1 title block", "cma", 5180, 13100),
                 ("Wire combinations in one PIDG barrel", "PIDG terminals accept combinations of wire sizes and of solid and stranded wire", "TE 114-2157 rev G (03 May 11), §1", "note", "PASS", "4 x 18 AWG stranded in one barrel")],
  "R4_PN": [("Wire size range", "\"#22-18 AWG [0,5-1,5 mm2] SOLID OR STRANDED COPPER WIRE.\" (note 5A)", PN, "awg", 18, 22),
            ("Insulation entry", "\"Ø.160 [4,1] MIN REF.\"", PN, "od", 0, 4.1),
-           ("Strip length", "\"WIRE STRIP LENGTH: 7/32\\\" +1/32 -0 [5,6mm +0,8 -0]\" (note 6)", PN, "note", "OPEN", "strip not stated on sheet C17")],
+           ("Strip length", "\"WIRE STRIP LENGTH: 7/32\\\" +1/32 -0 [5,6mm +0,8 -0]\" (note 6)", PN, "note", "PASS", "strip 5.6 to 6.4 is on sheets C15 and C17")],
  "R4_10": [("Wire size", "\"#12-10 AWG [4,0-6,0 mm2] STRANDED AND SOLID COPPER\"", "Panduit PN10-8R-L part drawing, note 1C", "awg", 10, 12),
            ("Strip length", "\"WIRE STRIP LENGTH: 9/32\\\" [7,1 mm +0,8 -0]\" (note 3)", "Panduit PN10-8R-L part drawing, note 3", "note", "PASS", "strip 7.1 +0.8/-0 is on sheet C14")],
  "STRIP12": [("Strip length and conductor", "strip 12-13, 18-8 AWG solid or stranded", "Dinkle DT-66-C11W sheet v1.1 (2025-03-08), pp. 2-3 ⚠️ sibling of the charger's DT-66-B11W-02", "note", "PASS", "C10, C12: strip 12 to 13, not tinned")],
  "R3_PN": [("Wire size range", "\"#22-18 AWG [0,5-1,5 mm2] SOLID OR STRANDED COPPER WIRE.\" (note 5A)", PN, "awg", 18, 22),
            ("Insulation entry", "\"Ø.160 [4,1] MIN REF.\" (no max-insulation line on the drawing; web page 4.1)", PN, "od", 0, 4.1),
-           ("Strip length", "\"WIRE STRIP LENGTH: 7/32\\\" +1/32 -0 [5,6mm +0,8 -0]\" (note 6)", PN, "note", "OPEN", "strip not stated on sheets C03 C17 (vendor strips per the terminal)")],
+           ("Strip length", "\"WIRE STRIP LENGTH: 7/32\\\" +1/32 -0 [5,6mm +0,8 -0]\" (note 6)", PN, "note", "PASS", "strip 5.6 to 6.4 is on sheets C03 and C17")],
  "R8_PN": [("Wire size range", "\"#22-18 AWG [0,5-1,5 mm2] SOLID OR STRANDED COPPER WIRE.\" (note 5A)", PN, "awg", 18, 22),
            ("Insulation entry", "\"Ø.160 [4,1] MIN REF.\" (web page also lists 3.8 ⚠️; A18 max 2.9 fits both)", PN, "od", 0, 3.8),
-           ("Strip length", "5.6 +0.8/-0 (note 6)", PN, "note", "OPEN", "strip not stated on sheet C02 (vendor strips per the terminal)")],
+           ("Strip length", "5.6 +0.8/-0 (note 6)", PN, "note", "PASS", "strip 5.6 to 6.4 is on sheet C02 (MAKER VALUES)")],
+ "R8_TE": [("Wire range (CMA)", "\"509-3260\" CMA, 22-16 AWG", "TE customer drawing C-34114 rev D3 (28APR2022), sh. 1", "cma", 509, 3260),
+           ("Temperature", "170 C max", "TE customer drawing C-34114 rev D3 (28APR2022), sh. 1", "note", "PASS", "128 to 132 C at the fuse top after a 300 A burst (main-battery's heat model)"),
+           ("Strip length and tool", "not on the customer drawing", None, "note", "OPEN", "the vendor strips and crimps to TE's SOLISTRAND instructions; sample pull and millivolt drop on sheet C02")],
  "SPL_G": [("Wire combination", "combination chart row '#14 AWG, 1 wire' takes 2-6 x #18 AWG; solid or stranded Cu #18-#12",
             "Panduit customer drawing JN418-212 (N41343BA/08), p. 1", "note", "PASS", "1 x 14 AWG solid + 2 x 18 AWG stranded")],
  "BSD_14": [("Wire size range, B end", "\"191640043 | SBA-631 | ... | 22-18 | 16-14\"", BSD, "awg", 14, 16),
@@ -173,8 +176,8 @@ def rows():
                     v = W.get("awg"); ours.append(f"{wk} {v} AWG"); ok = v is not None and lo <= v <= hi
                 elif kind == "od":
                     v = W.get("od"); ours.append((f"{wk} OD {v[0]}-{v[1]}" + (f" ({W['od_flag']})" if W.get("od_flag") else "")) if v else f"{wk} OD ?"); ok = bool(v) and lo <= v[0] and v[1] <= hi
-                else:  # cma: the TE 35605 PE splice takes 4 x 18 AWG
-                    v = 4 * 1624; ours.append(f"4 x {wk} = {v} CMA (18 AWG 1,624 CMA nominal)"); ok = lo <= v <= hi
+                else:  # cma: total circular mils in the barrel; 18 AWG wires only (nominal 1,624 unless the wire states its own)
+                    n = T.get("nwire", 1); v = n * W.get("cma_wire", 1624); ours.append(f"{n} x {wk} = {v} CMA"); ok = W.get("awg") == 18 and lo <= v <= hi
                 if not ok:
                     bad.append(wk)
             verdict = "FAIL" if bad else ("PASS" if src else "OPEN")
