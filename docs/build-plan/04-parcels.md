@@ -38,7 +38,7 @@ At the end of this section every part is counted, measured where it matters, and
 | DECK 1: only if the bars sit low | [M5b] ×4, [M6b] | 10 |
 | RELAY: M4 × 12 steel | [M7] ×1 | 11 |
 | DECK 2 AND BAY: nylon | [D1] ×5, [D2] ×9, [D3] ×8, [D4] ×4, [D5] ×8 | 9, 11 |
-| POWER BAY: bolts and nuts | [J1] ×1, [J2] ×1, [J3] ×1, [J4] ×1, [J5] ×1, [J6] ×2, [J7] ×1, [J8] ×1, [J9] ×1, [J10] ×2, [J11] ×1, [J13] ×3, [J14] ×2, [J15] ×2, [J16] ×2 | 9 to 12 |
+| POWER BAY: bolts and nuts | [J1] ×1, [J2] ×1, [J3] ×1, [J4] ×1, [J5] ×1, [J6] ×2, [J7] ×1, [J8] ×1, [J9] ×1, [J10] ×2, [J13] ×3, [J14] ×2, [J15] ×2, [J16] ×2 | 9 to 12 |
 | FAN: M5 × 10 | [S9] ×4 | 11 |
 
 <!-- src: hardware-bom.md rows, counts equal parts.csv need; D5 = 14 plates + 8 deck-2 posts + 4 parking -->
@@ -126,7 +126,7 @@ At the end of this section every part is counted, measured where it matters, and
 | [S8] ×10 | Nylon spacer, round, no thread | 10 / 8 | 3 mm | outside 4.75 mm; an M3 screw drops through | LED BOARD 4, INVERTER 4 |
 | [BS2] ×6 | Aluminium spacer, round, no thread | 6 / 4 | 31.75 mm | outside 5.9 mm; an M4 screw drops through | PARKING |
 | [D7] ×10 | Nylon screw M3 × 8, pan head | 10 / 7 | 8 mm under the head | light, cross recess | CONTROL BOARD |
-| [C5] ×50 | Cable ties, 100 mm | 50 / 20 | | | cables |
+| [C5] ×50 | Cable ties, 100 mm | 50 / 18 | | | cables |
 | [C1] ×10 | Solder sleeves CWT-9002 | 10 / 2 | | clear tube with a ring of solder in the middle | 9 |
 
 <!-- src: digikey.md; hardware-bom.md rows M5, M5b, D1, D4, D6, S7, S8, F2 -->
@@ -273,7 +273,7 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 | [J8] ×2 | Thin nut M10 | 13574 | 2 / 1 | 17 mm, **5 high** | POWER BAY |
 | [J9] ×3 | Nut M6 | 4776 | 3 / 1 | 10 mm, 5.2 high | POWER BAY |
 | [J10] ×4 | Washer M8 | 4518 | 4 / 2 | | POWER BAY |
-| [J11] ×23 | Washer M6 | 4516 | 23 / 17 | outside 12 mm, 1.4 to 1.8 thick | MODULE 16, POWER BAY 1 |
+| [J11] ×23 | Washer M6 | 4516 | 23 / 16 | outside 12 mm, 1.4 to 1.8 thick | MODULE 16 |
 | [J15] ×4 | Washer 1/4 in | 2947 | 4 / 2 | outside 15.9 mm | POWER BAY |
 | [J16] ×4 | Nylon lock nut 1/4-20 | 2554 | 4 / 2 | 7/16 in hex, 7.6 to 8.3 high; an M6 bolt doesn't fit | POWER BAY |
 | [M1] ×20 | Split washer M6 | 4813 | 20 / 16 | | MODULE |

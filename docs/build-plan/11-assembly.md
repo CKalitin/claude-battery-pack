@@ -674,13 +674,12 @@ Counting alone misses one mistake: J4 and J7 swapped. Every header is then full,
 | 12 | 11.22 | C08 | 65 mm from the front plate, 32 mm from the strip-side wall, level with the wall top |
 | 13 | 11.22 | C08 | 25 mm from the front plate, 27 mm from the strip-side wall, 13 mm above the wall top |
 | 14 | 11.22 | C06 | 73 mm from the rear plate, 25 mm from the converter-side wall, 6 mm above the wall top |
-| 15, 16 | section 12 | C07, lid button | 40 mm and 30 mm from the rear plate, 48 mm and 87 mm from the strip-side wall |
-| 17 | section 12 | C15 with the long earth lead | 28 mm from the front plate, 41 mm from the converter-side wall |
-| 18 | section 12 | C16, three leads | within 20 mm of the outlet's lugs |
-| 19 | section 12 | antenna cable coil | under the jack in the lid |
-| 20 | | | the design counts 20; only 19 places are defined ⚠️ |
+| 15 | 12.12 | C07, lid button | the spare lead, folded close behind the button |
+| 16 | 12.21 | C15 with the long earth lead | 28 mm from the front plate, 41 mm from the converter-side wall |
+| 17 | 6.27 | C16, three leads | about 20 mm below the outlet's lugs |
+| 18 | 12.25 | antenna cable coil | under the jack in the lid |
 
-<!-- src: cad/harness17_ties.json (positions converted; tie 17 as of 24 Dec), README 17k for the coil tie; count 20 from docs/hardware-bom.md C5 -->
+<!-- src: cad/harness17_ties.json (positions converted; chassis tie as of 24 Dec), README 17k for the coil tie; button lead: one bench tie instead of the model's two, 24 Dec -->
 
 ![Top view with ties 1 to 14 marked](fig/11_ties.png)
 

@@ -236,7 +236,7 @@ def joints():
     zf = Z_P1 + CU
     p["bolt_foot"] = hexbolt(*FOOT, "M6", Z_P0, Z_P0 + 20.0)            # the bought M6 x 20 (hardware-bom J4); was 15.15 long and without the disc spring until the 16 Dec final review
     p["hw_foot_disc"] = cyl_z(*FOOT, zf, zf + 2.0, 7.0) - cyl_z(*FOOT, zf - 1, zf + 3, 3.2)       # DIN 6796 M6 disc spring, 14 OD, h 2.0 (hardware-bom J13)
-    p["nut_foot"] = stud_stack(*FOOT, zf + 2.0, r_w=6.0, r_n=5.75, h_n=5.2) - cyl_z(*FOOT, zf, zf + 16, 3.0)
+    p["nut_foot"] = cyl_z(*FOOT, zf + 2.0, zf + 7.2, 5.75) - cyl_z(*FOOT, zf, zf + 16, 3.0)        # DIN 934 M6 straight on the disc; the flat washer between them (J11) deleted 24 Dec
     z1 = ZF + CU
     p["nut_strap_top"] = stud_stack(*ST_MAIN, z1 + 0.8) - cyl_z(*ST_MAIN, z1 - 1, z1 + 11, 4.0)
     p["nut_2151_chg"] = stud_stack(*ST_CHG, ZF + 1.02) - cyl_z(*ST_CHG, ZF, ZF + 14, 4.0)

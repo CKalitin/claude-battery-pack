@@ -911,7 +911,7 @@ A smaller Mini-Fit plug can also enter a bigger header at the pin 1 end, without
 **Have ready**
 - [W6] ×1 push-on, yellow, DNF10-250FIB-D (DigiKey)
 - red 10 AWG, heat-shrink Q5-3X-3/8 (from 6.1)
-- cable C05 (from 6.17)
+- [V05] ×1 cable C05 (from 6.17)
 - the two samples that held (from 6.4)
 
 **Tools:** the **same** crimper and nest as 6.4; stripper; rule; heat gun; 4 L jug; meter
@@ -951,7 +951,7 @@ At the first charge this push-on is checked for heat, because Panduit gives no c
 **Have ready**
 - [C1] ×2 solder sleeve CWT-9002 (DigiKey)
 - one more sleeve from the spares, for the trial
-- cable C04 (from 6.16, back from the board tests, unplugged)
+- [V04] ×1 cable C04 (from 6.16, back from the board tests, unplugged)
 - the finished power bay with the contactor (from section 9)
 
 **Tools:** hot air gun that reaches about 343 °C (not ordered yet), stripper, side cutters, rule, calipers, meter, full 2 L bottle, tape
