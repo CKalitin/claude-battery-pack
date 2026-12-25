@@ -3,9 +3,9 @@
 
 **Now: safety hunt, issue FW-8** (ordered by ops, message 1618). Hunt 1 (Fable, 21:26-21:47 UTC) and 2 (Opus) done: 2 high, 8 medium, 13 low. Notes: `~/.cache/bms-hunt/`.
 - Not reviewed, saved on branch `firmware-wip` (snapshot script `~/.cache/bms-hunt/wip_push.sh "note"`; after a disk loss: `git checkout origin/firmware-wip -- lanes/firmware`): fixes for both hunts (crash path, shunt echo, CONFIG_UPDATE, torn reads, relay wait, shutdown edges, burst budget; bring-up console, auto-off, /status, page) and `fw/hosttest/` (real ESP files on the host, mutants).
-- Next: its report, fresh Opus review of all changes incl. the 21 removals judged harmless (don't say which way I lean), all tests, builds off/on/bu/rt, commit, push. Then:
+- Next: findings fixed, re-review of bring-up, all tests, builds, commit, push. Then:
   - ops: findings, tests, fixes, unproven, Fable times. pcb: console confirmed, `crash` commands, pin time limit after a crash. main-battery: opening-time test steps.
-- Bring-up console, page: v2 done, suites pass, needs a re-review. Pack firmware helper still working; its notes: scratchpad `fix_progress.md`, copy in `~/.cache/bms-hunt/`.
+- All fixes written, all host tests and 4 builds pass (17:23). Review of the pack files runs since 17:26 (notes `~/.cache/bms-hunt/review_pack.md`); the re-review of bring-up console and page v2 is still to start.
 
 **Waiting for Chris:** FW-9 (BQ host watchdog; OTP waits for it), FW-10 (timers that restart on one good sample; not built), MB-60 (current limit), MB-61 (8 h charge stop), FW-7 (front lights: fill or digits), FW-6 and FW-3 (review).
 
