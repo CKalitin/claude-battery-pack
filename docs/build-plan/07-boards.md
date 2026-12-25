@@ -660,7 +660,8 @@ Where: black probe on TP304. **DDSG** is the left pad of R804 (right half of the
    | 2.0 kΩ | ____ kΩ | 598 | ____ | **low:** ____ | **low:** ____ |
    | 10 kΩ again | | 226 | ____ | high: ____ | high: ____ |
 
-   - **All within 10 of the table:** good, go on.
+   - **The other two channels, once, with 10 kΩ on TH2:** write down the room temperature: ____ °C. Type `ntc` and that temperature in tenths, so `ntc 215` for 21.5 °C. The last three lines give each channel's error, also in tenths. TS1: ____ DFETOFF: ____. TS3's line doesn't count here, because TH2 is a resistor. Both must be within 10 of TS3's error, which is your reading in the table less what it should be: ____. <!-- bench-checks.md 36; pcb 2216; bringup.c BU_C_NTC -->
+   - **All TS3 readings within 10 of the table:** good, go on.
    - **10 to 40 too low:** send the pcb agent the numbers now. Leave TH2's wires on with the 10 kΩ clipped to them, and skip the soldering in line 2. You can finish this step like that, but **stop before 7.24.** Three settings are added, ops sends a new image, and you repeat 7.22 from line 5 and all of 7.23. With the new image every TS3 reading must be within 10 of the table.
    - **Anything else,** or a signal different from the table: stop, and tell the pcb agent.
 2. Off. Unplug J201 (one mating). Take the two wires off TH2 and solder the last thermistor there. Check it as in 7.2. Plug J201 in again (one more). Count: ____ Then put both load resistors on, 7.24, lines 1 to 3. Supply limit **2 A**.
@@ -870,13 +871,13 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 **Why:** they decide whether the pack may charge. A cold solder joint shows here as a wrong temperature.
 
 1. Let the board and the simulator lie side by side for 15 min. Write down the room temperature: ____ °C.
-2. Type `ntc`.
-3. Compare the millivolts of TH1301, NTC4 and NTC5 with the table in 7.2, **not with the console's PASS or FAIL**: the console assumes 25 °C.
+2. Type `ntc` and the room temperature in tenths, so `ntc 215` for 21.5 °C.
+3. Compare the millivolts of TH1301, NTC4 and NTC5 with the table in 7.2, **not with the PASS or FAIL behind them**: those assume 25 °C. **Only the last three lines count for the protection chip's channels:** they are judged against your room.
 
 | Check | Limit | Reading |
 |---|---|---|
 | TH1301, NTC4, NTC5 | table value for your room, ± 0.03 V | ____ ____ ____ |
-| BQ TS1, TS3, DFETOFF (tenths of a degree: 206 is 20.6 °C) | room minus 2.4 °C, ± 2 °C. If 7.23, line 1, found an error that wasn't corrected, that much lower again | ____ ____ ____ |
+| Last three lines: error of BQ TS1, TS3, DFETOFF, in tenths of a degree | `PASS`: within 10. If 7.23, line 1, found an error that wasn't corrected, it fails with that same number | ____ ____ ____ |
 
 <!-- src: bringup.md step 12 -->
 **If it's wrong:** about 3.3 V is an open thermistor, 0 V a short. TH1301 is on the board itself and warms up with it: measure soon after switching on.
@@ -1196,7 +1197,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 # Part G: the pack image
 
 ### 7.38a Bring-up step 21a: load the pack image
-*45 min · live: first 12.8 V on C02 and the orange ring, then only 5 V from USB*
+*60 min ⚠️ · live: first 12.8 V on C02 and the orange ring, then only 5 V from USB, then 12.8 V again*
 
 **Why:** only this image can close the contactor in the pack, and only it has Wi-Fi. Its settings must match the board in front of you. A setting you can't see is a setting you can't trust.
 
@@ -1227,6 +1228,10 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 
 5. Supply off. Only USB in. Ops sends the pack image, reads it back and compares: ____
 6. Supply on, wake, console open. One line at boot must read: `settings: contactor core ON, K1101 fitted, LOAD+ bleed not fitted, shunt sign +1, Wi-Fi password set, website password set`. The sign is the one from 7.36, so −1 is possible. Compare word by word: ____ <!-- main.c:350; bringup.md 21a -->
+7. **Does the Wi-Fi start leave the protection chip alone for too long?** The simulator is in. Start the board **10 times**: supply off, 5 s, on, wake, console open. About 1 s after each start it prints `BQ: longest time without a frame over the Wi-Fi start … ms`. ____ ____ ____ ____ ____ ____ ____ ____ ____ ____ ms <!-- bringup.md 21a; firmware 9fe8db76 -->
+   - Longest **under 1,500 ms**, and no start ends in `E_BQ`: good. Other faults, such as `E_RLY`, can come because the loads are off. They don't count here. <!-- bringup.md 21b: without 91 ohm on J206 E_RLY latches -->
+   - Otherwise tell the firmware agent. **A board marked `7.4` then doesn't go into the pack yet:** its chip switches off after 2 s of silence.
+   - The line comes early. If you miss it, that start doesn't count: do one more.
 
 **Any setting that differs, or that the boot text doesn't show: stop.** No 7.39 with it. <!-- src: bringup.md 21a -->
 **Check:** the read-back is the same, and the boot text shows the same settings as the table.
