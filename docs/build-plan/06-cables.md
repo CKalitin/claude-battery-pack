@@ -247,15 +247,15 @@ What is left covers remaking the longest wire of each colour once.
 **Stop if:** either wire fails on both samples. Don't make C10. The thin wire tells the board the charger has mains, so it needs another way onto relay pin 30.
 
 ### 6.5 Trial crimp: single 10 AWG push-on, Powerpole contact, small yellow ring
-*README before 0 · 30 min · live: nothing*
+*README before 0 · 40 min · live: nothing*
 
-**Why:** these carry the charger's 20 A and the inverter's current, and a slipping crimp heats up. <!-- src: home-build-buy-list.md, 20 A; sheet C13 -->
+**Why:** these carry the charger's 20 A and the inverter's current, and a crimp that slips or touches badly heats up. <!-- src: home-build-buy-list.md, 20 A; sheet C13 -->
 
 **Have ready**
 - one push-on DNF10-250FIB-D, one ring PN10-56R-D, one ring PN10-8R-L and one contact 261G2-LPBK, from the spares
 - black 10 AWG (from 6.1)
 
-**Tools:** crimper, yellow nest; Powerpole crimper (**not ordered yet**, see below); stripper; calipers; vice; bow scale; M8 bolt and M4 screw
+**Tools:** crimper, yellow nest; Powerpole crimper (**not ordered yet**, see below); stripper; calipers; vice; bow scale; M8 bolt and M4 screw; bench supply set up as in 3.5; meter
 
 **The Powerpole crimper** needs a die for the open-barrel 45 A contact 261G2-LPBK on 10 AWG wire. Its jaw curls the two wings of the contact into the strands. The red, blue and yellow crimper can't do that. Anderson names its own 1309G3 or 1309G8. The two cheaper ones we priced, iCrimp (CAD 34.99) and Powerwerx TRIcrimp (CAD 74.99), are not proven ⚠️; this step is their test. Without the tool, C13 and C14 can't be made. <!-- src: Anderson DS-PP15/45 rev C4.3 wire range and tooling tables; docs/orders-2026-12-24/other-shops.md -->
 
@@ -265,11 +265,17 @@ What is left covers remaking the longest wire of each colour once.
 4. Lay the wire in the open barrel, wings up, and crimp with the Powerpole tool. Good: both wings are curled down into the strands, no strand is outside, and the contact is straight and slides into the housing.
 5. Other end of piece 2: strip 7.1 mm, crimp the PN10-8R-L, yellow nest.
 6. Push the contact into a loose housing. It has to snap over the spring. Take it out again by pressing the spring down with a thin blade.
-7. Pull both pieces to **36.5 kg**.
+7. Measure how well the Powerpole crimp conducts, before you pull it. <!-- src: harness 1931: strands coarser than Anderson's class K can hold the pull and still make a poor contact -->
+   - On piece 2, cut away two 5 mm rings of insulation, without nicking a strand. Their middles are 50 mm and 100 mm behind the contact's wings.
+   - Supply off. Clip one lead to the front of the contact and the other to the ring. Supply on, **10 A**.
+   - Reading A: from the contact's metal just in front of the wings to the first window. `____ mV`
+   - Reading B: from the first window to the second. That is 50 mm of plain wire, about 1.6 mV. `____ mV` <!-- calc: 3.28 mohm/m x 0.05 m x 10 A = 1.64 mV -->
+   - Supply off.
+8. Pull both pieces to **36.5 kg**.
 
-**Check:** both hold 356 N. The contact snaps in and stays when you tug. ⚠️ For the Powerpole contact the 356 N is **borrowed** from the 10 AWG push-on. The drawing asks for a pull test and gives no force, and we have no figure from Anderson. <!-- src: sheet C10, Table 19-1, 10 AWG; sheet C13 asks for a pull test on a sample and gives no force, so the same figure is used -->
+**Check:** A is at most **1 mV** more than B. ⚠️ That limit is ours: it means 0.1 mΩ, about 0.04 W in the crimp at 20.5 A, as much as 30 mm of the wire itself makes. <!-- calc: 1 mV / 10 A = 0.1 mohm; x 20.5^2 = 0.042 W; wire 3.28 mohm/m x 20.5^2 = 1.38 W/m, so 30 mm --> Both pieces hold 356 N. The contact snaps in and stays when you tug. ⚠️ For the Powerpole contact the 356 N is **borrowed** from the 10 AWG push-on. The drawing asks for a pull test and gives no force, and we have no figure from Anderson. <!-- src: sheet C10, Table 19-1, 10 AWG; sheet C13 asks for a pull test on a sample and gives no force, so the same figure is used -->
 **If it's wrong:** the contact won't snap: the crimp is too wide or bent. Straighten it, or remake with a spare contact. Two are left after this one.
-**Stop if:** the Powerpole crimp slips below 36.5 kg (the borrowed figure). C13 and C14 carry about 41 A between the two wires of each pole, so don't build them with that tool. <!-- src: sheet C13, total 41 A -->
+**Stop if:** the Powerpole crimp slips below 36.5 kg (the borrowed figure), or A stays more than 1 mV above B on a second sample. Our wire has thicker strands than Anderson names for this contact, so this sample decides whether it can be used. <!-- src: Anderson DS-PP15/45 rev C4.3 p. 1: class K or smaller; CNC Tech 1332-10 is 41 x 26 AWG, harness 1929 --> C13 and C14 carry about 41 A between the two wires of each pole, so don't build them with that tool. <!-- src: sheet C13, total 41 A -->
 
 # Before README step 0
 

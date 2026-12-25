@@ -56,7 +56,7 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 |---|---|---|---|---|---|
 | ☐ | Multimeter | DC to 20 V in 1 mV steps, AC to 200 V, millivolts in 0.1 mV steps, continuity beep | every check | all | not confirmed |
 | ☐ | Two clip leads for the meter | insulated clips | the 120 V test | 8 | not confirmed |
-| ☐ | Bench supply | 12 V and **10 A with an adjustable current limit** <!-- src: hardware-bom.md T11 --> | earth tests, inverter, contactor, board | 7, 8, 9, 12 | **not ordered yet** |
+| ☐ | Bench supply | 12 V and **10 A with an adjustable current limit** <!-- src: hardware-bom.md T11 --> | crimp sample, earth tests, inverter, contactor, board | 6, 7, 8, 9, 12 | **not ordered yet** |
 | ☐ | Insulation tester | 500 V DC, reads past 100 MΩ <!-- src: hardware-bom.md T10; README 0a, 17 (i) --> | mains wiring | 6, 12 | **not ordered yet** |
 | ☐ | Oscilloscope with ×10 probe | 100 V or more at the probe <!-- src: other-shops.md section 7 --> | one session on the control board | 7 | not confirmed |
 | ☐ | Hot-air station | 240 °C at the relay's leads | one relay on the control board | 7 | **not ordered yet**; borrowing is enough |
@@ -229,7 +229,7 @@ The other sockets carry no such risk. **16 mm** goes on a bolt head, with no stu
 **Stop if:** the 17 mm socket is less than 20 mm deep inside. The double block's bolt would bottom in it.
 
 ### 3.5 The bench supply as a 10 A source
-*before sections 8 and 9 · 15 min · live: the supply's own output only*
+*before 6.5 and sections 8 and 9 · 15 min · live: the supply's own output only*
 
 **Why:** an earth joint can look perfect to a meter, which sends a few milliamps, and still fail with real current. The test is 10 A for 60 s with at most 0.1 Ω, our own limit. <!-- src: README step 16 -->
 
