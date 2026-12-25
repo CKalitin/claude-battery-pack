@@ -159,3 +159,23 @@ Fan CFM-8015CF-130-301 between J4 pin 1 (+BATT, behind F201) and pin 2 (GV14_X2)
   - The wiring's stored energy can still draw a short arc: 27 µH × 20 A / (10 V − 4.4 V) is about 0.1 ms. The direction of the current matters for blowing out a lasting arc, and here there is none to blow out.
   - The worst case has no margin against the 10 V figure. Accepted because it needs a hung relay and the charger at its trip limit together, and the result would be contact wear, not a contactor that can't open ⚠️ (judgement).
 - **LOAD+ after such an opening is not measured either ⚠️.** The charger is meant to settle at 14.4 V, but MEAN WELL gives no overshoot. Bounds: its trip at 16 to 20 V, which latches off (NPB-360 sheet 2026-07-06); the inverter switches off at 16.5 ± 0.3 V (NTS-400P sheet), and what its input survives above that isn't published; on the board D902 clamps from 16.7 to 18.5 V behind F202 (2 A). Any later test: charger and a separate 12 V battery on the bench, never the pack.
+
+## 14. Measuring the contacts with the GV14 out of the pack (24 Dec 2026, asked by `firmware` and `main-battery`)
+Only after the GV14 has opened against charge current (§13). In the pack, A1 and A2 can't be reached safely with current flowing (`main-battery`). A new contactor is measured the same way before it goes in. ⚠️ Written from the sheet, not tried.
+
+**Two sources, not one:**
+- Contacts: the plan's bench supply (Korad KA3010D, 10 A), directly across A1 and A2.
+- Coil: a 12 V DC adapter, 5 A or more. **Not on the plan; buy it only if this ever happens.**
+- **Why not one supply with a load resistor:** the supply gives 10 A in all and the coil takes 0.23 A of it, so the contacts stay under 10 A; it needs a load of about 125 W that isn't on the plan; and if the supply reaches its limit its voltage drops, the coil may let go, and the contacts open under current.
+- With the supply set to 2 V there is far too little voltage for an arc, whatever goes off first.
+
+**Steps**
+1. The GV14 alone on the bench, nothing else on its studs. Korad off, set to **2 V, 10 A**.
+2. Korad to A1 (+) and A2 (−) with ring lugs under nuts. The meter's two clips go on the **bare stud ends**, not on the lugs or nuts. Meter on its mV range.
+3. Adapter into the mains first, then clip it to the coil: red to +, black to −. The coil must get its voltage at once, not as a slow rise (sheet, note 7). It clacks.
+4. Korad still off: write down the mV (zero reading).
+5. Korad on. It must show 10 A at well under 2 V. If it sits at 2 V, the contacts are open or a lug is loose.
+6. After about 10 s write down mV and A. **Korad off**, then the coil off.
+7. Do it three times. The value is mV minus the zero reading, divided by A. Type in the highest.
+
+**Limit:** 0.40 mΩ, so 4.0 mV at 10 A (sheet: 0.4 maximum, 0.3 typical; above the maximum it counts as worn out). Above it: new contactor. Under 0.05 mΩ: the clips aren't on both studs. A meter error of 0.5 mV is 0.05 mΩ here, so a value of 0.35 to 0.40 is a pass with no margin: measure again with another meter, or replace it.
