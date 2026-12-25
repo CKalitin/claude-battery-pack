@@ -1,4 +1,4 @@
-Verdict: NOT RELEASABLE yet (0 BLOCKER, 1 MAJOR open, 1 MINOR). `deck1` can go as it is. `bus_pack_neg` needs one number: slot 8.6 × **9.8** instead of 10.0.
+Verdict: RELEASABLE (0 BLOCKER, 0 MAJOR open, 1 MINOR open, in a document). Order `v17j_deck1` and `v17k_bus_pack_neg` (slot 8.6 × 9.8). MAJOR 1 is closed; see "Recheck" at the end. Everything between here and the recheck is the first pass, on the 10.0 slot.
 
 # `bus_pack_neg` and `deck1`: independent mechanical review
 24 Dec 2026, 22:35 Vancouver. DXFs of the working tree against git HEAD, and the STLs exported 22:26 to 22:30 that evening. The uploads `out/scs_upload_1224j/v17j_*` are identical to these files. All in mm. **23 judged: 22 PASS, 1 FAIL.** Three questions added later are answered under "Node A in numbers"; they change no verdict.
@@ -91,3 +91,26 @@ SendCutSend's per-material data, as its [copper](https://sendcutsend.com/materia
 - Shunt: hole size and thickness ⚠️; measure the part.
 - Deck 1 strength: section ratio only, no new FE.
 - Assembly sweeps (full run still going) and the cart (not opened).
+
+## Recheck of the 9.8 slot (24 Dec 2026, 22:46 Vancouver, same reviewer)
+Measured from the DXFs. The STLs are still the 10.0 export; that changes none of the gaps below, because only the slot differs.
+
+| Point | Measured | Result |
+|---|---|---|
+| `bus_pack_neg.dxf` against the 10.0 version | only the slot's two arcs and two sides moved, now 8.6 × 9.8, same centre; the other 23 DXFs are identical | PASS |
+| `v17k_bus_pack_neg.dxf`, `v17j_deck1.dxf` against the repo's files | identical | PASS |
+| Slot to edge / to bend line | 5.6 / 10.83 (limits 0.97 / 8.0) | PASS |
+| `worst_gaps17.py`, shunt to wall, run by me | round 3.80, 9.8: 3.02, 10.0: 2.89; `check()` now fails 10.0 and passes 9.8 | PASS |
+| the same, all pairs at 9.8 | none under its floor | PASS |
+| `cad/bom_v17.py` | names both new uploads; its lines add up to 23 lines, 38 parts, USD 1,913.99 (cart not opened by me) | PASS |
+
+- **Margin to the floor is only 0.02.** The build plan's look at this gap (at least 7) stays needed.
+- **Flange at full travel (0.9):** yes, it still covers the slot, by at least 3.15, or 2.1 with the smallest bearing face ⚠️.
+- **Slot's edge to the nearest + part:** 93.5 to the charger relay's tab 30, 90.6 at worst. To the pack + bar: 216.9, 210.5 at worst.
+- **Slot's edge to the in-bar:** 256.3, 253.0 at worst.
+- **Heat in the joint, checked:** 5 / 10 / 30 µΩ (a guess, `docs/power-train.md`) gives 0.15 / 0.31 / 0.92 W at 175 A and 0.45 / 0.90 / 2.7 W at 300 A.
+- **What the slot adds:** about 0.04 W at 175 A and 0.11 W at 300 A, at 10 µΩ. The ops figures (0.03 and 0.09 W) are close enough, but the narrow copper is 40.3 mm² over 8.6 mm, not 39.9 over 9.8: the current crosses the slot's short side. That copper alone adds 0.01 and 0.03 W over the round hole; the rest is the smaller pressed area.
+
+**MINOR 1, half closed:** `versions/v17-option-d/bom.md` is still the old print: `v17f_deck1`, and no version for `bus_pack_neg`. Regenerate it with `bom_v17.py`.
+
+**Not verified:** the full check on this geometry (still running), the cart, and the real bolt and shunt as listed above.
