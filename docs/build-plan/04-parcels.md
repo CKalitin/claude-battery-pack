@@ -370,11 +370,11 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 | [X14] ×2 | Series bar A | 134.8 × 25.5 | none | 1 round, slots, 1 small hole with M3 thread | **one corner cut off** |
 | [X15] ×1 | Series bar B | 134.8 × 25.5 | none | the same kind | **four square corners** |
 | [X16] ×1 | Pack bar + | 60.1 × 105.7 | 2, a Z | 1 of 10.5, 1 M3 thread | hole for an **M10** bolt |
-| [X17] ×1 | Pack bar − | 118.1 × 50.0 | 2, a Z | 1 of 8.6, 1 M3 thread | hole for an **M8** bolt |
+| [X17] ×1 | Pack bar − | 118.1 × 50.0 | 2, a Z | 1 slot 8.6 × 9.8, 1 M3 thread | slot for an **M8** bolt |
 | [X18] ×1 | + rail | 151.0 × 37.5 | none | 8.6, 10.5, one D-shaped | longest bar |
 | [X19] ×1 | − rail | 53.6 × 34.0 | none | 8.6, one M4 thread, one D-shaped | short, D-shaped hole |
-| [X20] ×1 | In-bar | 26.0 × 52.0 | none | 8.6, 6.6 | smallest bar |
-| [X21] ×1 | Z-strap | 37.5 × 81.1 | 2, a Z | 8.6, 6.4 | small Z; its two ends are 27.3 mm apart in height |
+| [X20] ×1 | In-bar | 29.5 × 56.0 | none | 8.6, 6.6 | smallest bar |
+| [X21] ×1 | Z-strap | 41.0 × 81.1 | 2, a Z | 8.6, 6.4 | small Z; its two ends are 27.3 mm apart in height |
 
 <!-- src: versions/v17-option-d/bom.md (sizes, bends, inserts); DXF hole counts measured 24 Dec; features17.py -->
 

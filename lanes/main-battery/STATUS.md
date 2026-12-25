@@ -1,4 +1,5 @@
-Current task: prove the one-evening order (docs/build-plan/one-night/evening/order.md) and the two changed cut parts
+Current task: none running; the one-evening order and both changed cut parts are proven in CAD
 Blockers: ALL six build orders ON HOLD (MB-28, 30, 31, 32, 54, 55; MB-52): ops is asking Chris about the 18 h of prep against the one-night build; do not ask Chris separately
-Next step: read ~/renders/full_run.log.summary, ~/renders/evening/assembly-evening-2.txt and docs/reviews/2026-12-24-cut-files-j.md; send ops the result with contact, washer and gap numbers; commit STEP and bom.md
-Last result: 24 Dec 22:43: review found the 10.0 slot too long (worst gap 2.89 mm, floor 3.0) and the gap script blind to it; now 8.6 x 9.8 (3.02 mm), script fixed, cart swapped: 23 lines, 38 parts, USD 1,913.99
+Next step: on his answer, either ops releases the orders and plan sections 10 to 12 are rewritten to order.md, or the design changes (ranked-changes.md, prep.md)
+Last result: 24 Dec 23:10: full CAD check CLEAN and evening order PASS with the slot 8.6 x 9.8 and deck-1 window y 11; cart 23 lines, 38 parts, USD 1,913.99, same shapes as the repo files
+Idle-ok: the rest of the build plan depends on Chris's answer on the build time
