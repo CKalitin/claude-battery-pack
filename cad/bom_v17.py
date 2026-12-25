@@ -75,7 +75,7 @@ PARTS = [
     ("bus_A", "bus_A (Cu .125): positions A and C, order qty 2 (C is A turned over end for end)", 2, "bus_ABC", 31.01, "live SCS cart 2026-12-24 (v17h_bus_A, 25.5 mm wide): qty 2 = 62.02, M3 x 0.5 tapped by SCS, deburr"),
     ("bus_B", "bus_B (Cu .125): position B only, order qty 1 (its tap is centred, 0.36 mm off bus_A's since 24 Dec)", 1, "bus_ABC", 43.37, "live SCS cart 2026-12-24 (v17h_bus_B, 25.5 mm wide): qty 1, M3 x 0.5 tapped by SCS, deburr"),
     ("bus_pack_pos", "bus_pack_pos (Cu .125, 2 bends)", 1, "bus_pack_pos", 56.76, "live SCS cart 2026-12-24: bent Z (90 up at y -19.2, 90 down at y 34.6), deburr, 1 M3 tap"),
-    ("bus_pack_neg", "bus_pack_neg (Cu .125, 2 bends)", 1, "bus_pack_neg", 61.92, "live SCS cart 2026-12-24 (v17j_bus_pack_neg, node-A slot 8.6 x 10 along y): bent Z (90 up at x -116.8, 90 down at x -170.6), deburr, 1 M3 tap"),
+    ("bus_pack_neg", "bus_pack_neg (Cu .125, 2 bends)", 1, "bus_pack_neg", 61.91, "live SCS cart 2026-12-24 (v17k_bus_pack_neg, node-A slot 8.6 x 9.8 along y): bent Z (90 up at x -116.8, 90 down at x -170.6), deburr, 1 M3 tap"),
     ("bus_mod_pos", "bus_mod_pos (Cu .125, + rail)", 1, "bus_mod_load", 35.05, "live SCS cart 2026-12-24, deburr"),
     ("bus_mod_neg", "bus_mod_neg (Cu .125, - rail)", 1, "bus_mod_neg", 23.76, "live SCS cart 2026-12-24: 1 M4 tap"),
     ("bus_mod_in", "bus_mod_in (Cu .125, in-bar)", 1, "bus_mod_in", 12.97, "live SCS cart 2026-12-24 (v17h_bus_mod_in)"),

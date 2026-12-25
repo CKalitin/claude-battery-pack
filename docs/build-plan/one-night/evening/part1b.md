@@ -7,7 +7,7 @@ All from the current STLs, nominal geometry, by my own scripts; not an assembly 
 |---|---|---|
 | 1 Sockets with deck 2 on | PASS | least room beside a socket 2.9 mm |
 | 2 5191 down after deck 2 | PASS | least room 2.5 mm |
-| 3 Float at node A | PASS with the two cuts | play 1.75 mm in y, narrowest gap 1.5 mm; need 0.9 mm |
+| 3 Float at node A | PASS with the two cuts | play 1.65 mm in y, narrowest gap 1.5 mm; need 0.9 mm |
 | 4 Drop | stack PASS; unit PASS with guide pins; 27 kg FAIL | unit window 1.0 mm; 27 kg touches live at 1.5° |
 | 5 Deck-1 screws from the side | PASS with the key cut to 36 mm; torque by hand | key needs 15.7 mm of 22.8 mm; least stroke 95° |
 
@@ -16,10 +16,10 @@ Aim: 1.5 mm each way sideways; the need is 0.9 mm. Both are in the model and the
 
 | Part | Feature | Before | Now | Gives |
 |---|---|---|---|---|
-| bus_pack_neg | node-A hole at (−134, −59) | Ø8.6 | **slot 8.6 × 10.0, long way in y** | play in y 1.05 to 1.75 mm |
+| bus_pack_neg | node-A hole at (−134, −59) | Ø8.6 | **slot 8.6 × 9.8, long way in y** | play in y 1.05 to 1.65 mm |
 | deck1 | window for the + flange, inner edge | y 10.0 | **y 11.0** | room to the M10 head 1.1 to 2.1 mm |
 
-The slot leaves 182 mm² under the bolt's 17.9 mm flange (194 before), about 28 MPa at 8 N·m (K 0.2 assumed).
+The slot leaves 183 mm² under the bolt's 17.9 mm flange (194 before), about 28 MPa at 8 N·m (K 0.2 assumed).
 
 **Proposed and not taken:** a slot in strap_main's foot, a wider − riser window in deck 1, a shorter bus_pack_pos flange. Those three gaps stay 1.5 mm, which is enough, and the 5191 keeps its whole seat.
 
@@ -48,9 +48,9 @@ Least sideways room over the whole way down: G10 key 2.5 mm (by design), contact
 | Deck 1 on its front screws (4.3 on M4) | 0.15 | 0.15 |
 | Bolt in the bar's flange | 0.30 | 1.00 |
 | Bolt in the shunt (never modified) | 0.30 | 0.30 |
-| **Sum, each way** | **1.05 mm** | **1.75 mm** |
+| **Sum, each way** | **1.05 mm** | **1.65 mm** |
 
-- Against the need: the copper audit in `docs/structure.md` puts the sideways error at ±0.8 to 0.9 mm (RSS). The round hole's 1.05 mm barely covered that; the slot gives 1.75 mm, and the parts around it leave 1.5 mm.
+- Against the need: the copper audit in `docs/structure.md` puts the sideways error at ±0.8 to 0.9 mm (RSS). The round hole's 1.05 mm barely covered that; the slot gives 1.65 mm, and the parts around it leave 1.5 mm.
 - **In x** the bars slide 2.8 mm each way on their slots, plus the same bolt play. The limit is the rear edge of deck 1's window: only 0.6 mm to the − flange, and its web allows no wider cut. So the rehearsal sets x: pack bars loose, unit down, bars move to fit, lines marked on the bars. In the evening they go back to the lines within 0.5 mm.
 - **M10:** nothing of the unit engages it. The block comes later and floats. What counts is the room round its head: 1.1 mm in x to the bay plate (it's the bar's end stop, set by the same lines) and 2.1 mm in y with the wider window.
 - **Deck-1 screws:** front holes ±0.15 mm. The rear slots are 10 mm long in x and ±0.2 mm in y, plus about 0.9 mm from turning the deck in its front holes. That covers ±0.9 mm, **the need with nothing to spare**. The rehearsal checks it with the real stack; if a rear screw won't start, the clamp is loosened and the end plate moved while everything is still single cells.

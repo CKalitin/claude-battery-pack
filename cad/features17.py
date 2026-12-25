@@ -255,7 +255,7 @@ def REGISTER():
      *[(n, "d", (11.6, 6.6), None, "M6 cell-terminal slot (cell thickness, fab review B1)", ("screws_term",), None, "main-battery", "D28") for n in ("bus_pack_neg", "bus_pack_pos")],
      *[(n, "c", (9.6, 6.6), None, "M6 cell-terminal slot (cell pitch tolerance)", ("screws_term",), None, "main-battery", "D28") for n in ("bus_A", "bus_B", "bus_C")],
      *[(n, "h", (2.59, 2.61), None, "M3 tap for the sense-flex tab screw", ("screws_tap",), None, "main-battery + pcb (flex)", "flex17") for n in ("bus_A", "bus_B", "bus_C", "bus_pack_neg", "bus_pack_pos")],
-     ("bus_pack_neg", "d", (10.0, 8.6), None, "node-A M8 bolt, slot along y (24 Dec)", ("bolt_nodeA",), None, "main-battery", "tesla-shunt.md"),
+     ("bus_pack_neg", "d", (9.8, 8.6), None, "node-A M8 bolt, slot along y (24 Dec)", ("bolt_nodeA",), None, "main-battery", "tesla-shunt.md"),
      ("bus_pack_pos", "h", (10.49, 10.51), None, "Blue Sea 5191 M10 flange bolt", ("bolt_5191",), None, "main-battery", "D35"),
      ("bus_mod_in", "h", (8.59, 8.61), None, "GV14 contactor stud", ("hw_ct_stud",), None, "main-battery", "contactor-mounting.md"),
      ("bus_mod_in", "h", (6.59, 6.61), None, "M6 foot bolt to the Z-strap", ("bolt_foot",), None, "main-battery", "D28"),

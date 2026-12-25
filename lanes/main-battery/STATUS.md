@@ -1,4 +1,4 @@
-Current task: prove the one-evening order (docs/build-plan/one-night/evening/order.md) before SendCutSend is paid
+Current task: prove the one-evening order (docs/build-plan/one-night/evening/order.md) and the two changed cut parts
 Blockers: ALL six build orders ON HOLD (MB-28, 30, 31, 32, 54, 55; MB-52): ops is asking Chris about the 18 h of prep against the one-night build; do not ask Chris separately
-Next step: read ~/renders/full_run.log.summary, ~/renders/evening/assembly-evening-2.txt and the review; one line to ops (pay, or change X); add 3/8 inch extension, M4 rod, magnet and ribbons to MB-55; then plan sections 10 to 12
-Last result: 24 Dec 22:34: evening order with all 11 findings (order.md): first power 8.5 h likely, 13.9 h bad; prep.md: 18.2 h if every lead is bought, 24.6 h if Chris makes eight (nothing timed); cart 23 lines, USD 1,914.00
+Next step: read ~/renders/full_run.log.summary, ~/renders/evening/assembly-evening-2.txt and docs/reviews/2026-12-24-cut-files-j.md; send ops the result with contact, washer and gap numbers; commit STEP and bom.md
+Last result: 24 Dec 22:43: review found the 10.0 slot too long (worst gap 2.89 mm, floor 3.0) and the gap script blind to it; now 8.6 x 9.8 (3.02 mm), script fixed, cart swapped: 23 lines, 38 parts, USD 1,913.99

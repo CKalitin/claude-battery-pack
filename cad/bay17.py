@@ -27,7 +27,7 @@ def zbend_y(y0, y1, x_edge, s, z_low_top, z_high_bot, x_end):
 # ---------------- positions ----------------
 SH = (-149.0, -65.5, -76.5, -41.5)               # Tesla shunt bar x0 x1 y0 y1 (tesla-shunt.md: 83.5 x 35 x 3.2, UNCONFIRMED)
 NODE_A, NODE_B = (-134.0, -59.0), (-80.5, -59.0)
-NODE_A_SL = 0.7                                                   # 24 Dec: node-A hole in the pack - bar is a slot 8.6 x 10.0 along y: +-1.05 -> +-1.75 mm of play sideways (need +-0.9, docs/structure.md); the wired unit lands on this bolt
+NODE_A_SL = 0.6                                                   # 24 Dec: node-A hole in the pack - bar is a slot 8.6 x 9.8 along y: +-1.05 -> +-1.65 mm of play sideways (need +-0.9, docs/structure.md); 10.0 let the shunt within 2.89 mm of the wall, floor 3.0 (worst_gaps17.py); the wired unit lands on this bolt
 NODE_C = (-45.5, -66.5)                           # 24 Dec: M4 thread in an ear of the - rail in front of the SB175, for the inverter's second negative wire (no bend fits at node B). No bolt, nut or pocket: screw S1 and washer S19
 Z_SHT = Z_P1 + CU                                 # shunt bar top
 SBN, SBP = (SB_C[0] - 13.4, SB_C[1]), (SB_C[0] + 13.4, SB_C[1])      # SB175 busbar contacts, pitch 26.8 (UNCONFIRMED)
