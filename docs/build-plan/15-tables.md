@@ -208,6 +208,8 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | R100K | Resistor 100 k | MFR-25FRF52-100K | 2 | 7.35a (×1) |
 | R10K | Resistor 10 k | MFR-25FRF52-10K | 2 | 7.35a (×1) |
 | R100 | Resistor 100 ohm | RNF14FTD100R | 2 | 7.35a (×1) |
+| C01H | Housing, 8-way plug for the shunt cable | 39-01-2080 | 1 | 6.23a (×1) |
+| C01T | Crimp contact for C01H | 39-00-0039 | 10 | 6.23a (×8) |
 
 **Defender**
 

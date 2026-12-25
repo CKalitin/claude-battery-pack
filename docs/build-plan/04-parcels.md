@@ -179,13 +179,17 @@ At the end of this section every part is counted, measured where it matters, and
 | [R10K] ×2 | 10 kΩ, with wires | 2 / 1 | meter: 9.9 to 10.1 kΩ |
 | [R100] ×2 | 100 Ω, with wires | 2 / 1 | meter: 99 to 101 Ω |
 | [R2M2] ×2 | 2.2 MΩ | 2 | meter: 2.18 to 2.22 MΩ, fingers off |
+| [C01H] ×1 | 8-way plug housing, two rows of four | 1 | only used if the shunt cable has Tesla's plug |
+| [C01T] ×10 | crimp contacts for it | 8 / 2 | the same |
+
+The small ESP32-S3 board is for practising with the firmware. It isn't part of the pack.
 
 The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex only. Nothing in this plan fits them. <!-- src: digikey.md Flex -->
 
 1. Sort the bags into these five groups.
 2. Do the checks. Measure resistors through the opened bag's mouth and put them back.
 
-**Check:** 61 lines on the slip, 61 ticks. <!-- src: digikey.md, list of 24 Dec after the change: ring 35605 is out -->
+**Check:** 64 lines on the slip, 64 ticks. Without the optional practice board: 63. <!-- src: digikey.md, cart of 24 Dec 21:42 -->
 **If it's wrong:** no spares exist for the contactor, the two SB175 contacts, the housing, the outlet, the wall cord, the antenna and its cable, the C13 plug and the 100 kΩ resistor. A fault there means a new order.
 
 ### 4.5 Defender and Fisheries Supply: fuse blocks and fuses
