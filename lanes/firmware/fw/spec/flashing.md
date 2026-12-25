@@ -46,7 +46,7 @@ Any ESP32-S3 board with 8 MB flash and its USB port wired out can test the USB s
 
 ## Checklist: pack image released
 Every box needs a date and evidence. **Today: not released.**
-- [ ] Chris has answered MB-60 (current limit), and it is built, tested and reviewed; FW-11 likewise
+- [ ] MB-60 (40 A first, then steps), MB-61, FW-9, FW-10 and FW-11 built, tested and reviewed (decided by ops on 24 December 2026, message 2016; Chris can overrule)
 - [ ] Release conditions in `bringup-fw.md`, item 11
 - [ ] LOAD+ compared with the sum of the cells, PACK offset stored per board (bench check 30)
 - [ ] Opening time after a crash, a hung loop and blocked interrupts measured with a dummy load (bench check 9): within 1 ms, 1.0 s, 0.3 s
