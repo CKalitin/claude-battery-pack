@@ -1,7 +1,7 @@
 # pcb status
 
 Current task: none; BMS bring-up order is final for the build plan (step numbers fixed)
-Blockers: LED and flex in transit by DHL since 25 Dec (PCB-22); BMS from PCBWay about 8 Jan
+Blockers: LED and flex in transit by DHL since 25 Dec, duty paid 26 Dec (PCB-22); BMS from PCBWay about 8 Jan
 Next step: LED and flex arrive by DHL (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
 Last result: independent review of the BQ's OTP lists (25 Dec): encoding right, not cleared for writing until bench check 36 (temperature error, heat and overvoltage tests) has passed; 7.4 also needs check 23
