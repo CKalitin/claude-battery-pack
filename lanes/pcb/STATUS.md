@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: helping Chris run the LED test at the bench (28 Dec); the ESP32-C6 is next, plugged into the server alone, ops's watcher flashes it until 18:00 Vancouver
+Current task: helping Chris run the LED test at the bench (28 Dec); ESP32-C6 flashed and verified 16:30, next Chris wires it (data GPIO 2)
 Blockers: BMS from PCBWay about 8 Jan
 Next step: when the C6 is flashed, Chris wires data to GPIO 2 (`led/test/README.md`) and runs the test; Chris counts the boards (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
