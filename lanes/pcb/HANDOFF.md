@@ -1,10 +1,10 @@
-# pcb handoff (25 Dec 2026)
+# pcb handoff (28 Dec 2026)
 
 **Goal:** the pack's PCBs (BMS, front LED board, flex sense harness), plus their vendor orders and quotes. Chris's words: `decisions.md`.
 
 ## Where things stand
 - **BMS:** paid at PCBWay 16 Dec (PW-board19 / PW-asm20), ships about 8 Jan.
-- **LED board:** NX-asm12, first sample approved on the EQ page 24 Dec. **Flex:** NX-board14, released, in production since 23 Dec. Both left NextPCB by DHL on 25 Dec in one parcel (5 flex, 3 bare LED, 2 assembled LED); tracking in `~/private-info/battery/pcb/shipping.md`, PCB-22.
+- **LED board and flex: arrived 28 Dec** (order-4: 5 flex, 3 bare LED, 2 assembled LED; count not confirmed, PCB-22). Test without the BMS: `led/test/`.
 - **Cables:** agent `harness` owns them since 24 Dec: `cables/`, `reports/home-build-buy-list.md`, PCB-30, cable and sponsorship mail. Don't edit those files.
 - **Hand-solder parts:** `sourcing/hand-fit-digikey.md` (MB-28). DMN61D8L-7 is nearly sold out; SZNUD3124LT1G goes in Q1101/Q1102 only (reviewed 24 Dec, `bms/design/parts/inverter-remote.md`); never in Q1001/Q1002.
 - **Flex is bare:** Chris also solders its 5 NTCs (NCU18XH103F6SRB).
@@ -16,7 +16,7 @@
 - **BQ host watchdog:** ops decided for it on 24 Dec (FW-9, Chris can overrule). RAM trial is bench check 23, inside step 8. List 7.4 in `parts/bq76952.md` (43 registers; 7.3 has 42). A board with 7.4 needs `HWD=1` in every build.
 - **Checks:** 33 withdrawn (`gv14-driver.md` §13); 35 new (relay release, RAM after a reset, shunt delay).
 - **OTP lists 7.3 and 7.4: NOT cleared** (review 25 Dec, `bms/design/reviews/otp-list-2026-12-25.md`). Check 36 in step 8 decides on three temperature offset rows; 7.4 also needs check 23.
-0. LED and flex parcel: when it arrives, post on PCB-22; check the count.
+0. PCB-22: close it once Chris has confirmed the count.
 1. Cells C00 and C02 go at the two ends of the stack (flex, done).
 
 ## Where things are
