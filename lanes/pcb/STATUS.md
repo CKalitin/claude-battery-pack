@@ -4,7 +4,7 @@ Current task: none; BMS bring-up order is final for the build plan (step numbers
 Blockers: BMS from PCBWay about 8 Jan
 Next step: Chris tests the LED board with a microcontroller (`led/test/`) and counts the boards (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
-Last result: LED and flex parcel arrived 28 Dec; Chris's photo shows an LED at all 617 places; test program and wiring picture made (compiled, not run on a board)
+Last result: LED protocol report posted (PCB-39, `reports/led-protocol/`); LED and flex parcel arrived 28 Dec, all 617 LEDs present in the photo; test program compiled, not run on a board
 Idle-ok: waiting on vendors (PCB-22) and the boards
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
