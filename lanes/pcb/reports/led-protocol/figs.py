@@ -77,7 +77,7 @@ a = ax[1]; a.set_title('Timer PWM: a new duty for each LED bit', loc='left', fon
 for i, b in enumerate((1, 0, 1)):
     a.plot([i*T, (i+1)*T], [0, 1], color=B, lw=1.3); a.plot([i*T, (i+1)*T], [HI[b]/T]*2, color=O, lw=1.3, ls='--'); a.text((i+.5)*T, -.4, f'duty {HI[b]/T*100:.0f} %', ha='center', va='center')
 a.text(0, -.9, 'counter', color=B, va='center'); a.text(.75, -.9, 'compare value, loaded by DMA', color=O, va='center')
-a = ax[2]; a.set_title('RMT or PIO: a list of levels and times', loc='left', fontsize=11)
+a = ax[2]; a.set_title('RMT: a list of levels and times', loc='left', fontsize=11)
 for i, b in enumerate((1, 0, 1)): a.text((i+.5)*T, -.55, f'high {int(HI[b]*10)} ticks\nlow {int(round((T-HI[b])*10))} ticks', ha='center', va='center')
 a.text(3.8, 1.38, '1 tick = 0.1 µs', color=INK2, ha='right', va='bottom'); save(f, 'peripherals')
 

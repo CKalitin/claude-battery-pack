@@ -1,6 +1,6 @@
 # One wire runs all 617 LEDs
 
-The LED board has one data wire and no clock, and this explains how that works and what a microcontroller (MCU) needs to drive it. The protocol is called WS2812, or NeoPixel. The MCU sends a train of pulses, and **the width of each pulse is the bit**. Every LED takes the first 24 bits it sees as its own colour and passes the rest to the next LED. The timing is too fast for ordinary code, so the MCU needs a peripheral that makes pulses by itself: SPI, a timer with DMA, RMT on an ESP32, or PIO on a Raspberry Pi Pico.
+The LED board has one data wire and no clock, and this explains how that works and what a microcontroller (MCU) needs to drive it. The protocol is called WS2812, or NeoPixel. The MCU sends a train of pulses, and **the width of each pulse is the bit**. Every LED takes the first 24 bits it sees as its own colour and passes the rest to the next LED. The timing is too fast for ordinary code, so the MCU normally uses a peripheral that makes pulses by itself: SPI, a timer with DMA, RMT on an ESP32, or PIO on a Raspberry Pi Pico.
 
 ![](fig/bits.png)
 
@@ -12,7 +12,7 @@ Every bit starts with the wire going high. The LED has its own small oscillator,
 
 This is why no clock wire is needed. Each rising edge restarts the measurement, so a small error in one bit doesn't carry over to the next, and the MCU and the LED never have to agree on an exact speed.
 
-The high time is strict and the low time is loose. If the MCU is late to start the next bit, the wire just stays low a little longer, and the LED waits. The datasheet allows a low of up to 20 µs. If the MCU is late to end a pulse, a 0 turns into a 1 and the colour is wrong.
+The high time is strict and the low time is loose. If the MCU is late to start the next bit, the wire just stays low a little longer, and the LED waits. The low must last at least 0.8 µs after a 0 and 0.2 µs after a 1, and the whole bit may take 1.2 to 20 µs. If the MCU is late to end a pulse, a 0 turns into a 1 and the colour is wrong.
 
 ## Each LED takes 24 bits, green first
 
@@ -32,7 +32,7 @@ So an LED has no address. Its place in the chain decides which bits it gets. Bec
 
 **The frame ends with silence.** When the wire stays low for long enough, every LED shows its new colour and gets ready to take 24 bits again. This low is called the reset. Our LEDs need at least 200 µs, and we send 300 µs. After that the wire can rest: each LED holds its colour until the next frame.
 
-**Nothing comes back.** The MCU gets no reply and no error check. If one LED fails, those after it can go dark or show wrong colours, and the MCU can't tell. To change one LED, you resend the data for every LED before it as well.
+**Nothing comes back.** The MCU gets no reply and no error check. If one LED fails, those after it can freeze, stay dark or show wrong colours, and the MCU can't tell. To change one LED, you resend the data for every LED before it as well.
 
 | | Wires | How a device is chosen | Reply |
 |---|---|---|---|
@@ -47,10 +47,10 @@ A short pulse lasts 0.3 µs. On a 16 MHz Arduino Uno that is 5 clock cycles, and
 
 ![](fig/peripherals.png)
 
-- **SPI:** send 4 fast SPI bits for each LED bit, 1000 for a 0 and 1110 for a 1. At 3.2 MHz each SPI bit is 0.31 µs. Only the data output is wired, and the clock pin stays unused. Nearly every MCU can do this.
+- **SPI:** send 4 fast SPI bits for each LED bit, 1000 for a 0 and 1110 for a 1. At 3.2 MHz each SPI bit is 0.31 µs. Only the data output is wired, and the clock pin stays unused. Many MCUs can do this, if their SPI can run at 3.0 to 3.3 MHz.
 - **Timer with PWM:** run the timer at 1.2 µs per cycle, and let DMA load a new duty for each bit: 25 % for a 0, 75 % for a 1. This is common on STM32.
 - **RMT, on most ESP32 chips:** this unit plays a list of levels and times. It was made for infrared remote controls and fits this protocol well.
-- **PIO, on the Raspberry Pi Pico:** a tiny processor that only moves pins. A four-instruction program makes the pulses.
+- **PIO, on the Raspberry Pi Pico:** a tiny processor that only moves pins. A four-instruction program reads the colour bits and makes a short or long pulse for each.
 
 Without such a unit, the CPU can time each pulse by counting its own instructions. This is called bit-banging. It works, but the CPU can do little else during a frame.
 
@@ -60,9 +60,9 @@ Without such a unit, the CPU can time each pulse by counting its own instruction
 | **PIO and DMA** (Pico) | 2.5 KB | free |
 | **SPI and DMA** | 7.4 KB | free |
 | **Timer and DMA** (STM32) | 14.8 KB or more | free |
-| **RMT** (ESP32) | 1.9 KB and a small buffer | refills the buffer |
+| **RMT** (ESP32) | 1.9 KB and a 4 KB buffer | refills the buffer |
 
-The colours alone take 1,851 bytes, almost all of an Uno's 2,048. The test program for the Uno therefore works out each colour while it sends it. The timer needs the most memory because every single bit becomes a duty value of at least one byte. A smaller buffer, refilled in halves while it plays, avoids that.
+The colours alone take 1,851 bytes, almost all of an Uno's 2,048. The test program for the Uno therefore works out each colour while it sends it. The timer needs a lot of memory because every single bit becomes a duty value of at least one byte. A smaller buffer, refilled in halves while it plays, avoids that. Our RMT code does this. The Adafruit library in the ESP32 test doesn't, and takes 59 KB for a frame.
 
 ## A 3.3 V MCU also needs a level shifter
 
@@ -80,7 +80,7 @@ For the test you can do today, an Uno or Nano bit-bangs the data and an ESP32 us
 
 ## Sources
 
-- LED timing, voltage and chain: OPSCO SK6805-EC20 datasheets, revision A2 (2021) and A1 (2025). They differ slightly, and this report uses the stricter value of the two. The 20 µs limit is from the 2021 one. Memory and frame times are calculated.
+- LED timing, voltage and chain: OPSCO SK6805-EC20 datasheets, revision A2 (2021) and A1 (2025). They differ slightly, and this report uses the stricter value of the two. Memory and frame times are calculated.
 - RMT: [Espressif's RMT documentation](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-reference/peripherals/rmt.html), and our own firmware.
 - PIO: [Raspberry Pi's WS2812 example](https://github.com/raspberrypi/pico-examples/tree/master/pio/ws2812).
 - Timer and DMA on STM32: [a worked example by Tilen Majerle](https://github.com/MaJerle/stm32-ws2811-ws2812-ws2812b-ws281x-tim-pwm-dma-timer).
