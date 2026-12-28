@@ -1,7 +1,8 @@
 // Claude battery pack, front LED board REV C: 617 x SK6805-EC20 in one chain, G R B, 800 kbit/s, no clock.
 // Wiring: +5 V to J1 pin 1, data to J1 pin 2, GND to F1's far pad (J1 pins 3 and 4 are dead until F1 is fitted).
 // GND is shared with this controller. Give the LED board 5 V before or together with the controller.
-// ESP32 (any kind): data = GPIO 4, library "Adafruit NeoPixel". Uno or Nano (ATmega328P): data = D6, no library
+// Library "Adafruit NeoPixel": Teensy 4.1 data = pin 2; ESP32-C6 data = GPIO 2 (GPIO 4 is a strapping pin there); original ESP32 data = GPIO 4.
+// Uno or Nano (ATmega328P): data = D6, no library
 // (617 pixels need 1851 bytes, too much of its 2 KB, so each colour is made up while it is sent).
 // Kept dim on purpose: about 0.1 A on top of the 0.3 to 0.6 A the pixels draw when dark.
 #include <Arduino.h>
@@ -34,7 +35,12 @@ static inline void px(uint16_t, uint8_t r, uint8_t g, uint8_t b) { sendByte(g); 
 void show() { delay(1); }                              // low for over 0.25 ms = end of frame
 #else
 #include <Adafruit_NeoPixel.h>
-Adafruit_NeoPixel strip(N, 4, NEO_GRB + NEO_KHZ800);
+#if defined(__IMXRT1062__) || defined(CONFIG_IDF_TARGET_ESP32C6)
+const int PIN = 2;
+#else
+const int PIN = 4;
+#endif
+Adafruit_NeoPixel strip(N, PIN, NEO_GRB + NEO_KHZ800);
 void begin() { strip.begin(); }
 static inline void px(uint16_t i, uint8_t r, uint8_t g, uint8_t b) { strip.setPixelColor(i, r, g, b); }
 void show() { strip.show(); delay(1); }
