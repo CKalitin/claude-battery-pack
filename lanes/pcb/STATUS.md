@@ -4,7 +4,7 @@ Current task: helping Chris run the LED test at the bench (28 Dec); the ESP32-C6
 Blockers: BMS from PCBWay about 8 Jan
 Next step: when the C6 is flashed, Chris wires data to GPIO 2 (`led/test/README.md`) and runs the test; Chris counts the boards (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
-Last result: Teensy 4.1 never flashed: 5 V present, 3.3 V pin at 0 V, 0.4 ohm from 3V to G, mark on the chip by the USB socket (probably the bootloader chip, not confirmed). Keep it off USB unless the short clears; then ask ops to restart its loader. LED test program compiled, not run on a board yet
+Last result: Teensy 4.1 never flashed: 5 V present, 3.3 V pin at 0 V, 0.4 ohm from 3V to G; Chris reports the bootloader chip gets very hot, so that chip is the likely short (not yet confirmed by removing it). The mark seen on it was dirt. Keep it off USB. LED test program compiled, not run on a board yet
 Idle-ok: waiting on vendors (PCB-22) and the boards
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
