@@ -33,7 +33,7 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | V1 | after each pulse | INV_STATE matches the last command within 50 ms | equal | stuck relay, driver | |
 | S1 | 1 Hz, 200 ms after a command ⚠️ | shunt SPI frame and OC flag, current vs commanded state (e.g. charging with the relay "open") | consistent | **relay or contactor welded**, missing current | |
 | R1 | 1 Hz | GV14_EN readback and SNS_GV14 state vs command | consistent | commanded-off but X2 low | |
-| I1r | once per power cycle, before close | Order since 24 Dec 2026 (firmware's change, ⚠️ under review): DDSG and DCHG to GPO and low; **then** BQ REG2 off (0x0098, value 0xED); wait 40 ms; pulse **GV14_EN and DDSG_HI together** with no CONFIG_UPDATE in between (it might switch REG2 back on, bench 29): X2 stays high; outputs low; REG2 on again; DDSG and DCHG restored to 0xAA and read back. (GV14_EN alone, as written before 2026-12-01, could not detect anything: Q802 is off either way. Found by fw/selftest.) | high | REG2-to-+5V bridge | a bridge too weak to run U802 ⚠️ bench |
+| I1r | once per power cycle, before close | Order since 24 Dec 2026 (firmware's change, reviewed, ⚠️ not run on hardware): DDSG and DCHG to GPO and low; **then** BQ REG2 off (0x0098, value 0xED); wait 30 to 40 ms; pulse **GV14_EN and DDSG_HI together** with no CONFIG_UPDATE in between (it might switch REG2 back on, bench 29): X2 stays high; outputs low; REG2 on again; DDSG and DCHG restored to 0xAA and read back. (GV14_EN alone, as written before 2026-12-01, could not detect anything: Q802 is off either way. Found by fw/selftest.) | high | REG2-to-+5V bridge | a bridge too weak to run U802 ⚠️ bench |
 | M1 | while charging | 60 Hz on IMD_ADC | present ⚠️ | open chassis lead | on battery only: no signal, report "unknown" |
 | M2 | 10 s | IMD r within ± 0.02 of the stored r0 | yes | insulation fault | uncalibrated board: alarm disabled, says so |
 
@@ -57,7 +57,7 @@ B0-B2 < 600 ms (BQ read 100 ms after wake), G and C steps < 20 ms each with 100 
 |---|---|---|
 | any boot-test failure | no close, latched, LEDs show E-code, Wi-Fi/USB log | `E<ID>` + values |
 | SNS_GV14 low with no command | RST_SHUT high > 1 s (BQ SHUTDOWN drops REG1 and REG2) ⚠️ bench I6; log first | `E_X2` |
-| LOAD+ ≥ B+ − 2 V **60 s ⚠️ after** precharge and contactor were last commanded (its capacitors hold the voltage: without a grace every boot would latch this) | open everything, latched | `E_WELD` |
+| Current over the idle limit with precharge, contactor and charger relay all commanded open. (Until 3 Dec 2026: LOAD+ ≥ B+ − 2 V after 60 s. Dropped, because nothing drains LOAD+ quickly, so a charged bus looked like a weld.) | open everything, latched | `E_WELD` |
 | ALERT/XDSG/XCHG from the BQ | drop GV14_EN / CHG_RLY_EN at once, latched until re-qualified (cell min ≥ 3.00 V for UV) | `E_BQ` + safety status |
 | OTP mismatch (B1) | no close; do not rewrite OTP from firmware | `E_OTP` |
 | BQ silent: 3 failed CRC-checked reads in a row at 100 ms (about 0.3 s plus bus time) | open **both** relays at once, latched (st_link, review pass 8 G7) | `E_SPI` |

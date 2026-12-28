@@ -67,6 +67,9 @@ static esp_err_t h_dash(httpd_req_t *q) {                                   /* t
     httpd_resp_set_type(q, "text/html; charset=utf-8"); httpd_resp_set_hdr(q, "Cache-Control", "no-cache");
     chunk_t *k = chunk_begin(q); const char *const e = dash_end - 1;         /* EMBED_TXTFILES adds a 0 terminator */
     for (const char *s = dash_start; s < e;) { const size_t n = e - s < 1024 ? (size_t)(e - s) : 1024; if (!chunk_emit(k, s, n)) break; s += n; }
+#if CONFIG_BMS_HANG_TEST
+    static const char T[] = "<div style=\"position:fixed;top:0;left:0;right:0;z-index:9999;pointer-events:none;background:#b00020;color:#fff;text-align:center;font:bold 18px sans-serif\">TEST IMAGE, NOT FOR USE</div>"; chunk_emit(k, T, sizeof T - 1);   /* after the page: the browser puts it into the body */
+#endif
     return chunk_end(k);
 }
 /* End a refused request by closing the socket. Returning ESP_OK instead makes esp_http_server read the whole declared body (httpd_req_delete), 5 s per read and with no
@@ -115,7 +118,7 @@ static esp_err_t h_ota(httpd_req_t *q) {                                    /* P
     esp_restart(); return ESP_OK;
 }
 bool web_control_on(void) { return ota_token_ok(CONFIG_BMS_OTA_TOKEN, CONFIG_BMS_OTA_TOKEN, OTA_TOKEN_PLACEHOLDER); }   /* a placeholder or short token switches website control off */
-int bms_ctl_arm(const char *cmd, const char *seen, char code[17], const char **why);
+int bms_ctl_arm(const char *cmd, const char *seen, uint32_t a, uint32_t b, char code[17], const char **why);
 int bms_ctl_confirm(const char *cmd, const char *code, const char **why);
 static bool ctl_authed(void *c) { return authed_req(c); }
 static int ctl_recv(void *c, char *b, size_t n) { return httpd_req_recv(c, b, n); }

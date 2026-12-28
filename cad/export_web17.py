@@ -989,8 +989,8 @@ def check(out, stls, image=None):
     import re
     bad = [n for n in gnames if not re.fullmatch(r"[A-Za-z0-9_-]+", n)]
     print(f"CHECK node names [A-Za-z0-9_-]: {'PASS' if not bad else 'FAIL ' + str(bad)}")
-    hn = {n for h in man["harnesses"] for n in h["nodes"]} | {n for h in man["harnesses"] for n in h["parts"] if n.startswith("w_")}     # legs of C15 / C16 are listed under parts
     wires = {e["node"] for e in man["parts"] if e["function"] == "wire"}
+    hn = {n for h in man["harnesses"] for n in h["nodes"]} | {n for h in man["harnesses"] for n in h["parts"] if n in wires}     # legs of C15 / C16 are listed under parts, beside ring barrels that aren't wires
     print(f"CHECK harness nodes are wire parts: {'PASS' if hn == wires and hn <= gnames else 'FAIL'} ({len(hn)} wire nodes in {len(man['harnesses'])} harnesses)")
     noreal = [e["node"] for e in man["parts"] if not re.fullmatch(r"#[0-9a-fA-F]{6}", e.get("real", ""))]
     print(f"CHECK every part has a real colour: {'PASS' if not noreal else 'FAIL ' + str(noreal)}")

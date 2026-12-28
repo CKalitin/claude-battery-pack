@@ -51,7 +51,7 @@
 | P14 | L-com ACPWRC-C13LR right-angle C13 (charger lead) | 1 | 28.09 | 28.09 | l-com (2026-11-25) | ✓ |
 | P15 | Wall cord NEMA 5-15P to C13 (into the lid inlet), 18 AWG SJT ≥ 10 A, 2 m | 1 | 6.50 | 6.50 | Tensility 11-00017, UL and cUL, DigiKey CAD 9.02 on 24 Dec ⚠️ FX | ✓ |
 | P16 | External Wi-Fi antenna (MB-34): Abracon **PRO-EX-348** stub, Ø12 × 28 mm (Chris 2026-12-19, PCB-36; was the Linx ANT-2.4-LCW-RPS whip; DigiKey CAD 17.43) + bulkhead pigtail **CSI-RGFB-300-UFFR** (U.FL → RP-SMA jack, 300 mm; CSI-RGFB-300-UFFR-ND, CAD 16.56 on 24 Dec) + **2 × Keystone 7687** nylon shoulder washers (CAD 0.28 each; insulate the jack from the chassis) | 1 | 25.40 | 25.40 | DigiKey 24 Dec, CAD 35.15 with 4 washers ≈ USD 25.40 ⚠️ FX; in the DigiKey order (MB-28) | ✓ |
-| P17 | ~~Box-air NTC probe: **TEWA TT02-10KC8-T105-1500** (10 k ±1 %, B25/85 3435 K ±1 %, Ø5 × 20 TPE tip, 2 × AWG24 TPE leads 1.5 m, cut to 200 mm), DigiKey 1912-1041-ND~~ | 1 | 4.75 | 0.00 | not ordered | **dropped 2026-12-16 (pcb): the production BMS board (PCBWay YD1870679) has headers J1–J8 only; Chris, 30 Nov (pcb B31): "Sensor on board taking over is good", so box air is sensed by the on-board TH1301 at the board's top edge, under the lid**; in stock at DigiKey 2026-12-15 |
+| P17 | ~~Box-air NTC probe: **TEWA TT02-10KC8-T105-1500** (10 k ±1 %, B25/85 3435 K ±1 %, Ø5 × 20 TPE tip, 2 × AWG24 TPE leads 1.5 m, cut to 200 mm), DigiKey 1912-1041-ND~~ | 1 | 4.75 | 0.00 | not ordered | **dropped 2026-12-16 (pcb): the production BMS board (PCBWay) has headers J1–J8 only; Chris, 30 Nov (pcb B31): "Sensor on board taking over is good", so box air is sensed by the on-board TH1301 at the board's top edge, under the lid**; in stock at DigiKey 2026-12-15 |
 | P18 | Tesla shunt module 1016792-00-C | 1 | 0.00 | 0.00 | owned | ✓ |
 | P19 | M6 316 threaded rod (4 rods cut to 324.5 mm; 1,298 mm needed) | box of 10 × 1 m | CAD 43.30 | CAD 43.30 | Forces Inc. DIN 975 A4 (24 Dec, MB-54; replaces Zoro G9463097) | ✓ |
 | P20 | Side bumpers (end-plate stops, D52): **McMaster 95495K24**, tapered square 12.7 × 12.7 × 5.95, PU 65A, adhesive back, −18…82 °C | 4 (pack of 50) | 6.20 | 6.20 | McMaster page 2026-12-15; not ordered | ✓ |
@@ -65,7 +65,7 @@
 ### Boards (pcb lane; numbers from pcb, not re-read here)
 | # | Item | Qty | Total | Status | |
 |---|---|---|---|---|---|
-| B1 | BMS rev C, 4-layer, black, assembled | 5 | 277.94 + parts | PCBWay calculator, under review; sponsorship talks (Zep) | ⚠️ |
+| B1 | BMS rev C, 4-layer, black, assembled | 5 | 277.94 + parts | PCBWay calculator, under review; sponsorship talks (NextPCB) | ⚠️ |
 | B2 | Front LED board, no holes, black, assembled | 2 | — | PCBWay (pcb) | ⚠️ |
 | B3 | Sense flex, orange, bare + hand-fitted rings/NTCs | 5 | — | NextPCB re-upload (pcb) | ⚠️ |
 

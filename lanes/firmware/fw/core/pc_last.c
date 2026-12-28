@@ -4,6 +4,7 @@ void pc_last_load(pc_last_t *n, st_log_t *l) {
     static log_entry_t e[LOG_N]; uint32_t done = n->done; n->code = E_NONE;   /* newest first: an entry counts unless something newer covers its code */
     for (int i = st_log_list(l, e) - 1; i >= 0; i--) {
         const st_code_t c = (st_code_t)e[i].code;
+        if (c == E_GV_CHG || c == E_STEP) continue;                          /* the first has its own note and its own way out (core/pc_lock), the second is no fault */
         if (c == E_NONE) { done |= (uint32_t)e[i].v[0]; continue; }
         if (e[i].code >= E_COUNT || (done & PC_LAST_BIT(c))) continue;
         if (pc_last_fuse(c)) { n->code = c; return; }                        /* the newest of these, else the newest of the others */

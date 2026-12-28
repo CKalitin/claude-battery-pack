@@ -179,13 +179,17 @@ At the end of this section every part is counted, measured where it matters, and
 | [R10K] ×2 | 10 kΩ, with wires | 2 / 1 | meter: 9.9 to 10.1 kΩ |
 | [R100] ×2 | 100 Ω, with wires | 2 / 1 | meter: 99 to 101 Ω |
 | [R2M2] ×2 | 2.2 MΩ | 2 | meter: 2.18 to 2.22 MΩ, fingers off |
+| [C01H] ×1 | 8-way plug housing, two rows of four | 1 | only used if the shunt cable has Tesla's plug |
+| [C01T] ×10 | crimp contacts for it | 8 / 2 | the same |
+
+The small ESP32-S3 board is for practising with the firmware. It isn't part of the pack.
 
 The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex only. Nothing in this plan fits them. <!-- src: digikey.md Flex -->
 
 1. Sort the bags into these five groups.
 2. Do the checks. Measure resistors through the opened bag's mouth and put them back.
 
-**Check:** 61 lines on the slip, 61 ticks. <!-- src: digikey.md, list of 24 Dec after the change: ring 35605 is out -->
+**Check:** 64 lines on the slip, 64 ticks. Without the optional practice board: 63. <!-- src: digikey.md, cart of 24 Dec 21:42 -->
 **If it's wrong:** no spares exist for the contactor, the two SB175 contacts, the housing, the outlet, the wall cord, the antenna and its cable, the C13 plug and the 100 kΩ resistor. A fault there means a new order.
 
 ### 4.5 Defender and Fisheries Supply: fuse blocks and fuses
@@ -366,11 +370,11 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 | [X14] ×2 | Series bar A | 134.8 × 25.5 | none | 1 round, slots, 1 small hole with M3 thread | **one corner cut off** |
 | [X15] ×1 | Series bar B | 134.8 × 25.5 | none | the same kind | **four square corners** |
 | [X16] ×1 | Pack bar + | 60.1 × 105.7 | 2, a Z | 1 of 10.5, 1 M3 thread | hole for an **M10** bolt |
-| [X17] ×1 | Pack bar − | 118.1 × 50.0 | 2, a Z | 1 of 8.6, 1 M3 thread | hole for an **M8** bolt |
+| [X17] ×1 | Pack bar − | 118.1 × 50.0 | 2, a Z | 1 slot 8.6 × 9.8, 1 M3 thread | slot for an **M8** bolt |
 | [X18] ×1 | + rail | 151.0 × 37.5 | none | 8.6, 10.5, one D-shaped | longest bar |
 | [X19] ×1 | − rail | 53.6 × 34.0 | none | 8.6, one M4 thread, one D-shaped | short, D-shaped hole |
-| [X20] ×1 | In-bar | 26.0 × 52.0 | none | 8.6, 6.6 | smallest bar |
-| [X21] ×1 | Z-strap | 37.5 × 81.1 | 2, a Z | 8.6, 6.4 | small Z; its two ends are 27.3 mm apart in height |
+| [X20] ×1 | In-bar | 29.5 × 56.0 | none | 8.6, 6.6 | smallest bar |
+| [X21] ×1 | Z-strap | 41.0 × 81.1 | 2, a Z | 8.6, 6.4 | small Z; its two ends are 27.3 mm apart in height |
 
 <!-- src: versions/v17-option-d/bom.md (sizes, bends, inserts); DXF hole counts measured 24 Dec; features17.py -->
 
@@ -440,7 +444,7 @@ The bars' slots aren't tried on the real cells here: bare copper and charged cel
 <!-- src: board files Edge.Cuts; lanes/pcb/bms/hw/fab-notes.md; led/revc/fab-notes.md; flex/hand/README.md -->
 
 1. Touch a grounded metal case before you open an antistatic bag.
-2. Count: 5 control boards with parts, 2 LED boards with parts, 3 bare LED boards, 5 bare flexes. Write it on the record sheet. The dates above are estimates: ship 28 Dec and 8 Jan.
+2. Count: 5 control boards with parts, 2 LED boards with parts, 3 bare LED boards, 5 bare flexes. Write it on the record sheet. They come in two parcels. The LED boards and flexes left the factory on 25 December by DHL. The control boards follow about 8 January ⚠️. <!-- pcb 2170 -->
 3. Hold boards by the edge. Photograph both faces.
 4. Don't bend the flex and don't lay it on the copper bars.
 

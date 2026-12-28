@@ -243,7 +243,7 @@ def copper_flats(lines):
         s -= Pos(t.cell_x[k], -t.TERM_OFF) * SlotCenterToCenter(2 * b.PB_SLOT, 6.6)
     s -= Pos(*t.tap_pts()[0]) * Circle(1.30)
     xa = -115.0 - dev_n + (b.NODE_A[0] - t.NEG_FX)
-    s -= Pos(xa, b.NODE_A[1]) * Circle(4.3)
+    s -= Pos(xa, b.NODE_A[1]) * Rot(0, 0, 90) * SlotCenterToCenter(2 * b.NODE_A_SL, 8.6)
     face_dxf("bus_pack_neg", s.faces(), bends=[((-115.0 - BA_CU / 2, -71, 0), (-115.0 - BA_CU / 2, -48.5, 0)),
                                                ((-115.0 - BA_CU * 1.5 - rise, -71, 0), (-115.0 - BA_CU * 1.5 - rise, -48.5, 0))])
     for nm, hole_edge in (("pack+ 5191 hole", pp_hole_edge), ("pack- node-A hole", -115 - 2 * 1.27 - t.CU - (b.NODE_A[0] + 4.3))):

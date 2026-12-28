@@ -11,13 +11,14 @@
 #define SETTLE_MS 200                                                       /* GV14 pick-up 75 ms, with margin: TBD bench */
 #define SHUNT_MISS 3
 #define WELD_GRACE_MS 60000                                                 /* TBD bench: LOAD+ stays charged after precharge or the contactor opens until its capacitors bleed */
+#define REG2_OFF_MS 40                                                      /* I1r: REG2 empties 2.2 uF into about 2.5 k (TRM 6.3.2), time constant 5.5 ms; 30 ms wanted, a delay may be one tick (10 ms) short */
 #define FRESH_MS 300                                                        /* the BQ measures PACK once per 3 loops = 189 ms (TRM 4.1.1): wait one whole period plus a margin before believing LOAD+ */
 static const char *NAMES[] = {
 #define X(n) #n,
     ST_CHECKS(X)
 #undef X
 };
-static const char *CODES[] = {"E_NONE","E_BOOT","E_OTP_REG2","E_OTP","E_RANGE","E_REG2","E_GV14","E_RLY","E_GPO","E_PRE","E_LED","E_INV","E_I1R","E_IMD","E_X2","E_WELD","E_BQ","E_SPI","E_PUMP","E_SHUNT","E_OC","E_PRE_OPEN","E_CLOSE","E_DROP","E_TEMP","E_CHG"};
+static const char *CODES[] = {"E_NONE","E_BOOT","E_OTP_REG2","E_OTP","E_RANGE","E_REG2","E_GV14","E_RLY","E_GPO","E_PRE","E_LED","E_INV","E_I1R","E_IMD","E_X2","E_WELD","E_BQ","E_SPI","E_PUMP","E_SHUNT","E_OC","E_PRE_OPEN","E_CLOSE","E_DROP","E_TEMP","E_CHG","E_GV_CHG","E_STEP"};
 const char *st_name(st_id_t id) { return id < ST_COUNT ? NAMES[id] : "?"; }
 const char *st_code_name(st_code_t c) { return c < E_COUNT ? CODES[c] : "?"; }
 
@@ -73,12 +74,16 @@ static void precharge(const st_hal_t *h, st_report_t *r) {
     if (h->led) { p4_led(h, r); if (r->latched) return; }
     hold(h, OUT_Q901 | OUT_PUMP_RUN, 500, false);                           /* spec limit 0.5 s; then read once the next scan has seen it. LOAD+ holds on its capacitors */
     h->set(h->ctx, OUT_PUMP_RUN | OUT_Q901, false); h->delay_ms(h->ctx, FRESH_MS);
-    ok = h->sample(h->ctx, &s) && s.load_mv >= s.pack_mv - 1000; put(r, ST_P3, ok, s.load_mv, E_PRE);
+    ok = h->sample(h->ctx, &s) && st_bplus_mv(s.cell_mv) > 0 && s.load_mv >= st_bref_mv(s.cell_mv, s.pack_mv) - 1000; put(r, ST_P3, ok, s.load_mv, E_PRE);
 }
 
 void st_boot(const st_hal_t *h, st_report_t *r) {
     memset(r, 0, sizeof *r); r->ntc_spread_dc = -1;
     h->set(h->ctx, 0xFF, false);                                            /* everything off first */
+    if (h->cfg_mode && h->cfg_mode(h->ctx)) {                               /* left in CONFIG_UPDATE (the ESP restarted in the middle of a pulse, or an exit failed): leave it, then wait for fresh values */
+        if (!h->gpo_restore(h->ctx)) { latch(r, E_GPO); return; }
+        h->delay_ms(h->ctx, FRESH_MS);
+    }
     st_sample_t s; bool got = h->sample(h->ctx, &s);
     if (!put(r, ST_B0, got && s.rail_3v3_ok && s.reset_brownouts < 3, got ? s.reset_brownouts : -1, E_BOOT)) return;
     /* B1a: wrong-OTP trap, before any pulse */
@@ -116,10 +121,12 @@ void st_boot(const st_hal_t *h, st_report_t *r) {
     if (h->inv_command) { bool on = h->inv_command(h->ctx, true); h->delay_ms(h->ctx, 50); bool st = h->inputs(h->ctx) & IN_INV_STATE; bool off = h->inv_command(h->ctx, false); h->delay_ms(h->ctx, 50); bool st2 = h->inputs(h->ctx) & IN_INV_STATE; put(r, ST_V1, on && off && !st && st2, st + 2 * st2, E_INV); }   /* inverter on (RESET): pin high, bit clear; off (SET): pin low, bit set (fixed 2026-12-16, review) */
     if (r->latched) return;
     /* I1r: once per power cycle, before any close: with REG2 off, pulsing BOTH FET drives must leave X2 high. GV14_EN alone could never show a REG2-to-5V bridge */
-    if (h->reg2(h->ctx, false)) {
-        int px = h->pulse(h->ctx, OUT_GV14_EN | OUT_DDSG_HI, PULSE_US, READ_US); bool x = px >= 0 && (px & IN_SNS_GV14); bool back = h->reg2(h->ctx, true);   /* both sides: with REG2 off U802 is unpowered, so X2 must stay high */
+    {   /* the BQ pins become GPOs, held low, BEFORE REG2 goes off (a pulse of DDSG alone, no coil current): that takes CONFIG_UPDATE, and leaving it may switch REG2 on again (the TRM doesn't say) */
+        const bool pins = h->pulse(h->ctx, OUT_DDSG_HI, PULSE_US, READ_US) >= 0, off = pins && h->reg2(h->ctx, false);
+        if (off) h->delay_ms(h->ctx, REG2_OFF_MS);
+        const int px = off ? h->pulse(h->ctx, OUT_GV14_EN | OUT_DDSG_HI, PULSE_US, READ_US) : -1; const bool x = px >= 0 && (px & IN_SNS_GV14), back = h->reg2(h->ctx, true);   /* both sides: with REG2 off U802 is unpowered, so X2 must stay high. REG2 on again whatever failed */
         if (!h->gpo_restore(h->ctx)) latch(r, E_GPO);
-        put(r, ST_I1r, x && back, x + 2 * back, E_I1R);
+        if (off || !pins || !back) put(r, ST_I1r, x && back, x + 2 * back, E_I1R);   /* only the off command failed: not tested, which refuses the close */
     }
     st_sample_t m; if (h->sample(h->ctx, &m)) {
         if (m.on_charger) put(r, ST_M1, m.ac_hum_60hz, m.ac_hum_60hz, E_IMD);                              /* on battery: no signal, stays NOT_TESTED */
@@ -144,22 +151,25 @@ st_code_t st_monitor(const st_hal_t *h, st_report_t *r, st_cmd_t k) {
     st_sample_t s; memset(&s, 0, sizeof s); bool got = h->sample(h->ctx, &s); uint8_t in = h->inputs(h->ctx); bool x2_low = !(in & IN_SNS_GV14), settled = k.ms_since_cmd >= SETTLE_MS;
     st_code_t c = E_NONE; int ma = 0; bool oc = false, sh = h->shunt && h->shunt(h->ctx, &ma, &oc);
     { int mn = s.cell_mv[0]; for (int i = 1; i < 4; i++) if (s.cell_mv[i] < mn) mn = s.cell_mv[i]; r->min_cell_mv = got ? mn : 0; }   /* a failed read clears it (review 2 minor) */
+    const bool rly_stuck = !k.gv14 && !k.chg_rly && !(in & IN_SNS_RLY);
     r->shunt_misses = sh || !h->shunt ? 0 : r->shunt_misses + 1;
     /* E_X2 first (2026-12-03, firmware; sim review M1): it is the only code that asks for BQ SHUTDOWN, the one actuator left when the coil is on uncommanded.
        Below E_BQ/E_SPI a stuck ALERT or a bad SPI rate hid it for ever. X2 is a GPIO, valid without the BQ link */
     /* X2 is the coil-DRIVE node, not contact state (pcb review M1, 2026-12-03): an open coil also reads low. SHUTDOWN only when the contactor is shown closed
        (current flowing, or LOAD+ at B+ after the weld grace); otherwise an open coil or lead: E_GV14, no shutdown. With no load and inside the 60 s grace a truly
        energised coil is reported E_GV14 and becomes E_X2 as soon as current flows (boot G0b catches it at power-up) */
-    bool closed_evidence = (sh && (ma > IDLE_MA || ma < -IDLE_MA)) || (got && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= s.pack_mv - 1000);
+    bool closed_evidence = (sh && (ma > IDLE_MA || ma < -IDLE_MA)) || (got && k.ms_since_cmd >= WELD_GRACE_MS && s.load_mv >= st_bref_mv(s.cell_mv, s.pack_mv) - 1000);
     if (x2_low && !k.gv14 && settled) c = closed_evidence ? E_X2 : E_GV14;  /* R1: off but the coil node is low */
-    else if (k.bq_alert) c = E_BQ; else if (k.spi_bad || !got) c = E_SPI;
+    else if (k.bq_alert) c = E_BQ; else if (k.spi_bad || !got || (h->cfg_mode && h->cfg_mode(h->ctx))) c = E_SPI;   /* CONFIG_UPDATE: answers, but measures nothing */
     else if (sh && oc) c = E_OC;
     else if (settled && k.gv14 && !x2_low) c = E_GV14;                      /* R1: commanded on, coil node still high */
     else if (settled && !!(in & IN_GV14_EN_RB) != k.gv14) c = E_GV14;       /* R1: pin readback disagrees with the command */
     /* LOAD+ >= B+ - 2 V after the grace was E_WELD here until 2026-12-03: pcb says the pack has no defined LOAD+ bleed, so a charged bus can sit for minutes. Current only (S1, next line) */
     else if (settled && sh && !k.gv14 && !k.chg_rly && !k.pre && (ma > IDLE_MA || ma < -IDLE_MA)) c = E_WELD;   /* S1: current with everything commanded open */
     else if (r->shunt_misses >= SHUNT_MISS) c = E_SHUNT;
+    else if (settled && rly_stuck) c = E_RLY;                               /* charger relay coil on without a command, contactor open: the charger may still feed the output */
     if (c != E_NONE) { h->set(h->ctx, 0xFF, false); latch(r, c); }
+    if (settled && rly_stuck) h->reg2(h->ctx, false);                       /* a shorted relay FET: REG2 also feeds U1002, the relay's low side. Only with GV14_EN already low. Every one of these codes latches, so the self-test proves REG2 on again before any close; every pass, a reset BQ brings REG2 back */
     return c;
 }
 #define LINK_MISS 3

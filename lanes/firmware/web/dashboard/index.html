@@ -16,11 +16,11 @@ button,input{font:inherit}button{min-height:44px;cursor:pointer;color:var(--ink)
 .pick button[aria-pressed=true]{color:var(--ink);font-weight:600}
 nav{display:flex;align-items:center;gap:0 20px;position:relative;z-index:5}nav .pick{flex-wrap:nowrap}nav .sp{flex:1}@media(max-width:380px){nav,nav .pick{gap:0 13px}}#state{color:var(--mid);font-size:16px}#pcb{color:var(--ink);white-space:nowrap}
 #menu{position:absolute;top:48px;right:0;width:min(100%,440px);background:#fff;border:1px solid #bbb;padding:20px;box-shadow:0 8px 28px #0002;max-height:calc(100vh - 64px);overflow:auto}
-#menu label{display:block;font-weight:600}#menu .note{margin:0 0 8px;font-size:14px}#menu input[type=password]{width:100%;min-height:44px;padding:0 12px;border:1px solid #888;background:#fff;color:var(--ink);margin-bottom:12px}
+#menu label{display:block;font-weight:600}#menu .note{margin:0 0 8px;font-size:14px}#steps,#unl{border-top:1px solid #ddd;margin-top:16px;padding-top:12px}#steps b,#unl>b{font-weight:600}.two2 input{font-weight:400}.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}#menu input[type=password],.two2 input{width:100%;min-height:44px;padding:0 12px;border:1px solid #888;background:#fff;color:var(--ink);margin-bottom:12px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}.btns button{border:1px solid var(--ink);background:#fff;padding:0 16px}.btns button:disabled{border-color:#ccc;color:#8a8a8a;cursor:default}.btns .yes{background:var(--red);border-color:var(--red);color:#fff}
 .ask{border-top:2px solid var(--red);margin-top:16px;padding-top:12px}.ask p{font-size:15px}.cmsg{margin-top:12px;min-height:1.5em;font-size:15px;overflow-wrap:anywhere}
 details{margin-top:16px;border-top:1px solid #ddd;padding-top:4px;font-size:15px}summary{min-height:44px;line-height:44px;cursor:pointer}#otaf{max-width:100%;margin-bottom:12px}
-.alert{display:none;border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:8px 0 16px;overflow-wrap:anywhere}.alert.show{display:block}.alert b{display:block;color:var(--red);font-size:20px}.alert small{display:block;color:var(--mid);font-size:14px}.alert.warn{border-color:var(--amber)}.alert.warn b{color:var(--amber)}
+.alert{display:none;border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:8px 0 16px;overflow-wrap:anywhere}.alert.show{display:block}.alert b{display:block;color:var(--red);font-size:20px}.alert small{display:block;color:var(--mid);font-size:14px}.alert.warn{border-color:var(--amber)}.alert.warn b{color:var(--amber)}#step{margin:0;width:min-content;min-width:100%}#step.near{color:var(--amber);font-weight:600}
 .stale #live,.stale #analysis{opacity:.4}
 .say{font-size:clamp(24px,4.6vw,38px);line-height:1.2;letter-spacing:-.01em;margin:0 0 4px;white-space:nowrap}
 #first{margin:0;display:grid;gap:0 32px}@media(orientation:landscape){#first{grid-template-columns:auto auto;justify-content:center;align-items:center}#first svg{width:auto}}
@@ -29,11 +29,15 @@ details{margin-top:16px;border-top:1px solid #ddd;padding-top:4px;font-size:15px
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:72px 56px;margin-top:72px}.two section{margin:0}.ans{min-height:1.5em}[hidden]{display:none!important}
 </style></head><body><main>
 <div class="alert" id="alert" role="alert"><b id="acode"></b><span id="atext"></span><small id="asub"></small></div>
+<div class="alert fault" id="lock" role="alert"><b>CONTACTOR LOCKED</b><span id="ltext"></span><small id="lsub"></small></div>
 <nav><div class="pick" id="pg"></div><span class="sp"></span><span id="state" role="status">connecting</span><button class="plain" type="button" id="pcb" aria-expanded="false" aria-controls="menu">Pack control</button>
 <div id="menu" hidden><div id="ctlp">
 <div id="ctl" hidden><label for="cpw">Website password</label><p class="note" id="pwh">Set when the firmware was built. It isn't the Wi-Fi password.</p>
 <input type="password" id="cpw" aria-describedby="pwh" autocomplete="off" maxlength="64">
-<div class="btns"><button id="b-close" type="button" disabled>Close contactor</button><button id="b-open" type="button" disabled>Open contactor</button><button id="b-clear" type="button" hidden>Clear fault</button></div></div>
+<div class="btns"><button id="b-close" type="button" disabled>Close contactor</button><button id="b-open" type="button" disabled>Open contactor</button><button id="b-clear" type="button" hidden>Clear fault</button><button id="b-again" type="button" hidden>Charge again</button></div>
+<div id="steps" hidden><b id="sth"></b><p class="note">Only with the contactor open. One step up at a time. Every start of the pack goes back to 40&nbsp;A.</p><div class="btns"><button id="b-up" type="button"></button><button id="b-down" type="button">Back to 40 A</button></div></div>
+<div id="unl" hidden><b id="unt">Unlock the contactor</b><p class="note" id="unh">Only with a measurement of the contactor taken out, or of a new one: 10 to 40 A through its closed contacts, voltage drop from stud to stud. It passes at 0.40 mV per ampere or less. How to: gv14-driver.md, section 14.</p>
+<div class="two2"><label>Drop, mV<input id="umv" type="text" inputmode="decimal" autocomplete="off" maxlength="10" aria-describedby="unh"></label><label>Current, A<input id="ua" type="text" inputmode="decimal" autocomplete="off" maxlength="10" aria-describedby="unh"></label></div><div class="btns"><button id="b-unlock" type="button">Unlock</button></div></div></div>
 <div class="ask" id="ask" role="alertdialog" aria-labelledby="askh" aria-describedby="askt" hidden><b id="askh"></b><p id="askt"></p><div class="btns"><button id="askno" type="button">Cancel</button><button id="askyes" class="yes" type="button"></button></div></div>
 <div class="cmsg" id="cmsg" role="status">&nbsp;</div></div>
 <details class="ota"><summary>Firmware update</summary>
@@ -42,7 +46,7 @@ details{margin-top:16px;border-top:1px solid #ddd;padding-top:4px;font-size:15px
 <div class="btns"><button id="otab" type="button">Upload</button></div><div id="otas" class="cmsg" role="status"></div></details></div></nav>
 <div id="live">
 <p class="note" id="last" style="max-width:none" hidden></p>
-<section id="first"><div class="say" id="say">&nbsp;</div><svg id="pack" role="img" aria-label="Drawing of the pack with its live values"></svg></section>
+<section id="first"><div id="top"><div class="say" id="say">&nbsp;</div><p class="note" id="step" hidden></p></div><svg id="pack" role="img" aria-label="Drawing of the pack with its live values"></svg></section>
 <section><h2 id="th">The last day</h2><div class="pick" id="rg"></div>
 <div class="range"><span id="rt"></span><button type="button" class="plain" id="back" hidden>Zoom out</button></div><div class="lay" id="lay"><svg id="time"></svg><svg id="over"></svg></div>
 <p class="note">Click and drag to zoom, or use two fingers. The axis is thick while a load runs and grey while charging.</p></section>
@@ -127,17 +131,20 @@ const SHADE=["#161616","#7a7a7a","#a9a9a9","#4a4a4a","#c4c4c4"];
 /* ---- live: the pack ---- */
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const round=(a,r)=>{let d=`M${a[0][0].toFixed(1)} ${a[0][1].toFixed(1)}`;for(let k=1;k<a.length-1;k++){const [p,q,n]=[a[k-1],a[k],a[k+1]],l=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])||1,t=(u,m)=>{const z=Math.min(r,m/2)/m;return[(q[0]+(u[0]-q[0])*z).toFixed(1),(q[1]+(u[1]-q[1])*z).toFixed(1)]};d+=`L${t(p,l(p,q))}Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${t(n,l(n,q))}`}const e=a[a.length-1];return d+`L${e[0].toFixed(1)} ${e[1].toFixed(1)}`};
+/* commanded open, yet the output is live: a welded contactor, an energised coil or another source (output_live, api.md) */
+const stuck=d=>!!d&&d.output_live===true&&d.contactor===false,DONT="Don't touch the output.";
 const HOT=55,COLD=-15,HOTB=65;let packKey="";
 function head(){const d=L,O=[],known=d.soc_known===true&&num(d.soc),pw=num(d.v)&&num(d.i)?d.v*d.i:null,left=dur(d.runtime_s),full=dur(d.full_s);
   O.push(known?`about ${f(d.soc*100)}% full`:num(d.v)?`${f(d.v,2)} V`:"no voltage reading");
-  if(d.fault)O.push(d.contactor===true?"fault, still closed":"stopped by a fault");
+  if(stuck(d))O.push("the output is live");
+  else if(d.fault)O.push(d.contactor===true?"fault, still closed":"stopped by a fault");
   else if(d.contactor===true&&pw!=null)O.push(Math.abs(d.i)<.05?"nothing running":pw>0?`${f(pw)} W out`:`charging at ${f(-pw)} W`);
   else if(d.contactor===true&&num(d.i))O.push(Math.abs(d.i)<.05?"nothing running":`${f(Math.abs(d.i),1)} A ${d.i>0?"out":"in"}`);
-  else O.push({BOOT_TEST:"testing itself",PRECHARGE:"closing",CLOSING:"closing",OPENING:"opening",SLEEP:"asleep"}[d.state]||(d.contactor===false?"contactor open":"contactor not known"));
+  else O.push({BOOT_TEST:"testing itself",PRECHARGE:"closing",CLOSING:"closing",OPENING:"opening",SLEEP:"asleep"}[d.state]||(d.contactor===false?"contactor commanded open":"contactor not known"));
   if(!known)O.push("charge not known yet");else if(!d.fault&&num(d.full_s))O.push(d.full_s===0?"full":`full in about ${full}`);else if(!d.fault&&left)O.push(`about ${left} left`);
-  $("say").innerHTML=O.map(esc).join("<br>").replace(/(\d) /g,"$1&nbsp;");$("say").style.color=d.fault?"var(--red)":""}
-function pack(){if(!L)return;const d=L,e=$("pack"),land=innerWidth>innerHeight,GW=PACK.box[2]-PACK.box[0]+104,GH=PACK.box[3]-PACK.box[1]+74,mw=document.querySelector("main").clientWidth-40,availW=land?mw-Math.max(182,$("say").offsetWidth?Math.min($("say").scrollWidth+32,mw*.45):182):mw,lh=$("last").offsetHeight,availH=innerHeight-(land?76:44+$("say").offsetHeight+28)-(lh&&lh+12),s=Math.min(1.7,availW/GW,Math.max(.5,availH/GH)),fs=s<.7?11:13,w=land?GW*s:availW,h=GH*s;
-const X=x=>(w-GW*s)/2+(x-PACK.box[0]+62)*s,Y=y=>(y-PACK.box[1]+34)*s,P=PACK.pts,shut=d.contactor===true,known=d.soc_known===true&&num(d.soc),I=shut&&num(d.i)&&Math.abs(d.i)>=.05?d.i:0,A=Math.abs(I),step=A?Math.round(Math.log2(A)*4)/4:null,key=[w,h,Math.sign(I),step,known?Math.round(d.soc*100):""].join();
+  $("say").innerHTML=O.map(esc).join("<br>").replace(/(\d) /g,"$1&nbsp;");$("say").style.color=d.fault||stuck(d)?"var(--red)":""}
+function pack(){if(!L)return;const d=L,e=$("pack"),land=innerWidth>innerHeight,GW=PACK.box[2]-PACK.box[0]+104,GH=PACK.box[3]-PACK.box[1]+74,mw=document.querySelector("main").clientWidth-40,availW=land?mw-Math.max(182,$("say").offsetWidth?Math.min($("say").scrollWidth+32,mw*.45):182):mw,lh=$("lock").offsetHeight+$("last").offsetHeight,availH=innerHeight-(land?76:44+$("top").offsetHeight+28)-(lh&&lh+12),s=Math.min(1.7,availW/GW,Math.max(.5,availH/GH)),fs=s<.7?11:13,w=land?GW*s:availW,h=GH*s;
+const X=x=>(w-GW*s)/2+(x-PACK.box[0]+62)*s,Y=y=>(y-PACK.box[1]+34)*s,P=PACK.pts,shut=d.contactor===true,hot=stuck(d),known=d.soc_known===true&&num(d.soc),I=(shut||hot)&&num(d.i)&&Math.abs(d.i)>=.05?d.i:0,A=Math.abs(I),step=A?Math.round(Math.log2(A)*4)/4:null,key=[w,h,Math.sign(I),step,known?Math.round(d.soc*100):""].join();
 if(!$("pk0"))e.innerHTML='<g id="pk0"></g><g id="pk1"></g>';
 if(key!==packKey){packKey=key;e.setAttribute("width",w);e.style.width=w+"px";e.setAttribute("height",h);e.setAttribute("viewBox",`0 0 ${w} ${h}`);const R=[],aa=A?2**step:0;
 const tint=A?`rgba(200,16,46,${(.10+.55*Math.min(1,aa/60)).toFixed(2)})`:"#fff",g=(l,ok=()=>1)=>`<g transform="translate(${X(0).toFixed(1)} ${Y(0).toFixed(1)}) scale(${s.toFixed(3)})">${PACK.parts.filter(o=>o.l===l&&ok(o)).map(o=>`<path d="${o.f}" fill="#fff" fill-opacity="${o.n.includes("contactor")?.45:1}" stroke="#161616" stroke-width="${(1/s).toFixed(2)}" stroke-linejoin="round"/>${o.c?`<path d="${o.f}" fill="${tint}"/>`:""}<path d="${o.e}" fill="none" stroke="#b5b5b5" stroke-width="${(.8/s).toFixed(2)}"/>`).join("")}</g>`;
@@ -148,7 +155,7 @@ const R=[],T=(x,y,t,a="",c="")=>tx(x,y,t,a+` style="font-size:${fs}px"`,c),inl=s
 for(let k=0;k<4;k++){const [x,y]=P.face[k],v=cs[k],bad=num(v)&&v*1000<low;R.push(`<g transform="matrix(1 .419 0 1 ${X(x).toFixed(1)} ${Y(y).toFixed(1)})"><text ${MID} class="h${bad?" r":""}" style="font-size:${vf}px">${f(v,3)}${inl?" V":""}</text>${inl?"":`<text y="${fs+2}" ${MID} class="h m" style="font-size:${fs}px">V</text>`}<text y="${(-vf*1.5).toFixed(1)}" ${MID} class="h m" style="font-size:${fs}px">${k+1}</text></g>`)}
 const tt=d.temps&&Array.isArray(d.temps.cell)?d.temps.cell:[],at=[[-6,-5,END],[-4,-8,MID],[-7,12,END],[8,-3,""],[8,9,""]];P.ntc.forEach(([x,y],k)=>{const v=tt[k],hot=num(v)&&(v>=HOT||v<=COLD);R.push(num(v)?dot(X(x),Y(y),hot?5:2.4,hot?"var(--red)":"var(--ink)"):`<circle cx="${X(x)}" cy="${Y(y)}" r="2.4" fill="#fff" stroke="#8a8a8a"/>`,T(X(x)+at[k][0],Y(y)+at[k][1],f(v,1)+"\u00b0",at[k][2],"h"+(hot?" r":num(v)?"":" m")))});
 const lab=(k,dx,dy,a,l1,l2,r)=>{const x=X(P[k][0])+dx,y=Y(P[k][1])+dy;R.push(T(x,y,l1,a,"h"+(r?" r":"")),T(x,y+fs+2,l2,a,"h m"))},tri=(v,a,b)=>v===true?a:v===false?b:"\u2014",bt=d.temps?d.temps.board:null;
-lab("shunt",-6,2,END,f(num(d.i)?Math.abs(d.i):null,1)+" A","shunt");lab("contactor",8,0,"",tri(d.contactor,"closed","open"),"contactor",d.fault&&shut);lab("sb175",-6,0,END,shut?f(d.v,2)+" V":"off","output");lab("inverter",8,4,"",tri(d.inverter,"commanded on","commanded off"),"inverter");lab("charger",-6,4,END,tri(d.charger_relay,"on",d.ac===true?"off, AC present":"off"),"charger");lab("board",-4,-fs-8,MID,f(bt,1)+"\u00b0","board",num(bt)&&bt>=HOTB);
+lab("shunt",-6,2,END,f(num(d.i)?Math.abs(d.i):null,1)+" A","shunt");lab("contactor",8,0,"",tri(d.contactor,"closed","commanded open"),"contactor",hot||d.fault&&shut);lab("sb175",-6,0,END,shut?f(d.v,2)+" V":hot?"live":!num(d.load_v)?"not known":d.load_v<1?"off":f(d.load_v,2)+" V","output",hot);lab("inverter",8,4,"",tri(d.inverter,"commanded on","commanded off"),"inverter");lab("charger",-6,4,END,tri(d.charger_relay,"on",d.ac===true?"off, AC present":"off"),"charger");lab("board",-4,-fs-8,MID,f(bt,1)+"\u00b0","board",num(bt)&&bt>=HOTB);
 R.push(T(X(P.led[0]),Y(P.led[1])+fs+14,known?f(d.soc*100)+"%":"\u2014",MID,"h"),T(X(P.led[0]),Y(P.led[1])+2*fs+16,"charge",MID,"h m"));$("pk1").innerHTML=R.join("")}
 
 /* ---- live: time ---- */
@@ -257,8 +264,9 @@ const lacks=q=>q.tot>q.cov;let REC=null,DAY=[],day=null,recWhy="Reading two week
 async function days(){recAt=Date.now();try{const x=await bin("days=14",20000),n=Math.floor((x.b.byteLength-24)/48),d=new DataView(x.b,24),u=k=>{const v=d.getUint16(k,true);return v===65535?null:v},i=k=>{const v=d.getInt16(k,true);return v===NO?null:v};REC=[];recStop=x.up0===1;
 for(let k=0;k<n;k++){const o=k*48,q=i(o+22),lo=i(o+24),hi=i(o+26),sum=u(o+20);const c=d.getUint16(o+10,true),tot=k===n-1&&d.getUint16(o+8,true)===x.boot?Math.max(c,Math.min(600,x.up-d.getUint32(o,true))):600;REC.push({ux:d.getUint32(o+4,true),tot,cov:tot-c<=2?tot:c,out:d.getUint16(o+12,true)/50,in:d.getUint16(o+14,true)/50,pk:u(o+16),at:d.getUint16(o+18,true),soc:sum==null?null:sum/10,T:q==null?null:q/10,lo:lo==null?null:lo/10,hi:hi==null?null:hi/10,vl:u(o+28),vh:u(o+30),sw:u(o+34)||0,bin:[...new Uint8Array(x.b,24+o+36,10)]})}
 recWhy=REC.length?"":"No record yet. The pack writes one every 10 minutes."}catch(e){if(!REC)recWhy=e.name==="AbortError"||e instanceof TypeError?"The two-week record couldn't be read. Trying again.":e.message;recAt=Date.now()-540000}if(page==="analysis")anal()}
-function anal(){const d=L||{},E=d.energy||{},g=Array.isArray(d.group_res_uohm)&&d.group_res_uohm.every(num)?d.group_res_uohm:null,k=v=>f(v/1000,v<10000?2:1);
-$("rec").textContent=(num(E.in_wh)&&num(E.out_wh)?`Since it was built: ${k(E.in_wh)} kWh in, ${k(E.out_wh)} kWh out${num(E.cycles)?`, ${f(E.cycles,1)} full cycles`:""}. `:"")+(g?`Resistance of pairs 1 to 4: ${g.map(r=>f(r/1000,2)).join(", ")} m\u03a9.`:"Resistance of each pair: needs 8 load steps of 30 A or more.");
+function rec(){const d=L||{},E=d.energy||{},g=Array.isArray(d.group_res_uohm)&&d.group_res_uohm.every(num)?d.group_res_uohm:null,k=v=>f(v/1000,v<10000?2:1),R=d.rly_off;
+$("rec").textContent=(num(E.in_wh)&&num(E.out_wh)?`Since it was built: ${k(E.in_wh)} kWh in, ${k(E.out_wh)} kWh out${num(E.cycles)?`, ${f(E.cycles,1)} full cycles`:""}. `:"")+(g?`Resistance of pairs 1 to 4: ${g.map(r=>f(r/1000,2)).join(", ")} m\u03a9.`:"Resistance of each pair: needs 8 load steps of 30 A or more.")+(R&&num(R.ma)?` Charger relay, last switched off above 2 A: at ${f(R.ma/1000,1)} A, ${num(R.node_ms)?`released after ${f(R.node_ms)} ms`:"not seen released within 1 s"}, ${num(R.amps_ms)?`2 A or less after ${f(R.amps_ms)} ms`:"still above 2 A after 1 s"}, ${num(R.ago_s)?(R.ago_s<60?f(R.ago_s)+" s":dur(R.ago_s))+" ago":"before the last start"}.`:"");}
+function anal(){const d=L||{},g=Array.isArray(d.group_res_uohm)&&d.group_res_uohm.every(num)?d.group_res_uohm:null;rec();
 const st=recStop?"Recording stopped: the pack can't save new history. ":"";if(!REC||!REC.length){$("ans").hidden=true;$("an-a").textContent=st+recWhy;return}$("ans").hidden=false;const un=REC.filter(r=>!r.ux).reduce((s,r)=>s+r.tot,0);$("an-a").textContent=(st&&st+"Older days are still shown. ")+(un?`${dur(un)} have no date, because no browser was connected while the pack ran. They count in the charts of charge, temperature and power, not in those by day or hour.`:"");
 const n0=today();DAY=[...Array(14)].map((_,k)=>({n:n0-13+k,s:Array(144).fill(null),out:0,in:0,cov:0,tot:0,pk:null,at:0}));const H=[...Array(24)].map(()=>[0,0]);
 for(const r of REC)if(r.ux){const m=r.ux+r.tot/2,q=DAY[dnum(m)-n0+13];if(!q)continue;q.tot+=r.tot;if(!r.cov)continue;const k=Math.floor((m+tz(m))%86400/600),o=q.s[k]||[0,0];q.s[k]=[o[0]+r.out,o[1]+r.cov];q.out+=r.out;q.in+=r.in;q.cov+=r.cov;if(r.pk!=null&&(q.pk==null||r.pk>q.pk)){q.pk=r.pk;q.at=r.ux+r.at}const h=H[Math.floor(k/6)];h[0]+=r.out;h[1]+=r.cov/3600}
@@ -286,6 +294,15 @@ say("iv",`The slope is the resistance: ${f(b,1)} m\u03a9. It gets steeper as cel
 
 /* ---- every frame ---- */
 /* a fault from before a power cycle that nobody dealt with (/api/live last_fault): one quiet line, never next to the fault banner */
+/* first use: the present current step, always in the main view. NEAR: warn from 90 % of the limit \u26a0\ufe0f our choice */
+const NEAR=.9,WHY={cold:"the cells are cold",hot:"the cells are hot",charge:"the charge is low",pack:"the charge level is not known"};
+function limits(d){const e=$("step"),k=num(d.step_a)&&num(d.limit_a),low=k&&d.limit_a<d.step_a,near=k&&num(d.i)&&d.i>=NEAR*d.limit_a;e.hidden=!k;e.className=near?"note near":"note";
+  e.textContent=k?(near?`${f(d.i,0)} A, close to the limit. `:"")+`Current limit ${d.limit_a} A${low?` now, because ${WHY[d.limit_why]||"of the cells"} (step ${d.step_a} A)`:""}: the pack switches off above it.`+(d.step_a===40?" It is 40 A again after every start.":" Back to 40 A at the next start."):"";
+  const l=d.lock&&typeof d.lock==="object"&&d.lock.on?d.lock:null,x=l&&l.last;$("lock").classList.toggle("show",!!l);$("ltext").textContent=l?String(l.text||PC_LOCK).replace(/\.?$/,"."):"";
+  $("lsub").textContent=l?[x?`Opened by: ${x.by}`:"",x&&num(x.ma)?`charge current ${f(x.ma/1000,1)} A`:x?"charge current not known":"",l.count>1?`${l.count} times, at most ${num(l.max_ma)?f(l.max_ma/1000,1)+" A":"not known"}`:"",l.saved===false?"not stored yet, leave the pack on":"","it can't close until it is unlocked under Pack control with a measurement"].filter(Boolean).join(" \u00b7 "):""}
+const PC_LOCK="Don't use the pack";
+function gap(d){const x=d.sum_gap;return x&&num(x.mv)?`Cells added against pack reading: largest gap since closing ${x.mv>0?"+":x.mv<0?"\u2212":""}${Math.abs(x.mv)} mV at ${hms(Date.now()/1000-x.ago_s).slice(0,5)} (limit ${x.limit_mv} mV).`:""}
+function hours(d){const x=d.charge_time;return x&&num(x.s)&&x.s>=60?`Charged for ${dur(x.s)} since the last full charge (stops at ${Math.round(x.max_s/3600)} h; unplugging the charger doesn't reset it).`:""}
 function lastFault(d){const x=d&&!d.fault&&d.last_fault;return x&&typeof x==="object"&&x.code?`Last fault before the restart: ${x.code}.${x.text?` ${x.text}.`:""}`:""}
 function banner(kind,head,text,sub){const a=$("alert");a.className=kind?"alert show "+kind:"alert";$("acode").textContent=head||"";$("atext").textContent=text||"";$("asub").textContent=sub||""}
 function render(d){const fault=d.fault&&typeof d.fault==="object"?d.fault:null;L=d;document.body.classList.toggle("fault",!!fault);$("state").textContent=String(d.state||"?").toLowerCase().replace("_"," ");
@@ -295,22 +312,41 @@ function render(d){const fault=d.fault&&typeof d.fault==="object"?d.fault:null;L
   if(num(T.board)&&T.board>=HOTB)warn.push(`board ${T.board.toFixed(1)} \u00b0C (the pack stops at 70 \u00b0C)`);if(d.state==="CHARGING"&&tv.some(t=>t<2||t>50))warn.push("charging outside 2 to 50 \u00b0C");
   if(d.auto_off_warn&&num(d.auto_off_s))warn.push(`idle: the pack switches itself off in ${Math.ceil(d.auto_off_s/60)} min (a load or the charger keeps it on)`);
   if(Number.isInteger(d.group_odd)&&Array.isArray(d.group_res_uohm))warn.push(`cell pair ${d.group_odd} has a resistance that stands out (${(d.group_res_uohm[d.group_odd-1]/1000).toFixed(2)} m\u03a9): check for an open cell in it`);
+  const lk=d.lock||{};if(lk.check)warn.push("the pack may have been charging when it switched off, and can't tell yet that the charger relay has opened. It usually finds out within a minute. Unplug the charger and wait 5 s to use the pack sooner");
+  if(lk.measure&&!lk.on)warn.push(`the contactor has opened ${lk.healthy} times on a fault or restart while the pack was charging. Have it measured at the next service`);
+  if(d.charge_time&&d.charge_time.wait)warn.push(String(d.charge_time.wait));
   if(d.cal&&d.cal.rejected)warn.push("stored calibration was rejected at boot: running on defaults (re-measure with the bring-up console)");
   if(fault){const age=num(fault.since)&&num(d.t)?d.t-fault.since:null,since=age==null?"":" \u00b7 since "+(age<0?"just now":(age<60?Math.round(age)+" s":dur(age))+" ago"),both=codes(d,fault);
-    banner("fault",both.list.join(" and ")||"FAULT",String(fault.text||"")+(both.list.length>1?` (${both.list[0]}); ${both.list[1]}: see /status`:"")+(d.contactor===true?" The contactor is STILL CLOSED.":""),((fault.id?`rule ${fault.id}`:"")+since+(fault.latched?(both.list.includes("E_X2")?" \u00b7 latched: clears only by switching the pack's power off and on":" \u00b7 latched: after the cause is fixed, clear it with a new 3 s press on the lid button"+(d.control?" or under Pack control":"")):" \u00b7 clears by itself when the cause goes")).replace(/^ \u00b7 /,""))}
+    banner("fault",both.list.join(" and ")||"FAULT",(stuck(d)?String(fault.text||"").replace(/\.$/,""):String(fault.text||""))+(both.list.length>1?` (${both.list[0]}); ${both.list[1]}: see /status`:"")+(stuck(d)?`. The output is LIVE although the contactor is commanded open. ${DONT}`:d.contactor===true?" The contactor is STILL CLOSED.":""),((fault.id?`rule ${fault.id}`:"")+since+(fault.latched?(both.list.includes("E_X2")?" \u00b7 latched: clears only by switching the pack's power off and on":" \u00b7 latched: after the cause is fixed, clear it with a new 3 s press on the lid button"+(d.control?" or under Pack control":"")):" \u00b7 clears by itself when the cause goes")).replace(/^ \u00b7 /,""))}
+  else if(stuck(d))banner("fault","THE OUTPUT IS LIVE",`${DONT} The contactor is commanded open, but ${warn[0]||"the output is live"}.`,[...warn.slice(1),...(d.selftest&&d.selftest.state==="fail"?[`self-test failed${d.selftest.first?` (${d.selftest.first})`:""}: details at /status`]:[])].join(" \u00b7 "));   /* before a failed self-test: the live output is the danger */
   else if(d.selftest&&d.selftest.state==="fail")banner("warn","SELF-TEST FAILED",d.selftest.first?`first failed check: ${d.selftest.first}`:"a boot check failed","the contactor will not close until it passes \u00b7 details at /status");
+  else if(d.no_close&&!(d.lock&&d.lock.on))banner("warn","DID NOT CLOSE",String(d.no_close)+".",warn.join(" \u00b7 "));
   else if(warn.length)banner("warn","CHECK THE PACK",warn[0],warn.slice(1).join(" \u00b7 ")||"the pack will act on its own at its limits");else banner(null);
   $("last").textContent=lastFault(d);$("last").hidden=!lastFault(d);
-  control(d,fault);
-  $("foot").textContent=[num(d.limit_a)?`Discharge limit ${d.limit_a} A.`:"",num(T.box_air)?`Air in the box ${f(T.box_air,1)} \u00b0C.`:"",`Self-test: ${(d.selftest&&d.selftest.state)||"not reported"}${d.selftest&&d.selftest.first?` (${d.selftest.first})`:""}.`,d.imd&&d.imd.calibrated?"":"Insulation monitor not calibrated."].filter(Boolean).join(" ");
-  if(page==="live"){head();pack()}}
+  limits(d);control(d,fault);
+  $("foot").textContent=[gap(d),hours(d),num(T.box_air)?`Air in the box ${f(T.box_air,1)} \u00b0C.`:"",`Self-test: ${(d.selftest&&d.selftest.state)||"not reported"}${d.selftest&&d.selftest.first?` (${d.selftest.first})`:""}.`,d.imd&&d.imd.calibrated?"":"Insulation monitor not calibrated.",d.cal&&d.cal.load_cal?"":"Output voltage reading (LOAD+) not calibrated."].filter(Boolean).join(" ");
+  if(page==="live"){head();pack()}else rec()}
 
 // ---- control: arm, "are you sure", confirm. The password stays in its input field (memory only, forgotten after 5 min without use or 5 min hidden) and goes out only in the X-BMS-Token header ----
 const CTL_MS = 5000, ASK_MS = 10000;   /* ASK_MS: under the pack's 12 s, so a last-moment tap still arrives in time */
 const ASK = {
   close: ["Close the contactor?", () => (lastFault(L) && lastFault(L) + " ") + "The output terminals become live. Make sure nobody is touching them and nothing is shorting them. The contactor stays closed if this page or the Wi-Fi goes away.", "Yes, close it"],
   open: ["Open the contactor?", () => "The output terminals lose power: everything running from the pack stops, and so does charging.", "Yes, open it"],
-  clear: ["Clear the fault?", c => `Clears ${c} and runs the self-test again (a few seconds, the values on this page pause). The test briefly puts voltage on the output terminals. The contactor stays open. Fix the cause first.`, "Yes, clear it"]};
+  clear: ["Clear the fault?", c => `Clears ${c} and runs the self-test again (a few seconds, the values on this page pause). The test briefly puts voltage on the output terminals. The contactor stays ${c.includes("E_WELD") ? "commanded " : ""}open. Fix the cause first.`, "Yes, clear it"],
+  up: ["Raise the current step?", (c, x) => `The pack will then allow up to ${x.a} A for as long as it stays on. Raise it only after the pack has run well at ${L.step_a} A: no fault, no warm joint or cable.${x.a === "175" ? " For 175 A the temperature run at 150 A (build plan 13.11) must have passed." : ""} The next start goes back to 40 A.`, "Yes, raise it"],
+  down: ["Back to 40 A?", () => "Over 40 A for 2 s the pack then switches off.", "Yes, 40 A"],
+  again: ["Charge again?", () => "The pack charged for 8 h without getting full. Find out why first: a load that runs all the time, a weak charger, or a bad cell. This allows up to 8 h more.", "Yes, charge again"],
+  unlock: ["Store this measurement?", (c, x) => `${x.mv} mV at ${x.a} A, measured on the contactor that is now in the pack. The pack stores both values. A wrong number here can leave a damaged contactor in use.`, "Yes, store it"]};
+const SENDS = {up: "step", down: "step"}, SEEN = {up: () => String(L.step_a), down: () => String(L.step_a), again: () => "WAIT", unlock: () => "LOCKED"};
+/* the numbers that go with a command; null = not usable, already said */
+function numbers(cmd) {
+  if (cmd === "up") return {a: String(L.step_next_a)};
+  if (cmd === "down") return {a: "40"};
+  if (cmd !== "unlock") return {};
+  const v = i => $(i).value.trim().replace(",", "."), x = {mv: v("umv"), a: v("ua")};
+  if (/^\d+(\.\d{1,3})?$/.test(x.mv) && /^\d+(\.\d{1,3})?$/.test(x.a)) return x;
+  msg("Enter the measured drop in mV and the current in A, as numbers."); return null;
+}
 /* two latches can hold different faults (the running pack's and the self-test's): name both, and tell the pack exactly which two were shown */
 function codes(d, fault) {
   const f = d.faults && typeof d.faults === "object" ? d.faults : {core: fault && fault.code, selftest: null}, a = f.core ? String(f.core) : "", b = f.selftest ? String(f.selftest) : "";
@@ -326,11 +362,14 @@ function buttons() {
   const c = shown && shown.c, free = !!c && !ctlBusy && !ask;
   $("ctl").hidden = !c; $("b-close").disabled = !(free && c.close === true); $("b-open").disabled = !(free && c.open === true);
   $("b-clear").hidden = !(c && c.clear === true); $("b-clear").disabled = !free;
+  const d = L || {}; $("b-again").hidden = !(c && c.again === true); $("b-again").disabled = !free;
+  $("steps").hidden = !(c && num(d.step_a)); $("sth").textContent = `Current step: ${d.step_a} A`; $("b-up").hidden = !num(d.step_next_a); $("b-up").textContent = `Raise to ${d.step_next_a} A`; $("b-down").hidden = d.step_a === 40; $("b-up").disabled = $("b-down").disabled = !(free && c.step === true);
+  $("unl").hidden = !(c && d.lock && (d.lock.on || d.lock.measure)); $("unt").textContent = $("b-unlock").textContent = d.lock && d.lock.on ? "Unlock the contactor" : "Store a measurement"; $("b-unlock").disabled = !(free && c.unlock === true);
 }
 function control(d, fault) {
   const c = d.control && typeof d.control === "object" ? d.control : null, fc = codes(d, fault), code = fc.list.join(" and "), first = !shown;
   /* CHARGING is still a closed contactor */
-  const key = (d.state === "CHARGING" ? "CLOSED" : String(d.state || "")) + "/" + fc.seen;
+  const key = (d.state === "CHARGING" ? "CLOSED" : String(d.state || "")) + "/" + fc.seen + "/" + d.step_a + "/" + !!(d.lock && d.lock.on);
   const was = shown; shown = {c, key, code, seen: fc.seen, state: String(d.state || "")};
   if (ask && !holds(ask.cmd, ask.key, shown)) endAsk("The pack's state changed, so nothing was sent. Look again.");
   if (!c) { if (first || was.c) msg("Website control is off in this firmware. Use the lid button."); }
@@ -357,14 +396,15 @@ async function start(cmd) {
   forget();
   if (ctlBusy || ask || !shown) return;
   if (!$("cpw").value) { msg("Enter the website password first."); $("cpw").focus(); return; }
+  const x = numbers(cmd); if (!x) return;
   pwUsed = Date.now();
   const key = shown.key, code = shown.code; ctlBusy = true; buttons(); msg("Asking the pack\u2026");
   try {
-    const r = await post("/api/control/arm", {cmd, seen: cmd === "clear" ? shown.seen : shown.state});
+    const r = await post("/api/control/arm", {cmd: SENDS[cmd] || cmd, seen: cmd === "clear" ? shown.seen : SEEN[cmd] ? SEEN[cmd]() : shown.state, ...x});
     if (!r.ok || typeof r.d.code !== "string") msg("Refused: " + r.why + ".");
     else if (!shown || !holds(cmd, key, shown)) msg("The pack's state changed. Look again.");
     else {
-      const [h, t, y] = ASK[cmd]; $("askh").textContent = h; $("askt").textContent = t(code); $("askyes").textContent = y;
+      const [h, t, y] = ASK[cmd]; $("askh").textContent = h; $("askt").textContent = t(code, x); $("askyes").textContent = y;
       ask = {cmd, key, code: r.d.code, timer: setTimeout(() => endAsk("No answer in 10 s, so nothing was sent."), ASK_MS)};
       $("ask").hidden = false; msg(""); $("askno").focus();
     }
@@ -374,20 +414,20 @@ async function start(cmd) {
 async function confirmed() {
   if (!ask || ctlBusy) return;
   const {cmd, code} = ask; pwUsed = Date.now(); ctlBusy = true; endAsk("Sending\u2026");   /* the code is used once: no retry */
-  try { const r = await post("/api/control/confirm", {cmd, code}); msg(r.ok ? "The pack answered: " + String(r.d.note || "ok") + ". Its state is shown above." : "Refused: " + r.why + "."); }
+  try { const r = await post("/api/control/confirm", {cmd: SENDS[cmd] || cmd, code}); msg(r.ok ? "The pack answered: " + String(r.d.note || "ok") + ". Its state is shown above." : "Refused: " + r.why + "."); }
   catch (e) { msg("No answer, so it is not known whether the pack did it. Look at its state above."); }
   ctlBusy = false; buttons();
 }
-for (const c of ["close", "open", "clear"]) $("b-" + c).onclick = () => start(c);
+for (const c of ["close", "open", "clear", "up", "down", "again", "unlock"]) $("b-" + c).onclick = () => start(c);
 $("askyes").onclick = confirmed; $("askno").onclick = () => endAsk("Cancelled, nothing was sent.");
 /* the menu: closing it drops an open question */
 const menu=v=>{if(!v&&ask)endAsk("Cancelled, nothing was sent.");$("menu").hidden=!v;$("pcb").setAttribute("aria-expanded",v)};$("pcb").onclick=()=>menu($("menu").hidden);if(location.hash==="#control")menu(true);
 addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(ask)endAsk("Cancelled, nothing was sent.");else if(sel){sel=null;point()}else if(!$("menu").hidden){menu(false);$("pcb").focus()}});
 document.addEventListener("pointerdown",e=>{if(!$("menu").hidden&&!ask&&!ctlBusy&&!$("otab").disabled&&!e.target.closest("nav"))menu(false)});
 
-function stale(why){if(ask)endAsk("The connection was lost, so nothing was sent.");if(shown){shown=null;$("b-close").disabled=$("b-open").disabled=$("b-clear").disabled=true}
+function stale(why){if(ask)endAsk("The connection was lost, so nothing was sent.");if(shown){shown=null;for(const e of document.querySelectorAll("#ctl .btns button"))e.disabled=true}
   document.body.classList.add("stale");$("state").textContent="no data";const lf=L&&L.fault&&typeof L.fault==="object"?` \u00b7 last seen fault: ${String(L.fault.code||"FAULT")}`:"";
-  banner("stale","No data",lastChange?`since ${hms(lastChange/1000)}. Every value below is old.`:"The pack has not answered yet.",why+lf);for(const a of document.querySelectorAll("#pack animate"))a.remove();packKey=""}
+  banner("stale","No data",lastChange?`since ${hms(lastChange/1000)}. Every value below is old.${stuck(L)?` The output was live at the last reading. ${DONT}`:""}`:"The pack has not answered yet.",why+lf);for(const a of document.querySelectorAll("#pack animate"))a.remove();packKey=""}
 // one request at a time, 2 s timeout; data counts as live only while "t" keeps moving
 let lastT=null,lastChange=0;const FETCH_MS=2000,STALE_MS=3000;let secAt=0,minAt=0;
 async function tick(){let why="";

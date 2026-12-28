@@ -79,15 +79,15 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | 4 | 9 h 40 min, 16 steps |
 | 5 | 2 h 05 min, 5 steps |
 | 6 | 12 h 05 min, 31 steps |
-| 7 | 23 h 00 min, 44 steps |
+| 7 | 26 h 20 min, 45 steps |
 | 8 | 4 h 30 min, 14 steps |
 | 9 | 10 h 15 min, 24 steps |
 | 10 | 8 h 25 min, 12 steps |
 | 11 | 8 h 40 min, 23 steps |
 | 12 | 12 h 45 min, 27 steps |
 | 13 | 13 h 00 min, 13 steps |
-| 14 | 10 h 10 min, 11 steps |
-| **All** | **116 h 58 min** |
+| 14 | 15 h 10 min, 12 steps |
+| **All** | **125 h 18 min** |
 
 ### Every part, by order, and the step that uses it
 
@@ -208,6 +208,8 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | R100K | Resistor 100 k | MFR-25FRF52-100K | 2 | 7.35a (×1) |
 | R10K | Resistor 10 k | MFR-25FRF52-10K | 2 | 7.35a (×1) |
 | R100 | Resistor 100 ohm | RNF14FTD100R | 2 | 7.35a (×1) |
+| C01H | Housing, 8-way plug for the shunt cable | 39-01-2080 | 1 | 6.23a (×1) |
+| C01T | Crimp contact for C01H | 39-00-0039 | 10 | 6.23a (×8) |
 
 **Defender**
 

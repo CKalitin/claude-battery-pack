@@ -38,7 +38,7 @@ def click_through(b,w,h):
     # faults on the website
     a("two"); g.click("#pcb"); g.wait_for_function("$('acode').textContent.includes('E_BOOT')"); do("clear",False); T("E_OC and E_BOOT" in g.inner_text("#askt"),"both codes"); g.screenshot(path=S+f"demo-clear-{w}.png"); g.click("#askyes"); wait("boot test"); wait("ready")
     a("E_BQ"); wait("fault"); g.wait_for_selector("#b-clear:enabled"); g.click("#b-clear"); g.wait_for_function("$('cmsg').textContent.includes('3.00 V')"); t("ac"); do("clear"); wait("boot test"); wait("ready"); do("close"); wait("charging"); T(g.evaluate("L.i")<-1,"charging current"); t("ac"); wait("closed")
-    a("E_X2"); wait("fault"); T(g.is_hidden("#b-clear"),"X2: no clear button"); g.click("#pcb")
+    a("E_X2"); wait("fault"); T(g.is_hidden("#b-clear"),"X2: no clear button"); T(g.evaluate("L.output_live===true&&L.load_v>12"),"X2: the coil is powered, so the output is live"); g.click("#pcb")
     # restart: the day starts again, the two weeks stay
     r0=g.evaluate("boot"); a("restart"); g.wait_for_function("L.t<60"); wait("ready"); g.wait_for_function("r=>boot===r+1",arg=r0); T(g.evaluate("MIN.rows.length")<=1,"history of the day starts again"); g.click("#pg-analysis"); g.wait_for_function("REC&&REC.length>1400"); T(True,"two weeks kept"); g.click("#pg-live")
     a("reset"); wait("closed"); g.wait_for_function("MIN.rows.length===1440"); T(True,"start over brings the day back")

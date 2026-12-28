@@ -124,12 +124,12 @@ function whyNot(cmd) {   /* null: allowed */
   return isFault() ? "a fault is latched" : p.down ? "the lid button is being pressed" : p.state === "READY" ? null : p.state === "BOOT_TEST" ? "the self-test is running" : "the contactor is not open and ready";
 }
 function live() {
-  step(); const i = amps(), f = p.core || p.self, cl = closed(), chg = p.state === "CHARGING", cells = mv(i, soc).map(v => Math.round(v) / 1000); if (p.low) cells[1] = 2.79; if (p.sw.miss) cells[1] = null;
+  step(); const i = amps(), f = p.core || p.self, cl = closed(), hot = cl || f === "E_X2", chg = p.state === "CHARGING", cells = mv(i, soc).map(v => Math.round(v) / 1000); if (p.low) cells[1] = 2.79; if (p.sw.miss) cells[1] = null;
   const c = {close: !whyNot("close"), open: !whyNot("open"), clear: isFault() && p.core !== "E_X2" && p.self !== "E_X2", why: null}, cell = cellT(warm).map(t => Math.round(t * 10) / 10); if (p.sw.hot) cell[2] = 56.2;
   if (!c.close && !c.open && !c.clear) c.why = whyNot("close");
   const t = p.again ? 0 : up(); p.again = false;   /* after Start over, one frame with t = 0 tells the page that the pack began anew */
   return {t, state: f ? "FAULT" : p.state, fault: f ? {code: f, id: null, since: p.since, latched: true, text: TEXT[f]} : null, faults: {core: p.core, selftest: p.self}, soc, soc_known: true, v: p.sw.miss ? null : cells.reduce((a, b) => a + b), i, cells, balancing: [false, false, chg, false],
-    temps: {cell, board: Math.round((warm + 7) * 10) / 10, box_air: Math.round((warm + 2) * 10) / 10}, contactor: cl, charger_relay: chg, ac: p.sw.ac, inverter: cl, cell_low_mv: 2950, limit_a: 157, energy: {in_wh: 42100, out_wh: 39800, in_ah: 3200, out_ah: 3010, cycles: 14.3}, group_res_uohm: RES.map(r => r * 1000), group_odd: null, cal: {mask: 0, rejected: false}, imd: {calibrated: false},
+    temps: {cell, board: Math.round((warm + 7) * 10) / 10, box_air: Math.round((warm + 2) * 10) / 10}, contactor: cl, output_live: hot, load_v: p.sw.miss ? null : hot || p.state === "CLOSING" ? cells.reduce((a, b) => a + b) : p.state === "PRECHARGE" ? 8 : 0.1, charger_relay: chg, ac: p.sw.ac, inverter: cl, cell_low_mv: 2950, limit_a: 157, energy: {in_wh: 42100, out_wh: 39800, in_ah: 3200, out_ah: 3010, cycles: 14.3}, group_res_uohm: RES.map(r => r * 1000), group_odd: null, cal: {mask: 0, rejected: false}, imd: {calibrated: false},
     runtime_s: cl && i > .5 ? soc * CAP / i * 3600 : null, full_s: chg && i < -1 ? (1 - soc) * CAP / -i * 3600 : null, auto_off_s: p.sw.idle ? 240 : null, auto_off_warn: p.sw.idle, warnings: [], selftest: {state: p.state === "BOOT_TEST" ? "running" : p.self ? "fail" : "pass", first: null}, control: c};
 }
 const doClose = () => { go("PRECHARGE"); return "closing: precharge started"; }, doOpen = () => { go("OPENING"); return "opening"; }, doClear = () => { p.core = p.self = null; p.state = ""; go("BOOT_TEST"); return "fault cleared, self-test running"; };

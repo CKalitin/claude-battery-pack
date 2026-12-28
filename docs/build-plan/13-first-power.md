@@ -8,7 +8,7 @@ At the end of this section the pack has run a load, charged from the wall to ful
 
 **Always at hand:** the button (any press opens a closed contactor), the wall cord's plug where you can reach it without leaning over the pack, a phone with the page open, the record sheet, a smoke alarm in the room, a clear way out. The pack stands on something that doesn't burn, with nothing on or beside it that does.
 
-**Two ways to end a current that don't need the board.** The button only works while the board's program runs. If the program hangs, the contactor may stay closed, and nobody has settled yet what opens it then. ⚠️ <!-- src: 16.1 --> So in every step you can also do this:
+**Two ways to end a current that don't need the board.** The button only works while the board's program runs. If the program hangs, its watchdog opens the contactor within about 1 s, measured in section 7. A chip that is stuck but still answers its watchdog isn't covered: then the contactor stays closed. ⚠️ <!-- src: 16.1 --> So in every step you can also do this:
 
 1. **Current out: switch the load off at the load.** That's why every load here needs its own switch, within reach and away from the pack.
 2. **Current in: wall cord out of the wall.**
@@ -43,7 +43,7 @@ If the page stops for more than 2 min, or a press does nothing, do it at once. D
 
 - State in words: "testing itself", "contactor open", "nothing running" (closed, no load), "stopped by a fault".
 - Four pair voltages, current, temperatures, warnings.
-- "Pack control" has the same three actions as the button. It needs the website password and asks once more before it acts.
+- "Pack control" has the same three actions as the button. It also sets the current step (13.11) and lets charging go on after 8 h (13.8). It needs the website password and asks once more before it acts.
 - `http://192.168.4.1/status` and `http://192.168.4.1/log` give the raw details.
 - The page keeps a history, but only with the board on. Your written numbers are the record.
 
@@ -57,7 +57,7 @@ If the page stops for more than 2 min, or a press does nothing, do it at once. D
 | Front dark, no fault | the charge isn't known until the first full charge |
 | "charge not known yet", no time left, empty history | the same |
 | "Insulation monitor not calibrated" | it has no zero yet |
-| A limit below 175 A: 157 A in today's program, 40 A or 140 A if you choose that (⚠️ your choice, still open) | the pack's temperatures aren't measured yet (13.11), and the charge isn't known |
+| "Current limit 40 A" | the program allows 40 A after every start. You raise it step by step in 13.11, not before |
 | The outlet still at pack voltage after the contactor opened | charged capacitors in the inverter |
 
 <!-- src: firmware answers 24 Dec item 3 --> A number above a red E is never normal. It's a real fault.
@@ -93,7 +93,7 @@ A failed close does no harm. The resistor takes at most about 26 J for two tries
 | A pair under 2.90 V for 5 s | opens the contactor, no fault | charge it |
 | A pair under 2.78 V for 2 s | the chip trips, fault 16; closes again only once every pair is at 3.00 V | charge it as in 14.9 |
 | Charge current over 25 A for 2 s | stops the charge until the next restart | pull the wall cord |
-| Current out over 157 A for 1 s; less if a lower limit is chosen (⚠️ your choice, still open) | opens the contactor, no fault | find the load |
+| Current out over the step for 2 s: 40 A after every start, more only as you raise it in 13.11 <!-- src: PC_STEP_MS 2000 --> | opens the contactor, no fault | find the load |
 | Cells over 60 °C or board over 70 °C, 2 s | opens the contactor, fault 24 | let it cool, find out why |
 | Cells under 2 °C or over 50 °C | doesn't charge; starts only from 4 to 48 °C | wait |
 | Board over 45 °C while charging | pauses, goes on under 40 °C | nothing |
@@ -166,19 +166,19 @@ A failed close does no harm. The resistor takes at most about 26 J for two tries
 ### 13.5 Gate: does this firmware switch the inverter on?
 *own gate · 20 min · live: 120 V AC at the outlet if the inverter runs*
 
-⚠️ **As the firmware is written today, the inverter stays off.** It switches the inverter off before the contactor opens and during the self-test, but no line switches it on after the contactor has closed. <!-- src: grep inv_command: selftest.c V1 (on, then off), bringup.c console, pack_core.c pc_apply only inv_command(false) --> The outlet would then be dead, although everything is healthy. The fix is a firmware change, not a repair in the pack.
+The firmware switches the inverter on once the contactor has closed, and off before it opens. ⚠️ That line is new (24 December) and has only run on a computer. <!-- src: pack_core.c, inv_on when the state becomes PC_CLOSED; safety-hunt-2026-12.md --> If it fails, the outlet is dead although everything is healthy, and the fix is a firmware change, not a repair in the pack.
 
 **Why it's a gate:** without the inverter, 13.6, 13.9 and the load test can't be done. The charge, 13.7 and 13.8, can.
 
 | Check | How | Limit | Reading |
 |---|---|---|---|
-| Firmware version has the change | ask before you flash it, section 7 | yes | `____` |
+| Pack image is from after 24 December | ask before ops sends it, section 7 | yes | `____` |
 | Outlet with the contactor open | meter on AC volts, both probes at once in the two slots | 0 V | `____ V` |
 | Outlet with the contactor closed | the same | about 120 V | `____ V` |
 
 One probe alone reads nothing, because of the shutters. Push both in together. Hold the probes by their guards. One hand if you can: clip-on probe holders are better.
 
-**Any box outside its limit: stop, and skip 13.6 and 13.9** until the firmware has the change. Until then don't trust the outlet to be dead either: the relay that switches the inverter keeps its last position without power, and it may have been flipped in shipping. <!-- src: bringup.c comment: relay may arrive flipped; latching K1101 -->
+**Any box outside its limit: stop, and skip 13.6 and 13.9** until the firmware is fixed. Until then don't trust the outlet to be dead either: the relay that switches the inverter keeps its last position without power, and it may have been flipped in shipping. <!-- src: bringup.c comment: relay may arrive flipped; latching K1101 -->
 
 ### 13.6 Inverter: first without load, then a lamp
 *own step · 45 min · live: **120 V AC** at the outlet, C16 and the inverter's plug strip; 13 V at the SB175*
@@ -298,6 +298,12 @@ Print more lines: 7 h makes 28.
 3. It stopped because (page): `____`.
 4. **Only this first time,** leave the cord in for 30 min more and watch: current 0 A, `____ A`, and the pairs sink back. That proves the relay really opened. Pairs that stay at 3.55 V, or any current in: the relay sticks. Cord out, and don't charge again. It doesn't start again before the pack is under 13.3 V. <!-- src: PC_RESTART_MV 13300 -->
 5. **Plug out of the wall. From the next charge on, do it as soon as it's full.** Then out of the inlet.
+6. **How fast was the charger cut off?** On the page, Analysis, in the text that begins "Since it was built": a sentence that begins "Charger relay, last switched off above 2 A". Copy all of it: `____`. <!-- bench-checks.md 35 (c); firmware 2212, 2215 (9fe8db76) -->
+   - Both times at most **40 ms**: good.
+   - Longer than 40 ms: tell the firmware agent, who then adjusts a limit. You may go on charging.
+   - "Not seen released within 1 s" or "still above 2 A after 1 s": the relay may stick. Don't charge again before the firmware agent has seen it.
+   - No such sentence: the current was already under 2 A at the end. That isn't a fault. Look again after the next charge.
+   - ⚠️ Tested on a computer only. Never open the lid or plug in USB for this.
 
 **What ends the charge, and what doesn't**
 
@@ -309,7 +315,11 @@ Print more lines: 7 h makes 28.
 
 **What the cells' maker says:** charge to 3.65 V at most, end the charge when the current has fallen to 0.05C, which is 10.5 A for a pair. Set a time limit, and end any charge after **8 h**. It says nothing for or against holding 3.55 V. <!-- src: EVE LF105 rev E: table 8 (max 3.65 V); 0.05C cut-off in section 3; 4.3.2 "Long Charging Time Protection" 8 h; 5.4 reasonable charging time limit; 0.05 x 105 x 2 = 10.5 A -->
 
-**The firmware has no such time limit yet (⚠️ your choice, still open). Until it has, you are the time limit:** 8 h after the start, cord out, full or not. Go on the next day. From empty, 210 Ah at 20 A takes over 10 h, so an empty pack always needs two goes. <!-- calc: 210/20 = 10.5 h; src: no charge timer in pack_core.c charge() -->
+**The pack stops after 8 h by itself.** ⚠️ Tested on a computer only, so this first time you are the time limit too: 8 h after the start, cord out, full or not. The page then says "8 h of charging without getting full: stopped. Find out why, then press Charge again on the page".
+- From empty, 210 Ah at 20 A takes over 10 h. An empty pack always needs two goes, and that is a good reason. <!-- calc: 210/20 = 10.5 h -->
+- **To go on:** next day, Pack control, "Charge again", then "Yes, charge again". That allows up to 8 h more. <!-- src: firmware 2181; pack_core.h PC_CHG_MAX_MS, PC_TXT_HOURS -->
+- **The 8 h add up over several charges.** Pulling the cord doesn't set them back. Only a full charge by the first rule does, or "Charge again". After a stop on one pair the clock runs on, so the next charge may stop early. That isn't a fault. Look at the pairs before you press "Charge again": it's fine if one pair stands higher and the gap at the end shrinks from charge to charge. Gap at the end, highest less lowest: `____ / ____ / ____ mV`. **It doesn't shrink: stop, and find out why.** <!-- firmware 2185 --> The page shows the hours so far. <!-- src: pack_core.c: chg_ms = 0 only at full_stops++; dashboard hours() -->
+- **No good reason:** a load that runs all the time, a weak charger, or a bad cell. Find it first.
 
 If it stopped on one pair and the other three were far behind, the pack is unbalanced. That isn't dangerous. But it doesn't fix itself fast: 1 % of a pair takes about 42 h of bleeding, and it only happens near full. <!-- src: balancing.md: 2.1 Ah at 50 mA = 42 h -->
 
@@ -324,18 +334,27 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 - you have to leave.
 
 ### 13.9 First discharge: 400 W for an hour
-*README 20 · 100 min · live: 120 V AC at the outlet and your load, about 13 V at the SB175*
+*README 20 · 110 min · live: 120 V AC at the outlet and your load, about 13 V at the SB175*
 
 **Second person:** in the room, because every joint carries its full current for the first time.
 
 **Why:** the inverter's maker asks for 15 cm of free space at both of its ends. The pack gives about 40 mm at one end and about 20 mm at the other. This test decides whether that's good enough. <!-- src: README 20 --> 400 W makes about 35 to 40 A, which every joint in the pack sees at the same time.
 
-**Have ready:** a load of about 400 W that is a plain heater element or bulbs, **with its own switch,** no motor and no electronics (not ordered yet).
+**Have ready:** a load of about 400 W that you can switch on in steps of 100, 200 and 400 W: for example four 100 W filament or halogen bulbs, **each with its own switch**. No dimmer, no LED bulbs, no motor, no electronics (not ordered yet).
 
 **Before:** 13.5 and 13.6 done, and at least half full. Straight after 13.8 it is, even if the page doesn't know the charge. Lid on, fan running, room at a normal temperature, wall cord **out**. <!-- src: README 20: lid on, from 50 % or more -->
 
 1. Contactor closed, load plugged in, its switch off. Read everything once: line 0.
-2. Load on. Every 5 min one line.
+2. **First 100 W for 5 min, then 200 W for 5 min.** Each time add up the four pairs and take away the page's voltage, with its sign. The page does it for you and catches every peak: "Cells added against pack reading: largest gap since closing … mV". Write that number down after each step. <!-- src: dashboard gap(); firmware 2181 --> It counts from the last close, so it only ever grows. Check it once by hand, with no load. The load should add about 0.07 to 0.16 V at 400 W ⚠️ (estimate, not measured). <!-- firmware 2158: 35 to 40 A x 2 to 4 mohm; round 6 -->
+
+   | Load | Pairs added up minus the page's voltage, V |
+   |---|---|
+   | None | ____ |
+   | 100 W | ____ |
+   | 200 W | ____ |
+
+   Estimate for 400 W: gap with no load + 2 × (gap at 200 W − gap with no load): `____ V`. **Over 0.5 V, plus or minus: don't go to 400 W.** Load off, and tell the firmware agent. <!-- src: bench-checks.md 34 (b) -->
+3. All 400 W on. Minute 0 is now. Every 5 min one line. **Current over 38 A: switch one bulb off.** Over 40 A for 2 s the pack opens by itself, and you don't raise the step before 13.11. <!-- src: PC_STEP_MIN_A 40; calc: 400 W / 0.88 / 13 V = 35 A, 38.5 A at 11.8 V -->
 
 | Minute | Inverter case, probe 2, °C | Box air or board, page, °C | Warmest cell, °C | Pair 1, V | Pair 2, V | Pair 3, V | Pair 4, V | Current, A |
 |---|---|---|---|---|---|---|---|---|
@@ -353,9 +372,10 @@ If it stopped on one pair and the other three were far behind, the pack is unbal
 | 55 | | | | | | | | |
 | 60 | | | | | | | | |
 
-3. Feel the lid, the SB175 and the wall round it at 15, 30 and 60 min. Warm is fine.
-4. After 60 min: load off, wait 5 min, contactor open.
-5. Note how far each pair fell below the others under load. The one that falls most is the weakest pair or the worst joint: pair `____`, `____ mV`.
+4. Feel the lid, the SB175 and the wall round it at 15, 30 and 60 min. Warm is fine.
+   At minutes 0, 10, 30 and 60 read the largest gap again: `____ / ____ / ____ / ____ V`. At most 0.5 V, either way. **Over 0.5 V, or the pack opens with fault 17: load off, stop, and tell the firmware agent.** It opens by itself after 1 s over 0.6 V. The inverter's ripple could push the two readings apart; nobody has measured it.  <!-- src: bench-checks.md 34 (b), pcb 2155; bringup-fw.md item 13; pack_core.h PC_SUM_MS 1000; firmware 2153 -->
+5. After 60 min: load off, wait 5 min, contactor open.
+6. Note how far each pair fell below the others under load. The one that falls most is the weakest pair or the worst joint: pair `____`, `____ mV`.
 
 **Pass:** the inverter didn't switch off, showed no fault light, and probe 2 levels off, which means the last three readings differ by less than 1 °C. ⚠️ The 1 °C is mine.
 **If it's wrong:** the inverter switches off by itself: write the minute and the temperature: `____ min, ____ °C`. It has its own over-temperature switch, and it isn't damaged. The pack's inverter is then good for about 250 W continuous, not 400 W. <!-- src: README 20 --> The maker gives 240 W without any forced air. <!-- src: docs/cooling.md: 240 W natural convection -->
@@ -447,7 +467,23 @@ Also stop if the page is gone for 2 min, or if anything smells.
 **Hot rooms:** the joints get hotter by as much as the room does. Hottest room for this current is your room plus 100 minus the hottest of probes 1 to 3: `____ °C`.
 **If it's wrong:** the hottest joint is the bad one: J1 out, strap out, both faces clean, Ox-Gard at the foot only, foot **8 N·m** and stud nut **7.5 N·m** again. Then the same step once more.
 
-**The program limits this too.** Today's program opens above **157 A**. You still have to choose the limit until this run has passed (⚠️ your choice, still open): 40 A, unlocked step by step on the page before each step here, or 140 A from the start with the steps above it unlocked. Either way, look at the limit the page shows before each step. ⚠️ Not built yet: the exact clicks come with the program. **The 175 A step has two more conditions.** The program must know the charge level, which today's doesn't. And the pack must be above **20 %** charge: below that the limit falls to 157 A and the contactor opens under load. The cells themselves allow all four steps at any temperature above freezing. <!-- src: EVE PBRI-LF105-D06-01 version E table 12, p. 22: 1C = 210 A for the pair from 0 to 60 °C at 20 % charge or more --> So start it full and **switch the load off after 54 min at the latest** (about 25 % left). That is long enough: the calculated joint temperatures are then within 1 °C of a full discharge. The cells are about 5 °C short of it. <!-- src: firmware agent, 24 Dec, messages 1794, 1812, 1814, 1846; 210 Ah x 0.75 / 175 A = 54 min; cad/analysis/heat_path/run175.py: 110.8 against 111.7 °C, cells 44 against 49 --> <!-- src: main.c soc_pct = -1; pack_core.c cmap_x100 0.75C, PC_OVER_MS 1000 --> **Nothing above 175 A, not even for seconds,** until a program that remembers earlier bursts is on the board and tested: today's forgets them each time the contactor closes. <!-- src: pack_core.c:200, 24 Dec -->
+**The program limits this too.** It allows 40 A after every start of the board. Over the step for 2 s, the contactor opens, even under load. <!-- src: pack_core.h PC_STEP_MIN_A 40, PC_STEP_MS 2000; firmware 2181 --> ⚠️ Tested on a computer only.
+
+**How to raise it, before each step here:**
+1. Contactor open, page open, Pack control. It says "Current step: 40 A".
+2. Press "Raise to 80 A". The page asks "Raise the current step?". Press "Yes, raise it".
+3. For a higher step, do the same again: 120, then 150, then 175. It goes up one step at a time.
+4. Read the limit the page now shows: `____ A`. If it is lower than the step, the page says why.
+5. "Back to 40 A" takes it down again, also with the contactor open.
+
+**For 175 A the page wants three more things:** your 150 A run has passed, every cell is at 0 °C or more, and the charge is known and at least 20 %. <!-- src: pc_webctl.c WC_R_TOP; dashboard dialog up -->
+- **Known means one full charge since the board was last switched on.** The charge must have ended by the first rule in 13.8, all together at 14.1 V. A stop on one pair doesn't count, so the pairs must first be balanced enough to reach 14.1 V. That can take several charges. <!-- src: pc_soc.c anchor full_stops; pc_webctl.c "one full charge since the pack was switched on" -->
+- **So the board has to stay on while the pack cools down.** With the contactor open it switches off after 10 min, unless the page is open. Leave the page open on a computer that doesn't go to sleep. ⚠️ Never tried on a board. Look after 15 min whether the page still shows the charge: `____ %`. The firmware agent will make the board remember the charge when it switches off, before this step. <!-- src: pc_idle.h: web counts as use only with the contactor open; open_limit 10 min -->
+- Below 20 % the limit falls and the contactor opens under load. Start full and **switch the load off after 54 min at the latest** (about 25 % left). That is long enough: the calculated joint temperatures are then within 1 °C of a full discharge. The cells are about 5 °C short of it. <!-- src: 210 Ah x 0.75 / 175 A = 54 min; cad/analysis/heat_path/run175.py: 110.8 against 111.7 °C, cells 44 against 49; EVE PBRI-LF105-D06-01 version E table 12, p. 22: 1C = 210 A for the pair from 0 to 60 °C at 20 % charge or more -->
+
+**Nothing above 175 A, not even for seconds.** The program opens. <!-- src: PC_BURST_CAP_A 175 -->
+
+**Afterwards, in normal use:** every start goes back to 40 A. For more, raise it on the page first, never above the number on the white label. The page would let you go higher; the label is the rule.
 
 ### 13.12 Settings that need the finished pack
 *firmware bring-up notes · 30 min, after 1 h at rest · live: inside the pack only*
@@ -485,7 +521,7 @@ Two of the board's settings can only be measured in the finished pack. Neither c
 Say this to anyone who asks, and don't use the pack as if it weren't true.
 
 - The firmware has never run in a pack. Its limits come from data sheets and simulation.
-- 175 A continuous: designed for and calculated, never run, until 13.11 has passed. A 300 A burst: the first pack program doesn't allow it, whichever limit you choose. Later, likely but not guaranteed by the main fuse, which could open early. <!-- src: docs/power-train.md; MB-21 -->
+- 175 A continuous: designed for and calculated, never run, until 13.11 has passed. A 300 A burst: the first pack program doesn't allow it. Later, likely but not guaranteed by the main fuse, which could open early. <!-- src: docs/power-train.md; MB-21 -->
 - A real short circuit. The contactor may weld before the fuse has cleared it, and close to the main fuse the current may be more than the fuse can break. <!-- src: docs/fuses.md section 7; README GV141 note -->
 - 60 °C, frost, rain, dust, vibration in a car. It isn't waterproof: the grills are open.
 - A drop. The design holds 5 g, about a hard set-down. <!-- src: README "A dropped pack is out of service" -->

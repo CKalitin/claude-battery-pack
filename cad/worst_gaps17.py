@@ -13,6 +13,7 @@ CELL_T = (-0.20, 0.15)                       # one cell against 36.35: thick 36.
 STUD = 0.5                                   # stud weld position on the cell lid, UNCONFIRMED
 sys.path[:0] = [R]
 import bay17 as b
+NA_SL = b.NODE_A_SL                           # the pack - bar's node-A hole is a slot along y (24 Dec)
 P = dict(T1=b.T1, T2=b.T2, FOOT=b.FOOT, M10=(123., -2.), TOP=b.ST_MAIN, M2151=(b.X2151, b.Y2151), NB=b.NODE_B, NA=(-134., -59.), NC=(-45.5, -66.5), SBN=(-45.4, -47.), SBP=(-18.6, -47.),
          S1=b.ST_INV, S2=b.ST_CHG)
 CX = [155.9 - 7.95 - .254 - 18.175 - (7 - k) * 36.604 for k in range(8)]
@@ -41,7 +42,7 @@ def joints(strap=True, swell=0.0, pslot=2.5, stop=b.PL_STOP, aim=3.0):
     r("BFOOT", "PLATE", P["FOOT"], .25); r("INBAR", "BFOOT", P["FOOT"], .3); r("INBAR", "CONT", P["T1"], .3); r("RAIL", "CONT", P["T2"], .3)
     s("CONT", "PLATE", P["T1"], 1.2, 1.2, 1.2)
     r("B2151", "PLATE", P["M2151"], .25); r("RAIL", "B2151", P["M2151"], .265); r("BLK2", "B2151", P["M2151"], .165); J.append(("TH", "BLK2", "RAIL", math.radians(aim)))
-    r("NRAIL", "BNB", P["NB"], .3); r("BNB", "PLATE", P["NB"], .25); r("SHUNT", "BNB", P["NB"], .3); r("SHUNT", "BNA", P["NA"], .3); r("PNEG", "BNA", P["NA"], .3)
+    r("NRAIL", "BNB", P["NB"], .3); r("BNB", "PLATE", P["NB"], .25); r("SHUNT", "BNB", P["NB"], .3); r("SHUNT", "BNA", P["NA"], .3); s("PNEG", "BNA", P["NA"], .3, .3, .3 + NA_SL)
     r("SB", "RAIL", P["SBP"], .15); r("SB", "NRAIL", P["SBN"], .15); r("SB", "PLATE", P["SBP"], .5)
     r("BM10", "PPOS", P["M10"], .265); r("BLK5", "BM10", P["M10"], .165); J.append(("TH", "BLK5", "PPOS", math.radians(15 if not strap else 10)))
     if strap: r("STRAP", "BFOOT", P["FOOT"], .2); r("STRAP", "BLK5", P["TOP"], .3)
@@ -213,7 +214,7 @@ FLOOR = {"bypass": 2.0, "chassis": 3.0, "+ to -": 7.0}       # worst case, no ta
 SEEN = {("bus_mod_pos", "bs2151_stud_0"), ("bus_mod_pos", "bs2151_stud_1")}      # the model's stud ends lie inside the 2151's plastic foot; Blue Sea: isolated studs, may sit on a bus bar. Foot looked at on arrival (docs/build-plan section 4)
 def check(M, J, only=lambda a, b, r: r[1] in FLOOR):
     """rows under their worst-case floor; empty = PASS"""
-    return [q for q in audit(M, J, only, margin=1.0) if q[0] < FLOOR[q[3]] and (q[4], q[5]) not in SEEN]
+    return [q for q in audit(M, J, only, margin=8.0) if q[0] < FLOOR[q[3]] and (q[4], q[5]) not in SEEN]
 
 def controls():
     """must fail: the in-bar of before 24 Dec (1.3 mm). Must pass: the same bar moved 12 mm away, so the check isn't failing everything."""

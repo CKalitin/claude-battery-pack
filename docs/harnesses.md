@@ -20,7 +20,7 @@
 | Vendor | How you order | Range | Notes | Verdict |
 |---|---|---|---|---|
 | **Loombotic** (loombotic.com, YC-backed, US) | **Online harness editor + instant quote**; in practice the guest editor is view-only (2026-11-27: "Couldn't load this harness"), so a price needs a free account, which Chris would create ⚠️; add to cart; or upload a drawing PDF and AI reads it | 32 AWG–4/0, qty 1–10,000+, ~7 days; IPC/WHMA-A-620; **100 % electrically tested**; every order reviewed by an engineer | Verified catalog in the editor (read 2026-11-27): **Molex Mini-Fit Jr (62), Micro-Fit 3.0 (46), Mega-Fit, Amphenol AT/ATM/ATP, Panduit, Phoenix, Alpha Wire**. JST XH/VH, Anderson PP45 and FASTONs are **not** in the verified catalog: they'd be "new custom part" lines (engineering review) ⚠️. Shipping to Canada not stated ⚠️ | **Recommended:** one vendor for signal and power cables (4/0 covers our 10 AWG), true online ordering |
-| **NextPCB cable assembly** (nextpcb.com/cable-assembly-quote) | Online quote tool (estimated price) → sales review within 1 working day. **Live estimate 2026-11-27: $99 for a 300 mm Micro-Fit 2×4 ↔ 2×4, 22 AWG UL1007, the same at qty 1 and qty 5:** a per-design minimum. Service launched 2026-08-14; "Free assembly for 5 pcs" banner ⚠️ terms unread | JST, Molex, Hirose, IDC; MOQ 1 | China. Already our PCB sponsor; could ship with the front board, and may fold into the sponsorship (ask Zep) | **Alternative**, or first choice if Zep includes harnesses |
+| **NextPCB cable assembly** (nextpcb.com/cable-assembly-quote) | Online quote tool (estimated price) → sales review within 1 working day. **Live estimate 2026-11-27: $99 for a 300 mm Micro-Fit 2×4 ↔ 2×4, 22 AWG UL1007, the same at qty 1 and qty 5:** a per-design minimum. Service launched 2026-08-14; "Free assembly for 5 pcs" banner ⚠️ terms unread | JST, Molex, Hirose, IDC; MOQ 1 | China. Already our PCB sponsor; could ship with the front board, and may fold into the sponsorship (ask their sponsorship contact) | **Alternative**, or first choice if the sponsorship includes harnesses |
 | PCBWay | "Cable Wire Harness Assembly" as an add-on to a PCB/PCBA order; price after file review | — | Natural bundle with the BMS PCBA if it stays at PCBWay | Alternative |
 | CurrentConnected (custom battery cables) | Online builder | **6 AWG–4/0 only** | Our DC leads are 10 AWG | ✗ gauge |
 | Molex off-the-shelf Micro-Fit cable assemblies (Digi-Key) | Catalog | Fixed lengths, straight-through | Only fits harnesses with Micro-Fit at both ends; we have none | ✗ not useful here |
@@ -50,10 +50,10 @@
   3. inverter DC set: P3, P4 with PP45;
   4. mains set: A1, A2, A3.
 
-  Add the fan pigtail as a 5th small line, or buy a fan that already has an XH plug. That's **≈ 5 × $99 ≈ $500 at NextPCB** list (or $0 if Zep sponsors). Loombotic is unpriced until there's an account.
+  Add the fan pigtail as a 5th small line, or buy a fan that already has an XH plug. That's **≈ 5 × $99 ≈ $500 at NextPCB** list (or $0 if NextPCB sponsors). Loombotic is unpriced until there's an account.
 
 **Plan:**
-- Order every harness below as one Loombotic order, or one NextPCB order if Zep covers it, after tower17 fixes the lengths.
+- Order every harness below as one Loombotic order, or one NextPCB order if the sponsorship covers it, after tower17 fixes the lengths.
 - The vendor procures the device-side parts it terminates: GV14 (if consigned, ship it), Sunon fan, relay receptacles, PP45, JST housings, the right-angle C13.
 - ⚠️ Get a live quote from the editor once lengths are final. The price is unknown today.
 
@@ -76,7 +76,7 @@ Coordinates are option D (x front +, y, z up; mm). BMS connectors (pcb lane):
 **BMS-connector facts:**
 - **Insulation OD:** Mini-Fit Jr 5556 crimps take a larger insulation OD than Micro-Fit (≤ 1.85 mm); check the 39-00-0038 drawing before choosing 18 AWG wire ⚠️. The modelled 18 AWG is thin-wall (1.85 mm).
 - Mated height **13.8 mm** (55690002-SD): the board was lowered 2 mm (1 mm standoffs) so plugs clear the lid by 2.1 mm.
-- **Box-air NTC: no separate probe** (dropped 2026-12-16 (pcb): the production BMS board (PCBWay YD1870679) has headers J1–J8 only; Chris, 30 Nov (pcb B31): "Sensor on board taking over is good", so box air is sensed by the on-board TH1301 at the board's top edge, under the lid; firmware's thermostat reads TH1301). The TEWA TT02-10KC8-T105-1500 probe (picked 2026-12-15, cable C18 in pcb rev V) is dropped with J9. Losing options as recorded 2026-12-15 kept below for reference:
+- **Box-air NTC: no separate probe** (dropped 2026-12-16 (pcb): the production BMS board (PCBWay) has headers J1–J8 only; Chris, 30 Nov (pcb B31): "Sensor on board taking over is good", so box air is sensed by the on-board TH1301 at the board's top edge, under the lid; firmware's thermostat reads TH1301). The TEWA TT02-10KC8-T105-1500 probe (picked 2026-12-15, cable C18 in pcb rev V) is dropped with J9. Losing options as recorded 2026-12-15 kept below for reference:
   **Box-air NTC = TEWA TT02-10KC8-T105-1500** (picked 2026-12-15; 10 k ±1 %, B25/85 3435 K ±1 %, Ø5 × 20 TPE tip, 2 × AWG24 TPE leads 1.5 m; TEWA Rev 00 24.09.2015 p. 1; DigiKey 1912-1041-ND, USD 4.75). AWG24 is in the Mini-Fit Jr 39-00-0038/0039 range (18–24 AWG, insulation Ø1.30–3.10, Molex part datasheet 09/14/2022), so no splice: cut to 200 mm, strip the jacket, crimp. ⚠️ Single-core insulation OD unpublished: measure ≥ 1.30 mm before crimping. Losing options: Vishay NTCLE413E2103F102L (AWG30, needs a splice), TE GA10K3435STM010 (AWG24 zipcord, USD 15.61, 1 m), TEWA TT0P (AWG26, needs 39-00-0047, bare copper cap inside the pack).
 - **GV14 coil:** Sensata forbids an external diode (internal TVS; X2 can reach B+ + 55 V at turn-off). The board uses 100 V FETs; the harness wire must be ≥ 100 V rated (any normal hook-up wire is).
 
@@ -269,7 +269,7 @@ P1b and P3 run on the deck-2 shelf; ties every 50 mm. ties modelled (`cad/ties17
 - ✓ tower17 routed every harness (2026-11-27). Next: regenerate the vendor drawings with the CAD lengths, then re-quote.
 - ✓ Cable ties modelled (`cad/ties17.py`, 20): 3 loops through deck-2 hole pairs, the rest bundle ties. Single leads (H2b, H5, PE) carry none.
 - Chris: the existing shunt harness, its far-end connector and length (H1).
-- Chris: vendor. Loombotic ≈ $2,245 vs NextPCB ≈ $495 (estimate, or $0 if Zep sponsors) vs PCBWay (unquoted).
+- Chris: vendor. Loombotic ≈ $2,245 vs NextPCB ≈ $495 (estimate, or $0 if NextPCB sponsors) vs PCBWay (unquoted).
 - **H7 antenna is on the lid** (Chris, 24 Dec, MB-53; in the CAD since 24 Dec): jack at (x 56, y −47). Route 285 mm from the U.FL: over the board to a coil of 3.1 turns, R 9 mm, hanging straight under the jack; at least 2.3 mm to every part, 11 mm to the nearest pack+ metal (2151 stud). One cable tie (C5) holds the coil; it is snipped when the lid comes off. Conditions, agreed with pcb:
   - The coax shield is pack-. Tie the slack so no loop can reach pack+ metal (2151, contactor) or the hot fuse body, lid on or off. Coil R 7.5 mm or more.
   - Tie point on the board side near the ESP32, so a pull never reaches the U.FL (about 30 matings ⚠️). Tie to jack: long enough to lay the lid beside the pack or stand it on edge; if 300 mm is not enough, take the outer nut off and leave the jack on its cable.

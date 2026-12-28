@@ -5,6 +5,14 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+/* B+ for every comparison with LOAD+: the sum of the cells (TI: +-10 mV each), never the BQ's stack reading 0x34 (+-0.5 V, like LOAD+ itself). -1 = a cell has no reading:
+   0 or less, or over what the BQ measures (TRM 4.1: 5.5 V). A missing cell would make the sum small, and a small B+ makes "LOAD+ has reached B+" true: the caller must fail then */
+static inline int st_bplus_mv(const int c[4]) { int s = 0; for (int i = 0; i < 4; i++) { if (c[i] <= 0 || c[i] > 5500) return -1; s += c[i]; } return s; }
+/* The sum is only as good as every single cell, so it must agree with the stack reading. TI's limits (SLUSE13B): stack +-500 mV, cells 4 x +-10 mV, rounding 10 mV: 550 mV with the pack
+   at rest (570 below 0 and above 60 C, +-15 mV each there), so 600. A cell wrong by 1.15 V or more is always seen, with an exact stack reading from 0.6 V. With current the two also differ because they are read up to 252 ms apart */
+#define ST_SUM_GAP_MV 600
+static inline bool st_sum_ok(int bp, int stack) { return bp >= 0 && bp - stack <= ST_SUM_GAP_MV && stack - bp <= ST_SUM_GAP_MV; }
+static inline int st_bref_mv(const int c[4], int stack) { const int bp = st_bplus_mv(c); return st_sum_ok(bp, stack) ? bp : stack; }   /* where a wrong cell must not decide: the stack reading then */
 #define ST_PUMP_REARM_MS 20   /* precharge pump re-arm, for the self-test and the core (PC_PUMP_REARM_MS, asserts in pack_core.h). A burst lasts 45 ms and nothing is queued behind it:
                                  at 40 (until 2026-12-24) one late 10 ms tick left a gap in the pump, at 30 two did. A multiple of 10: the self-test counts 10 ms steps */
 
@@ -18,7 +26,7 @@ typedef enum {
 } st_id_t;
 
 /* latched fault codes; the first one wins and stays */
-typedef enum { E_NONE = 0, E_BOOT, E_OTP_REG2, E_OTP, E_RANGE, E_REG2, E_GV14, E_RLY, E_GPO, E_PRE, E_LED, E_INV, E_I1R, E_IMD, E_X2, E_WELD, E_BQ, E_SPI, E_PUMP, E_SHUNT, E_OC, E_PRE_OPEN, E_CLOSE, E_DROP, E_TEMP, E_CHG, E_COUNT } st_code_t;
+typedef enum { E_NONE = 0, E_BOOT, E_OTP_REG2, E_OTP, E_RANGE, E_REG2, E_GV14, E_RLY, E_GPO, E_PRE, E_LED, E_INV, E_I1R, E_IMD, E_X2, E_WELD, E_BQ, E_SPI, E_PUMP, E_SHUNT, E_OC, E_PRE_OPEN, E_CLOSE, E_DROP, E_TEMP, E_CHG, E_GV_CHG /* no fault: the GV14 opened against charge current (core/pc_lock) */, E_STEP /* no fault: the first-use step changed; v = new, old, 1 = by a restart */, E_COUNT } st_code_t;
 
 typedef enum { OUT_GV14_EN = 1, OUT_DDSG_HI = 2, OUT_CHG_RLY_EN = 4, OUT_DCHG_HI = 8, OUT_Q901 = 16, OUT_PUMP_RUN = 32, OUT_PUMP_STATIC = 64 } st_out_t;
 typedef enum { IN_SNS_GV14 = 1, IN_SNS_RLY = 2, IN_LED_FLT_N = 4, IN_INV_STATE = 8 /* set = INV_STATE pin LOW = K1101 SET = inverter remote OFF (inverter-remote.md) */, IN_GV14_EN_RB = 16 } st_in_t;
@@ -47,6 +55,7 @@ typedef struct {
     void (*led)(void *, bool en, bool frames);                              /* LED rail enable; frames = stream data (a black frame first, always) */
     bool (*shunt)(void *, int *ma, bool *oc);                               /* false = no valid frame (CRC-8) */
     void (*bq_shutdown)(void *);                                             /* optional: RST_SHUT high > 1 s (spec 5, E_X2); the ESP32 may lose its rail during it */
+    bool (*cfg_mode)(void *);                                                /* optional: the BQ says it is in CONFIG_UPDATE (Battery Status 0x12 bit 0): it answers with valid CRC, but measures and protects nothing (TRM 7.6) */
 } st_hal_t;
 
 typedef struct {

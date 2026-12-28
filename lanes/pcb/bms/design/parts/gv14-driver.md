@@ -90,14 +90,14 @@ Q801 (upper) source = lower drain, ≈ 0.1 V at pick-up → V_GS ≈ 4.9 V ✓.
 | +5 V lost | U801 and U1001 have no supply, gates pulled low | open ✓ ⚠️ bench the ramp down |
 | BQ alive, ESP32 silent | as the ESP32 left them | **stay closed**: the BQ's host watchdog is off (`Enabled Protections C` = 0x00). `Auto Shutdown Time` does not help: it only acts if there was no valid communication since the wake |
 
-**Proposed: BQ host watchdog (HWD), ⚠️ not adopted, not tested.** TRM §5.2.16: no communication for the set time is a fault that turns off DSG and CHG.
+**BQ host watchdog (HWD): chosen by ops on 24 Dec 2026 (FW-9; Chris can overrule), ⚠️ not tested.** Not in the OTP table until bench check 23 has passed; no added chip unless it fails. TRM §5.2.16: no communication for the set time is a fault that turns off DSG and CHG.
 - `Enabled Protections C` 0x9263: 0x00 to **0x02** (HWDF). `HWD Delay` 0x92B2, 2 bytes: 60 s default to **2 s** (firmware polls every 100 ms).
 - The two action masks already include HWDF by default: `CHG FET Protections C` 0x9267 = 0x56, `DSG FET Protections C` 0x926B = 0xE2. Read them back.
 - Works from RAM for a trial, then OTP. No board has been programmed yet.
 - ⚠️ Bench: that HWDF drives the DDSG and DCHG **pins**. TRM §6.7 says they follow faults that would disable DSG and CHG, but names no HWD example.
 - It recovers when valid communication returns. So the firmware must set GV14_EN and CHG_RLY_EN low **before its first SPI transfer**, or the contactor closes again without precharge.
 - **Coming back:** TI gives no time for the HWD recovery (§5.2.16: "when valid communications are received"). Its timing table (§6.9, Table 6-9) says protection recovery is checked once a second and Alarm Status every 250 ms in NORMAL mode, so expect up to about 1.25 s ⚠️ bench 23. The ALERT latch does **not** clear by itself: bit 15 (SSBC) of Alarm Status is in the default mask 0xF800, latches when HWDF sets, and stays until the host writes a 1 to it (0x62).
-- **Firmware's answer (24 Dec, from its code, not tested):** while closed the BQ is never silent for more than about 0.1 s, so 2 s has room. But HWDF would latch E_BQ today and can already be set at start-up, so firmware must handle it first. Chris decides; order after a yes: firmware, RAM trial (bench check 23), then the OTP rows.
+- **Firmware's answer (24 Dec, from its code, not tested):** while closed the BQ is never silent for more than about 0.1 s, so 2 s has room. But HWDF would latch E_BQ today and can already be set at start-up, so firmware must handle it first. Order: firmware, RAM trial (bench check 23), then the OTP rows.
 - Not covered: an ESP32 that still talks to the BQ but decides wrongly; the BQ in CONFIG_UPDATE (it stops monitoring); Q802 or U802 failed on.
 
 **Hardware fallback if the bench says no:** TI TPS3828-33 (SOT-23-5, open-drain reset, watchdog 0.9 / 1.6 / 2.5 s, SLVS165O): RESET to EN (TP501), WDI to spare GPIO40 or 42, plus 3V3 and GND. Four wires, no track cut. A floating WDI is ignored, so download mode should still work ⚠️. An AC-coupled pump on both enables needs about 5 parts and a cut track per channel, and a Schmitt-input buffer in place of the LV1T34: not recommended.
@@ -143,3 +143,39 @@ Fan CFM-8015CF-130-301 between J4 pin 1 (+BATT, behind F201) and pin 2 (GV14_X2)
 | Other outputs | none that fits: J205 and J202 are 5 V, J206 pin 3 is the charger relay |
 | New risk | ⚠️ the black lead is X2. If it touches pack −, the contactor closes and neither Q801 nor Q802 can open it. No fuse helps |
 | Fan on LOAD+ instead | ⚠️ 0.17 to 0.26 A through R911 (10 Ω) is 1.7 to 2.6 V, and firmware wants LOAD+ within 1.0 V of B+: precharge would time out |
+
+## 13. Breaking charge current, against the marked direction (24 Dec 2026, asked by `firmware`)
+- **Sensata gives no number for A2 to A1.** Its cycle curve is for A1(+) to A2(-); for the other direction it says there are cases where it will break, and to ask GIGAVAC (rev 28-Apr-2022, application notes). Making and carrying: direction doesn't matter.
+- Rated direction for comparison: about 800 000 cycles at 20 A (read off the 24 V curve, p. 2, interpolated).
+- **Why 20 A of charge current should be mild ⚠️ (reasoning, not tested):** once open, the contacts see charger minus battery, not 14 V: about 1 to 2 V at the charger's set 14.4 V, at most about 10 V (20 V highest charger trip, 10 V lowest pack). That is under the roughly 12 V a contact arc usually needs. The energy left in 27 µH, the maker's test limit, is about 5 mJ at 20 A.
+- So: acceptable as a rare fallback when the charger relay hangs, not as the normal way to stop a charge. No test (check 33 withdrawn, below). Firmware's reviewer agrees with the voltage and the energy (24 Dec); the wait stays 0.07 s.
+- **Opening the GV14 doesn't make the output dead.** With a welded charger relay, LOAD+, the outlet and the inverter stay live from the charger. Only the mains plug ends that.
+- **It isn't only the hung relay:** a relay fault (`E_RLY`) and the temperature trips (T1, T2) drop both outputs at once, so the GV14 may also be the one that breaks the charge current then.
+- **The readback can mislead:** an open wire to the relay's coil also reads as "driven", because nothing on the board pulls that node up (the same is true of the GV14's X2).
+- **No answer from GIGAVAC on file** (repo, private notes and mail searched, 24 Dec). Nobody has asked them yet.
+- **Why no test (24 Dec, with `main-battery`):**
+  - Voltage left to hold an arc: 14.4 V charger setting minus the pack, so at most 4.4 V with a 10 V pack. Worst case 20 V (top of the charger's trip band) minus 10 V = 10 V, and only for a moment.
+  - Lowest voltage that holds an arc: fine silver 12 V, silver cadmium oxide 10 V (TE, [contact arcing](https://www.te.com/en/products/relays-and-contactors/electromechanical-relays/intersection/contact-arc-phenomenon.html) and [contact life](https://www.te.com/en/products/relays-and-contactors/electromechanical-relays/intersection/relay-contact-life.html); ⚠️ read through a page summary, for ordinary relays). ⚠️ Sensata doesn't give the GV14's contact material or its gas.
+  - The wiring's stored energy can still draw a short arc: 27 µH × 20 A / (10 V − 4.4 V) is about 0.1 ms. The direction of the current matters for blowing out a lasting arc, and here there is none to blow out.
+  - The worst case has no margin against the 10 V figure. Accepted because it needs a hung relay and the charger at its trip limit together, and the result would be contact wear, not a contactor that can't open ⚠️ (judgement).
+- **LOAD+ after such an opening is not measured either ⚠️.** The charger is meant to settle at 14.4 V, but MEAN WELL gives no overshoot. Bounds: its trip at 16 to 20 V, which latches off (NPB-360 sheet 2026-07-06); the inverter switches off at 16.5 ± 0.3 V (NTS-400P sheet), and what its input survives above that isn't published; on the board D902 clamps from 16.7 to 18.5 V behind F202 (2 A). Any later test: charger and a separate 12 V battery on the bench, never the pack.
+
+## 14. Measuring the contacts with the GV14 out of the pack (24 Dec 2026, asked by `firmware` and `main-battery`)
+Only after the GV14 has opened against charge current (§13). In the pack, A1 and A2 can't be reached safely with current flowing (`main-battery`). A new contactor is measured the same way before it goes in. ⚠️ Written from the sheet, not tried.
+
+**Two sources, not one:**
+- Contacts: the plan's bench supply (Korad KA3010D, 10 A), directly across A1 and A2.
+- Coil: a 12 V DC adapter, 5 A or more. **Not on the plan; buy it only if this ever happens.**
+- **Why not one supply with a load resistor:** the supply gives 10 A in all and the coil takes 0.23 A of it, so the contacts stay under 10 A; it needs a load of about 125 W that isn't on the plan; and if the supply reaches its limit its voltage drops, the coil may let go, and the contacts open under current.
+- With the supply set to 2 V there is far too little voltage for an arc, whatever goes off first.
+
+**Steps**
+1. The GV14 alone on the bench, nothing else on its studs. Korad off, set to **2 V, 10 A**.
+2. Korad to A1 (+) and A2 (−) with ring lugs under nuts. The meter's two clips go on the **bare stud ends**, not on the lugs or nuts. Meter on its mV range.
+3. Adapter into the mains first, then clip it to the coil: red to +, black to −. The coil must get its voltage at once, not as a slow rise (sheet, note 7). It clacks.
+4. Korad still off: write down the mV (zero reading).
+5. Korad on. It must show 10 A at well under 2 V. If it sits at 2 V, the contacts are open or a lug is loose.
+6. After about 10 s write down mV and A. **Korad off**, then the coil off.
+7. Do it three times. The value is mV minus the zero reading, divided by A. Type in the highest.
+
+**Limit:** 0.40 mΩ, so 4.0 mV at 10 A (sheet: 0.4 maximum, 0.3 typical; above the maximum it counts as worn out). Above it: new contactor. Under 0.05 mΩ: the clips aren't on both studs. A meter error of 0.5 mV is 0.05 mΩ here, so a value of 0.35 to 0.40 is a pass with no margin: measure again with another meter, or replace it.

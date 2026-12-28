@@ -201,7 +201,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 | 14 | the contactor's coil was still driven, or current flowed, after opening | a shorted driver, or welded contacts | can't be cleared by the button. The board shuts itself off. Loads off, wall cord out, open the pack, strap out. Check the contactor as in 14.5, line 2 |
 | 15 | current flows with everything open | **welded contactor**, or another source on the DC outlet | unplug the outlet with the load off. SB175 still at pack voltage: welded. Strap out |
 | 16 | the cell-monitor chip tripped | a pair under 2.78 V, a short, or heat | clears only once every pair is at 3.00 V or more. See "empty pack" below |
-| 17 | the board can't read the cell-monitor chip | board | off, on. Comes back: section 7 |
+| 17 | the board can't read the cell-monitor chip, or the four pairs added up and the chip's own pack voltage are over 0.6 V apart | the page's words say which. Apart: a tap wire or J1. Under load ⚠️ perhaps the inverter's ripple | not readable: off, on; comes back: section 7. Apart: contactor open, each pair with the meter against the page, then J1 and the tap screws <!-- src: pack_core.h PC_TXT_SUM; firmware 2153 --> |
 | 18 | the precharge gate supply | board | section 7 |
 | 19 | current sensor lost | shunt lead or the shunt's own board | open, shunt plug and lead. The pack doesn't close without it |
 | 20 | the shunt reports overcurrent | a very big load or a short | unplug everything before you clear. Look at the load's cable |
@@ -225,6 +225,10 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 | self-test not passed | it's still running, or the outlet holds charge | wait 5 min, loads unplugged |
 | BQ safety status not clear | the chip has tripped | fault 16 |
 | no BQ sample | the chip isn't answering | fault 17 |
+| 8 h of charging without getting full: stopped | the charge took too long, or several charges together did | 13.8, "The pack stops after 8 h" |
+| Not closed: the pack may have been charging when it switched off | you switched off during a charge, and the board first has to see that the charger's relay really opened | cord out of the wall, wait 5 s, press again. With the cord in it takes 17 to 48 s ⚠️ (simulated). Still not: leave the cord out up to 15 min, then press |
+| Don't use the pack. The contactor opened under charge current | the charger's relay was stuck when the contactor opened | cord out of the wall. 14.12 |
+| Store a measurement | the pack opened five times on a fault or a restart while charging. The relay was fine, and nothing is locked | at the next service, measure as in 14.12 |
 
 <!-- src: pack_core.c close refusals; limits PC_CELL_LO_MV 3000, PC_CELL_HI_MV 3600, PC_MIN_STACK_MV 10500, PC_IDLE_MA 2000, PC_LOAD_OVER_MV 300 -->
 
@@ -237,11 +241,12 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 | Front black after a full charge too | one pair stopped the charge | page shows one pair ahead | several full charges. It balances slowly, about 42 h per 1 % |
 | Page gone, pack still running | phone changed its Wi-Fi, or you're too far | press: the display lights | go nearer. The button always works |
 | It switched off by itself | 60 min without a load, or 10 min open | nothing in the page's last fault | press. If you **don't know why** it opened: check the 50 A fuse first, 14.3 |
-| Contactor opens under load, no fault | a pair under 2.90 V for 5 s, or more current than the limit the page shows | page, last pair voltages | charge it, or a smaller load |
+| Contactor opens under load, no fault | more current than the step for 2 s (40 A after every start), or a pair under 2.90 V for 5 s | page: the current step, last pair voltages | a smaller load, or raise the step as in 13.11, never above the white label. Or charge it |
 | Outlet dead, DC outlet works, no fault | the firmware hasn't switched the inverter on, or the inverter's own protection | 13.5 | unplug the load, contactor open for 10 min, close again |
 | Lamp flickers or stays off | the inverter's saving mode | a bigger load works | use a bigger load |
 | Inverter stops after a while | too hot | probe or hand: lid hot at the DC end | cool down, stay under 250 W |
 | Wall cord in, nothing charges | contactor open; or full; or cells under 4 °C or over 48 °C; or a stop in the last 10 min | page | close the contactor, wait 10 min |
+| The page asks for the contactor's voltage drop and nothing closes | the contactor opened against charging current, because the charger's relay was stuck | the page | wall cord out, don't use the pack, 14.12 |
 | Relay clicks, no current | 30 A fuse, or charger's switch | page: "AC lost? re-checking" | 14.4 |
 | Charging pauses and starts | board over 45 °C | page | more air. It goes on by itself under 40 °C |
 | Breaker or GFCI trips | mains to earth | only with the cord in | don't try again. 12.17 and 12.18 |
@@ -291,3 +296,48 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 2. Only splashed: open it to line 13 of 14.1, dry it for days without heat, and repeat 12.16 to 12.18 before any wall. ⚠️ Our own rule.
 
 **Check:** you know the cause. If you don't, the pack stays off.
+
+### 14.12 The page asks for the contactor's voltage drop
+*own step · 300 min, a guess ⚠️ · live: cell bars, pack bars, main fuse block's lower face; on the bench 12 V on the coil*
+
+**When:** the contactor opened while the charger was still pushing current, because the charger's relay was stuck. The page locks the pack until you type in a measured value. <!-- src: firmware 2085, 2096; gv14-driver.md section 13 -->
+
+**Why:** opening against current wears its contacts, and worn contacts get hot. In the pack its studs can't be reached safely with current flowing, so it comes out.
+
+**Have ready:** a 12 V DC adapter, 5 A or more ⚠️ **not in the orders, buy it now**; bench supply; two ring lugs M8 on thick leads; multimeter with a mV range and two small clips; two solder sleeves as in 6.25. <!-- src: gv14-driver.md section 14 -->
+
+**Second person:** in the room while the pack is open.
+
+**Take it out**
+
+1. Open the pack to line 13 of 14.1. The strap is out, J1 to J7 are out, every live part is covered.
+2. Take the parts out in the reverse order of section 11, from 11.20 back to 11.7: leads, relay, deck 2, main fuse block, main − joint, power bay. **Before each one, meter from it to pack minus.** The contactor's two nuts are under the bay plate; that's why the bay has to come out. <!-- src: 9.16 line 5 -->
+3. Cover the main fuse block's bolt and the main − bolt at once, each with its own cap.
+4. Cut the contactor's own two leads beside the solder sleeves, on the cable's side. Undo its two nuts in turns. Lift it out.
+
+**Measure it, on the bench, nothing else on its studs**
+
+5. Bench supply off, set to **2 V, 10 A**. Its leads to A1 (+) and A2 (−) with the ring lugs under nuts.
+6. The meter's clips on the **bare ends of the studs**, not on lugs or nuts. Range: mV.
+7. Adapter into the wall first, **then** clip it to the contactor's own leads, red to plus, black to minus. It must get its voltage at once. One clack.
+8. Bench supply still off. Zero reading: `____ mV`
+9. Bench supply on. It shows 10 A at well under 2 V. Wait 10 s: `____ mV` at `____ A`
+10. Bench supply **off first**, then the adapter off.
+11. Repeat lines 7 to 10 twice. Each time: the reading less its zero, divided by the amperes. Keep the highest: `____ mΩ`
+
+**Check:** at most **0.40 mΩ**, which is 4.0 mV at 10 A. A new one has about 0.30. <!-- src: Sensata GV14 sheet: contact resistance 0.3 typ, 0.4 max -->
+**If it's wrong:**
+- Above 0.40: worn out. Fit a new one, and measure it the same way before it goes in.
+- 0.35 to 0.40: it passes with nothing to spare. Measure again with another meter, or replace it.
+- Under 0.05: the clips aren't on both studs.
+- The supply sits at 2 V: the contacts are open, or a lug is loose.
+
+**The charger relay has to go too.** Its contact stuck, and that is what caused this. Fit a new one and test it as in 8.7. ⚠️ No spare in the orders.
+
+**Put it back**
+
+12. Contactor onto the bay as in 9.16, splice its leads as in 6.25, bay checked as in 9.19.
+13. Section 11 again from 11.7, with every check in it. Then section 12, from 12.1 on.
+14. On the page: Pack control, "Unlock the contactor". Type in the millivolts (the reading less its zero) and the amperes, from the run with the highest result. It takes 9.5 to 40 A and 0.05 to 0.40 mΩ. Then "Yes, store it". The lock clears. <!-- src: pc_webctl.c WC_R_AMPS, WC_R_METER, WC_R_OHMS; dashboard dialog unlock -->
+
+**Stop if:** the contactor doesn't open every time in lines 7 to 10. Don't build it in, whatever the value says.

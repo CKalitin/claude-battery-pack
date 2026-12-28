@@ -37,7 +37,7 @@ static void rules(void) {
         v = base[c - 1]; v.off_pending = true; T(wc_check(&v, (wc_cmd_t)c) == WC_R_OFF, "off pending: refused");
         v = base[c - 1]; v.job = true; T(wc_check(&v, (wc_cmd_t)c) == WC_R_JOB, "self-test running: refused");
     }
-    v = ready(); T(wc_check(&v, WC_NONE) == WC_R_BAD && wc_check(&v, (wc_cmd_t)9) == WC_R_BAD, "unknown command");
+    v = ready(); T(wc_check(&v, WC_NONE) == WC_R_BAD && wc_check(&v, (wc_cmd_t)(WC_AGAIN + 1)) == WC_R_BAD, "unknown command");
     for (int r = 0; r < WC_R_COUNT; r++) { const char *s = wc_ref_name((wc_ref_t)r); T(s[0] != '?' && !strchr(s, '"') && !strchr(s, '\\'), "every reason named, safe inside JSON"); }
     v = faulted(E_PRE); v.st_latched = true; v.st_fault = E_SPI; { char s[WC_SEEN_LEN]; wc_seen(&v, s); T(!strcmp(s, "E_PRE-E_SPI"), "both latches named, the core's first"); }
     { char s[WC_SEEN_LEN]; v = latched(E_SPI); wc_seen(&v, s); T(!strcmp(s, "none-E_SPI"), "the self-test latch alone"); v = faulted(E_PRE); wc_seen(&v, s); T(!strcmp(s, "E_PRE-none"), "the core's alone"); v = ready(); wc_seen(&v, s); T(!strcmp(s, "none-none"), "none");
@@ -164,7 +164,7 @@ static pc_out_t tick(st_btn_ev_t e) {
 static void reset(void) {
     pc_init(&core); memset(&ex, 0, sizeof ex); memset(&rep, 0, sizeof rep); for (int i = 0; i < ST_COUNT; i++) rep.r[i] = ST_PASS;
     ct = (ctl_t){.h = &hal0, .r = &rep, .core = &core, .wc = &ex};
-    in = (pc_in_t){.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 0, .shunt_ok = true, .cell_dc = {250, 250, 250, 250, 250}, .board_dc = 300, .soc_pct = -1, .selftest_ok = true, .k1101_fitted = false};
+    in = (pc_in_t){.now_ms = 100000, .sample_ok = true, .cell_mv = {3300, 3300, 3300, 3300}, .stack_mv = 13200, .load_mv = 0, .shunt_ok = true, .cell_dc = {250, 250, 250, 250, 250}, .board_dc = 300, .step_a = 175, .soc_pct = -1, .selftest_ok = true, .k1101_fitted = false};
     tick(BTN_NONE);
 }
 static bool ask(wc_cmd_t c, const char *seen) { return wc_arm(&ex, c, seen, K, in.now_ms) == WC_OK && wc_confirm(&ex, c, K, in.now_ms) == WC_OK; }
@@ -302,4 +302,36 @@ static void no_override(void) {   /* ctl_close_allowed(): B31 can't be switched 
     r.r[ST_P1] = r.r[ST_P2] = r.r[ST_P3] = r.r[ST_P4] = ST_NOT_TESTED; st_hal_t h; memset(&h, 0, sizeof h); h.button_held = held;
     T(st_close_allowed(&h, &r), "with a held button the B31 override would apply"); T(!ctl_close_allowed(&h, &r) && !r.override_used, "the shared gate hides the button");
 }
-int main(void) { rules(); text(); counter(); codes(); pend(); merge(); with_core(); lid_button(); holds(); taps(); trace(); no_override(); printf("webctl: %d checks, %d failures\n", n, f); return f != 0; }
+static wc_ref_t um(wc_view_t v, uint32_t uv, uint32_t ma) { wc_t w; memset(&w, 0, sizeof w); wc_step(&w, &v, 1000); return wc_arm_v(&w, WC_UNLOCK, "LOCKED", uv, ma, K, 1000); }
+static void lock(void) {                                             /* the contactor's lock (core/pc_lock, round 6 N) */
+    wc_view_t v = ready(); T(wc_check(&v, WC_UNLOCK) == WC_R_NOT_LOCKED, "nothing locked: no unlock"); v.locked = v.measure = true;
+    T(wc_check(&v, WC_CLOSE) == WC_R_LOCK && wc_check(&v, WC_UNLOCK) == WC_OK, "locked: no close, unlock may be asked");
+    v.cls = WC_S_FAULT; v.core_fault = E_RLY; T(wc_check(&v, WC_UNLOCK) == WC_OK && wc_check(&v, WC_CLEAR) == WC_OK && wc_check(&v, WC_CLOSE) == WC_R_LOCK, "with a fault: both may be asked, each for itself");
+    for (int k = WC_S_CLOSING; k <= WC_S_OPENING; k++) { v = ready(); v.locked = v.measure = true; v.cls = (wc_cls_t)k; T(wc_check(&v, WC_UNLOCK) == WC_R_ACTIVE, "no unlock with the contactor in use"); }
+    v = closed(); v.locked = v.measure = true; T(wc_check(&v, WC_OPEN) == WC_OK, "locked while closed: open still works");
+    v = ready(); v.locked = v.measure = true; v.ota_busy = true; T(wc_check(&v, WC_UNLOCK) == WC_R_OTA, "update running"); v.ota_busy = false; v.off_pending = true; T(wc_check(&v, WC_UNLOCK) == WC_R_OFF, "switching off"); v.off_pending = false; v.job = true; T(wc_check(&v, WC_UNLOCK) == WC_R_JOB, "self-test"); v.job = false;
+    T(wc_cmd_parse("unlock") == WC_UNLOCK, "its name");
+    T(um(v, 4000, 10000) == WC_OK && um(v, 500, 10000) == WC_OK && um(v, 4001, 10000) == WC_R_OHMS && um(v, 499, 10000) == WC_R_METER && um(v, 0, 10000) == WC_R_METER && um(v, 3000, 9499) == WC_R_AMPS && um(v, 3000, 9500) == WC_OK && um(v, 3000, 40000) == WC_OK && um(v, 3000, 40001) == WC_R_AMPS, "0.05 to 0.40 mOhm at 9.5 to 40 A, judged before a code is given");
+    wc_t w; memset(&w, 0, sizeof w); wc_step(&w, &v, 1000); T(wc_arm_v(&w, WC_UNLOCK, "READY", 3000, 10000, K, 1000) == WC_R_SEEN && wc_arm_v(&w, WC_UNLOCK, NULL, 3000, 10000, K, 1000) == WC_R_SEEN, "the page must have shown the lock"); T(wc_arm(&w, WC_UNLOCK, "LOCKED", K, 1000) != WC_OK, "no numbers: no code");
+    T(wc_arm_v(&w, WC_UNLOCK, "LOCKED", 3000, 10000, K, 1000) == WC_OK && wc_confirm(&w, WC_CLOSE, K, 1000) == WC_R_CODE && wc_confirm(&w, WC_UNLOCK, K, 1000) == WC_OK && wc_step(&w, &v, 1010) == WC_UNLOCK && w.a == 3000 && w.b == 10000, "armed, confirmed, taken, with its numbers");
+    wc_view_t x = {0}; wc_update(&x, ready(), false); const uint32_t e = x.epoch; wc_view_t l = ready(); l.locked = true; wc_update(&x, l, false); T(x.epoch == e + 1, "a lock kills an armed close"); l.measure = true; wc_update(&x, l, false); T(x.epoch == e + 2, "so does a measurement coming due"); { wc_view_t y = ready(); y.measure = true; T(wc_check(&y, WC_UNLOCK) == WC_OK && wc_check(&y, WC_CLOSE) == WC_OK, "due after five healthy openings: taken without a lock, closing goes on"); y.measure = false; y.locked = true; T(wc_check(&y, WC_UNLOCK) == WC_R_NOT_LOCKED, "nothing due: refused"); }
+    uint32_t q = 7; static const struct { const char *s; uint32_t v; } G[] = {{"4", 4000}, {"4.05", 4050}, {"4,05", 4050}, {"0.4", 400}, {"10", 10000}, {"999999.999", 999999999}, {"0", 0}, {"04.5", 4500}};
+    for (size_t i = 0; i < sizeof G / sizeof *G; i++) T(wc_milli(G[i].s, &q) && q == G[i].v, "a plain number");
+    q = 7;
+    static const char *const B[] = {"", ".", ".5", "4.", "4.0505", "-4", "+4", " 4", "4 ", "4e1", "4.0.5", "4,0,5", "1000000", "0x4", "nan"}; for (size_t i = 0; i < sizeof B / sizeof *B; i++) T(!wc_milli(B[i], &q) && q == 7, "not a plain number");
+    T(!wc_milli(NULL, &q), "none");
+}
+static wc_ref_t sm(wc_view_t v, int from, uint32_t ma) { v.step_a = from; return wc_numbers(&v, WC_STEP, 0, ma); }
+static void step_again(void) {                                       /* first-use step and "charge again" (round 6 C, D) */
+    wc_view_t v = ready(); v.step_a = 40; v.soc_pct = 50; v.t_min_dc = 200; static const int S[] = {40, 80, 120, 150, 175};
+    for (int i = 0; i < 5; i++) for (int k = 0; k < 5; k++) T((sm(v, S[i], (uint32_t)S[k] * 1000) == WC_OK) == (k != i && k <= i + 1), "one step up or any step down");
+    T(sm(v, 40, 0) == WC_R_STEP && sm(v, 40, 60000) == WC_R_STEP && sm(v, 40, 80001) == WC_R_STEP && sm(v, 175, 300000) == WC_R_STEP && sm(v, 40, 4294967295u) == WC_R_STEP, "nothing else is a step");
+    wc_view_t q = v; q.soc_pct = -1; T(sm(q, 150, 175000) == WC_R_TOP && sm(q, 120, 150000) == WC_OK, "175 A: charge level known"); q.soc_pct = 19; T(sm(q, 150, 175000) == WC_R_TOP, "19 %"); q.soc_pct = 20; T(sm(q, 150, 175000) == WC_OK, "20 %"); q.t_min_dc = -1; T(sm(q, 150, 175000) == WC_R_TOP, "-0.1 C"); q.t_min_dc = 0; T(sm(q, 150, 175000) == WC_OK, "0 C"); q.t_min_dc = PC_T_BAD; T(sm(q, 150, 175000) == WC_R_TOP, "a sensor missing");
+    T(wc_check(&v, WC_STEP) == WC_OK && wc_check(&v, WC_AGAIN) == WC_R_NOT_WAIT, "ready"); for (int k = WC_S_CLOSING; k <= WC_S_OPENING; k++) { q = v; q.cls = (wc_cls_t)k; q.again = true; T(wc_check(&q, WC_STEP) == WC_R_ACTIVE && wc_check(&q, WC_AGAIN) == WC_OK, "output on: no step, but charge again"); }
+    q = v; q.cls = WC_S_FAULT; q.core_fault = E_OC; q.again = true; T(wc_check(&q, WC_STEP) == WC_R_FAULT && wc_check(&q, WC_AGAIN) == WC_R_FAULT, "fault: neither"); q = v; q.again = q.ota_busy = true; T(wc_check(&q, WC_STEP) == WC_R_OTA && wc_check(&q, WC_AGAIN) == WC_R_OTA, "update: neither"); q.ota_busy = false; q.locked = true; T(wc_check(&q, WC_STEP) == WC_OK, "the lock doesn't matter to a step");
+    T(wc_cmd_parse("step") == WC_STEP && wc_cmd_parse("again") == WC_AGAIN, "names");
+    wc_t w; memset(&w, 0, sizeof w); wc_step(&w, &v, 1000); T(wc_arm_v(&w, WC_STEP, "READY", 0, 80000, K, 1000) == WC_R_SEEN && wc_arm_v(&w, WC_STEP, "80", 0, 80000, K, 1000) == WC_R_SEEN && wc_arm_v(&w, WC_STEP, "40", 0, 120000, K, 1000) == WC_R_STEP, "the page must have shown the present step; none skipped");
+    T(wc_arm_v(&w, WC_STEP, "40", 0, 80000, K, 1000) == WC_OK, "armed"); { wc_view_t y = v; y.step_a = 80; wc_view_t x = v; wc_update(&x, y, false); T(x.epoch == v.epoch + 1, "a step kills an armed close"); y = v; y.again = true; x = v; wc_update(&x, y, false); T(x.epoch == v.epoch + 1, "so does the 8 h stop"); }
+    T(wc_confirm(&w, WC_STEP, K, 1000) == WC_OK && wc_step(&w, &v, 1010) == WC_STEP && w.b == 80000, "taken"); q = v; q.again = true; memset(&w, 0, sizeof w); wc_step(&w, &q, 1000); T(wc_arm(&w, WC_AGAIN, "READY", K, 1000) == WC_R_SEEN && wc_arm(&w, WC_AGAIN, "WAIT", K, 1000) == WC_OK, "again: the page must have shown the wait");
+}
+int main(void) { rules(); text(); lock(); step_again(); counter(); codes(); pend(); merge(); with_core(); lid_button(); holds(); taps(); trace(); no_override(); printf("webctl: %d checks, %d failures\n", n, f); return f != 0; }

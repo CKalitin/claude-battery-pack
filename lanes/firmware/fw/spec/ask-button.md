@@ -73,3 +73,12 @@ What happens after your answer
 - A or B: firmware set to match (B: the 10 s hold becomes open-then-off in one hold; A also: close after a passing self-test on the waking press); the three documents updated; pcb told.
 - C: the 3 s clear is removed; the docs say faults clear by a power cycle.
 - Deadline: before the first bench close (bring-up step 23).
+
+# Front lights: what they show (FW-7, 2026-12-25)
+**Decided by ops on 24 December 2026; Chris can overrule. It is only software.** Code `core/pc_led.c`, test `sim/test_led.c`, picture `sim/led_preview.py`.
+![Charge 23, 87, 9 and 100 %, and a fault, at true relative brightness](fig_fw7_digits.png)
+
+- Top row (21 lights): the charge bar, unchanged.
+- The 596 round holes: the charge in percent as digits in the lowest full rows, 7 rows high, below the panel's lettering. White, amber under 15 %.
+- Charge unknown: no number, everything dark. Fault: the red code and "E" as before, with the bar.
+- 5 W cap unchanged. Digits are at level 60 of 255, only "100" is dimmed to 54 by the cap (calculated ⚠️: 1 mA idle per light, 5 mA per colour). The levels are a guess ⚠️ until the lights are seen behind the diffuser.

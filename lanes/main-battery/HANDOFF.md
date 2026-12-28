@@ -1,14 +1,13 @@
-# main-battery handoff (24 Dec 2026, 18:20 Vancouver)
+# main-battery handoff (24 Dec 2026, 23:15 Vancouver)
 **Goal:** Chris requires a ONE-NIGHT build (hard requirement, 24 Dec); only PCB soldering and testing may sit outside it. Every part ordered with nothing missed.
-**Current answer:** one night doesn't fit (independent estimate, two people: 27 h likely, 37 h bad case, before the cuts). ops puts the choice to Chris in chat; his answer goes in MB-58. No redesign for it until then.
-**Done 24 Dec 17:42:** full CAD check clean (commit fc44f45f), gaps measured independently (`docs/reviews/worst-gaps-2026-12-24.md`), cut files reviewed (`docs/reviews/2026-12-24-cut-files-g.md`), MB-31 released, lengths confirmed to harness (it draws rev AI), load and thermometer list (`docs/load-and-thermometer.md`).
-**Done 24 Dec 18:20:** build plan's part counts match the orders (`check_plan.py`: only the stopped pictures are left). The strap foot has no flat washer any more (disc spring, then nut): `bay17.py`, BOM, build plan. The button lead gets one tie on the bench (12.12) instead of the model's two. The 3D page's two naming checks are fixed in `export_web17.py`. Full CAD check of this is running: `~/renders/full_run.log.summary`.
-**Next step:**
-1. Read that summary; clean: commit the outputs under `versions/v17-option-d/`. The cut files must not change (compare the DXFs).
-2. After Chris's build choice: sessions plan and the step order in sections 11 and 12, blind re-estimate, first-timer walk-through, path to ops before Chris.
-3. DigiKey: keep every cable part until PCB-30 is settled and a price accepted. After his answers on the shunt plug and ready-made leads, change the cart, new link in MB-28, lift the HOLD. All cables ready-made: also drop the parts listed at the end of `docs/orders-2026-12-24/digikey.md` (one is in MB-54).
-**Current limits:** 40 A until the temperature run (build plan 13.11) has passed; yellow label on the SB175 (12.5, `docs/build-plan/labels.pdf`). The fan probably stands still on DC-only use, so 140 A is recommended until measured (MB-60, MB-61 (8 h charge stop), waiting on Chris). Nothing above 175 A until firmware's burst budget survives a reclose. Heat model: `docs/power-train.md`, `cad/analysis/heat_path/`.
-**Orders:** none paid. SendCutSend (MB-31) clean, USD 1,913.91, pay only for charger and inverter INSIDE in three sessions (the power unit changes end plates, decks, g10_bay); MB-54 waits for inside or outside too. DigiKey (MB-28) on HOLD. C02 rev AI: red wire FEP 200 °C and bare ring 170 °C; other rings stay.
-**Uncommitted on purpose:** figure renames and deletions in `docs/build-plan/fig`, `cad/render_build_steps.py`, `cad/draw_build_figs.py`.
-**Paused:** power unit (`cad/analysis/unit/`), pictures.
-**Waiting on Chris:** build choice, MB-60, MB-61 (8 h charge stop), MB-59 (Blue Sea email, not sent), MB-52 orders, MB-56 tools, shunt plug type, PCB-30, MB-29 fuses, ready-made leads, Docan's arrival mail.
+**Current answer:** NOT met. Best order found: `docs/build-plan/one-night/evening/order.md`. Hand-work estimates, nothing timed: evening 8.5 h likely, 13.9 h bad to first power (9.6 / 16.0 h to the end), after 18.2 h of prep if every lead is bought, 24.6 h if Chris makes eight (`prep.md`). Board work is separate, 26 h. Charger and inverter stay INSIDE (Chris, 24 Dec 21:34; never offer a fixed requirement as a trade).
+**Proven in CAD, 24 Dec 23:10:** full check CLEAN (`~/renders/full_run.log`) and evening order PASS (`cad/assembly_evening.py`, `~/renders/evening/assembly-evening-2.txt`). Two cuts changed for it: slot 8.6 x 9.8 in `bus_pack_neg`, window edge y 11 in `deck1`; reviewed (`docs/reviews/2026-12-24-cut-files-j.md`), in the cart as v17k_bus_pack_neg and v17j_deck1.
+**Next step:** wait for Chris's answer on the build time. ops is asking him; don't ask separately. Then:
+1. If the order stands: ops releases the orders (never this lane). Add 3/8 inch extension of 75 mm or more, M4 threaded rod for the guide pins, magnet on a stick and two ribbons to MB-55.
+2. Rewrite build plan sections 10 to 12 (and 14.12) to `order.md`; blind re-estimate; first-timer walk-through; path to ops before Chris.
+3. If the design changes: start from `docs/build-plan/one-night/ranked-changes.md` and `prep.md`.
+**Orders:** none paid, ALL SIX ON HOLD: MB-28 DigiKey, MB-30 McMaster, MB-31 SendCutSend (23 lines, USD 1,913.99), MB-32 Bolt Depot, MB-54, MB-55; overview MB-52.
+**Current limits:** 40 A until the temperature run (build plan 13.11), then 80, 120, 150 A in steps, 175 A at most; 8 h charge stop. Decided by ops, not Chris. Heat model: `docs/power-train.md`.
+**Open threads:** firmware still builds `shunt rate`, `bq hwd`, second OTP image, two pack images (marks 7.3 / 7.4). C02 rev AI: red wire FEP 200 °C and bare ring 170 °C; other rings stay. Whether a stud cap pushes on over the Mylar sheet: try one in prep.
+**Uncommitted on purpose:** figure renames and deletions in `docs/build-plan/fig`, `cad/render_build_steps.py`, `cad/draw_build_figs.py`. Pictures are paused.
+**Waiting on Chris:** the build time, MB-59 (Blue Sea email, not sent), MB-56 tools, PCB-30, MB-29 fuses, Docan's arrival mail.

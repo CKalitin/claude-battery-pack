@@ -78,7 +78,7 @@ No C14 with 90° tabs exists in a lid-mount (non-PCB) form. The right-angle ones
   - inlet end: stripped and tinned 5 mm;
   - charger end: terminated as now.
 - Chris hand-solders the three leads to the inlet and sleeves them. He has confirmed he can hand-solder (2026-12-03).
-- Alternative: consign or let NextPCB buy the 6162.0005 and solder it themselves. This keeps W1 ("harnesses vendor-built"). Ask in the existing NextPCB thread (Zep) when the cable sheets go out.
+- Alternative: consign or let NextPCB buy the 6162.0005 and solder it themselves. This keeps W1 ("harnesses vendor-built"). Ask in the existing NextPCB sponsorship thread when the cable sheets go out.
 - PE stays a crimp-free solder at the inlet, then goes to the shared M4 ring (A3) as before.
 
 ## Open items

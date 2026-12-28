@@ -9,6 +9,7 @@ int main(void) {
     T(cal_valid(&c) && c.set_mask == 0, "defaults are valid and unmeasured");
     T(cal_get(&c, CAL_SHUNT_GAIN_PPM, &m) == 1000000 && !m, "default gain 1.000000, unmeasured");
     T(cal_set(&c, "shunt_off", -37) && cal_get(&c, CAL_SHUNT_OFFSET_MA, &m) == -37 && m && cal_valid(&c), "set offset: measured, still valid");
+    { cal_blob_t e; cal_defaults(&e); bool k; T(cal_get(&e, CAL_LOAD_OFFSET_MV, &k) == 0 && !k, "load_off missing: 0 and not measured"); T(cal_set(&e, "load_off", 500) && cal_set(&e, "load_off", -500) && !cal_set(&e, "load_off", 501) && !cal_set(&e, "load_off", -501) && cal_get(&e, CAL_LOAD_OFFSET_MV, &k) == -500 && k, "load_off +-0.5 V, beyond it refused"); }
     T(!cal_set(&c, "shunt_off", 301) && cal_get(&c, CAL_SHUNT_OFFSET_MA, NULL) == -37, "out of range: refused, old value kept");
     T(!cal_set(&c, "shunt_sign", -1), "no shunt_sign field (one sign source: Kconfig)");
     T(!cal_set(&c, "shunt_gain", 969999) && !cal_set(&c, "shunt_gain", 1030001) && cal_set(&c, "shunt_gain", 970000), "gain limited to ±3 %");

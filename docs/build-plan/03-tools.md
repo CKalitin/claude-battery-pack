@@ -62,7 +62,7 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | ☐ | Hot-air station | 240 °C at the relay's leads | one relay on the control board | 7 | **not ordered yet**; borrowing is enough |
 | ☐ | Soldering iron, solder, flux pen | | headers, inlet, outlet | 6, 7, 12 | not confirmed |
 | ☐ | Thermometer with two wire probes | insulated tips, to 100 °C or more | first charge, load test | 13 | **not ordered yet** |
-| ☐ | Resistive load, 400 W at 120 V | a plain heater or lamps, no motor | load test, 1 h <!-- src: README step 20 --> | 13 | **not ordered yet** |
+| ☐ | Resistive load, 400 W at 120 V, in steps of 100, 200 and 400 W | for example four 100 W filament or halogen bulbs, each with a switch; no dimmer, no LED, no motor | load test, 1 h <!-- src: README step 20 --> | 13 | **not ordered yet** |
 
 **Cable tools and supplies**
 
@@ -117,7 +117,7 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | Oscilloscope, ×10 probe | 1 MHz, 100 V at the probe | one session in 7 | borrow | not known yet: ____ |
 | USB-C **data** cable | data, not only charging; **slim plug**; long enough to reach from the server's own USB port to the bench | loading the program in 7 | measure the distance first: ____ m | not known yet: ____ |
 | Thermometer with four wire probes | insulated tips, 150 °C. Two probes do for everything but 13.11 | 12, 13 | no model chosen ⚠️ | not known yet: ____ |
-| Resistive load | about 400 W at 120 V, plain element or bulbs, no motor, no electronics | load test in 13 | no model chosen ⚠️ | not known yet: ____ |
+| Resistive load | about 400 W at 120 V in steps of 100, 200 and 400 W, bulbs or plain elements, no motor, no electronics | load test in 13 | no model chosen ⚠️ | not known yet: ____ |
 | Phillips bits PH1, PH2 | 1/4 in hex shank, 50 mm | 9, 11 | CAD 9.98 and 6.48 | not known yet: ____ |
 | Paint marker | oil-based | 9 to 13 | CAD 6.48 | not known yet: ____ |
 | Mini-Fit crimper, one 8-way plug, eight contacts, extraction tool | Molex 39-01-2080 and 39-00-0038, 22 to 24 AWG | **only if** the shunt cable ends in a 2 × 5 plug, 6.23a | decided in 6.23 | buy only then |

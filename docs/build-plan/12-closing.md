@@ -219,14 +219,14 @@ From here the strap is live, all the way to the contactor.
 | **Precharge fuse out, then a loose clip: the board refused to close, both times** | 7.39 | `____ / ____` |
 | **Bleed numbers:** with the fuse in, about 1.3 V after the first pulse and over 3.0 V within 8 pulses; with it out, 1.5 V or less | 7.39 | `____ V, ____ V` |
 | Pack image on the board, released, and its settings read back at the start | 7.39, 7.40 | `____` |
-| **Opening time after a crash:** inside its limit, for a forced crash, a hung program and a restart. ⚠️ No limit in numbers yet | section 7 | `____ s` |
+| **Opening time after a crash and after a hang:** every line inside its limit. The longest allowed is 1.1 s | 7.31a, 7.39a | `____ s` |
 | **Section 7's last gate passed** | the end of section 7 | `yes ____` |
 
 <!-- src: firmware answers 24 Dec item 4; bringup.md 21a, 21b, and 23: only if 15, 16, 21b, 22 and 22a all passed; bench-checks.md 16, 16a, 16c, 16d. Opening time: firmware agent, 24 Dec -->
 
 ⚠️ No firmware prints the bleed numbers yet, and no pack image has been released. **As long as those two boxes are empty, the contactor stays open with the inverter connected.** That's the rule of the bring-up list, not caution on top of it. <!-- src: bringup.md 21b "stop: no step 23" -->
 
-**Why the opening time matters:** if the program crashes, the board's outputs stay as they were until it has started again. The contactor and the charger relay may stay closed for an estimated 0.3 to 0.6 s. ⚠️ Not measured. **As long as that box is empty, don't wake the board with the contactor connected.** Take the strap and J1 out as in 12.10, then pull J4. <!-- src: firmware agent, 24 Dec; 16.1 -->
+**Why the opening time matters:** if the program crashes, the firmware drops the outputs at once. If it hangs, the contactor and the charger relay stay closed until the watchdog notices, up to about 1 s. ⚠️ Tested on a computer only, until you have measured it in section 7. **As long as that box is empty, don't wake the board with the contactor connected.** Take the strap and J1 out as in 12.10, then pull J4. <!-- src: firmware agent, 24 Dec; 16.1 -->
 
 **Now wake it**
 
@@ -247,7 +247,8 @@ The self-test itself puts pack voltage on the DC outlet, through a 10 Ω resisto
 |---|---|---|---|
 | Pairs 1 to 4 | web page | each 3.00 to 3.60 V <!-- src: pack_core.h PC_CELL_LO_MV 3000, PC_CELL_HI_MV 3600 --> | `____ / ____ / ____ / ____ V` |
 | Page against meter, each pair | meter on the two bars of that pair | within 10 mV ⚠️ my limit; the board's own meter is good to 5 mV <!-- src: dashboard text "the meter is only good to 5 mV" --> | `worst ____ mV` |
-| Pack voltage | web page and meter, B+ ring to pack minus | over 10.5 V <!-- src: PC_MIN_STACK_MV 10500 -->, both the same within 0.1 V ⚠️ my limit | `____ V` |
+| Pack voltage | web page and meter, B+ ring to pack minus | over 10.5 V <!-- src: PC_MIN_STACK_MV 10500 -->, both the same within 0.5 V: the chip may be that far off <!-- src: SLUSE13B: stack reading +-0.5 V, bench-checks.md 30 --> | `____ V` |
+| Four pairs added up, against the page's voltage | web page, contactor open | within 0.5 V. Over that, one reading is wrong: J1 and the tap screws. Over 0.6 V the board refuses to close <!-- src: bringup-fw.md item 13; firmware 2153 --> | `____ V` |
 | Cell temperatures | web page | all near room temperature, not more than 10 °C apart <!-- src: selftest.c B2: over 10 K warns, over 20 K fails --> | `____ °C` |
 | Current | web page | 0 A, within 2 A <!-- src: PC_IDLE_MA 2000 --> | `____ A` |
 | Self-test | web page: no fault; `http://192.168.4.1/status` for the details | passed, or incomplete with only M1 and M2 not tested: normal without mains <!-- src: section 7.40 --> | `____` |
@@ -724,7 +725,7 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 | Sleeves on all four mains joints | look | no bare metal | `____` |
 | Charger's switch and setting | written on the record sheet in section 8 | on, taped; 2-stage; 14.2 V, within 0.05 V <!-- src: README 0a --> | `____ V` |
 | Inverter's earth and neutral test | record sheet, section 8 | both legs near 60 V to earth, or a GFCI adaptor is on the outlet | `____ V, ____ V` |
-| **Opening time after a crash** | record sheet, section 7: forced crash, hung program, restart | inside its limit ⚠️ no number yet <!-- src: firmware agent, 24 Dec --> | `____ s` |
+| **Opening time after a crash** | record sheet, 7.31a and 7.39a | every line inside its limit, 1.1 s at most <!-- src: firmware agent, 24 Dec; runtime-safety.md section 11 --> | `____ s` |
 | Wall cord | look | in another room | `____` |
 | Fire things | look | smoke alarm, clear way out, phone | `____` |
 

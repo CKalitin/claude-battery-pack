@@ -10,7 +10,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "hist_esp.h"
-void hal_wdt_feed(void);
+void hal_wdt_feed(void); void hal_wdt_rest(void);
 static pc_hist_t s_h; static pc_days_t s_d; static __NOINIT_ATTR pc_days_q_t s_q;   /* s_q outlives a reset that keeps the power on (watchdog, panic) ⚠️ bench */
 static SemaphoreHandle_t s_mx; static const esp_partition_t *s_p;
 static uint32_t up_s(void) { return (uint32_t)(esp_timer_get_time() / 1000000); }
@@ -36,8 +36,8 @@ bool hist_esp_write(void) {                                                 /* m
     job(&e); xSemaphoreGive(s_mx); return e;
 }
 void hist_esp_off(void) {                                                   /* main task, outputs off, just before SHUTDOWN: keep the unfinished record too */
-    hal_wdt_feed(); if (!s_mx || xSemaphoreTake(s_mx, pdMS_TO_TICKS(100)) != pdTRUE) return;   /* fed first: the energy record's save came just before, and one erase takes up to 500 ms */
-    bool e; pc_days_seal(&s_d); for (int k = 0; k < PC_DAYS_QUEUE + 12 && job(&e); k++) hal_wdt_feed();   /* a full queue is 288 writes and at most 5 erases; the rest for retries */
+    hal_wdt_rest(); if (!s_mx || xSemaphoreTake(s_mx, pdMS_TO_TICKS(100)) != pdTRUE) return;   /* fed first: the energy record's save came just before, and one erase takes up to 500 ms */
+    bool e = false; pc_days_seal(&s_d); for (int k = 0; k < PC_DAYS_QUEUE + 12 && job(&e); k++) { if (e || k % 32 == 31) hal_wdt_rest(); else hal_wdt_feed(); e = false; }   /* a full queue is 288 writes and at most 5 erases; the rest for retries */
     xSemaphoreGive(s_mx);
 }
 static void lock(void *c) { (void)c; xSemaphoreTake(s_mx, portMAX_DELAY); }
