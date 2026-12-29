@@ -12,9 +12,9 @@ if A.bind in ('', '0.0.0.0', '::'): raise SystemExit('give one address, not all 
 HOSTS = {f'{h}:{A.port}' for h in [A.bind, *A.host]}
 FILES = {'': ('index.html', 'text/html; charset=utf-8', 'no-cache'), 'index.html': ('index.html', 'text/html; charset=utf-8', 'no-cache'),
          'music.mp3': ('music.mp3', 'audio/mpeg', 'private, max-age=86400')}
-ASK = {('set', 'm'): ('m', 0, 4), ('set', 'b'): ('b', 20, 300), ('film', 'ms'): ('f', 0, 600000), ('key', 'd'): ('k', 0, 3)}   # all there is: letter, least, most
+ASK = {('set', 'm'): ('m', 0, 7), ('set', 'b'): ('b', 20, 300), ('film', 'ms'): ('f', 0, 600000), ('key', 'd'): ('k', 0, 3), ('pad', 'p'): ('p', 0, 1000), ('pad', 'q'): ('q', 0, 1000)}   # all there is: letter, least, most
 here = pathlib.Path(__file__).parent
-state, seen, fd, lock = {'m': 0, 'p': 1, 'b': 100}, 0.0, None, threading.Lock()
+state, seen, fd, lock = {'m': 0, 'p': 1, 'b': 100, 'a': 0, 'c': 0}, 0.0, None, threading.Lock()
 
 def send(line):
     with lock:
@@ -43,14 +43,14 @@ def usb():
                 *lines, rest = (rest + got).split(b'\n'); rest = rest[-200:]
                 for l in lines:
                     w = l.split()
-                    if len(w) == 4 and w[0] == b's' and all(x.isdigit() for x in w[1:]):
-                        state.update(m=int(w[1]), p=int(w[2]), b=int(w[3])); seen = time.time()
+                    if len(w) == 6 and w[0] == b's' and all(x.isdigit() for x in w[1:]):
+                        state.update(m=int(w[1]), p=int(w[2]), b=int(w[3]), a=int(w[4]), c=int(w[5])); seen = time.time()
         except (OSError, termios.error): pass
         with lock: fd = None
         os.close(f); seen = 0.0; print('board not connected', flush=True); time.sleep(1)
 
 class H(BaseHTTPRequestHandler):
-    protocol_version, timeout = 'HTTP/1.1', 15
+    protocol_version, timeout, disable_nagle_algorithm = 'HTTP/1.1', 15, True      # answers leave at once, for the games
     def out(self, code, body, kind='text/plain', cache='no-store'):
         self.send_response(code)
         for k, v in (('Content-Type', kind), ('Content-Length', str(len(body))), ('Cache-Control', cache), ('X-Content-Type-Options', 'nosniff')): self.send_header(k, v)

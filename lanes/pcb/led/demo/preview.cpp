@@ -24,6 +24,30 @@ int main(int, char **a) {
   for (int g = 0; g < G; g++) { rs = 1000 + g * 77; gameNew(); int k = 0; while (!gameOver() && k < 600000 / TICK) { gameTick(0); k++; }
     k = k * TICK / 1000; sec += k; if (k < lo) lo = k; if (k > hi) hi = k; lv += level; dead += gameOver(); eat += ghostsEaten; }
   printf("%d games: %d to %d s, mean %.0f s; levels cleared %.2f, ghosts eaten %.1f a game, ended by losing all lives %ld\n", G, lo, hi, (double)sec / G, (double)lv / G, (double)eat / G, dead);
+  f = fopen((d + "/games.raw").c_str(), "wb"); uint32_t ms = 100000; rs = 7; int bad2 = 0;
+  // Snake with a simple player: towards the food, never straight into itself
+  int best = 0, deaths = 0; long eaten = 0; snakeNew();
+  for (int i = 0; i < 40 * 60 * 20; i++, ms += TICK) {
+    const int h = cell(0); int k = -1, s = 1 << 20;
+    for (int q = 0; q < 4; q++) { const int x = (h % W + DX[q] + W) % W, y = (h / W + DY[q] + H) % H; if (q == (snDir ^ 2) || onSnake(y * W + x, 0)) continue; const int c = abs(x - foodX) + abs(y - foodY); if (c < s) s = c, k = q; }
+    if (k >= 0 && !snEnd) { turn1 = k; turn2 = -1; }
+    const int was = scoreA; snakeTick(); eaten += scoreA > was; if (scoreA > best) best = scoreA; deaths += snEnd == 3000 / TICK; bad2 += !lit(foodX, foodY) || snLen < 4 || snLen > 700;
+    if (i < 4000 && i % 800 == 799) { snakeDraw(ms); out(f, false, 0); }
+  }
+  printf("Snake, 20 min: %ld eaten, best %d, %d deaths, faults %d\n", eaten, best, deaths, bad2);
+  // Pong: board against board, then a finger that follows the ball against the board
+  for (int human = 0; human < 2; human++) { int w[2] = {0, 0}, pts = 0; pongNew(); bad2 = 0;
+    for (int i = 0; i < 40 * 60 * 30; i++, ms += TICK) {
+      if (human && i % 4 == 0) finger(0, (int)clampf((bx - 2 + sinf(i * .01f)) / 16 * 1000, 0, 1000), ms);
+      const int was = scoreA + scoreB; pongTick(ms); if (scoreA + scoreB > was) { pts++; if (pongEnd) w[scoreB > scoreA]++; }
+      bad2 += bx < 0 || bx > 20 || by < -2 || by > 35 || pad[0] < 1.9f || pad[0] > 18.1f || pad[1] < 1.9f || pad[1] > 18.1f;
+      if (!human && i < 1000 && i % 200 == 30) { pongDraw(); out(f, false, 0); } }
+    printf("Pong, 30 min, %s: %d points (one every %.1f s), games bottom %d top %d, faults %d\n", human ? "finger below, board above" : "board on both sides", pts, 1800.0 / pts, w[0], w[1], bad2); }
+  fingerOn[0] = false; breakNew(); bad2 = 0; int over = 0, lev = 0, top2 = 0;
+  for (int i = 0; i < 40 * 60 * 30; i++, ms += TICK) { breakTick(ms); over += brEnd == 3500 / TICK; if (brLevel > lev) lev = brLevel; if (scoreA > top2) top2 = scoreA;
+    int c = 0; for (auto &r : brick) for (int q : r) c += q; bad2 += c != bricks || bx < 0 || bx > 20 || by < 0 || by > 35; if (i < 5000 && i % 1000 == 900) { breakDraw(); out(f, false, 0); } }
+  printf("Breakout, 30 min by itself: %d games over, best level %d, best score %d, faults %d\n", over, lev + 1, top2, bad2);
+  fclose(f); printf("games: light %.2f A\n", top / 255.0 * 0.005); top = 0;
   f = fopen((d + "/film.raw").c_str(), "wb"); for (int n = 3; n; n--) { digit(n); out(f, false, 0); }
   auto file = [](std::string n) { std::vector<uint8_t> q; FILE *b = fopen(n.c_str(), "rb"); fseek(b, 0, SEEK_END); q.resize(ftell(b)); rewind(b); if (fread(q.data(), 1, q.size(), b) != q.size()) exit(1); fclose(b); return q; };
   const auto pk = file(a[1]), raw = file(d + "/film4.raw"); const uint32_t F = filmFrames(pk.data()); long wrong = 0;

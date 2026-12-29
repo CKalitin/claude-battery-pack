@@ -1,6 +1,7 @@
 // LED board REV C demo on an ESP32-C6: fire, Pac-Man, Bad Apple, then again. The BOOT button jumps to the next one.
-// Control: one line at a time over USB, from ../web/server.py: "m 3" part (0 all, 1 fire, 2 Pac-Man, 3 film, 4 off), "b 120" brightness in %,
-// "f 5000" the music is at 5000 ms, "k 1" arrow (0 up, 1 left, 2 down, 3 right), "?" only asks. Each is answered with "s part-asked part-on brightness".
+// Control: one line at a time over USB, from ../web/server.py: "m 3" part (0 all, 1 fire, 2 Pac-Man, 3 film, 4 off, 5 Snake, 6 Pong, 7 Breakout), "b 120" brightness in %,
+// "f 5000" the music is at 5000 ms, "k 1" arrow (0 up, 1 left, 2 down, 3 right), "p 500" and "q 500"
+// the finger of the bottom and top player, 0 to 1000, "?" only asks. All but p and q are answered with "s part-asked part-on brightness score score".
 // Data = GPIO 2, wiring as in ../test. Light is limited to 0.9 A in total, on top of the 0.3 to 0.6 A the pixels draw when dark.
 #include <Arduino.h>
 #include <driver/spi_master.h>
@@ -12,7 +13,7 @@ const int PIN = 2, BTN = 9;
 const size_t GAP = 160, LEN = GAP + N * 12 + GAP;      // SPI with DMA, 3.2 MHz, 4 SPI bits a data bit, as in ../test
 static uint8_t *buf; static spi_device_handle_t dev;
 static C px[N];
-enum { ALL, FIRE, PAC, FILM, OFF };
+enum { ALL, FIRE, PAC, FILM, OFF, SNAKE, PONG, BREAKOUT };
 static volatile int want = ALL, part = FIRE, bright = 100;   // want: what the page asked for; part: what is on now
 static volatile bool changed = false; static volatile uint32_t filmT0;
 static inline void put(uint8_t *q, uint8_t v) {
@@ -37,12 +38,14 @@ bool until(uint32_t &t, uint32_t ms) {                 // waits for the next ste
 static void pick(int m) { want = m; changed = true; }
 static void command(const char *s) {
   const long v = atol(s + 1);
-  if (*s == 'm') { filmT0 = millis(); pick(constrain(v, 0, 4)); }
+  if (*s == 'm') { filmT0 = millis(); pick(constrain(v, 0, 7)); }
   else if (*s == 'b') bright = constrain(v, 20, 300);
   else if (*s == 'f') { filmT0 = millis() - constrain(v, 0, 600000); if (part != FILM || want != FILM) pick(FILM); }
+  else if (*s == 'p' || *s == 'q') { finger(*s == 'q', constrain(v, 0, 1000), millis()); return; }
+  else if (*s == 'k' && part == SNAKE) snakeKey(constrain(v, 0, 3));
   else if (*s == 'k') { steer(constrain(v, 0, 3), millis()); if (part != PAC) pick(PAC); }
   else if (*s != '?') return;
-  Serial.printf("s %d %d %d\n", want, part, bright);
+  Serial.printf("s %d %d %d %d %d\n", want, part, bright, part >= SNAKE ? scoreA : 0, part >= SNAKE ? scoreB : 0);
 }
 void usbTask(void *) {
   static char line[32]; int n = 0;
@@ -82,5 +85,12 @@ void loop() {
       send(); t = millis(); if (!until(t, 1)) return;
     }
     filmT0 = millis();
+  } else if (part >= SNAKE) {                          // these go on until something else is picked
+    part == SNAKE ? snakeNew() : part == PONG ? pongNew() : breakNew();
+    do {
+      const uint32_t now = millis();
+      if (part == SNAKE) { snakeTick(); snakeDraw(now); } else if (part == PONG) { pongTick(now); pongDraw(); } else { breakTick(now); breakDraw(); }
+      show();
+    } while (until(t, TICK));
   } else { clr(); show(); while (until(t, 100)) {} }
 }
