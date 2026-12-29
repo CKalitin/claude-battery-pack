@@ -91,7 +91,7 @@ Minutes: `estimate-independent.csv`; leads from the plan's own minutes; the four
 | 32 (55) | Build the stack (two people) | 10.3 | STAYS | every cell is metered on its way in |
 | 31 (54) | C17 six earth leads | 6 | BUY IT MADE | vendor crimps it |
 | 28 (46) | Inverter: switches, first run, floating output | 8.3 | STAYS | a test of a bought part; decides the earth wiring |
-| 28 (46) | Bay a day later: 4 nuts, tape, 10 A at 4 joints | 9.23 | STAYS | the only joint test before these are buried |
+| 28 (46) | Bay a day later: 4 nuts, tape, 5 A at 4 joints | 9.23 | STAYS | the only joint test before these are buried |
 | 28 (48) | C16: outlet soldered on (6.27) | 6 | BUY IT MADE | vendor solders the outlet |
 | 28 (48) | C13 inverter +, Powerpoles | 6 | BUY IT MADE | also saves the crimper, about CAD 35 |
 | 28 (48) | C14 inverter −, Powerpoles | 6 | BUY IT MADE | vendor crimps it |

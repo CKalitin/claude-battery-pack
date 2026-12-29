@@ -36,7 +36,7 @@ Clock from the start. A = builder, B = second person.
 | 4:44 | 7:35 | **stop 2.** Break 15 | break |
 | 4:59 | 7:50 | front plate and feet 24 | same |
 | 5:23 | 8:32 | C04 again 3; C02 gate 17; J2, J3 and flex tail 8; inspection 15 | earth leads 7; lid leads 9; inlet into the lid 25; four earth rings 10 |
-| 6:14 | 10:00 | five earth paths 20; 500 V test 13 | same |
+| 6:14 | 10:00 | five earth paths 20; mains-to-earth check 13 | same |
 | 6:47 | 11:00 | gate before the fuse 17; fuse, strap, B+ ring 23; J1 and button 9 | count tools 8; write up 5 |
 | 7:36 | 12:22 | break 10 | break |
 | 7:46 | 12:32 | gate before first close 32 | reads the list aloud |
@@ -103,7 +103,7 @@ What can shrink, and by how much: `prep.md`.
 | 12.10, 12.21: strap out and in again | dropped | mains tests are done before the strap first goes in; 12.1 and 12.5 still gate it |
 | 12.16 polarity | in prep, on the finished leads | the inlet is only screwed in that evening, not rewired |
 | 12.17 earth paths | kept, evening, five readings | – |
-| 12.18 insulation at 500 V | kept, evening | – |
+| 12.18 mains-to-earth check | kept, evening | – |
 | 11.18, C05 meter readings | in prep, on the unit | plugs tugged and labels read again before the drop |
 | C04 | prep, and again after the front plate | – |
 | 12.19 earth test after 24 h | later evening, before wall power | – |
@@ -114,8 +114,8 @@ What can shrink, and by how much: `prep.md`.
 ## 6. Money and things not ordered
 | Item | Price | Status |
 |---|---|---|
-| Bench supply, 10 A | CAD 317.43 | in no order |
-| Insulation tester | CAD 93.58 | in no order |
+| Bench supply | owned, 5 A | none needed (Chris, 29 Dec) |
+| Insulation tester | dropped | Chris, 29 Dec; meter check and GFCI outlet instead |
 | Powerpole crimper | about CAD 35 | in no order |
 | Luggage scale | CAD 22.99 | in no order |
 | Two 2.5 mm L-keys, one cut to a 36 mm leg (Bondhus 12254, USD 3.80) | under CAD 10 [m] | not confirmed |

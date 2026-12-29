@@ -63,7 +63,7 @@
 | E15 | **C04 again:** J4 out, pin 2 to pack − and to the case, both open; J4 in. Then gate 11.19 on C02 | J4 back in | | meter | same |
 | E16 | plug_j2, plug_j3, plug_led, w_h4_led, plug_j5. Read every label. Flex tail laid to J1, not plugged | C01, C02, C08 | flex fingers taped | fingers | same |
 | E17 | Lid on its box beside the shell: C16 into the inverter; **inlet into the lid (12.13)**; the four earth rings on the lid stud, **once**, 1.6 N·m | C15, C16, C17 on 150 mm loops | pack covered under the lid's leads | 7 mm deep socket | same |
-| E18 | Inspection. **10 A for 60 s, five readings to the front stud: inlet pin, outlet earth, charger case, body A, body B.** Then 500 V insulation (12.18) | wall cord in no wall | | supply, insulation tester | same |
+| E18 | Inspection. **5 A for 60 s, five readings to the front stud: inlet pin, outlet earth, charger case, body A, body B.** Then the meter check, mains to earth and to pack copper (12.18) | wall cord in no wall | | supply, multimeter | same |
 | E19 | Gate 12.1. Then the 250 A fuse, strap_main, w_h2_bplus_a, ring_pos_bplus, hw_foot_disc, nut_strap_top, nut_foot | C02 red | tools counted first | click wrench | **fused + side, B+ wire** |
 | E20 | plug_j1, after the strap. Button plug J8 | flex | | fingers | board's cell inputs |
 | E21 | Gate 12.5, **first close**, polarity at the outlet, small load, board off | | | meter | outlet while closed |
@@ -75,7 +75,7 @@
 - **Later steps:** node A's socket is 41 mm behind the rear ribbon, the M10 socket 26 mm in front of the front one. No plug or screw of E8 to E20 sits in either strip. New leads go inside the ribbons, never outside.
 - **Heat:** nothing near them carries more than 5 A before E22, and the charger is off. The contactor's coil gets warm; its temperature isn't known ⚠️.
 - **Sharp edges:** the wall lips and the earth sleeves. Kapton on the lip under each ribbon.
-- **500 V test:** ribbons dry. If a reading is low, they are the first suspect.
+- **Mains-to-earth check:** ribbons dry. If a reading isn't open, they are the first suspect.
 
 ## If it goes wrong
 - **U doesn't seat:** straight up on the ribbons, + cap still on. Look for a cap, a towel or a bar off its line.

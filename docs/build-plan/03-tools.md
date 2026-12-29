@@ -54,10 +54,10 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 
 | ✓ | Tool | It must be able to | Used for | Section | Where from |
 |---|---|---|---|---|---|
-| ☐ | Multimeter | DC to 20 V in 1 mV steps, AC to 200 V, millivolts in 0.1 mV steps, continuity beep | every check | all | not confirmed |
+| ☐ | Multimeter | DC to 20 V in 1 mV steps, AC to 200 V, millivolts in 0.1 mV steps, ohms up to 20 MΩ or more, continuity beep | every check | all | you have one. Look for the 0.1 mV and 20 MΩ ranges: ____ |
 | ☐ | Two clip leads for the meter | insulated clips | the 120 V test | 8 | not confirmed |
-| ☐ | Bench supply | 12 V and **10 A with an adjustable current limit** <!-- src: hardware-bom.md T11 --> | crimp sample, earth tests, inverter, contactor, board | 6, 7, 8, 9, 12 | **not ordered yet** |
-| ☐ | Insulation tester | 500 V DC, reads past 100 MΩ <!-- src: hardware-bom.md T10; README 0a, 17 (i) --> | mains wiring | 6, 12 | **not ordered yet** |
+| ☐ | Bench supply | 0 to 15 V, **5 A**, adjustable current limit <!-- Chris 29 Dec, MB-56; hardware-bom.md T11 --> | crimp sample, earth tests, inverter, contactor, board | 6, 7, 8, 9, 12 | you have it, up to 5 A. Look that it reaches 15 V: ____ |
+| ☐ | GFCI outlet | has TEST and RESET buttons, as in bathrooms and kitchens | every time the pack or the charger goes in the wall | 8, 13 | at home |
 | ☐ | Oscilloscope with ×10 probe | 100 V or more at the probe <!-- src: other-shops.md section 7 --> | one session on the control board | 7 | not confirmed |
 | ☐ | Hot-air station | 240 °C at the relay's leads | one relay on the control board | 7 | **not ordered yet**; borrowing is enough |
 | ☐ | Soldering iron, solder, flux pen | | headers, inlet, outlet | 6, 7, 12 | not confirmed |
@@ -70,14 +70,14 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 |---|---|---|---|---|
 | ☐ | Crimper for red, blue and yellow insulated terminals | all rings and push-ons | 6, 12 | you have it |
 | ☐ | Powerpole crimper, 45 A contacts | the inverter's DC plugs | 6 | **not ordered yet** |
-| ☐ | Wire stripper that takes 10 AWG, flush cutter, heat gun | cables | 6, 9, 12 | not confirmed |
+| ☐ | Wire stripper with a cutting edge, heat gun | cables | 6, 7, 9, 12 | you have both. Look that the stripper takes 10 AWG: ____ |
 | ☐ | Bow scale with peak hold, to 41 kg | pull tests to 356 N, which is 36 kg <!-- src: home-build-buy-list.md --> | 6 | **not ordered yet** |
 | ☐ | 2 L bottle and 4 L jug of water | light pull tests: 20 N is 2.1 kg, 40 N is 4.1 kg <!-- src: home-build-buy-list.md --> | 6 | at home |
 | ☐ | Kapton tape | covering live copper, taping leads | 8 to 12 | you have it |
 | ☐ | Black electrical tape | tool shafts (step 2.5) | 2 | Princess Auto |
 | ☐ | Safety glasses that fit over glasses | every step with cells, tapping, filing | all | Princess Auto |
 | ☐ | Nitrile gloves | cells, bare copper | 5, 9, 10 | in no order |
-| ☐ | Scissors | Kapton, the clear film | 10 | in no order |
+| ☐ | Scissors | Kapton, the clear film, cable ties | 10, 11 | you have them |
 | ☐ | Hot air at about 343 °C, narrow nozzle | solder sleeves, step 6.25 | 6 | in no order. ⚠️ The 1,500 W heat gun Princess Auto sells is not checked for this temperature |
 | ☐ | Isopropyl alcohol 99 % | cleaning before tape, bumpers, copper joints | 9 to 12 | London Drugs |
 | ☐ | Abrasive pads | bare copper faces | 9 | Princess Auto |
@@ -86,7 +86,7 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | ☐ | Anti-seize, brush-top can | module rods, the two SB175 studs. **Never** between copper faces <!-- src: hardware-bom.md C10 --> | 9, 10 | Bolt Depot |
 | ☐ | Ox-Gard joint compound | thin film on the strap foot's bare copper <!-- src: README step 15 --> | 12 | Home Depot |
 | ☐ | 5-minute epoxy, 25 ml | three bolt heads in the bay plate, one resistor on the control board <!-- src: README step 5; other-shops.md "Not needed" --> | 7, 9 | Princess Auto |
-| ☐ | Paint marker | a stripe across every tightened nut | 9 to 13 | not confirmed |
+| ☐ | Permanent marker, dark | a stripe across every tightened nut | 9 to 13 | at home |
 | ☐ | Labels, small zip bags, felt pen | section 4 | 4 | at home |
 | ☐ | **The pack's own labels:** [labels.pdf](labels.pdf), printed at 100 %, cut out, clear tape | "40 A MAX" at the DC outlet before the first close; the others at the end | 12, 13 | print at home |
 | ☐ | Dry cardboard, larger than 330 × 190 mm | cover over the open pack | 10 to 12 | from the parcels |
@@ -102,12 +102,10 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 
 | Tool | It must be able to | Needed for | Known to fit, price 24 Dec | Own, buy or borrow |
 |---|---|---|---|---|
-| Bench supply | 0 to 15 V, 10 A, adjustable current limit | sections 6, 7, 8, 9, 12 | Korad KA3010D (DigiKey), 0 to 30 V, 0 to 10 A, 110 V mains, CAD 317.43. **Not** Multicomp 72-2925: 230 V input <!-- src: other-shops.md "If Chris does not own them" --> | not known yet: ____ |
-| Insulation tester | 500 V DC, reads past 100 MΩ | mains cable in 6, lid in 12 | Multicomp 72-9400A (Newark), to 5 GΩ, CAD 93.58 <!-- src: same --> | not known yet: ____ |
 | Powerpole crimper | **45 A** open-barrel contact 261G2-LPBK on **10 AWG** wire | trial and cables C13, C14 in 6 | iCrimp for 15, 30 and 45 A, CAD 34.99 ⚠️ price not read on the page <!-- src: home-build-buy-list.md --> | not known yet: ____ |
 | Bow scale | holds the peak, 40 kg | pull tests in 6 | Princess Auto, 41 kg, CAD 22.99 <!-- src: home-build-buy-list.md --> | not known yet: ____ |
 | Hot-air station | set to at most 240 °C at the part, low airflow | control board's relay in 7 | LRT 858D, CAD 109.86 ⚠️ its control isn't checked <!-- src: other-shops.md "Small tools" --> | borrowing is enough: ____ |
-| Heat gun | about 343 °C, for the solder sleeves; also shrinks tubing | 6, 9 | any with a narrow nozzle | not known yet: ____ |
+| Heat gun | about 343 °C, for the solder sleeves; also shrinks tubing | 6, 9 | any with a narrow nozzle | you have one. Does it reach 343 °C? ____ |
 | Oven and separate thermometer | holds 120 °C; never used for food again | drying the flex in 7 | no model chosen ⚠️ | not known yet: ____ |
 | Two 10 mm spanners, 6 mm spanner | open or ring | 10 | any | not known yet: ____ |
 | 300 mm steel ruler, scissors, nitrile gloves | | 5, 6, 9, 10 | any | not known yet: ____ |
@@ -118,15 +116,14 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | USB-C **data** cable | data, not only charging; **slim plug**; long enough to reach from the server's own USB port to the bench | loading the program in 7 | measure the distance first: ____ m | not known yet: ____ |
 | Thermometer with four wire probes | insulated tips, 150 °C. Two probes do for everything but 13.11 | 12, 13 | no model chosen ⚠️ | not known yet: ____ |
 | Resistive load | about 400 W at 120 V in steps of 100, 200 and 400 W, bulbs or plain elements, no motor, no electronics | load test in 13 | no model chosen ⚠️ | not known yet: ____ |
-| Phillips bits PH1, PH2 | 1/4 in hex shank, 50 mm | 9, 11 | CAD 9.98 and 6.48 | not known yet: ____ |
-| Paint marker | oil-based | 9 to 13 | CAD 6.48 | not known yet: ____ |
+| Phillips bits PH1, PH2 | 1/4 in hex shank, 50 mm | 9, 11 | CAD 9.98 and 6.48 | you have Phillips bits. Look for PH1 and PH2: ____ |
 | Mini-Fit crimper, one 8-way plug, eight contacts, extraction tool | Molex 39-01-2080 and 39-00-0038, 22 to 24 AWG | **only if** the shunt cable ends in a 2 × 5 plug, 6.23a | decided in 6.23 | buy only then |
-| Plug-in GFCI adaptor | 120 V, 15 A | **only if** 8.3 shows neutral tied to earth | CAD 26.99 ⚠️ <!-- src: hardware-bom.md T13 --> | buy only then |
+| Plug-in GFCI adaptor | 120 V, 15 A | **only if** there is no GFCI outlet where you'll charge the pack, or 8.3 shows neutral tied to earth | CAD 26.99 ⚠️ <!-- src: hardware-bom.md T13 --> | buy only then |
 
 Cable labels are in no order either. Paper tape and a pen do.
 
 1. Fill in the last column: own, buy or borrow.
-2. The supply, the insulation tester and the Powerpole crimper are needed first. Settle those three today.
+2. The Powerpole crimper is needed first, unless a shop makes C13 and C14.
 3. Look at the shunt cable's plug now (6.23): it decides one row.
 
 **Check:** no blank is left in the last column.
@@ -228,46 +225,45 @@ The other sockets carry no such risk. **16 mm** goes on a bolt head, with no stu
 **If it's wrong:** too shallow: exchange it for a deeper one before section 9. Too thick: leave the tape off only where nothing is live, otherwise find a thinner one.
 **Stop if:** the 17 mm socket is less than 20 mm deep inside. The double block's bolt would bottom in it.
 
-### 3.5 The bench supply as a 10 A source
+### 3.5 The bench supply as a 5 A source
 *before 6.5 and sections 8 and 9 · 15 min · live: the supply's own output only*
 
-**Why:** an earth joint can look perfect to a meter, which sends a few milliamps, and still fail with real current. The test is 10 A for 60 s with at most 0.1 Ω, our own limit. <!-- src: README step 16 -->
+**Why:** an earth joint can look perfect to a meter, which sends a few milliamps, and still fail with real current. The test is 5 A for 60 s with at most 0.1 Ω, our own limit. <!-- src: README step 16; 5 A: Chris 29 Dec, MB-56 --> It doesn't prove the joint at the current that trips a breaker, so the look and the gentle tug below count as much as the number.
 
 1. Output off. Set 3.0 V.
-2. Join the two output leads. Output on, turn the current limit until the display shows **10.0 A**. Output off.
+2. Join the two output leads. Output on, turn the current limit until the display shows **5.0 A**. Output off.
 3. Clip one supply lead on each side of the joint to be tested.
 4. Put the **meter's** probes on the metal of the joint itself, inside the supply's clips. That leaves the drop in the leads out of the reading.
-5. Output on, wait 60 s, read the voltage. Output off.
-6. Divide volts by 10. **1.0 V at 10 A is 0.1 Ω, the limit.**
+5. Output on. Read the voltage after 5 s and again after 60 s, and tug the lead gently while you read. Output off.
+6. Divide volts by 5. **0.50 V at 5 A is 0.1 Ω, the limit.**
+7. The joint also fails if the voltage jumps while you tug, or rises by more than a tenth between 5 s and 60 s. ⚠️ Our own rule.
 
-**Check:** practise on a 300 mm piece of 10 AWG wire: about 10 mV at 10 A. <!-- src: calc: 10 AWG 3.28 mohm/m x 0.3 m x 10 A -->
-**If it's wrong:** the display shows less than 10 A: the supply is at its voltage limit. Clean the clips, use shorter leads, then raise to 5 V. Paint under a clip reads as a bad joint.
+**Check:** practise on a 300 mm piece of 10 AWG wire: about 5 mV at 5 A. <!-- src: calc: 10 AWG 3.28 mohm/m x 0.3 m x 5 A -->
+**If it's wrong:** the display shows less than 5 A: the supply is at its voltage limit. Clean the clips, use shorter leads, then raise to 5 V. Paint under a clip reads as a bad joint.
 
-The Korad ends at exactly 10 A, so there is no margin. 9.9 A is fine: divide by what the display shows.
+Your supply ends at 5 A, so there is no margin. 4.9 A is fine: divide by what the display shows.
 
-### 3.6 The insulation tester
-*before section 6 · 10 min · live: 500 V DC at its two tips while the button is held*
+### 3.6 Mains insulation: the meter check and the GFCI
+*before section 6 · 10 min · live: nothing*
 
-**Why:** it finds a nicked wire that a meter calls good, because it pushes with 500 V.
+**Why:** no black or white mains wire may touch earth. The meter finds a wire that touches. It **can't** find one that nearly touches, which a 500 V tester would. The GFCI covers that: it cuts the power in a fraction of a second when current leaks to earth, and the earthed case is the second layer. <!-- decision: Chris 29 Dec, MB-56, no insulation tester; reviewed 29 Dec -->
 
-1. Read its own instructions for the 500 V range and the discharge.
-2. Tips apart in the air, 500 V, press: it must show its top value or "over".
-3. Tips together, press: near 0.
-4. Clip it on before you press. Hands off the wire under test while it is on.
-5. After each test keep the clips on until it shows 0 V.
+**The meter check**, used in 6.9, 6.27, 6.28 and 12.18:
 
-| Test in this plan | Pass |
-|---|---|
-| A finished mains cable alone, L and N together against earth | at least 100 MΩ |
-| Outlet side in the lid, inverter unplugged | at least 100 MΩ |
-| Inlet side with the charger connected | at least 20 MΩ |
+1. Clean off flux with alcohol and let it dry.
+2. Meter on its **highest ohm range, 20 MΩ or more**. Tips apart: it shows open. Tips together: near 0.
+3. Join L and N with a clip. One probe there, the other on earth. Fingers off the metal tips: your body reads as a few MΩ or less.
+4. Bend the cable gently at both ends while you read.
+5. Swap the probes and read again.
 
-<!-- src: README steps 0a and 17 (i) -->
+**Pass:** open both ways. The number may climb for a few seconds. **Any number that stays is a fail**, however high.
 
-**Never** use it on a cell, the flex, the control board, the LED board, the shunt, or the inverter. 500 V destroys their electronics.
+**The GFCI rule:** the pack's inlet and the bare charger go **only** into a GFCI outlet, the first time and every time after. Press TEST, it clicks off; press RESET; then plug in. The charger leaks under 0.75 mA by its maker's sheet and a GFCI trips at about 5 mA, so it should hold ⚠️ not tried.
 
-**Check:** open reads over 100 MΩ, joined reads 0.
-**If it's wrong:** new battery in the tester first.
+**It protects the wall side only.** The pack's own outlet comes from the inverter, and a GFCI in the wall does nothing there. 8.3 and 13.6 cover that side.
+
+**Check:** you know which GFCI outlet you'll use, and it is where the pack will be charged: ____
+**If it's wrong:** no GFCI outlet there: buy the plug-in adaptor in 3.2.
 
 ### 3.7 The work area
 *before the first parcel · 10 min · live: nothing*

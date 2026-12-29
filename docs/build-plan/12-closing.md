@@ -96,7 +96,7 @@ Red lead in the V socket for the voltage lines. For the resistance lines, measur
 - 5191 stud reads pack voltage: something bridges the fuse seat, or the block is stacked wrongly. Look under the Kapton.
 - Red and black swapped at the inverter: swap them now, all is dead there. Then measure again.
 - SB175 beeps to the strap foot: the contactor is closed or welded. Pull J4, the coil plug, and measure again.
-- Case reads a steady 13 V to one side: a bare spot touches metal. Find it before going on. The insulation tester doesn't go on the pack for this.
+- Case reads a steady 13 V to one side: a bare spot touches metal. Find it before going on. 
 
 ### 12.2 Strap and in-bar: insulate
 *README 15 · 20 min · live: as in 12.1; the strap itself is on the bench*
@@ -132,7 +132,7 @@ The heat-shrink in the orders is too narrow for this strap: 3/8 inch goes round 
 - [P9a] ×1 Main fuse, 250 A, Blue Sea 5189 (Fisheries Supply)
 - [J9] ×1 Nut M6 (Bolt Depot)
 - [J13] ×1 Disc spring M6 (McMaster)
-- Strap (from 12.2), the 5191's own nut (from section 11), Ox-Gard, paint pen, Kapton
+- Strap (from 12.2), the 5191's own nut (from section 11), Ox-Gard, permanent marker, Kapton
 
 **Tools:** torque wrench (2.3 to 22.6 N·m), deep sockets 13 mm (stud nut) and 10 mm (foot nut), all taped to the mouth. Try each socket on its nut on the bench. <!-- src: hardware-bom.md T9; M6 DIN 934 is 10 AF -->
 
@@ -339,26 +339,26 @@ The design wants the contactor to release within 25 ms. ⚠️ You can't see tha
 
 **Why:** if a mains wire ever touches the case, this path must carry the current that trips the breaker. The case is powder-coated, so every joint depends on a scraped or screwed contact that you can't see.
 
-**Tools:** bench supply, 10 A with current limit (Korad KA3010D, not ordered yet; 10 A is its maximum) <!-- src: hardware-bom.md T11 -->; two leads that carry 10 A for a minute, with clips; multimeter; timer; one M3 × 6 lid screw from the bag as a probe point.
+**Tools:** bench supply, 5 A with current limit; two leads that carry 5 A for a minute, with clips; multimeter; timer; one M3 × 6 lid screw from the bag as a probe point.
 
-1. Supply away from the pack: set 3 V and 10 A with its leads clipped together. Then output off.
+1. Supply away from the pack: set 3 V and 5 A with its leads clipped together. Then output off.
 2. Clip minus to the front stud's nut. Clip it to the nut, not to a ring.
 3. Run the M3 screw by hand into one lid-screw thread at the top edge of body half B. Clip plus to that screw.
 4. Meter on millivolts or 2 V DC. Black probe **on the front stud itself**, red probe **on the head of the M3 screw**. Not on the clips: the clips' own resistance would count.
-5. Output on. Wait 60 s at 10 A. Read the voltage. Output off.
-6. Resistance is that voltage divided by 10 A. **1.0 V means 0.1 Ω, the limit.** <!-- src: README 16: 10 A, 60 s, 0.1 ohm; in-house limit -->
+5. Output on. Read the voltage after 5 s and after 60 s at 5 A, and tug the lead gently: no jump, and no rise of more than a tenth. Output off.
+6. Resistance is that voltage divided by 5 A. **0.50 V means 0.1 Ω, the limit.** <!-- src: README 16: 5 A, 60 s, 0.1 ohm; in-house limit -->
 7. Repeat with the screw in body half A.
 8. The two plates have no bare spot to clip to. Never scrape the coat for one. The rear plate sits in the path to body A, so the body A reading proves it. ⚠️ The front plate is proven only by its stud, which is pressed into it. <!-- src: README 16 and "Protective earth": chain front stud, body B, rear plate, body A -->
 
-| Path | Volts at 10 A after 60 s | Ohms | Limit |
+| Path | Volts at 5 A after 60 s | Ohms | Limit |
 |---|---|---|---|
-| Front stud to body B | `____ V` | `____ Ω` | 0.1 Ω (1.0 V) |
-| Front stud to body A, through the rear plate | `____ V` | `____ Ω` | 0.1 Ω (1.0 V) |
+| Front stud to body B | `____ V` | `____ Ω` | 0.1 Ω (0.50 V) |
+| Front stud to body A, through the rear plate | `____ V` | `____ Ω` | 0.1 Ω (0.50 V) |
 
 Compare with 9.13 and 9.23: `____`. A joint that got worse since then is moving. The last test before mains is 12.19.
 
 **If it's wrong:**
-- The supply doesn't reach 10 A at 3 V: too much resistance somewhere. Clean and move the clips first.
+- The supply doesn't reach 5 A at 3 V: too much resistance somewhere. Clean and move the clips first.
 - Body B fails: the joint between the front stud and body B's wall. It can be seen from above but not tightened to a value in the filled pack. The pack comes apart, back to section 9.
 - Body A fails and B passes: the rear plate or one of its jumpers. The same way back.
 - A finger-warm joint during the 60 s points at the bad one.
@@ -469,7 +469,7 @@ Compare with 9.13 and 9.23: `____`. A joint that got worse since then is moving.
 - [S19] ×1 Conical spring washer M4 (McMaster)
 - [S2] ×1 Thin nut M4, zinc-plated steel (McMaster)
 
-**Tools:** large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm **deep** socket, plastic stick or pliers with taped jaws, calipers, multimeter, paint pen.
+**Tools:** large torque driver (1 to 6 N·m) with the 1/4 inch adaptor and 7 mm **deep** socket, plastic stick or pliers with taped jaws, calipers, multimeter, permanent marker.
 
 1. Free the chassis lead from the front plate and bring its loose end over into the lid. Take the Kapton off all four rings.
 2. Lay the card beside the stud, FRONT toward the lid's front edge.
@@ -547,17 +547,17 @@ L and N at the **inlet** may show some resistance to each other: the charger is 
 - **Inlet side:** C15 can't leave the charger. The pack stays as in 12.10: strap out, J1 out, cardboard taped down. Lid off as above, then lay the inlet on the far side of the box and repair it there as in 6.26. Second person in the room, iron and wire ends always on the side away from the pack. <!-- own procedure: the README has no repair path; precautions as in the plan before 24 Dec -->
 - Then do 12.13 to 12.18 again, every reading.
 
-### 12.17 Mains test 2: earth, 10 A through every path
+### 12.17 Mains test 2: earth, 5 A through every path
 *README 17 (h) · 60 min · live: nothing in the test path; the pack's plus is live under the cardboard*
 
 **Tools:** as in 12.9.
 
-Same method as 12.9: supply clips on the outside, meter probes on the metal itself, 60 s at 10 A, volts divided by 10. Supply minus on the **lid stud** for the lines from the lid stud, on the front stud for the others.
+Same method as 12.9: supply clips on the outside, meter probes on the metal itself, 60 s at 5 A, volts divided by 5. The gentle tug and the two readings of 12.9 count here too. Supply minus on the **lid stud** for the lines from the lid stud, on the front stud for the others.
 
 1. The outlet's earth is measured through the cord, because of the shutters. Take off the cord's own earth resistance from 12.16.
 2. The charger's case: probe on a bare screw head on the charger, not on paint.
 
-| Path | Volts at 10 A after 60 s | Ohms | Limit |
+| Path | Volts at 5 A after 60 s | Ohms | Limit |
 |---|---|---|---|
 | Lid stud to front stud | `____ V` | `____ Ω` | 0.1 Ω |
 | Inlet's earth pin to lid stud | `____ V` | `____ Ω` | 0.1 Ω |
@@ -567,7 +567,7 @@ Same method as 12.9: supply clips on the outside, meter probes on the metal itse
 | Front plate (its stud's nut) and rear plate (through the body A line) | see above | | 0.1 Ω |
 | Charger's case to front stud | `____ V` | `____ Ω` | 0.1 Ω |
 
-<!-- src: README 17 (h): list and 0.1 ohm, 10 A, 60 s -->
+<!-- src: README 17 (h): list and 0.1 ohm, 5 A, 60 s -->
 
 The inverter's case isn't in this list. Its earth arrives with C16's plug, so it is measured in 12.22.
 
@@ -577,33 +577,31 @@ The inverter's case isn't in this list. Its earth arrives with C16's plug, so it
 - All of them fail together: the nut on the lid stud, or a ring that doesn't lie flat. Undo, look, new conical washer, 1.6 N·m, and the 24 h start again.
 - Charger's case fails alone: its earth runs only through the mains lead. Check the crimp of PE CHARGER first. If it is good, the fault is at the plug in the charger, and deck 2 has to come out.
 
-### 12.18 Mains test 3: insulation at 500 V
-*README 17 (i) · 25 min · live: the two probe tips carry 500 V DC during the test*
+### 12.18 Mains test 3: nothing touches that shouldn't
+*README 17 (i) · 30 min · live: the pack's plus under the cardboard; nothing in the test path*
 
-**Why:** continuity finds a wrong wire. Only high voltage finds a wire that nearly touches: a strand, a nick, a melted boot.
+**Why:** 12.16 found a wrong wire. This one finds a mains wire that touches the case or the pack's copper. A wire that only nearly touches still gets through, and that is why the wall side runs from a GFCI outlet for good: 3.6. <!-- no 500 V test: Chris 29 Dec, MB-56 -->
 
-**Second person:** in the room. The tester's current is small, but it bites.
+**Tools:** multimeter with a range of 20 MΩ or more, clip lead, isopropyl alcohol.
 
-**Tools:** insulation tester, 500 V DC, reads at least to 1000 MΩ (Multicomp Pro 72-9400A, not ordered yet). <!-- src: hardware-bom.md T10: 500 V, to 5 Gohm -->
+1. C16's 6-way plug hangs free, touching nothing. Strap out: look.
+2. **Look at every mains joint in the lid** in good light: sleeve over the whole joint, no strand, no burnt or cut insulation, no flux left. Wipe with alcohol and let it dry.
+3. **Outlet side:** cord still in the outlet. At the cord's end, join L and N with a clip lead. The meter check of 3.6 between that pair and the cord's earth, both ways round. Move the leads gently while you read.
+4. Same pair against pack minus, then against the strap's foot bolt: DC volts first, about 0 V. Then ohms: open. If the volts aren't about 0, don't switch to ohms: a mains wire touches the pack.
+5. **Inlet side:** join the inlet's L and N pins with the clip lead. The same against the inlet's earth pin, both ways round.
+6. Same pair against pack minus and the strap's foot bolt, volts first, then ohms, as in line 4.
+7. Take the clip leads off.
+8. **Take the cord out of the outlet and put it in another room.** Its other end fits the pack's own inlet. A cord from the pack's outlet to the pack's inlet must never happen.
 
-**Never:** never between L and N. That puts 500 V across the charger's input. Never with C16 plugged into the inverter. Never on any pack copper or the control board.
+| Side | Against | Limit | Reading |
+|---|---|---|---|
+| Outlet, L with N | earth | open both ways | `____ / ____` |
+| Outlet, L with N | pack minus, foot bolt | about 0 V, then open | `____ / ____` |
+| Inlet with the charger, L with N | earth | open both ways; may climb for a few seconds | `____ / ____` |
+| Inlet with the charger, L with N | pack minus, foot bolt | about 0 V, then open | `____ / ____` |
 
-1. C16's 6-way plug hangs free, touching nothing. Look.
-2. No hands on the lid. Rubber or dry wood under you.
-3. **Outlet side:** cord still in the outlet. At the cord's end, join L and N with a clip lead. Tester between that pair and the cord's earth.
-4. Press for as long as the maker's display needs to settle, and read. Let the tester discharge the wires before you touch them.
-5. **Inlet side:** join the inlet's L and N pins with a clip lead. Tester between that pair and the inlet's earth pin. Press, read, discharge.
-6. Take the clip leads off.
-7. **Take the cord out of the outlet and put it in another room.** Its other end fits the pack's own inlet. A cord from the pack's outlet to the pack's inlet must never happen.
-
-| Side | Limit | Reading |
-|---|---|---|
-| Outlet: L with N, against earth | 100 MΩ or more | `____ MΩ` |
-| Inlet, with the charger on it: L with N, against earth | 20 MΩ or more; the charger's maker gives 100 MΩ for the charger alone | `____ MΩ` |
-
-<!-- src: README 17 (i) -->
-
-**If it's wrong:** below the limit: stop. Damp flux is the usual cause. Clean the joints with alcohol, dry them for an hour, test again. Still low: open the boots and look for a strand. Any soldering goes as in 12.16, last lines.
+**If it's wrong:** any number that stays: stop. Damp flux is the usual cause. Clean the joints with alcohol, dry them for an hour, test again. Still a number: open the boots and look for a strand. Any soldering goes as in 12.16, last lines.
+**Stop if:** a reading still isn't open. No wall cord until it is.
 
 **You can stop here.** The strap is out, J1 is out, and everything behind the fuse is dead. Cardboard on, lid left on its box beside the pack. Don't lay it over the pack now: its leads would be bent under it.
 
@@ -671,7 +669,7 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 1. Contactor open and board off: look. SB175 under 1 V.
 2. Kapton off the inverter's plug strip CN500. Look that no scrap is left on a pin.
 3. Plug C16 in. **Right way round:** it goes one way only, latch to latch. Black must be on pin 6 at the inverter's marking.
-4. Bench supply again, 10 A for 60 s: from the inverter's case, on a bare screw head, to the front stud. **At most 0.1 Ω.** `____ V`, `____ Ω`. Its earth arrived with this plug, so nothing has tested it before.
+4. Bench supply again, 5 A for 60 s: from the inverter's case, on a bare screw head, to the front stud. **At most 0.1 Ω.** `____ V`, `____ Ω`. Its earth arrived with this plug, so nothing has tested it before.
 5. Coil the spare mains lead beside the inlet, in one flat loop, away from the fan and from every edge.
 
 **Check:** tug C16's plug: latched. Reading in the limit.
@@ -719,8 +717,9 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 | Earth of lid, inlet, outlet, walls, charger | worst line of 12.17 | 0.1 Ω | `____ Ω` |
 | Earth after 24 h | worst line of 12.19 | 0.1 Ω | `____ Ω` |
 | Earth of the inverter's case | 12.22 | 0.1 Ω | `____ Ω` |
-| Insulation, outlet side | 12.18 | 100 MΩ or more | `____ MΩ` |
-| Insulation, inlet side | 12.18 | 20 MΩ or more | `____ MΩ` |
+| L and N to earth, outlet side | 12.18 | open, both ways | `____` |
+| L and N to earth, inlet side | 12.18 | open, both ways | `____` |
+| L and N to the pack's copper, both sides | 12.18 | about 0 V, then open | `____` |
 | Antenna jack to lid | 12.23 | open | `____` |
 | Sleeves on all four mains joints | look | no bare metal | `____` |
 | Charger's switch and setting | written on the record sheet in section 8 | on, taped; 2-stage; 14.2 V, within 0.05 V <!-- src: README 0a --> | `____ V` |
@@ -775,7 +774,7 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 1. The labels come from the printed sheet, with clear tape over the paper.
 2. Fresh yellow "40 A MAX": on the lid at the SB175's opening, taped along one edge so it hangs over the mouth. The old flap goes in the bin. It stays until 13.11 has passed. `on ____`
 3. Beside the SB175: "12 V LiFePO4, 14.6 V max. Never connect another battery here."
-4. Beside the inlet: "Charger only. Never from this pack's own outlet."
+4. Beside the inlet: "Charger only. Wall power in: GFCI outlet only. Never from this pack's own outlet."
 5. Write the J1 tally and the date on the record sheet.
 
 **Check:** meter on the SB175: under 1 V. `reading ____ V`. The page doesn't answer: the board is off.

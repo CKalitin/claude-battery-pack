@@ -285,7 +285,7 @@ You can stop here. Mylar on, cardboard over the top.
 - [J6] ×1 Nut M8 (Bolt Depot 4778)
 - [V02] ×1 Cable C02, board power (cable vendor)
 
-**Tools:** torque wrench, 13 mm deep socket no more than 18 mm outside, taped extension, paint pen
+**Tools:** torque wrench, 13 mm deep socket no more than 18 mm outside, taped extension, permanent marker
 
 1. Wrap C02's red B+ ring in Kapton on its own, its bare barrel too, up to 5 mm onto the red insulation. It stays wrapped until section 12.
 2. Find the bolt through the shunt: 32 mm from the rear plate, 26 mm from the strip-side wall.
@@ -472,7 +472,7 @@ You can stop here. Cardboard over the top.
 **Have ready**
 - C11, on relay pin 87 since 11.12; C12, on the charger since 11.4
 
-**Tools:** torque wrench, deep socket for the supplied nut (13 mm ⚠️ not published, try it first), paint pen
+**Tools:** torque wrench, deep socket for the supplied nut (13 mm ⚠️ not published, try it first), permanent marker
 
 1. Lead C11 from the relay across the rear, along the narrow shelf of deck 2 between the SB175 and the inverter, then round to the strip side.
 2. Take the nut off the fuse block's outer stud (30 A). Put C11's ring on the fuse, sleeve at 4 o'clock, then the nut.
@@ -494,7 +494,7 @@ You can stop here. Cardboard over the top.
 - [C5] ×2 Cable tie 100 mm (DigiKey)
 - C13 and C14, hanging on the inverter since 11.11
 
-**Tools:** torque wrench, 13 mm deep socket no more than 18 mm outside, socket for the supplied nut, paint pen, cutters
+**Tools:** torque wrench, 13 mm deep socket no more than 18 mm outside, socket for the supplied nut, permanent marker, cutters
 
 1. Take the nut off the inner stud (50 A). C13's **upper** wire, 280 mm, runs along the **wall side** of the SB175. Put its ring on the fuse first, sleeve just past 5 o'clock.
 2. C13's **lower** wire, 340 mm, runs on the shelf between the SB175 and the inverter, beside C11, and makes one loop above the fuse block's rear end. Put its ring on second, sleeve at 7 o'clock.

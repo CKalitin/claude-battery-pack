@@ -25,7 +25,7 @@ The end with the screw terminals has, on its left from top to bottom: status lig
 2. Push the slide switch to the **2** side with the stick. **This comes first:** it changes the voltage you trim from.
 3. Clip the meter to V+ (red) and V− (black), DC volts. Pull at both clips: neither may slip, touch the other or touch the case.
 4. Rocker to **I**. One strip of Kapton over it, so that nothing can knock it off.
-5. Cord into the charger, then into the wall. One hand behind your back. From here the wall plug is your switch.
+5. Cord into the charger, then into a **GFCI outlet**, tested first as in 3.6. One hand behind your back. From here the wall plug is your switch.
 6. **Go or no go:** watch for 10 s. A steady **13.8 V or 14.4 V** is good. MEAN WELL's two documents disagree on which. Write down yours: ____ V. <!-- src: NPB-360 spec 2026-07-06 p.4 (13.8), manual p.39 (14.4) -->
 7. Turn **Vo Adj.** slowly to **14.20 V**. Its range is 10.5 to 15.2 V. Don't touch Io Adj.: that is the charging current, and it stays as delivered. <!-- src: NPB-360 spec -->
 8. Pull the cord from the wall. Wait 10 s. Plug in again and read: ____ V.
@@ -145,7 +145,7 @@ Don't use the bench supply as a stand-in battery. Most supplies can't take curre
 2. Run both flanged nuts down by hand and off again. Measure the flange: at most **18.5 mm** across. <!-- src: hardware-bom.md J12 -->
 3. Measure how far each stud stands above its copper face: about 16.8 mm (±0.5). <!-- src: Sensata GV14 sheet 72.5 - 55.7 -->
 4. Look at the leads: red is X1, plus; black is X2, minus. About 380 mm long.
-5. Find the marks beside the two studs: A1 (+) and A2 (−). Go over them with the paint marker. **They matter:** the maker rates the contacts for switching off current that flows from A1 to A2. ⚠️ Another drawing on the same sheet says T1 and T2. If the body shows those, or nothing, photograph it for the design agent before section 9. <!-- src: Sensata GV14 sheet, application notes -->
+5. Find the marks beside the two studs: A1 (+) and A2 (−). Go over them with the permanent marker. **They matter:** the maker rates the contacts for switching off current that flows from A1 to A2. ⚠️ Another drawing on the same sheet says T1 and T2. If the body shows those, or nothing, photograph it for the design agent before section 9. <!-- src: Sensata GV14 sheet, application notes -->
 
 **Check:** the straightedge touches both copper faces and no plastic. Light under it only over the plastic.
 **If it's wrong:** plastic stands proud: photograph it with the straightedge on. Don't file the part. Nuts missing from the box: Bolt Depot 12010 fits. <!-- src: hardware-bom.md J12 -->
@@ -182,7 +182,7 @@ The maker gives **no coil resistance**: a circuit inside switches from a strong 
 
 <!-- src: Sensata GV14 sheet: contact resistance 0.3 typ, 0.4 max mohm -->
 
-**Check:** all four rows. With a second 12 V source that gives 10 A for the contacts, the drop is 3 mV, at most 4 mV: a much better test.
+**Check:** all four rows. If you also have a 12 V adaptor for the coil, the supply can send 5 A through the contacts: 1.5 mV, at most 2 mV. A better test, not required.
 **If it's wrong:** a buzz instead of a clack: the current limit is too low or the leads too thin. Holding current around 4 A for more than a second: switch off at once, the inner switch-over has failed. More than 1 mV: probes on the studs, not on the clips, then close it ten more times and measure again.
 **Stop if:** it doesn't open every time. Don't build it in.
 
@@ -219,7 +219,7 @@ Later, measure the coil on the board's own plug again in section 7. On the recor
 ![Relay from the pin side with 30, 85, 86 and 87 marked](fig/06_relay_pins.png)
 
 ### 8.8 Tesla shunt
-*README 5 · 20 min · live: up to 10 A at under 1 V*
+*README 5 · 20 min · live: up to 5 A at under 1 V*
 
 **Why:** there is no maker's sheet for it. Everything we know was measured on this one. ⚠️
 
@@ -232,12 +232,12 @@ Later, measure the coil on the board's own plug again in section 7. On the recor
 2. Look at the lead's plug: 2 × 4 or 2 × 5. Step 6.23 says what each means. The contact numbers below are those at the shunt's own connector.
 3. Beep between contact **6** (ground, black on our drawing) and the copper bar: joined. That is ground. <!-- src: tesla-shunt.md pin map -->
 4. Contact **1** (5 V) to the bar: must not beep.
-5. Bolt the supply's leads to the bar's two holes, output at 10 A as in 3.5.
+5. Bolt the supply's leads to the bar's two holes, output at 5 A as in 3.5.
 6. Millivolt probes on the bar itself, just inside the two bolts. Read, then off.
 7. Mark the end the cell side goes to with **A**, the other **B**. ⚠️ We took it from the ground bond on one bolt, and that isn't conclusive. The board's own test in section 7 shows the sign.
 
-**Check:** about 0.2 mV at 10 A (about 20 µΩ ⚠️ own measurement). Contact 6 beeps to the bar.
-**If it's wrong:** over 1 mV: a probe is on a bolt instead of on the bar. A swapped A and B isn't dangerous for the copper: the current only shows the wrong sign, and it's found before the first charge.
+**Check:** about 0.1 mV at 5 A (about 20 µΩ ⚠️ own measurement). That is one step of a hand meter, so it only shows that nothing is badly wrong. Contact 6 beeps to the bar.
+**If it's wrong:** over 0.5 mV: a probe is on a bolt instead of on the bar. A swapped A and B isn't dangerous for the copper: the current only shows the wrong sign, and it's found before the first charge.
 **Stop if:** contact 1 beeps to the bar. Don't plug it into the control board.
 
 ### 8.9 Fuses and fuse blocks

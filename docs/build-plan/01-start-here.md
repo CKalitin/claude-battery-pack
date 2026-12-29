@@ -61,7 +61,7 @@ Every sitting ends in a state you can leave alone overnight. From the middle of 
 In this order. None of it needs a parcel that hasn't come.
 
 1. Read sections 2 and the emergency page. ({h:=2} h)
-2. Go through the tool list in 3.2 and mark each tool "have it", "borrow" or "buy". Three of them block whole sittings: the 10 A bench supply, the Powerpole crimper and the insulation tester.
+2. Go through the tool list in 3.2 and mark each tool "have it", "borrow" or "buy". Two of them block whole sittings: the Powerpole crimper and the hot-air station.
 3. Set up the work area (3.7).
 4. Check, order and mark the cells (section 5), then store them again. ({h:C} h)
 5. Count what is already here: cells, inverter, shunt (4.2).
