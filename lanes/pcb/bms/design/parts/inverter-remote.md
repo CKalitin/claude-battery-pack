@@ -80,7 +80,7 @@ Pin names **confirmed** (R7002_EC2_EE2, 2026-07-15: p. 3 pin diagram, p. 9 footn
 - Each gate is held off by the DMN61D8L's own 100 k gate-to-source resistor behind 10 k (DS37630 p. 1, equivalent circuit, seen on the image). Pin leakage is nA, so V_GS ≈ 0 V against V_GS(th) 1.3 V min. No coil pulse through reset or the ROM bootloader, when the reset releases the pins (core or chip reset). ⚠️ A CPU-only reset (`esp_restart`, panic) in the middle of a pulse leaves that coil driven until the firmware sets the pin low (gv14-driver.md §7a).
 - Our module is WROOM-1U-N8 (3.3 V flash), so GPIO48 is a 3.3 V pin; the 1.8 V note applies only to the R16V/R8V parts.
 - Precharge pump pin GPIO44 (PRE_PUMP, U0RXD): weak pull-up at reset and after. A held high is one edge: 10 nF into the 100 nF reservoir gives ≤ 0.27 V (≤ 10 µV at the P-FET in ngspice, pump.cir), bled by 100 k (τ ≈ 11 ms), below the MMBT3904's ~0.6 V. Q901 also stays off on its own 100 k pull-down (PRE_EN1, GPIO46), and either FET alone blocks.
-- ⚠️ Bench (with firmware's forced-hang test): scope both coil gates and PUMP_RES through a watchdog reset.
+- ⚠️ Bench (with firmware's forced-hang test): the relay must not flip through a watchdog reset, PUMP_RES < 0.5 V on the meter (no scope, 29 Dec).
 
 ## Second source for Q1101 and Q1102: onsemi SZNUD3124LT1G (24 Dec 2026)
 DMN61D8L-7 was nearly sold out. **SZNUD3124LT1G is approved here, with no board or firmware change, and is the part to fit.** Never at Q1001 or Q1002. Independent review: fresh reviewer, 24 Dec, from datasheets and the netlist, PASS here, FAIL there. Nothing measured on hardware.
@@ -98,7 +98,7 @@ DMN61D8L-7 was nearly sold out. **SZNUD3124LT1G is approved here, with no board 
 - **Q1001 and Q1002 fail:** the charger-relay coil draws 159 mA nominal and up to 203 mA cold.
 - **Candidates ruled out:** DMN61D8LQ-7 (none at DigiKey); NUD3105, NUD3112, NUD3124LT1G and NUD3160 (obsolete).
 - **Top marks:** JW6 = SZNUD3124, 1D8 = DMN61D8L.
-- ⚠️ Bench: scope both K1101 drains at turn-off. Expect about 11 V, never above 38 V.
+- K1101 drains at turn-off: about 11 V calculated, 38 V allowed; not measured (29 Dec).
 
 ## Fitting K1101 by hand (29 Dec 2026)
 Chris has a soldering iron and a heat gun, no hot-air station (MB-56). Independent review the same day, from the datasheet and the board file; nothing tried on a board yet.
