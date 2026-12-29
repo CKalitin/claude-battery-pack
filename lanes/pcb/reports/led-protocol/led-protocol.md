@@ -30,9 +30,11 @@ So there isn't one long buffer that takes a bit in and pushes a bit out. LED 1 s
 
 ![](fig/boundary.png)
 
-*The moment LED 1 is full. The delay is drawn as 0.3 µs; the datasheet gives only the maximum.*
+*The moment LED 1 is full. The delay is drawn as 0.3 µs; the datasheet gives only the maximum. The lower wire shows each pulse as it leaves LED 1's pin.*
 
-It repeats a bit by making a new pulse of the right length, so a pulse that arrives rounded leaves clean, and damage doesn't build up along the chain.
+The edges into LED 1 are rounded because the wire and LED 1's input act as a small capacitor. The signal has to charge and discharge it through a resistor on the LED board, 820 Ω, so the voltage climbs and falls gradually.
+
+LED 1 doesn't pass that rounded pulse on. It makes a new one of the right length with its own output, so each pulse starts sharp again and damage doesn't build up along the chain. The wire to LED 2 is a small capacitor too, so in reality its edges are also a little rounded. But it is much shorter and has no resistor in it, so the drawing leaves that out.
 
 LED 2 follows the same rule. The first 24 bits that reach it are bits 25 to 48 of the original message, and it keeps them without knowing that anything came before. No LED knows its position, and the message contains no addresses. Order alone decides who gets what.
 
