@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo: led_demo12 is with ops to flash (Battle redrawn for the coarse screen, Night Shift platforms that always line up; both asked for by Chris on 28 Dec about 18:12); waiting for how they look on the board
+Current task: LED board demo: led_demo12 live since 28 Dec 18:20 (redrawn Battle, Night Shift fixes); Battle ran 2.5 min on the board without a fault, two battles decided; waiting for what Chris says about the look. Next server.py change: also catch ConnectionResetError
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
