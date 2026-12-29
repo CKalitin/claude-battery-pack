@@ -170,6 +170,7 @@ At the end of this section every part is counted, measured where it matters, and
 | [RBLEED] ×1 | 100 kΩ, 2512 | 1 / 1 | meter: 99 to 101 kΩ |
 | [LEDF1] ×1 | Fuse 0680H5000-05 | 1 / 1 | meter: under 1 Ω |
 | [R1K] ×10 | 1 kΩ | 10 / 5 | meter: 990 to 1,010 Ω |
+| [LED14] ×3 | Red LED WP7113ID14V, for 14 V | 3 / 2 | round, 5 mm; the long leg is + |
 | [R12] ×1 | 12 Ω, 50 W, metal body | 1 / 1 | meter: about 12 Ω |
 | [R91] ×2 | 91 Ω, 3 W | 2 / 1 | meter: about 91 Ω |
 | [C47] ×1 | Capacitor 4,700 µF, 25 V | 1 / 1 | stripe marks minus |
@@ -189,7 +190,7 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 1. Sort the bags into these five groups.
 2. Do the checks. Measure resistors through the opened bag's mouth and put them back.
 
-**Check:** 64 lines on the slip, 64 ticks. Without the optional practice board: 63. <!-- src: digikey.md, cart of 24 Dec 21:42 -->
+**Check:** 65 lines on the slip, 65 ticks. Without the optional practice board: 64. <!-- src: digikey.md, cart of 29 Dec -->
 **If it's wrong:** no spares exist for the contactor, the two SB175 contacts, the housing, the outlet, the wall cord, the antenna and its cable, the C13 plug and the 100 kΩ resistor. A fault there means a new order.
 
 ### 4.5 Defender and Fisheries Supply: fuse blocks and fuses

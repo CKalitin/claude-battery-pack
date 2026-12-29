@@ -199,6 +199,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | RBLEED | Resistor 100 k 2512 | RC2512FK-07100KL | 1 | 7.39 (×1) |
 | LEDF1 | LED board fuse | 0680H5000-05 | 1 | 7.4 (×1) |
 | R1K | Resistor 1 k (simulator, precharge load) | MFR-25FRF52-1K | 10 | 7.3 (×4), 7.23a (×5) |
+| LED14 | Red LED for 14 V, shows when a load is on | WP7113ID14V | 3 | 7.31a (×1), 7.39a (×1) |
 | R12 | Load 12 ohm 50 W | HS50 12R J | 1 | 7.24 (×1) |
 | R91 | Load 91 ohm 3 W | RR03J91RTB | 2 | 7.24 (×1) |
 | C47 | Capacitor 4.7 mF 25 V | 25PK4700MEFC16X25 | 1 | 7.23a (×1) |
