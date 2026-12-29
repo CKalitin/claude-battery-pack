@@ -44,14 +44,14 @@
 | C10 to C14, five leads | 110 to 330 | **estimate**: USD 22 to 66 each, like NextPCB's simpler cables |
 | Soldering the outlet onto C16 | not priced | – |
 | **Eight leads** | **about 340 to 560** | part quote, part estimate |
-| Delivery | **no figure from any vendor** | asked in the unsent emails on PCB-30 |
+| Delivery | **no figure from any vendor** | asked in the emails sent on 29 Dec (PCB-30), no answer yet |
 
 - **Cost of (a), small cables included:** about USD 890 to 1,110 with NextPCB's small cables, or 540 to 760 with PCBWay's old prices.
 - **Cost of (b):** about USD 549 or 203 for the small cables, and the Powerpole crimper at about CAD 35.
 - **What the money buys:** 6.2 h of making leads and about 13 min of checking them.
 - **C05 is in neither sum**, because nobody has priced it.
 - **Date, an example:** ordered on 4 January, NextPCB's seven cables are built by 11 to 13 January and arrive about 14 to 18 January, if shipping takes 3 to 5 days as for the boards ⚠️. The control board is expected about 11 January. So the cables would come last.
-- **The next step is Chris's:** the two emails asking for all prices on the current drawings wait for his OK on [PCB-30](https://projects.ckalitin.com/i/PCB-30).
+- **Waiting for prices:** Chris decided "Send both" on 29 Dec. PCBWay and NextPCB have been asked to price all 16 cables ready-made, 1 and 2 sets, on the current drawings ([PCB-30](https://projects.ckalitin.com/i/PCB-30)). Nothing is ordered. The DigiKey lines for C03, C10 to C15 and C17 stay in the cart, unpaid, until Chris accepts a price.
 
 ## SendCutSend: nothing to add
 Services read on its public pages on 25 Dec 2026. **No service change and no new part change comes out of this list.** The two cut changes in `part1b.md` are separate and about fit; they are already in the model.
