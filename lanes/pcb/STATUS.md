@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board 1 passed its test 28 Dec (all 617 pixels); demo with the real Pac-Man game flashed to the ESP32-C6 at 17:15, verified; waiting for what Chris sees
+Current task: LED board 1 passed its test 28 Dec (all 617 pixels); demo with its own Wi-Fi page (LED-board, http://192.168.4.1) on the ESP32-C6 since 17:21, network seen by the server; waiting for Chris to try the page
 Blockers: BMS from PCBWay about 8 Jan
 Next step: when the C6 is flashed, Chris wires data to GPIO 2 (`led/test/README.md`) and runs the test; Chris counts the boards (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
