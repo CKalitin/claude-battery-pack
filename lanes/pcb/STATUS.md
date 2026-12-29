@@ -2,7 +2,7 @@
 
 Current task: bring-up rewritten without an oscilloscope (Chris, MB-56, 29 Dec); relay K1101 is fitted with an iron; led_demo18 is live
 Blockers: BMS from PCBWay about 8 Jan
-Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
+Next step: when firmware says its change is on master (REG2 off as soon as X2 is low without a command, whatever the current), update gv14-driver.md 8a and add why G1 isn't repeated before each close (firmware 2825), then tell main-battery; fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
 Last result: GV14 kick checked on paper: fine up to about 85 V of suppressor voltage (listed 55 V); LED board REV C works, 28 Dec
 Idle-ok: waiting on vendors (PCB-22) and the boards
