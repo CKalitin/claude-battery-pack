@@ -1,8 +1,8 @@
 # pcb status
 
-Current task: LED board demo: led_demo18 (Frog Jump: new game 0.9 s after a crash instead of 2.6 s) live since 23:30 on 28 Dec; waiting for what Chris says
+Current task: LED protocol report (PCB-39): rewritten to the review by writing, fresh reader got all 3 questions right; writing checks it again before it goes to Chris. LED demo: led_demo18 is live
 Blockers: BMS from PCBWay about 8 Jan
-Next step: rewrite the LED protocol report (PCB-39) once writing's review arrives, with a page 1 diagram of one bit (rising edge, look at about 0.6 µs); fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
+Next step: when writing passes the report, copy the PDF from ~/pcb-work/led-protocol to the report folder, attach it to PCB-39, project link; fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
 Last result: LED board REV C works, 28 Dec 17:05; the half-dark board was a dead ground jumper
 Idle-ok: waiting on vendors (PCB-22) and the boards

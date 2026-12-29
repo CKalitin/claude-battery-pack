@@ -3,90 +3,107 @@ import sys, os
 sys.path.insert(0, os.path.expanduser('~/agents/rocket-trades/calc'))
 from style import plt, check_print_text, INK, INK2
 import matplotlib as mpl
-mpl.rcParams.update({'savefig.bbox': None, 'savefig.dpi': 260, 'axes.grid': False, 'font.size': 10, 'axes.titlesize': 11.5})
-B, O, G, R = '#257de0', '#f47230', '#008a17', '#d92f2f'   # 0 bit, 1 bit, green byte, red byte
-HI = {0: .3, 1: .9}; T = 1.2
+mpl.rcParams.update({'savefig.bbox': None, 'savefig.dpi': 260, 'axes.grid': False, 'font.size': 10, 'axes.titlesize': 11})
+B, O, G, R, V = '#257de0', '#e0601a', '#008a17', '#d92f2f', '#6a4ce2'   # 0 bit, 1 bit, green byte, red byte, the moment the LED looks
+HI = {0: .3, 1: .9}; T, LOOK = 1.2, .6
 def save(f, n): check_print_text(f, n); f.savefig(f'fig/{n}.png'); plt.close(f)
-def off(a):
-    a.set_yticks([]); [a.spines[s].set_visible(False) for s in ('left', 'top', 'right')]
-def wave(ax, bits, t0=0, y=0, h=1, cols=None, lw=2.2):
-    t = t0
-    for i, b in enumerate(bits):
-        c = cols[i] if cols else (O if b else B)
-        ax.plot([t, t, t+HI[b], t+HI[b], t+T], [y, y+h, y+h, y, y], color=c, lw=lw, solid_joinstyle='miter'); t += T
-    return t
-def bits(v): return [(v >> (7-i)) & 1 for i in range(8)]
+def fig(h, title, n=1, **k):
+    f, a = plt.subplots(n, 1, figsize=(5.2, h), **k); f.suptitle(title, fontsize=11.5, fontweight='bold', y=.985, linespacing=1.1); return f, a
+def pulses(ax, seq, end, lw=2.4):
+    """seq: (start, high time, colour). Draws the wire, low between the pulses."""
+    ax.plot([-.2, seq[0][0]], [0, 0], color=INK2, lw=lw)
+    for i, (t, h, c) in enumerate(seq):
+        nxt = seq[i+1][0] if i+1 < len(seq) else end
+        ax.plot([t, t, t+h, t+h, nxt], [0, 1, 1, 0, 0], color=c, lw=lw, solid_joinstyle='miter')
+def look(ax, t, high, top=1.12):
+    ax.plot([t, t], [-.12, top], color=V, lw=1.3, ls=(0, (4, 2.5)), zorder=5); ax.plot([t], [1 if high else 0], 'o', color=V, ms=7.5, zorder=6)
+def span(ax, x0, x1, y, t, c=INK, **k):
+    ax.annotate('', (x0, y), (x1, y), arrowprops=dict(arrowstyle='<->', color=c, lw=1.1, shrinkA=0, shrinkB=0)); ax.text((x0+x1)/2, y+.05, t, ha='center', va='bottom', color=c, **k)
 
-# 1 the two bits
-f, ax = plt.subplots(2, 1, figsize=(5.2, 3.1), sharex=True); f.subplots_adjust(.13, .155, .97, .89, hspace=.25)
-f.suptitle('A short pulse is a 0, a long pulse is a 1', fontsize=12, fontweight='bold', y=.98)
-for a, b, lo, hi in ((ax[0], 0, .2, .4), (ax[1], 1, .7, 1.0)):
-    c = O if b else B
-    a.axvspan(lo, hi, color='#d9d9d9', lw=0)
-    a.plot([-.15, 0, 0, HI[b], HI[b], T, T, T+.15], [0, 0, 5, 5, 0, 0, 5, 5], color=c, lw=2.6, solid_joinstyle='miter')
-    a.set_ylim(-.6, 7.4); a.set_xlim(-.15, 1.35); a.set_yticks([0, 5]); a.set_yticklabels(['0 V', '5 V'])
-    a.text(HI[b]/2, 2.4, f'{HI[b]} µs\nhigh', ha='center', va='center', color=INK) if b else a.text(.14, 2.4, '0.3 µs\nhigh', ha='center', va='center')
-    a.text((HI[b]+T)/2 if not b else 1.1, 2.4, f'{T-HI[b]:.1f} µs\nlow', ha='center', va='center')
-    a.text(-.13, 6.2, f'Bit {b}', color=c, fontweight='bold', fontsize=11)
-    if not b: a.text(.43, 6.2, 'grey: the fall must land here', color=INK2)
-ax[1].set_xlabel('time, µs'); ax[1].set_xticks([0, .2, .4, .6, .8, 1.0, 1.2]); save(f, 'bits')
-
-# 2 one pixel
-f, ax = plt.subplots(3, 1, figsize=(5.2, 3.4)); f.subplots_adjust(.04, .135, .97, .85, hspace=.9)
-f.suptitle('24 pulses set one LED, here to orange', fontsize=12, fontweight='bold', y=.98)
-for k, (a, (n, v, c)) in enumerate(zip(ax, (('Green', 64, G), ('Red', 255, R), ('Blue', 0, B)))):
-    bb = bits(v); wave(a, bb, k*8*T, cols=[c]*8)
-    for i, x in enumerate(bb): a.text((k*8+i+.5)*T, 1.18, str(x), ha='center', va='bottom')
-    a.set_xlim(k*8*T-.1, (k+1)*8*T+.1); a.set_ylim(-.12, 2.2); off(a)
-    a.set_title(f'{n} = {v}', loc='left', color=c, fontsize=11, pad=2)
-    a.set_xticks([(k*8+j)*T for j in range(0, 9, 2)]); a.set_xticklabels([f'{(k*8+j)*T:.1f}' for j in range(0, 9, 2)])
-ax[2].set_xlabel('time, µs'); save(f, 'pixel')
-
-# 3 the chain
-f, (a0, a) = plt.subplots(2, 1, figsize=(5.2, 3.3), height_ratios=[1, 2.6]); f.subplots_adjust(.02, .0, .98, .92, hspace=.02)
-f.suptitle('Each LED keeps the first 24 bits and passes on the rest', fontsize=11.5, fontweight='bold', y=.985)
-a0.axis('off'); a0.set_xlim(0, 10); a0.set_ylim(0, 2.4)
-C = ['#6a4ce2', '#c77700', '#00866b']
-def box(ax, x, w, y, h, t, c): ax.add_patch(plt.Rectangle((x, y), w, h, fc=c, ec='white', lw=1.5)); ax.text(x+w/2, y+h/2, t, ha='center', va='center', color='white', fontsize=10)
-box(a0, .1, 1.5, .4, 1.1, 'MCU', '#444444')
-for i in range(3): box(a0, 3.0+2.4*i, 1.3, .4, 1.1, f'LED {i+1}', C[i])
-for x0, x1, n in ((1.6, 3.0, 'wire 1'), (4.3, 5.4, 'wire 2'), (6.7, 7.8, 'wire 3')):
-    a0.annotate('', (x1, .95), (x0, .95), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.6)); a0.text((x0+x1)/2, 1.62, n, ha='center')
-a.axis('off'); a.set_xlim(0, 10); a.set_ylim(-1.1, 6.2)
-for r in range(3):
-    y = 4.3-1.75*r; a.text(.05, y+.45, f'wire {r+1}', va='center'); a.plot([1.4, 9.9], [y, y], color=INK, lw=1.2)
-    for i in range(r, 3): box(a, 1.5+1.75*i, 1.75, y, .95, f'LED {i+1}', C[i])
-    box(a, 8.45, 1.4, y, .95, 'LED 1' if r == 0 else '', C[0]) if r == 0 else None
-a.plot([6.75, 6.75], [.4, 5.9], color=INK2, lw=1, ls=':'); a.plot([8.45, 8.45], [.4, 5.9], color=INK2, lw=1, ls=':')
-a.text(7.6, 5.55, 'reset', ha='center'); a.text(9.15, 5.55, 'next', ha='center'); a.text(4.1, 5.55, 'one frame', ha='center')
-a.text(1.5, -.05, 'time runs to the right, each block is 24 bits (28.8 µs)', color=INK2, va='top'); save(f, 'chain')
-
-# 4 three peripherals, same wave
-f, ax = plt.subplots(3, 1, figsize=(5.2, 4.55)); f.subplots_adjust(.03, .02, .98, .87, hspace=.45)
-f.suptitle('Three peripherals make the same 1, 0, 1', fontsize=12, fontweight='bold', y=.98)
-for a in ax: a.axis('off'); a.set_ylim(-1.0, 1.25); a.set_xlim(-.05, 3.85)
-sp = [1,1,1,0, 1,0,0,0, 1,1,1,0]; d = .3125; a = ax[0]; a.set_title('SPI: 4 fast bits for each LED bit', loc='left', fontsize=11)
-xs, ys = [], []
-for i, s in enumerate(sp): xs += [i*d, (i+1)*d]; ys += [s, s]; a.text((i+.5)*d, -.5, str(s), ha='center', va='center'); a.plot([i*d]*2, [-.3, -.05], color='#bbbbbb', lw=.8)
-a.plot([0]+xs, [0]+ys, color=INK, lw=2.2); a.text(0, -.95, 'bytes sent: 11101000 1110…', color=INK2, va='center')
-import numpy as np
-for k, a in enumerate(ax[1:]):
-    t = 0
-    for b in (1, 0, 1): wave(a, [b], t, cols=[INK]); t += T
-a = ax[1]; a.set_title('Timer PWM: a new duty for each LED bit', loc='left', fontsize=11)
+# 1 the central idea
+f, a = fig(2.5, 'The LED looks 0.6 µs after each rising edge:\nstill high is a 1, already low is a 0'); f.subplots_adjust(.01, .01, .99, .85)
+a.axis('off'); a.set_xlim(-.25, 3.85); a.set_ylim(-1.02, 1.72)
+pulses(a, [(i*T, HI[b], O if b else B) for i, b in enumerate((1, 0, 1))], 3*T)
 for i, b in enumerate((1, 0, 1)):
-    a.plot([i*T, (i+1)*T], [0, 1], color=B, lw=1.3); a.plot([i*T, (i+1)*T], [HI[b]/T]*2, color=O, lw=1.3, ls='--'); a.text((i+.5)*T, -.4, f'duty {HI[b]/T*100:.0f} %', ha='center', va='center')
-a.text(0, -.9, 'counter', color=B, va='center'); a.text(.75, -.9, 'compare value, loaded by DMA', color=O, va='center')
-a = ax[2]; a.set_title('RMT: a list of levels and times', loc='left', fontsize=11)
-for i, b in enumerate((1, 0, 1)): a.text((i+.5)*T, -.55, f'high {int(HI[b]*10)} ticks\nlow {int(round((T-HI[b])*10))} ticks', ha='center', va='center')
-a.text(3.8, 1.38, '1 tick = 0.1 µs', color=INK2, ha='right', va='bottom'); save(f, 'peripherals')
+    look(a, i*T+LOOK, b, 1.22); a.text(i*T+LOOK, -.15, f'{"high" if b else "low"} = {b}', ha='center', va='top', color=O if b else B, fontweight='bold', fontsize=11)
+    a.annotate('', (i*T, .66), (i*T, .3), arrowprops=dict(arrowstyle='-|>', color=INK, lw=0, mutation_scale=17), zorder=7)
+    span(a, i*T, i*T+LOOK, 1.24, '0.6 µs', V)
+    a.plot([i*T]*2, [1.02, 1.32], color=V, lw=.9)
+a.plot([3*T]*2, [0, .35], color=INK2, lw=1.2, ls=':')
+for x in (0, T, 2*T, 3*T): a.plot([x]*2, [-.62, -.44], color=INK, lw=.9)
+for i in range(3): a.annotate('', (i*T, -.53), ((i+1)*T, -.53), arrowprops=dict(arrowstyle='<->', color=INK, lw=1.1, shrinkA=0, shrinkB=0)); a.text((i+.5)*T, -.53, '1 bit, 1.2 µs', ha='center', va='center', bbox=dict(fc='white', ec='none', pad=1.5))
+a.plot([-.2], [-.86], marker='^', color=INK, ms=7); a.text(-.12, -.87, 'rising edge: the LED starts timing', va='center')
+a.plot([2.0], [-.86], 'o', color=V, ms=7.5); a.text(2.09, -.87, 'the LED looks at the wire', va='center'); save(f, 'read')
 
-# 5 path
-f, a = plt.subplots(figsize=(5.2, 2.5)); f.subplots_adjust(.01, .01, .99, .88); a.axis('off'); a.set_xlim(0, 10.5); a.set_ylim(0, 5)
-f.suptitle('What an MCU needs, from memory to the first LED', fontsize=11.5, fontweight='bold', y=.98)
-def b2(x, y, w, t, c, s): box(a, x, w, y, 1.0, t, c); a.text(x+w/2, y-.12, s, ha='center', va='top', fontsize=10, color=INK2, linespacing=1.05)
-b2(.1, 3.7, 2.4, 'RAM', '#444444', '3 bytes\nper LED'); b2(3.6, 3.7, 2.4, 'DMA', '#444444', 'moves data\nwithout the CPU'); b2(7.1, 3.7, 2.8, 'SPI, timer, RMT', '#257de0', 'or PIO: makes\nthe pulses')
-b2(7.1, 1.05, 2.8, '5 V buffer', '#c77700', 'if the MCU\nruns at 3.3 V'); b2(3.6, 1.05, 2.4, 'Resistor', '#c77700', 'about 500 Ω,\ncalms the edges'); b2(.1, 1.05, 2.4, 'LED 1', '#6a4ce2', 'then the chain')
+# 2 late start, late fall
+f, ax = fig(2.5, 'A late start does no harm, a late fall flips the bit', 2); f.subplots_adjust(.01, .02, .99, .82, hspace=.55)
+for a in ax: a.axis('off'); a.set_xlim(-.25, 3.35); a.set_ylim(-.5, 1.32)
+a = ax[0]; a.set_title('The second bit starts 0.5 µs late: both are read correctly', loc='left', fontweight='normal', fontsize=10.5, pad=2)
+a.axvspan(T, T+.5, .16, .86, color='#ececec', lw=0); pulses(a, [(0, .3, B), (T+.5, .9, O)], T+.5+T); a.text(T+.25, .5, '0.5 µs\nlate', ha='center', va='center')
+look(a, LOOK, 0); look(a, T+.5+LOOK, 1); a.text(LOOK, -.15, 'low = 0', color=B, ha='center', va='top', fontweight='bold'); a.text(T+.5+LOOK, -.15, 'high = 1', color=O, ha='center', va='top', fontweight='bold')
+a = ax[1]; a.set_title('A 0 falls 0.4 µs late: it is read as a 1', loc='left', fontweight='normal', fontsize=10.5, pad=2)
+a.axvspan(.3, .7, .16, .86, color='#ececec', lw=0); pulses(a, [(0, .7, B)], T+.5+T); a.plot([.3, .3], [0, 1], color=B, lw=1.4, ls=':')
+look(a, LOOK, 1); a.text(LOOK, -.15, 'high = 1, wrong', color=R, ha='center', va='top', fontweight='bold')
+a.text(.8, .5, 'grey: 0.4 µs late. It should have\nfallen at the dotted line, at 0.3 µs', va='center'); save(f, 'late')
+
+# 3 what the datasheet allows
+f, a = fig(1.45, 'The BMS keeps at least 0.1 µs from every limit'); f.subplots_adjust(.03, .31, .97, .82)
+a.set_xlim(0, 1.2); a.set_ylim(0, 1); a.set_yticks([]); [a.spines[s].set_visible(False) for s in ('left', 'top', 'right')]
+for x0, x1, c, t in ((.2, .4, B, 'read as 0'), (.7, 1.0, O, 'read as 1')):
+    a.axvspan(x0, x1, .0, .62, color=c, alpha=.22, lw=0); a.text((x0+x1)/2, .8, t, color=c, ha='center', va='center', fontweight='bold')
+a.text(.55, .3, 'not\nguaranteed', ha='center', va='center', color=INK2)
+for x, c in ((.3, B), (.9, O)): a.plot([x]*2, [0, .62], color=c, lw=2.4); 
+a.text(.17, .3, 'BMS: 0.3', ha='right', va='center', color=B); a.text(1.02, .3, 'BMS: 0.9', ha='left', va='center', color=O)
+a.set_xticks([0, .2, .4, .6, .7, .9, 1.0, 1.2]); a.set_xticklabels(['0', '0.2', '0.4', '0.6', '0.7', '0.9', '1.0', '1.2']); a.set_xlabel('time the wire stays high, µs', labelpad=1); save(f, 'windows')
+
+# 4 one LED
+def bits(v): return [(v >> (7-i)) & 1 for i in range(8)]
+f, a = fig(1.55, '24 bits set one LED, here to orange'); f.subplots_adjust(.02, .27, .98, .84); a.set_yticks([]); [a.spines[s].set_visible(False) for s in ('left', 'top', 'right')]
+a.set_xlim(-.3, 24*T+.3); a.set_ylim(-.1, 2.35)
+for k, (n, v, c) in enumerate((('green', 64, G), ('red', 255, R), ('blue', 0, B))):
+    t0 = k*8*T
+    for i, b in enumerate(bits(v)):
+        t = t0+i*T; a.plot([t, t, t+HI[b], t+HI[b], t+T], [0, 1, 1, 0, 0], color=c, lw=1.8, solid_joinstyle='miter'); a.text(t+T/2, 1.12, str(b), ha='center', va='bottom', color=c)
+    a.text(t0+4*T, 1.78, f'{n} = {v}', color=c, ha='center', va='bottom', fontweight='bold')
+    if k: a.plot([t0-.02]*2, [-.1, 2.3], color='#bbbbbb', lw=.9, zorder=0)
+a.set_xticks([0, 9.6, 19.2, 28.8]); a.set_xticklabels(['0', '9.6', '19.2', '28.8']); a.set_xlabel('time, µs', labelpad=1); save(f, 'pixel')
+
+# 5 the chain
+f, (a0, a) = fig(2.5, 'Each LED keeps the first 24 bits and passes on the rest', 2, height_ratios=[1, 2.7]); f.subplots_adjust(.01, .0, .99, .9, hspace=.02)
+a0.axis('off'); a0.set_xlim(0, 10); a0.set_ylim(.2, 2.3)
+C = ['#6a4ce2', '#b56b00', '#00806a']
+def box(ax, x, w, y, h, t, c): ax.add_patch(plt.Rectangle((x, y), w, h, fc=c, ec='white', lw=1.5)); ax.text(x+w/2, y+h/2, t, ha='center', va='center', color='white', fontsize=10)
+box(a0, .1, 1.5, .3, 1.25, 'MCU', '#444444')
+for i in range(3): box(a0, 3.0+2.4*i, 1.3, .3, 1.25, f'LED {i+1}', C[i])
+for x0, x1, n in ((1.6, 3.0, 'wire 1'), (4.3, 5.4, 'wire 2'), (6.7, 7.8, 'wire 3')):
+    a0.annotate('', (x1, .92), (x0, .92), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.6)); a0.text((x0+x1)/2, 1.2, n, ha='center')
+a.axis('off'); a.set_xlim(0, 10); a.set_ylim(-.95, 6.1)
+for r in range(3):
+    y = 4.0-1.65*r; a.text(.05, y+.5, f'wire {r+1}', va='center'); a.plot([1.4, 9.9], [y, y], color=INK, lw=1.2)
+    for i in range(r, 3): box(a, 1.5+1.75*i, 1.75, y, 1.1, f'LED {i+1}', C[i])
+    if r == 0: box(a, 8.45, 1.4, y, 1.1, 'LED 1', C[0])
+for x in (6.75, 8.45): a.plot([x]*2, [.4, 5.9], color=INK2, lw=1, ls=':')
+a.text(7.6, 5.3, 'reset', ha='center'); a.text(9.15, 5.3, 'next', ha='center'); a.text(4.1, 5.3, 'one picture', ha='center')
+a.text(1.5, .25, 'time runs to the right, each block is 24 bits (28.8 µs)', color=INK2, va='top'); save(f, 'chain')
+
+# 6 our two boards, the same 1 0 1
+f, ax = fig(2.5, 'Both our boards make the same 1, 0, 1', 2); f.subplots_adjust(.01, .01, .99, .82, hspace=.36)
+for a in ax: a.axis('off'); a.set_xlim(-.25, 3.8)
+a = ax[0]; a.set_ylim(-.62, 1.1); a.set_title('Desk demo: SPI sends 4 fast bits for each LED bit', loc='left', fontweight='normal', fontsize=10.5, pad=3); d = .3125
+pulses(a, [(0, 3*d, O), (4*d, d, B), (8*d, 3*d, O)], 12*d)
+for i, s in enumerate('111010001110'): a.text((i+.5)*d, -.36, s, ha='center', va='center', color=O if i//4 != 1 else B, fontweight='bold', fontsize=11)
+for i in range(13): a.plot([i*d]*2, [-.56 if i % 4 == 0 else -.3, -.08], color='#777777' if i % 4 == 0 else '#c4c4c4', lw=1)
+a = ax[1]; a.set_ylim(-.62, 1.1); a.set_title('BMS: RMT plays a list of levels and times, 1 tick = 0.1 µs', loc='left', fontweight='normal', fontsize=10.5, pad=3)
+pulses(a, [(i*T, HI[b], O if b else B) for i, b in enumerate((1, 0, 1))], 3*T)
+for i, b in enumerate((1, 0, 1)): a.text((i+.5)*T, -.36, f'{int(HI[b]*10)} high, {int(round((T-HI[b])*10))} low', ha='center', va='center', color=O if b else B, fontweight='bold')
+for i in range(4): a.plot([i*T]*2, [-.56, -.08], color='#777777', lw=1)
+save(f, 'peripherals')
+
+# 7 path
+f, a = fig(2.35, 'What an MCU needs, from memory to the first LED'); f.subplots_adjust(.01, .01, .99, .88); a.axis('off'); a.set_xlim(0, 10.5); a.set_ylim(0, 4.9)
+def b2(x, y, w, t, c, s): box(a, x, w, y, 1.0, t, c); a.text(x+w/2, y-.1, s, ha='center', va='top', fontsize=10, color=INK2, linespacing=1.05)
+b2(.1, 3.7, 2.4, 'RAM', '#444444', '3 bytes\nper LED'); b2(3.6, 3.7, 2.4, 'DMA', '#444444', 'moves data\nwithout the CPU'); b2(7.1, 3.7, 2.8, 'SPI or RMT', '#257de0', 'makes\nthe pulses')
+b2(7.1, 1.1, 2.8, '5 V buffer', '#b56b00', 'lifts 3.3 V\nto 5 V'); b2(3.6, 1.1, 2.4, 'Resistor', '#b56b00', 'about 500 Ω,\ncalms the edges'); b2(.1, 1.1, 2.4, 'LED 1', '#6a4ce2', 'then the chain')
 ar = dict(arrowstyle='-|>', color=INK, lw=1.6)
-for p, q in (((3.6, 4.2), (2.5, 4.2)), ((7.1, 4.2), (6.0, 4.2)), ((6.0, 1.55), (7.1, 1.55)), ((2.5, 1.55), (3.6, 1.55))): a.annotate('', p, q, arrowprops=ar)
-a.plot([9.95, 10.35, 10.35], [4.2, 4.2, 1.55], color=INK, lw=1.6); a.annotate('', (9.88, 1.55), (10.4, 1.55), arrowprops=ar); save(f, 'path')
+for p, q in (((3.6, 4.2), (2.5, 4.2)), ((7.1, 4.2), (6.0, 4.2)), ((6.0, 1.6), (7.1, 1.6)), ((2.5, 1.6), (3.6, 1.6))): a.annotate('', p, q, arrowprops=ar)
+a.plot([9.95, 10.35, 10.35], [4.2, 4.2, 1.6], color=INK, lw=1.6); a.annotate('', (9.88, 1.6), (10.4, 1.6), arrowprops=ar); save(f, 'path')
