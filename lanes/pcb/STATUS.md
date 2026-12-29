@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo: Snake, two-player Pong and Breakout added (28 Dec), tested in simulation, with ops to flash (led_demo5) and update the page
+Current task: LED board demo with Snake, two-player Pong and Breakout is live since 28 Dec 17:35 (service led-board, kept by ops; firmware led_demo5); waiting for what Chris sees when playing
 Blockers: BMS from PCBWay about 8 Jan
 Next step: when the C6 is flashed, Chris wires data to GPIO 2 (`led/test/README.md`) and runs the test; Chris counts the boards (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
