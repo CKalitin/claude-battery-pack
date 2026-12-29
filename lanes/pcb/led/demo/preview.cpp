@@ -71,6 +71,11 @@ int main(int, char **a) {
       fireflyDraw(ms); int l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if ((unsigned)l > top) top = l;
       if (!who && i < 6000 && i % 600 == 100) out(f, false, 0); }
     printf("Firefly, 20 min, %s: %d flights ended, mean %.0f, best %d\n", who ? who == 1 ? "0.1 s late" : "0.2 s late" : "by itself", ends, ends ? (double)sum / ends : 0, scoreB); }
+  { fingerOn[0] = false; scoreB = 0; nightNew(); int ends = 0, best3 = 0, why[4] = {0, 0, 0, 0}, creep = 0, still = 0, longest = 0, last = 0; long sum = 0;
+    for (int i = 0; i < 40 * 60 * 30; i++, ms += TICK) { const int e = nsEnd; nightTick(ms); if (nsEnd && !e) { ends++; sum += scoreA; if (3 * nsLane - nsCam < -2) creep++; else why[lane(nsLane).type]++; }
+      if (scoreA > best3) best3 = scoreA; if (nsLane != last || nsEnd) last = nsLane, still = 0; else if (++still > longest) longest = still;
+      nightDraw(ms); int l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if ((unsigned)l > top) top = l; if (i < 7000 && i % 460 == 300) out(f, false, 0); }
+    printf("Night Shift, 30 min by itself: %d games ended, mean %.0f lanes, best %d; ended by drone %d, coolant %d, laser %d, creep %d; longest wait %.1f s\n", ends, ends ? (double)sum / ends : 0, best3, why[1], why[2], why[3], creep, longest * TICK / 1000.0); }
   fclose(f); printf("games: light %.2f A\n", top / 255.0 * 0.005); top = 0;
   f = fopen((d + "/film.raw").c_str(), "wb"); for (int n = 3; n; n--) { digit(n); out(f, false, 0); }
   auto file = [](std::string n) { std::vector<uint8_t> q; FILE *b = fopen(n.c_str(), "rb"); fseek(b, 0, SEEK_END); q.resize(ftell(b)); rewind(b); if (fread(q.data(), 1, q.size(), b) != q.size()) exit(1); fclose(b); return q; };

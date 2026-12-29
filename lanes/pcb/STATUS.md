@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo with Firefly is live (led_demo8, 28 Dec 18:01, service led-board kept by ops); waiting for what Chris reports from playing. Open: brightness goes back to 100 % at each restart; heat in long runs at 300 % not checked
+Current task: LED board demo: Night Shift with ops to flash (led_demo9); now making a self-playing battlefield (Chris, 28 Dec 18:05: two AI armies, tanks, river, bridge, destructible buildings and rocks, blood, flag or HQ at the end, no controls)
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 

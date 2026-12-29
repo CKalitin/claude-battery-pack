@@ -46,6 +46,7 @@ static void fireStep(uint32_t n) {
 #include "alien.h"
 #include "runner.h"
 #include "firefly.h"
+#include "nightshift.h"
 
 // ---- film: 4-bit grey, one half byte per LED in chain order. The board lies on its side, wire end left.
 static const uint8_t GREY[16] = {0, 0, 1, 1, 2, 3, 4, 6, 7, 9, 11, 13, 15, 18, 21, 24};

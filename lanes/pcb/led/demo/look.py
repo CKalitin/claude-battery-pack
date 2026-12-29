@@ -19,7 +19,8 @@ def sheet(name, ims, cols):
 sheet('s_games.png', [pic(G[n], 55) for n in range(15)], 5)
 sheet('s_alien.png', [pic(G[n], 55) for n in range(15, 25)], 5)
 sheet('s_runner.png', [pic(G[n], 55) for n in range(25, 50)], 9)
-sheet('s_firefly.png', [pic(G[n], 55) for n in range(50, len(G))], 5)
+sheet('s_firefly.png', [pic(G[n], 55) for n in range(50, 60)], 5)
+sheet('s_night.png', [pic(G[n], 55) for n in range(60, len(G))], 5)
 land = lambda m: np.rot90(m)                            # board on its side, wire end left
 sheet('s_fire.png', [pic(F[n], 45) for n in (60, 100, 101, 180, 300)], 5)
 sheet('s_pac.png', [pic(P[min(n, len(P) - 1)], 60) for n in (30, 300, 700, 1100, 1500, 2000, 2600, 3200, 3800, len(P) - 40)], 5)
