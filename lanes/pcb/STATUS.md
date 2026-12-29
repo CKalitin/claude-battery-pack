@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED protocol report rewritten, passed by writing (R2) and posted on PCB-39, 29 Dec 00:16; led_demo18 is live; waiting for what Chris says about both
+Current task: LED protocol report (PCB-39): on hold, no rewrite until writing says which version Chris prefers (Gemini and Astra versions are being made). Unclear to Chris in version 2, the chain figure: "I'm not sure what the axes are ... What's reset? What's next?" and "I don't know why LED one knows given messages for it versus for it to pass on. Is there a wait period?" led_demo18 is live
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
