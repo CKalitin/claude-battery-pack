@@ -1,15 +1,13 @@
 // LED board REV C demo on an ESP32-C6: fire, Pac-Man, Bad Apple, then again. The BOOT button jumps to the next one.
-// Control page: join the Wi-Fi "LED-board" (open, no internet, only drives the LEDs), then http://192.168.4.1
+// Control: one line at a time over USB, from ../web/server.py: "m 3" part (0 all, 1 fire, 2 Pac-Man, 3 film, 4 off), "b 120" brightness in %,
+// "f 5000" the music is at 5000 ms, "k 1" arrow (0 up, 1 left, 2 down, 3 right), "?" only asks. Each is answered with "s part-asked part-on brightness".
 // Data = GPIO 2, wiring as in ../test. Light is limited to 0.9 A in total, on top of the 0.3 to 0.6 A the pixels draw when dark.
 #include <Arduino.h>
 #include <driver/spi_master.h>
 #include <esp_heap_caps.h>
-#include <WiFi.h>
-#include <WebServer.h>
 #include "anim.h"
 #include "film.h"
-#include "page.h"
-extern const uint8_t film0[] asm("_binary_badapple_bin_start"), mp0[] asm("_binary_music_mp3_start"), mp1[] asm("_binary_music_mp3_end");
+extern const uint8_t film0[] asm("_binary_badapple_bin_start");
 const int PIN = 2, BTN = 9;
 const size_t GAP = 160, LEN = GAP + N * 12 + GAP;      // SPI with DMA, 3.2 MHz, 4 SPI bits a data bit, as in ../test
 static uint8_t *buf; static spi_device_handle_t dev;
@@ -36,31 +34,23 @@ bool until(uint32_t &t, uint32_t ms) {                 // waits for the next ste
   if (pressed()) { want = ALL; return false; }
   return !changed;
 }
-static WebServer web(80);
 static void pick(int m) { want = m; changed = true; }
-void musicTask(void *) {                                // own server, so the buttons work while the music is being sent
-  static WebServer s(81);
-  s.on("/music.mp3", [] { s.sendHeader("Access-Control-Allow-Origin", "*"); s.send_P(200, "audio/mpeg", (const char *)mp0, mp1 - mp0); });
-  s.begin();
-  for (;;) { s.handleClient(); delay(5); }
+static void command(const char *s) {
+  const long v = atol(s + 1);
+  if (*s == 'm') { filmT0 = millis(); pick(constrain(v, 0, 4)); }
+  else if (*s == 'b') bright = constrain(v, 20, 300);
+  else if (*s == 'f') { filmT0 = millis() - constrain(v, 0, 600000); if (part != FILM || want != FILM) pick(FILM); }
+  else if (*s == 'k') { steer(constrain(v, 0, 3), millis()); if (part != PAC) pick(PAC); }
+  else if (*s != '?') return;
+  Serial.printf("s %d %d %d\n", want, part, bright);
 }
-void webTask(void *) {
-  web.on("/", [] { web.send_P(200, "text/html", PAGE); });
-  web.on("/state", [] { char s[64]; snprintf(s, sizeof s, "{\"m\":%d,\"p\":%d,\"b\":%d}", want, part, bright); web.send(200, "application/json", s); });
-  web.on("/set", [] {
-    if (web.hasArg("b")) bright = constrain(web.arg("b").toInt(), 20, 300);
-    if (web.hasArg("m")) { filmT0 = millis(); pick(constrain(web.arg("m").toInt(), 0, 4)); }
-    web.send(200, "text/plain", "ok");
-  });
-  web.on("/film", [] {                                 // the phone says where its music is
-    filmT0 = millis() - constrain(web.arg("ms").toInt(), 0, 600000);
-    if (part != FILM || want != FILM) pick(FILM);
-    web.send(200, "text/plain", "ok");
-  });
-  web.on("/key", [] { steer(constrain(web.arg("d").toInt(), 0, 3), millis()); if (part != PAC) pick(PAC); web.send(200, "text/plain", "ok"); });
-  web.onNotFound([] { web.sendHeader("Location", "/"); web.send(302, "text/plain", ""); });
-  web.begin();
-  for (;;) { web.handleClient(); delay(2); }
+void usbTask(void *) {
+  static char line[32]; int n = 0;
+  for (;; delay(3)) while (Serial.available()) {
+    const char c = Serial.read();
+    if (c == '\n') { line[n] = 0; if (n) command(line); n = 0; }
+    else if (n < 31) line[n++] = c;
+  }
 }
 
 void setup() {
@@ -71,16 +61,13 @@ void setup() {
   ESP_ERROR_CHECK(spi_bus_initialize(SPI2_HOST, &b, SPI_DMA_CH_AUTO)); ESP_ERROR_CHECK(spi_bus_add_device(SPI2_HOST, &d, &dev));
   rs = esp_random() | 1; delay(100); clr(); show();
   Serial.begin(115200);
-  WiFi.mode(WIFI_AP); const bool ok = WiFi.softAP("LED-board"); WiFi.setTxPower(WIFI_POWER_11dBm);
-  xTaskCreate(webTask, "web", 8192, 0, 1, 0); xTaskCreate(musicTask, "music", 8192, 0, 1, 0);
-  delay(1500); Serial.printf("wifi %s, page http://%s\n", ok ? "up" : "FAILED", WiFi.softAPIP().toString().c_str());
+  Serial.setTxTimeoutMs(20); xTaskCreate(usbTask, "usb", 4096, 0, 1, 0);
 }
 void loop() {
   static int next = FIRE;
   changed = false;
   part = want == ALL ? next : want;
   next = part >= FILM ? FIRE : part + 1;
-  Serial.printf("part %d, heap %u\n", part, (unsigned)ESP.getFreeHeap());
   uint32_t t = millis(); const uint32_t t0 = t;
   if (part == FIRE) {
     memset(heat, 0, sizeof heat);

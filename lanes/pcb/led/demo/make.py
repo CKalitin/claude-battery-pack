@@ -31,6 +31,6 @@ for i, r in enumerate(x_):
     if i % KEY == 0: at.append(4 + 4 * keys + len(body))
     body += pack(r.tobytes())
 (here / 'badapple.bin').write_bytes(np.array([len(b)] + at, '<u4').tobytes() + body)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-vn', '-map_metadata', '-1', '-ac', '2', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '64k', here / 'music.mp3'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-vn', '-map_metadata', '-1', '-ac', '2', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '160k', here / 'web/music.mp3'], check=True)
 subprocess.run(['g++', '-O2', '-Wall', '-o', out / 'preview', here / 'preview.cpp'], check=True)
 subprocess.run([out / 'preview', here / 'badapple.bin', out], check=True)

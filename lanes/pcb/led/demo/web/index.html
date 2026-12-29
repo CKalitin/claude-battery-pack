@@ -1,5 +1,4 @@
-#pragma once
-static const char PAGE[] = R"(<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no">
 <title>LED board</title><style>
 :root{color-scheme:light}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0 auto;max-width:440px;padding:20px 16px 40px;background:#fff;color:#1a1a1a;font:17px/1.4 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -16,18 +15,19 @@ p{margin:8px 0 0;color:#555;font-size:15px}section{margin-top:26px}label{font-we
 <div id=pad><i></i><button data-d=0 aria-label=Up>&#9650;</button><i></i><button data-d=1 aria-label=Left>&#9664;</button><button data-d=2 aria-label=Down>&#9660;</button><button data-d=3 aria-label=Right>&#9654;</button></div></section>
 <script>
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],a=new Audio();let ready=0,part=-1,timer;
-const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;$('#err').textContent='';return r}).catch(e=>{$('#err').textContent='No answer from the board. Is the phone still on its Wi-Fi?';throw e});
+const get=(u,o)=>fetch(u,{cache:'no-store',...o}).then(r=>{if(!r.ok)throw 0;$('#err').textContent='';return r}).catch(e=>{$('#err').textContent='No answer from the server.';throw e});
+const post=u=>get(u,{method:'POST'});
 const mark=m=>all('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==m));
-const sync=()=>{if(!a.paused)get('/film?ms='+Math.round(a.currentTime*1000)).catch(()=>{})};
+const sync=()=>{if(!a.paused)post('film?ms='+Math.round(a.currentTime*1000)).catch(()=>{})};
 function stop(){a.pause();clearInterval(timer)}
-async function pick(m){mark(m);stop();if(m==3&&ready){a.currentTime=0;try{await a.play();sync();timer=setInterval(sync,4000);return}catch(e){}}get('/set?m='+m).catch(()=>{})}
+async function pick(m){mark(m);stop();if(m==3&&ready){a.currentTime=0;try{await a.play();sync();timer=setInterval(sync,4000);return}catch(e){}}post('set?m='+m).catch(()=>{})}
 all('[data-m]').forEach(b=>b.onclick=()=>pick(+b.dataset.m));
 a.onended=()=>{clearInterval(timer);pick(0)};
-$('#b').oninput=e=>{clearTimeout(e.target.t);e.target.t=setTimeout(()=>get('/set?b='+e.target.value).catch(()=>{}),80)};
-const key=d=>{if(part!=2){part=2;mark(2);stop()}get('/key?d='+d).catch(()=>{})};
+$('#b').oninput=e=>{clearTimeout(e.target.t);e.target.t=setTimeout(()=>post('set?b='+e.target.value).catch(()=>{}),80)};
+const key=d=>{if(part!=2){part=2;mark(2);stop()}post('key?d='+d).catch(()=>{})};
 all('[data-d]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();key(b.dataset.d)});
 onkeydown=e=>{const d={ArrowUp:0,ArrowLeft:1,ArrowDown:2,ArrowRight:3}[e.key];if(d!=null&&!e.repeat){e.preventDefault();key(d)}};
-async function state(){try{const s=await(await get('/state')).json();part=s.p;if(a.paused){mark(s.m);if(document.activeElement!=$('#b'))$('#b').value=s.b}}catch(e){}}
+async function state(){try{const s=await(await get('state')).json();$('#err').textContent=s.ok?'':'The ESP does not answer. Is it plugged into the server?';part=s.p;if(a.paused){mark(s.m);if(document.activeElement!=$('#b'))$('#b').value=s.b}}catch(e){}}
 state();setInterval(state,3000);
-get('http://'+location.hostname+':81/music.mp3').then(r=>r.blob()).then(b=>{a.src=URL.createObjectURL(b);ready=1;$('#msg').textContent='Bad Apple plays its music on this phone. Hold the board on its side, wire end left.'}).catch(()=>{$('#msg').textContent='The music did not load. Reload the page to try again; the video works without it.'});
-</script>)";
+get('music.mp3').then(r=>r.blob()).then(b=>{a.src=URL.createObjectURL(b);ready=1;$('#msg').textContent='Bad Apple plays its music on this device. Hold the board on its side, wire end left.'}).catch(()=>{$('#msg').textContent='The music did not load. Reload the page to try again; the video works without it.'});
+</script>
