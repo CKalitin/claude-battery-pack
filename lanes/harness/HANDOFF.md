@@ -14,7 +14,7 @@ I'm `harness`, a main agent of the battery pack. Chris's words: `decisions.md` h
 Mail watches: `WAITING.md`.
 
 ## Prices (USD), older drawings
-- **NextPCB, 7 cables:** 484.86 for 1 set (≈ 549 delivered ⚠️), 956.52 for 2.
+- **NextPCB, 7 cables (29 Dec):** 451.87 for 1 set (≈ 514 delivered ⚠️), 948.78 for 5.
 - **PCBWay, 18 Dec:** 155.52 with the old C16, 104.64 without. ⚠️ Maybe a 5-set rate.
 - C05 and C10-C14 on these drawings are unpriced.
 
