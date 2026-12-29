@@ -99,3 +99,30 @@ DMN61D8L-7 was nearly sold out. **SZNUD3124LT1G is approved here, with no board 
 - **Candidates ruled out:** DMN61D8LQ-7 (none at DigiKey); NUD3105, NUD3112, NUD3124LT1G and NUD3160 (obsolete).
 - **Top marks:** JW6 = SZNUD3124, 1D8 = DMN61D8L.
 - ⚠️ Bench: scope both K1101 drains at turn-off. Expect about 11 V, never above 38 V.
+
+## Fitting K1101 by hand (29 Dec 2026)
+Chris has a soldering iron and a heat gun, no hot-air station (MB-56). Independent review the same day, from the datasheet and the board file; nothing tried on a board yet.
+
+**Pick: the ordered EE2-5TNUH-L, with an iron.** The 3 Dec DFM note "hot air only, not iron" is withdrawn. The feet end level with the body's side (P3 = 7.5 mm), 0.40 mm of each pad shows, and the body starts 1.0 mm above the board (K), so a fine tip stands on the pad and touches the foot's end without touching the plastic. The toe fillet can be seen from the side; the heel can't.
+
+| Option | Result |
+|---|---|
+| **EE2-5TNUH-L, iron** | **pick.** No overhang. A cold joint shows in the readings of step 0a, for pins 5 and 8 in step 17 |
+| EE2-5TNU-L, iron (legs outward, same relay, CAD 4.47) | lost: the tips reach 0.6 mm past our pads, over GND on the right and at the +5V track on the left. Needs two insulating strips that stay in the pack for good, and a nearly cut strip passes every check and can short later: 5 V into CN301, or a false "inverter off" |
+| EE2-5TNUX-L (tips at 4.5 mm) | lost: still over GND; sold from 1000 |
+| Snipping or bending the NU legs | lost: KEMET warns against bending pins; a cutter's shock can hurt the contacts ⚠️ |
+| Hot-air station | fallback if the practice fails: 240 °C maximum and 70 s maximum above 220 °C, measured on the board at the leads |
+| Heat gun | no: temperature and airflow can't be controlled |
+
+**Method** (practice board first)
+1. Loose relay: 5 V on 1(+)/12(−), then on 6(+)/7(−), a moment each. The contacts change over; finish in reset (6/7).
+2. Wick the ten pads flat, clean, flux.
+3. Place it, the end with the stripe (pins 1 and 12) towards J207, the same width of pad showing on both sides. Turned round, one foot on each side has no pad under it.
+4. Tack 1 and 7 with a 1 to 1.5 mm chisel tip. Flat and centred? Reheat to correct, never bend a leg.
+5. The others, alternating sides, pin 9 last (it sits on the ground plane and is the slowest). Tip on pad and foot end, feed a little solder. 350 °C and 3 s maximum each: KEMET's limit for the through-hole EC2, borrowed, because it gives none for the EE2 ⚠️. Not flowed: let it cool, try again.
+6. Redo 1 and 7. Let it cool, clean with alcohol, no ultrasonic. Look at all ten from the side under magnification.
+7. Readings of step 0a, then Q1101 and Q1102, then the plugs.
+
+**No silicone near it:** KEMET (p. 18) says silicone vapour can make the contacts fail. Most Kapton tapes have silicone glue.
+
+**Quantity: 3** (pack, practice, spare).
