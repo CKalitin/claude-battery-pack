@@ -2,6 +2,7 @@
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
 ## 2026-12-29
+- **No new bench supply: every test must work at 5 A** (MB-56): "I'm not buying new power supply five amps must be enough". The Korad 10 A supply (CAD 317.43) is dropped; tests written for 10 A are rewritten for 5 A.
 - **No email to Blue Sea about the main fuse's temperature limit** (MB-59): "Decision: B", which read "Don't send: the tests keep my guess of 85 °C for the block's plastic".
   - Blue Sea publishes no temperature limit for the 5189 fuse or the 5191 block. The temperature run keeps its stops: 100 °C on the metal joints, 85 °C on the block's plastic, both ours ⚠️.
 
