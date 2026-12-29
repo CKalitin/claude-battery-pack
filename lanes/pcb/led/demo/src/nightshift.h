@@ -67,6 +67,7 @@ static void nightTick(uint32_t now) {
   if (on.type == COOL && (!nsHop || nsFrom == nsLane)) nsX += on.v, nsFromX += on.v;         // the platform carries it
   if (nsHop) nsHop--;
   if (!nsHop) {
+    if (nsLane > scoreA) { scoreA = nsLane; nsTick = 8; nsCreep = nsCreep > 3 ? nsCreep - 3 : 0; if (human && scoreA > scoreB) scoreB = scoreA; }      // on landing, before the next hop starts
     nsFrom = nsLane; nsFromX = nsX; int d = -1;
     if (human) { d = hop1; hop1 = hop2; hop2 = -1; } else if (!wet(nsLane, nsX, nsT, 0) && !hurt(nsLane, nsX, nsT, 200)) d = nsThink();
     int n = -1, x = -1; if (d >= 0 && !wet(nsLane, nsX, nsT, 0) && target(nsLane, nsX, d, n, x)) { nsLane = n; nsX = x; nsHop = HOP; nsGo = true; }
@@ -75,26 +76,27 @@ static void nightTick(uint32_t now) {
   if (nsBump) nsBump--;
   if (nsTick) nsTick--;
   while (nsMade < nsLane + 16) laneMake();
-  if (!nsHop && nsLane > scoreA) { scoreA = nsLane; nsTick = 8; nsCreep = nsCreep > 3 ? nsCreep - 3 : 0; if (human && scoreA > scoreB) scoreB = scoreA; }
   const bool half = nsHop > HOP / 2; const float goal = 3 * nsLane - 2 + nsCreep;          // the robot's lane and the next one stay below the board's gaps
   nsCam += (goal - nsCam) * 0.35f; if (nsGo) nsCreep += 0.008f;              // the view creeps on, so waiting for ever is no way out
   if (hurt(half ? nsFrom : nsLane, half ? nsFromX : nsX, nsT, 200) || (!nsHop && wet(nsLane, nsX, nsT, 0)) || nsCreep > 4) nsEnd = 2600 / TICK;
 }
-static void nightScore(int v, C c) {                   // the small figures stretched to 6 x 10, in rows 0 to 9; from 1000 on 3 x 10, so that five fit. Lowest stroke 3 rows thick, as row 9 has gaps
-  static const uint8_t R[10] = {0, 0, 1, 1, 2, 3, 3, 4, 4, 4};
+static void nightScore(int v, int lit) {               // over the map, no strip of its own: figures 6 x 8 in rows 0 to 7, from 1000 on 3 x 8, so that five fit. The map shines through; right beside a figure it is dimmer
+  static const uint8_t R[8] = {0, 0, 1, 1, 2, 3, 3, 4}; static uint8_t on[10][W + 2]; memset(on, 0, sizeof on);
   int n = 1; for (int q = v; q > 9; q /= 10) n++; const int w = n > 3 ? 1 : 2, step = 3 * w + 1, x0 = (W + 1 - step * n) / 2;
-  for (int k = n - 1; k >= 0; k--, v /= 10) for (int r = 0; r < 10; r++) for (int i = 0; i < 3 * w; i++) if (FONT[v % 10][R[r]] >> (2 - i / w) & 1) dot(x0 + step * k + i, r, c);
+  for (int k = n - 1; k >= 0; k--, v /= 10) for (int r = 0; r < 8; r++) for (int i = 0; i < 3 * w; i++) { const int x = x0 + step * k + i; if (x >= 0 && x < W) on[r + 1][x + 1] = FONT[v % 10][R[r]] >> (2 - i / w) & 1; }
+  for (int y = 0; y < 9; y++) for (int x = 0; x < W; x++) { C &c = fb[y][x]; const bool me = on[y + 1][x + 1]; bool by = false; for (int a = 0; a < 9; a++) { const int yy = y + a / 3, xx = x + a % 3; if (yy < 10 && on[yy][xx]) by = true; }
+    if (me) c = {(uint8_t)(lit + c.r / 6), (uint8_t)(lit + c.g / 6), (uint8_t)(lit + c.b / 6)}; else if (by) c = {(uint8_t)(c.r / 5), (uint8_t)(c.g / 5), (uint8_t)(c.b / 5)}; }
 }
 static void nightDraw(uint32_t now) {
   const int cam = (int)floorf(nsCam); clr();
-  for (int y = 11; y < H; y++) { const int up = H - 1 - y + cam, n = up < 0 ? -1 : up / 3, r = up - 3 * n; if (n < 0 || n >= nsMade || n < nsMade - NL) continue; const Lane &l = lane(n);      // r: 0 lowest row of the lane
+  for (int y = 0; y < H; y++) { const int up = H - 1 - y + cam, n = up < 0 ? -1 : up / 3, r = up - 3 * n; if (n < 0 || n >= nsMade || n < nsMade - NL) continue; const Lane &l = lane(n);      // r: 0 lowest row of the lane
     for (int x = 0; x < W; x++) { C c = {0, 0, 0};
       if (l.type == FLOOR_) { c = (x / 3 + n) & 1 ? C{0, 1, 1} : C{1, 1, 1}; if (l.block >> (x / 3) & 1) c = nsBump && n == nsBumpN && x / 3 == nsBumpC ? C{110, 110, 110} : r == 2 ? C{72, 6, 120} : C{48, 0, 84}; }
       else if (l.type == DRONE) { const int q = into(l, x * 256 + 128, nsT) >> 8; if (q < l.w) { const bool nose = l.v > 0 ? q == l.w - 1 : q == 0; c = nose ? C{60, 56, 30} : r == 1 ? C{50, 6, 0} : C{30, 2, 8}; } else if (r == 0 && x % 4 == 0) c = {5, 4, 0}; }
       else if (l.type == COOL) { const int q = into(l, x * 256 + 128, nsT) >> 8; if (q < l.w) c = q == 0 || q == l.w - 1 ? C{12, 7, 1} : C{26, 15, 2}; else c = (x * 5 + r * 3 + now / 220) % 7 == 0 ? C{0, 12, 18} : C{0, 3, 10}; }
       else { const int s = laser(l, nsT); c = (x + r) & 1 ? C{1, 1, 1} : C{0, 0, 1}; if (x == 0 || x == W - 1) c = s ? C{50, 0, 10} : C{0, 24, 4}; else if (r == 1 && s == 2) c = {70, 0, 24}; else if (r == 1 && s == 1 && (now / 90) & 1 && x % 2 == 0) c = {24, 0, 6}; else if (s == 2) c = {12, 0, 4}; }
       fb[y][x] = c; } }
-  const uint8_t s = nsEnd ? (nsEnd * TICK / 300) & 1 ? 50 : 16 : 30 + 4 * nsTick; nightScore(scoreA, {s, s, s});     // flares up at every new lane, blinks when it is over
+  nightScore(scoreA, nsEnd ? (nsEnd * TICK / 300) & 1 ? 50 : 16 : 30 + 3 * nsTick);     // flares up at every new lane, blinks when it is over
   const float f = nsHop ? 1 - (float)nsHop / HOP : 1; const float px = (nsFromX + (nsX - nsFromX) * f) / 256, pl = 3 * (nsFrom + (nsLane - nsFrom) * f) + (nsHop ? 1 : 0);
   const int nudge = nsBump > 8 && !nsHop, x = (int)lroundf(px) + (nudge ? (nsBumpD == 3) - (nsBumpD == 1) : 0), y = H - 1 - (int)lroundf(pl) + cam - (nudge ? (nsBumpD == 0) - (nsBumpD == 2) : 0);
   if (nsEnd) { const float t = 1 - nsEnd * TICK / 2600.0f; if (t < 0.35f) boom(x + 1, y - 1, t / 0.35f); return; }
