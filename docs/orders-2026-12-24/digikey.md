@@ -2,7 +2,7 @@
 
 **Ready to pay (24 Dec, 21:42):** nothing waits any more. The parts for home-made power leads stay in (ops, 24 Dec); ready-made leads can still be bought later.
 
-**Cart read back after a reload, 29 Dec, 01:54 Vancouver: 64 lines, subtotal CAD 911.13, total CAD 1,018.46 with tax, shipping shown as free.** K1101 went from 2 to 3; on 24 Dec, 21:42 it was CAD 906.40 and 1,013.16. Every line says "Immediate". The three heat-shrink lines are marked "ships independently and will incur its own shipping charge": check at checkout ⚠️.
+**Cart read back after a reload, 29 Dec, 02:28 Vancouver: 65 lines, subtotal CAD 913.92, total CAD 1,021.58 with tax, shipping shown as free.** K1101 went from 2 to 3 and three 14 V LEDs came in; on 24 Dec, 21:42 it was CAD 906.40 and 1,013.16. Every line says "Immediate". The three heat-shrink lines are marked "ships independently and will incur its own shipping charge": check at checkout ⚠️.
 
 Added at 21:42 to the 61 lines of 16:35 (CAD 978.17):
 
@@ -91,6 +91,7 @@ What changed: the lid's earth joint is four single rings instead of one splice r
 | Ref | Part | DigiKey no. | Qty | Unit CAD | Line CAD | Min. qty | Stock | For | Check |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 k | YAGEO MFR-25FRF52-1K | 13-MFR-25FRF52-1KCT-ND | 10 | 0.0630 | 0.63 | 1 | in stock, 24 Dec | Bench: 4 for the simulator, 1 for the precharge load | 1 %, 0.25 W; simulator about 0.01 W each, precharge load at most 0.21 W at 14.6 V; 5 spares |
+| LED14 | Kingbright WP7113ID14V | WP7113ID14V-ND | 3 | 0.9300 | 2.79 | 1 | in stock, 29 Dec | Bench: shows that a load goes off after a crash or hang (plan 7.31a, 7.39a) | Resistor built in: 10.5 mA at 14 V, 16 V at most, reverse 5 V at most; 1 spare |
 | 12 ohm | Ohmite HS50 12R J | HS5012RJ-ND | 1 | 10.9300 | 10.93 | 1 | in stock, 24 Dec | Bench load | 17.8 W at 14.6 V; rated 50 W on a heatsink, 14 W in free air: bolt it to metal |
 | 91 ohm | TE Connectivity Passive Product RR03J91RTB | A138503CT-ND | 2 | 0.5700 | 1.14 | 1 | in stock, 24 Dec | Bench load | 2.34 W at 14.6 V; rated 3 W; 1 spare |
 | 4.7 mF | Rubycon 25PK4700MEFC16X25 | 1189-1732-ND | 1 | 3.1900 | 3.19 | 1 | in stock, 24 Dec | Bench, bringup.md steps 9a, 13, 14 and 21b: precharge load capacitor | 4,700 µF, 25 V, 85 °C, radial through-hole; seen up to 14.6 V. Polarised |

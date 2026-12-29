@@ -961,16 +961,19 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 - The **reset test** image, from ops
 - The two load resistors on C04 and C05, still there from 7.24
 - The quick drain (from 7.23a): it is a 1 kΩ with a clip lead at each end
+- [LED14] ×1 Red LED for 14 V, its resistor is built in (DigiKey)
 
-**Tools:** multimeter with clip leads.
+**Tools:** multimeter, two test clips, phone that films.
+
+**Why an LED and not the meter:** in some lines the load is on for only about 0.1 s. A meter is too slow to show that. **No lamp in its place:** a cold lamp draws several times its normal current, too much for the relay's transistors and the supply's limit. <!-- firmware 2816; runtime-safety.md section 11; Kingbright WP7113ID14V: 10.5 mA at 14 V, reverse 5 V at most -->
 
 1. Supply off, only USB in: ops sends the **reset test** image and reads it back. The first console lines say that K1101 is fitted: ____
 2. 12 Ω on J204, 91 Ω on J206. **Shunt unplugged, bench bank off, no contactor, no cell.**
 3. The quick drain from C02's red ring to its orange ring. Without it, the program refuses to switch the contactor output on.
-4. Meter on volts across the 12 Ω. Supply 12.8 V, limit 2 A. On, wake, USB in, console open.
-5. **Before every box of the table:** `bq id`. If it then refuses, stop and ask the firmware agent. <!-- bq id alone is enough with the permanent memory written: firmware 2039, from the code, not run on hardware --> Type the command. The output comes on, and 0.1 s later the program crashes. That can be too short for the meter to show, so the console must have said `ON: ` first.
-6. **A box passes if all three are true:** the meter reads 0 V within about 2 s, it stays at 0 V for 10 s through the restart, and the console prints the reset reason of that line. Tick it.
-7. Then the whole table with `rly` instead of `gv14`, meter across the 91 Ω. Then with `pre`, meter from the left end of R903 to C02's black ring.
+4. Clip the LED across the 12 Ω: **long leg to C04's red wire,** short leg to black. The wrong way round it stays dark and can be damaged. Supply 12.8 V, limit 2 A. On, wake, USB in, console open. **Film the LED and the console together,** in one picture.
+5. **Before every box of the table:** `bq id`. If it then refuses, stop and ask the firmware agent. <!-- bq id alone is enough with the permanent memory written: firmware 2039, from the code, not run on hardware --> Type the command. The output comes on, and 0.1 s later the program crashes. The console must have said `ON: ` and the LED must have lit.
+6. **A box passes if all three are true:** the LED goes dark by itself before the restart's first lines appear on the console, it stays dark for 10 s, and the console prints the reset reason of that line. Look at the film, then tick it.
+7. Off. Move the LED to the 91 Ω, long leg to C05's red wire. The whole table again with `rly` instead of `gv14`. Then with `pre`: no LED, meter from the left end of R903 to C02's black ring. It must end at 0 V and stay there. The precharge switches itself off after 0.5 s, so with `loop`, `core` and `ota` that comes before the restart.
 
 | Type | Reset reason | `gv14` | `rly` | `pre` |
 |---|---|---|---|---|
@@ -1334,14 +1337,16 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 - The 12 Ω on C04 and the 91 Ω on C05 (from 7.24), instead of the contactor and the relay
 - The bench bank with **one end of its five-resistor chain unsoldered**, and the quick drain (from 7.23a). With the chain on, the output falls too fast and the firmware opens for that reason, before the hang comes. <!-- calc: 4.7 mF x 5 k: 1.0 V lost in 1.9 s, X1b limit PC_PRE_DONE_GAP_MV 1000. With R_BLEED 100 k only: 0.05 V in 2 s. Confirmed by the firmware agent (2023) and bringup.md 21b (5) -->
 
-**Tools:** multimeter with clip leads; a second meter if you can, one for each load.
+- [LED14] ×2 The 14 V LEDs, one from 7.31a
+
+**Tools:** multimeter, four test clips, phone that films.
 
 1. Off. 12 Ω on J204, 91 Ω on J206, shunt on J202, F202 in, bench bank on. C04 goes in before C07 goes in J208. Supply 12.8 V, limit **3 A**. **No contactor, no charger, no cell.**
 2. Supply off, only USB in: ops sends **hang** and reads it back. The boot text says `TEST IMAGE, NOT FOR USE`, K1101 fitted, and the list that matches the mark on the board.
-3. Meter on volts across the 12 Ω on C04. In the runs with the relay on, line 8, also look at the 91 Ω on C05.
-4. Orange ring under 1 V. Press the button short. The output comes on. **Hands off.** After about 2 s it hangs by itself. ⚠️ Never run on a board. <!-- firmware 2023 and 2153: wait shortened from 10 s to 2 s, on master since f5a4fbae --> About 1 s after that the 12 Ω must drop to 0 V by itself.
+3. One LED across the 12 Ω on C04, one across the 91 Ω on C05, both with the **long leg to the red wire**. Film both and the console together. The second one lights only in the runs with mains, line 8.
+4. Orange ring under 1 V. Press the button short. The output comes on. **Hands off.** After about 2 s it hangs by itself. ⚠️ Never run on a board. <!-- firmware 2023 and 2153: wait shortened from 10 s to 2 s, on master since f5a4fbae --> About 1 s after that the LED must go dark by itself.
 5. **Within 60 s**, hold the quick drain across the bank for 20 s, then take it off. The orange ring must then read under 1 V: ____. With the bank still charged, the precharge part of the self-test stays open and the board refuses every press until you drain it. ⚠️ From the firmware's computer model, not measured. **Leave the button alone.** <!-- firmware 2023, corrected by firmware 2134: no weld fault; bringup.md table: 20 s -->
-6. Wait until 60 s are over since the hang. Both loads stay at 0 V, apart from flickers of at most 50 ms right after the restart. Then press again: it closes. If it refuses, wait a few seconds and press once more: the self-test may just be repeating a part. That run ends in a hang too.
+6. Wait until 60 s are over since the hang. Both LEDs stay dark, apart from flickers of at most 50 ms right after the restart. Then press again: it closes. If it refuses, wait a few seconds and press once more: the self-test may just be repeating a part. That run ends in a hang too.
    **Does the processor's memory survive a hang?** Read the console twice, for hang and hangint only: <!-- bench-checks.md 35 (b), pcb 2192 -->
    - **At the start before the hang:** no line `contactor: to be checked`. Switching the supply off counts as a loss of power, so it can be there. Then clear it first: shunt plugged in, mains wire off, contactor output off. **Don't press the button for this:** a press can clear it too, but too late to be stored, and the run then gives a false result. The self-test has just charged the bank, so the orange ring reads over 10 V: ____. Leave it so until the console prints `contactor: charger relay shown open, stored: it may close again`: ____. The page's warning "the pack may have been charging when it switched off" goes away too. Now drain the bank as in line 5, put the mains wire on if this run needs it, and only then press. ⚠️ Not tried on a board. <!-- firmware 2196, 2203 (50f7a84a); pc_lock.c: PC_LOCK_CHECK is cleared with the output off, LOAD+ apart from AC_SENSE for PC_LOCK_SEE_MS -->
    - **After the hang, mains wire off:** no such line. ____ ____
