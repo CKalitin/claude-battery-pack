@@ -4,9 +4,9 @@
 
 ## Where things stand
 - **BMS:** paid at PCBWay 16 Dec (PW-board19 / PW-asm20), ships about 8 Jan.
-- **LED board and flex: arrived 28 Dec** (order-4: 5 flex, 3 bare LED, 2 assembled LED; count not confirmed, PCB-22). Test without the BMS: `led/test/`.
+- **LED board and flex: arrived 28 Dec** (order-4: 5 flex, 3 bare LED, 2 assembled LED; count not confirmed, PCB-22). Board 1 passed 28 Dec (`led/test/`); assembled board 2 not powered yet. Demo and games: `led/demo/`, page http://ckalitin-server:8137, ESP32-C6 on the server's USB. `ops` flashes and runs service led-board: send files with sha256, firmware and page together.
 - **Cables:** agent `harness` owns them since 24 Dec: `cables/`, `reports/home-build-buy-list.md`, PCB-30, cable and sponsorship mail. Don't edit those files.
-- **Hand-solder parts:** `sourcing/hand-fit-digikey.md` (MB-28). DMN61D8L-7 is nearly sold out; SZNUD3124LT1G goes in Q1101/Q1102 only (reviewed 24 Dec, `bms/design/parts/inverter-remote.md`); never in Q1001/Q1002.
+- **Hand-solder parts:** `sourcing/hand-fit-digikey.md` (MB-28). SZNUD3124LT1G goes in Q1101/Q1102 only (reviewed 24 Dec, `bms/design/parts/inverter-remote.md`); never in Q1001/Q1002.
 - **Flex is bare:** Chris also solders its 5 NTCs (NCU18XH103F6SRB).
 - **LED board J1 and F1** aren't assembled by NextPCB: Chris solders them (PCB-37).
 - **PCB-36 closed:** stub antenna PRO-EX-348. On the lid (MB-53). Wi-Fi check with the lid closed is step 24 of `bms/design/bringup.md`.

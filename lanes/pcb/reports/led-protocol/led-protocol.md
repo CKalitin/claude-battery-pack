@@ -1,86 +1,88 @@
-# One wire runs all 617 LEDs
+# The WS2812 LED protocol: the length of each pulse is the bit, and each LED keeps the first 24 bits it sees
 
-The LED board has one data wire and no clock, and this explains how that works and what a microcontroller (MCU) needs to drive it. The protocol is called WS2812, or NeoPixel. The MCU sends a train of pulses, and **the width of each pulse is the bit**. Every LED takes the first 24 bits it sees as its own colour and passes the rest to the next LED. The timing is too fast for ordinary code, so the MCU normally uses a peripheral that makes pulses by itself: SPI, a timer with DMA, RMT on an ESP32, or PIO on a Raspberry Pi Pico.
+The protocol has no official standard name. Everyone calls it the **WS2812 protocol**, after the LED that made it common, or NeoPixel, which is Adafruit's brand name for the same thing. Our LED, the SK6805-EC20, speaks it too. Its datasheet gives no name, only a description: a "single-line" code that is "unipolar return-to-zero", meaning that every bit starts high and returns to low before the next one. It is not 1-Wire, a different protocol used by temperature sensors.
+
+The desk demo's ESP32-C6 produces it with its **SPI2** peripheral. The final BMS, on an ESP32-S3, uses the **RMT** peripheral.
+
+## One bit
+
+There is one data wire and no clock wire, so the LED takes its timing from the rising edge, the moment the voltage goes from low to high. Each rising edge starts a short wait, timed by an oscillator inside the LED. When the wait ends, the LED reads the wire. If it is still high, the bit is a 1. If it has already dropped, the bit is a 0.
 
 ![](fig/bits.png)
 
-For our board one bit takes 1.2 µs, one LED 28.8 µs, and all 617 LEDs 17.8 ms. That allows about 55 new pictures a second.
+*Five bits from the BMS. The dots use the original WS2812's 0.6 µs.*
 
-## The LED reads a bit by timing the pulse
+Your 0.6 µs is right for the original WS2812 family, whose answer flips from 0 to 1 between 0.56 and 0.63 µs. Our LED's datasheet doesn't give that moment. It gives limits instead: the high part of a 0 may last at most 0.4 µs, and the high part of a 1 must last at least 0.7 µs. So the LED decides somewhere between the two, and pulses that end outside that gap are read correctly.
 
-Every bit starts with the wire going high. The LED has its own small oscillator, and it measures how long the wire stays high. A fall after 0.2 to 0.4 µs is a 0. A fall after 0.7 to 1.0 µs is a 1. Between those two the result isn't guaranteed.
+![](fig/window.png)
 
-This is why no clock wire is needed. Each rising edge restarts the measurement, so a small error in one bit doesn't carry over to the next, and the MCU and the LED never have to agree on an exact speed.
+*When the pulse may end. The black lines are the BMS's pulses, 0.3 µs for a 0 and 0.9 µs for a 1.*
 
-The high time is strict and the low time is loose. If the MCU is late to start the next bit, the wire just stays low a little longer, and the LED waits. The low must last at least 0.8 µs after a 0 and 0.2 µs after a 1, and the whole bit may take 1.2 to 20 µs. If the MCU is late to end a pulse, a 0 turns into a 1 and the colour is wrong.
+The 1.2 µs between rising edges is the shortest our LED allows, and the longest is 20 µs. The microcontroller may therefore start a bit late, but not early. Every edge restarts the wait, so a small timing error in one bit is gone by the next.
 
-## Each LED takes 24 bits, green first
+## Which bits belong to which LED
 
-One LED needs three bytes: green, red, blue, in that order, each from 0 (off) to 255 (full). The highest bit of each byte goes first.
+One LED needs 24 bits: eight for green, eight for red and eight for blue, highest bit first. Each group of eight is a brightness from 0 to 255.
 
-![](fig/pixel.png)
+The LEDs are not all connected to the same wire, so this is a chain and not a bus. The microcontroller's wire ends at LED 1. A second wire runs from LED 1's output to LED 2's input, and so on to LED 617. LED 2 sees only what LED 1 sends it.
 
-If a program shows red where you asked for green, it is sending red first. In most LED libraries the setting for our board is called GRB.
+So there isn't one long buffer that takes a bit in and pushes a bit out. LED 1 simply counts. It stores the first 24 bits and holds its output low while it does so. From bit 25 onwards it stores nothing and repeats every bit on its output. It doesn't wait for the rest of the message: each bit goes on to LED 2 as it arrives, at most 0.5 µs later.
 
-## The LEDs form a chain, not a bus
+![](fig/boundary.png)
 
-On a true bus such as I²C, every device hears the same wire and answers to its own address. Here every LED sits between two wires: data in and data out. The first LED keeps the first 24 bits. Everything after that it sends on through its output, with fresh, clean edges. The second LED then sees its own 24 bits first, and does the same.
+*The moment LED 1 is full. The delay is drawn as 0.3 µs; the datasheet gives only the maximum. The lower wire shows each pulse as it leaves LED 1's pin.*
+
+The edges into LED 1 are rounded because the wire and LED 1's input act as a small capacitor. The signal has to charge and discharge it through a resistor on the LED board, 820 Ω, so the voltage climbs and falls gradually.
+
+LED 1 doesn't pass that rounded pulse on. It makes a new one of the right length with its own output, so each pulse starts sharp again and damage doesn't build up along the chain. The wire to LED 2 is a small capacitor too, so in reality its edges are also a little rounded. But it is much shorter and has no resistor in it, so the drawing leaves that out.
+
+LED 2 follows the same rule. The first 24 bits that reach it are bits 25 to 48 of the original message, and it keeps them without knowing that anything came before. No LED knows its position, and the message contains no addresses. Order alone decides who gets what.
 
 ![](fig/chain.png)
 
-So an LED has no address. Its place in the chain decides which bits it gets. Because each LED rebuilds the pulses, the signal doesn't get weaker over 617 LEDs.
+*Three LEDs receiving two pictures. Each box is 24 bits. Every wire carries one box fewer than the wire before it.*
 
-**The frame ends with silence.** When the wire stays low for long enough, every LED shows its new colour and gets ready to take 24 bits again. This low is called the reset. Our LEDs need at least 200 µs, and we send 300 µs. After that the wire can rest: each LED holds its colour until the next frame.
+## The wait period
 
-**Nothing comes back.** The MCU gets no reply and no error check. If one LED fails, those after it can freeze, stay dark or show wrong colours, and the MCU can't tell. To change one LED, you resend the data for every LED before it as well.
+A full LED would go on repeating forever, so something must tell it to start counting again. That is the wait period you asked about. When the wire stays low for long enough, every LED does two things: it puts its stored 24 bits on show, and it sets its count back to zero. This is called the **reset**.
 
-| | Wires | How a device is chosen | Reply |
-|---|---|---|---|
-| **WS2812** | data | place in the chain | none |
-| **I²C** | clock, data | address | yes |
-| **SPI** | clock, data out, data in, select | its own select wire | yes |
-| **UART** | one each way | two devices only | yes |
+Our LED needs a pause of at least 200 µs. A pause between 20 µs, the longest allowed bit, and 200 µs is undefined. In the middle of a picture it could act as a reset, and the remaining bits would then start again at LED 1.
 
-## The MCU needs hardware that makes the pulses
+The whole board changes almost together, because LED 1's wire also carries everyone else's bits and goes quiet only after the last one. For 617 LEDs the message is 617 × 24 = 14,808 bits. At 1.2 µs each that is 17.8 ms, and with the BMS's 300 µs reset it allows at most 55 pictures per second.
 
-A short pulse lasts 0.3 µs. On a 16 MHz Arduino Uno that is 5 clock cycles, and one interrupt at the wrong moment ruins it. The usual answer is to give the job to a peripheral, and to let DMA feed it. DMA is a unit that copies data from memory to a peripheral without the CPU.
+## What the microcontroller needs
+
+It needs one output pin and nothing to receive with, since the LEDs never answer. The hard part is timing. For 18 ms, every pulse must end on the correct side of a gap only 0.3 µs wide, with no long pause. If software switches the pin itself, the processor can do nothing else, and one interruption can spoil a pulse.
+
+So the job goes to a **peripheral**, a circuit inside the chip that runs beside the processor. It must time the pin in steps of about 0.3 µs or finer, and it must never run out of data. The second usually means **DMA** (direct memory access), hardware that copies data from memory to the peripheral without the processor. Neither chip has a peripheral made for WS2812, so each board borrows one built for something else.
 
 ![](fig/peripherals.png)
 
-- **SPI:** send 4 fast SPI bits for each LED bit, 1000 for a 0 and 1110 for a 1. At 3.2 MHz each SPI bit is 0.31 µs. Only the data output is wired, and the clock pin stays unused. Many MCUs can do this, if their SPI can run at 3.0 to 3.3 MHz.
-- **Timer with PWM:** run the timer at 1.2 µs per cycle, and let DMA load a new duty for each bit: 25 % for a 0, 75 % for a 1. This is common on STM32.
-- **RMT, on most ESP32 chips:** this unit plays a list of levels and times. It was made for infrared remote controls and fits this protocol well.
-- **PIO, on the Raspberry Pi Pico:** a tiny processor that only moves pins. A four-instruction program reads the colour bits and makes a short or long pulse for each.
+*Two ways to make the same 1 and 0.*
 
-Without such a unit, the CPU can time each pulse by counting its own instructions. This is called bit-banging. It works, but the CPU can do little else during a frame.
+**Desk demo: SPI2 with DMA.** SPI is an ordinary serial port that sends bits from memory on a data pin, in step with a clock pin. Here the clock pin isn't connected. Each SPI bit lasts 0.3125 µs, and four of them make one LED bit: 1110 looks like a 1 and 1000 looks like a 0. The cost is memory, 7,404 bytes per picture. This has worked on the real LED board since 28 December 2026.
 
-| For our 617 LEDs | Memory for a full frame | CPU during a frame |
-|---|---|---|
-| **Bit-banging** (Uno) | 1.9 KB | busy |
-| **PIO and DMA** (Pico) | 2.5 KB | free |
-| **SPI and DMA** | 7.4 KB | free |
-| **Timer and DMA** (STM32) | 14.8 KB or more | free |
-| **RMT** (ESP32) | 1.9 KB and a 4 KB buffer | refills the buffer |
+**Final BMS: RMT with DMA.** RMT stands for Remote Control Transceiver, and it was built to send infrared remote-control signals. Its memory holds a list of levels and durations, here counted in ticks of 0.1 µs, so a 1 is simply "high for 9, low for 3". The demo's SPI method isn't available here, because other chips already use the S3's two general SPI units.
 
-The colours alone take 1,851 bytes, almost all of an Uno's 2,048. The test program for the Uno therefore works out each colour while it sends it. The timer needs a lot of memory because every single bit becomes a duty value of at least one byte. A smaller buffer, refilled in halves while it plays, avoids that. Our RMT code does this. The Adafruit library in the ESP32 test doesn't, and takes 59 KB for a frame.
+RMT has one weak point. Each LED bit takes 4 bytes in the list, or about 59 kB for the whole picture, so the buffer holds only about 1,000 bits and the processor refills it half at a time. Half is 500 bits, or 0.6 ms. If the processor is later than that, RMT sends the old contents again, and LEDs show wrong colours. This firmware hasn't run on hardware yet, so test that first, with the rest of the BMS busy.
 
-## A 3.3 V MCU also needs a level shifter
+On paper, both boards' pulses and resets are inside the datasheet's limits. Nobody has yet put an oscilloscope on either board. The place to look is LED 1's input, after the series resistors, which round the edges: a 0 should be high for less than 0.4 µs and a 1 for more than 0.7 µs.
 
-With a 5 V supply, our LEDs may need 3.5 V to see a high. An Uno gives 5 V. An ESP32 or a Pico gives 3.3 V, which often works but isn't guaranteed. A small buffer chip that runs from 5 V and accepts 3.3 V at its input fixes this. Only the first LED needs it, because each LED sends 5 V pulses to the next.
+## Why the demo's LEDs run at 4.5 V
 
-A resistor in series with the data wire damps ringing on the cable and protects the first LED's input. The grounds of the MCU and the LED board must be joined, or the LED has nothing to measure the pulse against.
+Timing is half of what LED 1 needs. The other half is a voltage it recognises as high. It has no fixed number for that: it compares the data wire with its own supply, and calls the wire high only above 70% of that supply. So a lower supply also lowers the voltage the data wire has to reach.
 
-![](fig/path.png)
+An ESP32 pin gives 3.3 V. With the LEDs on 5 V, LED 1 needs 70% of 5 V, which is 3.5 V. The pin can't reach that, so nothing guarantees that LED 1 sees the pulses. With the LEDs on 4.5 V, it needs 70% of 4.5 V, which is 3.15 V. Now 3.3 V is enough, with 0.15 V to spare. That is why the demo's supply is set to 4.5 V.
 
-## Our battery uses an ESP32-S3 with RMT and DMA
+![](fig/voltage.png)
 
-The BMS board drives the LEDs from an ESP32-S3. Its RMT unit runs at 0.1 µs per tick: 3 high and 9 low for a 0, 9 high and 3 low for a 1. DMA feeds it from a buffer that holds 1.2 ms of pulses, so a short delay from Wi-Fi doesn't disturb the picture. A buffer chip on the BMS lifts the signal to 5 V, and there is a 100 Ω resistor on the BMS and an 820 Ω one on the LED board.
+*The voltage LED 1 needs, and the voltage it gets.*
 
-For the test you can do today, an Uno or Nano bit-bangs the data and an ESP32 uses RMT. Both stay within the limits above, though the ESP32 library's 0 is 0.4 µs, right at the edge. Neither has run on the real board yet, so the numbers here come from the datasheets and the code, not from a measurement.
+The BMS solves it from the other side. Its LEDs stay on 5 V, and a buffer chip raises the data signal from 3.3 V to 5 V. Either way only LED 1 needs this care, since each later LED is driven by the one before it, which runs on the same supply.
 
 ## Sources
 
-- LED timing, voltage and chain: OPSCO SK6805-EC20 datasheets, revision A2 (2021) and A1 (2025). They differ slightly, and this report uses the stricter value of the two. Memory and frame times are calculated.
-- RMT: [Espressif's RMT documentation](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-reference/peripherals/rmt.html), and our own firmware.
-- PIO: [Raspberry Pi's WS2812 example](https://github.com/raspberrypi/pico-examples/tree/master/pio/ws2812).
-- Timer and DMA on STM32: [a worked example by Tilen Majerle](https://github.com/MaJerle/stm32-ws2811-ws2812-ws2812b-ws281x-tim-pwm-dma-timer).
+- Datasheets for our LED, both by Opsco: SK6805-EC20-001, rev. A1, 2025, and SK68XX-EC20, rev. A2, 2021 (in Chinese). Where they differ, this report uses the stricter limit.
+- When the original WS2812 decides: measured by Tim, author of the light_ws2812 library, in [Understanding the WS2812](https://cpldcpu.github.io/2014/01/14/light_ws2812-library-v2-0-part-i-understanding-the-ws2812), 2014.
+- [Espressif's RMT documentation](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-reference/peripherals/rmt.html) for the ESP32-S3: RMT's purpose, its list format, and what a late refill does.
+- The two boards: our own firmware and circuit. Waveforms, picture times, memory sizes and voltages are calculated, not measured. The NeoPixel brand, how SPI and DMA work, and the output voltages of the ESP32 and the LEDs are general knowledge.
