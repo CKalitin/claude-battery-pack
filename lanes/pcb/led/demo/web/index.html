@@ -27,7 +27,7 @@ $('#b').oninput=e=>{clearTimeout(e.target.t);e.target.t=setTimeout(()=>post('set
 const key=d=>{if(part!=2){part=2;mark(2);stop()}post('key?d='+d).catch(()=>{})};
 all('[data-d]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();key(b.dataset.d)});
 onkeydown=e=>{const d={ArrowUp:0,ArrowLeft:1,ArrowDown:2,ArrowRight:3}[e.key];if(d!=null&&!e.repeat){e.preventDefault();key(d)}};
-async function state(){try{const s=await(await get('state')).json();$('#err').textContent=s.ok?'':'The ESP does not answer. Is it plugged into the server?';part=s.p;if(a.paused){mark(s.m);if(document.activeElement!=$('#b'))$('#b').value=s.b}}catch(e){}}
+async function state(){try{const s=await(await get('state')).json();$('#err').textContent=s.ok?'':'Board not connected. Is the ESP plugged into the server?';part=s.p;if(a.paused){mark(s.m);if(document.activeElement!=$('#b'))$('#b').value=s.b}}catch(e){}}
 state();setInterval(state,3000);
 get('music.mp3').then(r=>r.blob()).then(b=>{a.src=URL.createObjectURL(b);ready=1;$('#msg').textContent='Bad Apple plays its music on this device. Hold the board on its side, wire end left.'}).catch(()=>{$('#msg').textContent='The music did not load. Reload the page to try again; the video works without it.'});
 </script>
