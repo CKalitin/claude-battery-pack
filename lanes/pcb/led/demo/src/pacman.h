@@ -124,7 +124,15 @@ static void ghostThink(int i) {
   const int ms = g.scared ? 275 : level ? 150 : 175;   // Pac-Man needs 150 ms a cell; from the 2nd level the ghosts are as fast
   go(g, k, ms / TICK);
 }
-static void gameTick() {
+static volatile int steerD = -1; static volatile uint32_t steerT;   // the last arrow pressed on the page
+static inline void steer(int d, uint32_t now) { steerT = now; steerD = d; }
+static void pacSteered() {                             // turns when it can, otherwise straight on, otherwise waits
+  const int d = steerD;
+  if (open_(pm.x + DX[d], pm.y + DY[d])) go(pm, d, 150 / TICK);
+  else if (open_(pm.x + DX[pm.d], pm.y + DY[pm.d])) go(pm, pm.d, 150 / TICK);
+  else { pm.px = pm.x; pm.py = pm.y; pm.t = 0; pm.len = 1; }
+}
+static void gameTick(uint32_t now) {
   if (mode == 4) return;
   if (freeze) {
     if (--freeze == 0) {
@@ -144,7 +152,8 @@ static void gameTick() {
       f = 0;
       if (!dots) { mode = 3; freeze = 2000 / TICK; return; }
     }
-    pacThink();
+    if (steerD >= 0 && now - steerT > 10000) steerD = -1;
+    if (steerD >= 0) pacSteered(); else pacThink();
   }
   for (int i = 0; i < 4; i++) {
     Ghost &g = gh[i];
