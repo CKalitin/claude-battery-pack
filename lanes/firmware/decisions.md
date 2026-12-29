@@ -24,3 +24,9 @@ Chris's decisions and the standing rules for the firmware lane. Each one is quot
 
 ## Decided by teammates, not by Chris
 - B2 cell-temperature spread (pcb, selftest-spec commit fb691120): 5 cell sensors; warn above 10 K, fail above 20 K. There is no at-rest condition. Done and reviewed 2026-12-18.
+
+## 2026-12-29 (Chris, on the issues; words verbatim)
+- **FW-11, timing changes and the contactor lock:** "I don't care, do whatever make it safe". The safe version stays as built; changes that slow a protection stay out.
+- **FW-10, safety timers:** "You absolutely know the right answer to this. It's fine You know what's safe. One good reading obviously doesn't reset the count." Stays as built (a good reading takes back a quarter of its length).
+- **FW-9, main chip frozen:** "We're not wiring anything by hand, but if the battery chip comes off and we can't talk to it, obviously that's a failure situation and unsafe". The BQ host watchdog stays (OTP only after bench checks 23 and 21a). No hand-wired watchdog chip, also if check 23 fails: then the next board revision.
+- **On these questions:** "all of these fucking firmware issues are not useful at all and the answer is so blindingly obvious". Safety fixes with a clear right answer are decided here and reported, not asked.

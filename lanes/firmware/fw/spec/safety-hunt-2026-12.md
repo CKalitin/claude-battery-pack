@@ -1,6 +1,6 @@
 # Safety hunt, 24 December 2026 (issue FW-8)
 
-**Result:** no critical finding, 2 high. Everything found is fixed, except what waits for the owner (below). **Nothing has run on hardware.** No pack image is released.
+**Result:** no critical finding, 2 high. Everything found is fixed, and Chris has settled the open questions (below). **Nothing has run on hardware.** No pack image is released.
 
 Method: two readers who had never seen the code, one after the other; for each finding a failing host test, then the smallest fix; then new tests that run the real ESP32 files against a model board (`fw/hosttest/`); then fresh reviewers.
 
@@ -13,20 +13,20 @@ Method: two readers who had never seen the code, one after the other; for each f
 | Medium (M1) | About 25 days without a switching event disabled four stuck-contactor checks for the next 25 | the elapsed time stops at its highest value instead of turning negative (`st_ms_since`) | fixed |
 | Medium (M2) | An echo of our own shunt request read as 0 A | echo refused | fixed; a frozen frame that isn't the echo stays undetected (bench check 32) |
 | Medium (M3) | BQ stuck in CONFIG_UPDATE repeats old readings | treated as a lost BQ | fixed |
-| Medium | One good sample restarts several safety timers | not built | owner: FW-10 |
-| Medium | Welded contacts with a small load: pack slept before the warning | auto-off waits for the 15 min check | fixed; owner: FW-11 |
-| Medium | Stuck charger relay: opening took up to 10 s | 0.07 s | fixed; owner: FW-11 |
+| Medium | One good sample restarts several safety timers | a good sample takes back a quarter of its length | fixed (round 6) |
+| Medium | Welded contacts with a small load: pack slept before the warning | auto-off waits for the 15 min check | fixed; settled, FW-11 |
+| Medium | Stuck charger relay: opening took up to 10 s | 0.07 s | fixed; settled, FW-11 |
 | Medium | Page said "pass", "stopped" or "open" with a live output | wording follows LOAD+; always "commanded open" | fixed |
-| Medium | Shorted button wire: repeated SHUTDOWN commands could wake the BQ again | one command, never with the button pressed | fixed; owner: FW-11 |
-| Low | 13 small ones (torn 16-bit reads, burst budget forgotten at a restart, and others) | see git history | fixed, or on FW-11 |
+| Medium | Shorted button wire: repeated SHUTDOWN commands could wake the BQ again | one command, never with the button pressed | fixed; settled, FW-11 |
+| Low | 13 small ones (torn 16-bit reads, burst budget forgotten at a restart, and others) | see git history | fixed |
 
 **Found by the new host tests:** false E_OTP on 2 of 50 start phases; G3 read its pins too early, so by the TRM every healthy board would have failed; the K1101 inverter never came on again; E_X2 switched off about 1 s late; order of I1r and REG2; two log writes in one pass could restart the chip, also while switching off.
 
 **Found by the reviewers:** a bring-up output dropped in the first pass after switch-on stayed on for up to 5 s, and with `inv` without limit (fixed: pins low in every pass with no output on); bench and hang images could have been signed for Wi-Fi updates (`sign_fw.sh` now refuses them); a test command that hid failures.
 
-## Waiting for the owner
+## Settled
 
-FW-9 (chip frozen for good: BQ host watchdog), FW-10 (timers), FW-11 (five timing changes kept, two new), MB-60 (current limit; no pack image before it), MB-61 (8 h charge stop).
+FW-9, FW-10 and FW-11: answered by Chris on 2026-12-29, everything stays as built (`lanes/firmware/decisions.md`). The current limit (MB-60) and the 8 h charge stop (MB-61) were decided by ops on 2026-12-24 and are built.
 
 ## Not proven
 
