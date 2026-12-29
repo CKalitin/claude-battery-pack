@@ -3,7 +3,7 @@
 #pragma once
 enum { FLOOR_, DRONE, COOL, LASER };
 struct Lane { uint8_t type, block, w, period; int v, off; };                                // block: pillars, one bit a column
-static const int NL = 32, CELL = 3 * 256, HOP = 4;
+static const int NL = 32, CELL = 3 * 256, HOP = 4, OVER = 875 / TICK;      // OVER: from the crash to the new game; a key starts it after 0.55 s
 static Lane ln[NL]; static int nsMade, nsLeft, nsKind, nsOpen, nsT, nsLane, nsX, nsFrom, nsFromX, nsHop, nsEnd, nsBump, nsBumpD, nsBumpN, nsBumpC, nsTick; static bool nsGo, nsMine; static float nsCam, nsCreep;
 static volatile int hop1 = -1, hop2 = -1;
 static inline void hopKey(int d, uint32_t now) { if (hop1 < 0) hop1 = d; else hop2 = d; finger(0, 500, now); }
@@ -62,7 +62,7 @@ static void nightTick(uint32_t now) {
   if (!nsMine && hop1 >= 0) { nightNew(); nsMine = true; return; }
   if (nsMine && !nsGo && !fingerOn[0]) nsMine = false;
   const bool human = nsMine;
-  if (nsEnd) { if (nsEnd > 1000 / TICK) { hop1 = -1; hop2 = -1; } if (--nsEnd == 0 || hop1 >= 0) nightNew(); return; }
+  if (nsEnd) { if (nsEnd > 325 / TICK) { hop1 = -1; hop2 = -1; } if (--nsEnd == 0 || hop1 >= 0) nightNew(); return; }
   nsT++; const Lane &on = lane(nsLane);
   if (on.type == COOL && (!nsHop || nsFrom == nsLane)) nsX += on.v, nsFromX += on.v;         // the platform carries it
   if (nsHop) nsHop--;
@@ -78,7 +78,7 @@ static void nightTick(uint32_t now) {
   while (nsMade < nsLane + 16) laneMake();
   const bool half = nsHop > HOP / 2; const float goal = 3 * nsLane - 2 + nsCreep;          // the frog's lane and the next one stay below the board's gaps
   nsCam += (goal - nsCam) * 0.35f; if (nsGo) nsCreep += 0.008f;              // the view creeps on, so waiting for ever is no way out
-  if (hurt(half ? nsFrom : nsLane, half ? nsFromX : nsX, nsT, 200) || (!nsHop && wet(nsLane, nsX, nsT, 0)) || nsCreep > 4) nsEnd = 2600 / TICK;
+  if (hurt(half ? nsFrom : nsLane, half ? nsFromX : nsX, nsT, 200) || (!nsHop && wet(nsLane, nsX, nsT, 0)) || nsCreep > 4) nsEnd = OVER;
 }
 static void nightScore(int v, int lit) {               // over the map, no strip of its own: figures 6 x 8 in rows 0 to 7, from 1000 on 3 x 8, so that five fit. The map shines through; right beside a figure it is dimmer
   static const uint8_t R[8] = {0, 0, 1, 1, 2, 3, 3, 4}; static uint8_t on[10][W + 2]; memset(on, 0, sizeof on);
@@ -96,10 +96,10 @@ static void nightDraw(uint32_t now) {
       else if (l.type == COOL) { const int q = into(l, x * 256 + 128, nsT) >> 8; if (q < l.w) c = q == 0 || q == l.w - 1 ? C{12, 7, 1} : C{26, 15, 2}; else c = (x * 5 + r * 3 + now / 220) % 7 == 0 ? C{0, 12, 18} : C{0, 3, 10}; }
       else { const int s = laser(l, nsT); c = (x + r) & 1 ? C{1, 1, 1} : C{0, 0, 1}; if (x == 0 || x == W - 1) c = s ? C{50, 0, 10} : C{0, 24, 4}; else if (r == 1 && s == 2) c = {70, 0, 24}; else if (r == 1 && s == 1 && (now / 90) & 1 && x % 2 == 0) c = {24, 0, 6}; else if (s == 2) c = {12, 0, 4}; }
       fb[y][x] = c; } }
-  nightScore(scoreA, nsEnd ? (nsEnd * TICK / 300) & 1 ? 50 : 16 : 30 + 3 * nsTick);     // flares up at every new lane, blinks when it is over
+  nightScore(scoreA, nsEnd ? (nsEnd * TICK / 150) & 1 ? 50 : 16 : 30 + 3 * nsTick);     // flares up at every new lane, blinks when it is over
   const float f = nsHop ? 1 - (float)nsHop / HOP : 1; const float px = (nsFromX + (nsX - nsFromX) * f) / 256, pl = 3 * (nsFrom + (nsLane - nsFrom) * f) + (nsHop ? 1 : 0);
   const int nudge = nsBump > 8 && !nsHop, x = (int)lroundf(px) + (nudge ? (nsBumpD == 3) - (nsBumpD == 1) : 0), y = H - 1 - (int)lroundf(pl) + cam - (nudge ? (nsBumpD == 0) - (nsBumpD == 2) : 0);
-  if (nsEnd) { const float t = 1 - nsEnd * TICK / 2600.0f; if (t < 0.35f) boom(x + 1, y - 1, t / 0.35f); return; }
+  if (nsEnd) { const float t = 1 - (float)nsEnd / OVER; if (t < 0.7f) boom(x + 1, y - 1, t / 0.7f); return; }
   for (int i = 0; i < 3; i++) { dot(x + i, y - 1, i == 1 ? C{34, 70, 8} : C{6, 64, 2}); dot(x + i, y, i == 1 ? C{4, 26, 0} : C{6, 64, 2}); }
   dot(x + 1, y - 2, {34, 70, 8}); dot(x, y - 2, {0, 0, 0}); dot(x + 2, y - 2, {0, 0, 0});
 }

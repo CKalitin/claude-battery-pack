@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo: led_demo17 (Night Shift is now called Frog Jump, the robot is a green frog) live since 23:23 on 28 Dec; waiting for what Chris says
+Current task: LED board demo: led_demo18 (Frog Jump: new game 0.9 s after a crash instead of 2.6 s) handed to ops for flashing 28 Dec 23:30; led_demo17 live since 23:23; waiting for what Chris says
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
