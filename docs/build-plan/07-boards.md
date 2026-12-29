@@ -1214,7 +1214,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 |---|---|---|---|---|
 | `rail_3v3` | after 7.20 | TP303 in mV. Below 3300: store nothing | 3300 to 3350 | ____ |
 | `shunt_off` | in 7.36 | average raw mA of three `shunt` runs, no current | −300 to 300 | ____ |
-| `shunt_gain` | after `shunt_off`, on the bench; the firmware agent wants it before the first close in the pack | supply at 10 A or more through the Tesla shunt and a **reference shunt of 0.5 % or better** in one loop (not ordered yet). The number is 1,000,000 × true current divided by (raw − `shunt_off`), without its sign | 970000 to 1030000 | ____ |
+| `shunt_gain` | after `shunt_off`, on the bench; the firmware agent wants it before the first close in the pack | supply in constant current at 5 A, a load, the Tesla shunt and a **reference shunt of 0.5 % or better**, rated 5 A or more (not ordered yet), all in one loop. Write down the true current and the average raw mA: ____ ____. Swap the two leads **on the Tesla shunt only** and measure again: ____ ____. The number is 1,000,000 × (true 1 + true 2) divided by (raw 1 − raw 2), without its sign; the two raw readings have opposite signs. Leaves about 1 % error at worst ⚠️ <!-- src: bringup-fw.md shunt_gain; firmware 2704, 29 Dec: 5 A supply --> | 970000 to 1030000 | ____ |
 | `load_off` | in 7.28, line 10 | `PACK pin raw` minus the meter on TP901, in mV | −500 to 500 | ____ |
 | `ntc_off` | in the closed pack, after at least 1 h at rest | air minus TH1301, in tenths of a degree. For the display only | −150 to 150 | later |
 | `imd_r0` | in the finished pack | only 0 is accepted for now | 0 | not possible yet |
