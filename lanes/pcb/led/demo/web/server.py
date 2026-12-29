@@ -12,7 +12,8 @@ if A.bind in ('', '0.0.0.0', '::'): raise SystemExit('give one address, not all 
 HOSTS = {f'{h}:{A.port}' for h in [A.bind, *A.host]}
 FILES = {'': ('index.html', 'text/html; charset=utf-8', 'no-cache'), 'index.html': ('index.html', 'text/html; charset=utf-8', 'no-cache'),
          'music.mp3': ('music.mp3', 'audio/mpeg', 'private, max-age=86400')}
-ASK = {('set', 'm'): ('m', 0, 12), ('set', 'b'): ('b', 20, 300), ('film', 'ms'): ('f', 0, 600000), ('key', 'd'): ('k', 0, 3), ('pad', 'p'): ('p', 0, 1000), ('pad', 'q'): ('q', 0, 1000), ('act', 'a'): ('j', 0, 1), ('walk', 'd'): ('h', 0, 2)}   # all there is: letter, least, most
+ASK = {('set', 'm'): ('m', 0, 13), ('set', 'b'): ('b', 20, 300), ('film', 'ms'): ('f', 0, 600000), ('key', 'd'): ('k', 0, 3), ('pad', 'p'): ('p', 0, 1000), ('pad', 'q'): ('q', 0, 1000), ('act', 'a'): ('j', 0, 1), ('walk', 'd'): ('h', 0, 2),
+       ('sand', 'w'): ('w', 0, 1019591), ('sand', 'l'): ('l', 0, 10), ('sand', 'g'): ('g', 0, 2)}   # all there is: letter, least, most
 here = pathlib.Path(__file__).parent
 state, seen, fd, lock = {'m': 0, 'p': 1, 'b': 100, 'a': 0, 'c': 0}, 0.0, None, threading.Lock()
 
@@ -75,6 +76,9 @@ class H(BaseHTTPRequestHandler):
             say.append(f'{c[0]} {int(v)}')
         if not say: return self.out(400, b'bad request')
         ok = all([send(x) for x in say]); self.out(200 if ok else 503, b'ok' if ok else b'board not connected')
+    def handle(self):
+        try: super().handle()
+        except ConnectionError: pass                                          # the browser went away
     def log_message(self, *a): pass
 
 threading.Thread(target=usb, daemon=True).start()

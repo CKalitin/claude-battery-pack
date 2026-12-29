@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo: led_demo12 live since 28 Dec 18:20 (redrawn Battle, Night Shift fixes); Battle ran 2.5 min on the board without a fault, two battles decided; waiting for what Chris says about the look. Next server.py change: also catch ConnectionResetError
+Current task: LED board demo: led_demo13 (Sand puzzle, ten levels) handed to ops for flashing 28 Dec evening; helper pcb-starship builds the Starship launch and catch film, which I then put in as the next part; waiting for what Chris says about Battle and Night Shift
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 

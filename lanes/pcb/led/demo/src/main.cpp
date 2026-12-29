@@ -1,7 +1,8 @@
 // LED board REV C demo on an ESP32-C6: fire, Pac-Man, Bad Apple, then again. The BOOT button jumps to the next one.
-// Control: one line at a time over USB, from ../web/server.py: "m 3" part (0 all, 1 fire, 2 Pac-Man, 3 film, 4 off, 5 Snake, 6 Pong, 7 Breakout, 8 Alien, 9 Runner, 10 Firefly, 11 Night Shift, 12 Battle), "b 120" brightness in %,
+// Control: one line at a time over USB, from ../web/server.py: "m 3" part (0 all, 1 fire, 2 Pac-Man, 3 film, 4 off, 5 Snake, 6 Pong, 7 Breakout, 8 Alien, 9 Runner, 10 Firefly, 11 Night Shift, 12 Battle, 13 Sand), "b 120" brightness in %,
 // "f 5000" the music is at 5000 ms, "k 1" arrow (0 up, 1 left, 2 down, 3 right), "p 500" and "q 500"
 // the finger of the bottom and top player, 0 to 1000, "j 1" and "j 0" the button pressed and let go,
+// "w 1234" a line of wall in the sand puzzle, "l 3" its level, "g 0", "g 1", "g 2" stop, pour, clear (see sandLine),
 // "h 0", "h 1", "h 2" stand, run left, run right, "?" only asks. All but p, q, j and h are answered with "s part-asked part-on brightness score score".
 // Data = GPIO 2, wiring as in ../test. Light is limited to 0.9 A in total, on top of the 0.3 to 0.6 A the pixels draw when dark.
 #include <Arduino.h>
@@ -14,7 +15,7 @@ const int PIN = 2, BTN = 9;
 const size_t GAP = 160, LEN = GAP + N * 12 + GAP;      // SPI with DMA, 3.2 MHz, 4 SPI bits a data bit, as in ../test
 static uint8_t *buf; static spi_device_handle_t dev;
 static C px[N];
-enum { ALL, FIRE, PAC, FILM, OFF, SNAKE, PONG, BREAKOUT, ALIEN, RUNNER, FIREFLY, NIGHT, BATTLE };
+enum { ALL, FIRE, PAC, FILM, OFF, SNAKE, PONG, BREAKOUT, ALIEN, RUNNER, FIREFLY, NIGHT, BATTLE, SAND_ };
 static volatile int want = ALL, part = FIRE, bright = 100;   // want: what the page asked for; part: what is on now
 static volatile bool changed = false; static volatile uint32_t filmT0;
 static inline void put(uint8_t *q, uint8_t v) {
@@ -39,11 +40,14 @@ bool until(uint32_t &t, uint32_t ms) {                 // waits for the next ste
 static void pick(int m) { want = m; changed = true; }
 static void command(const char *s) {
   const long v = atol(s + 1);
-  if (*s == 'm') { filmT0 = millis(); pick(constrain(v, 0, 12)); }
+  if (*s == 'm') { filmT0 = millis(); pick(constrain(v, 0, 13)); }
   else if (*s == 'b') bright = constrain(v, 20, 300);
   else if (*s == 'f') { filmT0 = millis() - constrain(v, 0, 600000); if (part != FILM || want != FILM) pick(FILM); }
   else if (*s == 'p' || *s == 'q') { finger(*s == 'q', constrain(v, 0, 1000), millis()); return; }
   else if (*s == 'h') { walk(constrain(v, 0, 2), millis()); return; }
+  else if (*s == 'w') { if (part == SAND_) sandSay(0, constrain(v, 0, 2 * 714 * 714 - 1)); return; }
+  else if (*s == 'l') sandSay(1, constrain(v, 0, LEVELS - 1));
+  else if (*s == 'g') sandSay(2, constrain(v, 0, 2));
   else if (*s == 'j') { act(v, millis()); return; }
   else if (*s == 'k' && part == NIGHT) hopKey(constrain(v, 0, 3), millis());
   else if (*s == 'k' && part == SNAKE) snakeKey(constrain(v, 0, 3));
@@ -90,10 +94,10 @@ void loop() {
     }
     filmT0 = millis();
   } else if (part >= SNAKE) {                          // these go on until something else is picked
-    part == SNAKE ? snakeNew() : part == PONG ? pongNew() : part == BREAKOUT ? breakNew() : part == ALIEN ? alienNew() : part == RUNNER ? runnerNew() : part == FIREFLY ? (scoreB = 0, fireflyNew()) : part == NIGHT ? (scoreB = 0, nightNew()) : battleNew();
+    part == SNAKE ? snakeNew() : part == PONG ? pongNew() : part == BREAKOUT ? breakNew() : part == ALIEN ? alienNew() : part == RUNNER ? runnerNew() : part == FIREFLY ? (scoreB = 0, fireflyNew()) : part == NIGHT ? (scoreB = 0, nightNew()) : part == BATTLE ? battleNew() : sandNew();
     do {
       const uint32_t now = millis();
-      if (part == SNAKE) { snakeTick(); snakeDraw(now); } else if (part == PONG) { pongTick(now); pongDraw(); } else if (part == BREAKOUT) { breakTick(now); breakDraw(); } else if (part == ALIEN) { alienTick(now); alienDraw(now); } else if (part == RUNNER) { runnerTick(now); runnerDraw(now); } else if (part == FIREFLY) { fireflyTick(now); fireflyDraw(now); } else if (part == NIGHT) { nightTick(now); nightDraw(now); } else { battleTick(); battleDraw(now); }
+      if (part == SNAKE) { snakeTick(); snakeDraw(now); } else if (part == PONG) { pongTick(now); pongDraw(); } else if (part == BREAKOUT) { breakTick(now); breakDraw(); } else if (part == ALIEN) { alienTick(now); alienDraw(now); } else if (part == RUNNER) { runnerTick(now); runnerDraw(now); } else if (part == FIREFLY) { fireflyTick(now); fireflyDraw(now); } else if (part == NIGHT) { nightTick(now); nightDraw(now); } else if (part == BATTLE) { battleTick(); battleDraw(now); } else { sandTick(); sandDraw(now); }
       show();
     } while (until(t, TICK));
   } else { clr(); show(); while (until(t, 100)) {} }
