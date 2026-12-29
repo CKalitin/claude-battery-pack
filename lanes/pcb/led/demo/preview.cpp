@@ -51,9 +51,17 @@ int main(int, char **a) {
     for (int i = 0; i < 40 * 60 * 20; i++, ms += TICK) {
       if (human && i % 4 == 0) { finger(0, (int)clampf((al[0].x + al[0].v * 38 - 2) / 16 * 1000, 0, 1000), ms); act(i % 40 < 32, ms); }
       const int was = scoreA; alienTick(ms); tot += scoreA > was; ov += alEnd == 4000 / TICK; if (scoreA > top2) top2 = scoreA;
-      bad2 += pad[0] < 1.9f || pad[0] > 18.1f || alLives < 0 || alLives > 5; alienDraw(ms); int l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if (l > top) top = l;
+      bad2 += pad[0] < 1.9f || pad[0] > 18.1f || alLives < 0 || alLives > 5; alienDraw(ms); int l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if ((unsigned)l > top) top = l;
       if (human && i > 1200 && i < 6000 && i % 480 == 17) out(f, false, 0); }
     printf("Alien, 20 min, %s: %d destroyed, %d games over, best %d, bombs hit %d, beams %d, faults %d\n", human ? "simple finger" : "by itself", tot, ov, top2, alHits[1], alHits[2], bad2); }
+  long levels = 0, died = 0, stuck = 0; int far = 0, quiet = 0, lastX = 0, atSame = 0, worst = 0, lastDie = -1; fingerOn[0] = false; runnerNew();   // the jump and run by itself, lives without end: can every level be finished
+  for (int i = 0; i < 40 * 60 * 60; i++, ms += TICK) {
+    const int l0 = ruLevel, d0 = ruDead; ruLives = 3; runnerTick(ms); if (ruLevel != l0) { levels++; far = ruLevel; lastDie = -1; atSame = 0; if (ruLevel > 40) runnerNew(); }
+    if (ruDead && !d0) { died++; const int at = ruLevel * 1000 + (me.x >> 8) / 12; atSame = at == lastDie ? atSame + 1 : 1; lastDie = at; if (atSame > worst) worst = atSame; if (atSame == 6) printf("  dies again and again: level %d column %d\n", ruLevel, me.x >> 8); }
+    if (me.x / U != lastX || ruWin || ruDead) lastX = me.x / U, quiet = 0; else if (++quiet == 400) { stuck++; printf("  stuck: level %d column %d row %d\n", ruLevel, me.x >> 8, me.y >> 8); }
+    runnerDraw(ms); int l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if ((unsigned)l > top) top = l;
+    if (i < 6000 && i % 240 == 100) out(f, false, 0); }
+  printf("Runner, 60 min by itself: %ld levels finished, reached %d, died %ld times, at most %d times in one place, stuck %ld\n", levels, far, died, worst, stuck);
   fclose(f); printf("games: light %.2f A\n", top / 255.0 * 0.005); top = 0;
   f = fopen((d + "/film.raw").c_str(), "wb"); for (int n = 3; n; n--) { digit(n); out(f, false, 0); }
   auto file = [](std::string n) { std::vector<uint8_t> q; FILE *b = fopen(n.c_str(), "rb"); fseek(b, 0, SEEK_END); q.resize(ftell(b)); rewind(b); if (fread(q.data(), 1, q.size(), b) != q.size()) exit(1); fclose(b); return q; };

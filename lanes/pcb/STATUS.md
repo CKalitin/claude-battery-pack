@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo: alien shooter (like Blastar) with ops to flash (led_demo6); side-scroller next
+Current task: LED board demo: alien shooter and jump and run done, with ops to flash (led_demo7) and update the page; then what Chris reports from playing
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 

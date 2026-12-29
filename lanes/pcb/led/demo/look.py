@@ -17,7 +17,8 @@ def sheet(name, ims, cols):
     for i, m in enumerate(ims): A[i // cols * (h + 10):i // cols * (h + 10) + h, i % cols * (w + 10):i % cols * (w + 10) + w] = m
     Image.fromarray(A).save(o / name)
 sheet('s_games.png', [pic(G[n], 55) for n in range(15)], 5)
-sheet('s_alien.png', [pic(G[n], 55) for n in range(15, len(G))], 5)
+sheet('s_alien.png', [pic(G[n], 55) for n in range(15, 25)], 5)
+sheet('s_runner.png', [pic(G[n], 55) for n in range(25, len(G))], 9)
 land = lambda m: np.rot90(m)                            # board on its side, wire end left
 sheet('s_fire.png', [pic(F[n], 45) for n in (60, 100, 101, 180, 300)], 5)
 sheet('s_pac.png', [pic(P[min(n, len(P) - 1)], 60) for n in (30, 300, 700, 1100, 1500, 2000, 2600, 3200, 3800, len(P) - 40)], 5)
