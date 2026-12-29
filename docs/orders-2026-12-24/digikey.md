@@ -2,7 +2,7 @@
 
 **Ready to pay (24 Dec, 21:42):** nothing waits any more. The parts for home-made power leads stay in (ops, 24 Dec); ready-made leads can still be bought later.
 
-**Cart read back after a reload, 29 Dec, about 02:00 Vancouver: 64 lines, subtotal CAD 911.13, total CAD 1,018.46 with tax, shipping shown as free.** K1101 went from 2 to 3; on 24 Dec, 21:42 it was CAD 906.40 and 1,013.16. Every line says "Immediate". The three heat-shrink lines are marked "ships independently and will incur its own shipping charge": check at checkout ⚠️.
+**Cart read back after a reload, 29 Dec, 01:54 Vancouver: 64 lines, subtotal CAD 911.13, total CAD 1,018.46 with tax, shipping shown as free.** K1101 went from 2 to 3; on 24 Dec, 21:42 it was CAD 906.40 and 1,013.16. Every line says "Immediate". The three heat-shrink lines are marked "ships independently and will incur its own shipping charge": check at checkout ⚠️.
 
 Added at 21:42 to the 61 lines of 16:35 (CAD 978.17):
 
