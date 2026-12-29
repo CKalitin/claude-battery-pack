@@ -4,7 +4,7 @@ I'm `harness`, a main agent of the battery pack. Chris's words: `decisions.md` h
 **Current answer:** 1 set, every cable ready-made, in one request on rev AI. Sent to both 29 Dec, not ordered.
 
 ## Next step
-1. [PCB-30](https://projects.ckalitin.com/i/PCB-30): Chris said "Send both"; both emails went out 29 Dec (ids in the README of `~/private-info/battery/pcb/harness-order-20261224/`). When a price comes, post both side by side there. Send main-battery the delivery time and which cables come finished (for its prep.md hours), and tell it when Chris accepts a price (DigiKey lines, MB-28).
+1. [PCB-30](https://projects.ckalitin.com/i/PCB-30): rev AI sent to both 29 Dec. NextPCB (message `1a2c11811ba37f94`) wants the drawings confirmed first; on Chris's Send, reply to it with `ai-nextpcb-2.txt` (in `~/private-info/battery/pcb/harness-order-20261224/`). When prices come, post both there; send main-battery the delivery time and which cables come finished, and tell it when Chris accepts a price (MB-28).
 2. Rev AI is reviewed (two passes, 24 Dec), all faults fixed, sheets from 38893a2f.
 - [HAR-1](https://projects.ckalitin.com/i/HAR-1) closed: Zep's email sent 29 Dec. The Gmail `reply` tool turns links into google.com/url addresses: send mails with links from Gmail in Chrome.
 - All pack orders are on hold for the build time (MB-52; ops asks Chris): cables may change, so the emails say "latest drawings".
