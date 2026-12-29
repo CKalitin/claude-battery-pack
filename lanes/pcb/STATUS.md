@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo: Night Shift with ops to flash (led_demo9); now making a self-playing battlefield (Chris, 28 Dec 18:05: two AI armies, tanks, river, bridge, destructible buildings and rocks, blood, flag or HQ at the end, no controls)
+Current task: LED board demo: Night Shift (led_demo9) and the self-playing Battle (led_demo10) are with ops to flash; both pass simulation and the page test, neither confirmed on the real board yet
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 

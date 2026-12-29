@@ -2,11 +2,12 @@
 #pragma once
 static int scoreA, scoreB;                             // shown on the page: Snake length eaten, Pong bottom and top, Breakout bricks and lives
 static const uint8_t FONT[10][5] = {{7,5,5,5,7},{2,6,2,2,7},{7,1,7,4,7},{7,1,7,1,7},{5,5,7,1,1},{7,4,7,1,7},{7,4,7,5,7},{7,1,2,2,2},{7,5,7,5,7},{7,5,7,1,7}};
-static void num(int v, int y, C c) {                   // 3 x 5 figures, centred; rows 0 to 8 and 26 to 33 have no gaps
+static void numAt(int v, int x0, int y, C c) {                   // 3 x 5 figures, centred on column x0; rows 0 to 8 and 26 to 33 have no gaps
   const int n = v > 99 ? 3 : v > 9 ? 2 : 1;
   for (int k = n - 1; k >= 0; k--, v /= 10) for (int r = 0; r < 5; r++) for (int i = 0; i < 3; i++)
-    if (FONT[v % 10][r] >> (2 - i) & 1) dot((W + 1 - 4 * n) / 2 + 4 * k + i, y + r, c);
+    if (FONT[v % 10][r] >> (2 - i) & 1) dot(x0 + 1 - 2 * n + 4 * k + i, y + r, c);
 }
+static void num(int v, int y, C c) { numAt(v, 10, y, c); }
 static void splat(float x, float y, C c) {             // a point between LEDs is shared out, so it glides and shows beside a gap
   const int X = (int)floorf(x), Y = (int)floorf(y); const float fx = x - X, fy = y - Y;
   for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) if (X + i >= 0 && X + i < W && Y + j >= 0 && Y + j < H) mix(X + i, Y + j, c, (i ? fx : 1 - fx) * (j ? fy : 1 - fy));

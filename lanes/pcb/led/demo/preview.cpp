@@ -76,6 +76,11 @@ int main(int, char **a) {
       if (scoreA > best3) best3 = scoreA; if (nsLane != last || nsEnd) last = nsLane, still = 0; else if (++still > longest) longest = still;
       nightDraw(ms); int l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if ((unsigned)l > top) top = l; if (i < 7000 && i % 460 == 300) out(f, false, 0); }
     printf("Night Shift, 30 min by itself: %d games ended, mean %.0f lanes, best %d; ended by drone %d, coolant %d, laser %d, creep %d; longest wait %.1f s\n", ends, ends ? (double)sum / ends : 0, best3, why[1], why[2], why[3], creep, longest * TICK / 1000.0); }
+  { battleNew(); int n = 0, t0 = 0, mx = 0, mn = 1 << 30, bad4 = 0, over = 0; long sum = 0; unsigned peak = 0;
+    for (int i = 0; i < 40 * 60 * 120; i++, ms += TICK) { const int o = baOver; if (o && over != 1) { over = 1; const int d = baT; n++; sum += d; if (d > mx) mx = d; if (d < mn) mn = d; } if (!o) over = 0; battleTick();
+      for (int k = 0; k < NM; k++) if (men[k].hp) bad4 += !in(men[k].x, men[k].y) || !walkable(ter[men[k].y][men[k].x]) || occ[men[k].y][men[k].x] != k + 1;
+      if (i % 4 == 0) { battleDraw(ms); unsigned l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if (l > peak) peak = l; } if (i < 9000 && i % 600 == 599) { battleDraw(ms); out(f, false, 0); } }
+    (void)t0; printf("Battle, 120 min: %d battles, %d won by cyan, %d by yellow; %.0f s each, %.0f to %.0f; %ld crushed by tanks, %ld rock and house cells and %ld bridge cells destroyed; light %.2f A; faults %d\n", n, scoreA, scoreB, sum * TICK / 1000.0 / (n ? n : 1), mn * TICK / 1000.0, mx * TICK / 1000.0, crushed, broken, bridges, peak / 255.0 * 0.005, bad4); }
   fclose(f); printf("games: light %.2f A\n", top / 255.0 * 0.005); top = 0;
   f = fopen((d + "/film.raw").c_str(), "wb"); for (int n = 3; n; n--) { digit(n); out(f, false, 0); }
   auto file = [](std::string n) { std::vector<uint8_t> q; FILE *b = fopen(n.c_str(), "rb"); fseek(b, 0, SEEK_END); q.resize(ftell(b)); rewind(b); if (fread(q.data(), 1, q.size(), b) != q.size()) exit(1); fclose(b); return q; };
