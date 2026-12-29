@@ -195,7 +195,7 @@ Every tightening in the plan, in order. Tick each one when the stripe is painted
 | F202 | Fuse 2 A, 5 x 20 | 0001.2507 | 3 | 7.9 (×1) |
 | Q1001 | MOSFET DMN61D8L-7, top mark 1D8 | DMN61D8L-7 | 4 | 7.7 (×2) |
 | Q1101 | Relay driver SZNUD3124LT1G, top mark JW6 | SZNUD3124LT1G | 4 | 7.7 (×2) |
-| K1101 | Latching relay KEMET | EE2-5TNUH-L | 2 | 7.6 (×1) |
+| K1101 | Latching relay KEMET | EE2-5TNUH-L | 3 | 7.6 (×1) |
 | RBLEED | Resistor 100 k 2512 | RC2512FK-07100KL | 1 | 7.39 (×1) |
 | LEDF1 | LED board fuse | 0680H5000-05 | 1 | 7.4 (×1) |
 | R1K | Resistor 1 k (simulator, precharge load) | MFR-25FRF52-1K | 10 | 7.3 (×4), 7.23a (×5) |

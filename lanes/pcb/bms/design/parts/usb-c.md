@@ -77,7 +77,7 @@ Everything else on 5 V (shunt, translator, buffers, relay coils, LED switch) sta
 | 100 nF + 1 Ω + 1 µF | up to ≈ 7.5 V ✗ (damping cap too small) |
 | **100 nF + 1.8 Ω + 4.7 µF** | **≤ 5.85 V** ✓ (thin margin) |
 | 5 V TVS instead | ✗ clamps near 9 V at amperes, above 6 V |
-⚠️ Source softness, ESR and the USBLC6 are not modelled: scope VBUS on a hot plug.
+⚠️ Source softness, ESR and the USBLC6 are not modelled; the peak on a hot plug is not measured (Chris, 29 Dec: no scope tests).
 
 **USB-only power budget:** ESP32 ≤ 355 mA peak + ≈ 15 mA ✓ under a 500 mA default port. LDO input 4.75 V − 0.02 V; headroom ≥ 1.3 V ✓.
 

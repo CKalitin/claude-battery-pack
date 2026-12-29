@@ -62,5 +62,5 @@ The IMD wire (ring lug on a chassis screw) reaches only the IMD resistors (4.4 M
 TVS directly at J3 pins, short fat return to the ground plane, before any branch.
 
 ## 8. Open
-- ⚠️ Scope LOAD+ during inverter start and charger relay switching.
+- LOAD+ during inverter start and charger relay switching: not measured (Chris, 29 Dec: no scope tests).
 - ⚠️ If the charger fails high (> 16.2 V) with the relay closed and GV14 open, the LOAD+ TVS conducts and the 2 A tap fuse is the limit (intended: fuse opens; TVS may fail shorted).

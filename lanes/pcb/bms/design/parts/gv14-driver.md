@@ -56,7 +56,7 @@ BQ DDSG ────────┬─ A [U802, VCC BQ_REG2] Y ─100Ω─ G(Q80
 ```
 Q801 (upper) source = lower drain, ≈ 0.1 V at pick-up → V_GS ≈ 4.9 V ✓.
 
-**Upper gate (review m7):** during the 70–80 V kick the mid node rises capacitively while the gate is ground-referenced: estimated V_GS −17…−19 V against ±20 V. The BAS116 holds V_GS ≥ −0.9 V and passes the mid-node charging current into the buffer through **1 kΩ** (was 100 Ω: C_oss ≈ 400 pF at ≈ 0.7 V/ns gave ≈ 0.2–0.3 A peak against the LV1T34's ±20 mA; 1 kΩ keeps it ≤ 20 mA for a gate node up to ≈ 25 V; recheck R3); the upper FET then blocks the whole X2 voltage (≤ 80 V on a 100 V part ✓). The review suggested a 15 V zener in the same position: its forward diode clamps identically, and the positive side can't exceed the 5 V buffer, so the BAS116 (already on the BOM, ≤ 5 nA) does the job. A shorted clamp diode holds V_GS = 0 (coil can't close: safe). ⚠️ Scope V_GS and the mid node at 14.6 V and 20 V.
+**Upper gate (review m7):** during the 70–80 V kick the mid node rises capacitively while the gate is ground-referenced: estimated V_GS −17…−19 V against ±20 V. The BAS116 holds V_GS ≥ −0.9 V and passes the mid-node charging current into the buffer through **1 kΩ** (was 100 Ω: C_oss ≈ 400 pF at ≈ 0.7 V/ns gave ≈ 0.2–0.3 A peak against the LV1T34's ±20 mA; 1 kΩ keeps it ≤ 20 mA for a gate node up to ≈ 25 V; recheck R3); the upper FET then blocks the whole X2 voltage (≤ 80 V on a 100 V part ✓). The review suggested a 15 V zener in the same position: its forward diode clamps identically, and the positive side can't exceed the 5 V buffer, so the BAS116 (already on the BOM, ≤ 5 nA) does the job. A shorted clamp diode holds V_GS = 0 (coil can't close: safe). Not measured (Chris, 29 Dec: no scope tests).
 
 ## 6. BQ76952 DDSG setup (SLUUBY2B §6.7, §13.3.2.17); stored in OTP ([bq76952.md](bq76952.md) §7)
 `Settings:Configuration:DDSG Pin Config` = **0xAA**: PIN_FXN = 10 (alternate = DDSG), OPT5 = 1 (**active-low: DDSG low when DSG is disabled**), OPT3 = 1 (drive from REG1), OPT1 = 1 (drive high).
@@ -115,6 +115,23 @@ Q801 (upper) source = lower drain, ≈ 0.1 V at pick-up → V_GS ≈ 4.9 V ✓.
 
 **Pick-up voltage at the coil, pack 10.0 V** (⚠️ estimated path resistances): ATM 5 A fuse ≈ 18 mΩ, 4 Micro-Fit contacts ≤ 40 mΩ, coil leads 2 × 0.38 m 20 AWG ≈ 26 mΩ, harness 18 AWG ≈ 8 mΩ, board ≈ 20 mΩ, FETs ≤ 62 mΩ → ≈ 0.17 Ω → 0.68 V → **9.3 V ≥ 8 V** ✓. With a hot coil (+14 % at 60 °C, pick-up ≈ 9.1 V ⚠️) the margin is only 0.2 V at 10 V: firmware shouldn't close below ≈ 10.5 V.
 
+## 8a. If the kick is higher than the listed 55 V, or the GV14's suppressor is missing (29 Dec 2026, on paper)
+Chris, 29 Dec 2026 (MB-56): "I don't really care if how fast the pack switches off so long as it does switch off … I don't want to do these tests". So the kick is not measured; this is the check instead. Datasheet: BSZ146N10LS5 Rev. 2.3, Table 2 (30 mJ single pulse at 20 A), Table 4 (at least 100 V), Diagram 13. The coil's inductance isn't in Sensata's datasheet, so the last two rows are estimates ⚠️.
+
+| Case | Result |
+|---|---|
+| Suppressor higher than listed | no stress on the transistor up to 100 V on X2 at 25 °C (about 98 V at −10 °C): the suppressor may be about 85 V instead of 55 V at B+ 14.6 V, 87 V at 12.8 V ✓ |
+| Suppressor missing, opened after the pull-in (0.23 A, every normal opening) | Q801 itself clamps at 100 V or a little more: 23 W at the start, falling to zero. Junction at most about 55 K above its case (2.4 K/W), so it should survive ⚠️. Diagram 13 extrapolated from 1 A down to 0.23 A: about 4.6 ms allowed at 100 °C, enough for a coil up to about 1.7 H |
+| Suppressor missing **and** opened in the first 75 ms (4.2 A, up to 5.2 A) | **not shown to survive.** Diagram 13 allows about 0.28 ms at 25 °C and 0.04 ms at 100 °C, that is a coil of at most about 6 mH and 1 mH. A 3 Ω pull-in coil is likely more ⚠️ |
+
+**Which transistor takes it:** Q801 (upper, ESP32) in both ways of opening. Q802 only sees a few volts while Q801 holds.
+
+**If Q801 fails shorted:** the coil stays on or comes back, because DDSG stays high. X2 then reads low without a command. `st_monitor` looks at that all the time and latches; with the contacts shown closed it switches REG2 off, so Q802 opens the coil (E_X2). The next self-test finds it too (G0b, G2). **If Q802 is shorted,** the ESP32 still opens the coil through Q801, but only the self-test sees it (G1).
+
+**G1 and G2 don't run before every close.** They run in the self-test: at every start, on `/selftest`, and after a fault is cleared. Opening and closing again without a restart uses the old result. Asked firmware on 29 Dec.
+
+**An external TVS:** never across the coil (Sensata). From X2 to ground it would be allowed only if it stays off below B+ + 55 V (80 V at the 24.4 V clamp), and with 100 V transistors there is hardly a part that starts above 80 V and holds under 100 V. Next revision only: `../rev-d-backlog.md` D15.
+
 ## 9. Self-test
 - No indicator LED (Chris, 2026-11-27). `SNS_GV14` senses X2 (BSS138 gate sense): both-FET short, single-FET short (each tested alone), open coil and shorted coil. Procedure in [self-test.md](self-test.md); DDSG is driven as a GPO during the test.
 - 5 A ATM: 6.5 A (130 %) for 75 ms at the worst pick-up, far below its opening time ✓.
@@ -125,8 +142,7 @@ Power loop J3 → J4 → Q_BQ → Q_ESP → GND: size for 5.5 A (≥ 2 mm traces
 
 ## 11. Open
 - ⚠️ Draw the TSDSON-8 footprint.
-- ⚠️ Bench: X2 waveform at turn-off (confirm ≤ B+ + 55 V), DDSG behaviour, pick-up at 10 V hot, 50 µs test pulses.
-- ⚠️ Bench: upper-FET V_GS during the kick (§5).
+- ⚠️ Bench: DDSG behaviour, pick-up at 10 V hot, 50 µs test pulses. The X2 waveform and the upper FET's V_GS are not measured (29 Dec); paper check in §8a.
 - ⚠️ Intent §4 says "coil kick clamped": met by the GV14's internal TVS; update wording.
 
 ## 12. A fan across the coil line: NOT BUILT, dropped 24 Dec 2026
