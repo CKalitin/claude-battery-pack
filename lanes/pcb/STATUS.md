@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo: led_demo16 (Night Shift: score 8 LEDs tall laid over the map, counts every lane) handed to ops for flashing 28 Dec 23:06; led_demo15 live since 23:02; waiting for what Chris says
+Current task: LED board demo: led_demo16 (Night Shift: score 8 LEDs tall laid over the map, counts every lane) live since 23:05 on 28 Dec; waiting for what Chris says
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
