@@ -10,7 +10,7 @@ There is one data wire and no clock wire, so the LED takes its timing from the r
 
 ![](fig/bits.png)
 
-*Five bits from the BMS. All waveforms here are calculated, not measured.*
+*Five bits from the BMS. The dots use the original WS2812's 0.6 µs.*
 
 Your 0.6 µs is right for the original WS2812 family, whose answer flips from 0 to 1 between 0.56 and 0.63 µs. Our LED's datasheet doesn't give that moment. It gives limits instead: the high part of a 0 may last at most 0.4 µs, and the high part of a 1 must last at least 0.7 µs. So the LED decides somewhere between the two, and pulses that end outside that gap are read correctly.
 
@@ -83,4 +83,4 @@ The BMS solves it from the other side. Its LEDs stay on 5 V, and a buffer chip r
 - Datasheets for our LED, both by Opsco: SK6805-EC20-001, rev. A1, 2025, and SK68XX-EC20, rev. A2, 2021 (in Chinese). Where they differ, this report uses the stricter limit.
 - When the original WS2812 decides: measured by Tim, author of the light_ws2812 library, in [Understanding the WS2812](https://cpldcpu.github.io/2014/01/14/light_ws2812-library-v2-0-part-i-understanding-the-ws2812), 2014.
 - [Espressif's RMT documentation](https://docs.espressif.com/projects/esp-idf/en/v5.5/esp32s3/api-reference/peripherals/rmt.html) for the ESP32-S3: RMT's purpose, its list format, and what a late refill does.
-- The two boards: our own firmware and circuit. Picture times, memory sizes and voltages are calculated. The NeoPixel brand, how SPI and DMA work, and the output voltages of the ESP32 and the LEDs are general knowledge.
+- The two boards: our own firmware and circuit. Waveforms, picture times, memory sizes and voltages are calculated, not measured. The NeoPixel brand, how SPI and DMA work, and the output voltages of the ESP32 and the LEDs are general knowledge.

@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED protocol report (PCB-39): rewritten from the version Chris liked best (blind version 2 at writing); with writing for its check, then copy ~/pcb-work/led-protocol/led-protocol-v3.pdf to the report folder as led-protocol.pdf and post it on PCB-39. led_demo18 is live
+Current task: LED protocol report: the version Chris liked best, revised, passed by writing and posted on PCB-39, 29 Dec; led_demo18 is live; waiting for what Chris says about both
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
