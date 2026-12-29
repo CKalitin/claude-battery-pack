@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED test at the bench (28 Dec): SPI version of the program flashed to the ESP32-C6 at 16:57, verified; waiting for Chris to run it on the LED board. Teensy and its Amazon claim handed to tapboard
+Current task: LED test at the bench (28 Dec): SPI program still shows breaks inside the frame, suspect the ESP-to-board ground wire; Chris is checking it. Teensy and its Amazon claim handed to tapboard
 Blockers: BMS from PCBWay about 8 Jan
 Next step: when the C6 is flashed, Chris wires data to GPIO 2 (`led/test/README.md`) and runs the test; Chris counts the boards (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
