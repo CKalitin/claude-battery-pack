@@ -188,7 +188,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 |---|---|---|---|
 | 1 | the board didn't start cleanly | a reset during the start | off, wait 1 min, on. Comes back: section 7 |
 | 2, 5 | the supply for the coil drivers is off | the cell-monitor chip isn't set up, or both coil circuits read dead | section 7, the chip's settings |
-| 3 | the cell-monitor chip's stored settings are wrong | the chip was never programmed | section 7. Don't work around it: the hardware limits live there |
+| 3 | the cell-monitor chip's stored settings are wrong | the chip was never programmed | **did fault 14 come first? Then this is still fault 14:** after a restart the board shows 3 instead. Do what 14 says. Otherwise section 7. Don't work around it: the hardware limits live there <!-- pcb 2830: E_X2 standing, then a restart, shows E_OTP --> |
 | 4 | something is out of range at the start | a pair under 2.50 or over 3.65 V, or the cell temperatures over 20 °C apart <!-- src: selftest.c B2 --> | compare each pair with the meter. If the meter is fine: J1 |
 | 6 | contactor's coil circuit | J4 not seated, a coil splice open | off, open, J4 out, ohms over the coil against the bench record |
 | 7 | charger relay | J6, or the relay stuck; or current flows with the relay off | **pull the wall cord.** If current still flows in, the relay is welded |
@@ -198,7 +198,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 | 11 | inverter's remote switch | J7 or the relay on the board | the outlet may be on or off. Treat it as live |
 | 12 | current sensor doesn't agree with itself | shunt lead | see 19 |
 | 13 | insulation monitor | the chassis lead on the board | don't use the wall cord until 12.17 is repeated |
-| 14 | the contactor's coil was still driven, or current flowed, after opening | a shorted driver, or welded contacts | can't be cleared by the button. The board shuts itself off. Loads off, wall cord out, open the pack, strap out. Check the contactor as in 14.5, line 2 |
+| 14 | the contactor's coil was still driven, or current flowed, after opening | a shorted driver, or welded contacts | can't be cleared by the button. The board shuts itself off. After a restart it can show 3 instead of 14: the fault is the same. Loads off, wall cord out, open the pack, strap out. Check the contactor as in 14.5, line 2 |
 | 15 | current flows with everything open | **welded contactor**, or another source on the DC outlet | unplug the outlet with the load off. SB175 still at pack voltage: welded. Strap out |
 | 16 | the cell-monitor chip tripped | a pair under 2.78 V, a short, or heat | clears only once every pair is at 3.00 V or more. See "empty pack" below |
 | 17 | the board can't read the cell-monitor chip, or the four pairs added up and the chip's own pack voltage are over 0.6 V apart | the page's words say which. Apart: a tap wire or J1. Under load ⚠️ perhaps the inverter's ripple | not readable: off, on; comes back: section 7. Apart: contactor open, each pair with the meter against the page, then J1 and the tap screws <!-- src: pack_core.h PC_TXT_SUM; firmware 2153 --> |
