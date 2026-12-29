@@ -20,7 +20,7 @@ Replaces per-output LEDs (Chris, intent §8) and the status LED (removed, B28). 
 | B1b | boot, after B1a | **REG2 is proven by its effect:** G3 and C3 must pull X2 and the relay node low. With REG2 absent U802/U1002 are unpowered and both nodes stay high, so G3 and C3 fail together = `E_REG2` (a FET open on one path fails only its own) | both pass | REG2 missing, cut, or shorted low | exact voltage |
 | G0 | boot | X2 (SNS_GV14) high with both off | high | open coil, both FETs shorted | |
 | G1 | boot | pulse GV14_EN (Q801) only, DDSG low | X2 stays high | Q802 shorted | |
-| G2 | boot | DDSG_HI only (Q802) | X2 stays high | Q801 shorted | |
+| G2 | boot | DDSG_HI only (Q802) | X2 stays high | Q801 shorted: `E_X2` if G0 and G1 passed (`E_GV14` until 29 Dec 2026); the pins stay GPOs, so an ESP32 restart then shows `E_OTP`: expected, and safe | |
 | G3 | boot | DDSG high, wait 2 ms (a GPO command takes 500 µs, TRM Table 9-2; bench 31), then pulse GV14_EN | X2 low | shorted coil, a FET open | partial coil fault |
 | G4 | +1 ms | X2 high again | high | open coil | |
 | C0-C4 | boot | same five on the charger relay (SNS_RLY, CHG_RLY_EN, DCHG) | as tabled | as above | |
@@ -56,7 +56,7 @@ B0-B2 < 600 ms (BQ read 100 ms after wake), G and C steps < 20 ms each with 100 
 | Condition | Action | Reported as |
 |---|---|---|
 | any boot-test failure | no close, latched, LEDs show E-code, Wi-Fi/USB log | `E<ID>` + values |
-| SNS_GV14 low with no command | RST_SHUT high > 1 s (BQ SHUTDOWN drops REG1 and REG2) ⚠️ bench I6; log first | `E_X2` |
+| SNS_GV14 low with no command | REG2 off at once, whatever the current, read again after 40 ms (29 Dec 2026). High: `E_X2`. Still low: open coil or lead, `E_GV14`. RST_SHUT high > 1 s (BQ SHUTDOWN drops REG1 and REG2) only if `E_X2` stands and the coil is still on ⚠️ bench I6; log first | `E_X2` or `E_GV14` |
 | Current over the idle limit with precharge, contactor and charger relay all commanded open. (Until 3 Dec 2026: LOAD+ ≥ B+ − 2 V after 60 s. Dropped, because nothing drains LOAD+ quickly, so a charged bus looked like a weld.) | open everything, latched | `E_WELD` |
 | ALERT/XDSG/XCHG from the BQ | drop GV14_EN / CHG_RLY_EN at once, latched until re-qualified (cell min ≥ 3.00 V for UV) | `E_BQ` + safety status |
 | OTP mismatch (B1) | no close; do not rewrite OTP from firmware | `E_OTP` |
