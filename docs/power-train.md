@@ -380,7 +380,7 @@ One hour of repeated bursts, fan running, room 40 °C:
 | Today's plus a 300 s decay, 0 A between | 30 min at 175 A | 134 / 130 °C |
 | Decay only, 60 s, a new burst as soon as a tenth of the budget is back | full discharge | 176 / 173 °C |
 
-- **Accepted short peak: 130 °C at the fuse's top and the strap** ⚠️ ours. The lowest limit known beside them is the G10's glass transition, 130 °C. It fits the temperature run: 100 °C steady plus 24 K is 124 °C. The fuse and the 5191 plastic have no published limit (MB-59).
+- **Accepted short peak: 130 °C at the fuse's top and the strap** ⚠️ ours. The lowest limit known beside them is the G10's glass transition, 130 °C. It fits the temperature run: 100 °C steady plus 24 K is 124 °C. The fuse and the 5191 plastic have no published limit; Chris chose not to ask Blue Sea (29 Dec 2026, MB-59).
 - It isn't met with bad joints (145 / 139 °C in a 25 °C room; the temperature run finds those), nor from a steady 175 A without airflow in a 40 °C room (about 145 °C).
 - C02's ring sits on the fuse's top nut: its wire must be rated above 130 °C, not 105.
 

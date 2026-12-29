@@ -1,6 +1,14 @@
 # Decisions: Chris's requests and decisions that still matter
 Newest first. Each entry gives the date, his words, and what was done. Ellipses mark words left out. Standing rules (goal, SendCutSend, sourcing, colours) are in [`docs/owner-requirements.md`](docs/owner-requirements.md). Design choices with their losing options are in [`docs/v16-decisions.md`](docs/v16-decisions.md) (D1–D61). Each MB issue holds the full thread. The old request ledger is retired: its rows that still matter are below.
 
+## 2026-12-29
+- **No new bench supply: every test must work at 5 A** (MB-56): "I'm not buying new power supply five amps must be enough". The Korad 10 A supply (CAD 317.43) is dropped; tests written for 10 A are rewritten for 5 A.
+- **No insulation tester** (MB-56): "Insulation tester. Holy shit, I don't think I need to do that. It's fine".
+  - What is lost: the early warning of a mains wire that nearly touches the case (damp flux, burnt insulation). Instead: an ohm check on 20 MΩ or higher, a look at every joint, mains to pack copper added (the 500 V test never covered it), and the pack's inlet only in a GFCI outlet, every time (build plan 3.6, 12.18, 13.7). A GFCI in the wall doesn't watch the inverter's outlet: there the slot-to-earth reading of 13.6 is repeated after every lid opening. Fresh reviewer, 29 Dec: accepted with these changes.
+- **Tools they own** (MB-56): hex keys, heat gun, wire stripper, multimeter, flux, Phillips bits, scissors, soldering iron, bench supply up to 5 A. No Powerpole crimper, no flush cutter (stripper's cutting edge or nail clippers instead). Paint marker dropped: any permanent marker.
+- **No email to Blue Sea about the main fuse's temperature limit** (MB-59): "Decision: B", which read "Don't send: the tests keep my guess of 85 °C for the block's plastic".
+  - Blue Sea publishes no temperature limit for the 5189 fuse or the 5191 block. The temperature run keeps its stops: 100 °C on the metal joints, 85 °C on the block's plastic, both ours ⚠️.
+
 ## 2026-12-24
 - **Two cut parts changed for the one-evening build order** (agent's choice, 23:10): the pack − bar's M8 hole is now a slot 8.6 × 9.8 mm, and deck 1's window for the + flange is 1 mm larger. The wired unit needs about ±0.9 mm of sideways room to land on its bolts; it had 1.05 and 1.1, now 1.65 and 2.1.
   - Tried and dropped: a 10.0 mm slot (the shunt could come within 2.89 mm of the side wall in the worst case, floor 3.0; 9.8 leaves 3.02), a round 10.6 mm hole, a slot in the strap's foot, and trims on the riser window and + flange (already 1.5 mm).

@@ -190,7 +190,7 @@ The picture in 7.3a shows this corner, with the printed numbers and F1's two pad
 - The LED board (from 7.4)
 - The tenth 1 kΩ resistor, borrowed from its bag
 
-**Tools:** bench supply, 0 to 15 V and up to 6 A here, with adjustable current limit (section 3; not ordered yet), multimeter, four thin wires.
+**Tools:** bench supply, 0 to 15 V, up to 5 A, with adjustable current limit (section 3), multimeter, four thin wires.
 
 1. Right way round: the numbers 1 to 4 are printed beside J1's pads. Ohms, nothing connected: J1 pin 1 to pin 3. The reading may climb while capacitors charge.
 2. Ohms: F1's end next to J1's ground to J1 pin 3, under 1 Ω. F1's other end to the ground pad of the last pixel's capacitor, under 1 Ω. The fuse sits in the ground side.
@@ -373,7 +373,7 @@ C08 is the same at both ends: either end may go to J205. J201, the flex connecto
 
 **Why:** in the pack the inverter's earthed cover is 8.0 mm under this board, and our rule is 7 mm between pack copper and earthed metal. With 0.7 mm tails 7.3 mm is left. Uncut tails would leave only 5.2 mm. Once the board is on its posts you can't get at them. <!-- src: fab-notes.md "Hand-soldering at home" -->
 
-**Tools:** flush cutter, iron, a 0.7 mm gauge (not ordered yet; a strip of 0.7 mm sheet, checked with the caliper, will do), safety glasses.
+**Tools:** the cutting edge on your wire stripper, or nail clippers (scissors won't cut these pins). If neither gets down to 0.7 mm, a flush cutter does, CAD 7.95 at KMS. Iron, a 0.7 mm gauge (not ordered yet; a strip of 0.7 mm sheet, checked with the caliper, will do), safety glasses.
 
 1. Glasses on. Turn the board over.
 2. Cut every metal tail: all header pins, all clip legs and the two wires of the big resistor R911. The nylon pegs may stay.
@@ -519,7 +519,7 @@ From 7.22 on the simulator's red wire joins supply + and its black wire supply �
 | 7.20 to 7.37 | 500 mA | awake, it draws under 150 mA |
 | each time the 12 Ω is plugged in | 2 A | it draws 1.1 A |
 | 7.30, 7.31, 7.39 | 3 A | the precharge peaks at 1.4 A |
-| 7.32 with the real contactor | 6 A | the coil pulls 3.9 A for a moment, 5.2 A at worst |
+| 7.32 with the real contactor | 5 A, the most yours gives | the coil pulls 3.9 A for a moment, 5.2 A at worst |
 
 <!-- src: bringup.md "Supply limit" -->
 
@@ -1012,7 +1012,7 @@ The open-thermistor test isn't repeated here: you would have to unsolder one. Pu
 2. Off. Take the 12 Ω off. Uncoil the contactor's two leads in the bay. Clip C04 **red to the contactor's red lead (+), black to its black lead (−)**. Right way round matters: the coil has a polarity. ⚠️ What the wrong way does isn't in our notes. Tape the clips apart from each other and from the bay's copper.
 3. Probe tip on C04's **black** wire (X2). Probe ground clip on C02's **black** ring and nowhere else: a scope's ground is joined to mains earth, like the server's. Probe and scope both set to ×10.
 4. Scope: 20 V a division, 1 ms a division, trigger on a rising edge at 25 V, single shot.
-5. Supply **12.8 V, limit 6 A**: the coil pulls 3.9 A for up to 75 ms, 5.2 A at worst. <!-- src: GV14 sheet; bringup.md supply limit -->
+5. Supply **12.8 V, limit 5 A**: the coil pulls 3.9 A for up to 75 ms, 5.2 A at worst. If it chatters instead of one clack, switch off and tell the pcb agent: don't keep trying. <!-- src: GV14 sheet; bringup.md supply limit -->
 6. On, wake, `bq id`, `out gv14`. It clacks. After 5 s it opens, and the scope triggers.
 7. Write down the peak. Do it three times.
 8. Now time the opening. Off. Red ring to orange ring: put the short wire there in place of the quick drain, because line 8 needs that resistor. Then the quick drain's 1 kΩ from supply + to stud A1; stud A2 to supply −. That is 13 mA, so the contacts still count as unloaded. Second probe on A1. Trigger as before. `out gv14` again.
@@ -1214,7 +1214,7 @@ Outputs off. Type `cal NAME=NUMBER`, for example `cal rail_3v3=3312`. `cal show`
 |---|---|---|---|---|
 | `rail_3v3` | after 7.20 | TP303 in mV. Below 3300: store nothing | 3300 to 3350 | ____ |
 | `shunt_off` | in 7.36 | average raw mA of three `shunt` runs, no current | −300 to 300 | ____ |
-| `shunt_gain` | after `shunt_off`, on the bench; the firmware agent wants it before the first close in the pack | supply at 10 A or more through the Tesla shunt and a **reference shunt of 0.5 % or better** in one loop (not ordered yet). The number is 1,000,000 × true current divided by (raw − `shunt_off`), without its sign | 970000 to 1030000 | ____ |
+| `shunt_gain` | after `shunt_off`, on the bench; the firmware agent wants it before the first close in the pack | supply in constant current at 5 A, a load, the Tesla shunt and a **reference shunt of 0.5 % or better**, rated 5 A or more (not ordered yet), all in one loop. Write down the true current and the average raw mA: ____ ____. Swap the two leads **on the Tesla shunt only** and measure again: ____ ____. The number is 1,000,000 × (true 1 + true 2) divided by (raw 1 − raw 2), without its sign; the two raw readings have opposite signs. Leaves about 1 % error at worst ⚠️ <!-- src: bringup-fw.md shunt_gain; firmware 2704, 29 Dec: 5 A supply --> | 970000 to 1030000 | ____ |
 | `load_off` | in 7.28, line 10 | `PACK pin raw` minus the meter on TP901, in mV | −500 to 500 | ____ |
 | `ntc_off` | in the closed pack, after at least 1 h at rest | air minus TH1301, in tenths of a degree. For the display only | −150 to 150 | later |
 | `imd_r0` | in the finished pack | only 0 is accepted for now | 0 | not possible yet |

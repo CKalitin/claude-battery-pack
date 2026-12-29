@@ -323,7 +323,7 @@ The bag with five 0603 fuses, MFU0603FF00500P500, is for repairs of the flex onl
 
 <!-- src: other-shops.md sections 7 to 10 -->
 
-1. Take the list from step 3.2 along: scale, paint marker, PH1 and PH2 bits are sold in the same shops.
+1. Take the list from step 3.2 along: the scale, and PH1 and PH2 bits if yours are missing, are sold in the same shops.
 2. Try the 10 and 13 mm deep sockets on the adaptor and wrench before you leave the shop.
 
 **Check:** every line of the table is in the bag.

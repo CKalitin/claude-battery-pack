@@ -23,7 +23,7 @@ Both drivers only work clockwise. Undo a joint with a plain key, never with the 
 
 **Why:** the series bars look alike and the two end plates are identical. A pen mark now removes the doubt later.
 
-**Tools:** paint marker, ruler, the bars and end plates from section 4
+**Tools:** permanent marker, ruler, the bars and end plates from section 4
 
 1. Find the three series bars: 134.8 × 25.5 × 3.2 mm copper, each with one round hole, three slots and one tiny hole. <!-- src: scs_dxf/bus_A.dxf, bus_B.dxf -->
 2. Two of them have one corner cut off by 4 mm. Those are bars A. The one with four square corners is bar B. <!-- src: README 00; bus_A.dxf -->
@@ -356,22 +356,22 @@ From the screw head in, the parking stack is: head, plate, washer, spacer, tab. 
 **If it's wrong:** lengths swapped: an M3 × 4 on the strip side grips too few turns. Undo both with a plain key and change them.
 **Stop if:** a screw turns without the driver clicking: the nut spins in the plate, as in 9.9.
 
-### 9.13 First earth test, 10 A
-*README 0b, 16 · 15 min · live: 10 A at about 1 V, harmless to touch*
+### 9.13 First earth test, 5 A
+*README 0b, 16 · 15 min · live: 5 A at under 1 V, harmless to touch*
 
 **Why:** a bad joint is cheap to redo now. Later it is behind the cells.
 
-**Tools:** bench supply that holds 10 A constant (not ordered yet), two leads for 10 A with clips, multimeter, two M3 screws, clock
+**Tools:** bench supply set to a constant 5 A, two leads for 5 A with clips, multimeter, two M3 screws, clock
 
 1. Turn an M3 × 4 screw by hand into one lid nut of each half. These are the test points. <!-- src: README 16 -->
-2. Set the supply to 3 V and 10 A as in step 3.5, then switch its output off.
+2. Set the supply to 3 V and 5 A as in step 3.5, then switch its output off.
 3. Clip its − lead on the front stud's thread, its + lead on half A's test screw.
-4. Switch on. The supply must show 10 A. Keep it on for 60 s.
+4. Switch on. The supply must show 5 A. Keep it on for 60 s. Read at 5 s and at 60 s, and tug the lead gently: no jump, and no rise of more than a tenth.
 5. Measure volts with the meter's own tips on the stud thread and on the screw, not on the clips.
 6. Repeat with the + clip on half B's test screw. Then move the + clip to the converter-side screw on the rear plate, and last to the head of a front parking screw for the front plate, and measure at the same place each time.
 7. Write the four values into the test record (section 15).
 
-**Check:** at 10 A, **1.0 V or less** at each point. That is 0.1 Ω. <!-- src: docs/enclosure.md bench bond test --> The limit is ours, not from a standard we have read ⚠️. A good joint reads far lower; expect mostly the wire: a value many times your other ones is a bad joint even if it passes.
+**Check:** at 5 A, **0.50 V or less** at each point. That is 0.1 Ω. <!-- src: docs/enclosure.md bench bond test --> The limit is ours, not from a standard we have read ⚠️. A good joint reads far lower; expect mostly the wire: a value many times your other ones is a bad joint even if it passes.
 **If it's wrong:** half A alone is high: the joints on the rear plate's strip side or half A's wall. Both halves high: the front stud or half B's front wall joint. Undo that joint, clean the ring and the nut's face, use a new spring washer, tighten, test again.
 **What this test can't show:** the four parking screws also touch both parts and can carry some of the current. The final earth test in section 12 is the one that counts.
 
@@ -431,7 +431,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 - [SHUNT] ×1 Tesla shunt with its cable
 - one M8 nut, borrowed from section 11's bag
 
-**Tools:** torque wrench, 17 mm deep socket, adaptor, paint marker
+**Tools:** torque wrench, 17 mm deep socket, adaptor, permanent marker
 
 1. Turn the bay right side up. Set the block's tab over the M10 bolt, on the + rail. **Right way round:** the tab with the hole points to the rear, the two fuse studs to the front, 34 mm and 60 mm from the bolt. <!-- src: bay17 2151 -->
 2. Thin nut on by hand. No washer.
@@ -460,7 +460,7 @@ Take the test screws out. Repeat this test after 24 h: painted joints settle, an
 - [J14] ×2 Disc spring M8 (McMaster)
 - the two M8 flange nuts that came with the contactor
 
-**Tools:** straightedge, caliper, torque wrench, deep socket for the supplied nuts (13 mm expected, measure ⚠️), paint marker, folded towel
+**Tools:** straightedge, caliper, torque wrench, deep socket for the supplied nuts (13 mm expected, measure ⚠️), permanent marker, folded towel
 
 1. Hold the straightedge across both terminal faces of the contactor. It must touch both, and nothing between them may stand higher. <!-- src: README 5 (C4) -->
 2. Measure the flange of a supplied nut: at most 18.5 mm, so that it fits in the plate's 19 mm hole. We expect 17 mm ⚠️. <!-- src: bay17 relief 19; flange est. -->
@@ -494,7 +494,7 @@ From the contactor down: terminal face, copper, disc spring, nut. <!-- src: READ
 - [J16] ×2 Nylon lock nut 1/4-20 (Bolt Depot)
 - anti-seize
 
-**Tools:** torque wrench, deep 7/16 in socket (McMaster 5543A76, 36 mm deep inside; a shallow one bottoms on the stud), multimeter, paint marker
+**Tools:** torque wrench, deep 7/16 in socket (McMaster 5543A76, 36 mm deep inside; a shallow one bottoms on the stud), multimeter, permanent marker
 
 1. Put a contact through the D-shaped hole of each rail, stud down, 104.6 mm and 131.4 mm from the plate's rear edge. <!-- src: g10_bay DXF --> **Right way round:** both flats toward the converter side. The hole lets it in only one way. <!-- src: README 5 -->
 2. A thin smear of anti-seize on both threads. Stainless nuts seize without it. Keep it off the copper.
@@ -568,7 +568,7 @@ From the contact down: contact, copper, plate, flat washer, disc spring, lock nu
 5. Snug both brackets, feet pointing outward, bottoms level with the charger's bottom.
 6. Terminals: C10's bare end (red) into V+, C12's (black) into V−. The strands are 12–13 mm bare and not tinned, and go in from above. **1.5 N·m** each. <!-- src: README 2; docs/torque.md charger block --> V+ is the one nearer the converter side. Trust the print on the case, not the position.
 7. Pull each lead with 20 N (about 2 kg on the scale). Nothing moves. <!-- src: README 2 -->
-8. Look at C15 first: inlet on, three slots tested, 500 V reading written down in 6.28. No bare wire end may be left on it, because nothing is soldered or crimped on it later. Then push C15's plug into the charger's inlet and slide its red lock home. This comes before the post in line 11: the plug needs 18.5 mm to come out and later has 10. <!-- src: README 2 -->
+8. Look at C15 first: inlet on, three slots tested, L and N to earth written down as open in 6.28. No bare wire end may be left on it, because nothing is soldered or crimped on it later. Then push C15's plug into the charger's inlet and slide its red lock home. This comes before the post in line 11: the plug needs 18.5 mm to come out and later has 10. <!-- src: README 2 -->
 9. Set the charger on deck 1, terminals to the rear, 34 mm in from the rear edge, its long side flush with the converter-side edge. <!-- src: tower17 charger vs deck1 -->
 10. Two M3 × 16 screws up from below through deck and bracket foot, lock nuts on top. The front screw sits at the forward end of its slot. This keeps it clear of a cell stud. <!-- src: README 2 --> Tighten until the bracket no longer shifts, no further: no torque figure exists for this joint ⚠️.
 11. Fit the four 50 mm posts, screws from below, **one M4 washer under each post**. From the rear edge / strip-side edge: 24/73, 13/107, 119/51, 271/153 mm. <!-- src: deck1 DXF; README 2 --> Finger tight, then a quarter turn.
@@ -658,7 +658,7 @@ The plugs and the control board follow in 9.22.
 
 **Do this at least 24 h after 9.19.** The 24 h are our own rule; no maker asks for them. Longer is fine, shorter isn't.
 
-**Tools:** torque wrench, sockets from 9.16 and 9.17, paint marker of another colour, Kapton tape
+**Tools:** torque wrench, sockets from 9.16 and 9.17, permanent marker of another colour, Kapton tape
 
 1. Contactor nuts again: **8 N·m** (71 in-lb) each. <!-- src: README 5; docs/torque.md --> Watch the stripe: note how far each one moves.
 2. SB175 nuts again: **7.9 N·m** (70 in-lb) each.

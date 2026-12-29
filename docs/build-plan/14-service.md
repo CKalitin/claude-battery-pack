@@ -74,12 +74,12 @@ If you only want to tighten nuts, as in 13.10, stop after line 9: the strap and 
 3. Strap and B+ ring as in 12.21: thin Ox-Gard film on the foot, both nuts by hand first, then **7.5 N·m** on top, **8 N·m** on the foot, stripes, Kapton. <!-- src: docs/torque.md -->
 4. **Then J1,** straight and level. One more on the tally. Over 15 of its 20: plan a new flex.
 5. Foot nut to pack minus: pack voltage. SB175: under 1 V. `____ V, ____ V`
-6. C16 into the inverter, latched. Inverter's case to the front stud, 10 A for 60 s: at most 0.1 Ω. `____ Ω`
+6. C16 into the inverter, latched. Inverter's case to the front stud, 5 A for 60 s: at most 0.1 Ω. `____ Ω`
 7. Antenna jack as in 12.23, with its two nylon washers. Jack to lid: **open.** `____`
 8. J8, coil the antenna cable with a new tie, lid down, six screws at **0.4 N·m**, as in 12.25.
 9. Antenna on, by hand, as in 12.26. Lid screw to antenna: open. `____`
 10. A lid screw's head to the inlet's earth pin: a beep.
-11. Wake it and check as in 13.2 and 13.3, before any wall cord or load.
+11. Wake it and check as in 13.2 and 13.3, then the outlet's two slots to earth as in 13.6 line 4, before any wall cord or load.
 
 **Check:** 13.2 and 13.3 pass.
 **If it's wrong:** a cell reading that was good before is missing: J1. Open again. That costs an evening, so look at J1 from the side before the lid goes on.
@@ -170,7 +170,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 4. Read every cell pair with the meter, and compare it with the last good record. A pair that's more than 20 mV lower than the others: stop. ⚠️ My limit.
 5. Look at, in this order: the clear floor sheet under the cells for cracks and wet spots; each cell's edges and corners; the cell posts for tilt; every stripe; every ring and crimp; the boards' posts; the case's corners.
 6. Measure the module's length at the end plates and compare it with your build record: `____ mm`, then `____ mm`.
-7. Repeat the earth test and the insulation test, 12.16 to 12.18.
+7. Repeat the mains tests, 12.16 to 12.18, and 13.6 line 4 at the next start.
 
 **Check:** no crack, no tilt, no moved stripe, every pair as before.
 **If it's wrong:** a dented, wet or tilted cell never goes back into use. The pack stays out of service.
@@ -293,7 +293,7 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 
 **It got wet**
 1. The cells' maker forbids putting a cell under water. A pack that stood in water is out of service. <!-- src: EVE rev E 5.4; second sentence our rule -->
-2. Only splashed: open it to line 13 of 14.1, dry it for days without heat, and repeat 12.16 to 12.18 before any wall. ⚠️ Our own rule.
+2. Only splashed: open it to line 13 of 14.1, dry it for days without heat, and repeat 12.16 to 12.18 before any wall. The meter check can't prove that a joint is dry inside: GFCI outlet only, as always. ⚠️ Our own rule.
 
 **Check:** you know the cause. If you don't, the pack stays off.
 
@@ -317,18 +317,18 @@ A blown main fuse means there was a short, or a very long overload. **Don't repl
 
 **Measure it, on the bench, nothing else on its studs**
 
-5. Bench supply off, set to **2 V, 10 A**. Its leads to A1 (+) and A2 (−) with the ring lugs under nuts.
+5. Bench supply off, set to **2 V, 5 A**. Its leads to A1 (+) and A2 (−) with the ring lugs under nuts.
 6. The meter's clips on the **bare ends of the studs**, not on lugs or nuts. Range: mV.
 7. Adapter into the wall first, **then** clip it to the contactor's own leads, red to plus, black to minus. It must get its voltage at once. One clack.
 8. Bench supply still off. Zero reading: `____ mV`
-9. Bench supply on. It shows 10 A at well under 2 V. Wait 10 s: `____ mV` at `____ A`
+9. Bench supply on. It shows 5 A at well under 2 V. Wait 10 s: `____ mV` at `____ A`
 10. Bench supply **off first**, then the adapter off.
 11. Repeat lines 7 to 10 twice. Each time: the reading less its zero, divided by the amperes. Keep the highest: `____ mΩ`
 
-**Check:** at most **0.40 mΩ**, which is 4.0 mV at 10 A. A new one has about 0.30. <!-- src: Sensata GV14 sheet: contact resistance 0.3 typ, 0.4 max -->
+**Check:** at most **0.34 mΩ**, which is 1.7 mV at 5 A. The maker's limit is 0.40, 2.0 mV, but a hand meter can be off by a good part of the rest. A new one has about 0.30. <!-- src: Sensata GV14 sheet: contact resistance 0.3 typ, 0.4 max -->
 **If it's wrong:**
 - Above 0.40: worn out. Fit a new one, and measure it the same way before it goes in.
-- 0.35 to 0.40: it passes with nothing to spare. Measure again with another meter, or replace it.
+- 0.35 to 0.40: this meter can't tell. Measure again with a finer one, or replace the contactor.
 - Under 0.05: the clips aren't on both studs.
 - The supply sits at 2 V: the contacts are open, or a lug is loose.
 

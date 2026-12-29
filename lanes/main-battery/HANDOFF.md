@@ -7,7 +7,7 @@
 2. Rewrite build plan sections 10 to 12 (and 14.12) to `order.md`; blind re-estimate; first-timer walk-through; path to ops before Chris.
 3. If the design changes: start from `docs/build-plan/one-night/ranked-changes.md` and `prep.md`.
 **Orders:** none paid, ALL SIX ON HOLD: MB-28 DigiKey, MB-30 McMaster, MB-31 SendCutSend (23 lines, USD 1,913.99), MB-32 Bolt Depot, MB-54, MB-55; overview MB-52.
-**Current limits:** 40 A until the temperature run (build plan 13.11), then 80, 120, 150 A in steps, 175 A at most; 8 h charge stop. Decided by ops, not Chris. Heat model: `docs/power-train.md`.
+**Current limits:** 40 A until the temperature run (build plan 13.11), then 80, 120, 150 A in steps, 175 A at most; 8 h charge stop. Decided by ops, not Chris. Heat model: `docs/power-train.md`. Blue Sea isn't asked for a limit (Chris, MB-59, 29 Dec); 85 °C on the 5191's plastic stays our guess.
 **Open threads:** firmware still builds `shunt rate`, `bq hwd`, second OTP image, two pack images (marks 7.3 / 7.4). C02 rev AI: red wire FEP 200 °C and bare ring 170 °C; other rings stay. Whether a stud cap pushes on over the Mylar sheet: try one in prep.
 **Uncommitted on purpose:** figure renames and deletions in `docs/build-plan/fig`, `cad/render_build_steps.py`, `cad/draw_build_figs.py`. Pictures are paused.
-**Waiting on Chris:** the build time, MB-59 (Blue Sea email, not sent), MB-56 tools, PCB-30, MB-29 fuses, Docan's arrival mail.
+**Waiting on Chris:** the build time, MB-56 tools, PCB-30, MB-29 fuses, Docan's arrival mail.
