@@ -35,11 +35,11 @@ void loop() {
   uint32_t t = millis();
   memset(heat, 0, sizeof heat);
   for (int n = 0; n < 550; n++) { fireStep(n); show(); if (!until(t, 45)) break; }                    // 25 s
-  t = millis();
-  for (int n = 0; n < 2 * PAC_STEPS; n++) { pacFrame(n % PAC_STEPS); show(); if (!until(t, 60)) break; }   // 21 s
+  t = millis(); uint32_t t0 = t;
+  for (gameNew(); !gameOver() && millis() - t0 < 240000;) { gameTick(); gameDraw(); show(); if (!until(t, TICK)) break; }   // one game, 4 min at most
   t = millis(); bool go = true;
   for (int d = 3; d > 0 && go; d--) { digit(d); show(); go = until(t, 1000); }
-  const uint32_t frames = (film1 - film0) / FILM_BYTES, t0 = millis();
+  const uint32_t frames = (film1 - film0) / FILM_BYTES; t0 = millis();
   for (uint32_t f; go && (f = (millis() - t0) * FILM_FPS / 1000) < frames;) {                         // by the clock, so it stays with the music
     for (int i = 0; i < N; i++) px[i] = film(film0 + f * FILM_BYTES, i);
     send(); go = !pressed();

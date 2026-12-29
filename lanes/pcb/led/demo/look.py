@@ -18,12 +18,12 @@ def sheet(name, ims, cols):
     Image.fromarray(A).save(o / name)
 land = lambda m: np.rot90(m)                            # board on its side, wire end left
 sheet('s_fire.png', [pic(F[n], 45) for n in (60, 100, 101, 180, 300)], 5)
-sheet('s_pac.png', [pic(P[n], 36) for n in (12, 34, 50, 66, 80, 90, 104, 118, 134, 160)], 5)
+sheet('s_pac.png', [pic(P[min(n, len(P) - 1)], 60) for n in (30, 300, 700, 1100, 1500, 2000, 2600, 3200, 3800, len(P) - 40)], 5)
 sheet('s_film.png', [land(pic(B[n], 24)) for n in [0, 1, 2] + [3 + int(30 * t) for t in (4, 12, 20, 28, 37, 45, 60, 75, 90, 105, 120, 150, 180)]], 4)
 if len(sys.argv) > 2:
     H = 34 * S; p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{H}x{H}', '-r', '30', '-i', '-', '-pix_fmt', 'yuv420p', '-crf', '20', o / 'led_demo_preview.mp4'], stdin=subprocess.PIPE)
     def put(m): A = np.full((H, H, 3), 255, np.uint8); y, x = (H - m.shape[0]) // 2, (H - m.shape[1]) // 2; A[y:y + m.shape[0], x:x + m.shape[1]] = m; p.stdin.write(A.tobytes())
     for t in range(8 * 30): put(pic(F[40 + int(t / 30 / .045)], 45))
-    for t in range(int(177 * .06 * 30)): put(pic(P[min(176, int(t / 30 / .06))], 36))
+    for t in range(30 * 30): put(pic(P[min(len(P) - 1, int(t / 30 / .025))], 60))
     for t in range(20 * 30): put(land(pic(B[3 + 30 * 28 + t], 24)))
     p.stdin.close(); p.wait()
