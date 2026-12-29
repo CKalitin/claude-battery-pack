@@ -123,7 +123,7 @@ static uint8_t inputs_raw(void) {
 }
 /* A 50 us pulse ended by hardware. The RMT channel is made for the pulse and deleted after it: while an RMT channel owns a pin, gpio_set_level does nothing. */
 /* 2026-12-03 (sim review m4): gpio_reset_pin turned the internal pull-up ON before the low was driven: about 45 k against the board's 100 k pull-down, about 2.3 V,
-   possibly above the LV1T34 threshold for a moment (stretching a coil pulse). Now: output latch low first, then gpio_config with both pulls off. ⚠️ bench: scope GV14_EN after a pulse */
+   possibly above the LV1T34 threshold for a moment (stretching a coil pulse). Now: output latch low first, then gpio_config with both pulls off. Not measured ⚠️ */
 static void pin_low(int p) {
     gpio_set_level(p, 0);
     const gpio_config_t c = {.pin_bit_mask = 1ULL << p, .mode = GPIO_MODE_INPUT_OUTPUT, .pull_up_en = GPIO_PULLUP_DISABLE, .pull_down_en = GPIO_PULLDOWN_DISABLE, .intr_type = GPIO_INTR_DISABLE};

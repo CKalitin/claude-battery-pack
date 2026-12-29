@@ -65,7 +65,7 @@ Rules:
     - **BQ left in CONFIG_UPDATE** (its protections are off there): at start the self-test leaves it and waits 300 ms for fresh values; if that fails, E_GPO and no close. While running, the once-a-second monitor takes CONFIG_UPDATE as a lost BQ: E_SPI, latched, contactor opens.
   - ⚠️ Bench checks:
     - Run ≥ 1 h with no USB host on the console; the USB-Serial-JTAG writes must not stall the loop.
-    - Forced crash, hang and restart with the test build, scope on the three output pins: §11.
+    - Forced crash, hang and restart with the test build, yes or no, without a scope: §11.
     - Run the bring-up console's longest commands (RAM trial, OTP) without a reset.
   - *Review 1 (2026-12-17, 1 blocker, 3 majors), fixed:*
     - **B1:** the BQ SHUTDOWN hold (1.2 s) now feeds the watchdog. Unfed, the reset released RST_SHUT early, which could turn SHUTDOWN into a BQ reset and an E_X2 reboot loop.
@@ -75,7 +75,7 @@ Rules:
     - ~~**M4:** reset-time state of GPIO44 and INV_SET/INV_RESET~~ **closed by pcb, 2026-12-17** (parts/inverter-remote.md, commit 9d811f20):
       - INV_SET and INV_RESET float in reset, but each drives a relay-driver FET (onsemi SZNUD3124LT1G, pcb 2026-12-24; was DMN61D8L-7) whose own 100 k gate-to-source resistor holds V_GS ≈ 0 V (threshold ≥ 1.3 V), so no coil pulse.
       - PRE_PUMP held high is AC-coupled: one edge gives ≤ 0.27 V, under the ~0.6 V V_BE, and bleeds with τ ≈ 11 ms. Q901 stays off on its 100 k pull-down anyway.
-      - No board change. Bench: scope both coil gates and PUMP_RES through the forced-hang watchdog reset.
+      - No board change. Not measured on the bench (MB-56).
     - NVS garbage collection could reach a few hundred ms (bench).
     - The console with no host is bounded (one 50 ms wait, then bytes drop; IDF 5.5).
 
@@ -125,7 +125,7 @@ Guard (all must be true; each failure has its own reason in `/status`):
        - ⚠️ Without D2, an open-fuse node that leaks over 0.3 V in the 0.4 s after the pulse gets the refusal instead of the latch. It never closes either way. Bench 16c measures the leak.
        - What the user sees: after a website or lid close the page shows "Not closed: LOAD+ was already at 8.4 V …" (`no_close` in `/api/live`) until the next try. If LOAD+ never falls (another source on the output), every try ends like that, or with "LOAD+ held up" above B+ − 2 V, and the text says to take everything off the output.
      - ⚠️ Without D2, an isolated node keeps each pulse's charge and could climb over 3.0 V; it still fails "jumped to B+" on the first pulse (no capacitance), which is the case the gate is for. Bench 16c measures both bands.
-     - R911 energy: ≤ 8 × 10 ms burst × 21.3 W (14.6 V into 10 Ω) ≈ 1.7 J, under 10.7 J. A precharge time-out into a dead short at 14.6 V dumps 21.3 W × 0.6 s = 12.8 J per attempt. pcb, 2026-12-03: the 10.7 J in power-train.md is one time-out's energy, not a rating; the AC05 short-time overload is 10 × P for 5 s (50 W / 250 J, Vishay AC datasheet), so 0.6 s is fine, and the FETs see 0.29 W each vs ≈ 1.8 W derated. Keep ≤ 2 attempts per press then latch (body heating). Bench 16d scopes the pump turn-on delay (sets PC_PUMP_DELAY_MS); bench setup: no load under ~1 kΩ on LOAD+ during a close attempt.
+     - R911 energy: ≤ 8 × 10 ms burst × 21.3 W (14.6 V into 10 Ω) ≈ 1.7 J, under 10.7 J. A precharge time-out into a dead short at 14.6 V dumps 21.3 W × 0.6 s = 12.8 J per attempt. pcb, 2026-12-03: the 10.7 J in power-train.md is one time-out's energy, not a rating; the AC05 short-time overload is 10 × P for 5 s (50 W / 250 J, Vishay AC datasheet), so 0.6 s is fine, and the FETs see 0.29 W each vs ≈ 1.8 W derated. Keep ≤ 2 attempts per press then latch (body heating). The pump's turn-on delay isn't measured: about 1.5 to 7 ms works, outside that the close is refused with E_PRE_OPEN. Bench setup: no load under ~1 kΩ on LOAD+ during a close attempt.
    - Leakage margin is 2× (1.5 V vs 3.0 V) and leakage about doubles per 10 °C: bench 16c measures the open node at 60 °C.
    - ⚠️ CONFIG_BMS_LOADP_BLEED set on a board without D2 brings back the inrush hazard: bring-up step checks D2 (LOAD+ falls to < 1 V within 10 ms after a pulse with F202 pulled) before the setting is turned on.
    - A BQ ALERT during precharge (the ISR cut Q901) aborts the close to READY without a latch.
@@ -149,11 +149,7 @@ Sequence:
 4. CLOSING: GV14_EN high with the pump still running for ≥ 20 ms (GV14 operate time); coil drive X2 low within 5 ms (proves only that the coil is driven); then pump off, PRE_EN1 low. **Contact state is PACK and current, never X2** [pcb M1].
 5. CLOSED: within 1 s, current and X2 consistent (S1, R1).
 
-**Bench ⚠️, precharge pump and LED rail (review of 2026-12-24, nothing of it measured yet):**
-- PRE_PUMP and the Q902 gate on the scope across several re-arms: how long the pump rests at a re-arm, and that the gate holds through it.
-- PRE_PUMP after a stop at 42 ms and at 500 ms: no further edge.
-- CPU halted in mid-burst: PRE_PUMP quiet within 45 ms.
-- LED rail current at power-up (the data sheets say the LEDs stay dark), and during a flash erase in mid-frame. The history and the routine energy save wait until a frame is out; a fault log entry, the energy save right after the outputs drop, a firmware upload and Wi-Fi's own flash writes don't.
+**Not measured, on purpose** (Chris, MB-56, 2026-12-29: "I don't want to do these tests"): how long the precharge pump rests at a re-arm, its last edge after a stop, and the LED rail's current at power-up ⚠️. A pump that is weaker or slower than calculated only makes the pack refuse to close (E_PRE_OPEN, or E_PRE); it never closes onto an empty bus.
 
 ## 5. Trips while closed (open = GV14_EN low, precharge off, charger relay low)
 | ID | Condition | Delay | Action | Latched | Source |
@@ -222,10 +218,10 @@ Every trip: log (code, 4 values) **after** the outputs are low, never before.
 
 ### Coil or relay stuck on (2026-12-25; ops's decision, round 6 L; pcb 2062)
 REG2 supplies the low side of both coil drivers (U802 for the GV14, U1002 for the charger relay). Command 0x0098 switches it off and leaves the BQ measuring. Welded contacts don't care.
-- **E_X2 (GV14 coil on without a command), `st_x2_step`:** REG2 off at once, before the log. After the log, X2 is read; still on: REG2 off again, 20 ms ⚠️ (bench check 28 b), read again. Released: **no SHUTDOWN**, the pack stays awake with the alarm on the page and the front.
+- **E_X2 (GV14 coil on without a command), `st_x2_step`:** REG2 off at once, before the log. After the log, X2 is read; still on: REG2 off again, 40 ms (about 14 calculated ⚠️), read again. Released: **no SHUTDOWN**, the pack stays awake with the alarm on the page and the front.
   - Still on, or the BQ doesn't answer: one RST_SHUT pulse of 1.2 s. After it, as long as the coil reads on and the BQ answers: REG2 off again every 100 ms, no second pulse (in soft shutdown a pulse wakes the BQ, and the coil with it).
   - Only while the BQ is silent and the coil on, the pulse repeats every 2.2 s, as before.
-  - Cost: with a REG2 off that is acknowledged but doesn't help, the pulse starts up to 20 ms later than before. With one that helps, the contactor opens about 1 s sooner.
+  - Cost: with a REG2 off that is acknowledged but doesn't help, the pulse starts up to 40 ms later than before. With one that helps, the contactor opens about 1 s sooner.
   - A BQ that resets brings REG2 back (from its OTP) and with it the coil: off again within about 0.1 s.
 - **Charger relay coil on without a command, contactor open (`st_monitor`):** REG2 off and E_RLY latched, 0.2 s after the last command at the earliest, checked every second. Never while GV14_EN is on, and the GV14 never waits for it. If the write fails nothing else changes.
 - **REG2 comes back on only after a clear,** just before the self-test that proves it, never at a start: with E_X2 that would close the contactor. A restart with REG2 off therefore shows E_REG2 until it is cleared.
@@ -246,12 +242,12 @@ What the GV14 then has to break (all estimates ⚠️; the maker gives no figure
 
 ## 5a. Lock after opening against charge current (2026-12-25, `core/pc_lock`; ops, round 6 N, its final rule and the correction after the review; the owner can overrule)
 GIGAVAC gives no rating for breaking charge current, so the contactor counts as damaged after an opening in which the charger went on feeding it. **Every opening while charging starts as "to be checked", never as healthy, and leaves that state only on evidence.** With the GV14 open the shunt reads 0 whatever the charger relay does, so it is no evidence then.
-- **"While charging"** starts with the charger relay commanded on, its node driven, or more than 2 A of charge current. It ends only when a valid shunt reading shows no more than 2 A at least 40 ms after the last of these, **with the GV14 still closed**. The 40 ms ⚠️ (estimate, bench): 20 for the relay to release, 10 because the shunt's reply is one pass old, 10 for the module's own step. An opening in order takes 20 ms, and none is made to wait for this. So an ordinary button-off while charging is always checked, and one after charging has stopped is not.
+- **"While charging"** starts with the charger relay commanded on, its node driven, or more than 2 A of charge current. It ends only when a valid shunt reading shows no more than 2 A at least 100 ms after the last of these, **with the GV14 still closed**. The 100 ms (40 until 2026-12-29; Chris wants no scope tests, MB-56): 20 for the relay to release (TE: 2 typical), 10 because the shunt's reply is one pass old, 70 for the module's own delay, which nobody states. Longer only means that more openings start as "to be checked". An opening in order takes 20 ms, and none is made to wait for this. So an ordinary button-off while charging is always checked, and one after charging has stopped is not.
 - **Also to be checked at a start:** a reset while charging, or before the record of an opening was in flash (RAM that a reset doesn't clear ⚠️ bench); and every power loss without a switch-off, charging or not (`hours` in NVS says "in use" from each start until a switch-off, `core/pc_hours`).
 
 | What the pack sees | Result |
 |---|---|
-| relay node driven, or charge current over 2 A, 50 ms or more after the relay's command (at the opening or in the 0.4 s after it) | locked |
+| relay node driven 50 ms or more after the relay's command, or charge current over 2 A 100 ms or more after it (the shunt module may report late; 50 until 2026-12-29) (at the opening or in the 0.4 s after it) | locked |
 | relay opened first (20 ms or more, node released), LOAD+ more than 0.3 V over B+ at 0.4 s | locked: contacts welded |
 | both opened together, LOAD+ over B+ | to be checked: the charger may have lifted it in the last ms |
 | node released, no shunt current, all else well | to be checked: proves nothing |
@@ -368,7 +364,7 @@ Seeded random 60 s sequences, 10 ms steps, against `pc_step`. Healthy inputs wit
 ## 11. What opens the contactor on every reset path, and the bench test (2026-12-24, safety hunt H1)
 Requirement (§1): coil off at once, contacts released within 12 ms. **Nothing here has run on hardware.** `esp/main/safe_off.c` writes about a dozen registers from IRAM: outputs low, pins off the RMT, output drivers off. GV14_EN, CHG_RLY_EN, PRE_EN1, PRE_PUMP, LED_EN, INV_SET, INV_RESET. RST_SHUT is left alone. It runs before the IDF's own code through the linker's `--wrap`, and again first thing in the next start.
 
-"Noticed" = longest time from the cause to the first reaction. "Then" = from there to the pins low (estimates ⚠️ until measured); add 12 ms for the contacts.
+"Noticed" = longest time from the cause to the first reaction. "Then" = from there to the pins low (calculated ⚠️, not measured: MB-56); add 12 ms for the contacts (GIGAVAC, maximum).
 
 | Path | Who drops GV14_EN, CHG_RLY_EN, PRE_EN1 | Noticed | Then | Evidence |
 |---|---|---|---|---|
@@ -400,10 +396,10 @@ The real opening time with resistors in place of the coils. Not yet run.
 1. Cell simulator on the flex, supply 12.8 V, limit 2 A. No cells. This is step 15 of pcb's bringup.md, after the OTP write; main-battery's plan runs it before. The commands are the same ⚠️ (a host test with the OTP written follows).
 2. 12 Ω 20 W on J204 (contactor), 91 Ω on J206 (charger relay). Never the real contactor.
 3. For the `gv14` commands: 1 kΩ 0.5 W from B+ to LOAD+, bench bank off. Without it the command is refused.
-4. Shunt unplugged. Scope channel 1 = trigger: J202 pin 6 (SH_NSS), falling edge: the firmware drops it at the moment of the crash. Channel 2: the pin under test, at the ESP32 module: GV14_EN = GPIO41, CHG_RLY_EN = GPIO47, PRE_EN1 = GPIO46 (or the board's 100 k pull-down of that net). Channel 3: the load's low side on J204 or J206.
+4. Shunt unplugged. An LED with 1 kΩ in series across the 12 Ω (or 91 Ω), and a phone filming it together with the console. No scope. **No lamp:** cold, it draws several times its rated current, too much for the charger relay's FETs (0.47 A) and the 2 A supply limit. A multimeter is too slow for `abort` and `restart`, where the load is on for only about 0.1 s.
 5. After every reset: `bq id`, `bq ram`, then the crash command. It switches the output on, waits 0.1 s, then crashes. For `gv14` DDSG must be high.
 
-| Case | Type (then again with `rly` and `pre` in place of `gv14`) | Pin low after the trigger, at most | Reset reason on the console |
+| Case | Type (then again with `rly` and `pre` in place of `gv14`) | Must go off by itself; expected within (not measured) | Reset reason on the console |
 |---|---|---|---|
 | Crash | `crash abort gv14` | 1 ms ⚠️ | 4 |
 | Restart | `crash restart gv14` | 1 ms ⚠️ | 3 |
@@ -413,28 +409,28 @@ The real opening time with resistors in place of the coils. Not yet run.
 | Interrupts off, CPU 1 | `crash cs1 gv14` | 0.3 s ⚠️ | 5 |
 | Core reset by the watchdog | `crash core gv14` | 0.9 s ⚠️ | 5 |
 
-- **Sources of the limits:** 1.0 s is this spec (R4). 0.3 s and 0.9 s are the interrupt watchdog's settings (`CONFIG_ESP_INT_WDT_TIMEOUT_MS=300`, second stage 600 ms later), not limits anyone has set. 1 ms ⚠️ is firmware's proposal for "at once" (expected: under 0.1 ms); pcb and Chris to accept.
-- **Also pass:** once low, the pin stays low, without a pulse, through the whole restart until the next command. The load current ends with the pin. The contacts' 12 ms (§1) can only be measured with the real GV14 (bringup.md step 15, contacts unloaded).
-- `pre` switches itself off after 0.5 s: with `loop`, `core` and `ota` that comes first. Read there only that the pin falls by 0.55 s and stays low.
-- A pin that stays high for more than 1.5 s: supply off, stop, don't fit the contactor.
+- **Pass** (Chris, MB-56, 2026-12-29: "I don't really care if how fast the pack switches off so long as it does switch off"): the load goes off by itself, stays off through the whole restart until the next command, and the reset reason is the one in the table.
+- **Also fail:** the film shows the LED still on when the restart's first lines appear.
+- **What this can't show:** the exact time, for example whether a crash (reasons 3 and 4) opened within 1 ms or 20. The host tests check that order on the real `safe_off.c`; the time itself stays calculated ⚠️. The expected times are the watchdogs' settings (1.0 s: R4; 0.3 s and 0.9 s: `CONFIG_ESP_INT_WDT_TIMEOUT_MS=300`, second stage 600 ms later).
+- `pre` switches itself off after 0.5 s: with `loop`, `core` and `ota` that comes first. Look there only that LOAD+ stops rising and nothing comes on again.
+- A load that is still on after about 2 s: supply off, stop, don't fit the contactor.
 
 ### Bench test with the pack firmware: the images that hang by themselves
-The test above uses the bring-up console. This one runs the pack firmware itself. Not yet run. It is step 21b (5) of bringup.md; the `rt` test above is step 15. Same set-up (resistors for the coils, cell simulator, **no cells, no real contactor**), but with the shunt connected and a scope on GV14_EN, CHG_RLY_EN, PRE_EN1 and J202 pin 6 (SH_NSS). Bench bank 4.7 mF on the output, or the precharge ends in E_PRE_OPEN or E_PRE.
-- **Trigger: the falling edge of GV14_EN** (`hangpre`: of PRE_EN1), with 1.5 s recorded before it. Not J202 pin 6: with the shunt connected it moves in every loop. **The hang starts at the last edge on pin 6** before the trigger; that leaves one loop, 10 ms, of doubt.
+The test above uses the bring-up console. This one runs the pack firmware itself. Not yet run. It is step 21b (5) of bringup.md; the `rt` test above is step 15. Same set-up (resistors for the coils, cell simulator, **no cells, no real contactor**), but with the shunt connected. An LED with 1 kΩ on each load and a phone film, no lamp, no scope. Bench bank 4.7 mF on the output, or the precharge ends in E_PRE_OPEN or E_PRE.
 - **Take the 5 kΩ off the bank.** The contacts never close here, so nothing feeds the bank. With 5 kΩ LOAD+ falls 1 V before the 2 s are over: E_DROP opens and the image never hangs (host model: 2 s works from 7 kΩ up).
 - **Drain the bank before every press, and within 60 s after the pins went low:** 1 kΩ across it for 20 s, LOAD+ under 1 V, then take the 1 kΩ off. Charged, it makes the firmware refuse the press and skip the self-test's precharge part; the self-test tries that part again every 60 s. No E_WELD comes from it.
 
 Build: `heavy-run bash lanes/firmware/fw/esp/mkbuild.sh hang` (or `hangint`, `hangpre`), flash from that folder. Console and dashboard say **TEST IMAGE, NOT FOR USE**. Flash the normal image afterwards.
 
-| Image | Hangs | Pins low after the hang, at most |
+| Image | Hangs | Must go off by itself; expected within (not measured) |
 |---|---|---|
 | `hang` | main loop, 2 s after every close | 1.0 s (R4), reset reason 6 |
 | `hangint` | the same with interrupts off | 0.3 s ⚠️, reset reason 5 |
-| `hangpre` | main loop, 50 ms into every precharge | PRE_EN1 1.0 s, reset reason 6: it stays high until the watchdog. Judge the current by LOAD+: it stops rising within 45 ms (pump burst), at about 11 V with a 12.8 V supply ⚠️ (calculated by pcb) |
+| `hangpre` | main loop, 50 ms into every precharge | PRE_EN1 1.0 s, reset reason 6: it stays high until the watchdog. Judge it by LOAD+ (TP901, multimeter): it stops rising, at about 11 V with a 12.8 V supply ⚠️ (calculated by pcb) |
 
 **Pass only with the reset reason of the table on the console after the restart:** 6 for `hang` and `hangpre`, 5 for `hangint`. Pins that go low without it were opened by a fault, and prove nothing about the watchdog.
 
-1. Short press, note the times. `hang` and `hangint`: once without and once with mains present (the charger relay closes 0.2 s after the close, on the host model).
+1. Short press. `hang` and `hangint`: once without and once with mains present (the charger relay closes 0.2 s after the close, on the host model).
 2. Then touch nothing for 60 s. GV14_EN and CHG_RLY_EN stay low, apart from the self-test's pulses of at most 50 ms right after the restart.
 3. Press again: it closes (`hangpre`: it precharges). LOAD+ was still up at the restart, so the self-test repeats its precharge part about 60 s later; until 1 s after that a press is refused. Drain the bank once more after that repeat.
 4. Wait more than 60 s between hangs: the third watchdog reset within 60 s gives E_BOOT (R4 M2).

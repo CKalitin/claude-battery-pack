@@ -11,7 +11,7 @@
 #define SETTLE_MS 200                                                       /* GV14 pick-up 75 ms, with margin: TBD bench */
 #define SHUNT_MISS 3
 #define WELD_GRACE_MS 60000                                                 /* TBD bench: LOAD+ stays charged after precharge or the contactor opens until its capacitors bleed */
-#define REG2_OFF_MS 40                                                      /* I1r: REG2 empties 2.2 uF into about 2.5 k (TRM 6.3.2), time constant 5.5 ms; 30 ms wanted, a delay may be one tick (10 ms) short */
+#define REG2_OFF_MS 100                                                     /* I1r: REG2 empties 2.2 uF into about 2.5 k (TRM 6.3.2), typical, no limit given: about 14 ms to 0.5 V. Six times that, so nothing has to be measured (MB-56); a delay may be one tick (10 ms) short */
 #define FRESH_MS 300                                                        /* the BQ measures PACK once per 3 loops = 189 ms (TRM 4.1.1): wait one whole period plus a margin before believing LOAD+ */
 static const char *NAMES[] = {
 #define X(n) #n,

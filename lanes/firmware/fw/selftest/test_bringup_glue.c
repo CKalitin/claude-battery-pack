@@ -31,7 +31,7 @@ static struct {
     bool swap_after_bal, was_bal, real_cov, bs_fail, swap_in_boot, swap_in_cfg, swap_pre_cfg, swap_in_bal, timer_dead, start_dead, por_stuck; int64_t t_lost; uint8_t cuv_in_bal; int shut; bool ts2_low;
     bool sleep_en, sleep_stuck, cfg_sleep, swap_late; int idle_ms, bal_n; int64_t t_scan, t_swap; int swap_wait_ms;
     bool wire12, alert_stops, reg2, reg2_keep, reg2_dead, want_off, reg2_bad, mute, al_lost, base_lost, wd_dead, back_dead, back_mute, raise_dead, off_at_bal, swap_at_off, out90, otp90; int load_err, stack_err, gv_ms, wd_n, reg2_n, sec; int64_t t_off;
-    /* reg2_keep: leaving CONFIG_UPDATE does not load REG12 again. want_off: the last 0x0098 said off; reg2_bad: GV14 or relay output on although REG2 should be off, or under 30 ms after that. back_dead / back_mute: restoring COV has no effect / can't be read.
+    /* reg2_keep: leaving CONFIG_UPDATE does not load REG12 again. want_off: the last 0x0098 said off; reg2_bad: GV14 or relay output on although REG2 should be off, or under 90 ms after that. back_dead / back_mute: restoring COV has no effect / can't be read.
        raise_dead: raising has none. off_at_bal: BQ loses its supply while cell 1 is balanced. out90 / otp90: an output on / an OTP write while COV stands at 90 */   /* wire12: sense wire between cells 1 and 2 broken. alert_stops: balancing stops at the first COV alert, not at the fault (TRM 10.1, p. 87: any enabled protection alert). load_err, stack_err: error of the PACK pin and stack readings */
     int at_on, exit_dead, on_ms, max_on, inv_n; bool pin_dead, two, row_bad, lit, inv_off, pump_dead; int64_t t_alert, t_mute, t_clear, pump_to;
     /* at_on: event at the moment an output goes on: 1 ALERT for 0.3 s, 2 no sample for 0.3 s, 3 BQ reset, 4 real cells. exit_dead: leaving CONFIG_UPDATE does not work: 1 and says so, 2 and does not (readings frozen).
@@ -119,7 +119,7 @@ bool hal_bu_i16(uint8_t a, int *v) {
     *v = a == 0x12 ? m.sec << 8 | (m.por ? 8 : 0) | (m.cfg ? 1 : 0) | (m.sleep_en ? 4 : 0) | (m.sleep ? 0x8000 : 0) : a == 0x16 ? m.reg_cell[1] : a == 0x18 ? m.reg_cell[2] : a == 0x32 ? m.reg_cell[3] : 0; if (a == 0x12) *v = (int16_t)*v; return true; }   /* sign as st_read16 */
 void hal_bu_out(int w, bool on) {
     if (on) { m.any_n++; m.out90 |= m.thr == 4554; }
-    if (on && (w == 2 || w == 3) && m.want_off && (m.reg2 || T - m.t_off < 30000)) { m.reg2_bad = true; cap("*** load switched on, REG2 %d\n", m.reg2); }
+    if (on && (w == 2 || w == 3) && m.want_off && (m.reg2 || T - m.t_off < 90000)) { m.reg2_bad = true; cap("*** load switched on, REG2 %d\n", m.reg2); }
     if (w == 1) { m.pre = on; if (on) hal_pump_ms(45); }
     if (w == 3) m.rly = on;
     if (w == 4) m.lit = on;

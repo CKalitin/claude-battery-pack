@@ -109,7 +109,7 @@ int main(void) {
     T("Q902 shorted", E_PRE, 0, 0, b.q902 = 2); T("Q901 shorted", E_PRE, 0, 0, b.q901 = 2); T("precharge path open", E_PRE, 0, 0, b.q901 = 1); T("AC coupling broken", E_PUMP, 0, 0, b.accouple = 1);
     T("REG2 will not come back", E_I1R, 0, 0, b.reg2_back_bad = 1); T("REG2 can neither be switched off nor on", E_I1R, 0, 0, b.reg2_off_bad = b.reg2_back_bad = 1);
     { B q = good(); q.reg2_off_bad = 1; st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (x.r[ST_I1r] != ST_NOT_TESTED || x.latched || !q.reg2 || st_close_allowed(&k, &x)) { fails++; puts("FAIL REG2 off refused: I1r must stay untested, without a latch, and refuse the close"); } }
-    { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (q.reg2_pulse_ms < 30 || !q.reg2) { fails++; printf("FAIL I1r pulse %d ms after REG2 off (30 wanted), REG2 on again: %d\n", q.reg2_pulse_ms, q.reg2); } }
+    { B q = good(); st_report_t x; st_hal_t k = H(&q); st_boot(&k, &x); n++; if (q.reg2_pulse_ms < 90 || !q.reg2) { fails++; printf("FAIL I1r pulse %d ms after REG2 off (90 wanted), REG2 on again: %d\n", q.reg2_pulse_ms, q.reg2); } }
     T("inverter stuck", E_INV, 0, 0, b.inv_stuck = 1); T("IMD out of band", E_IMD, 0, 0, b.cal = 50000); T("IMD hum missing on charger", E_IMD, 0, 0, b.charger = 1; b.hum = 1);
     T("IMD uncalibrated", E_NONE, 1, 0, (void)b); T("IMD in band", E_NONE, 1, 0, b.cal = 1000);
     T("LOAD+ high: untested precharge", E_NONE, 0, 0, b.load_mv = 5000); T("same, button held (B31)", E_NONE, 1, 0, b.load_mv = 5000; b.held = 1);

@@ -24,7 +24,7 @@ Plan phase 9: "one build per step, RAM trial before any OTP write, OTP writer ga
 6. **Nothing runs on its own.** No command repeats, no auto-close, no Wi-Fi (radio off in this build).
 7. **`out gv14` only onto a charged bus:** LOAD+ from B+ − 1 V to B+ + 1 V and B+ at least 10.5 V, read fresh. B+ is the sum of the four cells (± 10 mV each) and must agree with the stack reading within 0.6 V, or a cell reads wrong; LOAD+ reads ± 0.5 V until `load_off` is stored. A higher outside source is caught for certain only above B+ + 1.55 V. After `pre`, an open F202 can leave an isolated node near B+, which this rule can't tell from a charged bus. `pre` starts only with LOAD+ under 1 V. On the bench that means 1 kΩ (0.5 W) from B+ to LOAD+, bench bank off. The `crash … gv14` command of the reset-test build obeys it too.
 8. **`test`, `bq id` and `shut` clear the simulator proof** (each can hide a BQ reset): run `bq id` and `bq ram` again, and the simulator check repeats itself, before the next output.
-9. **`reg2 on/off` is remembered** until a BQ reset and sent again as the last step before each output (30 ms wait after off); if that fails, the output is refused. `bq cfgupdate` only enters and leaves CONFIG_UPDATE, all outputs off, and does not re-apply it: measure REG2 at U802.5.
+9. **`reg2 on/off` is remembered** until a BQ reset and sent again as the last step before each output (90 to 100 ms wait after off); if that fails, the output is refused. `bq cfgupdate` only enters and leaves CONFIG_UPDATE, all outputs off, and does not re-apply it: measure REG2 at U802.5.
 10. **Every answer is one of two** (2026-12-25, pcb): an output or crash command prints one line starting `REFUSED: ` with the reason, or one starting `ON: ` with the output's name, printed only after the pin was read back high. The end prints `OFF: ` with the name, the reason (`cap`, `stop`, or what dropped it) and the time on. A crash ends without `OFF: `. So "0 V on the load" counts as a result only below an `ON: ` line. Every other refusal of the console, a mistyped command included, starts with `REFUSED: ` too.
 
 ## Which build
@@ -68,7 +68,7 @@ Each step command prints the raw values **and PASS/FAIL against bringup.md's win
 | 21 | `off` | BQ SHUTDOWN | (board goes dark) |
 | bench 28 | `shut` | all outputs low, then BQ SHUTDOWN (RST_SHUT high 1.2 s), with the wake button held to see the soft shutdown | what is left: levels, and whether the BQ still answers |
 
-Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter, scope or the pack build).
+Steps 0–2, 5, 10, 22 and 23 need no firmware command (meter or the pack build).
 
 `shunt rate` passes only with the full length, at least 99 % of the planned reads, no bad CRC and no missing reply. After a bad frame the driver starts the module again (about 20 ms ⚠️ calculated), as in the pack build, so each one also costs about two reads and shows as a jump of the counter. A reply is "missing" when all bytes are 0x00 or 0xFF, or a clean frame that answers something else. A counter that stands still for exactly 16 counts can't be seen. How often the module counts is not known ⚠️: repeats and jumps are printed, not judged.
 
@@ -149,7 +149,7 @@ The OTP write burns the BQ's RAM as it stands. `otp check` and `otp write` first
 11. **Release conditions for the pack image** (coordinator, 2026-12-24):
    - Host tests of the ESP-side files catch every removal of a safety-relevant line. **Not fully met** (2026-12-25): every removal in `hosttest/mutate_glue.py` is caught or has a written reason, but that list is chosen by hand. Not testable on the host: the race between the web server on one CPU and a close on the other (`io_close_begin`), and anything that depends on real timing. `safe_off` in IRAM is checked on the built image (`esp/check_iram.py`, run by `mkbuild.sh`).
    - The burst budget survives open, close and restart (done in the core: runtime-safety.md §8, `sim/test_core.c`).
-   - The opening time after a crash is measured on the bench (runtime-safety.md §11).
+   - After a crash the bench shows only that the outputs go off by themselves, not how fast (runtime-safety.md §11; Chris, MB-56).
    - The 175 A step must not be used until main-battery's temperature run 13.11 (inverter idle, no airflow) has passed at 150 A.
    - The highest step can be lowered after that run (`STEPS` in core/pack_core.c). The model gives about 140 A without airflow.
 12. LOAD+ against B+ (2026-12-25): B+ is now the sum of the cells, and `load_off` takes out the PACK reading's error. Without it, an error over about 0.3 V makes a healthy pack refuse or end in E_PRE (runtime-safety.md §4): measure it on every board before the pack image. Limits unchanged.

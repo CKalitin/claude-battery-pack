@@ -19,7 +19,7 @@ bool st_shut_edge(st_shut_t *s, bool want, bool bq_ok, bool coil_on, bool presse
 /* E_X2: the coil is on though nobody commands it. Every pass while it stands. REG2 off first (0x0098): it feeds U802, the low side of the coil, and unlike SHUTDOWN it leaves the BQ measuring.
    True = pulse RST_SHUT now: REG2 off didn't get through or didn't help, once per request. While the BQ stays silent with the coil on, again every ST_SHUT_GAP_MS; a BQ that answers gets
    REG2 off again instead (a pulse in soft shutdown would wake it, and the coil with it). Sends nothing with the coil off */
-#define ST_REG2_DROP_MS 20                                                  /* REG2 off to coil released ⚠️ bench check 28 (b) */
+#define ST_REG2_DROP_MS 40                                                  /* REG2 off to coil released: about 14 ms calculated, and a delay may be one tick (10 ms) short */
 bool st_x2_step(st_shut_t *s, const st_hal_t *h, bool bq_ok, uint32_t now_ms);
 int st_ms_since(int64_t now_us, int64_t t0_us);                              /* whole ms, held at INT_MAX: as a plain int cast it turned negative after 24.86 days and switched off every settled check of st_monitor */
 /* GPIO levels -> st_in_t bits. Schematic polarity (netlist 2026-12-02): SNS_GV14/SNS_RLY are BSS138 drains (Q803/Q1003, gate from X2 / relay drain via 47 k), so a HIGH node reads LOW at the pin

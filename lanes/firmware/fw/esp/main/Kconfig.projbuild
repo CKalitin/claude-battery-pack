@@ -43,7 +43,7 @@ config BMS_RESET_TEST
     default n
     help
         Adds `crash <how> <output>` to the console: switches one output on into its test load, then ends in a panic, a hang or a
-        restart. For the scope test of spec/runtime-safety.md §11 with resistor loads. Build: esp/mkbuild.sh rt.
+        restart. For the yes/no test of spec/runtime-safety.md §11 with resistor loads. Build: esp/mkbuild.sh rt.
 config BMS_HWD
     bool "The BQ's OTP carries the host watchdog (bq76952.md 7.4)"
     default n

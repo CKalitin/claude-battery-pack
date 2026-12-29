@@ -30,7 +30,7 @@ typedef enum { BU_NONE = 0, BU_PRE, BU_GV14, BU_RLY, BU_LED, BU_OUT_N } bu_out_t
 #define BU_BUS_OVER_MV  1000
 #define BU_BUS_MIN_MV   10500    /* also: a BQ that has measured nothing yet reads 0 for both */
 #define BU_PRE_MAX_MV   1000     /* `pre` starts only below this: with the 1 kΩ lead in, or a charged bank, step 14 would pass without Q901 */
-#define BU_REG2_OFF_MS  30       /* REG2 off to the output: REG2 must have fallen, or the step 11 load switches on */
+#define BU_REG2_OFF_MS  90       /* REG2 off to the output: REG2 must have fallen, or the step 11 load switches on */
 typedef enum { BU_REG2_NONE = 0, BU_REG2_ON, BU_REG2_OFF } bu_reg2_t;   /* what the user last asked for with `reg2 on/off` */
 typedef struct { bool sample_ok, alert; int cell_mv[4], stack_mv, load_mv; bool bus_fresh; } bu_in_t;   /* alert = ALERT pin low. bus_fresh: stack_mv and load_mv were scanned after the command (bu_bus_read); every ordinary sample clears it */
 typedef struct { bu_out_t on; uint32_t on_t, pre_off_t; bool pre_used, id_ok, ram_ok, sim_ok, full_ok, no_wd, chk_bad; bu_reg2_t reg2; } bu_t;   /* sim_ok: latched until a BQ reset (bu_sim_clear). no_wd: the time-limit backstop is missing, no output may switch on.

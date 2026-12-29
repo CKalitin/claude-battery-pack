@@ -6,7 +6,7 @@
 #include "pack_core.h"
 #define PC_LOCK_VERSION  2
 #define PC_LOCK_BACK_MS  1000       /* the current shown with an opening is at most this old. The contacts can have opened by themselves before a fault is seen (E_BQ, a BQ reset, X1b: about 0.6 s) */
-#define PC_LOCK_ENDED_MS 40         /* charging has ended if the shunt shows it this long after the last sign of it, with the GV14 closed: 20 ms for the relay to release, 10 because its reply is one pass old, 10 for the module's own step ⚠️ estimate, bench. An opening in order takes 20 ms, so it never gets this far, and no opening waits for it */
+#define PC_LOCK_ENDED_MS 100        /* charging has ended if the shunt shows it this long after the last sign of it, with the GV14 closed: 20 ms for the relay to release (TE: 2 typical), 10 because its reply is one pass old, 70 for the module's own delay, which nobody states. Longer only means more openings count as "to be checked". An opening in order takes 20 ms, so it never gets this far, and no opening waits for it */
 #define PC_LOCK_UNKNOWN  INT32_MIN  /* no reading: never shown as 0 */
 #define PC_LOCK_APART_MV 1500       /* AC_SENSE and LOAD+ sit on the two sides of the charger relay: closed, they read the same. Further apart than this: open. PACK is off by up to 0.5 V, AC_SENSE by 0.1 V, so 1.5 V leaves room ⚠️ our choice */
 #define PC_LOCK_SEE_MS   250        /* ... for this long, and LOAD+ outside everything AC_SENSE read in that time: LOAD+ is a PACK scan, up to 189 ms old, so its scan lies in this time. Compared with the newest AC_SENSE only, a jump of the welded node would look like two nodes */

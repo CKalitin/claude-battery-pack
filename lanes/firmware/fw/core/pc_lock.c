@@ -24,7 +24,7 @@ void pc_lock_restart(pc_lock_t *l, const pc_lock_rtc_t *r, bool lost) {
 }
 void pc_lock_step(pc_lock_t *l, const pc_lock_in_t *in, pc_lock_rtc_t *r) {
     const uint32_t now = in->now_ms; if (in->rly_on) l->t_rly = now;
-    const bool cur = in->shunt_ok && -in->ma > PC_EXT_MA, late = (in->driven || cur) && now - l->t_rly >= PC_RLY_SETTLE_MS;   /* late: the relay should have been open by now */
+    const bool cur = in->shunt_ok && -in->ma > PC_EXT_MA, late = (in->driven && now - l->t_rly >= PC_RLY_SETTLE_MS) || (cur && now - l->t_rly >= PC_LOCK_ENDED_MS);   /* late: the relay should have been open by now. The current gets longer: the module's own delay isn't known, and an old reading must not lock a healthy contactor */
     if (l->wait) {
         const bool end = now - l->t_open >= PC_GATE_WAIT_MS, over = end && in->sample_ok && in->load_mv > in->bplus_mv + PC_LOAD_OVER_MV;
         if (over) l->b.v[2] = in->load_mv;

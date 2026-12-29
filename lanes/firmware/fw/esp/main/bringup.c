@@ -151,7 +151,7 @@ static bool ram_rows(bool print) {                           /* inside CONFIG_UP
 #include "pins.h"
 static portMUX_TYPE s_crash_mx = portMUX_INITIALIZER_UNLOCKED;
 static void crash_cpu1(void *a) { (void)a; portENTER_CRITICAL(&s_crash_mx); gpio_set_level(P_SH_NSS, 0); for (;;) { } }
-/* The output is on into its test load; SH_NSS (J202 pin 6, idle high, shunt unplugged) falls at the moment of the crash: the scope's trigger. */
+/* The output is on into its test load; SH_NSS (J202 pin 6, idle high, shunt unplugged) falls at the moment of the crash. */
 static void crash(int how) {
     if (how == CR_CS1) { xTaskCreatePinnedToCore(crash_cpu1, "crash", 2048, NULL, 20, NULL, 1); for (;;) vTaskDelay(1); }   /* CPU 1 stuck with interrupts off, CPU 0 alive */
     if (how == CR_CS0) portENTER_CRITICAL(&s_crash_mx);                      /* interrupts off up to level 3: the interrupt watchdog's first stage (level 4) still gets through */
