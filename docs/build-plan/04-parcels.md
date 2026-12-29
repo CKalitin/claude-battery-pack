@@ -166,7 +166,7 @@ At the end of this section every part is counted, measured where it matters, and
 | [F202] ×3 | Glass fuse **2 A** | 3 / 1 | rating on the metal cap. Never mix with the 5 A |
 | [Q1001] ×4 | DMN61D8L-7 | 4 / 2 | bag number; top mark 1D8 |
 | [Q1101] ×4 | SZNUD3124LT1G | 4 / 2 | bag number; top mark JW6. Same body as the one above: keep the bags apart |
-| [K1101] ×2 | Relay EE2-5TNUH-L | 2 / 1 | number printed on top |
+| [K1101] ×3 | Relay EE2-5TNUH-L | 3 / 1 | number printed on top |
 | [RBLEED] ×1 | 100 kΩ, 2512 | 1 / 1 | meter: 99 to 101 kΩ |
 | [LEDF1] ×1 | Fuse 0680H5000-05 | 1 / 1 | meter: under 1 Ω |
 | [R1K] ×10 | 1 kΩ | 10 / 5 | meter: 990 to 1,010 Ω |
@@ -500,7 +500,7 @@ The button [P14] ×1 comes on C07 and isn't a separate part. C01 is the lead you
 | [P11a] housing | its springs, if the contacts are pulled out | 1 / 1 | a DigiKey order |
 | [P13b] outlet | its latches ⚠️ not known whether they survive | 1 / 1 | a DigiKey order |
 | [NTC] thermistor | one | 15 / 5 on the pack's flex, 5 on the bench flex | – |
-| [K1101] small relay | relay, maybe the board's pads | 2 / 1, the second is for practice | a DigiKey order |
+| [K1101] small relay | relay, maybe the board's pads | 3 / 1, one is for practice and one is spare | a DigiKey order |
 | [H202], [H203], [H204], [H205] headers | one | no spare | a DigiKey order |
 | [F201], [F202] glass fuses | one | 3 / 1 each | – |
 | [P9a], [P9b], [P9c] block fuses | one | 1 / 1 each | about 2 days <!-- src: fuses.md, his decision 16 Dec --> |
