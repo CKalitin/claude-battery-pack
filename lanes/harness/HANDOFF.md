@@ -1,13 +1,13 @@
-# Handoff: harness (28 Dec 2026)
+# Handoff: harness (29 Dec 2026)
 I'm `harness`, a main agent of the battery pack. Chris's words: `decisions.md` here.
 **Goal:** every cable drawn, quoted, ordered or home-built. Mine: `lanes/pcb/cables/`, `lanes/pcb/reports/home-build-buy-list.md`, the harness part of `~/private-info/battery/pcb/`.
-**Current answer:** 1 set, every cable ready-made, in one request on rev AI. Not sent, not ordered.
+**Current answer:** 1 set, every cable ready-made, in one request on rev AI. Sent to both 29 Dec, not ordered.
 
 ## Next step
-1. [PCB-30](https://projects.ckalitin.com/i/PCB-30) asks Chris to OK two emails (every cable ready-made). On his answer, send `ai-pcbway.txt` and `ai-nextpcb.txt` word for word, as replies in the threads listed in the README of `~/private-info/battery/pcb/harness-order-20261224/`, with `harness-quote-AI.zip`. "Group A only": rewrite them and show him again. Record it with `issue decided`.
+1. [PCB-30](https://projects.ckalitin.com/i/PCB-30): Chris said "Send both"; both emails went out 29 Dec (ids in the README of `~/private-info/battery/pcb/harness-order-20261224/`). When a price comes, post both side by side there.
 2. Rev AI is reviewed (two passes, 24 Dec), all faults fixed, sheets from 38893a2f.
-- [HAR-1](https://projects.ckalitin.com/i/HAR-1): OK the reply to NextPCB's sponsorship contact (`zep-reply.txt`). If the boards arrive first, change its 2nd paragraph and reask.
-- Tell main-battery the PCB-30 answer. All pack orders are on hold for the build time (MB-52; ops asks Chris): cables may change, so the emails say "latest drawings".
+- [HAR-1](https://projects.ckalitin.com/i/HAR-1): the boards arrived; OK the new email to NextPCB's sponsorship contact (`zep-reply.txt`, links three X posts). On "Send", reply to `1a2a716f9515d73d`.
+- All pack orders are on hold for the build time (MB-52; ops asks Chris): cables may change, so the emails say "latest drawings".
 - **Once PCBWay's price is in:** redo its sponsorship email and show it word for word.
 - [PCB-33](https://projects.ckalitin.com/i/PCB-33) (what each cable is for): in review, nothing to answer.
 
@@ -24,7 +24,7 @@ Mail watches: `WAITING.md`.
 - Package: `lanes/pcb/cables/quote/harness-quote-AI.zip` (not in git: run `make_sheets.py --budget --quote`, then `maker_rules.py`, from committed sources; about 1 minute, run it in the background). Group A = 8 released cables; `extras/` = option B, the 8 home-built ones, price only.
 - C02 red wire 162 -0/+5: 167 made is allowed (176.6 of 178).
 - Pin check: `lanes/pcb/cables/pin-check-AH.md`; no pin changed in AI.
-- **Vendors still hold older drawings** (rev X, older C05, C16 rev Y).
+- Both vendors have rev AI since 29 Dec; earlier prices are on older drawings.
 
 **Open:** Anderson 261G2-LPBK with our 41-strand 10 AWG (coarser than its class K) ⚠️; charger output block position count for `chk_positions`.
 
