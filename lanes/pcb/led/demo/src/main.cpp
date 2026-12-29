@@ -1,5 +1,5 @@
 // LED board REV C demo on an ESP32-C6: fire, Pac-Man, Bad Apple, then again. The BOOT button jumps to the next one.
-// Control: one line at a time over USB, from ../web/server.py: "m 3" part (0 all, 1 fire, 2 Pac-Man, 3 film, 4 off, 5 Snake, 6 Pong, 7 Breakout, 8 Alien, 9 Runner, 10 Firefly, 11 Night Shift, 12 Battle, 13 Sand), "b 120" brightness in %,
+// Control: one line at a time over USB, from ../web/server.py: "m 3" part (0 all, 1 fire, 2 Pac-Man, 3 film, 4 off, 5 Snake, 6 Pong, 7 Breakout, 8 Alien, 9 Runner, 10 Firefly, 11 Night Shift, 12 Battle, 13 Sand, 14 Starship), "b 120" brightness in %,
 // "f 5000" the music is at 5000 ms, "k 1" arrow (0 up, 1 left, 2 down, 3 right), "p 500" and "q 500"
 // the finger of the bottom and top player, 0 to 1000, "j 1" and "j 0" the button pressed and let go,
 // "w 1234" a line of wall in the sand puzzle, "l 3" its level, "g 0", "g 1", "g 2" stop, pour, clear (see sandLine),
@@ -10,12 +10,13 @@
 #include <esp_heap_caps.h>
 #include "anim.h"
 #include "film.h"
-extern const uint8_t film0[] asm("_binary_badapple_bin_start");
+#include "cfilm.h"
+extern const uint8_t film0[] asm("_binary_badapple_bin_start"), star0[] asm("_binary_starship_bin_start");
 const int PIN = 2, BTN = 9;
 const size_t GAP = 160, LEN = GAP + N * 12 + GAP;      // SPI with DMA, 3.2 MHz, 4 SPI bits a data bit, as in ../test
 static uint8_t *buf; static spi_device_handle_t dev;
 static C px[N];
-enum { ALL, FIRE, PAC, FILM, OFF, SNAKE, PONG, BREAKOUT, ALIEN, RUNNER, FIREFLY, NIGHT, BATTLE, SAND_ };
+enum { ALL, FIRE, PAC, FILM, OFF, SNAKE, PONG, BREAKOUT, ALIEN, RUNNER, FIREFLY, NIGHT, BATTLE, SAND_, STAR };
 static volatile int want = ALL, part = FIRE, bright = 100;   // want: what the page asked for; part: what is on now
 static volatile bool changed = false; static volatile uint32_t filmT0;
 static inline void put(uint8_t *q, uint8_t v) {
@@ -40,7 +41,7 @@ bool until(uint32_t &t, uint32_t ms) {                 // waits for the next ste
 static void pick(int m) { want = m; changed = true; }
 static void command(const char *s) {
   const long v = atol(s + 1);
-  if (*s == 'm') { filmT0 = millis(); pick(constrain(v, 0, 13)); }
+  if (*s == 'm') { filmT0 = millis(); pick(constrain(v, 0, 14)); }
   else if (*s == 'b') bright = constrain(v, 20, 300);
   else if (*s == 'f') { filmT0 = millis() - constrain(v, 0, 600000); if (part != FILM || want != FILM) pick(FILM); }
   else if (*s == 'p' || *s == 'q') { finger(*s == 'q', constrain(v, 0, 1000), millis()); return; }
@@ -93,6 +94,14 @@ void loop() {
       send(); t = millis(); if (!until(t, 1)) return;
     }
     filmT0 = millis();
+  } else if (part == STAR) {                           // again and again; scores: seconds gone and seconds in all
+    const uint32_t n = cfilmFrames(star0); bool on = true;
+    while (on) {
+      uint32_t f = (uint64_t)(millis() - filmT0) * CFILM_FPS / 1000; if (f >= n) f = 0, filmT0 = millis();
+      if (cfilmTo(star0, f, px)) send(); scoreA = f / CFILM_FPS; scoreB = n / CFILM_FPS;
+      t = millis(); on = until(t, 5);
+    }
+    cfilmEnd();
   } else if (part >= SNAKE) {                          // these go on until something else is picked
     part == SNAKE ? snakeNew() : part == PONG ? pongNew() : part == BREAKOUT ? breakNew() : part == ALIEN ? alienNew() : part == RUNNER ? runnerNew() : part == FIREFLY ? (scoreB = 0, fireflyNew()) : part == NIGHT ? (scoreB = 0, nightNew()) : part == BATTLE ? battleNew() : sandNew();
     do {
