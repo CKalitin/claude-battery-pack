@@ -6,7 +6,7 @@ I'm `harness`, a main agent of the battery pack. Chris's words: `decisions.md` h
 ## Next step
 1. [PCB-30](https://projects.ckalitin.com/i/PCB-30): Chris said "Send both"; both emails went out 29 Dec (ids in the README of `~/private-info/battery/pcb/harness-order-20261224/`). When a price comes, post both side by side there. Send main-battery the delivery time and which cables come finished (for its prep.md hours), and tell it when Chris accepts a price (DigiKey lines, MB-28).
 2. Rev AI is reviewed (two passes, 24 Dec), all faults fixed, sheets from 38893a2f.
-- [HAR-1](https://projects.ckalitin.com/i/HAR-1): the boards arrived; OK the new email to NextPCB's sponsorship contact (`zep-reply.txt`, links three X posts). On "Send", reply to `1a2a716f9515d73d`.
+- [HAR-1](https://projects.ckalitin.com/i/HAR-1) closed: Zep's email sent 29 Dec. The Gmail `reply` tool turns links into google.com/url addresses: send mails with links from Gmail in Chrome.
 - All pack orders are on hold for the build time (MB-52; ops asks Chris): cables may change, so the emails say "latest drawings".
 - **Once PCBWay's price is in:** redo its sponsorship email and show it word for word.
 - [PCB-33](https://projects.ckalitin.com/i/PCB-33) (what each cable is for): in review, nothing to answer.
