@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board 1 passed its test 28 Dec; web page on the server that controls the demo over USB: built and tested against a simulated ESP, handed to ops to flash, run and give an address
+Current task: LED board 1 passed its test 28 Dec; control page runs on the server (service led-board, kept by ops, on the private network only) and talks to the ESP32-C6 over USB; waiting for what Chris sees
 Blockers: BMS from PCBWay about 8 Jan
 Next step: when the C6 is flashed, Chris wires data to GPIO 2 (`led/test/README.md`) and runs the test; Chris counts the boards (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
