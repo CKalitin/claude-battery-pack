@@ -99,11 +99,16 @@ for i, b in enumerate((1, 0, 1)): a.text((i+.5)*T, -.36, f'{int(HI[b]*10)} high,
 for i in range(4): a.plot([i*T]*2, [-.56, -.08], color='#777777', lw=1)
 save(f, 'peripherals')
 
-# 7 path
-f, a = fig(2.35, 'What an MCU needs, from memory to the first LED'); f.subplots_adjust(.01, .01, .99, .88); a.axis('off'); a.set_xlim(0, 10.5); a.set_ylim(0, 4.9)
-def b2(x, y, w, t, c, s): box(a, x, w, y, 1.0, t, c); a.text(x+w/2, y-.1, s, ha='center', va='top', fontsize=10, color=INK2, linespacing=1.05)
-b2(.1, 3.7, 2.4, 'RAM', '#444444', '3 bytes\nper LED'); b2(3.6, 3.7, 2.4, 'DMA', '#444444', 'moves data\nwithout the CPU'); b2(7.1, 3.7, 2.8, 'SPI or RMT', '#257de0', 'makes\nthe pulses')
-b2(7.1, 1.1, 2.8, '5 V buffer', '#b56b00', 'lifts 3.3 V\nto 5 V'); b2(3.6, 1.1, 2.4, 'Resistor', '#b56b00', 'about 500 Ω,\ncalms the edges'); b2(.1, 1.1, 2.4, 'LED 1', '#6a4ce2', 'then the chain')
-ar = dict(arrowstyle='-|>', color=INK, lw=1.6)
-for p, q in (((3.6, 4.2), (2.5, 4.2)), ((7.1, 4.2), (6.0, 4.2)), ((6.0, 1.6), (7.1, 1.6)), ((2.5, 1.6), (3.6, 1.6))): a.annotate('', p, q, arrowprops=ar)
-a.plot([9.95, 10.35, 10.35], [4.2, 4.2, 1.6], color=INK, lw=1.6); a.annotate('', (9.88, 1.6), (10.4, 1.6), arrowprops=ar); save(f, 'path')
+# 7 the BMS path
+f, a = fig(2.5, 'The BMS path, from memory to the first LED'); f.subplots_adjust(.01, .01, .99, .9); a.axis('off'); a.set_xlim(0, 10.4); a.set_ylim(0, 5)
+X = [.15 + 2.0*i for i in range(5)]; W = 1.62; ar = dict(arrowstyle='-|>', color=INK, lw=1.6, shrinkA=0, shrinkB=0)
+for x, w, y, t in ((0, 9.92, 2.75, 'on the BMS'), (5.85, 4.07, .1, 'on the LED board')):
+    a.add_patch(plt.Rectangle((x, y), w, 2.2, fc='#f0f0f0', ec='none', zorder=0)); a.text(x+.2, y+2.08, t, va='top', color=INK, fontweight='bold')
+def b2(x, y, t, c, s): box(a, x, W, y, .72, t, c); a.text(x+W/2, y-.07, s, ha='center', va='top', color=INK2, linespacing=1.05)
+for x, (t, c, s) in zip(X, (('RAM', '#444444', 'colours\nand buffer'), ('DMA', '#444444', 'copies\nthe buffer'), ('RMT', '#257de0', 'makes\nthe pulses'), ('5 V buffer', '#b56b00', '3.3 V in,\n5 V out'), ('100 Ω', '#b56b00', 'calms\nthe edges'))): b2(x, 3.72, t, c, s)
+b2(X[4], 1.07, '820 Ω', '#b56b00', 'calms\nthe edges'); b2(X[3], 1.07, 'LED 1', '#6a4ce2', 'passes on\nthe rest')
+for i in range(4): a.annotate('', (X[i+1], 4.08), (X[i]+W, 4.08), arrowprops=ar)
+a.annotate('', (X[3]+W, 1.43), (X[4], 1.43), arrowprops=ar); e = X[4]+W
+a.plot([e, 10.2, 10.2], [4.08, 4.08, 1.43], color=INK, lw=1.6); a.annotate('', (e, 1.43), (10.23, 1.43), arrowprops=ar)
+a.text(5.6, 1.43, 'the line on the right is\nthe cable between the boards', ha='right', va='center')
+save(f, 'path')

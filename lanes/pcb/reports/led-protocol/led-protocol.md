@@ -8,7 +8,7 @@ The trick is that every bit brings its own clock edge. A bit is a frame 1.2 µs 
 
 The look at 0.6 µs was measured on the original WS2812, while the datasheets for our LED, the SK6805-EC20, give only the pulse widths.
 
-The pulses are too short for ordinary code, so a hardware unit inside the MCU makes them, and DMA feeds it from memory without the CPU. The demo on your desk uses the SPI unit of an ESP32-C6. The battery's own board, the BMS, uses the RMT unit of an ESP32-S3.
+The pulses are too short for ordinary code, so a hardware unit inside the MCU makes them, and DMA feeds it from memory with little work for the CPU. The demo on your desk uses the SPI unit of an ESP32-C6. The battery's own board, the BMS, uses the RMT unit of an ESP32-S3.
 
 ## Starting a bit late is harmless, ending it late isn't
 
@@ -63,7 +63,7 @@ The MCU may start a bit late, but it must end a pulse within about 0.1 µs of th
 
 **The BMS uses RMT.** This unit was made for infrared remote controls, and it plays a list of levels and times. Our list counts in ticks of 0.1 µs: 9 high and 3 low for a 1, 3 high and 9 low for a 0. The CPU writes the list into a buffer that holds 1.2 ms of pulses, a half at a time, and DMA plays it out. A short delay from Wi-Fi therefore doesn't disturb the picture. The BMS can't use SPI for this, because the ESP32-S3 has two SPI units for general use and both are taken: one talks to the battery monitor chip, the other to the current sensor.
 
-The SPI version is proven on the real board. The RMT version hasn't run on a BMS yet, and nobody has measured either one's pulses with a scope, so the widths here are the settings in our code.
+The SPI version has lit all 617 LEDs on the real board. The RMT version hasn't run on a BMS yet. Nobody has measured the pulses of either with a scope, so the widths here are the settings in our code.
 
 ## Other microcontrollers have other ways to make the pulses
 
