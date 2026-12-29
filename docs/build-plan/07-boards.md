@@ -127,6 +127,38 @@ Then wrap Kapton over the bare gold contacts of the tail, both faces. It stays o
 
 # Part B: the LED board
 
+### 7.3a LED board as delivered: does every pixel work?
+*bench · 40 min ⚠️ · live: 5 V on the LED board · possible as soon as the board is there, before J1 and F1*
+
+**Why:** found now, a dead pixel is the board maker's to put right. An ordinary microcontroller can make the data signal, so this needs neither the BMS board nor a DigiKey part. **The first board passed on 28 December:** ESP32-C6, 4.5 V, all colours right, and the white dot ran down the whole board. The second one hasn't been powered yet: do this step with it. <!-- src: lanes/pcb/led/test/README.md; pcb 2354, 2428 (Chris's test, about 17:05) -->
+
+**Have ready**
+- The LED board with pixels that hasn't been tested yet
+- An Arduino Uno or Nano, or an ESP32 board. An Uno or Nano gives a 5 V signal. An ESP32 gives 3.3 V: set the supply to **4.5 V** for it, as in the test that passed <!-- a pixel may need 0.7 VDD: 3.5 V at 5.0 V, 3.15 V at 4.5 V -->
+
+**Tools:** a 5 V supply for 1 A or more, best one with a current limit; multimeter, three thin wires, iron, solder braid.
+
+1. Have ops load the test program onto the microcontroller. Then unplug it.
+2. Board on a soft cloth, pixels down, connector corner at the top right, as in the picture. Tack on three wires: **+5 V to the hole marked 1, data to the hole marked 2, ground to F1's pad farther from J1.** Holes 3 and 4 lead nowhere while F1 is missing. <!-- led.kicad_pcb: J1.1 +5V, J1.2 DATA_IN, J1.3 and .4 and F1.1 GND_IN, F1.2 GND -->
+3. Ohms from the +5 V wire to the ground wire: not a short: ____. The reading may climb while capacitors charge.
+4. Data wire to **D6** on an Uno or Nano, to **GPIO 2** on an ESP32-C6, to **GPIO 4** on an older ESP32. Ground wire to the supply's − **and** to the microcontroller's GND. +5 V wire to the supply's +.
+   **Then measure from the microcontroller's GND pin to F1's pad farther from J1: under 1 Ω: ____.** A dead ground jumper made the first board look half broken: wrong colours, and dark from about pixel 250 on.
+5. Turn the board over, pixels up, with nothing metal under it. Supply at **5.0 V for an Uno or Nano, 4.5 V for an ESP32, limit 1 A**. Switch the supply on first, then the microcontroller. **F1 isn't there, so only the supply limits the current.**
+6. Watch it repeat: all dark, all red, all green, all blue, 2 s each. Then one white dot runs along the whole chain, from pixel 1 at the top right to pixel 617. Film it: that is your proof for the maker.
+7. Microcontroller off first, then the supply. Take the wires off, and clear holes 1 and 2 with braid for J1.
+
+| Check | Limit | Reading |
+|---|---|---|
+| Current, all dark | 0.3 to 0.6 A, calculated ⚠️ | ____ |
+| Current, in one colour | about 0.1 A more | ____ |
+| Red, green, blue | every pixel, the right colour | ____ ____ ____ |
+| White dot | reaches pixel 617 | ____ |
+
+**If it's wrong:** first swap the ground wire and measure it again, whatever the fault looks like. Nothing lights: check the data pin too. With a good ground, everything is dark or wrong from the same pixel on in every run: that pixel or the one before it is bad. Photograph it, write down where it is, and don't repair it: tell the pcb agent. Wrong colours all over with an ESP32 and a good ground: check that the supply is at 4.5 V, not 5.0 V.
+**Stop if:** it draws over 1 A or anything gets hot. Supply off.
+
+![Back of the LED board, connector corner: +5 V to hole 1, data to hole 2, ground to F1's far pad](fig/led_test_wiring.png)
+
 ### 7.4 Solder J1 and F1 on the back
 *README 3 · 20 min · live: nothing*
 
@@ -141,13 +173,13 @@ Then wrap Kapton over the bare gold contacts of the tail, both faces. It stays o
 
 1. Lay the board on a soft cloth, pixels down. Don't press on it. Both parts go on the bare back, at the top corner. <!-- src: led revc fab-notes.md line 13 -->
 2. F1: put solder on one of its two pads, slide the fuse in, then solder the other end. It has no polarity.
-3. J1: push the header in until it sits flat, plastic body on the bare back. Right way round: its nylon pegs fit their holes only one way, and the opening faces off the board edge. Pin 1 has the square pad. ⚠️ I haven't seen the real board: compare with the picture.
+3. J1: push the header in until it sits flat, plastic body on the bare back. Right way round: its peg goes into the large hole beside pins 1 and 2, and the opening faces off the board edge. The pads are all round; the numbers 1 to 4 are printed beside them, with a small triangle at pin 1. ⚠️ I haven't seen the real board: compare with the picture.
 4. Solder one pin, check that it still sits flat, then solder the other three.
 
 **Check:** F1 end to end under 1 Ω. J1 pin 3 to pin 4 under 1 Ω: both are ground. <!-- led netlist: GND_IN = F1.1, J1.3, J1.4 -->
 **If it's wrong:** F1 reads open: solder its ends again. It is the only one bought, so don't cook it: under 3 s an end. J1 the wrong way round: the C08 plug wouldn't line up. Take it off before you power anything.
 
-![Back of the LED board: J1 with pin 1, and F1](fig/led_back.png)
+The picture in 7.3a shows this corner, with the printed numbers and F1's two pads.
 
 ### 7.5 LED board: check it cold, then power it dark
 *bench · 25 min · live: 5 V on the LED board*
@@ -160,7 +192,7 @@ Then wrap Kapton over the bare gold contacts of the tail, both faces. It stays o
 
 **Tools:** bench supply, 0 to 15 V and up to 6 A here, with adjustable current limit (section 3; not ordered yet), multimeter, four thin wires.
 
-1. Right way round: pin 1 has the square pad; count 1, 2, 3, 4 from there. Ohms, nothing connected: J1 pin 1 to pin 3. The reading may climb while capacitors charge.
+1. Right way round: the numbers 1 to 4 are printed beside J1's pads. Ohms, nothing connected: J1 pin 1 to pin 3. The reading may climb while capacitors charge.
 2. Ohms: F1's end next to J1's ground to J1 pin 3, under 1 Ω. F1's other end to the ground pad of the last pixel's capacitor, under 1 Ω. The fuse sits in the ground side.
 3. Supply off. Set it to **5.0 V, limit 2.5 A**. <!-- src: led/design/bringup.md step 3 -->
 4. Connect + to J1 pin 1 and − to J1 pin 3. Connect J1 pin 2 (data) through the 1 kΩ to J1 pin 4.
@@ -180,7 +212,7 @@ Then wrap Kapton over the bare gold contacts of the tail, both faces. It stays o
 **If it's wrong:** no current at all: F1 or J1 has a dry joint. Volts low at the last pixel: touch up J1 and F1 and measure again.
 **Stop if:** any pixel lights, or it draws more than 0.8 A. Switch off and write down which pixel.
 
-**Later, once the BMS runs:** the colour, chain and heat tests need a data signal, and only the BMS board makes one. They are done with the pack firmware in 7.40.
+**Chain and colours** are tested in 7.3a. If you skipped it, do it now with the same program: +5 V on J1 pin 1, data on pin 2, ground on pin 3. The heat test is done with the pack firmware in 7.40.
 
 ---
 

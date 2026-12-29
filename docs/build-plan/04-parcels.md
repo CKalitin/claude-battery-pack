@@ -433,7 +433,7 @@ The bars' slots aren't tried on the real cells here: bare copper and charged cel
 **If it's wrong:** "ask" means: photograph it with the calipers on it and put it on the list for the design agent before section 9. A filed hole can't be undone.
 
 ### 4.13 The three boards
-*LED board and flex about 31 Dec to 8 Jan ⚠️, control board about 11 Jan ⚠️ · 25 min · live: nothing*
+*LED boards and flexes arrived 28 Dec, control board about 11 Jan ⚠️ · 25 min · live: nothing*
 
 | Code | Part | Buy / need | How to recognise it | Look at | Goes to |
 |---|---|---|---|---|---|
@@ -444,7 +444,7 @@ The bars' slots aren't tried on the real cells here: bare copper and charged cel
 <!-- src: board files Edge.Cuts; lanes/pcb/bms/hw/fab-notes.md; led/revc/fab-notes.md; flex/hand/README.md -->
 
 1. Touch a grounded metal case before you open an antistatic bag.
-2. Count: 5 control boards with parts, 2 LED boards with parts, 3 bare LED boards, 5 bare flexes. Write it on the record sheet. They come in two parcels. The LED boards and flexes left the factory on 25 December by DHL. The control boards follow about 8 January ⚠️. <!-- pcb 2170 -->
+2. Count: 5 control boards with parts, 2 LED boards with parts, 3 bare LED boards, 5 bare flexes. Write it on the record sheet. They come in two parcels. The LED boards and flexes arrived on 28 December: count them now, 5 and 5: ____ ____. One LED board with parts passed its test on 28 December; the second can be tested straight away, 7.3a. <!-- pcb 2428; pcb 2354: one assembled LED board and one flex seen on the photos, count not confirmed --> The control boards follow about 8 January ⚠️. <!-- pcb 2170 -->
 3. Hold boards by the edge. Photograph both faces.
 4. Don't bend the flex and don't lay it on the copper bars.
 
