@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: LED test at the bench (28 Dec): SPI program still shows breaks inside the frame, suspect the ESP-to-board ground wire; Chris is checking it. Teensy and its Amazon claim handed to tapboard
+Current task: LED board 1 passed its test 28 Dec (all 617 pixels); demo (fire, Pac-Man, Bad Apple) handed to ops to flash on the ESP32-C6
 Blockers: BMS from PCBWay about 8 Jan
 Next step: when the C6 is flashed, Chris wires data to GPIO 2 (`led/test/README.md`) and runs the test; Chris counts the boards (PCB-22); BQ host watchdog rows once bench check 23 has passed (FW-9)
 
-Last result: Teensy 4.1 never flashed: 5 V present, 3.3 V pin at 0 V, 0.4 ohm from 3V to G; Chris reports the bootloader chip gets very hot, so that chip is the likely short (not yet confirmed by removing it). The mark seen on it was dirt. Keep it off USB. LED test program compiled, not run on a board yet
+Last result: LED board REV C works, 28 Dec 17:05; the half-dark board was a dead ground jumper
 Idle-ok: waiting on vendors (PCB-22) and the boards
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).
