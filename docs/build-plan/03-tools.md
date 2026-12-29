@@ -2,7 +2,7 @@
 
 At the end of this section every tool lies ready, the two click tools are understood, and you know which tools you still have to buy or borrow. Nothing has to be finished before it. Allow 2 h, best before the first parcel is opened. You can stop after any step: nothing here is live.
 
-Taping the tools is step 2.5. The cable tools are used in section 6, the hot air and the scope in section 7.
+Taping the tools is step 2.5. The cable tools are used in section 6, the iron in section 7.
 
 ### 3.1 Tick off the tools
 *all sittings · 25 min · live: nothing*
@@ -58,9 +58,8 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | ☐ | Two clip leads for the meter | insulated clips | the 120 V test | 8 | not confirmed |
 | ☐ | Bench supply | 0 to 15 V, **5 A**, adjustable current limit <!-- Chris 29 Dec, MB-56; hardware-bom.md T11 --> | crimp sample, earth tests, inverter, contactor, board | 6, 7, 8, 9, 12 | you have it, up to 5 A. Look that it reaches 15 V: ____ |
 | ☐ | GFCI outlet | has TEST and RESET buttons, as in bathrooms and kitchens | every time the pack or the charger goes in the wall | 8, 13 | at home |
-| ☐ | Oscilloscope with ×10 probe | 100 V or more at the probe <!-- src: other-shops.md section 7 --> | one session on the control board | 7 | not confirmed |
-| ☐ | Hot-air station | 240 °C at the relay's leads | one relay on the control board | 7 | **not ordered yet**; borrowing is enough |
-| ☐ | Soldering iron, solder, flux pen | | headers, inlet, outlet | 6, 7, 12 | not confirmed |
+| ☐ | Soldering iron, flux | 350 °C, with a chisel tip 1 to 1.5 mm wide | small relay, headers, inlet, outlet | 6, 7, 12 | you have both. Look for the tip: ____ |
+| ☐ | Thin solder, desoldering wick | about 0.5 mm solder; wick about 2 mm wide | the same; the wick flattens the relay's pads | 6, 7, 12 | not confirmed, in no order: ____ |
 | ☐ | Thermometer with two wire probes | insulated tips, to 100 °C or more | first charge, load test | 13 | **not ordered yet** |
 | ☐ | Resistive load, 400 W at 120 V, in steps of 100, 200 and 400 W | for example four 100 W filament or halogen bulbs, each with a switch; no dimmer, no LED, no motor | load test, 1 h <!-- src: README step 20 --> | 13 | **not ordered yet** |
 
@@ -104,7 +103,6 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 |---|---|---|---|---|
 | Powerpole crimper | **45 A** open-barrel contact 261G2-LPBK on **10 AWG** wire | trial and cables C13, C14 in 6 | iCrimp for 15, 30 and 45 A, CAD 34.99 ⚠️ price not read on the page <!-- src: home-build-buy-list.md --> | not known yet: ____ |
 | Bow scale | holds the peak, 40 kg | pull tests in 6 | Princess Auto, 41 kg, CAD 22.99 <!-- src: home-build-buy-list.md --> | not known yet: ____ |
-| Hot-air station | set to at most 240 °C at the part, low airflow | control board's relay in 7 | LRT 858D, CAD 109.86 ⚠️ its control isn't checked <!-- src: other-shops.md "Small tools" --> | borrowing is enough: ____ |
 | Heat gun | about 343 °C, for the solder sleeves; also shrinks tubing | 6, 9 | any with a narrow nozzle | you have one. Does it reach 343 °C? ____ |
 | Oven and separate thermometer | holds 120 °C; never used for food again | drying the flex in 7 | no model chosen ⚠️ | not known yet: ____ |
 | Two 10 mm spanners, 6 mm spanner | open or ring | 10 | any | not known yet: ____ |
@@ -112,7 +110,6 @@ Taping the tools is step 2.5. The cable tools are used in section 6, the hot air
 | Die M6 × 1.0 | with holder | cleaning sawn rods in 9 and 10 | may be in the tap and die set ⚠️ | look in the set first: ____ |
 | Magnifier 10× | | solder joints in 7 | any | not known yet: ____ |
 | Grounded mat and wrist strap | | small transistors in 7 | any | not known yet: ____ |
-| Oscilloscope, ×10 probe | 1 MHz, 100 V at the probe | one session in 7 | borrow | not known yet: ____ |
 | USB-C **data** cable | data, not only charging; **slim plug**; long enough to reach from the server's own USB port to the bench | loading the program in 7 | measure the distance first: ____ m | not known yet: ____ |
 | Thermometer with four wire probes | insulated tips, 150 °C. Two probes do for everything but 13.11 | 12, 13 | no model chosen ⚠️ | not known yet: ____ |
 | Resistive load | about 400 W at 120 V in steps of 100, 200 and 400 W, bulbs or plain elements, no motor, no electronics | load test in 13 | no model chosen ⚠️ | not known yet: ____ |

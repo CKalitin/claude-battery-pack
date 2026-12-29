@@ -1,10 +1,10 @@
 # pcb status
 
-Current task: LED protocol report (PCB-39): Chris likes it; added why the edges into LED 1 are rounded, 29 Dec; led_demo18 is live
+Current task: bring-up rewritten without an oscilloscope (Chris, MB-56, 29 Dec); relay K1101 is fitted with an iron; led_demo18 is live
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
-Last result: LED board REV C works, 28 Dec 17:05; the half-dark board was a dead ground jumper
+Last result: GV14 kick checked on paper: fine up to about 85 V of suppressor voltage (listed 55 V); LED board REV C works, 28 Dec
 Idle-ok: waiting on vendors (PCB-22) and the boards
 ## Vendor waits (no issue)
 - JLCPCB Brand Advocate reply (applied 1 Dec, ex PCB-14).

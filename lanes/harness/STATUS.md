@@ -1,5 +1,5 @@
-Current task: PCB-30: PCBWay and NextPCB are pricing all 16 cables ready-made (rev AI), asked 29 Dec; HAR-1 asks Chris to OK the new email to NextPCB's sponsorship contact
+Current task: PCB-30: NextPCB wants the drawings confirmed before it prices the 16 cables; reply drafted, Chris asked to OK it
 Blockers: none
-Next step: when a price comes, post both side by side on PCB-30; on Chris's Send, send zep-reply.txt word for word
-Last result: 29 Dec 01:47 Vancouver: both PCB-30 emails sent, sent copies checked, zip attached; boards arrived, HAR-1 reasked with his three X posts
-Idle-ok: waiting for the two suppliers' prices and for Chris on HAR-1
+Next step: on Chris's Send, send ai-nextpcb-2.txt word for word; when a price comes, post both side by side and tell main-battery the delivery time and which cables come finished
+Last result: 29 Dec 02:18 Vancouver: NextPCB answered without a price; PCBWay has not answered yet
+Idle-ok: waiting for Chris on PCB-30 and for PCBWay's price

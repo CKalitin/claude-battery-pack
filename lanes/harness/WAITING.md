@@ -10,3 +10,5 @@ Written by `watch-for` from the live list; don't edit. Each line can be set up a
   - `watch-for mail 'NextPCB cable quote (PCB-30)' --from nextpcb.com --subject 'quotation c0'`
 - **W-27** PCBWay sponsorship mail (Liam), until 2027-01-22 (one person's address, not saved here)
   - `watch-for mail 'PCBWay sponsorship mail (Liam)' --from pcbway.com`
+- **W-51** Zep's reply about the boards (HAR-1), until 2027-01-19
+  - `watch-for mail 'Zep'"'"'s reply about the boards (HAR-1)' --from nextpcb.com --subject 'Cooperation Invitation'`

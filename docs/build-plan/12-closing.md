@@ -212,14 +212,14 @@ From here the strap is live, all the way to the contactor.
 | Chip's settings written once and read back | 7.26, 7.27 | `done ____` |
 | 3.3 V supply in its limits | 7.20 | `____ V` |
 | Precharge into the test capacitor | 7.31 | `done ____` |
-| Coil's kick seen on a scope, real contactor | 7.32 | `____ V` |
+| Real contactor switched five times, then G0 to G4 pass | 7.32 | `done ____` |
 | Charger relay and mains sense | 7.33 | `done ____` |
 | Inverter's remote relay switches every time, and the pack image knows that it's fitted | 7.34, 7.39 | `done ____` |
 | Current sensor: sign, zero and scale stored | 7.36, 7.38 | `done ____` |
 | **Precharge fuse out, then a loose clip: the board refused to close, both times** | 7.39 | `____ / ____` |
 | **Bleed numbers:** with the fuse in, about 1.3 V after the first pulse and over 3.0 V within 8 pulses; with it out, 1.5 V or less | 7.39 | `____ V, ____ V` |
 | Pack image on the board, released, and its settings read back at the start | 7.39, 7.40 | `____` |
-| **Opening time after a crash and after a hang:** every line inside its limit. The longest allowed is 1.1 s | 7.31a, 7.39a | `____ s` |
+| **After a crash and after a hang, every output went off by itself,** with the right reset reason | 7.31a, 7.39a | `yes ____` |
 | **Section 7's last gate passed** | the end of section 7 | `yes ____` |
 
 <!-- src: firmware answers 24 Dec item 4; bringup.md 21a, 21b, and 23: only if 15, 16, 21b, 22 and 22a all passed; bench-checks.md 16, 16a, 16c, 16d. Opening time: firmware agent, 24 Dec -->
@@ -300,8 +300,6 @@ Lines 6 to 9 are my way of taking two bench checks with a meter instead of a log
 - Fault 22 (contacts didn't close): **before you press again,** measure the 50 A inverter fuse.
 
 **Stop if:** you hear crackling, see a flash, or smell something. Press the button. If the contactor doesn't open, hands off and go to 14.11. Smoke, sparks or hissing: 14.8.
-
-The design wants the contactor to release within 25 ms. ⚠️ You can't see that here. It was a scope reading on the bench in section 7. <!-- src: bringup.md step 23, step 15 -->
 
 ### 12.7 Polarity at the DC outlet, then board off
 *README 15-P · 10 min · live: as in 12.6 until you open the contactor; then as in 12.4*
@@ -724,7 +722,7 @@ Write down the date and time: `____`. The second tightening in section 13 is due
 | Sleeves on all four mains joints | look | no bare metal | `____` |
 | Charger's switch and setting | written on the record sheet in section 8 | on, taped; 2-stage; 14.2 V, within 0.05 V <!-- src: README 0a --> | `____ V` |
 | Inverter's earth and neutral test | record sheet, section 8 | both legs near 60 V to earth, or a GFCI adaptor is on the outlet | `____ V, ____ V` |
-| **Opening time after a crash** | record sheet, 7.31a and 7.39a | every line inside its limit, 1.1 s at most <!-- src: firmware agent, 24 Dec; runtime-safety.md section 11 --> | `____ s` |
+| **Outputs go off by themselves after a crash and a hang** | record sheet, 7.31a and 7.39a | every line, right reset reason <!-- pcb 2757; bench-checks.md 9 --> | `yes ____` |
 | Wall cord | look | in another room | `____` |
 | Fire things | look | smoke alarm, clear way out, phone | `____` |
 
