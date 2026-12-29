@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo with Snake, two-player Pong and Breakout is live since 28 Dec 17:35 (service led-board, kept by ops; firmware led_demo5); waiting for what Chris sees when playing
+Current task: LED board demo: alien shooter (like Blastar) with ops to flash (led_demo6); side-scroller next
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 

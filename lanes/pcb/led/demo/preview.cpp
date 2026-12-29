@@ -47,6 +47,13 @@ int main(int, char **a) {
   for (int i = 0; i < 40 * 60 * 30; i++, ms += TICK) { breakTick(ms); over += brEnd == 3500 / TICK; if (brLevel > lev) lev = brLevel; if (scoreA > top2) top2 = scoreA;
     int c = 0; for (auto &r : brick) for (int q : r) c += q; bad2 += c != bricks || bx < 0 || bx > 20 || by < 0 || by > 35; if (i < 5000 && i % 1000 == 900) { breakDraw(); out(f, false, 0); } }
   printf("Breakout, 30 min by itself: %d games over, best level %d, best score %d, faults %d\n", over, lev + 1, top2, bad2);
+  for (int human = 0; human < 2; human++) { fingerOn[0] = false; alienNew(); bad2 = 0; int ov = 0, tot = 0; top2 = 0;     // 1: a finger that chases the freighter, never dodges, holds the button
+    for (int i = 0; i < 40 * 60 * 20; i++, ms += TICK) {
+      if (human && i % 4 == 0) { finger(0, (int)clampf((al[0].x + al[0].v * 38 - 2) / 16 * 1000, 0, 1000), ms); act(i % 40 < 32, ms); }
+      const int was = scoreA; alienTick(ms); tot += scoreA > was; ov += alEnd == 4000 / TICK; if (scoreA > top2) top2 = scoreA;
+      bad2 += pad[0] < 1.9f || pad[0] > 18.1f || alLives < 0 || alLives > 5; alienDraw(ms); int l = 0; for (auto &r : fb) for (auto &c : r) l += c.r + c.g + c.b; if (l > top) top = l;
+      if (human && i > 1200 && i < 6000 && i % 480 == 17) out(f, false, 0); }
+    printf("Alien, 20 min, %s: %d destroyed, %d games over, best %d, bombs hit %d, beams %d, faults %d\n", human ? "simple finger" : "by itself", tot, ov, top2, alHits[1], alHits[2], bad2); }
   fclose(f); printf("games: light %.2f A\n", top / 255.0 * 0.005); top = 0;
   f = fopen((d + "/film.raw").c_str(), "wb"); for (int n = 3; n; n--) { digit(n); out(f, false, 0); }
   auto file = [](std::string n) { std::vector<uint8_t> q; FILE *b = fopen(n.c_str(), "rb"); fseek(b, 0, SEEK_END); q.resize(ftell(b)); rewind(b); if (fread(q.data(), 1, q.size(), b) != q.size()) exit(1); fclose(b); return q; };

@@ -3,19 +3,20 @@
 :root{color-scheme:light}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0 auto;max-width:440px;padding:20px 16px 40px;background:#fff;color:#1a1a1a;font:17px/1.4 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 h1{font-size:24px;margin:0 0 16px}button{font:inherit;font-weight:600;border:1.5px solid #c9ccd1;border-radius:12px;background:#f5f6f7;color:inherit;min-height:60px;width:100%}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.on{background:#ffd21f;border-color:#d9a900}#film,#pong{grid-column:1/3}[hidden]{display:none!important}#score{font-size:20px;font-weight:600;color:#1a1a1a}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.on{background:#ffd21f;border-color:#d9a900}#film,#pong,#alien{grid-column:1/3}[hidden]{display:none!important}#score{font-size:20px;font-weight:600;color:#1a1a1a}
 #strip{position:relative;height:150px;margin-top:12px;border:1.5px solid #c9ccd1;border-radius:12px;background:#f5f6f7;touch-action:none;overflow:hidden}#knob{position:absolute;top:0;bottom:0;width:24%;left:38%;background:#19b5c9;border-radius:10px;pointer-events:none}#knob.o{background:#f58a1f}
+#fire{min-height:110px;margin-top:10px;font-size:22px;touch-action:none}#fire:active{background:#ffd21f}
 #flip{width:auto;height:auto;margin:0 8px 0 0}.f{display:block;margin-top:12px;font-weight:400;font-size:15px}
 p{margin:8px 0 0;color:#555;font-size:15px}section{margin-top:26px}label{font-weight:600}input{width:100%;height:36px;accent-color:#d9a900}
 #pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:10px auto 0;touch-action:none}#pad button{min-height:76px;font-size:26px}#pad button:active{background:#ffd21f}
 #err{color:#b00020}</style>
 <h1>LED board</h1>
-<div class=g><button data-m=1>Fire</button><button data-m=2>Pac-Man</button><button id=film data-m=3>Bad Apple</button><button data-m=5>Snake</button><button data-m=7>Breakout</button><button id=pong data-m=6>Pong, 1 or 2 players</button><button data-m=0>Play all</button><button data-m=4>Off</button></div>
+<div class=g><button data-m=1>Fire</button><button data-m=2>Pac-Man</button><button id=film data-m=3>Bad Apple</button><button data-m=5>Snake</button><button data-m=7>Breakout</button><button id=alien data-m=8>Alien shooter</button><button id=pong data-m=6>Pong, 1 or 2 players</button><button data-m=0>Play all</button><button data-m=4>Off</button></div>
 <p id=msg>Loading the music&hellip;</p><p id=err></p>
 <section><label for=b>Brightness</label><input id=b type=range min=20 max=300 step=10 value=100></section>
 <section id=slide hidden><label id=st></label><p id=score></p>
 <div class=g id=sides style="margin-top:10px"><button data-s=0>Bottom, blue</button><button data-s=1>Top, orange</button></div>
-<div id=strip><div id=knob></div></div><p id=sp></p><label class=f id=fl><input id=flip type=checkbox>Swap left and right (if you sit at the top end)</label></section>
+<div id=strip><div id=knob></div></div><button id=fire>Fire</button><p id=sp></p><label class=f id=fl><input id=flip type=checkbox>Swap left and right (if you sit at the top end)</label></section>
 <section id=play><label id=kt></label><p id=kp></p>
 <div id=pad><i></i><button data-d=0 aria-label=Up>&#9650;</button><i></i><button data-d=1 aria-label=Left>&#9664;</button><button data-d=2 aria-label=Down>&#9660;</button><button data-d=3 aria-label=Right>&#9654;</button></div></section>
 <script>
@@ -26,25 +27,28 @@ const mark=m=>all('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m==m)
 const sync=()=>{if(!a.paused)post('film?ms='+Math.round(a.currentTime*1000)).catch(()=>{})};
 const resync=async()=>{try{const s=await(await get('state')).json();if(s.ok&&s.m!=3){stop();mark(s.m);show(s.p,s)}else sync()}catch(e){}};   // somebody else may have picked something
 function stop(){a.pause();clearInterval(timer)}
-async function pick(m){mark(m);stop();show(m);if(m==3&&ready){a.currentTime=0;try{await a.play();sync();timer=setInterval(resync,4000);return}catch(e){}}post('set?m='+m).catch(()=>{})}
+async function pick(m){if(document.activeElement)document.activeElement.blur();mark(m);stop();show(m);if(m==3&&ready){a.currentTime=0;try{await a.play();sync();timer=setInterval(resync,4000);return}catch(e){}}post('set?m='+m).catch(()=>{})}
 all('[data-m]').forEach(b=>b.onclick=()=>pick(+b.dataset.m));
 a.onended=()=>{clearInterval(timer);pick(0)};
 $('#b').oninput=e=>{clearTimeout(e.target.t);e.target.t=setTimeout(()=>post('set?b='+e.target.value).catch(()=>{}),80)};
 const key=d=>{if(part!=2&&part!=5){mark(2);stop();show(2)}post('key?d='+d).catch(()=>{})};
 all('[data-d]').forEach(b=>b.onpointerdown=e=>{e.preventDefault();key(b.dataset.d)});
-onkeydown=e=>{const d={ArrowUp:0,ArrowLeft:1,ArrowDown:2,ArrowRight:3}[e.key];if(d==null||e.target.type=='range')return;e.preventDefault();if(part>5){if(d&1)slide(pos+(d-2)*90)}else if(!e.repeat)key(d)};
+onkeydown=e=>{if(e.key==' '&&part==8){e.preventDefault();if(!e.repeat)fire(1);return}const d={ArrowUp:0,ArrowLeft:1,ArrowDown:2,ArrowRight:3}[e.key];if(d==null||e.target.type=='range')return;e.preventDefault();if(part>5){if(d&1)slide(pos+(d-2)*90)}else if(!e.repeat)key(d)};
 // what is on decides which controls are here: arrows, or a strip to slide the paddle
 let side=0,pos=500,next=null,busy=0,held;
-function show(p,s){const fresh=p!=part&&p>4;part=p;const two=p==6,sl=p>5,sn=p==5;$('#slide').hidden=!sl;$('#play').hidden=sl;$('#sides').hidden=$('#fl').hidden=!two;
+function show(p,s){const fresh=p!=part&&p>4;part=p;const two=p==6,sl=p>5,sn=p==5;$('#slide').hidden=!sl;$('#play').hidden=sl;$('#sides').hidden=$('#fl').hidden=!two;$('#fire').hidden=p!=8;
 $('#kt').textContent=sn?'Steer the snake'+(s?': '+s.a+' eaten':''):'Steer Pac-Man';$('#kp').textContent=sn?'Press an arrow to start. It goes through the edges and dies only on itself. In the letters some LEDs are missing, so part of it hides there.':'He plays by himself until you press an arrow, and again 10 seconds after your last one.';
-$('#st').textContent=two?'Pong, first to 7':'Breakout';$('#score').textContent=!s?'':two?'Blue '+s.a+', orange '+s.c:s.a+' bricks, '+s.c+(s.c==1?' life left':' lives left');
-$('#sp').textContent=two?'Slide your thumb to move your paddle. A second player opens this page on their phone and takes the other side. The board plays any side nobody has touched for 6 seconds.':'Slide your thumb to move the paddle. The board plays by itself after 6 seconds without you.';
+$('#st').textContent=two?'Pong, first to 7':p==8?'Alien shooter':'Breakout';$('#score').textContent=!s?'':two?'Blue '+s.a+', orange '+s.c:s.a+(p==8?' shot down, ':' bricks, ')+s.c+(s.c==1?' life left':' lives left');
+$('#sp').textContent=two?'Slide your thumb to move your paddle. A second player opens this page on their phone and takes the other side. The board plays any side nobody has touched for 6 seconds.':p==8?'Slide to move your ship, tap or hold Fire. Red bombs cost a life; you can shoot them. Purple beams freeze you for a second. After 8 kills two come at once. The board plays by itself after 6 seconds without you.':'Slide your thumb to move the paddle. The board plays by itself after 6 seconds without you.';
 all('[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s==side));$('#knob').className=two&&side?'o':'';if(fresh)$(sl?'#slide':'#play').scrollIntoView({block:'end'})}
 async function push(){if(busy||next==null)return;const v=next;busy=1;next=null;try{await post('pad?'+(part==6&&side?'q':'p')+'='+v)}catch(e){}busy=0;push()}
 function slide(v){pos=Math.max(0,Math.min(1000,Math.round(v)));$('#knob').style.left=pos*.076+'%';next=part==6&&$('#flip').checked?1000-pos:pos;push()}
 const strip=$('#strip'),at=e=>{const r=strip.getBoundingClientRect();slide(((e.clientX-r.left)/r.width-.12)/.76*1000)};
 strip.onpointerdown=e=>{e.preventDefault();strip.setPointerCapture(e.pointerId);at(e);clearInterval(held);held=setInterval(()=>slide(pos),1000)};
 strip.onpointermove=e=>{if(strip.hasPointerCapture(e.pointerId))at(e)};strip.onpointerup=strip.onpointercancel=()=>clearInterval(held);
+let fireT;const fire=on=>{clearInterval(fireT);post('act?a='+on).catch(()=>{});if(on)fireT=setInterval(()=>post('act?a=1').catch(()=>{}),500)};
+$('#fire').onpointerdown=e=>{e.preventDefault();$('#fire').setPointerCapture(e.pointerId);fire(1)};$('#fire').onpointerup=$('#fire').onpointercancel=()=>fire(0);$('#fire').oncontextmenu=e=>e.preventDefault();
+onkeyup=e=>{if(e.key==' '&&part==8){e.preventDefault();fire(0)}};
 all('[data-s]').forEach(b=>b.onclick=()=>{side=+b.dataset.s;show(6)});show(0);
 async function state(){try{const s=await(await get('state')).json();$('#err').textContent=s.ok?'':'Board not connected. Is the ESP plugged into the server?';if(a.paused){mark(s.m);show(s.p,s);if(document.activeElement!=$('#b'))$('#b').value=s.b}}catch(e){}}
 state();setInterval(state,1000);
