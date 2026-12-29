@@ -1,6 +1,6 @@
 # pcb status
 
-Current task: LED board demo: led_demo14 (Starship launch and catch, part 14) handed to ops for flashing 28 Dec evening; led_demo13 (Sand puzzle) live since 19:07; waiting for what Chris says about Starship, Sand puzzle, Battle and Night Shift
+Current task: LED board demo: led_demo14 (Starship launch and catch, part 14) live since 22:52 on 28 Dec; clock ran 4 to 124 s without a jump; not seen yet: smoothness by eye and the start-over after 128 s; waiting for what Chris says about Starship, Sand puzzle, Battle and Night Shift
 Blockers: BMS from PCBWay about 8 Jan
 Next step: fix what Chris reports from the games; Chris counts the boards (PCB-22); power assembled LED board 2; BQ host watchdog rows once bench check 23 has passed (FW-9)
 
